@@ -634,4 +634,407 @@ $2\operatorname{Ln}(-z)$ 只覆盖奇数指标。
 例如 $z=1$，主值分别为0与 $\pi\ii$，已构成反例。
 正确的对数乘法性质应以模 $2\pi\ii$ 的意义理解。
 
+\chapter{复变函数的积分}
+\label{ch:integrals}
+\section{路径积分、估计与分支（第1--10题）}
+% source.md 1405--1782
+本章曲线均取分段光滑或可求长参数曲线；未注明方向的圆周积分
+默认逆时针。积分中的连续分支须沿参数路径确定，
+不能把多值函数当作整个闭曲线上的单值全纯函数。
+
+\paragraph{第1题　三条路径上的模函数积分}
+求从 $-\ii$ 到 $\ii$ 的 $\int|z|\,\mathrm dz$。
+沿直线 $z=\ii t$（$-1\le t\le1$），
+$\mathrm dz=\ii\,\mathrm dt$，故积分为
+$\ii\int_{-1}^1|t|\,\mathrm dt=\ii$。
+沿左半圆取 $z=e^{\ii\theta}$，角度从 $3\pi/2$ 减至 $\pi/2$；
+沿右半圆角度从 $-\pi/2$ 增至 $\pi/2$。
+两条半圆均有 $|z|=1$，所以积分等于端点差 $2\ii$。
+左半圆若按角度递增，则端点方向反了，积分应为 $-2\ii$。
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+ \draw[->] (-1.4,0)--(1.5,0) node[right] {$x$};
+ \draw[->] (0,-1.3)--(0,1.5) node[above] {$y$};
+ \draw[blue,thick,->] (270:1) arc(270:180:1);
+ \draw[blue,thick,->] (180:1) arc(180:90:1);
+ \draw[blue,thick,->] (-90:1) arc(-90:0:1);
+ \draw[blue,thick,->] (0:1) arc(0:90:1);
+ \draw[red,thick,->] (0,-1)--(0,.65);
+ \fill (0,-1) circle (1.5pt) node[below right] {$-\ii$};
+ \fill (0,1) circle (1.5pt) node[above right] {$\ii$};
+ \node[red,right] at (0,-.45) {$\ii$};
+ \node[blue,left] at (-1,.4) {$2\ii$};
+ \node[blue,right] at (1,.4) {$2\ii$};
+\end{tikzpicture}
+
+{\small 三条有向积分路线及对应积分值。}
+\end{center}
+路径不同而结果不全相等，说明 $|z|$ 不具有覆盖这些路径的单值原函数。
+
+\paragraph{第2题　实部函数的圆周与线段积分}
+在 $|z|=1$，$\bar z=1/z$，所以
+\[
+ \oint_{|z|=1}\operatorname{Re}z\,\mathrm dz
+ =\frac12\oint_{|z|=1}(z+z^{-1})\,\mathrm dz=\pi\ii .
+\]
+也可令 $z=e^{\ii t}$，直接积分
+$\cos t(-\sin t+\ii\cos t)$，实部周期积分为零，
+虚部为 $\int_0^{2\pi}\cos^2t\,\mathrm dt=\pi$。
+线段从 $z_1=x_1+\ii y_1$ 到 $z_2=x_2+\ii y_2$，
+令 $z=z_1+t(z_2-z_1)$，$0\le t\le1$，
+\[
+ \int_{[z_1,z_2]}\operatorname{Re}z\,\mathrm dz
+ =\frac{x_1+x_2}{2}(z_2-z_1).
+\]
+交换两端点时积分变号；若端点重合则积分为零。
+若推广至正向简单闭曲线 $C$ 及其内部 $D$，
+Green 公式给 $\oint_C x\,\mathrm dz=\ii\,\operatorname{Area}(D)$，
+因为 $\oint_Cx\,\mathrm dx=0$、$\oint_Cx\,\mathrm dy=\operatorname{Area}(D)$。
+单位圆结果是这一面积公式的特例。
+
+\paragraph{第3题　大圆积分消失的充分条件}
+设 $f$ 在 $|z-z_0|>r_0$ 连续，
+$M(r)=\max_{|z-z_0|=r}|f(z)|$，且 $rM(r)\to0$。
+由参数积分的三角不等式，
+\[
+ \left|\oint_{|z-z_0|=r}f(z)\,\mathrm dz\right|
+ \le2\pi rM(r)\longrightarrow0 .
+\]
+这里只需连续性，不需全纯。条件仅为充分条件，
+例如 $f(z)\equiv1$ 时闭曲线积分恒零，但 $rM(r)=r$ 不趋零。
+若在大圆有统一估计 $|f(z)|\le Cr^{-1-\delta}$（$\delta>0$），
+即可应用；只知 $O(r^{-1})$ 则不够，例如 $1/(z-z_0)$。
+
+\paragraph{第4题　外环全纯时固定围线的积分}
+在第3题条件外，假设 $f$ 在整个外环全纯。
+固定 $r>r_0$，任取 $R>r$，
+两圆之间闭环的边界由外圆正向与内圆反向组成。
+Cauchy 定理给
+\[
+ \oint_{|z-z_0|=R}f(z)\,\mathrm dz
+ =\oint_{|z-z_0|=r}f(z)\,\mathrm dz.
+\]
+令 $R\to\infty$，由第3题知固定小圆积分为零。
+特别地，在外环 Laurent 展开中 $1/(z-z_0)$ 的系数必须为零。
+反过来，若该系数为零，圆周积分为零，
+但未必满足 $rM(r)\to0$，故不可把前一充分条件误写成必要条件。
+
+\paragraph{第5题　四个单位根围线积分}
+按原解恢复 $\oint_{|z|=2}\mathrm dz/(z^4-1)$。
+第一法：在 $|z|=R>1$，
+$|1/(z^4-1)|\le1/(R^4-1)$，故 $RM(R)\to0$；
+由第4题，固定半径2的积分为0。
+第二法：四个单极点 $\omega=1,\ii,-1,-\ii$ 均在内。
+在每点的小圆用 Cauchy 公式，
+\[
+ \oint_{\gamma_\omega}\frac{\mathrm dz}{z^4-1}
+ =\frac{2\pi\ii}{4\omega^3}
+ =\frac{\pi\ii}2\,\omega.
+\]
+四个小圆积分依次为 $\pi\ii/2,-\pi/2,-\pi\ii/2,\pi/2$，
+其和为0。原解漏列第四项，三项之和并非零。
+第三法：在 $|z|=2$ 上一致展开
+$(z^4-1)^{-1}=\sum_{n\ge1}z^{-4n}$，
+逐项围线积分均为0。
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+ \draw[->] (-2.4,0)--(2.5,0) node[right] {$x$};
+ \draw[->] (0,-2.3)--(0,2.5) node[above] {$y$};
+ \draw[blue,thick,->] (2,0) arc(0:180:2);
+ \draw[blue,thick,->] (-2,0) arc(180:360:2);
+ \foreach \a in {0,90,180,270}{
+ \fill[red] (\a:1) circle (1.8pt);
+ \draw[dashed,red] (\a:1) circle (.26);
+ }
+ \node[below right] at (1,0) {$1$};
+ \node[above right] at (0,1) {$\ii$};
+ \node[below left] at (-1,0) {$-1$};
+ \node[below right] at (0,-1) {$-\ii$};
+\end{tikzpicture}
+
+{\small 四个小圆取逆时针方向求各自积分。}
+\end{center}
+
+\paragraph{第6题　复积分的分部积分}
+设 $f,g$ 在区域 $D$ 全纯，$\gamma$ 为从 $\alpha$ 到 $\beta$
+的分段光滑曲线。沿 $\gamma$ 由乘积法则，
+\[
+ \mathrm d(fg)=f'g\,\mathrm dz+fg'\,\mathrm dz.
+\]
+积分基本定理给
+\[
+ \int_\gamma fg'\,\mathrm dz
+ =f(\beta)g(\beta)-f(\alpha)g(\alpha)
+ -\int_\gamma f'g\,\mathrm dz.
+\]
+该等式对同一条指定路径成立，不需要单连通性或曲线简单性。
+题设单连通性只用于进一步断言各个全纯被积函数的积分与路径无关。
+若 $f,g$ 是沿路径连续延拓的多值函数，
+必须使用实际起止分支值，不能因几何端点相同就省去边界项。
+
+\paragraph{第7题　多值被积函数沿一周的积分}
+令 $z=e^{\ii t}$，$0\le t\le2\pi$。
+若平方根在起点取 $s=\pm1$，沿路连续延拓为
+$S(t)=s e^{\ii t/2}$，故
+\[
+ \int_C\frac{\mathrm dz}{\sqrt z}
+ =s^{-1}\int_0^{2\pi}\ii e^{\ii t/2}\,\mathrm dt
+ =-4s .
+\]
+初值1对应 $-4$，初值 $-1$ 对应4。
+另一核验：局部原函数为 $2\sqrt z$，
+沿路终值根号为 $-s$，所以端点原函数差也是 $-4s$。
+对数初值 $2m\pi\ii$（题目要求 $m=0,1$），
+沿路取 $L(t)=\ii t+2m\pi\ii$。
+由于 $\mathrm d[z(L-1)]=L\,\mathrm dz$，
+积分等于
+\[
+ [z(L-1)]_{t=0}^{2\pi}=2\pi\ii .
+\]
+两个对数初值给相同积分，因为相差常数且 $\oint_C\mathrm dz=0$。
+严格地，不存在包含整条单位圆的单值解析平方根或对数支；
+这里积分是沿参数路径的解析延拓（或相应 Riemann 曲面的提升）。
+闭合的平面路径在曲面上未必闭合，这是积分不为零的原因。
+
+\paragraph{第8题　反正切积分的全部路径值}
+设 $\gamma$ 从0到1，避免 $\pm\ii$。
+取参考路径 $\gamma_0=[0,1]$，形成闭曲线
+$\Gamma=\gamma*\gamma_0^{-1}$，允许自交。
+由分式分解
+\[
+ \frac1{1+z^2}=\frac1{2\ii}
+       \left(\frac1{z-\ii}-\frac1{z+\ii}\right)
+\]
+及绕数公式，得到
+\[
+ \int_\gamma\frac{\mathrm dz}{1+z^2}
+ =\frac\pi4+\pi\bigl(
+ \operatorname{Ind}(\Gamma,\ii)-\operatorname{Ind}(\Gamma,-\ii)\bigr).
+\]
+绕数取整数，故所有路径值均为 $\pi/4+k\pi$。
+反之，可在参考路径前插入绕 $\ii$ 的任意整数圈闭路，
+得到每个 $k\in\mathbb Z$，所以这些值全部可达。
+原解直接声称任意简单路径可分解为简单圆圈，
+缺少同伦或绕数依据；上述论证不必预设这种几何分解。
+若限定积分路径不绕两极点（相对参考路径的绕数均零），
+则积分唯一为 $\pi/4$。
+
+\paragraph{第9题　三项积分估计及精确值}
+(1) 从 $-\ii$ 到 $\ii$ 的线段，$z=\ii y$，
+被积函数 $x^2+\ii y^2=\ii y^2$，所以
+\[
+ \int_C(x^2+\ii y^2)\,\mathrm dz=-\int_{-1}^1y^2\,\mathrm dy=-2/3 .
+\]
+模为 $2/3$，小于原题上界2。ML 估计亦给 $2$。
+(2) 右半单位圆取从 $-\ii$ 到 $\ii$ 的方向。
+以 $y$ 为参数，则 $x^2=1-y^2$，原积分微分是 $\mathrm dy$，
+不能替换成 $\mathrm dz$。因此
+\[
+ \int_C(x^2+\ii y^2)\,\mathrm dy
+ =\int_{-1}^1[1-y^2+\ii y^2]\,\mathrm dy
+ =\frac43+\frac23\ii .
+\]
+模为 $2\sqrt5/3<2<\pi$。方向相反时值变号而模不变。
+也可用 $|x^2+\ii y^2|\le x^2+y^2=1$、
+$\int_C|\mathrm dy|=2$ 得更紧的估计2。
+(3) 从 $\ii$ 到 $1+\ii$，由原函数 $-1/z$，
+\[
+ \int_C z^{-2}\,\mathrm dz
+ =-\frac1{1+\ii}+\frac1\ii=-\frac12-\frac\ii2 .
+\]
+模为 $1/\sqrt2$。用绝对值积分估计则有
+$\int_0^1(1+x^2)^{-1}\,\mathrm dx=\pi/4<2$。
+原解误将此积分写为 $\pi/2$（并在中途改下限为 $-1$），现纠正。
+
+\paragraph{第10题　连续函数的缩圆均值极限}
+设 $f$ 在0的邻域连续。对充分小 $r>0$，
+\[
+ \left|\int_0^{2\pi}f(re^{\ii t})\,\mathrm dt-2\pi f(0)\right|
+ \le2\pi\max_{|z|=r}|f(z)-f(0)| .
+\]
+右侧随 $r\downarrow0$ 趋零，由连续性即证。
+只要求在0连续并保证小圆上的可积性即可。
+若 $f$ 在整个小圆盘全纯，则 Cauchy 公式给对每个允许的 $r$
+都有精确等式 $2\pi f(0)$，而不只在极限成立。
+例如 $f(z)=|z|$ 连续但非全纯，圆周平均为 $r$ 而非0，
+说明一般连续函数不能加强为精确均值公式。
+
+\section{Cauchy 公式、导数估计与外域（第11--18题）}
+% source.md 1783--2141
+\paragraph{第11题　四个 Cauchy 型积分}
+(1) $\oint_{|z|=1}e^z/z\,\mathrm dz=2\pi\ii$，
+由 Cauchy 公式取 $e^0=1$。
+(2) $1/(z^2+2)$ 的两极点为 $\pm\sqrt2\ii$，均在 $|z|<2$。
+部分分式为
+$(2\sqrt2\ii)^{-1}[(z-\sqrt2\ii)^{-1}-(z+\sqrt2\ii)^{-1}]$。
+两项的圆周积分相消，故为0。
+(3) 同一函数在闭单位圆盘的邻域全纯，
+故 $\oint_{|z|=1}(z^2+2)^{-1}\,\mathrm dz=0$。
+若题面前置负号确为负号，结果仍为0。
+(4) 对 $\oint_{|z|=1}z/[(2z+1)(z-2)]\,\mathrm dz$，
+只有 $-1/2$ 在内，$2$ 在外，
+\[
+ I=2\pi\ii\left.\frac{z}{2(z-2)}\right|_{z=-1/2}
+ =\frac{\pi\ii}{5}.
+\]
+另一核验：部分分式为
+$\frac1{10}(z+1/2)^{-1}+\frac25(z-2)^{-1}$，
+仅首项有贡献。不能把两个极点都计入围线。
+
+\paragraph{第12题　高阶 Cauchy 公式提取指数系数}
+设 $n\ge0$ 为整数，$C$ 正向围绕0且不穿过0。
+固定参数 $z$，对积分变量 $\zeta$ 的整函数
+$g(\zeta)=z^ne^{z\zeta}/n!$ 使用高阶公式，
+\[
+ \begin{aligned}
+ \frac1{2\pi\ii}\oint_C\frac{z^ne^{z\zeta}}{n!\zeta^{n+1}}\,
+ \mathrm d\zeta
+ &=\frac{g^{(n)}(0)}{n!}\\
+ &=\frac{z^{2n}}{(n!)^2}
+ =\left(\frac{z^n}{n!}\right)^2 .
+ \end{aligned}
+\]
+原解混用了 $z,\zeta,\xi$，最后一行指数还误写 $e^{z^n\xi}$；
+正确的指数始终是 $z\zeta$。也可将指数幂级数在紧曲线上逐项积分，
+只留下 $\zeta^{-1}$ 的项。$n=0$ 时结果为1，
+若围线反向，则结果变号。
+
+\paragraph{第13题　含参数 Cauchy 积分的导数}
+定义
+$F(z)=\oint_{|\zeta|=3}(3\zeta^2+7\zeta+1)/(\zeta-z)\,\mathrm d\zeta$。
+在 $|z|<3$，由 Cauchy 公式
+$F(z)=2\pi\ii(3z^2+7z+1)$，
+所以 $F'(1+\ii)=2\pi\ii(13+6\ii)=-12\pi+26\pi\ii$。
+独立核验：由第16题在参数处直接微分积分核，
+$F'(z)=\oint(3\zeta^2+7\zeta+1)/(\zeta-z)^2\,\mathrm d\zeta$
+等于 $2\pi\ii(6z+7)$。
+在 $|z|>3$ 时原积分恒为0，因为核关于 $\zeta$ 在闭盘全纯；
+圆周上不定义通常的积分表达式。
+
+\paragraph{第14题　余弦整数幂的整周积分}
+设 $n$ 为非负整数，令 $z=e^{\ii t}$，
+则
+\[
+ \oint_{|z|=1}(z+z^{-1})^n\frac{\mathrm dz}{z}
+ =2^n\ii\int_0^{2\pi}\cos^nt\,\mathrm dt .
+\]
+将左边改写为 $\oint(1+z^2)^nz^{-n-1}\,\mathrm dz$。
+由 Cauchy 系数公式，结果为 $2\pi\ii$ 乘 $(1+z^2)^n$
+中 $z^n$ 的系数。若 $n$ 为奇数，系数为0；
+若 $n=2k$，系数为 $\binom{2k}{k}$。所以
+\[
+ \int_0^{2\pi}\cos^nt\,\mathrm dt
+ =\begin{cases}
+ 2\pi\,\dfrac{(2k-1)!!}{(2k)!!},&n=2k,\\
+ 0,&n=2k+1 .
+ \end{cases}
+\]
+约定 $(-1)!!=0!!=1$，包含 $n=0$。
+原解的 $2^\pi$ 应为 $2^n$，末尾分母应为 $2^{2k}(k!)^2$。
+实变量复核：奇数次幂由 $t\mapsto t+\pi$ 相消，
+偶数次幂用分部积分得 $I_{2k}=(2k-1)I_{2k-2}/(2k)$，
+初值 $I_0=2\pi$。
+
+\paragraph{第15题　优化 Cauchy 导数界}
+设 $f$ 在单位圆盘全纯且 $|f(z)|\le(1-|z|)^{-1}$。
+题面应写 $|f^{(n)}(0)|$，复数不能直接比较大小。
+任取 $0<r<1$，Cauchy 估计给
+$|f^{(n)}(0)|\le n!/[r^n(1-r)]$。
+对 $n\ge1$，函数 $-n\log r-\log(1-r)$
+的导数为 $-n/r+1/(1-r)$，二阶导数严格正，
+故最优 $r=n/(n+1)$。因此
+\[
+ |f^{(n)}(0)|\le(n+1)!\left(1+\frac1n\right)^n
+ <e(n+1)! .
+\]
+后式由 $\log(1+1/n)<1/n$ 得到。
+第一常数确实最佳：令
+$f(z)=C_n z^n$，其中 $C_n=(n+1)^{n+1}/n^n$，
+则 $C_n r^n(1-r)\le1$ 对 $0\le r<1$ 成立，
+因为 $r^n(1-r)$ 的最大值恰为 $1/C_n$。
+该函数满足原增长条件，并使第一处不等式取等。
+$n=0$ 单独给 $|f(0)|\le1$。
+
+\paragraph{第16题　一般 Cauchy 型积分的局部幂级数}
+设 $C$ 是紧的可求长有向曲线，$\varphi$ 在曲线上连续。
+定义
+$\Phi(z)=(2\pi\ii)^{-1}\int_C\varphi(\zeta)/(\zeta-z)\,\mathrm d\zeta$
+于曲线补集。原题没有明确曲线长度有限，必须补足可积性条件。
+固定 $z_0\notin C$，记 $\delta=\operatorname{dist}(z_0,C)>0$。
+在 $|h|\le r<\delta$，
+\[
+ \frac1{\zeta-z_0-h}
+ =\sum_{k=0}^\infty\frac{h^k}{(\zeta-z_0)^{k+1}},
+\]
+一般项模至多 $\delta^{-1}(r/\delta)^k$，
+对曲线上全部 $\zeta$ 一致可求和。
+由 $\varphi$ 有界和曲线长度有限，合法逐项积分，得到
+\[
+ \Phi(z_0+h)=\sum_{k=0}^\infty
+ \left[\frac1{2\pi\ii}\int_C
+       \frac{\varphi(\zeta)}{(\zeta-z_0)^{k+1}}\,\mathrm d\zeta\right] h^k .
+\]
+这是收敛的局部幂级数，因而 $\Phi$ 全纯且
+\[
+ \Phi^{(n)}(z)=\frac{n!}{2\pi\ii}\int_C
+                \frac{\varphi(\zeta)}{(\zeta-z)^{n+1}}\,\mathrm d\zeta .
+\]
+若 $M=\max_C|\varphi|$、$\ell=L(C)$，
+还有定量界 $|\Phi^{(n)}(z)|\le n!M\ell/(2\pi\delta_z^{n+1})$，
+其中 $\delta_z=\operatorname{dist}(z,C)$。
+原解基于归纳的差商分母有多处指数误录，
+上述几何级数法同时证明全部阶数，并给出明确一致收敛域。
+无需 $C$ 闭合、简单、正向，也无需 $\varphi$ 在曲线外全纯。
+
+\paragraph{第17题　无穷远一级系数与固定圆周积分}
+设 $f$ 在 $|z-z_0|>r_0$ 全纯且 $zf(z)\to A$。
+则 $f(z)\to0$，从而 $(z-z_0)f(z)\to A$。
+令 $g(z)=f(z)-A/(z-z_0)$，则在外环全纯，
+并有 $r\max_{|z-z_0|=r}|g(z)|
+=\max_{|z-z_0|=r}|(z-z_0)f(z)-A|\to0$。
+由第4题，任意固定 $r>r_0$ 都有 $\oint g\,\mathrm dz=0$。
+因此
+\[
+ \frac1{2\pi\ii}\oint_{|z-z_0|=r}f(z)\,\mathrm dz=A.
+\]
+独立方法：用局部坐标 $w=1/(z-z_0)$，
+$f(z_0+1/w)/w\to A$，在0可去，故外环 Laurent 展开的
+$(z-z_0)^{-1}$ 项系数为 $A$。
+原解末尾的两半径等式误将两侧都写为 $r'$，
+此处明确固定 $r$ 与趋无穷的外圆半径不同。
+
+\paragraph{第18题　外区域 Cauchy 积分公式}
+设 $C$ 为正向可求长 Jordan 曲线，$f$ 在外域及 $C$ 的邻域全纯，
+且 $f(\infty)=a$（有限）。
+固定 $z\notin C$，取充分大的正向圆 $|\zeta|=R$ 包含 $C,z$。
+对外圆和 $C$ 间的区域，内边界取顺时针。
+因此由 Cauchy 公式或定理，
+\[
+ \frac1{2\pi\ii}\left(\oint_{|\zeta|=R}
+ -\oint_C\right)\frac{f(\zeta)}{\zeta-z}\,\mathrm d\zeta
+ =\begin{cases}
+ f(z),&z\text{ 在外域},\\
+ 0,&z\text{ 在内域}.
+ \end{cases}
+\]
+由于 $\zeta f(\zeta)/(\zeta-z)\to a$，
+第17题应用于 $f(\zeta)/(\zeta-z)$，
+知大圆的归一化积分为 $a$，得到
+\[
+ \boxed{\frac1{2\pi\ii}\oint_C
+ \frac{f(\zeta)}{\zeta-z}\,\mathrm d\zeta
+ =\begin{cases}
+ a-f(z),&z\text{ 在外域},\\
+ a,&z\text{ 在内域}.
+ \end{cases}}
+\]
+原解在一处围线积分中误加绝对值，且在应用第17题前漏写乘
+$\zeta$ 的极限，均须纠正。
+例如 $C$ 为单位圆且 $f(\zeta)=1/\zeta$，$a=0$，
+公式给外域 $-1/z$、内域0。
+若 $f$ 恒为 $a$，则外域为0、内域为 $a$，
+这两个特例分别核验负号和常数项。
+若 $z$ 恰在曲线上，通常被积函数有奇性，需另定义边界主值，
+并非本公式的适用范围。
+
 \end{document}
