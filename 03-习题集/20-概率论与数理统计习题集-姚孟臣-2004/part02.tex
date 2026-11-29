@@ -341,7 +341,7 @@ $n=93$ 时该界小于 $0.023$，故93箱是可证明的保守方案（在独立
 \varphi = \varphi (x _ {1}, x _ {2}, \dots , x _ {n})
 \]
 
-为样本函数, 其中 $\varphi$ 为一个连续函数. 如果 $\varphi$ 中不包含任何未知参数, 则称 $\varphi(x_{1}, x_{2}, \cdots, x_{n})$ 为一个统计量.
+为样本函数, 其中 $\varphi$ 为可测函数，不要求连续（例如指示函数）。 如果 $\varphi$ 中不包含任何未知参数, 则称 $\varphi(x_{1}, x_{2}, \cdots, x_{n})$ 为一个统计量.
 
 \noindent 2. 数理统计中的几个常用的分布\par
 
@@ -361,9 +361,9 @@ p _ {n} (u) = \left\{ \begin{array}{l l} \frac {1}{2 ^ {\frac {n}{2}} \Gamma \le
 
 这时我们称随机变量 $\chi^2 = \sum_{i=1}^{n} X_i^2$ 服从自由度为 $n$ 的 $\chi^2$ 分布, 记为 $\chi^2 \sim \chi^2(n)$ , 其中 $\Gamma\left(\frac{n}{2}\right) = \int_0^{+\infty} x^{\frac{n}{2}-1} e^{-x} dx$ 
 
-所谓自由度是指独立正态随机变量的个数,它是随机变量分布中的一个重要参数.
+此处卡方自由度是独立标准正态平方项的个数,它是随机变量分布中的一个重要参数.
 
-$\chi^2$ 分布密度函数 $p_n(u)$ 的图形与 $n$ 有关, 对于不同的自由度 $n, p_n(u)$ 的图形各异. 当 $n$ 增大时, 其图形逐渐接近于正态分布 (见图6-1).
+$\chi^2$ 分布密度函数 $p_n(u)$ 的图形与 $n$ 有关, 对于不同的自由度 $n, p_n(u)$ 的图形各异. 当 $n$ 增大时，标准化变量 $(U-n)/\sqrt{2n}$ 依分布收敛到标准正态 (见图6-1).
 
 % 原图链接：![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-29/c07b3af3-594e-45b7-8804-3e6ef31424cd/fc709ef98ef3ca2c2e21af629f08dad0b12af11021e6b43a77afb291f89cd21f.jpg)
 \par\textbf{[原图待恢复]}\par
@@ -395,7 +395,7 @@ p (t) = \frac {\Gamma \left(\frac {n + 1}{2}\right)}{\sqrt {n \pi} \Gamma \left(
 
 这时我们称随机变量 $t=\frac{X}{\sqrt{Y/n}}$ 服从自由度为 n 的 t 分布, 记为 $t\sim t(n)$ .
 
-如图 6—2 所示, t 分布的密度函数图形关于 t = 0 是对称的, 其图形类似于标准正态分布的图形. t 分布的图形与 n 有关, 对于很小的 $n, t$ 分布与标准正态分布相差很大; 当 $n$ 增大时, $t$ 分布的图形渐渐接近于标准正态分布的图形; 当 $n \geqslant 50$ 时, 可以用标准正态分布代替 $t$ 分布.
+如图 6—2 所示, t 分布的密度函数图形关于 t = 0 是对称的, 其图形类似于标准正态分布的图形. t 分布的图形与 n 有关, 对于很小的 $n, t$ 分布与标准正态分布相差很大; 当 $n$ 增大时, $t$ 分布的图形渐渐接近于标准正态分布的图形; 自由度较大时可考虑正态近似，但须结合尾部概率及误差要求，不能无条件替代。
 
 % 原图链接：![image](https://cdn-mineru.openxlab.org.cn/result/2026-11-29/c07b3af3-594e-45b7-8804-3e6ef31424cd/28c5329eae9cefbf2aa58c91efa5a532f695b91924bb2761cafea003be109f10.jpg)
 \par\textbf{[原图待恢复]}\par
@@ -480,6 +480,44 @@ F _ {n} (x) = \left\{ \begin{array}{l l} 0 & x <   x _ {1} \\ \frac {k}{n} & x _
 \]
 
 为样本均值与样本方差.
+
+\section*{正态总体的抽样分布与记号}
+
+设 $X_1,\ldots,X_n$ 独立同分布于 $N(\mu,\sigma^2)$，其中 $\sigma>0$、$n\geq2$。统一记
+\[
+ \bar X=\frac1n\sum_{i=1}^nX_i,\qquad
+ S^2=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X)^2,\qquad
+ \widetilde S^2=\frac{n-1}{n}S^2.
+\]
+$S^2$ 为修正样本方差，$\widetilde S^2$ 为样本二阶中心矩。对任意独立同分布且有有限方差的总体，利用恒等式
+\[
+ \sum_{i=1}^n(X_i-\bar X)^2
+ =\sum_{i=1}^n(X_i-\mu)^2-n(\bar X-\mu)^2
+\]
+取期望可得 $E S^2=\sigma^2$，而 $E\widetilde S^2=(n-1)\sigma^2/n$。不能混用两种分母。
+
+对于正态总体，取正交矩阵 $Q$ 的首行为 $(1,\ldots,1)/\sqrt n$，令 $Z=Q((X_i-\mu)/\sigma)_{i=1}^n$。由多元正态的正交不变性，$Z_1,\ldots,Z_n$ 独立服从 $N(0,1)$，且
+\[
+ Z_1=\frac{\sqrt n(\bar X-\mu)}{\sigma},\qquad
+ \sum_{j=2}^nZ_j^2=\frac{(n-1)S^2}{\sigma^2}.
+\]
+因此 $\bar X$ 与 $S^2$ 独立，右式服从 $\chi^2(n-1)$，从而
+\[
+ \frac{\bar X-\mu}{S/\sqrt n}\sim t(n-1).
+\]
+这种独立性一般不适用于非正态总体。若另有独立的未来观测 $X_{n+1}$，则
+\[
+ \frac{X_{n+1}-\bar X}{S\sqrt{1+1/n}}\sim t(n-1),
+\]
+因为分子的方差为 $\sigma^2(1+1/n)$，且与 $S^2$ 独立。
+
+经验分布函数统一写成
+\[
+ F_n(x)=\frac1n\sum_{i=1}^n\mathbf 1_{\{X_i\leq x\}}.
+\]
+它允许样本中有并列值；固定 $x$ 时，$E F_n(x)=F(x)$、$D F_n(x)=F(x)(1-F(x))/n$，由大数定律得 $F_n(x)\xrightarrow{P}F(x)$。
+
+分位数一般定义为 $q_p=\inf\{x:F(x)\geq p\}$，$0<p<1$。对于连续严格递增的分布函数，才可直接通过 $F(q_p)=p$ 求取。上侧临界值记为 $u_\alpha=q_{1-\alpha}$；本章涉及 $F$ 分布临界值时明确采用上侧约定。
 
 \section*{三、习题}
 
@@ -573,9 +611,7 @@ S _ {4} ^ {2} = \frac {1}{n} \sum_ {i = 1} ^ {n} (X _ {i} - \mu) ^ {2}
 
 \section*{（三）解答题}
 
-1. 从正态总体 $N(3.4,6^2)$ 中抽取容量为 $n$ 的样本, 如果要求其样本均值位于区间 (1.4, 204
-
-5.4)内的概率不小于0.95,问样本容量n至少应取多大?标准正态分布见表6-1.
+1. 从正态总体 $N(3.4,6^2)$ 中抽取容量为 $n$ 的样本, 如果要求其样本均值位于区间 (1.4, 5.4)内的概率不小于0.95,问样本容量n至少应取多大?标准正态分布见表6-1.
 
 \[
 \Phi (z) = \int_ {- \infty} ^ {z} \frac {1}{\sqrt {2 \pi}} e ^ {- \frac {t ^ {2}}{2}} d t
@@ -587,7 +623,7 @@ S _ {4} ^ {2} = \frac {1}{n} \sum_ {i = 1} ^ {n} (X _ {i} - \mu) ^ {2}
 
 \begin{center}\begin{tabular}{ccccc}\hline
 z & 1.28 & 1.645 & 1.96 & 2.33 \\
-Φ(z) & 0.900 & 0.950 & 0.975 & 0.990 \\
+$\Phi(z)$ & 0.900 & 0.950 & 0.975 & 0.990 \\
 \hline\end{tabular}\end{center}
 
 2. 设总体 $X$ 的分布密度为
@@ -612,7 +648,7 @@ $X_{1}, X_{2}, \cdots, X_{n}$ 是取自总体 $X$ 的一个简单随机样本 $(
 p (x) = \left\{ \begin{array}{l l} 2 x & 0 <   x <   1 \\ 0 & \text {其他} \end{array} \right.
 \]
 
-$X_{1}, X_{2}, \cdots, X_{n}$ 是来自总体 $X$ 的简单随机样本. 统计量 $Y_{n} = n[1 - \max(X_{1}, X_{2}, \cdots, X_{n})]$ 的分布函数为 $F_{n}(x)$ , 求证 $\lim_{x \to \infty} F_{n}(x) = F(x) (-\infty < x < +\infty)$ . 其中 $F(x)$ 是参数为 2 的指数分布函数.
+$X_{1}, X_{2}, \cdots, X_{n}$ 是来自总体 $X$ 的简单随机样本. 统计量 $Y_{n} = n[1 - \max(X_{1}, X_{2}, \cdots, X_{n})]$ 的分布函数为 $F_{n}(x)$ , 求证 $\lim_{n\to\infty} F_n(x) = F(x) (-\infty < x < +\infty)$ . 其中 $F(x)$ 是参数为 2 的指数分布函数.
 
 5. 假设随机变量 $x_{1}, x_{2}, \cdots, x_{n}$ 是来自总体 X 的简单随机样本. 已知 $E(X^{k}) = \alpha_{k} \quad (k = 1, 2, 3, 4)$ . 证明当 n 充分大时, 随机变量 $Z_{n} = \frac{1}{n} \sum_{i=1}^{n} x_{i}^{2}$ 近似服从正态分布, 并指出其分布参数.
 
@@ -644,7 +680,7 @@ T = \frac {x _ {n + 1} - \bar {x}}{\tilde {S}} \sqrt {\frac {n}{n + 1}}
 
 的分布.
 
-8. 设随机变量 $x_{1}, \cdots, x_{10}; y_{1}, \cdots, y_{15}$ 相互独立且都服从 $N(20, (\sqrt{3})^{2})$ 分布，求 $P\{|x - \bar{y}| > 0.3\}$ .
+8. 设随机变量 $x_{1}, \cdots, x_{10}; y_{1}, \cdots, y_{15}$ 相互独立且都服从 $N(20, (\sqrt{3})^{2})$ 分布，求 $P\{|\bar{x}-\bar{y}|>0.3\}$（依据本册现存解答及另一版对应题修复横线，待原PDF核验） .
 
 9. 若随机变量 X 是具有自由度为 $n_{1}, n_{2}$ 的 F 分布, 求证:
 
@@ -658,443 +694,126 @@ T = \frac {x _ {n + 1} - \bar {x}}{\tilde {S}} \sqrt {\frac {n}{n + 1}}
 
 \section*{四、习题解答与分析}
 
-\section*{(一) 填空题}
+\section*{（一）填空题}
 
-1. 答案是：t, 9.
+\noindent\textbf{1.} 两组样本须相互独立。由正态分布的可加性，$Z=(\sum_{i=1}^9 X_i)/9\sim N(0,1)$，而 $V=\sum_{i=1}^9Y_i^2/9\sim\chi^2(9)$，且二者独立。因此 $U=Z/\sqrt{V/9}\sim t(9)$。
 
-分析 令 $X_{i}^{\prime} = \frac{X_{i}}{3}, Y_{i}^{\prime} = \frac{Y_{i}}{3}$ （ $i = 1,2,\dots,9$ ），则 $X_{i}^{\prime} \sim N(0,1), Y_{i}^{\prime} \sim N(0,1)$ （ $i = 1,2,\dots,9$ ）.
-
+\noindent\textbf{2.} $\bar X_n\sim N(a,0.04/n)$，故
 \[
-\begin{array}{l} X ^ {\prime} = X _ {1} ^ {\prime} + \dots + X _ {9} ^ {\prime} \sim N (0, 3 ^ {2}) \\ Y ^ {\prime} = Y _ {1} ^ {\prime 2} + \dots + Y _ {9} ^ {\prime 2} \sim \chi^ {2} (9) \end{array}
+ P(|\bar X_n-a|<0.1)=2\Phi(\sqrt n/2)-1.
+\]
+要求 $\sqrt n/2\geq z_{0.975}\approx1.959964$，即 $n\geq4z_{0.975}^2\approx15.3658$，最小整数为16。正态模型下这是精确的分位数计算，而不是中心极限定理近似。
+
+\noindent\textbf{3.} $X_1-2X_2\sim N(0,20)$，$3X_3-4X_4\sim N(0,100)$；由于两组样本不重叠，二者独立。取 $a=1/20$、$b=1/100$，两项分别为独立标准正态变量的平方，故和服从 $\chi^2(2)$。此处按题目要求两项均参与；若允许系数为零，还可构造自由度为1的退化选法。
+
+\noindent\textbf{4.} $A=\sum_{i=1}^{10}X_i^2/4\sim\chi^2(10)$，$B=\sum_{i=11}^{15}X_i^2/4\sim\chi^2(5)$，且相互独立。于是
+\[
+ Y=\frac{A}{2B}=\frac{A/10}{B/5}\sim F(10,5).
 \]
 
-因此
-
+\noindent\textbf{5.} $X_{n+1}-\bar X_n\sim N(0,\sigma^2(1+1/n))$。它与前 $n$ 个样本的修正方差 $S_n^2$ 独立，且 $(n-1)S_n^2/\sigma^2\sim\chi^2(n-1)$。因此取
 \[
-U = \frac {X _ {1} + \cdots + X _ {9}}{\sqrt {Y _ {1} ^ {2} + \cdots + Y _ {9} ^ {2}}} = \frac {X _ {1} ^ {\prime} + \cdots + X _ {9} ^ {\prime}}{\sqrt {Y _ {1} ^ {\prime 2} + \cdots + Y _ {9} ^ {\prime 2}}} = \frac {X ^ {\prime}}{\sqrt {Y ^ {\prime}}} = \frac {X ^ {\prime} / 3}{\sqrt {\frac {Y ^ {\prime}}{9}}}
+ c=\sqrt{\frac{n}{n+1}},\qquad T\sim t(n-1).
 \]
-
-由于 $X^{\prime} / 3\sim N(0,1),Y^{\prime}\sim \chi^{2}(9)$ .故 $U\sim t(9)$ 
-
-2. 答案是：16.
-
-分析 由中心极限定理知 $Z = \frac{\overline{X}_n - a}{\sigma / \sqrt{n}} \sim N(0,1)$ , 因此所求概率
-
-\[
-\begin{array}{r l} P \{| \bar {X} _ {n} - a | <   0. 1 \} & = P \left\{\frac {| \bar {X} _ {n} - a |}{0 . 2 / \sqrt {n}} \right\} = P \{| Z | <   \frac {1}{2} \sqrt {n} \} \\ & = 2 \Phi \left(\frac {1}{2} \sqrt {n}\right) - 1 \geqslant 0. 9 5 \end{array}
-\]
-
-即 $\Phi \left(\frac{1}{2}\sqrt{n}\right) \geqslant 0.975,$ 
-
-于是有 $\frac{1}{2}\sqrt{n} \geqslant 1.96$ ，解得 $n \geqslant 15.3664$ ，即 $n$ 的最小值应不小于自然数 16.
-
-注意 本题要求考生记住 $\Phi(1.96)=0.975$ .
-
-3. 答案是: $\frac{1}{20}, \frac{1}{100}, 2$ .
-
-分析 根据 $\chi^{2}$ 分布的性质：若 $x_{i}\sim N(0,1)$ ，则 $x_{1}^{2}+\cdots+x_{n}^{2}\sim\chi^{2}(n)$ ，现在我们的要求是 $\sqrt{a}(x_{1}-2x_{2})\sim N(0,1)$ 及 $\sqrt{b}(3x_{3}-4x_{4})\sim N(0,1)$ ，由
-
-\[
-\begin{array}{r l} \sqrt {a} (x _ {1} - 2 x _ {2}) & = \sqrt {a} x _ {1} - 2 \sqrt {a} x _ {2} \\ & \sim N (0, (\sqrt {a} \cdot 2) ^ {2} + (2 \sqrt {a} \cdot 2) ^ {2}) = N (0, 2 0 a) \end{array}
-\]
-
-知 $20a = 1$ ，即 $a = \frac{1}{20}$ .由
-
-\[
-\begin{array}{r l} \sqrt {b} (3 x _ {3} - 4 x _ {4}) & \sim N (0, (3 \sqrt {b} \cdot 2) ^ {2} + (4 \sqrt {b} \cdot 2) ^ {2}) \\ & = N (0, 1 0 0 b) \end{array}
-\]
-
-知 100b=1, 即 $b=\frac{1}{100}$ , 显然这时自由度 n=2.
-
-4. 答案是: $F, (10, 5)$ .
-
-分析 由于 $x_{1}, x_{2}, \cdots, x_{15}$ 是来自总体 $X \sim N(0, 2^{2})$ 的简单随机样本, 则
-
-\[
-S _ {1} ^ {2} = x _ {1} ^ {2} + \dots + x _ {1 0} ^ {2} \sim \chi^ {2} (1 0)
-\]
-
-\[
-S _ {2} ^ {2} = x _ {1 1} ^ {2} + \dots + x _ {1 5} ^ {2} \sim \chi^ {2} (5)
-\]
-
-于是
-
-\[
-Y = \frac {S _ {1} ^ {2} / 1 0}{S _ {2} ^ {2} / 5} \sim F (1 0, 5)
-\]
-
-即
-
-\[
-Y = \frac {S _ {1} ^ {2}}{2 S _ {2} ^ {2}} = \frac {x _ {1} ^ {2} + \cdots + x _ {1 0} ^ {2}}{2 (x _ {1 1} ^ {2} + \cdots + x _ {1 5} ^ {2})} \sim F (1 0, 5)
-\]
-
-5. 答案是： $\sqrt{\frac{n}{n-1}},(n-1)$ .
-
-分析 由于 $X_{i}(1 \leqslant i \leqslant n + 1)$ 相互独立且均服从正态分布 $N(\mu, \sigma^{2})$ ，所以 $\overline{X}_{n} \sim N\left(\mu, \frac{\sigma^{2}}{n}\right), X_{n+1} \sim N(\mu, \sigma^{2})$ ，又 $\overline{X}_{n}$ 与 $X_{n+1}$ 相互独立，因此
-
-\[
-X _ {n + 1} - \bar {X} _ {n} \sim N \left(0, \frac {n + 1}{n} \sigma^ {2}\right)
-\]
-
-\[
-\frac {X _ {n + 1} - \bar {X} _ {n}}{\sqrt {\frac {n + 1}{n}} \sigma} \sim N (0, 1)
-\]
-
-又
-
-\[
-\frac {(n - 1) S _ {n} ^ {2}}{\sigma^ {2}} = \sum_ {i = 1} ^ {n} \left(\frac {X _ {i} - \bar {X} _ {n}}{\sigma}\right) ^ {2} \sim \chi^ {2} (n - 1)
-\]
-
-$X_{n + 1},\overline{X}_n,S_n^2$ 相互独立，从而 $X_{n + 1} - \overline{X}_n$ 与 $S_{n}^{2}$ 相互独立，所以
-
-\[
-\frac {\frac {X _ {n + 1} - \bar {X} _ {n}}{\sqrt {\frac {n + 1}{n}} \sigma}}{\sqrt {\frac {(n - 1) S _ {n} ^ {2}}{\sigma^ {2} (n - 1)}}} = \sqrt {\frac {n}{n + 1}} \frac {X _ {n + 1} - \bar {X} _ {n}}{S _ {n}} \sim t (n - 1)
-\]
-
-因此在 $c = \sqrt{\frac{n}{n + 1}}$ 时， $T$ 服从参数为 $(n - 1)$ 的 $t$ 分布.
-
-注意 考生务必记住, t 分布, $\chi^{2}$ 分布, F 分布的定义及其条件, 而常用统计量中又有哪些是服从这些分布的. 此外, 正态分布、 $\chi^{2}$ 分布的可加性, 以及不加证明的这样一个命题: 假设 $X_{11}, \cdots, X_{1t_{1}}; X_{21}, \cdots, X_{2t_{2}}; \cdots; X_{n1}, \cdots, X_{nt_{n}}$ 相互独立, $g_{i} (1 \leqslant i \leqslant n)$ 为 $t_{i}$ 元连续函数, 则 $g_{1}(X_{11}, \cdots, X_{1t_{1}}), g_{2}(X_{21}, \cdots, X_{2t_{2}}); \cdots; g_{n}(X_{n1}, \cdots, X_{nt_{n}})$ 也相互独立. 它们常常是讨论这种类型题目的理论依据. 只要记住这些结论, 这些题目都是不难求解的.
+原参考答案中的 $n-1$ 不能作为 $c$ 的分母，因为新观测与样本均值之差的方差是两项方差之和。按正系数约定取上述值；若允许负系数，因 $t$ 分布对称，负值也成立。
 
 \section*{（二）选择题}
 
-1. 答案是: (B).
+\noindent\textbf{1.} 选 B。令 $Q=\sum_i(X_i-\bar X)^2$，则 $S_2^2=Q/n$，所以 $S_2/\sqrt{n-1}=S_1/\sqrt n$，对应标准的 $t(n-1)$ 枢轴量。A 比该枢轴量多乘 $\sqrt{(n-1)/n}$，不服从同一分布。C、D 的分母包含以真实均值为中心的平方和，它与分子不独立，且两比值分别有界于 $\sqrt{n-1}$ 和 $\sqrt n$，不可能服从支撑集为全实轴的 $t$ 分布。
 
-分析 由于 $\xi = \frac{\bar{X} - \mu}{\sigma / \sqrt{n}} \sim N(0,1), \eta = \frac{nS_2^2}{\sigma^2} \sim \chi^2 (n - 1)$ , 且 $\xi, \eta$ 相互独立, 故 $\frac{\xi}{\sqrt{\frac{\eta}{n - 1}}} = \frac{\bar{X} - \mu}{S_2 / \sqrt{n - 1}}$ 
+\noindent\textbf{2.} 现存两版第2题与第1题的题干、选项实质相同，故同选 B。保留原题号，避免破坏答案对应关系；是否为原书重复或转录错误，待原PDF核验，不另造题目。
 
-服从自由度为 $n - 1$ 的 $t$ 分布.
-
-\noindent 2. 答案是: (B).\par
-
-分析 (1) 因为服从自由度为 $n - 1$ 的 $t$ 分布的统计量中应包含样本方差, 而 $S_{3}^{2}, S_{4}^{2}$ 都不是样本方差, 故可排除 (C)、(D). 又因为 $S^{2} = S_{1}^{2}$ , 但 (A) 中 $t = \frac{\overline{X} - \mu}{\frac{S_{1}}{\sqrt{n - 1}}} = \frac{\overline{X} - \mu}{\frac{S}{\sqrt{n - 1}}}$ 与服从 $n - 1$ 个自由度的随机变量 $t = \frac{\overline{X} - \mu}{\frac{S}{\sqrt{n}}}$ 不符, 故 (B) 成立.
-
-(2) 我们已知, 若 $X \sim N(0,1), Y \sim \chi^2(n)$ , 则随机变量
-
+\noindent\textbf{3.} 选 C。设 $Z\sim N(0,1)$、$V\sim\chi^2(n)$ 且相互独立，$X\overset d=Z/\sqrt{V/n}$。由于 $Z^2\sim\chi^2(1)$，
 \[
-t = \frac {X}{\sqrt {\frac {Y}{n}}} \sim t (n)
+ X^{-2}\overset d=\frac{V/n}{Z^2/1}\sim F(n,1).
 \]
+零分母事件概率为零。
 
-并且
-
-\[
-\frac {(n - 1) S ^ {2}}{\sigma^ {2}} \sim \chi^ {2} (n - 1)
-\]
-
-又
-
-\[
-\frac {\overline {{{X}}} - \mu}{\sqrt {\frac {1}{n} \sigma}} \sim N (0, 1)
-\]
-
-从而
-
-\[
-\frac {\frac {\overline {{X}} - \mu}{\sqrt {\frac {1}{n} \sigma}}}{\sqrt {\frac {1}{\sigma^ {2}} \sum_ {i = 1} ^ {n} (X _ {i} - \overline {{X}}) ^ {2} / (n - 1)}} = \frac {\overline {{X}} - \mu}{S _ {2} / \sqrt {n - 1}} \sim t (n - 1)
-\]
-
-3. 答案是：(C).
-
-分析 本题主要考查随机变量中的“t 分布”与“F 分布”.
-
-由题设, 可知若 $X_{1} \sim N(0,1)$ , $X_{2} \sim \chi^{2}(n)$ . 则
-
-\[
-X = \frac {X _ {1}}{\sqrt {X _ {2} / n}} \sim t (n)
-\]
-
-而
-
-\[
-Y = \frac {1}{X ^ {2}} = \frac {X _ {2} / n}{X _ {1} ^ {2}}
-\]
-
-这里的 $X_{1}^{2}\sim \chi^{2}(1)$ ，而 $X_{2}\sim \chi^{2}(n)$ ，因此
-
-\[
-Y = \frac {1}{X ^ {2}} \sim F (n, 1)
-\]
-
-故选择(C).
-
-4. 答案是: (C).
-
-分析 本题主要考查“正态分布分位数”的有关概念.
-
-由题设, 可知 $u_{a}$ 满足
-
-\[
-P (X > u _ {\alpha}) = \alpha
-\]
-
-可见,若要
-
-\[
-P (| X | <   x) = \alpha
-\]
-
-即
-
-\[
-P (| X | \geqslant x) = 1 - \alpha
-\]
-
-而
-
-\[
-P (X > x) = \frac {1 - \alpha}{2}
-\]
-
-因此
-
-\[
-x = u _ {\frac {1 - \alpha}{2}}
-\]
-
-故选择(C).
+\noindent\textbf{4.} 选 C。$P(|X|<x)=2\Phi(x)-1=\alpha$，故 $\Phi(x)=(1+\alpha)/2$。按 $P(X>u_\beta)=\beta$ 的约定，$x=u_{(1-\alpha)/2}$。
 
 \section*{（三）解答题}
 
-1. 解 要求概率满足条件 $P\{1.4 < \bar{X} < 5.4\} \geqslant 0.95$ 的 $n$ , 必须知道 $\bar{X}$ 的分布, 而 $\frac{\bar{X} - \mu}{\sigma / \sqrt{n}} \sim N(0,1)$ , 由此即可导出结果.
-
-对于本题, 则有 $\frac{\bar{X}-3.4}{6/\sqrt{n}}\sim N(0,1)$ .
-
-于是
-
+\noindent\textbf{1.} $\bar X\sim N(3.4,36/n)$，从而
 \[
-P \{1. 4 <   \bar {X} <   5. 4 \} = P \{- 2 <   \bar {X} - 3. 4 <   2 \}
+ P(1.4<\bar X<5.4)=2\Phi(\sqrt n/3)-1.
+\]
+要求 $n\geq9z_{0.975}^2\approx34.5731$，故最小样本容量为35。注意双侧概率0.95应查下侧0.975分位数。
+
+\noindent\textbf{2.} 题中 $\lambda$ 是指数分布的尺度参数，$E X=\lambda$、$D X=\lambda^2$。因而 $E\hat\lambda_1=\lambda$、$D\hat\lambda_1=\lambda^2/n$。令 $M=\min_iX_i$，对 $x\geq0$，
+\[
+ P(M>x)=\prod_iP(X_i>x)=e^{-nx/\lambda}.
+\]
+于是 $nM$ 仍服从尺度为 $\lambda$ 的指数分布，$E\hat\lambda_2=\lambda$、$D\hat\lambda_2=\lambda^2$。当 $n>1$ 时，两估计量均无偏，但 $\hat\lambda_1$ 方差更小，故更有效。进一步，$\hat\lambda_1$ 依概率收敛于 $\lambda$；$\hat\lambda_2$ 的分布不随 $n$ 改变，因而不相合。
+
+\noindent\textbf{3.} 令 $I_i=(X_{2i}-X_{2i-1})^2$。它等于1当且仅当这一对伯努利观测不同，概率为 $2(0.4)(0.6)=0.48$。各对互不重叠，故 $I_i$ 独立同分布，$K=\sum_iI_i\sim B(100,0.48)$。精确结果为
+\[
+ P(K\leq58)=\sum_{k=0}^{58}\binom{100}{k}0.48^k0.52^{100-k}
+ \approx 0.98227197.
+\]
+连续性校正的正态近似为 $\Phi((58.5-48)/\sqrt{24.96})$。精确值可由首项 $p_0=0.52^{100}$ 及递推 $p_{k+1}/p_k=(100-k)0.48/((k+1)0.52)$ 计算，不必将近似当成等式。
+
+\noindent\textbf{4.} 原题极限下标误为 $x\to\infty$，应为 $n\to\infty$（固定实数 $x$）。设 $M_n=\max_iX_i$，单个观测的分布函数在 $0\leq t\leq1$ 上为 $t^2$，故 $P(M_n\leq t)=t^{2n}$。于是
+\[
+ F_n(x)=
+ \begin{cases}
+ 0,&x<0,\\
+ 1-(1-x/n)^{2n},&0\leq x<n,\\
+ 1,&x\geq n.
+ \end{cases}
+\]
+固定 $x\geq0$，当 $n$ 充分大时，$(1-x/n)^{2n}\to e^{-2x}$；负半轴恒为0。因此极限是速率2的指数分布函数，$Y_n\xrightarrow{d}\operatorname{Exp}(2)$。本题是分布收敛，不能从中直接推出依概率收敛。
+
+\noindent\textbf{5.} 记 $W_i=X_i^2$，则 $E W_i=\alpha_2$，$D W_i=\alpha_4-\alpha_2^2=:v$。若 $v>0$，
+\[
+ \frac{\sqrt n(Z_n-\alpha_2)}{\sqrt v}\xrightarrow{d}N(0,1),
+ \qquad Z_n\text{近似服从 }N(\alpha_2,v/n).
+\]
+若 $v=0$，$W_i=\alpha_2$ 几乎处处成立，$Z_n$ 为常量，不能作非退化正态标准化。
+
+\noindent\textbf{6.} 设总体为 $N(\mu,\sigma^2)$，$\sigma>0$。两组均值独立，分别服从 $N(\mu,\sigma^2/6)$、$N(\mu,\sigma^2/3)$，故 $\sqrt2(Y_1-Y_2)/\sigma\sim N(0,1)$。正态样本均值与修正方差独立，且第一组与第二组独立，所以分子与 $S^2$ 独立。又 $2S^2/\sigma^2\sim\chi^2(2)$，故
+\[
+ Z=\frac{\sqrt2(Y_1-Y_2)/\sigma}{\sqrt{(2S^2/\sigma^2)/2}}\sim t(2).
 \]
 
+\noindent\textbf{7.} 设 $S_c^2=\sum_{i=1}^n(X_i-\bar X)^2/(n-1)$ 为修正样本方差。因 $X_{n+1}-\bar X\sim N(0,\sigma^2(1+1/n))$，且与 $S_c^2$ 独立，
 \[
-P \{| \bar {X} - 3. 4 | <   2 \} = P \left\{\frac {| \bar {X} - 3 . 4 |}{6} \sqrt {n} <   \frac {2 \sqrt {n}}{6} \right\}
+ T_c=\sqrt{\frac n{n+1}}\frac{X_{n+1}-\bar X}{S_c}\sim t(n-1).
 \]
-
+若题中的样本方差采用本章二阶中心矩 $\widetilde S^2=\sum_i(X_i-\bar X)^2/n$，则
 \[
-= 2 \Phi \left(\frac {\sqrt {n}}{3}\right) - 1 \geqslant 0. 9 5
+ T=\sqrt{\frac n{n-1}}\,T_c,\qquad
+ \sqrt{\frac{n-1}{n}}T\sim t(n-1).
 \]
+故按原章对未修正样本方差的定义，应给出缩放后的 $t$ 分布；只有分母是修正标准差时，原统计量才直接服从 $t(n-1)$。两种记号必须区分。
 
-故
-
+\noindent\textbf{8.} 根据两组样本及现存参考解答，此处计算的是两组均值之差（若题面漏写横线，按此修订）。$\bar X\sim N(20,3/10)$、$\bar Y\sim N(20,3/15)$，且独立，因此 $\bar X-\bar Y\sim N(0,1/2)$。所求为
 \[
-\Phi \left(\frac {\sqrt {n}}{3}\right) \geqslant 0. 9 7 5
+ P(|\bar X-\bar Y|>0.3)=2[1-\Phi(0.3\sqrt2)]\approx0.6714.
 \]
+原值0.6744来自先将标准化数粗略舍入至0.42；保留更多有效数字可减少舍入误差。
 
-由此得
-
+\noindent\textbf{9.} 设 $U\sim\chi^2(n_1)$、$V\sim\chi^2(n_2)$ 独立，则 $X\overset d=(U/n_1)/(V/n_2)$，故
 \[
-\frac {\sqrt {n}}{3} \geqslant 1. 9 6
+ X^{-1}\overset d=\frac{V/n_2}{U/n_1}\sim F(n_2,n_1).
 \]
-
-即
-
+明确采用上侧分位数 $F_\alpha(r,s)$，即 $P(W>F_\alpha(r,s))=\alpha$。设 $a=F_{1-\alpha}(n_1,n_2)$，由连续性，
 \[
-n \geqslant (1. 9 6 \times 3) ^ {2} \approx 3 4. 5 7
+ P(X^{-1}>1/a)=P(X<a)=\alpha.
 \]
+因此 $F_\alpha(n_2,n_1)=1/a$，即题设倒数关系成立。
 
-所以 $n$ 至少应取35.
-
-2. 解 我们是在无偏估计量中比较有效性的, 因此首先验证两个估计量 $\hat{\lambda}_{1}$ 与 $\hat{\lambda}_{2}$ 的无偏性.
-
-由于总体 $X$ 服从参数为 $\lambda^{-1}$ 的指数分布，有 $E(X) = (\lambda^{-1})^{-1} = \lambda$ 。而 $E(\hat{\lambda}_1) = E(\bar{X}) = \lambda$ 。为计算 $E(\hat{\lambda}_2)$ ，需先求出 $\hat{\lambda}_2$ 的分布：
-
+\noindent\textbf{10.} 由定义，$X\overset d=Z/\sqrt{V/n}$，其中 $Z\sim N(0,1)$、$V\sim\chi^2(n)$ 独立。平方后
 \[
-\begin{array}{r l} P \{\hat {\lambda} _ {2} \leqslant x \} & = 1 - P \{\hat {\lambda} _ {2} > x \} = 1 - P \{n \cdot \min (X _ {1}, X _ {2}, \dots , X _ {n}) > x \} \\ & = 1 - P \left\{\min (X _ {1}, X _ {2}, \dots , X _ {n}) > \frac {x}{n} \right\} \\ & = 1 - P \left\{X _ {1} > \frac {x}{n} \right\} \cdot P \left\{X _ {2} > \frac {x}{n} \right\} \cdot \dots \cdot P \left\{X _ {n} > \frac {x}{n} \right\} \\ & = 1 - (\mathrm{e} ^ {- \frac {1}{\lambda} \cdot \frac {x}{n}}) ^ {n} = 1 - \mathrm{e} ^ {- \frac {x}{\lambda}} (x > 0) \end{array}
+ X^2\overset d=\frac{Z^2/1}{V/n}\sim F(1,n).
 \]
+自由度的次序不可颠倒。
 
-从计算看出， $\hat{\lambda}_2$ 服从参数为 $\frac{1}{\lambda}$ 的指数分布， $E(\hat{\lambda}_2) = \left(\frac{1}{\lambda}\right)^{-1} = \lambda$ 。
-
+\noindent\textbf{11.} 令 $W_i=X_i+X_{n+i}$，$i=1,\ldots,n$。各组互不重叠，因此 $W_i$ 独立同分布于 $N(2\mu,2\sigma^2)$，且 $\bar W=2\bar X$。题中 $Y=\sum_i(W_i-\bar W)^2$。于是
 \[
-D (\hat {\lambda} _ {1}) = D (\bar {X}) = \frac {1}{n} D (X) = \frac {\lambda^ {2}}{n}
+ \frac{Y}{2\sigma^2}\sim\chi^2(n-1),
+ \qquad E Y=2(n-1)\sigma^2.
 \]
-
-\[
-D (\hat {\lambda} _ {2}) = \left(\frac {1}{\lambda}\right) ^ {- 2} = \lambda^ {2}
-\]
-
-由于 $n > 1$ ，故 $D(\hat{\lambda}_1) < D(\hat{\lambda}_2)$ ，即 $\hat{\lambda}_1$ 比 $\hat{\lambda}_2$ 有效.
-
-3. 解 由简单随机样本的性质可知, $X_{1}, X_{2}, \cdots, X_{200}$ 相互独立且与 $X$ 同分布, 因此 $X_{2} - X_{1}, X_{4} - X_{3}, \cdots, X_{200} - X_{199}$ 也相互独立同分布, 它们的平方也相互独立同分布, 其期望和方差都存在, 因此可以应用中心极限定理计算所求概率.
-
-令 $Y_{i}=X_{2i}-X_{2i-1}\quad(i=1,2,\cdots,100)$ . $Y_{i}$ 与 $Y_{i}^{2}$ 的分布分别表示如下：
-
-% 原表结构：<table><tr><td><eq>Y_i</eq></td><td>-1</td><td>0</td><td>1</td></tr><tr><td>P</td><td>0.24</td><td>0.52</td><td>0.24</td></tr><tr><td colspan="4"></td></tr><tr><td><eq>Y_i^2</eq></td><td colspan="2">0</td><td>1</td></tr><tr><td>P</td><td colspan="2">0.52</td><td>0.48</td></tr></table>
-\par\textbf{[表格待核]}\par
-\noindent $Y_i$ \quad\textbar\quad -1 \quad\textbar\quad 0 \quad\textbar\quad 1\par
-\noindent P \quad\textbar\quad 0.24 \quad\textbar\quad 0.52 \quad\textbar\quad 0.24\par
-\noindent \par
-\noindent $Y_i^2$ \quad\textbar\quad 0 \quad\textbar\quad 1\par
-\noindent P \quad\textbar\quad 0.52 \quad\textbar\quad 0.48\par
-
-\[
-E \left(Y _ {i} ^ {2}\right) = 0. 4 8 \quad D \left(Y _ {i} ^ {2}\right) = 0. 2 4 9 6 \quad (i = 1, \dots , 1 0 0)
-\]
-
-由于随机变量 $Y_{1}^{2}, \cdots, Y_{100}^{2}$ 数量较大, 因此它们的和近似服从正态分布, 且 $E\left(\sum_{i=1}^{100} Y_{i}^{2}\right) =$ 
-
-48, $D\left(\sum_{i=1}^{100} Y_i^2\right) = 24.96$ , 于是有
-
-\[
-P \left\{\sum_ {i = 1} ^ {1 0 0} Y _ {i} ^ {2} \leqslant 5 8 \right\} \approx \Phi \left(\frac {5 8 - 4 8}{\sqrt {2 4 . 9 6}}\right) = \Phi (2) = 0. 9 7 7 3
-\]
-
-注意 (1) 由于独立同分布的 0—1 分布之和服从二项分布. 因此 $\sum_{i=1}^{100} Y_i^2$ 服从参数 $n = 100$ , $p = 0.48$ 的二项分布. 该题亦可应用二项分布以正态分布为极限分布的棣莫弗—拉普拉斯定理进行计算. 结果与上面用列维—林德伯格独立同分布中心极限定理完全一致.
-
-(2) 中心极限定理的使用, 主要是弄清定理的条件: 1) 大量随机变量相互独立同分布, 2) 各随机变量期望方差存在, 或者是 1) 一个随机变量服从二项分布, 2) 二项分布中参数 $n$ 比较大.
-
-4. 证 由题设知总体 $X$ 的分布函数为
-
-\[
-G (x) = P \{X \leqslant x \} = \int_ {- \infty} ^ {x} p (t) \mathrm{d} t = \left\{ \begin{array}{l l} 0 & x <   0 \\ x ^ {2} & 0 \leqslant x <   1 \\ 1 & 1 \leqslant x \end{array} \right.
-\]
-
-所以 $Y_{n}$ 的分布函数
-
-\[
-\begin{array}{r l} {F _ {n} (x) = P \left\{Y _ {n} \leqslant x \right\} = P \left\{n \left[ 1 - \max (X _ {1}, X _ {2}, \dots , X _ {n}) \right] \leqslant x \right\}} \\ & {= P \left\{\max (X _ {1}, X _ {2}, \dots , X _ {n}) \geqslant 1 - \frac {x}{n} \right\}} \\ & {= 1 - P \left\{\max (X _ {1}, X _ {2}, \dots , X _ {n}) <   1 - \frac {x}{n} \right\}} \\ & {= 1 - P \left\{X _ {1} <   1 - \frac {x}{n}, X _ {2} <   1 - \frac {x}{n}, \dots , X _ {n} <   1 - \frac {x}{n} \right\}} \\ & {= 1 - \left[ P \left\{X <   1 - \frac {x}{n} \right\} \right] ^ {n}} \\ & {= \left\{ \begin{array}{l l} {0} & {1 - \frac {x}{n} \geqslant 1, \quad \text {即} x \leqslant 0} \\ {1 - \left(1 - \frac {x}{n}\right) ^ {2 n}} & {0 \leqslant 1 - \frac {x}{n} <   1, \quad \text {即} 0 <   x \leqslant n} \\ {1} & {1 - \frac {x}{n} <   0, \quad \text {即} n <   x} \end{array} \right.} \end{array}
-\]
-
-故
-
-\[
-\lim _ {x \rightarrow \infty} F _ {n} (x) = \left\{\begin{array}{l l}0&x \leqslant 0\\1 - e ^ {- 2 x}&x > 0\end{array}\right.
-\]
-
-即 $Y_{n}$ 的分布函数 $F_{n}(x)$ 以参数为2的指数分布函数为其极限分布.
-
-注意 （1）本题证明仅需知道如何寻求 $\max(X_{1}, X_{2}, \cdots, X_{n})$ 的分布函数及应用 $\lim_{x \to \infty} \left(1 + \frac{1}{x}\right)^{x} = e$ 即可，其中 $X_{1}, X_{2}, \cdots, X_{n}$ 为相互独立且同分布的随机变量.
-
-(2) 考生务必记住, 简单随机样本即为一组相互独立且与总体 $X$ 具有相同分布的随机变量.
-
-5. 证 依题意 $x_{1}, x_{2}, \cdots, x_{n}$ 独立且同分布, 可知 $x_{1}^{2}, x_{2}^{2}, \cdots, x_{n}^{2}$ 也独立且同分布并有
-
-\[
-E (x _ {i} ^ {2}) = \alpha_ {2}
-\]
-
-\[
-D (x _ {i} ^ {2}) = E (x _ {i} ^ {4}) - (E (x _ {i} ^ {2})) ^ {2} = \alpha_ {4} - \alpha_ {2} ^ {2}
-\]
-
-由中心极限定理
-
-\[
-V _ {n} = \frac {\sum_ {i = 1} ^ {n} x _ {i} ^ {2} - n \alpha_ {2}}{\sqrt {n (\alpha_ {4} - \alpha_ {2} ^ {2})}} = \frac {\frac {1}{n} \sum_ {i = 1} ^ {n} x _ {i} ^ {2} - \alpha_ {2}}{\sqrt {(\alpha_ {4} - \alpha_ {2} ^ {2}) / n}} = \frac {Z _ {n} - \alpha_ {2}}{\sqrt {(\alpha_ {4} - \alpha_ {2} ^ {2}) / n}}
-\]
-
-的极限分布是标准正态分布, 所以当 $n$ 充分大时 $V_{n}$ 近似服从标准正态分布, 从而 $Z_{n} = \sqrt{\frac{\alpha_{4} - \alpha_{2}^{2}}{n}} \cdot V_{n} + \alpha_{2}$ 近似服从参数为 $\mu = \alpha_{2}, \sigma^{2} = \frac{\alpha_{4} - \alpha_{2}^{2}}{n}$ 的正态分布.
-
-6. 证 记 $D(X) = \sigma^2$ (未知). 易见 $E(Y_1) = E(Y_2), D(Y_1) = \sigma^2 / 6, D(Y_2) = \sigma^2 / 3$ . 由于 $Y_1$ 和 $Y_2$ 独立, 可见
-
-\[
-E (Y _ {1} - Y _ {2}) = 0
-\]
-
-\[
-D (Y _ {1} - Y _ {2}) = \frac {\sigma^ {2}}{6} + \frac {\sigma^ {2}}{3} = \frac {\sigma^ {2}}{2}
-\]
-
-从而
-
-\[
-U = \frac {Y _ {1} - Y _ {2}}{\sigma / \sqrt {2}} \sim N (0, 1)
-\]
-
-由正态总体样本方差的性质,知
-
-\[
-\chi^ {2} = \frac {2 S ^ {2}}{\sigma^ {2}}
-\]
-
-服从自由度为 2 的 $\chi^{2}$ 分布.
-
-由于 $Y_{1}$ 与 $Y_{2}, Y_{1}$ 与 $S^{2}, Y_{2}$ 与 $S^{2}$ 独立, 可见 $Y_{1}-Y_{2}$ 与 $S^{2}$ 独立.
-
-于是,由服从 t 分布随机变量的结构知
-
-\[
-Z = \frac {\sqrt {2} (Y _ {1} - Y _ {2})}{S} = \frac {U}{\sqrt {\frac {\chi^ {2}}{2}}}
-\]
-
-服从自由度为2的 $t$ 分布.
-
-7. 解 因为 $x_{n+1} \sim N(\mu, \sigma^2)$ , $\bar{x} \sim N\left(\mu, \frac{\sigma^2}{n}\right)$ , 所以
-
-\[
-x _ {n + 1} - \bar {x} \sim N \left(0, \frac {n + 1}{n} \sigma^ {2}\right)
-\]
-
-因此
-
-\[
-\frac {x _ {n + 1} - \bar {x}}{\sigma \sqrt {\frac {n + 1}{n}}} \sim N (0, 1)
-\]
-
-又因 $\frac{(n - 1)\tilde{S}^2}{\sigma^2}\sim \chi^2 (n - 1)$ ，且 $\tilde{S}^2$ 与 $x_{n + 1} - \overline{x}$ 独立，故
-
-\[
-T = \frac {\frac {x _ {n + 1} - \bar {x}}{\sigma \sqrt {\frac {n + 1}{n}}}}{\sqrt {\frac {(n - 1) \tilde {S} ^ {2}}{\sigma^ {2} (n - 1)}}} = \frac {x _ {n + 1} - \bar {x}}{\tilde {S}} \sqrt {\frac {n}{n + 1}} \sim t (n - 1)
-\]
-
-即 T 服从 n-1 个自由度的 t 分布.
-
-8. 解 因为 $x_{1}, \cdots, x_{10}; y_{1}, \cdots, y_{15}$ 独立且都服从 $N(20,3)$ 分布, 所以
-
-\[
-\bar {x} = \frac {1}{1 0} \sum_ {i = 1} ^ {1 0} x _ {i} \sim N \left(2 0, \frac {3}{1 0}\right) \quad \bar {y} = \frac {1}{1 5} \sum_ {i = 1} ^ {1 5} y _ {i} \sim N \left(2 0, \frac {3}{1 5}\right)
-\]
-
-且两者独立,于是
-
-\[
-\bar {x} - \bar {y} \sim N \left(0, \frac {1}{2}\right)
-\]
-
-\[
-\begin{array}{r l} P \{| \bar {x} - \bar {y} | > 0. 3 \} & = P \left\{\frac {| \bar {x} - \bar {y} |}{\sqrt {1 / 2}} > \frac {0 . 3}{\sqrt {1 / 2}} \right\} \\ & = P \left\{\frac {| \bar {x} - \bar {y} |}{\sqrt {1 / 2}} > 0. 3 \sqrt {2} \right\} = 1 - P \left\{\frac {| \bar {x} - \bar {y} |}{\sqrt {1 / 2}} <   0. 4 2 \right\} \\ & = 2 [ 1 - \Phi (0. 4 2) ] = 2 [ 1 - 0. 6 6 2 8 ] = 0. 6 7 4 4 \end{array}
-\]
-
-9. 证 (1) 因 $X \sim F(n_1, n_2)$ , 故可设 $X = \frac{n_1}{\frac{V}{n_2}}$ , 其中 $U \sim \chi^2(n_1), V \sim \chi^2(n_2)$ , 且 $U$ 与 $V$ 相互独立, 于是 $\frac{1}{X} = \frac{\frac{V}{n_2}}{\frac{U}{n_1}}$ , 由 $F$ 分布之定义知 $Y = \frac{1}{X} \sim F(n_2, n_1)$ .
-
-(2) 由上侧 $\alpha$ 分位数的定义知
-
-\[
-P \{X \geqslant F _ {1 - \alpha} (n _ {1}, n _ {2}) \} = 1 - \alpha
-\]
-
-\[
-P \left\{\frac {1}{X} \leqslant \frac {1}{F _ {1 - \alpha} (n _ {1} , n _ {2})} \right\} = 1 - \alpha
-\]
-
-即
-
-\[
-\begin{array}{l} P \left\{Y \leqslant \frac {1}{F _ {1 - \alpha} (n _ {1} , n _ {2})} \right\} = 1 - \alpha \\ 1 - P \left\{Y > \frac {1}{F _ {1 - \alpha} (n _ {1} , n _ {2})} \right\} = 1 - \alpha \\ P \left\{Y > \frac {1}{F _ {1 - \alpha} (n _ {1} , n _ {2})} \right\} = \alpha \end{array}
-\]
-
-而 $P\{Y \geqslant F_{\alpha}(n_2, n_1)\} = \alpha$ . 又 $Y$ 为连续型随机变量, 故
-
-\[
-P \left\{Y \geqslant \frac {1}{F _ {1 - \alpha} (n _ {1} , n _ {2})} \right\} = \alpha
-\]
-
-从而 $F_{\alpha}(n_2,n_1) = \frac{1}{F_{1 - \alpha}(n_1,n_2)}$ ，即 $F_{1 - \alpha}(n_1,n_2) = \frac{1}{F_\alpha(n_2,n_1)}.$ 
-
-10. 证 因 $X \sim t(n)$ , 由 $t$ 分布之定义, 故可设 $X = \frac{U}{\sqrt{V / n}}$ , 其中 $U \sim N(0,1), V \sim \chi^2(n)$ , 且 $U$ 与 $V$ 独立, 于是 $U^2 \sim \chi^2(1), X^2 = \frac{U^2}{V / n} = \frac{U^2 / 1}{V / n}$ , 由 $F$ 分布之定义知 $X^2 \sim F(1, n)$ .
-
-11. 解 方法1 考虑 $(x_{1}+x_{n+1}),(x_{2}+x_{n+2}),\cdots,(x_{n}+x_{2n})$ ，将其视为取自总体 $N(2\mu,2\sigma^{2})$ 的简单随机样本，则其样本均值为 $\frac{1}{n}\sum_{i=1}^{n}(x_{i}+x_{n+i})=\frac{1}{n}\sum_{i=1}^{2n}x_{i}=2\bar{x}$ ，样本方差为 $\frac{1}{n-1}Y$ 。由于 $E\left(\frac{1}{n-1}Y\right)=2\sigma^{2}$ ，所以 $E(Y)=(n-1)(2\sigma^{2})=2(n-1)\sigma^{2}$ 。
-
-方法2 记
-
-\[
-\bar {x} ^ {\prime} = \frac {1}{n} \sum_ {i = 1} ^ {n} x _ {i} \quad \bar {x} ^ {\prime \prime} = \frac {1}{n} \sum_ {i = 1} ^ {n} x _ {n + i}
-\]
-
-显然有 $2\overline{x} = \overline{x}' + \overline{x}''$ ，因此
-
-\[
-\begin{array}{r l} E (Y) & = E \left[ \sum_ {i = 1} ^ {n} (x _ {i} + x _ {n + i} - 2 \bar {x}) ^ {2} \right] = E \left\{\sum_ {i = 1} ^ {n} [ (x _ {i} - \bar {x} ^ {\prime}) + (x _ {n + i} - \bar {x} ^ {\prime \prime}) ] ^ {2} \right\} \\ & = E \left\{\sum_ {i = 1} ^ {n} (x _ {i} - \bar {x} ^ {\prime}) ^ {2} + 2 [ (x _ {i} - \bar {x} ^ {\prime}) (x _ {n + i} - \bar {x} ^ {\prime \prime}) + (x _ {n + i} - \bar {x} ^ {\prime \prime}) ^ {2} ] \right\} \\ & = E \left[ \sum_ {i = 1} ^ {n} (x _ {i} - \bar {x} ^ {\prime}) ^ {2} \right] + 0 + E \left[ \sum_ {i = 1} ^ {n} (x _ {n + i} - \bar {x} ^ {\prime \prime}) ^ {2} \right] \\ & = (n - 1) \sigma^ {2} + (n - 1) \sigma^ {2} = 2 (n - 1) \sigma^ {2} \end{array}
-\]
+也可不使用正态性：由中心平方和恒等式，$E Y=n(2\sigma^2)-n(2\sigma^2/n)=2(n-1)\sigma^2$。后一路径仅要求独立同分布及有限方差。
 
 \chapter{参数估计}
 
