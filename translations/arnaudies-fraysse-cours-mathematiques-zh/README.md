@@ -1,0 +1,12 @@
+# Arnaudiès–Fraysse《数学教程》四卷（中文重构）
+
+原著：Jean-Marie Arnaudiès、Henri Fraysse，Dunod。以用户提供的法文 MinerU Markdown 为核对依据，不将 OCR 直接当作中文主稿。每卷仅集中维护一份 main.tex；保留原章节及习题编号，所有公式采用 LaTeX，使用 ElegantBook 和 XeLaTeX。当前为未定稿。
+
+| 卷 | 原书名 | ISBN | 中文主稿 | 已写完整编号题 |
+|---|---|---|---|---:|
+| 1 | Algèbre | 2-04-016450-2 | [代数](vol1/main.tex) | 8 |
+| 2 | Analyse | 2-04-016501-0 | [分析](vol2/main.tex) | 5 |
+| 3 | Compléments d'analyse | 2-04-016525-8 | [分析补编](vol3/main.tex) | 3 |
+| 4 | Algèbre bilinéaire et géométrie | 2-04-016550-9 | [双线性代数与几何](vol4/main.tex) | 6 |
+
+[进度、勘误和来源定位](progress.md)。编译：在各卷目录运行 `xelatex -halt-on-error main.tex` 两次，需安装 ElegantBook 与中文字体；实际编译尚未验收。后续直接续写主稿，不新增分批章节文件。
