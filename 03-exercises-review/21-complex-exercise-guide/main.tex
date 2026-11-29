@@ -3742,9 +3742,293 @@ f(\tau)e^{-(x-\tau)^2/(4a^2t)}\,\mathrm d\tau}.
 并在 $t\downarrow0$ 构成近似恒等核，因此 $u(\cdot,t)\to f$ 一致收敛。
 对 $t>0$ 可在积分内微分，直接验证 $u_t=a^2u_{xx}$；$K_t$ 及其空间导数属于 $L^1$，卷积保持无穷远衰减，故题设边界条件成立。
 
-\setcounter{chapter}{7}
-\chapter{拉普拉斯变换专项}
-\section{例8.15：半直线上的波动方程}
+\chapter{拉普拉斯变换}
+% 对应 source.md 第6495行起；原例8.15保留。
+\section{单边 Laplace 变换及适用条件}
+本章对定义于 $t\ge0$ 的分段连续函数采用
+\[
+F(s)=\mathcal L[f](s)=\int_0^\infty e^{-st}f(t)\,\mathrm dt.
+\]
+若 $|f(t)|\le Me^{ct}$ 对充分大的 $t$ 成立，则在 $\operatorname{Re}s>c$ 绝对收敛并解析。涉及冲激时采用因果分布约定，积分从 $0^-$ 开始，故 $\mathcal L[\delta]=1$；对普通函数的经典导数则使用右极限初值。
+在相应正则性和增长条件下，
+\[
+\begin{aligned}
+\mathcal L[f^{(n)}]&=s^nF(s)-\sum_{k=0}^{n-1}s^{n-1-k}f^{(k)}(0+),\\
+\mathcal L[t^mf]&=(-1)^m F^{(m)}(s),\\
+\mathcal L[e^{at}f(t)]&=F(s-a),\\
+\mathcal L[H(t-b)f(t-b)]&=e^{-bs}F(s)\quad(b\ge0),\\
+\mathcal L[f*g]&=F(s)G(s).
+\end{aligned}
+\]
+这里卷积为 $\int_0^t f(\tau)g(t-\tau)\,\mathrm d\tau$。
+逆变换的解析表达式须指定收敛半平面和所用解析分支；不把不同分支或不同支撑条件的逆变换混用。
+
+\section{典型题分析：例8.1--8.16}
+\paragraph{例8.1　四种 Laplace 变换}
+(1) 由 $\delta(t)\cos t=\delta(t)$，
+\[
+\mathcal L[\delta(t)\cos t-H(t)\sin t]
+=1-\frac1{s^2+1}=\frac{s^2}{s^2+1},\quad\operatorname{Re}s>0.
+\]
+(2) $|\sin t|$ 的周期为 $\pi$，对 $\operatorname{Re}s>0$ 按周期分段求和：
+\[
+\mathcal L[|\sin t|]
+=\frac{\int_0^\pi e^{-st}\sin t\,\mathrm dt}{1-e^{-\pi s}}
+=\frac{1+e^{-\pi s}}{(1+s^2)(1-e^{-\pi s})}
+=\frac{\coth(\pi s/2)}{1+s^2}.
+\]
+(3) 题面中的 $s$ 为多余识别字符，按原解的 $te^{-at}\cos(bt)\sinh(ct)$ 计算。
+令 $q_\pm=s+a\pm c$，将双曲正弦拆成两指数，再用乘 $t$ 的性质：
+\[
+\mathcal L[te^{-at}\cos(bt)\sinh(ct)]
+=\frac12\left[
+\frac{q_-^2-b^2}{(q_-^2+b^2)^2}
+-\frac{q_+^2-b^2}{(q_+^2+b^2)^2}\right].
+\]
+实参数下 $\operatorname{Re}s>|c|-a$ 为充分收敛条件。
+(4) 令 $\tau=t-2$，则
+\[
+\mathcal L[t^2H(t-2)]=e^{-2s}\int_0^\infty
+(\tau^2+4\tau+4)e^{-s\tau}\,\mathrm d\tau
+=e^{-2s}\left(\frac2{s^3}+\frac4{s^2}+\frac4s\right).
+\]
+\paragraph{例8.2　除以时间变量的变换及 Frullani 型积分}
+原题只要求 $f$ 存在 Laplace 变换，不足以保证 $f(t)/t$ 在零点附近可积。
+须另假定 $\int_0^1|f(t)|/t\,\mathrm dt<\infty$。
+对 $\operatorname{Re}s>c$，沿水平射线积分，Fubini 定理给出
+\[
+\int_0^\infty F(s+u)\,\mathrm du
+=\int_0^\infty e^{-st}f(t)
+\left(\int_0^\infty e^{-ut}\,\mathrm du\right)\mathrm dt
+=\mathcal L[f(t)/t](s).
+\]
+其他积分路径须留在解析半平面并满足无穷远端极限一致，不能仅凭路径在半平面内便断言成立。
+(i) 由 $\mathcal L[e^{-3t}\sin2t]=2/[(s+3)^2+4]$，
+在实 $s>0$ 上积分并解析延拓，得
+\[
+\mathcal L\left[\int_0^t\frac{e^{-3\tau}\sin2\tau}{\tau}\,\mathrm d\tau\right]
+=\frac1s\arctan\frac2{s+3}.
+\]
+(ii) 假定 $a,m>0$ 且 $b,n$ 为实数。对差值应用上述公式，令 $s=0$：
+\[
+\begin{aligned}
+\int_0^\infty\frac{e^{-at}\cos bt-e^{-mt}\cos nt}{t}\,\mathrm dt
+&=\int_0^\infty\left[
+\frac{u+a}{(u+a)^2+b^2}-\frac{u+m}{(u+m)^2+n^2}\right]\mathrm du\\
+&=\frac12\log\frac{m^2+n^2}{a^2+b^2}.
+\end{aligned}
+\]
+零点附近的常数项相消，无穷远处指数衰减，故该差值积分绝对收敛。
+\paragraph{例8.3　非零积分起点的两重原函数}
+设 $f$ 在所需有限区间可积，在正半轴满足变换条件。
+令 $G(t)=\int_a^t f(\tau)\,\mathrm d\tau$，
+$J(t)=\int_a^t G(\tau)\,\mathrm d\tau$，则 $J''=f$。
+初值 $J'(0)=\int_a^0 f(\tau)\,\mathrm d\tau$，
+$J(0)=\int_a^0\int_a^v f(\tau)\,\mathrm d\tau\,\mathrm dv$。
+对 $J''=f$ 作变换，得
+\[
+\boxed{\mathcal L[J]=\frac{F(s)}{s^2}
++\frac1{s^2}\int_a^0 f(\tau)\,\mathrm d\tau
++\frac1s\int_a^0\int_a^v f(\tau)\,\mathrm d\tau\,\mathrm dv}.
+\]
+若 $a=0$，两项初值恰为零；若 $a>0$，积分采用有向积分。
+\paragraph{例8.4　时间乘幂与高阶导数}
+设 $m\ge n\ge1$ 为整数，$f$ 及其导数满足相应变换条件。
+由于
+\[
+\mathcal L[f^{(n)}]=s^nF-\sum_{j=0}^{n-1}s^{n-1-j}f^{(j)}(0+),
+\]
+右端的初值多项式次数至多 $n-1$，求 $m$ 阶导数后消失。因此
+\[
+\boxed{\mathcal L[t^mf^{(n)}(t)]=(-1)^m
+\frac{\mathrm d^m}{\mathrm ds^m}[s^nF(s)]}.
+\]
+另一方面，$t^mf(t)$ 在 $t=0+$ 的 $0$ 至 $n-1$ 阶导数均为零，故
+\[
+\boxed{\mathcal L[(t^mf(t))^{(n)}]=s^n(-1)^m F^{(m)}(s)}.
+\]
+两式的求导与乘幂次序不同，一般不能互换。
+\paragraph{例8.5　伸缩与延迟的组合}
+对 $a>0,b\ge0$，置 $\tau=at-b$，则
+\[
+\begin{aligned}
+\mathcal L[f(at-b)H(at-b)]
+&=\int_{b/a}^\infty e^{-st}f(at-b)\,\mathrm dt\\
+&=\frac{e^{-bs/a}}a F(s/a).
+\end{aligned}
+\]
+题面指数 $e^{-b/a}$ 漏写了 $s$。取 $a=\omega>0$、$b=-\varphi>0$、
+$f(\tau)=\sin\tau$，得
+\[
+\boxed{\mathcal L[\sin(\omega t+\varphi)H(\omega t+\varphi)]
+=\frac{\omega e^{s\varphi/\omega}}{s^2+\omega^2}}.
+\]
+\paragraph{例8.6　四个 Laplace 逆变换}
+(1) 完全平方
+$s^2+4s+13=(s+2)^2+9$，$2s+5=2(s+2)+1$，
+故逆变换为
+$e^{-2t}[2\cos3t+\frac13\sin3t]$。
+(2) 由
+$-\frac{\mathrm d}{\mathrm ds}(s^2+a^2)^{-1}
+=2s/(s^2+a^2)^2$，在 $a\ne0$ 时得
+$\mathcal L^{-1}[s/(s^2+a^2)^2]=t\sin(at)/(2a)$；
+$a=0$ 时连续极限为 $t^2/2$。
+(3) 延迟性质给
+\[
+\mathcal L^{-1}\left[\frac{e^{-5s}}{s^2-9}\right]
+=\frac13\sinh(3(t-5))H(t-5).
+\]
+(4) 在 $\operatorname{Re}s>1$ 取实轴正值确定的对数解析支。由例8.2的差值积分，
+\[
+\mathcal L\left[\frac{2-e^t-e^{-t}}t\right]
+=\log\frac{(s-1)(s+1)}{s^2}.
+\]
+故逆变换为 $2(1-\cosh t)/t$，$t=0$ 连续延拓为零。
+\paragraph{例8.7　卷积、误差函数及积分}
+在 $\operatorname{Re}s>1$，由
+$\mathcal L[t^{-1/2}/\sqrt\pi]=1/\sqrt s$、
+$\mathcal L[e^t]=1/(s-1)$，可得
+\[
+\begin{aligned}
+\mathcal L^{-1}\left[\frac1{\sqrt s(s-1)}\right]
+&=\frac1{\sqrt\pi}\int_0^t \tau^{-1/2}e^{t-\tau}\,\mathrm d\tau\\
+&=\frac{2e^t}{\sqrt\pi}\int_0^{\sqrt t}e^{-v^2}\,\mathrm dv
+=e^t\operatorname{erf}\sqrt t .
+\end{aligned}
+\]
+(i) 将 $s$ 换为 $s+1$，由频移性质得
+\[
+\mathcal L^{-1}[(s\sqrt{s+1})^{-1}]=\operatorname{erf}\sqrt t.
+\]
+(ii) 在上式变换对取 $s=1$，得到
+$\int_0^\infty e^{-t}\operatorname{erf}\sqrt t\,\mathrm dt=1/\sqrt2$。
+平方根统一在右半平面取正实轴为正的解析支。
+\paragraph{例8.8　卷积的导数与初值项}
+设 $f$ 局部绝对连续，$g$ 局部可积，且均满足使变换存在的增长条件。
+由卷积定理与 $\mathcal L[f']=sF-f(0+)$，
+\[
+sFG=f(0+)G+(sF-f(0+))G.
+\]
+因此
+\[
+\boxed{sFG=\mathcal L\left[f(0+)g(t)+
+\int_0^t f'(\tau)g(t-\tau)\,\mathrm d\tau\right]}.
+\]
+也可直接对 $(f*g)(t)$ 求导，边界项为 $f(0+)g(t)$，
+不能漏掉。
+\paragraph{例8.9　变系数二阶方程}
+方程为 $ty''+2(t-1)y'+(t-2)y=0$。
+令 $Y=\mathcal L[y]$。利用例8.4及初值项，变换得到
+\[
+(s+1)^2Y'(s)+4(s+1)Y(s)=3y(0+).
+\]
+乘以积分因子 $(s+1)^4$ 后积分，得
+$Y=y(0+)/(s+1)+C/(s+1)^4$。
+故
+\[
+\boxed{y(t)=e^{-t}(A+Bt^3)}.
+\]
+独立核验：置 $y=e^{-t}v$ 后方程化为 $tv''-2v'=0$，
+在 $t>0$ 有 $v'=Ct^2$，所得通解一致。
+$t=0$ 是退化点，若要求经典解延拓至零点，则必须满足 $y'(0)=-y(0)$，
+初始斜率不可任意指定。
+\paragraph{例8.10　微分积分方程组}
+设
+\[
+y'+2y+6\int_0^t z(\tau)\,\mathrm d\tau=-2,\qquad
+y'+z'+z=0,\qquad y(0)=-5,\ z(0)=6.
+\]
+对两式变换，得到
+\[
+(s^2+2s)Y+6Z=-2-5s,\quad sY+(s+1)Z=1.
+\]
+联立解得
+\[
+Y=\frac2s-\frac4{s-1}-\frac3{s+4},\qquad
+Z=\frac2{s-1}+\frac4{s+4}.
+\]
+故 $t\ge0$ 时
+\[
+\boxed{y=2-4e^t-3e^{-4t},\qquad z=2e^t+4e^{-4t}}.
+\]
+代入可验 $y(0)=-5,z(0)=6$，第二式两侧相消，
+第一式中 $\int_0^t z=2(e^t-1)+(1-e^{-4t})$，
+整理后恰为 $-2$。
+\paragraph{例8.11　三元微分方程组}
+对零初值系统
+$x'+y+z'=1,\ x+y'+z=0,\ y+4z'=0$
+变换得
+\[
+sX+Y+sZ=1/s,\qquad X+sY+Z=0,\qquad Y+4sZ=0.
+\]
+联立得到
+\[
+X=\frac14\left(\frac3{s^2-1}+\frac1{s^2}\right),\quad
+Y=\frac1s-\frac{s}{s^2-1},\quad
+Z=\frac14\left(\frac1{s^2-1}-\frac1{s^2}\right).
+\]
+因此
+\[
+\boxed{x=(3\sinh t+t)/4,\quad y=1-\cosh t,\quad
+z=(\sinh t-t)/4}.
+\]
+三者初值均为零，且 $x'+z'=\cosh t$、$x+z=\sinh t$、
+$4z'=\cosh t-1$，逐式代回成立。
+\paragraph{例8.12　Volterra 卷积积分方程}
+由 $f(t)=at+\int_0^t\sin(t-\tau)f(\tau)\,\mathrm d\tau$，
+\[
+F(s)=\frac a{s^2}+\frac{F(s)}{s^2+1}.
+\]
+解得 $F(s)=a(s^2+1)/s^4$，所以
+\[
+\boxed{f(t)=a(t+t^3/6)}.
+\]
+也可令 $v=\sin*f$，则 $v''+v=f$、$v(0)=v'(0)=0$，
+由 $f=at+v$ 得 $v''=at$，故 $v=at^3/6$，独立验证答案与唯一性。
+\paragraph{例8.13　受迫阻尼弹簧振动}
+设质量 $m>0$、弹性系数 $k>0$、阻尼系数 $c\ge0$，
+位移由静止平衡位置起算。Newton 方程为
+$mx''+cx'+kx=f(t)$，$x(0)=x'(0)=0$。因而
+\[
+X(s)=\frac{F(s)}{m(s^2+2\gamma s+\omega_0^2)},
+\qquad \gamma=\frac c{2m},\quad\omega_0^2=\frac km.
+\]
+设 $\Delta=\omega_0^2-\gamma^2$，令
+\[
+h(t)=\frac{e^{-\gamma t}}m
+\begin{cases}
+\sin(\sqrt\Delta t)/\sqrt\Delta,&\Delta>0,\\
+t,&\Delta=0,\\
+\sinh(\sqrt{-\Delta}t)/\sqrt{-\Delta},&\Delta<0.
+\end{cases}
+\]
+由卷积定理，$\boxed{x(t)=\int_0^t h(t-\tau)f(\tau)\,\mathrm d\tau}$。
+三种阻尼情形均覆盖，临界阻尼无需除以零。
+因 $h(0)=0,h'(0+)=1/m$ 且 $mh''+ch'+kh=0$ 于 $t>0$，
+对卷积求导即可验证受迫方程与零初值。
+\paragraph{例8.14　并联支路电流的条件性求解}
+原图14未核验，以下严格依据原书文字中给出的 Kirchhoff 方程重构。
+总电流 $i=i_1+i_2$，两回路方程为
+\[
+20(i_1+i_2)+2i_1'+10i_1=120,\quad
+4i_2'+20i_2-10i_1-2i_1'=0,
+\quad i_1(0)=i_2(0)=0.
+\]
+变换后
+\[
+(2s+30)I_1+20I_2=120/s,\qquad
+-(2s+10)I_1+(4s+20)I_2=0.
+\]
+行列式为 $8(s+5)(s+20)$。解得
+$I_1=60/[s(s+20)]$、$I_2=30/[s(s+20)]$，因此
+\[
+\boxed{i_1(t)=3(1-e^{-20t}),\qquad
+i_2(t)=\tfrac32(1-e^{-20t})}.
+\]
+代回原文字方程及初值全部成立；电路图元件标注、方向和单位仍待原图确认，
+不把重构的文字模型冒充图形验收。
+
+\paragraph{例8.15　半直线上的波动方程}
 % 分卷2第48—172行
 设 $u_{tt}=a^2u_{xx}$（$a>0$），初始位移及速度为零，边界
 $u(0,t)=\varphi(t)$。在可交换积分与微分、且变换后满足
@@ -3761,5 +4045,43 @@ u(x,t)=\varphi(t-x/a)H(t-x/a).
 若要求前沿处为经典 $C^2$ 解，则 $\varphi$ 的零延拓须具有相应正则性。
 仅从对每个固定 $t$ 的空间衰减不能直接推出变换后的衰减；
 可使用关于 $t$ 的一致衰减或可积支配条件。
+
+
+\paragraph{例8.16　有限区间的混合边界热方程}
+设 $u_t=a^2u_{xx}$ 于 $0<x<l$，$u_x(0,t)=0$、$u(l,t)=u_1$，
+$u(x,0)=u_0$（$0<x<l$），其中 $a,l>0$。
+令 $v=u-u_1$、$A=u_0-u_1$，则 $v_x(0,t)=0$、$v(l,t)=0$。
+分离变量得到 Sturm--Liouville 特征函数
+\[
+\phi_n(x)=\cos(k_nx),\quad
+k_n=\frac{(2n+1)\pi}{2l},\qquad n=0,1,\ldots .
+\]
+由 $\int_0^l\cos^2(k_nx)\,\mathrm dx=l/2$，
+初始常数的展开系数为
+\[
+A_n=\frac2l\int_0^l A\cos(k_nx)\,\mathrm dx
+=\frac{2A(-1)^n}{lk_n}
+=\frac{4A(-1)^n}{(2n+1)\pi}.
+\]
+故
+\[
+\boxed{u(x,t)=u_1+
+\frac{4(u_0-u_1)}\pi\sum_{n=0}^\infty
+\frac{(-1)^n}{2n+1}\cos\frac{(2n+1)\pi x}{2l}
+\,e^{-a^2(2n+1)^2\pi^2t/(4l^2)}}.
+\]
+对 $t\ge\varepsilon>0$，级数及任意有限阶导数一致绝对收敛，
+故可逐项求导验证方程和混合边界条件。初值在 $L^2(0,l)$ 中恢复，
+在内点由 Fourier 展开恢复常数。若 $u_0\ne u_1$，
+初始值与右端边界在 $(l,0)$ 不相容，故不声称在整个闭时空区域连续。
+也可对 $v$ 作时间 Laplace 变换，解
+$a^2V_{xx}-sV=-A$、$V_x(0,s)=0$、$V(l,s)=0$，
+得到
+\[
+V(x,s)=\frac A s\left[1-\frac{\cosh(x\sqrt s/a)}
+{\cosh(l\sqrt s/a)}\right].
+\]
+极点 $s=-a^2k_n^2$ 的留数为 $A_n\cos(k_nx)$，
+与上述谱展开一致。
 
 \end{document}
