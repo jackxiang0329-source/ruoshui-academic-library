@@ -2,6 +2,9 @@
 \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{}
 \usepackage[a4paper,margin=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz}
+\ctexset{paragraph={runin=false,beforeskip=1.0ex plus .3ex,afterskip=.45ex,format=\normalfont\normalsize\bfseries}}
+\setlength{\emergencystretch}{2em}
 \usepackage[colorlinks=true,linkcolor=black]{hyperref}
 \allowdisplaybreaks[2]
 \newcommand{\ii}{\mathrm i}
@@ -20,17 +23,436 @@
 \tableofcontents
 
 \chapter{复数的预备知识}
-\section{共轭与三角不等式}
-% 分卷3第6780—6839行
-对 $z=x+\ii y$，有 $\overline{\bar z}=z$、$z+\bar z=2x$、$z-\bar z=2\ii y$。
-由
+% source.md 61--1103
+\section{基本要求与概念}
+本章应掌握复数的代数、极坐标及指数表示，复数的运算与根的计算，
+扩充复平面以及点集和曲线的复数表达。以下按原书概念、例题、思考题、
+习题的顺序重构；图形依据文字和公式重新绘制，未核对原书图片。
+\subsection{复数、共轭、模与辐角}
+记 $z=x+\ii y$（$x,y\in\R$），$\ii^2=-1$。
+复数相等当且仅当对应实部、虚部相等。
+共轭 $\bar z=x-\ii y$ 满足
 \[
-|z_1+z_2|^2=|z_1|^2+|z_2|^2+
-2\operatorname{Re}(z_1\bar z_2)
-\le(|z_1|+|z_2|)^2
+ \overline{\bar z}=z,\qquad z+\bar z=2x,\qquad z-\bar z=2\ii y,
+ \qquad z\bar z=|z|^2=x^2+y^2.
 \]
-得到三角不等式；由 $|z_1|\le |z_1-z_2|+|z_2|$ 及交换指标，
-得反三角不等式。辐角只对非零复数定义，主值必须遵循象限。
+在复平面上，共轭是关于实轴的反射。
+由 $x^2,y^2\le x^2+y^2\le (|x|+|y|)^2$，
+\[
+ \max(|x|,|y|)\le |z|\le |x|+|y|.
+\]
+对 $z\ne0$，设 $r=|z|>0$，取 $\theta$ 满足
+$x=r\cos\theta,\ y=r\sin\theta$，则
+$z=r(\cos\theta+\ii\sin\theta)=re^{\ii\theta}$。
+辐角集合为 $\theta+2k\pi$（$k\in\mathbb Z$）；
+本稿以 $(-\pi,\pi]$ 为主辐角范围。零点没有辐角。
+仅用 $\arctan(y/x)$ 不能覆盖四个象限，也不能处理 $x=0$；
+必须结合实虚部的符号确定象限。
+
+\paragraph{例1　证明三角不等式}
+计算
+\[
+ \begin{aligned}
+ |z_1+z_2|^2
+ &=|z_1|^2+|z_2|^2+2\operatorname{Re}(z_1\bar z_2)\\
+ &\le |z_1|^2+|z_2|^2+2|z_1||z_2|
+ =(|z_1|+|z_2|)^2.
+ \end{aligned}
+\]
+两端取非负平方根即得 $|z_1+z_2|\le|z_1|+|z_2|$。
+若二者均非零，等号当且仅当 $z_1\bar z_2$ 为正实数，
+亦即二向量同向；若任一向量为零也取等号。
+利用 $z_1=(z_1-z_2)+z_2$ 及交换下标，得
+\[
+ \bigl||z_1|-|z_2|\bigr|\le |z_1-z_2|.
+\]
+这给出两点距离与模之差的基本估计。
+
+\subsection{代数运算、乘幂与开方}
+令 $z_j=x_j+\ii y_j$。
+乘法的实虚部分别为 $x_1x_2-y_1y_2$ 与 $x_1y_2+x_2y_1$。
+当 $z_2\ne0$ 时，
+\[
+ \frac{z_1}{z_2}
+ =\frac{x_1x_2+y_1y_2+\ii(y_1x_2-x_1y_2)}{x_2^2+y_2^2}.
+\]
+若 $z_j=r_je^{\ii\theta_j}$ 均非零，
+乘积为 $r_1r_2e^{\ii(\theta_1+\theta_2)}$，
+商为 $(r_1/r_2)e^{\ii(\theta_1-\theta_2)}$。
+主辐角的和或差可能超出主值范围，须按 $2\pi$ 取模。
+
+对整数 $n$，当 $z\ne0$ 时有
+$z^n=r^ne^{\ii n\theta}$，即 de Moivre 公式。
+若 $n$ 为正整数且 $z\ne0$，方程 $w^n=z$ 的全部根为
+\[
+ w_k=r^{1/n}\exp\!\left(\frac{\ii(\theta+2k\pi)}n\right),
+ \qquad k=0,\ldots,n-1.
+\]
+它们的模相同，辐角相差 $2\pi/n$，在圆周上构成正 $n$ 边形
+（$n=1,2$ 时作相应退化理解）。
+若 $z=0$，唯一根为零，代数重数为 $n$。
+复根的集合不等于预先指定的单值根式。
+
+\paragraph{例2　计算 $(-\sqrt3-\ii)^3$}
+代数法：先平方得 $2+2\sqrt3\ii$，再乘 $-\sqrt3-\ii$，
+实部为 $-2\sqrt3+2\sqrt3=0$，虚部为 $-2-6=-8$，故值为 $-8\ii$。
+指数法：$-\sqrt3-\ii=2e^{7\pi\ii/6}$，于是
+$(2e^{7\pi\ii/6})^3=8e^{7\pi\ii/2}=-8\ii$。
+两法互验，且结果模为 $2^3=8$。
+
+\subsection{复球面与无穷远点}
+在单位球面 $X^2+Y^2+Z^2=1$ 上，取北极 $N=(0,0,1)$。
+由 $N$ 向赤道平面 $Z=0$ 作球极投影，
+除 $N$ 外的球面点与复平面一一对应：
+\[
+ z=\frac{X+\ii Y}{1-Z},\qquad
+ (X,Y,Z)=
+ \left(\frac{2x}{1+|z|^2},\frac{2y}{1+|z|^2},
+ \frac{|z|^2-1}{1+|z|^2}\right).
+\]
+直接代入可验证逆关系及球面方程。
+将 $N$ 对应到唯一的无穷远点，得到扩充复平面
+$\widehat{\C}=\C\cup\{\infty\}$。
+趋于 $\infty$ 意味着 $|z|\to\infty$，与方向无关；
+其邻域可用 $\{z:|z|>R\}\cup\{\infty\}$ 表示。
+局部坐标 $\zeta=1/z$ 将无穷远点化为 $\zeta=0$。
+不要把 $\infty$ 当作普通复数参与任意加减乘除。
+
+\subsection{曲线、邻域及区域}
+复曲线的参数形式为 $z(t)=x(t)+\ii y(t)$（$a\le t\le b$）。
+若 $x,y$ 连续，则轨迹为连续曲线；若连续可微且 $z'(t)\ne0$，
+则为正则光滑曲线。分段光滑曲线允许有限个分段端点。
+方向由参数递增决定；仅给出点集不能区分两个相反方向。
+从 $z_0$ 到 $z_1$ 的线段为
+\[
+ z(t)=(1-t)z_0+tz_1,\qquad 0\le t\le1.
+\]
+
+以 $z_0$ 为中心、半径 $r>0$ 的开圆盘记为
+$D(z_0,r)=\{z:|z-z_0|<r\}$，
+闭圆盘用 $\le r$，去心邻域用 $0<|z-z_0|<r$。
+点集的内点具有完全包含于该点集的邻域；
+边界点的每个邻域均与点集及其补集相交。
+开集是其每一点均为内点的集合，闭集包含其全部极限点。
+通常称非空连通开集为区域；复平面开集的连通性等价于折线连通性。
+开圆环是区域但不是单连通区域。
+闭圆盘不是开区域，不能把仅在闭集上的条件直接作为解析性条件。
+
+\paragraph{例3　两条线段的参数表达式}
+(a) $0$ 到 $1+\ii$：$z(t)=(1+\ii)t$。
+(b) $2$ 到 $1+\ii$：$z(t)=2+(-1+\ii)t$。
+两题均取 $0\le t\le1$；第二题的实部递减、虚部递增，
+故方向不能用反向参数混淆。
+
+\paragraph{例4　抛物线上的定向曲线}
+抛物线 $y=x^2$ 可取 $z=x+\ii x^2$。
+(a) $0$ 到 $2+4\ii$：$z(t)=t+\ii t^2$，$0\le t\le2$。
+(b) $1+\ii$ 到 $0$：改用递增参数
+$z(t)=(1-t)+\ii(1-t)^2$，$0\le t\le1$。
+代入端点得到所需方向。两题的参数导数在区间内均非零。
+
+\paragraph{例5　半圆的正向参数}
+$R>0$，沿圆 $|z|=R$ 逆时针从 $-\ii R$ 到 $\ii R$，
+取 $z(t)=Re^{\ii t}$，$-\pi/2\le t\le\pi/2$。
+这是一条右半圆而不是左半圆；若沿左半圆从同一起点到终点，
+方向必须为顺时针。
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+ \draw[->] (-1.7,0)--(2.0,0) node[right] {$x$};
+ \draw[->] (0,-1.7)--(0,1.8) node[above] {$y$};
+ \draw[dashed] (0,0) circle (1.3);
+ \draw[very thick,blue,->] (0,-1.3) arc (-90:0:1.3);
+ \draw[very thick,blue,->] (1.3,0) arc (0:90:1.3);
+ \fill (0,-1.3) circle (1.5pt) node[left] {$-\ii R$};
+ \fill (0,1.3) circle (1.5pt) node[left] {$\ii R$};
+ \node[above right] at (1.3,0) {$R$};
+\end{tikzpicture}
+
+{\small 右半圆的逆时针方向示意。}
+\end{center}
+
+\paragraph{例6　三种平面点集}
+(a) $-1\le\operatorname{Im}z<2$：无界水平带，含下边界 $y=-1$，
+不含上边界 $y=2$，既不开也不闭。
+(b) $r>1,\ \pi/4<\theta<\pi/3$：圆外的开扇形区域，
+不含单位圆弧或两条边界射线。
+(c) $|z-2-\ii|\le2$：中心 $(2,1)$、半径 $2$ 的闭圆盘，含边界。
+判断是否含边界应依据不等号，而不是图形的外观。
+
+\section{思考题及解答（第1--6题）}
+% source.md 541--709
+\paragraph{第1题　复数实虚部及模的五种关系}
+(1)、(2) 由实虚部分别相加可知二式均成立：
+$\operatorname{Re}(z_1+z_2)=\operatorname{Re}z_1+\operatorname{Re}z_2$，
+虚部同理。
+(3) $|z_1+z_2|=|z_1|+|z_2|$ 一般不成立，
+例如 $z_1=1,z_2=-1$。完整等号条件见例1，包含零向量情形。
+(4) 实部通常不满足乘法保持性：
+$\operatorname{Re}(z_1z_2)=x_1x_2-y_1y_2$，
+仅当 $y_1y_2=0$ 时等于 $\operatorname{Re}z_1\operatorname{Re}z_2$。
+例如 $\ii\cdot\ii=-1$ 而两实部均为零。
+(5) $\ii z=-y+\ii x$，所以
+$\operatorname{Re}(\ii z)=-\operatorname{Im}z$，
+$\operatorname{Im}(\ii z)=\operatorname{Re}z$。
+
+\paragraph{第2题　虚数单位的整数次幂}
+由于 $\ii^4=1$ 且 $\ii\ne0$，对一切整数 $k$，
+\[
+ \ii^{4k}=1,\quad \ii^{4k+1}=\ii,\quad
+ \ii^{4k+2}=-1,\quad \ii^{4k+3}=-\ii .
+\]
+负指数同样成立，因为 $\ii^{-1}=-\ii$。
+
+\paragraph{第3题　指数形式的取值}
+OCR 题面首项为 $e^{3\ii/2}$，而原解写 $e^{\pi\ii/2}$，
+两者不同。按字面首项为 $\cos(3/2)+\ii\sin(3/2)$；
+若原题实为 $e^{\pi\ii/2}$，则为 $\ii$。
+其余三项无歧义：
+$e^{\pi\ii}=-1,\ e^{3\pi\ii/2}=-\ii,\ e^{2\pi\ii}=1$。
+首项原页待核，不擅自替换题面。
+
+\paragraph{第4题　共轭性质与倒数的几何意义}
+由代数形式逐项核验
+\[
+ \begin{aligned}
+ \overline{z_1+z_2}&=\bar z_1+\bar z_2,&
+ \overline{z_1z_2}&=\bar z_1\bar z_2,\\
+ \overline{z_1/z_2}&=\bar z_1/\bar z_2\quad(z_2\ne0),&
+ \overline{\bar z}&=z .
+ \end{aligned}
+\]
+商的性质由乘积性质及 $z_1=(z_1/z_2)z_2$ 推出。
+$z+\bar z=2\operatorname{Re}z,\ z-\bar z=2\ii\operatorname{Im}z$，
+所以 $z=\bar z$ 当且仅当 $z$ 为实数。
+对 $z=re^{\ii\theta}\ne0$，有
+$z^{-1}=\bar z/|z|^2=r^{-1}e^{-\ii\theta}$。
+其几何意义是先关于单位圆作径向反演，再关于实轴作反射；
+两步可交换。它不是单独的圆周反演。
+OCR 的商及双重共轭符号有缺损，按上述原解可确定的等式恢复。
+
+\paragraph{第5题　半平面和象限}
+上半平面为 $\{z:\operatorname{Im}z>0\}$，即
+$r>0,\ 0<\theta<\pi$；
+第一象限为 $\{\operatorname{Re}z>0,\operatorname{Im}z>0\}$，
+即 $r>0,\ 0<\theta<\pi/2$。均不含坐标轴。
+
+\paragraph{第6题　指定圆周}
+中心 $8+5\ii$、半径 $3$ 的圆周为
+$\{z:|z-8-5\ii|=3\}$，
+亦即 $(x-8)^2+(y-5)^2=9$；
+正向参数式为 $z=8+5\ii+3e^{\ii t}$，$0\le t\le2\pi$。
+
+\section{习题及解答（第1--14题）}
+% source.md 710--1103
+\paragraph{第1题　四个复数化为代数形式}
+\[
+ \begin{aligned}
+ \frac{1+\ii}{1-\ii}&=\frac{(1+\ii)^2}{2}=\ii,\\
+ (1+\ii)^3&=2\ii(1+\ii)=-2+2\ii,\\
+ \frac1\ii+\frac3{1+\ii}&=-\ii+\frac32(1-\ii)
+ =\frac32-\frac52\ii,\\
+ (2+3\ii)(4+\ii)&=8-3+(2+12)\ii=5+14\ii.
+ \end{aligned}
+\]
+除法通过分母的共轭有理化；各分母均非零。
+
+\paragraph{第2题　求三个表达式的实部和虚部}
+设 $z=x+\ii y$。
+(1) 当 $z\ne0$，
+$1/z=x/(x^2+y^2)-\ii y/(x^2+y^2)$。
+(2) 当 $z\ne-2/3$，
+\[
+ \frac{z+1}{3z+2}
+ =\frac{(x+1)(3x+2)+3y^2-\ii y}
+ {(3x+2)^2+9y^2}.
+\]
+因为虚部分子 $y(3x+2)-3y(x+1)=-y$，
+不能遗漏负号。实部和虚部分别读出。
+(3) 二项式展开
+$z^3=x^3-3xy^2+\ii(3x^2y-y^3)$。
+三个结论也可用 $\operatorname{Re}w=(w+\bar w)/2$、
+$\operatorname{Im}w=(w-\bar w)/(2\ii)$ 交叉验证。
+
+\paragraph{第3题　四个复数的指数形式}
+(1) $-1+\sqrt3\ii=2e^{2\pi\ii/3}$。
+(2) $\ii=e^{\pi\ii/2}$。
+(3) $1+\cos\theta+\ii\sin\theta
+=1+e^{\ii\theta}=2\cos(\theta/2)e^{\ii\theta/2}$。
+对 $0\le\theta<\pi$，模为 $2\cos(\theta/2)>0$，主辐角为 $\theta/2$。
+当 $\theta=\pi$ 时，原复数为零，不能再说其辐角为 $\pi/2$；
+上述乘积表达式虽仍等于零，但不是非零复数的极形式。
+(4) $-1=e^{\pi\ii}$，主辐角为 $\pi$。
+原 OCR 的末项指数疑有错录，按代数值核验。
+
+\paragraph{第4题　乘积与商的指数表达}
+$z_1=(1+\ii)/\sqrt2=e^{\pi\ii/4}$，
+$z_2=\sqrt3-\ii=2e^{-\pi\ii/6}$。
+因此
+\[
+ z_1z_2=2e^{\pi\ii/12},\qquad
+ \frac{z_1}{z_2}=\frac12e^{5\pi\ii/12}.
+\]
+两角均位于主值范围内；商的角是 $\pi/4-(-\pi/6)$。
+
+\paragraph{第5题　根与乘幂}
+(1) $\sqrt[3]{\ii}$ 表示三个根
+$e^{\ii(\pi/6+2k\pi/3)}$（$k=0,1,2$），
+即 $\sqrt3/2+\ii/2,\ -\sqrt3/2+\ii/2,\ -\ii$。
+(2) $(\sqrt3-\ii)^5=32e^{-5\pi\ii/6}=-16\sqrt3-16\ii$。
+(3) $\sqrt{1+\ii}$ 的全部根为
+$\pm 2^{1/4}e^{\pi\ii/8}$，代数式亦可写为
+\[
+ \pm\left(\sqrt{\frac{\sqrt2+1}{2}}
+       +\ii\sqrt{\frac{\sqrt2-1}{2}}\right).
+\]
+平方的实部为 $1$，虚部为 $1$，所以两个值均满足方程。
+
+\paragraph{第6题　闭单位圆盘上的最大模}
+由 $|1+z^2|\le1+|z|^2\le2$。
+要取等号，须同时有 $|z|=1$ 和 $z^2$ 为非负实数，
+故 $z^2=1$，即 $z=\pm1$。
+所以最大模为 $2$，并且恰在这两点达到。
+开单位圆盘内严格小于 $2$，只能说上确界为 $2$。
+
+\paragraph{第7题　利用 de Moivre 公式推导三倍角}
+取 $(\cos\theta+\ii\sin\theta)^3$ 的实部，得
+\[
+ \cos3\theta=\cos^3\theta-3\cos\theta\sin^2\theta
+ =4\cos^3\theta-3\cos\theta.
+\]
+后一式使用 $\sin^2\theta=1-\cos^2\theta$。
+
+\paragraph{第8题　平行四边形恒等式}
+展开平方模，
+\[
+ |a+b|^2=|a|^2+|b|^2+2\operatorname{Re}(a\bar b),
+ \quad
+ |a-b|^2=|a|^2+|b|^2-2\operatorname{Re}(a\bar b).
+\]
+相加即得
+$|a-b|^2+|a+b|^2=2(|a|^2+|b|^2)$。
+几何上，平行四边形两条对角线的长度平方和等于四边的长度平方和；
+零向量或共线情形仍满足代数恒等式。
+
+\paragraph{第9题　实系数多项式的共轭根}
+设 $P(z)=\sum_{j=0}^n a_jz^j$，$a_j\in\R$，
+且 $P(z_0)=0$。由共轭保持加法和乘法，
+$P(\bar z_0)=\overline{P(z_0)}=0$。
+若 $z_0$ 是重数为 $m$ 的根，
+同样由 $P^{(j)}(\bar z_0)=\overline{P^{(j)}(z_0)}$
+可知共轭根的重数也为 $m$。非实根成共轭对，
+实根自身与其共轭重合。
+
+\paragraph{第10题　求两个方程的全部根}
+(1) $z^4=-1$，根为
+$z_k=e^{\ii(\pi/4+k\pi/2)}$（$k=0,1,2,3$），
+即实部和虚部独立取 $\pm1/\sqrt2$ 的四种组合。
+(2) $(z+\ii)^5=1$，根为
+$z_k=e^{2k\pi\ii/5}-\ii$（$k=0,1,2,3,4$）。
+前者在单位圆上均匀分布，后者在中心 $-\ii$、半径 $1$ 的圆周上均匀分布。
+代入原方程可验，根数等于相应次数，没有遗漏。
+
+\paragraph{第11题　非平凡单位根的几何级数和}
+设 $w^n=1,w\ne1$。由
+$(1-w)\sum_{k=0}^{n-1}w^k=1-w^n=0$，
+除以非零因子 $1-w$ 得
+$\sum_{k=0}^{n-1}w^k=0$。
+不要求 $w$ 为本原 $n$ 次单位根；$w\ne1$ 已足够。
+若 $w=1$，和为 $n$，不能使用相同除法。
+
+\paragraph{第12题　由复比值证明等边三角形}
+题设
+\[
+ \frac{z_2-z_1}{z_3-z_1}=\frac{z_1-z_3}{z_2-z_3}.
+\]
+两分母非零；若 $z_2=z_1$，左端为零而右端为一，
+矛盾，故三点互异。
+令 $u=(z_2-z_1)/(z_3-z_1)$，则右端为 $-1/(u-1)$，
+所以 $u^2-u+1=0$，即
+$u=(1\pm\sqrt3\ii)/2$。
+于是 $|u|=|u-1|=1$，
+\[
+ |z_2-z_1|=|z_3-z_1|,\qquad
+ |z_2-z_3|=|u-1||z_3-z_1|=|z_3-z_1|.
+\]
+三边相等，且 $u$ 的两个值分别对应两种定向。
+这是直接代数证明，也给出了比值的完整可能值。
+
+\paragraph{第13题　单位圆上的模恒等式}
+设 $1-\bar zw\ne0$ 且 $|z|=1$ 或 $|w|=1$。展开得
+\[
+ |1-\bar zw|^2-|z-w|^2=(1-|z|^2)(1-|w|^2)=0.
+\]
+因此
+$\left|(z-w)/(1-\bar zw)\right|=1$。
+更一般地，当 $|z|<1,|w|<1$ 时右端为正，
+所以此商的模严格小于一。这一恒等式还可用于后续圆盘自同构。
+若分母为零，则原商未定义，不能取消该限制。
+
+\paragraph{第14题　八种点集及草图依据}
+令 $z=x+\ii y$。逐项化为实坐标条件：
+\begin{enumerate}
+\item $\arg z=\pi$：负实半轴 $y=0,x<0$，不含原点。
+\item $|z-1|=|z|$：$(x-1)^2+y^2=x^2+y^2$，
+即垂直平分线 $x=1/2$。
+\item $|(z-1)/(z+1)|<1$：比较平方得 $x>0$。
+原分母要求 $z\ne-1$，而所得右半平面已自动排除该点。
+\item $1<|z+\ii|<2$：$1<x^2+(y+1)^2<4$，
+以 $-\ii$ 为中心的开圆环。
+\item $\operatorname{Im}z>1,\ |z|<2$：
+圆 $x^2+y^2<4$ 在直线 $y=1$ 上方的开圆弓形。
+交点为 $(\pm\sqrt3,1)$，均不包含。
+\item $|z|>2,\ |z-3|>1$：
+两闭圆盘的补集之交，两圆在 $(2,0)$ 外切；
+两条圆周均不含。
+\item $0<\arg(z-1)<\pi/4,\ |z-1|<2$：
+顶点 $(1,0)$ 的开扇形，等价于
+$0<y<x-1,\ (x-1)^2+y^2<4$。
+\item $\operatorname{Re}z>\operatorname{Im}z$：
+开半平面 $x>y$，边界为 $y=x$，不含边界。
+\end{enumerate}
+下图根据坐标不等式绘制第(2)、(4)、(5)、(7)问的代表性图形，
+阴影仅表示所求区域；虚线表示不包含的边界，其余四问可按上述直线、
+半平面和两圆的位置直接作图。
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+ \begin{scope}
+  \draw[->] (-1.8,0)--(2,0) node[right] {$x$};
+  \draw[->] (0,-1.6)--(0,1.6) node[above] {$y$};
+  \draw[very thick,blue] (.5,-1.4)--(.5,1.4);
+  \node[below right] at (.5,0) {$1/2$};
+  \node at (0,-2.0) {（2）等距直线};
+ \end{scope}
+ \begin{scope}[shift={(5.1,0)}]
+  \fill[blue!18,even odd rule] (0,0) circle (1.5) (0,0) circle (.75);
+  \draw[->] (-1.8,.75)--(2,.75) node[right] {$x$};
+  \draw[->] (0,-1.7)--(0,1.8) node[above] {$y$};
+  \draw[blue,dashed] (0,0) circle (1.5);
+  \draw[blue,dashed] (0,0) circle (.75);
+  \fill (0,0) circle (1.3pt) node[below left] {$-\ii$};
+  \node at (0,-2.0) {（4）开圆环};
+ \end{scope}
+ \begin{scope}[shift={(0,-5)}]
+  \fill[blue!18] (-1.299,.75) arc(150:30:1.5)--cycle;
+  \draw[->] (-1.8,0)--(2,0) node[right] {$x$};
+  \draw[->] (0,-1.7)--(0,1.8) node[above] {$y$};
+  \draw[dashed] (0,0) circle (1.5);
+  \draw[dashed] (-1.7,.75)--(1.7,.75) node[right] {$y=1$};
+  \node at (0,-2.0) {（5）开圆弓形};
+ \end{scope}
+ \begin{scope}[shift={(5.1,-5)}]
+  \fill[blue!18] (.4,0)--(1.9,0) arc(0:45:1.5)--cycle;
+  \draw[->] (-.8,0)--(2.2,0) node[right] {$x$};
+  \draw[->] (0,-1.0)--(0,1.8) node[above] {$y$};
+  \draw[blue,dashed] (.4,0)--(1.9,0) arc(0:45:1.5)--cycle;
+  \node[below] at (.4,0) {$1$};
+  \node at (.5,-2.0) {（7）开扇形};
+ \end{scope}
+\end{tikzpicture}
+
+{\small 第14题代表性图形（比例仅为示意，各图由相应公式确定）。}
+\end{center}
+
 \chapter{解析函数}
 \section{思考题第1—5题}
 % 分卷4第1—146行
