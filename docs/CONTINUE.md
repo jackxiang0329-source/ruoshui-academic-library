@@ -50,6 +50,10 @@
 
 [四卷中文主稿](../translations/arnaudies-fraysse-cours-mathematiques-zh/)首批22道编号题（8、5、3、6）已提交。13份原始MD全文已上传并通过逐份Git blob SHA校验（89,908行，7,093,108字节），见[原始法文材料](../translations/arnaudies-fraysse-cours-mathematiques-zh/source-fr/)；10份[配套法文解答](../translations/arnaudies-fraysse-cours-mathematiques-zh/solutions-source-fr/)也全部入库并校验（69,119行、4,434,667字节），两套原文共23份MD、4,350个合订页；四卷分界见进度台账。下一断点：第一卷I.2、第二卷I.3、第三卷第一章补齐及II.1习题1和5、第四卷I.2。详见[进度与勘误](../translations/arnaudies-fraysse-cours-mathematiques-zh/progress.md)。后续集中续写各卷main.tex，不新增零散章节文件；正式编译与原图核验待完成。
 
+## Edwards 积分学专论两卷（2026-11-29）
+
+[原始MD工程与校验清单](../translations/edwards-integral-calculus-zh/)10份英文MD已全文入库，合订页1–1954、85,809行、4,356,837字节，10/10 Git blob SHA与原附件一致。第二卷从801–1000文件6307行开始；630处图片引用原样保留，原图待核。本轮未开展中文重构、习题详解或正式编译，后续按两卷原书顺序集中维护主稿。
+
 ## 当前考研真题
 
 截至 2026-11-22，**3,003 个原书来源一级题号**，其中博士家园 **1,044**（中科院 149，其他高校 895）；另有 24 道原创拓展题，不混入原书数量。博士家园 938 页合订 PDF 的 **15 个来源页段均已完成页码遍历和去重索引**，并非所有残缺题面、匿名习题和证明都已经彻底验收。[完整的 15 批索引](BOSHI_15_PASS_SOURCE_LEDGER.md)保留可追溯页码。
