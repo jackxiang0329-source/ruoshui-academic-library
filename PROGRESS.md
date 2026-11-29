@@ -3,6 +3,9 @@
 - 重构例题1—21及习题七1—21的详解：涵盖几何级数、对数支、开拓链、Cauchy 投影积分、函数方程整开拓、反正切、光滑非解析函数、Pringsheim 判据、自然边界、反射开拓、根式支点与无穷远展开。对题面 OCR 疑点不强行补造：习题1分母指数、习题13零分母、习题18指数正负号、习题20根指数/乘数均显式标记待核。
 - 重点纠错：幂级数中心平移的导数系数使用 Cauchy--Hadamard 的 limsup；Pringsheim 证明以正项交换求和；$e^{-1/x^2}$ 的导数多项式递推修正；$z^2-4z+1$ 的极点为 $2\\pm\\sqrt3$；多值性以路径延拓为判据；对数/根式必须固定分支；$\\arctan z$ 的原函数域绕数条件写明；自然边界证明区分稠密奇点和边界连续性。例题12对称条件按标准 Schwarz 条件整理，并注明原转录与证明不一致。
 - 本轮为基于 GitHub 原始 Markdown 转录的数学重构；未取得源 PDF 页图，所有标注“待核”的原题符号不得计为已核实原文。下一步优先补查第七章 OCR 疑点及原页，再从第八章单叶函数的已有正文/源文档继续；英文材料仍后置。
+- 独立章节编译：用与主稿相同的 ctexbook/XeLaTeX 前导设置，对本轮第七章正文单独编译，latexmk -xelatex -interaction=nonstopmode -halt-on-error exit=0，生成17页A4 PDF；日志未见 LaTeX Error、Undefined control sequence、Missing character、undefined references 或 Overfull/Underfull。仅有 Noto CJK 字体斜体字形缺失并回退到正体的字体警告。此为章节独立编译，不等同于整部 main.tex 编译通过。
+- 数学复核追加：数值核对例4、习题7的中间对数支在交叠区域一致，例7 Cauchy 投影积分内外公式均吻合；复核习题3、4。发现并修正习题11求和时漏减一次 n=1 项的代数错误：正确为 $f_1(z)=(1-z)e^z$，与 $f_2(z)=1/(1-z)$ 相乘后为 $e^z$，故可整开拓，$z=1$ 的零极点抵消，不是极点。
+- 远程 Actions 已为第30号正文增加独立编译 job，但当前 run 的两个 job 均在创建后约2秒结束，API 显示 runner_id=0、steps=[]、无 artifacts，日志端点亦返回404；这不是可定位的 TeX 错误，远程 runner 未实际执行，故整部正文的 CI 编译状态仍为未验证。下一轮先复核该状态与 OCR 待核项，再推进第八章；英文材料仍后置。
 
 # 录入与审校进度
 
