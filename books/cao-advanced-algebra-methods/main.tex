@@ -95,13 +95,19 @@
 \section{应用（印刷第6--25页）}
 \subsection{行列式}
 \paragraph{例1.1（分块行列式）}
-计算 $A=\begin{pmatrix}aI_n&bI_n\\bI_n&aI_n\end{pmatrix}$ 的行列式。按坐标对重新排列行与列（相同置换），得到 $n$ 个 $\begin{pmatrix}a&b\\b&a\end{pmatrix}$ 的直和，因此
+计算 $A=\begin{pmatrix}aI_n&bI_n\\bI_n&aI_n\end{pmatrix}$ 的行列式。按基顺序 $(e_1,e_{n+1},\ldots,e_n,e_{2n})$ 同步重排行列，得到 $n$ 个二阶块 $\begin{psmallmatrix}a&b\\b&a\end{psmallmatrix}$ 的直和，故 $\det A=(a^2-b^2)^n$。这一计算不需要除以 $a,b$ 或 $2$。
+若底域特征不为2，取
 \[
- \det A=(a^2-b^2)^n.
+ Q=\begin{pmatrix}I&I\\I&-I\end{pmatrix},\qquad
+ Q^{-1}AQ=\diag((a+b)I_n,(a-b)I_n).
 \]
-此法不需要 $a$ 或 $b$ 非零。
+故秩为 $n$ 乘以 $a+b,a-b$ 中非零者的数目；可逆时
+\[
+ A^{-1}=\frac1{a^2-b^2}
+ \begin{pmatrix}aI&-bI\\-bI&aI\end{pmatrix}.
+\]
+当 $a=b\ne0$ 时核为 $\{(x,-x):x\in F^n\}$；当 $a=-b\ne0$ 时核为 $\{(x,x):x\in F^n\}$。当 $a=b=0$ 时核为全空间。特征2时 $Q$ 不可逆，不可套用对角化：若 $a=b\ne0$，各二阶块仍秩1且平方为零；其余情形由二阶块行列式直接判定。
 
-具体令置换矩阵将基顺序改成 $(e_1,e_{n+1},e_2,e_{n+2},\ldots,e_n,e_{2n})$，同步行列置换不改变行列式。每个二阶块行列式为 $a^2-b^2$；即使 $a=\pm b$，块仍可直接计算而无需除法。
 
 \paragraph{例1.2（Cauchy行列式）}
 设 $x_i+y_j\ne0$，计算 $D_n=\det(1/(x_i+y_j))_{i,j=1}^n$。对 $j\ge2$ 作 $C_j\leftarrow C_j-C_1$，提取列因子 $y_1-y_j$ 及各行因子 $1/(x_i+y_1)$。所得第一列全为 $1$；再对 $i\ge2$ 作 $R_i\leftarrow R_i-R_1$，从第 $i$ 行提取 $x_1-x_i$，并从第 $j$ 列提取 $1/(x_1+y_j)$。沿第一列展开，余下为删去 $x_1,y_1$ 的同型行列式。因此
@@ -149,60 +155,65 @@ $\det D\det(A-BD^{-1}C)$。两式均不能在相应逆不存在时直接使用�
 
 \subsection{秩}
 \paragraph{例1.6（块三角阵的秩下界）}
-令 $M=\begin{pmatrix}A&C\\0&B\end{pmatrix}$。投影 $\operatorname{im} M$ 到下方坐标，其像是 $\operatorname{im}B$，核包含 $\operatorname{im}A\times\{0\}$。应用秩零度定理得
+令 $M=\begin{pmatrix}A&C\\0&B\end{pmatrix}$，各块可为矩形且尺寸相容。将 $\operatorname{im}M$ 投影至下方坐标，所得像为 $\operatorname{im}B$；投影核的上方坐标恰为 $\operatorname{im}A+C(\ker B)$。因为 $M(x,y)=(Ax+Cy,By)$，这两个空间等式都是双向成立的。由秩零化度公式，
 \[
- \rank M\ge \rank A+\rank B.
+ \rank M=\rank B+\dim(\operatorname{im}A+C(\ker B)).
 \]
+令 $\pi$ 为上方空间到其商空间（模 $\operatorname{im}A$）的自然投影，便有更精确的关系
+\[
+ \rank M=\rank A+\rank B+
+ \rank(\pi C|_{\ker B}).
+\]
+因此 $\rank M\ge\rank A+\rank B$，等号恰当 $C(\ker B)\subseteq\operatorname{im}A$。最后一项同时不超过 $\dim\ker B$ 与 $\operatorname{codim}\operatorname{im}A$。具体计算时，可选 $B$ 的核基列阵 $N$，以及核恰为 $\operatorname{im}A$ 的满行秩矩阵 $L$；修正项就是 $\rank(LCN)$。这也给出了无须对 $A,B$ 求逆的算法。
 
-令 $\pi$ 为到下方坐标的投影，则 $\pi(\operatorname{im}M)=\operatorname{im}B$，且 $\ker(\pi|_{\operatorname{im}M})$ 包含 $\operatorname{im}A\times\{0\}$。更精确地，核的上方坐标空间为 $\operatorname{im}A+C(\ker B)$，故等号恰当 $C(\ker B)\subseteq\operatorname{im}A$。
 
 \paragraph{例1.7（Frobenius秩不等式）}
-设 $A,B,C$ 尺寸相容。取 $W=\operatorname{im}B$、$U=\operatorname{im}(BC)\subset W$。由秩零度定理，
+设 $A,B,C$ 尺寸相容，取 $W=\operatorname{im}B$、$U=\operatorname{im}(BC)\subseteq W$、$K=\ker A$。分别考察 $A$ 在 $W,U$ 上的限制，由秩零化度定理，
 \[
- \rank(AB)-\rank(ABC)
- =\dim W-\dim U-\dim(W\cap\ker A)+\dim(U\cap\ker A).
+ \begin{aligned}
+ &\rank(ABC)-\rank(AB)-\rank(BC)+\rank B\\
+ &\qquad=\dim(W\cap K)-\dim(U\cap K)\ge0.
+ \end{aligned}
 \]
-因 $U\cap\ker A\subset W\cap\ker A$，有
-\[
- \rank(ABC)\ge\rank(AB)+\rank(BC)-\rank B.
-\]
-这是原书分块初等变换证法的等价空间证法。
+这就是 Frobenius 秩不等式。等号恰当 $W\cap K\subseteq U$。若令 $B=I$，恢复 Sylvester 秩不等式；其等号条件化为 $\ker A\subseteq\operatorname{im}C$。
+此外，由 $\dim(W\cap K)-\dim(U\cap K)\le\dim W-\dim U$ 可见该差值的范围为 $0$ 至 $\rank B-\rank(BC)$，并且不超过 $\rank B-\rank(AB)$。若 $B$ 满列秩，等号也可等价写为 $\ker(AB)\subseteq\operatorname{im}C$：此时 $B$ 给出定义域到 $W$ 的同构。一般情形不能直接把 $B$ 消去；正确的原像条件为 $\ker(AB)\subseteq\operatorname{im}C+\ker B$。
 
-将前式整理为 $\rank(AB)-\rank(ABC)\le\dim W-\dim U=\rank B-\rank(BC)$。等号条件为 $W\cap\ker A=U\cap\ker A$，即 $W\cap\ker A\subseteq U$。该证明只用向量空间维数，不要求矩阵方阵或可逆。
 
 \paragraph{例1.8（不同阶单位阵的秩差与行列式）}
-对 $A\in F^{m\times n}$，将
-$M=\begin{pmatrix}I_m&A\\A^T&I_n\end{pmatrix}$
-分别消去上方或下方非对角块，化成
-$\diag(I_m-AA^T,I_n)$ 或 $\diag(I_m,I_n-A^TA)$。
-两次化简只需块加法，故
+对 $A\in F^{m\times n}$，将 $M=\begin{pmatrix}I_m&A\\A^T&I_n\end{pmatrix}$ 分别以两个单位块消元，得到 $\diag(I_m-AA^T,I_n)$ 或 $\diag(I_m,I_n-A^TA)$。两次消元均由可逆块加法实现且乘子行列式为1，因此
 \[
  \rank(I_m-AA^T)-\rank(I_n-A^TA)=m-n,
- \qquad
- \det(I_m-AA^T)=\det(I_n-A^TA).
+ \quad \det(I_m-AA^T)=\det(I_n-A^TA).
 \]
-若 $A$ 为实矩阵，也可用奇异值分解核验：两边的非平凡因子均为 $1-\sigma_i^2$，多出的单位特征值不影响行列式。
+也可直接建立两个核之间的同构。若 $x\in\ker(I_m-AA^T)$，则 $x=AA^Tx$，所以 $A^Tx\in\ker(I_n-A^TA)$；反向若 $y=A^TAy$，则 $Ay\in\ker(I_m-AA^T)$。两限制映射互逆，故核维数相等。更一般地，将其中的 $A^T$ 换成任意 $B\in F^{n\times m}$，相同证明给出
+\[
+ \ker(I_m-AB)\cong\ker(I_n-BA),\qquad
+ \det(I_m-AB)=\det(I_n-BA).
+\]
+实数域取 $B=A^T$ 时，核维数等于奇异值1的重数；复数域的普通转置不能与共轭转置混用。
 
-用左乘 $\begin{pmatrix}I&-A\\0&I\end{pmatrix}$ 消去上块，再用右乘的下三角块消去左下块；另一方向对称处理。两个等价标准块的秩分别为 $n+\rank(I_m-AA^T)$ 与 $m+\rank(I_n-A^TA)$，故秩差符号确为 $m-n$。
 
 \subsection{求逆及向量组}
 \paragraph{例1.9（箭头形矩阵的逆）}
-原书矩阵除第 $i$ 行、第 $i$ 列外与单位阵一致，且 $a_{ii}=1$。将第 $i$ 个坐标移至末尾，写为
+原书矩阵除第 $i$ 行、第 $i$ 列外与单位阵一致，且 $a_{ii}=1$。将该坐标移至末尾，写为
 \[
  M=\begin{pmatrix}I_{n-1}&b\\a^T&1\end{pmatrix},
- \qquad \Delta=1-a^Tb.
+ \quad \Delta=1-a^Tb.
 \]
-块消元得 $\det M=\Delta$。故 $M$ 可逆当且仅当 $\Delta\ne0$，此时
+直接分解
 \[
- M^{-1}=
- \begin{pmatrix}
- I_{n-1}+ba^T/\Delta&-b/\Delta\\
+ M=\begin{pmatrix}I&0\\a^T&1\end{pmatrix}
+   \begin{pmatrix}I&b\\0&\Delta\end{pmatrix}.
+\]
+故 $\det M=\Delta$。当 $\Delta\ne0$ 时，按反序求逆得
+\[
+ M^{-1}=\begin{pmatrix}
+ I+ba^T/\Delta&-b/\Delta\\
  -a^T/\Delta&1/\Delta
  \end{pmatrix}.
 \]
-最后将坐标置换还原。直接相乘可验证两个乘积均为单位阵。
+若 $\Delta=0$，则 $\rank M=n-1$，右核为 $\Span\{\binom{-b}{1}\}$，左核为 $\Span\{(-a^T,1)\}$。对右端 $\binom uv$，方程 $M\binom xy=\binom uv$ 化为 $x=u-by$、$\Delta y=v-a^Tu$。于是奇异分支可解当且仅当 $v=a^Tu$，此时通解为 $\binom u0+t\binom{-b}{1}$。以上结果最后都须按原坐标次序还原。
 
-把原矩阵分解为 $\begin{pmatrix}I&0\\a^T&1\end{pmatrix}\begin{pmatrix}I&b\\0&\Delta\end{pmatrix}$，可直接求出两个三角因子的逆并反序相乘。若 $\Delta=0$，非零列向量 $\binom{-b}{1}$在其核中，明确验证不可逆。
 
 \paragraph{例1.10（极大无关组及表示）}
 原书五个向量按列组成
@@ -288,18 +299,13 @@ $(0,1,-4,0,-1)$，故基础解系为
 
 \subsection{矩阵方程}
 \paragraph{例1.14（求解 $AXA=A$）}
-设 $A=PJ_rQ\in F^{m\times n}$，未知量 $X\in F^{n\times m}$。令
-$Y=QXP=\begin{pmatrix}Y_{11}&Y_{12}\\Y_{21}&Y_{22}\end{pmatrix}$，
-其中 $Y_{11}$ 为 $r$ 阶方阵。等式化为 $J_rYJ_r=J_r$，恰等价于 $Y_{11}=I_r$。全部解为
+设 $A=PJ_rQ\in F^{m\times n}$，未知量 $X\in F^{n\times m}$，其中 $P,Q$ 可逆。令 $Y=QXP$，则 $AXA=A$ 等价于 $J_rYJ_r=J_r$，即 $Y$ 的左上 $r$ 阶块为 $I_r$。故全部解为
 \[
- X=Q^{-1}\begin{pmatrix}I_r&Y_{12}\\Y_{21}&Y_{22}\end{pmatrix}P^{-1},
+ X=Q^{-1}\begin{pmatrix}I_r&U\\V&W\end{pmatrix}P^{-1},
 \]
-其余三块任意。秩为零时按空块约定，任意 $X$ 均为解。
-为同步取得 $P^{-1},Q^{-1}$，可对
-$\begin{pmatrix}A&I_m\\I_n&0\end{pmatrix}$
-的前 $m$ 行和前 $n$ 列分别实施初等变换。
+其中 $U,V,W$ 尺寸依次为 $r\times(m-r)$、$(n-r)\times r$、$(n-r)\times(m-r)$，自由参数共 $nm-r^2$ 个。可对 $\begin{pmatrix}A&I_m\\I_n&0\end{pmatrix}$ 的前 $m$ 行及前 $n$ 列分别实施初等变换，同步记录将 $A$ 化为 $J_r$ 的左右乘子。
+若再要求 $XAX=X$，则 $YJ_rY=Y$，直接分块相乘给出附加条件 $W=VU$。此时 $X$ 秩恰为 $r$，因为中间矩阵可分解为 $\binom{I_r}{V}(I_r\ U)$，两个因子均满秩。对于仅满足第一方程的任意 $X$，$AX$ 和 $XA$ 都是幂等矩阵；$\operatorname{im}(AX)=\operatorname{im}A$，$\ker(XA)=\ker A$，分别由 $AXA=A$ 及其两个包含关系得到。若 $r=0$，第一方程恒成立，第二方程则要求 $X=0$。
 
-等价变换的未知量满足 $Y=QXP$，其逆为 $X=Q^{-1}YP^{-1}$，因而是双射。分块乘法只保留左上 $r$ 阶块，故其余块全部自由，解集为仿射空间，维数为 $mn-r^2$。若 $r=0$，原等式恒成立。
 
 \paragraph{例1.15（求解 $AX=B$）}
 设 $A=PJ_rQ$，$B\in F^{m\times s}$。分块写
@@ -440,9 +446,12 @@ $\alpha_3=(1,0,0,-1)^T$。其 Gram 矩阵为
 
 \paragraph{习题1.7}
 证明任意 $n$ 阶矩阵可经初等行变换化为上三角幂等矩阵。
-\textbf{解：} 设行最简形主元列为 $j_1<\cdots<j_r$，把第 $k$ 个非零行移到第 $j_k$ 行，其余行置零，得 $B$。各非零行的首个非零元在对角线上，故 $B$ 上三角；第 $j_k$ 列恰为 $e_{j_k}$。对任意 $i$，$(B^2)_{i,:}=\sum_{k=1}^r B_{i,j_k}B_{j_k,:}=B_{i,:}$，所以 $B^2=B$。
+\textbf{解：} 设行最简形主元列为 $j_1<\cdots<j_r$，把第 $k$ 个非零行移到第 $j_k$ 行，零行填入剩余位置，所得为 $B$。每个非零行的首非零元位于对角线上，所以 $B$ 上三角；其主元列恰为对应的标准基列 $e_{j_k}$。令 $J=\{j_1,\ldots,j_r\}$，则对任意行号 $i$，
+\[
+ (B^2)_{i,:}=\sum_{j\in J}B_{ij}B_{j,:}=B_{i,:}.
+\]
+其中 $i\in J$ 时只保留 $j=i$ 的项，$i\notin J$ 时整行均为零。故 $B^2=B$，并且 $B$ 与原矩阵行等价、具有相同的核与行空间。$\operatorname{im}B$ 恰为 $\Span\{e_j:j\in J\}$，于是该构造给出了原矩阵核的一个坐标补空间。注意一般的行等价不保证像空间相同；这里仅由幂等性知全空间分解为 $\ker A\oplus\operatorname{im}B$。
 
-非零行的目标位置为其主元列号，剩余零行填补空位，故这是一次行排列。由主元列为标准基，$B$ 的任意行 $i$ 在乘积 $B^2$ 中仅通过非零行号 $j_k$ 贡献；若 $i=j_\ell$，系数为 $\delta_{k\ell}$，若 $i$ 是零行则全部为零。因此 $B^2=B$。
 
 \paragraph{习题1.8}
 已知可逆矩阵 $A$ 经一次行变换得到 $B$，求 $B^{-1}$ 与 $A^{-1}$ 的关系。
@@ -544,9 +553,14 @@ $\begin{pmatrix}A+B&0\\B&A-B\end{pmatrix}$，结论由块三角公式推出，�
 \[
  \det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det(DA-BC).
 \]
-\textbf{解：} Schur 补给出 $\det D\det(A-BD^{-1}C)$，合并行列式即为 $\det(DA-DBD^{-1}C)=\det(DA-BC)$。
+\textbf{解：} 由 Schur 补公式，左侧为 $\det D\det(A-BD^{-1}C)$。由于 $DBD^{-1}=B$，将两个行列式合并得到 $\det(DA-BC)$。该证明不能任意把 $DA$ 换成 $AD$。
+实际上可去掉 $D$ 可逆的假设。令 $z$ 为不定元，在有理函数域 $F(z)$ 上，$D+zI$ 可逆，且仍与 $B$ 交换，故
+\[
+ \det\begin{pmatrix}A&B\\C&D+zI\end{pmatrix}
+ =\det((D+zI)A-BC).
+\]
+两边本来就是 $F[z]$ 中的多项式，故令 $z=0$ 得所需恒等式，即使 $D$ 奇异也成立。这种形式参数证明也适用于有限域，无须声称能从原域中选到足够多的可逆参数。
 
-由 $DB=BD$ 与 $D$ 可逆得 $DBD^{-1}=B$。将 Schur 补左乘 $D$ 得 $DA-BC$，行列式乘法性给结论。不能擅自把 $DA$ 改为 $AD$，除非另有交换条件。
 
 \paragraph{习题1.15}
 设 $A$ 为 $r$ 阶方阵，且分块矩阵满足
@@ -561,13 +575,21 @@ $\begin{pmatrix}A+B&0\\B&A-B\end{pmatrix}$，结论由块三角公式推出，�
 
 \paragraph{习题1.16}
 若 $A\in GL_n(F)$，$B\in F^{n\times m}$、$C\in F^{m\times n}$，证明 $I_m+CA^{-1}B$ 可逆当且仅当 $A+BC$ 可逆。
-\textbf{解：} 习题1.11给出
+\textbf{解：} 由反序乘积的行列式恒等式，
 \[
  \det(A+BC)=\det A\det(I_m+CA^{-1}B).
 \]
-因 $\det A\ne0$，结论成立。
+因 $\det A\ne0$，两者同时可逆。若 $S=I_m+CA^{-1}B$ 可逆，直接乘法验证
+\[
+ (A+BC)^{-1}=A^{-1}-A^{-1}BS^{-1}CA^{-1}.
+\]
+反向若 $H=A+BC$ 可逆，则 $S^{-1}=I_m-CH^{-1}B$，由同样的乘法计算得出。
+奇异情况下仍有精确的核关系。若 $Sy=0$，则 $x=-A^{-1}By$ 满足 $Hx=0$ 且 $Cx=y$；若 $Hx=0$，则 $x=-A^{-1}BCx$，所以 $y=Cx$ 满足 $Sy=0$。故这两个核同构，零化度相同，且
+\[
+ \rank H-\rank S=n-m.
+\]
+上述核构造不使用 $H,S$ 的逆，因而补足了行列式公式无法反映的奇异分支。
 
-还可构造逆：若 $S=I_m+CA^{-1}B$ 可逆，则 $(A+BC)^{-1}=A^{-1}-A^{-1}BS^{-1}CA^{-1}$，直接乘法验证。反向可逆性由行列式恒等式得到；该证明兼顾矩形尺寸。
 
 \paragraph{习题1.17}
 求下列两类矩阵的逆。
@@ -747,9 +769,14 @@ $\alpha_1,\alpha_2,\beta_1$，维数3。
  A=\begin{pmatrix}0&x&a&b\\-x&0&c&d\\-a&-c&0&y\\-b&-d&-y&0\end{pmatrix}.
 \]
 证明 $\rank A=2$ 当且仅当 $xy=ad-bc$。
-\textbf{解：} 直接展开得 $\det A=(xy-ad+bc)^2$。非零反对称矩阵（数域上）具有偶数秩，故此处秩仅可能为2或4。行列式为零当且仅当秩为2，结论成立。
+\textbf{解：} 四阶反对称阵的 Pfaffian 为 $xy-ad+bc$，行列式为其平方。因反对称阵的秩为偶数且 $A\ne0$，故行列式为零恰当秩为2，得到结论。也可直接分块证明：若 $x\ne0$，左上块 $K=\begin{psmallmatrix}0&x\\-x&0\end{psmallmatrix}$ 可逆，记右上块为 $U=\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$，右下块为 $D=\begin{psmallmatrix}0&y\\-y&0\end{psmallmatrix}$。块合同消元给
+\[
+ A\sim_{\rm cong}\diag(K,D+U^TK^{-1}U),\qquad
+ D+U^TK^{-1}U=
+ \begin{pmatrix}0&y-(ad-bc)/x\\-y+(ad-bc)/x&0\end{pmatrix}.
+\]
+故秩为2恰当后块为零。若 $x=0$，由非零性可同步置换行列将其他某个非零元素移至该位置；或直接用无除法的行列式平方公式，避免遗漏参数分支。这里按特征不为2的数域理解反对称性；若在特征2讨论，必须另行明确矩阵具有零对角线的交替形式。
 
-四阶反对称阵的 Pfaffian 为 $xy-ad+bc$，故行列式是其平方。非零反对称阵在特征不为2时秩为偶数；若行列式零，秩小于4而不为0，只能为2。反向秩2显然使行列式为零。
 
 \chapter{行列式与矩阵计算的技巧和方法}
 \section{行列式的计算（印刷第30--34页）}
