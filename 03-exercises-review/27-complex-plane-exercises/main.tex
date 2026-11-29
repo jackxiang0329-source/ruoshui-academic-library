@@ -1510,9 +1510,10 @@ $z=1-1/(n\pi)$，$n\in\mathbb Z\setminus\{0\}$。
 若实轴只与 $D$ 相交于一个点，则单点相等不足以推出恒等。
 
 \paragraph{第20题　原解交叉引用}
-现存原文仅注明“见第六章习题”，无独立题面及编号对应。
-保留这一条目，待第六章逐题核对后建立准确交叉引用；
-不凭空补造习题。
+现存原文仅注明“见第六章习题”。已核对 source.md
+第4520行附近的“17（第四章第20题）”，确指第\ref{ch:conformal}章第17题，
+即边界恒模的非常数全纯函数必在域内有零点；完整证明见该题。
+此处保留原编号与准确交叉引用，不重复抄录。
 
 \chapter{留数}
 \label{ch:residue}
@@ -2115,5 +2116,461 @@ $R>\max(1,\sum_{j<n}|a_j|/|a_n|)$。
 于是 $P$ 在整个复平面恰有 $n$ 个根（按代数重数），
 不声称它们彼此不同。
 该证明不依赖预先知道多项式全部因式分解，因而不循环论证。
+
+\chapter{保形映照}
+\label{ch:conformal}
+\section{局部单叶性、面积与 Schwarz 引理（第1--7题）}
+% source.md 4156--4257
+以下用 $\mathbb D=\{|z|<1\}$、$\mathbb H=\{\operatorname{Im}z>0\}$。
+单叶全纯指全纯且单射；保形映照到指定区域时还须证明满射。
+
+\paragraph{第1题　单叶映射的面积变换}
+设 $f:D\to D^*$ 双全纯。先证明全纯单射的导数在域内非零：
+若 $f'(a)=0$，则非恒定性保证
+$f(z)-f(a)=(z-a)^m h(z)$，$m\ge2,h(a)\ne0$。
+取足够小的闭圆盘，使其中只有这一个零点且边界无零点。
+由 Rouché 定理，对充分小的非零 $w-f(a)$，
+$f(z)-w$ 在盘内有 $m$ 个零点（按重数）。
+又可缩盘使 $f'$ 仅在 $a$ 有零点，因此这些原像均简单且互异，
+与单射矛盾。故 $f'\ne0$。
+写 $f=u+\ii v$，由 Cauchy--Riemann 方程，
+\[
+ \det\frac{\partial(u,v)}{\partial(x,y)}
+ =u_xv_y-u_yv_x=u_x^2+u_y^2=|f'|^2>0.
+\]
+因此由实变量换元公式
+$\operatorname{Area}(D^*)=\iint_D|f'(z)|^2\,\mathrm dx\,\mathrm dy$。
+对于无界域或无限面积，使用紧集耗尽与非负积分单调收敛，
+等式仍成立（允许无穷大）。
+原解声称导数在 $\overline D$ 也非零，题设只保证域内；
+例如 $z^2$ 在右半单位圆盘单叶而在边界点0导数为零。
+
+\paragraph{第2题　值域受限时的面积不等式}
+由第1题及 $|f|\le1$，
+\[
+ \iint_D|f'(z)|^2\,\mathrm dx\,\mathrm dy
+ =\operatorname{Area}(f(D))\le\pi .
+\]
+非常数全纯映射是开映射，故其像实际在开单位盘内。
+如果 $f(D)$ 为整个盘，则取等；反向不一定：
+删去从0至1的径向线段所得裂口圆盘面积仍为 $\pi$。
+不能仅从面积相等推出像域相等。
+特别当 $D=\mathbb D$ 且 $f(z)=\sum a_nz^n$ 单叶时，
+由第\ref{ch:series}章第6题对 $f'$ 使用 Parseval，再对半径积分，
+得到
+\[
+ \operatorname{Area}(f(\mathbb D))=\pi\sum_{n\ge1}n|a_n|^2,
+ \qquad \sum_{n\ge1}n|a_n|^2\le1 .
+\]
+非单叶情形面积积分计原像重数，不可省略单射假设。
+
+\paragraph{第3题　局部单叶性的定量证明}
+设 $f$ 在0的邻域全纯且 $a_1=f'(0)\ne0$。
+Taylor 级数 $f=\sum_{n\ge0}a_nz^n$ 在某盘内收敛。
+取 $\rho>0$ 足够小，使
+$B_\rho=\sum_{n\ge2}n|a_n|\rho^{n-1}<|a_1|$。
+此选择可行：固定一个较小收敛半径，导数级数的绝对尾和可控，
+每个有限项随 $\rho\downarrow0$ 趋零。
+对 $|z_j|<\rho$，利用
+$z_1^n-z_2^n=(z_1-z_2)\sum_{k=0}^{n-1}z_1^{n-1-k}z_2^k$，
+得
+\[
+ |f(z_1)-f(z_2)|\ge(|a_1|-B_\rho)|z_1-z_2| .
+\]
+故局部单叶，且逆映射局部 Lipschitz。
+另一证明：令 $F=f-f(0)$，选圆周 $|z|=r$，
+使其内仅有一个简单零点0，令 $m=\min_{|z|=r}|F(z)|>0$。
+在充分小的邻域 $|F(z)|<m$。若两点具有相同的像 $w$，
+则 $F-w$ 在大盘内至少有两个零点；而 Rouché 定理给恰有一个，
+矛盾。结合第1题说明全纯映射局部单叶当且仅当导数非零。
+
+\paragraph{第4题　最小模原理}
+若 $f$ 在连通域 $D$ 全纯、非恒定且无零点，则 $1/f$ 全纯。
+若 $|f|$ 在内点取得最小值，$|1/f|$ 同处取得最大值，
+最大模原理迫使 $1/f$ 恒定，矛盾。
+更准确的局部形式是非恒定全纯函数在内点只能在零点处
+取得局部模极小值：若该点函数值非零，选无零点的小盘，
+仍可应用上述论证及恒等定理。
+例如 $f(z)=z$ 在0取最小值0，说明无零点条件不能省略。
+
+\paragraph{第5题　边界模与内部零点}
+设 $f$ 在 $|z|\le a$ 连续且内域全纯，
+边界 $|f|>m>0$，而 $|f(0)|<m$。
+闭盘紧致，$|f|$ 有全局最小值，且最小点必在内域。
+若 $f(0)=0$，结论立即成立；否则假设全盘无零点，
+由第4题只能为常函数，与边界和中心模的严格差异矛盾。
+因此至少一个内零点。
+另一法：若无零点，$1/f$ 全纯且边界模小于 $1/m$，
+最大模原理给 $|1/f(0)|<1/m$，与中心条件相反。
+也可对 $f$ 与 $f-f(0)$ 用 Rouché 定理：
+后者在0有零点，故前者具有至少相同数目的零点。
+
+\paragraph{第6题　圆盘零点的 Schwarz 估计}
+设 $f:\mathbb D\to\mathbb D$ 全纯，$f(a)=0$。
+原题分母缺共轭。令
+$T_a(z)=(z-a)/(1-\bar a z)$，
+则由第一章第12题的模平方恒等式，
+$T_a$ 将圆盘映入自身；逆式
+$T_a^{-1}(w)=(w+a)/(1+\bar a w)$ 也映入圆盘，
+故它是自同构，且 $T_a(a)=0$。
+对 $F=f\circ T_a^{-1}$ 使用 Schwarz 引理，
+\[
+ \boxed{|f(z)|\le\left|\frac{z-a}{1-\bar a z}\right|.}
+\]
+若在某 $z\ne a$ 取等，则 $F(w)=e^{\ii\theta}w$，
+即 $f=e^{\ii\theta}T_a$；在 $a$ 取等恒成立，不具刚性。
+还可由导数估计得 $|f'(a)|\le(1-|a|^2)^{-1}$。
+按字面无共轭的命题为假，例如 $a=\ii/2$、
+$f=T_a$、$z=9\ii/10$，正确右端为 $8/11$，
+错误右端仅为 $8/29$。
+
+\paragraph{第7题　单位圆盘全部自同构}
+若双全纯 $f:\mathbb D\to\mathbb D$ 满足 $f(a)=0$，
+令 $F=f\circ T_a^{-1}$。$F$ 与逆映射都固定零点，
+Schwarz 引理分别给 $|F(w)|\le|w|$ 与 $|w|\le|F(w)|$。
+因此 $F(w)=e^{\ii\theta}w$，故
+\[
+ f(z)=e^{\ii\theta}\frac{z-a}{1-\bar a z},
+ \quad |a|<1,\ \theta\in\R .
+\]
+反向，由第6题和旋转的双全纯性，所有这类函数均满足条件。
+这里逆映射应满足 $T_a^{-1}(0)=a$，原解误写为
+$T_a^{-1}(a)=0$。若 $a$ 未指定，则取 $a=f^{-1}(0)$，
+得到全部圆盘自同构。
+
+\section{初等复合映射与曲线像（第8--10题）}
+% source.md 4258--4365
+\paragraph{第8题　水平带与裂口平面}
+(1) $\pi<\operatorname{Im}z<2\pi$。
+取 $w=e^{z-\pi\ii}=-e^z$。
+其模为 $e^{\operatorname{Re}z}$，辐角为
+$\operatorname{Im}z-\pi\in(0,\pi)$，
+因此值域为上半平面且每点原像唯一：
+$z=\log|w|+\ii(\arg w+\pi)$，$0<\arg w<\pi$。
+导数 $w$ 非零。原解末式 $-e^\pi$ 是常数，显然不能保形。
+
+(2) 从复平面删去正虚半轴（含0），令 $\zeta=-\ii z$，
+则 $\zeta$ 避开非负实轴。取 $0<\arg\zeta<2\pi$ 的平方根，
+\[
+ w=\sqrt{-\ii z}.
+\]
+其辐角在 $(0,\pi)$，逆式 $z=\ii w^2$ 恰恢复原域，
+故双全纯。若先选 $z$ 的辐角 $\pi/2<\theta<5\pi/2$，
+等价于 $w=e^{-\pi\ii/4}\sqrt{|z|}e^{\ii\theta/2}$。
+此支在 $z=1$ 的平方根为 $-1$ 而非1；
+原解的初值与所要求的半平面方向不相容。
+边界两岸分别映至实轴的两半轴。
+
+\paragraph{第9题　平方与平方根的曲线对应}
+令 $z=x+\ii y$、$w=u+\ii v=z^2$，
+则 $u=x^2-y^2,v=2xy$。
+四类曲线分别为
+\[
+\begin{array}{c|c|c}
+ \text{原曲线}&\text{像或全部逆像}&\text{退化情形}\\\hline
+ x=c_1\ne0&v^2=4c_1^2(c_1^2-u)&c_1=0:\ v=0,\ u\le0\\
+ y=c_2\ne0&v^2=4c_2^2(u+c_2^2)&c_2=0:\ v=0,\ u\ge0\\
+ u=c_3\ne0&x^2-y^2=c_3&c_3=0:\ y=\pm x\\
+ v=c_4\ne0&2xy=c_4&c_4=0:\ xy=0
+\end{array}
+\]
+前两式通过消去 $y$ 或 $x$ 得出；反向由
+$y=v/(2c_1)$ 或 $x=v/(2c_2)$ 可恢复原线上的点。
+后两式给平方映射的全部逆像，若指定平方根解析支，
+只取其中满足该支值域限制的部分。
+例如取右半平面值域的主平方根，则 $x>0$；
+对于穿过割线的直线须分段讨论。
+原解第一抛物线开口方向的负号及最后一项 $v=c_4$ 均须纠正。
+\begin{center}
+\begin{tikzpicture}[scale=.86]
+ \begin{scope}
+  \draw[->] (-2.1,0)--(2.2,0) node[right] {$u$};
+  \draw[->] (0,-2.05)--(0,2.15) node[above] {$v$};
+  \draw[blue,thick,domain=-1.9:1.9,samples=60] plot ({1-\x*\x/4},\x);
+  \draw[red,thick,domain=-1.9:1.9,samples=60] plot ({\x*\x/4-1},\x);
+  \node[blue,above right] at (1,.1) {$x=1$};
+  \node[red,below left] at (-1,-.1) {$y=1$};
+ \end{scope}
+ \begin{scope}[shift={(6,0)}]
+  \draw[->] (-2.2,0)--(2.25,0) node[right] {$x$};
+  \draw[->] (0,-2.05)--(0,2.15) node[above] {$y$};
+  \draw[blue,thick,domain=-1.65:1.65,samples=60] plot ({sqrt(1+\x*\x)},\x);
+  \draw[blue,thick,domain=-1.65:1.65,samples=60] plot ({-sqrt(1+\x*\x)},\x);
+  \draw[red,thick,domain=.28:2,samples=60] plot (\x,{.5/\x});
+  \draw[red,thick,domain=-2:-.28,samples=60] plot (\x,{.5/\x});
+  \node[blue,below right] at (1.0,-.15) {$u=1$};
+  \node[red,above right] at (.65,.77) {$v=1$};
+ \end{scope}
+\end{tikzpicture}
+
+{\small 左图为平方后的抛物线，右图为双曲线全部逆像；取值支决定其中的部分。}
+\end{center}
+
+\paragraph{第10题　双曲线间区域与抛物线外域}
+(1) 目标原域 $D=\{z=x+\ii y:x^2-y^2<1\}$。
+令 $z=\sqrt2\sin\zeta$，$\zeta=\xi+\ii\eta$。
+先说明 $\sin$ 在 $|\xi|<\pi/2$ 单叶且像为
+$\C\setminus((-\infty,-1]\cup[1,\infty))$：
+置 $q=e^{\ii\zeta}$，它双全纯映此带为右半平面，
+$\sin\zeta=(q-q^{-1})/(2\ii)$。
+给定 $s$，方程 $q^2-2\ii s q-1=0$ 的两根积为 $-1$。
+若有根在虚轴，则 $s=(t+t^{-1})/2$ 为实数且 $|s|\ge1$
+（$q=\ii t$，$t\in\R\setminus\{0\}$）。
+其余情形无虚轴根，两根关系 $q_2=-1/q_1$
+保证恰一根在右半平面，故所述像域及单射成立。
+在此带内，
+\[
+ x^2-y^2=1-\cos(2\xi)\cosh(2\eta).
+\]
+所以 $|\xi|<\pi/4$ 恰对应 $D$。
+$D$ 包含于上述裂口域的 $\sqrt2$ 倍中，故逆支
+$\zeta=\arcsin(z/\sqrt2)$（在0取0）在 $D$ 全纯。
+最后 $w=\ii e^{2\ii\zeta}$ 的辐角为
+$\pi/2+2\xi\in(0,\pi)$，模遍历正实数，
+因此所求双全纯映射为
+\[
+ \boxed{w=\ii\exp[2\ii\arcsin(z/\sqrt2)]}.
+\]
+原解使用根式的另一支，必须检验其方向；
+以上公式在 $z=0$ 给 $w=\ii$，明确落在上半平面。
+
+(2) 将 OCR 的 $v^*$ 按抛物线意图恢复为 $v^2$。
+原域 $E=\{w=u+\ii v:u<v^2/4-1\}$。
+它不含非负实轴，取 $0<\arg w<2\pi$ 的平方根
+$\sqrt w=x+\ii y$，故 $y>0$。利用
+\[
+ u-v^2/4+1=(1-y^2)(1+x^2)
+\]
+知 $w\in E$ 当且仅当 $y>1$。
+所以 $F(w)=\sqrt w-\ii$ 双全纯映 $E$ 为上半平面；
+逆式 $w=(F+\ii)^2$。边界 $y=1$ 映回抛物线
+$u=v^2/4-1$。若题面实为一次 $v$ 的方程则是直线，
+不能沿用此抛物线解。
+\begin{center}
+\begin{tikzpicture}[scale=.86]
+ \begin{scope}
+  \fill[blue!14] plot[domain=-1.65:1.65,samples=50] ({-sqrt(1+\x*\x)},\x)
+  --plot[domain=1.65:-1.65,samples=50] ({sqrt(1+\x*\x)},\x)--cycle;
+  \draw[->] (-2.5,0)--(2.55,0) node[right] {$x$};
+  \draw[->] (0,-1.9)--(0,2) node[above] {$y$};
+  \draw[blue,thick,domain=-1.65:1.65,samples=50] plot ({-sqrt(1+\x*\x)},\x);
+  \draw[blue,thick,domain=-1.65:1.65,samples=50] plot ({sqrt(1+\x*\x)},\x);
+  \node[below] at (0,-1.9) {双曲线之间};
+ \end{scope}
+ \begin{scope}[shift={(6.3,0)}]
+  \fill[blue!14] (-2.2,-1.8)--plot[domain=-1.8:1.8,samples=50] ({\x*\x/4-1},\x)--(-2.2,1.8)--cycle;
+  \draw[->] (-2.35,0)--(1.8,0) node[right] {$u$};
+  \draw[->] (0,-1.95)--(0,2) node[above] {$v$};
+  \draw[blue,thick,domain=-1.8:1.8,samples=50] plot ({\x*\x/4-1},\x);
+  \node[below] at (-.2,-1.95) {抛物线左方};
+ \end{scope}
+\end{tikzpicture}
+
+{\small 两个目标原域的有限窗口示意。}
+\end{center}
+
+\section{分式线性变换与裂口域（第11--17题）}
+% source.md 4366--4527
+\paragraph{第11题　圆盘到上半平面的三点归一化}
+(1) 令 $Q(z)=\ii(1-z)/(1+z)$。
+$\operatorname{Im}Q=(1-|z|^2)/|1+z|^2>0$，
+逆式 $z=(\ii-Q)/(\ii+Q)$ 同样恢复圆盘。
+边界延拓 $Q(-1)=\infty,Q(1)=0,Q(\ii)=1$，
+所以 $w=Q(z)$ 满足要求。
+
+(2) 在上一映射后复合 $M(q)=q/(2-q)$，
+实系数行列式为2，故为上半平面自同构。
+它将 $\infty,0,1$ 分别映为 $-1,0,1$。
+于是
+\[
+ w=\frac{\ii(1-z)}{2(1+z)-\ii(1-z)} .
+\]
+代入 $z=-1,1,\ii$ 验证全部对应。
+原解的分母系数可借交比或上述复合独立检查。
+三个边界点的对应唯一确定 Möbius 变换；因所有
+圆盘到上半平面的双全纯映射都是 Möbius 变换（第7题复合 Cayley），
+故这也是所求保形映射的唯一解。
+
+\paragraph{第12题　上半平面自身的三点归一化}
+实系数 Möbius 变换 $T(z)=(Az+B)/(Cz+D)$，
+若 $\Delta=AD-BC>0$，则
+$\operatorname{Im}T(z)=\Delta\operatorname{Im}z/|Cz+D|^2>0$，
+逆变换同样满足条件。
+(1) $-1,0,1$ 分别对应 $0,1,\infty$，
+取 $T(z)=(z+1)/(1-z)$，行列式2。
+(2) $\infty,0,1$ 分别对应 $0,1,\infty$，
+取 $T(z)=1/(1-z)$，行列式1。
+两者均满足三个边界对应且双全纯。
+不能仅代入三个点而忽略行列式符号：负行列式会交换上下半平面。
+
+\paragraph{第13题　归一化的圆盘自同构}
+由第7题，$f(z)=e^{\ii\theta}(z-a)/(1-\bar a z)$。
+$f(0)=1/2$ 给 $-ae^{\ii\theta}=1/2$；
+$f'(0)=e^{\ii\theta}(1-|a|^2)>0$ 迫使 $e^{\ii\theta}=1$。
+故 $a=-1/2$，唯一解为
+\[
+ f(z)=\frac{2z+1}{z+2},\quad f'(0)=\frac34.
+\]
+逆式 $(2w-1)/(2-w)$ 把单位盘送回自身。
+这里正导数条件指正实数，不是比较一般复数大小。
+
+\paragraph{第14题　Apollonius 圆的反演对称}
+假设 $z_1\ne z_2$、$k>0,k\ne1$。
+平方 $|(z-z_1)/(z-z_2)|=k$ 并配方，
+\[
+ \left|z-\frac{z_1-k^2z_2}{1-k^2}\right|^2
+ =\frac{k^2|z_1-z_2|^2}{(1-k^2)^2}.
+\]
+圆心 $c=(z_1-k^2z_2)/(1-k^2)$，
+半径 $R=k|z_1-z_2|/|1-k^2|$，原解漏绝对值，
+在 $k>1$ 时会错误地给负半径。
+由 $z_1-c=k^2(z_2-c)$，
+\[
+ (z_1-c)\overline{(z_2-c)}=R^2,
+\]
+两点位于同一径向且径向距离之积为 $R^2$，
+恰为关于圆的反演对称关系。只验证距离乘积而不验证同向不充分。
+$k=1$ 时变为两点的垂直平分线，不是普通有限圆。
+若 $z_1=z_2$ 且 $k\ne1$，方程无解，故必须补互异条件。
+
+\paragraph{第15题　圆盘的径向裂口}
+题面称“半闭区间”但 OCR 写 $(1/2,1)$。
+若只删开线段而保留端点 $1/2$，所得集合不开放，
+不能成为保形映射的定义域。按区域要求恢复为
+$D=\mathbb D\setminus[1/2,1)$。
+第一步 $\zeta=(2z-1)/(2-z)$，
+由第13题的逆映射，将原域双全纯映为
+$\mathbb D\setminus[0,1)$。
+第二步取 $0<\arg\zeta<2\pi$ 的 $q=\sqrt\zeta$，
+得到上半单位圆盘，逆为 $\zeta=q^2$。
+第三步 $p=(1+q)/(1-q)$，有
+\[
+ \operatorname{Re}p=\frac{1-|q|^2}{|1-q|^2}>0,\qquad
+ \operatorname{Im}p=\frac{2\operatorname{Im}q}{|1-q|^2}>0.
+\]
+逆式 $q=(p-1)/(p+1)$ 恢复上半圆盘，故像为第一象限。
+第四步 $p^2$ 把该象限双全纯映为上半平面，
+最后用 Cayley 映射得到
+\[
+ \boxed{w=\frac{p^2-\ii}{p^2+\ii}
+ =\frac{(1+q)^2-\ii(1-q)^2}{(1+q)^2+\ii(1-q)^2}.}
+\]
+每一步均具有指定解析逆支，因此是双全纯映射。
+原解末式有一处平方漏写；这里根据像域重新构造，
+不依赖未核实的图6.5。
+
+\paragraph{第16题　五个复合保形映射}
+记 $C(h)=(h-\ii)/(h+\ii)$ 为上半平面到单位盘的 Cayley 映射。
+
+(1) 两个单位盘 $|z|<1$、$|z-1|<1$ 的公共部分。
+交点 $a=(1+\sqrt3\ii)/2,b=\bar a$。
+令 $q=(b/a)(z-a)/(z-b)$。
+两圆周分别变为过原点的直线：
+通过 $z=0$ 的圆映为实轴，通过 $z=1$ 的圆映为
+辐角 $2\pi/3$ 的直线，因为 $q(0)=1$、$q(1)=e^{2\pi\ii/3}$。
+内点 $z=1/2$ 映为 $e^{\pi\ii/3}$，
+故两圆内部的公共像是 $0<\arg q<2\pi/3$。
+Möbius 逆映射验证没有额外区域。
+取该连续辐角的 $q^{3/2}$，得到上半平面，故
+$w=C(q^{3/2})$。
+
+(2) $0<\arg z<\alpha<2\pi,\ |z|<1$。
+先取指定支 $q=z^{\pi/\alpha}$，像恰为上半单位盘，
+再用第15题第三、四步和 Cayley 变换：
+\[
+ w=C\left[\left(\frac{1+z^{\pi/\alpha}}
+ {1-z^{\pi/\alpha}}\right)^2\right].
+\]
+原解的幂指数与分母 OCR 损坏；上述每一步均可显式求逆。
+
+(3) 圆环 $0<a<|z|<b$ 删去正实轴径向线段。
+取 $0<\arg z<2\pi$ 的对数，令
+$\zeta=\log(z/a)$，像为矩形
+$0<\operatorname{Re}\zeta<L=\log(b/a)$、
+$0<\operatorname{Im}\zeta<2\pi$，逆为 $z=ae^\zeta$。
+矩形不能通过一次指数直接映为完整上半平面。
+以下给可计算的 Schwarz--Christoffel 定标。
+令 $0<k<1,k'=\sqrt{1-k^2}$，定义
+$K(k)=\int_0^{\pi/2}(1-k^2\sin^2t)^{-1/2}\,\mathrm dt$。
+取唯一 $k$ 满足 $K(k')/K(k)=2\pi/L$：
+左边连续严格递减，端点极限分别为 $\infty,0$。
+定义上半平面到矩形的映射
+\[
+ F(h)=\frac{L}{2K(k)}
+ \int_0^h\frac{\mathrm dt}{\sqrt t\sqrt{1-t}\sqrt{1-k^2t}} .
+\]
+各根取上半平面内解析支，在 $0<t<1$ 的边界值为正。
+预顶点 $0,1,k^{-2},\infty$ 对应四个直角。
+首边积分 $2K(k)$（取 $t=\sin^2\theta$）、
+第二边积分方向为正虚轴，绝对值 $2K(k')$
+（取 $t=[1-(k')^2\sin^2\theta]^{-1}$）。
+因此边长分别为 $L,2\pi$，由 Schwarz--Christoffel 定理
+及直角边界闭合，$F$ 双全纯映为指定矩形。
+所求为 $w=C(F^{-1}(\log(z/a)))$，
+其中逆函数取 $F$ 的唯一双全纯逆。
+原解此问仅指第七章，此处给出独立可计算形式；
+后续仍须核对第七章原解是否采用相同定标。
+
+(4) 两内切圆 $|z|=2$、$|z-1|=1$ 所夹区域，
+即 $|z|<2$ 且 $|z-1|>1$。公共切点为2。
+取 $\zeta=1/(2-z)$。由 $z=2-1/\zeta$ 得
+$|z|<2\iff\operatorname{Re}\zeta>1/4$，
+$|z-1|>1\iff\operatorname{Re}\zeta<1/2$。
+故像为竖带 $1/4<\operatorname{Re}\zeta<1/2$。
+令 $h=\exp[4\pi\ii(\zeta-1/4)]$，
+其辐角在 $(0,\pi)$，模遍历正实数，逆对数支唯一，
+故 $w=C(h)$。
+这也等价于 $h=e^{-2\pi\ii z/(z-2)}$，
+原解指数号须与最后 Cayley 的目标半平面相配。
+\begin{center}
+\begin{tikzpicture}[scale=.92]
+ \begin{scope}
+  \fill[blue!14,even odd rule] (0,0) circle (2) (1,0) circle (1);
+  \draw[blue,dashed] (0,0) circle (2) (1,0) circle (1);
+  \draw[->] (-2.15,0)--(2.45,0) node[right] {$x$};
+  \draw[->] (0,-2.1)--(0,2.2) node[above] {$y$};
+  \fill (2,0) circle (2pt) node[below right] {$2$};
+ \end{scope}
+ \draw[->] (2.7,.6)--(4.15,.6) node[midway,above] {$\zeta$};
+ \begin{scope}[shift={(5.4,0)}]
+  \fill[blue!14] (.45,-1.65) rectangle (1.7,1.65);
+  \draw[blue,dashed] (.45,-1.65)--(.45,1.65);
+  \draw[blue,dashed] (1.7,-1.65)--(1.7,1.65);
+  \draw[->] (-.35,0)--(2.45,0) node[right] {$u$};
+  \draw[->] (0,-1.75)--(0,1.85) node[above] {$v$};
+  \node[below] at (.45,0) {$1/4$};
+  \node[below] at (1.7,0) {$1/2$};
+ \end{scope}
+\end{tikzpicture}
+
+{\small 内切圆之间映为竖直带域；带宽在示意图中作了放大。}
+\end{center}
+
+(5) 单位圆盘到水平带 $0<\operatorname{Im}w<1$，
+并使 $-1,1,\ii$ 的边界值为 $\infty,\infty,\ii$。
+取 $\zeta=(1+z)/(1-z)$，其像为右半平面。
+主对数的辐角在 $(-\pi/2,\pi/2)$，因此
+\[
+ \boxed{w=\frac1\pi\operatorname{Log}\frac{1+z}{1-z}+\frac\ii2.}
+\]
+实部任意，虚部恰在 $(0,1)$。逆式
+$z=(e^{\pi(w-\ii/2)}-1)/(e^{\pi(w-\ii/2)}+1)$。
+从盘内趋向 $-1,1$ 时实部分别趋 $-\infty,+\infty$，
+在扩充平面都对应 $\infty$；趋向 $\ii$ 时 $\zeta\to\ii$，
+边界值 $w=\ii$。
+原解等价表达式若使用上半平面对数支也可成立，
+但不能不说明辐角区间。
+
+\paragraph{第17题　常模边界必有内零点}
+（原文注明“第四章第20题”。）
+设 $D$ 为有界区域、边界为简单闭曲线 $C$，
+$f$ 在闭域连续、域内全纯且非常数，$|f|=c$ 在边界恒定。
+若 $c=0$，最大模原理推出 $f\equiv0$，与题设矛盾。
+故 $c>0$。假设域内无零点，则 $1/f$ 在闭域连续、
+域内全纯。分别用最大模原理，
+$|f|\le c$、$|1/f|\le1/c$，故 $|f|\equiv c$。
+由第二章第4题，$f$ 恒定，矛盾。因此至少有一个内零点。
+本题正是第\ref{ch:series}章第20题的原文交叉引用所指，
+现已完成实际题号对应。
 
 \end{document}
