@@ -14,6 +14,7 @@
 | 数学分析中的问题（三卷，法文版中文题解） | Wieslawa J. Kaczor、Maria T. Nowak | [工程](kaczor-nowak-analysis-problems-zh/) · [第一卷](kaczor-nowak-analysis-problems-zh/vol1/main.tex) · [第二卷](kaczor-nowak-analysis-problems-zh/vol2/main.tex) · [第三卷](kaczor-nowak-analysis-problems-zh/vol3/main.tex) · [进度与质检](kaczor-nowak-analysis-problems-zh/progress.md) |
 | X–ENS 数学口试习题集（代数三卷、分析两卷） | Serge Francinou、Hervé Gianella、Serge Nicolas | [工程](francinou-gianella-nicolas-oraux-x-ens-zh/) · [五卷目录](francinou-gianella-nicolas-oraux-x-ens-zh/README.md) · [进度及质检](francinou-gianella-nicolas-oraux-x-ens-zh/progress.md) |
 | 代数与分析：大学一年级数学教程及习题详解（第2版） | Stéphane Balac、Frédéric Sturm | [工程](balac-sturm-algebre-analyse-zh/) · [主稿](balac-sturm-algebre-analyse-zh/main.tex) · [进度与质检](balac-sturm-algebre-analyse-zh/progress.md) |
+| 分析与代数：大学二年级数学教程、习题详解及 Maple 示例 | Stéphane Balac、Laurent Chupin | [工程](balac-chupin-analyse-algebre-zh/) · [主稿](balac-chupin-analyse-algebre-zh/main.tex) · [进度与质检](balac-chupin-analyse-algebre-zh/progress.md) |
 
 [双语书目数据](catalog.json) · [翻译与出版规范](../docs/math-book-quality-standard.md)
 
