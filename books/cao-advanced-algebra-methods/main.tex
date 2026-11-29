@@ -3628,20 +3628,36 @@ $x_i=\det A(i\to b)/\det A$，其中 $A(i\to b)$ 是第 $i$ 列换成 $b$ 的矩
 该方程组的系数行列式为
 $\prod_j\lambda_j\prod_{i<j}(\lambda_j-\lambda_i)\ne0$，所以全部 $m_j=0$，矛盾。因此没有非零特征值，特征多项式为 $x^n$；由 Cayley--Hamilton 定理，$A^n=0$。
 
-即使 $A$ 不可对角化，三角化后 $A^k$ 的对角元仍是各特征值的 $k$ 次幂，故迹公式成立。这里重数 $m_j$ 是正整数，在特征零的域中非零。若允许正特征，则例如 $A=I_p$ 在特征 $p$ 下各次迹均为零，却不幂零。
+迹公式不需要可对角化：在特征多项式的分裂域内，$A$ 可相似于上三角矩阵，其 $k$ 次幂的对角元就是各对角元的 $k$ 次幂。Vandermonde 系统中的重数是域中的元素 $m_j\cdot1$，在特征零或特征大于 $n$ 时均非零。
+
+另一证法是 Newton 恒等式。写特征多项式为 $x^n+c_1x^{n-1}+\cdots+c_n$，记 $s_k=\operatorname{tr}(A^k)$、$c_0=1$，则
+\[
+ kc_k=-\sum_{j=1}^k c_{k-j}s_j,\qquad 1\le k\le n.
+\]
+题设使右端为零，逐次得 $c_k=0$，故 $A^n=0$。反向若 $A$ 幂零，则所有正整数次幂的迹均为零。因此在数域上这是幂零的充要判据。正特征下不能无条件推广：特征 $p$ 时 $A=I_p$ 的全部正整数次幂迹均为零，但 $A$ 可逆。
 
 \paragraph{例8.5}
 不同特征值 $\lambda_1,\ldots,\lambda_s$ 对应的非零特征向量 $x_1,\ldots,x_s$ 线性无关。
 若 $\sum_j c_jx_j=0$，分别作用 $I,A,\ldots,A^{s-1}$ 得
 $\sum_j\lambda_j^k c_jx_j=0$（$0\le k<s$）。对每个坐标，未知量为 $c_j(x_j)_i$，系数矩阵是可逆 Vandermonde 矩阵，故 $c_jx_j=0$ 对所有 $j$ 成立。因 $x_j\ne0$，全部 $c_j=0$。
 
-也可构造谱分离多项式 $p_i(t)=\prod_{j\ne i}(t-\lambda_j)/(\lambda_i-\lambda_j)$。将 $p_i(A)$ 作用到假设的线性关系上，仅剩 $c_ix_i$，立即得 $c_i=0$。此论证不要求所有特征值都已列出。
+也可构造 Lagrange 谱分离多项式
+\[
+ p_i(t)=\prod_{j\ne i}\frac{t-\lambda_j}{\lambda_i-\lambda_j},
+ \qquad p_i(\lambda_j)=\delta_{ij}.
+\]
+于是 $p_i(A)x_j=\delta_{ij}x_j$，作用于原关系便得 $c_ix_i=0$。同理，若 $u_j\in\ker(A-\lambda_jI)$ 且 $\sum_j u_j=0$，则 $p_i(A)u_i=u_i$ 而其余项被消去，故各特征空间之和为直和。该论证不要求列出全部特征值，也不要求 $A$ 可对角化。只有在这些特征空间的直和上，才可直接把 $p_i(A)$ 解释为相应坐标投影；不能据此断言它在整个空间上均为投影。
 
 \paragraph{例8.6}
 若 $A$ 为方阵、$B$ 行满秩且 $AB=B$，证明 $A=I$。
 由 $B^T(A^T-I)=0$，且 $B^T$ 列满秩，知 $A^T-I$ 的每一列均为零。故 $A=I$。也可对 $(A-I)B=0$ 右乘例8.1所构造的右逆。
 
-由于 $B$ 行满秩，$\operatorname{im}B$ 等于 $A$ 的整个定义域。等式 $AB=B$ 表明 $A$ 在该像上恒等，因此 $A=I$；若不满秩，只能推出在 $\operatorname{im}B$ 上恒等。
+设 $A$ 为 $m$ 阶，$B$ 为 $m\times p$ 矩阵。若 $BR=I_m$，则 $(A-I_m)BR=0$ 直接得 $A=I_m$。
+若去掉行满秩条件，令 $U=\operatorname{im}B$、$r=\dim U$，则 $AB=B$ 等价于 $A|_U=I_U$。选取 $U$ 的基并扩充为全空间基，所有满足条件的 $A$ 在该基下恰为
+\[
+ \begin{pmatrix}I_r&X\\0&Y\end{pmatrix},
+\]
+其中 $X,Y$ 任意。因而当 $r<m$ 时结论一般不成立，满秩正是对所有 $A$ 强制 $A=I_m$ 的必要条件。
 
 \paragraph{例8.7（严格对角占优）}
 若复方阵 $A$ 满足
@@ -3654,14 +3670,29 @@ $|a_{ii}|>\sum_{j\ne i}|a_{ij}|$ 对所有 $i$ 成立，则 $A$ 可逆。
 \]
 除以 $|x_k|$ 后与严格不等式矛盾。
 
-设 $\delta=\min_i(|a_{ii}|-\sum_{j\ne i}|a_{ij}|)>0$。对任意 $x$，取最大模坐标便得到 $\|Ax\|_\infty\ge\delta\|x\|_\infty$。这同时给出单射性与逆矩阵的范数估计 $\|A^{-1}\|_\infty\le1/\delta$。
+设 $\delta=\min_i(|a_{ii}|-\sum_{j\ne i}|a_{ij}|)>0$。取 $|x_k|=\|x\|_\infty$，由反三角不等式，
+\[
+ \|Ax\|_\infty\ge |(Ax)_k|
+ \ge\left(|a_{kk}|-\sum_{j\ne k}|a_{kj}|\right)\|x\|_\infty
+ \ge\delta\|x\|_\infty.
+\]
+以 $x=A^{-1}b$ 代入，得 $\|A^{-1}\|_\infty\le1/\delta$。这一估计对误差同样有效：若 $Ax=b$，近似解 $\widehat x$ 的残差为 $r=b-A\widehat x$，则 $\|x-\widehat x\|_\infty\le\|r\|_\infty/\delta$。若只满足非严格对角占优，则不能保证可逆，例如 $\begin{psmallmatrix}1&-1\\-1&1\end{psmallmatrix}$ 即为反例。
 
 \paragraph{例8.8}
 设非零列向量 $\alpha,\beta\in F^n$，$A$ 可逆，证明
 $B=(\beta^TA^{-1}\alpha)A-\alpha\beta^T$ 奇异。
 取 $x=A^{-1}\alpha\ne0$。直接计算
 $Bx=(\beta^TA^{-1}\alpha)\alpha-\alpha(\beta^TA^{-1}\alpha)=0$，所以 $B$ 有非零核。
-进一步，令 $d=\beta^TA^{-1}\alpha$、$u=A^{-1}\alpha$。若 $d\ne0$，则 $A^{-1}B=dI-u\beta^T$，任何核向量 $y$ 满足 $dy=u(\beta^Ty)$，故核恰为 $\Span(u)$，秩为 $n-1$。若 $d=0$，则 $B=-\alpha\beta^T$ 为秩一矩阵，此时 $n\ge2$，且同一 $u$ 仍为非零核向量。
+进一步，记 $d=\beta^TA^{-1}\alpha$、$u=A^{-1}\alpha$。若 $d\ne0$，则
+\[
+ A^{-1}B=d(I-u\beta^T/d).
+\]
+因 $\beta^Tu=d$，括号内是沿 $\Span(u)$ 投影到 $\ker\beta^T$ 的投影算子，故 $\ker B=\Span(u)$、$\operatorname{im}B=A(\ker\beta^T)$，秩恰为 $n-1$。若 $d=0$，则 $B=-\alpha\beta^T$ 为秩一矩阵，$\ker B=\ker\beta^T$，且 $u$ 属于该核；此情形要求 $n\ge2$。
+同类矩阵还满足
+\[
+ \det(tA-\alpha\beta^T)=\det A\cdot t^{n-1}(t-d).
+\]
+证明：在以 $u$ 为首向量的基中，$u\beta^T$ 的像包含在首坐标直线上，首对角元为 $d$，其余对角元为零。故 $tI-u\beta^T$ 的行列式为 $t^{n-1}(t-d)$，不需要除以 $t$。
 
 
 \paragraph{例8.9}
@@ -3673,7 +3704,17 @@ $(1-n/k)e^Tx=0$；因 $k<n$，故 $e^Tx=0$，进而 $x=0$。
 所以 $B$ 可逆。互换 $A,B$，将 $k$ 换为 $n-k$，同理得到反向结论。
 \textbf{校勘：} 原书在证明中直接除以 $e^Tx$，遗漏其可能为零的情形；此处无需该除法。
 
-更强的行列式恒等式不要求可逆：取以 $e$ 为首向量的基，$A,B$ 在该基下均为上块三角阵，首对角元分别为 $k,n-k$。由于 $ee^T$ 的像包含于 $\Span(e)$，在商空间 $F^n/\Span(e)$ 上两个诱导矩阵互为负值。因而 $\det B=(-1)^{n-1}(n-k)\det A/k$，在特征零的数域上成立。
+更强地，取以 $e$ 为首向量的基，设两个诱导矩阵的分块形式为
+\[
+ A\sim\begin{pmatrix}k&a^T\\0&C\end{pmatrix},
+ \qquad B\sim\begin{pmatrix}n-k&b^T\\0&-C\end{pmatrix}.
+\]
+这里使用同一个基；右下块互为负值是因为 $ee^T$ 的像包含于 $\Span(e)$，它在商空间上的诱导映射为零。数域上 $k,n-k$ 均非零，故
+\[
+ \rank A=\rank B=1+\rank C,\qquad
+ k\det B=(-1)^{n-1}(n-k)\det A.
+\]
+因此不仅同时可逆，而且秩完全相同。正特征下应要求 $k$ 与 $n-k$ 在底域中均非零，才能沿用等秩结论；例如特征2时 $n=3,k=1$、$A=I_3$，则 $Be=0$，结论失效。
 
 
 \paragraph{例8.10}
@@ -3681,14 +3722,30 @@ $(1-n/k)e^Tx=0$；因 $k<n$，故 $e^Tx=0$，进而 $x=0$。
 若 $(D+A)x=0$ 有非零实解，左乘 $x^T$ 得
 $0=x^TDx+x^TAx=x^TDx>0$，矛盾。这里 $x^TAx=0$ 由反对称性保证。
 
-对任意实 $t$，$D+tA$ 的二次型均等于 $x^TDx>0$（$x\ne0$），故整个路径上的矩阵都可逆。由行列式连续性还得到 $\det(D+A)>0$，因为 $\det D>0$。
+对任意实 $t$，$D+tA$ 的二次型均为 $x^TDx$，故均可逆。由行列式连续性及 $\det D>0$，得 $\det(D+A)>0$。
+进一步令 $d_{\min}=\min_i d_i>0$。Cauchy--Schwarz 不等式给出
+\[
+ d_{\min}\|x\|_2^2\le x^T(D+A)x
+ \le\|x\|_2\|(D+A)x\|_2.
+\]
+故 $\|(D+A)^{-1}\|_2\le d_{\min}^{-1}$。更一般地，若实矩阵 $M$ 的对称部分 $(M+M^T)/2$ 正定，则同一证明给出可逆性。复数域中的相应条件是 Hermite 部分 $(M+M^*)/2$ 正定，并取 $x^*Mx$ 的实部；不能直接把普通转置的反对称条件照搬到复内积。
 
 \paragraph{例8.11}
 实方阵 $A$ 的 $A^TA$ 的特征值全小于1，证明 $I-A$ 可逆。
 由实对称矩阵谱定理知 $I-A^TA$ 正定。若 $Ax=x$ 且 $x\ne0$，则
 $x^T(I-A^TA)x=\|x\|^2-\|Ax\|^2=0$，矛盾。
 
-令 $c=\sqrt{\lambda_{\max}(A^TA)}<1$，则 $\|Ax\|_2\le c\|x\|_2$。因此 $\|(I-A)x\|_2\ge(1-c)\|x\|_2$，不仅证明可逆，也给出 $\|(I-A)^{-1}\|_2\le(1-c)^{-1}$。
+令 $c=\sqrt{\lambda_{\max}(A^TA)}<1$，则 $\|A\|_2=c$。由反三角不等式得 $\|(I-A)x\|_2\ge(1-c)\|x\|_2$，所以 $\|(I-A)^{-1}\|_2\le(1-c)^{-1}$。
+亦可直接构造逆矩阵。令 $S_N=\sum_{j=0}^N A^j$，则
+\[
+ (I-A)S_N=S_N(I-A)=I-A^{N+1}.
+\]
+由 $\|A^{N+1}\|_2\le c^{N+1}$，可知几何级数收敛且
+\[
+ (I-A)^{-1}=\sum_{j=0}^{\infty}A^j,\qquad
+ \|(I-A)^{-1}-S_N\|_2\le\frac{c^{N+1}}{1-c}.
+\]
+注意题设为最大奇异值小于1，这是充分条件，不是 $I-A$ 可逆的必要条件，例如 $A=2I$ 仍有 $I-A=-I$ 可逆。
 
 \paragraph{例8.12}
 实对称 $A,D$ 同为 $n$ 阶，$A$ 有 $s$ 个不小于1的特征值（按重数计），而 $D$ 的特征值均小于1。证明 $\rank(A-D)\ge s$。
@@ -3701,45 +3758,83 @@ $u^TAu\ge\|u\|^2>u^TDu$，因此 $(A-D)u\ne0$。限制映射在 $U$ 上单射，
 \]
 由惯性定理，$C^{-T}(A-I)C^{-1}$ 至少有 $s$ 个非负特征值；加 $I$ 后至少有 $s$ 个正特征值。故中间矩阵及 $A-D$ 的秩均不小于 $s$。
 
-更强地，$A-D$ 的二次型在 $s$ 维空间 $U$ 上严格正，故其正惯性指数至少为 $s$。若不足 $s$，非正谱空间的维数将大于 $n-s$，与 $U$ 必有非零交，矛盾。由此秩下界自动成立。
+更强地，令 $\delta=1-\lambda_{\max}(D)>0$，则对任意 $u\in U$，
+\[
+ u^T(A-D)u\ge\delta\|u\|^2.
+\]
+若 $A-D$ 中不小于 $\delta$ 的特征值不足 $s$ 个，则小于 $\delta$ 的特征子空间维数至少为 $n-s+1$，它与 $U$ 有非零交，矛盾。因此 $A-D$ 至少有 $s$ 个不小于 $\delta$ 的特征值，特别地正惯性指数及秩均至少为 $s$。此界可达到：当 $D=0$、$A=\diag(I_s,0_{n-s})$ 时，$\rank(A-D)=s$。若 $D$ 的谱只要求不大于1，则取 $A=D=I$ 可见原结论不再成立。
 
 \subsection{齐次解空间及维数}
 \paragraph{例8.13}
 设 $\ker A\subseteq\ker B$（二者列数相同）。证明 $\rank A=\rank B$ 当且仅当 $Ax=0$ 与 $Bx=0$ 同解。
 由秩零度公式，秩相等恰等价于两个核的维数相等；结合包含关系即得核相等。反向显然。
 
-设公共列数为 $n$，则 $\dim\ker A=n-\rank A$，$\dim\ker B=n-\rank B$。包含关系保证前一维数不超过后一维数；有限维空间中包含且等维必相等，反向由秩零度直接得。
+在包含关系下还有精确差值
+\[
+ \rank A-\rank B
+ =\dim\bigl(\ker B/\ker A\bigr)\ge0.
+\]
+因此等秩等价于该商空间为零。若没有核包含关系，仅仅等秩并不能推出齐次组同解，例如 $A=(1,0)$、$B=(0,1)$ 均为秩一行阵，但核不同。
 
 \paragraph{例8.14}
 证明 $\rank(AB)=\rank B$ 当且仅当 $ABx=0$ 与 $Bx=0$ 同解。
 因为 $\ker B\subseteq\ker(AB)$，直接应用例8.13。
 
-也可写成精确差值 $\rank B-\rank(AB)=\dim(\operatorname{im}B\cap\ker A)$，这是 $A$ 限制在 $\operatorname{im}B$ 上的秩零度公式。故等秩等价于该交为零，也等价于两齐次组同解。
+更精确地，$B$ 将 $\ker(AB)$ 满射到 $\operatorname{im}B\cap\ker A$，其限制映射的核恰为 $\ker B$。由第一同构定理，
+\[
+ \ker(AB)/\ker B\simeq\operatorname{im}B\cap\ker A,
+\]
+故
+\[
+ \rank B-\rank(AB)=\dim(\operatorname{im}B\cap\ker A).
+\]
+等秩、同解及 $A$ 在 $\operatorname{im}B$ 上单射三者等价。若中间空间维数为 $m$，该交的维数不超过 $m-\rank A$，从而同时导出 Sylvester 下界 $\rank(AB)\ge\rank A+\rank B-m$。
 
 \paragraph{例8.15}
 证明 $n$ 阶矩阵满足 $\rank A^n=\rank A^{n+1}$。
 若核不相等，则存在 $v$ 使 $A^{n+1}v=0$ 而 $A^nv\ne0$。对于关系 $\sum_{j=0}^n c_j A^jv=0$，若最小非零系数为 $c_k$，作用 $A^{n-k}$ 得 $c_k A^nv=0$，矛盾。故 $v,Av,\ldots,A^nv$ 线性无关，但共有 $n+1$ 个向量，不可能。于是核相等，再用秩零度公式得结论。
 
-核链一旦在第 $k$ 步稳定，即 $\ker A^k=\ker A^{k+1}$，若 $A^{k+2}x=0$，则 $Ax$ 落在相等的核内，从而 $x\in\ker A^{k+1}$。因此之后全部稳定。严格增长最多发生 $n$ 次，所以第 $n$ 步的秩等式成立，且更高次幂的秩保持不变。
+核链一旦在第 $k$ 步稳定，则 $A^{k+2}x=0$ 蕴含 $Ax\in\ker A^{k+1}=\ker A^k$，故 $x\in\ker A^{k+1}$。归纳知全部后续核相同，像也因包含且等维而稳定。严格增长最多发生 $n$ 次。
+
+取稳定点 $k=n$，记 $U=\ker A^n$、$W=\operatorname{im}A^n$。若 $w=A^nv\in U$，则 $A^{2n}v=0$；稳定性给出 $v\in\ker A^n$，故 $w=0$。再由秩零度公式得
+\[
+ F^n=U\oplus W.
+\]
+二者均为 $A$ 的不变子空间，$A|_U$ 幂零，而 $A(W)=W$ 使 $A|_W$ 可逆。这就是稳定核与稳定像分解。最坏情形 $A=J_n(0)$ 的秩在第 $n$ 步才稳定，故统一上界 $n$ 不能降低。
 
 \paragraph{例8.16}
 实矩阵 $A$ 满足 $\rank(A^TA)=\rank A=\rank(AA^T)$。
 由 $x^TA^TAx=\|Ax\|^2$ 得 $\ker(A^TA)=\ker A$，故前两秩相等。对 $A^T$ 应用同一结论，并利用 $\rank A^T=\rank A$ 得另一等式。在复数域须将转置改为共轭转置。
 
-实内积的正定性是关键。复数域使用普通转置时结论可能失败，例如 $A=(1,i)^T$ 为秩一列，而 $A^TA=0$。改用共轭转置后 $\|Ax\|^2=x^*A^*Ax$，同一核论证成立。
+设 $A$ 为 $m\times n$ 实矩阵。除了秩相等，还由 $\operatorname{im}(A^TA)\subseteq\operatorname{im}A^T$ 及等维得到
+\[
+ \operatorname{im}(A^TA)=\operatorname{im}A^T,\qquad
+ \operatorname{im}(AA^T)=\operatorname{im}A.
+\]
+从而 $(\ker A)^\perp=\operatorname{im}A^T$，且 $A^TA$ 限制到该子空间上正定。这也是秩亏最小二乘问题能够在核的正交补中获得唯一解的依据。复数域应使用共轭转置：普通转置下 $A=(1,i)^T$ 非零但 $A^TA=0$；共轭转置下正定内积恒等式仍成立。
 
 \paragraph{例8.17}
 设 $A\in F^{n\times m}$、$B\in F^{m\times p}$，$AB=0$，$\rank A=n$，且 $n+p>m$。证明 $B$ 的各列线性相关。
 $B$ 的列均在 $\ker A$ 中，而 $\dim\ker A=m-n<p$，所以 $\rank B<p$，结论成立。
 
-由 $\operatorname{im}B\subseteq\ker A$，直接得 $\rank B\le m-n<p$，故 $\dim\ker B=p-\rank B\ge p-m+n>0$。这还给出列相关关系空间的维数下界。
+更精确地，
+\[
+ \dim\ker B=p-\rank B\ge p-m+n>0.
+\]
+这给出列相关关系空间的维数下界，且可以达到。取
+$A=(I_n\mid0)$、$B=\binom{0}{(I_{m-n}\mid0)}$，其中 $B$ 有 $p$ 列，因 $p>m-n$ 尺寸相容，则 $AB=0$ 且 $\rank B=m-n$。若 $m=n$，下块为空、$B=0$，同样达到下界。
 
 \paragraph{例8.18}
 设 $A$ 为实对称方阵，$S_A=\{x\in\mathbb R^n:x^TAx=0\}$。证明 $S_A$ 为子空间当且仅当 $A$ 半正定或半负定。
 若 $A$ 半正定，写 $A=B^TB$，则 $S_A=\ker B=\ker A$，是子空间。半负定时对 $-A$ 应用同理。
 若 $A$ 不定，经合同可将二次型化为首两项为 $y_1^2-y_2^2$ 的标准形。取 $y=e_1+e_2,z=e_1-e_2$，二者二次型值均为零，而 $y+z=2e_1$ 的值为4，零值集合不封闭于加法。可逆坐标变换保持子空间性质，故原集合也不是子空间。
 
-在半定情形，零值集合恰为 $\ker A$，而非仅包含核。若 $A$ 不定，选正负谱方向的单位向量 $u,v$，按各自谱绝对值的平方根倒数缩放即可得到两个零值向量，其和的二次型严格正。此构造也可不写出完整合同标准形。
+也可直接用谱向量构造反例。设 $Au=au$、$Av=-bv$，其中 $a,b>0$，$u,v$ 为相互正交的单位向量。令
+\[
+ x=a^{-1/2}u+b^{-1/2}v,\qquad
+ y=a^{-1/2}u-b^{-1/2}v.
+\]
+则 $x^TAx=y^TAy=0$，但 $(x+y)^TA(x+y)=4$。此构造表明不定时零值集合即使对数乘封闭，也不对加法封闭。半定时它恰为 $\ker A$，不是一般意义下的零锥。
 
 \paragraph{例8.19}
 实二次型 $f$ 的正、负惯性指数为 $p,q$，且 $p\ge q$。证明存在 $q$ 维子空间 $W$，使 $f$ 在 $W$ 上恒为零。
@@ -3751,14 +3846,23 @@ $\sum_{i=1}^p y_i^2-\sum_{i=1}^q y_{p+i}^2$。
 \]
 所列向量线性无关，且任意线性组合均使两组平方和相等，因此 $W=T(U)$ 即为所求。$q=0$ 时取零子空间。
 
-若零惯性指数为 $z=n-p-q$，还可加入所有零方向得到维数 $q+z$ 的零值子空间。它是最大可能维数：在标准形下向负、零坐标投影在任一零值子空间上必须单射，否则非零纯正坐标向量将具有正值。
+若零惯性指数为 $z=n-p-q$，加入全部零坐标方向可得到 $q+z$ 维零值子空间。证明这是最大可能维数：向负、零坐标空间的投影限制到任一零值子空间必须单射，否则核中非零向量只有正坐标，其二次型值严格为正。故维数至多 $q+z$。不预设 $p\ge q$ 时，同理交换正负部分，得到最大维数
+\[
+ z+\min(p,q).
+\]
+此外，若 $f$ 在子空间 $W$ 上恒为零，则由极化恒等式 $2u^TAv=f(u+v)-f(u)-f(v)$，任意 $u,v\in W$ 均满足 $u^TAv=0$。这比仅要求各个基向量的二次型值为零更强。
 
 \subsection{非齐次解的结构}
 \paragraph{例8.20}
 若 $Ax=a$ 与 $Bx=b$ 均有解且同解，证明对应齐次组同解。
 取共同特解 $\xi$，两非齐次解集分别为 $\xi+\ker A$ 和 $\xi+\ker B$，相等后平移 $-\xi$，即得 $\ker A=\ker B$。
 
-取共同特解 $\xi$ 后，$x$ 为共同解恰当 $x-\xi$ 属于两个齐次核。非空假设不可省略，例如两个不相容方程组的解集同为空集，却可能有不同的系数矩阵核。
+反过来，若两齐次核相同且存在共同特解，则对应两个非齐次组同解。因此非空解集同解的充要条件是
+\[
+ \ker A=\ker B,\qquad
+ \text{存在 }\xi\text{ 使 }A\xi=a,\ B\xi=b.
+\]
+仅有齐次核相同不够，例如 $x=0$ 与 $x=1$。非空条件也不能省略：一元系统 $0x=1$ 与 $\binom{0}{1}x=\binom{1}{0}$ 均无解，但系数矩阵的核分别为 $F$ 与 $\{0\}$。
 
 \paragraph{例8.21}
 四元非齐次组 $Ax=b$ 的系数矩阵秩为3，三个解向量满足
@@ -3769,7 +3873,7 @@ $\alpha_2+\alpha_3=(1,0,1,3)^T$。求通解。
  x=(1/2,1/2,0,1)^T+k(0,-1,1,1)^T,\qquad k\in F.
 \]
 
-利用 $A\alpha_i=b$，有 $A(\alpha_3-\alpha_1)=0$，且该差恰为两个已知向量和之差。又 $A(\alpha_1+\alpha_2)/2=b$，所以给出的特解合法。核维数为1且方向非零，仿射参数化没有遗漏。
+将两已知和向量记为 $u,v$，则 $Au=Av=2b$，故 $v-u\in\ker A$。由于 $v-u\ne0$，且 $\dim\ker A=4-3=1$，任何解都唯一写为 $u/2+k(v-u)$。也可以取 $v/2$ 为特解，此时参数只相差 $1/2$。求通解并不需要分别确定三个 $\alpha_i$；原数据无法唯一恢复这些向量。这里取平均值依赖于底域特征不为2，数域条件保证合法。
 
 \section{习题8（印刷第110--111页）}
 \paragraph{习题8.1}
