@@ -6877,69 +6877,70 @@ l _ {x x} = 0. 3 0 1 8, \quad l _ {y y} = 2 9 8 1, \quad l _ {x y} = 2 6. 7 0,
 
 \subsection*{内容概要}
 
-1. 非线性函数形式 根据二维样本的散点图确定可能的非线性函数形式,部分常见的非线性函数及其图形如下表.注意:若有两个或两个以上非线性函数可用,可对它们分别拟合非线性回归并根据后面提及的一些准则进行选择.
+非线性回归可针对原响应建立 \(Y_i=f(x_i;\theta)+\varepsilon_i\)，以原尺度残差平方和 \(\sum_i[Y_i-f(x_i;\theta)]^2\) 最小为目标；也可在有相应误差模型依据时，选择与未知参数无关的响应及设计变换 \(v=g(y),u=h(x)\)，将曲线关系化为 \(v=\beta_0+\beta_1u\)。这两种做法通常不等价：仅变换设计变量不改变加性响应误差，但对响应取对数、倒数等通常改变误差分布和权重。拟合前须检查定义域、参数符号、可识别性，拟合后须检查残差及外推范围。
 
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+曲线形式&变换 \(u\)&变换 \(v\)\\
+\midrule
+\(1/y=a+b/x\)&\(1/x\)&\(1/y\)\\
+\(y=ax^b\)&\(\ln x\)&\(\ln y\)\\
+\(y=ae^{bx}\)&\(x\)&\(\ln y\)\\
+\(y=ae^{b/x}\)&\(1/x\)&\(\ln y\)\\
+\(y=a+b\ln x\)&\(\ln x\)&\(y\)\\
+\(y=1/(a+be^{-x})\)&\(e^{-x}\)&\(1/y\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+对数要求相应变量严格为正，倒数要求分母非零；上表含对数响应的形式默认 \(a>0\)。拟合后的线性系数须按各曲线关系反变换，并满足原模型参数限制。
 
-\par\textcolor{red!65!black}{原表结构待核：}\par 函数名称；函数表达式； colspan="2"图像；线性化变换\par 双曲线函数；\(\frac{1}{y} = a + \frac{b}{x}\)；<img src="https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/ff28c83620cfac2d3b06e8b8aa39c69ed9db1c80a6b7be6c8d8b728785cd086e.jpg"/>；<img src="https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/a625c7bcd7856964c975543236d97d36022d06961ec280e177360eb691c71b1c.jpg"/>；\(v = \frac{1}{y}\)\(u = \frac{1}{x}\)\par 幂函数；\(y = ax^b\)；<img src="https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/0bde3cd8cba9c41280193de1cdfb26b1a4d6eeb9f3c74dc9c6c433e1a30e8810.jpg"/>；<img src="https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/832cd10bcfeaa1a0dc3751f7422947f627f5686792bd58bea43fce8b3e620a64.jpg"/>；\(v = \ln y\)\(u = \ln x\)\par  rowspan="2"指数函数；\(y = ae^{bx}\)；<img src="https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/34e948db54d0b33f11217f7c4837ce9ea3951a470911cd436ca42b0b3a9763a6.jpg"/>；<img src="https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/d8dcd6f4263b60e39e901e1da7f5bd61d7c1f72c00d15b53817710ae36e31226.jpg"/>；\(v = \ln y\)\(u = x\)\par \(y = ae^{b/x}\)；<img src="https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/b525f0cfcb2e840eec37aba257be4c25d6b53fe27baba7b00a030e869f59f448.jpg"/>；<img src="https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/0927b681669f06f1abeac3b688ec0cb99cc12707d6e6674c449c63a9324ccbd8.jpg"/>；\(v = \ln y\)\(u = \frac{1}{x}\)\par 对数函数；\(y = a + b\ln x\)；<img src="https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/6db7e823f00f51cc1c4d44d54f17b0a99c0486d1c09611342d40b9f57dbe018c.jpg"/>；<img src="https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/0bce52c9c441cab2c7500aa8c7c9d5bcdbc75d6a503fd9b36a7039144e817755.jpg"/>；\(v = y\)\(u = \ln x\)\par S形曲线；\(y = \frac{1}{a + be^{-x}}\)；；<img src="https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/3c113831efb1c1525412cb6c56dfb1d7ca8c84f60e722ce8ee5c9d274d89834a.jpg"/>；\(v = \frac{1}{y}\)\(u = e^{-x}\)
+原图索引（原表结构已重建，图像尚待恢复）：
 
+\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/ff28c83620cfac2d3b06e8b8aa39c69ed9db1c80a6b7be6c8d8b728785cd086e.jpg}{原图1}，\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/a625c7bcd7856964c975543236d97d36022d06961ec280e177360eb691c71b1c.jpg}{原图2}，\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/0bde3cd8cba9c41280193de1cdfb26b1a4d6eeb9f3c74dc9c6c433e1a30e8810.jpg}{原图3}，\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/832cd10bcfeaa1a0dc3751f7422947f627f5686792bd58bea43fce8b3e620a64.jpg}{原图4}，\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/34e948db54d0b33f11217f7c4837ce9ea3951a470911cd436ca42b0b3a9763a6.jpg}{原图5}，\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/d8dcd6f4263b60e39e901e1da7f5bd61d7c1f72c00d15b53817710ae36e31226.jpg}{原图6}，\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/b525f0cfcb2e840eec37aba257be4c25d6b53fe27baba7b00a030e869f59f448.jpg}{原图7}，\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/0927b681669f06f1abeac3b688ec0cb99cc12707d6e6674c449c63a9324ccbd8.jpg}{原图8}，\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/6db7e823f00f51cc1c4d44d54f17b0a99c0486d1c09611342d40b9f57dbe018c.jpg}{原图9}，\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/0bce52c9c441cab2c7500aa8c7c9d5bcdbc75d6a503fd9b36a7039144e817755.jpg}{原图10}，\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/3c113831efb1c1525412cb6c56dfb1d7ca8c84f60e722ce8ee5c9d274d89834a.jpg}{原图11}。
 
-2. 参数估计 通过适当变换, 把非线性函数转化为线性函数形式, 然后对未知参数寻求最小二乘估计. 譬如由 \(\frac{1}{y} = a + \frac{b}{x}\) 可转化为 \(v = a + bu\) 只要令 \(\frac{1}{y} = v, \frac{1}{x} = u\) 即可.
-
-3. 评价标准 常用的曲线回归方程的好坏评价标准有两个：
-
-(1) 决定系数 \(R^{2}=1-\frac{\sum\left(y_{i}-\hat{y}_{i}\right)^{2}}{\sum\left(y_{i}-\bar{y}\right)^{2}}\) 愈大愈好；
-
-(2) 剩余标准差 \(s = \sqrt{\frac{\sum (y_{i} - \hat{y}_{i})^{2}}{n-2}}\) 愈小愈好.
-
-这两个评价标准是一致的，只是从两个侧面作出评价。
+若比较在同一组原尺度响应上的模型，可定义
+\[
+R^2=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2},
+\qquad s=\sqrt{\frac{\sum_i(y_i-\hat y_i)^2}{n-p}},
+\]
+其中 \(p\) 为拟合参数数目，要求 \(n>p\)、总平方和正。只有在同一响应尺度、同一数据、同一参数数目时，两指标按残差平方和给出相同排序。非线性或无截距模型的 \(R^2\) 可为负，通常不等于相关系数平方；非线性回归的 \(s^2\) 也不一定是严格无偏方差估计。拟合值指数回代时，若 \(\ln Y\mid x\sim N(m(x),\tau^2)\)，则 \(e^{m(x)}\) 是条件中位数，而 \(e^{m(x)+\tau^2/2}\) 才是条件均值。评价预测性能还应考虑残差图及样本外验证。
 
 \subsection*{习题与解答8.5}
 
 1. 设曲线函数形式为 \(y = a + b\ln x\) ，试给出一个变换将之化为一元线性回归的形式.
 
-解 令 \(u = \ln x, v = y\) ，则原曲线函数化为 \(v = a + bu\) ，即为一元线性回归的形式.
+\textbf{复审解答：} 在 \(x>0\) 的定义域上，令 \(u=\ln x,v=y\)，则 \(v=a+bu\)，斜率与截距分别为 \(b,a\)。若原随机模型为 \(Y=a+b\ln x+\varepsilon\)，只变换固定设计变量，不变换响应，故原有加性误差、独立性及方差条件保持不变。只要设计中的 \(\ln x_i\) 不全相同，即可用含截距最小二乘法估计。
 
 2. 设曲线函数形式为 \(y = a + b\sqrt{x}\) ，试给出一个变换将之化为一元线性回归的形式.
 
-解 令 \(u = \sqrt{x}, v = y\) ，原函数化为 \(v = a + bu\) .
+\textbf{复审解答：} 对实数模型须有 \(x\ge0\)。令 \(u=\sqrt x,v=y\)，得 \(v=a+bu\)。若原模型为加性误差模型，此变换仅作用于设计变量，误差项保持原形式；当至少两个 \(u_i\) 不同时，参数可由普通最小二乘唯一估计。
 
 3. 设曲线函数形式为 \(y - 100 = ae^{-x / b} (b > 0)\) ，试给出一个变换将之化为一元线性回归的形式.
 
-解 本题相对于前两题来说,变换形式稍显复杂,根据原函数形式,可考虑作如下变换:
-
-
-\begin{equation*}
-u = x, \quad v = \ln (y - 1 0 0).
-\end{equation*}
-
-
-变换后的线性函数为 \(v = \ln a - \frac{1}{b} u\) ，进一步，可将之规范化，令
-
-
-\begin{equation*}
-\beta_ {0} = \ln a, \quad \beta_ {1} = - 1 / b,
-\end{equation*}
-
-
-则最后的回归函数化为
-
-
-\begin{equation*}
-v = \beta_ {0} + \beta_ {1} u.
-\end{equation*}
-
+\textbf{复审解答：} 原式 \(y-100=ae^{-x/b}\)，其中 \(b>0\)，但题面未说明 \(a\) 的符号。若 \(a>0\)，令 \(u=x,v=\ln(y-100)\)，则
+\[
+v=\beta_0+\beta_1u,\quad\beta_0=\ln a,\quad\beta_1=-1/b<0.
+\]
+拟合后回代 \(a=e^{\beta_0}, b=-1/\beta_1\)，须满足斜率严格为负。若 \(a<0\)，且已知全部 \(y<100\)，可取 \(v=\ln(100-y)\)，则 \(\beta_0=\ln(-a)\)，回代 \(a=-e^{\beta_0}\)。若 \(a=0\)，曲线恒为100，参数 \(b\) 不可识别。随机观测可能跨过100，此时不能直接取对数，应考虑原尺度非线性回归。
 
 4. 设曲线函数形式为 \(y = a + \mathrm{e}^{bx}\) ，问能否找到一个变换将之化为一元线性回归的形式？若能，试给出；若不能，说明理由。
 
-解 不能. 此处 \(a\) 是未知参数, 我们不能采用如上题所用的方法, 即取 \(v = \ln (y - a)\) , 这样的变换是行不通的, 因为这样变换后的 \(v\) 无法观测.
+\textbf{复审解答：} 按本节通常所指的逐点、与未知参数无关的线性化，不能直接采用 \(v=\ln(y-a)\)，因为 \(a\) 未知，变换后的响应无法预先算出；不能据此声称不存在任何广义变换或特殊设计解法。
+
+可采用原尺度非线性最小二乘。对固定 \(b\)，令 \(z_i=e^{bx_i}\)，最佳截距为 \(\hat a(b)=\bar y-\bar z(b)\)。将它代入
+\[
+Q(b)=\sum_i[(y_i-\bar y)-(e^{bx_i}-\bar z(b))]^2,
+\]
+对 \(b\) 作一维数值最小化，再恢复 \(a\)。应检查可识别性、参数约束与全局最优性；例如设计点全相同时无法分别确定两个参数。这是剖面优化而非直接普通线性回归。
 
 5. 设曲线函数形式为 \(y = \frac{1}{a + b\mathrm{e}^{-x}}\) ，问能否找到一个变换将之化为一元线性回归的形式？若能，试给出；若不能，说明理由。
 
-解 能. 令 \(u = \mathrm{e}^{-x}, v = \frac{1}{y}\) ，则变换后的函数形式为 \(v = a + bu\) .
+\textbf{复审解答：} 在 \(y\ne0\) 且 \(a+be^{-x}\ne0\) 时，令 \(u=e^{-x},v=1/y\)，有 \(v=a+bu\)。若拟合后用于预测 \(y\)，须保证 \(a+bu\) 不为0；若模型要求 \(y>0\)，还须保证相应预测域分母为正。若原响应有加性随机误差，取倒数一般改变方差结构，故变换尺度OLS不等于原尺度非线性OLS。
 
 6. 设曲线函数形式为 \(y = ae^{b / x}\) ，问能否找到一个变换将之化为一元线性回归的形式？若能，试给出；若不能，说明理由。
 
-解 能. 令 \(u = \frac{1}{x}, v = \ln y\) , 则变换后的函数形式为 \(v = \ln a + bu\) .
+\textbf{复审解答：} 在 \(x\ne0,a>0,y>0\) 时，取 \(u=1/x,v=\ln y\)，得 \(v=\ln a+bu\)，由拟合截距 \(\beta_0\) 恢复 \(a=e^{\beta_0}\)。若 \(a<0\) 且符号已知，可改取 \(\ln(-y)\) 并恢复 \(a=-e^{\beta_0}\)。若 \(a=0\)，曲线恒零，\(b\) 不可识别。原尺度加性误差不自动变为同方差对数误差；零响应或跨零数据不可直接套用。
 
 7. 为了检验 X 射线的杀菌作用, 用 200 kV 的 X 射线照射杀菌, 每次照射 6 min, 照射次数为 x, 照射后所剩细菌数为 y, 下表是一组试验结果:
 
@@ -6967,79 +6968,38 @@ x & y & x & y & x & y \\
 
 试给出具体的回归方程,并求其对应的决定系数 \(R^{2}\) 和剩余标准差 s.
 
-解 令 \(v = \ln y, \beta_0 = \ln a\) ，则回归方程 \(\hat{y} = ae^{bx}\) 化为 \(\hat{v} = \beta_0 + bx\) ，由数据可算得（参见下表）
+\textbf{复审解答：} 按题给20个正计数，令 \(v_i=\ln y_i\)，拟合 \(v_i=\beta_0+bx_i\)，其中 \(a=e^{\beta_0}\)。计算保留原始对数精度：
+\[
+\sum_i x_i=210,\quad \sum_i x_i^2=2870,\quad
+\sum_i v_i=87.224968047,\quad
+\sum_i x_iv_i=751.388900972.
+\]
+因此 \(l_{xx}=665\)，
+\[
+\hat b=\frac{\sum_i x_iv_i-\sum_i x_i\sum_i v_i/20}{665}
+=-0.2473282158,
+\]
+\[
+\hat\beta_0=\bar v-\hat b\bar x=6.9581946684,\quad
+\hat a=e^{\hat\beta_0}=1051.7331153.
+\]
+按变换后OLS直接回代的拟合曲线为
+\[
+\hat y(x)=1051.7331153e^{-0.2473282158x}.
+\]
+用原尺度的全部20个观测，计算
+\[
+S_T=\sum_i(y_i-\bar y)^2=943197.75,\qquad
+S_e=\sum_i[y_i-\hat y(x_i)]^2=9243.2297961.
+\]
+所以题目要求的原尺度描述性拟合指标为
+\[
+R^2=1-S_e/S_T=0.9902001147,\qquad
+s=\sqrt{S_e/18}=22.6608201.
+\]
+原稿先舍入斜率与截距，回代后产生额外误差；现用未舍入系数计算。对数尺度的决定系数为0.997203554，与原尺度值不能混用。
 
-
-\begin{equation*}
-l _ {x x} = 2 8 7 0 - 2 1 0 ^ {2} / 2 0 = 6 6 5,
-\end{equation*}
-
-
-
-\begin{equation*}
-l _ {x v} = 7 5 1. 3 8 9 - 2 1 0 \times 8 7. 2 2 5 0 / 2 0 = - 1 6 4. 4 7 3 5,
-\end{equation*}
-
-
-从而
-
-
-\begin{equation*}
-\hat {b} = - 1 6 4. 4 7 3 5 / 6 6 5 = - 0. 2 4 7 3,
-\end{equation*}
-
-
-
-\begin{equation*}
-\hat {\beta} _ {0} = 8 7. 2 2 5 / 2 0 + 0. 2 4 7 3 \times 2 1 0 / 2 0 = 6. 9 5 7 9.
-\end{equation*}
-
-
-于是就得到了 \(\ln y\) 关于 \(x\) 的线性回归方程 \(\ln \hat{y} = 6.9579 - 0.2473x\) ，所以 \(y\) 关于 \(x\) 的曲线回归方程为 \(\hat{y} = 1051.4232\mathrm{e}^{-0.2473x}\) .拟合值与残差平方如下表计算：
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{cccccccc}
-\toprule
-x & y & \(v = \ln y\) & \(x^{2}\) & xv & \(y^{2}\) & \(\hat{y}\) & \((y - \hat{y})^{2}\) \\
-1 & 783 & 6.663 1 & 1 & 6.663 & 613 089 & 821.063 & 1 448.79 \\
-2 & 621 & 6.431 3 & 4 & 12.863 & 385 641 & 641.173 & 406.95 \\
-3 & 433 & 6.070 7 & 9 & 18.212 & 187 489 & 500.696 & 4 582.75 \\
-4 & 431 & 6.066 1 & 16 & 24.264 & 185 761 & 390.997 & 1 600.24 \\
-5 & 287 & 5.659 5 & 25 & 28.297 & 82 369 & 305.332 & 336.06 \\
-6 & 251 & 5.525 5 & 36 & 33.153 & 63 001 & 238.436 & 157.85 \\
-7 & 175 & 5.164 8 & 49 & 36.154 & 30 625 & 186.196 & 125.35 \\
-8 & 154 & 5.037 0 & 64 & 40.296 & 23 716 & 145.402 & 73.93 \\
-9 & 129 & 4.859 8 & 81 & 43.738 & 16 641 & 113.545 & 238.86 \\
-10 & 103 & 4.634 7 & 100 & 46.347 & 10 609 & 88.668 & 205.41 \\
-11 & 72 & 4.276 7 & 121 & 47.043 & 5 184 & 69.242 & 7.61 \\
-12 & 50 & 3.912 0 & 144 & 46.944 & 2 500 & 54.071 & 16.57 \\
-13 & 43 & 3.761 2 & 169 & 48.896 & 1 849 & 42.224 & 0.60 \\
-14 & 31 & 3.434 0 & 196 & 48.076 & 961 & 32.973 & 3.89 \\
-15 & 28 & 3.332 2 & 225 & 49.983 & 784 & 25.749 & 5.07 \\
-16 & 20 & 2.995 7 & 256 & 47.932 & 400 & 20.108 & 0.01 \\
-17 & 16 & 2.772 6 & 289 & 47.134 & 256 & 15.702 & 0.09 \\
-18 & 12 & 2.484 9 & 324 & 44.728 & 144 & 12.262 & 0.07 \\
-19 & 9 & 2.197 2 & 361 & 41.747 & 81 & 9.575 & 0.33 \\
-20 & 7 & 1.945 9 & 400 & 38.918 & 49 & 7.478 & 0.23 \\
-和 210 & 3 655 & 87.225 0 & 2 870 & 751.389 & 1 611 149 &  & 9 210.66 \\
-\bottomrule\end{tabular}}\end{center}
-
-
-决定系数
-
-
-\begin{equation*}
-R ^ {2} = 1 - \frac {\sum \left(y _ {i} - \hat {y} _ {i}\right) ^ {2}}{\sum \left(y _ {i} - \bar {y}\right) ^ {2}} = 1 - \frac {9 2 1 0 . 6 6}{1 6 1 1 1 4 9 - 3 6 5 5 ^ {2} / 2 0} = 0. 9 9 0 2,
-\end{equation*}
-
-
-剩余标准差
-
-
-\begin{equation*}
-s = \sqrt {\frac {9 2 1 0 . 6 6}{1 8}} = 2 2. 6 2 0 9.
-\end{equation*}
-
+注意：若假定对数误差均值为0且正态，直接指数回代估计条件中位数而非条件均值；若目标为原尺度平方误差最小的拟合，应另做原尺度非线性最小二乘。此处 \(s\) 按题目定义作为描述性指标，不能无条件解释为原尺度共同方差的无偏估计。计数数据也可考虑合适的计数回归模型，但本题仅复审既有数学拟合，不将其外推为实际照射或消毒操作建议。
 
 附 表\(\lambda^i \bigg|_{i!}^{e^{-\lambda}}\) 
 
