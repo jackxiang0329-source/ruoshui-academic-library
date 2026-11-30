@@ -16,7 +16,7 @@
 \maketitle
 \tableofcontents
 \chapter*{整理说明}
-据赵礼峰《高等代数解题法》（安徽大学出版社，2004年8月第1版，ISBN 7-81052-881-5）同目录 source.md 整理。原稿不重复归档；本稿为独立学习整理，保留章节及题号，并补足推导。当前覆盖原书第1至3章及第4.1节：81道例题、164道编号习题（245项），其中236项完成可见题意的独立推导且未列为缺损待核，9项存在原稿缺损、矛盾或待核。全书按目录核定27个编号节，当前9/27节（33.33\%）阶段性重构覆盖，并不代表全书终审。正式 ElegantBook 构建和原页对照需另行验收。以下 $P$ 为数域，故特征为零；最大公因式均取首一形式，除非特别说明。不以无定义的零多项式次数进行运算。
+据赵礼峰《高等代数解题法》（安徽大学出版社，2004年8月第1版，ISBN 7-81052-881-5）同目录 source.md 整理。原稿不重复归档；本稿为独立学习整理，保留章节及题号，并补足推导。当前覆盖原书第1至3章及第4.1、4.2节：95道例题、190道编号习题（285项），其中276项完成可见题意的独立推导且未列为缺损待核，9项存在原稿缺损、矛盾或待核。全书按目录核定27个编号节，当前10/27节（37.04\%）阶段性重构覆盖，并不代表全书终审。正式 ElegantBook 构建和原页对照需另行验收。以下 $P$ 为数域，故特征为零；最大公因式均取首一形式，除非特别说明。不以无定义的零多项式次数进行运算。
 \chapter{一元多项式}
 \section{一元多项式的整除}
 \subsection*{内容提要}
@@ -1564,6 +1564,243 @@ $A=\begin{pmatrix}1&0&0&0\\-1&-1&-1&0\\1&1&1&0\\2&2&2&0\end{pmatrix}$ 的500次�
 \]
 特别地 $A^6=64I$；若 $n$ 为奇数，则 $A^n=2^{n-1}A$。
 
+\section{矩阵秩的证明}
+\subsection*{内容提要}
+记 $\rho(A)=\operatorname{rank}A$。矩阵的秩等于行空间、列空间的维数，也等于非零子式的最高阶数（零矩阵秩为零）。$m\times n$ 矩阵秩为 $r$ 当且仅当它经可逆行列变换可化为 $\operatorname{diag}(I_r,0)$ 的矩形标准形。秩--零化度定理给出 $\dim\ker A=n-r$。
+对相容矩阵，$\rho(AB)\le\min(\rho(A),\rho(B))$；对同型矩阵，$\rho(A+B)\le\rho(A)+\rho(B)$。若 $A$ 有 $m$ 行，从中保留 $s$ 行得到 $B$，则 $\rho(B)\ge\rho(A)-(m-s)$，因为被删除的每行至多增加一维行空间；保留列时同理。以下证明均在数域上进行，涉及实内积的结论另注明实数条件。
+
+\subsection*{例题选讲}
+\ex{4.2-1} 同行数矩阵 $A,B$ 满足 $\rho([A\ B])\le\rho(A)+\rho(B)$。
+\sol 拼接矩阵的列空间恰为 $\operatorname{im}A+\operatorname{im}B$。维数公式给出更精确的等式
+\[
+ \rho([A\ B])=\rho(A)+\rho(B)
+ -\dim(\operatorname{im}A\cap\operatorname{im}B).
+\]
+故所求成立。若 $A,B$ 同型，则 $(A+B)x=Ax+Bx$，故 $\operatorname{im}(A+B)\subseteq\operatorname{im}A+\operatorname{im}B$，从而秩满足次可加性。由 $A=(A-B)+B$ 又得 $\rho(A-B)\ge\rho(A)-\rho(B)$。
+
+\ex{4.2-2} 同阶矩阵满足 $\rho(AB-I)\le\rho(A-I)+\rho(B-I)$。
+\sol 恒等式 $AB-I=A(B-I)+(A-I)$ 与秩的次可加性、乘积上界给出
+\[
+ \rho(AB-I)\le\rho(A(B-I))+\rho(A-I)
+ \le\rho(B-I)+\rho(A-I).
+\]
+不要求 $A,B$ 可逆或交换。
+
+\ex{4.2-3} $A\in P^{m\times s},B\in P^{s\times n}$，证明 Sylvester 秩不等式。
+\sol 令 $U=\operatorname{im}B$。将 $A$ 限制在 $U$ 上，核为 $U\cap\ker A$，像为 $\operatorname{im}(AB)$。秩--零化度定理给出
+\[
+ \rho(AB)=\rho(B)-\dim(U\cap\ker A)
+ \ge\rho(B)-(s-\rho(A)).
+\]
+由此得到 $\rho(AB)\ge\rho(A)+\rho(B)-s$。等号成立当且仅当 $\ker A\subseteq\operatorname{im}B$。若 $AB=0$，立即得 $\rho(A)+\rho(B)\le s$。
+
+\ex{4.2-4} 对可乘的 $A,B,C$，证明 Frobenius 秩不等式
+\[
+ \rho(ABC)\ge\rho(AB)+\rho(BC)-\rho(B).
+\]
+\sol 令 $U=\operatorname{im}B,V=\operatorname{im}(BC)$，则 $V\subseteq U$。由限制映射的秩--零化度公式，
+\[
+ \begin{aligned}
+ \rho(AB)&=\dim U-\dim(U\cap\ker A),\\
+ \rho(ABC)&=\dim V-\dim(V\cap\ker A).
+ \end{aligned}
+\]
+两式相减并利用 $V\cap\ker A\subseteq U\cap\ker A$，即得
+$\rho(AB)-\rho(ABC)\le\dim U-\dim V=\rho(B)-\rho(BC)$。此证明无需选择满秩分解，亦覆盖 $B=0$。
+
+\ex{4.2-5} 设 $AC+BD=0$，其中 $B$ 为列满秩，$C,D$ 均有 $t$ 列，证明 $\rho\binom CD=t$ 当且仅当 $\rho(C)=t$。
+\sol 若 $Cx=0$，由题设得 $BDx=0$，而 $B$ 列满秩即 $\ker B=0$，故 $Dx=0$。因此
+\[
+ \ker C=\ker C\cap\ker D=\ker\begin{pmatrix}C\\D\end{pmatrix}.
+\]
+两矩阵列数相同，故秩实际上总相等；特别地，二者同时列满秩。
+
+\ex{4.2-6} $A$ 为 $m\times n$ 矩阵，$B$ 为 $n\times s$ 矩阵，且 $AB=0$，证明 $\rho(A)+\rho(B)\le n$。
+\sol 对 $B$ 的每个列向量 $b_j$，有 $Ab_j=0$，故 $\operatorname{im}B\subseteq\ker A$。取维数即得 $\rho(B)\le n-\rho(A)$。等号成立当且仅当 $\operatorname{im}B=\ker A$。
+
+\ex{4.2-7} 证明 $A^2=I_n$ 当且仅当 $\rho(I-A)+\rho(I+A)=n$。
+\sol 若 $A^2=I$，则 $(I-A)(I+A)=0$，由例6知秩之和不超过 $n$；又两矩阵之和为 $2I$，秩的次可加性给出反向不等式。
+反之，记 $U=\ker(I-A)$、$V=\ker(I+A)$。由于数域特征不为2，$U\cap V=\{0\}$。秩之和为 $n$ 意味着 $\dim U+\dim V=n$，所以整个空间为 $U\oplus V$。$A$ 在 $U$ 上为恒等，在 $V$ 上为负恒等，故 $A^2=I$。
+\audit 特征不为2不可遗漏，例如特征2下 $A=I$ 使秩之和为0而非正阶数 $n$。
+
+\ex{4.2-8} 证明 $\rho(AB)=\rho(B)$ 当且仅当 $ABx=0$ 与 $Bx=0$ 同解。
+\sol 始终有 $\ker B\subseteq\ker(AB)$。两矩阵列数相同，故秩相等当且仅当核空间维数相等；包含关系结合维数相等当且仅当两个核空间相同。该结论对矩形相容矩阵亦成立。
+
+\ex{4.2-9} 实矩阵 $A$ 满足 $\rho(A^TA)=\rho(A)$。
+\sol 若 $A^TAx=0$，左乘 $x^T$ 得
+\[
+ 0=x^TA^TAx=(Ax)^T(Ax)=\|Ax\|^2.
+\]
+所以 $Ax=0$；反向显然，故两核相同，由例8得证。
+\audit 原识别稿左乘的向量漏写转置。复数域上应改为共轭转置 $A^*$；普通转置结论不成立，例如 $A=(1,\mathrm i)^T$ 时 $A^TA=0$ 而 $\rho(A)=1$。
+
+\ex{4.2-10} 若 $\rho(A)=\rho(BA)$，证明 $\rho(A^2)=\rho(BA^2)$。
+\sol 由例8，$\ker A=\ker(BA)$。若 $BA^2x=0$，则 $Ax\in\ker(BA)=\ker A$，故 $A^2x=0$。反向包含显然，取核维数即得。更一般地，对任意相容右因子 $C$，都有 $\ker(AC)=\ker(BAC)$。
+
+\ex{4.2-11} 证明方阵的幂秩序列必稳定，且首次相等后不再下降。
+\sol 记 $U_j=\operatorname{im}A^j$，$j\ge0$。有 $U_{j+1}\subseteq U_j$，维数为非负整数，故至迟在 $j=n$ 时出现 $\dim U_j=\dim U_{j+1}$。一旦相等，包含关系给出 $U_j=U_{j+1}$。对两边反复作用 $A$ 得 $U_{j+t}=U_{j+t+1}$，$t\ge0$。因此各后续秩完全相同；若要求正整数 $k$，取稳定点与1中的较大者即可。
+
+\ex{4.2-12} 若 $G$ 列满秩、$H$ 行满秩，证明 $\rho(GAH)=\rho(A)$。
+\sol $H$ 作为线性映射是满射，故 $\operatorname{im}(AH)=\operatorname{im}A$；$G$ 是单射，在任意子空间上的限制保持维数。因此 $\dim\operatorname{im}(GAH)=\dim\operatorname{im}A$。也可取左逆 $L$ 与右逆 $R$，使 $LG=I,HR=I$，由 $A=L(GAH)R$ 与乘积上界双向夹逼。
+
+\subsection*{分块秩公式}
+相容分块满足
+\[
+ \rho\begin{pmatrix}A&0\\0&B\end{pmatrix}=\rho(A)+\rho(B),
+ \qquad
+ \rho\begin{pmatrix}A&0\\C&B\end{pmatrix}\ge\rho(A)+\rho(B).
+\]
+前式由直和像空间得到；后式可选择 $A,B$ 的非零最高阶子式，交叉组成分块下三角子式，行列式为二者之积（零阶子式按1处理）。若左上块 $A$ 可逆，分别施加可逆块行、块列变换，得到
+\[
+ \begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}
+ \begin{pmatrix}A&B\\C&D\end{pmatrix}
+ \begin{pmatrix}I&-A^{-1}B\\0&I\end{pmatrix}
+ =\begin{pmatrix}A&0\\0&D-CA^{-1}B\end{pmatrix}.
+\]
+故原矩阵秩为 $\rho(A)+\rho(D-CA^{-1}B)$。同理，若右下块 $D$ 可逆，则秩为 $\rho(D)+\rho(A-BD^{-1}C)$。特别地，
+\[
+ \rho\begin{pmatrix}0&A\\B&I_n\end{pmatrix}=n+\rho(AB),
+\]
+其中 $A$ 有 $n$ 列、$B$ 有 $n$ 行。
+
+\ex{4.2-13} 以分块消元法再证 $\rho(AB)\ge\rho(A)+\rho(B)-n$，其中 $A$ 有 $n$ 列、$B$ 有 $n$ 行。
+\sol 构造 $M=\begin{pmatrix}I_n&B\\A&0\end{pmatrix}$。用上述 Schur 补公式得 $\rho(M)=n+\rho(-AB)=n+\rho(AB)$。交换两个块行后得到 $\begin{pmatrix}A&0\\I_n&B\end{pmatrix}$，其秩至少为 $\rho(A)+\rho(B)$。合并即得。
+\audit 原识别稿分块乘积中将中间矩阵的 $A$ 误写为 $-A$，与所定义的 $M$ 不符；上述推导保持符号一致。
+
+\ex{4.2-14} 证明 $\rho(A^3)+\rho(A)\ge2\rho(A^2)$。
+\sol 在例4中取三个因子均为 $A$，立即得到 $\rho(A^3)\ge2\rho(A^2)-\rho(A)$。也可对 $U=\operatorname{im}A$ 和 $V=\operatorname{im}A^2$ 使用限制映射的秩--零化度定理。
+
+\subsection*{习题4.2逐题解析}
+\prob{4.2-1} 证明同型矩阵的秩次可加性。
+\sol $\operatorname{im}(A+B)\subseteq\operatorname{im}A+\operatorname{im}B$，故
+$\rho(A+B)\le\dim(\operatorname{im}A+\operatorname{im}B)\le\rho(A)+\rho(B)$。
+
+\prob{4.2-2} $A$ 为 $m\times n$ 矩阵、秩为 $r$，$P$ 为 $s\times m$ 矩阵且前 $k$ 个对角元为1，$Q$ 为 $n\times t$ 矩阵且前 $l$ 个对角元为1，其余元素均为零。证明题给三个秩下界。
+\sol 合法指标为 $0\le k\le\min(s,m)$、$0\le l\le\min(n,t)$。因此 $\rho(P)=k,\rho(Q)=l$。两次应用例3，
+\[
+ \begin{aligned}
+ \rho(PA)&\ge k+r-m,\\
+ \rho(AQ)&\ge r+l-n,\\
+ \rho(PAQ)&\ge \rho(PA)+l-n\\
+ &\ge k+l+r-m-n.
+ \end{aligned}
+\]
+负的下界不构成限制，可与零取最大值。原稿 $p_{ll}$ 应为 $q_{ll}$。
+
+\prob{4.2-3} 证明 $\rho(A^3)+\rho(A)\ge2\rho(A^2)$。
+\sol 令 $U_j=\operatorname{im}A^j$。$A:U_1\to U_2$ 与 $A:U_2\to U_3$ 均满射，且 $U_2\subseteq U_1$。于是
+\[
+ \begin{aligned}
+ \rho(A)-\rho(A^2)&=\dim(U_1\cap\ker A)\\
+ &\ge\dim(U_2\cap\ker A)\\
+ &=\rho(A^2)-\rho(A^3).
+ \end{aligned}
+\]
+移项即得。
+
+\prob{4.2-4} 若 $Ax=0$ 的解都是 $Bx=0$ 的解，证明 $\rho(A)\ge\rho(B)$。
+\sol 两方程组未知数个数相同，记为 $n$。由 $\ker A\subseteq\ker B$ 知 $n-\rho(A)\le n-\rho(B)$，故结论成立。
+
+\prob{4.2-5} 证明 $A^2=A$ 当且仅当 $\rho(A)+\rho(I-A)=n$。
+\sol 若 $A^2=A$，则 $A(I-A)=0$，秩之和至多为 $n$；由 $A+(I-A)=I$，秩之和至少为 $n$。反之，令 $U=\operatorname{im}A,V=\operatorname{im}(I-A)$，则 $U+V=P^n$。秩之和为 $n$ 意味着 $U\cap V=0$。对任意 $x$，$A(I-A)x=(I-A)Ax$ 同时属于 $U,V$，故为零，即 $A^2=A$。
+
+\prob{4.2-6} $Ax=0$ 与 $A^2x=0$ 同解当且仅当 $\rho(A)=\rho(A^2)$。
+\sol 总有 $\ker A\subseteq\ker A^2$，故由秩--零化度定理，两核相同等价于秩相等。
+
+\prob{4.2-7} 若 $\rho(A)=\rho(BA)$，证明 $\rho(AC)=\rho(BAC)$。
+\sol 已知条件等价于 $\ker A=\ker(BA)$。对任意 $x$，$ACx=0$ 等价于 $Cx\in\ker A$，也等价于 $BACx=0$。两核相同且列数相同，故秩相等。
+
+\prob{4.2-8} $AB=0$ 时证明秩之和至多为 $n$；对给定 $A$ 及整数 $\rho(A)\le k\le n$，构造满足 $AB=0$ 且秩之和为 $k$ 的 $B$。
+\sol 第一问由 $\operatorname{im}B\subseteq\ker A$ 得到。设 $r=\rho(A)$，令 $d=k-r$。从 $\ker A$ 的一组基中取 $d$ 个向量 $u_1,\ldots,u_d$，令
+$B=[u_1\ \cdots\ u_d\ 0\ \cdots\ 0]$ 为 $n$ 阶矩阵。则 $AB=0,\rho(B)=d$，故秩之和为 $k$。$d=0$ 时取零矩阵。
+
+\prob{4.2-9} 实方阵 $A$ 对角元正、非对角元负，且各行元素之和为零，证明 $\rho(A)=n-1$。
+\sol 设 $Ax=0$，取 $x_i=\max_j x_j$。利用行和为零，
+\[
+ 0=(Ax)_i=\sum_{j\ne i}(-a_{ij})(x_i-x_j).
+\]
+每项非负，且 $-a_{ij}>0$，故每个 $x_j=x_i$。反过来，常数列向量都是解。因此 $\ker A=\operatorname{span}\{(1,\ldots,1)^T\}$，维数为1，秩为 $n-1$。当 $n=1$ 时题设本身不相容。
+
+\prob{4.2-10} 若 $g(A)=0$，$d=\gcd(f,g)$，证明 $\rho(f(A))=\rho(d(A))$。
+\sol $f=dh$，故 $f(A)=d(A)h(A)$，秩不超过 $\rho(d(A))$。由 Bezout 等式，存在 $u,v$ 使 $d=uf+vg$；代入 $A$ 得 $d(A)=u(A)f(A)$，故秩不超过 $\rho(f(A))$。双向比较即得。即使 $g$ 为零多项式，只要 $f\ne0$，此论证仍成立。
+
+\prob{4.2-11} $\rho(A)=r$，构造秩为 $n-r$ 的 $B,C$ 使 $AB=CA=0$。
+\sol 令 $A=PSQ$，其中 $P,Q$ 可逆，$S=\operatorname{diag}(I_r,0)$，并令 $T=I-S$。取 $B=Q^{-1}T,C=TP^{-1}$。则 $AB=PST=0,CA=TSQ=0$，可逆因子不改秩，故 $\rho(B)=\rho(C)=n-r$。
+
+\prob{4.2-12} $B$ 为 $r$ 阶矩阵、$C$ 为 $r\times n$ 行满秩矩阵。证明 $BC=0$ 推出 $B=0$，$BC=C$ 推出 $B=I_r$。
+\sol 因 $C$ 行满秩，存在 $n\times r$ 右逆 $R$，$CR=I_r$。第一式右乘 $R$ 得 $B=0$；第二式右乘 $R$ 得 $B=I_r$。
+
+\prob{4.2-13} 若 $A^k=0$ 对某个正整数 $k$ 成立，证明 $A^n=0$（$A$ 为 $n$ 阶）。
+\sol 由例11，幂秩序列一旦相等即永久稳定；因最终秩为零，所有非零秩阶段必严格下降。从 $\rho(I)=n$ 起至多下降 $n$ 次，故 $\rho(A^n)=0$，即 $A^n=0$。
+
+\prob{4.2-14} 可逆反对称矩阵 $A$ 与列向量 $b$ 给出
+$M=\begin{pmatrix}A&b\\b^T&0\end{pmatrix}$，证明 $\rho(M)=n$。
+\sol $(A^{-1})^T=-A^{-1}$，故标量 $b^TA^{-1}b$ 等于自身的负数，特征不为2时必为零。Schur 补秩公式得
+\[
+ \rho(M)=n+\rho(-b^TA^{-1}b)=n.
+\]
+
+\prob{4.2-15} 反对称 $A$ 满足 $\rho([A\ b])=\rho(A)$，证明
+$\rho\begin{pmatrix}A&b\\b^T&0\end{pmatrix}=\rho(A)$。
+\sol 已知条件说明 $b=Au$。因 $A^T=-A$，$b^T=-u^TA$ 且 $b^Tu=-u^TAu=0$。将原矩阵末列减去前 $n$ 列按 $u$ 的线性组合，得到 $\begin{pmatrix}A&0\\b^T&0\end{pmatrix}$；再将末行加上前 $n$ 行按 $u^T$ 的线性组合，得到 $\operatorname{diag}(A,0)$。故秩相等。不要求 $A$ 可逆。
+
+\prob{4.2-16} 秩为 $r$ 的矩阵中任意 $r$ 个无关行与任意 $r$ 个无关列的交叉子式非零。
+\sol 当 $r=0$ 时按空行列式为1的约定成立。令所选行、列指标分别为 $I,J$，$C=A[:,J]$ 为列满秩的 $m\times r$ 矩阵。因为其列构成列空间的一组基，可写 $A=CR$，其中 $R$ 有 $r$ 行。若 $C[I,:]$ 奇异，则 $\rho(A[I,:])=\rho(C[I,:]R)<r$，与所选行无关矛盾。因此 $\det C[I,:]\ne0$。
+
+\prob{4.2-17} $A,B,C,D$ 为 $n$ 阶方阵，$AC=CA,AD=CB$，且 $A$ 可逆。证明 $n\le\rho\begin{pmatrix}A&B\\C&D\end{pmatrix}<2n$。
+\sol 由交换关系得 $A^{-1}C=CA^{-1}$，再由 $AD=CB$ 得 $D=A^{-1}CB=CA^{-1}B$。故 Schur 补为零，原矩阵秩精确等于 $n$，不仅满足所求不等式；因 $n\ge1$，有 $n<2n$。
+
+\prob{4.2-18} $A$ 为 $3\times2$、$B$ 为 $2\times3$，且
+\[
+ M=AB=\begin{pmatrix}8&2&-2\\2&5&4\\-2&4&5\end{pmatrix}.
+\]
+证明 $\rho(A)=\rho(B)=2$ 且 $BA=9I_2$。
+\sol $M$ 的左上二阶子式为 $40-4=36\ne0$，故 $\rho(M)\ge2$；又乘积秩不超过2，故 $\rho(M)=2$，两因子均秩2。直接乘法得
+\[
+ M^2=\begin{pmatrix}72&18&-18\\18&45&36\\-18&36&45\end{pmatrix}=9M.
+\]
+于是 $A(BA-9I_2)B=0$。$A$ 列满秩有左逆，$B$ 行满秩有右逆，左、右分别乘对应逆矩阵得 $BA=9I_2$。
+
+\prob{4.2-19} 实正定矩阵 $A$ 与任意实矩阵 $B$ 满足 $\rho(B^TAB)=\rho(B)$。
+\sol 对任意 $x$，若 $B^TABx=0$，则 $(Bx)^TA(Bx)=0$。正定性推出 $Bx=0$；反向显然。两核相同故秩相等。此论证不要求 $B$ 为方阵。
+
+\prob{4.2-20} 若 $A^{k-1}\alpha\ne0,A^k\alpha=0$，证明 $\alpha,A\alpha,\ldots,A^{k-1}\alpha$ 线性无关，并证 $\rho(A^n)=\rho(A^{n+1})$。
+\sol 若存在非平凡关系 $\sum_{i=0}^{k-1}c_i A^i\alpha=0$，令 $j$ 为最小的非零系数下标。左乘 $A^{k-1-j}$，其余各项均为零，只剩 $c_jA^{k-1}\alpha=0$，矛盾，故无关。
+若 $\rho(A^n)>\rho(A^{n+1})$，则核空间严格扩大，可取 $\alpha\in\ker A^{n+1}\setminus\ker A^n$。第一问推出 $n+1$ 个向量线性无关，与维数 $n$ 矛盾，故两秩相等。
+
+\prob{4.2-21} $\rho(A)=n-1$，$AB=BA=0$，证明存在多项式 $g$ 使 $B=g(A)$。
+\sol 设 $u,v$ 分别张成一维右核 $\ker A$ 与左核 $\ker A^T$。$AB=0$ 说明 $B=uw^T$。又 $BA=0$ 及 $u\ne0$ 推出 $w^TA=0$，故 $w=cv$，从而 $B=cuv^T$。伴随矩阵 $\operatorname{adj}A$ 非零，因为至少一个 $n-1$ 阶子式非零；并满足 $A\operatorname{adj}A=\operatorname{adj}A\,A=0$，同理 $\operatorname{adj}A=duv^T$，其中 $d\ne0$。故 $B=(c/d)\operatorname{adj}A$。
+写 $\det(tI-A)=t^n+c_{n-1}t^{n-1}+\cdots+c_0$。伴随矩阵是
+\[
+ \operatorname{adj}A=(-1)^{n-1}
+ (A^{n-1}+c_{n-1}A^{n-2}+\cdots+c_1 I)
+\]
+（$n=1$ 时直接为 $I$）。该式可由多项式恒等式
+$(tI-A)\operatorname{adj}(tI-A)=\det(tI-A)I$ 比较系数后取 $t=0$ 得出，而非仅在可逆情形除以 $\det A$。因此 $B$ 是 $A$ 的多项式。
+
+\prob{4.2-22} $A$ 为 $4\times3$ 矩阵、秩为2，$B=\begin{pmatrix}1&0&2\\0&2&0\\-1&0&3\end{pmatrix}$，求 $\rho(AB)$。
+\sol $\det B=2(3+2)=10\ne0$，故 $B$ 可逆，右乘不改秩，答案为2。
+
+\prob{4.2-23} 实矩阵 $A$ 为 $s\times n$，证明
+\[
+ \rho(I_n-A^TA)-\rho(I_s-AA^T)=n-s.
+\]
+\sol 令 $U=\ker(I_n-A^TA)$、$V=\ker(I_s-AA^T)$。若 $x\in U$，则 $A^TAx=x$，从而 $AA^T(Ax)=Ax$，即 $Ax\in V$；若 $y\in V$，则 $A^Ty\in U$。两限制映射互为逆，因为 $A^TAx=x,AA^Ty=y$。故 $\dim U=\dim V$，取秩--零化度差即得。事实上该证明不依赖实数的正性。
+
+\prob{4.2-24} 方阵 $A$ 各行和为零且 $\rho(A)=n-1$，求 $Ax=0$ 通解。
+\sol $\mathbf1=(1,\ldots,1)^T\ne0$ 且 $A\mathbf1=0$。核维数为1，故 $x=t\mathbf1$，其中 $t$ 为任意域中标量。
+
+\prob{4.2-25} 实对称矩阵 $A_i$ 满足 $\sum_i A_i=I$，证明各 $A_i$ 幂等等价于 $\sum_i\rho(A_i)=n$。
+\sol 若各 $A_i$ 幂等，则其空间分解为像与核的直和，故 $\operatorname{tr}A_i=\rho(A_i)$。取迹得 $\sum_i\rho(A_i)=\operatorname{tr}I=n$。
+反之，令 $U_i=\operatorname{im}A_i$。由 $\sum_i A_i=I$，空间等于 $\sum_i U_i$；秩之和为 $n$ 则该和为直和。对 $x\in U_j$，分解 $x=\sum_i A_i x$，其中 $A_ix\in U_i$。直和分解的唯一性给出 $A_jx=x$ 且 $A_ix=0$（$i\ne j$）。取 $x=A_jy$ 即得 $A_j^2=A_j$。事实上数域特征为零时并不需要对称性。
+
+\prob{4.2-26} $A^2=A$，$A=\sum_i A_i$ 且 $\rho(A)=\sum_i\rho(A_i)$，证明 $A_i^2=A_i$ 且 $A_iA_j=0$（$i\ne j$）。
+\sol 令 $U_i=\operatorname{im}A_i$、$U=\operatorname{im}A$。由 $A=\sum_i A_i$ 有 $U\subseteq\sum_i U_i$。维数满足
+\[
+ \dim U\le\dim\sum_i U_i\le\sum_i\dim U_i=\dim U.
+\]
+故 $U=\bigoplus_i U_i$。任取 $x\in U_j$，因 $A$ 在 $U$ 上为恒等，$x=Ax=\sum_i A_ix$。由直和的唯一性，$A_jx=x$ 且 $A_ix=0$（$i\ne j$）。对任意 $y$ 取 $x=A_jy$，得到 $A_j^2=A_j$ 及 $A_iA_j=0$。整个证明无需各 $A_i$ 对称，也覆盖零秩情形。
+
 \chapter*{本轮质检与续录断点}
-本稿累计81道例题、164道编号习题（245项），覆盖原书27节中的9节（33.33\%）。其中236项按可见题意独立推导且未列为待核，9项仍待核：1.1-3、1.3-7、1.4-4、2.1-8、2.2-2、3.1-1、3.2-1、3.2-24、3.2-29。第4.1节新增11例23题。例1修正默认首行非零，例9修正余式常数项，例11修正幂次系数，习题18补足基础解系的任意非零坐标分支。对13道代表性数值或符号矩阵题及多个幂次的总计42项 SymPy 精确断言已实际运行并通过（有限算例不代替一般证明）。另对习题8的展开矩阵进行12项附加精确断言，全部通过。以本节15组显示公式及中文标题、说明用 ctexbook 兼容类实际执行 XeLaTeX 两遍，生成2页；日志无 Overfull、Missing character、Undefined control sequence 或 TeX 错误，两页预览均已检查。此为代表性片段验证，不是正式 ElegantBook 全稿编译。原稿不改，下一断点为第4.2节矩阵秩的证明。阶段覆盖不等于全书终审；正式 ElegantBook 全稿编译及原页、PDF逐页核验仍待完成。
+累计95道例题、190道编号习题（285项），覆盖27节中的10节（37.04\%）。其中276项按现有可见题意独立推导，9项历史待核：1.1-3、1.3-7、1.4-4、2.1-8、2.2-2、3.1-1、3.2-1、3.2-24、3.2-29。第4.2节新增14例26题，补严秩--零化度、矩形分块、特征限制、反对称矩阵、伴随矩阵多项式及幂等直和分解；原稿不变。下一断点第4.3节。全书原页核对、正式 ElegantBook 编译和 PDF 逐页视觉验收仍待完成。
 \end{document}
