@@ -4,7 +4,7 @@
 
 ## 常用入口
 
-- [全部书籍](books/) · 36 个书籍目录，32 个 LaTeX 主入口（含阶段性重构稿），4 册待重构 Markdown 原稿
+- [全部书籍](books/) · 36 个书籍目录，33 个 LaTeX 主入口（含阶段性重构稿），3 册待重构 Markdown 原稿
 - [千题册 PDF（仓库现存版）](books/linear-algebra-1000/exercises.pdf) · [提示与要点 PDF（仓库现存版）](books/linear-algebra-1000/hints.pdf)
 - [题号索引](books/linear-algebra-1000/docs/exercises.csv) · [题族表](books/linear-algebra-1000/docs/families.csv) · [千题册审读记录](books/linear-algebra-1000/docs/review.md)
 - [历史录入与审校台账](tools/history.md)（原 README 原样保存；旧路径、断点及编译命令仅供追溯）
@@ -45,8 +45,7 @@
 | 线性代数——挑战性习题（第2版） | [zhang-challenging-problems](books/zhang-challenging-problems/) | [main.tex](books/zhang-challenging-problems/main.tex) |
 | 高等代数（张贤科） | [zhang-xuke-advanced-algebra](books/zhang-xuke-advanced-algebra/) | [main.tex](books/zhang-xuke-advanced-algebra/main.tex) |
 | 高等代数解题方法（张贤科） | [zhang-xuke-algebra-problem-methods](books/zhang-xuke-algebra-problem-methods/) | [main.tex](books/zhang-xuke-algebra-problem-methods/main.tex) |
-
-| 高等代数解题法（赵礼峰） | [zhao-lifeng-algebra-problem-methods](books/zhao-lifeng-algebra-problem-methods/) | [source.md](books/zhao-lifeng-algebra-problem-methods/source.md)（原稿，待正文重构） |
+| 高等代数解题法（赵礼峰） | [zhao-lifeng-algebra-problem-methods](books/zhao-lifeng-algebra-problem-methods/) | [main.tex](books/zhao-lifeng-algebra-problem-methods/main.tex)（1.1–1.3节阶段稿；[原稿](books/zhao-lifeng-algebra-problem-methods/source.md)保留） |
 | 高等代数题解精粹（钱吉林，第2版） | [qian-jilin-algebra-solutions](books/qian-jilin-algebra-solutions/) | [source.md](books/qian-jilin-algebra-solutions/source.md)（原稿，待正文重构） |
 | 考研高等代数辅导——精选名校真题（刘洪星） | [liu-hongxing-algebra-exam-guide](books/liu-hongxing-algebra-exam-guide/) | [source.md](books/liu-hongxing-algebra-exam-guide/source.md)（原稿，待正文重构） |
 | 高等代数考研教案（北大第四版，第3版，徐仲等） | [xu-zhong-algebra-exam-lesson-plans](books/xu-zhong-algebra-exam-lesson-plans/) | [source.md](books/xu-zhong-algebra-exam-lesson-plans/source.md)（原稿，待正文重构） |
@@ -77,7 +76,10 @@ make zhang-check           # Zhang 挑战性习题专项验收
 
 ## 全库累计数学质检概况（2026-11-30）
 
-新增四册高代考研教辅：全库36个目录，历史32册有部分数学核查记录；本批4册各抽核1题/例，累计36/36至少有局部数学核查，0册无任何数学核查记录。全书严格终审、正式编译及PDF逐页视觉验收尚无统一闭合证据，36册待确认；本批4册未完成正文重构及正式编译，逐题终审完成率不得用单题抽核冒充。以下32册记录为入库前历史基线。
+最新推进：赵礼峰《高等代数解题法》唯一正文入口已建立，完成1.1–1.3节阶段性学习整理（原目录25个编号节，3/25=12%），覆盖19例45题共64项，其中62项依可见题意独立推导、2项识别缺损仅给条件解答（1.1-3、1.3-7）；1.3-10按可见题干解释并待原页复核。11项代数恒等式通过独立 SymPy 符号复算；含中文及公式的代表性片段使用 ctexbook 实际 XeLaTeX 编译两遍（2页，无横向溢出或缺字等指定错误），不等于正式 ElegantBook 全稿构建。正文版本 [82ca47e 对应文件](books/zhao-lifeng-algebra-problem-methods/main.tex)，下一断点1.4节。原稿未改动，未新增零散章节或重复归档。
+
+
+新增四册高代考研教辅：全库36个目录，历史32册有部分数学核查记录；本批4册各抽核1题/例，累计36/36至少有局部数学核查，0册无任何数学核查记录。全书严格终审、正式编译及PDF逐页视觉验收尚无统一闭合证据，36册待确认；本批4册均未完成全书正文重构及正式编译，其中赵礼峰册已进入逐节重构，逐题终审完成率不得用单题抽核冒充。以下32册记录为入库前历史基线。
 
 按书籍目录计数（丘维声上下册合为一个目录；中文整理的外文原著仍按现有目录计），结合历史台账及主源码的校勘、精确复算、逐题复审记录：32/32个目录至少已有部分实质数学核查，尚未找到实质数学核查记录的目录数由1降为0。此口径包含局部数学核查，不意味着32册全书逐题终审；全册严格验收（原件、数学、正式编译、PDF逐页视觉核验）仍无统一闭合证据，待确认32册。历史成果不重复累加。
 
@@ -101,7 +103,7 @@ make zhang-check           # Zhang 挑战性习题专项验收
 - 刘洪星例5.26：实对称矩阵正交对角化后，单位向量的二次型为特征值以非负平方坐标作权重的加权平均，最大值为最大特征值；取等当且仅当单位向量属于最大特征值的特征子空间，原结论成立。
 - 徐仲等第1章例13：原“相同的根集”若指复根则不成立，取 $f_1=x^2,f_2=x,d=x$，$f=x(x+i)$ 另有根 $-i$。若限定实根，原证明中实部和虚部分离的论证成立；需核对原PDF的根域表述，后续重构明确实根限制。
 
-本批仅完成MD入库、区段完整性校验和4处数学抽核，尚未创建空壳 main.tex；逐题重构、原页勘误、详细解析、ElegantBook 正式编译和视觉验收均待进行。四册均按中文考研教辅优先处理。不得将抽核计为全书终审完成。
+入库阶段仅完成MD入库、区段完整性校验和4处数学抽核；后续赵礼峰册正文重构进度见上方最新推进，其余三册仍待逐节重构。四册正式编译和视觉终验均待确认。四册均按中文考研教辅优先处理。不得将抽核计为全书终审完成。
 
 ## 维护规范
 
