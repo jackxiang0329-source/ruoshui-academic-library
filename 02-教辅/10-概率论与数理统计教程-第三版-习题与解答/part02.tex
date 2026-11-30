@@ -2535,19 +2535,29 @@ E X^2=-\frac p{(1-p)^2\ln(1-p)}.
 
 \subsection*{内容概要}
 
-1. 最大似然估计 利用“最大似然原理”获得的估计, 它只能在总体概率函数形式已知的情况下使用, 具体步骤如下: 设总体的概率函数为 \(p(x; \theta)\) , \(\theta \in \Theta\) , \(x_{1}, x_{2}, \cdots, x_{n}\) 是来自该总体的样本.
+对具有共同支配测度的独立同分布样本，似然函数为 \(L(\theta;x)=\prod_i p_\theta(x_i)\)。最大似然估计是参数空间内的全局最大点；最大点可能不唯一、不存在，或似然无界。对数变换在正似然域保持最大点，求导只给内部驻点的必要条件，须另查边界、支持以及全局性。若支持依赖参数，密度在边界的不同等价版本可能改变逐点最大值是否达到；须明确所用版本。
 
-- 写出似然函数 \(L(\theta) = L(\theta; x_1, x_2, \cdots, x_n) = p(x_1; \theta)p(x_2; \theta) \cdots p(x_n; \theta)\) ;
+若 \(\eta=g(\theta)\)，定义剖面似然 \(L_\eta(\eta)=\sup_{\theta:g(\theta)=\eta}L(\theta)\)。当原MLE存在时，\(g(\hat\theta)\) 是诱导参数的MLE，不要求 \(g\) 单射。
 
-- 使似然函数 \(L(\theta)\) 达到最大的统计量 \(\hat{\theta} = \hat{\theta}(x_1, x_2, \dots, x_n)\) 称为 \(\theta\) 的最大似然估计，简称MLE，即 \(\hat{\theta}\) 满足 \(L(\hat{\theta}) = \max_{\theta \in \Theta} L(\theta)\) .
+EM算法适用于含缺失或潜在变量的模型。记观察为 \(Y=y\)、未观察部分为 \(Z\)，完整数据对数似然为 \(\ell_c(\theta;y,Z)\)。第 \(t\) 次迭代定义
+\[
+Q(\theta\mid\theta^{(t)})
+=E_{\theta^{(t)}}[\ell_c(\theta;y,Z)\mid Y=y].
+\]
+E步计算该条件期望，M步选择使 \(Q\) 最大的参数；广义EM只要求 \(Q\) 不下降。在条件分布、似然和期望均良好定义的情形，Jensen不等式或条件KL散度分解给
+\[
+\ell(\theta)-\ell(\theta^{(t)})
+\ge Q(\theta\mid\theta^{(t)})-Q(\theta^{(t)}\mid\theta^{(t)}).
+\]
+所以观测对数似然单调不减；但不保证迭代参数收敛，也不保证收敛到全局最大点。须检查初值、局部极值、奇异性及停止准则。
 
-注意:使得对数似然函数 \(\ln L(\theta)\) 最大的 \(\hat{\theta}\) 也使似然函数 \(L(\theta)\) 最大,寻找最大值可以从定义出发,也可以对 \(l(\theta)=\ln L(\theta)\) 使用微分法,后者更为常用.
-
-2. 最大似然估计的不变性 若 \(\hat{\theta}\) 是 \(\theta\) 的最大似然估计，则对任一函数 \(g(\theta), g(\hat{\theta})\) 是其最大似然估计.
-
-3. EM 算法 当分布中有多余参数或数据为截尾或缺失时, 其 MLE 的求取是比较困难的. Dempster 等人于 1977 年提出了 EM 算法, 其出发点是把求 MLE 的过程分两步走, 第一步求期望 (E 步), 以便把多余的部分去掉, 第二步求极大值 (M 步). 重复使用这两步直至收敛可得 MLE 的近似解. 这是一种非常有效的方法.
-
-4. MLE 的渐近正态性 在很一般条件下,总体分布 \(p(x;\theta)\) 中 \(\theta\) 的 MLE \(\hat{\theta}_{n}\) 具有相合性和渐近正态性，即 \(\hat{\theta}_n\sim AN\left(\theta ,\frac{1}{nI(\theta)}\right)\) ，其中 \(n\) 为样本容量， \(I(\theta) =\) \(\int_{-\infty}^{\infty}\left(\frac{\partial\ln p}{\partial\theta}\right)^2 p(x;\theta)\mathrm{d}x\) 为费希尔信息量.
+在可识别、真参数为内部点、适当光滑性、可交换微分积分、信息有限且正、MLE相合等正则条件下，标量MLE满足
+\[
+\sqrt n(\hat\theta_n-\theta)\xrightarrow{d}
+N(0,I(\theta)^{-1}),\quad
+I(\theta)=E_\theta[(\partial_\theta\ln p_\theta(X))^2].
+\]
+离散模型用求和代替积分，多参数模型用信息矩阵。参数相关支持或边界模型常不满足这些条件，不得直接套用渐近正态结论。
 
 \subsection*{习题与解答6.3}
 
@@ -2557,65 +2567,13 @@ E X^2=-\frac p{(1-p)^2\ln(1-p)}.
 
 (2) \(p(x;\theta) = \theta c^{\theta}x^{-(\theta +1)}, x > c, c > 0\) 已知， \(\theta > 1\) .
 
-解 （1）似然函数为 \(L(\theta)=(\sqrt{\theta})^{n}(x_{1}x_{2}\cdots x_{n})^{\sqrt{\theta}-1}\) ，其对数似然函数为
+\textbf{复审解答：} （1）令 \(a=\sqrt\theta>0\)，记 \(S=-\sum_i\ln x_i>0\)。忽略与参数无关的项，对数似然为 \(n\ln a-aS\)。它严格凹，且在 \(a\downarrow0\) 或 \(a\to\infty\) 时趋于负无穷，因此唯一全局最大点为 \(\hat a=n/S\)。由不变性，
+\[
+\hat\theta=\left(\frac{n}{-\sum_i\ln x_i}\right)^2.
+\]
+原稿直接对 \(\theta\) 求二阶导数在驻点的系数有误；重参数化避免此问题。
 
-
-\begin{equation*}
-\ln L (\theta) = \frac {n}{2} \ln \theta + (\sqrt {\theta} - 1) (\ln x _ {1} + \ln x _ {2} + \dots + \ln x _ {n}).
-\end{equation*}
-
-
-将 \(\ln L(\theta)\) 关于 \(\theta\) 求导并令其为0即得到似然方程
-
-
-\begin{equation*}
-\frac {\partial \ln L (\theta)}{\partial \theta} = \frac {n}{2 \theta} + (\ln x _ {1} + \ln x _ {2} + \dots + \ln x _ {n}) \frac {1}{2 \sqrt {\theta}} = 0.
-\end{equation*}
-
-
-解之得
-
-
-\begin{equation*}
-\hat {\theta} = \left(\frac {1}{n} \sum_ {i = 1} ^ {n} \ln x _ {i}\right) ^ {- 2}.
-\end{equation*}
-
-
-由于
-
-
-\begin{equation*}
-\left. \frac {\partial^ {2} \ln L (\theta)}{\partial \theta^ {2}} \right| _ {\hat {\theta}} = \left(- \frac {n}{2 \theta^ {2}} - \frac {\sum \ln x _ {i}}{4 \theta^ {3 / 2}}\right) \Bigg | _ {\hat {\theta}} = - \frac {3 (\sum \ln x _ {i}) ^ {4}}{4 n ^ {3}} <   0,
-\end{equation*}
-
-
-所以 \(\hat{\theta}\) 是 \(\theta\) 的最大似然估计.
-
-(2) 似然函数为 \(L(\theta) = \theta^n c^{n\theta}(x_1x_2\dots x_n)^{-(\theta +1)}\) ，其对数似然函数为
-
-
-\begin{equation*}
-\ln L (\theta) = n \ln \theta + n \theta \ln c - (\theta + 1) \left(\ln x _ {1} + \ln x _ {2} + \dots + \ln x _ {n}\right).
-\end{equation*}
-
-
-将 \(\ln L(\theta)\) 关于 \(\theta\) 求导并令其为0得到似然方程
-
-
-\begin{equation*}
-\frac {\partial \ln L (\theta)}{\partial \theta} = \frac {n}{\theta} + n \ln c - (\ln x _ {1} + \ln x _ {2} + \dots + \ln x _ {n}) = 0,
-\end{equation*}
-
-
-解之可得
-
-
-\begin{equation*}
-\hat {\theta} = \left(\frac {1}{n} \sum_ {i = 1} ^ {n} \ln x _ {i} - \ln c\right) ^ {- 1}.
-\end{equation*}
-
-
-由于 \(\frac{\partial^2\ln L(\theta)}{\partial\theta^2} = \frac{-n}{\theta^2} < 0\) ，这说明 \(\hat{\theta}\) 是 \(\theta\) 的最大似然估计.
+（2）记 \(B=\sum_i\ln(x_i/c)>0\)。对数似然为 \(n\ln\theta-\theta B+\text{常数}\)，其导数为 \(n/\theta-B\)，二阶导数为 \(-n/\theta^2<0\)。若 \(B<n\)，唯一最大点 \(\hat\theta=n/B>1\)。若 \(B\ge n\)，在题设开参数空间 \((1,\infty)\) 中没有最大点，只有 \(\theta\downarrow1\) 时的上确界；若允许 \(\theta\ge1\)，则取1。
 
 2. 设总体概率函数如下, \(x_{1},x_{2},\cdots,x_{n}\) 是样本,试求未知参数的最大似然估计:
 
@@ -2625,59 +2583,22 @@ E X^2=-\frac p{(1-p)^2\ln(1-p)}.
 
 (3) \(p(x;\theta) = (k\theta)^{-1},\theta < x < (k + 1)\theta ,\theta >0,k > 0\) 已知.
 
-解 （1）样本 \(x_{1}, x_{2}, \cdots, x_{n}\) 的似然函数为
+\textbf{复审解答：} 以下均应保留参数相关的支持指示函数。连续分布的端点密度可修改而不改变概率分布，但可能改变逐点似然是否达到上确界。
 
+（1）对有效样本，
+\[
+L(\theta)=c^n\theta^{nc}\prod_i x_i^{-(c+1)}
+\mathbf1_{\{0<\theta<x_{(1)}\}}.
+\]
+它在可行域严格递增，故按原题严格端点版本无MLE；上确界在 \(\theta\uparrow x_{(1)}\) 时取得极限。采用 \(x\ge\theta\) 的等价密度版本，MLE为 \(x_{(1)}\)。
 
-\begin{equation*}
-L (\theta) = c ^ {n} \theta^ {n c} \left(x _ {1} x _ {2} \dots x _ {n}\right) ^ {- (c + 1)} I _ {\{x _ {(1)} > \theta \}}.
-\end{equation*}
+（2）令 \(D(\mu)=\sum_i(x_i-\mu)\)。当 \(\mu<x_{(1)}\) 时，固定 \(\mu\) 的最优尺度为 \(\theta=D(\mu)/n\)，剖面对数似然为 \(-n\ln[D(\mu)/n]-n\)，随 \(\mu\) 严格递增。若观测不全相同，原严格支持下没有MLE；改为闭端点密度版本后，
+\[
+\hat\mu=x_{(1)},\qquad \hat\theta=\bar x-x_{(1)}>0.
+\]
+若全部观测相同（含 \(n=1\)），令 \(\mu\uparrow x_{(1)}\)、\(\theta=D(\mu)/n\downarrow0\)，似然无界，无正尺度MLE。
 
-
-要使 \(L(\theta)\) 达到最大，首先示性函数应为1，其次是 \(\theta^{nc}\) 尽可能大.由于 \(c > 0\) ，故 \(\theta^{nc}\) 是 \(\theta\) 的单调增函数，所以 \(\theta\) 的取值应尽可能大，但示性函数的存在决定了 \(\theta\) 的取值不能大于 \(x_{(1)}\) ，由此给出 \(\theta\) 的最大似然估计为 \(x_{(1)}\) 
-
-(2) 此处的似然函数为
-
-
-\begin{equation*}
-L (\theta) = \left(\frac {1}{\theta}\right) ^ {n} \exp \left\{- \frac {1}{\theta} \sum_ {i = 1} ^ {n} (x _ {i} - \mu) \right\}, \quad x _ {(1)} > \mu .
-\end{equation*}
-
-
-其对数似然函数为
-
-
-\begin{equation*}
-\ln L (\theta , \mu) = - n \ln \theta - \frac {\sum_ {i = 1} ^ {n} (x _ {i} - \mu)}{\theta}.
-\end{equation*}
-
-
-由上式可以看出， \(\ln L(\theta,\mu)\) 是 \(\mu\) 的单调增函数，要使其最大， \(\mu\) 的取值应该尽可能的大，由于限制 \(\mu < x_{(1)}\) ，这给出 \(\mu\) 的最大似然估计为 \(\hat{\mu} = x_{(1)}\) .
-
-将 \(\ln L(\theta, \hat{\mu})\) 关于 \(\theta\) 求导并令其为 0 得到关于 \(\theta\) 的似然方程
-
-
-\begin{equation*}
-\frac {\partial \ln L (\theta , \hat {\mu})}{\partial \theta} = - \frac {n}{\theta} + \frac {\sum_ {i = 1} ^ {n} (x _ {i} - \hat {\mu})}{\theta^ {2}} = 0,
-\end{equation*}
-
-
-解之
-
-
-\begin{equation*}
-\hat {\theta} = \frac {\sum_ {i = 1} ^ {n} \left(x _ {i} - \hat {\mu}\right)}{n} = \bar {x} - x _ {(1)}.
-\end{equation*}
-
-
-(3) 样本 \(x_{1}, x_{2}, \cdots, x_{n}\) 的似然函数为
-
-
-\begin{equation*}
-L (\theta) = \left(\frac {1}{k \theta}\right) ^ {n} I _ {\{\theta <   x _ {(1)} \leqslant x _ {(n)} <   (k + 1) \theta \}}.
-\end{equation*}
-
-
-由于 \(L(\theta)\) 的主体 \(\left(\frac{1}{k\theta}\right)^n\) 是关于 \(\theta\) 的单调递减函数，要使 \(L(\theta)\) 达到最大， \(\theta\) 应尽可能小，但由限制 \(\theta < x_{(1)} \leqslant x_{(n)} < (k + 1)\theta\) 可以得到 \(\frac{x_{(n)}}{k + 1} < \theta < x_{(1)}\) ，这说明 \(\theta\) 不能小于 \(\frac{x_{(n)}}{k + 1}\) ，因而 \(\theta\) 的最大似然估计为 \(\hat{\theta} = \frac{x_{(n)}}{k + 1}\) .
+（3）似然为 \((k\theta)^{-n}\mathbf1_{\{x_{(n)}/(k+1)<\theta<x_{(1)}\}}\)，在非空可行域严格递减。原严格端点下无MLE；采用闭端点版本则为 \(\hat\theta=x_{(n)}/(k+1)\)，前提是该值不超过 \(x_{(1)}\)。
 
 3. 设总体概率函数如下, \(x_{1},x_{2},\cdots,x_{n}\) 是样本,试求未知参数的最大似然估计:
 
@@ -2694,68 +2615,20 @@ L (\theta) = \left(\frac {1}{k \theta}\right) ^ {n} I _ {\{\theta <   x _ {(1)} 
 (3) p (x; \theta_ {1}, \theta_ {2}) = \frac {1}{\theta_ {2} - \theta_ {1}}, \theta_ {1} <   x <   \theta_ {2}.
 \end{equation*}
 
+\textbf{复审解答：} （1）题面指数中的 \(|\lambda|\) 与变量 \(x\) 不一致，按原解及归一化条件推断为 \(|x|\)，仍待原PDF确认；若按固定 \(\lambda\) 字面理解，则给出的函数并非实线上的概率密度。按Laplace尺度模型，记 \(S=\sum_i|x_i|\)，有
+\[
+\ell(\theta)=-n\ln(2\theta)-S/\theta,\qquad
+\ell'(\theta)=(S-n\theta)/\theta^2.
+\]
+若 \(S>0\)，导数由正转负，唯一全局最大点 \(\hat\theta=S/n\)；若 \(S=0\)，似然随 \(\theta\downarrow0\) 无界。
 
-解（1）不难写出似然函数为
+（2）似然是可行区间的指示函数。若样本极差小于1，所有
+\[
+x_{(n)}-1/2<\theta<x_{(1)}+1/2
+\]
+均为MLE；采用闭端点版本时可含端点。若极差大于1，则观测与该模型不相容；等于1时仅闭端点版本有正似然。
 
-
-\begin{equation*}
-L (\theta) = \left(\frac {1}{2 \theta}\right) ^ {n} \mathrm{e} ^ {- \frac {\sum_ {i = 1} ^ {n} | x _ {i} |}{\theta}},
-\end{equation*}
-
-
-对数似然函数为
-
-
-\begin{equation*}
-\ln L (\theta) = - n \ln 2 \theta - \frac {\sum_ {i = 1} ^ {n} | x _ {i} |}{\theta}.
-\end{equation*}
-
-
-将之关于 \(\theta\) 求导并令其为0得到似然方程
-
-
-\begin{equation*}
-\frac {\partial \ln L (\theta)}{\partial \theta} = \frac {- n}{\theta} + \frac {\sum_ {i = 1} ^ {n} | x _ {i} |}{\theta^ {2}} = 0,
-\end{equation*}
-
-
-解之可得
-
-
-\begin{equation*}
-\hat {\theta} = \frac {\sum_ {i = 1} ^ {n} | x _ {i} |}{n}.
-\end{equation*}
-
-
-而
-
-
-\begin{equation*}
-\frac {\partial^ {2} \ln L (\theta)}{\partial \theta^ {2}} \Bigg | _ {\hat {\theta}} = \left(\frac {n}{\theta^ {2}} - \frac {2 \sum | x _ {i} |}{\theta^ {3}}\right) \Bigg | _ {\hat {\theta}} = - \frac {n ^ {3}}{(\sum | x _ {i} |) ^ {2}} <   0,
-\end{equation*}
-
-
-故 \(\hat{\theta}\) 是 \(\theta\) 的最大似然估计.
-
-(2) 此处的似然函数为
-
-
-\begin{equation*}
-L (\theta) = I _ {\left\{\theta - \frac {1}{2} <   x _ {(1)} \leqslant x _ {(n)} <   \theta + \frac {1}{2} \right\}}.
-\end{equation*}
-
-
-它只有两个取值0和1，为使得似然函数取 \(1, \theta\) 的取值范围应是 \(x_{(n)} - \frac{1}{2} < \theta < x_{(1)} + \frac{1}{2}\) ，因而 \(\theta\) 的最大似然估计 \(\hat{\theta}\) 可取 \(\left(x_{(n)} - \frac{1}{2}, x_{(1)} + \frac{1}{2}\right)\) 中的任意值。这说明MLE可能不止一个。
-
-(3) 由条件,似然函数为
-
-
-\begin{equation*}
-L (\theta) = \frac {1}{\left(\theta_ {2} - \theta_ {1}\right) ^ {n}} I _ {\{\theta_ {1} <   x _ {(1)} \leqslant x _ {(n)} <   \theta_ {2} \}}.
-\end{equation*}
-
-
-要使 \(L(\theta)\) 尽量大，首先示性函数应为1，这说明 \(\theta_{1} < x_{(1)} \leqslant x_{(n)} < \theta_{2}\) ；其次 \(\theta_{2} - \theta_{1}\) 要尽量小，综上可知， \(\theta_{1}\) 的最大似然估计应为 \(x_{(1)}, \theta_{2}\) 的最大似然估计应为 \(x_{(n)}\) 。
+（3）正似然为 \((\theta_2-\theta_1)^{-n}\)，故需最小化包含样本的区间长度。若极差正，严格端点下无MLE，闭端点版本给 \((\hat\theta_1,\hat\theta_2)=(x_{(1)},x_{(n)})\)。若极差为0，似然无界，不能以退化区间作为正长度均匀分布。
 
 4. 一地质学家为研究密歇根湖的湖滩地区的岩石成分, 随机地自该地区取 100 个样品, 每个样品有 10 块石子, 记录了每个样品中属石灰石的石子数. 假设这 100 次观察相互独立, 求这地区石子中石灰石的比例 p 的最大似然估计. 该地质学家所得的数据如下:
 
@@ -2766,64 +2639,12 @@ L (\theta) = \frac {1}{\left(\theta_ {2} - \theta_ {1}\right) ^ {n}} I _ {\{\the
 样品个数 & 0 & 1 & 6 & 7 & 23 & 26 & 21 & 12 & 3 & 1 & 0 \\
 \bottomrule\end{tabular}}\end{center}
 
-
-解 本题中,总体 X 为样品中石灰石的个数,且 X 服从参数为 \((10,p)\) 的二项分
-
-布，即
-
-
-\begin{equation*}
-p (X = x) = \binom {1 0} {x} p ^ {x} (1 - p) ^ {1 0 - x}.
-\end{equation*}
-
-
-\(x_{1},x_{2},\cdots,x_{100}\) 为样本，则其似然函数为（忽略常数）
-
-
-\begin{equation*}
-L (p) = p ^ {\sum_ {i = 1} ^ {1 0 0} x _ {i}} (1 - p) ^ {1 0 \times 1 0 0 - \sum_ {i = 1} ^ {1 0 0} x _ {i}},
-\end{equation*}
-
-
-对数似然函数为
-
-
-\begin{equation*}
-\ln L (p) = \sum_ {i = 1} ^ {1 0 0} x _ {i} \ln p + (1 0 \times 1 0 0 - \sum_ {i = 1} ^ {1 0 0} x _ {i}) \ln (1 - p).
-\end{equation*}
-
-
-将对数似然函数关于 \(p\) 求导并令其为0得到似然方程
-
-
-\begin{equation*}
-\frac {\partial \ln L (p)}{\partial p} = \frac {\sum_ {i = 1} ^ {1 0 0} x _ {i}}{p} - \frac {1 0 \times 1 0 0 - \sum_ {i = 1} ^ {1 0 0} x _ {i}}{1 - p} = 0,
-\end{equation*}
-
-
-解之得
-
-
-\begin{equation*}
-\hat {p} = \frac {\sum_ {i = 1} ^ {1 0 0} x _ {i}}{1 0 0 0}.
-\end{equation*}
-
-
-由于
-
-
-\begin{equation*}
-\frac {\partial^ {2} \ln L (p)}{\partial p ^ {2}} = - \frac {\sum_ {i = 1} ^ {1 0 0} x _ {i}}{p ^ {2}} - \frac {1 0 0 0 - \sum_ {i = 1} ^ {1 0 0} x _ {i}}{(1 - p) ^ {2}} <   0,
-\end{equation*}
-
-
-由二阶导数的性质知， \(p\) 的最大似然估计为
-
-
-\begin{equation*}
-\hat {p} = \frac {\sum_ {i = 1} ^ {1 0 0} x _ {i}}{1 0 0 0} = \frac {4 9 9}{1 0 0 0} = 0. 4 9 9.
-\end{equation*}
-
+\textbf{复审解答：} 在每个样品内的10块石子独立且同具石灰石概率 \(p\)、不同样品亦独立的二项模型下，设频数为 \(f_j\)。由原表得
+\[
+\sum_{j=0}^{10}f_j=100,\qquad
+S=\sum_{j=0}^{10}jf_j=499.
+\]
+因而 \(L(p)\propto p^{499}(1-p)^{501}\)。其对数在 \(0<p<1\) 严格凹，令导数 \(499/p-501/(1-p)=0\)，得唯一MLE \(\hat p=499/1000=0.499\)。若样品内石子相关，仅有样品之间独立不足以推出此二项似然。
 
 5. 在遗传学研究中经常要从截尾二项分布中抽样, 其总体概率函数为
 
@@ -2835,39 +2656,16 @@ P (X = k; p) = \frac {\binom {m} {k} p ^ {k} (1 - p) ^ {m - k}}{1 - (1 - p) ^ {m
 
 若已知 \(m = 2, x_{1}, x_{2}, \cdots, x_{n}\) 是样本，试求 p 的最大似然估计.
 
-解 当 m=2 时，该截尾二项分布只能取 1 与 2，不妨设 \(x_{1}, x_{2}, \cdots, x_{n}\) 的样本中有 \(n_{1}\) 个 \(x_{i}\) 为 1，有 \(n-n_{1}\) 个 \(x_{i}\) 为 2，则其似然函数为（忽略常数）
-
-
-\begin{equation*}
-L (p) = \frac {p ^ {n _ {1}} (1 - p) ^ {n _ {1}} p ^ {2 (n - n _ {1})}}{(1 - (1 - p) ^ {2}) ^ {n}} = \frac {p ^ {2 n - n _ {1}} (1 - p) ^ {n _ {1}}}{(1 - (1 - p) ^ {2}) ^ {n}} = \frac {p ^ {n} {} ^ {n _ {1}} (1 - p) ^ {n _ {1}}}{(2 - p) ^ {n}},
-\end{equation*}
-
-
-对数似然函数为
-
-
-\begin{equation*}
-\ln L (p) = \left(n - n _ {1}\right) \ln p + n _ {1} \ln (1 - p) - n \ln (2 - p).
-\end{equation*}
-
-
-将对数似然函数关于 \(p\) 求导并令其为0得到似然方程
-
-
-\begin{equation*}
-\frac {n - n _ {1}}{p} - \frac {n _ {1}}{1 - p} + \frac {n}{2 - p} = 0,
-\end{equation*}
-
-
-解之得
-
-
-\begin{equation*}
-\hat {p} = \frac {2 (n - n _ {1})}{2 n - n _ {1}} = \frac {2 (\bar {x} - 1)}{\bar {x}}.
-\end{equation*}
-
-
-后一个等式是由于 \(\sum_{i=1}^{n} x_i = n_1 + 2(n - n_1) = n\overline{x}\) , 所以 \(n_1 = 2n - n\overline{x}\) , 代入上式即得.
+\textbf{复审解答：} 当 \(m=2\) 且 \(p>0\)，截尾分布化为
+\[
+P(X=2)=q=\frac{p}{2-p},\qquad
+P(X=1)=1-q=\frac{2(1-p)}{2-p}.
+\]
+令 \(r=\#\{i:x_i=2\}\)，则似然正比于 \(q^r(1-q)^{n-r}\)。Bernoulli参数的MLE为 \(r/n\)，且 \(p=2q/(1+q)\) 严格递增，故
+\[
+\hat p=\frac{2r}{n+r}=\frac{2(\bar x-1)}{\bar x}.
+\]
+若 \(r=0\)，原截尾模型在 \(p=0\) 未定义，只有趋于0的上确界（可另定义退化极限模型）；若 \(r=n\)，当参数允许 \(p=1\) 时MLE为1，否则只有边界上确界。
 
 6. 已知在文学家萧伯纳的“The Intelligent Woman’s Guide To Socialism and Capitalism”一书中，一个句子的单词数 \(X\) 近似地服从对数正态分布，即 \(Z = \ln X \sim N(\mu, \sigma^2)\) . 今从该书中随机地取20个句子，这些句子中的单词数分别为
 
@@ -2879,21 +2677,17 @@ L (p) = \frac {p ^ {n _ {1}} (1 - p) ^ {n _ {1}} p ^ {2 (n - n _ {1})}}{(1 - (1 
 
 求该书中一个句子单词数均值 \(E(X) = \mathrm{e}^{\mu +\sigma^2 /2}\) 的最大似然估计.
 
-解 正态分布 \(N(\mu, \sigma^{2})\) 的参数的最大似然估计分别为样本均值和方差. 即
-
-
-\begin{equation*}
-\hat {\mu} = \frac {1}{2 0} \sum_ {i = 1} ^ {2 0} \ln x _ {i} = 3. 0 8 9 0, \quad \hat {\sigma} ^ {2} = \frac {1}{n} \sum_ {i = 1} ^ {n} (\ln x _ {i} - 3. 0 8 9 0) ^ {2} = 0. 5 0 8 1.
-\end{equation*}
-
-
-由于最大似然估计具有不变性，因而 \(E(X) = \mathrm{e}^{\mu +\sigma^2 /\gamma 2}\) 的最大似然估计为
-
-
-\begin{equation*}
-\widehat {E (X)} = \mathrm{e} ^ {3. 0 8 9 0 + 0. 5 0 8 1 / 2} = 2 8. 3 0 5 3.
-\end{equation*}
-
+\textbf{复审解答：} 令 \(z_i=\ln x_i\)。对数正态似然中的Jacobian因子 \(\prod_i x_i^{-1}\) 与参数无关，故可按正态样本求MLE。原20个观测重算得
+\[
+\hat\mu=\frac1{20}\sum_i z_i=3.08903269,\qquad
+\hat\sigma^2=\frac1{20}\sum_i(z_i-\hat\mu)^2=0.50813129.
+\]
+因平方离差和正，二者为唯一全局最大点。由不变性，使用未提前舍入的参数，
+\[
+\widehat{E(X)}=\exp(\hat\mu+\hat\sigma^2/2)
+\approx28.3067.
+\]
+单词数为离散数据，连续对数正态仅是题设近似模型。
 
 7. 总体 \(X \sim U(\theta, 2\theta)\) ，其中 \(\theta > 0\) 是未知参数， \(x_{1}, x_{2}, \cdots, x_{n}\) 为取自该总体的样本， \(\bar{x}\) 为样本均值.
 
@@ -2901,77 +2695,14 @@ L (p) = \frac {p ^ {n _ {1}} (1 - p) ^ {n _ {1}} p ^ {2 (n - n _ {1})}}{(1 - (1 
 
 (2) 求 \(\theta\) 的最大似然估计, 它是无偏估计吗? 是相合估计吗?
 
-解 （1）总体 \(X \sim U(\theta, 2\theta)\) ，则 \(E(X) = \frac{3\theta}{2}\) ， \(\operatorname{Var}(X) = \frac{\theta^{2}}{12}\) ，从而
+\textbf{复审解答：} （1）\(E X=3\theta/2,\operatorname{Var}X=\theta^2/12\)，所以 \(T=2\bar X/3\) 无偏且 \(\operatorname{Var}T=\theta^2/(27n)\to0\)，由切比雪夫不等式知相合。
 
-
-\begin{equation*}
-E (\bar {x}) = \frac {3 \theta}{2}, \quad \operatorname{Var} (\bar {x}) = \frac {\theta^ {2}}{1 2 n}.
-\end{equation*}
-
-
-于是 \(E(\hat{\theta}) = \frac{2}{3} E(\overline{x}) = \theta\) ，这说明 \(\hat{\theta} = \frac{2}{3}\overline{x}\) 是参数 \(\theta\) 的无偏估计.进一步，
-
-
-\begin{equation*}
-\operatorname{Var} (\hat {\theta}) = \frac {4}{9} \times \frac {\theta^ {2}}{1 2 n} = \frac {\theta^ {2}}{2 7 n} \rightarrow 0.
-\end{equation*}
-
-
-这就证明了 \(\hat{\theta}\) 也是 \(\theta\) 的相合估计.
-
-（2）似然函数为 \(L(\theta) = \left(\frac{1}{\theta}\right)^n I_{|\theta < x_{(1)}\leqslant x_{(n)} < 2\theta |}\) ，显然 \(L(\theta)\) 是 \(\theta\) 的减函数，且 \(\theta\) 的取值范围为 \(\frac{x_{(n)}}{2} < \theta < x_{(1)}\) ，因而 \(\theta\) 的最大似然估计为
-
-
-\begin{equation*}
-\hat {\theta} = \frac {x _ {(n)}}{2}.
-\end{equation*}
-
-
-下求 \(\hat{\theta}\) 的均值与方差，由于 \(x_{(n)}\) 的密度函数为
-
-
-\begin{equation*}
-f (x) = n \left(\frac {x - \theta}{\theta}\right) ^ {n - 1} \cdot \frac {1}{\theta} = \frac {n}{\theta^ {n}} (x - \theta) ^ {n - 1}, \quad \theta <   x <   2 \theta ,
-\end{equation*}
-
-
-故
-
-
-\begin{equation*}
-E \left(x _ {(n)}\right) = \int_ {\theta} ^ {2 \theta} x \frac {n}{\theta^ {n}} (x - \theta) ^ {n - 1} \mathrm{d} x = \frac {n}{\theta^ {n}} \int_ {0} ^ {\theta} (t + \theta) t ^ {n - 1} \mathrm{d} t = \frac {2 n + 1}{n + 1} \theta ,
-\end{equation*}
-
-
-
-\begin{equation*}
-E \left(x _ {(n)} ^ {2}\right) = \int_ {\theta} ^ {2 \theta} x ^ {2} \frac {n}{\theta^ {n}} (x - \theta) ^ {n - 1} \mathrm{d} x = \frac {4 n ^ {2} + 8 n + 2}{(n + 2) (n + 1)} \theta^ {2},
-\end{equation*}
-
-
-
-\begin{equation*}
-\operatorname{Var} \left(x _ {(n)}\right) = \frac {n \theta^ {2}}{(n + 2) (n + 1) ^ {2}},
-\end{equation*}
-
-
-从而
-
-
-\begin{equation*}
-E (\hat {\theta}) = \frac {1}{2} E (x _ {(n)}) = \frac {2 n + 1}{2 (n + 1)} \theta \rightarrow \theta \quad (n \rightarrow \infty),
-\end{equation*}
-
-
-这说明 \(\hat{\theta}\) 不是 \(\theta\) 的无偏估计，而是 \(\theta\) 的渐近无偏估计. 又
-
-
-\begin{equation*}
-\operatorname{Var} (\hat {\theta}) = \frac {1}{4} \operatorname{Var} (x _ {(n)}) = \frac {n \theta^ {2}}{4 (n + 1) ^ {2} (n + 2)} \rightarrow 0 \quad (n \rightarrow \infty),
-\end{equation*}
-
-
-因而 \(\hat{\theta}\) 是 \(\theta\) 的相合估计.
+（2）采用含端点的均匀密度版本，似然为 \(\theta^{-n}\mathbf1_{\{x_{(n)}/2\le\theta\le x_{(1)}\}}\)，故MLE为 \(M=X_{(n)}/2\)。若采用严格端点密度，则仅有此处的上确界。令 \(V=(X_{(n)}-\theta)/\theta\sim Be(n,1)\)，得到
+\[
+E M=\frac{2n+1}{2(n+1)}\theta,\qquad
+\operatorname{Var}M=\frac{n\theta^2}{4(n+1)^2(n+2)}.
+\]
+故有限样本向下偏，渐近无偏且相合；修偏估计为 \((n+1)X_{(n)}/(2n+1)\)。
 
 8. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 是来自密度函数为 \(p(x; \theta) = e^{-(x - \theta)}, x > \theta\) 的总体的样本，
 
@@ -2979,97 +2710,35 @@ E (\hat {\theta}) = \frac {1}{2} E (x _ {(n)}) = \frac {2 n + 1}{2 (n + 1)} \the
 
 (2) 求 \(\theta\) 的矩估计 \(\hat{\theta}_{2}\) ，它是否是相合估计？是否是无偏估计？
 
-解（1）似然函数为
+\textbf{复审解答：} （1）似然正比于 \(e^{n\theta}\mathbf1_{\{\theta<x_{(1)}\}}\)。按严格端点密度无最大点；采用 \(x\ge\theta\) 的等价版本，\(\hat\theta_1=X_{(1)}\)。由于 \(X_i-\theta\sim Exp(1)\)，最小值差服从 \(Exp(n)\)，因此
+\[
+E\hat\theta_1=\theta+1/n,\qquad
+\operatorname{Var}\hat\theta_1=1/n^2.
+\]
+它有偏但相合；\(X_{(1)}-1/n\) 无偏。
 
-
-\begin{equation*}
-L (\theta) = \prod_ {i = 1} ^ {n} \left\{\mathrm{e} ^ {- (x _ {i} - \theta)} I _ {\{x _ {i} > \theta \}} \right\} = \exp \left\{- \sum_ {i = 1} ^ {n} x _ {i} + n \theta \right\} I _ {\{x _ {(1)} > \theta \}}.
-\end{equation*}
-
-
-显然 \(L(\theta)\) 在示性函数为1的条件下是 \(\theta\) 的严增函数，因此 \(\theta\) 的最大似然估计为 \(\hat{\theta}_1 = x_{(1)}\) 
-
-又 \(x_{(1)}\) 的密度函数为 \(f(x) = n\mathrm{e}^{-n(x - \theta)}, x > \theta\) ，故
-
-
-\begin{equation*}
-E (\hat {\theta} _ {1}) = \int_ {\theta} ^ {\infty} x n \mathrm{e} ^ {- n (x - \theta)} \mathrm{d} x = \int_ {0} ^ {\infty} (t + \theta) n \mathrm{e} ^ {- n t} \mathrm{d} t = \frac {1}{n} + \theta ,
-\end{equation*}
-
-
-故 \(\hat{\theta}_{1}\) 不是 \(\theta\) 的无偏估计，但是 \(\theta\) 的渐近无偏估计.由于 \(E(\hat{\theta}_1)\to \theta (n\to \infty)\) 且
-
-
-\begin{equation*}
-E \left(\hat {\theta} _ {1} ^ {2}\right) = \int_ {\theta} ^ {\infty} x ^ {2} n \mathrm{e} ^ {- n (x - \theta)} \mathrm{d} x = \int_ {0} ^ {\infty} \left(t ^ {2} + 2 \theta t + \theta^ {2}\right) n \mathrm{e} ^ {- n t} \mathrm{d} t = \frac {2}{n ^ {2}} + \frac {2}{n} \theta + \theta^ {2},
-\end{equation*}
-
-
-
-\begin{equation*}
-\operatorname{Var} \left(\hat {\theta} _ {1}\right) = \frac {2}{n ^ {2}} + \frac {2 \theta}{n} + \theta^ {2} - \left(\frac {1}{n} + \theta\right) ^ {2} = \frac {1}{n ^ {2}} \rightarrow 0,
-\end{equation*}
-
-
-这说明 \(\hat{\theta}_{1}\) 是 \(\theta\) 的相合估计.
-
-(2) 由于 \(E(X) = \int_{\theta}^{\infty} x \mathrm{e}^{-(x - \theta)} \mathrm{d}x = \theta + 1\) ，这给出 \(\theta = E(X) - 1\) ，所以 \(\theta\) 的矩估计为
-
-
-\begin{equation*}
-\hat {\theta} _ {2} = \bar {x} - 1.
-\end{equation*}
-
-
-又 \(E(X^{2}) = \int_{\theta}^{\infty}x^{2}\mathrm{e}^{-(x - \theta)}\mathrm{d}x = \theta^{2} + 2\theta +2\) ，所以 \(\operatorname {Var}(X) = 1\) ，从而有
-
-
-\begin{equation*}
-E (\hat {\theta} _ {2}) = E (\overline {{{x}}}) - 1 = \theta , \quad \mathrm{Var} (\hat {\theta} _ {2}) = \frac {1}{n} \mathrm{Var} (X) = \frac {1}{n} \rightarrow 0 \quad (n \rightarrow \infty),
-\end{equation*}
-
-
-这说明 \(\hat{\theta}_2\) 既是 \(\theta\) 的无偏估计，也是相合估计.
+（2）由 \(E X=\theta+1,\operatorname{Var}X=1\)，矩估计 \(\hat\theta_2=\bar X-1\) 无偏，方差 \(1/n\to0\)，故相合。两种估计的收敛速度不同；第一个修偏后方差更小（\(n>1\)）。
 
 9. 为了估计湖中有多少条鱼，从中捞出1000条，标上记号后放回湖中，然后再捞出150条鱼发现其中有10条鱼有记号。问湖中有多少条鱼，才能使150条鱼中出现10条带记号的鱼的概率最大？
 
-解 设第二次捞出的标有记号的鱼的数目为 X，则 X 服从超几何分布，150 条鱼中出现 10 条带记号的鱼的概率
-
-
-\begin{equation*}
-P (X = 1 0) = \frac {\binom {1 0 0 0} {1 0} \binom {N - 1 0 0 0} {1 4 0}}{\binom {N} {1 5 0}},
-\end{equation*}
-
-
-其中 N 表示湖中的鱼的条数, 是未知参数. 似然函数为
-
-
-\begin{equation*}
-L (N; 1 0) = \frac {\binom {1 0 0 0} {1 0} \binom {N - 1 0 0 0} {1 4 0}}{\binom {N} {1 5 0}},
-\end{equation*}
-
-
-考察相邻两项比值
-
-
-\begin{equation*}
-\begin{array}{r l} A (N, 1 0) & = \frac {L (N ; 1 0)}{L (N - 1 ; 1 0)} = \frac {(N - 1 0 0 0) (N - 1 5 0)}{N (N - 1 0 0 0 - 1 4 0)} \\ & = \frac {N ^ {2} - 1 1 5 0 N + 1 5 0 0 0 0}{N ^ {2} - 1 1 5 0 N + 1 0 N}, \end{array}
-\end{equation*}
-
-
-当且仅当 \(N < 15000\) 时， \(A(N,10) > 1\) ；当且仅当 \(N > 15000\) 时， \(A(N,10) < 1\) ，因此，只有在 \(N = 15000\) 时， \(L(N;10)\) 达到最大。这里的 \(N = 15000\) 即为湖中鱼数的最大似然估计。
+\textbf{复审解答：} 假设鱼的总数在两次抽样间不变、标记不脱落且充分混合，第二次为均匀不放回抽样。观测要求 \(N\ge1140\)。似然
+\[
+L(N)=\frac{\binom{1000}{10}\binom{N-1000}{140}}{\binom N{150}}.
+\]
+对 \(N\ge1141\)，
+\[
+\frac{L(N)}{L(N-1)}
+=\frac{(N-1000)(N-150)}{N(N-1140)}.
+\]
+分子减分母为 \(150000-10N\)，故比值在 \(N<15000\) 时大于1，在 \(N=15000\) 时等于1，随后小于1。于是有两个并列全局最大点：
+\[
+\boxed{\hat N\in\{14999,15000\}}.
+\]
+原稿漏掉14999；若需单值估计，可约定取较大的15000，但不能说唯一。
 
 10. 证明: 对正态分布 \(N(\mu, \sigma^{2})\) ，若只有一个观测值，则 \(\sigma^{2}\) 的最大似然估计不存在.
 
-证 在只有一个观测值场合,对数似然函数为
-
-
-\begin{equation*}
-l (\mu , \sigma^ {2}; x) = - \ln (\sqrt {2 \pi} \sigma) - \frac {(x - \mu) ^ {2}}{2 \sigma^ {2}}.
-\end{equation*}
-
-
-该函数在 \(\sigma \to 0\) 时趋于 \(\infty\) ，这说明该函数没有最大值，或者说极大值无法实现，从而 \(\sigma^2\) 的最大似然估计不存在.
+\textbf{复审解答：} 此处必须说明均值 \(\mu\) 也未知。对固定 \(\sigma>0\)，令 \(\mu=x\) 最大化似然，则剖面对数似然为 \(-\tfrac12\ln(2\pi)-\ln\sigma\)，当 \(\sigma\downarrow0\) 时趋于正无穷。因此参数空间 \(\sigma^2>0\) 中不存在联合MLE，也不存在由联合最大化诱导的方差MLE。若均值事先已知且 \(x\ne\mu\)，则方差MLE为 \((x-\mu)^2>0\)；不能不加区分地断言单观测总是无法估计方差。
 
 \subsection*{补充习题及解答}
 
@@ -3083,143 +2752,43 @@ p (x) = \frac {1}{\pi [ 1 + (x - \mu) ^ {2} ]}, - \infty <   x <   \infty ,
 
 而 \(x_{1}, x_{2}, \cdots, x_{n}\) 是它的一个样本，试求 \(\mu\) 的估计量.
 
-解 由于柯西分布的数学期望不存在,因此不能用一阶矩法估计得到 \(\mu\) 的估计量.但注意到, \(\mu\) 是该总体分布的中位数,因此,若用替换原理,可以给出 \(\mu\) 的一个矩估计为 \(\hat{\mu} = m_{0.5}\) .
+\textbf{复审解答：} 柯西总体无有限一阶矩，不能用一阶矩替换。总体中位数为 \(\mu\)，样本中位数是分位数替换估计；由经验分布收敛及总体CDF严格递增知相合。样本均值的特征函数为
+\[
+\prod_{i=1}^n e^{i\mu t/n-|t|/n}
+=e^{i\mu t-|t|},
+\]
+故样本均值仍为同一柯西分布，不相合。
 
-若用最小二乘法（见第八章），即使 \(\sum_{i=1}^{n}\left(x_i - \mu\right)^2 =\) 最小，则得 \(\hat{\mu} = \overline{x}\) ，很难说 \(\overline{x}\) 是 \(\mu\) 的一个合适的估计量，因为这时无偏性、有效性都失去意义，而且 \(\overline{x}\) 与 \(x_1\) 同分布（读者自行验证），说明 \(\overline{x}\) 也没有起到汇集 \(\mu\) 的信息的作用，因而，这个估计量的相合性也就无从谈起.
-
-我们转而讨论 \(\mu\) 的最大似然估计. 其似然函数为
-
-
-\begin{equation*}
-L (\mu) = \prod_ {i = 1} ^ {n} \frac {1}{\pi [ 1 + (x _ {i} - \mu) ^ {2} ]},
-\end{equation*}
-
-
-其对数似然函数为
-
-
-\begin{equation*}
-\ln L (\mu) = - n \ln \pi - \sum_ {i = 1} ^ {n} \ln (1 + (x _ {i} - \mu) ^ {2}),
-\end{equation*}
-
-
-对 \(\mu\) 求导并令其为0可得对数似然方程为
-
-
-\begin{equation*}
-\sum_ {i = 1} ^ {n} \frac {x _ {i} - \mu}{1 + (x _ {i} - \mu) ^ {2}} = 0.
-\end{equation*}
-
-
-这个方程只能求数值解,比如用牛顿迭代法.由于 \(\mu\) 是总体分布的中位数,因此可以用样本中位数 \(m_{0.5}\) 作为迭代的初值,所求得的这个数值解即为 \(\mu\) 的最大似然估计.从似然角度看,该方法得到的估计要比样本中位数估计更好些.
+对数似然 \(\ell(u)=-n\ln\pi-\sum_i\ln[1+(x_i-u)^2]\)，在实线上连续且两端趋于负无穷，故全局最大点存在。任何最大点满足
+\[
+\sum_i\frac{x_i-u}{1+(x_i-u)^2}=0.
+\]
+样本最小值左侧导数为正，最大值右侧导数为负，因此只需在样本极值区间寻找候选点。牛顿法从中位数出发只保证得到候选驻点（甚至未必收敛）；须比较所有驻点的似然或使用有全局保证的数值优化，才能确定MLE。最大化观测似然不等于保证均方误差更小。
 
 12. 一个罐子里装有黑球和白球,有放回地抽取一个容量为 n 的样本,其中有 k 个白球,求罐子里黑球数和白球数之比 R 的最大似然估计.
 
-解 解法一 记 p 为罐子中白球的比例, 令 \(x_{i}\) 表示第 i 次有放回抽样所得的白球数, 则 \(x_{i} \sim b(1, p), i = 1, 2, \cdots, n\) , 故 p 的最大似然估计为 \(\hat{p} = \bar{x}\) .
-
-因为黑球数与白球数比值 \(R = \frac{n(1 - p)}{np} = \frac{1 - p}{p}\) , 根据最大似然估计的不变性, 有 \(\hat{R} = \frac{1 - \hat{p}}{\hat{p}} = \frac{1 - \overline{x}}{\overline{x}}\) .
-
-对具体的样本值, 即 n 个中抽到 k 个白球来讲, R 的最大似然估计为 \(\hat{R} = \frac{n - k}{k}\) .
-
-解法二 设罐子里有白球 \(l\) 个, 则有黑球 \(Rl\) 个, 从而罐中共有 \((1 + R)l\) 个球. 从中有放回地抽一个球为白球的概率为
-
-
-\begin{equation*}
-\frac {l}{(1 + R) l} = \frac {1}{1 + R}.
-\end{equation*}
-
-
-从罐中有放回地抽 n 个球, 可视为从二点分布
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{ccc}
-\toprule
-x & 0(黑球) & 1(白球) \\
-p & \(\frac{R}{1 + R}\) & \(\frac{1}{1 + R}\) \\
-\bottomrule\end{tabular}}\end{center}
-
-
-中抽取一个样本容量为 n 的样本. 当样本中有 k 个白球时, 似然函数为
-
-
-\begin{equation*}
-L (R) = \left(\frac {1}{1 + R}\right) ^ {k} \left(\frac {R}{1 + R}\right) ^ {n - k} = \frac {R ^ {n - k}}{(1 + R) ^ {n}},
-\end{equation*}
-
-
-其对数似然函数为
-
-
-\begin{equation*}
-\ln L (R) = (n - k) \ln R - n \ln (1 + R),
-\end{equation*}
-
-
-将对数似然函数对 R 求导, 并令其为 0, 得似然方程
-
-
-\begin{equation*}
-\frac {n - k}{R} - \frac {n}{1 + R} = 0,
-\end{equation*}
-
-
-解之可得 \(\hat{R} = \frac{n}{k} - 1\) . 由于其对数似然函数的二阶导数为
-
-
-\begin{equation*}
-\frac {\partial^ {2} \ln L (R)}{\partial R ^ {2}} \Bigg | _ {\hat {R}} = \left[ - \frac {n - k}{R ^ {2}} + \frac {n}{(1 + R) ^ {2}} \right] _ {\hat {R}} = - \frac {k ^ {3}}{n (n - k)} <   0,
-\end{equation*}
-
-
-所以 \(\hat{R} = \frac{n}{k} - 1\) 是 \(R\) 的最大似然估计.
-
-譬如，在 \(n = 10, k = 2\) 场合， \(R\) 的最大似然估计 \(\hat{R} = \frac{10}{2} - 1 = 4\) ，即罐中黑球数与白球数之比的最大似然估计为4，即白球1个，黑球4个；或者白球2个，黑球8个等.
+\textbf{复审解答：} 设 \(p\) 为白球比例。有放回均匀抽样下 \(K\sim B(n,p)\)，\(0<k<n\) 时唯一MLE为 \(\hat p=k/n\)。若两类球均存在，比例 \(R=(1-p)/p\) 且
+\[
+\hat R=\frac{n-k}{k}.
+\]
+即使实际比例限于正有理数，该值也可由整数球数实现。若 \(k=0\)，似然随 \(R\to\infty\) 增至上确界，无有限MLE；若 \(k=n\)，则随 \(R\downarrow0\) 趋近上确界，只有允许无黑球时才有 \(R=0\) 的MLE。若允许无白球，比例本身须定义为扩展实数。
 
 13. 设 \(x_{1}, x_{2}, \cdots, x_{m}\) 和 \(y_{1}, y_{2}, \cdots, y_{n}\) 分别为来自总体 \(N(\mu_{1}, \sigma^{2})\) 和 \(N(\mu_{2}, \sigma^{2})\) 的两个独立样本. 试求 \(\theta = (\mu_{1}, \mu_{2}, \sigma^{2})\) 的最大似然估计.
 
-解 合样本的似然函数为
-
-
-\begin{equation*}
-L = \left(\frac {1}{\sqrt {2 \pi} \sigma}\right) ^ {m + n} \exp \left\{- \frac {1}{2 \sigma^ {2}} \sum_ {i = 1} ^ {m} \left(x _ {i} - \mu_ {1}\right) ^ {2} - \frac {1}{2 \sigma^ {2}} \sum_ {i = 1} ^ {n} \left(y _ {i} - \mu_ {2}\right) ^ {2} \right\},
-\end{equation*}
-
-
-对数似然函数为
-
-
-\begin{equation*}
-l = \ln L = - \frac {m + n}{2} \ln \left(2 \pi \sigma^ {2}\right) + \left[ - \frac {1}{2 \sigma^ {2}} \sum_ {i = 1} ^ {m} \left(x _ {i} - \mu_ {1}\right) ^ {2} - \frac {1}{2 \sigma^ {2}} \sum_ {i = 1} ^ {n} \left(y _ {i} - \mu_ {2}\right) ^ {2} \right].
-\end{equation*}
-
-
-将对数似然函数对 \(\mu_{1},\mu_{2},\sigma^{2}\) 分别求导并令其为0（忽略常数），得
-
-
-\begin{equation*}
-\left. \frac {\partial l}{\partial \mu_ {1}} \right| _ {\hat {\mu} _ {1}} = \sum_ {i = 1} ^ {m} \left(x _ {i} - \hat {\mu} _ {1}\right) = 0, \quad \left. \frac {\partial l}{\partial \mu_ {2}} \right| _ {\hat {\mu} _ {2}} = \sum_ {i = 1} ^ {n} \left(y _ {i} - \hat {\mu} _ {2}\right) = 0,
-\end{equation*}
-
-
-
-\begin{equation*}
-\left. \frac {\partial l}{\partial \sigma^ {2}} \right| _ {\hat {\mu} _ {1}, \hat {\mu} _ {2}, \hat {\sigma} ^ {2}} = - \frac {m + n}{2 \hat {\sigma} ^ {2}} + \frac {1}{2 \hat {\sigma} ^ {4}} \left[ \sum_ {i = 1} ^ {m} \left(x _ {i} - \hat {\mu} _ {1}\right) ^ {2} + \sum_ {i = 1} ^ {n} \left(y _ {i} - \hat {\mu} _ {2}\right) ^ {2} \right] = 0,
-\end{equation*}
-
-
-由此得到 \(\mu_{1},\mu_{2},\sigma^{2}\) 的最大似然估计为
-
-
-\begin{equation*}
-\hat {\mu} _ {1} = \bar {x}, \quad \hat {\mu} _ {2} = \bar {y},
-\end{equation*}
-
-
-
-\begin{equation*}
-\hat {\sigma} ^ {2} = \frac {\sum_ {i = 1} ^ {m} \left(x _ {i} - \bar {x}\right) ^ {2} + \sum_ {i = 1} ^ {n} \left(y _ {i} - \bar {y}\right) ^ {2}}{m + n}.
-\end{equation*}
-
+\textbf{复审解答：} 令 \(v=\sigma^2>0\)，\(m,n\ge1\)，记 \(D=\sum_i(x_i-\bar x)^2+\sum_j(y_j-\bar y)^2\)。平方和分解
+\[
+\sum_i(x_i-\mu_1)^2=\sum_i(x_i-\bar x)^2+m(\bar x-\mu_1)^2
+\]
+及第二组同理，表明对任意 \(v\)，唯一最优均值为 \(\bar x,\bar y\)。剖面对数似然为
+\[
+\ell_p(v)=-\frac{m+n}{2}\ln(2\pi v)-\frac D{2v}.
+\]
+若 \(D>0\)，导数符号在 \(v=D/(m+n)\) 由正转负，故联合MLE为
+\[
+(\hat\mu_1,\hat\mu_2,\hat\sigma^2)
+=(\bar x,\bar y,D/(m+n)).
+\]
+若 \(D=0\)，似然在 \(v\downarrow0\) 无界，无正方差MLE。分母 \(m+n\) 是MLE分母；无偏合并方差的分母为 \(m+n-2\)（该值须正）。
 
 14. 某批产品含有 \(N\) 件, 其中 \(M\) 件为不合格品, 现从中随机抽取 \(n\) 件中有 \(X\) 件不合格品, 则 \(X\) 服从超几何分布, 即
 
@@ -3231,71 +2800,16 @@ P (X = x) = \frac {\binom {M} {x} \binom {N - M} {n - x}}{\binom {N} {n}}, \quad
 
 假如 N 与 n 已知, 寻求该批产品中不合格品数 M 的最大似然估计.
 
-解 记未知参数 \(M\) 的似然函数为 \(L(M;x) = P(X = x)\) . 考察似然比
-
-
-\begin{equation*}
-\frac {L (M + 1 , x)}{L (M , x)} = \frac {\binom {M + 1} {x} \binom {N - M - 1} {n - x}}{\binom {M} {x} \binom {N - M} {n - x}} = \frac {M + 1}{M + 1 - x} \cdot \frac {N - M - n + x}{N - M}.
-\end{equation*}
-
-
-要使似然比 \(L(M + 1,x) / L(M,x)\geqslant 1\) ，必导致
-
-
-\begin{equation*}
-(M + 1) (N - M - n + x) \geqslant (M + 1 - x) (N - M).
-\end{equation*}
-
-
-化简此式可得 \(M \leqslant \frac{x}{n} (N + 1) - 1 \stackrel{\mathrm{def}}{=} M_0\) ，这表明：当 \(M_0\) 为整数和 \(M \leqslant M_0\) 时，似然函数 \(L(M, x)\) 是 \(M\) 的增函数，即
-
-
-\begin{equation*}
-L (0, x) \leqslant L (1, x) \leqslant \dots \leqslant L (M _ {0}, x) \leqslant L (M _ {0} + 1, x).\tag{①}
-\end{equation*}
-
-
-类似地,要使似然比 \(L(M+1,x)/L(M,x) \leqslant 1\) , 必导致 \(M \geqslant \frac{x}{n}(N+1)-1 = M_{0}\) , 这表明, 当 \(M_{0}\) 为整数且 \(M \geqslant M_{0}\) 时, 似然函数 \(L(M,x)\) 是 M 的减函数, 即
-
-
-\begin{equation*}
-L \left(M _ {0}, x\right) \geqslant L \left(M _ {0} + 1, x\right) \geqslant \dots \geqslant L (M, x).\tag{②}
-\end{equation*}
-
-
-比较 ① 式和 ② 式可知, 当 \(M_0\) 为整数时, \(M\) 的最大似然估计为 \(\hat{M} = M_0\) 或 \(M_0 + 1\) , 而当 \(M_0\) 不为整数时, \(M\) 的最大似然估计为 \(\hat{M} = [M_0 + 1] = \left[\frac{x}{n}(N + 1)\right]\) , 其中 \([a]\) 为不超过 \(a\) 的最大整数. 综合上述, \(M\) 的最大似然估计为
-
-
-\begin{equation*}
-\hat {M} = \left\{ \begin{array}{l l} { \frac {x}{n} (N + 1) - 1   \text {或} \frac {x}{n} (N + 1)  ,} & { \frac {x}{n} (N + 1)   \text {为整数},} \\ {\left[ \frac {x}{n} (N + 1) \right]  ,} & { \frac {x}{n} (N + 1)   \text {不为整数}.} \end{array} \right.
-\end{equation*}
-
-
-譬如，在 \(N = 19, n = 5, x = 2\) 场合， \(M_0 = \frac{x}{n}(N + 1) - 1 = \frac{2}{5} \times (19 + 1) - 1 = 7\) ，由于 \(M_0\) 为整数，故 \(M\) 的最大似然估计为7或8. 下面以实际计算加以佐证，几个 \(L(M, 2) = P(x = 2)\) 如下表所示：
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{cccccc}
-\toprule
-M & 6 & 7 & 8 & 9 & 10 \\
-L(M,2) & 0.3689 & 0.3973 & 0.3973 & 0.3715 & 0.3251 \\
-\bottomrule\end{tabular}}\end{center}
-
-
-可见 M 取 7 或 8 可使似然函数达到最大.
-
-又如，在 \(N = 16, n = 5, x = 2\) 场合， \(M_0 = \frac{x}{n}(N + 1) - 1 = \frac{2}{5} \times (16 + 1) - 1 = 5.8\) （不为整数），这时 \(M\) 的最大似然估计 \(\hat{M} = [M_0 + 1] = [5.8 + 1] = 6.\) 实际计算表明
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{ccccc}
-\toprule
-M & 5 & 6 & 7 & 8 \\
-L(M,2) & 0.377 7 & 0.412 1 & 0.403 8 & 0.359 \\
-\bottomrule\end{tabular}}\end{center}
-
-
-
-可见 M 取 6 可使似然函数达到最大.
-
+\textbf{复审解答：} 设 \(1\le n\le N,\ 0\le x\le n\)。题面遗漏了 \(x=0\) 及一般支持下界；对固定观测 \(x\)，正似然的参数整数范围为
+\[
+x\le M\le N-n+x.
+\]
+对相邻可行参数，
+\[
+\frac{L(M+1)}{L(M)}
+=\frac{(M+1)(N-M-n+x)}{(M+1-x)(N-M)}.
+\]
+分子减分母等于 \(x(N+1)-n(M+1)\)。令 \(a=x(N+1)/n\)，似然先增后减。若 \(0<x<n\)，当 \(a\) 非整数时唯一最大点为 \(\lfloor a\rfloor\)；当 \(a\) 为整数时最大点为 \(a-1,a\)，只保留位于可行区间的值。若 \(x=0\)，唯一MLE为0；若 \(x=n\)，唯一MLE为 \(N\)。当 \(n=N\)，完整普查直接确定 \(M=x\)。例中 \(N=19,n=5,x=2\) 给7、8两个最大点；\(N=16,n=5,x=2\) 给6。
 
 \subsection*{§ 6.4 最小方差无偏估计}
 
