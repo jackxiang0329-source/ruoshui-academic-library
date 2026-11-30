@@ -18,7 +18,7 @@
 \maketitle
 \tableofcontents
 \chapter*{整理说明}
-本稿依据同目录 \texttt{source.md} 中《高等代数题解精粹》（钱吉林编著，第2版，中央民族大学出版社，2010年）整理。原始识别稿只保留一份；本稿以独立讲义方式重构，不重复转录原文。前两章五节已完成阶段性重构；第三章第1节题97--130已连续重构，第三章第2节题131--166已连续重构。原目录第三章第1、2、3节分别为题97--130、131--166、167--197，现均已连续重构；第三章第3节题167--197已完成阶段重构；第四章第1节题198--226完整覆盖，第2节已完整重构题227--272，第3节已完整重构题273--297；累计297项，其中280项按可见题意独立推导且未列待核、17项待核。原题7按现存题面存在反例，明确标记为题设待核，不将错误命题包装成已证明结论。全书共9章、26节；本阶段完整覆盖11/26节（42.31\%），不代表全书终审。正式 ElegantBook 全书构建及 PDF 逐页视觉验收仍须后续完成。
+本稿依据同目录 \texttt{source.md} 中《高等代数题解精粹》（钱吉林编著，第2版，中央民族大学出版社，2010年）整理。原始识别稿只保留一份；本稿以独立讲义方式重构，不重复转录原文。前两章五节已完成阶段性重构；第三章第1节题97--130已连续重构，第三章第2节题131--166已连续重构。原目录第三章第1、2、3节分别为题97--130、131--166、167--197，现均已连续重构；第三章第3节题167--197已完成阶段重构；第四章第1节题198--226完整覆盖，第2节已完整重构题227--272，第3节已完整重构题273--297；第4节已重构题298--309；累计309项，其中291项按可见题意独立推导且未列待核、18项待核。原题7按现存题面存在反例，明确标记为题设待核，不将错误命题包装成已证明结论。全书共9章、26节；本阶段完整覆盖11/26节（42.31\%），不代表全书终审。正式 ElegantBook 全书构建及 PDF 逐页视觉验收仍须后续完成。
 
 \chapter{多项式}
 \section{概念与根}
@@ -3556,5 +3556,97 @@ $\det A_{I,J}=\det U_{I,:}\det V_{:,J}\ne0$。
 
 \subsection*{阶段质检记录}
 新增287--297共11项，均按可见题意独立推导且未新增待核。补充秩稳定的后继性质、幂等分解、广义逆全部解、复合同与实合同区别及任取独立行列子式的秩分解证明。第四章第3节273--297完整覆盖。累计297项、280项独立推导、17项待核，完整覆盖11/26节，下一题298（第四章第4节分块阵）。
+
+
+\section{分块矩阵}
+\subsection*{知识要点}
+分块消元的乘法顺序必须与尺寸相容。对 $M=\begin{pmatrix}A&B\\C&D\end{pmatrix}$，若 $A$ 可逆，则左乘 $\begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}$ 消去左下块，得到 Schur 补 $D-CA^{-1}B$；若 $D$ 可逆则可消去右上块。不可把块当作可交换的标量。
+
+\ex{298} $A$ 为 $n$ 阶可逆矩阵，$U,V\in P^{n\times m}$。证明若 $\rho(I_m+V^TA^{-1}U)<m$，则 $\rho(A+UV^T)<n$。
+\sol 令 $X=A^{-1}U,Y=V^T$。映射 $z\mapsto Xz$ 将 $\ker(I_m+YX)$ 映入 $\ker(I_n+XY)$，因为 $(I_n+XY)X=X(I_m+YX)$。逆映射为 $w\mapsto-Yw$：两核内分别有 $-YXz=z$ 和 $-XYw=w$。因此两核同构，
+\[
+ m-\rho(I_m+YX)=n-\rho(A+UV^T).
+\]
+结论随即成立。原识别证明由特征值重数直接推出核维数相同，这一步一般不成立：代数重数不等于几何重数。本证明通过显式核同构弥补缺口。
+
+\ex{299} $A,B$ 为二阶矩阵且 $\det A=2,\det B=3$，求 $M=\begin{pmatrix}0&A\\B&0\end{pmatrix}$ 的伴随矩阵。
+\sol 交换两组各含2列的列块，符号为 $(-1)^4=1$，故 $\det M=6$。而 $M^{-1}=\begin{pmatrix}0&B^{-1}\\A^{-1}&0\end{pmatrix}$，所以
+\[
+ \operatorname{adj}M=\begin{pmatrix}0&2\operatorname{adj}B\\3\operatorname{adj}A&0\end{pmatrix}.
+\]
+乘回 $M$ 得 $6I_4$，答案为原选项B。
+
+\ex{300} 设 $D=\operatorname{diag}(\lambda_i I_{r_i})_{i=1}^k$，$\lambda_i$ 互异，刻画与 $D$ 交换的矩阵；证明可交换的实对称矩阵可同时正交对角化。
+\sol 按相同尺寸分块，$DX=XD$ 等价于 $(\lambda_i-\lambda_j)X_{ij}=0$。故异对角块全零，对角块任意；反向显然。对实对称 $A,B$，先取正交 $P$ 使 $P^TAP=D$，则 $P^TBP$ 与 $D$ 交换，故为分块对角阵，各对角块实对称。分别正交对角化这些块，所得块对角正交矩阵 $R$ 保持 $D$ 不变，取 $Q=PR$ 即可。反向也成立：若同时对角化，两矩阵必交换。原稿二次换基公式有左因子下标混用，正确为 $R^T(P^TBP)R$。
+
+\ex{301} 若 $A+B,A-B$ 可逆，求 $M=\begin{pmatrix}A&B\\B&A\end{pmatrix}$ 的逆。
+\sol 令 $Q=\begin{pmatrix}I&I\\I&-I\end{pmatrix}$，则 $Q^{-1}=Q/2$，且
+$Q^{-1}MQ=\operatorname{diag}(A+B,A-B)$。
+因此 $M$ 可逆当且仅当两对角块均可逆。记 $S=(A+B)^{-1},T=(A-B)^{-1}$，得
+\[
+ M^{-1}=\frac12\begin{pmatrix}S+T&S-T\\S-T&S+T\end{pmatrix}.
+\]
+证明不要求 $AB=BA$。
+
+\ex{302} 同阶方块满足 $AC=CA$，证明 $\det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det(AD-CB)$。
+\sol 当 $A$ 可逆，左乘 $\begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}$ 得块上三角矩阵，故原行列式等于 $\det A\det(D-CA^{-1}B)$。利用 $ACA^{-1}=C$，即得结论。若 $A$ 奇异，以 $A+tI$ 替代 $A$，仍与 $C$ 交换，且除有限多个 $t$ 外可逆。等式两边是 $t$ 的多项式，在无限多个 $t$ 相等故恒等，取 $t=0$。原稿消元矩阵左下块漏负号，现修正。
+
+\ex{303} 设 $M=\begin{pmatrix}A&B\\C&D\end{pmatrix}$，$A,D$ 可逆，求关于 Schur 补的行列式与逆矩阵恒等式。
+\sol 左乘 $\begin{pmatrix}I&-BD^{-1}\\0&I\end{pmatrix}$ 得
+$\begin{pmatrix}A-BD^{-1}C&0\\C&D\end{pmatrix}$，故
+$\det M=\det(A-BD^{-1}C)\det D$。
+再以 $A$ 为主元消元，有 $\det M=\det A\det(D-CA^{-1}B)$，所以两个 Schur 补 $S=A-BD^{-1}C$、$T=D-CA^{-1}B$ 同时可逆或同时奇异。若进一步 $M$ 可逆，解 $M\binom{x}{y}=\binom{u}{0}$：从第一式得 $x=A^{-1}(u-By)$，代入第二式得 $y=-T^{-1}CA^{-1}u$。另一方面由第二式得 $y=-D^{-1}Cx$，故 $x=S^{-1}u$。比较任意 $u$ 的系数得到
+\[
+ S^{-1}=A^{-1}+A^{-1}BT^{-1}CA^{-1}.
+\]
+\audit 原识别题干的逆矩阵中缺少因子 $B$，且仅给出 $A,D$ 可逆，不能保证 $S,T$ 可逆（取四块均为 $I$ 即反例）。原证明实际使用 $CA^{-1}B-D$，本稿补齐乘积和可逆条件；原页待核，不将修正后的题面视作原文。
+
+\ex{304} 块上三角矩阵 $M$ 的各对角方块 $A_i$ 可逆，证明其逆仍为块上三角且对角块为 $A_i^{-1}$。
+\sol 写 $M=D+N$，其中 $D=\operatorname{diag}(A_i)$，$N$ 严格块上三角。设块数为 $s$，则 $K=D^{-1}N$ 满足 $K^s=0$，因此
+\[
+ M^{-1}=(I-K+K^2-\cdots+(-1)^{s-1}K^{s-1})D^{-1}.
+\]
+验证双侧乘积为 $I$。括号内的对角块均为 $I$，故所需结构成立。若任一 $A_i$ 奇异，则 $\det M=\prod_i\det A_i=0$。
+
+\ex{305} 同阶方阵 $A,B$，证明 $\det(I-AB)=\det(I-BA)$；若 $C=(I-AB)^{-1}$ 存在，求 $(I-BA)^{-1}$。
+\sol 对 $\begin{pmatrix}I&B\\A&I\end{pmatrix}$ 分别消去左下、右上块，得到两个行列式相等。再计算
+\[
+ (I-BA)(I+BCA)=I+B(C-I-ABC)A=I,
+\]
+因为 $(I-AB)C=I$。故 $(I-BA)^{-1}=I+BCA$。原识别展开中最后一项符号误为正，应为负。方法亦适用于 $A,B$ 为互相转置尺寸的矩形矩阵。
+
+\ex{306} $A$ 可逆，$\alpha$ 为列向量，$b$ 为标量，设
+\[
+ P=\begin{pmatrix}I&0\\-\alpha^T\operatorname{adj}A&\det A\end{pmatrix},
+ \quad Q=\begin{pmatrix}A&\alpha\\\alpha^T&b\end{pmatrix}.
+\]
+求 $PQ$ 及 $Q$ 可逆的充要条件。
+\sol 因 $\operatorname{adj}A\,A=(\det A)I$，逐块相乘得
+\[
+ PQ=\begin{pmatrix}A&\alpha\\0&(\det A)(b-\alpha^TA^{-1}\alpha)\end{pmatrix}.
+\]
+又 $\det P=\det A\ne0$，故 $\det Q=(\det A)(b-\alpha^TA^{-1}\alpha)$。于是 $Q$ 可逆当且仅当 $b\ne\alpha^TA^{-1}\alpha$，并不要求 $A$ 对称。
+
+\ex{307} $M=\begin{pmatrix}A&B\\C&0\end{pmatrix}$ 可逆，其中 $B$ 为 $p$ 阶、$C$ 为 $q$ 阶方阵（$A$ 为 $p\times q$）。证明 $B,C$ 可逆并求 $M^{-1}$。
+\sol 将前 $q$ 列与后 $p$ 列作为两块交换，需 $pq$ 次交叉交换，得块上三角矩阵 $\begin{pmatrix}B&A\\0&C\end{pmatrix}$。故 $\det M=(-1)^{pq}\det B\det C$，两者必可逆。解 $Ax+By=u,Cx=v$ 得 $x=C^{-1}v,y=B^{-1}u-B^{-1}AC^{-1}v$，所以
+\[
+ M^{-1}=\begin{pmatrix}0&C^{-1}\\B^{-1}&-B^{-1}AC^{-1}\end{pmatrix}.
+\]
+逆矩阵分块的行尺寸为 $q,p$，列尺寸为 $p,q$，不可沿用原矩阵的全部块尺寸。
+
+\ex{308} $B$ 为可逆 $m$ 阶方阵，$C$ 为 $n$ 阶方阵，$G=\begin{pmatrix}A&C\\B&D\end{pmatrix}$。证明 $G$ 可逆当且仅当 $C-AB^{-1}D$ 可逆。
+\sol 左乘 $\begin{pmatrix}I_n&-AB^{-1}\\0&I_m\end{pmatrix}$ 得 $\begin{pmatrix}0&C-AB^{-1}D\\B&D\end{pmatrix}$。交换宽为 $m,n$ 的列块后成为块下三角，故
+$\det G=(-1)^{mn}\det B\det(C-AB^{-1}D)$。因 $\det B\ne0$ 即得等价性。尺寸为 $A:n\times m,D:m\times n$。
+
+\ex{309} $A,B,C$ 同阶，$AC=CB$，$\rho(C)=r$。证明存在可逆 $P,Q$ 使 $P^{-1}AP$ 与 $QBQ^{-1}$ 的左上 $r$ 阶主子式相同。
+\sol 取秩标准形 $C=PJQ$，$J=\operatorname{diag}(I_r,0)$。则 $P^{-1}APJ=JQBQ^{-1}$。按 $r,n-r$ 分块，等价于
+\[
+ \begin{pmatrix}A_{11}&0\\A_{21}&0\end{pmatrix}
+ =\begin{pmatrix}B_{11}&B_{12}\\0&0\end{pmatrix}.
+\]
+故 $A_{11}=B_{11}$，且 $A_{21}=B_{12}=0$。不仅主子式相等，左上整个块相同。几何上，$C$ 将 $B$ 在商空间 $P^n/\ker C$ 的诱导算子同构到 $A$ 在 $\operatorname{im}C$ 上的限制。$r=0$ 时为空子式，$r=n$ 时为相似。
+
+\subsection*{阶段质检记录}
+新增298--309共12项，11项按可见题意独立推导且未列待核；303题缺因子及可逆条件保留原页待核。累计309项、291项独立推导、18项待核，完整覆盖11/26节；下一题310。
 
 \end{document}
