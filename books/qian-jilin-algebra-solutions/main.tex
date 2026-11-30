@@ -1,0 +1,229 @@
+% !TeX program = xelatex
+% 阶段性重构稿；原始识别稿保留于 source.md，不重复录入。
+% 正式构建：在仓库根目录运行 make book BOOK=qian-jilin-algebra-solutions
+\documentclass[lang=cn,11pt,a4paper,openany]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools}
+\title{高等代数题解精粹}
+\subtitle{第2版学习整理与逐题数学复审（阶段稿）}
+\author{原书：钱吉林 编著；学习整理}
+\date{2026年11月30日}
+\newcommand{\ex}[1]{\par\medskip\noindent\textbf{例题 #1}\quad}
+\newcommand{\prob}[1]{\par\medskip\noindent\textbf{题 #1}\quad}
+\newcommand{\sol}{\par\noindent\textbf{解与复审}\quad}
+\newcommand{\audit}{\par\noindent\textbf{校勘}\quad}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\tableofcontents
+\chapter*{整理说明}
+本稿依据同目录 \texttt{source.md} 中《高等代数题解精粹》（钱吉林编著，第2版，中央民族大学出版社，2010年）整理。原始识别稿只保留一份；本稿以独立讲义方式重构，不重复转录原文。当前完成第一章第1节“概念、根”的知识框架与16道题的逐题复审、推导及校勘。原题7按现存题面存在反例，明确标记为题设待核，不将错误命题包装成已证明结论。全书共9章、26节；本阶段仅覆盖1/26节（3.85\%），不代表全书终审。正式 ElegantBook 全书构建及 PDF 逐页视觉验收仍须后续完成。
+
+\chapter{多项式}
+\section{概念与根}
+\subsection*{考点框架}
+\begin{enumerate}
+\item \textbf{数域。} 数域 $P$ 是复数域的子域：$0,1\in P$，对加、减、乘封闭，并对非零元素的除法封闭。因而 $P$ 含有有理数域 $\mathbb Q$。
+\item \textbf{多项式与次数。} $P[x]$ 中非零多项式 $f(x)=a_nx^n+\cdots+a_0$（$a_n\ne0$）的次数为 $n$；零多项式不定义次数。对非零 $f,g$，有 $\deg(fg)=\deg f+\deg g$；若 $f\pm g\ne0$，则 $\deg(f\pm g)\le\max(\deg f,\deg g)$。
+\item \textbf{根与因式。} 对 $\alpha\in P$，$f(\alpha)=0$ 当且仅当 $x-\alpha\mid f(x)$。$P$ 上非零 $n$ 次多项式在 $P$ 中至多有 $n$ 个不同根；复系数多项式在 $\mathbb C$ 中按重数恰有 $n$ 个根。
+\item \textbf{单位根。} 若 $\zeta=e^{2\pi i/n}$，则 $x^n-1=\prod_{j=0}^{n-1}(x-\zeta^j)$。注意 $n=1$ 时公式仍成立。
+\item \textbf{有理根定理。} 若非零整系数多项式 $a_nx^n+\cdots+a_0$ 有既约有理根 $r/s$（$s>0$），则 $s\mid a_n$、$r\mid a_0$。
+\item \textbf{重根判据。} 在特征为零的数域上，$f$ 有重根当且仅当 $\gcd(f,f')\ne1$。本节所涉 $\mathbb Q,\mathbb R,\mathbb C$ 均满足该条件。
+\end{enumerate}
+
+\subsection*{例题与逐题解析}
+\ex{1} 多项式 $f(x)$ 除以 $ax-b$（$a\ne0$）所得余式。
+\sol 余式为常数 $R$。写成 $f(x)=(ax-b)q(x)+R$，令 $x=b/a$，得
+\[
+ R=f\!\left(\frac ba\right).
+\]
+该结论不要求 $f$ 为实系数多项式，只需系数域包含 $b/a$。
+
+\ex{2} 若实系数多项式满足 $f(x+y)=f(x)f(y)$，求 $f$。
+\sol 若 $f\equiv0$，结论成立。若 $f\not\equiv0$，设 $\deg f=d$。令 $y=x$，则 $f(2x)=f(x)^2$。左边次数为 $d$，右边次数为 $2d$，故 $d=0$，即 $f(x)=c$。代回得 $c=c^2$，所以 $c=1$（非零情形）。全部解为 $f\equiv0$ 或 $f\equiv1$。
+
+\ex{3} 设 $P\subseteq\mathbb C$，含有一个非零元素，且对减法及除数非零时的除法封闭。证明 $P$ 是数域。
+\sol 取 $a\in P$ 且 $a\ne0$。由封闭性，$0=a-a\in P$、$1=a/a\in P$。任取 $x,y\in P$，有
+\[
+ x+y=x-(0-y)\in P.
+\]
+若 $y=0$，则 $xy=0\in P$；若 $y\ne0$，则 $1/y\in P$，从而 $xy=x/(1/y)\in P$。故 $P$ 对加、减、乘及非零除法均封闭，且含 $0,1$，所以为数域。证明中“除法封闭”只对分母非零使用。
+
+\ex{4} 将 $1+x+\cdots+x^n$ 分别在实数域和复数域上分解为不可约因式。
+\sol 令 $m=n+1$，取 $\zeta=e^{2\pi i/m}$。由几何级数恒等式
+\[
+ (x-1)(1+x+\cdots+x^n)=x^{m}-1
+ =\prod_{j=0}^{m-1}(x-\zeta^j),
+\]
+故在 $\mathbb C[x]$ 中
+\[
+ 1+x+\cdots+x^n=\prod_{j=1}^{n}(x-\zeta^j).
+\]
+在 $\mathbb R[x]$ 中，将共轭根配对。若 $n=2k$，则
+\[
+ 1+x+\cdots+x^{2k}
+ =\prod_{j=1}^{k}\left(x^2-2x\cos\frac{2\pi j}{2k+1}+1\right).
+\]
+若 $n=2k+1$，另有实根 $-1$，于是
+\[
+ 1+x+\cdots+x^{2k+1}
+ =(x+1)\prod_{j=1}^{k}\left(x^2-2x\cos\frac{2\pi j}{2k+2}+1\right).
+\]
+每个二次因式的判别式严格小于零，故在实数域上不可约。空乘积约定为1，公式也覆盖 $n=0,1$。
+
+\ex{5} 若 $p\ge3$ 为奇素数，$\zeta=e^{2\pi i/p}$，证明
+\[
+ \prod_{j=0}^{p-1}(a+\zeta^j b)=a^p+b^p.
+\]
+\sol 多项式 $t^p+b^p=t^p-(-b)^p$ 的根为 $-b,-\zeta b,\ldots,-\zeta^{p-1}b$。首一分解式给出
+\[
+ t^p+b^p=\prod_{j=0}^{p-1}(t+\zeta^j b).
+\]
+令 $t=a$ 即得。该恒等式实际对任意奇正整数 $p$ 都成立，不需要素数性；素数条件只是原题的额外限制。
+
+\ex{6} 设既约分数 $p/q$ 是非零整系数多项式
+\[
+ f(x)=a_0x^n+a_1x^{n-1}+\cdots+a_n
+\]
+的根，证明 $q\mid a_0$、$p\mid a_n$。
+\sol 因 $f(p/q)=0$，故 $qx-p$ 在 $\mathbb Q[x]$ 中整除 $f(x)$。由于 $\gcd(p,q)=1$，$qx-p$ 是本原整系数多项式。由 Gauss 引理，它在 $\mathbb Z[x]$ 中整除 $f(x)$，即
+\[
+ f(x)=(qx-p)(b_{n-1}x^{n-1}+\cdots+b_0),\quad b_i\in\mathbb Z.
+\]
+比较首项与常数项系数，得 $a_0=qb_{n-1}$、$a_n=-pb_0$，结论成立。若常数项为零，则 $p\mid0$ 仍成立。
+
+\prob{7} 原题称：若
+\[
+ F(x)=\sum_{i=0}^{4}x^i f_i(x^{5(i+1)})
+\]
+能被 $\Phi_5(x)=x^4+x^3+x^2+x+1$ 整除，则每个 $f_i(x)$ 都能被 $x-1$ 整除。
+\sol 该命题按当前识别题面不成立。取 $f_0=f_1=f_2=f_3=f_4=1$，则
+\[
+ F(x)=1+x+x^2+x^3+x^4=\Phi_5(x),
+\]
+显然满足整除条件，但 $f_i(1)=1\ne0$，故 $x-1\nmid f_i(x)$。这给出直接反例。
+\audit 若原题的除式实际为 $x^5-1$，结论才成立：令 $\zeta$ 为五次单位根，对 $j=0,1,2,3,4$ 代入 $x=\zeta^j$，得到
+\[
+ \sum_{i=0}^{4}(\zeta^j)^i f_i(1)=0.
+\]
+系数矩阵是五阶 Vandermonde 矩阵，行列式非零，故 $f_i(1)=0$，从而 $x-1\mid f_i(x)$。但这只是对可能原意的条件性说明，必须回看原页后才能改定题面。
+
+\ex{8} 若 $f(x^3)+xg(x^3)$ 能被 $x^2+x+1$ 整除，证明 $f(1)=g(1)=0$。
+\sol 设 $\alpha,\beta$ 是 $x^2+x+1$ 的两个根，则 $\alpha^3=\beta^3=1$ 且 $\alpha\ne\beta$。由整除关系，
+\[
+ f(1)+\alpha g(1)=0,\qquad f(1)+\beta g(1)=0.
+\]
+两式相减得 $(\alpha-\beta)g(1)=0$，所以 $g(1)=0$，再代回得 $f(1)=0$。最后由因式定理，$x-1$ 分别整除 $f,g$。
+
+\ex{9} 求参数 $p$，使 $f(x)=x^3+6x^2+3px+8$ 有重根，并求其根。
+\sol 三次多项式有重根当且仅当判别式为零。对一般首一三次式 $x^3+Bx^2+Cx+D$，判别式为
+\[
+ \Delta=B^2C^2-4C^3-4B^3D-27D^2+18BCD.
+\]
+代入 $B=6,C=3p,D=8$，化简得
+\[
+ \Delta=-108(p-4)^2(p+5).
+\]
+故 $p=4$ 或 $p=-5$。当 $p=4$，$f(x)=(x+2)^3$，三重根为 $-2$；当 $p=-5$，
+\[
+ f(x)=(x-1)^2(x+8),
+\]
+重根为 $1$，另一个根为 $-8$。这里重根按代数重数计。
+
+\ex{10} 证明截断指数多项式
+\[
+ f(x)=1+x+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}\quad(n\ge1)
+\]
+没有重根。
+\sol 求导得 $f'(x)=1+x+\cdots+x^{n-1}/(n-1)!$，因此
+\[
+ f(x)-f'(x)=\frac{x^n}{n!}.
+\]
+若 $\alpha$ 是重根，则 $f(\alpha)=f'(\alpha)=0$，从而 $\alpha^n=0$，即 $\alpha=0$。但 $f(0)=1$，矛盾。因此 $f$ 无重根。$n=0$ 时 $f=1$，结论也显然成立。
+
+\ex{11} 设 $f(x)\in\mathbb Z[x]$，且 $f(0)$、$f(1)$ 都是奇数，证明 $f$ 没有整数根。
+\sol 对任意偶整数 $m$，有 $f(m)\equiv f(0)\equiv1\pmod2$；对任意奇整数 $m$，有 $m\equiv1\pmod2$，故 $f(m)\equiv f(1)\equiv1\pmod2$。所以每个整数 $m$ 都满足 $f(m)$ 为奇数，不可能为零，结论成立。
+
+\ex{12} 对非零复数 $\alpha$，证明：$\alpha$ 是某个非零有理系数多项式的根，当且仅当存在 $f(x)\in\mathbb Q[x]$ 使 $1/\alpha=f(\alpha)$。
+\sol 若 $1/\alpha=f(\alpha)$，则
+\[
+ \alpha f(\alpha)-1=0.
+\]
+多项式 $x f(x)-1$ 属于 $\mathbb Q[x]$，且常数项为 $-1$，故它是非零多项式，说明 $\alpha$ 是代数数。
+反之，设 $0\ne h(x)\in\mathbb Q[x]$ 且 $h(\alpha)=0$。取 $s$ 为 $h$ 的最低非零项次数，写 $h(x)=x^s q(x)$，其中 $q(0)\ne0$。因 $\alpha\ne0$，有 $q(\alpha)=0$。于是 $q$ 的次数至少为1，设
+\[
+ q(x)=c_mx^m+\cdots+c_1x+c_0,\quad c_0\ne0.
+\]
+由 $q(\alpha)=0$ 得
+\[
+ \frac1\alpha=-\frac{c_m}{c_0}\alpha^{m-1}-\cdots-\frac{c_1}{c_0},
+\]
+右端是有理系数多项式在 $\alpha$ 处的值。两向均证。
+
+\ex{13} 判断下列命题真伪：
+\begin{enumerate}
+\item $P=\{a+b\sqrt2:a,b\in\mathbb Q\}$ 是数域；
+\item 数域 $P$ 上任意多项式的次数都大于等于零；
+\item 若整系数多项式有整数根 $b$，则 $b$ 整除常数项。
+\end{enumerate}
+\sol (1) 真。加减乘封闭；若 $a+b\sqrt2\ne0$，其逆为
+\[
+ \frac{1}{a+b\sqrt2}=\frac{a-b\sqrt2}{a^2-2b^2},
+\]
+且分母非零，否则有理数平方等于2，除 $a=b=0$ 外不可能。因此该集合为数域。
+(2) 假。零多项式没有定义次数，不能说其次数大于等于零。
+(3) 真。若 $b\ne0$，由有理根定理得 $b\mid a_0$；若 $b=0$，则 $a_0=f(0)=0$，相应整除关系 $0\mid0$ 按存在整数商的定义成立。若教材采用“除数必须非零”的约定，则应将题目中的结论改写为 $b\ne0$ 时 $b\mid a_0$，另列 $b=0$ 的边界情形。
+
+\ex{14} 设
+\[
+ f(x)=\left(x^{10}-x^9+x^8-\cdots-x+1\right)
+      \left(x^{10}+x^9+\cdots+x+1\right),
+\]
+求奇次项系数之和。
+\sol 令两个因式分别为 $A(x),B(x)$。因最高次数10为偶数，直接换元可得 $A(-x)=B(x)$、$B(-x)=A(x)$。所以 $f(-x)=A(-x)B(-x)=B(x)A(x)=f(x)$，即 $f$ 为偶多项式。所有奇次项系数均为零，所求为 $0$。
+
+\ex{15} 设
+\[
+ f(x)=6x^4+3x^3+ax^2+bx-1,\qquad
+ g(x)=x^4-2ax^3+\frac34x^2-5bx-4,
+\]
+其中 $a,b\in\mathbb Z$。求使 $f,g$ 有公共有理根的所有 $a,b$ 及相应根。
+\sol 由有理根定理，$f$ 的有理根只能是 $\pm1,\pm\frac12,\pm\frac13,\pm\frac16$。对 $4g(x)$ 使用有理根定理，结合前一候选集，两者公共有理根只可能为 $1,-1,\frac12,-\frac12$。逐一代入 $f(r)=g(r)=0$，得到：
+\[
+\begin{array}{c|c|c}
+ r&\text{联立条件}&(a,b)\\\hline
+ 1&a+b=-8,\ 8a+20b=-9&(-151/12,55/12)\\
+ -1&a-b=-2,\ 8a+20b=9&(-31/28,25/28)\\
+ -1/2&a-2b=4,\ a+10b=15&(35/6,11/12)\\
+ 1/2&a+2b=1,\ a+10b=-15&(5,-2)
+\end{array}
+\]
+前三组参数不全为整数，故唯一可能为 $a=5,b=-2$，公共有理根为 $1/2$。直接因式分解验证：
+\[
+ f(x)=(2x-1)(3x^3+3x^2+4x+1),
+\]
+\[
+ g(x)=\frac{2x-1}{4}(2x^3-19x^2-8x+16).
+\]
+因此结论既必要又充分。
+\audit 原识别稿中若干分数分子、分母的空格是 OCR 拆分，不改变数值；本稿已按有理根定理逐项重算并保留全部候选根排除过程。
+
+\ex{16} 设 $k$ 为正整数，求所有实系数多项式 $f$ 满足
+\[
+ f(f(x))=f(x)^k.
+\]
+\sol 首先 $f\equiv0$ 总是解。若 $f$ 为非零常数 $c$，则 $c=c^k$：当 $k=1$ 时任意实数 $c$ 均可；当 $k>1$ 为奇数时 $c=1$ 或 $c=-1$；当 $k>1$ 为偶数时 $c=1$。
+若 $d=\deg f\ge1$，复合与乘方的次数分别为 $d^2$ 和 $kd$，故 $d=k$。设首项系数为 $a_k\ne0$，比较两边首项系数得 $a_k^{k+1}=a_k^k$，所以 $a_k=1$。写
+\[
+ f(x)=x^k+a_{k-1}x^{k-1}+\cdots+a_1x+a_0.
+\]
+代入函数方程并消去 $f(x)^k$，得到
+\[
+ a_{k-1}f(x)^{k-1}+\cdots+a_1f(x)+a_0=0.
+\]
+若其中有非零系数，取最大下标 $j$ 使 $a_j\ne0$，则 $a_jf(x)^j$ 的次数 $jk$ 严格高于其余各项，不可能相消，矛盾。因此 $a_0=\cdots=a_{k-1}=0$，即 $f(x)=x^k$。
+综上，解为：$f=0$；$k=1$ 时任意常数多项式；$k>1$ 为奇数时常数 $\pm1$；$k>1$ 为偶数时常数 $1$；以及非恒定解 $f(x)=x^k$。
+
+\subsection*{本节质检记录}
+本节16道题均逐题检查。题1--6、8--16已给出完整推导；题7按当前题面为假，已给出 $f_i\equiv1$ 的反例，并说明若除式为 $x^5-1$ 时可得到的修正版。题4实数域分解按 $n$ 奇偶分别处理；题9重新计算判别式；题12补齐 $\alpha\ne0$ 与最低非零项处理；题15重算四个候选根及整数参数筛选；题16补齐常数解、零解与非恒定解的分类。该节可见题面逐题复审率为16/16，按原题无误且已解决的比例为15/16；题7须回看原书页图后才能关闭。尚未完成本书其余25节，未完成全书正式编译及 PDF 逐页视觉验收。
+\end{document}
