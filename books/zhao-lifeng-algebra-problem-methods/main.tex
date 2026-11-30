@@ -2071,6 +2071,294 @@ $M=\begin{pmatrix}0&0&a&b\\0&0&c&d\\1&2&0&0\\3&7&0&0\end{pmatrix}$ 的逆。
 \]
 因为每项至少一个指数不小于 $n$。由 $X=(L+R)X$ 反复迭代得 $X=(L+R)^{2n-1}X=0$。零矩阵满足原方程，故为唯一解。
 
+\section{矩阵的分解及应用}
+\subsection*{内容提要与适用条件}
+矩阵分解的结论必须连同数域、对称性、正定性和秩条件一起使用，不能把相似、合同、等价及正交分解混为一谈。
+
+\begin{enumerate}
+\item 若 $A\in\mathbb F^{m\times n}$ 且 $\rho(A)=r$，存在可逆矩阵 $P,Q$ 使
+\[
+ PAQ=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}.
+\]
+因此存在满秩分解 $A=MN$，其中 $M\in\mathbb F^{m\times r}$ 列满秩，$N\in\mathbb F^{r\times n}$ 行满秩。
+\item 实对称矩阵可正交对角化：$A=Q\operatorname{diag}(\lambda_i)Q^T$。这里是正交相似，不是一般合同。
+\item 实对称正定矩阵 $A$ 有唯一实对称正定平方根 $A^{1/2}$，并有 Cholesky 分解 $A=R^TR$，其中 $R$ 为对角元严格为正的上三角矩阵。
+\item 实可逆方阵有唯一极分解 $A=HQ=Q_1H_1$，其中 $H,H_1$ 正定、$Q,Q_1$ 正交；亦有唯一 QR 分解 $A=QR$，其中 $Q$ 正交、$R$ 上三角且对角元为正。
+\item 任意实矩阵均有奇异值分解 $A=U\Sigma V^T$，$U,V$ 正交，$\Sigma$ 的非零对角元为正奇异值。
+\item 复矩阵（或特征多项式在所用域上完全分裂的矩阵）可化为若当标准形。若未说明数域，不应无条件使用若当分解。
+\end{enumerate}
+
+\subsection*{例题选讲}
+\ex{4.4-1} 设 $A\in\mathbb F^{m\times n}$ 且 $\rho(A)=r$。证明存在列满秩矩阵 $M\in\mathbb F^{m\times r}$ 与行满秩矩阵 $N\in\mathbb F^{r\times n}$，使 $A=MN$。
+\sol 由秩标准形，存在可逆 $P\in\mathbb F^{m\times m}$、$Q\in\mathbb F^{n\times n}$ 使
+\[
+ A=P\begin{pmatrix}I_r&0\\0&0\end{pmatrix}Q.
+\]
+分块写成 $P=(M\ P_2)$、$Q=\binom{N}{Q_2}$，则 $A=MN$。可逆矩阵的前 $r$ 列线性无关、前 $r$ 行线性无关，故 $\rho(M)=\rho(N)=r$。$r=0$ 时按空矩阵约定，结论仍成立。
+
+\ex{4.4-2} 设 $\rho(A)=r$，证明存在可逆 $P,Q$，使 $PA$ 的后 $m-r$ 行全为零，且 $AQ$ 的后 $n-r$ 列全为零。
+\sol 取 $PAQ=E=\operatorname{diag}(I_r,0)$。由 $PA=EQ^{-1}$，将 $Q^{-1}$ 按前 $r$ 行分块为 $\binom{Q_1}{Q_2}$，得
+\[
+ PA=\begin{pmatrix}Q_1\\0\end{pmatrix}.
+\]
+同理由 $AQ=P^{-1}E$，将 $P^{-1}=(P_1\ P_2)$ 按前 $r$ 列分块，得 $AQ=(P_1\ 0)$。注意前一式的零行数为 $m-r$，后一式的零列数为 $n-r$。
+
+\ex{4.4-3} 设 $A,B\in\mathbb F^{m\times n}$，且存在 $n$ 阶矩阵 $U,V$ 使 $A=BU$、$B=AV$。证明存在可逆 $n$ 阶矩阵 $T$ 使 $B=AT$。
+\sol 由两式知 $\operatorname{Col}(A)=\operatorname{Col}(B)$，记其维数为 $r$。选共同列空间的一组基组成 $M\in\mathbb F^{m\times r}$，可写 $A=MX$、$B=MY$，其中 $X,Y$ 均为 $r\times n$ 行满秩矩阵。分别把 $X,Y$ 扩充为可逆矩阵
+\[
+ S_X=\begin{pmatrix}X\\X_0\end{pmatrix},\qquad
+ S_Y=\begin{pmatrix}Y\\Y_0\end{pmatrix}.
+\]
+令 $T=S_X^{-1}S_Y$，则 $XT=Y$，从而 $AT=MX T=MY=B$，且 $T$ 可逆。若 $r=0$，则 $A=B=0$，取 $T=I_n$ 即可。
+
+\ex{4.4-4} 设 $A$ 为 $n$ 阶实对称矩阵，证明存在秩为1的实对称矩阵 $P_i$，使
+\[
+ A=\sum_{i=1}^n\lambda_iP_i,
+\]
+其中 $\lambda_i$ 为 $A$ 的特征值。
+\sol 由实对称谱定理，存在正交矩阵 $Q=(u_1,\ldots,u_n)$，使 $A=Q\operatorname{diag}(\lambda_1,\ldots,\lambda_n)Q^T$。令 $P_i=u_iu_i^T$，则 $P_i^T=P_i$，且因 $u_i\ne0$，$\rho(P_i)=1$。展开即得所求。特征值即使重合，也可在相应特征子空间中选取正交规范基，结论不变。
+
+\ex{4.4-5} 证明任意实可逆矩阵有唯一 QR 分解 $A=QR$，其中 $Q$ 正交，$R$ 为对角元严格为正的上三角矩阵；并分解
+\[
+ A=\begin{pmatrix}1&1&0\\1&-1&1\\0&0&2\end{pmatrix}.
+\]
+\sol 将 $A$ 的列向量依次记为 $a_j$，作 Gram--Schmidt 正交化：
+\[
+ b_j=a_j-\sum_{i<j}\frac{a_j^Tb_i}{b_i^Tb_i}b_i,\qquad
+ q_j=\frac{b_j}{\|b_j\|}.
+\]
+因 $A$ 可逆，其列向量线性无关，故每个 $b_j\ne0$。令 $Q=(q_1,\ldots,q_n)$，$R=Q^TA$，则 $Q^TQ=I$，$R$ 上三角且 $r_{jj}=\|b_j\|>0$，从而 $A=QR$。
+若 $A=Q_1R_1$ 也是满足同样条件的分解，则 $Q^TQ_1=RR_1^{-1}$ 既正交又上三角。上三角正交矩阵只能是对角元为 $\pm1$ 的对角矩阵；又其对角元为正，故只能为 $I$，分解唯一。
+对题给矩阵，精确计算得到
+\[
+ Q=\begin{pmatrix}
+ 1/\sqrt2&1/\sqrt2&0\\
+ 1/\sqrt2&-1/\sqrt2&0\\
+ 0&0&1
+ \end{pmatrix},\quad
+ R=\begin{pmatrix}
+ \sqrt2&0&1/\sqrt2\\
+ 0&\sqrt2&-1/\sqrt2\\
+ 0&0&2
+ \end{pmatrix}.
+\]
+逐项相乘即还原原矩阵，且 $Q^TQ=I$、$R$ 对角元均为正。
+
+\ex{4.4-6} 证明任意实可逆方阵 $A$ 可写成 $A=Q_1\operatorname{diag}(\sigma_1,\ldots,\sigma_n)Q_2$，其中 $Q_1,Q_2$ 正交、$\sigma_i>0$。
+\sol 对正定矩阵 $A^TA$ 作正交对角化，取
+\[
+ V^TA^TAV=\operatorname{diag}(\sigma_1^2,\ldots,\sigma_n^2)=D^2,
+ \qquad \sigma_i>0.
+\]
+令 $U=AVD^{-1}$，则 $U^TU=D^{-1}V^TA^TAVD^{-1}=I$，故 $U$ 正交，且 $A=UDV^T$。取 $Q_1=U$、$Q_2=V^T$ 即得。$\sigma_i$ 是 $AA^T$（也等于 $A^TA$）特征值的正平方根，称为奇异值。
+
+\ex{4.4-7} 证明任意复方阵 $A$ 可表示为两个对称矩阵的乘积，且其中一个可逆。
+\sol 在复数域上取若当分解 $A=PJP^{-1}$。令 $H$ 为与各若当块对应的反序置换矩阵的分块对角和，则 $H^T=H=H^{-1}$，并且对每个若当块直接检查可得 $HJ^TH=J$。因此 $A=R^{-1}A^TR$，其中
+\[
+ R=(P^{-1})^THP^{-1}
+\]
+为可逆对称矩阵。令 $W=R^{-1}A^T$，则
+\[
+ W^T=AR^{-1}=R^{-1}A^T=W,\qquad WR=R^{-1}A^TR=A.
+\]
+所以 $A=WR$，其中 $W,R$ 均对称，$R$ 可逆。若矩阵不在复数域上且特征多项式不分裂，原证明所用若当标准形须改用相应的有理标准形论证，不能直接套用本证明。
+
+\ex{4.4-8} 设 $A,B$ 为实对称矩阵且 $B$ 正定。证明存在实可逆矩阵 $P$ 使
+\[
+ P^TAP=\operatorname{diag}(\lambda_1,\ldots,\lambda_n),\qquad P^TBP=I,
+\]
+并说明 $\lambda_i$ 是 $\det(\lambda B-A)=0$ 的根。
+\sol 取 $B^{-1/2}$ 为 $B$ 的正定逆平方根，矩阵 $C=B^{-1/2}AB^{-1/2}$ 实对称。由谱定理存在正交矩阵 $Q$ 使 $Q^TCQ=\operatorname{diag}(\lambda_i)$。令 $P=B^{-1/2}Q$，则两项合同关系成立。又
+\[
+ P^T(\lambda B-A)P=\operatorname{diag}(\lambda-\lambda_1,\ldots,\lambda-\lambda_n).
+\]
+取行列式并利用 $\det(P)^2\ne0$，得到
+\[
+ \det(\lambda B-A)=\det(P)^{-2}\prod_{i=1}^n(\lambda-\lambda_i).
+\]
+故 $\lambda_i$ 正是广义特征方程的根，重数按代数重数计。
+
+\ex{4.4-9} 设 $A,B$ 均可对角化且 $AB=BA$。证明二者可同时相似对角化。
+\sol 在复数域上分解 $A$ 的空间为不同特征值对应的特征子空间直和。由 $AB=BA$，每个特征子空间均为 $B$ 的不变子空间。由于 $B$ 可对角化，其最小多项式无重根；限制到任一不变子空间后的最小多项式仍整除原最小多项式，故限制算子也可对角化。分别在各特征子空间选取 $B$ 的特征向量基，合并后即得同时对角化的基。若底域不是代数闭域，应将“可对角化”理解为在同一底域上可对角化。
+
+\subsection*{习题4.4逐题解析}
+\prob{4.4-1} $A$ 为 $n$ 阶矩阵且 $\rho(A)=r$。证明：(i) 存在秩为 $n-r$ 的 $B$ 使 $AB=0$；(ii) 存在秩均为 $n-r$ 的 $B,C$ 使 $AB=CA$。
+\sol 取可逆 $P,Q$ 使 $A=PEQ$，其中 $E=\operatorname{diag}(I_r,0)$。令
+\[
+ B=Q^{-1}\begin{pmatrix}0&0\\0&I_{n-r}\end{pmatrix}Q,\quad
+ C=P\begin{pmatrix}0&0\\0&I_{n-r}\end{pmatrix}P^{-1}.
+\]
+则 $\rho(B)=\rho(C)=n-r$，且 $AB=0=CA$，两问同时成立。
+
+\prob{4.4-2} 设复矩阵 $A,B$ 满足 $AB=BA$。证明它们可同时相似于上三角矩阵。
+\sol 对维数归纳。取 $A$ 的一个特征值 $\lambda$ 及非零特征子空间 $E_\lambda$。由交换关系，$B(E_\lambda)\subseteq E_\lambda$。在复数域上，$B$ 在该非零不变子空间上有特征向量 $v$，于是 $v$ 同时是 $A,B$ 的特征向量。取以 $v$ 为首向量的基，两个矩阵均呈分块上三角形；它们在商空间上的诱导算子仍交换。对商空间应用归纳假设，提升所得基，即得同时上三角化。若底域不代数闭，此结论一般不成立。
+
+\prob{4.4-3} 设 $\rho(A)=r$。证明：(i) 存在可逆 $P$ 使 $P^{-1}AP=\binom{B}{0}$，其中 $B$ 为 $r\times n$ 行满秩矩阵；(ii) 存在可逆 $Q$ 使 $Q^{-1}AQ=(C\ 0)$，其中 $C$ 为 $n\times r$ 列满秩矩阵。
+\sol (i) 取 $\operatorname{im}A$ 的一组基作为新基的前 $r$ 个向量，再补成全空间基，令 $P$ 为换基矩阵。由于 $\operatorname{im}A$ 在 $A$ 下不变，$P^{-1}AP$ 的像包含于前 $r$ 个坐标方向，故其后 $n-r$ 行为零；总秩为 $r$，所以前 $r$ 行行满秩。(ii) 取 $\ker A$ 的一组基作为新基的后 $n-r$ 个向量，再补成全空间基，令 $Q$ 为换基矩阵。最后 $n-r$ 列对应基向量被 $A$ 映为零，故矩阵为 $(C\ 0)$；总秩为 $r$，所以 $C$ 列满秩。
+
+\prob{4.4-4} 若 $A^2=A$，证明 $\rho(A)=\operatorname{tr}A$。
+\sol 由 $x(x-1)$ 无重根，最小多项式整除 $x(x-1)$，故 $A$ 可对角化，且特征值只能为0或1。若1的重数为 $r$，则 $\rho(A)=r=\operatorname{tr}A$。这里把整数秩与迹按特征为零的数域理解。
+
+\prob{4.4-5} 设 $A$ 为非零方阵。证明存在可逆 $P$ 使 $P^{-1}AP=\operatorname{diag}(B,C)$，其中 $B$ 幂零、$C$ 可逆。
+\sol 取 $k$ 足够大，使 $\ker A^k=\ker A^{2k}$ 且 $\operatorname{im}A^k=\operatorname{im}A^{2k}$。有
+\[
+ \mathbb F^n=\ker A^k\oplus\operatorname{im}A^k.
+\]
+确有直和：若 $x=A^ky$ 且 $A^kx=0$，则 $A^{2k}y=0$，由核稳定得 $A^ky=0$，故交为零；维数公式给出维数和为 $n$。两子空间均为 $A$-不变子空间。$A$ 在核空间上的限制满足 $A^k=0$，在像空间上的限制为满射，因而有限维下可逆。取这一直和的基即得所求。若 $A$ 本身幂零或可逆，允许其中一个对角块为空。
+
+\prob{4.4-6} 设 $A$ 为实对称正定矩阵。证明存在唯一实对称正定矩阵 $B$ 使 $A=B^2$，且任何与 $A$ 可交换的矩阵 $X$ 也与 $B$ 可交换。
+\sol 由谱定理写 $A=Q\operatorname{diag}(\lambda_i)Q^T$，其中 $\lambda_i>0$。令 $B=Q\operatorname{diag}(\sqrt{\lambda_i})Q^T$，即得存在性。若 $C$ 也是正定对称平方根，则 $CA=C^3? $应注意 $C$ 与 $A=C^2$ 自动可交换；在 $A$ 的每个特征子空间上，$C^2=\lambda I$ 且 $C$ 正定，故其所有特征值均为 $\sqrt\lambda$，从而 $C=\sqrt\lambda I$，唯一性成立。由于 $B$ 在 $A$ 的每个不同特征值上取值 $\sqrt\lambda$，可用拉格朗日插值找到多项式 $p$ 使 $B=p(A)$。若 $XA=AX$，则 $XB=Xp(A)=p(A)X=BX$。
+
+\prob{4.4-7} 设 $A$ 为实可逆矩阵。证明存在唯一分解 $A=BQ$，其中 $B$ 正定、$Q$ 正交。
+\sol 令 $B=(AA^T)^{1/2}$，它正定。置 $Q=B^{-1}A$，则
+\[
+ QQ^T=B^{-1}AA^TB^{-1}=I,
+\]
+故 $Q$ 正交且 $A=BQ$。若 $A=B_1Q_1$ 也是这样的分解，则 $AA^T=B_1^2$，由正定平方根唯一性知 $B_1=B$，继而 $Q_1=B^{-1}A=Q$。
+
+\prob{4.4-8} 设 $A$ 为实可逆矩阵。证明存在正交矩阵 $T_1,T_2$ 使 $T_1AT_2=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$，其中 $\lambda_1\ge\cdots\ge\lambda_n>0$，且 $\lambda_i^2$ 为 $AA^T$ 的特征值。
+\sol 由奇异值分解 $A=U\Sigma V^T$，其中 $\Sigma=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$，$\lambda_1\ge\cdots\ge\lambda_n>0$。取 $T_1=U^T$、$T_2=V$，便有 $T_1AT_2=\Sigma$。又 $AA^T=U\Sigma^2U^T$，故 $\lambda_i^2$ 正是 $AA^T$ 的特征值。
+
+\prob{4.4-9} 证明任意复方阵 $A$ 可写为 $A=B+C$，其中 $B$ 可对角化，$C$ 幂零，且 $BC=CB$。
+\sol 取若当分解 $A=PJP^{-1}$。将每个若当块写为 $J_i=\lambda_iI+N_i$，其中 $N_i$ 严格下三角且幂零。令 $B=P\operatorname{diag}(\lambda_iI)P^{-1}$，$C=P\operatorname{diag}(N_i)P^{-1}$。$B$ 可对角化，$C$ 幂零，且二者在若当基下分块对角，故交换并且和为 $A$。
+
+\prob{4.4-10} 证明任意实幂等矩阵 $A$ 可分解为对称矩阵与正定矩阵之积。
+\sol 取可逆 $P$ 使 $A=PDP^{-1}$，其中 $D=\operatorname{diag}(I_r,0)$。令
+\[
+ H=P^{-T}P^{-1},\qquad S=AH^{-1}=PDP^T.
+\]
+$H$ 对称正定，$S$ 对称，且 $SH=A$。因此 $A$ 为一个对称矩阵与一个正定矩阵之积。这里乘积次序重要，不能任意交换两个因子。
+
+\prob{4.4-11} 若 $\rho(A)=1$、$\rho(B)=r>0$，证明存在可逆矩阵 $P_i,Q_i$ 使 $B=\sum_{i=1}^rP_iAQ_i$。
+\sol 写 $A=uv^T$，其中 $u,v\ne0$。对 $B$ 作秩分解 $B=\sum_{i=1}^r x_i y_i^T$，其中各 $x_i,y_i$ 非零。对每个 $i$，可取可逆 $P_i$ 使 $P_iu=x_i$，并取可逆 $Q_i$ 使 $Q_i^Tv=y_i$（把非零向量扩充为基即可）。于是 $P_iAQ_i=x_iy_i^T$，逐项求和得结论。
+
+\prob{4.4-12} 若 $A$ 的所有顺序主子式均非零，证明存在可逆下三角矩阵 $B$ 与可逆上三角矩阵 $C$，使 $A=BC$。
+\sol 记 $\Delta_k$ 为左上 $k$ 阶主子式，$\Delta_0=1$。条件保证高斯消元时每个主元
+\[
+ d_k=\frac{\Delta_k}{\Delta_{k-1}}\ne0.
+\]
+因此无需行交换即可逐步消去主元下方元素，得到 $A=LU$，其中 $L$ 为对角元为1的下三角矩阵，$U$ 为可逆上三角矩阵。取 $B=L,C=U$ 即得。此条件是无主元交换 LU 分解的充分条件；若缺少顺序主子式非零，结论未必成立。
+
+\prob{4.4-13} 设实可逆矩阵 $A,B$ 满足 $A^TA=B^TB$。证明存在正交矩阵 $Q$ 使 $A=QB$。
+\sol 令 $Q=AB^{-1}$，则
+\[
+ Q^TQ=B^{-T}A^TAB^{-1}=B^{-T}B^TBB^{-1}=I.
+\]
+所以 $Q$ 正交，且按定义 $A=QB$。
+
+\prob{4.4-14} 设 $A\in\mathbb R^{m\times n}$ 且 $\rho(A)=r$。证明存在正交矩阵 $U,V$ 使 $UAV$ 为矩形对角形，非零对角元为正奇异值。
+\sol 对 $A^TA$ 作正交对角化，取正交特征向量 $v_i$，对应正特征值 $\lambda_i^2>0$，按降序排列。令 $u_i=Av_i/\lambda_i$，则
+\[
+ u_i^Tu_j=\frac{v_i^TA^TAv_j}{\lambda_i\lambda_j}=\delta_{ij}.
+\]
+将 $u_1,\ldots,u_r$ 补成 $\mathbb R^m$ 的标准正交基，将 $v_1,\ldots,v_n$ 取为 $\mathbb R^n$ 的标准正交基，得到正交矩阵 $U,V$（适当取 $U$ 为左特征基的转置），使 $UAV$ 仅在前 $r$ 个对角位置为 $\lambda_i>0$，其余为零。非零 $\lambda_i^2$ 恰为 $AA^T$ 的非零特征值。
+
+\prob{4.4-15} 设 $\rho(A)=r$。证明 $A^2=A$ 当且仅当存在列满秩 $B\in\mathbb F^{n\times r}$、行满秩 $C\in\mathbb F^{r\times n}$，使 $A=BC$ 且 $CB=I_r$。
+\sol 若 $A^2=A$，取 $B$ 的列为 $\operatorname{im}A$ 的一组基。对每个 $x$，以 $Cx$ 表示 $Ax$ 在该基下的坐标，则 $A=BC$。又 $A$ 在像空间上为恒等，故 $AB=B$，即 $BCB=B$；由 $B$ 列满秩，得 $CB=I_r$。反之，若 $A=BC$ 且 $CB=I_r$，则 $A^2=BCBC=B(CB)C=BC=A$。
+
+\prob{4.4-16} 将
+\[
+ A=\begin{pmatrix}1&0&2\\1&1&0\\1&2&3\end{pmatrix}
+\]
+作正交—上三角分解。
+\sol 按列作 Gram--Schmidt 正交化。第一列 $a_1=(1,1,1)^T$，第二列 $a_2=(0,1,2)^T$，第三列 $a_3=(2,0,3)^T$。计算可得
+\[
+ Q=\begin{pmatrix}
+ 1/\sqrt3&-1/\sqrt2&1/\sqrt6\\
+ 1/\sqrt3&0&-2/\sqrt6\\
+ 1/\sqrt3&1/\sqrt2&1/\sqrt6
+ \end{pmatrix},
+\quad
+ R=\begin{pmatrix}
+ \sqrt3&\sqrt3&5\sqrt3/3\\
+ 0&\sqrt2&\sqrt2/2\\
+ 0&0&5\sqrt6/6
+ \end{pmatrix}.
+\]
+直接相乘有 $QR=A$，并且 $Q^TQ=I$，$R$ 的对角元严格为正，故为所求唯一 QR 分解。
+
+\prob{4.4-17} 对
+\[
+ A=\begin{pmatrix}20&-2&4\\-2&17&-7\\4&-7&20\end{pmatrix}
+\]
+求实对称矩阵 $B$ 使 $A=B^2$。
+\sol 顺序主子式为 $20,336,5580$，均为正，故 $A$ 正定。由谱定理，存在正交矩阵 $Q$ 使 $A=Q\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)Q^T$，其中 $\lambda_i>0$。所求正定对称平方根为
+\[
+ B=Q\operatorname{diag}(\sqrt{\lambda_1},\sqrt{\lambda_2},\sqrt{\lambda_3})Q^T.
+\]
+这是精确表达，且由正定平方根唯一性也是唯一的。数值复核给出
+\[
+ B\approx\begin{pmatrix}
+ 4.446677&-0.193572&0.435421\\
+ -0.193572&4.035629&-0.822331\\
+ 0.435421&-0.822331&4.374263
+ \end{pmatrix};
+\]
+显示小数仅用于核对，不代替上述精确谱表达。
+
+\prob{4.4-18} 若 $A^2=B^2=I$ 且 $AB=BA$，证明 $A,B$ 可同时相似对角化，且对角元均为 $\pm1$。
+\sol $A$ 的最小多项式整除 $(x-1)(x+1)$，故 $A$ 可对角化，特征值为 $\pm1$。由交换关系，$B$ 保持 $A$ 的各特征子空间；而 $B^2=I$，故 $B$ 在每个这样的子空间上也可对角化，特征值仍为 $\pm1$。在各子空间选取 $B$ 的特征向量基并合并，即得共同特征基。
+
+\prob{4.4-19} 设 $A,B$ 为实对称矩阵且 $AB=BA$。证明存在正交矩阵 $Q$ 使 $Q^TAQ,Q^TBQ$ 同时对角化。
+\sol 先由实对称谱定理将 $A$ 正交对角化。交换关系保证 $B$ 保持 $A$ 的每个特征子空间；$B$ 的限制仍为实对称算子，故可在每个特征子空间内再选正交特征基。合并这些基得到正交矩阵 $Q$，两矩阵同时对角化。
+
+\prob{4.4-20} $A,B$ 为实对称矩阵，$B$ 非奇异，且 $\det(\lambda B-A)=0$ 有 $n$ 个互异实根。证明存在非奇异 $P$ 使 $P^TAP,P^TBP$ 同时对角化，并说明何时可化为正系数平方和。
+\sol 记 $T=B^{-1}A$。广义特征方程有 $n$ 个互异实根 $\lambda_i$，故可取相应特征向量 $v_i$ 组成可逆矩阵 $S$。由 $Av_i=\lambda_iBv_i$ 及 $A,B$ 对称，
+\[
+ (\lambda_i-\lambda_j)v_i^TBv_j=0\quad(i\ne j).
+\]
+所以 $S^TBS$ 对角。其对角元 $b_i=v_i^TBv_i$ 均非零：若某个 $b_i=0$，则 $v_i$ 与所有基向量均关于 $B$ 正交，推出 $Bv_i=0$，与 $B$ 非奇异矛盾。于是
+\[
+ S^TBS=\operatorname{diag}(b_i),\qquad
+ S^TAS=\operatorname{diag}(\lambda_i b_i).
+\]
+取 $P=S$ 即得同时对角化。若还要求两二次型均为正系数平方和，则题设不足；只有在 $B$ 正定时，$b_i>0$，可再缩放变量使 $g=\sum y_i^2$，而 $f=\sum\lambda_i y_i^2$ 的正负仍由 $\lambda_i$ 决定。
+
+\prob{4.4-21} 证明实对称矩阵 $A$ 半正定，当且仅当存在实矩阵 $S$ 使 $A=S^TS$。
+\sol 若 $A=S^TS$，则任意 $x$ 有 $x^TAx=\|Sx\|^2\ge0$。反之，若 $A$ 半正定，谱分解为 $A=Q\operatorname{diag}(\lambda_i)Q^T$，$\lambda_i\ge0$。令 $S=\operatorname{diag}(\sqrt{\lambda_i})Q^T$，则 $S^TS=A$。
+
+\prob{4.4-22} 设 $A$ 为实对称正定矩阵，$m$ 为正整数。证明存在唯一实对称正定矩阵 $B$ 使 $A=B^m$。
+\sol 设 $A=Q\operatorname{diag}(\lambda_i)Q^T$，$\lambda_i>0$，取 $B=Q\operatorname{diag}(\lambda_i^{1/m})Q^T$ 即得存在性。若 $C$ 也是正定对称且 $C^m=A$，则 $C$ 与 $A$ 交换，并保持 $A$ 的各特征子空间；在对应于 $\lambda$ 的子空间上，$C$ 正定且 $C^m=\lambda I$，故其所有特征值只能为正数 $\lambda^{1/m}$，从而 $C=\lambda^{1/m}I$。因此 $C=B$。
+
+\prob{4.4-23} 若 $A^k=0$，证明 $n$ 阶矩阵 $A$ 满足 $A^n=0$。
+\sol 设 $s$ 为最小正整数使 $A^s=0$。若 $s>n$，可取 $x$ 使 $A^{s-1}x\ne0$。向量 $x,Ax,\ldots,A^{s-1}x$ 线性无关：若有非平凡线性关系，取其中最小非零系数对应的最低次幂，并乘以适当的 $A$ 的幂，可推出 $A^{s-1}x=0$，矛盾。因此 $s\le n$，从而 $A^n=0$。这就是幂零指数不超过矩阵阶数的结论。
+
+\prob{4.4-24} $A$ 为实对称半正定矩阵，且 $A^rB=BA^r$，其中 $r$ 为正整数。证明 $AB=BA$。
+\sol 将 $A$ 的不同特征值记为 $\mu_1,\ldots,\mu_s$，均非负。函数 $t\mapsto t^r$ 在非负实数上严格递增，故 $\mu_i^r$ 两两不同。由拉格朗日插值，存在多项式 $p$ 使 $p(\mu_i^r)=\mu_i$，于是 $A=p(A^r)$。因此
+\[
+ AB=p(A^r)B=Bp(A^r)=BA.
+\]
+
+\prob{4.4-25} 证明实对称半正定矩阵 $A$ 存在唯一实对称半正定矩阵 $B$ 使 $A=B^2$。
+\sol 存在性由谱分解 $A=Q\operatorname{diag}(\lambda_i)Q^T$、$\lambda_i\ge0$，取 $B=Q\operatorname{diag}(\sqrt{\lambda_i})Q^T$ 得到。若 $C$ 也是半正定对称平方根，则 $C$ 与 $A=C^2$ 交换，并保持 $A$ 的各特征子空间。在特征值 $\lambda>0$ 的子空间上，$C$ 的特征值均为 $\sqrt\lambda$；在零特征子空间上，$C^2=0$ 且 $C$ 对称半正定，故 $C=0$。因此 $C=B$。
+
+\prob{4.4-26} 设实对称矩阵 $A$ 的所有顺序主子式 $\Delta_k$ 均非零。证明存在对角元全为1的上三角矩阵 $C$，使
+\[
+ C^TAC=\operatorname{diag}\left(\Delta_1,\frac{\Delta_2}{\Delta_1},\ldots,\frac{\Delta_n}{\Delta_{n-1}}\right).
+\]
+\sol 令 $\Delta_0=1$。顺序主子式非零保证无主元交换的对称消元可进行，得到 $A=LDL^T$，其中 $L$ 为下三角单位阵，$D$ 对角元为 $d_k=\Delta_k/\Delta_{k-1}$。取 $C=L^{-T}$，则 $C$ 为上三角单位阵，且
+\[
+ C^TAC=L^{-1}(LDL^T)L^{-T}=D,
+\]
+即为所求。对称性是该合同对角化过程不可缺少的条件。
+
+\prob{4.4-27} 证明以下命题等价：(i) $\rho(A)=\rho(A^2)$；(ii) 存在可逆 $P$ 及可逆方阵 $D$ 使 $A=P\operatorname{diag}(D,0)P^{-1}$；(iii) 存在可逆 $T$ 使 $A=A^2T$。
+\sol (i)$\Rightarrow$(ii)：$\operatorname{im}A^2\subseteq\operatorname{im}A$ 且二者维数相同，故相等，$A$ 在 $\operatorname{im}A$ 上为满射，因而可逆。又 $\operatorname{im}A\cap\ker A=\{0\}$，维数相加为 $n$，所以空间分解为 $\operatorname{im}A\oplus\ker A$。在此分解的基下，$A$ 为 $\operatorname{diag}(D,0)$，其中 $D$ 可逆。
+(ii)$\Rightarrow$(iii)：令 $T=P\operatorname{diag}(D^{-1},I)P^{-1}$，直接计算 $A^2T=A$。
+(iii)$\Rightarrow$(i)：由 $A=A^2T$ 且 $T$ 可逆，$\rho(A)=\rho(A^2T)=\rho(A^2)$。若零块或可逆块不存在，按空块约定理解。
+
+\prob{4.4-28} 将
+\[
+ A=\begin{pmatrix}1&0&2\\2&-1&3\\4&1&8\end{pmatrix}
+\]
+分解为 $A=LR$，其中 $L$ 为对角元全为1的下三角矩阵，$R$ 为上三角矩阵。
+\sol 依次消去第一列、第二列的下方元素，得到
+\[
+ L=\begin{pmatrix}1&0&0\\2&1&0\\4&-1&1\end{pmatrix},\qquad
+ R=\begin{pmatrix}1&0&2\\0&-1&-1\\0&0&-1\end{pmatrix}.
+\]
+直接相乘 $LR=A$。本例的两个主元为 $1,-1$，均非零，故无须行交换。该分解亦可由顺序主子式 $\Delta_1=1,\Delta_2=-1,\Delta_3=1$ 均非零保证。
+
 \chapter*{本轮质检与续录断点}
-累计104道例题、216道编号习题（320项），覆盖27节中的11节（40.74\%）。310项按可见题意独立推导且未列为待核，10项待核：1.1-3、1.3-7、1.4-4、2.1-8、2.2-2、3.1-1、3.2-1、3.2-24、3.2-29、4.3-16。第4.3节新增9例26题；例5补齐参数分类，例8明确矩形零块尺寸，习题16给出反例与修正后的条件性 Woodbury 公式，习题20给出全部相似类，习题26以幂零算子证明唯一解。独立执行 SymPy 395项精确断言，全部通过，涵盖伴随矩阵乘法及秩、参数逆、秩一更新、矩形分块、Woodbury 恒等式、数值题、矩阵方程及幂零算子。有限算例不代替一般证明。另以本节19组代表性显示公式及中文说明，使用 ctexbook 兼容类实际执行 XeLaTeX 两遍，生成2页，日志无 Overfull、Missing character、Undefined control sequence 或 TeX 错误，两页均已目视检查。此为片段编译而非正式全稿编译。原稿不改。下一断点第4.4节。正式 ElegantBook 全稿编译、原页及全 PDF 逐页终验仍未完成。
+累计113道例题、244道编号习题（357项），覆盖27节中的12节（44.44\%）。本节新增9例28题；修订矩阵满秩分解、QR分解记号、奇异值分解的维数、正定平方根、同时三角化与广义特征值条件。第4.4-20题明确：一般非奇异对称 $B$ 只保证同时合同对角化，若要将 $g$ 化为正系数平方和还需 $B$ 正定。第4.4-7题的若当证明限定复数域；第4.4-2、4.4-9题明确代数闭域条件。数值题以精确矩阵乘法及谱条件复核，有限算例不代替一般证明。下一断点第4.5节矩阵的若当标准形求法及应用。正式 ElegantBook 全稿编译、原页逐题对照及全 PDF 视觉验收仍待完成。
 \end{document}
