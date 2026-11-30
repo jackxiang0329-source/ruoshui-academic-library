@@ -144,3 +144,7 @@ xelatex -interaction=nonstopmode -halt-on-error aksoy_main.tex
 ## 2026-11-30 正文整合
 
 50份插图、证明、题解模块直接内联至六个既有正文区段，不新增正文文件或平行归档。原模块字节、名称和SHA由[原合订清单](qa/scripts/qa_aksoy_merge_manifest.json)及区段标记保留；历史检查兼容读取器支持原始模块和原正文还原。编译主入口不变，正式 XeLaTeX 与版面验收尚待重新执行。
+
+### 阶段数学检查统一入口
+
+M01—M11 原脚本已归入既有 `qa/scripts/LEGACY_QA.md`，原字节和 SHA 保留。执行 `node qa/scripts/qa_aksoy_merged_sources.js --run-all-gates` 或 `--run-gate 11`；旧文件名在历史记录中保留作为溯源标识。未重复数学质检，未实编译。

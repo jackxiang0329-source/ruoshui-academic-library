@@ -186,7 +186,54 @@ function install() {
   Object.defineProperty(fs, '__aksoyMergedReaderInstalled',{value:true});
 }
 module.exports = { install, extract, gitHash, verifyInline };
+function activeGates() {
+  const source=fs.readFileSync(path.join(__dirname,'LEGACY_QA.md'),'utf8');
+  const pattern=/^<!-- AKSOY_ACTIVE_BEGIN ([\w]+\.js) SHA ([0-9a-f]{40}) BYTES (\d+) -->\n~~~~~~javascript\n([\s\S]*?)^~~~~~~\n<!-- AKSOY_ACTIVE_END \1 -->$/gm;
+  const gates=new Map();
+  for (const m of source.matchAll(pattern)) {
+    const [,name,sha,size]=m;
+    let body=m[4];
+    if (Buffer.byteLength(body,'utf8')===Number(size)+1 && body.endsWith('\n'))
+      body=body.slice(0,-1);
+    if (gates.has(name) || Buffer.byteLength(body,'utf8')!==Number(size) || gitHash(body)!==sha)
+      throw Error('gate source mismatch: '+name);
+    if (fs.existsSync(path.join(__dirname,name))) throw Error('duplicate active gate: '+name);
+    gates.set(name,body);
+  }
+  const expected=Array.from({length:11},(_,i)=>'qa_post8_math_gate'+String(i+1).padStart(2,'0')+'.js');
+  if (JSON.stringify([...gates.keys()])!==JSON.stringify(expected)) throw Error('gate inventory mismatch');
+  return gates;
+}
+function runGate(name,body,args=[]) {
+  const Module=require('node:module');
+  const filename=path.join(__dirname,name);
+  const mod=new Module(filename,module);
+  mod.filename=filename;
+  mod.paths=Module._nodeModulePaths(__dirname);
+  // Compile original source with original __filename, __dirname and relative require.
+  const oldArgv=process.argv;
+  process.argv=[process.execPath,filename,...args];
+  try { mod._compile(body,filename); } finally { process.argv=oldArgv; }
+}
 if (require.main === module) {
-  if (process.argv.length!==4 || process.argv[2]!=='--extract') throw Error('Usage: node qa_aksoy_merged_sources.js --extract FILE');
-  process.stdout.write(extract(process.argv[3],fs.readFileSync.bind(fs)));
+  const [option,value,...extra]=process.argv.slice(2);
+  if (option==='--extract' && value) {
+    process.stdout.write(extract(value,fs.readFileSync.bind(fs)));
+  } else if (option==='--verify-gates' && !value) {
+    console.log('PASS: '+activeGates().size+' original active gate sources verified');
+  } else if (option==='--run-gate' && /^\d{2}$/.test(value||'')) {
+    const name='qa_post8_math_gate'+value+'.js', gates=activeGates();
+    if (!gates.has(name)) throw Error('Unknown gate '+value);
+    if (extra.some(arg=>arg!=='--numeric-only') || (extra.length && value!=='07')) throw Error('Unsupported gate option');
+    runGate(name,gates.get(name),extra);
+  } else if (option==='--run-all-gates' && !value) {
+    // Isolate process-global hooks installed by the older scripts.
+    const {execFileSync}=require('node:child_process');
+    for (const name of activeGates().keys()) {
+      const key=name.match(/(\d\d)\.js$/)[1];
+      execFileSync(process.execPath,[__filename,'--run-gate',key],{stdio:'inherit'});
+    }
+  } else {
+    throw Error('Usage: --extract FILE | --verify-gates | --run-gate 01..11 | --run-all-gates');
+  }
 }

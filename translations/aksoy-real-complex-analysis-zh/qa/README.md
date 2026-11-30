@@ -17,3 +17,5 @@ python3 qa/scripts/qa_verify_audit_archives.py
 ```
 
 - 2026-11-30：50份原附属 TeX 已直接归入六个原正文文件，原始内容由 `qa_aksoy_merge_manifest.json` 中的 `inline_hosts` 校验，历史审校读取器仍支持旧路径。单件恢复：`node qa/scripts/qa_aksoy_merged_sources.js --extract 原文件名`。现行编译不需要恢复散文件。
+
+- 2026-11-30：M01—M11 共11份原可执行脚本已无损合入[既有历史档案](scripts/LEGACY_QA.md)，不另建归档。执行 `node qa/scripts/qa_aksoy_merged_sources.js --verify-gates` 核验；`--run-gate 01` 单项，`--run-gate 07 --numeric-only` 保留原参数，`--run-all-gates` 分进程逐项执行。原历史文件名仅为溯源标识。现有编译门禁不变；实际新入口运行尚待验证。

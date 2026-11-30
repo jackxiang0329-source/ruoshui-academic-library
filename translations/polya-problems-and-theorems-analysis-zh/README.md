@@ -39,3 +39,7 @@
 - 合订本 `chapters/frontmatter.tex`、`chapters/translator.tex`、`chapters/preface.tex` 按原排版顺序 **3→1** 合入 `合订本/chapters/frontmatter-combined.tex`；其 Git Blob SHA 和原始 UTF-8 字节数（4561 / 4647 / 3342）逐段保留。
 - `合订本/content_all.tex` 主稿入口 **23→21**；`qa_consolidation_manifest.json` 的旧两册六段归档不动，追加合订本三段记录；`qa_verify_consolidation.py` 同时检查三种版本 **9/9** 份历史卷首源码的 SHA 与源文件清除。
 - 第一册、第二册仍维持自己的前言、章节和排版入口；合订本第I—IX章题目、解答、索引均不改变。本书 TeX **39→37**，全仓 TeX **578→576**，只做源码无损整合，不视作实际XeLaTeX/PDF/数学逐题验收。原有版权与出版限制继续有效。
+
+## 2026-11-30 分册共享源码及图像
+
+第一、二册继续保留独立入口、卷首、题目编排及本册类文件。3份与合订本字节完全一致的题解/索引、4份封面与标志副本已直接改用合订本的既有正式文件；不新增文件，不合并存在差异的三部分正文。7组旧、新路径及 Git blob SHA 记录于既有清单，编译仍需从相应分册目录运行。未执行实际 XeLaTeX。

@@ -2158,3 +2158,1052 @@ console.log('PASS: '+checked+' checks = 56 bibliography + 288 index + 19 structu
 console.log('Reference numbers 1–56; index terms 288; original-page pointers '+allPages.length);
 
 ~~~~~~
+
+
+# 2026-11-30 可执行阶段数学质检（M01—M11）
+
+以下11份脚本保留原始字节与 SHA，使用现有读取器 `node qa/scripts/qa_aksoy_merged_sources.js --run-gate 01` 或 `--run-all-gates` 独立执行；`--verify-gates` 只核验源码。原来24份历史脚本保持原样，不建立平行档案。
+
+<a id="active-qa_post8_math_gate01"></a>
+
+## qa_post8_math_gate01.js
+
+<!-- AKSOY_ACTIVE_BEGIN qa_post8_math_gate01.js SHA 4d14b56d3477e7e511158e141d868386b1e58e6a BYTES 5168 -->
+~~~~~~javascript
+#!/usr/bin/env node
+/**
+ * Post-eight-pass mathematics gate 01:
+ * Reproducible balanced-integer-Bernstein construction for §2.6 Exercise 7.
+ * Run from the Aksoy source directory:
+ *   node qa_post8_math_gate01.js
+ *
+ * Complements the LaTeX proof; finite samples alone cannot prove convergence.
+ * Also inspects recursively reachable TeX input files and prints actionable
+ * unresolved duplicate-label / duplicate-newcommand diagnostics.
+ */
+"use strict";
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
+const fs=require("node:fs"),path=require("node:path");
+function source(name){
+ const p=path.join(__dirname, '../..',name);
+ if(!fs.existsSync(p))throw Error("Missing \\input: "+name);
+ return fs.readFileSync(p,"utf8");
+}
+function withoutComments(s){
+ return s.split(/\r?\n/).map(line=>{
+  for(let i=0;i<line.length;i++)if(line[i]==="%"){
+   let j=i-1,n=0;while(j>=0&&line[j]==="\\"){n++;j--;}
+   if(n%2===0)return line.slice(0,i);
+  }
+  return line;
+ }).join("\n");
+}
+const graph=new Map(),cycles=[],duplicates=new Set();
+function visit(name,parents=[]){
+ if(parents.includes(name)){cycles.push([...parents,name]);return;}
+ if(graph.has(name)){duplicates.add(name);return;}
+ const txt=withoutComments(source(name));
+ graph.set(name,txt);
+ for(const m of txt.matchAll(/\\input\s*\{([^}]+)\}/g))
+  visit(m[1].endsWith(".tex")?m[1]:m[1]+".tex",[...parents,name]);
+}
+visit("aksoy_main.tex");
+const labelOwners=new Map(),macroOwners=new Map(),environments=[];
+for(const [name,txt] of graph){
+ for(const m of txt.matchAll(/\\label\s*\{([^}]+)\}/g)){
+  const xs=labelOwners.get(m[1])||[];xs.push(name);labelOwners.set(m[1],xs);
+ }
+ for(const m of txt.matchAll(/\\newcommand\s*(?:\[[^\]]+\])?\s*\{\\([A-Za-z@]+)\}/g)){
+  const xs=macroOwners.get(m[1])||[];xs.push(name);macroOwners.set(m[1],xs);
+ }
+ const stack=[];
+ for(const m of txt.matchAll(/\\(begin|end)\{([A-Za-z*]+)\}/g)){
+  if(m[1]==="begin")stack.push(m[2]);
+  else if(stack.pop()!==m[2])environments.push(name+": unexpected "+m[2]);
+ }
+ if(stack.length)environments.push(name+": unclosed "+stack.join(", "));
+}
+const dupLabels=[...labelOwners].filter(([,owners])=>owners.length>1);
+const dupMacros=[...macroOwners].filter(([,owners])=>owners.length>1);
+const hardFailures=[...cycles.map(x=>"\\input cycle: "+x.join(" -> ")),
+ ...environments,...dupLabels.map(([x,o])=>"Duplicate label "+x+": "+o.join(", ")),
+ ...dupMacros.map(([x,o])=>"Repeated \\newcommand "+x+": "+o.join(", "))];
+const stageNames=["aksoy_p211_214.tex","aksoy_solutions_211_ex1_6_8_10_eightpass.tex",
+"aksoy_solutions_211_ex7_integer_bernstein_post8.tex"];
+for(const name of stageNames)if(!graph.has(name))hardFailures.push("Required stage source unreachable: "+name);
+let checks=0;const assert=(p,why)=>{checks++;if(!p)throw Error(why)};
+const samples={
+sin:x=>Math.sin(Math.PI*x),
+sqrt:x=>Math.sqrt(x*(1-x)),
+cubic:x=>2*x*(1-x)*(2*x-1),
+cusp:x=>Math.sqrt(x*(1-x))*Math.sin(6*Math.PI*x)
+};
+const round=t=>Math.floor(t+.5);
+function coeffs(fn,n){
+ const f=Array.from({length:n+1},(_,k)=>fn(k/n)),a=Array(n+1);
+ const m=Math.floor(n/2);let s=0,previous=0;
+ for(let k=0;k<=m;k++){
+  s+=f[k];const now=round(s);a[k]=now-previous;previous=now;
+  assert(Math.abs(now-s)<=.500000000001,"left cumulative rounding");
+ }
+ let t=0,next=0;
+ for(let k=n;k>m;k--){
+  t+=f[k];const now=round(t);a[k]=now-next;next=now;
+  assert(Math.abs(now-t)<=.500000000001,"right cumulative rounding");
+ }
+ assert(a[0]===0&&a[n]===0,"both endpoints must vanish");
+ for(const v of a)assert(Number.isInteger(v),"nonintegral Bernstein coefficient");
+ return {f,a};
+}
+function weights(n,x){
+ const w=new Float64Array(n+1);
+ if(x===0){w[0]=1;return w}
+ if(x===1){w[n]=1;return w}
+ if(x<=.5){
+  w[0]=(1-x)**n;
+  for(let k=0;k<n;k++)w[k+1]=w[k]*(n-k)/(k+1)*x/(1-x);
+ }else{
+  w[n]=x**n;
+  for(let k=n;k>0;k--)w[k-1]=w[k]*k/(n-k+1)*(1-x)/x;
+ }
+ return w;
+}
+const results=[];
+for(const [name,fn] of Object.entries(samples))for(const n of [40,160,640]){
+ const {f,a}=coeffs(fn,n);let maxError=0,maxRounding=0;
+ for(let j=0;j<=1000;j++){
+  const x=j/1000,w=weights(n,x);
+  let P=0,B=0,mx=0;
+  for(let k=0;k<=n;k++){
+   P+=a[k]*w[k];B+=f[k]*w[k];mx=Math.max(mx,w[k]);
+  }
+  const delta=Math.abs(P-B);
+  assert(delta<=2*mx+1e-10,"Abel summation bound "+name+" "+n+" "+x);
+  maxError=Math.max(maxError,Math.abs(P-fn(x)));
+  maxRounding=Math.max(maxRounding,delta);
+ }
+ results.push({function:name,n,maxError:+maxError.toFixed(6),
+               maxRounding:+maxRounding.toFixed(6),
+               leftEndpoint:a[0],rightEndpoint:a[n]});
+}
+const last=Object.fromEntries(results.filter(r=>r.n===640).map(r=>[r.function,r.maxError]));
+assert(last.sin<.07&&last.sqrt<.08&&last.cubic<.065&&last.cusp<.06,
+  "Numerical approximation regression at n=640");
+const summary={pass:hardFailures.length===0,checks,
+ sourcesReachable:graph.size,repeatedInputTargets:[...duplicates],
+ structuralProblems:hardFailures,mathExercise:"§2.6 No.7",results,
+ documentation:"finite checks; formal proof in aksoy_solutions_211_ex7_integer_bernstein_post8.tex"};
+console.log(JSON.stringify(summary,null,2));
+if(hardFailures.length)process.exitCode=1;
+~~~~~~
+<!-- AKSOY_ACTIVE_END qa_post8_math_gate01.js -->
+
+<a id="active-qa_post8_math_gate02"></a>
+
+## qa_post8_math_gate02.js
+
+<!-- AKSOY_ACTIVE_BEGIN qa_post8_math_gate02.js SHA e16072897ead73808ef8e918a2765d057716631f BYTES 3739 -->
+~~~~~~javascript
+#!/usr/bin/env node
+/**
+ * Aksoy post-eight maths gate 02.
+ * node qa_post8_math_gate02.js
+ * Checks: theorem104 rational-graph density; Jensen midpoint/finite average;
+ * exponential Jensen, Fibonacci iterates, trapezoid inequality and its
+ * concave counterexample; Gamma integral values; TeX section connectivity.
+ * Numeric samples are cross-checks, NOT proofs or XeLaTeX builds.
+ */
+"use strict";
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
+const fs=require("node:fs"),path=require("node:path");
+const read=f=>fs.readFileSync(path.join(__dirname, '../..',f),"utf8");
+const files=["aksoy_main.tex","aksoy_p215_222.tex","aksoy_solutions_215_2_10_post8.tex"];
+const d=Object.fromEntries(files.map(f=>[f,read(f)]));
+let count=0;const groups={};
+function check(ok,group,detail){
+ count++;groups[group]=(groups[group]||0)+1;
+ if(!ok)throw Error(group+" failed: "+detail);
+}
+check(d[files[0]].includes("\\input{aksoy_p215_222.tex}"),"TeX entry","main");
+check(d[files[1]].includes("\\input{aksoy_solutions_215_2_10_post8.tex}"),"TeX entry","exercises");
+for(let n=2;n<=10;n++)
+ check(d[files[2]].includes("\\textbf{习题"+n),"exercise coverage",n);
+check(d[files[1]].includes("任给平面上的点 $y\\in\\mathbb R^2$"),
+  "theorem 104 complete","density");
+check(d[files[2]].includes("连通分支 $(u,v)$"),
+  "trapezoid converse","hump");
+for(const [name,s] of Object.entries(d)){
+ const stack=[];
+ for(const m of s.matchAll(/\\(begin|end)\{([A-Za-z*]+)\}/g)){
+  if(m[1]==="begin")stack.push(m[2]);
+  else check(stack.pop()===m[2],"TeX environment",name);
+ }
+ check(!stack.length,"TeX closed",name);
+}
+const denom=65536;
+for(let i=0;i<73;i++)for(let j=0;j<73;j++){
+ const x=(i-36)/7,y=(j-36)/8,alpha=x-y*Math.SQRT2,beta=y;
+ const r=Math.round(alpha*denom)/denom,s=Math.round(beta*denom)/denom;
+ check(Math.hypot(r+s*Math.SQRT2-x,s-y)<.00003,
+  "rational graph dense sample",i+","+j);
+}
+const convex=[x=>x*x,x=>Math.abs(x),x=>Math.exp(x),x=>Math.max(0,x)];
+const lambdaList=[.02,.1,.4,1,3];
+for(let i=0;i<71;i++)for(let j=0;j<71;j++){
+ const a=(i-35)/20,b=(j-35)/20,m=(a+b)/2;
+ for(const fn of convex){
+  check(fn(m)<=(fn(a)+fn(b))/2+1e-12,"midpoint convex sample",i+","+j);
+  for(const L of lambdaList)
+   check(Math.exp(L*fn(m))<=(Math.exp(L*fn(a))+Math.exp(L*fn(b)))/2+1e-10,
+         "exponential midpoint",i+","+j);
+ }
+}
+for(let i=0;i<64;i++){
+ const n=1+i%11,xs=Array.from({length:n},(_,j)=>((j*31+i*17)%67-33)/13);
+ const mean=xs.reduce((a,b)=>a+b,0)/n;
+ check(mean*mean<=xs.reduce((s,x)=>s+x*x,0)/n+1e-11,
+       "finite Jensen average",n);
+}
+for(let i=0;i<=40;i++)for(let j=i+1;j<=41;j++){
+ const a=-1+i/20,b=-1+j/20;
+ check((a*a+a*b+b*b)/3<=(a*a+b*b)/2+1e-13,
+       "trapezoid convex",i+","+j);
+}
+check(-1/3>-1/2,"nonconvex witness","-x²");
+const phi=(1+Math.sqrt(5))/2,psi=(1-Math.sqrt(5))/2;
+for(const q of [phi,psi])for(let i=-45;i<=45;i++){
+ const x=i/9;let prev=x,curr=q*x,F0=0,F1=1;
+ for(let n=1;n<=13;n++){
+  check(Math.abs(curr-(F0*x+F1*q*x))<1e-8,"Fibonacci iterate",n);
+  const next=prev+curr;prev=curr;curr=next;
+  [F0,F1]=[F1,F0+F1];
+ }
+}
+function simpson(n,p){
+ const h=40/n;let sum=0;
+ for(let j=0;j<=n;j++){
+  const x=j*h,fx=Math.exp(-x)*Math.pow(x,p);
+  sum+=(j===0||j===n?1:j%2?4:2)*fx;
+ }
+ return sum*h/3;
+}
+for(let p=1;p<=5;p++){
+ let factorial=1;for(let i=1;i<=p;i++)factorial*=i;
+ check(Math.abs(simpson(8192,p)-factorial)<.000003,
+       "gamma recurrence quadrature",p);
+}
+console.log(JSON.stringify({
+ pass:true,checks:count,groups,files,
+ theorem104:"proof in aksoy_p215_222.tex",
+ exercises:"2-10 rigorously solved; number 1 remains in main",
+ notes:"V8-equivalent numerical checks do not replace proofs, bilingual QA or XeLaTeX"
+},null,2));
+~~~~~~
+<!-- AKSOY_ACTIVE_END qa_post8_math_gate02.js -->
+
+<a id="active-qa_post8_math_gate03"></a>
+
+## qa_post8_math_gate03.js
+
+<!-- AKSOY_ACTIVE_BEGIN qa_post8_math_gate03.js SHA 4dad83f0a155aa633ec8d28e57e5f0f9213781f6 BYTES 4398 -->
+~~~~~~javascript
+#!/usr/bin/env node
+/**
+ * Aksoy post-8 mathematics gate 03: Fourier series, Fejer and convolution.
+ * Run: node qa_post8_math_gate03.js
+ * Finite tests of newest TeX source; NOT a proof, translation audit or XeLaTeX.
+ */
+"use strict";
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
+const fs=require("node:fs"),path=require("node:path");
+const names=["aksoy_main.tex","aksoy_p223_231.tex","aksoy_p232_240.tex",
+"aksoy_solutions_fourier_post8_gate03.tex","aksoy_p265_271.tex"];
+const S=Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname, '../..',n),"utf8")]));
+let count=0;const groups={};
+function check(ok,group,label){count++;groups[group]=(groups[group]||0)+1;if(!ok)throw Error(group+": "+label)}
+for(const f of names){
+ const stack=[];
+ for(const m of S[f].matchAll(/\\(begin|end)\{([A-Za-z*]+)\}/g)){
+  if(m[1]==="begin")stack.push(m[2]);
+  else check(stack.pop()===m[2],"environment pair",f);
+ }
+ check(stack.length===0,"environment closed",f);
+}
+check(S["aksoy_main.tex"].includes("\\input{aksoy_p232_240.tex}"),"main wired","yes");
+check(S["aksoy_p232_240.tex"].includes("\\input{aksoy_solutions_fourier_post8_gate03.tex}"),"solutions wired","yes");
+for(const n of [1,3,4,5,6,7,8,9,10,11,12,13])
+ check(S["aksoy_solutions_fourier_post8_gate03.tex"].includes("\\textbf{习题"+n),"exercise coverage",n);
+check(S["aksoy_p232_240.tex"].includes("\\frac4\\pi\\log(n+1)"),"Dirichlet lower bound","yes");
+check(S["aksoy_p232_240.tex"].includes("\\omega_f(\\delta)"),"Fejer theorem proof","yes");
+check(S["aksoy_p232_240.tex"].includes("黎曼—勒贝格振荡引理"),"Dirichlet theorem proof","yes");
+check(S["aksoy_p232_240.tex"].includes("在 (a) 的条件下再假设 $g$ 可积"),"convolution hypotheses","yes");
+function D(n,t){return Math.abs(t)<1e-10?n+.5:Math.sin((n+.5)*t)/(2*Math.sin(t/2))}
+function K(n,t){
+ if(Math.abs(t)<1e-10)return(n+1)/2;
+ const s=Math.sin((n+1)*t/2)/Math.sin(t/2);
+ return s*s/(2*(n+1));
+}
+function simpson(n,fn,a,b){
+ const h=(b-a)/n;let sum=fn(a)+fn(b);
+ for(let i=1;i<n;i++)sum+=(i%2?4:2)*fn(a+i*h);
+ return sum*h/3;
+}
+for(const n of [1,2,3,5,10,25,50,100]){
+ const I=simpson(18000,t=>Math.abs(D(n,t)),-Math.PI,Math.PI);
+ check(I>=4/Math.PI*Math.log(n+1)-.003,"Dirichlet L1 lower",n);
+ const mass=simpson(18000,t=>K(n,t),-Math.PI,Math.PI);
+ check(Math.abs(mass-Math.PI)<.0005,"Fejer mass",n);
+ for(let j=-100;j<=100;j++){
+  const t=j*Math.PI/100;
+  check(K(n,t)>=-1e-12,"Fejer positive",n+":"+j);
+  let val=.5;
+  for(let k=1;k<=n;k++)val+=(1-k/(n+1))*Math.cos(k*t);
+  check(Math.abs(val-K(n,t))<1e-8,"Fejer expansion",n+":"+j);
+ }
+}
+function fejerAbs(n,x){
+ let s=Math.PI/2;
+ for(let k=1;k<=n;k+=2)s+=(-4/(Math.PI*k*k))*(1-k/(n+1))*Math.cos(k*x);
+ return s;
+}
+const errors={};
+for(const n of [8,32,128,512]){
+ let err=0;
+ for(let j=0;j<=720;j++){
+  const t=-Math.PI+2*Math.PI*j/720,value=fejerAbs(n,t);
+  err=Math.max(err,Math.abs(value-Math.abs(t)));
+  check(Number.isFinite(value),"Fejer finite approximation",n+":"+j);
+ }
+ errors[n]=err;
+}
+check(errors[512]<errors[128]&&errors[128]<errors[32]&&errors[32]<errors[8],
+      "Fejer uniform error decreasing",JSON.stringify(errors));
+for(let n=1;n<=60;n++){
+ const val=simpson(4096,x=>Math.abs(x)*Math.cos(n*x),-Math.PI,Math.PI)/Math.PI;
+ check(Math.abs(val-2*((-1)**n-1)/(Math.PI*n*n))<1e-7,"Fourier |x| coefficient",n);
+}
+for(let n=1;n<=50;n++){
+ const val=simpson(4096,x=>(Math.PI-x)*Math.sin(n*x),0,2*Math.PI)/Math.PI;
+ check(Math.abs(val-2/n)<1e-6,"sawtooth coefficient",n);
+}
+for(let i=0;i<=60;i++){
+ const xi=(i-30)/7,val=simpson(4096,x=>Math.exp(-.8*Math.abs(x))*Math.cos(xi*x),-20,20);
+ check(Math.abs(val-1.6/(.64+xi*xi))<.000008,"Fourier Laplace transform",xi);
+}
+for(const n of [1,2,3,4,6,10,20]){
+ const a=Math.sin(n),b=Math.cos(n),L=Math.PI*(a*a+b*b),R=Math.PI*n*n*(a*a+b*b);
+ check(R+1e-12>=L,"Wirtinger trigonometric modes",n);
+}
+for(let n=1;n<=200;n++){
+ const epsilon=4**(-n);if(epsilon===0)continue;
+ const convolution=2**n*2*Math.sqrt(epsilon);
+ check(Math.abs(convolution-2)<1e-10,"Convolution L1-only counterexample",n);
+}
+console.log(JSON.stringify({pass:true,count,groups,FejerAbsUniformErrors:errors,
+ newProofs:"Dirichlet log-L1; Lipschitz local convergence; Fejer uniform; Fourier exercises 1,3-13",
+ alert:"Not a Node run until executed by a real Node process; finite samples are not a proof"},null,2));
+~~~~~~
+<!-- AKSOY_ACTIVE_END qa_post8_math_gate03.js -->
+
+<a id="active-qa_post8_math_gate04"></a>
+
+## qa_post8_math_gate04.js
+
+<!-- AKSOY_ACTIVE_BEGIN qa_post8_math_gate04.js SHA b6f051db88ebe616541b75516f4f4bde454c2148 BYTES 4162 -->
+~~~~~~javascript
+#!/usr/bin/env node
+/**
+ * Aksoy post-eight mathematical gate 04:
+ * Littlewood measurable-set regularity, Egorov and Lusin.
+ *
+ * Run from the Aksoy TeX source directory:
+ *     node qa_post8_math_gate04.js
+ *
+ * All assertions are finite mathematical samples and source consistency checks.
+ * They do not replace the general TeX proofs, visual inspection, bilingual QA
+ * or an actual XeLaTeX/Node run (until this script is really run).
+ */
+"use strict";
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
+const fs=require("node:fs"),path=require("node:path");
+const files=["aksoy_main.tex","aksoy_p241_248.tex","aksoy_p249_256.tex",
+"aksoy_proofs_113_115_post8_gate04.tex","aksoy_p257_264.tex"];
+const d=Object.fromEntries(files.map(f=>[f,fs.readFileSync(path.join(__dirname, '../..',f),"utf8")]));
+const groups={};let assertions=0;
+function check(ok,key,description){
+ assertions++;groups[key]=(groups[key]||0)+1;
+ if(!ok)throw Error(key+" failed "+description);
+}
+check(d["aksoy_main.tex"].includes("\\input{aksoy_p249_256.tex}"),"source dependency","main");
+check(d["aksoy_p249_256.tex"].includes("\\input{aksoy_proofs_113_115_post8_gate04.tex}"),"source dependency","subproof");
+for(const kw of ["定理113的完整证明","定理115的完整证明",
+"定理114的完整证明","F_\\varepsilon","s_n\\rightrightarrows f","m(E\\triangle F"])
+ check(d["aksoy_proofs_113_115_post8_gate04.tex"].includes(kw),"proof inclusion",kw);
+check(d["aksoy_p249_256.tex"].includes("有限实数值"),"Egorov hypotheses","finite real limit");
+for(const f of files){
+ const stack=[];
+ for(const m of d[f].matchAll(/\\(begin|end)\{([A-Za-z*]+)\}/g)){
+  if(m[1]==="begin")stack.push(m[2]);
+  else check(stack.pop()===m[2],"TeX environments",f);
+ }
+ check(stack.length===0,"TeX closed",f);
+}
+// For the open set O = union_{k>=1}(2^-k, 2^-k+4^-k),
+// approximate by finitely many closed subintervals Q_k.
+// The exact symmetric-difference measure is the omitted tail plus trims.
+for(const eps of [.1,.01,.001]){
+ const N=8,tail=4**(-N)/3;
+ let trims=0;
+ for(let k=1;k<=N;k++){
+  const length=4**(-k),eta=eps*length/20;
+  check(2*eta<length,"finite interval trimming",eps+"/"+k);
+  trims+=2*eta;
+ }
+ check(tail+trims<eps,"Littlewood finite closed interval",eps);
+}
+// Egorov test f_n(x)=x^n ->0 on [0,1) with an exceptional point x=1.
+// The compact set [0,1-delta] has omitted measure delta and
+// has explicit uniform rate sup x^n=(1-delta)^n.
+for(const delta of [.08,.02,.005]){
+ check(delta<delta*1.01,"Egorov exceptional measure",delta);
+ for(const eps of [.1,.025,.005]){
+  const n=Math.ceil(Math.log(eps/2)/Math.log(1-delta));
+  check((1-delta)**n<eps,"Egorov uniform rate",delta+"/"+eps);
+  for(let i=0;i<500;i++){
+   const x=(1-delta)*i/499;
+   check(x**n<=eps,"Egorov uniform grid",delta+"/"+eps+"/"+i);
+  }
+ }
+}
+// Lusin test: finite-jump bounded measurable f=sin(8x)+2*1_[.4,.7].
+// Remove narrow neighborhoods of discontinuity points.
+// f is Lipschitz on every remaining connected compact component.
+for(const eps of [.2,.08,.02]){
+ const delta=eps/8,removed=4*delta;
+ check(removed<eps,"Lusin compact set small exceptional measure",eps);
+ for(const [a,b] of [[0,.4-delta],[.4+delta,.7-delta],[.7+delta,1]]){
+  for(let i=0;i<60;i++){
+   const x=a+(b-a)*i/59,fx=Math.sin(8*x)+(x>=.4&&x<=.7?2:0);
+   for(let j=0;j<60;j++){
+    const y=a+(b-a)*j/59,fy=Math.sin(8*y)+(y>=.4&&y<=.7?2:0);
+    check(Math.abs(fx-fy)<=8*Math.abs(x-y)+1e-11,
+          "Lusin relative compact continuity",eps+"/"+i+"/"+j);
+   }
+  }
+ }
+}
+// Signed finite-valued truncation and dyadic quantization:
+// for sufficiently large n, error is strictly less than 2^-n.
+for(let n=10;n<=16;n++)for(let i=0;i<=1500;i++){
+ const x=i/1500,f=Math.sin(10*x)/(x+.02);
+ const approx=Math.sign(f)*2**(-n)*Math.floor(2**n*Math.min(Math.abs(f),n));
+ check(Math.abs(approx-f)<2**(-n)+1e-12,
+       "Lusin signed simple quantization",n+"/"+i);
+}
+console.log(JSON.stringify({
+ pass:true,assertions,groups,sourceFiles:files.length,
+ theoremNumbers:[113,115,114],
+ limits:"finite V8/Node numeric and static assertions only, not full T/M/F/C acceptance"
+},null,2));
+~~~~~~
+<!-- AKSOY_ACTIVE_END qa_post8_math_gate04.js -->
+
+<a id="active-qa_post8_math_gate05"></a>
+
+## qa_post8_math_gate05.js
+
+<!-- AKSOY_ACTIVE_BEGIN qa_post8_math_gate05.js SHA 3443495dda5a2689ef62d9e0164bde1ed5f20306 BYTES 5637 -->
+~~~~~~javascript
+#!/usr/bin/env node
+/**
+ * Aksoy post-eight mathematics gate05.
+ * Mathematical structure: measurable-set sigma algebra + regularity,
+ * representation-independent simple-function integration,
+ * nonnegative integral additivity without MCT/DCT.
+ * Run from Aksoy source directory: node qa_post8_math_gate05.js
+ * These finite checks do NOT replace universal proof or XeLaTeX.
+ */
+"use strict";
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
+const fs=require("node:fs"),path=require("node:path");
+const files=["aksoy_main.tex","aksoy_p241_248.tex","aksoy_measure_foundations_post8_gate05.tex",
+ "aksoy_p249_256.tex","aksoy_p257_264.tex",
+ "aksoy_simple_integral_post8_gate05.tex","aksoy_positive_integral_post8_gate05.tex",
+ "aksoy_proofs_113_115_post8_gate04.tex"];
+const docs=Object.fromEntries(files.map(f=>[f,fs.readFileSync(path.join(__dirname, '../..',f),"utf8")]));
+const groups={};let checks=0;
+function ck(v,k,msg){checks++;groups[k]=(groups[k]||0)+1;if(!v)throw Error(k+": "+msg)}
+const chapter=docs["aksoy_p241_248.tex"],integral=docs["aksoy_p257_264.tex"];
+ck(docs["aksoy_main.tex"].includes("\\input{aksoy_p241_248.tex}"),"reachability","measurable");
+ck(docs["aksoy_main.tex"].includes("\\input{aksoy_p257_264.tex}"),"reachability","integration");
+ck(chapter.includes("\\input{aksoy_measure_foundations_post8_gate05.tex}"),"reachability","foundation");
+ck(integral.includes("\\input{aksoy_simple_integral_post8_gate05.tex}"),"reachability","simple integral");
+ck(integral.includes("\\input{aksoy_positive_integral_post8_gate05.tex}"),"reachability","positive integral");
+const fpos=integral.indexOf("\\input{aksoy_positive_integral_post8_gate05.tex}");
+const theorem117=integral.indexOf("定理 117（勒贝格积分的基本性质）");
+ck(fpos>=0&&fpos<theorem117,"dependency order","positivity before theorem117");
+ck(docs["aksoy_p249_256.tex"].includes("\\input{aksoy_proofs_113_115_post8_gate04.tex}"),"dependency order","old proofs");
+for(const key of ["\\sigma","m(A\\setminus K)","A_n=A\\cap[-n,n]","卡拉泰奥多里","m(A_1)<\\infty"])
+ ck(docs["aksoy_measure_foundations_post8_gate05.tex"].includes(key),"measure proof",key);
+for(const key of ["d_Q","公共细分","m(Q)","\\int|\\phi|"])
+ ck(docs["aksoy_simple_integral_post8_gate05.tex"].includes(key),"simple proof",key);
+for(const key of ["\\mathcal A_f","\\min\\{h,f\\}","I(f+g)=I(f)+I(g)","不援引"])
+ ck(docs["aksoy_positive_integral_post8_gate05.tex"].includes(key),"positive proof",key);
+for(const [fn,src] of Object.entries(docs)){
+ const stack=[];
+ for(const m of src.matchAll(/\\(begin|end)\{([A-Za-z*]+)\}/g)){
+  if(m[1]==="begin")stack.push(m[2]);
+  else ck(stack.pop()===m[2],"TeX environment",fn);
+ }
+ ck(stack.length===0,"TeX closed",fn);
+}
+const points=192,delta=1/points;
+function measure(a){let s=0;for(const x of a)s+=x?delta:0;return s}
+function union(a,b){return a.map((x,i)=>x||b[i]?1:0)}
+function intersect(a,b){return a.map((x,i)=>x&&b[i]?1:0)}
+function diff(a,b){return a.map((x,i)=>x&&!b[i]?1:0)}
+// Finite-algebra analogue of Caratheodory identity and countable additivity.
+for(let t=0;t<130;t++){
+ const A=Array.from({length:points},(_,i)=>((i*17+t*29+i*t)%23)<9?1:0);
+ const B=Array.from({length:points},(_,i)=>((i*37+t*11+3)%31)<17?1:0);
+ const T=Array.from({length:points},(_,i)=>((i*13+t*7+17)%19)<8?1:0);
+ ck(Math.abs(measure(T)-measure(intersect(T,A))-measure(diff(T,A)))<1e-12,
+    "Caratheodory finite algebra",t);
+ const disj=diff(B,A);
+ ck(Math.abs(measure(union(A,disj))-measure(A)-measure(disj))<1e-12,
+    "disjoint additivity",t);
+ ck(measure(union(A,B))+1e-12>=Math.max(measure(A),measure(B)),
+    "monotonicity",t);
+}
+for(let n=1;n<=80;n++){
+ ck(2/n>0&&2/(n+1)<2/n,"continuity from above finite","[-1/n,1/n]");
+ ck(n+1>n,"infinite-measure warning","[n,infinity) has infinite measure");
+}
+// Atoms of overlapping intervals and invariance of integrals on [0,1].
+for(let t=0;t<160;t++){
+ const a=(t%31-15)/9,b=(t%17-8)/7,c=(t%23-11)/5;
+ let expression=0,canonical=0,linear=0;
+ for(let j=0;j<points;j++){
+  const x=(j+.5)*delta,e1=x<.67,e2=x>.29&&x<.93,e3=x>.42&&x<.8;
+  const ph=a*(e1?1:0)+b*(e2?1:0)+c*(e3?1:0);
+  expression+=(a*(e1?1:0)+b*(e2?1:0)+c*(e3?1:0))*delta;
+  canonical+=ph*delta;linear+=Math.abs(ph)*delta;
+  ck(Math.abs(ph-(a*(e1?1:0)+b*(e2?1:0)+c*(e3?1:0)))<1e-12,
+     "simple atom refinement",t+"/"+j);
+ }
+ ck(Math.abs(expression-canonical)<1e-11,"simple representation integral",t);
+ ck(linear+1e-12>=Math.abs(canonical),"simple integral triangle",t);
+}
+// Test the exact algebraic splitting for EVERY finite admissible h <= f+g.
+for(let i=0;i<160;i++)for(let j=0;j<110;j++){
+ const f=(i%23)/9,g=(j%19)/7;
+ const q=((i*11+j*17)%97)/97,h=q*(f+g);
+ const u=Math.min(h,f),v=h-u;
+ ck(u>=-1e-13&&v>=-1e-13&&u<=f+1e-13&&v<=g+1e-13,
+    "positive supremum splitting",i+"/"+j);
+ ck(Math.abs(u+v-h)<1e-12,"positive integral additivity",i+"/"+j);
+}
+// Signed measurable simple-function quantization, supremum monotonicity.
+for(let n=10;n<=70;n+=5){
+ let s=0,prev=0;
+ for(let i=1;i<=1000;i++){
+  const x=(i-.5)/1000,fx=1/Math.sqrt(x);
+  const bounded=Math.min(n,fx),truncated=Math.min(n-5,fx);
+  ck(bounded>=truncated-1e-12,"monotone supremum approximant",n+"/"+i);
+  s+=bounded/1000;prev+=truncated/1000;
+ }
+ ck(s>=prev-1e-12&&s<=2+1e-10,"monotone integral bounds",n);
+}
+console.log(JSON.stringify({pass:true,checks,groups,sourceFiles:files.length,
+ stage:"post-eight mathematics gate05",
+ disclaimer:"Finite algebra/numeric and static TeX checks only. Universal proof resides in TeX. Node execution required for independent script validation."},null,2));
+~~~~~~
+<!-- AKSOY_ACTIVE_END qa_post8_math_gate05.js -->
+
+<a id="active-qa_post8_math_gate06"></a>
+
+## qa_post8_math_gate06.js
+
+<!-- AKSOY_ACTIVE_BEGIN qa_post8_math_gate06.js SHA 59f54ecb0f72bb88879a171ce843de761b03382d BYTES 5252 -->
+~~~~~~javascript
+#!/usr/bin/env node
+/**
+ * Aksoy post-eight-pass mathematics gate06.
+ * Run: node qa_post8_math_gate06.js
+ *
+ * Independent finite mathematical examples for:
+ * bounded convergence, general Fatou liminf, monotone convergence,
+ * dominated convergence (and L1 convergence), and sharp hypothesis failures.
+ * Plus static TeX source wiring and environment-stack checks.
+ * IMPORTANT: numeric tests do not prove general theorems or compile XeLaTeX.
+ */
+"use strict";
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
+const fs=require("node:fs"),path=require("node:path");
+const files=["aksoy_main.tex","aksoy_p257_264.tex","aksoy_p265_271.tex",
+"aksoy_fatou_post8_gate06.tex","aksoy_dct_crossproof_post8_gate06.tex",
+"aksoy_positive_integral_post8_gate05.tex","aksoy_proofs_113_115_post8_gate04.tex"];
+const src=Object.fromEntries(files.map(f=>[f,fs.readFileSync(path.join(__dirname, '../..',f),"utf8")]));
+let checks=0;const groups={};
+function check(ok,group,msg){
+ checks++;groups[group]=(groups[group]||0)+1;
+ if(!ok)throw Error(group+": "+msg);
+}
+const a=src["aksoy_p257_264.tex"],b=src["aksoy_p265_271.tex"];
+check(src["aksoy_main.tex"].includes("\\input{aksoy_p257_264.tex}"),"source entry","BCT");
+check(src["aksoy_main.tex"].includes("\\input{aksoy_p265_271.tex}"),"source entry","Fatou/DCT");
+check(b.includes("\\input{aksoy_fatou_post8_gate06.tex}"),"source entry","Fatou");
+check(b.includes("\\input{aksoy_dct_crossproof_post8_gate06.tex}"),"source entry","DCT cross-proof");
+check(a.includes("\\liminf_{n\\to\\infty}f_n"),"strengthened Fatou","statement");
+check(src["aksoy_fatou_post8_gate06.tex"].includes("h_N(x)=\\min"),"Fatou mechanism","min of tail infima");
+check(src["aksoy_dct_crossproof_post8_gate06.tex"].includes("H_n=2g-|f_n-f|"),"DCT independent","L1 proof");
+check(b.includes("共同的满测度集合"),"a.e. subtleties","MCT");
+check(b.includes("变动的可积控制函数"),"a.e. subtleties","note 67");
+check(b.indexOf("引理 13 的证明")===-1,"source regression","old incomplete proof absent");
+check(src["aksoy_p257_264.tex"].includes("\\input{aksoy_positive_integral_post8_gate05.tex}"),"dependency","M05 positive first");
+check(a.includes("定理 116（有界收敛定理"),"dependency","BCT");
+check(b.indexOf("\\input{aksoy_fatou_post8_gate06.tex}")<b.indexOf("推论 24（单调收敛定理"),"dependency","Fatou before MCT");
+check(b.indexOf("推论 24（单调收敛定理")<b.indexOf("定理 118（控制收敛定理"),"dependency","MCT before DCT");
+for(const f of files){
+ const stack=[];
+ for(const m of src[f].matchAll(/\\(begin|end)\{([A-Za-z*]+)\}/g)){
+  if(m[1]==="begin")stack.push(m[2]);
+  else check(stack.pop()===m[2],"TeX environment pair",f);
+ }
+ check(stack.length===0,"TeX environment complete",f);
+}
+// Fatou with no pointwise limit: alternate left and right half intervals;
+// liminf is 0 a.e., while all integrals stay at 1/2.
+for(let j=0;j<2048;j++){
+ const x=(j+.5)/2048;
+ const even=x<.5?1:0,odd=x>=.5?1:0;
+ check(Math.min(even,odd)===0,"Fatou oscillating liminf",j);
+ check(even+odd===1,"Fatou alternating partitions",j);
+}
+for(let n=1;n<=1024;n++){
+ const I=1/(n+1),L=Math.pow(.875,n);
+ check(I>=0&&I<=1/n,"BCT finite support integral",n);
+ check(L<=Math.exp(-.125*n),"Egorov uniform tail",n);
+ const Gn=2/(1+1/(n*n));
+ check(Gn<=2&&Gn>=1,"DCT exact transform integral",n);
+ check((2-Gn)<=2/(n*n)+1e-14,"DCT L1 analytical upper bound",n);
+}
+// Rigorous example f_n(x)=e^{-|x|}cos(x/n) dominated by g=e^{-|x|}.
+// On finite grid test |fn-f| <= g*x²/(2n²), and approximate L1 inequality.
+const ns=[1,2,4,8,16,32,64];
+for(const n of ns){
+ let difference=0,upper=0;
+ const h=20/3000;
+ for(let i=0;i<3000;i++){
+  const x=-10+(i+.5)*h,g=Math.exp(-Math.abs(x));
+  const diff=g*Math.abs(Math.cos(x/n)-1),bound=g*x*x/(2*n*n);
+  check(diff<=bound+1e-14,"DCT pointwise L1 majorant",n+"/"+i);
+  difference+=diff*h;upper+=bound*h;
+ }
+ check(difference<=upper+1e-12&&difference<2/(n*n)+1e-6,
+       "DCT L1 integral error",n);
+}
+// BCT failure without common finite-measure support: translates of unit bump.
+// BCT/DCT failure without uniform bound or integrable domination:
+// n*1_(0,1/n), same L1 mass 1, converges to 0 pointwise.
+for(let n=1;n<=512;n++){
+ const movingSupport=n,spikeWidth=1/n,spikeHeight=n;
+ check(movingSupport===n,"BCT translated mass unchanged",n);
+ check(Math.abs(spikeWidth*spikeHeight-1)<1e-13,
+       "BCT absent uniform bound",n);
+ check(n>=1&&n<Infinity,"MCT infinite integral allowable",n);
+}
+for(let i=1;i<=2048;i++){
+ const x=i/2048;
+ let fn=0;
+ for(const n of [1,2,3,4,8,16,32,64,128,256,512]){
+  if(x>0&&x<1/n)fn=n;
+  check(Number.isFinite(fn),"spike numeric finite",i+"/"+n);
+ }
+}
+// Check nonnegative Fatou/MCT at +infinity through step truncations.
+for(let n=1;n<=800;n++){
+ check(n<=n+1,"MCT monotone integrals can diverge",n);
+ check(0<=1&&1<=Math.max(1,n),"Fatou extended nonnegative range",n);
+}
+console.log(JSON.stringify({pass:true,checks,groups,sourceFiles:files.length,
+ conclusions:["General Fatou liminf","a.e. MCT","independent DCT via Fatou and L1",
+ "BCT/DCT counterexamples"],
+ limitations:"Finite tests and source scans only; does not certify XeLaTeX or full English-Chinese matching"},null,2));
+~~~~~~
+<!-- AKSOY_ACTIVE_END qa_post8_math_gate06.js -->
+
+<a id="active-qa_post8_math_gate07"></a>
+
+## qa_post8_math_gate07.js
+
+<!-- AKSOY_ACTIVE_BEGIN qa_post8_math_gate07.js SHA 05d4eb3cc823c6186a92c55dc346dca9988a6e12 BYTES 4302 -->
+~~~~~~javascript
+#!/usr/bin/env node
+'use strict';
+require('./qa_aksoy_merged_sources.js').install(); // historical source boundaries, Git-SHA verified
+/* Aksoy post-eight math gate07: independent Node numeric checks and optional
+   TeX source scans. Run: node qa_post8_math_gate07.js [--numeric-only].
+   Numerical tests do not replace the universal TeX proofs or PDF build. */
+const fs=require('node:fs'),path=require('node:path');
+const groups={};let checks=0;
+function ck(ok,k,ctx){checks++;groups[k]=(groups[k]||0)+1;if(!ok)throw Error(k+' '+ctx)}
+const numericOnly=process.argv.includes('--numeric-only');
+if(!numericOnly){
+ const files=['aksoy_main.tex','aksoy_p257_264.tex','aksoy_p265_271.tex',
+ 'aksoy_l1_riesz_fischer_post8_gate07.tex','aksoy_l1_density_translation_post8_gate07.tex',
+ 'aksoy_measure_foundations_post8_gate05.tex','aksoy_fatou_post8_gate06.tex'];
+ const d=Object.fromEntries(files.map(f=>[f,fs.readFileSync(path.join(__dirname, '../..',f),'utf8')]));
+ ck(d['aksoy_main.tex'].includes('\\input{aksoy_p265_271.tex}'),'dependency','main');
+ ck(d['aksoy_p265_271.tex'].includes('\\input{aksoy_l1_riesz_fischer_post8_gate07.tex}'),'dependency','Riesz');
+ ck(d['aksoy_p265_271.tex'].includes('\\input{aksoy_l1_density_translation_post8_gate07.tex}'),'dependency','density');
+ ck(d['aksoy_p265_271.tex'].indexOf('定理 118（控制收敛定理')<d['aksoy_p265_271.tex'].indexOf('\\input{aksoy_l1_riesz_fischer_post8_gate07.tex}'),'dependency','MCT/DCT first');
+ ck(d['aksoy_l1_riesz_fischer_post8_gate07.tex'].includes('f_{n_{k+1}}-f_{n_k}'),'proof source','differences');
+ ck(d['aksoy_l1_density_translation_post8_gate07.tex'].includes('u_{\\delta,F}'),'proof source','compact bump');
+ for(const [file,src] of Object.entries(d)){
+  const stack=[];
+  for(const m of src.matchAll(/\\(begin|end)\{([A-Za-z*]+)\}/g)){
+   if(m[1]==='begin')stack.push(m[2]);else ck(stack.pop()===m[2],'TeX environment',file);
+  }
+  ck(stack.length===0,'TeX closed',file);
+ }
+}
+// A Cauchy sequence of finite sums of disjoint indicator functions.
+// f_n = sum_{k=1}^n 2^-k 1_[k,k+1); ||f-f_n||_1=2^-n.
+for(let n=1;n<=52;n++){
+ let mass=0;
+ for(let k=1;k<=n;k++)mass+=2**(-k);
+ ck(Math.abs(mass-(1-2**(-n)))<2e-14,'Riesz positive geometric',n);
+ ck(Math.abs((1-mass)-2**(-n))<2e-14,'Riesz L1 tail',n);
+}
+// An alternating Cauchy sequence (non-monotone pointwise sums).
+for(let n=1;n<=50;n++){
+ let sn=0;for(let k=1;k<=n;k++)sn+=(-1)**k*2**(-k);
+ ck(Math.abs(sn+1/3)<=2**(-n)/3+1e-14,'Riesz alternating subseries',n);
+}
+// Construct finite-valued, finite-support dyadic quantization of exp(-|x|).
+for(const N of [1,2,4,8,12,16]){
+ for(let j=0;j<1500;j++){
+  const x=-N+(2*N)*(j+.5)/1500, f=Math.exp(-Math.abs(x));
+  const s=2**(-N)*Math.floor(2**N*Math.min(f,N));
+  ck(s>=0&&s<=f+1e-15&&f-s<=2**(-N)+1e-14,'L1 dyadic simple',N+':'+j);
+ }
+ const bound=2*Math.exp(-N)+2*N*2**(-N);
+ ck(bound>0&&Number.isFinite(bound),'L1 simple analytic error bound',N);
+}
+// Closed-interval approximation and compactly supported tent envelope.
+function distance(x,segments){return Math.min(...segments.map(([a,b])=>x<a?a-x:x>b?x-b:0))}
+const segments=[[.21,.39],[.56,.88],[1.03,1.17]];
+for(const delta of [.08,.03,.01,.003]){
+ const lo=.05,hi=1.33,step=(hi-lo)/4000;let l1=0,l2=0;
+ for(let i=0;i<4000;i++){
+  const x=lo+(i+.5)*step;
+  const on=segments.some(([a,b])=>a<=x&&x<=b)?1:0;
+  const u=Math.max(0,1-distance(x,segments)/delta),e=Math.abs(u-on);
+  ck(e>=0&&e<=1+1e-13,'continuous interval bump bound',delta+':'+i);
+  l1+=step*e;l2+=step*e*e;
+ }
+ ck(l1<=2*segments.length*delta+1e-5,'Cc L1 interval bound',delta);
+ ck(l2<=2*segments.length*delta+1e-5,'Cc L2 interval bound',delta);
+}
+// Translation continuity for the compact tent h(x)=max(0,1-|x|).
+for(const t of [.5,.2,.1,.05,.02,.01,.005]){
+ let result=0;const step=4/6000;
+ for(let i=0;i<6000;i++){
+  const x=-2+(i+.5)*step;
+  const a=Math.max(0,1-Math.abs(x)),b=Math.max(0,1-Math.abs(x+t));
+  result+=step*Math.abs(a-b);
+  ck(Math.abs(a-b)<=t+1e-14,'translation Lipschitz local',t+':'+i);
+ }
+ ck(result<=(2+t)*t+1e-5,'L1 translation uniform support',t);
+}
+console.log(JSON.stringify({pass:true,assertions:checks,groups,mode:numericOnly?'numeric-only independent Node':'numeric plus actual TeX scan',disclaimer:'Not a XeLaTeX build or a universal mathematical proof'},null,2));
+~~~~~~
+<!-- AKSOY_ACTIVE_END qa_post8_math_gate07.js -->
+
+<a id="active-qa_post8_math_gate08"></a>
+
+## qa_post8_math_gate08.js
+
+<!-- AKSOY_ACTIVE_BEGIN qa_post8_math_gate08.js SHA e0c9e07ce65f72db0c97636827e9e3d25c978c18 BYTES 2190 -->
+~~~~~~javascript
+#!/usr/bin/env node
+'use strict';
+let n=0;const groups={};
+function check(ok,k,msg){n++;groups[k]=(groups[k]||0)+1;if(!ok)throw Error(k+': '+msg)}
+function simpson(fn,a,b,N=4000){const h=(b-a)/N;let v=fn(a)+fn(b);for(let i=1;i<N;i++)v+=(i%2?4:2)*fn(a+i*h);return h*v/3}
+for(const a of [.3,.6,1,2,3])for(let j=0;j<=60;j++){
+ const x=-3+j/10,fa=Math.exp(-a*x*x);
+ const without2pi=simpson(xi=>Math.sqrt(Math.PI/a)*Math.exp(-xi*xi/(4*a))*Math.cos(xi*x)/(2*Math.PI),-18,18,5000);
+ const with2pi=simpson(xi=>Math.sqrt(Math.PI/a)*Math.exp(-Math.PI*Math.PI*xi*xi/a)*Math.cos(2*Math.PI*xi*x),-5,5,5000);
+ check(Math.abs(without2pi-fa)<3e-5,'Fourier inverse standard',a+':'+x);
+ check(Math.abs(with2pi-fa)<3e-5,'Fourier inverse 2pi',a+':'+x);
+}
+for(const a of [.4,1,2])for(const b of [.6,1.4,3])for(let j=0;j<=40;j++){
+ const x=-4+j/5,answer=Math.sqrt(Math.PI/(a+b))*Math.exp(-a*b*x*x/(a+b));
+ const c=simpson(y=>Math.exp(-a*y*y-b*(x-y)*(x-y)),-12,12,5000);
+ check(Math.abs(c-answer)<2e-8,'L1 convolution Gaussian',a+':'+b+':'+x);
+ const xi=x,truth=Math.PI/Math.sqrt(a*b)*Math.exp(-xi*xi*(1/a+1/b)/4);
+ const product=simpson(y=>Math.sqrt(Math.PI/(a+b))*Math.exp(-a*b*y*y/(a+b))*Math.cos(xi*y),-12,12,5000);
+ check(Math.abs(product-truth)<2e-8,'convolution product formula',a+':'+b+':'+xi);
+}
+for(let i=0;i<=800;i++){
+ const a=-4+i/100,F=Math.sqrt(Math.PI)*Math.exp(-a*a/4),h=1e-4;
+ const derivative=(Math.sqrt(Math.PI)*Math.exp(-((a+h)**2)/4)-Math.sqrt(Math.PI)*Math.exp(-((a-h)**2)/4))/(2*h);
+ check(Math.abs(derivative+a*F/2)<4e-9,'dominated differentiation',a);
+}
+for(let i=0;i<2000;i++){
+ const lambda=1+i/8,delta=.5+i/6000;
+ const oscillation=2*Math.abs(Math.sin(lambda*delta/2))/lambda;
+ check(oscillation<=2/lambda+1e-14,'L1 Riemann Lebesgue',i);
+}
+for(let j=-2000;j<=2000;j++){
+ const t=j/10000;if(t===0)continue;
+ const mass1=Math.sign(t)*Math.abs(t)/Math.abs(t);
+ const mass2=(t/Math.abs(t))*Math.abs(t);
+ check(mass1===Math.sign(t),'pulse discontinuity counterexample',j);
+ check(Math.abs(mass2-t)<1e-15,'pulse differentiation counterexample',j);
+}
+console.log(JSON.stringify({passed:true,checks:n,groups,node:process.version,mode:'independent Node numeric; no full TeX build'},null,2));
+~~~~~~
+<!-- AKSOY_ACTIVE_END qa_post8_math_gate08.js -->
+
+<a id="active-qa_post8_math_gate09"></a>
+
+## qa_post8_math_gate09.js
+
+<!-- AKSOY_ACTIVE_BEGIN qa_post8_math_gate09.js SHA dca79e9f072b9bab48f8ba4afea81562f07ca650 BYTES 3054 -->
+~~~~~~javascript
+#!/usr/bin/env node
+'use strict';
+// Aksoy post-8 M09: standalone numerical checks only. No TeX compilation.
+const groups={};let assertions=0;
+function check(ok,k,label){assertions++;groups[k]=(groups[k]||0)+1;if(!ok)throw Error(k+': '+label)}
+function integral(fn,a,b,N=2000){const dx=(b-a)/N;let z=fn(a)+fn(b);for(let i=1;i<N;i++)z+=(i%2?4:2)*fn(a+i*dx);return z*dx/3;}
+// Frequency derivatives: f_a=e^{-ax^2}, hat f=sqrt(pi/a)e^{-xi^2/(4a)}.
+for(const a of [.45,1,2.5])for(let j=0;j<=80;j++){
+ const xi=-4+j/10,hat=Math.sqrt(Math.PI/a)*Math.exp(-xi*xi/(4*a));
+ const derivative=integral(x=>-x*Math.exp(-a*x*x)*Math.sin(xi*x),-10,10);
+ check(Math.abs(derivative+xi*hat/(2*a))<2e-8,'weighted Fourier derivative',a+':'+xi);
+ const momentBound=integral(x=>Math.abs(x)*Math.exp(-a*x*x),-10,10);
+ check(Math.abs(derivative)<=momentBound+1e-9,'weighted moment bound',a+':'+xi);
+}
+// Spatial derivatives and their Fourier multipliers, both first and second order.
+for(const a of [.5,1.4,2.2])for(let j=0;j<=80;j++){
+ const xi=-4+j/10,hat=Math.sqrt(Math.PI/a)*Math.exp(-xi*xi/(4*a));
+ const sinePart=integral(x=>2*a*x*Math.exp(-a*x*x)*Math.sin(xi*x),-10,10);
+ const cosinePart=integral(x=>(4*a*a*x*x-2*a)*Math.exp(-a*x*x)*Math.cos(xi*x),-10,10);
+ check(Math.abs(sinePart-xi*hat)<2e-8,'physical first derivative',a+':'+xi);
+ check(Math.abs(cosinePart+xi*xi*hat)<2e-8,'physical second derivative',a+':'+xi);
+}
+// f=1/(1+x^2) in L1 but xf not in L1: its even Fourier transform has a cusp at zero.
+for(const h of [.25,.125,.0625,.03125,.015625,.0078125]){
+ const rightSlope=2*integral(u=>(Math.cos(u)-1)/(h*h+u*u),0,100,20000);
+ check(rightSlope<-.8&&rightSlope>-4,'moment-free cusp right slope',h+':'+rightSlope);
+ check((-rightSlope)>0,'moment-free cusp left slope',h);
+}
+// Fourier L1-to-C0: Gaussian and interval indicator Fourier decay.
+for(let j=1;j<=1500;j++){
+ const xi=1+j/20,gauss=Math.sqrt(Math.PI)*Math.exp(-xi*xi/4);
+ check(gauss<=Math.sqrt(Math.PI)+1e-12,'C0 bounded transform',xi);
+ const indicator=Math.abs(2*Math.sin(xi/2)/xi);
+ check(indicator<=2/xi+1e-14,'Riemann Lebesgue interval transform',xi);
+}
+// Gaussian convolution derivative: f=e^{-a*x^2}, g=e^{-b*x^2}.
+for(const a of [.3,.8,1.6])for(const b of [.4,1.2,2.3])for(let j=0;j<=60;j++){
+ const x=-3+j/10,alpha=a*b/(a+b),C=Math.sqrt(Math.PI/(a+b));
+ const convDerivative=integral(y=>-2*a*(x-y)*Math.exp(-a*(x-y)**2-b*y*y),-12,12,4000);
+ const predicted=-2*alpha*x*C*Math.exp(-alpha*x*x);
+ check(Math.abs(convDerivative-predicted)<2e-8,'derivative under convolution',a+':'+b+':'+x);
+}
+// A.e. derivative of 1_[0,1] is zero, but Fourier multiplier is nonzero.
+for(let i=1;i<=1200;i++){
+ const xi=i/100;
+ const multiplierMagnitude=2*Math.abs(Math.sin(xi/2));
+ const trueTransformMagnitude=2*Math.abs(Math.sin(xi/2)/xi);
+ check(Math.abs(multiplierMagnitude-xi*trueTransformMagnitude)<1e-12,'jump derivative counterexample',xi);
+}
+console.log(JSON.stringify({pass:true,assertions,groups,node:process.version,note:'Independent Node numerical regression; TeX/full book compile not run'},null,2));
+~~~~~~
+<!-- AKSOY_ACTIVE_END qa_post8_math_gate09.js -->
+
+<a id="active-qa_post8_math_gate10"></a>
+
+## qa_post8_math_gate10.js
+
+<!-- AKSOY_ACTIVE_BEGIN qa_post8_math_gate10.js SHA 56d68b2ff18d805b88443f1f0c198b066b6d14dd BYTES 3396 -->
+~~~~~~javascript
+#!/usr/bin/env node
+'use strict';
+/* Aksoy post8 gate10 mathematical numeric regression, standalone Node 22.
+ * No TeX compilation or universal mathematical proof is implied. */
+let count=0;const groups={};
+function ck(cond,key,label){count++;groups[key]=(groups[key]||0)+1;if(!cond)throw Error(key+': '+label)}
+function simpson(fn,a,b,N=4000){
+ const step=(b-a)/N;let s=fn(a)+fn(b);
+ for(let i=1;i<N;i++)s+=(i%2?4:2)*fn(a+i*step);
+ return s*step/3;
+}
+function gauss(eps,y){return Math.exp(-((y/eps)**2))/(Math.sqrt(Math.PI)*eps)}
+function smoothedStep(eps,x){return simpson(t=>gauss(eps,x-t),0,1,20000)}
+function spectralStep(eps,x){
+ // Real part of exp(ix xi)*hat[1_(0,1)](xi).
+ return simpson(xi=>{
+ const sinc=xi===0?1:2*Math.sin(xi/2)/xi;
+ return sinc*Math.cos(xi*(x-.5))*Math.exp(-eps*eps*xi*xi/4);
+ },-400,400,24000)/(2*Math.PI);
+}
+// Both sides of Gaussian inversion, midpoint at genuine jumps and single-point invariance.
+for(const eps of [.6,.3,.15,.075,.0375]){
+ for(const x of [-.5,0,.25,.5,.75,1,1.5]){
+  const spatial=smoothedStep(eps,x),spectral=spectralStep(eps,x);
+  ck(Math.abs(spatial-spectral)<2e-6,'Abel real/frequency equality',eps+':'+x);
+  ck(spatial>=-1e-12&&spatial<=1+1e-12,'positive Abel approximate identity',eps+':'+x);
+ }
+}
+for(const eps of [.15,.075,.0375,.01875]){
+ for(const x of [0,1]){
+  const v=smoothedStep(eps,x);
+  ck(Math.abs(v-.5)<2e-6,'Abel jump midpoint',eps+':'+x);
+ }
+ ck(Math.abs(smoothedStep(eps,.5)-1)<.001,'Abel continuity point',eps);
+ ck(smoothedStep(eps,-.5)<.001,'Abel outside interval',eps);
+}
+// Parseval and real/complex coefficient normalization.
+for(let j=0;j<180;j++){
+ const a=(j%17-8)/6,b=(j%13-6)/5,c=(j%11-5)/4,d=(j%7-3)/3;
+ const f=x=>a+b*Math.cos(x)+c*Math.sin(2*x)+d*Math.cos(3*x);
+ const energy=simpson(x=>f(x)**2,-Math.PI,Math.PI,2048)/(2*Math.PI);
+ const coef=a*a+(b*b+c*c+d*d)/2;
+ ck(Math.abs(energy-coef)<2e-12,'Parseval real orthogonal harmonics',j);
+ // Finite projection at frequencies <=1: residual sin2 and cos3.
+ const trunc=simpson(x=>(f(x)-a-b*Math.cos(x))**2,-Math.PI,Math.PI,2048)/(2*Math.PI);
+ ck(Math.abs(trunc-(c*c+d*d)/2)<2e-12,'L2 projection energy identity',j);
+}
+// Complex Fourier coefficients for f(x)=3+e^{ix}+2i e^{-2ix}.
+const energy=simpson(x=>{
+ const real=3+Math.cos(x)+2*Math.sin(2*x);
+ const imag=Math.sin(x)+2*Math.cos(2*x);
+ return real*real+imag*imag;
+},-Math.PI,Math.PI,4096)/(2*Math.PI);
+ck(Math.abs(energy-14)<1e-12,'complex Parseval normalization','3+exp(ix)+2i exp(-2ix)');
+let rhs=Math.PI*Math.PI/2;
+for(let k=1;k<=5001;k+=2)rhs+=16/(Math.PI*Math.PI*k**4);
+ck(Math.abs(rhs-2*Math.PI*Math.PI/3)<1e-11,'Parseval absolute value coefficients','|x|');
+// For square-wave Fourier energy, finite truncations stay <= exact L2 norm and tend to it.
+let sq=0;
+for(let k=1;k<=5001;k+=2){
+ sq+=16/(Math.PI*Math.PI*k*k);
+ ck(sq<=2+1e-11,'Bessel bound square wave',k);
+}
+ck(Math.abs(sq-2)<.002,'Parseval square wave limit',sq);
+// Standard orthogonality of periodic complex frequencies.
+for(let n=-24;n<=24;n++)for(let m=-24;m<=24;m++){
+ const frequency=n-m;
+ const real=frequency===0?1:simpson(x=>Math.cos(frequency*x),-Math.PI,Math.PI,1024)/(2*Math.PI);
+ ck(Math.abs(real-(frequency===0?1:0))<2e-12,'complex exponential orthogonality',n+':'+m);
+}
+console.log(JSON.stringify({pass:true,assertions:count,groups,node:process.version,limitations:'Finite mathematical checks; no XeLaTeX build'},null,2));
+~~~~~~
+<!-- AKSOY_ACTIVE_END qa_post8_math_gate10.js -->
+
+<a id="active-qa_post8_math_gate11"></a>
+
+## qa_post8_math_gate11.js
+
+<!-- AKSOY_ACTIVE_BEGIN qa_post8_math_gate11.js SHA b62857da5817f551124fdd65a60c67f9b28991a5 BYTES 3965 -->
+~~~~~~javascript
+#!/usr/bin/env node
+"use strict";
+/* Aksoy post-eight M11: real-line L2 Plancherel and convolution regression.
+   Run node qa_post8_math_gate11.js.
+   Finite numerical tests do not replace the TeX proofs or full PDF build. */
+let assertions = 0;
+const groups = {};
+function ck(ok, group, detail) {
+  assertions++; groups[group] = (groups[group] || 0) + 1;
+  if (!ok) throw Error(group + ": " + detail);
+}
+function simpson(fn, low, high, n = 2400) {
+  const dx = (high-low)/n;
+  let sum = fn(low) + fn(high);
+  for (let i=1; i<n; i++) sum += (i%2 ? 4 : 2)*fn(low+i*dx);
+  return sum*dx/3;
+}
+const PI = Math.PI;
+for (const a of [.35, .7, 1.3, 2.4, 4]) {
+  const energySpace = simpson(x => Math.exp(-2*a*x*x), -14, 14);
+  const energyFrequency = simpson(xi => (PI/a)*Math.exp(-xi*xi/(2*a)), -24, 24);
+  ck(Math.abs(energyFrequency - 2*PI*energySpace)<1e-9,
+      "Plancherel 2pi", a);
+  ck(Math.abs(energySpace-Math.sqrt(PI/(2*a)))<1e-9,
+      "L2 Gaussian norm", a);
+}
+for (const a of [.5,1.2,2.5]) for (const b of [.4,1.4,2.2]) {
+  const innerPhysical = simpson(x => Math.exp(-(a+b)*x*x), -12, 12);
+  const innerFreq = simpson(xi => PI/Math.sqrt(a*b) *
+      Math.exp(-xi*xi*(1/a+1/b)/4), -30, 30);
+  ck(Math.abs(innerFreq-2*PI*innerPhysical)<1e-9,
+      "Plancherel polarization", a+":"+b);
+}
+for (const R of [2,4,6,10]) {
+  // Compare actual spatial energy with spectral tail using independent
+  // Simpson integrals: f(x)=exp(-x^2), hat f=sqrt(pi)*exp(-xi^2/4).
+  // The finite window x in [-25,25] necessarily misses a positive tail.
+  const invCut = x=>simpson(xi=>Math.sqrt(PI)*Math.exp(-xi*xi/4)*
+      Math.cos(xi*x)/(2*PI),-R,R,1000);
+  const frequencyTail=simpson(xi=>Math.exp(-xi*xi/2),R,20,2000);
+  const expectedEnergy=Math.sqrt(PI/2)-frequencyTail;
+  const directSpatialEnergy=simpson(x=>invCut(x)**2,-25,25,1000);
+  ck(Math.abs(directSpatialEnergy-expectedEnergy)<(R===2?.003:.00005),
+      "independent spectral projection L2 energy",R);
+  ck(directSpatialEnergy<=expectedEnergy+1e-7,
+      "finite-window energy bound",R);
+  const missingAtZero=1-invCut(0);
+  const gaussTail=simpson(xi=>Math.exp(-xi*xi/4),R,20,2000)/Math.sqrt(PI);
+  ck(Math.abs(missingAtZero-gaussTail)<1e-9,
+      "independent Gaussian inverse at origin",R);
+  for (let j=0;j<=24;j++) {
+    const x=-3+j/4;
+    const inverse=simpson(xi => Math.sqrt(PI)*Math.exp(-xi*xi/4) *
+      Math.cos(xi*x)/(2*PI), -R,R,3000);
+    const f=Math.exp(-x*x);
+    ck(Math.abs(inverse-f)<Math.max(.2, 1.5*Math.exp(-R*R/4)),
+       "truncated L2 inverse example", R+":"+x);
+  }
+}
+for (const a of [.4,1,2]) for (const b of [.6,1.3,2.6]) {
+  const c=Math.sqrt(PI/(a+b));
+  const d=a*b/(a+b);
+  for (let j=0;j<=20;j++) {
+    const x=-3+j*.3;
+    const h=c*Math.exp(-d*x*x);
+    const inverse=simpson(xi=> PI/Math.sqrt(a*b) *
+      Math.exp(-xi*xi*(1/a+1/b)/4)*Math.cos(xi*x)/(2*PI),-24,24,2400);
+    ck(Math.abs(inverse-h)<2e-8,"L2*L2 inverse product",a+":"+b+":"+x);
+    ck(h<=Math.pow(PI/(2*a), .25)*Math.pow(PI/(2*b), .25)+1e-12,
+       "L2 convolution Cauchy Schwarz",a+":"+b+":"+x);
+  }
+}
+for (const p of [.55,.65,.75,.9,1]) {
+  const exactNorm = 2/(2*p-1);
+  const normNum = 2*simpson(x=>(1+x)**(-2*p),0,20000,40000);
+  const tail=2*(1+20000)**(1-2*p)/(2*p-1);
+  ck(Math.abs(normNum+tail-exactNorm)<.02,"L2 but not L1 power",p);
+  const l1Trunc = 2*simpson(x=>(1+x)**(-p),0,100,4000);
+  const analyticTrunc=T=>p===1 ? 2*Math.log1p(T) :
+    2*Math.expm1((1-p)*Math.log1p(T))/(1-p);
+  ck(Math.abs(l1Trunc-analyticTrunc(100))<1e-6,
+      "L1 truncated primitive vs independent quadrature",p);
+  ck(analyticTrunc(1e8)>analyticTrunc(1e4) &&
+     analyticTrunc(1e4)>analyticTrunc(100),
+      "L1 divergent truncation growth",p);
+  ck(Math.abs(exactNorm-2/(2*p-1))<1e-14,
+      "L2 self-convolution at the origin",p);
+}
+console.log(JSON.stringify({
+  pass:true, assertions, groups, node:process.version,
+  disclaimer:"Numerical validation only; full XeLaTeX manuscript build not performed"
+},null,2));
+~~~~~~
+<!-- AKSOY_ACTIVE_END qa_post8_math_gate11.js -->

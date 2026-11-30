@@ -89,6 +89,23 @@ def main() -> None:
         assert canonical.is_file(), f"Missing canonical source: {canonical}"
         if not canonical.stem.endswith("_sections"):
             assert blob_sha(canonical.read_bytes()) == item["original_sha"], item["path"]
+    shared = M["exact_shared_files"]
+    assert len(shared) == 7
+    for item in shared:
+        assert not source_path(item["path"]).exists(), item["path"]
+        canonical = source_path(item["canonical"])
+        raw = canonical.read_bytes()
+        assert len(raw) == item["size"] and blob_sha(raw) == item["sha"], item["path"]
+        edition = item["path"].split("/")[0]
+        if item["path"].endswith(".tex"):
+            assert "../" + item["canonical"] in inputs(ROOT / edition / "content.tex")
+        else:
+            masters = list((ROOT / edition).glob("数学分析中的问题与定理*.tex"))
+            assert len(masters) == 1
+            command = "cover" if item["path"].endswith(".jpg") else "logo"
+            expected = "\\" + command + "{../" + item["canonical"] + "}"
+            assert expected in masters[0].read_text(encoding="utf-8"), item["path"]
+    print("PASS: 7 exact shared chapter/image copies removed; canonical SHA and live paths verified.")
     refs_all = check_driver("合订本", 21)
     assert refs_all[0] == "chapters/frontmatter-combined.tex", refs_all[0]
     for old in ("frontmatter", "translator", "preface"):
