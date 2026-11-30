@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from collections import Counter
 import csv
+import hashlib
+from functools import lru_cache
 from pathlib import Path
 import re
 
@@ -20,6 +22,86 @@ BATCHES = [(i, 64 + (i - 2) * 63, min(938, 64 + (i - 1) * 63 - 1))
            for i in range(2, 16)]
 
 
+CHAPTER_BUNDLES = {
+    "analysis": (
+        ("01-05.tex", (
+            ("01.tex", "8aeaa5c43e374ddca19b7b27b93ff55fb82791cd", 94709),
+            ("02.tex", "484f16db8baaa2b4ef6d5a3fe79213ebe56a5872", 48663),
+            ("03.tex", "9693c8b504af69c0fb7c3ae37008520444b4ce7c", 80971),
+            ("04.tex", "052ec7480de7d9adf704db3a4c0001b3f1431286", 111240),
+            ("05.tex", "34d5eb7ddd047efb025adbf8b5ff263467bd26ae", 88384),
+        )),
+        ("06-10.tex", (
+            ("06.tex", "6a89f4df7e71e74ae76b96cf2ba47c74f7edcfb5", 15553),
+            ("07.tex", "fcdba61876028af5a07068233d6edaa498003f98", 195872),
+            ("08.tex", "eb2c3c02596a19578a2413c017040dbf25b99a18", 53777),
+            ("09.tex", "ef1905a1815ad173e17557976f2e5499e0602a26", 125997),
+            ("10.tex", "3be4ba12fc30d1760253f2b79e85a0c367ec5c14", 135019),
+        )),
+        ("11-15.tex", (
+            ("11.tex", "6ac368e3a250b8fa982f4b762524b880da53e911", 58526),
+            ("12.tex", "cab75082baa2b506181c2dc93ed376fc4a32d15a", 35467),
+            ("13.tex", "1b75fa1cc90b8311f857dd2bdf739a3b562c8e8e", 18558),
+            ("14.tex", "12eca9e0f16f8223ea326aaf9a24e5341fe77e35", 80421),
+            ("15.tex", "46286b62d745743493c1314daab14edb753d9995", 76589),
+        )),
+        ("16-20.tex", (
+            ("16.tex", "f57f634381daf1f7da2a73e3709a504262071c9d", 32395),
+            ("17.tex", "0a4cfee24de9512e1a7e0f0487ca3ce5d569bc58", 134117),
+            ("18.tex", "923350de547cc0278b8b9826f60aff6cb4cb5929", 76626),
+            ("19.tex", "d2164dabfc5ec78ddcc1a6cbf953d704d381aa5b", 87780),
+            ("20.tex", "03309e665a353ac3d83582a008f59a90babce7b4", 125662),
+        )),
+    ),
+    "algebra": (
+        ("01-05.tex", (
+            ("01.tex", "a376be88c6879d72e71ae2c2c24fd099fff15e05", 49780),
+            ("02.tex", "dcf30f6450ac8db9447b41b0c3c8452577d9f017", 38741),
+            ("03.tex", "a2a3e6d72222add7adb270b369ccdeebed93f5f9", 47402),
+            ("04.tex", "44dd451b5188f70ab0296d5406bc71de4e7a9ce0", 38244),
+            ("05.tex", "97872e6e002a4f283efd7f4ae7f97f229e1e1267", 45311),
+        )),
+        ("06-10.tex", (
+            ("06.tex", "d41584aebb66ab5686e70f83acde3c9bad4ece28", 29635),
+            ("07.tex", "392381932e26d7b931be4dd8bcca615eee1b2abd", 51594),
+            ("08.tex", "7a7d3ef1212d3501430053a3515e116b7c46d4bf", 79356),
+            ("09.tex", "42e8e2116d1541f060878c1c95526d9221e7a43c", 48356),
+            ("10.tex", "348ac6acafdabe0077499361a720e4ec639017dd", 43098),
+        )),
+    ),
+}
+
+@lru_cache(maxsize=2)
+def chapter_sources(subject: str) -> dict[str, str]:
+    """Recover and verify logical chapters directly from active TeX bundles."""
+    folder = EXAMS / "chapters" / subject
+    result = {}
+    for bundle, parts in CHAPTER_BUNDLES[subject]:
+        raw = (folder / bundle).read_bytes()
+        cursor = 0
+        for name, sha, size in parts:
+            begin = f"% === BEGIN EXAM CHAPTER {name} SHA {sha} BYTES {size} ===\n".encode()
+            end = f"% === END EXAM CHAPTER {name} ===\n".encode()
+            assert raw.count(begin) == raw.count(end) == 1, (subject, name)
+            offset = raw.index(begin, cursor)
+            if cursor:
+                assert offset == cursor, (subject, name, "unexpected extra source")
+            else:
+                assert all(not line or line.startswith(b"%") for line in raw[:offset].splitlines())
+            start = offset + len(begin)
+            original = raw[start:start + size]
+            assert len(original) == size and original.endswith(b"\n"), name
+            assert raw[start+size:start+size+len(end)] == end, name
+            assert hashlib.sha1(b"blob " + str(size).encode() + b"\0" + original).hexdigest() == sha, name
+            assert not (folder / name).exists() and name[:-4] not in result, name
+            result[name[:-4]] = original.decode("utf-8")
+            cursor = start + size + len(end)
+        assert cursor == len(raw), bundle
+    count = 20 if subject == "analysis" else 10
+    assert list(result) == [f"{i:02d}" for i in range(1, count + 1)]
+    return result
+
+
 def check_exams() -> tuple[int, int]:
     chapter_label_map: dict[str, tuple[str, str]] = {}
     totals = Counter()
@@ -28,13 +110,11 @@ def check_exams() -> tuple[int, int]:
         all_inputs = INPUT.findall(master)
         assert all_inputs.count('shared-preamble.tex') == 1, subject
         chapter_inputs = [name for name in all_inputs if name.startswith('chapters/')]
-        expect = [f"chapters/{subject}/{n:02d}.tex" for n in range(1, count + 1)]
+        expect = [f"chapters/{subject}/{bundle}" for bundle, _ in CHAPTER_BUNDLES[subject]]
         expect.append(f"chapters/{subject}/{'21' if subject == 'analysis' else '11'}-original.tex")
         assert chapter_inputs == expect, (subject, "out-of-order/missing chapter inputs")
         assert master.count(r"\begin{document}") == master.count(r"\end{document}") == 1
-        for n in range(1, count + 1):
-            chapter = f"{n:02d}"
-            data = (EXAMS / "chapters" / subject / f"{chapter}.tex").read_text(encoding="utf8")
+        for chapter, data in chapter_sources(subject).items():
             assert data.count(r"\chapter{") == 1, (subject, chapter, "unexpected main headings")
             labels = PROBLEM.findall(data)
             for env in ("examproblem", "examsolution"):
@@ -116,7 +196,7 @@ def check_zju_2007_recovery() -> None:
         id_ = f"forum:zju:2007:analysis:{n}"
         assert rows[id_]["discipline"] == "analysis"
         chapter = rows[id_]["chapter"]
-        data = (EXAMS / "chapters" / "analysis" / f"{chapter}.tex").read_text(encoding="utf8")
+        data = chapter_sources("analysis")[chapter]
         assert data.count(r"\begin{examproblem}{" + id_ + "}") == 1
         assert rows[id_]["original_file"] == (
             "forum-zju-2007-analysis-01-04.tex" if n <= 4
@@ -135,10 +215,10 @@ def check_compact_layout() -> None:
     for subject, count in (("analysis", 20), ("algebra", 10)):
         folder = EXAMS / "chapters" / subject
         actual = {p.name for p in folder.glob("*.tex")}
-        expected = {f"{i:02d}.tex" for i in range(1, count + 1)}
+        expected = {name for name, _ in CHAPTER_BUNDLES[subject]}
         expected.add(f"{count + 1:02d}-original.tex")
         assert actual == expected, (subject, "unexpected chapter files", actual ^ expected)
-    print("PASS compact layout: 3 root TeX entries, 30 source chapters, 2 separate exercise sets")
+    print("PASS compact layout: 3 root TeX entries, six source bundles covering 30 logical chapters, 2 separate exercise sets")
 
 
 if __name__ == "__main__":

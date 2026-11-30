@@ -36,3 +36,5 @@
 ## 可恢复的历史记录
 
 为精简活跃文档，已删除本页逐小时追加的旧累计章节。完整旧版参见 [精简前备份分支](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-simplify-2026-11-22/exams/graduate-entrance-problems/PROGRESS.md)，各批原页审计仍保留在 `docs/`。
+
+2026-11-30：30个既有专题归为6份连续正文，净减24文件；30章原SHA及3,003题来源映射回读验证一致。未增加题目或重计数学质检。两份独立编译主稿保留，实际编译仍待验收。

@@ -8,9 +8,9 @@
 
 | 类别 | 工程数 | 跟踪文件数 |
 | --- | ---: | ---: |
-| 中文习题与解题书稿 | 7 | 165 |
+| 中文习题与解题书稿 | 7 | 162 |
 | 中文教材及待重构原件 | 3 | 43 |
-| 考研与高校真题 | 5 | 95 |
+| 考研与高校真题 | 5 | 71 |
 | 专题、图谱与竞赛 | 5 | 30 |
 | 外文译著：分析教材与理论 | 10 | 275 |
 | 外文译著：习题、解题与口试 | 10 | 161 |
@@ -25,7 +25,7 @@
 | [高等数学补充练习](../books/calculus-reference-exercises/) | [书目说明](../books/calculus-reference-exercises/README.md) · [主稿](../books/calculus-reference-exercises/main.tex) | 见书目说明；未独立核验 | 5 |
 | [周民强《数学分析习题演练》（三册）](../books/exercise-drills/) | [书目说明](../books/exercise-drills/README.md) · [vol1](../books/exercise-drills/vol1/main.tex) · [vol2](../books/exercise-drills/vol2/main.tex) · [vol3](../books/exercise-drills/vol3/main.tex) | [PROGRESS.md](../books/exercise-drills/PROGRESS.md) · [ERRATA.md](../books/exercise-drills/ERRATA.md) | 73 |
 | [钱吉林等《数学分析题解精粹》](../books/problem-solving-essence/) | [书目说明](../books/problem-solving-essence/README.md) · [主稿](../books/problem-solving-essence/main.tex) · [PDF](../books/problem-solving-essence/solutions.pdf) | [PROGRESS.md](../books/problem-solving-essence/PROGRESS.md) · [ERRATA.md](../books/problem-solving-essence/ERRATA.md) · [质检档案](../books/problem-solving-essence/qa/) | 24 |
-| [林源渠、方企勤《数学分析解题指南》](../books/problem-solving-guide/) | [书目说明](../books/problem-solving-guide/README.md) · [主稿](../books/problem-solving-guide/main.tex) · [PDF](../books/problem-solving-guide/solutions.pdf) | [PROGRESS.md](../books/problem-solving-guide/PROGRESS.md) · [ERRATA.md](../books/problem-solving-guide/ERRATA.md) · [质检档案](../books/problem-solving-guide/qa/) | 19 |
+| [林源渠、方企勤《数学分析解题指南》](../books/problem-solving-guide/) | [书目说明](../books/problem-solving-guide/README.md) · [主稿](../books/problem-solving-guide/main.tex) · [PDF](../books/problem-solving-guide/solutions.pdf) | [PROGRESS.md](../books/problem-solving-guide/PROGRESS.md) · [ERRATA.md](../books/problem-solving-guide/ERRATA.md) · [质检档案](../books/problem-solving-guide/qa/) | 16 |
 | [薛春华、徐森林《数学分析精选习题全解》（上下册）](../books/selected-exercises-solutions/) | [书目说明](../books/selected-exercises-solutions/README.md) · [lower](../books/selected-exercises-solutions/lower/main.tex) · [upper](../books/selected-exercises-solutions/upper/main.tex) | [PROGRESS.md](../books/selected-exercises-solutions/PROGRESS.md) · [ERRATA.md](../books/selected-exercises-solutions/ERRATA.md) · [质检档案](../books/selected-exercises-solutions/qa/) | 24 |
 | [裴礼文《数学分析中的典型问题与方法》](../books/typical-problems-methods/) | [书目说明](../books/typical-problems-methods/README.md) · [主稿](../books/typical-problems-methods/main.tex) · [PDF](../books/typical-problems-methods/solutions.pdf) | [PROGRESS.md](../books/typical-problems-methods/PROGRESS.md) · [ERRATA.md](../books/typical-problems-methods/ERRATA.md) · [质检档案](../books/typical-problems-methods/qa/) | 16 |
 
@@ -43,7 +43,7 @@
 | --- | --- | --- | ---: |
 | [梁志清等《研究生入学考试数学分析真题集解》（三册）](../exams/liang-math-analysis-exam-solutions/) | [首批主稿](../exams/liang-math-analysis-exam-solutions/main.tex) | [来源、进度及勘误](../exams/liang-math-analysis-exam-solutions/README.md) · 缺201–400页、未终验 | 7 |
 | [复旦大学微积分 A I（2026期中）](../exams/fudan-calculus-midterm-2026/) | [书目说明](../exams/fudan-calculus-midterm-2026/README.md) | 见书目说明；未独立核验 | 5 |
-| [考研数学分析与高等代数真题及解析](../exams/graduate-entrance-problems/) | [书目说明](../exams/graduate-entrance-problems/README.md) · [algebra.tex](../exams/graduate-entrance-problems/algebra.tex) · [analysis.tex](../exams/graduate-entrance-problems/analysis.tex) | [PROGRESS.md](../exams/graduate-entrance-problems/PROGRESS.md) · [ERRATA.md](../exams/graduate-entrance-problems/ERRATA.md) | 41 |
+| [考研数学分析与高等代数真题及解析](../exams/graduate-entrance-problems/) | [书目说明](../exams/graduate-entrance-problems/README.md) · [algebra.tex](../exams/graduate-entrance-problems/algebra.tex) · [analysis.tex](../exams/graduate-entrance-problems/analysis.tex) | [PROGRESS.md](../exams/graduate-entrance-problems/PROGRESS.md) · [ERRATA.md](../exams/graduate-entrance-problems/ERRATA.md) | 17 |
 | [高校微积分与数学分析试卷](../exams/pku-thu-calculus/) | [书目说明](../exams/pku-thu-calculus/README.md) · [book](../exams/pku-thu-calculus/book/main.tex) | 见书目说明；未独立核验 | 30 |
 | [高等数学与微积分课程作业](../exams/pku-thu-coursework/) | [书目说明](../exams/pku-thu-coursework/README.md) · [book](../exams/pku-thu-coursework/book/main.tex) | 见书目说明；未独立核验 | 12 |
 

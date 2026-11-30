@@ -6,8 +6,8 @@
 
 | 学科 | 编译主稿 | 专题章节 | make目标 |
 |---|---|---|---|
-| 数学分析 | [analysis.tex](analysis.tex) | [20个分析章节](chapters/analysis/) | graduate-entrance-analysis |
-| 高等代数 | [algebra.tex](algebra.tex) | [10个代数章节](chapters/algebra/) | graduate-entrance-algebra |
+| 数学分析 | [analysis.tex](analysis.tex) | [4份正文合订文件（20章）](chapters/analysis/) | graduate-entrance-analysis |
+| 高等代数 | [algebra.tex](algebra.tex) | [2份正文合订文件（10章）](chapters/algebra/) | graduate-entrance-algebra |
 
 在仓库根目录运行 make graduate-entrance-problems 可分别编译两本，不会产生数分高代混合合订本。
 
@@ -39,3 +39,7 @@
 - [GitHub Actions工作流](../../.github/workflows/graduate-entrance-problems.yml)：单独编译分析与代数，并在成功后发布独立PDF。
 
 注意：已整理的来源编号不表示全部解析经过独立数学同行审核。浙江2007数分来源为第三方个人整理，浙江2008高代原卷不完整，USTC2015矩阵数值遗漏，武汉2015数学分析有原印错误，PDF338–339有损坏。源码提交也不等于PDF已经成功编译。
+
+## 2026-11-30 正文无损合订
+
+30个逻辑专题按原有顺序每5章合成一份直接编译的正文：分析4份、代数2份；新增正式正文6份、删除旧散章30份，净减24。原章节内容2,147,843字节、30/30 Git blob SHA回读一致；3,003个来源ID逐题与现有来源台账的学科、章号完全匹配（分析2380、代数623）。两学科主稿、24道原创、9条未核候选题及来源台账不改。旧章节名为逻辑定位与历史源标识，原始内容可由 `scripts/check_graduate_entrance_project.py` 的 `chapter_sources(subject)` 提取。新Python门禁、XeLaTeX及PDF尚未实际验收。
