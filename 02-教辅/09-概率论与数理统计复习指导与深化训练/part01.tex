@@ -6085,48 +6085,24 @@ f (x, y) = A \mathrm{e} ^ {- 2 x ^ {2} + 2 x y - y ^ {2}}, - \infty <   x, y <  
 \end{equation*}
 
 
-求常数 A 及条件密度 \(f_{|Y|X}(y|x)\) .
+求常数 A 及条件密度 \(f_{Y\mid X}(y|x)\) .
 
-解 由概率密度的性质，
+\par\noindent\textbf{解答：}将指数配方为 \(-2x^2+2xy-y^2=-x^2-(y-x)^2\)。非负性要求 \(A\ge0\)，由 Tonelli 定理和高斯积分，
+\[
+1=A\int_{\mathbb R}e^{-x^2}
+  \left(\int_{\mathbb R}e^{-(y-x)^2}\,\mathrm dy\right)\mathrm dx
+=A\pi.
+\]
+故 \(A=1/\pi\)。边缘密度与条件密度分别为
+\[
+\begin{aligned}
+ f_X(x)&=\frac{e^{-x^2}}{\sqrt\pi},\quad x\in\mathbb R,\\
+ f_{Y\mid X}(y\mid x)&=\frac{f(x,y)}{f_X(x)}
+ =\frac{e^{-(y-x)^2}}{\sqrt\pi},\quad y\in\mathbb R.
+\end{aligned}
+\]
+因 \(f_X(x)>0\)，该条件密度版本对每个实数 \(x\) 都有定义，且对 \(y\) 积分为1。也即 \(X\sim N(0,1/2)\)，给定 \(X=x\) 时 \(Y\sim N(x,1/2)\)。
 
-
-\begin{equation*}
-1 = \int_ {- \infty} ^ {+ \infty} \int_ {- \infty} ^ {+ \infty} f (x, y) \mathrm{d} x \mathrm{d} y = \int_ {- \infty} ^ {+ \infty} \int_ {- \infty} ^ {+ \infty} A \mathrm{e} ^ {- 2 x ^ {2} + 2 x y - y ^ {2}} \mathrm{d} x \mathrm{d} y = A \int_ {- \infty} ^ {+ \infty} \mathrm{e} ^ {- x ^ {2}} \mathrm{d} x \int_ {- \infty} ^ {+ \infty} \mathrm{e} ^ {- x ^ {2} + 2 x y - y ^ {2}} \mathrm{d} y,
-\end{equation*}
-
-
-而
-
-
-\begin{equation*}
-\int_ {- \infty} ^ {+ \infty} \mathrm{e} ^ {- x ^ {2} + 2 x y - y ^ {2}} \mathrm{d} y = \int_ {- \infty} ^ {+ \infty} \mathrm{e} ^ {- (x - y) ^ {2}} \mathrm{d} y t = y - x \int_ {- \infty} ^ {+ \infty} \mathrm{e} ^ {- t ^ {2}} \mathrm{d} t = \sqrt {\pi},
-\end{equation*}
-
-
-因此
-
-
-\begin{equation*}
-\int_ {- \infty} ^ {+ \infty} \int_ {- \infty} ^ {+ \infty} f (x, y) \mathrm{d} x \mathrm{d} y = A \sqrt {\pi} \int_ {- \infty} ^ {+ \infty} \mathrm{e} ^ {- x ^ {2}} \mathrm{d} x = A \pi ,
-\end{equation*}
-
-
-所以 \(A=\frac{1}{\pi}\) ;
-
-\(X\) 的边缘概率密度为
-
-
-\begin{equation*}
-f _ {X} (x) = \int_ {- \infty} ^ {+ \infty} f (x, y) \mathrm{d} y = \frac {1}{\pi} \int_ {- \infty} ^ {+ \infty} \mathrm{e} ^ {- 2 x ^ {2} + 2 x y - y ^ {2}} \mathrm{d} y = \frac {1}{\sqrt {\pi}} \mathrm{e} ^ {- x ^ {2}},
-\end{equation*}
-
-
-当 \(-\infty < x < +\infty\) 时，
-
-
-\begin{equation*}
-f _ {Y \mid X} (y \mid x) = \frac {f (x , y)}{f _ {X} (x)} = \frac {1}{\sqrt {\pi}} \mathrm{e} ^ {- x ^ {2} + 2 x y - y ^ {2}}, - \infty <   y <   + \infty .
-\end{equation*}
 
 
 例 3.5.2 【2009（3）】设二维随机变量 \((X,Y)\) 的概率密度为
@@ -6139,58 +6115,31 @@ f (x, y) = \left\{ \begin{array}{l l} \mathrm{e} ^ {- x}, & 0 <   y <   x, \\ 0,
 
 （1）求条件概率密度 \(f_{Y|X}(y|x)\) ；（2）条件概率 \(P\{X \leqslant 1 | Y \leqslant 1\}\) .
 
+\par\noindent\textbf{解答：}（1）支持域为 \(0<y<x<\infty\)。先检验归一化：
+\(\int_0^\infty xe^{-x}\,\mathrm dx=1\)。边缘密度为
+\[
+ f_X(x)=xe^{-x}\mathbf1_{\{x>0\}},\qquad
+ f_Y(y)=e^{-y}\mathbf1_{\{y>0\}}.
+\]
+对 \(x>0\)，
+\[
+ f_{Y\mid X}(y\mid x)=\frac1x\mathbf1_{\{0<y<x\}}.
+\]
+其积分为1；对边缘密度为零的 \(x\)，密度之比不定义，条件分布版本可任意选取。
+（2）在支持域内 \(X\le1\) 蕴含 \(Y\le1\)，故
+\[
+\begin{aligned}
+ P(X\le1,Y\le1)&=\int_0^1 xe^{-x}\,\mathrm dx=1-2e^{-1},\\
+ P(Y\le1)&=\int_0^1 e^{-y}\,\mathrm dy=1-e^{-1}>0.
+\end{aligned}
+\]
+从而所求概率为 \((e-2)/(e-1)\)。
+
 \textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/424b5e11-eb61-4e3c-a343-07ed8af6f09f/9022a4523d46a14dd9d72d87851f0ebb77fc56bc15b492daaa0ebc3a6028e0da.jpg}{原始图像链接}]}
-
-
-解 （1）如图 3.21 所示，X 的概率密度为
-
-
-图 3.21 示意图
-
-
-
-\begin{equation*}
-\begin{array}{r l} f _ {X} (x) & = \int_ {- \infty} ^ {+ \infty} f (x, y) \mathrm{d} y = \left\{ \begin{array}{c c} \int_ {0} ^ {x} \mathrm{e} ^ {- x} \mathrm{d} y, & x > 0, \\ 0, & x \leqslant 0. \end{array} \right. \\ & = \left\{ \begin{array}{l l} x \mathrm{e} ^ {- x}, & x > 0, \\ 0, & x \leqslant 0. \end{array} \right. \end{array}
-\end{equation*}
-
-
-因此当 \(x > 0\) 时，
-
-
-\begin{equation*}
-\begin{array}{r l} & {f _ {Y | X} (y \mid x) = \frac {f (x , y)}{f _ {X} (x)} = \left\{ \begin{array}{c c} {\frac {\mathrm{e} ^ {- x}}{x \mathrm{e} ^ {- x}},} & {0 <   y <   x,} \\ {0,} & {\text {其他}.} \end{array} \right.} \\ & {\qquad = \left\{ \begin{array}{l l} { \frac {1}{x},} & {0 <   y <   x,} \\ {0,} & {\text {其他}.} \end{array} \right.} \end{array}
-\end{equation*}
-
-
-(2) 如图 3.22, 3.23 所示,
-
-
-\begin{equation*}
-\begin{array}{r l} P \{X \leqslant 1, Y \leqslant 1 \} & = \iint_ {x \leqslant 1, y \leqslant 1} f (x, y) \mathrm{d} x \mathrm{d} y = \int_ {0} ^ {1} \mathrm{d} x \int_ {0} ^ {x} \mathrm{e} ^ {- x} \mathrm{d} y = 1 - 2 \mathrm{e} ^ {- 1}, \\ P \{Y \leqslant 1 \} & = \iint_ {y \leqslant 1} f (x, y) \mathrm{d} x \mathrm{d} y = \int_ {0} ^ {1} \mathrm{d} y \int_ {y} ^ {+ \infty} \mathrm{e} ^ {- x} \mathrm{d} x = 1 - \mathrm{e} ^ {- 1}, \end{array}
-\end{equation*}
-
 
 \textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/424b5e11-eb61-4e3c-a343-07ed8af6f09f/ca79ea387fc16b5930235b9e7be0e9b4e611298906a30ddbf03a0d8c1285df2a.jpg}{原始图像链接}]}
 
-
-
-图 3.22 示意图
-
-
 \textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/424b5e11-eb61-4e3c-a343-07ed8af6f09f/1e84aa56a2444af3b564234f89e7fe0d61c9a8ad3d0aeba8390c8128f862f452.jpg}{原始图像链接}]}
-
-
-
-图 3.23 示意图
-
-
-故
-
-
-\begin{equation*}
-P \{X \leqslant 1 \mid Y \leqslant 1 \} = \frac {P \{X \leqslant 1 , Y \leqslant 1 \}}{P \{Y \leqslant 1 \}} = \frac {1 - 2 e ^ {- 1}}{1 - e ^ {- 1}} = \frac {e - 2}{e - 1}.
-\end{equation*}
-
 
 例 3.5.3 【2008（1，3）】设随机变量 X 与 Y 相互独立，X 的概率分布为
 
@@ -6204,26 +6153,22 @@ P \{X = i \} = \frac {1}{3}, i = - 1, 0, 1,
 
 (1) \(P\left\{Z \leqslant \frac{1}{2} \mid X = 0\right\}\) ; (2) Z 的概率密度 \(f_{Z}(z)\) .
 
-解
+\par\noindent\textbf{解答：}（1）因 \(P(X=0)=1/3>0\)，且 \(X,Y\) 独立，
+\[
+ P(Z\le1/2\mid X=0)=P(Y\le1/2)=1/2.
+\]
+（2）按 \(X=-1,0,1\) 分解，对任意实数 \(z\)，
+\[
+ F_Z(z)=\frac13\{F_Y(z+1)+F_Y(z)+F_Y(z-1)\}.
+\]
+三个平移后的均匀分布都是绝对连续的。取密度版本
+\[
+ f_Z(z)=\frac13\bigl(
+ \mathbf1_{\{-1<z<0\}}+\mathbf1_{\{0<z<1\}}
+ +\mathbf1_{\{1<z<2\}}\bigr).
+\]
+于是几乎处处等于 \(\frac13\mathbf1_{\{-1<z<2\}}\)，积分为1，故 \(Z\sim U(-1,2)\)。在拼接端点不应把两个闭区间密度相加后宣称逐点相等；单点取值不影响分布。
 
-
-\begin{equation*}
-\begin{array}{r l} P \left\{Z \leqslant \frac {1}{2} \mid X = 0 \right\} & = \frac {P \left\{X = 0 , Z \leqslant \frac {1}{2} \right\}}{P \{X = 0 \}} = \frac {P \left\{X = 0 , Y \leqslant \frac {1}{2} \right\}}{P \{X = 0 \}} \\ & = P \left\{Y \leqslant \frac {1}{2} \right\} = \frac {1}{2}; \end{array}
-\end{equation*}
-
-
-(2) Z 的分布函数为
-
-
-\begin{equation*}
-\begin{array}{r l} F _ {Z} (z) & = P \{Z \leqslant z \} = P \{X + Y \leqslant z \} \\ & = P \{X = - 1, X + Y \leqslant z \} + P \{X = 0, X + Y \leqslant z \} + P \{X = 1, X + Y \leqslant z \} \end{array}
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{r l} & {= P \{X = - 1, Y \leqslant z + 1 \} + P \{X = 0, Y \leqslant z \} + P \{X = 1, Y \leqslant z - 1 \}} \\ & {= P \{X = - 1 \} P \{Y \leqslant z + 1 \} + P \{X = 0 \} P \{Y \leqslant z \} + P \{X = 1 \} P \{Y \leqslant z - 1 \}} \\ & {= \frac {1}{3} [ P \{Y \leqslant z + 1 \} + P \{Y \leqslant z \} + P \{Y \leqslant z - 1 \} ]} \\ & {= \frac {1}{3} [ F _ {Y} (z + 1) + F _ {Y} (z) + F _ {Y} (z - 1) ]} \\ & {\quad f _ {Z} (z) = \frac {\mathrm{d} F _ {Z} (z)}{\mathrm{d} z} = \frac {1}{3} [ f _ {Y} (z + 1) + f _ {Y} (z) + f _ {Y} (z - 1) ]} \\ & {\quad = \left\{ \begin{array}{l l} { \frac {1}{3},} & {- 1 \leqslant z \leqslant 2,} \\ {0,} & {\text {其他}.} \end{array} \right.} \end{array}
-\end{equation*}
 
 
 例 3.5.4 【2007（1，3）】二维随机变量 \((X,Y)\) 的概率密度为
@@ -6234,36 +6179,28 @@ f (x, y) = \left\{ \begin{array}{c c} 2 - x - y, & 0 <   x <   1, 0 <   y <   1,
 \end{equation*}
 
 
-（1）求 \(P\{X > 2Y\}\) ；（2） \(Z = X + Y\) 的概率密度 \(f_{Z}(z)\) . 解
+（1）求 \(P\{X > 2Y\}\) ；（2） \(Z = X + Y\) 的概率密度 \(f_{Z}(z)\) .
 
-(1) 如图 3.24 所示,
+\par\noindent\textbf{解答：}（1）在单位正方形上 \(2-x-y\ge0\)，积分为 \(2-1/2-1/2=1\)。事件区域为 \(0<x<1,\ 0<y<x/2\)，
+\[
+\begin{aligned}
+ P(X>2Y)&=\int_0^1\int_0^{x/2}(2-x-y)\,\mathrm dy\,\mathrm dx\\
+ &=\int_0^1 (x-5x^2/8)\,\mathrm dx=\frac7{24}.
+\end{aligned}
+\]
+（2）令 \(Z=X+Y\)，保留 \(Y\)，逆变换 \(x=z-y\) 的雅可比绝对值为1。对给定 \(z\)，允许的 \(y\) 满足
+\(\max(0,z-1)<y<\min(1,z)\)。因联合密度在该区间为 \(2-z\)，
+\[
+ f_Z(z)=
+ \begin{cases}
+ z(2-z),&0<z\le1,\\
+ (2-z)^2,&1<z<2,\\
+ 0,&\text{其他}.
+ \end{cases}
+\]
+两段积分分别为 \(2/3,1/3\)，总和为1。
 
 \textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/424b5e11-eb61-4e3c-a343-07ed8af6f09f/1818eca87f1cb3fa4356fac9e8f9324982c1123fac8e561b2aba2fe252da144f.jpg}{原始图像链接}]}
-
-
-
-\begin{equation*}
-P \{X > 2 Y \} = \iint_ {x > 2 y} f (x, y) \mathrm{d} x \mathrm{d} y = \int_ {0} ^ {1} \mathrm{d} x \int_ {0} ^ {\frac {x}{2}} (2 - x - y) \mathrm{d} y = \frac {7}{2 4};
-\end{equation*}
-
-
-图 3.24 示意图
-
-(2) 由题意
-
-
-\begin{equation*}
-f (z - y, y) = \left\{ \begin{array}{c c} 2 - (z - y) - y = 2 - z, & 0 <   y <   1, 0 <   z - y <   1, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-根据 \(f_{z}(z) = \int_{-\infty}^{+\infty}f(z - y,y)\mathrm{d}y\) ，有
-
-
-\begin{equation*}
-\begin{array}{r l} f _ {z} (z) & = \int_ {- \infty} ^ {+ \infty} f (z - y, y) \mathrm{d} y = \left\{ \begin{array}{l l} \int_ {0} ^ {z} (2 - z) \mathrm{d} y, & 0 <   z \leqslant 1, \\ \int_ {z - 1} ^ {1} (2 - z) \mathrm{d} y, & 1 <   z <   2, \\ 0, & \text {其他}. \end{array} \right. \\ & = \left\{ \begin{array}{l l} 2 z - z ^ {2}, & 0 <   z \leqslant 1, \\ z ^ {2} - 4 z + 4, & 1 <   z <   2, \\ 0, & \text {其他}. \end{array} \right. \end{array}
-\end{equation*}
-
 
 例 3.5.5 【2005（1，3）】设二维随机变量 \((X,Y)\) 的概率密度为
 
@@ -6279,54 +6216,28 @@ f (x, y) = \left\{ \begin{array}{l l} 1, & 0 <   x <   1, 0 <   y <   2 x, \\ 0,
 
 (2) Z=2X-Y 的概率密度 \(f_{Z}(z)\) .
 
-解 （1）如图 3.25 所示，
-
-
-\begin{equation*}
-\begin{array}{r l} f _ {X} (x) & = \int_ {- \infty} ^ {+ \infty} f (x, y) \mathrm{d} y = \left\{ \begin{array}{c c} \int_ {0} ^ {2 x} \mathrm{d} y, & 0 <   x <   1, \\ 0, & \text {其他}, \end{array} \right. \\ & = \left\{ \begin{array}{l l} 2 x, & 0 <   x <   1, \\ 0, & \text {其他}. \end{array} \right. \end{array}
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{r l} & {f _ {Y} (y) = \int_ {- \infty} ^ {+ \infty} f (x, y) \mathrm{d} x = \left\{ \begin{array}{l l} {\int_ {\frac {y}{2}} ^ {1} \mathrm{d} x,} & {0 <   y <   2,} \\ {0,} & {\text {其他},} \end{array} \right.} \\ & {\qquad = \left\{ \begin{array}{l l} {1 - \frac {y}{2},} & {0 <   y <   2,} \\ {0,} & {\text {其他}.} \end{array} \right.} \end{array}
-\end{equation*}
-
+\par\noindent\textbf{解答：}（1）支持域面积为 \(\int_0^1 2x\,\mathrm dx=1\)，所以给定密度已经归一化。沿两个坐标方向积分得到
+\[
+ f_X(x)=2x\mathbf1_{\{0<x<1\}},\qquad
+ f_Y(y)=(1-y/2)\mathbf1_{\{0<y<2\}}.
+\]
+两个边缘密度的积分均为1。
+（2）令 \(Z=2X-Y\)，保留 \(X\)。逆变换 \(y=2x-z\) 的雅可比绝对值为1。原约束变成 \(0<x<1,\ 0<z<2x\)，故
+\[
+ f_Z(z)=\int_{z/2}^1 1\,\mathrm dx
+ =1-\frac z2,\qquad 0<z<2,
+\]
+其余取零。相应分布函数为
+\[
+ F_Z(z)=\begin{cases}
+ 0,&z\le0,\\
+ z-z^2/4,&0<z<2,\\
+ 1,&z\ge2.
+ \end{cases}
+\]
+端点连续且密度积分为1；不能把 \(X,Y\) 当作独立随机变量进行卷积。
 
 \textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/424b5e11-eb61-4e3c-a343-07ed8af6f09f/5488ae86c1582907b68d0e75a61e7ef5d6bc470bc11b4eb322977dfd71eab1e7.jpg}{原始图像链接}]}
-
-
-
-图 3.25 示意图
-
-
-(2) Z 的分布函数
-
-
-\begin{equation*}
-F _ {Z} (z) = P \{Z \leqslant z \} = P \{2 X - Y \leqslant z \} = \iint_ {2 x - y \leqslant z} f (x, y) \mathrm{d} x \mathrm{d} y,
-\end{equation*}
-
-
-当 \(z \leqslant 0\) 时， \(F_{Z}(z) = 0, f_{Z}(z) = 0\) ;
-
-当 \(0 < z < 2\) 时，
-
-
-\begin{equation*}
-F _ {Z} (z) = \int_ {0} ^ {\frac {z}{2}} \mathrm{d} x \int_ {0} ^ {2 x} \mathrm{d} y + \int_ {\frac {z}{2}} ^ {1} \mathrm{d} x \int_ {2 x - z} ^ {2 x} \mathrm{d} y = z - \frac {z ^ {2}}{4},
-\end{equation*}
-
-
-从而 \(f_{z}(z)=1-\frac{z}{2}\) ;
-
-当 \(z \geqslant 2\) 时， \(F_Z(z) = 1, f_Z(z) = 0\) 。故
-
-
-\begin{equation*}
-f _ {Z} (z) = \left\{ \begin{array}{l l} 1 - \frac {z}{2}, & 0 <   z <   2, \\ 0, & \text {其他.} \end{array} \right.
-\end{equation*}
-
 
 例 3.5.6 【2013（3）】设二维随机变量 \((X,Y)\) ，X 的概率密度为
 
@@ -6345,130 +6256,83 @@ f _ {Y \mid X} (y \mid x) = \left\{ \begin{array}{c c} \frac {3 y ^ {2}}{x ^ {3}
 
 
 （1）求 \((X,Y)\) 的概率密度 \(f(x,y)\) ；（2）求Y的概率密度 \(f_{Y}(y)\) ；（3）求 \(P\{X>2Y\}\) .
-解
 
-（1）如图 3.26 所示，
-
-
-\begin{equation*}
-f (x, y) = f _ {X} (x) f _ {Y \mid X} (y \mid x) = \left\{ \begin{array}{c c} {{ \frac {9 y ^ {2}}{x},}} & {{0 <   y <   x <   1,}} \\ {{0,}} & {{\text {其他}.}} \end{array} \right.
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{r l} & {f _ {Y} (y) = \int_ {- \infty} ^ {+ \infty} f (x, y) \mathrm{d} x = \left\{ \begin{array}{c c} { \int_ {y} ^ {1} \frac {9 y ^ {2}}{x} \mathrm{d} x,} & {0 <   y <   1,} \\ {0,} & {\text {其他}.} \end{array} \right.} \\ & {\qquad = \left\{ \begin{array}{c c} {- 9 y ^ {2} \ln y,} & {0 <   y <   1,} \\ {0,} & {\text {其他}.} \end{array} \right.} \end{array}\tag{2}
-\end{equation*}
-
-
-（3）如图 3.27 所示，
-
-
-\begin{equation*}
-P \{X > 2 Y \} = \iint_ {x > 2 y} f (x, y) \mathrm{d} x \mathrm{d} y = \int_ {0} ^ {1} \mathrm{d} x \int_ {0} ^ {\frac {x}{2}} \frac {9 y ^ {2}}{x} \mathrm{d} y = \frac {1}{8}.
-\end{equation*}
-
+\par\noindent\textbf{解答：}（1）对 \(0<x<1\)，条件密度积分
+\(\int_0^x 3y^2/x^3\,\mathrm dy=1\)，且 \(f_X\) 积分也为1。由条件密度分解，
+\[
+ f(x,y)=\frac{9y^2}{x}\mathbf1_{\{0<y<x<1\}},
+\]
+此处指示函数之外的值定义为零，不在 \(x=0\) 计算分式。
+（2）固定 \(0<y<1\)，边缘密度为
+\[
+ f_Y(y)=\int_y^1\frac{9y^2}{x}\,\mathrm dx=-9y^2\ln y,
+\]
+其余取零。利用 \(\int_0^1-y^2\ln y\,\mathrm dy=1/9\) 检验归一化。
+（3）给定 \(X=x\)，事件等价于 \(Y<x/2\)，其条件概率为
+\[
+ P(Y<x/2\mid X=x)=\int_0^{x/2}\frac{3y^2}{x^3}\,\mathrm dy=\frac18.
+\]
+再对 \(X\) 的边缘分布积分，得 \(P(X>2Y)=1/8\)。
 
 \textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/424b5e11-eb61-4e3c-a343-07ed8af6f09f/77bd743234877aa97471c929a6bb13bc6de64531604438bc105dca32962a6c6e.jpg}{原始图像链接}]}
 
-
-
-图 3.26 示意图
-
-
 \textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/424b5e11-eb61-4e3c-a343-07ed8af6f09f/61f1f893a2a2ada5d3f25079b49d779f3cd049c2a7b8bcfc45b87888065cb53a.jpg}{原始图像链接}]}
-
-
-
-图 3.27 示意图
-
 
 例3.5.7 【2011（3）】设二维随机变量 \((X,Y)\) 服从区域 \(G\) 上的均匀分布，其中 \(G\) 是由 \(x - y = 0,x + y = 2,y = 0\) 所围成的三角形区域．试求：
 
 （1）X 的概率密度 \(f_{X}(x)\) ；（2）条件概率密度 \(f_{X|Y}(x|y)\) .
 
-解 （1）由已知，有 \((X,Y)\) 的概率密度为
+\par\noindent\textbf{解答：}（1）三角形顶点为 \((0,0),(2,0),(1,1)\)，面积为1，故联合密度在 \(G\) 内为1、其余为零。固定 \(x\) 时，竖直截线的长度为
+\[
+ f_X(x)=\begin{cases}
+ x,&0<x\le1,\\
+ 2-x,&1<x<2,\\
+ 0,&\text{其他}.
+ \end{cases}
+\]
+两段积分各为 \(1/2\)。
+（2）固定 \(0<y<1\)，水平截线为 \(y<x<2-y\)，故
+\(f_Y(y)=2-2y\)，其余取零。在 \(0<y<1\) 上，
+\[
+ f_{X\mid Y}(x\mid y)=
+ \frac{1}{2-2y}\mathbf1_{\{y<x<2-y\}}.
+\]
+即条件分布为区间 \((y,2-y)\) 上的均匀分布，条件密度积分为1。端点属于 \(Y\) 的零概率集合，不需要在 \(y=1\) 除以零。
 
-
-\begin{equation*}
-f (x, y) = \left\{ \begin{array}{l l} 1, & (x, y) \in G, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-因此
-
-
-\begin{equation*}
-\begin{array}{r l} & {f _ {X} (x) = \int_ {- \infty} ^ {+ \infty} f (x, y) \mathrm{d} y = \left\{ \begin{array}{l l} {\int_ {0} ^ {x} \mathrm{d} y,} & {\quad 0 <   x <   1,} \\ {\int_ {0} ^ {2 - x} \mathrm{d} y,} & {\quad 1 \leqslant x <   2,} \\ {0,} & {\quad \text {其他},} \end{array} \right.} \\ & {\quad = \left\{ \begin{array}{l l} {x,} & {0 <   x <   1,} \\ {2 - x,} & {1 \leqslant x <   2,} \\ {0,} & {\text {其他}.} \end{array} \right.} \end{array}
-\end{equation*}
-
-
-(2) Y 的概率密度为
-
-
-\begin{equation*}
-f _ {\mathrm{Y}} (y) = \int_ {- \infty} ^ {+ \infty} f (x, y) \mathrm{d} x = \left\{ \begin{array}{c c} \int_ {y} ^ {2 - y} \mathrm{d} x, & 0 <   y <   1, \\ 0, & \text {其他}, \end{array} \right. = \left\{ \begin{array}{c c} 2 - 2 y, & 0 <   y <   1, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-当0<y<1时，
-
-
-\begin{equation*}
-f _ {X \mid Y} (x \mid y) = \frac {f (x , y)}{f _ {Y} (y)} = \left\{ \begin{array}{c c} {{ \frac {1}{2 - 2 y},}} & {{y <   x <   2 - y,}} \\ {{0,}} & {{\text {其他}.}} \end{array} \right.
-\end{equation*}
 
 
 例 3.5.8 【2009（1，3）】设袋中有 1 个白红色球，2 个黑色球与 3 个白色球，现有放回地从袋中取球两次，每次取一球，以 X,Y,Z 分别表示两次取球所取得的红球、黑球与白球的个数．试求：（1） \(P\{X=1|Z=0\}\) ；（2） \((X,Y)\) 的概率分布．
 
-解 （1）依题意，事件 \(\{Z=0\}\) 表示 “两次取球都没有取到白球”，包含的点数为 \(C_{3}^{1}C_{3}^{1}\) ，事件 \(\{X=1,Z=0\}\) 表示 “两次取到的球中一个是红球，另一个是黑球”，包含的点数为 \(C_{2}^{1}C_{2}^{1}\) ，从而有
-
-
-\begin{equation*}
-P \{X = 1 \mid Y = 0 \} = \frac {P \{X = 1 , Z = 0 \}}{P \{Z = 0 \}} = \frac {2 \times \frac {1}{6} \times \frac {2}{6}}{\left(\frac {3}{6}\right) ^ {2}} = \frac {4}{9};
-\end{equation*}
-
-
-(2) X, Y 的可能取值均为 0, 1, 2，并且
-
-
-\begin{equation*}
-P \{X = 0, Y = 0 \} = \frac {C _ {3} ^ {1} C _ {3} ^ {1}}{C _ {6} ^ {1} C _ {6} ^ {1}} = \frac {1}{4}, P \{X = 1, Y = 0 \} = \frac {C _ {2} ^ {1} C _ {3} ^ {1}}{C _ {6} ^ {1} C _ {6} ^ {1}} = \frac {1}{6},
-\end{equation*}
-
-
-
-\begin{equation*}
-P \{X = 2, Y = 0 \} = \frac {1}{C _ {6} ^ {1} C _ {6} ^ {1}} = \frac {1}{3 6}, P \{X = 0, Y = 1 \} = \frac {C _ {2} ^ {1} C _ {2} ^ {1} C _ {3} ^ {1}}{C _ {6} ^ {1} C _ {6} ^ {1}} = \frac {1}{3},
-\end{equation*}
-
-
-
-\begin{equation*}
-P \{X = 1, Y = 1 \} = \frac {C _ {2} ^ {1} C _ {2} ^ {1}}{C _ {6} ^ {1} C _ {6} ^ {1}} = \frac {1}{9}, P \{X = 0, Y = 2 \} = \frac {C _ {2} ^ {1} C _ {2} ^ {1}}{C _ {6} ^ {1} C _ {6} ^ {1}} = \frac {1}{9},
-\end{equation*}
-
-
-
-\begin{equation*}
-P \{X = 2, Y = 1 \} = P \{X = 1, Y = 2 \} = P \{X = 2, Y = 2 \} = 0.
-\end{equation*}
-
-
-因此 \((X,Y)\) 的概率分布如表3.26所示.
-
-
-表 3.26 示意图
-
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{cccc}
+\par\noindent\textbf{解答：}校勘说明：题面“白红色球”疑为“红色球”的识别错误。以下按1红、2黑、3白以及两次独立等概率有放回抽取的模型计算，原件待核。
+（1）每次取红、黑、白的概率为 \(1/6,1/3,1/2\)。没有白球即 \(Z=0\)，因此
+\[
+\begin{aligned}
+ P(Z=0)&=(1/2)^2=1/4,\\
+ P(X=1,Z=0)&=2(1/6)(1/3)=1/9,\\
+ P(X=1\mid Z=0)&=\frac{1/9}{1/4}=\frac49.
+\end{aligned}
+\]
+原稿条件误写成 \(Y=0\)；若改为该条件，概率将不同。
+（2）由 \(X+Y+Z=2\)，对非负整数 \(i,j\) 且 \(i+j\le2\)，
+\[
+ P(X=i,Y=j)=
+ \frac{2!}{i!j!(2-i-j)!}
+ (1/6)^i(1/3)^j(1/2)^{2-i-j}.
+\]
+其余为零。联合分布表为
+\begin{center}
+\begin{tabular}{c|ccc}
 \toprule
-X\textbackslash{}Y & 0 & 1 & 2 \\
-0 & \(\frac{1}{4}\) & \(\frac{1}{3}\) & \(\frac{1}{9}\) \\
-1 & \(\frac{1}{6}\) & \(\frac{1}{9}\) & 0 \\
-2 & \(\frac{1}{36}\) & 0 & 0 \\
-\bottomrule\end{tabular}}\end{center}
+\(X\backslash Y\)&0&1&2\\
+\midrule
+0&\(1/4\)&\(1/3\)&\(1/9\)\\
+1&\(1/6\)&\(1/9\)&0\\
+2&\(1/36\)&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+六个正概率之和为 \( (9+12+4+6+4+1)/36=1\)，且各边缘分别符合 \(B(2,1/6)\) 与 \(B(2,1/3)\)。
+
 
 
 \chapter{随机变量的数字特征}
