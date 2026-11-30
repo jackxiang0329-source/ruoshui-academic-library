@@ -21,6 +21,7 @@ permissions:
 
 jobs:
   select:
+    continue-on-error: true
     runs-on: ubuntu-24.04
     outputs:
       books: ${{ steps.plan.outputs.books }}
@@ -68,14 +69,14 @@ jobs:
 
   compile:
     needs: select
-    if: needs.select.outputs.count != '0'
+    if: always() && needs.select.result != 'cancelled' && needs.select.outputs.count != '0'
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     strategy:
       fail-fast: false
       max-parallel: 3
       matrix:
-        book: ${{ fromJSON(needs.select.outputs.books) }}
+        book: ${{ fromJSON(needs.select.outputs.books || '["zhao-lifeng-algebra-problem-methods","qian-jilin-algebra-solutions","liu-hongxing-algebra-exam-guide","xu-zhong-algebra-exam-lesson-plans"]') }}
     name: 编译验收 / ${{ matrix.book }}
     env:
       BOOK: ${{ matrix.book }}
