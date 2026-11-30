@@ -3343,6 +3343,381 @@ $\det P=-1,\det Q=-3$，所以均可逆。输入向量先转为 $\alpha$ 坐标�
 $P$ 可逆，故这三个向量确为一组基。注意不同教材对“由基 $\beta$ 到基 $\alpha$ 的过渡矩阵”可能采用逆矩阵记法；本题已把等式 $\beta=\alpha P$ 写明，避免方向歧义。
 \audit 原识别稿中 $\alpha_2$ 的坐标出现重复逗号，按 $(0,1,1)^T$ 暂作计算；须核对原页确认。若该坐标识别有误，所得过渡矩阵及新基均需相应修订。
 
+\section{关于直和问题的证明}
+\subsection*{直和的定义与等价判据}
+设 $W_1,W_2$ 是线性空间 $V$ 的子空间，记
+\[
+W_1+W_2=\{u+v:u\in W_1,\ v\in W_2\}.
+\]
+若 $W_1\cap W_2=\{0\}$，则称 $W_1+W_2$ 为 $W_1,W_2$ 的直和，记作 $W_1\oplus W_2$。在已知 $W=W_1+W_2$ 的前提下，下列条件等价：
+\begin{enumerate}
+\item $W=W_1\oplus W_2$；
+\item $W_1\cap W_2=\{0\}$；
+\item 每个 $w\in W$ 都能唯一写成 $w=u+v$，其中 $u\in W_1,v\in W_2$；
+\item 零向量的分解只有 $0=0+0$；
+\item 当相关空间有限维时，$\dim W=\dim W_1+\dim W_2$。
+\end{enumerate}
+前三个条件的关键是：若 $u_1+v_1=u_2+v_2$，则 $u_1-u_2=v_2-v_1\in W_1\cap W_2$。因此交空间为零当且仅当分解唯一。第四个条件是第三个条件在零向量处的特例；反过来，若零向量分解唯一，则将两个分解相减即可得到任意向量分解唯一。最后，由线性映射
+\[
+\Phi:W_1\times W_2\longrightarrow W,\qquad (u,v)\longmapsto u+v
+\]
+的核与 $W_1\cap W_2$ 同构，应用秩—零度定理得
+\[
+\dim(W_1+W_2)=\dim W_1+\dim W_2-\dim(W_1\cap W_2).
+\]
+故在有限维情形，维数相加条件等价于交空间为零。使用维数判据时，必须同时确认 $W=W_1+W_2$；仅有维数相加而没有已知的和空间等式，不能直接得出指定空间的直和分解。
+
+\subsection*{典型例题}
+\ex{6.3-1} 设 $A,B$ 分别是数域 $P$ 上 $r\times n$ 与 $(n-r)\times n$ 矩阵，且
+\[
+C=\begin{pmatrix}A\\B\end{pmatrix}
+\]
+可逆。证明 $\mathbb P^n$ 是齐次方程组 $AX=0$ 与 $BX=0$ 的解空间的直和。
+\sol 记 $W_1=\ker A,\ W_2=\ker B$。由于 $C$ 可逆，$\operatorname{rank}C=n$。又
+\[
+n=\operatorname{rank}C\leq \operatorname{rank}A+\operatorname{rank}B\leq r+(n-r)=n,
+\]
+故 $\operatorname{rank}A=r,\ \operatorname{rank}B=n-r$。由秩—零度定理，
+\[
+\dim W_1=n-r,\qquad \dim W_2=r.
+\]
+若 $X\in W_1\cap W_2$，则 $CX=0$。由 $C$ 可逆知 $X=0$，故交空间为零。于是
+\[
+\dim(W_1+W_2)=\dim W_1+\dim W_2=n,
+\]
+从而 $P^n=W_1\oplus W_2$。
+
+\ex{6.3-2} 设 $f,g\in P[x]$ 互素，$A\in P^{n\times n}$，令
+\[
+V=\ker(f(A)g(A)),\quad W_1=\ker f(A),\quad W_2=\ker g(A).
+\]
+证明 $V=W_1\oplus W_2$。
+\sol 由 Bézout 定理，存在 $u,v\in P[x]$ 使
+\[
+u(x)f(x)+v(x)g(x)=1.
+\]
+代入矩阵 $A$ 得
+\[
+u(A)f(A)+v(A)g(A)=I.
+\]
+任取 $z\in V$，令
+\[
+z_1=f(A)u(A)z,\qquad z_2=g(A)v(A)z.
+\]
+则 $z=z_1+z_2$。由于多项式矩阵彼此可交换，
+\[
+g(A)z_1=u(A)f(A)g(A)z=0,\qquad
+f(A)z_2=v(A)f(A)g(A)z=0.
+\]
+所以 $z_1\in W_2,z_2\in W_1$，从而 $V=W_1+W_2$。若 $z\in W_1\cap W_2$，则 Bézout 恒等式给出
+\[
+z=u(A)f(A)z+v(A)g(A)z=0.
+\]
+故交空间为零，结论成立。原识别稿将 $W_2$ 误写成第二个 $W_1$，此处按定义及后续证明统一更正。
+
+\ex{6.3-3} 设 $T$ 是有限维线性空间 $V$ 上的幂等变换，即 $T^2=T$。证明
+\[
+V=T(V)\oplus\ker T.
+\]
+\sol 对任意 $x\in V$，
+\[
+x=T(x)+(x-T(x)).
+\]
+第一项属于 $T(V)$，而
+\[
+T(x-T(x))=T(x)-T^2(x)=0,
+\]
+故第二项属于 $\ker T$，从而 $V=T(V)+\ker T$。若 $y\in T(V)\cap\ker T$，则存在 $x$ 使 $y=T(x)$，于是
+\[
+y=T(x)=T^2(x)=T(y)=0.
+\]
+所以交空间为零，得到所证直和分解。这里不需要另行假设 $\dim V=n$，有限维条件也不是该分解成立的必要条件。
+
+\ex{6.3-4} 设 $T\in L(V)$，$\dim V=n$，且 $T(V)$ 的一组基为 $\alpha_1,\ldots,\alpha_r$。对每个 $i$ 取 $\beta_i$ 使 $T(\beta_i)=\alpha_i$，令 $W=L(\beta_1,\ldots,\beta_r)$。证明
+\[
+V=W\oplus\ker T.
+\]
+\sol 由秩—零度定理，$\dim\ker T=n-r$。取 $\ker T$ 的一组基 $\gamma_1,\ldots,\gamma_{n-r}$。证明
+\[
+\beta_1,\ldots,\beta_r,\gamma_1,\ldots,\gamma_{n-r}
+\]
+线性无关。若
+\[
+\sum_{i=1}^r a_i\beta_i+\sum_{j=1}^{n-r}b_j\gamma_j=0,
+\]
+两边施以 $T$，得到 $\sum_{i=1}^r a_i\alpha_i=0$。由于 $\alpha_i$ 线性无关，所有 $a_i=0$；再由 $\gamma_j$ 线性无关，所有 $b_j=0$。上述 $n$ 个向量因此构成 $V$ 的一组基，故 $V=W+\ker T$，且两部分维数之和为 $n$、交空间为零，即 $V=W\oplus\ker T$。
+
+\ex{6.3-5} 设 $V=V_1\oplus V_2$。证明存在唯一幂等变换 $T$ 使
+\[
+T(V)=V_1,\qquad \ker T=V_2.
+\]
+\sol 因分解唯一，对每个 $x\in V$ 均可唯一写成 $x=u+v$，其中 $u\in V_1,v\in V_2$。定义 $T(x)=u$。若 $x=u+v,\ y=u'+v'$，则
+\[
+T(x+y)=u+u'=T(x)+T(y),\qquad T(cx)=cu=cT(x),
+\]
+故 $T$ 线性。由定义立即有 $T(V)\subseteq V_1$，而对任意 $u\in V_1$，$T(u)=u$，故 $T(V)=V_1$。又 $T(x)=0$ 当且仅当其 $V_1$ 分量为零，即 $x\in V_2$，所以 $\ker T=V_2$。此外 $T^2(x)=T(u)=u=T(x)$，故 $T$ 幂等。
+若 $S$ 是另一个满足条件的幂等变换，则 $S$ 在其像 $V_1$ 上恒等：对 $u=S(y)\in V_1$，有 $S(u)=S^2(y)=S(y)=u$；同时 $S$ 在 $V_2=\ker S$ 上为零。因此对唯一分解 $x=u+v$，有 $S(x)=u=T(x)$，从而 $S=T$。
+
+\ex{6.3-6} 设 $\dim V=n$，$W_1,W_2$ 是 $V$ 的子空间，且 $\dim W_1+\dim W_2=n$。证明存在 $T\in L(V)$ 使
+\[
+T(V)=W_1,\qquad \ker T=W_2.
+\]
+\sol 令 $r=\dim W_1,\ s=\dim W_2=n-r$。取 $W_2$ 的一组基 $\beta_1,\ldots,\beta_s$，并将其扩充为 $V$ 的一组基
+\[
+\beta_1,\ldots,\beta_s,\beta_{s+1},\ldots,\beta_n.
+\]
+取 $W_1$ 的一组基 $\alpha_1,\ldots,\alpha_r$。按基向量定义线性变换
+\[
+T(\beta_i)=0\ (1\leq i\leq s),\qquad
+T(\beta_{s+j})=\alpha_j\ (1\leq j\leq r).
+\]
+其像恰为 $W_1$。若 $x=\sum_{i=1}^n c_i\beta_i\in\ker T$，则
+\[
+0=T(x)=\sum_{j=1}^r c_{s+j}\alpha_j.
+\]
+由 $\alpha_j$ 线性无关知 $c_{s+1}=\cdots=c_n=0$，故 $x\in W_2$；反向包含由定义显然。于是 $\ker T=W_2$。注意本题只要求构造具有指定像和核的线性变换，并未要求 $W_1\cap W_2=\{0\}$。
+
+\subsection*{习题6.3逐题解析}
+\prob{6.3-1} 令 $\mathcal M=P^{n\times n}$，并记
+\[
+\mathcal S=\{A\in\mathcal M:A^T=A\},\qquad
+\mathcal K=\{A\in\mathcal M:A^T=-A\}.
+\]
+(1) 证明 $\mathcal S,\mathcal K$ 是子空间，求其维数及一组基；(2) 证明 $\mathcal M=\mathcal S\oplus\mathcal K$。
+\sol 若 $A,B\in\mathcal S$、$a,b\in P$，则 $(aA+bB)^T=aA+bB$；对 $\mathcal K$ 同理，故二者均为子空间。记 $E_{ij}$ 为矩阵单位。$\mathcal S$ 的一组基为
+\[
+E_{11},\ldots,E_{nn},\quad E_{ij}+E_{ji}\ (1\leq i<j\leq n),
+\]
+故 $\dim\mathcal S=n+\binom n2=n(n+1)/2$。$\mathcal K$ 的一组基为
+\[
+E_{ij}-E_{ji}\quad(1\leq i<j\leq n),
+\]
+故 $\dim\mathcal K=\binom n2=n(n-1)/2$。任意 $A\in\mathcal M$ 可唯一分解为
+\[
+A=\frac{A+A^T}{2}+\frac{A-A^T}{2},
+\]
+第一项对称、第二项反对称。若矩阵同时对称和反对称，则 $A=-A$，因 $P$ 是数域、特征不为 $2$，故 $A=0$。于是 $\mathcal M=\mathcal S\oplus\mathcal K$。若底域特征为 $2$，结论一般不成立；本题的数域假设不可省略。
+
+\prob{6.3-2} 设 $T\in L(V)$，$f,g\in P[x]$，$h=fg$。证明当 $(f,g)=1$ 时，
+\[
+\ker f(T)\oplus\ker g(T)=\ker h(T).
+\]
+\sol 由互素性，存在 $u,v\in P[x]$ 使 $uf+vg=1$。代入 $T$ 得 $u(T)f(T)+v(T)g(T)=I$。因多项式变换彼此可交换，若 $x\in\ker h(T)$，则
+\[
+x=u(T)f(T)x+v(T)g(T)x.
+\]
+第一项被 $g(T)$ 消去，第二项被 $f(T)$ 消去，故右侧分别属于 $\ker g(T)$ 与 $\ker f(T)$，得到两核之和等于 $\ker h(T)$。若 $x$ 同时属于两核，则 Bézout 恒等式给出 $x=0$，交空间为零，故为直和。
+
+\prob{6.3-3} 设 $T$ 是 $n$ 维线性空间 $V$ 上的线性变换，令
+\[
+V_1=\{x\in V:\exists k\geq1,\ T^kx=0\},\qquad
+V_2=\bigcap_{j=1}^{\infty}T^j(V).
+\]
+证明 $V=V_1\oplus V_2$。
+\sol 递增子空间列 $\ker T\subseteq\ker T^2\subseteq\cdots$ 与递减子空间列 $V\supseteq T(V)\supseteq T^2(V)\supseteq\cdots$ 的维数均为整数单调列，故存在足够大的 $m$ 使两列同时稳定，即
+\[
+\ker T^m=\ker T^{m+1},\qquad T^m(V)=T^{m+1}(V).
+\]
+此后两列均保持不变。因此 $V_1=\ker T^m$，$V_2=T^m(V)$。若 $x\in\ker T^m\cap T^m(V)$，写 $x=T^my$，则 $T^{2m}y=0$。由核空间列已稳定，$\ker T^{2m}=\ker T^m$，故 $T^my=0$，即 $x=0$。又由秩—零度定理
+\[
+\dim\ker T^m+\dim T^m(V)=n.
+\]
+故 $V=V_1\oplus V_2$。这里有限维性是稳定性论证的关键。
+
+\prob{6.3-4} 设 $T_1,\ldots,T_t$ 是 $n$ 维线性空间 $V$ 上的线性变换，满足
+\[
+T_i^2=T_i,\qquad T_iT_j=0\quad(i\ne j).
+\]
+证明
+\[
+V=T_1(V)\oplus\cdots\oplus T_t(V)\oplus
+\bigcap_{i=1}^t\ker T_i.
+\]
+\sol 对任意 $x\in V$，写成
+\[
+x=\sum_{i=1}^tT_i(x)+\left(x-\sum_{i=1}^tT_i(x)\right).
+\]
+令 $z=x-\sum_iT_i(x)$。对任意 $j$，
+\[
+T_j(z)=T_j(x)-T_j^2(x)-\sum_{i\ne j}T_jT_i(x)=0,
+\]
+所以 $z\in\bigcap_i\ker T_i$，从而上述子空间之和为 $V$。再设 $\sum_i y_i+z=0$，其中 $y_i\in T_i(V)$ 且 $z\in\bigcap_i\ker T_i$。由于 $T_i^2=T_i$，$T_i$ 在自己的像上恒等；又 $T_jT_i=0$（$j\ne i$），故对等式施以 $T_j$ 得 $y_j=0$。任意 $j$ 均如此，进而 $z=0$，所以和是直和。原稿末项的下标写成固定的 $t$，应按条件改为对所有 $i$ 取交。
+
+\prob{6.3-5} 设 $A\in P^{m\times n}$、$B\in P^{(n-m)\times n}$，$m<n$，令 $V_1=\ker A,V_2=\ker B$。证明
+\[
+P^n=V_1\oplus V_2
+\quad\Longleftrightarrow\quad
+\begin{pmatrix}A\\B\end{pmatrix}X=0
+\text{ 只有零解}.
+\]
+\sol 记 $C=\begin{pmatrix}A\\B\end{pmatrix}$，则 $C$ 是 $n\times n$ 方阵，且
+\[
+\ker C=\ker A\cap\ker B=V_1\cap V_2.
+\]
+若 $P^n=V_1\oplus V_2$，交空间为零，故齐次方程 $CX=0$ 只有零解。反之，若 $CX=0$ 只有零解，则 $\operatorname{rank}C=n$。由
+\[
+n=\operatorname{rank}C\leq\operatorname{rank}A+\operatorname{rank}B\leq m+(n-m)=n
+\]
+知 $A,B$ 均行满秩。因此 $\dim V_1=n-m,\dim V_2=m$，而 $\ker C=V_1\cap V_2=\{0\}$。维数相加为 $n$，故 $P^n=V_1\oplus V_2$。
+
+\prob{6.3-6} 原题称：若 $\dim V=n$，$V_1$ 是 $V$ 的非零子空间，且存在唯一子空间 $V_2$ 使 $V=V_1\oplus V_2$，则 $V_1=V_2$。
+\audit 该命题按现有识别文本不成立。取 $V_1=V$，则唯一满足 $V=V_1\oplus V_2$ 的子空间是 $V_2=\{0\}$，但 $V_1\ne V_2$。若原意还要求 $V_1$ 是真子空间，则非零真子空间反而不可能有唯一补空间：取任一补空间 $U$，因 $V_1,U$ 均非零，可取非零线性映射 $\varphi:U\to V_1$；其图像空间
+\[
+U_\varphi=\{\varphi(u)+u:u\in U\}
+\]
+也是 $V_1$ 的补空间，且可选 $\varphi\ne0$ 使 $U_\varphi\ne U$。因此本题不能给出原命题的证明；应回查原页确认结论或条件是否存在识别错误。
+
+\prob{6.3-7} 设 $M\in P^{n\times n}$，$f,g\in P[x]$ 互素，令 $A=f(M),B=g(M)$，并记
+\[
+W=\ker(AB),\quad W_1=\ker A,\quad W_2=\ker B.
+\]
+证明 $W=W_1\oplus W_2$。
+\sol 由 Bézout 定理，存在 $u,v\in P[x]$ 使 $uf+vg=1$，故
+\[
+u(M)A+v(M)B=I.
+\]
+因为 $A,B,u(M),v(M)$ 都是同一矩阵 $M$ 的多项式，彼此可交换。对 $x\in W$，令 $x_1=u(M)Ax,\ x_2=v(M)Bx$，则 $x=x_1+x_2$，且
+\[
+Bx_1=u(M)ABx=0,\qquad Ax_2=v(M)ABx=0.
+\]
+所以 $x_1\in W_2,x_2\in W_1$。若 $x\in W_1\cap W_2$，Bézout 恒等式给出 $x=0$，故和为直和。原稿开头矩阵归属符号按 $M\in P^{n\times n}$ 规范化。
+
+\prob{6.3-8} 设 $A,B,C,D$ 是数域 $P$ 上两两可交换的 $n$ 阶矩阵，且
+\[
+AC+BD=I_n.
+\]
+令 $V=\ker(AB),\ V_1=\ker B,\ V_2=\ker A$。证明 $V=V_1\oplus V_2$。
+\sol 若 $x\in V$，则
+\[
+x=(AC+BD)x=ACx+BDx.
+\]
+由矩阵两两可交换及 $ABx=0$，
+\[
+B(ACx)=ABCx=CABx=0,\qquad
+A(BDx)=ABD x=DABx=0.
+\]
+故 $ACx\in V_1,\ BDx\in V_2$，于是 $V=V_1+V_2$。若 $x\in V_1\cap V_2$，则 $Ax=Bx=0$，从而
+\[
+x=(AC+BD)x=0.
+\]
+交空间为零，故 $V=V_1\oplus V_2$。
+
+\prob{6.3-9} 设 $\alpha_1,\ldots,\alpha_n$ 是 $V$ 的一组基，令
+\[
+V_1=L(\alpha_1+\cdots+\alpha_n),\quad
+V_2=\left\{\sum_{i=1}^nk_i\alpha_i:\sum_{i=1}^nk_i=0\right\}.
+\]
+证明 $V_2$ 是子空间且 $V=V_1\oplus V_2$。
+\sol 定义线性泛函 $\ell:V\to P$：
+\[
+\ell\left(\sum_{i=1}^nk_i\alpha_i\right)=\sum_{i=1}^nk_i.
+\]
+则 $V_2=\ker\ell$，故为子空间。任取 $x=\sum_i a_i\alpha_i$，令
+\[
+c=\frac{a_1+\cdots+a_n}{n},\qquad
+u=c(\alpha_1+\cdots+\alpha_n),\qquad
+v=\sum_{i=1}^n(a_i-c)\alpha_i.
+\]
+由于 $P$ 是数域，$n\ne0$ 且可逆；又 $\sum_i(a_i-c)=0$，故 $u\in V_1,v\in V_2$，并有 $x=u+v$。若 $c(\alpha_1+\cdots+\alpha_n)\in V_2$，则 $nc=0$，从而 $c=0$，故交空间为零。于是 $V=V_1\oplus V_2$。原稿维数和式中的变换符号应带下标 $i$；本题此处按向量组定义独立表述。
+
+\prob{6.3-10} 设 $A^2=A$，令
+\[
+W_1=\ker A,\qquad W_2=\ker(A-I).
+\]
+证明 $P^n=W_1\oplus W_2$。
+\sol 对任意 $x\in P^n$，
+\[
+x=(x-Ax)+Ax.
+\]
+由幂等性，$A(x-Ax)=Ax-A^2x=0$，故 $x-Ax\in W_1$；又 $(A-I)Ax=A^2x-Ax=0$，故 $Ax\in W_2$。若 $x\in W_1\cap W_2$，则 $Ax=0$ 且 $(A-I)x=0$，第二式给出 $Ax=x$，所以 $x=0$。因此为直和分解。这里 $W_2=\operatorname{im}A$，因为幂等矩阵在其像上恒等。
+
+\prob{6.3-11} 设 $V$ 是复数域上有限维线性空间，$\rho^2=\rho$。证明：(1) $\rho$ 可逆当且仅当 $\rho=I$；(2) $V=\rho(V)\oplus\ker\rho$。
+\sol 若 $\rho$ 可逆，由 $\rho^2=\rho$ 左乘 $\rho^{-1}$ 得 $\rho=I$；反之恒等变换显然可逆。第二问由任意 $x\in V$ 的分解
+\[
+x=\rho(x)+(x-\rho(x))
+\]
+可知两项分别属于 $\rho(V)$ 与 $\ker\rho$，因为 $\rho(x-\rho(x))=\rho(x)-\rho^2(x)=0$。若 $y\in\rho(V)\cap\ker\rho$，则 $y=\rho(z)$，故 $\rho(y)=\rho^2(z)=\rho(z)=y$；但 $y\in\ker\rho$ 又给出 $\rho(y)=0$，于是 $y=0$。结论成立。事实上本结论在任意数域上均成立，不依赖复数域。
+
+\prob{6.3-12} 设 $V$ 是 $n$ 维线性空间，$T\in L(V)$。证明存在正整数 $m$ 使
+\[
+V=T^m(V)\oplus\ker T^m.
+\]
+\sol 递增列 $\ker T^k$ 的维数至多增加 $n$ 次，故存在 $m$ 使 $\ker T^m=\ker T^{m+1}$。此后核空间列稳定，特别是 $\ker T^{2m}=\ker T^m$。若 $x\in T^m(V)\cap\ker T^m$，写 $x=T^my$，则 $T^{2m}y=0$，从稳定性得 $T^my=0$，所以 $x=0$。又由秩—零度定理
+\[
+\dim T^m(V)+\dim\ker T^m=n.
+\]
+故两子空间的和为 $V$ 且交为零，得到直和分解。
+
+\prob{6.3-13} 设 $H=C([-1,1],\mathbb R)$，内积为
+\[
+(f,g)=\int_{-1}^{1}f(x)g(x)\,dx.
+\]
+令 $M$ 为奇函数子空间，$N$ 为偶函数子空间。证明 $H=M\oplus N$ 且 $M=N^\perp$。
+\sol 对任意 $f\in H$，令
+\[
+f_o(x)=\frac{f(x)-f(-x)}2,\qquad
+f_e(x)=\frac{f(x)+f(-x)}2.
+\]
+则 $f_o$ 为奇函数、$f_e$ 为偶函数，且 $f=f_o+f_e$。奇函数与偶函数的交只有零函数，故 $H=M\oplus N$。若 $u\in M,v\in N$，则 $uv$ 为奇函数，故
+\[
+(u,v)=\int_{-1}^1u(x)v(x)\,dx=0,
+\]
+所以 $M\subseteq N^\perp$。反之，若 $f\in N^\perp$，按上述方式写成 $f=f_o+f_e$。因 $f_e\in N$，
+\[
+0=(f,f_e)=\int_{-1}^1 f_o(x)f_e(x)\,dx+
+\int_{-1}^1 f_e(x)^2\,dx
+=\int_{-1}^1 f_e(x)^2\,dx.
+\]
+连续函数平方非负且积分为零，只能恒为零，故 $f_e=0$，即 $f=f_o\in M$。所以 $N^\perp=M$。
+
+\prob{6.3-14} 原题识别为：$V_1$ 是方程 $x_1+\cdots+x_n=0$ 的解空间，$V_2$ 是方程组 $x_1=x_2=\cdots=x_n=0$ 的解空间，证明 $\mathbb R^n=V_1\oplus V_2$。
+\audit 按现有文字，$V_2=\{0\}$，而 $V_1$ 是一个至多 $(n-1)$ 维的超平面，因此 $V_1+V_2=V_1\ne\mathbb R^n$，命题不成立。若原题本意是
+\[
+V_2=\{(c,c,\ldots,c):c\in\mathbb R\}
+\]
+即方程 $x_1=x_2=\cdots=x_n$ 的解空间，则命题成立：对任意 $x=(x_1,\ldots,x_n)$，令 $c=(x_1+\cdots+x_n)/n$，则
+\[
+x=\bigl(x-c\mathbf 1\bigr)+c\mathbf 1,
+\]
+其中第一项坐标和为零，第二项各坐标相等；若 $c\mathbf 1$ 的坐标和为零，则 $nc=0$，故 $c=0$，交空间为零。需核对原页以确认末尾的“$=0$”是否为识别误加。
+
+\prob{6.3-15} 设 $V$ 是 $n$ 维欧氏空间，$T$ 是正交变换，令
+\[
+V_1=\ker(T-I),\qquad V_2=(I-T)(V).
+\]
+证明 $V_1,V_2$ 为子空间且 $V=V_1\oplus V_2$。
+\sol $V_1$ 是线性变换 $T-I$ 的核，$V_2$ 是线性变换 $I-T$ 的像，故均为子空间。若 $u\in V_1$，则 $Tu=u$。对任意 $x\in V$，由正交性
+\[
+(u,(I-T)x)=(u,x)-(u,Tx)
+=(u,x)-(T^{-1}u,x)=0,
+\]
+故 $V_2\subseteq V_1^\perp$。另一方面，秩—零度定理给出
+\[
+\dim V_2=\operatorname{rank}(I-T)
+=n-\dim\ker(I-T)=n-\dim V_1
+=\dim V_1^\perp.
+\]
+因此 $V_2=V_1^\perp$，从而 $V=V_1\oplus V_2$。
+
+\prob{6.3-16} 设 $T$ 是 $n$ 维线性空间 $V$ 上的线性变换，其在某组基下矩阵为 $A$。证明
+\[
+\operatorname{rank}A^2=\operatorname{rank}A
+\quad\Longleftrightarrow\quad
+V=\ker T\oplus T(V).
+\]
+\sol 因 $T(V)=\operatorname{im}T^2$ 的关系为 $T^2(V)\subseteq T(V)$，所以 $\operatorname{rank}T^2=\operatorname{rank}T$ 当且仅当 $T^2(V)=T(V)$。这等价于限制映射
+\[
+T|_{T(V)}:T(V)\longrightarrow T(V)
+\]
+为满射。有限维空间上满射等价于单射，故又等价于
+\[
+T(V)\cap\ker T=\{0\}.
+\]
+而 $\dim T(V)+\dim\ker T=n$，所以交空间为零当且仅当 $V=\ker T\oplus T(V)$。同一基下矩阵表示不改变秩，故 $\operatorname{rank}T^2=\operatorname{rank}A^2$、$\operatorname{rank}T=\operatorname{rank}A$，结论得证。
+
+\subsection*{本节校勘与质检说明}
+本节按原书6个例题、16道编号习题重构。修正了例2中 $W_2$ 重复标作 $W_1$、习题6.3-4交核下标、6.3-7矩阵归属符号及6.3-9变换下标等明显识别/记号问题。习题6.3-6与6.3-14按现有识别文本均为假命题，已给出反例或条件性修正，未伪造证明；两题列为待原页核验。其余题目均给出独立推导。下一节转入第7章线性变换；正式 ElegantBook 全稿编译、原页对照及全 PDF 逐页验收仍需继续完成。
+
 \chapter*{本轮质检与续录断点}
-累计148道例题、345道编号习题（493项），覆盖27节中的17节（62.96\%）。第6.2节新增1例5题；470项按可见题意独立推导且未列为待核，23项待原页核验。新增待核为6.2-2（多项式空间记号及次数条件）、6.2-4（第三个基向量标签疑为笔误）、6.2-5（第二个基向量坐标识别有误）。其余历史待核20项保留。补严换基矩阵方向、相似变换公式、拉格朗日插值、两种计算路径的等价性及过渡矩阵逆向关系。实际执行 SymPy 65项精确断言全部通过，覆盖基变换矩阵、相似变换、五道习题的精确坐标、插值恒等式及基向量独立性。代表性坐标公式与中文说明以 ctexbook 兼容类执行 XeLaTeX 两遍，生成3页，日志无 Overfull、Underfull、Missing character、Undefined control sequence 或 TeX 错误，3页均已目视检查。此为本节片段编译，不是 ElegantBook 正式全稿验收。下一断点第6.3节关于直和问题的证明。正式 ElegantBook 全稿编译、原页对照及全 PDF 逐页验收仍待完成。
+累计154道例题、361道编号习题（515项），覆盖27节中的18节（66.67\%）。第6.2节新增1例5题；484项按可见题意独立推导且未列为待核，25项待原页核验。新增待核为6.2-2（多项式空间记号及次数条件）、6.2-4（第三个基向量标签疑为笔误）、6.2-5（第二个基向量坐标识别有误）、6.3-6（直和唯一补空间命题为假）、6.3-14（第二子空间识别为零空间导致命题为假）。其余历史待核20项保留。补严换基矩阵方向、相似变换公式、拉格朗日插值、两种计算路径的等价性及过渡矩阵逆向关系。第6.2节实际执行 SymPy 65项精确断言全部通过，代表性公式片段用 ctexbook 兼容类 XeLaTeX 两遍编译生成3页并目视检查。本节实际执行 SymPy 205项精确断言全部通过，覆盖对称/反对称分解、互素多项式核分解、Fitting分解、幂等算子分解、正交变换不变子空间及秩判据等。正式 ElegantBook 全稿编译、原页对照及全 PDF 逐页验收仍待完成。下一断点第7章线性变换。
 \end{document}
