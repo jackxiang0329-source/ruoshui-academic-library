@@ -3001,7 +3001,7 @@ p _ {3} (x) = \frac {1}{\sqrt {2 \pi} (1 / \sqrt {2})} \exp \left\{- \frac {(x -
 
 
 \begin{equation*}
-\begin{array}{r l} P (1 0 0 <   X <   1 2 0) & = \Phi \left(\frac {1 2 0 - 1 1 0}{1 2}\right) - \Phi \left(\frac {1 0 0 - 1 1 0}{1 2}\right) \\ & = \Phi \left(\frac {5}{6}\right) - \Phi \left(- \frac {5}{6}\right) \\ & = 2 \Phi \left(\frac {5}{6}\right) - 1 = 0. 5 9 5 0. \end{array}
+\begin{array}{r l} P (1 0 0 <   X <   1 2 0) & = \Phi \left(\frac {1 2 0 - 1 1 0}{1 2}\right) - \Phi \left(\frac {1 0 0 - 1 1 0}{1 2}\right) \\ & = \Phi \left(\frac {5}{6}\right) - \Phi \left(- \frac {5}{6}\right) \\ & = 2 \Phi \left(\frac {5}{6}\right) - 1 \approx 0.5953. \end{array}
 \end{equation*}
 
 
@@ -3404,11 +3404,13 @@ p _ {Y} (y) = \left\{ \begin{array}{l l} p _ {X} [ h (y) ] | h ^ {\prime} (y) |,
 
 
 \begin{equation*}
-p _ {Y} (y) = \sum_ {i} p _ {X} (h _ {i} (y)) | h _ {i} ^ {\prime} (y) |.
+p_Y(y)=\sum_{i:\,y\in g(I_i)}p_X(h_i(y))|h_i'(y)|.
 \end{equation*}
 
 
-2. 正态变量的线性变换仍为正态变量 若随机变量 X 服从正态分布 \(N(\mu, \sigma^{2})\) ，则当 \(a \neq 0\) 时，有 \(Y = aX + b \sim N(a\mu + b, a^{2}\sigma^{2})\) .
+上述逐段变换公式要求各单调区间覆盖 \(X\) 的概率质量（至多遗漏零概率集），各逆支绝对连续。密度公式几乎处处成立。若 \(g\) 在正概率集合上取常数，则可能产生原子，不能仅用密度公式；一般应先计算 \(F_Y(y)=P(g(X)\le y)\)。
+
+2. 正态变量的线性变换仍为正态变量 若随机变量 X 服从正态分布 \(N(\mu, \sigma^{2})\) ，则当 \(a \neq 0\) 时，有 \(Y=aX+b\sim N(a\mu+b,a^2\sigma^2)\)；若 \(a=0\)，则 \(Y=b\) 几乎必然成立。
 
 \subsection*{3. 对数正态分布}
 
@@ -3437,6 +3439,10 @@ p (x) = \left\{ \begin{array}{l l} \frac {1}{\sqrt {2 \pi} x \sigma} \exp \left\
 
 在,则 \(Y = F_{X}(X)\) 服从 \((0,1)\) 上的均匀分布 \(U(0,1)\) .
 
+
+\paragraph{概率积分变换补充}
+若 \(F_X\) 连续，即使不严格递增，也有 \(F_X(X)\sim U(0,1)\)。对 \(0<u<1\)，取 \(q=\sup\{x:F_X(x)\le u\}\)，连续性给 \(F_X(q)=u\)，因而 \(P(F_X(X)\le u)=u\)。一般有原子的分布不能直接使用该结论。对任意CDF，广义逆 \(Q(u)=\inf\{x:F_X(x)\ge u\}\) 满足 \(Q(U)\sim F_X\)（\(U\sim U(0,1)\)），因为 \(P(Q(U)\le x)=P(U\le F_X(x))=F_X(x)\)。
+
 \subsection*{习题与解答2.6}
 
 1. 已知离散随机变量 \(X\) 的分布列为
@@ -3451,15 +3457,24 @@ P & 1/5 & 1/6 & 1/5 & 1/15 & 11/30 \\
 
 试求 \(Y = X^2\) 与 \(Z = |X|\) 的分布列.
 
-解
-
-
-\par\textcolor{red!65!black}{原表结构待核：}\par Y；4；1；0；1；9\par P；\(\frac{1}{5}\)；\(\frac{1}{6}\)；\(\frac{1}{5}\)；\(\frac{1}{15}\)；\(\frac{11}{30}\)\par  colspan="6"\par Z；2；1；0；1；3\par P；\(\frac{1}{5}\)；\(\frac{1}{6}\)；\(\frac{1}{5}\)；\(\frac{1}{15}\)；\(\frac{11}{30}\)
-
-
-
-\par\textcolor{red!65!black}{原表结构待核：}\par Y；0；1；4；9\par P；\(\frac{1}{5}\)；\(\frac{7}{30}\)；\(\frac{1}{5}\)；\(\frac{11}{30}\)\par  colspan="5"\par Z；0；1；2；3\par P；\(\frac{1}{5}\)；\(\frac{7}{30}\)；\(\frac{1}{5}\)；\(\frac{11}{30}\)
-
+\textbf{复审解答：} 合并相同变换值的原子，尤其 \(P(X=\pm1)=1/6+1/15=7/30\)。原分布质量和为1。故
+\begin{center}
+\begin{tabular}{c|cccc}
+\toprule
+\(Y\)&0&1&4&9\\
+\midrule
+\(P\)&\(1/5\)&\(7/30\)&\(1/5\)&\(11/30\)\\
+\bottomrule
+\end{tabular}\qquad
+\begin{tabular}{c|cccc}
+\toprule
+\(Z\)&0&1&2&3\\
+\midrule
+\(P\)&\(1/5\)&\(7/30\)&\(1/5\)&\(11/30\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+两张表的概率均加总为1。
 
 2. 已知随机变量 \(X\) 的密度函数为
 
@@ -3476,24 +3491,7 @@ p (x) = \frac {2}{\pi} \cdot \frac {1}{\mathrm{e} ^ {x} + \mathrm{e} ^ {- x}}, \
 g (x) = \left\{ \begin{array}{c l} {- 1,} & {\text {当} x <   0,} \\ {1,} & {\text {当} x \geqslant 0.} \end{array} \right.
 \end{equation*}
 
-
-解 因为 \(p(x)\) 为偶函数, 所以可得 \(P(X < 0) = P(X \geqslant 0) = 0.5\) . 由此得
-
-
-\begin{equation*}
-P (Y = - 1) = P (X <   0) = P (X \geqslant 0) = P (Y = 1) = 0. 5.
-\end{equation*}
-
-
-所以 \(Y\) 的分布列为
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{ccc}
-\toprule
-Y & -1 & 1 \\
-P & 0.5 & 0.5 \\
-\bottomrule\end{tabular}}\end{center}
-
+\textbf{复审解答：} 密度为偶函数；令 \(t=e^x\)，有 \(\int_{\mathbb R}p(x)\,dx=(2/\pi)\int_0^\infty(1+t^2)^{-1}\,dt=1\)。连续性及对称性给 \(P(Y=-1)=P(X<0)=1/2\)，\(P(Y=1)=1/2\)。其余点质量为零。
 
 3. 设随机变量 X 服从 \((-1,2)\) 上的均匀分布，记
 
@@ -3505,142 +3503,31 @@ Y = \left\{ \begin{array}{l l} 1, & X \geqslant 0, \\ - 1, & X <   0. \end{array
 
 试求 Y 的分布列.
 
-解 因为 \(P(Y = -1) = P(X < 0) = 1 / 3, P(Y = 1) = P(X \geqslant 0) = 2 / 3.\) 所以 \(Y\) 的分布列为
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{ccc}
-\toprule
-Y & -1 & 1 \\
-P & 1/3 & 2/3 \\
-\bottomrule\end{tabular}}\end{center}
-
+\textbf{复审解答：} 均匀密度为 \(1/3\)，负半区间长度1，正半区间长度2。故 \(P(Y=-1)=1/3,\ P(Y=1)=2/3\)，无其他取值。
 
 4. 设随机变量 \(X \sim U(0,1)\) ，试求 1 - X 的分布.
 
-解 \(X\) 的密度函数为
-
-
-\begin{equation*}
-p _ {X} (x) = \left\{ \begin{array}{l l} 1, & 0 <   x <   1, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-因为 \(y = g(x) = 1 - x\) 在(0,1)上为严格单调减函数，其反函数为 \(x = h(y) = 1 - y\) ，且有 \(h'(y) = -1\) ，所以 \(Y = 1 - X\) 的密度函数为
-
-
-\begin{equation*}
-p _ {Y} (y) = \left\{ \begin{array}{l l} p _ {X} (1 - y) | - 1 |, & 0 <   y <   1, \\ 0, & \text {其他} \end{array} \right. = \left\{ \begin{array}{l l} 1, & 0 <   y <   1, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-这表明: 当 \(X \sim U(0,1)\) 时, 1 - X 与 X 同分布.
+\textbf{复审解答：} 设 \(Y=1-X\)。当 \(0<y<1\)，\(F_Y(y)=P(X\ge1-y)=y\)；当 \(y\le0\) 为0，当 \(y\ge1\) 为1，故 \(Y\sim U(0,1)\)。
 
 5. 设随机变量 X 服从 \((- \pi/2, \pi/2)\) 上的均匀分布，求随机变量 \(Y = \cos X\) 的密度函数 \(p_{Y}(y)\) .
 
-解 \(X\) 的密度函数为
-
-
-\begin{equation*}
-p _ {X} (x) = \left\{ \begin{array}{l l} 1 / \pi , & - \pi / 2 <   x <   \pi / 2, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-由于 X 在 \((- \pi/2, \pi/2)\) 内取值，所以 \(Y = \cos X\) 的可能取值区间为 \((0,1)\) . 在 Y 的可能取值区间外， \(p_{Y}(y) = 0\) .
-
-当 \(0 < y < 1\) 时，使 \(\{Y \leqslant y\}\) 的 \(x\) 取值范围为两个互不相交的区间 \(\Delta_{1}\) 和 \(\Delta_{2}\) ，其中 \(\Delta_{1} = (-\pi / 2, -\arccos y), \Delta_{2} = (\arccos y, \pi / 2)\) . 如图2.18. 故
-
-
-\begin{equation*}
-F _ {Y} (y) = P (Y \leqslant y) = \int_ {- \pi / 2} ^ {- \arccos y} \frac {1}{\pi} \mathrm{d} x + \int_ {\arccos y} ^ {\pi / 2} \frac {1}{\pi} \mathrm{d} x.
-\end{equation*}
-
+\textbf{复审解答：} 当 \(0<y<1\)，事件 \(\cos X\le y\) 由两个不交区间组成，总长度 \(\pi-2\arccos y\)，故 \(F_Y(y)=1-2\arccos(y)/\pi\)。求导得 \(f_Y(y)=2/[\pi\sqrt{1-y^2}]\)（\(0<y<1\)），其余为零。虽然 \(y=1\) 处密度可发散，但无原子，积分为1。
 
 \textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/331dad50-a391-4015-b45e-f3f5716359b4/01314cef2c15693397b6f82571b557c3357fba06ea0a16610403bb54a128703e.jpg}{原始图像链接}]}
 
-
-在上式两端对 \(y\) 求导，得
-
-
-图2.18
-
-
-
-\begin{equation*}
-p _ {Y} (y) = \frac {1}{\pi \sqrt {1 - y ^ {2}}} + \frac {1}{\pi \sqrt {1 - y ^ {2}}} = \frac {2}{\pi \sqrt {1 - y ^ {2}}}, \quad 0 <   y <   1.
-\end{equation*}
-
-
-即
-
-
-\begin{equation*}
-p _ {Y} (y) = \left\{ \begin{array}{l l} \frac {2}{\pi \sqrt {1 - y ^ {2}}}, & 0 <   y <   1, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
 6. 设圆的直径服从区间(0,1)上的均匀分布,求圆的面积的密度函数.
 
-解 设圆的直径为 \(X\) ，则圆的面积 \(Y = \pi X^2 /4\) ，而 \(X\) 的密度函数为
-
-
-\begin{equation*}
-p _ {x} (  x  ) = \left\{ \begin{array}{l l} 1  , & 0 <   x <   1  , \\ 0  , & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-因为 \(y = g(x) = \pi x^2 / 4\) 在区间(0,1)上为严格单调增函数，其反函数为 \(x = h(y) = \sqrt{4y / \pi}\) ，且 \(h'(y) = 1 / \sqrt{\pi y}\) ，所以圆面积 \(Y = \pi X^2 / 4\) 的密度函数为
-
-
-\begin{equation*}
-p _ {Y} (y) = \left\{ \begin{array}{l l} p _ {X} \left(\sqrt {\frac {4 y}{\pi}}\right) & \left| \frac {1}{\sqrt {\pi y}} \right|, \quad 0 <   y <   \frac {\pi}{4} = \left\{ \begin{array}{l l} \frac {1}{\sqrt {\pi y}}, & 0 <   y <   \frac {\pi}{4}, \\ 0, & \text {其他} \end{array} \right. \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
+\textbf{复审解答：} 面积 \(Y=\pi X^2/4\)，在 \(0<y<\pi/4\) 有 \(F_Y(y)=P(X\le2\sqrt{y/\pi})=2\sqrt{y/\pi}\)。两端外分别为0和1，故 \(f_Y(y)=1/\sqrt{\pi y}\)（\(0<y<\pi/4\)），其余为零。
 
 7. 设随机变量 X 服从区间 \((1,2)\) 上的均匀分布，试求 \(Y = e^{2X}\) 的密度函数.
 
-解 \(X\) 的密度函数为
-
-
-\begin{equation*}
-p _ {X} (x) = \left\{ \begin{array}{l l} 1, & 1 <   x <   2, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-由于 X 在 \((1,2)\) 内取值，所以 \(Y=e^{2X}\) 的可能取值区间为 \((\mathrm{e}^{2},\mathrm{e}^{4})\) ，且 \(y=g(x)=\mathrm{e}^{2x}\) 在区间 \((1,2)\) 上为严格单调增函数，其反函数为 \(x=h(y)=(\ln y)/2\) ，且 \(h'(y)=1/(2y)\) ，所以 \(Y=e^{2X}\) 的密度函数为
-
-
-\begin{equation*}
-p _ {Y} (y) = \left\{ \begin{array}{l l} p _ {X} \Big (\frac {\ln y}{2} \Big) & \Big | \frac {1}{2 y}, \quad \mathrm{e} ^ {2} <   y <   \mathrm{e} ^ {4}, \\ 0, & \text {其他} \end{array} \right. = \left\{ \begin{array}{l l} \frac {1}{2 y}, & \mathrm{e} ^ {2} <   y <   \mathrm{e} ^ {4}, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
+\textbf{复审解答：} 逆函数 \(x=(\ln y)/2\)，导数 \(1/(2y)\)，原支持映射为 \((e^2,e^4)\)。故 \(f_Y(y)=1/(2y)\)（\(e^2<y<e^4\)），其余为零；积分为1。
 
 8. 设随机变量 X 服从区间 \((0,2)\) 上的均匀分布.
 
 (1) 求 \(Y = X^{2}\) 的密度函数；(2) 求 \(P(Y < 2)\) .
 
-解 \(X\) 的密度函数为
-
-
-\begin{equation*}
-p _ {X} (x) = \left\{ \begin{array}{l l} 1 / 2, & 0 <   x <   2, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-(1) \(Y = X^2\) 的可能取值区间为(0,4). 因为 \(y = g(x) = x^2\) 在区间(0,2)上为严格单调增函数, 其反函数为 \(x = h(y) = \sqrt{y}\) , 且 \(h'(y) = 1 / (2\sqrt{y})\) , 所以 \(Y = X^2\) 的密度函数为
-
-
-\begin{equation*}
-p _ {Y} (y) = \left\{ \begin{array}{c c} {{p _ {X} (\sqrt {y})}} & {{\Big |   \frac {1}{2 \sqrt {y}}    \Big |    , \quad 0 <   y <   4}} \\ {{0  ,}} & {{\text {其他}}} \end{array} \right. = \left\{ \begin{array}{l l} {{\frac {1}{4 \sqrt {y}},}} & {{0 <   y <   4  ,}} \\ {{0  ,}} & {{\text {其他}.}} \end{array} \right.
-\end{equation*}
-
-
-(2) 
-
-
-\begin{equation*}
-P (Y <   2) = \int_ {0} ^ {2} \frac {1}{4 \sqrt {y}} \mathrm{d} y = \left. \frac {1}{2} \sqrt {y} \right| _ {0} ^ {2} = \frac {\sqrt {2}}{2}.
-\end{equation*}
-
+\textbf{复审解答：} 在 \(0<y<4\)，\(F_Y(y)=P(X\le\sqrt y)=\sqrt y/2\)。求导得 \(f_Y(y)=1/(4\sqrt y)\)（\(0<y<4\)），其余为零。由CDF直接得 \(P(Y<2)=\sqrt2/2\)。
 
 9. 设随机变量 X 服从区间 \((-1,1)\) 上的均匀分布, 求:
 
@@ -3648,69 +3535,25 @@ P (Y <   2) = \int_ {0} ^ {2} \frac {1}{4 \sqrt {y}} \mathrm{d} y = \left. \frac
 
 (2) \(Y = |X|\) 的密度函数.
 
-解 (1) \(P\left(|X| > \frac{1}{2}\right) = P\left(X > \frac{1}{2}\right) + P\left(X < -\frac{1}{2}\right)\) \(= \int_{\frac{1}{2}}^{1} \frac{1}{2} \mathrm{d}x + \int_{-1}^{-\frac{1}{2}} \frac{1}{2} \mathrm{d}x = \frac{1}{4} + \frac{1}{4} = 0.5.\) 
-
-(2) \(F_{Y}(y) = P(|X| \leqslant y)\) . 当 \(y < 0\) 时, \(F_{Y}(y) = 0\) ; 当 \(y \geqslant 1\) 时, \(F_{Y}(y) = 1\) ; 当 \(0 \leqslant y < 1\) 时,
-
-
-\begin{equation*}
-F _ {Y} (y) = P (- y \leqslant X \leqslant y) = \int_ {- y} ^ {y} \frac {1}{2} \mathrm{d} x = y.
-\end{equation*}
-
-
-所以得
-
-
-\begin{equation*}
-p _ {Y} (y) = \left\{ \begin{array}{l l} 1, & 0 <   y <   1, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
+\textbf{复审解答：} (1) 两侧尾区间总长度1，故概率 \(1/2\)。(2) 当 \(0\le y<1\)，\(F_Y(y)=P(-y\le X\le y)=y\)，端点外分别为0和1，故 \(Y\sim U(0,1)\)。
 
 10. 设随机变量 X 服从 \((0,1)\) 上的均匀分布, 试求以下 Y 的密度函数:
 
 (1) \(Y = -2\ln X\) ; (2) \(Y = 3X + 1\) ; 
 
-(3) \(Y = \mathrm{e}^{X}\) ; (4) \(Y = |\ln X|\) . 
+(3) \(Y = \mathrm{e}^{X}\) ; (4) \(Y = |\ln X|\) .
 
-解 \(X\) 的密度函数为
-
-
-\begin{equation*}
-p _ {X} (x) = \left\{ \begin{array}{l l} 1, & 0 <   x <   1, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-（1）因为 \(Y\) 的可能取值区间为 \((0, \infty)\) ，且 \(y = g(x) = -2\ln x\) 在区间 \((0, 1)\) 上为严格单调减函数，其反函数为 \(x = h(y) = \mathrm{e}^{-0.5y}\) ，且 \(h'(y) = -0.5\mathrm{e}^{-0.5y}\) . 所以 \(Y = -2\ln X\) 的密度函数为
-
-
-\begin{equation*}
-p _ {Y} (y) = \left\{ \begin{array}{c c} p _ {X} \left(\mathrm{e} ^ {- 0. 5 y}\right) | - 0. 5 \mathrm{e} ^ {- 0. 5 y} |, & y > 0, \\ 0, & y \leqslant 0 \end{array} \right. = \left\{ \begin{array}{l l} 0. 5 \mathrm{e} ^ {- 0. 5 y}, & y > 0, \\ 0, & y \leqslant 0. \end{array} \right.
-\end{equation*}
-
-
-（2）因为 \(Y\) 的可能取值区间为 \((1,4)\) ，且 \(y = g(x) = 3x + 1\) 在区间 \((0,1)\) 上为严格单调增函数，其反函数为 \(x = h(y) = (y - 1) / 3\) ，且 \(h'(y) = 1 / 3\) . 所以 \(Y = 3X + 1\) 的密度函数为
-
-
-\begin{equation*}
-p _ {Y} (y) = \left\{ \begin{array}{l l} p _ {X} ((y - 1) / 3)   |   1 / 3   |, & 1 <   y <   4 \\ 0, & \text {其他} \end{array} \right. = \left\{ \begin{array}{l l} 1 / 3, & 1 <   y <   4, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-（3）因为 \(Y\) 的可能取值区间为 \((1, \mathrm{e})\) ，且 \(y = g(x) = \mathrm{e}^x\) 在区间 \((0, 1)\) 上为严格单调增函数，其反函数为 \(x = h(y) = \ln y\) ，且 \(h'(y) = 1 / y.\) 所以 \(Y = \mathrm{e}^{X}\) 的密度函数为
-
-
-\begin{equation*}
-p _ {Y} (y) = \left\{ \begin{array}{l l} p _ {X} (\ln y)   |   1 / y   |, & 1 <   y <   \mathrm{e}, \\ 0, & \text {其他} \end{array} \right. = \left\{ \begin{array}{l l} 1 / y, & 1 <   y <   \mathrm{e}, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-（4）因为 \(Y\) 的可能取值区间为 \((0,\infty)\) ，且 \(y = |\ln x|\) 在区间 \((0,1)\) 上为严格单调减函数，其反函数为 \(x = h(y) = \mathrm{e}^{-y}\) ，且 \(h'(y) = -\mathrm{e}^{-y}\) . 所以 \(Y = |\ln X|\) 的密度函数为
-
-
-\begin{equation*}
-p _ {Y} (y) = \left\{ \begin{array}{c c} p _ {X} (\mathrm{e} ^ {- \gamma}) | - \mathrm{e} ^ {- \gamma} |, & y > 0 \\ 0, & y \leqslant 0 \end{array} \right. = \left\{ \begin{array}{l l} \mathrm{e} ^ {- \gamma}, & y > 0, \\ 0, & y \leqslant 0. \end{array} \right.
-\end{equation*}
-
+\textbf{复审解答：} 按原支持 \(0<X<1\) 分别反解：
+\[
+\begin{array}{c|c|c}
+Y&x=h(y)&f_Y(y)\ \text{及支持}\\ \hline
+-2\ln X&e^{-y/2}&e^{-y/2}/2,\ y>0\\
+3X+1&(y-1)/3&1/3,\ 1<y<4\\
+e^X&\ln y&1/y,\ 1<y<e\\
+|\ln X|&e^{-y}&e^{-y},\ y>0
+\end{array}
+\]
+均由 \(f_X(h(y))|h'(y)|\) 得出，所列支持之外密度均为零。第四问指数中的变量为 \(y\)，不是OCR误识别的 \(\gamma\)。
 
 11. 设随机变量 \(X\) 的密度函数为
 
@@ -3727,166 +3570,42 @@ p _ {\chi} (x) = \left\{ \begin{array}{l l} \frac {3}{2} x ^ {2}, & - 1 <   x < 
 (1) Y _ {1} = 3 X; \quad (2) Y _ {2} = 3 - X; \quad (3) Y _ {3} = X ^ {2}.
 \end{equation*}
 
-
-解（1）因为 \(Y_{1}\) 的可能取值区间为 \((-3,3)\) ，且 \(y = g(x) = 3x\) 在区间 \((-1,1)\) 上为严格单调增函数，其反函数为 \(x = h(y) = y / 3\) ，且 \(h'(y) = 1 / 3\) ，所以 \(Y_{1} = 3X\) 的密度函数为
-
-
-\begin{equation*}
-p _ {Y _ {1}} (y) = \left\{ \begin{array}{c c} p _ {X} (y / 3) | 1 / 3 |, & - 3 <   y <   3, \\ 0, & \text {其他} \end{array} \right. = \left\{ \begin{array}{l l} y ^ {2} / 1 8, & - 3 <   y <   3, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-（2）因为 \(Y_{2}\) 的可能取值区间为(2,4)，且 \(y = g(x) = 3 - x\) 在区间 \((-1,1)\) 上为严格单调减函数，其反函数为 \(x = h(y) = 3 - y\) ，且 \(h^{\prime}(y) = -1\) ，所以 \(Y_{2} = 3 - X\) 的密度函数为
-
-
-\begin{equation*}
-p _ {Y _ {2}} (y) = \left\{ \begin{array}{l l} p _ {X} (3 - y) | - 1 |, & 2 <   y <   4, \\ 0, & \text {其他} \end{array} \right. = \left\{ \begin{array}{l l} \frac {3}{2} (3 - y) ^ {2}, & 2 <   y <   4, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-（3）因为 \(Y_{3}\) 的可能取值区间为 \((0,1)\) ，所以在区间 \((0,1)\) 外， \(Y_{3}\) 的密度函数为 \(p_{Y_3}(y) = 0\) 。而当 \(0 < y < 1\) 时， \(Y_{3}\) 的分布函数为
-
-
-\begin{equation*}
-F _ {Y _ {3}} (y) = P \left(Y _ {3} \leqslant y\right) = P \left(X ^ {2} \leqslant y\right) = P (- \sqrt {y} \leqslant X \leqslant \sqrt {y}) = F _ {X} (\sqrt {y}) - F _ {X} (- \sqrt {y}),
-\end{equation*}
-
-
-上式两边关于 y 求导, 得
-
-
-\begin{equation*}
-p _ {Y _ {3}} (y) = p _ {X} (\sqrt {y}) \frac {1}{2 \sqrt {y}} + p _ {X} (- \sqrt {y}) \frac {1}{2 \sqrt {y}} = \frac {3}{2} \sqrt {y},
-\end{equation*}
-
-
-即
-
-
-\begin{equation*}
-p _ {Y _ {3}} (y) = \left\{ \begin{array}{l l} \frac {3}{2} \sqrt {y}, & 0 <   y <   1, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-这是贝塔分布 \(Be(3/2,1)\) .
+\textbf{复审解答：} 前两问直接应用单调逆变换；第三问须合并两支：
+\[
+\begin{aligned}
+ f_{Y_1}(y)&=y^2/18,\quad -3<y<3,\\
+ f_{Y_2}(y)&=3(3-y)^2/2,\quad 2<y<4,\\
+ f_{Y_3}(y)&=\frac{f_X(\sqrt y)+f_X(-\sqrt y)}{2\sqrt y}
+ =\frac32\sqrt y,\quad 0<y<1.
+\end{aligned}
+\]
+各支持之外密度为零，第三问为 \(Be(3/2,1)\)，三式积分均为1。
 
 12. 设 \(X \sim N(0, \sigma^2)\) , 求 \(Y = X^2\) 的分布.
 
-解 因为 \(Y = X^2\) 的可能取值区间为 \((0, \infty)\) ，所以当 \(y \leqslant 0\) 时， \(Y\) 的密度函数为 \(p_Y(y) = 0\) 。而当 \(y > 0\) 时， \(Y\) 的分布函数为
-
-
-\begin{equation*}
-F _ {Y} (y) = P \left(X ^ {2} \leqslant y\right) = P \left(- \sqrt {y} \leqslant X \leqslant \sqrt {y}\right) = F _ {X} (\sqrt {y}) - F _ {X} (- \sqrt {y}),
-\end{equation*}
-
-
-对上式两边关于 y 求导, 得
-
-
-\begin{equation*}
-p _ {Y} (y) = p _ {X} (\sqrt {y}) \frac {1}{2 \sqrt {y}} + p _ {X} (- \sqrt {y}) \frac {1}{2 \sqrt {y}} = \frac {1}{\sqrt {y}} \frac {1}{\sqrt {2 \pi} \sigma} \exp \left\{- \frac {y}{2 \sigma^ {2}} \right\}.
-\end{equation*}
-
-
-即
-
-
-\begin{equation*}
-p _ {Y} (y) = \left\{ \begin{array}{l l} \frac {1}{\sqrt {2 \pi y}   \sigma} \exp \left\{- \frac {y}{2 \sigma^ {2}} \right\}, & y > 0, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-这是伽马分布 \(Ga\left(\frac{1}{2}, \frac{1}{2\sigma^2}\right)\) .
+\textbf{复审解答：} 当 \(\sigma>0\)、\(y>0\)，\(F_Y(y)=2\Phi(\sqrt y/\sigma)-1\)。求导得 \(f_Y(y)=e^{-y/(2\sigma^2)}/(\sigma\sqrt{2\pi y})\)，其余为零。故 \(Y\sim Ga(1/2,1/(2\sigma^2))\)，其中第二参数为速率；亦有 \(Y/\sigma^2\sim\chi^2(1)\)。
 
 13. 设 \(X \sim N(\mu, \sigma^{2})\) ，求 \(Y = e^{X}\) 的数学期望与方差.
 
-解 因为 \(Y = \mathrm{e}^{X}\) 的可能取值范围为 \((0, \infty)\) ，且 \(y = g(x) = \mathrm{e}^{x}\) 为严格单调增函数，其反函数为 \(x = h(y) = \ln y\) ，及 \(h'(y) = 1 / y\) ，所以 \(Y\) 的密度函数为
-
-
-\begin{equation*}
-p _ {Y} (y) = \left\{ \begin{array}{l l} p _ {X} (\ln y) \left| \frac {1}{y} \right|, & y > 0, \\ 0, & \text {其他} \end{array} \right. = \left\{ \begin{array}{l l} \frac {1}{\sqrt {2 \pi}   y \sigma} \exp \left\{- \frac {(\ln y - \mu) ^ {2}}{2 \sigma^ {2}} \right\}, & y > 0, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-这是对数正态分布 \(LN(\mu, \sigma^2)\) . 为求其数学期望, 采用线性变换 \(t = (x - \mu) / \sigma\) 可得
-
-
-\begin{equation*}
-\begin{array}{l} E (Y) = \frac {1}{\sqrt {2 \pi} \sigma} \int_ {- \infty} ^ {\infty} \mathrm{e} ^ {x} \mathrm{e} ^ {- \frac {(x - \mu) ^ {2}}{2 \sigma^ {2}}} \mathrm{d} x = \frac {1}{\sqrt {2 \pi} \sigma} \int_ {- \infty} ^ {\infty} \mathrm{e} ^ {\sigma t + \mu} \mathrm{e} ^ {- t ^ {2 / 2}} \sigma \mathrm{d} t \\ = \mathrm{e} ^ {\mu} \frac {1}{\sqrt {2 \pi}} \int_ {- \infty} ^ {\infty} \mathrm{e} ^ {- (t ^ {2 / 2} - \sigma t)} \mathrm{d} t = \mathrm{e} ^ {\mu + \sigma^ {2 / 2}} \int_ {- \infty} ^ {\infty} \frac {1}{\sqrt {2 \pi}} \mathrm{e} ^ {- (t - \sigma) ^ {2 / 2}} \mathrm{d} t = \mathrm{e} ^ {\mu + \sigma^ {2 / 2}}. \end{array}
-\end{equation*}
-
-
-上式最后一个等式成立是因为积分中的被积函数是 \(N(\sigma, 1)\) 的密度函数之故.
-
-为求 \(Y\) 的方差，先求 \(E(Y^2)\) .施行相同的线性变换，可得
-
-
-\begin{equation*}
-\begin{array}{l} E (Y ^ {2}) = \frac {1}{\sqrt {2 \pi} \sigma} \int_ {- \infty} ^ {\infty} \mathrm{e} ^ {2 x} \mathrm{e} ^ {- \frac {(x - \mu) ^ {2}}{2 \sigma^ {2}}} \mathrm{d} x = \frac {1}{\sqrt {2 \pi} \sigma} \int_ {- \infty} ^ {\infty} \mathrm{e} ^ {2 \sigma t + 2 \mu} \mathrm{e} ^ {- t ^ {2 / 2}} \sigma \mathrm{d} t \\ = \mathrm{e} ^ {2 \mu} \frac {1}{\sqrt {2 \pi}} \int_ {- \infty} ^ {\infty} \mathrm{e} ^ {- (t ^ {2 / 2} - 2 \sigma t)} \mathrm{d} t = \mathrm{e} ^ {2 \mu + 2 \sigma^ {2}} \int_ {- \infty} ^ {\infty} \frac {1}{\sqrt {2 \pi}} \mathrm{e} ^ {- (t - 2 \sigma) ^ {2 / 2}} \mathrm{d} t = \mathrm{e} ^ {2 \mu + 2 \sigma^ {2}}. \end{array}
-\end{equation*}
-
-
-上式最后一个等式成立是因为积分中的被积函数是 \(N(2\sigma, 1)\) 的密度函数之故. 由此得
-
-
-\begin{equation*}
-\operatorname{Var} (Y) = E \left(Y ^ {2}\right) - [ E (Y) ] ^ {2} = \mathrm{e} ^ {2 \mu + 2 \sigma^ {2}} - \left[ \mathrm{e} ^ {\mu + \sigma^ {2} / 2} \right] ^ {2} = \mathrm{e} ^ {2 \mu + \sigma^ {2}} \left(\mathrm{e} ^ {\sigma^ {2}} - 1\right).
-\end{equation*}
-
+\textbf{复审解答：} 正态指数矩可由配方求得：
+\[
+ E(e^{tX})=\exp(t\mu+t^2\sigma^2/2).
+\]
+具体地，将密度指数与 \(tx\) 合并，得到以 \(\mu+t\sigma^2\) 为均值、方差仍为 \(\sigma^2\) 的正态密度乘上述常数，积分为1。代入 \(t=1,2\) 得
+\[
+ E(Y)=e^{\mu+\sigma^2/2},\quad
+ \operatorname{Var}(Y)=e^{2\mu+\sigma^2}(e^{\sigma^2}-1).
+\]
 
 14. 设随机变量 \(X\) 服从标准正态分布 \(N(0,1)\) , 试求以下 \(Y\) 的密度函数:
 
-(1) \(Y = |X|\) ; (2) \(Y = 2X^2 + 1\) . 
+(1) \(Y = |X|\) ; (2) \(Y = 2X^2 + 1\) .
 
-解（1） \(Y = |X|\) 的可能取值范围为 \((0,\infty)\) ，所以当 \(y \leqslant 0\) 时， \(Y\) 的密度函数为 \(p_{Y}(y) = 0\) ；当 \(y > 0\) 时， \(Y\) 的分布函数为
-
-
-\begin{equation*}
-F _ {Y} (y) = P (\left| X \right| \leqslant y) = P (- y \leqslant X \leqslant y) = F _ {X} (y) - F _ {X} (- y).
-\end{equation*}
-
-
-对上式两端关于 \(y\) 求导得
-
-
-\begin{equation*}
-p _ {Y} (y) = p _ {X} (y) + p _ {X} (- y) = \sqrt {\frac {2}{\pi}} \mathrm{e} ^ {- \frac {y ^ {2}}{2}},
-\end{equation*}
-
-
-所以 \(Y\) 的密度函数为
-
-
-\begin{equation*}
-p _ {Y} (y) = \left\{ \begin{array}{l l} {\sqrt {\frac {2}{\pi}}   \mathrm{e} ^ {- \frac {y ^ {2}}{2}},} & {y > 0,} \\ {0,} & {\text {其他}.} \end{array} \right.
-\end{equation*}
-
-
-这个分布被称为半正态分布.
-
-(2) \(Y = 2X^{2} + 1\) 的可能取值范围为 \((1, \infty)\) ，所以当 \(y \leqslant 1\) 时， \(Y\) 的密度函数为 \(p_{Y}(y) = 0\) ；当 \(y > 1\) 时， \(Y\) 的分布函数为
-
-
-\begin{equation*}
-\begin{array}{r l} F _ {Y} (y) & = P (2 X ^ {2} + 1 \leqslant y) = P \left(- \sqrt {(y - 1) / 2} \leqslant X \leqslant \sqrt {(y - 1) / 2}\right) \\ & = F _ {X} \left(\sqrt {(y - 1) / 2}\right) - F _ {X} \left(- \sqrt {(y - 1) / 2}\right). \end{array}
-\end{equation*}
-
-
-对上式两端关于 \(y\) 求导得
-
-
-\begin{equation*}
-\begin{array}{l} p _ {Y} (y) = p _ {X} \left(\sqrt {(y - 1) / 2}\right) \frac {1}{4 \sqrt {(y - 1) / 2}} + p _ {X} \left(- \sqrt {(y - 1) / 2}\right) \frac {1}{4 \sqrt {(y - 1) / 2}} \\ = \frac {1}{2 \sqrt {(y - 1) / 2}} \frac {1}{\sqrt {2 \pi}} \mathrm{e} ^ {- \frac {y - 1}{4}} = \frac {1}{2 \sqrt {\pi (y - 1)}} \mathrm{e} ^ {- \frac {y - 1}{4}}, \end{array}
-\end{equation*}
-
-
-所以 \(Y\) 的密度函数为
-
-
-\begin{equation*}
-p _ {Y} (y) = \left\{ \begin{array}{l l} \frac {1}{2 \sqrt {\pi (y - 1)}} \mathrm{e} ^ {- \frac {y - 1}{4}}, & y > 1, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
+\textbf{复审解答：} (1) 对 \(y>0\)，\(F_{|X|}(y)=2\Phi(y)-1\)，故密度为 \(\sqrt{2/\pi}e^{-y^2/2}\)。(2) 对 \(y>1\)，
+\[
+ F_{2X^2+1}(y)=2\Phi\left(\sqrt{(y-1)/2}\right)-1,
+\]
+求导为 \(e^{-(y-1)/4}/[2\sqrt{\pi(y-1)}]\)。两问在各支持外密度为零，端点无原子。
 
 15. 设随机变量 \(X\) 的密度函数为
 
@@ -3898,85 +3617,29 @@ p (x) = \left\{ \begin{array}{l l} \mathrm{e} ^ {- x}, & x > 0, \\ 0, & x \leqsl
 
 试求以下 \(Y\) 的密度函数：
 
-(1) \(Y = 2X + 1\) ; (2) \(Y = e^{X}\) ; (3) \(Y = X^{2}\) . 
+(1) \(Y = 2X + 1\) ; (2) \(Y = e^{X}\) ; (3) \(Y = X^{2}\) .
 
-解（1）因为 \(Y = 2X + 1\) 的可能取值范围是 \((1, \infty)\) ，且 \(y = g(x) = 2x + 1\) 是严格单调增函数，其反函数为 \(x = h(y) = (y - 1)/2\) ，及 \(h'(y) = 1/2\) ，所以 \(Y\) 的密度函数为
-
-
-\begin{equation*}
-p _ {Y} (y) = \left\{ \begin{array}{l l} p _ {X} \left(\frac {y - 1}{2}\right) & \left| \frac {1}{2} \right|, \quad y > 1, \\ 0, & \text {其他} \end{array} \right. = \left\{ \begin{array}{l l} \frac {1}{2} \mathrm{e} ^ {- \frac {y - 1}{2}}, & y > 1, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-（2）因为 \(Y = \mathrm{e}^{X}\) 的可能取值范围是 \((1,\infty)\) ，且 \(y = g(x) = \mathrm{e}^x\) 是严格单调增函数，其反函数为 \(x = h(y) = \ln y\) ，及 \(h'(y) = 1 / y\) ，所以 \(Y\) 的密度函数为
-
-
-\begin{equation*}
-p _ {Y} (y) = \left\{ \begin{array}{l l} p _ {X} (\ln y) & \left| \frac {1}{y} \right|, \quad y > 1 \\ 0, & \text {其他} \end{array} \right. = \left\{ \begin{array}{l l} \frac {1}{y ^ {2}}, & y > 1, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-（3）因为 \(Y = X^2\) 的可能取值范围是 \((0,\infty)\) ，且 \(y = g(x) = x^2\) 在 \((0,\infty)\) 上是严格单调增函数，其反函数为 \(x = h(y) = \sqrt{y}\) ，及 \(h^{\prime}(y) = 1 / (2\sqrt{y})\) ，所以 \(Y\) 的密度函数为
-
-
-\begin{equation*}
-p _ {Y} (y) = \left\{ \begin{array}{l l} p _ {X} (\sqrt {y}) & \left| \frac {1}{2 \sqrt {y}} \right|, \quad y > 0 \\ 0, & \text {其他} \end{array} \right. = \left\{ \begin{array}{l l} \frac {1}{2 \sqrt {y}} \mathrm{e} ^ {- \sqrt {y}}, & y > 0, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-这是韦布尔分布的特例.一般韦布尔分布(记为 \(W(m,\eta)\) )的密度函数为
-
-
-\begin{equation*}
-p (y) = \left\{ \begin{array}{l l} \frac {m}{\eta} \left(\frac {y}{\eta}\right) ^ {m - 1} \exp \left\{- \left(\frac {y}{\eta}\right) ^ {m} \right\}, & y > 0, \\ 0, & y \leqslant 0. \end{array} \right.
-\end{equation*}
-
-
-本题结论就是 \(m = 1 / 2, \eta = 1\) 时的韦布尔分布 \(W(1 / 2,1)\) .
+\textbf{复审解答：} 分别反解 \(x=(y-1)/2,\ln y,\sqrt y\)，应用密度变换：
+\[
+\begin{aligned}
+ f_1(y)&=\tfrac12e^{-(y-1)/2},&&y>1,\\
+ f_2(y)&=y^{-2},&&y>1,\\
+ f_3(y)&=e^{-\sqrt y}/(2\sqrt y),&&y>0.
+\end{aligned}
+\]
+支持之外均为零，第三个分布为 \(W(1/2,1)\)。
 
 16. 设随机变量 X 服从参数为 2 的指数分布, 试证: \(Y_{1} = e^{-2X}\) 和 \(Y_{2} = 1 - e^{-2X}\) 都服从区间 (0,1) 上的均匀分布.
 
-证 因为 \(X\) 的密度函数为
-
-
-\begin{equation*}
-p _ {X} (x) = \left\{ \begin{array}{l l} 2 \mathrm{e} ^ {- 2 x}, & x > 0, \\ 0, & \text {其他}, \end{array} \right.
-\end{equation*}
-
-
-又因为 \(Y_{1}\) 的可能取值范围是 \((0,1)\) ，且 \(y_{1} = \mathrm{e}^{-2x}\) 是严格单调减函数，其反函数为 \(x = h(y_{1}) = -0.5\ln y_{1}, h'(y_{1}) = -0.5 / y_{1}\) ，所以 \(Y_{1}\) 的密度函数为
-
-
-\begin{equation*}
-p _ {Y _ {1}} (y) = \left\{ \begin{array}{l l} p _ {X} (- 0. 5 \ln y _ {1}) | - 0. 5 / y _ {1} |, & 0 <   y _ {1} <   1 \\ 0, & \text {其他} \end{array} = \left\{ \begin{array}{l l} 1, & 0 <   y _ {1} <   1, \\ 0, & \text {其他}, \end{array} \right. \right.
-\end{equation*}
-
-
-即 \(Y_{1} \sim U(0,1)\) . 又由前面第4题知, \(Y_{2} = 1 - \mathrm{e}^{-2X} = 1 - Y_{1}\) 也服从区间 \((0,1)\) 上的均匀分布. 结论得证.
+\textbf{复审解答：} 当 \(0<u<1\)，\(P(e^{-2X}\le u)=P(X\ge-\ln u/2)=u\)。故 \(Y_1\sim U(0,1)\)。由第4题，\(Y_2=1-Y_1\sim U(0,1)\)。二者同分布但不独立，事实上 \(Y_1+Y_2=1\) 几乎必然成立。
 
 17. 设随机变量 \(X \sim LN(\mu, \sigma^{2})\) ，试证： \(Y = \ln X \sim N(\mu, \sigma^{2})\) .
 
-证 因为 \(X\) 的密度函数为
-
-
-\begin{equation*}
-p _ {X} (x) = \left\{ \begin{array}{l l} \frac {1}{\sqrt {2 \pi} x \sigma} \exp \left\{- \frac {(\ln x - \mu) ^ {2}}{2 \sigma^ {2}} \right\}, & x > 0, \\ 0, & x \leqslant 0, \end{array} \right.
-\end{equation*}
-
-
-又因为 \(Y = \ln X\) 的可能取值范围为 \((-\infty, \infty)\) ，且 \(y = g(x) = \ln x\) 是区间 \((0, \infty)\) 上的严格单调增函数，其反函数为 \(x = h(y) = \mathrm{e}^{y}, h'(y) = \mathrm{e}^{y}\) ，所以 \(Y\) 的密度函数为
-
-
-\begin{equation*}
-\begin{array}{r l} p _ {Y} (y) & = p _ {X} \left(\mathrm{e} ^ {y}\right) \left| \mathrm{e} ^ {y} \right| = \frac {1}{\sqrt {2 \pi} \mathrm{e} ^ {y} \sigma} \exp \left\{- \frac {\left(\ln \mathrm{e} ^ {y} - \mu\right) ^ {2}}{2 \sigma^ {2}} \right\} \mathrm{e} ^ {y} \\ & = \frac {1}{\sqrt {2 \pi} \sigma} \exp \left\{- \frac {(y - \mu) ^ {2}}{2 \sigma^ {2}} \right\}, \quad - \infty <   y <   \infty . \end{array}
-\end{equation*}
-
-
-这正是 \(N(\mu, \sigma^2)\) 的密度函数.
+\textbf{复审解答：} 由 \(P(\ln X\le y)=P(X\le e^y)=\Phi((y-\mu)/\sigma)\) 直接得到 \(N(\mu,\sigma^2)\)，其中 \(\sigma>0\)。等价地，逆函数为 \(e^y\)，Jacobian为 \(e^y\)。
 
 18. 设随机变量 \(Y \sim LN(5,0.12^{2})\) ，试求 \(P(Y < 188.7)\) .
 
-解 \(P(Y < 188.7) = P(\ln Y < \ln 188.7) = \Phi \left(\frac{5.24 - 5}{0.12}\right) = \Phi (2) = 0.9772.\) 
+\textbf{复审解答：} 因 \(\ln Y\sim N(5,0.12^2)\)，所求精确表达式为 \(\Phi((\ln188.7-5)/0.12)\approx0.9773211\)。原值0.9772为提前将对数舍入后的近似。
 
 \subsection*{§ 2.7 分布的其他特征数}
 
@@ -3984,9 +3647,9 @@ p _ {X} (x) = \left\{ \begin{array}{l l} \frac {1}{\sqrt {2 \pi} x \sigma} \exp 
 
 1. \(k\) 阶矩
 
-（1）称 \(\mu_{k} = E(X^{k})\) 为 \(X\) 的 \(k\) 阶原点矩.一阶原点矩就是数学期望；
+（1）当 \(E|X|^k<\infty\) 时，称 \(\mu_k=E(X^k)\) 为 \(X\) 的 \(k\) 阶原点矩.一阶原点矩就是数学期望；
 
-(2) 称 \(\nu_{k}=E(X-E(X))^{k}\) 为 X 的 k 阶中心矩. 二阶中心矩就是方差;
+(2) 称 \(\nu_k=E[(X-E(X))^k]\) 为 X 的 k 阶中心矩. 二阶中心矩就是方差;
 
 (3) 前 k 阶中心矩可用原点矩表示, 如
 
@@ -3996,7 +3659,7 @@ p _ {X} (x) = \left\{ \begin{array}{l l} \frac {1}{\sqrt {2 \pi} x \sigma} \exp 
 \end{equation*}
 
 
-2. 变异系数 称比值 \(C_r(X) = \frac{\sqrt{\operatorname{Var}(X)}}{E(X)}\) 为 \(X\) 的变异系数. 变异系数是一个无量纲的量.
+2. 变异系数 称比值 \(C_r(X) = \frac{\sqrt{\operatorname{Var}(X)}}{E(X)}\) 为 \(X\) 的变异系数（通常用于具有正均值和有限方差的比率尺度变量）. 变异系数是一个无量纲的量.
 
 3. 分位数 设连续随机变量 \(X\) 的分布函数为 \(F(x)\) , 密度函数为 \(p(x)\) . 对任意 \(p \in (0,1)\) ,
 
@@ -4030,13 +3693,13 @@ F (x _ {0. 5}) = \int_ {- \infty} ^ {x _ {0. 5}} p (x) \mathrm{d} x = 0. 5;
 \end{equation*}
 
 
-（5）若随机变量 \(X\) 的密度函数 \(p(x)\) 是偶函数，则此分布的 \(p\) 分位数 \(x_{p}\) 满足 \(x_{p} = -x_{1 - p}\) . 中位数为分布对称中心；
+（5）若随机变量 \(X\) 的密度函数 \(p(x)\) 是偶函数，则此分布的 \(p\) 分位数 \(x_{p}\) 满足 若分位点唯一，则 \(x_p=-x_{1-p}\)。对称中心是一个中位数，不保证唯一；
 
 （6）记标准正态分布的 \(p\) 分位数为 \(u_{p}\) .因为标准正态密度函数是偶函数，所以 \(u_{p} = -u_{1 - p}\) .譬如 \(u_{0.25} = -u_{0.75} = -0.675\) 
 
 （7）一般正态分布 \(N(\mu, \sigma^2)\) 的 \(p\) 分位数 \(x_p\) 满足 \(x_p = \mu + \sigma \times u_p\) . 譬如 \(N(10, 2^2)\) 的 0.25 分位数为 \(x_{0.25} = 10 + 2u_{0.25} = 8.65\) ;
 
-（8）分布的矩有可能不存在，但连续分布的分位数总存在. \(p\) 分位数 \(x_{p}\) 总是 \(p\) 的增函数.
+（8）分布的矩有可能不存在，但连续分布的分位数总存在. \(p\) 分位数采用广义逆 \(Q(p)=\inf\{x:F(x)\ge p\}\) 时关于 \(p\) 单调不减；连续但有平坦段的CDF可能有多个满足 \(F(x)=p\) 的点。
 
 \subsection*{4. 偏度系数}
 
@@ -4050,9 +3713,9 @@ F (x _ {0. 5}) = \int_ {- \infty} ^ {x _ {0. 5}} p (x) \mathrm{d} x = 0. 5;
 
 为 X 的分布的偏度系数, 简称偏度;
 
-（2）偏度系数刻画的是分布的不对称程度， \(\left|\beta_{s}\right|\) 愈大，分布的对称性愈差；
+（2）偏度是标准化三阶中心矩，反映三阶矩意义的方向性；偏度为零不必然意味着分布对称；
 
-（3）任一对称分布的偏度 \(\beta_{s} = 0\) 。当 \(\beta_{s} > 0\) 时，分布为正偏（又称右偏）；当 \(\beta_{s} < 0\) 时，分布为负偏（又称左偏）。
+（3）具有有限绝对三阶矩和正方差的对称分布的偏度 \(\beta_s=0\) 。当 \(\beta_{s} > 0\) 时，分布为正偏（又称右偏）；当 \(\beta_{s} < 0\) 时，分布为负偏（又称左偏）。
 
 \subsection*{5. 峰度系数}
 
@@ -4066,9 +3729,9 @@ F (x _ {0. 5}) = \int_ {- \infty} ^ {x _ {0. 5}} p (x) \mathrm{d} x = 0. 5;
 
 为 X 的分布的峰度系数, 简称峰度;
 
-(2) 峰度系数是刻画分布的尖峭性和尾部粗细的一个特征数；
+(2) 本书峰度指超额峰度，即标准化四阶中心矩减3；须有有限四阶矩且方差为正。它反映极端离差对四阶矩的贡献，不能单独判断密度峰高或全部尾部概率；
 
-（3）任一正态分布的峰度 \(\beta_{k} = 0\) 当 \(\beta_{k} < 0\) 时，分布比标准正态分布平坦；当 \(\beta_{k} > 0\) 时，分布比标准正态分布更尖峭.
+（3）任一正态分布的峰度 \(\beta_{k} = 0\) 超额峰度的正负只说明标准化四阶中心矩大于或小于3，并不直接推出密度的尖峭或平坦程度。
 
 6. 偏度与峰度都是描述分布(密度)形状的参数.
 
@@ -4076,65 +3739,11 @@ F (x _ {0. 5}) = \int_ {- \infty} ^ {x _ {0. 5}} p (x) \mathrm{d} x = 0. 5;
 
 1. 设随机变量 \(X \sim U(a, b)\) ，对 \(k = 1, 2, 3, 4\) ，求 \(\mu_k = E(X^k)\) 与 \(\nu_k = E(X - E(X))^k\) 。进一步求此分布的偏度系数和峰度系数。
 
-解 因为
-
-
-\begin{equation*}
-E \left(X ^ {k}\right) = \int_ {a} ^ {b} \frac {x ^ {k}}{b - a} \mathrm{d} x = \frac {1}{b - a} \times \frac {b ^ {k + 1} - a ^ {k + 1}}{k + 1},
-\end{equation*}
-
-
-所以
-
-
-\begin{equation*}
-\mu_ {1} = E (X) = \frac {a + b}{2}, \quad \mu_ {2} = E (X ^ {2}) = \frac {1}{3} (a ^ {2} + a b + b ^ {2}),
-\end{equation*}
-
-
-
-\begin{equation*}
-\mu_ {3} = E (X ^ {3}) = \frac {1}{4} (a ^ {3} + a ^ {2} b + a b ^ {2} + b ^ {3}),
-\end{equation*}
-
-
-
-\begin{equation*}
-\mu_ {4} = E \left(X ^ {4}\right) = \frac {1}{5} \left(a ^ {4} + a ^ {3} b + a ^ {2} b ^ {2} + a b ^ {3} + b ^ {4}\right).
-\end{equation*}
-
-
-
-\begin{equation*}
-\nu_ {1} = E (X - E (X)) = 0, \quad \nu_ {2} = E (X - E (X)) ^ {2} = \operatorname{Var} (X) = \frac {(b - a) ^ {2}}{1 2},
-\end{equation*}
-
-
-
-\begin{equation*}
-\nu_ {3} = \mu_ {3} - 3 \mu_ {2} \mu_ {1} + 2 \mu_ {1} ^ {3} = 0, \quad \nu_ {4} = \mu_ {4} - 4 \mu_ {3} \mu_ {1} + 6 \mu_ {2} \mu_ {1} ^ {2} - 3 \mu_ {1} ^ {4} = \frac {(b - a) ^ {4}}{8 0}.
-\end{equation*}
-
-
-偏度系数和峰度系数分别为
-
-
-\begin{equation*}
-\beta_ {s} = \frac {\nu_ {3}}{\nu_ {2} ^ {3 / 2}} = 0, \quad \beta_ {k} = \frac {\nu_ {4}}{\nu_ {2} ^ {2}} - 3 = \frac {(b - a) ^ {4} / 8 0}{[ (b - a) ^ {2} / 1 2 ] ^ {2}} - 3 = - 1. 2.
-\end{equation*}
-
-
-注：上述 \(\beta_{s},\beta_{k}\) 与 \(a,b\) 无关，这表明：任一均匀分布的偏度为0，峰度为-1.2.
+\textbf{复审解答：} 设 \(a<b\)。积分得 \(\mu_k=(b^{k+1}-a^{k+1})/[(k+1)(b-a)]\)（\(k=1,2,3,4\)）。令 \(h=(b-a)/2\)，中心化后服从 \(U(-h,h)\)，奇数中心矩为0，偶数中心矩为 \(h^k/(k+1)\)，故 \(\nu_1=\nu_3=0,\nu_2=(b-a)^2/12,\nu_4=(b-a)^4/80\)。偏度为0，超额峰度为 \(12^2/80-3=-6/5\)。
 
 2. 设随机变量 \(X \sim U(0, a)\) ，求此分布的变异系数.
 
-解 因为 \(E(X) = a / 2\) ， \(\operatorname{Var}(X) = a^2 /12\) ，所以此分布的变异系数为
-
-
-\begin{equation*}
-C _ {v} (X) = \frac {\sqrt {\operatorname{Var} (X)}}{E (X)} = \frac {\sqrt {a ^ {2} / 1 2}}{a / 2} = \frac {\sqrt {3}}{3} = 0. 5 7 7 4.
-\end{equation*}
-
+\textbf{复审解答：} \(a>0\)，均值为 \(a/2\)，标准差为 \(a/\sqrt{12}\)，故 \(C_v=1/\sqrt3\approx0.5774\)。
 
 3. 求以下分布的中位数：
 
@@ -4144,123 +3753,25 @@ C _ {v} (X) = \frac {\sqrt {\operatorname{Var} (X)}}{E (X)} = \frac {\sqrt {a ^ 
 
 (3) 对数正态分布 \(LN(\mu, \sigma^{2})\) .
 
-解（1）从 \(0.5 = \int_{a}^{x_{0.5}}\frac{1}{b - a}\mathrm{d}x\) 中解得 \(x_{0.5} = \frac{a + b}{2}\) 
-
-(2) 记 \(X \sim N(\mu, \sigma^2)\) , 由 \(P(X \leqslant \mu) = \Phi\left(\frac{\mu - \mu}{\sigma}\right) = 0.5\) 可得 \(x_{0.5} = \mu\) .
-
-（3）记 \(Y \sim LN(\mu, \sigma^2)\) ，令 \(X = \ln Y\) ，则 \(X \sim N(\mu, \sigma^2)\) . 又记 \(x_{0.5}\) 为 \(X\) 的中位数， \(y_{0.5}\) 为 \(Y\) 的中位数，则由（2）知 \(x_{0.5} = \mu\) ，即
-
-
-\begin{equation*}
-0. 5 = P (X \leqslant \mu) = P (\ln Y \leqslant \mu) = P (Y \leqslant \mathrm{e} ^ {\mu}),
-\end{equation*}
-
-
-由此得 \(y_{0.5} = e^{\mu}\) .
+\textbf{复审解答：} 三个CDF在各自支持内部严格递增，中位数唯一。均匀分布令 \((x-a)/(b-a)=1/2\) 得 \((a+b)/2\)；正态由对称性得 \(\mu\)；对数正态由 \(P(Y\le e^\mu)=P(\ln Y\le\mu)=1/2\) 得 \(e^\mu\)。
 
 4. 设随机变量 \(X \sim Ga(\alpha, \lambda)\) , 对 \(k = 1, 2, 3\) , 求 \(\mu_k = E(X^k)\) 与 \(\nu_k = E(X - E(X))^k\) .
 
-解 因为
-
-
-\begin{equation*}
-E (X ^ {k}) = \frac {\lambda^ {\alpha}}{\Gamma (\alpha)} \int_ {0} ^ {\infty} x ^ {k + \alpha - 1} \mathrm{e} ^ {- \lambda x} \mathrm{d} x = \frac {\Gamma (k + \alpha)}{\Gamma (\alpha) \lambda^ {k}},
-\end{equation*}
-
-
-所以
-
-
-\begin{equation*}
-\mu_ {1} = E (X) = \frac {\alpha}{\lambda}, \quad \mu_ {2} = E (X ^ {2}) = \frac {\alpha (\alpha + 1)}{\lambda^ {2}},
-\end{equation*}
-
-
-
-\begin{equation*}
-\mu_ {3} = E (X ^ {3}) = \frac {\alpha (\alpha + 1) (\alpha + 2)}{\lambda^ {3}},
-\end{equation*}
-
-
-
-\begin{equation*}
-\nu_ {1} = E (X - E (X)) = 0, \quad \nu_ {2} = \operatorname{Var} (X) = \frac {\alpha}{\lambda^ {2}},
-\end{equation*}
-
-
-
-\begin{equation*}
-\nu_ {3} = \mu_ {3} - 3 \mu_ {2} \mu_ {1} + 2 \mu_ {1} ^ {3} = \frac {2 \alpha}{\lambda^ {3}}.
-\end{equation*}
-
+\textbf{复审解答：} 速率参数 \(\lambda>0\)、形状 \(\alpha>0\)。积分换元 \(u=\lambda x\) 得 \(\mu_k=\Gamma(\alpha+k)/[\lambda^k\Gamma(\alpha)]\)，所以
+\[
+ \mu_1=\alpha/\lambda,\quad
+ \mu_2=\alpha(\alpha+1)/\lambda^2,\quad
+ \mu_3=\alpha(\alpha+1)(\alpha+2)/\lambda^3.
+\]
+代入中心矩公式得 \(\nu_1=0,\nu_2=\alpha/\lambda^2,\nu_3=2\alpha/\lambda^3\)。
 
 5. 设随机变量 \(X \sim Exp(\lambda)\) , 对 \(k = 1, 2, 3, 4\) , 求 \(\mu_k = E(X^k)\) 与 \(\nu_k = E(X - E(X))^k\) . 进一步求此分布的变异系数、偏度系数和峰度系数.
 
-解 因为
-
-
-\begin{equation*}
-E \left(X ^ {k}\right) = \lambda \int_ {0} ^ {\infty} x ^ {k} \mathrm{e} ^ {- \lambda x} \mathrm{d} x = \frac {k !}{\lambda^ {k}},
-\end{equation*}
-
-
-所以
-
-
-\begin{equation*}
-\mu_ {1} = E (X) = \frac {1}{\lambda}, \quad \mu_ {2} = E (X ^ {2}) = \frac {2}{\lambda^ {2}},
-\end{equation*}
-
-
-
-\begin{equation*}
-\mu_ {3} = E \left(X ^ {3}\right) = \frac {6}{\lambda^ {3}}, \quad \mu_ {4} = E \left(X ^ {4}\right) = \frac {2 4}{\lambda^ {4}},
-\end{equation*}
-
-
-
-\begin{equation*}
-\nu_ {1} = E (X - E (X)) = 0, \quad \nu_ {2} = \operatorname{Var} (X) = \frac {1}{\lambda^ {2}},
-\end{equation*}
-
-
-
-\begin{equation*}
-\nu_ {3} = \mu_ {3} - 3 \mu_ {2} \mu_ {1} + 2 \mu_ {1} ^ {3} = \frac {2}{\lambda^ {3}}, \quad \nu_ {4} = \mu_ {4} - 4 \mu_ {3} \mu_ {1} + 6 \mu_ {2} \mu_ {1} ^ {2} - 3 \mu_ {1} ^ {4} = \frac {9}{\lambda^ {4}}.
-\end{equation*}
-
-
-此分布的变异系数、偏度系数和峰度系数分别为
-
-
-\begin{equation*}
-C _ {v} (X) = \frac {\sqrt {\operatorname{Var} (X)}}{E (X)} = \frac {\sqrt {1 / \lambda^ {2}}}{1 / \lambda} = 1,
-\end{equation*}
-
-
-
-\begin{equation*}
-\beta_ {s} = \frac {\nu_ {3}}{\nu_ {2} ^ {3 / 2}} = \frac {2 / \lambda^ {3}}{\left[ 1 / \lambda^ {2} \right] ^ {3 / 2}} = 2, \quad \beta_ {k} = \frac {\nu_ {4}}{\nu_ {2} ^ {2}} - 3 = \frac {9 / \lambda^ {4}}{1 / \lambda^ {4}} - 3 = 6.
-\end{equation*}
-
-
-由此可见:指数分布的变异系数、偏度系数与峰度系数均与参数 \(\lambda\) 无关.它永远是正偏尖峰.
+\textbf{复审解答：} 指数分布是形状为1的伽马分布，故 \(\mu_k=k!/\lambda^k\)。中心矩为 \(0,1/\lambda^2,2/\lambda^3,9/\lambda^4\)。因此 \(C_v=1,\beta_s=2,\beta_k=6\)（超额峰度），三者均与正速率参数无关。
 
 6. 设随机变量 X 服从正态分布 \(N(10,9)\) ，试求 \(x_{0.1}\) 和 \(x_{0.9}\) .
 
-解 一般正态分布 \(N(\mu, \sigma^2)\) 的 \(p\) 分位数 \(x_p\) 与标准正态分布的 \(p\) 分位数 \(u_p\) 间满足关系式： \(x_p = \mu + \sigma \times u_p\) ，所以
-
-
-\begin{equation*}
-x _ {0. 1} = 1 0 + 3 u _ {0. 1} = 1 0 + 3 \times (- 1. 2 8 2) = 6. 1 5 4,
-\end{equation*}
-
-
-
-\begin{equation*}
-x _ {0. 9} = 1 0 + 3 u _ {0. 9} = 1 0 + 3 \times 1. 2 8 2 = 1 3. 8 4 6.
-\end{equation*}
-
+\textbf{复审解答：} 标准差为3，故 \(x_{0.1}=10+3\Phi^{-1}(0.1)\approx6.15535\)，\(x_{0.9}=10+3\Phi^{-1}(0.9)\approx13.84465\)。对称性给二者和为20。
 
 7. 设随机变量 \(X\) 服从双参数韦布尔分布, 其分布函数为
 
@@ -4272,41 +3783,7 @@ F (x) = 1 - \exp \left\{- \left(\frac {x}{\eta}\right) ^ {m} \right\}, \quad x >
 
 其中 \(\eta > 0, m > 0\) . 试写出该分布的 \(p\) 分位数 \(x_{p}\) 的表达式，且求出当 \(m = 1.5, \eta = 1000\) 时的 \(x_{0.1}, x_{0.5}, x_{0.8}\) 的值.
 
-解 因为 \(p\) 分位数 \(x_{p}\) 满足
-
-
-\begin{equation*}
-1 - \exp \left\{- \left(\frac {x _ {p}}{\eta}\right) ^ {m} \right\} = p,
-\end{equation*}
-
-
-解之得
-
-
-\begin{equation*}
-x _ {p} = \eta [ - \ln (1 - p) ] ^ {1 / m}.
-\end{equation*}
-
-
-将 \(m = 1.5, \eta = 1000\) 代入上式，可得
-
-
-\begin{equation*}
-x _ {0. 1} = 1 0 0 0 (- \ln 0. 9) ^ {1 / 1. 5} = 2 2 3. 0 8,
-\end{equation*}
-
-
-
-\begin{equation*}
-x _ {0. 5} = 1 0 0 0 (- \ln 0. 5) ^ {1 / 1. 5} = 7 8 3. 2 2,
-\end{equation*}
-
-
-
-\begin{equation*}
-x _ {0. 8} = 1 0 0 0 (- \ln 0. 2) ^ {1 / 1. 5} = 1 3 7 3. 3 6.
-\end{equation*}
-
+\textbf{复审解答：} 在 \(0<p<1\) 时反解 \(F(x_p)=p\)，得 \(x_p=\eta[-\ln(1-p)]^{1/m}\)。代入给定参数，三个分位数依次为223.08、783.22、1373.36（约值）。
 
 8. 自由度为 2 的 \(\chi^2\) 分布的密度函数为
 
@@ -4316,19 +3793,9 @@ p (x) = \frac {1}{2} \mathrm{e} ^ {- \frac {x}{2}}, \quad x > 0.
 \end{equation*}
 
 
-试求出其分布函数及分位数 \(x_{0.1}, x_{0.5}, x_{0.8}\) 
+试求出其分布函数及分位数 \(x_{0.1}, x_{0.5}, x_{0.8}\)
 
-解 此分布的分布函数 \(F(x)\) 为
-
-当 \(x \leqslant 0\) 时, \(F(x) = 0\) ; 当 \(x > 0\) 时,
-
-
-\begin{equation*}
-F (x) = P (X \leqslant x) = \int_ {0} ^ {x} \frac {1}{2} \mathrm{e} ^ {- \frac {t}{2}} \mathrm{d} t = 1 - \mathrm{e} ^ {- \frac {x}{2}}.
-\end{equation*}
-
-
-所以此分布的 \(p\) 分位数 \(x_{p}\) 满足 \(p = F(x_{p}) = 1 - \mathrm{e}^{-\frac{p}{2}}\) ，从中解得 \(x_{p} = -2\ln (1 - p)\) .由此得 \(x_{0.1} = -2\ln 0.9 = 0.211;x_{0.5} = -2\ln 0.5 = 1.386;x_{0.8} = -2\ln 0.2 = 3.219.\) 
+\textbf{复审解答：} 对 \(x\le0\)，\(F(x)=0\)；对 \(x>0\)，积分得 \(F(x)=1-e^{-x/2}\)。令 \(p=1-e^{-x_p/2}\)（原式指数误写为 \(p\)），得 \(x_p=-2\ln(1-p)\)。三个数值约为0.21072、1.38629、3.21888。
 
 9. 设随机变量 X 的密度函数 \(p(x)\) 关于直线 x = c 是对称的，且 \(E(X)\) 存在，试证：
 
@@ -4336,61 +3803,18 @@ F (x) = P (X \leqslant x) = \int_ {0} ^ {x} \frac {1}{2} \mathrm{e} ^ {- \frac {
 
 (2) 如果 c = 0，则 \(x_{p} = -x_{1-p}\) .
 
-证 （1）由 \(p(x)\) 关于直线 x=c 对称可知 \(p(c+x)=p(c-x)\) ， \(-\infty<x<\infty\) ，因此
-
-
-\begin{equation*}
-\begin{array}{r l} E (X - c) & = \int_ {- \infty} ^ {\infty} (x - c) p (x) \mathrm{d} x = \int_ {- \infty} ^ {\infty} t p (t + c) \mathrm{d} t \\ & = \int_ {- \infty} ^ {\infty} t p (c - t) \mathrm{d} t = \int_ {- \infty} ^ {\infty} (c - y) p (y) \mathrm{d} y \\ & = E (c - X), \end{array}
-\end{equation*}
-
-
-所以得 \(E(X) = c.\) 又由
-
-
-\begin{equation*}
-\begin{array}{r l} 0. 5 & = \int_ {- \infty} ^ {x _ {0. 5}} p (x) \mathrm{d} x = \int_ {- \infty} ^ {x _ {0. 5} - c} p (c + y) \mathrm{d} y \\ & = \int_ {- \infty} ^ {x _ {0. 5} - c} p (c - y) \mathrm{d} y = \int_ {2 c - x _ {0. 5}} ^ {\infty} p (t) \mathrm{d} t = \int_ {x _ {0. 5}} ^ {\infty} p (x) \mathrm{d} x, \end{array}
-\end{equation*}
-
-
-所以 \(2c - x_{0.5} = x_{0.5}\) ，由此得 \(x_{0.5} = c\) .
-
-(2) 当 c = 0 时，
-
-
-\begin{equation*}
-p = \int_ {- \infty} ^ {x _ {p}} p (x) \mathrm{d} x = \int_ {- x _ {p}} ^ {\infty} p (- y) \mathrm{d} y = \int_ {- x _ {p}} ^ {\infty} p (y) \mathrm{d} y = 1 - F (- x _ {p}),
-\end{equation*}
-
-
-又由
-
-
-\begin{equation*}
-F (- x _ {p}) = 1 - p, \quad \text {即} \quad - x _ {p} = x _ {1 - p},
-\end{equation*}
-
-
-由此得结论.
+\textbf{复审解答：} 题设须区分中位数存在与唯一性。令 \(Z=X-c\)，对称性使 \(Z\) 与 \(-Z\) 同分布；由绝对可积性得 \(E(Z)=-E(Z)=0\)，故 \(E(X)=c\)。连续性及对称性给 \(F(c)=1/2\)，故 \(c\) 是中位数，但未必唯一。例如在 \((-2,-1)\cup(1,2)\) 上取密度 \(1/2\)，所有 \([-1,1]\) 中的点都是中位数，广义逆中位数为 \(-1\)。当 \(c=0\)，\(F(-x)=1-F(x)\)，因此若分位数唯一，\(x_p=-x_{1-p}\)；一般只能断言满足 \(F(x)=p\) 的解集与满足 \(F(x)=1-p\) 的解集关于0对称。
 
 10. 试证随机变量 X 的偏度系数与峰度系数对位移和改变比例尺是不变的, 即对任意的实数 \(a, b (b \neq 0)\) , \(Y = a + bX\) 与 X 有相同的偏度系数与峰度系数.
 
-解 因为 \(E(Y) = E[a + bX] = a + bE(X)\) ，所以
-
-
-\begin{equation*}
-\frac {E [ Y - E (Y) ] ^ {3}}{\{E [ Y - E (Y) ] ^ {2} \} ^ {3 / 2}} = \frac {E [ a + b X - a - b E (X) ] ^ {3}}{\{E [ a + b X - a - b E (X) ] ^ {2} \} ^ {3 / 2}} = \frac {E [ X - E (X) ] ^ {3}}{\{E [ X - E (X) ] ^ {2} \} ^ {3 / 2}},
-\end{equation*}
-
-
-即 \(Y\) 与 \(X\) 有相同的偏度系数. 又因为
-
-
-\begin{equation*}
-\frac {E [ Y - E (Y) ] ^ {4}}{\left\{E [ Y - E (Y) ] ^ {2} \right\} ^ {2}} = \frac {E [ a + b X - a - b E (X) ] ^ {4}}{\left\{E [ a + b X - a - b E (X) ] ^ {2} \right\} ^ {2}} = \frac {E [ X - E (X) ] ^ {4}}{\left\{E [ X - E (X) ] ^ {2} \right\} ^ {2}},
-\end{equation*}
-
-
-所以 Y 与 X 有相同的峰度系数.
+\textbf{复审解答：} 原命题对负比例系数不成立。设 \(E|X|^4<\infty,\operatorname{Var}(X)>0\)。由 \(Y-EY=b(X-EX)\)，有
+\[
+ \nu_j(Y)=b^j\nu_j(X),\qquad
+ \beta_s(Y)=\frac{b^3}{|b|^3}\beta_s(X)
+ =\operatorname{sgn}(b)\beta_s(X),\qquad
+ \beta_k(Y)=\beta_k(X).
+\]
+因此正比例缩放和平移保持偏度、峰度；负比例缩放使偏度变号而峰度不变。例：\(X\sim Exp(1)\) 的偏度为2，\(-X\) 的偏度为 \(-2\)。
 
 11. 设某项维修时间 T(单位: 分) 服从对数正态分布 \(LN(\mu, \sigma^{2})\) .
 
@@ -4400,265 +3824,60 @@ F (- x _ {p}) = 1 - p, \quad \text {即} \quad - x _ {p} = x _ {1 - p},
 
 (3) 若 \(\mu = 4.1271, \sigma = 1.0364\) , 求完成 95\% 维修任务的时间.
 
-解 因为 \(T \sim LN(\mu, \sigma^2)\) ，所以 \(X = \ln T \sim N(\mu, \sigma^2)\) . 记 \(x_p\) 为 \(N(\mu, \sigma^2)\) 的 \(p\) 分位数， \(u_p\) 为 \(N(0,1)\) 的 \(p\) 分位数，则由
-
-
-\begin{equation*}
-p = P (X \leqslant x _ {p}) = \Phi \left(\frac {x _ {p} - \mu}{\sigma}\right) = \Phi (u _ {p})
-\end{equation*}
-
-
-知
-
-
-\begin{equation*}
-x _ {p} = \mu + \sigma u _ {p}.
-\end{equation*}
-
-
-（1）因为 \(p = P(X \leqslant x_p) = P(\ln T \leqslant x_p) = P(T \leqslant \mathrm{e}^{x_p})\) ，所以
-
-
-\begin{equation*}
-t _ {p} = \mathrm{e} ^ {x _ {p}} = \exp \left\{\mu + \sigma u _ {p} \right\}.
-\end{equation*}
-
-
-(2) 由本节习题 3(3) 知 \(t_{0.5} = e^{4.1271} = 62\) .
-
-（3）因为 \(u_{0.95} = 1.645\) ，所以当 \(\mu = 4.1271, \sigma = 1.0364\) 时，完成 \(95\%\) 的维修任务的时间 \(t_{0.95}\) 为
-
-
-\begin{equation*}
-t _ {0. 9 5} = \exp \{4. 1 2 7 1 + 1. 0 3 6 4 \times 1. 6 4 5 \} = 3 4 1.
-\end{equation*}
-
+\textbf{复审解答：} 因 \(\ln T\sim N(\mu,\sigma^2)\)，分位数 \(t_p=e^{\mu+\sigma\Phi^{-1}(p)}\)。中位数 \(e^{4.1271}\approx62\) 分钟，95\%分位数为 \(e^{4.1271+1.0364\Phi^{-1}(0.95)}\approx341\) 分钟。这是单次维修时间分布的分位数，不保证实际有限任务中恰有95\%完成。
 
 12. 某种绝缘材料的使用寿命 \(T\) （单位：小时）服从对数正态分布 \(LN(\mu, \sigma^2)\) . 若已知分位数 \(t_{0.2} = 5000\) 小时， \(t_{0.8} = 65000\) 小时，求 \(\mu\) 和 \(\sigma\) .
 
-解 由上一题知对数正态分布 \(LN(\mu, \sigma^2)\) 的 \(p\) 分位数为
-
-
-\begin{equation*}
-t _ {p} = \exp \left\{\mu + \sigma u _ {p} \right\},
-\end{equation*}
-
-
-其中 \(u_{p}\) 为标准正态分布 \(N(0,1)\) 的 p 分位数, 所以根据题意有
-
-
-\begin{equation*}
-5 0 0 0 = t _ {0. 2} = \exp \left\{\mu + \sigma u _ {0. 2} \right\},
-\end{equation*}
-
-
-
-\begin{equation*}
-6 5 0 0 0 = t _ {0. 8} = \exp \left\{\mu + \sigma u _ {0. 8} \right\}.
-\end{equation*}
-
-
-将 \(u_{0.2} = -0.845, u_{0.8} = 0.845\) 代入上面两式，可解得
-
-
-\begin{equation*}
-\mu = 9. 7 9 9 7, \quad \sigma = 1. 5 1 7 8.
-\end{equation*}
-
+\textbf{复审解答：} 取对数得 \(\ln5000=\mu+\sigma z_{0.2}\)、\(\ln65000=\mu+\sigma z_{0.8}\)，其中 \(z_p=\Phi^{-1}(p)\)。由对称性，
+\[
+ \mu=\tfrac12\ln(5000\cdot65000)\approx9.79967,\quad
+ \sigma=\frac{\ln(13)}{2z_{0.8}}\approx1.52381.
+\]
+原解使用0.845近似，导致标准差偏差。
 
 13. 某厂决定按过去生产状况对月生产额最高的 \(5\%\) 的工人发放高产奖. 已知过去每人每月生产额 \(X\) (单位: 千克) 服从正态分布 \(N(4000, 60^2)\) , 试问高产奖发放标准应把生产额定为多少?
 
-解 根据题意知, 求满足 \(P(X > k) = 0.05\) 的 k, 即 \(k = x_{0.95}\) , 其中 \(x_{0.95}\) 为分布 \(N(4000, 60^{2})\) 的 95\% 分位数. 又记 \(u_{p}\) 为标准正态分布 \(N(0, 1)\) 的 p 分位数, 则由 \(x_{p} = \mu + \sigma u_{p}\) , 及 \(u_{0.95} = 1.645\) 可得
-
-
-\begin{equation*}
-x _ {0. 9 5} = 4 0 0 0 + 6 0 \times 1. 6 4 5 = 4 0 9 8. 7
-\end{equation*}
-
-
-因此可将高产奖发放标准定在生产额为 4099 千克.
+\textbf{复审解答：} 令 \(P(X>k)=0.05\)，则 \(k=4000+60\Phi^{-1}(0.95)\approx4098.6912\) kg。如阈值只能取整数且要求获奖比例不超过5\%，取4099 kg。
 
 \subsection*{补充习题及解答}
 
 14. 设 \(X \sim N(\mu, \sigma^2)\) , 求 \(E(|X - \mu|)^k\) .
 
-解
-
-
-\begin{equation*}
-E (\left| X - \mu \right|) ^ {k} = \frac {1}{\sqrt {2 \pi} \sigma} \int_ {- \infty} ^ {\infty} | x - \mu | ^ {k} e ^ {- \frac {(x - \mu) ^ {2}}{2 \sigma^ {2}}} d x.
-\end{equation*}
-
-
-若令 \(y = (x - \mu) / \sigma, \sigma \mathrm{d}y = \mathrm{d}x\) ，可得
-
-
-\begin{equation*}
-E (\left| X - \mu \right|) ^ {k} = \frac {1}{\sqrt {2 \pi}} \int_ {- \infty} ^ {\infty} \sigma^ {k} | y | ^ {k} \mathrm{e} ^ {- y ^ {2 / 2}} \mathrm{d} y = \sqrt {\frac {2}{\pi}} \int_ {0} ^ {\infty} \sigma^ {k} y ^ {k} \mathrm{e} ^ {- y ^ {2 / 2}} \mathrm{d} y.
-\end{equation*}
-
-
-再令 \(y^{2} / 2 = t, y = (2t)^{1 / 2}, \mathrm{d}y = (2t)^{-1 / 2}\mathrm{d}t\) ，可得
-
-
-\begin{equation*}
-E (\left| X - \mu \right|) ^ {k} = \frac {\sigma^ {k}}{\sqrt {\pi}} 2 ^ {k / 2} \int_ {0} ^ {\infty} t ^ {k / 2 - 1 / 2} \mathrm{e} ^ {- t} \mathrm{d} t = \frac {\sigma^ {k}}{\sqrt {\pi}} 2 ^ {k / 2} \Gamma \left(\frac {k + 1}{2}\right).
-\end{equation*}
-
-
-当 \(k\) 为偶数时， \(E(\left|X - \mu\right|^k) = (k - 1)!! \sigma^k;\) 
-
-当 \(k\) 为奇数时， \(E(|X - \mu|^k) = (k - 1)!! \sigma^k \cdot \sqrt{2 / \pi}\) ，其中 \(n!!\) 表示不超过 \(n\) 且与 \(n\) 有相同奇偶性的所有正整数的乘积.
+\textbf{复审解答：} 令 \(Z=(X-\mu)/\sigma\)，由偶性及换元 \(t=z^2/2\) 得
+\[
+ E|X-\mu|^k=\sigma^k 2^{k/2}\frac{\Gamma((k+1)/2)}{\sqrt\pi},
+ \qquad k>-1.
+\]
+对非负整数 \(k\)，偶数时为 \((k-1)!!\sigma^k\)，奇数时为 \((k-1)!!\sigma^k\sqrt{2/\pi}\)，约定 \((-1)!!=0!!=1\)。若 \(k\le-1\)，积分在零附近发散。
 
 15. 设随机变量 X 服从参数为 \(\lambda\) 的泊松分布, 试求 X 的前四阶原点矩、中心矩、偏度与峰度.
 
-解 分几步进行.
-
-(1) 先求 k 阶原点矩的递推公式. 按定义
-
-
-\begin{equation*}
-\mu_ {k} = \sum_ {x = 0} ^ {\infty} x ^ {k} \frac {\lambda^ {x}}{x !} \mathrm{e} ^ {- \lambda}, \quad \lambda > 0.
-\end{equation*}
-
-
-显然 \(\mu_0 = 1\) ，而当 \(k\geqslant 1\) 时有
-
-
-\begin{equation*}
-\begin{array}{l} \mu_ {k} = \lambda \sum_ {x = 1} ^ {\infty} [ (x - 1) + 1 ] ^ {k - 1} \frac {\lambda^ {x - 1}}{(x - 1) !} \mathrm{e} ^ {- \lambda} \\ = \lambda \sum_ {x = 1} ^ {\infty} \sum_ {i = 0} ^ {k - 1} \binom {k - 1} {i} (x - 1) ^ {i} \frac {\lambda^ {x - 1}}{(x - 1) !} \mathrm{e} ^ {- \lambda} \\ = \lambda \sum_ {i = 0} ^ {k - 1} \binom {k - 1} {i} \sum_ {x = 1} ^ {\infty} (x - 1) ^ {i} \frac {\lambda^ {x - 1}}{(x - 1) !} \mathrm{e} ^ {- \lambda} = \lambda \sum_ {i = 0} ^ {k - 1} \binom {k - 1} {i} \mu_ {i}. \end{array}
-\end{equation*}
-
-
-(2) 由此递推公式可导出前四阶原点矩.
-
-
-\begin{equation*}
-\begin{array}{l} \mu_ {1} = \lambda \mu_ {0} = \lambda . \\ \mu_ {2} = \lambda (\mu_ {0} + \mu_ {1}) = \lambda (1 + \lambda). \\ \mu_ {3} = \lambda (\mu_ {0} + 2 \mu_ {1} + \mu_ {2}) = \lambda (1 + 3 \lambda + \lambda^ {2}). \\ \mu_ {4} = \lambda (\mu_ {0} + 3 \mu_ {1} + 3 \mu_ {2} + \mu_ {3}) = \lambda [ 1 + 3 \lambda + 3 \lambda (1 + \lambda) + \lambda (\lambda^ {2} + 3 \lambda + 1) ] \\ = \lambda (1 + 7 \lambda + 6 \lambda^ {2} + \lambda^ {3}). \end{array}
-\end{equation*}
-
-
-(3) 再计算前四阶中心矩；
-
-
-\begin{equation*}
-\nu_ {1} = 0.
-\end{equation*}
-
-
-
-\begin{equation*}
-\nu_ {2} = \lambda .
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{l} \nu_ {3} = \mu_ {3} - 3 \mu_ {2} \mu_ {1} + 2 \mu_ {1} ^ {3} = \lambda (1 + 3 \lambda + \lambda^ {2}) - 3 \lambda^ {2} (1 + \lambda) + 2 \lambda^ {3} = \lambda . \\ \nu_ {4} = \mu_ {4} - 4 \mu_ {3} \mu_ {1} + 6 \mu_ {2} \mu_ {1} ^ {2} - 3 \mu_ {1} ^ {4} \\ = \lambda (1 + 7 \lambda + 6 \lambda^ {2} + \lambda^ {3}) - 4 \lambda^ {2} (1 + 3 \lambda^ {\circ} + \lambda^ {2}) + 6 \lambda^ {3} (1 + \lambda) - 3 \lambda^ {4} \\ = \lambda (1 + 3 \lambda). \end{array}
-\end{equation*}
-
-
-(4) 最后计算偏度 \(\beta_{s}\) 与峰度 \(\beta_{k}\) .
-
-
-\begin{equation*}
-\beta_ {s} = \frac {\nu_ {3}}{\nu_ {2} ^ {3 / 2}} = \frac {\lambda}{\lambda^ {3 / 2}} = \frac {1}{\sqrt {\lambda}} > 0.
-\end{equation*}
-
-
-所以泊松分布是正偏分布, \(\lambda\) 愈小偏度愈大.
-
-
-\begin{equation*}
-\beta_ {k} = \frac {\nu_ {4}}{\nu_ {2} ^ {2}} - 3 = \frac {\lambda (1 + 3 \lambda)}{\lambda^ {2}} - 3 = \frac {1}{\lambda} > 0.
-\end{equation*}
-
-
-所以泊松分布比标准正态分布更尖峭一些, \(\lambda\) 愈小分布愈尖峭.
+\textbf{复审解答：} 设 \(\lambda>0\)，泊松下降阶乘矩 \(E[(X)_j]=\lambda^j\)，由恒等式 \(X^2=(X)_2+X\)、\(X^3=(X)_3+3(X)_2+X\)、\(X^4=(X)_4+6(X)_3+7(X)_2+X\)，得
+\[
+\begin{aligned}
+ \mu_1&=\lambda,&\mu_2&=\lambda^2+\lambda,\\
+ \mu_3&=\lambda^3+3\lambda^2+\lambda,&
+ \mu_4&=\lambda^4+6\lambda^3+7\lambda^2+\lambda.
+\end{aligned}
+\]
+阶乘矩可由概率质量求和并换指标直接验证。中心矩为 \(0,\lambda,\lambda,\lambda+3\lambda^2\)，故偏度 \(1/\sqrt\lambda\)，超额峰度 \(1/\lambda\)。\(\lambda=0\) 时退化，偏度和峰度无定义。
 
 16. 设随机变量 \(X\) 服从二项分布 \(b(n, p)\) ，试求 \(X\) 的前四阶原点矩、中心矩、偏度与峰度.
 
-解 分几步进行.
-
-(1) 先求 k 阶原点矩的递推公式. 记
-
-
-\begin{equation*}
-J _ {k} (n) = \sum_ {x = 0} ^ {n} x ^ {k} \binom {n} {x} p ^ {x} (1 - p) ^ {n - x}.
-\end{equation*}
-
-
-显然有 \(J_{0}(n)=J_{0}(n-i)=1,i=1,2,\cdots,n.\) 而当 \(k\geqslant1\) 时有
-
-
-\begin{equation*}
-\begin{array}{l} J _ {k} (n) = n p \sum_ {x = 1} ^ {n} [ (x - 1) + 1 ] ^ {k - 1} \binom {n - 1} {x - 1} p ^ {x - 1} (1 - p) ^ {n - x} \\ = n p \sum_ {x = 1} ^ {n} \sum_ {i = 0} ^ {k - 1} \binom {k - 1} {i} (x - 1) ^ {i} \binom {n - 1} {x - 1} p ^ {x - 1} (1 - p) ^ {n - x} \\ = n p \sum_ {i = 0} ^ {k - 1} \binom {k - 1} {i} \sum_ {x - 1} ^ {n} (x - 1) ^ {i} \binom {n - 1} {x - 1} p ^ {x - 1} (1 - p) ^ {(n - 1) - (x - 1)} \\ = n p \sum_ {i = 0} ^ {k - 1} \binom {k - 1} {i} J _ {i} (n - 1). \end{array}
-\end{equation*}
-
-
-(2) 由此递推公式可导出前四阶原点矩.
-
-
-\begin{equation*}
-\mu_ {1} = J _ {1} (n) = n p J _ {0} (n - 1) = n p.
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{l} \mu_ {2} = J _ {2} (n) = n p [ J _ {0} (n - 1) + J _ {1} (n - 1) ] = n p [ 1 + (n - 1) p ]. \\ \mu_ {3} = J _ {3} (n) = n p [ J _ {0} (n - 1) + 2 J _ {1} (n - 1) + J _ {2} (n - 1) ] \\ \quad = n p \{1 + 2 (n - 1) p + (n - 1) p [ 1 + (n - 2) p ] \} \\ \quad = n p [ 1 + 3 (n - 1) p + (n - 1) (n - 2) p ^ {2} ]. \\ \mu_ {4} = J _ {4} (n) = n p [ J _ {0} (n - 1) + 3 J _ {1} (n - 1) + 3 J _ {2} (n - 1) + J _ {3} (n - 1) ] \\ \quad = n p [ 1 + 7 (n - 1) p + 6 (n - 1) (n - 2) p ^ {2} + (n - 1) (n - 2) (n - 3) p ^ {3} ]. \end{array}
-\end{equation*}
-
-
-(3) 再计算前四阶中心矩：
-
-
-\begin{equation*}
-\nu_ {1} = 0.
-\end{equation*}
-
-
-
-\begin{equation*}
-\nu_ {2} = n p (1 - p).
-\end{equation*}
-
-
-
-\begin{equation*}
-\nu_ {3} = \mu_ {3} - 3 \mu_ {2} \mu_ {1} + 2 \mu_ {1} ^ {3}
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{l} = n p \big [ 1 + 3 (n - 1) p + (n - 1) (n - 2) p ^ {2} \big ] - 3 n ^ {2} p ^ {2} \big [ 1 + (n - 1) p \big ] + 2 n ^ {3} p ^ {3} \\ = n p (1 - p) (1 - 2 p). \end{array}
-\end{equation*}
-
-
-
-\begin{equation*}
-\nu_ {4} = \mu_ {4} - 4 \mu_ {3} \mu_ {1} + 6 \mu_ {2} \mu_ {1} ^ {2} - 3 \mu_ {1} ^ {4} = n p (1 - p) [ 1 + 3 (n - 2) p (1 - p) ].
-\end{equation*}
-
-
-(4) 最后计算偏度 \(\beta_{s}\) 与峰度 \(\beta_{k}\) .
-
-
-\begin{equation*}
-\beta_ {s} = \frac {\nu_ {3}}{\nu_ {2} ^ {3 / 2}} = \frac {1 - 2 p}{\sqrt {n p (1 - p)}} \left\{ \begin{array}{l l} > 0, & p <   \frac {1}{2}, \\ = 0, & p = \frac {1}{2}, \\ <   0, & p > \frac {1}{2}, \end{array} \right.
-\end{equation*}
-
-
-由此可见：二项分布在 \(p = 1 / 2\) 时是对称分布；当 \(p < 1 / 2\) 时，二项分布正偏；当 \(p > 1 / 2\) 时，二项分布负偏.
-
-
-\begin{equation*}
-\begin{array}{r l} \beta_ {k} & = \frac {\nu_ {4}}{\nu_ {2} ^ {2}} - 3 = \frac {n p (1 - p) [ 1 + 3 (n - 2) p (1 - p) ]}{n ^ {2} p ^ {2} (1 - p) ^ {2}} - 3 \\ & = \frac {1}{n p (1 - p)} - \frac {6}{n} = \frac {1}{n} \left(\frac {1}{p (1 - p)} - 6\right). \end{array}
-\end{equation*}
-
-
-更细致地讨论会发现：（i）当 \(p\) 在区间 \([0.5 - \sqrt{3} / 6, 0.5 + \sqrt{3} / 6] \approx [0.21, 0.79]\) 内， \(\beta_{k} \leqslant 0\) ，此时二项分布比标准正态分布更平坦，譬如在 \(p = 0.5\) 时， \(\beta_{k} = -2 / n < 0\) ，此时二项分布是对称的，且比标准正态分布更平坦；（ii）当 \(p\) 在区间 \([0.5 - \sqrt{3} / 6, 0.5 + \sqrt{3} / 6] \approx [0.21, 0.79]\) 外， \(\beta_{k} > 0\) ，此时二项分布比标准正态分布更尖峭。
+\textbf{复审解答：} 令 \(q=1-p\)，设 \(n\ge1,0<p<1\)。下降阶乘矩 \(E[(X)_j]=(n)_jp^j\)，可由独立Bernoulli指标展开得到。于是
+\[
+\begin{aligned}
+ \mu_1&=np,\quad \mu_2=np+(n)_2p^2,\\
+ \mu_3&=np+3(n)_2p^2+(n)_3p^3,\\
+ \mu_4&=np+7(n)_2p^2+6(n)_3p^3+(n)_4p^4.
+\end{aligned}
+\]
+中心矩为 \(0,npq,npq(1-2p),npq[1+3(n-2)pq]\)；代入得
+\[
+ \beta_s=(1-2p)/\sqrt{npq},\qquad
+ \beta_k=(1-6pq)/(npq).
+\]
+当 \(p\) 位于 \([1/2-\sqrt3/6,1/2+\sqrt3/6]\) 时超额峰度非正，否则为正；端点 \(p=0,1\) 或 \(n=0\) 时方差为零，不定义标准化矩。
 
 \chapter{多维随机变量及其分布}
 
