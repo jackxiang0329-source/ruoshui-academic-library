@@ -6425,185 +6425,53 @@ S_e=\sum_{i=1}^4\sum_{j=1}^8(y_{ij}-\bar y_i)^2
 
 \subsection*{内容概要}
 
-1. 问题 考察两个变量 \(x\) 与 \(y\) 之间是否存在线性相关关系，其中 \(x\) 是一般（可控）变量， \(y\) 是随机变量，其线性回归关系可表示如下（可用散点图显示）：
+设固定设计 \(x_1,\ldots,x_n\)，模型 \(Y_i=\beta_0+\beta_1x_i+\varepsilon_i\)，误差独立、均值0且共同方差 \(\sigma^2>0\)。若需经典有限样本t、F及预测区间，还要求正态误差。若设计为随机变量，可在给定设计且满足相应条件的意义下使用下述推导。记中心化平方和
+\[
+l_{xx}=\sum_i(x_i-\bar x)^2,\quad
+l_{xy}=\sum_i(x_i-\bar x)(Y_i-\bar Y),\quad
+l_{yy}=\sum_i(Y_i-\bar Y)^2.
+\]
+要求 \(l_{xx}>0\)，最小二乘正规方程给
+\[
+\hat\beta_1=l_{xy}/l_{xx},\quad
+\hat\beta_0=\bar Y-\hat\beta_1\bar x.
+\]
+二者无偏，协方差矩阵为
+\[
+\sigma^2\begin{pmatrix}
+1/n+\bar x^2/l_{xx}&-\bar x/l_{xx}\\
+-\bar x/l_{xx}&1/l_{xx}
+\end{pmatrix}.
+\]
+在正态模型下为联合正态，且与残差平方和独立。由残差正交于常数列及设计列，
+\[
+S_T=l_{yy},\quad S_R=l_{xy}^2/l_{xx},\quad
+S_e=S_T-S_R,\qquad S_T=S_R+S_e.
+\]
+当 \(n>2\)，误差方差无偏估计为 \(MS_e=S_e/(n-2)\)，而最大似然方差估计（若存在）为 \(S_e/n\)。
 
-
-\begin{equation*}
-y = \beta_ {0} + \beta_ {1} x + \varepsilon ,
-\end{equation*}
-
-
-其中 \(\beta_0\) 为截距， \(\beta_{1}\) 为斜率， \(\varepsilon\) 为随机误差，常假设 \(\varepsilon \sim N(0, \sigma^2)\) . 这里 \(\beta_0, \beta_1, \sigma^2\) 是三个待估参数. 上式表明， \(y\) 与 \(x\) 之间有线性关系，但受到随机误差的干扰.
-
-2. 数据 对 x 与 y 通过试验或观察可得 n 对数据(注: 数据是成对的, 不允许错位). 在 y 与 x 之间存在线性关系的假设下, 有如下统计模型:
-
-
-\begin{equation*}
-\left\{ \begin{array}{l} {y _ {i} = \beta_ {0} + \beta_ {1} x _ {i} + \varepsilon_ {i}, i = 1, 2, \dots , n,} \\ {\text {各} \varepsilon_ {i} \text {独立同分布，其分布为} N (0, \sigma^ {2}).} \end{array} \right.
-\end{equation*}
-
-
-利用成对数据可获得 \(\beta_0\) 与 \(\beta_{1}\) 的估计，设估计分别为 \(\hat{\beta}_0\) 与 \(\hat{\beta}_{1}\) ，则称 \(\hat{y} = \hat{\beta}_0 + \hat{\beta}_1x\) 为回归方程，其图形称为回归直线.
-
-3. 参数估计 用最小二乘法可得 \(\beta_0\) 与 \(\beta_{1}\) 的无偏估计
-
-
-\begin{equation*}
-\left\{ \begin{array}{l} \hat {\beta} _ {1} = l _ {x y} / l _ {x x}, \\ \hat {\beta} _ {0} = \overline {{y}} - \hat {\beta} _ {1} \overline {{x}}, \end{array} \right.
-\end{equation*}
-
-
-其中 \(\overline{x} = \frac{1}{n}\sum x_i,\overline{y} = \frac{1}{n}\sum y_i\) （此处 \(\Sigma\) 表示 \(\sum_{i = 1}^{n}\) ，下同），
-
-
-\begin{equation*}
-l _ {, i} = \sum (x _ {i} - \bar {x}) (y _ {i} - \bar {y}) = \sum x _ {i} y _ {i} - n \bar {x} \bar {y} = \sum x _ {i} y _ {i} - \frac {1}{n} \sum x _ {i} \sum y _ {i},
-\end{equation*}
-
-
-
-\begin{equation*}
-l _ {x x} = \sum \left(x _ {i} - \overline {{x}}\right) ^ {2} = \sum x _ {i} ^ {2} - n \overline {{x}} ^ {2} = \sum x _ {i} ^ {2} - \frac {1}{n} \left(\sum x _ {i}\right) ^ {2},
-\end{equation*}
-
-
-
-\begin{equation*}
-l _ {y y} = \sum \left(y _ {i} - \bar {y}\right) ^ {2} = \sum y _ {i} ^ {2} - n \bar {y} ^ {2} = \sum y _ {i} ^ {2} - \frac {1}{n} \left(\sum y _ {i}\right) ^ {2}.
-\end{equation*}
-
-
-4. 回归方程的显著性检验 回归方程的显著性检验就是要对如下一对假设作出判断：
-
-
-\begin{equation*}
-H _ {0}: \beta_ {1} = 0 \quad \text { vs } \quad H _ {1}: \beta_ {1} \neq 0.
-\end{equation*}
-
-
-对此可采用如下两种等价的检验方法.
-
-\subsection*{(1) F 检验}
-
-如下的平方和分解式是非常重要的,它在许多统计领域都有应用:
-
-
-\begin{equation*}
-S _ {T} = S _ {R} + S _ {e}, f _ {T} = f _ {R} + f _ {e},
-\end{equation*}
-
-
-其中
-
-\(S_{T} = \sum (y_{i} - \overline{y})^{2} = \sum y_{i}^{2} - \frac{1}{n} (\sum y_{i})^{2} = l_{yy}\) 是总偏差平方和，其自由度 \(f_{T} = n - 1\) 
-
-
-\begin{equation*}
-S _ {R} = \sum (\hat {y} _ {i} - \overline {{{{y}}}}) ^ {2} = \sum (\hat {\beta} _ {0} + \hat {\beta} _ {1} x _ {i} - \overline {{{{y}}}}) ^ {2} = \hat {\beta} _ {1} l _ {x y} = \hat {\beta} _ {1} ^ {2} l _ {x x} \text {是回归平方和,其自由度} f _ {R} = 1,
-\end{equation*}
-
-
-\(S_{e} = \sum (y_{i} - \hat{y}_{i})^{2} = \sum (y_{i} - \hat{\beta}_{0} - \hat{\beta}_{1}x_{i})^{2}\) 是残差平方和，其自由度 \(f_{e} = n - 2\) 
-
-而 \(\hat{y}_i = \hat{\beta}_0 + \hat{\beta}_1x_i\) 是在 \(x = x_{i}\) 的回归值（拟合值），它与实测值 \(y_{i}\) 通常是不相等的.
-
-在原假设 \(H_0\) 成立的条件下，检验统计量 \(F = \frac{S_R}{S_e / (n - 2)}\sim F(1,n - 2)\) ，拒绝域为
-
-
-\begin{equation*}
-W = \{F \geqslant F _ {1 - \alpha} (1, n - 2) \}.
-\end{equation*}
-
-
-上述检验过程一般用如下方差分析表列出：
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{ccccc}
+\begin{center}\small
+\begin{tabular}{lcccc}
 \toprule
-来源 & 平方和 & 自由度 & 均方 & F比 \\
-回归 & \(S_R\) & \(f_R = 1\) & \(MS_R = S_R\) & \(F = \frac{MS_R}{MS_e}\) \\
-残差 & \(S_e\) & \(f_e = n - 2\) & \(MS_e = \frac{S_e}{n - 2}\) &  \\
-总计 & \(S_T\) & \(f_T = n - 1\) &  &  \\
-\bottomrule\end{tabular}}\end{center}
+来源&平方和&自由度&均方&F比\\
+\midrule
+回归&\(S_R\)&1&\(S_R\)&\(S_R/MS_e\)\\
+残差&\(S_e\)&\(n-2\)&\(MS_e\)&\\
+总计&\(S_T\)&\(n-1\)&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+正态零假设 \(\beta_1=0\) 下，\(F\sim F(1,n-2)\)，同时 \(T=\hat\beta_1/\sqrt{MS_e/l_{xx}}\sim t_{n-2}\)，且 \(F=T^2\)，故双侧t检验与F检验完全等价。若 \(l_{yy}>0\)，样本相关系数 \(r=l_{xy}/\sqrt{l_{xx}l_{yy}}\)，有 \(R^2=r^2=S_R/S_T=F/(F+n-2)\)。对于独立同分布二维正态随机样本，检验总体相关系数为0时也可用 \(r\sqrt{(n-2)/(1-r^2)}\sim t_{n-2}\)；一般非正态相关系数的零分布未必如此。零相关不等于独立，显著斜率也不证明因果关系或模型完全正确。
 
-
-\subsection*{(2) t 检验}
-
-检验统计量为 \(t = \frac{\hat{\beta}_1}{\hat{\sigma} / \sqrt{l_{xx}}}\) ，其中 \(\hat{\sigma} = \sqrt{S_e / (n - 2)}\) ，在原假设成立下， \(t \sim t(n - 2)\) ，因此拒绝域为
-
-
-\begin{equation*}
-W = \{\mid t \mid \geqslant t _ {1 - \alpha / 2} (n - 2) \}.
-\end{equation*}
-
-
-注意到 \(t^2 = F\) ，因此 \(t\) 检验与 \(F\) 检验是等价的，选其中之一使用即可.
-
-\subsection*{5. 相关系数及其检验}
-
-\subsection*{(1) 相关系数}
-
-对容量为 n 的二维样本 \(\{(x_{i}, y_{i}), i = 1, 2, \cdots, n\}\) 的线性相关程度可用如下（样本）相关系数度量
-
-
-\begin{equation*}
-r = \frac {\sum (x _ {i} - \bar {x}) (y _ {i} - \bar {y})}{\sqrt {\sum (x _ {i} - \bar {x}) ^ {2} \sum (y _ {i} - \bar {y}) ^ {2}}} = \frac {l _ {x y}}{\sqrt {l _ {x x} l _ {y y}}}.
-\end{equation*}
-
-
-- \(r = \pm 1, n\) 个点完全在一条直线上，此时两者之间可能是确定性关系；
-
-- \(r > 0\) ，当 \(x\) 增加时， \(y\) 有线性增加趋势，此时称正相关；
-
-- \(r < 0\) ，当 \(x\) 增加时， \(y\) 反而有线性减少趋势，此时称负相关；
-
-- \(r = 0, n\) 个点可能杂乱无章，也可能呈某种曲线趋势，此时称不（线性）相关.
-
-\subsection*{(2) 相关系数的检验}
-
-记 \(\rho\) 为二维总体的相关系数,于是可建立如下假设:
-
-
-\begin{equation*}
-H _ {0}: \rho = 0 \quad \text { vs } \quad H _ {1}: \rho \neq 0.
-\end{equation*}
-
-
-对此，采用检验统计量 \(r = \frac{l_{xy}}{\sqrt{l_{xx}l_{yy}}}\) ，拒绝域为
-
-
-\begin{equation*}
-W = \left\{\mid r \mid \geqslant r _ {1 - \alpha} (n - 2) \right\},
-\end{equation*}
-
-
-其中 \(r_{1-\alpha}(n-1)\) 是 \(|r|\) 分布的 \(1-\alpha\) 分位数, 可查附表 9.
-
-(3) 检验统计量 r 与 F 统计量之间关系
-
-
-\begin{equation*}
-r ^ {2} = \frac {F}{F + (n - 2)},
-\end{equation*}
-
-
-这表明 \(|r|\) 是 \(F\) 的严格增函数，所以相关系数检验与前面的 \(F\) 检验也是等价的
-
-6. 估计与预测——回归方程的应用
-
-- 当 \(x = x_0\) 时， \(\hat{y}_0 = \hat{\beta}_0 + \hat{\beta}_1x_0\) 是 \(E(y_0) = \beta_0 + \beta_1x_0\) 的点估计；
-
-- 当 \(x = x_0\) 时， \(E(y_0) = \beta_0 + \beta_1x_0\) 的置信水平为 \(1 - \alpha\) 的置信区间是 \([\hat{y}_0 - \delta_0,\) 
-
-\(\hat{y}_0 + \delta_0]\) ，其中 \(\delta_0 = t_{1 - \alpha /2}(n - 2)\hat{\sigma}\sqrt{\frac{1}{n} + \frac{(x_0 - \overline{x})^2}{l_{xx}}},\quad \hat{\sigma} = \sqrt{MS_e};\) 
-
-- 当 \(x = x_0\) 时， \(y_0 = \beta_0 + \beta_1x_0 + \varepsilon_0\) 的 \(1 - \alpha\) 预测区间是 \([\hat{y}_0 - \delta, \hat{y}_0 + \delta]\) ，其中 \(\delta = \delta(x_0) = t_{1 - \alpha / 2}(n - 2)\hat{\sigma}\sqrt{1 + \frac{1}{n} + \frac{(x_0 - \bar{x})^2}{l_{xx}}}\) .
-
-注： \(E(y_{0})\) 是未知参数，而 \(y_{0}\) 是随机变量.对 \(E(y_{0})\) 谈论的是置信区间，对 \(y_{0}\) 谈论的是预测区间，两者是不同的，显然，预测区间要比置信区间宽很多.
-
-要提高预测区间(置信区间也一样)的精度,即要使 \(\delta(\text{或}\delta_{0})\) 较小,这要求:
-
-（1）增大样本量 n；（2）增大 \(l_{xx}\) ，即要求 \(x_{1}, x_{2}, \cdots, x_{n}\) 较为分散；（3）使 \(x_{0}\) 靠近 \(\bar{x}\) .
+在固定 \(x_0\) 处，令 \(\hat y_0=\hat\beta_0+\hat\beta_1x_0\)、\(h_0=1/n+(x_0-\bar x)^2/l_{xx}\)。均值响应的点态置信区间为
+\[
+\hat y_0\pm t_{1-\alpha/2}(n-2)\sqrt{MS_eh_0}.
+\]
+独立新观测 \(Y_0\) 的预测区间为
+\[
+\hat y_0\pm t_{1-\alpha/2}(n-2)\sqrt{MS_e(1+h_0)}.
+\]
+后者包含新误差方差，故更宽；二者均依赖正态线性模型，尤其外推时不可仅凭数学公式保证模型有效。上述区间是固定设计点的点态区间，不是整条曲线的同时置信带。斜率区间为 \(\hat\beta_1\pm t_{1-\alpha/2}(n-2)\sqrt{MS_e/l_{xx}}\)。
 
 \subsection*{习题与解答8.4}
 
@@ -6621,69 +6489,17 @@ y _ {i} = \beta x _ {i} + \varepsilon_ {i}, \quad i = 1, 2, \dots , n,
 
 (2) 对给定的 \(x_{0}\) ，其对应的因变量均值的估计为 \(\hat{y}_{0}\) ，求 \(\mathrm{Var}(\hat{y}_{0})\) .
 
-解（1）由最小二乘法原理，令 \(Q = \sum_{i=1}^{n}(y_i - \beta x_i)^2\) ，则正规方程为
-
-
-\begin{equation*}
-\left. \frac {\partial Q}{\partial \beta} \right| _ {\hat {\beta}} = - 2 \sum_ {i = 1} ^ {n} \left(y _ {i} - \hat {\beta} x _ {i}\right) x _ {i} = 0.
-\end{equation*}
-
-
-从中解得 \(\beta\) 的最小二乘估计为 \(\hat{\beta} = \frac{\sum_{i=1}^{n} x_i y_i}{\sum_{i=1}^{n} x_i^2}\) . 不难看出
-
-
-\begin{equation*}
-E (\hat {\beta}) = \frac {1}{\sum_ {i = 1} ^ {n} x _ {i} ^ {2}} \sum_ {i = 1} ^ {n} x _ {i} E (y _ {i}) = \beta ,
-\end{equation*}
-
-
-
-\begin{equation*}
-\operatorname{Var} (\hat {\boldsymbol {\beta}}) = \left(\sum_ {i = 1} ^ {n} x _ {i} ^ {2}\right) ^ {- 2} \sum_ {i = 1} ^ {n} x _ {i} ^ {2} \operatorname{Var} (y _ {i}) = \frac {\sigma^ {2}}{\sum_ {i = 1} ^ {n} x _ {i} ^ {2}}.
-\end{equation*}
-
-
-于是，由
-
-
-\begin{equation*}
-S _ {e} = \sum \left(y _ {i} - \hat {y} _ {i}\right) ^ {2} = \sum \left(\beta x _ {i} + \varepsilon_ {i} - \hat {\beta} x _ {i}\right) ^ {2} = \sum \left[ x _ {i} ^ {2} (\hat {\beta} - \beta) ^ {2} + \varepsilon_ {i} ^ {2} - 2 (\hat {\beta} - \beta) x _ {i} \varepsilon_ {i} \right],
-\end{equation*}
-
-
-有
-
-
-\begin{equation*}
-E \left(S _ {e}\right) = \sum x _ {i} ^ {2} \operatorname{Var} (\hat {\beta}) + n \operatorname{Var} (\varepsilon) - 2 \sum x _ {i} E \left(\hat {\beta} \varepsilon_ {i}\right).
-\end{equation*}
-
-
-将 \(\hat{\beta}\) 写成 \(y_{1}, y_{2}, \cdots, y_{n}\) 的线性组合，利用 \(y_{j}\) 与 \(\varepsilon_{i} (i \neq j)\) 间的独立性，有
-
-
-\begin{equation*}
-E \left(\hat {\beta} \varepsilon_ {i}\right) = \frac {1}{\sum_ {j = 1} ^ {n} x _ {j} ^ {2}} E \left(\varepsilon_ {i} \sum_ {j} x _ {j} y _ {j}\right) = \frac {x _ {i}}{\sum_ {j = 1} ^ {n} x _ {j} ^ {2}} \sigma^ {2},
-\end{equation*}
-
-
-由此即有 \(\sum x_{i}E(\hat{\beta}\varepsilon_{i}) = \sigma^{2}\) ，从而
-
-
-\begin{equation*}
-E (S _ {e}) = \sum \frac {x _ {i} ^ {2}}{\sum_ {i = 1} ^ {n} x _ {i} ^ {2}} \sigma^ {2} + n \sigma^ {2} - 2 \sigma^ {2} = (n - 1) \sigma^ {2},
-\end{equation*}
-
-
-这给出 \(\sigma^2\) 的无偏估计为 \(\frac{1}{n - 1} S_e\) .
-
-(2) 对给定的 \(x_{0}\) ，对应的因变量均值的估计为 \(\hat{y}_{0} = \hat{\beta} x_{0}\) ，于是
-
-
-\begin{equation*}
-\operatorname{Var} \left(\hat {y} _ {0}\right) = x _ {0} ^ {2} \operatorname{Var} (\hat {\boldsymbol {\beta}}) = \frac {x _ {0} ^ {2} \sigma^ {2}}{\sum_ {i = 1} ^ {n} x _ {i} ^ {2}}.
-\end{equation*}
-
+\textbf{复审解答：} 假设 \(x_i\) 为固定设计值，\(A=\sum_i x_i^2>0,\ n\ge2\)。（1）残差平方和为严格凸二次函数，令其导数为0得
+\[
+\hat\beta=\frac{\sum_i x_iY_i}{A}
+=\beta+\frac{\sum_i x_i\varepsilon_i}{A}.
+\]
+故 \(E\hat\beta=\beta,\operatorname{Var}\hat\beta=\sigma^2/A\)。令向量 \(x=(x_i)\)，投影矩阵 \(P=xx^\mathsf T/A\)，则残差平方和 \(S_e=\varepsilon^\mathsf T(I-P)\varepsilon\)。由 \(E(\varepsilon\varepsilon^\mathsf T)=\sigma^2 I_n\)，
+\[
+ES_e=\sigma^2\operatorname{tr}(I-P)=(n-1)\sigma^2.
+\]
+因此 \(\hat\sigma^2=S_e/(n-1)\) 无偏，无需正态性。若另有正态性，则 \((n-1)\hat\sigma^2/\sigma^2\sim\chi^2(n-1)\)，且与斜率估计独立。
+（2）\(\hat y_0=x_0\hat\beta\)，故 \(\operatorname{Var}(\hat y_0)=x_0^2\sigma^2/A\)。若预测独立的新观测，还需加上新误差方差 \(\sigma^2\)。
 
 2. 设回归模型为
 
@@ -6695,39 +6511,12 @@ E (S _ {e}) = \sum \frac {x _ {i} ^ {2}}{\sum_ {i = 1} ^ {n} x _ {i} ^ {2}} \sig
 
 试求 \(\beta_0, \beta_1\) 的最大似然估计，它们与其最小二乘估计一致吗？
 
-解 似然函数为
-
-
-\begin{equation*}
-L = \left(\frac {1}{\sqrt {2 \pi} \sigma}\right) ^ {n} \exp \left\{- \frac {\sum_ {i = 1} ^ {n} \left(y _ {i} - \beta_ {0} - \beta_ {1} x _ {i}\right) ^ {2}}{2 \sigma^ {2}} \right\},
-\end{equation*}
-
-
-其对数似然函数为 \(l = -\frac{n}{2}\ln \sigma^2 -\frac{1}{2\sigma^2}\sum_{i = 1}^{n}(y_i - \beta_0 - \beta_1x_i)^2\) （忽略常数项），将其分别对
-
-\(\beta_0, \beta_1\) 求导并令导函数为 0 , 得到如下似然方程组 (忽略常数因数)
-
-
-\begin{equation*}
-\left[ \frac {\partial l}{\partial \beta_ {0}} \right| _ {\hat {\beta} _ {0}} = \sum_ {i = 1} ^ {n} (y _ {i} - \hat {\beta} _ {0} - \hat {\beta} _ {1} x _ {i}) = 0,
-\end{equation*}
-
-
-
-\begin{equation*}
-\left. \frac {\partial l}{\partial \boldsymbol {\beta} _ {1}} \right| _ {\hat {\boldsymbol {\beta}} _ {1}} = \sum_ {i = 1} ^ {n} \left(y _ {i} - \hat {\boldsymbol {\beta}} _ {0} - \hat {\boldsymbol {\beta}} _ {1} x _ {i}\right) x _ {i} = 0,
-\end{equation*}
-
-
-经过整理可以解出
-
-
-\begin{equation*}
-\left\{ \begin{array}{l} \hat {\beta} _ {1} = l _ {x y} / l _ {x x}, \\ \hat {\beta} _ {0} = \overline {{y}} - \hat {\beta} _ {1} \overline {{x}}, \end{array} \right.
-\end{equation*}
-
-
-可以看到 \(\beta_{0}, \beta_{1}\) 的最大似然估计与其最小二乘估计是一致的.
+\textbf{复审解答：} 设 \(l_{xx}>0\)，记 \(Q(b_0,b_1)=\sum_i(y_i-b_0-b_1x_i)^2\)。对固定 \(\sigma^2>0\)，正态对数似然为 \(-n\ln(2\pi\sigma^2)/2-Q/(2\sigma^2)\)，故最大化似然等价于最小化 \(Q\)。正规方程给
+\[
+\hat\beta_1=l_{xy}/l_{xx},\quad
+\hat\beta_0=\bar y-\hat\beta_1\bar x.
+\]
+设计矩阵满列秩保证平方和严格凸，故解唯一。若方差也未知且最小残差平方和 \(S_e>0\)，则剖面似然最大点为 \(\hat\sigma^2_{\rm ML}=S_e/n\)，系数估计仍与LSE相同。若 \(S_e=0\)，令 \(\sigma^2\downarrow0\) 可使似然无界，不存在有限的联合MLE；若 \(l_{xx}=0\)，截距斜率不能分别识别。
 
 3. 在回归分析计算中, 常对数据进行变换
 
@@ -6743,75 +6532,16 @@ L = \left(\frac {1}{\sqrt {2 \pi} \sigma}\right) ^ {n} \exp \left\{- \frac {\sum
 
 (2) 证明: 由原始数据和变换后数据得到的 F 检验统计量的值保持不变.
 
-解 （1）经变换后,各平方和的表达式如下:
-
-
-\begin{equation*}
-\bar {\tilde {x}} = \frac {1}{n} \sum_ {i = 1} ^ {n} \tilde {x} _ {i} = \frac {1}{d _ {2}} (\bar {x} - c _ {2}), \quad \bar {\tilde {y}} = \frac {1}{n} \sum_ {i = 1} ^ {n} \tilde {y} _ {i} = \frac {1}{d _ {1}} (\bar {y} - c _ {1}),
-\end{equation*}
-
-
-
-\begin{equation*}
-l _ {\bar {x} \bar {y}} = \sum_ {i = 1} ^ {n} \left(\tilde {x} _ {i} - \bar {\tilde {x}}\right) \left(\tilde {y} _ {i} - \bar {\tilde {y}}\right) = \frac {1}{d _ {1} d _ {2}} \sum_ {i = 1} ^ {n} \left(x _ {i} - \bar {x}\right) \left(y _ {i} - \bar {y}\right) = \frac {1}{d _ {1} d _ {2}} l _ {v v},
-\end{equation*}
-
-
-
-\begin{equation*}
-l _ {\tilde {x} \tilde {x}} = \sum_ {i = 1} ^ {n} \left(\tilde {x} _ {i} - \tilde {\bar {x}}\right) ^ {2} = \frac {1}{d _ {2} ^ {2}} \sum_ {i = 1} ^ {n} \left(x _ {i} - \bar {x}\right) ^ {2} = \frac {1}{d _ {2} ^ {2}} l _ {\mathrm{v}},
-\end{equation*}
-
-
-
-\begin{equation*}
-l _ {\tilde {y} \tilde {y}} = \sum_ {i = 1} ^ {n} \left(\tilde {y} _ {i} - \bar {\tilde {y}}\right) ^ {2} = \frac {1}{d _ {1} ^ {2}} \sum_ {i = 1} ^ {n} \left(y _ {i} - \bar {y}\right) ^ {2} = \frac {1}{d _ {1} ^ {2}} l _ {\text {,}},
-\end{equation*}
-
-
-所以由原始数据和变换后数据得到的最小二乘估计间的关系为
-
-
-\begin{equation*}
-\left\{ \begin{array}{l} \widetilde {\beta} _ {1} = \frac {l _ {\bar {x} \bar {y}}}{l _ {\bar {x} \bar {x}}} = \frac {d _ {2} ^ {2} l _ {x y}}{d _ {1} d _ {2} l _ {x x}} = \frac {d _ {2}}{d _ {1}} \hat {\beta} _ {1}, \\ \widetilde {\beta} _ {0} = \bar {\bar {y}} - \widetilde {\beta} _ {1} \bar {\bar {x}} = \frac {1}{d _ {1}} (\bar {y} - c _ {1}) - \frac {1}{d _ {1}} \hat {\beta} _ {1} (\bar {x} - c _ {2}) = \frac {1}{d _ {1}} \hat {\beta} _ {0} - \frac {1}{d _ {1}} (c _ {1} - \hat {\beta} _ {1} c _ {2}). \end{array} \right.
-\end{equation*}
-
-
-在实际应用中，人们往往先由变换后的数据求出 \(\tilde{\beta}_1, \tilde{\beta}_0\) ，然后再据此给出 \(\hat{\beta}_1, \hat{\beta}_0\) 它们的关系为
-
-
-\begin{equation*}
-\hat {\beta} _ {1} = \frac {d _ {1}}{d _ {2}} \tilde {\beta} _ {1},
-\end{equation*}
-
-
-
-\begin{equation*}
-\hat {\beta} _ {0} = d _ {1} \tilde {\beta} _ {0} + c _ {1} \left(1 - \frac {d _ {1} / c _ {1}}{d _ {2} / c _ {2}} \tilde {\beta} _ {1}\right),
-\end{equation*}
-
-
-总平方和、回归平方和以及残差平方和分别为
-
-
-\begin{equation*}
-S _ {T} = l _ {\nu \gamma} = d _ {1} ^ {2} l _ {\tilde {\gamma} \tilde {\gamma}} = d _ {1} ^ {2} \widetilde {S} _ {T},
-\end{equation*}
-
-
-
-\begin{equation*}
-S _ {R} = \tilde {\beta} _ {1} ^ {2} l _ {x x} = \frac {d _ {1} ^ {2}}{d _ {2} ^ {2}} \tilde {\beta} _ {1} ^ {2} \cdot d _ {2} ^ {2} l _ {\tilde {x} \tilde {x}} = d _ {1} ^ {2} \tilde {S} _ {R},
-\end{equation*}
-
-
-
-\begin{equation*}
-S _ {e} = d _ {1} ^ {2} \widetilde {S} _ {e}.
-\end{equation*}
-
-
-（2）由（1）的结果我们知道 \(F = \frac{S_R}{S_e / (n - 2)} = \frac{\widetilde{S}_R}{\widetilde{S}_e / (n - 2)} = \widetilde{F}\) ，即说明了由原始数据和变换后数据得到的 \(F\) 检验统计量的值保持不变.
+\textbf{复审解答：} （1）中心化后 \(\tilde x_i-\bar{\tilde x}=(x_i-\bar x)/d_2\)，\(\tilde y_i-\bar{\tilde y}=(y_i-\bar y)/d_1\)，故
+\[
+\tilde l_{xx}=l_{xx}/d_2^2,\quad
+\tilde l_{xy}=l_{xy}/(d_1d_2),\quad
+\tilde l_{yy}=l_{yy}/d_1^2.
+\]
+于是 \(\tilde\beta_1=(d_2/d_1)\hat\beta_1\)，
+\(\tilde\beta_0=(\hat\beta_0+c_2\hat\beta_1-c_1)/d_1\)。
+每个拟合值变为 \((\hat y_i-c_1)/d_1\)，故总、回归、残差平方和均除以 \(d_1^2\)。
+（2）样本量和设计秩不变，故 \(F=S_R/(S_e/(n-2))\) 的分子分母同时除以 \(d_1^2\)，统计量不变（要求 \(n>2,l_{xx}>0,S_e>0\)）。因两个尺度均正，样本相关系数亦不变。
 
 4. 对给定的 n 组数据 \((x_{i}, y_{i}), i = 1, 2, \cdots, n\) ，若我们关心的是 y 如何依赖 x 的取值而变动，则可以建立回归方程
 
@@ -6831,25 +6561,13 @@ S _ {e} = d _ {1} ^ {2} \widetilde {S} _ {e}.
 
 试问这两条直线在直角坐标系中是否重合？为什么？若不重合，它们有无交点？若有，试给出交点的坐标.
 
-解 一般不重合. 因为回归方程 \(\hat{y} = a + bx\) 可化为
-
-
-\begin{equation*}
-\hat {y} - \bar {y} = \frac {l _ {x y}}{l _ {x x}} (x - \bar {x}),
-\end{equation*}
-
-
-而 \(\hat{x} = c + dy\) 化为
-
-
-\begin{equation*}
-\hat {x} - \bar {x} = \frac {l _ {x y}}{l _ {y y}} (y - \bar {y}).
-\end{equation*}
-
-
-当且仅当 \(l_{xy}^{2}=l_{xx}l_{yy}\) 时两条直线重合.我们知道, \(l_{xy}^{2}=l_{xx}l_{y}\) ,表示相关系数的绝对值为1,即n组数据 \((x_{i},y_{i}),i=1,2,\cdots,n\) 在一条直线上,这在实际中极其罕见,所以说“一般不重合”.
-
-注：不重合时，它们一定有交点 \((\bar{x},\bar{y})\) .
+\textbf{复审解答：} 设 \(l_{xx},l_{yy}>0\)。两个最小二乘方程分别为
+\[
+y-\bar y=b(x-\bar x),\quad
+x-\bar x=d(y-\bar y),\quad
+b=l_{xy}/l_{xx},\ d=l_{xy}/l_{yy}.
+\]
+两直线均通过 \((\bar x,\bar y)\)。代入得 \((1-bd)(x-\bar x)=0\)。因 \(bd=r^2\le1\)，若 \(|r|<1\)，唯一交点是样本质心；特别 \(r=0\) 时，一条水平、一条竖直。若 \(|r|=1\)，Cauchy--Schwarz等号说明中心化数据向量非零且成比例，两直线重合。如果某变量恒定，至少一个方向的斜率不可识别，不能套用上述结论。
 
 5. 为考察某种维尼纶纤维的耐水性能,安排了一组试验,测得其甲醇浓度 x 及相应的“缩醇化度”y 数据如下:
 
@@ -6867,74 +6585,19 @@ y & 26.86 & 28.35 & 28.75 & 28.87 & 29.75 & 30.00 & 30.36 \\
 
 (3) 建立一元线性回归方程；
 
-（4）对建立的回归方程作显著性检验 \((\alpha = 0.01)\) 
+（4）对建立的回归方程作显著性检验 \((\alpha = 0.01)\)
 
-解 （1）散点图如图8.1,y有随着x增加而增加趋势.
+\textbf{复审解答：} （1）按题面七对坐标作散点图，观测值总体呈上升趋势；原图链接保留，图像待恢复。
+（2）直接重算 \(\bar x=24,\bar y=28.99142857,l_{xx}=112,l_{xy}=29.6,l_{yy}=8.493085714\)。故 \(r=0.959731935\)。
+（3）由最小二乘公式，
+\[
+\hat y=22.648571429+0.264285714x.
+\]
+（4）若误差独立正态同方差，回归平方和7.822857143，残差平方和0.670228571，自由度1、5，故 \(F=58.35962145\)，右尾p值0.000611536。小于0.01，拒绝斜率为0。显著线性分量不等于已验证模型无曲率或无异常点。
 
 \textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/52912d1bbb346c3f3030dc93d00ad4e3dd0ed80c8373bda945ba71ca54819909.jpg}{原始图像链接}]}
 
-
-
-图8.1
-
-
-(2) 由样本数据可以算得
-
-
-\begin{equation*}
-\sum_ {i = 1} ^ {n} x _ {i} = 1 6 8, \quad l _ {x x} = \sum_ {i = 1} ^ {n} (x _ {i} - \bar {x}) ^ {2} = 1 1 2,
-\end{equation*}
-
-
-
-\begin{equation*}
-\sum_ {i = 1} ^ {n} y _ {i} = 2 0 2. 9 4, \quad l _ {y y} = \sum_ {i = 1} ^ {n} \left(y _ {i} - \bar {y}\right) ^ {2} = 8. 4 9 3 1,
-\end{equation*}
-
-
-
-\begin{equation*}
-l _ {x y} = \sum_ {i = 1} ^ {n} (x _ {i} - \overline {{{{x}}}}) (y _ {i} - \overline {{{{y}}}}) = 2 9. 6.
-\end{equation*}
-
-
-因此样本相关系数 \(r = \frac{l_{xy}}{\sqrt{l_{xx}l_{yy}}} = \frac{29.6}{\sqrt{112\times 8.4931}} = 0.9597.\) 
-
-（3）应用最小二乘估计公式， \(\hat{\beta}_{1} = \frac{l_{xy}}{l_{xx}} = \frac{29.6}{112} = 0.2643, \hat{\beta}_{0} = \overline{y} - \hat{\beta}_{1}\overline{x} = 22.6482\) ，于是一元线性回归方程为
-
-
-\begin{equation*}
-\hat {y} = 2 2. 6 4 8 2 + 0. 2 6 4 3 x.
-\end{equation*}
-
-
-(4) 首先计算几个平方和
-
-
-\begin{equation*}
-\begin{array}{l} S _ {T} = l _ {y y} = 8. 4 9 3 1, \\ S _ {R} = \hat {\beta} _ {1} ^ {2} l _ {x x} = 0. 2 6 4 3 ^ {2} \times 1 1 2 = 7. 8 2 3 7, \\ S _ {e} = S _ {T} - S _ {R} = 0. 6 6 9 4, \end{array}
-\end{equation*}
-
-
-将各平方和移入方差分析表,继续计算,可以得到
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{ccccc}
-\toprule
-来源 & 平方和 & 自由度 & 均方 & F比 \\
-回归 & 7.823 7 & 1 & 7.823 7 & 58.43 \\
-残差 & 0.669 4 & 5 & 0.133 9 &  \\
-总计 & 8.493 1 & 6 &  &  \\
-\bottomrule\end{tabular}}\end{center}
-
-
-若取 \(\alpha = 0.01\) ，查表知 \(F_{0.99}(1,5) = 16.26 < 58.43\) ，拒绝域为 \(W = \{F\geqslant 16.26\}\) ，现检验统计量值落入拒绝域，因此在显著性水平0.01下回归方程是显著的.此处，回归方程显著性检验的 \(p\) 值为（用MATLAB语句表示）
-
-
-\begin{equation*}
-p = 1 - \operatorname{fcdf} (5 8. 4 3, 1, 5) = 0. 0 0 0 6.
-\end{equation*}
-
+图8.1（原图待恢复）
 
 6. 测得一组弹簧形变 x (单位: cm) 和相应的外力 y (单位: N) 数据如下:
 
@@ -6948,65 +6611,17 @@ x & 3.08 & 3.76 & 4.31 & 5.02 & 5.51 & 6.25 & 6.74 & 7.40 & 8.54 & 9.24 \\
 
 由胡克定律知 \(\hat{y} = kx\) ，试估计 \(k\) ，并在 \(x_0 = 2.6\mathrm{cm}\) 处给出相应的外力 \(y_{0}\) 的0.95预测区间.
 
-解 由本节的第1题可以给出 \(k\) 的最小二乘估计为
-
-
-\begin{equation*}
-\hat {k} = \frac {\sum_ {i = 1} ^ {n} x _ {i} y _ {i}}{\sum_ {i = 1} ^ {n} x _ {i} ^ {2}} = \frac {1 2 8 . 2 9 6}{3 9 5 . 3 1 9 9} = 0. 3 2 4 5.
-\end{equation*}
-
-
-在第1题中已经给出 \(\hat{k}\) 的均值和方差分别为 \(k\) 和 \(\frac{\sigma^2}{\sum x_i^2}\) ，所以 \(\hat{k} \sim N\left(k, \frac{\sigma^2}{\sum x_i^2}\right)\) ，从而 \(\hat{y}_0 =\) 
-
-\(\hat{k} x_0 \sim N\left(E(y_0), \frac{x_0^2}{\sum x_i^2} \sigma^2\right)\) ，其中 \(E(y_0) = kx_0\) ，又 \(y_0 \sim N(E(y_0), \sigma^2)\) ，且两者独立，从而有
-
-
-\begin{equation*}
-y _ {0} - \hat {y} _ {0} \sim N \left(0, \left(1 + \frac {x _ {0} ^ {2}}{\sum x _ {i} ^ {2}}\right) \sigma^ {2}\right).
-\end{equation*}
-
-
-因此 \(y_0\) 的预测区间为 \((\hat{y}_0 - \delta, \hat{y}_0 + \delta)\) ，其中
-
-
-\begin{equation*}
-\delta = t _ {1 - \alpha / 2} (n - 1) \hat {\sigma} \sqrt {1 + \frac {x _ {0} ^ {2}}{\sum x _ {t} ^ {2}}} , \hat {\sigma} = \sqrt {\frac {\sum \left(y _ {t} - \hat {k} x _ {t}\right) ^ {2}}{n - 1}}.
-\end{equation*}
-
-
-此处，由样本数据可计算得到
-
-
-\begin{equation*}
-\begin{array}{r l} S _ {e} & = \sum (\hat {k} x _ {i} - y _ {i}) ^ {2} = \hat {k} ^ {2} \sum x _ {i} ^ {2} - 2 \hat {k} \sum x _ {i} y _ {i} + \sum y _ {i} ^ {2} \\ & = 0. 3 2 4 5 ^ {2} \times 3 9 5. 3 1 9 9 - 2 \times 0. 3 2 4 5 \times 1 2 8. 2 9 6 + 4 1. 6 4 \\ & = 0. 0 0 3 2, \end{array}
-\end{equation*}
-
-
-从而
-
-
-\begin{equation*}
-\hat {\sigma} = \sqrt {0 . 0 0 3 2 / (1 0 - 1)} = 0. 0 1 8 9.
-\end{equation*}
-
-
-而 \(x_0 = 2.6\mathrm{cm}\) 相应的外力的预测值为
-
-
-\begin{equation*}
-\hat {y} _ {0} = 0. 3 2 4 5 \times 2. 6 = 0. 8 4 3 7,
-\end{equation*}
-
-
-当 \(\alpha = 0.05\) 时，查表知 \(t_{0.975}(9) = 2.2622\) ，故
-
-
-\begin{equation*}
-\delta = 2. 2 6 2 2 \times 0. 0 1 8 9 \times \sqrt {1 + \frac {2 . 6 ^ {2}}{3 9 5 . 3 1 9 9}} = 0. 0 4 3 1.
-\end{equation*}
-
-
-因而得到 \(y_0\) 的预测区间为 \([0.8437 - 0.0431, 0.8437 + 0.0431] = [0.8006, 0.8868]\) .
+\textbf{复审解答：} 按题面行标签，\(x\) 是形变而 \(y\) 是外力，不能交换两行。假设原点回归模型误差独立正态同方差，新观测误差独立。由原始数据 \(\sum x_i^2=395.3199,\sum x_iy_i=128.296\)，得到
+\[
+\hat k=0.324537166,\quad
+S_e=0.003179753916,\quad s^2=S_e/9.
+\]
+在 \(x_0=2.6\) 时 \(\hat y_0=0.843796632\)。由第1题的投影分布，预测误差除以 \(s\sqrt{1+x_0^2/\sum x_i^2}\) 服从 \(t_9\)。95\%预测区间为
+\[
+\hat y_0\pm t_{0.975}(9)s\sqrt{1+x_0^2/395.3199}
+=[0.800914,0.886679]\ {\rm N}.
+\]
+此处 \(x_0\) 小于最小观测形变3.08，属于外推，区间只在原点线性模型仍适用时有效。
 
 7. 设由 \((x_{i},y_{i})(i=1,2,\cdots,n)\) 可建立一元线性回归方程， \(\hat{y}_{i}\) 是由回归方程得到的拟合值，证明：样本相关系数r满足关系
 
@@ -7018,15 +6633,16 @@ r ^ {2} = \frac {\sum_ {i = 1} ^ {n} \left(\hat {y} _ {i} - \overline {{y}}\righ
 
 上式也称为回归方程的决定系数.
 
-证 因为 \(S_{R} = \hat{\beta}_{1}^{2}l_{xx} = \frac{l_{xy}^{2}}{l_{xx}^{2}} l_{xx} = \frac{l_{xy}^{2}}{l_{xx}}\) ，即 \(l_{xy}^{2} = S_{R}l_{xx}\) ，将之代入样本相关系数 \(r\) 的表达式中，即有
-
-
-\begin{equation*}
-r ^ {2} = \frac {l _ {x y} ^ {2}}{l _ {x x} l _ {y y}} = \frac {S _ {R} l _ {x x}}{l _ {x x} l _ {y y}} = \frac {S _ {R}}{S _ {T}} = \frac {\sum_ {i = 1} ^ {n} \left(\hat {y} _ {i} - \overline {{y}}\right) ^ {2}}{\sum_ {i = 1} ^ {n} \left(y _ {i} - \overline {{y}}\right) ^ {2}}.
-\end{equation*}
-
-
-证明完成.
+\textbf{复审解答：} 含截距的最小二乘回归且 \(l_{xx},l_{yy}>0\) 时，正规方程给 \(\hat y_i-\bar y=\hat\beta_1(x_i-\bar x)\)，其中 \(\hat\beta_1=l_{xy}/l_{xx}\)。于是
+\[
+S_R=\sum_i(\hat y_i-\bar y)^2
+=\hat\beta_1^2l_{xx}=l_{xy}^2/l_{xx}.
+\]
+总平方和 \(S_T=l_{yy}\)，故
+\[
+r^2=\frac{l_{xy}^2}{l_{xx}l_{yy}}=\frac{S_R}{S_T}=R^2.
+\]
+残差与拟合中心化向量正交还给 \(R^2=1-S_e/S_T\)。这一恒等式依赖含截距的一元OLS模型；过原点回归通常不能沿用中心化决定系数公式，变量恒定时相关系数也无定义。
 
 8. 现收集了 16 组合金钢中的碳含量 \(x\) 及强度 \(y\) 的数据, 求得
 
@@ -7048,129 +6664,33 @@ r ^ {2} = \frac {l _ {x y} ^ {2}}{l _ {x x} l _ {y y}} = \frac {S _ {R} l _ {x x
 
 (6) 在 \(x_{0}=0.15\) 时求对应的 \(y_{0}\) 的 0.95 预测区间.
 
-解（1）根据已知数据可以得到回归系数的估计为
-
-
-\begin{equation*}
-\hat {\beta} _ {1} = \frac {l _ {x y}}{l _ {x x}} = \frac {2 5 . 5 2 1 8}{0 . 3 0 2 4} = 8 4. 3 9 7 5,
-\end{equation*}
-
-
-
-\begin{equation*}
-\hat {\beta} _ {0} = \bar {y} - \hat {\beta} _ {1} \bar {x} = 3 5. 2 3 8 9.
-\end{equation*}
-
-
-于是 \(y\) 关于 \(x\) 的一元线性回归方程为
-
-
-\begin{equation*}
-\hat {y} = 3 5. 2 3 8 9 + 8 4. 3 9 7 5 x.
-\end{equation*}
-
-
-(2) 我们知道
-
-
-\begin{equation*}
-\hat {\beta} _ {0} \sim N \left(\beta_ {0}, \left(\frac {1}{n} + \frac {\bar {x} ^ {2}}{l _ {x x}}\right) \sigma^ {2}\right), \hat {\beta} _ {1} \sim N \left(\beta_ {1}, \frac {\sigma^ {2}}{l _ {x x}}\right),
-\end{equation*}
-
-
-利用已给数据可计算出
-
-
-\begin{equation*}
-\frac {1}{l _ {x x}} = \frac {1}{0 . 3 0 2 4} = 3. 3 0 6 9,
-\end{equation*}
-
-
-
-\begin{equation*}
-\frac {1}{n} + \frac {\bar {x} ^ {2}}{l _ {x x}} = \frac {1}{1 6} + \frac {0 . 1 2 5 ^ {2}}{0 . 3 0 2 4} = 0. 1 1 4 2.
-\end{equation*}
-
-
-由此可得到 \(\hat{\beta}_0\) 和 \(\hat{\beta}_{1}\) 的分布分别为 \(\hat{\beta}_0\sim N(\beta_0,0.1142\sigma^2),\hat{\beta}_1\sim N(\beta_1,3.3069\sigma^2)\) 
-
-（3）由于 \(\mathrm{Cov}(\hat{\beta}_0,\hat{\beta}_1) = -\frac{\bar{x}}{l_{xx}}\sigma^2 = -\frac{0.125}{0.3024}\sigma^2 = -0.4134\sigma^2\) ，故 \(\hat{\beta}_0\) 和 \(\hat{\beta}_1\) 的相关系数为
-
-
-\begin{equation*}
-r _ {\hat {\beta} _ {0}, \hat {\beta} _ {1}} = \frac {\operatorname{Cov} \left(\hat {\beta} _ {0} , \hat {\beta} _ {1}\right)}{\sqrt {\operatorname{Var} \left(\hat {\beta} _ {0}\right) \operatorname{Var} \left(\hat {\beta} _ {1}\right)}} = \frac {- 0 . 4 1 3 4}{\sqrt {0 . 1 1 4 2 \times 3 . 3 0 6 9}} = - 0. 6 7 2 7.
-\end{equation*}
-
-
-(4) 首先计算三个平方和
-
-
-\begin{equation*}
-S _ {T} = l _ {y y} = 2 4 3 2. 4 5 6 6,
-\end{equation*}
-
-
-
-\begin{equation*}
-S _ {R} = \frac {l _ {x y} ^ {2}}{l _ {x x}} = 2 1 5 3. 9 7 5 8,
-\end{equation*}
-
-
-
-\begin{equation*}
-S _ {e} = S _ {T} - S _ {R} = 2 4 3 2. 4 5 6 6 - 2 1 5 3. 9 7 5 8 = 2 7 8. 4 8 0 8.
-\end{equation*}
-
-
-于是可建立如下方差分析表：
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{ccccc}
+\textbf{复审解答：} 按题给汇总量，固定设计正态独立同方差模型下：
+（1）\(\hat\beta_1=84.39748677,\hat\beta_0=35.23891415\)，回归式 \(\hat y=35.23891415+84.39748677x\)。
+（2）系数联合正态，协方差矩阵为
+\[
+\sigma^2
+\begin{pmatrix}
+1/16+0.125^2/0.3024&-0.125/0.3024\\
+-0.125/0.3024&1/0.3024
+\end{pmatrix}.
+\]
+由对角元可读出各自边际正态分布，均值为相应真参数。
+（3）相关系数为 \(-\bar x/\sqrt{l_{xx}/n+\bar x^2}=-0.67273368\)。
+（4）平方和为 \(S_R=l_{xy}^2/l_{xx},S_e=l_{yy}-S_R\)，得
+\begin{center}\small
+\begin{tabular}{lrrrr}
 \toprule
-来源 & 平方和 & 自由度 & 均方 & F比 \\
-回归 & 2 153.975 8 & 1 & 2 153.975 8 & 108.286 2 \\
-残差 & 278.480 8 & 14 & 19.891 5 &  \\
-总计 & 2 432.456 6 & 15 &  &  \\
-\bottomrule\end{tabular}}\end{center}
-
-
-若取显著性水平 \(\alpha = 0.05\) ，查表知 \(F_{0.95}(1,14) = 4.60\) ，拒绝域为 \(W = \{F\geqslant 4.60\}\) ，此处检验统计量落入拒绝域,因此,在显著性水平0.05下回归方程是显著的.此处,回归方程显著性检验的p值为
-
-
-\begin{equation*}
-p = 1 - \operatorname{fcdf} (1 0 8. 2 8 6 2, 1, 1 4) = 5. 6 9 2 9 \times 1 0 ^ {- 8},
-\end{equation*}
-
-
-这是一个很小的概率,说明回归方程显著性很高.
-
-（5）由教材中定理8.4.1与定理8.4.3知， \(\hat{\beta}_{1} \sim N\left(\beta_{1}, \frac{\sigma^{2}}{l_{xx}}\right), \frac{S_{e}}{\sigma^{2}} \sim \chi^{2}(n - 2)\) ，且 \(\hat{\beta}_{1}\) 与 \(\hat{\sigma}^{2} = \frac{1}{n - 2} S_{e}\) 相互独立，因此 \(\beta_{1}\) 的置信区间为
-
-
-\begin{equation*}
-\left(\hat {\beta} _ {1} - t _ {1 - \alpha / 2} (n - 2) \frac {\hat {\sigma}}{\sqrt {l _ {x x}}}, \hat {\beta} _ {1} + t _ {1 - \alpha / 2} (n - 2) \frac {\hat {\sigma}}{\sqrt {l _ {x x}}}\right),
-\end{equation*}
-
-
-其中 \(\hat{\sigma} = \sqrt{19.8915} = 4.46\) ，当 \(\alpha = 0.05\) 时， \(t_{0.975}(14) = 2.1448\) ，由此可得到 \(\beta_1\) 的置信区间为 \([84.3975 - 2.1448 \times 4.46 / \sqrt{0.3024}, 84.3975 + 2.1448 \times 4.46 / \sqrt{0.3024}] = [67.0022, 101.7928]\) .
-
-(6) 首先算出 \(x_{0}=0.15\) 对应的 \(y_{0}\) 的预测值为
-
-
-\begin{equation*}
-\hat {y} _ {0} = 3 5. 2 3 8 9 + 8 4. 3 9 7 5 \times 0. 1 5 = 4 7. 8 9 8 5.
-\end{equation*}
-
-
-而
-
-
-\begin{equation*}
-\begin{array}{r l} \delta & = \delta (x _ {0}) = t _ {1 - \alpha / 2} (n - 2) \hat {\sigma} \sqrt {1 + \frac {1}{n} + \frac {(x _ {0} - \overline {{{x}}}) ^ {2}}{l _ {x x}}} \\ & = 2. 1 4 4 8 \times 4. 4 6 \times \sqrt {1 + \frac {1}{1 6} + \frac {(0 . 1 5 - 0 . 1 2 5) ^ {2}}{0 . 3 0 2 4}} \\ & = 9. 8 6 9 8, \end{array}
-\end{equation*}
-
-
-所以 \(x_0 = 0.15\) 时求对应的 \(y_0\) 的0.95预测区间为[47.8985-9.8698,47.8985+9.8698] \(= [38.0287,57.7683]\) 
+来源&平方和&自由度&均方&F比\\
+\midrule
+回归&2153.975778&1&2153.975778&108.286311\\
+残差&278.480822&14&19.891487&\\
+总计&2432.456600&15&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+右尾p值 \(5.692868\times10^{-8}\)，拒绝斜率为0。
+（5）斜率95\%区间为 \(\hat\beta_1\pm t_{0.975}(14)\sqrt{MS_e/l_{xx}}=[67.00239,101.79258]\)。
+（6）在0.15处拟合均值47.898537，独立新观测的预测半宽为 \(t_{0.975}(14)\sqrt{MS_e(1+1/16+(0.15-0.125)^2/0.3024)}\)，区间 \([38.02883,57.76824]\)。原始16对观测未提供，以上仅核验给定汇总量。
 
 9. 设回归模型为 \(\left\{ \begin{array}{l} y_{i} = \beta_{0} + \beta_{1}x_{i} + \varepsilon_{i}, \\ \varepsilon_{i} \sim N(0, \sigma^{2}), \end{array} \right.\) 现收集了 15 组数据，经计算有
 
@@ -7188,75 +6708,25 @@ p = 1 - \operatorname{fcdf} (1 0 8. 2 8 6 2, 1, 1 4) = 5. 6 9 2 9 \times 1 0 ^ {
 
 (3) 若 \(x_{0}=1.1\) ，给出对应响应变量的 0.95 预测区间.
 
-解 （1）由于有一组数据记录错误，应将 \(\bar{x}, \bar{y}, l_{xx}, l_{yy}, l_{xy}\) 作修正，修正后的量分别记为 \(x_{i}^{\prime}, y_{i}^{\prime}, \bar{x}^{\prime}, \bar{y}^{\prime}, l_{xx}^{\prime}, l_{yy}^{\prime}, l_{xy}^{\prime}\) ，则
+\textbf{复审解答：} 首先作数据一致性检查：原题 \(l_{xy}^2=32.54^2=1058.8516\)，而 \(l_{xx}l_{yy}=19.56\cdot46.74=914.2344\)，违反Cauchy--Schwarz不等式，故原汇总量不可能来自任何实数样本。不能把后续形式计算声称为真实样本推断；原件须核对。
 
-
-\begin{equation*}
-\begin{array}{l} \overline {{{x}}} ^ {\prime} = \overline {{{x}}} + \frac {1}{1 5} (1. 2 - 1. 5) = 0. 8 3, \\ \overline {{{y}}} ^ {\prime} = \overline {{{y}}} + \frac {1}{1 5} (3 2. 6 - 3 2. 3) = 2 5. 6 2, \\ l _ {x x} ^ {\prime} = \sum x _ {i} ^ {\prime 2} - n \overline {{{x}}} ^ {\prime 2} = l _ {x x} + n \overline {{{x}}} ^ {2} - n \overline {{{x}}} ^ {\prime 2} - 1. 5 ^ {2} + 1. 2 ^ {2} \\ \quad = 1 9. 5 6 + 1 0. 8 3 7 5 - 1 0. 3 3 3 5 - 2. 2 5 + 1. 4 4 = 1 9. 2 5 4, \\ l _ {y y} ^ {\prime} = \sum y _ {i} ^ {\prime 2} - n \overline {{{y}}} ^ {\prime 2} = l _ {y y} + n \overline {{{y}}} ^ {2} - n \overline {{{y}}} ^ {\prime 2} - 3 2. 3 ^ {2} + 3 2. 6 ^ {2} \\ \quad = 4 6. 7 4 + 9 8 3 0. 4 - 9 8 4 5. 7 6 6 - 1 0 4 3. 2 9 + 1 0 6 2. 7 6 = 5 0. 8 4 4, \\ l _ {x y} ^ {\prime} = \sum x _ {i} ^ {\prime} y _ {i} ^ {\prime} - n \overline {{{x}}} ^ {\prime} \overline {{{y}}} ^ {\prime} = l _ {x y} + n \overline {{{x}}} \overline {{{y}}} - n \overline {{{x}}} ^ {\prime} \overline {{{y}}} ^ {\prime} - 1. 5 \times 3 2. 3 + 1. 2 \times 3 2. 6 \\ \quad = 3 2. 5 4 + 3 2 6. 4 - 3 1 8. 9 6 9 - 4 8. 4 5 + 3 9. 1 2 = 3 0. 6 4 1. \end{array}
-\end{equation*}
-
-
-根据修正后的数据可计算得到 \(\beta_{0}, \beta_{1}\) 的 LSE 为
-
-
-\begin{equation*}
-\hat {\beta} _ {1} = \frac {l _ {x y} ^ {\prime}}{l _ {x x} ^ {\prime}} = 1. 5 9 1 4,
-\end{equation*}
-
-
-
-\begin{equation*}
-\hat {\beta} _ {0} = \overline {{{y}}} ^ {\prime} - \hat {\beta} _ {1} \overline {{{x}}} ^ {\prime} = 2 4. 2 9 9 1.
-\end{equation*}
-
-
-(2) 利用修正后的数据可计算三个平方和为
-
-
-\begin{equation*}
-S _ {T} = l _ {y y} ^ {\prime} = 5 0. 8 4 4, \quad f _ {T} = 1 4,
-\end{equation*}
-
-
-
-\begin{equation*}
-S _ {R} = \frac {\left(l _ {x y} ^ {\prime}\right) ^ {2}}{l _ {x x} ^ {\prime}} = 4 8. 7 6 2 4, f _ {R} = 1,
-\end{equation*}
-
-
-
-\begin{equation*}
-S _ {e} = S _ {T} - S _ {R} = 2. 0 8 1 6, \quad f _ {e} = 1 3.
-\end{equation*}
-
-
-因而检验统计量 \(F = \frac{MS_R}{MS_e} = \frac{48.7624}{2.0816 / 13} = \frac{48.7624}{0.1601} = 304.5746\) ，若取显著性水平 \(\alpha = 0.05\) ，查表知 \(F_{0.95}(1,13) = 4.67\) ，拒绝域为 \(W = \{F \geqslant 4.67\}\) ，由于检验统计量落入拒绝域，因此回归方程是显著的。此处，回归方程显著性检验的 \(p\) 值为
-
-
-\begin{equation*}
-p = 1 - \operatorname{fcdf} (3 0 4. 5 7 4 6, 1, 1 3) = 2. 1 0 4 3 \times 1 0 ^ {- 1 0}.
-\end{equation*}
-
-
-这是一个非常小的概率,说明回归方程显著性很高.
-
-（3）对于 \(x_{0}=1.1\) ，其对应响应变量的预测值为
-
-
-\begin{equation*}
-\hat {y} _ {0} = 2 4. 2 9 9 1 + 1. 5 9 1 4 \times 1. 1 = 2 6. 0 4 9 6,
-\end{equation*}
-
-
-而 \(\hat{\sigma} = \sqrt{0.1601} = 0.4001\) ，查表知 \(t_{0.975}(13) = 2.1604\) 
-
-
-\begin{equation*}
-\delta \left(x _ {0}\right) = 2. 1 6 0 4 \times 0. 4 0 0 1 \sqrt {1 + \frac {1}{1 5} + \frac {\left(1 . 1 - 0 . 8 3\right) ^ {2}}{1 9 . 2 5 4}} = 0. 8 9 4 3,
-\end{equation*}
-
-
-因此响应变量的0.95预测区间为 \([26.0496 - 0.8943, 26.0496 + 0.8943] = [25.1553, 26.9439]\) .
+若仅按所给数字作代数替换，记旧观测 \((u,v)=(1.5,32.3)\)，新观测 \((u',v')=(1.2,32.6)\)。则
+\[
+\bar x'=\bar x+(u'-u)/n=0.83,\quad
+\bar y'=\bar y+(v'-v)/n=25.62,
+\]
+\[
+\begin{aligned}
+l_{xx}'&=l_{xx}+u'^2-u^2+n(\bar x^2-\bar x'^2)=19.254,\\
+l_{yy}'&=l_{yy}+v'^2-v^2+n(\bar y^2-\bar y'^2)=50.844,\\
+l_{xy}'&=l_{xy}+u'v'-uv+n(\bar x\bar y-\bar x'\bar y')=30.641.
+\end{aligned}
+\]
+形式上修正后的矩阵为正定，若这些新汇总量被原件独立确认，则有：
+（1）\(\hat y=24.29913005+1.59140958x\)。
+（2）\(S_R=48.76238086,S_e=2.08161914,MS_e=0.16012455,F=304.52782534\)，参考 \(F(1,13)\)，形式p值 \(2.106317\times10^{-10}\)。
+（3）在1.1处拟合值26.04968059，代入预测区间公式得 \([25.15526,26.94410]\)。
+以上均为条件性演算而非有效的原数据检验；待找到正确汇总量后须重算。
 
 10. 在生产中积累了 32 组某种铸件在不同腐蚀时间 x 下腐蚀深度 y 的数据, 求得回归方程为
 
@@ -7274,47 +6744,21 @@ p = 1 - \operatorname{fcdf} (3 0 4. 5 7 4 6, 1, 1 3) = 2. 1 0 4 3 \times 1 0 ^ {
 
 （3）若腐蚀时间 x = 870，试给出 y 的 0.95 近似预测区间.
 
-解（1）由已给条件可以得到 \(S_{T} = 0.1246, S_{e} = (n - 2)\hat{\sigma}^{2} = 0.04356\) ，因此 \(S_{R} = 0.1246 - 0.04356 = 0.08104\) ，把这些平方和移至如下方差分析表上，继续计算
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{ccccc}
+\textbf{复审解答：} （1）由 \(n=32,S_T=0.1246,MS_e=0.001452\)，得到 \(S_e=0.04356,S_R=0.08104\)。
+\begin{center}\small
+\begin{tabular}{lrrrr}
 \toprule
-来源 & 平方和 & 自由度 & 均方 & F比 \\
-回归 & 0.081 04 & 1 & 0.081 04 & 55.812 7 \\
-残差 & 0.043 56 & 30 & 0.001 452 &  \\
-总计 & 0.124 6 & 31 &  &  \\
-\bottomrule\end{tabular}}\end{center}
-
-
-若取显著性水平 \(\alpha = 0.05\) ，则 \(F_{0.95}(1,30) = 4.17 < 55.8127\) ，因此回归方程是显著的，此处，回归方程检验的 \(p\) 值为
-
-
-\begin{equation*}
-p = 1 - \operatorname{fcdf} (5 5. 8 1 2 7, 1, 3 0) = 2. 5 1 0 1 \times 1 0 ^ {- 8}.
-\end{equation*}
-
-
-这是一个很小的概率,说明回归方程显著性很高.
-
-（2）样本相关系数 \(r = \sqrt{\frac{S_{R}}{S_{T}}} = \sqrt{\frac{0.081\ 04}{0.124\ 6}} = 0.806\ 5.\) 
-
-（3）若腐蚀时间 \(x = 870\) ，则 \(y\) 的预测值为
-
-
-\begin{equation*}
-\hat {y} = - 0. 4 4 4 1 + 0. 0 0 2 2 6 3 \times 8 7 0 = 1. 5 2 4 7.
-\end{equation*}
-
-
-其0.95近似预测区间的半径为
-
-
-\begin{equation*}
-\delta \approx \hat {\sigma} u _ {0. 9 7 5} = \sqrt {0 . 0 0 1 4 5 2} \times 1. 9 6 = 0. 0 7 4 7,
-\end{equation*}
-
-
-从而 y 的 0.95 近似预测区间为 \([1.5247 - 0.0747, 1.5247 + 0.0747] = [1.4500, 1.5994]\) .
+来源&平方和&自由度&均方&F比\\
+\midrule
+回归&0.08104&1&0.08104&55.812672\\
+残差&0.04356&30&0.001452&\\
+总计&0.12460&31&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+在经典模型下右尾p值 \(2.510086\times10^{-8}\)，拒绝零斜率。
+（2）斜率正，故 \(r=+\sqrt{0.08104/0.1246}=0.80647460\)。
+（3）拟合值 \(\hat y_0=1.52471\)。由 \(S_R=\hat\beta_1^2l_{xx}\) 可反推 \(l_{xx}\approx15824.51\)，但题面没有给出 \(\bar x\)，精确预测半宽 \(t_{0.975}(30)\sqrt{0.001452(1+1/32+(870-\bar x)^2/l_{xx})}\) 无法唯一确定。若额外假定杠杆项 \(1/32+(870-\bar x)^2/l_{xx}\) 很小，且用正态分位数近似t分位数，则近似区间 \(1.52471\pm1.96\sqrt{0.001452}=[1.45002,1.59940]\)。该近似没有从所给资料验证的95\%覆盖保证，不能冒充精确区间。
 
 11. 我们知道营业税税收总额 y 与社会商品零售总额 x 有关. 为能从社会商品零售总额去预测税收总额, 需要了解两者之间的关系. 现收集了如下 9 组数据:
 
@@ -7344,134 +6788,44 @@ p = 1 - \operatorname{fcdf} (5 5. 8 1 2 7, 1, 3 0) = 2. 5 1 0 1 \times 1 0 ^ {- 
 
 （4）若已知回归直线过原点，试求回归方程，并在显著性水平0.05下作显著性检验.
 
-解 （1）散点图如图 8.2.
+\textbf{复审解答：} （1）按九对原始数值绘制散点图可见明显正向趋势，原图链接保留待恢复。
+（2）按固定设计独立正态共同方差模型重算 \(\bar x=288.92777778,\bar y=11.80444444,l_{xx}=85861.95215556,l_{xy}=4179.06358889,l_{yy}=211.32842222\)，回归方程为
+\[
+\hat y=-2.258216905+0.048671891x.
+\]
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+来源&平方和&自由度&均方&F比\\
+\midrule
+回归&203.402928&1&203.402928&179.650691\\
+残差&7.925494&7&1.132213&\\
+总计&211.328422&8&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+右尾p值 \(3.017223\times10^{-6}\)，拒绝零斜率。
+（3）在 \(x_0=300\) 时拟合值12.34335044，预测区间 \([9.689454,14.997246]\) 亿元。若数据按年观测，独立性与平稳性仍需检查；此区间依赖模型。
+（4）若确有先验依据约束截距为0，斜率 \(\sum x_iy_i/\sum x_i^2=0.041657644\)，残差平方和12.63264556，方差估计为其除以8。检验零斜率的 \(t=30.331979\)，自由度8，双侧p值 \(1.515217\times10^{-9}\)。两种模型的平方和分解不同；过原点显著不能证明原点约束合理。
 
 \textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/9d2dc5d9-af28-4744-97e5-dfc2c2a6e524/21f72463818884282532e18282d04fca894079a5b875e45d2039e5155a92affb.jpg}{原始图像链接}]}
 
-
-
-图8.2
-
-
-
-（2）类似的问题我们已经做过多次，此处我们使用MATLAB统计软件来进行，把数据输入到worksheet中，在选项stat中选择regression.在弹出的对话框中将因变量和自变量选入即可，得到的回归方程为 \(\hat{y} = -2.26 + 0.0487x\) ，方差分析表如下：
-
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{cccccc}
-\toprule
-来源 & 平方和 & 自由度 & 均方和 & F比 & p值 \\
-回归 & 203.40 & 1 & 203.40 & 180 & 0.000 \\
-残差 & 7.93 & 7 & 1.13 &  &  \\
-总计 & 211.33 & 8 &  &  &  \\
-\bottomrule\end{tabular}}\end{center}
-
-
-根据以上结果,在显著性水平 \(\alpha = 0.05\) 下,回归方程是显著的.
-
-(3) 按照(2)的步骤进入 regression 对话框, 点击 options 后, 在 prediction of new observation 中给出自变量 x 的值 300, 就可以得到 y 的 0.95 预测区间为 [9.688, 14.999].
-
-（4）若想要拟合不带截距的过原点的回归方程，只要在 options 中在 Fit intercept 选项中不选，即可得到过原点的回归直线为 \(\hat{y} = 0.0417x\) ，此时检验的 \(p\) 值为0.000，因此在显著性水平 \(\alpha = 0.05\) 下，过原点的回归方程是显著的.
+图8.2（原图待恢复）
 
 \subsection*{补充习题及解答}
 
 12. 求一回归直线 \(y = A + Bx\) ，使所有样本点 \((x_{1}, y_{1}), (x_{2}, y_{2}), \cdots, (x_{n}, y_{n})\) 到该直线的垂直距离平方和最小.
 
-解 点 \((x_{i},y_{i})\) 到直线 \(y = A + Bx\) 的垂直距离的平方为
-
-
-\begin{equation*}
-d _ {i} ^ {2} = \frac {\left(y _ {i} - A - B x _ {i}\right) ^ {2}}{1 + B ^ {2}}.
-\end{equation*}
-
-
-如今要求 \(A\) 与 \(B\) ，使
-
-
-\begin{equation*}
-\varphi (A, B) = \sum_ {i = 1} ^ {n} \frac {\left(y _ {i} - A - B x _ {i}\right) ^ {2}}{1 + B ^ {2}}.
-\end{equation*}
-
-
-最小，使用微分法，并命其导数为零，可得如下两个方程：
-
-
-\begin{equation*}
-\sum_ {i = 1} ^ {n} \left(y _ {i}   -   \hat {A}   -   \hat {B} x _ {i}\right) = 0 \quad \text {或} \quad \overline {{{{y}}}}   -   \hat {A}   -   \hat {B}   \overline {{{{x}}}} = 0  ,\tag{①}
-\end{equation*}
-
-
-
-\begin{equation*}
-\left(1 + \hat {B} ^ {2}\right) \sum_ {i = 1} ^ {n} \left(y _ {i} - \hat {A} - \hat {B} x _ {i}\right) x _ {i} + \hat {B} \sum_ {i = 1} ^ {n} \left(y _ {i} - \hat {A} - \hat {B} x _ {i}\right) ^ {2} = 0,\tag{②}
-\end{equation*}
-
-
-由 ① 式可得 \(\hat{A} = \bar{y} - \hat{B}\bar{x}\) 并将其代入 ② 式, 可得
-
-
-\begin{equation*}
-\left(1 + \hat {B} ^ {2}\right) \sum_ {i = 1} ^ {n} \left[ \left(y _ {i} - \bar {y}\right) - \hat {B} \left(x _ {i} - \bar {x}\right) \right] x _ {i} + \hat {B} \sum_ {i = 1} ^ {n} \left[ \left(y _ {i} - \bar {y}\right) - \hat {B} \left(x _ {i} - \bar {x}\right) \right] ^ {2} = 0,
-\end{equation*}
-
-
-注意到恒等式
-
-
-\begin{equation*}
-\sum_ {i = 1} ^ {n} \left[ \left(y _ {i} - \overline {{{y}}}\right) - \hat {B} (x _ {i} - \overline {{{x}}}) \right] \overline {{{x}}} = 0,
-\end{equation*}
-
-
-可将上式化为
-
-
-\begin{equation*}
-\left(1 + \hat {B} ^ {2}\right) \sum_ {i = 1} ^ {n} \left[ \left(y _ {i} - \bar {y}\right) - \hat {B} \left(x _ {i} - \bar {x}\right) \right] \left(x _ {i} - \bar {x}\right) + \hat {B} \sum_ {i = 1} ^ {n} \left[ \left(y _ {i} - \bar {y}\right) - \hat {B} \left(x _ {i} - \bar {x}\right) \right] ^ {2} = 0,
-\end{equation*}
-
-
-使用相同的记号
-
-
-\begin{equation*}
-l _ {x x} = \sum_ {i = 1} ^ {n} \left(x _ {i} - \bar {x}\right) ^ {2}, \quad l _ {y y} = \sum_ {i = 1} ^ {n} \left(y _ {i} - \bar {y}\right) ^ {2}, \quad l _ {z y} = \sum_ {i = 1} ^ {n} \left(x _ {i} - \bar {x}\right) \left(y _ {i} - \bar {y}\right),
-\end{equation*}
-
-
-则上式可表示为
-
-
-\begin{equation*}
-\left(1 + \hat {B} ^ {2}\right) \left(l _ {x y} - \hat {B} l _ {x x}\right) + \hat {B} \left(l _ {y y} + \hat {B} ^ {2} l _ {x x} - 2 \hat {B} l _ {x y}\right) = 0.
-\end{equation*}
-
-
-整理后可得如下 \(\hat{B}\) 的二次方程
-
-
-\begin{equation*}
-l _ {x y} \hat {B} ^ {2} + (l _ {x x} - l _ {y y}) \hat {B} - l _ {x y} = 0.
-\end{equation*}
-
-
-由于判别式 \(\Delta = (l_{xx} - l_{yy})^2 + 4l_{xy}^2 \geqslant 0\) ，故此二次方程有实根.
-
-
-\begin{equation*}
-\hat {B} = \frac {\left(l _ {y y} - l _ {x x}\right) \pm \sqrt {\left(l _ {x x} - l _ {y y}\right) ^ {2} + 4 l _ {x y} ^ {2}}}{2 l _ {x y}},
-\end{equation*}
-
-
-这里 \(\hat{B}\) 是斜率, 根据散点图上的上升趋势或下降趋势选择 \(\hat{B}\) 表达式中的 \(\pm\) 号.
-
-讨论:这样一来,通过二维样本 \((x_{i},y_{i})(i=1,2,\cdots,n)\) 建立一元线性回归方程有两个标准:
-
-（1）使残差平方和 \(\sum_{i=1}^{n}\left(y_i - a - bx_i\right)^2\) 达到最小；
-
-(2) 使到回归方程的垂直距离平方和 \(\frac{\sum_{i=1}^{n}\left(y_i - A - Bx_i\right)^2}{1 + B^2}\) 达到最小.
-
-它们导出的回归系数估计也是不同的，但两条回归直线都通过点 \((\overline{x},\overline{y})\) .哪一个好呢？这要看你使用什么标准，实际情况是（1）的理论已很完善，使用的人已很多，效果也很好，而（2）的研究甚少，几乎还无人在实际中使用.实际研究表明，当相关系数的绝对值 \(|r|\) 接近于1时，两个标准下得到的回归系数都很接近，即 \(a\approx A,b\approx B.\) 倘若 \(|r|\) 远离1时，两个标准下得到的回归系数相差就大了，接下去的两个习题分别说明这个现象.
+\textbf{复审解答：} 这是正交最小二乘，不是通常竖直残差OLS。固定有限斜率 \(B\)，使 \(\sum_i(y_i-A-Bx_i)^2/(1+B^2)\) 最小的截距为 \(A=\bar y-B\bar x\)。于是只需最小化
+\[
+J(B)=\frac{l_{yy}-2Bl_{xy}+B^2l_{xx}}{1+B^2}.
+\]
+令中心化散布矩阵 \(M=\left(\begin{smallmatrix}l_{xx}&l_{xy}\\l_{xy}&l_{yy}\end{smallmatrix}\right)\)。直线方向的单位向量 \(v=(1,B)^\mathsf T/\sqrt{1+B^2}\)，垂距平方和等于 \(\operatorname{tr}M-v^\mathsf TMv\)。由Rayleigh商，最优方向是最大特征值的特征向量，最小平方和是较小特征值。若 \(l_{xy}\ne0\)，该方向非竖直，
+\[
+\hat B=\frac{l_{yy}-l_{xx}+\sqrt{(l_{yy}-l_{xx})^2+4l_{xy}^2}}{2l_{xy}},\quad
+\hat A=\bar y-\hat B\bar x.
+\]
+这说明应选对应最大特征值的根，而不能仅由驻点方程断言极小。若 \(l_{xy}=0,l_{xx}>l_{yy}\)，最优水平线 \(y=\bar y\)；若 \(l_{yy}>l_{xx}\)，最优是竖直线 \(x=\bar x\)，在限定有限斜率形式下只有下确界而无最小点；若二者相等，任意过质心的直线均最优。改变坐标单位会改变欧氏距离准则，故应用时须明确尺度。
 
 13. 在用光电比色计检验尿汞时，对给定的尿汞含量 x（单位：mg/l），消光系数 y 服从正态分布，且方差与 x 无关，观测得如下数据：
 
@@ -7485,49 +6839,14 @@ l _ {x y} \hat {B} ^ {2} + (l _ {x x} - l _ {y y}) \hat {B} - l _ {x y} = 0.
 
 试用两个标准分别建立一元回归方程.
 
-解 由这组数据可计算得到
-
-
-\begin{equation*}
-\bar {x} = 6, \quad \bar {y} = 2 1 0. 4,
-\end{equation*}
-
-
-
-\begin{equation*}
-l _ {x x} = 4 0, \quad l _ {y y} = 5 4 6 4 9. 2, \quad l _ {x y} = 1 4 7 8.
-\end{equation*}
-
-
-（1）用残差平方和最小的标准，可得两回归系数为
-
-
-\begin{equation*}
-\hat {b} = \frac {l _ {x y}}{l _ {x x}} = \frac {1 4 7 8}{4 0} = 3 6. 9 5,
-\end{equation*}
-
-
-
-\begin{equation*}
-\hat {a} = \overline {{y}} - \hat {b} \overline {{x}} = 2 1 0. 4 - 3 6. 9 5 \times 6 = - 1 1. 3.
-\end{equation*}
-
-
-（2）用到回归直线垂直距离平方和最小的标准(见补充习题12)，可得两回归系数为
-
-
-\begin{equation*}
-\hat {B} = \frac {5 4 6 4 9 . 2 - 4 0 + \sqrt {(5 4 6 4 9 . 2 - 4 0) ^ {2} + 4 \times 1 4 7 8 ^ {2}}}{2 \times 1 4 7 8} = 3 6. 9 7 5 1,
-\end{equation*}
-
-
-
-\begin{equation*}
-\hat {A} = 2 1 0. 4 - 3 6. 9 7 5 1 \times 6 = - 1 1. 4 5 0 6.
-\end{equation*}
-
-
-比较两个标准下的结果,可见 \(\hat{a} \approx \hat{A}, \hat{b} \approx \hat{B}\) , 这是因为其相关系数 r = 0.99966, 很接近 1.
+\textbf{复审解答：} 由原始数据得 \(\bar x=6,\bar y=210.4,l_{xx}=40,l_{xy}=1478,l_{yy}=54649.2\)。
+（1）竖直残差最小的OLS给 \(\hat b=36.95,\hat a=-11.3\)，即 \(\hat y=-11.3+36.95x\)。
+（2）按第12题最大特征值方向的公式，
+\[
+\hat B=36.97508313,\quad\hat A=-11.45049877,
+\]
+故正交最小二乘直线为 \(y=-11.45049877+36.97508313x\)。
+样本相关系数0.99966050，数据接近直线，两个结果接近。因题设为固定给定含量下消光系数随机，OLS更直接匹配条件误差模型；正交距离法需要相应的双坐标误差及尺度假设，不自动更优。
 
 14. 某合金钢的抗拉强度 \(y\) 与碳含量 \(x\) 有关, 现有 92 炉钢样数据, 从中算得
 
@@ -7545,35 +6864,14 @@ l _ {x x} = 0. 3 0 1 8, \quad l _ {y y} = 2 9 8 1, \quad l _ {x y} = 2 6. 7 0,
 
 试用两个标准分别建立一元回归方程.
 
-解（1）用残差平方和最小的标准，可得两回归系数为
-
-
-\begin{equation*}
-\hat {b} = \frac {l _ {x y}}{l _ {x x}} = \frac {2 6 . 7}{0 . 3 0 1 8} = 8 8. 4 7,
-\end{equation*}
-
-
-
-\begin{equation*}
-\hat {a} = \bar {y} - \hat {b} \bar {x} = 4 5. 8 0 - 8 8. 4 7 \times 0. 1 2 5 5 = 3 4. 7 0.
-\end{equation*}
-
-
-(2) 用到回归直线垂直距离平方和最小的标准(见补充习题12), 可得两回归系数为
-
-
-\begin{equation*}
-\hat {B} = \frac {(2 9 8 1 - 0 . 3 0 1 8) + \sqrt {(2 9 8 1 - 0 . 3 0 1 8) ^ {2} + 4 \times 2 6 . 7 ^ {2}}}{2 \times 2 6 . 7 0} = 1 1 1. 6 4 5 6,
-\end{equation*}
-
-
-
-\begin{equation*}
-\hat {A} = 4 5. 8 0 - 1 1 1. 6 4 5 6 \times 0. 1 2 5 5 = 3 1. 7 8 8 5.
-\end{equation*}
-
-
-比较两种标准下的结果,可见 \(\hat{a}\) 与 \(\hat{A},\hat{b}\) 与 \(\hat{B}\) 之间相差较大,这是因其相关系数 r=0.8902 与 1 有较大差距.
+\textbf{复审解答：} 按题给汇总量 \(l_{xx}=0.3018,l_{xy}=26.70,l_{yy}=2981\)，有 \(l_{xy}^2<l_{xx}l_{yy}\)，通过基本一致性检查。
+（1）竖直残差OLS：\(\hat b=26.7/0.3018=88.46918489,\hat a=45.8-0.1255\hat b=34.69711730\)，即 \(\hat y=34.69711730+88.46918489x\)。
+（2）欧氏正交距离最小的方向取散布矩阵最大特征值的特征向量，斜率
+\[
+\hat B=\frac{2981-0.3018+\sqrt{(2981-0.3018)^2+4(26.7)^2}}{2(26.7)}
+=111.64559362.
+\]
+截距 \(\hat A=31.78847800\)，正交回归式 \(y=31.78847800+111.64559362x\)。样本相关系数0.89016529，两种损失函数得到不同结果；差异不仅与相关程度有关，也与两坐标的相对尺度有关。原始92对观测未提供，以上是汇总量复算。
 
 \subsection*{§ 8.5 一元非线性回归}
 
