@@ -18,7 +18,7 @@
 \maketitle
 \tableofcontents
 \chapter*{整理说明}
-本稿依据同目录 \texttt{source.md} 中《高等代数题解精粹》（钱吉林编著，第2版，中央民族大学出版社，2010年）整理。原始识别稿只保留一份；本稿以独立讲义方式重构，不重复转录原文。当前完成第一、二章全部五节的知识框架与96道编号题的逐题复审、独立推导和校勘。原题7按现存题面存在反例，明确标记为题设待核，不将错误命题包装成已证明结论。全书共9章、26节；本阶段覆盖5/26节（19.23\%），不代表全书终审。正式 ElegantBook 全书构建及 PDF 逐页视觉验收仍须后续完成。
+本稿依据同目录 \texttt{source.md} 中《高等代数题解精粹》（钱吉林编著，第2版，中央民族大学出版社，2010年）整理。原始识别稿只保留一份；本稿以独立讲义方式重构，不重复转录原文。已完成第一、二章五节的阶段性重构；第三章第1节本轮新增题97--120，仍在连续推进。原题7按现存题面存在反例，明确标记为题设待核，不将错误命题包装成已证明结论。全书共9章、26节；本阶段覆盖5/26节（19.23\%），不代表全书终审。正式 ElegantBook 全书构建及 PDF 逐页视觉验收仍须后续完成。
 
 \chapter{多项式}
 \section{概念与根}
@@ -1074,5 +1074,527 @@ $x=1$ 时为 $n(n+1)/2$，无需用含 $x-1$ 的分式。
 
 \subsection*{本节累计质检记录}
 第2.2节原题60--96共37项已连续重构。本轮新增71--96共26项，25项按可见题意独立推导且未列为待核；题92第三对角元存在识别冲突，保留原页待核。修正题75递推漏项、题78一阶边界、题79行差次序、题80平凡单位根、题93符号、题95除零风险、题96全部根及重数等。钱吉林册累计96项，其中87项按可见题意独立推导且未列待核，9项待核。第一、二章共5节已完整阶段覆盖（5/26节，19.23\%）。下一断点为第三章第1节“概念与解法”，原题97起。阶段性重构不等于全书终审。
+
+
+\chapter{线性方程组}
+\section{概念与解法}
+\subsection*{考点综述}
+设数域为 $P$，$A\in P^{m\times n}$，$x\in P^n$，$b\in P^m$。
+\begin{enumerate}
+\item \textbf{矩阵与增广矩阵。} 方程组 $Ax=b$ 的增广矩阵为 $(A\mid b)$。对增广矩阵作行初等变换等价于对方程组作等价变形，解集保持不变；列变换一般会改变未知量的含义，不能直接用于求原变量的解。
+\item \textbf{矩阵秩。} $\operatorname{rank}A$ 是行空间（亦为列空间）的维数，也等于非零子式的最高阶数。行、列初等变换均保持秩。
+\item \textbf{可解性判据。} Kronecker--Capelli 定理：
+\[
+ Ax=b\text{ 有解}\iff
+ \operatorname{rank}A=\operatorname{rank}(A\mid b).
+\]
+若公共秩为 $r$，解集维数为 $n-r$；$r=n$ 时有唯一解，$r<n$ 且有解时有无穷多解。
+\item \textbf{齐次方程组。} $Ax=0$ 恒有零解，且
+\[
+ \dim\ker A=n-\operatorname{rank}A.
+\]
+因此有非零解当且仅当 $\operatorname{rank}A<n$；若 $A$ 有一个 $n$ 阶非零子式，则 $\operatorname{rank}A=n$，齐次方程组只有零解。
+\item \textbf{Cramer 法则。} 若 $A$ 为 $n$ 阶方阵且 $\det A\ne0$，则 $Ax=b$ 有唯一解 $x_j=\det A_j/\det A$，其中 $A_j$ 是将 $A$ 的第 $j$ 列替换为 $b$ 所得矩阵。
+\item \textbf{实矩阵的 Gram 恒等式。} 对实矩阵 $A$，
+\[
+ \ker(A^TA)=\ker A,\qquad
+ \operatorname{rank}(A^TA)=\operatorname{rank}A.
+\]
+复矩阵对应使用共轭转置 $A^*$，不能将一般复矩阵的 $A^TA$ 与 $A^*A$ 混同。
+\end{enumerate}
+
+\subsection*{经典题解与逐题复审}
+\ex{97} 判断方程组
+\[
+\begin{cases}
+x_1-2x_2+x_3+x_4=1,\\
+x_1-2x_2+x_3-x_4=-1,\\
+x_1-2x_2+x_3+5x_4=5
+\end{cases}
+\]
+的可解性并求通解。
+\sol 将第一式分别与第二、三式相减，得 $2x_4=2$、$4x_4=4$，故 $x_4=1$；代回第一式得 $x_1-2x_2+x_3=0$。令 $x_2=s,x_3=t$，则
+\[
+\boxed{x=(2s-t,\ s,\ t,\ 1)^T,\quad s,t\in P.}
+\]
+增广矩阵与系数矩阵秩均为2，小于未知量数4，故有无穷多解。三个方程中只有两个独立约束。
+
+\ex{98} 用行列式求方程组
+\[
+\begin{cases}
+3x+y-2z=-2,\\
+x-2y+3z=9,\\
+2x+3y+z=1
+\end{cases}
+\]
+中的 $z$。
+\sol 系数行列式及第三列替换行列式分别为
+\[
+\Delta=\begin{vmatrix}3&1&-2\\1&-2&3\\2&3&1\end{vmatrix}=-42,\qquad
+\Delta_3=\begin{vmatrix}3&1&-2\\1&-2&9\\2&3&1\end{vmatrix}=-84.
+\]
+因 $\Delta\ne0$，Cramer 法则适用，故
+\[
+\boxed{z=\frac{\Delta_3}{\Delta}=2.}
+\]
+原稿将行列式排版中的 $-42,-84$ 拆成了带空格数字，本稿按精确展开值规范书写。
+
+\ex{99} 解方程组
+\[
+\begin{cases}
+x_1+x_2+2x_3+x_4=3,\\
+x_1+2x_2+x_3-x_4=2,\\
+2x_1+x_2+5x_3+4x_4=7.
+\end{cases}
+\]
+\sol 对增广矩阵作行变换：
+\[
+\left(\begin{array}{rrrr|r}
+1&1&2&1&3\\1&2&1&-1&2\\2&1&5&4&7
+\end{array}\right)
+\sim
+\left(\begin{array}{rrrr|r}
+1&0&3&3&4\\0&1&-1&-2&-1\\0&0&0&0&0
+\end{array}\right).
+\]
+于是
+\[
+x_1+3x_3+3x_4=4,\qquad x_2-x_3-2x_4=-1.
+\]
+令 $x_3=s,x_4=t$，得到
+\[
+\boxed{x=(4-3s-3t,\ -1+s+2t,\ s,\ t)^T.}
+\]
+秩为2，两个自由变量，通解维数为2。
+
+\ex{100} 已知
+\[
+\begin{pmatrix}1&2&1\\2&3&a+2\\1&a&-2\end{pmatrix}x
+=\begin{pmatrix}1\\3\\4\end{pmatrix}
+\]
+无解，求 $a$。
+\sol 增广矩阵作 $R_2\leftarrow R_2-2R_1$、$R_3\leftarrow R_3-R_1$，再将第二行乘 $-1$ 并消去第三行第二列，得
+\[
+\left(\begin{array}{rrr|r}
+1&2&1&1\\
+0&1&-a&-1\\
+0&0&(a-3)(a+1)&a+1
+\end{array}\right).
+\]
+无解恰要求末行系数全为零而增广项非零，即
+\[
+(a-3)(a+1)=0,\qquad a+1\ne0.
+\]
+所以
+\[
+\boxed{a=3.}
+\]
+\audit 原稿末行增广项误写为 $a-3$，并据此给出 $a=-1$；正确行变换给出 $a+1$，原答案与原方程组不符。取 $a=-1$ 时第三行恰为前两行的线性组合，方程组相容。
+
+\ex{101} 叙述并证明 Cramer 法则。
+\sol 设 $A=(\alpha_1,\ldots,\alpha_n)$ 为 $n$ 阶矩阵，$\Delta=\det A\ne0$，方程组 $Ax=b$ 的解唯一。由
+\[
+b=Ax=\sum_{j=1}^n x_j\alpha_j.
+\]
+将 $A$ 的第 $i$ 列替换为 $b$，利用行列式对第 $i$ 列的线性性，
+\[
+\det A_i
+=\sum_{j=1}^n x_j
+\det(\alpha_1,\ldots,\alpha_{i-1},\alpha_j,\alpha_{i+1},\ldots,\alpha_n).
+\]
+当 $j\ne i$ 时出现两列相同，行列式为零；当 $j=i$ 时恰为 $x_i\Delta$。因此
+\[
+\boxed{x_i=\frac{\det A_i}{\det A}\quad(i=1,\ldots,n).}
+\]
+$\det A\ne0$ 同时保证 $A$ 可逆，故解存在且唯一。原稿“Grammer”应为 Cramer（克拉默）法则，且不能只引用外部教材而省略证明。
+
+\ex{102} 设 $a,b,c$ 两两不同，解方程组
+\[
+\begin{cases}
+x_1+ax_2+a^2x_3=a^3,\\
+x_1+bx_2+b^2x_3=b^3,\\
+x_1+cx_2+c^2x_3=c^3.
+\end{cases}
+\]
+\sol 系数行列式为 Vandermonde 行列式
+\[
+\Delta=(b-a)(c-a)(c-b)\ne0,
+\]
+故解唯一。注意恒等式
+\[
+t^3-(t-a)(t-b)(t-c)
+=(a+b+c)t^2-(ab+ac+bc)t+abc.
+\]
+右侧是次数不超过2的多项式，且在 $t=a,b,c$ 处分别等于 $a^3,b^3,c^3$。由插值多项式唯一性，
+\[
+\boxed{(x_1,x_2,x_3)=
+(abc,\,-ab-ac-bc,\ a+b+c).}
+\]
+此证明比逐个展开三个 Cramer 分子更简洁，并清楚说明两两不同是唯一性的关键。
+
+\ex{103} 讨论参数 $\lambda$ 使方程组有解的条件，并求解：
+\[
+\begin{cases}
+(1+\lambda)x_1+x_2+x_3=1,\\
+x_1+(1+\lambda)x_2+x_3=\lambda,\\
+x_1+x_2+(1+\lambda)x_3=\lambda^2.
+\end{cases}
+\]
+\sol 系数矩阵为 $A=\lambda I+J$，其中 $J=\mathbf1\mathbf1^T$，故
+\[
+\det A=\lambda^2(\lambda+3).
+\]
+当 $\lambda\ne0,-3$ 时，
+\[
+A^{-1}=\frac1\lambda\left(I-\frac{J}{\lambda+3}\right).
+\]
+令 $s=1+\lambda+\lambda^2$，得到
+\[
+\boxed{
+\begin{aligned}
+x_1&=\frac{2-\lambda^2}{\lambda(\lambda+3)},\\
+x_2&=\frac{2\lambda-1}{\lambda(\lambda+3)},\\
+x_3&=\frac{\lambda^3+2\lambda^2-\lambda-1}{\lambda(\lambda+3)}.
+\end{aligned}}
+\]
+当 $\lambda=0$ 时三式左端相同而右端分别为 $1,0,0$，矛盾；当 $\lambda=-3$ 时左端系数矩阵各行之和为零，而右端和为 $1-3+9=7\ne0$，也无解。因此原方程组有解当且仅当 $\lambda\ne0,-3$，此时唯一解如上。
+
+\prob{104} 按原识别稿可见题面，讨论
+\[
+\begin{cases}
+(1+\lambda)x_1+x_2+x_3=\lambda^2+2\lambda,\\
+x_1+(1+\lambda)x_2+x_3=\lambda^3+2\lambda^2,\\
+x_1+x_2+(1+\lambda)x_3=\lambda^4+2\lambda^2
+\end{cases}
+\]
+的解。
+\sol 系数矩阵仍为 $A=\lambda I+J$，行列式为 $\lambda^2(\lambda+3)$。若 $\lambda\ne0,-3$，令
+\[
+b=\begin{pmatrix}\lambda^2+2\lambda\\\lambda^3+2\lambda^2\\\lambda^4+2\lambda^2\end{pmatrix},\qquad
+S=\lambda^4+\lambda^3+5\lambda^2+2\lambda.
+\]
+由秩一逆矩阵公式 $x=\lambda^{-1}(b-\frac{S}{\lambda+3}\mathbf1)$，化简得
+\[
+\boxed{
+\begin{aligned}
+x_1&=\frac{4-\lambda^3}{\lambda+3},\\
+x_2&=\frac{4\lambda^2+\lambda-2}{\lambda+3},\\
+x_3&=\frac{(\lambda+2)(\lambda^3+\lambda-1)}{\lambda+3}.
+\end{aligned}}
+\]
+当 $\lambda=0$ 时右端为零，方程组退化为 $x_1+x_2+x_3=0$，有无穷多解；当 $\lambda=-3$ 时右端分量和为 $93\ne0$，故无解。
+\audit 原识别稿此题未显示题号，按前后编号暂列为104；第三个右端项识别为 $\lambda^4+2\lambda^2$，但其后所附原解似乎对应 $\lambda^4+2\lambda^3$。本稿严格按当前可见题面求解，第三项指数必须回看原页确认，不将疑似 OCR 错字静默改写。
+
+\ex{105} 讨论参数 $\lambda$，判断方程组
+\[
+\begin{cases}
+2x_1+\lambda x_2-x_3=1,\\
+\lambda x_1-x_2+x_3=2,\\
+4x_1+5x_2-5x_3=-1
+\end{cases}
+\]
+有唯一解、无穷多解或无解，并求有无穷多解时的通解。
+\sol 系数行列式
+\[
+\Delta=(\lambda-1)(5\lambda+4).
+\]
+当 $\lambda\ne1,-\frac45$ 时有唯一解。直接代入可验证
+\[
+\boxed{
+(x_1,x_2,x_3)=
+\left(\frac9{5\lambda+4},\frac6{5\lambda+4},
+\frac{\lambda+14}{5\lambda+4}\right).
+}
+\]
+当 $\lambda=-\frac45$ 时，第三个方程左端是第二个方程左端的 $-5$ 倍，但右端应为 $-10$ 而实际为 $-1$，故无解。当 $\lambda=1$ 时，增广矩阵化为
+\[
+\left(\begin{array}{rrr|r}
+1&0&0&1\\0&1&-1&-1\\0&0&0&0
+\end{array}\right),
+\]
+故有无穷多解
+\[
+\boxed{x_1=1,\quad x_2=t-1,\quad x_3=t,\quad t\in P.}
+\]
+\audit 原稿 OCR 将第二、三式中的数字拆开，且通解中的 $x_1=-1$ 与原方程组不符；代回原方程可确定正确值为 $x_1=1$。
+
+\ex{106} 考虑四个方程
+\[
+x_1+a_i x_2+a_i^2x_3=a_i^3,\quad i=1,2,3,4.
+\]
+(1) 证明当 $a_1,a_2,a_3,a_4$ 两两不同时方程组无解；
+(2) 当 $a_1=a_3=k,\ a_2=a_4=-k$ 且 $k\ne0$，并已知 $\beta_1=(-1,1,1)^T,\beta_2=(1,1,-1)^T$ 均为解时，求通解。
+\sol (1) 增广矩阵是四阶 Vandermonde 矩阵
+\[
+\overline A=
+\begin{pmatrix}
+1&a_1&a_1^2&a_1^3\\
+1&a_2&a_2^2&a_2^3\\
+1&a_3&a_3^2&a_3^3\\
+1&a_4&a_4^2&a_4^3
+\end{pmatrix},
+\quad
+\det\overline A=\prod_{i<j}(a_j-a_i)\ne0.
+\]
+故 $\operatorname{rank}\overline A=4$，而 $\operatorname{rank}A\le3$，所以无解。
+(2) 只剩两种不同的方程：
+\[
+x_1+kx_2+k^2x_3=k^3,\qquad
+x_1-kx_2+k^2x_3=-k^3.
+\]
+相加、相减并用 $k\ne0$，得 $x_1=-k^2x_3,\ x_2=k^2$，故
+\[
+\boxed{x=(-k^2t,\ k^2,\ t)^T,\quad t\in P.}
+\]
+若题面所给 $\beta_1,\beta_2$ 确为该方程组的两个解，则代入可知必须 $k^2=1$；此时上述通解也可写为
+\[
+x=\beta_1+s(\beta_2-\beta_1)=(-1+2s,1,1-2s)^T.
+\]
+\audit “$k\ne0$”本身不足以保证所列两个固定向量是解；两项给定数据合起来额外强制 $k=\pm1$。不能把这一隐藏条件省略。
+
+\ex{107} 设 $A$ 为 $n$ 阶矩阵、$\alpha$ 为 $n$ 维向量，且
+\[
+\operatorname{rank}\begin{pmatrix}A&\alpha\\\alpha^T&0\end{pmatrix}
+=\operatorname{rank}A.
+\]
+判断下列命题：
+(A) $Ax=\alpha$ 有无穷多解；(B) $Ax=\alpha$ 必有唯一解；
+(C) 对应 $(n+1)$ 阶齐次方程组仅有零解；(D) 该齐次方程组必有非零解。
+\sol 记分块矩阵为 $M$。因 $A$ 为 $n$ 阶矩阵，$\operatorname{rank}A\le n$，故
+\[
+\operatorname{rank}M=\operatorname{rank}A\le n<n+1.
+\]
+所以 $M$ 不满秩，齐次方程组 $Mz=0$ 必有非零解，正确选项为
+\[
+\boxed{\mathrm D}.
+\]
+不能由题设单独判定 $Ax=\alpha$ 是否相容，因此 A、B 均不能推出。
+
+\ex{108} 设 $r_1,\ldots,r_t$ 是非齐次方程组 $Ax=b$（$b\ne0$）的解。证明：
+(1) 若 $\sum_{i=1}^t k_i r_i=0$，则 $\sum_i k_i=0$；
+(2) 若 $\sum_i k_i r_i$ 仍是 $Ax=b$ 的解，则 $\sum_i k_i=1$。
+\sol 因 $Ar_i=b$，对第(1)问左乘 $A$ 得
+\[
+0=A\left(\sum_i k_ir_i\right)=\left(\sum_i k_i\right)b.
+\]
+由 $b\ne0$，得 $\sum_i k_i=0$。对第(2)问，若组合仍为解，则
+\[
+b=A\left(\sum_i k_ir_i\right)=\left(\sum_i k_i\right)b,
+\]
+同样由 $b\ne0$ 得 $\sum_i k_i=1$。证明不要求各 $r_i$ 互异或线性无关。
+
+\ex{109} 讨论参数 $a,b$，求方程组
+\[
+\begin{cases}
+ax_1+3x_2+3x_3=3,\\
+x_1+4x_2+x_3=1,\\
+2x_1+2x_2+bx_3=3
+\end{cases}
+\]
+的解的情况。
+\sol 系数行列式为
+\[
+\Delta=\begin{vmatrix}a&3&3\\1&4&1\\2&2&b\end{vmatrix}
+=4ab-2a-3b-12.
+\]
+当 $\Delta\ne0$ 时有唯一解，Cramer 法则给出
+\[
+\boxed{
+x_1=\frac{9(b-3)}{\Delta},\quad
+x_2=\frac{(a-3)(b-3)}{\Delta},\quad
+x_3=\frac{10a-21}{\Delta}.}
+\]
+当 $\Delta=0$ 时，增广矩阵的三个 $3$ 阶子式（按列选取）可取为
+\[
+10a-21,\qquad -(a-3)(b-3),\qquad 9(b-3).
+\]
+故增广矩阵秩仍为2当且仅当 $a=\frac{21}{10},b=3$；此时方程组有无穷多解
+\[
+\boxed{x_1=\frac53-\frac53t,\quad
+x_2=-\frac16+\frac16t,\quad x_3=t.}
+\]
+其余满足 $\Delta=0$ 的参数使增广矩阵秩大于系数矩阵秩，方程组无解。
+\audit 原稿声称特殊相容点为 $(a,b)=(3,2)$，代入原方程即出现矛盾；正确相容点是 $(21/10,3)$。
+
+\ex{110} 设 $A$ 为 $m\times n$ 实矩阵，证明
+\[
+\operatorname{rank}(AA^T)=\operatorname{rank}(A^TA)=\operatorname{rank}A.
+\]
+\sol 对任意 $x\in\mathbb R^n$，
+\[
+A^TAx=0\ \Longrightarrow\
+0=x^TA^TAx=(Ax)^T(Ax)=\|Ax\|_2^2
+\ \Longrightarrow Ax=0.
+\]
+反向 $Ax=0\Rightarrow A^TAx=0$ 显然，故 $\ker(A^TA)=\ker A$。由秩-零度定理，$\operatorname{rank}(A^TA)=\operatorname{rank}A$。对 $A^T$ 重复同一论证，并用 $\operatorname{rank}A^T=\operatorname{rank}A$，即得另一等式。
+\audit 复数矩阵应改用共轭转置 $A^*$，结论为 $\operatorname{rank}(A^*A)=\operatorname{rank}(AA^*)=\operatorname{rank}A$。
+
+\ex{111} 设
+\[
+A=\begin{pmatrix}1&1&-1\\2&a+2&-b-2\\0&-3a&a+2b\end{pmatrix},
+\quad B=\begin{pmatrix}1\\3\\-3\end{pmatrix}.
+\]
+讨论 $AX=B$ 的解。
+\sol 直接计算
+\[
+\det A=a(a-b).
+\]
+若 $a\ne0$ 且 $a\ne b$，则有唯一解
+\[
+\boxed{x_1=\frac{a-1}{a},\quad x_2=\frac1a,\quad x_3=0.}
+\]
+若 $a=0$，前两式与第三式联立必产生矛盾（例如前两式给出 $-b x_3=1$，而第三式给出 $2b x_3=-3$；$b=0$ 时前式已矛盾），故无解。若 $a=b\ne0$，系数矩阵秩为2且相容，通解为
+\[
+\boxed{x_1=\frac{a-1}{a},\quad x_2=\frac1a+t,\quad x_3=t.}
+\]
+以上三类互不相交且穷尽全部参数。
+
+\ex{112} 讨论参数 $p,t$，求方程组
+\[
+\begin{cases}
+x_1+x_2-2x_3+3x_4=0,\\
+2x_1+x_2-6x_3+4x_4=-1,\\
+3x_1+2x_2+px_3+7x_4=-1,\\
+x_1-x_2-6x_3-x_4=t+2
+\end{cases}
+\]
+的解。
+\sol 增广矩阵经行变换化为
+\[
+\left(\begin{array}{rrrr|r}
+1&0&-4&1&-1\\
+0&1&2&2&1\\
+0&0&p+8&0&0\\
+0&0&0&0&t+2
+\end{array}\right).
+\]
+若 $t\ne-2$，末行给出矛盾，故无解。若 $t=-2$ 且 $p=-8$，令 $x_3=s,x_4=u$，得到
+\[
+\boxed{x=(-1+4s-u,\ 1-2s-2u,\ s,\ u)^T.}
+\]
+若 $t=-2$ 且 $p\ne-8$，则 $x_3=0$，令 $x_4=u$，得到
+\[
+\boxed{x=(-1-u,\ 1-2u,\ 0,\ u)^T.}
+\]
+两种相容情形的解分别有两个、一个自由参数，均为无穷多解。
+
+\ex{113} 设 $A$ 为 $m\times n$ 矩阵，判断下列命题中必然正确者：
+(A) $m<n$ 则 $Ax=b$ 有非零解；
+(B) $\operatorname{rank}A=m$ 则 $Ax=0$ 有非零解；
+(C) $A$ 有 $n$ 阶非零子式则 $Ax=b$ 有唯一解；
+(D) $A$ 有 $n$ 阶非零子式则 $Ax=0$ 只有零解。
+\sol 若 $A$ 有 $n$ 阶非零子式，则 $\operatorname{rank}A=n$，由秩-零度定理
+\[
+\dim\ker A=n-\operatorname{rank}A=0.
+\]
+因此齐次方程组只有零解，正确选项为
+\[
+\boxed{\mathrm D}.
+\]
+A 未保证非齐次方程组相容；B 未给出 $m<n$；C 未保证 $Ax=b$ 相容，故均不成立。
+
+\ex{114} 设 $n>2$，讨论齐次方程组
+\[
+(a-1)x_i+\sum_{j=1}^n x_j=0,\qquad i=1,\ldots,n
+\]
+何时有非零解，并求通解。
+\sol 系数矩阵为 $(a-1)I+J$，故
+\[
+\Delta=(a-1)^{n-1}(a+n-1).
+\]
+有非零解当且仅当 $a=1$ 或 $a=1-n$。若 $a=1$，所有方程都化为 $\sum_jx_j=0$，通解为
+\[
+x_1=-\sum_{j=2}^n t_j,\quad x_j=t_j\ (j=2,\ldots,n).
+\]
+若 $a=1-n$，则方程为 $-nx_i+\sum_jx_j=0$，所以各分量相等，通解为
+\[
+\boxed{x=t(1,\ldots,1)^T.}
+\]
+第二种情形的结论依赖数域特征为零；本题数域 $P$ 为通常的有理、实或复数域时成立。
+
+\ex{115} 设 $a,b\in\mathbb R$ 且 $|a|\ne|b|$，求方程组
+\[
+\begin{cases}
+ax_i+bx_{2n-i+1}=1,\\
+bx_i+ax_{2n-i+1}=1
+\end{cases}
+\quad(i=1,\ldots,n)
+\]
+的解。
+\sol 条件 $|a|\ne|b|$ 保证 $a-b\ne0$ 且 $a+b\ne0$。对每个 $i$，两式相减得
+\[
+(a-b)(x_i-x_{2n-i+1})=0,
+\]
+故两未知量相等；两式相加得
+\[
+(a+b)(x_i+x_{2n-i+1})=2.
+\]
+于是所有变量均为
+\[
+\boxed{x_j=\frac1{a+b}\quad(j=1,\ldots,2n).}
+\]
+该解代回原方程成立，且每一对的系数行列式 $a^2-b^2\ne0$，所以唯一。
+
+\ex{116} 设 $a_{ij}$ 均为整数，证明方程组
+\[
+2^{-i}x_i=\sum_{j=1}^n a_{ij}x_j,\qquad i=1,\ldots,n
+\]
+只有零解。
+\sol 令 $D=\operatorname{diag}(2,2^2,\ldots,2^n)$，原系数矩阵为 $M=D^{-1}-A$。考虑整数矩阵 $C=DA$，其每个元素均为偶数。特征多项式
+\[
+f(s)=\det(C-sI)=(-1)^ns^n+c_1s^{n-1}+\cdots+c_n
+\]
+的所有非首项系数 $c_i$ 均为偶数，因为它们是偶数矩阵的子式之和。因此 $f(1)$ 为奇数，特别地 $f(1)\ne0$。又
+\[
+f(1)=\det(DA-I)=\det(D)\det(A-D^{-1})
+=(-1)^n2^{n(n+1)/2}\det M.
+\]
+所以 $\det M\ne0$，原方程组系数矩阵可逆，只有零解。
+\audit 原稿末行的矩阵下标有 OCR 误识；本稿统一为 $a_{nn}$。同时补出行列式关系中的 $(-1)^n$ 符号，该符号虽不影响奇偶性论证，却不能省略精确恒等式中的符号。
+
+\ex{117} 证明中国象棋棋盘上的马从任一位置出发，若能跳回原处，则跳跃步数必为偶数。
+\sol 将棋盘按黑白相间方式染色。马每次沿 $2\times1$ 矩形的对角线跳跃，横纵坐标改变量分别为 $(\pm2,\pm1)$ 或 $(\pm1,\pm2)$，两坐标改变量之和均为奇数，故每一步都改变所在格子的颜色。返回起点时颜色必须与起点相同，因此步数为偶数。此证明不依赖棋盘边界，也不需要对八种跳法分类计数。
+
+\ex{118} 已知齐次方程组 $Ax=0$（$A$ 为 $n$ 阶矩阵）有非零解。能否选择 $b$ 使转置系数方程组 $A^Tx=b$ 有唯一解？
+\sol 不能。原方程组有非零解意味着 $\det A=0$，所以
+\[
+\operatorname{rank}(A^T)=\operatorname{rank}A<n.
+\]
+对任意 $b$，若 $A^Tx=b$ 不相容则无解；若相容，其解集是某一特解加上 $\ker(A^T)$，而该核非零，故有无穷多解。两种情况均不可能唯一。
+
+\ex{119} 求方程组
+\[
+\begin{cases}
+9xy-2xz-2yz=0,\\
+36xy-12xz-5yz=xyz,\\
+9xy-8xz-3yz=-4xyz
+\end{cases}
+\]
+的全部实数解。
+\sol 若 $xyz=0$，第一式说明至少有两个变量为零：若恰有一个变量为零，第一式中的另外两变量乘积项不为零，矛盾。因此坐标轴上的点全是解，且这是 $xyz=0$ 的全部解。
+若 $xyz\ne0$，令 $u=1/x,v=1/y,w=1/z$，原方程组等价于
+\[
+\begin{cases}
+-2u-2v+9w=0,\\
+-5u-12v+36w=1,\\
+-3u-8v+9w=-4.
+\end{cases}
+\]
+解得 $(u,v,w)=(1,\frac12,\frac13)$，故 $(x,y,z)=(1,2,3)$。综上
+\[
+\boxed{\{(x,0,0),(0,y,0),(0,0,z):x,y,z\in\mathbb R\}
+\ \cup\ \{(1,2,3)\}.}
+\]
+这里坐标轴上的三个集合包含原点；分类讨论覆盖 $xyz=0$ 与 $xyz\ne0$ 两种互斥情形。
+
+\ex{120} 设 $A$ 为 $m\times n$ 实矩阵，证明 $Ax=0$ 与 $A^TAx=0$ 同解。
+\sol 若 $Ax=0$，显然 $A^TAx=0$。反之，若 $A^TAx=0$，则
+\[
+0=x^TA^TAx=(Ax)^T(Ax)=\sum_{i=1}^m(Ax)_i^2.
+\]
+实数平方非负，故每项均为零，即 $Ax=0$。因此两方程组解集相同。复数情形应将 $A^T$ 改为共轭转置 $A^*$，利用 $\|Ax\|_2^2=x^*A^*Ax$。
+
+\subsection*{本节阶段质检记录}
+本轮从原书第三章第1节连续重构题97--120，共24项；其中23项按当前可见题面完成独立推导，题104因第三个右端项指数存在 OCR/原解不一致，保留原页待核。重点纠正题100、105、109等原稿中可由代入直接发现的错误答案；补全题101的 Cramer 法则证明、题106隐藏参数条件、题116精确符号及题119零变量分类。原题104暂按可见式求解，未静默照抄其后疑似错配的原解。钱吉林册累计120项，其中110项独立推导且未列待核、10项待核。前两章5节已完整覆盖，第三章第1节已推进24题，仍属部分覆盖；下一断点为原题121。阶段覆盖不等于全书终审。
 
 \end{document}
