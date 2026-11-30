@@ -8,7 +8,7 @@
 
 | 类别 | 工程数 | 跟踪文件数 |
 | --- | ---: | ---: |
-| 中文习题与解题书稿 | 7 | 171 |
+| 中文习题与解题书稿 | 7 | 165 |
 | 中文教材及待重构原件 | 3 | 43 |
 | 考研与高校真题 | 4 | 88 |
 | 专题、图谱与竞赛 | 5 | 218 |
@@ -24,7 +24,7 @@
 | [数学分析习题集：中高难度1000例](../books/advanced-analysis-1000/) | [书目说明](../books/advanced-analysis-1000/README.md) · [主稿](../books/advanced-analysis-1000/main.tex) · [PDF](../books/advanced-analysis-1000/数学分析习题集：中高难度1000例.pdf) | 见书目说明；未独立核验 | 4 |
 | [高等数学补充练习](../books/calculus-reference-exercises/) | [书目说明](../books/calculus-reference-exercises/README.md) · [主稿](../books/calculus-reference-exercises/main.tex) | 见书目说明；未独立核验 | 5 |
 | [周民强《数学分析习题演练》（三册）](../books/exercise-drills/) | [书目说明](../books/exercise-drills/README.md) · [vol1](../books/exercise-drills/vol1/main.tex) · [vol2](../books/exercise-drills/vol2/main.tex) · [vol3](../books/exercise-drills/vol3/main.tex) | [PROGRESS.md](../books/exercise-drills/PROGRESS.md) · [ERRATA.md](../books/exercise-drills/ERRATA.md) | 73 |
-| [钱吉林等《数学分析题解精粹》](../books/problem-solving-essence/) | [书目说明](../books/problem-solving-essence/README.md) · [主稿](../books/problem-solving-essence/main.tex) · [PDF](../books/problem-solving-essence/solutions.pdf) | [PROGRESS.md](../books/problem-solving-essence/PROGRESS.md) · [ERRATA.md](../books/problem-solving-essence/ERRATA.md) · [质检档案](../books/problem-solving-essence/qa/) | 30 |
+| [钱吉林等《数学分析题解精粹》](../books/problem-solving-essence/) | [书目说明](../books/problem-solving-essence/README.md) · [主稿](../books/problem-solving-essence/main.tex) · [PDF](../books/problem-solving-essence/solutions.pdf) | [PROGRESS.md](../books/problem-solving-essence/PROGRESS.md) · [ERRATA.md](../books/problem-solving-essence/ERRATA.md) · [质检档案](../books/problem-solving-essence/qa/) | 24 |
 | [林源渠、方企勤《数学分析解题指南》](../books/problem-solving-guide/) | [书目说明](../books/problem-solving-guide/README.md) · [主稿](../books/problem-solving-guide/main.tex) · [PDF](../books/problem-solving-guide/solutions.pdf) | [PROGRESS.md](../books/problem-solving-guide/PROGRESS.md) · [ERRATA.md](../books/problem-solving-guide/ERRATA.md) · [质检档案](../books/problem-solving-guide/qa/) | 19 |
 | [薛春华、徐森林《数学分析精选习题全解》（上下册）](../books/selected-exercises-solutions/) | [书目说明](../books/selected-exercises-solutions/README.md) · [lower](../books/selected-exercises-solutions/lower/main.tex) · [upper](../books/selected-exercises-solutions/upper/main.tex) | [PROGRESS.md](../books/selected-exercises-solutions/PROGRESS.md) · [ERRATA.md](../books/selected-exercises-solutions/ERRATA.md) · [质检档案](../books/selected-exercises-solutions/qa/) | 24 |
 | [裴礼文《数学分析中的典型问题与方法》](../books/typical-problems-methods/) | [书目说明](../books/typical-problems-methods/README.md) · [主稿](../books/typical-problems-methods/main.tex) · [PDF](../books/typical-problems-methods/solutions.pdf) | [PROGRESS.md](../books/typical-problems-methods/PROGRESS.md) · [ERRATA.md](../books/typical-problems-methods/ERRATA.md) · [质检档案](../books/typical-problems-methods/qa/) | 16 |

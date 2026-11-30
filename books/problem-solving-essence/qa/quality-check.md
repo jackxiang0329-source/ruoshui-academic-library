@@ -230,7 +230,7 @@
 
 - `evidence/scan-audit-ch04-300-419.csv`：120题原页映射和每题实际数学核验重点。
 - `evidence/revision-ch04-300-419.csv`：16项修改的原稿情况、修改后内容、理由和复核结果。
-- `checks/verify_ch04_math.py` 与 `checks/math-check-ch04-300-419.json`：精确代数、左右分支、幂级数和反例的18项局部核验。符号程序不替代全称证明。
+- [统一复算档案](../../../docs/qa/MATH-REVIEW-ARCHIVE.json)中的原 `checks/verify_ch04_math.py` 与 `checks/math-check-ch04-300-419.json`：精确代数、左右分支、幂级数和反例的18项局部核验。符号程序不替代全称证明。
 - `reviews/HISTORY.md#qa-figure-audit-ch04`、`../terminology.md`：本轮图形与术语约定。
 - `evidence/build-audit-ch04-300-419.json`：原PDF哈希、源码及产物哈希、页数、日志统计、抽检物理页及清洁复编结果。
 - `../solutions.pdf`：本轮真实构建的264页全书题解，已包含第三章上一轮修订和第四章本轮修订。

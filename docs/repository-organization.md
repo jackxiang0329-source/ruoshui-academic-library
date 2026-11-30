@@ -1,5 +1,9 @@
 # 仓库目录与维护约定
 
+## 2026-11-30 第二批深度精简：数学复算统一
+
+11组独立复算（8组跨书复算、3组题解精粹复算）的22份原脚本及报告合入 [统一档案](qa/MATH-REVIEW-ARCHIVE.json)；原路径、字节数和Git blob SHA均保留并逐项重算一致，原始JSON可解析。统一入口 `python3 scripts/verify_math_reviews.py --list`；`--check` 校验；`--batch 原脚本名` 或 `--all` 在临时目录执行并比对结果；`--extract 原完整路径` 恢复原件。旧历史引用以档案中原路径检索，原始提交也完整保留。本次未实际重跑全部数学复算或XeLaTeX，不作为新增质检。跟踪文件1247→1227，净减20。
+
 ## 2026-11-30 中文书稿深度精简
 
 《数学分析精选习题全解》10份逐批复审报告（032–041）合订为[复审历史](../books/selected-exercises-solutions/qa/REVIEW-HISTORY.md)，每段保留原文件名、字节数、SHA及原文，恢复段落重算Git blob SHA核对10/10一致。修复进度文件中的原报告引用，正文16章、755条题号台账、双册编译入口和质检脚本保持原样。跟踪文件1256→1247（净减9）；本轮未新增数学复审，未运行XeLaTeX。
@@ -56,7 +60,7 @@ LaTeX依赖/图形引用/法律来源授权核对时删除成品、模板与独�
 | `docs/` | 项目目录、续审断点、编译说明与跨项目复算报告 |
 | `scripts/` | 仓库级目录生成和检查脚本 |
 
-书目页提供 LaTeX 主稿、阅读版 PDF、进度和勘误。《题解精粹》和《典型问题与方法》的 `qa/reviews/` 存放逐批记录，`qa/evidence/` 存放题号与原页对照表及结构、构建报告。《题解精粹》的符号复算脚本及其输出在 `qa/checks/`。跨书复算报告在 [docs/qa/](qa/)。
+书目页提供 LaTeX 主稿、阅读版 PDF、进度和勘误。《题解精粹》和《典型问题与方法》的 `qa/reviews/` 存放逐批记录，`qa/evidence/` 存放题号与原页对照表及结构、构建报告。《题解精粹》与跨书历史符号复算已统一归入 [复算档案](qa/MATH-REVIEW-ARCHIVE.json)，保留原始路径供提取。
 
 《习题演练》各册使用 `batches/` 和 `figures/` 分置录入批次及插图。《解题指南》使用 `chapters/`、`figures/` 和 `qa/`。Aksoy 译著的历史报告、核验脚本和清单在 [qa/](../translations/aksoy-real-complex-analysis-zh/qa/)。
 

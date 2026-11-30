@@ -23,8 +23,8 @@ make problem-solving-essence
 ## 核验
 
     python3 books/problem-solving-essence/check_source.py
-    python3 books/problem-solving-essence/qa/checks/verify_ch04_math.py
-    python3 books/problem-solving-essence/qa/checks/verify_ch04_ch05_math.py
-    python3 books/problem-solving-essence/qa/checks/verify_ch06_ch07_math.py
+    python3 scripts/verify_math_reviews.py --batch verify_ch04_math.py
+    python3 scripts/verify_math_reviews.py --batch verify_ch04_ch05_math.py
+    python3 scripts/verify_math_reviews.py --batch verify_ch06_ch07_math.py
 
 后三条需要 SymPy，用于复算第 300–776 题中的选定恒等式、积分、渐近系数和端点值。完整的逐题定位见 [录入进度](PROGRESS.md)。
