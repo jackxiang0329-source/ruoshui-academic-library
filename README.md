@@ -4,13 +4,18 @@
 
 | 分类 | 当前数量 |
 |---|---:|
-| 01 基础教材 | 2 |
+| 01 基础教材 | 4 |
 | 02 进阶教材与专题 | 0 |
 | 03 工程应用 | 0 |
-| 04 习题解析与复习 | 2 |
+| 04 习题解析与复习 | 3 |
 | 05 英文教材与讲义 | 0 |
 
 ## 书目索引
+
+- [《电路（第十版）》Nilsson–Riedel中文译本](01-basic-textbooks/03-nilsson-riedel-electric-circuits-10/)：18章及附录导航。
+- [《电路（第5版）》邱关源、罗先觉](01-basic-textbooks/04-qiu-luo-circuit-5/)：18章及附录导航。
+- [《电路分析基础答疑解惑与典型题解》](04-exercises-review/03-bupt-circuit-analysis-qa/)：课程概要及2010–2018年期中、期末试题答案导航，2019年标题后正文待核。
+- [电子电路三本合订02原始MD及校验](source-original/circuit-books-02/)：8份原件，合订页段1–1416，8/8 SHA一致；专业复审待开展。
 
 - [《电路分析基础（中英文版）》](01-basic-textbooks/01-circuit-analysis-bilingual/)：双语原文及章节点。
 - [《模拟电路与数字电路（第4版）》](01-basic-textbooks/02-analog-digital-circuits/)：原文及章节点，末尾答案待核。
