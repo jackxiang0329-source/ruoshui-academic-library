@@ -16,7 +16,7 @@
 \maketitle
 \tableofcontents
 \chapter*{整理说明}
-据赵礼峰《高等代数解题法》（安徽大学出版社，2004年8月第1版，ISBN 7-81052-881-5）同目录 source.md 整理。原稿不重复归档；本稿为独立学习整理，保留章节及题号，并补足推导。当前覆盖原书第1章全部四节及第2.1节：42道例题、78道编号习题（120项），其中116项完成可见题意的独立推导，4项仅为条件性解答。全书按目录核定27个编号节，当前5/27节（18.52\%）阶段性重构覆盖，并不代表全书终审。正式 ElegantBook 构建和原页对照需另行验收。以下 $P$ 为数域，故特征为零；最大公因式均取首一形式，除非特别说明。不以无定义的零多项式次数进行运算。
+据赵礼峰《高等代数解题法》（安徽大学出版社，2004年8月第1版，ISBN 7-81052-881-5）同目录 source.md 整理。原稿不重复归档；本稿为独立学习整理，保留章节及题号，并补足推导。当前覆盖原书第1章全部四节及第2.1、2.2节：48道例题、94道编号习题（142项），其中137项完成可见题意的独立推导，5项存在原稿缺损或待核。全书按目录核定27个编号节，当前6/27节（22.22\%）阶段性重构覆盖，并不代表全书终审。正式 ElegantBook 构建和原页对照需另行验收。以下 $P$ 为数域，故特征为零；最大公因式均取首一形式，除非特别说明。不以无定义的零多项式次数进行运算。
 \chapter{一元多项式}
 \section{一元多项式的整除}
 \subsection*{内容提要}
@@ -596,6 +596,291 @@ $x^i=\sum_{j=0}^{i}\binom{i}{j}(x-1)^j$，
 \sol 设 $B_{il}=x_l^{i-1}$，则 $(BB^{\mathsf T})_{ij}=\sum_l x_l^{i+j-2}$，即 $A=BB^{\mathsf T}$。因此 $\det A=(\det B)^2=\prod_{i<j}(x_j-x_i)^2$，即使节点重复亦成立。
 \prob{2.1-11} 五阶范德蒙行列式，行节点为 $x,1,2,3,4$，列指数为 $0,\ldots,4$。
 \sol 直接用范德蒙公式。固定四节点的差积为 $1!\,2!\,3!=12$，其余因子为 $\prod_{j=1}^4(j-x)$。由于有四个负号，故 $D=12(x-1)(x-2)(x-3)(x-4)$。
+\section{矩阵行列式}
+\subsection*{内容提要与基本公式}
+设 $A,B$ 为同阶方阵，则
+\[
+ |AB|=|A||B|,\qquad |kA|=k^n|A|,\qquad |A^*|=|A|^{n-1},
+\]
+其中 $A^*$ 表示伴随矩阵。分块上三角或下三角矩阵的对角块均为方阵时，其行列式等于对角块行列式之积。
+对分块矩阵
+\[
+ M=\begin{pmatrix}A&B\\ C&D\end{pmatrix},
+\]
+若 $A$ 可逆，则
+\[
+ |M|=|A|\,|D-CA^{-1}B|;
+\]
+若 $D$ 可逆，则
+\[
+ |M|=|D|\,|A-BD^{-1}C|.
+\]
+两者同时适用时，
+\[
+ |D-CA^{-1}B|=\frac{|D|}{|A|}|A-BD^{-1}C|.
+\]
+秩一更新公式为
+\[
+ |A+uv^T|=|A|+v^TA^*u.
+\]
+它对奇异与非奇异的 $A$ 均成立。特别地，若 $J=\mathbf1\mathbf1^T$，则
+\[
+ |A+xJ|=|A|+x\sum_{i=1}^n\sum_{j=1}^n A_{ij},
+\]
+这里 $A_{ij}$ 是 $A$ 的代数余子式。
+\subsection*{公式证明与使用条件}
+分块降阶公式由初等分块消元得到：
+\[
+ \begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}
+ \begin{pmatrix}A&B\\C&D\end{pmatrix}
+ =\begin{pmatrix}A&B\\0&D-CA^{-1}B\end{pmatrix}.
+\]
+左乘矩阵的行列式为1，右端为分块上三角矩阵，第一式即得。对 $D$ 可逆的情形可对分块矩阵转置后同理证明。两式相等即得交叉恒等式。秩一公式在 $A$ 可逆时由
+$|A+uv^T|=|A||I+A^{-1}uv^T|$ 及
+$|I+rs^T|=1+s^Tr$ 得到；两端关于 $A$ 的元素均为多项式，故由稠密性推广到奇异 $A$。伴随矩阵公式在 $A$ 可逆时由 $A^*=|A|A^{-1}$ 得到，奇异情形同样由多项式恒等式延拓。分块三角结论可由 Laplace 展开或逐块消元证明。
+\subsection*{例题选讲}
+\ex{2.2-1} 设 $n\ge2$ 且 $\prod_{i=1}^n a_i\ne0$，计算对角元为零、非对角元为 $a_i+a_j$ 的行列式。
+\sol 记 $a=(a_1,\ldots,a_n)^T$、$\mathbf1=(1,\ldots,1)^T$，则原矩阵可写为
+\[
+ M=-2\operatorname{diag}(a_1,\ldots,a_n)
+       +a\mathbf1^T+\mathbf1a^T.
+\]
+令 $A_0=-2\operatorname{diag}(a_i)$，$U=(a,\mathbf1)$，
+$V=(\mathbf1,a)$。由二阶降阶公式（矩阵行列式引理）
+\[
+ |A_0+UV^T|=|A_0|\,|I_2+V^TA_0^{-1}U|.
+\]
+其中
+\[
+ I_2+V^TA_0^{-1}U=
+ \begin{pmatrix}
+ 1-\frac n2&-\frac12\sum_i a_i^{-1}\\[2pt]
+ -\frac12\sum_i a_i&1-\frac n2
+ \end{pmatrix}.
+\]
+故
+\[
+ \boxed{D_n=(-2)^{n-2}\prod_{i=1}^n a_i
+ \left[(n-2)^2-\left(\sum_{i=1}^n a_i\right)
+                    \left(\sum_{j=1}^n\frac1{a_j}\right)\right].}
+\]
+\audit 原稿中对角矩阵的若干对角元被 OCR 识别成 $a_1$，应依次为 $-2a_i$；中间 $2\times2$ 矩阵两个非对角元分别含 $\sum a_i^{-1}$ 与 $\sum a_i$，不能写成相同的和。最终双重求和 $\sum_i\sum_j a_i/a_j$ 与上式乘积相同。
+\ex{2.2-2} 设 $A$ 为 $n$ 阶方阵，$X,Y$ 为 $n$ 维列向量，证明
+\[
+ \det\begin{pmatrix}A&Y\\X^T&0\end{pmatrix}
+ =-X^TA^*Y,\qquad
+ \det\begin{pmatrix}A&Y\\X^T&c\end{pmatrix}
+ =c|A|-X^TA^*Y.
+\]
+\sol 若 $A$ 可逆，第一式由 Schur 补直接得
+\[
+ |A|\,|{-X^TA^{-1}Y}|=-X^TA^*Y.
+\]
+两端对 $A$ 的元素为多项式，故奇异情形亦成立。第二式按右下角元素作线性展开，或将右下角拆成 $0+c$，即为第一式与 $c|A|$ 之和。
+\ex{2.2-3} 设 $U,V$ 为 $n$ 维列向量，证明
+\[
+ |A+UV^T|=|A|+V^TA^*U.
+\]
+\sol 当 $A$ 可逆时，
+\[
+ |A+UV^T|=|A|\,|I+A^{-1}UV^T|
+ =|A|\left(1+V^TA^{-1}U\right)
+ =|A|+V^TA^*U.
+\]
+当 $A$ 奇异时，令 $A_t=A+tI$。除有限个 $t$ 外 $A_t$ 可逆；等式两端均为 $t$ 的多项式，且对无穷多个 $t$ 成立，故在 $t=0$ 仍成立。
+\ex{2.2-4} 若 $U^TU=1$，证明 $|I_n-2UU^T|=-1$。
+\sol 秩一公式给出
+\[
+ |I_n-2UU^T|=1-2U^TU= -1.
+\]
+几何上，该矩阵在 $U$ 张成的直线上取特征值 $-1$，在其正交补上取特征值 $1$，故行列式亦为 $-1$。
+\ex{2.2-5} 设 $S$ 为非奇异实反对称矩阵，$\alpha$ 为实列向量，证明
+\[
+ \begin{pmatrix}S&\alpha\\\alpha^T&c\end{pmatrix}
+ \text{ 非奇异}\quad\Longleftrightarrow\quad c\ne0.
+\]
+\sol 由 Schur 补，
+\[
+ \det\begin{pmatrix}S&\alpha\\\alpha^T&c\end{pmatrix}
+ =|S|\left(c-\alpha^TS^{-1}\alpha\right).
+\]
+$S^T=-S$ 蕴含 $(S^{-1})^T=-S^{-1}$。实反对称矩阵的二次型恒为零，故
+$\alpha^TS^{-1}\alpha=0$，于是行列式为 $c|S|$。因 $|S|\ne0$，结论成立。
+\ex{2.2-6} 设 $A=(a_{ij})$，$B=(a_{ij}+x)$，证明
+\[
+ |B|=|A|+x\sum_{i=1}^n\sum_{j=1}^n A_{ij}.
+\]
+\sol 记 $\mathbf1=(1,\ldots,1)^T$，则 $B=A+x\mathbf1\mathbf1^T$。应用秩一公式，
+\[
+ |B|=|A|+x\mathbf1^TA^*\mathbf1
+ =|A|+x\sum_{i,j}A_{ij}.
+\]
+\subsection*{习题2.2逐题解析}
+\prob{2.2-1} 计算两个行列式。
+\sol (1) 对角元为零、非对角元为 $a_i+a_j$，且 $\prod_i a_i\ne0$。由例2.2-1，
+\[
+ D_n=(-2)^{n-2}\prod_i a_i
+ \left[(n-2)^2-\left(\sum_i a_i\right)
+                         \left(\sum_j a_j^{-1}\right)\right].
+\]
+(2) 对角元为 $x_i$，非对角元为 $a_i b_j$。令 $d_i=x_i-a_ib_i$，则
+$M=\operatorname{diag}(d_i)+ab^T$。秩一公式给出无分母的结果
+\[
+ \boxed{|M|=\prod_{i=1}^n d_i+
+       \sum_{i=1}^n a_ib_i\prod_{j\ne i}d_j.}
+\]
+该式对 $d_i=0$ 也成立。
+\prob{2.2-2} 原识别稿在两个待证矩阵之后缺失等式右端；以下不把推导结果冒充原书文字，而仅对可见矩阵独立求值。原稿随后给出的余子式恒等式则可完整恢复。
+\sol (1) 第一矩阵的非对角元为 $a_j+1$，对角元为 $x_i$。令 $c_i=a_i+1$、$d_i=x_i-c_i$，则矩阵为 $\operatorname{diag}(d_i)+\mathbf1c^T$，故
+\[
+ |M|=\prod_i d_i+\sum_i c_i\prod_{j\ne i}d_j.
+\]
+这是由可见矩阵推出的计算结果，并非缺失等式右端的文献恢复。
+(2) 第二矩阵为 $\lambda I-ab^T$。当 $\lambda\ne0$ 时由秩一公式
+\[
+ |\lambda I-ab^T|=\lambda^n
+ \left(1-\frac{b^Ta}{\lambda}\right)
+ =\lambda^n-\lambda^{n-1}\sum_i a_ib_i.
+\]
+两端是 $\lambda$ 的多项式，故公式对 $\lambda=0$ 亦成立。
+(3) 设 $A=(a_{ij})$，$A_{ij}$ 为其代数余子式，则
+\[
+ \det\begin{pmatrix}
+ a_{11}-a_{12}&\cdots&a_{1,n-1}-a_{1n}&1\\
+ \vdots&&\vdots&\vdots\\
+ a_{n1}-a_{n2}&\cdots&a_{n,n-1}-a_{nn}&1
+ \end{pmatrix}
+ =\sum_{i=1}^n\sum_{j=1}^n A_{ij}.
+\]
+证明：记 $J=\mathbf1\mathbf1^T$。对 $A+tJ$ 作列变换 $C_j\leftarrow C_j-C_{j+1}$（$j=1,\ldots,n-1$），前 $n-1$ 列变为 $A$ 的相邻列差，末列为 $A$ 的末列加 $t\mathbf1$。按末列线性展开，关于 $t$ 的一次项系数正是左端行列式。另一方面，秩一公式给出 $|A+tJ|=|A|+t\sum_{i,j}A_{ij}$，比较一次项即得。
+\prob{2.2-3} 证明由 $A$ 的代数余子式构成的 $(n-1)$ 阶行列式
+\[
+ \det(A_{ij})_{2\le i,j\le n}=a_{11}|A|^{n-2}\qquad(n\ge2).
+\]
+\sol 记 $C=(A_{ij})$ 为余子式矩阵，则 $A^*=C^T$。转置不改变行列式，故左端等于 $(A^*)_{2:n,2:n}$ 的行列式。若 $A$ 可逆，
+\[
+ \det\big((A^*)_{2:n,2:n}\big)
+ =|A|^{n-1}\det\big((A^{-1})_{2:n,2:n}\big).
+\]
+由 Jacobi 余子式定理，右侧小矩阵的行列式为 $a_{11}/|A|$，遂得结论。两端是矩阵元素的多项式，故对奇异 $A$ 也成立。
+\prob{2.2-4} 证明对任意同阶方阵 $A,B$ 及任意数 $\lambda$，
+\[
+ |\lambda I-AB|=|\lambda I-BA|.
+\]
+\sol 当 $\lambda\ne0$ 时用 Sylvester 恒等式 $|I-XY|=|I-YX|$，取 $X=A/\lambda,Y=B$ 并乘以 $\lambda^n$。$\lambda=0$ 时两边分别为 $(-1)^n|A||B|$ 与 $(-1)^n|B||A|$，亦相等。
+\prob{2.2-5} 设 $S$ 为非零实反对称矩阵，证明
+\[
+ \det\begin{pmatrix}2I_n&S\\S&2I_n\end{pmatrix}>2^{2n}.
+\]
+\sol 由 Schur 补，
+\[
+ \det\begin{pmatrix}2I&S\\S&2I\end{pmatrix}
+ =2^{2n}\det\left(I-\frac14S^2\right).
+\]
+因 $S^T=-S$，矩阵 $-S^2=S^TS$ 为半正定；又 $S\ne0$，至少有一个正特征值。故 $I-S^2/4$ 的特征值均不小于1，且至少一个严格大于1，行列式严格大于1，所证成立。
+\prob{2.2-6} 若 $A,B,C,D$ 均为 $n$ 阶方阵且 $AC=CA$，证明
+\[
+ \det\begin{pmatrix}A&B\\C&D\end{pmatrix}=|AD-CB|.
+\]
+\sol 先设 $A$ 可逆。Schur 补给出
+\[
+ \det\begin{pmatrix}A&B\\C&D\end{pmatrix}
+ =|A|\,|D-CA^{-1}B|
+ =|AD-ACA^{-1}B|=|AD-CB|,
+\]
+其中用到了 $AC=CA$。若 $A$ 奇异，令 $A_t=A+tI$；它仍与 $C$ 交换，且除有限个 $t$ 外可逆。等式两端关于 $t$ 均为多项式，故由无穷多个 $t$ 上成立推广到 $t=0$。
+\prob{2.2-7} 设 $A$ 非奇异，$\alpha,\beta$ 为 $n$ 维列向量。证明
+\[
+ |A+\alpha\beta^T|=|A|(1+\beta^TA^{-1}\alpha),
+\]
+并证明 $A+\alpha\beta^T$ 可逆当且仅当 $1+\beta^TA^{-1}\alpha\ne0$。
+\sol 第一式是秩一行列式公式与 $A^*=|A|A^{-1}$ 的直接结果。方阵可逆当且仅当行列式非零，且 $|A|\ne0$，故第二结论等价于括号内标量非零。
+\prob{2.2-8} 证明
+\[
+ \det\begin{pmatrix}\lambda I-A&B\\-B&\lambda I-A\end{pmatrix}
+ =|\lambda I-(A+iB)|\,|\lambda I-(A-iB)|.
+\]
+\sol 令 $X=\lambda I-A$，取可逆分块矩阵
+$T=\begin{pmatrix}I&I\\iI&-iI\end{pmatrix}$。直接相乘可得
+\[
+ \begin{pmatrix}X&B\\-B&X\end{pmatrix}T
+ =T\begin{pmatrix}X+iB&0\\0&X-iB\end{pmatrix}.
+\]
+取行列式并约去 $|T|$，即得所证（右侧两因子次序可交换）。
+\prob{2.2-9} 对同阶实方阵 $A,B$，证明
+\[
+ \det\begin{pmatrix}A&B\\B&A\end{pmatrix}=|A-B||A+B|,
+ \qquad
+ \det\begin{pmatrix}A&-B\\B&A\end{pmatrix}
+ =|A+iB||A-iB|.
+\]
+\sol 第一式取 $T=\begin{pmatrix}I&I\\I&-I\end{pmatrix}$，第二式取
+$T=\begin{pmatrix}I&I\\iI&-iI\end{pmatrix}$。分别按两个不变子空间
+$\{(v,v)\}$、$\{(v,-v)\}$ 及 $\{(v,iv)\}$、$\{(v,-iv)\}$ 分解，得到相似的分块对角矩阵，行列式即为相应两个因子的乘积。
+\prob{2.2-10} 设 $A$ 为实 $n$ 阶矩阵，至少一个元素非零，且每个代数余子式满足 $A_{ij}=a_{ij}$。证明 $|A|^{n-2}=1$。
+\sol 由 $A^*=A^T$ 及 $AA^*=|A|I$ 得
+\[
+ AA^T=|A|I.
+\]
+若 $|A|=0$，则 $AA^T=0$，其对角元是 $A$ 各行欧氏长度的平方，迫使 $A=0$，与题设矛盾。因此 $|A|\ne0$。两边取行列式得
+$|A|^2=|A|^n$，约去非零的 $|A|^2$ 即得结论。$n=1$ 时同一等式给出 $|A|=1$，结论亦成立。
+\prob{2.2-11} 设 $A=(\alpha,\gamma_1,\gamma_2,\gamma_3)$、$B=(\beta,\gamma_1,\gamma_2,\gamma_3)$，且 $|A|=-2,|B|=3$，求 $|A+2B|$。
+\sol 按列相加，
+\[
+ A+2B=(\alpha+2\beta,3\gamma_1,3\gamma_2,3\gamma_3).
+\]
+从后三列各提出3，利用第一列线性性，
+\[
+ |A+2B|=3^3(|A|+2|B|)
+ =27(-2+6)=\boxed{108}.
+\]
+\prob{2.2-12} 设 $A=(\alpha_1,\ldots,\alpha_n)$、
+$B=(\alpha_n,\alpha_1,\ldots,\alpha_{n-1})$，且 $|A|=a$，求 $|A+B|$。
+\sol 存在循环置换矩阵 $P$ 使 $B=AP$，故
+$|A+B|=a|I+P|$。$P$ 对应一个 $n$-循环，特征值为全部 $n$ 次单位根 $\omega^k$，于是
+\[
+ |I+P|=\prod_{k=0}^{n-1}(1+\omega^k)=1-(-1)^n.
+\]
+因此
+\[
+ \boxed{|A+B|=\begin{cases}2a,&n\text{ 为奇数},\\0,&n\text{ 为偶数}.\end{cases}}
+\]
+\prob{2.2-13} 对题给四阶矩阵，求 $A_{41}+A_{42}+A_{43}+A_{44}$。
+\sol 直接计算末行代数余子式得
+\[
+ (A_{41},A_{42},A_{43},A_{44})=(-22,40,-14,-4),
+\]
+所以所求为 $\boxed{0}$。亦可由行列式对末行的线性性：把原矩阵末行替换为 $(1,1,1,1)$，此时第二行恰为末行的2倍，故行列式为零。
+\prob{2.2-14} 已知 $|A|=-2$，$A$ 为三阶矩阵，求
+\[
+ \det(|A|A),\quad |A^*A|,\quad |A^*|,\quad |A^*A^{-1}|.
+\]
+\sol 依次利用数乘、乘积及伴随矩阵行列式公式：
+\[
+ \det(|A|A)=|A|^4=16,\quad
+ |A^*A|=|A|^3=-8,
+\]
+\[
+ |A^*|=|A|^2=4,\qquad
+ |A^*A^{-1}|=|A|=-2.
+\]
+\prob{2.2-15} $A$ 为三阶矩阵，$|A|=\frac12$，求
+$\left|(3A)^{-1}-2A^*\right|$。
+\sol 因 $A^*=|A|A^{-1}$，有
+\[
+ (3A)^{-1}-2A^*=\frac13A^{-1}-2A^*
+ =\left(\frac{1}{3|A|}-2\right)A^*
+ =-\frac43A^*.
+\]
+于是
+\[
+ \left|(3A)^{-1}-2A^*\right|
+ =\left(-\frac43\right)^3|A^*|
+ =-\frac{64}{27}\left(\frac12\right)^2
+ =\boxed{-\frac{16}{27}}.
+\]
+\prob{2.2-16} $A$ 为 $n$ 阶正交矩阵且 $|A|<0$，求 $|A+I|$。
+\sol 正交性给出 $|A|^2=1$，结合 $|A|<0$ 得 $|A|=-1$。实正交矩阵的非实特征值成共轭对，乘积为1；实特征值只能为 $1$ 或 $-1$。总特征值乘积为 $-1$，故至少有一个特征值为 $-1$。因此 $A+I$ 奇异，所求为 $\boxed0$。
 \chapter*{本轮质检与续录断点}
-累计完成第1章四节及第2.1节阶段性重构，42例78道编号习题（120项），其中116项按可见题意完成独立推导，4项因题面缺损仅作条件性解析（1.1-3、1.3-7、1.4-4、2.1-8）。第2.1节11道编号习题含24个小问（其中单问题按1计），小问不重复计入编号题总数；2.1-2的标签错位仍待原页核查。本节重点修复例5求和误写、例12乘积上界、例17递推下标，补足零参数及奇异情形。按原目录27节统计，当前5/27节（18.52\%）阶段性覆盖，不等于全书终审。下一断点2.2节矩阵行列式。正式编译及视觉验收以实际构建记录为准；原稿不改动。
+累计完成第1章四节、第2.1节及第2.2节阶段性重构，共48道例题、94道编号习题（142项）；其中137项按可见题意完成独立推导，5项存在原稿缺损或待核（1.1-3、1.3-7、1.4-4、2.1-8，以及2.2-2两个待证式右端缺失）。本节新增6道例题及16道编号习题。2.2-2的两个缺失等式未冒充原文恢复，只对可见矩阵给出独立行列式计算。全书按目录27节统计，当前6/27节（22.22\%）阶段性重构覆盖；这不是全书逐字覆盖或终审完成。下一断点为第2.3节；原始Markdown保持不变。
 \end{document}
