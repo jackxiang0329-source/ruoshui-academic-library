@@ -666,7 +666,9 @@ F _ {n} (x) = \left\{ \begin{array}{l l} 0, & x <   x _ {(1)}, \\ \frac {k}{n}, 
 \end{equation*}
 
 
-格里汶科定理：当 \(n \to \infty\) 时， \(F_{n}(x)\) 以概率1一致收敛于分布函数 \(F(x)\) ，即
+对固定 \(x\)，\(nF_n(x)\sim B(n,F(x))\)，故 \(E[F_n(x)]=F(x)\)、\(D[F_n(x)]=F(x)(1-F(x))/n\)。这里 \(F_n\) 是右连续阶梯函数；并列观测值的跳跃大小为该值的重复次数除以 \(n\)。
+
+格里汶科--坎泰利定理（独立同分布抽样）：当 \(n \to \infty\) 时， \(F_{n}(x)\) 以概率1一致收敛于分布函数 \(F(x)\) ，即
 
 
 \begin{equation*}
@@ -688,7 +690,7 @@ X _ {(1)} = \min \left\{X _ {1}, X _ {2}, \dots , X _ {n} \right\}, \quad X _ {(
 
 
 \begin{equation*}
-F _ {1} (x) = 1 - [ 1 - F (x) ] ^ {n}, \quad F _ {n} (x) = F ^ {n} (x).
+F_{X_{(1)}}(x)=1-[1-F(x)]^n,\qquad F_{X_{(n)}}(x)=F(x)^n.
 \end{equation*}
 
 
@@ -696,9 +698,19 @@ F _ {1} (x) = 1 - [ 1 - F (x) ] ^ {n}, \quad F _ {n} (x) = F ^ {n} (x).
 
 
 \begin{equation*}
-f _ {1} (x) = n [ 1 - F (x) ] ^ {n - 1} f (x), \quad f _ {n} (x) = n F ^ {n - 1} (x) f (x).
+f_{X_{(1)}}(x)=n[1-F(x)]^{n-1}f(x),\qquad f_{X_{(n)}}(x)=nF(x)^{n-1}f(x).
 \end{equation*}
 
+
+一般地，对 \(1\le k\le n\)，事件 \(X_{(k)}\le x\) 等价于至少 \(k\) 个观测不超过 \(x\)，因此
+\[
+ P(X_{(k)}\le x)=\sum_{j=k}^n\binom nj F(x)^j[1-F(x)]^{n-j}.
+\]
+若总体绝对连续，求导得到
+\[
+ f_{X_{(k)}}(x)=\frac{n!}{(k-1)!(n-k)!}F(x)^{k-1}[1-F(x)]^{n-k}f(x).
+\]
+经验分布函数与最大顺序统计量的分布函数不是同一对象，故使用不同下标。
 
 \subsection*{6.1.6 \(\chi^2\) 分布}
 
@@ -709,6 +721,12 @@ f _ {1} (x) = n [ 1 - F (x) ] ^ {n - 1} f (x), \quad f _ {n} (x) = n F ^ {n - 1}
 
 
 图 6.1 密度函数
+
+对自由度 \(\nu>0\)，密度为
+\[
+ f_\nu(x)=\frac{x^{\nu/2-1}e^{-x/2}}{2^{\nu/2}\Gamma(\nu/2)},\quad x>0,
+\]
+其余为零。即形状 \(\nu/2\)、尺度2的 Gamma 分布。矩母函数为 \((1-2t)^{-\nu/2}\)（\(t<1/2\)），可证明独立可加性及均值方差公式。
 
 
 \(\chi^{2}\) 分布的性质:
@@ -734,7 +752,11 @@ t 分布的性质:
 
 (2) \(\lim_{n\to \infty}h(t) = \frac{1}{\sqrt{2\pi}}\mathrm{e}^{-\frac{t^2}{2}}\) ，故当 \(n\) 足够大时， \(t\) 分布近似于标准正态分布 \(N(0,1)\) 
 
-(3) \(E[t(n)] = 0\) ， \(D[t(n)] = \frac{n}{n - 2} (n > 2)\) 
+(3) \(E[T]=0\) 仅在自由度 \(n>1\) 时成立；\(D(T)=n/(n-2)\) 仅在 \(n>2\) 时为有限值。自由度1的 \(t\) 分布为标准柯西分布，不存在有限均值；自由度2时均值存在、二阶矩无限。密度为
+\[
+ h_\nu(t)=\frac{\Gamma((\nu+1)/2)}{\sqrt{\nu\pi}\Gamma(\nu/2)}
+ \left(1+\frac{t^2}{\nu}\right)^{-(\nu+1)/2},\quad t\in\mathbb R.
+\] 
 
 \subsection*{6.1.8 \(F\) 分布}
 
@@ -751,7 +773,13 @@ F 分布的性质:
 
 （1）若 \(F \sim F(m, n)\) ，则 \(\frac{1}{F} \sim F(n, m)\) ；
 
-(2) 若 \(T \sim t(n)\) ，则 \(T^{2} \sim F(1, n)\) .
+(2) 若 \(T\sim t(n)\)，则 \(T^2\sim F(1,n)\)。
+
+由独立卡方变量的密度作比值变换，得
+\[
+ f_{m,n}(x)=\frac{(m/n)^{m/2}x^{m/2-1}}{B(m/2,n/2)(1+mx/n)^{(m+n)/2}},\quad x>0.
+\]
+其中 \(m,n>0\)，密度在非正处取零。由逆 Gamma 矩得到 \(E(F)=n/(n-2)\)（\(n>2\)）；方差为 \(2n^2(m+n-2)/[m(n-2)^2(n-4)]\)（\(n>4\)）。未满足相应自由度条件时，该阶绝对矩发散。
 
 \subsection*{6.1.9 上 \(\alpha\) 分位点}
 
@@ -777,7 +805,7 @@ z _ {1 - \alpha} = - z _ {\alpha}, t _ {1 - \alpha} (n) = - t _ {\alpha} (n), F 
 
 \subsection*{6.1.10 正态总体的样本均值与样本方差的分布}
 
-性质 1（单总体情形）：设 \(X_{1}, X_{2}, \cdots, X_{n}\) 为来自正态总体 \(N(\mu, \sigma^{2})X\) 的一个样本， \(\overline{X}\) 和 \(S^{2} = \frac{1}{n-1} \sum_{i=1}^{n} (X_{i} - \overline{X})^{2}\) 分别是样本均值和样本方差，则有
+性质 1（单总体情形，\(n\ge2,\sigma^2>0\)）：设 \(X_{1}, X_{2}, \cdots, X_{n}\) 为来自正态总体 \(N(\mu,\sigma^2)\) 的一个样本， \(\overline{X}\) 和 \(S^{2} = \frac{1}{n-1} \sum_{i=1}^{n} (X_{i} - \overline{X})^{2}\) 分别是样本均值和样本方差，则有
 
 (1) \(E(\overline{X}) = \mu, D(\overline{X}) = \frac{\sigma^2}{n}\) , 且 \(\overline{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right)\) , 即 \(\frac{\overline{X} - \mu}{\sigma / \sqrt{n}} \sim N(0,1)\) ;
 
@@ -785,7 +813,7 @@ z _ {1 - \alpha} = - z _ {\alpha}, t _ {1 - \alpha} (n) = - t _ {\alpha} (n), F 
 
 （3） \(\overline{X}\) 与 \(S^{2}\) 相互独立，且 \(\frac{\overline{X}-\mu}{S/\sqrt{n}}\sim t(n-1)\) .
 
-性质 2（双总体情形）：设 \(X \sim N(\mu_{1}, \sigma_{1}^{2})\) ， \(Y \sim N(\mu_{2}, \sigma_{2}^{2})\) ，且 X 与 Y 独立， \(X_{1}, X_{2}, \cdots, X_{m}\) 和 \(Y_{1}, Y_{2}, \cdots, Y_{n}\) 分别为来自 X 与 Y 的样本， \(\bar{X}, \bar{Y}\) 分别是这两个样本的样本均值， \(S_{1}^{2} = \frac{1}{m-1} \sum_{i=1}^{m} (X_{i} - \overline{X})^{2}\) ， \(S_{2}^{2} = \frac{1}{n-1} \sum_{i=1}^{n} (Y_{i} - \overline{Y})^{2}\) 分别是这两个样本的样本方差，则有
+性质 2（双总体情形，\(m,n\ge2,\sigma_1^2,\sigma_2^2>0\)，两个样本相互独立）：设 \(X \sim N(\mu_{1}, \sigma_{1}^{2})\) ， \(Y \sim N(\mu_{2}, \sigma_{2}^{2})\) ，且 X 与 Y 独立， \(X_{1}, X_{2}, \cdots, X_{m}\) 和 \(Y_{1}, Y_{2}, \cdots, Y_{n}\) 分别为来自 X 与 Y 的样本， \(\bar{X}, \bar{Y}\) 分别是这两个样本的样本均值， \(S_{1}^{2} = \frac{1}{m-1} \sum_{i=1}^{m} (X_{i} - \overline{X})^{2}\) ， \(S_{2}^{2} = \frac{1}{n-1} \sum_{i=1}^{n} (Y_{i} - \overline{Y})^{2}\) 分别是这两个样本的样本方差，则有
 
 (1) \(\frac{(\overline{X} - \overline{Y}) - (\mu_1 - \mu_2)}{\sqrt{\frac{\sigma_1^2}{m} + \frac{\sigma_2^2}{n}}}\sim N(0,1)\) ; 
 
@@ -801,9 +829,15 @@ z _ {1 - \alpha} = - z _ {\alpha}, t _ {1 - \alpha} (n) = - t _ {\alpha} (n), F 
 
 其中 \(S_{\omega} = \sqrt{\frac{(m - 1)S_1^2 + (n - 1)S_2^2}{(m + n - 2)}}\) 
 
+单样本结论的证明：将标准化样本向量 \(Z=(X_i-\mu)_{i=1}^n/\sigma\) 用首行为 \(n^{-1/2}(1,\ldots,1)\) 的正交矩阵变换。所得 \(W_i\) 相互独立且为标准正态，\(W_1=\sqrt n(\overline X-\mu)/\sigma\)，而
+\[
+ \sum_{i=2}^nW_i^2=\sum_{i=1}^n(Z_i-\overline Z)^2=(n-1)S^2/\sigma^2.
+\]
+因此独立性、卡方分布及 \(t\) 分布由定义立即得到。两个独立样本的方差比来自两个独立卡方变量；共同方差条件下合并离差平方和服从自由度 \(m+n-2\) 的卡方分布，再与独立的均值差组合得到合并 \(t\) 统计量。没有共同方差条件时不能直接套用合并 \(t\) 分布。
+
 \subsection*{6.1.11 几个常用的结论}
 
-（1）记总体 X 的 k 阶矩 \(E(X^{k}) = \mu_{k}\) ，g 为连续函数，则当 \(n \to \infty\) 时，有
+（1）假设样本独立同分布且 \(E|X|^k<\infty\)。记总体 X 的 k 阶矩 \(E(X^{k}) = \mu_{k}\) ，g 为连续函数，则当 \(n \to \infty\) 时，有
 
 
 \begin{equation*}
@@ -824,6 +858,12 @@ g (A _ {1}, A _ {2}, \dots A _ {k}) \xrightarrow {P} g (\mu_ {1}, \mu_ {2}, \dot
 E (\overline {{{X}}}) = \mu , D (\overline {{{X}}}) = \frac {\sigma^ {2}}{n}, E (S _ {n} ^ {2}) = \frac {n - 1}{n} \sigma^ {2}, E (S ^ {2}) = \sigma^ {2}.
 \end{equation*}
 
+
+无偏性的推导不要求正态性：利用恒等式
+\[
+ \sum_i(X_i-\overline X)^2=\sum_i(X_i-\mu)^2-n(\overline X-\mu)^2,
+\]
+取期望得 \((n-1)\sigma^2\)。对 \(n\ge2\)，分别除以 \(n,n-1\) 即得到两种样本方差的期望；不能混淆分母。若总体二阶矩有限，辛钦定律还给 \(S_n^2,S^2\xrightarrow P\sigma^2\)。
 
 \subsection*{6.2 典型例题分析}
 
@@ -1136,319 +1176,135 @@ Y _ {1} = \frac {1}{6} \left(X _ {1} + X _ {2} + \dots + X _ {6}\right), \quad Y
 
 \subsection*{6.4 深化训练详解}
 
-6.3.1 填空题
-
-(1) 35; 
-
-(2) \(\frac{1}{40}, 2, \frac{1}{24}, 2\) ; 
-
-(3) \(F\) ， \((10,5)\) 
-
-（4）2；提示 由于样本方差 \(S^2\) 是总体方差的无偏估计，因此 \(E(S^2) = D(X)\) 。而
-
-
-\begin{equation*}
-E (X) = \int_ {- \infty} ^ {+ \infty} x \cdot \frac {1}{2} \mathrm{e} ^ {- | x |} \mathrm{d} x = 0,
-\end{equation*}
-
-
-
-\begin{equation*}
-E \left(X ^ {2}\right) = \int_ {- \infty} ^ {+ \infty} x ^ {2} \cdot \frac {1}{2} \mathrm{e} ^ {- | x |} \mathrm{d} x = \int_ {0} ^ {+ \infty} x ^ {2} \cdot \mathrm{e} ^ {- x} \mathrm{d} x = \int_ {0} ^ {+ \infty} x ^ {3 - 1} \cdot \mathrm{e} ^ {- x} \mathrm{d} x = \Gamma (3) = 2! = 2,
-\end{equation*}
-
-
-因此
-
-
-\begin{equation*}
-E (S ^ {2}) = D (X) = E (X ^ {2}) = 2.
-\end{equation*}
-
-
-\subsection*{6.3.2 单项选择题}
-
-（1）C；提示 由 \(X \sim t(n), Y \sim F(1, n)\) ，根据 \(t\) 分布与 \(F\) 的关系可知
-
-
-\begin{equation*}
-P \{Y > C ^ {2} \} = P \{X ^ {2} > C ^ {2} \} = P \{X > C \} + P \{X <   - C \} = 2 \alpha ,
-\end{equation*}
-
-
-故选项 C 正确.
-
-（2）D；提示 由于 \(\overline{X} \sim N\left(0, \frac{1}{n}\right)\) ，因此 \(n\overline{X} \sim N(0, n)\) ，故选项A错误；由于 \((n - 1)S^2 \sim \chi^2(n - 1)\) ，因此选项B错误；由于
-
-
-\begin{equation*}
-\frac {\sqrt {n} \cdot \overline {{{X}}}}{\sqrt {\frac {(n - 1) S ^ {2}}{(n - 1)}}} = \frac {\sqrt {n} \cdot \overline {{{X}}}}{S} \sim t (n - 1)
-\end{equation*}
-
-
-因此选项 C 错误.
-
-(3) C; 提示
-
-由于 \(\frac{X - \mu}{\sigma} \sim N(0,1)\) ， \(\frac{\overline{X} - \mu}{\sigma / \sqrt{n}} \sim N(0,1)\) ，故有
-
-
-\begin{equation*}
-P \{| X - \mu | <   \varepsilon \} = P \left(\frac {| X - \mu |}{\sigma} <   \frac {\varepsilon}{\sigma}\right) = 2 \Phi \left(\frac {\varepsilon}{\sigma}\right) - 1,
-\end{equation*}
-
-
-
-\begin{equation*}
-P \{| \overline {{{X}}} - \mu | <   \varepsilon \} = P \left(\frac {| \overline {{{X}}} - \mu |}{\sigma / \sqrt {n}} <   \frac {\varepsilon}{\sigma / \sqrt {n}}\right) = 2 \Phi \left(\frac {\sqrt {n} \varepsilon}{\sigma}\right) - 1,
-\end{equation*}
-
-
-又因为标准正态分布的分布函数 \(\Phi(x)\) 单调递增， \(\frac{\varepsilon}{\sigma}<\frac{\sqrt{n}\varepsilon}{\sigma}\) ，因此
-
-
-\begin{equation*}
-P \{| X - \mu | <   \varepsilon \} <   P \{| \overline {{X}} - \mu | <   \varepsilon \},
-\end{equation*}
-
-
-故选项 C 正确.
-
-(4) C; (5) B; (6) D. 
-
-6.3.3 由于 \(X_{1}, X_{2}, \cdots, X_{2n}\) 相互独立，因此 \(X_{1}^{2} + X_{3}^{2} + \cdots + X_{2n-1}^{2}\) 与 \(X_{2}^{2} + X_{4}^{2} + \cdots + X_{2n}^{2}\) 相互独立．又因为
-
-
-\begin{equation*}
-\frac {X _ {1} ^ {2} + X _ {3} ^ {2} + \cdots + X _ {2 n - 1} ^ {2}}{\sigma^ {2}} \sim \chi^ {2} (n), \quad \frac {X _ {2} ^ {2} + X _ {4} ^ {2} + \cdots + X _ {2 n} ^ {2}}{\sigma^ {2}} \sim \chi^ {2} (n),
-\end{equation*}
-
-
-故
-
-
-\begin{equation*}
-Y = \frac {X _ {1} ^ {2} + X _ {3} ^ {2} + \cdots + X _ {2 n - 1} ^ {2}}{X _ {2} ^ {2} + X _ {4} ^ {2} + \cdots + X _ {2 n} ^ {2}} = \frac {\left(X _ {1} ^ {2} + X _ {3} ^ {2} + \cdots + X _ {2 n - 1} ^ {2}\right) / \left(n \sigma^ {2}\right)}{\left(X _ {2} ^ {2} + X _ {4} ^ {2} + \cdots + X _ {2 n} ^ {2}\right) / \left(n \sigma^ {2}\right)} \sim F (n, n).
-\end{equation*}
-
-
-6.3.4 由于 \(X_{1}, X_{2}, \cdots, X_{9}\) 相互独立且服从正态分布，因此 \(Y_{1}\) 和 \(Y_{2}\) 相互独立，且 \(Y_{1}-Y_{2}\) 服从正态分布。而
-
-
-\begin{equation*}
-E \left(Y _ {1} - Y _ {2}\right) = \mu - \mu = 0, D \left(Y _ {1} - Y _ {2}\right) = \frac {\sigma^ {2}}{6} + \frac {\sigma^ {2}}{3} = \frac {\sigma^ {2}}{2},
-\end{equation*}
-
-
-因此 \(Y_{1} - Y_{2}\sim N\left(0,\frac{\sigma^{2}}{2}\right)\) .又因为 \(\frac{(3 - 1)S^2}{\sigma^2} = \frac{2S^2}{\sigma^2}\sim \chi^2 (2)\) ，且 \(S^2\) 与 \(Y_{1} - Y_{2}\) 相互独立，于是
-
-
-\begin{equation*}
-\frac {\sqrt {2} \left(Y _ {1} - Y _ {2}\right)}{S} = \frac {\frac {Y _ {1} - Y _ {2}}{\sigma / \sqrt {2}}}{\sqrt {\frac {2 S ^ {2}}{2 \sigma^ {2}}}} \sim t (2).
-\end{equation*}
-
-
-6.3.5 记 \(U = X_{1} + X_{2}\) ， \(V = X_{1} - X_{2}\) ，则
-
-
-\begin{equation*}
-U \sim N (0, 2 \sigma^ {2}), V \sim N (0, 2 \sigma^ {2}),
-\end{equation*}
-
-
-因此
-
-
-\begin{equation*}
-\frac {U ^ {2}}{2 \sigma^ {2}} \sim \chi^ {2} (1), \frac {V ^ {2}}{2 \sigma^ {2}} \sim \chi^ {2} (1).
-\end{equation*}
-
-
-又因为
-
-
-\begin{equation*}
-\begin{array}{r l} \operatorname{Cov} (U, V) & = \operatorname{Cov} (X _ {1} + X _ {2}, X _ {1} - X _ {2}) \\ & = D (X _ {1}) + \operatorname{Cov} (X _ {2}, X _ {1}) - \operatorname{Cov} (X _ {1}, X _ {2}) - D (X _ {2}) = 0, \end{array}
-\end{equation*}
-
-
-因此统计量 U 和 V 相互独立，故根据 F 分布的定义，
-
-
-\begin{equation*}
-Y = \frac {\left(X _ {1} + X _ {2}\right) ^ {2}}{\left(X _ {1} - X _ {2}\right) ^ {2}} = \frac {U ^ {2} / \left(2 \sigma^ {2}\right)}{V ^ {2} / \left(2 \sigma^ {2}\right)} \sim F (1, 1).
-\end{equation*}
-
-
-6.3.6 记 \(Y = \frac{1}{X}\) ，由于 \(X \sim F(n, n)\) ，则 \(Y \sim F(n, n)\) ，因此
-
-
-\begin{equation*}
-P \{X <   1 \} = P \{Y <   1 \} = P \left\{\frac {1}{X} <   1 \right\} = P \{X > 1 \}.
-\end{equation*}
-
-
-又因为 X 为连续型随机变量，因此 \(P\{X=1\}=0\) ，而
-
-
-\begin{equation*}
-P \{X <   1 \} + P \{X = 1 \} + P \{X > 1 \} = 1,
-\end{equation*}
-
-
-故 \(P\{X<1\}=0.5\) .
-
-
-\begin{equation*}
-\begin{array}{l} \text {6.3.7} \quad E (Y) = \frac {1}{n} \sum_ {i = 1} ^ {n} E (| X _ {i} - \mu |) = E (| X - \mu |) = \sigma E \left(\frac {| X - \mu |}{\sigma}\right) \\ \qquad = \sigma \int_ {- \infty} ^ {+ \infty} | t | \cdot \frac {1}{\sqrt {2 \pi}} e ^ {- \frac {1}{2} t ^ {2}} d t = \sqrt {\frac {2}{\pi}} \sigma \int_ {0} ^ {+ \infty} t e ^ {- \frac {1}{2} t ^ {2}} d t \\ \qquad = - \sqrt {\frac {2}{\pi}} \sigma \int_ {0} ^ {+ \infty} e ^ {- \frac {1}{2} t ^ {2}} d \left(- \frac {1}{2} t ^ {2}\right) = \sqrt {\frac {2}{\pi}} \sigma . \\ D (Y) = \frac {1}{n ^ {2}} \sum_ {i = 1} ^ {n} D (| X _ {i} - \mu |) = \frac {1}{n} D (| X - \mu |) = \frac {\sigma^ {2}}{n} D \left(\frac {| X - \mu |}{\sigma}\right) \\ \qquad = \frac {\sigma^ {2}}{n} \left\{E \left(\frac {X - \mu}{\sigma}\right) ^ {2} - \left[ E \left(\frac {| X - \mu |}{\sigma}\right) \right] ^ {2} \right\} \\ \qquad = \frac {\sigma^ {2}}{n} \left[ D \left(\frac {X - \mu}{\sigma}\right) - \left(\sqrt {\frac {2}{\pi}}\right) ^ {2} \right] = \frac {\sigma^ {2}}{n} \left(1 - \frac {2}{\pi}\right). \end{array}
-\end{equation*}
-
+\subsubsection*{6.3.1 填空题}
+
+\par\noindent\textbf{（1）} \(\overline X\sim N(\mu,0.09/n)\)，所以
+\(P(|\overline X-\mu|<0.1)=2\Phi(\sqrt n/3)-1\)。
+令其不小于0.95，得到 \(n\ge9z_{0.025}^2\approx34.5731\)，故最小整数35。用双侧分位点而非单侧0.05分位点。
+
+\par\noindent\textbf{（2）} 两个线性组合使用互不重叠的样本，故独立。第一项 \(U=X_1-3X_2+b\sim N(b-2,40)\)，第二项 \(V=X_3+X_4-2X_5\sim N(0,24)\)。令 \(b=2,a=1/40,c=1/24\)，则 \(aU^2+cV^2\sim\chi^2(2)\)。
+若题面要求列出所有实参数而未限制系数非零，还存在 \(a=0,c=1/24\)（\(b\) 任意）及 \(a=1/40,b=2,c=0\) 的自由度1情形。负系数会使变量以正概率为负，不能为卡方。对非零正系数，矩母函数在第一个正奇点的形式排除非中心项（非中心项有指数型奇性），并要求所有非零标准化系数为1。题面唯一性条件待核。
+
+\par\noindent\textbf{（3）} 令 \(A=\sum_{i=1}^{10}X_i^2/4\)、\(B=\sum_{i=11}^{15}X_i^2/4\)，独立且分别服从 \(\chi^2(10),\chi^2(5)\)。故 \(Y=A/(2B)=(A/10)/(B/5)\sim F(10,5)\)。注意分子、分母自由度的顺序。
+
+\par\noindent\textbf{（4）} 对称性给 \(E(X)=0\)，二阶矩为
+\[
+ E(X^2)=\int_0^\infty x^2e^{-x}\,\mathrm dx=\Gamma(3)=2.
+\]
+故以 \(n-1\) 为分母的样本方差（\(n\ge2\)）满足 \(E(S^2)=D(X)=2\)。若采用分母 \(n\)，则为 \(2(n-1)/n\)，须区分记号。
+
+\subsubsection*{6.3.2 单项选择题}
+
+\par\noindent\textbf{（1）} 选C。\(X^2\) 与 \(Y\) 同分布，无需二者在同一概率空间内相等。由 \(t\) 分布对称性，
+\(P(Y>C^2)=P(|X|>C)=2P(X>C)=2\alpha\)。
+
+\par\noindent\textbf{（2）} 选D。正确标准化为 \(\sqrt n\,\overline X\sim N(0,1)\)、\((n-1)S^2\sim\chi^2(n-1)\)、\(\sqrt n\,\overline X/S\sim t(n-1)\)。所以A、B、C均不成立。D是两个独立卡方变量各除以其自由度后的比值，确为 \(F(1,n-1)\)。
+
+\par\noindent\textbf{（3）} 假设 \(\sigma>0,n\ge2\)，严格递增的 \(\Phi\) 给
+\[
+ P(|X-\mu|<\varepsilon)=2\Phi(\varepsilon/\sigma)-1
+ <2\Phi(\sqrt n\,\varepsilon/\sigma)-1
+ =P(|\overline X-\mu|<\varepsilon).
+\]
+原选项C的右端误写成 \(X\) 而非 \(\overline X\)，B、C还有残损的定界符。按现存字面A、B、C都错，D成立；按预期修复C后选C。原件待核，不默改题面。
+
+\par\noindent\textbf{（4）} 选C。\(X^2\sim F(1,n)\)，倒数交换自由度，且 \(P(X=0)=0\)，故 \(1/X^2\sim F(n,1)\)。
+
+\par\noindent\textbf{（5）} 由独立性及卡方方差公式，
+\(D(X_1+X_2)=2(n_1+n_2)\)，故一般恒成立的是B。若题目按固定特殊自由度选项求值，则 \(n_1=n_2=1\) 时D也相等，\(n_1=n_2=2\) 时C也相等；这些不是对所有正整数自由度恒成立的公式。按“恒成立”理解选B。
+
+\par\noindent\textbf{（6）} \(\sum_i X_i\sim N(2n,n)\)，故标准化平方为
+\((\sum_iX_i-2n)^2/n\sim\chi^2(1)\)，预期选D。当 \(n=1\) 时，A、B、D三项实际完全相同；要保证唯一选项需 \(n\ge2\)，原件待核。
+
+\par\noindent\textbf{6.3.3 解答：} 题面给定一般均值 \(\mu\)，不能未经中心化就将平方和当作中心卡方。设
+\[
+ A=\sum_{i=1}^n X_{2i-1}^2/\sigma^2,\qquad
+ B=\sum_{i=1}^n X_{2i}^2/\sigma^2.
+\]
+两变量独立，分别服从自由度 \(n\)、非中心参数 \(\delta=n\mu^2/\sigma^2\) 的非中心卡方分布，故 \(Y=(A/n)/(B/n)\) 为双非中心 \(F\) 分布。若 \(\mu=0\)，才简化为中心 \(F(n,n)\)。一个完全可计算的CDF表示为
+\[
+ P(Y\le y)=\sum_{j,k\ge0}w_jw_k
+ F_{n+2j,n+2k}\left(\frac{n+2k}{n+2j}y\right),\qquad y>0,
+\]
+其中 \(w_j=e^{-\delta/2}(\delta/2)^j/j!\)，\(F_{r,s}\) 在此表示中心 \(F(r,s)\) 的CDF。该式来自独立非中心卡方的泊松混合表示；在 \(y\le0\) 时CDF为0。若原件本意为零均值或平方中心化，应另核题面，不能沿用一般情形的中心 \(F\) 答案。
+
+\par\noindent\textbf{6.3.4 解答：} 前六个与后三个样本相互独立，故 \(Y_1,Y_2\) 独立，且
+\[
+ Y_1-Y_2\sim N(0,\sigma^2/6+\sigma^2/3)=N(0,\sigma^2/2).
+\]
+后三个正态样本的均值与方差独立，且 \(2S^2/\sigma^2\sim\chi^2(2)\)。\(Y_1\) 又与整个后三样本独立，故差 \(Y_1-Y_2\) 与 \(S^2\) 独立。于是
+\[
+ \frac{\sqrt2(Y_1-Y_2)}S=
+ \frac{\sqrt2(Y_1-Y_2)/\sigma}{\sqrt{(2S^2/\sigma^2)/2}}
+ \sim t(2).
+\]
+由于 \(\sigma>0\)，分母几乎必然正。
+
+\par\noindent\textbf{6.3.5 解答：} 设 \(U=X_1+X_2,V=X_1-X_2\)。二者联合正态，均值均为0，方差均为 \(2\sigma^2\)，且
+\(\operatorname{Cov}(U,V)=D(X_1)-D(X_2)=0\)，故独立。于是 \(U^2/(2\sigma^2),V^2/(2\sigma^2)\) 为独立 \(\chi^2(1)\)，所以 \(Y=U^2/V^2\sim F(1,1)\)。
+
+\par\noindent\textbf{6.3.6 解答：} 由 \(F\) 分布定义，\(X\) 同分布于 \(A/B\)，其中 \(A,B\) 是独立同分布的 \(\chi^2(n)\)（\(n>0\)）。联合分布交换对称且无相等点质量，故
+\(P(A<B)=P(B<A)=1/2\)。因 \(B>0\) 几乎必然成立，\(P(X<1)=1/2\)。也可由倒数同分布直接证明。
+
+\par\noindent\textbf{6.3.7 解答：} 令 \(Z_i=(X_i-\mu)/\sigma\sim N(0,1)\) 独立同分布，\(|X_i-\mu|=\sigma|Z_i|\)。由标准正态密度积分，
+\[
+ E|Z_i|=2\int_0^\infty z\frac{e^{-z^2/2}}{\sqrt{2\pi}}\,\mathrm dz
+ =\sqrt{2/\pi},\qquad E(|Z_i|^2)=1.
+\]
+故 \(E(Y)=\sigma\sqrt{2/\pi}\)，
+\(D(Y)=\sigma^2(1-2/\pi)/n\)。方差除以 \(n\) 需要样本独立，且不能以 \(E|Z_i|^2\) 代替 \([E|Z_i|]^2\)。
 
 \subsection*{6.5 综合提高训练}
 
 例6.5.1 设总体 \(X\) 服从参数为 \(\lambda\) 的指数分布， \(X_{1}, X_{2}\) 为来自 \(X\) 的样本，记 \(Y = \sqrt{X_1X_2}\) ，试求 \(E(Y)\) .
 
-解 由题意 \(X\) 的概率密度为
-
-
-\begin{equation*}
-f (x) = \left\{ \begin{array}{c l} {\lambda \mathrm{e} ^ {- \lambda x},} & {x > 0,} \\ {0,} & {\text {其他},} \end{array} \right.
-\end{equation*}
-
-
-因此
-
-
-\begin{equation*}
-\begin{array}{r l} E (\sqrt {X}) & = \int_ {0} ^ {+ \infty} \sqrt {x} \cdot \lambda \mathrm{e} ^ {- \lambda x} \mathrm{d} x \stackrel {t = \lambda x} {=} \frac {1}{\sqrt {\lambda}} \int_ {0} ^ {+ \infty} \sqrt {t} \cdot \mathrm{e} ^ {- t} \mathrm{d} t = \frac {1}{\sqrt {\lambda}} \int_ {0} ^ {+ \infty} t ^ {\frac {3}{2} - 1} \cdot \mathrm{e} ^ {- t} \mathrm{d} t \\ & = \frac {1}{\sqrt {\lambda}} \Gamma \left(\frac {3}{2}\right) = \frac {1}{2 \sqrt {\lambda}} \Gamma \left(\frac {1}{2}\right) = \frac {\sqrt {\pi}}{2 \sqrt {\lambda}}. \end{array}
-\end{equation*}
-
-
-因为 \(X_{1}\) 与 \(X_{2}\) 相互独立，故 \(\sqrt{X_1}\) 与 \(\sqrt{X_2}\) 相互独立，且有
-
-
-\begin{equation*}
-E (\sqrt {X _ {1}}) = E (\sqrt {X _ {2}}) = E (\sqrt {X}),
-\end{equation*}
-
-
-故
-
-
-\begin{equation*}
-E (Y) = E \left(\sqrt {X _ {1} X _ {2}}\right) = E \left(\sqrt {X _ {1}}\right) \cdot E \left(\sqrt {X _ {2}}\right) = \frac {\sqrt {\pi}}{2 \sqrt {\lambda}} \cdot \frac {\sqrt {\pi}}{2 \sqrt {\lambda}} = \frac {\pi}{4 \lambda}.
-\end{equation*}
-
+\par\noindent\textbf{解答：} 按原解使用率参数 \(\lambda>0\)，则
+\[
+ E\sqrt X=\int_0^\infty\sqrt x\,\lambda e^{-\lambda x}\,\mathrm dx
+ =\lambda^{-1/2}\Gamma(3/2)=\frac{\sqrt\pi}{2\sqrt\lambda}.
+\]
+独立性给 \(E(Y)=(E\sqrt X)^2=\pi/(4\lambda)\)。若参数表示尺度，答案为 \(\pi\lambda/4\)，不混用。
 
 例 6.5.2 设 \(X_{1}, X_{2}, \cdots, X_{2n}\) 为来自总体 \(X \sim N(\mu, \sigma^{2})\) 的一个样本，样本均值 \(\overline{X} = \frac{1}{2n} \sum_{i=1}^{2n} X_{i}\) ，记 \(\xi = \sum_{i=1}^{n} (X_{i} + X_{n+i} - 2\overline{X})^{2}\) ，试求 \(E(\xi)\) 和 \(D(\xi)\) .
 
-解 记 \(Y_{i}=X_{i}+X_{n+i},\quad i=1,2,\cdots,n\) ，由于 \(X_{1},X_{2},\cdots,X_{2n}\) 相互独立且均服从 \(N(\mu,\sigma^{2})\) ，因此 \(Y_{1},Y_{2},\cdots,Y_{n}\) 相互独立且均服从 \(N(2\mu,2\sigma^{2})\) ，因此 \(Y_{1},Y_{2},\cdots,Y_{n}\) 可以理解为来自总体 \(Y\sim N(2\mu,2\sigma^{2})\) 的一个样本，样本均值为
-
-
-\begin{equation*}
-\overline {{Y}} = \frac {1}{n} \sum_ {i = 1} ^ {n} Y _ {i} = \frac {1}{n} \sum_ {i = 1} ^ {n} (X _ {i} + X _ {n + i}) = \frac {1}{n} \sum_ {i = 1} ^ {2 n} X _ {i} = 2 \overline {{X}}.
-\end{equation*}
-
-
-因此
-
-
-\begin{equation*}
-\frac {\xi}{2 \sigma^ {2}} = \sum_ {i = 1} ^ {n} \frac {\left(X _ {i} + X _ {n + i} - 2 \bar {X}\right) ^ {2}}{2 \sigma^ {2}} = \sum_ {i = 1} ^ {n} \frac {\left(Y _ {i} - \bar {Y}\right) ^ {2}}{2 \sigma^ {2}} \sim \chi^ {2} (n - 1),
-\end{equation*}
-
-
-根据 \(\chi^{2}\) 分布的性质可知，
-
-
-\begin{equation*}
-E \left(\frac {\xi}{2 \sigma^ {2}}\right) = n - 1, D \left(\frac {\xi}{2 \sigma^ {2}}\right) = 2 (n - 1),
-\end{equation*}
-
-
-故
-
-
-\begin{equation*}
-E (\xi) = 2 (n - 1) \sigma^ {2}, \quad D (\xi) = 8 (n - 1) \sigma^ {4}.
-\end{equation*}
-
+\par\noindent\textbf{解答：} 令 \(Y_i=X_i+X_{n+i}\)。各对样本互不重叠，故 \(Y_i\) 独立同分布于 \(N(2\mu,2\sigma^2)\)，且 \(\overline Y=2\overline X\)。当 \(n\ge2,\sigma>0\) 时，
+\[
+ \frac{\xi}{2\sigma^2}=\frac{\sum_i(Y_i-\overline Y)^2}{2\sigma^2}
+ \sim\chi^2(n-1).
+\]
+由卡方矩，\(E(\xi)=2(n-1)\sigma^2\)、\(D(\xi)=8(n-1)\sigma^4\)。若 \(n=1\)，则 \(\xi=0\)，两个公式仍成立。
 
 例 6.5.3 设 \(X_{1}, X_{2}, \cdots, X_{n}\) 为来自总体 X 的一个样本， \(x_{1}, x_{2}, \cdots, x_{n}\) 为样本观测值，试证明当 \(c = \overline{x} = \frac{1}{n} \sum_{i=1}^{n} x_{i}\) 时，函数 \(f(c) = \sum_{i=1}^{n} (x_{i} - c)^{2}\) 取得最小值.
 
-证法1 由于
-
-
-\begin{equation*}
-\begin{array}{l} f (c) = \sum_ {i = 1} ^ {n} \left(x _ {i} - c\right) ^ {2} = \sum_ {i = 1} ^ {n} \left(x _ {i} - \bar {x} + \bar {x} - c\right) ^ {2} \\ = \sum_ {i = 1} ^ {n} \left(x _ {i} - \bar {x}\right) ^ {2} + \sum_ {i = 1} ^ {n} (\bar {x} - c) ^ {2} + 2 \sum_ {i = 1} ^ {n} \left(x _ {i} - \bar {x}\right) (\bar {x} - c) \\ = \sum_ {i = 1} ^ {n} \left(x _ {i} - \bar {x}\right) ^ {2} + \sum_ {i = 1} ^ {n} (\bar {x} - c) ^ {2} + 2 (\bar {x} - c) \cdot \sum_ {i = 1} ^ {n} \left(x _ {i} - \bar {x}\right) \\ = \sum_ {i = 1} ^ {n} \left(x _ {i} - \bar {x}\right) ^ {2} + \sum_ {i = 1} ^ {n} (\bar {x} - c) ^ {2} + 2 (\bar {x} - c) \cdot (n \bar {x} - n \bar {x}) \\ = \sum_ {i = 1} ^ {n} \left(x _ {i} - \bar {x}\right) ^ {2} + \sum_ {i = 1} ^ {n} (\bar {x} - c) ^ {2}, \end{array}
-\end{equation*}
-
-
-因此当 \(c = \overline{x}\) 时，函数 \(f(c) = \sum_{i=1}^{n}(x_i - c)^2\) 取得最小值.
-
-证法2 由题意， \(f'(c) = -2\sum_{i=1}^{n}(x_i - c)\) ，令 \(f'(c) = 0\) ，解得 \(c = \overline{x}\) 。又因为
-
-
-\begin{equation*}
-f ^ {\prime \prime} (c) = - 2 \sum_ {i = 1} ^ {n} (x _ {i} - c) ^ {\prime} = 2 n > 0,
-\end{equation*}
-
-
-故 \(f''(\overline{x}) > 0\) ，因此函数 \(f(c) = \sum_{i=1}^{n}(x_i - c)^2\) 在 \(c = \overline{x}\) 处取得最小值.
+\par\noindent\textbf{解答：} 对 \(n\ge1\)，展开并利用 \(\sum_i(x_i-\overline x)=0\)，得
+\[
+ \sum_i(x_i-c)^2=\sum_i(x_i-\overline x)^2+n(c-\overline x)^2.
+\]
+后一项非负且仅在 \(c=\overline x\) 时为零，故最小点唯一。另一证明：\(f'(c)=2n(c-\overline x)\)，\(f''(c)=2n>0\) 对所有 \(c\) 成立，故驻点为全局唯一最小点。此结论对任意实数观测值成立，不需要总体分布假设。
 
 例6.5.4 设 \(X_{1}, X_{2}, X_{3}\) 为来自总体 \(X \sim N(0, \sigma^{2})\) 的一个样本，试证明 \(Y = \sqrt{\frac{2}{3}} \cdot \frac{X_{1} + X_{2} + X_{3}}{|X_{1} - X_{2}|}\) 服从自由为1的 \(t\) 分布.
 
-证 记 \(U = X_{1} + X_{2} + X_{3}\) ， \(V = X_{1} - X_{2}\) ，则
-
-
-\begin{equation*}
-U \sim N (0, 3 \sigma^ {2}), V \sim N (0, 2 \sigma^ {2}), \frac {V ^ {2}}{2 \sigma^ {2}} \sim \chi^ {2} (1).
-\end{equation*}
-
-
-又因为
-
-
-\begin{equation*}
-\operatorname{Cov} (U, V) = \operatorname{Cov} \left(X _ {1} + X _ {2} + X _ {3}, X _ {1} - X _ {2}\right) = 0,
-\end{equation*}
-
-
-因此统计量 \(U\) 和 \(V\) 相互独立，故根据 \(t\) 分布的定义，
-
-
-\begin{equation*}
-Y = \sqrt {\frac {2}{3}} \cdot \frac {U}{| V |} = \frac {U / (\sqrt {3} \sigma)}{\sqrt {V ^ {2} / 2 \sigma^ {2}}} \sim t (1).
-\end{equation*}
-
+\par\noindent\textbf{解答：} 令 \(U=X_1+X_2+X_3,V=X_1-X_2\)。它们是正态样本的线性变换，联合正态且 \(\operatorname{Cov}(U,V)=\sigma^2-\sigma^2=0\)，所以独立。标准化后 \(U/(\sqrt3\sigma)\sim N(0,1)\)、\(V^2/(2\sigma^2)\sim\chi^2(1)\)。故
+\[
+ Y=\frac{U/(\sqrt3\sigma)}{\sqrt{V^2/(2\sigma^2)}}\sim t(1).
+\]
+分母几乎必然不为零；自由度1的分布没有有限期望。
 
 例 6.5.5 【2005（3）】设 \(X_{1}, X_{2}, \cdots, X_{n} (n > 2)\) 为来自总体 \(X \sim N(0, \sigma^{2})\) 的样本， \(\overline{X}\) 为样本均值，记 \(Y_{i} = X_{i} - \overline{X}\) ， \(i = 1, 2, \cdots, n\) ，求：
 
 （1） \(Y_{i}\) 的方差 \(D(Y_{i})\) ；（2） \(\operatorname {Cov}(Y_1,Y_n)\) ；（3）常数 \(C\) ，使得 \(E[C(Y_1 + Y_n)^2 ] = \sigma^2\) 
 
-解
-
-
-\begin{equation*}
-\begin{aligned} D(Y_{i}) = & D(X_{i} - \overline{X}) = D\left[ \left(1 - \frac{1}{n}\right)X_{i} - \frac{1}{n}\sum_{\substack{k = 1\\ k\neq i}}^{n}X_{k}\right]\\ & = \left(1 - \frac{1}{n}\right)^{2}\sigma^{2} + \frac{n - 1}{n^{2}}\sigma^{2} = \frac{n - 1}{n}\sigma^{2}; \end{aligned}
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{r l} \operatorname{Cov} (Y _ {1}, Y _ {n}) & = \operatorname{Cov} (X _ {1} - \overline {{X}}, X _ {n} - \overline {{X}}) \\ & = \operatorname{Cov} (X _ {1}, X _ {n}) - \operatorname{Cov} (X _ {1}, \overline {{X}}) - \operatorname{Cov} (\overline {{X}}, X _ {n}) + D (\overline {{X}}) \\ & = 0 - 2 \operatorname{Cov} (X _ {1}, \overline {{X}}) + \frac {\sigma^ {2}}{n} \\ & = - 2 \operatorname{Cov} \left(X _ {1}, \frac {1}{n} X _ {1}\right) + \frac {\sigma^ {2}}{n} \\ & = - \frac {2}{n} \sigma^ {2} + \frac {\sigma^ {2}}{n} = - \frac {1}{n} \sigma^ {2}; \end{array}
-\end{equation*}
-
-
-（3）由于 \(E(Y_{1})=E(Y_{n})=0\) ，因此
-
-
-\begin{equation*}
-\begin{array}{r l} E [ C (Y _ {1} + Y _ {n}) ^ {2} ] & = C E [ (Y _ {1} + Y _ {n}) ^ {2} ] = C D (Y _ {1} + Y _ {n}) \\ & = C [ D (Y _ {1}) + D (Y _ {n}) + 2 \operatorname{Cov} (Y _ {1}, Y _ {n}) \} \\ & = C \left[ \frac {2 (n - 1)}{n} \sigma^ {2} - \frac {2}{n} \sigma^ {2} \right] \\ & = C \cdot \frac {2 n - 4}{n} \sigma^ {2} = \sigma^ {2}, \end{array}
-\end{equation*}
-
-
-故 \(C=\frac{n}{2n-4}\) .
+\par\noindent\textbf{解答：} 由独立同分布，
+\(\operatorname{Cov}(X_i,\overline X)=\sigma^2/n\)，\(D(\overline X)=\sigma^2/n\)，故残差协方差统一为
+\[
+ \operatorname{Cov}(Y_i,Y_j)=\sigma^2\left(\mathbf1_{\{i=j\}}-\frac1n\right).
+\]
+于是 \(D(Y_i)=(n-1)\sigma^2/n\)，而 \(\operatorname{Cov}(Y_1,Y_n)=-\sigma^2/n\)。
+残差均值为零，所以
+\[
+ E[(Y_1+Y_n)^2]=D(Y_1+Y_n)=\frac{2(n-2)}n\sigma^2.
+\]
+在 \(n>2,\sigma^2>0\) 时，唯一解 \(C=n/[2(n-2)]\)。若 \(n=2\)，两残差和恒为零，无法满足正的目标方差。
 
 \chapter{参数估计}
 
