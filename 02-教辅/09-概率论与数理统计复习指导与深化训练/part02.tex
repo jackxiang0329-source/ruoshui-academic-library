@@ -1312,97 +1312,114 @@ Y _ {1} = \frac {1}{6} \left(X _ {1} + X _ {2} + \dots + X _ {6}\right), \quad Y
 
 \subsection*{7.1.1 参数与参数估计}
 
-在统计中，分布中所含有的未知常数或未知常数的函数通常称为参数，分布的各种特征数，例如总体均值 \(E(X)\) 、方差 \(D(X)\) 等也称为参数．未知参数常用 \(\theta\) 表示， \(\theta\) 可能是一维的，也可能是多维的， \(\theta\) 所有的可能取值构成的集合称为参数空间，一般用 \(\Theta\) 来表示.
-
-设对于某个未知参数 \(\theta\) （可以为向量），现从总体中抽取一组样本 \(X_{1}, X_{2}, \cdots, X_{n}\) ，依据该样本对未知参数 \(\theta\) 做出估计，或对 \(\theta\) 的某一已知函数 \(g(\theta)\) 做出估计，这类问题称为参数估计．参数估计的形式主要有两种，即点估计与区间估计.
+设总体分布为 \(P_\theta\)，未知参数 \(\theta\) 的取值范围为参数空间 \(\Theta\)。参数可以是实数或向量，也可以是总体分布的某个函数，如均值、方差或分位数。以下除特别说明外，样本 \(X_1,\ldots,X_n\) 独立同分布。统计推断应先说明模型、参数空间及抽样机制，不能把样本观测值与随机统计量混为一谈。
 
 \subsection*{7.1.2 点估计}
 
-设 \(\theta\) 为总体 X 的未知参数，现从总体中抽取一组样本 \(X_{1}, X_{2}, \cdots, X_{n}\) ，其观测值分别为 \(x_{1}, x_{2}, \cdots, x_{n}\) ，构造统计量 \(\hat{\theta}(X_{1}, X_{2}, \cdots, X_{n})\) ，用 \(\hat{\theta}(x_{1}, x_{2}, \cdots, x_{n})\) 作为 \(\theta\) 的近似值，其中 \(\hat{\theta}(x_{1}, x_{2}, \cdots, x_{n})\) 称为 \(\theta\) 的点估计值， \(\hat{\theta}(X_{1}, X_{2}, \cdots, X_{n})\) 称为 \(\theta\) 的点估计量，点估计值和点估计量统称为点估计或估计，简记为 \(\hat{\theta}\) 。
+估计量 \(\widehat\theta=T(X_1,\ldots,X_n)\) 是不含未知参数的可测统计量；代入观测值后得到估计值 \(T(x_1,\ldots,x_n)\)。估计量不必无偏，也不一定对所有样本落在参数空间内。比较不同方法时，应明确评价目标（如偏差、方差、均方误差或渐近性质）。
 
 \subsection*{7.1.3 矩估计法}
 
-矩估计的基本思想是用样本矩作为总体矩的估计量，用样本矩的连续函数估计总体矩的连续函数．其具体做法如下：
-
-设总体 X 含有 m 个未知参数 \(\theta_{1}, \theta_{2}, \cdots, \theta_{m}\) ， \(X_{1}, X_{2}, \cdots, X_{n}\) 为来自总体 X 的一组样本.
-
-（1）求出总体 X 的前 m 阶矩 \(\mu_{k} = \mu_{k} (\theta_{1}, \cdots, \theta_{m})\) ， \(k = 1, 2, \cdots, m\) ;
-
-（2）对上述方程组进行求解，一般来说，可以得到 \(\theta_{k}=\theta_{k}(\mu_{1},\cdots,\mu_{m})\) ， \(k=1,2,\cdots,m\) ;
-
-（3）将上式中的 \(\mu_{k}\) 分别换成 \(A_{k}\) ，即可得到参数 \(\theta_{1}, \theta_{2}, \cdots, \theta_{m}\) 的矩估计量 \(\hat{\theta}_{1}, \hat{\theta}_{2}, \cdots, \hat{\theta}_{m}\) ，其中， \(A_{k} = \frac{1}{n} \sum_{i=1}^{n} X_{i}^{k}\) 为样本的 k 阶矩， \(k = 1, 2, \cdots, m\) .
-
-注 选择矩估计时涉及矩的阶数要尽量小，即能使用低阶矩时尽量不使用高阶矩.
+令 \(\mu_j(\theta)=E_\theta(X^j)\)、\(A_j=n^{-1}\sum_iX_i^j\)。在相关绝对矩有限且矩方程能够识别参数时，解
+\[
+ \mu_j(\theta)=A_j,\qquad j=1,\ldots,m.
+\]
+若方程存在唯一可行解，则得到矩估计。若总体矩映射局部可逆且逆映射连续，由辛钦大数定律与连续映射定理可得相合性。若解不在参数空间、存在多个解或所需矩不存在，则须说明约束、选解规则或改用其他方法，不能把形式代数解直接认作合法估计。
 
 \subsection*{7.1.4 最大（极大）似然估计法}
 
-最大（极大）似然估计法的基本思想：概率大的事件比概率小的事件更容易发生，以及概率越大越容易发生，小概率事件在一次试验中几乎不会发生.
+对固定样本 \(x=(x_1,\ldots,x_n)\)，似然函数是联合质量或联合密度关于参数的函数：
+\[
+ L(\theta;x)=\prod_{i=1}^n f(x_i;\theta),\qquad \theta\in\Theta.
+\]
+连续样本的密度值不是该精确样本点的概率；似然也不是参数的概率密度。定义最大似然估计为满足
+\(L(\widehat\theta;x)=\sup_{\theta\in\Theta}L(\theta;x)\)
+的参数值（若最大值可达）。在正似然且可微的内点，可求解得分方程
+\[
+ \frac{\partial\ell(\theta)}{\partial\theta_j}=0,\qquad
+ \ell=\ln L,\quad j=1,\ldots,m.
+\]
+驻点仅是候选值；还必须核对支持集限制、边界、单调性、凹性或全局最大性。开参数空间中上确界可能不取到，此时不存在通常意义的最大似然估计。参数依赖支持时，必须保留指示函数，不能在全空间直接求导。
 
-设 \(X_{1},\cdots,X_{n}\) 为来自总体 X 的一组样本，其观测值为 \(x_{1},\cdots,x_{n}\) ，若总体 X 为离散型，设 X 的分布列为 \(P\{X=x\}=f(x;\theta)\) ， \(\theta\in\Theta\) 为待估参数，样本的似然函数为
-
-
-\begin{equation*}
-L (\theta) = L \left(\theta ; x _ {1}, \dots , x _ {n}\right) = \prod_ {i = 1} ^ {n} p \left(x _ {i}; \theta\right),
-\end{equation*}
-
-
-若总体 X 为连续型，其密度函数为 \(f(x;\theta)\) ， \(\theta\in\Theta\) ，样本的似然函数为
-
-
-\begin{equation*}
-L (\theta) = L \left(\theta ; x _ {1}, \dots , x _ {n}\right) = \prod_ {i = 1} ^ {n} f \left(x _ {i}; \theta\right),
-\end{equation*}
-
-
-对固定的 \(x_{1},\cdots,x_{n}\) ，若存在 \(\hat{\theta}\) 使得 \(L(\hat{\theta})=\max_{\theta\in\Theta}L(\theta)=\max_{\theta\in\Theta}L(\theta;x_{1},x_{2},\cdots,x_{n})\) ，则称 \(\hat{\theta}\) 称为参数 \(\theta\) 的最大（极大）似然估计。注意： \(\hat{\theta}\) 与 \(x_{1},\cdots,x_{n}\) 有关，即有 \(\hat{\theta}=\hat{\theta}(x_{1},\cdots,x_{n})\) ， \(\hat{\theta}=\hat{\theta}(x_{1},\cdots,x_{n})\) 称为参数 \(\theta\) 的最大似然估计值， \(\hat{\theta}=\hat{\theta}(X_{1},\cdots,X_{n})\) 称为参数 \(\theta\) 的最大似然估计量。
-
-若总体分布中包含多个参数，例如 \(\boldsymbol{\theta}=(\theta_{1},\theta_{2},\cdots,\theta_{m})^{\mathrm{T}}\) ，则令
-
-
-\begin{equation*}
-\frac {\partial \ln L}{\partial \theta_ {i}} = 0, i = 1, \dots , m,
-\end{equation*}
-
-
-解方程组求得 \(\theta_{1},\theta_{2},\cdots,\theta_{m}\) 的极大似然估计值 \(\hat{\theta}_{1},\hat{\theta}_{2},\ldots,\hat{\theta}_{m}\) .
-
-最大似然估计的不变性：设 \(g(\theta)\) 为 \(\theta\) 的函数，若 \(\hat{\theta}\) 为 \(\theta\) 的最大似然估计，则 \(g(\hat{\theta})\) 为 \(g(\theta)\) 的最大似然估计。例如 \(\hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^{n}(X_i - \overline{X})^2\) 为 \(\sigma^2\) 的最大似然估计，则 \(\hat{\sigma} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(X_i - \overline{X})^2}\) 为 \(\sigma\) 的最大似然估计。
+不变性：若 \(\widehat\theta\) 为最大似然估计，则 \(g(\widehat\theta)\) 是 \(g(\theta)\) 的最大似然估计，其中非一一映射的诱导似然定义为
+\(L_g(\eta)=\sup_{\theta:g(\theta)=\eta}L(\theta)\)。
+例如未知均值的非退化正态样本，在离差平方和为正时，方差的最大似然估计为 \(n^{-1}\sum_i(X_i-\overline X)^2\)，标准差的最大似然估计为其平方根。若所有观测相等且要求正方差，似然无界，不存在有限正方差的最大似然估计。
 
 \subsection*{7.1.5 估计量的评选标准}
 
-（1）无偏性：设 \(\hat{\theta}=\hat{\theta}(X_{1},\cdots,X_{n})\) 为参数 \(\theta\) 的估计，若对 \(\forall\theta\in\Theta\) ，均有 \(E(\hat{\theta})=\theta\) ，则称 \(\hat{\theta}\) 为 \(\theta\) 的无偏估计.
+（1）无偏性：若对所有 \(\theta\in\Theta\)，估计量可积且 \(E_\theta(T)=\theta\)，则称 \(T\) 无偏。
 
-（2）有效性：设 \(\hat{\theta}_1\) 与 \(\hat{\theta}_2\) 都是参数 \(\theta\) 的无偏估计量，若对 \(\forall \theta \in \Theta\) ，有 \(D(\hat{\theta}_1) \leqslant D(\hat{\theta}_2)\) ，且至少对某一个 \(\theta \in \Theta\) ，有 \(D(\hat{\theta}_1) < D(\hat{\theta}_2)\) ，则称 \(\hat{\theta}_1\) 比 \(\hat{\theta}_2\) 有效.
+（2）有效性：对同一标量参数的两个有限方差无偏估计量，若对所有参数值 \(D_\theta(T_1)\le D_\theta(T_2)\)，且至少一处严格小于，则称 \(T_1\) 更有效。若允许偏差，应同时考虑
+\[
+ \operatorname{MSE}_\theta(T)=D_\theta(T)+[E_\theta(T)-\theta]^2.
+\]
+不能仅比较方差就断言有偏估计更优。
 
-（3）相合性：设 \(\hat{\theta}=\hat{\theta}(X_{1},X_{2},\cdots,X_{n})\) 是参数 \(\theta\) 的估计量，若对 \(\forall\varepsilon>0\) ，有 \(\lim_{n\to\infty}P\{|\hat{\theta}-\theta|<\varepsilon\}=1\) ，则称 \(\hat{\theta}\) 是参数 \(\theta\) 的相合估计量.
+（3）相合性：若对每个 \(\theta\in\Theta,\varepsilon>0\)，
+\(P_\theta(|T_n-\theta|\ge\varepsilon)\to0\)，则称 \(T_n\) 依概率相合。例如若偏差趋零且方差趋零，可由均方误差及 Markov 不等式证明相合。无偏性与相合性并不等价。
 
 \subsection*{*7.1.6 区间估计}
 
-设 \(\theta\) 为总体 X 的未知参数， \(\theta \in \Theta\) ， \(X_{1}, X_{2}, \cdots, X_{n}\) 为来自总体 X 的一组样本， \(\underline{\theta} = \underline{\theta}(X_{1}, X_{2}, \cdots, X_{n})\) 与 \(\overline{\theta} = \overline{\theta}(X_{1}, X_{2}, \cdots, X_{n})\) 均为 \(\theta\) 的估计量，若对于给定的常数 \(\alpha (0 < \alpha < 1)\) 和任意的 \(\theta \in \Theta\) ，有 \(P\{\underline{\theta} < \theta < \overline{\theta}\} \geqslant 1 - \alpha\) ，则称随机区间 \((\underline{\theta}, \overline{\theta})\) 为参数 \(\theta\) 的置信水平（或置信度）为 \(1 - \alpha\) 的置信区间， \(\underline{\theta}\) 和 \(\overline{\theta}\) 分别称为双侧置信区间的置信下限和置信上限。通过构造一个置信区间对未知参数进行估计的方法称为区间估计。
+若随机区间 \([L(X),U(X)]\) 满足
+\[
+ \inf_{\theta\in\Theta}P_\theta\{L(X)\le\theta\le U(X)\}\ge1-\alpha,
+\]
+则称为置信水平至少 \(1-\alpha\) 的置信区间程序。有干扰参数时，上确界或下确界也须涵盖相应参数空间。固定参数不随机，随机的是抽样所决定的区间；观察到具体区间后，不能在频率学派意义下给固定真值赋予后验概率。
 
-当 X 为连续型随机变量时，对于给定的 \(\alpha (0 < \alpha < 1)\) ，总可以按照 \(P\{\underline{\theta} < \theta < \overline{\theta}\} = 1 - \alpha\) 求得置信区间 \((\underline{\theta}, \overline{\theta})\) ；当 X 为离散型随机变量时，常常找不到区间 \((\hat{\theta}_{1}, \hat{\theta}_{2})\) ，使得 \(P\{\underline{\theta} < \theta < \overline{\theta}\} = 1 - \alpha\) ，这时需要寻找区间 \((\underline{\theta}, \overline{\theta})\) 使得 \(P\{\underline{\theta} < \theta < \overline{\theta}\}\) 至少为 \(1 - \alpha\) ，且尽量接近 \(1 - \alpha\) 。
+构造方法之一是寻找分布不依赖未知参数的枢轴量并反演概率不等式。连续枢轴量在适当条件下可构造精确区间；仅仅总体连续并不自动保证任意指定形式的精确区间。离散模型可能产生保守覆盖率；大样本区间则须标明近似及其正则条件。
 
 \subsection*{*7.1.7 正态总体均值与方差的区间估计公式}
 
+以下采用上尾分位数记号 \(q_\alpha\)，即 \(P(Q>q_\alpha)=\alpha\)。设正态总体方差严格为正，样本独立，涉及样本方差时样本量至少2。
 
-表 7.1 单个正态总体均值与方差的区间估计
+\begin{center}
+\small
+表7.1\quad 单个正态总体的双侧置信区间
+\par\medskip
+\begin{tabular}{llc}
+\toprule
+参数 & 条件 & \(1-\alpha\) 置信区间\\
+\midrule
+\(\mu\) & \(\sigma^2\) 已知 & \(\overline X\pm z_{\alpha/2}\sigma/\sqrt n\)\\[3pt]
+\(\mu\) & \(\sigma^2\) 未知 & \(\overline X\pm t_{\alpha/2}(n-1)S/\sqrt n\)\\[3pt]
+\(\sigma^2\) & \(\mu\) 未知 &
+\(\left(\dfrac{(n-1)S^2}{\chi^2_{\alpha/2}(n-1)},
+\dfrac{(n-1)S^2}{\chi^2_{1-\alpha/2}(n-1)}\right)\)\\[4pt]
+\bottomrule
+\end{tabular}
+\end{center}
+若 \(\mu\) 已知，将方差枢轴量换成 \(\sum_i(X_i-\mu)^2/\sigma^2\sim\chi^2(n)\)，相应改变自由度及分子。方差区间由正的卡方枢轴量反演，倒数不等号反向，故下限的分母为较大的上尾 \(\alpha/2\) 分位数。
 
+对于两个相互独立的正态样本，容量 \(m,n\)，记
+\(\Delta=\overline X-\overline Y\)，合并方差为
+\[
+ S_w^2=\frac{(m-1)S_1^2+(n-1)S_2^2}{m+n-2}.
+\]
 
-
-\par\textcolor{red!65!black}{原表结构待核：}\par 参数；条件；置信水平为1-α的双侧置信区间\par  rowspan="2"μ；σ2已知；\(\left( \overline{X} - \frac{\sigma}{\sqrt{n}} z_{\frac{\alpha}{2}}, \overline{X} + \frac{\sigma}{\sqrt{n}} z_{\frac{\alpha}{2}} \right)\)\par σ2未知；\(\left( \overline{X} - \frac{S}{\sqrt{n}} t_{\frac{\alpha}{2}} (n-1), \overline{X} + \frac{S}{\sqrt{n}} t_{\frac{\alpha}{2}} (n-1) \right)\)\par σ2；μ未知；\(\left( \frac{(n-1)S^2}{\chi_{\frac{\alpha}{2}}^2(n-1)}, \frac{(n-1)S^2}{\chi_{1-\frac{\alpha}{2}}^2(n-1)} \right)\)
-
-
-注 表 7.1 中 \(X_{1}, X_{2}, \cdots, X_{n}\) 为来自总体 \(N(\mu, \sigma^{2})\) 的样本， \(\overline{X}\) 和 \(S^{2} = \frac{1}{n-1} \sum_{i=1}^{n} (X_{i} - \overline{X})^{2}\) 分别是样本均值和样本方差.
-
-
-表 7.2 两个正态总体均值与方差的区间估计
-
-
-
-\par\textcolor{red!65!black}{原表结构待核：}\par 参数；条件；置信水平为1-α的双侧置信区间\par  rowspan="2"μ1-μ2；σ12, σ22已知；((X-Y)±z2/√(σ12/m+σ2/n))\par σ12=σ22=σ2, σ2未知；((X-Y)±t2(m+n-2)·Sw·√(1/m+1/n))\par σ12/σ22；μ1, μ2未知；(S12/S22·1/F1(m-1,n-1), S12/S22·1/F1(m-1,n-1))
-
-
-注 表 7.2 中 \(X \sim N(\mu_{1}, \sigma_{1}^{2}), Y \sim N(\mu_{2}, \sigma_{2}^{2})\) ，X 与 Y 相互独立， \(X_{1}, X_{2}, \cdots, X_{m}\) 为来自 X 的一个样本， \(Y_{1}, Y_{2}, \cdots, Y_{n}\) 为来自 Y 的一个样本， \(\overline{X}, \overline{Y}, S_{1}^{2}, S_{2}^{2}\) 分别为总体 X 与 Y 的样本均值与样本方差， \(S_{w}^{2} = \frac{(m-1)S_{1}^{2} + (n-1)S_{2}^{2}}{m + n - 2}\) ， \(S_{w} = \sqrt{S_{w}^{2}}\) .
+\begin{center}
+\small
+表7.2\quad 两个正态总体的双侧置信区间
+\par\medskip
+\begin{tabular}{ll}
+\toprule
+参数与条件 & \(1-\alpha\) 置信区间\\
+\midrule
+均值差，方差已知 &
+\(\Delta\pm z_{\alpha/2}\sqrt{\sigma_1^2/m+\sigma_2^2/n}\)\\[3pt]
+均值差，共同方差未知 &
+\(\Delta\pm t_{\alpha/2}(m+n-2)S_w\sqrt{1/m+1/n}\)\\[3pt]
+方差比，均值未知 &
+\(\left(\dfrac{S_1^2/S_2^2}{F_{\alpha/2}(m-1,n-1)},
+\dfrac{S_1^2/S_2^2}{F_{1-\alpha/2}(m-1,n-1)}\right)\)\\[4pt]
+\bottomrule
+\end{tabular}
+\end{center}
+两未知方差不等时不能使用合并方差的精确 \(t\) 区间；常用 Welch 近似为 \(\Delta\pm t_{\alpha/2}(\nu)\sqrt{v_1+v_2}\)，其中
+\[
+ v_1=S_1^2/m,\quad v_2=S_2^2/n,\qquad
+ \nu=\frac{(v_1+v_2)^2}{v_1^2/(m-1)+v_2^2/(n-1)}.
+\]
+Welch 自由度可能不是整数，所得为近似置信区间。原表7.1、7.2残损结构已按枢轴量公式恢复，原件版式仍待核。
 
 \subsection*{7.2 典型例题分析}
 
@@ -1841,195 +1858,91 @@ f (x; \theta) = \left\{ \begin{array}{c c} \frac {1}{1 - \theta}, & \theta \leqs
 
 \subsection*{7.4 深化训练详解}
 
-7.3.1 填空题
-
-(1) \(\overline{X}-1\) ; 提示 由于
-
-
-\begin{equation*}
-\begin{array}{r l} \mu_ {1} & = E (X) = \int_ {- \infty} ^ {+ \infty} x f (x; \theta) \mathrm{d} x = \int_ {\theta} ^ {+ \infty} x \mathrm{e} ^ {- (x - \theta)} \mathrm{d} x \underline {{t = x - \theta}} \int_ {0} ^ {+ \infty} (t + \theta) \mathrm{e} ^ {- t} \mathrm{d} t \\ & = - \int_ {0} ^ {+ \infty} (t + \theta) \mathrm{de} ^ {- t} = - (t + \theta) \mathrm{e} ^ {- t} \Big | _ {0} ^ {+ \infty} + \int_ {0} ^ {+ \infty} \mathrm{e} ^ {- t} \mathrm{d} t = \theta + 1, \end{array}
-\end{equation*}
-
-
-因此 \(\theta = \mu_{1} - 1\) ，从而 \(\theta\) 的矩估计量为 \(\hat{\theta} = \overline{X} -1\) 
-
-(2) \(\frac{2}{5n}\) ; 
-
-(3) \(np^{2}\) ; 提示 由于总体 \(X \sim b(n, p)\) ，因此
-
-
-\begin{equation*}
-E (X) = n p, D (X) = n p (1 - p),
-\end{equation*}
-
-
-因此
-
-
-\begin{equation*}
-E (T) = E (\overline {{{X}}}) - E \left(S ^ {2}\right) = E (X) - D (X) = n p - n p (1 - p) = n p ^ {2}.
-\end{equation*}
-
-
-(4) (4.804, 5.196); 提示 \(\mu\) 的置信度为 \(95\%\) 的置信区间为
-
-
-\begin{equation*}
-\left(\overline {{X}} - \frac {\sigma}{\sqrt {n}} z _ {\frac {\alpha}{2}}, \overline {{X}} + \frac {\sigma}{\sqrt {n}} z _ {\frac {\alpha}{2}}\right).
-\end{equation*}
-
-
-这里 \(\bar{x}=5,\quad\sigma=1,\quad n=100,\quad\alpha=0.05,\quad z_{0.025}=1.96\) 
-
-\subsection*{7.3.2 单项选择题}
-
-(1) C; 提示 由于
-
-
-\begin{equation*}
-\begin{array}{l} S ^ {2} = \frac {1}{n - 1} \sum_ {i = 1} ^ {n} (X _ {i} - \overline {{{X}}}) ^ {2} = \frac {n}{n - 1} \cdot \frac {1}{n} \sum_ {i = 1} ^ {n} (X _ {i} - \overline {{{X}}}) ^ {2} \\ = \frac {n}{n - 1} \left[ \frac {1}{n} \sum_ {i = 1} ^ {n} X _ {i} ^ {2} - (\overline {{{X}}}) ^ {2} \right], \end{array}
-\end{equation*}
-
-
-根据辛钦大数定律，
-
-
-\begin{equation*}
-\frac {1}{n} \sum_ {i = 1} ^ {n} X _ {i} ^ {2} \xrightarrow {p} E (X _ {1} ^ {2}), \overline {{X}} \xrightarrow {p} E (X _ {1}),
-\end{equation*}
-
-
-从而
-
-
-\begin{equation*}
-S ^ {2} = \frac {n}{n - 1} \left[ \frac {1}{n} \sum_ {i = 1} ^ {n} X _ {i} ^ {2} - (\overline {{{X}}}) ^ {2} \right] \xrightarrow {P} E (X _ {1} ^ {2}) - [ E (X _ {1}) ] ^ {2} = \sigma^ {2},
-\end{equation*}
-
-
-因此 \(S \xrightarrow{P} \sigma\) ，从而 S 是 \(\sigma\) 的相合估计量，选项 C 正确.
-
-虽然 \(S^{2}\) 是 \(\sigma^{2}\) 的无偏估计量，但 S 不一定是 \(\sigma\) 的无偏估计量，因为无偏估计不具有不变性，选项 A 错误； \(\frac{1}{n}\sum_{i=1}^{n}(X_{i}-\overline{X})^{2}\) 是 \(\sigma^{2}\) 的最大似然估计量，由于最大似然估计具有不变性，因此 \(\hat{\sigma}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(X_{i}-\overline{X})^{2}}\) 为 \(\sigma\) 的最大似然估计，故选项 B 错误；若 \(X_{1}\sim N(\mu,\sigma^{2})\) ，则选项 D 是正确的，但在一般情况下选项 D 不一定正确.
-
-(2) B; (3) A. 
-
-7.3.3 (1) \(\hat{\beta}=\frac{\overline{X}}{\overline{X}-1}\) ; (2) \(\hat{\beta}=\frac{n}{\sum_{i=1}^{n}\ln X_{i}}\) ; 
-
-提示 总体 X 的概率密度函数为
-
-
-\begin{equation*}
-f (x; \beta) = \left\{ \begin{array}{c c} \frac {\beta}{x ^ {\beta + 1}}, & x > 1, \\ 0, & x \leqslant 1. \end{array} \right.
-\end{equation*}
-
-
-7.3.4 由于
-
-
-\begin{equation*}
-\mu_ {1} = E (X) = 0 \times \theta^ {2} + 1 \times 2 \theta (1 - \theta) + 2 \times \theta^ {2} + 3 \times (1 - 2 \theta) = 3 - 4 \theta ,
-\end{equation*}
-
-
-从而解得 \(\theta=\frac{1}{4}(3-\mu_{1})\) ，因此 \(\theta\) 的矩估计量为
-
-
-\begin{equation*}
-\hat {\theta} = \frac {1}{4} (3 - \overline {{X}}).
-\end{equation*}
-
-
-而 \(\overline{x}=2\) ，因此 \(\theta\) 的矩估计值为 \(\hat{\theta}=\frac{1}{4}(3-2)=\frac{1}{4}\) 
-
-样本的似然函数为
-
-
-\begin{equation*}
-L (\theta) = \prod_ {i = 1} ^ {8} p (x _ {i}; \theta) = \theta^ {2} \times [ 2 \theta (1 - \theta) ] ^ {2} \times \theta^ {2} \times (1 - 2 \theta) ^ {4} = 4 \theta^ {6} (1 - \theta) ^ {2} (1 - 2 \theta) ^ {4},
-\end{equation*}
-
-
-对数似然函数为
-
-
-\begin{equation*}
-\ln L (\theta) = \ln 4 + 6 \ln \theta + 2 \ln (1 - \theta) + 4 \ln (1 - 2 \theta).
-\end{equation*}
-
-
-令 \(\frac{\partial\ln L(\theta)}{\partial\theta} = 0\) ，得
-
-
-\begin{equation*}
-\frac {6}{\theta} - \frac {2}{1 - \theta} - \frac {8}{1 - 2 \theta} = 0,
-\end{equation*}
-
-
-解得 \(\theta = \frac{7\pm\sqrt{13}}{12}\) ，由于 \(\theta \in \left(0,\frac{1}{2}\right)\) ，因此 \(\theta\) 的最大似然估计值为 \(\theta = \frac{7 - \sqrt{13}}{12}\) 
-
-7.3.5 \(\theta\) 的最大似然估计值为 \(\hat{\theta}=X_{(1)}\) .
-
-7.3.6 (1) 由于
-
-
-\begin{equation*}
-\begin{array}{l} \mu_ {1} = E (X) = \int_ {- \infty} ^ {+ \infty} x f (x; \theta) \mathrm{d} x = \int_ {0} ^ {+ \infty} x \cdot \frac {\theta^ {2}}{x ^ {3}} \cdot \mathrm{e} ^ {- \frac {\theta}{x}} \mathrm{d} x = \int_ {0} ^ {+ \infty} \frac {\theta^ {2}}{x ^ {2}} \cdot \mathrm{e} ^ {- \frac {\theta}{x}} \mathrm{d} x \\ = \theta \int_ {0} ^ {+ \infty} \mathrm{e} ^ {- \frac {\theta}{x}} \mathrm{d} \left(- \frac {\theta}{x}\right) = \theta , \end{array}
-\end{equation*}
-
-
-因此 \(\theta\) 的矩估计量为 \(\hat{\theta}=\overline{X}\) .
-
-(2) 似然函数为
-
-
-\begin{equation*}
-L (\theta) = \prod_ {i = 1} ^ {n} f (x _ {i}; \theta) = \left\{ \begin{array}{c c} {\prod_ {i = 1} ^ {n} \frac {\theta^ {2}}{x _ {i} ^ {3}} \cdot \mathrm{e} ^ {- \frac {\theta}{x _ {i}}},} & {x _ {i} \geqslant 0, i = 1, \dots , n,} \\ {0,} & {\text {其他},} \end{array} \right.
-\end{equation*}
-
-
-当 \(x_{i}>0(i=1,\cdots,n)\) 时，则
-
-
-\begin{equation*}
-\ln L (\theta) = 2 n \ln \theta - 3 \sum_ {i = 1} ^ {n} \ln (x _ {i}) - \theta \sum_ {i = 1} ^ {n} \frac {1}{x _ {i}},
-\end{equation*}
-
-
-令
-
-
-\begin{equation*}
-\frac {\partial \ln L (\theta)}{\partial \theta} = \frac {2 n}{\theta} - \sum_ {i = 1} ^ {n} \frac {1}{x _ {i}} = 0,
-\end{equation*}
-
-
-解得 \(\theta\) 的最大似然估计值为 \(\hat{\theta} = \frac{2n}{\sum_{i=1}^{n}\frac{1}{x_i}}\) ，因此 \(\theta\) 的最大似然估计量为 \(\hat{\theta} = \frac{2n}{\sum_{i=1}^{n}\frac{1}{X_i}}\) .
-
-7.3.7 (1) 由于
-
-
-\begin{equation*}
-\mu = E (X) = \int_ {- \infty} ^ {+ \infty} x f (x; \theta) \mathrm{d} x = \int_ {\theta} ^ {1} \frac {x}{1 - \theta} \mathrm{d} x = \frac {1 + \theta}{2},
-\end{equation*}
-
-
-解得 \(\theta=2\mu-1\) ，故 \(\theta\) 的矩估计量为 \(\hat{\theta}=2\overline{X}-1\) .
-
-(2) 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 为样本 \(X_{1}, X_{2}, \cdots, X_{n}\) 的观测值，似然函数为
-
-
-\begin{equation*}
-L (\theta) = \prod_ {i = 1} ^ {n} f \left(x _ {i}; \theta\right) = \left\{ \begin{array}{c c} \frac {1}{(1 - \theta) ^ {n}}, & \theta \leqslant x _ {i} \leqslant 1, i = 1, 2, \dots n, \\ 0, & \text {其他，} \end{array} \right.
-\end{equation*}
-
-
-因此当 \(\theta = \min\{x_{1}, x_{2}, \cdots, x_{n}\} = x_{(1)}\) 时， \(L(\theta)\) 达到最大，故 \(\theta\) 的最大似然估计量为
-
-
-\begin{equation*}
-\hat {\theta} = \min \left\{X _ {1}, X _ {2}, \dots , X _ {n} \right\} = X _ {(1)}.
-\end{equation*}
-
+\subsubsection*{7.3.1 填空题}
+
+\par\noindent\textbf{（1）} 写成 \(X=\theta+Z\)，其中 \(Z\sim\operatorname{Exp}(1)\)（率参数）。由 \(E(X)=\theta+1\)，矩估计为 \(\widehat\theta_{\rm MM}=\overline X-1\)。方差为 \(1/n\)，且估计无偏。
+
+\par\noindent\textbf{（2）} \(\theta>0\)，密度积分为
+\(\int_\theta^{2\theta}2x/(3\theta^2)\,\mathrm dx=1\)。二阶矩为
+\[
+ E(X^2)=\frac2{3\theta^2}\int_\theta^{2\theta}x^3\,\mathrm dx
+ =\frac52\theta^2.
+\]
+因此 \(E(c\sum_iX_i^2)=5cn\theta^2/2\)，唯一满足无偏性的常数为 \(c=2/(5n)\)。
+
+\par\noindent\textbf{（3）} \(m\ge2\) 时，\(E(\overline X)=np\)，以 \(m-1\) 为分母的样本方差满足 \(E(S^2)=np(1-p)\)，故 \(E(T)=np^2\)。这里二项试验次数 \(n\) 与样本量 \(m\) 不可混淆。
+
+\par\noindent\textbf{（4）} 若总体正态，已知方差1的精确95\%区间为 \(5\pm z_{0.025}/10\)，即 \((4.804004,5.195996)\)。若仅有题设均值与方差，独立同分布条件下这是中心极限定理给出的近似区间，而不是有限样本精确保证。由切比雪夫不等式可构造覆盖至少95\%的保守区间
+\[
+ \overline x\pm\sqrt{\frac{1}{100(0.05)}}=(4.552786,5.447214).
+\]
+总体正态性或近似口径须核对。
+
+\subsubsection*{7.3.2 单项选择题}
+
+\par\noindent\textbf{（1）} 选C。由二阶矩有限及大数定律，
+\(S^2=\frac n{n-1}(n^{-1}\sum_iX_i^2-\overline X^2)\xrightarrow P\sigma^2\)，连续映射得 \(S\xrightarrow P\sigma\)。A一般不成立，例如非退化正态总体由严格 Jensen 不等式得 \(E(S)<\sigma\)；B在正态模型中也应使用分母 \(n\)，且题面未指定完整似然；D是正态样本的特殊性质，非一般总体结论。
+
+\par\noindent\textbf{（2）} 选B。枢轴量 \((\overline X-\mu)/(S/\sqrt{16})\sim t(15)\)，双侧90\%区间用上尾0.05分位数，故为
+\[
+ 20\pm \frac{t_{0.05}(15)}4
+ \approx(19.561737,20.438263).
+\]
+自由度为15，不是16；尾概率应分成两侧各0.05。
+
+\par\noindent\textbf{（3）} 教材预期选A，指区间程序在重复抽样中的覆盖率。固定 \(\theta\)，若为精确区间，则 \(P_\theta(L(X)<\theta<U(X))=1-\alpha\)，这与B的事件写法在抽样概率空间中完全相同，C是其补事件（若“之外”含端点）。只有将B、C理解为给固定真值赋予观测后的概率时才应排除。题面文字不足以唯一地区分A、B、C；保守区间还应写覆盖率至少 \(1-\alpha\)。原件或选项意图待核。
+
+\par\noindent\textbf{7.3.3 解答：} 由分布函数求导，\(f(x;\beta)=\beta x^{-\beta-1}\)（\(x>1\)）。当 \(\beta>1\)，
+\[
+ E(X)=\beta\int_1^\infty x^{-\beta}\,\mathrm dx=\frac\beta{\beta-1}.
+\]
+故矩估计 \(\widehat\beta_{\rm MM}=\overline X/(\overline X-1)\)，样本几乎必然均大于1，故此解大于1。
+令 \(A=\sum_i\ln x_i>0\)，对数似然为
+\(\ell(\beta)=n\ln\beta-(\beta+1)A\)，得分 \(n/\beta-A\)，二阶导为 \(-n/\beta^2<0\)。若 \(A<n\)，唯一合法最大值为
+\[
+ \widehat\beta_{\rm ML}=\frac n{\sum_i\ln X_i}>1.
+\]
+若 \(A\ge n\)，似然在开参数空间 \((1,\infty)\) 上递减，或在左端导数为零随后递减，上确界位于不允许的 \(\beta=1\)，因此不存在通常的最大似然估计。若扩大参数空间到 \([1,\infty)\)，约束估计才是 \(\max(1,n/A)\)。原稿无约束解不能覆盖所有样本；题面给定 \(\beta>1\) 必须保留。
+
+\par\noindent\textbf{7.3.4 解答：} 先核验质量：四项和为1，且在 \(0<\theta<1/2\) 均正。总体均值 \(E(X)=3-4\theta\)，观测总和16、样本均值2，所以矩估计为 \(\widehat\theta_{\rm MM}=1/4\)。
+四类频数为 \(1,2,1,4\)，似然
+\[
+ L(\theta)=4\theta^6(1-\theta)^2(1-2\theta)^4.
+\]
+对数似然的一阶导为
+\[
+ \ell'(\theta)=\frac6\theta-\frac2{1-\theta}-\frac8{1-2\theta}.
+\]
+乘以正的 \(\theta(1-\theta)(1-2\theta)\)，得到 \(6-28\theta+24\theta^2=0\)。可行根为
+\[
+ \widehat\theta_{\rm ML}=\frac{7-\sqrt{13}}{12}\approx0.282871.
+\]
+另一根不在参数空间内。二阶导处处为负，且两端似然趋零，故可行根是全局唯一最大值。
+
+\par\noindent\textbf{7.3.5 解答：} 记 \(x_{(1)}=\min_i x_i\)，则
+\[
+ L(\theta)=\lambda^n e^{-\lambda\sum_i x_i+n\lambda\theta}
+ \mathbf1_{\{0<\theta\le x_{(1)}\}}.
+\]
+在模型允许的观测（几乎必然 \(x_{(1)}>0\)）下，正似然随 \(\theta\) 严格递增，故最大值在右端取得，\(\widehat\theta_{\rm ML}=X_{(1)}\)。进一步 \(X_{(1)}-\theta\sim\operatorname{Exp}(n\lambda)\)（率），所以偏差为 \(1/(n\lambda)\)，方差为 \(1/(n^2\lambda^2)\)。若题面支持改成严格 \(x>\theta\) 且密度边界取零，上确界可能不取到；本题使用给定的闭支持版本。
+
+\par\noindent\textbf{7.3.6 解答：} 令 \(U=\theta/X\)，逆变换 \(x=\theta/u\)、雅可比 \(\theta/u^2\)，则
+\[
+ f_U(u)=u e^{-u},\qquad u>0.
+\]
+故 \(U\) 为形状2、率1的 Gamma 变量，密度积分为1；\(E(X)=\theta E(U^{-1})=\theta\)，而 \(E(X^2)=\infty\)。矩估计为 \(\overline X\)，不能使用二阶矩法。
+对几乎必然为正的观测，
+\[
+ \ell(\theta)=2n\ln\theta-3\sum_i\ln x_i-\theta\sum_i1/x_i.
+\]
+得分方程给 \(\widehat\theta_{\rm ML}=2n/\sum_i1/X_i\)，二阶导 \(-2n/\theta^2<0\)，故为全局唯一最大值。令 \(W=\sum_i1/X_i\sim\operatorname{Gamma}(2n,\text{率 }\theta)\)，则 \(E(\widehat\theta_{\rm ML})=2n\theta/(2n-1)\)；无偏修正为 \((2n-1)/W\)。矩估计虽无有限方差，仍可由一阶绝对矩有限的大数定律证明相合。
+
+\par\noindent\textbf{7.3.7 解答：} 密度有效须 \(\theta<1\)，总体为 \(U(\theta,1)\)，故 \(E(X)=(\theta+1)/2\)，矩估计为 \(2\overline X-1\)，几乎必然小于1。
+记 \(M=X_{(1)}\)，对几乎必然满足所有 \(x_i<1\) 的样本，似然
+\[
+ L(\theta)=(1-\theta)^{-n}\mathbf1_{\{\theta\le x_{(1)}\}}.
+\]
+正似然随 \(\theta\) 严格递增，故 \(\widehat\theta_{\rm ML}=M\)。若另有限制如 \(\theta\ge0\)，矩估计可能越界，需说明是否作截断；题面仅由密度得 \(\theta<1\)。
 
 \subsection*{7.5 综合提高训练}
 
@@ -2049,31 +1962,15 @@ f (x; \theta) = \left\{ \begin{array}{c c} 2 \mathrm{e} ^ {- 2 (x - \theta)}, & 
 
 （3）如果用 \(\hat{\theta}\) 作为 \(\theta\) 的估计量，讨论 \(\hat{\theta}\) 是否是无偏的.
 
-解 （1） \(F(x)=\int_{-\infty}^{x}f(x;\theta)\mathrm{d}x=\left\{\begin{aligned}&1-\mathrm{e}^{-2(x-\theta)},&x\geqslant\theta,\\ &0,&x<\theta.\end{aligned}\right.\) 
-
-
-\begin{equation*}
-\begin{array}{r l} (2) F _ {\hat {\theta}} (x) & = P \{X _ {(1)} \leqslant x \} = 1 - P \{X _ {(1)} > x \} = 1 - P \{X _ {1} > x, X _ {2} > x, \dots , X _ {n} > x \} \\ & = 1 - P \{X _ {1} > x \} P \{X _ {2} > x \} \dots P \{X _ {n} > x \} \\ & = 1 - [ 1 - P \{X _ {1} \leqslant x \} ] ^ {n} = 1 - [ 1 - F (x) ] ^ {n} \\ & = \left\{ \begin{array}{c c} 1 - e ^ {- 2 n (x - \theta)}, & x \geqslant \theta , \\ 0, & x <   \theta . \end{array} \right. \end{array} \tag {2}
-\end{equation*}
-
-
-(3) \(\hat{\theta}\) 的密度函数为
-
-
-\begin{equation*}
-f _ {\hat {\theta}} (x) = \left\{ \begin{array}{c c} 2 n \mathrm{e} ^ {- 2 n (x - \theta)}, & x \geqslant \theta , \\ 0, & x <   \theta . \end{array} \right.
-\end{equation*}
-
-
-从而
-
-
-\begin{equation*}
-E (\hat {\theta}) = \int_ {- \infty} ^ {+ \infty} x f _ {\hat {\theta}} (x) d x = \int_ {\theta} ^ {+ \infty} x \cdot 2 n e ^ {- 2 n (x - \theta)} d x = \theta + \frac {1}{2 n}
-\end{equation*}
-
-
-由于 \(E(\hat{\theta}) \neq \theta\) ，故 \(\hat{\theta}\) 不是 \(\theta\) 的无偏估计.
+\par\noindent\textbf{解答：} （1）\(X=\theta+Z\)，其中 \(Z\sim\operatorname{Exp}(2)\)（率），所以
+\[
+ F_X(x)=\begin{cases}0,&x<\theta,\\1-e^{-2(x-\theta)},&x\ge\theta.\end{cases}
+\]
+（2）由独立性 \(P(\widehat\theta>x)=P(X_1>x)^n\)，故
+\[
+ F_{\widehat\theta}(x)=\begin{cases}0,&x<\theta,\\1-e^{-2n(x-\theta)},&x\ge\theta.\end{cases}
+\]
+（3）即 \(\widehat\theta-\theta\sim\operatorname{Exp}(2n)\)，所以 \(E(\widehat\theta)=\theta+1/(2n)\)，不是无偏估计。减去 \(1/(2n)\) 后无偏，方差为 \(1/(4n^2)\)，且相合。
 
 例 7.5.2 【2014（1）】设总体 X 的分布函数为
 
@@ -2091,61 +1988,12 @@ F (x; \theta) = \left\{ \begin{array}{c c} 1 - \mathrm{e} ^ {- \frac {x ^ {2}}{\
 
 （3）是否存在实数 a，使得对 \(\forall \varepsilon > 0\) ，都有 \(\lim_{n \to \infty} P\{|\hat{\theta}_n - a| \geqslant \varepsilon\} = 0\) ?
 
-解 （1）总体 X 的密度函数为
-
-
-\begin{equation*}
-f (x; \theta) = \left\{ \begin{array}{c c} \frac {2 x}{\theta} \mathrm{e} ^ {- \frac {x ^ {2}}{\theta}}, & x \geqslant 0, \\ 0, & x <   0, \end{array} \right.
-\end{equation*}
-
-
-因此
-
-
-\begin{equation*}
-\begin{array}{r l} E (X) & = \int_ {- \infty} ^ {+ \infty} x f (x; \theta) \mathrm{d} x = \int_ {0} ^ {+ \infty} x \cdot \frac {2 x}{\theta} \mathrm{e} ^ {- \frac {x ^ {2}}{\theta}} \mathrm{d} x = \int_ {0} ^ {+ \infty} x \mathrm{d} \left(- \mathrm{e} ^ {- \frac {x ^ {2}}{\theta}}\right) \\ & = \int_ {0} ^ {+ \infty} \mathrm{e} ^ {- \frac {x ^ {2}}{\theta}} \mathrm{d} x = \frac {\sqrt {\pi \theta}}{2} \int_ {- \infty} ^ {+ \infty} \frac {1}{\sqrt {\pi \theta}} \mathrm{e} ^ {- \frac {x ^ {2}}{\theta}} \mathrm{d} x = \frac {\sqrt {\pi \theta}}{2}, \end{array}
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{r l} E (X ^ {2}) & = \int_ {- \infty} ^ {+ \infty} x ^ {2} f (x; \theta) \mathrm{d} x = \int_ {0} ^ {+ \infty} x ^ {2} \cdot \frac {2 x}{\theta} \mathrm{e} ^ {- \frac {x ^ {2}}{\theta}} \mathrm{d} x = \int_ {0} ^ {+ \infty} x ^ {2} \mathrm{d} \left(- \mathrm{e} ^ {- \frac {x ^ {2}}{\theta}}\right) \\ & = \int_ {0} ^ {+ \infty} 2 x \mathrm{e} ^ {- \frac {x ^ {2}}{\theta}} \mathrm{d} x = \theta \int_ {0} ^ {+ \infty} \frac {2 x}{\theta} \mathrm{e} ^ {- \frac {x ^ {2}}{\theta}} \mathrm{d} x = \theta . \end{array}
-\end{equation*}
-
-
-（2）设 \(x_{1},x_{2}\cdots,x_{n}\) 为样本的观测值，似然函数为
-
-
-\begin{equation*}
-L (\theta) = \prod_ {i = 1} ^ {n} f (x _ {i}; \theta) = \left\{ \begin{array}{c c} \prod_ {i = 1} ^ {n} \frac {2 x _ {i}}{\theta} \mathrm{e} ^ {- \frac {x _ {i} ^ {2}}{\theta}}, & x _ {i} \geqslant 0, i = 1, \dots , n, \\ 0, & \text {其他}, \end{array} \right.
-\end{equation*}
-
-
-当 \(x_{i}>0(i=1,\cdots,n)\) 时，则
-
-
-\begin{equation*}
-\ln L (\theta) = n \ln 2 + \sum_ {i = 1} ^ {n} \ln (x _ {i}) - n \ln \theta - \frac {1}{\theta} \sum_ {i = 1} ^ {n} x _ {i} ^ {2},
-\end{equation*}
-
-
-令
-
-
-\begin{equation*}
-\frac {\partial \ln L (\theta)}{\partial \theta} = - \frac {n}{\theta} + \frac {1}{\theta^ {2}} \sum_ {i = 1} ^ {n} x _ {i} ^ {2} = 0,
-\end{equation*}
-
-
-解得 \(\theta\) 的最大似然估计值为 \(\hat{\theta}_n = \frac{1}{n}\sum_{i = 1}^{n}x_i^2\) ， \(\theta\) 的最大似然估计量为 \(\hat{\theta}_n = \frac{1}{n}\sum_{i = 1}^{n}X_i^2\) 
-
-（3）由于 \(X_{1}^{2}, X_{2}^{2}, \cdots, X_{n}^{2}\) 独立同分布，且 \(E(X_{1}^{2}) = E(X^{2}) = \theta < +\infty\) ，根据大数定律可知，当 \(n \to \infty\) 时， \(\hat{\theta}_{n} = \frac{1}{n} \sum_{i=1}^{n} X_{i}^{2}\) 以概率收敛于 \(E(X^{2}) = \theta\) ．即存在常数 \(a = \theta\) ，使得对 \(\forall \varepsilon > 0\) ，都有
-
-
-\begin{equation*}
-\lim _ {n \rightarrow \infty} P \left\{\mid \hat {\theta} _ {n} - \theta \mid \geqslant \varepsilon \right\} = 0.
-\end{equation*}
-
+\par\noindent\textbf{解答：} （1）由分布函数可知 \(W=X^2\sim\operatorname{Exp}(1/\theta)\)（率），因为 \(P(W>w)=e^{-w/\theta}\)（\(w\ge0\)）。由 Gamma 积分，
+\[
+ E(X)=E(\sqrt W)=\sqrt\theta\,\Gamma(3/2)=\frac{\sqrt{\pi\theta}}2,\qquad E(X^2)=\theta.
+\]
+（2）密度为 \(2xe^{-x^2/\theta}/\theta\)（\(x>0\)）。对几乎必然为正的样本，令 \(A=\sum_i x_i^2>0\)，对数似然除常数外为 \(-n\ln\theta-A/\theta\)，导数 \((A-n\theta)/\theta^2\) 在 \(\theta=A/n\) 前正后负，故唯一全局最大估计为 \(n^{-1}\sum_iX_i^2\)。
+（3）由辛钦定律，该估计依概率收敛于 \(a=\theta\)，故所求常数存在且唯一。估计无偏，方差为 \(\theta^2/n\)，也可直接用切比雪夫证明。
 
 例 7.5.3 设总体 X 的密度函数为
 
@@ -2163,167 +2011,29 @@ p (x; \theta) = \left\{ \begin{array}{c c} \mathrm{e} ^ {- (x - \theta)}, & x > 
 
 (3) 证明 \(\hat{\theta}_{1}\) 和 \(\hat{\theta}_{2}\) 均为 \(\theta\) 的相合估计.
 
-解 （1）当 \(x > \theta\) 时，总体 X 的分布函数为
-
-
-\begin{equation*}
-F (x) = \int_ {\theta} ^ {x} p (x; \theta) \mathrm{d} x = \int_ {\theta} ^ {x} \mathrm{e} ^ {- (x - \theta)} \mathrm{d} x = - \left. \mathrm{e} ^ {- (x - \theta)} \right| _ {\theta} ^ {x} = 1 - \mathrm{e} ^ {- (x - \theta)},
-\end{equation*}
-
-
-因此当 \(x > \theta\) 时， \(X_{(1)}\) 的概率密度函数为
-
-
-\begin{equation*}
-f _ {1} (x) = n [ 1 - F (x) ] ^ {n - 1} f (x) = n \left[ \mathrm{e} ^ {- (x - \theta)} \right] ^ {n - 1} \mathrm{e} ^ {- (x - \theta)} = n \mathrm{e} ^ {- n (x - \theta)},
-\end{equation*}
-
-
-当 \(x \leqslant \theta\) 时， \(f_{1}(x) = 0\) 。由于
-
-
-\begin{equation*}
-\begin{array}{l} E (\hat {\theta} _ {1}) = E [ X _ {(1)} ] - \frac {1}{n} = \int_ {\theta} ^ {+ \infty} x n \mathrm{e} ^ {- n (x - \theta)} \mathrm{d} x - \frac {1}{n} = \int_ {0} ^ {+ \infty} n (u + \theta) \mathrm{e} ^ {- n u} \mathrm{d} u - \frac {1}{n} \\ = - \int_ {0} ^ {+ \infty} (u + \theta) \mathrm{de} ^ {- n u} - \frac {1}{n} = - (u + \theta) \mathrm{e} ^ {- n u} \Big | _ {0} ^ {+ \infty} + \int_ {0} ^ {+ \infty} \mathrm{e} ^ {- n u} \mathrm{d} u - \frac {1}{n} \\ = \theta + \left(- \frac {1}{n} \mathrm{e} ^ {- n u}\right) _ {0} ^ {+ \infty} - \frac {1}{n} = \theta + \frac {1}{n} - \frac {1}{n} = \theta , \end{array}
-\end{equation*}
-
-
-所以 \(\hat{\theta}_{1} = X_{(1)} - \frac{1}{n}\) 为 \(\theta\) 的无偏估计．又因为
-
-
-\begin{equation*}
-E (\hat {\theta} _ {2}) = E (\overline {{{X}}}) - 1 = E (X) - 1 = \int_ {\theta} ^ {+ \infty} x \mathrm{e} ^ {- (x - \theta)} \mathrm{d} x - 1 = \theta + 1 - 1 = \theta ,
-\end{equation*}
-
-
-所以 \(\hat{\theta}_{2}=\overline{X}-1\) 也为 \(\theta\) 的无偏估计.
-
-(2) 由方差的性质可知,
-
-
-\begin{equation*}
-D (\hat {\theta} _ {1}) = D \left(X _ {(1)} - \frac {1}{n}\right) = D (X _ {(1)}) = E (X _ {(1)} ^ {2}) - [ E (X _ {(1)}) ] ^ {2},
-\end{equation*}
-
-
-而利用分部积分法可得
-
-
-\begin{equation*}
-E \left(X _ {(1)} ^ {2}\right) = \int_ {\theta} ^ {+ \infty} x ^ {2} n \mathrm{e} ^ {- n (x - \theta)} \mathrm{d} x - \frac {1}{n} = \frac {2}{n ^ {2}} + \frac {2}{n} \theta + \theta^ {2},
-\end{equation*}
-
-
-因此
-
-
-\begin{equation*}
-D \left(\hat {\theta} _ {1}\right) = \frac {2}{n ^ {2}} + \frac {2}{n} \theta + \theta^ {2} - \left(\theta + \frac {1}{n}\right) ^ {2} = \frac {1}{n ^ {2}}.
-\end{equation*}
-
-
-由于
-
-
-\begin{equation*}
-D (\hat {\theta} _ {2}) = D (\overline {{{X}}} - 1) = \frac {1}{n} D (X) = \frac {1}{n} \left\{E \left(X ^ {2}\right) - [ E (X) ] ^ {2} \right\},
-\end{equation*}
-
-
-利用分部积分法容易证明
-
-
-\begin{equation*}
-E (X ^ {2}) = \int_ {\theta} ^ {+ \infty} x ^ {2} \mathrm{e} ^ {- (x - \theta)} \mathrm{d} x = \theta^ {2} + 2 \theta + 2,
-\end{equation*}
-
-
-故 \(D(\hat{\theta}_2) = \frac{1}{n} (\theta^2 + 2\theta + 2) - \frac{1}{n} (\theta + 1)^2 = \frac{1}{n}\) . 当 \(n \geqslant 2\) 时, \(D(\hat{\theta}_1) < D(\hat{\theta}_2)\) , 从而 \(\hat{\theta}_1\) 比 \(\hat{\theta}_2\) 更有效.
-
-（3）由切比雪夫不等式可知，对于 \(\forall\varepsilon>0\) ，有
-
-
-\begin{equation*}
-P \left\{\mid \hat {\theta} _ {1} - \theta \mid \geqslant \varepsilon \right\} \leqslant \frac {D \left(\hat {\theta} _ {1}\right)}{\varepsilon^ {2}} = \frac {1}{n ^ {2} \varepsilon^ {2}}, P \left\{\mid \hat {\theta} _ {2} - \theta \mid \geqslant \varepsilon \right\} \leqslant \frac {D \left(\hat {\theta} _ {2}\right)}{\varepsilon^ {2}} = \frac {1}{n \varepsilon^ {2}},
-\end{equation*}
-
-
-从而有 \(\lim_{n\to \infty}P\{|\hat{\theta}_1 - \theta |\geqslant \varepsilon \} = 0\) ， \(\lim_{n\to \infty}P\{| \hat{\theta}_2 - \theta |\geqslant \varepsilon \} = 0\) ，故 \(\hat{\theta}_1\) 和 \(\hat{\theta}_2\) 均为 \(\theta\) 的相合估计.
+\par\noindent\textbf{解答：} （1）由平移指数模型 \(X_i-\theta\sim\operatorname{Exp}(1)\)，独立最小值 \(M-\theta\sim\operatorname{Exp}(n)\)。于是
+\(E(M-1/n)=\theta\)、\(E(\overline X-1)=\theta\)，两估计均无偏。
+（2）指数分布方差公式给
+\[
+ D(M-1/n)=1/n^2,\qquad D(\overline X-1)=1/n.
+\]
+因此 \(n>1\) 时第一估计更有效，\(n=1\) 时二者完全相同。原稿二阶矩积分末尾多减 \(1/n\)，现直接用分布的方差避免错误。
+（3）两估计无偏且方差都趋零，切比雪夫不等式分别给概率界 \(1/(n^2\varepsilon^2)\)、\(1/(n\varepsilon^2)\)，因此均相合。
 
 例 7.5.4 设 \(X_{1}, X_{2}, \cdots, X_{n} (n > 1)\) 为来自总体 \(X \sim U(0, \theta)\) 的样本，试求常数 \(\alpha\) 和 \(\beta\) ，使得 \(\hat{\theta}_{1} = \alpha \overline{X}\) 和 \(\hat{\theta}_{2} = \beta X_{(n)}\) 均为 \(\theta\) 的无偏估计，并比较二者的有效性.
 
-解 \(X\) 的密度函数为
-
-
-\begin{equation*}
-f (x; \theta) = \left\{ \begin{array}{l l} \frac {1}{\theta}, & 0 <   x <   \theta , \\ 0, & \text {其他}, \end{array} \right.
-\end{equation*}
-
-
-分布函数为
-
-
-\begin{equation*}
-F (x) = \left\{ \begin{array}{l l} 0, & x <   0, \\ \frac {x}{\theta}, & 0 \leqslant x <   \theta , \\ 1 & x \geqslant \theta , \end{array} \right.
-\end{equation*}
-
-
-总体 X 的期望和方差分别为 \(E(X)=\frac{\theta}{2}\) ， \(D(X)=\frac{\theta^{2}}{12}\) 。因为 \(\hat{\theta}_{1}\) 是 \(\theta\) 的无偏估计，因此
-
-
-\begin{equation*}
-E (\hat {\theta} _ {1}) = \alpha E (\overline {{{X}}}) = \alpha E (X) = \frac {\theta \alpha}{2} = \theta ,
-\end{equation*}
-
-
-故 \(\alpha = 2\) ，又因为 \(X_{(n)}\) 的密度函数为
-
-
-\begin{equation*}
-f _ {n} (x) = n F ^ {n - 1} (x) f (x) = \left\{ \begin{array}{c c} \frac {n}{\theta} \left(\frac {x}{\theta}\right) ^ {n - 1}, & 0 \leqslant x <   \theta , \\ 0, & \text {其他}, \end{array} \right.
-\end{equation*}
-
-
-且 \(\hat{\theta}_2\) 是 \(\theta\) 的无偏估计，因此
-
-
-\begin{equation*}
-E \left(\hat {\theta} _ {2}\right) = \beta E \left(X _ {(n)}\right) = \beta \int_ {0} ^ {\theta} x \frac {n}{\theta} \left(\frac {x}{\theta}\right) ^ {n - 1} d x = n \beta \int_ {0} ^ {\theta} \left(\frac {x}{\theta}\right) ^ {n} d x = \frac {n \beta}{n + 1} \theta = \theta ,
-\end{equation*}
-
-
-故 \(\beta = \frac{n + 1}{n}\) 
-
-下面讨论 \(\hat{\theta}_{1}\) 和 \(\hat{\theta}_{2}\) 的有效性问题.
-
-
-\begin{equation*}
-D (\hat {\theta} _ {1}) = 4 D (\overline {{X}}) = \frac {4}{n} D (X) = \frac {4}{n} \times \frac {\theta^ {2}}{1 2} = \frac {\theta^ {2}}{3 n}.
-\end{equation*}
-
-
-
-\begin{equation*}
-E \left(X _ {(n)} ^ {2}\right) = \int_ {0} ^ {\theta} x ^ {2} \frac {n}{\theta} \left(\frac {x}{\theta}\right) ^ {n - 1} d x = \frac {n}{n + 2} \theta^ {2},
-\end{equation*}
-
-
-故
-
-
-\begin{equation*}
-\begin{array}{r l} D (\hat {\theta} _ {2}) & = \left(\frac {n + 1}{n}\right) ^ {2} D (X _ {(n)}) = \left(\frac {n + 1}{n}\right) ^ {2} \left\{E (X _ {(n)} ^ {2}) - [ E (X _ {(n)}) ] ^ {2} \right\} \\ & = \left(\frac {n + 1}{n}\right) ^ {2} \left[ \frac {n}{n + 2} \theta^ {2} - \left(\frac {n \theta}{n + 1}\right) ^ {2} \right] = \frac {\theta^ {2}}{n (n + 2)}. \end{array}
-\end{equation*}
-
-
-由于
-
-
-\begin{equation*}
-D \left(\hat {\theta} _ {2}\right) = \frac {\theta^ {2}}{n (n + 2)} <   \frac {\theta^ {2}}{3 n} = D \left(\hat {\theta} _ {1}\right),
-\end{equation*}
-
-
-因此 \(\hat{\theta}_{2}\) 比 \(\hat{\theta}_{1}\) 有效.
+\par\noindent\textbf{解答：} 设 \(\theta>0\)，\(E(\overline X)=\theta/2\)，故 \(\alpha=2\)。最大值 \(M=X_{(n)}\) 在 \(0<x<\theta\) 上的分布函数为 \((x/\theta)^n\)、密度为 \(nx^{n-1}/\theta^n\)。积分得
+\[
+ E(M)=\frac{n\theta}{n+1},\qquad
+ E(M^2)=\frac{n\theta^2}{n+2}.
+\]
+故 \(\beta=(n+1)/n\)。
+两无偏估计的方差为
+\[
+ D(2\overline X)=\frac{\theta^2}{3n},\qquad
+ D\left(\frac{n+1}{n}M\right)=\frac{\theta^2}{n(n+2)}.
+\]
+在 \(n>1\) 时第二个方差严格更小，故第二个更有效；相对方差比为 \(3/(n+2)\)。
 
 \chapter{假设检验}
 
