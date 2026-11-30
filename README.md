@@ -76,7 +76,9 @@ make zhang-check           # Zhang 挑战性习题专项验收
 
 ## 全库累计数学质检概况（2026-11-30）
 
-最新推进：赵礼峰《高等代数解题法》完成第7.1节线性变换及其运算（7例10题，共17项）。累计161例371道编号习题共532项，507项按可见题意独立推导且未列为待核，25项历史待核保留。覆盖19/27节（70.37%）。修正交换子加法的矩阵误写，补全幂等变换和差及合成投影证明、像核判据、有限真子空间之并、局部幂零统一指数与核列稳定性；补充有限域反例及交像反例。同步修正主稿首页滞后的统计和第6.3-16题误写的像空间等式。实际独立执行SymPy 1053项精确断言全部通过（12个二阶幂等矩阵的144种有序配对576项、64种交换配对192项、40组整数矩阵280项、反例5项）。代表性公式和中文说明以ctexbook兼容类XeLaTeX双遍编译生成2页，日志无Overfull、Underfull、Missing character、Undefined control sequence或TeX错误，两页均目视检查。非正式ElegantBook全稿验收。GitHub Actions本轮第557、558次运行均失败；第558次已核实select任务失败、编译任务跳过，正式全稿尚未获得通过证据。正文提交 [4ceb202](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/4ceb202fdbc8dd34267e82cc7bb797715ca405b4)，复核提交 [7e55396](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/7e553962937ff4849a0907b9d20bc53b148f76af)。下一断点第7.2节线性变换与矩阵。原稿不改，无新增零散文件。
+最新推进：赵礼峰《高等代数解题法》完成第7.2节线性变换与矩阵（8例31题，共39项）。累计169例402道编号习题共571项，544项按可见题意独立推导且未列为待核，27项待原页核验（新增7.2-18根向量次数定义矛盾、7.2-27化零矩阵阶数及底域条件不足）。覆盖20/27节（74.07%）。校正例6特征向量分母符号与例7不变子空间基归属，补严换基、循环基、根子空间、同时正交对角化、矩阵空间变换与实多项式化零条件。实际运行SymPy 240项精确断言全部通过；16组代表性显示公式与中文说明以ctexbook兼容类实际运行XeLaTeX两遍生成2页，日志无Overfull、Underfull、Missing character、Undefined control sequence或TeX错误，两页均目视检查。非正式ElegantBook全稿验收。正文提交 [b567936](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/b56793693595f7fb81f5ed10244460eeea1b9a56)，复核提交 [3d6f172](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/3d6f172159e791b21d2e68d80c110dff3cb3f4aa)。下一断点第7.3节特征值与特征向量的求法与证明。原稿不改，无新增零散文件。
+
+前轮记录：赵礼峰《高等代数解题法》完成第7.1节线性变换及其运算（7例10题，共17项）。累计161例371道编号习题共532项，507项按可见题意独立推导且未列为待核，25项历史待核保留。覆盖19/27节（70.37%）。修正交换子加法的矩阵误写，补全幂等变换和差及合成投影证明、像核判据、有限真子空间之并、局部幂零统一指数与核列稳定性；补充有限域反例及交像反例。同步修正主稿首页滞后的统计和第6.3-16题误写的像空间等式。实际独立执行SymPy 1053项精确断言全部通过（12个二阶幂等矩阵的144种有序配对576项、64种交换配对192项、40组整数矩阵280项、反例5项）。代表性公式和中文说明以ctexbook兼容类XeLaTeX双遍编译生成2页，日志无Overfull、Underfull、Missing character、Undefined control sequence或TeX错误，两页均目视检查。非正式ElegantBook全稿验收。GitHub Actions本轮第557、558次运行均失败；第558次已核实select任务失败、编译任务跳过，正式全稿尚未获得通过证据。正文提交 [4ceb202](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/4ceb202fdbc8dd34267e82cc7bb797715ca405b4)，复核提交 [7e55396](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/7e553962937ff4849a0907b9d20bc53b148f76af)。下一断点第7.2节线性变换与矩阵。原稿不改，无新增零散文件。
 
 前轮记录：赵礼峰《高等代数解题法》完成第6.3节「关于直和问题的证明」（6例16题，共22项），本书累计154例361道编号习题共515项，其中490项按可见题意独立推导且未列为待核，25项待原页核验。覆盖18/27节（66.67%）。补严直和五种等价判据、维数公式、互素多项式核分解、Fitting分解、幂等投影、多个两两正交幂等变换、正交变换不变子空间及秩判据。习题6.3-6、6.3-14按当前识别文本均为假命题，已给反例及条件性修正，列为待原页核验。实际执行SymPy 212项精确断言全部通过，其中7项补充核验错误命题反例、非唯一补空间及像核构造的边界情形；完整第6.3节片段以ctexbook兼容类XeLaTeX两遍编译生成9页，日志无Overfull、Underfull、Missing character、Undefined control sequence或TeX错误，中文可检索文本2311字、无替换字符，9页完成缩略总览及首末页目视检查。此为章节片段编译，非ElegantBook正式全稿验收。正文提交 [315a131](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/315a1317057e77b084c85fdd06f98df45ef5d95d)，记号修正 [6b096c7](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/6b096c7c261da431ffedc90063dbe6d60ca5d2c2)，质检摘要更新 [ff165d1](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/ff165d1577efcac9a64afd25bf4e28ebc6d6611b)，补充反例与边界核验 [76feaa8](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/76feaa841c15581aa3f210a104ad97f088fab2ae)，清理校勘说明 [756ef10](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/756ef102921560d081e05ee1c5a5a0a39a482423)。GitHub Actions工作流第552—556次运行均在select步骤失败、编译步骤跳过；重跑第552次仍失败。日志接口返回404，失败原因未能确认；本轮章节片段已在当前XeLaTeX环境独立完成两遍编译。下一断点第7章线性变换。原稿不改，无新增零散文件。
 
@@ -96,11 +98,11 @@ make zhang-check           # Zhang 挑战性习题专项验收
 
 前轮赵礼峰记录：赵礼峰《高等代数解题法》已完成第1章四节、第2章两节及第3章3.1—3.2节，共8/27=29.63%章节覆盖；累计70例141道编号习题共211项，202项按可见题意独立推导，9项待核（1.1-3、1.3-7、1.4-4、2.1-8、2.2-2、3.1-1、3.2-1、3.2-24、3.2-29）。第3.2节新增10例34题；例3.2-1按可见方程得相容条件2a+b-c-d=0，与原稿结论冲突；习题3.2-24可见右端符号下不存在同解参数；习题3.2-29补充n≥2限制并给出n=1反例。实际执行SymPy 56组精确复算，全部通过；第3.2节ctexbook兼容片段XeLaTeX两遍生成4页，日志无Overfull、Missing character、Undefined control sequence或TeX错误，并逐页检查；第2.2节片段5页也已两遍编译和视觉检查。提交 [4e49b69](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/4e49b6993f69c3c8986e5e46ee32d3344d67bf1a)。GitHub正式工作流已触发，但select任务失败、编译任务跳过，日志接口404，原因未明；正式ElegantBook全稿编译和PDF逐页终验未完成。下一断点第4章4.1节矩阵的运算。
 
-四册新增中文教辅当前队列（章节/专题覆盖只表示正文重构范围，不等于全书终审率；累计重构555项，其中529项已独立推导且未列为待核，26项待原页核验）：
+四册新增中文教辅当前队列（章节/专题覆盖只表示正文重构范围，不等于全书终审率；累计重构594项，其中566项已独立推导且未列为待核，28项待原页核验）：
 
 | 书目 | 已重构范围 | 逐题复审 | 兼容编译记录 | 下一步 |
 | --- | --- | ---: | --- | --- |
-| 赵礼峰《高等代数解题法》 | 19/27节（70.37%） | 532项中507项独立推导，25项待核 | 第7.1节代表性公式片段2页两遍通过；非全稿 | 第7.2节线性变换与矩阵 |
+| 赵礼峰《高等代数解题法》 | 20/27节（74.07%） | 571项中544项独立推导，27项待核 | 第7.2节16组公式片段2页两遍通过；非全稿 | 第7.3节特征值与特征向量的求法与证明 |
 | 钱吉林《高等代数题解精粹》第2版 | 1/26节（3.85%） | 第1.1节16项；15项按原题完成，1题题设待核 | ctexbook兼容构建11页，两遍通过 | 回核题7原页，续第1.2节 |
 | 刘洪星《考研高等代数辅导》 | 第1章“多项式概念与相等”专题 | 4例/4例完成 | ctexbook兼容构建7页，两遍通过 | 续本章下一专题 |
 | 徐仲等《高等代数考研教案》第3版 | 第1章1.3.1数域判定 | 3例/3例完成 | ctexbook兼容构建6页，两遍通过；标题页溢出已修复 | 续1.3.2一元多项式概念 |
