@@ -2815,221 +2815,81 @@ x\le M\le N-n+x.
 
 \subsection*{内容概要}
 
-1. 均方误差 设 \(\hat{\theta}\) 是 \(\theta\) 的一个估计（无偏的或有偏的），则称
+在平方损失及二阶矩有限时，均方误差满足 \(\operatorname{MSE}_\theta(T)=\operatorname{Var}_\theta(T)+(E_\theta T-g(\theta))^2\)。均方误差小并不意味着偏差和方差各自都小。若 \(T\) 在所有参数值均无偏，且其方差不超过任何其他有限方差无偏估计，则称为一致最小方差无偏估计（UMVUE）。
 
+正交准则：有限方差无偏估计 \(T\) 是UMVUE，当且仅当对每个有限方差、在所有参数值均满足 \(E_\theta H=0\) 的统计量 \(H\)，都有 \(\operatorname{Cov}_\theta(T,H)=0\)。必要性来自比较 \(T+aH\) 的方差并在 \(a=0\) 求导；充分性来自任意其他无偏估计可写作 \(T+H\)。
 
-\begin{equation*}
-\operatorname{MSE} (\hat {\theta}) = E (\hat {\theta} - \theta) ^ {2} = \operatorname{Var} (\hat {\theta}) + (E (\hat {\theta}) - \theta) ^ {2}
-\end{equation*}
+Rao--Blackwell定理：若 \(S\) 为充分统计量且 \(T\) 有有限二阶矩，则条件期望 \(E(T\mid S)\) 可选为不依赖未知参数的版本，保持期望且不增加方差。若 \(S\) 还完全，即任意可积函数 \(h\) 满足所有 \(\theta\) 下 \(E_\theta h(S)=0\) 时 \(h(S)=0\) 逐参数几乎处处成立，则由Lehmann--Scheffé定理，其无偏函数为唯一UMVUE。充分本身不保证完全。
 
+对固定支持的正则模型，单观测得分 \(U_\theta=\partial_\theta\ln p_\theta(X)\) 满足 \(E_\theta U_\theta=0\)，费希尔信息为
+\[
+I_1(\theta)=E_\theta(U_\theta^2).
+\]
+若二阶微分与积分可交换且相应期望存在，则 \(I_1(\theta)=-E_\theta(\partial_\theta^2\ln p_\theta(X))\)。独立同分布样本的总信息 \(I_n=nI_1\)。下表采用单观测信息；指数分布明确采用速率参数 \(\lambda\)，不是尺度。
 
-为 \(\hat{\theta}\) 的均方误差. 均方误差较小意味着: \(\hat{\theta}\) 不仅方差较小, 而且偏差 \((E(\hat{\theta}) - \theta)\) 也小, 所以均方误差是评价点估计的最一般标准.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+分布与参数 & 单观测信息\\
+\midrule
+Bernoulli \(p\) & \(1/[p(1-p)]\)\\
+Poisson \(\lambda\) & \(1/\lambda\)\\
+指数速率 \(\lambda\) & \(1/\lambda^2\)\\
+指数尺度 \(\theta\) & \(1/\theta^2\)\\
+正态均值 \(\mu\)，已知 \(v=\sigma^2\) & \(1/v\)\\
+正态方差 \(v\)，已知均值 & \(1/(2v^2)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+均值、方差均未知的正态模型对参数 \((\mu,v)\) 的单观测信息矩阵为 \(\operatorname{diag}(1/v,1/(2v^2))\)。
 
-- 使均方误差一致最小的估计量一般是不存在的,但两个估计的优劣可用均方误差评估;
-
-- 在无偏估计类中使均方误差最小就是使方差最小.
-
-2. 一致最小方差无偏估计 设 \(\hat{\theta}\) 是 \(\theta\) 的一个无偏估计, 如果对另外任意一个 \(\theta\) 的无偏估计 \(\tilde{\theta}\) , 在参数空间 \(\Theta = \{\theta\}\) 上都有
-
-
-\begin{equation*}
-\operatorname{Var} _ {\theta} (\hat {\theta}) \leqslant \operatorname{Var} _ {\theta} (\tilde {\theta}),
-\end{equation*}
-
-
-则称 \(\hat{\theta}\) 是 \(\theta\) 的一致最小方差无偏估计, 简记为 UMVUE.
-
-3. 判断准则 设 \(\hat{\theta} = \hat{\theta}(x_{1}, x_{2}, \cdots, x_{n})\) 是 \(\theta\) 的一个无偏估计， \(\operatorname{Var}(\hat{\theta}) < \infty\) . 如果对任意一个满足 \(E(\varphi(x_{1}, x_{2}, \cdots, x_{n})) = 0\) 和 \(\operatorname{Var}(\varphi(x_{2}, x_{2}, \cdots, x_{n})) < \infty\) 的 \(\varphi\) ，都有
-
-
-\begin{equation*}
-\operatorname{Cov} _ {\theta} (\hat {\theta}, \varphi) = 0, \quad \forall \theta \in \Theta ,
-\end{equation*}
-
-
-则 \(\hat{\theta}\) 是 \(\theta\) 的 UMVUE.
-
-4. 充分性原则
-
-- 任一参数 \(\theta\) 的UMVUE不一定存在，若存在，则它一定可表示为充分统计量的函数；
-
-- 若 \(\theta\) 的某个无偏估计 \(\hat{\theta}\) 不是充分统计量 \(T = T(x_{1}, x_{2}, \dots, x_{n})\) 的函数，则通过条件期望可以获得一个新的无偏估计 \(\tilde{\theta} = E(\hat{\theta} \mid T)\) ，且方差不超过原估计的方差；
-
-- 考虑 \(\theta\) 的估计时, 只需要在其充分统计量的函数中寻找即可, 该说法对所有统计推断都是正确的. 这便是充分性原则.
-
-5. 费希尔信息量 \(I(\theta)\) 设总体的概率函数 \(p(x; \theta), \theta \in \Theta\) 满足下列条件：
-
-(1) 参数空间 \(\Theta\) 是直线上的一个开区间；
-
-(2) 支撑 \(S = \{x : p(x; \theta) > 0\}\) 与 \(\theta\) 无关；
-
-(3) 导数 \(\frac{\partial}{\partial\theta}p(x;\theta)\) 对一切 \(\theta \in \Theta\) 都存在；
-
-(4) 对 \(p(x;\theta)\) ，积分与微分运算可交换次序，即
-
-
-\begin{equation*}
-\frac {\partial}{\partial \theta} \int_ {- \infty} ^ {\infty} p (x; \theta) \mathrm{d} x = \int_ {- \infty} ^ {\infty} \frac {\partial}{\partial \theta} p (x; \theta) \mathrm{d} x;
-\end{equation*}
-
-
-(5) 期望 \(I(\theta) = E\left[\frac{\partial}{\partial\theta}\ln p(x;\theta)\right]^2\) 存在，
-
-则称该期望 \(I(\theta)\) 为总体分布的费希尔信息量.
-
-若二阶导数对一切 \(\theta \in \Theta\) 都存在，则 \(I(\theta)\) 还可用下式计算
-
-
-\begin{equation*}
-I (\theta) = - E \left[ \frac {\partial^ {2}}{\partial \theta^ {2}} \ln p (x; \theta) \right].
-\end{equation*}
-
-
-6. 常用分布的费希尔信息量
-
-- 二点分布 \(b(1, p)\) 的费希尔信息量 \(I(p) = [p(1 - p)]^{-1}\) ;
-
-- 泊松分布 \(p(\lambda)\) 的费希尔信息量 \(I(\lambda) = \lambda^{-1}\) ;
-
-- 指数分布 \(Exp(\lambda)\) 的费希尔信息量 \(I(\lambda) = \lambda^2\) ;
-
-- 正态分布 \(N(\mu, 1)\) 的费希尔信息量 \(I(\mu) = 1\) ;
-
-- 正态分布 \(N(0, \sigma^2)\) 的费希尔信息量 \(I(\sigma^2) = \frac{1}{2\sigma^4}\) ;
-
-- 正态分布 \(N(\mu, \sigma^2)\) 的费希尔信息量（信息矩阵） \(I(\mu, \sigma^2) = \begin{pmatrix} 1 / \sigma^2 & 0 \\ 0 & 1 / (2\sigma^4) \end{pmatrix}\) .
-
-7. C-R 不等式 设 \(T = T(x_{1}, x_{2}, \cdots, x_{n})\) 是未知参数 \(g(\theta)\) 的一个无偏估计，若 \(g'(\theta) = \frac{\partial g(\theta)}{\partial \theta}\) 存在，则在费希尔信息量 \(I(\theta)\) 也存在的条件下有
-
-
-\begin{equation*}
-\operatorname{Var} (T) \geqslant \left[ g ^ {\prime} (\theta) \right] ^ {2} / (n I (\theta)).
-\end{equation*}
-
-
-上式称为克拉默－拉奥（C-R）不等式， \(\left[g^{\prime}(\theta)\right]^{2}/(nI(\theta))\) 称为 \(g(\theta)\) 的无偏估计的方差的 C-R 下界，简称 \(g(\theta)\) 的 C-R 下界。特别，对 \(\theta\) 的无偏估计 \(\hat{\theta}\) ，有 \(\mathrm{Var}(\hat{\theta})\geqslant(nI(\theta))^{-1}\) 。
-
-注： \(g(\theta)\) 的 C-R 下界并不是对任意参数函数 \(g(\theta)\) 的无偏估计的方差都可达到。但能达到 C-R 下界的 \(g(\theta)\) 的估计 \(T = T(x_{1}, x_{2}, \cdots, x_{n})\) 一定是 \(g(\theta)\) 的 UMVUE。方差达到 C-R 下界的无偏估计称为有效估计。
+若无偏估计 \(T\) 有有限方差，目标 \(g\) 可微，且可对 \(E_\theta T\) 在积分内求导，令样本得分 \(U_n=\sum_iU_\theta(X_i)\)，则 \(g'(\theta)=E_\theta(TU_n)=\operatorname{Cov}_\theta(T,U_n)\)。由Cauchy--Schwarz不等式，当 \(0<I_1(\theta)<\infty\) 时，
+\[
+\operatorname{Var}_\theta T\ge\frac{g'(\theta)^2}{nI_1(\theta)}.
+\]
+等号条件为 \(T-g(\theta)\) 与 \(U_n\) 几乎处处成比例。若在全部参数值达到该下界，则称为有效无偏估计，必为UMVUE；反之不必成立。参数相关支持、边界和多参数干扰参数问题需分别处理，不能直接套用标量正则下界。
 
 \subsection*{习题与解答6.4}
 
 1. 设总体概率函数是 \(p(x;\theta), x_1, x_2, \cdots, x_n\) 是其样本， \(T = T(x_1, x_2, \cdots, x_n)\) 是 \(\theta\) 的充分统计量，则对 \(g(\theta)\) 的任一估计 \(\hat{g}\) ，令 \(\tilde{g} = E(\hat{g} \mid T)\) ，证明： \(\text{MSE}(\tilde{g}) \leqslant \text{MSE}(\hat{g})\) . 这说明，在均方误差准则下，人们只需要考虑基于充分统计量的估计.
 
-证 我们将均方误差作如下分解
-
-
-\begin{equation*}
-\operatorname{MSE} (\hat {g}) = E (\hat {g} - g (\theta)) ^ {2} = E (\hat {g} - \tilde {g} + \tilde {g} - g (\theta)) ^ {2}
-\end{equation*}
-
-
-
-\begin{equation*}
-= E (\hat {g} - \tilde {g}) ^ {2} + \operatorname{MSE} (\tilde {g}) + 2 E [ (\hat {g} - \tilde {g}) (\tilde {g} - g (\theta)) ].
-\end{equation*}
-
-
-注意到 \(\tilde{g} = E(\hat{g}\mid T)\) ，这说明
-
-
-\begin{equation*}
-\begin{array}{r l} E \big [ (\hat {g} - \tilde {g}) | T \big ] & = E (\hat {g} | T) - E \big [ E (\hat {g} | T) | T \big ] \\ & = E (\hat {g} | T) - E (\hat {g} | T) = 0, \end{array}
-\end{equation*}
-
-
-于是
-
-
-\begin{equation*}
-\begin{array}{r l} E \big [ (\hat {g} - \tilde {g}) (\tilde {g} - g (\theta)) \big ] & = E \left\{E \big [ (\hat {g} - \tilde {g}) (\tilde {g} - g (\theta)) \mid T \big ] \right\} \\ & = E \left\{(\tilde {g} - g (\theta)) E \big [ (\hat {g} - \tilde {g}) \mid T \big ] \right\} = 0, \end{array}
-\end{equation*}
-
-
-因而 \(\mathrm{MSE}(\hat{g}) = E(\hat{g} - \tilde{g})^{2} + \mathrm{MSE}(\tilde{g}) \geqslant \mathrm{MSE}(\tilde{g})\) .
+\textbf{复审解答：} 假设估计量有有限二阶矩，充分性保证条件期望可选为不依赖未知参数的统计量版本。记 \(U=E_\theta(\hat g\mid T)\)。因 \(E_\theta(\hat g-U\mid T)=0\)，交叉项满足
+\[
+E_\theta[(\hat g-U)(U-g(\theta))]=0.
+\]
+展开平方即得正交分解
+\[
+E_\theta(\hat g-g(\theta))^2
+=E_\theta(\hat g-U)^2+E_\theta(U-g(\theta))^2.
+\]
+因此 \(U\) 的均方误差不大于原估计。等号当且仅当 \(\hat g=U\) 在该参数下几乎处处成立。此结论基于平方损失，不应无条件推广到任意非凸损失或任意决策问题。
 
 2. 设 \(T_{1}, T_{2}\) 分别是 \(\theta_{1}, \theta_{2}\) 的UMVUE, 证明: 对任意的 (非零) 常数 \(a, b, aT_{1} + bT_{2}\) 是 \(a\theta_{1} + b\theta_{2}\) 的UMVUE.
 
-证 由于 \(T_{1}, T_{2}\) 分别是 \(\theta_{1}, \theta_{2}\) 的UMVUE，故 \(E(T_{i}) = \theta_{i}\) ，且对任意一个 \(\phi(x)\) ，满足 \(E(\phi) = 0\) ，由判断准则知 \(\operatorname{Cov}(T_i, \phi) = 0, i = 1, 2\) ，于是
-
-
-\begin{equation*}
-\begin{array}{l} E (a T _ {1} + b T _ {2}) = a \theta_ {1} + b \theta_ {2}, \\ \operatorname{Cov} (a T _ {1} + b T _ {2}, \phi) = a \operatorname{Cov} (T _ {1}, \phi) + b \operatorname{Cov} (T _ {2}, \phi) = 0, \end{array}
-\end{equation*}
-
-
-因此 \(aT_{1} + bT_{2}\) 是 \(a\theta_{1} + b\theta_{2}\) 的UMVUE.
+\textbf{复审解答：} 以下估计均基于同一统计模型，且在各参数值有有限方差。任意零的无偏估计 \(H\) 满足 \(\operatorname{Cov}_\theta(T_i,H)=0\)（UMVUE的充要正交准则）。故 \(E_\theta(aT_1+bT_2)=a\theta_1+b\theta_2\)，且
+\[
+\operatorname{Cov}_\theta(aT_1+bT_2,H)
+=a\operatorname{Cov}_\theta(T_1,H)+b\operatorname{Cov}_\theta(T_2,H)=0.
+\]
+由同一准则，线性组合是对应目标的UMVUE；实际上 \(a,b\) 可为任意实常数，包括0。
 
 3. 设 \(T\) 是 \(g(\theta)\) 的 UMVUE, \(\hat{g}\) 是 \(g(\theta)\) 的无偏估计, 证明: 若 \(\operatorname{Var}(\hat{g}) < \infty\) , 则 \(\operatorname{Cov}(T, \hat{g}) \geqslant 0\) .
 
-证 因为 \(T\) 是 \(g(\theta)\) 的UMVUE, \(\hat{g}\) 是 \(g(\theta)\) 的无偏估计, 故其差 \(T - \hat{g}\) 是0的无偏估计, 即 \(E(T - \hat{g}) = 0\) , 且 \(\operatorname{Var}(T - \hat{g}) < \infty\) , 由判断准则知 \(\operatorname{Cov}(T, T - \hat{g}) = 0\) , 这说明
-
-
-\begin{equation*}
-\operatorname{Var} (T) - \operatorname{Cov} (T, \hat {g}) = 0,
-\end{equation*}
-
-
-即 \(\mathrm{Cov}(T,\hat{g})=\mathrm{Var}(T)\geqslant0.\) 
+\textbf{复审解答：} 令 \(H=\hat g-T\)，则 \(E_\theta H=0\) 且二阶矩有限。UMVUE的正交准则给出
+\[
+0=\operatorname{Cov}_\theta(T,H)
+=\operatorname{Cov}_\theta(T,\hat g)-\operatorname{Var}_\theta(T).
+\]
+故有更强的恒等式 \(\operatorname{Cov}_\theta(T,\hat g)=\operatorname{Var}_\theta(T)\ge0\)。
 
 4. 设总体 \(X \sim N(\mu, \sigma^{2}), x_{1}, x_{2}, \cdots, x_{n}\) 为样本，证明， \(\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_{i}, s^{2} = \frac{1}{n-1} \sum_{i=1}^{n} (x_{i} - \bar{x})^{2}\) 分别为 \(\mu, \sigma^{2}\) 的 UMVUE.
 
-证 大家知道: \(\bar{x},s^{2}\) 分别是 \(\mu,\sigma^{2}\) 的无偏估计,设 \(\varphi(x_{1},x_{2},\cdots,x_{n})\) 是0的任一无偏估计,则
-
-
-\begin{equation*}
-E (\varphi) = \int_ {- \infty} ^ {\infty} \dots \int_ {- \infty} ^ {\infty} \varphi \cdot \prod_ {i = 1} ^ {n} \frac {1}{\sqrt {2 \pi} \sigma} \exp \left\{- \frac {(x _ {i} - \mu) ^ {2}}{2 \sigma^ {2}} \right\} d x _ {1} \dots d x _ {n} = 0,
-\end{equation*}
-
-
-即
-
-
-\begin{equation*}
-\int_ {- \infty} ^ {\infty} \dots \int_ {- \infty} ^ {\infty} \varphi \cdot (2 \pi \sigma^ {2}) ^ {- \frac {n}{2}} \exp \left\{- \frac {1}{2 \sigma^ {2}} \sum_ {i = 1} ^ {n} x _ {i} ^ {2} + \frac {n \bar {x}}{\sigma^ {2}} \mu - \frac {n \mu^ {2}}{2 \sigma^ {2}} \right\} d x _ {1} \dots d x _ {n} = 0.\tag{①}
-\end{equation*}
-
-
-将 ① 式两端对 \(\mu\) 求导, 并注意到 \(E(\varphi) = 0\) , 有
-
-
-\begin{equation*}
-\int_ {- \infty} ^ {\infty} \dots \int_ {- \infty} ^ {\infty} \frac {n \bar {x}}{\sigma^ {2}} \varphi \cdot (2 \pi \sigma^ {2}) ^ {- \frac {n}{2}} \exp \left\{- \frac {1}{2 \sigma^ {2}} \sum_ {i = 1} ^ {n} x _ {i} ^ {2} + \frac {n \bar {x}}{\sigma^ {2}} \mu - \frac {n \mu^ {2}}{2 \sigma^ {2}} \right\} d x _ {1} \dots d x _ {n} = 0,\tag{②}
-\end{equation*}
-
-
-这说明 \(E\left(\frac{nx\varphi}{\sigma^2}\right) = 0\) ，即 \(E(\overline{x}\varphi) = 0\) ，于是 \(\operatorname{Cov}(\overline{x},\varphi) = E(\overline{x}\varphi) - E(\overline{x})E(\varphi) = 0\) ，从而 \(\overline{x}\) 是 \(\mu\) 的UMVUE.
-
-为证明 \(s^{2}\) 是 \(\sigma^{2}\) 的 UMVUE, 我们将②式的两端再对 \(\mu\) 求导, 得
-
-
-\begin{equation*}
-\int_ {- \infty} ^ {\infty} \dots \int_ {- \infty} ^ {\infty} \left(\frac {n \bar {x}}{\sigma^ {2}}\right) ^ {2} \varphi \cdot (2 \pi \sigma^ {2}) ^ {- \frac {n}{2}} \exp \left\{- \frac {1}{2 \sigma^ {2}} \sum_ {i = 1} ^ {n} x _ {i} ^ {2} + \frac {n \bar {x}}{\sigma^ {2}} \mu - \frac {n \mu^ {2}}{2 \sigma^ {2}} \right\} d x _ {1} \dots d x _ {n} -
-\end{equation*}
-
-
-
-\begin{equation*}
-\int_ {- \infty} ^ {\infty} \dots \int_ {- \infty} ^ {\infty} \frac {n \bar {x}}{\sigma^ {2}} \cdot \frac {n \mu}{\sigma^ {2}} \varphi \cdot (2 \pi \sigma^ {2}) ^ {- \frac {n}{2}} \exp \left\{- \frac {1}{2 \sigma^ {2}} \sum_ {i = 1} ^ {n} x _ {i} ^ {2} + \frac {n \bar {x}}{\sigma^ {2}} \mu - \frac {n \mu^ {2}}{2 \sigma^ {2}} \right\} d x _ {1} \dots d x _ {n} = 0,
-\end{equation*}
-
-
-由此可以得到 \(E(\overline{x}^2\varphi) = 0\) ，下一步，将①式两端对 \(\sigma^2\) 求导，略去几个前面已经指出积分为0的项，有
-
-
-\begin{equation*}
-\int_ {- \infty} ^ {\infty} \dots \int_ {- \infty} ^ {\infty} \sum_ {i = 1} ^ {n} x _ {i} ^ {2} \varphi \cdot (2 \pi \sigma^ {2}) ^ {- \frac {n}{2}} \exp \left\{- \frac {1}{2 \sigma^ {2}} \sum_ {i = 1} ^ {n} x _ {i} ^ {2} + \frac {n \bar {x}}{\sigma^ {2}} \mu - \frac {n \mu^ {2}}{2 \sigma^ {2}} \right\} d x _ {1} \dots d x _ {n} = 0.
-\end{equation*}
-
-
-这表明 \(E\left(\varphi \sum_{i=1}^{n} x_i^2\right) = 0\) ，由此可得到 \(E(s^2 \varphi) = 0\) ，因而
-
-
-\begin{equation*}
-\operatorname{Cov} \left(s ^ {2}, \varphi\right) = E \left(s ^ {2} \varphi\right) - E \left(s ^ {2}\right) E (\varphi) = 0,
-\end{equation*}
-
-
-这就证明了 \(s^{2}\) 是 \(\sigma^{2}\) 的 UMVUE.
+\textbf{复审解答：} 假定 \(n\ge2,\sigma^2>0\)。正态样本联合密度可写为
+\[
+h(x)\exp\left\{\frac{\mu}{\sigma^2}\sum_i x_i
+-\frac{1}{2\sigma^2}\sum_i x_i^2-A(\mu,\sigma^2)\right\}.
+\]
+因此 \(T=(\sum_iX_i,\sum_iX_i^2)\) 充分。自然参数 \((\mu/\sigma^2,-1/(2\sigma^2))\) 遍历开集 \(\mathbb R\times(-\infty,0)\)，由满秩自然指数族的完全性定理，\(T\) 完全。样本均值和样本方差均为 \(T\) 的函数，且 \(E\bar X=\mu,\ E S^2=\sigma^2\)，二阶矩有限。因此由Lehmann--Scheffé定理，二者分别为 \(\mu,\sigma^2\) 的唯一（逐参数几乎处处）UMVUE。若 \(n=1\)，样本方差公式无定义。
 
 5. 设总体 \(p(x; \theta)\) 的费希尔信息量存在, 若二阶导数 \(\frac{\partial^2}{\partial \theta^2} p(x; \theta)\) 对一切的 \(\theta \in \Theta\) 存在, 证明费希尔信息量
 
@@ -3038,24 +2898,16 @@ E (\varphi) = \int_ {- \infty} ^ {\infty} \dots \int_ {- \infty} ^ {\infty} \var
 I (\theta) = - E \left(\frac {\partial^ {2}}{\partial \theta^ {2}} \ln p (x; \theta)\right).
 \end{equation*}
 
-
-证 记 \(S_{\theta} = \frac{\partial\ln p(x;\theta)}{\partial\theta}\) ，则
-
-
-\begin{equation*}
-\begin{array}{r l} E (S _ {\theta}) & = \int_ {- \infty} ^ {\infty} \frac {1}{p (x ; \theta)} \cdot \frac {\partial p (x ; \theta)}{\partial \theta} \cdot p (x; \theta) \mathrm{d} x \\ & = \int_ {- \infty} ^ {\infty} \frac {\partial p (x ; \theta)}{\partial \theta} \mathrm{d} x = \frac {\partial}{\partial \theta} \int_ {- \infty} ^ {\infty} p (x; \theta) \mathrm{d} x = 0, \end{array}
-\end{equation*}
-
-
-所以 \(\frac{\partial E(S_{\theta})}{\partial\theta} = 0.\) 另一方面，
-
-
-\begin{equation*}
-\begin{array}{r l} \frac {\partial E (S _ {\theta})}{\partial \theta} & = \frac {\partial}{\partial \theta} \int_ {- \infty} ^ {\infty} S _ {\theta} p (x; \theta) \mathrm{d} x = \int_ {- \infty} ^ {\infty} \frac {\partial}{\partial \theta} (S _ {\theta} \cdot p (x; \theta)) \mathrm{d} x \\ & = \int_ {- \infty} ^ {\infty} \left(\frac {\partial S _ {\theta}}{\partial \theta} \cdot p (x; \theta) + S _ {\theta} \cdot \frac {\partial p (x ; \theta)}{\partial \theta}\right) \mathrm{d} x \\ & = \int_ {- \infty} ^ {\infty} \frac {\partial^ {2} \ln p (x ; \theta)}{\partial \theta^ {2}} \cdot p (x; \theta) \mathrm{d} x + \int_ {- \infty} ^ {\infty} \left(\frac {\partial \ln p (x ; \theta)}{\partial \theta}\right) ^ {2} \cdot p (x; \theta) \mathrm{d} x \\ & = E \left(\frac {\partial^ {2} \ln p (x ; \theta)}{\partial \theta^ {2}}\right) + E (S _ {\theta} ^ {2}) \\ & = E \left(\frac {\partial^ {2} \ln p (x ; \theta)}{\partial \theta^ {2}}\right) + I (\theta). \end{array}
-\end{equation*}
-
-
-这就证明了 \(I(\theta) = -E\left(\frac{\partial^2\ln p(x;\theta)}{\partial\theta^2}\right)\) 
+\textbf{复审解答：} 仅有二阶导数存在并不足够；另假定固定支持、二次微分可与积分交换、各项可积。记单观测得分 \(U_\theta=\partial_\theta\ln p_\theta(X)\)。由归一化，
+\[
+E_\theta U_\theta=\int \partial_\theta p_\theta\,d\nu=0.
+\]
+又有 \(\partial_\theta^2p_\theta=p_\theta[U_\theta^2+\partial_\theta^2\ln p_\theta]\)。积分并交换二阶微分，得
+\[
+0=\partial_\theta^2\int p_\theta\,d\nu
+=I(\theta)+E_\theta[\partial_\theta^2\ln p_\theta(X)].
+\]
+因此所求等式成立。离散模型将积分替换为求和；参数相关支持等非正则情形不能直接套用。
 
 6. 设总体密度函数为 \(p(x;\theta)=\theta x^{\theta-1},0<x<1,\theta>0,x_{1},x_{2},\cdots,x_{n}\) 是样本.
 
@@ -3063,335 +2915,80 @@ I (\theta) = - E \left(\frac {\partial^ {2}}{\partial \theta^ {2}} \ln p (x; \th
 
 (2) 求 \(g(\theta)\) 的有效估计.
 
-解（1）似然函数为 \(L(\theta) = \prod_{i=1}^{n}\theta x_i^{\theta -1}\) ，对数似然函数为
+\textbf{复审解答：} 令 \(Y_i=-\ln X_i\)。由 \(P(Y_i>y)=e^{-\theta y}\)（\(y\ge0\)），知 \(Y_i\sim Exp(\theta)\)，其中 \(\theta\) 为速率。
 
+（1）对数似然在 \(\theta>0\) 上严格凹，导数 \(n/\theta-\sum_iY_i\) 在 \(\hat\theta=n/\sum_iY_i\) 处变号，故由MLE不变性，
+\[
+\widehat{g(\theta)}=\frac1n\sum_iY_i=-\frac1n\sum_i\ln X_i.
+\]
 
-\begin{equation*}
-\ln L (\theta) = n \ln \theta + (\theta - 1) \sum_ {i = 1} ^ {n} \ln x _ {i} = - n \ln g (\theta) + \left(\frac {1}{g (\theta)} - 1\right) \sum_ {i = 1} ^ {n} \ln x _ {i}.
-\end{equation*}
-
-
-将对数似然函数求导并令其为0,得似然方程
-
-
-\begin{equation*}
-\frac {\partial \ln L (\theta)}{\partial g (\theta)} = - \frac {n}{g (\theta)} - \frac {1}{g ^ {2} (\theta)} \sum_ {i = 1} ^ {n} \ln x _ {i} = 0,
-\end{equation*}
-
-
-解之得 \(\hat{g} (\theta) = -\frac{1}{n}\sum_{i = 1}^{n}\ln x_i.\) 
-
-(2) 令 \(Y = -\ln X\) ，则
-
-
-\begin{equation*}
-P (Y <   y) = P (- \ln X <   y) = P (X > \mathrm{e} ^ {- y}) = \int_ {\mathrm{e} ^ {- y}} ^ {1} \theta x ^ {\theta - 1} \mathrm{d} x = 1 - \mathrm{e} ^ {- \theta y},
-\end{equation*}
-
-
-因此 \(Y \sim Exp(\theta) = Ga(1, \theta)\) ，从而有 \(\hat{g}(\theta) \sim Ga(n, n\theta)\) ，于是
-
-
-\begin{equation*}
-E (\hat {g}) = \frac {n}{n \theta} = \frac {1}{\theta} = g (\theta), \quad \operatorname{Var} (\hat {g}) = \frac {n}{(n \theta) ^ {2}} = \frac {1}{n \theta^ {2}}.
-\end{equation*}
-
-
-为求有效估计,需求出 \(\theta\) 的费希尔信息量,注意到, \(\ln p(x,\theta)=\ln\theta+(\theta-1)\ln x\) \(\frac{\partial\ln p(x,\theta)}{\partial\theta}=\frac{1}{\theta}+\ln x,\frac{\partial^{2}\ln p(x,\theta)}{\partial\theta^{2}}=-\frac{1}{\theta^{2}}\) ,于是
-
-
-\begin{equation*}
-I (\theta) = - E \left(\frac {\partial^ {2}}{\partial \theta^ {2}} \ln p (x; \theta)\right) = \frac {1}{\theta^ {2}}.
-\end{equation*}
-
-
-而 \(g^{\prime}(\theta) = -\theta^{-2}\) ，于是 \(g(\theta)\) 的任一无偏估计的C-R下界为 \(\frac{[g'(\theta)]^2}{nI(\theta)} = \frac{1}{n\theta^2}\) ，从而 \(\hat{g} (\theta) = -\frac{1}{n}\sum_{i = 1}^{n}\ln x_{i}\) 是 \(g(\theta)\) 的无偏估计，且方差达到了C-R下界，所以 \(\hat{g} (\theta) = -\frac{1}{n}\sum_{i = 1}^{n}\ln x_{i}\) 是 \(g(\theta)\) 的有效估计.
+（2）\(E\bar Y=1/\theta\)，\(\operatorname{Var}\bar Y=1/(n\theta^2)\)。单观测得分为 \(1/\theta-Y\)，故 \(I(\theta)=1/\theta^2\)。对 \(g'(\theta)=-1/\theta^2\)，C--R下界为 \(1/(n\theta^2)\)，恰为 \(\bar Y\) 的方差，因此它有效且是UMVUE。
 
 7. 设总体密度函数为 \(p(x; \theta) = \frac{2\theta}{x^3} \mathrm{e}^{-\theta / x^2}, x > 0, \theta > 0\) ，求 \(\theta\) 的费希尔信息量 \(I(\theta)\) .
 
-解 对数密度函数为 \(\ln p(x;\theta) = \ln 2 + \ln \theta -3\ln x - \theta /x^2\) ，于是
-
-
-\begin{equation*}
-\frac {\partial \ln p (x ; \theta)}{\partial \theta} = \frac {1}{\theta} - \frac {1}{x ^ {2}}, \quad \frac {\partial^ {2} \ln p (x ; \theta)}{\partial \theta^ {2}} = - \frac {1}{\theta^ {2}},
-\end{equation*}
-
-
-由此给出 \(I(\theta) = -E\left(\frac{\partial^2\ln p(x;\theta)}{\partial\theta^2}\right) = \frac{1}{\theta^2}.\) 
+\textbf{复审解答：} 作变换 \(Y=X^{-2}\)。由逆变换 \(x=y^{-1/2}\) 的Jacobian，\(Y\) 的密度为 \(\theta e^{-\theta y}\)（\(y>0\)）。故单观测得分
+\[
+U_\theta=\frac1\theta-\frac1{X^2}=\frac1\theta-Y.
+\]
+其期望为0、方差为 \(1/\theta^2\)，所以 \(I(\theta)=1/\theta^2\)。样本量为 \(n\) 时总信息为 \(n/\theta^2\)。
 
 8. 设总体密度函数为 \(p(x; \theta) = \theta c^{\theta} x^{-(\theta + 1)}, x > c, c > 0\) 已知， \(\theta > 0\) ，求 \(\theta\) 的费希尔信息量 \(I(\theta)\) .
 
-解 对数密度函数为
-
-
-\begin{equation*}
-\ln p (x; \theta) = \ln \theta + \theta \ln c - (\theta + 1) \ln x,
-\end{equation*}
-
-
-将上式对 \(\theta\) 求导，得到 \(\frac{\partial\ln p(x;\theta)}{\partial\theta} = \frac{1}{\theta} +\ln c - \ln x,\) 二阶导函数为 \(\frac{\partial^2\ln p(x;\theta)}{\partial\theta^2} = -\frac{1}{\theta^2},\) 于是
-
-
-\begin{equation*}
-I (\theta) = - E \left(\frac {\partial^ {2} \ln p (x ; \theta)}{\partial \theta^ {2}}\right) = \frac {1}{\theta^ {2}}.
-\end{equation*}
-
+\textbf{复审解答：} 令 \(Y=\ln(X/c)>0\)，由Pareto尾概率 \(P(X>x)=(c/x)^\theta\) 得 \(P(Y>y)=e^{-\theta y}\)。因此 \(Y\sim Exp(\theta)\)。对数密度关于 \(\theta\) 的得分为 \(1/\theta-Y\)，从而
+\[
+I(\theta)=E_\theta[(1/\theta-Y)^2]=1/\theta^2.
+\]
+这里阈值 \(c\) 已知，支持不随未知 \(\theta\) 变化。
 
 9. 设总体分布列为 \(P(X=x)=(x-1)\theta^{2}(1-\theta)^{x-2}, x=2,3,\cdots,0<\theta<1\) ，求 \(\theta\) 的费希尔信息量 \(I(\theta)\) .
 
-解 对数分布列为
-
-
-\begin{equation*}
-\ln P (X = x) = \ln (x - 1) + 2 \ln \theta + (x - 2) \ln (1 - \theta).
-\end{equation*}
-
-
-求一、二阶导数，有
-
-
-\begin{equation*}
-\frac {\partial \ln P (X = x)}{\partial \theta} = \frac {2}{\theta} - \frac {x - 2}{1 - \theta}, \quad \frac {\partial^ {2} \ln P (X = x)}{\partial \theta^ {2}} = - \frac {2}{\theta^ {2}} - \frac {x - 2}{(1 - \theta) ^ {2}}.
-\end{equation*}
-
-
-在本章6.2节第3题中，我们已经算得 \(E(x) = \frac{2}{\theta}\) ，于是
-
-
-\begin{equation*}
-I (\theta) = - E \left(\frac {\partial^ {2} \ln P (X = x)}{\partial \theta^ {2}}\right) = \frac {2}{\theta^ {2}} + \frac {E (x) - 2}{(1 - \theta) ^ {2}} = \frac {2}{\theta^ {2} (1 - \theta)}.
-\end{equation*}
-
+\textbf{复审解答：} 该分布为第二次成功所需试验次数。故 \(E X=2/\theta\)。单观测对数概率的二阶导数为
+\[
+\partial_\theta^2\ln p_\theta(X)
+=-\frac2{\theta^2}-\frac{X-2}{(1-\theta)^2}.
+\]
+在 \(0<\theta<1\) 的任意紧子区间，可用几何衰减支配各阶求和，因而信息恒等式适用。取负期望，
+\[
+I(\theta)=\frac2{\theta^2}+\frac{2/\theta-2}{(1-\theta)^2}
+=\frac2{\theta^2(1-\theta)}.
+\]
 
 10. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 是来自 \(Ga(\alpha, \lambda)\) 的样本, \(\alpha > 0\) 已知, 试证明, \(\bar{x}/\alpha\) 是 \(g(\lambda) = 1/\lambda\) 的有效估计, 从而也是 UMVUE.
 
-解 总体 \(Ga(\alpha, \lambda)\) 的密度函数为 \(p(x; \lambda) = \frac{\lambda^{\alpha}}{\Gamma(\alpha)} x^{\alpha - 1} e^{-\lambda x}, x > 0\) ，于是
-
-
-\begin{equation*}
-\begin{array}{r l} & {\ln p (x; \lambda) = \alpha \ln \lambda - \ln \Gamma (\alpha) + (\alpha - 1) \ln x - \lambda x,} \\ & {\frac {\partial \ln p (x ; \lambda)}{\partial \lambda} = \frac {\alpha}{\lambda} - x, \quad \frac {\partial^ {2} \ln p (x ; \lambda)}{\partial \lambda^ {2}} = - \frac {\alpha}{\lambda^ {2}},} \end{array}
-\end{equation*}
-
-
-所以 \(\lambda\) 的费希尔信息量为 \(I(\lambda) = \frac{\alpha}{\lambda^2}\) ，这就是说 \(g(\lambda) = \frac{1}{\lambda}\) 的任一无偏估计的C-R下界为
-
-
-\begin{equation*}
-\frac {\left(g ^ {\prime} (\lambda)\right) ^ {2}}{n I (\lambda)} = \frac {1}{n \alpha \lambda^ {2}}.
-\end{equation*}
-
-
-又
-
-
-\begin{equation*}
-E \left(\frac {\bar {x}}{\alpha}\right) = \frac {1}{\alpha} \cdot \frac {\alpha}{\lambda} = \frac {1}{\lambda}, \quad \operatorname{Var} \left(\frac {\bar {x}}{\alpha}\right) = \frac {1}{\alpha^ {2}} \cdot \frac {1}{n} \cdot \frac {\alpha}{\lambda^ {2}} = \frac {1}{n \alpha \lambda^ {2}}.
-\end{equation*}
-
-
-这就证明了 \(\overline{x}/\alpha\) 是 \(g(\lambda)=1/\lambda\) 的有效估计,从而也是 UMVUE.
+\textbf{复审解答：} 采用Gamma形状--速率参数 \(\alpha,\lambda>0\)，其中 \(\alpha\) 已知。单观测得分为 \(\alpha/\lambda-X\)，方差为 \(\alpha/\lambda^2\)，即 \(I(\lambda)=\alpha/\lambda^2\)。由于
+\[
+E(\bar X/\alpha)=1/\lambda,\qquad
+\operatorname{Var}(\bar X/\alpha)=1/(n\alpha\lambda^2),
+\]
+而目标 \(g(\lambda)=1/\lambda\) 的C--R下界为 \((-\lambda^{-2})^2/(nI(\lambda))=1/(n\alpha\lambda^2)\)，故 \(\bar X/\alpha\) 达到下界，为有效无偏估计及UMVUE。
 
 11. 设 \(x_{1}, x_{2}, \cdots, x_{m}\) i. i. d. \(\sim N(a, \sigma^{2}), y_{1}, y_{2}, \cdots, y_{n}\) i. i. d. \(\sim N(a, 2\sigma^{2})\) ，求 a 和 \(\sigma^{2}\) 的 UMVUE.
 
-解 直观上, 可考虑 \(\bar{x}\) 和 \(\bar{y}\) 的凸线性组合 \(\hat{a}_{l}=l\bar{x}+(1-l)\bar{y}\) , 易知 \(\hat{a}_{l}\) 为 a 的无偏估计, 且当 \(l=\frac{2m}{2m+n}\) 时, \(\mathrm{Var}(\hat{a}_{l})\) 达到最小. 下证 \(\hat{a}=\frac{2m\bar{x}+n\bar{y}}{2m+n}\) 为 a 的 UMVUE.
-
-\((x_{1},x_{2},\cdots,x_{m},y_{1},y_{2},\cdots,y_{n})\) 的联合密度函数为
-
-
-\begin{equation*}
-\begin{array}{l} p \left(x _ {1}, x _ {2}, \dots , x _ {m}, y _ {1}, y _ {2}, \dots , y _ {n}, a, \sigma^ {2}\right) \\ = \left(\frac {1}{\sqrt {2 \pi} \sigma}\right) ^ {m + n} 2 ^ {- \frac {n}{2}} \exp \left\{- \sum_ {i = 1} ^ {m} \frac {\left(x _ {i} - a\right) ^ {2}}{2 \sigma^ {2}} - \sum_ {i = 1} ^ {n} \frac {\left(y _ {i} - a\right) ^ {2}}{4 \sigma^ {2}} \right\} \end{array}
-\end{equation*}
-
-
-
-\begin{equation*}
-= \left(\frac {1}{\sqrt {2 \pi} \sigma}\right) ^ {m + n} 2 ^ {- \frac {n}{2}} \exp \left\{- \frac {1}{2 \sigma^ {2}} \left(\sum_ {i = 1} ^ {m} x _ {i} ^ {2} + \frac {1}{2} \sum_ {i = 1} ^ {n} y _ {i} ^ {2}\right) + \frac {\left(m \bar {x} + \frac {1}{2} n \bar {y}\right)}{\sigma^ {2}} a - \frac {\left(m + \frac {1}{2} n\right)}{2 \sigma^ {2}} a ^ {2} \right\},
-\end{equation*}
-
-
-设 \(\varphi(x_{1},x_{2},\cdots,x_{n})\) 是 0 的任一无偏估计，则
-
-
-\begin{equation*}
-E (\varphi) = \int_ {- \infty} ^ {\infty} \dots \int_ {- \infty} ^ {\infty} \varphi \cdot p (x _ {1}, \dots , x _ {m}, y _ {1}, \dots , y _ {n}, a, \sigma^ {2}) d x _ {1} \dots d x _ {m} d y _ {1} \dots d y _ {n} = 0,
-\end{equation*}
-
-
-即
-
-
-\begin{equation*}
-\int_ {- \infty} ^ {\infty} \dots \int_ {- \infty} ^ {\infty} \varphi \cdot \left(\frac {1}{\sqrt {2 \pi} \sigma}\right) ^ {m + n} 2 ^ {- \frac {n}{2}} \exp \left\{- \frac {1}{2 \sigma^ {2}} \left(\sum_ {i = 1} ^ {m} x _ {i} ^ {2} + \frac {1}{2} \sum_ {i = 1} ^ {n} y _ {i} ^ {2}\right) + \right.
-\end{equation*}
-
-
-
-\begin{equation*}
-\left. \frac {\left(m \bar {x} + \frac {1}{2} n \bar {y}\right)}{\sigma^ {2}} a - \frac {\left(m + \frac {1}{2} n\right)}{2 \sigma^ {2}} a ^ {2} \right\} d x _ {1} \dots d x _ {m} d y _ {1} \dots d y _ {n} = 0,\tag{①}
-\end{equation*}
-
-
-将 ① 式两端对 a 求导, 并注意到 \(E(\varphi) = 0\) , 有
-
-
-\begin{equation*}
-\int_ {- \infty} ^ {\infty} \dots \int_ {- \infty} ^ {\infty} \frac {(m \bar {x} + \frac {1}{2} n \bar {y})}{\sigma^ {2}} \varphi \cdot \left(\frac {1}{\sqrt {2 \pi} \sigma}\right) ^ {m + n} 2 ^ {- \frac {n}{2}} \exp \left\{- \frac {1}{2 \sigma^ {2}} \left(\sum_ {i = 1} ^ {m} x _ {i} ^ {2} + \frac {1}{2} \sum_ {i = 1} ^ {n} y _ {i} ^ {2}\right) + \right.
-\end{equation*}
-
-
-
-\begin{equation*}
-\left. \frac {\left(m \bar {x} + \frac {1}{2} n \bar {y}\right)}{\sigma^ {2}} a - \frac {\left(m + \frac {1}{2} n\right)}{2 \sigma^ {2}} a ^ {2} \right\} d x _ {1} \dots d x _ {m} d y _ {1} \dots d y _ {n} = 0,\tag{②}
-\end{equation*}
-
-
-这说明 \(E\left(\frac{\left(m\overline{x} + \frac{1}{2}n\overline{y}\right)\varphi}{\sigma^2}\right) = 0\) ，即 \(E\left(\left(m\overline{x} + \frac{1}{2}n\overline{y}\right)\varphi\right) = 0.\) 
-
-于是
-
-
-\begin{equation*}
-\operatorname{Cov} \left(m \bar {x} + \frac {1}{2} n \bar {y}, \varphi\right) = E \left(\left(m \bar {x} + \frac {1}{2} n \bar {y}\right) \varphi\right) - E \left(m \bar {x} + \frac {1}{2} n \bar {y}\right) \cdot E (\varphi) = 0,
-\end{equation*}
-
-
-从而 \(\hat{a} = \frac{2m\overline{x} + n\overline{y}}{2m + n}\) 是 \(a\) 的UMVUE.
-
-我们将 ② 式的两端再对 a 求导, 得
-
-
-\begin{equation*}
-\int_ {- \infty} ^ {\infty} \dots \int_ {- \infty} ^ {\infty} \left(\frac {\left(m \bar {x} + \frac {1}{2} n \bar {y}\right) ^ {2}}{\sigma^ {4}} - \frac {\left(m + \frac {1}{2} n\right)}{\sigma^ {2}} \frac {\left(m \bar {x} + \frac {1}{2} n \bar {y}\right)}{\sigma^ {2}} a\right) \varphi .
-\end{equation*}
-
-
-
-\begin{equation*}
-\left(\frac {1}{\sqrt {2 \pi} \sigma}\right) ^ {m + n} 2 ^ {- \frac {n}{2}} \exp \left\{- \frac {1}{2 \sigma^ {2}} \left(\sum_ {i = 1} ^ {m} x _ {i} ^ {2} + \frac {1}{2} \sum_ {i = 1} ^ {n} y _ {i} ^ {2}\right) + \right.
-\end{equation*}
-
-
-
-\begin{equation*}
-\left. \frac {\left(m \bar {x} + \frac {1}{2} n \bar {y}\right)}{\sigma^ {2}} a - \frac {\left(m + \frac {1}{2} n\right)}{2 \sigma^ {2}} a ^ {2} \right\} d x _ {1} \dots d x _ {m} d y _ {1} \dots d y _ {n} = 0.
-\end{equation*}
-
-
-由此可以得到 \(E\left((m\overline{x} + \frac{1}{2} n\overline{y})^2\varphi\right) = 0\) ，下一步，将①式两端对 \(\sigma^2\) 求导，略去几个前面已经指出积分为0的项，有
-
-
-\begin{equation*}
-\int_ {- \infty} ^ {\infty} \dots \int_ {- \infty} ^ {\infty} \left(\sum_ {i = 1} ^ {m} x _ {i} ^ {2} + \frac {1}{2} \sum_ {i = 1} ^ {n} y _ {i} ^ {2}\right) \varphi \cdot \left(\frac {1}{\sqrt {2 \pi} \sigma}\right) ^ {m + n} 2 ^ {- \frac {n}{2}} \exp \left\{- \frac {1}{2 \sigma^ {2}} \left(\sum_ {i = 1} ^ {m} x _ {i} ^ {2} + \frac {1}{2} \sum_ {i = 1} ^ {n} y _ {i} ^ {2}\right) + \right.
-\end{equation*}
-
-
-
-\begin{equation*}
-\frac {\left(m \bar {x} + \frac {1}{2} n \bar {y}\right)}{\sigma^ {2}} a - \frac {\left(m + \frac {1}{2} n\right)}{2 \sigma^ {2}} a ^ {2} \Bigg \} d x _ {1} \dots d x _ {m} d y _ {1} \dots d y _ {n} = 0.
-\end{equation*}
-
-
-这表明 \(E\left(\varphi \cdot \left(\sum_{i=1}^{m} x_i^2 + \frac{1}{2} \sum_{i=1}^{n} y_i^2\right)\right) = 0.\) 
-
-记
-
-
-\begin{equation*}
-T = \sum_ {i = 1} ^ {m} x _ {i} ^ {2} + \frac {1}{2} \sum_ {i = 1} ^ {n} y _ {i} ^ {2} - \frac {\left(m \bar {x} + \frac {1}{2} n \bar {y}\right) ^ {2}}{m + \frac {1}{2} n},
-\end{equation*}
-
-
-由此可得到 \(E(T\varphi)=0\) ，因而 \(\mathrm{Cov}(T,\varphi)=0\) 。
-
-由于
-
-
-\begin{equation*}
-E \left(\sum_ {i = 1} ^ {m} x _ {i} ^ {2} + \frac {1}{2} \sum_ {i = 1} ^ {n} y _ {i} ^ {2}\right) = \left(m + \frac {1}{2} n\right) a ^ {2} + (m + n) \sigma^ {2},
-\end{equation*}
-
-
-
-\begin{equation*}
-E \left(m \bar {x} + \frac {1}{2} n \bar {y}\right) ^ {2} = \left(m + \frac {1}{2} n\right) ^ {2} a ^ {2} + \left(m + \frac {1}{2} n\right) \sigma^ {2},
-\end{equation*}
-
-
-所以，
-
-
-\begin{equation*}
-E (T) = \left(m + \frac {1}{2} n\right) a ^ {2} + (m + n) \sigma^ {2} - \left(m + \frac {1}{2} n\right) a ^ {2} - \sigma^ {2} = (m + n - 1) \sigma^ {2},
-\end{equation*}
-
-
-故 \((m+n-1)^{-1}T\) 是 \(\sigma^{2}\) 的UMVUE.
-
-注意,这里 \(\sigma^{2}\) 的估计不能是 \(s_{x}^{2}\) 和 \(s_{y}^{2}\) 的凸组合,为什么?留给读者思考.
+\textbf{复审解答：} 补充两组样本彼此独立的条件。记 \(d=m+n\ge2,\ W=m+n/2,\ A=\sum_iX_i+\tfrac12\sum_jY_j,\ B=\sum_iX_i^2+\tfrac12\sum_jY_j^2\)。联合密度的自然统计量为 \((A,B)\)，自然参数 \((a/\sigma^2,-1/(2\sigma^2))\) 遍历二维开集，故它完全充分。
+
+由独立性 \(EA=Wa,\ \operatorname{Var}A=W\sigma^2\)，所以 \(\hat a=A/W=(2m\bar X+n\bar Y)/(2m+n)\) 无偏。再由 \(EB=Wa^2+d\sigma^2\)，
+\[
+E(B-A^2/W)=(d-1)\sigma^2.
+\]
+因此
+\[
+\hat\sigma^2=\frac{B-A^2/W}{m+n-1}.
+\]
+二者都是完全充分统计量的无偏函数，故均为UMVUE。
+
+进一步，将观测向量变为 \((X_i,Y_j/\sqrt2)\)，其协方差矩阵为 \(\sigma^2 I_d\)，均值向量为 \(a(1,\ldots,1,1/\sqrt2,\ldots,1/\sqrt2)\)。对该方向作正交投影，残差平方和为 \(B-A^2/W\)，所以除以 \(\sigma^2\) 服从 \(\chi^2(d-1)\)。组内方差加权只能利用 \(d-2\) 个自由度（两组均至少2个观测时），遗漏共同均值约束产生的组间信息；其最优无偏线性组合仍不及上述估计。
 
 12. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) i. i. d. \(\sim N(\mu, 1)\) ，求 \(\mu^{2}\) 的 UMVUE. 证明此 UMVUE 达不到 C-R 不等式的下界，即它不是有效估计.
 
-解 设 \(\varphi(x_{1},x_{2},\cdots,x_{n})\) 是 0 的任一无偏估计，则
-
-
-\begin{equation*}
-E (\varphi) = \int_ {- \infty} ^ {\infty} \dots \int_ {- \infty} ^ {\infty} \varphi \cdot \prod_ {i = 1} ^ {n} \frac {1}{\sqrt {2 \pi}} \exp \left\{- \frac {(x _ {i} - \mu) ^ {2}}{2} \right\} d x _ {1} \dots d x _ {n} = 0,
-\end{equation*}
-
-
-即
-
-
-\begin{equation*}
-\int_ {- \infty} ^ {\infty} \dots \int_ {- \infty} ^ {\infty} \varphi \cdot (2 \pi) ^ {- \frac {n}{2}} \exp \left\{- \frac {1}{2} \sum_ {i = 1} ^ {n} x _ {i} ^ {2} + n \bar {x} \mu - \frac {n \mu^ {2}}{2} \right\} d x _ {1} \dots d x _ {n} = 0.\tag{①}
-\end{equation*}
-
-
-将 ① 式两端对 \(\mu\) 求导, 并注意到 \(E(\varphi)=0\) , 有
-
-
-\begin{equation*}
-\int_ {- \infty} ^ {\infty} \dots \int_ {- \infty} ^ {\infty} n \bar {x} \varphi \cdot (2 \pi) ^ {- \frac {n}{2}} \exp \left\{- \frac {1}{2} \sum_ {i = 1} ^ {n} x _ {i} ^ {2} + n \bar {x} \mu - \frac {n \mu^ {2}}{2} \right\} d x _ {1} \dots d x _ {n} = 0.\tag{②}
-\end{equation*}
-
-
-这说明 \(E(n\overline{x}\varphi) = 0\) ，即 \(E(\overline{x}\varphi) = 0.\) 
-
-我们将 ② 式的两端再对 \(\mu\) 求导, 得
-
-
-\begin{equation*}
-\int_ {- \infty} ^ {\infty} \dots \int_ {- \infty} ^ {\infty} (n \bar {x}) ^ {2} \varphi \cdot (2 \pi) ^ {- \frac {n}{2}} \exp \left\{- \frac {1}{2} \sum_ {i = 1} ^ {n} x _ {i} ^ {2} + n \bar {x} \mu - \frac {n \mu^ {2}}{2} \right\} d x _ {1} \dots d x _ {n} -
-\end{equation*}
-
-
-
-\begin{equation*}
-\int_ {- \infty} ^ {\infty} \dots \int_ {- \infty} ^ {\infty} n \overline {{{x}}} \cdot n \mu \varphi \cdot (2 \pi) ^ {- \frac {n}{2}} \exp \left\{- \frac {1}{2} \sum_ {i = 1} ^ {n} x _ {i} ^ {2} + n \overline {{{x}}} \mu - \frac {n \mu^ {2}}{2} \right\} d x _ {1} \dots d x _ {n} = 0,
-\end{equation*}
-
-
-由此可以得到 \(E(\overline{x}^{2}\varphi)=0.\) 
-
-记
-
-
-\begin{equation*}
-T = \bar {x} ^ {2} - \frac {1}{n},
-\end{equation*}
-
-
-则
-
-
-\begin{equation*}
-\operatorname{Cov} (T, \varphi) = 0, \quad E (T) = \mu^ {2},
-\end{equation*}
-
-
-从而， \(T = \overline{x}^2 -\frac{1}{n}\) 为 \(\mu^2\) 的UMVUE.
-
-进一步, \(\mathrm{Var}(T)=\mathrm{Var}(\bar{x}^{2})=\frac{2}{n^{2}}+\frac{4}{n}\mu^{2}\) , C-R 下界为 \(\frac{4\mu^{2}}{nI(\mu)}=\frac{4\mu^{2}}{n}\) . 故此 UMVUE 的方差达不到 C-R 不等式的下界.
+\textbf{复审解答：} 已知方差为1的正态位置族中，\(\sum_iX_i\) 是完全充分统计量（自然参数 \(\mu\in\mathbb R\)）。因 \(\bar X\sim N(\mu,1/n)\)，
+\[
+T=\bar X^2-1/n,\qquad ET=\mu^2,
+\]
+故由Lehmann--Scheffé定理，\(T\) 是UMVUE。令 \(\bar X=\mu+Z/\sqrt n,\ Z\sim N(0,1)\)，展开平方并用 \(EZ^3=0,\operatorname{Var}(Z^2)=2\)，得
+\[
+\operatorname{Var}T=\frac{4\mu^2}{n}+\frac2{n^2}.
+\]
+单观测信息为1，目标 \(\mu^2\) 的C--R下界为 \(4\mu^2/n\)。两者相差 \(2/n^2>0\)，故UMVUE不一定达到C--R下界。
 
 13. 对泊松分布 \(P(\theta)\) ,
 
@@ -3399,9 +2996,15 @@ T = \bar {x} ^ {2} - \frac {1}{n},
 
 (2) 找一个函数 \(g(\cdot)\) ，使 \(g(\theta)\) 的费希尔信息量与 \(\theta\) 无关.
 
-解 (1) \(I\left(\frac{1}{\theta}\right) = I(\theta)\left(\frac{\mathrm{d}\theta}{\mathrm{d}\left(\frac{1}{\theta}\right)}\right)^2 = \theta^4 I(\theta) = \theta^3;\) 
+\textbf{复审解答：} 泊松单观测信息 \(I_\theta=1/\theta\)，其中 \(\theta>0\)。若 \(\eta=g(\theta)\) 为可微一一重参数化且 \(g'\ne0\)，则 \(I_\eta=I_\theta(d\theta/d\eta)^2\)。
 
-(2) \(I(g(\theta)) = I(\theta)\left(\frac{\mathrm{d}\theta}{\mathrm{d}g(\theta)}\right)^2\) ，令 \(I(g(\theta)) = c\) （其中 \(c\) 为大于0的任意常数），则 \(\frac{\mathrm{d}\theta}{\mathrm{d}g'(\theta)} = \sqrt{c\theta}\) . 所以， \(g(\theta) = \frac{2}{\sqrt{c}}\sqrt{\theta} + c_2\) （其中 \(c_2\) 为任意常数）.
+（1）\(\eta=1/\theta\) 时 \(d\theta/d\eta=-\theta^2\)，故 \(I_\eta=\theta^3=\eta^{-3}\)。
+
+（2）要求 \(I_\eta=c>0\)，则 \(|g'(\theta)|=1/\sqrt{c\theta}\)。在连通区间上选择固定符号，积分得
+\[
+g(\theta)=\pm2\sqrt{\theta/c}+C.
+\]
+例如 \(g(\theta)=2\sqrt\theta\) 使信息恒为1。
 
 14. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 为独立同分布变量, \(0 < \theta < 1\) ,
 
@@ -3417,123 +3020,36 @@ P (x _ {1} = - 1) = \frac {1 - \theta}{2}, \quad P (x _ {1} = 0) = \frac {1}{2},
 
 (3) 计算 \(\theta\) 的无偏估计的方差的 C-R 下界.
 
-解 （1）方法一 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 中取值 -1, 0, 1 分别有 \(n_{-1}, n_{0}, n_{1}\) 次，有 \(n_{-1} + n_{0} + n_{1} = n\) ，则似然函数
+\textbf{复审解答：} 设 \(M=N_{-1}+N_1,\ K=N_1\)。似然为 \(2^{-n}\theta^K(1-\theta)^{M-K}\)。
 
+（1）若 \(0<K<M\)，唯一MLE为 \(K/M\)。若 \(M>0\) 且 \(K=0\) 或 \(K=M\)，在原开参数空间中没有MLE，只有边界上确界；允许闭参数空间后取0或1。若 \(M=0\)，所有参数的似然相同。由于 \(M\sim B(n,1/2)\)，且 \(K\mid M=m\sim B(m,\theta)\)，有
+\[
+E_\theta(K/M\mid M>0)=\theta.
+\]
+但 \(P(M=0)=2^{-n}>0\)，不能忽略零分母。若以常数 \(c\in[0,1]\) 填补全零样本并采用闭边界MLE，则
+\[
+E_\theta T=\theta(1-2^{-n})+c\,2^{-n}.
+\]
+不存在与未知参数无关的常数 \(c\) 使它在全部 \(0<\theta<1\) 下无偏。原稿的无偏性结论错误。
 
-\begin{equation*}
-L (\theta) = \left(\frac {1 - \theta}{2}\right) ^ {n _ {- 1}} \left(\frac {1}{2}\right) ^ {n _ {0}} \left(\frac {\theta}{2}\right) ^ {n _ {1}} = \frac {(1 - \theta) ^ {n _ {- 1}} \theta^ {n _ {1}}}{2 ^ {n}},
-\end{equation*}
+（2）\(EX=\theta-1/2\)，故矩估计为 \(\bar X+1/2\)，它无偏，但有限样本可超出参数空间。
 
-
-有
-
-
-\begin{equation*}
-\ln L (\theta) = n _ {- 1} \ln (1 - \theta) + n _ {1} \ln \theta - n \ln 2,
-\end{equation*}
-
-
-令 \(\frac{\mathrm{d}\ln L(\theta)}{\mathrm{d}\theta} = n_{-1}\cdot \frac{-1}{1 - \theta} +n_1\cdot \frac{1}{\theta} = 0\) ，得 \(\theta = \frac{n_1}{n_{-1} + n_1},\) 
-
-故 \(\theta\) 的MLE \(\hat{\theta}_1 = \frac{n_1}{n_{-1} + n_1}\) 
-
-方法二 总体 \(X\) 的密度函数为
-
-
-\begin{equation*}
-p (x; \theta) = \left(\frac {1 - \theta}{2}\right) ^ {\frac {x (x - 1)}{2}} \left(\frac {1}{2}\right) ^ {- (x + 1) (x - 1)} \left(\frac {\theta}{2}\right) ^ {\frac {x (x + 1)}{2}} = \frac {1}{2} (1 - \theta) ^ {\frac {x ^ {2} - x}{2}} \theta^ {\frac {x ^ {2} + x}{2}}, x = - 1, 0, 1,
-\end{equation*}
-
-
-则似然函数
-
-
-\begin{equation*}
-L (\theta) = \prod_ {i = 1} ^ {n} \frac {1}{2} (1 - \theta) ^ {\frac {x _ {i} ^ {2} - x _ {i}}{2}} \theta^ {\frac {x _ {i} ^ {2} + x _ {i}}{2}} = \frac {1}{2 ^ {n}} (1 - \theta) ^ {\frac {1}{2} \left(\sum_ {i = 1} ^ {n} x _ {i} ^ {2} - \sum_ {i = 1} ^ {n} x _ {i}\right)} \theta^ {\frac {1}{2} \left(\sum_ {i = 1} ^ {n} x _ {i} ^ {2} + \sum_ {i = 1} ^ {n} x _ {i}\right)},
-\end{equation*}
-
-
-有
-
-
-\begin{equation*}
-\ln L (\theta) = \frac {1}{2} \left(\sum_ {i = 1} ^ {n} x _ {i} ^ {2} - \sum_ {i = 1} ^ {n} x _ {i}\right) \ln (1 - \theta) + \frac {1}{2} \left(\sum_ {i = 1} ^ {n} x _ {i} ^ {2} + \sum_ {i = 1} ^ {n} x _ {i}\right) \ln \theta - n \ln 2,
-\end{equation*}
-
-
-令
-
-
-\begin{equation*}
-\frac {\mathrm{d} \ln L (\theta)}{\mathrm{d} \theta} = \frac {1}{2} \left(\sum_ {i = 1} ^ {n} x _ {i} ^ {2} - \sum_ {i = 1} ^ {n} x _ {i}\right) \frac {- 1}{1 - \theta} + \frac {1}{2} \left(\sum_ {i = 1} ^ {n} x _ {i} ^ {2} + \sum_ {i = 1} ^ {n} x _ {i}\right) \frac {1}{\theta} = 0,
-\end{equation*}
-
-
-得
-
-
-\begin{equation*}
-\theta = \frac {\sum_ {i = 1} ^ {n} x _ {i} ^ {2} + \sum_ {i = 1} ^ {n} x _ {i}}{2 \sum_ {i = 1} ^ {n} x _ {i} ^ {2}} = \frac {1}{2} + \frac {\sum_ {i = 1} ^ {n} x _ {i}}{2 \sum_ {i = 1} ^ {n} x _ {i} ^ {2}},
-\end{equation*}
-
-
-故 \(\theta\) 的 \(\mathrm{MLE}\hat{\theta}_1 = \frac{1}{2} +\frac{\sum_{i = 1}^{n}X_i}{2\sum_{i = 1}^{n}X_i^2}.\) 
-
-注：因 \(X_{i}\) 全部可能取值 \(-1,0,1\) ，有 \(\sum_{i = 1}^{n}X_{i}^{2} = n_{-1} + n_{1},\sum_{i = 1}^{n}X_{i} = n_{1} - n_{-1}\) ，即以上两个结果一致.
-
-因 \(E(\hat{\theta}_1) = E\left(\frac{n_1}{n_{-1} + n_1}\right) = E\left[E\left(\frac{n_1}{n_{-1} + n_1} \mid n_{-1} + n_1\right)\right]\) ，
-
-且 \(P(x_{1} = 1 \mid x_{1} = -1\) 或 \(x_{1} = 1) = \frac{P(x_{1} = 1)}{P(x_{1} = -1 \text{或} x_{1} = 1)} = \frac{\frac{\theta}{2}}{\frac{1 - \theta}{2} + \frac{\theta}{2}} = \theta,\) 
-
-则在 \(n_{-1} + n_1 = m\) 的条件下， \(n_1\) 服从二项分布 \(b(m, \theta), E(n_1 \mid n_{-1} + n_1 = m) = m\theta\) 
-
-可得 \(E\left(\frac{n_1}{n_{-1} + n_1}\mid n_{-1} + n_1 = m\right) = \frac{1}{m} E(n_1\mid n_{-1} + n_1 = m) = \theta ,\) 即
-
-
-\begin{equation*}
-E \left(\frac {n _ {1}}{n _ {- 1} + n _ {1}} \mid n _ {- 1} + n _ {1}\right) = \theta ,
-\end{equation*}
-
-
-故 \(E(\hat{\theta}_1) = E\left[E\left(\frac{n_1}{n_{-1} + n_1}\mid n_{-1} + n_1\right)\right] = E(\theta) = \theta ,\hat{\theta}_1\) 是 \(\theta\) 的无偏估计.
-
-(2) 因为 \(E(x_{1}) = -1 \times \frac{1 - \theta}{2} + 0 \times \frac{1}{2} + 1 \times \frac{\theta}{2} = \theta - \frac{1}{2}\) ，所以 \(\theta\) 的矩估计为
-
-
-\begin{equation*}
-\hat {\theta} _ {2} = \bar {x} + \frac {1}{2}.
-\end{equation*}
-
-
-(3) \(\ln p(x; \theta) = \frac{1}{2} (x^2 - x) \ln \left(\frac{1 - \theta}{2}\right) - (1 - x^2) \ln 2 + \frac{1}{2} (x^2 + x) \ln \left(\frac{\theta}{2}\right)\) , 
-
-关于 \(\theta\) 求导，得
-
-
-\begin{equation*}
-\frac {\mathrm{d} \ln p (x ; \theta)}{\mathrm{d} \theta} = - \frac {1}{2} (x ^ {2} - x) \frac {1}{1 - \theta} + \frac {1}{2} (x ^ {2} + x) \frac {1}{\theta},
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{r l} I (\theta) & = E \left(\frac {\mathrm{d} \ln p (x ; \theta)}{\mathrm{d} \theta}\right) ^ {2} = \left(- \frac {1}{1 - \theta}\right) ^ {2} \frac {1 - \theta}{2} + 0 \times \frac {1}{2} + \left(\frac {1}{\theta}\right) ^ {2} \frac {\theta}{2} \\ & = \frac {1}{2} \left(\frac {1}{1 - \theta} + \frac {1}{\theta}\right) = \frac {1}{2 \theta (1 - \theta)}, \end{array}
-\end{equation*}
-
-
-所以, \(\theta\) 的无偏估计的方差的 C-R 下界为 \(\frac{2\theta(1-\theta)}{n}\) .
+（3）得分在 \(-1,0,1\) 处分别为 \(-1/(1-\theta),0,1/\theta\)。于是
+\[
+I(\theta)=\frac1{2(1-\theta)}+\frac1{2\theta}
+=\frac1{2\theta(1-\theta)}.
+\]
+C--R下界为 \(2\theta(1-\theta)/n\)。
 
 15. 设总体 \(X \sim Exp(1/\theta)\) , \(x_{1}, x_{2}, \cdots, x_{n}\) 是样本, \(\theta\) 的矩估计和最大似然估计都是 \(\bar{x}\) , 它也是 \(\theta\) 的相合估计和无偏估计, 试证明在均方误差准则下存在优于 \(\bar{x}\) 的估计 (提示: 考虑 \(\hat{\theta}_{a} = a \bar{x}\) , 找均方误差最小者).
 
-证 令 \(\hat{\theta}_a = a\overline{x}\) , 则
-
-
-\begin{equation*}
-\begin{array}{r l} \mathrm{MSE} (\hat {\theta} _ {a}) & = \mathrm{Var} (\hat {\theta} _ {a}) + (E \hat {\theta} _ {a} - \theta) ^ {2} = a ^ {2} \mathrm{Var} (\bar {x}) + (a E (\bar {x}) - \theta) ^ {2} \\ & = a ^ {2} \frac {\theta^ {2}}{n} + \theta^ {2} (a - 1) ^ {2}, \end{array}
-\end{equation*}
-
-
-对上式求导易知，当 \(a = \frac{n}{n + 1}\) 时上式达到最小，最小值为 \(\frac{\theta^2}{n + 1}\) ，它小于 \(\bar{x}\) 的均方误差 \(\frac{\theta^2}{n}\) .
+\textbf{复审解答：} 采用指数分布速率 \(1/\theta\)，所以 \(E\bar X=\theta\)，\(\operatorname{Var}\bar X=\theta^2/n\)。对估计 \(a\bar X\)，
+\[
+\frac{\operatorname{MSE}(a\bar X)}{\theta^2}
+=\frac{a^2}{n}+(a-1)^2
+=\frac{n+1}{n}\left(a-\frac{n}{n+1}\right)^2+\frac1{n+1}.
+\]
+故最优系数 \(a=n/(n+1)\)，其均方误差 \(\theta^2/(n+1)\) 对每个 \(\theta>0\) 都严格小于样本均值的 \(\theta^2/n\)。它有偏，因此不与样本均值在无偏类中的最优性矛盾。
 
 \subsection*{补充习题及解答}
 
@@ -3551,85 +3067,24 @@ p _ {1} = 1 - \theta , p _ {2} = \theta - \theta^ {2}, p _ {3} = \theta^ {2} - \
 
 (2) 将 \(\operatorname{Var}(T)\) 与 \(\theta\) 的无偏估计方差的 C-R 下界比较.
 
-解 （1）由于 \(N_{i} \sim b(n, p_{i})\) , i = 1, 2, 3, 4，所以 \(E(N_{i}) = np_{i}\) ，从而有
+\textbf{复审解答：} 令 \(0<\theta<1\)。由多项分布计数期望，
+\[
+ET=n[a_1+(a_2-a_1)\theta
++(a_3-a_2)\theta^2+(a_4-a_3)\theta^3].
+\]
+令该多项式恒等于 \(\theta\)，比较系数得 \(a_1=0,\ a_2=a_3=a_4=1/n\)。于是 \(T=(n-N_1)/n\sim B(n,\theta)/n\)，方差 \(\theta(1-\theta)/n\)。
 
-
-\begin{equation*}
-\begin{array}{r l} E (T) & = \sum_ {j = 1} ^ {4} a _ {j} E (N _ {j}) = a _ {1} n (1 - \theta) + a _ {2} n (\theta - \theta^ {2}) + a _ {3} n (\theta^ {2} - \theta^ {3}) + a _ {4} n \theta^ {3} \\ & = n a _ {1} + n (a _ {2} - a _ {1}) \theta + n (a _ {3} - a _ {2}) \theta^ {2} + n (a _ {4} - a _ {3}) \theta^ {3}. \end{array}
-\end{equation*}
-
-
-若使 T 为 \(\theta\) 的无偏估计, 即要求
-
-
-\begin{equation*}
-\left\{ \begin{array}{l} n a _ {1} = 0, \\ n \left(a _ {2} - a _ {1}\right) = 1, \\ n \left(a _ {3} - a _ {2}\right) = 0, \\ n \left(a _ {4} - a _ {3}\right) = 0, \end{array} \right.
-\end{equation*}
-
-
-解之得
-
-
-\begin{equation*}
-a _ {1} = 0, a _ {2} = a _ {3} = a _ {4} = \frac {1}{n}.
-\end{equation*}
-
-
-即 \(T = (N_{2} + N_{3} + N_{4}) / n\) 是 \(\theta\) 的无偏估计.
-
-
-\begin{equation*}
-\begin{array}{r l} & (2) P (N _ {j} = n _ {j}, j = 1, 2, 3, 4) \\ & \quad = \frac {n !}{n _ {1} ! n _ {2} ! n _ {3} ! n _ {4} !} (1 - \theta) ^ {n _ {1}} (\theta - \theta^ {2}) ^ {n _ {2}} \cdot (\theta^ {2} - \theta^ {3}) ^ {n _ {3}} (\theta^ {3}) ^ {n _ {4}} \\ & \quad = \frac {n !}{n _ {1} ! n _ {2} ! n _ {3} ! n _ {4} !} \theta^ {n _ {2} + 2 n _ {3} + 3 n _ {4}} (1 - \theta) ^ {n _ {1} + n _ {2} + n _ {3}}, \end{array}
-\end{equation*}
-
-
-对数似然函数为(略去与 \(\theta\) 无关的项)
-
-
-\begin{equation*}
-\ln L = \left(n _ {2} + 2 n _ {3} + 3 n _ {4}\right) \ln \theta + \left(n _ {1} + n _ {2} + n _ {3}\right) \ln (1 - \theta).
-\end{equation*}
-
-
-于是
-
-
-\begin{equation*}
-\begin{array}{l} \frac {\partial \ln L}{\partial \theta} = \frac {n _ {2} + 2 n _ {3} + 3 n _ {4}}{\theta} - \frac {n _ {1} + n _ {2} + n _ {3}}{1 - \theta}, \\ \frac {\partial^ {2} \ln L}{\partial \theta^ {2}} = - \frac {n _ {2} + 2 n _ {3} + 3 n _ {4}}{\theta^ {2}} - \frac {n _ {1} + n _ {2} + n _ {3}}{(1 - \theta) ^ {2}}. \end{array}
-\end{equation*}
-
-
-注意到观测量 \(n_1, n_2, n_3, n_4\) 是随机变量，且 \(E(n_j) = np_j\) ，故
-
-
-\begin{equation*}
-E \left(n _ {2} + 2 n _ {3} + 3 n _ {4}\right) = n \left(\left(\theta - \theta^ {2}\right) + 2 \left(\theta^ {2} - \theta^ {3}\right) + 3 \theta^ {3}\right) = n \left(\theta + \theta^ {2} + \theta^ {3}\right),
-\end{equation*}
-
-
-
-\begin{equation*}
-E \left(n _ {1} + n _ {2} + n _ {3}\right) = n \left(\left(1 - \theta\right) + \left(\theta - \theta^ {2}\right) + \left(\theta^ {2} - \theta^ {3}\right)\right) = n \left(1 - \theta^ {3}\right).
-\end{equation*}
-
-
-从而费希尔信息量为
-
-
-\begin{equation*}
-I (\theta) = - E \left(\frac {\partial^ {2} \ln L}{\partial \theta^ {2}}\right) = \frac {n (\theta + \theta^ {2} + \theta^ {3})}{\theta^ {2}} + \frac {n (1 - \theta^ {3})}{(1 - \theta) ^ {2}} = \frac {n (1 + \theta + \theta^ {2})}{\theta (1 - \theta)}.
-\end{equation*}
-
-
-所以 \(\theta\) 的无偏估计方差的C-R下界为 \(\frac{\theta(1 - \theta)}{n(1 + \theta + \theta^2)}\) . 由于 \(N_{2} + N_{3} + N_{4} = n - N_{1} \sim b(n, \theta)\) , 于是 \(T = \frac{1}{n}(N_{2} + N_{3} + N_{4})\) 的方差为
-
-
-\begin{equation*}
-\operatorname{Var} (T) = \frac {1}{n ^ {2}} \operatorname{Var} (N _ {2} + N _ {3} + N _ {4}) = \frac {\theta (1 - \theta)}{n} > \frac {\theta (1 - \theta)}{n (1 + \theta + \theta^ {2})},
-\end{equation*}
-
-
-即 T 的方差没有达到 \(\theta\) 的无偏估计方差的 C-R 下界.
+单观测对数概率可写作 \(A\ln\theta+B\ln(1-\theta)\)，其中四种结果对应 \(A=0,1,2,3\)，\(B=1,1,1,0\)。计算 \(EA=\theta+\theta^2+\theta^3,\ EB=1-\theta^3\)，得
+\[
+I_1(\theta)=\frac{EA}{\theta^2}+\frac{EB}{(1-\theta)^2}
+=\frac{1+\theta+\theta^2}{\theta(1-\theta)}.
+\]
+样本总信息为 \(nI_1(\theta)\)，故C--R下界为
+\[
+\frac{\theta(1-\theta)}{n(1+\theta+\theta^2)}
+<\operatorname{Var}T.
+\]
+注意总信息已含样本量 \(n\)，不得再次乘 \(n\)。
 
 17. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 是来自正态总体 \(N(\mu, \sigma^{2})\) 的一个样本，若均值 \(\mu\) 已知，证明：
 
@@ -3637,81 +3092,21 @@ I (\theta) = - E \left(\frac {\partial^ {2} \ln L}{\partial \theta^ {2}}\right) 
 
 (2) \(\hat{\sigma} = \frac{1}{n}\sqrt{\frac{\pi}{2}}\sum_{i=1}^{n}|x_i - \mu|\) 是 \(\sigma\) 的无偏估计, 但不是有效估计.
 
-证（1）由 \(\frac{n\hat{\sigma}^2}{\sigma^2}\sim \chi^2 (n)\) 知 \(E(\hat{\sigma}^2) = \sigma^2,\mathrm{Var}(\hat{\sigma}^2) = \frac{2\sigma^4}{n}\) .为了获得 \(\sigma^2\) 的无偏估计的C-R下界，需要费希尔信息量，正态分布 \(N(\mu ,\sigma^2)\) 的密度函数 \(p(x)\) 的对数是
+\textbf{复审解答：} （1）记 \(v=\sigma^2>0\)。已知 \(\mu\) 时，\(\sum_i(X_i-\mu)^2/v\sim\chi^2(n)\)，所以 \(E\hat v=v,\ \operatorname{Var}\hat v=2v^2/n\)。单观测得分为 \([(X-\mu)^2-v]/(2v^2)\)，信息为 \(1/(2v^2)\)。C--R下界恰为 \(2v^2/n\)，故 \(\hat v\) 有效。
 
-
-\begin{equation*}
-\ln p (x) = - \frac {1}{2} \ln 2 \pi - \frac {1}{2} \ln \sigma^ {2} - \frac {(x - \mu) ^ {2}}{2 \sigma^ {2}},
-\end{equation*}
-
-
-
-\begin{equation*}
-\frac {\partial \ln p (x)}{\partial \sigma^ {2}} = - \frac {1}{2 \sigma^ {2}} + \frac {(x - \mu) ^ {2}}{2 \sigma^ {4}} = \frac {1}{2 \sigma^ {4}} [ (x - \mu) ^ {2} - \sigma^ {2} ].
-\end{equation*}
-
-
-由此得 \(\sigma^2\) 的费希尔信息量
-
-
-\begin{equation*}
-\begin{array}{r l} I (\sigma^ {2}) & = E \left[ \frac {\partial \ln p (x)}{\partial \sigma^ {2}} \right] ^ {2} = \frac {1}{4 \sigma^ {8}} \left[ E (x - \mu) ^ {4} - 2 \sigma^ {2} E (x - \mu) ^ {2} + \sigma^ {4} \right] \\ & = \frac {1}{4 \sigma^ {8}} \left[ 3 \sigma^ {4} - 2 \sigma^ {4} + \sigma^ {4} \right] = \frac {1}{2 \sigma^ {4}}, \end{array}
-\end{equation*}
-
-
-从而 \(\sigma^2\) 的无偏估计的C-R下界为 \([nI(\sigma^2)]^{-1} = \left[\frac{n}{2\sigma^4}\right]^{-1} = \frac{2\sigma^4}{n}\) ，此下界与上述 \(\sigma^2\) 无偏估计的方差相等，故此 \(\hat{\sigma}^2\) 是 \(\sigma^2\) 的有效估计.
-
-(2) 由于
-
-
-\begin{equation*}
-E (\mid x _ {i} - \mu \mid) = \frac {1}{\sqrt {2 \pi} \sigma} \int_ {- \infty} ^ {\infty} | x - \mu | e ^ {- \frac {(x - \mu) ^ {2}}{2 \sigma^ {2}}} d x = \frac {2 \sigma}{\sqrt {2 \pi}} \int_ {0} ^ {\infty} y e ^ {- \frac {y ^ {2}}{2}} d y = \sqrt {\frac {2}{\pi}} \sigma .
-\end{equation*}
-
-
-可见, \(E(\hat{\sigma})=\sigma\) ,即 \(\hat{\sigma}\) 是 \(\sigma\) 的无偏估计,其方差为
-
-
-\begin{equation*}
-\begin{array}{r l} \operatorname{Var} (\hat {\sigma}) & = \frac {\pi}{2 n ^ {2}} \sum_ {i = 1} ^ {n} \operatorname{Var} (| x _ {i} - \mu |) = \frac {\pi}{2 n} [ E (x _ {i} - \mu) ^ {2} - (E | x _ {i} - \mu |) ^ {2} ] \\ & = \frac {\pi}{2 n} \left(\sigma^ {2} - \frac {2}{\pi} \sigma^ {2}\right) = \frac {\pi - 2}{2 n} \sigma^ {2}. \end{array}
-\end{equation*}
-
-
-为了获得 \(\sigma\) 的无偏估计的C-R下界，需要知道 \(\sigma\) 的费希尔信息量，由于
-
-
-\begin{equation*}
-\frac {\partial \ln p (x)}{\partial \sigma} = - \frac {1}{\sigma} + \frac {(x - \mu) ^ {2}}{\sigma^ {3}} = \frac {1}{\sigma^ {3}} [ (x - \mu) ^ {2} - \sigma^ {2} ],
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{r l} I (\sigma) & = E \left(\frac {\partial \ln p (x)}{\partial \sigma}\right) ^ {2} = \frac {1}{\sigma^ {6}} \left[ E (x - \mu) ^ {4} - 2 \sigma^ {2} E (x - \mu) ^ {2} + \sigma^ {4} \right] \\ & = \frac {1}{\sigma^ {6}} \left[ 3 \sigma^ {4} - 2 \sigma^ {4} + \sigma^ {4} \right] = \frac {2}{\sigma^ {2}}, \end{array}
-\end{equation*}
-
-
-从而 \(\sigma\) 的无偏估计的C-R下界为 \([nI(\sigma)]^{-1} = \left[\frac{2n}{\sigma^2}\right]^{-1} = \frac{\sigma^2}{2n}\) ，由于无偏估计 \(\hat{\sigma}\) 的方差 \(\frac{\pi - 2}{2n}\sigma^2 > \frac{\sigma^2}{2n}\) ，故 \(\hat{\sigma}\) 不是 \(\sigma\) 的有效估计。此处， \(\sigma\) 的无偏估计的C-R下界与 \(\hat{\sigma}\) 的方差的比为 \(\frac{\sigma^2 / (2n)}{(\pi - 2)\sigma^2 / (2n)} = \frac{1}{\pi - 2} = 0.876\) ，该比值常称为无偏估计 \(\hat{\sigma}\) 的效.
+（2）由半正态矩公式 \(E|X-\mu|=\sigma\sqrt{2/\pi}\)，\(\operatorname{Var}|X-\mu|=\sigma^2(1-2/\pi)\)，得 \(E\hat\sigma=\sigma\)，
+\[
+\operatorname{Var}\hat\sigma=\frac{(\pi-2)\sigma^2}{2n}.
+\]
+重参数化给 \(I_\sigma=4\sigma^2 I_v=2/\sigma^2\)，C--R下界为 \(\sigma^2/(2n)\)。由于 \(\pi-2>1\)，方差严格较大，故不有效；相对下界的效率为 \(1/(\pi-2)\approx0.876\)。
 
 18. 证明: 若 \(T_{1}\) 与 \(T_{2}\) 是未知参数 \(g(\theta)\) 的两个 UMVUE, 则 \(T_{1} = T_{2}\) 依概率几乎处处成立. 这个命题表明: \(g(\theta)\) 的 UMVUE 在几乎处处的意义下是唯一的.
 
-证 首先指出 \(T_{1} - T_{2}\) 是0的无偏估计，则由教材中定理6.4.1知
-
-
-\begin{equation*}
-\operatorname{Cov} \left(T _ {i}, T _ {1} - T _ {2}\right) = E \left[ T _ {i} \left(T _ {1} - T _ {2}\right) \right] = 0, i = 1, 2,
-\end{equation*}
-
-
-于是
-
-
-\begin{equation*}
-E \left(\left(T _ {1} - T _ {2}\right) ^ {2}\right) = E \left(T _ {1} ^ {2} + T _ {2} ^ {2} - 2 T _ {1} T _ {2}\right) = E \left[ T _ {1} \left(T _ {1} - T _ {2}\right) \right] + E \left[ T _ {2} \left(T _ {2} - T _ {1}\right) \right] = 0,
-\end{equation*}
-
-
-由此立即可得 \((T_{1} - T_{2})^{2} = 0\) ，即 \(T_{1} = T_{2}\) 几乎处处成立.
+\textbf{复审解答：} 设 \(H=T_1-T_2\)。它是零的无偏估计且二阶矩有限。由正交准则，在每个 \(\theta\) 下 \(\operatorname{Cov}_\theta(T_1,H)=\operatorname{Cov}_\theta(T_2,H)=0\)，相减得 \(\operatorname{Var}_\theta H=0\)。又 \(E_\theta H=0\)，故
+\[
+P_\theta(T_1=T_2)=1,\qquad \forall\theta\in\Theta.
+\]
+这是逐参数几乎处处唯一性，不应混淆为对所有样本点严格相等。
 
 19. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 是来自正态总体 \(N(\mu, \sigma^{2})\) 的一个样本，对 \(\sigma^{2}\) 考虑如下三个估计：
 
@@ -3725,65 +3120,21 @@ E \left(\left(T _ {1} - T _ {2}\right) ^ {2}\right) = E \left(T _ {1} ^ {2} + T 
 
 (2) 哪一个均方误差最小?
 
-解 （1）由于 \(\frac{1}{\sigma^2}\sum_{i = 1}^{n}(x_i - \overline{x})^2\sim \chi^2 (n - 1)\) ，故有 \(E\left[\sum_{i = 1}^{n}(x_i - \overline{x})^2\right] = (n - 1)\sigma^2\) ，从而
+\textbf{复审解答：} 令 \(n\ge2,\ D=\sum_i(X_i-\bar X)^2\)。由 \(D/\sigma^2\sim\chi^2(n-1)\)，得 \(ED=(n-1)\sigma^2,\operatorname{Var}D=2(n-1)\sigma^4\)。故三者仅 \(D/(n-1)\) 无偏。
 
-
-\begin{equation*}
-E \left(\hat {\sigma} _ {1} ^ {2}\right) = \sigma^ {2}, E \left(\hat {\sigma} _ {2} ^ {2}\right) = \frac {n - 1}{n} \sigma^ {2}, E \left(\hat {\sigma} _ {3} ^ {2}\right) = \frac {n - 1}{n + 1} \sigma^ {2}.
-\end{equation*}
-
-
-这说明仅有 \(\hat{\sigma}_1^2\) 是 \(\sigma^2\) 的无偏估计，而 \(\hat{\sigma}_2^2\) 与 \(\hat{\sigma}_3^2\) 是 \(\sigma^2\) 的有偏估计.
-
-(2) 我们知道,估计的均方误差是估计的方差加上偏差的平方,即
-
-
-\begin{equation*}
-E \left(\hat {\sigma} ^ {2} - \sigma^ {2}\right) ^ {2} = \operatorname{Var} \left(\hat {\sigma} ^ {2}\right) + \left(E \left(\hat {\sigma} ^ {2}\right) - \sigma^ {2}\right) ^ {2}.
-\end{equation*}
-
-
-而 \(\operatorname{Var}\Big(\sum_{i=1}^{n}(x_i - \overline{x})^2\Big) = 2(n - 1)\sigma^4\) ，这给出
-
-
-\begin{equation*}
-\operatorname{Var} \left(\hat {\sigma_ {1} ^ {2}}\right) = \frac {2 \sigma^ {4}}{n - 1}, \quad \operatorname{Var} \left(\hat {\sigma_ {2} ^ {2}}\right) = \frac {2 (n - 1) \sigma^ {4}}{n ^ {2}}, \quad \operatorname{Var} \left(\hat {\sigma_ {3} ^ {2}}\right) = \frac {2 (n - 1) \sigma^ {4}}{(n + 1) ^ {2}}.
-\end{equation*}
-
-
-于是
-
-
-\begin{equation*}
-\operatorname{MSE} \left(\hat {\sigma_ {1} ^ {2}}\right) = \operatorname{Var} \left(\hat {\sigma_ {1} ^ {2}}\right) = \frac {2 \sigma^ {4}}{n - 1},
-\end{equation*}
-
-
-
-\begin{equation*}
-\mathrm{MSE} (\hat {\sigma_ {2} ^ {2}}) = \frac {2 (n - 1)}{n ^ {2}} \sigma^ {4} + \left(\frac {n - 1}{n} \sigma^ {2} - \sigma^ {2}\right) ^ {2} = \frac {2 n - 1}{n ^ {2}} \sigma^ {4},
-\end{equation*}
-
-
-
-\begin{equation*}
-\mathrm{MSE} \left(\hat {\sigma_ {3} ^ {2}}\right) = \frac {2 (n - 1)}{(n + 1) ^ {2}} \sigma^ {4} + \left(\frac {n - 1}{n + 1} \sigma^ {2} - \sigma^ {2}\right) ^ {2} = \frac {2}{(n + 1)} \sigma^ {4},
-\end{equation*}
-
-
-显然 \(\frac{2}{n - 1} >\frac{2}{n + 1},\frac{2n - 1}{n^2} >\frac{2}{n + 1} (n > 1)\) ，所以 \(\hat{\sigma}_3^2\) 的均方误差最小.
-
-注意,这里 \(\hat{\sigma_{3}^{2}}\) 是 \(\sigma^{2}\) 的有偏估计,上述结论表明,在均方误差意义下,有时有偏估计要比无偏估计更优.
-
-事实上,我们还可讨论 \(\sigma^{2}\) 的估计类 \(\hat{\sigma}_{l}^{2}=l\Sigma(x_{i}-\bar{x})^{2}\) 中的均方误差的最小性问题. 易知
-
-
-\begin{equation*}
-\begin{array}{r l} \mathrm{MSE} (\hat {\sigma_ {l} ^ {2}}) & = (E (\hat {\sigma_ {l} ^ {2}}) - \sigma^ {2}) ^ {2} + \operatorname{Var} (\hat {\sigma_ {l} ^ {2}}) \\ & = ((n - 1) l - 1) ^ {2} \sigma^ {4} + 2 (n - 1) l ^ {2} \sigma^ {4} \end{array}
-\end{equation*}
-
-
-不难求出当 \(l = \frac{1}{n + 1}\) 时，上式达到最小.所以，在形如 \(\hat{\sigma}_l^2\) 的估计类中，上述 \(\hat{\sigma}_3^2\) 是均方误差最小的.
+对于任意实数 \(c\)，
+\[
+\frac{\operatorname{MSE}(cD)}{\sigma^4}
+=2(n-1)c^2+[(n-1)c-1]^2
+=(n^2-1)\left(c-\frac1{n+1}\right)^2+\frac2{n+1}.
+\]
+所以 \(D/(n+1)\) 在整个倍数估计类中唯一最优。三者的均方误差依次为
+\[
+\frac{2\sigma^4}{n-1},\quad
+\frac{(2n-1)\sigma^4}{n^2},\quad
+\frac{2\sigma^4}{n+1}.
+\]
+第三个最小，但它是有偏估计；该结论只比较指定估计类，不意味着对所有可能估计全局最优。
 
 20. 设 \(x_{1}, x_{2}\) 独立同分布, 其共同的密度函数为
 
@@ -3799,79 +3150,24 @@ p (x; \theta) = \frac {3 x ^ {2}}{\theta^ {3}}, 0 <   x <   \theta , \theta > 0.
 
 （3）证明：在均方误差意义下，在形如 \(T_{c} = c\max \{x_{1},x_{2}\}\) 的估计中， \(T_{8 / 7}\) 最优.
 
-解（1）先计算总体均值为 \(E(X) = \int_{0}^{\theta}x\cdot \frac{3x^{2}}{\theta^{3}}\mathrm{d}x = \frac{3}{4}\theta\) ，故 \(E(T_{1}) = \frac{2}{3}\cdot 2E(X) = \theta\) 这说明 \(T_{1}\) 是 \(\theta\) 的无偏估计.又总体分布函数为 \(F(x;\theta) = \int_0^x\frac{3u^2}{\theta^3}\mathrm{d}u = \left(\frac{x}{\theta}\right)^3,0 <   x <   \theta\) ，记 \(Y = \max \{x_1,x_2\}\) ，则 \(Y\) 的密度函数为
+\textbf{复审解答：} 由 \(F_X(x)=(x/\theta)^3\)（\(0<x<\theta\)），令 \(Y=\max(X_1,X_2)\)，则 \(F_Y(y)=(y/\theta)^6\)，密度为 \(6y^5/\theta^6\)。
 
+（1）一般矩公式 \(EX^r=3\theta^r/(3+r)\)（\(r>-3\)），\(EY^r=6\theta^r/(6+r)\)（\(r>-6\)）。因此 \(EX=3\theta/4,\ EY=6\theta/7\)，两个给定估计均无偏。
 
-\begin{equation*}
-f (y; \theta) = 2 F (y; \theta) p (y; \theta) = \frac {6 y ^ {5}}{\theta^ {6}}, \quad 0 <   y <   \theta .
-\end{equation*}
+（2）\(\operatorname{Var}X=3\theta^2/80,\ \operatorname{Var}Y=3\theta^2/196\)。由独立性，
+\[
+\operatorname{MSE}(T_1)=\frac{\theta^2}{30},\qquad
+\operatorname{MSE}(T_2)=\frac{\theta^2}{48}.
+\]
+故 \(T_2\) 优于 \(T_1\)。
 
-
-于是有
-
-
-\begin{equation*}
-E \left(T _ {2}\right) = \frac {7}{6} E (Y) = \frac {7}{6} \int_ {0} ^ {\theta} \frac {6 y ^ {6}}{\theta^ {6}} \mathrm{d} y = \frac {7}{6} \cdot \frac {6}{7} \theta = \theta .
-\end{equation*}
-
-
-这表明 \(T_{2}\) 也是 \(\theta\) 的无偏估计.
-
-(2) 无偏估计的方差就是均方误差.由于
-
-
-\begin{equation*}
-E \left(x _ {1} ^ {2}\right) = \int_ {0} ^ {\theta} x ^ {2} \cdot \frac {3 x ^ {2}}{\theta^ {3}} \mathrm{d} x = \frac {3}{5} \theta^ {2},
-\end{equation*}
-
-
-
-\begin{equation*}
-\operatorname{Var} (x _ {1}) = E (x _ {1} ^ {2}) - (E (x _ {1})) ^ {2} = \frac {3}{5} \theta^ {2} - \left(\frac {3}{4} \theta\right) ^ {2} = \frac {3}{8 0} \theta^ {2},
-\end{equation*}
-
-
-故有
-
-
-\begin{equation*}
-\mathrm{MSE} (T _ {1}) = \mathrm{Var} (T _ {1}) = \frac {4}{9} \cdot 2 \mathrm{Var} (x _ {1}) = \frac {8}{9} \cdot \frac {3}{8 0} \theta^ {2} = \frac {1}{3 0} \theta^ {2}.
-\end{equation*}
-
-
-又
-
-
-\begin{equation*}
-E (Y ^ {2}) = \int_ {0} ^ {\theta} y ^ {2} \cdot \frac {6 y ^ {5}}{\theta^ {6}} \mathrm{d} y = \frac {3}{4} \theta^ {2},
-\end{equation*}
-
-
-
-\begin{equation*}
-\operatorname{Var} (Y) = E \left(Y ^ {2}\right) - (E (Y)) ^ {2} = \frac {3}{4} \theta^ {2} - \left(\frac {6}{7} \theta\right) ^ {2} = \frac {3}{1 9 6} \theta^ {2},
-\end{equation*}
-
-
-从而
-
-
-\begin{equation*}
-\mathrm{MSE} (T _ {2}) = \mathrm{Var} (T _ {2}) = \frac {4 9}{3 6} \cdot \frac {3}{1 9 6} \theta^ {2} = \frac {1}{4 8} \theta^ {2}.
-\end{equation*}
-
-
-由于 \(\mathrm{MSE}(T_{1}) > \mathrm{MSE}(T_{2})\) ，因此在均方误差意义下， \(T_{2}\) 优于 \(T_{1}\) .
-
-（3）对形如 \(T_{c} = c\max \{x_{1},x_{2}\}\) 的估计有 \(E(T_c) = \frac{6}{7} c\theta ,E(T_c^2) = \frac{3}{4} c^2\theta^2\) ，故
-
-
-\begin{equation*}
-\mathrm{MSE} \left(T _ {c}\right) = E \left(T _ {c} - \theta\right) ^ {2} = E \left(T _ {c} ^ {2}\right) - 2 \theta E \left(T _ {c}\right) + \theta^ {2} = \left(\frac {3}{4} c ^ {2} - \frac {1 2}{7} c + 1\right) \theta^ {2},
-\end{equation*}
-
-
-因此当 \(c = \frac{12 / 7}{3 / 2} = \frac{8}{7}\) 时，上述均方误差最小.所以在均方误差意义下，在形如 \(T_{c} = c\max \{x_{1},x_{2}\}\) 的估计中， \(T_{8 / 7}\) 最优.
+（3）由 \(EY^2=3\theta^2/4\)，
+\[
+\frac{\operatorname{MSE}(cY)}{\theta^2}
+=\frac34c^2-\frac{12}7c+1
+=\frac34(c-8/7)^2+\frac1{49}.
+\]
+故 \(c=8/7\) 唯一最优，最小均方误差为 \(\theta^2/49\)，比两个无偏估计更小。
 
 \subsection*{§ 6.5 贝叶斯估计}
 
