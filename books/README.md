@@ -12,6 +12,7 @@
 | 薛春华、徐森林《数学分析精选习题全解》（上下册） | [上册](selected-exercises-solutions/upper/main.tex) · [下册](selected-exercises-solutions/lower/main.tex) · [进度](selected-exercises-solutions/PROGRESS.md) · [勘误](selected-exercises-solutions/ERRATA.md) |
 | 数学分析习题集七册 | [原件与书目索引](math-analysis-exercise-collections/README.md) |
 | 数学分析解题六册 | [原件与书目索引](math-analysis-problem-solving-collections/README.md) |
+| 同济《高等数学》（第八版，上下册）、菲赫金哥尔茨《微积分学教程》（三卷） | [五册原件及分卷索引](tongji-fichtenholz-calculus-collections/README.md) · 中文重构待开展 |
 
 《习题演练》三册分别编译，题号沿用原书。《习题课讲义》保留原小节、题号和页码。两套书共用 [封面与排版素材](common/)。
 
