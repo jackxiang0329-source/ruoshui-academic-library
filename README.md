@@ -76,7 +76,9 @@ make zhang-check           # Zhang 挑战性习题专项验收
 
 ## 全库累计数学质检概况（2026-11-30）
 
-最新推进：赵礼峰《高等代数解题法》完成第8.1节欧氏空间的内积及标准正交基（8例31题，共39项）。累计212例508道编号习题共720项，其中682项按可见题意独立推导且未列为待核，38项待原页核验（新增8.1-29等距点组独立性须非退化条件）。覆盖24/27节（88.89%）。校正内积定义、Gram--Schmidt投影分母及平方范数8/45，补严Gram矩阵秩判据、正交补、最近点、半正定不等式等号条件、非交换正交矩阵反证、度量矩阵下正交化及伴随关系。实际独立运行SymPy 585项精确断言全部通过；内容提要、例5与例7及习题10、19、29、31正文用ctexbook兼容类实际运行XeLaTeX两遍生成3页，日志未见Overfull、Underfull、Missing character、Undefined control sequence或TeX错误，提取862个中文字符、无替换字符，3页均目视检查。仅为抽样编译，不是完整章节或正式ElegantBook全稿验收。GitHub Actions第567次运行select任务失败、正式编译跳过。正文提交 [17feeae](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/17feeae5e3780a157c6088f2008d587b5ad27dc3)，复核提交 [a7d6ed4](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/a7d6ed4e134848a80044fe4c05e2e18c3ba6c942)。下一断点第8.2节正交变换与对称变换。原稿不改，无新增零散文件。
+最新推进：赵礼峰《高等代数解题法》完成第8.2节正交变换与对称变换（9例24题，共33项），第1至8章阶段正文已覆盖。累计221例532道编号习题共753项，其中714项按可见题意独立推导且未列为待核，39项待原页核验（新增8.2-3仅检验基向量内积不足以保证任意映射线性）。覆盖25/27节（92.59%）。补严保距映射线性性、镜面反射分解、Gram等距同构延拓、Jacobi互补子式、非实特征向量实虚部、Cayley变换、负特征值偶重与实平方根及反对称矩阵多项式正交条件。实际运行SymPy 1096项精确断言全部通过（具体题13、反射240、Cayley变换90、度量与对偶120、Gram矩阵30、正交分解180、实平方根60、互补子式348、非实特征向量15）。内容提要、4例8题采用ctexbook兼容类XeLaTeX双遍编译生成5页，日志未见Overfull、Underfull、Missing character、Undefined control sequence或TeX错误，提取1935个中文字符、无替换字符，5页完成缩略总览检查；非完整章节或正式ElegantBook全稿验收。GitHub Actions第569次运行select任务失败，正式编译跳过。正文提交 [2abd29f](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/2abd29f09813223ba5bf6009c5dd9dd7b8d33d63)，复核提交 [24d9bf4](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/24d9bf42bf455c7321ff5d4d266ae352d04ab73a)。下一断点第9.1节线性函数与对偶空间。原稿不改，无新增零散文件。
+
+前轮记录：赵礼峰《高等代数解题法》完成第8.1节欧氏空间的内积及标准正交基（8例31题，共39项）。累计212例508道编号习题共720项，其中682项按可见题意独立推导且未列为待核，38项待原页核验（新增8.1-29等距点组独立性须非退化条件）。覆盖24/27节（88.89%）。校正内积定义、Gram--Schmidt投影分母及平方范数8/45，补严Gram矩阵秩判据、正交补、最近点、半正定不等式等号条件、非交换正交矩阵反证、度量矩阵下正交化及伴随关系。实际独立运行SymPy 585项精确断言全部通过；内容提要、例5与例7及习题10、19、29、31正文用ctexbook兼容类实际运行XeLaTeX两遍生成3页，日志未见Overfull、Underfull、Missing character、Undefined control sequence或TeX错误，提取862个中文字符、无替换字符，3页均目视检查。仅为抽样编译，不是完整章节或正式ElegantBook全稿验收。GitHub Actions第567次运行select任务失败、正式编译跳过。正文提交 [17feeae](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/17feeae5e3780a157c6088f2008d587b5ad27dc3)，复核提交 [a7d6ed4](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/a7d6ed4e134848a80044fe4c05e2e18c3ba6c942)。下一断点第8.2节正交变换与对称变换。原稿不改，无新增零散文件。
 
 前轮记录：赵礼峰《高等代数解题法》完成第7.5节与矩阵相似有关问题的求法与证明（14例34题，共48项），第1至7章阶段正文已覆盖。累计204例477道编号习题共681项，其中644项按可见题意独立推导且未列为待核，37项待原页核验（新增7.5例9、7.5-19、7.5-23的分裂域条件）。覆盖23/27节（85.19%）。修正例7特征向量符号，补严相似下降、Schur定理、正规矩阵酉对角化、实正交标准形、参数矩阵、同时三角化与若当分拆。实际独立执行SymPy 602项精确断言全部通过（具体题42项、40组二至六阶矩阵560项）。14组代表性显示公式及中文说明以ctexbook兼容类XeLaTeX两遍生成2页，日志无Overfull、Underfull、Missing character、Undefined control sequence或TeX错误，两页均目视检查，非正式ElegantBook全稿验收。GitHub Actions第565次运行select失败，编译跳过，步骤列表为空、日志接口404，根因未确认，未盲改全库工作流。正文提交 [c9032b7](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/c9032b7a4dfefe20bab6fce28d9ad80b2bc41cbe)，复核提交 [e49d52e](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/e49d52e98816fc7dde2dc2ca9cb8d1a97b91f1a0)。下一断点第8.1节欧氏空间的内积及标准正交基。原稿不改，无新增零散文件。
 
@@ -106,11 +108,11 @@ make zhang-check           # Zhang 挑战性习题专项验收
 
 前轮赵礼峰记录：赵礼峰《高等代数解题法》已完成第1章四节、第2章两节及第3章3.1—3.2节，共8/27=29.63%章节覆盖；累计70例141道编号习题共211项，202项按可见题意独立推导，9项待核（1.1-3、1.3-7、1.4-4、2.1-8、2.2-2、3.1-1、3.2-1、3.2-24、3.2-29）。第3.2节新增10例34题；例3.2-1按可见方程得相容条件2a+b-c-d=0，与原稿结论冲突；习题3.2-24可见右端符号下不存在同解参数；习题3.2-29补充n≥2限制并给出n=1反例。实际执行SymPy 56组精确复算，全部通过；第3.2节ctexbook兼容片段XeLaTeX两遍生成4页，日志无Overfull、Missing character、Undefined control sequence或TeX错误，并逐页检查；第2.2节片段5页也已两遍编译和视觉检查。提交 [4e49b69](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/4e49b6993f69c3c8986e5e46ee32d3344d67bf1a)。GitHub正式工作流已触发，但select任务失败、编译任务跳过，日志接口404，原因未明；正式ElegantBook全稿编译和PDF逐页终验未完成。下一断点第4章4.1节矩阵的运算。
 
-四册新增中文教辅当前队列（章节/专题覆盖只表示正文重构范围，不等于全书终审率；累计重构743项，其中704项已独立推导且未列为待核，39项待原页核验）：
+四册新增中文教辅当前队列（章节/专题覆盖只表示正文重构范围，不等于全书终审率；累计重构776项，其中736项已独立推导且未列为待核，40项待原页核验）：
 
 | 书目 | 已重构范围 | 逐题复审 | 兼容编译记录 | 下一步 |
 | --- | --- | ---: | --- | --- |
-| 赵礼峰《高等代数解题法》 | 24/27节（88.89%） | 720项中682项独立推导，38项待核 | 第8.1节内容提要及6题抽样3页两遍通过；非全稿 | 第8.2节正交变换与对称变换 |
+| 赵礼峰《高等代数解题法》 | 25/27节（92.59%） | 753项中714项独立推导，39项待核 | 第8.2节内容提要及12题抽样5页两遍通过；非全稿 | 第9.1节线性函数与对偶空间 |
 | 钱吉林《高等代数题解精粹》第2版 | 1/26节（3.85%） | 第1.1节16项；15项按原题完成，1题题设待核 | ctexbook兼容构建11页，两遍通过 | 回核题7原页，续第1.2节 |
 | 刘洪星《考研高等代数辅导》 | 第1章“多项式概念与相等”专题 | 4例/4例完成 | ctexbook兼容构建7页，两遍通过 | 续本章下一专题 |
 | 徐仲等《高等代数考研教案》第3版 | 第1章1.3.1数域判定 | 3例/3例完成 | ctexbook兼容构建6页，两遍通过；标题页溢出已修复 | 续1.3.2一元多项式概念 |
