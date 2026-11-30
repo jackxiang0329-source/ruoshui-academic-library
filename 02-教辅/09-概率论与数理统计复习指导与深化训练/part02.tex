@@ -2041,72 +2041,102 @@ p (x; \theta) = \left\{ \begin{array}{c c} \mathrm{e} ^ {- (x - \theta)}, & x > 
 
 \subsection*{8.1.1 假设检验的相关概念}
 
-在总体的分布函数完全未知或只知其形式、但不知其参数的情况下，为了推断总体的某些性质，提出某些关于总体的论断或猜测，这些论断或猜测称为统计假设，人们根据样本所提供的信息对所提出的假设做出不拒绝或拒绝的决策的过程称为假设检验。例如考虑如下假设
+设模型为 \(\{P_\theta:\theta\in\Theta\}\)，将参数空间分成互不相交的原假设集合 \(\Theta_0\) 与备择集合 \(\Theta_1\)。检验依据样本决定是否拒绝 \(H_0:\theta\in\Theta_0\)。拒绝域 \(C\) 是使检验拒绝原假设的观测集合；若统计量 \(T\) 的观测值落入指定临界区域，便拒绝 \(H_0\)。
 
+显著性水平 \(\alpha\) 是事先规定的第一类错误概率上界，而不是原假设为真的概率。给定检验及观测，\(p\) 值是在原假设下获得至少同样极端的结果的概率（复合原假设通常取相应尾概率的上确界）。\(p\le\alpha\) 时按预定规则拒绝 \(H_0\)；\(p>\alpha\) 时不拒绝，而非证明 \(H_0\) 为真。应同时报告效应估计、置信区间与模型假设，不能仅以显著性代替实际意义。
 
-\begin{equation*}
-H _ {0}: \mu = \mu_ {0}, H _ {1}: \mu \neq \mu_ {0},
-\end{equation*}
-
-
-其中论断 \(H_{0}\) （总体均值等于已知数 \(\mu_{0}\) ）称为原假设， \(H_{1}\) 与 \(H_{0}\) 相对立，称为备择假设，这是两个对立的假设，我们必须在 \(H_{1}\) 与 \(H_{0}\) 之间做出选择，不拒绝 \(H_{0}\) 或拒绝 \(H_{0}\) ，若拒绝 \(H_{0}\) 则意味着接受 \(H_{1}\) .
-
-例如，设 \(X_{1}, X_{2}, \cdots, X_{n}\) 为来自总体 \(X \sim N(\mu, \sigma_{0}^{2})\) 的样本，其中 \(\sigma_{0}^{2}\) 已知， \(x_{1}, x_{2}, \cdots, x_{n}\) 为样本的观测值。由于当 \(H_{0}\) 成立时， \(Z = \frac{\overline{X} - \mu_{0}}{\sigma_{0} / \sqrt{n}} \sim N(0, 1)\) ，因此给定一个很小的正数 \(\alpha (0 < \alpha < 1\) ，如 \(\alpha = 0.05\) 或 \(\alpha = 0.1\) 等），由标准正态分布分位点的定义得
-
-
-\begin{equation*}
-P \left\{\left| \frac {\bar {X} - \mu_ {0}}{\sigma_ {0} / \sqrt {n}} \right| \geqslant z _ {\frac {\alpha}{2}} \right\} = \alpha ,
-\end{equation*}
-
-
-即取 \(k = z_{\frac{\alpha}{2}}\) ，当 \(|z| = \frac{|\overline{x} - \mu_0|}{\sigma_0 / \sqrt{n}}\geqslant k\) 时，拒绝 \(H_{0}\) ，当 \(|z| = \frac{|\overline{x} - \mu_0|}{\sigma_0 / \sqrt{n}} < k\) 时，不拒绝 \(H_{0}\) .其中的 \(\alpha\) 称为显著性水平，统计量 \(Z = \frac{\overline{X} - \mu_0}{\sigma_0 / \sqrt{n}}\) 称为检验统计量，当检验统计量取某个区域 \(C\) 中的值时，我们拒绝原假设 \(H_{0}\) ，则称区域 \(C\) 为拒绝域，拒绝域的边界点称为临界点．本例中，拒绝域为 \(|z|\geqslant z_{\frac{\alpha}{2}}\) ，临界点为 \(z = -z_{\frac{\alpha}{2}},z = z_{\frac{\alpha}{2}}\) 
+例如正态总体已知方差 \(\sigma_0^2>0\)，检验 \(H_0:\mu=\mu_0\) 对 \(H_1:\mu\ne\mu_0\)，取
+\[
+ Z=\frac{\overline X-\mu_0}{\sigma_0/\sqrt n}.
+\]
+在原假设下 \(Z\sim N(0,1)\)，双侧水平 \(\alpha\) 的拒绝域为 \(|Z|\ge z_{\alpha/2}\)，观测值 \(z\) 的双侧 \(p\) 值为 \(2[1-\Phi(|z|)]\)。单侧检验按备择方向选择尾部，不可看完数据再选择方向。
 
 \subsection*{8.1.2 两类错误}
 
-假设检验的推断原理为：小概率事件在一次试验中几乎是不可能发生的。但几乎不可能发生不等于不发生，因而假设检验所做出的结论有可能是错误的。表8.1给出了可能出现的两类错误。
+记功效函数 \(\pi(\theta)=P_\theta(X\in C)\)。
 
-
-表 8.1 假设检验的两类错误
-
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{ccc}
+\begin{center}
+\small
+表8.1\quad 假设检验的两类错误
+\par\medskip
+\begin{tabular}{lll}
 \toprule
-类型 & 含义 & 犯错误的概率 \\
-第一类错误 & \(H_0\)为真,拒绝了\(H_0\),即弃真的错误 & \(P\{拒绝H_0|H_0为真\}\) \\
-第二类错误 & \(H_0\)不真,不拒绝了\(H_0\),即取伪的错误 & \(P\{不拒绝H_0|H_0不真\}\) \\
-\bottomrule\end{tabular}}\end{center}
+类型 & 实际情形与决定 & 概率\\
+\midrule
+第一类 & 原假设为真却拒绝 & \(\pi(\theta),\ \theta\in\Theta_0\)\\
+第二类 & 备择为真却未拒绝 & \(1-\pi(\theta),\ \theta\in\Theta_1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
 
-
-注（1）只对犯第一类错误的概率加以控制，而不考虑犯第二类错误的概率的检验，称为显著性检验.
-
-（2）当样本容量 \(n\) 一定时，若减少犯第一类错误的概率，则犯第二类错误的概率往往增大．若要使犯两类错误的概率都同时减小，除非增加样本容量.
+水平为 \(\alpha\) 的检验满足 \(\sup_{\theta\in\Theta_0}\pi(\theta)\le\alpha\)。第二类错误概率 \(\beta(\theta)=1-\pi(\theta)\) 随备择参数而变，功效为 \(1-\beta(\theta)\)。固定样本量且采用同一族嵌套拒绝域时，缩小拒绝域通常降低第一类错误概率但增加第二类错误概率；并非任何检验间都存在完全相同的权衡。增加样本量在适当模型及固定效应量下可提高功效，但不能保证对所有趋近原假设的备择参数统一提高到指定水平。
 
 \subsection*{8.1.3 假设检验的步骤}
 
-（1）根据实际问题，提出原假设 \(H_{0}\) 和备择假设 \(H_{1}\) ;
+（1）依据研究问题与风险，事先确定原假设、备择假设及单侧或双侧方向，并检查参数空间是否覆盖待检验情形。
 
-（2）给定显著性水平 \(\alpha\) 和样本容量 n；
+（2）预先指定显著性水平、抽样设计及必要的功效要求；避免由观测结果倒推假设或阈值。
 
-（3）选取适当的检验统计量，并在 \(H_{0}\) 为真的条件下确定检验统计量的分布；
+（3）选取统计量，推导原假设下分布；对于复合原假设，应证明在全部原假设参数下控制水平，常见情形的最不利参数位于边界。
 
-(4) 给出拒绝域;
+（4）确定拒绝域或等价的 \(p\) 值规则，并核对自由度、分位数方向、独立性及方差条件。
 
-（5）由样本观测值计算统计量的观测值，看是否属于拒绝域，从而对 \(H_{0}\) 作出选择.
+（5）代入样本计算观测统计量及 \(p\) 值，依据预定规则作决定；说明未拒绝不等于接受为真。若需要检验等效或非劣，应预先给出相应容许界限，而不是将普通双侧检验的不显著当作等效证据。
 
 \subsection*{8.1.4 正态总体均值与方差的检验}
 
+恢复表8.2为两个紧凑子表。以下分位数均采用上尾概率记号，样本独立，涉及样本方差时容量至少2，总体方差严格为正。两个独立样本的容量为 \(n_1,n_2\)，合并方差定义为
+\[
+ S_w^2=\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}.
+\]
 
-表 8.2 正态总体均值与方差的检验（显著性水平为 \(\alpha\) ）
+\begin{center}
+\small
+表8.2a\quad 检验统计量及边界零分布
+\par\medskip
+\begin{tabular}{llc}
+\toprule
+检验条件 & 统计量 & 零分布\\
+\midrule
+单均值，方差已知 &
+\(\dfrac{\overline X-\mu_0}{\sigma/\sqrt n}\) & \(N(0,1)\)\\[6pt]
+单均值，方差未知 &
+\(\dfrac{\overline X-\mu_0}{S/\sqrt n}\) & \(t(n-1)\)\\[6pt]
+均值差，方差已知 &
+\(\dfrac{\overline X-\overline Y-\delta}{\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}}\) & \(N(0,1)\)\\[6pt]
+均值差，共同方差未知 &
+\(\dfrac{\overline X-\overline Y-\delta}{S_w\sqrt{1/n_1+1/n_2}}\) & \(t(n_1+n_2-2)\)\\[6pt]
+单方差，均值未知 &
+\(\dfrac{(n-1)S^2}{\sigma_0^2}\) & \(\chi^2(n-1)\)\\[6pt]
+方差比，均值未知 &
+\(\dfrac{S_1^2/S_2^2}{r_0}\) & \(F(n_1-1,n_2-1)\)\\[6pt]
+成对均值差 &
+\(\dfrac{\overline D-d_0}{S_D/\sqrt n}\) & \(t(n-1)\)\\[6pt]
+\bottomrule
+\end{tabular}
+\end{center}
 
+其中方差比的边界为 \(\sigma_1^2/\sigma_2^2=r_0>0\)，原表的等方差检验是 \(r_0=1\) 的特例。成对数据先取每对差 \(D_i\)，要求各对之间独立且差值服从正态总体；不能当成两个独立样本。
 
+用 \(\eta\) 表示待检参数、\(\eta_0\) 表示边界，分别考虑三种互斥假设方向。\(T\) 代表表8.2a相应统计量，\(q_\gamma\) 为其边界零分布上尾 \(\gamma\) 分位数。
 
-\par\textcolor{red!65!black}{原表结构待核：}\par 原假设\(H_0\)；备择假设\(H_1\)；条件；检验统计量；拒绝域\par \(\mu = \mu_0\)；\(\mu \neq \mu_0\)； rowspan="3"\(\sigma^2\)已知； rowspan="3"\(Z = \frac{\overline{X} - \mu_0}{\sigma/\sqrt{n}}\)；\(|z| \geqslant z_{\alpha/2}\)\par \(\mu \leqslant \mu_0\)；\textcolor{red!65!black}{待核公式：}\textbackslash{}mu \&gt; \textbackslash{}mu\_0；\(z \geqslant z_\alpha\)\par \(\mu \geqslant \mu_0\)；\textcolor{red!65!black}{待核公式：}\textbackslash{}mu \&lt; \textbackslash{}mu\_0；\(z \leqslant -z_\alpha\)\par \(\mu = \mu_0\)；\(\mu \neq \mu_0\)； rowspan="3"\(\sigma^2\)未知； rowspan="3"\(t = \frac{\overline{X} - \mu_0}{S/\sqrt{n}}\)；\(|t| \geqslant t_{\alpha/2}(n-1)\)\par \(\mu \leqslant \mu_0\)；\textcolor{red!65!black}{待核公式：}\textbackslash{}mu \&gt; \textbackslash{}mu\_0；\(t \geqslant t_\alpha(n-1)\)\par \(\mu \geqslant \mu_0\)；\textcolor{red!65!black}{待核公式：}\textbackslash{}mu \&lt; \textbackslash{}mu\_0；\(t \leqslant -t_\alpha(n-1)\)\par \(\mu_1 - \mu_2 = \delta\)；\(\mu_1 - \mu_2 \neq \delta\)； rowspan="3"\(\sigma_1^2, \sigma_2^2\)已知； rowspan="3"\(Z = \frac{\overline{X} - \overline{Y} - \delta}{\sqrt{\frac{\sigma_1^2 + \sigma_2^2}{n_1 + n_2}}}\)；\(|z| \geqslant z_{\alpha/2}\)\par \(\mu_1 - \mu_2 \leqslant \delta\)；\textcolor{red!65!black}{待核公式：}\textbackslash{}mu\_1 - \textbackslash{}mu\_2 \&gt; \textbackslash{}delta；\(z \geqslant z_\alpha\)\par \(\mu_1 - \mu_2 \geqslant \delta\)；\textcolor{red!65!black}{待核公式：}\textbackslash{}mu\_1 - \textbackslash{}mu\_2 \&lt; \textbackslash{}delta；\(z \leqslant -z_\alpha\)\par \(\mu_1 - \mu_2 = \delta\)；\(\mu_1 - \mu_2 \neq \delta\)； rowspan="3"\(\sigma_1^2 = \sigma_2^2\)未知； rowspan="3"\(t = \frac{\overline{X} - \overline{Y} - \delta}{S_w\sqrt{\frac{1}{n_1 + \frac{1}{n_2}}}}\)；\(|t| \geqslant z_{\alpha/2}(n_1 + n_2 - 2)\)\par \(\mu_1 - \mu_2 \leqslant \delta\)；\textcolor{red!65!black}{待核公式：}\textbackslash{}mu\_1 - \textbackslash{}mu\_2 \&gt; \textbackslash{}delta；\(t \geqslant t_\alpha(n_1 + n_2 - 2)\)\par \(\mu_1 - \mu_2 \geqslant \delta\)；\textcolor{red!65!black}{待核公式：}\textbackslash{}mu\_1 - \textbackslash{}mu\_2 \&lt; \textbackslash{}delta；\(t \leqslant -t_\alpha(n_1 + n_2 - 2)\)\par \(\sigma_1^2 = \sigma_0^2\)；\(\sigma_1^2 \neq \sigma_0^2\)； rowspan="3"\(\mu\)未知； rowspan="3"\(\chi^2 = \frac{(n-1)S^2}{\sigma_0^2}\)； rowspan="2"\(\chi^2 \geqslant \chi_{\alpha/2}^2(n-1)\)或\(\chi^2 \geqslant \chi_{1-\frac{\alpha}{2}}^2(n-1)\)\par \(\sigma_1^2 \leqslant \sigma_0^2\)；\textcolor{red!65!black}{待核公式：}\textbackslash{}sigma\_1\textasciicircum{}2 \&gt; \textbackslash{}sigma\_0\textasciicircum{}2\par \(\sigma_1^2 \geqslant \sigma_0^2\)；\textcolor{red!65!black}{待核公式：}\textbackslash{}sigma\_1\textasciicircum{}2 \&lt; \textbackslash{}sigma\_0\textasciicircum{}2；\(\chi^2 \geqslant \chi_{\alpha}^2(n-1)\)\(\chi^2 \leqslant \chi_{1-\alpha}^2(n-1)\)\par \(\sigma_1^2 = \sigma_2^2\)；\(\sigma_1^2 \neq \sigma_2^2\)； rowspan="3"\(\mu_1, \mu_2\)未知； rowspan="3"\(F = \frac{S_1^2}{S_2^2}\)；\(F \geqslant F_{\alpha/2}(n_1 - 1, n_2 - 1)\)或\(F \leqslant F_{1-\frac{\alpha}{2}}(n_1 - 1, n_2 - 1)\)\par \(\sigma_1^2 \leqslant \sigma_2^2\)；\textcolor{red!65!black}{待核公式：}\textbackslash{}sigma\_1\textasciicircum{}2 \&gt; \textbackslash{}sigma\_2\textasciicircum{}2；\(F \geqslant F_\alpha(n_1 - 1, n_2 - 1)\)\par \(\sigma_1^2 \geqslant \sigma_2^2\)；\textcolor{red!65!black}{待核公式：}\textbackslash{}sigma\_1\textasciicircum{}2 \&lt; \textbackslash{}sigma\_2\textasciicircum{}2；\(F \leqslant F_{1-\alpha}(n_1 - 1, n_2 - 1)\)\par \(\mu_D = 0\)；\(\mu_D \neq 0\)； rowspan="3"成对数据； rowspan="3"\(t = \frac{\overline{D} - 0}{S_D / \sqrt{n}}\)；\(|t| \geqslant t_{\alpha/2}(n-1)\)\par \(\mu_D \leqslant 0\)；\textcolor{red!65!black}{待核公式：}\textbackslash{}mu\_D \&gt; 0；\(t \geqslant t_\alpha(n-1)\)\par \(\mu_D \geqslant 0\)；\textcolor{red!65!black}{待核公式：}\textbackslash{}mu\_D \&lt; 0；\(t \leqslant -t_\alpha(n-1)\)
+\begin{center}
+\small
+表8.2b\quad 水平 \(\alpha\) 的拒绝域
+\par\medskip
+\begin{tabular}{lll}
+\toprule
+原假设 & 备择假设 & 拒绝域\\
+\midrule
+\(\eta=\eta_0\) & \(\eta\ne\eta_0\) &
+\(T\le q_{1-\alpha/2}\) 或 \(T\ge q_{\alpha/2}\)\\[3pt]
+\(\eta\le\eta_0\) & \(\eta>\eta_0\) & \(T\ge q_\alpha\)\\[3pt]
+\(\eta\ge\eta_0\) & \(\eta<\eta_0\) & \(T\le q_{1-\alpha}\)\\[3pt]
+\bottomrule
+\end{tabular}
+\end{center}
 
-
-
-注 \(S_{w}^{2} = \frac{(n_{1} - 1)S_{1}^{2} + (n_{2} - 1)S_{2}^{2}}{(n_{1} + n_{2} - 2)}\) 
-
+正态或 \(t\) 分布对称，故 \(q_{1-\alpha}=-q_\alpha\)，双侧拒绝域也可写成 \(|T|\ge q_{\alpha/2}\)。卡方与 \(F\) 分布不对称，必须分别使用两个尾部，尤其不能将下尾拒绝条件错写为大于下分位数。对于均值检验，标准化统计量随真实均值单调平移；未知方差时条件于正的样本标准差也有该单调性，边界分布给出最不利尾概率。对于方差及方差比检验，统计量是正的卡方或 \(F\) 变量乘以真实方差（比）与原假设边界的比值，亦有单调性。因此这些单侧拒绝域控制复合原假设的水平。两总体方差未知且不等时应使用 Welch 近似，而非合并 \(t\) 检验；所有检验须区分精确与近似分布。原表残损排版已依据公式恢复，原件仍待校对。
 
 \subsection*{8.2 典型例题分析}
 
@@ -2334,156 +2364,77 @@ H _ {0}: \mu = \mu_ {0}, H _ {1}: \mu \neq \mu_ {0},
 
 \subsection*{8.4 深化训练详解}
 
-8.3.1 填空题
-(1) \(t=\frac{\overline{X}-1}{S/\sqrt{n}}\) ; (2) \(\chi^{2}=\frac{(n-1)S^{2}}{\sigma_{0}^{2}}\) ; \(\chi^{2}(n-1)\) ;
+\subsubsection*{8.3.1 填空题}
 
-(3) 概率很小的事件在一次试验中几乎是不可能发生的.
+\par\noindent\textbf{（1）} 对 \(n\ge2,\sigma^2>0\)，取 \(T=(\overline X-1)/(S/\sqrt n)\)。在边界 \(\mu=1\) 时 \(T\sim t(n-1)\)。对 \(\mu<1\)，条件于 \(S>0\) 后右尾概率不大于边界情形，故水平 \(\alpha\) 的右侧拒绝域为 \(T\ge t_\alpha(n-1)\)。
 
-\subsection*{8.3.2 单项选择题}
+\par\noindent\textbf{（2）} 若均值未知，取 \(Q=(n-1)S^2/\sigma_0^2\)，在 \(H_0\) 下 \(Q\sim\chi^2(n-1)\)。若总体均值已知，也可取 \(\sum_i(X_i-\mu)^2/\sigma_0^2\sim\chi^2(n)\)，二者的自由度不能混淆。按通常未知均值的题意，答案为前者。
 
-(1) D; 
+\par\noindent\textbf{（3）} 小概率事件原理在检验中的含义：预先构造一个在原假设成立时概率不超过 \(\alpha\) 的拒绝域；若实际观测落入其中，则按预定规则拒绝原假设。小概率不等于不可能，拒绝可能犯第一类错误，不能将该事件已经发生解释为原假设必然错误。
 
-（2）B；提示 不论总体方差 \(\sigma^{2}\) 是已知还是未知，当显著性水平 \(\alpha\) 变小时，检验的拒绝域会变小，从而接受域增大，因此在 \(\alpha = 0.1\) 下不拒绝原假设 \(H_{0}\) ，则在 \(\alpha = 0.05\) 下必不拒绝 \(H_{0}\) .
+\subsubsection*{8.3.2 单项选择题}
 
-(3) C; 
+\par\noindent\textbf{（1）} 选D。若目的是以数据支持 \(\mu>\mu_0\)，备择必须为 \(\mu>\mu_0\)，原假设为其补集 \(\mu\le\mu_0\)。B两个集合在等号处重叠，C备择包含等号而非严格大于，A将检验方向颠倒。
 
-8.3.3 在进行显著性检验时，由于犯第一类错误的概率是可以控制的，因此原假设 \(H_0\) 和备择假设 \(H_{1}\) 的地位是不对等的。在选择 \(H_0\) 和 \(H_{1}\) 时，要使得两类错误中后果更严重的错误成为第一类错误，最大程度地降低因犯错误造成的不良影响。如果两类错误造成的后果严重程度差不多，则常常取 \(H_0\) 为维持现状，以减少不必要的经济损失。
+\par\noindent\textbf{（2）} 选B（同一样本、同一检验统计量及双侧嵌套拒绝域）。在0.1水平未拒绝意味着 \(p>0.1\)（采用 \(p\le\alpha\) 拒绝的约定），自然也有 \(p>0.05\)。若改变检验方法或拒绝域结构，则不能仅从两个显著性水平推出结论。
 
-8.3.4 若检验结果是不拒绝 \(H_{0}\) ，可能会有两种情况；一是 \(H_{0}\) 为真，此时不会犯错误；二是 \(H_{1}\) 为真，此时就会犯第二类错误。若检验的结果是接受 \(H_{1}\) ，类似地，若此时 \(H_{0}\) 为真，则会犯第一类错误。
+\par\noindent\textbf{（3）} 选C。水平 \(\alpha\) 控制 \(\sup_{\theta\in\Theta_0}P_\theta(\text{拒绝 }H_0)\le\alpha\)。第一类错误概率不必恰等于 \(\alpha\)，第二类错误概率依赖具体备择参数，故A、B、D不是一般结论。
 
-8.3.5 设该次考试的考生成绩记为 X，则 \(X \sim N(\mu, \sigma^{2})\) ，由题意，需检验假设
+\par\noindent\textbf{8.3.3 解答：} 首先确定实际希望通过证据支持的命题，并据此选择备择；原假设通常为与之互补的待反驳基准，并包含需要控制第一类错误的边界。若错误地宣布有效或达标的代价较高，应把相应的未达标区域放进原假设。其次根据效应方向确定单侧或双侧，保证假设集合不重叠并覆盖模型中待判断情形。最后预定显著性水平和功效要求，不能依据已观察到的样本结果随意切换原假设或检验方向。
 
+\par\noindent\textbf{8.3.4 解答：} 若不拒绝 \(H_0\)，当备择为真时可能犯第二类错误；若拒绝 \(H_0\) 而支持 \(H_1\)，当原假设为真时可能犯第一类错误。未拒绝不表示已证明原假设，拒绝也不意味着备择绝对为真。错误概率是在各真实参数下重复抽样的概率，而非给定本次决定之后其错误的后验概率。
 
-\begin{equation*}
-H _ {0}: \mu = 7 0, H _ {1}: \mu \neq 7 0 _ {1}.
-\end{equation*}
+\par\noindent\textbf{8.3.5 解答：} 假设36位考生是独立正态样本，15为以 \(n-1\) 为分母的样本标准差，且总体方差未知。设 \(H_0:\mu=70,H_1:\mu\ne70\)。在 \(H_0\) 下
+\[
+ T=\frac{\overline X-70}{S/\sqrt{36}}\sim t(35).
+\]
+观测 \(t=(66.5-70)/(15/6)=-1.4\)，双侧临界值 \(t_{0.025}(35)\approx2.030108\)，\(p=2P(t_{35}\ge1.4)\approx0.170316\)。因为 \(|t|<2.030108\)，在0.05水平不拒绝 \(H_0\)。相应95\%置信区间为 \(66.5\pm2.030108(2.5)\)，约 \((61.424730,71.575270)\)，包含70。结论是证据不足以认定平均成绩不同于70分，不是证明均值恰为70。
 
+\par\noindent\textbf{8.3.6 解答：} 在 \(H_0\) 下 \(\sqrt n(\overline X-\mu_0)\sim N(0,1)\)，预定拒绝域的实际第一类错误概率为
+\[
+ \alpha_n=2[1-\Phi(0.5\sqrt n)].
+\]
+要求 \(\alpha_n\le0.05\)，即 \(0.5\sqrt n\ge z_{0.025}\)，所以 \(n\ge4z_{0.025}^2\approx15.365835\)，最小整数为16。独立核对：\(n=15\) 时 \(\alpha_n\approx0.052808\)，\(n=16\) 时 \(\alpha_n\approx0.045500\)，分别不达标与达标。固定拒绝域未必能在整数容量下恰好实现0.05，故按水平上界解释。
 
-由于总体方差 \(\sigma^{2}\) 未知，故取检验统计量 \(t=\frac{\overline{X}-\mu_{0}}{S/\sqrt{n}}\) 。当原假设 \(H_{0}\) 成立时， \(t\sim t(n-1)\) 。现 \(\alpha=0.05,\quad n=36\) ，检验的拒绝域为：
+\par\noindent\textbf{8.3.7 解答：} 设新配方总体平均持续时间为 \(\mu\)，题目基准为 \(6+2=8\) 小时。样本量16、\(s=0.6\)，边界统计量
+\[
+ T=\frac{\overline X-8}{S/\sqrt{16}},\qquad
+ t=\frac{8.4-8}{0.6/4}=\frac83.
+\]
+在 \(\mu=8\) 时 \(T\sim t(15)\)。如果目标是取得超过8小时的正向证据，设 \(H_0:\mu\le8,H_1:\mu>8\)，上尾临界值 \(t_{0.05}(15)\approx1.753050\)，\(p\approx0.008798\)，故拒绝 \(H_0\)，有证据支持平均持续时间超过8小时。95\%单侧下限 \(8.4-1.753050(0.15)\approx8.137042\)，也高于8。
+若目标是发现未达到8小时，则检验 \(H_0:\mu\ge8,H_1:\mu<8\)，左尾 \(p\approx0.991202\)，不拒绝，不能据此独立证明达标；若检验恰好增加2小时，则双侧 \(p\approx0.017595\)，拒绝等于8，方向为较高。三种问题的统计决策不同，必须按事前研究目标选定；原件题意待核。
 
+\par\noindent\textbf{8.3.8 解答：} 以是否超过允许的标准差作为质量异常判据，设 \(H_0:\sigma^2\le0.25,H_1:\sigma^2>0.25\)。在边界且均值未知时
+\[
+ Q=\frac{19S^2}{0.25}\sim\chi^2(19).
+\]
+样本观测 \(q=19(0.6^2)/0.25=27.36\)。上尾0.05临界值约30.143527，右尾 \(p\approx0.096543\)。因为 \(27.36<30.143527\)，在0.05水平不拒绝 \(H_0\)。只能说尚无充分证据表明精度标准被违反；不能证明机床必然正常，也不能将样本标准差0.6直接等同于总体标准差。若目标是以证据证明符合规格，应事前设计相反方向的检验或使用单侧置信上限。
 
-\begin{equation*}
-\mid t \mid \geqslant t _ {0. 0 2 5} (3 5) = 2. 0 3 0 1.
-\end{equation*}
-
-
-由 \(\mu_{0}=70,\quad\bar{x}=66.5,\quad s=15\) ，计算得 \(|t|=1.4<t_{0.025}(15)\) ，故不拒绝 \(H_{0}\) ，认为这次考试全体考生的平均成绩为70分.
-
-8.3.6 由于总体方差已知，因此取检验统计量 \(Z = \frac{\overline{X} - \mu_0}{1 / \sqrt{n}}\) ，当原假设 \(H_0\) 成立时，
-
-
-\begin{equation*}
-Z = \frac {\overline {{{X}}} - \mu_ {0}}{1 / \sqrt {n}} \sim N (0, 1),
-\end{equation*}
-
-
-因此由
-
-
-\begin{equation*}
-P \{| \overline {{{X}}} - \mu_ {0} | \geqslant 0. 5 \} = P \left\{\frac {| \overline {{{X}}} - \mu_ {0} |}{1 / \sqrt {n}} \geqslant \frac {0 . 5}{1 / \sqrt {n}} \right\} \leqslant 0. 0 5
-\end{equation*}
-
-
-可知 \(\frac{0.5}{1 / \sqrt{n}}\geqslant z_{0.025} = 1.96\) ，解得 \(n\geqslant 15.37\) ，从而样本容量 \(n\) 应至少取16.
-
-8.3.7 记 X 为新配方的药效持续时间，则 \(X \sim N(\mu, \sigma^{2})\) 。由题意，检验如下假设
-
-
-\begin{equation*}
-H _ {0}: \mu \leqslant 8, H _ {1}: \mu > 8.
-\end{equation*}
-
-
-由于总体的方差未知，因此取检验统计量为 \(t = \frac{\overline{X} - \mu_0}{S / \sqrt{n}}\) ， \(\alpha = 0.05\) ， \(n = 16\) ，检验的拒绝域为：
-
-
-\begin{equation*}
-t \geqslant t _ {0. 0 5} (1 5) = 1. 7 5 3.
-\end{equation*}
-
-
-由 \(\mu_0 = 8\) ， \(\bar{x} = 8.4\) ， \(s = 0.6\) ，计算得 \(t = 2.67 > t_{0.05}(15)\) ，故拒绝 \(H_0\) ，认为药物的新配方已经达到疗效.
-
-8.3.8 记 X 为仪器的长度，则 \(X \sim N(\mu, \sigma^{2})\) 。由题意，检验如下假设
-
-
-\begin{equation*}
-H _ {0}: \sigma^ {2} \geqslant \sigma_ {0} ^ {2} = 0. 5 ^ {2}, H _ {1}: \sigma^ {2} <   0. 5 ^ {2}.
-\end{equation*}
-
-
-选取检验统计量 \(\chi^{2}=\frac{(n-1)S^{2}}{\sigma_{0}^{2}}\) ， \(\alpha=0.05\) ，检验的拒绝域为：
-
-
-\begin{equation*}
-\chi^ {2} \leqslant \chi_ {0. 0 5} ^ {2} (1 9) = 3 0. 1 4 3.
-\end{equation*}
-
-
-现在 n=20， \(s^{2}=0.6^{2}\) ， \(\sigma_{0}^{2}=0.5^{2}\) ，计算得 \(\chi^{2}=27.36\) ，由于 \(\chi^{2}<\chi_{0.05}^{2}(19)\) ，故拒绝原假设，认为该机床工作存在异常。
-
-8.3.9 当 \(H_0\) 成立时， \(\frac{\overline{X} - \mu_0}{\sigma_0 / \sqrt{n}}\sim N(0,1)\) ，因此犯第一类错误的概率为
-
-
-\begin{equation*}
-\begin{array}{r l} P \{\text {拒绝} H _ {0} \mid H _ {0} \text {为真} \} & = P _ {\mu_ {_ 0}} \{\overline {{X}} - \mu_ {_ 0} \geqslant c \} = P _ {\mu_ {_ 0}} \left(\frac {\overline {{X}} - \mu_ {_ 0}}{\sigma_ {_ 0} / \sqrt {n}} \geqslant \frac {c}{\sigma_ {_ 0} / \sqrt {n}}\right) \\ & = 1 - P _ {\mu_ {_ 0}} \left(\frac {\overline {{X}} - \mu_ {_ 0}}{\sigma_ {_ 0} / \sqrt {n}} <   \frac {c}{\sigma_ {_ 0} / \sqrt {n}}\right) \\ & = 1 - \varPhi \left(\frac {c}{\sigma_ {_ 0} / \sqrt {n}}\right). \end{array}
-\end{equation*}
-
-
-当 \(H_{1}\) 成立时， \(\frac{\overline{X} - \mu_1}{\sigma_0 / \sqrt{n}}\sim N(0,1)\) ，因此犯第二类错误的概率为
-
-
-\begin{equation*}
-\begin{array}{r l} & {P \{\text {拒绝} H _ {0} \mid H _ {0} \text {不真} \} = P _ {\mu_ {1}} \{\overline {{{X}}} - \mu_ {0} <   c \} = P _ {\mu_ {1}} \left(\frac {\overline {{{X}}} - \mu_ {1}}{\sigma_ {0} / \sqrt {n}} <   \frac {c + (\mu_ {0} - \mu_ {1})}{\sigma_ {0} / \sqrt {n}}\right)} \\ & {\qquad \qquad \qquad = \varPhi \left(\frac {c + (\mu_ {0} - \mu_ {1})}{\sigma_ {0} / \sqrt {n}}\right).} \end{array}
-\end{equation*}
-
+\par\noindent\textbf{8.3.9 解答：} 设 \(\sigma_0>0\)，拒绝域为 \(\overline X\ge\mu_0+c\)。在两个简单假设下分别有 \(\overline X\sim N(\mu_j,\sigma_0^2/n)\)，\(j=0,1\)。故
+\[
+\begin{aligned}
+ \alpha(c)&=P_{\mu_0}(\overline X\ge\mu_0+c)
+ =1-\Phi\left(\frac{c\sqrt n}{\sigma_0}\right),\\
+ \beta(c)&=P_{\mu_1}(\overline X<\mu_0+c)
+ =\Phi\left(\frac{(\mu_0+c-\mu_1)\sqrt n}{\sigma_0}\right).
+\end{aligned}
+\]
+连续分布在边界无质量，不等号严格与否不改变概率。若指定第一类错误概率 \(\alpha_0\)，可取 \(c=z_{\alpha_0}\sigma_0/\sqrt n\)，功效为
+\(1-\Phi(z_{\alpha_0}-(\mu_1-\mu_0)\sqrt n/\sigma_0)\)。
 
 \subsection*{8.5 综合提高训练}
 
 8.5.1 设某公司的月利润 \(X \sim N(\mu, \sigma^{2})\) ，经 16 次抽样得到样本均值为 50.5（万元），样本标准差为 0.2（万元）。求：（1）求 \(\sigma^{2}\) 的置信度为 90\% 的区间估计；（2）在 \(\alpha = 0.05\) 下，检验 \(\mu \leqslant 50\) 是否成立。
 
-解 （1）已知 \(n=16,\overline{x}=50.5,s=1.2,\alpha=0.1\) ，而
-
-
-\begin{equation*}
-\chi_ {\frac {\alpha}{2}} ^ {2} (n - 1) = \chi_ {0. 0 5} ^ {2} (1 5) = 2 5. 9 9 6, \chi_ {1 - \frac {\alpha}{2}} ^ {2} (n - 1) = \chi_ {0. 9 5} ^ {2} (1 5) = 7. 2 6 1,
-\end{equation*}
-
-
-由于
-
-
-\begin{equation*}
-\frac {(n - 1) s ^ {2}}{\chi_ {\frac {\alpha}{2}} ^ {2} (n - 1)} = \frac {1 5 \times 1 . 2 ^ {2}}{2 5 . 9 9 6} = 0. 8 3 1,
-\end{equation*}
-
-
-
-\begin{equation*}
-\frac {(n - 1) s ^ {2}}{\chi_ {1 - \frac {\alpha}{2}} ^ {2} (n - 1)} = \frac {1 5 \times 1 . 2 ^ {2}}{7 . 2 6 1} = 2. 9 7 5,
-\end{equation*}
-
-
-故 \(\sigma^{2}\) 的置信度为 90\% 的置信区间为 \((0.831, 2.97)\) .
-
-(2) 要检验的假设为
-
-
-\begin{equation*}
-H _ {0}: \mu \leqslant 5 0, H _ {1}: \mu > 5 0,
-\end{equation*}
-
-
-而 \(\alpha = 0.05\) ， \(t_{\alpha}(n - 1) = t_{0.05}(8) = 1.8595\) ，由于
-
-
-\begin{equation*}
-t = \frac {\overline {{x}} - 5 0}{s / \sqrt {n}} = \frac {5 0 . 5 - 5 0}{\frac {1 . 2}{4}} = 1. 6 6 6 7,
-\end{equation*}
-
-
-且 1.6667<1.8595，因此拒绝 \(H_{0}\) ，故不可以认为 \(\mu\leqslant50\) 成立.
+\par\noindent\textbf{解答：} 原题面样本标准差为0.2万元，旧解却使用1.2万元，且自由度错误、拒绝决定与比较结果相反。两种数据分别计算，不擅自认定原件。
+（1）正态样本 \(n=16\)，均值未知，90\%方差区间为
+\[
+ \left(\frac{15s^2}{\chi^2_{0.05}(15)},
+ \frac{15s^2}{\chi^2_{0.95}(15)}\right).
+\]
+卡方分位数分别约24.995790和7.260944。若采用题面 \(s=0.2\)，区间约 \((0.024004,0.082634)\)；若采用旧解 \(s=1.2\)，区间约 \((0.864146,2.974820)\)，单位均为平方万元。
+（2）设 \(H_0:\mu\le50,H_1:\mu>50\)，边界统计量 \(T=(\overline X-50)/(S/4)\sim t(15)\)。右尾临界值约1.753050。
+若 \(s=0.2\)，则 \(t=10\)，\(p\approx2.49845\times10^{-8}\)，拒绝 \(H_0\)；若 \(s=1.2\)，则 \(t=5/3\)，\(p\approx0.058160\)，不拒绝 \(H_0\)。两组数据导致相反决定，原件必须核对；现存题面优先给出第一组结果，并保留第二组供校勘。
 
 例 8.5.2 设总体 \(X \sim N(\mu_{1}, \sigma_{0}^{2})\) 和 \(Y \sim N(\mu_{2}, \sigma_{0}^{2})\) 相互独立，其中 \(\sigma_{0}^{2}\) 已知，现从两总体中分别抽取样本 \(X_{1}, X_{2}, \cdots, X_{n1}\) 和 \(Y_{1}, Y_{2}, \cdots, Y_{n2}\) ，给定显著性水平 \(\alpha\) ，试给出检验
 
@@ -2495,31 +2446,16 @@ H _ {0}: \mu_ {1} \leqslant k \mu_ {2}, H _ {1}: \mu_ {1} > k \mu_ {2}
 
 的拒绝域，其中 k > 0 为常数.
 
-解 记 \(\overline{X}\) 和 \(\overline{Y}\) 分别为两样本的样本均值，则拒绝域的形式为 \(\overline{x}-k\overline{y}\geqslant c\) 。由于
-
-
-\begin{equation*}
-\frac {\overline {{X}} - k \overline {{Y}} - \left(\mu_ {1} - k \mu_ {2}\right)}{\sqrt {\frac {\sigma_ {0} ^ {2}}{n _ {1}} + \frac {k ^ {2} \sigma_ {0} ^ {2}}{n _ {2}}}} = \frac {\overline {{X}} - k \overline {{Y}} - \left(\mu_ {1} - k \mu_ {2}\right)}{\sigma_ {0} \sqrt {\frac {1}{n _ {1}} + \frac {k ^ {2}}{n _ {2}}}} \sim N (0, 1),
-\end{equation*}
-
-
-因此
-
-\(P\{\text{拒绝} H_{0} \mid H_{0}\text{为真}\} = P_{H_{0}}\{\overline{X} - k\overline{Y} \geqslant c\}\) 
-
-
-\begin{equation*}
-\begin{array}{l} = P _ {H _ {0}} \left(\frac {\overline {{{X}}} - k \overline {{{Y}}}}{\sigma_ {0} \sqrt {\frac {1}{n _ {1}} + \frac {k ^ {2}}{n _ {2}}}} \geqslant \frac {c}{\sigma_ {0} \sqrt {\frac {1}{n _ {1}} + \frac {k ^ {2}}{n _ {2}}}}\right) \\ \leqslant P _ {H _ {0}} \left(\frac {\overline {{{X}}} - k \overline {{{Y}}} - (\mu_ {1} - k \mu_ {2})}{\sigma_ {0} \sqrt {\frac {1}{n _ {1}} + \frac {k ^ {2}}{n _ {2}}}} \geqslant \frac {c}{\sigma_ {0} \sqrt {\frac {1}{n _ {1}} + \frac {k ^ {2}}{n _ {2}}}}\right) = \alpha , \end{array}
-\end{equation*}
-
-
-取 \(\frac{c}{\sigma_0\sqrt{\frac{1}{n_1} + \frac{k^2}{n_2}}} = z_\alpha\) ，解得 \(c = z_{\alpha}\sigma_{0}\sqrt{\frac{1}{n_{1}} + \frac{k^{2}}{n_{2}}}\) 从而在显著性水平 \(\alpha\) 下，检验的拒绝域为：
-
-
-\begin{equation*}
-\overline {{{x}}} - k \overline {{{y}}} \geqslant z _ {\alpha} \sigma_ {0} \sqrt {\frac {1}{n _ {1}} + \frac {k ^ {2}}{n _ {2}}}.
-\end{equation*}
-
+\par\noindent\textbf{解答：} 令 \(D=\overline X-k\overline Y\)，在两独立正态样本模型下
+\[
+ D\sim N\left(\mu_1-k\mu_2,\,
+ \sigma_0^2(1/n_1+k^2/n_2)\right).
+\]
+记 \(v=\sigma_0\sqrt{1/n_1+k^2/n_2}>0\)、\(d=\mu_1-k\mu_2\)。拒绝域取 \(D\ge c\)，则 \(P_d(D\ge c)=1-\Phi((c-d)/v)\) 随 \(d\) 递增。因此在 \(d\le0\) 的原假设下，最大拒绝概率在 \(d=0\) 取得。令其等于 \(\alpha\)，得 \(c=vz_\alpha\)，故所求拒绝域为
+\[
+ \overline x-k\overline y\ge z_\alpha\sigma_0\sqrt{1/n_1+k^2/n_2}.
+\]
+对备择 \(d>0\)，功效为 \(1-\Phi(z_\alpha-d/v)\)，严格大于 \(\alpha\)。
 
 \subsection*{2013 年考研试题概率论与数理统计考题}
 
