@@ -1,6 +1,6 @@
 # 三千弱水 · 当前项目状态与续审入口
 
-> 更新于 2026-11-22。本页只保留最新状态，不再堆叠历次题号累计记录。精简前逐批历史可在 [备份分支](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-simplify-2026-11-22/docs/CONTINUE.md)恢复。
+> 更新于 2026-11-30。本页只保留最新状态，不再堆叠历次题号累计记录。精简前逐批历史可在 [备份分支](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/backup/pre-simplify-2026-11-22/docs/CONTINUE.md)恢复。
 
 ## 项目入口
 
@@ -16,7 +16,7 @@
 
 ## 研究生入学考试数学分析真题集解（三册，2026-11-30）
 
-[首批主稿及来源、质检台账](../exams/liang-math-analysis-exam-solutions/README.md)：5份合订OCR已读取，缺201–400页；上册1.1第1–7题完成独立题解，下一断点第8题。原始MD 5/5份已逐字节校验入库，原图、正式编译及整书终验未完成。与既有高校真题按来源交叉去重，中文书优先。
+[首批主稿及来源、质检台账](../exams/liang-math-analysis-exam-solutions/README.md)：六个标称页段（5份MD+1份TXT）均已入库，标称覆盖1,167/1,167页段；201–400 TXT已核对10,416行、609,756字节并保留于source-original/。合订OCR内部卷序为上→下→中，书稿按上→中→下整理。上册1.1第1–7题完成独立题解，下一断点第8题。424处图片引用、OCR逐页完整性、正式编译及整书终验仍未完成。与既有高校真题按来源交叉去重，中文书优先。
 
 ## 数学分析习题集七册（2026-11-30）
 
