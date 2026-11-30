@@ -45,7 +45,7 @@
 | 线性代数——挑战性习题（第2版） | [zhang-challenging-problems](books/zhang-challenging-problems/) | [main.tex](books/zhang-challenging-problems/main.tex) |
 | 高等代数（张贤科） | [zhang-xuke-advanced-algebra](books/zhang-xuke-advanced-algebra/) | [main.tex](books/zhang-xuke-advanced-algebra/main.tex) |
 | 高等代数解题方法（张贤科） | [zhang-xuke-algebra-problem-methods](books/zhang-xuke-algebra-problem-methods/) | [main.tex](books/zhang-xuke-algebra-problem-methods/main.tex) |
-| 高等代数解题法（赵礼峰） | [zhao-lifeng-algebra-problem-methods](books/zhao-lifeng-algebra-problem-methods/) | [main.tex](books/zhao-lifeng-algebra-problem-methods/main.tex)（第1、2章及3.1节阶段稿；[原稿](books/zhao-lifeng-algebra-problem-methods/source.md)保留） |
+| 高等代数解题法（赵礼峰） | [zhao-lifeng-algebra-problem-methods](books/zhao-lifeng-algebra-problem-methods/) | [main.tex](books/zhao-lifeng-algebra-problem-methods/main.tex)（第1、2章及第3章3.1—3.2节阶段稿；[原稿](books/zhao-lifeng-algebra-problem-methods/source.md)保留） |
 | 高等代数题解精粹（钱吉林，第2版） | [qian-jilin-algebra-solutions](books/qian-jilin-algebra-solutions/) | [main.tex](books/qian-jilin-algebra-solutions/main.tex)（第1章第1节阶段稿；[原稿](books/qian-jilin-algebra-solutions/source.md)保留） |
 | 考研高等代数辅导——精选名校真题（刘洪星） | [liu-hongxing-algebra-exam-guide](books/liu-hongxing-algebra-exam-guide/) | [main.tex](books/liu-hongxing-algebra-exam-guide/main.tex)（第1章多项式概念专题阶段稿；[原稿](books/liu-hongxing-algebra-exam-guide/source.md)保留） |
 | 高等代数考研教案（北大第四版，第3版，徐仲等） | [xu-zhong-algebra-exam-lesson-plans](books/xu-zhong-algebra-exam-lesson-plans/) | [main.tex](books/xu-zhong-algebra-exam-lesson-plans/main.tex)（第1章数域判定专题阶段稿；[原稿](books/xu-zhong-algebra-exam-lesson-plans/source.md)保留） |
@@ -76,19 +76,7 @@ make zhang-check           # Zhang 挑战性习题专项验收
 
 ## 全库累计数学质检概况（2026-11-30）
 
-最新推进：赵礼峰《高等代数解题法》已完成第1章四节、第2章两节及第3.1节，累计60例107道编号习题共167项，其中161项按可见题意独立推导且未列为缺损待核；6项（1.1-3、1.3-7、1.4-4、2.1-8、2.2-2、3.1-1）存在原稿缺损或题设矛盾。章节重构覆盖7/27=25.93%，不是全书终审率。下次接续第3.2节。正文提交 [a3954f4](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/a3954f42cce1d8aaffef2687d73c192a1a8b206e)、复算纠错 [001d90e](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/001d90e95d8ff0751db56c027ad7eaa707318479)。
-
-本轮钱吉林《高等代数题解精粹》第2版建立唯一 main.tex，完成第一章第1节“概念、根”16道题逐题复审及详细解析，26节中完成1节（3.85%）。题1--6、8--16完成；题7按当前识别题面存在反例（取全部 $f_i=1$），已标记题设待原页核实，并给出除式若为 $x^5-1$ 时的条件性修正版。重新核验题4实数域不可约分解、题9判别式、题12代数数等价刻画、题15四个有理根候选的参数方程、题16常数解与非恒定解分类。SymPy 精确核验判别式、两种参数特例的因式分解、题15参数筛选及题7反例；XeLaTeX 使用 ctexbook 兼容类两遍编译，11页，日志无 Overfull、Missing character、Undefined control sequence 或 TeX 错误。此测试不等于 ElegantBook 正式类编译，正式全稿构建及 PDF 逐页视觉验收待做。提交 [fac60dc](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/fac60dc9c2ea2090c9818cee7ea3de38b7b537fb)。
-
-四册新增中文教辅队列（章节覆盖率只统计已重构正文，不等于全书终审率）：
-
-| 书目 | 正文重构进度 | 本轮状态 |
-| --- | ---: | --- |
-| 赵礼峰《高等代数解题法》 | 7/27（25.93%） | 主稿持续重构，下一断点第3.2节 |
-| 钱吉林《高等代数题解精粹》第2版 | 1/26（3.85%） | 主稿已建立，第1.1节16题复审；1题待原页核对 |
-| 刘洪星《考研高等代数辅导》 | 第1章1个专题 | 建立主稿，4例复审；其余专题待做 |
-| 徐仲等《高等代数考研教案》第3版 | 第1章1.3.1专题 | 建立主稿，3例复审；纠正1处OCR方向错误 |
-
+最新推进：赵礼峰《高等代数解题法》已完成第1章四节、第2章两节及第3章3.1—3.2节，共8/27=29.63%章节覆盖；累计70例141道编号习题共211项，202项按可见题意独立推导，9项待核（1.1-3、1.3-7、1.4-4、2.1-8、2.2-2、3.1-1、3.2-1、3.2-24、3.2-29）。第3.2节新增10例34题；例3.2-1按可见方程得相容条件2a+b-c-d=0，与原稿结论冲突；习题3.2-24可见右端符号下不存在同解参数；习题3.2-29补充n≥2限制并给出n=1反例。实际执行SymPy 56组精确复算，全部通过；第3.2节ctexbook兼容片段XeLaTeX两遍生成4页，日志无Overfull、Missing character、Undefined control sequence或TeX错误，并逐页检查；第2.2节片段5页也已两遍编译和视觉检查。提交 [4e49b69](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/4e49b6993f69c3c8986e5e46ee32d3344d67bf1a)。GitHub正式工作流已触发，但select任务失败、编译任务跳过，日志接口404，原因未明；正式ElegantBook全稿编译和PDF逐页终验未完成。下一断点第4章4.1节矩阵的运算。
 
 上轮记录（第2.1节历史基线）：赵礼峰《高等代数解题法》已完成第1章四节及第2.1节，原目录27个编号节中5/27=18.52%阶段性重构覆盖。累计42例78道编号习题共120项，116项按可见题意独立推导，4项缺损仅给条件性解答（1.1-3、1.3-7、1.4-4、2.1-8）；1.3-10求值位置及2.1-2小题标号待原页核验。本轮新增17例11道编号习题，习题含24个小问（单问题按1计），不重复累计小问。重点修复例2.1-5求和误写、例12乘积漏指标、例17递推下标、奇异参数公式，并保留习题8阶数矛盾。实际执行SymPy 33组独立精确验证（含小阶数代入与符号运算），全部通过；以本节10组代表性公式和中文说明用ctexbook执行XeLaTeX两遍，生成1页，日志无Overfull、Missing character、Undefined control sequence及TeX错误。实际测试不等于全稿或正式ElegantBook构建；本地kpsewhich未找到elegantbook.cls。正文提交 [37a991a](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/37a991a77e51f2b3e8697455526c75d7e7e094df)，下一断点2.2节矩阵行列式。原稿未改动，无重复归档。上轮台账撤销无可追溯执行证据的复算及编译表述，本次仅统计已实际运行的检查。
 
