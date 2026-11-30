@@ -6,6 +6,7 @@ textbook fidelity, XeLaTeX compilation, PDF layout or publication rights.
 """
 from __future__ import annotations
 import csv
+import hashlib
 import math
 import re
 import sys
@@ -72,22 +73,55 @@ def tex_sanity(filename: str, source: str) -> None:
         )
 
 
+ORIGINALS = (
+    ("solutions.tex", "dc0e7160fb50e9d34f994b19ace66b23cdf56718", 9445),
+    ("extensions-part-i.tex", "55434f8c0b44e2d7e24cc043fe75010304c06e5f", 8651),
+    ("extensions-part-ii.tex", "75f5b1ca63e9c7011b5fd0ad856863e68958a094", 10124),
+    ("extensions-part-iii.tex", "14569dbbdabe7f5ada63a9516226e3fe4a17b320", 11364),
+    ("extensions-part-iv.tex", "1843abc983ae96c189a0973db16f9934be32aac2", 13431),
+    ("extensions-part-v.tex", "b35ca7b615b0af30e07ca9365c0f97ec22bbae44", 12256),
+    ("extensions-part-vi.tex", "b27a08bac25e799df0fe5577fd5620930a26f6a1", 12382),
+    ("extensions-part-vii.tex", "e910ac60bdd31c5f99934454249e83ed1fc139f0", 12531),
+    ("extensions-part-viii.tex", "5d8cd1efb400491faa118d6181de47d33fd0d2a0", 12254),
+    ("extensions-part-ix.tex", "45acc99a1366e17cb471cfa3ad5c2660f98f9cdc", 13647),
+    ("extensions-part-x.tex", "98f2f70657d80dbe40b6eaeb82519323e711d7c8", 12321),
+    ("extensions-part-xi.tex", "4eeae3067a7361b2ffb4fd710df763c9ee16c00f", 12894),
+    ("extensions-part-xii.tex", "64e2e8b14a36d7f91f756d92b25a5da16a4fd38f", 12794),
+)
+
+def original_sources():
+    data = (ROOT / "solutions.tex").read_bytes()
+    found = {}
+    pattern = re.compile(
+        rb"^% === BEGIN ZORICH ([\w-]+\.tex) SHA ([a-f0-9]{40}) BYTES (\d+) ===\n"
+        rb"(.*?)^% === END ZORICH \1 ===\n", re.M | re.S)
+    blocks = list(pattern.finditer(data))
+    assert len(blocks) == len(ORIGINALS), "wrong merged source inventory"
+    assert data[blocks[0].start():] == b"".join(m[0] for m in blocks)
+    for match, expected in zip(blocks, ORIGINALS):
+        name, sha, size = match[1].decode(), match[2].decode(), int(match[3])
+        assert (name, sha, size) == expected
+        raw = match[4]
+        assert raw[size:] in (b"", b"\n")
+        raw = raw[:size]
+        assert len(raw) == size
+        assert hashlib.sha1(b"blob " + str(size).encode() + b"\0" + raw).hexdigest() == sha
+        assert name == "solutions.tex" or not (ROOT / name).exists()
+        found[name] = raw.decode("utf-8")
+    return found
+
+
 def check_structure() -> None:
-    files = ["main.tex", "solutions.tex"] + [t[0] for t in GROUPS.values()]
-    for filename in files:
-        source = (ROOT / filename).read_text(encoding="utf-8")
+    sources = original_sources()
+    main = (ROOT / "main.tex").read_text(encoding="utf-8")
+    for filename, source in [("main.tex", main), *sources.items()]:
         if CONTROL.search(source):
             raise AssertionError(f"{filename}: forbidden control character")
         tex_sanity(filename, source)
-
-    main = (ROOT / "main.tex").read_text(encoding="utf-8")
     if main.count(r"\begin{document}") != 1 or main.count(r"\end{document}") != 1:
         raise AssertionError("main.tex must be a single document")
-    for filename in files[1:]:
-        if main.count("\\input{" + filename + "}") != 1:
-            raise AssertionError(f"broken source graph: {filename}")
-
-    original = (ROOT / "solutions.tex").read_text(encoding="utf-8")
+    assert re.findall(r"(?m)^\\input\{([^{}]+)\}$", main) == ["solutions.tex"]
+    original = sources["solutions.tex"]
     numbers = [int(s) for s in re.findall(r"\\section\*\{习题 (\d+)：", original)]
     if numbers != list(range(1, 11)):
         raise AssertionError(f"the book exercises have drifted: {numbers}")
@@ -98,7 +132,7 @@ def check_structure() -> None:
 
     total_extensions = 0
     for group, (filename, expected, prefix) in GROUPS.items():
-        source = (ROOT / filename).read_text(encoding="utf-8")
+        source = sources[filename]
         pattern = rf"\\subsection\*\{{{prefix} {group}-(\d{{2}})："
         keys = [int(s) for s in re.findall(pattern, source)]
         if keys != list(range(1, expected + 1)):
@@ -128,7 +162,7 @@ def check_structure() -> None:
         raise AssertionError("original companion registry does not match A-L source numbering")
     for row in extension_rows:
         group = row["problem_id"].split("-")[0]
-        if (row["source_tex"] != GROUPS[group][0]
+        if (row["source_tex"] != "solutions.tex"
                 or row["provenance"] != "编者原创"
                 or row["solution_status"] != "已录入题解"
                 or row["independent_review_status"] != "待独立数学终验"):

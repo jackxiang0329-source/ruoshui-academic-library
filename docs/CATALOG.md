@@ -12,7 +12,7 @@
 | 中文教材及待重构原件 | 3 | 43 |
 | 考研与高校真题 | 4 | 88 |
 | 专题、图谱与竞赛 | 5 | 30 |
-| 外文译著：分析教材与理论 | 10 | 295 |
+| 外文译著：分析教材与理论 | 10 | 275 |
 | 外文译著：习题、解题与口试 | 10 | 161 |
 | 外文原件与工具书（后续重构） | 8 | 92 |
 | 讲义（单列） | 1 | 33 |
@@ -67,9 +67,9 @@
 | [Gärding 分析学中的若干问题及其历史](../translations/garding-history-of-analysis-zh/) | [书目说明](../translations/garding-history-of-analysis-zh/README.md) · [主稿](../translations/garding-history-of-analysis-zh/main.tex) · [PDF](../translations/garding-history-of-analysis-zh/分析的历史及若干问题.pdf) | [progress.md](../translations/garding-history-of-analysis-zh/progress.md) · [quality-check.md](../translations/garding-history-of-analysis-zh/quality-check.md) · 迁移待核 | 10 |
 | [Gourdon 代数与概率论](../translations/gourdon-algebre-probabilites-zh/) | [书目说明](../translations/gourdon-algebre-probabilites-zh/README.md) · [主稿](../translations/gourdon-algebre-probabilites-zh/main.tex) · [原件：source-fr](../translations/gourdon-algebre-probabilites-zh/source-fr/) | [progress.md](../translations/gourdon-algebre-probabilites-zh/progress.md) | 6 |
 | [Gourdon 数学分析](../translations/gourdon-analyse-zh/) | [书目说明](../translations/gourdon-analyse-zh/README.md) · [主稿](../translations/gourdon-analyse-zh/main.tex) · [原件：source-fr](../translations/gourdon-analyse-zh/source-fr/) | [progress.md](../translations/gourdon-analyse-zh/progress.md) | 6 |
-| [通俗易懂的高等数学](../translations/mooculus-calculus-zh/) | [书目说明](../translations/mooculus-calculus-zh/README.md) · [主稿](../translations/mooculus-calculus-zh/main.tex) | [质检档案](../translations/mooculus-calculus-zh/qa/) | 122 |
+| [通俗易懂的高等数学](../translations/mooculus-calculus-zh/) | [书目说明](../translations/mooculus-calculus-zh/README.md) · [主稿](../translations/mooculus-calculus-zh/main.tex) | [质检档案](../translations/mooculus-calculus-zh/qa/) | 114 |
 | [Rudin 数学分析原理](../translations/rudin-principles-analysis-zh/) | [书目说明](../translations/rudin-principles-analysis-zh/README.md) · [主稿](../translations/rudin-principles-analysis-zh/main.tex) | [progress.md](../translations/rudin-principles-analysis-zh/progress.md) · [quality-check.md](../translations/rudin-principles-analysis-zh/quality-check.md) · 迁移待核 | 22 |
-| [卓里奇数学分析习题解答](../translations/zorich-analysis-solutions-zh/) | [书目说明](../translations/zorich-analysis-solutions-zh/README.md) · [主稿](../translations/zorich-analysis-solutions-zh/main.tex) · [natural-sciences-2011](../translations/zorich-analysis-solutions-zh/natural-sciences-2011/main.tex) | [progress.md](../translations/zorich-analysis-solutions-zh/progress.md) · [quality-check.md](../translations/zorich-analysis-solutions-zh/quality-check.md) · [质检档案](../translations/zorich-analysis-solutions-zh/qa/) · 迁移待核 | 34 |
+| [卓里奇数学分析习题解答](../translations/zorich-analysis-solutions-zh/) | [书目说明](../translations/zorich-analysis-solutions-zh/README.md) · [主稿](../translations/zorich-analysis-solutions-zh/main.tex) · [natural-sciences-2011](../translations/zorich-analysis-solutions-zh/natural-sciences-2011/main.tex) | [progress.md](../translations/zorich-analysis-solutions-zh/progress.md) · [quality-check.md](../translations/zorich-analysis-solutions-zh/quality-check.md) · [质检档案](../translations/zorich-analysis-solutions-zh/qa/) · 迁移待核 | 22 |
 
 ## 外文译著：习题、解题与口试
 

@@ -85,57 +85,8 @@ assert '线性法则' in main  # front-matter theorem register matches Chapter 1
 
 # Chapter 0–5 are compiled from two source-exact bundles. Verify the original
 # six Git blobs at byte level before evaluating the logical chapter order.
-CHAPTER_BUNDLES = (
-    ("chapters-00-02.tex", (
-        ("ch00_functions.tex", "e1ecd3c79db61d09e928743a681223d77437aedc", 11750),
-        ("ch01_limits.tex", "5e7223e0156864bacf9a73f11e35416b76788850", 15953),
-        ("ch02_infinity_continuity.tex", "9baa78554fb5ea8d47a3704c25c0cba51bd0bd35", 12630),
-    )),
-    ("chapters-03-05.tex", (
-        ("ch03_derivatives.tex", "0072c10795330c570fd0c8c27ba69d5548893295", 12089),
-        ("ch04_curve_sketching.tex", "7bf3af161f8fdad42a1059cad5facd3ef3fbeba9", 13263),
-        ("ch05_product_quotient.tex", "72f2e66364749bf68f4a4d36ab16cf145e9ce17a", 6237),
-    )),
-)
-bundle_to_chapters = {}
-for bundle, parts in CHAPTER_BUNDLES:
-    raw = (chapters/bundle).read_bytes()
-    last = 0
-    logical_names = []
-    for old_name, expected_sha, expected_size in parts:
-        header = (
-            f"% === BEGIN ARCHIVED CHAPTER chapters/{old_name} "
-            f"SHA {expected_sha} BYTES {expected_size} ===\n"
-        ).encode("utf-8")
-        footer = f"% === END ARCHIVED CHAPTER chapters/{old_name} ===\n".encode("utf-8")
-        assert raw.count(header) == raw.count(footer) == 1, old_name
-        offset = raw.find(header, last)
-        assert offset >= last, ("archived chapter source order", old_name)
-        start = offset+len(header)
-        original_bytes = raw[start:start+expected_size]
-        assert len(original_bytes) == expected_size and original_bytes.endswith(b"\n")
-        assert raw[start+expected_size:start+expected_size+len(footer)] == footer, old_name
-        sha = hashlib.sha1(
-            b"blob " + str(len(original_bytes)).encode("ascii") + b"\0" + original_bytes
-        ).hexdigest()
-        assert sha == expected_sha, ("archived source bytes changed", old_name, sha)
-        assert original_bytes.count(b"\\chapter{") == 1, old_name
-        assert not (chapters/old_name).exists(), ("stale physical chapter", old_name)
-        logical_names.append(old_name.removesuffix(".tex"))
-        last = start+expected_size+len(footer)
-    bundle_to_chapters[bundle.removesuffix(".tex")] = logical_names
-
-# Chapter numbers 0–15 must occur in original order in the compilation entry.
-physical_inputs=re.findall(
-    r'(?m)^\s*\\input\{chapters/((?:ch\d\d_[^}]*|chapters-\d\d-\d\d))\}', main
-)
-chapter_inputs=[]
-for name in physical_inputs:
-    chapter_inputs.extend(bundle_to_chapters.get(name,[name]))
-assert len(chapter_inputs)==16,chapter_inputs
-assert [int(ch[2:4]) for ch in chapter_inputs]==list(range(16)),chapter_inputs
-assert physical_inputs.count('chapters-00-02') == 1
-assert physical_inputs.count('chapters-03-05') == 1
+from qa_reader_backmatter_archive import chapter_sources
+assert len(chapter_sources()) == 16
 
 # Four historical Markdown QA streams are now one archive. The original
 # Markdown UTF-8 blobs remain byte-exact and recoverable.
@@ -168,4 +119,4 @@ for old_name, old_sha, old_size, had_final_lf in HISTORY:
     assert not (root / "qa" / old_name).exists(), old_name
 
 print('EDITORIAL PASS:',checked,'reader-facing files;',
-      '16 logical chapters, 6/6 original chapter Git blobs restored, 5 answer headings; TikZ cover; terminology checks')
+      '16 logical chapters, 16/16 original chapter Git blobs restored, 5 answer headings; TikZ cover; terminology checks')

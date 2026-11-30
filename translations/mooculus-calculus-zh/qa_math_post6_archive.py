@@ -48,14 +48,15 @@ def main():
     if any(x not in ARCHIVE for x in requested):
         sys.exit("unknown original post-6 mathematics QA filename")
     verify()
-    for name in requested or list(ARCHIVE):
-        historical=Path(__file__).resolve().parent/name
-        print("===== MOOCULUS post-six maths QA: "+name+" =====",flush=True)
-        subprocess.run(
-            [sys.executable,"-B","-c",RUNNER,str(historical)],
-            input=ARCHIVE[name]["source"],text=True,check=True,
-            cwd=Path(__file__).resolve().parent,
-        )
+    from qa_reader_backmatter_archive import historical_checkout
+    with historical_checkout() as book:
+        for name in requested or list(ARCHIVE):
+            historical=book/name
+            print("===== MOOCULUS post-six maths QA: "+name+" =====",flush=True)
+            subprocess.run(
+                [sys.executable,"-B","-c",RUNNER,str(historical)],
+                input=ARCHIVE[name]["source"],text=True,check=True,cwd=book,
+            )
 
 if __name__=="__main__":
     main()

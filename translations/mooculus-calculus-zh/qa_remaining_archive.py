@@ -56,29 +56,14 @@ def main():
           flush=True)
     if requested == ["--verify-only"]:
         return
-    book = Path(__file__).resolve().parent
-    created = []
-    try:
+    from qa_reader_backmatter_archive import historical_checkout
+    with historical_checkout() as book:
         for name, original in data.items():
-            path = book / name
-            if path.exists():
-                if not path.is_file() or path.read_bytes() != original:
-                    raise RuntimeError(f"conflicting historic QA path: {path}")
-            else:
-                try:
-                    with path.open("xb") as out:
-                        created.append(path)
-                        out.write(original)
-                except FileExistsError:
-                    raise RuntimeError(f"race creating historic QA file: {path}")
+            with (book / name).open("xb") as out:
+                out.write(original)
         for name in requested or list(ARCHIVE):
-            print("===== MOOCULUS remaining audit: " + name + " =====",
-                  flush=True)
-            subprocess.run([sys.executable, "-B", str(book / name)],
-                           cwd=book, check=True)
-    finally:
-        for path in reversed(created):
-            path.unlink(missing_ok=True)
+            print("===== MOOCULUS remaining audit: " + name + " =====", flush=True)
+            subprocess.run([sys.executable, "-B", str(book / name)], cwd=book, check=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,923 @@
+% 正式连续章节合订；原章节边界及原字节由 SHA 标记保存。
+% === BEGIN ARCHIVED CHAPTER chapters/ch06_chain_rule.tex SHA 1dbb021bbd7addc74f89888a50dc1f50f6745bf7 BYTES 12690 ===
+\chapter{链式法则}
+到目前为止，我们已经学习了如何对由加法、减法、乘法和除法组合而成的函数求导。函数还有一种极其重要的组合方式——\textbf{复合}。链式法则正是处理复合函数求导的工具。
+
+\section{链式法则}
+考虑 $h(x)=(1+2x)^5$。若记 $f(u)=u^5$、$g(x)=1+2x$，就有 $h(x)=f(g(x))$。能否只利用 $f$ 和 $g$ 的导数求出复合函数的导数？链式法则给出了答案。
+\begin{theorembox}[6.1.1　链式法则]
+若 $g$ 在 $x$ 处可导，且 $f$ 在 $g(x)$ 处可导，则
+\[\boxed{\frac{\mathrm d}{\mathrm dx}f(g(x))=f'(g(x))\,g'(x).}\]
+\end{theorembox}
+\begin{proof}
+固定一个数 $u_0$。由导数定义，当 $u\ne u_0$ 时，定义差额
+\[E(u)=\frac{f(u)-f(u_0)}{u-u_0}-f'(u_0).\]
+由 $f$ 在 $u_0$ 处可导，$\lim_{u\to u_0}E(u)=0$。再令 $E(u_0)=0$，便得到在 $u_0$ 处连续的函数 $E$，并且对于\emph{所考虑定义域中的所有} $u$ 都有恒等式
+\[f(u)-f(u_0)=[f'(u_0)+E(u)](u-u_0).\tag{6.1}\]
+这一步尤其重要：它不要求 $u-u_0$ 非零。现在取 $u=g(x+h)$、$u_0=g(x)$。由于 $g$ 可导，因而连续；由式（6.1），
+\[\frac{f(g(x+h))-f(g(x))}{h}=[f'(g(x))+E(g(x+h))]\frac{g(x+h)-g(x)}h.\]
+令 $h\to0$，由于 $g(x+h)\to g(x)$，$E(g(x+h))\to E(g(x))=0$，因此
+\[\lim_{h\to0}\frac{f(g(x+h))-f(g(x))}{h}=f'(g(x))g'(x).\]
+这就证明了链式法则。
+\end{proof}
+\figurehere[.72\textwidth]{ch6_chain_details.pdf}{复合函数的微小增量与导数定义中的误差项示意。}
+几何上，当自变量增加微小量 $h$ 时，内层函数约增加 $g'(x)h$，外层函数约增加 $f'(g(x))g'(x)h$。这就是链式法则的几何直观。
+\begin{examplebox}[6.1.2]
+计算 $\dfrac{\mathrm d}{\mathrm dx}(1+2x)^5$。
+\zhsolution 设 $f(u)=u^5$、$g(x)=1+2x$，则 $f'(u)=5u^4$、$g'(x)=2$，因此
+\[\boxed{\frac{\mathrm d}{\mathrm dx}(1+2x)^5=5(1+2x)^4\cdot2=10(1+2x)^4.}\]
+\end{examplebox}
+\begin{examplebox}[6.1.3]
+计算 $\dfrac{\mathrm d}{\mathrm dx}\sqrt{1+\sqrt x}$。
+\zhsolution 设 $f(u)=\sqrt u$、$g(u)=1+u$，原函数即 $f(g(f(x)))$。连续应用链式法则，
+\[\boxed{\frac{\mathrm d}{\mathrm dx}\sqrt{1+\sqrt x}=\frac1{2\sqrt{1+\sqrt x}}\cdot1\cdot\frac1{2\sqrt x}=\frac1{4\sqrt x\sqrt{1+\sqrt x}}.}\]
+此公式仅在 $x>0$ 时成立。原函数在 $x=0$ 虽有定义，但从右侧计算差商可知其趋于 $+\infty$，因此在零点没有有限的右导数。
+\end{examplebox}
+利用链式法则、幂函数求导法则和乘积法则，甚至可以不使用商法则来求有理函数的导数。
+\begin{examplebox}[6.1.4]
+计算 $\dfrac{\mathrm d}{\mathrm dx}\dfrac{x^3}{x^2+1}$。
+\zhsolution 将原函数改写为 $x^3(x^2+1)^{-1}$，再用乘积法则与链式法则，得到
+\[\boxed{\frac{\mathrm d}{\mathrm dx}\frac{x^3}{x^2+1}=3x^2(x^2+1)^{-1}-2x^4(x^2+1)^{-2}=\frac{3x^2}{x^2+1}-\frac{2x^4}{(x^2+1)^2}.}\]
+\end{examplebox}
+链式法则比先前的求导规则稍复杂，熟练掌握需要一定练习。
+\exercises{6.1}
+求下列函数的导数。为加强练习和检查结果，可以尝试用多种方法完成部分题目。
+\begingroup\small\setlist[enumerate]{itemsep=0.11em,topsep=0.22em}
+\begin{enumerate}
+\item $x^4-3x^3+\frac12x^2+7x-\pi$。
+\item $x^3-2x^2+4\sqrt x$。
+\item $(x^2+1)^3$。
+\item $x\sqrt{169-x^2}$。
+\item $(x^2-4x+5)\sqrt{25-x^2}$。
+\item $\sqrt{r^2-x^2}$，其中 $r$ 为常数。
+\item $\sqrt{1+x^4}$。
+\item $\dfrac1{\sqrt{5-\sqrt x}}$。
+\item $(1+3x)^2$。
+\item $\dfrac{x^2+x+1}{1-x}$。
+\item $\dfrac{\sqrt{25-x^2}}x$。
+\item $\sqrt{\dfrac{169}{x}-x}$。
+\item $\sqrt{x^3-x^2-\dfrac1x}$。
+\item $\dfrac{100}{(100-x^2)^{3/2}}$。
+\item $\sqrt[3]{x+x^3}$。
+\item $\sqrt{(x^2+1)^2+\sqrt{1+(x^2+1)^2}}$。
+\item $(x+8)^5$。
+\item $(4-x)^3$。
+\item $(x^2+5)^3$。
+\item $(6-2x^2)^3$。
+\item $(1-4x^3)^{-2}$。
+\item $5(x+1-1/x)$。
+\item $4(2x^2-x+3)^{-2}$。
+\item $\dfrac1{1+1/x}$。
+\item $\dfrac{-3}{4x^2-2x+1}$。
+\item $\dfrac{(x^2+1)(5-2x)}2$。
+\item $(3x^2+1)(2x-4)^3$。
+\item $\dfrac{x+1}{x-1}$。
+\item $\dfrac{x^2-1}{x^2+1}$。
+\item $\dfrac{(x-1)(x-2)}{x-3}$。
+\item $\dfrac{2x^{-1}-x^{-2}}{3x^{-1}-4x^{-2}}$。
+\item $3(x^2+1)(2x^2-1)(2x+3)$。
+\item $\dfrac1{(2x+1)(x-3)}$。
+\item $\big((2x+1)^{-1}+3\big)^{-1}$。
+\item $(2x+1)^3(x^2+1)^2$。
+\item 求 $f(x)=\dfrac{(x-2)^{1/3}}{(x^3+4x-1)^2}$ 在 $x=1$ 处的切线方程。
+\item 求曲线 $y=9x^{-2}$ 在点 $(3,1)$ 处的切线方程。
+\item 求 $y=(x^2-4x+5)\sqrt{25-x^2}$ 在点 $(3,8)$ 处的切线方程。
+\item 求 $y=\dfrac{x^2+x+1}{1-x}$ 在点 $(2,-7)$ 处的切线方程。
+\item 求 $y=\sqrt{(x^2+1)^2+\sqrt{1+(x^2+1)^2}}$ 在点 $(1,\sqrt{4+\sqrt5})$ 处的切线方程。
+\end{enumerate}\endgroup
+
+\section{隐函数求导}
+此前研究的函数大多以\textbf{显式}形式表示：因变量直接写成自变量的表达式，例如
+\[y=3x^2-2x+1,\qquad y=e^{3x},\qquad y=\frac{x-2}{x^2-3x+2}.\]
+另一类关系不能直接将 $y$ 写成 $x$ 的单个表达式，它们经常用\textbf{隐式}方程给出，例如
+\[x^2+y^2=4,\qquad x^3+y^3=9xy,\qquad x^{2/3}+y^{2/3}=1.\]
+面对这些方程，我们或许想先解出 $y$。但是，圆 $x^2+y^2=4$ 必须同时使用 $y=\sqrt{4-x^2}$ 和 $y=-\sqrt{4-x^2}$ 才能表示整条曲线，有些方程甚至难以显式解出。\textbf{隐函数求导法}避免了这个困难。
+\begin{examplebox}[6.2.1]
+考虑曲线 $x^3+y^3=9xy$。（a）求 $\mathrm dy/\mathrm dx$；（b）求点 $(4,2)$ 处切线的斜率。
+\zhsolution 将 $y$ 看作 $x$ 的函数，对方程两边求导：
+\[3x^2+3y^2\frac{\mathrm dy}{\mathrm dx}=9y+9x\frac{\mathrm dy}{\mathrm dx}.\]
+这里 $\frac{\mathrm d}{\mathrm dx}(y^3)=3y^2y'$ 用到链式法则，而 $\frac{\mathrm d}{\mathrm dx}(9xy)=9y+9xy'$ 用到乘积法则。收集含 $y'$ 的项得
+\[\boxed{\frac{\mathrm dy}{\mathrm dx}=\frac{9y-3x^2}{3y^2-9x}=\frac{3y-x^2}{y^2-3x}.}\]
+代入 $(4,2)$，切线斜率为 $\frac{6-16}{4-12}=\boxed{\tfrac54}$。
+\end{examplebox}
+\figurehere[.57\textwidth]{ch6_implicit.pdf}{笛卡儿叶形线 $x^3+y^3=9xy$，并突出点 $(4,2)$ 处的切线。}
+在隐函数求导中，每次使用链式法则都引入一次因子 $\mathrm dy/\mathrm dx$。因而所得方程对 $\mathrm dy/\mathrm dx$ 是线性的，我们可以像上例那样收集这些项，然后求出导数；当然，在某些点分母可能为零，不能据此断言切线斜率一定存在。
+
+\subsection*{反函数的导数}
+指数函数 $e^x$ 与自然对数函数 $\ln x$ 的图像关于直线 $y=x$ 对称，因为它们互为反函数。利用隐函数求导就可以从 $\frac{\mathrm d}{\mathrm dx}e^x=e^x$ 推出自然对数函数的求导公式。
+\begin{theorembox}[6.2.2　自然对数函数的导数]
+当 $x>0$ 时，\[\boxed{\frac{\mathrm d}{\mathrm dx}\ln x=\frac1x.}\]
+\end{theorembox}
+\begin{proof}
+记 $y=\ln x$，即 $e^y=x$。若 $y$ 可导，则对两边求导得到
+\[e^y\frac{\mathrm dy}{\mathrm dx}=1,\qquad\frac{\mathrm dy}{\mathrm dx}=\frac1{e^y}=\frac1x.\]
+这证明了在可导的前提下，导数必为 $1/x$。为了保证反函数确实可导，还需要反函数定理。
+\end{proof}
+\begin{theorembox}[6.2.3　反函数定理]
+设 $f$ 在 $a$ 附近连续可导，且 $f'(a)\ne0$。则在 $f(a)$ 附近：
+\begin{enumerate}[label=(\alph*),itemsep=0.15em]
+\item 可定义局部反函数 $f^{-1}$；
+\item $f^{-1}$ 可导；
+\item 反函数的导数连续；
+\item $\displaystyle\boxed{\frac{\mathrm d}{\mathrm dy}f^{-1}(y)=\frac1{f'(f^{-1}(y))}}$。
+\end{enumerate}
+\end{theorembox}
+对 $f(x)=e^x$，导数 $f'(x)=e^x>0$ 且连续；其局部反函数是 $\ln x$，故由反函数定理可知 $\ln x$ 对 $x>0$ 确实可导。这补足了上述推导中先行假设 $\ln x$ 可导的逻辑步骤。
+\figurehere[.48\textwidth]{ch6_inverse.pdf}{指数函数与对数函数的图像关于直线 $y=x$ 对称。}
+\exercises{6.2}
+\noindent 对第 1—8 题，求 $\mathrm dy/\mathrm dx$。
+\begin{enumerate}
+\item $x^2+y^2=4$。
+\item $y^2=1+x^2$。
+\item $x^2+xy+y^2=7$。
+\item $x^3+xy^2=y^3+yx^2$。
+\item $x^2y-y^3=6$。
+\item $\sqrt{x}+\sqrt{y}=9$。
+\item $xy^{3/2}+4=2x+y$。
+\item $\dfrac1x+\dfrac1y=7$。
+\item 某双曲线经过点 $(8,6)$，其上每一点到原点的距离，都比到点 $(5,2)$ 的距离大一个相同的常数。求该双曲线在 $(8,6)$ 处的切线斜率。
+\item 方程 $x^2-xy+y^2=9$ 的图像是椭圆。求它与 $x$ 轴的两个交点处的切线方程，并证明这两条切线平行。
+\item 将上一题改为求椭圆与 $y$ 轴的两个交点处的切线。
+\item 求上述椭圆上切线水平及切线竖直的点。
+\item 求曲线 $x^4=y^2+x^2$ 在点 $(2,\sqrt{12})$ 处的切线方程。这条曲线称为\textbf{欧多克索斯曲线}（kampyle of Eudoxus）。
+\item 求星形线 $x^{2/3}+y^{2/3}=a^{2/3}$ 在点 $(x_1,y_1)$ 处的切线方程，其中 $x_1,y_1\ne0$。
+\item 求双纽线 $(x^2+y^2)^2=x^2-y^2$ 在点 $(x_1,y_1)$ 处的切线方程，其中 $x_1\notin\{0,-1,1\}$。
+\end{enumerate}
+
+\section{对数求导法}
+对数最初作为一种计算工具出现，其核心性质是：当 $x,y>0$，底数 $b>0$ 且 $b\ne1$ 时，
+\[\log_b(xy)=\log_b x+\log_b y.\]
+在计算器和计算机尚未普及的年代，这项性质使复杂的乘法化成简单的加法。比如估算 $138\times23.4$，先把两个因子化为 $1.38\times10^2$、$2.34\times10^1$。查常用对数表可得
+\[\log_{10}(1.38)\approx0.1399,\qquad\log_{10}(2.34)\approx0.3692.\]
+两数相加得 $0.5091$，由反对数表得 $10^{0.5091}\approx3.229$，取三位有效数字约为 $3.23$，所以
+\[138\times23.4\approx3.23\times10^3=3230.\]
+实际乘积是 $3229.2$，可见此估算相当准确。下面列出以 10 为底的对数表中的部分数据：
+\begin{center}\scriptsize\setlength{\tabcolsep}{3.2pt}\begin{tabular}{c*{10}{r}}\toprule
+$N$&0&1&2&3&4&5&6&7&8&9\\\midrule
+1.3&.1139&.1173&.1206&.1239&.1271&.1303&.1335&.1367&.1399&.1430\\
+2.3&.3617&.3636&.3655&.3674&.3692&.3711&.3729&.3747&.3766&.3784\\
+3.2&.5052&.5065&.5079&.5092&.5105&.5119&.5132&.5145&.5159&.5172\\\bottomrule
+\end{tabular}\end{center}
+\noindent 其列标题 0—9 表示小数点后第二位的数字。
+\begin{center}\itshape 对数使我们能够用加法代替乘法。\end{center}
+在求导时，乘积法则和商法则有时十分繁琐。利用链式法则，我们已有
+\[\boxed{\frac{\mathrm d}{\mathrm dx}\ln|f(x)|=\frac{f'(x)}{f(x)}},\qquad f(x)\ne0.\]
+这正是\textbf{对数求导法}的关键。
+\begin{examplebox}[6.3.1]
+计算 $\dfrac{\mathrm d}{\mathrm dx}\left(\dfrac{x^9e^{4x}}{\sqrt{x^2+4}}\right)$。
+\zhsolution 记 $f(x)=\dfrac{x^9e^{4x}}{\sqrt{x^2+4}}$。先取对数（在 $x>0$ 时）：
+\[\ln f(x)=9\ln x+4x-\frac12\ln(x^2+4).\]
+两边求导，得到
+\[\frac{f'(x)}{f(x)}=\frac9x+4-\frac{x}{x^2+4},\]
+故
+\[\boxed{f'(x)=\left(\frac9x+4-\frac{x}{x^2+4}\right)\frac{x^9e^{4x}}{\sqrt{x^2+4}}.}\]
+对 $x<0$ 也可先取 $\ln|f(x)|$，结论相同。但上述结果含有 $9/x$，\textbf{不能直接在 $x=0$ 代入}。原函数在 $x=0$ 有定义，且
+\[f'(0)=\lim_{h\to0}\frac{f(h)-f(0)}h=\lim_{h\to0}\frac{h^8e^{4h}}{\sqrt{h^2+4}}=0.\]
+故原函数在全部实数上可导；$x\ne0$ 时可用上面的对数求导式，$x=0$ 时导数为 $0$。
+\end{examplebox}
+\begin{examplebox}[6.3.2]
+计算 $\dfrac{\mathrm d}{\mathrm dx}x^x$（$x>0$）。
+\zhsolution 设 $f(x)=x^x$。指数不是常数，故不能直接使用通常的幂函数法则。但
+\[\ln f(x)=x\ln x,\qquad\frac{f'(x)}{f(x)}=\ln x+1,\]
+所以
+\[\boxed{\frac{\mathrm d}{\mathrm dx}x^x=x^x(1+\ln x).}\]
+\end{examplebox}
+\begin{theorembox}[6.3.3　幂函数求导法则的推广]
+对任意实数 $n$，在 $x>0$ 时，
+\[\boxed{\frac{\mathrm d}{\mathrm dx}x^n=nx^{n-1}.}\]
+\end{theorembox}
+\begin{proof}
+设 $f(x)=x^n$。利用对数恒等式 $\ln f(x)=n\ln x$，得到
+\[\frac{f'(x)}{f(x)}=\frac nx,\qquad f'(x)=\frac{nf(x)}x=nx^{n-1}.\]
+因此幂函数求导法则对任意实数指数都成立（这里取 $x>0$）。
+\end{proof}
+初看对数求导可能有些陌生，但经过练习就会变得自然。
+\exercises{6.3}
+\noindent 使用对数求导法求下列导数。
+\begin{enumerate}
+\item $\dfrac{\mathrm d}{\mathrm dx}\left[(x+1)^3\sqrt{x^4+5}\right]$。
+\item $\dfrac{\mathrm d}{\mathrm dx}(x^2e^{5x})$。
+\item $\dfrac{\mathrm d}{\mathrm dx}x^{\ln x}$。
+\item $\dfrac{\mathrm d}{\mathrm dx}x^{100x}$。
+\item $\dfrac{\mathrm d}{\mathrm dx}(3x)^{4x}$。
+\item $\dfrac{\mathrm d}{\mathrm dx}x^{e^x}$。
+\item $\dfrac{\mathrm d}{\mathrm dx}(x^\pi+\pi^x)$。
+\item $\dfrac{\mathrm d}{\mathrm dx}(1+1/x)^x$。
+\item $\dfrac{\mathrm d}{\mathrm dx}(\ln x)^x$。
+\item $\dfrac{\mathrm d}{\mathrm dx}[f(x)g(x)h(x)]$。
+\end{enumerate}
+% === END ARCHIVED CHAPTER chapters/ch06_chain_rule.tex ===
+% === BEGIN ARCHIVED CHAPTER chapters/ch07_trig_inverse.tex SHA 6d118f94d1e004d7ad752bac4a0eecf977ee2e90 BYTES 9743 ===
+\chapter{三角函数及其反函数的导数}
+三角函数在研究三角形、圆周运动和周期现象时十分重要。本章先讨论正弦、余弦等三角函数的导数，再研究反三角函数的求导公式。
+
+\section{三角函数的导数}
+\begin{theorembox}[7.1.1　正弦函数的导数]
+当角度用\textbf{弧度}表示时，
+\[\boxed{\frac{\mathrm d}{\mathrm dx}\sin x=\cos x.}\]
+\end{theorembox}
+\begin{proof}
+从导数定义和正弦的和角公式出发：
+\begin{align*}
+\frac{\mathrm d}{\mathrm dx}\sin x
+&=\lim_{h\to0}\frac{\sin(x+h)-\sin x}{h}\\
+&=\lim_{h\to0}\frac{\sin x\cos h+\cos x\sin h-\sin x}{h}\\
+&=\sin x\lim_{h\to0}\frac{\cos h-1}{h}+\cos x\lim_{h\to0}\frac{\sin h}{h}.
+\end{align*}
+第 1.3 节已经讨论 $\lim_{h\to0}\sin h/h=1$。此外，利用 $\cos^2h-1=-\sin^2h$，
+\begin{align*}
+\lim_{h\to0}\frac{\cos h-1}{h}
+&=\lim_{h\to0}\frac{(\cos h-1)(\cos h+1)}{h(\cos h+1)}\\
+&=-\lim_{h\to0}\frac{\sin h}{h}\frac{\sin h}{1+\cos h}=0.
+\end{align*}
+因此 $\frac{\mathrm d}{\mathrm dx}\sin x=\sin x\cdot0+\cos x\cdot1=\cos x$。
+\end{proof}
+\figurehere[.46\textwidth]{ch7_sine_geometry.pdf}{单位圆上正弦函数变化量的几何近似。}
+从几何意义上看，角度 $\theta$ 增加一个很小的量 $h$ 时，$\sin\theta$ 约增加 $h\cos\theta$，于是变化率近似于 $\cos\theta$。从图形也可看出：当正弦函数递增时，余弦为正；当正弦函数递减时，余弦为负。
+\figurehere[.76\textwidth]{ch7_sine_cosine.pdf}{正弦函数及其导数（余弦函数）的图像。}
+\begin{theorembox}[7.1.2　余弦函数的导数]
+\[\boxed{\frac{\mathrm d}{\mathrm dx}\cos x=-\sin x.}\]
+\end{theorembox}
+\begin{proof}
+由 $\cos x=\sin(x+\pi/2)$ 和链式法则，
+\[\frac{\mathrm d}{\mathrm dx}\cos x=\cos\left(x+\frac\pi2\right)=-\sin x.\]
+\end{proof}
+\begin{theorembox}[7.1.3　正切函数的导数]
+在 $\cos x\ne0$ 的地方，
+\[\boxed{\frac{\mathrm d}{\mathrm dx}\tan x=\sec^2x.}\]
+\end{theorembox}
+\begin{proof}
+将正切写成 $\tan x=\sin x/\cos x$，应用商法则：
+\[\frac{\mathrm d}{\mathrm dx}\tan x=\frac{\cos^2x+\sin^2x}{\cos^2x}=\frac1{\cos^2x}=\sec^2x.\]
+\end{proof}
+\begin{theorembox}[7.1.4　正割函数的导数]
+在 $\cos x\ne0$ 的地方，
+\[\boxed{\frac{\mathrm d}{\mathrm dx}\sec x=\sec x\tan x.}\]
+\end{theorembox}
+\begin{proof}
+用 $\sec x=(\cos x)^{-1}$ 及链式法则，
+\[\frac{\mathrm d}{\mathrm dx}\sec x=-(\cos x)^{-2}(-\sin x)=\frac{\sin x}{\cos^2x}=\sec x\tan x.\]
+\end{proof}
+余切与余割的导数可以用相同的方法得到。汇总如下。
+\begin{theorembox}[7.1.5　三角函数求导公式]
+\begin{alignat*}{2}
+\frac{\mathrm d}{\mathrm dx}\sin x&=\cos x, &\qquad \frac{\mathrm d}{\mathrm dx}\cos x&=-\sin x,\\
+\frac{\mathrm d}{\mathrm dx}\tan x&=\sec^2x, & \frac{\mathrm d}{\mathrm dx}\sec x&=\sec x\tan x,\\
+\frac{\mathrm d}{\mathrm dx}\csc x&=-\csc x\cot x, & \frac{\mathrm d}{\mathrm dx}\cot x&=-\csc^2x.
+\end{alignat*}
+其中正弦、余弦的公式对一切实数适用；正切、正割要求 $\cos x\ne0$；余切、余割要求 $\sin x\ne0$。以上角度均采用弧度制。
+\end{theorembox}
+\begin{warningbox}
+\textbf{三角函数求导时应使用弧度制。}例如 $90^\circ=\pi/2$（弧度），因此 $\sin90^\circ=\sin(\pi/2)=1$；但若自变量以度数为单位，就不能把数字 $90$ 直接当作弧度代入求导公式。若以度为自变量，$\sin(x^\circ)=\sin(\pi x/180)$，所以
+\[\frac{\mathrm d}{\mathrm dx}\sin(x^\circ)=\frac\pi{180}\cos\left(\frac{\pi x}{180}\right).\]
+\end{warningbox}
+\exercises{7.1}
+\noindent 求下列函数的导数（第 1—14 题）。
+\begin{enumerate}
+\item $\sin^2(\sqrt x)$。
+\item $\sqrt x\sin x$。
+\item $1/\sin x$。
+\item $\dfrac{x^2+x}{\sin x}$。
+\item $\sqrt{1-\sin^2x}$。
+\item $\sin x\cos x$。
+\item $\sin(\cos x)$。
+\item $\sqrt{x\tan x}$。
+\item $\dfrac{\tan x}{1+\sin x}$。
+\item $\cot x$。
+\item $\csc x$。
+\item $x^3\sin(23x^2)$。
+\item $\sin^2x+\cos^2x$。
+\item $\sin(\cos(6x))$。
+\item 计算 $\dfrac{\mathrm d}{\mathrm d\theta}\dfrac{\sec\theta}{1+\sec\theta}$。
+\item 计算 $\dfrac{\mathrm d}{\mathrm dt}[t^5\cos(6t)]$。
+\item 计算 $\dfrac{\mathrm d}{\mathrm dt}\dfrac{t^3\sin(3t)}{\cos(2t)}$。
+\item 找出曲线 $f(x)=\sin^2x$ 上切线水平的全部点。
+\item 找出曲线 $f(x)=2\sin x-\sin^2x$ 上切线水平的全部点。
+\item 求 $y=\sin^2x$ 在 $x=\pi/3$ 处的切线方程。
+\item 求 $y=\sec^2x$ 在 $x=\pi/3$ 处的切线方程。
+\item 求 $y=\cos^2x-\sin^2(4x)$ 在 $x=\pi/6$ 处的切线方程。
+\item 求曲线 $y=x+2\cos x$ 上具有水平切线的点。
+\end{enumerate}
+
+\section{反三角函数}
+三角函数经常出现于实际问题中，我们有时想寻找满足 $\sin\theta=0.7$ 的角 $\theta$，因而需要“反过来”使用正弦或余弦。然而正弦、余弦都是周期函数，不是一一对应的函数：满足 $\sin\theta=0.7$ 的角有无穷多个，所以不能在整个实数集上直接求反函数。
+
+通常需要缩小定义域，使函数恰好取遍其值域一次。将正弦函数限制在 $[-\pi/2,\pi/2]$ 上，它便严格递增，值域为 $[-1,1]$；将余弦函数限制在 $[0,\pi]$ 上，它便严格递减，值域同样为 $[-1,1]$。于是得到反正弦和反余弦函数，分别记为 $\arcsin y$ 和 $\arccos y$。
+\begin{definitionbox}[反正弦与反余弦函数]
+\begin{align*}
+\theta=\arcsin y&\quad\Longleftrightarrow\quad y=\sin\theta,\quad -\frac\pi2\le\theta\le\frac\pi2;\\
+\theta=\arccos y&\quad\Longleftrightarrow\quad y=\cos\theta,\quad 0\le\theta\le\pi.
+\end{align*}
+两者的定义域均为 $[-1,1]$。
+\end{definitionbox}
+\figurehere[.79\textwidth]{ch7_inverse_trig.pdf}{在选定的主值区间上，正弦、余弦函数及其反函数的图像。}
+函数与其反函数在适当的定义域和值域内互相抵消。然而限制三角函数的定义域后，并不能对原有的所有角任意消去，例如
+\[\arcsin(\sin\pi)=0,\qquad \arccos(\cos2\pi)=0.\]
+这与 $\sqrt{x^2}=|x|$ 而未必等于 $x$ 的现象相似。
+
+正切函数在 $(-\pi/2,\pi/2)$ 上严格递增，值域为全部实数。因此将正切限制在这个区间，就得到反正切函数 $\arctan y$。
+\begin{definitionbox}[反正切函数]
+\[\theta=\arctan y\quad\Longleftrightarrow\quad y=\tan\theta,\quad -\frac\pi2<\theta<\frac\pi2.\]
+其定义域为 $\mathbb R$，值域为 $(-\pi/2,\pi/2)$。
+\end{definitionbox}
+\figurehere[.68\textwidth]{ch7_tangent_inverse.pdf}{正切函数的主值分支与反正切函数的图像。}
+反正割、反余割与反余切也可通过限制相应三角函数的定义域来定义；这些定义所选取的主值区间须明确说明。
+
+\subsection*{反三角函数的导数}
+反三角函数的导数可以利用隐函数求导和定理 6.2.3 的反函数定理推导。
+\begin{theorembox}[7.2.1　反正弦函数的导数]
+当 $-1<y<1$ 时，
+\[\boxed{\frac{\mathrm d}{\mathrm dy}\arcsin y=\frac1{\sqrt{1-y^2}}.}\]
+\end{theorembox}
+\begin{proof}
+设 $\theta=\arcsin y$，则 $\sin\theta=y$。反函数定理保证内点处的可导性。对 $y$ 求导，
+\[\cos\theta\frac{\mathrm d\theta}{\mathrm dy}=1,\qquad\frac{\mathrm d\theta}{\mathrm dy}=\frac1{\cos\theta}.\]
+由 $\sin\theta=y$ 和 $\sin^2\theta+\cos^2\theta=1$，有 $\cos\theta=\pm\sqrt{1-y^2}$。但 $\theta\in[-\pi/2,\pi/2]$，在开区间内 $\cos\theta>0$，因此取正号，得到结论。
+\end{proof}
+\begin{theorembox}[7.2.2　反余弦函数的导数]
+当 $-1<y<1$ 时，
+\[\boxed{\frac{\mathrm d}{\mathrm dy}\arccos y=-\frac1{\sqrt{1-y^2}}.}\]
+\end{theorembox}
+\begin{proof}
+设 $\theta=\arccos y$，即 $\cos\theta=y$。对 $y$ 求导，
+\[-\sin\theta\frac{\mathrm d\theta}{\mathrm dy}=1,\qquad\frac{\mathrm d\theta}{\mathrm dy}=-\frac1{\sin\theta}.\]
+根据 $\sin^2\theta=1-y^2$ 且 $\theta\in[0,\pi]$，有 $\sin\theta=\sqrt{1-y^2}>0$（内点），因而得到结论。
+\end{proof}
+\begin{theorembox}[7.2.3　反正切函数的导数]
+对任意 $y\in\mathbb R$，
+\[\boxed{\frac{\mathrm d}{\mathrm dy}\arctan y=\frac1{1+y^2}.}\]
+\end{theorembox}
+\begin{proof}
+设 $\theta=\arctan y$，即 $\tan\theta=y$。两边求导，
+\[\sec^2\theta\frac{\mathrm d\theta}{\mathrm dy}=1,\qquad\frac{\mathrm d\theta}{\mathrm dy}=\frac1{\sec^2\theta}.\]
+又因为 $\sec^2\theta=1+\tan^2\theta=1+y^2$，所以 $\mathrm d\theta/\mathrm dy=1/(1+y^2)$。
+\end{proof}
+反正割、反余割、反余切的导数同样可通过反函数求导公式推导。
+\begin{theorembox}[7.2.4　反三角函数求导公式]
+\begin{alignat*}{2}
+\frac{\mathrm d}{\mathrm dy}\arcsin y&=\frac1{\sqrt{1-y^2}},&\quad\frac{\mathrm d}{\mathrm dy}\arccos y&=-\frac1{\sqrt{1-y^2}},\\[5pt]
+\frac{\mathrm d}{\mathrm dy}\arctan y&=\frac1{1+y^2},&\frac{\mathrm d}{\mathrm dy}\arccot y&=-\frac1{1+y^2},\\[5pt]
+\frac{\mathrm d}{\mathrm dy}\arcsec y&=\frac1{|y|\sqrt{y^2-1}},&\frac{\mathrm d}{\mathrm dy}\arccsc y&=-\frac1{|y|\sqrt{y^2-1}}.
+\end{alignat*}
+反正弦和反余弦的导数公式仅在 $|y|<1$ 时成立；反正切与反余切的公式适用于所有实数；反正割、反余割的公式要求 $|y|>1$。反正割和反余割还须采用与所列导数公式一致的主值分支，其中反余切采用值域 $(0,\pi)$ 的约定。
+\end{theorembox}
+\exercises{7.2}
+\begin{enumerate}
+\item 通常把反余切函数定义为值域是 $(0,\pi)$ 的函数。画出 $y=\arccot x$ 的图像，在作图过程中指出它的定义域，并求其导数。
+\item 求 $\arcsin(x^2)$ 的导数。
+\item 求 $\arctan(e^x)$ 的导数。
+\item 求 $\arccos(\sin x^3)$ 的导数。
+\item 求 $\ln\big((\arcsin x)^2\big)$ 的导数。
+\item 求 $\arccos(e^x)$ 的导数。
+\item 求 $\arcsin x+\arccos x$ 的导数。
+\item 求 $\log_5(\arctan(x^x))$ 的导数。
+\end{enumerate}
+% === END ARCHIVED CHAPTER chapters/ch07_trig_inverse.tex ===
+% === BEGIN ARCHIVED CHAPTER chapters/ch08_applications_diff.tex SHA 07face9d0a9d545c6a3a622697dfc15da21e93aa BYTES 19112 ===
+\chapter{导数的应用}
+\section{洛必达法则}
+导数不仅能够描述变化率，还能将一些原本难以求解的极限问题转化成较容易处理的问题。其中一个重要工具就是洛必达法则。
+\begin{theorembox}[8.1.1　洛必达法则（L'Hôpital's Rule）]
+设 $f,g$ 在 $a$ 的某个去心邻域内可导，且 $g'(x)\ne0$。若 $x\to a$ 时 $f(x)$ 与 $g(x)$ 同趋于 $0$，或者二者的绝对值都趋于无穷大，并且
+\[\lim_{x\to a}\frac{f'(x)}{g'(x)}=L\]
+存在（允许为无穷极限），则
+\[\boxed{\lim_{x\to a}\frac{f(x)}{g(x)}=L.}\]
+这个结论也适用于相应的单侧极限与 $x\to\pm\infty$ 的情形。
+\end{theorembox}
+洛必达法则的证明需要分别处理不同的极限情形。使用前必须核实分子、分母极限符合定理要求，并确认相应导数之比的极限存在（或按定理允许的方式发散）；不能对任意商式直接分别求导。
+\begin{definitionbox}[七种常见不定式]
+\[\frac00,\quad \frac\infty\infty,\quad 0\cdot\infty,\quad \infty-\infty,\quad 1^\infty,\quad 0^0,\quad\infty^0.\]
+这些记号表示某种极限的\textbf{待定形式}，并不是通常意义上的数值运算。例如 $0\cdot\infty$ 型表示一个因子趋于零，另一因子的绝对值趋于无穷大；它们的乘积可能趋于零、有限非零值、无穷大，也可能没有极限。
+\end{definitionbox}
+\begin{examplebox}[例 8.1.2：$0/0$ 型]
+求 $\displaystyle\lim_{x\to0}\frac{\sin x}{x}$。
+\textbf{解}\quad 令 $f(x)=\sin x$、$g(x)=x$。两者均趋于零，且 $f'(x)=\cos x$、$g'(x)=1$，由洛必达法则可得
+\[\lim_{x\to0}\frac{\sin x}{x}=\lim_{x\to0}\frac{\cos x}{1}=1.\]
+从图 8.1 也能得到直观解释：$y=\sin x$ 与 $y=x$ 在原点具有相同的切线斜率。这里的推理使用已知的正弦函数导数；在以基本三角极限推导其导数的教材体系中，不应反过来用它作为基本三角极限的\emph{首次证明}。
+\end{examplebox}
+\figurehere[.62\textwidth]{ch8_sinx_x.pdf}{$y=\sin x$ 与 $y=x$ 在原点相切。}
+\begin{examplebox}[例 8.1.3：$\infty/\infty$ 型]
+求 $\displaystyle\lim_{x\to(\pi/2)^+}\frac{\sec x}{\tan x}$。
+\textbf{解}\quad 分子、分母均趋于 $-\infty$。由洛必达法则，
+\[\lim_{x\to(\pi/2)^+}\frac{\sec x}{\tan x}=\lim_{x\to(\pi/2)^+}\frac{\sec x\tan x}{\sec^2 x}=\lim_{x\to(\pi/2)^+}\sin x=1.\]
+\end{examplebox}
+\begin{examplebox}[例 8.1.4：$0\cdot\infty$ 型]
+求 $\displaystyle\lim_{x\to0^+}x\ln x$。
+\textbf{解}\quad 因 $x\to0$、$\ln x\to-\infty$，先将乘积化成商：
+\[x\ln x=\frac{\ln x}{1/x},\qquad \lim_{x\to0^+}x\ln x=\lim_{x\to0^+}\frac{1/x}{-1/x^2}=\lim_{x\to0^+}(-x)=0.\]
+\end{examplebox}
+\subsection*{含减法的不定式}
+当两部分都趋于无穷大时，先通分、因式分解或有理化，再使用适当的极限法则。
+\begin{examplebox}[例 8.1.5：$\infty-\infty$ 型]
+求 $\displaystyle\lim_{x\to0}(\cot x-\csc x)$。
+\textbf{解}\quad 通分后应用洛必达法则：
+\[\lim_{x\to0}\frac{\cos x-1}{\sin x}=\lim_{x\to0}\frac{-\sin x}{\cos x}=0.\]
+\end{examplebox}
+\begin{examplebox}[例 8.1.6：另一种 $\infty-\infty$ 型]
+求 $\displaystyle\lim_{x\to\infty}(\sqrt{x^2+x}-x)$。
+\textbf{解}\quad 对根式进行有理化（$x>0$）：
+\[\sqrt{x^2+x}-x=\frac{x}{\sqrt{x^2+x}+x}=\frac1{\sqrt{1+1/x}+1}\longrightarrow\frac12.\]
+也可化成适于洛必达法则的商式。本例说明化简有时比连续求导更直接。
+\end{examplebox}
+\subsection*{幂指型不定式}
+对 $1^\infty$、$0^0$、$\infty^0$ 型，设 $y=u(x)^{v(x)}$，在 $u(x)>0$ 的范围内取对数：
+\[\ln y=v(x)\ln u(x).\]
+先求指数的极限，必要时再把乘积改写为商式，最后利用指数函数的连续性求原式极限。
+\begin{examplebox}[例 8.1.7：$1^\infty$ 型]
+求 $\displaystyle\lim_{x\to\infty}(1+1/x)^x$。
+\textbf{解}\quad 先考察指数：
+\[\lim_{x\to\infty}x\ln(1+1/x)=\lim_{x\to\infty}\frac{\ln(1+1/x)}{1/x}=\lim_{x\to\infty}\frac{-x^{-2}/(1+1/x)}{-x^{-2}}=1.\]
+于是 $\displaystyle\lim_{x\to\infty}(1+1/x)^x=e$。
+\end{examplebox}
+\exercises{8.1}
+求下列极限。
+\begin{enumerate}
+\item $\displaystyle\lim_{x\to0}\frac{\cos x-1}{\sin x}$。
+\item $\displaystyle\lim_{x\to\infty}\frac{e^x}{x^3}$。
+\item $\displaystyle\lim_{x\to\infty}(\sqrt{x^2+x}-\sqrt{x^2-x})$。
+\item $\displaystyle\lim_{x\to\infty}\frac{\ln x}{x}$。
+\item $\displaystyle\lim_{x\to\infty}\frac{\ln x}{\sqrt{x}}$。
+\item $\displaystyle\lim_{x\to\infty}\frac{e^x+e^{-x}}{e^x-e^{-x}}$。
+\item $\displaystyle\lim_{x\to0}\frac{\sqrt{9+x}-3}{x}$。
+\item $\displaystyle\lim_{t\to1^+}\frac{t^{-1}-1}{t^2-2t+1}$。
+\item $\displaystyle\lim_{x\to2}\frac{2-\sqrt{x+2}}{4-x^2}$。
+\item $\displaystyle\lim_{t\to\infty}\frac{t+5-2/t-1/t^3}{3t+12-1/t^2}$。
+\item $\displaystyle\lim_{y\to\infty}\frac{\sqrt{y+1}+\sqrt{y-1}}{y}$。
+\item $\displaystyle\lim_{x\to1}\frac{\sqrt x-1}{\sqrt[3]x-1}$。
+\item $\displaystyle\lim_{x\to0}\frac{(1-x)^{1/4}-1}{x}$。
+\item $\displaystyle\lim_{t\to0}\left(t+\frac1t\right)\bigl((4-t)^{3/2}-8\bigr)$。
+\item $\displaystyle\lim_{t\to0^+}\left(\frac1t+\frac1{\sqrt t}\right)(\sqrt{t+1}-1)$。
+\item $\displaystyle\lim_{x\to0}\frac{x^2}{\sqrt{2x+1}-1}$。
+\item $\displaystyle\lim_{u\to1}\frac{(u-1)^3}{u^{-1}-u^2+3/u-3}$。
+\item $\displaystyle\lim_{x\to0}\frac{2+1/x}{3-2/x}$。
+\item $\displaystyle\lim_{x\to0^+}\frac{1+5/\sqrt{x}}{2+1/\sqrt{x}}$。
+\item $\displaystyle\lim_{x\to0^+}\frac{3+x^{-1/2}+x^{-1}}{2+4x^{-1/2}}$。
+\item $\displaystyle\lim_{x\to\infty}\frac{x+x^{1/2}+x^{1/3}}{x^{2/3}+x^{1/4}}$。
+\item $\displaystyle\lim_{t\to\infty}\frac{1-\sqrt{t/(t+1)}}{2-\sqrt{(4t+1)/(t+2)}}$。
+\item $\displaystyle\lim_{t\to\infty}\frac{1-t/(t-1)}{1-\sqrt{t/(t-1)}}$。
+\item $\displaystyle\lim_{x\to-\infty}\frac{x+x^{-1}}{1+\sqrt{1-x}}$。
+\item $\displaystyle\lim_{x\to\pi/2}\frac{\cos x}{\pi/2-x}$。
+\item $\displaystyle\lim_{x\to0}\frac{e^x-1}{x}$。
+\item $\displaystyle\lim_{x\to0}\frac{x^2}{e^x-x-1}$。
+\item $\displaystyle\lim_{x\to1}\frac{\ln x}{x-1}$。
+\item $\displaystyle\lim_{x\to0}\frac{\ln(x^2+1)}{x}$。
+\item $\displaystyle\lim_{x\to1}\frac{x\ln x}{x^2-1}$。
+\item $\displaystyle\lim_{x\to0}\frac{\sin(2x)}{\ln(1+x)}$。
+\item $\displaystyle\lim_{x\to1}\frac{x^{1/4}-1}{x}$。
+\item $\displaystyle\lim_{x\to1^+}\frac{\sqrt x}{x-1}$。
+\item $\displaystyle\lim_{x\to1}\frac{\sqrt x-1}{x-1}$。
+\item $\displaystyle\lim_{x\to\infty}\frac{x^{-1}+x^{-1/2}}{x+x^{-1/2}}$。
+\item $\displaystyle\lim_{x\to\infty}\frac{x+x^{-2}}{2x+x^{-2}}$。
+\item $\displaystyle\lim_{x\to\infty}\frac{5+x^{-1}}{1+2x^{-1}}$。
+\item $\displaystyle\lim_{x\to\infty}\frac{4x}{\sqrt{2x^2+1}}$。
+\item $\displaystyle\lim_{x\to0}\frac{3x^2+x+2}{x-4}$。
+\item $\displaystyle\lim_{x\to0}\frac{\sqrt{x+1}-1}{\sqrt{x+4}-2}$。
+\item $\displaystyle\lim_{x\to0}\frac{\sqrt{x+1}-1}{\sqrt{x+2}-2}$。
+\item $\displaystyle\lim_{x\to0^+}\frac{\sqrt{x+1}+1}{\sqrt{x+1}-1}$。
+\item $\displaystyle\lim_{x\to0}\frac{\sqrt{x^2+1}-1}{\sqrt{x+1}-1}$。
+\item $\displaystyle\lim_{x\to\infty}(x+5)\left(\frac1{2x}+\frac1{x+2}\right)$。
+\item $\displaystyle\lim_{x\to0^+}(x+5)\left(\frac1{2x}+\frac1{x+2}\right)$。
+\item $\displaystyle\lim_{x\to1}(x+5)\left(\frac1{2x}+\frac1{x+2}\right)$。
+\item $\displaystyle\lim_{x\to2}\frac{x^3-6x-2}{x^3+4}$。
+\item $\displaystyle\lim_{x\to2}\frac{x^3-6x-2}{x^3-4x}$。
+\item $\displaystyle\lim_{x\to1^+}\frac{x^3+4x+8}{2x^3-2}$。
+\end{enumerate}
+
+\section{作为变化率的导数}
+身边的各种事物都在变化。为简单起见，本节首先只讨论一个方向上的变化，例如把空中小球的竖直位移与水平位移分开研究。为了描述变化，需要先区分平均变化率与瞬时变化率。
+\begin{definitionbox}[平均变化率]
+函数 $f$ 从 $a$ 到 $a+\Delta x$ 的平均变化率为
+\[\frac{f(a+\Delta x)-f(a)}{\Delta x},\qquad \Delta x\ne0.\]
+当 $\Delta x>0$ 时，所研究区间写为 $[a,a+\Delta x]$；当 $\Delta x<0$ 时，区间端点按大小应写为 $[a+\Delta x,a]$，但上述有向差商仍适用。
+\end{definitionbox}
+\begin{examplebox}[例 8.2.1：公路旅行的平均速度]
+一次长度为 600 英里的旅行中，距离出发地的路程与时间的关系如图 8.2 所示。求第 4 至第 8 小时的平均速度。
+\textbf{解}\quad 图中第 4 小时离家约 240 英里，第 8 小时约 360 英里，所以
+\[\bar v=\frac{360-240}{8-4}=30\ \text{英里/小时}.\]
+\end{examplebox}
+\figurehere[.78\textwidth]{ch8_road_trip.pdf}{一次 600 英里旅行中，离家距离随时间变化的示意图。}
+实际速度并非一直不变，因此还需要瞬时变化率。
+\begin{definitionbox}[瞬时变化率]
+函数 $f$ 在 $x=a$ 处的瞬时变化率就是其导数 $f'(a)$，亦即该点图像切线的斜率。
+\end{definitionbox}
+\begin{examplebox}[例 8.2.2：公路旅行的瞬时速度]
+沿用图 8.2，求行驶 8 小时后的瞬时速度。
+\textbf{解}\quad 图像在第 7 至第 10 小时附近基本呈直线，由 $(7,300)$ 至 $(10,500)$ 的斜率估计
+\[v(8)\approx\frac{500-300}{10-7}=\frac{200}{3}\approx 67\ \text{英里/小时}.\]
+\end{examplebox}
+\subsection*{物理中的应用}
+设物体的位移函数为 $p(t)$，则
+\[v(t)=p'(t)\quad\text{（速度）},\qquad s(t)=|v(t)|\quad\text{（速率）},\qquad a(t)=v'(t)\quad\text{（加速度）}.\]
+\begin{examplebox}[例 8.2.3：莫斯塔尔桥跳水]
+波斯尼亚的莫斯塔尔桥高出奈雷特瓦河约 25 米。忽略空气阻力，跳下后 $t$ 秒的高度为 $p(t)=-4.9t^2+25$（米）。求落水时间、落水瞬时速度及全程平均速度。
+\textbf{解}\quad 令 $p(t)=0$ 得 $t=\sqrt{25/4.9}\approx2.26$ 秒。瞬时速度为
+\[p'(t)=-9.8t,\quad p'(2.26)\approx-22.1\ \text{米/秒}.\]
+全程平均速度为 $\displaystyle\frac{0-25}{2.26}\approx-11.1$ 米/秒。负号表示运动方向向下。
+\end{examplebox}
+\figurehere[.55\textwidth]{ch8_fall.pdf}{高度函数 $p(t)=-4.9t^2+25$。}
+\subsection*{生物学中的应用}
+\begin{examplebox}[例 8.2.4：细菌种群增长]
+某种细菌每 20 分钟分裂成两个，初始种群为 120 个。求种群模型、前 4 小时的平均增长率、4 小时时的瞬时增长率，以及 20 小时后的增长率。
+\textbf{解}\quad 每小时翻倍 3 次，因此
+\[p(t)=120\cdot 2^{3t},\qquad p'(t)=360\ln2\cdot2^{3t},\]
+其中 $t$ 以小时计。前 4 小时平均增长率是
+\[\frac{p(4)-p(0)}4=\frac{491520-120}{4}=122850\ \text{个/小时}.\]
+在第 4 小时，$p'(4)=360\ln2\cdot4096\approx1.022\times10^6$ 个/小时；\textbf{进一步计算：}第 20 小时的增长率为 $p'(20)=360\ln2\cdot2^{60}$ 个/小时，数值极其巨大，说明指数模型长时间外推必须注意现实资源限制。
+\end{examplebox}
+\figurehere[.55\textwidth]{ch8_bacteria.pdf}{细菌数量 $p(t)=120\cdot2^{3t}$ 在前几个小时的增长。}
+\exercises{8.2}
+\begin{enumerate}
+\item 粒子的位置（米）为 $p(t)=t^{-3}$，$t$ 以秒计。求 $t=4$ 秒时的加速度。
+\item 地球上，从 100 米处自由下落的小球位置为 $p_E(t)=100-4.9t^2$；月球上为 $p_M(t)=100-0.8t^2$（单位均为米，$t$ 单位为秒）。分别求落地时间与落地前的速率，忽略空气阻力。
+\item 一只盛满 10 加仑水的容器，阀门能在 15 分钟内将水放空。按托里拆利定律，$V(t)=10(1-t/15)^2$（其中 $0\le t\le14$）。求第 5—10 分钟平均排水变化率以及第 7 分钟的瞬时变化率。
+\item 汽车由静止起动，其位置为 $p(t)=1.4t^2$ 米，$t$ 以秒计。多久达到 $96$ 千米/小时？从起动至该时刻的平均速度为多少千米/小时？
+\item 某细菌每 15 分钟种群数量增至原来的三倍，初始数量为 300。求经过 $t$ 小时后的种群数量。
+\item 一名男子的初始血液酒精浓度为 $0.18$ 毫克/毫升，$t$ 小时后的浓度为 $c(t)=0.18e^{-0.15t}$。求第 2 小时的代谢变化率。
+\item 边长为 10 厘米的方形面包上的霉菌面积由 $a(t)=\dfrac{90}{1+150e^{-1.8t}}$ 平方厘米表示，$t$ 以天计。求第 3 天与第 10 天霉菌面积的增长速度。
+\end{enumerate}
+
+\section{相关变化率问题}
+当 $x=x(t)$ 与 $y=y(t)$ 都随时间变化时，常常已知其中一个量的变化率，要求另一变化率。若 $y=f(x)$，链式法则给出
+\[\frac{\mathrm dy}{\mathrm dt}=f'(x(t))\frac{\mathrm dx}{\mathrm dt}.\]
+在更复杂的几何问题中，我们通常只能得到联系这些量的隐式方程。
+\begin{definitionbox}[相关变化率题的一般步骤]
+先\textbf{画图}并标明有关量；再\textbf{建立方程}；随后对时间 $t$ \textbf{求导}，必要时使用隐函数求导；最后\textbf{代入所求时刻的数据}，解出未知变化率。应在求导完成后再代入固定时刻的数值，避免把随时间变化的量误当常数。
+\end{definitionbox}
+\begin{examplebox}[例 8.3.1：飞机与观察者]
+一架飞机以每小时 500 英里的速度沿水平方向远离观察者，飞行高度保持 3 英里。当飞机的地面投影距观察者 4 英里时，飞机与观察者之间的距离增长多快？
+\textbf{解}\quad 设水平距离 $p(t)$，斜距 $s(t)$，则 $p^2+3^2=s^2$。求导：$2pp'=2ss'$。所求时刻 $p=4$、$s=5$、$p'=500$，故 $s'=4\cdot500/5=400$ 英里/小时。
+\end{examplebox}
+\begin{examplebox}[例 8.3.2：球形气球]
+向球形气球充气，体积以每秒 $7$ 立方厘米增长。半径为 $4$ 厘米时，半径增长多快？
+\textbf{解}\quad 由 $V=\frac43\pi r^3$ 得 $V'=4\pi r^2r'$，所以
+\[r'=\frac7{4\pi(4)^2}=\frac7{64\pi}\ \text{厘米/秒}.\]
+\end{examplebox}
+\begin{examplebox}[例 8.3.3：圆锥容器中上升的水面]
+水以每秒 $10$ 立方厘米注入一只倒置的圆锥容器，容器高 $30$ 厘米、口部半径 $10$ 厘米。水深 $4$ 厘米时，水面以多快的速度上升？
+\textbf{解}\quad 水形成的相似小圆锥满足 $r/h=10/30=1/3$，故
+\[V=\frac13\pi r^2h=\frac\pi{27}h^3,\qquad \frac{\mathrm dV}{\mathrm dt}=\frac\pi9h^2\frac{\mathrm dh}{\mathrm dt}.\]
+代入 $V'=10$、$h=4$ 得
+\[\boxed{h'=\frac{90}{16\pi}\ \text{厘米/秒}.}\]
+这与保留 $r,h$ 两个变量先隐式求导、再用 $r=h/3$ 消去 $r'$ 的做法一致。
+\end{examplebox}
+\begin{examplebox}[例 8.3.4：秋千的角速度]
+一块秋千座板悬于长 10 英尺的绳端，初始时在悬点正下方，一人以每秒 6 英尺的速度向右推动座板。求 1 秒后绳子的角速度（度/秒）。
+\textbf{解}\quad 设水平位移 $x$、绳子与铅垂线夹角 $\theta$，有 $\sin\theta=x/10$。由 $\cos\theta\,\theta'=x'/10$，1 秒时 $x=6$、$\cos\theta=8/10$，所以 $\theta'=3/4$ 弧度/秒，约为 $43$ 度/秒。
+\end{examplebox}
+\begin{examplebox}[例 8.3.5：两名骑行者]
+两条南北、东西向道路交于 $P$。某时刻骑行者 A 在 $P$ 北侧 3 千米，向北速度 20 千米/小时；骑行者 B 在 $P$ 东侧 4 千米，向东速度 15 千米/小时。求二人之间距离的变化率。
+\textbf{解}\quad 设各自离 $P$ 的距离为 $a,b$，两人距离为 $c$，则 $c^2=a^2+b^2$。求导并代入
+\[c'=\frac{aa'+bb'}c=\frac{3\cdot20+4\cdot15}{5}=24\ \text{千米/小时}.\]
+\end{examplebox}
+\figuretexhere[.87\textwidth]{figures/ch8_related_zh.tikz.tex}{飞机运动、球形气球与倒圆锥容器的几何模型。}
+\exercises{8.3}
+\begin{enumerate}
+\item 半径为 20 厘米、竖直放置的圆柱形水箱，以每秒 25 立方厘米的流量排水，水面下降多快？
+\item 半径为 1 米的竖直圆柱形水箱，每秒排出 3 升水，水面下降多快？
+\item 长 13 米的梯子斜靠竖直墙，梯脚以每秒 $0.6$ 米离墙而去。梯脚距墙 5 米时，梯顶下降速度多大？
+\item 同一架长 13 米的梯子，梯顶以每秒 $0.1$ 米的速度向上移动。梯脚距墙 5 米时，梯脚向墙移动的速度多大？
+\item 一座旋转灯塔位于离直线海岸 2 英里的海上，海岸上最近点为 $A$。灯光每分钟旋转 10 周。光束照射点距 $A$ 沿岸 2 英里时，该点沿海岸移动速度多大？
+\item 棒球场内野为边长 90 英尺的正方形。一名球员以每秒 15 英尺从一垒跑向二垒。当她恰好跑到两垒中点时，她与三垒之间的距离以多快的速度减小？
+\item 沙子以每秒 15 立方厘米落在地面，形成圆锥形沙堆，其底面直径始终等于高度。当高度为 3 厘米时，高度的增长速度多大？
+\item 一条绳子的一端系在船头，另一端穿过码头上高出船头 5 英尺的滑环，绳子以每秒 $0.6$ 英尺的速度被拉入。当滑环与船头之间绳长 13 英尺时，船靠近码头的速度多大？
+\item 一个气球位于 50 米高空，以每秒 5 米匀速上升。一位骑行者从气球正下方以每秒 10 米沿直线经过。2 秒后二者距离增长多快？
+\item 一只倒立的正四棱锥水槽，顶部开口为 $2\text{米}\times2\text{米}$、深 5 米。每分钟注水 3 立方米。当水深为 4 米时，水面上升速度多大？提示：棱锥体积为 $\frac13\times\text{高}\times\text{底面积}$。
+\item 身高 5 英尺的女子以每秒 3.5 英尺远离高 12 英尺的路灯。影子的顶端移动多快？影长增长多快？
+\item 身高 1.8 米的男子以每秒 1 米走向高 4 米的路灯。影子的顶端移动多快？影长缩短多快？
+\item 一架警用直升机在笔直道路上方 0.5 英里的高度以每小时 150 英里飞行，雷达发现迎面驶来的汽车距直升机 1 英里，且该斜距以每小时 190 英里减小。求汽车速度。
+\item 一架警用直升机在道路上方 1 千米的高度以每小时 200 千米飞行，迎面汽车距直升机恰好 2 千米，且斜距以每小时 250 千米减小。求汽车速度。
+\item 一条道路从 $P$ 向北偏西 $30^\circ$ 方向延伸，与从 $P$ 指向正东方向的射线夹角为 $120^\circ$。汽车 A 位于这条道路上、距 $P$ 10 千米处，正以 80 千米/小时沿该方向远离 $P$；汽车 B 位于 $P$ 东侧 15 千米处，正以 100 千米/小时向东行驶。求两车距离变化率。提示：余弦定理 $c^2=a^2+b^2-2ab\cos\theta$。
+\item 两条南北、东西向道路交于 $P$。A 车在 $P$ 北侧 300 米，B 车在 $P$ 东侧 400 米，两车都以恒定速度驶向 $P$，并将于 10 秒后相撞。求两车之间距离的变化率。
+\item 八秒前 A 车从 $P$ 静止起动，沿北向以 $5$ 米/秒$^2$ 的恒定加速度行驶；A 出发六秒后 B 车以 60 米/秒的恒定速度通过 $P$ 向东行驶。此刻两车距离变化率多大？
+\item 汽车以每小时 80 千米向北行驶，飞机以每小时 200 千米向东飞行，两路线在 $P$ 交叉。某时刻汽车在 $P$ 北侧 10 千米处，飞机在 $P$ 东侧 15 千米处且高度为 2 千米。求二者间距离变化率。
+\item 条件同上，但飞机还以每小时 10 千米的速度爬升。求二者间距离变化率。
+\item 一根高 20 米的竿顶有灯，距竿 10 米处有一物体自 20 米高处下落，其高度为 $h(t)=20-9.8t^2/2$（米）。求 1 秒后物体在地面上的影子移动速度。
+\end{enumerate}
+% === END ARCHIVED CHAPTER chapters/ch08_applications_diff.tex ===
+% === BEGIN ARCHIVED CHAPTER chapters/ch09_optimization.tex SHA 4dccb3cd9e9e7933a05f30f4b44cfb1dad03de7f BYTES 13458 ===
+\chapter{最优化}
+许多应用问题都要求寻找实现目标的最佳方案：例如完成一段旅程所需的最短时间、完成工作的最低成本或设备输出功率的最大值。这些问题通常可以先建立函数模型，再用微积分求函数的最值。
+\section{曲线的最大值与最小值}
+前面已介绍局部极值。本节的目标是求\textbf{绝对最大值}与\textbf{绝对最小值}，简称最大值和最小值；如仅指局部极值，则需特别说明。
+\begin{definitionbox}[绝对极值]
+设 $c,d\in I$，且 $f$ 在区间 $I$ 上有定义。若对每个 $z\in I$ 均有 $f(c)\ge f(z)$，则称 $f(c)$ 为 $f$ 在 $I$ 上的\textbf{绝对最大值}；若对每个 $z\in I$ 均有 $f(d)\le f(z)$，则称 $f(d)$ 为\textbf{绝对最小值}。两者统称绝对极值。这里 $c,d$ 必须属于定义区间；绝对极值的\emph{函数值}与取得该值的\emph{点}应予区分。
+\end{definitionbox}
+\begin{theorembox}[9.1.1　最值定理（Extreme Value Theorem）]
+若函数 $f$ 在闭区间 $[a,b]$ 上连续，则存在 $c,d\in[a,b]$，使得
+\[f(c)=\max_{x\in[a,b]}f(x),\qquad f(d)=\min_{x\in[a,b]}f(x).\]
+最大值或最小值也可能恰好在端点取得。
+\end{theorembox}
+\begin{examplebox}[例 9.1.2：闭区间上的平方函数]
+求 $f(x)=x^2$ 在 $[-2,1]$ 上的绝对最大值和最小值。
+\textbf{解}\quad $f'(x)=2x$，区间内临界点为 $x=0$。同时检查端点：
+\[f(-2)=4,\qquad f(0)=0,\qquad f(1)=1.\]
+因此最大值为 $4$（$x=-2$ 时取得），最小值为 $0$（$x=0$ 时取得）。
+\end{examplebox}
+\figurehere[.65\textwidth]{ch9_extrema.pdf}{$x^2$ 与 $|x-2|$ 在各自闭区间上的绝对极值。}
+\begin{examplebox}[例 9.1.3：不可导的临界点]
+求 $f(x)=|x-2|$ 在 $[1,4]$ 上的绝对最大值和最小值。
+\textbf{解}\quad 当 $x\ne2$，$f'(x)=(x-2)/|x-2|$。虽然导数在区间内部不为零，但在 $x=2$ 不存在，故 $x=2$ 也是临界点。比较
+\[f(1)=1,\qquad f(2)=0,\qquad f(4)=2,\]
+得最大值 $2$（$x=4$），最小值 $0$（$x=2$）。
+\end{examplebox}
+\begin{warningbox}
+最值定理要求\textbf{闭区间}上的\textbf{连续函数}。例如 $\tan x$ 在开区间 $(-\pi/2,\pi/2)$ 上连续，却无绝对最大值或最小值：靠近端点时函数值无界。因此不能省略闭区间或连续性条件。
+\end{warningbox}
+当区间内有多个临界点时，可以直接将所有临界点、不可导点和端点处的函数值进行比较；也可以借助一阶或二阶导数判别法了解局部极值性质。但对绝对极值的判断不能遗漏端点。
+\exercises{9.1}
+求下列函数在所给区间上的最大值与最小值。
+\begin{enumerate}
+\item $f(x)=x-2x^2$，$[0,1]$。
+\item $f(x)=x-2x^3$，$[-1,1]$。
+\item $f(x)=x^3-6x^2+12x-8$，$[1,3]$。
+\item $f(x)=-x^3-3x^2-2x$，$[-2,0]$。
+\item $f(x)=\sin^2x$，$[\pi/4,5\pi/3]$。
+\item $f(x)=\arctan x$，$[-1,1]$。
+\item $f(x)=e^{\sin x}$，$[-\pi,\pi]$。
+\item $f(x)=\ln(\cos x)$，$[-\pi/6,\pi/3]$。
+\item $f(x)=\begin{cases}1+4x-x^2,&x\le3,\\(x+5)/2,&x>3,\end{cases}$，$[0,4]$。
+\item $f(x)=\begin{cases}(x+5)/2,&x<3,\\1+4x-x^2,&x\ge3,\end{cases}$，$[0,4]$。
+\end{enumerate}
+
+\section{基本最优化问题}
+解决最优化问题时，通常先\textbf{画出示意图}、明确\textbf{需要优化的量}，再列出\textbf{约束条件}、消去多余变量，最后对得到的\textbf{单变量函数}求极值并检查答案是否符合问题的实际范围。
+\begin{examplebox}[例 9.2.1：面积固定、周长最小的矩形]
+在面积为 $100$ 平方厘米的矩形中，哪一种矩形的周长最小？
+\textbf{解}\quad 设一边为 $x>0$ 厘米，另一边为 $100/x$ 厘米，周长
+\[p(x)=2x+\frac{200}{x},\qquad p'(x)=2-\frac{200}{x^2}.\]
+令 $p'(x)=0$，得 $x=\pm10$，但只取 $x=10$。由于 $p''(x)=400/x^3>0$，且在 $(0,\infty)$ 上只存在这一个临界点，边界附近周长均趋于无穷，因此它是全局最小值点。答案是 $10\text{厘米}\times10\text{厘米}$ 的正方形。
+\end{examplebox}
+\begin{examplebox}[例 9.2.2：销售定价与最大利润]
+一种商品定价 $1.50$ 美元时可售出 $5000$ 件；每降价 $0.10$ 美元，销量增加 $1000$ 件。固定成本为 $2000$ 美元，每件生产成本 $0.50$ 美元。求使利润最大的定价、销量和最大利润。
+\textbf{解}\quad 设单价为 $x$ 美元，销量
+\[n(x)=5000+\frac{1000(1.5-x)}{0.1}=20000-10000x.\]
+收入为 $nx$，总成本为 $2000+0.5n$，故利润
+\[P(x)=nx-(2000+0.5n)=-10000x^2+25000x-12000.\]
+在题目讨论的 $0\le x\le1.5$ 内，$P'(x)=-20000x+25000$，唯一临界点 $x=1.25$，并有 $P''(x)=-20000<0$。还可比较 $P(0)=-12000$、$P(1.25)=3625$、$P(1.5)=3000$。因此每件定价 $1.25$ 美元、销售 $7500$ 件时，最大利润为 $3625$ 美元。
+\end{examplebox}
+\begin{examplebox}[例 9.2.3：抛物线内接矩形]
+设 $a>0$。在抛物线 $y=x^2$ 与直线 $y=a$ 之间放入一个顶边位于 $y=a$ 上、两下顶点在抛物线上的矩形。求面积最大的矩形。
+\textbf{解}\quad 利用图形对称性，设右下顶点为 $(x,x^2)$，$0\le x\le\sqrt a$。矩形宽为 $2x$，高为 $a-x^2$，因此
+\[A(x)=2x(a-x^2),\qquad A'(x)=2a-6x^2.\]
+唯一内部临界点为 $x=\sqrt{a/3}$，两个端点的面积均为零；最大面积为
+\[A_{\max}=\frac{4}{3\sqrt3}a^{3/2}.\]
+故矩形的宽与高分别为 $2\sqrt{a/3}$ 和 $2a/3$。
+\end{examplebox}
+\figurehere[.60\textwidth]{ch9_parabola_rect.pdf}{抛物线 $y=x^2$、直线 $y=a$ 与内接矩形。}
+\begin{examplebox}[例 9.2.4：球内最大体积的圆锥]
+在半径为 $R$ 的球中放入体积最大的正圆锥，求该圆锥所占球体积的比例。
+\textbf{解}\quad 设圆锥高为 $h\in[0,2R]$、底面半径为 $r$，由截面直角三角形关系
+\[r^2+(h-R)^2=R^2,\qquad r^2=2Rh-h^2.\]
+于是
+\[V_c(h)=\frac\pi3 r^2h=\frac\pi3(2Rh^2-h^3),\qquad V_c'(h)=\frac\pi3(4Rh-3h^2).\]
+导数为零的候选点为 $h=0$、$h=4R/3$；其中 $h=0$ 是\textbf{端点}而非内部驻点。完整比较闭区间 $[0,2R]$ 的两个端点与唯一内部驻点，得 $V_c(0)=V_c(2R)=0$，
+\[V_c(4R/3)=\frac{32}{81}\pi R^3.\]
+球体积为 $V_s=\frac43\pi R^3$，故所求比例 $V_c/V_s=8/27\approx29.6\%$。注意这优化的是\textbf{体积}，不能与本节习题第 29 题的\textbf{总表面积最大}相混淆。
+\end{examplebox}
+\begin{examplebox}[例 9.2.5：制作圆柱形容器的成本]
+圆柱容器的体积 $V$ 已定，顶盖和底面的单位面积造价是侧面的 $N$ 倍（$N>0$）。求使总材料成本最小的高与底面半径之比。
+\textbf{解}\quad 设侧面单位面积造价 $c>0$，高 $h$、半径 $r$，有
+\[V=\pi r^2h,\qquad C=2\pi crh+2\pi Ncr^2=\frac{2cV}{r}+2\pi Ncr^2.\]
+求导 $C'(r)=-2cV/r^2+4\pi Ncr$，所以临界半径满足
+\[r^3=\frac{V}{2N\pi}.\]
+因 $C''(r)=4cV/r^3+4\pi Nc>0$，该点为全局最小值点。由 $h=V/(\pi r^2)$ 得
+\[\boxed{\frac hr=\frac{V}{\pi r^3}=2N.}\]
+特别地，当两种材料单价相同（$N=1$）时，最省材料的高是半径的两倍。
+\end{examplebox}
+\figuretexhere[.75\textwidth]{figures/ch9_models_zh.tikz.tex}{球内接圆锥与圆柱容器的截面示意。}
+\begin{examplebox}[例 9.2.6：公路与沙地间的最短行程]
+你从直线公路上的 $D$ 点出发，想到达沙地中的 $A$ 点。$C$ 是 $A$ 到公路的垂足，$DC=a>0$、$AC=b>0$。公路上的速度为 $v$，沙地中的速度为 $0<w<v$。应在公路上的哪一点 $B$ 转入沙地，行程时间最少？
+\textbf{解}\quad 设 $BC=x\in[0,a]$，则 $DB=a-x$，$BA=\sqrt{x^2+b^2}$，总时间
+\[T(x)=\frac{a-x}{v}+\frac{\sqrt{x^2+b^2}}{w}.\]
+求导
+\[T'(x)=-\frac1v+\frac{x}{w\sqrt{x^2+b^2}},\qquad T''(x)=\frac{b^2}{w(x^2+b^2)^{3/2}}>0.\]
+内部临界点为 $x_*=wb/\sqrt{v^2-w^2}$。若 $x_*\le a$，就在距 $C$ 为 $x_*$ 的位置离开公路；若 $x_*>a$，函数在 $[0,a]$ 上递减，最优方案是在 $D$ 点直接穿越沙地（$x=a$）。
+\end{examplebox}
+\figurehere[.68\textwidth]{ch9_road_sand.pdf}{从公路 $D$ 点经转向点 $B$ 到沙地目标 $A$ 的最短时间问题。}
+\exercises{9.2}
+\begin{enumerate}
+\item 周长为 $100$ 的矩形中，面积最大的矩形尺寸是多少？
+\item 周长为 $P$ 的矩形中，面积最大的矩形尺寸是多少？
+\item 一只无盖、正方形底面的盒子容积为 $100$。求使五个面的材料用量最小的尺寸，并求盒高与底边长之比。
+\item 一只正方形底面的盒子容积为 $200$，其顶面与底面由四侧纸板折叠而成，均为双层纸板。求最省材料的尺寸及盒高与底边长之比。
+\item 一只无盖、正方形底面的盒子容积为 $V$。用 $V$ 表示最省材料的尺寸，并求与 $V$ 无关的高与底边长之比。
+\item 有 100 英尺围栏，要沿房屋一面墙围出矩形游戏场地，墙边无需围栏。最大面积为多少平方英尺？
+\item 围栏长度为 $\ell$ 英尺，其余条件同第 6 题。求最大面积（用 $\ell$ 表示）。
+\item 商品定价 $10$ 美元时卖不出去，每降价 $1$ 美元则可多卖 $500$ 件。固定成本为 $3000$ 美元，边际成本为每件 $2$ 美元。求最大利润。
+\item 半径为 $10$ 的半圆内接一矩形，矩形的一边在直径上。求最大矩形面积。
+\item 半径为 $r$ 的半圆内接一矩形，一边在直径上。求最大矩形面积。
+\item 一只封闭圆柱的表面积为 $50$（含顶、底），为使体积最大，高与底面半径的比值是多少？
+\item 一只封闭圆柱的表面积给定为 $S$，为使体积最大，高与底面半径的比值是多少？
+\item 制作容积为 1 升的圆柱容器。侧面由矩形材料制成而不产生废料，但顶、底必须分别从边长 $2r$ 的正方形板材中裁出，所以使用材料总面积的顶、底部分为 $8r^2$（不是 $2\pi r^2$）。求最省材料的容器尺寸以及高与半径之比。
+\item 对给定容积 $V$ 的圆柱容器，沿用第 13 题的裁切方法，求最优高与半径之比。
+\item 在一个正圆锥内部倒放一个小圆锥，使小圆锥的顶点位于大圆锥底面中心、底面平行于大圆锥底面。小圆锥体积最大时，它占大圆锥体积的几分之几？设大圆锥高 $H$、底半径 $R$，小圆锥高 $h$、底半径 $r$，提示用相似三角形建立约束关系。
+\item 在例 9.2.6 中，如果沙地行走速度 $w\ge v$，最佳路线将如何改变？
+\item 一只体积固定的容器由下部圆柱和上部半球组成，两部分半径相等。求造价最低时圆柱部分高与半径之比：(a) 没有底面，半球顶面的单位面积造价为圆柱侧面的两倍；(b) 另加圆形底面，其单位面积造价为侧面的 $1.5$ 倍，其余同 (a)。
+\item 一张长 $1$ 米、宽 $0.5$ 米的硬纸板，四角各剪去一个同样大小的正方形后折成无盖盒。求体积最大时盒子的尺寸。
+\item (a) 边长为 $a$ 的正方形纸板，四角各剪去一个小正方形后折成无盖盒。应剪去多大方块使体积最大？(b) 若原纸板为长、宽分别为 $a,b$ 的矩形，结果如何？
+\item 一扇窗由下方透明矩形玻璃和上方彩色半圆形玻璃构成，彩色玻璃单位面积透光量只有透明玻璃的一半。窗总高度为 2 米，宽度不超过 1.5 米。求透光量最大时下方矩形玻璃的尺寸。
+\item 同第 20 题，但彩色玻璃的单位面积透光量为透明玻璃的 $k$ 倍（$0<k<1$），总窗高固定为 $H$。求透光量最大时矩形竖边与横边之比（用 $k$ 表示）。
+\item 一张海报的印刷区域面积固定为 $A$ 平方厘米，上下页边距各为 $a$ 厘米，左右页边距各为 $b$ 厘米。若使纸张面积最小，求印刷区域高度与宽度之比。
+\item 矩形梁的强度正比于其宽度 $w$ 与深度 $d$ 的平方之积 $wd^2$。从半径为 $r$ 的圆形木材截面中切出最强的矩形梁，求矩形尺寸。
+\item 在球内可放入的最大体积圆柱，占球体积的几分之几？
+\item 美国邮政规定，长方体包裹的长度与围长之和不超过 108 英寸。求前后端面均为正方形的合规包裹的最大体积尺寸。
+\item 容积为 $0.25$ 升（即 $250$ 立方厘米）的圆柱罐，顶、底材料的单位面积重量为侧壁材料的两倍。求罐体最轻时的尺寸。
+\item 圆锥形纸杯的容积为 $1/4$ 升。求最省纸张的高和底半径。圆锥侧面积为 $\pi r\sqrt{r^2+h^2}$。
+\item 圆锥形纸杯的容积固定，求最省纸张的高与底面半径之比。使用侧面积公式 $\pi r\sqrt{r^2+h^2}$。
+\item 在半径一定的球内放入\textbf{总表面积}（侧面积加底面积）最大的圆锥，求该圆锥体积占球体积的百分比。
+\item 两个异号电荷 A（正电、量值 $a$）与 B（负电、量值 $b$）相距 $c$，一带正电的粒子 $P$ 位于连线之间。若各电荷作用力大小与源电荷量值成正比、与距离平方成反比，应把 $P$ 放在哪里，使其从 A 指向 B 的合力最小？
+\item 在三角形内画一边沿三角形某边的最大面积矩形。该矩形面积是三角形面积的几分之几？说明该比例与三角形尺寸无关。
+\item 将第 8 题的单位生产成本从固定 $2$ 美元改为随产量增加而下降，每生产 25 件，单位成本下降 $0.01$ 美元（规模效应、批量折扣）。求这一变化如何影响第 8 题的最优结果。
+\end{enumerate}
+% === END ARCHIVED CHAPTER chapters/ch09_optimization.tex ===
+% === BEGIN ARCHIVED CHAPTER chapters/ch10_linear_approximation.tex SHA eda49c5ca51fe9788224092cc88f29f86efdd077 BYTES 15492 ===
+\chapter{线性近似}
+本章讨论如何用切线近似函数、如何以迭代方法求近似解，以及导数与平均变化率之间的联系。
+\section{线性近似与微分}
+线性近似的基本思想是：在某点附近，用函数图像在该点的切线近似代替原来的曲线。
+\begin{definitionbox}[线性近似]
+若 $f$ 在 $x=a$ 处可导，则 $f$ 在该点的线性近似为
+\[\boxed{\ell(x)=f(a)+f'(a)(x-a).}\]
+当 $x$ 距离 $a$ 足够近时，可用 $\ell(x)$ 近似 $f(x)$。更严格地，在 $a$ 处可导等价于
+\[f(a+h)=f(a)+f\prime(a)h+o(h)\quad(h\to0).\]
+此处 $o(h)$ 表示误差与 $h$ 的比值趋于 $0$，并不保证 $h$ 较大时误差仍小。
+\end{definitionbox}
+\figurehere[.70\textwidth]{ch10_linear.pdf}{立方根函数与正弦函数的线性近似。}
+\begin{examplebox}[例 10.1.1：近似计算立方根]
+利用 $f(x)=\sqrt[3]{x}$ 在 $a=64$ 处的线性近似估计 $\sqrt[3]{50}$。
+\zhsolution $f'(x)=1/(3x^{2/3})$，且 $f(64)=4$、$f'(64)=1/48$。因此
+\[\ell(x)=4+\frac{x-64}{48}=\frac{x}{48}+\frac83.\]
+代入 $x=50$，得
+\[\boxed{\sqrt[3]{50}\approx \ell(50)=4-\frac{14}{48}=\frac{89}{24}\approx3.71.}\]
+实际值约为 $3.68$，可见近似计算相当方便。
+\end{examplebox}
+虽然计算器可以求出更准确的数字，线性近似仍可帮助我们迅速估算并检查复杂计算的结果；对于某些更困难的问题，它甚至能把难以直接处理的计算变为可行的计算。
+\begin{examplebox}[例 10.1.2：正弦的小角近似]
+利用 $f(x)=\sin x$ 在 $a=0$ 处的线性近似估计 $\sin(0.3)$（角度采用弧度）。
+\zhsolution 因 $f(0)=0$、$f'(0)=\cos0=1$，切线为 $\ell(x)=x$。故
+\[\sin(0.3)\approx0.3,\]
+实际值约为 $0.295$。这解释了 $x$ 接近零时常用的 $\sin x\approx x$。
+\end{examplebox}
+\subsection*{微分}
+微分的思想与微积分同样古老，不过我们今天给它的严格解释与最早的理解并不完全相同。
+\begin{definitionbox}[微分]
+设 $y=f(x)$ 在 $x$ 处可导。把 $\mathrm dx$ 视为独立变量，定义
+\[\boxed{\mathrm dy=f'(x)\,\mathrm dx.}\]
+其中 $\mathrm dx$ 与 $\mathrm dy$ 分别称为自变量与因变量的\textbf{微分}。当 $\mathrm dx\ne0$ 时，按定义有 $\mathrm dy/\mathrm dx=f'(x)$。
+\end{definitionbox}
+事实上，由导数定义，在 $h$ 很小时
+\[\frac{f(x+h)-f(x)}h\approx f'(x),\qquad f(x+h)-f(x)\approx f'(x)h.\]
+令 $h=\mathrm dx$，便得
+\[f(x+\mathrm dx)-f(x)\approx\mathrm dy,\qquad f(x+\mathrm dx)\approx f(x)+\mathrm dy.\]
+注意，$\mathrm dy$ 是线性预测的变化量，一般\textbf{不等于}函数的真实增量 $\Delta y=f(x+\mathrm dx)-f(x)$。
+\begin{examplebox}[例 10.1.3：以微分估算立方根]
+仍然估算 $\sqrt[3]{50}$。
+\zhsolution 取 $f(x)=x^{1/3}$、$x=64$、$\mathrm dx=-14$，则
+\[\mathrm dy=\frac{1}{3x^{2/3}}\,\mathrm dx\bigg|_{x=64}=-\frac{14}{48}=-\frac7{24}.\]
+所以 $f(50)\approx f(64)+\mathrm dy=4-7/24\approx3.71$。
+\end{examplebox}
+\begin{examplebox}[例 10.1.4：以微分估算正弦值]
+\zhsolution 对 $f(x)=\sin x$，取 $x=0$、$\mathrm dx=0.3$，则
+\[\mathrm dy=\cos0\cdot0.3=0.3,\qquad \sin(0.3)\approx\sin0+\mathrm dy=0.3.\]
+\end{examplebox}
+可见线性近似与微分只是同一种近似思想的两种表述方式。
+\exercises{10.1}
+\begin{enumerate}
+\item 用 $f(x)=\sin(x/2)$ 在 $x=0$ 处的线性近似估计 $f(0.1)$。
+\item 用 $f(x)=\sqrt[3]{x}$ 在 $x=8$ 处的线性近似估计 $f(10)$。
+\item 用 $f(x)=\sqrt[5]{x}$ 在 $x=243$ 处的线性近似估计 $f(250)$。
+\item 用 $f(x)=\ln x$ 在 $x=1$ 处的线性近似估计 $f(1.5)$。
+\item 用 $f(x)=\ln\sqrt{x}$ 在 $x=1$ 处的线性近似估计 $f(1.5)$。
+\item $f(x)=\sin(x/2)$，若 $x=1$ 且 $\mathrm dx=1/2$，求 $\mathrm dy$。
+\item $f(x)=\sqrt{x}$，若 $x=1$ 且 $\mathrm dx=1/10$，求 $\mathrm dy$。
+\item $f(x)=\ln x$，若 $x=1$ 且 $\mathrm dx=1/10$，求 $\mathrm dy$。
+\item $f(x)=\sin(2x)$，若 $x=\pi$ 且 $\mathrm dx=\pi/100$，求 $\mathrm dy$。
+\item 用微分估计在直径为 $40$ 米的球体表面均匀涂上一层厚 $0.02$ 厘米的油漆所需的油漆体积。提示：$V=4\pi r^3/3$；注意单位换算与 $\mathrm dr=0.02$ 厘米。
+\end{enumerate}
+
+\section{迭代方法}
+\subsection*{牛顿法}
+给定函数 $f$，我们希望求方程 $f(x)=0$ 的解。代数求解有时很难；牛顿法提供了通过反复计算获取高精度近似根的程序。
+\begin{definitionbox}[牛顿迭代法]
+设 $f$ 可导，选定方程 $f(x)=0$ 的初始猜测 $a_0$，若各步 $f'(a_n)\ne0$，按递推式
+\[\boxed{a_{n+1}=a_n-\frac{f(a_n)}{f'(a_n)}}\qquad(n=0,1,2,\ldots)\]
+构造序列。若序列收敛且满足适当条件，其极限可作为方程的根。
+\end{definitionbox}
+\margincomment{每一步令切线 $\ell_n(x)=f\prime(a_n)(x-a_n)+f(a_n)$ 等于零，所得到的横坐标就是 $a_{n+1}$。牛顿法并不保证在任意初值下都收敛。}
+\noindent\textbf{局部收敛条件}\quad 若 $r$ 是单根（$f(r)=0$、$f\prime(r)\ne0$），且 $f$ 在 $r$ 的邻域内二阶连续可导，则足够靠近 $r$ 的初始值会使牛顿法收敛。事实上，对靠近 $r$ 的 $x$ 用泰勒公式，有
+\[0=f(r)=f(x)+f\prime(x)(r-x)+\frac12f\prime\prime(\xi)(r-x)^2,\]
+故下一步 $x_+=x-f(x)/f\prime(x)$ 满足
+\[\left|x_+-r\right|\le \frac{M}{2m}|x-r|^2,\]
+其中可在足够小的邻域中取 $|f\prime|\ge m>0$、$|f\prime\prime|\le M$。选取更小邻域便可保证收敛，而且误差呈局部二次收敛。此结论不能推广为“任何初值均收敛”。
+\begin{examplebox}[牛顿法的几何思想]
+考虑 $f(x)=x^3-4x^2-5x-7$。由 $f(0)<0<f(10)$ 与介值定理知 $[0,10]$ 内至少有一个零点。取 $a_0=7$，可计算
+\[f(7)=105,\qquad f'(7)=3\cdot7^2-8\cdot7-5=86.\]
+因此 $\ell_0(x)=86(x-7)+105$，令 $\ell_0(a_1)=0$，得
+\[a_1=7-\frac{105}{86}\approx5.779.\]
+重复上述步骤，不舍入中间迭代点时，依次得到 $a_2\approx5.2986529$、$a_3\approx5.2181013$，其函数值依次约为 $2.9674$、$0.0767$。继续一步得 $a_4\approx5.2159072$，故方程的近似根约为 $5.216$。若先将 $a_3$ 舍入为 $5.22$ 再代入，才会得到 $f(5.22)\approx0.1430$；不能把这一数值当作未舍入迭代点的函数值。
+\end{examplebox}
+\figurehere[.72\textwidth]{ch10_newton.pdf}{从初值 $a_0=7$ 逐次以切线的横截距改进对零点的估计。}
+\begin{examplebox}[例 10.2.1：求三次方程的近似根]
+用牛顿法把 $x^3=50$ 的正根求至小数点后两位。
+\zhsolution 设 $f(x)=x^3-50$、$f'(x)=3x^2$，从 $a_0=4$ 出发：
+\[a_{n+1}=a_n-\frac{a_n^3-50}{3a_n^2}.\]
+\begin{center}\begin{tabular}{c r r r}\toprule $n$&$a_n$（显示）&$f(a_n)$（显示）&$a_{n+1}$（显示）\\\midrule 0&4.0000&14.0000&3.7083\\1&3.7083&0.9960&3.6842\\2&3.6842&0.0065&3.6840\\\bottomrule\end{tabular}\end{center}\noindent\emph{精度说明：}表格四位小数仅用于显示，每次迭代实际上沿用未舍入的 $a_n$。若把表中 $3.7083$ 当作精确值代回，$f(3.7083)\approx0.9946$，与表内 $0.9960$ 不同；后者是未舍入的 $a_1=3.708333\ldots$ 对应的函数值。
+故 $\sqrt[3]{50}\approx3.68$（保留两位小数）。
+\end{examplebox}
+\begin{examplebox}[例 10.2.2：改写为求根问题]
+用牛顿法估算 $\sqrt[3]{50}$，精确到小数点后两位。
+\zhsolution 立方根就是 $x^3-50=0$ 的正根，直接采用例 10.2.1 的计算，可得 $\sqrt[3]{50}\approx3.68$。
+\end{examplebox}
+\begin{warningbox}
+牛顿法不保证从任意初值出发都能收敛。例如取 $f(x)=x^3-2x+2$ 和 $a_0=0$，则 $f(0)=2$、$f'(0)=-2$，由牛顿公式得 $a_1=1$；又因 $f(1)=1$、$f'(1)=1$，得 $a_2=0$。此后迭代在 $0$ 和 $1$ 之间反复循环，故不收敛，虽然方程存在实根（约为 $-1.7693$）。这说明出现几个看似合理的迭代点，并不保证算法成功。此外，若某步 $f'(a_n)=0$，公式本身便无法继续使用。
+\end{warningbox}
+\subsection*{欧拉法}
+牛顿法主要用来求方程的根；欧拉法则根据已知导数及初始值，一步步近似地描画未知函数。这样的迭代特别适合计算机实现。
+\begin{definitionbox}[欧拉法]
+给定函数 $f(x)$ 与初值 $F(x_0)=y_0$，希望近似求满足 $F'(x)=f(x)$ 的函数。选取步长 $h$，令
+\[\boxed{x_{n+1}=x_n+h,\qquad y_{n+1}=y_n+h f(x_n).}\]
+连接点 $(x_0,y_0),(x_1,y_1),\ldots$，便得到近似于 $F$ 的折线。若 $F$ 在相应有限区间上二阶可导，且 $|F\prime\prime|\le M$，那么在步长恒为 $h>0$、中间计算不作舍入的条件下，逐步泰勒展开并累加可得终点误差上界 $\frac{M}{2}(x_n-x_0)h$，从而说明步长减小通常能改善近似精度。
+\end{definitionbox}
+\begin{examplebox}[例 10.2.3：抛出小球的高度]
+一个小球从距地面 $1$ 米处向上抛出，其速度（米/秒）为 $v(t)=-9.8t+6$。采用 $h=0.2$ 的欧拉法，每一步保留两位小数，估计 $1$ 秒后的高度。
+\zhsolution 设高度 $F(t)$，初值 $F(0)=1$，递推关系为
+\[t_{n+1}=t_n+0.2,\qquad y_{n+1}=y_n+0.2(-9.8t_n+6).\]
+\begin{center}\begin{tabular}{c c c}\toprule $n$&$t_n$&$y_n$（米）\\\midrule 0&0&1.00\\1&0.2&2.20\\2&0.4&3.01\\3&0.6&3.43\\4&0.8&3.45\\5&1.0&3.08\\\bottomrule\end{tabular}\end{center}
+故 $F(1)\approx3.08$ 米。上表按题意，\textbf{每一步先计算、再把新的 $y_n$ 四舍五入到两位小数}。\emph{说明：}若在计算中保留全部中间精度，$t=0.6$ 处的高度约为 $3.424$，最后显示两位小数时为 $3.42$；若每步立即舍入，经过 $t=0.4$ 时已得到 $y_2=3.01$，下一步为 $3.01+0.416=3.426$，故应显示 $3.43$。两种算法在 $t=1$ 处均给出约 $3.08$ 米，不应混用两种舍入规则。
+\end{examplebox}
+\figuretexhere[.70\textwidth]{figures/ch10_euler_zh.tikz.tex}{欧拉折线与精确高度函数的比较；步长越小通常近似越好。}
+\exercises{10.2}
+\begin{enumerate}
+\item $f(x)=x^2-2x-5$ 在 $3$ 与 $4$ 之间有一根，因为 $f(3)=-2$、$f(4)=3$。用牛顿法求该根至小数点后两位。
+\item $f(x)=x^3-3x^2-3x+6$ 在 $3$ 与 $4$ 之间有一根，因为 $f(3)=-3$、$f(4)=10$。用牛顿法求该根至小数点后两位。
+\item $f(x)=x^5-2x^3+5$ 在 $-2$ 与 $-1$ 之间有一根，因为 $f(-2)=-11$、$f(-1)=6$。用牛顿法求该根至小数点后两位。
+\item $f(x)=x^5-5x^4+5x^2-6$ 在 $4$ 与 $5$ 之间有一根，因为 $f(4)=-182$、$f(5)=119$。用牛顿法求该根至小数点后两位。
+\item 用牛顿法估计 $\sqrt[5]{7}$，以 $x_0=1.5$ 为初值，计算到 $x_3$。
+\item 用牛顿法估计 $\sqrt[3]{10}$，精确到小数点后两位。
+\item 一张 $8\times17$ 的长方形纸板，四角各剪去边长 $x$ 的正方形并折成无盖盒。若 $x=2$，体积为 $2\cdot4\cdot13=104$。用牛顿法求体积为 $100$ 时的一种 $x$ 值，保留两位小数。
+\item 已知 $f(x)=3x-4$、$F'(x)=f(x)$、$F(1)=5$，用步长 $0.2$ 的欧拉法估计 $F(2)$，保留两位小数。
+\item 已知 $f(x)=x^2+2x+1$、$F'(x)=f(x)$、$F(2)=3$，用步长 $0.2$ 的欧拉法估计 $F(3)$，保留两位小数。
+\item 已知 $f(x)=x^2-5x+7$、$F'(x)=f(x)$、$F(1)=-4$，用步长 $0.2$ 的欧拉法估计 $F(2)$，保留两位小数。
+\end{enumerate}
+
+\section{中值定理}
+下面三个看似不同的问题，实际上有共同的数学原理：（一）把球抛向空中再接住，它是否在某一时刻竖直速度为零？（二）汽车半小时驶过 $30$ 英里，它是否曾以每小时 $60$ 英里行驶？（三）两个函数的导数处处相同，这两个函数是什么关系？
+\begin{theorembox}[10.3.1　罗尔定理（Rolle's Theorem）]
+设 $f$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且 $f(a)=f(b)$，则至少存在一个 $c\in(a,b)$，使得
+\[\boxed{f'(c)=0.}\]
+\end{theorembox}
+\begin{proof}
+由最值定理，$f$ 在闭区间 $[a,b]$ 上取得最大值与最小值。若极大值与极小值都只能在端点取到，由 $f(a)=f(b)$ 可知函数为常数，于是内点处的导数均为零。否则，其中至少一个极值在某个内点 $c$ 取得。由费马定理有 $f'(c)=0$。
+\end{proof}
+\begin{examplebox}[例 10.3.2：球的瞬时速度]
+把球抛出后又在相同高度接住，它的竖直速度是否曾为零？
+\zhsolution 设球的位置为 $p(t)$，抛出与接住时位置相同。若高度随时间连续且在两时刻之间可导，罗尔定理给出某时刻 $c$ 使得 $p'(c)=0$，即竖直速度为零。
+\end{examplebox}
+\begin{theorembox}[10.3.3　拉格朗日中值定理（Mean Value Theorem）]
+若 $f$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，则至少存在 $c\in(a,b)$ 使
+\[\boxed{f'(c)=\frac{f(b)-f(a)}{b-a}.}\]
+即某一点的切线斜率等于连接两端点的割线斜率。
+\end{theorembox}
+\begin{proof}
+令 $m=(f(b)-f(a))/(b-a)$，构造
+\[g(x)=f(x)-m(x-a)-f(a).\]
+则 $g(a)=g(b)=0$，而 $g$ 满足罗尔定理的条件。因此存在 $c\in(a,b)$ 使 $g'(c)=0$；由 $g'(x)=f'(x)-m$ 得 $f'(c)=m$。
+\end{proof}
+\figuretexhere[.80\textwidth]{figures/ch10_mvt_zh.tikz.tex}{罗尔定理与拉格朗日中值定理的几何示意。}
+\begin{examplebox}[例 10.3.4：平均速度与瞬时速度]
+驾车从一个收费站驶到相距 $30$ 英里的另一个收费站，用时 $0.5$ 小时。期间是否曾恰好以每小时 $60$ 英里行驶？
+\zhsolution 假定位置函数 $p(t)$ 在 $[0,0.5]$ 上连续且在 $(0,0.5)$ 内可导。由中值定理，某 $c\in(0,0.5)$ 满足
+\[p'(c)=\frac{p(0.5)-p(0)}{0.5}=\frac{30}{0.5}=60\quad\text{英里/小时}.\]
+\end{examplebox}
+\begin{theorembox}[10.3.5　导数恒为零的函数]
+若 $f'(x)=0$ 对区间 $I$ 内所有 $x$ 成立，则 $f$ 在 $I$ 上为常数函数。
+\end{theorembox}
+\begin{proof}
+任取 $a<b$ 且 $a,b\in I$，由中值定理存在 $c\in(a,b)$ 使
+\[(f(b)-f(a))/(b-a)=f'(c)=0.\]
+故 $f(a)=f(b)$，因此 $f$ 在区间上恒为常数。
+\end{proof}
+\begin{examplebox}[例 10.3.6：导数相同的函数]
+若 $f'(x)=g'(x)$ 在某区间内处处成立，两个函数有什么关系？
+\zhsolution 取 $h=f-g$，则 $h'=0$。由定理 10.3.5，$h$ 为常数，因此 $g(x)=f(x)+C$（其中 $C$ 为某个常数）。
+\end{examplebox}
+\begin{examplebox}[例 10.3.7：导数为正弦的函数]
+求全部满足 $F'(x)=\sin x$ 的函数。
+\zhsolution 因 $(-\cos x)'=\sin x$，故所有这样的函数均为
+\[\boxed{F(x)=-\cos x+C,\qquad C\in\mathbb R.}\]
+\end{examplebox}
+\exercises{10.3}
+\begin{enumerate}
+\item 设 $f(x)=x^2$，求 $c\in(-1,2)$，使 $f'(c)$ 等于 $f$ 在 $[-1,2]$ 两端点间的割线斜率。
+\item 验证 $f(x)=x/(x+2)$ 在 $[1,4]$ 上满足中值定理的条件，并求全部满足结论的 $c$。
+\item 验证 $f(x)=3x/(x+7)$ 在 $[-2,6]$ 上满足中值定理的条件，并求全部满足结论的 $c$。
+\item 设 $f(x)=\tan x$，证明 $f(\pi)=f(2\pi)=0$，但不存在 $c\in(\pi,2\pi)$ 使 $f'(c)=0$。这为何不与罗尔定理矛盾？
+\item 设 $f(x)=(x-3)^{-2}$。说明不存在 $c\in(1,4)$ 使 $f'(c)=[f(4)-f(1)]/(4-1)$。为何不违背中值定理？
+\item 求全部满足导数为 $x^2+47x-5$ 的函数。
+\item 求全部满足导数为 $1/(1+x^2)$ 的函数。
+\item 求全部满足导数为 $x^3-1/x$ 的函数（注意定义区间）。
+\item 求全部满足导数为 $\sin(2x)$ 的函数。
+\item 证明方程 $6x^4-7x+1=0$ 不可能有多于两个不同的实根。
+\item 设 $f$ 在 $\mathbb R$ 上可导，且对每个 $x$ 都有 $f'(x)\ne0$。证明 $f$ 至多有一个实根。
+\end{enumerate}
+% === END ARCHIVED CHAPTER chapters/ch10_linear_approximation.tex ===

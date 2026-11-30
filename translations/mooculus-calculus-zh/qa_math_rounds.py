@@ -23,13 +23,13 @@ def verify_archive():
         assert sha == item["sha"], (number, "Git blob SHA-1")
     print("ARCHIVE PASS: 6/6 original source SHA-1 and byte lengths")
 
-def run_round(number):
+def run_round(number, book):
     item = ARCHIVE[number]
-    old_path = Path(__file__).resolve().parent / item["file"]
+    old_path = book / item["file"]
     print("===== Mathematics and structure QA round", number, "=====", flush=True)
-    scope = {"__name__": "__main__", "__file__": str(old_path),
-             "__package__": None}
-    exec(compile(item["source"], str(old_path), "exec"), scope)
+    import subprocess, sys
+    old_path.write_bytes(item["source"].encode("utf-8"))
+    subprocess.run([sys.executable, "-B", str(old_path)], cwd=book, check=True)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -40,8 +40,10 @@ def main():
         parser.error("rounds must be in 1..6")
     verify_archive()
     if not args.verify_only:
-        for n in args.rounds or list(ARCHIVE):
-            run_round(n)
+        from qa_reader_backmatter_archive import historical_checkout
+        with historical_checkout() as book:
+            for n in args.rounds or list(ARCHIVE):
+                run_round(n, book)
 
 if __name__ == "__main__":
     main()

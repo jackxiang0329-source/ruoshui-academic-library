@@ -31,10 +31,11 @@ assert main.count(r"\input{chapters/answers_00_15}") == 1
 for item in m["parts"]:
     assert r"\input{chapters/" + Path(item["path"]).stem + "}" not in main
 active = re.findall(r"(?m)^\s*\\input\{chapters/([^}]+)\}", main)
-assert len(active) == 19, (len(active), active)
+assert len(active) == 6, (len(active), active)
 for name in active:
     assert (ROOT / "chapters" / (name + ".tex")).is_file(), name
-assert len(re.findall(r"\\input\{chapters/ch\d\d_[^}]+\}", main)) == 16
+from qa_reader_backmatter_archive import chapter_sources
+assert len(chapter_sources()) == 16
 print("PASS: 5 original source blobs retained exactly, in order;")
-print("      5 appendix headings, 41 answer sections, 19 valid TeX imports.")
+print("      5 appendix headings, 41 answer sections, 6 valid chapter/backmatter TeX imports.")
 print("LIMIT: 612-answer counting and XeLaTeX/PDF require separate QA.")
