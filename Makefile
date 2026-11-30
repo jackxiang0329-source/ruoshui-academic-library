@@ -43,6 +43,11 @@ typical-problems-methods:
 	TEXINPUTS="books/:templates/elegantbook//:$$TEXINPUTS:" $(LATEXMK) -bibtex \
 		-outdir=build/$@ books/typical-problems-methods/main.tex
 
+.PHONY: liang-math-analysis-exam-solutions
+liang-math-analysis-exam-solutions:
+	TEXINPUTS="exams/:books/:templates/elegantbook//:$TEXINPUTS:" $(LATEXMK) \\
+		-outdir=build/$@ exams/liang-math-analysis-exam-solutions/main.tex
+
 .PHONY: graduate-entrance-problems graduate-entrance-analysis graduate-entrance-algebra
 graduate-entrance-problems: graduate-entrance-analysis graduate-entrance-algebra
 
