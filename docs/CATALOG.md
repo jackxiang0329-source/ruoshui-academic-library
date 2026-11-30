@@ -10,7 +10,7 @@
 | --- | ---: | ---: |
 | 中文习题与解题书稿 | 7 | 165 |
 | 中文教材及待重构原件 | 3 | 43 |
-| 考研与高校真题 | 5 | 90 |
+| 考研与高校真题 | 5 | 95 |
 | 专题、图谱与竞赛 | 5 | 30 |
 | 外文译著：分析教材与理论 | 10 | 275 |
 | 外文译著：习题、解题与口试 | 10 | 161 |
@@ -41,7 +41,7 @@
 
 | 项目 | 阅读与源码 | 进度、勘误、质检 | 文件数 |
 | --- | --- | --- | ---: |
-| [梁志清等《研究生入学考试数学分析真题集解》（三册）](../exams/liang-math-analysis-exam-solutions/) | [首批主稿](../exams/liang-math-analysis-exam-solutions/main.tex) | [来源、进度及勘误](../exams/liang-math-analysis-exam-solutions/README.md) · 缺201–400页、未终验 | 2 |
+| [梁志清等《研究生入学考试数学分析真题集解》（三册）](../exams/liang-math-analysis-exam-solutions/) | [首批主稿](../exams/liang-math-analysis-exam-solutions/main.tex) | [来源、进度及勘误](../exams/liang-math-analysis-exam-solutions/README.md) · 缺201–400页、未终验 | 7 |
 | [复旦大学微积分 A I（2026期中）](../exams/fudan-calculus-midterm-2026/) | [书目说明](../exams/fudan-calculus-midterm-2026/README.md) | 见书目说明；未独立核验 | 5 |
 | [考研数学分析与高等代数真题及解析](../exams/graduate-entrance-problems/) | [书目说明](../exams/graduate-entrance-problems/README.md) · [algebra.tex](../exams/graduate-entrance-problems/algebra.tex) · [analysis.tex](../exams/graduate-entrance-problems/analysis.tex) | [PROGRESS.md](../exams/graduate-entrance-problems/PROGRESS.md) · [ERRATA.md](../exams/graduate-entrance-problems/ERRATA.md) | 41 |
 | [高校微积分与数学分析试卷](../exams/pku-thu-calculus/) | [书目说明](../exams/pku-thu-calculus/README.md) · [book](../exams/pku-thu-calculus/book/main.tex) | 见书目说明；未独立核验 | 30 |
