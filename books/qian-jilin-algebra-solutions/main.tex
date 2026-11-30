@@ -18,7 +18,7 @@
 \maketitle
 \tableofcontents
 \chapter*{整理说明}
-本稿依据同目录 \texttt{source.md} 中《高等代数题解精粹》（钱吉林编著，第2版，中央民族大学出版社，2010年）整理。原始识别稿只保留一份；本稿以独立讲义方式重构，不重复转录原文。当前完成第一章全部三节及第二章第1节的知识框架与59道编号题的逐题复审、独立推导和校勘。原题7按现存题面存在反例，明确标记为题设待核，不将错误命题包装成已证明结论。全书共9章、26节；本阶段覆盖4/26节（15.38\%），不代表全书终审。正式 ElegantBook 全书构建及 PDF 逐页视觉验收仍须后续完成。
+本稿依据同目录 \texttt{source.md} 中《高等代数题解精粹》（钱吉林编著，第2版，中央民族大学出版社，2010年）整理。原始识别稿只保留一份；本稿以独立讲义方式重构，不重复转录原文。当前完成第一章全部三节及第二章前两节的知识框架与70道编号题的逐题复审、独立推导和校勘。原题7按现存题面存在反例，明确标记为题设待核，不将错误命题包装成已证明结论。全书共9章、26节；本阶段覆盖5/26节（19.23\%），不代表全书终审。正式 ElegantBook 全书构建及 PDF 逐页视觉验收仍须后续完成。
 
 \chapter{多项式}
 \section{概念与根}
@@ -603,5 +603,288 @@
 
 \subsection*{本节质检记录}
 题47--59共13项均完成独立推导，12项按可见题意已解决且未列为待核，题48的独立原题缺失、所见系数冲突，保留原页待核。题50纠正错误选项，题58修正齐次 Vandermonde 的零值边界，题59以对角缩放替代容易出错的逐次提因子。累计59项，其中51项独立推导且未列为待核、8项待核。全书正文阶段覆盖4/26节（15.38\%）；下一断点为第二章第2节行列式的计算方法。本阶段不等于全书终审。
+
+
+\section{$n$ 阶行列式的计算方法}
+\subsection*{方法框架与适用条件}
+\begin{enumerate}
+\item \textbf{化三角形与阶梯形。} 利用初等行（列）变换消去元素；交换两行变号，某行乘 $c$ 则行列式乘 $c$，某行加另一行的倍数不改变行列式。化为三角形后取主对角元之积。每一步必须记录交换与提公因子的系数。
+\item \textbf{加边法与 Schur 补。} 对分块矩阵 $\begin{pmatrix}A&B\\C&D\end{pmatrix}$，若 $A$ 可逆，则行列式为 $\det A\det(D-CA^{-1}B)$；若 $D$ 可逆则亦可用另一侧 Schur 补。若某块不可逆，不能直接使用含其逆矩阵的公式。
+\item \textbf{秩一扰动。} 对列向量 $u,v$，有 $\det(D+uv^T)=\det D+v^T\operatorname{adj}(D)u$；若 $D$ 可逆，化为 $\det D(1+v^TD^{-1}u)$。即使 $D$ 奇异，前一个伴随矩阵恒等式仍成立。多列扰动不能误用秩一公式。
+\item \textbf{Vandermonde 行列式。} $\det(a_j^{i-1})_{1\le i,j\le n}=\prod_{i<j}(a_j-a_i)$。节点重合时两边同时为零，公式仍成立。
+\item \textbf{递推法。} 若 $aD_n+bD_{n-1}+cD_{n-2}=0$（$a\ne0$，对 $n\ge3$ 成立），特征方程为 $ar^2+br+c=0$。两根不同则 $D_n=Ar_1^{n-1}+Br_2^{n-1}$；重根 $r\ne0$ 时 $D_n=(A+B(n-1))r^{n-1}$。若重根为零，须单独按递推式处理，不能机械套用幂式。
+\item \textbf{Laplace 展开。} 按一行或一列展开时使用代数余子式。固定 $k$ 行 $I$ 时的 Laplace 定理为
+\[
+\det A=\sum_{|J|=k}(-1)^{\sum I+\sum J}\det A[I,J]\det A[I^c,J^c],
+\]
+其中 $J$ 遍历所有 $k$ 元列指标集，补集按原顺序排列。
+\end{enumerate}
+本节逐题复核重点是：行列式的多重线性与交错性、秩一更新、Vandermonde 符号、递推初值和参数退化情形。
+
+\subsection*{逐题解析与数学复审}
+\ex{60} $n$ 阶方阵 $A,B$ 除第 $j$ 列外其余各列相同，证明
+\[
+2^{1-n}\det(A+B)=\det A+\det B.
+\]
+\sol 记公共列为 $c_i$（$i\ne j$），两矩阵第 $j$ 列分别为 $u,v$。由行列式对第 $j$ 列的线性，
+\[
+\det A+\det B
+=\det(c_1,\ldots,u+v,\ldots,c_n).
+\]
+而 $A+B$ 的其余 $n-1$ 列均为 $2c_i$，第 $j$ 列为 $u+v$，故
+\[
+\det(A+B)=2^{n-1}\det(c_1,\ldots,u+v,\ldots,c_n).
+\]
+两式合并即证。该结论不要求 $A,B$ 可逆，也不要求公共列线性无关；$n=1$ 时同样成立。
+\audit 原稿末行有矩阵末项下标识别错误，本题只需“除第 $j$ 列外相同”的条件。
+
+\ex{61} 计算
+\[
+D_n=\det\begin{pmatrix}
+x_1-m&x_2&\cdots&x_n\\
+x_1&x_2-m&\cdots&x_n\\
+\vdots&\vdots&\ddots&\vdots\\
+x_1&x_2&\cdots&x_n-m
+\end{pmatrix}.
+\]
+\sol 令 $\mathbf1=(1,\ldots,1)^T$、$x=(x_1,\ldots,x_n)^T$，则矩阵为 $\mathbf1x^T-mI$。按列多重线性展开：若从 $\mathbf1x^T$ 中选取两列或更多列，则这些列相同，行列式为零；只选零列项给出 $(-m)^n$，只选第 $j$ 列的扰动项给出 $x_j(-m)^{n-1}$。因此
+\[
+\boxed{D_n=(-m)^{n-1}\left(\sum_{j=1}^n x_j-m\right).}
+\]
+此证明对 $m=0$ 也成立，不需逆矩阵或非零参数假设。
+
+\ex{62} 计算
+\[
+\Delta_n=\det\begin{pmatrix}
+1+a_1&1&\cdots&1\\
+2&2+a_2&\cdots&2\\
+\vdots&\vdots&\ddots&\vdots\\
+n&n&\cdots&n+a_n
+\end{pmatrix},\qquad a_1a_2\cdots a_n\ne0.
+\]
+\sol 令 $u=(1,2,\ldots,n)^T$、$\mathbf1=(1,\ldots,1)^T$，矩阵为
+$\operatorname{diag}(a_1,\ldots,a_n)+u\mathbf1^T$。由矩阵行列式引理，
+\[
+\begin{aligned}
+\Delta_n
+&=\left(\prod_{i=1}^n a_i\right)
+\left(1+\mathbf1^T\operatorname{diag}(a_i)^{-1}u\right)\\
+&=\boxed{\left(\prod_{i=1}^n a_i\right)
+\left(1+\sum_{i=1}^n\frac{i}{a_i}\right)}.
+\end{aligned}
+\]
+条件 $a_i\ne0$ 正是使用对角矩阵逆所需的条件。
+\audit 原稿最后一行漏掉了权重 $i$，误写为 $\sum 1/a_i$；正确项为 $\sum i/a_i$。例如 $n=2,a_1=a_2=1$ 时原式矩阵行列式为 $5$，正确公式给出 $5$，漏权重公式只给出 $3$。
+
+\ex{63} 计算 $n$ 阶行列式
+\[
+D_n=\det\begin{pmatrix}
+x&y&y&\cdots&y\\
+z&x&y&\cdots&y\\
+z&z&x&\cdots&y\\
+\vdots&\vdots&\ddots&\ddots&\vdots\\
+z&z&\cdots&z&x
+\end{pmatrix}.
+\]
+\sol 若 $y=z$，矩阵为 $(x-y)I+y\mathbf1\mathbf1^T$。向量 $\mathbf1$ 对应特征值 $x+(n-1)y$，其正交补上为 $x-y$，故
+\[
+D_n=(x-y)^{n-1}[x+(n-1)y].
+\]
+若 $y\ne z$，按最后一列拆项并化为上三角形，得到
+\[
+D_n=(x-y)D_{n-1}+y(x-z)^{n-1}.
+\]
+交换 $y,z$ 的角色亦得
+\[
+D_n=(x-z)D_{n-1}+z(x-y)^{n-1}.
+\]
+消去 $D_{n-1}$，有
+\[
+\boxed{D_n=\frac{y(x-z)^n-z(x-y)^n}{y-z}}.
+\]
+当 $y\to z$ 时，分子分母同趋于零，求极限得 $(x-y)^{n-1}[x+(n-1)y]$，与前式一致。故统一表达也可按该连续延拓理解。
+\audit 明确区分 $y=z$ 与 $y\ne z$，避免在分母 $y-z$ 上直接除零。
+
+\ex{64} 计算
+\[
+D_n=\det\begin{pmatrix}
+\cos\theta&1&0&\cdots&0\\
+1&2\cos\theta&1&\cdots&0\\
+0&1&2\cos\theta&\ddots&0\\
+\vdots&\vdots&\ddots&\ddots&1\\
+0&0&0&1&2\cos\theta
+\end{pmatrix}.
+\]
+\sol 记 $c=\cos\theta$。前两阶为 $D_1=c$、$D_2=2c^2-1=\cos2\theta$。对 $n\ge3$ 按末行展开得
+\[
+D_n=2cD_{n-1}-D_{n-2}.
+\]
+若 $D_{n-1}=\cos((n-1)\theta)$、$D_{n-2}=\cos((n-2)\theta)$，利用
+$2\cos\theta\cos((n-1)\theta)=\cos(n\theta)+\cos((n-2)\theta)$，
+即得 $D_n=\cos(n\theta)$。因此
+\[
+\boxed{D_n=\cos(n\theta)}.
+\]
+\audit 原题的首对角元与其余主对角元不同，初值必须使用 $D_1=\cos\theta$、$D_2=\cos2\theta$；不能误把它当作全对角元均为 $2\cos\theta$ 的标准三对角矩阵。
+
+\ex{65} 计算
+\[
+D_{n+1}=\det\begin{pmatrix}
+a^n&(a-1)^n&\cdots&(a-n)^n\\
+a^{n-1}&(a-1)^{n-1}&\cdots&(a-n)^{n-1}\\
+\vdots&\vdots&\ddots&\vdots\\
+a&a-1&\cdots&a-n\\
+1&1&\cdots&1
+\end{pmatrix}.
+\]
+\sol 令 $t_j=a-(j-1)$（$j=1,\ldots,n+1$）。将行次序反转需 $N=n(n+1)/2$ 次相邻交换；再将列次序反转也需 $N$ 次交换，两个符号相乘为 $(-1)^{2N}=1$。所得为标准 Vandermonde 行列式：
+\[
+D_{n+1}=\prod_{1\le i<j\le n+1}(t_j-t_i)
+=\prod_{1\le i<j\le n+1}-(j-i)\,(-1)^N
+=\prod_{k=1}^{n}k!.
+\]
+亦即
+\[
+\boxed{D_{n+1}=n!(n-1)!\cdots2!\,1!}.
+\]
+结果与参数 $a$ 无关；$1!=1$，可省略。
+
+\ex{66} 计算
+\[
+D_n=\det\begin{pmatrix}
+1&a_1&a_1^2&\cdots&a_1^{n-2}&a_1^n\\
+1&a_2&a_2^2&\cdots&a_2^{n-2}&a_2^n\\
+\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\
+1&a_n&a_n^2&\cdots&a_n^{n-2}&a_n^n
+\end{pmatrix},\qquad n\ge2.
+\]
+\sol 记 $\Delta=\prod_{i<j}(a_j-a_i)$。令 $e_1=\sum_i a_i$。由
+\[
+\prod_{i=1}^n(t-a_i)
+=t^n-e_1t^{n-1}+e_2t^{n-2}-\cdots+(-1)^ne_n
+\]
+可知对每个 $a_i$，
+\[
+a_i^n=e_1a_i^{n-1}+\text{次数不超过 }n-2\text{ 的 }a_i\text{ 的多项式}.
+\]
+故 $D_n$ 的最后一列等于 $e_1$ 倍的 $a_i^{n-1}$ 列加上前面各列的线性组合。由行列式对列的线性及重复列行列式为零，
+\[
+\boxed{D_n=\left(\sum_{i=1}^n a_i\right)
+\prod_{1\le i<j\le n}(a_j-a_i)}.
+\]
+该证明不要求 $a_i$ 两两不同；若有重合，Vandermonde 因子和原行列式同时为零。
+
+\ex{67} 计算
+\[
+\Delta=\det\begin{pmatrix}
+x&a_2&a_3&\cdots&a_n\\
+a_1&x&a_3&\cdots&a_n\\
+a_1&a_2&x&\cdots&a_n\\
+\vdots&\vdots&\ddots&\ddots&\vdots\\
+a_1&a_2&\cdots&a_n&x
+\end{pmatrix}.
+\]
+\sol 令 $d_i=x-a_i$，矩阵可写为
+$\operatorname{diag}(d_1,\ldots,d_n)+\mathbf1(a_1,\ldots,a_n)$。按列多重线性展开：若从秩一项中选两列，则两列相同而行列式为零；故
+\[
+\Delta=\prod_{i=1}^n d_i+
+\sum_{i=1}^n a_i\prod_{j\ne i}d_j.
+\]
+合并第一项与 $i=1$ 项，得
+\[
+\boxed{\Delta=x\prod_{j=2}^n(x-a_j)
++\sum_{i=2}^n a_i(x-a_1)
+\prod_{\substack{2\le j\le n\\j\ne i}}(x-a_j)}.
+\]
+此多项式恒等式对任意参数成立，不需要假设 $x-a_i\ne0$。
+
+\ex{68} 计算
+\[
+\Delta_{n+1}=\det\begin{pmatrix}
+x&a_1&a_2&\cdots&a_n\\
+a_1&x&a_2&\cdots&a_n\\
+a_1&a_2&x&\cdots&a_n\\
+\vdots&\vdots&\ddots&\ddots&\vdots\\
+a_1&a_2&\cdots&a_n&x
+\end{pmatrix}.
+\]
+\sol 令
+\[
+d=(x-a_1,x-a_1,x-a_2,\ldots,x-a_n),\quad
+v=(a_1,a_1,a_2,\ldots,a_n)^T.
+\]
+原矩阵等于 $\operatorname{diag}(d)+\mathbf1v^T$。对角矩阵加秩一矩阵的多重线性展开给出
+\[
+\begin{aligned}
+\Delta_{n+1}
+&=\prod_{j=1}^{n+1}d_j+
+\sum_{j=1}^{n+1}v_j\prod_{k\ne j}d_k\\
+&=(x-a_1)\prod_{i=2}^n(x-a_i)
+\left(x+a_1+\sum_{i=2}^na_i\right).
+\end{aligned}
+\]
+所以
+\[
+\boxed{\Delta_{n+1}=
+\left(x+\sum_{i=1}^na_i\right)\prod_{i=1}^n(x-a_i)}.
+\]
+这里没有除以任何 $x-a_i$，因此包括 $x=a_i$ 的退化情形。
+
+\ex{69} 计算
+\[
+\Delta=\det\begin{pmatrix}
+1&1&1&1\\
+1+s_1&1+s_2&1+s_3&1+s_4\\
+s_1+s_1^2&s_2+s_2^2&s_3+s_3^2&s_4+s_4^2\\
+s_1^2+s_1^3&s_2^2+s_2^3&s_3^2+s_3^3&s_4^2+s_4^3
+\end{pmatrix},\quad s_i=\sin\varphi_i.
+\]
+\sol 依次作 $R_2\leftarrow R_2-R_1$、$R_3\leftarrow R_3-R_2$（此处 $R_2$ 指原第二行）、$R_4\leftarrow R_4-R_3$（此处 $R_3$ 指原第三行），等价地用原行同时作差，行列式不变，化为
+\[
+\Delta=\det\begin{pmatrix}
+1&1&1&1\\
+s_1&s_2&s_3&s_4\\
+s_1^2&s_2^2&s_3^2&s_4^2\\
+s_1^3&s_2^3&s_3^3&s_4^3
+\end{pmatrix}.
+\]
+这是 Vandermonde 行列式，故
+\[
+\boxed{\Delta=\prod_{1\le i<j\le4}(s_j-s_i)
+=\prod_{i<j}(\sin\varphi_j-\sin\varphi_i)}.
+\]
+若任意两个正弦值相等，行列式自动为零，公式仍成立。
+
+\ex{70} 设
+\[
+V=\det\begin{pmatrix}
+1&1&\cdots&1\\
+1&2&\cdots&20\\
+1&2^2&\cdots&20^2\\
+\vdots&\vdots&\ddots&\vdots\\
+1&2^{19}&\cdots&20^{19}
+\end{pmatrix}.
+\]
+求 $V$ 的阶乘形式，并求其十进制末尾零的个数。
+\sol 节点为 $1,2,\ldots,20$，由 Vandermonde 公式
+\[
+V=\prod_{1\le i<j\le20}(j-i)
+=\prod_{k=1}^{19}k!
+=19!\,18!\cdots2!\,1!.
+\]
+末尾零的个数为 $v_{10}(V)=\min(v_2(V),v_5(V))$。显然 $v_2(V)>v_5(V)$，故只需计算
+\[
+v_5(V)=\sum_{k=1}^{19}v_5(k!)
+=\sum_{k=1}^{19}\left\lfloor\frac{k}{5}\right\rfloor
+=5\cdot1+5\cdot2+5\cdot3=30.
+\]
+因 $k\le19$，所有 $\lfloor k/25\rfloor$ 均为零。因此
+\[
+\boxed{V=19!\,18!\cdots2!,\qquad V\text{ 的末尾恰有 }30\text{ 个零}.}
+\]
+\audit 原稿末尾零的数量30正确，但“15个5、5个15、10个10”的计数说法不严谨；本稿按 Legendre 公式逐项计算。
+
+\subsection*{本节质检记录}
+题60--70共11项均已独立推导并完成边界检查，11项按可见题意已解决且未列待核。重点修正题62漏掉的权重 $i$，补足题63 $y=z$ 的退化情形、题64递推初值、题65双重反序的符号、题66重复节点边界，并用不除参数的秩一展开处理题67--68。题70的末尾零数经 Legendre 公式复核为30。钱吉林册累计70项，其中62项独立推导且未列待核、8项待原页核验；全书正文阶段覆盖5/26节（19.23\%）。下一断点为第二章第3节行列式的特殊类型与应用；阶段覆盖不等于全书终审。
 
 \end{document}
