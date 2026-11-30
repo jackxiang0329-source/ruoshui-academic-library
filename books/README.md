@@ -10,6 +10,8 @@
 | 《数学分析习题集：中高难度1000例》 | [LaTeX](advanced-analysis-1000/main.tex) · [PDF](advanced-analysis-1000/数学分析习题集：中高难度1000例.pdf) · [编译说明](advanced-analysis-1000/README.md) |
 | 《高等数学补充练习》 | [30 道参考练习及解析](calculus-reference-exercises/) · [LaTeX](calculus-reference-exercises/main.tex) · [来源核验](calculus-reference-exercises/qa.json) |
 | 薛春华、徐森林《数学分析精选习题全解》（上下册） | [上册](selected-exercises-solutions/upper/main.tex) · [下册](selected-exercises-solutions/lower/main.tex) · [进度](selected-exercises-solutions/PROGRESS.md) · [勘误](selected-exercises-solutions/ERRATA.md) |
+| 数学分析习题集七册 | [原件与书目索引](math-analysis-exercise-collections/README.md) |
+| 数学分析解题六册 | [原件与书目索引](math-analysis-problem-solving-collections/README.md) |
 
 《习题演练》三册分别编译，题号沿用原书。《习题课讲义》保留原小节、题号和页码。两套书共用 [封面与排版素材](common/)。
 
