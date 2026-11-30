@@ -5027,87 +5027,65 @@ F_0\le F_{\alpha/2}(2n,2m)
 
 \subsection*{内容概要}
 
-1. 似然比检验 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 为来自密度函数为 \(p(x; \theta), \theta \in \Theta\) 的总体的样本，则对检验问题 \(H_{0}: \theta \in \Theta_{0} \quad \text{vs} \quad H_{1}: \theta \in \Theta_{1} = \Theta - \Theta_{0}\) ，可用似然比统计量 \(\Lambda = \sup_{\theta \in \Theta} p(x_{1}, x_{2}, \cdots, x_{n}; \theta)\) \(\frac{\sup_{\theta \in \Theta_{0}} p(x_{1}, x_{2}, \cdots, x_{n}; \theta)}{\sup_{\theta \in \Theta_{0}} p(x_{1}, x_{2}, \cdots, x_{n}; \theta)}\) 作检验统计量，该检验称为似然比（likelihood ratio）检验，有时也称之为广义似然比检验。
+设 \(L(\theta;x)\) 为观测似然，\(\Theta_0\subset\Theta\)。本书采用全空间上确界除以原假设上确界的似然比约定：
+\[
+\Lambda(x)=\frac{\sup_{\theta\in\Theta}L(\theta;x)}
+{\sup_{\theta\in\Theta_0}L(\theta;x)}\ge1,
+\qquad D=2\ln\Lambda.
+\]
+在分母正且上确界有限时定义该比值；若受限似然为0但全似然为正，可作扩展值处理。最大点不一定存在，不能把上确界无条件写成最大值。大 \(\Lambda\) 表示原假设拟合相对较差，临界值须保证 \(\sup_{\theta\in\Theta_0}P_\theta(D\ge d)\le\alpha\)，必要时在临界点随机化。正则嵌套模型下，真参数为内部点、可识别、信息非奇异及满足适当光滑性等条件时，Wilks定理给出 \(D\xrightarrow{d}\chi^2(r)\)，其中 \(r=\dim\Theta-\dim\Theta_0\) 是独立约束数，不是全模型参数个数。边界、不可识别、参数相关支持或奇异模型需另行推导。
 
-检验统计量也可以写为 \(\Lambda=\frac{p(x_{1},x_{2},\cdots,x_{n};\hat{\theta})}{p(x_{1},x_{2},\cdots,x_{n};\hat{\theta}_{0})}\) ，其中 \(\hat{\theta}\) 表示在全参数空间 \(\Theta\) 上 \(\theta\) 的最大似然估计， \(\hat{\theta}_{0}\) 表示在原假设成立时子参数空间 \(\Theta_{0}\) 上 \(\theta\) 的最大似然估计。拒绝域为 \(W=\{\Lambda\geqslant c\}\) ，其中临界值 c 由 \(P_{\theta}(\Lambda\geqslant c)\leqslant\alpha(\forall\theta\in\Theta_{0})\) 确定。
+独立分类观测 \(N_1,\ldots,N_k\) 服从多项分布，总数 \(n\)。固定正概率 \(p_i\) 下的Pearson拟合优度统计量为
+\[
+Q=\sum_{i=1}^k\frac{(N_i-np_i)^2}{np_i}
+\xrightarrow{d}\chi^2(k-1).
+\]
+若概率依赖 \(r\) 个可识别正则参数，并通过同一分组多项似然估计或最小卡方方法拟合，则通常参考自由度为 \(k-1-r>0\)。不能直接把任意估计方法代入并无条件扣除参数数目；完整未分组数据的MLE与分组MLE一般不同。各期望频数应足够大，稀疏单元可按预先规则合理合并；结构零应按模型处理。若从数据选择分组或拟合方法，可使用重复整个流程的参数自助法校准。
 
-似然比检验是寻找检验统计量的一种思路.该似然比检验统计量没有统一的精确分布形式,但其对数似然比的2倍,即 \(2\ln\Lambda\) ,渐近服从 \(\chi^{2}(k)\) 分布,其中k为 \(\Lambda\) 中独立参数个数.
+列联表独立性检验：设 \(O_{ij}\) 为观测频数，\(R_i=\sum_jO_{ij},C_j=\sum_iO_{ij}\)，总数 \(n\)。原假设 \(p_{ij}=p_{i+}p_{+j}\) 下分组MLE给 \(E_{ij}=R_iC_j/n\)。
 
-2. 总体可以分成 k 类: \(A_{1}, A_{2}, \cdots, A_{k}\) 时的分布拟合优度检验
-
-- 原假设 \(H_0: P(A_i) = p_i, \quad i = 1, 2, \cdots, k\) ，其中诸 \(p_i \geqslant 0\) ，且 \(\sum_{i=1}^{k} p_i = 1\) ;
-
-- 数据: 对总体作 n 次观察, k 个类各出现的频数分别为 \(n_{1}, n_{2}, \cdots, n_{k}\) , 且 \(\sum_{i=1}^{k} n_{i} = n\) . 分两种情况给出检验统计量及其拒绝域:
-
-（1）诸 \(p_i\) 均已知，检验统计量 \(\chi^2 = \sum_{i=1}^{k} \frac{(n_i - np_i)^2}{np_i}\) ，拒绝域为 \(W = \left\{\chi^2 \geqslant \chi_{1-\alpha}^2 (k-1)\right\}\) ；
-
-（2）诸 \(p_i\) 不完全已知，检验统计量 \(\chi^2 = \sum_{i=1}^{k} \frac{(n_i - n\hat{p}_i)^2}{n\hat{p}_i}\) ，拒绝域为 \(\{\chi^2 \geqslant \chi_{1-\alpha}^2 (k-r-1)\}\) ，其中 \(r\) 为 \(p_1, p_2, \cdots, p_k\) 中独立参数个数， \(\hat{p}_i\) 为 \(p_i\) 的最大似然估计.
-
-这个检验被K.皮尔逊称为 \(\chi^2\) 拟合优度检验， \(p = P(\chi^2\geqslant \chi_0^2)\) 被称为拟合优度， \(p\) 值愈大拟合优度愈好， \(p\) 值愈小拟合优度愈差，从而拒绝原假设 \(H_{0}\) 
-
-3. 列联表的独立性检验 \(r \times c\) 的二维列联表: 总体按两个属性 \(A\) 与 \(B\) 分类, \(A\) 有 \(r\) 个类: \(A_1, A_2, \cdots, A_r, B\) 有 \(c\) 个类: \(B_1, B_2, \cdots, B_c\) , 共有 \(rc\) 个类, 若进行 \(n\) 次试验, 其中所属 \(A_i\) 又属 \(B_j\) 的结果有 \(n_{ij}\) 个, 按矩阵排列, 就得 \(r \times c\) 二维列联表.
-
-
-\par\textcolor{red!65!black}{原表结构待核：}\par  rowspan="2"A； colspan="5"B； rowspan="2"行和\par 1；...；j；...；c\par 1；\(n_{11}\)；...；\(n_{1j}\)；...；\(n_{1c}\)；\(n_{1.}\)\par ⋮；⋮；；⋮；；⋮；⋮\par i；\(n_{i1}\)；...；\(n_{ij}\)；...；\(n_{ic}\)；\(n_{i.}\)\par ⋮；⋮；；⋮；；⋮；⋮\par r；\(n_{r1}\)；...；\(n_{rj}\)；...；\(n_{rc}\)；\(n_{r.}\)\par 列和；\(n_{.1}\)；...；\(n_{.j}\)；...；\(n_{.c}\)；n
-
-
-- 原假设 \(H_0: P(A_i B_j) = p_{ij} = p_{i}.p_{.j} = P(A_i)P(B_j), i = 1,2,\dots,r,j = 1,2,\dots,c\) ，其意为：属性 \(A\) 与 \(B\) 相互独立；
-
-- 在诸 \(p_{ij}\) 未知(常见)场合, 检验统计量为 \(\chi^2 = \sum_{i=1}^{r} \sum_{j=1}^{c} \frac{(n_{ij} - n\hat{p}_{ij})^2}{n\hat{p}_{ij}}\) , 其中 \(\hat{p}_{ij} = \hat{p}_{i} \cdot \hat{p}_{.j} = \frac{n_{i}}{n} \cdot \frac{n_{.j}}{n}\) 是 \(p_{ij}\) 的最大似然估计;
-
-- 对给定显著性水平 \(\alpha (0 < \alpha < 1)\) ，在 \(n\) 较大场合该检验的拒绝域为 \(W = \{\chi^2 \geqslant \chi_{1 - \alpha}^2 ((r - 1)(c - 1))\}\) .
+\begin{center}\small
+\begin{tabular}{c|ccc|c}
+\toprule
+类别 & \(B_1\) & \(\cdots\) & \(B_c\) & 合计\\
+\midrule
+\(A_1\)&\(O_{11}\)&\(\cdots\)&\(O_{1c}\)&\(R_1\)\\
+\(\vdots\)&\(\vdots\)&&\(\vdots\)&\(\vdots\)\\
+\(A_r\)&\(O_{r1}\)&\(\cdots\)&\(O_{rc}\)&\(R_r\)\\
+\midrule
+合计&\(C_1\)&\(\cdots\)&\(C_c\)&\(n\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+当所有有关边际概率为正且满足大样本条件时，
+\[
+Q=\sum_{i,j}\frac{(O_{ij}-E_{ij})^2}{E_{ij}}
+\xrightarrow{d}\chi^2((r-1)(c-1)).
+\]
+小样本二乘二列联表可考虑Fisher精确检验；若为配对或聚类数据，须使用相应模型。p值描述零假设下统计量至少同样极端的概率，并不是模型为真的概率或拟合质量的直接度量。
 
 \subsection*{习题与解答7.4}
 
 1. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 为来自 \(b(1, p)\) 的样本，试求 \(H_{0}: p = p_{0} \quad \text{vs} \quad H_{1}: p \neq p_{0}\) 的似然比检验.
 
-解 样本的联合概率函数为
-
-
-\begin{equation*}
-P \left(X _ {1} = x _ {1}, X _ {2} = x _ {2}, \dots , X _ {n} = x _ {n}\right) = p ^ {\sum_ {i = 1} ^ {n} x _ {i}} (1 - p) ^ {n - \sum_ {i = 1} ^ {n} x _ {i}},
-\end{equation*}
-
-
-两个参数空间分别为 \(\Theta_0 = \{p:p = p_0\}\) ， \(\Theta = \{p:0 <   p <   1\}\) .利用微分法，在 \(\Theta\) 上 \(p\) 的MLE为 \(\hat{p} = \overline{x}\) .则似然比统计量为
-
-
-\begin{equation*}
-\begin{array}{r l} \Lambda (x _ {1}, x _ {2}, \dots , x _ {n}) & = \frac {\overline {{{x}}} _ {t - 1} ^ {\sum_ {i = 1} ^ {n} x _ {i}} (1 - \overline {{{x}}}) ^ {n - \sum_ {i = 1} ^ {n} x _ {i}}}{p _ {0} \sum_ {i = 1} ^ {n} x _ {i} (1 - p _ {0}) ^ {n - \sum_ {i = 1} ^ {n} x _ {i}}} = \left(\frac {\overline {{{x}}}}{1 - \overline {{{x}}}} \frac {1 - p _ {0}}{p _ {0}}\right) ^ {n \overline {{{x}}}} \left(\frac {1 - \overline {{{x}}}}{1 - p _ {0}}\right) ^ {n} \\ & = \left(\left(\frac {\overline {{{x}}}}{1 - \overline {{{x}}}} \frac {1 - p _ {0}}{p _ {0}}\right) ^ {\overline {{{x}}}} \left(\frac {1 - \overline {{{x}}}}{1 - p _ {0}}\right)\right) ^ {n}. \end{array}
-\end{equation*}
-
-
-通过稍显复杂的求导可知，当 \(\overline{x} > p_0\) 时， \(\left(\frac{\overline{x}}{1 - \overline{x}} \frac{1 - p_0}{p_0}\right)^{\overline{x}}\left(\frac{1 - \overline{x}}{1 - p_0}\right)\) 为 \(\overline{x}\) 的严增函数，而当\(\overline{x} < p_0\) 时， \(\left(\frac{\overline{x}}{1 - \overline{x}}\frac{1 - p_0}{p_0}\right)^{\overline{x}}\left(\frac{1 - \overline{x}}{1 - p_0}\right)\) 为 \(\overline{x}\) 的严减函数（对此性质，也可以画出 \(\left(\frac{\overline{x}}{1 - \overline{x}}\frac{1 - p_0}{p_0}\right)^{\overline{x}}\left(\frac{1 - \overline{x}}{1 - p_0}\right)\) 关于 \(\overline{x}\) 的图形看出).从而拒绝域
-
-
-\begin{equation*}
-\{\Lambda (x _ {1}, x _ {2}, \dots , x _ {n}) \geqslant c \} \Leftrightarrow \left\{\sum_ {i = 1} ^ {n} x _ {i} \leqslant d _ {1} \right\} \cup \left\{\sum_ {i = 1} ^ {n} x _ {i} \geqslant d _ {2} \right\}.
-\end{equation*}
-
-
-这说明此时的似然比检验与传统的关于比率 \(p\) 的检验是等价的，其中临界值 \(d_{1}\) 与 \(d_{2}\) 由显著性水平 \(\alpha\) 确定.
+\textbf{复审解答：} 设 \(0<p_0<1\)，记 \(S=\sum_iX_i,\ q=S/n\)。联合似然为 \(p^S(1-p)^{n-S}\)，全参数空间的上确界在 \(p=q\)（若为开区间且 \(q=0,1\)，仅为边界极限）。采用本节全空间除以原假设的约定，
+\[
+2\ln\Lambda=2n\left[q\ln(q/p_0)+(1-q)\ln((1-q)/(1-p_0))\right],
+\]
+约定 \(0\ln0=0\)。括号内函数的导数为 \(\ln[q(1-p_0)/(p_0(1-q))]\)，故在 \(q<p_0\) 严格递减，在 \(q>p_0\) 严格递增，最小值0在 \(q=p_0\) 取得。拒绝域按该统计量由大到小排序，在 \(B(n,p_0)\) 下确定临界值使水平不超过 \(\alpha\)；需要精确大小时可在临界值随机化。该拒绝域具有两尾形式，但两尾一般不是等概率分配，不能断言与通常的等尾二项检验完全相同。正则情形下渐近参考分布为 \(\chi^2(1)\)。
 
 2. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 为来自 \(N(\mu, \sigma^{2})\) 的样本，试求 \(H_{0}: \sigma^{2} = \sigma_{0}^{2} \quad \text{vs} \quad H_{1}: \sigma^{2} \neq \sigma_{0}^{2}\) 的似然比检验.
 
-解 记 \(\theta = (\mu, \sigma^{2})\) ，样本的联合密度函数为
-
-
-\begin{equation*}
-P \left(x _ {1}, x _ {2}, \dots , x _ {n}; \theta\right) = \left(2 \pi \sigma^ {2}\right) ^ {- n / 2} \exp \left\{- \frac {1}{2 \sigma^ {2}} \sum_ {i = 1} ^ {n} \left(x _ {i} - \mu\right) ^ {2} \right\},
-\end{equation*}
-
-
-两个参数空间分别为 \(\Theta_0 = \{(\mu, \sigma_0^2) | \mu \in \mathbf{R}\}, \Theta = \{(\mu, \sigma^2) | \mu \in \mathbf{R}, \sigma^2 > 0\}\) . 利用微分法可求出在 \(\Theta\) 上 \(\hat{\mu} = \bar{x}, s_*^2 = \frac{1}{n} \sum_{i=1}^{n} (x_i - \bar{x})^2\) 分别为 \(\mu, \sigma^2\) 的 MLE，而在 \(\Theta_0\) 上 \(\hat{\mu}_0 = \bar{x}\) 为 \(\mu\) 的 MLE，于是似然比统计量为
-
-
-\begin{equation*}
-\Lambda = \frac {\left(2 \pi s _ {*} ^ {2}\right) ^ {- n / 2} \exp \left\{- \frac {n}{2} \right\}}{\left(2 \pi \sigma_ {0} ^ {2}\right) ^ {- n / 2} \exp \left\{- \frac {n s _ {*} ^ {2}}{2 \sigma^ {2}} \right\}} = \left[ \frac {s _ {*} ^ {2}}{\sigma_ {0} ^ {2}} \exp \left\{- \frac {s _ {*} ^ {2}}{\sigma_ {0} ^ {2}} \right\} \right] ^ {- \frac {n}{2}} \exp \left\{- \frac {n}{2} \right\}.
-\end{equation*}
-
-
-通过简单的求导计算可知, 函数 \(xe^{-x}\) 在 \((0,1)\) 区间内单调递增, 在 \((1,\infty)\) 上单调递减, 于是 \(\{\Lambda \geqslant c\} \Leftrightarrow \left\{\frac{ns_{*}^{2}}{\sigma_{0}^{2}} \leqslant d_{1} \text{ 或 } \frac{ns_{*}^{2}}{\sigma_{0}^{2}} \geqslant d_{2}\right\}\) .
-
-从而似然比检验等价于采用 \(\chi^{2}=\frac{ns_{*}^{2}}{\sigma_{0}^{2}}\) 做检验统计量,也就是说,似然比检验与传统的双侧卡方检验是等价的.
+\textbf{复审解答：} 设 \(n\ge2\)，均值未知，记 \(D=\sum_i(x_i-\bar x)^2>0\)（正态模型下几乎必然）。全空间最大点为 \((\bar x,D/n)\)，原假设下为 \((\bar x,\sigma_0^2)\)。令 \(Q=D/\sigma_0^2\)，代入两似然之比，
+\[
+2\ln\Lambda=Q-n-n\ln(Q/n).
+\]
+其导数为 \(1-n/Q\)，在 \(Q=n\) 取得最小值0，故大似然比拒绝域具有 \(Q\le a\) 或 \(Q\ge b\) 的形式，其中 \(0<a<n<b\)。原假设下 \(Q\sim\chi^2(n-1)\)，可用条件
+\[
+a-n-n\ln(a/n)=b-n-n\ln(b/n),\quad
+P(Q\le a)+P(Q\ge b)=\alpha
+\]
+确定精确临界值。一般两尾不各为 \(\alpha/2\)；LRT与等尾卡方检验虽共享统计量，却不必具有同一拒绝域。若 \(D=0\)，全似然无界，此为模型下的零概率样本情形。
 
 3. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 为来自指数分布 \(Exp(\lambda_{1})\) 的样本， \(y_{1}, y_{2}, \cdots, y_{m}\) 为来自指数分布 \(Exp(\lambda_{2})\) 的样本，且两组样本独立，其中 \(\lambda_{1}, \lambda_{2}\) 是未知的正参数.
 
@@ -5117,133 +5095,43 @@ P \left(x _ {1}, x _ {2}, \dots , x _ {n}; \theta\right) = \left(2 \pi \sigma^ {
 
 (3) 求统计量 \(\sum_{i=1}^{n} x_{i} / \sum_{i=1}^{m} y_{i}\) 在原假设成立下的分布.
 
-\subsection*{解 样本的联合密度函数为}
+\textbf{复审解答：} 记 \(A=\sum_i x_i>0,\ B=\sum_j y_j>0\)，指数参数采用速率。（1）全空间极大值在 \(\hat\lambda_1=n/A,\hat\lambda_2=m/B\)，受限空间在 \(\hat\lambda_0=(n+m)/(A+B)\)。因此
+\[
+\Lambda=\frac{n^nm^m}{(n+m)^{n+m}}\frac{(A+B)^{n+m}}{A^nB^m}.
+\]
+（2）令 \(r=A/B\)，则 \(\Lambda=C(1+r)^{n+m}/r^n\)，其中 \(C\) 与数据无关。对数导数为 \((mr-n)/(r(1+r))\)，故在 \(n/m\) 两侧分别递减与递增。拒绝域仅依赖 \(r\)，形如 \(r\le a\) 或 \(r\ge b\)，两端由同一似然比阈值确定。
 
-
-\begin{equation*}
-P \left(x _ {1}, x _ {2}, \dots , x _ {n}, y _ {1}, y _ {2}, \dots , y _ {m}; \theta\right) = \lambda_ {1} ^ {n} \mathrm{e} ^ {- \lambda_ {1} \sum_ {i = 1} ^ {n} x _ {i}} \lambda_ {2} ^ {m} \mathrm{e} ^ {- \lambda_ {2} \sum_ {i = 1} ^ {m} y _ {i}},
-\end{equation*}
-
-
-参数空间分别为 \(\Theta_0 = \{\lambda_1 = \lambda_2 = \lambda |\lambda >0\} ,\Theta = \{(\lambda_1,\lambda_2)|\lambda_1 > 0,\lambda_2 > 0\}\) ，由微分法容易求出在 \(\Theta\) 下参数的最大似然估计为
-
-
-\begin{equation*}
-\hat {\lambda} _ {1} = \frac {n}{\sum_ {i = 1} ^ {n} x _ {i}}, \hat {\lambda} _ {2} = \frac {m}{\sum_ {i = 1} ^ {m} y _ {i}}.
-\end{equation*}
-
-
-而在 \(\Theta_0\) 下参数的最大似然估计为
-
-
-\begin{equation*}
-\hat {\lambda} _ {0} = \frac {n + m}{\sum_ {i = 1} ^ {n} x _ {i} + \sum_ {i = 1} ^ {m} y _ {i}},
-\end{equation*}
-
-
-则似然比统计量为
-
-
-\begin{equation*}
-\begin{array}{l} \Lambda = \frac {\left(\frac {n}{\sum_ {i = 1} ^ {n} x _ {i}}\right) ^ {n} \left(\frac {m}{\sum_ {i = 1} ^ {m} y _ {i}}\right) ^ {m}}{\left(\frac {n + m}{\sum_ {i = 1} ^ {n} x _ {i} + \sum_ {i = 1} ^ {m} y _ {i}}\right) ^ {n + m}} = \frac {n ^ {n} m ^ {m}}{(n + m) ^ {n + m}} \frac {\left(\sum_ {i = 1} ^ {n} x _ {i} + \sum_ {i = 1} ^ {m} y _ {i}\right) ^ {n + m}}{\left(\sum_ {i = 1} ^ {n} x _ {i}\right) ^ {n} \left(\sum_ {i = 1} ^ {m} y _ {i}\right) ^ {m}} \\ = \frac {n ^ {n} m ^ {m}}{(n + m) ^ {n + m}} \left(1 + \frac {\sum_ {i = 1} ^ {n} x _ {i}}{\sum_ {i = 1} ^ {m} y _ {i}}\right) ^ {m} \left(1 + \frac {\sum_ {i = 1} ^ {m} y _ {i}}{\sum_ {i = 1} ^ {n} x _ {i}}\right) ^ {n}. \end{array}
-\end{equation*}
-
-
-由求导可知,函数 \((1+x)^{m}\left(1+\frac{1}{x}\right)^{n}\) 为先减后增的单峰函数,故此似然比检验拒绝域可等价写为
-
-
-\begin{equation*}
-\{\Lambda \geqslant c \} \Leftrightarrow \Bigl \{\sum_ {i = 1} ^ {n} x _ {i}   \Big /   \sum_ {i = 1} ^ {m} y _ {i}   \leqslant d _ {1}   \text {或} \sum_ {i = 1} ^ {n} x _ {i}   \Big /   \sum_ {i = 1} ^ {m} y _ {i}   \geqslant d _ {2} \Bigr \},
-\end{equation*}
-
-
-这就证明了(2)的结论.
-
-注意到指数分布、伽马分布与卡方分布间的关系,可得
-
-
-\begin{equation*}
-\sum_ {i = 1} ^ {n} x _ {i} \sim G a (n, \lambda_ {1}), \quad 2 \lambda_ {1} \sum_ {i = 1} ^ {n} x _ {i} \sim G a \left(\frac {2 n}{2}, \frac {1}{2}\right) = \chi^ {2} (2 n),
-\end{equation*}
-
-
-
-\begin{equation*}
-\sum_ {i = 1} ^ {m} y _ {i} \sim G a (m, \lambda_ {2}), \quad 2 \lambda_ {2} \sum_ {i = 1} ^ {m} y _ {i} \sim G a \left(\frac {2 m}{2}, \frac {1}{2}\right) = \chi^ {2} (2 m),
-\end{equation*}
-
-
-再注意到诸 \(x_{i}\) 与诸 \(y_{i}\) 间的独立性，在原假设 \(H_0:\lambda_1 = \lambda_2\) 成立下，有如下抽样分布：
-
-
-\begin{equation*}
-\sum_ {i = 1} ^ {n} x _ {i} / \sum_ {i = 1} ^ {m} y _ {i} \sim F (2 n, 2 m).
-\end{equation*}
-
+（3）原假设下公共速率为 \(\lambda\)，独立的 \(2\lambda A\sim\chi^2(2n)\)、\(2\lambda B\sim\chi^2(2m)\)。故
+\[
+\frac{A/n}{B/m}\sim F(2n,2m),\qquad
+\boxed{\frac AB\sim\frac nm F(2n,2m)}.
+\]
+原稿遗漏比例 \(n/m\)。用此分布校准阈值可得精确水平检验；仅在 \(n=m\) 时原始和之比直接服从所列F分布。
 
 4. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 为来自正态总体 \(N(\mu, \sigma^{2})\) 的 i.i.d 样本，其中 \(\mu, \sigma^{2}\) 未知。证明关于检验问题 \(H_{0}: \mu \leqslant \mu_{0} \quad \text{vs} \quad H_{1}: \mu > \mu_{0}\) 的单侧 t 检验是似然比检验（显著性水平 \(\alpha < 1/2\) ）。
 
-证 记 \(\theta = (\mu, \sigma^{2})\) ，样本的联合密度函数为
-
-
-\begin{equation*}
-p \left(x _ {1}, x _ {2}, \dots , x _ {n}; \theta\right) = \left(2 \pi \sigma^ {2}\right) ^ {- n / 2} \exp \left\{- \frac {1}{2 \sigma^ {2}} \sum_ {i = 1} ^ {n} \left(x _ {i} - \mu\right) ^ {2} \right\},
-\end{equation*}
-
-
-两个参数空间分别为
-
-
-\begin{equation*}
-\Theta_ {0} = \left\{\left(\mu , \sigma^ {2}\right) \mid \mu \leqslant \mu_ {0}, \sigma^ {2} > 0 \right\}, \Theta = \left\{\left(\mu , \sigma^ {2}\right) \mid \mu \in \mathbf {R}, \sigma^ {2} > 0 \right\}.
-\end{equation*}
-
-
-利用微分法，在 \(\Theta\) 下 \(\hat{\mu} = \overline{x},\hat{\sigma}^2 = \frac{1}{n}\sum_{i = 1}^{n}(x_i - \bar{x})^2\) 分别为 \(\mu ,\sigma^2\) 的MLE.而在 \(\Theta_0\) 下 \(\mu ,\sigma^2\) 的MLE为
-
-
-\begin{equation*}
-\hat {\mu} _ {0} = \min \left\{\bar {x}, \mu_ {0} \right\}, \quad \hat {\sigma} _ {0} ^ {2} = \frac {1}{n} \sum_ {i = 1} ^ {n} \left(x _ {i} - \hat {\mu} _ {0}\right) ^ {2},
-\end{equation*}
-
-
-于是似然比统计量为
-
-
-\begin{equation*}
-\Lambda = \frac {\left(2 \pi \hat {\sigma} ^ {2}\right) ^ {- \frac {n}{2}} \exp \left(- \frac {n}{2}\right)}{\left(2 \pi \hat {\sigma} _ {0} ^ {2}\right) ^ {- \frac {n}{2}} \exp \left(- \frac {n}{2}\right)} = \left(\frac {\hat {\sigma} ^ {2}}{\hat {\sigma} _ {0} ^ {2}}\right) ^ {- \frac {n}{2}} = \left\{ \begin{array}{l l} 1, & \bar {x} \leqslant \mu_ {0}, \\ \left(1 + \frac {n (\bar {x} - \mu_ {0}) ^ {2}}{(n - 1) s ^ {2}}\right) ^ {\frac {n}{2}}, & \bar {x} > \mu_ {0}, \end{array} \right.
-\end{equation*}
-
-
-在 \(\mu = \mu_0\) 时 \(P(\bar{x} \leqslant \mu_0) = 1/2\) ，由于 \(\alpha < 1/2\) ，故只需考虑 \(\bar{x} > \mu_0\) 的情形，此时 \(\Lambda\) 为 \(t = \frac{\sqrt{n} (\bar{x} - \mu_0)}{s}\) 的单调增函数，故此时的似然比统计量 \(\Lambda\) 是传统的 \(t\) 统计量的增函数，即此时的似然比检验等价于单侧的 \(t\) 检验，拒绝域
-
-
-\begin{equation*}
-\{\Lambda \geqslant c \} \Leftrightarrow \left\{\frac {\sqrt {n} (\bar {x} - \mu_ {0})}{s} \geqslant d \right\}.
-\end{equation*}
-
-
-由 t 检验的结论知, \(d = t_{1-\alpha}(n - 1)\) , 这就完成了证明.
+\textbf{复审解答：} 设 \(n\ge2,\sigma^2>0\)，样本离差平方和 \(D>0\)。固定均值后最大化方差，所得剖面似然随残差平方和严格递减。由分解
+\[
+\sum_i(x_i-\mu)^2=D+n(\bar x-\mu)^2
+\]
+知全空间最优均值为 \(\bar x\)，受限均值为 \(\min(\bar x,\mu_0)\)。故
+\[
+\Lambda=\begin{cases}
+1,&\bar x\le\mu_0,\\
+(1+T^2/(n-1))^{n/2},&\bar x>\mu_0,
+\end{cases}
+\quad T=\frac{\sqrt n(\bar x-\mu_0)}{s}.
+\]
+当 \(\alpha<1/2\)，边界下右尾临界值 \(d=t_{1-\alpha}(n-1)>0\)，且 \(\Lambda\) 在 \(T>0\) 严格递增，因此 LRT 的拒绝域等价于 \(T\ge d\)。为验证整个复合原假设的水平，将 \(T\) 写为 \((Z+\sqrt n(\mu-\mu_0)/\sigma)/\sqrt{V/(n-1)}\)，其中 \(Z,V\) 独立且 \(V\sim\chi^2(n-1)\)。固定 \(Z,V\) 时它随标准化均值差增大，故最不利边界为 \(\mu=\mu_0\)，大小恰为 \(\alpha\)。
 
 5. 按孟德尔遗传规律, 让开淡红花的豌豆随机交配, 子代可区分为红花、淡红花和白花三类, 其比例是 \(1:2:1\) , 为了验证这个理论, 观察一次实验, 得到红花、淡红花和白花的豌豆株数分别为 26, 66, 28, 这些数据与孟德尔定律是否一致 ( \(\alpha = 0.05\) )?
 
-解 这是一个分类数据的拟合优度检验,总体可分为三类.若记子代出现红花、淡红花和白花的分别概率为 \(p_{1}, p_{2}, p_{3}\) , 则要检验的假设为
-
-
-\begin{equation*}
-H _ {0}: p _ {1 0} = \frac {1}{4}, p _ {2 0} = \frac {1}{2}, p _ {3 0} = \frac {1}{4},
-\end{equation*}
-
-
-此处 \(r = 3, n = 120, n_{1} = 26, n_{2} = 66, n_{3} = 28, np_{10} = 30, np_{20} = 60, np_{30} = 30.\) 故
-
-
-\begin{equation*}
-\chi^ {2} = \sum_ {i = 1} ^ {r} \frac {\left(n _ {i} - n p _ {i 0}\right) ^ {2}}{n p _ {i 0}} = \frac {(2 6 - 3 0) ^ {2}}{3 0} + \frac {(6 6 - 6 0) ^ {2}}{6 0} + \frac {(2 8 - 3 0) ^ {2}}{3 0} = 1. 2 6 6 7.
-\end{equation*}
-
-
-而 \(\chi_{0.95}^2 (2) = 5.9915 > 1.2667\) ，故没有理由拒绝 \(H_0\) ，即认为孟德尔定律是可接受的.经计算，该检验的 \(p\) 值为 \(p = P(\chi^2 (2)\geqslant 1.2667) = 0.5308.\) 
+\textbf{复审解答：} 假设120株后代可视为独立同分布的分类观测。原假设三类概率为 \((1/4,1/2,1/4)\)，期望频数为30、60、30。Pearson统计量
+\[
+Q=\frac{(26-30)^2}{30}+\frac{(66-60)^2}{60}
++\frac{(28-30)^2}{30}=\frac{19}{15}.
+\]
+参数完全已知，自由度 \(3-1=2\)，渐近p值为 \(P(\chi^2_2\ge19/15)=0.53081945\)。各期望频数充分大，在0.05水平不拒绝所给比例；这不构成遗传模型已被证明的结论。
 
 6. 掷一颗骰子 60 次, 结果如下:
 
@@ -5257,23 +5145,11 @@ H _ {0}: p _ {1 0} = \frac {1}{4}, p _ {2 0} = \frac {1}{2}, p _ {3 0} = \frac {
 
 试在显著性水平 0.05 下检验这颗骰子是否均匀.
 
-解 这是一个分布拟合优度检验,总体总共分6类.若记出现点数i的概率为 \(p_{i}\) ,则要检验的假设为
-
-
-\begin{equation*}
-H _ {0}: \quad p _ {1} = p _ {2} = \dots = p _ {6} = \frac {1}{6}.
-\end{equation*}
-
-
-这里 \(k = 6\) ，检验拒绝域为 \(\{\chi^2\geqslant \chi_{1 - \alpha}^2 (5)\}\) ，若取 \(\alpha = 0.05\) ，则查表知， \(\chi_{0.95}^{2}(5) = 11.0705\) 检验的统计量为
-
-
-\begin{equation*}
-\chi^ {2} = \frac {(7 - 1 0) ^ {2}}{1 0} + \frac {(8 - 1 0) ^ {2}}{1 0} + \dots + \frac {(1 3 - 1 0) ^ {2}}{1 0} = 2. 8,
-\end{equation*}
-
-
-由于 \(\chi^{2}=2.8\) 未落入拒绝域, 故不拒绝原假设. 在显著性水平为 0.05 下可以认为这颗骰子是均匀的. 此处检验的 p 值为 \(p=P(\chi^{2}(5)\geqslant2.8)=0.7308\) .
+\textbf{复审解答：} 假设各次投掷独立且概率不变。原假设 \(p_i=1/6\)，六类期望频数均为10。故
+\[
+Q=(9+4+4+1+1+9)/10=2.8.
+\]
+自由度5，渐近p值0.73078649，大于0.05，不拒绝均匀性假设。此检验只考察边际点数分布；即使不拒绝也不能据此证明各次投掷独立。
 
 7. 检查了一批产品的 100 箱, 记录各箱中的不合格品的个数, 其结果如下:
 
@@ -5287,39 +5163,16 @@ H _ {0}: \quad p _ {1} = p _ {2} = \dots = p _ {6} = \frac {1}{6}.
 
 问能否认为一箱的不合格品个数服从泊松分布(取 \(\alpha = 0.05\) )?
 
-解 这是一个要检验总体是否服从泊松分布的假设检验问题.由于有几类的观测个数偏少,为使用近似分布,需要把后面四类合并为一类.于是我们把总体分成4类,在原假设下,每类出现的概率为:
-
-
-\begin{equation*}
-p _ {i} = \frac {\lambda^ {i}}{i !} \mathrm{e} ^ {- \lambda}, i = 0, 1, 2, p _ {3} = \sum_ {i = 3} ^ {\infty} \frac {\lambda^ {i}}{i !} \mathrm{e} ^ {- \lambda}.
-\end{equation*}
-
-
-未知参数 \(\lambda\) 可采用最大似然方法进行估计,为
-
-
-\begin{equation*}
-\hat {\lambda} = \frac {1}{1 0 0} (1 \times 4 0 + 2 \times 1 9 + \dots + 5 \times 1) = 1,
-\end{equation*}
-
-
-将 \(\hat{\lambda}\) 代入可以估计出诸 \(\hat{p}_i\) . 于是可计算出检验统计量 \(\chi^2\) , 如下表:
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{ccccc}
-\toprule
-i & ni & \(\hat{p}_{i}\) & \(n\hat{p}_{i}\) & \((n_{i}-n\hat{p}_{i})^{2}/n\hat{p}_{i}\) \\
-0 & 35 & 0.3679 & 36.79 & 0.0871 \\
-1 & 40 & 0.3679 & 36.79 & 0.2801 \\
-2 & 19 & 0.1839 & 18.39 & 0.0202 \\
-3 & 6 & 0.0803 & 8.03 & 0.5132 \\
-合计 & 100 & 1.0000 & 100 & \(\chi^{2}=0.9006\) \\
-\bottomrule\end{tabular}}\end{center}
-
-
-若取 \(\alpha = 0.05\) ，查表知 \(\chi_{0.95}^2 (2) = 5.9915\) ，故拒绝域为 \(W = \{\chi^2\geqslant 5.9915\}\) 
-
-由于 \(\chi^2 = 0.9006 < 5.9915\) ，故不拒绝原假设，在显著性水平0.05下可以认为一箱的不合格品数是服从泊松分布的.此处检验的 \(p\) 值为 \(p = P(\chi^2\geqslant 0.9006) = 0.6374.\) 
+\textbf{复审解答：} 按独立泊松箱计数模型，合并为 \(0,1,2,\ge3\) 四类，观测频数为 \((35,40,19,6)\)。设
+\[
+p_j(\lambda)=e^{-\lambda}\lambda^j/j!\ (j=0,1,2),\quad
+p_3=1-\sum_{j=0}^2p_j.
+\]
+完整计数的样本均值为1；但若直接用完整样本MLE代入合并后的Pearson统计量，通常不能无条件套用自由度 \(4-1-1=2\)。为使标准分组卡方渐近理论适用，改为最大化分组对数似然 \(\sum_{j=0}^3 n_j\ln p_j(\lambda)\)。数值解 \(\hat\lambda_g\approx0.976977\)，期望频数约为
+\[
+(37.6448,\ 36.7780,\ 17.9656,\ 7.6116).
+\]
+由 \(Q=\sum(n_j-E_j)^2/E_j\approx0.868830\)，自由度2，渐近p值0.647643。在0.05水平不拒绝泊松拟合。若坚持使用完整样本均值，可采用重新估计参数的参数自助法校准分布。
 
 8. 某建筑工地每天发生事故数现场记录如下：
 
@@ -5333,69 +5186,29 @@ i & ni & \(\hat{p}_{i}\) & \(n\hat{p}_{i}\) & \((n_{i}-n\hat{p}_{i})^{2}/n\hat{p
 
 试在显著性水平 \(\alpha = 0.05\) 下检验这批数据是否服从泊松分布.
 
-解 本题与上题完全类似,仍为检验总体是否服从泊松分布的分布拟合检验问题.由于有几类的观测个数偏少,为使用近似分布,需要把后面四类合并为一类.于是我们把总体分成4类,在原假设下,每类出现的概率为:
-
-
-\begin{equation*}
-p _ {i} = \frac {\lambda^ {i}}{i !} \mathrm{e} ^ {- \lambda}, i = 0, 1, 2, p _ {3} = \sum_ {i = 3} ^ {\infty} \frac {\lambda^ {i}}{i !} \mathrm{e} ^ {- \lambda}.
-\end{equation*}
-
-
-未知参数 \(\lambda\) 采用最大似然估计得
-
-
-\begin{equation*}
-\hat {\lambda} = \frac {1}{2 0 0} (1 \times 5 9 + 2 \times 3 0 + 3 \times 8 + 5 \times 1) = 0. 7 4,
-\end{equation*}
-
-
-将 \(\hat{\lambda}\) 代入可以估计出诸 \(\hat{p}_i\) . 于是可计算出检验统计量 \(\chi^2\) , 如下表:
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{ccccc}
-\toprule
-i & ni & \(\hat{p}_{i}\) & \(n\hat{p}_{i}\) & \((n_{i}-n\hat{p}_{i})^{2}/n\hat{p}_{i}\) \\
-0 & 102 & 0.477 1 & 95.42 & 0.453 7 \\
-1 & 59 & 0.353 1 & 70.62 & 1.912 0 \\
-2 & 30 & 0.130 6 & 26.12 & 0.576 4 \\
-3 & 9 & 0.039 2 & 7.84 & 0.171 6 \\
-合计 & 200 & 1.000 0 & 200 & \(\chi^{2}=3.113 7\) \\
-\bottomrule\end{tabular}}\end{center}
-
-
-若取 \(\alpha = 0.05\) ，查表知 \(\chi_{0.95}^2 (2) = 5.9915\) ，故拒绝域为 \(W = \{\chi^2\geqslant 5.9915\}\) 
-
-由于 \(\chi^2 = 3.1137 < 5.9915\) ，故不拒绝原假设，在显著性水平0.05下可以认为这批数据服从泊松分布.此处检验的 \(p\) 值为 \(p = P(\chi^2\geqslant 3.1137) = 0.2108.\) 
+\textbf{复审解答：} 将日计数合并为 \(0,1,2,\ge3\)，观测频数 \((102,59,30,9)\)，总数200。原完整样本均值为 \(148/200=0.74\)，但为使用分组Pearson卡方参考分布，采用分组似然估计。令 \(p_j\) 同第7题，最大化 \(\sum_{j=0}^3n_j\ln p_j(\lambda)\)，数值最优解 \(\hat\lambda_g\approx0.739297\)。期望频数约为
+\[
+(95.4899,\ 70.5954,\ 26.0955,\ 7.8192).
+\]
+得到 \(Q\approx3.110904\)，自由度2，渐近p值0.211094，故不拒绝泊松模型。这里要求日计数独立、强度不变；实际时间序列的相关性或趋势须另行检查。合并应关注期望频数而非单纯观测频数。
 
 9. 在一批灯泡中抽取 300 只作寿命试验, 其结果如下:
 
 
 \begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{ccccc}
 \toprule
-寿命/h & \&lt;100 & [100,200) & [200,300) & \(\geqslant\)300 \\
+寿命/h & \( <100\) & [100,200) & [200,300) & \(\geqslant\)300 \\
 灯泡数 & 121 & 78 & 43 & 58 \\
 \bottomrule\end{tabular}}\end{center}
 
 
 在显著性水平0.05下能否认为灯泡寿命服从指数分布 \(Exp(0.005)\) ？
 
-解 这是一个检验总体是否服从指数分布 \(Exp(0.005)\) 的假设检验问题. 本题中总体分成4类, 在原假设成立下, 每类出现的概率 \(p_i\) 及 \(np_i\) 分别为
-
-
-\begin{equation*}
-\begin{array}{l l} p _ {1} = 1 - \mathrm{e} ^ {- \lambda t} = 1 - \mathrm{e} ^ {- 0. 0 0 5 \times 1 0 0} = 0. 3 9 3 5, & n p _ {1} = 3 0 0 \times 0. 3 9 3 5 = 1 1 8. 0 5, \\ p _ {2} = \mathrm{e} ^ {- 1 0 0 \lambda} - \mathrm{e} ^ {- 2 0 0 \lambda} = 0. 2 3 8 7, & n p _ {2} = 3 0 0 \times 0. 2 3 8 7 = 7 1. 6 1, \\ p _ {3} = \mathrm{e} ^ {- 2 0 0 \lambda} - \mathrm{e} ^ {- 3 0 0 \lambda} = 0. 1 4 4 7, & n p _ {3} = 3 0 0 \times 0. 1 4 4 7 = 4 3. 4 1, \\ p _ {4} = \mathrm{e} ^ {- 3 0 0 \lambda} = 0. 2 2 3 1, & n p _ {4} = 3 0 0 \times 0. 2 2 3 1 = 6 6. 9 3, \end{array}
-\end{equation*}
-
-
-因而，检验的统计量为
-
-
-\begin{equation*}
-\chi^ {2} = \frac {(1 2 1 - 1 1 8 . 0 5) ^ {2}}{1 1 8 . 0 5} + \frac {(7 8 - 7 1 . 6 1) ^ {2}}{7 1 . 6 1} + \frac {(4 3 - 4 3 . 4 1) ^ {2}}{4 3 . 4 1} + \frac {(5 8 - 6 6 . 9 3) ^ {2}}{6 6 . 9 3} = 1. 8 3 9 3.
-\end{equation*}
-
-
-这里 \(r = 4\) ，检验拒绝域为 \(\{\chi^2\geqslant \chi_{1 - \alpha}^2 (3)\}\) ，若取 \(\alpha = 0.05\) ，则 \(\chi_{0.95}^2 (3) = 7.8147.\) 由于 \(\chi^2 = 1.8393\) 未落入拒绝域，故不拒绝原假设，在显著性水平0.05下可以认为灯泡寿命服从指数分布Exp(0.005).此处检验的 \(p\) 值为 \(p = P(\chi^2\geqslant 1.8393) = 0.6064.\) 
+\textbf{复审解答：} 原假设指定指数速率 \(\lambda=0.005\)，无未知参数。四个互斥且穷尽的区间概率为 \(1-e^{-0.5},e^{-0.5}-e^{-1},e^{-1}-e^{-1.5},e^{-1.5}\)。乘以300，期望频数为
+\[
+(118.0408,\ 71.5954,\ 43.4248,\ 66.9390).
+\]
+用未舍入值计算 Pearson 统计量得 \(Q=1.84499464\)，自由度3，渐近p值0.60519288。故不拒绝指定的指数分布。原稿先舍入各概率再计算造成轻微数值误差；本题不扣除参数估计自由度。
 
 10. 下表是上海 1875 年到 1955 年的 81 年间, 根据其中 63 年观察到的一年中 (5 月到 9 月) 下暴雨次数的整理资料
 
@@ -5409,88 +5222,19 @@ i & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & \(\geqslant 9\) \\
 
 试检验一年中暴雨次数是否服从泊松分布 \((\alpha=0.05)\) .
 
-解 这是一个检验总体是否服从泊松分布的假设检验问题.为了满足每一类出现的样本观测次数不小于5,我们把 \(k \leqslant 1\) 和 \(k \geqslant 5\) 分别合并为一类,把总体分为5类,在原假设下每类出现的概率为
-
-
-\begin{equation*}
-p _ {1} = (\lambda + 1) \mathrm{e} ^ {- \lambda}, \quad p _ {i} = \frac {\lambda^ {i}}{i !} \mathrm{e} ^ {- \lambda}, i = 2, 3, 4, \quad p _ {5} = \sum_ {i = 5} ^ {\infty} \frac {\lambda^ {i}}{i !} \mathrm{e} ^ {- \lambda}.
-\end{equation*}
-
-
-未知参数 \(\lambda\) 采用最大似然方法估计得
-
-
-\begin{equation*}
-\begin{array}{r l} \hat {\lambda} & = \frac {1}{6 3} (1 \times 8 + 2 \times 1 4 + 3 \times 1 9 + 4 \times 1 0 + 5 \times 4 + \\ & 6 \times 2 + 7 \times 1 + 8 \times 1) = 2. 8 5 7 1. \end{array}
-\end{equation*}
-
-
-将 \(\hat{\lambda}\) 代入可计算相关概率估计值 \(\hat{p}_{k}, k = 1, 2, \cdots, 9\) ，进而算出检验统计量 \(\chi^{2}\) ，如下表
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{cccccc}
-\toprule
-序号i & 暴雨次数 & ni & \(\hat{p}_{i}\) & \(n\hat{p}_{i}\) & \((n_{i}-n\hat{p}_{i})^{2}/n\hat{p}_{i}\) \\
-1 & ≤1 & 12 & 0.2215 & 13.95 & 0.2726 \\
-2 & 2 & 14 & 0.2344 & 14.77 & 0.0401 \\
-3 & 3 & 19 & 0.2233 & 14.07 & 1.7274 \\
-4 & 4 & 10 & 0.1595 & 10.05 & 0.0002 \\
-5 & ≥5 & 8 & 0.1613 & 10.16 & 0.4592 \\
-总和 &  & 63 & 1 & 63 & 2.4995 \\
-\bottomrule\end{tabular}}\end{center}
-
-
-而 \(\chi_{0.95}^2 (r - k - 1) = \chi_{0.95}^2 (3) = 7.8147\) ，故拒绝域为 \(W = \{\chi^2\geqslant 7.8147\}\) ，观察结果 \(\chi^2\) 不落在拒绝域，因此不能拒绝 \(H_0\) ，即可以认为一年中暴雨的次数服从泊松分布.此处的 \(p\) 值为 \(p = P(\chi^2\geqslant 2.4995) = 0.4754.\) 
+\textbf{复审解答：} 按原表频数合计63，原始总计数180，完整样本均值 \(180/63\)。合并为 \(\le1,2,3,4,\ge5\) 五类，观测频数 \((12,14,19,10,8)\)。令 \(p_j(\lambda)\) 为各组泊松概率，采用分组似然最大化 \(\sum_jn_j\ln p_j(\lambda)\) 而非直接代入完整均值。数值解 \(\hat\lambda_g\approx2.846056\)，期望频数为
+\[
+(14.0712,\ 14.8174,\ 14.0570,\ 10.0018,\ 10.0527).
+\]
+Pearson \(Q=2.507232\)，自由度 \(5-1-1=3\)，渐近p值0.473985，故不拒绝。由于81年中仅有63年记录，还需假定缺失年份不引入系统选择偏差、各年强度相同且独立；此检验不足以单独证实这些前提。
 
 11. 某种配偶的后代按体格的属性分为三类, 各类的数目分别是 10, 53, 46. 按照某种遗传模型其频率之比应为 \(p^2: 2p(1 - p): (1 - p)^2\) , 问数据与模型是否相符 ( \(\alpha = 0.05\) )?
 
-解 这是一个分布拟合优度检验,总体可分为三类.若记三类出现的概率分别为 \(p_{1},p_{2},p_{3}\) ，则要检验的假设为
-
-
-\begin{equation*}
-H _ {0}: p _ {1} = p ^ {2}, \quad p _ {2} = 2 p (1 - p), \quad p _ {3} = (1 - p) ^ {2},
-\end{equation*}
-
-
-此处 \(r = 3, n = 109, n_1 = 10, n_2 = 53, n_3 = 46.\) 由于含有一个未知参数 \(p\) ，需要将之估计出来，用最大似然法估计 \(p\) . 其似然函数为
-
-
-\begin{equation*}
-\begin{array}{r l} L & = (p ^ {2}) ^ {n _ {1}} \cdot [ 2 p (1 - p) ] ^ {n _ {2}} \cdot [ (1 - p) ^ {2} ] ^ {n _ {3}} = 2 ^ {n ^ {2}} p ^ {2 n _ {1} + n _ {2}} (1 - p) ^ {n _ {2} + 2 n _ {3}}, \\ & \ln L = (2 n _ {1} + n _ {2}) p + (n _ {2} + 2 n _ {3}) \ln (1 - p) + n _ {2} \ln 2, \end{array}
-\end{equation*}
-
-
-再微分法可得
-
-
-\begin{equation*}
-\hat {p} = \frac {2 n _ {1} + n _ {2}}{2 n} = \frac {2 \times 1 0 + 5 3}{2 (1 0 + 5 3 + 4 6)} = 0. 3 3 4 9,
-\end{equation*}
-
-
-于是
-
-
-\begin{equation*}
-\hat {p} _ {1} = 0. 1 1 2 1, \hat {p} _ {2} = 0. 4 4 5 5, \hat {p} _ {3} = 0. 4 4 2 4,
-\end{equation*}
-
-
-从而
-
-
-\begin{equation*}
-\begin{array}{r l} \chi^ {2} & = \frac {(1 0 - 1 0 9 \times 0 . 1 1 2 1) ^ {2}}{1 0 9 \times 0 . 1 1 2 1} + \frac {(5 3 - 1 0 9 \times 0 . 4 4 5 5) ^ {2}}{1 0 9 \times 0 . 4 4 5 5} + \\ & \frac {(4 6 - 1 0 9 \times 0 . 4 4 2 4) ^ {2}}{1 0 9 \times 0 . 4 4 2 4} = 0. 9 1 1 4, \end{array}
-\end{equation*}
-
-
-查表知 \(\chi_{0.95}^2 (1) = 3.8415\) ，故拒绝域为 \(W = \{\chi^2\geqslant 3.8415\}\) ，观察结果 \(\chi^2\) 不落在拒绝域，因此不能拒绝 \(H_0\) ，即可以认为数据与模型是相符的.此处的 \(p\) 值为
-
-
-\begin{equation*}
-p = P \left(\chi^ {2} \geqslant 0. 9 1 1 4\right) = 0. 3 3 9 7.
-\end{equation*}
-
+\textbf{复审解答：} 设三类频数为 \(n_1=10,n_2=53,n_3=46\)，总数109。忽略多项系数，似然为
+\[
+L(p)=2^{n_2}p^{2n_1+n_2}(1-p)^{n_2+2n_3}.
+\]
+对数似然中首项应为 \((2n_1+n_2)\ln p\)，原稿遗漏对数且常数指数错误。严格凹性给唯一最大点 \(\hat p=(2n_1+n_2)/(2n)=73/218\)。代入模型，期望频数约 \((12.2225,48.5550,48.2225)\)。用未舍入值计算 \(Q=0.91346587\)，自由度 \(3-1-1=1\)，渐近p值0.33919649。在0.05水平不拒绝该遗传模型。
 
 12. 设按有无特性 \(A\) 与 \(B\) 将 \(n\) 个样品分成四类, 组成 \(2 \times 2\) 列联表:
 
@@ -5511,46 +5255,16 @@ A & a & b & a+b \\
 \chi^ {2} = \frac {n (a d - b c) ^ {2}}{(a + b) (c + d) (a + c) (b + d)}.
 \end{equation*}
 
-
-证 检验的假设问题为 \(H_0: A\) 与 \(B\) 是独立的. 统计表示如下：
-
-
-\begin{equation*}
-H _ {0}: p _ {i j} = p _ {i}. p _ {. j}, i = 1, 2, j = 1, 2.
-\end{equation*}
-
-
-在原假设成立下,我们计算诸参数的最大似然估计,为
-
-
-\begin{equation*}
-\hat {p} _ {1.} = \frac {a + b}{n}, \hat {p} _ {2.} = \frac {c + d}{n}, \hat {p} _ {. 1} = \frac {a + c}{n}, \hat {p} _ {. 2} = \frac {b + d}{n}.
-\end{equation*}
-
-
-进而得到
-
-
-\begin{equation*}
-\begin{array}{l} n \hat {p} _ {1 1} = \frac {(a + b) (a + c)}{n}, n \hat {p} _ {1 2} = \frac {(a + b) (b + d)}{n}, \\ n \hat {p} _ {2 1} = \frac {(a + c) (c + d)}{n}, n \hat {p} _ {2 2} = \frac {(c + d) (b + d)}{n}. \end{array}
-\end{equation*}
-
-
-因而检验统计量为
-
-
-\begin{equation*}
-\begin{array}{l} \chi^ {2} = \frac {\left(a - \frac {(a + b) (a + c)}{n}\right) ^ {2}}{\frac {(a + b) (a + c)}{n}} + \frac {\left(b - \frac {(a + b) (b + d)}{n}\right) ^ {2}}{\frac {(a + b) (b + d)}{n}} + \\ \frac {\left(c - \frac {(a + c) (c + d)}{n}\right) ^ {2}}{\frac {(a + c) (c + d)}{n}} + \frac {\left(d - \frac {(c + d) (b + d)}{n}\right) ^ {2}}{\frac {(c + d) (b + d)}{n}} \\ = \frac {\frac {[ n a - (a + b) (a + c) ] ^ {2}}{n}}{(a + b) (a + c)} + \frac {\frac {[ n b - (a + b) (b + d) ] ^ {2}}{n}}{(a + b) (b + d)} + \end{array}
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{l} \frac {\left[ n c - (a + c) (c + d) \right] ^ {2}}{n} + \frac {\left[ n d - (c + d) (b + d) \right] ^ {2}}{n} \\ = \frac {\frac {(a d - b c) ^ {2}}{n} (c + d) (b + d)}{(a + b) (a + c) (c + d) (b + d)} + \frac {\frac {(a d - b c) ^ {2}}{n} (a + c) (c + d)}{(a + b) (a + c) (c + d) (b + d)} + \\ \frac {\frac {(a d - b c) ^ {2}}{n} (a + b) (b + d)}{(a + b) (a + c) (c + d) (b + d)} + \frac {\frac {(a d - b c) ^ {2}}{n} (a + b) (a + c)}{(a + b) (a + c) (c + d) (b + d)} \\ = \frac {\frac {(a d - b c) ^ {2}}{n}}{(a + b) (a + c) (c + d) (b + d)} [ n (a + b) + n (c + d) ] \\ = \frac {n (a d - b c) ^ {2}}{(a + b) (a + c) (c + d) (b + d)}, \end{array}
-\end{equation*}
-
-
-证明完成.
+\textbf{复审解答：} 设四个边际和均正，记 \(r_1=a+b,r_2=c+d,c_1=a+c,c_2=b+d,\Delta=ad-bc\)。独立性假设下拟合频数 \(E_{ij}=r_ic_j/n\)。注意四个残差分别为 \(\Delta/n,-\Delta/n,-\Delta/n,\Delta/n\)，因此
+\[
+\begin{aligned}
+Q&=\frac{\Delta^2}{n}\sum_{i=1}^2\sum_{j=1}^2\frac1{r_ic_j}\\
+&=\frac{\Delta^2}{n}\left(\frac1{r_1}+\frac1{r_2}\right)
+\left(\frac1{c_1}+\frac1{c_2}\right)\\
+&=\frac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}.
+\end{aligned}
+\]
+该恒等式为未作连续性修正的Pearson统计量；若某边际和为0，原分式无定义，应删除空类别并重新确定问题，而不是直接除以0。
 
 13. 在研究某种新措施对猪白痢的防治效果问题时,获得了如下数据:
 
@@ -5566,59 +5280,25 @@ H _ {0}: p _ {i j} = p _ {i}. p _ {. j}, i = 1, 2, j = 1, 2.
 
 试问新旧措施对防治该种疾病的疗效是否有显著差异 \((\alpha = 0.05)\) ？
 
-解 用 A 表示有无使用新措施, 它有两个水平: \(A_{1}\) 表示对照组, \(A_{2}\) 表示新措施组, 用 B 表示防治效果, 它也有两个水平: \(B_{1}\) 表示存活, \(B_{2}\) 表示死亡. 检验的假设为
+\textbf{复审解答：} 在两组独立的二项结局模型下，检验死亡比例相等。观测表为 \(\left(\begin{smallmatrix}114&36\\132&18\end{smallmatrix}\right)\)，独立性假设的两行期望频数均为 \((123,27)\)。第12题公式给
+\[
+Q=\frac{300(114\cdot18-36\cdot132)^2}{150^2\cdot246\cdot54}
+=7.31707317.
+\]
+自由度1，渐近p值0.00683026，故在0.05水平拒绝。观察死亡率由24\%降至12\%，但因果解释还取决于是否随机分组、控制混杂以及是否存在同窝等聚类。
 
-\(H_{0}\) : 新措施与防治该疾病无关系, 即 A 与 B 是独立的.
+14. 某单位调查了520名中年以上的脑力劳动者，其中136人有高血压史，另外384人则无。在有高血压史的136人中，经诊断冠心病及可疑者的有48人，在无高血压史的384人中，经诊断为冠心病及可疑者的有36人。从这个资料，对高血压与冠心病有无关系作检验，取 \(\alpha = 0.01\)
 
-统计表示如下：
-
-
-\begin{equation*}
-H _ {0}: p _ {i j} = p _ {i}. p _ {. j}, \quad i = 1, 2, j = 1, 2.
-\end{equation*}
-
-
-由 12 题可知, 此列联表独立性检验的 \(\chi^{2}\) 统计量可以表示成
-
-
-\begin{equation*}
-\begin{array}{r l} \chi^ {2} & = \frac {3 0 0 \times (1 1 4 \times 1 8 - 1 3 2 \times 3 6) ^ {2}}{(1 1 4 + 3 6) (1 3 2 + 1 8) (1 1 4 + 1 3 2) (3 6 + 1 8)} \\ & = \frac {3 0 0 \times (- 2 7 0 0) ^ {2}}{1 5 0 \times 1 5 0 \times 2 4 6 \times 5 4} = 7. 3 1 7 1. \end{array}
-\end{equation*}
-
-
-此处 \(r = c = 2, (r - 1)(c - 1) = 1, \chi^{2}_{0.95}(1) = 3.8415 < \chi^2 = 7.3171\) ，故拒绝原假设，即认为新旧措施对防治该疾病的疗效有显著差异。此处的 \(p\) 值为 \(p = P(\chi^2 \geqslant 7.3171) = 0.0068\) 。
-
-14. 某单位调查了520名中年以上的脑力劳动者，其中136人有高血压史，另外384人则无。在有高血压史的136人中，经诊断冠心病及可疑者的有48人，在无高血压史的384人中，经诊断为冠心病及可疑者的有36人。从这个资料，对高血压与冠心病有无关系作检验，取 \(\alpha = 0.01\) 
-
-解 该题完全类似于上题.用 \(A\) 表示有无高血压,它有两个水平: \(A_{1}\) 表示有高血压史, \(A_{2}\) 表示无高血压史,用 \(B\) 表示诊断结果,它也有两个水平: \(B_{1}\) 表示诊断为冠心病及可疑者, \(B_{2}\) 表示诊断结果正常.则由已知得下表:
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{cccc}
-\toprule
- & \(B_{1}\) & \(B_{2}\) & 合计 \\
-\(A_{1}\) & 48 & 88 & 136 \\
-\(A_{2}\) & 36 & 348 & 384 \\
-合计 & 84 & 436 & 520 \\
-\bottomrule\end{tabular}}\end{center}
-
-
-检验的假设为 \(H_0\) ：高血压与冠心病无关联，即 \(A\) 与 \(B\) 是独立的.统计表示如下：
-
-
-\begin{equation*}
-H _ {0}: p _ {i j} = p _ {i}. p _ {. j}, \quad i = 1, 2, j = 1, 2.
-\end{equation*}
-
-
-由 12 题可知, 此列联表独立性检验的 \(\chi^{2}\) 统计量可以表示成
-
-
-\begin{equation*}
-\begin{array}{r l} \chi^ {2} & = \frac {5 2 0 \times (4 8 \times 3 4 8 - 8 8 \times 3 6) ^ {2}}{(4 8 + 8 8) (3 6 + 3 4 8) (4 8 + 3 6) (8 8 + 3 4 8)} \\ & = \frac {5 2 0 \times 1 3   5 3 6 ^ {2}}{1 3 6 \times 3 8 4 \times 8 4 \times 4 3 6} = 4 9.   8 1 3   6. \end{array}
-\end{equation*}
-
-
-此处 \(r = c = 2, (r - 1)(c - 1) = 1, \chi_{0.99}^2(1) = 6.6349\) ，此处观测值远远超过临界值，故拒绝原假设，即认为高血压与冠心病有关系。此处的 \(p\) 值为 \(p = P(\chi^2 \geqslant 49.8136) \doteq 0\) 。
+\textbf{复审解答：} 按有无高血压史及冠心病或可疑诊断分类，观测表为
+\[
+\begin{pmatrix}48&88\\36&348\end{pmatrix}.
+\]
+在独立性假设下，各期望频数为 \(r_ic_j/520\)，最小约21.97。由第12题，
+\[
+Q=\frac{520(48\cdot348-88\cdot36)^2}{136\cdot384\cdot84\cdot436}
+=49.81362270.
+\]
+自由度1，渐近p值 \(1.69066\times10^{-12}\)，而非严格等于0。故在0.01水平拒绝独立性。两组观察比例约35.29\%与9.38\%，说明样本中存在关联；不能由横断面调查直接推出因果关系。
 
 15. 一项是否应提高小学生的计算机课程的比例的调查结果如下：
 
@@ -5634,53 +5314,15 @@ H _ {0}: p _ {i j} = p _ {i}. p _ {. j}, \quad i = 1, 2, j = 1, 2.
 
 问年龄因素是否影响了对问题的回答 \((\alpha = 0.05)\) ?
 
-解 待检验的假设为 \(H_0\) ：年龄因素对问题的回答无关联，统计表示如下：
-
-
-\begin{equation*}
-H _ {0}: p _ {i j} = p _ {i}. p _ {. j}, i = 1, 2, 3, j = 1, 2, 3.
-\end{equation*}
-
-
-在原假设成立下，我们计算诸参数的最大似然估计，为
-
-
-\begin{equation*}
-\hat {p} _ {1.} = \frac {7 4}{2 2 8} = 0. 3 2 4 6, \hat {p} _ {2.} = \frac {8 2}{2 2 8} = 0. 3 5 9 6, \hat {p} _ {3.} = \frac {7 2}{2 2 8} = 0. 3 1 5 8,
-\end{equation*}
-
-
-
-\begin{equation*}
-\hat {p} _ {\cdot 1} = \frac {1 2 3}{2 2 8} = 0. 5 3 9 5, \hat {p} _ {\cdot 2} = \frac {6 1}{2 2 8} = 0. 2 6 7 5, \hat {p} _ {\cdot 3} = \frac {4 4}{2 2 8} = 0. 1 9 3 0.
-\end{equation*}
-
-
-进而利用 \(\hat{p}_{ij} = \hat{p}_i\cdot \hat{p}_{.j}\) 得到
-
-
-\begin{equation*}
-n \hat {p} _ {1 1} = 3 9. 9 2 7 7, n \hat {p} _ {1 2} = 1 9. 7 9 7 4, n \hat {p} _ {1 3} = 1 4. 2 8 3 7,
-\end{equation*}
-
-
-
-\begin{equation*}
-n \hat {p} _ {2 1} = 4 4. 2 3 3 0, n \hat {p} _ {2 2} = 2 1. 9 3 2 0, n \hat {p} _ {2 3} = 1 5. 8 2 3 8,
-\end{equation*}
-
-
-
-\begin{equation*}
-n \hat {p} _ {3 1} = 3 8. 8 4 5 3, n \hat {p} _ {3 2} = 1 9. 2 6 0 6, n \hat {p} _ {2 1} = 1 3. 8 9 6 5.
-\end{equation*}
-
-
-由以上结果可计算出检验的统计量 \(\chi^2 = \sum_{i=1}^{3} \sum_{j=1}^{3} \frac{(n_{ij} - n\hat{p}_{ij})^2}{n\hat{p}_{ij}} = 9.6133.\) 
-
-此处 \(r = c = 3, (r - 1)(c - 1) = 4, \chi^{2}_{0.95}(4) = 9.4877 < \chi^{2} = 9.6133\) ，故拒绝原假设，
-
-即认为年龄因素与问题的回答有关联.此处的 \(p\) 值为 \(p = P(\chi^2\geqslant 9.6133) = 0.0475.\) 
+\textbf{复审解答：} 观测表为 \(O=\left(\begin{smallmatrix}32&28&14\\44&21&17\\47&12&13\end{smallmatrix}\right)\)，行和74、82、72，列和123、61、44，总数228。独立性假设下 \(E_{ij}=r_ic_j/228\)，用未舍入值计算，期望频数矩阵约为
+\[
+\begin{pmatrix}
+39.9211&19.7982&14.2807\\
+44.2368&21.9386&15.8246\\
+38.8421&19.2632&13.8947
+\end{pmatrix}.
+\]
+所有期望频数大于5。Pearson \(Q=9.61320738\)，自由度 \((3-1)(3-1)=4\)，渐近p值0.04747235。在0.05水平拒绝独立性，但结果接近阈值；它说明回答与年龄组有关联，并不能单独证明年龄导致态度变化。
 
 \subsection*{§ 7.5 正态性检验}
 
