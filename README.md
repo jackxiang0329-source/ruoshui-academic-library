@@ -45,7 +45,7 @@
 | 线性代数——挑战性习题（第2版） | [zhang-challenging-problems](books/zhang-challenging-problems/) | [main.tex](books/zhang-challenging-problems/main.tex) |
 | 高等代数（张贤科） | [zhang-xuke-advanced-algebra](books/zhang-xuke-advanced-algebra/) | [main.tex](books/zhang-xuke-advanced-algebra/main.tex) |
 | 高等代数解题方法（张贤科） | [zhang-xuke-algebra-problem-methods](books/zhang-xuke-algebra-problem-methods/) | [main.tex](books/zhang-xuke-algebra-problem-methods/main.tex) |
-| 高等代数解题法（赵礼峰） | [zhao-lifeng-algebra-problem-methods](books/zhao-lifeng-algebra-problem-methods/) | [main.tex](books/zhao-lifeng-algebra-problem-methods/main.tex)（第1至4章阶段稿；[原稿](books/zhao-lifeng-algebra-problem-methods/source.md)保留） |
+| 高等代数解题法（赵礼峰） | [zhao-lifeng-algebra-problem-methods](books/zhao-lifeng-algebra-problem-methods/) | [main.tex](books/zhao-lifeng-algebra-problem-methods/main.tex)（第1至4章及第5.1节阶段稿；[原稿](books/zhao-lifeng-algebra-problem-methods/source.md)保留） |
 | 高等代数题解精粹（钱吉林，第2版） | [qian-jilin-algebra-solutions](books/qian-jilin-algebra-solutions/) | [main.tex](books/qian-jilin-algebra-solutions/main.tex)（第1章第1节阶段稿；[原稿](books/qian-jilin-algebra-solutions/source.md)保留） |
 | 考研高等代数辅导——精选名校真题（刘洪星） | [liu-hongxing-algebra-exam-guide](books/liu-hongxing-algebra-exam-guide/) | [main.tex](books/liu-hongxing-algebra-exam-guide/main.tex)（第1章多项式概念专题阶段稿；[原稿](books/liu-hongxing-algebra-exam-guide/source.md)保留） |
 | 高等代数考研教案（北大第四版，第3版，徐仲等） | [xu-zhong-algebra-exam-lesson-plans](books/xu-zhong-algebra-exam-lesson-plans/) | [main.tex](books/xu-zhong-algebra-exam-lesson-plans/main.tex)（第1章数域判定专题阶段稿；[原稿](books/xu-zhong-algebra-exam-lesson-plans/source.md)保留） |
@@ -76,7 +76,9 @@ make zhang-check           # Zhang 挑战性习题专项验收
 
 ## 全库累计数学质检概况（2026-11-30）
 
-最新推进：赵礼峰《高等代数解题法》完成第4.5节矩阵的若当标准形求法及应用（6例16题，共22项），第4章五节正文阶段性覆盖。累计119例260道编号习题共379项，366项按可见题意独立推导且未列为待核，13项待核；章节覆盖13/27节（48.15%）。重构Smith标准形、不变因子与行列式因子、最小多项式、若当块及换基、复共轭特征值、参数对角化。补审前节习题17全部八个实对称平方根，4.4-2、4.4-9、4.4-20新增原题域或措辞待核，习题24明确指数为正。实际执行SymPy 100项精确断言全部通过；ctexbook代表性公式片段XeLaTeX两遍生成2页，日志无Overfull、Missing character、Undefined control sequence或TeX错误，两页均目视检查。非正式ElegantBook全稿编译。正文提交 [e032fc0](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/e032fc060d9eeb943835c7a004b446a7774597db)，复核提交 [cb21a0a](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/cb21a0ab55dc17e5bcbe7e1e851e538ad2fe962a)。下一断点第5.1节化二次型为标准形的方法及应用。原稿不改，无新增零散文件。
+最新推进：赵礼峰《高等代数解题法》完成第5.1节化二次型为标准形的方法及应用（8例22题，共30项）。累计127例282道编号习题共409项，393项按可见题意独立推导且未列为待核，16项待核（新增5.1-3加边行列式符号、5.1-9对称性约定、5.1-16变量数冲突）。覆盖14/27节（51.85%）。补严惯性定律、配方及正交变换、顺序主子式、参数分类、奇异加边行列式、广义特征值精确根构造及反对称合同分解；习题13明确非零因子。实际独立运行SymPy 96项精确断言全部通过；19组代表性公式及中文说明用ctexbook兼容类XeLaTeX两遍编译，初版3页，精简样张标题并取消人为分页后再两遍编译为2页，日志无Overfull、Missing character、Undefined control sequence或TeX错误，最终两页均目视检查。非正式ElegantBook全稿编译。正文提交 [4baeebc](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/4baeebccb0fb922fcf600cf348732461c0eabddf)，复核提交 [ab65cbc](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/ab65cbca37e0867528314269386a76d0131b0738)。下一断点第5.2节正定二次型及相关问题的证明与计算。原稿不改，无新增零散文件。
+
+前轮记录：赵礼峰《高等代数解题法》完成第4.5节矩阵的若当标准形求法及应用（6例16题，共22项），第4章五节正文阶段性覆盖。累计119例260道编号习题共379项，366项按可见题意独立推导且未列为待核，13项待核；章节覆盖13/27节（48.15%）。重构Smith标准形、不变因子与行列式因子、最小多项式、若当块及换基、复共轭特征值、参数对角化。补审前节习题17全部八个实对称平方根，4.4-2、4.4-9、4.4-20新增原题域或措辞待核，习题24明确指数为正。实际执行SymPy 100项精确断言全部通过；ctexbook代表性公式片段XeLaTeX两遍生成2页，日志无Overfull、Missing character、Undefined control sequence或TeX错误，两页均目视检查。非正式ElegantBook全稿编译。正文提交 [e032fc0](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/e032fc060d9eeb943835c7a004b446a7774597db)，复核提交 [cb21a0a](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/cb21a0ab55dc17e5bcbe7e1e851e538ad2fe962a)。下一断点第5.1节化二次型为标准形的方法及应用。原稿不改，无新增零散文件。
 
 前轮记录：赵礼峰《高等代数解题法》完成第4.4节矩阵的分解及应用（9例28题，共37项），累计113例244道编号习题共357项，347项按可见题意独立推导且未列为待核，10项历史待核仍保留。覆盖12/27节（44.44%）。校正满秩分解分块记号、QR算法与唯一性、SVD适用维数、正定平方根、同时三角化和广义特征值条件；明确第4.4-20题若要求正系数平方和还需B正定。SymPy实际执行163项精确/数值断言，全部通过：150个整数矩阵满秩分解重构、两组QR正交与乘积、LU乘积、正定主子式、广义特征多项式、幂零有限几何和及平方根残差。选取满秩分解、QR、SVD、极分解、同时合同对角化、LU等公式及中文说明，ctexbook兼容类XeLaTeX两遍编译生成2页，日志无Overfull、Missing character、Undefined control sequence或TeX错误，两页均目视检查。此非正式ElegantBook全稿编译。正文提交 [f572b8d](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/f572b8d3872e096701ff9d6004c265e06653e9cb)，笔误修订 [95941e7](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/95941e7307810172956a84a1168824fc777c9567)。下一断点第4.5节矩阵的若当标准形求法及应用。原稿未改，无新增零散文件。
 
@@ -88,11 +90,11 @@ make zhang-check           # Zhang 挑战性习题专项验收
 
 前轮赵礼峰记录：赵礼峰《高等代数解题法》已完成第1章四节、第2章两节及第3章3.1—3.2节，共8/27=29.63%章节覆盖；累计70例141道编号习题共211项，202项按可见题意独立推导，9项待核（1.1-3、1.3-7、1.4-4、2.1-8、2.2-2、3.1-1、3.2-1、3.2-24、3.2-29）。第3.2节新增10例34题；例3.2-1按可见方程得相容条件2a+b-c-d=0，与原稿结论冲突；习题3.2-24可见右端符号下不存在同解参数；习题3.2-29补充n≥2限制并给出n=1反例。实际执行SymPy 56组精确复算，全部通过；第3.2节ctexbook兼容片段XeLaTeX两遍生成4页，日志无Overfull、Missing character、Undefined control sequence或TeX错误，并逐页检查；第2.2节片段5页也已两遍编译和视觉检查。提交 [4e49b69](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/4e49b6993f69c3c8986e5e46ee32d3344d67bf1a)。GitHub正式工作流已触发，但select任务失败、编译任务跳过，日志接口404，原因未明；正式ElegantBook全稿编译和PDF逐页终验未完成。下一断点第4章4.1节矩阵的运算。
 
-四册新增中文教辅当前队列（章节/专题覆盖只表示正文重构范围，不等于全书终审率；累计重构402项，其中388项已独立推导且未列为待核，14项待原页核验）：
+四册新增中文教辅当前队列（章节/专题覆盖只表示正文重构范围，不等于全书终审率；累计重构432项，其中415项已独立推导且未列为待核，17项待原页核验）：
 
 | 书目 | 已重构范围 | 逐题复审 | 兼容编译记录 | 下一步 |
 | --- | --- | ---: | --- | --- |
-| 赵礼峰《高等代数解题法》 | 13/27节（48.15%） | 379项中366项独立推导，13项待核 | 第4.5节代表性公式2页两遍通过；非全稿 | 第5.1节化二次型为标准形的方法及应用 |
+| 赵礼峰《高等代数解题法》 | 14/27节（51.85%） | 409项中393项独立推导，16项待核 | 第5.1节19组公式片段最终2页两遍通过；非全稿 | 第5.2节正定二次型及相关问题的证明与计算 |
 | 钱吉林《高等代数题解精粹》第2版 | 1/26节（3.85%） | 第1.1节16项；15项按原题完成，1题题设待核 | ctexbook兼容构建11页，两遍通过 | 回核题7原页，续第1.2节 |
 | 刘洪星《考研高等代数辅导》 | 第1章“多项式概念与相等”专题 | 4例/4例完成 | ctexbook兼容构建7页，两遍通过 | 续本章下一专题 |
 | 徐仲等《高等代数考研教案》第3版 | 第1章1.3.1数域判定 | 3例/3例完成 | ctexbook兼容构建6页，两遍通过；标题页溢出已修复 | 续1.3.2一元多项式概念 |
