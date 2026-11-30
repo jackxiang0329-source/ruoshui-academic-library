@@ -38,6 +38,8 @@
 
 | 解题书籍合订03（3本英文、1本中文译解） | Boju–Funar、Eves–Starke、Gilbert–Krusemeyer–Larson、陈湘能等 | [原文及分书索引](english-problem-solving-books-03/) · 中文译解与Dunkel题源关联，复审待开展 |
 
+| 分析学英文教材合订（六卷） | R. V. Gamkrelidze 主编；Elias M. Stein、Rami Shakarchi | [完整英文原件及分卷索引](english-analysis-textbooks-01/) · 中文重构待开始，列入最后处理队列 |
+
 [双语书目数据](catalog.json) · [翻译与出版规范](../docs/math-book-quality-standard.md)
 
 带 `.migration-pending` 的项目保留原来的出版验收门槛。各书编译方式与稿件状态见工程说明。MOOCULUS 历史 PDF 可从[原 Release](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/book-mooculus-calculus-zh-latest)下载，后续构建见[本仓库 Actions](https://github.com/jackxiang0329-source/ruoshui-math-analysis/actions)。
