@@ -4,7 +4,7 @@
 
 ## 常用入口
 
-- [全部书籍](books/) · 36 个书籍目录，34 个 LaTeX 主入口（含阶段性重构稿），2 册待重构 Markdown 原稿
+- [全部书籍](books/) · 36 个书籍目录，36 个 LaTeX 主入口（含阶段性重构稿），0 册仅以 Markdown 原稿为入口
 - [千题册 PDF（仓库现存版）](books/linear-algebra-1000/exercises.pdf) · [提示与要点 PDF（仓库现存版）](books/linear-algebra-1000/hints.pdf)
 - [题号索引](books/linear-algebra-1000/docs/exercises.csv) · [题族表](books/linear-algebra-1000/docs/families.csv) · [千题册审读记录](books/linear-algebra-1000/docs/review.md)
 - [历史录入与审校台账](tools/history.md)（原 README 原样保存；旧路径、断点及编译命令仅供追溯）
@@ -47,8 +47,8 @@
 | 高等代数解题方法（张贤科） | [zhang-xuke-algebra-problem-methods](books/zhang-xuke-algebra-problem-methods/) | [main.tex](books/zhang-xuke-algebra-problem-methods/main.tex) |
 | 高等代数解题法（赵礼峰） | [zhao-lifeng-algebra-problem-methods](books/zhao-lifeng-algebra-problem-methods/) | [main.tex](books/zhao-lifeng-algebra-problem-methods/main.tex)（第1、2章及3.1节阶段稿；[原稿](books/zhao-lifeng-algebra-problem-methods/source.md)保留） |
 | 高等代数题解精粹（钱吉林，第2版） | [qian-jilin-algebra-solutions](books/qian-jilin-algebra-solutions/) | [main.tex](books/qian-jilin-algebra-solutions/main.tex)（第1章第1节阶段稿；[原稿](books/qian-jilin-algebra-solutions/source.md)保留） |
-| 考研高等代数辅导——精选名校真题（刘洪星） | [liu-hongxing-algebra-exam-guide](books/liu-hongxing-algebra-exam-guide/) | [source.md](books/liu-hongxing-algebra-exam-guide/source.md)（原稿，待正文重构） |
-| 高等代数考研教案（北大第四版，第3版，徐仲等） | [xu-zhong-algebra-exam-lesson-plans](books/xu-zhong-algebra-exam-lesson-plans/) | [source.md](books/xu-zhong-algebra-exam-lesson-plans/source.md)（原稿，待正文重构） |
+| 考研高等代数辅导——精选名校真题（刘洪星） | [liu-hongxing-algebra-exam-guide](books/liu-hongxing-algebra-exam-guide/) | [main.tex](books/liu-hongxing-algebra-exam-guide/main.tex)（第1章多项式概念专题阶段稿；[原稿](books/liu-hongxing-algebra-exam-guide/source.md)保留） |
+| 高等代数考研教案（北大第四版，第3版，徐仲等） | [xu-zhong-algebra-exam-lesson-plans](books/xu-zhong-algebra-exam-lesson-plans/) | [main.tex](books/xu-zhong-algebra-exam-lesson-plans/main.tex)（第1章数域判定专题阶段稿；[原稿](books/xu-zhong-algebra-exam-lesson-plans/source.md)保留） |
 
 ## 编译
 
@@ -86,14 +86,14 @@ make zhang-check           # Zhang 挑战性习题专项验收
 | --- | ---: | --- |
 | 赵礼峰《高等代数解题法》 | 7/27（25.93%） | 主稿持续重构，下一断点第3.2节 |
 | 钱吉林《高等代数题解精粹》第2版 | 1/26（3.85%） | 主稿已建立，第1.1节16题复审；1题待原页核对 |
-| 刘洪星《考研高等代数辅导》 | 0节 | 保留原稿，待启动正文重构 |
-| 徐仲等《高等代数考研教案》第3版 | 0节 | 保留原稿，待启动正文重构 |
+| 刘洪星《考研高等代数辅导》 | 第1章1个专题 | 建立主稿，4例复审；其余专题待做 |
+| 徐仲等《高等代数考研教案》第3版 | 第1章1.3.1专题 | 建立主稿，3例复审；纠正1处OCR方向错误 |
 
 
 上轮记录（第2.1节历史基线）：赵礼峰《高等代数解题法》已完成第1章四节及第2.1节，原目录27个编号节中5/27=18.52%阶段性重构覆盖。累计42例78道编号习题共120项，116项按可见题意独立推导，4项缺损仅给条件性解答（1.1-3、1.3-7、1.4-4、2.1-8）；1.3-10求值位置及2.1-2小题标号待原页核验。本轮新增17例11道编号习题，习题含24个小问（单问题按1计），不重复累计小问。重点修复例2.1-5求和误写、例12乘积漏指标、例17递推下标、奇异参数公式，并保留习题8阶数矛盾。实际执行SymPy 33组独立精确验证（含小阶数代入与符号运算），全部通过；以本节10组代表性公式和中文说明用ctexbook执行XeLaTeX两遍，生成1页，日志无Overfull、Missing character、Undefined control sequence及TeX错误。实际测试不等于全稿或正式ElegantBook构建；本地kpsewhich未找到elegantbook.cls。正文提交 [37a991a](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/37a991a77e51f2b3e8697455526c75d7e7e094df)，下一断点2.2节矩阵行列式。原稿未改动，无重复归档。上轮台账撤销无可追溯执行证据的复算及编译表述，本次仅统计已实际运行的检查。
 
 
-新增四册高代考研教辅：全库36个目录，历史32册有部分数学核查记录；本批4册各抽核1题/例，累计36/36至少有局部数学核查，0册无任何数学核查记录。全书严格终审、正式 ElegantBook 编译及PDF逐页视觉验收尚无统一闭合证据，36册待确认；本批4册均未完成全书正文重构及正式 ElegantBook 全稿编译。赵礼峰、钱吉林两册已进入逐节重构，刘洪星、徐仲两册仍以 source.md 为入口待启动；逐题终审完成率不得用单题抽核冒充。以下32册记录为入库前历史基线。
+新增四册高代考研教辅：全库36个目录，历史32册有部分数学核查记录；本批4册各抽核1题/例，累计36/36至少有局部数学核查，0册无任何数学核查记录。全书严格终审、正式 ElegantBook 编译及PDF逐页视觉验收尚无统一闭合证据，36册待确认；本批4册均未完成全书正文重构及正式 ElegantBook 全稿编译；现已全部建立唯一 main.tex，原 source.md 均保留为底本。逐题终审完成率不得用局部专题抽核冒充。以下32册记录为入库前历史基线。
 
 按书籍目录计数（丘维声上下册合为一个目录；中文整理的外文原著仍按现有目录计），结合历史台账及主源码的校勘、精确复算、逐题复审记录：32/32个目录至少已有部分实质数学核查，尚未找到实质数学核查记录的目录数由1降为0。此口径包含局部数学核查，不意味着32册全书逐题终审；全册严格验收（原件、数学、正式编译、PDF逐页视觉核验）仍无统一闭合证据，待确认32册。历史成果不重复累加。
 
@@ -117,7 +117,7 @@ make zhang-check           # Zhang 挑战性习题专项验收
 - 刘洪星例5.26：实对称矩阵正交对角化后，单位向量的二次型为特征值以非负平方坐标作权重的加权平均，最大值为最大特征值；取等当且仅当单位向量属于最大特征值的特征子空间，原结论成立。
 - 徐仲等第1章例13：原“相同的根集”若指复根则不成立，取 $f_1=x^2,f_2=x,d=x$，$f=x(x+i)$ 另有根 $-i$。若限定实根，原证明中实部和虚部分离的论证成立；需核对原PDF的根域表述，后续重构明确实根限制。
 
-入库阶段完成MD入库、区段完整性校验和4处数学抽核；赵礼峰、钱吉林两册正文重构进度见上方最新推进，刘洪星、徐仲两册仍待逐节重构。四册均未完成正式 ElegantBook 全稿编译和 PDF 逐页视觉终验。四册均按中文考研教辅优先处理。不得将抽核计为全书终审完成。
+入库阶段完成MD入库、区段完整性校验和4处数学抽核；四册均已建立唯一 main.tex 并开始正文重构，具体进度见上方队列表。四册均未完成正式 ElegantBook 全稿编译和 PDF 逐页视觉终验。四册均按中文考研教辅优先处理。不得将抽核计为全书终审完成。
 
 ## 维护规范
 
