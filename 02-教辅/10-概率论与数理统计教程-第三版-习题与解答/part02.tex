@@ -1508,16 +1508,15 @@ P(10\le\chi^2_{20}\le30)
 
 5. 设 \(x_{1}, x_{2}, \cdots, x_{16}\) 是来自 \(N(\mu, \sigma^{2})\) 的样本，经计算 \(\bar{x} = 9, s^{2} = 5.32\) ，试求 \(P(|\bar{x} - \mu| < 0.6)\) .
 
-\textbf{复审解答：} 由正态样本定理，
+\textbf{复审解答：} 原题所给固定误差事件与Student枢轴的随机误差界不同。若求重复抽样下的固定误差概率，则
 \[
-T=\frac{\sqrt{16}(\bar X-\mu)}s\sim t(15).
+P_{\mu,\sigma}(|\bar X-\mu|<0.6)=2\Phi(2.4/\sigma)-1.
 \]
-已知 \(s^2=5.32\)，故
+总体标准差未知，仅凭观测到的 \(s^2=5.32\) 无法确定该概率。正态样本的 \(\bar X\) 与 \(S^2\) 独立，即便给定 \(S^2\) 的观测值，均值误差的条件分布仍依赖 \(\sigma\)。若改为随机半宽 \(cS\)，其中 \(c=0.6/\sqrt{5.32}\) 是预先固定的常数，则
 \[
-P(|\bar X-\mu|<0.6)
-=P\left(|T|<\frac{2.4}{\sqrt{5.32}}\right)
-=P(|T|<1.04053)\approx0.68543.
+P(|\bar X-\mu|<cS)=P(|t_{15}|<4c)\approx0.68543.
 \]
+此为随机区间的覆盖概率，不是原固定误差概率；原题究竟要求何种解释仍待核原件。
 
 6. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 是来自 \(N(\mu, 1)\) 的样本，试确定最大的常数 c，使得对任意的 \(\mu \geqslant 0\) ，有 \(P(|\bar{x}| < c) \leqslant \alpha\) .
 
@@ -1724,7 +1723,7 @@ T=\sum_{i=1}^nZ_i=-2\sum_{i=1}^n\ln F(X_i)\sim\chi^2(2n).
 \[
 \frac{(n-1)s_n^2}{\sigma^2}\sim\chi^2(n-1).
 \]
-记 \(\nu=n-1\)，要求 \(P(\chi^2_\nu\le1.5\nu)\ge0.95\)。数值计算得 \(\nu=25\) 时概率约0.94511，\(\nu=26\) 时约0.94828，\(\nu=27\) 时约0.95125。因此最小 \(\nu=27\)，样本容量最小为 \(n=28\)。
+记 \(\nu=n-1\)，要求 \(P(\chi^2_\nu\le1.5\nu)\ge0.95\)。逐一计算 \(\nu=1,\ldots,26\) 的卡方下尾概率；前25个均低于0.95，\(\nu=25\) 时约0.94828，而 \(\nu=26\) 时约0.95125。因此最小自由度为26，最小样本量为 \(n=27\)。
 
 21. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 独立同分布服从 \(N(\mu, \sigma^{2}), \overline{x} = \frac{1}{n} \sum_{i=1}^{n} x_{i}, s^{2} = \frac{1}{n-1} \sum_{i=1}^{n} (x_{i} - \overline{x})^{2}\) ，记 \(\xi = \frac{x_{1} - \overline{x}}{s}\) 。试找出 \(\xi\) 与 t 分布的联系（提示：作正交变换 \(y_{1} = \sqrt{n} \overline{x}\) ， \(y_{2} = \sqrt{\frac{n}{n-1}} (x_{1} - \overline{x}), y_{i} = \sum_{j=1}^{n} c_{ij} x_{j}, i = 3, 4, \cdots, n\) ）。
 
@@ -2179,39 +2178,15 @@ T=\left(\sum_iY_i,\sum_ix_iY_i,\sum_iY_i^2\right)
 
 \subsection*{内容概要}
 
-1. 统计中的参数常指以下几种情况
+设统计模型为 \(\{P_\theta:\theta\in\Theta\}\)，待估目标可为参数本身或其函数 \(g(\theta)\)。统计量 \(T_n=T_n(X_1,\ldots,X_n)\) 不含未知参数；其观测值为点估计值。点估计与区间估计应区分。
 
-- 分布中所含的未知参数 \(\theta\) 及其某个函数 \(g(\theta)\) ;
+若对每个 \(\theta\in\Theta\) 均有 \(E_\theta|T_n|<\infty\) 且 \(E_\theta T_n=g(\theta)\)，则称其为无偏估计。偏差为 \(b_\theta(T_n)=E_\theta T_n-g(\theta)\)。渐近无偏是指固定任意 \(\theta\)，当样本量 \(n\to\infty\) 时 \(E_\theta T_n\to g(\theta)\)，不是令参数 \(\theta\to\infty\)。相合性则要求 \(T_n\xrightarrow{P_\theta}g(\theta)\)，与渐近无偏不同。
 
-- 分布的各种特征数,如期望、方差、中位数等.
-
-参数 \(\theta\) 可能取值的范围 \(\Theta\) 称为参数空间.
-
-2. 参数估计的两种形式: 点估计与区间估计 参数的点估计是指: 对未知参数 \(\theta\) 选用一个统计量 \(\hat{\theta} = \hat{\theta}(x_{1}, x_{2}, \cdots, x_{n})\) 的取值作为 \(\theta\) 的估计值, \(\hat{\theta}\) 就是 \(\theta\) 的点估计(量), 简称估计. 好的点估计来自好的统计思想. 区间估计见 §6.6.
-
-3. 无偏性与可估参数 设 \(\hat{\theta} = \hat{\theta}(x_{1}, x_{2}, \cdots, x_{n})\) 是 \(\theta\) 的一个估计， \(\theta\) 的参数空间为 \(\Theta\) ，若对任意的 \(\theta \in \Theta\) ，有
-
-
-\begin{equation*}
-E (\hat {\theta}) = \theta ,
-\end{equation*}
-
-
-则称 \(\hat{\theta}\) 是 \(\theta\) 的无偏估计, 否则称为有偏估计.
-
-假如对任意 \(\theta \in \Theta\) ，有 \(\lim_{\theta \to \infty}E(\hat{\theta}) = \theta\) ，则称 \(\hat{\theta}\) 是 \(\theta\) 的渐近无偏估计.
-
-并不是所有的参数都存在无偏估计,当参数存在无偏估计时称该参数是可估的.
-
-4. 有效性 设 \(\hat{\theta}_1, \hat{\theta}_2\) 是 \(\theta\) 的两个无偏估计，如果对任意的 \(\theta \in \Theta\) 有
-
-
-\begin{equation*}
-\operatorname{Var} \left(\hat {\theta} _ {1}\right) \leqslant \operatorname{Var} \left(\hat {\theta} _ {2}\right),
-\end{equation*}
-
-
-且至少有一个 \(\theta \in \Theta\) 使得上述不等号严格成立，则称 \(\hat{\theta}_1\) 比 \(\hat{\theta}_2\) 有效.
+在二阶矩有限时，平方损失下的均方误差满足
+\[
+\operatorname{MSE}_\theta(T_n)=\operatorname{Var}_\theta(T_n)+b_\theta(T_n)^2.
+\]
+比较两个无偏估计时，可比较其方差；若一个估计在所有参数值方差均不大于另一个，且至少在一处严格小于，则前者在该比较意义下更有效。可无偏估计的目标称为可估目标；无偏估计存在不意味着其方差有限或为最小。
 
 \subsection*{习题与解答6.1}
 
@@ -2221,117 +2196,42 @@ E (\hat {\theta}) = \theta ,
 
 (2) \(\hat{\mu}_{2} = \frac{1}{3} x_{1} + \frac{1}{3} x_{2} + \frac{1}{3} x_{3}\) ; 
 
-(3) \(\hat{\mu}_{3} = \frac{1}{6} x_{1} + \frac{1}{6} x_{2} + \frac{2}{3} x_{3}\) . 
+(3) \(\hat{\mu}_{3} = \frac{1}{6} x_{1} + \frac{1}{6} x_{2} + \frac{2}{3} x_{3}\) .
 
-解 先求三个统计量的数学期望，
-
-
-\begin{equation*}
-E \left(\hat {\mu} _ {1}\right) = \frac {1}{2} E \left(x _ {1}\right) + \frac {1}{3} E \left(x _ {2}\right) + \frac {1}{6} E \left(x _ {3}\right) = \frac {1}{2} \mu + \frac {1}{3} \mu + \frac {1}{6} \mu = \mu ,
-\end{equation*}
-
-
-
-\begin{equation*}
-E \left(\hat {\mu} _ {2}\right) = \frac {1}{3} E \left(x _ {1}\right) + \frac {1}{3} E \left(x _ {2}\right) + \frac {1}{3} E \left(x _ {3}\right) = \frac {1}{3} \mu + \frac {1}{3} \mu + \frac {1}{3} \mu = \mu ,
-\end{equation*}
-
-
-
-\begin{equation*}
-E \left(\hat {\mu} _ {3}\right) = \frac {1}{6} E \left(x _ {1}\right) + \frac {1}{6} E \left(x _ {2}\right) + \frac {2}{3} E \left(x _ {3}\right) = \frac {1}{6} \mu + \frac {1}{6} \mu + \frac {2}{3} \mu = \mu .
-\end{equation*}
-
-
-这说明它们都是总体均值 \(\mu\) 的无偏估计，下面求它们的方差，不妨设总体的方差为 \(\sigma^2\) ，则
-
-
-\begin{equation*}
-\operatorname{Var} \left(\hat {\mu} _ {1}\right) = \frac {1}{4} \operatorname{Var} \left(x _ {1}\right) + \frac {1}{9} \operatorname{Var} \left(x _ {2}\right) + \frac {1}{3 6} \operatorname{Var} \left(x _ {3}\right) = \frac {1}{4} \sigma^ {2} + \frac {1}{9} \sigma^ {2} + \frac {1}{3 6} \sigma^ {2} = \frac {7}{1 8} \sigma^ {2},
-\end{equation*}
-
-
-
-\begin{equation*}
-\operatorname{Var} \left(\hat {\mu} _ {2}\right) = \frac {1}{9} \operatorname{Var} \left(x _ {1}\right) + \frac {1}{9} \operatorname{Var} \left(x _ {2}\right) + \frac {1}{9} \operatorname{Var} \left(x _ {3}\right) = \frac {1}{9} \sigma^ {2} + \frac {1}{9} \sigma^ {2} + \frac {1}{9} \sigma^ {2} = \frac {1}{3} \sigma^ {2},
-\end{equation*}
-
-
-
-\begin{equation*}
-\operatorname{Var} \left(\hat {\mu} _ {3}\right) = \frac {1}{3 6} \operatorname{Var} \left(x _ {1}\right) + \frac {1}{3 6} \operatorname{Var} \left(x _ {2}\right) + \frac {4}{9} \operatorname{Var} \left(x _ {3}\right) = \frac {1}{3 6} \sigma^ {2} + \frac {1}{3 6} \sigma^ {2} + \frac {4}{9} \sigma^ {2} = \frac {1}{2} \sigma^ {2},
-\end{equation*}
-
-
-不难看出 \(\operatorname{Var}(\hat{\mu}_2) < \operatorname{Var}(\hat{\mu}_1) < \operatorname{Var}(\hat{\mu}_3)\) ，从而 \(\hat{\mu}_3\) 的有效性最差.
-
-由此可猜测,当用样本的凸组合 \(\sum_{i=1}^{n}a_{i}x_{i}\) 估计总体均值时,样本均值 \(\bar{x}\) 是最有效的.
+\textbf{复审解答：} 设样本独立同分布，\(E X_i=\mu\)。三个权重之和均为1，故三个估计均无偏。若总体方差为有限的 \(\sigma^2\)，由独立性，
+\[
+\operatorname{Var}\Big(\sum_i a_iX_i\Big)=\sigma^2\sum_i a_i^2.
+\]
+三者方差依次为 \(7\sigma^2/18,\ \sigma^2/3,\ \sigma^2/2\)。当 \(\sigma^2>0\) 时，第三个最差、第二个最好；若 \(\sigma^2=0\)，三者等效。一般地，\(\sum_i a_i=1\) 时，Cauchy--Schwarz不等式给 \(\sum_i a_i^2\ge1/n\)，等号仅当所有权重均为 \(1/n\)，因此样本均值在此线性无偏估计类中方差最小。
 
 2. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 是来自 \(Exp(\lambda)\) 的样本，已知 \(\bar{x}\) 为 \(1/\lambda\) 的无偏估计，试说明 \(1/\bar{x}\) 是否为 \(\lambda\) 的无偏估计.
 
-解 因为 \(x_{1}, x_{2}, \cdots, x_{n}\) i. i. d. \textasciitilde{} Exp( \(\lambda\) ), 所以 \(y = \sum_{i=1}^{n} x_{i} \sim Ga(n, \lambda)\) , 相应的密度函数为
-
-
-\begin{equation*}
-p (y; n, \lambda) = \frac {\lambda^ {n}}{\Gamma (n)} y ^ {n - 1} \mathrm{e} ^ {- \lambda y}, \quad y > 0,
-\end{equation*}
-
-
-于是
-
-
-\begin{equation*}
-\begin{array}{r l} E (1 / y) & = \int_ {0} ^ {\infty} \frac {\lambda^ {n}}{\Gamma (n)} y ^ {n - 2} \mathrm{e} ^ {- \lambda y} \mathrm{d} y \\ & = \frac {\lambda}{n - 1} \int_ {0} ^ {\infty} \frac {\lambda^ {n - 1}}{\Gamma (n - 1)} y ^ {n - 2} \mathrm{e} ^ {- \lambda y} \mathrm{d} y = \frac {\lambda}{n - 1}, \end{array}
-\end{equation*}
-
-
-所以, \(E(1/\overline{x})=\frac{n\lambda}{n-1}\) . 即 \(1/\overline{x}\) 不是 \(\lambda\) 的无偏估计,但它是 \(\lambda\) 的渐近无偏估计,经修偏, \(\frac{n-1}{n\bar{x}}\) 是 \(\lambda\) 的无偏估计.
+\textbf{复审解答：} 采用速率参数 \(\lambda>0\)。令 \(S=\sum_i X_i\sim Ga(n,\lambda)\)。当 \(n>1\)，
+\[
+E_\lambda(S^{-1})
+=\frac{\lambda^n}{\Gamma(n)}
+\int_0^\infty s^{n-2}e^{-\lambda s}\,ds
+=\frac{\lambda}{n-1}.
+\]
+所以 \(E_\lambda(1/\bar X)=n\lambda/(n-1)>\lambda\)。当 \(n=1\) 时，该积分在0处发散，期望为正无穷，亦不无偏。对于 \(n\ge2\)，修偏估计 \((n-1)/S\) 无偏，而 \(1/\bar X\) 渐近无偏；由大数定律及连续映射定理，后者也依概率收敛到 \(\lambda\)。
 
 3. 设 \(\hat{\theta}\) 是参数 \(\theta\) 的无偏估计，且有 \(\mathrm{Var}(\hat{\theta}) > 0\) ，试证 \((\hat{\theta})^{2}\) 不是 \(\theta^{2}\) 的无偏估计.
 
-证 由方差的定义可知, \(\mathrm{Var}(\hat{\theta})=E(\hat{\theta}^{2})-(E(\hat{\theta}))^{2}>0.\) 由于 \(\hat{\theta}\) 是参数 \(\theta\) 的无偏
-
-估计, 即 \(E(\hat{\theta}) = \theta\) , 因而
-
-
-\begin{equation*}
-E (\hat {\theta} ^ {2}) = \operatorname{Var} (\hat {\theta}) + (E (\hat {\theta})) ^ {2} = \operatorname{Var} (\hat {\theta}) + \theta^ {2} > \theta^ {2},
-\end{equation*}
-
-
-所以 \((\hat{\theta})^{2}\) 不是 \(\theta^{2}\) 的无偏估计.
+\textbf{复审解答：} 由无偏性及方差恒等式，
+\[
+E_\theta(\hat\theta^2)
+=\operatorname{Var}_\theta(\hat\theta)+\theta^2.
+\]
+若方差在至少一个参数值严格为正，则该参数值的二阶矩不等于 \(\theta^2\)，故平方不是无偏估计。若二阶矩无限，亦不满足有限期望的无偏性定义。
 
 4. 设总体 \(X \sim N(\mu, \sigma^{2})\) , \(x_{1}, x_{2}, \cdots, x_{n}\) 是来自该总体的一个样本. 试确定常数 c 使 \(c \sum_{i=1}^{n-1} (x_{i+1} - x_{i})^{2}\) 为 \(\sigma^{2}\) 的无偏估计.
 
-解 由于总体 \(X \sim N(\mu, \sigma^2)\) , 这给出
-
-
-\begin{equation*}
-E \left(x _ {t} ^ {2}\right) = \sigma^ {2} + \mu^ {2},
-\end{equation*}
-
-
-
-\begin{equation*}
-E \left(x _ {i} x _ {i - 1}\right) = E \left(x _ {i}\right) E \left(x _ {i - 1}\right) = \mu^ {2}, \quad i = 1, 2, \dots , n.
-\end{equation*}
-
-
-于是
-
-
-\begin{equation*}
-\begin{array}{r l} E \left(\sum_ {i = 1} ^ {n - 1} \left(x _ {i + 1} - x _ {i}\right) ^ {2}\right) & = E \left(x _ {1} ^ {2} + 2 x _ {2} ^ {2} + \dots + 2 x _ {n - 1} ^ {2} + x _ {n} ^ {2} - 2 x _ {1} x _ {2} - \dots - 2 x _ {n - 1} x _ {n}\right) \\ & = [ 2 (n - 1) (\sigma^ {2} + \mu^ {2}) - 2 (n - 1) \mu^ {2} ] = 2 (n - 1) \sigma^ {2}. \end{array}
-\end{equation*}
-
-
-若要使 \(c\sum_{i = 1}^{n - 1}\left(x_{i + 1} - x_i\right)^2\) 为 \(\sigma^2\) 的无偏估计，即 \(cE\Big(\sum_{i = 1}^{n - 1}\left(x_{i + 1} - x_i\right)^2\Big) = \sigma^2\) ，这给出
-
-
-\begin{equation*}
-c = \frac {1}{2 (n - 1)}.
-\end{equation*}
-
+\textbf{复审解答：} 假定 \(n\ge2\) 且 \(\sigma^2>0\)。相邻独立观测的差均值为0，方差为 \(2\sigma^2\)，因此
+\[
+E\left[c\sum_{i=1}^{n-1}(X_{i+1}-X_i)^2\right]
+=2c(n-1)\sigma^2.
+\]
+令其等于 \(\sigma^2\) 得 \(c=1/[2(n-1)]\)。相邻差之间通常不独立，但此处只利用期望线性性，无需假设各差独立；事实上结论对任意有有限方差的独立同分布样本成立。
 
 5. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 是来自下列总体的样本.
 
@@ -2343,235 +2243,75 @@ P (x, \theta) = \left\{ \begin{array}{l l} 1, & \theta - \frac {1}{2} \leqslant 
 
 证明样本均值 \(\overline{x}\) 及 \(\frac{1}{2} (x_{(1)} + x_{(n)})\) 都是 \(\theta\) 的无偏估计，问何者更有效？
 
-解 由总体 \(X \sim U\left(\theta - \frac{1}{2}, \theta + \frac{1}{2}\right)\) , 得 \(E(X) = \theta, \operatorname{Var}(X) = \frac{1}{12}\) , 因而 \(E(\overline{x}) = \theta\) , 这首先说明样本均值 \(\hat{\theta}_{1} = \overline{x}\) 是 \(\theta\) 的无偏估计, 且 \(\operatorname{Var}(\hat{\theta}_{1}) = \frac{1}{12n}\) .
-
-为求 \(\hat{\theta}_2 = \frac{1}{2} (x_{(1)} + x_{(n)})\) 的均值与方差，注意到 \(Y = X - \left(\theta -\frac{1}{2}\right)\sim U(0,1)\) ，令
-
-
-\begin{equation*}
-y _ {i} = x _ {i} - \left(\theta - \frac {1}{2}\right), \quad i = 1, 2, \dots , n,
-\end{equation*}
-
-
-则
-
-
-\begin{equation*}
-\hat {\theta} _ {2} = \frac {1}{2} (x _ {(1)} + x _ {(n)}) = \frac {1}{2} (y _ {(1)} + y _ {(n)}) + \theta - \frac {1}{2}.
-\end{equation*}
-
-
-由于 \(y_{(i)} \sim Be(i, n - i + 1)\) ，故 \(E(y_{(1)}) = \frac{1}{n + 1}, E(y_{(n)}) = \frac{n}{n + 1}\) ，从而
-
-
-\begin{equation*}
-E (\hat {\theta} _ {2}) = \frac {1}{2} E (y _ {(1)} + y _ {(n)}) + \theta - \frac {1}{2} = \theta .
-\end{equation*}
-
-
-这就证明了 \(\frac{1}{2} (x_{(1)} + x_{(n)})\) 是 \(\theta\) 的无偏估计. 又注意到（参见第五章5.3节习题33）
-
-
-\begin{equation*}
-y _ {(n)} - y _ {(1)} \sim B e (n - 1, 2),
-\end{equation*}
-
-
-所以
-
-
-\begin{equation*}
-\operatorname{Var} \left(y _ {(1)}\right) = \operatorname{Var} \left(y _ {(n)}\right) = \frac {n}{(n + 1) ^ {2} (n + 2)},
-\end{equation*}
-
-
-
-\begin{equation*}
-\operatorname{Var} \left(y _ {(n)} - y _ {(1)}\right) = \frac {2 (n - 1)}{(n + 1) ^ {2} (n + 2)},
-\end{equation*}
-
-
-从而
-
-
-\begin{equation*}
-\begin{array}{r l} \operatorname{Cov} (y _ {(1)}, y _ {(n)}) & = \frac {1}{2} [ \operatorname{Var} (y _ {(n)}) + \operatorname{Var} (y _ {(1)}) - \operatorname{Var} (y _ {(n)} - y _ {(1)}) ] \\ & = \frac {1}{(n + 1) ^ {2} (n + 2)}. \end{array}
-\end{equation*}
-
-
-于是
-
-
-\begin{equation*}
-\begin{array}{r l} \operatorname{Var} \left(\frac {1}{2} (x _ {(1)} + x _ {(n)})\right) & = \frac {1}{4} \left[ \operatorname{Var} (y _ {(1)}) + \operatorname{Var} (y _ {(n)}) + 2 \operatorname{Cov} (y _ {(1)}, y _ {(n)}) \right] \\ & = \frac {1}{4} \left[ \frac {2 n}{(n + 1) ^ {2} (n + 2)} + \frac {2}{(n + 1) ^ {2} (n + 2)} \right] \\ & = \frac {1}{2 (n + 1) (n + 2)}. \end{array}
-\end{equation*}
-
-
-在 \(n > 2\) 时， \(\frac{1}{12n} >\frac{1}{2(n + 1)(n + 2)}.\) 这说明作为 \(\theta\) 的无偏估计，在 \(n > 2\) 时， \(\frac{1}{2} (x_{(1)} + x_{(n)})\) 比样本均值 \(\overline{x}\) 有效.
-
-事实上，这里 \((x_{(1)}, x_{(n)})\) 是充分统计量，这与充分性原则是一致的.
+\textbf{复审解答：} 将观测平移为 \(Y_i=X_i-\theta+1/2\sim U(0,1)\)。样本均值无偏，方差为 \(1/(12n)\)。由均匀次序统计量，
+\[
+E Y_{(1)}=\frac1{n+1},\qquad E Y_{(n)}=\frac n{n+1},
+\]
+故中程 \(M=(X_{(1)}+X_{(n)})/2\) 亦无偏。对 \(n\ge2\)，两个极值的联合密度为 \(n(n-1)(v-u)^{n-2}\)（\(0<u<v<1\)），积分得到 \(E[Y_{(1)}Y_{(n)}]=1/(n+2)\)，故协方差为 \(1/[(n+1)^2(n+2)]\)。两个极值各自方差为 \(n/[(n+1)^2(n+2)]\)，于是
+\[
+\operatorname{Var}(M)=\frac1{2(n+1)(n+2)}.
+\]
+与 \(1/(12n)\) 比较，因 \((n+1)(n+2)-6n=(n-1)(n-2)\)，当 \(n>2\) 时中程更有效；\(n=1,2\) 时两估计逐点相同。联合密度的推导仅用于 \(n\ge2\)，不将退化的 \(n=1\) 极值对当成二维连续变量。
 
 6. 设 \(x_{1}, x_{2}, x_{3}\) 服从均匀分布 \(U(0, \theta)\) ，试证 \(\frac{4}{3} x_{(3)}\) 及 \(4x_{(1)}\) 都是 \(\theta\) 的无偏估计，哪个更有效？
 
-证 由 \(X \sim U(0, \theta)\) 可知 \(x_{(1)}, x_{(3)}\) 的密度函数分别为
-
-
-\begin{equation*}
-f _ {1} (x) = 3 \cdot \left(\frac {\theta - x}{\theta}\right) ^ {2} \cdot \frac {1}{\theta} = \frac {3}{\theta^ {3}} (\theta - x) ^ {2}, \quad 0 <   x <   \theta ,
-\end{equation*}
-
-
-
-\begin{equation*}
-f _ {3} (x) = 3 \cdot \left(\frac {x}{\theta}\right) ^ {2} \frac {1}{\theta} = \frac {3}{\theta^ {3}} x ^ {2}, \quad 0 <   x <   \theta ,
-\end{equation*}
-
-
-从而
-
-
-\begin{equation*}
-E (x _ {(1)}) = \frac {3}{\theta^ {3}} \int_ {0} ^ {\theta} x (\theta - x) ^ {2} \mathrm{d} x = \frac {\theta}{4}, \quad E (x _ {(3)}) = \frac {3}{\theta^ {3}} \int_ {0} ^ {\theta} x ^ {3} \mathrm{d} x = \frac {3}{4} \theta ,
-\end{equation*}
-
-
-故，由 \(E(4x_{(1)}) = \theta ,E\left(\frac{4}{3} x_{(3)}\right) = \theta\) 知两者均为 \(\theta\) 的无偏估计.
-
-又可算得
-
-
-\begin{equation*}
-E \left(x _ {(1)} ^ {2}\right) = \frac {1}{1 0} \theta^ {2}, \quad E \left(x _ {(3)} ^ {2}\right) = \frac {3}{5} \theta^ {2},
-\end{equation*}
-
-
-从而
-
-
-\begin{equation*}
-\operatorname{Var} \left(4 x _ {(1)}\right) = \frac {3}{5} \theta^ {2}, \quad \operatorname{Var} \left(\frac {4}{3} x _ {(3)}\right) = \frac {\theta^ {2}}{1 5}.
-\end{equation*}
-
-
-故 \(\operatorname{Var}\left(\frac{4}{3} x_{(3)}\right) < \operatorname{Var}(4x_{(1)})\) ，即 \(\frac{4}{3} x_{(3)}\) 更有效.
-
-事实上,这里 \(x_{(3)}\) 是充分统计量,这个结果与充分性原则是一致的.
+\textbf{复审解答：} 在独立同分布及 \(\theta>0\) 下，\(X_{(1)}/\theta\sim Be(1,3)\)，\(X_{(3)}/\theta\sim Be(3,1)\)。Beta均值分别为 \(1/4,3/4\)，方差均为 \(3/80\)，故 \(4X_{(1)}\) 与 \(4X_{(3)}/3\) 都无偏，而且
+\[
+\operatorname{Var}(4X_{(1)})=\frac35\theta^2,\quad
+\operatorname{Var}(4X_{(3)}/3)=\frac1{15}\theta^2.
+\]
+因此基于最大值的估计方差仅为基于最小值的九分之一。
 
 7. 设从均值为 \(\mu\) ，方差为 \(\sigma^2 > 0\) 的总体中分别抽取容量为 \(n_1\) 和 \(n_2\) 的两独立样本， \(\overline{x}_1\) 和 \(\overline{x}_2\) 分别是这两个样本的均值。试证，对于任意常数 \(a, b (a + b = 1)\) ， \(Y = a\overline{x}_1 + b\overline{x}_2\) 都是 \(\mu\) 的无偏估计，并确定常数 \(a, b\) 使 \(\operatorname{Var}(Y)\) 达到最小。
 
-证 由于 \(\overline{x}_1\) 和 \(\overline{x}_2\) 是容量分别为 \(n_1\) 和 \(n_2\) 的两独立样本的均值，故
-
-
-\begin{equation*}
-E \left(\bar {x} _ {1}\right) = \mu , \quad E \left(\bar {x} _ {2}\right) = \mu , \quad \operatorname{Var} \left(\bar {x} _ {1}\right) = \frac {\sigma^ {2}}{n _ {1}}, \quad \operatorname{Var} \left(\bar {x} _ {2}\right) = \frac {\sigma^ {2}}{n _ {2}}.
-\end{equation*}
-
-
-因而
-
-
-\begin{equation*}
-E (Y) = E \left(a \bar {x} _ {1} + b \bar {x} _ {2}\right) = a E \left(\bar {x} _ {1}\right) + b E \left(\bar {x} _ {2}\right) = a \mu + b \mu = (a + b) \mu = \mu ,
-\end{equation*}
-
-
-这证明了 \(Y = a \overline{x}_{1} + b \overline{x}_{2}\) 是 \(\mu\) 的无偏估计.
-
-又由 \(a + b = 1\) 知， \(Y = a\overline{x}_1 + b\overline{x}_2 = a\overline{x}_1 + (1 - a)\overline{x}_2\) ，从而
-
-
-\begin{equation*}
-\operatorname{Var} (Y) = \frac {a ^ {2} \sigma^ {2}}{n _ {1}} + \frac {(1 - a) ^ {2} \sigma^ {2}}{n _ {2}} = \sigma^ {2} \left[ \left(\frac {1}{n _ {1}} + \frac {1}{n _ {2}}\right) a ^ {2} - \frac {2}{n _ {2}} a + \frac {1}{n _ {2}} \right],
-\end{equation*}
-
-
-由求导知, 当 \(a = \frac{1/n_{2}}{1/n_{1} + 1/n_{2}} = \frac{n_{1}}{n_{1} + n_{2}}\) 时, \(\operatorname{Var}(Y)\) 达到最小, 此时 \(b = \frac{n_{2}}{n_{1} + n_{2}}\) .
-
-这个结果表明, 来自同一总体的两个容量为 \(n_{1}\) 和 \(n_{2}\) 的样本的合样本 (样本量为 \(n_{1} + n_{2}\) ) 的均值 \(\overline{\bar{x}} = \frac{n_{1}\overline{x}_{1} + n_{2}\overline{x}_{2}}{n_{1} + n_{2}}\) 是线性无偏估计类 \(U = \left\{ a\overline{x}_{1} + (1 - a)\overline{x}_{2} \right\}\) 中方差最小的.
+\textbf{复审解答：} 两个样本均值独立，且均值均为 \(\mu\)，故 \(E Y=(a+b)\mu=\mu\)。将 \(b=1-a\) 代入并配方，
+\[
+\begin{aligned}
+\operatorname{Var}(Y)
+&=\sigma^2\left(\frac{a^2}{n_1}+\frac{(1-a)^2}{n_2}\right)\\
+&=\frac{\sigma^2}{n_1+n_2}
++\sigma^2\frac{n_1+n_2}{n_1n_2}
+ \left(a-\frac{n_1}{n_1+n_2}\right)^2.
+\end{aligned}
+\]
+在 \(n_i\ge1,\sigma^2>0\) 下，唯一最优权重为 \(a=n_1/(n_1+n_2),b=n_2/(n_1+n_2)\)，即合并样本均值。
 
 8. 设总体 X 的均值为 \(\mu\) ，方差为 \(\sigma^{2}, x_{1}, x_{2}, \cdots, x_{n}\) 是来自该总体的一个样本， \(T(x_{1}, x_{2}, \cdots, x_{n})\) 为 \(\mu\) 的任一线性无偏估计量。证明： \(\bar{x}\) 与 T 的相关系数为 \(\sqrt{\operatorname{Var}(\bar{x}) / \operatorname{Var}(T)}\) 。
 
-证 由于 \(T(x_{1},x_{2},\dots ,x_{n})\) 为 \(\mu\) 的线性无偏估计量，故 \(T(x_{1},x_{2},\dots ,x_{n}) = l_{1}x_{1} + l_{2}x_{2} + \dots +l_{n}x_{n}\) ，其中 \(\sum_{i = 1}^{n}l_{i} = 1.\) 于是
-
-
-\begin{equation*}
-\operatorname{Cov} (T, \bar {x}) = \sum_ {i = 1} ^ {n} \frac {l _ {i}}{n} \operatorname{Var} \left(x _ {i}\right) = \frac {\sigma^ {2}}{n},
-\end{equation*}
-
-
-而 \(\operatorname{Var}(\overline{x}) = \frac{\sigma^2}{n}\) , 故有 \(\operatorname{Cov}(T, \overline{x}) = \operatorname{Var}(\overline{x})\) , 从而
-
-
-\begin{equation*}
-\operatorname{Corr} (T, \overline {{{x}}}) = \frac {\operatorname{Cov} (T , \overline {{{x}}})}{\sqrt {\operatorname{Var} (\overline {{{x}}}) \operatorname{Var} (T)}} = \frac {\operatorname{Var} (\overline {{{x}}})}{\sqrt {\operatorname{Var} (\overline {{{x}}}) \operatorname{Var} (T)}} = \sqrt {\operatorname{Var} (\overline {{{x}}}) / \operatorname{Var} (T)}.
-\end{equation*}
-
+\textbf{复审解答：} 写 \(T=\sum_i l_iX_i\)，其中 \(\sum_i l_i=1\)。由独立性，
+\[
+\operatorname{Cov}(T,\bar X)=\frac{\sigma^2}{n}\sum_i l_i
+=\operatorname{Var}(\bar X).
+\]
+当 \(0<\sigma^2<\infty\) 时，两估计的方差均正，故
+\[
+\operatorname{Corr}(T,\bar X)
+=\sqrt{\frac{\operatorname{Var}(\bar X)}
+{\operatorname{Var}(T)}}.
+\]
+由 Cauchy--Schwarz 不等式，此值不超过1，等号当且仅当所有权重相等。若 \(\sigma^2=0\)，相关系数没有定义，题设需补正方差条件。
 
 9. 设有 k 台仪器, 已知用第 i 台仪器测量的标准差为 \(\sigma_{i} (i = 1, 2, \cdots, k)\) . 用这些仪器独立地对某一物理量 \(\theta\) 各观察一次, 分别得到 \(x_{1}, x_{2}, \cdots, x_{k}\) , 设仪器都没有系统偏差. 问 \(a_{1}, a_{2}, \cdots, a_{k}\) 应取何值, 方能使 \(\hat{\theta} = \sum_{i=1}^{k} a_{i} x_{i}\) 成为 \(\theta\) 的无偏估计, 且方差达到最小?
 
-解 若要使 \(\hat{\theta} = \sum_{i=1}^{k} a_i x_i\) 为 \(\theta\) 的无偏估计，即
-
-
-\begin{equation*}
-E (\hat {\theta}) = E \left(\sum_ {i = 1} ^ {k} a _ {i} x _ {i}\right) = a _ {1} \theta + a _ {2} \theta + \dots + a _ {k} \theta = \theta \sum_ {i = 1} ^ {k} a _ {i} = \theta ,
-\end{equation*}
-
-
-则必须有 \(\sum_{i=1}^{k} a_i = 1\) ，此时，
-
-
-\begin{equation*}
-\operatorname{Var} (\hat {\theta}) = \operatorname{Var} \left(\sum_ {i = 1} ^ {k} a _ {i} x _ {i}\right) = a _ {1} ^ {2} \sigma_ {1} ^ {2} + a _ {2} ^ {2} \sigma_ {2} ^ {2} + \dots + a _ {k} ^ {2} \sigma_ {k} ^ {2}.
-\end{equation*}
-
-
-因此，问题转化为在 \(\sum_{i = 1}^{k}a_{i} = 1\) 的条件下，求 \(\sum_{i = 1}^{k}a_{i}^{2}\sigma_{i}^{2}\) 的极小值.令
-
-
-\begin{equation*}
-f \left(a _ {1}, a _ {2}, \dots , a _ {k}\right) = \sum_ {i = 1} ^ {k} a _ {i} ^ {2} \sigma_ {i} ^ {2} - \lambda \left(\sum_ {i = 1} ^ {k} a _ {i} - 1\right),
-\end{equation*}
-
-
-由
-
-
-\begin{equation*}
-\frac {\partial f}{\partial a _ {i}} = 0, \quad i = 1, 2, \dots , k \quad \text {和} \quad \frac {\partial f}{\partial \lambda} = 0,
-\end{equation*}
-
-
-得到
-
-
-\begin{equation*}
-\left\{ \begin{array}{l} 2 a _ {i} \sigma_ {i} ^ {2} - \lambda = 0, \\ \sum_ {i = 1} ^ {k} a _ {i} = 1, \end{array} \right.\tag{①}
-\end{equation*}
-
-
-② 
-
-从 ① 中可以得到 \(a_{i} = \frac{\lambda}{2\sigma_{i}^{2}}\) ，代入 ② 中，解出 \(\lambda = \left(\sum_{i=1}^{k} \frac{1}{2\sigma_{i}^{2}}\right)^{-1}\) ，从而
-
-
-\begin{equation*}
-a _ {i} = \frac {1}{\sigma_ {i} ^ {2}} / \sum_ {j = 1} ^ {k} \frac {1}{\sigma_ {j} ^ {2}}, \quad i = 1, 2, \dots , k.
-\end{equation*}
-
-
-各 \(\frac{1}{\sigma_j^2}\) 可视作仪器精度，这表明各观测值以精度为权重是最好的，若精度都一样，则等权重最优.
+\textbf{复审解答：} 无偏要求 \(\sum_i a_i=1\)，独立性给方差 \(\sum_i a_i^2\sigma_i^2\)。若所有 \(\sigma_i>0\)，由 Cauchy--Schwarz，
+\[
+1=\left(\sum_i a_i\sigma_i\,\sigma_i^{-1}\right)^2
+\le\left(\sum_i a_i^2\sigma_i^2\right)\sum_i\sigma_i^{-2}.
+\]
+等号当且仅当 \(a_i\sigma_i\) 与 \(\sigma_i^{-1}\) 成同一比例，故唯一最优解为
+\[
+a_i=\frac{\sigma_i^{-2}}{\sum_j\sigma_j^{-2}},\qquad
+\operatorname{Var}_{\min}=\left(\sum_j\sigma_j^{-2}\right)^{-1}.
+\]
+若某台仪器方差为0，它的观测几乎必然等于 \(\theta\)，可只给零方差仪器分配总和为1的权重，最小方差为0；此时不得直接使用逆方差公式。
 
 10. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 是来自 \(N(\theta, 1)\) 的样本，证明 \(g(\theta) = |\theta|\) 没有无偏估计（提示：利用 \(g(\theta)\) 在 \(\theta = 0\) 处不可导）.
 
-证 （反证法）假设 \(T(x_{1},x_{2},\cdots,x_{n})\) 为 \(g(\theta)\) 的无偏估计，则
-
-
-\begin{equation*}
-\left(\frac {1}{\sqrt {2 \pi}}\right) ^ {n} \int_ {- \infty} ^ {\infty} T \left(x _ {1}, x _ {2}, \dots , x _ {n}\right) \exp \left\{- \sum_ {i = 1} ^ {n} \frac {\left(x _ {i} - \theta\right) ^ {2}}{2} \right\} d x _ {1} d x _ {2} \dots d x _ {n} = | \theta |.
-\end{equation*}
-
-
-由上式可知,等式的左边关于 \(\theta\) 处处可导,而等式的右边在 \(\theta = 0\) 处不存在导数.因此,假设不成立,即 \(g(\theta) = |\theta|\) 没有无偏估计.
+\textbf{复审解答：} 反证。若存在无偏估计 \(T\)，则对每个实数 \(\theta\)，有 \(E_\theta|T|<\infty\) 及 \(E_\theta T=|\theta|\)。记 \(S=\sum_iX_i\)，以 \(\theta=0\) 下的概率为基准，
+\[
+E_\theta T=e^{-n\theta^2/2}E_0(Te^{\theta S}).
+\]
+需要证明可在积分内求导，而非直接断言。任取 \(\delta>0\)，对于 \(|\theta|\le\delta\)，有 \(|S|e^{\theta S}\le C_\delta(e^{2\delta S}+e^{-2\delta S})\)，其中 \(C_\delta\) 是有限常数。右端乘以 \(|T|\) 后的期望有限，因为 \(E_{\pm2\delta}|T|<\infty\)。支配收敛定理保证 \(E_0(Te^{\theta S})\) 在0可导，外部指数因子也可导。于是 \(E_\theta T\) 在0可导，与 \(|\theta|\) 在0不可导矛盾。故不存在对全实参数空间无偏的估计。
 
 11. 设总体 X 服从正态分布 \(N(\mu, \sigma^{2})\) , \(x_{1}, x_{2}, \cdots, x_{n}\) 为来自总体 X 的样本，为了得到标准差 \(\sigma\) 的估计量，考虑统计量
 
@@ -2589,91 +2329,53 @@ y _ {2} = \frac {1}{n (n - 1)} \sum_ {i = 1} ^ {n} \sum_ {j = 1} ^ {n} | x _ {i}
 
 求常数 \(C_1\) 与 \(C_2\) , 使得 \(C_1y_1\) 与 \(C_2y_2\) 都是 \(\sigma\) 的无偏估计.
 
-解 由期望的公式及对称性,我们只需要求出 \(E(\left|x_{1}-\bar{x}\right|)\) 和 \(E(\left|x_{1}-x_{2}\right|)\) 即可.注意到 \(x_{1} - \overline{x}\sim N(0,\frac{n - 1}{n}\sigma^{2})\) 和 \(x_{1} - x_{2}\sim N(0,2\sigma^{2})\) ，我们只需要求出如下期望即可完成本题：设 \(\gamma \sim N(0,\sigma^2)\) ，则
-
-
-\begin{equation*}
-E (\mid y \mid) = 2 \int_ {0} ^ {\infty} \frac {1}{\sqrt {2 \pi} \sigma} y \mathrm{e} ^ {- \frac {y ^ {2}}{2 \sigma^ {2}}} \mathrm{d} y = \int_ {0} ^ {\infty} \frac {1}{\sqrt {2 \pi} \sigma} \mathrm{e} ^ {- \frac {z}{2 \sigma^ {2}}} \mathrm{d} z = \int_ {0} ^ {\infty} \frac {\sqrt {2} \sigma}{\sqrt {\pi}} \mathrm{e} ^ {- t} \mathrm{d} t = \frac {\sqrt {2} \sigma}{\sqrt {\pi}},
-\end{equation*}
-
-
-于是有 \(E(\left|x_{1} - \overline{x}\right|) = \sqrt{\frac{n - 1}{n}}\frac{\sqrt{2}\sigma}{\sqrt{\pi}}\) 和 \(E(\left|x_{1} - x_{2}\right|) = \frac{2\sigma}{\sqrt{\pi}}\) ，从而给出 \(C_1 = \sqrt{\frac{n\pi}{2(n - 1)}}\) \(C_2 = \frac{\sqrt{\pi}}{2}.\) 
+\textbf{复审解答：} 若 \(Z\sim N(0,\tau^2)\)，直接积分得 \(E|Z|=\tau\sqrt{2/\pi}\)。由
+\[
+\operatorname{Var}(X_i-\bar X)=\frac{n-1}{n}\sigma^2,
+\qquad \operatorname{Var}(X_i-X_j)=2\sigma^2\quad(i\ne j),
+\]
+且这些差均为零均值正态变量，利用期望线性性，
+\[
+E Y_1=\sigma\sqrt{\frac{2(n-1)}{n\pi}},\qquad
+E Y_2=\frac{2\sigma}{\sqrt\pi}.
+\]
+第二式中对角项为0，非对角项恰有 \(n(n-1)\) 个。因此 \(C_1=\sqrt{n\pi/[2(n-1)]}\)，\(C_2=\sqrt\pi/2\)。不要求各绝对差独立。
 
 \subsection*{补充习题及解答}
 
 12. 设分别自总体 \(N(\mu_1, \sigma^2)\) 和 \(N(\mu_2, \sigma^2)\) 中抽取容量为 \(n_1\) 和 \(n_2\) 的两独立样本，其样本方差分别为 \(s_1^2, s_2^2\) . 试证，对于任意常数 \(a, b (a + b = 1), Z = as_1^2 + bs_2^2\) 都是 \(\sigma^2\) 的无偏估计，并确定常数 \(a, b\) 使 \(\operatorname{Var}(Z)\) 达到最小.
 
-解 由已知条件有
-
-
-\begin{equation*}
-\frac {(n _ {1} - 1) s _ {1} ^ {2}}{\sigma^ {2}} \sim \chi^ {2} (n _ {1} - 1), \quad \frac {(n _ {2} - 1) s _ {2} ^ {2}}{\sigma^ {2}} \sim \chi^ {2} (n _ {2} - 1),
-\end{equation*}
-
-
-且 \(s_1^2, s_2^2\) 独立. 于是 \(E(s_1^2) = E(s_2^2) = \sigma^2\) , 故
-
-
-\begin{equation*}
-E (Z) = E \left(a s _ {1} ^ {2} + b s _ {2} ^ {2}\right) = a E \left(s _ {1} ^ {2}\right) + b E \left(s _ {2} ^ {2}\right) = a \sigma^ {2} + b \sigma^ {2} = (a + b) \sigma^ {2} = \sigma^ {2},
-\end{equation*}
-
-
-这证明了 \(Z = as_{1}^{2} + bs_{2}^{2}\) 是 \(\sigma^2\) 的无偏估计.
-
-又 \(\operatorname{Var}(s_1^2) = \frac{2\sigma^4}{n_1 - 1}, \operatorname{Var}(s_2^2) = \frac{2\sigma^4}{n_2 - 1}\) , 从而
-
-
-\begin{equation*}
-\begin{array}{r l} \operatorname{Var} (Z) & = a ^ {2} \operatorname{Var} (s _ {1} ^ {2}) + (1 - a) ^ {2} \operatorname{Var} (s _ {2} ^ {2}) \\ & = 2 \left[ \frac {n _ {1} + n _ {2} - 2}{(n _ {1} - 1) (n _ {2} - 1)} a ^ {2} - \frac {2}{n _ {2} - 1} a + \frac {1}{n _ {2} - 1} \right] \sigma^ {4}, \end{array}
-\end{equation*}
-
-
-因而当 \(a = \frac{n_1 - 1}{n_1 + n_2 - 2}\) 时， \(\operatorname{Var}(Z)\) 达到最小，此时 \(b = \frac{n_2 - 1}{n_1 + n_2 - 2}\) ，该无偏估计为
-
-
-\begin{equation*}
-\hat {\sigma} ^ {2} = \frac {\sum_ {i = 1} ^ {n _ {1}} \left(x _ {i} - \overline {{{x}}}\right) ^ {2} + \sum_ {i = 1} ^ {n _ {2}} \left(y _ {i} - \overline {{{y}}}\right) ^ {2}}{n _ {1} + n _ {2} - 2}.
-\end{equation*}
-
-
-这个结果表明,对来自方差相等(不论均值是否相等)的两个正态总体的容量为 \(n_{1}\) 和 \(n_{2}\) 的样本,上述 \(\hat{\sigma}^{2}\) 是 \(\sigma^{2}\) 的线性无偏估计类 \(U=\{as_{1}^{2}+(1-a)s_{2}^{2}\}\) 中方差最小的.
+\textbf{复审解答：} 假设 \(n_1,n_2\ge2,\sigma^2>0\)。正态样本方差独立，且
+\[
+E S_i^2=\sigma^2,\quad \operatorname{Var}(S_i^2)
+=\frac{2\sigma^4}{n_i-1}.
+\]
+因此 \(Z\) 无偏。令 \(d_i=n_i-1\)，则
+\[
+\frac{\operatorname{Var}(Z)}{2\sigma^4}
+=\frac1{d_1+d_2}
++\frac{d_1+d_2}{d_1d_2}
+\left(a-\frac{d_1}{d_1+d_2}\right)^2.
+\]
+最优权重为 \(a=d_1/(d_1+d_2)\)、\(b=d_2/(d_1+d_2)\)，最小方差 \(2\sigma^4/(n_1+n_2-2)\)。相应合并方差为
+\[
+S_p^2=\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}.
+\]
+即使两总体均值不同，此估计仍无偏；不能用关于合并均值的总平方离差直接替代组内平方离差。
 
 13. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 是取自均匀分布总体 \(U(\theta_{1}, \theta_{2})\) 的一个样本，若分别取 \(\hat{\theta}_{1} = \min\{x_{1}, x_{2}, \cdots, x_{n}\}\) 和 \(\hat{\theta}_{2} = \max\{x_{1}, x_{2}, \cdots, x_{n}\}\) 作为 \(\theta_{1}, \theta_{2}\) 的估计量，问 \(\hat{\theta}_{1}, \hat{\theta}_{2}\) 是否为 \(\theta_{1}, \theta_{2}\) 的无偏估计？如果不是，如何修正才能获得 \(\theta_{1}, \theta_{2}\) 的无偏估计。
 
-解 令 \(Y = \frac{X - \theta_1}{\theta_2 - \theta_1}\) , 则 \(Y \sim U(0,1)\) , 记 \(y_{(1)}, y_{(2)}, \dots, y_{(n)}\) 为样本相应的次序统计
-
-量，于是有 \(E(y_{(1)}) = \frac{1}{n + 1}, E(y_{(n)}) = \frac{n}{n + 1}\) ，从而
-
-
-\begin{equation*}
-E \left(\hat {\theta} _ {1}\right) = \theta_ {1} + \left(\theta_ {2} - \theta_ {1}\right) \frac {1}{n + 1} = \frac {\theta_ {2} + n \theta_ {1}}{n + 1},
-\end{equation*}
-
-
-
-\begin{equation*}
-E (\hat {\theta} _ {2}) = \theta_ {1} + (\theta_ {2} - \theta_ {1}) \frac {n}{n + 1} = \frac {n \theta_ {2} + \theta_ {1}}{n + 1},
-\end{equation*}
-
-
-可见 \(\hat{\theta}_1, \hat{\theta}_2\) 不是 \(\theta_1, \theta_2\) 的无偏估计. 由
-
-
-\begin{equation*}
-\left\{ \begin{array}{l} n \theta_ {1} + \theta_ {2} = (n + 1) E (x _ {(1)}), \\ \theta_ {1} + n \theta_ {2} = (n + 1) E (x _ {(2)}), \end{array} \right.
-\end{equation*}
-
-
-解之得
-
-
-\begin{equation*}
-\left\{ \begin{array}{l} \theta_ {1} = \frac {n E (x _ {(1)}) - E (x _ {(n)})}{n - 1}, \\ \theta_ {2} = \frac {n E (x _ {(n)}) - E (x _ {(1)})}{n - 1}, \end{array} \right.
-\end{equation*}
-
-
-因而 \(\hat{\theta}_1 = \frac{nx_{(1)} - x_{(n)}}{n - 1},\hat{\theta}_2 = \frac{nx_{(n)} - x_{(1)}}{n - 1}\) 是 \(\theta_1,\theta_2\) 的无偏估计.
+\textbf{复审解答：} 假设 \(\theta_1<\theta_2\)。标准化为均匀 \(U(0,1)\) 后，由极值均值公式，
+\[
+E X_{(1)}=\frac{n\theta_1+\theta_2}{n+1},\qquad
+E X_{(n)}=\frac{\theta_1+n\theta_2}{n+1}.
+\]
+前者向上偏，后者向下偏，均不无偏。解该二元一次方程组，若 \(n\ge2\)，得
+\[
+\tilde\theta_1=\frac{nX_{(1)}-X_{(n)}}{n-1},\qquad
+\tilde\theta_2=\frac{nX_{(n)}-X_{(1)}}{n-1}.
+\]
+直接取期望即可验证无偏性。\(n=1\) 时上述系统奇异，不能使用这两个修正公式；事实上若单观测估计下端点无偏，则对每个区间 \((a,b)\) 都应有 \(\int_a^b T(x)\,dx=a(b-a)\)，固定 \(a\) 对 \(b\) 求导得 \(T(b)=a\) 几乎处处，与任取两个不同下端点矛盾。上端点同理。
 
 14. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 是来自二点分布 \(b(1, p)\) 的一个样本，
 
@@ -2683,43 +2385,21 @@ E (\hat {\theta} _ {2}) = \theta_ {1} + (\theta_ {2} - \theta_ {1}) \frac {n}{n 
 
 (3) 证明 \(\frac{1}{p}\) 没有无偏估计.
 
-解（1） \(\overline{x}^2\) 是 \(p^2\) 的一个直观估计，但不是 \(p^2\) 的无偏估计，这是因为
-
-
-\begin{equation*}
-E \left(\bar {x} ^ {2}\right) = \operatorname{Var} (\bar {x}) + [ E (\bar {x}) ] ^ {2} = \frac {p (1 - p)}{n} + p ^ {2} = \frac {p}{n} + \frac {n - 1}{n} p ^ {2} \neq p ^ {2},
-\end{equation*}
-
-
-由此可见 \(\hat{p}^2 = \frac{n}{n - 1}\left[\overline{x}^2 -\frac{\overline{x}}{n}\right]\) 是 \(p^2\) 的无偏估计.
-
-(2) \(\overline{x} (1 - \overline{x}) = \overline{x} -\overline{x} ^{2}\) 是 \(p(1 - p)\) 的直观估计，但不是 \(p(1 - p)\) 的无偏估计，这是因为
-
-
-\begin{equation*}
-E (\overline {{{x}}} - \overline {{{x}}} ^ {2}) = p - \left(\frac {p (1 - p)}{n} + p ^ {2}\right) = \frac {n - 1}{n} p (1 - p) \neq p (1 - p),
-\end{equation*}
-
-
-由此可见 \(\frac{n}{n - 1}\overline{x} (1 - \overline{x})\) 是 \(p(1 - p)\) 的一个无偏估计.
-
-（3）反证法，倘若 \(g(x_{1},x_{2},\dots ,x_{n})\) 是 \(\frac{1}{p}\) 的无偏估计，则有
-
-
-\begin{equation*}
-\sum_ {x _ {1}, x _ {2}, \dots , x _ {n}} g (x _ {1}, x _ {2}, \dots , x _ {n}) p ^ {\sum_ {i = 1} ^ {n} x _ {i}} (1 - p) ^ {n - \sum_ {i = 1} ^ {n} x _ {i}} = \frac {1}{p},
-\end{equation*}
-
-
-或者
-
-
-\begin{equation*}
-\sum_ {x _ {1}, x _ {2}, \dots , x _ {n}} g (x _ {1}, x _ {2}, \dots , x _ {n}) p ^ {\sum_ {i = 1} ^ {n} x _ {i} + 1} (1 - p) ^ {n - \sum_ {i = 1} ^ {n} x _ {i}} - 1 = 0,
-\end{equation*}
-
-
-上式是 \(p\) 的 \(n + 1\) 次方程，它最多有 \(n + 1\) 个实根，而 \(p\) 可在 \((0,1)\) 取无穷多个值，所以不论取什么形式都不能使上述方程在 \(0 < p < 1\) 上成立，这表明 \(\frac{1}{p}\) 没有无偏估计.
+\textbf{复审解答：} 记 \(S=\sum_iX_i\sim B(n,p)\)。当 \(n\ge2\)，独立性给 \(E[S(S-1)]=n(n-1)p^2\)，故
+\[
+\widehat{p^2}=\frac{S(S-1)}{n(n-1)}
+=\frac{n\bar X^2-\bar X}{n-1}.
+\]
+再由 \(E(S/n)=p\)，可取
+\[
+\widehat{p(1-p)}=\frac{S(n-S)}{n(n-1)}
+=\frac{n}{n-1}\bar X(1-\bar X).
+\]
+对任一实值统计量 \(T\)，其期望为有限和
+\[
+E_p T=\sum_{x\in\{0,1\}^n}T(x)p^{\sum x_i}(1-p)^{n-\sum x_i},
+\]
+是次数不超过 \(n\) 的多项式。若它在 \(0<p<1\) 等于 \(1/p\)，则多项式 \(pE_pT-1\) 在开区间恒为0，因而恒为零多项式；但在 \(p=0\) 其值为 \(-1\)，矛盾。故 \(1/p\) 不可无偏估计。也由多项式次数可知 \(n=1\) 时前两项不可无偏估计。
 
 \subsection*{§ 6.2 矩估计及相合性}
 
