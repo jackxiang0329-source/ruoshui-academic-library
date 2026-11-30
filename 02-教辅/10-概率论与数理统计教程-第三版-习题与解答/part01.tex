@@ -6309,7 +6309,7 @@ p _ {j \mid i} = P (Y = y _ {j} \mid X = x _ {i}) = \frac {P (X = x _ {i} , Y = 
 
 
 \begin{equation*}
-F (x \mid y _ {j}) = \sum_ {x _ {i} \leqslant x} P (X = x _ {i} \mid Y = y _ {j}) = \sum_ {x _ {i} \leqslant \tau} p _ {i | j},
+F_{X\mid Y=y_j}(x)=\sum_{i:x_i\le x}P(X=x_i\mid Y=y_j)=\sum_{i:x_i\le x}p_{i\mid j},
 \end{equation*}
 
 
@@ -6317,11 +6317,11 @@ F (x \mid y _ {j}) = \sum_ {x _ {i} \leqslant x} P (X = x _ {i} \mid Y = y _ {j}
 
 
 \begin{equation*}
-F (y \mid x _ {i}) = \sum_ {j \leqslant 1} P (Y = y _ {j} \mid X = x _ {i}) = \sum_ {j \leqslant 1} p _ {j | i}.
+F_{Y\mid X=x_i}(y)=\sum_{j:y_j\le y}P(Y=y_j\mid X=x_i)=\sum_{j:y_j\le y}p_{j\mid i}.
 \end{equation*}
 
 
-2. 连续随机变量的条件分布 对一切使 \(p_{y}(y) > 0\) 的 \(y\) ，给定 \(Y = y\) 条件下 \(X\) 的条件密度函数和条件分布函数分别为
+2. 连续随机变量的条件分布 对边缘密度为正且选定正则条件分布版本的几乎处处的 \(y\) ，给定 \(Y = y\) 条件下 \(X\) 的条件密度函数和条件分布函数分别为
 
 
 \begin{equation*}
@@ -6329,7 +6329,7 @@ p (x \mid y) = \frac {p (x , y)}{p _ {Y} (y)}, \quad F (x \mid y) = \int_ {- \in
 \end{equation*}
 
 
-类似对一切使 \(p_X(x) > 0\) 的 \(x\) ，给定 \(X = x\) 条件下 \(Y\) 的条件密度函数和条件分布函数分别为
+类似地，对边缘密度为正且选定条件分布版本的几乎处处的 \(x\) ，给定 \(X = x\) 条件下 \(Y\) 的条件密度函数和条件分布函数分别为
 
 
 \begin{equation*}
@@ -6373,9 +6373,9 @@ E (  Y   |   X = x) = \left\{ \begin{array}{l l} { \sum_ {j} y _ {j} P (  Y = y 
 
 - 条件期望 \(E(X \mid Y = y)\) 是 \(y\) 的函数，记为 \(g(y)\) ，它是另一个随机变量 \(g(Y) = E(X \mid Y)\) 的取值。 \(E(X \mid Y)\) 与 \(E(X \mid Y = y)\) 虽都称为条件期望，但含义不同。前者是特定的随机变量，后者是其取值。
 
-5. 重期望公式 设 \((X, Y)\) 是二维随机变量，若 \(E(X)\) 存在，则 \(E(X) = E[E(X|Y)]\) . 注意：该公式中里面的期望是用条件分布 \(p(x|y)\) 计算的，外面的期望是用 \(y\) 的分布 \(p(y)\) 计算的.
+5. 重期望公式 设 \((X,Y)\) 是二维随机变量且 \(E|X|<\infty\)，则 \(E(X)=E[E(X\mid Y)]\) . 注意：该公式中里面的期望是用条件分布 \(p(x|y)\) 计算的，外面的期望是用 \(y\) 的分布 \(p(y)\) 计算的.
 
-6. 二维正态分布 \(N(\mu_{1}, \mu_{2}, \sigma_{1}^{2}, \sigma_{2}^{2}, \rho)\) 的两个条件分布仍是正态分布，即
+6. 非退化二维正态分布（\(\sigma_1,\sigma_2>0,\ |\rho|<1\)）\(N(\mu_{1}, \mu_{2}, \sigma_{1}^{2}, \sigma_{2}^{2}, \rho)\) 的两个条件分布仍是正态分布，即
 
 
 \begin{equation*}
@@ -6395,6 +6395,10 @@ Y \mid X = x \sim N (g _ {2} (x), \sigma_ {2} ^ {2} (1 - \rho^ {2})) ,
 
 可见,在二维正态分布中,一个变量的条件期望是另一个变量取值的线性函数,常称为一元线性回归方程.
 
+
+\paragraph{条件分布与条件期望的严谨性}
+离散条件分布只在条件事件概率为正时按比值定义；连续条件密度 \(f_{X\mid Y=y}\) 是正则条件分布的一种密度版本，公式 \(f_{X,Y}(x,y)/f_Y(y)\) 对 \(f_Y(y)>0\) 的几乎处处 \(y\) 成立。对边缘零测集上的 \(y\)，条件分布版本可以任意选取，不能仅凭联合密度唯一确定。条件期望 \(E(X\mid Y)\) 是关于 \(\sigma(Y)\) 的可测随机变量，并满足 \(E[h(Y)\mid Y]=h(Y)\) 几乎必然；全期望公式要求 \(X\) 可积。二维正态条件分布公式在 \(|\rho|<1\) 时为通常的正态密度；当 \(|\rho|=1\) 时条件分布退化为点质量，不能写成正方差密度。
+
 \subsection*{习题与解答3.5}
 
 1. 以 \(X\) 记某医院一天内诞生婴儿的个数，以 \(Y\) 记其中男婴的个数. 设 \(X\) 与 \(Y\) 的联合分布列为
@@ -6407,73 +6411,34 @@ P (X = n, Y = m) = \frac {\mathrm{e} ^ {- 1 4} (7 . 1 4) ^ {m} (6 . 8 6) ^ {n - 
 
 试求条件分布列 \(P(Y = m \mid X = n)\) .
 
-解 先求 \(X\) 的边际分布列
-
-
-\begin{equation*}
-P (X = n) = \sum_ {m = 0} ^ {n} \frac {\mathrm{e} ^ {- 1 4} (7 . 1 4) ^ {m} (6 . 8 6) ^ {n - m}}{m ! (n - m) !} = \frac {1 4 ^ {n}}{n !} \mathrm{e} ^ {- 1 4} \sum_ {m = 0} ^ {n} \binom {n} {m} \left(\frac {7 . 1 4}{1 4}\right) ^ {m} \left(\frac {6 . 8 6}{1 4}\right) ^ {n - m}
-\end{equation*}
-
-
-
-\begin{equation*}
-= \frac {1 4 ^ {n}}{n !} \mathrm{e} ^ {- 1 4}, \quad n = 0, 1, \dots .
-\end{equation*}
-
-
-所以 \(X\) 服从参数为14的泊松分布.由此得
-
-
-\begin{equation*}
-\begin{array}{r l} P (Y = m \mid X = n) & = \frac {P (X = n , Y = m)}{P (X = n)} \\ & = \frac {\mathrm{e} ^ {- 1 4} (7 . 1 4) ^ {m} (6 . 8 6) ^ {n - m}}{m ! (n - m) !} \cdot \frac {n !}{1 4 ^ {n} \mathrm{e} ^ {- 1 4}} \\ & = \binom {n} {m} \left(\frac {7 . 1 4}{1 4}\right) ^ {m} \left(\frac {6 . 8 6}{1 4}\right) ^ {n - m}, \quad m = 0, 1, \dots , n. \end{array}
-\end{equation*}
-
-
-这是二项分布 \(b(n,0.51)\) .
+\textbf{复审解答：} 对固定 \(n\)，对 \(m=0,\ldots,n\) 求和得
+\[
+P(X=n)=\frac{e^{-14}14^n}{n!},
+\]
+因为 \(\binom nm(7.14)^m(6.86)^{n-m}\) 的二项式和为 \(14^n\)。故
+\[
+P(Y=m\mid X=n)=\binom nm
+\left(\frac{7.14}{14}\right)^m
+\left(\frac{6.86}{14}\right)^{n-m},
+\quad m=0,\ldots,n.
+\]
+即 \(Y\mid X=n\sim Bin(n,0.51)\)。
 
 2. 一射手单发命中目标的概率为 \(p (0 < p < 1)\) ，射击进行到命中目标两次为止。设 \(X\) 为第一次命中目标所需的射击次数， \(Y\) 为总共进行的射击次数，求 \((X, Y)\) 的联合分布和条件分布。
 
-解 只论命中与不命中的试验是伯努利试验. 在一伯努利试验序列中, 首次命中的射击次数 \(X\) 服从几何分布 \(Ge(p)\) , 即
-
-
-\begin{equation*}
-P (X = x) = (1 - p) ^ {x - 1} p, \quad x = 1, 2, \dots ,
-\end{equation*}
-
-
-其中 \(p\) 为命中概率，第二次命中目标的射击次数 \(Y\) 服从负二项分布 \(Nb(2,p)\) ，即
-
-
-\begin{equation*}
-P (Y = y) = \binom {y - 1} {1} (1 - p) ^ {\gamma - 2} \cdot p ^ {2}, y = 2, 3, \dots .
-\end{equation*}
-
-
-由于 X 与 Y - X 相互独立, 所以条件分布
-
-
-\begin{equation*}
-\begin{array}{r l} P (Y = y \mid X = x) & = P (Y - X = y - x \mid X = x) \\ & = P (Y - X = y - x) = (1 - p) ^ {y - x - 1} \cdot p, \quad \begin{array}{l} x = 1, 2, \dots , y - 1, \\ y = 2, 3, \dots . \end{array} \end{array}
-\end{equation*}
-
-
-从而 \((X,Y)\) 的联合分布列为
-
-
-\begin{equation*}
-\begin{array}{r l} P (X = x, Y = y) & = P (X = x) P (Y = y \mid X = x) \\ & = P (X = x) P (Y - X = y - x) \\ & = (1 - p) ^ {x - 1} \cdot p \cdot (1 - p) ^ {y - x - 1} \cdot p \\ & = (1 - p) ^ {y - 2} p ^ {2}, \quad \begin{array}{l} x = 1, 2, \dots , y - 1, \\ y = 2, 3, \dots . \end{array} \end{array}
-\end{equation*}
-
-
-另一条件分布
-
-
-\begin{equation*}
-\begin{array}{r l} P (X = x \mid Y = y) & = \frac {P (X = x , Y = y)}{P (Y = y)} \\ & = \frac {(1 - p) ^ {y - 2} \cdot p ^ {2}}{(y - 1) (1 - p) ^ {y - 2} \cdot p ^ {2}} = \frac {1}{y - 1}, \quad y = 2, 3, \dots . \end{array}
-\end{equation*}
-
-
-注：从以上条件分布列 \(P(X = x|Y = y)\) 可知：在已知第二次命中目标的射击次数为 \(y\) 的条件下，第一次命中目标的射击次数 \(X\) 是在前面 \(y - 1\) 次射击中等可能的.
+\textbf{复审解答：} 设 \(q=1-p\)。若第一次命中在第 \(k\) 次、第二次命中在第 \(l\) 次，则 \(1\le k<l\)，
+\[
+P(X=k,Y=l)=q^{k-1}p\,q^{l-k-1}p=p^2q^{l-2}.
+\]
+对 \(l\ge2\)，
+\[
+P(Y=l)=(l-1)p^2q^{l-2},\quad P(X=k)=q^{k-1}p.
+\]
+因此 \(P(X=k\mid Y=l)=1/(l-1)\)（\(k=1,\ldots,l-1\)），即给定总射击次数 \(l\) 后首次命中位置均匀；又
+\[
+P(Y=l\mid X=k)=p q^{l-k-1},\quad l=k+1,k+2,\ldots,
+\]
+即首次命中后等待第二次命中的额外试次数服从参数 \(p\) 的几何分布。
 
 3. 已知 \((X, Y)\) 的联合分布列如下：
 
@@ -6495,49 +6460,14 @@ P (X = 1, Y = 2) = \frac {1}{4}, \quad P (X = 2, Y = 2) = \frac {1}{2}.
 
 (2) X 与 Y 是否独立?
 
-解（1）因为
-
-
-\begin{equation*}
-P (Y = 1) = P (X = 1, Y = 1) + P (X = 2, Y = 1) = \frac {1}{4},
-\end{equation*}
-
-
-
-\begin{equation*}
-P (Y = 2) = P (X = 1, Y = 2) + P (X = 2, Y = 2) = \frac {3}{4}.
-\end{equation*}
-
-
-所以在给定 \(Y = 1\) 的条件下， \(X\) 的条件分布列为
-
-
-\begin{equation*}
-P (X = 1 \mid Y = 1) = \frac {1 / 8}{1 / 4} = \frac {1}{2},
-\end{equation*}
-
-
-
-\begin{equation*}
-P (X = 2 \mid Y = 1) = \frac {1 / 8}{1 / 4} = \frac {1}{2}.
-\end{equation*}
-
-
-在给定 Y = 2 的条件下, X 的条件分布列为
-
-
-\begin{equation*}
-P (X = 1 \mid Y = 2) = \frac {1 / 4}{3 / 4} = \frac {1}{3},
-\end{equation*}
-
-
-
-\begin{equation*}
-P (X = 2 \mid Y = 2) = \frac {1 / 2}{3 / 4} = \frac {2}{3}.
-\end{equation*}
-
-
-(2) 因为 \(P(X=1)=P(X=1,Y=1)+P(X=1,Y=2)=\frac{1}{8}+\frac{1}{4}=\frac{3}{8}\) ，所以由 \(\frac{1}{8}=P(X=1,Y=1)\neq P(X=1)P(Y=1)=\frac{3}{8}\times\frac{1}{4}\) ，知 X 与 Y 不独立.
+\textbf{复审解答：} 边缘概率为 \(P(Y=1)=1/4,P(Y=2)=3/4\)。所以
+\[
+P(X=1\mid Y=1)=P(X=2\mid Y=1)=\frac12,
+\]
+\[
+P(X=1\mid Y=2)=\frac13,\qquad P(X=2\mid Y=2)=\frac23.
+\]
+而 \(P(X=1)=3/8\)，与 \(P(X=1\mid Y=1)=1/2\) 不同，故 \(X,Y\) 不独立。
 
 4. 设随机变量 X 与 Y 独立同分布, 试在以下情况下求 \(P(X = k \mid X + Y = m)\) :
 
@@ -6545,37 +6475,17 @@ P (X = 2 \mid Y = 2) = \frac {1 / 2}{3 / 4} = \frac {2}{3}.
 
 (2) X 与 Y 都服从参数为 \((n, p)\) 的二项分布.
 
-解 （1）因为 \(X + Y\) 服从负二项分布 \(Nb(2, p)\) ，所以 \(P(X + Y = m) = (m - 1)(1 - p)^{m-2} \cdot p^{2}\) ，由此得，当 \(m = 2, 3, \cdots, k = 1, 2, \cdots, m - 1\) 时，
-
-
-\begin{equation*}
-\begin{array}{r l} P (X = k \mid X + Y = m) & = \frac {P (X = k , X + Y = m)}{P (X + Y = m)} \\ & = \frac {(1 - p) ^ {m - 2} \cdot p ^ {2}}{(m - 1) (1 - p) ^ {m - 2} \cdot p ^ {2}} = \frac {1}{m - 1}. \end{array}
-\end{equation*}
-
-
-注：与本节第2题一样，在 \(X + Y = m\) 的条件下， \(X\) 等可能地取值 \(1, 2, \cdots, m - 1\) .
-
-(2) 因为 \(X + Y \sim b(2n, p)\) ，所以
-
-
-\begin{equation*}
-\begin{array}{r l} P (X = k \mid X + Y = m) & = \frac {P (X = k , Y = m - k)}{P (X + Y = m)} \\ & = \frac {\binom {n} {k} p ^ {k} (1 - p) ^ {n - k} \binom {n} {m - k} p ^ {m - k} (1 - p) ^ {n - m + k}}{\binom {2 n} {m} p ^ {m} (1 - p) ^ {2 n - m}} \end{array}
-\end{equation*}
-
-
-
-\begin{equation*}
-= \frac {\binom {n} {k} \binom {n} {m - k}}{\binom {2 n} {m}}, \quad m = 0, 1, 2, \dots , 2 n, k = 0, 1, 2, \dots , \min \{n, m \}.
-\end{equation*}
-
-
-注：此题说明，在 \(X + Y = m\) 的条件下， \(X\) 服从超几何分布。如果将此题改成 \(X \sim b(n_1, p), Y \sim b(n_2, p)\) ，且 \(X\) 与 \(Y\) 相互独立，则可得
-
-
-\begin{equation*}
-P (X = k \mid X + Y = m) = \frac {\binom {n _ {1}} {k} \binom {n _ {2}} {m - k}}{\binom {n _ {1} + n _ {2}} {m}}, \quad \begin{array}{l l} & m = 0, 1, 2, \dots , n _ {1} + n _ {2}, \\ & k = 0, 1, \dots , \min \left\{n _ {1}, m \right\}. \end{array}
-\end{equation*}
-
+\textbf{复审解答：} （1）几何分布采用正整数支持 \(P(X=k)=pq^{k-1}\)。给定 \(X+Y=m\)，允许 \(k=1,\ldots,m-1\)，且
+\[
+P(X=k,Y=m-k)=p^2q^{m-2}
+\]
+与 \(k\) 无关，故 \(P(X=k\mid X+Y=m)=1/(m-1)\)。
+（2）若 \(X,Y\) 独立且均为 \(Bin(n,p)\)，则
+\[
+P(X=k\mid X+Y=m)
+=\frac{\binom nk\binom n{m-k}}{\binom{2n}{m}},
+\]
+其中 \(\max(0,m-n)\le k\le\min(n,m)\)。这是从 \(2n\) 个等可能Bernoulli位置中给定总成功数 \(m\) 后，前 \(n\) 个位置成功数的超几何分布。
 
 5. 设二维连续随机变量 \((X, Y)\) 的联合密度函数为
 
@@ -6587,15 +6497,15 @@ p (x, y) = \left\{ \begin{array}{l l} 3 x, & 0 <   x <   1, 0 <   y <   x, \\ 0,
 
 试求条件密度函数 \(p(y \mid x)\) .
 
-解 因为当 \(0 < x < 1\) 时, \(p_{X}(x) = \int_{0}^{x} 3x \mathrm{~d}y = 3x^{2}\) , 所以当 \(0 < x < 1\) 时,
-
-
-\begin{equation*}
-p (y \mid x) = \frac {p (x , y)}{p _ {X} (x)} = \left\{ \begin{array}{l l} 1 / x, & 0 <   y <   x, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-这是均匀分布 \(U(0,x)\) ，其中 0 < x < 1。可见，这里的条件分布实质上是一族均匀分布。
+\textbf{复审解答：} 边缘密度
+\[
+f_X(x)=\int_0^x3x\,dy=3x^2,\quad0<x<1.
+\]
+所以
+\[
+f_{Y\mid X=x}(y)=\frac{3x}{3x^2}=\frac1x,\quad0<y<x,
+\]
+其他处为零；积分为1。
 
 6. 设二维连续随机变量 \((X, Y)\) 的联合密度函数为
 
@@ -6607,36 +6517,17 @@ p (x, y) = \left\{ \begin{array}{l l} 1, & | y | <   x, \quad 0 <   x <   1, \\ 
 
 求条件密度函数 \(p(x \mid y)\) .
 
-解 因为 \(p(x,y)\) 的非零区域为图 3.17 的阴影部分，所以当 -1 < y < 0 时，
-
-
-\begin{equation*}
-p _ {y} (y) = \int_ {- y} ^ {1} \mathrm{d} x = 1 + y = 1 - | y |;
-\end{equation*}
-
-
-而当 \(0 < y < 1\) 时，
-
-
-\begin{equation*}
-p _ {Y} (y) = \int_ {y} ^ {1} \mathrm{d} x = 1 - y = 1 - | y |.
-\end{equation*}
-
-
-由此得
+\textbf{复审解答：} 先对 \(x\) 积分得
+\[
+f_Y(y)=\int_{|y|}^1 1\,dx=1-|y|,\quad |y|<1.
+\]
+故
+\[
+f_{X\mid Y=y}(x)=\frac1{1-|y|},\quad |y|<x<1,\quad |y|<1,
+\]
+其他处为零。
 
 \textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/331dad50-a391-4015-b45e-f3f5716359b4/b2998ce6cc4e258760d183fdb46024d5d1e83da17677f7686fcf4fa2e30caff9.jpg}{原始图像链接}]}
-
-
-
-\begin{equation*}
-p (x \mid y) = \frac {p (x , y)}{p _ {Y} (y)} = \left\{ \begin{array}{l l} 1 / (1 - | y |), & | y | <   x <   1, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-图3.17
-
-这是均匀分布 \(U(|y|,1)\) ，其中 \(|y| < 1\) .
 
 7. 设二维连续随机变量 \((X,Y)\) 的联合密度函数为
 
@@ -6648,46 +6539,19 @@ p (x, y) = \left\{ \begin{array}{l l} \frac {2 1}{4} x ^ {2} y, & x ^ {2} \leqsl
 
 求条件概率 \(P(Y \geqslant 0.75 \mid X = 0.5)\) .
 
-解 因为 \(P(Y \geqslant 0.75 \mid X = 0.5) = \int_{0.75}^{1} p(y \mid x = 0.5) \, \mathrm{d}y\) ，故先求 \(p(y \mid x)\) .
-
-而 \(p(x,y)\) 的非零区域为图 3.18 的阴影部分，
-
-所以当 -1 < x < 1 时，
-
-
-\begin{equation*}
-p _ {X} (x) = \int_ {x ^ {2}} ^ {1} \frac {2 1}{4} x ^ {2} y \mathrm{d} y = \frac {2 1}{8} x ^ {2} \left(1 - x ^ {4}\right).
-\end{equation*}
-
-
-因而当 \(-1 < x < 1\) 时，
+\textbf{复审解答：} 固定 \(X=x\) 后，条件密度为
+\[
+f_{Y\mid X=x}(y)=\frac{(21/4)x^2y}{(21/8)x^2(1-x^4)}
+=\frac{2y}{1-x^4},\quad x^2<y<1.
+\]
+取 \(x=1/2\)，
+\[
+P(Y\ge3/4\mid X=1/2)
+=\frac{\int_{3/4}^1 2y\,dy}{1-(1/2)^4}
+=\frac{1-9/16}{15/16}=\frac7{15}.
+\]
 
 \textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/331dad50-a391-4015-b45e-f3f5716359b4/cff2e03fd826d87b7abc5806d6306679cc6043e91109497a0da16dd712486515.jpg}{原始图像链接}]}
-
-
-
-\begin{equation*}
-p (y \mid x) = \frac {p (x , y)}{p _ {X} (x)} = \left\{ \begin{array}{l l} \frac {2 y}{1 - x ^ {4}}, & 0 <   y <   1, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-图3.18
-
-所以当 \(0 < y < 1\) 时，
-
-
-\begin{equation*}
-p (y \mid x = 0. 5) = \frac {3 2 y}{1 5},
-\end{equation*}
-
-
-由此得
-
-
-\begin{equation*}
-P (Y \geqslant 0. 7 5 \mid X = 0. 5) = \int_ {0. 7 5} ^ {1} \frac {3 2 y}{1 5} \mathrm{d} y = \frac {7}{1 5}.
-\end{equation*}
-
 
 8. 已知随机变量 \(Y\) 的密度函数为
 
@@ -6707,115 +6571,74 @@ p \left(  x \mid y\right) = \left\{ \begin{array}{l l} { \frac {3 x ^ {2}}{y ^ {
 
 求概率 \(P(X > 0.5)\) .
 
-解 因为
-
-
-\begin{equation*}
-p (x, y) = p _ {Y} (y) p (x \mid y) = \left\{ \begin{array}{l l} 1 5 x ^ {2} y, & 0 <   x <   y <   1, \\ 0, & \text {其他}, \end{array} \right.
-\end{equation*}
-
-
-所以
-
-
-\begin{equation*}
-P (X > 0. 5) = \int_ {0. 5} ^ {1} \int_ {x} ^ {1} 1 5 x ^ {2} y \mathrm{d} y \mathrm{d} x = \int_ {0. 5} ^ {1} \frac {1 5}{2} x ^ {2} (1 - x ^ {2}) \mathrm{d} x = \frac {4 7}{6 4}.
-\end{equation*}
-
+\textbf{复审解答：} 由条件密度，给定 \(Y=y\) 时 \(X\) 支持于 \((0,y)\)。当 \(y\le1/2\) 时条件概率为0；当 \(y>1/2\) 时
+\[
+P(X>1/2\mid Y=y)=\int_{1/2}^y\frac{3x^2}{y^3}dx
+=1-\frac1{8y^3}.
+\]
+全概率公式给
+\[
+\begin{aligned}
+P(X>1/2)
+&=\int_{1/2}^1 5y^4\left(1-\frac1{8y^3}\right)dy\\
+&=\left[y^5-\frac5{16}y^2\right]_{1/2}^1
+=\frac{47}{64}.
+\end{aligned}
+\]
 
 9. 设随机变量 X 服从 \((1,2)\) 上的均匀分布，在 X = x 的条件下，随机变量 Y 的条件分布是参数为 x 的指数分布，证明：XY 服从参数为 1 的指数分布.
 
-证 因为 \(X \sim U(1,2), Y \mid X = x \sim Exp(x)\) ，所以
-
-
-\begin{equation*}
-p (x, y) = p _ {X} (x) p (y \mid x) = x \mathrm{e} ^ {- x y}, \quad 1 <   x <   2, y > 0.
-\end{equation*}
-
-
-令 \(\left\{ \begin{array}{l} U = XY, \\ V = X, \end{array} \right.\) 则 \(\left\{ \begin{array}{l} u = xy, \\ v = x \end{array} \right.\) 的逆变换为 \(\left\{ \begin{array}{l} x = v, \\ y = \frac{u}{v}, \end{array} \right.\) 此变换的雅可比行列式为
-
-
-\begin{equation*}
-J = \left| \begin{array}{c c} \frac {\partial x}{\partial u} & \frac {\partial x}{\partial v} \\ \frac {\partial y}{\partial u} & \frac {\partial y}{\partial v} \end{array} \right| = \left| \begin{array}{c c} 0 & 1 \\ \frac {1}{v} & - \frac {u}{v ^ {2}} \end{array} \right| = - \frac {1}{v}.
-\end{equation*}
-
-
-所以 \((U,V)\) 的联合密度函数为
-
-
-\begin{equation*}
-p _ {U, V} (u, v) = p _ {X, Y} \left(v, \frac {u}{v}\right) \left| - \frac {1}{v} \right| = v \mathrm{e} ^ {- v u / v} \frac {1}{v} = \mathrm{e} ^ {- u}, \quad 1 <   v <   2, u > 0.
-\end{equation*}
-
-
-由此得 \(U = XY\) 的边际密度函数为
-
-
-\begin{equation*}
-p _ {U} (u) = \int_ {1} ^ {2} \mathrm{e} ^ {- u} \mathrm{d} v = \mathrm{e} ^ {- u}, \quad u > 0.
-\end{equation*}
-
-
-这表明: U = XY 服从参数为 1 的指数分布.
+\textbf{复审解答：} 给定 \(X=x\)，\(Y\sim Exp(x)\)，其条件密度为 \(xe^{-xy}\)（\(y>0\)）。令 \(Z=XY\)，条件变量变换得
+\[
+f_{Z\mid X=x}(z)=\frac1x f_{Y\mid X=x}(z/x)=e^{-z},\quad z>0.
+\]
+该条件密度与 \(x\) 无关，故积分掉 \(X\) 后仍为
+\[
+f_Z(z)=e^{-z}\mathbf1_{\{z>0\}},
+\]
+即 \(XY\sim Exp(1)\)。
 
 10. 设二维离散随机变量 \((X, Y)\) 的联合分布列为
 
 
-\par\textcolor{red!65!black}{原表结构待核：}\par  rowspan="2"X； colspan="4"Y\par 0；1；2；3\par 0；0；0.01；0.01；0.01\par 1；0.01；0.02；0.03；0.02\par 2；0.03；0.04；0.05；0.04\par 3；0.05；0.05；0.05；0.06\par 4；0.07；0.06；0.05；0.06\par 5；0.09；0.08；0.06；0.05
+\[
+\begin{array}{c|rrrr}
+X\backslash Y&0&1&2&3\\\hline
+0&0&0.01&0.01&0.01\\
+1&0.01&0.02&0.03&0.02\\
+2&0.03&0.04&0.05&0.04\\
+3&0.05&0.05&0.05&0.06\\
+4&0.07&0.06&0.05&0.06\\
+5&0.09&0.08&0.06&0.05
+\end{array}
+\]
 
 
 试求 \(E(X \mid Y = 2)\) 和 \(E(Y \mid X = 0)\) .
 
-解 因为 \(P(X = i \mid Y = 2) = P(X = i, Y = 2) / P(Y = 2)\) ，所以用 \(Y = 2\) 这一列的各个概率 \((P(X = i, Y = 2))\) 除以此列的总和 \((P(Y = 2) = 0.25)\) ，得 \(X \mid Y = 2\) 的条件分布列为
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{ccccccc}
-\toprule
-X | Y = 2 & 0 & 1 & 2 & 3 & 4 & 5 \\
-P & 0.04 & 0.12 & 0.2 & 0.2 & 0.2 & 0.24 \\
-\bottomrule\end{tabular}}\end{center}
-
-
-由此得 \(E(X \mid Y = 2) = 1 \times 0.12 + 2 \times 0.2 + 3 \times 0.2 + 4 \times 0.2 + 5 \times 0.24 = 3.12.\) 
-
-同理，用 \(X = 0\) 这一行的各个概率 \((P(X = 0, Y = j))\) 除以此行的总和 \((P(X = 0) = 0.03)\) ，得 \(Y \mid X = 0\) 的条件分布列为
-
-
-\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{ccccc}
-\toprule
-Y | X = 0 & 0 & 1 & 2 & 3 \\
-P & 0 & 1/3 & 1/3 & 1/3 \\
-\bottomrule\end{tabular}}\end{center}
-
-
-由此得 \(E(Y \mid X = 0) = 1 \times 1/3 + 2 \times 1/3 + 3 \times 1/3 = 2.\) 
-
-注: 这个二维离散随机变量的联合分布列含有 2 个边际分布、10 个条件分布. 可见, 多维联合分布含有丰富的信息, 可根据需要从中提取之. 这个习题只涉及其中两个条件分布的数学期望.
+\textbf{复审解答：} 先按列 \(Y=2\) 求和：\(P(Y=2)=0.01+0.03+0.05+0.05+0.05+0.06=0.25\)。于是
+\[
+E(X\mid Y=2)
+=\frac{0(0.01)+1(0.03)+2(0.05)+3(0.05)+4(0.05)+5(0.06)}{0.25}
+=\frac{78}{25}=3.12.
+\]
+对行 \(X=0\)，行和为 \(0.03\)，故
+\[
+E(Y\mid X=0)=\frac{1(0.01)+2(0.01)+3(0.01)}{0.03}=2.
+\]
 
 11. 设随机变量 X 与 Y 相互独立, 分别服从参数为 \(\lambda_{1}\) 和 \(\lambda_{2}\) 的泊松分布, 试求 \(E(X \mid X + Y = n)\) .
 
-解 因为 \(X + Y \sim P(\lambda_1 + \lambda_2)\) , 所以
-
-
-\begin{equation*}
-P (X = i \mid X + Y = n) = \frac {P (X = i , X + Y = n)}{P (X + Y = n)}
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{l} = \frac {P (X = i) P (Y = n - i)}{P (X + Y = n)} \\ = \frac {\frac {\lambda_ {1} ^ {i}}{i !} \mathrm{e} ^ {- \lambda_ {1}} \frac {\lambda_ {2} ^ {n - i}}{(n - i) !} \mathrm{e} ^ {- \lambda_ {2}}}{\frac {(\lambda_ {1} + \lambda_ {2}) ^ {n}}{n !} \mathrm{e} ^ {- (\lambda_ {1} + \lambda_ {2})}} = \binom {n} {i} \left(\frac {\lambda_ {1}}{\lambda_ {1} + \lambda_ {2}}\right) ^ {i} \left(\frac {\lambda_ {2}}{\lambda_ {1} + \lambda_ {2}}\right) ^ {n - i}, \quad i = 0, 1, \dots , n. \end{array}
-\end{equation*}
-
-
-这说明： \(X\mid X + Y = n\) 服从二项分布 \(b(n,p)\) ，其中 \(p = \lambda_{1} / (\lambda_{1} + \lambda_{2})\) ，所以
-
-
-\begin{equation*}
-E (X \mid X + Y = n) = n p = \frac {n \lambda_ {1}}{\lambda_ {1} + \lambda_ {2}}.
-\end{equation*}
-
+\textbf{复审解答：} 独立泊松变量之和 \(S=X+Y\sim Pois(\lambda_1+\lambda_2)\)。给定 \(S=n\)，
+\[
+P(X=k\mid S=n)=\binom nk
+\left(\frac{\lambda_1}{\lambda_1+\lambda_2}\right)^k
+\left(\frac{\lambda_2}{\lambda_1+\lambda_2}\right)^{n-k}.
+\]
+所以 \(X\mid S=n\sim Bin(n,\lambda_1/(\lambda_1+\lambda_2))\)，从而
+\[
+E(X\mid X+Y=n)=\frac{n\lambda_1}{\lambda_1+\lambda_2}.
+\]
 
 12. 设二维连续随机变量 \((X, Y)\) 的联合密度函数为
 
@@ -6827,21 +6650,16 @@ p (x, y) = \left\{ \begin{array}{l l} x + y, & 0 <   x, y <   1, \\ 0, & \text {
 
 试求 \(E(X \mid Y = 0.5)\) .
 
-解 先求条件密度函数 \(p(x \mid y)\) . 当 \(0 < y < 1\) 时, \(p_{Y}(y) = \int_{0}^{1}(x + y) \mathrm{d}x = 0.5 + y\) . 所以
-
-
-\begin{equation*}
-p (x \mid y = 0. 5) = \left\{ \begin{array}{l l} x + 0. 5, & 0 <   x <   1, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-由此得
-
-
-\begin{equation*}
-E (X \mid Y = 0. 5) = \int_ {0} ^ {1} x \cdot (x + 0. 5) \mathrm{d} x = \frac {7}{1 2}.
-\end{equation*}
-
+\textbf{复审解答：} 固定 \(Y=1/2\)，边缘密度
+\[
+f_Y(1/2)=\int_0^1(x+1/2)dx=1.
+\]
+因此
+\[
+E(X\mid Y=1/2)
+=\frac{\int_0^1x(x+1/2)dx}{1}
+=\frac13+\frac14=\frac7{12}.
+\]
 
 13. 设二维连续随机变量 \((X, Y)\) 的联合密度函数为
 
@@ -6853,35 +6671,30 @@ p (x, y) = \left\{ \begin{array}{l l} 2 4 (1 - x) y, & 0 <   y <   x <   1, \\ 0
 
 试在 \(0 < y < 1\) 时，求 \(E(X \mid Y = y)\) .
 
-解 先求条件密度函数 \(p(x \mid y)\) . 当 \(0 < y < 1\) 时, \(p_{Y}(y) = \int_{y}^{1} 24(1 - x)y\mathrm{d}x = 12y(1 - y)^{2}\) . 所以
-
-
-\begin{equation*}
-p (x \mid y) = \frac {p (x , y)}{p _ {Y} (y)} = \left\{ \begin{array}{l l} \frac {2 (1 - x)}{(1 - y) ^ {2}}, & 0 <   y <   x <   1, \\ 0, & \text {其他}. \end{array} \right.
-\end{equation*}
-
-
-由此得,在 0 < y < 1 时,
-
-
-\begin{equation*}
-E (X \mid Y = y) = \int_ {- \infty} ^ {\infty} x \cdot p (x \mid y) \mathrm{d} x = \int_ {y} ^ {1} x \cdot \frac {2 (1 - x)}{(1 - y) ^ {2}} \mathrm{d} x = \frac {2 y + 1}{3}.
-\end{equation*}
-
+\textbf{复审解答：} 对 \(0<y<1\)，
+\[
+f_Y(y)=\int_y^1 24(1-x)y\,dx=12y(1-y)^2.
+\]
+故条件密度为
+\[
+f_{X\mid Y=y}(x)=\frac{2(1-x)}{(1-y)^2},\quad y<x<1.
+\]
+于是
+\[
+\begin{aligned}
+E(X\mid Y=y)
+&=\frac{2}{(1-y)^2}\int_y^1x(1-x)dx\\
+&=\frac{1+2y}{3}.
+\end{aligned}
+\]
 
 14. 设 \(E(Y), E[h(Y)]\) 存在，试证： \(E[h(Y) \mid Y] = h(Y)\) .
 
-证 因为 \(E[h(Y) \mid Y]\) 是随机变量 \(Y\) 的函数，记 \(g(Y) = E[h(Y) \mid Y]\) ，它仍是随机变量。在离散场合，当 \(Y = y_i\) 时， \(g(y)\) 以概率 \(P(y = y_i)\) 取 \(g(y_i) = E[h(y_i) \mid y = y_i]\) 。由于在 \(Y\) 取固定值 \(y_i\) 时， \(h(y_i)\) 也是常数，故有
-
-
-\begin{equation*}
-g \left(y _ {i}\right) = E \left[ h \left(y _ {i}\right) \mid Y = y _ {i} \right] = h \left(y _ {i}\right) \cdot E (1 \mid Y = y _ {i}) = h \left(y _ {i}\right), i = 1, 2, \dots ,
-\end{equation*}
-
-
-上式对 \(Y\) 的任一取值都成立，即 \(E[h(Y) \mid Y] = h(Y)\) . 在连续场合也有类似解释，所以在
-
-一般场合有 \(E[h(Y) \mid Y] = h(Y)\) .
+\textbf{复审解答：} 因为 \(h(Y)\) 是由 \(Y\) 生成的 \(\sigma\)-代数可测且可积，条件期望的定义性质给
+\[
+E[h(Y)\mid\sigma(Y)]=h(Y)\quad\text{几乎必然}.
+\]
+常简写为 \(E[h(Y)\mid Y]=h(Y)\)。
 
 15. 设以下所涉及的数学期望均存在, 试证:
 
@@ -6889,23 +6702,25 @@ g \left(y _ {i}\right) = E \left[ h \left(y _ {i}\right) \mid Y = y _ {i} \right
 
 (2) \(E(XY) = E[XE(Y|X)]\) 
 
-(3) \(\operatorname{Cov}[X, E(Y|X)] = \operatorname{Cov}(X, Y)\) . 
+(3) \(\operatorname{Cov}[X, E(Y|X)] = \operatorname{Cov}(X, Y)\) .
 
-证 (1) 由 \(E[g(X)Y|X = x] = g(x)E(Y|X = x)\) , 知 \(E[g(X)Y|X] = g(X)E(Y|X)\) .
-
-(2) 因为 \(E(XY) = E[E(XY|X)]\) ，又由(1)知 \(E(XY|X) = XE(Y|X)\) ，所以有
-
-
-\begin{equation*}
-E (X Y) = E [ X E (Y | X) ].
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{r l} \text {(3)} & \operatorname{Cov} [ X, E (Y | X) ] = E [ X \cdot E (Y | X) ] - E (X) \cdot E (Y) = E (X Y) - E (X) \cdot E (Y) \\ & = \operatorname{Cov} (X, Y). \end{array}
-\end{equation*}
-
+\textbf{复审解答：} 以下等式均按题设的可积性假设理解。
+（1）条件期望的“可提出已知因子”性质：
+\[
+E[g(X)Y\mid X]=g(X)E(Y\mid X)\quad a.s.
+\]
+（2）对（1）取期望并用全期望公式：
+\[
+E(XY)=E\{E(XY\mid X)\}=E[XE(Y\mid X)].
+\]
+（3）利用 \(E[E(Y\mid X)]=EY\) 及（2），
+\[
+\begin{aligned}
+\operatorname{Cov}(X,E(Y\mid X))
+&=E[XE(Y\mid X)]-EX\,E[E(Y\mid X)]\\
+&=E(XY)-EX\,EY=\operatorname{Cov}(X,Y).
+\end{aligned}
+\]
 
 16. 设随机变量 X 与 Y 独立同分布, 都服从参数为 \(\lambda\) 的指数分布. 令
 
@@ -6915,39 +6730,23 @@ Z = \left\{ \begin{array}{l l} 3 X + 1, & X \geqslant Y, \\ 6 Y, & X <   Y. \end
 \end{equation*}
 
 
-求 \(E(Z)\) 
+求 \(E(Z)\)
 
-解 此题有两种计算方法,现分述如下:
-
-解法一 直接按照二元函数期望公式计算
-
-
-\begin{equation*}
-\begin{array}{r l} E (Z) & = \iint_ {x \geqslant y} (3 x + 1) \lambda^ {2} \mathrm{e} ^ {- \lambda (x + y)} \mathrm{d} x \mathrm{d} y + \iint_ {y <   1} 6 y \lambda^ {2} \mathrm{e} ^ {- \lambda (x + y)} \mathrm{d} x \mathrm{d} y \\ & = \int_ {0} ^ {\infty} (3 x + 1) \lambda \mathrm{e} ^ {- \lambda x} \mathrm{d} x \int_ {0} ^ {x} \lambda \mathrm{e} ^ {- \lambda y} \mathrm{d} y + \int_ {0} ^ {\infty} 6 y \lambda \mathrm{e} ^ {- \lambda y} \mathrm{d} y \int_ {0} ^ {y} \lambda \mathrm{e} ^ {- \lambda x} \mathrm{d} x \\ & = \int_ {0} ^ {\infty} (3 x + 1) \lambda \mathrm{e} ^ {- \lambda x} (1 - \mathrm{e} ^ {- \lambda x}) \mathrm{d} x + \int_ {0} ^ {\infty} 6 y \lambda \mathrm{e} ^ {- \lambda y} (1 - \mathrm{e} ^ {- \lambda y}) \mathrm{d} y \\ & = \int_ {0} ^ {\infty} (3 x + 1) \lambda \mathrm{e} ^ {- \lambda x} (1 - \mathrm{e} ^ {- \lambda x}) \mathrm{d} x + \int_ {0} ^ {\infty} 6 x \lambda \mathrm{e} ^ {- \lambda x} (1 - \mathrm{e} ^ {- \lambda x}) \mathrm{d} x \\ & = \int_ {0} ^ {\infty} (9 x + 1) \lambda \mathrm{e} ^ {- \lambda x} (1 - \mathrm{e} ^ {- \lambda x}) \mathrm{d} x \\ & = \int_ {0} ^ {\infty} (9 x + 1) \lambda \mathrm{e} ^ {- \lambda x} \mathrm{d} x - \int_ {0} ^ {\infty} (9 x + 1) \lambda \mathrm{e} ^ {- 2 \lambda x} \mathrm{d} x \\ & = \int_ {0} ^ {\infty} (9 x + 1) \lambda \mathrm{e} ^ {- \lambda x} \mathrm{d} x - \frac {1}{2} \int_ {0} ^ {\infty} (9 x + 1) 2 \lambda \mathrm{e} ^ {- 2 \lambda x} \mathrm{d} x \\ & = \frac {9}{\lambda} + 1 - \frac {1}{2} (\frac {9}{2 \lambda} + 1) = \frac {1}{2} + \frac {2 7}{4 \lambda}. \end{array}
-\end{equation*}
-
-
-解法二 利用条件期望计算
-
-在 X = x 给定时, \(Z = \begin{cases} 3x + 1, & x \geqslant Y, \\ 6Y, & x < Y \end{cases}\) 是关于 Y 的函数.
-
-
-\begin{equation*}
-\begin{array}{r l} E (Z \mid X = x) & = \int_ {0} ^ {\lambda} (3 x + 1) \lambda \mathrm{e} ^ {- \lambda y} \mathrm{d} y + \int_ {\tau} ^ {\infty} 6 y \lambda \mathrm{e} ^ {- \lambda y} \mathrm{d} y \\ & = (3 x + 1) (1 - \mathrm{e} ^ {- \lambda x}) + 6 x \mathrm{e} ^ {- \lambda x} + \frac {6}{\lambda} \mathrm{e} ^ {- \lambda x} \end{array}
-\end{equation*}
-
-
-
-\begin{equation*}
-= 3 x + 1 + \mathrm{e} ^ {- \lambda x} \left(3 x + \frac {6}{\lambda} - 1\right),
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{r l} E (Z) & = E [ E (Z \mid X) ] = E \left[ 3 X + 1 + e ^ {- \lambda X} \left(3 X + \frac {6}{\lambda} - 1\right) \right] \\ & = 3 E (X) + 1 + \int_ {0} ^ {\infty} \lambda e ^ {- 2 \lambda x} \left(3 x + \frac {6}{\lambda} - 1\right) d x \\ & = \frac {3}{\lambda} + 1 + \frac {1}{2} \int_ {0} ^ {\infty} 2 \lambda e ^ {- 2 \lambda x} \left(3 x + \frac {6}{\lambda} - 1\right) d x \\ & = \frac {3}{\lambda} + 1 + \frac {1}{2} \left(\frac {3}{2 \lambda} + \frac {6}{\lambda} - 1\right) = \frac {1}{2} + \frac {2 7}{4 \lambda}. \end{array}
-\end{equation*}
-
+\textbf{复审解答：} 令 \(A=\{X\ge Y\}\)。独立同分布连续变量给 \(P(A)=1/2\)，且
+\[
+E[X\mathbf1_A]
+=\int_0^\infty x\lambda e^{-\lambda x}(1-e^{-\lambda x})dx
+=\frac{3}{4\lambda}.
+\]
+由交换对称性 \(E[Y\mathbf1_{A^c}]=3/(4\lambda)\)。因此
+\[
+\begin{aligned}
+EZ
+&=3E[X\mathbf1_A]+P(A)+6E[Y\mathbf1_{A^c}]\\
+&=\frac{9}{4\lambda}+\frac12+\frac{18}{4\lambda}
+=\frac12+\frac{27}{4\lambda}.
+\end{aligned}
+\]
 
 17. 设随机变量 \(X \sim N(\mu, 1), Y \sim N(0, 1)\) ，且 \(X\) 与 \(Y\) 相互独立，令
 
@@ -6967,23 +6766,15 @@ I = \left\{ \begin{array}{l l} 1, & Y <   X, \\ 0, & X \leqslant Y. \end{array} 
 
 (提示:X - Y 的分布是什么？)
 
-证 (1) \(E(I|X = x) = P(I = 1|X = x) = P(Y < X|X = x) = P(Y < x) = \Phi (x).\) 
-
-(2) 由(1)知, \(\Phi(X)=E(I|X)\) ,所以
-
-
-\begin{equation*}
-E [ \Phi (X) ] = E [ E (I | X) ] = E (I) = P (I = 1) = P (Y <   X).
-\end{equation*}
-
-
-（3）由（2）知 \(E[\Phi (X)] = P(Y < X) = P(X - Y > 0)\) . 因为 \(X\) 与 \(Y\) 相互独立，所以 \(X - Y \sim N(\mu,2)\) ，由此得
-
-
-\begin{equation*}
-P (X - Y > 0) = 1 - \Phi (- \mu / \sqrt {2}) = \Phi (\mu / \sqrt {2}).
-\end{equation*}
-
+\textbf{复审解答：} 给定 \(X=x\)，事件 \(I=1\) 等价于 \(Y<x\)，所以
+\[
+E(I\mid X=x)=P(Y<x)=\Phi(x).
+\]
+再由全期望公式，
+\[
+E[\Phi(X)]=E[E(I\mid X)]=E(I)=P(Y<X).
+\]
+因 \(X-Y\sim N(\mu,2)\)，故 \(P(Y<X)=\Phi(\mu/\sqrt2)\)。
 
 18. 设 \(X_{1}, X_{2}, \cdots\) 为独立同分布的随机变量序列，且方差存在。随机变量 N 只取正整数值， \(\operatorname{Var}(N)\) 存在，且 N 与 \(\{X_{n}\}\) 独立。证明：
 
@@ -6992,36 +6783,21 @@ P (X - Y > 0) = 1 - \Phi (- \mu / \sqrt {2}) = \Phi (\mu / \sqrt {2}).
 \operatorname{Var} \left(\sum_ {i = 1} ^ {N} X _ {i}\right) = \operatorname{Var} (N) \left[ E \left(X _ {1}\right) \right] ^ {2} + E (N) \operatorname{Var} \left(X _ {1}\right).
 \end{equation*}
 
-
-证 因为
-
-
-\begin{equation*}
-\begin{array}{r l} E \left(\sum_ {i = 1} ^ {N} X _ {i}\right) & = \sum_ {n = 1} ^ {\infty} E \left(\sum_ {i = 1} ^ {n} X _ {i}\right) P (N = n) \\ & = \sum_ {n = 1} ^ {\infty} n E (X _ {1}) P (N = n) = E (X _ {1}) E (N), \end{array}
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{r l} E \left[ \left(\sum_ {i = 1} ^ {N} X _ {i}\right) ^ {2} \right] & = \sum_ {n = 1} ^ {\infty} E \left[ \left(\sum_ {i = 1} ^ {n} X _ {i}\right) ^ {2} \right] P (N = n) \\ & = \sum_ {n = 1} ^ {\infty} \left\{n E (X _ {1} ^ {2}) + n (n - 1) [ E (X _ {1}) ] ^ {2} \right\} P (N = n) \end{array}
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{l} = \sum_ {n = 1} ^ {\infty} \left\{n \operatorname{Var} (X _ {1}) + n ^ {2} [ E (X _ {1}) ] ^ {2} \right\} P (N = n) \\ = E (N) \operatorname{Var} (X _ {1}) + E (N ^ {2}) [ E (X _ {1}) ] ^ {2}, \end{array}
-\end{equation*}
-
-
-所以
-
-
-\begin{equation*}
-\begin{array}{r l} \operatorname{Var} \left(\sum_ {i = 1} ^ {N} X _ {i}\right) & = E (N) \operatorname{Var} (X _ {1}) + E (N ^ {2}) [ E (X _ {1}) ] ^ {2} - [ E (X _ {1}) ] ^ {2} [ E (N) ] ^ {2} \\ & = \operatorname{Var} (N) [ E (X _ {1}) ] ^ {2} + E (N) \operatorname{Var} (X _ {1}). \end{array}
-\end{equation*}
-
-
-\chapter{大数定律与中心极限定理}
+\textbf{复审解答：} 令 \(S_N=\sum_{i=1}^NX_i\)，记 \(\mu=EX_1,\sigma^2=\operatorname{Var}(X_1)\)。由 \(N\) 与序列独立，
+\[
+E(S_N\mid N)=N\mu,\qquad
+\operatorname{Var}(S_N\mid N)=N\sigma^2.
+\]
+全方差公式给
+\[
+\begin{aligned}
+\operatorname{Var}(S_N)
+&=E[\operatorname{Var}(S_N\mid N)]
++\operatorname{Var}(E[S_N\mid N])\\
+&=\sigma^2E(N)+\mu^2\operatorname{Var}(N).
+\end{aligned}
+\]
+题设二阶矩存在保证右侧有限。
 
 \subsection*{§ 4.1 随机变量序列的两种收敛性}
 
