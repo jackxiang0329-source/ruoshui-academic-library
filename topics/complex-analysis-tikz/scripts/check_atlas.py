@@ -11,11 +11,40 @@ figures = re.findall(r"(?m)^\\ComplexFigure\{([^{}]+)\}", main)
 labels = re.findall(r"(?m)^\\ComplexFigure.+\}\{([^{}]+)\}$", main)
 assert [int(name[:3]) for name in figures] == list(range(1, 101))
 assert len(labels) == len(set(labels)) == len(figures)
-assert sorted(p.stem for p in (ROOT / "figures").glob("*.tex")) == figures
-for name in figures:
-    source = (ROOT / "figures" / f"{name}.tex").read_text(encoding="utf-8")
-    assert source.count(r"\begin{tikzpicture}") == source.count(r"\end{tikzpicture}") == 1, name
-    assert r"\includegraphics" not in source, name
+import hashlib
+import sys
+
+pattern = re.compile(
+    r"^% BEGIN ([\w-]+) sha=([a-f0-9]{40}) bytes=(\d+)\n"
+    r"\\expandafter\\def\\csname AtlasSource@\1\\endcsname\{%\n"
+    r"(.*?)^\}% END \1\n", re.M | re.S)
+bundles = ["001-017", "018-034", "035-051", "052-068", "069-084", "085-100"]
+assert sorted(p.name for p in (ROOT / "figures").glob("*.tex")) == [
+    f"batch-{key}.tex" for key in bundles]
+assert re.findall(r"\\input\{figures/batch-([^{}]+)\.tex\}", main) == bundles
+assert r"\csname AtlasSource@#1\endcsname" in main
+sources = {}
+for key in bundles:
+    text = (ROOT / "figures" / f"batch-{key}.tex").read_bytes().decode("utf-8")
+    matches = list(pattern.finditer(text))
+    first, last = map(int, key.split("-"))
+    assert [int(m[1][:3]) for m in matches] == list(range(first, last + 1))
+    assert text[matches[0].start():] == "".join(m[0] for m in matches)
+    for match in matches:
+        name, sha, size, source = match.groups()
+        raw = source.encode("utf-8")
+        digest = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+        assert len(raw) == int(size) and digest == sha, name
+        assert name not in sources, name
+        assert source.count(r"\begin{tikzpicture}") == source.count(r"\end{tikzpicture}") == 1, name
+        assert r"\includegraphics" not in source, name
+        sources[name] = source
+assert list(sources) == figures
+if len(sys.argv) > 1:
+    if len(sys.argv) == 3 and sys.argv[1] == "--extract" and sys.argv[2] in sources:
+        sys.stdout.buffer.write(sources[sys.argv[2]].encode("utf-8"))
+        sys.exit(0)
+    raise SystemExit("Usage: check_atlas.py [--extract FIGURE_NAME]")
 
 # 001--006: plane geometry, principal argument, and regions.
 z = 3+2j
