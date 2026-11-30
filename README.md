@@ -45,7 +45,7 @@
 | 线性代数——挑战性习题（第2版） | [zhang-challenging-problems](books/zhang-challenging-problems/) | [main.tex](books/zhang-challenging-problems/main.tex) |
 | 高等代数（张贤科） | [zhang-xuke-advanced-algebra](books/zhang-xuke-advanced-algebra/) | [main.tex](books/zhang-xuke-advanced-algebra/main.tex) |
 | 高等代数解题方法（张贤科） | [zhang-xuke-algebra-problem-methods](books/zhang-xuke-algebra-problem-methods/) | [main.tex](books/zhang-xuke-algebra-problem-methods/main.tex) |
-| 高等代数解题法（赵礼峰） | [zhao-lifeng-algebra-problem-methods](books/zhao-lifeng-algebra-problem-methods/) | [main.tex](books/zhao-lifeng-algebra-problem-methods/main.tex)（1.1–1.3节阶段稿；[原稿](books/zhao-lifeng-algebra-problem-methods/source.md)保留） |
+| 高等代数解题法（赵礼峰） | [zhao-lifeng-algebra-problem-methods](books/zhao-lifeng-algebra-problem-methods/) | [main.tex](books/zhao-lifeng-algebra-problem-methods/main.tex)（第1章四节阶段稿；[原稿](books/zhao-lifeng-algebra-problem-methods/source.md)保留） |
 | 高等代数题解精粹（钱吉林，第2版） | [qian-jilin-algebra-solutions](books/qian-jilin-algebra-solutions/) | [source.md](books/qian-jilin-algebra-solutions/source.md)（原稿，待正文重构） |
 | 考研高等代数辅导——精选名校真题（刘洪星） | [liu-hongxing-algebra-exam-guide](books/liu-hongxing-algebra-exam-guide/) | [source.md](books/liu-hongxing-algebra-exam-guide/source.md)（原稿，待正文重构） |
 | 高等代数考研教案（北大第四版，第3版，徐仲等） | [xu-zhong-algebra-exam-lesson-plans](books/xu-zhong-algebra-exam-lesson-plans/) | [source.md](books/xu-zhong-algebra-exam-lesson-plans/source.md)（原稿，待正文重构） |
@@ -76,7 +76,7 @@ make zhang-check           # Zhang 挑战性习题专项验收
 
 ## 全库累计数学质检概况（2026-11-30）
 
-最新推进：赵礼峰《高等代数解题法》唯一正文入口已建立，完成1.1–1.3节阶段性学习整理（原目录25个编号节，3/25=12%），覆盖19例45题共64项，其中62项依可见题意独立推导、2项识别缺损仅给条件解答（1.1-3、1.3-7）；1.3-10按可见题干解释并待原页复核。11项代数恒等式通过独立 SymPy 符号复算；含中文及公式的代表性片段使用 ctexbook 实际 XeLaTeX 编译两遍（2页，无横向溢出或缺字等指定错误），不等于正式 ElegantBook 全稿构建。正文版本 [82ca47e 对应文件](books/zhao-lifeng-algebra-problem-methods/main.tex)，下一断点1.4节。原稿未改动，未新增零散章节或重复归档。
+最新推进：赵礼峰《高等代数解题法》第1章四节已完成阶段性学习整理，累计25例67题共92项，89项按可见题意独立推导，3项缺损仅给条件解答（习题1.1-3、1.3-7、1.4-4），1.3-10的求值位置仍需原页核验。原目录九章共27个编号节（逐章节数4、2、2、5、2、3、5、2、2），旧统计25节有误，现为4/27=14.81%章节重构覆盖。第1.4节本轮新增6例22题；重点勘误包括韦达系数符号、平方和分解的首项常数、复共轭条件和倒数多项式零常数例外。2026-11-30本轮实际使用SymPy通过11组独立检查，使用本地XeLaTeX及ctexbook对本节代表性公式片段编译两遍，1页、日志无Overfull/Missing character/未定义控制序列及TeX错误；未取得正式ElegantBook全稿编译或视觉验收证据。上轮台账中11项复算及2页片段编译未有可追溯执行记录，本次撤销该未经证实的表述，不与本轮实测混计。正文提交 [cddca1f](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/cddca1f24ab442f0f8642204810a8caa40c16957)，下一断点2.1节行列式定义与计算技巧。原稿未改动，无重复归档。
 
 
 新增四册高代考研教辅：全库36个目录，历史32册有部分数学核查记录；本批4册各抽核1题/例，累计36/36至少有局部数学核查，0册无任何数学核查记录。全书严格终审、正式编译及PDF逐页视觉验收尚无统一闭合证据，36册待确认；本批4册均未完成全书正文重构及正式编译，其中赵礼峰册已进入逐节重构，逐题终审完成率不得用单题抽核冒充。以下32册记录为入库前历史基线。
