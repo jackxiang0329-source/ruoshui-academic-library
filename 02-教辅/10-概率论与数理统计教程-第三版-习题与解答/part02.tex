@@ -3173,59 +3173,30 @@ p (x; \theta) = \frac {3 x ^ {2}}{\theta^ {3}}, 0 <   x <   \theta , \theta > 0.
 
 \subsection*{内容概要}
 
-1. 贝叶斯统计推断使用的三种信息
+贝叶斯模型由先验分布与给定参数的观测模型组成。设参数先验密度为 \(\pi(\theta)\)，独立同分布条件样本的似然为 \(L(\theta;x)=\prod_i p(x_i\mid\theta)\)。若边际似然 \(m(x)=\int_\Theta L(u;x)\pi(u)\,du\) 有限且严格正，则后验密度为
+\[
+\pi(\theta\mid x)=\frac{L(\theta;x)\pi(\theta)}{m(x)}.
+\]
+离散先验用求和代替积分；条件样本独立并不意味着对参数积分后仍独立。边际似然在固定模型内不含待估参数，但可用于模型比较，不能说它没有任何统计信息。
 
-- 总体信息,总体分布或总体所属分布族提供的信息;
+点估计须与损失函数相联系。平方损失在后验二阶矩有限时由后验均值最小化；绝对损失在后验一阶矩有限时由任一后验中位数最小化。最大后验估计（MAP）是使后验密度达到最大值的参数点，而非密度最大值本身；可能不唯一、不存在，并依赖参数化。后验均值、MAP与频率学派MLE一般不同。以下题目未另说明时采用后验均值。
 
-- 样本信息，从总体中抽取样本所得观测值提供的信息；
+共轭先验是经观测更新后仍属于同一参数分布族的先验。统一约定：\(Ga(a,b)\) 表示形状 \(a>0\)、速率 \(b>0\)；\(IGa(a,b)\) 表示其倒数分布；\(Be(a,b)\) 的两个形状参数均为正。
 
-- 先验信息,在试验前人们对要做的问题在经验上和资料上所了解的信息.
-
-2. 贝叶斯统计的基本观点 任一未知量 \(\theta\) 都可看作随机变量, 用一个概率分布来描述 \(\theta\) 是最好的办法, 在获得样本以前这个分布称为先验分布. 在获得样本以后, 这个分布称为后验分布.
-
-\subsection*{3. 贝叶斯公式的密度函数形式}
-
-- 总体依赖于参数 \(\theta\) 的概率函数在贝叶斯统计中记为 \(p(x|\theta)\) ，它表示在随机变量 \(\theta\) 取某个给定值时总体的条件概率函数；
-
-- 根据参数 \(\theta\) 的先验信息设法确定先验分布 \(\pi(\theta)\) ;
-
-- 从贝叶斯观点看, 样本 \(x_{1}, x_{2}, \cdots, x_{n}\) 的产生分两步进行. 首先从先验分布 \(\pi(\theta)\) 产生一个样本 \(\theta_{0}\) , 然后从 \(p(x_{1}, x_{2}, \cdots, x_{n} \mid \theta_{0})\) 中产生一组样本. 这时样本的联合条件概率函数为 \(p(x_{1}, x_{2}, \cdots, x_{n} \mid \theta_{0}) = \prod_{i=1}^{n} p(x_{i} \mid \theta_{0})\) , 这个分布综合了总体信息和样本信息;
-
-- \(\theta_0\) 是不可知的，它是按先验分布 \(\pi (\theta)\) 产生的.为把先验信息综合进去，不能只考虑 \(\theta_0\) ，对 \(\theta\) 的其他值发生的可能性也要加以考虑，故要用 \(\pi (\theta)\) 进行综合.这样一来，样本 \(x_{1},x_{2},\dots ,x_{n}\) 和参数 \(\theta\) 的联合分布为 \(h(x_{1},x_{2},\dots ,x_{n},\theta) = p(x_{1},x_{2},\dots ,x_{n}|\theta)\cdot\) \(\pi (\theta)\) ，这个联合分布把总体信息、样本信息和先验信息三种可用信息都综合进去了；
-
-- 分析的目的是要对未知参数 \(\theta\) 作统计推断. 在没有样本信息时, 人们只能依据先验分布对 \(\theta\) 作出推断. 在有了样本观测值 \(x_{1}, x_{2}, \cdots, x_{n}\) 之后, 则应依据 \(h(x_{1}, x_{2}, \cdots, x_{n}, \theta)\) 对 \(\theta\) 作出推断. 由于 \(h(x_{1}, x_{2}, \cdots, x_{n}, \theta)\) 可分解为 \(h(x_{1}, x_{2}, \cdots, x_{n}, \theta) =\) \(\pi(\theta\mid x_{1},x_{2},\cdots,x_{n})m(x_{1},x_{2},\cdots,x_{n})\) ，其中 \(m(x_{1},x_{2},\cdots,x_{n})=\int_{\Theta}h(x_{1},x_{2},\cdots,x_{n},\theta)\mathrm{d}\theta=\int_{\Theta}p(x_{1},x_{2},\cdots,x_{n}\mid\theta)\pi(\theta)\mathrm{d}\theta\) 是 \(x_{1},x_{2},\cdots,x_{n}\) 的边际概率函数，它与 \(\theta\) 无关，不含 \(\theta\) 的任何信息。因此能用来对 \(\theta\) 作出推断的仅是条件分布 \(\pi(\theta\mid x_{1},x_{2},\cdots,x_{n})\) ，它的计算公式是
-
-
-\begin{equation*}
-\pi (\theta \mid x _ {1}, x _ {2}, \dots , x _ {n}) = \frac {h (x _ {1} , x _ {2} , \cdots , x _ {n} , \theta)}{m (x _ {1} , x _ {2} , \cdots , x _ {n})} = \frac {p (x _ {1} , x _ {2} , \cdots , x _ {n} \mid \theta) \pi (\theta)}{\int_ {\Theta} p (x _ {1} , x _ {2} , \cdots , x _ {n} \mid \theta) \pi (\theta) \mathrm{d} \theta},
-\end{equation*}
-
-
-这个条件分布称为 \(\theta\) 的后验分布, 它集中了总体、样本和先验中有关 \(\theta\) 的一切信息.
-
-后验分布 \(\pi(\theta|x_{1},x_{2},\cdots,x_{n})\) 的计算公式就是用密度函数表示的贝叶斯公式. 它是用总体和样本对先验分布 \(\pi(\theta)\) 作调整的结果, 贝叶斯统计的一切推断都基于后验分布进行.
-
-4. 贝叶斯估计 基于后验分布 \(\pi(\theta|x_{1},x_{2},\cdots,x_{n})\) 对 \(\theta\) 所作的贝叶斯估计有多种，常用有如下三种：
-
-- 使用后验分布的密度函数最大值作为 \(\theta\) 的点估计，称为最大后验估计；
-
-- 使用后验分布的中位数作为 \(\theta\) 的点估计，称为后验中位数估计；
-
-- 使用后验分布的均值作为 \(\theta\) 的点估计, 称为后验期望估计. 这是使用最为频繁的贝叶斯估计.
-
-在不注明的情况下,通常提到的贝叶斯估计指后验期望估计.
-
-5. 共轭先验分布 设 \(\theta\) 是总体分布中的参数, \(\pi(\theta)\) 是其先验分布, 若对任意的样本观测值得到的后验分布 \(\pi(\theta | X)\) 与 \(\pi(\theta)\) 属于同一个分布族, 则称该分布族是 \(\theta\) 的共轭先验分布 (族).
-
-- 二项分布 \(b(n, \theta)\) 中的成功概率 \(\theta\) 的共轭先验分布是贝塔分布 \(Be(a, b)\) ;
-
-- 泊松分布 \(P(\theta)\) 中的均值 \(\theta\) 的共轭先验分布是伽马分布 \(Ga(\alpha, \lambda)\) ;
-
-- 在方差已知时,正态均值 \(\theta\) 的共轭先验分布是正态分布 \(N(\mu, \tau^2)\) ;
-
-- 在均值已知时，正态方差 \(\sigma^2\) 的共轭先验分布是倒伽马分布 \(IGa(\alpha, \lambda)\) （若 \(X \sim Ga(\alpha, \lambda)\) ，则 \(X^{-1}\) 的分布称为倒伽马分布 \(IGa(\alpha, \lambda)\) ）.
-
-6. 超参数 先验分布中的未知参数称为超参数. 应尽力对各种先验信息进行加工获得超参数的估计.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+观测模型及未知参数 & 共轭先验族\\
+\midrule
+Bernoulli或二项成功概率 & Beta\\
+Poisson均值 & Gamma\\
+正态均值（方差已知） & 正态\\
+正态方差（均值已知） & 逆Gamma\\
+多项分布概率向量 & Dirichlet\\
+\bottomrule
+\end{tabular}
+\end{center}
+先验族的参数称超参数，可由外部信息确定，也可通过层级模型或经验贝叶斯估计；后两者的处理方式及不确定性应另行说明。
 
 \subsection*{习题与解答6.5}
 
@@ -3239,53 +3210,20 @@ P (\lambda = 1. 5) = 0. 4 5, \quad P (\lambda = 1. 8) = 0. 5 5,
 
 现检查了一箱产品, 发现有 3 个不合格品, 试求 \(\lambda\) 的后验分布.
 
-解 \(P(X = 3 \mid \lambda = 1.5) = \frac{1.5^3}{3!}\mathrm{e}^{-1.5}, P(X = 3 \mid \lambda = 1.8) = \frac{1.8^3}{3!}\mathrm{e}^{-1.8}\) , 因此
-
-
-\begin{equation*}
-P (X = 3) = P (X = 3 \mid \lambda = 1. 5) P (\lambda = 1. 5) + P (X = 3 \mid \lambda = 1. 8) P (\lambda = 1. 8)
-\end{equation*}
-
-
-
-\begin{equation*}
-= \frac {1 . 5 1 8 7 5 \mathrm{e} ^ {- 1 . 5} + 3 . 2 0 7 6 \mathrm{e} ^ {- 1 . 8}}{6}.
-\end{equation*}
-
-
-由以上结果我们可以得到 \(\lambda\) 的后验分布
-
-
-\begin{equation*}
-\begin{array}{r l} P (\lambda = 1. 5 \mid X = 3) & = \frac {P (X = 3 \mid \lambda = 1 . 5) P (\lambda = 1 . 5)}{P (X = 3)} \\ & = \frac {1 . 5 1 8 7 5 \mathrm{e} ^ {- 1 . 5}}{1 . 5 1 8 7 5 \mathrm{e} ^ {- 1 . 5} + 3 . 2 0 7 6 \mathrm{e} ^ {- 1 . 8}} = 0. 3 8 9 9, \end{array}
-\end{equation*}
-
-
-
-\begin{equation*}
-P (\lambda = 1. 8 \mid X = 3) = 1 - 0. 3 8 9 9 = 0. 6 1 0 1.
-\end{equation*}
-
+\textbf{复审解答：} 由离散Bayes公式，两个后验权重分别正比于 \(w_1=0.45(1.5)^3e^{-1.5}\) 和 \(w_2=0.55(1.8)^3e^{-1.8}\)，公共因子 \(1/3!\) 消去。因此
+\[
+P(\lambda=1.5\mid X=3)=\frac{w_1}{w_1+w_2}\approx0.3899,
+\quad P(\lambda=1.8\mid X=3)\approx0.6101.
+\]
+两者相加为1，且观察到3个不合格品使较大的泊松均值获得更高后验权重。
 
 2. 设总体为均匀分布 \(U(\theta, \theta + 1), \theta\) 的先验分布是均匀分布 \(U(10, 16)\) . 现有三个观测值: 11.7, 12.1, 12.0. 求 \(\theta\) 的后验分布.
 
-解 当 \(\theta < x_{i} < \theta + 1, i = 1,2,3,10 < \theta < 16\) ，即 \(10 < \theta < x_{(1)} < x_{(3)} < \theta + 1\) 时， \(x_{1}, x_{2}, x_{3}, \theta\) 的联合分布为
-
-
-\begin{equation*}
-h \left(x _ {1}, x _ {2}, x _ {3}, \theta\right) = p \left(x _ {1}, x _ {2}, x _ {3} \mid \theta\right) \pi (\theta) = \frac {1}{6},
-\end{equation*}
-
-
-其中 \(\theta < x_{(1)} < x_{(3)} < \theta + 1\) 或 \(x_{(3)} - 1 < \theta < x_{(1)}\) . 此处观测值为 \(x_{(1)} = 11.7, x_{(3)} = 12.1,\) 11.1 < \(\theta\) < 11.7, 它位于区间 (10, 16) 内, 故后验密度函数为
-
-
-\begin{equation*}
-\pi (\theta \mid x _ {1}, x _ {2}, x _ {3}) = \frac {h (x _ {1} , x _ {2} , x _ {3} , \theta)}{\int_ {1 1 . 1} ^ {1 1 . 7} h (x _ {1} , x _ {2} , x _ {3} , \theta) \mathrm{d} \theta} = \frac {\frac {1}{6}}{\int_ {1 1 . 1} ^ {1 1 . 7} \frac {1}{6} \mathrm{d} \theta} = \frac {1}{0 . 6},
-\end{equation*}
-
-
-即 \(\theta\) 的后验分布为 \(U(11.1,11.7)\) .
+\textbf{复审解答：} 三个观测的似然为 \(\mathbf1_{\{x_{(n)}-1<\theta<x_{(1)}\}}\)。与先验支持 \((10,16)\) 相交，得到 \((11.1,11.7)\)。在该区间内先验密度和似然均为常数，归一化后
+\[
+\pi(\theta\mid x)=\frac1{0.6}\mathbf1_{\{11.1<\theta<11.7\}}.
+\]
+即后验为 \(U(11.1,11.7)\)，端点密度取值不影响后验概率。
 
 3. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 是来自几何分布的样本，总体分布列为
 
@@ -3301,53 +3239,38 @@ P (X = k \mid \theta) = \theta (1 - \theta) ^ {k}, k = 0, 1, 2, \dots ,
 
 (2) 若 4 次观测值为 4,3,1,6, 求 \(\theta\) 的贝叶斯估计.
 
-解 （1）样本和 \(\theta\) 的联合密度函数为 \(h(x_{1}, x_{2}, \cdots, x_{n}, \theta) = \theta^{n}(1 - \theta)^{\sum_{i=1}^{n} x_{i}}\) ，于是
+\textbf{复审解答：} （1）记 \(S=\sum_i x_i\)。几何分布从0开始计数，似然为 \(\theta^n(1-\theta)^S\)，均匀先验即 \(Be(1,1)\)。乘积归一化得
+\[
+\pi(\theta\mid x)=
+\frac{\theta^n(1-\theta)^S}{B(n+1,S+1)},\quad 0<\theta<1.
+\]
+即 \(Be(n+1,S+1)\)。
 
-
-\begin{equation*}
-\begin{array}{r l} \pi (\theta | x _ {1}, x _ {2}, \dots , x _ {n}) & = \frac {h (x _ {1} , x _ {2} , \cdots , x _ {n} , \theta)}{\int h (x _ {1} , x _ {2} , \cdots , x _ {n} , \theta) \mathrm{d} \theta} = \frac {\theta^ {n} (1 - \theta) ^ {\sum_ {i = 1} ^ {n} x _ {i}}}{\int_ {0} ^ {1} \theta^ {n} (1 - \theta) ^ {\sum_ {i = 1} ^ {n} x _ {i}} \mathrm{d} \theta} \\ & = \frac {\Gamma (n + \sum_ {i = 1} ^ {n} x _ {i} + 2)}{\Gamma (n + 1) \Gamma (\sum_ {i = 1} ^ {n} x _ {i} + 1)} \theta^ {n} (1 - \theta) ^ {\sum_ {i = 1} ^ {n} x _ {i}}, \end{array}
-\end{equation*}
-
-
-因此， \(\theta\) 的后验分布为 \(Be(n + 1, \sum_{i=1}^{n} x_i + 1)\) 。
-
-（2）当有观测值为4,3,1,6时， \(\theta\) 的后验分布为 \(Be(5,15)\) ，采用后验期望估计，则有 \(\hat{\theta}_{B}=\frac{5}{5+15}=0.25\) .
+（2）\(n=4,S=14\)，故后验 \(Be(5,15)\)。平方损失下的后验均值估计为 \(5/20=0.25\)。
 
 4. 验证: 泊松分布的均值 \(\lambda\) 的共轭先验分布是伽马分布.
 
-证 泊松分布的概率函数为 \(P(X = x \mid \lambda) = \frac{\lambda^x}{x!} \mathrm{e}^{-\lambda}\) , 若 \(\lambda\) 的先验分布为伽马分布 \(Ga(\alpha, \beta)\) , 其密度函数为 \(\pi(\lambda) = \frac{\beta^\alpha}{\Gamma(\alpha)} \lambda^{\alpha - 1} \mathrm{e}^{-\beta \lambda}\) , 对来自泊松分布 \(P(\lambda)\) 的样本 \(x_1, x_2, \dots, x_n, \lambda\) 的后验分布为
-
-
-\begin{equation*}
-\begin{array}{l} \pi (\lambda | x _ {1}, x _ {2}, \dots , x _ {n}) = \frac {\left(\prod_ {i = 1} ^ {n} \frac {\lambda^ {x _ {i}}}{x _ {i} !} \mathrm{e} ^ {- \lambda}\right) \cdot \frac {\beta^ {\alpha}}{\Gamma (\alpha)} \lambda^ {\alpha - 1} \mathrm{e} ^ {- \beta \lambda}}{\int_ {0} ^ {\infty} \left(\prod_ {i = 1} ^ {n} \frac {\lambda^ {x _ {i}}}{x _ {i} !} \mathrm{e} ^ {- \lambda}\right) \cdot \frac {\beta^ {\alpha}}{\Gamma (\alpha)} \lambda^ {\alpha - 1} \mathrm{e} ^ {- \beta \lambda} \mathrm{d} \lambda} \\ = \frac {\lambda^ {\sum_ {i = 1} ^ {n} x _ {i} + \alpha - 1} \mathrm{e} ^ {- (\beta + n) \lambda}}{\int_ {0} ^ {\infty} \lambda^ {\sum_ {i = 1} ^ {n} x _ {i} + \alpha - 1} \mathrm{e} ^ {- (\beta + n) \lambda} \mathrm{d} \lambda} \\ = \frac {(\beta + n) ^ {\sum_ {i = 1} ^ {n} x _ {i} + \alpha}}{\Gamma (\sum_ {i = 1} ^ {n} x _ {i} + \alpha)} \lambda^ {\sum_ {i = 1} ^ {n} x _ {i} + \alpha - 1} \mathrm{e} ^ {- (\beta + n) \lambda}, \end{array}
-\end{equation*}
-
-
-即 \(\lambda\) 的后验分布为 \(Ga\left(\sum_{i=1}^{n} x_i + \alpha, \beta + n\right)\) , 仍为伽马分布, 这说明伽马分布是泊松分布的均值 \(\lambda\) 的共轭先验分布.
+\textbf{复审解答：} 采用Gamma形状--速率参数 \(\alpha,\beta>0\)。独立泊松样本的似然核为 \(\lambda^S e^{-n\lambda}\)，\(S=\sum_i x_i\)。与先验核 \(\lambda^{\alpha-1}e^{-\beta\lambda}\) 相乘，后验为
+\[
+\pi(\lambda\mid x)=
+\frac{(\beta+n)^{\alpha+S}}{\Gamma(\alpha+S)}
+\lambda^{\alpha+S-1}e^{-(\beta+n)\lambda},\quad\lambda>0.
+\]
+即 \(Ga(\alpha+S,\beta+n)\)，仍属于Gamma族，故共轭。
 
 5. 验证: 正态总体方差(均值已知)的共轭先验分布是倒伽马分布(称 X 服从倒伽马分布, 如果 1/x 服从伽马分布).
 
-证 设总体 \(X \mid \sigma^{2} \sim N(\mu_{0}, \sigma^{2})\) ，其中 \(\mu_{0}\) 已知， \(x_{1}, x_{2}, \cdots, x_{n}\) 为其样本，取 \(\sigma^{2}\) 的先验分布为倒伽马分布 \(IGa(\alpha, \lambda)\) ，其密度函数为
-
-
-\begin{equation*}
-\pi \left(\sigma^ {2}\right) = \frac {\lambda^ {\alpha}}{\Gamma (\alpha)} \left(\frac {1}{\sigma^ {2}}\right) ^ {\alpha + 1} \mathrm{e} ^ {- \frac {\lambda}{\sigma^ {2}}}, \sigma^ {2} > 0,
-\end{equation*}
-
-
-则 \(\sigma^2\) 的后验分布为
-
-
-\textcolor{red!65!black}{待核公式：}\textbackslash{}begin\{array\}\{r l\} \textbackslash{}pi (\textbackslash{}sigma\textasciicircum{} \{2\} | x \_ \{1\}, x \_ \{2\}, \textbackslash{}dots , x \_ \{n\}) \& = \textbackslash{}frac \{p (x \_ \{1\} , x \_ \{2\} , \textbackslash{}cdots , x \_ \{n\} | \textbackslash{}sigma\textasciicircum{} \{2\}) \textbackslash{}cdot \textbackslash{}pi (\textbackslash{}sigma\textasciicircum{} \{2\})\}\{\textbackslash{}int p (x \_ \{1\} , x \_ \{2\} , \textbackslash{}cdots , x \_ \{n\} | \textbackslash{}sigma\textasciicircum{} \{2\}) \textbackslash{}cdot \textbackslash{}pi (\textbackslash{}sigma\textasciicircum{} \{2\}) d \textbackslash{}sigma\textasciicircum{} \{2\}\} \textbackslash{}\textbackslash{} \& = \textbackslash{}frac \{(2 \textbackslash{}pi \textbackslash{}sigma\textasciicircum{} \{2\}) \textasciicircum{} \{- \textbackslash{}frac \{n\}\{2\}\} \textbackslash{}exp \textbackslash{}left\textbackslash{}\{- \textbackslash{}frac \{1\}\{2 \textbackslash{}sigma\textasciicircum{} \{2\}\} \textbackslash{}sum\_ \{i = 1\} \textasciicircum{} \{n\} (x \_ \{i\} - \textbackslash{}mu\_ \{0\}) \textasciicircum{} \{2\} \textbackslash{}right\textbackslash{}\} \textbackslash{}cdot \textbackslash{}frac \{\textbackslash{}lambda\textasciicircum{} \{\textbackslash{}alpha\}\}\{\textbackslash{}Gamma (\textbackslash{}alpha)\} \textbackslash{}left(\textbackslash{}frac \{1\}\{\textbackslash{}sigma\textasciicircum{} \{2\}\}\textbackslash{}right) \textasciicircum{} \{\textbackslash{}alpha + 1\} e \textasciicircum{} \{- \textbackslash{}frac \{\textbackslash{}lambda\}\{\textbackslash{}sigma\textasciicircum{} \{2\}\}\} e \textasciicircum{} \{- \textbackslash{}frac \{\textbackslash{}lambda\}\{\textbackslash{}sigma\textasciicircum{} \{2\}\}\} d \textbackslash{}sigma\textasciicircum{} \{2\}\}\textbackslash{}int\_ \{0\} \textasciicircum{} \{\textbackslash{}infty\} (2 \textbackslash{}pi \textbackslash{}sigma\textasciicircum{} \{2\}) \textasciicircum{} \{- \textbackslash{}frac \{n\}\{2\}\} \textbackslash{}exp \textbackslash{}left\textbackslash{}\{- \textbackslash{}frac \{1\}\{2 \textbackslash{}sigma\textasciicircum{} \{2\}\} \textbackslash{}sum\_ \{i = 1\} \textasciicircum{} \{n\} (x \_ \{i\} - \textbackslash{}mu\_ \{0\}) \textasciicircum{} \{2\} \textbackslash{}right\textbackslash{}\} \textbackslash{}cdot \textbackslash{}frac \{\textbackslash{}lambda\textasciicircum{} \{\textbackslash{}alpha\}\}\{\textbackslash{}Gamma (\textbackslash{}alpha)\} \textbackslash{}left(\textbackslash{}frac \{1\}\{\textbackslash{}sigma\textasciicircum{} \{2\}\}
-
-
-
-\begin{equation*}
-= \frac {\left[ \lambda + \frac {1}{2} \sum_ {i = 1} ^ {n} \left(x _ {i} - \mu_ {0}\right) ^ {2} \right] ^ {\alpha + \frac {n}{2}}}{\Gamma \left(\alpha + \frac {n}{2}\right)} \left(\frac {1}{\sigma^ {2}}\right) ^ {\alpha + \frac {n}{2} + 1} \exp \left\{- \frac {1}{\sigma^ {2}} \left[ \lambda + \frac {1}{2} \sum_ {i = 1} ^ {n} \left(x _ {i} - \mu_ {0}\right) ^ {2} \right] \right\},
-\end{equation*}
-
-
-即 \(\sigma^{2}\mid x_{1},x_{2},\cdots,x_{n}\sim IGa\left(\alpha+\frac{n}{2},\lambda+\frac{1}{2}\sum_{i=1}^{n}(x_{i}-\mu_{0})^{2}\right)\) ，这就证明了倒伽马分布是正态总体方差（均值已知）的共轭先验分布.
+\textbf{复审解答：} 记 \(v=\sigma^2>0,\ D=\sum_i(x_i-\mu_0)^2\)，\(\mu_0\) 已知。若 \(v^{-1}\sim Ga(\alpha,\lambda)\)（形状--速率，参数均正），变换Jacobian \(v^{-2}\) 给先验
+\[
+\pi(v)=\frac{\lambda^\alpha}{\Gamma(\alpha)}
+v^{-\alpha-1}e^{-\lambda/v}.
+\]
+似然核为 \(v^{-n/2}e^{-D/(2v)}\)。令 \(a=\alpha+n/2,\ b=\lambda+D/2\)，后验密度为
+\[
+\pi(v\mid x)=\frac{b^a}{\Gamma(a)}v^{-a-1}e^{-b/v},
+\quad v>0.
+\]
+因此 \(v\mid x\sim IGa(a,b)\)，证得共轭性。原损坏公式中的重复指数及错置积分由上述完整归一化推导取代。
 
 6. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 是来自如下总体的一个样本
 
@@ -3361,23 +3284,22 @@ p (x \mid \theta) = \frac {2 x}{\theta^ {2}}, \quad 0 <   x <   \theta .
 
 (2) 若 \(\theta\) 的先验分布为 \(\pi(\theta)=3\theta^{2},0<\theta<1\) , 求 \(\theta\) 的后验分布.
 
-解 \(x_{1}, x_{2}, \cdots, x_{n}\) 的联合密度函数为 \(p(x_{1}, x_{2}, \cdots, x_{n} \mid \theta) = \frac{2^{n}}{\theta^{2n}} \prod_{i=1}^{n} x_{i} I_{|x_{(n)} < \theta|}\) .
+\textbf{复审解答：} 记 \(M=x_{(n)}\)，有效样本要求 \(0<x_i<1,\ 0<M<1\)。似然核为 \(\theta^{-2n}\mathbf1_{\{\theta>M\}}\)。
 
-(1) 对先验分布 \(U(0,1)\) ，当 \(x_{(n)} < \theta < 1\) 时，后验分布为
+（1）均匀先验给后验
+\[
+\pi(\theta\mid x)=
+\frac{(2n-1)\theta^{-2n}}{M^{1-2n}-1}
+\mathbf1_{\{M<\theta<1\}}.
+\]
 
-
-\begin{equation*}
-\pi (\theta \mid x _ {1}, x _ {2}, \dots , x _ {n}) = \frac {\theta^ {- 2 n}}{\int_ {x _ {(n)}} ^ {1} \theta^ {- 2 n} \mathrm{d} \theta} = \frac {2 n - 1}{\theta^ {2 n} (x _ {(n)} ^ {- 2 n + 1} - 1)}.
-\end{equation*}
-
-
-(2) 对该先验分布, 当 \(x_{(n)} < \theta < 1\) 时, 后验分布为
-
-
-\begin{equation*}
-\pi (\theta \mid x _ {1}, x _ {2}, \dots , x _ {n}) = \frac {\theta^ {- 2 n + 2}}{\int_ {x _ {(n)}} ^ {1} \theta^ {- 2 n + 2} \mathrm{d} \theta} = \frac {2 n - 3}{\theta^ {2 n - 2} (x _ {(n)} ^ {- 2 n + 3} - 1)}.
-\end{equation*}
-
+（2）先验 \(3\theta^2\) 的后验核为 \(\theta^{2-2n}\)，故
+\[
+\pi(\theta\mid x)=
+\frac{(3-2n)\theta^{2-2n}}{1-M^{3-2n}}
+\mathbf1_{\{M<\theta<1\}}.
+\]
+正整数 \(n\ge1\) 时 \(3-2n\ne0\)；特别 \(n=1\) 时为 \(U(M,1)\)。若观测不在先验预测支持内，边际似然为0，不可用该式归一化。
 
 7. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 是来自如下总体的一个样本
 
@@ -3389,29 +3311,15 @@ p (x \mid \theta) = \theta x ^ {\theta - 1}, \quad 0 <   x <   1.
 
 若取 \(\theta\) 的先验分布为伽马分布, 即 \(\theta \sim Ga(\alpha, \lambda)\) , 求 \(\theta\) 的后验期望估计.
 
-解 \(x_{1}, x_{2}, \cdots, x_{n}\) 与 \(\theta\) 的联合分布为
-
-
-\begin{equation*}
-\begin{array}{r l} h (x _ {1}, x _ {2}, \dots , x _ {n}, \theta) & = \theta^ {n} \prod_ {i = 1} ^ {n} x _ {i} ^ {\theta - 1} \cdot \frac {\lambda^ {\alpha}}{\Gamma (\alpha)} \theta^ {\alpha - 1} \mathrm{e} ^ {- \lambda \theta} \\ & = \frac {\lambda^ {\alpha}}{\Gamma (\alpha)} \theta^ {n + \alpha - 1} \exp \left\{- \theta \left(\lambda - \sum_ {i = 1} ^ {n} \ln x _ {i}\right) \right\} \prod_ {i = 1} ^ {n} x _ {i} ^ {- 1}, \end{array}
-\end{equation*}
-
-
-于是 \(\theta\) 的后验分布为
-
-
-\begin{equation*}
-\begin{array}{r l} \pi (\theta | x _ {1}, x _ {2}, \dots , x _ {n}) & = \frac {h (x _ {1} , x _ {2} , \cdots , x _ {n} , \theta)}{\int h (x _ {1} , x _ {2} , \cdots , x _ {n} , \theta) \mathrm{d} \theta} \\ & = \frac {\left(\lambda - \sum_ {i = 1} ^ {n} \ln x _ {i}\right) ^ {n + \alpha}}{\Gamma \left(\lambda - \sum_ {i = 1} ^ {n} \ln x _ {i}\right)} \theta^ {n + \alpha - 1} \exp \left\{- \theta \left(\lambda - \sum_ {i = 1} ^ {n} \ln x _ {i}\right) \right\}, \end{array}
-\end{equation*}
-
-
-这是一个伽马分布 \(Ga\left(n + \alpha, \lambda - \sum_{i=1}^{n} \ln x_i\right)\) ，因而 \(\theta\) 的后验期望估计为 \(\hat{\theta}_B =\) 
-
-
-\begin{equation*}
-\frac {n + \alpha}{\lambda - \sum_ {i = 1} ^ {n} \ln x _ {i}}.
-\end{equation*}
-
+\textbf{复审解答：} 采用 \(Ga(\alpha,\lambda)\) 的形状--速率约定，\(\alpha,\lambda>0\)。记 \(S=-\sum_i\ln x_i>0\)。似然核为 \(\theta^n e^{-S\theta}\)，与Gamma先验相乘，令 \(a=n+\alpha,b=\lambda+S\)，得
+\[
+\pi(\theta\mid x)=\frac{b^a}{\Gamma(a)}
+\theta^{a-1}e^{-b\theta},\quad\theta>0.
+\]
+原稿归一化分母误写成 \(\Gamma(b)\)，正确的是 \(\Gamma(a)\)。后验为 \(Ga(a,b)\)，平方损失下的贝叶斯估计为
+\[
+\hat\theta_B=\frac{n+\alpha}{\lambda-\sum_i\ln x_i}.
+\]
 
 8. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 是来自均匀分布 \(U(0, \theta)\) 的样本， \(\theta\) 的先验分布是帕雷托分布，其密度函数为 \(\pi(\theta) = \frac{\beta \theta_{0}^{\beta}}{\theta^{\beta+1}}, \theta > \theta_{0}\) ，其中 \(\beta, \theta_{0}\) 是两个已知的常数.
 
@@ -3419,51 +3327,20 @@ p (x \mid \theta) = \theta x ^ {\theta - 1}, \quad 0 <   x <   1.
 
 (2) 求 \(\theta\) 的贝叶斯估计.
 
-解 (1) \(x_{1}, x_{2}, \cdots, x_{n}\) 与 \(\theta\) 的联合分布为
-
-
-\begin{equation*}
-h \left(x _ {1}, x _ {2}, \dots , x _ {n}, \theta\right) = \frac {1}{\theta^ {n}} \cdot \frac {\beta \theta_ {0} ^ {\beta}}{\theta^ {\beta + 1}}, \theta > \theta_ {0}, x _ {(n)} <   \theta .
-\end{equation*}
-
-
-要使 \(\theta >\theta_0\) 与 \(\theta >x_{(n)}\) 同时成立，必须 \(\theta >\max \{x_{(n)},\theta_0\}\) ，所以 \(\theta\) 的后验分布为
-
-
-\begin{equation*}
-\begin{array}{r l} \pi (\theta | x _ {1}, x _ {2}, \dots , x _ {n}) & = \frac {\frac {1}{\theta^ {n}} \cdot \frac {\beta \theta_ {0} ^ {\beta}}{\theta^ {\beta + 1}}}{\int_ {\max (x _ {(n)}, \theta_ {0})} ^ {\infty} \frac {1}{\theta^ {n}} \cdot \frac {\beta \theta_ {0} ^ {\beta}}{\theta^ {\beta + 1}} \mathrm{d} \theta} = \frac {\frac {1}{\theta^ {n + \beta + 1}}}{\int_ {\max (x _ {(n)} , \theta_ {0})} ^ {\infty} \frac {1}{\theta^ {n + \beta + 1}} \mathrm{d} \theta} \\ & = \frac {(n + \beta) [ \max \{x _ {(n)} , \theta_ {0} \} ] ^ {n + \beta}}{\theta^ {n + \beta + 1}}, \quad \theta > \max \{x _ {(n)}, \theta_ {0} \}. \end{array}
-\end{equation*}
-
-
-这是一个参数为 \(n + \beta + 1\) 与 \(\max \{x_{(n)}, \theta_0\}\) 的帕雷托分布，因此帕雷托分布是 \(\theta\) 的共轭先验分布.
-
-(2) 若选用后验期望估计, 则
-
-
-\begin{equation*}
-\begin{array}{r l} \hat {\theta} _ {B} & = \int \theta \cdot \pi (\theta | x _ {1}, x _ {2}, \dots , x _ {n}) \mathrm{d} \theta = \int_ {\max \{x _ {(n)}, \theta_ {0} \}} ^ {\infty} \frac {(n + \beta) [ \max \{x _ {(n)} , \theta_ {0} \} ] ^ {n + \beta}}{\theta^ {n + \beta}} \mathrm{d} \theta \\ & = \frac {(n + \beta) \max \{x _ {(n)} , \theta_ {0} \}}{n + \beta - 1}. \end{array}
-\end{equation*}
-
+\textbf{复审解答：} 设 \(\beta>0,\theta_0>0\)，令 \(b=\max\{x_{(n)},\theta_0\}\)、\(a=n+\beta\)。先验Pareto与均匀似然相乘的核为 \(\theta^{-a-1}\mathbf1_{\{\theta>b\}}\)。积分为 \(b^{-a}/a\)，故
+\[
+\pi(\theta\mid x)=a b^a\theta^{-a-1}\mathbf1_{\{\theta>b\}}.
+\]
+这仍是Pareto族，其形状参数为 \(a=n+\beta\)，而非原稿所写的 \(n+\beta+1\)；后者是密度幂指数的绝对值。后验均值在 \(a>1\) 时为 \(ab/(a-1)\)，即所求均值估计；正常正样本量下此条件自动成立。若强调有限平方损失，还需 \(a>2\) 保证后验二阶矩有限。
 
 9. 设指数分布 \(Exp(\theta)\) 中未知参数 \(\theta\) 的先验分布为伽马分布 \(Ga(\alpha, \lambda)\) ，现从先验信息得知：先验均值为 0.0002，先验标准差为 0.01，试确定先验分布。
 
-解 由于伽马分布 \(Ga(\alpha, \lambda)\) 的均值和方差分别为 \(\alpha / \lambda, \alpha / \lambda^2\) ，由已知条件，可建立如下方程组
-
-
-\begin{equation*}
-\left\{ \begin{array}{l} \frac {\alpha}{\lambda} = 0. 0 0 0 2, \\ \sqrt {\frac {\alpha}{\lambda^ {2}}} = 0. 0 1, \end{array} \right.
-\end{equation*}
-
-
-解之得
-
-
-\begin{equation*}
-\left\{ \begin{array}{l} \alpha = 0. 0 0 0 4, \\ \lambda = 2, \end{array} \right.
-\end{equation*}
-
-
-所以 \(\theta\) 的先验分布为伽马分布 \(Ga(0.0004,2)\) .
+\textbf{复审解答：} 设先验均值 \(m=0.0002\)，标准差 \(s=0.01\)，方差 \(s^2=0.0001\)。形状--速率Gamma满足 \(m=\alpha/\lambda,\ s^2=\alpha/\lambda^2\)，故
+\[
+\lambda=m/s^2=2,\qquad
+\alpha=m^2/s^2=0.0004.
+\]
+因此先验为 \(Ga(0.0004,2)\)。该形状参数很小，先验密度在零附近高度集中且右偏，但均值、方差均存在；若采用尺度参数，则尺度为 \(1/2\)。
 
 10. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 为来自如下幂级数分布的样本，总体分布密度为
 
@@ -3477,41 +3354,14 @@ p (x; c, \theta) = c x ^ {c - 1} \theta^ {- c} I _ {\{0 \leqslant x \leqslant \t
 
 (2) 若 \(\theta\) 已知, 则 c 的共轭先验分布为伽马分布.
 
-证 （1）当 c 已知时，不妨取 \(\pi(\theta)=\alpha\mu^{\alpha}\theta^{-(\alpha+1)}I_{|\theta\geqslant\mu|}\) ，其中 \(\alpha\geqslant1\) 和 \(\mu>0\) 都已知，常记为 \(PA(\alpha,\mu)\) 。则在给出样本 \(x=(x_{1},x_{2},\cdots,x_{n})\) 后 \(\theta\) 的后验分布密度函数为
+\textbf{复审解答：} （1）\(c>0\) 已知，取Pareto先验形状 \(a>0\)、阈值 \(b>0\)。记 \(M=x_{(n)}\)。似然对 \(\theta\) 的核为 \(\theta^{-nc}\mathbf1_{\{\theta\ge M\}}\)。故后验形状 \(a+nc\)、阈值 \(B=\max(b,M)\)，密度
+\[
+(a+nc)B^{a+nc}\theta^{-(a+nc+1)}
+\mathbf1_{\{\theta\ge B\}}.
+\]
+共轭性仅需 \(a>0\)，无需 \(a\ge1\)。
 
-
-\begin{equation*}
-\begin{array}{l} \pi (\theta | x) = \frac {p (x | \theta) \pi (\theta)}{\int_ {0} ^ {\infty} p (x | \theta) \pi (\theta) d \theta} \\ = \frac {c ^ {n} \left(\prod_ {i = 1} ^ {n} x _ {i}\right) ^ {c - 1} \theta^ {- n c} I _ {| \theta \geqslant x _ {(n)} |} \cdot \alpha \mu^ {\alpha} \theta^ {- (1 + \alpha)} I _ {| \theta \geqslant \mu |}}{\int_ {0} ^ {\infty} c ^ {n} \left(\prod_ {i = 1} ^ {n} x _ {i}\right) ^ {c - 1} \theta^ {- n c} I _ {| \theta \geqslant x _ {(n)} |} \cdot \alpha \mu^ {\alpha} \theta^ {- (1 + \alpha)} I _ {| \theta \geqslant \mu |} d \theta} \\ = \frac {\theta^ {- n c} \cdot \theta^ {- (1 + \alpha)} I _ {| \theta \geqslant \theta_ {0} |}}{\int_ {\theta_ {0}} ^ {\infty} \theta^ {- n c} \cdot \theta^ {- (1 + \alpha)} d \theta} = (n c + \alpha) \theta_ {0} ^ {n c + \alpha} \theta^ {- (n c + \alpha + 1)} I _ {| \theta \geqslant \theta_ {0} |}, \end{array}
-\end{equation*}
-
-
-其中 \(\theta_0 = \max \{x_{(n)},\mu \}\) .因此，
-
-
-\begin{equation*}
-\pi (\theta \mid x) \sim P A (n c + \alpha , \theta_ {0}),
-\end{equation*}
-
-
-所以当 c 已知时帕雷托分布为 \(\theta\) 的共扼先验分布.
-
-(2) 当 \(\theta\) 已知时, 不妨取
-
-
-\begin{equation*}
-\pi (c) = \frac {\lambda^ {\alpha}}{\Gamma (\alpha)} \mathrm{e} ^ {- \lambda c} c ^ {\alpha - 1} I _ {\{c > 0 \}},
-\end{equation*}
-
-
-其中 \(\alpha > 0, \lambda > 0\) 都已知. 则给出样本 \(x = (x_{1}, x_{2}, \cdots, x_{n})\) 后 c 的后验分布密度函数
-
-
-\begin{equation*}
-\begin{array}{l} \pi (c \mid x) = \frac {p (x \mid c) \pi (c)}{\int_ {0} ^ {\infty} p (x \mid c) \pi (c) \mathrm{d} c} = \frac {c ^ {n} \left(\prod_ {i = 1} ^ {n} x _ {i}\right) ^ {c - 1} \theta^ {- n c} \cdot \mathrm{e} ^ {- \lambda c} c ^ {\alpha - 1}}{\int_ {0} ^ {\infty} c ^ {n} \left(\prod_ {i = 1} ^ {n} x _ {i}\right) ^ {c - 1} \theta^ {- n c} \cdot \mathrm{e} ^ {- \lambda c} c ^ {\alpha - 1} \mathrm{d} c} \\ = \frac {\left(\lambda - \sum_ {i = 1} ^ {n} (\ln x _ {i} - \ln \theta)\right) ^ {n + \alpha}}{\Gamma (n + \alpha)} c ^ {n + \alpha - 1} \exp \left\{- c [ \lambda - \sum_ {i = 1} ^ {n} (\ln x _ {i} - \ln \theta) ] \right\} \end{array}
-\end{equation*}
-
-
-这说明 \(c \mid x \sim Ga\left(n + \alpha, \lambda - \sum_{i=1}^{n} (\ln x_i - \ln \theta)\right)\) ，证明完成.
+（2）\(\theta>0\) 已知，在 \(0<x_i\le\theta\) 的有效样本下，似然对 \(c\) 的核为 \(c^n e^{-cS}\)，其中 \(S=\sum_i\ln(\theta/x_i)\ge0\)。取 \(Ga(a,b)\)（形状--速率，\(a,b>0\)）先验，后验即 \(Ga(a+n,b+S)\)，因此Gamma共轭。零端点密度的具体取值不影响连续分布；若观测为零须核查数据模型。
 
 11. 某人每天早上在汽车站等公共汽车的时间（单位：min）服从均匀分布 \(U(0, \theta)\) ，其中 \(\theta\) 未知，假设 \(\theta\) 的先验分布为
 
@@ -3523,41 +3373,22 @@ p (x; c, \theta) = c x ^ {c - 1} \theta^ {- c} I _ {\{0 \leqslant x \leqslant \t
 
 假如此人在三个早上等车的时间分别为 \(5 \, min, 3 \, min, 8 \, min\) ，求 \(\theta\) 的后验分布.
 
-解 \(x_{1}, x_{2}, \cdots, x_{n}\) 与 \(\theta\) 的联合分布为
-
-
-\begin{equation*}
-h (x _ {1}, x _ {2}, \dots , x _ {n}, \theta) = \theta^ {- n} {\frac {1 9 2}{\theta^ {4}}}, \quad 0 <   x _ {(1)} <   x _ {(n)} <   \theta , \theta \geqslant 4,
-\end{equation*}
-
-
-此处 \(x_{(1)} = 3, x_{(3)} = 8\) ，所以 \(x_1, x_2, x_3\) 与 \(\theta\) 的联合分布为
-
-
-\begin{equation*}
-h \left(x _ {1}, x _ {2}, x _ {3}, \theta\right) = 1 9 2 \theta^ {- 3 - 4}, \theta > 8,
-\end{equation*}
-
-
-于是 \(\theta\) 的后验分布为
-
-
-\begin{equation*}
-\pi (\theta \mid x _ {1}, x _ {2}, x _ {3}) = \frac {1 9 2 \theta^ {- 3 - 4}}{\int_ {8} ^ {\infty} 1 9 2 \theta^ {- 3 - 4} \mathrm{d} \theta} = 6 \times 8 ^ {6} \theta^ {- 7} = 1 5 7 2 8 6 4 \theta^ {- 7}, \theta > 8.
-\end{equation*}
-
+\textbf{复审解答：} 假定三次等车时间给定 \(\theta\) 后独立。原先验为Pareto形状3、阈值4，因为 \(3\cdot4^3=192\)。最大观测为8，三次均匀似然贡献 \(\theta^{-3}\mathbf1_{\{\theta>8\}}\)。后验为Pareto形状6、阈值8：
+\[
+\pi(\theta\mid x)=6\cdot8^6\theta^{-7}
+\mathbf1_{\{\theta>8\}}
+=1572864\,\theta^{-7}\mathbf1_{\{\theta>8\}}.
+\]
+直接积分 \(\int_8^\infty6\cdot8^6\theta^{-7}\,d\theta=1\)，归一化正确。
 
 12. 从正态总体 \(N(\theta, 2^2)\) 中随机抽取容量为 100 的样本，又设 \(\theta\) 的先验分布为正态分布，证明：不管先验分布的标准差为多少，后验分布的标准差一定小于 1/5.
 
-证 设 \(\theta\) 的先验分布为 \(N(\mu, \tau^2)\) ，由共轭先验可知， \(\theta\) 的后验分布仍为正态分布 \(N(a, \sigma^2)\) ，其中 \(a = \frac{n\bar{x} / 4 + \mu\tau^{-2}}{n / 4 + \tau^{-2}}, \sigma^2 = \frac{1}{n / 4 + \tau^{-2}}\) 。由于 \(n = 100\) ，所以
-
-
-\begin{equation*}
-\sigma^ {2} = \frac {1}{2 5 + \tau^ {- 2}} <   \frac {1}{2 5},
-\end{equation*}
-
-
-故,不管先验分布的标准差为多少,后验分布的标准差一定小于1/5.
+\textbf{复审解答：} 设先验 \(N(m,\tau^2)\)，其中 \(0<\tau^2<\infty\)。已知观测方差4，独立样本量100，完成平方可得后验正态，参数为
+\[
+v_*=(25+\tau^{-2})^{-1},\quad
+m_*=v_*(25\bar x+m\tau^{-2}).
+\]
+由于先验精度 \(\tau^{-2}>0\)，\(v_*<1/25\)，故后验标准差 \(\sqrt{v_*}<1/5\)。若取平坦不正规先验作为 \(\tau\to\infty\) 的极限，则等于 \(1/5\)，不是严格小于；若先验退化在已知点，后验标准差为0。
 
 13. 设随机变量 \(X\) 服从负二项分布, 其概率分布为
 
@@ -3569,35 +3400,19 @@ f (x \mid p) = \binom {x - 1} {k - 1} p ^ {k} (1 - p) ^ {x - k}, x = k, k + 1, \
 
 证明其成功概率 \(p\) 的共轭先验分布族为贝塔分布族.
 
-证 取成功概率 p 的先验分布为 \(Be(a,b)\) , a > 0, b > 0, 则 \(x_{1}, x_{2}, \cdots, x_{n}\) 与 p 的联合分布为
-
-
-\begin{equation*}
-h \left(x _ {1}, x _ {2}, \dots , x _ {n}; p\right) = \prod_ {i = 1} ^ {n} \binom {x _ {i} - 1} {k - 1} p ^ {n k} (1 - p) ^ {\sum_ {i = 1} ^ {n} x _ {i} - n k} \frac {\Gamma (a + b)}{\Gamma (a) \Gamma (b)} p ^ {a - 1} (1 - p) ^ {b - 1},
-\end{equation*}
-
-
-所以，
-
-
-\begin{equation*}
-\begin{array}{l} m \left(x _ {1}, x _ {2}, \dots , x _ {n}\right) = \int_ {0} ^ {1} h \left(x _ {1}, x _ {2}, \dots , x _ {n}; p\right) \mathrm{d} p \\ = \prod_ {i = 1} ^ {n} \binom {x _ {i} - 1} {k - 1} \frac {\Gamma (a + b)}{\Gamma (a) \Gamma (b)} \frac {\Gamma (n k + a) \Gamma \left(\sum_ {i = 1} ^ {n} x _ {i} - n k + b\right)}{\Gamma \left(\sum_ {i = 1} ^ {n} x _ {i} + a + b\right)}, \end{array}
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{r l} \pi (p \mid x _ {1}, x _ {2}, \dots , x _ {n}) & = \frac {h (x _ {1} , x _ {2} , \cdots , x _ {n} ; p)}{m (x _ {1} , x _ {2} , \cdots , x _ {n})} \\ & = \frac {\Gamma (\sum_ {i = 1} ^ {n} x _ {i} + a + b)}{\Gamma (n k + a) \Gamma (\sum_ {i = 1} ^ {n} x _ {i} - n k + b)} p ^ {n k + a - 1} (1 - p) ^ {\sum_ {i = 1} ^ {n} x _ {i} - n k + b - 1}, \end{array}
-\end{equation*}
-
-
-即成功概率 \(p\) 的后验分布为 \(Be\left(nk + a, \sum_{i=1}^{n} x_i - nk + b\right)\) ，故成功概率 \(p\) 的共轭先验分布族为贝塔分布族.
+\textbf{复审解答：} 固定正整数 \(k\)，样本值 \(x_i\ge k\)。独立样本似然核为 \(p^{nk}(1-p)^{S-nk}\)，其中 \(S=\sum_i x_i\)。取 \(Be(a,b)\) 先验（\(a,b>0\)），后验核为
+\[
+p^{a+nk-1}(1-p)^{b+S-nk-1},\quad 0<p<1.
+\]
+归一化常数为 \(1/B(a+nk,b+S-nk)\)，故后验 \(Be(a+nk,b+S-nk)\)；两个参数均正，仍属于Beta族。
 
 14. 从一批产品中抽检 100 个, 发现 3 个不合格, 假定该产品不合格品率 \(\theta\) 的先验分布为贝塔分布 \(B e(2,200)\) , 求 \(\theta\) 的后验分布.
 
-解 根据不合格品率 \(\theta\) 的共轭先验可知, \(\theta\) 的后验分布为 \(Be(x+2, n-x+200)\) .
-
-这里 \(n = 100, x = 3\) ，所以， \(\theta\) 的后验分布为 \(Be(5,297)\) .
+\textbf{复审解答：} 在独立Bernoulli检验（或足够大总体的二项近似）模型下，3次不合格、97次合格，似然核为 \(\theta^3(1-\theta)^{97}\)。与 \(Be(2,200)\) 先验相乘后，后验为
+\[
+\theta\mid x\sim Be(5,297).
+\]
+后验均值 \(5/302\approx0.01656\)。若实际是有限批次不放回抽样且抽样比例不可忽略，应使用超几何模型，不能自动使用Beta--二项共轭。
 
 \subsection*{补充习题及解答}
 
@@ -3619,15 +3434,17 @@ p (x; \theta) = \frac {n !}{x _ {1} ! x _ {2} ! \cdots x _ {k} !} \theta_ {1} ^ 
 
 其中 \(\alpha_{i}>0,i=1,2,\cdots,k;\sum_{i=1}^{k}\alpha_{i}=\alpha_{0}\) ，记 \(\boldsymbol{\alpha}=(\alpha_{1},\alpha_{2},\cdots,\alpha_{k})\) ，并把这一分布记作 \(D(\boldsymbol{\alpha})\) 。证明： \(\theta\) 的后验分布为狄利克雷分布 \(D(\boldsymbol{\alpha}+\boldsymbol{x})\) 。
 
-证 因为 \(\pmb{\theta}\) 的后验概率函数为
-
-
-\begin{equation*}
-\pi (\boldsymbol {\theta} \mid \boldsymbol {x}) = c (\boldsymbol {x}) \cdot \frac {n !}{x _ {1} ! x _ {2} ! \cdots x _ {k} !} \prod_ {i = 1} ^ {k} \theta_ {i} ^ {x _ {i}} \cdot \frac {\Gamma (\alpha_ {0})}{\prod_ {i = 1} ^ {k} \Gamma (\alpha_ {i})} \prod_ {i = 1} ^ {k} \theta_ {i} ^ {\alpha_ {i} - 1} = c ^ {*} (\boldsymbol {x}) \prod_ {i = 1} ^ {k} \theta_ {i} ^ {\alpha_ {i} + x _ {i} - 1},
-\end{equation*}
-
-
-所以 \(\theta\) 的后验分布服从 Dirichlet 分布 \(D(\boldsymbol{\alpha} + \boldsymbol{x})\) ，其中 \(\boldsymbol{\alpha} + \boldsymbol{x} = (\alpha_{1} + x_{1}, \alpha_{2} + x_{2}, \cdots, \alpha_{k} + x_{k})\) .
+\textbf{复审解答：} Dirichlet分布的定义域是单纯形 \(\Delta=\{\theta_i\ge0,\ \sum_i\theta_i=1\}\)，密度相对于前 \(k-1\) 个坐标的Lebesgue测度。多项似然与先验相乘，后验核为
+\[
+\prod_{i=1}^k\theta_i^{\alpha_i+x_i-1},\quad \boldsymbol\theta\in\Delta.
+\]
+由多元Beta积分，归一化后
+\[
+\pi(\boldsymbol\theta\mid\boldsymbol x)=
+\frac{\Gamma(\alpha_0+n)}{\prod_i\Gamma(\alpha_i+x_i)}
+\prod_i\theta_i^{\alpha_i+x_i-1}.
+\]
+因此后验为 \(D(\boldsymbol\alpha+\boldsymbol x)\)，后验均值分量为 \((\alpha_i+x_i)/(\alpha_0+n)\)，其和为1。
 
 16. 设 \(x_{1}, x_{2}, \cdots, x_{n}\) 是来自正态分布 \(N(\theta_{1}, \sigma^{2})\) 的一个样本，令 \(\theta_{2} = \frac{1}{2\sigma^{2}}\) ，又设 \((\theta_{1}, \theta_{2})\) 的联合先验分布如下给定： \(\theta_{2} \sim Ga(\alpha, \lambda)\) ，在固定 \(\theta_{2}\) 时， \(\theta_{1}\) 的条件分布为 \(N\left(0, \frac{1}{2\theta_{2}}\right)\) ，其中 \(\alpha, \lambda\) 已知.
 
@@ -3637,63 +3454,29 @@ p (x; \theta) = \frac {n !}{x _ {1} ! x _ {2} ! \cdots x _ {k} !} \theta_ {1} ^ 
 
 (3) 求 \(\theta_{2}\) 给定条件下 \(\theta_{1}\) 的后验边际分布.
 
-解 (1) \((\theta_{1},\theta_{2})\) 的先验分布为
+\textbf{复审解答：} 采用Gamma形状--速率参数。记 \(u=\theta_1,\ t=\theta_2>0,\ S=\sum_i x_i,\ Q=\sum_i x_i^2,\ d=n+1,\ m=S/d\)。定义
+\[
+a=\alpha+n/2,\qquad b=\lambda+Q-S^2/d.
+\]
+由Cauchy--Schwarz，\(Q-S^2/d\ge0\)，所以 \(b>0\)。似然核为 \(t^{n/2}\exp[-t\sum_i(x_i-u)^2]\)，先验核为 \(t^{\alpha-1+1/2}e^{-t(\lambda+u^2)}\)。配方有
+\[
+\lambda+u^2+\sum_i(x_i-u)^2=b+d(u-m)^2.
+\]
 
+（1）归一化的联合后验为
+\[
+\pi(u,t\mid x)=\frac{b^a}{\Gamma(a)}
+\sqrt{\frac d\pi}\,t^{a-1/2}
+e^{-t[b+d(u-m)^2]},\quad u\in\mathbb R,\ t>0.
+\]
 
-\begin{equation*}
-\begin{array}{r l} \pi (\theta_ {1}, \theta_ {2}) & = \pi (\theta_ {1} | \theta_ {2}) \pi (\theta_ {2}) = \frac {\sqrt {2 \theta_ {2}}}{\sqrt {2 \pi}} \exp \left\{- \theta_ {2} \theta_ {1} ^ {2} \right\} \frac {\lambda^ {\alpha}}{\Gamma (\alpha)} \theta_ {2} ^ {\alpha - 1} \exp \left\{- \lambda \theta_ {2} \right\} \\ & = \frac {1}{\sqrt {\pi}} \frac {\lambda^ {\alpha}}{\Gamma (\alpha)} \theta_ {2} ^ {\alpha + \frac {1}{2} - 1} \exp \left\{- (\lambda + \theta_ {1} ^ {2}) \theta_ {2} \right\}, \end{array}
-\end{equation*}
+（2）对 \(u\) 积分，使用高斯积分 \(\int_{\mathbb R}e^{-td(u-m)^2}\,du=\sqrt{\pi/(td)}\)，得 \(t\mid x\sim Ga(a,b)\)。
 
-
-\(x_{1},x_{2},\cdots,x_{n}\) 与 \((\theta_{1},\theta_{2})\) 的联合分布为
-
-
-\begin{equation*}
-\begin{array}{r l} & h \left(x _ {1}, x _ {2}, \dots , x _ {n}; \theta_ {1}, \theta_ {2}\right) \\ & = p \left(x _ {1}, x _ {2}, \dots , x _ {n} \mid \theta_ {1}, \theta_ {2}\right) \pi \left(\theta_ {1}, \theta_ {2}\right) \end{array}
-\end{equation*}
-
-
-
-\begin{equation*}
-\begin{array}{l} = \left(\frac {\sqrt {\theta_ {2}}}{\sqrt {\pi}}\right) ^ {n} \exp \left\{- \theta_ {2} \sum_ {i = 1} ^ {n} \left(x _ {i} - \theta_ {1}\right) ^ {2} \right\} \frac {1}{\sqrt {\pi}} \frac {\lambda^ {\alpha}}{\Gamma (\alpha)} \theta_ {2} ^ {\alpha + \frac {1}{2} - 1} \cdot \exp \left\{- (\lambda + \theta_ {1} ^ {2}) \theta_ {2} \right\} \\ = \left(\frac {1}{\sqrt {\pi}}\right) ^ {n + 1} \frac {\lambda^ {\alpha}}{\Gamma (\alpha)} \theta_ {2} ^ {\alpha + \frac {1 + n}{2} - 1} \exp \left\{- (\lambda + (n + 1) \theta_ {1} ^ {2} - 2 \theta_ {1} \sum_ {i = 1} ^ {n} x _ {i} + \sum_ {i = 1} ^ {n} x _ {i} ^ {2}) \theta_ {2} \right\}, \end{array}
-\end{equation*}
-
-
-所以， \((\theta_{1},\theta_{2})\) 的后验分布为
-
-
-\begin{equation*}
-\pi \left(\theta_ {1}, \theta_ {2} \mid x _ {1}, x _ {2}, \dots , x _ {n}\right) = c \left(x _ {1}, x _ {2}, \dots , x _ {n}\right) \theta_ {2} ^ {\alpha + \frac {1 + n}{2} - 1} \times
-\end{equation*}
-
-
-
-\begin{equation*}
-\exp \left\{- \left((n + 1) \theta_ {1} ^ {2} - 2 \theta_ {1} \sum_ {i = 1} ^ {n} x _ {i} + \lambda + \sum_ {i = 1} ^ {n} x _ {i} ^ {2}\right) \theta_ {2} \right\}.
-\end{equation*}
-
-
-(2) 对 \(\pi(\theta_{1},\theta_{2}\mid x_{1},x_{2},\cdots,x_{n})\) 关于 \(\theta_{1}\) 求积分，则
-
-
-\begin{equation*}
-\begin{array}{r l} \pi (\theta_ {2} | x _ {1}, x _ {2}, \dots , x _ {n}) & = c (x _ {1}, x _ {2}, \dots , x _ {n}) \theta_ {2} ^ {\alpha + \frac {1 + n}{2} - 1} \exp \left\{- \left(\lambda + \sum_ {i = 1} ^ {n} x _ {i} ^ {2}\right) \theta_ {2} \right\} \times \\ & \int_ {- \infty} ^ {\infty} \exp \left\{- ((n + 1) \theta_ {1} ^ {2} - 2 \theta_ {1} \sum_ {i = 1} ^ {n} x _ {i}) \theta_ {2} \right\} d \theta_ {1} \\ & = c _ {1} (x _ {1}, x _ {2}, \dots , x _ {n}) \theta_ {2} ^ {\alpha + \frac {n}{2} - 1} \exp \left\{- (\lambda + \sum_ {i = 1} ^ {n} x _ {i} ^ {2} - \frac {(n \bar {x}) ^ {2}}{n + 1}) \theta_ {2} \right\}, \end{array}
-\end{equation*}
-
-
-据此可知， \(\theta_{2}\mid x_{1},x_{2},\cdots,x_{n}\sim Ga\left(\alpha+\frac{n}{2},\lambda+\sum_{i=1}^{n}x_{i}^{2}-\frac{(n\overline{x})^{2}}{n+1}\right)\) 
-
-(3) 由 \(\pi(\theta_1 \mid \theta_2, x_1, x_2, \cdots, x_n) = \frac{\pi(\theta_1, \theta_2 \mid x_1, x_2, \cdots, x_n)}{\pi(\theta_2 \mid x_1, x_2, \cdots, x_n)}\) 可得，
-
-
-\begin{equation*}
-\pi \left(\theta_ {1} \mid \theta_ {2}, x _ {1}, x _ {2}, \dots , x _ {n}\right) = c _ {2} \left(x _ {1}, x _ {2}, \dots , x _ {n}\right) \exp \left\{- \theta_ {2} (n + 1) \left(\theta_ {1} - \frac {n \bar {x}}{n + 1}\right) ^ {2} \right\},
-\end{equation*}
-
-
-据此可知， \(\theta_{1}\mid\theta_{2},x_{1},x_{2},\cdots,x_{n}\sim N\left(\frac{n\overline{x}}{n+1},\frac{1}{2\theta_{2}(n+1)}\right)\) 
-
-这说明该先验分布为 \((\theta_{1},\theta_{2})\) 的共轭先验分布.
+（3）联合密度除以 \(t\) 的边际密度，
+\[
+u\mid t,x\sim N\left(m,\frac1{2td}\right).
+\]
+此处条件密度的归一化因子为 \(\sqrt{td/\pi}\)，依赖 \(t\)，不能仅写成与样本有关的常数。由此可见联合先验属于正态--Gamma共轭族。
 
 \subsection*{§ 6.6 区间估计}
 
