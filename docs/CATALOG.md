@@ -11,7 +11,7 @@
 | 中文习题与解题书稿 | 7 | 165 |
 | 中文教材及待重构原件 | 3 | 43 |
 | 考研与高校真题 | 4 | 88 |
-| 专题、图谱与竞赛 | 5 | 124 |
+| 专题、图谱与竞赛 | 5 | 30 |
 | 外文译著：分析教材与理论 | 10 | 356 |
 | 外文译著：习题、解题与口试 | 10 | 168 |
 | 外文原件与工具书（后续重构） | 8 | 92 |
@@ -53,7 +53,7 @@
 | [复变函数 TikZ 百图](../topics/complex-analysis-tikz/) | [书目说明](../topics/complex-analysis-tikz/README.md) · [主稿](../topics/complex-analysis-tikz/main.tex) | [quality-check.md](../topics/complex-analysis-tikz/quality-check.md) | 10 |
 | [未解决的数学分析和数论问题](../topics/open-analysis-and-number-theory/) | [书目说明](../topics/open-analysis-and-number-theory/README.md) · [PDF](../topics/open-analysis-and-number-theory/未解决的数学分析和数论问题.pdf) | 见书目说明；未独立核验 | 4 |
 | [数列上下极限](../topics/sequence-limsup-liminf/) | [书目说明](../topics/sequence-limsup-liminf/README.md) · [PDF](../topics/sequence-limsup-liminf/数学分析中的数列上下极限.pdf) | 见书目说明；未独立核验 | 4 |
-| [同济高等数学 TikZ 百图](../topics/tongji-calculus-tikz/) | [书目说明](../topics/tongji-calculus-tikz/README.md) · [主稿](../topics/tongji-calculus-tikz/main.tex) | [quality-check.md](../topics/tongji-calculus-tikz/quality-check.md) | 104 |
+| [同济高等数学 TikZ 百图](../topics/tongji-calculus-tikz/) | [书目说明](../topics/tongji-calculus-tikz/README.md) · [主稿](../topics/tongji-calculus-tikz/main.tex) | [quality-check.md](../topics/tongji-calculus-tikz/quality-check.md) | 10 |
 | [大学生数学竞赛辅导](../topics/undergraduate-contest/) | [书目说明](../topics/undergraduate-contest/README.md) | 见书目说明；未独立核验 | 2 |
 
 ## 外文译著：分析教材与理论

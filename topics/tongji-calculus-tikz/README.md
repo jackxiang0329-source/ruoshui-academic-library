@@ -3,9 +3,9 @@
 按同济版《高等数学》的知识结构，**独立创作**约 100 幅数学矢量示意图。它们不是特定版本原书的图号/页码逐张复刻；未对照特定版次原图之前，不声称“与原图完全一致”。
 
 - 模板：仓库现有官方 **ElegantBook 4.7**（`../../templates/elegantbook/elegantbook.cls`），A4/XeLaTeX。
-- 矢量绘图：TikZ；可选 PGFPlots 支持曲面图。每张图有独立 `figures/*.tex`，可以插入其他教材。
+- 矢量绘图：TikZ；可选 PGFPlots 支持曲面图。100 幅图的可独立提取源码按六个知识板块合订于 `figures/batch-*.tex`，可复用于其他教材。
 - 本目录为**独立教学插图项目**，不改动既有译著，不假称同济版教材的授权翻印本。
-- **六批共 100/100 幅原创 TikZ 源码已全部录入**。最后一批无穷级数、傅里叶级数和微分方程的 16/16 份独立 TeX 文件已接入现有 ElegantBook 4.7 合订主稿。**这是源码录入完成，不等于数学全书终审、实际 XeLaTeX 编译成功或 PDF 逐图视觉验收通过。**
+- **六批共 100/100 幅原创 TikZ 源码已全部录入**。最后一批无穷级数、傅里叶级数和微分方程的 16/16 幅图已接入现有 ElegantBook 4.7 合订主稿。**这是源码录入完成，不等于数学全书终审、实际 XeLaTeX 编译成功或 PDF 逐图视觉验收通过。**
 
 ## 六批计划
 
@@ -31,9 +31,8 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 ## 复用插图
 
-```latex
-% 在本项目 main.tex 中：
-\input{figures/11-squeeze-limit.tex}
+```bash
+python3 scripts/check_atlas.py --extract 11-squeeze-limit
 ```
 
 独立复用时，应先定义本项目 `main.tex` 中的 `atlasaxis`、`atlascurve`、`atlascontrast`、`atlasguide` 样式及颜色。图形的数学含义、验算依据与待验项详见 [quality-check.md](quality-check.md)。
@@ -51,6 +50,10 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 ## 迁入讲义仓库与本地编译核验
 
-本图谱的 100 幅独立 TikZ 文件及合订主稿、数学检查脚本和质检台账已从原翻译仓库迁到这里，原位置的项目文件已移除；共用 ElegantBook 4.7 类文件在两个仓库各保留一份，以免影响原翻译项目。上轮本地修订的 7 份图形和主稿排版也已同步到本目录。
+本图谱原有的 100 幅独立 TikZ 文件及合订主稿、数学检查脚本和质检台账已从原翻译仓库迁到这里，原位置的项目文件已移除；共用 ElegantBook 4.7 类文件在两个仓库各保留一份，以免影响原翻译项目。上轮本地修订的 7 份图形和主稿排版也已同步到本目录。
 
 2026-11-12 的本地质检曾成功编译出 37 页 A4、100 图的 PDF，相关 PDF、源码 ZIP、报告仍保留在对应聊天附件；**二进制 PDF 文件尚未存入 GitHub，本仓库的 Actions 工作流负责重建和提供构建产物**。当前仓库源码的 CI 结果仍须另行确认，详见 quality-check.md。
+
+## 2026-11-30 源码精简
+
+100份独立源码合并为六个正式 TeX 板块，原始图名、字节数、Git blob SHA 保留于合订块；不再创建逐图散文件。单图提取可精确恢复原文件（包括末尾换行状态）。原图注、标签和数学复算保留；更新单图后同步更新其 SHA 和字节数。本次未确认新版 XeLaTeX 与 PDF 视觉验收。

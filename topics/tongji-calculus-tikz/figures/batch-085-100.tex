@@ -1,0 +1,413 @@
+% 可编辑图形源码合订；BEGIN/END 标记保留逐图原始字节及 Git SHA。
+% BEGIN 85-geometric-series-partial-sums sha=69f7328eef19c180dd35616011d641d8a52fc03b bytes=795
+\expandafter\def\csname AtlasSource@85-geometric-series-partial-sums\endcsname{%
+% 085: S_n=Σ_{k=0}^{n-1} (1/2)^k=2(1-2^{-n})，趋于2。
+\begin{tikzpicture}[x=.68cm,y=1.64cm]
+  \draw[atlasaxis] (-.3,0)--(11.15,0) node[right] {$n$};
+  \draw[atlasaxis] (0,-.13)--(0,2.43) node[above] {$S_n$};
+  \draw[atlasguide] (0,2)--(10.65,2);
+  \draw[atlascurve,densely dotted,line width=.8pt]
+    plot[domain=1:10,samples=120] (\x,{2*(1-pow(0.5,\x))});
+  \foreach \n in {1,...,10}{
+    \pgfmathsetmacro{\v}{2*(1-pow(0.5,\n))}
+    \fill[atlasTeal] (\n,\v) circle (2.2pt);
+  }
+  \node[font=\scriptsize,left] at (0,2) {$2$};
+  \node[font=\small,atlasTeal] at (5,1.38)
+    {$S_n=2(1-2^{-n})$};
+  \node[font=\scriptsize,atlasInk] at (7.2,2.24)
+    {$\lim_{n\to\infty}S_n=2$};
+  \node[font=\scriptsize,below] at (1,0) {$1$};
+  \node[font=\scriptsize,below] at (10,0) {$10$};
+\end{tikzpicture}
+}% END 85-geometric-series-partial-sums
+% BEGIN 86-harmonic-series-divergence sha=41b327172896f18aa54180f601e4280333117773 bytes=847
+\expandafter\def\csname AtlasSource@86-harmonic-series-divergence\endcsname{%
+% 086: 对1/x，区间[k,k+1]上的左端矩形高1/k，k=1,...,6。
+% H_6=Σ1/k >∫_1^7 dx/x=ln7，延续给出H_n≥ln(n+1)→∞。
+\begin{tikzpicture}[x=.90cm,y=2.5cm]
+  \foreach \k in {1,...,6}{
+    \pgfmathsetmacro{\kk}{\k+1}
+    \pgfmathsetmacro{\hh}{1/\k}
+    \filldraw[fill=atlasGold!18,draw=atlasGold!80,line width=.55pt]
+      (\k,0) rectangle (\kk,\hh);
+  }
+  \draw[atlasaxis] (.65,0)--(7.45,0) node[right] {$x$};
+  \draw[atlasaxis] (1,-.14)--(1,1.26) node[above] {$y$};
+  \draw[atlascurve] plot[domain=1:7.12,samples=160] (\x,{1/\x});
+  \foreach \k in {1,...,7}{\node[font=\scriptsize,below] at (\k,0) {$\k$};}
+  \node[font=\scriptsize,atlasTeal] at (2.2,.83) {$y=1/x$};
+  \node[font=\scriptsize,atlasGold] at (4.7,.74)
+    {$H_6>\ln 7$};
+  \node[font=\small,atlasInk] at (4.8,1.13)
+    {$H_n\ge\ln(n+1)\to\infty$};
+\end{tikzpicture}
+}% END 86-harmonic-series-divergence
+% BEGIN 87-alternating-leibniz-sums sha=deb21882f9bb17b586384f79b04598e31084c572 bytes=1224
+\expandafter\def\csname AtlasSource@87-alternating-leibniz-sums\endcsname{%
+% 087: s_n=Σ_{k=1}^n (-1)^{k-1}/k；奇偶子列夹住 ln 2。
+\begin{tikzpicture}[x=.64cm,y=3.8cm]
+  \draw[atlasaxis] (-.25,.39)--(13.05,.39) node[right] {$n$};
+  \draw[atlasaxis] (0,.38)--(0,1.12) node[above] {$s_n$};
+  \draw[atlasguide] (0,.69314718056)--(12.65,.69314718056);
+  \draw[atlasmuted,densely dotted,line width=.9pt]
+    plot coordinates {(1,1.0000000000) (2,0.5000000000) (3,0.8333333333) (4,0.5833333333) (5,0.7833333333) (6,0.6166666667) (7,0.7595238095) (8,0.6345238095) (9,0.7456349206) (10,0.6456349206) (11,0.7365440115) (12,0.6532106782)};
+  \foreach \n/\s in {
+    1/1,2/.5,3/.8333333333,4/.5833333333,
+    5/.7833333333,6/.6166666667,7/.7595238095,8/.6345238095,
+    9/.7456349206,10/.6456349206,11/.7365440115,12/.6532106782
+  }{
+    \ifodd\n
+      \fill[atlasTeal] (\n,\s) circle (2.15pt);
+    \else
+      \fill[atlasCoral] (\n,\s) circle (2.15pt);
+    \fi
+  }
+  \node[font=\scriptsize,atlasInk,above] at (10.3,.69314718056)
+    {$\ln 2$};
+  \node[font=\scriptsize,atlasTeal] at (4.0,1.06) {$s_{2k-1}>\ln 2$};
+  \node[font=\scriptsize,atlasCoral] at (6.0,.45) {$s_{2k}<\ln 2$};
+  \node[font=\scriptsize,below] at (1,.39) {$1$};
+  \node[font=\scriptsize,below] at (12,.39) {$12$};
+\end{tikzpicture}
+}% END 87-alternating-leibniz-sums
+% BEGIN 88-power-series-radius sha=06c23fe528e4d7125d48268823c6b07f7c77460a bytes=1057
+\expandafter\def\csname AtlasSource@88-power-series-radius\endcsname{%
+% 088: Σ_{n=0}∞ x^n=1/(1-x) 在 |x|<1；x=±1均不收敛。
+% S_2=1+x+x², S_5=1+x+...+x^5。
+\begin{tikzpicture}[x=2.5cm,y=.92cm]
+  \draw[atlasaxis] (-1.20,0)--(1.22,0) node[right] {$x$};
+  \draw[atlasaxis] (0,-.22)--(0,4.73) node[above] {$y$};
+  \begin{scope}
+    \clip (-1.17,-.16) rectangle (1.15,4.57);
+    \draw[atlasguide] (-1,-.16)--(-1,4.57) (1,-.16)--(1,4.57);
+    \draw[atlascurve] plot[domain=-.90:.77,samples=150]
+      (\x,{1/(1-\x)});
+    \draw[atlasGold,line width=1.1pt] plot[domain=-.90:.89,samples=120]
+      (\x,{1+\x+\x*\x});
+    \draw[atlascontrast] plot[domain=-.90:.89,samples=120]
+      (\x,{1+\x+\x*\x+\x*\x*\x+\x*\x*\x*\x+\x*\x*\x*\x*\x});
+  \end{scope}
+  \node[font=\scriptsize,below] at (-1,0) {$-1$};
+  \node[font=\scriptsize,below] at (1,0) {$1$};
+  \node[font=\scriptsize,atlasTeal] at (.06,3.8)
+    {$\frac{1}{1-x}$};
+  \node[font=\scriptsize,atlasGold] at (-.73,2.58) {$S_2$};
+  \node[font=\scriptsize,atlasCoral] at (.65,1.36) {$S_5$};
+  \node[font=\scriptsize,atlasInk] at (-.22,4.43)
+    {$|x|<1$};
+\end{tikzpicture}
+}% END 88-power-series-radius
+% BEGIN 89-exponential-maclaurin sha=018d91d17e823bd0b1f2d5f58d13dc6e0aef8001 bytes=877
+\expandafter\def\csname AtlasSource@89-exponential-maclaurin\endcsname{%
+% 089: e^x 与 T1=1+x, T3=1+x+x²/2+x³/6 在原点切合。
+\begin{tikzpicture}[x=1.9cm,y=.82cm]
+  \draw[atlasaxis] (-1.67,0)--(1.77,0) node[right] {$x$};
+  \draw[atlasaxis] (0,-.24)--(0,4.70) node[above] {$y$};
+  \begin{scope}
+    \clip (-1.61,-.18) rectangle (1.72,4.54);
+    \draw[atlascurve] plot[domain=-1.55:1.50,samples=140]
+      (\x,{exp(\x)});
+    \draw[atlasGold,line width=1.1pt] plot[domain=-1.5:1.65,samples=2]
+      (\x,{1+\x});
+    \draw[atlascontrast] plot[domain=-1.55:1.50,samples=130]
+      (\x,{1+\x+\x*\x/2+\x*\x*\x/6});
+  \end{scope}
+  \fill[atlasInk] (0,1) circle (2.2pt);
+  \node[font=\scriptsize,left] at (0,1) {$1$};
+  \node[font=\scriptsize,atlasTeal] at (1.14,4.48) {$e^x$};
+  \node[font=\scriptsize,atlasGold] at (-1.08,1.38) {$T_1=1+x$};
+  \node[font=\scriptsize,atlasCoral] at (.83,2.0)
+    {$T_3=\sum_{k=0}^3\frac{x^k}{k!}$};
+\end{tikzpicture}
+}% END 89-exponential-maclaurin
+% BEGIN 90-logarithm-taylor sha=67c4063a13fe216cff687e56c9099ae3c91bf6fd bytes=1073
+\expandafter\def\csname AtlasSource@90-logarithm-taylor\endcsname{%
+% 090: ln(1+x)=Σ_{n=1}∞(-1)^{n-1}x^n/n，
+% 收敛区间 (-1,1]；只在图中内部子区间绘制。
+\begin{tikzpicture}[x=2.35cm,y=1.03cm]
+  \draw[atlasaxis] (-1.19,0)--(1.21,0) node[right] {$x$};
+  \draw[atlasaxis] (0,-2.35)--(0,1.68) node[above] {$y$};
+  \draw[atlasguide] (-1,-2.15)--(-1,1.53);
+  \begin{scope}
+    \clip (-1.16,-2.23) rectangle (1.16,1.52);
+    \draw[atlascurve] plot[domain=-.88:1,samples=155]
+      (\x,{ln(1+\x)});
+    \draw[atlasGold,line width=1.1pt] (-.93,-.93)--(1.07,1.07);
+    \draw[atlascontrast] plot[domain=-.93:1,samples=150]
+      (\x,{\x-\x*\x/2+\x*\x*\x/3});
+  \end{scope}
+  \fill[atlasTeal] (1,{ln(2)}) circle (2pt);
+  \node[font=\scriptsize,below] at (-1,0) {$-1$};
+  \node[font=\scriptsize,below] at (1,0) {$1$};
+  \node[font=\scriptsize,atlasTeal] at (.34,-1.73) {$\ln(1+x)$};
+  \node[font=\scriptsize,atlasGold] at (.74,1.28) {$T_1=x$};
+  \node[font=\scriptsize,atlasCoral] at (.47,.83)
+    {$T_3=x-\frac{x^2}{2}+\frac{x^3}{3}$};
+  \node[font=\scriptsize,atlasInk] at (.35,-2.12)
+    {收敛区间 $(-1,1]$};
+\end{tikzpicture}
+}% END 90-logarithm-taylor
+% BEGIN 91-factorial-ratio-test sha=1863f782ec7b7a0140861e15793da6b644cf05ff bytes=847
+\expandafter\def\csname AtlasSource@91-factorial-ratio-test\endcsname{%
+% 091: a_n=1/n!, n≥0；a_{n+1}/a_n=1/(n+1)→0。
+\begin{tikzpicture}[x=.98cm,y=3.05cm]
+  \draw[atlasaxis] (-.30,0)--(8.0,0) node[right] {$n$};
+  \draw[atlasaxis] (0,-.09)--(0,1.28) node[above] {$a_n$};
+  \draw[atlasmuted,densely dotted,line width=.9pt]
+    plot coordinates {(0,1) (1,1) (2,.5) (3,.166666667)
+      (4,.041666667) (5,.008333333) (6,.001388889) (7,.000198413)};
+  \foreach \n/\v in {
+    0/1,1/1,2/.5,3/.166666667,4/.041666667,
+    5/.008333333,6/.001388889,7/.000198413
+  }{\fill[atlasTeal] (\n,\v) circle (2.4pt);}
+  \node[font=\scriptsize,left] at (0,1) {$1$};
+  \node[font=\scriptsize,atlasTeal] at (4.9,.78)
+    {$a_n=\frac1{n!}$};
+  \node[font=\scriptsize,atlasInk] at (4.0,1.10)
+    {$\frac{a_{n+1}}{a_n}=\frac1{n+1}\to0$};
+  \foreach \n in {1,3,5,7}
+    {\node[font=\scriptsize,below] at (\n,0) {$\n$};}
+\end{tikzpicture}
+}% END 91-factorial-ratio-test
+% BEGIN 92-fourier-sawtooth sha=0f8f07bc737192f97ff1bcf80555b128dda0a3b8 bytes=1448
+\expandafter\def\csname AtlasSource@92-fourier-sawtooth\endcsname{%
+% 092: f(x)=x, -π<x<π，2π周期延拓。
+% 正弦傅里叶部分和 S_N(x)=2Σ_{n=1}^N(-1)^{n+1}sin(nx)/n。
+% 端点采用跳跃左右极限 ±π；部分和在 ±π 为0。
+\begin{tikzpicture}[x=1.04cm,y=.70cm]
+  \draw[atlasaxis] (-3.65,0)--(3.65,0) node[right] {$x$};
+  \draw[atlasaxis] (0,-3.75)--(0,3.85) node[above] {$y$};
+  \begin{scope}
+    \clip (-3.53,-3.53) rectangle (3.53,3.53);
+    \draw[atlasguide] (-3.14159265,-3.5)--(-3.14159265,3.5)
+                       (3.14159265,-3.5)--(3.14159265,3.5);
+    \draw[atlascurve,line width=1.4pt]
+      (-3.14159265,-3.14159265)--(3.14159265,3.14159265);
+    \draw[atlasGold,line width=1.06pt] plot[domain=-3.14159265:3.14159265,samples=235]
+      (\x,{2*(sin(deg(1*\x))/1-sin(deg(2*\x))/2+sin(deg(3*\x))/3)});
+    \draw[atlascontrast] plot[domain=-3.14159265:3.14159265,samples=380]
+      (\x,{2*(sin(deg(1*\x))/1-sin(deg(2*\x))/2+sin(deg(3*\x))/3-sin(deg(4*\x))/4+sin(deg(5*\x))/5-sin(deg(6*\x))/6+sin(deg(7*\x))/7)});
+  \end{scope}
+  \draw[atlasTeal,fill=white,line width=.9pt]
+    (-3.14159265,-3.14159265) circle (2pt)
+    (3.14159265,3.14159265) circle (2pt);
+  \node[font=\scriptsize,below] at (-3.14159265,0) {$-\pi$};
+  \node[font=\scriptsize,below] at (3.14159265,0) {$\pi$};
+  \node[font=\scriptsize,atlasTeal] at (-1.54,2.88) {$f(x)=x$};
+  \node[font=\scriptsize,atlasGold] at (-2.82,1.08) {$S_3$};
+  \node[font=\scriptsize,atlasCoral] at (2.35,-1.63) {$S_7$};
+\end{tikzpicture}
+}% END 92-fourier-sawtooth
+% BEGIN 93-fourier-absolute-value sha=353898cac170ab31261e62d8d6b71fb928ac7087 bytes=1209
+\expandafter\def\csname AtlasSource@93-fourier-absolute-value\endcsname{%
+% 093: f(x)=|x|, -π≤x≤π，2π周期延拓。
+% |x|=π/2-(4/π)Σ_{k=0}∞ cos((2k+1)x)/(2k+1)²。
+% P1用 cos x，P3用奇频 1,3,5。
+\begin{tikzpicture}[x=1.03cm,y=.87cm]
+  \draw[atlasaxis] (-3.62,0)--(3.62,0) node[right] {$x$};
+  \draw[atlasaxis] (0,-.40)--(0,3.83) node[above] {$y$};
+  \begin{scope}
+    \clip (-3.5,-.33) rectangle (3.5,3.66);
+    \draw[atlascurve,line width=1.55pt] (-3.14159265,3.14159265)--(0,0)
+      --(3.14159265,3.14159265);
+    \draw[atlasGold,line width=1.05pt]
+      plot[domain=-3.14159265:3.14159265,samples=210]
+      (\x,{pi/2-4/pi*cos(deg(\x))});
+    \draw[atlascontrast] plot[domain=-3.14159265:3.14159265,samples=250]
+      (\x,{pi/2-4/pi*(cos(deg(\x))
+         +cos(deg(3*\x))/9+cos(deg(5*\x))/25)});
+  \end{scope}
+  \node[font=\scriptsize,below] at (-3.14159265,0) {$-\pi$};
+  \node[font=\scriptsize,below] at (3.14159265,0) {$\pi$};
+  \node[font=\scriptsize,atlasTeal] at (1.12,3.32) {$f(x)=|x|$};
+  \node[font=\scriptsize,atlasGold] at (-1.58,.92) {$P_1$};
+  \node[font=\scriptsize,atlasCoral] at (1.76,.99) {$P_3$};
+  \node[font=\scriptsize,atlasInk] at (-.08,4.92)
+    {$P_3=\frac\pi2-\frac4\pi\sum_{j=0}^2\frac{\cos((2j+1)x)}{(2j+1)^2}$};
+\end{tikzpicture}
+}% END 93-fourier-absolute-value
+% BEGIN 94-euler-method-exponential sha=aa2a7ecb6da8f0de276b139925ebb0ca60032f2d bytes=931
+\expandafter\def\csname AtlasSource@94-euler-method-exponential\endcsname{%
+% 094: y'=y, y(0)=1；Euler步长h=1/2。
+% y_n=(1+h)^n，节点 (0,1),(.5,1.5),(1,2.25),(1.5,3.375),(2,5.0625)。
+\begin{tikzpicture}[x=2.12cm,y=.55cm]
+  \draw[atlasaxis] (-.12,0)--(2.46,0) node[right] {$x$};
+  \draw[atlasaxis] (0,-.27)--(0,8.30) node[above] {$y$};
+  \draw[atlascurve] plot[domain=0:2.06,samples=170] (\x,{exp(\x)});
+  \draw[atlascontrast,line width=1.25pt]
+    (0,1)--(.5,1.5)--(1,2.25)--(1.5,3.375)--(2,5.0625);
+  \foreach \x/\y in {
+    0/1,.5/1.5,1/2.25,1.5/3.375,2/5.0625
+  }{
+    \fill[atlasCoral] (\x,\y) circle (2.3pt);
+    \draw[atlasguide] (\x,0)--(\x,\y);
+  }
+  \node[font=\scriptsize,atlasTeal] at (1.05,5.92) {$y=e^x$};
+  \node[font=\scriptsize,atlasCoral] at (.85,3.82)
+    {欧拉折线，$h=\frac12$};
+  \node[font=\scriptsize,atlasInk] at (1.15,7.5)
+    {$y_{n+1}=y_n+\frac12 y_n$};
+  \node[font=\scriptsize,below] at (1,0) {$1$};
+  \node[font=\scriptsize,below] at (2,0) {$2$};
+\end{tikzpicture}
+}% END 94-euler-method-exponential
+% BEGIN 95-separable-ode-slope-field sha=8d30af6df1c5504b31aeb3e02e5dc3ee5d1f1b64 bytes=967
+\expandafter\def\csname AtlasSource@95-separable-ode-slope-field\endcsname{%
+% 095: y'=2xy, y(0)=1，精确解 y=e^{x²}。
+% 各短线段表示局部斜率2xy，长度归一。
+\begin{tikzpicture}[x=1.45cm,y=1.45cm]
+  \draw[atlasaxis] (-1.43,0)--(1.44,0) node[right] {$x$};
+  \draw[atlasaxis] (0,-.16)--(0,3.30) node[above] {$y$};
+  \foreach \x in {-1.2,-.9,-.6,-.3,0,.3,.6,.9,1.2}{
+    \foreach \y in {.5,1,1.5,2,2.5,3}{
+      \pgfmathsetmacro{\m}{2*\x*\y}
+      \pgfmathsetmacro{\d}{.23/sqrt(1+\m*\m)}
+      \draw[atlasmuted!80,line width=.72pt]
+        ({\x-\d/2},{\y-\m*\d/2})--
+        ({\x+\d/2},{\y+\m*\d/2});
+    }
+  }
+  \begin{scope}
+    \clip (-1.35,-.05) rectangle (1.35,3.24);
+    \draw[atlascurve,line width=1.55pt]
+      plot[domain=-1.08:1.08,samples=170] (\x,{exp(\x*\x)});
+  \end{scope}
+  \fill[atlasInk] (0,1) circle (2.2pt);
+  \node[font=\scriptsize,left] at (0,1) {$1$};
+  \node[font=\scriptsize,atlasTeal] at (.75,3.07)
+    {$y=e^{x^2}$};
+  \node[font=\scriptsize,atlasInk] at (-.80,3.10)
+    {$y'=2xy$};
+\end{tikzpicture}
+}% END 95-separable-ode-slope-field
+% BEGIN 96-first-order-exponential-decay sha=a3a6f3ae450751e65cac0b2d3250dfafc160d855 bytes=945
+\expandafter\def\csname AtlasSource@96-first-order-exponential-decay\endcsname{%
+% 096: 微分方程 y'+y=0 通解 y=Ce^{-t}。
+% 三组常数 C=2,1,-1；正解下降趋0，负解上升趋0。
+\begin{tikzpicture}[x=1.47cm,y=1.16cm]
+  \draw[atlasaxis] (-.17,0)--(4.48,0) node[right] {$t$};
+  \draw[atlasaxis] (0,-1.42)--(0,2.50) node[above] {$y$};
+  \draw[atlasguide] (0,0)--(4.38,0);
+  \draw[atlascurve] plot[domain=0:4.2,samples=125]
+    (\x,{2*exp(-\x)});
+  \draw[atlasGold,line width=1.25pt] plot[domain=0:4.2,samples=125]
+    (\x,{exp(-\x)});
+  \draw[atlascontrast] plot[domain=0:4.2,samples=125]
+    (\x,{-exp(-\x)});
+  \fill[atlasTeal] (0,2) circle (2.1pt);
+  \fill[atlasGold] (0,1) circle (2.1pt);
+  \fill[atlasCoral] (0,-1) circle (2.1pt);
+  \node[font=\scriptsize,atlasTeal] at (.87,1.64) {$C=2$};
+  \node[font=\scriptsize,atlasGold] at (1.50,.76) {$C=1$};
+  \node[font=\scriptsize,atlasCoral] at (1.23,-.74) {$C=-1$};
+  \node[font=\small,atlasInk] at (2.86,2.10)
+    {$y'= -y,\qquad y(t)=Ce^{-t}$};
+\end{tikzpicture}
+}% END 96-first-order-exponential-decay
+% BEGIN 97-logistic-equation sha=0380d4c387aee643f3f74116cad4a7c8455059cd bytes=786
+\expandafter\def\csname AtlasSource@97-logistic-equation\endcsname{%
+% 097: logistic y'=y(1-y), y(0)=1/2。
+% 精确解 y=1/(1+e^{-t})；平衡解 y=0 与 y=1。
+\begin{tikzpicture}[x=.73cm,y=2.70cm]
+  \draw[atlasaxis] (-5.70,0)--(5.75,0) node[right] {$t$};
+  \draw[atlasaxis] (0,-.14)--(0,1.35) node[above] {$y$};
+  \draw[atlasguide] (-5.35,1)--(5.35,1);
+  \draw[atlascurve,line width=1.60pt] plot[domain=-5.3:5.3,samples=185]
+    (\x,{1/(1+exp(-\x))});
+  \fill[atlasInk] (0,.5) circle (2.15pt);
+  \node[font=\scriptsize,left] at (0,.5) {$\frac12$};
+  \node[font=\scriptsize,left] at (0,1) {$1$};
+  \node[font=\scriptsize,atlasTeal] at (2.1,.63)
+    {$y(t)=\frac{1}{1+e^{-t}}$};
+  \node[font=\scriptsize,atlasInk] at (-2.8,1.17)
+    {$y=1$：稳定平衡};
+  \node[font=\scriptsize,atlasInk] at (-2.7,.13)
+    {$y=0$：不稳定平衡};
+\end{tikzpicture}
+}% END 97-logistic-equation
+% BEGIN 98-damped-oscillator sha=e6df243626ac80a815e3b1c8c463fc814fd712bf bytes=991
+\expandafter\def\csname AtlasSource@98-damped-oscillator\endcsname{%
+% 098: y''+0.4y'+1.04y=0；
+% y(0)=1,y'(0)=-0.2 的解 y=e^{-0.2t}cos t。
+% 真包络为 ±e^{-0.2t}，不是任意经验曲线。
+\begin{tikzpicture}[x=.57cm,y=2.05cm]
+  \draw[atlasaxis] (-.25,0)--(13.12,0) node[right] {$t$};
+  \draw[atlasaxis] (0,-1.23)--(0,1.32) node[above] {$y$};
+  \draw[atlasguide] plot[domain=0:12.5663706,samples=140]
+    (\x,{exp(-.2*\x)});
+  \draw[atlasguide] plot[domain=0:12.5663706,samples=140]
+    (\x,{-exp(-.2*\x)});
+  \draw[atlascurve,line width=1.55pt]
+    plot[domain=0:12.5663706,samples=315]
+    (\x,{exp(-.2*\x)*cos(deg(\x))});
+  \fill[atlasInk] (0,1) circle (2.25pt);
+  \node[font=\scriptsize,atlasTeal] at (5.30,.83)
+    {$y=e^{-t/5}\cos t$};
+  \node[font=\scriptsize,atlasInk] at (7.45,1.13)
+    {$y''+\frac25y'+\frac{26}{25}y=0$};
+  \node[font=\scriptsize,atlasInk] at (10.55,-.54)
+    {包络 $\pm e^{-t/5}$};
+  \node[font=\scriptsize,below] at (6.2831853,0) {$2\pi$};
+  \node[font=\scriptsize,below] at (12.5663706,0) {$4\pi$};
+\end{tikzpicture}
+}% END 98-damped-oscillator
+% BEGIN 99-harmonic-oscillator-phase-portrait sha=d76b9419000e1a05e70a474fe1a145af9a20e174 bytes=1186
+\expandafter\def\csname AtlasSource@99-harmonic-oscillator-phase-portrait\endcsname{%
+% 099: x'=v, v'=-x。能量 E=(x²+v²)/2 守恒。
+% 相轨 x²+v²=R²，运动方向为顺时针：
+% 在点(x,v)=(R,0)，速度向量(x',v')=(0,-R)。
+\begin{tikzpicture}[x=1.40cm,y=1.40cm]
+  \draw[atlasaxis] (-2.45,0)--(2.52,0) node[right] {$x$};
+  \draw[atlasaxis] (0,-2.43)--(0,2.54) node[above] {$v$};
+  \draw[atlasguide] (0,0) circle[radius=.7];
+  \draw[atlascurve] (0,0) circle[radius=1.3];
+  \draw[atlasguide] (0,0) circle[radius=1.9];
+  \draw[atlascontrast,-{Stealth[length=2.0mm]},line width=1.7pt]
+    (35:1.3) arc[start angle=35,end angle=-9,radius=1.3];
+  \draw[atlascontrast,-{Stealth[length=1.9mm]},line width=1.4pt]
+    (215:1.9) arc[start angle=215,end angle=185,radius=1.9];
+  \draw[atlasGold,-{Stealth[length=1.8mm]},line width=1.25pt]
+    (90:.7) arc[start angle=90,end angle=35,radius=.7];
+  \fill[atlasInk] (1.3,0) circle (2.2pt);
+  \draw[atlasInk,-{Stealth[length=2mm]},line width=1.1pt]
+    (1.3,0)--(1.3,-.55);
+  \node[font=\scriptsize,atlasInk,right] at (1.3,-.47)
+    {$(x',v')=(0,-R)$};
+  \node[font=\scriptsize,atlasTeal] at (-1.68,2.23)
+    {$x^2+v^2=R^2$};
+  \node[font=\scriptsize,atlasInk] at (-1.55,-2.23)
+    {$x'=v,\quad v'=-x$};
+\end{tikzpicture}
+}% END 99-harmonic-oscillator-phase-portrait
+% BEGIN 100-resonance-forced-oscillation sha=8d708a309ec128129cf98e9ecfdf591c96c067ab bytes=1257
+\expandafter\def\csname AtlasSource@100-resonance-forced-oscillation\endcsname{%
+% 100: y''+y=sin(ωt), y(0)=y'(0)=0。
+% 共振ω=1: y_R=(sin t-t cos t)/2, 振幅线性增长。
+% 非共振ω=1/2: y_N=(sin(t/2)-sin t/2)/(1-1/4) 有界。
+\begin{tikzpicture}[x=.60cm,y=.41cm]
+  \draw[atlasaxis] (-.25,0)--(13.35,0) node[right] {$t$};
+  \draw[atlasaxis] (0,-7.12)--(0,7.25) node[above] {$y$};
+  \begin{scope}
+    \clip (0,-6.90) rectangle (12.87,7.01);
+    \draw[atlascurve,line width=1.45pt]
+      plot[domain=0:12.5663706,samples=370]
+      (\x,{(sin(deg(\x))-\x*cos(deg(\x)))/2});
+    \draw[atlascontrast,line width=1.22pt]
+      plot[domain=0:12.5663706,samples=370]
+      (\x,{(sin(deg(\x/2))-.5*sin(deg(\x)))/.75});
+  \end{scope}
+  \draw[atlasguide] (12.5663706,0)--(12.5663706,-6.2831853);
+  \fill[atlasTeal] (12.5663706,-6.2831853) circle (2.3pt);
+  \node[font=\scriptsize,below] at (6.2831853,0) {$2\pi$};
+  \node[font=\scriptsize,below] at (12.5663706,0) {$4\pi$};
+  \node[font=\scriptsize,atlasTeal] at (7.0,5.65)
+    {共振：$y_{\!R}=\frac{\sin t-t\cos t}{2}$};
+  \node[font=\scriptsize,atlasCoral] at (7.4,-4.22)
+    {非共振：$\omega=\frac12$};
+  \node[font=\scriptsize,atlasInk] at (2.4,6.55)
+    {$y''+y=\sin(\omega t)$};
+  \node[font=\scriptsize,atlasInk] at (9.5,-6.58)
+    {$y_{\!R}(4\pi)=-2\pi$};
+\end{tikzpicture}
+}% END 100-resonance-forced-oscillation

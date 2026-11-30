@@ -223,3 +223,7 @@
 ## 2026-11-30 源码精简
 
 100份原图源码按六个知识板块合并为6个可直接调用的 TeX 文件。逐图从合订块提取后重算 Git blob SHA，与原路径100/100一致；100个调用顺序与原图注保持一致。现有数学复算代码保留，结构检查已适配合订格式。本轮尚未实际执行新版 Python 检查器或 XeLaTeX/PDF 视觉验收。
+
+## 上一轮构建回查
+
+[2026-11-30 GitHub Actions](https://github.com/jackxiang0329-source/ruoshui-math-analysis/actions/runs/46340248715) 对合订提交显示 failure，任务步骤为空，日志读取返回404；无法确定具体失败原因，不能认定构建通过。

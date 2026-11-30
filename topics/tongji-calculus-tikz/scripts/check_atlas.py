@@ -62,16 +62,47 @@ FIGURES = [
 ]
 
 main = (ROOT / "main.tex").read_text(encoding="utf-8")
-files = sorted((ROOT / "figures").glob("*.tex"),
-               key=lambda p: int(p.stem.split("-", 1)[0]))
-assert len(files) == len(FIGURES), f"expected {len(FIGURES)} files, found {len(files)}"
-assert [p.stem for p in files] == FIGURES, "figure filenames/sequence mismatch"
+import hashlib
+import sys
+
+pattern = re.compile(
+    r"^% BEGIN ([\w-]+) sha=([a-f0-9]{40}) bytes=(\d+)\n"
+    r"\\expandafter\\def\\csname AtlasSource@\1\\endcsname\{%\n"
+    r"(.*?)^\}% END \1\n", re.M | re.S)
+bundles = ["001-017", "018-034", "035-051", "052-068", "069-084", "085-100"]
+assert sorted(p.name for p in (ROOT / "figures").glob("*.tex")) == [
+    f"batch-{key}.tex" for key in bundles]
+assert re.findall(r"\\input\{figures/batch-([^{}]+)\.tex\}", main) == bundles
+assert r"\csname AtlasSource@#1\endcsname" in main
+sources = {}
+for key in bundles:
+    text = (ROOT / "figures" / f"batch-{key}.tex").read_bytes().decode("utf-8")
+    matches = list(pattern.finditer(text))
+    first, last = map(int, key.split("-"))
+    assert [int(m[1].split("-")[0]) for m in matches] == list(range(first, last + 1))
+    assert text[matches[0].start():] == "".join(m[0] for m in matches)
+    for match in matches:
+        name, sha, size, source = match.groups()
+        raw = source.encode("utf-8")
+        if len(raw) == int(size) + 1 and raw.endswith(b"\n"):
+            raw = raw[:-1]
+            source = raw.decode("utf-8")
+        digest = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+        assert len(raw) == int(size) and digest == sha, name
+        assert name not in sources, name
+        sources[name] = source
+assert list(sources) == FIGURES
+if len(sys.argv) > 1:
+    if len(sys.argv) == 3 and sys.argv[1] == "--extract" and sys.argv[2] in sources:
+        sys.stdout.buffer.write(sources[sys.argv[2]].encode("utf-8"))
+        sys.exit(0)
+    raise SystemExit("Usage: check_atlas.py [--extract FIGURE_NAME]")
 assert [int(name.split("-", 1)[0]) for name in FIGURES] == list(range(1, 101)), "nonconsecutive IDs"
 references = re.findall(r"\\AtlasFigure\{([0-9]{2,3}-[^{}]+)\}", main)
 assert references == FIGURES, "figures cited out of order / omitted / duplicated"
 assert main.count(r"\AtlasFigure{") == len(FIGURES), "figure references mismatch"
 for figure in FIGURES:
-    tex = (ROOT / "figures" / (figure + ".tex")).read_text(encoding="utf-8")
+    tex = sources[figure]
     assert main.count(r"\AtlasFigure{" + figure + "}") == 1, figure
     assert tex.count(r"\begin{tikzpicture}") == 1, figure
     assert tex.count(r"\end{tikzpicture}") == 1, figure
@@ -88,7 +119,7 @@ pgfplots_figures = {
     "67-hessian-minimum-maximum": 2,
 }
 for stem, expected_axes in pgfplots_figures.items():
-    code = (ROOT / "figures" / (stem + ".tex")).read_text(encoding="utf-8")
+    code = sources[stem]
     assert code.count(r"\begin{axis}") == expected_axes, stem
 assert r"\usepackage{pgfplots}" in main
 
