@@ -4,7 +4,7 @@
 
 ## 常用入口
 
-- [全部书籍](books/) · 32 个书籍目录，32 个 LaTeX 主入口（含阶段性重构稿）
+- [全部书籍](books/) · 36 个书籍目录，32 个 LaTeX 主入口（含阶段性重构稿），4 册待重构 Markdown 原稿
 - [千题册 PDF（仓库现存版）](books/linear-algebra-1000/exercises.pdf) · [提示与要点 PDF（仓库现存版）](books/linear-algebra-1000/hints.pdf)
 - [题号索引](books/linear-algebra-1000/docs/exercises.csv) · [题族表](books/linear-algebra-1000/docs/families.csv) · [千题册审读记录](books/linear-algebra-1000/docs/review.md)
 - [历史录入与审校台账](tools/history.md)（原 README 原样保存；旧路径、断点及编译命令仅供追溯）
@@ -46,6 +46,11 @@
 | 高等代数（张贤科） | [zhang-xuke-advanced-algebra](books/zhang-xuke-advanced-algebra/) | [main.tex](books/zhang-xuke-advanced-algebra/main.tex) |
 | 高等代数解题方法（张贤科） | [zhang-xuke-algebra-problem-methods](books/zhang-xuke-algebra-problem-methods/) | [main.tex](books/zhang-xuke-algebra-problem-methods/main.tex) |
 
+| 高等代数解题法（赵礼峰） | [zhao-lifeng-algebra-problem-methods](books/zhao-lifeng-algebra-problem-methods/) | [source.md](books/zhao-lifeng-algebra-problem-methods/source.md)（原稿，待正文重构） |
+| 高等代数题解精粹（钱吉林，第2版） | [qian-jilin-algebra-solutions](books/qian-jilin-algebra-solutions/) | [source.md](books/qian-jilin-algebra-solutions/source.md)（原稿，待正文重构） |
+| 考研高等代数辅导——精选名校真题（刘洪星） | [liu-hongxing-algebra-exam-guide](books/liu-hongxing-algebra-exam-guide/) | [source.md](books/liu-hongxing-algebra-exam-guide/source.md)（原稿，待正文重构） |
+| 高等代数考研教案（北大第四版，第3版，徐仲等） | [xu-zhong-algebra-exam-lesson-plans](books/xu-zhong-algebra-exam-lesson-plans/) | [source.md](books/xu-zhong-algebra-exam-lesson-plans/source.md)（原稿，待正文重构） |
+
 ## 编译
 
 千题册正文与提示现集中为六个 TeX 文件：`main.tex`、`hints.tex`、`shared.tex`、`contents.tex`、`exercises.tex`、`solutions.tex`。原20章题面和20章提示顺序不变，质检脚本按章节标记检查。
@@ -72,13 +77,35 @@ make zhang-check           # Zhang 挑战性习题专项验收
 
 ## 全库累计数学质检概况（2026-11-30）
 
+新增四册高代考研教辅：全库36个目录，历史32册有部分数学核查记录；本批4册各抽核1题/例，累计36/36至少有局部数学核查，0册无任何数学核查记录。全书严格终审、正式编译及PDF逐页视觉验收尚无统一闭合证据，36册待确认；本批4册未完成正文重构及正式编译，逐题终审完成率不得用单题抽核冒充。以下32册记录为入库前历史基线。
+
 按书籍目录计数（丘维声上下册合为一个目录；中文整理的外文原著仍按现有目录计），结合历史台账及主源码的校勘、精确复算、逐题复审记录：32/32个目录至少已有部分实质数学核查，尚未找到实质数学核查记录的目录数由1降为0。此口径包含局部数学核查，不意味着32册全书逐题终审；全册严格验收（原件、数学、正式编译、PDF逐页视觉核验）仍无统一闭合证据，待确认32册。历史成果不重复累加。
 
 本轮李尚志《线性代数（数学专业用）》在原目录建立唯一 main.tex，保留6份 Markdown 原稿；完成第1章与第2章至2.2节（1.0--1.3、2.0--2.2共7节，九章原稿共70个编号节，现稿阶段性重构覆盖7/70=10%，不等于原书逐字覆盖）。习题1.1--1.3共11道编号大题，2.1--2.2共16道，累计27道；本轮现有五组习题27/27详解，原件全书题数分母待核。原识别稿习题1.2第1题小题错位、1.1第2题集合符号及2.1第6题扩充数域符号待原页核定。正文提交 [66361de](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/66361de59888dd3b833a9d3f402cc00d014d24cd)、[16da3f6](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/16da3f6ffe77c998b0849a5f9b5c4e20d96c6baa)、[28e0cc3](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/28e0cc334690058f5637aceaa8bbd84827b4f6cb)。独立符号运算复算参数方程、四组数值方程、线性关系与秩；ctexbook代表性片段初次XeLaTeX编译发现53.74095pt横向溢出，已拆分长公式并复编两遍通过（1页，无Overfull及Missing character）；不是正式ElegantBook全书编译。首次[远端运行](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/actions/runs/46337752474)在select任务失败，编译任务跳过，日志404，具体原因尚未确认。下一断点2.3节子空间。仅新增唯一必要主入口，不增加零散文件或重复归档。
 
+## 新增四册 Markdown 原稿入库（2026-11-30）
+
+九份上传分卷按书名、封面和CIP分界无损合并，每册仅保留一个 source.md。下表原稿区段使用本次上传文件名的页段标识与1起始的行号；分卷之间以换行连接，保留原识别文本、LaTeX公式及原图链接。原始MD区段全覆盖不等于原PDF全页完整。外链图像未下载验真；最后一册在“且”处截断，禁止补写未经原页证实的内容。正文、封面及来源尾注不作静默删改。
+
+| 书目 | 原稿区段 | Git blob SHA（与本次上传区段合并内容一致） |
+| --- | --- | --- |
+| 赵礼峰，2004年 | 1–200全卷；201–400第1–5187行 | `d4ac3cc1c99417256b458f8eb3c45baae33dbf44` |
+| 钱吉林，第2版，2010年 | 201–400第5188行起；401–600、601–800全卷；801–1000第1–2590行 | `a2a502afd99d4ffabbd81d6063526ae6abbda400` |
+| 刘洪星，2013年 | 801–1000第2591行起；1001–1200第1–7822行 | `e58eb6ec50fb76b5af2daca206f2b5bde24da61c` |
+| 徐仲等，第3版，2020年 | 1001–1200第7823行起；1201–1400、1401–1600、1601全卷 | `7462d35113386ea5be4f3118fd397230f0abe93d` |
+
+初步数学抽核（每册一处，独立复算或论证，不修改原稿）：
+
+- 赵礼峰习题7.5第1题：由特征值−2与迹得 $y=-2, x=0$；按特征值−1、2、−2顺序取列向量 $(0,-2,1)^T,(0,1,1)^T,(-1,0,1)^T$，组成可逆矩阵 $P$，满足 $AP=PB$。
+- 钱吉林经典题解98：精确复算系数行列式为−42，第三列替换行列式为−84，$z=2$；完整解为 $(1,-1,2)$，原结论正确。
+- 刘洪星例5.26：实对称矩阵正交对角化后，单位向量的二次型为特征值以非负平方坐标作权重的加权平均，最大值为最大特征值；取等当且仅当单位向量属于最大特征值的特征子空间，原结论成立。
+- 徐仲等第1章例13：原“相同的根集”若指复根则不成立，取 $f_1=x^2,f_2=x,d=x$，$f=x(x+i)$ 另有根 $-i$。若限定实根，原证明中实部和虚部分离的论证成立；需核对原PDF的根域表述，后续重构明确实根限制。
+
+本批仅完成MD入库、区段完整性校验和4处数学抽核，尚未创建空壳 main.tex；逐题重构、原页勘误、详细解析、ElegantBook 正式编译和视觉验收均待进行。四册均按中文考研教辅优先处理。不得将抽核计为全书终审完成。
+
 ## 维护规范
 
 - 书籍目录使用小写英文及连字符；每册正文入口统一 main.tex。必要的提示册、源稿分卷及原始题面保留辅助文件。
-- 源稿覆盖与数学终审、正式编译、PDF 视觉验收分别记录；四册高等代数教辅的 MD 区段已覆盖，历史缺损题面仍待核实，不标为无错漏定稿。
+- 源稿覆盖与数学终审、正式编译、PDF 视觉验收分别记录；新增四册高等代数教辅的上传 MD 区段已覆盖，原书缺损题面仍待核实，不标为无错漏定稿。
 - 本次目录整理沿用 main 分支实际最新源码及现存 PDF，不修改数学正文。历史台账原样留存，新增进度宜写入相应书籍目录或历史台账，不再堆积于首页。
 - 原书资料为学习整理，保留原作者署名及访问限制。
