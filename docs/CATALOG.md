@@ -12,7 +12,7 @@
 | 中文教材及待重构原件 | 3 | 43 |
 | 考研与高校真题 | 4 | 88 |
 | 专题、图谱与竞赛 | 5 | 30 |
-| 外文译著：分析教材与理论 | 10 | 356 |
+| 外文译著：分析教材与理论 | 10 | 306 |
 | 外文译著：习题、解题与口试 | 10 | 168 |
 | 外文原件与工具书（后续重构） | 8 | 92 |
 | 讲义（单列） | 1 | 33 |
@@ -60,7 +60,7 @@
 
 | 项目 | 阅读与源码 | 进度、勘误、质检 | 文件数 |
 | --- | --- | --- | ---: |
-| [Aksoy 实分析与复分析基础](../translations/aksoy-real-complex-analysis-zh/) | [书目说明](../translations/aksoy-real-complex-analysis-zh/README.md) · [主稿](../translations/aksoy-real-complex-analysis-zh/main.tex) | [progress.md](../translations/aksoy-real-complex-analysis-zh/progress.md) · [ERRATA.md](../translations/aksoy-real-complex-analysis-zh/ERRATA.md) · [quality-check.md](../translations/aksoy-real-complex-analysis-zh/quality-check.md) · [质检档案](../translations/aksoy-real-complex-analysis-zh/qa/) · 迁移待核 | 110 |
+| [Aksoy 实分析与复分析基础](../translations/aksoy-real-complex-analysis-zh/) | [书目说明](../translations/aksoy-real-complex-analysis-zh/README.md) · [主稿](../translations/aksoy-real-complex-analysis-zh/main.tex) | [progress.md](../translations/aksoy-real-complex-analysis-zh/progress.md) · [ERRATA.md](../translations/aksoy-real-complex-analysis-zh/ERRATA.md) · [quality-check.md](../translations/aksoy-real-complex-analysis-zh/quality-check.md) · [质检档案](../translations/aksoy-real-complex-analysis-zh/qa/) · 迁移待核 | 60 |
 | [Arnaudiès–Fraysse 数学教程（四卷）](../translations/arnaudies-fraysse-cours-mathematiques-zh/) | [书目说明](../translations/arnaudies-fraysse-cours-mathematiques-zh/README.md) · [vol1](../translations/arnaudies-fraysse-cours-mathematiques-zh/vol1/main.tex) · [vol2](../translations/arnaudies-fraysse-cours-mathematiques-zh/vol2/main.tex) · [vol3](../translations/arnaudies-fraysse-cours-mathematiques-zh/vol3/main.tex) · [vol4](../translations/arnaudies-fraysse-cours-mathematiques-zh/vol4/main.tex) · [原件：source-fr](../translations/arnaudies-fraysse-cours-mathematiques-zh/source-fr/) | [progress.md](../translations/arnaudies-fraysse-cours-mathematiques-zh/progress.md) | 29 |
 | [Balac–Chupin 分析与代数](../translations/balac-chupin-analyse-algebre-zh/) | [书目说明](../translations/balac-chupin-analyse-algebre-zh/README.md) · [主稿](../translations/balac-chupin-analyse-algebre-zh/main.tex) · [原件：source-fr](../translations/balac-chupin-analyse-algebre-zh/source-fr/) | [progress.md](../translations/balac-chupin-analyse-algebre-zh/progress.md) | 8 |
 | [Balac–Sturm 代数与分析](../translations/balac-sturm-algebre-analyse-zh/) | [书目说明](../translations/balac-sturm-algebre-analyse-zh/README.md) · [主稿](../translations/balac-sturm-algebre-analyse-zh/main.tex) · [原件：source-fr](../translations/balac-sturm-algebre-analyse-zh/source-fr/) | [progress.md](../translations/balac-sturm-algebre-analyse-zh/progress.md) | 9 |

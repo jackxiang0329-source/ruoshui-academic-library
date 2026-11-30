@@ -2,6 +2,7 @@
 // Exact Git-blob byte audit for Aksoy §3.5's three contiguous solution modules.
 // This is source provenance, not mathematical or printed-PDF acceptance.
 'use strict';
+require('./qa_aksoy_merged_sources.js').install(); // verify and expose embedded historical sources
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');

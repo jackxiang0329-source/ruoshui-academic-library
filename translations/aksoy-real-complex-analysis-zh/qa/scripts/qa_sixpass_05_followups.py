@@ -29,6 +29,21 @@ def run_one(key):
     item = ARCHIVE[key]
     historical_path = Path(__file__).resolve().parents[2] / item["file"]
     print("===== Aksoy mathematical follow-up 05" + key + " =====", flush=True)
+    # Original 05i reads a figure source adjacent to __file__. Reconstruct
+    # its SHA-verified bytes in a private temporary directory for this one audit.
+    if key == "i":
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory(prefix="aksoy-05i-") as tmp:
+            figure = "aksoy_figures_301_311.tex"
+            helper = Path(__file__).resolve().with_name("qa_aksoy_merged_sources.js")
+            data = subprocess.check_output(["node", str(helper), "--extract", figure])
+            (Path(tmp) / figure).write_bytes(data)
+            local = Path(tmp) / item["file"]
+            namespace = {"__name__": "__main__", "__package__": None,
+                         "__file__": str(local)}
+            exec(compile(item["source"], str(local), "exec"), namespace)
+        return
     namespace = {"__name__": "__main__", "__package__": None,
                  "__file__": str(historical_path)}
     exec(compile(item["source"], str(historical_path), "exec"), namespace)

@@ -3,9 +3,11 @@
 'use strict';
 const fs=require('node:fs'), path=require('node:path');
 const manifest=require('./qa_aksoy_merge_manifest.json');
-const {extract,gitHash}=require('./qa_aksoy_merged_sources.js');
+const {extract,gitHash,verifyInline}=require('./qa_aksoy_merged_sources.js');
 const root=path.resolve(__dirname, '../..'), main=fs.readFileSync(path.join(root,'aksoy_main.tex'),'utf8');
 let files=0, bytes=0, nested=0;
+const inlineModules=verifyInline(fs.readFileSync.bind(fs),fs.existsSync.bind(fs));
+if (inlineModules!==50) throw Error('Expected 50 embedded source modules');
 const groups=manifest.bundles.map(x=>x.file);
 const originals=manifest.bundles.flatMap(x=>x.originals.map(y=>y.file));
 if (groups.length!==9 || originals.length!==59 || new Set(originals).size!==59)
@@ -59,5 +61,5 @@ for (const part of endmatter.originals) {
   endmatterCursor = pos;
 }
 console.log(JSON.stringify({pass:true,originalFragments:files,groupedFiles:groups.length,
-  sourceBytesPreserved:bytes,nestedInputsChecked:nested,endmatterSourcesVerified:2,
+  sourceBytesPreserved:bytes,inlineModules,nestedInputsChecked:nested,endmatterSourcesVerified:2,
   originalMainCommit:manifest.original_main_commit},null,2));

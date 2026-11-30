@@ -140,3 +140,7 @@ xelatex -interaction=nonstopmode -halt-on-error aksoy_main.tex
 ### 2026-10-29 前五轮数学 QA 无损归并（5→1）
 
 `qa_sixpass_01.py`—`qa_sixpass_05.py` 的五份全部原始检查源码，已逐字归档为 `qa/scripts/qa_sixpass_01_05_archive.py`（净减4份实际Python文件）。保留逐项 Git blob SHA-1、原 UTF-8 字节数、历史文件名及全部数学断言；每个原程序在独立Python子进程中执行，避免SymPy/mpmath全局精度和变量污染。完整性预检 `python3 qa/scripts/qa_sixpass_01_05_archive.py --verify-only` 不需要数学库；在装有SymPy、mpmath的环境运行 `python3 qa/scripts/qa_sixpass_01_05_archive.py` 执行全部5轮，亦可传 `qa_sixpass_03.py` 等历史文件名单独执行。Aksoy TeX consolidation CI 增加前五轮、第五轮后续和第六轮原数学回归的SHA预检与实际程序入口，但必须等待有效Runner日志才能计为数学验收；正文、图表与出版社级PDF未被改动。
+
+## 2026-11-30 正文整合
+
+50份插图、证明、题解模块直接内联至六个既有正文区段，不新增正文文件或平行归档。原模块字节、名称和SHA由[原合订清单](qa/scripts/qa_aksoy_merge_manifest.json)及区段标记保留；历史检查兼容读取器支持原始模块和原正文还原。编译主入口不变，正式 XeLaTeX 与版面验收尚待重新执行。

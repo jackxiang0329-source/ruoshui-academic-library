@@ -1,6 +1,6 @@
 # Aksoy 译著质检
 
-[返回书目](../README.md) · [录入进度](../PROGRESS.md) · [勘误](../ERRATA.md)
+[返回书目](../README.md) · [录入进度](../progress.md) · [勘误](../ERRATA.md)
 
 - [完整历史报告](reports/QUALITY_AUDIT_COMPLETE_ARCHIVE.md) · [出版规范档案](reports/PUBLICATION_STANDARDS_ARCHIVE.md)
 - [六轮质检总控](reports/QUALITY_AUDIT_SIXPASS.md) · [八轮质检总控](reports/QA_EIGHT_ROUNDS_CONTROL.md) · [逐页台账](reports/QA_EIGHT_PAGE_LEDGER.md)
@@ -15,3 +15,5 @@ node qa/scripts/qa_aksoy_consolidation.js
 node qa/scripts/qa_post8_build_gate12.js
 python3 qa/scripts/qa_verify_audit_archives.py
 ```
+
+- 2026-11-30：50份原附属 TeX 已直接归入六个原正文文件，原始内容由 `qa_aksoy_merge_manifest.json` 中的 `inline_hosts` 校验，历史审校读取器仍支持旧路径。单件恢复：`node qa/scripts/qa_aksoy_merged_sources.js --extract 原文件名`。现行编译不需要恢复散文件。

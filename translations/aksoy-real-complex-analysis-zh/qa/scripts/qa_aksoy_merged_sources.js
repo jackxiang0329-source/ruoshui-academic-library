@@ -20,7 +20,56 @@ for (const group of manifest.bundles)
 function gitHash(s) {
   return crypto.createHash('sha1').update('blob ' + Buffer.byteLength(s, 'utf8') + '\0').update(s,'utf8').digest('hex');
 }
+// Read actual inline blocks, check each original Git blob, and reconstruct the
+// former host only for historical source audits. No temporary TeX files for builds.
+const inlineHosts = new Map((manifest.inline_hosts || []).map(h => [h.file,h]));
+const inlineLookup = new Map();
+for (const h of inlineHosts.values())
+  for (const m of h.modules) {
+    if (inlineLookup.has(m.file)) throw Error('duplicate inline module: '+m.file);
+    inlineLookup.set(m.file,h.file);
+  }
+const inlineCache = new Map();
+function inlineHost(name, readOriginal) {
+  if (inlineCache.has(name)) return inlineCache.get(name);
+  const h=inlineHosts.get(name);
+  if (!h) throw Error('unknown inline host: '+name);
+  const physical=readOriginal(path.join(root,name),'utf8');
+  const found=new Map();
+  const pattern=/^% === BEGIN INLINE: ([\w]+\.tex) SHA ([0-9a-f]{40}) BYTES (\d+) ===\n([\s\S]*?)^% === END INLINE: \1 ===\n/gm;
+  const restored=physical.replace(pattern,(whole,file,sha,size,body)=>{
+    const expected=h.modules[found.size];
+    if (!expected || expected.file!==file || expected.git_blob_sha!==sha ||
+        expected.byte_size!==Number(size) || found.has(file))
+      throw Error('inline manifest/order mismatch: '+file);
+    if (Buffer.byteLength(body,'utf8')===Number(size)+1 && body.endsWith('\n'))
+      body=body.slice(0,-1);
+    if (Buffer.byteLength(body,'utf8')!==Number(size) || gitHash(body)!==sha)
+      throw Error('inline source byte mismatch: '+file);
+    found.set(file,body);
+    return '\\input{'+file+'}\n';
+  });
+  if (found.size!==h.modules.length || restored.includes('% === BEGIN INLINE:') ||
+      gitHash(restored)!==h.previous_git_blob_sha)
+    throw Error('inline host cannot be reconstructed: '+name);
+  const result={restored,found};
+  inlineCache.set(name,result);
+  return result;
+}
+function inlineSource(name,readOriginal) {
+  const host=inlineLookup.get(name);
+  if (!host) throw Error('unknown inline source: '+name);
+  return inlineHost(host,readOriginal).found.get(name);
+}
+function verifyInline(readOriginal, existsOriginal) {
+  for (const name of inlineHosts.keys()) inlineHost(name,readOriginal);
+  for (const name of inlineLookup.keys())
+    if (existsOriginal(path.join(root,name))) throw Error('physical duplicate inline source: '+name);
+  return inlineLookup.size;
+}
+
 function extract(name, readOriginal) {
+  if (inlineLookup.has(name)) return inlineSource(name,readOriginal);
   if (endmatterLookup.has(name)) {
     const part = endmatterLookup.get(name);
     const bundled = readOriginal(path.join(root, endmatter.file), 'utf8');
@@ -38,7 +87,7 @@ function extract(name, readOriginal) {
   }
   const entry = lookup.get(name);
   if (!entry) throw Error('unknown legacy source ' + name);
-  const b = readOriginal(path.join(root, entry.group.file), 'utf8');
+  const b = inlineHosts.has(entry.group.file) ? inlineHost(entry.group.file, readOriginal).restored : readOriginal(path.join(root, entry.group.file), 'utf8');
   const begin = '% === BEGIN ORIGINAL: ' + name + ' ===\n';
   const at = b.indexOf(begin);
   if (at < 0 || b.indexOf(begin, at + begin.length) >= 0)
@@ -92,7 +141,11 @@ function install() {
     if (path.dirname(absolute) !== root) return originalRead(file, options, ...rest);
     const encoding = typeof options === 'string' ? options :
       (options && typeof options === 'object' ? options.encoding : null);
-    if (lookup.has(base) || endmatterLookup.has(base)) {
+    if (inlineHosts.has(base)) {
+      const s=inlineHost(base,originalRead).restored;
+      return encoding ? s : Buffer.from(s,'utf8');
+    }
+    if (lookup.has(base) || endmatterLookup.has(base) || inlineLookup.has(base)) {
       const s = source(base);
       return encoding ? s : Buffer.from(s, 'utf8');
     }
@@ -122,8 +175,8 @@ function install() {
   fs.existsSync = function(file) {
     const absolute = path.resolve(String(file));
     const name = path.basename(absolute);
-    if (path.dirname(absolute) === root && (lookup.has(name) || endmatterLookup.has(name))) {
-      const host = endmatterLookup.has(name) ? endmatter.file : lookup.get(name).group.file;
+    if (path.dirname(absolute) === root && (lookup.has(name) || endmatterLookup.has(name) || inlineLookup.has(name))) {
+      const host = inlineLookup.has(name) ? inlineLookup.get(name) : (endmatterLookup.has(name) ? endmatter.file : lookup.get(name).group.file);
       if (!originalExists(path.join(root,host))) return false;
       source(name);
       return true;
@@ -132,4 +185,8 @@ function install() {
   };
   Object.defineProperty(fs, '__aksoyMergedReaderInstalled',{value:true});
 }
-module.exports = { install, extract, gitHash };
+module.exports = { install, extract, gitHash, verifyInline };
+if (require.main === module) {
+  if (process.argv.length!==4 || process.argv[2]!=='--extract') throw Error('Usage: node qa_aksoy_merged_sources.js --extract FILE');
+  process.stdout.write(extract(process.argv[3],fs.readFileSync.bind(fs)));
+}
