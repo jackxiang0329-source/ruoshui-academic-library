@@ -4,7 +4,7 @@
 
 ## 常用入口
 
-- [全部书籍](books/) · 32 个书籍目录，31 个 LaTeX 主入口
+- [全部书籍](books/) · 32 个书籍目录，32 个 LaTeX 主入口（含阶段性重构稿）
 - [千题册 PDF（仓库现存版）](books/linear-algebra-1000/exercises.pdf) · [提示与要点 PDF（仓库现存版）](books/linear-algebra-1000/hints.pdf)
 - [题号索引](books/linear-algebra-1000/docs/exercises.csv) · [题族表](books/linear-algebra-1000/docs/families.csv) · [千题册审读记录](books/linear-algebra-1000/docs/review.md)
 - [历史录入与审校台账](tools/history.md)（原 README 原样保存；旧路径、断点及编译命令仅供追溯）
@@ -25,7 +25,7 @@
 | 线性代数引论（第二版） | [lan-linear-algebra-introduction](books/lan-linear-algebra-introduction/) | [main.tex](books/lan-linear-algebra-introduction/main.tex) |
 | 高等线性代数学（李、白、周） | [li-bai-zhou-advanced-linear-algebra](books/li-bai-zhou-advanced-linear-algebra/) | [main.tex](books/li-bai-zhou-advanced-linear-algebra/main.tex) |
 | 线性代数（李炯生、查） | [li-jiongsheng-zha-linear-algebra](books/li-jiongsheng-zha-linear-algebra/) | [main.tex](books/li-jiongsheng-zha-linear-algebra/main.tex) |
-| 线性代数（数学专业用，李尚志） | [li-shangzhi-linear-algebra](books/li-shangzhi-linear-algebra/) | [Markdown 分卷](books/li-shangzhi-linear-algebra/)（尚无 TeX 入口） |
+| 线性代数（数学专业用，李尚志） | [li-shangzhi-linear-algebra](books/li-shangzhi-linear-algebra/) | [main.tex](books/li-shangzhi-linear-algebra/main.tex)（阶段性重构；原 Markdown 分卷保留） |
 | 线性代数学习指导（李尚志） | [li-shangzhi-linear-algebra-guide](books/li-shangzhi-linear-algebra-guide/) | [main.tex](books/li-shangzhi-linear-algebra-guide/main.tex) |
 | 高等代数解题方法与技巧 | [li-shizheng-algebra-problem-techniques](books/li-shizheng-algebra-problem-techniques/) | [main.tex](books/li-shizheng-algebra-problem-techniques/main.tex) |
 | 高等代数中的典型问题与方法 | [li-zhihui-typical-algebra](books/li-zhihui-typical-algebra/) | [main.tex](books/li-zhihui-typical-algebra/main.tex) |
@@ -72,7 +72,9 @@ make zhang-check           # Zhang 挑战性习题专项验收
 
 ## 全库累计数学质检概况（2026-11-30）
 
-按书籍目录计数（丘维声上下册合为一个目录；中文整理的外文原著仍按现有目录计），结合本仓库历史台账及31个主源码的校勘、精确复算、逐题复审记录：31/32个目录至少已有部分实质数学核查；尚未找到明确实质数学质检记录的1个目录为李尚志《线性代数（数学专业用）》（现为Markdown分卷，尚无TeX主入口）。该统计不把仅有结构检查的原稿算作数学复审，也不表示31册已全册逐题终审。全部32个目录的完整原件、数学终审、正式编译和PDF视觉验收仍未取得统一闭合证据。后续按实质数学核查范围与最终验收分别核减，不重复累加历史轮次。
+按书籍目录计数（丘维声上下册合为一个目录；中文整理的外文原著仍按现有目录计），结合历史台账及主源码的校勘、精确复算、逐题复审记录：32/32个目录至少已有部分实质数学核查，尚未找到实质数学核查记录的目录数由1降为0。此口径包含局部数学核查，不意味着32册全书逐题终审；全册严格验收（原件、数学、正式编译、PDF逐页视觉核验）仍无统一闭合证据，待确认32册。历史成果不重复累加。
+
+本轮李尚志《线性代数（数学专业用）》在原目录建立唯一 main.tex，保留6份 Markdown 原稿；完成第1章与第2章至2.2节（1.0--1.3、2.0--2.2共7节，九章原稿共70个编号节，现稿阶段性重构覆盖7/70=10%，不等于原书逐字覆盖）。习题1.1--1.3共11道编号大题，2.1--2.2共16道，累计27道；本轮现有五组习题27/27详解，原件全书题数分母待核。原识别稿习题1.2第1题小题错位、1.1第2题集合符号及2.1第6题扩充数域符号待原页核定。正文提交 [66361de](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/66361de59888dd3b833a9d3f402cc00d014d24cd)、[16da3f6](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/16da3f6ffe77c998b0849a5f9b5c4e20d96c6baa)、[28e0cc3](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/commit/28e0cc334690058f5637aceaa8bbd84827b4f6cb)。独立符号运算复算参数方程、四组数值方程、线性关系与秩；ctexbook代表性片段初次XeLaTeX编译发现53.74095pt横向溢出，已拆分长公式并复编两遍通过（1页，无Overfull及Missing character）；不是正式ElegantBook全书编译。首次[远端运行](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/actions/runs/46337752474)在select任务失败，编译任务跳过，日志404，具体原因尚未确认。下一断点2.3节子空间。仅新增唯一必要主入口，不增加零散文件或重复归档。
 
 ## 维护规范
 
