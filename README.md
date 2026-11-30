@@ -4,13 +4,18 @@
 
 | 分类 | 当前数量 |
 |---|---:|
-| 01 基础教材 | 4 |
+| 01 基础教材 | 6 |
 | 02 进阶教材与专题 | 0 |
 | 03 工程应用 | 0 |
-| 04 习题解析与复习 | 3 |
+| 04 习题解析与复习 | 4 |
 | 05 英文教材与讲义 | 0 |
 
 ## 书目索引
+
+- [《电路分析与电子技术基础（I）——电路原理》](01-basic-textbooks/05-zju-circuit-principles/)：浙江大学九章及附录导航。
+- [《电路原理》于歆杰、朱桂萍、陆文娟](01-basic-textbooks/06-tsinghua-circuit-principles/)：清华版六章及附录导航，OCR错号待核。
+- [《邱关源电路课后习题重点必刷手册》](04-exercises-review/04-qiu-circuit-priority-exercises/)：与第5版教材关联，星级及题面待核，不重复计题。
+- [电子电路三本合订03原始MD及校验](source-original/circuit-books-03/)：6份原件，合订页段1–1042，6/6 SHA一致；专业复审待开展。
 
 - [《电路（第十版）》Nilsson–Riedel中文译本](01-basic-textbooks/03-nilsson-riedel-electric-circuits-10/)：18章及附录导航。
 - [《电路（第5版）》邱关源、罗先觉](01-basic-textbooks/04-qiu-luo-circuit-5/)：18章及附录导航。
