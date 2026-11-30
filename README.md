@@ -47,8 +47,8 @@
 | 高等代数解题方法（张贤科） | [zhang-xuke-algebra-problem-methods](books/zhang-xuke-algebra-problem-methods/) | [main.tex](books/zhang-xuke-algebra-problem-methods/main.tex) |
 | 高等代数解题法（赵礼峰） | [zhao-lifeng-algebra-problem-methods](books/zhao-lifeng-algebra-problem-methods/) | [main.tex](books/zhao-lifeng-algebra-problem-methods/main.tex)（27/27节阶段覆盖，待全书终审；[原稿](books/zhao-lifeng-algebra-problem-methods/source.md)保留） |
 | 高等代数题解精粹（钱吉林，第2版） | [qian-jilin-algebra-solutions](books/qian-jilin-algebra-solutions/) | [main.tex](books/qian-jilin-algebra-solutions/main.tex)（前两章5节完整阶段重构；第三章第1节题97—130连续重构、第2节题131—150部分重构；[原稿](books/qian-jilin-algebra-solutions/source.md)保留） |
-| 考研高等代数辅导——精选名校真题（刘洪星） | [liu-hongxing-algebra-exam-guide](books/liu-hongxing-algebra-exam-guide/) | [main.tex](books/liu-hongxing-algebra-exam-guide/main.tex)（第1章多项式概念专题阶段稿；[原稿](books/liu-hongxing-algebra-exam-guide/source.md)保留） |
-| 高等代数考研教案（北大第四版，第3版，徐仲等） | [xu-zhong-algebra-exam-lesson-plans](books/xu-zhong-algebra-exam-lesson-plans/) | [main.tex](books/xu-zhong-algebra-exam-lesson-plans/main.tex)（第1章数域判定专题阶段稿；[原稿](books/xu-zhong-algebra-exam-lesson-plans/source.md)保留） |
+| 考研高等代数辅导——精选名校真题（刘洪星） | [liu-hongxing-algebra-exam-guide](books/liu-hongxing-algebra-exam-guide/) | [main.tex](books/liu-hongxing-algebra-exam-guide/main.tex)（第1章前2个专题例1.1--1.13阶段重构；[原稿](books/liu-hongxing-algebra-exam-guide/source.md)保留） |
+| 高等代数考研教案（北大第四版，第3版，徐仲等） | [xu-zhong-algebra-exam-lesson-plans](books/xu-zhong-algebra-exam-lesson-plans/) | [main.tex](books/xu-zhong-algebra-exam-lesson-plans/main.tex)（第1章1.3.1数域判定与1.3.2一元多项式概念阶段重构；[原稿](books/xu-zhong-algebra-exam-lesson-plans/source.md)保留） |
 
 ## 编译
 
