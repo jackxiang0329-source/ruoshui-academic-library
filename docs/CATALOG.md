@@ -17,6 +17,8 @@
 | [数学分析中的典型问题与方法](../books/typical-problems-methods/) | [说明](../books/typical-problems-methods/README.md) · [主稿](../books/typical-problems-methods/main.tex) · [PDF](../books/typical-problems-methods/solutions.pdf) | [ERRATA.md](../books/typical-problems-methods/ERRATA.md) · [PROGRESS.md](../books/typical-problems-methods/PROGRESS.md) · [质检档案](../books/typical-problems-methods/qa/) | — |
 | [数学分析精选习题全解（上下册）](../books/selected-exercises-solutions/) | [上册](../books/selected-exercises-solutions/upper/main.tex) · [下册](../books/selected-exercises-solutions/lower/main.tex) | [进度](../books/selected-exercises-solutions/PROGRESS.md) · [勘误](../books/selected-exercises-solutions/ERRATA.md) | 录入中 |
 
+| [数学分析习题集七册（林源渠、邹应、李傅山王培合、布朗克）](../books/math-analysis-exercise-collections/) | [分册章节索引](../books/math-analysis-exercise-collections/README.md) · [原始资料](../books/math-analysis-exercise-collections/source-original/) | 原件SHA清单与缺口见说明 | 12/13原件已校验；201–400待补传，正文复审待开展 |
+
 ## 译著
 
 | 项目 | 入口 | 维护文件 | 迁移标记 |

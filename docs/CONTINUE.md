@@ -14,6 +14,10 @@
 
 更多按项目整理的导航在 [CATALOG](CATALOG.md)，编译命令在 [build](build.md)。
 
+## 数学分析习题集七册（2026-11-30）
+
+[原文及统一分册索引](../books/math-analysis-exercise-collections/README.md)：林源渠上下册、邹应一册、李傅山王培合三册、布朗克中文译本。13份附件标称2486页，实际已传12份（94,809行、4,884,764字节，SHA与附件一致）；201–400段因文件读取接口未返回正文，尚待按清单SHA补传。七册章节已定位，不与其他同名习题集混合；先补唯一缺口，再逐册复审、详解和编译，中文书先于英文，不重复归档。
+
 ## 新增法文数学分析三卷（2026-11-29）
 
 [Kaczor–Nowak 三卷中文题解](../translations/kaczor-nowak-analysis-problems-zh/)已合并六份法文来源并写入首批30道题详解。下一断点：第一卷 I.1.13、第二卷 I.1.11、第三卷 I.1.9。后续直接续写各卷主稿，不重复归档；[进度与质检](../translations/kaczor-nowak-analysis-problems-zh/progress.md)记录正式编译与原图待核状态。
