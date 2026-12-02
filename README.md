@@ -13,11 +13,11 @@
 ## 书目索引
 
 - [《电工学（第8版）上册 电工技术》](01-basic-textbooks/07-qin-electrical-engineering-8-upper/)：章节导航。
-- [《电工学（第8版）下册 电子技术》](01-basic-textbooks/08-qin-electrical-engineering-8-lower/)：章节导航，801–1000附件已收、正文待传。
-- [《电工学（上册）电工技术辅导及习题精解（秦曾煌第7版）》](04-exercises-review/05-qin-electrical-engineering-7-upper-solutions/)：章节导航，801–1000附件已收、正文待传。
+- [《电工学（第8版）下册 电子技术》](01-basic-textbooks/08-qin-electrical-engineering-8-lower/)：章节导航。
+- [《电工学（上册）电工技术辅导及习题精解（秦曾煌第7版）》](04-exercises-review/05-qin-electrical-engineering-7-upper-solutions/)：章节导航。
 - [《电工学（下册）电子技术辅导及习题精解（秦曾煌第7版）》](04-exercises-review/06-qin-electrical-engineering-7-lower-solutions/)：章节导航。
 - [《电工学简明教程（第3版）》](01-basic-textbooks/09-qin-electrical-engineering-concise-3/)：章节导航。
-- [电工学五本合订原始MD及校验](source-original/electrical-books-01/)：11份附件，标称1–2062页，10/11远端字节一致；专业复审待开展。
+- [电工学五本合订原始MD及校验](source-original/electrical-books-01/)：11份附件，标称1–2062页，11/11远端字节一致；专业复审待开展。
 
 - [《电路分析与电子技术基础（I）——电路原理》](01-basic-textbooks/05-zju-circuit-principles/)：浙江大学九章及附录导航。
 - [《电路原理》于歆杰、朱桂萍、陆文娟](01-basic-textbooks/06-tsinghua-circuit-principles/)：清华版六章及附录导航，OCR错号待核。

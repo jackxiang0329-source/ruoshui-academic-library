@@ -2,7 +2,7 @@
 
 哈尔滨工业大学电工学教研室编；原主编秦曾煌，修订主编姜三勇；高等教育出版社。
 
-原文范围：[0401-0600 L1728–9813](../../source-original/electrical-books-01/pages-0401-0600.md#L1728-L9813)；[0601-0800 L1–8036](../../source-original/electrical-books-01/pages-0601-0800.md#L1-L8036)；0801-1000 L1–2331（已收附件，远端待补传）。见[合订原件及校验清单](../../source-original/electrical-books-01/README.md)。
+原文范围：[0401-0600 L1728–9813](../../source-original/electrical-books-01/pages-0401-0600.md#L1728-L9813)；[0601-0800 L1–8036](../../source-original/electrical-books-01/pages-0601-0800.md#L1-L8036)；[0801-1000 L1–2331](../../source-original/electrical-books-01/pages-0801-1000.md#L1-L2331)。见[合订原件及校验清单](../../source-original/electrical-books-01/README.md)。
 
 ## 原文导航
 
@@ -20,8 +20,8 @@
 | 第8章 触发器和时序逻辑电路（首节） | [0601-0800 L4374](../../source-original/electrical-books-01/pages-0601-0800.md#L4374) |
 | 第9章 信号发生电路（首节） | [0601-0800 L6191](../../source-original/electrical-books-01/pages-0601-0800.md#L6191) |
 | 第10章 存储器和可编程逻辑器件（首节） | [0601-0800 L7048](../../source-original/electrical-books-01/pages-0601-0800.md#L7048) |
-| 第11章 模拟量和数字量的转换（首节） | 0801-1000 L281（远端待补传） |
-| 附录 | 0801-1000 L1113（远端待补传） |
-| 参考文献 | 0801-1000 L2117（远端待补传） |
+| 第11章 模拟量和数字量的转换（首节） | [0801-1000 L281](../../source-original/electrical-books-01/pages-0801-1000.md#L281) |
+| 附录 | [0801-1000 L1113](../../source-original/electrical-books-01/pages-0801-1000.md#L1113) |
+| 参考文献 | [0801-1000 L2117](../../source-original/electrical-books-01/pages-0801-1000.md#L2117) |
 
-导航按原文标题或首节位置，书名分界及图文归属待核原PDF。其中801–1000附件已收到、远端正文待传；该段导航暂不生成死链接。本轮为原件归档与导航，未完成逐题复审、原图独立保存、正式LaTeX重排或实编。
+导航按原文标题或首节位置，书名分界及图文归属待核原PDF。本轮为原件归档与导航，未完成逐题复审、原图独立保存、正式LaTeX重排或实编。
