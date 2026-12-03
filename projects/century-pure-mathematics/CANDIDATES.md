@@ -116,3 +116,67 @@
 | C044 | 2015, Annals 182(3), 945–1066，出版者书目确认 | https://annals.math.princeton.edu/2015/182-3/p03 |
 
 累计登记80条，排除或暂缓6条，有效候选74篇，其中9篇书目核查有可追溯证据（含2篇已取得原文并核对部分定理），65篇待核。正式入选0。下一轮补齐早中期成果及范围内近年成果；优先逐条验证原刊，避免将暂录题名作为已核事实。
+
+
+## 五、第三批候选与证据账本（2026-12-04）
+K仅表示实际查阅出版者书目，非全文核查。P条目为暂录，作者、题名、年份、出版类型仍需核实；C111、C114、C117暂缓计入有效候选。
+
+| 编号 | 作者 | 原始题名 | 年份 | 领域 | 状态 |
+|---|---|---|---:|---|---|
+| C081 | Karim Adiprasito, June Huh, Eric Katz | Hodge theory for combinatorial geometries | 2018 | 拟阵 Hodge 理论 | K |
+| C082 | Petter Brändén, June Huh | Lorentzian polynomials | 2020 | 多项式对数凹性 | K |
+| C083 | Elia Bruè, Aaron Naber, Daniele Semola | Fundamental groups and the Milnor conjecture | 2025 | 非负 Ricci 曲率基本群反例 | K |
+| C084 | Nima Anari, Kuikui Liu, Shayan Oveis Gharan, Cynthia Vinzant | Log-concave polynomials II: High-dimensional walks and an FPRAS for counting bases of a matroid | 2024 | 拟阵基交换图扩张性 | K |
+| C085 | Yin Tat Lee, Santosh S. Vempala | Eldan’s stochastic localization and the KLS conjecture: Isoperimetry, concentration and mixing | 2024 | 凸几何与随机局部化 | K |
+| C086 | Oded Regev, Noah Stephens-Davidowitz | A reverse Minkowski theorem | 2024 | 格与凸几何 | K |
+| C087 | Kęstutis Česnavičius, Peter Scholze | Purity for flat cohomology | 2024 | 平坦上同调纯性 | K |
+| C088 | Daniel Cristofaro-Gardiner, Vincent Humilière, Sobhan Seyfaddini | Proof of the simplicity conjecture | 2024 | 辛几何与群结构 | K |
+| C089 | William Y. Chen | Nonabelian level structures, Nielsen equivalence, and Markoff triples | 2024 | 算术几何 | K |
+| C090 | Hsueh-Yung Lin, Evgeny Shinder | Motivic invariants of birational maps | 2024 | 双有理几何 | K |
+| C091 | James Maynard | Small gaps between primes | 2015 | 解析数论 | P |
+| C092 | Jacob Tsimerman | The André-Oort conjecture for A_g | 2018 | 算术几何 | P |
+| C093 | Dmitry Panchenko | The Parisi ultrametricity conjecture | 2013 | 概率论 | P |
+| C094 | Francisco Santos | A counterexample to the Hirsch conjecture | 2012 | 多面体组合 | P |
+| C095 | Artur Avila, Sébastien Gouëzel | Small eigenvalues of the Laplacian for algebraic measures in moduli space, and mixing properties of the Teichmüller flow | 2013 | 动力系统 | P |
+| C096 | Hassler Whitney | On the abstract properties of linear dependence | 1935 | 拟阵理论 | P |
+| C097 | Hassler Whitney | Differentiable manifolds | 1936 | 微分拓扑 | P |
+| C098 | Marston Morse | The foundations of a theory of the calculus of variations in the large in m-space (first paper) | 1928 | Morse 理论 | P |
+| C099 | Heinz Hopf | Über die Abbildungen der dreidimensionalen Sphäre auf die Kugelfläche | 1931 | 同伦论 | P |
+| C100 | Eduard Čech | Théorie générale de l’homologie dans un espace quelconque | 1932 | 同调论 | P |
+| C101 | J. H. C. Whitehead | Combinatorial homotopy. I | 1949 | 同伦论 | P |
+| C102 | Samuel Eilenberg, Norman Steenrod | Axiomatic approach to homology theory | 1945 | 同调公理 | P |
+| C103 | Henri Cartan | Idéaux et modules de fonctions analytiques de variables complexes | 1950 | 多复变 | P |
+| C104 | Jean-Pierre Serre | Faisceaux algébriques cohérents | 1955 | 代数几何 | P |
+| C105 | Richard Brauer | On the representation of a group of order g in the field of the g-th roots of unity | 1945 | 表示论 | P |
+| C106 | Harish-Chandra | Discrete series for semisimple Lie groups. II | 1966 | 李群表示 | P |
+| C107 | David Kazhdan | Connection of the dual space of a group with the structure of its closed subgroups | 1967 | 刚性 | P |
+| C108 | George Lusztig, David Kazhdan | Representations of Coxeter groups and Hecke algebras | 1979 | 表示论 | P |
+| C109 | Grigory Margulis | Explicit constructions of concentrators | 1973 | 扩张图 | P |
+| C110 | Mikhail Gromov | Groups of polynomial growth and expanding maps | 1981 | 几何群论 | P |
+| C111 | Michael Gromov | Hyperbolic groups | 1987 | 论文集章节，暂缓类型审查 | P |
+| C112 | William Thurston | Hyperbolic structures on 3-manifolds, I: Deformation of acylindrical manifolds | 1986 | 三维拓扑 | P |
+| C113 | Dennis Sullivan | Quasiconformal homeomorphisms and dynamics I. Solution of the Fatou-Julia problem on wandering domains | 1985 | 复动力系统 | P |
+| C114 | Jean-Christophe Yoccoz | Petits diviseurs en dimension 1 | 1995 | 专著型出版物，暂缓类型审查 | P |
+| C115 | Vladimir Arnold | Proof of a theorem of A. N. Kolmogorov on the preservation of conditionally periodic motions under a small perturbation of the Hamiltonian | 1963 | Hamilton 动力系统 | P |
+| C116 | Jürgen Moser | On invariant curves of area-preserving mappings of an annulus | 1962 | KAM 理论 | P |
+| C117 | Stephen Smale | Differentiable dynamical systems | 1967 | 综述性质待审，暂缓 | P |
+| C118 | Edward Witten | Supersymmetry and Morse theory | 1982 | 几何与数学物理 | P |
+| C119 | Edward Witten | Quantum field theory and the Jones polynomial | 1989 | 低维拓扑 | P |
+| C120 | Maxim Kontsevich | Deformation quantization of Poisson manifolds | 2003 | Poisson 几何 | P |
+
+### 本轮实际查阅的出版者记录
+
+| 编号 | 已核字段 | 来源 |
+|---|---|---|
+| C081 | Annals 188(2), 381–452; DOI 10.4007/annals.2018.188.2.1 | https://annals.math.princeton.edu/2018/188-2/p01 |
+| C082 | Annals 192(3), 821–891; DOI 10.4007/annals.2020.192.3.4 | https://annals.math.princeton.edu/2020/192-3/p04 |
+| C083 | Annals 201(1), 225–289; DOI 10.4007/annals.2025.201.1.4 | https://annals.math.princeton.edu/2025/201-1/p04 |
+| C084 | Annals 199(1), 259–299; DOI 10.4007/annals.2024.199.1.4; 在线2023-12-29 | https://annals.math.princeton.edu/2024/199-1/p04 |
+| C085 | Annals 199(3), 1043–1092; DOI 10.4007/annals.2024.199.3.2 | https://annals.math.princeton.edu/2024/199-3/p02 |
+| C086 | Annals 199(1), 1–49 | https://annals.math.princeton.edu/2024/199-1 |
+| C087 | Annals 199(1), 51–180 | https://annals.math.princeton.edu/2024/199-1 |
+| C088 | Annals 199(1), 181–257 | https://annals.math.princeton.edu/2024/199-1 |
+| C089 | Annals 199(1), 301–443 | https://annals.math.princeton.edu/2024/199-1 |
+| C090 | Annals 199(1), 445–478 | https://annals.math.princeton.edu/2024/199-1 |
+
+累计120条登记，排除或暂缓9条，范围内暂定候选111篇，其中19篇有可追溯出版者书目证据，92篇待核。正式入选0。新增候选不代表已完成遴选评分；本轮未逐篇取得全文。
