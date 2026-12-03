@@ -228,3 +228,12 @@ K仅表示实际查阅出版者书目，非全文核查。P条目为暂录，作
 | C160 | J. F. Adams | Vector fields on spheres | 1962 | 拓扑 | P |
 
 本批40条均未实际查阅出版者记录；C121、C133、C139、C140、C153、C155因版本或出版类型暂缓计入范围内候选。其余34篇为暂定候选，非已核有效论文。累计160条登记，145篇范围内暂定候选（19篇有此前书目证据，126篇待核），15条排除或暂缓。正式入选0篇。日期：2026-12-04。
+
+## 第五轮书目核查（2026-12-04）
+
+| 编号 | 核查结果 | 出版者证据 |
+|---|---|---|
+| C148 | Shigefumi Mori, Projective manifolds with ample tangent bundles, Annals of Mathematics 110(3), 593–606 (1979), DOI 10.2307/1971241；由P升级为K，仅书目已核 | https://annals.math.princeton.edu/1979/110-3/p11 |
+| C083 | 复核：Elia Bruè, Aaron Naber, Daniele Semola, Fundamental groups and the Milnor conjecture, Annals 201(1), 225–289 (2025)，在线发表2025-01-09；不重复计数 | https://annals.math.princeton.edu/2025/201-1/p04 |
+
+累计160条登记，145篇范围内暂定候选，20篇有书目证据，125篇待核，15条排除或暂缓；正式入选0篇。此次仅核查书目及出版日期，不代表已核全文。
