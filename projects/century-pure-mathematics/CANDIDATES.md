@@ -180,3 +180,51 @@ K仅表示实际查阅出版者书目，非全文核查。P条目为暂录，作
 | C090 | Annals 199(1), 445–478 | https://annals.math.princeton.edu/2024/199-1 |
 
 累计120条登记，排除或暂缓9条，范围内暂定候选111篇，其中19篇有可追溯出版者书目证据，92篇待核。正式入选0。新增候选不代表已完成遴选评分；本轮未逐篇取得全文。
+
+
+## 四、第四批候选（C121—C160，全部待核）
+
+| 编号 | 作者（暂录） | 原始题名（暂录） | 年份（暂录） | 学科与初步理由 | 状态 |
+|---|---|---|---:|---|---|
+| C121 | Tarski | The concept of truth in formalized languages | 1935 | 逻辑；真理定义，德文期刊版本待核 | P |
+| C122 | Kleene | General recursive functions of natural numbers | 1936 | 递归论 | P |
+| C123 | Post | Finite combinatory processes—formulation 1 | 1936 | 可计算性 | P |
+| C124 | Tarski | A lattice-theoretical fixpoint theorem and its applications | 1955 | 序理论 | P |
+| C125 | M. H. Stone | The theory of representations for Boolean algebras | 1936 | 布尔代数 | P |
+| C126 | B. L. van der Waerden | Beweis einer Baudetschen Vermutung | 1927 | Ramsey理论 | P |
+| C127 | F. P. Ramsey | On a problem of formal logic | 1930 | 组合与逻辑 | P |
+| C128 | P. Erdős, G. Szekeres | A combinatorial problem in geometry | 1935 | 极值组合 | P |
+| C129 | P. Erdős | Some remarks on the theory of graphs | 1947 | 概率方法 | P |
+| C130 | W. T. Tutte | The factorization of linear graphs | 1947 | 图匹配 | P |
+| C131 | P. Hall | On representatives of subsets | 1935 | 组合匹配 | P |
+| C132 | H. Davenport, A. Heilbronn | On the density of discriminants of cubic fields. II | 1971 | 算术统计 | P |
+| C133 | C. L. Siegel | Über einige Anwendungen diophantischer Approximationen | 1929 | 丢番图逼近，出版类型待审 | P |
+| C134 | K. F. Roth | Rational approximations to algebraic numbers | 1955 | 丢番图逼近 | P |
+| C135 | A. Baker | Linear forms in the logarithms of algebraic numbers | 1966 | 超越数论 | P |
+| C136 | H. Iwaniec | Almost-primes represented by quadratic polynomials | 1978 | 筛法 | P |
+| C137 | J. B. Friedlander, H. Iwaniec | The polynomial X²+Y⁴ captures its primes | 1998 | 解析数论 | P |
+| C138 | J. Bourgain, A. Gamburd, P. Sarnak | Affine linear sieve, expanders, and sum-product | 2010 | 筛法与扩张 | P |
+| C139 | R. P. Langlands | Problems in the theory of automorphic forms | 1970 | 纲领性论文，原创成果与出版类型待审 | P |
+| C140 | H. Jacquet, R. P. Langlands | Automorphic forms on GL(2) | 1970 | 专著型，暂缓 | P |
+| C141 | J. Tate | Endomorphisms of abelian varieties over finite fields | 1966 | 算术几何 | P |
+| C142 | B. Mazur | Modular curves and the Eisenstein ideal | 1977 | 算术几何 | P |
+| C143 | J.-P. Serre | Sur les représentations modulaires de degré 2 de Gal(Qbar/Q) | 1987 | 模表示 | P |
+| C144 | C. Breuil, B. Conrad, F. Diamond, R. Taylor | On the modularity of elliptic curves over Q: wild 3-adic exercises | 2001 | 模性 | P |
+| C145 | M. Artin | On the solutions of analytic equations | 1968 | 逼近定理 | P |
+| C146 | H. Hironaka | Resolution of singularities of an algebraic variety over a field of characteristic zero: I | 1964 | 奇点消解 | P |
+| C147 | H. Hironaka | Resolution of singularities of an algebraic variety over a field of characteristic zero: II | 1964 | 奇点消解续篇 | P |
+| C148 | S. Mori | Projective manifolds with ample tangent bundles | 1979 | 代数几何 | P |
+| C149 | S. Mori | Threefolds whose canonical bundles are not numerically effective | 1982 | 极小模型 | P |
+| C150 | C. Birkar, P. Cascini, C. Hacon, J. McKernan | Existence of minimal models for varieties of log general type | 2010 | 双有理几何 | P |
+| C151 | C. Birkar | Singularities of linear systems and boundedness of Fano varieties | 2021 | Fano有界性 | P |
+| C152 | A. Beilinson, J. Bernstein | Localisation de g-modules | 1981 | 表示论 | P |
+| C153 | V. Drinfeld | Quantum groups | 1987 | 会议论文，类型待审 | P |
+| C154 | G. Lusztig | Canonical bases arising from quantized enveloping algebras | 1990 | 量子群 | P |
+| C155 | D. Quillen | Higher algebraic K-theory: I | 1973 | 论文集章节，类型待审 | P |
+| C156 | D. Quillen | On the cohomology and K-theory of the general linear groups over a finite field | 1972 | 代数K理论 | P |
+| C157 | A. A. Suslin | On the structure of the special linear group over polynomial rings | 1977 | 代数K理论 | P |
+| C158 | R. Bott | The stable homotopy of the classical groups | 1959 | 周期性 | P |
+| C159 | J. F. Adams | On the non-existence of elements of Hopf invariant one | 1960 | 稳定同伦 | P |
+| C160 | J. F. Adams | Vector fields on spheres | 1962 | 拓扑 | P |
+
+本批40条均未实际查阅出版者记录；C121、C133、C139、C140、C153、C155因版本或出版类型暂缓计入范围内候选。其余34篇为暂定候选，非已核有效论文。累计160条登记，145篇范围内暂定候选（19篇有此前书目证据，126篇待核），15条排除或暂缓。正式入选0篇。日期：2026-12-04。
