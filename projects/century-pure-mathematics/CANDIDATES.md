@@ -859,3 +859,9 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 | 编号 | 核查内容 | 入口 |
 |---|---|---|
 | C052 | 1947–1948续篇实际核印刷7、10–14页图像，第3节快速下降空间与缓增对偶、第4节式(13)–(20)及反演。首页明确1947年6月Nancy会议简述，仍不另立正式候选，原始研究资格待审。 | https://www.numdam.org/item/AUG_1947-1948__23__7_0.pdf |
+
+## 第三十六轮：Noether模表示论证据
+
+| 编号 | 核查内容与状态 | 入口 |
+|---|---|---|
+| C173 | Math. Z. 30 (1929),641–692，DOI 10.1007/BF01187794；学术书目核，全文入口失败。1928大会报告与Roquette研究仅索引文字，现代Sharifi第13.1–13.2节核，现代基础证明与原刊新增贡献分离。Artin 1927前作书目核，未审全文。 | https://celebratio.org/Noether_E/article/109/ ; https://doi.org/10.1007/BF01187794 ; https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1928.2/ICM1928.2.ocr.pdf ; https://www.mathi.uni-heidelberg.de/~roquette/grouprings.pdf ; https://www.math.ucla.edu/~sharifi/notes/algebra-ch13.html ; https://abhandlungen.math.uni-hamburg.de/archiv.php?vol=5 |
