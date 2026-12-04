@@ -1634,6 +1634,141 @@ P.~Erd\H{o}s and G.~Szekeres, \emph{A combinatorial problem in geometry}, Compos
 \section{参考文献与延伸阅读}
 原始论文\cite{erdos1935}，第463--470页，特别是式(8)、式(10)、式(11)。组合存在性方法参见\cite{ramsey1930}及第\ref{chap:c127}章；单调子序列的偏序证明见第\ref{chap:c072}章。Suk 2017论文为后续核查入口，不作为本章证明依赖。
 
+
+\chapter{Whitney 拟阵：线性无关性的公理化}
+\label{chap:c096}
+\noindent\textbf{状态：}候选 C096 试写。1935 年原刊书目及作者摘要的转录已核，原刊全文尚未取得。以下给出有限拟阵基本结构的完整现代证明；秩函数刻画、贪心算法和特征多项式联系为现代组织及扩展，未冒称全部属于原文。
+
+\section{原始论文信息}
+Hassler Whitney, \emph{On the Abstract Properties of Linear Dependence}, American Journal of Mathematics 57(3), 509--533 (1935)，DOI \href{https://doi.org/10.2307/2371182}{10.2307/2371182}，见\cite{whitney1935}。原刊卷期：\url{https://www.jstor.org/stable/i316341}。作者文献目录及摘要转录：\url{https://celebratio.org/Whitney_H/article/219/}。1934年同题短摘要与1935年正式论文须区分。本章以正式论文为候选，关键词为拟阵（matroid）、独立集（independent set）、基（basis）、秩（rank）、回路（circuit）。
+
+\section{历史背景与问题起源}
+有限向量组的线性无关集合具有遗传性和交换性质。Whitney 的摘要明确把这两项性质作为抽象系统的出发点，并指出满足公理的系统不必来自矩阵。由此可研究与具体坐标、系数域分离的组合结构。原论文还研究多种等价的结构描述；具体原文命题编号须待全文核查。本章不把后续拟阵优化、Hodge 理论归于1935年作者。
+
+\section{预备知识与理论基础}
+设 $E$ 为有限集，$\mathcal I\subseteq2^E$。称 $(E,\mathcal I)$ 为拟阵，若满足三条独立集公理：
+\[
+ \varnothing\in\mathcal I;\quad
+ I\subseteq J\in\mathcal I\Longrightarrow I\in\mathcal I;
+\]
+\[
+ I,J\in\mathcal I,\ |I|<|J|
+ \Longrightarrow \exists e\in J\setminus I:\ I\cup\{e\}\in\mathcal I .
+\]
+第三条称增广公理。集合不属于 $\mathcal I$ 称相关；极小相关集称回路。对 $A\subseteq E$，定义 $r(A)=\max\{|I|:I\subseteq A,\ I\in\mathcal I\}$。$A$ 内按包含极大的独立集称为 $A$ 的基；特别地，$E$ 的基简称基。此处所有集合有限，最大值与极大扩张均可通过有限步骤取得。
+
+\section{核心问题}
+怎样用只依赖集合的公理刻画抽象线性无关性？为何不同的极大独立集拥有同样大小？秩函数为何满足离散凹性？如何把这些结构统一到向量组、图的无环边集及组合最优化？本章分别证明相应基础命题，再明确它们不能直接推出后世拟阵系数对数凹性。
+
+\section{主要定理及数学意义}
+\paragraph{定理1（基的等势与交换）。}
+$A$ 的任一基大小为 $r(A)$。若 $B_1,B_2$ 是 $E$ 的基、$e\in B_1\setminus B_2$，则存在 $f\in B_2\setminus B_1$，使 $(B_1\setminus\{e\})\cup\{f\}$ 仍为基。
+\paragraph{定理2（秩公理刻画）。}
+拟阵秩函数满足 $r(\varnothing)=0$，$0\le r(A\cup\{e\})-r(A)\le1$，以及次模不等式
+\[
+ r(A\cup B)+r(A\cap B)\le r(A)+r(B).
+\]
+反之，任意满足这些公理的整数值函数通过 $\mathcal I=\{I:r(I)=|I|\}$ 唯一确定拟阵，原函数即其秩。
+\paragraph{定理3（回路消去）。}
+不同回路 $C,D$ 若共有元素 $e$，则 $(C\cup D)\setminus\{e\}$ 含回路。
+\paragraph{定理4（现代扩展：加权贪心）。}
+对非负权 $w:E\to[0,\infty)$，按权值非增顺序扫描，且只在加入元素仍保持独立时接受该元素，所得独立集具有最大总权值。该算法结论作为本章现代应用，不作原文归属断言。
+
+\section{证明思想及依赖关系}
+增广公理控制极大独立集大小；先将交集的基扩张到一个集合，再扩张到并集，即可证明秩次模性。反向刻画使用次模不等式的边际递减性质，排除无增广的情形。回路消去将相关性转换为秩缺陷；贪心的最优性则来自每个权重前缀均达到该前缀的秩，并用分部求和合成加权不等式。以下证明不依赖尚未建立的任何拟阵 Hodge 定理。
+
+\section{核心定理的严格证明}
+\paragraph{一、基与扩张。}
+对 $I\subseteq A$ 独立，逐个加入保持独立的元素，直至不能继续；有限性保证得到 $A$ 的基 $B\supseteq I$。若 $|B|<r(A)$，取大小为 $r(A)$ 的独立集 $J\subseteq A$，增广公理给出 $e\in J\setminus B$ 可加入 $B$，矛盾。因此每个极大独立集均为最大大小。对 $I=B_1\setminus\{e\}$ 与 $J=B_2$ 应用增广公理，因 $|I|+1=|J|$，所添元素 $f$ 属于 $B_2\setminus B_1$（$e\notin B_2$），结果为大小 $r(E)$ 的独立集，故是基。
+
+\paragraph{二、次模性。}
+秩的单调性来自取最大值的范围包含。加入一个元素后，任何新独立集删除该元素即落回原集合，故增量至多1。取 $I$ 为 $A\cap B$ 的基，扩张到 $A$ 的基 $J$，再扩张到 $A\cup B$ 的基 $K$。因为 $J$ 已在 $A$ 内极大，$K\setminus J\subseteq B\setminus A$；否则 $J$ 加入那个 $A$ 中元素仍独立。于是 $I\cup(K\setminus J)$ 是 $B$ 内的独立集，故
+\[
+ r(A\cap B)+r(A\cup B)-r(A)
+ =|I|+|K\setminus J|\le r(B).
+\]
+这给出次模不等式。
+
+\paragraph{三、秩公理的充分性。}
+设 $\rho$ 是满足定理2公理的整数值函数，记 $\mathcal I_\rho=\{I:\rho(I)=|I|\}$。空集独立。由逐个加入元素的单位增量，$\rho(A)\le|A|$；若 $I\subseteq J\in\mathcal I_\rho$，则 $|J|=\rho(J)\le\rho(I)+|J\setminus I|$，故 $\rho(I)\ge|I|$，由上界知相等，遗传性成立。
+若 $A\subseteq B$ 且 $e\notin B$，次模性应用于 $A\cup\{e\}$ 与 $B$ 给出
+\[
+ \rho(B\cup\{e\})-\rho(B)\le\rho(A\cup\{e\})-\rho(A).
+\]
+设 $I,J$ 独立且 $|I|<|J|$，反设 $J\setminus I$ 中无一元素可增广 $I$。由于 $\rho(I)=|I|$ 且增量为0或1，每个这类元素相对于 $I$ 的边际增量为0。将它们依次加入，边际递减与单调性迫使每一步仍为0，所以 $\rho(I\cup J)=\rho(I)<\rho(J)$，与单调性矛盾。
+故 $\mathcal I_\rho$ 是拟阵。任取 $A$，取其极大独立子集 $I$；对 $A\setminus I$ 重复零增量论证，得到 $\rho(A)=\rho(I)=|I|$，即原函数等于由独立集定义的秩。独立集合恰由 $\rho(I)=|I|$ 决定，故唯一。
+
+\paragraph{四、回路消去。}
+有限性保证每个相关集包含一个极小相关子集。回路 $C$ 的任一单元素删除均独立，故 $r(C)=|C|-1$。对不同回路 $C,D$，它们不能互相包含，所以交集是二者的真子集且独立。由次模性，
+\[
+ r(C\cup D)\le (|C|-1)+(|D|-1)-|C\cap D|=|C\cup D|-2 .
+\]
+故 $(C\cup D)\setminus\{e\}$ 的秩至多为其基数减1，从而相关，包含回路。特别地，若 $B$ 是基、$e\notin B$，则 $B\cup\{e\}$ 含唯一回路：任一回路必须含 $e$；若有两个，消去 $e$ 得到 $B$ 中的回路，矛盾。若该唯一回路为 $C_e$，则对 $b\in B$，$(B\setminus\{b\})\cup\{e\}$ 独立当且仅当 $b\in C_e$；因为删去 $b$ 后的集合相关恰当它仍包含原唯一回路。
+
+\paragraph{五、加权贪心。}
+令 $E=\{e_1,\ldots,e_n\}$，$w_1\ge\cdots\ge w_n\ge0$，$w_{n+1}=0$，$P_k=\{e_1,\ldots,e_k\}$。设 $G$ 是贪心输出。对任意前缀 $P_k$，$G\cap P_k$ 在该前缀内极大：曾被拒绝的元素与当时已接受元素合并时相关；之后所选集合只增不减，遗传性的逆否命题保证它仍不能加入。因此 $|G\cap P_k|=r(P_k)$。任意独立集 $I$ 有 $|I\cap P_k|\le r(P_k)$。利用有限求和恒等式
+\[
+ \sum_{e_j\in I}w_j=\sum_{k=1}^n(w_k-w_{k+1})|I\cap P_k|
+ \le\sum_{k=1}^n(w_k-w_{k+1})|G\cap P_k|
+ =\sum_{e_j\in G}w_j ,
+\]
+因为每个权差均非负。结论成立。若允许负权而目标为任意独立集的最大权重，可先舍弃负权元素；删除一个负权元素保持独立且增加权重。若要求输出最大权重的基，允许负权时可给所有权统一加足够大的常数，各基大小相同，基间目标顺序不变。
+
+\section{方法本质与一般化}
+秩函数把可选性转换成单调、单位增量和次模性三项可检验的离散结构。定义闭包 $\operatorname{cl}(A)=\{e:\rho(A\cup\{e\})=\rho(A)\}$。有 $A\subseteq\operatorname{cl}(A)$，且由边际递减知闭包单调。逐项加入零增量元素可知 $\rho(\operatorname{cl}(A))=\rho(A)$。若 $e\in\operatorname{cl}(\operatorname{cl}(A))$，则 $\rho(A\cup\{e\})\le\rho(\operatorname{cl}(A)\cup\{e\})=\rho(A)$，故 $e\in\operatorname{cl}(A)$，闭包幂等。进一步，若 $y\in\operatorname{cl}(A\cup\{x\})\setminus\operatorname{cl}(A)$，则 $\rho(A+y)=\rho(A)+1$，而 $\rho(A+x+y)=\rho(A+x)\le\rho(A)+1$。故 $\rho(A+x+y)=\rho(A+y)$，即 $x\in\operatorname{cl}(A\cup\{y\})$。这是闭包的交换性质（此段用 $A+x$ 简记 $A\cup\{x\}$）。它将线性张成的行为抽象为无需坐标的结构。
+
+\section{典型实例与应用}
+\paragraph{向量拟阵。}
+对域 $\mathbb F$ 上的有限带标号向量组，取线性无关子组为独立集。空集及遗传性成立；若独立组 $I,J$ 满足 $|I|<|J|$，则不可能所有 $J$ 中向量均位于 $I$ 的张成空间，否则 $\dim\operatorname{span}J=|J|>|I|=\dim\operatorname{span}I$ 矛盾。取一个在张成外的向量即可增广。秩即张成维数。
+\paragraph{图拟阵。}
+有限无向简单图 $G=(V,E)$ 的森林边集为独立集。若森林 $I,J$ 满足 $|I|<|J|$，而 $J$ 的所有边端点都位于 $I$ 的同一连通分量内，则对每个分量的顶点集合 $V_\ell$，$J$ 在该集合上至多有 $|V_\ell|-1$ 条边，故 $|J|\le |V|-c(I)=|I|$，矛盾。存在跨分量的 $J$ 边，加入 $I$ 不产生环，故满足增广。这里 $c(A)$ 指生成子图 $(V,A)$ 的连通分量数，包括孤立点。各连通分量均有生成树（从单点扩张直到覆盖分量），故秩 $r(A)=|V|-c(A)$。
+\paragraph{染色多项式与拟阵特征多项式。}
+对图的任意正整数色数 $q$，用容斥排除每条边两端同色的事件，得到
+\[
+ \chi_G(q)=\sum_{A\subseteq E}(-1)^{|A|}q^{c(A)}
+ =q^{c(E)}\sum_{A\subseteq E}(-1)^{|A|}q^{r(E)-r(A)}.
+\]
+理由是要求 $A$ 中每条边两端同色，等价于每个生成子图分量恒定一色，共 $q^{c(A)}$ 种。最右和式定义拟阵特征多项式的子集表达式；故图染色多项式仅差一个由连通分量数决定的幂因子。这为后文 Huh 的结果提供基础，不从容斥公式直接推出系数对数凹性。
+
+\section{后续理论与影响}
+Huh 2012 年论文\cite{huh2012}定理3处理特征零域上可表示拟阵的特征多项式系数对数凹性，并由图拟阵推出图染色多项式的结论。Adiprasito、Huh、Katz 2018 年论文\cite{adiprasito2018}将相应对数凹结论推广到任意拟阵，建立组合 Hodge 理论。前一论文的作者排印稿与后一论文出版者摘要已核；深层几何证明尚未在本书重构。不得将2018年的任意拟阵结论提前归给1935年或2012年论文。现代贪心与加权优化是另一方法方向，具体历史首创及相关定理需独立核对。
+
+\section{原始证明与现代证明对照}
+作者摘要转录明确以遗传性及相邻大小的增广性质定义抽象系统。相邻大小版本在遗传性下与本章任意大小版本等价：若 $|I|<|J|$，从 $J$ 中取 $|I|+1$ 个元素即可应用相邻版本。本文按独立集、秩、回路、闭包的现代证明顺序重新组织，并附贪心与图染色应用。因1935年原刊全文尚未取得，不给出未经核实的原文定理编号或逐页对应，不把本章基础证明作为原论文全部内容的复原。
+
+\section{习题与研究性问题}
+\paragraph{习题1。}证明所有大小不超过 $k$ 的 $E$ 的子集构成拟阵（$0\le k\le|E|$），并求其秩。
+\paragraph{解答。}空集及遗传性直接成立；若 $|I|<|J|\le k$，从 $J\setminus I$ 取任一元素即可增广。任意 $A$ 内最多取 $\min(k,|A|)$ 个，故秩为该值。
+\paragraph{习题2。}证明 $\{e\}$ 相关时，任何含 $e$ 的集合均相关。
+\paragraph{解答。}若某个含 $e$ 的集合独立，遗传性迫使其子集 $\{e\}$ 独立，矛盾。这种元素称为环元（loop）。
+\paragraph{习题3。}设 $B_1,B_2$ 是基。证明可以从 $B_1$ 经有限次单元素交换到达 $B_2$。
+\paragraph{解答。}若两者不等，取 $e\in B_1\setminus B_2$，应用定理1交换进一个 $B_2\setminus B_1$ 的元素；与 $B_2$ 的交集基数增加1。最多 $r(E)$ 次即到达目标。
+\paragraph{习题4。}证明秩函数满足 $r(A\cup B)\le r(A)+r(B)$。
+\paragraph{解答。}由次模不等式并利用 $r(A\cap B)\ge0$ 即得。相交部分秩为正时，次模性给出更强的上界。
+\paragraph{习题5。}证明任意拟阵限制到 $A\subseteq E$ 仍为拟阵。
+\paragraph{解答。}令独立集为原独立集族中包含于 $A$ 的成员。空集和遗传性继承；对两个该族中的独立集，增广元素属于较大的那个集，因此属于 $A$。限制秩与原秩在 $2^A$ 上相同。
+\paragraph{习题6。}求三角形的图拟阵的基、回路、秩。
+\paragraph{解答。}任意两边组成生成树，故共有3个基，秩为2；三边全集是唯一回路，其他集合均无环。
+\paragraph{习题7。}证明向量拟阵的闭包由原向量组中落入相应张成空间的向量组成。
+\paragraph{解答。}秩是张成空间维数；添入一个向量后维数不增加当且仅当它原已属于张成空间，恰与闭包定义一致。
+\paragraph{习题8。}对四个元素的均匀秩2拟阵，证明它不能在 $\mathbb F_2$ 上表示。
+\paragraph{解答。}假设有表示，其全部向量张成二维空间，每个向量必须非零，任意两向量必须无关。但二维 $\mathbb F_2$ 空间仅有3个非零向量，4个向量必有重复，矛盾。该例可在实数域用四个不同斜率的向量表示，故不能误说它在任意域均不可表示。
+\paragraph{习题9。}在三角形中给三边赋权 $5,3,2$，求最大权森林。
+\paragraph{解答。}按权非增顺序接受前两边，第三边将闭合环而被拒绝，最大总权为8。定理4保证最优，也可由至多取两边直接验证。
+\paragraph{习题10。}证明贪心算法的非负权条件不能直接去掉。
+\paragraph{解答。}取单元素自由拟阵，其唯一元素权为 $-1$。若仍按无条件接受规则，会选该元素而得 $-1$，空集权为0更优。允许负权时应跳过负权，或明确目标是基。
+\paragraph{习题11。}用容斥公式计算三角形的染色多项式与图拟阵特征多项式。
+\paragraph{解答。}空边集有3个分量；3个单边集各有2个分量；3个双边集及三边全集均有1个分量。故 $\chi_G(q)=q^3-3q^2+3q-q=q(q-1)(q-2)$。因 $c(E)=1$，拟阵多项式为 $(q-1)(q-2)$。
+\paragraph{习题12。}设 $B$ 是基且 $e\notin B$。若其基本回路为单元素 $\{e\}$，是否能通过删除 $B$ 中某元素而加入 $e$？
+\paragraph{解答。}不能。回路消去后的唯一回路结论说明允许交换的元素必须属于 $B\cap C_e$，此处交集为空。也可由习题2直接排除。
+\paragraph{进一步阅读。}证明一般拟阵的特征多项式与平坦格 Möbius 函数表达式一致，并学习混合重数、Hodge--Riemann 关系与对数凹性的联系；本章未宣称已经证明后续深层对数凹定理。
+
+\section{本章总结}
+遗传性与增广公理统一向量和图中的独立结构。秩函数次模性提供精确边际估计；回路消去及闭包交换反映结构刚性；权重前缀的秩最优解释贪心算法。现代基础证明已内部复核，但1935年原刊全文对应与独立审阅尚未完成，不能标记为正式出版定稿。
+
+\section{参考文献与延伸阅读}
+见\cite{whitney1935,huh2012,adiprasito2018}。Whitney 1935年原刊全文待取得；Huh 作者排印稿第2页定理3已核，\url{https://web.math.princeton.edu/~huh/MilnorChromatic.pdf}；2018年论文书目及摘要见\url{https://annals.math.princeton.edu/2018/188-2/p01}。原始定理证明及后续推广的完整重构另立专题。
+
 \cleardoublepage
 \nocite{hall1935,tarski1955,dilworth1950}
 \printbibliography[heading=bibintoc,title={全书参考文献}]
