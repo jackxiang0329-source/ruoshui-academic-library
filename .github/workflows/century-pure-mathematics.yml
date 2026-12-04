@@ -18,6 +18,18 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: 预检仓库源码及模板
+        shell: bash
+        run: |
+          set -eu
+          project=projects/century-pure-mathematics
+          {
+            git rev-parse HEAD
+            ls -l "$project/main.tex" "$project/references.bib" templates/elegantbook/elegantbook.cls
+            test -s "$project/main.tex"
+            test -s "$project/references.bib"
+            test -s templates/elegantbook/elegantbook.cls
+          } 2>&1 | tee "$project/ci-source-preflight.log"
       - name: 使用 ElegantBook 4.7 和 XeLaTeX 编译
         uses: xu-cheng/latex-action@v4
         env:
@@ -29,6 +41,28 @@ jobs:
           args: "-halt-on-error -file-line-error -interaction=nonstopmode"
           extra_system_packages: 'fonts-noto-cjk fonts-liberation fonts-dejavu-core'
           os: debian
+          texlive_version: 2025
+          pre_compile: |
+            set -eu
+            if [ -f main.tex ] && [ -f references.bib ]; then
+              project=.
+              template=../../templates/elegantbook
+            else
+              project=projects/century-pure-mathematics
+              template=templates/elegantbook
+            fi
+            {
+              pwd
+              xelatex --version
+              latexmk -v
+              biber --version
+              fc-match 'Noto Serif CJK SC'
+              test -s "$project/main.tex"
+              test -s "$project/references.bib"
+              test -s "$template/elegantbook.cls"
+              (cd "$project" && kpsewhich elegantbook.cls)
+            } > "$project/ci-tex-preflight.log" 2>&1
+            cat "$project/ci-tex-preflight.log"
       - name: 保存编译日志
         if: always()
         uses: actions/upload-artifact@v4
@@ -37,6 +71,8 @@ jobs:
           path: |
             projects/century-pure-mathematics/main.log
             projects/century-pure-mathematics/main.blg
+            projects/century-pure-mathematics/ci-source-preflight.log
+            projects/century-pure-mathematics/ci-tex-preflight.log
           if-no-files-found: warn
           retention-days: 14
       - name: 保存试稿 PDF
