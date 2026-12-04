@@ -932,3 +932,10 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 | 编号 | 核查内容及状态 | 入口 |
 |---|---|---|
 | C022 | 原刊425、449、451–452、459、470–471、487–488页共9页图像核；第二章定理1、2及边缘横贯，第三章命题6、7，第四章命题17、18。现代有限滤过代数、骨架第二页（相对同调识别为外部输入）、Gysin、Wang、环路空间整同调及整上同调环已重构；原刊立方提升与第五章同伦挠性未全证。Hatcher 527–528页图像核。 | https://webhomes.maths.ed.ac.uk/~v1ranick/papers/serre.pdf ; https://pi.math.cornell.edu/~hatcher/AT/ATch5.pdf |
+
+## 第四十七轮：球面同伦有限性与Bott临界流形
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C022 | 补核原刊490–495、498–499页图像，491页命题1、492页命题2、494页命题3、498页命题5及499页第六章。现代有限生成、连通覆盖、有理Hurewicz、K(Z,n)有理环及奇偶球面有理秩已给；首个素数挠元仍待。 | https://webhomes.maths.ed.ac.uk/~v1ranick/papers/serre.pdf ; https://staff.math.su.se/alexb/rathom2.pdf |
+| C220 | Bott, Annals 60(2),248–261 (1954), DOI 10.2307/1969631；248–251页图像核，定理I、式II/III及法丛收缩。光滑适配管状邻域的Morse–Bott正规形、局部群、球面闭测地线指数现代证明；原刊圆周连通数与最低光滑度待核。 | https://webhomes.maths.ed.ac.uk/~v1ranick/papers/bott2.pdf |

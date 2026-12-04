@@ -29,6 +29,9 @@ function audit(m,c,bib,s) {
   if(ls.size!==labels.length)errs.push("重复LaTeX标签");if(ks.size!==keys.length)errs.push("重复Bib键");
   for(const x of m.matchAll(/\\(?:no)?cite(?:\[[^\]]*\])*\{([^}]+)\}/g))for(const k of x[1].split(",").map(t=>t.trim()))if(!ks.has(k))errs.push("缺失Bib键 "+k);
   for(const x of m.matchAll(/\\(?:eq|page|auto)?ref\{([^}]+)\}/g))if(!ls.has(x[1]))errs.push("缺失交叉引用 "+x[1]);
+  // 标签应出现在编号环境，不允许误置于 \[...\]。
+  for(const x of m.matchAll(/\\\[((?:(?!\\\]).)*?)\\\]/gs))
+    for(const y of x[1].matchAll(/\\label\{([^}]+)\}/g))errs.push("未编号显示公式标签 "+y[1]);
   const stack=[];for(const x of m.matchAll(/\\(begin|end)\{([^}]+)\}/g)){if(x[1]==="begin")stack.push(x[2]);else if(stack.pop()!==x[2])errs.push("环境失配 "+x[2])}if(stack.length)errs.push("未闭合环境 "+stack.join(","));
   for(const l of s.split("\n"))if(/^\| C\d{3} \|/.test(l)){
     const a=l.split("|").slice(1,-1).map(v=>v.trim()),id=a[0],scores=a.slice(1,8);
