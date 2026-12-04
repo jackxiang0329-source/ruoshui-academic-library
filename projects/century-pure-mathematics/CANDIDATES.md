@@ -607,3 +607,20 @@ C013后继证明：Romik, On Viazovska's modular form inequalities, PNAS 120(43)
 以上五项此前待核，均升级为至少部分可追溯书目证据，不声称全文证明已审；C023、C078为学会或机构档案。累计334条登记、313篇范围内暂定候选、21条排除或暂缓；189篇有证据、124篇待核。
 
 C013：重新逐页核查原刊999–1003、1005–1009页，推导命题1、2、5、6的轮廓构造。式(52)的轮廓与式(53)一致，但从式(53)令z=it得到负4i，而式(58)、(61)、定理4采用正4i对应的约定。讲义明确把式(52)的字面轮廓记为b_orig，取b=-b_orig，与式(58)、(61)、定理4的后段约定相合；这是一项公式一致性审计，尚未取得正式勘误。经典模形式恒等式继续列作外部输入。
+
+
+## 2026-12-04 第十八轮：经典书目、原创资格及周期唯一性
+
+| 编号 | 核实书目及证据边界 | 来源 |
+|---|---|---|
+| C030 | G. Faltings, Endlichkeitssätze für abelsche Varietäten über Zahlkörpern, Inventiones mathematicae 73, 349–366 (1983), DOI 10.1007/BF01388432，出版者卷年及十月期；正文受限，不把勘误DOI混入 | https://link.springer.com/article/10.1007/BF01388432 |
+| C032 | S. K. Donaldson, An application of gauge theory to four-dimensional topology, Journal of Differential Geometry 18(2), 279–315 (1983), DOI 10.4310/jdg/1214437665；CNRS书目及原刊PDF索引首页，收稿1982-12-31；直接打开出版者页面仅返回iframe，未逐页核证明 | https://pascal-francis.inist.fr/vibad/index.php?action=getRecordDetail&idt=9327235 |
+| C034 | M. F. Atiyah, R. Bott, The Yang-Mills Equations over Riemann Surfaces, Philosophical Transactions of the Royal Society of London A 308(1505), 523–615 (1983)，原刊卷期日期1983-03-17，JSTOR 37156；正文未取得 | https://www.jstor.org/stable/i202737 |
+| C039 | June Huh, Milnor numbers of projective hypersurfaces and the chromatic polynomial of graphs, JAMS 25(3), 907–927 (2012), DOI 10.1090/S0894-0347-2012-00731-0；机构书目与作者排印稿核对，排印稿第2页定理3限于特征零域上可表示拟阵，图拟阵为其应用，不冒称任意拟阵猜想已于2012年解决 | https://collaborate.princeton.edu/en/publications/milnor-numbers-of-projective-hypersurfaces-and-the-chromatic-poly/ ; https://web.math.princeton.edu/~huh/MilnorChromatic.pdf |
+| C096 | Hassler Whitney, On the Abstract Properties of Linear Dependence, American Journal of Mathematics 57(3), 509–533 (1935), DOI 10.2307/2371182；原刊卷期档案，尚未取得全文 | https://www.jstor.org/stable/i316341 |
+
+C020 资格调整：André Weil, Numbers of Solutions of Equations in Finite Fields, Bull. AMS 55 (1949), 497–508, DOI 10.1090/S0002-9904-1949-09219-4。大学托管的重新排印版本首页和第2页已查：https://download.uni-mainz.de/mathematik/Algebraische%20Geometrie/Lehre/WS23.Padische.Weil.nf.pdf 。首页注明1948-10-02收稿，与邀请报告同刊出于编辑便利，并不自动说明本篇就是报告；第2页明确将主要计算表述为已有成果的阐释，突出新猜想与表达方式。依总提示词不以综述或未解决猜想代替原创研究论文，暂从范围内候选计数移至资格待审（保留C020编号与书目证据，非抹去其重大历史地位）。需进一步审查实际原创定理及替代论文，若证实独立原创结果再恢复。
+
+C013审计深化：查阅Viazovska arXiv:1603.04246v2第2、4页及Cohn–Elkies原刊第707页引理8.2及后续唯一性论证（https://arxiv.org/pdf/math/0110009 ）。证明只需允许球心距离的零点，使用此前严格核符号推导精确零点与重数，再由中心差的偶整数平方、极化恒等式、生成格离散性、指数及体积推导偶幺模格与中心集相等；秩8正定偶幺模格唯一性作为明确外部分类输入。未声称小半径g非零性或分类本身已独立重构。第一章统一十四节。
+
+累计334条唯一登记；312篇范围内暂定候选（原313减C020资格暂缓1）；22条排除或暂缓。范围内194篇有可追溯书目证据（原189加5），118篇待核（原124减5再减C020）。C020额外具有书目但不计范围内证据数。正式入选0、正式候补0。
