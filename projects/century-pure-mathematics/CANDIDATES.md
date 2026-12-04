@@ -885,3 +885,9 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C054 | 1940, Trans. AMS 47(3),455–486；AMS DOI 10.1090/S0002-9947-1940-0002052-6。Numdam 1984历史研究54–55页图像核，收稿1939-12-11；Locker–Mazliak 2022第159页电子文本定位原刊定理1.2、1.3及458、460页，图像失败，原刊PDF失败。现代离散证明不视为原刊全证。 | https://doi.org/10.1090/S0002-9947-1940-0002052-6 ; https://www.numdam.org/article/PSMIR_1984___1_A1_0.pdf ; https://www.cmat.edu.uy/~mordecki/digital-library/Mazliak_Shafer_TheSplendorsMiseriesMartingales_2022.pdf |
 | C018 | 1992文集英译139页脚注明确4(1),1933,83–91，与SIAM书目、数学百科互证；原CiNii 89–91冲突保留历史记录，采用83–91。译本电子文本139–145页定理1及引理，页图失败；意大利原刊待取得。Berkeley Jordan 2007 Lecture 11 第1页定理1图像核，作为现代Donsker外部输入。 | https://ndl.ethernet.edu.et/bitstream/123456789/26486/1/A.%20N.%20Kolmogorov_1992.pdf ; https://epubs.siam.org/doi/10.1137/1108014 ; https://encyclopediaofmath.org/wiki/Kolmogorov_test ; https://people.eecs.berkeley.edu/~jordan/courses/210B-spring07/lectures/stat210b_lecture_11.pdf |
+
+## 第四十轮：Wiener Tauber定理证据升级
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C047 | Annals (2) 33(1),1932,1–100，DOI 10.2307/1968102；JSTOR卷期与CiNii互证，网页转录定位9–10页定理II、19–20页定理IV、25–26页定理VIII、引理IIb–IIe及17–19页证明。JSTOR PDF入口仅返回网页，原刊页图未得，OCR公式不作精确照录。数学百科检索摘要支持现代平均形式，正文入口失败。 | https://www.jstor.org/stable/i307170 ; https://cir.nii.ac.jp/crid/1363670318289249152 ; https://paperzz.com/doc/7287115/tauberian-theorems-norbert-wiener-the-annals-of-mathematics ; https://encyclopediaofmath.org/wiki/Wiener_Tauberian_theorem |
