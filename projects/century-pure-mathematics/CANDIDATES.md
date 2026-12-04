@@ -532,3 +532,22 @@ C127 原文证据升级：马里兰大学托管原刊扫描件 https://www.cs.um
 C146、C147 的JSTOR入口分别为 https://www.jstor.org/stable/1970486 和 https://www.jstor.org/stable/1970547 ，本轮仅返回题名，未返回完整原刊书目；继续维持P，其他文献的转引不代替原刊核查。
 
 累计334条登记、313篇范围内暂定候选、21条排除或暂缓；167篇已有书目证据、146篇待核。正式入选及候补均为0。
+
+
+## 2026-12-04 第十四轮：跨学科书目及组合几何原文核查
+
+本轮不新增候选编号。以下五项由P升级为K；原文获得范围与书目证据分别登记。
+
+| 编号 | 核实字段、贡献与证据边界 | 来源 |
+|---|---|---|
+| C021 | Samuel Eilenberg, Saunders MacLane, General Theory of Natural Equivalences, Transactions of the AMS 58(2), 231–294 (1945)。取得原刊扫描件，印刷231页目录明确范畴、函子、自然变换、群及极限、拓扑应用；1942-09-08报告，1945-05-15收稿。未逐节核证明 | https://people.math.osu.edu/cogdell.1/6112-Eilenberg%26MacLane-www.pdf |
+| C027 | Walter Feit, John G. Thompson, Solvability of Groups of Odd Order, Pacific Journal of Mathematics 13(3), 775–1029 (1963)。出版者作者索引与原刊检索结果核对六章及文献表，主结论是奇数阶有限群可解；PDF直接打开受限，未核全证明。出版平台分章展示并非六篇独立候选 | https://msp.org/index/ail.php?jpath=pjm&l=T |
+| C029 | Endre Szemerédi, On sets of integers containing no k elements in arithmetic progression, Acta Arithmetica 27 (1975), 199–245。出版者索引列DOI 10.4064/aa-27-1-199-245，但其网页题名漏掉no；原刊扫描的检索文字显示no，全文直接打开失败，保留题名差异说明；不声称核过全文 | https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/en/publishing-house/journals-and-series/acta-arithmetica/all/27/0/100627/on-sets-of-integers-containing-k-elements-in-arithmetic-progression |
+| C031 | Michael Hartley Freedman, The Topology of Four-Dimensional Manifolds, Journal of Differential Geometry 17 (1982), 357–453；原刊首页核对书目、1982-05-10收稿及导言中的拓扑2-柄与单连通4流形分类。未核完整定理条件及证明，不混淆拓扑与光滑范畴 | https://www.maths.gla.ac.uk/~mpowell/1982_The%20topology%20of%20four-dimensional%20manifolds.pdf |
+| C040 | Harry Furstenberg, Ergodic Behavior of Diagonal Measures and a Theorem of Szemerédi on Arithmetic Progressions, Journal d'Analyse Mathématique 31 (1977), 204–256；原刊首页与末页核对（PDF索引1、53），收稿1976-07-06；末页定理11.13给出遍历系统中非负非零有界函数的多重平均正下极限。未核中间结构理论证明，不将其计为全文证明已核 | https://www.cs.umd.edu/~gasarch/TOPICS/vdw/furstenbergsz.pdf |
+
+C049：1948年同题文章至少分两期；原刊第21卷第5期237–254页、DOI 10.2307/3029337已核，第4期167–184页仅取得索引，另有1937年先行成果。须区分出版类型及独立贡献，暂不升级计数。
+
+C128原文升级（不重复增加书目数）：Numdam原刊扫描 https://www.numdam.org/item/CM_1935__2__463_0.pdf ，逐页检查印刷463–470页（PDF索引1–8）。导言明确Esther Klein的五点问题与证明归属；第464–467页第一证明引用Ramsey定理并给递推；第467–468页单调子序列定理及式(7)(8)；第469–470页杯帽递推式(10)、对称上界式(11)。明确精确凸多边形阈值为原文猜想而不是1935年定理。原文各辅助递推与证明细节尚未全数重构。
+
+累计334条登记、313篇范围内暂定候选、21条排除或暂缓；172篇具有可追溯书目证据，141篇待核。含既有C025及本轮C029元数据差异，不把部分字段核实等同完整书目无争议。正式入选0、正式候补0。
