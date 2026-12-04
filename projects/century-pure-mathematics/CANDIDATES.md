@@ -639,3 +639,18 @@ C013审计深化：查阅Viazovska arXiv:1603.04246v2第2、4页及Cohn–Elkies
 | C134 | K. F. Roth, Rational approximations to algebraic numbers, Mathematika 2(1), 1–20 (1955), DOI 10.1112/S0025579300000644；Cambridge卷期及Wiley书目核对，另有独立勘误记录，未核证明全文 | https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/S0025579300000644 |
 
 累计334条登记、312篇范围内暂定候选、22条排除或暂缓；200篇至少有部分可追溯书目证据、112篇待核。正式入选0、正式候补0。机构书目不冒称原刊全文核查，Stone截图受限亦不宣称逐页核完。
+
+
+## 2026-12-04 第二十轮：算术几何及筛法原刊书目
+
+| 编号 | 核查内容与边界 | 来源 |
+|---|---|---|
+| C136 | Henryk Iwaniec, Almost-Primes Represented by Quadratic Polynomials, Invent. Math. 47, 171–188 (1978)。哥廷根大学数字档案原刊电子文本可读取，第171–172页导言及主定理；截图失败。主定理为符合假设的二次多项式取至多两个素因子（计重数）的值无穷多次，不等同于二次多项式取素数无穷多次。 | https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0047/PPN356556735_0047.pdf#page=178 |
+| C137 | John Friedlander, Henryk Iwaniec, The polynomial X²+Y⁴ captures its primes, Annals 148(3), 945–1040 (1998), DOI 10.2307/121034；出版者原刊书目，MR1670065，未核证明全文。 | https://annals.math.princeton.edu/articles/13033 |
+| C141 | John Tate, Endomorphisms of Abelian Varieties over Finite Fields, Invent. Math. 2, 134–144 (1966)；原刊扫描首页（印刷134页）视觉核查，主定理要求有限基域及不同于特征的素数，给出Tate模同态的比较同构；未逐页审核证明。 | https://pazuki.perso.math.cnrs.fr/index_fichiers/Tate66.pdf |
+| C142 | Barry Mazur, Modular curves and the Eisenstein ideal, PMIHES 47, 33–186 (1977), DOI 10.1007/BF02684339；Numdam原刊档案，收稿1976-04-16，上线1977-12-28，MR488287。正文未逐定理审查。 | https://www.numdam.org/articles/10.1007/BF02684339/ |
+| C145 | Michael Artin, On the Solutions of Analytic Equations, Invent. Math. 5 (1968)；哥廷根原刊数字档案核实题名、作者姓氏首字母及卷年；277–291页来自Math-Net参考文献，尚待原刊核对，不作为已核字段。 | https://gdz.sub.uni-goettingen.de/id/PPN356556735_0005?tify=%7B%22view%22%3A%22info%22%2C%22pages%22%3A%5B293%5D%7D |
+
+C129补核DOI 10.1090/S0002-9904-1947-08785-1（MaRDI书目 https://portal.mardi4nfdi.de/wiki/Some_remarks_on_the_theory_of_graphs ），AMS原刊PDF直接访问失败；本轮不冒称原文证明已核，不重复计书目数。
+
+按前轮累计口径：334条登记、312篇范围内暂定候选、22条排除或暂缓；新增5篇至少部分书目证据，累计205篇，107篇待核。历史累计数尚待逐编号重算，不等于205篇原刊全文已核。正式入选及候补均为0。
