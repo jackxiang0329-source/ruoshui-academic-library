@@ -912,3 +912,10 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C004 | 原刊399–405页全部7页扫描核；399–401定理1、401–402定理2、402–404引理3–5及定理3、404定理5定位。现代证明明确依Hirzebruch示性数、Thom同构及基本特征类，原刊定理4后续待核。 | https://sites.math.rutgers.edu/~feehan/teaching/math866/milnor7sphere.pdf |
 | C059 | 原刊932、935–941页8页扫描核；式(2)–(3)、(6)–(13)、(14)–(20)定位，935页Stein、937页Carleson归属。现代Nash不等式、能量衰减、熵矩与重叠已写，完整Hölder正则性及一般系数极限尚未证明。 | https://www.karlin.mff.cuni.cz/~kaplicky/pages/pages/2011z/Nash1958.pdf |
+
+## 第四十四轮：Nash连续性与De Giorgi截断类
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C059 | 新核原刊942、947、948、949页图像，定位(23)、(29)–(33)。现代多尺度耦合推出全空间空间Hölder、时间Jensen估计与有界L2初值可测系数能量弱解逼近；原刊边界测度法及一般可测系数基本解未全证。 | https://www2.karlin.mff.cuni.cz/~kaplicky/pages/pages/2011z/Nash1958.pdf |
+| C060 | Math-Net核原刊1957卷3,25–43，1960俄译4(6),23–38；译本电子正文24–26页截断类与引理I、II，36–38页定理III差商；截图重定向，意大利文PDF入口失败。现代证明截断类Hölder及变分C1α；解析性未重构。 | https://www.mathnet.ru/eng/mat161 ; https://people.dm.unipi.it/spagnolo/Lincei-16.pdf |
