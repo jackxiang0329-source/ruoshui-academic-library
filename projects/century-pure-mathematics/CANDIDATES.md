@@ -551,3 +551,23 @@ C049：1948年同题文章至少分两期；原刊第21卷第5期237–254页、
 C128原文升级（不重复增加书目数）：Numdam原刊扫描 https://www.numdam.org/item/CM_1935__2__463_0.pdf ，逐页检查印刷463–470页（PDF索引1–8）。导言明确Esther Klein的五点问题与证明归属；第464–467页第一证明引用Ramsey定理并给递推；第467–468页单调子序列定理及式(7)(8)；第469–470页杯帽递推式(10)、对称上界式(11)。明确精确凸多边形阈值为原文猜想而不是1935年定理。原文各辅助递推与证明细节尚未全数重构。
 
 累计334条登记、313篇范围内暂定候选、21条排除或暂缓；172篇具有可追溯书目证据，141篇待核。含既有C025及本轮C029元数据差异，不把部分字段核实等同完整书目无争议。正式入选0、正式候补0。
+
+
+## 2026-12-04 第十五轮：分析、概率及八维球堆积核心公式复核
+
+本轮新增六项既有候选的书目证据，不新增编号；来源为原刊卷期档案或期刊数字化档案，未逐页审查这六篇证明。
+
+| 编号 | 核实书目 | 原刊档案 |
+|---|---|---|
+| C047 | Norbert Wiener, Tauberian Theorems, Annals of Mathematics 33(1), 1–100 (1932), DOI 10.2307/1968102 | https://www.jstor.org/stable/i307170 |
+| C051 | I. Gelfand, M. Neumark, On the imbedding of normed rings into the ring of operators in Hilbert space, Rec. Math. [Mat. Sbornik] N.S. 12(54)(2), 197–217 (1943)；档案收稿1941-08-22；MR9426、Zbl 0060.27006；作者拼写采用原刊档案形式 | https://www.mathnet.ru/eng/sm6155 |
+| C053 | Kiyosi Itô, Stochastic Integral（原刊条目冠以109.）, Proceedings of the Imperial Academy 20(8), 519–524 (1944), DOI 10.3792/pia/1195572786；J-STAGE上线2007-05-25并非发表日期；修正暂录题名前缀On | https://www.jstage.jst.go.jp/article/pjab1912/20/8/20_8_519/_article/-char/en |
+| C054 | J. L. Doob, Regularity Properties of Certain Families of Chance Variables, Transactions of the AMS 47(3), 455–486 (1940), DOI 10.2307/1989964 | https://www.jstor.org/stable/i308239 |
+| C056 | M. Kac, On Distributions of Certain Wiener Functionals, Transactions of the AMS 65(1), 1–13 (1949), DOI 10.2307/1990512 | https://www.jstor.org/stable/i308291 |
+| C059 | J. Nash, Continuity of Solutions of Parabolic and Elliptic Equations, American Journal of Mathematics 80(4), 931–954 (1958), DOI 10.2307/2372841 | https://www.jstor.org/stable/i316390 |
+
+C061原刊扫描入口直接访问失败，本轮保持待核，不将二手书目算作原刊核查。
+
+C013原文复核：实际查看 https://webhomes.maths.ed.ac.uk/~v1ranick/papers/viazovska1.pdf 印刷1003、1004、1008、1009页（PDF索引12、13、17、18），并检索1012页式(70)。确认命题3、4、7、8及定理4的正则化公式、特殊值及组合系数；注意式(40)左侧线性项印为正号，与式(39)、(38)和式(40)右侧的负号不一致，按直接积分取负号。原文命题7证明末尾误指式(38)，应为(58)。这些是据公式一致性指出的印刷疑点，不声称已找到正式勘误。原文构造的全部模形式变换及符号估计未独立重构。
+
+累计334条登记、313篇范围内暂定候选、21条排除或暂缓；178篇有可追溯书目证据，135篇待核。正式入选及候补均为0。
