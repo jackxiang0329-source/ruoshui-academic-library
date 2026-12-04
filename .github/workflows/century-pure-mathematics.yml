@@ -1,0 +1,48 @@
+name: 百年数学中文讲义编译
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/century-pure-mathematics/**'
+      - 'templates/elegantbook/**'
+      - '.github/workflows/century-pure-mathematics.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 使用 ElegantBook 4.7 和 XeLaTeX 编译
+        uses: xu-cheng/latex-action@v4
+        env:
+          TEXINPUTS: ".:../../templates/elegantbook//:"
+        with:
+          root_file: main.tex
+          working_directory: projects/century-pure-mathematics
+          latexmk_use_xelatex: true
+          args: "-halt-on-error -file-line-error -interaction=nonstopmode"
+          extra_system_packages: 'fonts-noto-cjk fonts-liberation fonts-dejavu-core'
+          os: debian
+      - name: 保存编译日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: century-pure-mathematics-compile-log
+          path: |
+            projects/century-pure-mathematics/main.log
+            projects/century-pure-mathematics/main.blg
+          if-no-files-found: warn
+          retention-days: 14
+      - name: 保存试稿 PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: century-pure-mathematics-draft
+          path: projects/century-pure-mathematics/main.pdf
+          if-no-files-found: error
+          retention-days: 14
