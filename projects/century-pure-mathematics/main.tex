@@ -8,6 +8,7 @@
   \setCJKsansfont{FandolHei-Regular}
 }
 \usepackage{amsmath,amssymb}
+\addbibresource{references.bib}
 \title{百年数学}
 \subtitle{现代纯粹数学100篇里程碑论文精讲（1926--2025）}
 \author{三千弱水}
@@ -322,10 +323,7 @@ $\operatorname{covol}(E_8^*)=\operatorname{covol}(E_8)^{-1}=1$，
 该结论是权函数到 Schwartz 本征函数的充分构造，并不声称每个径向 Schwartz 本征函数均可由这种虚轴积分表示。
 
 \section{参考文献}
-\begin{thebibliography}{9}
-\bibitem{viazovska2017} M. S. Viazovska. The sphere packing problem in dimension 8. \emph{Annals of Mathematics}, 185(3):991--1015, 2017. \url{https://annals.math.princeton.edu/2017/185-3/p07}.
-\bibitem{cohn2003} H. Cohn, N. Elkies. New upper bounds on sphere packings I. \emph{Annals of Mathematics}, 157(2):689--714, 2003. \url{https://annals.math.princeton.edu/2003/157-2/p09}.
-\end{thebibliography}
+本章原始论文及基础文献见\cite{viazovska2017,cohn2003}，完整条目统一列于全书参考文献。
 
 \chapter{平均遍历定理：Hilbert 空间中的时间平均}
 \label{chap:c045}
@@ -795,4 +793,148 @@ R.~P.~Dilworth, \emph{A Decomposition Theorem for Partially Ordered Sets}, Annal
 \section{参考文献与延伸阅读}
 \noindent R.~P.~Dilworth. A Decomposition Theorem for Partially Ordered Sets. \emph{Annals of Mathematics}, 51(1):161--166, 1950. \url{https://mathweb.ucsd.edu/~asuk/dilworth.pdf}。本轮核查第161--163页定理1.1及证明。\par
 \noindent P.~Hall. On Representatives of Subsets. \emph{Journal of the London Mathematical Society}, 10:26--30, 1935. \url{https://doi.org/10.1112/jlms/s1-10.37.26}。有限匹配缺陷公式的自足证明见第\ref{chap:c131}章。
+
+\chapter{Birkhoff 逐点遍历定理：极大不等式与几乎处处收敛}
+\label{chap:c046}
+\noindent\textbf{状态：}候选 C046 试写。原刊书目已核，以下是离散保测概率空间的现代完整证明，依赖第\ref{chap:c045}章已证明的 Hilbert 空间平均遍历定理；原文连续时间论证尚未逐页对应，不冒称原始证明。
+
+\section{原始论文信息}
+George D.~Birkhoff, \emph{Proof of the Ergodic Theorem}, PNAS 17(12), 656--660 (1931)，DOI \href{https://doi.org/10.1073/pnas.17.2.656}{10.1073/pnas.17.2.656}，见\cite{birkhoff1931}。关键词：逐点遍历、保测变换、极大遍历引理、不变 $\sigma$ 代数。
+
+\section{历史背景与问题起源}
+第\ref{chap:c045}章说明 Hilbert 空间中的均方平均收敛。逐点遍历问题进一步追问单个典型轨道上的长期平均是否存在。两种收敛方式并不互相等价；本章采用现代极大估计和稠密子空间方法，不能仅凭原论文发表的先后推断研究依赖。
+
+\section{预备知识与理论基础}
+设 $(X,\mathcal A,\mu)$ 为概率空间，$T:X\to X$ 可测且保测，即 $\mu(T^{-1}E)=\mu(E)$ 对任意 $E\in\mathcal A$ 成立。不要求 $T$ 可逆。记 $Uf=f\circ T$，$A_nf=n^{-1}\sum_{j=0}^{n-1}U^jf$。保测性使 $U$ 在各 $L^p$（$1\le p<\infty$）上等距，$A_n$ 为收缩。选取有限几乎处处的代表函数，删除其异常集的所有逆像的并，便可同时讨论全部迭代值。
+不变 $\sigma$ 代数为
+\[
+ \mathcal I=\{E\in\mathcal A:\mu(T^{-1}E\mathbin{\triangle}E)=0\}.
+\]
+它对补集、可数并封闭，包含所有零测集。可积函数 $g$ 若为 $\mathcal I$ 可测且 $\int_Eg\,\mathrm d\mu=\int_E f\,\mathrm d\mu$ 对所有 $E\in\mathcal I$ 成立，就称为 $f$ 关于 $\mathcal I$ 的条件期望；该性质决定其几乎处处唯一性（分别对实、虚部的正负差集积分）。
+
+\section{核心问题}
+$L^2$ 范数收敛并不能直接保证整个数列几乎处处收敛。需要一个对所有平均长度统一有效的测度估计，以将稠密函数类上的逐点收敛推广到所有 $L^1$ 函数，并确定极限的可积性和不变性。
+
+\section{主要定理及数学意义}
+\paragraph{逐点遍历定理（现代离散概率空间形式）。}
+对任意 $f\in L^1(X,\mu)$，存在 $f^*\in L^1$，使
+\[
+ A_nf\longrightarrow f^*\quad\text{几乎处处且在 }L^1\text{ 中},\qquad
+ f^*=\mathbb E(f\mid\mathcal I).
+\]
+若 $T$ 遍历，则 $f^*=\int_X f\,\mathrm d\mu$ 几乎处处成立。这里的 $L^1$ 收敛利用概率空间及保测假设，不能不加条件推广到任意无限测度空间。
+
+\section{证明思想及依赖关系}
+第一步证明有限时域极大遍历引理，然后导出对全部平均长度的弱型 $(1,1)$ 估计。第二步借助平均遍历定理获得 $L^1$ 中稠密的函数类，在该类上望远镜求和直接给出逐点收敛。第三步以振荡量和极大估计闭合几乎处处收敛；最后用 $L^1$ 收缩性、尾概率求和与不变集合的积分恒等式识别极限。整个链条不假定逐点遍历定理本身。
+
+\section{核心定理的严格证明}
+\paragraph{引理1：有限极大遍历引理。}
+设 $h\in L^1$ 为实函数，令 $S_kh=\sum_{j=0}^{k-1}U^jh$，
+\[
+ M_N=\max(0,S_1h,\ldots,S_Nh),\quad M_0=0,\quad E_N=\{M_N>0\}.
+\]
+因 $S_kh=h+US_{k-1}h$，有 $M_N=\max(0,h+UM_{N-1})$。在 $E_N$ 上，$h=M_N-UM_{N-1}\ge M_N-UM_N$；在补集上，$h\mathbf1_{E_N}=0\ge -UM_N=M_N-UM_N$。故在全空间
+\[
+ h\mathbf1_{E_N}\ge M_N-UM_N.
+\]
+$M_N$ 由有限个可积函数的最大值构成，保测性给出 $\int UM_N=\int M_N$，所以 $\int_{E_N}h\,\mathrm d\mu\ge0$。
+\paragraph{引理2：弱型极大估计。}
+取 $h=|f|-\lambda$，其中 $\lambda>0$。相应 $E_N=\{\max_{1\le k\le N}A_k|f|>\lambda\}$，于是
+\[
+ \lambda\mu(E_N)\le\int_{E_N}|f|\,\mathrm d\mu\le\|f\|_1.
+\]
+由于 $E_N$ 递增，取并并利用测度的下连续性得到
+\[
+ \mu\{\sup_{n\ge1}|A_nf|>\lambda\}\le
+ \mu\{\sup_{n\ge1} A_n|f|>\lambda\}\le \frac{\|f\|_1}{\lambda}.
+\]
+令 $\lambda$ 趋于无穷可知 $\sup_n|A_nf|<\infty$ 几乎处处成立。
+\paragraph{引理3：稠密收敛类。}
+先考虑实函数。令 $M=\ker(I-U)$ 在 $L^2$ 中的不动空间，第\ref{chap:c045}章给出
+$L^2=M\oplus\overline{\operatorname{ran}(I-U)}$。有界函数在 $L^2$ 中稠密，且 $I-U$ 连续，故
+\[
+ \mathcal D=\{m+b-Ub:m\in M,\ b\in L^\infty\}
+\]
+在 $L^2$ 中稠密。概率空间上 $\|v\|_1\le\|v\|_2$，且截断使 $L^2$ 在 $L^1$ 中稠密，因此 $\mathcal D$ 在 $L^1$ 中也稠密。对 $g=m+b-Ub$，删除不变关系失效的零集及其全部逆像后，
+$A_ng=m+(b-U^nb)/n\to m$ 逐点，并在 $L^1$ 中收敛（余项范数至多 $2\|b\|_1/n$）。
+\paragraph{第四步：几乎处处收敛。}
+对实值 $f\in L^1$，在平均序列有界的满测集上定义
+$\Omega_f=\limsup_n A_nf-\liminf_n A_nf$。对任意 $g\in\mathcal D$，因 $A_ng$ 收敛，
+\[
+ \Omega_f\le 2\sup_n|A_n(f-g)|\quad\text{几乎处处}.
+\]
+因此对每个 $\varepsilon>0$，
+$\mu\{\Omega_f>2\varepsilon\}\le\|f-g\|_1/\varepsilon$。由稠密性取 $g$ 逼近 $f$，右端任意小，左端故为零。对可数的正有理 $\varepsilon$ 取并可得 $\Omega_f=0$ 几乎处处，结合有界性得有限极限。复函数分别处理实部和虚部。
+\paragraph{第五步：$L^1$ 收敛及极限识别。}
+对 $g\in\mathcal D$，
+\[
+ \|A_nf-A_mf\|_1
+ \le 2\|f-g\|_1+\|A_ng-A_mg\|_1.
+\]
+先选 $g$ 逼近，再取充分大的 $n,m$，可知 $A_nf$ 是 $L^1$ Cauchy 列。完备性给出 $L^1$ 极限；由于 $L^1$ 收敛蕴含依测度收敛，而已有几乎处处收敛，两个极限几乎处处相等，记为 $f^*$。又
+\[
+ \|UA_nf-A_nf\|_1
+ =n^{-1}\|U^nf-f\|_1\le 2\|f\|_1/n.
+\]
+由 $U$ 的连续性取 $L^1$ 极限，得 $Uf^*=f^*$。其实、虚部的有理水平集都属于 $\mathcal I$，故 $f^*$ 可取为 $\mathcal I$ 可测。
+对 $E\in\mathcal I$，有 $\mathbf1_E\circ T^j=\mathbf1_E$ 几乎处处，利用保测性
+\[
+ \int_E U^jf\,\mathrm d\mu=\int_X U^j(\mathbf1_E f)\,\mathrm d\mu=\int_Ef\,\mathrm d\mu .
+\]
+平均并取 $L^1$ 极限得到条件期望的刻画。因此 $f^*=\mathbb E(f\mid\mathcal I)$。遍历情形的 $\mathcal I$ 中集合概率只能为0或1，故不变实函数的有理水平集概率为0或1，分布集中于一点；复函数分实虚部处理。取 $E=X$ 得常数为 $\int_X f\,\mathrm d\mu$。证毕。
+
+\section{方法本质与一般化}
+极大估计控制误差在所有平均长度上的最坏表现，稠密性则把只在简单函数上可验证的结论推广至全部可积函数。两部分各自不可省略。还可独立验证 $U^nf/n\to0$ 几乎处处：由保测性和可积性，
+\[
+ \sum_{n\ge1}\mu\{|U^nf|>\varepsilon n\}
+ =\sum_{n\ge1}\mu\{|f|>\varepsilon n\}
+ \le \frac{\|f\|_1}{\varepsilon}.
+\]
+最后一个不等式由逐点计数 $\sum_{n\ge1}\mathbf1_{\{|f|>\varepsilon n\}}\le |f|/\varepsilon$ 及 Tonelli 定理得到。Borel--Cantelli 第一引理遂给出结论（对正有理 $\varepsilon$ 取交）。因此逐点极限也能由 $UA_nf-A_nf=(U^nf-f)/n$ 直接验证不变性。
+
+\section{典型实例与应用}
+若 $T$ 是有限周期 $q$ 的保测变换，即 $T^q=I$，写 $n=kq+r$，$0\le r<q$。逐周期分组给出
+\[
+ A_nf=\frac{kq}{n} A_qf+\frac1n\sum_{j=0}^{r-1}U^jf.
+\]
+对有限几乎处处的代表函数，余项趋于零，故极限为 $A_qf$，而不必是全空间平均。对于一般遍历保测系统与可测集 $B$，取 $f=\mathbf1_B$，则典型轨道前 $n$ 次访问 $B$ 的比例趋于 $\mu(B)$。对可数多个指定集合可同时取满测集，但不对任意不可数族作无依据的同时性断言。
+
+\section{后续理论与影响}
+本章的遍历平均与第\ref{chap:c045}章的均方平均形成方法上的互补。多重遍历平均、非交换遍历理论及点态极大估计是相关方向，须独立核查对应文献。单个变换的逐点定理不直接推出多个相关函数乘积的平均收敛。
+
+\section{原始证明与现代证明对照}
+本章原文书目来自 PNAS 出版者页面；没有取得足以逐页验证原始证明的材料。有限时域递推极大引理、Hilbert 空间稠密性及 $L^1$ 收缩性组合为现代证明，不能归为1931年论文的逐字重构。原始连续时间表述、历史推导以及后续定理编号仍待原文审查。
+
+\section{习题与研究性问题}
+\paragraph{习题1。}证明 $A_n$ 在 $L^1$ 上为收缩。
+\paragraph{解答。}由保测性 $\|U^jf\|_1=\|f\|_1$，三角不等式给出 $\|A_nf\|_1\le\|f\|_1$。
+\paragraph{习题2。}证明 $M_N=\max(0,h+UM_{N-1})$。
+\paragraph{解答。}将 $S_kh=h+US_{k-1}h$ 代入最大值，利用 $S_0h=0$ 及 $U$ 保持有限函数最大值，得到等式。
+\paragraph{习题3。}证明 $E_N$ 递增且 $\int_{E_N}h\ge0$ 并不能推出 $\int_Eh\ge0$ 对任意 $E$ 成立。
+\paragraph{解答。}$M_N$ 递增，故其正集递增。取恒负 $h=-1$，则全部 $E_N$ 为空，但 $\int_Xh=-1$。
+\paragraph{习题4。}若 $f=b-Ub$ 且 $b\in L^\infty$，证明时间平均趋于零并给出速度。
+\paragraph{解答。}望远镜求和 $A_nf=(b-U^nb)/n$，其本性上确界范数至多 $2\|b\|_\infty/n$。
+\paragraph{习题5。}证明 $f\in L^1$ 时 $|U^nf|/n\to0$ 几乎处处。
+\paragraph{解答。}应用本章尾概率求和估计和 Borel--Cantelli 第一引理，对所有正有理阈值取可数交即可；无需独立性。
+\paragraph{习题6。}若 $f\ge0$，证明 $\int f^*=\int f$。
+\paragraph{解答。}$\int A_nf=\int f$ 由保测性成立；本章已证明 $L^1$ 收敛，故可将积分传递到极限。
+\paragraph{习题7。}在两点等概率空间上取 $T$ 交换两个点，求 $f$ 的时间平均。
+\paragraph{解答。}周期为2，故极限在两个点均等于 $(f(0)+f(1))/2$。
+\paragraph{习题8。}若 $E\in\mathcal I$，计算 $\mathbf1_E$ 的逐点平均。
+\paragraph{解答。}删除全部迭代的异常零集后 $U^j\mathbf1_E=\mathbf1_E$，故 $A_n\mathbf1_E=\mathbf1_E$ 对每个 $n$ 成立。
+\paragraph{习题9。}说明逐点收敛的时间平均为什么不保证原迭代序列收敛。
+\paragraph{解答。}在习题7的两点交换系统中取 $f(0)=1,f(1)=-1$，原序列在两值间交替，平均却趋于0。
+\paragraph{习题10。}证明若 $T$ 遍历且 $\mu(B)>0$，则几乎每条轨道无限多次访问 $B$。
+\paragraph{解答。}对 $\mathbf1_B$ 应用定理，访问比例趋于正数 $\mu(B)$；若访问次数有限则比例趋于0，矛盾。
+\paragraph{进一步阅读。}比较无限测度空间中的保守性与有限概率空间的遍历平均。此处没有宣称无限测度情形的 $L^1$ 结论。
+
+\section{本章总结}
+现代离散逐点遍历证明利用极大不等式、稠密收敛类、振荡控制与 $L^1$ 完备性；最终由不变集合上的积分识别条件期望。定理及证明已作编者内部数学复核；原始论文完整对应、专家审查与实际编译仍未完成。
+
+\section{参考文献与延伸阅读}
+见\cite{birkhoff1931,vonneumann1932}；原刊入口：\url{https://doi.org/10.1073/pnas.17.2.656}。本章数学依赖为第\ref{chap:c045}章的离散平均遍历定理，并非历史发现顺序。
+
+\cleardoublepage
+\nocite{hall1935,tarski1955,dilworth1950}
+\printbibliography[heading=bibintoc,title={全书参考文献}]
 \end{document}
