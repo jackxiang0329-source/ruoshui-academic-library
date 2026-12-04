@@ -905,3 +905,10 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C196 | 原刊317页反射过程律、330页第9节式(65)、339页末段占据极限图像核；现代Tanaka及固定水平对称占据极限、Lévy反射恒等式与零集基础，非原刊短游程计数全证。一般实轴无限可分律嵌入为现代补充。 | https://www.numdam.org/item/CM_1940__7__283_0.pdf |
 | C199 | Berkeley原刊电子文本113–119页；115页条件C、116页定理1及引理1、117–119页密度和返回核引理定位；截图失败。1956卷2,113–124，1960俄译分离。现代证明含联合密度、重叠收缩、游程提升与唯一性；会议原创资格待审。 | https://digicoll.lib.berkeley.edu/nanna/record/112840/files/math_s3_v2_article-08.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0 ; https://www.mathnet.ru/php/archive.phtml?jrnid=mat&option_lang=eng&paperid=125&wshow=paper |
+
+## 第四十三轮：奇异球与Nash正则性
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C004 | 原刊399–405页全部7页扫描核；399–401定理1、401–402定理2、402–404引理3–5及定理3、404定理5定位。现代证明明确依Hirzebruch示性数、Thom同构及基本特征类，原刊定理4后续待核。 | https://sites.math.rutgers.edu/~feehan/teaching/math866/milnor7sphere.pdf |
+| C059 | 原刊932、935–941页8页扫描核；式(2)–(3)、(6)–(13)、(14)–(20)定位，935页Stein、937页Carleson归属。现代Nash不等式、能量衰减、熵矩与重叠已写，完整Hölder正则性及一般系数极限尚未证明。 | https://www.karlin.mff.cuni.cz/~kaplicky/pages/pages/2011z/Nash1958.pdf |
