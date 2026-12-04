@@ -828,3 +828,9 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 | 编号 | 核查内容 | 入口 |
 |---|---|---|
 | C001 | 德文原刊186–189、196–197页六幅扫描实际核。定理V、VI、XI及式(3)–(16)、(23)–(24)，原证ω一致性与后继Rosser一致性条件分开；现代表示与可导性条件明确外部输入。Rosser 1936书目和摘要核，未审全文。 | https://upload.wikimedia.org/wikipedia/commons/9/99/Kurt_G%C3%B6del.pdf ; https://doi.org/10.1007/BF01700692 ; https://plato.stanford.edu/entries/goedel-incompleteness/ ; https://doi.org/10.2307/2269028 |
+
+## 第三十三轮：Stone逼近书目与证明范围
+
+| 编号 | 核查内容与状态 | 入口 |
+|---|---|---|
+| C049 | 1948年两期167–184、237–254页目录与第一部分DOI 10.2307/3029750核；1937年前作Trans. AMS 41(3),375–481, DOI 10.2307/1989788书目核。数学百科追溯定理至1937年，1948原刊正文未取得，独立原创资格待审。Tennessee现代讲义第1、2、5页图像核格证明、非含单位及复版本。 | https://www.jstor.org/stable/3029750 ; https://www.jstor.org/stable/i351874 ; https://doi.org/10.2307/1989788 ; https://encyclopediaofmath.org/wiki/Stone-Weierstrass_theorem ; https://web.math.utk.edu/~afreire/teaching/m562s26/Stone_Weierstrass_proof.pdf |
