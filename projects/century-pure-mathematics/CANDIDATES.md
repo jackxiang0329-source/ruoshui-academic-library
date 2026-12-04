@@ -654,3 +654,21 @@ C013审计深化：查阅Viazovska arXiv:1603.04246v2第2、4页及Cohn–Elkies
 C129补核DOI 10.1090/S0002-9904-1947-08785-1（MaRDI书目 https://portal.mardi4nfdi.de/wiki/Some_remarks_on_the_theory_of_graphs ），AMS原刊PDF直接访问失败；本轮不冒称原文证明已核，不重复计书目数。
 
 按前轮累计口径：334条登记、312篇范围内暂定候选、22条排除或暂缓；新增5篇至少部分书目证据，累计205篇，107篇待核。历史累计数尚待逐编号重算，不等于205篇原刊全文已核。正式入选及候补均为0。
+
+
+## 2026-12-04 第二十一轮：分析与几何测度论书目复核及证据去重
+
+| 编号 | 核实字段与证据边界 | 来源 |
+|---|---|---|
+| C185 | J. von Neumann, On Rings of Operators. Reduction Theory, Annals of Mathematics 50(2), 401–485 (1949)。JSTOR条目题名及犹他大学数学文献目录相互支持；原刊正文未取得，卷页依大学目录。 | https://www.jstor.org/stable/1969463 ; https://ftp.math.utah.edu/pub/bibnet/authors/v/von-neumann-john.pdf |
+| C186 | F. J. Murray, J. von Neumann, On Rings of Operators, Annals of Mathematics 37(1), 116–229 (1936), DOI 10.2307/1968693。原刊卷期档案完整核实书目。 | https://www.jstor.org/stable/i307185 |
+| C187 | F. J. Murray, J. von Neumann, On Rings of Operators. IV, Annals of Mathematics 44, 716–808 (1943)。JSTOR题名及数学百科书目相互支持；未取得原刊证明，卷页限二手书目。 | https://www.jstor.org/stable/1969107 ; https://encyclopediaofmath.org/wiki/Von_Neumann_algebra |
+| C188 | G. H. Hardy, J. E. Littlewood, A maximal theorem with function-theoretic applications, Acta Mathematica 54, 81–116 (1930), DOI 10.1007/BF02547518。原刊索引第一页电子文本明确导言的径向极大值积分问题及定理17、24–27；第二页索引明确积分版本定理5。完整PDF直接访问及截图失败；未作逐页证明核查。 | https://projecteuclid.org/journals/acta-mathematica/volume-54/issue-none/A-maximal-theorem-with-function-theoretic-applications/10.1007/BF02547518.pdf ; https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203053647892446 |
+| C191 | Herbert Federer, Curvature Measures, Transactions of the AMS 93(3), 418–491 (1959), DOI 10.1090/S0002-9947-1959-0110078-1。原刊卷期及论文题名、AMS扫描检索与后继期刊引文互证；正文直接访问失败。 | https://www.jstor.org/stable/1993504 ; https://www.ams.org/tran/1959-093-03/S0002-9947-1959-0110078-1/S0002-9947-1959-0110078-1.pdf ; https://doi.org/10.1090/TRAN/8431 |
+| C192 | Herbert Federer, Wendell H. Fleming, Normal and Integral Currents, Annals of Mathematics 72(3), 458–520 (1960), DOI 10.2307/1970227。原刊卷期档案完整核对页码与DOI；第九轮已计证据，本次不重复计数。 | https://www.jstor.org/stable/i307306 |
+
+C190的1939年题名与1272–1273页有后继文献线索，尚未取得原刊或可靠完整出版条目，暂不升级。
+
+### 逐编号账本重算
+
+程序逐行识别候选表中第一次出现的永久编号；仅将初登K状态、其后附URL的独立核查表行、以及第九与十一轮明确核查的六条带URL编号说明纳入证据集合。重复出现的编号取集合并集，未完成核查的普通叙述不自动计入。历史第20轮结果：334个登记编号，206个有可追溯核查账目，其中C205属于资格暂缓，范围内205个，与上轮累计一致。本轮新增C185、C186、C187、C188、C191五个证据编号；C192已在集合中。故总账目211个，范围内210个，按原资格暂缓口径为312篇范围内暂定候选、22条排除或暂缓、102篇待核。此为复现历史账目状态而非重新验证211篇一手来源。初期六项排除/暂缓未逐编号写成完整独立清单，资格清单仍需补审；现不擅自恢复任何资格。
