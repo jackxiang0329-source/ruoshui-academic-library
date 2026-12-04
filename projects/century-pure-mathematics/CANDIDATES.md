@@ -784,3 +784,10 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C104 | 原刊印刷238–239页两幅图像实际核查：第46节定理3主开覆盖正次Čech消失、推论1仿射凝聚层高阶消失、第47节定理4仿射覆盖计算。原刊射影章尚未逐定理复核。 | https://www.college-de-france.fr/media/jean-pierre-serre/UPL5435398796951750634_Serre_FAC.pdf |
 | C288 | Gödel, Monatshefte 37 (1930), 349–360，DOI 10.1007/BF01696781；学术书目核，原刊DOI访问失败。Henkin 1949原刊159、163页视觉核后世见证构造，不能当作1930原证。 | https://plato.stanford.edu/entries/goedel/ ; https://link.springer.com/article/10.1007/s00605-025-02085-y ; https://daiwz.net/course/logic/books/henkin-completeness.pdf |
+
+## 第三十一轮：同调代数与射影消失证据深化（2026-12-04）
+
+| 编号 | 核查内容 | 入口 |
+|---|---|---|
+| C025 | 1957年第9卷分两期：第2期119–183页，DOI 10.2748/tmj/1178244839；第3期185–221页，DOI 10.2748/tmj/1178244774（解析至Project Euclid第二部分；网页未提供全文，页码由通行合并书目及分期书目互证）。第一部分大学扫描实际核135–137、141页，定理1.10.1及命题2.2.1。修复此前将单期119–183与合并119–221视为冲突的记录，仍以C025一个候选处理；第二部分未通读。 | https://www.jstage.jst.go.jp/article/tmj1949/9/2/9_2_119/_article ; https://doi.org/10.2748/tmj/1178244774 ; https://stacks.math.columbia.edu/bibliography/Tohoku ; https://people.math.osu.edu/anderson.2804/teaching/grothendieck_tohoku.pdf |
+| C104 | 补核原刊247–250、259页图像，§55定理1与引理2、§58命题3–5、§66定理1–2；现代射影凝聚层全局生成、正次消失及有限性证明完成，精确维数界和对偶仍待。 | https://www.college-de-france.fr/media/jean-pierre-serre/UPL5435398796951750634_Serre_FAC.pdf |
