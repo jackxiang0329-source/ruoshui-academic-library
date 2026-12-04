@@ -147,8 +147,8 @@ C022：[原刊第425页](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/serre.
 | 编号 | 原创性 | 问题解决 | 后续影响 | 基础结构 | 跨域影响 | 开创方向 | 历史认可 | 暂定处理 |
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | C096 | 5 | 4 | 5 | 5 | 5 | 5 | 待核 | 优先比较 |
-| C039 | 5 | 5 | 5 | 4 | 5 | 5 | 4 | 96分初评 |
-| C081 | 5 | 5 | 4 | 5 | 5 | 5 | 5 | 96分初评 |
+| C039 | 5 | 5 | 5 | 4 | 5 | 5 | 4 | 96分初评；特征零可表示，作者稿9页核，几何桥梁及定理21充分性待补 |
+| C081 | 5 | 5 | 4 | 5 | 5 | 5 | 5 | 96分初评；任意拟阵，正式原刊9页核，第9节推导及秩3实例，主Hodge归纳待补 |
 
 - C096：[原刊卷期](https://www.jstor.org/stable/i316341)及[作者文献目录摘要转录](https://celebratio.org/Whitney_H/article/219/)明确建立抽象独立系统的公理并指出矩阵可表示性限制。原创5、结构5、跨域5、开创5针对公理抽象所统一的线性与图结构，问题4因为并非解决全部表示刻画。后续5依据2018年Adiprasito–Huh–Katz论文导言明确追溯Whitney的开创性。原刊全文仍未获得，历史认可维度待补独立专门证据。
 - C039：[作者排印稿定理3](https://web.math.princeton.edu/~huh/MilnorChromatic.pdf)与[出版书目](https://collaborate.princeton.edu/en/publications/milnor-numbers-of-projective-hypersurfaces-and-the-chromatic-poly/)确认特征零域可表示拟阵特征多项式系数对数凹性及图染色多项式的应用；原创5、问题5评价该文实际解决的图与特征零范围，不计入任意拟阵情形。结构4、跨域5、开创5依据奇点理论、混合重数及图的联系，后续5由2018年组合Hodge论文和2022年IMU的[正式学术评述](https://www.mathunion.org/fileadmin/IMU/Prizes/Fields/2022/laudatio-jh.pdf)第2页明确的推广链支撑。历史认可4依据该评述专门讨论早期图及特征零成果，获奖总述并非只针对该篇。七维加权96，仅编辑初评。

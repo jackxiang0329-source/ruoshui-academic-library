@@ -1014,3 +1014,11 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C008 | 原刊443–551书目补齐；446、448、515、524页4页图像核，447页图像入口失败；0.2–0.5、2.17、3.3定位。现代切空间、特征零余切、Fitting夹逼、半稳定与Frey归约；局部条件、Selmer估计、数值判据一般证明、3–5构造待，C级。 | https://jontalle.web.engr.illinois.edu/Public/Wiles-Fermat.95.pdf ; https://annals.math.princeton.edu/1995/141-3/p01 |
 | C036 | 正式期刊553–572书目核；1994-10-07作者稿4、5、11、12页4页图像核；定理1/2、第3节推论1。群环余切、有限截断、对角选择、极限自由性、维数刚性、增广正则序列现代代数证明；模曲线自由性与对偶Selmer选素数未重构，C级。 | https://virtualmath1.stanford.edu/~rltaylor/hecke.pdf ; https://annals.math.princeton.edu/1995/141-3/p02 |
+
+
+## 第五十八轮：色多项式与拟阵Hodge理论
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C039 | 作者排印稿2、3、6、10–14、16页9页图像核；定理3/9/21、推论25/27、引理33；现代断圈消去、域嵌入、混合交数曲面证明及卷积。混合重数与截面约化、21充分性未独立全证，C级。 | https://web.math.princeton.edu/~huh/MilnorChromatic.pdf |
+| C081 | 正式原刊383–385、442–447页9页核图；定义1.3、定理1.4、命题9.5/9.8、定理9.9。组合环、次模逼近、下降旗标、断圈双射、截断、自由余扩张及秩3特例推导。一般度映射及第6–8节对偶/翻转待证，C级。 | https://web.math.princeton.edu/~huh/MatroidHodge.pdf ; https://annals.math.princeton.edu/2018/188-2/p01 |
