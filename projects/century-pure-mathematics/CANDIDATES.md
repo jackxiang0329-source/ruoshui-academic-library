@@ -964,3 +964,13 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 | 编号 | 核查内容及状态 | 入口 |
 |---|---|---|
 | C026 | 原刊391–398、402–406页13页图像核，定理A/B/C/I、(1.2)、(2.1)、(4.1)、(5.1)、(6.1–2)、(7.1–4)。现代配边路线依两指标正规形、滑动、强消去外部几何引理；盘补、配边代数、Brown 74–76页定理0–5及五维增维路线重构。等级C；原刊399–401页、几何全证及组合光滑化待。Brown为补充文献不另计候选。 | https://www.math.uchicago.edu/~shmuel/tom-readings/Smale%2C%20PC.pdf ; https://webhomes.maths.ed.ac.uk/~v1ranick/papers/brownsch.pdf |
+
+## 第五十二轮：新增独立GAGA候选
+
+| 编号 | 作者与原始论文 | 出版信息 | 学科 | 证据 |
+|---|---|---|---|---|
+| C335 | Jean-Pierre Serre, Géométrie algébrique et géométrie analytique | 1956, Annales de l’Institut Fourier 6, 1–42, DOI 10.5802/aif.59 | 代数几何、复解析几何 | K；https://www.numdam.org/article/AIF_1956__6__1_0.pdf |
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C335 | 原刊9–11、19–29页14页核图，命题3/4、定理1–3、引理4–8、命题12/13；局部完备化忠实平坦、下降归纳比较、Hom、超平面扭转稳定、两项表示代数化现代重构。B级限射影三定理，依解析凝聚/有限性、完成及Hodge等外部定理；附录和一般结构群待核。与1955 FAC C104独立。 | https://www.numdam.org/article/AIF_1956__6__1_0.pdf |
