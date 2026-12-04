@@ -990,3 +990,11 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C006 | 原刊484–486、497–498、503–504、506、508–510、515–520、522、526、530页图像核；(3.1)、(4.6)、(6.1)–(6.7)、(7.1)，1967-12-14收稿。现代Fredholm、符号类、Thom推前、强公理唯一性及圆周归一化、平凡积；第8–9节一般解析切除与关联丛乘法尚待，整体C级。 | https://math.uchicago.edu/~shmuel/tom-readings/ASI.pdf ; https://annals.math.princeton.edu/1968/87-3/p05 |
 | C107 | 英译63–65页全部三页图像核；原俄文71–74页与译本分开记录，1966-10-10收稿。定理1–6及引理1–5定位；现代有限生成、正规扩张、离散格点传递、实SL_n相对T路线及扩张图推论。一般局部域及定理6待证，现代实域B级依谱定理和诱导构造。 | https://www.mathnet.ru/php/archive.phtml?jrnid=faa&option_lang=eng&paperid=2807&wshow=paper ; https://algebra.ugent.be/hdx/files/ExercisesChatterji.pdf |
+
+
+## 第五十五轮：Kodaira嵌入与Weil I
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C023 | 1954长文Annals 60(1),28–48与同年PNAS短文40(5),313–316分离；日本数学会第38项及文集摘要定理4互证；JSTOR原刊正文未得，PNAS PDF验证页。Mauri 2015第9–12、15–16页6页核图，命题6.1/7.1、定理8.1/10.1。现代B级重构正曲率、消失、吹起、喷射与统一幂；原刊逐页核和应用仍待。 | https://www.mathsoc.jp/en/meeting/kodaira100/works.html ; https://www.jstor.org/stable/1969701 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC534129/ ; https://www.imo.universite-paris-saclay.fr/~hugues.auvray/SemM2/Mauri.pdf |
+| C007 | Numdam原刊273、276–277、283–287、294–295、298–301页14页核图；(1.6/7)、(3.2–9)、(6.2/3)、(7.1–3)、(8.1)。现代偶张量正性、辛余不变量、精确权、曲线粗界、移位格整数性及自积放大；(5.10)、(6.2)与几何短正合列尚未独立重构，整体C级。 | https://www.numdam.org/item/PMIHES_1974__43__273_0.pdf ; https://doi.org/10.1007/BF02684373 |
