@@ -273,3 +273,23 @@ C020暂转原创资格待审：1949年文章重新排印本第2页明确主要�
 - C061：补充Grafakos 2003年后继论文《Estimates for maximal singular integrals》，Colloq. Math. 96, 167–177，DOI 10.4064/cm96-2-2。出版者摘要 https://www.impan.pl/en/publishing-house/journals-and-series/colloquium-mathematicum/all/96/2/87576/estimates-for-maximal-singular-integrals 明确研究满足Hörmander条件的非卷积型最大截断。此为后继方向线索，不据单篇摘要直接调高所有影响维度；既有C061部分评分保持不变。讲义内部证明完成程度不是历史影响的评分证据。
 
 累计62项唯一比较记录：3项七维完整初评、38项部分评分、21项未评分。正式入选0、正式候补0。
+
+
+## 第二十五轮：有理逼近、算术统计与双有理几何
+
+| 编号 | 原创性 | 问题解决 | 后续影响 | 基础结构 | 跨域影响 | 开创方向 | 历史认可 | 暂定处理 |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| C134 | 5 | 5 | 5 | 4 | 4 | 5 | 5 | 95分初评 |
+| C132 | 4 | 5 | 待核 | 4 | 4 | 待核 | 待核 | 优先比较 |
+| C146 | 待核 | 待核 | 待核 | 待核 | 待核 | 待核 | 待核 | 与II联审，禁止重复归功 |
+| C147 | 待核 | 待核 | 待核 | 待核 | 待核 | 待核 | 待核 | 与I联审，禁止重复归功 |
+| C149 | 待核 | 待核 | 待核 | 待核 | 待核 | 待核 | 待核 | 待正式长篇核心定理 |
+| C150 | 待核 | 5 | 待核 | 5 | 待核 | 待核 | 待核 | 优先比较 |
+
+- C134：[原刊全文](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/EFB89E2873019B246F004FAA06E05A7F/S0025579300000644a.pdf/rational-approximations-to-algebraic-numbers.pdf)第2页主定理和引理7；原创5、问题5评价达到指数2及关键低指数引理，而非把Siegel的辅助构造归为个人原创。结构4、跨域4依据第2页丢番图方程应用及多变量多项式方法，开创5评价多变量低指数方法；后续5由作者[1958年报告](https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1958/ICM1958.ocr.pdf#page=267)第7节明确说明Ridout及Davenport–Roth后继成果，并由[2018年BLMS学术纪念文第4节](https://doi.org/10.1112/blms.12143)佐证。历史认可5据[IMU 1958年官方菲尔兹奖说明](https://www.mathunion.org/imu-awards/fields-medal/fields-medals-1958)直接列该1955年成果；不把同一奖项所列1952年另一成果计入本篇。加权95分，编辑初评而非正式入选。
+- C132：[原刊405页](https://www.math.utoronto.ca/~ila/DH2.pdf)定理1给出精确三次域计数常数，定理2研究Frobenius相对频率；问题5、原创4、结构4、跨域4为基于该文从1969年较弱结果推进到精确渐近并连接二元三次型与数域的初评。后继影响及完整证明尚待核。
+- C146、C147：分别记录原刊卷页及DOI，参见[第一篇机构书目](https://cir.nii.ac.jp/crid/1362262946185210624)和[第二篇原刊卷期](https://www.jstor.org/stable/i307327)。原文两部分共同成果须按实际内容分配，暂不评分。
+- C149：[Annals正式书目](https://annals.math.princeton.edu/1982/116-1/p04)无摘要；1980年同题短文不代替1982年长篇证明，七维待核。
+- C150：[MIT作者终稿档案](https://dspace.mit.edu/entities/publication/8286f288-cb48-400a-a44e-4a97e137c235)摘要确认光滑射影簇典范环有限生成；问题5、结构5限于这一具体成果。更一般对数情形、方法原创性和后继影响尚待核，未完成全文审计。
+
+累计68项唯一比较记录：4项完整七维初评、40项部分评分、24项未评分。正式入选0、正式候补0。
