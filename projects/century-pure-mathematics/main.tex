@@ -10167,6 +10167,305 @@ $U_{3,4}$ 的特征多项式 $t^3-4t^2+6t-3$（秩2平坦为六对，每个Möbi
 \section{参考文献与延伸阅读}
 \cite{adiprasito2018,huh2012}，正式原刊 \url{https://web.math.princeton.edu/~huh/MatroidHodge.pdf} 实际核383--385、442--447页，定义1.3、定理1.4、定义9.1--9.2、引理9.3--9.7、命题9.5/9.8与定理9.9。第5.3节度映射及第6--8节一般对偶和翻转证明尚待读；Feichtner--Yuzvinsky、Brylawski、Lenz原始文献仅由原刊定位，未独立核图。
 
+
+\chapter{Kadison--Singer 问题：交错族、混合特征多项式与谱分割}
+\label{chap:c042}
+\noindent\textbf{状态：}候选C042。正式原刊329、332、337、341--344、346页共8页核图。独立重构混合多项式恒等式、稳定性、交错选择、障碍迭代与有限矩阵铺砌；一般障碍函数凸性（原刊引理5.8）及共同交错判据为明确外部输入，纯态延拓等价关系未独立核证，整体C级，非原刊全证。
+
+\section{原始论文信息}
+A.~W.~Marcus, D.~A.~Spielman, N.~Srivastava, \emph{Interlacing families II: Mixed characteristic polynomials and the Kadison--Singer problem}, Annals of Mathematics (2) 182(1) (2015), 327--350，DOI \href{https://doi.org/10.4007/annals.2015.182.1.8}{10.4007/annals.2015.182.1.8}。期刊记录2014年4月17日收稿、7月30日接受。该文是谱分割存在性证明，不直接给出高效确定性寻找分割的算法。
+
+\section{历史背景与问题起源}
+Kadison--Singer 问题询问对角算子代数的纯态是否唯一延拓至有界算子代数。Anderson铺砌及Weaver向量分割给出有限维量化桥梁。传统矩阵集中界往往带维数依赖，交错族则通过最大根控制找到至少一个良好实现，不要求随机选择以高概率成功。原刊引言的等价关系在本章只作为外部历史与逻辑输入，相关原始文献尚待核。
+
+\section{预备知识与理论基础}
+在 $\mathbb C^d$ 上用 $v^*$ 表示共轭转置，$A\succeq0$ 表示Hermitian半正定，$\|A\|$ 为算子范数。对 $A\succeq0$ 有 $\|A\|=\lambda_{\max}(A)$。实系数多元非零多项式称实稳定，若所有变量虚部正时无零点。记
+\[
+ \mu[A_1,\ldots,A_m](x)=
+ \left.\prod_{i=1}^m(1-\partial_{z_i})
+ \det\left(xI+\sum_{i=1}^m z_i A_i\right)\right|_{z=0}.
+\]
+共同交错是次数相同的实根多项式有同一个次数少1的交错多项式；允许重根。原刊3.5的判据（外部输入）是：正首项系数且同次数的实根多项式有共同交错，当且仅当所有非零非负线性组合实根。使用单变量Hurwitz定理及其逐点多变量特化推论（见下文）。
+
+\section{核心问题}
+设独立有限支撑随机向量 $v_i$ 满足 $\sum_i\mathbb E v_iv_i^*=I_d$，$\mathbb E\|v_i\|^2\le\varepsilon$。需得到不随 $d$ 增长的某个实现的谱上界。不能将 $\lambda_{\max}(\mathbb E A)$ 与随机矩阵最大特征值的期望混同，也不能仅从期望特征多项式实根断定存在所需实现，须另外建立条件交错。
+
+\section{主要定理及数学意义}
+原刊定理1.4：上述假设下，以正概率有
+\[
+ \left\|\sum_i v_iv_i^*\right\|\le(1+\sqrt{\varepsilon})^2.
+\]
+推论1.5：若 $\sum_i u_iu_i^*=I$ 且 $\|u_i\|^2\le\delta$，则任意正整数 $r$ 存在分割 $S_1,\ldots,S_r$ 使
+\begin{equation}
+ \left\|\sum_{i\in S_j}u_iu_i^*\right\|
+ \le(r^{-1/2}+\sqrt\delta)^2.
+ \label{eq:c042-frame}
+\end{equation}
+原刊定理6.1为零对角Hermitian矩阵的铺砌界 $r=(6/\eta)^4$（整数取整细节见本章显式较弱界）。该结果经已知等价关系推出Kadison--Singer问题的肯定答案。
+
+\section{证明思想及依赖关系}
+秩一行列式的多仿射性 $\to$ 期望特征多项式等于混合多项式 $\to$ 实稳定及实根 $\to$ 每层条件期望具有共同交错 $\to$ 选择不增最大根的路径。另一方面 $\sum A_i=I$ 允许齐次行列式障碍初始化，逐个施加 $1-\partial_i$ 并移动坐标保持障碍，最优化给最大根界。最后块直和与投影扩张把谱界传至矩阵铺砌。
+
+\section{核心定理的严格证明}
+\subsection{秩一行列式与期望恒等式}
+对确定性秩一矩阵 $B_i=v_iv_i^*$，按列展开行列式时含同一个 $B_i$ 的两列贡献为零，因为两列均为 $v_i$ 的倍数。因此 $\det(xI+\sum z_iB_i)$ 关于每个 $z_i$ 次数至多1。对多仿射多项式，$\left.(1-\partial_z)f(z)\right|_{z=0}=f(-1)$，故所有算子作用后得到 $\det(xI-\sum B_i)$。
+对一般矩阵 $A_i$，算子再令 $z=0$ 只提取各指标至多出现一次的单项式系数；这些系数各自对所出现的矩阵条目线性，对其余矩阵无关。由随机矩阵独立性，取期望可逐项把 $B_i$ 替换为 $A_i=\mathbb E B_i$。于是原刊定理4.1的恒等式
+\begin{equation}
+ \mathbb E\det(xI-\sum_i v_iv_i^*)=\mu[A_1,\ldots,A_m](x)
+ \label{eq:c042-expect}
+\end{equation}
+成立。这里 $\mu$ 对每个矩阵参数是仿射而非必为齐次线性；常数项来自不含该参数的项。
+
+\subsection{实稳定性的保持}
+若 $\operatorname{Im}x,\operatorname{Im}z_i>0$，矩阵 $xI+\sum z_i A_i$ 的虚部为正定Hermitian矩阵，故不能有非零核向量（取其二次型虚部矛盾）。行列式对实参数为实，故系数实，得到实稳定性。对任意稳定 $P$，固定其他变量在上半平面，把 $z_i$ 视为单变量，所有根 $\lambda$ 的虚部非正；在上半平面有
+\[
+ (\partial_iP)/P=\sum_\lambda (z_i-\lambda)^{-1}.
+\]
+若次数正，右边虚部严格负，不可能等于1；若次数零，右边为零。故 $(1-\partial_i)P$ 仍稳定。实参数特化为零保持稳定或得到零多项式：先取该参数为 $i\tau$，令 $\tau\downarrow0$；如极限在其余上半平面某点消失但非恒零，取穿过该点、局部保持在域内且限制非恒零的复直线，单变量Hurwitz矛盾。逐次特化给 $\mu$ 实根，因为其首项为 $x^d$（所有含至少一个 $z_i$ 的系数次数至多 $d-1$），绝非零多项式。此为原刊推论4.4的直接推导。
+
+\subsection{共同交错与逐层选择}
+令各 $f_j$ 实根、同次数、正首项系数、有共同交错；其交错多项式最大根为 $a$（次数1情形直接取根的加权平均）。各 $f_j$ 在 $a$ 右侧、其最大根之前严格负，因为其余根均不超过 $a$。若所有最大根均严格大于 $a$，则任意 $a<x<\min_j\lambda_{\max}(f_j)$ 时 $\sum_j f_j(x)<0$，而充分大 $x$ 时为正，故和的最大根至少为最小最大根。若某最大根等于 $a$，则每个 $f_j(a)\le0$（其他根不超过 $a$），和在 $a$ 非正，亦得结论。此证明包括重根和边界情况。
+在有限支撑的随机树上去除概率零的分支；每个前缀的子节点对应固定已取向量与下一向量候选，其余仍独立。对子节点任意非负权重的组合，归一化后等价于修改下一向量分布的期望特征多项式，依式\eqref{eq:c042-expect}及实根性仍实根。由外部共同交错判据，各子节点有共同交错。对每层取最大根不超过父节点者，归纳到叶即得到正概率实现，其最大根不超过初始混合多项式最大根。原刊定理3.4、4.5的选择逻辑至此展开，判据3.5的一般证明待补。
+
+\subsection{障碍函数与单步移动}
+若实稳定 $P$ 在实点 $z$ 的整个非负正交锥上严格正，称 $z$ 在根之上，记 $z\in\operatorname{Ab}(P)$。令 $\Phi_P^i=\partial_i\log P$。沿任意正坐标方向它非负、非增且凸。原刊引理5.8给后两个性质，其一般证明借助二元稳定多项式的行列式表示；本章以该引理为外部输入，不将仅对初始行列式成立的矩阵微分公式误用于迭代后的多项式。
+若 $\Phi_P^j(z)\le1-1/h$，$h>0$，则在整个正交锥中 $\Phi_P^j<1$；所以 $Q=(1-\partial_j)P=P(1-\Phi_P^j)>0$，$z\in\operatorname{Ab}(Q)$。令 $w=z+he_j$，求导并交换混合偏导有
+\[
+ \Phi_Q^i(w)=\Phi_P^i(w)-\frac{\partial_j\Phi_P^i(w)}
+ {1-\Phi_P^j(w)}.
+\]
+凸性给 $\Phi_P^i(z)-\Phi_P^i(w)\ge -h\partial_j\Phi_P^i(w)$；单调性给 $-\partial_j\Phi_P^i(w)\ge0$ 且 $1/(1-\Phi_P^j(w))\le h$。相加得到 $\Phi_Q^i(w)\le\Phi_P^i(z)$。这是原刊引理5.10、5.11的推导，分母索引必须为 $j$。
+
+\subsection{最大根界的精确参数}
+设 $P_0(y)=\det(\sum_i y_i A_i)$，$\sum_i A_i=I$，$\operatorname{tr}A_i\le\varepsilon$。它稳定，因为虚部 $\sum_i\operatorname{Im}y_i A_i\succeq(\min_i\operatorname{Im}y_i)I$ 正定。取 $t>\varepsilon$，$z=t\mathbf 1$ 在根之上。Jacobi行列式微分公式（由 $\det(I+sM)=1+s\operatorname{tr}M+O(s^2)$）给
+$\Phi_{P_0}^i(z)=\operatorname{tr}A_i/t\le\varepsilon/t$。
+置 $h=(1-\varepsilon/t)^{-1}$，逐次定义 $P_j=(1-\partial_j)P_{j-1}$ 与 $z_j=t\mathbf1+h\sum_{i\le j}e_i$。上一步归纳给 $z_j\in\operatorname{Ab}(P_j)$ 且所有障碍至多 $\varepsilon/t$。因为 $\sum A_i=I$，
+$\mu[A_1,\ldots,A_m](x)=P_m(x\mathbf1)$。
+所以该单变量多项式在 $x\ge t+h$ 时正，最大根至多 $t+h$。写 $t=\varepsilon+s$，$s>0$，则
+\[
+ t+h=1+\varepsilon+s+\varepsilon/s
+ \ge1+\varepsilon+2\sqrt\varepsilon.
+\]
+在 $s=\sqrt\varepsilon$ 取最小值（$d>0$ 时 $\varepsilon>0$ 由迹和非零），得定理5.1的 $(1+\sqrt\varepsilon)^2$。结合交错选择与半正定矩阵范数即定理1.4。若 $d=0$，谱结论平凡。该结论在有限支撑下给正概率而不声称高概率。
+
+\subsection{块向量分割与Weaver常数}
+在 $\mathbb C^{rd}$ 中令 $w_i$ 独立均匀取 $r$ 个值 $\sqrt r(e_j\otimes u_i)$。其协方差为 $I_r\otimes u_iu_i^*$，总和为 $I_{rd}$，期望平方范数至多 $r\delta$。应用定理1.4，某实现使块对角矩阵 $\sum_iw_iw_i^*$ 范数至多 $(1+\sqrt{r\delta})^2$。按各向量的所选块分组，块 $j$ 恰为 $r\sum_{i\in S_j}u_iu_i^*$，除以 $r$ 即式\eqref{eq:c042-frame}。零向量可任意归入一块。取 $r=2,\delta=1/18$，上界 $(1/\sqrt2+1/\sqrt{18})^2=8/9$，将向量恢复至总框架常数18，得到每部分上界16，即Weaver参数 $\eta=18,\theta=2$。已知Weaver条件蕴含Kadison--Singer，原刊329页陈述该联系，本章未独立复原无限维等价证明。
+
+\subsection{有限矩阵铺砌的直接归约}
+对正交投影 $P$，对角元均为 $1/2$，在其像空间取 $u_i=Pe_i$，则 $\sum_i u_iu_i^*=I_{\operatorname{im}P}$ 且 $\|u_i\|^2=1/2$。设 $D_S$ 为坐标投影，$D_SPD_S=(PD_S)^*(PD_S)$ 与 $PD_SP=(PD_S)(PD_S)^*$ 的非零特征值相同（奇异值分解）。故式\eqref{eq:c042-frame}给每块压缩范数至多 $(r^{-1/2}+2^{-1/2})^2$。
+设 $T$ 为零对角Hermitian矩阵，$\|T\|\le1$，$U=(I-T^2)^{1/2}$，构造
+\[
+ P=\tfrac12\begin{pmatrix}I+T&U\\ U&I-T\end{pmatrix}.
+\]
+因为 $U$ 与 $T$ 交换且 $U^2=I-T^2$，直接块乘得 $P^2=P=P^*$，对角元全为 $1/2$。对 $0<\eta\le1$，取整数 $r=\lceil36/\eta^2\rceil$。则 $1/r+\sqrt{2/r}\le\eta^2/36+\sqrt2\eta/6<\eta/2$，从而每块投影压缩范数至多 $(1+\eta)/2$。分割原空间的上半坐标和下半坐标分别给 $D_S T D_S\le\eta D_S$ 与 $-D_{S'}TD_{S'}\le\eta D_{S'}$；取两分割共同细化，进一步压缩保序，在每个交块上得双侧界 $-\eta D\le DTD\le\eta D$。故有限矩阵至多 $r^2$ 块铺砌。本章含取整的显式界略弱于原刊6.1所写常数形式，不把取整后值写成非整数块数。缩放恢复任意非零 $\|T\|$，零矩阵或 $\eta\ge1$ 用一块即可。
+
+\section{方法本质与一般化}
+多项式的平均保留实根来自独立秩一结构，不是任意随机矩阵的一般性质。交错选择提供存在性，障碍函数提供统一尺度；这是与矩阵浓缩不同的逻辑。第\ref{chap:c081}章的Hodge环正性与实稳定多项式均有强不等式，但两章并非相互逻辑前提。不能从本篇直接推出任意高秩随机矩阵的相同界。
+
+\section{实例与应用}
+取每个标准基向量 $e_j$ 的 $q$ 份缩放 $e_j/\sqrt q$，总框架为恒等，$\delta=1/q$。若 $r\mid q$，可将每方向平均分为 $r$ 份，精确范数 $1/r$，说明通用上界未必达到。若 $d=1$，混合多项式为 $x-\sum_i A_i$，根即1；通用界也非处处最优。对非交换矩阵则不能用标量逐方向分配替代一般交错论证。
+
+\section{后续发展}
+交错多项式方法还与Ramanujan图、谱稀疏化及混合判别式有关。原刊346页讨论一般矩阵族最大根极值与算法问题；其后续解决情况本章尚未核，不把该页提出的问题径直标为截至2025年仍开放。
+
+\section{原始证明与现代证明对照}
+原刊定理4.1使用秩一行列式归纳，本文采用列多仿射展开；引理5.11与定理5.1的核心障碍移动保留并补齐参数优化、重根及分母索引；铺砌以块投影直接计算。共同交错判据、一般障碍凸性及纯态等价是未独立证明的三类输入，整体不提升为A级。
+
+\section{习题与研究问题}
+\paragraph{习题1。}证明 $\operatorname{tr}(vv^*)=\|v\|^2$。
+\paragraph{解答。}对角元为各坐标绝对值平方，求和即范数平方。
+\paragraph{习题2。}为何行列式展开中同一秩一矩阵的两列项消失？
+\paragraph{解答。}两列均平行于同一向量，行列式交替性使其为零。
+\paragraph{习题3。}计算对单变量多仿射式 $a+bz$ 的算子。
+\paragraph{解答。}$((1-\partial_z)(a+bz))|_{z=0}=a-b$。
+\paragraph{习题4。}若 $A_i\succeq0$ 且 $\operatorname{Im}x>0$，为何行列式铅笔无核？
+\paragraph{解答。}任意非零 $u$ 的二次型虚部至少 $\operatorname{Im}x\|u\|^2>0$，故不可能被矩阵消去。
+\paragraph{习题5。}证明 $(z-\lambda)^{-1}$ 在 $\operatorname{Im}(z-\lambda)>0$ 时虚部负。
+\paragraph{解答。}写为 $(a-ib)/(a^2+b^2)$，$b>0$。
+\paragraph{习题6。}为何 $\mu$ 为首一？
+\paragraph{解答。}行列式的 $x^d$ 项不含 $z$，所有含 $z$ 的项的 $x$ 次数至多 $d-1$。
+\paragraph{习题7。}求 $d=1$ 时 $\mu[A_1,A_2]$。
+\paragraph{解答。}$x+z_1A_1+z_2A_2$ 经两算子特化得 $x-A_1-A_2$。
+\paragraph{习题8。}共同交错根最大为 $a$ 时，为何在 $a$ 与最小最大根之间所有多项式负？
+\paragraph{解答。}各多项式仅最高根因子为负，其余因子严格正，首项系数正。
+\paragraph{习题9。}推导 $\Phi_Q^i$ 的分母。
+\paragraph{解答。}$Q=P(1-\Phi_P^j)$ 取对数微分，得 $\Phi_P^i-\partial_i\Phi_P^j/(1-\Phi_P^j)$。
+\paragraph{习题10。}给定 $\varepsilon=1/4$，求最优 $t,h$。
+\paragraph{解答。}$t=3/4$，$h=3/2$，和 $9/4$。
+\paragraph{习题11。}解释为何不应将 $h$ 乘以随机向量数 $m$ 加到最大根。
+\paragraph{解答。}每一步移不同坐标，最终每个坐标仅移动一次，沿对角线的上界为 $t+h$。
+\paragraph{习题12。}计算二分且 $\delta=1/18$ 的谱界。
+\paragraph{解答。}$1/\sqrt{18}=1/(3\sqrt2)$，平方为 $8/9$。
+\paragraph{习题13。}验证块投影的左上块乘积。
+\paragraph{解答。}$((I+T)^2+U^2)/4=(I+T)/2$，其余块同理由交换性计算。
+\paragraph{习题14。}若两坐标分割各至多5块，共同细化至多多少块？
+\paragraph{解答。}每对原块取交集，至多25个非空交块。
+\paragraph{习题15。}为什么最大根选择结论不等于高概率矩阵浓缩？
+\paragraph{解答。}仅找到某条正概率路径；其概率可能是各层微小概率的乘积，没有统一概率下界。
+
+\section{本章总结}
+重构期望恒等式、稳定性、条件交错、障碍单步移动、精确最大根优化、框架分割与有限铺砌。一般障碍凸性、交错判据及无限维等价未独立复原；整体C级，所列有限代数推导可复核。
+
+\section{参考文献与延伸阅读}
+\cite{mss2015ks}，正式原刊 \url{https://annals.math.princeton.edu/wp-content/uploads/annals-v182-n1-p08-p.pdf}，329、332、337、341--344、346页实际核图；定理1.4、3.4、4.1、4.5、5.1、6.1及推论1.5、4.4、引理5.8、5.10、5.11定位。Helton--Vinnikov、共同交错判据3.5与纯态等价的独立原文仍待核。
+
+\chapter{Bourgain--Demeter 解耦定理：抛物缩放、多线性迭代与离散限制}
+\label{chap:c037}
+\noindent\textbf{状态：}候选C037，正式原刊352--353、355--356、377、381--383页8页核图，另电子正文定位命题6.3。重构抛物缩放、平面四次特例、尖锐指数必要性、离散限制及尺度递推的代数封闭；多线性估计和命题6.3、定理5.3的分析证明未独立全证，整体C级。
+
+\section{原始论文信息}
+J.~Bourgain, C.~Demeter, \emph{The proof of the $l^2$ Decoupling Conjecture}, Annals of Mathematics (2) 182(1) (2015), 351--389，DOI \href{https://doi.org/10.4007/annals.2015.182.1.9}{10.4007/annals.2015.182.1.9}。证明正曲率紧超曲面及截断锥面的尖锐 $\ell^2$ 解耦，建立离散限制和环面Strichartz估计。不要与后来一般曲线的Vinogradov均值定理证明混为一篇。
+
+\section{历史背景与问题起源}
+傅里叶限制研究曲率使振荡相消的程度；解耦将同一曲面邻域内的频率按自然尺度拆分，控制总函数范数与各块范数的平方和。Wolff的锥面研究及多线性限制理论是关键前史。第\ref{chap:c061}章的奇异积分与本章共享傅里叶分析语言，但一般解耦并非由Calderón--Zygmund理论直接推出。
+
+\section{预备知识与理论基础}
+取 $\widehat f(\xi)=\int f(x)e^{-2\pi i x\cdot\xi}\,dx$，$n\ge2$，$d=n-1$。截断抛物面参数化为 $(\xi,|\xi|^2)$，$\xi\in[-1/2,1/2]^d$。设 $0<\delta<1$，$h=\delta^{1/2}$；频率块在切向宽 $h$、法向厚 $O(\delta)$。记 $f=\sum_\theta f_\theta$ 为适当分解，平滑分割或边界相容的有限重叠分解下的估计只差固定常数；以下自足的特例使用明确分割。外部工具为Plancherel、Hölder、Minkowski、Bernstein及适当频率分割下的局部化与插值（原刊Remark 5.2）。
+
+\section{核心问题}
+在 $\operatorname{supp}\widehat f\subset\mathcal N_\delta(S)$ 下，希望用 $\ell^2$ 的块范数控制 $\|f\|_p$，并精确确定 $\delta$ 的幂次。频率块数约为 $\delta^{-d/2}$，直接三角不等式损失 $\delta^{-d/4}$；曲率和跨尺度横截性是减少该损失的核心。
+
+\section{主要定理及数学意义}
+原刊定理1.1：对正定第二基本形式的紧 $C^2$ 超曲面，令 $p_c=2(n+1)/(n-1)$，任意 $\epsilon>0$ 有
+\begin{equation}
+ \|f\|_p\lesssim_{\epsilon,p,S}
+ \delta^{-\max(0,(n-1)/4-(n+1)/(2p))-\epsilon}
+ \left(\sum_\theta\|f_\theta\|_p^2\right)^{1/2},\quad 2\le p<\infty .
+ \label{eq:c037-main}
+\end{equation}
+原刊定理1.2给锥面（$n\ge3$）相应指数 $\max(0,(n-2)/4-n/(2p))$，临界值 $2n/(n-2)$。定理2.2给在半径 $R\gtrsim\delta^{-1}$ 的球上对 $\delta^{1/2}$ 分离曲面频率的指数和归一化 $L^p$ 控制。以下在明确引用主定理时推导应用，不把应用倒作主定理证明。
+
+\section{证明思想及依赖关系}
+自然尺度来自曲率的二次项；抛物缩放把一个粗块化为单位面片。原刊第5节线性与多线性比较依赖低维归纳，第6节通过反复使用多线性限制消除额外指数。最后局部化和Bernstein降至临界指数，再推广曲面及锥面。本章重点独立检查自然尺度、递推闭合和数论传递。
+
+\section{核心定理的严格证明}
+\subsection{自然尺度和基本界}
+对抛物面，参数写 $\xi=a+hu$，则
+$|\xi|^2=|a|^2+2ha\cdot u+h^2|u|^2$，减去切平面后法向误差为 $O(h^2)$，故厚度 $\delta$ 对应 $h=\sqrt\delta$。紧参数域有 $O(h^{-d})$ 块。若频率支撑重叠数不超过 $C$，Plancherel及逐点Cauchy--Schwarz给
+$\|\sum f_\theta\|_2^2\le C\sum\|f_\theta\|_2^2$。任意 $p\ge1$ 的三角及有限维Cauchy--Schwarz给 $\|\sum f_\theta\|_p\le C h^{-d/2}(\sum\|f_\theta\|_p^2)^{1/2}$。后一指数即 $\delta^{-d/4}$，不能只靠它取得临界无幂损失。
+
+\subsection{精确抛物缩放}
+对扩张算子 $Eg(x,t)=\int g(\xi)e^{2\pi i(x\cdot\xi+t|\xi|^2)}d\xi$，令 $\tau=a+[0,\sigma]^d$，$g_a(u)=g(a+\sigma u)$。换元得
+\[
+ E(g1_\tau)(x,t)=\sigma^d e^{2\pi i(x\cdot a+t|a|^2)}
+ E(g_a1_{[0,1]^d})(\sigma(x+2ta),\sigma^2t).
+\]
+线性坐标变换行列式为 $\sigma^{d+2}$，故全空间 $L^p$ 缩放因子为 $\sigma^{d-(d+2)/p}$。对厚度函数同样作频率仿射变换，其法向误差除以 $\sigma^2$，细块参数宽度除以 $\sigma$；各项 $L^p$ 的共同Jacobian因子抵消。因此粗块内的解耦常数为尺度 $\delta/\sigma^2$ 的常数（相容分割、固定厚度常数下）。局部球经变换成为各向异性区域，不可直接当成球；原刊命题4.1用覆盖与权函数处理这一点，本章不声称重构其全部权估计。
+
+\subsection{平面抛物线的四次特例}
+$n=2$，用不交参数区间 $I_j=[jh,(j+1)h)$，$\operatorname{supp}\widehat f_j\subset\{(u,u^2+v):u\in I_j,|v|\le C h^2\}$。若频率和 $(s,q)$ 属于 $\operatorname{supp}\widehat{f_jf_k}$，则存在 $u\in I_j,v\in I_k$ 使 $s=u+v$、$q=u^2+v^2+O(h^2)$，因此 $(u-v)^2=2q-s^2+O(h^2)$。给定 $(s,q)$，$|u-v|$ 落在长度 $O(h)$ 的区间：平方根满足 $|\sqrt a-\sqrt b|\le\sqrt{|a-b|}$，负端截为0。于是 $u,v$ 分别落在至多两个长度 $O(h)$ 区间，故可能的有序 $(j,k)$ 数有统一上界。这对闭支撑边界仍成立。Plancherel及有界重叠给
+\[
+ \|f\|_4^4=\|f^2\|_2^2\lesssim\sum_{j,k}\|f_jf_k\|_2^2
+ =\int(\sum_j|f_j|^2)^2
+ \le(\sum_j\|f_j\|_4^2)^2 .
+\]
+最后一步是 $L^2$ 三角不等式作用于 $|f_j|^2$。故平面 $p=4$ 无 $\delta^{-\epsilon}$ 损失。对于一般高维，两频率和的差向量长度确定但方向不确定，重叠数不再统一有界，不能照搬。
+
+\subsection{尖锐指数的独立必要性构造}
+选 $h$ 网格内相互隔开的 $\asymp h^{-d}$ 个中心 $a$。在各中心放一个切向宽 $ch$、法向宽 $c\delta$ 的仿射盒 $B_a$，$c>0$ 足够小使其包含于相应厚度块，盒体积 $\asymp h^d\delta=\delta^{(n+1)/2}$。取非负固定光滑频率凸包内凸起 $\varphi$ 的仿射平移缩放作为 $\widehat f_a$，使积分均 $\asymp\delta^{(n+1)/2}$。每个盒的线性变换行列式绝对值 $\asymp\delta^{(n+1)/2}$，由傅里叶换元
+$\|f_a\|_p\asymp\delta^{(n+1)(1-1/p)/2}$。
+频率都在固定紧集，在足够小的固定物理球内各 $e^{2\pi ix\cdot\xi}$ 实部 $\ge1/2$，故 $\|f\|_p\gtrsim h^{-d}\delta^{(n+1)/2}\asymp\delta$。于是比值至少
+\[
+ \delta^{-(n-1)/4+(n+1)/(2p)} .
+\]
+此外单块测试给常数下界1。由两者得到式\eqref{eq:c037-main}中主幂不可改善；该测试不证明 $\epsilon$ 损失必需。
+
+\subsection{尺度递推的代数闭合}
+以下以原刊定理5.3的线性/多线性比较、命题6.3的迭代估计为外部输入。设 $p>p_c$，最优线性常数增长指数 $\gamma$ 依原刊377页定义为 $\liminf_{\delta\to0}\log K_{p,n}(\delta)/\log(1/\delta)$；抛物尺度次乘性用于控制上界，此步依命题4.1。令
+\[
+ \xi=\frac{2}{(p-2)(n-1)},\quad
+ \eta=\frac{n(np-2n-p-2)}{2p(n-1)^2(p-2)},\quad
+ b=\frac{n-1}{4}-\frac{n(n+1)}{2p(n-1)} .
+\]
+则 $0<\xi<1/2$。原刊命题6.3及式(46)给指数递推 $u_0=b$、
+$u_{s+1}=\tfrac12u_s+\tfrac\gamma2(1-\xi^{s+1})+\eta\xi^s$。
+减去 $\gamma$ 并逐次迭代，得
+\[
+ u_s=2^{-s}b+\gamma(1-2^{-s})+
+ (\eta-\gamma\xi/2)2^{1-s}
+ \frac{1-(2\xi)^s}{1-2\xi}.
+\]
+验证：$s=0$ 成立；乘 $1/2$ 再加递推项，几何和增加末项 $(2\xi)^s$，故归纳成立。原刊式(49)给在相应低维归纳范围内，任意固定 $s$ 及任意小比较误差 $e>0$，有 $\gamma-e\le u_s+n\xi^s/((n-1)p)$。先固定 $s$、取 $e\downarrow0$（不能同时放大尺度使未控制常数变化），移项乘 $2^s$，再令 $s\to\infty$，得到
+\[
+ \gamma\le b+\frac{2\eta-\gamma\xi}{1-2\xi},
+ \qquad
+ \gamma\le\frac{(1-2\xi)b+2\eta}{1-\xi}
+ =\frac{n-1}{4}-\frac{n+1}{2p}.
+\]
+末等式可令 $d=n-1$ 并代入 $\eta=n(p d-2(n+1))/(2pd^2(p-2))$；右侧减 $b$ 为 $(n+1)/(2pd)$，代入并整理即可核对。与前述下界合得精确增长指数。原刊先 $n=2$ 再按维数归纳，在 $n\ge3$ 选择 $p_c<p<2n/(n-2)$ 使低维指数处于次临界范围；更大 $p$ 的推广依局部化和插值。本段仅重构递推的代数矛盾，不声称已证明命题6.3、线性/多线性比较或局部化。
+
+\subsection{临界点的局部Bernstein归约}
+按原刊383页的局部化等价（外部Remark 5.2），只需在 $N=\delta^{-1}$ 球上证明左侧局部、右侧全空间块范数的临界估计。对 $p>p_c$，Hölder给局部 $\|f\|_{p_c,B_N}\lesssim N^{n(1/p_c-1/p)}\|f\|_{p,B_N}$。频率盒体积 $\asymp N^{-(n+1)/2}$，仿射Bernstein给
+$\|f_\theta\|_p\lesssim N^{-(n+1)(1/p_c-1/p)/2}\|f_\theta\|_{p_c}$。
+再代入超临界指数 $N^{(n-1)/4-(n+1)/(2p)+\epsilon}$，合并剩余幂为
+\[
+ n(1/p_c-1/p)
+ -\tfrac{n+1}{2}(1/p_c-1/p)
+ +\tfrac{n-1}{4}-\tfrac{n+1}{2p}
+ =n(1/p_c-1/p).
+\]
+这里用 $1/p_c=(n-1)/(2(n+1))$。给目标损失 $\epsilon_0>0$，先选固定 $p>p_c$ 足够近使该幂小于 $\epsilon_0/2$，再选超临界损失 $\epsilon<\epsilon_0/2$，得到临界局部估计。常数允许依赖 $p,\epsilon$，不能直接令 $p=p_c$ 以消除常数。全局恢复依原刊局部化等价，不由单球估计直接相加（右侧为全空间范数）。一般 $C^2$ 曲面推广及锥面定理仍待复原。
+
+\subsection{离散限制与格点Strichartz归约}
+使用原刊(7)局部化的曲面扩张估计。令 $\Lambda\subset S$ 为 $\sqrt\delta$ 分离有限点集，$R\gtrsim\delta^{-1}$，取每个点的小面片归一化平均质量 $a_\lambda$。面片半径趋零时，扩张逐点趋于 $\sum a_\lambda e^{2\pi ix\cdot\lambda}$，且绝对值始终不超过 $\sum|a_\lambda|$。权函数可积且积分 $\lesssim R^n$，故支配收敛传递局部不等式；每大块内至多固定数目的分离点，由有限维Cauchy--Schwarz，其加权 $L^p$ 范数平方和至多 $C R^{2n/p}\sum|a_\lambda|^2$。边界点可通过相容划分或按有限重叠拆分质量，估计常数不变。于是归一化得定理2.2所需指数。
+对 $|k_i|\le M$ 的整数格点，取 $\lambda_k=(k/(2M),|k|^2/(4M^2))$，分离尺度 $\asymp M^{-1}$，取 $\delta\asymp M^{-2}$。指数和换元 $(y,s)=(x/(2M),t/(4M^2))$ 后成为周期为1的 $\sum a_k e^{2\pi i(k\cdot y+|k|^2s)}$。选半径 $R\asymp M^2$ 的球足够大，包含一个时间长度 $4M^2$、空间每边整数倍 $2M$ 且长度 $\asymp M^2$ 的矩形；其体积与球可比。因此矩形归一化积分精确等于环面积分，由球上界得
+\[
+ \left\|\sum_{|k_i|\le M}a_k e^{2\pi i(k\cdot y+|k|^2s)}\right\|_{L^p(\mathbb T^n)}
+ \lesssim_\epsilon M^{\max(0,(n-1)/2-(n+1)/p)+\epsilon}
+ \left(\sum|a_k|^2\right)^{1/2},\quad p\ge2.
+\]
+$\delta^{-\epsilon}$ 对应 $M^{2\epsilon}$，重新选一半损失即上式。该整数周期推导不自动给任意无理环面的周期等式；后者须按原刊定理2.4的时间局部化处理。
+
+\section{方法本质与一般化}
+尺度归纳的核心不是一次应用多线性限制，而是在每层重复使用，使 $\xi^s$ 下降比 $2^{-s}$ 更快。若 $2\xi=1$，上述几何级数闭合不适用，正是另行处理临界端点的理由。曲率正定假设给自然二次尺度；锥面的径向无曲率，需另作分解和证明。
+
+\section{实例与应用}
+在 $\mathbb R^2$ 抛物线情形 $p_c=6$，超临界主幂为 $1/4-3/(2p)$；例如 $p=8$ 为 $1/16$。在 $\mathbb R^3$ 抛物面 $p_c=4$，但三维锥面的临界值为6。对一维环面Schrödinger和，$p=6$ 时上述整数格点估计给 $M^\epsilon$ 损失。另有直接四次格点恒等式：当 $a+b=c+d$、$a^2+b^2=c^2+d^2$，两式推出 $ab=cd$，故两有序对仅可能相同或交换。Fourier正交给 $\|\sum a_k e^{2\pi i(ky+k^2s)}\|_4^4=2(\sum|a_k|^2)^2-\sum|a_k|^4$，无需深层解耦。
+
+\section{后续发展}
+解耦后来推广到非退化曲线、混合曲率曲面和数论均值问题。本文未核具体后续论文与截止2025年的端点改进，故仅记方法联系，避免把后来结果归于2015年定理。
+
+\section{原始证明与现代证明对照}
+原刊第4节抛物缩放、第5节线性/多线性等价、第6节递推、第7节一般曲面及最后一节锥面。本文给全空间缩放与平面四次特例、指数必要性、命题6.3的代数求和、临界Hölder/Bernstein及离散格点归约。核心多线性分析、局部权估计与一般曲面和锥面推广保留待证。
+
+\section{习题与研究问题}
+\paragraph{习题1。}为何切向宽 $\sqrt\delta$ 对应法向厚 $\delta$？
+\paragraph{解答。}抛物面减去切平面后误差为切向位移平方。
+\paragraph{习题2。}计算 $n=4$ 时正曲率面的临界 $p$。
+\paragraph{解答。}$p_c=2(5)/3=10/3$。
+\paragraph{习题3。}计算 $n=4$ 锥面临界 $p$。
+\paragraph{解答。}$2n/(n-2)=4$。
+\paragraph{习题4。}求抛物缩放物理坐标Jacobian。
+\paragraph{解答。}切向 $d$ 个因子 $\sigma$，时间因子 $\sigma^2$，三角块矩阵行列式 $\sigma^{d+2}$。
+\paragraph{习题5。}为什么直接三角界损失 $\delta^{-(n-1)/4}$？
+\paragraph{解答。}块数 $O(\delta^{-(n-1)/2})$，Cauchy--Schwarz损失其平方根。
+\paragraph{习题6。}若 $s=u+v,q=u^2+v^2$，计算 $2q-s^2$。
+\paragraph{解答。}等于 $(u-v)^2$。
+\paragraph{习题7。}证明平面四次推导最后一个不等式。
+\paragraph{解答。}$\| \sum|f_j|^2\|_2\le\sum\||f_j|^2\|_2=\sum\|f_j\|_4^2$，平方即可。
+\paragraph{习题8。}说明尖锐指数构造为何可使相位在小球内同号。
+\paragraph{解答。}所有频率在固定紧集，选球足够小使 $|2\pi x\cdot\xi|\le\pi/3$，则余弦至少 $1/2$。
+\paragraph{习题9。}求 $n=3,p=6$ 的主幂。
+\paragraph{解答。}$2/4-4/12=1/6$。
+\paragraph{习题10。}证明 $p>p_c$ 时 $\xi<1/2$。
+\paragraph{解答。}此时 $(p-2)(n-1)>4$，所以 $2/((p-2)(n-1))<1/2$。
+\paragraph{习题11。}为什么递推闭合要先固定 $s$ 再令比较误差趋零？
+\paragraph{解答。}乘 $2^s$ 放大误差，固定 $s$ 可任意消去该项；若同步取极限须额外统一常数控制。
+\paragraph{习题12。}验证临界Bernstein中盒体积的指数。
+\paragraph{解答。}$n-1$ 个 $N^{-1/2}$ 切向因子及一个 $N^{-1}$ 法向因子，体积 $N^{-(n+1)/2}$。
+\paragraph{习题13。}格点尺度 $\delta=M^{-2}$ 的 $\delta^{-\epsilon}$ 如何改写？
+\paragraph{解答。}为 $M^{2\epsilon}$，若需 $M^{\epsilon_0}$，原估计取 $\epsilon=\epsilon_0/2$。
+\paragraph{习题14。}证明一维格点四次恒等式中的两对数相同。
+\paragraph{解答。}两对和与积均相等，故同为二次方程的两根；有序对只有交换可能。
+\paragraph{习题15。}为何命题6.3的指数递推证明不等于分析估计的证明？
+\paragraph{解答。}递推本身来自多线性限制、局部正交及尺度覆盖的非平凡范数不等式；仅解递推不能建立其前提。
+
+\section{本章总结}
+主定理范围、最佳主幂下界、抛物缩放、平面四次特例、递推闭合、临界归约和离散限制应用已展开。原刊命题6.3、定理5.3、多线性限制和一般曲面及锥面分析尚未全部复原，整体C级。
+
+\section{参考文献与延伸阅读}
+\cite{bourgainDemeter2015decoupling}，正式原刊 \url{https://annals.math.princeton.edu/wp-content/uploads/annals-v182-n1-p09-p.pdf}，352--353、355--356、377、381--383页实际核图，定理1.1/1.2、2.2、6.1、式(7)--(9)、(45)--(50)，命题6.3另电子正文定位。2017年作者的解耦学习指南（DOI 10.1007/s11401-016-1066-1）仅书目定位，待用于下一轮分析证明重构。
+
 \cleardoublepage
 \nocite{hall1935,tarski1955,dilworth1950}
 \printbibliography[heading=bibintoc,title={全书参考文献}]
