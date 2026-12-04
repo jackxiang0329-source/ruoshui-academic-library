@@ -878,3 +878,10 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C071 | 原刊56、57页图像核：定理9b式(9.16)及定理9c，巨分支比例与孤立树寿命；现代重构另含次大分支无正比例证明，临界尺度未完成。 | https://static.renyi.hu/~p_erdos/1960-10.pdf |
 | C056 | AMS DOI 10.1090/S0002-9947-1949-0027960-X；卷65(1),1–13，1949。正文网页转录定位第2节(2.1)、第4节(4.2)、第5节例1及2；出版社PDF失败，OCR符号待核，原刊离散逼近未全证。 | https://doi.org/10.1090/S0002-9947-1949-0027960-X ; https://explore.openaire.eu/search/publication?pid=10.1090%2Fs0002-9947-1949-0027960-x ; https://paperzz.com/doc/8951930/on-distributions-of-certain-wiener-functionals |
+
+## 第三十九轮：鞅与经验分布
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C054 | 1940, Trans. AMS 47(3),455–486；AMS DOI 10.1090/S0002-9947-1940-0002052-6。Numdam 1984历史研究54–55页图像核，收稿1939-12-11；Locker–Mazliak 2022第159页电子文本定位原刊定理1.2、1.3及458、460页，图像失败，原刊PDF失败。现代离散证明不视为原刊全证。 | https://doi.org/10.1090/S0002-9947-1940-0002052-6 ; https://www.numdam.org/article/PSMIR_1984___1_A1_0.pdf ; https://www.cmat.edu.uy/~mordecki/digital-library/Mazliak_Shafer_TheSplendorsMiseriesMartingales_2022.pdf |
+| C018 | 1992文集英译139页脚注明确4(1),1933,83–91，与SIAM书目、数学百科互证；原CiNii 89–91冲突保留历史记录，采用83–91。译本电子文本139–145页定理1及引理，页图失败；意大利原刊待取得。Berkeley Jordan 2007 Lecture 11 第1页定理1图像核，作为现代Donsker外部输入。 | https://ndl.ethernet.edu.et/bitstream/123456789/26486/1/A.%20N.%20Kolmogorov_1992.pdf ; https://epubs.siam.org/doi/10.1137/1108014 ; https://encyclopediaofmath.org/wiki/Kolmogorov_test ; https://people.eecs.berkeley.edu/~jordan/courses/210B-spring07/lectures/stat210b_lecture_11.pdf |
