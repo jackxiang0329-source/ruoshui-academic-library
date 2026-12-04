@@ -438,3 +438,57 @@ K仅表示实际查阅出版者书目，非全文核查。P条目为暂录，作
 已取得MIT托管的Pacific Journal of Mathematics原刊扫描件：https://people.csail.mit.edu/carroll/probSem/Documents/Tarski.pdf 。实际核查印刷页286–289（PDF索引1–4）的定理1、定理2及证明，确认完备格、保序自映射、共同不动点及交换条件；原文第286页脚注还区分1927年Knaster与Tarski的幂集版本和1939年一般格结论。状态从书目证据升级为原文核心定理与证明已核（仅定理1–2，不代表全文其他应用已核），已核书目计数不重复增加。
 
 累计294条登记、273篇范围内暂定候选、21条排除或暂缓；111篇有范围内书目证据，162篇待核。正式入选0，尚未完成学科平衡与评分。
+
+
+## 2026-12-04 第十一轮：第八批候选（C295—C334）及原文审计
+
+实际查阅 Numdam 的《Publications Mathématiques de l'IHÉS》1966、1968、1969、1971、1979、1981、1984、1987、1994年共9卷原刊数字目录。以下40条为新增范围内暂定原创研究候选，已核作者、题名、卷年；仅在目录明确提供页码时记录，不推测缺失页码、DOI、发表日。对题名作规范化检查并排除已知重复；仍需逐篇检查版本、原创性与范围，不能仅以刊物声望判定里程碑地位。数学符号为数据库纯文本，正式讲义用LaTeX。目录来源为真实访问结果，部分其他卷访问失败，未据此登记。
+
+| 编号 | 作者 | 原题名 | 年份 | 领域 | 状态与证据 |
+|---|---|---|---:|---|---|
+| C295 | Daniel Gorenstein | On finite simple groups of characteristics 2 type | 1969 | 有限单群；原刊目录题名照录 | K（作者、题名、卷年）；PMIHES 36；https://numdam.org/volume/PMIHES_1969__36_/ |
+| C296 | Michael F. Artin | Algebraic approximation of structures over complete local rings | 1969 | 代数几何；逼近 | K（作者、题名、卷年）；PMIHES 36；https://numdam.org/volume/PMIHES_1969__36_/ |
+| C297 | Abraham Seidenberg | On analytically equivalent ideals | 1969 | 交换代数 | K（作者、题名、卷年）；PMIHES 36；https://numdam.org/volume/PMIHES_1969__36_/ |
+| C298 | Pierre Deligne, David Mumford | The irreducibility of the space of curves of given genus | 1969 | 曲线模空间 | K（作者、题名、卷年）；PMIHES 36；https://numdam.org/volume/PMIHES_1969__36_/ |
+| C299 | Robin Hartshorne | Curves with high self-intersection on algebraic surfaces | 1969 | 代数曲面 | K（作者、题名、卷年）；PMIHES 36；https://numdam.org/volume/PMIHES_1969__36_/ |
+| C300 | Heisuke Hironaka | Normal cones in analytic Whitney stratifications | 1969 | 奇点与分层 | K（作者、题名、卷年）；PMIHES 36；https://numdam.org/volume/PMIHES_1969__36_/ |
+| C301 | Joseph Lipman | Rational singularities with applications to algebraic surfaces and unique factorization | 1969 | 有理奇点 | K（作者、题名、卷年）；PMIHES 36；https://numdam.org/volume/PMIHES_1969__36_/ |
+| C302 | Steven L. Kleiman | Geometry on grassmannians and applications to splitting bundles and smoothing cycles | 1969 | 交理论 | K（作者、题名、卷年）；PMIHES 36；https://numdam.org/volume/PMIHES_1969__36_/ |
+| C303 | Pierre Deligne | Théorie de Hodge : II | 1971 | Hodge理论 | K（作者、题名、卷年、页码）；PMIHES 40, 5–57；https://numdam.org/volume/PMIHES_1971__40_/ |
+| C304 | L. A. Coburn, R. G. Douglas | C* algebras of operators on a half-space | 1971 | 算子代数 | K（作者、题名、卷年、页码）；PMIHES 40, 59–68；https://numdam.org/volume/PMIHES_1971__40_/ |
+| C305 | Lewis A. Coburn, Ronald G. Douglas, David G. Schaeffer, Isadore M. Singer | C*-algebras of operators on a half-space, II. Index theory | 1971 | 指标理论 | K（作者、题名、卷年、页码）；PMIHES 40, 69–79；https://numdam.org/volume/PMIHES_1971__40_/ |
+| C306 | Charles W. Curtis, Nagoyashi Iwahori, Robert Kilmoyer | Hecke algebras and characters of parabolic type of finite group with (B,N)-pairs | 1971 | 有限群表示 | K（作者、题名、卷年、页码）；PMIHES 40, 81–116；https://numdam.org/volume/PMIHES_1971__40_/ |
+| C307 | Jean-Claude Tougeron | An extension of Whitney's spectral theorem | 1971 | 分析与奇点 | K（作者、题名、卷年、页码）；PMIHES 40, 139–148；https://numdam.org/volume/PMIHES_1971__40_/ |
+| C308 | Atsushi Sato, Itiro Tamura | On transverse foliations | 1981 | 叶状结构 | K（作者、题名、卷年）；PMIHES 54；https://numdam.org/volume/PMIHES_1981__54_/ |
+| C309 | Masahiro Shiota | Equivalence of differentiable mappings and analytic mappings | 1981 | 实解析几何 | K（作者、题名、卷年）；PMIHES 54；https://numdam.org/volume/PMIHES_1981__54_/ |
+| C310 | Carlos T. Simpson | Moduli of representations of the fundamental group of a smooth projective variety II | 1994 | 非阿贝尔Hodge理论 | K（作者、题名、卷年）；PMIHES 80；https://numdam.org/volume/PMIHES_1994__80_/ |
+| C311 | Jeremy Rickard | Finite group actions and étale cohomology | 1994 | 表示与上同调 | K（作者、题名、卷年）；PMIHES 80；https://numdam.org/volume/PMIHES_1994__80_/ |
+| C312 | Herwig Hauser, Gerd Müller | A rank theorem for analytic maps between power series spaces | 1994 | 解析几何 | K（作者、题名、卷年）；PMIHES 80；https://numdam.org/volume/PMIHES_1994__80_/ |
+| C313 | M. Bekka, M. Cowling, P. de La Harpe | Some groups whose reduced C*-algebra is simple | 1994 | 算子代数与群 | K（作者、题名、卷年）；PMIHES 80；https://numdam.org/volume/PMIHES_1994__80_/ |
+| C314 | François Latour | Existence de 1-formes fermées non singulières dans une classe de cohomologie de de Rham | 1994 | 微分拓扑 | K（作者、题名、卷年）；PMIHES 80；https://numdam.org/volume/PMIHES_1994__80_/ |
+| C315 | Hans Grauert | Affinoide Überdeckungen eindimensionaler affinoider Räume | 1968 | 刚性解析几何 | K（作者、题名、卷年）；PMIHES 34；https://numdam.org/volume/PMIHES_1968__34_/ |
+| C316 | Jean-Pierre Serre | Groupe de Grothendieck des schémas en groupes réductifs déployés | 1968 | 代数群与K理论 | K（作者、题名、卷年）；PMIHES 34；https://numdam.org/volume/PMIHES_1968__34_/ |
+| C317 | G. D. Mostow | Quasi-conformal mappings in n-space and the rigidity of hyperbolic space forms | 1968 | 双曲刚性 | K（作者、题名、卷年）；PMIHES 34；https://numdam.org/volume/PMIHES_1968__34_/ |
+| C318 | Graeme Segal | Classifying spaces and spectral sequences | 1968 | 代数拓扑 | K（作者、题名、卷年）；PMIHES 34；https://numdam.org/volume/PMIHES_1968__34_/ |
+| C319 | Graeme Segal | The representation-ring of a compact Lie group | 1968 | 李群表示 | K（作者、题名、卷年）；PMIHES 34；https://numdam.org/volume/PMIHES_1968__34_/ |
+| C320 | Graeme Segal | Equivariant K-theory | 1968 | 等变K理论 | K（作者、题名、卷年）；PMIHES 34；https://numdam.org/volume/PMIHES_1968__34_/ |
+| C321 | Izrail M. Gelfand, Alexander A. Kirillov | Sur les corps liés aux algèbres enveloppantes des algèbres de Lie | 1966 | 李代数与除环 | K（作者、题名、卷年）；PMIHES 31；https://numdam.org/volume/PMIHES_1966__31_/ |
+| C322 | Jacques Tits | Sur les constantes de structure et le théorème d'existence des algèbres de Lie semi-simples | 1966 | 半单李代数 | K（作者、题名、卷年）；PMIHES 31；https://numdam.org/volume/PMIHES_1966__31_/ |
+| C323 | Marvin J. Greenberg | Rational points in henselian discrete valuation rings | 1966 | 算术几何 | K（作者、题名、卷年）；PMIHES 31；https://numdam.org/volume/PMIHES_1966__31_/ |
+| C324 | Keith Burns, Ralf Spatzier | On topological Tits buildings and their classification | 1987 | 建筑理论 | K（作者、题名、卷年）；PMIHES 65；https://numdam.org/volume/PMIHES_1987__65_/ |
+| C325 | Keith Burns, Ralf Spatzier | Manifolds of nonpositive curvature and their buildings | 1987 | 非正曲率刚性 | K（作者、题名、卷年）；PMIHES 65；https://numdam.org/volume/PMIHES_1987__65_/ |
+| C326 | A. Ramanathan | Equations defining Schubert varieties and Frobenius splittings of diagonals | 1987 | 代数几何 | K（作者、题名、卷年）；PMIHES 65；https://numdam.org/volume/PMIHES_1987__65_/ |
+| C327 | J. B. Wagoner | Markov partitions and K₂ | 1987 | 动力系统与K理论 | K（作者、题名、卷年）；PMIHES 65；https://numdam.org/volume/PMIHES_1987__65_/ |
+| C328 | Gérard Laumon | Transformation de Fourier, constantes d'équations fonctionnelles et conjecture de Weil | 1987 | 算术几何 | K（作者、题名、卷年）；PMIHES 65；https://numdam.org/volume/PMIHES_1987__65_/ |
+| C329 | Robert Zimmer | Volume preserving actions of lattices in semisimple groups on compact manifolds | 1984 | 格作用刚性 | K（作者、题名、卷年）；PMIHES 59；https://numdam.org/volume/PMIHES_1984__59_/ |
+| C330 | David A. Kazhdan, S. J. Patterson | Metaplectic forms | 1984 | 自守形式 | K（作者、题名、卷年）；PMIHES 59；https://numdam.org/volume/PMIHES_1984__59_/ |
+| C331 | Charles C. Pugh | The C¹⁺ᵅ hypothesis in Pesin theory | 1984 | 光滑动力系统 | K（作者、题名、卷年）；PMIHES 59；https://numdam.org/volume/PMIHES_1984__59_/ |
+| C332 | François Ledrappier | Propriétés ergodiques des mesures de Sinaï | 1984 | 遍历理论 | K（作者、题名、卷年）；PMIHES 59；https://numdam.org/volume/PMIHES_1984__59_/ |
+| C333 | Michael R. Herman | Sur la conjugaison différentiable des difféomorphismes du cercle à des rotations | 1979 | 圆周动力系统 | K（作者、题名、卷年）；PMIHES 49；https://numdam.org/volume/PMIHES_1979__49_/ |
+| C334 | Lennart Carleson | A remark on Denjoy's inequality and Herman's theorem | 1979 | 动力系统 | K（作者、题名、卷年）；PMIHES 49；https://numdam.org/volume/PMIHES_1979__49_/ |
+
+### 已有记录证据升级
+- C072：R. P. Dilworth, A Decomposition Theorem for Partially Ordered Sets, Annals of Mathematics, Second Series 51(1), 161–166 (1950)；原刊扫描件 https://mathweb.ucsd.edu/~asuk/dilworth.pdf （JSTOR稳定入口 https://www.jstor.org/stable/1969503）。收稿1948-08-23，正式发表1950年1月。核对印刷页161–163（PDF索引1–3）的定理1.1及有限和任意有限宽偏序集证明；定理1.2及后续应用尚未逐页核查。P升级为核心定理及证明已核（限定范围）。
+- C232：Jean-Pierre Serre, Quelques applications du théorème de densité de Chebotarev, PMIHES 54 (1981)，原刊卷期目录确认作者、题名、卷年 https://numdam.org/volume/PMIHES_1981__54_/ 。P升级为K，页码与全文待核。
+
+累计334条登记，313篇范围内暂定候选，21条排除或暂缓；153篇具有范围内书目证据（含此前C025页码冲突），160篇待核。数量门槛300已达到，但书目核实、范围判断、跨期刊与年代平衡、正式评分与100+50遴选尚未完成，正式入选仍为0。不得将暂定候选数量称为已全部审定。
