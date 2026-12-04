@@ -571,3 +571,24 @@ C061原刊扫描入口直接访问失败，本轮保持待核，不将二手书�
 C013原文复核：实际查看 https://webhomes.maths.ed.ac.uk/~v1ranick/papers/viazovska1.pdf 印刷1003、1004、1008、1009页（PDF索引12、13、17、18），并检索1012页式(70)。确认命题3、4、7、8及定理4的正则化公式、特殊值及组合系数；注意式(40)左侧线性项印为正号，与式(39)、(38)和式(40)右侧的负号不一致，按直接积分取负号。原文命题7证明末尾误指式(38)，应为(58)。这些是据公式一致性指出的印刷疑点，不声称已找到正式勘误。原文构造的全部模形式变换及符号估计未独立重构。
 
 累计334条登记、313篇范围内暂定候选、21条排除或暂缓；178篇有可追溯书目证据，135篇待核。正式入选及候补均为0。
+
+
+## 2026-12-04 第十六轮：几何分析、逻辑及组合原刊证据
+
+本轮补核六项既有记录的书目字段，不新增编号；部分字段仍待核。
+
+| 编号 | 核实书目及范围 | 来源 |
+|---|---|---|
+| C055 | William Feller, The General Diffusion Operator and Positivity Preserving Semi-Groups in One Dimension, Annals of Mathematics 60(3), 417–436 (1954), DOI 10.2307/1969842；原刊卷期 | https://www.jstor.org/stable/i307271 |
+| C065 | Lars Hörmander, Hypoelliptic second order differential equations, Acta Mathematica 119, 147–171 (1967)；清华数学科学文献档案条目已核，PDF直接访问失败；按卷年登记，不将搜索片段中的印刷日期作为正式发表日 | https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203213279884044 |
+| C066 | Shing-Tung Yau, On the Ricci curvature of a compact Kähler manifold and the complex Monge-Ampère equation, I, Communications on Pure and Applied Mathematics 31(3), 339–411 (1978), DOI 10.1002/cpa.3160310304，出版者注明1978年5月 | https://onlinelibrary.wiley.com/doi/10.1002/cpa.3160310304 |
+| C067 | Robert M. Solovay, A model of set-theory in which every set of reals is Lebesgue measurable, Annals of Mathematics 92(1), 1–56 (1970), DOI 10.2307/1970696；MR026515；出版者网页题名有mdoel误植，按JSTOR卷期题名登记 | https://annals.math.princeton.edu/1970/92-1/p01 |
+| C070 | Michael O. Rabin, Decidability of second-order theories and automata on infinite trees, Transactions of the AMS (1969)；作者所属IBM研究机构档案与摘要、原刊PDF链接确认题名、期刊及年份，原刊PDF直接访问失败，卷页暂不补录；须区分1968年公告 | https://research.ibm.com/publications/decidability-of-second-order-theories-and-automata-on-infinite-trees |
+| C076 | W. T. Gowers, A New Proof of Szemerédi’s Theorem, Geometric and Functional Analysis 11, 465–588 (2001)；大学托管原刊PDF首页实际查看，目录核对高阶一致性及长等差数列各节；未核全文证明 | https://www.cs.umd.edu/~gasarch/TOPICS/vdw/sz-thm-gowers-proof.pdf |
+
+C077检索返回的PDF实际上是Bourgain的Kakeya论文而非所需的三项等差数列论文，故不升级，不将近似题名或错误链接作为证据。
+
+C013后继证明：Romik, On Viazovska's modular form inequalities, PNAS 120(43), e2304891120 (2023), DOI 10.1073/pnas.2304891120，正式书目由PubMed核对，预印本arXiv:2303.13427v1的六页全部查看。定理1的两项符号不等式与主稿所用A、B完全对应。主稿按其方法重构并用有理界代替近似Gamma常数，明确经典恒等式与本征函数构造仍属外部输入。此文暂作后继参考，不新增候选编号。
+来源：https://pubmed.ncbi.nlm.nih.gov/37851677/ ，https://arxiv.org/pdf/2303.13427 。
+
+累计334条登记、313篇范围内暂定候选、21条排除或暂缓；184篇已有至少部分可追溯书目证据、129篇待核。原刊、机构档案与完整证明的证据等级不混同。正式入选及候补均为0。
