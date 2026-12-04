@@ -865,3 +865,9 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 | 编号 | 核查内容与状态 | 入口 |
 |---|---|---|
 | C173 | Math. Z. 30 (1929),641–692，DOI 10.1007/BF01187794；学术书目核，全文入口失败。1928大会报告与Roquette研究仅索引文字，现代Sharifi第13.1–13.2节核，现代基础证明与原刊新增贡献分离。Artin 1927前作书目核，未审全文。 | https://celebratio.org/Noether_E/article/109/ ; https://doi.org/10.1007/BF01187794 ; https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1928.2/ICM1928.2.ocr.pdf ; https://www.mathi.uni-heidelberg.de/~roquette/grouprings.pdf ; https://www.math.ucla.edu/~sharifi/notes/algebra-ch13.html ; https://abhandlungen.math.uni-hamburg.de/archiv.php?vol=5 |
+
+## 第三十七轮：随机图原刊证据升级
+
+| 编号 | 核查内容与状态 | 入口 |
+|---|---|---|
+| C071 | Rényi研究所托管原刊17、19、20、23、25、27、60页图像核；定理1平衡图阈值、定理2a树分支Poisson极限、式(6)明确归于1959前作。第60页收稿1959-12-28及补记1960-05-16，保留通行年1960，档案卷年1959与确切刊行日分开。原刊其他定理未逐条核。 | https://static.renyi.hu/~p_erdos/1960-10.pdf ; https://real.mtak.hu/200959/ |
