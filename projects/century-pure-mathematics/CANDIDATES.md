@@ -672,3 +672,18 @@ C190的1939年题名与1272–1273页有后继文献线索，尚未取得原刊�
 ### 逐编号账本重算
 
 程序逐行识别候选表中第一次出现的永久编号；仅将初登K状态、其后附URL的独立核查表行、以及第九与十一轮明确核查的六条带URL编号说明纳入证据集合。重复出现的编号取集合并集，未完成核查的普通叙述不自动计入。历史第20轮结果：334个登记编号，206个有可追溯核查账目，其中C205属于资格暂缓，范围内205个，与上轮累计一致。本轮新增C185、C186、C187、C188、C191五个证据编号；C192已在集合中。故总账目211个，范围内210个，按原资格暂缓口径为312篇范围内暂定候选、22条排除或暂缓、102篇待核。此为复现历史账目状态而非重新验证211篇一手来源。初期六项排除/暂缓未逐编号写成完整独立清单，资格清单仍需补审；现不擅自恢复任何资格。
+
+
+## 2026-12-04 第二十二轮：奇异积分及数论五项书目与赋范环原文核查
+
+| 编号 | 核实字段及证据范围 | 来源 |
+|---|---|---|
+| C061 | A. P. Calderón, A. Zygmund, On the Existence of Certain Singular Integrals, Acta Mathematica 88, 85–139 (1952), DOI 10.1007/BF02392130。原刊首页截图及电子正文实际取得，导言从Hilbert变换的主值及M. Riesz不等式出发；卷页与清华原刊档案、作者文献目录核对。未逐页核全证明。 | https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/5763-11511_2006_Article_BF02392130.pdf ; https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203135725155763 ; https://celebratio.org/Zygmund_A/article/461/ |
+| C135 | A. Baker, Linear forms in the logarithms of algebraic numbers, Mathematika 13(2), 204–216 (1966), DOI 10.1112/S0025579300003971。Cambridge正式条目标为研究论文；导言说明Gelfond–Schneider先行定理及有效估计问题。系列其他分篇不混入本篇，原文证明未取得。 | https://www.cambridge.org/core/journals/mathematika/article/abs/linear-forms-in-the-logarithms-of-algebraic-numbers/55674A9E93007ADD34DCEDC12EA4FB4D |
+| C138 | Jean Bourgain, Alex Gamburd, Peter Sarnak, Affine linear sieve, expanders, and sum-product, Inventiones mathematicae 179, 559–644 (2010), DOI 10.1007/s00222-009-0225-3。原刊559页截图核实书目、2008-09-29收稿、2009-10-30接受、2009-11-26上线；按正式卷年2010计。摘要明确轨道筛法及Zariski闭包为SL2时的扩张论证；不推广到所有群。 | https://www.ias.edu/sites/default/files/math/Bourgain_Gamburd_Sarnak_Affine.pdf |
+| C143 | Jean-Pierre Serre, Sur les représentations modulaires de degré 2 de Gal(Qbar/Q), Duke Mathematical Journal 54(1), 179–230 (1987)。法兰西学院原刊179页截图确认收稿1986-12-05、1973年猜想及本篇对水平、权、特征的精确化；完整页码由作者机构目录支持。主要模性命题在原文是猜想而非已证结果。暂保留原编号及范围计数，但标记原创资格须专审：逐项核查独立已证定理后方可正式遴选，不能仅凭猜想历史地位入选。 | https://www.college-de-france.fr/media/jean-pierre-serre/UPL5835292064138487263_Serre_Repr.modulaires_Galois.pdf ; https://www.college-de-france.fr/sites/default/files/media/document/2025-05/Jean-Pierre-Serre_Articles-scientifiques_1.pdf |
+| C144 | Christophe Breuil, Brian Conrad, Fred Diamond, Richard Taylor, On the modularity of elliptic curves over Q: wild 3-adic exercises, JAMS 14(4), 843–939 (2001), DOI 10.1090/S0894-0347-01-00370-8。Mathdoc与作者机构书目支持正式卷页；Stanford作者排印稿首页截图确认定理A为有理数域所有椭圆曲线的模性，定理B为指定不可约连续模5表示的模性，明确承接Wiles及Taylor–Wiles。排印稿页码1不冒充原刊843页，全文证明未核。 | https://geodesic.mathdoc.fr/articles/10.1090/S0894-0347-01-00370-8/ ; https://math.stanford.edu/~conrad/papers/tswfinal.pdf |
+
+C050原文证据升级（不重复计数）：Math-Net原刊电子文本 https://m.mathnet.ru/links/5859c2d2068246d3745190d78f831cf0/sm6046.pdf ，核对§3定理3（Mazur先行结果）、§4定理4–6、§5定理7及字符性质、§6定理8与8'、§7定理9。印刷第8–12页。截图接口重定向回书目页面，未完成逐页视觉核查；现代证明不冒称全文复原。
+
+累计334个登记编号，按既有资格口径312篇范围内暂定候选、22条排除或暂缓。新增五个书目证据编号，总证据账目216个，范围内215个，97篇待核。C143新增原创资格警示，尚未完成资格审查，不等同最终合格。正式入选及候补仍为0。
