@@ -761,3 +761,10 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 | C049 | JSTOR原刊卷期及学术书目核：Mathematics Magazine 21(4), 167–184、21(5), 237–254 (1948)，两部分；须审分别贡献及与1937年原论文的关系，当前不拆出新编号或认定独立原创资格。 | https://www.jstor.org/stable/i351873 ; https://www.jstor.org/stable/i351874 ; https://celebratio.org/Stone_MH/article/377/ |
 | C101 | Whitehead, Combinatorial homotopy. I, Bull. Amer. Math. Soc. 55 (1949), 213–245；MR0030759，机构书目核，未审原文。 | https://kerodon.net/bibliography/MR30759 ; https://mathscinet.ams.org/mathscinet/2006/mathscinet/mrcit/individual.html?mrauthid=206849 |
 | C103 | Cartan, Idéaux et modules de fonctions analytiques de variables complexes, Bull. Soc. Math. France 78 (1950), 29–64，DOI 10.24033/bsmf.1409；Numdam书目核，未审原文。 | https://archive.numdam.org/articles/10.24033/bsmf.1409/ |
+
+## 第二十八轮：范畴论与算子代数原刊证据复核（2026-12-04）
+
+| 编号 | 证据升级 | 核查入口 |
+|---|---|---|
+| C021 | 原刊232、248、249页三幅扫描实际核查；导言双对偶，§7自然变换式(7.1)、(7.2)、定理7.1逐变量自然性。未核其余各节全部证明。 | https://people.math.osu.edu/cogdell.1/6112-Eilenberg%26MacLane-www.pdf |
+| C051 | MathNet书目确认，原刊第198页可检索定理文字确认等距保星算子表示；PDF打开重定向书目，未完成视觉核验和公理全集逐项核对。1994年纪念论文集重印为独立影响线索。 | https://www.mathnet.ru/eng/sm6155 ; https://doi.org/10.1090/conm/167 |
