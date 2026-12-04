@@ -687,3 +687,18 @@ C190的1939年题名与1272–1273页有后继文献线索，尚未取得原刊�
 C050原文证据升级（不重复计数）：Math-Net原刊电子文本 https://m.mathnet.ru/links/5859c2d2068246d3745190d78f831cf0/sm6046.pdf ，核对§3定理3（Mazur先行结果）、§4定理4–6、§5定理7及字符性质、§6定理8与8'、§7定理9。印刷第8–12页。截图接口重定向回书目页面，未完成逐页视觉核查；现代证明不冒称全文复原。
 
 累计334个登记编号，按既有资格口径312篇范围内暂定候选、22条排除或暂缓。新增五个书目证据编号，总证据账目216个，范围内215个，97篇待核。C143新增原创资格警示，尚未完成资格审查，不等同最终合格。正式入选及候补仍为0。
+
+
+## 2026-12-04 第二十三轮：概率、逻辑与分析文献补核
+
+| 编号 | 已核字段及证据边界 | 来源 |
+|---|---|---|
+| C018 | A. N. Kolmogorov, Sulla determinazione empirica di una legge di distribuzione, 1933, Giornale dell'Istituto Italiano degli Attuari 4；CiNii条目列83–91页，另有条目列89–91页，暂保留页码差异，未取得原刊。不把二手索引当作证明核查。 | https://cir.nii.ac.jp/crid/1571135650766370304 ; https://cir.nii.ac.jp/crid/1572824501049496320 |
+| C019 | Alonzo Church, An Unsolvable Problem of Elementary Number Theory, American Journal of Mathematics 58(2), 345–363 (1936), DOI 10.2307/2371045。大学托管JSTOR封页及原刊第345–346页截图已核，导言与第2节脚注区分有效可计算性定义及Church、Kleene、Herbrand、Gödel等人的贡献；未核完整不可解性证明。 | https://www.ics.uci.edu/~lopes/teaching/inf212W12/readings/church.pdf ; https://plato.stanford.edu/archives/spr2024/entries/church-turing/ |
+| C060 | Ennio De Giorgi, Sulla differenziabilità e l’analiticità delle estremali degli integrali multipli regolari, Mem. Accad. Sci. Torino, Cl. Sci. Fis. Mat. Nat. (3), 3 (1957), 25–43。Math-Net俄译本条目列出原刊字段；1957与俄译本1960分开，原刊证明未核。 | https://www.mathnet.ru/php/archive.phtml?jrnid=mat&option_lang=eng&paperid=161&wshow=paper |
+| C071 | P. Erdős, A. Rényi, On the Evolution of Random Graphs, Publications of the Mathematical Institute of the Hungarian Academy of Sciences 5(1–2), 17–61。匈牙利科学院档案列1959，通行引文常列1960；暂保留1960并记录卷年冲突，待原刊封面核准。Stanford同题5页文本印刷页码343起，非17–61页原刊，不混同。 | https://real.mtak.hu/200959/ ; https://snap.stanford.edu/class/cs224w-readings/erdos60random.pdf |
+| C189 | R. Salem, A. Zygmund, On Lacunary Trigonometric Series, PNAS 33(11), 333–338 (1947), DOI 10.1073/pnas.33.11.333；PubMed与PMC索引核实；续篇II为34(2),54–62 (1948), DOI 10.1073/pnas.34.2.54，不合并为同一原刊，暂不另增编号。全文访问遇验证页。 | https://pubmed.ncbi.nlm.nih.gov/16588761/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC1062915/ |
+
+C122仍仅取得既有二手书目，DOI打开失败，未升级。C190仍待可靠原刊条目。C061本次尝试重新打开清华原刊PDF失败，Project Euclid仅返回iframe；此前账目中的原刊证据保留，本轮没有新增逐页验证。新章仅作平滑奇核的现代证明，区分一般原文定理和现代算子版本。
+
+按既有账目口径，334条登记、312篇范围内暂定候选、22条排除或暂缓；新增5个至少部分书目证据编号，总证据221个（含暂缓项），范围内220个，92篇待核。资格与重复论文实体尚需独立审计，不能把编号数当作最终合格篇数。
