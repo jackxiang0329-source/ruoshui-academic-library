@@ -702,3 +702,20 @@ C050原文证据升级（不重复计数）：Math-Net原刊电子文本 https:/
 C122仍仅取得既有二手书目，DOI打开失败，未升级。C190仍待可靠原刊条目。C061本次尝试重新打开清华原刊PDF失败，Project Euclid仅返回iframe；此前账目中的原刊证据保留，本轮没有新增逐页验证。新章仅作平滑奇核的现代证明，区分一般原文定理和现代算子版本。
 
 按既有账目口径，334条登记、312篇范围内暂定候选、22条排除或暂缓；新增5个至少部分书目证据编号，总证据221个（含暂缓项），范围内220个，92篇待核。资格与重复论文实体尚需独立审计，不能把编号数当作最终合格篇数。
+
+
+## 2026-12-04 第二十四轮：几何测度论与概率七项书目核查
+
+| 编号 | 核实字段及证据边界 | 来源 |
+|---|---|---|
+| C193 | E. Bombieri, E. De Giorgi, E. Giusti, Minimal cones and the Bernstein problem, Inventiones mathematicae 7, 243–268 (1969), DOI 10.1007/BF01404309；Springer正式条目注明1969年9月。原刊全文受限；2012年综述说明其反例涉及高维整图，未据综述复原证明。 | https://link.springer.com/article/10.1007/BF01404309 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3344995/ |
+| C194 | F. J. Almgren Jr., Existence and regularity almost everywhere of solutions to elliptic variational problems with constraints, Memoirs of the AMS 4(165), viii+199 (1976), DOI 10.1090/memo/0165；CiNii馆藏与AMS后继论文参考文献、MaRDI条目支持书目。AMS原书入口失败。该成果为研究专刊，须核定独立原创论文属性及总提示词的文献类型条件，不因篇幅或书目形态直接认定合格。 | https://ci.nii.ac.jp/ncid/BA3903325X ; https://doi.org/10.1090/tran/6995 ; https://portal.mardi4nfdi.de/wiki/Existence_and_regularity_almost_everywhere_of_solutions_to_elliptic_variational_problems_with_constraints_%28scientific_article%3B_zbMATH_DE_number_3512889%29 |
+| C195 | A. S. Besicovitch, On the fundamental geometrical properties of linearly measurable plane sets of points, Mathematische Annalen 98, 422–464 (1928)。Cambridge后继原刊引文、St Andrews数学史书目与EBSCO卷索引支持字段；早期引文也列1927，暂记录差异，尚未获得原刊。与1938年第二篇、1939年第三篇及1928年Bull. AMS近题短文区分。 | https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/abs/on-the-projection-of-irregular-linearly-measurable-plane-sets-of-points/175F79587274E7A789827D91120AB3A8 ; https://mathshistory.st-andrews.ac.uk/DSB/besicovitch.pdf |
+| C196 | Paul Lévy, Sur certains processus stochastiques homogènes, Compositio Mathematica 7, 283–339。Numdam正式卷档案列1940，作者1954年布朗运动专论参考文献列1939；保留原暂录1939及档案1940差异，待原刊封面核准。未核证明。 | https://numdam.org/item/CM_1940__7__283_0/ ; https://www.numdam.org/issues/MSM_1954__126__1_0/ |
+| C197 | W. Doeblin（原刊档案作Doblin）, Éléments d'une théorie générale des chaînes simples constantes de Markoff, Annales scientifiques de l'École Normale Supérieure, série 3, 57, 61–111 (1940), DOI 10.24033/asens.883；Numdam卷索引、原刊PDF检索及后继期刊引文支持字段。条目直接打开失败，未逐页审证明。 | https://archive.numdam.org/articles/10.24033/asens.883/ ; https://numdam.org/volume/ASENS_1940_3_57_/ ; https://doi.org/10.1007/bf00539432 |
+| C198 | J. L. Doob, Semimartingales and Subharmonic Functions, Transactions of the AMS 77(1), 86–121 (1954), DOI 10.2307/1990680；JSTOR原刊卷期及作者完整文献目录核对。原文未取得，不用现代半鞅术语无条件解释1954年原文。 | https://www.jstor.org/stable/i308325 ; https://celebratio.org/Doob_JL/article/741/ |
+| C199 | T. E. Harris, The existence of stationary measures for certain Markov processes, Proceedings of the Third Berkeley Symposium on Mathematical Statistics and Probability, vol. 2, 113–124 (1956)；Berkeley原刊电子正文可读，印刷113–115页及定理1文字确认可数生成的σ代数及条件C下存在唯一至正比例的σ有限平稳测度，不要求总质量为1。截图接口失败，未逐页视觉复核；Math-Net译本档案核实原刊卷页，1960俄译与1956原刊分开。会议论文独立原创性尚待进一步逐项审查。 | https://digicoll.lib.berkeley.edu/nanna/record/112840/files/math_s3_v2_article-08.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0 ; https://www.mathnet.ru/php/archive.phtml?jrnid=mat&option_lang=eng&paperid=125&wshow=paper |
+
+C061深化：当前主稿已在原光滑奇核基础上完成最大截断弱型端点、L1主值与一般实值C1零均值核的现代证明；后继Grafakos 2003年论文出版者摘要可确认最大截断的一般化研究，https://www.impan.pl/en/publishing-house/journals-and-series/colloquium-mathematicum/all/96/2/87576/estimates-for-maximal-singular-integrals 。不据摘要断言更一般定理已独立证明，也不将现代Cotlar型方法全部归给1952年原刊。本轮未重新取得C061原刊全文。
+
+按既有资格口径，334条登记、312篇范围内暂定候选、22条排除或暂缓；新增7个书目证据编号，总证据228个（含暂缓项），范围内227个，85篇待核。C194、C199等资格仍待专审，C195、C196卷年差异不强行抹平。正式入选及候补均为0。
