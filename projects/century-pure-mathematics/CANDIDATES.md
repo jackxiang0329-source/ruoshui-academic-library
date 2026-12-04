@@ -371,3 +371,70 @@ K仅表示实际查阅出版者书目，非全文核查。P条目为暂录，作
 - C192：Herbert Federer, Wendell H. Fleming, Normal and Integral Currents，Annals 72(3), 1960，JSTOR 原刊卷期档案确认作者、题名与出版年卷期；页码暂未核。https://www.jstor.org/stable/i307306
 
 本轮新增40条登记，35篇范围内暂定候选，5条暂缓；新增19篇书目证据，其中1篇（C205）不计范围内候选的已核数量。累计240条登记，21条排除或暂缓，219篇范围内暂定候选（64篇具有书目证据，155篇待核）。正式入选0。候选数量不等于学术遴选完成量。
+
+
+## 2026-12-04 第十轮：第七批候选（C241—C294）
+
+本轮实际查阅 Annals 第189卷（2019）、188卷（2018）、186卷（2017）出版者档案，排除勘误及编辑声明、既有C081，不将算法方向的两源提取器论文自动计入纯数学候选。新增47篇有原刊目录证据的原创论文，题名中的数学符号暂用纯文本，尚未逐篇核全文、发表日及DOI。另录7篇早期待核线索，作者题名年份须逐项复核。已对现有候选题名作规范化重复检查；同系列不同分篇保留独立编号，正式遴选时须审查独立贡献。近年Annals集中登记不等于最终名单倾向，后续应补强早期、多刊种及学科覆盖。
+
+| 编号 | 作者 | 原始题名 | 年份 | 领域 | 状态与证据 |
+|---|---|---|---:|---|---|
+| C241 | Oliver Röndigs, Markus Spitzweck, Paul Arne Ostvær | The first stable homotopy groups of motivic spheres | 2019 | 动机同伦 | K；Annals 189(1), 1–74；https://annals.math.princeton.edu/2019/189 |
+| C242 | Hugo Duminil-Copin, Aran Raoufi, Vincent Tassion | Sharp phase transition for the random-cluster and Potts models via decision trees | 2019 | 概率与相变 | K；Annals 189(1), 75–99；https://annals.math.princeton.edu/2019/189 |
+| C243 | Tristan Buckmaster, Vlad Vicol | Nonuniqueness of weak solutions to the Navier-Stokes equation | 2019 | PDE弱解非唯一性 | K；Annals 189(1), 101–144；https://annals.math.princeton.edu/2019/189 |
+| C244 | Ilya Khayutin | Joint equidistribution of CM points | 2019 | 算术动力系统 | K；Annals 189(1), 145–276；https://annals.math.princeton.edu/2019/189 |
+| C245 | Konstantin Matveev | Macdonald-positive specializations of the algebra of symmetric functions: Proof of the Kerov conjecture | 2019 | 代数组合 | K；Annals 189(1), 277–316；https://annals.math.princeton.edu/2019/189 |
+| C246 | Pablo Shmerkin | On Furstenberg’s intersection conjecture, self-similar measures, and the L^q norms of convolutions | 2019 | 分形几何 | K；Annals 189(2), 319–391；https://annals.math.princeton.edu/2019/189 |
+| C247 | Zhiwei Yun, Wei Zhang | Shtukas and the Taylor expansion of L-functions (II) | 2019 | 算术几何 | K；Annals 189(2), 393–526；https://annals.math.princeton.edu/2019/189 |
+| C248 | Ziyang Gao, Philipp Habegger | Heights in families of abelian varieties and the Geometric Bogomolov Conjecture | 2019 | 算术几何 | K；Annals 189(2), 527–604；https://annals.math.princeton.edu/2019/189 |
+| C249 | Joel Moreira, Florian K. Richter, Donald Robertson | A proof of a sumset conjecture of Erdős | 2019 | 组合数论 | K；Annals 189(2), 605–652；https://annals.math.princeton.edu/2019/189 |
+| C250 | Meng Wu | A proof of Furstenberg’s conjecture on the intersections of ×p- and ×q-invariant sets | 2019 | 分形动力系统 | K；Annals 189(3), 707–751；https://annals.math.princeton.edu/2019/189 |
+| C251 | Nalini Anantharaman, Mostafa Sabri | Quantum ergodicity on graphs: From spectral to spatial delocalization | 2019 | 谱理论 | K；Annals 189(3), 753–835；https://annals.math.princeton.edu/2019/189 |
+| C252 | Xiumin Du, Ruixiang Zhang | Sharp L² estimates of the Schrödinger maximal function in higher dimensions | 2019 | 调和分析 | K；Annals 189(3), 837–861；https://annals.math.princeton.edu/2019/189 |
+| C253 | Eden Prywes | A bound on the cohomology of quasiregularly elliptic manifolds | 2019 | 几何分析 | K；Annals 189(3), 863–883；https://annals.math.princeton.edu/2019/189 |
+| C254 | Jennifer S. Balakrishnan, Netan Dogra, J. Steffen Müller, Jan Tuitman, Jan Vonk | Explicit Chabauty–Kim for the split Cartan modular curve of level 13 | 2019 | 丢番图几何 | K；Annals 189(3), 885–944；https://annals.math.princeton.edu/2019/189 |
+| C255 | Ngaiming Mok, Jonathan Pila, Jacob Tsimerman | Ax-Schanuel for Shimura varieties | 2019 | 算术几何与模型论 | K；Annals 189(3), 945–978；https://annals.math.princeton.edu/2019/189 |
+| C256 | Jun-Muk Hwang | An application of Cartan’s equivalence method to Hirschowitz’s conjecture on the formal principle | 2019 | 复几何 | K；Annals 189(3), 979–1000；https://annals.math.princeton.edu/2019/189 |
+| C257 | Péter P. Varjú | On the dimension of Bernoulli convolutions for all transcendental parameters | 2019 | 分形测度 | K；Annals 189(3), 1001–1011；https://annals.math.princeton.edu/2019/189 |
+| C258 | Steven Frankel | Coarse hyperbolicity and closed orbits for quasigeodesic flows | 2018 | 动力系统 | K；Annals 188(1), 1–48；https://annals.math.princeton.edu/2018/188 |
+| C259 | Paul Balister, Béla Bollobás, Robert Morris | The sharp threshold for making squares | 2018 | 概率组合 | K；Annals 188(1), 49–143；https://annals.math.princeton.edu/2018/188 |
+| C260 | Carlos Gustavo Moreira | Geometric properties of the Markov and Lagrange spectra | 2018 | 丢番图逼近 | K；Annals 188(1), 145–170；https://annals.math.princeton.edu/2018/188 |
+| C261 | Assaf Naor, Robert Young | Vertical perimeter versus horizontal perimeter | 2018 | 度量几何 | K；Annals 188(1), 171–279；https://annals.math.princeton.edu/2018/188 |
+| C262 | Alex Eskin, Simion Filip, Alex Wright | The algebraic hull of the Kontsevich–Zorich cocycle | 2018 | 动力系统 | K；Annals 188(1), 281–313；https://annals.math.princeton.edu/2018/188 |
+| C263 | Vadim Kaloshin, Alfonso Sorrentino | On the local Birkhoff conjecture for convex billiards | 2018 | 动力系统 | K；Annals 188(1), 315–380；https://annals.math.princeton.edu/2018/188 |
+| C264 | Anton Evseev, Alexander Kleshchev | Blocks of symmetric groups, semicuspidal KLR algebras and zigzag Schur-Weyl duality | 2018 | 表示论 | K；Annals 188(2), 453–512；https://annals.math.princeton.edu/2018/188 |
+| C265 | Tyler Lawson | Secondary power operations and the Brown–Peterson spectrum at the prime 2 | 2018 | 稳定同伦 | K；Annals 188(2), 513–576；https://annals.math.princeton.edu/2018/188 |
+| C266 | Didier Bresch, Pierre-Emmanuel Jabin | Global existence of weak solutions for compressible Navier–Stokes equations: Thermodynamically unstable pressure and anisotropic viscous stress tensor | 2018 | PDE | K；Annals 188(2), 577–684；https://annals.math.princeton.edu/2018/188 |
+| C267 | Penka Georgieva, Aleksey Zinger | Real Gromov-Witten theory in all genera and real enumerative geometry: Construction | 2018 | 辛几何 | K；Annals 188(3), 685–752；https://annals.math.princeton.edu/2018/188 |
+| C268 | Richard H. Bamler | Convergence of Ricci flows with bounded scalar curvature | 2018 | 几何分析 | K；Annals 188(3), 753–831；https://annals.math.princeton.edu/2018/188 |
+| C269 | Samit Dasgupta, Mahesh Kakde, Kevin Ventullo | On the Gross–Stark Conjecture | 2018 | 代数数论 | K；Annals 188(3), 833–870；https://annals.math.princeton.edu/2018/188 |
+| C270 | Philip Isett | A proof of Onsager’s conjecture | 2018 | PDE与流体 | K；Annals 188(3), 871–963；https://annals.math.princeton.edu/2018/188 |
+| C271 | Wee Teck Gan, Atsushi Ichino | The Shimura–Waldspurger correspondence for Mp₂ₙ | 2018 | 表示论 | K；Annals 188(3), 965–1016；https://annals.math.princeton.edu/2018/188 |
+| C272 | Lionel Levine, Wesley Pegden, Charles K. Smart | The Apollonian structure of integer superharmonic matrices | 2017 | 离散PDE | K；Annals 186(1), 1–67；https://annals.math.princeton.edu/2017/186 |
+| C273 | Bruno Klingler | Chern’s conjecture for special affine manifolds | 2017 | 微分几何 | K；Annals 186(1), 69–95；https://annals.math.princeton.edu/2017/186 |
+| C274 | Michael Temkin | Tame distillation and desingularization by p-alterations | 2017 | 代数几何 | K；Annals 186(1), 97–126；https://annals.math.princeton.edu/2017/186 |
+| C275 | Søren Galatius, Oscar Randal-Williams | Homological stability for moduli spaces of high dimensional manifolds. II | 2017 | 代数拓扑 | K；Annals 186(1), 127–204；https://annals.math.princeton.edu/2017/186 |
+| C276 | Anna Cadoret, Chun-Yin Hui, Akio Tamagawa | Geometric monodromy — semisimplicity and maximality | 2017 | 算术几何 | K；Annals 186(1), 205–236；https://annals.math.princeton.edu/2017/186 |
+| C277 | Gal Binyamini, Dmitry Novikov | Wilkie’s conjecture for restricted elementary functions | 2017 | 模型论 | K；Annals 186(1), 237–275；https://annals.math.princeton.edu/2017/186 |
+| C278 | Jacopo De Simoi, Vadim Kaloshin, Qiaoling Wei | Dynamical spectral rigidity among Z₂-symmetric strictly convex domains close to a circle (Appendix B coauthored with H. Hezari) | 2017 | 动力系统 | K；Annals 186(1), 277–314；https://annals.math.princeton.edu/2017/186 |
+| C279 | Gabriel Dospinescu, Arthur-César Le Bras | Revêtements du demi-plan de Drinfeld et correspondance de Langlands p-adique | 2017 | p进Langlands | K；Annals 186(2), 321–411；https://annals.math.princeton.edu/2017/186 |
+| C280 | Emmanuel Kowalski, Philippe Michel, Will Sawin | Bilinear forms with Kloosterman sums and applications | 2017 | 解析数论 | K；Annals 186(2), 413–500；https://annals.math.princeton.edu/2017/186 |
+| C281 | Guozhen Wang, Zhouli Xu | The triviality of the 61-stem in the stable homotopy groups of spheres | 2017 | 稳定同伦 | K；Annals 186(2), 501–580；https://annals.math.princeton.edu/2017/186 |
+| C282 | Andrew S. Marks, Spencer T. Unger | Borel circle squaring | 2017 | 描述集合论 | K；Annals 186(2), 581–605；https://annals.math.princeton.edu/2017/186 |
+| C283 | Xiumin Du, Larry Guth, Xiaochun Li | A sharp Schrödinger maximal estimate in R² | 2017 | 调和分析 | K；Annals 186(2), 607–640；https://annals.math.princeton.edu/2017/186 |
+| C284 | Mark E. Walker | Total Betti numbers of modules of finite projective dimension | 2017 | 交换代数 | K；Annals 186(2), 641–646；https://annals.math.princeton.edu/2017/186 |
+| C285 | Ana Caraiani, Peter Scholze | On the generic part of the cohomology of compact unitary Shimura varieties | 2017 | 算术几何 | K；Annals 186(3), 649–766；https://annals.math.princeton.edu/2017/186 |
+| C286 | Zhiwei Yun, Wei Zhang | Shtukas and the Taylor expansion of L-functions | 2017 | 算术几何 | K；Annals 186(3), 767–911；https://annals.math.princeton.edu/2017/186 |
+| C287 | Aaron Brown, Federico Rodriguez Hertz, Zhiren Wang | Global smooth and topological rigidity of hyperbolic lattice actions | 2017 | 刚性 | K；Annals 186(3), 913–972；https://annals.math.princeton.edu/2017/186 |
+| C288 | Kurt Gödel | Die Vollständigkeit der Axiome des logischen Funktionenkalküls | 1930 | 数理逻辑；完备性 | P |
+| C289 | A. A. Markov | On the impossibility of certain algorithms in the theory of associative systems | 1947 | 可计算性；原俄文题名和版本待核 | P |
+| C290 | G. Birkhoff | On the combination of topologies | 1936 | 格论 | P |
+| C291 | O. Ore | On the foundation of abstract algebra. I | 1933 | 抽象代数 | P |
+| C292 | O. Schreier | Die Untergruppen der freien Gruppen | 1927 | 组合群论 | P |
+| C293 | H. Hopf | Über die Topologie der Gruppen-Mannigfaltigkeiten und ihrer Verallgemeinerungen | 1941 | 代数拓扑 | P |
+| C294 | J. H. C. Whitehead | On the homotopy type of ANR's | 1948 | 同伦论 | P |
+
+### C124 原文定理核查升级
+已取得MIT托管的Pacific Journal of Mathematics原刊扫描件：https://people.csail.mit.edu/carroll/probSem/Documents/Tarski.pdf 。实际核查印刷页286–289（PDF索引1–4）的定理1、定理2及证明，确认完备格、保序自映射、共同不动点及交换条件；原文第286页脚注还区分1927年Knaster与Tarski的幂集版本和1939年一般格结论。状态从书目证据升级为原文核心定理与证明已核（仅定理1–2，不代表全文其他应用已核），已核书目计数不重复增加。
+
+累计294条登记、273篇范围内暂定候选、21条排除或暂缓；111篇有范围内书目证据，162篇待核。正式入选0，尚未完成学科平衡与评分。
