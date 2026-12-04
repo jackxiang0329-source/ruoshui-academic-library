@@ -315,3 +315,59 @@ K仅表示实际查阅出版者书目，非全文核查。P条目为暂录，作
 | C156 | Daniel Quillen, On the cohomology and K-theory of the general linear groups over a finite field, Annals 96(3), 552–586 (1972), DOI 10.2307/1970825 | https://annals.math.princeton.edu/1972/96-3/p07 |
 
 累计200条登记，16条排除或暂缓，184篇范围内暂定候选：46篇具有可追溯书目证据（含C025页码冲突），138篇待核。正式入选0篇。本轮新增39篇范围内暂定候选，新增16篇书目证据（12篇新候选、4篇旧候选）。新增待核条目不能视为已验证真实题名或正式入选，后续必须复审。
+
+
+## 2026-12-04 第九轮：第六批候选（C201—C240）及证据复核
+
+本轮访问 Annals 2025年第202卷、第201卷第2期的出版者目录，登记15篇原创论文的作者、题名、年份、卷期与页码；不计第202卷撤稿声明。C205的纯数学范围暂缓，其他14篇暂纳候选。C216—C240为待核线索，C222、C233、C237、C240暂缓（出版类型或学科边界），其余21篇暂纳候选。未读全文，研究意义为编者初评。
+
+| 编号 | 作者 | 原题名 | 年份 | 学科与初步理由 | 状态与证据 |
+|---|---|---|---:|---|---|
+| C201 | Guido Kings, Johannes Sprang | Eisenstein–Kronecker classes, integrality of critical values of Hecke L-functions and p-adic interpolation | 2025 | 算术几何 | K；Annals 202(1), 1–109；https://annals.math.princeton.edu/2025/202/ |
+| C202 | Christopher J. Bishop | Weil-Petersson curves, β-numbers, and minimal surfaces | 2025 | 复分析与几何 | K；Annals 202(1), 111–188；https://annals.math.princeton.edu/2025/202/ |
+| C203 | Lei Yang | Effective version of Ratner’s equidistribution theorem for SL(3,R) | 2025 | 齐性动力系统 | K；Annals 202(1), 189–264；https://annals.math.princeton.edu/2025/202/ |
+| C204 | Alex Cohen | Fractal uncertainty in higher dimensions | 2025 | 调和分析 | K；Annals 202(1), 265–307；https://annals.math.princeton.edu/2025/202/ |
+| C205 | Mihalis Dafermos, Jonathan Luk | The interior of dynamical vacuum black holes I: The C⁰-stability of the Kerr Cauchy horizon | 2025 | 几何PDE；纯数学范围待审 | K；Annals 202(2), 309–630；https://annals.math.princeton.edu/2025/202/ |
+| C206 | Tian-Wen Luo, Pin Yu | On the stability of multi-dimensional rarefaction waves I: the energy estimates | 2025 | PDE；能量估计 | K；Annals 202(2), 631–752；https://annals.math.princeton.edu/2025/202/ |
+| C207 | Tian-Wen Luo, Pin Yu | On the stability of multi-dimensional rarefaction waves II: existence of solutions and applications to the Riemann problem | 2025 | PDE；存在性 | K；Annals 202(2), 753–855；https://annals.math.princeton.edu/2025/202/ |
+| C208 | Brian Lawrence, Will Sawin | The Shafarevich conjecture for hypersurfaces in abelian varieties | 2025 | 算术几何 | K；Annals 202(3), 857–1000；https://annals.math.princeton.edu/2025/202/ |
+| C209 | Syu Kato | Loop structure on equivariant K-theory of semi-infinite flag manifolds | 2025 | 表示论与K理论 | K；Annals 202(3), 1001–1075；https://annals.math.princeton.edu/2025/202/ |
+| C210 | Mark Kisin, Rong Zhou | Independence of ℓ for Frobenius conjugacy classes attached to abelian varieties | 2025 | 算术几何 | K；Annals 202(3), 1077–1156；https://annals.math.princeton.edu/2025/202/ |
+| C211 | Manjul Bhargava | Galois groups of random integer polynomials and van der Waerden’s Conjecture | 2025 | 算术统计 | K；Annals 201(2), 339–377；https://annals.math.princeton.edu/2025/201-2 |
+| C212 | Lucas Ruhstorfer | The Alperin–McKay and Brauer’s height zero conjecture for the prime 2 | 2025 | 有限群表示论 | K；Annals 201(2), 379–457；https://annals.math.princeton.edu/2025/201-2 |
+| C213 | Susanna Heikkilä, Pekka Pankka | De Rham algebras of closed quasiregularly elliptic manifolds are Euclidean | 2025 | 几何分析 | K；Annals 201(2), 459–488；https://annals.math.princeton.edu/2025/201-2 |
+| C214 | Ravi Shankar, Yu Yuan | Hessian estimates for the sigma-2 equation in dimension four | 2025 | 非线性PDE | K；Annals 201(2), 489–513；https://annals.math.princeton.edu/2025/201-2 |
+| C215 | W. T. Gowers, Ben Green, Freddie Manners, Terence Tao | On a conjecture of Marton | 2025 | 加法组合；特征2的多项式Freiman–Ruzsa猜想 | K；Annals 201(2), 515–549；https://annals.math.princeton.edu/2025/201-2 |
+| C216 | J. F. Nash | Real algebraic manifolds | 1952 | 实代数几何 | P |
+| C217 | J. W. Milnor | A note on curvature and fundamental group | 1968 | 黎曼几何 | P |
+| C218 | J. Cheeger | Finiteness theorems for Riemannian manifolds | 1970 | 黎曼几何 | P |
+| C219 | M. Berger | Sur les groupes d’holonomie homogène de variétés à connexion affine et des variétés riemanniennes | 1955 | 微分几何 | P |
+| C220 | R. Bott | Nondegenerate critical manifolds | 1954 | Morse理论 | P |
+| C221 | J. M. Boardman | Singularities of differentiable maps | 1967 | 微分拓扑 | P |
+| C222 | M. F. Atiyah, F. Hirzebruch | Vector bundles and homogeneous spaces | 1961 | 拓扑K理论；论文集类型待核 | P |
+| C223 | D. Sullivan | Infinitesimal computations in topology | 1977 | 有理同伦 | P |
+| C224 | A. Borel | Sur la cohomologie des espaces fibrés principaux et des espaces homogènes de groupes de Lie compacts | 1953 | 代数拓扑 | P |
+| C225 | J. Milnor | Construction of universal bundles, I | 1956 | 代数拓扑 | P |
+| C226 | D. Mumford | Pathologies of modular algebraic surfaces | 1961 | 代数几何 | P |
+| C227 | M. Artin | Some numerical criteria for contractability of curves on algebraic surfaces | 1962 | 代数几何 | P |
+| C228 | A. Grothendieck | On the de Rham cohomology of algebraic varieties | 1966 | 代数几何 | P |
+| C229 | P. Griffiths | Periods of integrals on algebraic manifolds, I | 1968 | Hodge理论 | P |
+| C230 | V. G. Drinfeld | Elliptic modules | 1974 | 算术几何 | P |
+| C231 | G. Shimura | On the zeta-functions of the algebraic curves uniformized by certain automorphic functions | 1958 | 算术几何 | P |
+| C232 | J.-P. Serre | Quelques applications du théorème de densité de Chebotarev | 1981 | 数论 | P |
+| C233 | J. H. Silverman | The arithmetic of elliptic curves | 1986 | 专著；仅背景 | P |
+| C234 | D. R. Heath-Brown | The density of rational points on curves and surfaces | 2002 | 丢番图几何 | P |
+| C235 | E. Bombieri, J. Pila | The number of integral points on arcs and ovals | 1989 | 丢番图几何 | P |
+| C236 | M. Ajtai | Σ₁¹-formulae on finite structures | 1983 | 有限模型论 | P |
+| C237 | R. Fagin | Generalized first-order spectra and polynomial-time recognizable sets | 1974 | 有限模型论；论文集类型待核 | P |
+| C238 | J. H. van Lint, R. M. Wilson | On the minimum distance of cyclic codes | 1986 | 代数组合；题名版本待核 | P |
+| C239 | A. A. Razborov | Flag algebras | 2007 | 极值组合 | P |
+| C240 | N. Alon, R. Yuster, U. Zwick | Color-coding | 1995 | 组合算法；范围待核 | P |
+
+### 既有候选书目证据新增
+- C131：P. Hall, On Representatives of Subsets, Journal of the London Mathematical Society, s1-10(1), 26–30 (1935), DOI 10.1112/jlms/s1-10.37.26。出版者检索结果与卷期目录支持书目；文章页面直接访问受限，未核全文。https://academic.oup.com/jlms/issue/s1-10/1?browseBy=volume
+- C124：Alfred Tarski, A lattice-theoretical fixpoint theorem and its applications, Pacific Journal of Mathematics 5 (1955), 285–309。Project Euclid 原刊检索记录，未作全文证明核查。https://projecteuclid.org/journals/pacific-journal-of-mathematics/volume-5/issue-2/A-lattice-theoretical-fixpoint-theorem-and-its-applications/pjm/1103044538.pdf
+- C110：Mikhail Gromov, Groups of polynomial growth and expanding maps (with an appendix by Jacques Tits)，1981，原刊数字档案 DOI 10.1007/BF02698687；补记附录作者，未核全文。https://www.numdam.org/articles/10.1007/BF02698687/
+- C192：Herbert Federer, Wendell H. Fleming, Normal and Integral Currents，Annals 72(3), 1960，JSTOR 原刊卷期档案确认作者、题名与出版年卷期；页码暂未核。https://www.jstor.org/stable/i307306
+
+本轮新增40条登记，35篇范围内暂定候选，5条暂缓；新增19篇书目证据，其中1篇（C205）不计范围内候选的已核数量。累计240条登记，21条排除或暂缓，219篇范围内暂定候选（64篇具有书目证据，155篇待核）。正式入选0。候选数量不等于学术遴选完成量。
