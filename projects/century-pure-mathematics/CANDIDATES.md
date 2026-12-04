@@ -974,3 +974,11 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 | 编号 | 核查内容及状态 | 入口 |
 |---|---|---|
 | C335 | 原刊9–11、19–29页14页核图，命题3/4、定理1–3、引理4–8、命题12/13；局部完备化忠实平坦、下降归纳比较、Hom、超平面扭转稳定、两项表示代数化现代重构。B级限射影三定理，依解析凝聚/有限性、完成及Hodge等外部定理；附录和一般结构群待核。与1955 FAC C104独立。 | https://www.numdam.org/article/AIF_1956__6__1_0.pdf |
+
+
+## 第五十三轮：Jones多项式及Nash不动点
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C035 | Bull. AMS (N.S.) 12(1),1985,103–111，DOI核；104–105、107–108页图像核，103页电子文本核，定理1/2/3/6/12/15。Kauffman 1987原刊396–399页图像核。现代图迹、Markov稳定、状态和、skein、指数奇偶及特值；正迹及其余原刊定理未重构。 | https://doi.org/10.1090/S0273-0979-1985-15304-2 ; https://scispace.com/pdf/a-polynomial-invariant-for-knots-via-von-neumann-algebras-2w7tukqxnv.pdf ; https://webhomes.maths.ed.ac.uk/~v1ranick/papers/kauffmanjones.pdf |
+| C058 | PNAS 36(1),1950,48–49，DOI及两页相关图像核；49页闭图、凸值及Kakutani固定点、零和推论，1949转呈与1950刊行分离。现代Kakutani网证明、连续增益路线、极小极大与近似界；纯数学资格仍待专审。 | https://doi.org/10.1073/pnas.36.1.48 ; https://albertlei.github.io/games2024/slides/nash1950.pdf |
