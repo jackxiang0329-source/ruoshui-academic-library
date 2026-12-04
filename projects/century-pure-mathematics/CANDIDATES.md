@@ -939,3 +939,9 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C022 | 补核原刊490–495、498–499页图像，491页命题1、492页命题2、494页命题3、498页命题5及499页第六章。现代有限生成、连通覆盖、有理Hurewicz、K(Z,n)有理环及奇偶球面有理秩已给；首个素数挠元仍待。 | https://webhomes.maths.ed.ac.uk/~v1ranick/papers/serre.pdf ; https://staff.math.su.se/alexb/rathom2.pdf |
 | C220 | Bott, Annals 60(2),248–261 (1954), DOI 10.2307/1969631；248–251页图像核，定理I、式II/III及法丛收缩。光滑适配管状邻域的Morse–Bott正规形、局部群、球面闭测地线指数现代证明；原刊圆周连通数与最低光滑度待核。 | https://webhomes.maths.ed.ac.uk/~v1ranick/papers/bott2.pdf |
+
+## 第四十八轮：Bott周期性
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C158 | 原刊313–315页图像核，定理I、II及式(1.2)–(1.7)，收稿1958-11-17，正式1959年，区别1957短文。复群现代测地线指标与稳定移位证明（外部路径空间指标定理）；实/四元数六箭头几何直接引用原刊II，八周期代数推导已写，非几何全证。Milnor 128–133页核图。 | https://webhomes.maths.ed.ac.uk/~v1ranick/papers/bott4.pdf ; https://pagine.dm.unipi.it/~a019210/Milnor_Morse%20theory.pdf |
