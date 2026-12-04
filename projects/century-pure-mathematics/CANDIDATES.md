@@ -626,15 +626,16 @@ C013审计深化：查阅Viazovska arXiv:1603.04246v2第2、4页及Cohn–Elkies
 累计334条唯一登记；312篇范围内暂定候选（原313减C020资格暂缓1）；22条排除或暂缓。范围内194篇有可追溯书目证据（原189加5），118篇待核（原124减5再减C020）。C020额外具有书目但不计范围内证据数。正式入选0、正式候补0。
 
 
-## 2026-12-04 第十九轮：代数、逻辑及组合六项书目核查
+## 2026-12-04 第十九轮：代数、逻辑、组合及数论七项书目复核
 
 | 编号 | 已核书目与证据边界 | 来源 |
 |---|---|---|
 | C108 | David Kazhdan, George Lusztig, Representations of Coxeter groups and Hecke algebras, Invent. Math. 53(2), 165–184 (1979), DOI 10.1007/BF01390031；作者机构档案，出版者DOI入口访问失败；更正暂录作者顺序 | https://cris.huji.ac.il/en/publications/representations-of-coxeter-groups-and-hecke-algebras/ |
-| C110 | Michael Gromov, Groups of polynomial growth and expanding maps (with an appendix by Jacques Tits), PMIHES 53, 53–78 (1981), DOI 10.1007/BF02698687；Numdam原刊书目含附录，作者主页页码53–73仅对应正文，不混淆 | https://www.numdam.org/articles/10.1007/BF02698687/ |
+| C110 | Michael Gromov, Groups of polynomial growth and expanding maps (with an appendix by Jacques Tits), PMIHES 53, 53–78 (1981), DOI 10.1007/BF02698687；Numdam原刊书目含附录，作者主页页码53–73仅对应正文；第九轮已计书目证据，本轮仅补页码，不重复计数 | https://www.numdam.org/articles/10.1007/BF02698687/ |
 | C123 | Emil L. Post, Finite combinatory processes—formulation 1, J. Symbolic Logic 1(3), 103–105 (1936), DOI 10.2307/2269031；Cambridge原刊条目明确研究论文，已核摘要，未审全部论证 | https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/finite-combinatory-processesformulation1/C336A17A0525DFF17F110DC477AD5C3D |
 | C125 | M. H. Stone, The Theory of Representations for Boolean Algebras, Trans. AMS 40(1), 37–111 (1936), DOI 10.1090/S0002-9947-1936-1501865-8；原刊文本可读取，核导言与定理67附近的表示论证，截图接口失败，未完成印刷页逐页视觉核对 | https://www.ams.org/tran/1936-040-01/S0002-9947-1936-1501865-8/S0002-9947-1936-1501865-8.pdf |
 | C129 | P. Erdős, Some remarks on the theory of graphs, Bull. AMS 53, 292–294 (1947), MR8,479d；Rényi研究所作者目录1947-09核对，DOI入口失败，未核全文 | https://www.renyi.hu/en/belso-oldalak/matematikus-eletmuvek/erdos-pal |
 | C130 | W. T. Tutte, The Factorization of Linear Graphs, J. London Math. Soc. s1-22(2), 107–111 (1947), DOI 10.1112/jlms/s1-22.2.107；原刊出版者书目核对 | https://academic.oup.com/jlms/article-abstract/s1-22/2/107/883273 |
+| C134 | K. F. Roth, Rational approximations to algebraic numbers, Mathematika 2(1), 1–20 (1955), DOI 10.1112/S0025579300000644；Cambridge卷期及Wiley书目核对，另有独立勘误记录，未核证明全文 | https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/S0025579300000644 |
 
 累计334条登记、312篇范围内暂定候选、22条排除或暂缓；200篇至少有部分可追溯书目证据、112篇待核。正式入选0、正式候补0。机构书目不冒称原刊全文核查，Stone截图受限亦不宣称逐页核完。
