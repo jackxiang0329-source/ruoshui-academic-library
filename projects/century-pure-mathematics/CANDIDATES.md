@@ -919,3 +919,10 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C059 | 新核原刊942、947、948、949页图像，定位(23)、(29)–(33)。现代多尺度耦合推出全空间空间Hölder、时间Jensen估计与有界L2初值可测系数能量弱解逼近；原刊边界测度法及一般可测系数基本解未全证。 | https://www2.karlin.mff.cuni.cz/~kaplicky/pages/pages/2011z/Nash1958.pdf |
 | C060 | Math-Net核原刊1957卷3,25–43，1960俄译4(6),23–38；译本电子正文24–26页截断类与引理I、II，36–38页定理III差商；截图重定向，意大利文PDF入口失败。现代证明截断类Hölder及变分C1α；解析性未重构。 | https://www.mathnet.ru/eng/mat161 ; https://people.dm.unipi.it/spagnolo/Lincei-16.pdf |
+
+## 第四十五轮：代数de Rham及椭圆Harnack
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C228 | Grothendieck, PMIHES 29 (1966),95–103, DOI 10.1007/BF02684807。95–98页（总页码351–354）图像核，定理1、1′、2及98页脚注(6)正规交叉紧化，1963-10-14信件与正式卷年分离。现代光滑分离有限型比较重构，依GAGA、消解和层论；一般解析定理2未全证。 | https://www.numdam.org/article/PMIHES_1966__29__95_0.pdf |
+| C060 | 作为后续补充，Moser 1961书目577–591、John–Nirenberg 1961书目415–426核；Li–Zhang arXiv:1901.06128第1页图像核Harnack陈述与方法归属。现代幂迭代、对数能量及二分指数估计已给，非1957原刊成果归属。 | https://doi.org/10.1002/cpa.3160140329 ; https://doi.org/10.1002/cpa.3160140317 ; https://arxiv.org/pdf/1901.06128 |
