@@ -791,3 +791,21 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C025 | 1957年第9卷分两期：第2期119–183页，DOI 10.2748/tmj/1178244839；第3期185–221页，DOI 10.2748/tmj/1178244774（解析至Project Euclid第二部分；网页未提供全文，页码由通行合并书目及分期书目互证）。第一部分大学扫描实际核135–137、141页，定理1.10.1及命题2.2.1。修复此前将单期119–183与合并119–221视为冲突的记录，仍以C025一个候选处理；第二部分未通读。 | https://www.jstage.jst.go.jp/article/tmj1949/9/2/9_2_119/_article ; https://doi.org/10.2748/tmj/1178244774 ; https://stacks.math.columbia.edu/bibliography/Tohoku ; https://people.math.osu.edu/anderson.2804/teaching/grothendieck_tohoku.pdf |
 | C104 | 补核原刊247–250、259页图像，§55定理1与引理2、§58命题3–5、§66定理1–2；现代射影凝聚层全局生成、正次消失及有限性证明完成，精确维数界和对偶仍待。 | https://www.college-de-france.fr/media/jean-pierre-serre/UPL5435398796951750634_Serre_FAC.pdf |
+
+
+## 第三十一轮补充：十二项原刊书目与候选证据
+
+| 编号 | 核查内容与状态 | 证据入口 |
+|---|---|---|
+| C002 | Turing, On Computable Numbers, with an Application to the Entscheidungsproblem, Proc. LMS s2-42(1), 230–265，DOI 10.1112/plms/s2-42.1.230；OUP与Wiley书目列1937，历史书目和研究者说明实际分期刊行在1936年；斯坦福托管原刊230页截图核收稿1936-05-28、报告1936-11-12。保留卷年1937与历史刊行1936的双口径，不将报告日当出版日。1937年卷43勘误另记录，未核证明。 | https://academic.oup.com/plms/article-abstract/s2-42/1/230/1491926 ; https://www.turing.org.uk/sources/biblio4.html ; https://theory.stanford.edu/~trevisan/cs103-14/turing.pdf |
+| C005 | Cohen, The Independence of the Continuum Hypothesis, PNAS 50(6), 1143–1148 (1963)，DOI 10.1073/pnas.50.6.1143；PubMed出版记录核，未审正文。 | https://pubmed.ncbi.nlm.nih.gov/16578557/ |
+| C011 | Ngô Bảo Châu, Le lemme fondamental pour les algèbres de Lie, PMIHES 111 (2010), 1–169；Numdam原刊书目、DOI、收稿2008-05-02及接受2010-04-04，online first 2010-04-23；未重构原文证明。 | https://www.numdam.org/articles/10.1007/s10240-010-0026-7/ |
+| C028 | Cohen, The Independence of the Continuum Hypothesis, II, PNAS 51(1), 105–110 (1964)，DOI 10.1073/pnas.51.1.105；PubMed出版记录核，与C005分篇贡献及最终资格待联审。 | https://pubmed.ncbi.nlm.nih.gov/16591132/ |
+| C035 | V. F. R. Jones, A polynomial invariant for knots via von Neumann algebras, Bull. AMS 12(1), 103–111 (1985)，DOI 10.1090/S0273-0979-1985-15361-3；CiNii书目与AMS纪念文章参考文献核。未审正文。 | https://cir.nii.ac.jp/crid/1360292620493529472 ; https://doi.org/10.1090/bull/1792 |
+| C074 | Robertson、Seymour，Graph Minors. XX. Wagner's conjecture, J. Combin. Theory Ser. B 92(2), 325–357 (2004)，DOI 10.1016/j.jctb.2004.08.001；普林斯顿机构书目和摘要核，出版商正文访问失败。 | https://collaborate.princeton.edu/en/publications/graph-minors-xx-wagners-conjecture/ ; https://doi.org/10.1016/j.jctb.2004.08.001 |
+| C077 | Bourgain, On Triples in Arithmetic Progression, GAFA 9 (1999), 968–984；原刊968–969页截图核式(0.11)密度门槛 δ>c(log log N/log N)^(1/2)及Bohr集定义(0.12)；后续证明未审。 | https://www.cs.umd.edu/users/gasarch/TOPICS/vdw/Bourgainonehalf.pdf |
+| C079 | Katok, Lyapunov exponents, entropy and periodic orbits for diffeomorphisms, PMIHES 51 (1980), 137–173；DOI 10.1007/BF02684777，机构及Numdam书目确认，未审原文。 | https://www.numdam.org/item/PMIHES_1980__51__137_0/ ; https://doi.org/10.1007/BF02684777 |
+| C092 | Tsimerman, The André-Oort conjecture for A_g, Annals 187(2), 379–390 (2018)；期刊书目与摘要确认，未审原文。 | https://annals.math.princeton.edu/2018/187-2/p02 |
+| C093 | Panchenko, The Parisi ultrametricity conjecture, Annals 177(1), 383–393 (2013)，DOI 10.4007/annals.2013.177.1.8；期刊书目与摘要确认，纯数学贡献与物理应用的边界另审。 | https://annals.math.princeton.edu/2013/177-1/p08 |
+| C106 | Harish-Chandra, Discrete series for semisimple Lie groups. II: Explicit determination of the characters, Acta Math. 116 (1966), 1–111，DOI 10.1007/BF02392813；IAS机构书目与AMS期刊引用互核；未审全文。 | https://repository.ias.ac.in/30833/ ; https://doi.org/10.1007/BF02392813 |
+| C107 | Kazhdan, Connection of the dual space of a group with the structure of its close subgroups, 俄文原刊 Funktsional. Anal. i Prilozhen. 1(1), 71–74 (1967)；英文译刊 Funct. Anal. Appl. 1(1), 63–65 (1967)，MathNet档案区分两种页码，按同一论文登记，未审正文。 | https://www.mathnet.ru/php/archive.phtml?jrnid=faa&option_lang=eng&paperid=2807&wshow=paper |
