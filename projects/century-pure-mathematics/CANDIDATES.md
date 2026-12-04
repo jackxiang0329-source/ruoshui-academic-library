@@ -257,3 +257,61 @@ K仅表示实际查阅出版者书目，非全文核查。P条目为暂录，作
 | C025 | Alexandre Grothendieck, Sur quelques points d’algèbre homologique, Tohoku Mathematical Journal, Second Series 9(2) (1957)；DOI 10.2748/tmj/1178244839。题名、作者、卷期年及DOI已核；页码冲突尚未消歧：J-STAGE列119–183，Stacks Project列119–221。暂不认定终页，后续核对原刊分期及全文。 | https://www.jstage.jst.go.jp/article/tmj1949/9/2/9_2_119/_article/-char/ja/ ; https://stacks.math.columbia.edu/bibliography/Tohoku |
 
 十篇原先待核记录新增可追溯书目证据（其中一篇存在已记录的页码冲突）；累计160条登记，145篇范围内暂定候选，30篇具有书目证据，115篇待核，15条排除或暂缓；正式入选0篇。未核全文，不计全文完成量。
+
+
+## 2026-12-04 第八轮：第五批候选与书目核查（C161—C200）
+
+新增40条。C161—C172实际查阅《Annals of Mathematics》对应卷期档案，题名、作者、卷期、页码已核，研究意义为编者初评；未核全文。C173—C200暂录，仍须核对原文及出版类型；分篇题名、作者及年份须按实际证据复审，不得合并。C200因纯数学范围边界暂缓计数，其余暂按范围内候选登记。
+
+| 编号 | 作者 | 原题名 | 年份 | 领域与初步理由 | 状态及证据 |
+|---|---|---|---:|---|---|
+| C161 | Jeff Cheeger, Detlef Gromoll | On the structure of complete manifolds of nonnegative curvature | 1972 | 黎曼几何；灵魂定理 | K：Annals 96(3), 413–443；https://annals.math.princeton.edu/1972/96-3 |
+| C162 | Lars Hörmander | Pseudo-differential operators and non-elliptic boundary problems | 1966 | 偏微分方程；拟微分算子 | K：Annals 83(1), 129–209；https://annals.math.princeton.edu/1966/83 |
+| C163 | Shôichirô Sakai | Derivations of W*-algebras | 1966 | 算子代数；导子 | K：Annals 83(2), 273–279；https://annals.math.princeton.edu/1966/83 |
+| C164 | James Ax, Simon Kochen | Diophantine problems over local fields. III. Decidable fields | 1966 | 模型论；局部域 | K：Annals 83(3), 437–456；https://annals.math.princeton.edu/1966/83 |
+| C165 | Jeffrey F. Brock, Richard D. Canary, Yair N. Minsky | The classification of Kleinian surface groups, II: The Ending Lamination Conjecture | 2012 | 双曲几何；终结层猜想 | K：Annals 176(1), 1–149；https://annals.math.princeton.edu/2012/176 |
+| C166 | Xavier Buff, Arnaud Chéritat | Quadratic Julia sets with positive area | 2012 | 复动力系统；Julia集 | K：Annals 176(2), 673–746；https://annals.math.princeton.edu/2012/176 |
+| C167 | Tobias H. Colding, Aaron Naber | Sharp Hölder continuity of tangent cones for spaces with a lower Ricci curvature bound and applications | 2012 | 度量几何；切锥连续性 | K：Annals 176(2), 1173–1229；https://annals.math.princeton.edu/2012/176 |
+| C168 | Ben Green, Terence Tao, Tamar Ziegler | An inverse theorem for the Gowers U^{s+1}[N]-norm | 2012 | 高阶Fourier分析；逆定理 | K：Annals 176(2), 1231–1372；https://annals.math.princeton.edu/2012/176 |
+| C169 | Frédéric Haglund, Daniel T. Wise | A combination theorem for special cube complexes | 2012 | 几何群论；特殊立方复形 | K：Annals 176(3), 1427–1482；https://annals.math.princeton.edu/2012/176 |
+| C170 | Scott Sheffield, Wendelin Werner | Conformal loop ensembles: the Markovian characterization and the loop-soup construction | 2012 | 概率；共形环系综 | K：Annals 176(3), 1827–1917；https://annals.math.princeton.edu/2012/176 |
+| C171 | Javier Fernández de Bobadilla, María Pe Pereira | The Nash problem for surfaces | 2012 | 代数几何；曲面Nash问题 | K：Annals 176(3), 2003–2029；https://annals.math.princeton.edu/2012/176 |
+| C172 | Kiumars Kaveh, Askold Georgievich Khovanskii | Newton-Okounkov bodies, semigroups of integral points, graded algebras and intersection theory | 2012 | 代数几何；凸体与交理论 | K：Annals 176(2), 925–978；https://annals.math.princeton.edu/2012/176 |
+| C173 | E. Noether | Hyperkomplexe Größen und Darstellungstheorie | 1929 | 抽象代数；表示理论 | P |
+| C174 | E. Artin | Beweis des allgemeinen Reziprozitätsgesetzes | 1927 | 代数数论；互反律 | P |
+| C175 | E. Artin, O. Schreier | Algebraische Konstruktion reeller Körper | 1927 | 实闭域 | P |
+| C176 | E. Artin, O. Schreier | Eine Kennzeichnung der reell abgeschlossenen Körper | 1927 | 域论；实闭性 | P |
+| C177 | H. Hasse | Zur Theorie der abstrakten elliptischen Funktionenkörper III | 1936 | 有限域椭圆曲线 | P |
+| C178 | C. L. Siegel | Über die Classenzahl quadratischer Zahlkörper | 1935 | 解析数论；类数 | P |
+| C179 | D. H. Lehmer | Factorization of certain cyclotomic functions | 1933 | 代数数论；Mahler测度相关问题 | P |
+| C180 | H. Weyl | The method of orthogonal projection in potential theory | 1940 | 分析；位势论 | P |
+| C181 | R. Courant, K. Friedrichs, H. Lewy | Über die partiellen Differenzengleichungen der mathematischen Physik | 1928 | PDE；差分方法的理论基础 | P |
+| C182 | J. Leray | Sur le mouvement d’un liquide visqueux emplissant l’espace | 1934 | PDE；弱解 | P |
+| C183 | J. Leray | Sur la forme des espaces topologiques et sur les points fixes des représentations | 1945 | 拓扑；上同调 | P |
+| C184 | N. Dunford | Spectral theory. I. Convergence to projections | 1943 | 算子理论 | P |
+| C185 | J. von Neumann | On rings of operators. Reduction theory | 1949 | 算子代数；直积分 | P |
+| C186 | F. J. Murray, J. von Neumann | On rings of operators | 1936 | 算子代数；因子 | P |
+| C187 | F. J. Murray, J. von Neumann | On rings of operators. IV | 1943 | 算子代数；因子分类 | P |
+| C188 | G. H. Hardy, J. E. Littlewood | A maximal theorem with function-theoretic applications | 1930 | 调和分析；极大函数 | P |
+| C189 | R. Salem, A. Zygmund | On lacunary trigonometric series | 1947 | Fourier分析；稀疏频率（具体分篇待核） | P |
+| C190 | J. Marcinkiewicz | Sur l’interpolation d’opérations | 1939 | 分析；插值 | P |
+| C191 | H. Federer | Curvature measures | 1959 | 几何测度论 | P |
+| C192 | H. Federer, W. H. Fleming | Normal and integral currents | 1960 | 几何测度论；流 | P |
+| C193 | E. Bombieri, E. De Giorgi, E. Giusti | Minimal cones and the Bernstein problem | 1969 | 极小曲面；Bernstein问题 | P |
+| C194 | F. J. Almgren Jr. | Existence and regularity almost everywhere of solutions to elliptic variational problems with constraints | 1976 | 变分与几何测度论 | P |
+| C195 | A. S. Besicovitch | On the fundamental geometrical properties of linearly measurable plane sets of points | 1928 | 几何测度论；可求长性（分篇待核） | P |
+| C196 | P. Lévy | Sur certains processus stochastiques homogènes | 1939 | 概率；独立增量过程 | P |
+| C197 | W. Doeblin | Éléments d’une théorie générale des chaînes simples constantes de Markoff | 1940 | 概率；Markov链 | P |
+| C198 | J. L. Doob | Semimartingales and subharmonic functions | 1954 | 概率；鞅与位势论 | P |
+| C199 | T. E. Harris | The existence of stationary measures for certain Markov processes | 1956 | 概率；平稳测度 | P |
+| C200 | D. Blackwell | Discrete dynamic programming | 1962 | 概率；随机动态规划的纯数学边界待审 | P |
+
+### 已有候选升级为K（4篇，均为本轮实际访问的原刊书目）
+| 编号 | 已核书目 | 来源 |
+|---|---|---|
+| C064 | Charles Fefferman, The multiplier problem for the ball, Annals 94(2), 330–336 (1971), DOI 10.2307/1970864 | https://annals.math.princeton.edu/1971/94-2/p05 |
+| C091 | James Maynard, Small gaps between primes, Annals 181(1), 383–413 (2015), DOI 10.4007/annals.2015.181.1.7 | https://annals.math.princeton.edu/2015/181-1/p07 |
+| C094 | Francisco Santos, A counterexample to the Hirsch Conjecture, Annals 176(1), 383–412 (2012) | https://annals.math.princeton.edu/2012/176 |
+| C156 | Daniel Quillen, On the cohomology and K-theory of the general linear groups over a finite field, Annals 96(3), 552–586 (1972), DOI 10.2307/1970825 | https://annals.math.princeton.edu/1972/96-3/p07 |
+
+累计200条登记，16条排除或暂缓，184篇范围内暂定候选：46篇具有可追溯书目证据（含C025页码冲突），138篇待核。正式入选0篇。本轮新增39篇范围内暂定候选，新增16篇书目证据（12篇新候选、4篇旧候选）。新增待核条目不能视为已验证真实题名或正式入选，后续必须复审。
