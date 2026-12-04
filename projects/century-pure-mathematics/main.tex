@@ -449,4 +449,119 @@ $(\operatorname{ran}B)^\perp=\ker B^*$，因为 $y$ 与所有 $Bx$ 正交当且�
 \section{参考文献与延伸阅读}
 \noindent J. von Neumann, \emph{Proof of the Quasi-Ergodic Hypothesis}, PNAS 18(1), 70--82 (1932), \url{https://doi.org/10.1073/pnas.18.1.70}。\par
 \noindent G. D. Birkhoff, \emph{Proof of the Ergodic Theorem}, PNAS 17(12), 656--660 (1931), \url{https://doi.org/10.1073/pnas.17.2.656}。原刊开放档案：\url{https://pmc.ncbi.nlm.nih.gov/articles/PMC1076138/}。两篇为不同的研究论文；本章未重构后者的逐点证明。
+
+\chapter{Hall 匹配定理：局部容量与全局可行性}
+\label{chap:c131}
+\noindent\textbf{状态：}候选 C131 试写。出版者书目已核，全文尚未取得；以下是有限集合版本的完整现代证明及编者补充，不冒称原文逐页重构。
+
+\section{原始论文信息}
+P.~Hall, \emph{On Representatives of Subsets}, Journal of the London Mathematical Society, s1-10(1), 26--30 (1935), DOI \href{https://doi.org/10.1112/jlms/s1-10.37.26}{10.1112/jlms/s1-10.37.26}。出版者卷期目录确认上述书目。研究主题为集合族的相异代表元与二分图匹配。
+
+\section{历史背景与问题起源}
+集合族的每个成员允许若干选择，然而不同成员不得使用同一代表元。问题在于局部可选性怎样转化为全局同时可选性。Hall 的成果把这一问题化为所有子族的容量不等式。与后来网络流方法的联系是现代数学解释，不把后出的算法归于1935年的原论文。
+
+\section{预备知识与理论基础}
+设 $I$ 是有限指标集，$(A_i)_{i\in I}$ 是有限集合族，$Y=\bigcup_{i\in I}A_i$。对 $J\subseteq I$ 定义邻域
+\[
+ N(J)=\bigcup_{i\in J}A_i,\qquad N(\varnothing)=\varnothing.
+\]
+相异代表元系是单射 $f:I\to Y$，且对每个 $i$ 有 $f(i)\in A_i$。等价地，在二分图 $G=(I\sqcup Y,E)$ 中，边 $iy$ 存在当且仅当 $y\in A_i$，代表元系即覆盖全部左顶点的匹配。此处 $I$ 与 $Y$ 作为不交顶点集处理，即使原始标签相同。
+
+\section{核心问题}
+逐个选择代表元可能产生冲突，非空性 $A_i\ne\varnothing$ 远不足以保证全局选择。例如 $A_1=A_2=\{a\}$ 即不可行。一个更强的必要条件是任意子族合计至少拥有与成员数相同的可选元素。问题是这一条件是否也充分。
+
+\section{主要定理及数学意义}
+\paragraph{有限 Hall 定理。}
+相异代表元系存在当且仅当
+\[
+ |N(J)|\ge |J| \qquad(J\subseteq I).
+\]
+这给出一个完全由集合容量决定的可行性判据。它不要求集合彼此不交、不要求大小相同，也允许部分集合完全一致。
+
+\section{证明思想及依赖关系}
+证明采用指标集大小归纳，按是否存在非空真子集满足等号分两种情形。若存在紧子族，则先独立匹配该子族，再证明删除其邻域后剩余系统仍满足 Hall 条件。若所有非空真子族均有严格余量，则任意固定一个合法代表元，删除该指标及代表元，余量足以抵消一次删除。该证明不依赖最大流最小割或其他匹配定理。
+
+\section{核心定理的严格证明}
+必要性：若 $f$ 是相异代表元系，则 $f(J)\subseteq N(J)$ 且 $|f(J)|=|J|$，故不等式成立。
+充分性：对 $n=|I|$ 归纳。$n=0$ 为空单射，$n=1$ 由 Hall 条件知唯一集合非空。设 $n\ge2$，且结论对更小系统成立。
+
+\paragraph{情形一：存在非空真子集 $J\subsetneq I$ 满足 $|N(J)|=|J|$。}
+对指标集 $J$ 的子族，原 Hall 条件依然成立，归纳给出代表元系。因其像为 $N(J)$ 的等势子集，该像恰为 $N(J)$。
+对剩余指标 $i\in I\setminus J$，令 $B_i=A_i\setminus N(J)$。对任意 $K\subseteq I\setminus J$，
+\[
+ \left|\bigcup_{i\in K}B_i\right|
+ =|N(K)\setminus N(J)|
+ =|N(J\cup K)|-|N(J)|
+ \ge |J\cup K|-|J|=|K|.
+\]
+这里 $J\cap K=\varnothing$。因此剩余系统也满足 Hall 条件；归纳得到其代表元系，且其像与 $N(J)$ 不交，合并即可。
+
+\paragraph{情形二：不存在上述紧子族。}
+任取 $i_0\in I$，由 Hall 条件选 $a\in A_{i_0}$。对 $i\in I\setminus\{i_0\}$ 令 $B_i=A_i\setminus\{a\}$。任意非空 $K\subseteq I\setminus\{i_0\}$ 是 $I$ 的真子集，故
+\[
+ \left|\bigcup_{i\in K}B_i\right|\ge |N(K)|-1\ge |K|.
+\]
+第二个不等式使用整数性及严格 Hall 余量。空子集条件自动成立。归纳给出剩余代表元系，再令 $f(i_0)=a$ 即得完整代表元系。两个情形穷尽可能性，证明完成。
+
+\section{方法本质与一般化}
+\paragraph{缺陷形式。}
+定义
+\[
+ d=\max_{J\subseteq I}(|J|-|N(J)|).
+\]
+因空集参与最大值，$d\ge0$。记最大匹配边数为 $\nu$，则 $\nu=|I|-d$。
+证明：任意匹配在 $J$ 中覆盖至多 $|N(J)|$ 个指标，故至少 $|J|-|N(J)|$ 个指标未覆盖，得到 $\nu\le |I|-d$。反向：添入 $d$ 个全新虚拟元素，供每个指标选择。任意非空 $J$ 的新邻域大小为 $|N(J)|+d\ge|J|$，空集也满足 Hall 条件，故有覆盖全部指标的匹配。去掉使用虚拟元素的至多 $d$ 条边，得原图匹配至少 $|I|-d$ 条。两边合并即证。
+\paragraph{整数容量版本。}
+若右侧元素 $y$ 可使用至多 $c_y$ 次，其中 $c_y$ 为非负整数，则存在覆盖全部指标的选择当且仅当对所有 $J\subseteq I$ 有 $\sum_{y\in N(J)}c_y\ge|J|$。把每个 $y$ 替换为 $c_y$ 个不同副本，直接应用有限 Hall 定理，得到充要条件。该推导不涉及实数容量的舍入问题。
+
+\section{典型实例与应用}
+\paragraph{正则二分图的完美匹配。}
+设有限二分图左右两侧都为 $k$ 正则，$k\ge1$。数边得两侧顶点数相等。对任意左子集 $J$，从 $J$ 出发的边共 $k|J|$ 条，且全进入 $N(J)$，后者总入边不超过 $k|N(J)|$，故 Hall 条件成立。取得完美匹配后删去其边，余图为 $(k-1)$ 正则；迭代得到 $k$ 个两两边不交的完美匹配，恰好分解全部边。
+\paragraph{双随机矩阵的有限分解。}
+设 $D=(d_{ij})$ 是 $n\times n$ 非负矩阵，各行各列和为1。以正元素位置构造二分图。对行集合 $J$，有
+\[
+ |J|=\sum_{i\in J}\sum_{j\in N(J)}d_{ij}\le\sum_{j\in N(J)}1=|N(J)|.
+\]
+故存在正支撑内的排列矩阵 $P$。取 $\theta=\min\{d_{ij}:P_{ij}=1\}>0$。若 $\theta=1$，则 $D=P$；若 $\theta<1$，矩阵 $(D-\theta P)/(1-\theta)$ 仍双随机，并至少减少一个正元素位置，且不产生新正元素位置。对正元素数归纳，得到 $D$ 是有限多个排列矩阵的凸组合。这是 Birkhoff--von Neumann 分解的现代推导，不属于 Hall 原论文的归属声明。
+
+\section{后续理论与影响}
+Hall 条件与二分图匹配、网络流、组合优化和拟阵理论相联系。候选 C072 的链分解问题可借助二分图匹配理解；候选 C130 的一般图匹配则需处理奇数分量等额外障碍。二分图的 Hall 判据不可直接替代一般图的 Tutte 判据。具体历史引用关系仍待原文核查。
+
+\section{原始证明与现代证明对照}
+本章提供的是紧子族归纳法及其现代推论。1935年论文的完整原始证明尚未取得，因此只确认主题及有限版本的数学内容，不断言上述组织方式与作者原证明相同。缺陷公式、容量复制和双随机矩阵分解均单独标记为编者补充。
+
+\section{习题与研究性问题}
+\paragraph{习题1。}若 $A_i=Y$ 对所有 $i$ 成立，何时有相异代表元系？
+\paragraph{解答。}条件恰为 $|Y|\ge|I|$：必要性取 $J=I$；充分性由任意非空 $J$ 的邻域都是 $Y$，应用 Hall 定理。
+\paragraph{习题2。}设 $A_1=A_2=A_3=\{a,b\}$，$A_4=\{c,d\}$，计算最大代表元数。
+\paragraph{解答。}前三个指标至多选两项，第四个至多一项，故最多三项。选择 $1\mapsto a,2\mapsto b,4\mapsto c$ 可达三项。
+\paragraph{习题3。}证明在 Hall 条件下，任意满足等号的子族在每一个完整匹配中都用尽其邻域。
+\paragraph{解答。}若 $|N(J)|=|J|$，匹配像 $f(J)$ 是 $N(J)$ 的同基数子集，故二者相等。
+\paragraph{习题4。}证明若所有非空子族均满足 $|N(J)|\ge |J|+1$，删除任意一个右顶点后仍可覆盖左侧。
+\paragraph{解答。}删除一个元素使任意邻域大小至多减少1，故新邻域大小仍至少为 $|J|$。应用 Hall 定理。
+\paragraph{习题5。}将上一题推广为允许删除任意不超过 $q$ 个右顶点的充分条件。
+\paragraph{解答。}要求所有非空 $J$ 满足 $|N(J)|\ge |J|+q$，其中 $q$ 是非负整数。任意删除至多 $q$ 个元素后，邻域容量仍满足 Hall 不等式。
+\paragraph{习题6。}设每个左顶点度至少 $k>0$，每个右顶点度至多 $k$，证明存在覆盖左侧的匹配。
+\paragraph{解答。}对 $J$ 数出边，至少 $k|J|$，至多 $k|N(J)|$，相除即 Hall 条件。
+\paragraph{习题7。}证明有限集合族的所有集合大小至少为 $n=|I|$ 时存在相异代表元系。
+\paragraph{解答。}任意非空 $J$ 选择一个指标 $i\in J$，则 $|N(J)|\ge |A_i|\ge n\ge|J|$。应用 Hall 定理。
+\paragraph{习题8。}证明任意 $n\times n$ 双随机矩阵有一个排列 $\sigma$ 使 $\prod_i d_{i,\sigma(i)}>0$。
+\paragraph{解答。}正支撑二分图满足本章证明的 Hall 条件，因此存在覆盖全部 $n$ 行的匹配。右侧也恰有 $n$ 个顶点，故匹配确定排列，所有选中元素为正，乘积为正。
+\paragraph{习题9。}对 $A_1=A_2=A_3=\{a,b\}$、$A_4=\{a,c\}$，容量 $c_a=2,c_b=c_c=1$，求一个可行选择。
+\paragraph{解答。}令前三个分别选 $a,a,b$，第四个选 $c$。元素使用次数分别为2、1、1，恰符合容量。
+\paragraph{习题10。}设 $J,K\subseteq I$ 是 Hall 条件下的紧子族，证明 $J\cup K$ 与 $J\cap K$ 都紧。
+\paragraph{解答。}有 $N(J\cup K)=N(J)\cup N(K)$，$N(J\cap K)\subseteq N(J)\cap N(K)$，所以
+\[
+ |N(J\cup K)|+|N(J\cap K)|
+ \le |N(J)|+|N(K)|=|J|+|K|.
+\]
+而 Hall 条件给出左侧至少为 $|J\cup K|+|J\cap K|=|J|+|K|$。两个非负余量之和为零，故各自为零。
+\paragraph{进一步阅读问题。}研究无限集合族情形下需要哪些紧致性或选择公理；本章有限归纳不自动推广至无限指标集。
+
+\section{本章总结}
+Hall 定理把组合选择问题转化为全部子族的容量约束。紧子族分解与严格余量分别对应归纳的两个分支。缺陷公式量化了最大覆盖数，容量复制及正支撑匹配展示了方法的可迁移性。有限版本及上述推论已进行编者内部数学复核，原刊全文对应、独立审阅及编译仍待完成。
+
+\section{参考文献与延伸阅读}
+\noindent P.~Hall. On Representatives of Subsets. \emph{Journal of the London Mathematical Society}, s1-10(1):26--30, 1935. \url{https://doi.org/10.1112/jlms/s1-10.37.26}。\par
+\noindent 出版者卷期档案：\url{https://academic.oup.com/jlms/issue/s1-10/1?browseBy=volume}。原文尚未获得，暂不填未经核对的定理编号与原文引述。后续结合 C072、C130 的原刊开展独立章节比较。
 \end{document}
