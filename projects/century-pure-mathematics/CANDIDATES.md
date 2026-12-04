@@ -815,3 +815,10 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 | 编号 | 核查内容 | 入口 |
 |---|---|---|
 | C025 | 实际核147–148页图像、定理2.4.1与式(2.4.3)，现代证明限两左正合函子，一般过滤比较明确外部输入。 | https://people.math.osu.edu/anderson.2804/teaching/grothendieck_tohoku.pdf ; https://stacks.math.columbia.edu/tag/015N ; https://stacks.math.columbia.edu/tag/015G |
+
+## 第三十二轮：可计算性证据
+
+| 编号 | 核查内容 | 入口 |
+|---|---|---|
+| C002 | 实际核原刊231、241、247–248、259、261–262页图像。现代停机归约与原刊输出问题分开；勘误卷年1938（历史书目1937）及DOI核，未核全文。 | https://theory.stanford.edu/~trevisan/cs103-14/turing.pdf ; https://doi.org/10.1112/plms/s2-43.6.544 ; https://plato.stanford.edu/archives/fall2025/entries/turing-machine/ |
+| C122 | Kleene, General Recursive Functions of Natural Numbers, Math. Ann. 112, 727–742 (1936), DOI 10.1007/BF01565439；SEP书目及JSL评论互证，DOI全文入口失败。 | https://plato.stanford.edu/entries/recursive-functions/ ; https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/s-c-kleene-general-recursive-functions-of-natural-numbers-mathematische-annalen-bd-112-19351936-s-727742/66E339B5FA312CE941C594DE9ABF3FEE |
