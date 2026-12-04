@@ -809,3 +809,9 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 | C093 | Panchenko, The Parisi ultrametricity conjecture, Annals 177(1), 383–393 (2013)，DOI 10.4007/annals.2013.177.1.8；期刊书目与摘要确认，纯数学贡献与物理应用的边界另审。 | https://annals.math.princeton.edu/2013/177-1/p08 |
 | C106 | Harish-Chandra, Discrete series for semisimple Lie groups. II: Explicit determination of the characters, Acta Math. 116 (1966), 1–111，DOI 10.1007/BF02392813；IAS机构书目与AMS期刊引用互核；未审全文。 | https://repository.ias.ac.in/30833/ ; https://doi.org/10.1007/BF02392813 |
 | C107 | Kazhdan, Connection of the dual space of a group with the structure of its close subgroups, 俄文原刊 Funktsional. Anal. i Prilozhen. 1(1), 71–74 (1967)；英文译刊 Funct. Anal. Appl. 1(1), 63–65 (1967)，MathNet档案区分两种页码，按同一论文登记，未审正文。 | https://www.mathnet.ru/php/archive.phtml?jrnid=faa&option_lang=eng&paperid=2807&wshow=paper |
+
+## 第三十二轮：复合谱序列证据升级
+
+| 编号 | 核查内容 | 入口 |
+|---|---|---|
+| C025 | 实际核147–148页图像、定理2.4.1与式(2.4.3)，现代证明限两左正合函子，一般过滤比较明确外部输入。 | https://people.math.osu.edu/anderson.2804/teaching/grothendieck_tohoku.pdf ; https://stacks.math.columbia.edu/tag/015N ; https://stacks.math.columbia.edu/tag/015G |
