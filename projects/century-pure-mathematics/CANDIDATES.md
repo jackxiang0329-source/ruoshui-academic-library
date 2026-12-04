@@ -492,3 +492,22 @@ K仅表示实际查阅出版者书目，非全文核查。P条目为暂录，作
 - C232：Jean-Pierre Serre, Quelques applications du théorème de densité de Chebotarev, PMIHES 54 (1981)，原刊卷期目录确认作者、题名、卷年 https://numdam.org/volume/PMIHES_1981__54_/ 。P升级为K，页码与全文待核。
 
 累计334条登记，313篇范围内暂定候选，21条排除或暂缓；153篇具有范围内书目证据（含此前C025页码冲突），160篇待核。数量门槛300已达到，但书目核实、范围判断、跨期刊与年代平衡、正式评分与100+50遴选尚未完成，正式入选仍为0。不得将暂定候选数量称为已全部审定。
+
+
+## 2026-12-04 第十二轮：既有候选原刊核查及遴选前审计
+
+本轮不新增候选编号，优先补核已登记的经典论文。下列7项原为P；仅将实际取得的字段升级为K，原文取得者未完成逐定理证明核对。
+
+| 编号 | 核实书目与证据边界 | 来源 |
+|---|---|---|
+| C033 | M. Gromov, Pseudo holomorphic curves in symplectic manifolds, Inventiones mathematicae 82 (1985), 307–347；IHÉS托管原刊扫描件首页核实，原文已获取，未逐定理审完 | https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/945.pdf |
+| C036 | Richard Taylor, Andrew Wiles, Ring-theoretic properties of certain Hecke algebras, Annals 141(3) (1995), 553–572；DOI 10.2307/2118560，MR1333036；须与C008分别评价 | https://annals.math.princeton.edu/1995/141-3/p02 |
+| C038 | Peter Scholze, Perfectoid Spaces, PMIHES 116 (2012), 245–313；DOI 10.1007/s10240-012-0042-x；出版者索引返回收稿2011-12-11、接收2012-07-17、Online First 2012-08-10、Published online 2012-11-07；正文入口再次访问失败，限书目证据 | https://doi.org/10.1007/s10240-012-0042-x |
+| C068 | Donald A. Martin, Borel determinacy, Annals 102(2) (1975), 363–371；DOI 10.2307/1971035，MR0403976 | https://annals.math.princeton.edu/1975/102-2/p06 |
+| C075 | Jacob Fox, A new proof of the graph removal lemma, Annals 174(1) (2011), 561–579；DOI 10.4007/annals.2011.174.1.17，MR2811609，在线2011-07-01；核对摘要中改进界及避免正则性引理的贡献 | https://annals.math.princeton.edu/2011/174-1/p17 |
+| C104 | Jean-Pierre Serre, Faisceaux algébriques cohérents, Annals, Second Series 61(2) (1955), 197–278；Collège de France 托管原刊扫描件首页与目录确认；已取得原文，未逐定理证明核查 | https://www.college-de-france.fr/media/jean-pierre-serre/UPL5435398796951750634_Serre_FAC.pdf |
+| C127 | F. P. Ramsey, On a Problem of Formal Logic, Proceedings of the London Mathematical Society s2-30(1) (1930), 264–286；DOI 10.1112/plms/s2-30.1.264；仅出版者书目 | https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/plms/s2-30.1.264 |
+
+未升级的线索：C021 Stacks Project二手书目列Trans. AMS 58 (1945), 231–294，AMS/DOI访问失败；C122 Stanford Encyclopedia of Philosophy二手书目列Math. Ann. 112 (1936), 727–742，DOI 10.1007/BF01565439访问失败；C019 JSTOR仅返回题名而正文与完整书目未返回；C040 DOI访问失败。以上均保持P，不增加已核计数。C046复访PNAS出版者页面，既有书目证据不重复计数。
+
+累计334条登记、313篇范围内暂定候选、21条排除或暂缓；160篇有范围内书目证据（含C025未解决页码冲突），153篇待核。原文获取与核心证明核查是独立于书目计数的证据层级。正式入选及候补均为0。
