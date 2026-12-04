@@ -841,3 +841,9 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 | 编号 | 核查证据 | 来源 |
 |---|---|---|
 | C130 | 原刊107--111页五幅扫描实际核查，108--109页式(1)--(3)、引理及I--II，110页III--IV及矩阵判别，111页V及指定边推论；1946收稿、宣读，1947正式刊年。原刊核心证明已现代重构；不把1958亏格公式及1965算法归入原刊。 | https://web.eecs.umich.edu/~pettie/matching/Tutte-factorization-of-linear-graphs.pdf |
+
+## 第三十五轮：组合数论书目核查
+
+| 编号 | 核查内容 | 入口 |
+|---|---|---|
+| C126 | Nieuw Archief voor Wiskunde (2) 15 (1927),212–216，CiNii及数学百科互证；原刊全文未取得，现代WWU讲义第2页图像核双重归纳；1998作者回顾书目定位。 | https://cir.nii.ac.jp/crid/1573387449045250304 ; https://encyclopediaofmath.org/wiki/Van_der_Waerden_theorem ; https://faculty.sarkara.wwu.edu/VdW.pdf ; https://ems.press/journals/em/articles/647 |
