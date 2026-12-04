@@ -998,3 +998,11 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C023 | 1954长文Annals 60(1),28–48与同年PNAS短文40(5),313–316分离；日本数学会第38项及文集摘要定理4互证；JSTOR原刊正文未得，PNAS PDF验证页。Mauri 2015第9–12、15–16页6页核图，命题6.1/7.1、定理8.1/10.1。现代B级重构正曲率、消失、吹起、喷射与统一幂；原刊逐页核和应用仍待。 | https://www.mathsoc.jp/en/meeting/kodaira100/works.html ; https://www.jstor.org/stable/1969701 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC534129/ ; https://www.imo.universite-paris-saclay.fr/~hugues.auvray/SemM2/Mauri.pdf |
 | C007 | Numdam原刊273、276–277、283–287、294–295、298–301页14页核图；(1.6/7)、(3.2–9)、(6.2/3)、(7.1–3)、(8.1)。现代偶张量正性、辛余不变量、精确权、曲线粗界、移位格整数性及自积放大；(5.10)、(6.2)与几何短正合列尚未独立重构，整体C级。 | https://www.numdam.org/item/PMIHES_1974__43__273_0.pdf ; https://doi.org/10.1007/BF02684373 |
+
+
+## 第五十六轮：Calabi–Yau与多维筛
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C066 | Wiley及CiNii书目339–411、1978年5月互证；原刊正文未取得。Nguyen 2017报告24–25页2页图像核，Moser迭代及L1估计；独立写固定Green核、混合楔积、唯一性、开性、条件二阶及封闭性。原刊证据暂D，关键微分不等式与高阶估计待核。 | https://onlinelibrary.wiley.com/doi/10.1002/cpa.3160310304 ; https://cir.nii.ac.jp/crid/1363670320373302016 ; https://darknmt.github.io/res/Stage2017.pdf ; https://www.numdam.org/issues/AST_1978__58__1_0/ |
+| C091 | Annals原刊383、388–390、412页5页图像核，定理1.1–1.4电子正文定位，命题4.1–4.3及有限维变分；现代权支持、模数、变分取整、截断乘积概率法较弱下界与簇归约。第5节算术主项与误差、42维严格数值证书未重构，C级。 | https://annals.math.princeton.edu/wp-content/uploads/annals-v181-n1-p07-p.pdf ; https://annals.math.princeton.edu/2015/181-1/p07 |
