@@ -834,3 +834,10 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 | 编号 | 核查内容与状态 | 入口 |
 |---|---|---|
 | C049 | 1948年两期167–184、237–254页目录与第一部分DOI 10.2307/3029750核；1937年前作Trans. AMS 41(3),375–481, DOI 10.2307/1989788书目核。数学百科追溯定理至1937年，1948原刊正文未取得，独立原创资格待审。Tennessee现代讲义第1、2、5页图像核格证明、非含单位及复版本。 | https://www.jstor.org/stable/3029750 ; https://www.jstor.org/stable/i351874 ; https://doi.org/10.2307/1989788 ; https://encyclopediaofmath.org/wiki/Stone-Weierstrass_theorem ; https://web.math.utk.edu/~afreire/teaching/m562s26/Stone_Weierstrass_proof.pdf |
+
+
+## 第三十四轮：Tutte原刊完整五页核查
+
+| 编号 | 核查证据 | 来源 |
+|---|---|---|
+| C130 | 原刊107--111页五幅扫描实际核查，108--109页式(1)--(3)、引理及I--II，110页III--IV及矩阵判别，111页V及指定边推论；1946收稿、宣读，1947正式刊年。原刊核心证明已现代重构；不把1958亏格公式及1965算法归入原刊。 | https://web.eecs.umich.edu/~pettie/matching/Tutte-factorization-of-linear-graphs.pdf |
