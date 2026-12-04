@@ -197,7 +197,7 @@ K仅表示实际查阅出版者书目，非全文核查。P条目为暂录，作
 | C129 | P. Erdős | Some remarks on the theory of graphs | 1947 | 概率方法 | P |
 | C130 | W. T. Tutte | The factorization of linear graphs | 1947 | 图匹配 | P |
 | C131 | P. Hall | On representatives of subsets | 1935 | 组合匹配 | P |
-| C132 | H. Davenport, A. Heilbronn | On the density of discriminants of cubic fields. II | 1971 | 算术统计 | P |
+| C132 | H. Davenport, H. Heilbronn | On the density of discriminants of cubic fields. II | 1971 | 算术统计 | P |
 | C133 | C. L. Siegel | Über einige Anwendungen diophantischer Approximationen | 1929 | 丢番图逼近，出版类型待审 | P |
 | C134 | K. F. Roth | Rational approximations to algebraic numbers | 1955 | 丢番图逼近 | P |
 | C135 | A. Baker | Linear forms in the logarithms of algebraic numbers | 1966 | 超越数论 | P |
@@ -734,3 +734,5 @@ C061深化：当前主稿已在原光滑奇核基础上完成最大截断弱型�
 C134证据深化（不重复计数）：Cambridge原刊条目标记Research Article，Mathematika 2(1), 1–20 (1955)，DOI 10.1112/S0025579300000644，https://www.cambridge.org/core/journals/mathematika/article/rational-approximations-to-algebraic-numbers/EFB89E2873019B246F004FAA06E05A7F 。Roth本人1958年ICM报告印刷203–209页电子文字§1–7，https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1958/ICM1958.ocr.pdf#page=267 ，确认指数2的主定理及多变量辅助多项式、指数引理与非消失策略。报告截图失败，OCR个别公式明显错乱，未照搬其数字常数；1955原刊完整证明尚未核。试写以独立现代基础引理和精确标明的关键缺口为主。
 
 按既有口径：334个登记编号，312篇范围内暂定候选，22条排除或暂缓，新增5个书目证据编号，总证据233个（含暂缓项），范围内232个，80篇待核。仍非最终合格实体或全文核查数。
+
+C134后续升级（同编号，不重复计数）：通过Cambridge原刊直链 https://www.cambridge.org/core/services/aop-cambridge-core/content/view/EFB89E2873019B246F004FAA06E05A7F/S0025579300000644a.pdf/rational-approximations-to-algebraic-numbers.pdf 实际取得电子文字及全部20页扫描，核对原刊引理1–9与末页证明。主稿重构引理1–7的Wronskian、整数分离、高度、指数递推，以Chebyshev估计替代引理8，并明确完成引理9所需构造与最终选参。主结论现代证明暂列B级；未独立重构第2页另述代数数逼近推广。大会报告出版书目据2018年BLMS纪念论文文献表第18条，https://doi.org/10.1112/blms.12143 ，1958报告，1960出版，203–210页；已读报告203–209页，不把未核报告末页算作已读。C132初录第二作者A. Heilbronn为误，应为H. Heilbronn，已更正初登记行。
