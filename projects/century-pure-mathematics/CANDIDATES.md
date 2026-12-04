@@ -898,3 +898,10 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C196 | Numdam档案卷7(1940),283–339；印刷283、285、287、290、293、294、339页图像核，末页1939-03-29收稿，通行1939引文不等于确切刊行年。第1节明示已知无限可分律回顾；式(15)–(18)、定理2与定理1指数关系核。现代卷积半群三元组不是本篇新贡献，局部时间与其余定理待核。 | https://www.numdam.org/item/CM_1940__7__283_0.pdf |
 | C047 | 现代补充有界增长Wiener–Ikehara及素数定理证明，Ikehara 1931卷10,1–12 DOI书目核，作为辅助文献，不新增候选。Wiener原刊页图和一般Stieltjes形式仍待。 | https://doi.org/10.1002/sapm19311011 ; https://www.jstor.org/stable/1968102 |
+
+## 第四十二轮：Lévy局部时间及Harris常返证据
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C196 | 原刊317页反射过程律、330页第9节式(65)、339页末段占据极限图像核；现代Tanaka及固定水平对称占据极限、Lévy反射恒等式与零集基础，非原刊短游程计数全证。一般实轴无限可分律嵌入为现代补充。 | https://www.numdam.org/item/CM_1940__7__283_0.pdf |
+| C199 | Berkeley原刊电子文本113–119页；115页条件C、116页定理1及引理1、117–119页密度和返回核引理定位；截图失败。1956卷2,113–124，1960俄译分离。现代证明含联合密度、重叠收缩、游程提升与唯一性；会议原创资格待审。 | https://digicoll.lib.berkeley.edu/nanna/record/112840/files/math_s3_v2_article-08.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0 ; https://www.mathnet.ru/php/archive.phtml?jrnid=mat&option_lang=eng&paperid=125&wshow=paper |
