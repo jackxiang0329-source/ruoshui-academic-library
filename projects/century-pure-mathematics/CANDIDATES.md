@@ -751,3 +751,13 @@ C134后续升级（同编号，不重复计数）：通过Cambridge原刊直链 
 C053证据升级（同编号，不重复计数）：出版者正式条目 https://www.jstage.jst.go.jp/article/pjab1912/20/8/20_8_519/_article/-char/en 与大学研究者托管原刊 https://djalil.chafai.net/docs/M2/history-brownian-motion/Ito%20-%201944.pdf 。本轮实际取得六页截图519–524；核定义式(2.1)、定理2.1、2.2、3.1–3.3及末页二阶修正公式。原刊注明Paley–Wiener先行确定性积分工作，末页公式引用早期成果。本章现代重构平方可积可预测积分、连续鞅、最大估计、连续适应局部积分与一维公式，未证明原文全部G、S*函数类的等价对应。
 
 按历史账目口径，新增5个书目证据编号，总证据238（含暂缓项），范围内暂计237/312，75篇待核。历史编号计数并非全部原刊复核或最终实体资格审计。
+
+## 第二十七轮：拓扑原刊升级及三项书目核查（2026-12-04）
+
+| 编号 | 核查内容与状态 | 证据 |
+|---|---|---|
+| C099 | 升级既有证据；原刊637、638页扫描分别核定理I、Ia和II，后者列整数不变量的同伦不变性、前复合度乘法和取值1，并解释环绕数；未审639–665页。 | https://webhomes.maths.ed.ac.uk/~v1ranick/papers/hopf.pdf |
+| C102 | 升级既有证据；PMC原刊117–120页四幅图像均核。第4节公理1–7，第5节复形唯一性，第6节一般空间的比较与非唯一性，第7节推广。原刊是简短公告，原创资格另审，不能等同后来的专著。 | https://pmc.ncbi.nlm.nih.gov/articles/PMC1078770/ |
+| C049 | JSTOR原刊卷期及学术书目核：Mathematics Magazine 21(4), 167–184、21(5), 237–254 (1948)，两部分；须审分别贡献及与1937年原论文的关系，当前不拆出新编号或认定独立原创资格。 | https://www.jstor.org/stable/i351873 ; https://www.jstor.org/stable/i351874 ; https://celebratio.org/Stone_MH/article/377/ |
+| C101 | Whitehead, Combinatorial homotopy. I, Bull. Amer. Math. Soc. 55 (1949), 213–245；MR0030759，机构书目核，未审原文。 | https://kerodon.net/bibliography/MR30759 ; https://mathscinet.ams.org/mathscinet/2006/mathscinet/mrcit/individual.html?mrauthid=206849 |
+| C103 | Cartan, Idéaux et modules de fonctions analytiques de variables complexes, Bull. Soc. Math. France 78 (1950), 29–64，DOI 10.24033/bsmf.1409；Numdam书目核，未审原文。 | https://archive.numdam.org/articles/10.24033/bsmf.1409/ |
