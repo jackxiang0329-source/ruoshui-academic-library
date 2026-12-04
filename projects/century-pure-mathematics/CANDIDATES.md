@@ -982,3 +982,11 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C035 | Bull. AMS (N.S.) 12(1),1985,103–111，DOI核；104–105、107–108页图像核，103页电子文本核，定理1/2/3/6/12/15。Kauffman 1987原刊396–399页图像核。现代图迹、Markov稳定、状态和、skein、指数奇偶及特值；正迹及其余原刊定理未重构。 | https://doi.org/10.1090/S0273-0979-1985-15304-2 ; https://scispace.com/pdf/a-polynomial-invariant-for-knots-via-von-neumann-algebras-2w7tukqxnv.pdf ; https://webhomes.maths.ed.ac.uk/~v1ranick/papers/kauffmanjones.pdf |
 | C058 | PNAS 36(1),1950,48–49，DOI及两页相关图像核；49页闭图、凸值及Kakutani固定点、零和推论，1949转呈与1950刊行分离。现代Kakutani网证明、连续增益路线、极小极大与近似界；纯数学资格仍待专审。 | https://doi.org/10.1073/pnas.36.1.48 ; https://albertlei.github.io/games2024/slides/nash1950.pdf |
+
+
+## 第五十四轮：指标定理与性质T
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C006 | 原刊484–486、497–498、503–504、506、508–510、515–520、522、526、530页图像核；(3.1)、(4.6)、(6.1)–(6.7)、(7.1)，1967-12-14收稿。现代Fredholm、符号类、Thom推前、强公理唯一性及圆周归一化、平凡积；第8–9节一般解析切除与关联丛乘法尚待，整体C级。 | https://math.uchicago.edu/~shmuel/tom-readings/ASI.pdf ; https://annals.math.princeton.edu/1968/87-3/p05 |
+| C107 | 英译63–65页全部三页图像核；原俄文71–74页与译本分开记录，1966-10-10收稿。定理1–6及引理1–5定位；现代有限生成、正规扩张、离散格点传递、实SL_n相对T路线及扩张图推论。一般局部域及定理6待证，现代实域B级依谱定理和诱导构造。 | https://www.mathnet.ru/php/archive.phtml?jrnid=faa&option_lang=eng&paperid=2807&wshow=paper ; https://algebra.ugent.be/hdx/files/ExercisesChatterji.pdf |
