@@ -237,3 +237,23 @@ K仅表示实际查阅出版者书目，非全文核查。P条目为暂录，作
 | C083 | 复核：Elia Bruè, Aaron Naber, Daniele Semola, Fundamental groups and the Milnor conjecture, Annals 201(1), 225–289 (2025)，在线发表2025-01-09；不重复计数 | https://annals.math.princeton.edu/2025/201-1/p04 |
 
 累计160条登记，145篇范围内暂定候选，20篇有书目证据，125篇待核，15条排除或暂缓；正式入选0篇。此次仅核查书目及出版日期，不代表已核全文。
+
+
+## 2026-12-04 第七轮书目核查
+
+本轮实际查阅以下出版者书目或期刊档案；新增K仅表示列出的书目字段已核，不代表原文或证明已核。编号及既有候选保持不变。
+
+| 编号 | 核实书目及范围 | 证据 |
+|---|---|---|
+| C001 | Kurt Gödel, Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I, Monatshefte für Mathematik und Physik 38 (1931), 173–198；出版日1931-12-01，DOI 10.1007/BF01700692 | https://link.springer.com/article/10.1007/BF01700692 |
+| C003 | John Nash, The Imbedding Problem for Riemannian Manifolds, Annals 63(1) (1956), 20–63；DOI 10.2307/1969989；期刊卷期档案 | https://www.jstor.org/stable/i307280 |
+| C006 | Michael Francis Atiyah, Isadore Manuel Singer, The index of elliptic operators. I., Annals 87(3) (1968), 484–530；DOI 10.2307/1970715，MR0236950 | https://annals.math.princeton.edu/1968/87-3/p05 |
+| C007 | Pierre Deligne, La conjecture de Weil : I, Publications Mathématiques de l’IHÉS 43 (1974), 273–307；DOI 10.1007/BF02684373，MR340258 | https://www.numdam.org/articles/10.1007/BF02684373/ |
+| C008 | Andrew Wiles, Modular elliptic curves and Fermat’s Last Theorem, Annals 141(3) (1995)；DOI 10.2307/2118559，MR1333035；本次期刊页面未列页码，暂不补录 | https://annals.math.princeton.edu/1995/141-3/p01 |
+| C012 | Yitang Zhang, Bounded gaps between primes, Annals 179(3) (2014), 1121–1174；DOI 10.4007/annals.2014.179.3.7，MR3171761，在线2014-05-01 | https://annals.math.princeton.edu/2014/179-3/p07 |
+| C014 | Henry Cohn, Abhinav Kumar, Stephen D. Miller, Danylo Radchenko, Maryna Viazovska, The sphere packing problem in dimension 24, Annals 185(3) (2017), 1017–1033；DOI 10.4007/annals.2017.185.3.8，MR3664817；摘要确认最优周期堆积唯一性，不扩张为任意堆积唯一性 | https://annals.math.princeton.edu/2017/185-3/p08 |
+| C045 | J. v. Neumann, Proof of the Quasi-Ergodic Hypothesis, PNAS 18(1) (1932), 70–82；DOI 10.1073/pnas.18.1.70，出版日1932-01-15 | https://doi.org/10.1073/pnas.18.1.70 |
+| C046 | George D. Birkhoff, Proof of the Ergodic Theorem, PNAS 17(12) (1931), 656–660；出版日1931-12-15，DOI 10.1073/pnas.17.2.656（按出版者所列，不自行改为17.12.656） | https://doi.org/10.1073/pnas.17.2.656 |
+| C025 | Alexandre Grothendieck, Sur quelques points d’algèbre homologique, Tohoku Mathematical Journal, Second Series 9(2) (1957)；DOI 10.2748/tmj/1178244839。题名、作者、卷期年及DOI已核；页码冲突尚未消歧：J-STAGE列119–183，Stacks Project列119–221。暂不认定终页，后续核对原刊分期及全文。 | https://www.jstage.jst.go.jp/article/tmj1949/9/2/9_2_119/_article/-char/ja/ ; https://stacks.math.columbia.edu/bibliography/Tohoku |
+
+十篇原先待核记录新增可追溯书目证据（其中一篇存在已记录的页码冲突）；累计160条登记，145篇范围内暂定候选，30篇具有书目证据，115篇待核，15条排除或暂缓；正式入选0篇。未核全文，不计全文完成量。
