@@ -511,3 +511,24 @@ K仅表示实际查阅出版者书目，非全文核查。P条目为暂录，作
 未升级的线索：C021 Stacks Project二手书目列Trans. AMS 58 (1945), 231–294，AMS/DOI访问失败；C122 Stanford Encyclopedia of Philosophy二手书目列Math. Ann. 112 (1936), 727–742，DOI 10.1007/BF01565439访问失败；C019 JSTOR仅返回题名而正文与完整书目未返回；C040 DOI访问失败。以上均保持P，不增加已核计数。C046复访PNAS出版者页面，既有书目证据不重复计数。
 
 累计334条登记、313篇范围内暂定候选、21条排除或暂缓；160篇有范围内书目证据（含C025未解决页码冲突），153篇待核。原文获取与核心证明核查是独立于书目计数的证据层级。正式入选及候补均为0。
+
+
+## 2026-12-04 第十三轮：早期经典书目与Ramsey原文核查
+
+以下七项此前未列可追溯书目核查账目，本轮补核。扫描件检查仅限明确标注的页面，不将全文可取得等同逐定理证明已核。
+
+| 编号 | 已核字段与范围 | 一手来源 |
+|---|---|---|
+| C004 | John Milnor, On Manifolds Homeomorphic to the 7-Sphere, Annals 64(2), 399–405 (1956)；核对原刊扫描首页及印刷399页，定理1涉及模7不变量，尚未核其完整证明 | https://sites.math.rutgers.edu/~feehan/teaching/math866/milnor7sphere.pdf |
+| C026 | Stephen Smale, Generalized Poincaré's Conjecture in Dimensions Greater Than Four, Annals 74(2), 391–406 (1961)；扫描件印刷391页，定理A结论为同胚而非微分同胚，维数至少5；完整证明待核 | https://www.math.uchicago.edu/~shmuel/tom-readings/Smale%2C%20PC.pdf |
+| C063 | Lennart Carleson, On Convergence and Growth of Partial Sums of Fourier Series, Acta Mathematica 116 (1966), 135–157；原刊扫描首页核定理(c)的L²几乎处处收敛；原始证明尚未重构 | https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6015-11511_2006_Article_BF02392815.pdf |
+| C128 | P. Erdős, G. Szekeres, A combinatorial problem in geometry, Compositio Mathematica 2 (1935), 463–470；Zbl 0012.27010，Numdam原刊书目，未核全文 | https://www.numdam.org/item/CM_1935__2__463_0/ |
+| C158 | Raoul Bott, The Stable Homotopy of the Classical Groups, Annals 70(2), 313–337 (1959)，DOI 10.2307/1970106；原刊卷期目录，注意区别1957年PNAS同名短文 | https://www.jstor.org/stable/i307296 |
+| C159 | J. F. Adams, On the Non-Existence of Elements of Hopf Invariant One, Annals 72(1), 20–104 (1960)，DOI 10.2307/1970147；原刊卷期目录 | https://www.jstor.org/stable/i307304 |
+| C160 | J. F. Adams, Vector Fields on Spheres, Annals 75(3), 603–632 (1962)；原刊扫描印刷603页核对定理1.1，最大向量场数的上界；完整证明待核 | https://www.math.ens.psl.eu/~benoist/refs/Adams.pdf |
+
+C127 原文证据升级：马里兰大学托管原刊扫描件 https://www.cs.umd.edu/~gasarch/BLOGPAPERS/ramseyorig.pdf ，核查印刷264–269页（PDF索引0–5）。1928-11-28收稿、1928-12-13报告；出版者卷年1930。定理A为有限色的无限齐性子集定理，定理B为有限齐性子集定理，原文通过定理C与递推给出有限证明。现代证明另见主稿；原论文后半形式逻辑部分未核。不重复增加书目数。
+
+C146、C147 的JSTOR入口分别为 https://www.jstor.org/stable/1970486 和 https://www.jstor.org/stable/1970547 ，本轮仅返回题名，未返回完整原刊书目；继续维持P，其他文献的转引不代替原刊核查。
+
+累计334条登记、313篇范围内暂定候选、21条排除或暂缓；167篇已有书目证据、146篇待核。正式入选及候补均为0。
