@@ -592,3 +592,18 @@ C013后继证明：Romik, On Viazovska's modular form inequalities, PNAS 120(43)
 来源：https://pubmed.ncbi.nlm.nih.gov/37851677/ ，https://arxiv.org/pdf/2303.13427 。
 
 累计334条登记、313篇范围内暂定候选、21条排除或暂缓；184篇已有至少部分可追溯书目证据、129篇待核。原刊、机构档案与完整证明的证据等级不混同。正式入选及候补均为0。
+
+
+## 2026-12-04 第十七轮：经典书目及轮廓构造审计
+
+| 编号 | 已核书目与证据范围 | 来源 |
+|---|---|---|
+| C022 | Jean-Pierre Serre, Homologie singulière des espaces fibrés. Applications, Annals 54(3), 425–505 (1951)，原刊扫描首页及JSTOR封页，收稿1951-05-04；导言核对奇异同调谱序列与环路空间问题 | https://webhomes.maths.ed.ac.uk/~v1ranick/papers/serre.pdf |
+| C023 | Kunihiko Kodaira, On Kähler varieties of restricted type (an intrinsic characterization of algebraic varieties), Annals 60 (1954), 28–48, DOI 10.2307/1969701；日本数学会纪念文献目录第38项，区别第37项PNAS短文313–316页；原刊全文待核 | https://www.mathsoc.jp/en/meeting/kodaira100/works.html |
+| C050 | I. Gelfand, Normierte Ringe, Rec. Math. [Mat. Sbornik] N.S. 9(51)(1), 3–24 (1941)，收稿1940-06-27，MR4726；原刊数字档案 | https://www.mathnet.ru/eng/sm6046 |
+| C062 | E. M. Stein, On Limits of Sequences of Operators, Annals 74(1), 140–170 (1961)，JSTOR封页及大学托管原刊 | https://www1.cmc.edu/pages/faculty/MONeill/Math%20138/papers138/Stein.pdf |
+| C078 | Harry Furstenberg, Disjointness in Ergodic Theory, Minimal Sets, and a Problem in Diophantine Approximation, Mathematical Systems Theory 1(1), 1–49 (1967)，DOI 10.1007/BF01692494；作者机构档案，原刊PDF直接访问失败，限书目证据 | https://cris.huji.ac.il/en/publications/disjointness-in-ergodic-theory-minimal-sets-and-a-problem-in-diop/ |
+
+以上五项此前待核，均升级为至少部分可追溯书目证据，不声称全文证明已审；C023、C078为学会或机构档案。累计334条登记、313篇范围内暂定候选、21条排除或暂缓；189篇有证据、124篇待核。
+
+C013：重新逐页核查原刊999–1003、1005–1009页，推导命题1、2、5、6的轮廓构造。式(52)的轮廓与式(53)一致，但从式(53)令z=it得到负4i，而式(58)、(61)、定理4采用正4i对应的约定。讲义明确把式(52)的字面轮廓记为b_orig，取b=-b_orig，与式(58)、(61)、定理4的后段约定相合；这是一项公式一致性审计，尚未取得正式勘误。经典模形式恒等式继续列作外部输入。
