@@ -21,7 +21,7 @@ jobs:
       - name: 预检仓库源码及模板
         shell: bash
         run: |
-          set -eu
+          set -euo pipefail
           project=projects/century-pure-mathematics
           {
             git rev-parse HEAD
@@ -51,18 +51,24 @@ jobs:
               project=projects/century-pure-mathematics
               template=templates/elegantbook
             fi
+            log="$project/ci-tex-preflight.log"
+            # 在退出时打印日志；预检失败也保留诊断信息。
+            trap 'status=$?; cat "$log" 2>/dev/null || true; exit "$status"' EXIT
             {
               pwd
               xelatex --version
               latexmk -v
               biber --version
               fc-match 'Noto Serif CJK SC'
+              fc-match 'Liberation Sans'
               test -s "$project/main.tex"
               test -s "$project/references.bib"
               test -s "$template/elegantbook.cls"
               (cd "$project" && kpsewhich elegantbook.cls)
-            } > "$project/ci-tex-preflight.log" 2>&1
-            cat "$project/ci-tex-preflight.log"
+              for pkg in ctex.sty biblatex.sty fontspec.sty tcolorbox.sty adforn.sty; do
+                kpsewhich "$pkg"
+              done
+            } > "$log" 2>&1
       - name: 保存编译日志
         if: always()
         uses: actions/upload-artifact@v4
