@@ -70,7 +70,7 @@
 | C049 | Marshall H. Stone | The generalized Weierstrass approximation theorem | 1948 | 函数逼近 |
 | C050 | Israel Gelfand | Normierte Ringe | 1941 | Banach代数 |
 | C051 | Israel Gelfand, Mark Naimark | On the imbedding of normed rings into the ring of operators in Hilbert space | 1943 | 算子代数 |
-| C052 | Laurent Schwartz | Généralisation de la notion de fonction, de dérivation, de transformation de Fourier et applications mathématiques et physiques | 1948 | 广义函数；书目待核 |
+| C052 | Laurent Schwartz | Généralisation de la notion de fonction, de dérivation, de transformation de Fourier et applications mathématiques et physiques | 1945（Numdam档案卷年；实际刊行日待核） | 广义函数；旧误录1948已修，研究简述性质专审 |
 | C053 | Kiyosi Itô | On stochastic integral | 1944 | 随机分析 |
 | C054 | Joseph L. Doob | Regularity properties of certain families of chance variables | 1940 | 随机过程 |
 | C055 | William Feller | The general diffusion operator and positivity preserving semi-groups in one dimension | 1954 | 概率与分析 |
@@ -847,3 +847,9 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 | 编号 | 核查内容 | 入口 |
 |---|---|---|
 | C126 | Nieuw Archief voor Wiskunde (2) 15 (1927),212–216，CiNii及数学百科互证；原刊全文未取得，现代WWU讲义第2页图像核双重归纳；1998作者回顾书目定位。 | https://cir.nii.ac.jp/crid/1573387449045250304 ; https://encyclopediaofmath.org/wiki/Van_der_Waerden_theorem ; https://faculty.sarkara.wwu.edu/VdW.pdf ; https://ems.press/journals/em/articles/647 |
+
+## 第三十五轮：分布理论年份纠偏与原刊核查
+
+| 编号 | 核查内容与状态 | 证据入口 |
+|---|---|---|
+| C052 | Numdam同名原刊21 (1945),57–74，首页脚注1946课程；1945仅档案卷年，实际刊行日待查。首页及60–62、68、72–73页图像核，定义1–3、式(4)–(8)、卷积、正则化与周期展开；导言明确主要为无证明简述，原创资格专审。另文Théorie des distributions et transformation de Fourier卷23(1947–1948),7–24只核书目，暂作辅助不重复登记。 | https://www.numdam.org/item/AUG_1945__21__57_0/ ; https://www.numdam.org/item/AUG_1947-1948__23__7_0/ |
