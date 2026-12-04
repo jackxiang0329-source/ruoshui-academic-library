@@ -736,3 +736,18 @@ C134证据深化（不重复计数）：Cambridge原刊条目标记Research Arti
 按既有口径：334个登记编号，312篇范围内暂定候选，22条排除或暂缓，新增5个书目证据编号，总证据233个（含暂缓项），范围内232个，80篇待核。仍非最终合格实体或全文核查数。
 
 C134后续升级（同编号，不重复计数）：通过Cambridge原刊直链 https://www.cambridge.org/core/services/aop-cambridge-core/content/view/EFB89E2873019B246F004FAA06E05A7F/S0025579300000644a.pdf/rational-approximations-to-algebraic-numbers.pdf 实际取得电子文字及全部20页扫描，核对原刊引理1–9与末页证明。主稿重构引理1–7的Wronskian、整数分离、高度、指数递推，以Chebyshev估计替代引理8，并明确完成引理9所需构造与最终选参。主结论现代证明暂列B级；未独立重构第2页另述代数数逼近推广。大会报告出版书目据2018年BLMS纪念论文文献表第18条，https://doi.org/10.1112/blms.12143 ，1958报告，1960出版，203–210页；已读报告203–209页，不把未核报告末页算作已读。C132初录第二作者A. Heilbronn为误，应为H. Heilbronn，已更正初登记行。
+
+
+## 第二十六轮：随机积分原刊升级与拓扑书目
+
+| 编号 | 核实字段及边界 | 来源 |
+|---|---|---|
+| C097 | Hassler Whitney, Differentiable Manifolds, Annals 37(3), 645–680 (1936), DOI 10.2307/1968482；大学托管原刊645页截图确认导言所述欧氏嵌入及一般位置逼近结论，1936-02-10收稿；与同年10月另一篇嵌入论文分开。尚未审全证明。 | https://users.ime.usp.br/~gorodski/teaching/mat5799-2018/whitney.pdf ; https://www.jstor.org/stable/i307187 ; https://www.scienceopen.com/document?vid=0b511ca1-9ce4-40b0-bb75-f0f19516d46c |
+| C098 | Marston Morse, The foundations of the calculus of variations in the large in m-space (first paper), Trans. AMS 31(3), 379–404 (1929)。美国国家科学院纪念文书目及Numdam后继文献确认1929，原初记录1928混淆了另一篇卷30、213–274的论文；保留旧记录及更正，不将两篇合并。原刊全文未核，DOI暂不填写。 | https://www.nationalacademies.org/read/4548/chapter/12 ; https://www.numdam.org/issues/MSM_1938__92__1_0/ |
+| C099 | Heinz Hopf, Über die Abbildungen der dreidimensionalen Sphäre auf die Kugelfläche, Mathematische Annalen 104, 637–665 (1931)。Edinburgh托管扫描首页637页视觉核查Satz I明确有无限多个S³到S²的同伦类，并非仅非平凡映射的存在；尚未核完整证明。 | https://webhomes.maths.ed.ac.uk/~v1ranick/papers/hopf.pdf |
+| C100 | Eduard Čech, Théorie générale de l'homologie dans un espace quelconque, Fundamenta Mathematicae 19, 149–183 (1932)，捷克数学数字图书馆书目，未核原文。 | https://dml.cz/handle/10338.dmlcz/501004 |
+| C102 | Samuel Eilenberg, Norman E. Steenrod, Axiomatic Approach to Homology Theory, PNAS 31(4), 117–120 (1945), DOI 10.1073/pnas.31.4.117；PubMed/PMC出版记录，未审全文，不与后来的专著合并。 | https://pubmed.ncbi.nlm.nih.gov/16578143/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC1078770/ |
+
+C053证据升级（同编号，不重复计数）：出版者正式条目 https://www.jstage.jst.go.jp/article/pjab1912/20/8/20_8_519/_article/-char/en 与大学研究者托管原刊 https://djalil.chafai.net/docs/M2/history-brownian-motion/Ito%20-%201944.pdf 。本轮实际取得六页截图519–524；核定义式(2.1)、定理2.1、2.2、3.1–3.3及末页二阶修正公式。原刊注明Paley–Wiener先行确定性积分工作，末页公式引用早期成果。本章现代重构平方可积可预测积分、连续鞅、最大估计、连续适应局部积分与一维公式，未证明原文全部G、S*函数类的等价对应。
+
+按历史账目口径，新增5个书目证据编号，总证据238（含暂缓项），范围内暂计237/312，75篇待核。历史编号计数并非全部原刊复核或最终实体资格审计。
