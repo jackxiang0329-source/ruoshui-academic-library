@@ -891,3 +891,10 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 | 编号 | 核查内容及状态 | 入口 |
 |---|---|---|
 | C047 | Annals (2) 33(1),1932,1–100，DOI 10.2307/1968102；JSTOR卷期与CiNii互证，网页转录定位9–10页定理II、19–20页定理IV、25–26页定理VIII、引理IIb–IIe及17–19页证明。JSTOR PDF入口仅返回网页，原刊页图未得，OCR公式不作精确照录。数学百科检索摘要支持现代平均形式，正文入口失败。 | https://www.jstor.org/stable/i307170 ; https://cir.nii.ac.jp/crid/1363670318289249152 ; https://paperzz.com/doc/7287115/tauberian-theorems-norbert-wiener-the-annals-of-mathematics ; https://encyclopediaofmath.org/wiki/Wiener_Tauberian_theorem |
+
+## 第四十一轮：Lévy原刊证据与Tauber补充
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C196 | Numdam档案卷7(1940),283–339；印刷283、285、287、290、293、294、339页图像核，末页1939-03-29收稿，通行1939引文不等于确切刊行年。第1节明示已知无限可分律回顾；式(15)–(18)、定理2与定理1指数关系核。现代卷积半群三元组不是本篇新贡献，局部时间与其余定理待核。 | https://www.numdam.org/item/CM_1940__7__283_0.pdf |
+| C047 | 现代补充有界增长Wiener–Ikehara及素数定理证明，Ikehara 1931卷10,1–12 DOI书目核，作为辅助文献，不新增候选。Wiener原刊页图和一般Stieltjes形式仍待。 | https://doi.org/10.1002/sapm19311011 ; https://www.jstor.org/stable/1968102 |
