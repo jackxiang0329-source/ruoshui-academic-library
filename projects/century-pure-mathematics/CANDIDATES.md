@@ -768,3 +768,12 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C021 | 原刊232、248、249页三幅扫描实际核查；导言双对偶，§7自然变换式(7.1)、(7.2)、定理7.1逐变量自然性。未核其余各节全部证明。 | https://people.math.osu.edu/cogdell.1/6112-Eilenberg%26MacLane-www.pdf |
 | C051 | MathNet书目确认，原刊第198页可检索定理文字确认等距保星算子表示；PDF打开重定向书目，未完成视觉核验和公理全集逐项核对。1994年纪念论文集重印为独立影响线索。 | https://www.mathnet.ru/eng/sm6155 ; https://doi.org/10.1090/conm/167 |
+
+## 第二十九轮：实闭域、算术几何及同卷文献核查（2026-12-04）
+
+| 编号 | 核查内容与状态 | 证据 |
+|---|---|---|
+| C174 | Artin, Beweis des allgemeinen Reziprozitätsgesetzes, Abh. Math. Sem. Univ. Hamburg 5 (1927), 353–363；汉堡大学原刊档案确认书目，未核原文。 | https://abhandlungen.math.uni-hamburg.de/archiv.php?vol=5 |
+| C175 | Artin、Schreier，Algebraische Konstruktion reeller Körper，Hamburg 5 (1927), 85–99；确认与C176不同论文，原文未审。 | https://abhandlungen.math.uni-hamburg.de/archiv.php?vol=5 |
+| C176 | Artin、Schreier，Eine Kennzeichnung der reell abgeschlossenen Körper，Hamburg 5 (1927), 225–231；DOI 10.1007/BF02952522，原刊入口未打开。康斯坦茨讲义第一章§6电子文字、印刷19页图像核有限闭包刻画及推论；不可视作原刊原证核查。 | https://abhandlungen.math.uni-hamburg.de/archiv.php?vol=5 ; https://cir.nii.ac.jp/crid/1360011146262756224 ; https://www.math.uni-konstanz.de/~scheider/vorles/1920ws/ERA.pdf |
+| C020 | Weil, Bull. AMS 55 (1949), 497–508, DOI 10.1090/S0002-9904-1949-09219-4。大学托管电子重排版第1–5页实际视觉核查，式(3)–(5)；第8页电子文字核一般高维结论仍是猜想。第2页明确自述计数部分主要整理已有结果，末尾附记同期Hua–Vandiver；标记原创资格专审，不宣称原刊解决一般Weil猜想。 | https://download.uni-mainz.de/mathematik/Algebraische%20Geometrie/Lehre/WS23.Padische.Weil.nf.pdf ; https://cir.nii.ac.jp/crid/1362825894700880640 |
