@@ -1006,3 +1006,11 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C066 | Wiley及CiNii书目339–411、1978年5月互证；原刊正文未取得。Nguyen 2017报告24–25页2页图像核，Moser迭代及L1估计；独立写固定Green核、混合楔积、唯一性、开性、条件二阶及封闭性。原刊证据暂D，关键微分不等式与高阶估计待核。 | https://onlinelibrary.wiley.com/doi/10.1002/cpa.3160310304 ; https://cir.nii.ac.jp/crid/1363670320373302016 ; https://darknmt.github.io/res/Stage2017.pdf ; https://www.numdam.org/issues/AST_1978__58__1_0/ |
 | C091 | Annals原刊383、388–390、412页5页图像核，定理1.1–1.4电子正文定位，命题4.1–4.3及有限维变分；现代权支持、模数、变分取整、截断乘积概率法较弱下界与簇归约。第5节算术主项与误差、42维严格数值证书未重构，C级。 | https://annals.math.princeton.edu/wp-content/uploads/annals-v181-n1-p07-p.pdf ; https://annals.math.princeton.edu/2015/181-1/p07 |
+
+
+## 第五十七轮：Wiles与Taylor–Wiles
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C008 | 原刊443–551书目补齐；446、448、515、524页4页图像核，447页图像入口失败；0.2–0.5、2.17、3.3定位。现代切空间、特征零余切、Fitting夹逼、半稳定与Frey归约；局部条件、Selmer估计、数值判据一般证明、3–5构造待，C级。 | https://jontalle.web.engr.illinois.edu/Public/Wiles-Fermat.95.pdf ; https://annals.math.princeton.edu/1995/141-3/p01 |
+| C036 | 正式期刊553–572书目核；1994-10-07作者稿4、5、11、12页4页图像核；定理1/2、第3节推论1。群环余切、有限截断、对角选择、极限自由性、维数刚性、增广正则序列现代代数证明；模曲线自由性与对偶Selmer选素数未重构，C级。 | https://virtualmath1.stanford.edu/~rltaylor/hecke.pdf ; https://annals.math.princeton.edu/1995/141-3/p02 |
