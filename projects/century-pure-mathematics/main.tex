@@ -4818,6 +4818,125 @@ $D(d)\downarrow\iff H(d,d)=0\iff D(d)\not\downarrow$，矛盾。通用模拟半�
 \section{参考文献与延伸阅读}
 原刊\cite{turing1937}，扫描 \url{https://theory.stanford.edu/~trevisan/cs103-14/turing.pdf}；勘误书目\cite{turing1938correction}；现代讲义 \url{https://www.umsu.de/logic3/06-turing.html} 第6章。完备性见第\ref{chap:c288}章。
 
+
+\chapter{Gödel 不完备性定理：算术化、自指与一致性的边界}
+\label{chap:c001}
+\noindent\textbf{状态：}候选C001试稿。德文原刊186--189、196--197页六幅扫描实际核查。以下为B级现代重构：明确调用算术表示定理、函数逐数值唯一表示及标准证明谓词的可导性条件；未逐式重建原刊类型系统P的46项编码定义。Rosser改进属于1936年后继成果。
+
+\section{原始论文信息}
+K.~Gödel, \emph{Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I}, Monatshefte für Mathematik und Physik 38 (1931), 173--198，DOI 10.1007/BF01700692。\cite{godel1931} 第186页定理V为递归关系表示，第187--189页定理VI为不完备性，第196--197页定理XI为一致性不可证。原刊的递归概念对应今日原始递归的历史用法，本文不将其与任意部分可计算函数直接等同。
+
+\section{历史背景与问题起源}
+第\ref{chap:c288}章完备性研究逻辑规则对全部模型的语义后承。此处研究特定算术理论能否决定每个算术句子。原刊使用类型系统P及递归附加公理，借语法算术化把证明关系变成数论关系。1936年Rosser以比较证明编号的方式削弱一致性假设；第二不完备性的现代可导性条件则是后继整理。
+
+\section{预备知识与理论基础}
+设 $T$ 为一阶算术语言中包含 Robinson 算术 $Q$ 的递归可枚举公理理论，使用经典逻辑，$\overline n$ 表示标准数码，$\ulcorner A\urcorner$ 表示元语言中的句子编码（写入公式时取对应数码）。一致性为 $T\nvdash 0=1$；$\omega$ 一致性指不存在公式 $\theta(x)$ 使每个标准 $n$ 都有 $T\vdash\neg\theta(\overline n)$ 而 $T\vdash\exists x\theta(x)$。
+明确调用现代算术表示定理：每个递归关系在 $Q$ 中有逐数码双向表示，即真实实例可证，虚假实例的否定可证；每个总递归函数有图公式 $D(x,y)$，对每个标准输入 $n$，$Q\vdash\forall y(D(\overline n,y)\leftrightarrow y=\overline{f(n)})$。标准原始递归编码可取在自然数中语义正确的公式。详见 Stanford Encyclopedia of Philosophy, Gödel's Incompleteness Theorems, 第2.2--2.4节及其对角引理补充材料。这是外部输入，不由本章不完备性推出。第二定理另限通常的 Peano 算术 PA 或其递归可枚举扩张，配合下文明确的可导性条件；不声称任意弱算术或任意表示公式均满足条件。
+
+\section{核心问题}
+如何将证明关系、代入和句子自身编码放进算术而不形成语义悖论？哪些假设足以推出句子不可证、否定不可证及一致性不可证？必须分清外部的实际证明存在与内部的证明谓词。
+
+\section{主要定理}
+对一致的有效公理化算术扩张 $T\supset Q$，有 Gödel 句 $G$ 满足
+\[
+ T\vdash G\leftrightarrow\neg\operatorname{Prov}_T(\ulcorner G\urcorner).
+\]
+一致性给 $T\nvdash G$；$\omega$ 一致性给 $T\nvdash\neg G$。Rosser 句 $R$ 在仅一致性下满足两边不可证。若采用满足三条可导性条件的标准证明谓词，则一致的 $T$ 不能证明
+$\operatorname{Con}(T)=\neg\operatorname{Prov}_T(\ulcorner0=1\urcorner)$。
+最后一命题限于所列可导性条件，不把所有与一致性在标准模型中同真的句子都称为不可证。
+
+\section{证明思想与逻辑依赖}
+有限证明可附上公理枚举的见证，因而即使公理集合仅可枚举，带证书的证明关系仍可判定。利用函数表示把代入自身数码转化为公式固定点。先在元语言逐个检查标准证明号，再使用一致性或更强的 $\omega$ 一致性。Rosser 用有限编号比较替换无限否定实例；第二定理把第一定理的关键推理搬入理论内部。
+
+\section{严格证明与现代重构}
+\subsection{语法编码与证明证书}
+符号取正整数编号，有限序列 $(a_0,\ldots,a_{k-1})$ 可编码为 $\prod_{i<k}p_i^{a_i+1}$，空列为1；仅允许从第一个素数连续出现的正指数，故长度和分量可有效恢复。变量名、公式括号、推理规则可用有限语法解析检验。代入指定自由变量时先重命名可能捕获的束缚变量，再执行替换；对固定变量代入数码的操作为总递归函数，非法输入规定返回0。
+若 $T$ 的非逻辑公理由机器枚举，则证明编码除公式序列及规则标记外，附每条非逻辑公理出现的有限步数证书。检查证书只需有限步模拟，故有递归关系 $\mathrm{Prf}_T(p,a)$，恰当且仅当 $p$ 是以句子号 $a$ 为结论的有效带证书证明。每个实际证明的有限多非逻辑公理都有证书，故不改变可证句子。选其逐数码表示公式 $P(p,a)$，令 $\operatorname{Prov}_T(a)=\exists pP(p,a)$。标准自然数中该式恰表达实际可证性。真实标准证明号由表示定理给内部可证实例；不存在真实证明并不自动给内部的全称否定。
+
+\subsection{对角固定点引理}
+给一自由变量公式 $A(y)$，定义总函数 $d(n)$ 为将编码 $n$ 的一自由变量公式代入自身数码所得句号，非法输入取0。设 $D(x,y)$ 为其逐数码唯一图表示。构造一自由变量公式 $B(x)=\exists y(D(x,y)\land A(y))$，记 $b$ 为其编码，并令 $L=B(\overline b)$。按外部编码定义 $d(b)=\ulcorner L\urcorner$。图表示给
+$T\vdash\forall y(D(\overline b,y)\leftrightarrow y=\overline{d(b)})$，
+由存在消去及等号替换得到
+\[
+ T\vdash L\leftrightarrow A(\ulcorner L\urcorner).
+\]
+整个构造有效；它只给可证等价，不声称两个公式字面相同，也没有引入真理谓词。
+
+\subsection{Gödel 句与两种一致性}
+取 $A(y)=\neg\operatorname{Prov}_T(y)$ 得 $G$。若 $T\vdash G$，则某标准 $p$ 是证明号，故 $T\vdash P(\overline p,\ulcorner G\urcorner)$，从而 $T\vdash\operatorname{Prov}_T(\ulcorner G\urcorner)$。固定点等价又给其否定，矛盾。因此一致性已足以推出 $T\nvdash G$。
+现在对每个标准 $n$，$n$ 都不是 $G$ 的证明号；由双向表示，$T\vdash\neg P(\overline n,\ulcorner G\urcorner)$。若 $T\vdash\neg G$，固定点等价给 $T\vdash\exists pP(p,\ulcorner G\urcorner)$，这与 $\omega$ 一致性冲突。故两边不可证。若采用标准 $\Sigma_1$ 证明谓词，第二步也可由 $\Sigma_1$ 可靠性排除虚假的存在证明断言。原刊定理VI用 $\omega$ 一致性，本章不将后继削弱误归1931年原证。
+
+\subsection{Rosser 有限界比较}
+以下为1936年改进\cite{rosser1936}。设 $\operatorname{neg}(a)$ 为句子否定的编码函数，以其图公式表达复合。使用对角引理得到句子 $R$，记 $r=\ulcorner R\urcorner$，$s=\ulcorner\neg R\urcorner$，使
+\[
+ T\vdash R\leftrightarrow
+ \forall p\bigl(P(p,\overline r)\to\exists q\le p\,P(q,\overline s)\bigr).
+\]
+这里使用逐数码唯一表示，将固定数码 $r$ 的否定编码化为 $s$。另用 $Q$ 的标准有限界性质：对每个固定标准 $n$，可证 $x\le\overline n$ 当且仅当 $x$ 等于 $0,\ldots,\overline n$ 中之一，并可证 $x<\overline n\lor \overline n\le x$；它们由后继前驱公理对固定数码有限展开，无需全归纳模式。
+若 $T\vdash R$，取实际证明号 $m$。一致性意味着没有 $\neg R$ 的证明，故所有 $j\le m$ 的 $P(\overline j,\overline s)$ 的否定均可证。有限界性质给 $\forall q\le\overline m\,\neg P(q,\overline s)$。而 $P(\overline m,\overline r)$ 可证，固定点右侧给相反存在句，矛盾。
+若 $T\vdash\neg R$，取实际证明号 $n$，则 $P(\overline n,\overline s)$ 可证；一致性排除 $R$ 的所有实际证明。对 $j<n$ 的有限多实例有 $\neg P(\overline j,\overline r)$ 可证，合成 $\forall p<\overline n\,\neg P(p,\overline r)$。对 $p\ge\overline n$ 可直接取 $q=\overline n$ 作为存在见证。两种情况覆盖全部 $p$，故固定点右侧可证，推出 $R$，矛盾。两方向只用一致性及有限界，不用 $\omega$ 一致性。
+
+\subsection{第二不完备性：内部可导性条件}
+缩写 $\Box A=\operatorname{Prov}_T(\ulcorner A\urcorner)$。对标准证明谓词，明确假定以下三条（现代 Hilbert--Bernays--Löb 条件，编号按本章）：
+\[
+\begin{aligned}
+{\rm D1}:&\ T\vdash A\ \Rightarrow\ T\vdash\Box A,\\
+{\rm D2}:&\ T\vdash\Box(A\to B)\to(\Box A\to\Box B),\\
+{\rm D3}:&\ T\vdash\Box A\to\Box\Box A.
+\end{aligned}
+\]
+D1 来自标准证明号表示；D2、D3 的标准证明谓词算术化是本章另一个外部输入（SEP第3.2节，注意其D2与D3编号互换）。前者在内部编码证明拼接，后者内部证明存在证明证书的可证性；不能从逐数码表示直接推得这两条。通常PA及标准递归可枚举公理扩张可选满足条件的证明谓词，本文未逐条核其形式化代码。
+记 $\bot$ 为 $0=1$。固定点给 $T\vdash G\to\neg\Box G$，D1和D2给 $T\vdash\Box G\to\Box\neg\Box G$。由D3又有 $\Box G\to\Box\Box G$。对命题逻辑定理 $\Box G\to(\neg\Box G\to\bot)$ 运用D1及两次D2，得到 $\Box\Box G\land\Box\neg\Box G\to\Box\bot$。合并即
+$T\vdash\Box G\to\Box\bot$，逆否及固定点给
+\[
+ T\vdash\operatorname{Con}(T)\to G.
+\]
+若一致的 $T$ 证明其标准一致性句，则证明 $G$，与第一定理的不可证半边矛盾。反向 $G\to\operatorname{Con}(T)$ 也可证：从 $\bot\to G$ 及D1、D2得 $\Box\bot\to\Box G$，逆否后用固定点。故 $T\vdash G\leftrightarrow\operatorname{Con}(T)$。未使用外部一致性作为内部公理。
+
+\section{方法本质与一般化}
+固定点把有限语法操作转化为内部等价，不是语义上的说谎者悖论。Rosser的关键是有限证明号界可由弱算术逐一处理。第二定理依赖证明谓词的内部行为，而非只依赖它在标准自然数中的外延。更强理论可以证明较弱理论的一致性，此定理不禁止外部相对一致性证明。若扩张不再有效公理化或算术表达能力不足，不能套用本定理。
+
+\section{实例与应用}
+若 $T$ 一致且 $\omega$ 一致，$T+G$ 与 $T+\neg G$ 均一致：任何新矛盾有限证明可解除唯一新假设，分别推出 $\neg G$ 或 $G$。由第\ref{chap:c288}章完备性两者有模型。在后者的模型中存在内部证明号见证 $P(p,\ulcorner G\urcorner)$，但任何标准数码都不是见证，因为其否定已由 $T$ 证明。这说明该模型有非标准元素，不意味着元语言出现了一个真正有限的 $G$ 证明。
+
+\section{后续发展与数学联系}
+Rosser 1936年论文书目及摘要确认一致性削弱；现代可导性条件和可证性逻辑进一步组织第二定理。与第\ref{chap:c002}章判定问题相联系但不同：不完备性为某句及其否定皆不可证，判定不可解为不存在统一算法判定可证性或有效性。有效公理化理论若一致且完备，其定理集可通过并行搜索句子及否定的证明而判定。
+
+\section{原始证明与现代证明对照}
+核原刊186页定理V及式(3)--(4)，187页定理VI及证明谓词式(5)--(7)，188页代入式(8.1)--(16)，189页两方向反证，196--197页定理XI及式(23)--(24)。本章使用一阶算术、现代图表示固定点、带证书证明及可导性条件，原刊类型系统P、完整递归表示构造及内部编码尚未逐项重建。原刊自身对定理V、XI给出的证明细节亦有概要之处，不以本章引用外部工具冒称逐式补齐。
+
+\section{习题与研究问题}
+\paragraph{习题1。}为什么仅递归可枚举的公理集合仍可用可判定证明证书？
+\paragraph{解答。}每条使用的公理附枚举出现步数，检查只需模拟有限步；一个证明有限，所有公理均可附有限证书。
+\paragraph{习题2。}证明一致性比 $\omega$ 一致性弱。
+\paragraph{解答。}若不一致则每个句子可证，取 $\theta(x)$ 为 $x=x$，其所有否定实例及存在句皆可证，违背 $\omega$ 一致性。
+\paragraph{习题3。}指出固定点引理中 $b$ 与 $d(b)$ 的区别。
+\paragraph{解答。}$b$ 编码一自由变量公式 $B$，$d(b)$ 编码代入 $\overline b$ 得到的句子 $L$；二者不必相等。
+\paragraph{习题4。}若 $T$ 证明 $G$，为何内部可证 $\Box G$？
+\paragraph{解答。}存在实际标准证明号，其表示实例可证；存在引入得到 $\Box G$。
+\paragraph{习题5。}逐数码可证 $\neg P(\overline n,g)$ 为何不能直接推出全称句？
+\paragraph{解答。}有限形式证明的全称引入要求任意变量，而非无限多标准数码证明；非标准模型可能含非标准见证。
+\paragraph{习题6。}Rosser第一方向需要检验多少反证号？
+\paragraph{解答。}给定 $R$ 的标准证明号 $m$，只检查 $0,\ldots,m$ 共 $m+1$ 个候选，有限界性质合并其否定。
+\paragraph{习题7。}Rosser第二方向中为何 $p\ge n$ 时可统一选 $q=n$？
+\paragraph{解答。}$n$ 是实际 $\neg R$ 的证明号，故 $P(\overline n,s)$ 可证；当 $\overline n\le p$ 时满足存在式的全部条件。
+\paragraph{习题8。}说明D1为何不是内部公式 $\Box A\to A$。
+\paragraph{解答。}D1是元层面的可证性保持：若已有实际证明，则内部能证明它有证明。反射 $\Box A\to A$ 是另一内部断言，不能混同。
+\paragraph{习题9。}由D1和D2推导 $\Box\bot\to\Box G$。
+\paragraph{解答。}$\bot\to G$ 是经典逻辑可证式，D1给其盒式，D2消去盒内蕴含即得。
+\paragraph{习题10。}若 $T$ 一致且 $\omega$ 一致，证明 $T+\neg G$ 一致。
+\paragraph{解答。}若不一致，由演绎定理得 $T\vdash\neg\neg G$，经典逻辑给 $T\vdash G$，矛盾；其实此方向只需一致性。
+\paragraph{习题11。}证明有效公理化、一致且完备的理论有可判定定理集。
+\paragraph{解答。}并行枚举句子和否定的证明，完备性保证至少一个出现，一致性保证不同时出现，故总停止并正确分类。
+\paragraph{习题12。}为什么本章不证明任何理论均无法证明自身一致性？
+\paragraph{解答。}第二定理有有效公理化、足够算术、标准证明谓词及内部可导性条件，并要求外部一致；任一假设缺失均不能直接应用。
+
+\section{本章总结}
+完成现代对角引理、Gödel第一定理、Rosser改进与第二定理的条件式证明链（B级内部重构），精确分离句法表示与内部可导性。原刊全部语法编码及标准谓词D2、D3的逐项形式化为剩余任务。
+
+\section{参考文献与延伸阅读}
+原刊\cite[186--189、196--197页]{godel1931}，扫描 \url{https://upload.wikimedia.org/wikipedia/commons/9/99/Kurt_G%C3%B6del.pdf}；后继\cite{rosser1936}。现代表示定理、对角引理及可导性条件见 \url{https://plato.stanford.edu/entries/goedel-incompleteness/} 第2.2--2.5及3.2节。
+
 \cleardoublepage
 \nocite{hall1935,tarski1955,dilworth1950}
 \printbibliography[heading=bibintoc,title={全书参考文献}]

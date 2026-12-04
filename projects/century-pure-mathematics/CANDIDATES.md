@@ -822,3 +822,9 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C002 | 实际核原刊231、241、247–248、259、261–262页图像。现代停机归约与原刊输出问题分开；勘误卷年1938（历史书目1937）及DOI核，未核全文。 | https://theory.stanford.edu/~trevisan/cs103-14/turing.pdf ; https://doi.org/10.1112/plms/s2-43.6.544 ; https://plato.stanford.edu/archives/fall2025/entries/turing-machine/ |
 | C122 | Kleene, General Recursive Functions of Natural Numbers, Math. Ann. 112, 727–742 (1936), DOI 10.1007/BF01565439；SEP书目及JSL评论互证，DOI全文入口失败。 | https://plato.stanford.edu/entries/recursive-functions/ ; https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/s-c-kleene-general-recursive-functions-of-natural-numbers-mathematische-annalen-bd-112-19351936-s-727742/66E339B5FA312CE941C594DE9ABF3FEE |
+
+## 第三十三轮：不完备性原刊证据升级
+
+| 编号 | 核查内容 | 入口 |
+|---|---|---|
+| C001 | 德文原刊186–189、196–197页六幅扫描实际核。定理V、VI、XI及式(3)–(16)、(23)–(24)，原证ω一致性与后继Rosser一致性条件分开；现代表示与可导性条件明确外部输入。Rosser 1936书目和摘要核，未审全文。 | https://upload.wikimedia.org/wikipedia/commons/9/99/Kurt_G%C3%B6del.pdf ; https://doi.org/10.1007/BF01700692 ; https://plato.stanford.edu/entries/goedel-incompleteness/ ; https://doi.org/10.2307/2269028 |
