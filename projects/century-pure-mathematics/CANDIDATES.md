@@ -719,3 +719,18 @@ C122仍仅取得既有二手书目，DOI打开失败，未升级。C190仍待可
 C061深化：当前主稿已在原光滑奇核基础上完成最大截断弱型端点、L1主值与一般实值C1零均值核的现代证明；后继Grafakos 2003年论文出版者摘要可确认最大截断的一般化研究，https://www.impan.pl/en/publishing-house/journals-and-series/colloquium-mathematicum/all/96/2/87576/estimates-for-maximal-singular-integrals 。不据摘要断言更一般定理已独立证明，也不将现代Cotlar型方法全部归给1952年原刊。本轮未重新取得C061原刊全文。
 
 按既有资格口径，334条登记、312篇范围内暂定候选、22条排除或暂缓；新增7个书目证据编号，总证据228个（含暂缓项），范围内227个，85篇待核。C194、C199等资格仍待专审，C195、C196卷年差异不强行抹平。正式入选及候补均为0。
+
+
+## 2026-12-04 第二十五轮：算术统计与双有理几何五项书目复核
+
+| 编号 | 核查字段及证据边界 | 来源 |
+|---|---|---|
+| C132 | H. Davenport, H. Heilbronn, On the density of discriminants of cubic fields. II, Proc. Royal Society London A 322, 405–420 (1971)。多伦多大学托管原刊首页405页已截图，收稿1970-08-13，卷期印刷1971-05-04；定理1给出正、负判别式三次域计数的线性渐近常数分别为1/(12ζ(3))和1/(4ζ(3))，共轭三次域只计一次。定理2另研究固定素数的Frobenius类型。未重构完整筛选与计数证明。 | https://www.math.utoronto.ca/~ila/DH2.pdf |
+| C146 | Heisuke Hironaka, Resolution of Singularities of an Algebraic Variety Over a Field of Characteristic Zero: I, Annals 79(1), 109–203 (1964), DOI 10.2307/1970486；CiNii和Math-Net俄译本书目互证，JSTOR直接打开仅返回空正文；不能称已核全文。 | https://cir.nii.ac.jp/crid/1362262946185210624 ; https://www.mathnet.ru/php/archive.phtml?jrnid=mat&option_lang=eng&paperid=382&wshow=paper |
+| C147 | 同题II, Annals 79(2), 205–326 (1964), DOI 10.2307/1970547；JSTOR原刊卷期完整核实书目，与C146分篇；两篇共同完成的核心成果不得各自重复归功。 | https://www.jstor.org/stable/i307327 |
+| C149 | Shigefumi Mori, Threefolds whose canonical bundles are not numerically effective, Annals 116(1), 133–176 (1982), DOI 10.2307/2007050；Annals正式条目，无摘要；与1980年PNAS同题短文区分，未取得正式长篇证明。 | https://annals.math.princeton.edu/1982/116-1/p04 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC349565/ |
+| C150 | Caucher Birkar, Paolo Cascini, Christopher D. Hacon, James McKernan, Existence of minimal models for varieties of log general type, JAMS 23, 405–468 (2010), DOI 10.1090/S0894-0347-09-00649-3；MIT机构库列四位作者、正式卷页及作者终稿，摘要确认光滑射影簇典范环有限生成；DOI另见二手书目，未核全文及所有对数假设。 | https://dspace.mit.edu/entities/publication/8286f288-cb48-400a-a44e-4a97e137c235 ; https://mathconjectures.com/references/BCHM2010 |
+
+C134证据深化（不重复计数）：Cambridge原刊条目标记Research Article，Mathematika 2(1), 1–20 (1955)，DOI 10.1112/S0025579300000644，https://www.cambridge.org/core/journals/mathematika/article/rational-approximations-to-algebraic-numbers/EFB89E2873019B246F004FAA06E05A7F 。Roth本人1958年ICM报告印刷203–209页电子文字§1–7，https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1958/ICM1958.ocr.pdf#page=267 ，确认指数2的主定理及多变量辅助多项式、指数引理与非消失策略。报告截图失败，OCR个别公式明显错乱，未照搬其数字常数；1955原刊完整证明尚未核。试写以独立现代基础引理和精确标明的关键缺口为主。
+
+按既有口径：334个登记编号，312篇范围内暂定候选，22条排除或暂缓，新增5个书目证据编号，总证据233个（含暂缓项），范围内232个，80篇待核。仍非最终合格实体或全文核查数。
