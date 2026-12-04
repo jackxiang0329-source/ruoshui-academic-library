@@ -777,3 +777,10 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 | C175 | Artin、Schreier，Algebraische Konstruktion reeller Körper，Hamburg 5 (1927), 85–99；确认与C176不同论文，原文未审。 | https://abhandlungen.math.uni-hamburg.de/archiv.php?vol=5 |
 | C176 | Artin、Schreier，Eine Kennzeichnung der reell abgeschlossenen Körper，Hamburg 5 (1927), 225–231；DOI 10.1007/BF02952522，原刊入口未打开。康斯坦茨讲义第一章§6电子文字、印刷19页图像核有限闭包刻画及推论；不可视作原刊原证核查。 | https://abhandlungen.math.uni-hamburg.de/archiv.php?vol=5 ; https://cir.nii.ac.jp/crid/1360011146262756224 ; https://www.math.uni-konstanz.de/~scheider/vorles/1920ws/ERA.pdf |
 | C020 | Weil, Bull. AMS 55 (1949), 497–508, DOI 10.1090/S0002-9904-1949-09219-4。大学托管电子重排版第1–5页实际视觉核查，式(3)–(5)；第8页电子文字核一般高维结论仍是猜想。第2页明确自述计数部分主要整理已有结果，末尾附记同期Hua–Vandiver；标记原创资格专审，不宣称原刊解决一般Weil猜想。 | https://download.uni-mainz.de/mathematik/Algebraische%20Geometrie/Lehre/WS23.Padische.Weil.nf.pdf ; https://cir.nii.ac.jp/crid/1362825894700880640 |
+
+## 第三十轮：代数几何及逻辑证据核查（2026-12-04）
+
+| 编号 | 核查内容与状态 | 证据 |
+|---|---|---|
+| C104 | 原刊印刷238–239页两幅图像实际核查：第46节定理3主开覆盖正次Čech消失、推论1仿射凝聚层高阶消失、第47节定理4仿射覆盖计算。原刊射影章尚未逐定理复核。 | https://www.college-de-france.fr/media/jean-pierre-serre/UPL5435398796951750634_Serre_FAC.pdf |
+| C288 | Gödel, Monatshefte 37 (1930), 349–360，DOI 10.1007/BF01696781；学术书目核，原刊DOI访问失败。Henkin 1949原刊159、163页视觉核后世见证构造，不能当作1930原证。 | https://plato.stanford.edu/entries/goedel/ ; https://link.springer.com/article/10.1007/s00605-025-02085-y ; https://daiwz.net/course/logic/books/henkin-completeness.pdf |
