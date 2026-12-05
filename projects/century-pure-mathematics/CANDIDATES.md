@@ -1189,3 +1189,8 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 ## 第八十四轮：C077原刊证据
 
 - C077：原刊 https://www.cs.umd.edu/users/gasarch/TOPICS/vdw/Bourgainonehalf.pdf ，969、970、972–974、983–984页7页核图，(6.10)–(6.19)电子文字核对；DOI https://doi.org/10.1007/s000390050105。Bohr正则性、卷积、单频与条件迭代重构；能量分支待复原，C级。
+
+
+## C145：Artin解析逼近补证（2026-12-05）
+
+- C145：Michael Artin, On the Solutions of Analytic Equations, Inventiones Mathematicae 5 (1968), 277–291，DOI https://doi.org/10.1007/BF01389777；原刊 https://mathweb.ucsd.edu/~toal/artin.pdf ，本轮实际重新核图283、284页，引理(2.2)、(2.5)。原第96章记录全15页已核图，本轮不重复声称全篇核验。编者补证解析有限归一化、可分最小多项式导数、形式链式法则相对秩归约、正则局部化及Nakayama、清除分母的精确方程恢复。一般非整环情形及解析基础原始文献待核，整章C级。
