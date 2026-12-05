@@ -1199,3 +1199,8 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 ## C163：Sakai导子内性（2026-12-05）
 
 - C163：Shôichirô Sakai, Derivations of W*-algebras, Annals of Mathematics 83(2), 273–279 (1966)；出版者 https://annals.math.princeton.edu/1966/83-2 ，原刊 https://www.math.uci.edu/~brusso/sakai66.pdf 。实际核图273页；274–279页电子文字核对，截图失败。有限迹固定点、中心角极小化、第三型矩阵压缩、中心拼接及张量归约重构；外部结构输入仍待，C级。
+
+
+## C161：Cheeger–Gromoll灵魂定理（2026-12-05）
+
+- C161：1972年正式出版者 https://annals.math.princeton.edu/1972/96-3/p01 核实作者、题名、卷期页、DOI 10.2307/1970819、MR0309010；正式全文未取得。1968年作者研究公告 https://scispace.com/pdf/on-the-structure-of-complete-manifolds-of-nonnegative-1v39zw3781.pdf 实际核图1147–1149页，公告不另计候选。独立重构凹耗竭、紧性、最大集无内点、乘积模型；边界结构和法丛定理仍待，正式论文D级。
