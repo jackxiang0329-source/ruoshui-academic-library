@@ -1068,3 +1068,11 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C075 | 原刊561、563–564、570–574页8页核图；重构熵缺陷、分割、删除计数及条件性迭代；破碎引理5及引理10前半待，C级 | https://annals.math.princeton.edu/wp-content/uploads/annals-v174-n1-p17-p.pdf |
 | C082 | 原刊822–823、837–839页5页核图，845–849页电子正文核；闭包类Hessian惯性、凹性、二元谱重构；一般M凸支撑等价和应用待，C级 | https://annals.math.princeton.edu/wp-content/uploads/annals-v192-n3-p04-s.pdf |
+
+
+## 第六十五轮：线性规划与24维球堆积
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C009 | 原刊695页图像核，其他Harvard截图失败；693–699、706–709页相关电子文字核；尺度、正定、Gaussian优化、偶整格及指数刚性重构，数值证书待，C级 | https://annals.math.princeton.edu/2003/157-2/p09 |
+| C014 | 原刊1019–1020、1027–1032页8页图像核，1017–1018、1021–1022页电子正文核；小半径正则化、特殊值及条件符号闭合；实际精确整数复算A.1一项尾界，完整Sturm与轮廓待，C级 | https://annals.math.princeton.edu/wp-content/uploads/annals-v185-n3-p08-p.pdf |
