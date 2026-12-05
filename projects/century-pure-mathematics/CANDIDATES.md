@@ -1060,3 +1060,11 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 |---|---|---|
 | C029 | 原刊199–205、244–245页9个印刷页核图（5扫描页），题名确含no；出版者索引漏字，按原刊采用；事实1、2、引理1及有限化重构，主构形归纳待，C级 | https://matwbn.icm.edu.pl/ksiazki/aa/aa27/aa27132.pdf#page=1 |
 | C063 | 原刊135–140、143、152–153、156–157页11页核图；局部频率、引理3、5、消去式及命题1重构，允许对族及命题2、3待，C级 | https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6015-11511_2006_Article_BF02392815.pdf#page=1 |
+
+
+## 第六十四轮：图删除与Lorentzian多项式
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C075 | 原刊561、563–564、570–574页8页核图；重构熵缺陷、分割、删除计数及条件性迭代；破碎引理5及引理10前半待，C级 | https://annals.math.princeton.edu/wp-content/uploads/annals-v174-n1-p17-p.pdf |
+| C082 | 原刊822–823、837–839页5页核图，845–849页电子正文核；闭包类Hessian惯性、凹性、二元谱重构；一般M凸支撑等价和应用待，C级 | https://annals.math.princeton.edu/wp-content/uploads/annals-v192-n3-p04-s.pdf |
