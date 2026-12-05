@@ -1194,3 +1194,8 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 ## C145：Artin解析逼近补证（2026-12-05）
 
 - C145：Michael Artin, On the Solutions of Analytic Equations, Inventiones Mathematicae 5 (1968), 277–291，DOI https://doi.org/10.1007/BF01389777；原刊 https://mathweb.ucsd.edu/~toal/artin.pdf ，本轮实际重新核图283、284页，引理(2.2)、(2.5)。原第96章记录全15页已核图，本轮不重复声称全篇核验。编者补证解析有限归一化、可分最小多项式导数、形式链式法则相对秩归约、正则局部化及Nakayama、清除分母的精确方程恢复。一般非整环情形及解析基础原始文献待核，整章C级。
+
+
+## C163：Sakai导子内性（2026-12-05）
+
+- C163：Shôichirô Sakai, Derivations of W*-algebras, Annals of Mathematics 83(2), 273–279 (1966)；出版者 https://annals.math.princeton.edu/1966/83-2 ，原刊 https://www.math.uci.edu/~brusso/sakai66.pdf 。实际核图273页；274–279页电子文字核对，截图失败。有限迹固定点、中心角极小化、第三型矩阵压缩、中心拼接及张量归约重构；外部结构输入仍待，C级。
