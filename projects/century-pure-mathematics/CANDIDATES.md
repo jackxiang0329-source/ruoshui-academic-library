@@ -150,7 +150,7 @@ K仅表示实际查阅出版者书目，非全文核查。P条目为暂录，作
 | C105 | Richard Brauer | On the representation of a group of order g in the field of the g-th roots of unity | 1945 | 表示论 | P |
 | C106 | Harish-Chandra | Discrete series for semisimple Lie groups. II | 1966 | 李群表示 | P |
 | C107 | David Kazhdan | Connection of the dual space of a group with the structure of its closed subgroups | 1967 | 刚性 | P |
-| C108 | George Lusztig, David Kazhdan | Representations of Coxeter groups and Hecke algebras | 1979 | 表示论 | P |
+| C108 | David Kazhdan, George Lusztig | Representations of Coxeter groups and Hecke algebras | 1979 | 表示论 | P |
 | C109 | Grigory Margulis | Explicit constructions of concentrators | 1973 | 扩张图 | P |
 | C110 | Mikhail Gromov | Groups of polynomial growth and expanding maps | 1981 | 几何群论 | P |
 | C111 | Michael Gromov | Hyperbolic groups | 1987 | 论文集章节，暂缓类型审查 | P |
@@ -1204,3 +1204,8 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 ## C161：Cheeger–Gromoll灵魂定理（2026-12-05）
 
 - C161：1972年正式出版者 https://annals.math.princeton.edu/1972/96-3/p01 核实作者、题名、卷期页、DOI 10.2307/1970819、MR0309010；正式全文未取得。1968年作者研究公告 https://scispace.com/pdf/on-the-structure-of-complete-manifolds-of-nonnegative-1v39zw3781.pdf 实际核图1147–1149页，公告不另计候选。独立重构凹耗竭、紧性、最大集无内点、乘积模型；边界结构和法丛定理仍待，正式论文D级。
+
+
+## C108：Kazhdan–Lusztig基（2026-12-05）
+
+- C108：出版者 https://link.springer.com/article/10.1007/BF01390031 核实1979年6月、作者顺序、53(2)165–184、DOI及收稿日；原刊订阅限制，未取得全文。辅助证据 Curtis 1988 https://www.numdam.org/article/AST_1988__168__13_0.pdf 实际核图印刷31–34页，递推及胞理想。独立代数构造、次数界、S3及S4算例，原刊逐页对应待核，D级。
