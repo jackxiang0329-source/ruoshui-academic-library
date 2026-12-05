@@ -1214,3 +1214,8 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 ## C132：三次域判别式密度（2026-12-05）
 
 - C132：原刊 https://www.math.utoronto.ca/~ila/DH2.pdf 实际核图405、407–410、413–416、418–420共12页；DOI https://doi.org/10.1098/rspa.1971.0075 。重构引理1–6局部计数与判别式、命题1最后求和、命题2–3固定模数筛及Euler乘积、定理1–3条件归约；引理7–10深层输入、命题4双射与Hasse对应未独立核证，整体C级。
+
+
+## C177：Hasse第三篇与C020替换比较（2026-12-05）
+
+| C177 | Helmut Hasse, Zur Theorie der abstrakten elliptischen Funktionenkörper III. Die Struktur des Meromorphismenrings. Die Riemannsche Vermutung, J. reine angew. Math. 175, 193–208 (1936), DOI 10.1515/crll.1936.175.193，Zbl 0014.24902；Mathdoc和出版者卷目录核书目，大学托管原刊全文访问失败；MIT 2019课程第7讲6–8页、第8讲1–2页五页核图，辅助现代重构；原刊D级，分篇原创贡献待审。 | https://geodesic.mathdoc.fr/item/JRAM_1936__175_149968/ ; https://www.degruyterbrill.com/journal/key/crll/1936/175/html ; https://math.mit.edu/classes/18.783/2019/LectureNotes8.pdf |
