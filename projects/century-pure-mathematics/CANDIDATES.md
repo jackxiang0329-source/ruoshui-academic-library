@@ -1229,3 +1229,10 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 ## C052局部结构与张量积补证（2026-12-05）
 
 | C052 | 原刊57、68、72页重新实际核图；57页明确以无证明简述为目的且脚注1946年课程，不能仅凭1945档案卷年确定刊行日期。68页卷积张量积及迭代配对交换，72页局部连续函数高阶导数表示；主稿补独立现代证明，不改变原创资格待审。 | https://www.numdam.org/item/AUG_1945__21__57_0.pdf |
+
+
+## C336：角谷固定点与C058比较（2026-12-05）
+
+| C336 | Shizuo Kakutani, A generalization of Brouwer's fixed point theorem | 1941, Duke Mathematical Journal 8(3), 457–459 | 凸值闭图固定点；与C058纯数学资格比较 | K（CiNii、数学百科交叉书目）；https://cir.nii.ac.jp/crid/1362825896199589888 ; https://encyclopediaofmath.org/wiki/Kakutani_theorem ; DOI https://doi.org/10.1215/S0012-7094-41-00838-4 直接访问失败，原刊未获 |
+
+| C336 | Nash 1950原刊直接引用为后继证据，原刊全文未得，D级；编者现代残差引理见专项补证。 | https://doi.org/10.1073/pnas.36.1.48 |
