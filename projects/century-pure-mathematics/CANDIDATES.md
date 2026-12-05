@@ -1174,3 +1174,8 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 ## 第八十一轮：C062主定理证据
 
 - C062：原刊 https://www1.cmc.edu/pages/faculty/MONeill/Math%20138/papers138/Stein.pdf ，142–151页实际核图共10页；DOI https://doi.org/10.2307/1970308。148页定理1、推论1–3及第9节为依据。紧可度量情形主证明重构、后半篇应用及附录未重构，整体C级。
+
+
+## 第八十二轮：C141主定理原刊核查
+
+- C141：原刊 https://pazuki.perso.math.cnrs.fr/index_fichiers/Tate66.pdf ，134–140页7页实际核图，DOI https://doi.org/10.1007/BF01404549。核主定理、引理1–4、命题1–2、式(4)–(5)、定理1与定理2(a)–(c)。几何与算术外部基础未独立逐项核证，整体C级。
