@@ -826,3 +826,10 @@ C058、C102、C199独立补证合入主稿对应严格证明节。新增近似�
 基线 72f08edb386b49bf8d866f9f090672ba5237938a。在对应严格证明节直接增加十三项编者现代推导：C013周期线性规划缺陷恒等式；C045 Abel强平均及范数反例；C054停止二次变差预算；C056有限步Feynman--Kac显式误差；C104超平面截面Hilbert差分；C025模范畴Ext平衡计算；C038商环自Tor消失但非平坦；C176实闭域对称矩阵对角化；C134二次无理数有效逼近下界；C082齐次根超可加及切线界；C145固定自由变量的分量唯一性；C132整格指数判别式关系；C041平行环面族Willmore能量及二阶变化。正文净增 7168 个UTF-16代码单元，去除新片段后与原正文逐字符一致，原有章节和习题均保留。
 
 实际执行仓库 audit.mjs 中 audit 函数（通过连接器读入四个源文件）：{"errors":[],"candidateIds":336,"evidenceIds":268,"chapterCount":100,"uniqueChapterIds":100,"sections":1400,"exercises":1500,"solutions":1500,"bibKeys":135,"selectionIds":140,"complete":[{"id":"C013","total":95},{"id":"C039","total":96},{"id":"C081","total":96},{"id":"C134","total":95}],"partial":101,"unscored":35}。此为结构审计，不是形式化证明或实际XeLaTeX编译。新增内容未重新逐项核对原刊或外部标准定理，整章证据等级不提升，正式入选、正式候补、出版定稿仍为0。基线 Actions 47507072707 失败，根因未确认。本轮不修改工作流，未独立执行全书XeLaTeX，独立专家审核尚未完成。
+
+
+## 2026-12-05：十章现代证明深化与适用边界复核
+
+基线 1d8cd463e5dc13e8cba96d56cda94852175b5d5f。在原有第七节末分别加入 C124 伴随闭包格、C096 最优基局部交换证书、C050 谱零根基商表示、C053 确定性积分联合高斯律、C061 Riesz 正交分解、C071 孤立点二阶矩阈值、C101 映射锥链同伦逆、C075 割范数三角密度稳定性、C288 有限可满足类型实现及 C128 在线单调子序列重构。共新增 5587 个 UTF-16 代码单元；逐一移除新增片段后与原正文完全一致。各新增片段括号和数学定界符检查通过。
+
+实际执行仓库 audit.mjs 的 audit 函数，结果：{"errors":[],"candidateIds":336,"evidenceIds":268,"chapterCount":100,"uniqueChapterIds":100,"exercises":1500,"solutions":1500,"bibKeys":135,"selectionIds":140,"complete":[{"id":"C013","total":95},{"id":"C039","total":96},{"id":"C081","total":96},{"id":"C134","total":95}],"partial":101,"unscored":35,"sections":1400}。本轮为编者现代补证，未重新核对原刊及新增外部标准定理的精确编号；不提高整章证明等级、不锁定正式名单。基线工作流 47507499150 的 static-audit 与 build 均失败，两个作业日志接口返回 BlobNotFound，未能确认根因；本轮未执行 XeLaTeX，未进行独立专家审阅。
