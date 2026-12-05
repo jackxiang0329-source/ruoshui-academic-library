@@ -25,6 +25,8 @@ function audit(m,c,bib,s) {
     const a=(ch.match(/^\\paragraph\{解答。/gm)||[]).length;
     sections.push({chapter:i+1,sections:n,exercises:qs.length,solutions:a});
     exercises+=qs.length;solutions+=a;
+    const qa=[...ch.matchAll(/^\\paragraph\{(习题\d+。|解答。)/gm)].map(x=>x[1]);
+    if(qa.some((v,k)=>v!==(k%2?"解答。":"习题"+(Math.floor(k/2)+1)+"。")))errs.push("第"+(i+1)+"章习题解答未交替配对");
     if(n!==14)errs.push("第"+(i+1)+"章节数非14");
     if(qs.length<10||qs.length>15||qs.length!==a||qs.some((v,k)=>v!==k+1))errs.push("第"+(i+1)+"章习题数、顺序或解答数异常");
   }
