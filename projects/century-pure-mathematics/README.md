@@ -875,3 +875,8 @@ C058、C102、C199独立补证合入主稿对应严格证明节。新增近似�
 实际执行仓库 audit.mjs 的 audit 函数：{"errors":[],"candidateIds":336,"evidenceIds":268,"chapterCount":100,"uniqueChapterIds":100,"sections":1400,"exercises":1500,"solutions":1500,"bibKeys":135,"selectionIds":140,"complete":[{"id":"C013","total":95},{"id":"C039","total":96},{"id":"C081","total":96},{"id":"C134","total":95}],"partial":101,"unscored":35}。本轮新增为编者现代局部证明或明确调用前文与标准定理的推论，未重新核对原刊及外部定理精确出处，不提升整章原刊证据等级；正式入选、正式候补、出版定稿仍为0。未独立运行全书 XeLaTeX 或进行专家审阅，历史CI失败根因仍待定位。
 
 回读复核：十六处新增标题均唯一；修正随机排列、公共邻域及复数实部的措辞后再次执行 audit 函数，errors=[]。修订提交 19612c164f4b64f3ac0c82b033c32b947c63e0bd。初次主稿提交的 Actions 运行 47518781189 已结束，结论 failure；作业信息 [{"id":145670200724,"name":"static-audit","conclusion":"failure","steps":0},{"id":145670200914,"name":"build","conclusion":"failure","steps":0}]。未实际运行全书 XeLaTeX，不能将静态检查视为编译成功。
+
+
+## 2026-12-06：六章结构恒等式与定量证明
+
+主稿提交 c812c382a4970bd35c20470c5eb0b3d4b30ca0b0；新增 2278 个UTF-16代码单元。C124闭包交及复合反例、C131匹配亏量、C096对偶秩与Tutte对称、C050幂零理想商可逆性、C127单色三角形计数、C053随机积分能量截断指数尾。逐项移除新增片段可恢复基线。实际执行audit函数，errors=[]，100章、1500题1500解、336候选、268证据编号。新增为现代补证，未重新核原刊，不提升证据等级或正式入选状态；未实际运行XeLaTeX，历史CI根因仍待核。
