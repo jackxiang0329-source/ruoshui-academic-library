@@ -710,3 +710,8 @@ C132独立复算：新增 `verify-c132.mjs`（提交861ed649706e7c4a07c5fc7b0af3
 ## 2026-12-05：C049原创归属及函数环反向恢复补证
 
 实际复核Celebratio Stone书目、Pinkus 2000年综述北大托管重排版45–46页图像；1937原刊AMS PDF入口失败，1948 JSTOR正文未取得。区分1937原始拓扑研究与1948两期连续改进，补1948第二部分DOI、1937 AMS DOI及Pinkus Bib；不将1937学术评分转归1948。主稿C049增补真理想公共零点、极大理想、拉回同态自动连续、同胚恢复和单射满射对偶，新增3题3解，Urysohn、Tietze为外部输入。审计实际结果：{"chapters":100,"unique":100,"sections":1400,"exercises":1422,"solutions":1422,"candidates":335,"evidence":267,"bib":135,"comparisons":139,"errors":[]}；临时合并C177共101章、1437题，errors=[]。正式入选、候补、定稿仍0，未执行实际XeLaTeX。
+
+
+## 2026-12-05：C052局部结构与分布卷积严格补证
+
+实际重核Numdam原刊57、68、72页图像，补相对紧区域局部连续函数高阶混合导数表示（有限阶延拓、单边幂核、配对与积分交换）、分离变量稠密性、分布Fubini、受控卷积交换结合、支撑和微分律；原有15题15解不增删。1945档案卷年及1946课程脚注冲突、原始研究资格仍待审，不把现代补证等同原刊给出证明。实际执行原audit函数：{"chapters":100,"unique":100,"sections":1400,"exercises":1422,"solutions":1422,"candidates":335,"evidence":267,"bib":135,"comparisons":139,"errors":[]}。基线CI 47496083331的build和static-audit均失败，两个任务steps为空且约1–2秒结束，根因未确定；本轮未执行XeLaTeX。正式入选、正式候补、出版定稿仍0。
