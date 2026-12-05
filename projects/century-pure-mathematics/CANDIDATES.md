@@ -1219,3 +1219,8 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 ## C177：Hasse第三篇与C020替换比较（2026-12-05）
 
 | C177 | Helmut Hasse, Zur Theorie der abstrakten elliptischen Funktionenkörper III. Die Struktur des Meromorphismenrings. Die Riemannsche Vermutung, J. reine angew. Math. 175, 193–208 (1936), DOI 10.1515/crll.1936.175.193，Zbl 0014.24902；Mathdoc和出版者卷目录核书目，大学托管原刊全文访问失败；MIT 2019课程第7讲6–8页、第8讲1–2页五页核图，辅助现代重构；原刊D级，分篇原创贡献待审。 | https://geodesic.mathdoc.fr/item/JRAM_1936__175_149968/ ; https://www.degruyterbrill.com/journal/key/crll/1936/175/html ; https://math.mit.edu/classes/18.783/2019/LectureNotes8.pdf |
+
+
+## C049：1937与1948原创归属专项（2026-12-05）
+
+- C049：Celebratio Stone书目明确1948年两期为前后连续部分，第二部分题名含continued，DOI 10.2307/3029337；1937 AMS DOI 10.1090/S0002-9947-1937-1501905-7 与JSTOR 10.2307/1989788同一论文。Pinkus 2000年综述北大托管重排版第45–46页实际核图，支持1937年推广与1948年改进证明区分，双覆盖论证涉及Kakutani及Chevalley。原刊PDF入口不可访问，JSTOR只返回空正文，未核原刊。建议1937年论文作为优先原创身份比较，1948连续两期作为辅助，不先改永久编号或正式入选。https://celebratio.org/Stone_MH/article/377/ ; https://math.pku.edu.cn/teachers/litj/notes/numer_anal/WeierstrassApprox_Pinkus.pdf ; https://doi.org/10.1006/jath.2000.3508
