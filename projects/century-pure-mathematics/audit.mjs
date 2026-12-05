@@ -13,9 +13,13 @@ function audit(m,c,bib,s) {
   for(const id of evidence)if(!records.has(id))errs.push("未登记证据编号 "+id);
   const ids=[...records.keys()].sort();
   ids.forEach((id,i)=>{if(id!=="C"+String(i+1).padStart(3,"0"))errs.push("候选编号不连续 "+id)});
-  const chapters=m.split(/^\\chapter\{/m).slice(1);let exercises=0,solutions=0;
+  const chapters=m.split(/^\\chapter\{/m).slice(1);let exercises=0,solutions=0;const chapterIds=new Set();
   if(!chapters.length)errs.push("未检出章节");
   for(const [i,ch] of chapters.entries()){
+    const chapterLabels=[...ch.matchAll(/\\label\{(?:chap|ch):([^}]+)\}/g)].map(x=>x[1]);
+    if(chapterLabels.length!==1||!/^c\d{3}$/.test(chapterLabels[0]||""))errs.push("第"+(i+1)+"章缺少唯一规范候选标签");
+    else {const id=chapterLabels[0].toUpperCase();if(!records.has(id))errs.push("未登记章节候选 "+id);if(chapterIds.has(id))errs.push("候选重复试写 "+id);chapterIds.add(id);}
+    if(/\\label\{ch:/.test(ch))errs.push("第"+(i+1)+"章使用旧标签前缀");
     const n=(ch.match(/^\\section\{/gm)||[]).length;
     const qs=[...ch.matchAll(/^\\paragraph\{习题(\d+)。/gm)].map(a=>Number(a[1]));
     const a=(ch.match(/^\\paragraph\{解答。/gm)||[]).length;
@@ -43,7 +47,7 @@ function audit(m,c,bib,s) {
     if(nums===7){total=scores.reduce((t,v,i)=>t+Number(v)*[20,20,20,15,10,10,5][i]/5,0);const mt=(a[8]||"").match(/(\d+)分/);if(mt&&Number(mt[1])!==total)errs.push("遴选加权总分不一致 "+id)}
     sel.set(id,{graded:nums,total});
   }
-  return {errors:[...new Set(errs)],candidateIds:records.size,evidenceIds:evidence.size,chapterCount:chapters.length,sections,exercises,solutions,bibKeys:ks.size,selectionIds:sel.size,complete:[...sel].filter(x=>x[1].graded===7).map(([id,v])=>({id,total:v.total})),partial:[...sel.values()].filter(v=>v.graded>0&&v.graded<7).length,unscored:[...sel.values()].filter(v=>v.graded===0).length};
+  return {errors:[...new Set(errs)],candidateIds:records.size,evidenceIds:evidence.size,chapterCount:chapters.length,uniqueChapterIds:chapterIds.size,sections,exercises,solutions,bibKeys:ks.size,selectionIds:sel.size,complete:[...sel].filter(x=>x[1].graded===7).map(([id,v])=>({id,total:v.total})),partial:[...sel.values()].filter(v=>v.graded>0&&v.graded<7).length,unscored:[...sel.values()].filter(v=>v.graded===0).length};
 }
 const read = name => readFileSync(new URL(name, import.meta.url), "utf8");
 const result = audit(read("main.tex"),read("CANDIDATES.md"),read("references.bib"),read("SELECTION.md"));
