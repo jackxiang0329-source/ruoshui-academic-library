@@ -1236,3 +1236,10 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 | C336 | Shizuo Kakutani, A generalization of Brouwer's fixed point theorem | 1941, Duke Mathematical Journal 8(3), 457–459 | 凸值闭图固定点；与C058纯数学资格比较 | K（CiNii、数学百科交叉书目）；https://cir.nii.ac.jp/crid/1362825896199589888 ; https://encyclopediaofmath.org/wiki/Kakutani_theorem ; DOI https://doi.org/10.1215/S0012-7094-41-00838-4 直接访问失败，原刊未获 |
 
 | C336 | Nash 1950原刊直接引用为后继证据，原刊全文未得，D级；编者现代残差引理见专项补证。 | https://doi.org/10.1073/pnas.36.1.48 |
+
+
+## 2026-12-05：C077加权能量原刊再核
+
+| 编号 | 证据与范围 | 来源 |
+|---|---|---|
+| C077 | 实际再核印刷978–981页，第6节(6.5)–(6.18)、第7节(7.1)–(7.9)、第8节(8.1)–(8.12)；原刊频率定位路径与编者新增直接倍点卷积方差替代证明分开，未将替代证明冒称原刊复原；原刊等级不升。 | https://www.cs.umd.edu/users/gasarch/TOPICS/vdw/Bourgainonehalf.pdf |
