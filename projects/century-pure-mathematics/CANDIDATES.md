@@ -1111,3 +1111,10 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 | 编号 | 核查内容及状态 | 入口 |
 |---|---|---|
 | C064 | 原刊330–335页6页图像核；随机化、方向投影、远场、三角形外溢面积、不交楔形、平移矩形及高维归约完成独立现代推导，原刊末段显式构造及外部经典输入版本待核，整体C级 | https://web.ma.utexas.edu/users/tc/M393C-F10/SolutionsF10/Fefferman-BallMultiplierKakeya.pdf |
+
+
+## 第七十一轮：Church正常形不可判定性
+
+| 编号 | 核查内容及状态 | 入口 |
+|---|---|---|
+| C019 | 原刊346–347、360–363页6页图像核；非空绑定、证书枚举、数字判定及对角反证重构；II、III、XVI及XIX前引理待独立复原，C级 | https://www.ics.uci.edu/~lopes/teaching/inf212W12/readings/church.pdf |

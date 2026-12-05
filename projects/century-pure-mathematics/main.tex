@@ -12656,6 +12656,117 @@ c_0^2S_k\le |E_k|^{1-2/p}C_p^2
 \section{参考文献与延伸阅读}
 \cite{fefferman1971ball}，原刊扫描 \url{https://web.ma.utexas.edu/users/tc/M393C-F10/SolutionsF10/Fefferman-BallMultiplierKakeya.pdf}，330--335页6页图像核；定理1、引理1--3、图1--4。期刊入口 \url{https://annals.math.princeton.edu/1971/94-2/p05}。原刊336页电子文献表[1] Busemann--Feller, Fundamenta Mathematicae 22 (1934), 226--256；[2] Cunningham, American Mathematical Monthly 78 (1971), 114--129；[7] Zygmund, \emph{Trigonometric Series}, 1959。上述外部全文未逐项核对；本章面积估计不依赖[1]的数值上界。
 
+\chapter{Church 的不可解性定理：正常形、有效枚举与对角障碍}
+\label{chap:c019}
+\noindent\textbf{状态：}候选 C019，整体 C 级，非正式入选。本轮核对原刊346--347、360--363页六页图像；重构正常形不可判定性的对角机制。Church--Rosser 合流性、原刊定理III、XVI及定理XVIII前的归约引理仍为外部输入。
+
+\section{原始论文信息}
+A.~Church, \emph{An unsolvable problem of elementary number theory}, American Journal of Mathematics 58(2) (1936), 345--363，\cite{church1936unsolvable}，DOI \href{https://doi.org/10.2307/2371045}{10.2307/2371045}。关键词：$\lambda$ 可定义性、递归函数、正常形、不可判定性。原刊346页脚注区分 Church 与 Kleene 的可定义性工作、Herbrand 与 Gödel 的递归概念，以及 Kleene、Church、Rosser 的等价性工作。本篇与同年的判定问题短文分开登记。
+
+\section{历史背景与问题起源}
+经典集合论中的示性函数存在并不保证可以统一计算。原刊346页提出将直观有效可计算性与两种等价的形式概念相识别；这种识别是 Church 论题，不是关于形式系统内部可证明的等价命题。两种形式模型间的等价则是数学定理。不能以 Gödel 不完备性直接替代本篇的编码和对角论证。
+
+\section{预备知识与理论基础}
+采用原刊受限语法（现代称 $\lambda I$ 演算）：变量 $x$ 为项；若 $M,N$ 为项，则应用 $MN$ 为项；只有 $x\in FV(M)$ 时，$\lambda x.M$ 才为项。自由变量集递归为
+\[
+FV(x)=\{x\},\quad FV(MN)=FV(M)\cup FV(N),\quad FV(\lambda x.M)=FV(M)\setminus\{x\}.
+\]
+以 $\alpha$ 改名避免捕获，以 $(\lambda x.M)N\to_\beta M[x:=N]$ 为缩约。转换 $\equiv_\beta$ 为改名及缩约和逆缩约的等价闭包。正常形不含 $\beta$ 红项；可正常化指存在有限转换到正常形。原刊正整数数字为 $\overline n=\lambda f.\lambda x.f^n x$（$n\ge1$）。现代零数字 $\lambda f.\lambda x.x$ 含空绑定，不属于原刊语法。
+
+\section{核心问题}
+是否存在全递归函数 $H$，对任意合法项编码给出2（存在正常形）或1（不存在）？进一步能否判定转换关系？正例可借有限见证识别，但一个尚未终止的搜索不能仅凭运行时间断定负例。问题要求统一算法对每个输入均终止。
+
+\section{主要定理及数学意义}
+原刊360页定理XVIII断言正常形属性非递归；362页推论1断言无正常形项的集合非递归可枚举，推论2给出非递归二值函数；363页定理XIX断言转换关系非递归。末尾归约到足够强且 $\omega$ 一致的符号逻辑系统的判定问题。这不是所有逻辑系统均不可判定的断言。
+
+\section{证明思想及依赖关系}
+枚举有正常形的合法项 $A_1,A_2,\ldots$。假设存在判定器，便可判断 $A_n\overline n$ 是否转换为某个数字，并求出该数字。构造对角函数 $E$，令其数字表示不同于每个 $A_n\overline n$。递归表示给出项 $e$，原刊定理III保证它自身有正常形，故在枚举中出现，矛盾。枚举的不是全部总递归函数，故未预设一个不可能的有效枚举。
+
+\section{严格证明与现代重构}
+\subsection{语法和替换保持}
+将变量名编码为带终止符的自然数串，应用和抽象用带括号的前缀树编码。有限树可机械解析，自底向上计算自由变量集并检查每个抽象的非空绑定条件。替换前将绑定变量改成未出现的新名，避免捕获。证明合法项经捕获避免替换仍合法：对树结构归纳，变量及应用保持合法；在抽象 $\lambda y.P$ 中先令 $y$ 不出现在替换项或被替换变量中，原来至少一个自由 $y$ 出现在 $P$，替换其他变量不会删除该出现。因此抽象仍合法。结构归纳还给出在 $x\in FV(M)$ 时
+\[
+FV(M[x:=N])=(FV(M)\setminus\{x\})\cup FV(N).
+\]
+所以缩约保持自由变量集，外层抽象的非空条件也保持。若允许空绑定，右侧第二项可能不出现。
+
+\subsection{有限转换证书及枚举}
+给定两项，遍历有限子项位置，计算一次捕获避免缩约并比较结果，即可判定一次缩约；逆缩约交换两项检查。改名等价可以用 de Bruijn 指标决定：绑定出现记录到绑定者的层数，自由变量名保留，两规范树相同当且仅当改名等价。枚举所有有限合法项序列，检查相邻项为一步转换。若末项无红项则输出首项。任何有正常形的项都有有限证书，必在枚举出现；输出项也必正常化。去除重复编码，得到有效列表。列表无限，因为每个正整数数字为不同正常形。故计算第 $n$ 个输出对每个 $n$ 都终止。有限证书检验与无界搜索对应原刊定理XII、XV；本章尚未逐项复原原刊特定 Gödel 数编码。
+
+\subsection{假设判定器后的数字识别}
+采用原刊定理II所依赖的 Church--Rosser 正常形唯一性（模改名）。若 $H$ 判定 $T$ 无正常形，则 $T$ 不转换为任何正整数数字。若回答有，搜索有限证书直到找到正常形 $U$，存在性保证终止。由唯一性，$T$ 转换为数字当且仅当 $U$ 与某 $\overline m$ 改名等价。判定后者只需检查两个外层抽象后是否为第一绑定变量反复作用于第二绑定变量，且次数至少1。于是可计算唯一 $m$ 或返回非数字标记。若无唯一性，任取一个正常形并不能排除另一正常形为数字。
+
+\subsection{对角函数与代表项}
+设 $A_n$ 为枚举的第 $n$ 项，定义
+\[
+E(n)=
+\begin{cases}
+m+1,& A_n\overline n\equiv_\beta\overline m,\ m\ge1,\\
+1,&\text{不存在这样的 }m.
+\end{cases}
+\]
+上节说明在假设 $H$ 下 $E$ 为全递归正整数函数。调用原刊定理XVI的递归到受限 $\lambda$ 可定义性方向，得到合法项 $e$ 满足 $e\overline n\equiv_\beta\overline{E(n)}$。即使存在无关自由变量，枚举也包含所有合法项而非仅闭项。为了证明 $e$ 有正常形，必须使用原刊定理III所用的正常化传递：若应用 $MN$ 有正常形，则函数项 $M$ 有正常形。这里 $e\overline1$ 转换为数字，因此 $e$ 有正常形。原刊361页显式调用这一性质；不以求值直觉代替该定理。
+
+\subsection{对角矛盾}
+存在 $j$ 使 $A_j=e$（或改名等价）。于是 $A_j\overline j\equiv_\beta\overline{E(j)}$，必落入第一分支，数字唯一性给 $m=E(j)$。定义却要求 $E(j)=m+1$，即 $E(j)=E(j)+1$，矛盾。因此不存在 $H$。这是原刊360--362页定理XVIII的核心证明；合流性、正常化传递和递归表示三个输入仍须独立复原。
+
+\subsection{补集非递归可枚举}
+令 $L$ 为合法项编码集，$P\subset L$ 为有正常形的编码，$Q=L\setminus P$。已证 $P$ 可递归枚举。若 $Q$ 也可递归枚举，则对合法输入交错推进两个枚举，直到输入被其中之一输出。两集合不交且覆盖 $L$，过程必终止并正确判定 $P$；非法输入可先检查语法。与XVIII矛盾。故 $Q$ 非递归可枚举。定义 $F(x)=2$ 若 $x\in P$，否则1，则在经典集合论中全定义但非递归，给原刊推论2。原刊脚注24另讨论构造性修订，未在此重构。
+
+\subsection{转换不可判定及逻辑归约}
+原刊定理XVIII前的引理给递归变换 $T\mapsto B_T$，使 $T$ 有正常形当且仅当 $B_T\equiv_\beta\overline1$。若转换可判定，先计算 $B_T$ 再判定它与数字1的转换，即可判定正常形，矛盾。因此在该引理输入下得到XIX。其具体组合项未独立重构。
+足够强的形式系统可表达有限转换证书：若实际存在证书，系统能验证并证明存在；若不存在，且系统能逐一证明每个具体编码不是证书，则 $\omega$ 一致性排除系统证明存在证书。故若该系统的定理性可判定，则转换关系可判定，矛盾。这里具体编码验证能力是独立假设，不能从 $\omega$ 一致性单独推断。
+
+\section{方法本质与一般化}
+有效对角化需要可计算枚举、可计算应用、假设判定器及表示定理；无界搜索在正例终止不保证负例终止。可枚举集合及其补集都可枚举才推出可判定。正常形存在性、所有缩约路径终止及指定求值策略终止是不同属性，不可在一般演算中互换。本篇的论证不以后来图灵机停机问题为输入。
+
+\section{实例与应用}
+$I=\lambda x.x$ 合法，且 $I\overline2\to_\beta\overline2$。令 $\Omega=(\lambda x.xx)(\lambda x.xx)$，唯一红项在根，缩约后仍为 $\Omega$。因此不能缩约至正常形；由 Church--Rosser 合流性也不能转换至正常形。现代例子 $(\lambda x.y)\Omega\to y$ 不属于原刊演算，因为 $x$ 在 $y$ 中不出现，不能以此证明原刊的策略差异。
+
+\section{后续发展}
+原刊的模型等价和不可判定性成为可计算性理论基础。Turing 的机器模型提供不同形式化视角；后继不可解度、程序语义及复杂性理论需要各自证据。Church 论题不涉及多项式时间，也不意味着所有数学问题均不可解。
+
+\section{原始证明与现代证明对照}
+346--347页对应非空绑定、数字、转换；360--362页对应XVIII及推论；363页对应XIX及逻辑归约。现代树编码重写有限证书和枚举，未复刻原刊指定 Gödel 编码。明确保留定理III和XVI等依赖，不把现代停机证明当成原始证明。
+
+\section{习题与研究问题}
+\paragraph{习题1。}求 $FV(\lambda x.xy)$。
+\paragraph{解答。}应用自由集为 $\{x,y\}$，抽象去掉 $x$，得到 $\{y\}$。
+\paragraph{习题2。}为何 $\lambda x.y$ 不属于原刊语法？
+\paragraph{解答。}$x\notin FV(y)$，违反非空绑定限制。
+\paragraph{习题3。}计算 $(\lambda x.\lambda y.xy)y$ 的捕获避免缩约。
+\paragraph{解答。}内层绑定变量改名为 $z$，再替换得到 $\lambda z.yz$。直接得到 $\lambda y.yy$ 会捕获自由变量。
+\paragraph{习题4。}验证 $\overline2$ 与 $\overline3$ 合法且正常。
+\paragraph{解答。}两项为 $\lambda f.\lambda x.f(fx)$、$\lambda f.\lambda x.f(f(fx))$。绑定变量均出现，所有应用左项为变量，无红项。
+\paragraph{习题5。}为何不同正整数数字不可转换？
+\paragraph{解答。}它们为正常形且应用嵌套次数不同，不能仅靠改名相同。正常形唯一性排除转换。
+\paragraph{习题6。}如何判定有限项是否为正常形？
+\paragraph{解答。}遍历有限树的应用节点，检查左子树根是否为抽象；存在则有红项，否则正常。有限遍历必终止。
+\paragraph{习题7。}为何有限证书枚举只能半判定正常化？
+\paragraph{解答。}有证书的项最终被发现；无证书的项可能永远不被输出，因而不能保证负例终止。
+\paragraph{习题8。}为何第 $n$ 个正常化项可计算？
+\paragraph{解答。}去重后仍有无限多个数字正常形；运行枚举直至第 $n$ 个不同输出，必有限终止。
+\paragraph{习题9。}若 $A_n\overline n$ 转换为 $\overline7$，求 $E(n)$。
+\paragraph{解答。}第一分支取 $m=7$，故 $E(n)=8$；唯一性保证没有第二个数值。
+\paragraph{习题10。}若 $A_j=e$，为何第二分支也矛盾？
+\paragraph{解答。}第二分支断言 $A_j\overline j$ 不转换为任何数字，但表示性给 $e\overline j\equiv_\beta\overline1$。
+\paragraph{习题11。}证明可判定集合及补集均可递归枚举。
+\paragraph{解答。}按自然数顺序调用总判定器，是则输出至集合枚举，否则输出至补集枚举；每次检查有限终止。
+\paragraph{习题12。}证明两个递归可枚举集合的并可递归枚举。
+\paragraph{解答。}交错推进两个枚举，输出任一枚举结果。每个并集元素终被输出，无外来元素。
+\paragraph{习题13。}为何全定义的 $F$ 未必递归？
+\paragraph{解答。}经典排中律保证唯一值，但不保证统一算法。若 $F$ 递归，则以其值判定 $P$，与XVIII矛盾。
+\paragraph{习题14。}写出由转换判定器得到正常形判定器的条件过程。
+\paragraph{解答。}计算引理给出的 $B_T$，再判定 $B_T\equiv_\beta\overline1$，结果恰为正常形属性，两步均总终止。
+\paragraph{习题15。}指出对角证明的关键外部输入。
+\paragraph{解答。}XVI给递归函数的合法代表项，III保证代表项自身有正常形，II的唯一性保证数字识别及对角矛盾。这些不由枚举本身推出。
+
+\section{本章总结}
+重构非空绑定、有限证书、正常化项枚举、数字识别、对角反证及补集非枚举性。合流性、原刊正常化传递、递归表示及XIX前引理仍待独立复原，整体 C 级。
+
+\section{参考文献与延伸阅读}
+\cite{church1936unsolvable}，原刊扫描 \url{https://www.ics.uci.edu/~lopes/teaching/inf212W12/readings/church.pdf}。本轮核图346--347、360--363页；定理II、III、XII、XV、XVI、XVIII、XIX及推论1--2。辅助解释见 Stanford Encyclopedia of Philosophy，Church 条目附录A.1：\url{https://plato.stanford.edu/archives/sum2022/entries/church/supplementA.html}。外部 Kleene、Church--Rosser 证明全文仍待核。
+
 \cleardoublepage
 \nocite{hall1935,tarski1955,dilworth1950}
 \printbibliography[heading=bibintoc,title={全书参考文献}]
