@@ -40,11 +40,11 @@ function audit(m,c,bib,s,r,c336) {
     if(row.id!==orderedChapterIds[i])errs.push("章节登记表与主稿顺序不一致："+row.id);
     if(!records.has(row.id))errs.push("章节登记表候选未登记："+row.id);
   }
-  const c336Chapters=(c336.match(/^\\\\chapter\\{/gm)||[]).length;
-  const c336Labels=[...c336.matchAll(/\\\\label\\{chap:(c\\d{3})\\}/g)].map(x=>x[1].toUpperCase());
-  const c336Sections=(c336.match(/^\\\\section\\{/gm)||[]).length;
-  const c336Exercises=[...c336.matchAll(/^\\\\paragraph\\{习题(\\d+)。/gm)].map(x=>Number(x[1]));
-  const c336Solutions=(c336.match(/^\\\\paragraph\\{解答。/gm)||[]).length;
+  const c336Chapters=(c336.match(/^\\chapter\{/gm)||[]).length;
+  const c336Labels=[...c336.matchAll(/\\label\{chap:(c\d{3})\}/g)].map(x=>x[1].toUpperCase());
+  const c336Sections=(c336.match(/^\\section\{/gm)||[]).length;
+  const c336Exercises=[...c336.matchAll(/^\\paragraph\{习题(\d+)。/gm)].map(x=>Number(x[1]));
+  const c336Solutions=(c336.match(/^\\paragraph\{解答。/gm)||[]).length;
   if(c336Chapters!==1||c336Labels.length!==1||c336Labels[0]!=="C336")errs.push("C336替换试稿章节身份异常");
   if(c336Sections!==14)errs.push("C336替换试稿节数非14："+c336Sections);
   if(c336Exercises.length!==15||c336Solutions!==15||c336Exercises.some((v,i)=>v!==i+1))errs.push("C336替换试稿习题/解答数量或顺序异常");
