@@ -1,7 +1,7 @@
 // 百年数学静态质检；不检查数学真实性、史实或实际LaTeX编译。
 // 运行：node audit.mjs（在任意目录执行均可）。
 import { readFileSync } from "node:fs";
-function audit(m,c,bib,s,r) {
+function audit(m,c,bib,s,r,c336) {
   const errs=[], sections=[], records=new Map(), evidence=new Set(), sel=new Map(), orderedChapterIds=[];
   let heading="";
   for(const line of c.split("\n")){
@@ -40,6 +40,14 @@ function audit(m,c,bib,s,r) {
     if(row.id!==orderedChapterIds[i])errs.push("章节登记表与主稿顺序不一致："+row.id);
     if(!records.has(row.id))errs.push("章节登记表候选未登记："+row.id);
   }
+  const c336Chapters=(c336.match(/^\\\\chapter\\{/gm)||[]).length;
+  const c336Labels=[...c336.matchAll(/\\\\label\\{chap:(c\\d{3})\\}/g)].map(x=>x[1].toUpperCase());
+  const c336Sections=(c336.match(/^\\\\section\\{/gm)||[]).length;
+  const c336Exercises=[...c336.matchAll(/^\\\\paragraph\\{习题(\\d+)。/gm)].map(x=>Number(x[1]));
+  const c336Solutions=(c336.match(/^\\\\paragraph\\{解答。/gm)||[]).length;
+  if(c336Chapters!==1||c336Labels.length!==1||c336Labels[0]!=="C336")errs.push("C336替换试稿章节身份异常");
+  if(c336Sections!==14)errs.push("C336替换试稿节数非14："+c336Sections);
+  if(c336Exercises.length!==15||c336Solutions!==15||c336Exercises.some((v,i)=>v!==i+1))errs.push("C336替换试稿习题/解答数量或顺序异常");
   // 出版结构门槛：仅检出结构异常，不代替逐页数学及排版复核。
   const beginDoc=(m.match(/\\begin\{document\}/g)||[]).length;
   const endDoc=(m.match(/\\end\{document\}/g)||[]).length;
@@ -67,9 +75,9 @@ function audit(m,c,bib,s,r) {
     if(nums===7){total=scores.reduce((t,v,i)=>t+Number(v)*[20,20,20,15,10,10,5][i]/5,0);const mt=(a[8]||"").match(/(\d+)分/);if(mt&&Number(mt[1])!==total)errs.push("遴选加权总分不一致 "+id)}
     sel.set(id,{graded:nums,total});
   }
-  return {errors:[...new Set(errs)],candidateIds:records.size,evidenceIds:evidence.size,chapterCount:chapters.length,uniqueChapterIds:chapterIds.size,registerRows:registerRows.length,registerMatchesMain:registerRows.length===orderedChapterIds.length&&registerRows.every((row,i)=>row.number===i+1&&row.id===orderedChapterIds[i]),sections,exercises,solutions,bibKeys:ks.size,selectionIds:sel.size,complete:[...sel].filter(x=>x[1].graded===7).map(([id,v])=>({id,total:v.total})),partial:[...sel.values()].filter(v=>v.graded>0&&v.graded<7).length,unscored:[...sel.values()].filter(v=>v.graded===0).length};
+  return {errors:[...new Set(errs)],candidateIds:records.size,evidenceIds:evidence.size,chapterCount:chapters.length,uniqueChapterIds:chapterIds.size,registerRows:registerRows.length,registerMatchesMain:registerRows.length===orderedChapterIds.length&&registerRows.every((row,i)=>row.number===i+1&&row.id===orderedChapterIds[i]),c336Trial:{chapters:c336Chapters,labels:c336Labels,sections:c336Sections,exercises:c336Exercises.length,solutions:c336Solutions},sections,exercises,solutions,bibKeys:ks.size,selectionIds:sel.size,complete:[...sel].filter(x=>x[1].graded===7).map(([id,v])=>({id,total:v.total})),partial:[...sel.values()].filter(v=>v.graded>0&&v.graded<7).length,unscored:[...sel.values()].filter(v=>v.graded===0).length};
 }
 const read = name => readFileSync(new URL(name, import.meta.url), "utf8");
-const result = audit(read("main.tex"),read("CANDIDATES.md"),read("references.bib"),read("SELECTION.md"),read("CHAPTER-REGISTER.md"));
+const result = audit(read("main.tex"),read("CANDIDATES.md"),read("references.bib"),read("SELECTION.md"),read("CHAPTER-REGISTER.md"),read("C336-replacement.tex"));
 console.log(JSON.stringify(result,null,2));
 if(result.errors.length)process.exitCode=1;
