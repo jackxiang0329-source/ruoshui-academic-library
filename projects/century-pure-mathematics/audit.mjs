@@ -14,7 +14,7 @@ function audit(m,c,bib,s) {
   const ids=[...records.keys()].sort();
   ids.forEach((id,i)=>{if(id!=="C"+String(i+1).padStart(3,"0"))errs.push("候选编号不连续 "+id)});
   const chapters=m.split(/^\\chapter\{/m).slice(1);let exercises=0,solutions=0;const chapterIds=new Set();
-  if(!chapters.length)errs.push("未检出章节");
+  if(chapters.length!==100)errs.push("试写主稿章数非100： "+chapters.length);
   for(const [i,ch] of chapters.entries()){
     const chapterLabels=[...ch.matchAll(/\\label\{(?:chap|ch):([^}]+)\}/g)].map(x=>x[1]);
     if(chapterLabels.length!==1||!/^c\d{3}$/.test(chapterLabels[0]||""))errs.push("第"+(i+1)+"章缺少唯一规范候选标签");
@@ -30,6 +30,14 @@ function audit(m,c,bib,s) {
     if(n!==14)errs.push("第"+(i+1)+"章节数非14");
     if(qs.length<10||qs.length>15||qs.length!==a||qs.some((v,k)=>v!==k+1))errs.push("第"+(i+1)+"章习题数、顺序或解答数异常");
   }
+  // 出版结构门槛：仅检出结构异常，不代替逐页数学及排版复核。
+  const beginDoc=(m.match(/\\begin\{document\}/g)||[]).length;
+  const endDoc=(m.match(/\\end\{document\}/g)||[]).length;
+  if(beginDoc!==1||endDoc!==1||!m.trimEnd().endsWith("\\end{document}"))errs.push("主文档边界异常");
+  if((m.match(/^\\tableofcontents\b/gm)||[]).length!==1)errs.push("目录命令缺失或重复");
+  if((m.match(/\\printbibliography\b/g)||[]).length!==1)errs.push("全书文献表命令缺失或重复");
+  if((m.match(/\\begin\{titlepage\}/g)||[]).length!==1)errs.push("封面环境缺失或重复");
+  if(!/\\addbibresource\{references\.bib\}/.test(m))errs.push("未登记主文献库");
   const labels=[...m.matchAll(/\\label\{([^}]+)\}/g)].map(a=>a[1]), keys=[...bib.matchAll(/@\w+\{([^,]+),/g)].map(a=>a[1]);
   const ls=new Set(labels),ks=new Set(keys);
   if(ls.size!==labels.length)errs.push("重复LaTeX标签");if(ks.size!==keys.length)errs.push("重复Bib键");
