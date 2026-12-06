@@ -31,7 +31,7 @@ function audit(m,c,bib,s,r) {
     if(qs.length<10||qs.length>15||qs.length!==a||qs.some((v,k)=>v!==k+1))errs.push("第"+(i+1)+"章习题数、顺序或解答数异常");
   }
   // 章节登记表必须与主稿章节顺序逐项一致，避免目录和正文错位。
-  const registerRows=[...r.matchAll(/^\\|\\s*(\\d+)\\s*\\|\\s*(C\\d{3})\\s*\\|/gm)]
+  const registerRows=[...r.matchAll(/^\|\s*(\d+)\s*\|\s*(C\d{3})\s*\|/gm)]
     .map(x=>({number:Number(x[1]),id:x[2]}));
   if(registerRows.length!==100)errs.push("章节登记表行数非100："+registerRows.length);
   if(new Set(registerRows.map(x=>x.id)).size!==registerRows.length)errs.push("章节登记表候选编号重复");
