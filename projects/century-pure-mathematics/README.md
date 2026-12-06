@@ -1056,7 +1056,7 @@ CI run 47627065136 的重试仍在 runner 启动前失败（runner_id=0、无步
 
 取得角谷1941年原刊三页扫描并逐页核对（Duke Mathematical Journal 8(3), 457–459）：定理1的重心细分极限证明、一般闭凸集推论、定理2共同点定理和定理3极小极大证明均已核；补充原刊DOI与PDF链接，更新候选证据和BibTeX。Nash 1950 PNAS原刊直接引用角谷1941，作为直接后续使用证据。C336原刊证据由D级升为B级，但七维评分仍待核，不计正式入选或候补，也不自动替换C058。详见[第二十一次专项质检](QA-2026-12-06-21.md)。
 
-CI后续：本轮审计脚本修正提交触发run 47628651009，static-audit仍在runner启动前失败（runner_id=0、steps=[]），PDF build按文件条件正确跳过；因此仍无全书XeLaTeX编译成功证据。
+CI最新：run #410（47630493616）中static-audit仍在runner启动前失败（runner_id=0、runner_name为空、steps=[]）；PDF build按文件条件正确跳过。工作流调度筛选生效，但GitHub runner故障尚未恢复，因此没有实际Node审计或全书XeLaTeX编译成功证据。
 
 
 ## 2026-12-06 C336独立替换比较试稿
