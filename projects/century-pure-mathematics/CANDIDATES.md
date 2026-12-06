@@ -1218,7 +1218,7 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 
 ## C177：Hasse第三篇与C020替换比较（2026-12-05）
 
-| C177 | Helmut Hasse, Zur Theorie der abstrakten elliptischen Funktionenkörper III. Die Struktur des Meromorphismenrings. Die Riemannsche Vermutung, J. reine angew. Math. 175, 193–208 (1936), DOI 10.1515/crll.1936.175.193，Zbl 0014.24902；Mathdoc和出版者卷目录核书目，大学托管原刊全文访问失败；MIT 2019课程第7讲6–8页、第8讲1–2页五页核图，辅助现代重构；原刊D级，分篇原创贡献待审。 | https://geodesic.mathdoc.fr/item/JRAM_1936__175_149968/ ; https://www.degruyterbrill.com/journal/key/crll/1936/175/html ; https://math.mit.edu/classes/18.783/2019/LectureNotes8.pdf |
+| C177 | Helmut Hasse, Zur Theorie der abstrakten elliptischen Funktionenkörper III. Die Struktur des Meromorphismenrings. Die Riemannsche Vermutung, J. reine angew. Math. 175, 193–208 (1936), DOI 10.1515/crll.1936.175.193，Zbl 0014.24902；Mathdoc和出版者卷目录核书目，美因茨大学原刊电子文本现已取得，核第200–203、206–208页，截图失败；MIT 2019课程第7讲6–8页、第8讲1–2页五页核图，辅助现代重构；原刊主链重构C级，分篇原创贡献待审。 | https://download.uni-mainz.de/mathematik/Algebraische%20Geometrie/Lehre/WS23.Padische.Hasse.III.pdf ; https://geodesic.mathdoc.fr/item/JRAM_1936__175_149968/ ; https://www.degruyterbrill.com/journal/key/crll/1936/175/html ; https://math.mit.edu/classes/18.783/2019/LectureNotes8.pdf |
 
 
 ## C049：1937与1948原创归属专项（2026-12-05）
@@ -1233,7 +1233,7 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 
 ## C336：角谷固定点与C058比较（2026-12-05）
 
-| C336 | Shizuo Kakutani, A generalization of Brouwer's fixed point theorem | 1941, Duke Mathematical Journal 8(3), 457–459 | 凸值闭图固定点、交集定理与极小极大；与C058比较 | 原刊扫描第457–459页逐页核图；定理1–3及证明已核；另有14节15题15解替换比较试稿（不计正式章节）；原刊证据B级，七维待核 |
+| C336 | Shizuo Kakutani, A generalization of Brouwer's fixed point theorem | 1941, Duke Mathematical Journal 8(3), 457–459 | 凸值闭图固定点、交集定理与极小极大；与C058比较 | 原刊扫描第457–459页逐页核图；定理1–3及证明已核；另有14节15题15解替换比较试稿（不计正式章节）；原刊证据B级，七维六项初评，原创性待比较 |
 
 | C336 | 原刊第457–459页三页均已核图；定理1证明、一般凸集推论、定理2共同点定理、定理3极小极大及证明均已核；Nash 1950原刊直接引用；原刊证据B级，七维评分仍待核。 | https://www.math.ucdavis.edu/~deloera/TEACHING/READINGSEMINAR/PAPERS/kakutanioriginal.pdf ; https://doi.org/10.1073/pnas.36.1.48 |
 
