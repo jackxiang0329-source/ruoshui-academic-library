@@ -4,10 +4,19 @@ on:
   push:
     branches: [main]
     paths:
-      - 'projects/century-pure-mathematics/**'
+      - 'projects/century-pure-mathematics/main.tex'
+      - 'projects/century-pure-mathematics/CANDIDATES.md'
+      - 'projects/century-pure-mathematics/SELECTION.md'
+      - 'projects/century-pure-mathematics/references.bib'
+      - 'projects/century-pure-mathematics/CHAPTER-REGISTER.md'
+      - 'projects/century-pure-mathematics/audit.mjs'
       - 'templates/elegantbook/**'
       - '.github/workflows/century-pure-mathematics.yml'
   workflow_dispatch:
+
+concurrency:
+  group: century-pure-mathematics-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -25,6 +34,20 @@ jobs:
         run: node projects/century-pure-mathematics/audit.mjs
 
   build:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      contains(toJSON(github.event.commits.*.modified), 'projects/century-pure-mathematics/main.tex') ||
+      contains(toJSON(github.event.commits.*.added), 'projects/century-pure-mathematics/main.tex') ||
+      contains(toJSON(github.event.commits.*.removed), 'projects/century-pure-mathematics/main.tex') ||
+      contains(toJSON(github.event.commits.*.modified), 'projects/century-pure-mathematics/references.bib') ||
+      contains(toJSON(github.event.commits.*.added), 'projects/century-pure-mathematics/references.bib') ||
+      contains(toJSON(github.event.commits.*.removed), 'projects/century-pure-mathematics/references.bib') ||
+      contains(toJSON(github.event.commits.*.modified), 'templates/elegantbook/') ||
+      contains(toJSON(github.event.commits.*.added), 'templates/elegantbook/') ||
+      contains(toJSON(github.event.commits.*.removed), 'templates/elegantbook/') ||
+      contains(toJSON(github.event.commits.*.modified), '.github/workflows/century-pure-mathematics.yml') ||
+      contains(toJSON(github.event.commits.*.added), '.github/workflows/century-pure-mathematics.yml') ||
+      contains(toJSON(github.event.commits.*.removed), '.github/workflows/century-pure-mathematics.yml')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     defaults:

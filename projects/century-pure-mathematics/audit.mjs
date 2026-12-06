@@ -1,8 +1,8 @@
 // 百年数学静态质检；不检查数学真实性、史实或实际LaTeX编译。
 // 运行：node audit.mjs（在任意目录执行均可）。
 import { readFileSync } from "node:fs";
-function audit(m,c,bib,s) {
-  const errs=[], sections=[], records=new Map(), evidence=new Set(), sel=new Map();
+function audit(m,c,bib,s,r) {
+  const errs=[], sections=[], records=new Map(), evidence=new Set(), sel=new Map(), orderedChapterIds=[];
   let heading="";
   for(const line of c.split("\n")){
     if(line.startsWith("## "))heading=line;
@@ -18,7 +18,7 @@ function audit(m,c,bib,s) {
   for(const [i,ch] of chapters.entries()){
     const chapterLabels=[...ch.matchAll(/\\label\{(?:chap|ch):([^}]+)\}/g)].map(x=>x[1]);
     if(chapterLabels.length!==1||!/^c\d{3}$/.test(chapterLabels[0]||""))errs.push("第"+(i+1)+"章缺少唯一规范候选标签");
-    else {const id=chapterLabels[0].toUpperCase();if(!records.has(id))errs.push("未登记章节候选 "+id);if(chapterIds.has(id))errs.push("候选重复试写 "+id);chapterIds.add(id);}
+    else {const id=chapterLabels[0].toUpperCase();if(!records.has(id))errs.push("未登记章节候选 "+id);if(chapterIds.has(id))errs.push("候选重复试写 "+id);chapterIds.add(id);orderedChapterIds.push(id);}
     if(/\\label\{ch:/.test(ch))errs.push("第"+(i+1)+"章使用旧标签前缀");
     const n=(ch.match(/^\\section\{/gm)||[]).length;
     const qs=[...ch.matchAll(/^\\paragraph\{习题(\d+)。/gm)].map(a=>Number(a[1]));
@@ -29,6 +29,16 @@ function audit(m,c,bib,s) {
     if(qa.some((v,k)=>v!==(k%2?"解答。":"习题"+(Math.floor(k/2)+1)+"。")))errs.push("第"+(i+1)+"章习题解答未交替配对");
     if(n!==14)errs.push("第"+(i+1)+"章节数非14");
     if(qs.length<10||qs.length>15||qs.length!==a||qs.some((v,k)=>v!==k+1))errs.push("第"+(i+1)+"章习题数、顺序或解答数异常");
+  }
+  // 章节登记表必须与主稿章节顺序逐项一致，避免目录和正文错位。
+  const registerRows=[...r.matchAll(/^\\|\\s*(\\d+)\\s*\\|\\s*(C\\d{3})\\s*\\|/gm)]
+    .map(x=>({number:Number(x[1]),id:x[2]}));
+  if(registerRows.length!==100)errs.push("章节登记表行数非100："+registerRows.length);
+  if(new Set(registerRows.map(x=>x.id)).size!==registerRows.length)errs.push("章节登记表候选编号重复");
+  for(const [i,row] of registerRows.entries()){
+    if(row.number!==i+1)errs.push("章节登记表序号异常："+row.number);
+    if(row.id!==orderedChapterIds[i])errs.push("章节登记表与主稿顺序不一致："+row.id);
+    if(!records.has(row.id))errs.push("章节登记表候选未登记："+row.id);
   }
   // 出版结构门槛：仅检出结构异常，不代替逐页数学及排版复核。
   const beginDoc=(m.match(/\\begin\{document\}/g)||[]).length;
@@ -57,9 +67,9 @@ function audit(m,c,bib,s) {
     if(nums===7){total=scores.reduce((t,v,i)=>t+Number(v)*[20,20,20,15,10,10,5][i]/5,0);const mt=(a[8]||"").match(/(\d+)分/);if(mt&&Number(mt[1])!==total)errs.push("遴选加权总分不一致 "+id)}
     sel.set(id,{graded:nums,total});
   }
-  return {errors:[...new Set(errs)],candidateIds:records.size,evidenceIds:evidence.size,chapterCount:chapters.length,uniqueChapterIds:chapterIds.size,sections,exercises,solutions,bibKeys:ks.size,selectionIds:sel.size,complete:[...sel].filter(x=>x[1].graded===7).map(([id,v])=>({id,total:v.total})),partial:[...sel.values()].filter(v=>v.graded>0&&v.graded<7).length,unscored:[...sel.values()].filter(v=>v.graded===0).length};
+  return {errors:[...new Set(errs)],candidateIds:records.size,evidenceIds:evidence.size,chapterCount:chapters.length,uniqueChapterIds:chapterIds.size,registerRows:registerRows.length,registerMatchesMain:registerRows.length===orderedChapterIds.length&&registerRows.every((row,i)=>row.number===i+1&&row.id===orderedChapterIds[i]),sections,exercises,solutions,bibKeys:ks.size,selectionIds:sel.size,complete:[...sel].filter(x=>x[1].graded===7).map(([id,v])=>({id,total:v.total})),partial:[...sel.values()].filter(v=>v.graded>0&&v.graded<7).length,unscored:[...sel.values()].filter(v=>v.graded===0).length};
 }
 const read = name => readFileSync(new URL(name, import.meta.url), "utf8");
-const result = audit(read("main.tex"),read("CANDIDATES.md"),read("references.bib"),read("SELECTION.md"));
+const result = audit(read("main.tex"),read("CANDIDATES.md"),read("references.bib"),read("SELECTION.md"),read("CHAPTER-REGISTER.md"));
 console.log(JSON.stringify(result,null,2));
 if(result.errors.length)process.exitCode=1;
