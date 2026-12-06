@@ -706,7 +706,7 @@ C018译本定理1支持统一极限律的问题解决、结构及统计联系初
 
 ## C058、C102、C199续审及C336新比较
 
-| C336 | 待核 | 5 | 5 | 5 | 5 | 4 | 4 | Glicksberg 1952直接推广，Nash 1950直接应用，数学百科条目支持长期认可；原创性待前史比较 |
+| C336 | 4 | 5 | 5 | 5 | 5 | 4 | 4 | 93分编辑初评；原刊定理1多值推广及细分证明；定理2、3保留von Neumann归属；前史原版待核，非正式入选 |
 
 C058、C102、C199旧评分不重复登记；三项资格比较依据、证明补证和证据限制见[专项补证](QUALIFICATION-SUPPLEMENT.md)。C336不计正式候补；原50篇比较清单不改。
 
@@ -757,3 +757,10 @@ C177：[美因茨大学原刊电子文本](https://download.uni-mainz.de/mathema
 C336：[Glicksberg 1952原刊](https://www.ams.org/journals/proc/1952-003-01/S0002-9939-1952-0046638-5/S0002-9939-1952-0046638-5.pdf)170–172页明确推广至Hausdorff局部凸空间，172–173页用于紧策略空间均衡；与Nash直接引证合并支持后续5、开创4；[数学百科角谷条目](https://encyclopediaofmath.org/wiki/Kakutani_theorem)支持历史认可4。原创性仍需比较KKM、Brouwer及von Neumann路线，不生成总分。Glicksberg电子文本核，截图失败。
 
 C058：[2004年PNAS回顾](https://doi.org/10.1073/pnas.0308738101)将1950年论文的均衡定义和存在证明与后续经济理论及1994年认可联系；[诺奖机构历史综述](https://www.nobelprize.org/prizes/themes/the-sveriges-riksbank-prize-in-economic-sciences-in-memory-of-alfred-nobel-1969-2007/)佐证。原创4（均衡概念和存在命题，证明依赖角谷）；后续5、开创5基于Glicksberg推广和2004回顾；历史5基于回顾与机构综述，不单靠奖项；沿用问题、结构、跨域各5。加权96分仅编辑初评；纯数学资格及1951长文关系另审，不预先替换。
+
+
+## 2026-12-06 C336前史归属复核及C177系列书目
+
+C336原刊457–459页本轮重新逐页核图。定理1的闭图凸值推广及重心细分组织支持原创性4；原刊458页明确交集定理源于von Neumann，459页明确极小极大与其1928年成果相联系。英文译本 https://www.erlinger.name/Tekster/VonNeumann1945.pdf 第6–7页第7–9段实际核图，证实此前交集引理及积分近似路线；1929 KKM书目由 https://impan.pl/pl/wydawnictwa/czasopisma-i-serie-wydawnicze/fundamenta-mathematicae/all/14/0/92767/ein-beweis-des-fixpunktsatzes-fur-n-dimensionale-simplexe 核对，全文待核。1937/1938德文卷年冲突待原版。七维编辑初评为93分，不是最终排名；与C058的纯数学资格及配额继续比较。
+
+C177出版者目录 https://www.degruyterbrill.com/journal/key/crll/1936/175/html 核对三篇印刷页55–62、69–88、193–208；仅书目，不增加证据编号或原创评分。前两篇定理及系列证明依赖仍未核闭合。正式入选0/100、正式候补0/50。
