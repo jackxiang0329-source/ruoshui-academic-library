@@ -4,7 +4,7 @@
 ## 一、C058与新增C336的替换比较
 Nash, Equilibrium points in n-person games, PNAS 36(1), 48–49 (1950)，https://doi.org/10.1073/pnas.36.1.48 。本轮实际读取出版者电子正文：原文以凸值闭图对应调用角谷固定点，另给二人零和推论。已存在的主稿证明不重复录入。两页原刊图像沿用此前记录，不声称本轮重新核图。
 
-新增比较对象C336：Shizuo Kakutani, A generalization of Brouwer's fixed point theorem, Duke Mathematical Journal 8(3), 457–459 (1941)，DOI https://doi.org/10.1215/S0012-7094-41-00838-4 。CiNii https://cir.nii.ac.jp/crid/1362825896199589888 与数学百科 https://encyclopediaofmath.org/wiki/Kakutani_theorem 交叉支持书目及定理归属；DOI直接访问失败，未取得原刊，不认定原文证明已核。Nash原文的直接引证是1941固定点方法后续影响的原始证据。C336为新登记比较对象，尚非正式候补，原刊证据D级。纯数学主线优先比较C336，C058则具有独立原创的有限多人均衡存在命题，不能简单说成固定点定理本身；建议保留其数学应用及历史背景，不预先删除原章。
+新增比较对象C336：Shizuo Kakutani, A generalization of Brouwer's fixed point theorem, Duke Mathematical Journal 8(3), 457–459 (1941)，DOI https://doi.org/10.1215/S0012-7094-41-00838-4。大学托管原刊扫描 https://www.math.ucdavis.edu/~deloera/TEACHING/READINGSEMINAR/PAPERS/kakutanioriginal.pdf 已取得，三页（原刊457–459页）逐页核图；定理1及证明、一般有界闭凸集推论、定理2共同点定理、定理3极小极大及证明均已核。原刊证据由D级升级为B级（仅指该文三页原刊及上述定理，不代表独立专家审核）。CiNii DOI书目记录 https://cir.nii.ac.jp/crid/1362825896199589888 交叉核对出版信息。Nash 1950原刊第48–49页直接引用Kakutani 1941，并以其固定点定理证明有限多人均衡存在，构成直接后续使用证据。C336仍为比较候选而非正式候补；七维评分继续待核。纯数学主线优先比较C336，C058则有独立的有限多人均衡存在命题，不能简单说成固定点定理本身；保留其数学应用及历史背景，不预先删除原章。
 
 ### 编者补证：支持集分层与非零和均衡的非凸性
 设有限博弈各纯策略集合为 $S_i$，混合策略 $x_i$，纯策略偏离收益 $a_{is}(x_{-i})$。对每一非空支持集合 $T_i\subseteq S_i$，引入实数 $v_i$。下列系统与支持恰为 $T_i$ 的均衡等价：
@@ -74,3 +74,36 @@ H_1(X_m;\mathbb Z)=\operatorname{coker}(\mathbb Z\xrightarrow{m}\mathbb Z).
 ## 后续合稿状态（2026-12-05）
 
 本文件保留上一轮证据与编辑审查记录。三项数学补证已合并至主稿 C058、C102、C199 的严格证明节；另新增近似均衡支持质量估计、三元组正合列追图、有限有序单纯复形对的相对骨架自然同构、统一命中条件的二阶矩与指数矩。C102增加习题13–15及解析；主稿不增章。证据等级与正式遴选不变；实际编译仍待验证。
+
+
+## C336 原刊全文与证明链核验（2026-12-06）
+
+### 原刊身份与页面
+
+- Shizuo Kakutani, “A generalization of Brouwer's fixed point theorem,” *Duke Mathematical Journal* 8(3) (1941), 457–459.
+- DOI：10.1215/S0012-7094-41-00838-4。
+- 原刊全文扫描：<https://www.math.ucdavis.edu/~deloera/TEACHING/READINGSEMINAR/PAPERS/kakutanioriginal.pdf>。
+- 原刊第457、458、459页均已逐页核图；第457页记载收稿日期1941年1月21日。CiNii DOI书目记录与卷期、页码及出版年相互支持。
+
+### 定理与证明逐页对应
+
+1. **定理1（第457–458页）**：有限维闭单纯形 \(S\) 上的上半连续多值映射 \(\Phi\)，若每个值 \(\Phi(x)\) 是非空闭凸子集，则存在 \(x_0\in\Phi(x_0)\)。原刊先用第 \(n\) 次重心细分，在每个顶点 \(x^n\) 选取 \(y^n\in\Phi(x^n)\)，再作分片仿射延拓 \(\varphi_n:S\to S\)。由 Brouwer 定理取 \(x_n=\varphi_n(x_n)\)。
+2. **极限步骤（第458页）**：选含 \(x_n\) 的小单形 \(\Delta_n\)，记顶点 \(x_i^n\) 及重心系数 \(\lambda_i^n\)。重心细分网格直径趋零，故沿收敛子列有 \(x_i^n\to x_0\)。令 \(y_i^n=\varphi_n(x_i^n)\in\Phi(x_i^n)\)，并取子列使所有 \(y_i^n,\lambda_i^n\) 收敛。闭图（等价于本文采用的序列上半连续条件）给出 \(y_i^0\in\Phi(x_0)\)；系数非负且和为1，凸性遂给 \(x_0=\sum_i\lambda_i^0y_i^0\in\Phi(x_0)\)。这里必须保留 \(y_i^n\in\Phi(x_i^n)\) 的下标，不能误写成 \(y_i^n\in\Phi(x_n)\)。
+3. **一般凸集推论（第458页）**：将任意有界闭凸集 \(K\) 包含于单纯形 \(S'\)，取连续收缩映射 \(\psi:S'\to K\)，对 \(\Phi\circ\psi\) 使用定理1。欧氏空间最近点投影给出所需连续收缩映射。
+4. **定理2（第458页）**：若 \(U,V\subset K\times L\) 闭，且相应截面非空、闭、凸，则二者有公共点。构造 \(\Phi(x,y)=V_y\times U_x\)，其值非空闭凸且图闭，应用一般凸集版本的定理1。
+5. **定理3（第459页）**：若连续函数 \(f:K\times L\to\mathbb R\) 的 \(y\)-次水平集及 \(x\)-超水平集均凸，则
+   \[
+   \max_{x\in K}\min_{y\in L}f(x,y)
+   =\min_{y\in L}\max_{x\in K}f(x,y).
+   \]
+   取 \(U,V\) 为逐行极小点与逐列极大点的图像；连续性、紧性给闭图及非空截面，水平集凸性给截面凸，再由定理2取得鞍点。
+
+### 逻辑边界及历史关系
+
+原刊定理1的证明明确调用 Brouwer 固定点定理；还使用重心细分网格直径趋零、紧致性、有限维凸组合及闭图极限。一般凸集推论使用连续收缩映射；定理3使用极值存在性。以上外部输入均已单独标明，不把原刊证明描述为无前提的自足证明。
+
+原刊导言明确说本文旨在推广 Brouwer 定理，并说明该推广蕴含 von Neumann 在博弈论及数学经济学中的定理；参考文献列 KKM 1929、von Neumann 1928/1937及 Wallace。Nash 1950 的原刊《Equilibrium points in n-person games》PNAS 36(1), 48–49，DOI 10.1073/pnas.36.1.48，脚注直接引用 Kakutani 1941；正文用最佳反应对应的凸值和闭图调用 Kakutani 定理得到均衡。该证据证明直接后续使用，不单独证明全部长期影响或历史认可。
+
+### 资格处理
+
+C336原刊证据由D级升为B级，范围仅限原刊三页、定理1–3及其原文证明核验。七维遴选分值仍全部待核；不因取得原文自动填分。C336仍是C058的比较候选，不计入100篇正式入选或50篇正式候补，也不自动替换C058。独立专家复核、Lean形式化及全书XeLaTeX编译均未完成。

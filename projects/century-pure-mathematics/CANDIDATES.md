@@ -1233,9 +1233,9 @@ C053证据升级（同编号，不重复计数）：出版者正式条目 https:
 
 ## C336：角谷固定点与C058比较（2026-12-05）
 
-| C336 | Shizuo Kakutani, A generalization of Brouwer's fixed point theorem | 1941, Duke Mathematical Journal 8(3), 457–459 | 凸值闭图固定点；与C058纯数学资格比较 | K（CiNii、数学百科交叉书目）；https://cir.nii.ac.jp/crid/1362825896199589888 ; https://encyclopediaofmath.org/wiki/Kakutani_theorem ; DOI https://doi.org/10.1215/S0012-7094-41-00838-4 直接访问失败，原刊未获 |
+| C336 | Shizuo Kakutani, A generalization of Brouwer's fixed point theorem | 1941, Duke Mathematical Journal 8(3), 457–459 | 凸值闭图固定点、交集定理与极小极大；与C058比较 | 原刊扫描第457–459页已逐页核图；DOI 10.1215/S0012-7094-41-00838-4；大学托管原刊PDF；原刊证据B级（限本文定理1–3），七维待核 |
 
-| C336 | Nash 1950原刊直接引用为后继证据，原刊全文未得，D级；编者现代残差引理见专项补证。 | https://doi.org/10.1073/pnas.36.1.48 |
+| C336 | 原刊第457–459页三页均已核图；定理1证明、一般凸集推论、定理2共同点定理、定理3极小极大及证明均已核；Nash 1950原刊直接引用；原刊证据B级，七维评分仍待核。 | https://www.math.ucdavis.edu/~deloera/TEACHING/READINGSEMINAR/PAPERS/kakutanioriginal.pdf ; https://doi.org/10.1073/pnas.36.1.48 |
 
 
 ## 2026-12-05：C077加权能量原刊再核
