@@ -7941,6 +7941,19 @@ $V_L(f)=L(f^2)-L(f)^2$。对任意实 $t$，$L((f-L(f)+t(g-L(g)))^2)\ge0$；展�
 \]
 特别若 $V_L(f)=0$，则 $L(fg)=L(f)L(g)$ 对所有 $g$ 成立；若所有 $f$ 的方差均为零，$L$ 即含单位的实代数同态，反向也成立。该估计刻画从正泛函到乘法泛函的偏差，不需预先调用测度表示定理。
 
+
+\subsection{编者现代补证：Bernstein 逼近的积分精确求积与误差}
+对 $f\in C([0,1])$ 令 $B_nf(x)=\sum_{k=0}^nf(k/n){n\choose k}x^k(1-x)^{n-k}$，$n\geq1$。对非负整数 $a,b$，分部积分（$a\geq1$）给出
+\[
+\int_0^1x^a(1-x)^b\,dx=\frac{a}{b+1}\int_0^1x^{a-1}(1-x)^{b+1}\,dx
+=\frac{a!b!}{(a+b+1)!},
+\]
+末等式迭代至 $a=0$。于是每个 Bernstein 基函数积分为 $1/(n+1)$，从而
+\[
+Q_n(f):=\int_0^1B_nf(x)\,dx=\frac1{n+1}\sum_{k=0}^nf(k/n).
+\]
+若 $f$ 为 $L$-Lipschitz 函数，令 $K$ 在参数 $x$ 下服从二项分布，则 $\mathbb E(K/n)=x$，$\operatorname{Var}(K/n)=x(1-x)/n$。Cauchy--Schwarz 给 $|B_nf(x)-f(x)|\leq L\sqrt{x(1-x)/n}$，积分得 $|Q_n(f)-\int_0^1f|\leq \pi L/(8\sqrt n)$。还可直接配对均匀变量 $U$ 与 $k/n$：将区间分成 $n+1$ 个等长子区间，第 $k$ 段配给 $k/n$，其距离至多 $1/(n+1)$，因而误差另有 $L/(n+1)$ 上界。后者针对积分而非一致范数，二者不可混同。若 $f$ 仿射则 $B_nf=f$，求积精确。该结论是编者对具体逼近算子的定量补充，不替代一般紧空间的 Stone--Weierstrass 证明。
+
 \section{方法本质与一般化}
 紧致性使逐点构造变为有限格运算，而乘法与连续标量演算使函数代数闭包含格运算。两个条件均不可随意删除：若不分离两点，则所有一致极限仍在两点取相等值；若所有函数在某点为零，一致极限也为零。对于紧致 Hausdorff 空间，连续函数分离点（紧致 Hausdorff 正规性与 Urysohn 引理为此必要性讨论的外部拓扑输入）；故这两障碍确实阻止在全部连续函数中稠密。
 
@@ -8222,6 +8235,18 @@ m_k^2\ge\frac{(k+1)(r-k+1)}{k(r-k)}m_{k-1}m_{k+1}.
  =\prod_{j=1}^d(1-p_j+p_ju),\quad p_j=\frac{zr_j^2}{1+zr_j^2}.
 \]
 由有限多项式系数唯一性，$K$ 的分布等于相互独立、成功概率为 $p_j$ 的 Bernoulli 变量之和，故 $\mathbb E K=\sum_jp_j$、$\operatorname{Var}K=\sum_jp_j(1-p_j)\le d/4$。$d=0$ 时为空乘积且 $K=0$。这是匹配大小的分布恒等式，不断言各边占据指示量独立，也不把后世实根性归于 Tutte 原刊。
+
+
+\subsection{编者现代补证：树上带权匹配的叶消息与边际精确递推}
+给有限树的边赋非负活度 $a_{uv}$，定义匹配配分函数 $Z(G)=\sum_M\prod_{e\in M}a_e$，空匹配贡献一。删除边 $uv$ 后记含 $u$ 的连通分量为 $T_{u\to v}$，定义 $r_{u\to v}=Z(T_{u\to v}-u)/Z(T_{u\to v})$。按 $u$ 未匹配或与唯一邻点 $x\ne v$ 匹配分类，利用删除顶点后的分量独立，得
+\[
+r_{u\to v}=\left(1+\sum_{x\sim u,\,x\ne v}a_{ux}r_{x\to u}\right)^{-1}.
+\]
+叶端的消息为一，故递推有限且所有消息在 $(0,1]$。再按边 $uv$ 是否属于匹配分类，得到
+\[
+Z(T)=Z(T_{u\to v})Z(T_{v\to u})\bigl(1+a_{uv}r_{u\to v}r_{v\to u}\bigr).
+\]
+于是按活度积归一化的匹配测度下，该边出现概率为 $a_{uv}r_{u\to v}r_{v\to u}/(1+a_{uv}r_{u\to v}r_{v\to u})$。若 $a_{uv}=0$，边际为零；对正活度，由配分函数对该活度的线性性也等于 $a_{uv}\partial_{a_{uv}}\log Z(T)$。递推依赖树的断边分离性，不能直接推广到含圈图；也不是 Tutte 完美匹配判据本身。
 
 \section{方法本质与一般化}
 局部障碍是可验证的顶点集合，充分性来自极大图结构；代数恒等式不是对某次随机数值计算的推断。证明只处理有限图；无限图、加权匹配、任意指定度数的因子需要额外定理。亏格公式给最大匹配的精确数目，但这里的极大化与枚举不提供多项式时间算法。
@@ -11159,6 +11184,20 @@ h=\sum_{k\geq0}Q^k\mathbf1=(I-Q)^{-1}\mathbf1.
 \]
 与初态无关。若链可逆，$P$ 可在 $L^2(\pi)$ 正交对角化，右侧等于 $\sum_{k=2}^{|V|}(1-\lambda_k)^{-1}$，周期性不会破坏公式。此处采用零时刻命中约定，不能把 $\tau_j$ 改成正返回时间而保留同一常数。
 
+
+\subsection{编者现代补证：可逆链折扣 resolvent 的严格变分公式}
+设 $P$ 为有限状态可逆 Markov 核，平稳律 $\pi$ 严格正，在实 $L^2(\pi)$ 上取 $0<\alpha<1$，定义 $A=I-\alpha P$。Jensen 不等式及平稳性给出 $\|Pu\|_2\leq\|u\|_2$，可逆性给出自伴性，故 $\langle u,Au\rangle\geq(1-\alpha)\|u\|_2^2$。对任意 $g$，Neumann 级数 $v=\sum_{k\geq0}\alpha^kP^kg$ 绝对范数收敛，且 $(I-\alpha P)v=g$。展开平方得到
+\[
+\langle g,A^{-1}g\rangle-
+\bigl(2\langle g,u\rangle-\langle u,Au\rangle\bigr)
+=\langle u-v,A(u-v)\rangle.
+\]
+故左括号内泛函的唯一最大点为 $u=v$，误差至少 $(1-\alpha)\|u-v\|_2^2$。写 $\mathcal E(u,u)=\frac12\sum_{x,y}\pi(x)P(x,y)(u(x)-u(y))^2$，平稳性推出
+\[
+\langle u,Au\rangle=(1-\alpha)\|u\|_2^2+\alpha\mathcal E(u,u).
+\]
+若 $g$ 均值零且正谱隙 $\gamma$ 满足 $\mathcal E(u,u)\geq\gamma\|u\|_2^2$ 于均值零空间，则 $v$ 亦均值零，谱分解给出 $\|v\|_2\leq\|g\|_2/(1-\alpha+\alpha\gamma)$。负谱及周期性不破坏该折扣公式；它并不提供一般状态空间上的 Harris 常返性。
+
 \section{方法本质与一般化}
 常返用于确保返回核是概率核及覆盖外部空间；可数生成性用于联合密度版本；重叠用于返回链平均核收缩，而不是要求原链全空间统一小集。$\sigma$ 有限性与正再生必须分开。证明没有推出所有初始分布收敛到平稳概率（周期链即反例）。
 
@@ -11976,6 +12015,18 @@ a(u,u)-a(h_2,h_2)
 =a(P_1u,P_1u)+a(h_1-h_2,h_1-h_2).
 \]
 同理对有限嵌套区域逐项累加，能量下降严格等于各次替换差的平方和。等号中第二项为零当且仅当两次替换相同（差在零边界空间）。该恒等式依赖对称性，不直接推广为非对称系数的正交公式，也不单独给出 De Giorgi 振幅衰减。
+
+
+\subsection{编者现代补证：椭圆弱解的边界延拓最小能量与商范数}
+设 $\Omega$ 为有界 Lipschitz 域，$A(x)$ 为实可测对称矩阵，满足 $\lambda I\leq A\leq\Lambda I$，其中 $0<\lambda\leq\Lambda<\infty$。记 $a(u,v)=\int_\Omega\nabla u^{\mathsf T}A\nabla v$。给定 $g\in H^1(\Omega)$，由 Poincar\'e 不等式及 Lax--Milgram 定理，在 $H_0^1(\Omega)$ 上存在唯一 $w$ 使 $a(w,\phi)=-a(g,\phi)$ 对所有 $\phi\in H_0^1(\Omega)$ 成立。令 $h=g+w$，则 $a(h,\phi)=0$。对任何 $z\in g+H_0^1(\Omega)$，
+\[
+a(z,z)=a(h,h)+a(z-h,z-h).
+\]
+因此 $h$ 是该仿射类的唯一能量极小元，且不依赖代表 $g$。对边界类 $\xi=[g]\in H^1(\Omega)/H_0^1(\Omega)$，定义 $d(\xi)=\inf_{z\in\xi}\|\nabla z\|_2$，得到
+\[
+\lambda d(\xi)^2\leq a(h,h)\leq\Lambda d(\xi)^2.
+\]
+若 $\xi,\eta$ 分别有调和代表 $h_\xi,h_\eta$，线性方程及唯一性保证其差为 $\xi-\eta$ 的代表，故 $\|\nabla(h_\xi-h_\eta)\|_2\leq\sqrt{\Lambda/\lambda}\,d(\xi-\eta)$。这里 $d$ 仅为半范数，常数边界类的梯度能量为零；不能将它称为未除常数的真正范数。本节只给边界数据的能量稳定性，不提供局部 H\"older 正则性的关键振荡迭代。
 
 \section{方法本质与一般化}
 截断能量是具有尺度不变性的局部结构。Sobolev与非线性递推消除高水平上的大函数值，跨水平Poincaré使振幅衰减。对标量方程可分别截断正负部；向量系统缺少同样标量顺序结构，不能直接套用。非齐次方程、非二次增长及边界正则性需要其他能量项或几何条件。
@@ -12981,6 +13032,20 @@ $b_e$ 为相应列；末等式由 $\det(L+tbb^{\mathsf T})=\det L(1+t b^{\mathsf
 \det L_{SS}=\sum_{|F|=|S|}(\det B_{S,F})^2\prod_{e\in F}w_e.
 \]
 若 $F$ 含圈，其圈边列线性相关；若某连通分量不含根，该分量的全部行之和为零（孤立非根也包括在内）。二者均使行列式为零。其余情形中 $(V,F)$ 是森林，分量数 $|V|-|F|=|R|$，每个分量至少一根，故恰有一根。依次取非根叶并按该行展开，每次仅剩一个系数 $\pm1$，最终空行列式为1，故原行列式绝对值为1。因此主子式精确计数每个分量恰含一个指定根的加权生成森林。根集为全体顶点时按空积约定成立；图不连通也成立，无合格森林时两侧均零。此为现代图论补证，不是原论文同伦定理的证明。
+
+
+\subsection{编者现代补证：加权生成树测度的多边联合概率}
+设有限连通无环边的无向图允许平行边，每边权 $w_e>0$，取定向约化关联列 $b_e$，令 $L=\sum_e w_e b_e b_e^{\mathsf T}$。连通性保证 $L$ 正定（单顶点情形以空矩阵行列式一解释）。按生成树权积定义概率 $\mathbb P(T)=\prod_{e\in T}w_e/\det L$，归一化由加权矩阵树恒等式给出。对不同边组成的集合 $F$，将各 $w_e$ 替换为 $w_e(1+t_e)$，得到
+\[
+\mathbb E\prod_{e\in T\cap F}(1+t_e)
+=\frac{\det(L+U\operatorname{diag}(t_e)U^{\mathsf T})}{\det L}
+=\det(I+\operatorname{diag}(t_e)K),
+\]
+其中 $U$ 的列为 $\sqrt{w_e}b_e$，$K=U^{\mathsf T}L^{-1}U$。末等式用矩形矩阵的 $\det(I+AB)=\det(I+BA)$，它可由同一块矩阵 $\begin{pmatrix}I&A\\-B&I\end{pmatrix}$ 的两种三角消元证明。比较 $\prod_{e\in F}t_e$ 系数，得 $\mathbb P(F\subseteq T)=\det K$。特别地，若 $e\ne f$，则
+\[
+\operatorname{Cov}(\mathbf1_{e\in T},\mathbf1_{f\in T})=-K_{ef}^2\leq0.
+\]
+若 $F$ 含圈，其关联列线性相关，联合概率为零；若 $F$ 是森林，则可逐边连接不同分量扩成生成树，联合概率严格正。该计算把图的胞腔边界矩阵同概率结构相联系，并非一般 CW 复形的 Whitehead 定理证明。
 
 \section{方法本质与一般化}
 同伦等价判据的核心是相对消失加上可按胞腔延拓的测试域，不是同伦群作为抽象群的逐个同构：必须有实现这些同构的同一连续映射。有限维支配条件比有限胞腔数弱，允许无穷多个胞腔。普遍覆盖同调判据保留基本群信息；一般局部系数与简单同伦等价涉及Whitehead挠量，不能由此直接判断。CW逼近只给弱同伦等价，非良好空间可能缺乏真实同伦逆。
@@ -15090,6 +15155,21 @@ g(t)=\log\det A_t.
  \frac{g''}{g}=\frac{(\operatorname{tr}C_t)^2-n\operatorname{tr}(C_t^2)}{n^2}\le0.
 \]
 末式是实特征值的 Cauchy--Schwarz，等号当且仅当 $C_t$ 为标量矩阵。于是 $g(t)\ge(1-t)g(0)+tg(1)$。若某内点的弦不等式取等号，凹函数在整条弦上线性，故在内点 $H=c A_t$，即 $A,B$ 正比例（若 $1-ct=0$ 则原关系迫使 $A=0$，与正定矛盾；同理排除其他零比例）。反之比例矩阵直接取等。对 Kähler 势的线性插值可在每点应用此式；这只控制体积根，不能推出曲率或二阶导数估计。
+
+
+\subsection{编者现代补证：正定块矩阵的 Schur 补与行列式亏损}
+设 $H=\begin{pmatrix}A&B\\B^*&D\end{pmatrix}>0$，其中 $A,D$ 分别为正定 Hermitian 主块。直接作合同变换得
+\[
+\begin{pmatrix}I&0\\-B^*A^{-1}&I\end{pmatrix}H
+\begin{pmatrix}I&-A^{-1}B\\0&I\end{pmatrix}
+=\begin{pmatrix}A&0\\0&S\end{pmatrix},\qquad S=D-B^*A^{-1}B>0.
+\]
+令 $C=A^{-1/2}BD^{-1/2}$，则 $D^{-1/2}SD^{-1/2}=I-C^*C>0$，故 $C^*C$ 的本征值 $t_j$ 属于 $[0,1)$。两三角变换的行列式为一，因而
+\[
+\log\det A+\log\det D-\log\det H
+=\sum_j-\log(1-t_j)\geq\sum_jt_j=\operatorname{tr}(C^*C).
+\]
+不等式来自 $-\log(1-t)=\int_0^t(1-s)^{-1}\,ds\geq t$；若另有 $t_j\leq\rho<1$，该亏损亦不超过 $\operatorname{tr}(C^*C)/(1-\rho)$。下界等号当且仅当所有 $t_j=0$，等价于 $B=0$。标量模型 $t\downarrow0$ 表明下界常数一不可统一增大。这是有限维体积密度的块耦合估计，不替代复 Monge--Amp\`ere 方程的全局先验估计。
 
 \section{方法本质与一般化}
 正定性用于混合楔积能量与行列式本征值估计；体积归一化决定方程的唯一常数；紧性使固定背景Sobolev和Green常数统一。若右端可退化至零，二阶推理不能直接给正下界；非Kähler Hermitian情形中 $dT$ 可能非零，积分分部出现额外项，需另立理论。
@@ -22072,6 +22152,18 @@ $u_i=f_i\alpha_i f_{n_0}^{-1}\in E$。在 $V$ 上有 $u_i X_{n_0}=X_i\subset X_{
 \]
 后一公式按有序基逐列选择：已选 \(j\) 个无关列张成 \(q^{d_i j}\) 个向量。零空间时为空积 \(1\)。若有非平凡 Jordan 块，域分块不再适用；此处只计数半单情形的线性交换子，不作 Tate 同态满射性的几何断言。
 
+
+\subsection{编者现代补证：有限域单个主分量交换子代数的单位比例}
+设 $R=\mathbb F_q[t]$，$f$ 为次数 $d$ 的首一不可约多项式，$M=\bigoplus_{j=1}^r(R/(f^j))^{m_j}$，令 $E=\operatorname{End}_R(M)$。源长度 $i$ 到目标长度 $j$ 的同态由 $1$ 的像确定；该像须被 $f^i$ 消灭，故可取值的空间有 $q^{d\min(i,j)}$ 个元素。因此
+\[
+|E|=q^{d\sum_{i,j}m_i m_j\min(i,j)}.
+\]
+将 $u\in E$ 限制到 $M/fM$ 的诱导映射，按长度递增排列分块。当 $i<j$ 时上述像属于 $f^{j-i}R/(f^j)$，故相应约化块为零；诱导矩阵为块上三角，对角块是 $m_j$ 阶 $\mathbb F_{q^d}$ 矩阵，彼此可任意独立指定。若 $u$ 可逆，各对角块必可逆。反之若各对角块可逆，则 $M=uM+fM$；由 $u$ 与乘 $f$ 交换，反复代入得 $M=uM+f^rM=uM$，有限性保证 $u$ 双射。均匀选择 $u$ 时独立均匀对角块给出
+\[
+\frac{|E^\times|}{|E|}=\prod_{j=1}^{r}\prod_{k=1}^{m_j}(1-q^{-dk}).
+\]
+最后一步逐列选择线性无关向量，$m$ 阶矩阵可逆比例为 $\prod_{k=1}^{m}(1-Q^{-k})$（$Q=q^d$）。空块贡献一。该公式覆盖非半单主分量，且不主张由线性交换子即可推出 Tate 几何同态的满射性。
+
 \section{方法本质与一般化}
 几何有限性是从线性数据返回代数数据的桥梁；$\ell$ 进紧性使可逆同源列极限成为具有指定像的算子。整系数饱和性防止仅证明有理等价而遗漏整系数商中的挠。主定理的有限域条件不能由一般的Galois表示论自动移除。极化及有限性承担原证明的几何难点，分裂素数与维数不变承担算术转移，三者不能循环引用主定理。
 
@@ -22299,6 +22391,14 @@ $A^{\mathsf T}C=C^{\mathsf T}A$、$AB^{\mathsf T}=BA^{\mathsf T}$、$A^{\mathsf 
  \begin{pmatrix}I&U\\0&I\end{pmatrix}.
 \]
 反之，任意可逆 $A$ 与对称 $L,U$ 的三个因子各自保持 $J$，所以乘积为辛矩阵。唯一性由左上、左下、右上块依次读出。主块奇异时此坐标分解不适用（例如 $S=J$），不能据此断言全局单一坐标覆盖，更不代替非线性非挤压定理。
+
+
+\subsection{编者现代补证：辛空间中互补 Lagrange 子空间的二次型坐标}
+设 $(V,\omega)$ 为实 $2n$ 维辛空间，$V=L\oplus M$，其中 $L,M$ 均为 Lagrange 子空间。配对 $L\times M\to\mathbb R$，$(x,y)\mapsto\omega(x,y)$ 非退化：若 $x\in L$ 与 $M$ 正交，则亦与 $L$ 正交，故 $x=0$；对另一变量同理。任何与 $M$ 横截的 $n$ 维子空间唯一写作 $\Gamma(A)=\{x+Ax:x\in L\}$，其中 $A:L\to M$ 线性。定义 $b_A(x,z)=\omega(x,Az)$，则
+\[
+\omega(x+Ax,z+Az)=b_A(x,z)-b_A(z,x).
+\]
+故 $\Gamma(A)$ 为 Lagrange 当且仅当 $b_A$ 对称；由非退化配对，每个对称双线性型均唯一给出这样的 $A$。进一步，$\Gamma(A)\cap\Gamma(B)$ 通过投影到 $L$ 同构于 $\ker(A-B)$，所以两图形横截当且仅当 $b_A-b_B$ 非退化。这给出 Lagrange Grassmann 流形横截图册中的精确交维数判据；取 $A=0$ 时也说明与固定 $L$ 相交的退化集合由行列式为零刻画。这里只涉及线性空间，不涉及伪全纯曲线的紧性或非挤压定理的存在性步骤。
 
 \section{方法本质与一般化}
 非挤压来自固定同调类能量与局部复曲线单调性之间的矛盾，不是高维总体积的比较。由定义 $c_G(U)=\sup\{\pi R^2:B(R)\text{辛嵌入}U\}$（空集取0），得辛不变性及包含单调性；由缩放映射共轭得 $c_G(\lambda U)=\lambda^2c_G(U)$ 对 $\lambda>0$ 成立。上述非挤压和直接包含给球及同半径柱的宽度均为 $\pi r^2$。这里使用现代Gromov宽度语言，不声称原论文已建立所有辛容量公理或全部后继理论。
