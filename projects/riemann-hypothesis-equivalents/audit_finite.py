@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""严格整数下界：复核判据040、047的有限条件，不用浮点数判定。"""
+"""严格整数下界：复核判据040、047、048的有限条件，不用浮点数判定。"""
 P = 10**30
 
 def log_core(n, d):
@@ -38,9 +38,9 @@ def exp_lower(x):
 # 余项 <=2*(1/3)^81/(81*(1-1/9)) <1/P。
 # 因而1000/P 是严格保守上界。exp_lower 的每项为正且向下取整。
 
-sigma = [0]*10081
-for i in range(1,10081):
-    for j in range(i,10081,i):
+sigma = [0]*35281
+for i in range(1,35281):
+    for j in range(i,35281,i):
         sigma[j] += i
 
 # gamma > H_N - log N - 1/N（调和数的标准积分界）。
@@ -76,3 +76,68 @@ for n in range(1,10080):
 print("Lagarias: 5040项通过（1项等号）；最小严格下界余量/P =",lag_min)
 print("Robin: 5040项严格通过；最小下界余量/P =",rob_min)
 print("10080超丰数: 10079项严格比较通过。")
+
+# 第048条：双侧定点包络、候选集和小除因子证书。
+H10k = sum(P//i for i in range(1,10001))
+gamma_hi = H10k + 10000 - log_bounds(10000)[0]
+assert 0 < gamma_lo < gamma_hi < P
+# 0<=x<=1 时，Taylor 递推每项向下舍入误差 <2/P，
+# 100项累计 <200/P，Taylor尾 <1/P，取1000/P作为保守上界。
+egamma_hi = exp_lower(gamma_hi) + 1000
+
+def loglog_bounds(n):
+    lo, hi = log_bounds(n)
+    assert lo > P  # n>=3
+    return log_bounds(lo,P)[0], log_bounds(hi,P)[1]
+
+def robin_bounds(n):
+    lo, hi = loglog_bounds(n)
+    return egamma_lo*lo//P, (egamma_hi*hi+P-1)//P
+
+A = []
+for n in range(3,5041):
+    lo, hi = robin_bounds(n)
+    v = sigma[n]*P
+    if v > n*hi:
+        A.append(n)
+    else:
+        assert v < n*lo, ("无法严格分类",n)
+assert A == [3,4,5,6,8,9,10,12,16,18,20,24,30,36,48,60,72,84,
+             120,180,240,360,720,840,2520,5040]
+new_min = None
+for n in range(10081,35281):
+    lo, _ = robin_bounds(n)
+    margin = n*lo - sigma[n]*P
+    assert margin > 0, n
+    if new_min is None or margin < new_min[0]:
+        new_min = margin,n
+
+# 对候选合数（4除外），严格证书 G(n/p)>G(n)。
+witnesses = [(6,2),(8,2),(9,3),(10,2),(12,2),(16,2),(18,3),
+             (20,2),(24,2),(30,3),(36,2),(48,2),(60,5),(72,2),
+             (84,7),(120,2),(180,3),(240,2),(360,2),(720,2),
+             (840,7),(2520,7),(5040,2)]
+assert [n for n,p in witnesses] == [n for n in A if n>5]
+for n,p in witnesses:
+    assert n%p == 0 and p>=2 and all(p%d for d in range(2,p))
+    r = n//p
+    nlo,_ = loglog_bounds(n)
+    _,rhi = loglog_bounds(r)
+    assert sigma[r]*n*nlo > sigma[n]*r*rhi, (n,p)
+
+# p>=11时由p不整除r及单调性约化到p=11。
+for r in A:
+    # 不用浮点试除：检查候选集每个素因子均在2,3,5,7中。
+    t = r
+    for p in (2,3,5,7):
+        while t%p == 0:
+            t //= p
+    assert t == 1
+    lo,_ = robin_bounds(11*r)
+    assert 12*sigma[r]*P < 11*r*lo, r
+
+assert 20*loglog_bounds(4)[1] < 7*P  # loglog 4 < 0.35
+assert 10*loglog_bounds(8)[0] > 7*P  # loglog 8 > 0.7
+assert egamma_hi < 2*P
+print("048: 新增Robin 25200项；小整数分类5038项；23个左丰性排除证书；26个11r比较；3项常数界均通过。")
+print("新增Robin区间最小下界余量/P =",new_min)
