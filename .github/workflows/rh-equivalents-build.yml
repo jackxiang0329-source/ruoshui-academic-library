@@ -10,29 +10,56 @@ on:
 permissions:
   contents: read
 jobs:
-  compile:
+  audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: projects/riemann-hypothesis-equivalents
     steps:
       - uses: actions/checkout@v4
-      - name: Verify source structure and integer test
+      - name: Source and arithmetic audit
+        shell: bash
         run: |
-          python3 projects/riemann-hypothesis-equivalents/audit.py
-          python3 projects/riemann-hypothesis-equivalents/audit_finite.py
-          python3 projects/riemann-hypothesis-equivalents/audit_dependencies.py
+          set -o pipefail
+          python3 -u audit.py 2>&1 | tee audit-structure.log
+          python3 -u audit_finite.py 2>&1 | tee audit-finite.log
+          python3 -u audit_nicolas.py 2>&1 | tee audit-nicolas.log
+          python3 -u audit_dependencies.py 2>&1 | tee audit-dependencies.log
+      - name: Upload audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rh-equivalents-audit
+          path: projects/riemann-hypothesis-equivalents/audit-*.log
+          if-no-files-found: warn
+  compile:
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
       - name: Install XeLaTeX and Chinese fonts
+        shell: bash
         run: |
-          sudo apt-get update
-          sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-pictures latexmk fonts-noto-cjk poppler-utils
+          set -o pipefail
+          mkdir -p projects/riemann-hypothesis-equivalents/build-diagnostics
+          sudo apt-get update 2>&1 | tee projects/riemann-hypothesis-equivalents/build-diagnostics/apt-update.log
+          sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-pictures latexmk fonts-noto-cjk poppler-utils 2>&1 | tee projects/riemann-hypothesis-equivalents/build-diagnostics/apt-install.log
       - name: Compile ElegantBook
         working-directory: projects/riemann-hypothesis-equivalents
         env:
           TEXINPUTS: '.:../../templates/elegantbook//:'
+        shell: bash
         run: |
-          latexmk -xelatex -bibtex- -interaction=nonstopmode -halt-on-error -file-line-error main.tex
-          pdfinfo main.pdf
-          pdffonts main.pdf
-      - name: Upload compiled PDF and log
+          set -o pipefail
+          mkdir -p build-diagnostics
+          kpsewhich elegantbook.cls | tee build-diagnostics/template-path.log
+          xelatex --version | tee build-diagnostics/xelatex-version.log
+          latexmk -xelatex -bibtex- -interaction=nonstopmode -halt-on-error -file-line-error main.tex 2>&1 | tee build-diagnostics/latexmk.log
+          pdfinfo main.pdf | tee build-diagnostics/pdfinfo.log
+          pdffonts main.pdf | tee build-diagnostics/pdffonts.log
+      - name: Upload compiled PDF and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -40,4 +67,5 @@ jobs:
           path: |
             projects/riemann-hypothesis-equivalents/main.pdf
             projects/riemann-hypothesis-equivalents/main.log
+            projects/riemann-hypothesis-equivalents/build-diagnostics/
           if-no-files-found: warn
