@@ -113,6 +113,13 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 - 主稿 [cb09a48](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/cb09a48dc99321e7d2a38ed27f2c8017029314c7)，104731字符。远端结构回读及登记图无环检查通过。
 - 真实构建运行48302271675失败、日志404、无产物；已拆分audit与compile，并新增日志保留，新工作流查询48303485446 completed/failure。出版终检未通过。
 
+## 严格审校第七轮
+
+- [第七轮记录](review-round-07.md)：041–045共9处修订，展开I引理5.26的无条件一般整数比较，修正045端点条件，明确043阈值附近及剩余范围。
+- [Nicolas证书](audit_nicolas.py)：实际Python运行通过，p≤2000000，148933个连乘数；新增455985项比较操作（不重计上轮两组已检比较，逻辑相关的检查不视为独立证据）。120569≤k≤148933的28365项严格通过，前一项超过常数界；未覆盖p≤10^9全范围。
+- 主稿 [b2c7301](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/b2c73010e88e5031b5f688234811c28874a818c7)，105913字符，远端静态回读通过。
+- 新构建独立执行audit和compile，最新查询48307302757 completed/failure；compile:failure，audit:failure，没有成功PDF证据；出版级最终验收仍未通过。
+
 ## 审核状态
 
 - 100 个连续编号、100 个唯一标签、100 处文献定位、100 处双向证明扩写、100 处正向段落、100 处反向段落：已通过远端源码结构核查。
