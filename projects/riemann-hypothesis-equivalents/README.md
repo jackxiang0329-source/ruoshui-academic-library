@@ -120,6 +120,13 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 - 主稿 [b2c7301](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/b2c73010e88e5031b5f688234811c28874a818c7)，105913字符，远端静态回读通过。
 - 新构建独立执行audit和compile，最新查询48307302757 completed/failure；compile:failure，audit:failure，没有成功PDF证据；出版级最终验收仍未通过。
 
+## 严格审校第八轮
+
+- [第八轮记录](review-round-08.md)：重构023、025、026的有限与条件尾部证明，核对024原始依据，其他高风险抽查未认证。
+- [对数积分证书](audit_log_integral.py)：实际Python执行通过、远端全文指纹一致；1272项新增分组比较操作，覆盖x≤10000有限最大值及局部下界。III引理1.13内部证明与大区间仍外引。
+- 主稿 [0164136](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/0164136f9dd1c99988d99d7db2bbc297488321a4)，106914字符；远端静态检查通过。辅助输入分列后登记图200节点、111边、19辅助输入，无环检查通过。
+- 构建48308286306失败且日志404；新增无检出运行器探针，查询48308601329 completed/failure；runner_probe:failure，audit:failure，compile:failure。未取得成功PDF，出版级终检不通过。
+
 ## 审核状态
 
 - 100 个连续编号、100 个唯一标签、100 处文献定位、100 处双向证明扩写、100 处正向段落、100 处反向段落：已通过远端源码结构核查。
