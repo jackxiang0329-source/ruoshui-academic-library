@@ -7,16 +7,23 @@ from math import gcd
 from fractions import Fraction
 
 source = Path(__file__).with_name("main.tex").read_text(encoding="utf-8")
-entries = re.findall(r"\\section\{判据 (\d+)", source)
-# 固定编号与主题章序独立；同时检查精确集合、章名及章内次序。
+entries = re.findall(r"\\section\{等价形式 (\d+)", source)
+# 展示编号按阅读顺序连续；历史编号仍保留于标签及审校记录。
 plan = json.loads(Path(__file__).with_name("chapter-plan.json").read_text(encoding="utf-8"))
-assert sorted(entries) == [f"{i:03d}" for i in range(1,101)]
+assert entries == [f"{i:03d}" for i in range(1,101)]
+number_map = json.loads(Path(__file__).with_name("number-map.json").read_text(encoding="utf-8"))
+legacy = number_map["display_to_legacy"]
+assert sorted(legacy) == list(range(1,101))
+assert number_map["legacy_to_display"] == {str(n): i for i, n in enumerate(legacy, 1)}
+assert [int(n) for n in re.findall(r"\\label\{rh:eq:(\d+)\}", source)] == legacy
 assert len(plan["chapters"]) == 13
 chapters = re.findall(r"\\chapter\{([^}]+)\}([\s\S]*?)(?=\\chapter\{|\\backmatter)", source)
 assert len(chapters) == len(plan["chapters"])
 for (name, body), expected in zip(chapters, plan["chapters"]):
     assert name == expected["title"], (name, expected["title"])
-    assert [int(n) for n in re.findall(r"\\section\{判据 (\d+)", body)] == expected["entries"], name
+    assert [int(n) for n in re.findall(r"\\label\{rh:eq:(\d+)\}", body)] == expected["entries"], name
+    assert [int(n) for n in re.findall(r"\\section\{等价形式 (\d+)", body)] == [number_map["legacy_to_display"][str(n)] for n in expected["entries"]], name
+assert [(int(a), int(b)) for a,b in re.findall(r"\\hyperref\[rh:eq:(\d+)\]\{(\d+)\}", source)] == [(n,i) for i,n in enumerate(legacy,1)]
 assert source.count(r"\begin{rhstatement}") == source.count(r"\end{rhstatement}") == 100
 assert source.count(r"\hyperref[rh:eq:") == 100
 assert r"\rhunchapter{前言}" in source
@@ -36,7 +43,7 @@ assert not re.search(r"\\textbf\{双向证明（第[一二三四五]批修订）
 locators = re.findall(r"\\noindent\\textbf\{文献定位：\} ([^\n]+)", source)
 assert len(locators) == 100
 assert all(r"\cite{" in line for line in locators)
-for heading in re.findall(r"\\section\{判据 [^\n]+", source):
+for heading in re.findall(r"\\section\{等价形式 [^\n]+", source):
     assert "$" not in re.sub(r"\\texorpdfstring\{\$[^$]+\$\}\{[^}]+\}", "", heading), heading
 stack = []
 for op, name in re.findall(r"\\(begin|end)\{([^}]+)\}", source):
