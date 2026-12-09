@@ -2,15 +2,31 @@
 """核对百条讲义结构与第083条有限区间；不是数学证明检查器。"""
 from pathlib import Path
 import re
+import json
 from math import gcd
 from fractions import Fraction
 
 source = Path(__file__).with_name("main.tex").read_text(encoding="utf-8")
 entries = re.findall(r"\\section\{判据 (\d+)", source)
-assert entries == [f"{i:03d}" for i in range(1, 101)]
+# 固定编号与主题章序独立；同时检查精确集合、章名及章内次序。
+plan = json.loads(Path(__file__).with_name("chapter-plan.json").read_text(encoding="utf-8"))
+assert sorted(entries) == [f"{i:03d}" for i in range(1,101)]
+assert len(plan["chapters"]) == 13
+chapters = re.findall(r"\\chapter\{([^}]+)\}([\s\S]*?)(?=\\chapter\{|\\backmatter)", source)
+assert len(chapters) == len(plan["chapters"])
+for (name, body), expected in zip(chapters, plan["chapters"]):
+    assert name == expected["title"], (name, expected["title"])
+    assert [int(n) for n in re.findall(r"\\section\{判据 (\d+)", body)] == expected["entries"], name
+assert source.count(r"\begin{rhstatement}") == source.count(r"\end{rhstatement}") == 100
+assert source.count(r"\hyperref[rh:eq:") == 100
+assert r"\rhunchapter{前言}" in source
+assert r"\rhunchapter{术语对照}" in source
+assert r"\input{book-style.tex}" in source
+assert not re.search(r"本稿|本专题|尚未独立|未重证|草稿|审校记录|待核|重新执行|本轮|重构|复跑", source)
 labels = re.findall(r"\\label\{([^}]+)\}", source)
 assert len(labels) == len(set(labels))
-assert set(re.findall(r"\\(?:eqref|ref)\{([^}]+)\}", source)) <= set(labels)
+assert set(re.findall(r"\\(?:eqref|ref|pageref)\{([^}]+)\}", source)) <= set(labels)
+assert set(re.findall(r"\\hyperref\[([^]]+)\]", source)) <= set(labels)
 for title in ("RH 推出判据", "判据推出 RH"):
     assert source.count(r"\paragraph{" + title + "}") == 100
 assert source.count(r"\textbf{文献定位：}") == 100
