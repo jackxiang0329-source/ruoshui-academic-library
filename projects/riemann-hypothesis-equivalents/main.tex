@@ -408,10 +408,10 @@ A(x)=\operatorname{li}(\vartheta(x))-\pi(x),\quad
 B(x)=\frac{A(x)\log^2x}{\sqrt{x}},\quad
 \Delta=\sum_\rho\frac{1}{\rho(1-\rho)}=2+\gamma-\log(4\pi).
 \]
-零点和按重数计，绝对收敛；最后恒等式为 I, 引理2.10(b)。在 RH 下 $\Delta=\sum_\rho|\rho|^{-2}$。第三卷引理1.10(1)给出 $11\le x\le1.39\cdot10^{17}$ 上的正性，引理1.13(2)在 RH 下给出 $x\ge84.11$ 上的下界 $B(x)\ge 2-\Delta+5.12/\log x$。两区间覆盖全部 $x\ge11$。
+零点和按重数计，绝对收敛；最后恒等式为 I, 引理2.10(b)。在 RH 下 $\Delta=\sum_\rho|\rho|^{-2}$。在相邻素数 $p\le x<p^+$ 之间，$A(x)=A(p)$。本专题用严格整数区间计算检验 $11\le p\le83$ 的19个素数段，全部满足 $A(p)>0$，因此独立覆盖 $11\le x<89$。方法见判据026及 \texttt{audit\_log\_integral.py}。第三卷引理1.13(2)在 RH 下给出 $x\ge84.11$ 的下界 $B(x)\ge2-\Delta+5.12/\log x$。两个区间覆盖全部 $x\ge11$；不再需要直接调用引理1.10(1)的巨大有限范围。
 \paragraph{RH 推出判据} 因 $2-\Delta>0$，上述两个外部结果直接给出 $A(x)>0$。
 \paragraph{判据推出 RH} III, 定理1.16 的 Robin 振荡定理说明：若 RH 假，存在 $\alpha>1/2$ 及 $c>0$，使 $A(x_j)\le-cx_j^\alpha$ 对某个 $x_j\to\infty$ 成立。于是 $A(x_j)<0$，与判据矛盾。
-\paragraph{依赖与边界} III, 定理1.17，印刷页33--34。有限高度及显式区间计算是已发表输入，未重新计算；此处不是以数值观察替代全区间论证。
+\paragraph{依赖与边界} III, 定理1.17，印刷页33--34。小区间已独立复算；引理1.13(2)自身的深层估计与其大区间数值输入仍引用原书，不声称全部外部计算已经重做。
 
 \section{判据 024：Nicolas 归一化误差上界}
 \label{rh:eq:24}
@@ -439,7 +439,7 @@ B(x_j)\ge c x_j^{\alpha-1/2}\log^2x_j\longrightarrow+\infty,
 \noindent\textbf{文献定位：} III, §1.7 (3)。\cite{b3,nic2017}
 
 \noindent\textbf{双向证明：}
-\paragraph{RH 推出判据} III, 引理1.10(3)在 $37\le x\le89$ 上给出 $B(x)\ge2-\Delta$；在 RH 下，引理1.13(2)对 $x\ge84.11$ 给出更强界 $B(x)\ge2-\Delta+5.12/\log x$。两区间相交，故覆盖 $[37,\infty)$。
+\paragraph{RH 推出判据} 设 $\phi(x)=\log^2x/\sqrt{x}$，则 $\phi'(x)=\log x(4-\log x)/(2x^{3/2})$，故在闭区间上其最小值取于端点。对 $37\le p<89$ 的12个素数段，使用严格整数包络检验 $A(p)>0$ 及 $A(p)\min\{\phi(p),\phi(p^+)\}>2-\Delta$（24个端点比较）。由 $A(x)=A(p)$，得到 $37\le x<89$ 上的严格下界；在 RH 下，引理1.13(2)对 $x\ge84.11$ 给出更强界 $B(x)\ge2-\Delta+5.12/\log x$。两区间相交，故覆盖 $[37,\infty)$；$x=89$ 由引理1.13(2)覆盖。有限端点证书见 \texttt{audit\_log\_integral.py}。
 \paragraph{判据推出 RH} 若 RH 假，由 III, 定理1.16 的负向振荡，存在 $\alpha>1/2$ 及 $x_j\to\infty$，使 $B(x_j)\le-cx_j^{\alpha-1/2}\log^2x_j\to-\infty$，违反固定下界 $2-\Delta$。
 \paragraph{依赖与边界} III, §1.7(3)；Nicolas 原论文定理1.1(1.9)、推论1.1。保留原书给出的 $37$；不声称这个阈值是最优。
 
@@ -450,9 +450,25 @@ B(x_j)\ge c x_j^{\alpha-1/2}\log^2x_j\longrightarrow+\infty,
 \noindent\textbf{文献定位：} III, §1.7 (4)。\cite{b3,nic2017}
 
 \noindent\textbf{双向证明：}
-\paragraph{RH 推出判据} 设 $x_0=3643$，$B_*=B(x_0)$。Nicolas 原论文定理1.1(1.10)给出 RH 下对全部 $x\ge2$ 的显式全局上界 $B(x)\le B_*$（$B_*\approx5.0643569138$）。这是精确常数由函数值定义的上界，而非用近似小数替换严格的界。III, 引理1.10(2)仅给出有限区间的近似上界，不能自行代替完整的显式定理。
+\paragraph{RH 推出判据} 设 $x_0=3643$，$B_*=B(x_0)$。Nicolas 原论文定理1.1(1.10)给出精确全局界。现将其有限部分独立复算。令 $t=\log\vartheta(p)$，使用无条件级数
+\[
+\operatorname{li}(\vartheta(p))
+=\gamma+\log|t|+\sum_{j\ge1}\frac{t^j}{j\,j!}.
+\]
+对 $2\le p\le10000$，严格包络确认 $0<|t|\le10$；取前100项，余项绝对值小于 $2\cdot10^{101}/101!<10^{-30}$。所有对数、平方根和乘除均使用向外舍入的整数区间，$\gamma$ 与 $\pi$ 采用前述严格级数包络。程序得到
+\[
+5.064356912<B_*<5.064356915.
+\]
+对 $p<59$，验证 $A(p)<2$，且 $\phi(x)=\log^2x/\sqrt{x}\le16/e^2<9/4$（$e>8/3$），故 $B(x)<9/2<B_*$。此论证也覆盖 $A(p)\le0$。对 $59\le p\le10000$，$\phi$ 严格递减，程序逐一验证 $A(p)>0$、$B(p)<B_*$（除 $p=3643$ 的定义等号）；在 $p=3643$ 这一段也由递减性得到上界。两部分合计1228个非最大素数段，覆盖 $2\le x\le10000$。
+\par
+在 RH 下，对 $x\ge10000$，III, 引理1.13(1)给出
+\[
+B(x)\le2+\Delta+\frac{27.727}{\log x}
+\le2+\Delta+\frac{27.727}{\log10000}<B_*.
+\]
+最后一个常数比较已经严格整数包络验证。故所需全局上界成立；这里仍依赖引理1.13(1)的条件估计及其内部数值输入。
 \paragraph{判据推出 RH} 若 RH 假，使用判据024所引用的完整 Robin 正向振荡，得某个 $x_j\to\infty$ 满足 $B(x_j)\to+\infty$，与 $B(x_j)\le B_*$ 矛盾。
-\paragraph{依赖与边界} III, §1.7(4)；Nicolas 原论文定理1.1(1.10)、推论1.1。全局最大值的有限区间验证未在本稿独立重做；没有主张最大点唯一。
+\paragraph{依赖与边界} III, §1.7(4)；Nicolas 原论文定理1.1(1.10)、推论1.1。本专题已独立复算 $x\le10000$ 的有限部分及尾部常数比较；引理1.13(1)的完整证明与内部计算仍为外部输入。
 
 \chapter{算术抵消与离散结构}
 \section{判据 027：Littlewood--Mertens}
