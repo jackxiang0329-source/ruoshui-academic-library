@@ -99,6 +99,13 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 - 主稿 [2b7c6d8](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/2b7c6d80708d3d5ea4fa1721616d7fd694e38944)，100918字符；远端回读静态检查通过。
 - [验收清单](acceptance-checklist.md)更新；构建流程已包含方向依赖检查，当前查询 48301095317 queued/无结论。尚无成功编译及PDF逐页终检，不能发布为出版定稿。
 
+## 严格审校第五轮
+
+- [第五轮修改与检验证书](review-round-05.md)：第048条完整补写全倍数、小除因子及有限候选证明，纠正1、2的集合定义；新增046、048、080原始文献，核对064参数范围及082、084中间推导。
+- [严格整数检验](audit_finite.py)扩大Robin区间至35280，新增25200项严格不等式、5038项双侧分类、23项左丰性排除、26项11r比较及3项常数界，共30290项；等价整数算法实测通过，Python CI尚待确认。
+- 主稿 [0f4cff6](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/0f4cff6e10683178274e60720a8751d892e3debc)，103053字符、26项书目；远端结构回读通过。
+- 最新构建：48302023826 queued/无结论；[终检清单](acceptance-checklist.md)更新。仍未取得实际成功编译及逐页PDF证据，深层外部定理全文终审也未结束。
+
 ## 审核状态
 
 - 100 个连续编号、100 个唯一标签、100 处文献定位、100 处双向证明扩写、100 处正向段落、100 处反向段落：已通过远端源码结构核查。
