@@ -16,3 +16,7 @@
 ## 剩余风险
 
 全部原论文全文终审、未复算大区间、实际编译与PDF逐页视觉检查仍未关闭。出版级验收不通过，不发最终定稿。
+
+补充构建诊断：新工作流48303485446已失败；audit作业148301664294为failure，compile作业148301686195为skipped，两个作业的steps均为空，artifact为空。因此编译阶段尚未执行，问题定位至前置质检或运行环境，但具体根因未确认。日志查询结果：NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version="1.0" encoding="utf-8"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.
+RequestId:b77f9b19-101e-004a-37da-873b0b000000
+Time:2026-12-09T12:38:42.8442193Z</Message></Error>。
