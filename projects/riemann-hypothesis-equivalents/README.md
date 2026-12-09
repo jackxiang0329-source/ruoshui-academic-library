@@ -28,20 +28,24 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 | --- | --- | --- |
 | 1 | 001–020 | 双向证明扩写已提交，含经典定理外部引用 |
 | 2 | 021–040 | 双向证明扩写已提交，含经典定理外部引用 |
-| 3 | 041–060 | 待整理 |
+| 3 | 041–060 | 双向证明扩写已提交，含经典定理外部引用 |
 | 4 | 061–080 | 待整理 |
 | 5 | 081–100 | 待整理及全书总复核 |
 
 第一批修订提交：[40f0b6d](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/40f0b6dd6f73d383fdaac4b181cfc3c959af4b47)。
-第一批重点修正 Dixon–Spira 的区域为开半临界带，补充成对 Hadamard 乘积、Jensen 多项式局部一致极限、素数幂差值、Abel 求和与 Mellin 解析延拓证明。Speiser、Schoenfeld、Jensen、Landau 振荡等经典结果仍作为引用输入；未宣称独立重证。其余60条为原初稿。尚无实际 XeLaTeX 编译结果。
+第一批重点修正 Dixon–Spira 的区域为开半临界带，补充成对 Hadamard 乘积、Jensen 多项式局部一致极限、素数幂差值、Abel 求和与 Mellin 解析延拓证明。Speiser、Schoenfeld、Jensen、Landau 振荡等经典结果仍作为引用输入；未宣称独立重证。其余40条为原初稿。尚无实际 XeLaTeX 编译结果。
 
 第二批修订提交：[5f70df4](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/5f70df452c09e8bfcc2074e909f950129d0c616c)。
 
 第二批重点：核对 Nicolas 原论文定理1.1及推论1.1，明确归一化上界需要 Robin 正向振荡（第三卷定理1.16仅展开负向）；补写 Möbius/Liouville 反演、Dirichlet 级数与尾和的 Abel 求和、Farey 平方偏差的精确积分恒等式、Redheffer 行列式及整除图的常数项、Shapiro 整数积定义和显式积分界、Robin 与 Lagarias 的定量超额关系。原论文、显式有限区间计算及 Littlewood 倒数估计等引用输入未独立重证。前40条各有正反向证明段落；尚无实际 XeLaTeX 编译结果。
 
+第三批修订提交：[fbf0cd2](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/fbf0cd272b21ec38b2ec83f0bfb36a2b440938d9)。
+
+第三批重点：核对 Nicolas 第二定理的四种形式及反向双向振荡，补齐超丰数最小反例与有限区间依赖、极丰数纪录值逻辑、对称群阶数的组合表达；给出 Riesz 与 Hardy–Littlewood 级数的 Abel/Mellin 推导、Nyman 常数逼近的伸缩不变性、Báez-Duarte 正半轴与约束版本的联系、Li 生成函数和 Pringsheim 论证、Balazard–Saias–Yor 积分的正项分解、Volchkov 分部积分符号、Salem 核 Fourier 变换和右半临界带限制。原书显式数值核验、部分深层定理及原始轮廓积分证明尚未独立重证。累计60条有双向扩写，40条仍为路线稿。尚无实际 XeLaTeX 编译结果。
+
 ## 审核状态
 
-- 100 个连续编号、100 个唯一标签、100 处文献定位、40 处双向证明扩写、60 处双向证明路线：已通过远端源码结构核查。
+- 100 个连续编号、100 个唯一标签、100 处文献定位、60 处双向证明扩写、40 处双向证明路线：已通过远端源码结构核查。
 - 第 084 条已按第三卷印刷页 431–433 的定理 11.2 核对整数指数方程组。
 - 复杂定理的完整证明重写、外部独立审查、实际 XeLaTeX 构建及 PDF 视觉检查尚未完成，不将结构检查等同于编译或数学认证。
 - 未收入单重零点附加假设、单向推论、GRH 专有命题；同族判据不主张相互独立。
