@@ -79,6 +79,11 @@ a,b=arctan_bounds(5,50),arctan_bounds(239,20)
 pi=(16*a[0]-4*b[1],16*a[1]-4*b[0])
 log4pi=(log_bounds(4*pi[0],P)[0],log_bounds(4*pi[1],P)[1])
 C=mul(egamma,(4*P+gamma[0]-log4pi[1],4*P+gamma[1]-log4pi[0]))
+# 判据042的四个粗常数界，采用同一严格包络。
+for n,a,b in [(2,-2,5),(6,1,2),(30,1,1)]:
+    lower=log_bounds(log_bounds(n)[0],P)[0]
+    assert lower*b>a*P,(n,a,b)
+assert 10*egamma[0]>17*P
 prime=bytearray(b'\x01')*(LIMIT+1)
 prime[0]=prime[1]=0
 for p in range(2,isqrt(LIMIT)+1):
