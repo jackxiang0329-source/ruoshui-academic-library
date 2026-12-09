@@ -6,6 +6,8 @@
 - [百图讲义](#百图讲义) · 11 套 ElegantBook 4.7 + TikZ 讲义
 - [专题笔记与资料](notes/README.md) · 9 个专题、工作记录与目录迁移对照
 
+- [《黎曼猜想的等价形式精选（100 条）》](projects/riemann-hypothesis-equivalents/README.md) · ElegantBook 中文专题讲义（文献与证明路线稿）
+
 ## 百图讲义
 
 | 讲义 | 源码 |
