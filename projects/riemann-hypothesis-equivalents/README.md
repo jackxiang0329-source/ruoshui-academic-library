@@ -92,6 +92,13 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 - [终检清单](acceptance-checklist.md)已更新。实际构建最新查询：48299779415 queued/无结论。本轮未新增有限算术实验，不重复累计历史检验为新成果。
 - 下一阶段：统一全书符号及术语、逐项原始文献与外部定理审校、实际XeLaTeX编译和PDF逐页视觉终检。尚未满足出版级最终验收。
 
+## 严格审校第四轮
+
+- [第四轮修改记录](review-round-04.md)：统一100处证明标题、100处正式引文，集中基本记号，修正075及081书目卷年和卷号，参考文献7→23项，11处数学标题增加PDF书签备用文本；保留原书及原论文的适用边界。
+- [方向依赖审校](dependency-review.md)、[机器可读登记图](proof-dependencies.json)、[检查脚本](audit_dependencies.py)：200方向节点、111登记边无环，17项辅助输入另列。等价算法实测通过；不代表全部数学依赖认证。
+- 主稿 [2b7c6d8](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/2b7c6d80708d3d5ea4fa1721616d7fd694e38944)，100918字符；远端回读静态检查通过。
+- [验收清单](acceptance-checklist.md)更新；构建流程已包含方向依赖检查，当前查询 48301095317 queued/无结论。尚无成功编译及PDF逐页终检，不能发布为出版定稿。
+
 ## 审核状态
 
 - 100 个连续编号、100 个唯一标签、100 处文献定位、100 处双向证明扩写、100 处正向段落、100 处反向段落：已通过远端源码结构核查。
