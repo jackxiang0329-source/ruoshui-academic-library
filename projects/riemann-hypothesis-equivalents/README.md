@@ -29,7 +29,7 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 | 1 | 001–020 | 双向证明扩写已提交，含经典定理外部引用 |
 | 2 | 021–040 | 双向证明扩写已提交，含经典定理外部引用 |
 | 3 | 041–060 | 双向证明扩写已提交，含经典定理外部引用 |
-| 4 | 061–080 | 待整理 |
+| 4 | 061–080 | 双向证明扩写已提交，含经典定理外部引用 |
 | 5 | 081–100 | 待整理及全书总复核 |
 
 第一批修订提交：[40f0b6d](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/40f0b6dd6f73d383fdaac4b181cfc3c959af4b47)。
@@ -41,11 +41,15 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 
 第三批修订提交：[fbf0cd2](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/fbf0cd272b21ec38b2ec83f0bfb36a2b440938d9)。
 
-第三批重点：核对 Nicolas 第二定理的四种形式及反向双向振荡，补齐超丰数最小反例与有限区间依赖、极丰数纪录值逻辑、对称群阶数的组合表达；给出 Riesz 与 Hardy–Littlewood 级数的 Abel/Mellin 推导、Nyman 常数逼近的伸缩不变性、Báez-Duarte 正半轴与约束版本的联系、Li 生成函数和 Pringsheim 论证、Balazard–Saias–Yor 积分的正项分解、Volchkov 分部积分符号、Salem 核 Fourier 变换和右半临界带限制。原书显式数值核验、部分深层定理及原始轮廓积分证明尚未独立重证。累计60条有双向扩写，40条仍为路线稿。尚无实际 XeLaTeX 编译结果。
+第三批重点：核对 Nicolas 第二定理的四种形式及反向双向振荡，补齐超丰数最小反例与有限区间依赖、极丰数纪录值逻辑、对称群阶数的组合表达；给出 Riesz 与 Hardy–Littlewood 级数的 Abel/Mellin 推导、Nyman 常数逼近的伸缩不变性、Báez-Duarte 正半轴与约束版本的联系、Li 生成函数和 Pringsheim 论证、Balazard–Saias–Yor 积分的正项分解、Volchkov 分部积分符号、Salem 核 Fourier 变换和右半临界带限制。原书显式数值核验、部分深层定理及原始轮廓积分证明尚未独立重证。累计80条有双向扩写，20条仍为路线稿。尚无实际 XeLaTeX 编译结果。
+
+第四批修订提交：[5045caf](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/5045caf3b641b7f342c2f97e4a6526f9af55bce0)。
+
+第四批重点：Levinson 完备性与量词、Weil 二次型收敛及奇偶局部化、Verjovsky 测度的 Mellin 留数、Hildebrand 统一参数范围、de Bruijn–Newman 常数归一化、Bagchi 回归时刻密度及 Rouché 论证、离散 Riesz 数列的 Newton 展开、分圆多项式 Fourier 平方均值、Báez-Duarte 卷积及指数核、Bagchi 加权序列等距映射、Poisson–Jensen 零点贡献与复对数割线积分。Levinson、Hildebrand、Habsieger、一般卷积反向、热流阈值及部分深层积分定理仍依赖外部文献，未独立重证。累计80条完成双向证明扩写，剩余081–100为路线稿；尚无实际 XeLaTeX 编译或全书独立审查结果。
 
 ## 审核状态
 
-- 100 个连续编号、100 个唯一标签、100 处文献定位、60 处双向证明扩写、40 处双向证明路线：已通过远端源码结构核查。
+- 100 个连续编号、100 个唯一标签、100 处文献定位、80 处双向证明扩写、20 处双向证明路线：已通过远端源码结构核查。
 - 第 084 条已按第三卷印刷页 431–433 的定理 11.2 核对整数指数方程组。
 - 复杂定理的完整证明重写、外部独立审查、实际 XeLaTeX 构建及 PDF 视觉检查尚未完成，不将结构检查等同于编译或数学认证。
 - 未收入单重零点附加假设、单向推论、GRH 专有命题；同族判据不主张相互独立。
