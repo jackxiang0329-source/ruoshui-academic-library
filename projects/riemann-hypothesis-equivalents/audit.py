@@ -15,6 +15,13 @@ for title in ("RH 推出判据", "判据推出 RH"):
     assert source.count(r"\paragraph{" + title + "}") == 100
 assert source.count(r"\textbf{文献定位：}") == 100
 assert r"\textbf{双向证明路线：}" not in source
+assert source.count(r"\textbf{双向证明：}") == 100
+assert not re.search(r"\\textbf\{双向证明（第[一二三四五]批修订）：\}", source)
+locators = re.findall(r"\\noindent\\textbf\{文献定位：\} ([^\n]+)", source)
+assert len(locators) == 100
+assert all(r"\cite{" in line for line in locators)
+for heading in re.findall(r"\\section\{判据 [^\n]+", source):
+    assert "$" not in re.sub(r"\\texorpdfstring\{\$[^$]+\$\}\{[^}]+\}", "", heading), heading
 stack = []
 for op, name in re.findall(r"\\(begin|end)\{([^}]+)\}", source):
     if op == "begin":
