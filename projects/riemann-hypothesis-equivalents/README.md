@@ -106,6 +106,13 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 - 主稿 [0f4cff6](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/0f4cff6e10683178274e60720a8751d892e3debc)，103053字符、26项书目；远端结构回读通过。
 - 最新构建：48302023826 queued/无结论；[终检清单](acceptance-checklist.md)更新。仍未取得实际成功编译及逐页PDF证据，深层外部定理全文终审也未结束。
 
+## 严格审校第六轮
+
+- [第六轮记录](review-round-06.md)与[10处数学修改对照](math-review-round-06.md)：按II引理11.2完整重构零点局部化辅助证明、补齐Weil二次型连续性与四点互异性，严格说明Nicolas相位回归。
+- [Nicolas有限证书](audit_nicolas.py)：p≤100000共9592个素数连乘数，19182项非平凡上下界比较实测通过；完整p≤10^9区间及043阈值仍未认证。
+- 主稿 [cb09a48](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/cb09a48dc99321e7d2a38ed27f2c8017029314c7)，104731字符。远端结构回读及登记图无环检查通过。
+- 真实构建运行48302271675失败、日志404、无产物；已拆分audit与compile，并新增日志保留，新工作流查询48303485446 completed/failure。出版终检未通过。
+
 ## 审核状态
 
 - 100 个连续编号、100 个唯一标签、100 处文献定位、100 处双向证明扩写、100 处正向段落、100 处反向段落：已通过远端源码结构核查。
