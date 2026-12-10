@@ -79,3 +79,18 @@ for c in range(2, 101):
         assert c4**3*denominator == disc*numerator
         frey_count += 1
 print(f"Frey 曲线 j 不变量有限回归通过：{frey_count}组")
+
+# 单位分数三元组：精确交叉相乘、互素性、根基和高度下界。
+unit_count = 0
+for c in range(2, 101):
+    for a in range(1, c):
+        b = c-a
+        if gcd(a,b) != 1:
+            continue
+        x, y, z = a*c, b*c, a*b
+        assert z*(x+y) == x*y
+        assert gcd(gcd(x,y),z) == 1
+        assert rad(x*y*z) == rad(a*b*c)
+        assert 2*max(x,y,z) >= c*c
+        unit_count += 1
+print(f"单位分数三元组有限回归通过：{unit_count}组")
