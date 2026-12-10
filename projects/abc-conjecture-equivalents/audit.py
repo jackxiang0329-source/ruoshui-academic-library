@@ -962,3 +962,25 @@ for u in range(2,101):
             sig_second+=1
 assert (sig_count,sig_second)==(166545,166544)
 print(f"非本原归一化{gap_count}组（公因子大于1：{gap_nonprimitive}）；双曲签名{sig_count}组")
+
+
+# 一次赋值的必要性样例：f(T)=T(T-1)^2仅有0作为简单逆像。
+def dynamics_vp(n,p):
+    if n==0: return float("inf")
+    e=0
+    while n%p==0:
+        n//=p
+        e+=1
+    return e
+dynamics_descent=0
+for p in (2,3,5,7,11,13,17,19):
+    for a in range(2,101):
+        x=a
+        for n in range(1,4):
+            y=x*(x-1)**2
+            if dynamics_vp(y,p)==1:
+                assert dynamics_vp(x,p)==1
+            dynamics_descent+=1
+            x=y
+assert dynamics_descent==2376
+print(f"动态一次赋值下降样例：{dynamics_descent}项")
