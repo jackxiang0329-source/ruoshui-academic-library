@@ -26,3 +26,9 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 ```
 
 封面以TikZ自绘，正文水印为“三千弱水杂谈”。未编译或未视觉核验的版本不作出版定稿声明。
+
+## 本轮质检记录
+
+- 主稿提交：[79cc1a8](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/79cc1a864205dd708056cc6f92ba71e0f0947f27)。远端回读20条连续编号、正反向各17段；提交前环境配对检查通过。
+- [audit.py](audit.py)已提交；独立等价整数算法实测831组完全幂变换（2≤c≤30，2≤k≤4），恒等式、互素性和根基上界全部通过。这不是ABC猜想的证明。
+- [独立构建工作流](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/workflows/abc-equivalents-build.yml)已提交，运行48493133459返回completed/failure；未定位失败原因，未取得PDF编译成功证据。
