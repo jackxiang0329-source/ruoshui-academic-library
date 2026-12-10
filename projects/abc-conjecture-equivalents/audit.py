@@ -881,3 +881,53 @@ for x in range(-128,129):
         fixed_cubic_positive+=0<y<x<=80
 assert fixed_cubic_count==40170 and fixed_cubic_positive==1965
 print(f"固定非分裂三次型回归：{fixed_cubic_count}组（含正整数子集{fixed_cubic_positive}组）")
+
+
+# 低重数根基及射影局部距离：有限整数回归。
+low_count=0
+for n in range(1,10001):
+    x=n
+    fs=[]
+    p=2
+    while p*p<=x:
+        if x%p==0:
+            e=0
+            while x%p==0:
+                x//=p
+                e+=1
+            fs.append((p,e))
+        p+=1
+    if x>1: fs.append((x,1))
+    for k in range(2,9):
+        L=1
+        for p,e in fs:
+            if e<k: L*=p
+        assert n*L**(k-1)%rad(n)**k==0
+        low_count+=1
+assert low_count==70000
+def projective_vp(n,p):
+    if n==0: return float("inf")
+    e=0
+    while n%p==0:
+        n//=p
+        e+=1
+    return e
+real_count=local_count=0
+for F,d,A,targets in [
+    (lambda x,y:y*(2*x-y)*(x*x+y*y),4,6,[(1,0),(1,2)]),
+    (lambda x,y:x*(3*x-y)*(x-y),3,8,[(0,1),(1,3),(1,1)])
+]:
+    for x in range(-30,31):
+        for y in range(-30,31):
+            N=F(x,y)
+            if gcd(x,y)!=1 or N==0: continue
+            M=max(abs(x),abs(y))
+            for a,b in targets:
+                det=x*b-y*a
+                assert abs(N)*max(abs(a),abs(b))<=d*A*M**(d-1)*abs(det)
+                real_count+=1
+                for p in (2,3,5,7):
+                    assert projective_vp(N,p)>=projective_vp(det,p)
+                    local_count+=1
+assert (real_count,local_count)==(11094,44376)
+print(f"低重数根基{low_count}组；射影实距离{real_count}项、有限位置{local_count}项")
