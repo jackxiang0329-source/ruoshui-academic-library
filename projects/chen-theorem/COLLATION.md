@@ -79,3 +79,13 @@
 新增 C73-03：1966常数与1973常数归一化区别 2exp(−γ)，讲义用不同符号。C73-04：定理2转录下界的常数下标及固定移位取值域有待原刊核验；Lean采用自然数移位，不能直接据此覆盖负偶数或零。
 
 实际读取 [Defs.lean](https://github.com/lixiang90/chen_theorem/blob/main/formal/ChenTheorem/Defs.lean) blob afcb0d78941ab62b89cfe099d5931b9b6，确认 Chen.IsP2、Chen.chenCount、Chen.chenCountShift、Chen.chenConst、Chen.chenPhi 的定义。读取 [SieveLemmas.lean](https://github.com/lixiang90/chen_theorem/blob/main/formal/ChenTheorem/SieveLemmas.lean) blob a457ed0cd629d8a0c51fdcb65b34fd60a0bb2e60，确认声明名称 chenPhi_eq_zero、chenPhi_nonneg、chenPhi_le_one、chenPhi_monotoneOn、chenPhi_ge、large_sieve、large_sieve_dyadic、lemma3FourthMomentWithHeightLog_of_strong、primitive_char_sum_bound_prime、primitive_char_sum_bound。chenPhi 定义为实不完全Gamma积分而非复轮廓积分，本轮传统证明补充二者等价；Lean中是否另行形式化该等价尚未确认。声明定位不等于内核验证。
+
+## 第三批：大筛与四次矩接口
+
+原式(2)(3)的编号和常数由先前登记的 part1.tex 核对；独立证明采用中心频率平移、圆周采样、Farey距离、Gauss和、有限群正交性与二进块求和。得到更强的 X²+π(N−1) 和显式 8Q+2πN/D。公式(2)(3)可作为讲义独立结论，原刊影像仍待核。
+
+C73-05：转录引理3的 q≤Q 若包括模1，则 s=1 处 ζ 极点使该字面范围不成立；必须排除或单独处理模1。转录的强式仅含 log Q，而有限多项式估计随截断长 H 带 log H。完整L函数的高度对数版尚需独立建立解析桥梁。本轮不宣称强式在修正范围后为假。
+
+[第三方 SieveLemmas.lean](https://github.com/lixiang90/chen_theorem/blob/main/formal/ChenTheorem/SieveLemmas.lean) 中 Lemma3FourthMoment 和 Lemma3FourthMomentWithHeightLog 是不同 Prop；lemma3FourthMomentWithHeightLog_of_strong 仅证明强式蕴含修正式。已读取 [Lemma6/FourthMoment.lean](https://github.com/lixiang90/chen_theorem/blob/main/formal/ChenTheorem/Lemma6/FourthMoment.lean) 前100行，核对 lDerivFourthTerm、lemma6BetaPoint、lemma6CauchyRadius、half_le_re_of_mem_closedBall_lemma6BetaPoint 等定义或声明。未执行Lean，也未核实上游全局是否另有无条件的修正式证明。
+
+本轮对引理6公式(15)后接口建立有条件的 Cauchy 导数四次矩传递与模数块权重，保留高度对数；M₂的整体积分及公式(13)–(21)尚未重构。不得把条件接口算作无条件证明。
