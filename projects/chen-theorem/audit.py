@@ -72,6 +72,48 @@ for N in range(6, 2002, 2):
             assert count <= 1
         checks += 1
 print(f"通过：结构、书目、精确系数及有限回归 {checks} 项")
+
+assert not re.search(r"\\(?:AA|PP|ind|lcm)(?![A-Za-z])", tex)
+assert Fraction("2.6408") - Fraction("3.9404")/2 == Fraction("0.6706")
+assert Fraction("0.6706") - Fraction("0.67") == Fraction("0.0006")
+assert sum(Fraction(7,10)**j / __import__("math").factorial(j) for j in range(4)) > 2
+
+# 有限局部因子与原特征和的整数/有理数回归。
+extra = 0
+ps = [p for p in range(3, 100) if prime(p)]
+for x in range(6, 402, 2):
+    for z in (4, 7, 11, 20, 50, 100):
+        lhs = rhs = Fraction(1)
+        for q in ps:
+            if q >= z:
+                continue
+            if x % q:
+                lhs *= Fraction(q-2, q-1)
+            rhs *= Fraction(q-1, q) * (1-Fraction(1,(q-1)**2))
+            if x % q == 0:
+                rhs *= Fraction(q-1,q-2)
+        assert lhs == rhs
+        extra += 1
+for k in range(1, 202, 2):
+    fs = factors(k)
+    if len(set(fs)) != len(fs):
+        continue
+    for n in range(-20, 81):
+        if gcd(n,k) > 1:
+            continue
+        local = 1
+        for q in fs:
+            local *= (q-2) if n % q == 1 else -1
+        # 由原特征的模数分解及Möbius反演计算独立表达式
+        total = 0
+        for d in range(1,k+1):
+            if k%d == 0 and (n-1)%d == 0:
+                phi = sum(gcd(j,d)==1 for j in range(1,d+1))
+                total += (-1)**len(factors(k//d))*phi
+        assert local == total and abs(local) <= gcd(n-1,k)
+        extra += 1
+print(f"第二批新增有限回归 {extra} 项；另核对精确系数及指数级数下界")
+
 if "--log" in sys.argv:
     log = Path(sys.argv[sys.argv.index("--log")+1]).read_text(errors="replace")
     bad = r"undefined references|undefined citations|Citation .* undefined|Reference .* undefined|Missing character:|Overfull \\[hv]box|LaTeX Error|Rerun to get cross-references right"
