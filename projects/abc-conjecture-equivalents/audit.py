@@ -60,3 +60,22 @@ for D in range(1, 31):
             assert A+B == C and gcd(A,B) == 1 and A*B*C % D == 0
             congruence_count += 1
 print(f"固定同余限制有限回归通过：{congruence_count}组")
+
+# Frey 曲线 j 不变量：整数交叉相乘和约分界。
+frey_count = 0
+for c in range(2, 101):
+    for a in range(1, c):
+        b = c-a
+        if gcd(a,b) != 1:
+            continue
+        t = a*a+a*b+b*b
+        c4, disc = 16*t, 16*a*a*b*b*c*c
+        common = gcd(c4**3, disc)
+        assert common <= 2**12
+        assert c4**3//common >= t**3
+        assert 4*t >= 3*c*c
+        numerator = 256*(c*c-a*c+a*a)**3
+        denominator = a*a*b*b*c*c
+        assert c4**3*denominator == disc*numerator
+        frey_count += 1
+print(f"Frey 曲线 j 不变量有限回归通过：{frey_count}组")
