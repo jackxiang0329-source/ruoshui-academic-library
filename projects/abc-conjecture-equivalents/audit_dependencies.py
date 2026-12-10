@@ -12,7 +12,10 @@ byid = {r["id"]: r for r in rules}
 assert len(byid) == len(rules) == 127
 ids = [f"{n:03d}" for n in range(1,101)]
 assert sorted(sum(cats.values(), [])) == ids
-assert re.findall(r"\\entry\{(\d{3})\}", tex) == ids
+layout = json.loads((root / "chapter-layout.json").read_text(encoding="utf-8"))
+actual = re.findall(r"\\entry\{(\d{3})\}", tex)
+assert sorted(actual) == ids
+assert actual == layout["order"]
 assert len(cats["equivalence"]) == 44
 assert len(cats["consequence"]) == 39
 assert len(cats["other"]) == 16
