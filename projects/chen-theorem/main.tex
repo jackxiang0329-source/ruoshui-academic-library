@@ -454,14 +454,94 @@ $d(p^a)^2=(a+1)^2\le\binom{a+3}{3}=d_4(p^a)$，
 $Q^2(1+|s|)^2(\log(2Q(1+|s|)))^4$。
 这只控制有限多项式，并不是完整 $L$ 函数的四次矩：必须另行建立带导体、高度和截断误差的近似公式，或引用有确切出处且覆盖所需参数的混合大筛定理。本轮没有证明该解析桥梁，也不声称原强式必然错误；仅确认其不能由上述计算直接得出。
 
+
+\section{引理3的截断桥梁与修正四次矩}
+\begin{cllemma}[原特征的部分和界]\label{lem:pv}
+对模 $q\ge2$ 的原特征 $\chi$ 与实数 $u\ge0$，有
+\[
+ \left|\sum_{n\le u}\chi(n)\right|
+ \ll \sqrt q(1+\log q).
+\]
+隐常数绝对。
+\end{cllemma}
+\begin{proof}
+原特征在 $q>1$ 时非主，故一整周期和为零。只需考虑余下长度 $0\le h<q$ 的区间。由引理 \ref{lem:gauss}，
+\[
+ \sum_{n=1}^h\chi(n)=\frac1{\tau(\bar\chi)}
+ \sum_{b=1}^{q-1}\overline{\chi(b)}
+ \sum_{n=1}^h e(nb/q).
+\]
+几何级数给出内和绝对值不超过
+$1/|\sin(\pi b/q)|\le q/(2\min(b,q-b))$，
+其中使用 $\sin(\pi v)\ge2v$（$0\le v\le1/2$）。
+求和，利用 $\sum_{j\le q}1/j\le1+\log q$ 及
+$|\tau(\bar\chi)|=\sqrt q$，即得结论。
+\end{proof}
+
+\begin{cllemma}[半平面截断余项]\label{lem:ltruncate}
+对上述原特征，$\sigma=\Re s>0$，整数 $H\ge1$，
+\[
+ L(s,\chi)=\sum_{n\le H}\frac{\chi(n)}{n^s}
+ +O\left(\sqrt q(1+\log q)
+ H^{-\sigma}(1+|s|/\sigma)\right).
+\]
+\end{cllemma}
+\begin{proof}
+记 $A(t)=\sum_{n\le t}\chi(n)$。有限分部求和给出
+\[
+ \sum_{H<n\le T}\chi(n)n^{-s}
+ = A(T)T^{-s}-A(H)H^{-s}
+ +s\int_H^T A(t)t^{-s-1}\,dt.
+\]
+由引理 \ref{lem:pv}，首项随 $T\to\infty$ 消失，积分绝对收敛；
+余项的绝对值由 $H^{-\sigma}$ 和
+$|s|\int_H^\infty t^{-\sigma-1}dt=|s|H^{-\sigma}/\sigma$ 控制。
+同一估计在 $\Re s>0$ 的任意紧集上一致成立，故级数在此半平面全纯；
+它在 $\Re s>1$ 与通常 Dirichlet $L$ 函数一致，由解析延拓唯一性得出所述等式。
+\end{proof}
+
+\begin{clprop}[修正后的完整混合四次矩]\label{prop:fullmoment}
+存在绝对常数 $B>0$，对整数 $Q\ge2$ 及 $\Re s\ge1/2$ 有
+\[
+ \sum_{2\le q\le Q}\sum_\chi^*|L(s,\chi)|^4
+ \le BQ^2|s|^2\log^4(2Q(1+|s|)).
+\]
+\end{clprop}
+\begin{proof}
+记 $U=1+|s|$，取整数 $H=\lceil QU\rceil$。
+由于 $\sigma\ge1/2$，引理 \ref{lem:ltruncate} 的余项 $R_\chi$ 满足
+\[
+ |R_\chi|^4\ll q^2(1+\log q)^4 U^4/H^2.
+\]
+每个模数的原特征数不超过 $\varphi(q)\le q$，因而
+\[
+ \sum_{2\le q\le Q}\sum_\chi^*|R_\chi|^4
+ \ll Q^4(1+\log Q)^4 U^4/H^2
+ \ll Q^2 U^2(1+\log Q)^4.
+\]
+对截断多项式用命题 \ref{prop:polymoment}，并注意其权重
+$q/\varphi(q)\ge1$。结合 $|a+b|^4\le8(|a|^4+|b|^4)$，
+以及 $H\le2QU$，得
+\[
+ \sum_{2\le q\le Q}\sum_\chi^*|L(s,\chi)|^4
+ \ll Q^2U^2\log^4(2QU).
+\]
+最后 $|s|\ge1/2$，故 $U\le3|s|$，得出所述绝对常数版本。
+\end{proof}
+该论证补全了引理3的有限多项式到完整 $L$ 函数的解析桥梁。
+第三方转录末行未保留的高度对数在本证明中明确出现。
+模数1不在求和内；若额外限制 $|s|\le Q^A$，其中 $A$ 固定，则
+$\log(2Q(1+|s|))\ll_A\log Q$，此时才可恢复仅含 $\log Q$ 的同类界。
+这不证明无限制的原强式，也不判定该强式在排除模1后为假。
+
 \section{引理6的 Cauchy 圆接口与加权四次矩}
-设如下命题为外引输入，$B>0$ 为绝对常数，对 $Q\ge2$、$\Re s\ge1/2$，
+由命题 \ref{prop:fullmoment} 得如下较宽的界，$B>0$ 为绝对常数，对 $Q\ge2$、$\Re s\ge1/2$，
 \begin{equation}\label{eq:heightinput}
  \sum_{2\le q\le Q}\sum_\chi^*|L(s,\chi)|^4
  \le BQ^2(1+|s|)^2
        \log^4(2Q(1+|s|)).
 \end{equation}
-这里使用略宽的正则化谱因子 $1+|s|$，与第三方修正接口的 $|s|$ 在此半平面相差至多绝对常数。
+此式现在由本书独立证明，不再作为未证输入。这里使用略宽的正则化谱因子 $1+|s|$，与第三方修正接口的 $|s|$ 在此半平面相差至多绝对常数。
 \begin{cllemma}[Cauchy 四次矩传递]\label{lem:cauchymoment}
 令 $x\ge e$，$\ell=\log x$，$s_0=1/2+1/\ell+i\nu$，$r=1/\ell$。
 若各原特征的 $L$ 函数在闭圆盘 $|s-s_0|\le r$ 的邻域全纯，且式 \ref{eq:heightinput} 成立，则
@@ -520,8 +600,7 @@ Cauchy 积分公式给出
 \end{proof}
 这一步展示公式(15)之后高度对数与导数损失如何进入误差估计。
 对 $\nu$ 的全实轴积分必须保留 $\log(1+|\nu|)$ 的增长并检验核的衰减；
-不能只在 $|\nu|$ 有界时证明而套用到整个积分。本轮所证是条件接口，
-不等于已经证明引理6的 $M_2$ 余项。
+不能只在 $|\nu|$ 有界时证明而套用到整个积分。本轮已经建立所需四次矩输入；原特征的全纯性也由引理 \ref{lem:ltruncate} 保证于该圆盘邻域成立。因此上述导数估计可无条件使用，但不等于已经证明引理6的 $M_2$ 整体余项。
 
 \section{引理4：原特征和的局部分解}
 \begin{cllemma}[无平方因子模数的原特征和]\label{lem:primitive}
@@ -546,6 +625,268 @@ Cauchy 积分公式给出
 其余为1。乘积即不超过 $\prod_{q\mid(n-1,k)}q=\gcd(n-1,k)$。
 \end{proof}
 原特征的条件不可删除，也不能直接推广至任意含平方因子的模数；上述分解正是无平方因子假设起作用之处。
+
+
+\section{引理5：三因子计数与平方筛展开}
+固定 $0<\epsilon<1/10$，令 $x$ 为充分大偶数，
+$R=x^{1/4-\epsilon/2}$、$D=R^2$、$z=x^{1/10}$。
+设 $\mathcal T$ 是素数对 $(p_1,p_2)$ 的集合，满足
+\[
+ z<p_1\le x^{1/3}<p_2\le\sqrt{x/p_1},
+ \qquad Y=Y(p_1,p_2)=x/(p_1p_2).
+\]
+对每对素数，有 $Y\ge x^{1/3}$，因为 $p_1p_2\le\sqrt{xp_1}\le x^{2/3}$。
+定义平滑权
+\[
+ w_{p_1,p_2}(n)=\frac{\Lambda(n)}{\log Y}\Phi_x(Y/n).
+\]
+它非负，在 $n\ge Y$ 为零，并且对所有正整数 $n$ 至多为1。
+\begin{cllemma}[素数对的初等规模]\label{lem:pairs}
+有 $\#\mathcal T\ll x^{2/3}$，
+$\sum_{\mathcal T}Y\ll x(1+\log x)^2$。
+对固定 $0<\epsilon<1$，另有
+\[
+ \sum_{\mathcal T}Y^{1-\epsilon}
+ \ll_\epsilon x^{1-\epsilon/3}.
+\]
+\end{cllemma}
+\begin{proof}
+忽略素性，将 $p_1,p_2$ 扩大至正整数。
+第一式由 $\sqrt x\sum_{j\le x^{1/3}}j^{-1/2}\ll x^{2/3}$，
+第二式由两重调和和。
+第三式先对 $p_2\le\sqrt{x/p_1}$ 求和，利用
+$\sum_{n\le T}n^{-1+\epsilon}\ll_\epsilon T^\epsilon$，
+再对 $p_1$ 求和，得到
+$x^{1-\epsilon/2}\sum_{j\le x^{1/3}}j^{-1+\epsilon/2}
+\ll_\epsilon x^{1-\epsilon/3}$。
+\end{proof}
+
+\begin{cllemma}[原文 Selberg 权重的单位界]\label{lem:lambdaunit}
+对与 $x$ 互素的无平方因子整数 $d$，令
+$f(d)=\prod_{p\mid d}(p-2)$，$g(d)=1/\varphi(d)$，
+并定义
+\[
+ A(U;b)=\sum_{\substack{k\le U\\(k,b)=1}}\frac{\mu^2(k)}{f(k)},
+ \qquad
+ \lambda_d=\frac{\mu(d)}{f(d)g(d)}
+ \frac{A(R/d;xd)}{A(R;x)}
+ \quad(d\le R).
+\]
+和式中的 $k$ 必为奇数，非无平方因子项视为零。
+其他 $d$ 令 $\lambda_d=0$。则 $\lambda_1=1$，
+且 $|\lambda_d|\le1$。
+\end{cllemma}
+\begin{proof}
+对 $d$ 无平方因子，按 $t=(k,d)$ 分解，
+$k=tj$ 且 $(j,xd)=1$。于是
+\[
+ A(R;x)=\sum_{t\mid d}\frac1{f(t)}A(R/t;xd)
+ \ge A(R/d;xd)\prod_{p\mid d}\left(1+\frac1{p-2}\right).
+\]
+右端乘积为 $1/(f(d)g(d))$，分母 $A(R;x)\ge1$。
+代入即得权重界。
+\end{proof}
+
+\begin{cllemma}[最小公倍数的有序重数]\label{lem:lcmweight}
+令 $d$ 无平方因子，$\omega(d)$ 为互异素因子数。
+满足 $\ChenLcm(d_1,d_2)=d$ 的正整数有序对恰有 $3^{\omega(d)}$ 个。
+故
+\[
+ c_d=\sum_{\ChenLcm(d_1,d_2)=d}\lambda_{d_1}\lambda_{d_2}
+ \quad\Longrightarrow\quad |c_d|\le 3^{\omega(d)}.
+\]
+非零 $c_d$ 仅在无平方因子、$(d,x)=1$、$d\le D$ 的情形出现。
+\end{cllemma}
+\begin{proof}
+每个素因子在 $(d_1,d_2)$ 中的出现模式仅有
+$(1,0),(0,1),(1,1)$ 三种，且独立。
+最后由 $\ChenLcm(d_1,d_2)\le d_1d_2\le R^2$ 及权重单位界得出。
+\end{proof}
+
+设 $P=\prod_{p\le x^{1/4}}p$，定义
+\[
+ M_\Phi=\sum_{\mathcal T}\sum_{(x-p_1p_2n,P)=1}w_{p_1,p_2}(n),
+\quad
+ N_d=\sum_{\mathcal T}\sum_{p_1p_2n\equiv x\pmod d}w_{p_1,p_2}(n).
+\]
+\begin{clprop}[公式(5)的有限平方筛]\label{prop:chen5}
+有 $M_\Phi\le\sum_{d\le D}c_d N_d$。
+\end{clprop}
+\begin{proof}
+所有非零权重支持在 $d\mid P$，且 $\lambda_1=1$。
+对满足 $(x-p_1p_2n,P)=1$ 的项，筛权重除 $d=1$ 外均消失，平方为1；
+其余项的平方非负。逐项乘以非负 $w$ 并求和，展开平方，按最小公倍数合并即得。
+\end{proof}
+记 $W=\sum_{\mathcal T,n}w_{p_1,p_2}(n)$，并令
+\[
+ E_d=\sum_{\mathcal T,n:(p_1p_2n,d)>1}w_{p_1,p_2}(n).
+\]
+\begin{cllemma}[公式(6)的精确正交分解]\label{lem:chen6}
+当 $(d,x)=1$ 时，
+\[
+ N_d=\frac{W-E_d}{\varphi(d)}+
+ \frac1{\varphi(d)}
+ \sum_{\substack{\chi\bmod d\\\chi\ne\chi_0}}\bar\chi(x)
+ \sum_{\mathcal T,n}w_{p_1,p_2}(n)\chi(p_1p_2n).
+\]
+\end{cllemma}
+\begin{proof}
+同余成立的项必为单位元；非单位元在所有特征下取零。
+在单位群上用有限特征正交性展开同余指示函数，主特征贡献即
+$W-E_d$。故所有特征项均带相同的 $1/\varphi(d)$ 因子。
+\end{proof}
+第三方转录的公式(6)中间一行非主特征和似乎缺少该因子，下一行积分式又出现此因子。
+本书采用由正交性严格推出的归一化，原刊影像待校。
+\begin{cllemma}[轮廓积分的绝对收敛接口]\label{lem:perron}
+令 $a=(\log x)^{11/10}$，$m=\lfloor\log x\rfloor+1$，
+$K(s)=1/(s(1+s/a)^m)$。对任意模 $d$ 的特征 $\chi$，
+\[
+ \sum_n\Lambda(n)\chi(n)\Phi_x(Y/n)
+ =-\frac1{2\pi i}\int_{2-i\infty}^{2+i\infty}
+ Y^s K(s)\frac{L'}{L}(s,\chi)\,ds .
+\]
+\end{cllemma}
+\begin{proof}
+在 $\Re s=2$ 上，绝对收敛的 Euler 乘积及逐项求导给出
+$-L'/L(s,\chi)=\sum_n\Lambda(n)\chi(n)n^{-s}$。
+具体地，$\sum_n\Lambda(n)n^{-2}\le\sum_{n\ge2}\log(n)n^{-2}<\infty$，
+而 $\int_{\mathbb R}|K(2+it)|dt<\infty$，
+所以绝对可积性允许交换和与积分。
+对每个 $n$ 用引理 \ref{lem:gamma} 即得等式。
+\end{proof}
+由此已获得平滑权重下公式(5)、(6)的独立严格版本。
+原文从未平滑权到平滑权的窄边界误差尚需二维筛控制，不能仅凭
+$\Phi_x(y)\to1$ 将其记为 $O(x/\log^{2.01}x)$。
+ 
+\section{引理5：非既约类与非本原特征的误差}
+\begin{cllemma}[除数权重的幂次吸收]\label{lem:weightgrowth}
+对任意 $\eta>0$，有
+\[
+ \frac{3^{\omega(d)}}{\varphi(d)}\ll_\eta d^{-1+\eta},
+ \qquad \tau(h)\ll_\eta h^\eta\quad(h\ge1),
+\]
+其中 $\tau(h)$ 为正因子个数。
+\end{cllemma}
+\begin{proof}
+第一式由 $d/\varphi(d)=\prod_{p\mid d}p/(p-1)$，
+每个局部乘子 $3p/(p-1)\le6$。
+对充分大的素数，$6\le p^\eta$；其余有限素数贡献常数。
+第二式利用 $\tau(h)=\prod_{p^j\Vert h}(j+1)$，
+对 $p^\eta\ge2$ 有 $j+1\le 2^j\le p^{\eta j}$。
+对其余有限素数，$\sup_{j\ge0}(j+1)p^{-\eta j}<\infty$。
+相乘即得。
+\end{proof}
+\begin{clprop}[主特征非既约项的幂次节省]\label{prop:m3}
+对于上文的权重，有
+\[
+ \sum_{d\le D}\frac{|c_d|}{\varphi(d)}E_d
+ \ll_\eta x^{9/10+\eta}(1+\log x)^3+
+ x^{2/3+\eta}(1+\log x)^2 .
+\]
+\end{clprop}
+\begin{proof}
+由引理 \ref{lem:weightgrowth}，可将权重上界为
+$C_\eta x^\eta/d$。若 $p_1\mid d$ 或 $p_2\mid d$，
+则该对全部 $n$ 的权重和至多 $Y$，而
+$\sum_{d\le D,p\mid d}1/d\le(1+\log D)/p$。
+利用 $p_1,p_2>z$ 及引理 \ref{lem:pairs}，得第一项。
+剩余情形须有 $n=p^j$、$p\mid d$，因为 $\Lambda$ 仅支持素数幂。
+对固定 $p\mid d$，$\sum_{p^j<Y}\log p/\log Y\le1$，
+故每对素数的剩余损失至多 $\omega(d)$。
+由于 $\omega(d)\le\log d/\log2$，
+对 $d$ 求和并利用 $\#\mathcal T\ll x^{2/3}$，得第二项。
+\end{proof}
+
+\begin{cllemma}[非本原特征的 Euler 修正]\label{lem:eulerrepair}
+设 $\chi\bmod d$ 由模 $l\mid d$ 的原特征 $\chi^*$ 诱导，
+$d$ 无平方因子。则在 $\Re s>1$，
+\[
+ \frac{L'}{L}(s,\chi)=\frac{L'}{L}(s,\chi^*)
+ +\sum_{p\mid d/l}\log p
+   \sum_{j\ge1}\frac{\chi^*(p)^j}{p^{js}}.
+\]
+\end{cllemma}
+\begin{proof}
+Euler 乘积给出
+$L(s,\chi)=L(s,\chi^*)\prod_{p\mid d/l}(1-\chi^*(p)p^{-s})$。
+因子不为零且绝对收敛，取对数导数；对每个局部因子以几何级数展开即得。
+\end{proof}
+\begin{cllemma}[最大公因数的调和和]\label{lem:gcdharm}
+对整数 $h\ge1$ 及 $D\ge1$，
+\[
+ \sum_{l\le D}\frac{(h,l)}l\le\tau(h)(1+\log D).
+\]
+\end{cllemma}
+\begin{proof}
+由 $(h,l)\le\sum_{b\mid(h,l)}b$，交换有限和，得上界
+$\sum_{b\mid h,b\le D}\sum_{j\le D/b}1/j$，即得结论。
+\end{proof}
+
+\begin{clprop}[诱导特征的 Euler 修正总误差]\label{prop:m5}
+在上述平方筛和轮廓归约中，将非主特征的 $L'/L$ 替换为其原特征的 $L'/L$ 时，所产生的总误差绝对值
+\[
+ \ll_\eta x^{2/3+3\eta}(1+\log x)^3
+ \qquad(\eta>0).
+\]
+\end{clprop}
+\begin{proof}
+写 $d=lk$，其中 $l>1$ 是导体，$(l,k)=1$。
+非主特征恰对应这些真或非真导体上的原特征；
+模 $d$ 的特征值在 $(p_1p_2,d)>1$ 时为零，保留该限制。
+利用引理 \ref{lem:eulerrepair}、\ref{lem:perron} 的绝对收敛交换及平滑反演，
+Euler 修正的绝对值至多
+\[
+ \sum_{lk\le D}\frac{|c_{lk}|}{\varphi(lk)}
+ \sum_{\mathcal T}
+ \sum_{\substack{p\mid k\\j\ge1,\ p^j<Y}}
+ \frac{\log p}{\log Y}
+ \left|\sum_{\chi^*\bmod l}^{*}
+ \bar\chi^*(x)\chi^*(p_1p_2p^j)\right|,
+\]
+其中仅取原来的无平方因子、与 $x$ 互素、单位元条件。
+因 $\Phi_x(Y/p^j)\le1$ 且在 $p^j\ge Y$ 时为零，已省去其因子。
+由引理 \ref{lem:primitive}，内层特征和不超过
+$(x-p_1p_2p^j,l)$（取 $x$ 在模 $l$ 下逆元并用最大公因数不变性）。
+注意 $h=x-p_1p_2p^j$ 严格为正，且不超过 $x$；
+这一点使除数界可用。
+由引理 \ref{lem:weightgrowth}，权重可上界为
+$C_\eta x^\eta/(lk)$，比值 $\log p/\log Y\le1$。
+对 $l$ 用引理 \ref{lem:gcdharm} 及 $\tau(h)\ll_\eta x^\eta$；
+对 $k$ 用 $\sum_{k\le D,p\mid k}k^{-1}\le(1+\log D)/p$。
+至此可放宽已不再需要的限制，得到
+\[
+ \ll_\eta x^{2\eta}(1+\log D)^2
+ \sum_{\mathcal T}\sum_{\substack{p^j<Y\\j\ge1}}\frac1p .
+\]
+每个 $p$ 的指数个数至多 $\log x/\log p$。
+粗用 $\sum_{p\le x}1/p\le1+\log x$，
+内和 $O((1+\log x)^2)$，最终由引理 \ref{lem:pairs} 得
+$O_\eta(x^{2/3+2\eta}(1+\log x)^4)$。
+用 $1+\log x\ll_\eta x^\eta$ 即得所述界。
+\end{proof}
+上述两个误差均有固定幂次节省（取充分小的 $\eta$），因而是
+$o(x/\log^{2.01}x)$。这独立完成了第三方转录中公式(8)、(9)至(11)
+所涉及的两类修正的相应数学接口，未声称与原刊的每个隐常数相同。
+剩下的窄边界误差与原特征主余项 $M_2$ 仍须进一步证明。
+
+\section{引理6：右半平面的初始移线}
+\begin{cllemma}[从实部2移至 $1+1/\log x$]\label{lem:rightshift}
+设 $x>e$、$Y>0$，令 $b=1+1/\log x$。
+引理 \ref{lem:perron} 的积分可以从实部2移至实部 $b$。
+\end{cllemma}
+\begin{proof}
+在闭条带 $b\le\Re s\le2$ 内，绝对收敛的 Euler 乘积无零点，
+且 $-L'/L(s,\chi)$ 的绝对值至多
+$\sum_{n\ge2}\log(n)n^{-b}<\infty$。
+核 $K(s)$ 的极点 $0,-a$ 不在条带中。对于固定 $x,Y$，
+$|Y^s|$ 在条带有界，而 $K(\sigma+iT)=O_x(|T|^{-m-1})$
+对 $\sigma\in[b,2]$ 一致成立。
+在矩形边界上用 Cauchy 定理，令 $T\to\infty$，
+两横边积分趋零；两竖线绝对收敛，得到等式。
+\end{proof}
+这里没有跨过 $\Re s=1$，不需要零点自由区域。
+后续若将轮廓移入 $\Re s<1$，则必须独立处理零点、极点以及
+对导体和高度一致的积分估计，不能沿用此右半平面证明。
 
 \section{公式(25)的局部乘积归一化}
 对偶数 $x$ 及 $z>3$，定义
