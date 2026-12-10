@@ -1123,7 +1123,7 @@ $l\le V$ 与 $2^{j-1}V<l\le2^jV$（$j\ge1$），
 \end{proof}
 因此只要每个非空块有一致的 $O(x/L^{20})$ 界，
 就可推出 $\mathcal R=O(x/L^{13})$，足以满足引理6。
-目前这个块估计尚未全部证明。
+后续各节将给出满足该目标的块估计。
 
 \section{引理6：截断逆级数与公式(14)、(15)、(16)}
 设 $H$ 为整数且 $1\le H\le x$，记
@@ -1253,8 +1253,222 @@ $S_H$ 为有限多项式，在此条带绝对值一致有界。
 其模应为 $x^\beta=e\sqrt x$；具体前因子须核对是否有其他尺度被移出。
 本书先使用精确 $Y^s$ 与上述核，不照抄未经核验的幂次。
 至此公式(12)至(16)与分裂移线的主要接口已建立，
-仍须把各块的 Hölder 估计、截断长度选择和小导体零点自由区域统一起来，
-方能证明(19)至(21)及 $M_2$ 的整体界。
+下面继续给出 Hölder 估计、截断长度及小导体的替代路线。
+
+
+\section{引理6：公式(18)及大导体块的矩界}
+\begin{cllemma}[筛权重的次幂增长]\label{lem:subpow}
+当 $d$ 充分大时，
+\[
+ 3^{\omega(d)}\le\exp\left(\frac{3\log d}{\log\log d}\right).
+\]
+\end{cllemma}
+\begin{proof}
+令 $k=\omega(d)$。将不同素因子递增排列，第 $j$ 个至少为 $j+1$，
+故 $d\ge k!$，从积分比较得 $\log d\ge k\log k-k$。
+写 $u=\log d$。若 $k>2u/\log u$，则充分大 $u$ 时，
+$k(\log k-1)>u$，矛盾。因此 $k\le2u/\log u$，
+而 $2\log3<3$，得结论。
+\end{proof}
+在导体块 $B<q\le2B$（$B\ge L^{100}$）中，
+设 $W_B=\max_{1\le q\le2B}3^{\omega(q)}$。
+则 $W_B=B^{o(1)}$，特别地充分大时 $W_B\le B^{1/8}$。
+以下所有 $o(1)$ 关于 $L^{100}\le B\le x^{1/2-\epsilon}$ 一致：
+因为 $B$ 的下界趋于无穷。末块仍截断至 $D=x^{1/2-\epsilon}$。
+
+固定乘积块 $T<p_1p_2\le2T$，其中 $x^{13/30}\le T\le x^{2/3}$。
+定义
+\[
+ P_\chi(s)=\sum_{\substack{(p_1,p_2)\in\mathcal T\\
+       T<p_1p_2\le2T,\ (p_1p_2,m)=1}}
+ \frac{\chi(p_1p_2)}{(p_1p_2)^s\log(x/(p_1p_2))}.
+\]
+每个乘积最多对应一个素数对，因为 $p_1<p_2$ 且唯一分解成立；
+因 $\log Y\ge L/3$，其 Dirichlet 系数绝对值不超过 $3/L$。
+记 $\langle F\rangle_B=\sum_{B<q\le\min(2B,D)}
+\varphi(q)^{-1}\sum_\chi^*F(q,\chi)$，这是对有限正测度的积分。
+非整数块边界可取整，$B\ge2$ 时相关大筛常数只改变绝对倍数。
+
+\begin{cllemma}[素数对多项式的二次与四次矩]\label{lem:pairmom}
+令 $b=1+1/L$、$\beta=1/2+1/L$。对任意实数 $t$，
+\[
+ \begin{aligned}
+ \langle |P(b+it)|^2\rangle_B
+ &\ll L^{-2}(B/T+1/B),\\
+ \langle |P(\beta+it)|^2\rangle_B
+ &\ll L^{-2}(B+T/B),\\
+ \langle |P(\beta+it)|^4\rangle_B
+ &\ll B+T^2/B.
+ \end{aligned}
+\]
+\end{cllemma}
+\begin{proof}
+前两式用命题 \ref{prop:dyadic}，系数平方和分别为
+$O(L^{-2}/T)$、$O(L^{-2})$，区间长度 $O(T)$。
+第三式将 $P$ 平方展开，所得系数绝对值至多
+$9L^{-2}\tau(n)n^{-\beta}$；支集在 $n\le4T^2$。
+由引理 \ref{lem:divisor4}，平方和 $O(L^{-4}(1+\log(4T^2))^4)=O(1)$。
+再用二进大筛，即得所述上界。
+\end{proof}
+
+\begin{cllemma}[截断长度的统一选择]\label{lem:hchoice}
+设
+\[
+ H=\left\lceil L^{64} W_B^2\max(B,B^2/T)\right\rceil.
+\]
+则充分大 $x$ 时 $1\le H\le x$，且
+\[
+ W_B^2(B/T+1/B)(B/H+1/B+B^2/H^2)
+ \ll L^{-64}+L^{-75}.
+\]
+\end{cllemma}
+\begin{proof}
+由于 $B\le x^{1/2-\epsilon}$、$T\ge x^{13/30}$，
+$\max(B,B^2/T)\le x^{17/30}$，而 $L^{64}W_B^2=x^{o(1)}$，
+故 $H\le x$。显然 $H\ge B$，
+从而 $B^2/H^2\le B/H$。
+$W_B^2(B/T+1/B)B/H\le2L^{-64}$，分别用
+$H\ge L^{64}W_B^2B$ 和 $H\ge L^{64}W_B^2B^2/T$。
+余下项为 $W_B^2(1/T+1/B^2)$。
+由于 $W_B\le B^{1/8}$、$B\ge L^{100}$、
+$B\le x^{1/2}$、$T\ge x^{13/30}$，
+第一项 $O(x^{-37/120})$，第二项 $\le B^{-7/4}$。
+二者均为 $O(L^{-75})$。
+\end{proof}
+
+\begin{clprop}[大导体块第一项的统一界]\label{prop:blockA}
+在公式 \ref{eq:split16} 中，含 $(L'/L)(1-LS_H)$ 的块积分
+绝对值（先对特征和取绝对值的上界）为 $O_\epsilon(x/L^{20})$。
+\end{clprop}
+\begin{proof}
+在实部 $b$ 上，绝对收敛给出
+$|L'/L|\le\sum_{n\ge2}\log(n)n^{-b}=O(L^2)$，
+后者由积分比较（或按 $e^j<n\le e^{j+1}$ 分块）得到。
+将 $1/q$ 放宽为 $1/\varphi(q)$，再将权重 $3^{\omega(q)}$
+以 $W_B$ 控制。对有限测度用 Cauchy--Schwarz，
+引理 \ref{lem:pairmom} 与命题 \ref{prop:inversemean} 给出
+\[
+ \langle |P(1-LS_H)|\rangle_B
+ \ll L^{3/2}(1+|t|)
+ \sqrt{(B/T+1/B)(B/H+1/B+B^2/H^2)} .
+\]
+这里 $|b+it|\ll1+|t|$。
+外部 $x^b=ex$，用引理 \ref{lem:kernelmoment} 的 $v=1,u=0$
+估计积分，得到不超过
+\[
+ C xL^6 W_B
+ \sqrt{(B/T+1/B)(B/H+1/B+B^2/H^2)}.
+\]
+引理 \ref{lem:hchoice} 使该式为 $O(xL^{-26})$，
+强于目标界。所有估计与 $m$ 无关。
+\end{proof}
+
+\begin{clprop}[大导体块第二项的两种 Hölder 估计]\label{prop:blockB}
+在公式 \ref{eq:split16} 中，含 $L'S_H$ 的块积分同样为
+$O_\epsilon(x/L^{20})$。
+\end{clprop}
+\begin{proof}
+由命题 \ref{prop:splitshift}，移至实部 $\beta$，
+外部因子为 $x^\beta=e\sqrt x$。
+由前文已证导数四次矩（引理 \ref{lem:cauchymoment} 与命题
+\ref{prop:weightedmoment}），
+\[
+ \langle |L'(\beta+it)|^4\rangle_B
+ \ll B L^9(1+|t|)^2(1+\log(2+|t|))^4.
+\]
+取四次方根后，用引理 \ref{lem:kernelmoment} 的
+$v=1/2,u=1$ 积分。以下把全部固定次对数损失统一放宽到 $L^{20}$。
+
+若 $B\le T$，对 $P,S_H,L'$ 依次使用 $2,4,4$ 次矩。
+由引理 \ref{lem:pairmom}、命题 \ref{prop:inversefourth}，
+所得上界至多
+\[
+ C\sqrt x L^{20}W_B
+       (B+T/B)^{1/2}(B^2+H^2)^{1/4}.
+\]
+因 $H\le2L^{64}W_B^2B$，这不超过
+\[
+ C\sqrt x L^{52}W_B^2(B+\sqrt T).
+\]
+若 $B>T$，则交换 $P,S_H$ 的矩次数，取 $4,2,4$。
+大筛给出
+$\langle|S_H(\beta+it)|^2\rangle_B
+ \ll(B+H/B)(1+\log H)$。
+于是该情形的上界至多
+\[
+ C\sqrt x L^{20}W_B
+ (B^2+T^2)^{1/4}(B+H/B)^{1/2}.
+\]
+这里 $H/B^2\ll L^{64}W_B^2/T=o(1)$，故上式
+$O(\sqrt x L^{20}W_B B)$。
+最后 $B\le x^{1/2-\epsilon}$、$\sqrt T\le x^{1/3}$，
+以及 $W_B=x^{o(1)}$。任意固定对数幂都可被
+$x^{\min(\epsilon,1/6)/2}$ 吸收。
+两个情形均有固定幂次节省，从而为 $O_\epsilon(x/L^{20})$。
+\end{proof}
+以上以统一的 $H$ 及真实积分核替代转录中(19)、(20)的逐项参数，
+给出了满足相同目标的独立大导体证明，而非逐字校勘。
+
+\section{引理6：小导体的 Siegel--Walfisz 路线}
+为避免在整个无限高度条带中误用零点自由区域，
+本书对公式(21)采用经典 Siegel--Walfisz 定理的特征和形式。
+准确外引为 Vaughan 的 \emph{The Bombieri--Vinogradov Theorem}
+第1节第2页的特征形式（式(5)后的变体）\cite{vaughansw}。
+仅使用下述较弱结论：对固定 $A,C>0$，
+当 $q\le(\log u)^A$、$\chi$ 为非主特征时，
+\[
+ \psi(u,\chi)=\sum_{n\le u}\Lambda(n)\chi(n)
+          \ll_{A,C}u(\log u)^{-C}.
+\]
+该定理无条件，但常数及阈值不要求有效；本书未从头重证 Siegel 定理。
+
+\begin{cllemma}[平滑特征和的小导体估计]\label{lem:swsmoothed}
+对任意固定 $C>0$，当 $2\le q\le L^{100}$、
+$\chi$ 为原特征，$x^{1/3}\le Y\le x$ 时，
+\[
+ |F_\chi(Y)|\ll_C Y L^{-C}.
+\]
+\end{cllemma}
+\begin{proof}
+对 $u\le\sqrt Y$，用平凡估计
+$|\psi(u,\chi)|\le u\log(2u)\ll\sqrt Y L$。
+对 $\sqrt Y\le u\le Y$，有 $\log u\ge L/6$，
+充分大时 $L^{100}\le(\log u)^{101}$。
+故上述 Siegel--Walfisz 界给出 $|\psi(u,\chi)|\ll_C Y L^{-C}$。
+前一段也被此界吸收。函数 $u\mapsto\Phi_x(Y/u)$
+在 $[1,Y]$ 单调不增，值在 $[0,1]$，总变差不超过1，
+且在 $Y$ 为零。由离散分部求和（或 Stieltjes 积分），
+$F_\chi(Y)$ 的绝对值不超过 $2\sup_{u\le Y}|\psi(u,\chi)|$。
+这就得到所述一致界。
+\end{proof}
+
+\begin{clprop}[小导体块与总余项闭合]\label{prop:m2close}
+在经典 Mertens 乘积定理和上述 Siegel--Walfisz 定理下，
+对固定 $0<\epsilon<1/10$，
+\[
+ \mathcal R=O_\epsilon(x/L^{13}),
+ \qquad
+ \Omega\le\frac{M_1}{1-\epsilon}+o(x/L^{2.01}).
+\]
+\end{clprop}
+\begin{proof}
+对 $q\le L^{100}$，由引理 \ref{lem:swsmoothed}，
+$|U_{\chi,m}|\ll_C L^{-C}\sum_{\mathcal T}Y/\log Y
+\ll_C xL^{-C+1}$，其中甚至使用初等的
+$\sum_{\mathcal T}Y\ll x(1+L)^2$ 即可。
+取 $C=400$，对原特征数用 $q$ 控制。
+因 $3^{\omega(q)}\le q^2$（每个素因子至少2），
+小导体块的总损失至多 $O(xL^{-399}L^{300})=O(xL^{-99})$，
+强于 $xL^{-20}$。对大导体块，命题 \ref{prop:blockA}、
+\ref{prop:blockB} 给出一致 $O_\epsilon(xL^{-20})$。
+引理 \ref{lem:blockcover} 的 $O(L^2)$ 块数及命题
+\ref{prop:conductor} 的 $O(L^5)$ 损失，给出第一式。
+再代入命题 \ref{prop:lemma5close} 得第二式。
+\end{proof}
+这里闭合的是本书明确归一化的 $\mathcal R$ 上界以及与原引理6
+同样足够的绝对余项；并未复刻原式(21)的全高度移线，
+也未将第三方转录中的每个符号认定为原刊原式。
+后续主项计算仍依赖引理7、8、9及最终组合接口。
 
 \section{公式(25)的局部乘积归一化}
 对偶数 $x$ 及 $z>3$，定义
