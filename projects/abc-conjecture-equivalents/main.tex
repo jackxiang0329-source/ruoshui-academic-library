@@ -1,0 +1,218 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=onecol,11pt,openany,oneside]{elegantbook}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont[AutoFakeBold=2.2]{Noto Serif CJK SC}
+  \setCJKsansfont{Noto Sans CJK SC}
+}{%
+  \setCJKmainfont[AutoFakeBold=2.2]{FandolSong-Regular}
+  \setCJKsansfont{FandolHei-Regular}
+}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\DeclareMathOperator{\rad}{rad}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title{ABC 猜想的等价形式}
+\author{三千弱水杂谈}
+\date{2026年}
+\hypersetup{pdftitle={ABC 猜想的等价形式},pdfauthor={三千弱水杂谈}}
+\newcommand{\entry}[2]{\section{#1\quad #2}\label{abc:#1}}
+\newcommand{\forward}{\par\noindent\textbf{正向证明。}}
+\newcommand{\backward}{\par\noindent\textbf{反向证明。}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[blue!5!white] (current page.south west) rectangle (current page.north east);
+\fill[blue!55!black] (current page.south west) rectangle ([yshift=65mm]current page.south east);
+\draw[blue!55!black,line width=1pt] ([xshift=-17mm,yshift=-45mm]current page.north)--++(34mm,0);
+\node[align=center,font=\bfseries\fontsize{32}{44}\selectfont,text=blue!55!black] at ([yshift=-95mm]current page.north) {ABC 猜想的\\等价形式};
+\node[font=\Large,text=blue!55!black] at ([yshift=-150mm]current page.north) {三千弱水杂谈};
+\node[font=\Large,text=white] at ([yshift=32mm]current page.south) {$a+b=c$};
+\end{tikzpicture}
+\null\vfill
+\end{titlepage}
+\AddToHook{shipout/background}[abc-watermark]{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[rotate=35,text=black!4!white,font=\sffamily\bfseries\fontsize{42}{52}\selectfont] at (current page.center) {三千弱水杂谈};
+\end{tikzpicture}}
+\frontmatter
+\chapter*{前言}
+\addcontentsline{toc}{chapter}{前言}
+整数的加法与乘法具有截然不同的结构。加法把两个整数联结成第三个整数，素因子分解则揭示每个整数的乘法构造。Masser 与 Oesterlé 在二十世纪八十年代提出的 ABC 猜想，正是要定量描述二者之间的约束。它的表述虽然初等，却与椭圆曲线、丢番图逼近和算术几何相互贯通。
+
+本书采用统一的记号和双向推导组织专题。基本表述、同族改写、具有额外数学结构的等价命题以及仅有单向蕴涵的推论分别标明。引用已有深层定理并不意味着重新证明该定理，更不意味着证明 ABC 猜想本身。常数的依赖、例外集合、互素条件及指数损失都是论证的一部分。有限数值检验不能代替全称命题的证明。
+
+\tableofcontents
+\mainmatter
+\chapter{初等算术与渐近判据}
+全文称 $(a,b,c)$ 为标准三元组，当且仅当 $a,b,c$ 为正整数、$a+b=c$ 且 $\gcd(a,b)=1$。此时三数两两互素。对非零整数 $n$，定义 $\rad(n)=\prod_{p\mid n}p$，其中 $\rad(\pm1)=1$。记 $R=\rad(abc)$，$H=\log c$，$r=\log R$。有 $R\ge2$，且 $c$ 有界时标准三元组只有有限多个。除另有说明，所有正常数仅依赖所列固定参数，不依赖三元组。
+
+\entry{001}{一致幂上界（基准命题）}
+对每个 $\varepsilon>0$，存在 $K_\varepsilon\ge1$，使
+\[
+c\le K_\varepsilon R^{1+\varepsilon}.
+\]
+此即本书的 ABC 基准命题。下列双向推导均相对于此式；编号 001 不计为额外独立判据。参见 \cite{evertse} 的第6章第94页。
+
+\entry{002}{有限例外判据}
+对每个 $\varepsilon>0$，仅有有限多个标准三元组满足 $c>R^{1+\varepsilon}$。
+\forward 以 $\varepsilon/2$ 应用基准命题。若 $R>K_{\varepsilon/2}^{2/\varepsilon}$，则 $c\le R^{1+\varepsilon}$；剩余情形的 $c$ 由基准命题一致控制，故三元组有限。
+\backward 在有限例外集合上取 $c/R^{1+\varepsilon}$ 的最大值，与1取最大，即得 $K_\varepsilon$。
+
+\entry{003}{根基下界判据}
+对每个 $0<\eta<1$，存在 $C_\eta>0$，使 $R\ge C_\eta c^{1-\eta}$。
+\forward 取 $\varepsilon=\eta/(1-\eta)$ 并将基准式取 $1/(1+\varepsilon)$ 次幂。
+\backward 对给定 $\varepsilon>0$，取 $\eta=\varepsilon/(1+\varepsilon)$，移项得 $c\le C_\eta^{-(1+\varepsilon)}R^{1+\varepsilon}$。
+
+\entry{004}{品质的上极限}
+定义 $q=H/r$，则
+\[
+\lim_{T\to\infty}\sup_{c\ge T}q(a,b,c)=1.
+\]
+\forward 由002可知每个 $\varepsilon>0$ 的例外均具有有界的 $c$，故上极限至多为1。取 $(1,2^n-1,2^n)$，有 $R\le 2c$，从而 $q\ge\log c/\log(2c)\to1$，故上极限恰为1。
+\backward 若上极限为1，则对每个 $\varepsilon>0$ 存在 $T$，使 $c\ge T$ 时 $q\le1+\varepsilon$；余下三元组有限，由002推出001。
+
+\entry{005}{对数高度与根基}
+对每个 $\varepsilon>0$，存在 $B_\varepsilon$，使
+\[
+H\le(1+\varepsilon)r+B_\varepsilon .
+\]
+\forward 对001取自然对数，令 $B_\varepsilon=\log K_\varepsilon$。
+\backward 对该不等式取指数，令 $K_\varepsilon=\max(1,e^{B_\varepsilon})$。这是001的同族表述。
+
+\entry{006}{素因子重数的总超额}
+令 $D(n)=\sum_{p\mid n}(v_p(n)-1)\log p$。对每个 $0<\eta<1$，存在 $B_\eta$，使
+\[
+D(abc)\le\log(ab)+\eta\log c+B_\eta.
+\]
+\forward 由于 $D(abc)=\log(ab)+H-r$，003取对数即给出所需界。
+\backward 同一恒等式给出 $r\ge(1-\eta)H-B_\eta$；指数化后应用003。
+
+\entry{007}{带符号的零和三元组}
+对每个 $\varepsilon>0$，存在 $K_\varepsilon$，使任意非零整数 $x,y,z$ 满足 $x+y+z=0$、$\gcd(x,y,z)=1$ 时，
+\[
+\max(|x|,|y|,|z|)\le K_\varepsilon\rad(xyz)^{1+\varepsilon}.
+\]
+\forward 三数中必有一数的符号与另外两数不同；取绝对值并排列，使其成为标准三元组，根基不变。
+\backward 取 $(x,y,z)=(a,b,-c)$。
+
+\chapter{有理数、高度与素数集合}
+\entry{008}{有理数的截断计数}
+设 $t=m/n\in\mathbb Q\setminus\{0,1\}$，其中 $n>0$，$\gcd(m,n)=1$。记
+\[
+h(t)=\log\max(|m|,n),\qquad N(t)=\log\rad(mn(m-n)).
+\]
+则对每个 $\varepsilon>0$，有 $h(t)\le(1+\varepsilon)N(t)+O_\varepsilon(1)$。
+\forward 将 $(m,n-m,-n)$ 应用于007。其最大绝对值在 $\max(|m|,n)$ 与 $2\max(|m|,n)$ 之间，故高度至多相差 $\log 2$。
+\backward 令 $t=a/c$。此时 $h(t)=H$，$N(t)=r$，应用005。
+
+\entry{009}{统一的素数集合单位方程}
+对每个 $\varepsilon>0$，存在 $B_\varepsilon$，对所有有限素数集合 $S$ 及所有 $u,v\in\mathbb Z[S^{-1}]^\times$ 满足 $u+v=1$，均有
+\[
+h(u)\le(1+\varepsilon)\sum_{p\in S}\log p+B_\varepsilon .
+\]
+\forward 将 $u=m/n$ 约成最简分数。$u$ 与 $1-u$ 均为 $S$-单位，故 $mn(m-n)$ 的素因子都在 $S$ 中；应用008。
+\backward 对标准三元组取 $u=a/c,v=b/c$，并取 $S=\{p:p\mid abc\}$，即得005。固定 $S$ 的有限性不能替代上述对 $S$ 一致的定量界。
+
+\entry{010}{根基预算下的极值函数}
+对 $X\ge2$ 定义扩展实数
+\[
+M(X)=\sup\{c:(a,b,c)\text{ 为标准三元组},\ R\le X\}.
+\]
+空集的上确界在此约定为1。则对每个 $\varepsilon>0$，$M(X)=O_\varepsilon(X^{1+\varepsilon})$。
+\forward 001在每个预算集合内给出一致上界。
+\backward 对任意标准三元组取 $X=R$，则 $c\le M(R)$。定义允许无穷值，因此不预设固定根基预算集合的有限性。
+
+\chapter{受限三元组与参数变换}
+\entry{011}{完全幂和项限制}
+固定任意整数 $k\ge2$。仅要求001对 $c$ 为完全 $k$ 次幂的标准三元组成立，即等价于完整猜想。
+\forward 取子集即得。
+\backward 给定标准三元组，令
+\[
+A=c^k-b^k=aQ,\quad B=b^k,\quad C=c^k,\qquad
+Q=\sum_{j=0}^{k-1}c^{k-1-j}b^j .
+\]
+由于 $\gcd(b,c)=1$，有 $\gcd(A,B)=1$；又 $Q\le kc^{k-1}$，从而 $\rad(ABC)\le kRc^{k-1}$。
+对变换后三元组应用受限猜想的参数 $\delta>0$，得
+\[
+c^{1-(k-1)\delta}\le K_\delta k^{1+\delta}R^{1+\delta}.
+\]
+给定 $\varepsilon>0$，取 $\delta=\varepsilon/[k+(k-1)\varepsilon]$；左侧指数为正，且 $(1+\delta)/(1-(k-1)\delta)=1+\varepsilon$。取相应次幂即得001。
+
+\entry{012}{最大加数控制}
+令 $m=\max(a,b)$。对每个 $\varepsilon>0$，存在 $K_\varepsilon$，使 $m\le K_\varepsilon R^{1+\varepsilon}$。
+\forward $m\le c$，应用001。
+\backward $c\le2m$，故至多增大常数2倍。此条属于同族归一化，而非独立理论。
+
+\entry{013}{离散误差参数判据}
+仅要求对每个正整数 $j$ 存在常数 $K_j$，使 $c\le K_jR^{1+1/j}$。
+\forward 取 $\varepsilon=1/j$。
+\backward 给定 $\varepsilon>0$，选 $j$ 满足 $1/j\le\varepsilon$；因 $R\ge1$，该界立即推出001。
+
+\entry{014}{排除小加数的限制}
+固定整数 $L\ge1$。仅要求001对 $\min(a,b)\ge L$ 的三元组成立，即等价于完整猜想。
+\forward 取子集。
+\backward 不妨交换 $a,b$ 使 $b\ge c/2$。在011中取 $k=2$，得到 $A=a(c+b)\ge c$ 与 $B=b^2\ge c^2/4$。当 $c\ge\max(L,2\sqrt L)$ 时二加数均不小于 $L$。应用受限猜想及011的指数计算；剩余 $c$ 有界，吸收到常数中。
+
+\chapter{算术几何与文献型等价判据}
+\entry{015}{射影直线三点除子}
+在 $\mathbb P^1_{\mathbb Q}$ 上取 $D=[0]+[1]+[\infty]$，标准高度为 $h$，截断计数按所有有限素数以 $\log p$ 加权。对于每个 $\eta>0$，有
+\[
+h_{K_{\mathbb P^1}+D}(P)\le N_D^{(1)}(P)+\eta h(P)+O_\eta(1)
+\]
+对 $P\in\mathbb P^1(\mathbb Q)\setminus D$ 成立。
+\forward 因 $\deg(K_{\mathbb P^1}+D)=1$，故该高度与 $h$ 相差有界函数。以最简坐标 $P=[m:n]$ 表示，三个点的模 $p$ 归约互异，截断计数恰为008的 $N(t)$。由008取足够小的误差参数并移项即得。
+\backward 对给定 $\varepsilon>0$，取 $\eta=\varepsilon/(1+\varepsilon)$，将高度不等式移项并除以 $1-\eta$，得到008。仅讨论有理点、固定三点除子，不将一般 Vojta 猜想等同于此命题。
+
+\entry{016}{Granville--Langevin 二元型判据}
+对每个无重因子齐次二元型 $F\in\mathbb Z[X,Y]$，次数 $d\ge3$，以及每个 $\varepsilon>0$，存在 $C_{F,\varepsilon}>0$，使
+\[
+\rad(F(x,y))\ge C_{F,\varepsilon}\max(|x|,|y|)^{d-2-\varepsilon}
+\]
+对 $\gcd(x,y)=1$ 且 $F(x,y)\ne0$ 成立。无重因子是指在复数域上分解时无重复线性因子。
+\forward 引用 Granville 与 Langevin 的等价性定理；精确表述见 \cite{evertse} 第94页及习题6.5(i)，以 $\kappa=2+\varepsilon$ 替换其参数。此方向使用已知深层定理，本书此处不重证。
+\backward 取 $F(X,Y)=XY(X+Y)$，$(x,y)=(a,b)$。由于 $\max(a,b)\ge c/2$，取 $0<\varepsilon<1$ 后得到003的根基下界。
+
+\entry{017}{固定同余限制}
+固定任意正整数 $D$。仅要求001对 $D\mid abc$ 的标准三元组成立，即可推出001。
+\forward 取子集。
+\backward 引用 Ellenberg 的同余 ABC 定理 \cite{ellenberg}，其主结论对每个固定正整数 $D$ 成立，受限猜想中的常数允许依赖 $D$。此处以原论文主结论为外部输入，不把整除条件简单删除。
+
+\entry{018}{修正 Szpiro 猜想}
+设 $E/\mathbb Q$ 为椭圆曲线，$N_E$ 为导子，$c_4(E),c_6(E)$ 为整体极小整 Weierstrass 模型的不变量。对每个 $\varepsilon>0$，存在一致常数 $C_\varepsilon$，使
+\[
+\max(|c_4(E)|^3,|c_6(E)|^2)
+\le C_\varepsilon N_E^{6+\varepsilon}.
+\]
+\forward 引用 Oesterlé 的等价性结果，参见 \cite{stein} 中的修正 Szpiro 与 ABC 的双向关系。关键恒等式为 $c_4^3-c_6^2=1728\Delta$；完整论证还需要控制公因子与局部极小模型，不能直接假定 $c_4^3,c_6^2,1728\Delta$ 互素。
+\backward 同一等价性定理经 Frey 曲线 $y^2=x(x-a)(x+b)$ 给出反向蕴涵。此处将局部导子与极小模型的估计作为外引定理，不声称独立完成其证明。原始 Szpiro 仅对 $|\Delta_E|$ 给出界，不能与本条混用。
+
+\chapter{重要推论：单向蕴涵}
+本章各条不是已经建立的严格等价判据。
+\entry{019}{费马方程的渐近排除}
+假设 ABC 猜想。则存在整数 $n_0$，对 $n\ge n_0$，方程 $x^n+y^n=z^n$ 无正整数解。
+\begin{proof}
+任一正整数解可约去三数的最大公因子，得到两两互素的正整数解。对标准三元组 $(x^n,y^n,z^n)$，根基至多为 $xyz\le z^3$。取 $\varepsilon=1/4$，001给出 $z^{n-15/4}\le K_{1/4}$。由于 $z\ge2$，当 $n>15/4+\log K_{1/4}/\log2$ 时不可能成立。此论证不提供 ABC 的逆向蕴涵。
+\end{proof}
+
+\entry{020}{弱 Hall 型下界}
+假设 ABC 猜想。对每个 $0<\eta<1/2$，存在 $C_\eta>0$，使所有互素正整数 $x,y$ 且 $d=|x^3-y^2|\ne0$ 满足
+\[
+d\ge C_\eta x^{1/2-\eta}.
+\]
+\begin{proof}
+三数 $x^3,y^2,d$ 两两互素，重新排列得到标准三元组，记 $M=\max(x^3,y^2)$。应用001得
+\[
+M\le K_\delta(xyd)^{1+\delta}
+\le K_\delta(M^{5/6}d)^{1+\delta}.
+\]
+故 $d\ge K_\delta^{-1/(1+\delta)}M^{1/(1+\delta)-5/6}$。取 $\delta=\eta/(3-\eta)$，则指数等于 $1/6-\eta/3>0$。再利用 $M\ge x^3$ 即得结论。本条限定互素情形，不宣称完整 Hall 猜想或反向等价。
+\end{proof}
+
+\backmatter
+\begin{thebibliography}{9}
+\bibitem{evertse} J.-H. Evertse, \emph{Approximation of algebraic numbers by rational numbers}, 第6章，第94--95页，特别是习题6.5。 \url{https://www.math.leidenuniv.nl/~evertsejh/dio15-6.pdf}
+\bibitem{ellenberg} J. S. Ellenberg, \emph{Congruence ABC implies ABC}, 1999年预印本，\url{https://arxiv.org/abs/math/9909098}.
+\bibitem{stein} W. Stein, \emph{Szpiro and ABC}, 2001年课程讲义，第2节，\url{https://wstein.org/mcs/archive/Fall2001/notes/12-10-01/12-10-01/node2.html}.
+\end{thebibliography}
+\end{document}
