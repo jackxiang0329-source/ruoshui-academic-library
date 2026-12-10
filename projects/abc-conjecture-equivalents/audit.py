@@ -142,3 +142,41 @@ for a in range(1,101):
         assert (16*t)%32 == 16
         frey_review_count += 1
 print(f"局部赋值与Frey代数回归：{local_count}、{frey_review_count}组")
+
+# 第二轮审校：倒数轨道、勾股互素、Euler函数计数、局部剥离。
+q = 1
+for _ in range(12):
+    nxt = q*q+1
+    assert nxt > q
+    q = nxt
+pyth_review = phi_review = local_review = 0
+for a in range(2,101):
+    for b in range(1,a):
+        if gcd(a,b)!=1:
+            continue
+        X,Y,Z=2*a*b,a*a-b*b,a*a+b*b
+        g=gcd(gcd(X,Y),Z)
+        assert g == (2 if a%2 and b%2 else 1)
+        assert X*X+Y*Y==Z*Z
+        assert gcd(X//g,Y//g)==gcd(X//g,Z//g)==gcd(Y//g,Z//g)==1
+        pyth_review+=1
+for c in range(2,501):
+    n, phi, p = c,c,2
+    while p<=n:
+        if n%p==0:
+            phi=phi//p*(p-1)
+            while n%p==0:
+                n//=p
+        p+=1
+    assert sum(gcd(a,c-a)==1 for a in range(1,c))==phi
+    phi_review+=1
+for n in range(1,1001):
+    for S in ((2,3),(2,5,7),(3,11)):
+        x,P=n,1
+        for p in S:
+            P*=p
+            while x%p==0:
+                x//=p
+        assert x*P>=rad(n)
+        local_review+=1
+print(f"第二轮回归：12、{pyth_review}、{phi_review}、{local_review}组")
