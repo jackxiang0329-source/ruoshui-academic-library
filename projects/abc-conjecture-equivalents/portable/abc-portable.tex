@@ -1,0 +1,2928 @@
+% !TeX program = xelatex
+% 单文件离线构建入口；请置于空目录，执行 latexmk -xelatex abc-portable.tex。
+% 内嵌原始仓库模板及书目；不得在已有同名文件的目录编译。
+% 来源 blob: main=496efad55ebcafea5b2def418e9e1222fdfe3c7f; bib=7cb667a620ebd5375d4338ef2dfa7b722662c2de; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
+\begin{filecontents*}{elegantbook.cls}
+% -----------------------------------------------------------------------------
+% Start of file `elegantbook.cls'.
+% Copyright 2013-2022 ElegantLaTeX (elegantlatex2e@gmail.com)
+% Copyright 2026-     ElegantLaTeX (maintained by ranwang.osbert@outlook.com)
+% This work may be distributed and/or modified under the conditions of the LaTeX Project Public License,
+% either version 1.3c of this license or (at your option) any later version.
+% It is available at https://github.com/ElegantLaTeX/ElegantBook
+% -----------------------------------------------------------------------------
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{elegantbook}[2026/05/01 v4.7 ElegantBook document class]
+
+
+%%%
+\RequirePackage{kvoptions}
+\RequirePackage{etoolbox}
+\SetupKeyvalOptions{family=ELEGANT, prefix=ELEGANT@, setkeys=\kvsetkeys}
+\newcommand{\ekv}[1]{\kvsetkeys{ELEGANT}{#1}}
+% ----- Colors -----
+\DeclareStringOption[blue]{color}
+\DeclareStringOption[en]{lang}
+\DeclareStringOption[answer]{result}
+\DeclareStringOption[fancy]{mode}
+\DeclareStringOption[normal]{device}
+\DeclareStringOption[cm]{math}
+\DeclareStringOption[marginfalse]{marginpar}
+\DeclareStringOption[onecol]{toc}
+\DeclareStringOption{scheme}
+
+
+% ----- backward compatibility
+\DeclareVoidOption{green}{\ekv{color=green}}
+\DeclareVoidOption{cyan}{\ekv{color=cyan}}
+\DeclareVoidOption{blue}{\ekv{color=blue}}
+\DeclareVoidOption{gray}{\ekv{color=gray}}
+\DeclareVoidOption{black}{\ekv{color=black}}
+\DeclareVoidOption{nocolor}{\ekv{color=none}}
+
+
+\DeclareVoidOption{chinese}{\ekv{scheme=chinese}}
+
+
+\DeclareStringOption[ctexfont]{chinesefont}
+\DeclareVoidOption{ctexfont}{\ekv{chinesefont=ctexfont}}
+\DeclareVoidOption{founder}{\ekv{chinesefont=founder}}
+\DeclareVoidOption{nofont}{\ekv{chinesefont=nofont}}
+
+
+\DeclareVoidOption{en}{\ekv{lang=en}}
+\DeclareVoidOption{cn}{\ekv{lang=cn}}
+\DeclareVoidOption{it}{\ekv{lang=it}}
+\DeclareVoidOption{fr}{\ekv{lang=fr}}
+\DeclareVoidOption{nl}{\ekv{lang=nl}}
+\DeclareVoidOption{hu}{\ekv{lang=hu}}
+\DeclareVoidOption{de}{\ekv{lang=de}}
+\DeclareVoidOption{mn}{\ekv{lang=mn}}
+\DeclareVoidOption{pt}{\ekv{lang=pt}}
+\DeclareVoidOption{jp}{\ekv{lang=jp}}
+
+
+\DeclareVoidOption{fancy}{\ekv{mode=fancy}}
+\DeclareVoidOption{simple}{\ekv{mode=simple}}
+\DeclareBoolOption[false]{usesamecnt}
+
+
+\DeclareVoidOption{answer}{\ekv{result=answer}}
+\DeclareVoidOption{noanswer}{\ekv{result=noanswer}}
+
+
+\DeclareVoidOption{normal}{\ekv{device=normal}}
+\DeclareVoidOption{pad}{\ekv{device=pad}}
+
+
+\DeclareStringOption[numeric-comp]{citestyle}
+\DeclareStringOption[numeric]{bibstyle}
+
+
+\DeclareVoidOption{newtx}{\ekv{math=newtx}}
+\DeclareVoidOption{mtpro2}{\ekv{math=mtpro2}}
+\DeclareVoidOption{cm}{\ekv{math=cm}}
+
+
+\DeclareVoidOption{margintrue}{\ekv{marginpar=margintrue}}
+\DeclareVoidOption{marginfalse}{\ekv{marginpar=marginfalse}}
+
+
+
+
+\DeclareVoidOption{onecol}{\ekv{toc=onecol}}
+\DeclareVoidOption{twocol}{\ekv{toc=twocol}}
+
+
+\DeclareStringOption[chapter]{thmcnt}
+\DeclareVoidOption{chapter}{\ekv{thmcnt=chapter}}
+\DeclareVoidOption{section}{\ekv{thmcnt=section}}
+
+
+\DeclareStringOption[biber]{bibend}
+\DeclareVoidOption{biber}{\ekv{bibend=biber}}
+\DeclareVoidOption{bibtex}{\ekv{bibend=bibtex}}
+
+
+
+
+% ----- Math option -----
+\newcommand\mailto[1]{\href{mailto:#1}{\nolinkurl{#1}}}
+
+
+% ----- Title Style -----
+\DeclareStringOption[hang]{titlestyle}[hang]
+% ----- backward compatibility
+\DeclareVoidOption{hang}{\ekv{titlestyle=hang}}
+\DeclareVoidOption{display}{\ekv{titlestyle=display}}
+% ----- Default Options -----
+\DeclareDefaultOption{\PassOptionsToClass{\CurrentOption}{book}}
+
+
+\ProcessKeyvalOptions*\relax
+% \ProcessOptions*\relax
+\LoadClass[a4paper,oneside]{book}
+
+
+\RequirePackage{setspace}
+
+
+\RequirePackage{csquotes}
+
+
+
+
+\RequirePackage{hyperref}
+\hypersetup{
+  breaklinks,
+  unicode,
+  linktoc=all,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdfkeywords={ElegantBook},
+  colorlinks,
+  linkcolor=winered,
+  citecolor=winered,
+  urlcolor=winered,
+  plainpages=false,
+  pdfstartview=FitH,
+  pdfborder={0 0 0},
+  linktocpage
+}
+\newif\ifELEGANT@Hy@later
+  \@ifpackagelater{hyperref}{2022/05/16}
+    {\ELEGANT@Hy@latertrue}
+    {\ELEGANT@Hy@laterfalse}
+
+
+%% device settings
+\RequirePackage{geometry}
+\ifdefstring{\ELEGANT@device}{normal}{
+  \geometry{
+    a4paper,
+    top=25.4mm, bottom=25.4mm,
+    left=20mm, right=20mm,
+    headheight=2.17cm,
+    headsep=4mm,
+    footskip=12mm
+  }
+  \ifdefstring{\ELEGANT@marginpar}{margintrue}{
+    \geometry{
+      marginparwidth=5cm, marginparsep=5mm,
+      left=2cm,right=7cm}}{\relax}}{
+    \relax}
+
+
+\ifdefstring{\ELEGANT@device}{pad}{
+\geometry{
+  paperwidth=7.5in, 
+  paperheight=10in,
+  margin=16mm,
+  headheight=2.17cm,
+  footskip=4mm
+}}{\relax}
+
+
+
+
+\RequirePackage{indentfirst,comment}
+% fontsetting
+\ifdefstring{\ELEGANT@math}{mtpro2}{
+  \let\Bbbk\relax
+  \RequirePackage[lite]{mtpro2}
+}{\relax}
+
+
+\setcounter{tocdepth}{1}
+\renewcommand{\baselinestretch}{1.2}
+
+
+\PassOptionsToPackage{no-math}{fontspec}
+\PassOptionsToPackage{quiet}{fontspec}
+\RequirePackage{iftex}
+
+
+\ifpdftex
+  \RequirePackage{newtxtext}
+  \RequirePackage[scaled=.90]{helvet}
+\else
+  \RequirePackage[no-math]{fontspec}
+  \setmainfont{TeXGyreTermesX}[
+    UprightFont = *-Regular ,
+    BoldFont = *-Bold ,
+    ItalicFont = *-Italic ,
+    BoldItalicFont = *-BoldItalic ,
+    Extension = .otf ,
+    Scale = 1.0]
+    
+  \setsansfont{Liberation Sans}[Scale=0.9]
+\fi
+
+
+\ifdefstring{\ELEGANT@lang}{cn}{
+  \ifdefstring{\ELEGANT@chinesefont}{founder}{
+    \RequirePackage[UTF8, scheme=plain, fontset=none]{ctex}
+    \setCJKmainfont[BoldFont={FZHei-B01},ItalicFont={FZKai-Z03}]{FZShuSong-Z01}
+    \setCJKsansfont[BoldFont={FZHei-B01}]{FZKai-Z03}
+    \setCJKmonofont[BoldFont={FZHei-B01}]{FZFangSong-Z02}
+    \setCJKfamilyfont{zhsong}{FZShuSong-Z01}
+    \setCJKfamilyfont{zhhei}{FZHei-B01}
+    \setCJKfamilyfont{zhkai}[BoldFont={FZHei-B01}]{FZKai-Z03}
+    \setCJKfamilyfont{zhfs}[BoldFont={FZHei-B01}]{FZFangSong-Z02}
+    \newcommand*{\songti}{\CJKfamily{zhsong}}
+    \newcommand*{\heiti}{\CJKfamily{zhhei}}
+    \newcommand*{\kaishu}{\CJKfamily{zhkai}}
+    \newcommand*{\fangsong}{\CJKfamily{zhfs}}}{\relax}
+  
+  \ifdefstring{\ELEGANT@chinesefont}{nofont}{
+    \RequirePackage[UTF8,scheme=plain,fontset=none]{ctex}
+    \xeCJKsetup{AutoFakeBold=true}
+    }{\relax}
+
+
+  \ifdefstring{\ELEGANT@chinesefont}{ctexfont}{
+    \RequirePackage[UTF8,scheme=plain]{ctex}
+    \xeCJKsetup{AutoFakeBold=true}
+    }{\relax}
+  
+  \AfterEndPreamble{
+    \setlength\parindent{2\ccwd}}
+}{\relax}
+
+
+\ifcsname heiti\endcsname
+  \newcommand{\cbfseries}{\heiti}
+\else
+  \newcommand{\cbfseries}{\bfseries}
+\fi
+
+
+
+
+\ifcsname kaishu\endcsname
+  \newcommand{\citshape}{\kaishu}
+\else
+  \newcommand{\citshape}{\itshape}
+\fi
+\ifcsname kaishu\endcsname
+  \newcommand{\cnormal}{\kaishu}
+\else
+  \newcommand{\cnormal}{\normalfont}
+\fi
+
+
+\ifcsname fangsong\endcsname
+  \newcommand{\cfs}{\fangsong}
+\else
+  \newcommand{\cfs}{\normalfont}
+\fi
+
+
+\RequirePackage{anyfontsize}
+\ifdefstring{\ELEGANT@math}{newtx}{
+  \let\oldencodingdefault\encodingdefault
+  \let\oldrmdefault\rmdefault
+  \let\oldsfdefault\sfdefault
+  \let\oldttdefault\ttdefault
+  \def\encodingdefault{T1}
+  \renewcommand{\rmdefault}{ntxtlf}
+  \renewcommand{\sfdefault}{qhv}
+  \renewcommand{\ttdefault}{ntxtt}
+  \RequirePackage{newtxmath}
+  \let\encodingdefault\oldencodingdefault
+  \let\rmdefault\oldrmdefault
+  \let\sfdefault\oldsfdefault
+  \let\ttdefault\oldttdefault
+  \let\Bbbk\relax
+  \RequirePackage{esint}
+  %%% use yhmath pkg, uncomment following code
+  % \let\oldwidering\widering
+  % \let\widering\undefined
+  % \RequirePackage{yhmath}
+  % \let\widering\oldwidering
+
+
+  %%% use esvect pkg, uncomment following code
+  % \RequirePackage{esvect}
+
+
+  \DeclareSymbolFont{CMlargesymbols}{OMX}{cmex}{m}{n}
+  \let\sumop\relax\let\prodop\relax
+  \DeclareMathSymbol{\sumop}{\mathop}{CMlargesymbols}{"50}
+  \DeclareMathSymbol{\prodop}{\mathop}{CMlargesymbols}{"51}
+}{\relax}
+
+
+
+
+% ----- Handle Colors -----
+%% 章节以及页脚图形
+
+
+\RequirePackage[table]{xcolor}
+\ifdefstring{\ELEGANT@color}{green}{
+  \definecolor{structurecolor}{RGB}{0,120,2}%
+  \definecolor{main}{RGB}{0,120,2}%
+  \definecolor{second}{RGB}{230,90,7}%
+  \definecolor{third}{RGB}{0,160,152}%
+}{\relax}
+\ifdefstring{\ELEGANT@color}{cyan}{
+  \definecolor{structurecolor}{RGB}{31,186,190}%
+  \definecolor{main}{RGB}{59,180,5}%
+  \definecolor{second}{RGB}{175,153,8}%
+  \definecolor{third}{RGB}{244,105,102}%
+}{\relax}
+\ifdefstring{\ELEGANT@color}{blue}{
+  \definecolor{structurecolor}{RGB}{60,113,183}
+  \definecolor{main}{RGB}{0,166,82}%
+  \definecolor{second}{RGB}{255,134,24}%
+  \definecolor{third}{RGB}{0,174,247}%
+}{\relax}
+\ifdefstring{\ELEGANT@color}{gray}{
+  \definecolor{structurecolor}{RGB}{150,150,150}
+  \definecolor{main}{RGB}{150,150,150}%
+  \definecolor{second}{RGB}{150,150,150}%
+  \definecolor{third}{RGB}{150,150,150}%
+}{\relax}
+\ifdefstring{\ELEGANT@color}{black}{
+  \definecolor{structurecolor}{RGB}{0,0,0}
+  \definecolor{main}{RGB}{0,0,0}%
+  \definecolor{second}{RGB}{0,0,0}%
+  \definecolor{third}{RGB}{0,0,0}%
+}{\relax}
+
+
+%green color
+\definecolor{structure1}{RGB}{0,120,2}%
+\definecolor{main1}{RGB}{0,120,2}%
+\definecolor{second1}{RGB}{230,90,7}%
+\definecolor{third1}{RGB}{0,160,152}%
+%cyan color
+\definecolor{structure2}{RGB}{31,186,190}%
+\definecolor{main2}{RGB}{59,180,5}%
+\definecolor{second2}{RGB}{175,153,8}%
+\definecolor{third2}{RGB}{244,105,102}%
+%blue color
+\definecolor{structure3}{RGB}{60,113,183}
+\definecolor{main3}{RGB}{0,166,82}%
+\definecolor{second3}{RGB}{255,134,24}%
+\definecolor{third3}{RGB}{0,174,247}%
+% gray color
+\definecolor{structure4}{RGB}{150,150,150}
+\definecolor{main4}{RGB}{150,150,150}%
+\definecolor{second4}{RGB}{150,150,150}%
+\definecolor{third4}{RGB}{150,150,150}%
+% black color
+\definecolor{structure5}{RGB}{0,0,0}
+\definecolor{main5}{RGB}{0,0,0}%
+\definecolor{second5}{RGB}{0,0,0}%
+\definecolor{third5}{RGB}{0,0,0}%
+
+
+% corlor definition
+\definecolor{winered}{rgb}{0.5,0,0}
+\definecolor{bule}{RGB}{18,29,57}
+\colorlet{coverlinecolor}{second}
+
+
+
+
+% ----- Title Style -----
+\ifdefstring{\ELEGANT@titlestyle}{hang}{\def\style{hang}}{\relax}
+\ifdefstring{\ELEGANT@titlestyle}{display}{\def\style{display}}{\relax}
+
+
+% reference: 
+% https://tex.stackexchange.com/questions/58506/how-to-make-a-new-command-similar-to-author
+% https://pastebin.com/C8W4axzV
+\newcommand\email[1]{\href{mailto:#1}{\nolinkurl{#1}}}
+
+
+\global\let\@title\@empty
+\global\let\@author\@empty
+\global\let\@date\@empty
+\newcommand{\subtitle}[1]{\gdef\@subtitle{#1}}
+\newcommand{\institute}[1]{\gdef\@institute{#1}}
+\newcommand{\version}[1]{\gdef\@version{#1}}
+\newcommand{\extrainfo}[1]{\gdef\@extrainfo{#1}}
+
+
+\RequirePackage{mwe}
+\newcommand{\logo}[1]{\gdef\@logo{#1}}
+\newcommand{\cover}[1]{\gdef\@cover{#1}}
+
+
+\newcommand{\question}[1]{{\par\citshape #1}\\[0.2ex]}
+
+
+\RequirePackage{enumerate}
+% list/itemize/enumerate setting
+\RequirePackage[shortlabels,inline]{enumitem}
+\setlist{nolistsep}
+
+
+\RequirePackage[labelfont={bf,color=structurecolor}]{caption} 
+\captionsetup[table]{skip=3pt}
+\captionsetup[figure]{skip=3pt}
+
+
+\AtBeginDocument{
+  \setlength{\abovedisplayskip}{3pt}
+  \setlength{\belowdisplayskip}{3pt}
+  \RequirePackage[flushmargin,stable]{footmisc}
+  \setlength{\footnotesep}{12pt}
+}
+
+
+
+
+
+
+\RequirePackage{graphicx}
+%\RequirePackage{enumerate}
+\RequirePackage{amsmath,mathrsfs,amsfonts,amssymb}
+% \providecommand\qed{}
+% \renewcommand{\qed}{\hfill\ensuremath{\square}}
+\RequirePackage{booktabs}
+\RequirePackage{multicol,multirow}
+
+
+\RequirePackage{fancyvrb}
+\RequirePackage{makecell,lipsum,hologo}
+%%中文结构名字
+
+
+
+
+%%   章节设置
+\RequirePackage[center]{titlesec}
+\RequirePackage[title,titletoc,header]{appendix}
+
+
+
+
+\RequirePackage[
+  backend=\ELEGANT@bibend,
+  citestyle=\ELEGANT@citestyle,
+  bibstyle=\ELEGANT@bibstyle]{biblatex}
+
+
+\ifdefstring{\ELEGANT@lang}{cn}{
+  \renewcommand{\baselinestretch}{1.3}
+  \renewcommand{\contentsname}{目录}
+  \renewcommand{\figurename}{图}
+  \renewcommand{\tablename}{表}
+  \renewcommand{\partname}{\color{structurecolor}}
+  \renewcommand{\thepart}{第\zhnumber{\arabic{part}}部分}
+  \renewcommand{\listfigurename}{插图目录}
+  \renewcommand{\listtablename}{表格目录}
+  \renewcommand{\bibname}{参考文献}
+  \newcommand{\ebibname}{参考文献}
+  \renewcommand{\appendixname}{附录}
+  \renewcommand{\appendixtocname}{附录}
+  \renewcommand{\indexname}{索\hspace{2em}引}
+  \newcommand\figref[1]{\textbf{图}~\ref{#1}}
+  \newcommand\tabref[1]{\textbf{表}~\ref{#1}}
+  \newcommand{\authorname}{\citshape 作者：}
+  \newcommand{\institutename}{\citshape 组织：}
+  \newcommand{\datename}{\citshape 时间：}
+  \newcommand{\versionname}{\citshape 版本：}
+  \newcommand{\notename}{笔记}
+  \renewcommand*{\proofname}{证明}
+  \newcommand{\definitionname}{定义}
+  \newcommand{\theoremname}{定理}
+  \newcommand{\axiomname}{公理}
+  \newcommand{\postulatename}{公设}
+  \newcommand{\lemmaname}{引理}
+  \newcommand{\propositionname}{命题}
+  \newcommand{\corollaryname}{推论}
+  \newcommand{\examplename}{例题} %
+  \newcommand{\instancename}{示例} %
+  \newcommand{\problemname}{问题} % 问题
+  \newcommand{\exercisename}{练习} % 练习=习题
+  \newcommand{\remarkname}{注}
+  \newcommand{\assumptionname}{假设}
+  \newcommand{\conclusionname}{结论}
+  \newcommand{\solutionname}{解}
+  \newcommand{\propertyname}{性质}
+  \newcommand{\introductionname}{内容提要}
+  \newcommand\bioinfo[2]{\gdef\@bioinfo{{\citshape #1}：#2}}
+  \newcommand{\updatename}{更新：}
+  \newcommand{\historyname}{版本更新历史}
+  \newcommand{\beforechap}{第}
+  \newcommand{\afterchap}{章}
+}{\relax}
+
+
+
+
+\ifdefstring{\ELEGANT@lang}{en}{
+  \setlength\parindent{2em}
+  \newcommand\figref[1]{\textbf{Figure}~\ref{#1}}
+  \newcommand\tabref[1]{\textbf{Table}~\ref{#1}}
+  \renewcommand{\chaptername}{Chapter}
+  \renewcommand{\partname}{\color{structurecolor} Part}
+  \newcommand{\authorname}{\textbf{Author: }}
+  \newcommand{\institutename}{\textbf{Institute: }}
+  \newcommand{\datename}{\textbf{Date: }}
+  \newcommand{\versionname}{\textbf{Version: }}
+  \newcommand{\notename}{Note}
+  \newcommand{\proofname}{Proof}
+  \newcommand{\problemname}{Problem}
+  \newcommand{\definitionname}{Definition}
+  \newcommand{\theoremname}{Theorem}
+  \newcommand{\axiomname}{Axiom}
+  \newcommand{\postulatename}{Postulate}
+  \newcommand{\lemmaname}{Lemma}
+  \newcommand{\propositionname}{Proposition}
+  \newcommand{\corollaryname}{Corollary}
+  \newcommand{\examplename}{Example}
+  \newcommand{\exercisename}{Exercise}
+  \newcommand{\remarkname}{Remark}
+  \newcommand{\assumptionname}{Assumption}
+  \newcommand{\conclusionname}{Conclusion}
+  \newcommand{\solutionname}{Solution}
+  \newcommand{\propertyname}{Property}
+  \newcommand{\introductionname}{Introduction}
+  \renewcommand{\appendixname}{Appendix}
+  \newcommand{\ebibname}{Bibliography}
+  % \newcommand{\problemsetname}{Exercise}
+  \newcommand\bioinfo[2]{\gdef\@bioinfo{\textbf{#1}: #2}}
+  \newcommand{\updatename}{Updates:}
+  \newcommand{\historyname}{Version History}
+}{\relax}
+
+
+\ifdefstring{\ELEGANT@lang}{it}{
+  % \RequirePackage[utf8]{inputenc}
+  \RequirePackage[italian]{babel}
+  % \RequirePackage[T1]{fontenc}
+  \setlength\parindent{2em}
+  \newcommand\figref[1]{\textbf{Figura}~\ref{#1}}
+  \newcommand\tabref[1]{\textbf{Tabella}~\ref{#1}}
+  \renewcommand{\chaptername}{Chapter}
+  \newcommand{\authorname}{\textbf{Autore: }}
+  \newcommand{\institutename}{\textbf{Istituto: }}
+  \newcommand{\datename}{\textbf{Data: }}
+  \newcommand{\versionname}{\textbf{Versione: }}
+  \newcommand{\notename}{Nota}
+  \newcommand{\proofname}{Dimostrazione}
+  \newcommand{\problemname}{Problema}
+  \newcommand{\definitionname}{Definizione}
+  \newcommand{\theoremname}{Teorema}
+  \newcommand{\axiomname}{Assioma}
+  \newcommand{\postulatename}{Postulato}
+  \newcommand{\lemmaname}{Lemma}
+  \newcommand{\propositionname}{Proposizione}
+  \newcommand{\corollaryname}{Corollario}
+  \newcommand{\examplename}{Esempio}
+  \newcommand{\exercisename}{Esercizio}
+  \newcommand{\remarkname}{Commento}
+  \newcommand{\assumptionname}{Assunto}
+  \newcommand{\conclusionname}{Conclusione}
+  \newcommand{\solutionname}{Soluzione}
+  \newcommand{\propertyname}{Proprietà}
+  \newcommand{\introductionname}{Introduzione}
+  \newcommand\bioinfo[2]{\gdef\@bioinfo{\textbf{#1}: #2}}
+  \newcommand{\updatename}{Aggiornamenti:}
+  \newcommand{\ebibname}{Bibliografia}
+  \newcommand{\historyname}{Cronologia delle versioni}
+}{\relax}
+
+
+\ifdefstring{\ELEGANT@lang}{fr}{
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage[french]{babel}
+  \setlength\parindent{2em}
+  \renewcommand\figref[1]{\textbf{Figure}\ref{#1}}
+  \renewcommand\tabref[1]{\textbf{Tableau}\ref{#1}}
+  \renewcommand{\chaptername}{Chapitre}
+  \renewcommand{\authorname}{\textbf{Auteur: }}
+  \renewcommand{\institutename}{\textbf{Institut: }}
+  \renewcommand{\datename}{\textbf{Date: }}
+  \renewcommand{\versionname}{\textbf{Version: }}
+  \renewcommand{\notename}{Note}
+  \renewcommand{\proofname}{Démonstration}
+  \renewcommand{\problemname}{Problème}
+  \renewcommand{\definitionname}{Définition}
+  \renewcommand{\theoremname}{Théorème}
+  \renewcommand{\axiomname}{Axiôme}
+  \renewcommand{\postulatename}{Postulat}
+  \renewcommand{\lemmaname}{Lemme}
+  \renewcommand{\propositionname}{Proposition}
+  \renewcommand{\corollaryname}{Corollaire}
+  \renewcommand{\examplename}{Exemple}
+  \renewcommand{\exercisename}{Exercice}
+  \renewcommand{\remarkname}{Remarque}
+  \renewcommand{\assumptionname}{Supposition}
+  \renewcommand{\conclusionname}{Conclusion}
+  \renewcommand{\solutionname}{Solution}
+  \renewcommand{\propertyname}{Propriété}
+  \renewcommand{\introductionname}{Introduction}
+  \renewcommand{\problemsetname}{Exercice}
+  \renewcommand{\updatename}{Mises à jour:}
+  \newcommand{\ebibname}{Bibliographie}
+  \renewcommand{\historyname}{Historique des versions}
+}{\relax}
+
+
+
+
+\ifdefstring{\ELEGANT@lang}{nl}{
+  \RequirePackage[dutch]{babel}
+  \setlength\parindent{2em}
+  \newcommand\figref[1]{\textbf{Figuur}~\ref{#1}}
+  \newcommand\tabref[1]{\textbf{Tabel}~\ref{#1}}
+  \renewcommand{\chaptername}{Hoofdstuk}
+  \newcommand{\authorname}{\textbf{Auteur: }}
+  \newcommand{\institutename}{\textbf{Instituut: }}
+  \newcommand{\datename}{\textbf{Datum: }}
+  \newcommand{\versionname}{\textbf{Versie: }}
+  \newcommand{\notename}{Opmerking}
+  \newcommand{\proofname}{Bewijs}
+  \newcommand{\problemname}{Probleem}
+  \newcommand{\definitionname}{Definitie}
+  \newcommand{\theoremname}{Stelling}
+  \newcommand{\axiomname}{Uitgangspunt}
+  \newcommand{\postulatename}{Hypothese}
+  \newcommand{\lemmaname}{Lemma}
+  \newcommand{\propositionname}{Voorstel}
+  \newcommand{\corollaryname}{Gevolgtrekking}
+  \newcommand{\examplename}{Voorbeeld}
+  \newcommand{\exercisename}{Oefening}
+  \newcommand{\remarkname}{Commentaar}
+  \newcommand{\assumptionname}{Veronderstelling}
+  \newcommand{\conclusionname}{Besluit}
+  \newcommand{\solutionname}{Oplossing}
+  \newcommand{\propertyname}{Eigenschap}
+  \newcommand{\introductionname}{Introductie}
+  \newcommand{\problemsetname}{Probleemcomplex}
+  \newcommand\bioinfo[2]{\gdef\@bioinfo{\textbf{#1}: #2}}
+  \newcommand{\updatename}{Update:}
+  \newcommand{\ebibname}{Bibliographie}
+  \newcommand{\historyname}{Versie Geschiedenis}
+}{\relax}
+
+
+
+
+\ifdefstring{\ELEGANT@lang}{hu}{
+  \RequirePackage[magyar]{babel}
+  \setlength\parindent{2em}
+  \newcommand\figref[1]{\ref{#1}~\textbf{Ábra}}
+  \newcommand\tabref[1]{\ref{#1}~\textbf{Táblázat}}
+  \renewcommand{\chaptername}{Fejezet}
+  \newcommand{\authorname}{\textbf{Szerző: }}
+  \newcommand{\institutename}{\textbf{Intézmény: }}
+  \newcommand{\datename}{\textbf{Dátum: }}
+  \newcommand{\versionname}{\textbf{Verziószám: }}
+  \newcommand{\notename}{Jegyzet}
+  \newcommand{\proofname}{Bizonyítás}
+  \newcommand{\problemname}{Probléma}
+  \newcommand{\definitionname}{Definíció}
+  \newcommand{\theoremname}{Tétel}
+  \newcommand{\axiomname}{Axióma}
+  \newcommand{\postulatename}{Követelmény}
+  \newcommand{\lemmaname}{Lemma}
+  \newcommand{\propositionname}{Előzmény}
+  \newcommand{\corollaryname}{Következmény}
+  \newcommand{\examplename}{Példa}
+  \newcommand{\exercisename}{Feladat}
+  \newcommand{\remarkname}{Megjegyzés}
+  \newcommand{\assumptionname}{Sejtés}
+  \newcommand{\conclusionname}{Összefoglalás}
+  \newcommand{\solutionname}{Megoldás}
+  \newcommand{\propertyname}{Tulajdonság}
+  \newcommand{\introductionname}{Bevezetés}
+  \newcommand{\problemsetname}{Feladatok}
+  \newcommand\bioinfo[2]{\gdef\@bioinfo{\textbf{#1}: #2}}
+  \newcommand{\updatename}{Frissítve:}
+  \newcommand{\ebibname}{Bibliográfia}
+  \newcommand{\historyname}{Korábbi verziók}
+}{\relax}
+
+
+\ifdefstring{\ELEGANT@lang}{de}{
+  \setlength\parindent{2em}
+  \renewcommand{\contentsname}{Inhaltsverzeichnis}
+  \newcommand\figref[1]{\textbf{Figur}~\ref{#1}}
+  \newcommand\tabref[1]{\textbf{Tabelle}~\ref{#1}}
+  \renewcommand{\partname}{\color{structurecolor} Teil}
+  \renewcommand{\listfigurename}{Abbildungsverzeichnis}
+  \renewcommand{\listtablename}{Tabellenverzeichnis}
+  \renewcommand{\bibname}{Bibliographie}
+  \renewcommand{\appendixname}{Anhang}
+  \renewcommand{\chaptername}{Kapitel}
+  \newcommand{\authorname}{\textbf{Autor: }}
+  \newcommand{\institutename}{\textbf{Institut: }}
+  \newcommand{\datename}{\textbf{Datum: }}
+  \newcommand{\versionname}{\textbf{Version: }}
+  \newcommand{\notename}{Notiz}
+  \newcommand{\proofname}{Beweis}
+  \newcommand{\problemname}{Problem}
+  \newcommand{\definitionname}{Definition}
+  \newcommand{\theoremname}{Theorem}
+  \newcommand{\axiomname}{Axiom}
+  \newcommand{\postulatename}{Postulat}
+  \newcommand{\lemmaname}{Lemma}
+  \newcommand{\propositionname}{Behauptung}
+  \newcommand{\corollaryname}{Corollary}
+  \newcommand{\examplename}{Beispiel}
+  \newcommand{\instancename}{Beispiel} %
+  \newcommand{\exercisename}{\"{U}bung}
+  \newcommand{\remarkname}{Anmerkung}
+  \newcommand{\assumptionname}{Annahme}
+  \newcommand{\conclusionname}{Abschluss}
+  \newcommand{\solutionname}{Aufl\"{o}sung}
+  \newcommand{\propertyname}{Property}
+  \newcommand{\introductionname}{Einleitung}
+  \newcommand\bioinfo[2]{\gdef\@bioinfo{\textbf{#1}: #2}}
+  \newcommand{\updatename}{Updates:}
+  \renewcommand{\ebibname}{Bibliographie}
+  \newcommand{\historyname}{Version der Geschichte}
+}{\relax}
+
+
+\ifdefstring{\ELEGANT@lang}{es}{
+  \RequirePackage[spanish]{babel}
+  \setlength\parindent{2em}
+  \newcommand\figref[1]{\textbf{Figura}~\ref{#1}}
+  \newcommand\tabref[1]{\textbf{Tabla}~\ref{#1}}
+  \renewcommand{\spanishchaptername}{Capítulo}
+  \newcommand{\authorname}{\textbf{Autor: }}
+  \newcommand{\institutename}{\textbf{Instituto: }}
+  \newcommand{\datename}{\textbf{Fecha: }}
+  \newcommand{\versionname}{\textbf{Versión: }}
+  \newcommand{\notename}{Nota}
+  \newcommand{\proofname}{Demostración}
+  \newcommand{\problemname}{Problema}
+  \newcommand{\definitionname}{Definición}
+  \newcommand{\theoremname}{Teorema}
+  \newcommand{\axiomname}{Axioma}
+  \newcommand{\postulatename}{Postulado}
+  \newcommand{\lemmaname}{Lema}
+  \newcommand{\propositionname}{Proposición}
+  \newcommand{\corollaryname}{Corolario}
+  \newcommand{\examplename}{Ejemplo}
+  \newcommand{\exercisename}{Ejercicio}
+  \newcommand{\remarkname}{Comentario}
+  \newcommand{\assumptionname}{Asunto}
+  \newcommand{\conclusionname}{Conclusión}
+  \newcommand{\solutionname}{Solución}
+  \newcommand{\propertyname}{Propiedad}
+  \newcommand{\introductionname}{Introducción}
+  \newcommand{\problemsetname}{Ejercicio}
+  \newcommand\bioinfo[2]{\gdef\@bioinfo{\textbf{#1}: #2}}
+  \newcommand{\updatename}{Actualización:}
+  \newcommand{\ebibname}{Bibliografía}
+  \newcommand{\historyname}{Historial de versiones}
+}{\relax}
+
+
+\ifdefstring{\ELEGANT@lang}{mn}{
+  \RequirePackage[mongolian]{babel}
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage[T2A]{fontenc}
+  \setlength\parindent{2em}
+  \newcommand\figref[1]{\textbf{Зураг}\ref{#1}}
+  \newcommand\tabref[1]{\textbf{Хүснэгт}\ref{#1}}
+  \renewcommand{\chaptername}{Бүлэг}
+  \newcommand{\authorname}{\textbf{Зохиогч: }}
+  \newcommand{\institutename}{\textbf{Сургууль: }}
+  \newcommand{\datename}{\textbf{Огноо: }}
+  \newcommand{\versionname}{\textbf{Хувилбар: }}
+  \newcommand{\notename}{Тэмдэглэл}
+  \newcommand{\proofname}{Баталгаа}
+  \newcommand{\problemname}{Бодлого}
+  \newcommand{\definitionname}{Тодорхойлолт}
+  \newcommand{\theoremname}{Томьёо}
+  \newcommand{\axiomname}{Аксиом}
+  \newcommand{\postulatename}{Постулат}
+  \newcommand{\lemmaname}{Лемма}
+  \newcommand{\propositionname}{Таамаглал}
+  \newcommand{\corollaryname}{Үр дүн}
+  \newcommand{\examplename}{Жишээ}
+  \newcommand{\exercisename}{Дасгал}
+  \newcommand{\remarkname}{Тайлбар}
+  \newcommand{\assumptionname}{Урьдчилсан нөхцөл}
+  \newcommand{\conclusionname}{Дүгнэлт}
+  \newcommand{\solutionname}{Хариулт}
+  \newcommand{\propertyname}{Шинж чанар}
+  \newcommand{\introductionname}{Удиртгал}
+  \newcommand{\problemsetname}{Бодлогууд}
+  \newcommand\bioinfo[2]{\gdef@bioinfo{\textbf{#1}: #2}}
+  \newcommand{\updatename}{Шинэчлэлтүүд:}
+  \newcommand{\ebibname}{Ном зүй}
+  \newcommand{\historyname}{Хувилбарын түүх}
+}{\relax}
+
+
+
+
+\ifdefstring{\ELEGANT@lang}{pt}{
+  \RequirePackage[portuguese]{babel}
+  \setlength\parindent{2em}
+  \newcommand\figref[1]{\textbf{Figura}~\ref{#1}}
+  \newcommand\tabref[1]{\textbf{Tabela}~\ref{#1}}
+  \renewcommand{\chaptername}{Capítulo}
+  \newcommand{\authorname}{\textbf{Autor: }}
+  \newcommand{\institutename}{\textbf{Instituição: }}
+  \newcommand{\datename}{\textbf{Data: }}
+  \newcommand{\versionname}{\textbf{Versão: }}
+  \newcommand{\notename}{Observação}
+  \newcommand{\proofname}{Demostração}
+  \newcommand{\problemname}{Problema}
+  \newcommand{\definitionname}{Definição}
+  \newcommand{\theoremname}{Teorema}
+  \newcommand{\axiomname}{Axioma}
+  \newcommand{\postulatename}{Postulado}
+  \newcommand{\lemmaname}{Lema}
+  \newcommand{\propositionname}{Proposição}
+  \newcommand{\corollaryname}{Corolário}
+  \newcommand{\examplename}{Exemplo}
+  \newcommand{\exercisename}{Exercício}
+  \newcommand{\remarkname}{Comentário}
+  \newcommand{\assumptionname}{Assunto}
+  \newcommand{\conclusionname}{Conclusão}
+  \newcommand{\solutionname}{Soluções}
+  \newcommand{\propertyname}{Propiedade}
+  \newcommand{\introductionname}{Introdução}
+  \newcommand{\problemsetname}{Questão}
+  \newcommand\bioinfo[2]{\gdef\@bioinfo{\textbf{#1}: #2}}
+  \newcommand{\updatename}{Atualização: }
+  \newcommand{\ebibname}{Bibliografia}
+  \newcommand{\historyname}{Histórico de versões}
+}{\relax}
+
+
+
+
+\ifdefstring{\ELEGANT@lang}{jp}{
+ \RequirePackage{luatexja}
+  \setlength\parindent{2em}
+  \renewcommand{\contentsname}{目次}
+  \newcommand\figref[1]{\textbf{図}~\ref{#1}}
+  \newcommand\tabref[1]{\textbf{表}~\ref{#1}}
+  \renewcommand{\partname}{\color{structurecolor}}
+  \renewcommand{\listfigurename}{イラストカタログ}
+  \renewcommand{\listtablename}{表カタログ}
+  \renewcommand{\bibname}{参考文献}
+  \renewcommand{\appendixname}{付録}
+  \renewcommand{\chaptername}{第 \thechapter 章}
+  \newcommand{\authorname}{\textbf{著者：}}
+  \newcommand{\institutename}{\textbf{組織団体：}}
+  \newcommand{\datename}{\textbf{日付：}}
+  \newcommand{\versionname}{\textbf{\citshape バージョン：}}
+  \newcommand{\notename}{ノート}
+  \newcommand{\proofname}{証明}
+  \newcommand{\problemname}{問題}
+  \newcommand{\definitionname}{定義}
+  \newcommand{\theoremname}{定理}
+  \newcommand{\axiomname}{公理}
+  \newcommand{\postulatename}{公準}
+  \newcommand{\lemmaname}{補題}
+  \newcommand{\propositionname}{命題}
+  \newcommand{\corollaryname}{系}
+  \newcommand{\examplename}{例題}
+  \newcommand{\instancename}{例}
+  \newcommand{\exercisename}{練習}
+  \newcommand{\remarkname}{注}
+  \newcommand{\assumptionname}{仮設}
+  \newcommand{\conclusionname}{結論}
+  \newcommand{\solutionname}{解答}
+  \newcommand{\propertyname}{性質}
+  \newcommand{\introductionname}{内容概要}
+  \newcommand\bioinfo[2]{\gdef\@bioinfo{\textbf{#1}: #2}}
+  \newcommand{\updatename}{更新：}
+  \newcommand{\ebibname}{参考文献}
+  \newcommand{\historyname}{バージョン更新履歴}
+}{\relax}
+
+
+
+
+\graphicspath{{./figure/}{./figures/}{./image/}{./images/}{./graphics/}{./graphic/}{./pictures/}{./picture/}}
+
+
+\RequirePackage{tikz} %% load tikz without tikz
+\usetikzlibrary{backgrounds,calc,shadows,positioning,fit}
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=1pt] (char) {#1};}}
+%  https://tex.stackexchange.com/questions/7032/good-way-to-make-textcircled-numbers
+
+
+\newcommand*{\eitemi}{\tikz \draw [baseline, ball color=structurecolor,draw=none] circle (2pt);}
+\newcommand*{\eitemii}{\tikz \draw [baseline, fill=structurecolor,draw=none,circular drop shadow] circle (2pt);}
+\newcommand*{\eitemiii}{\tikz \draw [baseline, fill=structurecolor,draw=none] circle (2pt);}
+\setlist[enumerate,1]{label=\color{structurecolor}\arabic*.}
+\setlist[enumerate,2]{label=\color{structurecolor}(\alph*).}
+\setlist[enumerate,3]{label=\color{structurecolor}\Roman*.}
+\setlist[enumerate,4]{label=\color{structurecolor}\Alph*.}
+\setlist[itemize,1]{label={\eitemi}}
+\setlist[itemize,2]{label={\eitemii}}
+\setlist[itemize,3]{label={\eitemiii}}
+
+
+\RequirePackage{apptools}
+
+
+% appendix chapter:
+
+
+\ifdefstring{\ELEGANT@lang}{cn}{
+  \ifdefstring{\ELEGANT@scheme}{chinese}{
+    \newcommand{\xchaptertitle}{第\zhnumber{\arabic{chapter}}章} }{
+    \newcommand{\xchaptertitle}{第 \thechapter{} 章}}
+% Hyperref 2022/05/16's changelog.txt said
+% * nameref is loaded always and earlier (issue#235) 
+    \AtBeginDocument{
+      \ifELEGANT@Hy@later
+        \patchcmd{\NR@chapter}%
+          {\numberline{\thechapter}}{\numberline{\xchaptertitle}}%
+          {}{\fail}
+      \else    
+        \patchcmd{\Hy@org@chapter}%
+          {\numberline{\thechapter}}{\numberline{\xchaptertitle}}%
+          {}{\fail}
+      \fi
+    }
+  }
+  {\newcommand{\xchaptertitle}{\chaptername~\thechapter~}}
+
+
+\setcounter{secnumdepth}{5}
+\titleformat{\chapter}[\style]{\bfseries}{
+  \filcenter\LARGE\enspace\bfseries{\color{structurecolor} \IfAppendix{\appendixname\;\thechapter\;}{\xchaptertitle\;}}}{1pt}{
+  \LARGE\bfseries\color{structurecolor}\filcenter}[]
+\titleformat{\section}[hang]{\bfseries}{
+  \Large\bfseries{\color{structurecolor}\thesection}\enspace}{1pt}{%
+  \color{structurecolor}\Large\bfseries\filright}
+\titleformat{\subsection}[hang]{\bfseries}{
+  \large\bfseries\color{structurecolor}\thesubsection\enspace}{1pt}{%
+  \color{structurecolor}\large\bfseries\filright}
+\titleformat{\subsubsection}[hang]{\bfseries}{
+  \large\bfseries\color{structurecolor}\thesubsubsection\enspace}{1pt}{%
+  \color{structurecolor}\large\bfseries\filright}
+
+
+\titlespacing{\chapter}{0pt}{-20pt}{1.3\baselineskip}
+%\titlespacing{\subsection}{0pt}{0.5\baselineskip}{-\baselineskip}
+
+
+
+
+
+
+%%define the 
+%%definition theorem postulate axiom corollary lemma proposition 
+%%and proof environment
+\RequirePackage{pifont,manfnt,bbding}
+\RequirePackage[many]{tcolorbox}
+% \newlength{\normalparindent}
+% \setlength{\normalparindent}{\parindent}
+\newcommand{\ELEGANT@tmp@tl}{}
+\ifELEGANT@usesamecnt
+  \newcounter{ELEGANT@samecnt}
+  \counterwithin{ELEGANT@samecnt}{\ELEGANT@thmcnt}
+  \tcbset{
+    new/usesamecnt/.style = {use counter = ELEGANT@samecnt}
+  }
+\else
+  \tcbset{
+    new/usesamecnt/.style = {}
+  }
+\fi
+
+
+\ifdefstring{\ELEGANT@mode}{fancy}{
+  \tcbset{
+    common/.style={
+      fontupper=\citshape,
+      lower separated=false,
+      % before upper={\setlength{\parindent}{\normalparindent}},
+      coltitle=white,
+      colback=gray!5,
+      boxrule=0.5pt,
+      fonttitle=\bfseries,
+      enhanced,
+      breakable,
+      top=8pt,
+      before skip=8pt,
+      attach boxed title to top left={
+        yshift=-0.11in,
+        xshift=0.15in},
+      boxed title style={
+        boxrule=0pt,
+        colframe=white,
+        arc=0pt,
+        outer arc=0pt},
+      separator sign={.},},
+    defstyle/.style={
+      common,
+      colframe=main,  
+      colback=main!5,
+      colbacktitle=main, 
+      overlay unbroken and last={
+        \node[anchor=south east, outer sep=0pt] at (\linewidth-width,0) {
+          \textcolor{main}{$\clubsuit$}};}},
+    thmstyle/.style={
+      common,
+      colframe=second,  
+      colback=second!5,
+      colbacktitle=second, 
+      overlay unbroken and last={
+        \node[anchor=south east, outer sep=0pt] at (\linewidth-width,0) {
+          \textcolor{second}{$\heartsuit$}};}},
+    prostyle/.style={
+      common,
+      colframe=third,  
+      colback=third!5,
+      colbacktitle=third, 
+      overlay unbroken and last={
+        \node[anchor=south east, outer sep=0pt] at (\linewidth-width,0) {
+          \textcolor{third}{$\spadesuit$}};}},
+    ELEGANT@title/.code n args={2}
+      {
+
+
+        \tcbset
+          {
+            title=
+              {
+                \csname #1name\endcsname~%
+                \ifdef{\thetcbcounter}{\thetcbcounter}{}%
+                \ifblank{#2}{}{\ (#2)}
+              }
+          }
+      },
+    ELEGANT@label/.code n args={2}
+      {
+        \ifblank{#2}
+          {}{\tcbset{label={#1:#2}}}
+      }
+    }
+  
+  % define an internal control sequence \ELEGANT@newtheorem for fancy mode's newtheorem
+  % #1 is the environment name, #2 is the prefix of label, #3 is the style
+  % style: thmstyle, defstyle, prostyle
+  % e.g. \ELEGANT@newtheorem{theorem}{thm}{thmstyle}
+  % will define two environments: numbered ``theorem'' and no-numbered ``theorem*''
+  % WARNING FOR MULTILINGUAL: this cs will automatically find \theoremname's definition,
+  % WARNING FOR MULTILINGUAL: it should be defined in language settings.
+  \NewDocumentCommand \ELEGANT@newtheorem { m m m O{} }{
+    \ifcsundef{#1name}{%
+      \ClassError{elegantbook}{%
+        \ #1name undefined, \MessageBreak
+        Please check in language setting
+      }{}
+    }{\relax}
+    \expandafter\ifblank\expandafter{#4}{
+      \tcbset{
+        new/usecnt/.style={}
+      }
+    }{
+      \tcbset{
+        new/usecnt/.style= {use counter from = #4}
+      }
+    }
+    \DeclareTColorBox[auto counter,number within=\ELEGANT@thmcnt,usesamecnt,usecnt]{#1}{ g o t\label g }{
+        common,#3,
+        IfValueTF={##1}
+          {ELEGANT@title={#1}{##1}}
+          {
+            IfValueTF={##2}
+            {ELEGANT@title={#1}{##2}}
+            {ELEGANT@title={#1}{}}
+          },
+        IfValueT={##4}
+          {
+            IfBooleanTF={##3}
+              {label={##4}}
+              {ELEGANT@label={#2}{##4}}
+          }
+      }
+    \DeclareTColorBox{#1*}{ g o }{
+        common,#3,
+        IfValueTF={##1}
+          {ELEGANT@title={#1}{##1}}
+          {
+            IfValueTF={##2}
+            {ELEGANT@title={#1}{##2}}
+            {ELEGANT@title={#1}{}}
+          },
+      }
+  }
+  % define several environment 
+  % we define headers like \definitionname before
+  \ELEGANT@newtheorem{theorem}{thm}{thmstyle}
+  \ELEGANT@newtheorem{definition}{def}{defstyle}
+  \ELEGANT@newtheorem{postulate}{pos}{thmstyle}
+  \ELEGANT@newtheorem{axiom}{axi}{thmstyle}
+  \ELEGANT@newtheorem{corollary}{cor}{thmstyle}
+  \ELEGANT@newtheorem{lemma}{lem}{thmstyle}
+  \ELEGANT@newtheorem{proposition}{pro}{prostyle}
+}{\relax}
+
+
+
+
+\ifdefstring{\ELEGANT@mode}{simple}{
+  \let\openbox\relax
+  \RequirePackage{amsthm}
+  \let\proof\relax
+  % \let\proofname\relax
+  \let\endproof\relax
+
+
+  % declare new theorem styles: defstyle, thmstyle, prostyle
+  \newtheoremstyle{defstyle}{3pt}{3pt}{\citshape}{-3pt}{
+    \bfseries\color{main}}{}{0.5em}{\thmname{#1} \thmnumber{#2} \thmnote{(#3)}}
+  \newtheoremstyle{thmstyle}{3pt}{3pt}{\citshape}{-3pt}{
+    \bfseries\color{second}}{}{0.5em}{\thmname{#1} \thmnumber{#2} \thmnote{(#3)}}
+  \newtheoremstyle{prostyle}{3pt}{3pt}{\citshape}{-3pt}{
+    \bfseries\color{third}}{}{0.5em}{\thmname{#1} \thmnumber{#2} \thmnote{(#3)}}
+
+
+  % define an internal control sequence \ELEGANT@newtheorem for simple mode's newtheorem
+  % #1 is the environment name, #2 is the style
+  % style: thmstyle, defstyle, prostyle
+  % e.g. \ELEGANT@newtheorem{theorem}{thmstyle}
+  % will define two environments: numbered ``theorem'' and no-numbered ``theorem*''
+  % WARNING FOR MULTILINGUAL: this cs will automatically find \theoremname's definition,
+  % WARNING FOR MULTILINGUAL: it should be defined in language settings.
+  \NewDocumentCommand \ELEGANT@newtheorem { m m O{} } {
+    \theoremstyle{#2}
+    \ifELEGANT@usesamecnt
+      \newtheorem{#1}[ELEGANT@samecnt]{\csname #1name\endcsname}
+    \else 
+      \ifblank{#3}{
+        \newtheorem{#1}{\csname #1name\endcsname}[\ELEGANT@thmcnt]
+      }{
+        \newtheorem{#1}[#3]{\csname #1name\endcsname}
+      }
+    \fi
+    \newtheorem*{#1*}{\csname #1name\endcsname}
+  }
+
+
+  % define several environment 
+  % we define headers like \definitionname before
+  \ELEGANT@newtheorem{theorem}{thmstyle}
+  \ELEGANT@newtheorem{definition}{defstyle}
+  \ELEGANT@newtheorem{postulate}{thmstyle}
+  \ELEGANT@newtheorem{axiom}{thmstyle}
+  \ELEGANT@newtheorem{corollary}{thmstyle}
+  \ELEGANT@newtheorem{lemma}{thmstyle}
+  \ELEGANT@newtheorem{proposition}{prostyle}
+}{\relax}
+
+
+% define an user control sequence \elegantnewtheorem
+% #1 is the evironment, #2 is the theorem header
+% #3 is the style       #4 is the prefix for fancy mode
+% style: thmstyle, defstyle, prostyle
+% if #4 is given in simple mode, an error will be raised
+% if #4 isn't given in fancy mode, the prefix will be set equal to #1,
+%   and a warning will be raised
+\newcommand{\ELEGANT@newtheorem@warning}{}
+\newcommand{\ELEGANT@newtheorem@error}{}
+\newcommand{\ELEGANT@usesamecnt@warning}{}
+\NewDocumentCommand\elegantnewtheorem{ m m m g O{} }
+  {
+    \renewcommand{\ELEGANT@usesamecnt@warning}{
+      \ClassWarning{elegantbook}{%
+        [#5] won't make sence with option \MessageBreak
+        `usesamecnt'.
+      }
+    }
+    \renewcommand{\ELEGANT@newtheorem@warning}{
+      \ClassWarning{elegantbook}{%
+        Because you didn't provide a prefix, \MessageBreak
+        we use #1 as the default prefix. \MessageBreak
+        You have to use \MessageBreak
+        \ref{#1:label} to refer a \MessageBreak
+        \begin{#1}{name}{label} environment. \MessageBreak
+      }
+    }
+    \renewcommand{\ELEGANT@newtheorem@error}{
+      \ClassError{elegantbook}{%
+        You can't set a prefix in mode ``simple''.\MessageBreak
+        Just use \MessageBreak
+        \elegantnewtheorem{#1}{#2}{#3}
+      }{%
+        We are using ``amsthm'' package to \MessageBreak
+        generate theorem-like theorem. \MessageBreak
+        The 4th parameter ``prefix'' isn't allowed.
+      }
+    }
+    \ifELEGANT@usesamecnt
+      \ifblank{#5}{}{\ELEGANT@usesamecnt@warning}
+    \else
+      \renewcommand{\ELEGANT@tmp@tl}{#5}
+    \fi
+    \expandafter\def\csname #1name\endcsname{#2}
+    \ifdefstring{\ELEGANT@mode}{simple}{%
+        \IfValueTF{#4}
+          {\ELEGANT@newtheorem@error}
+          {\ELEGANT@newtheorem{#1}{#3}[\ELEGANT@tmp@tl]}
+      }{\relax}
+    \ifdefstring{\ELEGANT@mode}{fancy}{%
+        \IfValueTF{#4}
+          {
+            \def\ELEGANT@temp@prefix{#4}
+            \ifdefempty{\ELEGANT@temp@prefix}
+              {
+                \ELEGANT@newtheorem{#1}{#1}{#3}[\ELEGANT@tmp@tl]
+                \ELEGANT@newtheorem@warning
+              }
+              {\ELEGANT@newtheorem{#1}{#4}{#3}[\ELEGANT@tmp@tl]}
+          }
+          {
+            \ELEGANT@newtheorem{#1}{#1}{#3}[\ELEGANT@tmp@tl]
+            \ELEGANT@newtheorem@warning
+          }
+      }{\relax}
+  }
+
+
+% main（green-def): example exercise problem solution
+% second（orange-thm）: proof note remark  
+% third（blue-prop):  assumptions property conclusion custom
+
+
+%% Example with counter
+\newcounter{exam}[chapter]
+\setcounter{exam}{0}
+\renewcommand{\theexam}{\thechapter.\arabic{exam}}
+\newenvironment{example}[1][]{
+  \refstepcounter{exam}
+  \par\noindent\textbf{\color{main}{\examplename} \theexam #1 }\rmfamily}{
+  \par\ignorespacesafterend}
+
+
+%% Exercise with counter
+\newcounter{exer}[chapter]
+\setcounter{exer}{0}
+\renewcommand{\theexer}{\thechapter.\arabic{exer}}
+\newenvironment{exercise}[1][]{
+  \refstepcounter{exer}
+  \par\noindent\makebox[-3pt][r]{
+    \scriptsize\color{red!90}\HandPencilLeft\quad}
+    \textbf{\color{main}{\exercisename} \theexer #1 }\rmfamily}{
+    \par\ignorespacesafterend}
+
+
+%% Problem with counter
+\newcounter{prob}[chapter]
+\setcounter{prob}{0}
+\renewcommand{\theprob}{\thechapter.\arabic{prob}}
+\newenvironment{problem}[1][]{
+  \refstepcounter{prob}
+  \par\noindent\textbf{\color{main}{\problemname} \theprob #1 }\rmfamily}{
+  \par\ignorespacesafterend}
+
+
+\newenvironment{note}{
+  \par\noindent\makebox[-3pt][r]{
+    \scriptsize\color{red!90}\textdbend\quad}
+    \textbf{\color{second}\notename} \citshape}{\par}
+
+
+\newenvironment{proof}{
+  \par\noindent\textbf{\color{second}\proofname\;}
+  \color{black!90}\cfs}{
+  % \hfill$\Box$\quad
+  \par}
+
+
+\newenvironment{solution}{\par\noindent\textbf{\color{main}\solutionname} \citshape}{\par}
+\newenvironment{remark}{\noindent\textbf{\color{second}\remarkname}}{\par}
+\newenvironment{assumption}{\par\noindent\textbf{\color{third}\assumptionname} \citshape}{\par}
+\newenvironment{conclusion}{\par\noindent\textbf{\color{third}\conclusionname} \citshape}{\par}
+\newenvironment{property}{\par\noindent\textbf{\color{third}\propertyname} \citshape}{\par}
+\newenvironment{custom}[1]{\par\noindent\textbf{\color{third} #1} \citshape}{\par}
+
+
+\RequirePackage{multicol}
+\tcbset{
+  introductionsty/.style={
+    enhanced,
+    breakable,
+    colback=structurecolor!10,
+    colframe=structurecolor,
+    fonttitle=\bfseries,
+    colbacktitle=structurecolor,
+    fontupper=\citshape,
+    attach boxed title to top center={yshift=-3mm,yshifttext=-1mm},
+    boxrule=0pt,
+    toprule=0.5pt,
+    bottomrule=0.5pt,
+    top=8pt,
+    before skip=8pt,
+    sharp corners
+  },
+}
+
+
+
+
+\newenvironment{introduction}[1][\introductionname]{
+  \begin{tcolorbox}[introductionsty,title={#1}]
+    \begin{multicols}{2}
+      \begin{itemize}[label=\textcolor{structurecolor}{\upshape\scriptsize\SquareShadowBottomRight}]}{
+      \end{itemize}
+    \end{multicols}
+  \end{tcolorbox}}
+
+
+\RequirePackage{adforn}
+
+
+\newenvironment{problemset}[1][\xchaptertitle~\exercisename]{
+  \vspace*{10pt}
+  \begin{center}
+    \phantomsection\addcontentsline{toc}{section}{\texorpdfstring{\xchaptertitle~\exercisename}{\exercisename}}
+    % \markboth{#1}{\rightmark}
+    \markright{#1}
+    \textcolor{structurecolor}{\Large\bfseries\adftripleflourishleft~#1~\adftripleflourishright}
+  \end{center}
+  \begin{enumerate}}{
+  \end{enumerate}}
+
+
+\def\relsec{\endgroup start}
+\def\endrelsec{end\begingroup\def \@currenvir {relsec}}
+
+
+\ifdefstring{\ELEGANT@result}{noanswer}{
+  \AtBeginDocument{
+  \excludecomment{solution}
+  \excludecomment{proof}
+  \excludecomment{inline}
+  }
+}{\relax}
+
+
+
+
+%页眉页脚
+\RequirePackage{fancyhdr}
+\fancyhf{}
+
+
+
+
+\fancyfoot[c]{\color{structurecolor}\small\thepage}
+\if@twoside
+  \fancyhead[EL]{\color{structurecolor}\cnormal\leftmark}
+  \fancyhead[OR]{\color{structurecolor}\cnormal\rightmark}
+\else
+  \fancyhead[R]{\color{structurecolor}\cnormal\rightmark}
+\fi
+
+
+\renewcommand{\headrule}{\color{structurecolor}\hrule width\textwidth}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{1pt}
+% \renewcommand{\headrule}{}
+\fancypagestyle{plain}{\renewcommand{\headrulewidth}{0pt}\fancyhf{}\renewcommand{\headrule}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\, #1}{}}
+\renewcommand{\chaptermark}[1]{\markboth{\IfAppendix{\appendixname\;\thechapter\, #1}{\xchaptertitle\, #1}}{}}
+
+
+
+
+\renewcommand*{\maketitle}{%
+\hypersetup{pageanchor=false}
+\pagenumbering{Alph}
+\begin{titlepage}
+  \newgeometry{margin = 0in}
+  \parindent=0pt
+  \ifdefstring{\ELEGANT@device}{normal}{
+    \ifcsname @cover\endcsname
+      \includegraphics[width=\linewidth]{\@cover}
+    \else
+      \includegraphics[width=\linewidth]{example-image}
+    \fi
+  }{\relax}
+  \ifdefstring{\ELEGANT@device}{pad}{
+    \ifcsname @cover\endcsname
+      \includegraphics[trim=0 26bp 0 26bp,clip=true, width=\linewidth]{\@cover}
+    \else
+      \includegraphics[trim=0 26bp 0 26bp,clip=true, width=\linewidth]{example-image}
+    \fi
+  }{\relax}
+  \vskip-\baselineskip
+  {\color{coverlinecolor}\hrule \@width \linewidth \@height .5in}
+  \vfill
+  \vskip-2ex
+  \hspace{2em}
+  \parbox{0.8\textwidth}{
+    \bfseries\Huge 
+      \ifcsname @title\endcsname \@title \fi
+    \par}
+  \vfill
+  \vspace{-1.0cm}
+  \setstretch{2.5}
+  \hspace{2.5em}
+  \begin{minipage}[c]{0.67\linewidth}
+    {\color{darkgray}\bfseries\Large
+      \ifcsname @subtitle\endcsname\@subtitle\\[2ex]\fi}
+    \color{gray}\normalsize
+    {\renewcommand{\arraystretch}{0.618}
+    \begin{tabular}{l}
+      % \ifcsname @author\endcsname \authorname \@author\\\fi
+      \ifx\@author\empty\else\authorname\cnormal\@author\\ \fi
+      \ifcsname @institute\endcsname \institutename \cnormal\@institute\\ \fi
+      % \ifcsname @date\endcsname  \@date\\\fi
+      \ifx\@date\empty\else\datename\cnormal\@date \\ \fi
+      \ifcsname @version\endcsname \cnormal\versionname\@version\\ \fi
+      \ifcsname @bioinfo\endcsname \cnormal\@bioinfo\\ \fi
+    \end{tabular}}
+  \end{minipage}
+  \begin{minipage}[c]{0.27\linewidth}
+  \begin{tikzpicture}[remember picture,overlay]
+    \begin{pgfonlayer}{background}
+      \node[opacity=0.8,
+            anchor=south east,
+            outer sep=0pt,
+            inner sep=0pt] at ($(current page.south east) +(-0.8in,1.5in)$) {
+              \ifcsname @logo\endcsname\includegraphics[width=4.2cm]{\@logo}\fi};
+    \end{pgfonlayer}
+  \end{tikzpicture}
+  \end{minipage}
+  \vfill
+  \begin{center}
+    \setstretch{1.3}
+    \parbox[t]{0.7\textwidth}{\centering \citshape 
+      \ifcsname @extrainfo\endcsname\@extrainfo\fi}
+  \end{center}
+  \vfill
+\end{titlepage}
+\restoregeometry
+\thispagestyle{empty}}
+
+
+
+
+\newcommand{\dollar}{\mbox{\textdollar}}
+
+
+\RequirePackage{listings}
+\renewcommand{\ttdefault}{cmtt}
+\lstdefinestyle{mystyle}{
+  basicstyle=%
+    \ttfamily
+    \lst@ifdisplaystyle\small\fi
+}
+
+
+\lstset{basicstyle=\ttfamily,style=mystyle,breaklines=true}
+
+
+\definecolor{lightgrey}{rgb}{0.9,0.9,0.9}
+\definecolor{frenchplum}{RGB}{190,20,83}
+\lstset{language=[LaTeX]TeX,
+  texcsstyle=*\color{winered},
+  numbers=none,
+  mathescape=false,
+  breaklines=true,
+  keywordstyle=\color{winered},
+  commentstyle=\color{gray},
+  emph={elegantpaper,fontenc,fontspec,xeCJK,citestyle,FiraMono,xunicode,figure,fig,image,img,table,itemize,enumerate,ctex,microtype,description,times,booktabs,tabular,PDFLaTeX,XeLaTeX,type1cm,BibTeX,device,color,mode,lang,amsthm,tcolorbox,titlestyle,cite,ctex,listings,base,math,scheme,toc,esint,chinesefont,amsmath,bibstyle,natbib,pgfornament,addbibresource,printbibliography},
+  emphstyle={\color{frenchplum}},
+  morekeywords={DeclareSymbolFont,SetSymbolFont,toprule,midrule,bottomrule,institute,version,includegraphics,setmainfont,setsansfont,setmonofont ,setCJKmainfont,setCJKsansfont,setCJKmonofont,RequirePackage,figref,tabref,email,maketitle,keywords,definecolor,extrainfo,logo,cover,subtitle,appendix,chapter,section,hypersetup,mainmatter,frontmatter,tableofcontents,elegantpar,heiti,kaishu,lstset,pagecolor,zhnumber,marginpar,part,equote,marginnote,bioinfo,datechange,listofchange,lvert,lastpage,songti,heiti,fangsong,setCJKfamilyfont,textbf,elegantnewtheorem,thmcnt,colorlet,usesamecnt},
+  frame=single,
+  tabsize=2,
+  rulecolor=\color{structurecolor},
+  framerule=0.2pt,
+  columns=flexible,
+  % backgroundcolor=\color{lightgrey}
+}
+
+
+\newcommand\bmmax{0}
+\RequirePackage{bm}
+
+
+% add the list of change history
+\newcommand{\dateinfoline}[2]{
+  \noindent\makebox[0pt][r]{%
+  \makebox[-3em][r]{%
+    \small
+    \textbf{\textcolor{structurecolor}{#1}}}\;\;}%
+  {\citshape\updatename\ignorespaces#2}}
+
+
+\newcommand{\datechange}[2]{%
+  \noindent{\makebox[\textwidth][r]{\color{structurecolor}\rule{1.15\textwidth}{.4pt}}}
+  \dateinfoline{#1}{#2}
+  \addcontentsline{dates}{section}{#1 -- #2}}
+
+
+\newcommand{\listofchanges}{%
+  \begingroup
+    \renewcommand{\contentsname}{\historyname}
+    \let\old@starttoc\@starttoc
+    \def\@starttoc##1{
+      \old@starttoc{dates}}
+    \tableofcontents%
+  \endgroup}
+% https://tex.stackexchange.com/questions/472931/list-of-all-dates-in-a-document
+
+
+\newenvironment{change}{
+  \begin{enumerate}[label=\small\protect\circled{\arabic*}]}{
+  \end{enumerate}}
+
+
+
+
+
+
+\renewcommand\tableofcontents{%
+  \hypersetup{linktoc=all, linkcolor=black}
+    \if@twocolumn
+      \@restonecoltrue\onecolumn
+    \else
+      \@restonecolfalse
+    \fi
+    \chapter*{\contentsname
+        \@mkboth{%
+           \MakeUppercase\contentsname}{\MakeUppercase\contentsname}}%
+    \ifdefstring{\ELEGANT@toc}{twocol}{
+      \setlength{\columnsep}{2em}
+      \begin{multicols}{2}%
+        \@starttoc{toc}
+      \end{multicols}}{
+      \@starttoc{toc}}
+    \if@restonecol\twocolumn\fi
+    \hypersetup{linkcolor=winered}}
+
+
+
+
+\renewcommand*{\cleardoublepage}{\clearpage\if@twoside \ifodd\c@page\else
+\hbox{}%
+\thispagestyle{empty}%
+\newpage%
+\if@twocolumn\hbox{}\newpage\fi\fi\fi}
+
+
+
+
+% https://tex.stackexchange.com/questions/56839/chaptername-is-used-even-for-appendix-chapters-in-toc
+\RequirePackage{calc}
+\RequirePackage[titles]{tocloft}
+\ifdefstring{\ELEGANT@lang}{cn}{
+  % \renewcommand{\cftchappresnum}{\beforechap\space}
+  % \renewcommand{\cftchapaftersnum}{\space\afterchap}
+  % \setlength{\cftchapnumwidth}{\widthof{\textbf{附录~十一}}}
+  \renewcommand{\numberline}[1]{%
+  \@cftbsnum #1\@cftasnum~\@cftasnumb ~%
+  }
+  \g@addto@macro\appendix{%
+    % recover \thechapter in the \NR@chapter's \numberline
+    \ifELEGANT@Hy@later
+      \patchcmd{\NR@chapter}%
+        {\numberline{\xchaptertitle}}{\numberline{\thechapter}}%
+        {}{\fail}      
+    \else
+      \patchcmd{\Hy@org@chapter}%
+        {\numberline{\xchaptertitle}}{\numberline{\thechapter}}%
+        {}{\fail}  
+    \fi
+    \addtocontents{toc}{%
+      \protect\renewcommand{\protect\cftchappresnum}{\appendixname\space}%
+      \protect\renewcommand{\protect\cftchapaftersnum}{}%
+    }%
+  }
+}{
+  \renewcommand{\cftchappresnum}{\chaptername\space}
+  \renewcommand{\cftchapaftersnum}{\space}
+  \setlength{\cftchapnumwidth}{\widthof{\textbf{Appendix~9}}}
+  \g@addto@macro\appendix{%
+    \addtocontents{toc}{%
+      \protect\renewcommand{\protect\cftchappresnum}{\appendixname\space}%
+      \protect\renewcommand{\protect\cftchapaftersnum}{}%
+      \setlength{\cftchapnumwidth}{\widthof{\textbf{Appendix~999}}}
+    }%
+  }
+}
+
+
+% restore the tt default family to lmodern tt family
+\renewcommand\ttdefault{lmtt}
+\end{filecontents*}
+\begin{filecontents*}{references.bib}
+% 书目沿用第三轮文献核查记录；原件待核事项见 review-round-03.md。
+@misc{evertse,
+  author = {Evertse, J.-H.},
+  title = {{Approximation of algebraic numbers by rationals}},
+  note = {第6章，第94--95页；第95页判据及习题6.5},
+  url = {https://pub.math.leidenuniv.nl/~evertsejh/dio15-6.pdf},
+}
+
+@article{ellenberg,
+  author = {Ellenberg, J. S.},
+  title = {{Congruence ABC implies ABC}},
+  journaltitle = {Indagationes Mathematicae (N.S.)},
+  year = {2000},
+  volume = {11},
+  number = {2},
+  pages = {197--200},
+  note = {预印本 arXiv:math/9909098v1，第2--3页定理3及引理4、5},
+  url = {https://arxiv.org/abs/math/9909098},
+}
+
+@misc{stein,
+  author = {Stein, W.},
+  title = {{Szpiro and ABC}},
+  year = {2001},
+  note = {课程讲义第2节},
+  url = {https://wstein.org/mcs/archive/Fall2001/notes/12-10-01/12-10-01/node2.html},
+}
+
+@article{vf2020,
+  author = {van Frankenhuijsen, M.},
+  title = {{Two restricted ABC conjectures}},
+  journaltitle = {Journal of Number Theory},
+  year = {2021},
+  volume = {221},
+  pages = {424--446},
+  note = {预印本 arXiv:2010.09493v1，第19--21页式(33)、定理7.6、推论7.7及注7.4},
+  doi = {10.1016/j.jnt.2020.10.020},
+  url = {https://arxiv.org/abs/2010.09493},
+}
+
+@article{vf2002,
+  author = {van Frankenhuijsen, M.},
+  title = {{The ABC conjecture implies Vojta's height inequality for curves}},
+  journaltitle = {Journal of Number Theory},
+  year = {2002},
+  volume = {95},
+  pages = {289--302},
+  doi = {10.1006/jnth.2001.2769},
+}
+
+@article{vf2007,
+  author = {van Frankenhuijsen, M.},
+  title = {{ABC implies the radicalized Vojta height inequality for curves}},
+  journaltitle = {Journal of Number Theory},
+  year = {2007},
+  volume = {127},
+  pages = {292--300},
+  url = {https://www.sciencedirect.com/science/article/pii/S0022314X07000753},
+}
+
+@article{silverman,
+  author = {Silverman, J. H.},
+  title = {{Wieferich's criterion and the abc-conjecture}},
+  journaltitle = {Journal of Number Theory},
+  year = {1988},
+  volume = {30},
+  number = {2},
+  pages = {226--237},
+  doi = {10.1016/0022-314X(88)90019-4},
+}
+
+@book{silverman2,
+  author = {Silverman, J. H.},
+  title = {{Advanced Topics in the Arithmetic of Elliptic Curves}},
+  year = {1994},
+  publisher = {Springer},
+  series = {Graduate Texts in Mathematics},
+  number = {151},
+  note = {第IV章：局部极小模型、Tate 算法及导子判别式公式},
+  doi = {10.1007/978-1-4612-0851-8},
+}
+
+@article{pasten,
+  author = {Pasten, H.},
+  title = {{Shimura curves and the abc conjecture}},
+  journaltitle = {Journal of Number Theory},
+  year = {2024},
+  volume = {254},
+  pages = {214--335},
+  note = {作者稿第16页猜想3.1、3.2、注3.3及式(5)、(6)；预印本 arXiv:1705.09251},
+  url = {https://people.math.harvard.edu/~hpasten/preprints/ShABC.pdf},
+}
+
+@article{granville1998,
+  author = {Granville, A.},
+  title = {{ABC allows us to count squarefrees}},
+  journaltitle = {International Mathematics Research Notices},
+  year = {1998},
+  volume = {1998},
+  number = {19},
+  pages = {991--1009},
+  note = {第992页定理1},
+  doi = {10.1155/S1073792898000592},
+}
+
+@article{surroca,
+  author = {Surroca, A.},
+  title = {{Siegel's theorem and the abc conjecture}},
+  journaltitle = {Rivista di Matematica della Università di Parma (7)},
+  year = {2004},
+  volume = {3*},
+  pages = {323--332},
+  note = {第325页定理1、第326页定理3；预印本 arXiv:math/0408168},
+  url = {https://www.rivmat.unipr.it/fulltext/2004-3s/pdf/22.pdf},
+}
+
+@article{gnt,
+  author = {Gratton, C. and Nguyen, K. and Tucker, T. J.},
+  title = {{ABC implies primitive prime divisors in arithmetic dynamics}},
+  journaltitle = {Bulletin of the London Mathematical Society},
+  year = {2013},
+  volume = {45},
+  pages = {1194--1208},
+  note = {期刊版定理1.1、1.2；早期预印本 arXiv:1208.2989v1 的定理1.1条件不同},
+  doi = {10.1112/blms/bdt049},
+  url = {https://arxiv.org/abs/1208.2989},
+}
+
+@article{bakerexplicit,
+  author = {Chim, K. C. and Shorey, T. N. and Sinha, S. B.},
+  title = {{On Baker's explicit abc-conjecture}},
+  journaltitle = {Publicationes Mathematicae Debrecen},
+  year = {2019},
+  volume = {94},
+  pages = {435--453},
+  note = {猜想1.2},
+  doi = {10.5486/PMD.2019.8397},
+}
+
+@article{overholt,
+  author = {Overholt, M.},
+  title = {{The Diophantine equation $n!+1=m^2$}},
+  journaltitle = {Bulletin of the London Mathematical Society},
+  year = {1993},
+  volume = {25},
+  number = {2},
+  pages = {104},
+  doi = {10.1112/blms/25.2.104},
+}
+
+@article{luca,
+  author = {Luca, F.},
+  title = {{The Diophantine equation $P(x)=n!$ and a result of M. Overholt}},
+  journaltitle = {Glasnik Matematički},
+  year = {2002},
+  volume = {37},
+  pages = {269--273},
+  note = {第270页命题1},
+  url = {https://web.math.pmf.unizg.hr/glasnik/vol_37/no2_04.html},
+}
+
+@article{stewartyu,
+  author = {Stewart, C. L. and Yu, K.},
+  title = {{On the $abc$ conjecture, II}},
+  journaltitle = {Duke Mathematical Journal},
+  year = {2001},
+  volume = {108},
+  pages = {169--181},
+  doi = {10.1215/S0012-7094-01-10815-6},
+}
+
+@article{oesterle,
+  author = {Oesterlé, J.},
+  title = {{Nouvelles approches du « théorème » de Fermat}},
+  journaltitle = {Astérisque},
+  year = {1988},
+  volume = {161--162},
+  pages = {165--186},
+  note = {Séminaire Bourbaki, exposé 694；第169--170页猜想3、4、4'及式(14?)、(17?)},
+  url = {https://www.numdam.org/item/SB_1987-1988__30__165_0/},
+}
+
+@article{langevin1999,
+  author = {Langevin, M.},
+  title = {{Imbrications entre le théorème de Mason, la descente de Belyi et les différentes formes de la conjecture (abc)}},
+  journaltitle = {Journal de Théorie des Nombres de Bordeaux},
+  year = {1999},
+  volume = {11},
+  number = {1},
+  pages = {91--109},
+  note = {第94页第2节},
+  url = {https://www.numdam.org/item/JTNB_1999__11_1_91_0/},
+}
+
+@article{baker2004,
+  author = {Baker, A.},
+  title = {{Experiments on the abc-conjecture}},
+  journaltitle = {Publicationes Mathematicae Debrecen},
+  year = {2004},
+  volume = {65},
+  number = {3--4},
+  pages = {253--260},
+  note = {第255页猜想2及第257页猜想4},
+  url = {https://publi.math.unideb.hu/paper/972/download/},
+}
+
+\end{filecontents*}
+\documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=onecol,11pt,openany,oneside]{elegantbook}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont[AutoFakeBold=2.2]{Noto Serif CJK SC}
+  \setCJKsansfont{Noto Sans CJK SC}
+  \setCJKmonofont{Noto Sans Mono CJK SC}
+}{%
+  \setCJKmainfont[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+  \setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+  \setCJKmonofont{FandolFang-Regular.otf}
+}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\addbibresource{references.bib}
+\DeclareMathOperator{\rad}{rad}
+\definecolor{ABCInk}{HTML}{20394B}
+\definecolor{ABCAccent}{HTML}{376779}
+\definecolor{ABCPaper}{HTML}{F7F6F1}
+\colorlet{structurecolor}{ABCInk}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\setlength{\cftbeforechapskip}{0.7em}
+\setlength{\cftsecindent}{1.7em}
+\setlength{\cftsecnumwidth}{3em}
+\setlength{\cftbeforesecskip}{0.12em}
+\titlespacing*{\section}{0pt}{1.6ex plus .5ex minus .2ex}{.8ex}
+\titleformat{\section}[hang]{\large\bfseries\color{ABCInk}}{\thesection}{.7em}{}
+\title{ABC 猜想的等价形式}
+\author{三千弱水杂谈}
+\date{2026年}
+\hypersetup{pdftitle={ABC 猜想的等价形式},pdfauthor={三千弱水杂谈},
+  pdfkeywords={ABC conjecture, number theory, Diophantine geometry},
+  linkcolor=ABCAccent,citecolor=ABCAccent,urlcolor=ABCAccent,
+  bookmarksopenlevel=1}
+\newcommand{\entry}[2]{\section{#1\texorpdfstring{\enspace}{\space}#2}\label{abc:#1}}
+\newcommand{\topicref}[1]{\hyperref[abc:#1]{专题~#1}}
+\newcommand{\topicclass}[1]{\par\noindent{\small\color{ABCAccent}\textbf{逻辑关系}\enspace #1}\par\smallskip}
+\newcommand{\forward}{\par\smallskip\noindent\textbf{\color{ABCInk}正向证明。}\enspace}
+\newcommand{\backward}{\par\smallskip\noindent\textbf{\color{ABCInk}反向证明。}\enspace}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[ABCPaper] (current page.south west) rectangle (current page.north east);
+\fill[ABCInk] (current page.south west) rectangle ([xshift=10mm]current page.north west);
+\draw[ABCAccent,line width=.6pt] ([xshift=24mm,yshift=-28mm]current page.north west) -- ([xshift=-24mm,yshift=-28mm]current page.north east);
+\node[anchor=west,align=left,font=\bfseries\fontsize{35}{47}\selectfont,text=ABCInk]
+  at ([xshift=27mm,yshift=-91mm]current page.north west) {ABC 猜想的\\等价形式};
+\draw[ABCAccent,line width=1.1pt] ([xshift=28mm,yshift=-133mm]current page.north west) -- ++(30mm,0);
+\node[anchor=west,font=\large,text=ABCInk] at ([xshift=28mm,yshift=-148mm]current page.north west) {三千弱水杂谈};
+\node[anchor=south east,font=\fontsize{34}{42}\selectfont,text=ABCAccent!19!ABCPaper]
+  at ([xshift=-22mm,yshift=26mm]current page.south east) {$a+b=c$};
+\end{tikzpicture}
+\null\vfill
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\AddToHook{shipout/background}[abc-watermark]{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[rotate=35,text=black!5!white,font=\sffamily\bfseries\fontsize{42}{52}\selectfont] at (current page.center) {三千弱水杂谈};
+\end{tikzpicture}}
+\chapter*{前言}
+\phantomsection
+\addcontentsline{toc}{chapter}{前言}
+整数既可以通过加法构造，也可以通过素因数分解认识。若三个正整数满足 $a+b=c$ 且两两互素，那么它们的素因子集合彼此分离，却又通过一个简单的加法等式紧密联系。Masser 与 Oesterlé 于二十世纪八十年代提出的 ABC 猜想，正是对这种联系的定量刻画。它要求三个整数的大小受到其不同素因子乘积的近线性幂上界约束。素因子的重数在这个乘积中被舍去，因此猜想的实质不是一般的乘积估计，而是加法关系对素因子重数集中的限制。
+
+这一初等命题具有异常丰富的数学内涵。由根基函数转入对数高度，可以把整数加法看成射影直线上的三点问题；借助 Belyi 映射和截断计数，又能把相应高度不等式传递到代数曲线。另一条路线以 Frey 曲线为桥梁，将整数三元组与椭圆曲线的导子、判别式和不变量联系起来。二元型、丢番图逼近、完全幂方程、算术动力系统以及函数域中的 Mason--Stothers 定理，则从不同方向说明这一问题的统一性及其边界。
+
+本书的目的在于系统呈现这些联系，而不是追求表述数量本身。全书设十章，收录一个基准命题、四十四个等价表达、三十九个条件推论以及十六个推广、加强、无条件对照或反例专题。等价表达包括同一数学判据的不同归一化，不能把它们误认为四十四种彼此独立的方法。对于深层外引结论，正文区分所使用的定理、需要附加的猜想以及本书给出的具体归约。
+
+双向证明应当分别阅读：正向由经典 ABC 猜想及无条件数学结果推出相应判据，反向则只假定该判据和所需的无条件结果。特别是，原始 Szpiro 猜想与修正 Szpiro 猜想具有不同的内容；数域推广和有效版本也包含额外的量词或有效性要求。函数域中的定理虽提供了重要的几何类比，却不能替代整数情形的证明。这些区别贯穿全书。
+
+读者可以循着章节顺序，由初等整数变换逐步进入高度理论与椭圆曲线，也可以依据专题号检索具体结论。专题号是固定的检索标识，与章内节号不同；各条均注明逻辑关系。对一致常数、误差指数、局部条件及例外集合的讨论，是理解这些命题不可分割的一部分。
+
+本书讨论的是 ABC 猜想的逻辑结构及其数学应用，不主张解决猜想本身。有限算例可以检验恒等式和归约中的计算，却不能替代全称命题的证明。对于不同版本的猜想或尚未建立的逆向蕴涵，应当保留其准确的逻辑地位。
+
+\chapter*{记号与阅读约定}
+\phantomsection
+\addcontentsline{toc}{chapter}{记号与阅读约定}
+\noindent 以下记号在各章中统一使用；局部改变的含义由相应专题另行规定。
+\begin{center}
+\begin{tabular}{@{}p{.26\linewidth}p{.65\linewidth}@{}}
+\toprule
+记号 & 含义\\
+\midrule
+$\mathbb Z,\mathbb Q,\mathbb Z_p$ & 整数环、有理数域及 $p$ 进整数环\\
+$(a,b,c)$ & 标准三元组：正整数 $a+b=c$，且 $\gcd(a,b)=1$\\
+$v_p(n),\, |x|_p$ & 素数赋值及归一化 $p$ 进绝对值，$|p|_p=p^{-1}$\\
+$\rad(n)$ & 非零整数的根基，即不同素因子的乘积\\
+$R,H,r$ & $\rad(abc),\,\log c,\,\log R$\\
+$q$ & 品质（quality），即 $H/r$\\
+$\omega(n),\, P^+(n)$ & 不同素因子个数及最大素因子（后者用于 $|n|>1$）\\
+$h(P),\,h_D(P)$ & 对数高度及除子 $D$ 所关联的 Weil 高度\\
+$N_D^{(1)}(P)$ & 除子 $D$ 在有限位置的截断计数函数\\
+$N_E,\,\Delta_E,\,j(E)$ & 椭圆曲线的导子、极小判别式及 $j$ 不变量\\
+$\ll,\,\gg,\,O(\cdot)$ & 一致常数意义下的上界、下界和误差估计；下标列明依赖参数\\
+\bottomrule
+\end{tabular}
+\end{center}
+所有对数均为自然对数。空乘积为1。平方自由整数是指不被任何素数的平方整除的非零整数。根基与平方自由核并不相同：$\rad(n)$ 保留每个出现的素因子，而平方自由核只保留赋值为奇数的素因子。
+
+\smallskip
+\noindent\textbf{逻辑关系。} 等价判据包含正、反两个方向；条件推论以 ABC 猜想为假设，不自动具有逆向蕴涵；有效加强、数域推广及相关猜想保留其额外条件；无条件定理和反例不依赖整数 ABC 猜想。专题号可用于交叉检索，参考文献采用统一数字编号。
+
+\tableofcontents
+\mainmatter
+\chapter{基本猜想与渐近判据}
+全文称 $(a,b,c)$ 为标准三元组，当且仅当 $a,b,c$ 为正整数、$a+b=c$ 且 $\gcd(a,b)=1$。此时三数两两互素。对非零整数 $n$，定义 $\rad(n)=\prod_{p\mid n}p$，其中 $\rad(\pm1)=1$。记 $R=\rad(abc)$，$H=\log c$，$r=\log R$。有 $R\ge2$，且 $c$ 有界时标准三元组只有有限多个。除另有说明，所有正常数仅依赖所列固定参数，不依赖三元组。
+
+以标准三元组、根基与高度为基础，先建立一致幂上界、有限例外及其渐近归一化。
+
+\entry{001}{一致幂上界（基准命题）}
+\topicclass{基准猜想 · 基本高度}
+对每个 $\varepsilon>0$，存在 $K_\varepsilon\ge1$，使
+\[
+c\le K_\varepsilon R^{1+\varepsilon}.
+\]
+此即全书的 ABC 基准命题。下列双向推导均相对于此式。参见 Oesterlé \cite{oesterle} 第169页猜想3、式(14?)，及 \cite{evertse} 第94页。
+
+\entry{002}{有限例外判据}
+\topicclass{等价判据 · 基本高度}
+对每个 $\varepsilon>0$，仅有有限多个标准三元组满足 $c>R^{1+\varepsilon}$。
+\forward 以 $\varepsilon/2$ 应用基准命题。若 $R>K_{\varepsilon/2}^{2/\varepsilon}$，则 $c\le R^{1+\varepsilon}$；剩余情形的 $c$ 由基准命题一致控制，故三元组有限。
+\backward 令 $K_\varepsilon$ 为集合 $\{1\}\cup\{c/R^{1+\varepsilon}:c>R^{1+\varepsilon}\}$ 的最大值。该集合有限非空；例外集合为空时常数为1。
+
+\entry{003}{根基下界判据}
+\topicclass{等价判据 · 基本高度}
+对每个 $0<\eta<1$，存在 $C_\eta>0$，使 $R\ge C_\eta c^{1-\eta}$。
+\forward 取 $\varepsilon=\eta/(1-\eta)$ 并将基准式取 $1/(1+\varepsilon)$ 次幂。
+\backward 对给定 $\varepsilon>0$，取 $\eta=\varepsilon/(1+\varepsilon)$，移项得 $c\le C_\eta^{-(1+\varepsilon)}R^{1+\varepsilon}$，若常数小于1可增至1。
+
+\entry{004}{品质的上极限}
+\topicclass{等价判据 · 基本高度}
+定义 $q=H/r$，则
+\[
+\lim_{T\to\infty}\sup_{c\ge T}q(a,b,c)=1.
+\]
+\forward 由\topicref{002}可知每个 $\varepsilon>0$ 的例外均具有有界的 $c$，故上极限至多为1。取 $(1,2^n-1,2^n)$，有 $R\le 2c$，从而 $q\ge\log c/\log(2c)\to1$，故上极限恰为1。
+\backward 若上极限为1，则对每个 $\varepsilon>0$ 存在 $T$，使 $c\ge T$ 时 $q\le1+\varepsilon$；余下三元组有限，由\topicref{002}推出\topicref{001}。
+
+\entry{005}{对数高度与根基}
+\topicclass{等价判据 · 基本高度}
+对每个 $\varepsilon>0$，存在 $B_\varepsilon$，使
+\[
+H\le(1+\varepsilon)r+B_\varepsilon .
+\]
+\forward 对\topicref{001}取自然对数，令 $B_\varepsilon=\log K_\varepsilon$。
+\backward 对该不等式取指数，令 $K_\varepsilon=\max(1,e^{B_\varepsilon})$。这是\topicref{001}的同族表述。
+
+\entry{010}{根基预算下的极值函数}
+\topicclass{等价判据 · 基本高度}
+对 $X\ge2$ 定义扩展实数
+\[
+M(X)=\sup\{c:(a,b,c)\text{ 为标准三元组},\ R\le X\}.
+\]
+空集的上确界在此约定为1。则对每个 $\varepsilon>0$，$M(X)=O_\varepsilon(X^{1+\varepsilon})$。
+\forward \topicref{001}在每个预算集合内给出一致上界。
+\backward 渐近记号给出某个 $X_0\ge2$ 及 $K$，对 $X\ge X_0$ 有 $M(X)\le KX^{1+\varepsilon}$。因预算集合随 $X$ 增大而嵌套，$2\le X<X_0$ 时 $M(X)\le M(X_0)<\infty$，增大常数即可覆盖全部 $X\ge2$。对任意标准三元组取 $X=R$，即得\topicref{001}。定义允许无穷值，因此不预设固定根基预算集合的有限性。
+
+\entry{012}{最大加数控制}
+\topicclass{等价判据 · 基本高度}
+令 $m=\max(a,b)$。对每个 $\varepsilon>0$，存在 $K_\varepsilon$，使 $m\le K_\varepsilon R^{1+\varepsilon}$。
+\forward $m\le c$，应用\topicref{001}。
+\backward $c\le2m$，故至多增大常数2倍。此式是最大加数与和项高度之间的等价归一化。
+
+\entry{013}{离散误差参数判据}
+\topicclass{等价判据 · 基本高度}
+仅要求对每个正整数 $j$ 存在常数 $K_j$，使 $c\le K_jR^{1+1/j}$。
+\forward 取 $\varepsilon=1/j$。
+\backward 给定 $\varepsilon>0$，选 $j$ 满足 $1/j\le\varepsilon$；因 $R\ge1$，该界立即推出\topicref{001}。
+
+\chapter{初等归约与受限三元组}
+带符号方程、有理坐标及幂映射为后续归约提供工具。各受限判据的反向证明均明确构造标准三元组，而不是预设完整猜想。
+
+\entry{007}{带符号的零和三元组}
+\topicclass{等价判据 · 带符号与单位方程}
+对每个 $\varepsilon>0$，存在 $K_\varepsilon$，使任意非零整数 $x,y,z$ 满足 $x+y+z=0$、$\gcd(x,y,z)=1$ 时，
+\[
+\max(|x|,|y|,|z|)\le K_\varepsilon\rad(xyz)^{1+\varepsilon}.
+\]
+\forward 三数中必有一数的符号与另外两数不同；取绝对值并排列，使其成为标准三元组，根基不变。
+\backward 取 $(x,y,z)=(a,b,-c)$。
+
+\entry{008}{有理数的截断计数}
+\topicclass{等价判据 · 带符号与单位方程}
+设 $t=m/n\in\mathbb Q\setminus\{0,1\}$，其中 $n>0$，$\gcd(m,n)=1$。记
+\[
+h(t)=\log\max(|m|,n),\qquad N(t)=\log\rad(mn(m-n)).
+\]
+则对每个 $\varepsilon>0$，有 $h(t)\le(1+\varepsilon)N(t)+O_\varepsilon(1)$。
+\forward 将 $(m,n-m,-n)$ 应用于\topicref{007}。其最大绝对值在 $\max(|m|,n)$ 与 $2\max(|m|,n)$ 之间，故高度至多相差 $\log 2$。
+\backward 令 $t=a/c$。此时 $h(t)=H$，$N(t)=r$，应用\topicref{005}。
+
+\entry{009}{统一的素数集合单位方程}
+\topicclass{等价判据 · 带符号与单位方程}
+对每个 $\varepsilon>0$，存在 $B_\varepsilon$，对所有有限素数集合 $S$ 及所有 $u,v\in\mathbb Z[S^{-1}]^\times$ 满足 $u+v=1$，均有
+\[
+h(u)\le(1+\varepsilon)\sum_{p\in S}\log p+B_\varepsilon .
+\]
+\forward 将 $u=m/n$ 约成最简分数。$u$ 与 $1-u$ 均为 $S$-单位，故 $mn(m-n)$ 的素因子都在 $S$ 中；应用\topicref{008}。
+\backward 对标准三元组取 $u=a/c,v=b/c$，并取 $S=\{p:p\mid abc\}$，即得\topicref{005}。固定 $S$ 的有限性不能替代上述对 $S$ 一致的定量界。
+
+\entry{011}{完全幂和项限制}
+\topicclass{等价判据 · 幂变换}
+固定任意整数 $k\ge2$。仅要求\topicref{001}对 $c$ 为完全 $k$ 次幂的标准三元组成立，即等价于完整猜想。
+\forward 取子集即得。
+\backward 给定标准三元组，令
+\[
+A=c^k-b^k=aQ,\quad B=b^k,\quad C=c^k,\qquad
+Q=\sum_{j=0}^{k-1}c^{k-1-j}b^j .
+\]
+由于 $\gcd(b,c)=1$，有 $\gcd(A,B)=1$；又 $Q\le kc^{k-1}$，从而 $\rad(ABC)\le kRc^{k-1}$。
+对变换后三元组应用受限猜想的参数 $\delta>0$，得
+\[
+c^{1-(k-1)\delta}\le K_\delta k^{1+\delta}R^{1+\delta}.
+\]
+给定 $\varepsilon>0$，取 $\delta=\varepsilon/[k+(k-1)\varepsilon]$；左侧指数为正，且 $(1+\delta)/(1-(k-1)\delta)=1+\varepsilon$。取相应次幂即得\topicref{001}。
+
+\entry{014}{排除小加数的限制}
+\topicclass{等价判据 · 幂变换}
+固定整数 $L\ge1$。仅要求\topicref{001}对 $\min(a,b)\ge L$ 的三元组成立，即等价于完整猜想。
+\forward 取子集。
+\backward 不妨交换 $a,b$ 使 $b\ge c/2$。在\topicref{011}中取 $k=2$，得到 $A=a(c+b)\ge c$ 与 $B=b^2\ge c^2/4$。当 $c\ge\max(L,2\sqrt L)$ 时二加数均不小于 $L$。应用受限猜想及\topicref{011}的指数计算；剩余 $c$ 有界，吸收到常数中。
+
+\entry{017}{固定同余限制}
+\topicclass{等价判据 · 幂变换}
+固定任意正整数 $D$。仅要求\topicref{001}对 $D\mid abc$ 的标准三元组成立，即可推出\topicref{001}。
+\forward 取子集。
+\backward 参照 Ellenberg \cite{ellenberg} 预印本第2页定理3及引理4、5，以及 \cite{vf2020} 的幂映射思想，取固定整数 $k\ge2$，使 $k$ 是 $\varphi(D)$ 的倍数，且 $k\ge v_p(D)$ 对所有 $p\mid D$ 成立。令 $A=c^k-a^k,\ B=a^k,\ C=c^k$。若 $p\mid ac$，则 $p^{v_p(D)}\mid BC$；否则由于 $\varphi(p^{v_p(D)})\mid\varphi(D)$（由 Euler 函数的素因子分解式），Euler 定理给出 $c^k\equiv a^k\pmod{p^{v_p(D)}}$，故 $D\mid ABC$。同时 $\gcd(A,B)=1$，且由\topicref{011}交换 $a,b$ 后的估计，$\rad(ABC)\le kRc^{k-1}$。对受限猜想取 $\delta=\varepsilon/[k+(k-1)\varepsilon]$，照\topicref{011}移项即恢复\topicref{001}。$k$ 只依赖 $D$，不依赖三元组。
+
+\entry{035}{非本原三元组的公因子归一化}
+\topicclass{等价判据 · 公因子与参数化}
+对所有正整数 $a+b=c$，令 $g=\gcd(a,b,c)$。则对每个 $\varepsilon>0$，
+\[
+c\le K_\varepsilon g\,\rad(abc/g^3)^{1+\varepsilon}.
+\]
+\forward 将 $a,b,c$ 同除以 $g$，得到标准三元组，应用\topicref{001}。
+\backward 取 $g=1$ 即得\topicref{001}。这里根基必须施加在归一化乘积上；共同因子的任意素因子不属于本原三元组。
+
+\entry{038}{固定系数的线性丢番图方程}
+\topicclass{等价判据 · 公因子与参数化}
+固定正整数 $u,v,w$。对所有 $\gcd(x,y,z)=1$ 的正整数解 $ux+vy=wz$，猜想
+\[
+\max(x,y,z)\le K_{u,v,w,\varepsilon}\rad(xyz)^{1+\varepsilon}
+\]
+与\topicref{001}等价。
+\forward 令 $g=\gcd(ux,vy,wz)$。逐素数比较，因 $x,y,z$ 的最小赋值为零，$g\mid\mathrm{lcm}(u,v,w)$。对归一化的 $(ux/g,vy/g,wz/g)$ 使用\topicref{001}，根基不超过 $\rad(uvw)\rad(xyz)$；又 $x,y,z\le wz$，得到所需界。
+\backward 对标准三元组取 $x=vw a,y=uw b,z=uv c$，再同除以三者公因子 $g'$。同一逐素数论证表明 $g'\mid\mathrm{lcm}(vw,uw,uv)$，故 $c$ 至多是归一化最大项的固定倍数。根基至多为 $\rad(uvw)R$。应用本条即得到\topicref{001}。
+
+\entry{059}{带符号三元组的指定坐标限制}
+\topicclass{等价判据 · 幂变换}
+固定素数幂 $D=p^e$（$e\ge1$）。仅要求\topicref{007}对第一坐标 $x$ 被 $D$ 整除的本原带符号零和三元组成立，与\topicref{001}等价。
+\forward 由\topicref{007}取子集。
+\backward 对标准三元组先应用\topicref{017}中不依赖受限猜想的整数幂变换，得到 $A+B=C$、$D\mid ABC$ 且 $A,B,C$ 两两互素。因为 $D$ 是素数幂，必有一个坐标被 $D$ 整除。将 $(A,B,-C)$ 置换使该坐标居首，应用受限\topicref{007}，得 $C=c^k\ll_\delta\rad(ABC)^{1+\delta}$。取 $\delta=\varepsilon/[k+(k-1)\varepsilon]$，用无条件估计 $\rad(ABC)\le kRc^{k-1}$ 并移项，即恢复\topicref{001}。这里不预设\topicref{011}、\topicref{017}或完整\topicref{007}成立。对于有多个不同素因子的 $D$，$D\mid ABC$ 不保证整除某个单一坐标；对于正整数加数位置的限制，也不能自由交换最大项与加数。本条不推广到这两个不同命题。
+
+\entry{076}{三项本原整数等差数列}
+\topicclass{等价判据 · 公因子与参数化}
+仅要求对互素意义下本原的正整数三项等差数列 $x+z=2y$，对任意 $\varepsilon>0$ 有
+\[
+\max(x,y,z)\ll_\varepsilon\rad(xyz)^{1+\varepsilon}
+\]
+与\topicref{001}等价。
+\forward 应用\topicref{038}的固定系数版本，取 $u=v=1,w=2$，变量顺序为 $(x,z,y)$。
+\backward 对标准三元组取 $(x,y,z)=(2a,c,2b)$，再除以三者的公因子 $g\mid2$。新三元组本原且成等差数列，最大项至少为 $c/2$，根基不超过 $2R$。应用本条恢复\topicref{001}。等差数列允许公差为零或负数；若要求严格递增，可交换首末项，且常数列本原时仅为 $(1,1,1)$，该有限例外可另行吸收到常数。
+
+\entry{077}{本原勾股三元组的根基判据}
+\topicclass{等价判据 · 公因子与参数化}
+对两两互素正整数 $x,y,z$，若 $x^2+y^2=z^2$，则任意 $\varepsilon>0$ 要求
+\[
+\rad(xyz)\gg_\varepsilon z^{2-\varepsilon}
+\]
+与\topicref{001}等价。
+\forward $(x^2,y^2,z^2)$ 为标准三元组，应用\topicref{003}，取 $0<\varepsilon<2$ 并置 $\eta=\varepsilon/2$；更大参数显然。
+\backward 给定标准三元组，不妨令 $a>b$（$a=b$ 时仅有 $(1,1,2)$）。构造 $X=2ab,\ Y=a^2-b^2,\ Z=a^2+b^2$。恒有 $X^2+Y^2=Z^2$。若奇素数整除任意两项，则由平方恒等式也整除第三项；从 $Z+Y=2a^2,\ Z-Y=2b^2$ 可知它同时整除 $a,b$，矛盾。若 $a,b$ 奇偶相异，则 $Y,Z$ 为奇数；若二者均奇，则 $v_2(X)=v_2(Z)=1$、$8\mid Y$。故 $g=\gcd(X,Y,Z)$ 分别为1或2，且除以 $g$ 后任意两项互素。记 $z=Z/g\ge c^2/4$，并有
+\[
+\rad((X/g)(Y/g)(Z/g))\le 2R|a-b|(a^2+b^2)\le2Rc^3.
+\]
+对本条取 $0<\delta<1/2$，得 $c^{4-2\delta}\ll_\delta Rc^3$，即 $R\gg_\delta c^{1-2\delta}$。给定 $0<\eta<1$，令 $\delta=\eta/2$ 即得\topicref{003}；唯一未变换的 $(1,1,2)$ 吸收到常数。该反向证明使用专门参数化，而不是\topicref{011}的单个完全幂限制。
+
+\entry{078}{单位分数和的本原分母高度}
+\topicclass{等价判据 · 公因子与参数化}
+设正整数 $x,y,z$ 满足
+\[
+\frac1x+\frac1y=\frac1z,\qquad \gcd(x,y,z)=1.
+\]
+则对每个 $\varepsilon>0$ 要求
+\[
+\max(x,y,z)\ll_\varepsilon\rad(xyz)^{2+\varepsilon}
+\]
+与\topicref{001}等价。
+\forward 令 $x=gu,y=gv$ 且 $\gcd(u,v)=1$，方程给出 $z=guv/(u+v)$。因 $\gcd(uv,u+v)=1$，故 $g=t(u+v)$。三数为 $t u(u+v),t v(u+v),tuv$，公因子恰为 $t$（因为 $\gcd(u(u+v),v(u+v))=u+v$ 且 $\gcd(u+v,uv)=1$），所以 $t=1$。对标准三元组 $(u,v,u+v)$，有 $\rad(xyz)=\rad(uv(u+v))$，而 $\max(x,y,z)\le(u+v)^2$。对\topicref{001}取误差 $\varepsilon/2$ 即得。
+\backward 对标准三元组取 $(x,y,z)=(ac,bc,ab)$，它满足本原单位分数和。最大项为 $c\max(a,b)\ge c^2/2$，根基恰为 $R$。取本条参数 $2\varepsilon$ 后开平方恢复\topicref{001}。
+
+\chapter{根基函数与局部赋值}
+本章将局部截断损失、重复因子商与根基下界联系起来，继而讨论素因子分布和固定平移。
+
+\entry{006}{素因子重数的总超额}
+\topicclass{等价判据 · 重数与截断}
+令 $D(n)=\sum_{p\mid n}(v_p(n)-1)\log p$。对每个 $0<\eta<1$，存在 $B_\eta$，使
+\[
+D(abc)\le\log(ab)+\eta\log c+B_\eta.
+\]
+\forward 由于 $D(abc)=\log(ab)+H-r$，\topicref{003}取对数即给出所需界。
+\backward 同一恒等式给出 $r\ge(1-\eta)H-B_\eta$；指数化后应用\topicref{003}。
+
+\entry{060}{根基相对高度的指数损失}
+\topicclass{等价判据 · 重数与截断}
+对任意 $\eta>0$，存在 $C_\eta$ 使所有标准三元组满足
+\[
+\frac{c}{R}\le C_\eta c^\eta.
+\]
+\forward 对 $0<\eta<1$ 由\topicref{003}移项；若 $\eta\ge1$，因 $R\ge1$ 可直接成立。
+\backward 对 $0<\eta<1$ 移项即得\topicref{003}。此为根基与高度比值的同族形式，直接反映相对根基亏损的亚幂增长，不另作独立理论计数。
+
+\entry{061}{局部赋值的截断高度差}
+\topicclass{等价判据 · 重数与截断}
+对标准三元组定义 $L_p=\max(v_p(a),v_p(b),v_p(c))\log p$，以及 $T_p=\min(1,\max(v_p(a),v_p(b),v_p(c)))\log p$。则对任意 $\eta>0$，
+\[
+\sum_p(L_p-T_p)\le \log(ab)+\eta\log c+O_\eta(1)
+\]
+与\topicref{001}等价。
+\forward 两两互素给出恒等式 $\sum_p(L_p-T_p)=D(abc)=\log(ab)+H-r$，其中 $D$ 已在\topicref{006}定义。由\topicref{003}取对数即得；$\eta\ge1$ 时利用 $r\ge0$。
+\backward 同一恒等式消去 $\log(ab)$，得 $\log R\ge(1-\eta)\log c-O_\eta(1)$，对 $0<\eta<1$ 应用\topicref{003}。本条把\topicref{006}的重复素因子超额解释为局部截断损失，属于同族表述。
+
+\entry{062}{删除固定有限素数集}
+\topicclass{等价判据 · 重数与截断}
+固定任意有限素数集 $S_0$，记 $R_{S_0}=\prod_{p\mid abc,\ p\notin S_0}p$。要求对每个 $\varepsilon>0$ 有
+\[
+c\ll_{\varepsilon,S_0} R_{S_0}^{1+\varepsilon}
+\]
+与\topicref{001}等价。
+\forward 因 $R\le R_{S_0}\prod_{p\in S_0}p$，直接应用\topicref{001}。
+\backward 由于 $R_{S_0}\le R$，本条蕴含\topicref{001}。固定 $S_0$ 不得替换为随三元组任意变化、且常数独立于 $S_0$ 的集合。
+
+\entry{073}{重复因子商的统一上界}
+\topicclass{等价判据 · 重数与截断}
+对非零整数 $n$ 定义 $U(n)=|n|/\rad(n)$。对每个 $0<\eta<1$，要求
+\[
+U(a)U(b)U(c)\ll_\eta ab\,c^\eta
+\]
+与\topicref{001}等价。
+\forward 两两互素给出 $U(a)U(b)U(c)=abc/R$，故\topicref{060}乘以 $ab$ 即得。
+\backward 除以 $ab>0$ 得\topicref{060}，再恢复\topicref{001}。本式与\topicref{006}、\topicref{061}同属重数损失的乘法或对数表达。
+
+\entry{032}{非 Wieferich 素数的无穷性}
+\topicclass{条件推论}
+固定整数 $g\ge2$。ABC 蕴含存在无穷多个素数 $p\nmid g$ 满足 $g^{p-1}\not\equiv1\pmod{p^2}$。这是 Silverman \cite{silverman} 的结果的定性部分。
+\begin{proof}
+将\topicref{003}应用于 $1+(g^n-1)=g^n$，得到 $\rad(g^n-1)\gg_g g^{3n/4}$（取 $\eta=1/4$）。故 $s_1(g^n-1)\ge\rad(g^n-1)^2/(g^n-1)\gg_g g^{n/2}$。若 $p$ 恰以一次整除 $g^n-1$，记 $t$ 为 $g$ 模 $p$ 的乘法阶，则 $t\mid n,p-1$。若 $g^{p-1}\equiv1\pmod{p^2}$，因为 $(p-1)/t$ 与 $p$ 互素，二项式展开说明 $g^t\equiv1\pmod{p^2}$，进而 $p^2\mid g^n-1$，矛盾。于是 $s_1$ 的所有素因子均非 Wieferich。若只有有限多个此类素数，$s_1$ 一致有界，与增长下界矛盾。
+\end{proof}
+
+\entry{033}{指数序列中的重复素因子损失}
+\topicclass{条件推论}
+假设\topicref{001}。固定整数 $g\ge2$，对 $n\ge1$ 令 $U_n=g^n-1$。对每个 $\varepsilon>0$，有
+\[
+U_n/\rad(U_n)\ll_{g,\varepsilon}g^{n\varepsilon}.
+\]
+\begin{proof}
+\topicref{003}给出 $\rad(g)\rad(U_n)\gg_\varepsilon g^{n(1-\varepsilon)}$（$0<\varepsilon<1$；较大参数由单调性得到）。再用 $U_n<g^n$。该式控制重复因子的乘积，未断言 $U_n$ 自身平方自由。
+\end{proof}
+
+\entry{049}{指数数列的不同素因子数量无界}
+\topicclass{无条件结论}
+固定 $g\ge2$，则无条件成立
+\[
+\sup_{n\ge1}\omega(g^n-1)=\infty,
+\]
+其中 $\omega$ 统计不同素因子数。
+\begin{proof}
+这实际上无条件成立：任取 $m$ 个不同的且不整除 $g$ 的素数 $p_i$，取 $n$ 为各 $p_i-1$ 的最小公倍数，则 Fermat 小定理给出 $p_i\mid g^n-1$。因此本条仅为与指数数列素因子问题相关的无条件对照，而非依赖 ABC 的新推论；\topicref{032}关于非 Wieferich 性的结论具有额外内容。
+\end{proof}
+
+\entry{074}{最大素因子的对数下界}
+\topicclass{条件推论}
+记 $P^+(n)$ 为 $|n|>1$ 的最大素因子。ABC 蕴含存在绝对常数 $C>0$，使标准三元组满足
+\[
+P^+(abc)\ge C\log c.
+\]
+\begin{proof}
+由\topicref{003}取 $\eta=1/2$ 得 $\log R\ge\tfrac12\log c-B$（固定 $B\ge0$）。另一方面 $\log R\le\vartheta(P^+(abc))$，其中 $\vartheta(X)=\sum_{p\le X}\log p$。经典 Chebyshev 上界 $\vartheta(X)\ll X$ 给出充分大 $c$ 时的结论。有限的剩余三元组通过减小 $C$ 吸收。仅控制最大素因子不等于控制全部根基，未证明逆向蕴涵。
+\end{proof}
+
+\entry{075}{素数个数受限时的最大素因子}
+\topicclass{条件推论}
+固定整数 $k\ge1$，假设\topicref{001}。若标准三元组满足 $\omega(abc)\le k$，则对每个 $\varepsilon>0$，
+\[
+P^+(abc)\gg_{k,\varepsilon}c^{1/k-\varepsilon}.
+\]
+\begin{proof}
+记 $P=P^+(abc)$，由 $R\le P^k$ 与\topicref{003}得 $P\gg_\eta c^{(1-\eta)/k}$。当 $0<\varepsilon<1/k$ 时取 $\eta=k\varepsilon$；较大 $\varepsilon$ 时结论显然。本条的常数不依赖具体素数集合，与仅固定 $S$ 的有限性有别。
+\end{proof}
+
+\entry{087}{固定平移下的根基保持}
+\topicclass{条件推论}
+假设\topicref{001}。设正整数序列 $u_n\to\infty$ 满足 $\log\rad(u_n)=o(\log u_n)$。固定非零整数 $k$，则
+\[
+\lim_{n\to\infty}\frac{\log\rad(u_n+k)}{\log u_n}=1.
+\]
+\begin{proof}
+对充分大的 $n$，$u_n+k>0$。将 $(u_n,k,-u_n-k)$ 除以公因子 $g=\gcd(u_n,|k|)\le|k|$，得到本原零和三元组。最大绝对值至少为 $u_n/g$，归一化根基不超过 $\rad(u_n)\rad(k)\rad(u_n+k)$。由\topicref{007}及\topicref{003}的带符号版本，对每个 $0<\eta<1$ 得$\rad(u_n)\rad(k)\rad(u_n+k)\gg_{k,\eta}u_n^{1-\eta}$。取对数、除以 $\log u_n$，再取下极限得到至少 $1-\eta$。令 $\eta\downarrow0$；上极限至多1来自 $\rad(u_n+k)\le u_n+|k|$。此条不要求原序列的素因子集合固定。
+\end{proof}
+
+\entry{093}{根基与平方自由核的固定差辨析}
+\topicclass{条件估计与反例}
+固定非零整数 $k$。对于充分大的正整数 $n$，ABC 蕴含
+\[
+\rad(n(n+k))\gg_{k,\varepsilon}n^{1-\varepsilon}
+\]
+对每个 $\varepsilon>0$ 成立，但不能对所有固定差普遍将根基替换为平方自由核的乘积并保留正幂下界（下文以 $k=1$ 给出反例）。
+\begin{proof}
+将 $n,k,n+k$ 同除以 $\gcd(n,k)$ 后应用\topicref{007}及\topicref{003}，吸收固定的 $\rad(k)$ 和公因子，即得根基下界。令 $\operatorname{sf}(m)$ 为满足 $m=\operatorname{sf}(m)t^2$ 的正平方自由整数。对 $k=1$，Pell 方程 $u^2-2v^2=1$ 有无穷多个正整数解，取 $n=2v^2,n+1=u^2$，则 $\operatorname{sf}(n)\operatorname{sf}(n+1)=2$ 恒成立。因此两核乘积没有统一的正幂下界，不能用它替代根基。前半式也是\topicref{087}所用的固定差估计。
+\end{proof}
+
+\chapter{丢番图方程与幂值有限性}
+集中讨论广义费马型方程、高次幂间隔、阶乘平移和高重数整数。所列有限性结论的 ABC 前提不应省略。
+
+\entry{019}{费马方程的渐近排除}
+\topicclass{条件推论}
+假设 ABC 猜想。则存在整数 $n_0$，对 $n\ge n_0$，方程 $x^n+y^n=z^n$ 无正整数解。
+\begin{proof}
+任一正整数解可约去三数的最大公因子，得到两两互素的正整数解。对标准三元组 $(x^n,y^n,z^n)$，根基至多为 $xyz\le z^3$。取 $\varepsilon=1/4$，\topicref{001}给出 $z^{n-15/4}\le K_{1/4}$。由于 $z\ge2$，当 $n>15/4+\log K_{1/4}/\log2$ 时不可能成立。此论证不提供 ABC 的逆向蕴涵。
+\end{proof}
+
+\entry{020}{弱 Hall 型下界}
+\topicclass{条件推论}
+假设 ABC 猜想。对每个 $0<\eta<1/2$，存在 $C_\eta>0$，使所有互素正整数 $x,y$ 且 $d=|x^3-y^2|\ne0$ 满足
+\[
+d\ge C_\eta x^{1/2-\eta}.
+\]
+\begin{proof}
+三数 $x^3,y^2,d$ 两两互素，重新排列得到标准三元组，记 $M=\max(x^3,y^2)$。应用\topicref{001}得
+\[
+M\le K_\delta(xyd)^{1+\delta}
+\le K_\delta(M^{5/6}d)^{1+\delta}.
+\]
+故 $d\ge K_\delta^{-1/(1+\delta)}M^{1/(1+\delta)-5/6}$。取 $\delta=\eta/(3-\eta)$，则指数等于 $1/6-\eta/3>0$。再利用 $M\ge x^3$ 即得结论。本条限定互素情形，不宣称完整 Hall 猜想或反向等价。
+\end{proof}
+
+\entry{029}{Fermat--Catalan 型统一有限性}
+\topicclass{条件推论}
+假设\topicref{001}。固定 $0<\theta<1$。对于互素整数幂值 $X=x^p,Y=y^q,Z=z^r$，其中 $x,y,z\ge1$，$p,q,r\ge2$，$X+Y=Z$ 且 $1/p+1/q+1/r\le1-\theta$，幂值三元组只有有限多个。
+\begin{proof}
+有 $\rad(XYZ)\le xyz\le Z^{1-\theta}$。取 $\delta=\theta/[2(1-\theta)]$，\topicref{001}给出 $Z^{\theta/2}\le K_\delta$。故 $Z$ 有界；若底数为1，指数表示可无穷多，因此结论仅限幂值三元组。对固定双曲签名可取相应 $\theta$。
+\end{proof}
+
+\entry{045}{完整的 Fermat--Catalan 有限性}
+\topicclass{条件推论}
+假设\topicref{001}，则满足 $x^p+y^q=z^r$、幂值互素、$p,q,r\ge2$ 且 $1/p+1/q+1/r<1$ 的正整数幂值三元组只有有限多个。
+\begin{proof}
+将指数排序为 $2\le u\le v\le w$。若 $u\ge4$，倒数和至多 $3/4$；若 $u=3,v\ge4$，至多 $5/6$；若 $u=v=3$，则 $w\ge4$，至多 $11/12$。剩余情形均有 $u=2$。若 $v=2$，不可能满足严格小于1；若 $v=3$，则 $w\ge7$，至多 $41/42$；若 $v=4$，则 $w\ge5$，至多 $19/20$；若 $v\ge5$，至多 $9/10$。因此统一取\topicref{029}的 $\theta=1/42$，即得结论。因此不必预先指定倒数和与1之间的间隙。
+\end{proof}
+
+\entry{030}{高重数整数的加法有限性}
+\topicclass{条件推论}
+假设\topicref{001}。固定整数 $k\ge4$。若标准三元组中每个出现的素因子在其所属整数中的指数均至少为 $k$，则这样的三元组只有有限多个。
+\begin{proof}
+逐素数比较得 $\rad(abc)\le(abc)^{1/k}\le c^{3/k}$。取 $\delta>0$ 满足 $3(1+\delta)<k$，由\topicref{001}得到 $c^{1-3(1+\delta)/k}\le K_\delta$。$k=3$ 时此论证不产生正指数，不作同样断言。
+\end{proof}
+
+\entry{031}{互素高次幂之间的间隔}
+\topicclass{条件推论}
+假设\topicref{001}。固定整数 $p,q\ge2$ 且 $1/p+1/q<1$，令 $\lambda=1-1/p-1/q$。对互素正整数 $x,y$ 且 $d=|x^p-y^q|>0$，令 $M=\max(x^p,y^q)$。则对任意 $0<\eta<\lambda$，
+\[
+d\gg_{p,q,\eta}M^{\lambda-\eta}.
+\]
+\begin{proof}
+三数 $x^p,y^q,d$ 两两互素，最大项为 $M$。\topicref{001}给出 $M\le K_\delta(M^{1/p+1/q}d)^{1+\delta}$。取 $\delta=\eta/(1-\eta)$，移项得结论。特别地，$p=3,q=2$ 时恢复\topicref{020}的同族估计。
+\end{proof}
+
+\entry{055}{固定非零差的高次幂方程}
+\topicclass{条件推论}
+假设\topicref{001}。固定正整数 $A,B,k$，以及整数 $p,q\ge2$ 满足 $1/p+1/q<1$。则 $|Ax^p-By^q|=k$ 的正整数解有限。
+\begin{proof}
+令 $U=Ax^p,V=By^q,M=\max(U,V)$，$g=\gcd(U,V)$，则 $g\mid k$。三数 $U/g,V/g,k/g$ 可重新排列成标准三元组。应用\topicref{001}及 $\rad(UVk)\le \rad(ABk)xy$，得到 $M/g\ll_\delta M^{(1/p+1/q)(1+\delta)}$。选择 $\delta>0$ 使右侧指数小于1，再用 $g\le k$ 即得 $M$ 有界。因 $A,B$ 固定，$x,y$ 均有界。这里不要求 $x,y$ 互素，但固定差不可删除。
+\end{proof}
+
+\entry{080}{Pell 方程解的根基增长}
+\topicclass{条件推论}
+固定非平方正整数 $D>1$。若正整数 $x,y$ 满足 $x^2-Dy^2=1$，则 ABC 蕴含对任意 $\varepsilon>0$，
+\[
+\rad(xy)\gg_{D,\varepsilon}x^{2-\varepsilon}.
+\]
+\begin{proof}
+$(1,Dy^2,x^2)$ 为标准三元组，因 $x^2-Dy^2=1$，后两项互素。由\topicref{003}取 $\eta=\varepsilon/2$（先取 $0<\varepsilon<2$；其余参数由根基至少为1处理），得 $\rad(Dxy)\gg_\varepsilon x^{2-\varepsilon}$。固定 $D$ 后除去 $\rad(D)$ 即得结论。进一步由 $\rad(x)\le x,\ \rad(y)\le y<x$ 可得两者各自均 $\gg_{D,\varepsilon}x^{1-\varepsilon}$。本条不否定 Pell 方程解的无穷性，而是控制其解的重复素因子损失。
+\end{proof}
+
+\entry{088}{阶乘平移的根基渐近式}
+\topicclass{条件推论}
+假设\topicref{001}，固定非零整数 $k$。则
+\[
+\log\rad(n!+k)\sim\log(n!)\sim n\log n.
+\]
+\begin{proof}
+$\log\rad(n!)=\vartheta(n)=O(n)$ 由 Chebyshev 上界得到，而 Stirling 公式给出 $\log(n!)\sim n\log n$。应用\topicref{087}即得。对充分大的 $n$，被取根基的整数为正；早期可能出现的零值不纳入渐近式。
+\end{proof}
+
+\entry{089}{Brocard--Ramanujan 型阶乘完全幂方程}
+\topicclass{条件推论}
+假设\topicref{001}。对固定非零整数 $k$，方程 $n!+k=m^r$、$n,m\ge2,r\ge2$ 仅有有限多个正整数解。
+\begin{proof}
+若有 $n\to\infty$ 的解，则 $\rad(n!+k)=\rad(m)\le (n!+k)^{1/2}$，与\topicref{088}的根基对数比趋于1矛盾。故 $n$ 有界，$m\ge2$ 又使固定正值的指数和底数均有界。$k=1,r=2$ 为 Brocard--Ramanujan 方程；这里证明的是在 ABC 猜想成立的条件下的有限性，而不是精确列出全部解。参见 \cite{overholt} 的经典结果：Overholt 使用较弱的 Szpiro 型假设推出 $k=1,r=2$ 的有限性，并非无条件证明。
+\end{proof}
+
+\entry{091}{互素高重数整数之间的间隔}
+\topicclass{条件推论}
+称正整数 $u$ 为 $k$-满数，若 $p\mid u$ 总蕴含 $v_p(u)\ge k$。固定整数 $k\ge3$，假设\topicref{001}。对互素的不同 $k$-满数 $u,v$，记 $M=\max(u,v)$，则任意 $0<\eta<1-2/k$ 有
+\[
+|u-v|\gg_{k,\eta}M^{1-2/k-\eta}.
+\]
+\begin{proof}
+令 $d=|u-v|>0$。由 $\rad(uvd)\le(uv)^{1/k}d\le M^{2/k}d$，及\topicref{003}的根基下界 $M^{1-\eta}\ll_\eta\rad(uvd)$，移项即得。特别地，两连续的 $k$-满数只有有限多对，因为相邻整数天然互素。$k=2$ 时该论证不提供正指数的间隔下界。
+\end{proof}
+
+\entry{092}{不同重数门槛的混合加法有限性}
+\topicclass{条件推论}
+固定正整数 $k_1,k_2,k_3$，满足 $\sigma=1/k_1+1/k_2+1/k_3<1$。假设\topicref{001}，则标准三元组中 $a,b,c$ 分别为 $k_1,k_2,k_3$-满数的情形仅有有限多个。
+\begin{proof}
+逐素数估计给出 $R\le a^{1/k_1}b^{1/k_2}c^{1/k_3}\le c^\sigma$。选 $0<\eta<1-\sigma$ 应用\topicref{003}，得到 $c^{1-\eta-\sigma}\ll_\eta1$。故 $c$ 有界。此条包含\topicref{030}的相同重数门槛，并不要求三个整数分别为完全幂。
+\end{proof}
+
+\chapter{算术几何与高度理论}
+从三点除子出发，利用 Belyi 映射、Hurwitz 公式与高度理论建立曲线和射影直线上的截断计数；随后讨论固定标记点及整点高度。
+
+\entry{015}{射影直线三点除子}
+\topicclass{等价判据 · 几何高度}
+在 $\mathbb P^1_{\mathbb Q}$ 上取 $D=[0]+[1]+[\infty]$，标准高度为 $h$，截断计数按所有有限素数以 $\log p$ 加权。对于每个 $\eta>0$，有
+\[
+h_{K_{\mathbb P^1}+D}(P)\le N_D^{(1)}(P)+\eta h(P)+O_\eta(1)
+\]
+对 $P\in\mathbb P^1(\mathbb Q)\setminus D$ 成立。
+\forward 因 $\deg(K_{\mathbb P^1}+D)=1$，故该高度与 $h$ 相差有界函数。以最简坐标 $P=[m:n]$ 表示，三个点的模 $p$ 归约互异，截断计数恰为\topicref{008}的 $N(t)$。由\topicref{008}取参数 $\delta=\eta/(1-\eta)$（$0<\eta<1$），移项得到 $(1-\eta)h\le N_D^{(1)}+O_\eta(1)$。$\eta\ge1$ 时由 $h,N_D^{(1)}\ge0$ 直接成立。
+\backward 对给定 $\varepsilon>0$，取 $\eta=\varepsilon/(1+\varepsilon)$，将高度不等式移项并除以 $1-\eta$，得到\topicref{008}。仅讨论有理点、固定三点除子，不将一般 Vojta 猜想等同于此命题。
+
+\entry{021}{曲线上的截断高度不等式}
+\topicclass{等价判据 · 几何高度}
+对于每条定义于 $\mathbb Q$ 的光滑射影几何整曲线 $X$、每个约化有效除子 $D$（允许零除子）和每个正次数除子 $A$，以及任意 $\varepsilon>0$，对 $P\in X(\mathbb Q)\setminus D$ 有
+\[
+h_{K_X+D}(P)\le N_D^{(1)}(P)+\varepsilon h_A(P)+O_{X,D,A,\varepsilon}(1).
+\]
+截断计数在有限素数处按是否与除子相交计一次；固定模型的坏素数仅产生有界差。
+\forward 下面给出有理点情形的归约，与 van Frankenhuijsen 的截断型曲线高度定理 \cite{vf2007} 相对应。此证明以\topicref{015}及无条件的几何、高度定理为输入，不把待证的\topicref{021}或数域 ABC 当作前提。选择 $f:X\to\mathbb P^1$ 使 $D\subseteq D'=(f^{-1}\{0,1,\infty\})_{\rm red}$，且分歧仅在三点上方。Hurwitz 公式给出 $K_X+D'\sim f^*(\infty)$。在好素数处截断计数与拉回约化除子相匹配；将\topicref{015}应用于 $f(P)$，在好素数处 $N_{[0]+[1]+[\infty]}^{(1)}(f(P))=N_{D'}^{(1)}(P)$，高度函子性给出 $h(f(P))=h_{f^*[\infty]}(P)+O(1)$。令 $D_1=D'-D$，则 $N_{D'}^{(1)}\le N_D^{(1)}+N_{D_1}^{(1)}+O(1)$，且 $N_{D_1}^{(1)}\le h_{D_1}+O(1)$（有限位置未截断局部贡献支配截断贡献，固定模型和无穷位置的下界误差有界）。用高度加法性减去 $h_{D_1}$ 即得所需不等式。因 $A$ 正次数，存在固定 $t>0$ 使 $tA-f^*[\infty]$ 的高度有下界；取\topicref{015}的误差至多 $\varepsilon/t$。额外排除的有理点 $D'\setminus D$ 有限，各点高度与对 $D$ 的截断计数有限，故可吸收到常数。带有限标记点的 Belyi 存在性可参见 Surroca \cite{surroca} 第326页定理3；模型高度比较仍为外部定理。
+\backward 取 $X=\mathbb P^1,D=[0]+[1]+[\infty],A=[\infty]$，即\topicref{015}。
+
+\entry{025}{射影直线上任意约化除子}
+\topicclass{等价判据 · 几何高度}
+对所有 $\mathbb Q$ 上次数 $d\ge3$ 的约化有效除子 $D$，以及每个 $\varepsilon>0$，对 $P\in\mathbb P^1(\mathbb Q)\setminus\operatorname{supp}(D)$ 有
+\[
+(d-2)h(P)\le N_D^{(1)}(P)+\varepsilon h(P)+O_{D,\varepsilon}(1).
+\]
+\forward 取\topicref{021}中的 $X=\mathbb P^1,A=[\infty]$；$\deg(K_X+D)=d-2$，而射影直线同次数除子的高度相差有界函数。
+\backward 取三点除子即\topicref{015}。量词为所有这样的除子；不宣称固定任意高次数除子时也必能反推\topicref{001}。
+
+\entry{036}{三个任意固定有理标记点}
+\topicclass{等价判据 · 几何高度}
+固定三个互异有理点 $D=\{P_1,P_2,P_3\}\subset\mathbb P^1(\mathbb Q)$。对每个 $\varepsilon>0$，有
+\[
+h(P)\le(1+\varepsilon)N_D^{(1)}(P)+O_{D,\varepsilon}(1),
+\qquad P\notin D.
+\]
+\forward 存在 $\gamma\in\mathrm{PGL}_2(\mathbb Q)$ 将三点映到 $0,1,\infty$。固定有理线性分式变换使高度仅差 $O_\gamma(1)$；除分母、行列式以及标记点坏归约所涉及的有限素数外，归约为双射且保持相交，故截断计数只差有界量。应用\topicref{008}。
+\backward 对 $\gamma^{-1}$ 重复同样的高度与局部比较，将本式移回标准三点，得到\topicref{008}。与\topicref{025}不同，本条对每个固定的有理三点集合分别成立。
+
+\entry{063}{有理射影坐标的局部交叉乘积}
+\topicclass{等价判据 · 几何高度}
+固定三个互异的有理射影点 $Q_i=[u_i:v_i]$，选择本原整坐标。对于本原整坐标 $P=[x:y]$ 且 $P\ne Q_i$，设
+\[
+M=\max(|x|,|y|),\qquad L_i=u_i y-v_i x.
+\]
+则对任意 $\eta\in(0,1)$ 要求
+\[
+\rad(L_1L_2L_3)\gg_{Q_1,Q_2,Q_3,\eta} M^{1-\eta}
+\]
+与\topicref{001}等价。
+\forward 对每个素数，$P$ 与 $Q_i$ 的模 $p$ 归约相等当且仅当 $p\mid L_i$，故三点除子的截断计数为 $\log\rad(L_1L_2L_3)$。应用\topicref{036}，重新选择误差参数即可。
+\backward 同样的归约恒等式将本条转成\topicref{036}。即使标记点在有限个坏素数处发生碰撞，截断计数按其约化并集计算；采用分别计数的约定时差异至多为固定常数。
+
+\entry{064}{射影直线上的统一单位距离}
+\topicclass{等价判据 · 几何高度}
+固定互异 $Q_1,Q_2,Q_3\in\mathbb P^1(\mathbb Q)$。对任意有限素数集 $S$，若 $P$ 在所有 $p\notin S$ 处的归约均与三个标记点不同，且 $P\ne Q_i$，要求
+\[
+h(P)\le(1+\varepsilon)\sum_{p\in S}\log p+O_{Q_1,Q_2,Q_3,\varepsilon}(1)
+\]
+对任意 $\varepsilon>0$ 成立，则与\topicref{001}等价。
+\forward 由\topicref{036}及截断计数的定义直接得到，常数不依赖 $S$。
+\backward 对每个 $P$ 取 $S$ 为其与任一标记点归约相交的素数集合；该集合由\topicref{063}的非零交叉乘积给出，因而有限。所需不等式成为\topicref{036}。固定 $S$ 的单位方程有限性不足以推出这一统一定量形式。
+
+\entry{065}{有理映射值的截断计数}
+\topicclass{条件推论}
+设 $\psi=[F:G]$ 为定义于 $\mathbb Q$ 的次数 $d\ge1$ 的非恒定射影直线映射，$F,G$ 为无公共几何零点的同次整系数二元型。设 $D=(\psi^{-1}\{0,1,\infty\})_{\rm red}$，度数为 $r$。对每个 $\varepsilon>0$，以及满足 $\psi(P)\notin\{0,1,\infty\}$ 的有理点 $P$，ABC 蕴含
+\[
+(r-2)h(P)\le N_D^{(1)}(P)+\varepsilon h(P)+O_{\psi,\varepsilon}(1).
+\]
+\begin{proof}
+三个纤维的分歧贡献为 $3d-r$；Riemann--Hurwitz 给出 $3d-r\le2d-2$，所以 $r\ge d+2\ge3$。应用\topicref{025}即可。若 $\psi$ 仅在三点上方分歧，则 $r=d+2$，并得到 $d h(P)\le N_D^{(1)}(P)+\varepsilon h(P)+O(1)$。若有其他分歧点，则 $r>d+2$；仍可用 $d$ 代替 $r-2$ 得到较弱不等式，但不能宣称二者相等。本条是\topicref{025}的几何应用，不另计等价判据。
+\end{proof}
+
+\entry{083}{有理点在固定除子上的单一判据}
+\topicclass{等价判据 · 几何高度}
+固定 $\mathbb P^1_{\mathbb Q}$ 上约化有效除子 $D$，次数 $d\ge3$，其中至少包含三个互异有理点。仅对此 $D$ 要求
+\[
+(d-2)h(P)\le N_D^{(1)}(P)+\varepsilon h(P)+O_{D,\varepsilon}(1)
+\quad(P\notin D)
+\]
+对每个 $\varepsilon>0$ 成立，与\topicref{001}等价。
+\forward 由\topicref{025}取该除子。
+\backward 取其三个有理点组成的子除子 $D_0$，令 $D_1=D-D_0$。由局部截断计数的次可加性和有效除子的高度比较，$N_D^{(1)}\le N_{D_0}^{(1)}+N_{D_1}^{(1)}+O(1)\le N_{D_0}^{(1)}+(d-3)h(P)+O(1)$。移项得 $(1-\varepsilon)h(P)\le N_{D_0}^{(1)}+O(1)$。有限个被排除的有理点 $D_1$ 不在 $D_0$ 上，其高度和对 $D_0$ 的计数均有限，调整常数即可补入。对\topicref{036}的给定参数 $\delta>0$，取 $\varepsilon=\delta/(1+\delta)$，除以 $1-\varepsilon$ 得\topicref{036}，继而恢复\topicref{001}。这是\topicref{081}的射影高度对应形式，依赖同一固定三点归约。
+
+\entry{054}{曲线上的统一整点高度}
+\topicclass{条件推论}
+假设\topicref{001}。固定定义于 $\mathbb Q$ 的光滑射影曲线 $X$、约化有效除子 $D$、正次数除子 $A$，且 $\deg(K_X+D)>0$。固定一个在有限个坏素数外定义的模型及坏素数集 $S_0$。对任意有限素数集 $S$，若有理点 $P$ 在 $D$ 的支集之外且在 $S\cup S_0$ 外整，则满足
+\[
+h_A(P)\ll_{X,D,A}1+\sum_{p\in S}\log p
+\]
+（常数也允许依赖固定模型）。
+\begin{proof}
+取正数 $t<\deg(K_X+D)/\deg A$。有理除子高度的比较给出 $h_{K_X+D}\ge t h_A-C$（$C$ 为固定常数）：可取有理 $t$，清分母后的差除子具有正次数，因而丰沛，其高度有下界。对\topicref{021}选择 $\varepsilon=t/2$；整点的截断计数至多为 $\sum_{p\in S}\log p$ 加固定坏素数贡献。移项得结论。此处常数仅为存在性；有效性需有效 ABC 及有效归约。参见 Surroca \cite{surroca} 第325页定理1、式(1)：对负 Euler 特征的仿射曲线及次数1除子高度，其加法常数不依赖整点及 $S$，并在 ABC 常数有效时具有相应有效性。
+\end{proof}
+
+\entry{097}{Mordell 有限性的条件高度推导}
+\topicclass{条件推论}
+假设\topicref{001}。固定定义于 $\mathbb Q$ 的光滑射影几何整曲线 $X$，亏格 $g\ge2$。取\topicref{021}中的零除子 $D=0$ 与 $A=K_X$，可得有理点集合有限。
+\begin{proof}
+由于 $\deg K_X=2g-2>0$，其高度对应丰沛除子。\topicref{021}取 $\varepsilon=1/2$，并注意 $N_0^{(1)}=0$，得 $h_{K_X}(P)\le\tfrac12h_{K_X}(P)+O_X(1)$，故 $h_{K_X}(P)$ 有界。由 Northcott 有限性得到 $X(\mathbb Q)$ 有限。该有限性已有 Faltings 的无条件定理；此条展示ABC与曲线高度之间的推理，不把已知有限性误称为反向等价。常数是否有效需额外假设，见\topicref{024}。
+\end{proof}
+
+\chapter{多项式与二元型}
+先使用上一章的截断高度得到二元型判据，再展开固定二元型、完全幂、平方自由值和丢番图逼近等应用。
+
+\entry{016}{Granville--Langevin 二元型判据}
+\topicclass{等价判据 · 二元型}
+对每个无重因子齐次二元型 $F\in\mathbb Z[X,Y]$，次数 $d\ge3$，以及每个 $\varepsilon>0$，存在 $C_{F,\varepsilon}>0$，使
+\[
+\rad(F(x,y))\ge C_{F,\varepsilon}\max(|x|,|y|)^{d-2-\varepsilon}
+\]
+对 $\gcd(x,y)=1$ 且 $F(x,y)\ne0$ 成立。无重因子是指在复数域上分解时无重复线性因子。
+\forward Granville 与 Langevin 的等价性结果见 \cite{evertse} 第95页及习题6.5(i)（取 $\kappa=2+\varepsilon$），以及 Langevin \cite{langevin1999} 第94页第2节的二元型形式。下面由\topicref{021}、\topicref{025}给出统一的几何归约：令 $D_F$ 为 $F$ 在 $\mathbb P^1_{\mathbb Q}$ 上的约化零点除子，其次数为 $d$。在有限个固定坏素数以外，本原坐标 $[x:y]$ 的归约与 $D_F$ 相交当且仅当 $p\mid F(x,y)$；故 $N_{D_F}^{(1)}([x:y])=\log\rad(F(x,y))+O_F(1)$。又 $h([x:y])=\log\max(|x|,|y|)$。由\topicref{025}得 $(d-2-\varepsilon)h\le\log\rad(F(x,y))+O_{F,\varepsilon}(1)$，取指数即得。上述归约只使用前章的正向曲线高度理论，不以本条为前提。
+\backward 取 $F(X,Y)=XY(X+Y)$，$(x,y)=(a,b)$。由于 $\max(a,b)\ge c/2$，取 $0<\varepsilon<1$ 后得到\topicref{003}的根基下界。
+
+\entry{081}{含三个有理线性因子的固定二元型}
+\topicclass{等价判据 · 二元型}
+固定一个无重因子齐次整系数二元型 $F$，次数 $d\ge3$，且至少有三个互异的有理线性因子。则对互素整数对 $(x,y)$、$F(x,y)\ne0$，要求
+\[
+\rad(F(x,y))\gg_{F,\varepsilon}\max(|x|,|y|)^{d-2-\varepsilon}
+\]
+对每个 $\varepsilon>0$ 成立，与\topicref{001}等价。
+\forward 这是\topicref{016}对单个 $F$ 的应用。
+\backward 将 $F$ 在 $\mathbb Q[X,Y]$ 中写为 $L_1L_2L_3G$，其中 $L_i$ 为固定的本原整系数线性型，经清分母有 $mF=L_1L_2L_3G_0$，$m$ 为固定非零整数，$G_0$ 为次数 $d-3$ 的整系数型。令 $M=\max(|x|,|y|)$。当 $F(x,y)\ne0$ 时，$F(x,y)$ 的每个素因子均整除 $mF(x,y)$，故 $\rad(F(x,y))\le\rad(L_1L_2L_3)\,|G_0(x,y)|\ll_F \rad(L_1L_2L_3)M^{d-3}$，故 $\rad(L_1L_2L_3)\gg M^{1-\varepsilon}$。其余允许的点（不在三标记点上但 $G_0=0$）仅有有限个射影点，因坐标本原，吸收到常数中。应用\topicref{063}恢复\topicref{001}。这里三个有理线性因子是反向证明的明确充分条件，不主张任意单个二元型均有此性质。
+
+\entry{053}{统一的二元型单位值界}
+\topicclass{等价判据 · 二元型}
+对每个无重因子整系数齐次二元型 $F$（次数 $d\ge3$），每个 $0<\eta<d-2$，存在 $B_{F,\eta}$，使对所有有限素数集 $S$ 及所有互素整数对 $(x,y)$，若 $F(x,y)\ne0$ 且其素因子均属于 $S$，则
+\[
+(d-2-\eta)\log\max(|x|,|y|)\le\sum_{p\in S}\log p+B_{F,\eta}.
+\]
+\forward 取\topicref{016}的对数并用根基只包含 $S$ 中素数。
+\backward 对标准三元组取 $F=XY(X+Y)$、$(x,y)=(a,b)$，令 $S$ 恰为 $abc$ 的素因子集合。用 $c\le2\max(a,b)$，得到\topicref{003}。因此对所有 $F,S$ 的一致命题与\topicref{001}等价；固定 $S$ 的有限性不够。
+
+\entry{048}{两整数同次幂差的根基}
+\topicclass{等价判据 · 幂变换}
+固定 $k\ge2$。对所有互素正整数 $x>y$ 及每个 $\varepsilon>0$，要求
+\[
+\rad(xy(x^k-y^k))\gg_{k,\varepsilon} x^{k-\varepsilon}
+\]
+与\topicref{001}等价。
+\forward $(y^k,x^k-y^k,x^k)$ 为标准三元组，根基恰为式中根基。以\topicref{003}取误差 $\eta=\varepsilon/k$（先取 $0<\varepsilon<k$）即得。
+\backward 对标准三元组取 $x=c,y=b$。因 $x^k-y^k=aQ$，其中 $Q=\sum_{j=0}^{k-1}c^{k-1-j}b^j\le kc^{k-1}$，有 $\rad(xy(x^k-y^k))\le kRc^{k-1}$。与本条下界比较，得 $R\gg_{k,\varepsilon}c^{1-\varepsilon}$，即\topicref{003}。此归约与\topicref{011}共享幂变换。
+
+\entry{079}{四个线性因子的根基判据}
+\topicclass{等价判据 · 幂变换}
+对互素正整数 $x>y$ 及每个 $\varepsilon>0$，要求
+\[
+\rad(xy(x-y)(x+y))\gg_\varepsilon x^{2-\varepsilon}
+\]
+与\topicref{001}等价。
+\forward 将\topicref{048}取 $k=2$，因 $x^2-y^2=(x-y)(x+y)$ 即得。
+\backward 取 $x=c,y=b$，根基至多为 $R(c+b)\le2Rc$，与本条下界比较得到\topicref{003}。此为\topicref{048}的特例，
+
+\entry{082}{固定奇次幂和的根基}
+\topicclass{等价判据 · 幂变换}
+固定奇整数 $k\ge3$。对所有互素正整数 $x,y$，要求
+\[
+\rad(xy(x^k+y^k))\gg_{k,\varepsilon}\max(x,y)^{k-\varepsilon}
+\]
+对每个 $\varepsilon>0$ 成立，与\topicref{001}等价。
+\forward 对标准三元组 $(x^k,y^k,x^k+y^k)$ 应用\topicref{003}，选择 $\eta=\varepsilon/k$（小误差情形）。
+\backward 对标准三元组取 $(x,y)=(a,b)$。因 $k$ 为奇数，$a^k+b^k=cQ$，其中 $Q$ 为次数 $k-1$ 的整系数型，$0<Q\ll_k c^{k-1}$。故 $\rad(xy(x^k+y^k))\ll_k Rc^{k-1}$；而 $\max(a,b)\ge c/2$。比较两界即得\topicref{003}。此条与\topicref{081}、\topicref{048}属于相关的二元型及幂变换族；偶次幂没有这里的 $X+Y$ 因子，不能直接照搬反向证明。
+
+\entry{026}{整系数多项式值的根基下界}
+\topicclass{条件推论}
+假设\topicref{001}。设 $F\in\mathbb Z[X]$ 次数 $d\ge2$ 且无重根。则对每个 $\varepsilon>0$，有
+\[
+\rad(F(m))\gg_{F,\varepsilon}|m|^{d-1-\varepsilon}
+\quad (m\in\mathbb Z,\ |m|\ge1,\ F(m)\ne0).
+\]
+\begin{proof}
+取齐次化 $G(X,Y)=Y^{d+1}F(X/Y)$。它是次数 $d+1$ 的无重因子二元型：齐次化本身在无穷远不消失，故额外的 $Y$ 不是重复因子。对 $(m,1)$ 应用\topicref{016}即得。深层输入是 Granville--Langevin 定理。
+\end{proof}
+
+\entry{027}{连续整数积的根基}
+\topicclass{条件推论}
+假设\topicref{001}。对固定整数 $\ell\ge2$ 及 $\varepsilon>0$，有
+\[
+\rad\!\left(\prod_{j=0}^{\ell-1}(m+j)\right)
+\gg_{\ell,\varepsilon}m^{\ell-1-\varepsilon},\qquad m\ge1 .
+\]
+\begin{proof}
+多项式 $\prod_{j=0}^{\ell-1}(X+j)$ 有 $\ell$ 个互异根，直接应用\topicref{026}。
+\end{proof}
+
+\entry{028}{多项式值中恰出现一次的素因子}
+\topicclass{条件推论}
+假设\topicref{001}。对非零整数 $N$ 记 $s_1(N)=\prod_{v_p(N)=1}p$。对于\topicref{026}中的多项式且 $d\ge3$，在 $m\in\mathbb Z,\ |m|\ge1,\ F(m)\ne0$ 时有
+\[
+s_1(F(m))\gg_{F,\varepsilon}|m|^{d-2-\varepsilon}.
+\]
+\begin{proof}
+逐素数比较得到 $\rad(N)^2\le s_1(N)|N|$。将\topicref{026}的误差取 $\varepsilon/2$，再用 $|F(m)|\ll_F |m|^d$ 即得。这控制的是指数恰为1的素因子积，不是最大平方自由因子或平方自由核（指数为奇数的素因子积）。
+\end{proof}
+
+\entry{034}{无重根多项式的完全幂值}
+\topicclass{条件推论}
+假设\topicref{001}。设 $F\in\mathbb Z[X]$ 无重根，次数 $d\ge3$。则满足 $F(m)=y^k$、$|y|\ge2,k\ge2$ 的整数 $m$ 只有有限多个。
+\begin{proof}
+若存在这种表示，$\rad(F(m))=\rad(y)\le |F(m)|^{1/2}\ll_F |m|^{d/2}$。另一方面\topicref{026}给出指数 $d-1-\varepsilon$ 的下界。选择 $0<\varepsilon<d/2-1$，即得 $|m|$ 有界。每个固定非零幂值且 $|y|\ge2$ 的指数也有界。此为条件证明，不排斥某些特殊情形已有无条件结论。
+\end{proof}
+
+\entry{046}{无重根多项式的强力数值}
+\topicclass{条件推论}
+称非零整数 $n$ 为强力数值，若每个 $p\mid n$ 均有 $v_p(n)\ge2$。假设\topicref{001}，次数 $d\ge3$ 且无重根的 $F\in\mathbb Z[X]$ 只有有限多个整数自变量 $m$ 使 $F(m)\ne0$ 为强力数值。
+\begin{proof}
+强力数值满足 $\rad(F(m))\le |F(m)|^{1/2}$。\topicref{026}给出 $\rad(F(m))\gg |m|^{d-1-\varepsilon}$，对 $|m|\ge1$ 取 $0<\varepsilon<d/2-1$ 比较指数即可；$m=0$ 至多增加一个自变量。这比\topicref{034}的完全幂值条件宽，因为不同素数的指数可不同。
+\end{proof}
+
+\entry{047}{多项式值的最大平方因子}
+\topicclass{条件推论}
+假设\topicref{001}，设 $F$ 如\topicref{026}，且 $F(m)\ne0$。令 $T(m)$ 为满足 $T(m)^2\mid F(m)$ 的最大正整数，则对任意 $\varepsilon>0$，
+\[
+T(m)\ll_{F,\varepsilon}|m|^{1+\varepsilon}\quad (|m|\ge1).
+\]
+\begin{proof}
+逐素数有 $\lfloor v_p(n)/2\rfloor\le v_p(n)-1$（$v_p(n)\ge1$），故 $T(m)\le |F(m)|/\rad(F(m))$。以\topicref{026}的下界除 $|F(m)|\ll_F |m|^d$ 即得。这里 $T$ 是平方因子的平方根，不是平方因子本身。
+\end{proof}
+
+\entry{050}{平方自由多项式值的自然密度}
+\topicclass{条件推论}
+假设\topicref{001}。设 $F\in\mathbb Z[X]$ 非常数、无重根，且不存在素数 $p$ 使 $p^2$ 整除所有整数值。记 $\rho_F(p^2)$ 为模 $p^2$ 的根数。则
+\[
+\lim_{X\to\infty}\frac{\#\{1\le m\le X:F(m)\ne0,\ |F(m)|\text{ 平方自由}\}}{X}
+=\prod_p(1-\rho_F(p^2)/p^2)>0.
+\]
+\begin{proof}
+这是 Granville \cite{granville1998} 第992页定理1的相应情形。其一般版本先取所有整数值的固定公因子 $B$，再除以使 $B/B'$ 平方自由的最小因子 $B'$；本条假设无固定平方因子，故 $B'=1$。对有限素数集合筛去 $p^2\mid F(m)$，中国剩余定理给出有限乘积密度。除有限个坏素数外，由 Hensel 引理 $\rho_F(p^2)\le\deg F$，故乘积收敛且因无固定平方因子而为正。关键的无限筛尾误差控制来自该文的 ABC 条件论证；仅凭有限乘积收敛不能推出密度公式。密度公式的成立依赖该条件筛法定理。
+\end{proof}
+
+\entry{051}{代数无理数的 Roth 型逼近}
+\topicclass{条件推论}
+假设\topicref{001}。若 $\alpha$ 是实代数无理数，则对任意 $\varepsilon>0$，
+\[
+|\alpha-x/y|\gg_{\alpha,\varepsilon} y^{-2-\varepsilon}
+\]
+对互素整数 $x,y$、$y\ge1$ 成立。
+\begin{proof}
+若 $\alpha$ 次数为2，取整系数最小多项式 $f$ 及齐次化 $F(X,Y)=Y^2 f(X/Y)$。因 $F(x,y)$ 为非零整数，$1\le|F(x,y)|$；在 $|x/y-\alpha|\le1$ 时，均值定理给出 $|F(x,y)|\le C_\alpha y^2|x/y-\alpha|$，故距离至少为 $C_\alpha^{-1}y^{-2}$。其余距离大于1，直接纳入常数。若次数 $d\ge3$，令 $F(X,Y)$ 为其最小多项式的整系数齐次化。由\topicref{016}及 $|F(x,y)|\ge\rad(F(x,y))$ 得 $|F(x,y)|\gg y^{d-2-\varepsilon}$；在 $|x/y-\alpha|\le1$ 时，多项式均值定理给出 $|F(x,y)|\ll_\alpha y^d|\alpha-x/y|$。两式合并。其余分数的距离超过1，易于纳入常数。Roth 定理已有无条件证明；本条展示 ABC 的条件推导，不提供反向蕴涵。
+\end{proof}
+
+\entry{052}{Thue 不等式的有限性}
+\topicclass{条件推论}
+假设\topicref{001}。对不可约整系数齐次二元型 $F$、次数 $d\ge3$ 及固定 $M>0$，互素整数解 $0<|F(x,y)|\le M$ 只有有限多个。
+\begin{proof}
+在\topicref{016}中取 $0<\varepsilon<d-2$。因 $M\ge|F(x,y)|\ge\rad(F(x,y))$，得到 $\max(|x|,|y|)^{d-2-\varepsilon}\ll_{F,\varepsilon} M$，所以有限。Thue 不等式已有无条件理论；若要由此计算有效高度界，须另有有效的\topicref{016}常数。
+\end{proof}
+
+\entry{084}{实与有限素数处的同步逼近}
+\topicclass{条件推论}
+假设\topicref{001}。设 $f\in\mathbb Z[X]$ 为不可约多项式，次数 $d\ge3$。固定实根 $\alpha_\infty$ 与有限素数集合 $S$，对每个 $p\in S$ 固定一个根 $\alpha_p\in\mathbb Z_p$。对本原整数对 $x,y$、$y>0$，满足 $|x/y-\alpha_\infty|\le1$、$|x/y-\alpha_p|_p\le1$ 时，有
+\[
+|x/y-\alpha_\infty|\prod_{p\in S}|x/y-\alpha_p|_p
+\gg_{f,S,\varepsilon} M^{-2-\varepsilon},\qquad M=\max(|x|,y).
+\]
+\begin{proof}
+令 $F(X,Y)=Y^d f(X/Y)$。在实处由均值定理 $|F(x,y)|\ll_f M^d|x/y-\alpha_\infty|$。对 $p\in S$，本原性及 $x/y\in\mathbb Z_p$ 给出 $p\nmid y$；多项式差分恒等式在 $\mathbb Z_p$ 中给出 $|F(x,y)|_p\le|x/y-\alpha_p|_p$。令非零整数 $N=F(x,y)$，按 $|p|_p=p^{-1}$ 归一化，有 $|N|\prod_{p\in S}|N|_p=\prod_{p\notin S}p^{v_p(N)}\ge\rad(N)/\prod_{p\in S}p$。实处与各有限处估计相乘即给出 $M^d|x/y-\alpha_\infty|\prod_{p\in S}|x/y-\alpha_p|_p\gg_{f,S}\rad(N)$。最后由\topicref{016}下界得到结论。本条是条件的有限位置同步估计，不宣称替代一般的 Ridout 定理或子空间定理。
+\end{proof}
+
+\entry{085}{高次数二元型的完全幂值}
+\topicclass{条件推论}
+假设\topicref{001}。固定无重因子整系数齐次二元型 $F$，次数 $d\ge5$。本原整数对 $(x,y)$ 满足 $F(x,y)=z^k$、$|z|\ge2,k\ge2$ 的情形只有有限多个（包括指数）。
+\begin{proof}
+记 $M=\max(|x|,|y|)$。有 $\rad(F(x,y))\le|F(x,y)|^{1/2}\ll_F M^{d/2}$。由\topicref{016}取 $0<\varepsilon<d/2-2$，则 $M^{d-2-\varepsilon}\ll_{F,\varepsilon}M^{d/2}$，故 $M$ 有界。对固定的非零幂值，$|z|\ge2$ 又使 $k$ 有界。这是\topicref{034}的一般齐次版本，次数门槛来自两个高度指数之差。
+\end{proof}
+
+\entry{086}{二次扭曲参数的高度控制}
+\topicclass{条件推论}
+假设\topicref{001}。固定无重因子整系数齐次二元型 $F$，次数 $d\ge5$。对本原 $(x,y)$ 及 $F(x,y)\ne0$，写 $F(x,y)=D z^2$，其中 $D$ 是带符号平方自由整数、$z\in\mathbb Z\setminus\{0\}$。则对每个 $\varepsilon>0$，
+\[
+|D|\gg_{F,\varepsilon}M^{d-4-\varepsilon},\qquad M=\max(|x|,|y|).
+\]
+\begin{proof}
+由于 $\rad(F)\le|D z|=\sqrt{|D F|}$，而 $|F(x,y)|\ll_F M^d$，\topicref{016}取参数 $\varepsilon/2$ 并平方即得。特别地，固定 $D$ 或 $|D|$ 有界时，本原点的高度有界。这里 $D$ 是指数奇偶性决定的平方自由核，不是 $\rad(F)$。
+\end{proof}
+
+\entry{090}{阶乘等于整系数多项式值}
+\topicclass{条件推论}
+假设\topicref{001}。固定任意次数 $d\ge2$ 的 $F\in\mathbb Z[X]$（允许重根），则 $F(m)=n!$ 的整数 $m$ 与正整数 $n$ 仅有有限多组。
+\begin{proof}
+这是 Luca \cite{luca} 第270页命题1的结论。将 $F$ 写为 $A\prod_{i=1}^{r}f_i^{e_i}$，其中 $A\ne0$ 为整数，$f_i$ 为互异的本原不可约整系数因子。令 $G=\prod_i f_i$，次数 $D=\deg G$。
+
+若 $D\ge2$，则 $G$ 无重根。假设存在 $n\to\infty$ 的解，则 $|m|\to\infty$ 且 $\log(n!)=d\log|m|+O_F(1)$。由 $\rad(G(m))\mid\rad(F(m))$ 及\topicref{026}（取 $\varepsilon=(D-1)/2$），有
+\[
+\log\rad(n!)\ge(D-1-\varepsilon)\log|m|-O_{F,\varepsilon}(1)
+\gg_F n\log n.
+\]
+但 $\log\rad(n!)=\vartheta(n)=O(n)$，矛盾。
+
+若 $D=1$，则 $F(X)=A(uX+v)^d$，$u,v\in\mathbb Z$ 且 $u\ne0$。由 Bertrand 定理，对充分大的 $n$ 存在素数 $n/2<p\le n$ 且 $p\nmid A$。于是 $v_p(n!)=1$，而 $v_p(F(m))=d\,v_p(um+v)$ 为 $d$ 的倍数，矛盾。此分支无条件成立。故两种情形中 $n$ 均有界，每个固定阶乘值的多项式方程仅有有限多个整数根。
+\end{proof}
+
+\chapter{椭圆曲线与 Szpiro 猜想}
+先建立 Frey 曲线的无条件局部估计，再讨论修正 Szpiro、原始 Szpiro、模度数及椭圆曲线整点；各版本的指数与逻辑关系不可混同。
+
+\entry{039}{仅在 Frey 曲线族上的修正 Szpiro}
+\topicclass{等价判据 · 椭圆曲线}
+仅对标准三元组对应的 Frey 曲线 $E_{a,b}:y^2=x(x-a)(x+b)$，要求每个 $\varepsilon>0$ 有 $\max(|c_{4,\min}|^3,|c_{6,\min}|^2)\ll_\varepsilon N_E^{6+\varepsilon}$，即与\topicref{001}等价。这里的导子界是\topicref{018}的曲线族限制。
+\paragraph{无条件局部引理。} 原方程有
+\[
+c_4=16(a^2+ab+b^2),\qquad \Delta=16a^2b^2c^2.
+\]
+对奇素数 $p\mid abc$，互素性给出 $p\nmid c_4$，故模型局部极小且为乘法约化，导子指数为1；其余奇素数为良好约化。因 $a^2+ab+b^2$ 为奇数，$v_2(c_4)=4$，极小化时只能至多缩放一次2（不变量按四次幂缩放）。因此 $|c_{4,\min}|\ge a^2+ab+b^2\ge3c^2/4$，且 $R/2\le N_E\le 2^8R$，其中2处的导子指数上界8是标准局部约化结果 \cite{silverman2}。又 $c_6$ 是次数3的固定齐次多项式，极小化只会缩小其绝对值。因此 $\max(|c_{4,\min}|^3,|c_{6,\min}|^2)\ll c^6$。以上局部引理不以任何 ABC 或 Szpiro 猜想为假设。
+\forward 使用局部引理 $N_E\gg R$ 及不变量上界，对\topicref{001}取误差 $\varepsilon/6$ 并取六次幂，即得所需导子界。
+\backward 只假定本条的 Frey 曲线族导子界，由局部引理得 $c^6\ll_\delta R^{6+\delta}$；取 $\delta=6\varepsilon$ 并开六次方即得\topicref{001}。不使用\topicref{018}的全体曲线结论。
+
+\entry{018}{修正 Szpiro 猜想}
+\topicclass{等价判据 · 椭圆曲线}
+设 $E/\mathbb Q$ 为椭圆曲线，$N_E$ 为导子，$c_4(E),c_6(E)$ 为整体极小整 Weierstrass 模型的不变量。对每个 $\varepsilon>0$，存在一致常数 $C_\varepsilon$，使
+\[
+\max(|c_4(E)|^3,|c_6(E)|^2)
+\le C_\varepsilon N_E^{6+\varepsilon}.
+\]
+\forward 参照 Oesterlé \cite{oesterle} 第169--170页猜想3、4、4'及式(17?)的归约。先假设 $c_4c_6\ne0$，令
+\[
+H_E=\max(|c_4|^3,|c_6|^2),\quad
+g=\gcd(c_4^3,c_6^2),\quad
+Q=\rad(c_4^3c_6^2\,1728\Delta/g^3).
+\]
+恒等式 $c_4^3-c_6^2=1728\Delta$ 保证除以 $g$ 的三项为本原零和三元组。应用\topicref{007}给出 $H_E/g\le K_\delta Q^{1+\delta}$。
+
+下面补写所需的局部估计 $gQ\ll |c_4c_6|N_E$。设 $p\ge5$，$u=v_p(c_4)$，$v=v_p(c_6)$，$m=\min(3u,2v)$，$f_p=v_p(N_E)$。若 $m>0$，则 $p\mid\Delta$ 且 $p\mid c_4$，为加性约化，$f_p=2$。整体极小性保证 $m<12$：否则短 Weierstrass 模型的系数 $-c_4/48,-c_6/864$ 可分别除以 $p^4,p^6$，降低判别式赋值12。于是 $u+v+2-m\ge2-m/6>0$，且左侧为整数，故 $m+v_p(Q)\le u+v+f_p$。若 $m=0$，$p\mid Q$ 则至少整除 $c_4,c_6,\Delta$ 之一，前两者贡献 $u+v\ge1$，最后一种坏约化贡献 $f_p\ge1$，故同一估计成立。
+
+在 $p=2,3$，若同时 $u\ge8,v\ge12$，则有理短模型 $y^2=x^3-27c_4x-54c_6$ 的判别式为 $6^{12}\Delta$；再以 $p^2$ 缩放可得 $p$ 整模型，判别式赋值比原极小模型低12，矛盾。因此 $m\le23$，两素数对 $gQ$ 至多贡献固定因子 $6^{24}$。这里使用局部极小性及标准约化分类 \cite{silverman2}，不重证 Tate 算法。
+
+综上 $Q\ll H_E^{5/6}N_E/g$，从而
+\[
+H_E^{(1-5\delta)/6}\ll_\delta N_E^{1+\delta}g^{-\delta}
+\le N_E^{1+\delta}.
+\]
+取 $\delta=\varepsilon/(36+5\varepsilon)$，即有 $6(1+\delta)/(1-5\delta)=6+\varepsilon$。若 $c_4=0$ 或 $c_6=0$，非零不变量在 $p\ge5$ 的赋值分别至多为5（$c_6$）或3（$c_4$），否则仍可缩放；其正赋值对应加性约化，故 $H_E$ 的相应指数至多10或9，均不超过 $6f_p=12$。在2、3处沿上述短模型缩放论证，非零不变量赋值分别至多11或7。因此该特殊情形无条件满足 $H_E\ll N_E^6$。
+\backward 假定本条的全体曲线导子界，对\topicref{039}所定义的 Frey 曲线施加该界。只使用\topicref{039}中无条件的局部估计，即 $c_{4,\min}\ge3c^2/4$ 及 $N_E\le 2^8R$，不预设\topicref{039}的猜想性结论。于是 $c^6\ll_\delta R^{6+\delta}$，取 $\delta=6\varepsilon$ 并开六次方，即得\topicref{001}。原始 Szpiro 仅控制 $|\Delta_E|$，不能与本条混用。
+
+\entry{040}{原始 Szpiro 与弱 ABC 界}
+\topicclass{相关猜想与弱界}
+原始 Szpiro 猜想要求对所有 $E/\mathbb Q$ 有 $|\Delta_{E,\min}|\ll_\delta N_E^{6+\delta}$。由\topicref{018}及恒等式 $1728\Delta=c_4^3-c_6^2$，经典 ABC 蕴含原始 Szpiro。反过来，原始 Szpiro 至少给出弱界
+\[
+c\ll_\varepsilon R^{3/2+\varepsilon}.
+\]
+\begin{proof}
+沿\topicref{039}的 Frey 曲线极小化估计，$|\Delta_{E,\min}|\ge2^{-8}(abc)^2$。又 $ab\ge c-1\ge c/2$，故 $|\Delta_{E,\min}|\gg c^4$。结合 $N_E\ll R$，有 $c^4\ll_\delta R^{6+\delta}$，令 $\delta=4\varepsilon$ 即得。这里仅给出这一路径的弱反向界。Oesterlé \cite{oesterle} 第169页在猜想3后还记载了原始 Szpiro 推出指数 $6/5+\varepsilon$ 的较强弱 ABC 界；Stein \cite{stein} 第2节亦有该关系的说明。该较强估计来自所引文献；原始 Szpiro 与经典 ABC 的严格等价性不由上述论证得到。
+\end{proof}
+
+\entry{041}{椭圆曲线的 \texorpdfstring{$j$}{j} 不变量高度}
+\topicclass{等价判据 · 椭圆曲线}
+对所有 $E/\mathbb Q$，每个 $\varepsilon>0$，要求
+\[
+h(j(E))\le (6+\varepsilon)\log N_E+O_\varepsilon(1),
+\]
+与\topicref{001}等价。约定 $h(0)=0$。
+\forward 由\topicref{018}与 $j=c_4^3/\Delta$、$1728\Delta=c_4^3-c_6^2$，约分只会降低分子分母的最大绝对值，故 $h(j)\le\log\max(|c_4|^3,|\Delta|)$，应用\topicref{018}即可。
+\backward 取\topicref{039}的 Frey 曲线。对奇素数 $p\mid\Delta$ 有 $p\nmid c_4$，且 $v_2(c_4)=4$；故原模型中 $\gcd(c_4^3,\Delta)\le2^{12}$。约分后的分子至少为 $(a^2+ab+b^2)^3\ge(3/4)^3c^6$。于是 $h(j)\ge6\log c+3\log(3/4)$。由\topicref{039}的 $N_E\ll R$ 和本条不等式，取参数 $6\varepsilon$ 即得\topicref{001}。$j$ 对模型变换不变，故无需在此处重复极小化。
+
+\entry{042}{Frey 曲线的有理参数高度}
+\topicclass{等价判据 · 椭圆曲线}
+仅要求\topicref{041}对 Frey 曲线族成立，也等价于\topicref{001}。
+\forward 取\topicref{041}的子族。
+\backward 设 $t=a/c$，则
+\[
+j(E_{a,b})=256\frac{(1-t+t^2)^3}{t^2(1-t)^2}.
+\]
+该有理映射在射影直线上次数为6，分子分母的齐次化无公共零点，故高度满足 $h(j)=6h(t)+O(1)$；此处只需要无条件的约分估计：原模型的 $\gcd(c_4^3,\Delta)\le2^{12}$，故 $h(j)\ge6\log c+3\log(3/4)$，其推导见\topicref{041}反向段落但不使用\topicref{041}的猜想性高度上界。结合\topicref{039}的无条件导子比较及本条假设恢复\topicref{001}。这是\topicref{041}在单参数曲线族上的等价归约，并非新的独立深层猜想。
+
+\entry{043}{极小不变量的加权高度}
+\topicclass{等价判据 · 椭圆曲线}
+定义
+\[
+H_W(E)=\max(1,|c_4(E)|^{1/2},|c_6(E)|^{1/3})
+\]
+（取整体极小整模型）。对任意 $\varepsilon>0$ 有 $H_W(E)\ll_\varepsilon N_E^{1+\varepsilon}$，与\topicref{001}等价。
+\forward $H_W^6=\max(1,|c_4|^3,|c_6|^2)$；在\topicref{018}中取误差 $6\varepsilon$ 后开六次方。
+\backward 对给定\topicref{018}的误差 $\delta>0$，在本条取 $\varepsilon=\delta/6$ 后取六次幂。此为修正 Szpiro 的同族归一化；不能用判别式高度单独替换。
+
+\entry{044}{模度数与 Faltings 高度的研究边界}
+\topicclass{相关猜想}
+设 $E/\mathbb Q$ 为最优模椭圆曲线，$d_E$ 为从 $X_0(N_E)$ 到 $E$ 的最优模参数化次数。Pasten \cite{pasten} 作者稿第16页猜想3.2要求存在统一的常数，使
+\[
+\log d_E\ll\log N_E .
+\]
+这是一致多项式增长界，并不指定指数为 $2+\varepsilon$。令 $c_f$ 为关联模形式的 Manin 常数，Frey 的版本控制 $\log(d_E/c_f^2)$。该作者稿第16页式(5)、(6)将模度数、Manin 常数、Petersson 范数与 Faltings 高度联系起来；注3.3说明含 Manin 常数的版本与该文猜想3.1（高度的对数导子界）有已知等价关系，并指出当加性约化仅限固定有限素数集时可借该文推论10.2控制 Manin 常数。这里讨论的是这些对数数量级版本，不能把它们直接替换为经典 ABC的精确 $1+\varepsilon$ 指数。此条讨论相关猜想与文献边界，不计入经典 ABC严格等价判据。
+
+\entry{098}{椭圆曲线整点的直接根基论证}
+\topicclass{条件推论}
+假设\topicref{001}。固定 $A,B\in\mathbb Z$，$4A^3+27B^2\ne0$，则方程 $y^2=x^3+Ax+B$ 的整数解有限。
+\begin{proof}
+三次多项式 $F(X)=X^3+AX+B$ 无重根。对 $y\ne0$，$\rad(F(x))=\rad(y)\le|y|\ll_{A,B}|x|^{3/2}$（$|x|\ge1$）。另一方面\topicref{026}取 $0<\varepsilon<1/2$，给出 $\rad(F(x))\gg |x|^{2-\varepsilon}$，故 $|x|$ 有界。$y=0$ 或 $x=0$ 仅贡献有限解。此条是\topicref{034}在椭圆曲线上的显式应用；整点有限性本身已有 Siegel 定理。
+\end{proof}
+
+\chapter{算术动力系统}
+围绕非例外目标点、动态非分歧条件及整数轨道的根基增长展开；引述条件定理时保留其完整假设。
+
+\entry{066}{迭代序列的原始素因子}
+\topicclass{条件推论}
+设 $\varphi\in\mathbb Q(x)$，次数 $d>1$，$\alpha\in\mathbb Q$ 的轨道为无限集，所有正次迭代 $\varphi^n(\alpha)$ 有限且非零。若目标点0不是 $\varphi$ 的例外点，即其在 $\overline{\mathbb Q}$ 上的全反向轨道 $\bigcup_{i\ge0}\varphi^{-i}(0)$ 为无限集，则在\topicref{001}成立的条件下，除有限多个 $n$ 外，存在素数 $p$ 满足
+\[
+v_p(\varphi^n(\alpha))>0,\qquad
+v_p(\varphi^m(\alpha))\le0\ (1\le m<n).
+\]
+这是 Gratton--Nguyen--Tucker \cite{gnt} 定理1.1在有理数域中的特例。对有理点，Northcott 有限性使无限轨道等价于正的动力学典范高度。2013年期刊版本定理1.1（见期刊文本转录第2页，正式页码1195）要求目标点非例外且不在正次前向轨道中。须区分 arXiv:1208.2989v1（2012年8月14日）第1页定理1.1，其较早表述仅排除单项式；该条件不能作为本书的引用依据。仅排除 $cx^{\pm d}$ 不足以替代非例外条件：取 $\varphi(x)=x^2/(x^2+1)$、$\alpha=1$，则 $\varphi^{-1}(0)=\{0\}$，而 $\varphi^n(1)=1/q_n$，其中 $q_0=1,q_{n+1}=q_n^2+1$。轨道无限且有限非零，但对所有素数 $p$ 都有 $v_p(1/q_n)\le0$，因而不存在所述原始素因子。原定理证明使用截断高度与旧素因子贡献控制（第3--5节）；该定理在此作为单向条件蕴涵使用。
+
+\entry{067}{重数恰为一的原始素因子}
+\topicclass{条件推论}
+在\topicref{066}的有理点、无限轨道及正次迭代有限非零的假设下，要求存在无穷多个不同的几何点 $\gamma$，使得某次迭代 $\varphi^i(\gamma)=0$ 且该迭代在 $\gamma$ 的分歧指数为1。则 ABC 蕴含除有限多个 $n$ 外，存在素数 $p$ 使
+\[
+v_p(\varphi^n(\alpha))=1,\qquad
+v_p(\varphi^m(\alpha))\le0\ (1\le m<n).
+\]
+这是 \cite{gnt} 定理1.2在 $\mathbb Q$ 上的特例。这里的动态非分歧条件意味着0非例外，且描述整个反向轨道的非分歧点，而不是简单假设 $\varphi'(0)\ne0$。2013年期刊版本定理1.2及注5.5（对应2012年预印本第2页定理1.2及注5.4）说明这一条件不能删除。例如 $\varphi(x)=(x-1)^2$ 的有限非零迭代值是有理数的平方，其每个正赋值都是偶数，故不能无条件删除该限制。
+
+\entry{068}{整数多项式轨道的根基增长}
+\topicclass{条件推论}
+设 $\varphi\in\mathbb Z[X]$，次数 $d\ge2$，无重根，且整数轨道 $x_n=\varphi^n(x_0)$ 满足 $|x_n|\to\infty$。假设\topicref{001}，则对任意 $0<\eta<1$，有
+\[
+\rad(x_n)\gg_{\varphi,\eta}|x_n|^{1-1/d-\eta}
+\quad(n\text{充分大}).
+\]
+\begin{proof}
+由\topicref{026}，$\rad(x_n)\gg |x_{n-1}|^{d-1-d\eta}$。先取 $0<\eta<(d-1)/d$，用 $|x_n|\ll_\varphi |x_{n-1}|^d$ 代入得到结论；较大 $\eta$ 时因 $\rad(x_n)\ge1$ 自动成立。仅当多项式无重根时直接使用\topicref{026}；本条不保证素因子的原始性。
+\end{proof}
+
+\entry{069}{轨道相邻项差的根基}
+\topicclass{条件推论}
+若 $\varphi\in\mathbb Z[X]$ 次数 $d\ge2$，且 $\varphi(X)-X$ 无重根，整数轨道 $|x_n|\to\infty$，则 ABC 蕴含
+\[
+\rad(x_{n+1}-x_n)\gg_{\varphi,\varepsilon}|x_n|^{d-1-\varepsilon}
+\]
+对每个 $\varepsilon>0$ 和充分大的 $n$ 成立。
+\begin{proof}
+将\topicref{026}应用于固定多项式 $F(X)=\varphi(X)-X$。因 $F$ 次数为 $d$ 且无重根，满足定理的全部条件；轨道逃逸保证最终不落在有限零点集合中。此条不涵盖一般的任意两项差，也不宣称其原始素因子结论。
+\end{proof}
+
+\entry{070}{二次多项式临界轨道的简单原始素因子}
+\topicclass{条件推论}
+设 $x_0=0$ 且 $x_{n+1}=x_n^2+1$。假设\topicref{001}，则充分大的 $n$ 存在素数 $p$ 恰以一次整除 $x_n$，且不整除任何 $x_m$（$1\le m<n$）。
+\begin{proof}
+取 $\varphi(x)=x^2+1$。从 $x_1=1$ 起轨道严格增长，故为无限且正次迭代均非零。任意 $\varphi^i(\gamma)=0$ 的反向轨道均未在第 $i$ 步以前经过临界点0，否则0的某次正迭代等于0，与上述事实矛盾。无穷远点也不可能映到0。因而链式法则给出每个有限反向点的分歧指数为1；第 $i$ 层有 $2^i$ 个互异点，故反向非分歧点无穷多。应用\topicref{067}于起点 $\alpha=x_1=1$，其正次迭代为 $x_2,x_3,\ldots$；目标点0不在轨道中。所得原始素因子也不整除被移去的第一项 $x_1=1$，故恢复全部先前指标。本条是定理1.2的显式例子，并非对所有临界轨道的无条件结论。
+\end{proof}
+
+\chapter{数域推广与函数域类比}
+区分固定数域、有界次数统一估计、有效版本与函数域中的无条件定理。类比和加强均不自动成为经典猜想的等价形式。
+
+\entry{023}{数域 ABC 猜想}
+\topicclass{数域推广}
+固定数域 $K$，令 $h$ 为绝对对数 Weil 高度，定义
+\[
+r_K(a:b:c)=\frac1{[K:\mathbb Q]}
+\sum_{\mathfrak p:\ v_{\mathfrak p}(a),v_{\mathfrak p}(b),v_{\mathfrak p}(c)
+\text{ 不全相等}}\log N\mathfrak p .
+\]
+数域版本要求对每个 $\varepsilon>0$ 存在 $B_{K,\varepsilon}$，使 $a+b=c$、$abc\ne0$ 时 $h(a:b:c)\le(1+\varepsilon)r_K+B_{K,\varepsilon}$。共同缩放不改变赋值是否相等，故根基在射影坐标下良定义。取 $K=\mathbb Q$ 并用标准三元组即恢复\topicref{005}；常数依赖 $K$ 的版本不同于跨数域带判别式的一致版本。此处讨论数域推广，不主张整数 ABC 可反向推出所有数域版本。参见 \cite{vf2020} 第2--3节。
+
+\entry{022}{非高度整除限制：数域条件}
+\topicclass{受限数域归约}
+本条讨论受限数域猜想的归约。固定有限赋值集 $V$。令 $T=\{0,1,\infty\}$，对每个 $v\in V$ 取论文所规定的 $T$ 的紧邻域 $G_v$，要求在每个有关的 $\mathbb P^1(K_v)$ 中补集为非空开集，记邻域组为 $G$。预印本第19--20页式(33)的受限假设要求：对任意这样的邻域组，存在 $\psi_G(h)=o(h)$，使在每个有关嵌入 $\sigma:K\to\mathbb C_v$ 下均满足 $\sigma a\notin G_v$ 的点 $P=(a:1-a:1)$ 有
+\[
+h(P)\le d(P)+r_T(P)+\psi_G(h(P)).
+\]
+这里 $d(P)$ 为归一化对数判别式项，$r_T(P)$ 为关于三点除子的根基项，沿用该论文的定义。van Frankenhuijsen \cite{vf2020} 第7节定理7.6及推论7.7证明：适当的受限数域猜想推出完整的有界次数 ABC 估计。
+具体地，对于目标次数界 $d$ 和误差 $\varepsilon$，论文选取整数 $n\ge3+6/\varepsilon$；通过 Fermat 曲线 $x^n+y^n=1$ 将点提升到次数至多 $dn^2$ 的数域，再用非临界 Belyi 映射、Chevalley--Weil 型判别式控制及高度比较完成归约。其受限假设对这些数域及局部邻域有一致性要求，精确结论见 arXiv:2010.09493v1 第21页推论7.7：对所有次数至多 $dn^2$ 的数域假设式(33)，则对次数至多 $d$ 的点一致得到 $h(P)\le d(P)+r(P)+\varepsilon h(P)+M$。同页注7.4明确该归约未保证误差常数的有效性。不能仅假设有理整数的有限赋值上界便引用该证明。上述数域及一致性要求不可省略。
+
+\entry{024}{有效 ABC 与有效曲线高度}
+\topicclass{有效加强}
+有效版本进一步要求能由给定的有理误差参数计算出\topicref{001}中的常数。它蕴含\topicref{001}，但一般的存在性断言不直接给出计算算法。van Frankenhuijsen \cite{vf2002} 的论文摘要明确给出有效 ABC 到有效 Roth 型估计及亏格至少为2的曲线有理点高度界的归约；其有效性依赖可计算的输入常数。对固定亏格至少为2的曲线，若已有有效的 $h_{K_X}\le\varepsilon h_A+B$，取小于 $(2g-2)/\deg A$ 的误差，利用正次数高度的比较（或改取 $A=K_X$）即可有效界定有理点高度；在可计算的射影嵌入中枚举有界高度的有理坐标。所引用有效版本还须提供高度比较常数，不能由无效的 Faltings 有限性直接替代。
+
+\entry{037}{Mason--Stothers 多项式定理}
+\topicclass{无条件函数域定理}
+此条是无条件的函数域类比，不是整数 ABC 的严格等价命题。设特征零域上非零多项式 $A+B=C$ 两两互素，且不全为常数，$r$ 为 $ABC$ 的不同几何根数，则
+\[
+\max(\deg A,\deg B,\deg C)\le r-1.
+\]
+\begin{proof}
+令 $W=A'B-AB'$。若 $W=0$，特征零下 $A/B$ 为常数，由互素性可知三者均为常数，矛盾。对于 $ABC$ 的任一重数为 $e$ 的根，$W$ 至少消失 $e-1$ 次：对 $A,B$ 直接可见，对 $C$ 则用 $W=A'C-AC'$。所以 $\deg W\ge\deg A+\deg B+\deg C-r$。而 $\deg W\le\deg A+\deg B-1$，故 $\deg C\le r-1$。交换三项并适当改变符号得到另两项的界。
+\end{proof}
+
+\entry{056}{曲线函数域中的 ABC 定理}
+\topicclass{无条件函数域定理}
+设 $X$ 是代数闭特征零域上的光滑射影曲线，亏格为 $g$，$f$ 是非常数有理函数。令 $S=f^{-1}(\{0,1,\infty\})$ 的不同几何点集合，$d=\deg f$。则
+\[
+d\le |S|+2g-2.
+\]
+\begin{proof}
+非恒定映射 $f:X\to\mathbb P^1$ 在每个纤维上的分歧指数和为 $d$；三个纤维上的分歧贡献总计 $3d-|S|$。Hurwitz 公式给出总分歧 $2g-2+2d$，其余贡献非负。因此 $3d-|S|\le2g-2+2d$，移项即得。此为无条件函数域类比，非整数 ABC 的证明。
+\end{proof}
+
+\entry{057}{正特征的可分性条件}
+\topicclass{无条件函数域定理}
+设代数闭域特征 $p>0$。若\topicref{056}的非恒定映射 $f$ 可分，则同一不等式成立。
+\begin{proof}
+可分有限映射的 Hurwitz 公式为 $2g-2=-2d+\sum_P\delta_P$，其中 $\delta_P$ 为不同理想的局部指数，满足 $\delta_P\ge e_P-1$（野分歧时可严格大于）。三个纤维的总贡献至少为 $3d-|S|$，故 $d\le|S|+2g-2$。不可分情形不能照搬：在 $\mathbb P^1$ 上取 $f=t^{p^n}$，三个纤维各有一个几何点，而 $d=p^n$。当 $n\ge1$ 时 $d>3-2$，直接违反该式。这是函数域条件的必要性示例。
+\end{proof}
+
+\entry{058}{多项式广义费马的次数障碍}
+\topicclass{无条件函数域定理}
+特征零域上设非零两两互素的多项式 $A,B,C$ 满足 $A^u+B^v=C^w$，不全为常数，且整数 $u,v,w\ge2$。则
+\[
+1/u+1/v+1/w>1.
+\]
+\begin{proof}
+记 $M=\max(u\deg A,v\deg B,w\deg C)>0$。\topicref{037}给出 $M\le\deg A+\deg B+\deg C-1\le M(1/u+1/v+1/w)-1$。除以 $M$ 后得到严格不等式。这是无条件函数域定理；不应视为整数广义费马方程的无解断言。
+\end{proof}
+
+\chapter{分析型判据、加强形式与反例}
+讨论显式加强、统一误差包络、无条件估计和错误推广的反例，最后以非负级数收敛判据收束全书。
+
+\entry{071}{Baker 显式 ABC 猜想}
+\topicclass{显式加强}
+记 $k=\omega(R)$，Baker 的显式版本（原文 \cite{baker2004} 第257页猜想4；参见 \cite{bakerexplicit} 猜想1.2）对标准三元组 $c>2$ 要求
+\[
+c<\frac65 R\frac{(\log R)^k}{k!}.
+\]
+这里明确排除 $c=2$，因 $(1,1,2)$ 不满足该显式常数的界。原文第255页猜想2仅要求某个绝对隐含常数，不能与第257页指定 $6/5$ 的猜想4混同。该式若成立则推出\topicref{001}，但不声称\topicref{001}反向推出指定常数与因子。
+\begin{proof}
+平方自由整数 $R$ 至少是 $k$ 个不同素数的乘积，而第 $i$ 小素数至少为 $i+1$，故 $R\ge(k+1)!$，由此 $k=o(\log R)$，且对所有平方自由 $R\to\infty$ 一致：当 $k$ 大时，$\log R\ge\lfloor k/2\rfloor\log(k/2)$；先选择足够大的固定 $k$ 门槛，再控制门槛以下有限的整数 $k$，即可使 $k/\log R$ 一致趋零。给定 $0<\varepsilon<1$，取 $t=\varepsilon\log R/2$，用 $t^k/k!\le e^t$ 得
+\[
+\frac{(\log R)^k}{k!}\le (2/\varepsilon)^k R^{\varepsilon/2}.
+\]
+当 $R$ 充分大时 $(2/\varepsilon)^k\le R^{\varepsilon/2}$；剩余有界的 $R$ 上，右侧显式函数的比值有有限上界。于是 $c\ll_\varepsilon R^{1+\varepsilon}$。$c=2$ 的唯一标准三元组可单独纳入常数。此为从显式加强到经典形式的单向证明。
+\end{proof}
+
+\entry{072}{根基亏损的统一对数包络}
+\topicclass{等价判据 · 基本高度}
+存在非负函数 $e:[2,\infty)\to[0,\infty)$，满足 $e(T)\to0$，并使每个标准三元组有
+\[
+\log c\le(1+e(c))\log R+e(c)\log c
+\]
+与\topicref{001}等价。
+\forward 由\topicref{004}知对 $T\ge2$，$E(T)=\sup_{c\ge T}\max(0,\log c/\log R-1)$ 有限且趋于0；有限性由\topicref{005}和 $R\ge2$ 得到。取 $e(T)=E(T)$ 即满足式子（实际上不需第二个误差项）。
+\backward 对给定 $\varepsilon>0$，当 $c$ 充分大时可使 $e(c)\le\varepsilon/(2+\varepsilon)$。移项给出 $\log c/\log R\le(1+e(c))/(1-e(c))\le1+\varepsilon$。有限的剩余三元组纳入常数，应用\topicref{002}。该表述不保证 $e$ 可计算。
+
+\entry{094}{零误差指数的一致界不成立}
+\topicclass{无条件反例}
+无条件地，$c/R$ 在标准三元组上无界，因此\topicref{001}不能将任意正误差直接换成零误差。
+\begin{proof}
+取 $c_n=3^{2^n},a_n=1,b_n=c_n-1$（$n\ge1$）。由 $3^2-1=8$，且 $c_n\equiv1\pmod8$，因式分解 $c_{n+1}-1=(c_n-1)(c_n+1)$ 给出 $v_2(b_n)=n+2$。故 $\rad(b_n)\le b_n/2^{n+1}$，从而 $c_n/R_n\ge2^{n+1}/3\to\infty$。这不反驳任意固定正误差的\topicref{001}。
+\end{proof}
+
+\entry{095}{经典无条件指数型上界}
+\topicclass{无条件定理}
+Stewart 与 Yu \cite{stewartyu} 的经典估计（亦见 Baker \cite{baker2004} 第255页第2节）蕴含：存在有效的绝对正常数 $C$，对标准三元组有
+\[
+\log c<C R^{1/3}(\log R)^3.
+\]
+这是无条件的经典定量结果，此处引用而非重证。它远弱于\topicref{001}的 $\log c\ll_\varepsilon\log R$；即使存在有效的指数型上界，也不能直接得出有效的近线性幂上界。这里不宣称该式是最新或最强的研究记录。
+
+\entry{096}{互素性不能无归一化地删除}
+\topicclass{无条件反例}
+若允许任意正整数 $a+b=c$ 而仍要求 $c\ll_\varepsilon\rad(abc)^{1+\varepsilon}$，该命题无条件为假。
+\begin{proof}
+取 $(a,b,c)=(2^n,2^n,2^{n+1})$，$R=2$ 恒定，而 $c\to\infty$。正确的非本原版本见\topicref{035}：必须引入公因子尺度，并对归一化的整数乘积取根基。该反例说明互素性是算术高度归一化的一部分。
+\end{proof}
+
+\entry{099}{多项和的原指数直接推广为假}
+\topicclass{无条件反例}
+若对四个正整数 $a+b+c=d$、$\gcd(a,b,c,d)=1$，直接猜想 $d\ll_\varepsilon\rad(abcd)^{1+\varepsilon}$，则该命题为假，即使不存在相应带符号方程的非空真子集和为零。
+\begin{proof}
+取整数 $t\ge2$，利用 $(t-1)^3+3t(t-1)+1=t^3$。四项公因子为1，且三个正加数都非零；任一非空子集若不含负项 $-t^3$，其和为正，若含负项但遗漏至少一个正加数，其和为负。因此不存在非空真子集的带符号和为零。然而 $\rad(abcd)=\rad(3t(t-1))\le3t^2$，而 $d=t^3$。取任意 $0<\varepsilon<1/2$，$d/\rad(abcd)^{1+\varepsilon}\ge3^{-(1+\varepsilon)}t^{1-2\varepsilon}\to\infty$。因此多项和ABC需要不同的指数和额外条件，不能把三项形式原样外推。
+\end{proof}
+
+\entry{100}{统一超临界幂矩判据}
+\topicclass{等价判据 · 分析型}
+对每个 $\varepsilon>0$，存在正整数 $m$ 使
+\[
+\sum_{\substack{a+b=c\\ a,b>0,\ \gcd(a,b)=1}}
+\left(\frac{c}{\rad(abc)^{1+\varepsilon}}\right)^m
+\]
+作为对全部标准三元组的非负项级数收敛，与\topicref{001}等价。
+\forward 令 $\delta=\varepsilon/2$，由\topicref{001}有 $R\gg_\delta c^{1/(1+\delta)}$。于是 $c/R^{1+\varepsilon}\ll_\varepsilon c^{-\lambda}$，其中 $\lambda=(\varepsilon-\delta)/(1+\delta)>0$。固定 $c\ge2$ 的有序标准三元组恰有 $\varphi(c)$ 个：选择 $1\le a<c$ 且 $\gcd(a,c)=1$ 即唯一确定 $b=c-a$。因此
+\[
+\sum_{(a,b,c)}(c/R^{1+\varepsilon})^m
+\le C_\varepsilon^m\sum_{c=2}^\infty\varphi(c)c^{-m\lambda}
+\le C_\varepsilon^m\sum_{c=2}^\infty c^{1-m\lambda}.
+\]
+例如取 $m=\lfloor2/\lambda\rfloor+1$ 即收敛。
+\backward 对给定 $\varepsilon>0$，取使级数收敛的 $m$。记级数和为 $T$，则每个非负项至多为 $T$，从而 $c/R^{1+\varepsilon}\le T^{1/m}$。取 $K_\varepsilon=\max(1,T^{1/m})$ 即得\topicref{001}。该级数判据不依赖排序方式，不要求对固定 $m$ 的所有误差同时收敛。它把一致上界与全体三元组的加权可求和性相联系。
+
+\backmatter
+\printbibliography[heading=bibintoc,title={参考文献}]
+\end{document}
