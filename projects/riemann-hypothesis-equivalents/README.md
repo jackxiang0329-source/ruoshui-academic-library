@@ -152,3 +152,20 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 ## 167年历史前言版（2026年12月9日）
 
 前言由一页扩展为五页，八节系统梳理1859年前史、1859—2026年研究里程碑及2026年形式化证明与学术认定的区别。主稿提交 `458878ae5d01fba953a0d2e341f023e5a138ced7`；三轮XeLaTeX编译成功，全文81页，100条连续PDF书签和26项原有书目保持不变。与上版对比确认正文提取文本一致；编译日志无Overfull或未定义引用警告。前言的历史综述以主要里程碑为限，不声称穷尽全部研究论文。
+
+## 最新编译源码与复现方法（2026年12月10日）
+
+81页历史前言版的全部编译输入已提交至 `main`。主稿、封面样式和公共模板原始 Git blob 分别为 `c73d586aee7f9c03d0eeb5163ca29039fe4c1ba3`、`421a93c0ec72ccd5671575d8712622460ed03f21`、`53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2`。
+
+在安装 XeLaTeX、TeX Live 中文及扩展宏包、Noto CJK 字体后，从仓库根目录执行：
+
+```bash
+cd projects/riemann-hypothesis-equivalents
+python3 audit.py
+python3 audit_dependencies.py
+python3 compile_book.py
+```
+
+编译程序只在临时目录处理 ElegantBook 默认 biblatex 与手写参考文献的兼容性问题，不修改公共模板。执行三轮 XeLaTeX，输出 `main.pdf`、`main.log`，并在 `build-diagnostics/` 留存三轮日志与源码哈希清单。自动构建已改为调用同一入口。
+
+本次使用从 GitHub 读取且逐文件核验哈希的源码实际执行上述三条命令，均通过。生成81页 A4 PDF，标题正确，100个判据书签连续；与上一版81页 PDF 逐页提取的文字完全一致。末轮日志未出现 Overfull、未定义引用、重复链接锚点或缺字警告。PDF 字节哈希可能随编译环境和日期变化，不以二进制相同为复编条件。上述证据为临时环境本次实测，GitHub Actions 运行结果另行核验；未宣称全书数学终审完成。
