@@ -464,3 +464,16 @@ bash build.sh --compile-only
 主稿与便携内嵌正文、书目回读一致；100专题、112辅助编号、62书目键不变，199处专题引用及63处辅助引用有效，LaTeX环境配对与88条登记双向见证检查通过。主稿239431个UTF-16代码单元、73707个Han脚本字符（非正文净字数）。工作流48553420054状态completed/failure；audit和compile任务均无可见步骤，audit任务149176155077、compile任务149176155364均返回steps空列表，不能由此推断具体编译错误；完整PARI、全书XeLaTeX/Biber及独立专家终审未完成，仍不标记出版定稿。
 
 提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/15ef491b6e6c9cf6db5e18bc030b12b494ec7e9f)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/268211e98a2ad8e3817a3c61274da18fb4ff9467)、[回归审计](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/119abfcf597787c501671b19658ba06515ec0a47)。
+
+
+## 出版级综合验收第19批：根基预算无条件上界与混合高度矩
+
+接续第18批而非重新编号。深化100：由已登记的Evertse–Schlickewei–Schmidt定理（ess2002，第808页定理1.1），固定根基r的标准三元组注入秩2ω(r)的正有理S-单位方程，解数≤exp(12^6(2ω(r)+1))。逐素数吸收固定指数因子，证明无条件Y^(2/3)≪B(Y)≪_ξ Y^(1+ξ)（Y≥6，上界亦对Y≥2成立）。根基级数Z(t)无条件在t>1收敛、0<t≤2/3发散；ABC条件下收敛横坐标为2/3，不宣称计数结论本身反推ABC。
+
+新增混合高度矩F(s,t)=∑c^s/R^t（s≥0,t>0）：3t≤s+2时无条件发散；ABC条件下t>s+2/3时收敛。固定偏移族F(k,k+1)<∞（所有正整数k）与经典ABC等价，逆向用非负项有界并选择1/k≤ε；没有声称混合矩在s>0时的充分门槛最优。使用既有书目和本原三元组渐近式，未新增外部文献或宣称原始论文重新视觉核验。
+
+实际JavaScript整数回归：c≤400的48677组标准三元组、17647种根基，检查既约比例注入及R<c³；57个根基预算下界及10000组正有理误差的整数偏移选择。共58734组/项有限检查（不同根基数为统计值，不另计）。同步Python回归入口，未执行完整Python/PARI审计。主稿与便携版正文、模板、书目和三项blob指纹回读一致；100专题、112辅助编号、62书目键保持不变，199处专题引用、65处辅助引用目标有效，LaTeX环境配对及引文键检查通过。主稿241454个UTF-16代码单元、74291个Han脚本字符（非正文净字数）。
+
+数学代码提交对应工作流[48554267812](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48554267812)仍为completed/failure；本轮未实际通过全书XeLaTeX/Biber或完整Python/PARI，不继承历史PDF验收，不标记出版定稿。
+
+提交：[主稿及精确范围](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/a8eee29a0b38c128e6e64bf04ebcd09a810cdfcb)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/63bef18e1dfcc0210982008e617e049879560293)、[回归审计](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/6b0de073f33e2de7677b9b5027167b5e1a9e0d97)。
