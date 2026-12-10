@@ -139,3 +139,7 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 ## 严格审校第六轮（文字与版式）
 
 [审校记录](review-round-06.md) · [独立参考文献数据库](references.bib)。完成简洁封面、六段学术前言、11组符号说明、目录和证明样式配置、术语统一与草稿式措辞清理。保留三千弱水杂谈署名和内页水印。ElegantBook类内置biblatex，故将19项书目迁移到references.bib，CI启用Biber并增加后端日志。远端回读100条、10章、44对双向段落、248处专题引用、19项已使用书目，54966字符。主稿 [7926fc4](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/7926fc4229f6a3e63cf6cc494099f0899473c1b0)，构建48501342464仍失败，尚未取得PDF，不能确认视觉排版和编译根因。第七轮实际编译及逐页核查。
+
+## 严格审校第七轮（构建诊断，未完成）
+
+[构建诊断记录](review-round-07.md) · [实际编译脚本](build.sh)。隔离环境实际通过4页组件样例的XeLaTeX/Biber编译；修复Fandol回退文件名、中文等宽族及书签间距警告，更新工作流诊断和字体依赖。此样例不是全书。新运行48502289256仍failure，两个任务无步骤、日志404、无产物；未得到完整ElegantBook PDF。可在具备仓库访问与TeX依赖的环境运行 `bash projects/abc-conjecture-equivalents/build.sh`。第七轮实际全书编译及逐页验收保持未完成，第八轮暂不标记通过。
