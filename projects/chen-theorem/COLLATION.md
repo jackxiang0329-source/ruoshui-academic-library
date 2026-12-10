@@ -51,3 +51,31 @@
 | 内核审计 | formal/Audit.lean、AuditAll.lean | 尚未独立运行 |
 
 外部报告不等于本项目验证。后续固定上游提交、核对许可及工具链，检查原声明、传递公理和结论量词；须独立运行 lake build 和审计文件，记录实际日志。
+
+## 第二批：1973年转录定位与独立证明
+
+读取第三方三个 TeX 分卷的完整内容用于结构定位，不复制全文：
+- [part1.tex](https://github.com/lixiang90/chen_theorem/blob/main/latex/part1.tex) blob 4c6215ad70880c1b7fe6f8ed3cd78f4e0007d4c3
+- [part2.tex](https://github.com/lixiang90/chen_theorem/blob/main/latex/part2.tex) blob b64b189c837f692c51ac866c59ce8ab9e88ee01d
+- [part3.tex](https://github.com/lixiang90/chen_theorem/blob/main/latex/part3.tex) blob e4b4b7061c75e9af6de4cbbb917ec73ee514100d
+
+下列编号只经第三方转录核查，不代表已完成原刊影像校勘。
+
+| 原编号 | 数学内容 | 讲义进度 |
+|---|---|---|
+| 定理1 | 偶数殆素数表示的0.67下界 | 引理8、9到定理的独立条件归约完成 |
+| 定理2 | 固定偶数移位 | 下标、量词和移位符号范围待校 |
+| 引理1 | 平滑积分及尾部 | Gamma密度、Fourier反演、指数尾界独立证明完成 |
+| 引理2 (2),(3) | 大筛与二进分块 | 仅定位，未重证 |
+| 引理3 | Dirichlet L四次矩 | 高度范围和修正接口待查 |
+| 引理4 | 无平方因子奇模原特征和 | CRT与正交性独立证明完成 |
+| 引理5 | 三因子异常计数分解 | 仅定位 |
+| 引理6 | M₂余项 | 仅定位 |
+| 引理7 | M₁上界 | 仅定位 |
+| 引理8 (24) | Ω上界3.9404 | 待重证数值积分和解析输入 |
+| 引理9 (25)–(27) | 加权筛下界2.6408 | 局部乘积恒等式及Mertens输入下渐近已证，完整加权筛待重证 |
+| (28) | 组合扣除 | 独立条件归约0.6706→0.67；Ω与Q精确接口待核 |
+
+新增 C73-03：1966常数与1973常数归一化区别 2exp(−γ)，讲义用不同符号。C73-04：定理2转录下界的常数下标及固定移位取值域有待原刊核验；Lean采用自然数移位，不能直接据此覆盖负偶数或零。
+
+实际读取 [Defs.lean](https://github.com/lixiang90/chen_theorem/blob/main/formal/ChenTheorem/Defs.lean) blob afcb0d78941ab62b89cfe099d5931b9b6，确认 Chen.IsP2、Chen.chenCount、Chen.chenCountShift、Chen.chenConst、Chen.chenPhi 的定义。读取 [SieveLemmas.lean](https://github.com/lixiang90/chen_theorem/blob/main/formal/ChenTheorem/SieveLemmas.lean) blob a457ed0cd629d8a0c51fdcb65b34fd60a0bb2e60，确认声明名称 chenPhi_eq_zero、chenPhi_nonneg、chenPhi_le_one、chenPhi_monotoneOn、chenPhi_ge、large_sieve、large_sieve_dyadic、lemma3FourthMomentWithHeightLog_of_strong、primitive_char_sum_bound_prime、primitive_char_sum_bound。chenPhi 定义为实不完全Gamma积分而非复轮廓积分，本轮传统证明补充二者等价；Lean中是否另行形式化该等价尚未确认。声明定位不等于内核验证。
