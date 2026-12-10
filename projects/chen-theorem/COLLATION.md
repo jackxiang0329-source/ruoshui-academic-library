@@ -89,3 +89,14 @@ C73-05：转录引理3的 q≤Q 若包括模1，则 s=1 处 ζ 极点使该字�
 [第三方 SieveLemmas.lean](https://github.com/lixiang90/chen_theorem/blob/main/formal/ChenTheorem/SieveLemmas.lean) 中 Lemma3FourthMoment 和 Lemma3FourthMomentWithHeightLog 是不同 Prop；lemma3FourthMomentWithHeightLog_of_strong 仅证明强式蕴含修正式。已读取 [Lemma6/FourthMoment.lean](https://github.com/lixiang90/chen_theorem/blob/main/formal/ChenTheorem/Lemma6/FourthMoment.lean) 前100行，核对 lDerivFourthTerm、lemma6BetaPoint、lemma6CauchyRadius、half_le_re_of_mem_closedBall_lemma6BetaPoint 等定义或声明。未执行Lean，也未核实上游全局是否另有无条件的修正式证明。
 
 本轮对引理6公式(15)后接口建立有条件的 Cauchy 导数四次矩传递与模数块权重，保留高度对数；M₂的整体积分及公式(13)–(21)尚未重构。不得把条件接口算作无条件证明。
+
+## 第四批：完整四次矩与公式(5)–(11)
+
+- 引理3：读取第三方 part1.tex 的截断证明；以已证 Gauss 和、几何级数、部分和界、分部求和及有限四次矩，独立建立排除模1的完整高度对数版。无 GRH 假设。若 |s|≤Q^A 且 A 固定，则可恢复 log Q 的量级；无限制强式仍未证明。上一批 Cauchy 导数及二进权重接口的四次矩输入已经解除，原特征在 Re s>0 的全纯性也已由截断证明建立。
+- 引理5：依据第三方 part1.tex、part2.tex 中公式(5)–(11)的结构，独立证明 Selberg 权重单位界、lcm 重数、平滑平方筛、特征正交分解、绝对收敛轮廓反演、主特征非既约项及诱导特征 Euler 因子修正的幂次节省。
+- C73-06：转录(6)中间等式非主特征和前似缺 1/φ(d)，下一个积分等式已带该因子。讲义从正交性推导正确归一化，原刊影像待校。
+- C73-07：非主特征与原特征求和范围不可混同；需按导体分类，保留(p₁p₂,d)=1。Euler修正的平滑支集使 h=x−p₁p₂p^j>0，从而可合法使用除数界。
+- 引理5未平滑到平滑的窄边界仍需二维筛的独立证明，故不能宣布引理5全文完成。
+- 引理6初始轮廓从实部2移至1+1/log x已独立证明，仅在绝对收敛区内；跨入临界带的零点自由区域、导体分块、公式(13)–(21)整体余项仍未完成。
+
+原刊影像仍未核验；不将转录疑点归咎于原作者。不复制第三方完整文本，未运行Lean或实际TeX编译。
