@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==44, "辅助编号异常")
+    require(len(aux)==len(set(aux))==52, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -118,8 +118,23 @@ def logical_audit(tex, ids):
         require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第四轮辅助依赖 {node}")
     print("第四轮8个辅助结论的前置支持登记通过（非形式化证明）")
 
+    fifth_support={
+        "geometric-sum":[],
+        "type-i-abel":["geometric-sum"],
+        "type-ii-hyperbola":["geometric-sum"],
+        "primitive-gauss":[],
+        "primitive-large-sieve":["primitive-gauss","farey-large-sieve"],
+        "vaughan-identity":[],
+        "vaughan-exp-split":["vaughan-identity","type-i-abel","type-ii-hyperbola"],
+        "minor-arc-exception-budget":["exception-two-errors"],
+    }
+    for node,deps in fifth_support.items():
+        require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第五轮辅助依赖 {node}")
+    print("第五轮8个辅助结论的前置支持登记通过（非形式化证明）")
 
-    print("17个双向判据及14个条件输入登记通过；44个辅助编号通过")
+
+
+    print("17个双向判据及14个条件输入登记通过；52个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -134,7 +149,7 @@ def source_audit():
     classes = re.findall(r"(?m)^\\topicclass\{([^}]+)\}", tex)
     require(len(classes) == len(ids), "逻辑分类数量不符")
     keys = re.findall(r"(?m)^@\w+\{([^,]+),", bib)
-    require(len(keys) == len(set(keys)) == 19, "书目数量或重复异常")
+    require(len(keys) == len(set(keys)) == 21, "书目数量或重复异常")
     require(all(k.strip() in keys for c in re.findall(r"\\cite\{([^}]+)\}", tex)
                 for k in c.split(",")), "失效引文")
     require(all(i in ids for i in re.findall(r"\\topicref\{(\d{3})\}", tex)), "失效专题引用")
@@ -557,6 +572,86 @@ def review4_audit():
                 split+=1
     print(f"第四轮严审：Buchstab {buchstab}，一维乘积 {product_checks}，非互素类 {noncoprime}，交错筛 {split}")
 
+def review5_audit():
+    # Lambda 以素数 p 的形式基向量 e_p 表示 log p，进行精确整数比较。
+    # 不把浮点对数近似当作恒等式证明。
+    from collections import Counter
+    X=120
+    ps=[p for p in range(2,X+1) if trial(p)]
+    mu=[0]*(X+1);mu[1]=1
+    for n in range(2,X+1):
+        mu[n]=-sum(mu[d] for d in range(1,n) if n%d==0)
+    lam=[Counter() for _ in range(X+1)]
+    for p in ps:
+        k=p
+        while k<=X:
+            lam[k][p]=1;k*=p
+    logs=[Counter() for _ in range(X+1)]
+    for n in range(1,X+1):
+        for d in range(1,n+1):
+            if n%d==0: logs[n].update(lam[d])
+    def add(out,c,k):
+        for p,v in c.items():out[p]+=k*v
+    checks=0
+    for U in (1,2,5,11,30,120):
+        for V in (1,3,7,12,40,120):
+            ak=[Counter() for _ in range(X+1)]
+            bm=[0]*(X+1)
+            for d in range(1,X+1):
+                for m in range(d,X+1,d):
+                    if d>U: bm[m]+=mu[d]
+                if d<=U:
+                    for c in range(1,min(V,X//d)+1):
+                        add(ak[d*c],lam[c],mu[d])
+            for n in range(1,X+1):
+                rhs=Counter(lam[n]) if n<=V else Counter()
+                for d in range(1,n+1):
+                    if n%d:continue
+                    m=n//d
+                    if d<=U:add(rhs,logs[m],mu[d])
+                    add(rhs,ak[d],-1)
+                    if d>U and m>V:add(rhs,lam[m],bm[d])
+                require(all(rhs[p]==lam[n][p] for p in ps),f"Vaughan 四项系数 {n},{U},{V}")
+                checks+=1
+    # 复指数和检查采用数值容差；有限回归不是解析证明。
+    from cmath import exp,pi
+    from math import log
+    bilinear=linear=geom=gauss=0
+    def norm(t):return abs(t-round(t))
+    def bound(t,L):return min(L,1/(2*norm(t))) if norm(t)>1e-12 else L
+    for q in range(1,17):
+        for a in range(q):
+            alpha=a/q
+            for M,L in ((0,1),(2,5),(7,12)):
+                val=sum(exp(2j*pi*(n*alpha%1)) for n in range(M+1,M+L+1))
+                require(abs(val)<=bound(alpha,L)+1e-8,"几何级数界")
+                geom+=1
+            for X0,M in ((20,5),(35,8)):
+                coeff=[(-1)**m*(m%3+1) for m in range(1,M+1)]
+                val=sum(coeff[m-1]*log(n)*exp(2j*pi*(m*n*alpha%1)) for m in range(1,M+1) for n in range(1,X0//m+1))
+                upper=2*log(X0)*sum(abs(coeff[m-1])*bound(m*alpha,X0//m) for m in range(1,M+1))
+                require(abs(val)<=upper+1e-8,"第一类和")
+                linear+=1
+            for X0 in (15,24,40):
+                I=range(2,8);J=range(3,10)
+                aa={m:complex((-1)**m,m%3) for m in I}
+                bb={n:complex(n%4,(-1)**n) for n in J}
+                val=sum(aa[m]*bb[n]*exp(2j*pi*(m*n*alpha%1)) for m in I for n in J if m*n<=X0)
+                upper=sum(abs(v)**2 for v in aa.values())*sum(abs(v)**2 for v in bb.values())*(len(I)+2*sum(bound(h*alpha,len(I)) for h in range(1,len(J))))
+                require(abs(val)**2<=upper+1e-7,"双曲线第二类和")
+                bilinear+=1
+    for p in (3,5,7,11,13,17,19,23):
+        def chi(n):
+            if n%p==0:return 0
+            return 1 if pow(n%p,(p-1)//2,p)==1 else -1
+        tau=sum(chi(a)*exp(2j*pi*a/p) for a in range(p))
+        require(abs(abs(tau)**2-p)<1e-8,"Gauss 和模长")
+        for n in range(p):
+            val=sum(chi(a)*exp(2j*pi*(a*n%p)/p) for a in range(p))
+            require(abs(val-chi(n)*tau)<1e-8,"Gauss 和频率")
+            gauss+=1
+    print(f"第五轮严审：Vaughan 精确系数{checks}，几何和{geom}，第一类{linear}，第二类{bilinear}，Gauss 频率{gauss}（后四类数值容差）")
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?m)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined).*$", s)
@@ -608,5 +703,6 @@ if __name__ == "__main__":
         review2_audit()
         review3_audit()
         review4_audit()
+        review5_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")

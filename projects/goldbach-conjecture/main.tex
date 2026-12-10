@@ -223,6 +223,13 @@ Pintz 在2018年的预印本 \cite{pintz2018} 第2页定理1给出指数 $0.72$ 
 
 显式陈氏定理的研究进一步说明，有效常数、无效常数与明确给出的数值阈值之间存在重要区别。倘若证明依赖某个可能存在的实零点而不能计算相关常数，即使知道结论在充分大的范围内成立，也未必能够将这一范围与有限计算闭合。2025年显式陈氏定理的作者将例外模数的大小分成两类，采用不同的算术级数估计和容斥办法 \cite{bjs2025}。本书据此安排了可独立证明的有限恒等式，同时将真正需要外引的解析估计清楚标出，不以一个形式容斥式替代例外零点的完整处理。
 
+
+\paragraph{从卷积恒等式到次弧估计。}
+Vaughan 的方法将冯·曼戈尔特函数的卷积逆关系分解为有限的第一类和、第二类和及短区间项。恒等式的价值并不在于它自动产生抵消，而在于它保留了每个变量的范围，使指数相位的变化能够通过几何级数与 Cauchy--Schwarz 不等式逐步分析。Helfgott 的次弧论文第2.5节式(2.20)--(2.21) 给出这一分解在平滑指数和中的应用 \cite{helfgottMinor2013}。该论文后续对第一类和、第二类和分别进行细致估计，并专门处理小模数主弧的尾部；本书的无平滑有限归约是理解这些技术的起点，并不等同于已复现全部显式估计。尤其二元和三元问题对次弧的误差需求不同：三次乘积可以利用额外的一个逐点小量，二次乘积则往往需要更精细的相关抵消。
+
+\paragraph{本原特征与有限 Fourier 变换。}
+在大筛的乘法形式中，本原性不是一个可以忽略的技术标签。Gauss 和在非互素频率上的消失以及精确模长 $\sqrt q$，正是连接加法指数和与本原特征和的桥梁。如果把所有诱导特征也直接列入同一左端，重复的低导子信息会改变问题。Vaughan 的大筛讲义第16--17页 \cite{vaughansieveNotes} 给出了相应的本原性判据及 Gauss 和性质。本书用有限群的正交关系重构这一步，并逐项说明何处可以利用非负平方项扩大求和，何处必须保留本原性。解析数论中的量词、求和范围与归一化因子，都是证明的一部分，而非排版上的细节。
+
 \par\hfill 三千弱水杂谈
 \par\hfill 2026年12月10日
 
@@ -692,6 +699,35 @@ R(N)\ge A_N-B_N>0.
 \]
 若仅使用全区间均方，上界至多 $N(\log N)^2$（即使应用素数定理也仅改进到 $O(N\log N)$），并不保证小于量级 $N$ 的主项。故需要次弧结构或额外抵消，不能由 Parseval 独自闭合二元问题。
 
+
+\gblemma{geometric-sum}{有限指数和的几何级数界}
+定义 $\|t\|=\min_{k\in\mathbb Z}|t-k|$。对整数 $L\ge0$、$M\ge0$ 及实数 $t$，
+\[
+\left|\sum_{M<n\le M+L}e(nt)\right|
+\le\min\{L,(2\|t\|)^{-1}\},
+\]
+当 $\|t\|=0$ 时第二项按 $+\infty$ 理解。
+\begin{proof}
+若 $L=0$，结论显然。若 $t\in\mathbb Z$，和为 $L$；否则几何级数公式给出模为 $|\sin(\pi Lt)|/|\sin(\pi t)|$。由 $|\sin(\pi t)|=\sin(\pi\|t\|)\ge2\|t\|$（在 $[0,\pi/2]$ 上使用正弦函数的凹性），得到第二项，第一项来自三角不等式。该估计对起点 $M$ 一致，不能在 $\|t\|=0$ 时误除以零。
+\end{proof}
+
+\gblemma{type-i-abel}{第一类和的有限 Abel 归约}
+对 $X\ge2$、$1\le M\le X$，设
+\[
+I=\sum_{m\le M}a_m\sum_{n\le X/m}(\log n)e(mn\alpha).
+\]
+则
+\[
+|I|\le 2\log X\sum_{m\le M}|a_m|
+\min\{\lfloor X/m\rfloor,(2\|m\alpha\|)^{-1}\}.
+\]
+\begin{proof}
+固定 $m$，置 $Y=\lfloor X/m\rfloor$、$A(t)=\sum_{n\le t}e(mn\alpha)$。由有限 Abel 求和，
+$\sum_{n\le Y}\log n\,e(mn\alpha)=A(Y)\log Y-\int_1^Y A(t)\,dt/t$。
+引理~\gbauxref{geometric-sum} 给出整个区间内的一致界 $|A(t)|\le\min\{Y,(2\|m\alpha\|)^{-1}\}$。边界项与积分项的系数之和至多 $2\log X$。再对 $m$ 使用三角不等式即得。若 $Y=1$，原和为0，仍适用。对不带 $\log n$ 的内和可直接用几何级数界，不需要额外对数。
+\end{proof}
+\noindent 该式尚未估计外层的近整数频率总和；不能以第一类归约本身替代完整次弧估计。
+
 \entry{035}{主弧近似替换的显式误差}
 \topicclass{无条件结论 · 范数控制}
 设 $S=V+E$ 在可测集合 $\mathfrak M$ 上成立，且三函数平方可积。对任意整数 $N$，
@@ -737,6 +773,23 @@ E_q(X)=\max_{(r,q)=1}\sup_{1\le t\le X}
 \le\|S\|_{\infty,\mathfrak m}\|S\|_{2,\mathfrak m}^2 .
 \]
 逐点使用 $|S|^3\le\|S\|_\infty|S|^2$ 即得。三元问题因此具有一个可利用的次弧逐点小量，而二元积分只含平方。这是方法层面的差异，不是仅凭此不等式即可证明三元定理；仍需足够强的逐点估计及主弧下界。
+
+
+\gblemma{type-ii-hyperbola}{双曲线截断下第二类和的 Cauchy 归约}
+设 $I,J$ 为有限正整数连续区间，$J$ 含 $L$ 个整数；$X>0$。令
+\[
+B=\sum_{\substack{m\in I,n\in J\\mn\le X}}a_m b_n e(mn\alpha).
+\]
+记 $A_2=\sum_{m\in I}|a_m|^2$、$B_2=\sum_{n\in J}|b_n|^2$，则
+\[
+|B|^2\le A_2 B_2
+\left(|I|+2\sum_{1\le h<L}
+\min\{|I|,(2\|h\alpha\|)^{-1}\}\right).
+\]
+\begin{proof}
+在 $m$ 上应用 Cauchy--Schwarz，展开内和平方。对固定 $n,n'\in J$，剩余 $m$ 的范围为 $I$ 与 $m\le X/\max(n,n')$ 的交集，仍为连续整数区间，故其指数和适用引理~\gbauxref{geometric-sum}。对角贡献至多 $|I|B_2$。对于固定正差 $h$，$\sum_{n,n+h\in J}|b_n b_{n+h}|\le B_2$，由 Cauchy--Schwarz 及子区间平方和不超过全区间平方和得到；负差同理。合并即得。若区间为空则和为0，可单独处理。
+\end{proof}
+\noindent 这个推导完整保留了 $mn\le X$，不把双曲线区域未经误差控制替换为矩形。最后的频率和仍须根据有理逼近与参数大小另作估计。
 
 \entry{037}{差分相关的 Fourier 系数}
 \topicclass{无条件结论 · 自相关}
@@ -800,6 +853,36 @@ u(t_j)\le u(t)+\int_{I_j}|u'(v)|\,dv .
 Montgomery--Vaughan \cite{mv1973sieve} 第119页定理1、式(1.4)给出分离点大筛常数 $X+\delta^{-1}$。对于不同既约分数 $a/q,b/r$，其圆周距离至少 $1/(qr)\ge Q^{-2}$。代入该外引定理即得结论；只有一个频点时直接使用 Cauchy--Schwarz。引理~\gbauxref{sampling-sieve} 给出较弱但独立自足的常数 $4\pi X+Q^2$。两种结论都只是对频点的二次平均控制，不能直接推出每个偶数的表示正性。
 \end{proof}
 
+
+\gblemma{primitive-gauss}{本原特征的 Gauss 和及非互素频率}
+令 $\chi$ 为模 $q$ 的本原狄利克雷特征，定义 $\tau(\chi)=\sum_{a\bmod q}\chi(a)e(a/q)$。则对任意整数 $n$，
+\[
+\sum_{a\bmod q}\chi(a)e(an/q)=\overline{\chi(n)}\tau(\chi),
+\qquad |\tau(\chi)|=\sqrt q .
+\]
+\begin{proof}
+若 $(n,q)=1$，以 $a\mapsto an$ 换元即可。若 $g=(n,q)>1$，设 $d=q/g<q$。本原性意味着存在单位类 $u\bmod q$ 满足 $u\equiv1\pmod d$ 且 $\chi(u)\ne1$：否则特征在模 $d$ 约化映射的核上恒为1，便由模 $d$ 的特征诱导（单位群约化满射，由中国剩余定理或逐素数幂提升得到）。乘以 $u$ 不改变相位，因为 $q\mid (u-1)n$，却将和乘以 $\chi(u)$；故该和为0，与非互素时 $\chi(n)=0$ 一致。最后对 $n\bmod q$ 求模平方和，由加法正交性得 $q\varphi(q)$；右侧为 $\varphi(q)|\tau(\chi)|^2$。约去 $\varphi(q)>0$ 即得模长。模1的唯一特征亦直接满足两式。
+\end{proof}
+\noindent 参见 \cite{vaughansieveNotes} 第16页定理15与引理16、第17页证明。非本原特征在非互素频率处不一定消失，因此不能删除本原性假设。
+
+\gbtheorem{primitive-large-sieve}{由加法大筛导出本原特征大筛}
+对有限复数列 $(a_n)_{1\le n\le X}$，有
+\[
+\sum_{q\le Q}\frac q{\varphi(q)}
+\sum_{\chi\bmod q}^{*}
+\left|\sum_{n\le X}a_n\chi(n)\right|^2
+\le (X+Q^2)\sum_{n\le X}|a_n|^2,
+\]
+星号仅取本原特征，$X,Q$ 为正整数。
+\begin{proof}
+令 $F(a/q)=\sum_{n\le X}a_ne(an/q)$。由引理~\gbauxref{primitive-gauss} 应用于 $\overline\chi$，
+\[
+\tau(\overline\chi)\sum_{n\le X}a_n\chi(n)
+=\sum_{(a,q)=1}\overline{\chi(a)}F(a/q).
+\]
+取模平方并乘 $q/\varphi(q)$，再对本原特征求和，利用 $|\tau(\overline\chi)|^2=q$。由于平方项非负，可将求和扩展至全部特征；有限单位群的 Parseval 恒等式将其上界化为 $\sum_{(a,q)=1}|F(a/q)|^2$。最后对 $q\le Q$ 求和，应用定理~\gbauxref{farey-large-sieve}，得到结论。只有中间的非负平方和允许扩展；不能直接把左侧星号去掉而保留原不等式。
+\end{proof}
+
 \entry{040}{有理点主弧的互不相交条件}
 \topicclass{无条件结论 · 圆周距离}
 两个不同的既约分数 $a/q,b/r$（模1）且 $q,r\le Q$，其圆周距离至少 $1/(qr)\ge Q^{-2}$，因为任意整数 $k$ 下 $ar-bq-kqr$ 非零且为整数。若每个中心的主弧半径为 $\delta<1/(2Q^2)$，各弧必互不相交。主弧积分因而可按有理点相加；当弧半径依赖分母时，须重新核查两半径之和小于中心距离。
@@ -855,6 +938,45 @@ J_\delta(N)=\int_{-\delta}^{\delta}D_X(\beta)^2e(-N\beta)\,d\beta .
 0\le T(N)-R(N)\ll\sqrt N(\log N)^3.
 \]
 证明：差中每个非零项至少有一端为 $p^k$，$k\ge2$。不超过 $N$ 的此类数至多 $\sum_{2\le k\le\log_2 N}N^{1/k}\le \sqrt N\log_2 N$。每端决定另一端，每项权重至多 $(\log N)^2$，两端的并集计数至多两倍。这一保守上界不依赖素数定理。
+
+
+\gblemma{vaughan-identity}{Vaughan 恒等式的完整四项分解}
+记 Dirichlet 卷积为 $*$，$\mathbf1(n)=1$，单位元为 $\varepsilon_1(n)=\mathbf1_{n=1}$。对任意实数 $U,V\ge1$，下标 $\le U$ 或 $>U$ 表示按自变量截断，则
+\[
+\begin{aligned}
+\Lambda={}&\Lambda_{\le V}+\mu_{\le U}*\log\\
+&-\mu_{\le U}*\Lambda_{\le V}*\mathbf1\\
+&+\mu_{>U}*\Lambda_{>V}*\mathbf1 .
+\end{aligned}
+\]
+\begin{proof}
+算术基本定理给出 $\log=\Lambda*\mathbf1$，Möbius 容斥给出 $\mu*\mathbf1=\varepsilon_1$。因此 $\mu*\log=\Lambda$。将 $\mu=\mu_{\le U}+\mu_{>U}$ 代入，并在后一项 $\mu_{>U}*\Lambda*\mathbf1$ 中分解 $\Lambda$。其中
+\[
+\mu_{>U}*\Lambda_{\le V}*\mathbf1
+=\Lambda_{\le V}-\mu_{\le U}*\Lambda_{\le V}*\mathbf1 .
+\]
+这利用的是完整 $\mu$ 的卷积逆性质；截断后的 $\mu_{\le U}$ 本身不是逆元。其余项保持原状即得恒等式，对每个 $n\ge1$ 均成立。特别地，只有在 $n>V$ 时才可删除第一项。
+\end{proof}
+\noindent Helfgott \cite{helfgottMinor2013} 第9页式(2.20)--(2.21) 给出带平滑权及完全乘性因子的对应四项分解。这里独立证明无平滑的逐整数形式；不引用该论文的显式次弧常数作为本引理的结论。
+
+\gbtheorem{vaughan-exp-split}{截断素数幂指数和的精确类型分解}
+设 $L_X(\alpha)=\sum_{n\le X}\Lambda(n)e(n\alpha)$，$1\le U,V\le X$。定义
+\[
+\begin{aligned}
+I_1&=\sum_{d\le U}\mu(d)\sum_{m\le X/d}\log m\,e(dm\alpha),\\
+I_2&=\sum_{k\le UV}a_k\sum_{m\le X/k}e(km\alpha),\\
+II&=\sum_{\substack{m>U,\ v>V\\mv\le X}}
+b_m\Lambda(v)e(mv\alpha),
+\end{aligned}
+\]
+其中 $a_k=\sum_{dc=k,\ d\le U,\ c\le V}\mu(d)\Lambda(c)$，$b_m=\sum_{d\mid m,\ d>U}\mu(d)$。则
+\[
+L_X= L_{\le V}+I_1-I_2+II,
+\quad L_{\le V}=\sum_{n\le V}\Lambda(n)e(n\alpha).
+\]
+\begin{proof}
+对引理~\gbauxref{vaughan-identity} 逐项乘 $e(n\alpha)$ 并在 $n\le X$ 求和。第二个卷积按 $n=dm$ 分组；第三项按 $k=dc$ 分组；末项按 $m=dw$、$v$ 为 $\Lambda_{>V}$ 的变量分组，得到所列式。全部和有限，交换次序无需极限条件。$b_m=0$ 对 $m\le U$ 成立；当 $m>U\ge1$，$\sum_{d\mid m}\mu(d)=0$，故也可写 $b_m=-\sum_{d\mid m,d\le U}\mu(d)$。这解释了第二类项两端的严格下界。对系数有 $|a_k|\le\sum_{c\mid k}\Lambda(c)=\log k$、$|b_m|\le\tau(m)$。第一类和可使用引理~\gbauxref{type-i-abel} 及几何级数界，第二类和可分区间后使用引理~\gbauxref{type-ii-hyperbola}；各区间仍须保留真实截断。完整次弧小量需额外的频率估计，不能仅由此恒等式得到。
+\end{proof}
 
 \entry{042}{Hardy--Littlewood 型渐近的蕴涵}
 \topicclass{充分条件 · 渐近主项}
@@ -1312,6 +1434,17 @@ E(X)=\#\{N:4\le N\le X,\ 2\mid N,\ r(N)=0\}.
 \]
 \begin{proof}
 每个反例满足 $|b_N+a_N|\ge L$。由 $|u+v|^2\le2|u|^2+2|v|^2$ 对反例求和，再用全体 $I$ 的上界及引理~\gbauxref{bessel-finite}，得到所述式。若右侧严格小于1，便排除该区间全部反例。若只证明它为 $o(|I|)$，则结论仅为例外比例趋于零。
+\end{proof}
+
+
+\gblemma{minor-arc-exception-budget}{次弧逐点小量向例外数的定量传递}
+取整数 $X\ge4$，$I$ 为 $[X/2,X]$ 内偶数的任意子集，$\mathfrak m$ 为同一可测次弧。令 $S_X$ 为素数对数权指数和，$a_N=\int_{\mathfrak m}S_X^2 e(-N\alpha)\,d\alpha$。假设存在 $\eta\ge0$ 使 $\sup_{\mathfrak m}|S_X|\le\eta X$，并设主弧误差平方和 $\sum_{N\in I}|b_N|^2\le D$，且 $R(N)=M(N)+b_N+a_N$、$M(N)\ge cX$。则
+\[
+\#\{N\in I:R(N)=0\}
+\ll_c D/X^2+\eta^2 X\log X .
+\]
+\begin{proof}
+由 Parseval，$\int_0^1 |S_X|^2=\sum_{p\le X}(\log p)^2\le\log X\,\theta(X)\ll X\log X$，最后使用经典 Chebyshev 上界（或素数定理）。于是 $\int_{\mathfrak m}|S_X|^4\le\eta^2 X^2\int_0^1|S_X|^2\ll\eta^2 X^3\log X$。代入引理~\gbauxref{exception-two-errors} 即得。这里 $c$ 固定为正数，且 $X$ 与弧集对整个 $I$ 一致。若 $\eta=(\log X)^{-A}$ 且 $D\ll X^3(\log X)^{-2A}$，可得 $O_c(X(\log X)^{1-2A})$ 的例外数上界；当 $A>1/2$ 时仅推出密度趋零，仍不排除无穷多个反例。必须使完整上界严格小于1才可由整数性排除所有反例。
 \end{proof}
 
 \entry{063}{幂次节省不意味着消灭反例}
