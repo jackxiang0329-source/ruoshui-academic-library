@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % 单文件离线构建入口；请置于空目录，执行 latexmk -xelatex abc-portable.tex。
 % 内嵌原始仓库模板及书目；不得在已有同名文件的目录编译。
-% 来源 blob: main=0186ceb6f363aa727003b5f4879a6d6dea5cb0c8; bib=37d017d3971117c814477ae8a9327d5759304ae7; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
+% 来源 blob: main=5e2b9e0846bd2558df8e65cbf7a11060fc142244; bib=ca105c1c8eb1efcf7512c9800d063e288f95ea62; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
 \begin{filecontents*}{elegantbook.cls}
 % -----------------------------------------------------------------------------
 % Start of file `elegantbook.cls'.
@@ -1863,6 +1863,44 @@
   pages = {99--109},
   doi = {10.1155/S1073792891000144}
 }
+
+@article{faltings1983,
+  author = {Faltings, G.},
+  title = {Endlichkeitssätze für abelsche Varietäten über Zahlkörpern},
+  journaltitle = {Inventiones Mathematicae},
+  year = {1983},
+  volume = {73},
+  pages = {349--366},
+  doi = {10.1007/BF01388432}
+}
+@article{roth1955,
+  author = {Roth, K. F.},
+  title = {Rational approximations to algebraic numbers},
+  journaltitle = {Mathematika},
+  year = {1955},
+  volume = {2},
+  pages = {1--20},
+  doi = {10.1112/S0025579300000644}
+}
+@article{ridout1958,
+  author = {Ridout, D.},
+  title = {The $p$-adic generalization of the Thue--Siegel--Roth theorem},
+  journaltitle = {Mathematika},
+  year = {1958},
+  volume = {5},
+  pages = {40--48},
+  doi = {10.1112/S0025579300001339}
+}
+@article{schinzeltijdeman,
+  author = {Schinzel, A. and Tijdeman, R.},
+  title = {On the equation $y^m=P(x)$},
+  journaltitle = {Acta Arithmetica},
+  year = {1976},
+  volume = {31},
+  number = {2},
+  pages = {199--204},
+  doi = {10.4064/aa-31-2-199-204}
+}
 \end{filecontents*}
 \documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=onecol,11pt,openany,oneside]{elegantbook}
 % Debian/Ubuntu 的 Noto TTC 明确选择简体中文面，避免默认 JP 面。
@@ -3285,16 +3323,68 @@ h(P)\le(1+\delta)N_{D_0}^{(1)}(P)+O_\delta(1)
 h_A(P)\ll_{X,D,A}1+\sum_{p\in S}\log p
 \]
 （常数也允许依赖固定模型）。
+
+\paragraph{几何背景与一致性问题。}
+令 $U=X\setminus\operatorname{supp}(D)$，记 $g$ 为 $X$ 的亏格、$r_D=\deg D$，并置
+\[
+\kappa=2g-2+r_D=\deg(K_X+D),\qquad a_A=\deg A>0.
+\]
+条件 $\kappa>0$ 正是 $U$ 的几何 Euler 特征 $2-2g-r_D<0$。对于固定的整点集合，Siegel 型有限性只要求点的数目有限；这里的目标更强，是控制高度上界如何随允许的素数集变化。固定模型上的 $S$-整点是指对 $p\notin S\cup S_0$，点的截面不与 $D$ 的闭包相交。因此
+\[
+N_D^{(1)}(P)\le \sum_{p\in S}\log p+C_0,
+\]
+其中 $C_0$ 仅由固定模型决定。即使某个坏素数处的未截断局部交数任意大，其截断贡献仍至多为 $\log p$。
+
 \begin{proof}
-取正数 $t<\deg(K_X+D)/\deg A$。有理除子高度的比较给出 $h_{K_X+D}\ge t h_A-C$（$C$ 为固定常数）：可取有理 $t$，清分母后的差除子具有正次数，因而丰沛，其高度有下界。对\topicref{021}选择 $\varepsilon=t/2$；整点的截断计数至多为 $\sum_{p\in S}\log p$ 加固定坏素数贡献。移项得结论。此处常数仅为存在性；有效性需有效 ABC 及有效归约。参见 Surroca \cite{surroca} 第325页定理1、式(1)：对负 Euler 特征的仿射曲线及次数1除子高度，其加法常数不依赖整点及 $S$，并在 ABC 常数有效时具有相应有效性。
+\textbf{第一步：比较不同除子高度。}
+任取正有理数 $t<\kappa/a_A$，令 $t=u/v$，其中 $u,v$ 为正整数。除子 $v(K_X+D)-uA$ 的次数为 $v\kappa-u a_A>0$，所以它在射影曲线上丰沛。丰沛高度有统一下界，结合高度的加法性及整数倍性质，除以 $v$ 得
+\[
+h_{K_X+D}(P)\ge t h_A(P)-C_t.
+\]
+此处只使用标准无条件高度理论，而非 ABC。一般曲线上两个同次数除子的高度未必只差有界项，因此不能直接将左端替换成 $(\kappa/a_A)h_A$ 加 $O(1)$。
+
+\textbf{第二步：应用截断高度估计。}
+给定 $0<\lambda<\kappa/a_A$，选有理数 $t$ 满足 $\lambda<t<\kappa/a_A$，再对 \topicref{021} 取误差 $\delta=t-\lambda>0$。联立两个高度界可得
+\[
+\lambda h_A(P)\le N_D^{(1)}(P)+C_{X,D,A,\lambda}.
+\]
+代入整点条件并除以 $\lambda$，得到更精确的结论
+\[
+h_A(P)\le \lambda^{-1}\sum_{p\in S}\log p
+ +B_{X,D,A,\lambda,S_0}.
+\]
+因为 $\lambda$ 可任意接近 $\kappa/a_A$，主系数可任意接近 $a_A/\kappa$（从上方逼近）。取固定 $\lambda$ 即得原命题。
 \end{proof}
+
+\paragraph{算例与有效性。}
+在 $X=\mathbb P^1,D=[0]+[1]+[\infty],A=[\infty]$ 的情形，$\kappa=a_A=1$。选 $\lambda=1/(1+\varepsilon)$ 恰得到单位方程的统一高度界。对于 $g=1$ 且删去一个有理点的情形，$\kappa=1$，所以同样得到对 $S$ 的对数权重线性控制。Surroca \cite{surroca} 第325页定理1、式(1) 在次数1高度下给出的系数是 $1/(-\chi(U)-\varepsilon)$，与上述推导相符。该文还明确陈述有效 ABC 常数下的有效性结论。本书的存在性论证未构造全部高度常数的计算算法，不能把有限性自动当成可枚举全部解的有效方法。
 
 \entry{097}{Mordell 有限性的条件高度推导}
 \topicclass{条件推论}
 假设\topicref{001}。固定定义于 $\mathbb Q$ 的光滑射影几何整曲线 $X$，亏格 $g\ge2$。取\topicref{021}中的零除子 $D=0$ 与 $A=K_X$，可得有理点集合有限。
+
+\paragraph{历史背景与证明路线。}
+Mordell 猜想断言亏格至少为2的光滑射影曲线在数域上的有理点有限。Faltings \cite{faltings1983} 已无条件证明这一结果。Elkies \cite{elkies1991} 则展示了从 ABC 到曲线有理点高度界的另一条条件路线。本专题仅研究定义于 $\mathbb Q$ 的有理点，以说明基准猜想对高度的控制能力，而不是重新提出已经解决的有限性问题。
+
 \begin{proof}
-由于 $\deg K_X=2g-2>0$，其高度对应丰沛除子。\topicref{021}取 $\varepsilon=1/2$，并注意 $N_0^{(1)}=0$，得 $h_{K_X}(P)\le\tfrac12h_{K_X}(P)+O_X(1)$，故 $h_{K_X}(P)$ 有界。由 Northcott 有限性得到 $X(\mathbb Q)$ 有限。该有限性已有 Faltings 的无条件定理；此条展示ABC与曲线高度之间的推理，不把已知有限性误称为反向等价。常数是否有效需额外假设，见\topicref{024}。
+\textbf{第一步：零除子与典范除子高度。}
+在 \topicref{021} 中取 $D=0$。零除子没有支集，故所有有理点都在定义域内，其截断计数恒为0。由于 $g\ge2$，$\deg K_X=2g-2>0$，可选 $A=K_X$。对 $\varepsilon=1/2$，有
+\[
+h_{K_X}(P)\le\tfrac12h_{K_X}(P)+B_X,
+\qquad h_{K_X}(P)\le2B_X.
+\]
+这里 $h_{K_X}$ 指与典范除子关联的 Weil 高度，不是椭圆曲线的 Néron--Tate 典范高度。
+
+\textbf{第二步：由丰沛高度到有限性。}
+因 $K_X$ 正次数，存在正整数 $m$ 使 $mK_X$ 很丰沛。由此可取射影嵌入 $\iota:X\hookrightarrow\mathbb P^N$，满足
+\[
+h(\iota(P))=m h_{K_X}(P)+O_X(1).
+\]
+因此像点的标准射影高度一致有界。一个有理射影点可由本原整数坐标表示，若高度至多 $B$，每个坐标绝对值至多 $e^B$，这样的整数向量只有有限多个。由于嵌入是单射，原曲线的有理点也只有有限多个。这就是此处 Northcott 有限性在有理数域上的具体机制。
 \end{proof}
+
+\paragraph{次数门槛。}
+对于亏格0，典范除子次数为负；对于亏格1，次数为0，故上述将 $A$ 取为 $K_X$ 的做法均不符合正次数要求。例如射影直线的有理点无穷，某些椭圆曲线也有无穷多个有理点。因此 $g\ge2$ 是此证明的实质条件。若在这些曲线上删去足够多的点，上一专题仍可通过负 Euler 特征得到整点高度控制。有限性本身已无条件成立；若要从 ABC 推导可计算的有理点高度界，还必须审查有效性输入（见 \topicref{024}）。
 
 \chapter{多项式与二元型}
 先使用上一章的截断高度得到二元型判据，再展开固定二元型、完全幂、平方自由值和丢番图逼近等应用。
@@ -3306,8 +3396,41 @@ h_A(P)\ll_{X,D,A}1+\sum_{p\in S}\log p
 \rad(F(x,y))\ge C_{F,\varepsilon}\max(|x|,|y|)^{d-2-\varepsilon}
 \]
 对 $\gcd(x,y)=1$ 且 $F(x,y)\ne0$ 成立。无重因子是指在复数域上分解时无重复线性因子。
-\forward Granville 与 Langevin 的等价性结果见 \cite{evertse} 第95页及习题6.5(i)（取 $\kappa=2+\varepsilon$），以及 Langevin \cite{langevin1999} 第94页第2节的二元型形式。下面由\topicref{021}、\topicref{025}给出统一的几何归约：令 $D_F$ 为 $F$ 在 $\mathbb P^1_{\mathbb Q}$ 上的约化零点除子，其次数为 $d$。在有限个固定坏素数以外，本原坐标 $[x:y]$ 的归约与 $D_F$ 相交当且仅当 $p\mid F(x,y)$；故 $N_{D_F}^{(1)}([x:y])=\log\rad(F(x,y))+O_F(1)$。又 $h([x:y])=\log\max(|x|,|y|)$。由\topicref{025}得 $(d-2-\varepsilon)h\le\log\rad(F(x,y))+O_{F,\varepsilon}(1)$，取指数即得。上述归约只使用前章的正向曲线高度理论，不以本条为前提。
-\backward 取 $F(X,Y)=XY(X+Y)$，$(x,y)=(a,b)$。由于 $\max(a,b)\ge c/2$，取 $0<\varepsilon<1$ 后得到\topicref{003}的根基下界。
+
+\paragraph{预备知识：齐次二元型与零点除子。}
+设 $F(X,Y)=\sum_{j=0}^d a_jX^jY^{d-j}$，$a_j\in\mathbb Z$，不全为零。其在 $\mathbb P^1$ 上的几何零点由线性因子确定。无重因子意味着每个几何点的零点重数为1；即使因子在 $\mathbb Q$ 上不可约，只要在代数闭包中互异，其零点除子 $D_F$ 的次数仍为 $d$。例如 $X^3-2Y^3$ 在有理数域上不可约，但具有三个互异几何零点。相反，$X^2Y$ 的零点约化后只有两个，不能以形式次数3直接套用本判据。
+
+\paragraph{辅助引理：二元型值与局部计数。}
+固定 $F$，取有限坏素数集 $S_F$，包含内容因子的素数以及使几何零点退化或碰撞的素数。对本原整坐标 $P=[x:y]$，当 $p\notin S_F$ 时，坐标模 $p$ 不同时为零，且 $D_F$ 的闭包由 $F=0$ 给出，故
+\[
+\overline P\in\overline{D_F}\quad\Longleftrightarrow\quad
+p\mid F(x,y).
+\]
+当 $F(x,y)\ne0$ 时，两种截断计数的差仅来自 $S_F$，每个素数最多贡献 $\log p$。因此
+\[
+\left|N_{D_F}^{(1)}(P)-\log\rad(F(x,y))\right|
+\le \sum_{p\in S_F}\log p+O_F(1).
+\]
+这不是未截断赋值的比较；坏素数的赋值不必一致有界。又令 $M=\max(|x|,|y|)$，则 $h(P)=\log M$。固定系数的初等三角不等式还给出
+\[
+|F(x,y)|\le A_F M^d,\qquad A_F=\sum_{j=0}^d|a_j|.
+\]
+后一个上界不依赖猜想，且在后面所有幂值有限性证明中通用。
+
+\forward Granville--Langevin 判据的文献位置见 \cite{evertse} 第95页及习题6.5(i)，以及 Langevin \cite{langevin1999} 第2节。这里用前章的曲线高度路线独立组织归约。因为 $D_F$ 约化且次数为 $d\ge3$，由 \topicref{025} 有
+\[
+(d-2-\varepsilon)h(P)
+\le N_{D_F}^{(1)}(P)+B_{F,\varepsilon}.
+\]
+用局部比较引理代换右边，并取指数，便得所需根基下界，常数可以取 $e^{-B'_{F,\varepsilon}}>0$。正向证明只使用已由 ABC 导出的射影高度判据，不预设本条或固定二元型的结论。
+\backward 假定对全部这样的 $F$ 成立。特别选 $F=XY(X+Y)$，它在特征零有三个互异线性因子。对任意标准三元组取 $(x,y)=(a,b)$，则 $F(a,b)=abc$。对给定 $0<\eta<1$ 选 $\varepsilon=\eta$，由 $\max(a,b)\ge c/2$ 得
+\[
+R\ge C_{F,\eta}2^{-(1-\eta)}c^{1-\eta}.
+\]
+这恢复 \topicref{003} 的全部必要量词，继而恢复 ABC。
+
+\paragraph{实例与限度。}
+对 $F=XY(X-Y)(X+Y)$，本条给出指数 $2-\varepsilon$；它也有初等幂差归约（见 \topicref{079}）。对 $F=X^3-2Y^3$，可得 $\rad(x^3-2y^3)\gg M^{1-\varepsilon}$。若把 $F$ 换成 $F^k$，根基完全不变，形式次数却增大为 $kd$，所以不允许删除无重因子条件。例如 $F=X^2Y$ 在 $(x,y)=(2^n,1)$ 上根基恒为2，已经反驳按重复次数计算的指数 $1-\varepsilon>0$。
 
 \entry{081}{含三个有理线性因子的固定二元型}
 \topicclass{等价判据 · 二元型}
@@ -3316,8 +3439,37 @@ h_A(P)\ll_{X,D,A}1+\sum_{p\in S}\log p
 \rad(F(x,y))\gg_{F,\varepsilon}\max(|x|,|y|)^{d-2-\varepsilon}
 \]
 对每个 $\varepsilon>0$ 成立，与\topicref{001}等价。
-\forward 这是\topicref{016}对单个 $F$ 的应用。
-\backward 将 $F$ 在 $\mathbb Q[X,Y]$ 中写为 $L_1L_2L_3G$，其中 $L_i$ 为固定的本原整系数线性型，经清分母有 $mF=L_1L_2L_3G_0$，$m$ 为固定非零整数，$G_0$ 为次数 $d-3$ 的整系数型。令 $M=\max(|x|,|y|)$。当 $F(x,y)\ne0$ 时，$F(x,y)$ 的每个素因子均整除 $mF(x,y)$，故 $\rad(F(x,y))\le\rad(L_1L_2L_3)\,|G_0(x,y)|\ll_F \rad(L_1L_2L_3)M^{d-3}$，故 $\rad(L_1L_2L_3)\gg M^{1-\varepsilon}$。其余允许的点（不在三标记点上但 $G_0=0$）仅有有限个射影点，因坐标本原，吸收到常数中。应用\topicref{063}恢复\topicref{001}。这里三个有理线性因子是反向证明的明确充分条件，不主张任意单个二元型均有此性质。
+
+\paragraph{固定形式与全称形式的区别。}
+上一专题的逆向证明通过在所有二元型中选择 $XY(X+Y)$ 实现；若事先固定一个二元型，这种选择不再合法。这里假设至少有三个互异有理线性因子，其对应三个固定有理标记点，正好能调用前章的交叉乘积判据。
+
+\paragraph{无条件辅助引理。}
+选择这三个本原整系数线性型 $L_i=\alpha_iX+\beta_iY$。它们的零点 $Q_i=[-\beta_i:\alpha_i]$ 互异，且与 \topicref{063} 的交叉乘积只差符号。对剩余因子清分母，可写
+\[
+mF=L_1L_2L_3G_0,\qquad
+m\in\mathbb Z\setminus\{0\},\quad G_0\in\mathbb Z[X,Y].
+\]
+其中 $\deg G_0=d-3$，允许 $G_0$ 为非零常数。设 $M=\max(|x|,|y|)\ge1$。对 $F(x,y)\ne0$，逐素数比较并用系数和上界，得到
+\[
+\begin{aligned}
+\rad(F(x,y))
+&\le\rad(L_1L_2L_3G_0)\\
+&\le\rad(L_1L_2L_3)|G_0(x,y)|\\
+&\le A_{G_0}\rad(L_1L_2L_3)M^{d-3}.
+\end{aligned}
+\]
+第一步只需 $F(x,y)\mid mF(x,y)$，不需要 $m$ 与 $F(x,y)$ 互素。
+
+\forward 由 \topicref{016} 对这个固定 $F$ 取相应常数即可。
+\backward 对任意 $0<\eta<1$ 使用本条的参数 $\eta$，结合辅助引理得到
+\[
+\rad(L_1L_2L_3)\ge
+(C_{F,\eta}/A_{G_0})M^{1-\eta}.
+\]
+这已覆盖 $F(x,y)\ne0$ 的全部本原点。其余满足 $L_1L_2L_3\ne0$ 但 $G_0(x,y)=0$ 的射影点只有有限个；每个有理射影点的本原整数代表至多两组（同时变号），故可减小正下界常数，把这些点一并纳入。现在应用 \topicref{063} 的逆向，恢复基准猜想。
+
+\paragraph{具体算例。}
+取 $F=XY(X-Y)(X^2+Y^2)$，次数为5，三有理因子为 $X,Y,X-Y$。剩余因子 $x^2+y^2\le2M^2$，所以假设的根基下界 $M^{3-\eta}$ 除去至多 $2M^2$ 的额外贡献，仍留下三因子的 $M^{1-\eta}$ 下界。此例也说明三有理因子的充分条件允许其他因子在 $\mathbb Q$ 上不可约。没有这三个有理因子时，本书不主张任意单个形式都能逆推 ABC。
 
 \entry{053}{统一的二元型单位值界}
 \topicclass{等价判据 · 二元型}
@@ -3325,8 +3477,33 @@ h_A(P)\ll_{X,D,A}1+\sum_{p\in S}\log p
 \[
 (d-2-\eta)\log\max(|x|,|y|)\le\sum_{p\in S}\log p+B_{F,\eta}.
 \]
-\forward 取\topicref{016}的对数并用根基只包含 $S$ 中素数。
-\backward 对标准三元组取 $F=XY(X+Y)$、$(x,y)=(a,b)$，令 $S$ 恰为 $abc$ 的素因子集合。用 $c\le2\max(a,b)$，得到\topicref{003}。因此对所有 $F,S$ 的一致命题与\topicref{001}等价；固定 $S$ 的有限性不够。
+
+\paragraph{定义与支集。}
+这里所谓单位值是指 $F(x,y)$ 属于 $\mathbb Z[S^{-1}]^\times$，且为非零整数。这等价于其全部素因子位于 $S$；符号和素数重数不受限制。令
+\[
+S_F(x,y)=\{p:p\mid F(x,y)\}.
+\]
+其集合有限且是满足单位值条件的最小 $S$。当 $F(x,y)=\pm1$ 时，该集合为空，权重为零。
+
+\forward 对固定 $F$ 与 $0<\eta<d-2$，将 \topicref{016} 取对数：
+\[
+(d-2-\eta)\log M
+\le\log\rad(F(x,y))-\log C_{F,\eta}.
+\]
+因为 $S_F(x,y)\subseteq S$，根基对数至多为 $\sum_{p\in S}\log p$，得到本条，且 $B_{F,\eta}$ 可取 $\max(0,-\log C_{F,\eta})$，不依赖 $S$。
+\backward 对任意本原 $(x,y)$ 且 $F(x,y)\ne0$，取 $S=S_F(x,y)$。于是本条直接给出
+\[
+\rad(F(x,y))\ge e^{-B_{F,\eta}}M^{d-2-\eta}.
+\]
+对所有 $0<\eta<d-2$ 成立已足以恢复 \topicref{016}，因为更大参数时右边的高度幂至多为1。或者取 $F=XY(X+Y)$ 和 $(a,b)$，直接恢复标准三元组的根基下界。
+
+\paragraph{有限性和定量差别。}
+对固定 $S$，上述不等式意味着
+\[
+M\le\exp\!\left(\frac{\sum_{p\in S}\log p+B_{F,\eta}}
+{d-2-\eta}\right).
+\]
+因此允许的本原整数对有限。对 $S=\varnothing$，它控制 Thue 方程 $F(x,y)=\pm1$。但固定每个 $S$ 的有限性本身只给出一个可能任意依赖 $S$ 的高度界，不能据此导出对全部 $S$ 统一的加法常数。这里的定量系数是本条与一般单位值有限性区别所在。
 
 \entry{048}{两整数同次幂差的根基}
 \topicclass{等价判据 · 幂变换}
@@ -3335,8 +3512,39 @@ h_A(P)\ll_{X,D,A}1+\sum_{p\in S}\log p
 \rad(xy(x^k-y^k))\gg_{k,\varepsilon} x^{k-\varepsilon}
 \]
 与\topicref{001}等价。
-\forward $(y^k,x^k-y^k,x^k)$ 为标准三元组，根基恰为式中根基。以\topicref{003}取误差 $\eta=\varepsilon/k$（先取 $0<\varepsilon<k$）即得。
-\backward 对标准三元组取 $x=c,y=b$。因 $x^k-y^k=aQ$，其中 $Q=\sum_{j=0}^{k-1}c^{k-1-j}b^j\le kc^{k-1}$，有 $\rad(xy(x^k-y^k))\le kRc^{k-1}$。与本条下界比较，得 $R\gg_{k,\varepsilon}c^{1-\varepsilon}$，即\topicref{003}。此归约与\topicref{011}共享幂变换。
+
+\paragraph{无条件引理：幂差与本原性。}
+固定 $k\ge2$，设 $x>y>0$ 且 $\gcd(x,y)=1$。恒有
+\[
+x^k-y^k=(x-y)Q_k(x,y),\qquad
+Q_k=\sum_{j=0}^{k-1}x^{k-1-j}y^j.
+\]
+每项为正且至多 $x^{k-1}$，故 $0<Q_k\le kx^{k-1}$。又
+\[
+\gcd(y^k,x^k-y^k)=\gcd(y^k,x^k)=1,
+\]
+所以 $(y^k,x^k-y^k,x^k)$ 为标准三元组，其根基恰为 $\rad(xy(x^k-y^k))$。这个恒等式不依赖任何猜想。
+
+\forward 先取 $0<\varepsilon<k$，令 $\eta=\varepsilon/k$。将根基下界应用于新三元组，得到
+\[
+\rad(xy(x^k-y^k))\ge C_{\varepsilon/k}(x^k)^{1-\varepsilon/k}
+=C_{\varepsilon/k}x^{k-\varepsilon}.
+\]
+若 $\varepsilon\ge k$，由根基至少为1直接成立。
+\backward 给定任意标准三元组，取 $(x,y)=(c,b)$。因 $c-b=a$，有 $xy(x^k-y^k)=abc Q_k(c,b)$，从而
+\[
+\rad(xy(x^k-y^k))\le R\,|Q_k(c,b)|
+\le kRc^{k-1}.
+\]
+对本条选择 $0<\eta<1$，将其下界与上述上界比较：
+\[
+C_{k,\eta}c^{k-\eta}\le kRc^{k-1},
+\quad R\ge(C_{k,\eta}/k)c^{1-\eta}.
+\]
+由 \topicref{003} 恢复 ABC。注意本逆向只使用幂差恒等式，而没有假定完全幂和项的受限猜想。
+
+\paragraph{算例与指数。}
+取 $k=3,x=3,y=2$，则 $x^3-y^3=19$，新三元组为 $(8,19,27)$，根基 $2\cdot3\cdot19=114$。若原三元组为 $(1,2,3)$，则 $Q_3(3,2)=19\le27$，根基上界为 $3\cdot6\cdot3^2=162$。在二元型语言中 $XY(X^k-Y^k)$ 的次数是 $k+2$，对应 Granville--Langevin 指数 $k-\varepsilon$；这里的独立初等归约不需要调用一般二元型定理。
 
 \entry{079}{四个线性因子的根基判据}
 \topicclass{等价判据 · 幂变换}
@@ -3345,8 +3553,25 @@ h_A(P)\ll_{X,D,A}1+\sum_{p\in S}\log p
 \rad(xy(x-y)(x+y))\gg_\varepsilon x^{2-\varepsilon}
 \]
 与\topicref{001}等价。
-\forward 将\topicref{048}取 $k=2$，因 $x^2-y^2=(x-y)(x+y)$ 即得。
-\backward 取 $x=c,y=b$，根基至多为 $R(c+b)\le2Rc$，与本条下界比较得到\topicref{003}。此为\topicref{048}的特例，
+
+\paragraph{四点构型。}
+四线性因子 $X,Y,X-Y,X+Y$ 的零点为 $0,\infty,1,-1$。它们在特征零互异，在素数2处 $1,-1$ 发生碰撞，但截断计数按并集只计一次。对于互素 $x,y$，有
+\[
+\gcd(x,x\pm y)=\gcd(y,x\pm y)=1,\qquad
+\gcd(x-y,x+y)\mid2.
+\]
+最后一个结论来自公因子同时整除 $2x,2y$。因此唯一可能在两个差和因子之间重复出现的素数是2。
+
+\forward 将 \topicref{048} 取 $k=2$，利用 $x^2-y^2=(x-y)(x+y)$ 即得。也可以直接将根基下界用于 $(y^2,x^2-y^2,x^2)$，误差取 $\eta=\varepsilon/2$，当 $0<\varepsilon<2$ 时得到高度指数 $2-\varepsilon$，其余参数显然。
+\backward 对标准三元组取 $x=c,y=b$，于是 $x-y=a$，四因子乘积为 $abc(c+b)$。由根基的次乘性及 $c+b\le2c$，
+\[
+C_\eta c^{2-\eta}
+\le\rad(abc(c+b))\le2Rc.
+\]
+所以 $R\ge(C_\eta/2)c^{1-\eta}$，对全部 $0<\eta<1$ 成立即恢复基准猜想。
+
+\paragraph{算例与两条路线。}
+取 $x=9,y=8$，四因子积为 $9\cdot8\cdot1\cdot17$，根基为102。取 $x=3,y=1$ 时，$x-y=2,x+y=4$ 的共同素数为2，根基仍只保留一次2。该判据既可从一般二元型定理推出，也可通过平方恒等式直接推出；后者不依赖 Belyi 理论。两种路线证明的是同一条等价表达，不应重复统计为彼此独立的猜想。
 
 \entry{082}{固定奇次幂和的根基}
 \topicclass{等价判据 · 幂变换}
@@ -3355,8 +3580,35 @@ h_A(P)\ll_{X,D,A}1+\sum_{p\in S}\log p
 \rad(xy(x^k+y^k))\gg_{k,\varepsilon}\max(x,y)^{k-\varepsilon}
 \]
 对每个 $\varepsilon>0$ 成立，与\topicref{001}等价。
-\forward 对标准三元组 $(x^k,y^k,x^k+y^k)$ 应用\topicref{003}，选择 $\eta=\varepsilon/k$（小误差情形）。
-\backward 对标准三元组取 $(x,y)=(a,b)$。因 $k$ 为奇数，$a^k+b^k=cQ$，其中 $Q$ 为次数 $k-1$ 的整系数型，$0<Q\ll_k c^{k-1}$。故 $\rad(xy(x^k+y^k))\ll_k Rc^{k-1}$；而 $\max(a,b)\ge c/2$。比较两界即得\topicref{003}。此条与\topicref{081}、\topicref{048}属于相关的二元型及幂变换族；偶次幂没有这里的 $X+Y$ 因子，不能直接照搬反向证明。
+
+\paragraph{奇次幂的分解。}
+固定奇整数 $k\ge3$。因 $(-Y)^k=-Y^k$，有
+\[
+X^k+Y^k=(X+Y)
+\sum_{j=0}^{k-1}(-1)^jX^{k-1-j}Y^j.
+\]
+设右边第二因子为 $Q_k(X,Y)$。在正整数 $x,y$ 上，$Q_k(x,y)=(x^k+y^k)/(x+y)>0$。令 $M=\max(x,y)$，则
+\[
+Q_k(x,y)\le 2M^k/(x+y)\le2M^{k-1}.
+\]
+此式也可通过逐项绝对值估计得到较粗的 $kM^{k-1}$ 上界。
+
+\forward 若 $\gcd(x,y)=1$，则 $(x^k,y^k,x^k+y^k)$ 为标准三元组，其和项至少为 $M^k$。对 $0<\varepsilon<k$ 取 $\eta=\varepsilon/k$，根基下界给出
+\[
+\rad(xy(x^k+y^k))
+\ge C_{\varepsilon/k}(x^k+y^k)^{1-\varepsilon/k}
+\ge C_{\varepsilon/k}M^{k-\varepsilon}.
+\]
+较大的误差参数由根基至少为1处理。
+\backward 对标准三元组取 $x=a,y=b$，于是 $x+y=c$，故乘积为 $abcQ_k(a,b)$，根基至多 $2Rc^{k-1}$。又 $M\ge c/2$。取 $0<\eta<1$，本条给出
+\[
+C_{k,\eta}2^{-(k-\eta)}c^{k-\eta}
+\le2Rc^{k-1}.
+\]
+移项得到 $R\ge C_{k,\eta}2^{-(k-\eta+1)}c^{1-\eta}$，即 ABC 根基下界。
+
+\paragraph{算例与奇偶限制。}
+$k=3$ 时 $Q_3(x,y)=x^2-xy+y^2$；对 $(a,b,c)=(1,8,9)$，有 $1+8^3=513=9\cdot57$，根基 $\rad(1\cdot8\cdot513)=114$。偶数 $k$ 时 $X+Y$ 不整除 $X^k+Y^k$，因为代入 $X=-Y$ 得 $2Y^k$。所以这条逆向构造不能直接推广至偶次幂和；这并不是对其他可能归约方式的否定。
 
 \entry{026}{整系数多项式值的根基下界}
 \topicclass{条件推论}
@@ -3365,9 +3617,29 @@ h_A(P)\ll_{X,D,A}1+\sum_{p\in S}\log p
 \rad(F(m))\gg_{F,\varepsilon}|m|^{d-1-\varepsilon}
 \quad (m\in\mathbb Z,\ |m|\ge1,\ F(m)\ne0).
 \]
+
+\paragraph{预备引理：从仿射多项式到齐次型。}
+令 $F(T)=a_dT^d+\cdots+a_0$，$a_d\ne0$。其通常齐次化为
+\[
+F_h(X,Y)=\sum_{j=0}^d a_j X^jY^{d-j}.
+\]
+由于 $F_h(1,0)=a_d\ne0$，无穷远点不是其零点。又因 $F$ 无重根，有限零点对应的所有几何线性因子互异。故 $G(X,Y)=YF_h(X,Y)$ 恰有 $d+1$ 个互异几何线性因子，新增的 $Y$ 因子不会与其他因子重复。
+
 \begin{proof}
-取齐次化 $G(X,Y)=Y^{d+1}F(X/Y)$。它是次数 $d+1$ 的无重因子二元型：齐次化本身在无穷远不消失，故额外的 $Y$ 不是重复因子。对 $(m,1)$ 应用\topicref{016}即得。深层输入是 Granville--Langevin 定理。
+当 $|m|\ge1$ 且 $F(m)\ne0$ 时，$(m,1)$ 本原，且 $G(m,1)=F(m)$。应用 \topicref{016} 于次数 $d+1\ge3$ 的 $G$，得到
+\[
+\rad(F(m))=\rad(G(m,1))
+\ge C_{G,\varepsilon}|m|^{(d+1)-2-\varepsilon}.
+\]
+这就是所需指数 $d-1-\varepsilon$。另由系数和 $A_F=\sum_{j=0}^d|a_j|$ 可无条件得到
+\[
+|F(m)|\le A_F|m|^d\quad(|m|\ge1).
+\]
+以上两条估计在后续将反复比较。
 \end{proof}
+
+\paragraph{重复根的处理与例子。}
+若一般非零 $F$ 有重根，可以写为固定常数乘不同不可约多项式的幂的乘积。以 $F_{\rm red}$ 表示不同本原因子各出现一次的乘积，则 $\rad(F(m))\ge\rad(F_{\rm red}(m))$（取整数内容分解）。若 $F_{\rm red}$ 次数 $r\ge2$，同一论证给出指数 $r-1-\varepsilon$，而非 $d-1-\varepsilon$。例如 $F(T)=(T-1)^2(T+1)$ 的约化部分为 $T^2-1$，可得到 $|m|^{1-\varepsilon}$ 的下界；不能因原多项式次数3而直接使用指数2。对 $F(T)=T^3-2$，无重根条件满足，因而 $\rad(m^3-2)\gg |m|^{2-\varepsilon}$。这些都是对固定多项式的一致估计，常数允许依赖其系数。
 
 \entry{027}{连续整数积的根基}
 \topicclass{条件推论}
@@ -3376,9 +3648,34 @@ h_A(P)\ll_{X,D,A}1+\sum_{p\in S}\log p
 \rad\!\left(\prod_{j=0}^{\ell-1}(m+j)\right)
 \gg_{\ell,\varepsilon}m^{\ell-1-\varepsilon},\qquad m\ge1 .
 \]
+
+\paragraph{连续整数的素因子重合。}
+设 $P_\ell(T)=T(T+1)\cdots(T+\ell-1)$。对任意 $0\le i<j<\ell$，有
+\[
+\gcd(m+i,m+j)\mid j-i.
+\]
+因此大于 $\ell-1$ 的素数至多整除其中一个整数；只有固定的有限个小素数可能在不同因子间重复出现。若 $p\le\ell-1$，其重复出现次数至多为 $\ell$。这给出两种根基写法间的固定比较：
+\[
+\rad(P_\ell(m))\le\prod_{j=0}^{\ell-1}\rad(m+j)
+\le C_\ell\rad(P_\ell(m)),
+\]
+其中可取 $C_\ell=\prod_{p\le\ell-1}p^{\ell-1}$。这两个不等式不依赖 ABC，也不要求相邻整数以外的各项都互素。
+
 \begin{proof}
-多项式 $\prod_{j=0}^{\ell-1}(X+j)$ 有 $\ell$ 个互异根，直接应用\topicref{026}。
+$P_\ell$ 的次数为 $\ell$，零点为 $0,-1,\ldots,-(\ell-1)$，互异且为整数。由于 $m\ge1$，其值不为零。直接应用 \topicref{026} 得
+\[
+\rad(P_\ell(m))\ge C_{\ell,\varepsilon}m^{\ell-1-\varepsilon}.
+\]
+同时由每一项 $m+j\le\ell m$，得到 $P_\ell(m)\le\ell^\ell m^\ell$。结合根基下界还可得
+\[
+\frac{P_\ell(m)}{\rad(P_\ell(m))}
+\ll_{\ell,\varepsilon}m^{1+\varepsilon}.
+\]
+它控制连续整数积的重复素因子损失。
 \end{proof}
+
+\paragraph{算例与限制。}
+当 $\ell=3,m=8$ 时，乘积 $8\cdot9\cdot10=720$，根基为30；因子8与10共享素数2。对 $\ell=2$，相邻两数互素，得到的根基下界为 $m^{1-\varepsilon}$，也可通过固定差1的三元组直接建立。这里始终固定 $\ell$；若 $\ell$ 随 $m$ 增长，常数 $C_{\ell,\varepsilon}$ 的依赖不能忽略。
 
 \entry{028}{多项式值中恰出现一次的素因子}
 \topicclass{条件推论}
@@ -3386,23 +3683,90 @@ h_A(P)\ll_{X,D,A}1+\sum_{p\in S}\log p
 \[
 s_1(F(m))\gg_{F,\varepsilon}|m|^{d-2-\varepsilon}.
 \]
+
+\paragraph{三种素因子统计。}
+令 $N\ne0$，写 $|N|=\prod_pp^{e_p}$。$s_1(N)$ 只收集 $e_p=1$ 的素数；根基收集所有 $e_p>0$ 的素数；平方自由核则收集奇数赋值的素数。因此 $s_1(N)\mid\operatorname{sf}(|N|)\mid\rad(N)$，但一般不相等。特别地，$s_1$ 可以在某个整数根基很大时仍等于1。
+
 \begin{proof}
-逐素数比较得到 $\rad(N)^2\le s_1(N)|N|$。将\topicref{026}的误差取 $\varepsilon/2$，再用 $|F(m)|\ll_F |m|^d$ 即得。这控制的是指数恰为1的素因子积，不是最大平方自由因子或平方自由核（指数为奇数的素因子积）。
+逐素数比较 $\rad(N)^2$ 与 $s_1(N)|N|$ 的赋值。若 $e_p=1$，两边赋值均为2；若 $e_p\ge2$，右边为 $e_p$、左边为2；若 $e_p=0$，两边均为0。故有整除关系
+\[
+\rad(N)^2\mid s_1(N)|N|,\qquad
+s_1(N)\ge \frac{\rad(N)^2}{|N|}.
+\]
+将 $N=F(m)$ 代入。由 \topicref{026} 取误差 $\varepsilon/2$，再使用系数和上界，得到
+\[
+s_1(F(m))\ge
+\frac{C_{F,\varepsilon/2}^{\,2}}{A_F}
+ |m|^{2(d-1-\varepsilon/2)-d}.
+\]
+化简指数为 $d-2-\varepsilon$，即得结论。
 \end{proof}
+
+\paragraph{进一步推论与门槛。}
+当 $d\ge3$ 时选 $0<\varepsilon<d-2$，可知 $s_1(F(m))$ 随 $|m|$ 趋于无穷，因此充分大的非零多项式值必至少有一个赋值恰为1的素数。事实上，对于固定有限素数集 $S$，若所有一次赋值素数均属于 $S$，则 $s_1(F(m))\le\prod_{p\in S}p$，只有有限多个这样的 $m$。这不意味着每个 $F(m)$ 完全平方自由，也不意味着一次赋值素数的数目必趋于无穷，因为单个素数也可很大。当 $d=2$ 时上述指数不再为正，不能由此论证推出同样的结论。
 
 \entry{034}{无重根多项式的完全幂值}
 \topicclass{条件推论}
 假设\topicref{001}。设 $F\in\mathbb Z[X]$ 无重根，次数 $d\ge3$。则满足 $F(m)=y^k$、$|y|\ge2,k\ge2$ 的整数 $m$ 只有有限多个。
+
+\paragraph{研究背景与指数门槛。}
+完全幂方程的关键在于根基对指数不敏感。若 $N=y^k$，$|y|\ge2,k\ge2$，则 $\rad(N)=\rad(y)\le |N|^{1/k}$。相比之下，无重根多项式的根基下界随自变量接近 $|m|^{d-1}$。只要两种增长指数之间有正间隙，即可控制解的高度。经典 Schinzel--Tijdeman \cite{schinzeltijdeman} 研究了变指数多项式幂值方程，本条给出由 ABC 导出的另一种统一高度证明。
+
 \begin{proof}
-若存在这种表示，$\rad(F(m))=\rad(y)\le |F(m)|^{1/2}\ll_F |m|^{d/2}$。另一方面\topicref{026}给出指数 $d-1-\varepsilon$ 的下界。选择 $0<\varepsilon<d/2-1$，即得 $|m|$ 有界。每个固定非零幂值且 $|y|\ge2$ 的指数也有界。此为条件证明，不排斥某些特殊情形已有无条件结论。
+令 $A_F$ 为系数绝对值之和。对 $|m|\ge1$ 的任意解，由 $|F(m)|\ge4$ 及 $k\ge2$ 有
+\[
+\rad(F(m))\le |F(m)|^{1/k}
+\le A_F^{1/2}|m|^{d/2}.
+\]
+另一方面，对于 $d\ge3$，选择固定 $\varepsilon_0=(d-2)/4>0$，由 \topicref{026} 得
+\[
+C_{F,\varepsilon_0}|m|^{d-1-\varepsilon_0}
+\le A_F^{1/2}|m|^{d/2}.
+\]
+注意 $d-1-\varepsilon_0-d/2=(d-2)/4>0$。因此
+\[
+|m|\le
+\max\!\left(1,
+(A_F^{1/2}/C_{F,\varepsilon_0})^{4/(d-2)}
+\right).
+\]
+这统一控制所有 $k\ge2$，不需要先固定指数。$m=0$ 至多增加一个自变量。固定任一个允许的 $m$，由 $2^k\le|F(m)|$ 可知
+\[
+k\le\log|F(m)|/\log2.
+\]
+每个 $k$ 对应的整数 $y$ 至多两个，故全部三元组 $(m,y,k)$ 有限。
 \end{proof}
+
+\paragraph{更一般的固定指数下界。}
+若事先要求 $k\ge k_0\ge2$，比较的指数间隙为 $d-1-d/k_0$；只要为正，同一证明适用。例如 $d=2,k_0=3$ 时仍有正间隙。但 $d=2,k_0=2$ 时恰无间隙，而且确实存在无限族：$F(m)=2m^2+1$ 的平方值对应 Pell 方程 $y^2-2m^2=1$。因此不能任意删除次数或指数条件。本条的常数有效性依赖 ABC 根基下界是否可计算，不将条件证明误称为无条件有效算法。
 
 \entry{046}{无重根多项式的强力数值}
 \topicclass{条件推论}
 称非零整数 $n$ 为强力数值，若每个 $p\mid n$ 均有 $v_p(n)\ge2$。假设\topicref{001}，次数 $d\ge3$ 且无重根的 $F\in\mathbb Z[X]$ 只有有限多个整数自变量 $m$ 使 $F(m)\ne0$ 为强力数值。
+
+\paragraph{强力数的初等结构。}
+若 $n\ne0$ 且所有正赋值至少为2，则称 $|n|$ 为强力数（亦称平方满数）；$\pm1$ 按空支集约定也满足条件。逐素数可写
+\[
+|n|=u^2v^3,\qquad v\text{ 为正平方自由整数}.
+\]
+具体而言，偶数赋值 $e$ 取 $v_p(u)=e/2,v_p(v)=0$；奇数赋值 $e\ge3$ 取 $v_p(u)=(e-3)/2,v_p(v)=1$。因此强力数不必是单一完全幂，例如 $72=2^3 3^2=3^2\cdot2^3$，其两个指数的最大公因子为1。
+
 \begin{proof}
-强力数值满足 $\rad(F(m))\le |F(m)|^{1/2}$。\topicref{026}给出 $\rad(F(m))\gg |m|^{d-1-\varepsilon}$，对 $|m|\ge1$ 取 $0<\varepsilon<d/2-1$ 比较指数即可；$m=0$ 至多增加一个自变量。这比\topicref{034}的完全幂值条件宽，因为不同素数的指数可不同。
+由每个正赋值至少为2，可知 $\rad(n)^2\mid |n|$，于是 $\rad(n)\le |n|^{1/2}$。若 $n=F(m)\ne0$，$|m|\ge1$，则
+\[
+C_{F,\varepsilon}|m|^{d-1-\varepsilon}
+\le \rad(F(m))\le A_F^{1/2}|m|^{d/2}.
+\]
+固定 $0<\varepsilon<d/2-1$，得到
+\[
+|m|^{d/2-1-\varepsilon}
+\le A_F^{1/2}/C_{F,\varepsilon}.
+\]
+故 $|m|$ 有界。$m=0$ 及 $F(m)=\pm1$ 的情形均不会产生无限多个自变量，因为非常数多项式的固定值只有有限个整数原像。
 \end{proof}
+
+\paragraph{与一次赋值判据的联系。}
+强力数恰满足 $s_1(n)=1$，所以也可直接由 \topicref{028} 的正指数下界得到有限性。完全幂值是强力数值的子集，因而本条蕴含前一专题中自变量的有限性。更强地，若每个素因子赋值至少为固定 $r\ge2$，则 $\rad(n)\le|n|^{1/r}$，指数间隙为 $d-1-d/r$。只要该量为正，同样得到条件有限性。这里没有断言各个多项式值的强力数分布或给出无条件密度。
 
 \entry{047}{多项式值的最大平方因子}
 \topicclass{条件推论}
@@ -3410,9 +3774,26 @@ s_1(F(m))\gg_{F,\varepsilon}|m|^{d-2-\varepsilon}.
 \[
 T(m)\ll_{F,\varepsilon}|m|^{1+\varepsilon}\quad (|m|\ge1).
 \]
+
+\paragraph{平方部分的唯一分解。}
+对于 $N\ne0$，令 $T=\prod_{p\mid N}p^{\lfloor v_p(N)/2\rfloor}$，则 $T^2$ 是整除 $|N|$ 的最大完全平方因子。写 $D=\operatorname{sf}(|N|)$，有 $|N|=DT^2$。对于 $e\ge1$，$\lfloor e/2\rfloor\le e-1$，所以
+\[
+T\mid \frac{|N|}{\rad(N)},\qquad
+T\le |N|/\rad(N).
+\]
+例如 $N=72$ 时，$T=6,D=2,\rad(N)=6$，重复因子商为12；平方因子36与其平方根6必须区分。
+
 \begin{proof}
-逐素数有 $\lfloor v_p(n)/2\rfloor\le v_p(n)-1$（$v_p(n)\ge1$），故 $T(m)\le |F(m)|/\rad(F(m))$。以\topicref{026}的下界除 $|F(m)|\ll_F |m|^d$ 即得。这里 $T$ 是平方因子的平方根，不是平方因子本身。
+取 $N=F(m)$。对 $|m|\ge1,F(m)\ne0$，使用 \topicref{026} 及系数上界，得到
+\[
+T(m)\le \frac{|F(m)|}{\rad(F(m))}
+\le \frac{A_F}{C_{F,\varepsilon}}|m|^{1+\varepsilon}.
+\]
+从而最大平方因子本身满足 $T(m)^2\ll |m|^{2+2\varepsilon}$。若希望以 $2+\delta$ 记指数，只需取 $\varepsilon=\delta/2$。
 \end{proof}
+
+\paragraph{对大平方素因子的应用。}
+若某素数满足 $p^2\mid F(m)$，则 $p\mid T(m)$，因而 $p\ll_{F,\varepsilon}|m|^{1+\varepsilon}$。对 $1\le m\le X$，可以将平方因子筛的候选素数限制到 $O(X^{1+\varepsilon})$。但这并不足以直接控制所有 $p>X$ 的筛尾，因为候选素数仍可能多于 $X$，并且每个素数对应的模 $p^2$ 剩余类计数有端点误差。下一专题须另引 Granville 的条件筛法定理。
 
 \entry{050}{平方自由多项式值的自然密度}
 \topicclass{条件推论}
@@ -3421,9 +3802,44 @@ T(m)\ll_{F,\varepsilon}|m|^{1+\varepsilon}\quad (|m|\ge1).
 \lim_{X\to\infty}\frac{\#\{1\le m\le X:F(m)\ne0,\ |F(m)|\text{ 平方自由}\}}{X}
 =\prod_p(1-\rho_F(p^2)/p^2)>0.
 \]
+
+\paragraph{局部障碍和固定因子。}
+记 $B=\gcd\{|F(n)|:n\in\mathbb Z,\ F(n)\ne0\}$，它是正整数，且 $p^2\mid B$ 当且仅当 $p^2$ 整除所有整数值。本条的假设排除这类局部障碍，即 $B$ 平方自由。Granville \cite{granville1998} 第992页定理1处理更一般的固定因子：取最小正因子 $B'$ 使 $B/B'$ 平方自由，然后统计 $F(n)/B'$ 的平方自由值。本条中 $B'=1$，故可直接使用原多项式。
+
+\paragraph{有限筛的完整计算。}
+固定 $Y\ge2$，令 $M_Y=\prod_{p\le Y}p^2$。满足 $p^2\nmid F(m)$ 对每个 $p\le Y$ 成立的整数，恰位于模 $M_Y$ 的若干剩余类中。对单个 $p$，允许的剩余类数为 $p^2-\rho_F(p^2)$。中国剩余定理给出允许的类数为各项乘积，故若 $A_Y(X)$ 统计 $1\le m\le X$ 中满足有限筛条件的整数，则
+\[
+A_Y(X)=X\prod_{p\le Y}
+ (1-\rho_F(p^2)/p^2)+O(M_Y).
+\]
+当 $Y$ 固定且 $X\to\infty$ 时，端点误差除以 $X$ 趋于0。
+
+\paragraph{Euler 乘积收敛和正性。}
+因为 $F$ 无重根，$F,F'$ 在 $\mathbb Q[T]$ 上互素，存在整系数多项式 $U,V$ 和非零整数 $c_F$ 使 $UF+VF'=c_F$。对 $p\nmid c_F$，模 $p$ 根处导数非零，每个根 $a$ 模 $p$ 恰有一个提升至模 $p^2$ 的根：写 $a+pt$，由
+\[
+F(a+pt)\equiv F(a)+ptF'(a)\pmod{p^2}
+\]
+可唯一解出 $t\bmod p$。排除有限个内容及退化素数后，模 $p$ 根数至多 $d$，故 $\rho_F(p^2)\le d$。于是 $\sum_p\rho_F(p^2)/p^2$ 收敛。每个局部因子为正（无固定平方因子），而充分大素数的 $-\log(1-u)$ 在 $u=\rho_F(p^2)/p^2$ 时至多 $2u$，因此无限乘积收敛到正数。
+
 \begin{proof}
-这是 Granville \cite{granville1998} 第992页定理1的相应情形。其一般版本先取所有整数值的固定公因子 $B$，再除以使 $B/B'$ 平方自由的最小因子 $B'$；本条假设无固定平方因子，故 $B'=1$。对有限素数集合筛去 $p^2\mid F(m)$，中国剩余定理给出有限乘积密度。除有限个坏素数外，由 Hensel 引理 $\rho_F(p^2)\le\deg F$，故乘积收敛且因无固定平方因子而为正。关键的无限筛尾误差控制来自该文的 ABC 条件论证；仅凭有限乘积收敛不能推出密度公式。密度公式的成立依赖该条件筛法定理。
+令 $A(X)$ 统计真正平方自由的非零值，并令 $E_Y(X)$ 统计 $1\le m\le X$、$F(m)\ne0$ 且存在 $p>Y$ 满足 $p^2\mid F(m)$ 的整数。于是
+\[
+A_Y(X)-E_Y(X)-O_F(1)\le A(X)\le A_Y(X).
+\]
+有限筛只给出上界及固定 $Y$ 的密度。要交换两个极限，需要证明
+\[
+\lim_{Y\to\infty}\limsup_{X\to\infty}E_Y(X)/X=0
+\]
+或其他足以控制筛尾的估计。对于 $Y<p\le X$ 且 $Y$ 超过所有坏素数，根数上界及剩余类计数给出
+\[
+\sum_{Y<p\le X}\rho_F(p^2)(X/p^2+1)
+\ll_F X/Y+\pi(X).
+\]
+由 Chebyshev 上界 $\vartheta(X)\ll X$，将素数分成 $p\le\sqrt X$ 与 $p>\sqrt X$ 两组，得 $\pi(X)\ll X/\log X$。所以这一段筛尾可初等控制。真正困难的是更大的素数平方；前一专题的平方因子界本身不能消除这部分。本书在这里调用 Granville 第992页定理1的完整条件密度结论，而不把上述有限筛论证冒充其全部证明。由于 $B'=1$ 且无重根，定理的局部因子正是所述 $\rho_F(p^2)$，故得到命题中的极限及正性。
 \end{proof}
+
+\paragraph{局部算例和证明边界。}
+取 $F(T)=T^2+1$，在模4下无根，故 $p=2$ 的局部因子为1；奇素数 $p\equiv1\pmod4$ 时有两个模 $p$ 根且各唯一提升，$p\equiv3\pmod4$ 时无根。因此对应密度为 $\prod_{p\equiv1\ (4)}(1-2/p^2)$。该二次例子本身亦有无条件的筛法证明。反之 $F(T)=4T^2+4$ 的每个整数值都被4整除，局部因子为0，不满足本条。一般高次数情形的无限筛尾属于外部深层输入，仍须独立核查 Granville 论文的完整证明。
 
 \entry{051}{代数无理数的 Roth 型逼近}
 \topicclass{条件推论}
@@ -3432,16 +3848,63 @@ T(m)\ll_{F,\varepsilon}|m|^{1+\varepsilon}\quad (|m|\ge1).
 |\alpha-x/y|\gg_{\alpha,\varepsilon} y^{-2-\varepsilon}
 \]
 对互素整数 $x,y$、$y\ge1$ 成立。
+
+\paragraph{历史背景与 Liouville 型初等界。}
+Roth \cite{roth1955} 于1955年无条件证明代数无理数的有理逼近指数不能超过2。本条展示 ABC 经二元型判据通向同一数量级的条件证明。先令 $f\in\mathbb Z[T]$ 为 $\alpha$ 的本原不可约最小多项式，次数为 $d\ge2$，令 $F(X,Y)=Y^df(X/Y)$。由于特征零下不可约多项式可分，$F$ 无重因子；又因 $\alpha$ 无理且 $f$ 不可约，$F(x,y)\ne0$ 对 $y>0$ 的整数对恒成立。
+
+\paragraph{实位置的辅助估计。}
+在 $|x/y-\alpha|\le1$ 时，定义 $A_\alpha=\max_{|t-\alpha|\le1}|f'(t)|>0$。由实均值定理及 $f(\alpha)=0$，
+\[
+1\le|F(x,y)|=y^d|f(x/y)|
+\le A_\alpha y^d|x/y-\alpha|.
+\]
+这先给出无条件的 $A_\alpha^{-1}y^{-d}$ 下界，即 Liouville 型估计。远离 $\alpha$ 的分数距离大于1，容易统一吸收进常数。
+
 \begin{proof}
-若 $\alpha$ 次数为2，取整系数最小多项式 $f$ 及齐次化 $F(X,Y)=Y^2 f(X/Y)$。因 $F(x,y)$ 为非零整数，$1\le|F(x,y)|$；在 $|x/y-\alpha|\le1$ 时，均值定理给出 $|F(x,y)|\le C_\alpha y^2|x/y-\alpha|$，故距离至少为 $C_\alpha^{-1}y^{-2}$。其余距离大于1，直接纳入常数。若次数 $d\ge3$，令 $F(X,Y)$ 为其最小多项式的整系数齐次化。由\topicref{016}及 $|F(x,y)|\ge\rad(F(x,y))$ 得 $|F(x,y)|\gg y^{d-2-\varepsilon}$；在 $|x/y-\alpha|\le1$ 时，多项式均值定理给出 $|F(x,y)|\ll_\alpha y^d|\alpha-x/y|$。两式合并。其余分数的距离超过1，易于纳入常数。Roth 定理已有无条件证明；本条展示 ABC 的条件推导，不提供反向蕴涵。
+若 $d=2$，上述初等界已经强于所需的 $y^{-2-\varepsilon}$。若 $d\ge3$，对本原 $(x,y)$ 使用 \topicref{016}，令 $M=\max(|x|,y)$，先取 $0<\varepsilon<d-2$。由 $M\ge y$ 得
+\[
+|F(x,y)|\ge\rad(F(x,y))
+\ge C_{F,\varepsilon}y^{d-2-\varepsilon}.
+\]
+结合辅助估计，消去 $y^d$，得到
+\[
+|x/y-\alpha|\ge
+(C_{F,\varepsilon}/A_\alpha)y^{-2-\varepsilon}.
+\]
+若目标误差更大，可先取一个更小正参数再用 $y\ge1$。在距离大于1的情形，减小统一常数至不超过1即可。这恢复对每个正误差参数的完整 Roth 型不等式。
 \end{proof}
+
+\paragraph{算例与精度。}
+对 $\alpha=\sqrt2$，最小多项式为 $T^2-2$，若 $|x/y-\sqrt2|\le1$，则
+\[
+|x/y-\sqrt2|
+=\frac{|x^2-2y^2|}{y^2|x/y+\sqrt2|}
+\ge\frac{1}{(2\sqrt2+1)y^2}.
+\]
+对 $\alpha=\sqrt[3]2$，初等方法只给出指数3，而上述条件二元型下界把指数降至任意 $2+\varepsilon$。不能将 $\varepsilon$ 直接设为0；例如 Roth 定理本身也不宣称所有代数无理数的连分数部分商有界。此为已知无条件定理的条件归约，不提供逆向蕴涵。
 
 \entry{052}{Thue 不等式的有限性}
 \topicclass{条件推论}
 假设\topicref{001}。对不可约整系数齐次二元型 $F$、次数 $d\ge3$ 及固定 $M>0$，互素整数解 $0<|F(x,y)|\le M$ 只有有限多个。
+
+\paragraph{定义与前置条件。}
+Thue 型不等式在此指 $0<|F(x,y)|\le M_0$，其中 $F$ 为不可约齐次整系数二元型且次数 $d\ge3$。为了避免将上界与坐标高度混同，记 $H_0=\max(|x|,|y|)\ge1$。在特征零下，$F$ 的不可约性保证它在代数闭包上的几何线性因子无重，因此满足 \topicref{016} 的假设。
+
 \begin{proof}
-在\topicref{016}中取 $0<\varepsilon<d-2$。因 $M\ge|F(x,y)|\ge\rad(F(x,y))$，得到 $\max(|x|,|y|)^{d-2-\varepsilon}\ll_{F,\varepsilon} M$，所以有限。Thue 不等式已有无条件理论；若要由此计算有效高度界，须另有有效的\topicref{016}常数。
+固定 $\varepsilon_0=(d-2)/2>0$，对本原整数对应用二元型根基下界，得
+\[
+C_{F,\varepsilon_0}H_0^{(d-2)/2}
+\le\rad(F(x,y))\le|F(x,y)|\le M_0.
+\]
+于是
+\[
+H_0\le(M_0/C_{F,\varepsilon_0})^{2/(d-2)}.
+\]
+如果右边小于1，则无允许解。否则整数坐标均位于一个有限方格内；本原整数对当然只有有限多个。对于非本原整数对，设 $q=\gcd(|x|,|y|)>0$ 并作本原化 $(x,y)=q(x_0,y_0)$。齐次性给出 $F(x,y)=q^dF(x_0,y_0)$，而后者非零整数，所以 $q^d\le M_0$。因此也可将有限性扩展到所有整数对。
 \end{proof}
+
+\paragraph{与逼近的关系。}
+对于 $F(X,Y)=X^3-2Y^3$，方程 $|F(x,y)|=1$ 给出 $x/y$ 对 $\sqrt[3]2$ 的极好逼近（当 $y>0$ 且接近该根时）。由因式分解和均值估计可以看出其误差与 $y^{-3}$ 同阶，故与 Roth 型下界相冲突于充分大高度。二元型根基方法直接控制全体本原坐标，无须逐根区分实与复数零点。Thue 方程有限性已有无条件理论；本条所给常数若无有效 ABC 输入则未必可以数值计算。
 
 \entry{084}{实与有限素数处的同步逼近}
 \topicclass{条件推论}
@@ -3450,16 +3913,78 @@ T(m)\ll_{F,\varepsilon}|m|^{1+\varepsilon}\quad (|m|\ge1).
 |x/y-\alpha_\infty|\prod_{p\in S}|x/y-\alpha_p|_p
 \gg_{f,S,\varepsilon} M^{-2-\varepsilon},\qquad M=\max(|x|,y).
 \]
+
+\paragraph{预备知识：有限位置与归一化。}
+对素数 $p$，取 $|p|_p=p^{-1}$。固定不可约 $f\in\mathbb Z[T]$ 的实根 $\alpha_\infty$ 与有限集合 $S$ 上的整 $p$ 进根 $\alpha_p\in\mathbb Z_p$。本条采用同一多项式的根而非任意不同代数数。对本原坐标 $(x,y)$、$y>0$，置 $t=x/y$ 和 $M=\max(|x|,y)$，则 $F(x,y)=y^df(t)$ 为非零整数 $N$。
+
 \begin{proof}
-令 $F(X,Y)=Y^d f(X/Y)$。在实处由均值定理 $|F(x,y)|\ll_f M^d|x/y-\alpha_\infty|$。对 $p\in S$，本原性及 $x/y\in\mathbb Z_p$ 给出 $p\nmid y$；多项式差分恒等式在 $\mathbb Z_p$ 中给出 $|F(x,y)|_p\le|x/y-\alpha_p|_p$。令非零整数 $N=F(x,y)$，按 $|p|_p=p^{-1}$ 归一化，有 $|N|\prod_{p\in S}|N|_p=\prod_{p\notin S}p^{v_p(N)}\ge\rad(N)/\prod_{p\in S}p$。实处与各有限处估计相乘即给出 $M^d|x/y-\alpha_\infty|\prod_{p\in S}|x/y-\alpha_p|_p\gg_{f,S}\rad(N)$。最后由\topicref{016}下界得到结论。本条是条件的有限位置同步估计，不宣称替代一般的 Ridout 定理或子空间定理。
+\textbf{第一步：实位置。}
+在 $|t-\alpha_\infty|\le1$ 时，均值定理给出
+\[
+|N|\le A_f y^d|t-\alpha_\infty|
+\le A_f M^d|t-\alpha_\infty|.
+\]
+其中 $A_f$ 可以对 $f$ 的全部实根取有限最大值。
+
+\textbf{第二步：有限位置。}
+由 $|t-\alpha_p|_p\le1$ 和 $\alpha_p\in\mathbb Z_p$，超度量不等式给出 $t\in\mathbb Z_p$。本原性意味着 $p\nmid y$，故 $|y|_p=1$。写 $f(T)=\sum_j a_jT^j$，对 $t,\alpha_p\in\mathbb Z_p$ 使用
+\[
+t^j-\alpha_p^j=(t-\alpha_p)
+\sum_{i=0}^{j-1}t^{j-1-i}\alpha_p^i.
+\]
+整数系数和各项的 $p$ 进绝对值至多1，故
+\[
+|N|_p=|f(t)-f(\alpha_p)|_p
+\le |t-\alpha_p|_p.
+\]
+
+\textbf{第三步：有限位置乘积与根基。}
+对非零整数 $N$ 的唯一分解，使用归一化绝对值有精确恒等式
+\[
+|N|\prod_{p\in S}|N|_p
+=\prod_{p\notin S}p^{v_p(N)}.
+\]
+右端不小于 $\prod_{p\notin S,\ p\mid N}p$，故至少为 $\rad(N)/\prod_{p\in S}p$。把前两步相乘，得到
+\[
+A_f M^d|t-\alpha_\infty|
+ \prod_{p\in S}|t-\alpha_p|_p
+\ge\frac{\rad(N)}{\prod_{p\in S}p}.
+\]
+对无重因子型 $F$ 使用 \topicref{016}，除以 $M^d$ 即得
+\[
+|t-\alpha_\infty|\prod_{p\in S}|t-\alpha_p|_p
+\ge\frac{C_{F,\varepsilon}}{A_f\prod_{p\in S}p}
+M^{-2-\varepsilon}.
+\]
 \end{proof}
+
+\paragraph{例子与适用范围。}
+以 $f(T)=T^3-2$ 为例，其模5在 $T=3$ 处为零，导数 $3T^2$ 在该处不为零，故由 Hensel 引理存在 $\alpha_5\in\mathbb Z_5$ 且 $\alpha_5\equiv3\pmod5$。取 $t=3/2$ 则不满足这一特定模5近似；取 $t=8/1$ 虽满足模5近似却不满足所设实距离条件。这表明同步逼近要求两个位置同时受控。可选 $t=4/3$，它模5为3且距 $\sqrt[3]2$ 小于1，因此两处条件均满足。$S=\varnothing$ 时退化为实逼近。Ridout \cite{ridout1958} 已建立无条件的 $p$ 进 Roth 推广；这里仅展示由 ABC 得出的同一多项式、整局部根条件下的有限位置估计，不声称已替代一般子空间定理。
 
 \entry{085}{高次数二元型的完全幂值}
 \topicclass{条件推论}
 假设\topicref{001}。固定无重因子整系数齐次二元型 $F$，次数 $d\ge5$。本原整数对 $(x,y)$ 满足 $F(x,y)=z^k$、$|z|\ge2,k\ge2$ 的情形只有有限多个（包括指数）。
+
+\paragraph{齐次高度和次数门槛。}
+令 $M=\max(|x|,|y|)\ge1$，固定二元型的系数和为 $A_F$。则 $|F(x,y)|\le A_FM^d$。当 $F(x,y)=z^k$、$|z|\ge2,k\ge2$ 时，根基至多为 $|F(x,y)|^{1/2}$。与一元多项式不同，齐次型根基下界的指数为 $d-2-\varepsilon$，所以要使其大于 $d/2$，需要 $d>4$。
+
 \begin{proof}
-记 $M=\max(|x|,|y|)$。有 $\rad(F(x,y))\le|F(x,y)|^{1/2}\ll_F M^{d/2}$。由\topicref{016}取 $0<\varepsilon<d/2-2$，则 $M^{d-2-\varepsilon}\ll_{F,\varepsilon}M^{d/2}$，故 $M$ 有界。对固定的非零幂值，$|z|\ge2$ 又使 $k$ 有界。这是\topicref{034}的一般齐次版本，次数门槛来自两个高度指数之差。
+取 $\varepsilon_0=(d-4)/4>0$，由 \topicref{016} 及上述无条件估计，得到
+\[
+C_{F,\varepsilon_0}M^{d-2-\varepsilon_0}
+\le A_F^{1/2}M^{d/2}.
+\]
+消去右边的高度幂后，左边指数为 $(d-4)/4$。故
+\[
+M\le\max\!\left(1,
+(A_F^{1/2}/C_{F,\varepsilon_0})^{4/(d-4)}
+\right).
+\]
+因此本原坐标对有限。每个固定值 $F(x,y)$ 满足 $2^k\le |F(x,y)|$，故其可能指数及整数底数均有限。没有使用关于指数的额外先验上界。
 \end{proof}
+
+\paragraph{固定较大指数与边界。}
+若限定 $k\ge k_0$，只需 $d-2-d/k_0>0$，可采用任意小于这一间隙的误差参数。对于 $d=4,k_0=2$，间隙为零，不能直接推出有限性。事实上，四次无重因子型 $F(X,Y)=XY(X-Y)(X+Y)$ 对应曲线 $z^2=t(t-1)(t+1)$ 的平方值问题，需要其他方法研究；这里不据此宣称该具体形式存在无穷多个平方值。更一般地，强力数值的根基也不超过平方根，所以上述坐标高度证明同样控制 $d\ge5$ 的强力数值。这是与 \topicref{046} 相对应的齐次版本。
 
 \entry{086}{二次扭曲参数的高度控制}
 \topicclass{条件推论}
@@ -3467,9 +3992,42 @@ T(m)\ll_{F,\varepsilon}|m|^{1+\varepsilon}\quad (|m|\ge1).
 \[
 |D|\gg_{F,\varepsilon}M^{d-4-\varepsilon},\qquad M=\max(|x|,|y|).
 \]
+
+\paragraph{带符号平方自由核的定义。}
+对非零整数 $N$，令
+\[
+D=\operatorname{sgn}(N)\prod_{v_p(N)\ {\rm odd}}p,\qquad
+z=\prod_p p^{\lfloor v_p(N)/2\rfloor}.
+\]
+则 $N=Dz^2$ 且 $|D|$ 平方自由；$D$ 唯一，$z$ 可取正整数。若允许 $z$ 为负，只增加符号选择。每个整除 $N$ 的素数必整除 $Dz$，因此
+\[
+\rad(N)\le|Dz|=\sqrt{|D|\,|N|}.
+\]
+这一界不要求 $D$ 与 $z$ 互素，例如 $N=72$ 时 $D=2,z=6$。
+
 \begin{proof}
-由于 $\rad(F)\le|D z|=\sqrt{|D F|}$，而 $|F(x,y)|\ll_F M^d$，\topicref{016}取参数 $\varepsilon/2$ 并平方即得。特别地，固定 $D$ 或 $|D|$ 有界时，本原点的高度有界。这里 $D$ 是指数奇偶性决定的平方自由核，不是 $\rad(F)$。
+对本原坐标设 $M=\max(|x|,|y|)\ge1$，$N=F(x,y)\ne0$。由系数和上界及 \topicref{016}，对任意 $\varepsilon>0$ 有
+\[
+C_{F,\varepsilon/2}M^{d-2-\varepsilon/2}
+\le \rad(N)\le \sqrt{|D| A_F M^d}.
+\]
+将两端平方并除以 $A_FM^d$，得
+\[
+|D|\ge(C_{F,\varepsilon/2}^{\,2}/A_F)
+M^{d-4-\varepsilon}.
+\]
+当 $d\ge5$ 时固定 $0<\varepsilon<d-4$，便得到正指数下界。因此若 $|D|\le B$，则
+\[
+M\le
+\max\!\left(1,
+ (A_FB/C_{F,\varepsilon/2}^{\,2})^{1/(d-4-\varepsilon)}
+ \right).
+\]
+所有满足这一限制的本原整数坐标因而有限。固定 $D$ 是其特例。
 \end{proof}
+
+\paragraph{扭曲的解释与限制。}
+在仿射坐标中，$F(x,y)=Dz^2$ 是平方自由参数 $D$ 所刻画的二次扭曲型丢番图方程。这里控制的是随着本原坐标增长必须出现的参数规模，而不是对某条扭曲曲线的秩或全部有理点结构作断言。若 $d$ 为偶数，齐次方程可通过除以 $y^d$ 与通常的二次扭曲曲线对应；若 $d$ 为奇数，分母奇偶性还需额外处理，不能直接作同样的除法解释。$d=4$ 时指数间隙消失，本证明不再提供正幂下界。
 
 \entry{090}{阶乘等于整系数多项式值}
 \topicclass{条件推论}
