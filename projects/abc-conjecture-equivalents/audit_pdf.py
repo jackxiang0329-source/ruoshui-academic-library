@@ -35,9 +35,9 @@ def portable_bytes():
     main = (ROOT / "main.tex").read_bytes()
     bib = (ROOT / "references.bib").read_bytes()
     cls = (ROOT / "../../templates/elegantbook/elegantbook.cls").read_bytes()
-    prefix = ("% !TeX program = xelatex\n"
-              "% 单文件离线构建入口；请置于空目录，执行 latexmk -xelatex abc-portable.tex。\n"
-              "% 来源 blob: main=%s; bib=%s; class=%s\n"
+    prefix = ("%% !TeX program = xelatex\n"
+              "%% 单文件离线构建入口；请置于空目录，执行 latexmk -xelatex abc-portable.tex。\n"
+              "%% 来源 blob: main=%s; bib=%s; class=%s\n"
               % (git_blob(main), git_blob(bib), git_blob(cls))).encode("utf-8")
     for name, raw in (("elegantbook.cls", cls), ("references.bib", bib)):
         prefix += ("\\begin{filecontents*}{" + name + "}\n").encode()
