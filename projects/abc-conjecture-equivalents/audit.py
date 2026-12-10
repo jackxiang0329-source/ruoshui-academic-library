@@ -861,3 +861,23 @@ for c in range(2, 81):
         ss_mult += bb%32==0
 assert (ss_count,ss_good,ss_mult)==(1965,971,994)
 print(f"Szpiro局部余量有限检查：{szpiro_limits}；半稳定四次幂归约：{ss_count}组（2处良好{ss_good}，乘法{ss_mult}）")
+
+
+# 固定非分裂三次型：整数恒等式、无约分和临界高度比较。
+fixed_cubic_count = fixed_cubic_positive = 0
+for x in range(-128,129):
+    for y in range(-128,129):
+        if gcd(x,y)!=1 or x*y*(x-y)==0:
+            continue
+        P=x**3-3*x*y*y+y**3
+        Q=x*y*(x-y)
+        W=x*x-x*y+y*y
+        M=max(abs(x),abs(y))
+        H=max(abs(P),abs(Q))
+        assert P*P-3*P*Q+9*Q*Q==W**3
+        assert gcd(P,Q)==gcd(Q,W)==1
+        assert 3*M*M<=4*W and W<=3*M*M and M**3<=8*H
+        fixed_cubic_count+=1
+        fixed_cubic_positive+=0<y<x<=80
+assert fixed_cubic_count==40170 and fixed_cubic_positive==1965
+print(f"固定非分裂三次型回归：{fixed_cubic_count}组（含正整数子集{fixed_cubic_positive}组）")
