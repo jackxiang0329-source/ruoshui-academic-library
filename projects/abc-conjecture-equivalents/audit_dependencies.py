@@ -28,6 +28,50 @@ for rule in rules:
     if set(rule["external"]) & {"GRANVILLE", "GNT1", "GNT2"}:
         assert rule["kind"] == "consequence" and "001" in rule["requires"]
 
+
+# 对正文逻辑分类逐项核验，而不是仅核对分类总数。
+source_classes = re.findall(r"(?m)^\\entry\{(\d{3})\}\{[^\n]*\}\n\\topicclass\{([^}]+)\}", tex)
+assert len(source_classes) == len(dict(source_classes)) == 100
+category_of = {item: k for k, items in cats.items() for item in items}
+class_names = {"baseline": "基准猜想", "equivalence": "等价判据", "consequence": "条件推论"}
+for item, raw_class in source_classes:
+    name = raw_class.split(" · ", 1)[0]
+    category = category_of[item]
+    if category == "other":
+        assert name not in class_names.values(), (item, name)
+    else:
+        assert name == class_names[category], (item, name, category)
+
+# 限制方向规则的输入/输出类型，禁止把条件推论或其他专题混入双向见证。
+pure = set(cats["baseline"] + cats["equivalence"])
+equiv = set(cats["equivalence"])
+conseq = set(cats["consequence"])
+restricted = {"GRANVILLE", "GNT1", "GNT2", "VF2020", "VF2002"}
+witness_rules = {rid for paths in data["paths"].values()
+                 for direction in ("forward", "backward") for rid in paths[direction]}
+for rule in rules:
+    kind = rule["kind"]
+    req = set(rule["requires"])
+    ext = set(rule["external"])
+    assert len(req) == len(rule["requires"]) and len(ext) == len(rule["external"])
+    assert rule["concludes"] not in req, rule["id"]
+    assert kind in {"forward", "backward", "consequence"}, rule["id"]
+    if kind == "forward":
+        assert req <= pure and rule["concludes"] in equiv, rule["id"]
+    elif kind == "backward":
+        assert req <= equiv and rule["concludes"] in pure, rule["id"]
+    else:
+        assert req <= pure | conseq and rule["concludes"] in conseq, rule["id"]
+    if kind != "consequence":
+        assert rule["id"] in witness_rules and not ext & restricted, rule["id"]
+    # 受限数域与有效ABC具有额外输入，目前规则模型未登记该输入。
+    assert not ext & {"VF2020", "VF2002"}, rule["id"]
+
+assert sum(r["kind"] == "forward" for r in rules) == 44
+assert sum(r["kind"] == "backward" for r in rules) == 44
+conditional_targets = [r["concludes"] for r in rules if r["kind"] == "consequence"]
+assert len(conditional_targets) == 39 and set(conditional_targets) == conseq
+
 def closure(seed, allowed):
     reached = set(seed)
     while True:
