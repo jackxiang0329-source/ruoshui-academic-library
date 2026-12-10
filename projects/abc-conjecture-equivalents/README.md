@@ -375,3 +375,16 @@ bash build.sh --compile-only
 主稿与便携内嵌正文、书目回读一致；100专题、112辅助编号、62书目键全部引用；180处专题、53处辅助引用目标均存在。主稿219974个UTF-16代码单元、67703个Han脚本字符（非正文净字数）。工作流48547370238状态completed/failure；完整PARI及XeLaTeX/Biber尚未通过，未生成新版全书PDF，不标记出版定稿。
 
 提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/23140e505f957fd487547fce7387a0f3c4a820e1)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/45092eeb078ae3f76e7e8c242366c964d24ba8d4)、[回归审计](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/7a14046767bc2d90678e326ab0b16215074e4407)。
+
+
+## 出版级综合验收第12批：固定非分裂三次型、截断计数及曲线拉回
+
+复审016、021、025、026、027、053、081、083专题，实质修订016、081、083。016补充本原齐次型在P¹_Z上的固定闭包规范：去除系数内容c_F后，截断计数精确等于log rad(F_0(x,y))，与原型对数根基之差介于0和log rad(c_F)；坏素数上仍不主张未截断交数有界。083补充一般充分条件：若固定约化除子D的支集包含某个有理映射的全部分歧值，且其约化逆像D'至少含三个有理点，则固定D的精确高度判据蕴含ABC。利用无条件的高度函子性及截断拉回，误差参数取ε/k；无外部分歧时deg D'−2=k(deg D−2)，若有外部分歧则直接消去后仅余1−r_out−kη的高度系数，不能直接恢复ABC。
+
+081给出明确例子F_0(U,V)=V(U²−3UV+9V²)，仅一个有理零点。令P=X³−3XY²+Y³，Q=XY(X−Y)，W=X²−XY+Y²，精确恒等式P²−3PQ+9Q²=W³。对本原坐标及Q非零，逐素数取模证明gcd(P,Q)=1；H=max(|P|,|Q|)≥M³/8，W≤3M²。仅假设该固定F_0的根基估计，以η=ε/3代入即恢复标准三点根基估计。另独立说明三次映射的两处三重分歧耗尽总分歧次数4，约化逆像QW有5个几何点及3个有理点，符合083的一般判据。两处交叉引用只作解释，直接整数证明不依赖083逆向，避免循环论证。不声称该例为文献原创或任意固定二元型均等价。
+
+实际JS BigInt整数回归检查[-128,128]内40170组本原有序坐标（排除xy(x−y)=0，含1965组0<y<x≤80的正整数子集），恒等式、互素性及高度上下界全部一致；另检查6个内容因子、[-20,20]内本原坐标与6个小素数的36792项整除指示关系，无不一致。新增对应固定三次型Python回归入口，完整脚本尚未原样运行。有限计算不是无限命题的证明；一般结论以正文代数及几何推导为依据。公开文献检索仅确认Granville–Langevin全称形式的背景，本轮没有新增外引文献或声称再次完成原始PDF视觉核验。
+
+主稿、内嵌正文、书目远端回读一致；100专题、112辅助编号不变，62书目键均引用，185处专题、56处辅助引用目标有效，LaTeX环境配对通过。主稿222793个UTF-16代码单元、68655个Han脚本字符，非正文净字数。工作流48548154443状态completed/failure；完整PARI、全书编译及专家独立复核仍未完成，不标记出版定稿。
+
+提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/56e69ef95395abe5dea2e3975875d87101c274ab)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/d04dc5c66856d5f2796104f138ab70047e570208)、[回归审计](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/6739a5c6e88dbb63de13155d6fbdc5aff91acea3)。
