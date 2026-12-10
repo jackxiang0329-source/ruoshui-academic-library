@@ -1007,3 +1007,22 @@ for p in (2,3,5,7,11,13):
                 different_count+=1
 assert different_count==199680
 print(f"相对不同指数数值包络：{different_count}项")
+
+
+# 根基分层计数的必要组合关系与指定矩阶。
+moment_triples=0
+moment_rad=[0]+[rad(n) for n in range(1,401)]
+for c in range(2,401):
+    for a in range(1,c):
+        if gcd(a,c)!=1: continue
+        b=c-a
+        R=moment_rad[a]*moment_rad[b]*moment_rad[c]
+        pair=min(moment_rad[a]*moment_rad[b],moment_rad[a]*moment_rad[c],moment_rad[b]*moment_rad[c])
+        assert pair**3<=R**2 and R<c**3
+        moment_triples+=1
+assert moment_triples==48677
+for p in range(1,101):
+    for q in range(1,101):
+        m=2*q//(3*p)+1
+        assert 3*m*p>2*q
+print(f"根基分层组合关系：{moment_triples}组；指定矩阶10000组")
