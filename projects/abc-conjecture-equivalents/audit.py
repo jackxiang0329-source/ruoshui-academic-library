@@ -23,7 +23,7 @@ for kind, env in re.findall(r"\\(begin|end)\{([^}]+)\}", s):
 assert not stack
 bib = Path(__file__).with_name("references.bib").read_text(encoding="utf-8")
 keys = re.findall(r"^@\w+\{([^,]+),", bib, re.M)
-assert len(keys) == 45
+assert len(keys) == 46
 assert r"\addbibresource{references.bib}" in s
 assert r"\printbibliography" in s
 assert r"\begin{thebibliography}" not in s
@@ -390,3 +390,47 @@ for x in product((-4,-2,-1,1,2,4),repeat=4):
         remaining ^= block
     block_checks += 1
 print(f"例外二次曲线{conic_checks}组、真子和{subset_checks}组、归一化{normalization_checks}组、分块{block_checks}组")
+
+# 三角签名分类、本原加权幂值射影归一化及固定系数公因子界。
+from math import lcm
+sig_count = coeff_count = ratio_count = 0
+for u in range(2,61):
+    for v in range(u,61):
+        for w in range(v,61):
+            chi = Fraction(1,u)+Fraction(1,v)+Fraction(1,w)-1
+            sph = u==2 and (v==2 or (v==3 and w<=5))
+            eu = (u,v,w) in ((2,3,6),(2,4,4),(3,3,3))
+            assert (chi>0)==sph and (chi==0)==eu
+            if chi>0:
+                d = 2/chi
+                assert d.denominator==1 and all(int(d)%i==0 for i in (u,v,w))
+            elif chi<0:
+                assert -chi>=Fraction(1,42)
+            sig_count += 1
+for A in range(1,6):
+    for B in range(1,6):
+        for C in range(1,6):
+            L = lcm(A,B,C)
+            for x in range(1,8):
+                for y in range(1,8):
+                    for z in range(1,8):
+                        if gcd(gcd(x,y),z)!=1:
+                            continue
+                        g = gcd(gcd(A*x**2,B*y**3),C*z**7)
+                        assert L%g==0
+                        coeff_count += 1
+for u,v,w in ((2,3,7),(3,3,4),(2,4,5),(2,5,5),(3,4,5)):
+    seen = {}
+    for x in range(1,15):
+        for y in range(1,15):
+            for z in range(1,15):
+                if gcd(gcd(x,y),z)!=1:
+                    continue
+                X,Y,Z = x**u,y**v,z**w
+                h = gcd(gcd(X,Y),Z)
+                key = (X//h,Y//h,Z//h)
+                assert key not in seen or seen[key]==(x,y,z)
+                seen[key] = (x,y,z)
+                ratio_count += 1
+assert 1-Fraction(41,42)*Fraction(83,82)==Fraction(1,84)
+print(f"签名分类{sig_count}组、系数公因子{coeff_count}组、射影幂值{ratio_count}组")
