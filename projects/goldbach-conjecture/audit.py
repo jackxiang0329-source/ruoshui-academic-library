@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==93, "辅助编号异常")
+    require(len(aux)==len(set(aux))==98, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -204,11 +204,21 @@ def logical_audit(tex, ids):
     for node,deps in eleventh_support.items():
         require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第十一轮辅助依赖 {node}")
     print("第十一轮4条辅助支持登记通过；直接卷积的乘积导子不能未经转换替换为带共轭的导子")
+    twelfth_support={
+        "absolute-coefficient-budget":["twisted-tail-uniform"],
+        "conductor-valuation-support":["prime-power-jacobi","conductor-local-vanishing","mixed-character-bound","twisted-local-factorization"],
+        "conductor-relative-sparsity":["conductor-valuation-support"],
+        "finite-zero-accumulation":["discrete-beta-error","generalized-series-domination","exceptional-model-sign"],
+        "pintz-explicit-input":[],
+    }
+    for node,deps in twelfth_support.items():
+        require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第十二轮辅助依赖 {node}")
+    print("第十二轮5条辅助支持登记通过；显式公式为外引，保留尺度选择和例外零点分支")
     # 直接从正文辅助结论块提取引用。每条依赖必须指向严格前置结论，
     # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
     headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
     order={m[1]:i for i,m in enumerate(headings)}
-    require(len(order)==93,"实际辅助标题异常")
+    require(len(order)==98,"实际辅助标题异常")
     edges=0
     for i,m in enumerate(headings):
         body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
@@ -221,7 +231,7 @@ def logical_audit(tex, ids):
 
 
 
-    print("17个双向判据及14个条件输入登记通过；93个辅助编号通过")
+    print("17个双向判据及14个条件输入登记通过；98个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -236,7 +246,7 @@ def source_audit():
     classes = re.findall(r"(?m)^\\topicclass\{([^}]+)\}", tex)
     require(len(classes) == len(ids), "逻辑分类数量不符")
     keys = re.findall(r"(?m)^@\w+\{([^,]+),", bib)
-    require(len(keys) == len(set(keys)) == 25, "书目数量或重复异常")
+    require(len(keys) == len(set(keys)) == 26, "书目数量或重复异常")
     require(all(k.strip() in keys for c in re.findall(r"\\cite\{([^}]+)\}", tex)
                 for k in c.split(",")), "失效引文")
     require(all(i in ids for i in re.findall(r"\\topicref\{(\d{3})\}", tex)), "失效专题引用")
@@ -1024,6 +1034,56 @@ def review11_audit():
                 tails+=1
     print(f"第十一轮精确回归：Jacobi {checks}，局部相对界 {rel}，有限系数 {tails}；合计 {checks+rel+tails}")
 
+def review12_audit():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import lcm
+    from functools import lru_cache
+    C={1:(1,),3:(0,1,-1),4:(0,1,0,-1),5:(0,1,-1,-1,1),8:(0,1,0,-1,0,-1,0,1)}
+    @lru_cache(None)
+    def ds(n):return tuple(d for d in range(1,n+1) if n%d==0)
+    @lru_cache(None)
+    def mu(n):return 1 if n==1 else -sum(mu(d) for d in ds(n) if d!=n)
+    @lru_cache(None)
+    def phi(n):return sum(gcd(a,n)==1 for a in range(n))
+    @lru_cache(None)
+    def ram(q,n):return sum(d*mu(q//d) for d in ds(gcd(q,n)))
+    def omega(n):return sum(n%p==0 for p in ds(n) if p>1 and all(p%d for d in range(2,isqrt(p)+1)))
+    counts=[0]*4
+    for r,s in product(C,repeat=2):
+        L=lcm(r,s);units=[x for x in range(L) if gcd(x,L)==1]
+        vals={x:C[r][x%r]*C[s][x%s] for x in units}
+        def factors(d):
+            groups={}
+            for x,v in vals.items():
+                k=x%d
+                if k in groups and groups[k]!=v:return False
+                groups[k]=v
+            return True
+        D=next(d for d in ds(L) if factors(d))
+        for N in range(2,202,2):
+            W=[x for x in units if gcd(N-x,L)==1]
+            ratio=F(sum(C[r][x%r]*C[s][(N-x)%s] for x in W),len(W))
+            M=L//gcd(L,N)
+            if ratio:
+                require(M%D==0 and mu(M//D)!=0 and gcd(M//D,D)==1,"剩余整除支集")
+            counts[0]+=1
+            require(ratio**2*M<=9**omega(M),"剩余整除相对平方界")
+            counts[1]+=1
+            ps=[p for p in (2,3,5,7,11) if L%p]
+            P=prod(ps)
+            bL=F(L*len(W),phi(L)**2)*ratio
+            coefficients=[bL*F(ram(t,N),phi(t)**2) for t in ds(P)]
+            budget=prod((1+F(2,p*(p-2)) for p in ps if p>2),start=F(1))
+            require(sum(abs(x) for x in coefficients)<=budget*abs(sum(coefficients)),"绝对系数预算")
+            counts[2]+=1
+    for L,X,K in product(range(1,101),(30,100,300),(1,2,5,10)):
+        actual=sum(L//gcd(L,n)<=K for n in range(1,X+1))
+        bound=sum(X*d//L for d in ds(L) if d<=K)
+        require(actual<=bound<=F(X*K*len(ds(L)),L),"导子异常计数")
+        counts[3]+=1
+    print(f"第十二轮精确回归：支集、相对界、绝对系数、异常计数 {counts}；合计 {sum(counts)}")
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -1082,5 +1142,6 @@ if __name__ == "__main__":
         review9_audit()
         review10_audit()
         review11_audit()
+        review12_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
