@@ -388,3 +388,18 @@ bash build.sh --compile-only
 主稿、内嵌正文、书目远端回读一致；100专题、112辅助编号不变，62书目键均引用，185处专题、56处辅助引用目标有效，LaTeX环境配对通过。主稿222793个UTF-16代码单元、68655个Han脚本字符，非正文净字数。工作流48548154443状态completed/failure；完整PARI、全书编译及专家独立复核仍未完成，不标记出版定稿。
 
 提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/56e69ef95395abe5dea2e3975875d87101c274ab)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/d04dc5c66856d5f2796104f138ab70047e570208)、[回归审计](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/6739a5c6e88dbb63de13155d6fbdc5aff91acea3)。
+
+
+## 出版级综合验收第13批：低重数根基、幂自由值密度及射影同步逼近
+
+复审028、034、046、047、050、051、052、084专题，实质修订028、050、084。实际查看[Granville 1998原文](https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf)第992页定理1、1001页定理8及式(4)图像，核对固定因子归一化、Euler乘积、平移积筛尾及二维证明边界。Ridout原文仅核对出版社摘要，未登记为全文核验；没有新增书目。
+
+028：定义低重数根基L_k(N)=∏_{1≤v_p(N)<k}p，证明rad(N)^k整除|N|L_k(N)^(k−1)，由一元根基界得去掉固定S后仍有指数d−k/(k−1)−ε的下界；k=2恢复一次赋值结论，d=2且k≥3也有正指数，但不保证赋值恰为1。050：将大平方筛尾阈值推广为任意固定X^θ（θ>0）；固定J使Jθ>1，再固定块长L，通过J个平方事件与一元根基下界矛盾，按先X后L的极限顺序获得o(X)。补充任意固定k≥2的幂自由值密度，固定因子归一化B_k=∏p^max(v_p(B)−k+1,0)，局部因子1−ρ_f(p^(k+q_p))/p^(k+q_p)。k≥3时以最大幂因子估计将候选素数限制在O(X^β)，β=(1+η)/(k−1)<1，直接得筛尾O(X/Y^(k−1)+X^β/log X)，明确这不是密度主项的误差项；k≥deg f时初等值上界即可无条件完成密度论证。
+
+084：以归一化行列式距离统一实位置及有限位置，允许不同最小多项式的目标、非整p进根、无穷远点。选择固定无重齐次型G包含所有目标，通过单项式差分证明|G(x,y)|≤d A_G M^d d_∞及|G(x,y)|_p≤d_p，乘积公式和二元型根基估计给出全部局部距离乘积的M^(−2−ε)下界。排除G的有限有理零点，不宣称对所有一般子空间定理情形有效，不作为ABC逆向证据。
+
+实际JS整数回归：1≤n≤10000、2≤k≤8的70000组低重数根基整除关系；两种示例齐次型、[-30,30]内本原坐标及选定有理目标的11094项实位置交叉乘积估计与44376项p=2,3,5,7的局部赋值检查，均通过。新增对应Python回归入口，尚未执行完整远端脚本。有限测试不证明筛尾渐近或一般逼近命题，后者由正文推导给出。
+
+远端回读确认主稿与便携内嵌正文、书目一致；100专题、112辅助编号、62书目键保持不变，186处专题、58处辅助引用目标存在，LaTeX环境配对通过。主稿226821个UTF-16代码单元、69859个Han脚本字符，非正文净字数。工作流48549127824状态completed/failure；完整PARI、全书XeLaTeX/Biber联编及独立专家审校仍未完成，不能标记出版定稿。
+
+提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/9a77c69caf603bc99508687d2adede496fae125f)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/62d6d7db4acd73979ec2644fa6043d609acc1ece)、[回归审计](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/879cd480c9cb13b6e5c2b924353e564b3a9b8461)。
