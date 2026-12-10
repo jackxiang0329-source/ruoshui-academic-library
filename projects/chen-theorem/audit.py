@@ -27,6 +27,13 @@ assert not stack
 assert len(re.findall(r"\\chapter\{", tex)) == 5
 assert Fraction("9.976") - (Fraction("15.355") + Fraction("4.4")) / 2 == Fraction("0.0985")
 
+if "--log" in sys.argv:
+    log = Path(sys.argv[sys.argv.index("--log")+1]).read_text(errors="replace")
+    bad = r"undefined references|undefined citations|Citation .* undefined|Reference .* undefined|Missing character:|Overfull \\[hv]box|LaTeX Error|Rerun to get cross-references right"
+    assert not re.search(bad, log, re.I), "编译日志存在待修问题"
+    print("通过：最终 TeX 日志检查")
+    sys.exit(0)
+
 @lru_cache(maxsize=None)
 def factors(n):
     result = []
@@ -498,8 +505,22 @@ for x0,A,B,C,E,F,H,candidates in domains:
 assert all(coverage[1:]), coverage
 print(f"第十一批十五项逐点有限回归 {eleventh} 项")
 
-if "--log" in sys.argv:
-    log = Path(sys.argv[sys.argv.index("--log")+1]).read_text(errors="replace")
-    bad = r"undefined references|undefined citations|Citation .* undefined|Reference .* undefined|Missing character:|Overfull \\[hv]box|LaTeX Error|Rerun to get cross-references right"
-    assert not re.search(bad, log, re.I), "编译日志存在待修问题"
-    print("通过：最终 TeX 日志检查")
+
+# 第十三批：任意模数原特征和的素数幂分解。
+# 两种整数表达式独立计算，不用浮点复数。
+thirteenth=0
+for k in range(1,501):
+    ds=[d for d in range(1,k+1) if k%d==0]
+    pp=Counter(factors(k))
+    for n in range(-30,101):
+        if gcd(n,k)!=1:
+            continue
+        value=1
+        for p,j in pp.items():
+            P=p**j
+            value*=phi7(P)*int((n-1)%P==0)-phi7(P//p)*int((n-1)%(P//p)==0)
+        independent=sum(mob(k//d)*phi7(d) for d in ds if (n-1)%d==0)
+        assert value==independent and abs(value)<=gcd(n-1,k)
+        assert phi7(k)*int((n-1)%k==0)<=gcd(n-1,k)
+        thirteenth+=3
+print(f"第十三批任意模数原特征和精确回归 {thirteenth} 项")
