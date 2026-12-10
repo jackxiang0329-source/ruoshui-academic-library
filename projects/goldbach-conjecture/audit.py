@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==59, "辅助编号异常")
+    require(len(aux)==len(set(aux))==68, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -143,11 +143,27 @@ def logical_audit(tex, ids):
     }
     for node,deps in sixth_support.items():
         require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第六轮辅助依赖 {node}")
+
+    seventh_support={
+        "ramanujan-finite-norm":[],
+        "ramanujan-mean-square-tail":["ramanujan-finite-norm","ramanujan-tail","ramanujan-divisor-tail"],
+        "sw-uniform-endpoint":[],
+        "variable-major-approx":["sw-uniform-endpoint","major-ap-transfer"],
+        "variable-major-model":[],
+        "variable-major-mean-square":["variable-major-model","singular-integral-cutoff","ramanujan-finite-norm","ramanujan-mean-square-tail"],
+        "variable-major-actual":["variable-major-mean-square","variable-major-approx"],
+        "goldbach-almost-all-mean-square":["variable-major-actual","logarithmic-minor-bound","bessel-finite"],
+        "goldbach-almost-all-exception":["goldbach-almost-all-mean-square"],
+    }
+    for node,deps in seventh_support.items():
+        require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第七轮辅助依赖 {node}")
+    print("第七轮9条辅助支持登记通过；Siegel–Walfisz为无条件外引输入，不是本书独立重证")
+
     # 直接从正文辅助结论块提取引用。每条依赖必须指向严格前置结论，
     # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
     headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
     order={m[1]:i for i,m in enumerate(headings)}
-    require(len(order)==59,"实际辅助标题异常")
+    require(len(order)==68,"实际辅助标题异常")
     edges=0
     for i,m in enumerate(headings):
         body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
@@ -155,12 +171,12 @@ def logical_audit(tex, ids):
         for dep in re.findall(r"\\gbauxref\{([^{}]+)\}",body):
             require(dep in order and order[dep]<i,f"实际辅助引用非前置 {m[1]} -> {dep}")
             edges+=1
-    print(f"第六轮辅助结论支持登记通过；实际辅助引用{edges}条严格前置（非形式化证明）")
+    print(f"辅助结论支持登记通过；实际辅助引用{edges}条严格前置（非形式化证明）")
 
 
 
 
-    print("17个双向判据及14个条件输入登记通过；59个辅助编号通过")
+    print("17个双向判据及14个条件输入登记通过；68个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -175,7 +191,7 @@ def source_audit():
     classes = re.findall(r"(?m)^\\topicclass\{([^}]+)\}", tex)
     require(len(classes) == len(ids), "逻辑分类数量不符")
     keys = re.findall(r"(?m)^@\w+\{([^,]+),", bib)
-    require(len(keys) == len(set(keys)) == 22, "书目数量或重复异常")
+    require(len(keys) == len(set(keys)) == 23, "书目数量或重复异常")
     require(all(k.strip() in keys for c in re.findall(r"\\cite\{([^}]+)\}", tex)
                 for k in c.split(",")), "失效引文")
     require(all(i in ids for i in re.findall(r"\\topicref\{(\d{3})\}", tex)), "失效专题引用")
@@ -728,6 +744,45 @@ def review6_audit():
         divisor+=1
     print(f"第六轮精确回归：逼近 {approx}，分块 {block}，带权 {weighted}，约数矩 {divisor}；合计 {approx+block+weighted+divisor}")
 
+def review7_audit():
+    from fractions import Fraction as F
+    from math import lcm
+    from functools import lru_cache
+    @lru_cache(None)
+    def divisors(n):
+        return tuple(d for d in range(1,n+1) if n%d==0)
+    @lru_cache(None)
+    def mu(n):
+        return 1 if n==1 else -sum(mu(d) for d in divisors(n) if d!=n)
+    @lru_cache(None)
+    def phi(n):
+        return sum(gcd(a,n)==1 for a in range(1,n+1))
+    @lru_cache(None)
+    def c(q,n):
+        return sum(d*mu(q//d) for d in divisors(gcd(q,n)))
+    point=norm=ortho=tail=0
+    for q in range(1,121):
+        for n in range(1,121):
+            require(abs(c(q,n))<=gcd(q,n),"Ramanujan逐点界")
+            point+=1
+        for X in (1,2,7,20,60,121):
+            require(sum(c(q,n)**2 for n in range(1,X+1))<=X*q*len(divisors(q)),"Ramanujan区间平方和")
+            norm+=1
+    for q in range(1,31):
+        for r in range(1,31):
+            T=lcm(q,r)
+            require(sum(c(q,n%q)*c(r,n%r) for n in range(1,T+1))==T*phi(q)*(q==r),"Ramanujan全周期正交")
+            ortho+=1
+    for X in (5,20,60,120):
+        for P in (1,2,5,10,20):
+            for Q in (30,60,100):
+                weights={q:F(mu(q)**2,phi(q)**2) for q in range(P+1,Q+1)}
+                actual=sum(sum(w*c(q,n) for q,w in weights.items())**2 for n in range(1,X+1))
+                bound=X*sum(w*(1+isqrt(q*len(divisors(q)))) for q,w in weights.items())**2
+                require(actual<=bound,"有限尾范数有理数上界")
+                tail+=1
+    print(f"第七轮精确回归：逐点 {point}，平方和 {norm}，全周期正交 {ortho}，有限尾 {tail}；合计 {point+norm+ortho+tail}")
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -781,5 +836,6 @@ if __name__ == "__main__":
         review4_audit()
         review5_audit()
         review6_audit()
+        review7_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")

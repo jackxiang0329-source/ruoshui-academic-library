@@ -237,6 +237,12 @@ Vaughan 的方法将冯·曼戈尔特函数的卷积逆关系分解为有限的�
 \paragraph{例外零点与相位传递。}
 在讨论可能存在的实零点时，应先明确有关素数计数公式的假设和误差，再通过分部积分将它传入指数和，而不是直接在主项中任意添加或删去一个谱项。有限特征和的模长还取决于本原性。这些限制使得一个形式上相似的表达式可能具有截然不同的数学含义。本书仅将已经验证的恒等式与所假设的解析输入分开陈述，不假定例外零点存在，也不预先排除它。
 
+
+\paragraph{从局部正性到几乎所有偶数的严格过渡。}
+本书现在将奇异级数的截断从逐点除数型估计进一步组织为有限区间上的均方尾界。这一步使得对数尺度截断能够与次弧的有理逼近分母范围兼容，而无需假设每个整数的截断尾部都一样小。变宽主弧的积分宽度随分母变化，必须在模数和内部保留，之后才能按均方误差将离散积分延拓至整圆周。Green 在2005年论文第1617页命题4.2中明确给出了适于小模数、任意子区间的 Siegel--Walfisz 估计 \cite{green2005}。这为本书的主弧一致近似提供了已知的深层输入。与此前独立推导的次弧指数和上界结合，即可在同一组参数下完成几乎所有偶数表示的证明归约。
+
+这个结果的历史意义在于把一个逐点全称命题变成可以由平均解析工具处理的命题。例外集的数量在任意固定对数幂尺度上均可以节省，但这种节省与消灭例外仍有根本差别。不能因为指数可以任意固定，就把它当成随整数增长而无代价变化的参数。书中将该经典归约、已有更强的幂次例外集估计和仍未解决的二元猜想分开陈述；正是这种层次的区分，使证明的每一部分能够被独立复核。
+
 \par\hfill 三千弱水杂谈
 \par\hfill 2026年12月10日
 
@@ -521,6 +527,35 @@ c_q(N)&=\sum_{d\mid q}\mu(d)
 若 $d\le Q$，积分比较给出内和 $\ll_\epsilon (Q/d)^{-1+\epsilon}$；若 $d>Q$，内和至多 $\sum_{k\ge1}k^{-2+\epsilon}$，且 $d^{-1+\epsilon}\le Q^{-1+\epsilon}$。两种情形每个除数的贡献均为 $O_\epsilon(Q^{-1+\epsilon})$。共有 $\tau(N)$ 项，结论成立。
 \end{proof}
 \noindent 对任意 $\eta>0$，有 $\tau(N)\ll_\eta N^\eta$：对大素数 $p$，$j+1\le2^j\le p^{\eta j}$；有限小素数处取 $\sup_{j\ge0}(j+1)p^{-\eta j}<\infty$ 并相乘。故对固定 $b>0$，当 $Q\ge N^b$ 时，先取 $\epsilon=1/2$、$\eta=b/4$，尾项为 $O_b(N^{-b/4})$。这并不保证对数尺度截断具有同样的一致衰减。
+
+
+\gblemma{ramanujan-finite-norm}{Ramanujan 和的有限区间二次矩上界}
+对正整数 $q,X$，有
+\[
+\sum_{1\le N\le X}|c_q(N)|^2\le Xq\tau(q).
+\]
+\begin{proof}
+对于平方自由 $q$，专题\topicref{024} 已给出 $|c_q(N)|\le(q,N)$。一般 $q$ 亦有此界：素数幂 $p^k$ 的 Ramanujan 和在 $p^k\mid N$ 时为 $\varphi(p^k)$，在 $p^{k-1}\mid N$ 而 $p^k\nmid N$ 时为 $-p^{k-1}$，其余情形为0；这由除数公式直接得到，再用互素模数乘性。于是 $(q,N)^2\le\sum_{d\mid(q,N)}d^2$。交换有限和，
+\[
+\sum_{N\le X}|c_q(N)|^2
+\le\sum_{d\mid q}d^2\lfloor X/d\rfloor
+\le X\sum_{d\mid q}d\le Xq\tau(q).
+\]
+该估计没有要求 $q\le X$，故可用于无穷尾部。
+\end{proof}
+
+\gbtheorem{ramanujan-mean-square-tail}{奇异级数的均方截断尾界}
+令 $\mathfrak S(N)$ 为专题\topicref{025} 的 Ramanujan 级数（奇数处取0），$\mathfrak S_Q(N)$ 为其 $q\le Q$ 的截断。对整数 $X\ge1$、实数 $Q\ge1$ 及固定 $0<\epsilon<1/2$，
+\[
+\left(\sum_{N\le X}|\mathfrak S(N)-\mathfrak S_Q(N)|^2\right)^{1/2}
+\ll_\epsilon \sqrt X\,Q^{-1/2+\epsilon}.
+\]
+\begin{proof}
+由引理~\gbauxref{ramanujan-finite-norm} 及三角不等式，有限截断尾的 $\ell^2$ 范数至多
+$\sqrt X\sum_{q>Q}\mu(q)^2\sqrt{q\tau(q)}/\varphi(q)^2$。
+由此前两个尾项估计中分别证明的 $\tau(q)\ll_\eta q^\eta$、$\varphi(q)^{-2}\ll_\eta q^{-2+\eta}$（取足够小的固定 $\eta$），每项系数为 $O_\epsilon(q^{-3/2+\epsilon})$。积分比较给出所需上界。固定 $X$ 时坐标有限，各坐标绝对收敛，故可令尾部上端趋于无穷，范数连续性保证不等式保留。
+\end{proof}
+\noindent 这个结果直接允许对数尺度的 $Q$，但它是关于 $N$ 的均方估计，并非逐点一致尾界。
 
 \entry{026}{偶数上的奇异级数平均值}
 \topicclass{无条件结论 · 平均 Euler 乘积}
@@ -810,6 +845,32 @@ E_q(X)=\max_{(r,q)=1}\sup_{1\le t\le X}
 \end{proof}
 \noindent 此处只建立误差传递恒等式与上界；并未假定或证明 $E_q(X)$ 在所需模数范围内足够小。圆法背景参阅 \cite{vaughan1997,iwakow2004}。
 
+
+\gblemma{sw-uniform-endpoint}{Siegel--Walfisz 的统一终点形式（外引归约）}
+对固定 $B,C>0$，整数 $X\ge3$，令 $P=(\log X)^B$。则
+\[
+\max_{q\le P}\max_{(r,q)=1}
+\sup_{1\le t\le X}\left|
+\theta(t;q,r)-\frac{\lfloor t\rfloor}{\varphi(q)}
+\right|\ll_{B,C}X(\log X)^{-C}.
+\]
+\begin{proof}
+Ben Green \cite{green2005} 第1617页命题4.2、式(4.4)给出对 $q\le(\log X)^B$、互素类及任意整数区间 $1\le N_1\le N_2\le X$ 的对数加权素数分布估计，误差为 $O_B(X\exp(-c_B\sqrt{\log X}))$。取 $N_1=1$、$N_2=\lfloor t\rfloor$，因素数均大于1，左端即 $\theta(t;q,r)$；原主项与这里的中心相差 $1/\varphi(q)\le1$，吸收进误差。指数衰减强于任意固定对数幂。原文保留可能的 Siegel 零点所导致的无效常数，本书同样保留，不由此给出可计算的最终阈值。
+\end{proof}
+
+\gbtheorem{variable-major-approx}{变宽主弧上的一致模型近似}
+固定 $B,C>0$，置 $P=(\log X)^B$、$H=\lfloor X/P\rfloor$。对充分大整数 $X$、既约 $a/q$、$q\le P$ 及 $|\beta|\le1/(qH)$，有
+\[
+S_X(a/q+\beta)
+=\frac{\mu(q)}{\varphi(q)}D_X(\beta)
++O_{B,C}(X(\log X)^{-C}).
+\]
+\begin{proof}
+引理~\gbauxref{sw-uniform-endpoint} 可按任意固定指数使用；在这里取 $C+B+2$。由 $H\ge X/(2P)$ 得
+$\varphi(q)(1+2\pi X|\beta|)\le q+4\pi P\ll P$。
+将其代入引理~\gbauxref{major-ap-transfer}，误差至多 $O_{B,C}(X(\log X)^{-C-2})+\log q$，后项亦可吸收。全部参数在取极限前固定，误差对所列主弧一致。该归约使用已知的无条件 Siegel--Walfisz 定理，不假定 GRH 或无例外零点。
+\end{proof}
+
 \entry{036}{三次矩中的额外次弧因子}
 \topicclass{无条件结论 · 圆法比较}
 若 $S\in L^2(\mathfrak m)\cap L^\infty(\mathfrak m)$，则
@@ -974,6 +1035,55 @@ J_\delta(N)=\int_{-\delta}^{\delta}D_X(\beta)^2e(-N\beta)\,d\beta .
 由于 $N\le X$，$R(N)$ 等于 $S_X^2$ 的第 $N$ 个 Fourier 系数。先按主次弧分割，主弧上用专题\topicref{035} 的二次替换不等式；再用两条模型引理将主弧积分替换为 $\mathfrak S_Q(N)(N-1)$，最后加入奇异级数截断误差。逐项三角不等式即得。由专题\topicref{023}，若右边严格小于 $2C_2(N-1)$，则 $R(N)>0$。
 \end{proof}
 \noindent 该账本明确列出需要独立控制的全部误差。定理~\gbauxref{ramanujan-divisor-tail} 的多项式尺度尾界与主弧互斥条件须同时满足，且不能忽略算术级数误差及次弧贡献。未获得这些统一估计前，不能宣布二元猜想得到证明。
+
+
+\gblemma{variable-major-model}{变宽主弧的有限模型积分}
+取 $P\ge1$、整数 $H>2P$，在每个既约 $a/q$、$q\le P$ 处取圆周半径 $\delta_q=1/(qH)$，并在弧上置 $V=\mu(q)D_X(\beta)/\varphi(q)$。记所有弧之并为 $\mathfrak M$，则
+\[
+\int_{\mathfrak M}V^2e(-N\alpha)\,d\alpha
+=\sum_{q\le P}\frac{\mu(q)^2c_q(N)}{\varphi(q)^2}
+J_{\delta_q}(N).
+\]
+\begin{proof}
+不同中心的距离至少 $1/(qr)$，两半径之和为 $(q+r)/(qrH)<1/(qr)$，故各弧互不相交。对每个固定 $q$ 先按既约分子求和，积分宽度 $\delta_q$ 与分子无关，中心相位和为 $c_q(-N)=c_q(N)$。最后对 $q$ 求和即得；不能把依赖 $q$ 的 $J_{\delta_q}$ 提到模数和之外。
+\end{proof}
+
+\gbtheorem{variable-major-mean-square}{变宽主弧模型的均方截断误差}
+在引理~\gbauxref{variable-major-model} 的条件下，设 $X\ge2$ 为整数，$P\le X$，$H\le X/P$。令 $I$ 为 $[2,X]$ 内的任意整数集合，$0<\epsilon<1/2$。则
+\[
+\begin{aligned}
+&\left(\sum_{N\in I}
+\left|\int_{\mathfrak M}V^2e(-N\alpha)\,d\alpha
+-(N-1)\mathfrak S(N)\right|^2\right)^{1/2}\\
+&\qquad\ll_\epsilon X^{3/2}P^{-1/2+\epsilon}.
+\end{aligned}
+\]
+\begin{proof}
+由引理~\gbauxref{singular-integral-cutoff}，$|J_{\delta_q}(N)-(N-1)|\le qH/2$。在有限 $I$ 上用 Minkowski 不等式及引理~\gbauxref{ramanujan-finite-norm}，替换每个 $J_{\delta_q}$ 的总误差范数至多
+\[
+\frac{H\sqrt X}{2}
+\sum_{q\le P}\frac{\mu(q)^2q^{3/2}\sqrt{\tau(q)}}{\varphi(q)^2}
+\ll_\epsilon H\sqrt X\,P^{1/2+\epsilon}.
+\]
+这里使用与定理~\gbauxref{ramanujan-mean-square-tail} 相同的系数估计；积分比较控制 $\sum_{q\le P}q^{-1/2+\epsilon}$。因 $H\le X/P$，该式不超过所需量级。剩余的 $(N-1)(\mathfrak S_P(N)-\mathfrak S(N))$ 范数，由同一定理及 $N-1\le X$ 控制在相同量级。合并即得。此证明直接对全部变宽弧有效，不需要人为另选核心弧。
+\end{proof}
+
+\gbtheorem{variable-major-actual}{实际主弧积分的均方近似}
+固定 $B>0$、$P=(\log X)^B$、$H=\lfloor X/P\rfloor$，采用上述变宽主弧。对充分大整数 $X$，
+\[
+\sum_{2\le N\le X}
+\left|\int_{\mathfrak M}S_X^2e(-N\alpha)\,d\alpha
+-(N-1)\mathfrak S(N)\right|^2
+\ll_B X^3P^{-1/2}.
+\]
+\begin{proof}
+取 $\epsilon=1/4$ 使用定理~\gbauxref{variable-major-mean-square}，其平方给出 $O(X^3P^{-1/2})$。再估计实际和与模型之差。由 $\varphi(q)\le q$ 及各弧互不相交，主弧总测度至多 $2P/H\le4P^2/X$。有 $|V|\le X$，由定理~\gbauxref{variable-major-approx}，$|S_X-V|\ll_{B,C}X(\log X)^{-C}$。故逐点的 Fourier 系数替换误差至多
+\[
+\int_{\mathfrak M}|S_X^2-V^2|
+\ll_{B,C} XP^2(\log X)^{-C}.
+\]
+取固定 $C=3B+2$，对至多 $X$ 个整数平方求和，其量级至多 $X^3P^{-1/2}$。由 $|u+v|^2\le2|u|^2+2|v|^2$ 合并两类误差。这个估计未将奇异级数的均方截断误差误用为单个偶数的误差。
+\end{proof}
 
 \chapter{加权素数幂与渐近公式}
 \entry{041}{冯·曼戈尔特权重的素数幂误差}
@@ -1578,6 +1688,33 @@ E(X)=\#\{N:4\le N\le X,\ 2\mid N,\ r(N)=0\}.
 \end{proof}
 \noindent 这给出了此前引理~\gbauxref{minor-arc-exception-budget} 中次弧逐点小量的一种无条件来源。然而这里的主弧半径随分母变化，不能直接套用等宽弧的模型积分公式；还须独立处理对应主弧误差。即使结合充分强的主弧平均估计，所得例外数对数节省仍不等于消灭全部例外。
 
+
+
+\gbtheorem{goldbach-almost-all-mean-square}{几乎所有偶数的加权表示均方定理}
+对每个固定 $A>0$，当整数 $X\ge4$ 时，
+\[
+\sum_{\substack{X/2\le N\le X\\2\mid N,\ N\ge4}}
+|R(N)-(N-1)\mathfrak S(N)|^2
+\ll_A X^3(\log X)^{-A}.
+\]
+\begin{proof}
+令 $T=A+2$，取固定 $B> \max\{2T+12,2A+2\}$，使用 $P=(\log X)^B$、$H=\lfloor X/P\rfloor$ 的同一套弧。定理~\gbauxref{variable-major-actual} 给出主弧均方误差 $O_B(X^3P^{-1/2})$。引理~\gbauxref{logarithmic-minor-bound} 给出 $\sup_{\mathfrak m}|S_X|\ll_A X(\log X)^{-T}$。由引理~\gbauxref{bessel-finite} 及 Parseval，次弧 Fourier 系数的平方和不超过
+\[
+\int_{\mathfrak m}|S_X|^4
+\ll_A X^3(\log X)^{1-2T};
+\]
+此处 $\sum_{p\le X}(\log p)^2\ll X\log X$，用经典 Chebyshev 上界即可。主次弧 Fourier 系数之和为 $R(N)$，因为 $N\le X$，每个相关素数均不超过 $X$。由平方三角估计合并，两误差均在所需尺度以内。对有限的小 $X$ 扩大隐常数即可。这里的唯一深层主弧输入是无条件 Siegel--Walfisz 定理；所用较弱次弧估计已在第五章给出完整证明。
+\end{proof}
+
+\gbtheorem{goldbach-almost-all-exception}{经典对数幂例外集估计的完整归约}
+对任意固定 $A>0$，有
+\[
+E(X)\ll_A X(\log X)^{-A}\quad(X\ge4).
+\]
+\begin{proof}
+先对 $[X/2,X]$ 内偶数应用定理~\gbauxref{goldbach-almost-all-mean-square}。由专题\topicref{023}，$(N-1)\mathfrak S(N)\ge2C_2(N-1)\gg X$，所以每个反例在均方和中贡献 $\gg X^2$；该半区间反例数为 $O_A(X(\log X)^{-A})$。再按尺度 $X, X/2, X/4,\ldots$ 分割，非整数尺度可用取整后的二进区间（或先对整数上端 $\lfloor X\rfloor$ 反复取 $\lfloor X/2\rfloor$）。上端至少 $\sqrt X$ 的区间，$\log Y\ge(\log X)/2$，故几何求和为 $O_A(X(\log X)^{-A})$；其余整数至多 $\sqrt X$ 个，亦被吸收。区间端点若重复只会增加上界。于是得到全范围估计。
+\end{proof}
+\noindent 这重构了经典的几乎所有偶数表示结论，而不是新的最优例外集纪录。任意固定对数幂节省仍允许无限稀疏反例；不能令 $A$ 随 $X$ 增长并假定隐常数不变，也不能用这个无效阈值直接衔接有限计算证明二元猜想。
 
 \entry{063}{幂次节省不意味着消灭反例}
 \topicclass{已知外引定理 · 例外集}
