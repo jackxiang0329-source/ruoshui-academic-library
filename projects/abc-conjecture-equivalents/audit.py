@@ -984,3 +984,26 @@ for p in (2,3,5,7,11,13,17,19):
             x=y
 assert dynamics_descent==2376
 print(f"动态一次赋值下降样例：{dynamics_descent}项")
+
+
+# 相对不同指数上界的归一化余量（只核查数值包络）。
+different_count=0
+for p in (2,3,5,7,11,13):
+    for q in range(1,65):
+        L=0
+        z=q
+        while z>=p:
+            z//=p
+            L+=1
+        for e in range(1,q+1):
+            v=0
+            t=e
+            while t%p==0:
+                t//=p
+                v+=1
+            for e0 in range(1,17):
+                delta=e-1+e*e0*v
+                assert q*delta<=e*e0*(q-1+q*L)
+                different_count+=1
+assert different_count==199680
+print(f"相对不同指数数值包络：{different_count}项")
