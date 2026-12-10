@@ -403,3 +403,16 @@ bash build.sh --compile-only
 远端回读确认主稿与便携内嵌正文、书目一致；100专题、112辅助编号、62书目键保持不变，186处专题、58处辅助引用目标存在，LaTeX环境配对通过。主稿226821个UTF-16代码单元、69859个Han脚本字符，非正文净字数。工作流48549127824状态completed/failure；完整PARI、全书XeLaTeX/Biber联编及独立专家审校仍未完成，不能标记出版定稿。
 
 提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/9a77c69caf603bc99508687d2adede496fae125f)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/62d6d7db4acd73979ec2644fa6043d609acc1ece)、[回归审计](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/879cd480c9cb13b6e5c2b924353e564b3a9b8461)。
+
+
+## 出版级综合验收第14批：非本原Hall间隔、双曲签名及阶乘小平移
+
+复审020、029、045、030、031、055、080、088、089、091、092共11专题，修订020、031、045、055、080、088、089共7专题。实际查看[Darmon–Granville 1995原文](https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf)第515页定理2及Fermat–Catalan猜想，区分固定签名无条件有限性与变签名的条件统一界。本轮未新增书目，不声称其他外引原文已完成终审。
+
+031在固定正系数A,B、任意p,q≥2及非本原底数下令U=Ax^p,V=By^q,M=max(U,V),D=|U−V|>0,g=gcd(U,V)，由归一化根基R'≤rad(AB)xyD/g，得到D≥C_η g^η M^(1−1/p−1/q−η)/rad(AB)。补足020不要求底数互素的弱Hall下界，055新增统一高度界M≤(k rad(AB)/C_(1/12))^12。045排除无序签名(2,3,7)后，第二大双曲倒数和为23/24，仅(2,3,8)达到，可用θ=1/24及δ=1/46得Z≤K_(1/46)^48；不比较未知的不同误差常数数值。080从根基平方整除关系推出正、负Pell解的两坐标一次赋值素因子乘积均至少为常数乘x^(1−ε)，允许除去固定有限素数集合。088、089由阶乘平移的公因子抵消证明对固定0≤θ<1及1≤|k|≤(n!)^θ的全部正值n!+k，rad(n!+k)≫(n!)^(1−θ−ε)；θ<1/2时充分大n不存在该范围的完全幂或强力数，仍为ABC条件结论。
+
+实际JS整数回归：36510组固定系数及幂值归一化（26270组g>1），166545组双曲签名（排除极端签名后166544组），87组正负Pell样本，426组阶乘平移样本，共203568项有限检查，无不一致。对应幂值归一化和签名的Python回归已登记，完整远端脚本尚未原样运行；有限测试不证明ABC及依赖它的渐近或有限性结论。
+
+主稿与便携内嵌正文、书目远端回读一致；100专题、112辅助编号、62书目键不变，194处专题及58处辅助引用目标存在，LaTeX环境配对通过。主稿229539个UTF-16代码单元、70715个Han脚本字符，非正文净字数。工作流48549989014状态completed/failure；完整PARI、全书XeLaTeX/Biber联编及独立专家审校仍未完成，不标记出版定稿。
+
+提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/1d7fa9ef57cb43683091d058f629d96076d4b1cc)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/7f55042731d51833a2c6a1494d1bdbdf96c4476d)、[回归审计](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/6166c8136f5d218c27716e353993e5dd2dd61c9d)。
