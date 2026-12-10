@@ -230,6 +230,13 @@ Vaughan 的方法将冯·曼戈尔特函数的卷积逆关系分解为有限的�
 \paragraph{本原特征与有限 Fourier 变换。}
 在大筛的乘法形式中，本原性不是一个可以忽略的技术标签。Gauss 和在非互素频率上的消失以及精确模长 $\sqrt q$，正是连接加法指数和与本原特征和的桥梁。如果把所有诱导特征也直接列入同一左端，重复的低导子信息会改变问题。Vaughan 的大筛讲义第16--17页 \cite{vaughansieveNotes} 给出了相应的本原性判据及 Gauss 和性质。本书用有限群的正交关系重构这一步，并逐项说明何处可以利用非负平方项扩大求和，何处必须保留本原性。解析数论中的量词、求和范围与归一化因子，都是证明的一部分，而非排版上的细节。
 
+
+\paragraph{有理逼近与次弧分析的实际界限。}
+有理逼近将任一实频率与一个既约分数联系起来，但分母的大小还需要由主弧定义决定。只有排除小分母并控制逼近误差，才能把几何级数界转化为频率和的节省。第四、五及第六章的相关推导把近整数频率按短块分离，再将双曲线截断中的第一类和与第二类和分别估计。由此可以独立得到较弱而完整的素数指数和上界，并在对数尺度的次弧上获得任意固定对数幂的节省。这样的结果依然不能直接解决二元逐点正性：主弧的定义必须与近似模型一致，主弧误差需要另行控制，次弧的逐点小量也必须经过积分或均方传递。Salmensuu 关于算术级数中素数加法表示的研究 \cite{salmensuu2022} 展示了这些方法在额外同余限制下的应用；其结论仍带有多个层次的几乎所有量词，而非对任意模数和任意偶数的全称结论。
+
+\paragraph{例外零点与相位传递。}
+在讨论可能存在的实零点时，应先明确有关素数计数公式的假设和误差，再通过分部积分将它传入指数和，而不是直接在主项中任意添加或删去一个谱项。有限特征和的模长还取决于本原性。这些限制使得一个形式上相似的表达式可能具有截然不同的数学含义。本书仅将已经验证的恒等式与所假设的解析输入分开陈述，不假定例外零点存在，也不预先排除它。
+
 \par\hfill 三千弱水杂谈
 \par\hfill 2026年12月10日
 
@@ -728,6 +735,44 @@ $\sum_{n\le Y}\log n\,e(mn\alpha)=A(Y)\log Y-\int_1^Y A(t)\,dt/t$。
 \end{proof}
 \noindent 该式尚未估计外层的近整数频率总和；不能以第一类归约本身替代完整次弧估计。
 
+
+\gblemma{dirichlet-approximation}{狄利克雷有理逼近及分母约束}
+对任意实数 $\alpha$ 和整数 $H\ge1$，存在互素整数 $a,q$，$1\le q\le H$，使
+\[
+|\alpha-a/q|\le\frac1{qH}\le\frac1{q^2}.
+\]
+\begin{proof}
+把 $0,\{\alpha\},\ldots,\{H\alpha\}$ 的 $H+1$ 个小数部分放入 $H$ 个长度为 $1/H$ 的半开区间，必有两个落在同一区间。相减得整数 $1\le q_0\le H$ 与整数 $a_0$ 满足 $|q_0\alpha-a_0|\le1/H$。约去 $(q_0,a_0)$ 后，$a/q=a_0/q_0$、$q\le q_0$，故误差至多 $1/(q_0H)\le1/(qH)$。$a_0=0$ 时约分后分母为1。该论证不保证分母很大；必须结合主弧的定义排除小分母。
+\end{proof}
+
+\gblemma{rational-block-frequency}{有理逼近下的分块频率和}
+设 $(a,q)=1$、$q\ge2$，$|\alpha-a/q|\le q^{-2}$。对整数 $H\ge1$ 和实数 $Y\ge1$，
+\[
+\sum_{1\le h\le H}\min\{Y,(2\|h\alpha\|)^{-1}\}
+\le (1+3H/q)\{Y+2q(1+\log q)\}.
+\]
+\begin{proof}
+将 $1,\ldots,H$ 切成长度至多 $\lfloor q/2\rfloor$ 的连续块，共不超过 $1+3H/q$ 块。不同块之间的频点不必分离，但同一块内的非零差 $d$ 满足 $|d|<q/2$，故
+$\|d\alpha\|\ge\|da/q\|-|d|/q^2\ge1/(2q)$。
+将一块各频点的到整数距离按升序排列为 $t_1,\ldots,t_k$。圆周中到0距离不超过 $t$ 的弧长为 $2t$，在该弧内至多有 $1+4qt$ 个相互分离的点（取半开代表避免端点重复）。故 $t_j\ge(j-1)/(4q)$，$j\ge2$。第一个点的贡献不超过 $Y$，其余贡献不超过 $2q\sum_{i=1}^{k-1}1/i\le2q(1+\log q)$，空和按0处理。分块求和即得。
+\end{proof}
+\noindent 几何级数及频率和是圆法中的标准工具，参见 Salmensuu \cite{salmensuu2022} 预印本第4页引理2.1--2.2。本引理采用独立的分块证明与不同的显式上界，未把两式混同。
+
+\gblemma{weighted-frequency}{带双曲线权重的频率和}
+在引理~\gbauxref{rational-block-frequency} 的假设下，若 $2\le X$、$2\le q\le X$、$1\le H\le X$，则
+\[
+\sum_{h\le H}\min\{X/h,(2\|h\alpha\|)^{-1}\}
+\ll (X/q+H+q)(1+\log X)^2.
+\]
+\begin{proof}
+先处理 $h\le q/2$。这些频点与0的距离至少 $1/(2q)$，彼此分离至少 $1/(2q)$，所以按上一引理的排序论证，这部分总和至多 $q+2q(1+\log q)$。其余指标按 $M<h\le2M$ 分块，起始 $M=\lfloor q/2\rfloor$，逐次倍增，最后截断于 $H$。在每块使用 $X/h\le X/M$，并用上一引理的分块证明（对任意连续区间有效），得
+\[
+\ll (1+M/q)(X/M+q(1+\log q)).
+\]
+因 $M\ge q/3$，该式 $\ll X/q+(M+q)(1+\log X)$。块数为 $O(1+\log X)$，且每块 $M\le H$，从而得到所述上界。若 $H\le q/2$，只有第一部分。实数 $H$ 取整即可，不改变估计。
+\end{proof}
+
+
 \entry{035}{主弧近似替换的显式误差}
 \topicclass{无条件结论 · 范数控制}
 设 $S=V+E$ 在可测集合 $\mathfrak M$ 上成立，且三函数平方可积。对任意整数 $N$，
@@ -977,6 +1022,51 @@ L_X= L_{\le V}+I_1-I_2+II,
 \begin{proof}
 对引理~\gbauxref{vaughan-identity} 逐项乘 $e(n\alpha)$ 并在 $n\le X$ 求和。第二个卷积按 $n=dm$ 分组；第三项按 $k=dc$ 分组；末项按 $m=dw$、$v$ 为 $\Lambda_{>V}$ 的变量分组，得到所列式。全部和有限，交换次序无需极限条件。$b_m=0$ 对 $m\le U$ 成立；当 $m>U\ge1$，$\sum_{d\mid m}\mu(d)=0$，故也可写 $b_m=-\sum_{d\mid m,d\le U}\mu(d)$。这解释了第二类项两端的严格下界。对系数有 $|a_k|\le\sum_{c\mid k}\Lambda(c)=\log k$、$|b_m|\le\tau(m)$。第一类和可使用引理~\gbauxref{type-i-abel} 及几何级数界，第二类和可分区间后使用引理~\gbauxref{type-ii-hyperbola}；各区间仍须保留真实截断。完整次弧小量需额外的频率估计，不能仅由此恒等式得到。
 \end{proof}
+
+
+\gblemma{divisor-square-moment}{约数函数的初等二次矩}
+对实数 $Y\ge1$，有
+\[
+\sum_{n\le Y}\tau(n)^2\le Y(1+\log Y)^3 .
+\]
+\begin{proof}
+记 $d_4(n)$ 为四个正整数乘积等于 $n$ 的有序表示数。两函数均乘性，且对 $p^k$，$(k+1)^2\le\binom{k+3}{3}$，因为差等于 $(k+1)k(k-1)/6$，对整数 $k\ge0$ 非负。故逐点 $\tau(n)^2\le d_4(n)$。再按前三个因子分组，
+\[
+\sum_{n\le Y}d_4(n)
+=\sum_{abc\le Y}\left\lfloor\frac Y{abc}\right\rfloor
+\le Y\left(\sum_{a\le Y}a^{-1}\right)^3.
+\]
+调和和由 $1+\log Y$ 控制，结论成立。该估计不需要约数函数的渐近公式。
+\end{proof}
+
+\gbtheorem{vaughan-coarse-bound}{独立的较弱 Vinogradov--Vaughan 指数和估计}
+设 $X\ge8$ 为整数，$(a,q)=1$、$1\le q\le X$、$|\alpha-a/q|\le q^{-2}$。则
+\[
+|L_X(\alpha)|\ll
+\left(\frac{X}{\sqrt q}+X^{5/6}+\sqrt{Xq}\right)
+(1+\log X)^5 .
+\]
+\begin{proof}
+令 $U=V=\lfloor X^{1/3}\rfloor$，$L=1+\log X$。若 $q=1$，由 $|L_X|\le X\log X$ 即得。下设 $q\ge2$。采用定理~\gbauxref{vaughan-exp-split}，短项至多 $V\log V\le X^{1/3}L$。第一类项使用引理~\gbauxref{type-i-abel}、\gbauxref{weighted-frequency} 及 $|a_k|\le\log k$，得
+\[
+|I_1|+|I_2|\ll (X/q+UV+q)L^3 .
+\]
+此处 $UV\le X^{2/3}$；第二项的内和无对数，外系数由 $\log X$ 控制。
+
+第二类项将 $m>U,v>V$ 分别按 $M<m\le2M$、$K<v\le2K$ 切分，其中 $M=2^iU,K=2^jV$，最后截断在 $m,v\le X$。若块内有 $mv\le X$，则 $MK<X$，且 $M,K\ll X^{2/3}$（因为 $M\ge U,K\ge V$，而 $U,V\ge X^{1/3}/2$）。保留双曲线截断，使用引理~\gbauxref{type-ii-hyperbola} 及 \gbauxref{rational-block-frequency}。由引理~\gbauxref{divisor-square-moment}，$A_2\ll ML^3$；由 $\Lambda(v)\le\log X$，$B_2\ll KL^2$。故每块 $B_{M,K}$ 满足
+\[
+\begin{aligned}
+|B_{M,K}|^2
+&\ll MK L^5\{M+(1+K/q)(M+qL)\}\\
+&\ll X L^6(X^{2/3}+X/q+q).
+\end{aligned}
+\]
+展开括号时，$M,K\ll X^{2/3}$、$MK<X$；截短的区间长度不超过原长度，所有上界仍有效。取平方根并对至多 $O(L^2)$ 个块求和，得
+$|II|\ll L^5(X^{5/6}+X/\sqrt q+\sqrt{Xq})$。
+最后 $X/q\le X/\sqrt q$、$UV\le X^{5/6}$、$q\le\sqrt{Xq}$，合并四项即得。
+\end{proof}
+\noindent 这里刻意采用简单的对数损失和 $5/6$ 幂次，以保证每个步骤均可独立核查；不宣称这是最强的经典估计，也不引用未在正文证明的更强常数。高次素数幂个数至多 $\sqrt X+X^{1/3}\log_2 X=O(\sqrt X)$，每个权重至多 $\log X$。因此 $L_X$ 与 $S_X$ 之差在全圆周上为 $O(\sqrt X\log X)$，故同量级估计也适用于 $S_X$。
+
 
 \entry{042}{Hardy--Littlewood 型渐近的蕴涵}
 \topicclass{充分条件 · 渐近主项}
@@ -1397,6 +1487,32 @@ $S(\mathcal A_{m_j},P_j)=S(\mathcal A_{m_j},P_{j+1})-S(\mathcal A_{m_{j+1}},P_{j
 \end{proof}
 \noindent 这是一种有限容斥机制的独立演示。原文 \cite{bjs2025} 第3页、第4.2--4.3节及第6节区分小、大例外模数，前者吸收入误差，后者采用改造的容斥展开并估计终端余项。本书并未重构全部显式常数；保留例外零点的可能性，不将 Siegel--Walfisz 的无效常数当作数值可计算的常数。
 
+
+\gblemma{exceptional-character-transfer}{单一例外实特征项的精确传递}
+固定模数 $q$，设 $\chi$ 是其非主实特征。若在互素剩余类 $r$ 上已经建立
+\[
+\psi(t;q,r)=\frac{t}{\varphi(q)}
+-\frac{\chi(r)}{\varphi(q)}\frac{t^\beta}{\beta}
++E_r(t),\qquad 1\le t\le X,\quad0<\beta<1,
+\]
+则对任意整数 $a$、实数 $\xi$，互素部分的加权指数和满足
+\[
+\begin{aligned}
+&\sum_{\substack{n\le X\\(n,q)=1}}\Lambda(n)e(n(a/q+\xi))\\
+={}&\frac{c_q(a)}{\varphi(q)}\int_1^X e(t\xi)\,dt\\
+&-\frac{G_\chi(a)}{\varphi(q)}\int_1^X t^{\beta-1}e(t\xi)\,dt+\mathcal E ,
+\end{aligned}
+\]
+其中 $G_\chi(a)=\sum_{(r,q)=1}\chi(r)e(ar/q)$，且
+\[
+|\mathcal E|\le(2+2\pi X|\xi|)\sum_{(r,q)=1}\sup_{1\le t\le X}|E_r(t)|.
+\]
+\begin{proof}
+对每一剩余类应用 Stieltjes 分部积分，从 $1$ 至 $X$（$\Lambda(1)=0$）。连续主项和例外项的导数分别为 $1/\varphi(q)$ 和 $-\chi(r)t^{\beta-1}/\varphi(q)$。余项的两端边界值各不超过其上确界，积分部分至多 $2\pi X|\xi|\sup|E_r|$。乘上各类相位并求和得到两个有限特征和，三角不等式给出统一余项界。
+\end{proof}
+\noindent 本引理只说明已建立的例外零点型展开如何进入主弧。它没有证明该展开或任何零点存在性、唯一性。若 $\chi$ 为模 $q$ 本原特征，则引理~\gbauxref{primitive-gauss} 可精确处理 $G_\chi(a)$；若为诱导特征，不能直接使用相同的模长结论。
+
+
 \chapter{例外集与平均估计}
 \entry{061}{例外集的零值判据}
 \topicclass{等价判据 · 例外集合}
@@ -1446,6 +1562,22 @@ E(X)=\#\{N:4\le N\le X,\ 2\mid N,\ r(N)=0\}.
 \begin{proof}
 由 Parseval，$\int_0^1 |S_X|^2=\sum_{p\le X}(\log p)^2\le\log X\,\theta(X)\ll X\log X$，最后使用经典 Chebyshev 上界（或素数定理）。于是 $\int_{\mathfrak m}|S_X|^4\le\eta^2 X^2\int_0^1|S_X|^2\ll\eta^2 X^3\log X$。代入引理~\gbauxref{exception-two-errors} 即得。这里 $c$ 固定为正数，且 $X$ 与弧集对整个 $I$ 一致。若 $\eta=(\log X)^{-A}$ 且 $D\ll X^3(\log X)^{-2A}$，可得 $O_c(X(\log X)^{1-2A})$ 的例外数上界；当 $A>1/2$ 时仅推出密度趋零，仍不排除无穷多个反例。必须使完整上界严格小于1才可由整数性排除所有反例。
 \end{proof}
+
+
+\gblemma{logarithmic-minor-bound}{对数尺度次弧的统一逐点节省}
+固定 $A>0$，取 $B>2A+12$，置 $P=(\log X)^B$、$H=\lfloor X/P\rfloor$。对充分大整数 $X$，定义主弧为所有既约 $a/q$、$q\le P$ 的圆周邻域，半径 $1/(qH)$；补集记为 $\mathfrak m$。则
+\[
+\sup_{\alpha\in\mathfrak m}|S_X(\alpha)|\ll_A X(\log X)^{-A}.
+\]
+\begin{proof}
+狄利克雷逼近引理~\gbauxref{dirichlet-approximation} 给出 $1\le q\le H$ 及误差至多 $1/(qH)$。若 $q\le P$，频点属于主弧，矛盾。故 $P<q\le X/P$，并有误差不超过 $q^{-2}$。定理~\gbauxref{vaughan-coarse-bound} 于是给出
+\[
+|S_X(\alpha)|\ll (XP^{-1/2}+X^{5/6})(1+\log X)^5.
+\]
+由于 $B/2>A+6$ 且 $X^{-1/6}(\log X)^{A+5}\to0$，得到所述结论。主弧彼此分离不是本引理的必要条件；若需要逐弧积分，须另核查半径之和小于中心距离。事实上对充分大 $X$ 有 $H>2P$，故 $(1/q+1/r)/H<1/(qr)$，因而互不相交。
+\end{proof}
+\noindent 这给出了此前引理~\gbauxref{minor-arc-exception-budget} 中次弧逐点小量的一种无条件来源。然而这里的主弧半径随分母变化，不能直接套用等宽弧的模型积分公式；还须独立处理对应主弧误差。即使结合充分强的主弧平均估计，所得例外数对数节省仍不等于消灭全部例外。
+
 
 \entry{063}{幂次节省不意味着消灭反例}
 \topicclass{已知外引定理 · 例外集}

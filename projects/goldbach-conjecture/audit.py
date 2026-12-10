@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==52, "辅助编号异常")
+    require(len(aux)==len(set(aux))==59, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -132,9 +132,35 @@ def logical_audit(tex, ids):
         require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第五轮辅助依赖 {node}")
     print("第五轮8个辅助结论的前置支持登记通过（非形式化证明）")
 
+    sixth_support={
+        "dirichlet-approximation":[],
+        "rational-block-frequency":[],
+        "weighted-frequency":["rational-block-frequency"],
+        "divisor-square-moment":[],
+        "vaughan-coarse-bound":["vaughan-exp-split","type-i-abel","weighted-frequency","type-ii-hyperbola","rational-block-frequency","divisor-square-moment"],
+        "exceptional-character-transfer":["primitive-gauss"],
+        "logarithmic-minor-bound":["dirichlet-approximation","vaughan-coarse-bound","minor-arc-exception-budget"],
+    }
+    for node,deps in sixth_support.items():
+        require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第六轮辅助依赖 {node}")
+    # 直接从正文辅助结论块提取引用。每条依赖必须指向严格前置结论，
+    # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
+    headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
+    order={m[1]:i for i,m in enumerate(headings)}
+    require(len(order)==59,"实际辅助标题异常")
+    edges=0
+    for i,m in enumerate(headings):
+        body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
+        body=re.split(r"(?m)^\\(?:entry|chapter|backmatter)(?=\{|[\s]|$)",body,maxsplit=1)[0]
+        for dep in re.findall(r"\\gbauxref\{([^{}]+)\}",body):
+            require(dep in order and order[dep]<i,f"实际辅助引用非前置 {m[1]} -> {dep}")
+            edges+=1
+    print(f"第六轮辅助结论支持登记通过；实际辅助引用{edges}条严格前置（非形式化证明）")
 
 
-    print("17个双向判据及14个条件输入登记通过；52个辅助编号通过")
+
+
+    print("17个双向判据及14个条件输入登记通过；59个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -149,7 +175,7 @@ def source_audit():
     classes = re.findall(r"(?m)^\\topicclass\{([^}]+)\}", tex)
     require(len(classes) == len(ids), "逻辑分类数量不符")
     keys = re.findall(r"(?m)^@\w+\{([^,]+),", bib)
-    require(len(keys) == len(set(keys)) == 21, "书目数量或重复异常")
+    require(len(keys) == len(set(keys)) == 22, "书目数量或重复异常")
     require(all(k.strip() in keys for c in re.findall(r"\\cite\{([^}]+)\}", tex)
                 for k in c.split(",")), "失效引文")
     require(all(i in ids for i in re.findall(r"\\topicref\{(\d{3})\}", tex)), "失效专题引用")
@@ -652,9 +678,59 @@ def review5_audit():
             gauss+=1
     print(f"第五轮严审：Vaughan 精确系数{checks}，几何和{geom}，第一类{linear}，第二类{bilinear}，Gauss 频率{gauss}（后四类数值容差）")
 
+def review6_audit():
+    from fractions import Fraction as F
+    def norm(t):
+        r=t%1
+        return min(r,1-r)
+    def term(t,Y):
+        d=norm(t)
+        return min(Y,F(1,2)/d) if d else Y
+    approx=block=weighted=divisor=0
+    for b in range(1,31):
+        for a in range(-b,b+1):
+            alpha=F(a,b)
+            for H in (1,2,3,5,10,20):
+                require(any(norm(q*alpha)<=F(1,H) for q in range(1,H+1)),f"有理逼近 {alpha},{H}")
+                approx+=1
+    for q in range(2,21):
+        harmonic=sum((F(1,j) for j in range(1,q+1)),F(0))
+        for a in range(1,q):
+            if gcd(a,q)!=1:continue
+            for shift in (-1,0,1):
+                alpha=F(a,q)+F(shift,q*q)
+                for H in (1,q//2,q,2*q+1):
+                    for Y in (1,7,100):
+                        actual=sum(term(h*alpha,F(Y)) for h in range(1,H+1))
+                        upper=(1+F(3*H,q))*(Y+2*q*harmonic)
+                        require(actual<=upper,f"分块频率 {q},{a},{shift},{H},{Y}")
+                        block+=1
+                    X=max(2*q,H,8)
+                    M=q//2
+                    upper=q+2*q*harmonic
+                    while M<H:
+                        length=min(M,H-M)
+                        upper+=(1+F(3*length,q))*(F(X,M)+2*q*harmonic)
+                        M*=2
+                    actual=sum(term(h*alpha,F(X,h)) for h in range(1,H+1))
+                    require(actual<=upper,f"带权频率 {q},{a},{shift},{H}")
+                    weighted+=1
+    tau=[0]*501;d4=[0]*501
+    for a in range(1,501):
+        for n in range(a,501,a):tau[n]+=1
+    for a in range(1,501):
+        for b in range(1,500//a+1):
+            for c in range(1,500//(a*b)+1):
+                for n in range(a*b*c,501,a*b*c):d4[n]+=1
+    for n in range(1,501):
+        require(tau[n]**2<=d4[n],f"逐点约数矩 {n}")
+        require(sum(t*t for t in tau[:n+1])<=sum(d4[:n+1])<=n*sum((F(1,j) for j in range(1,n+1)),F(0))**3,f"累计约数矩 {n}")
+        divisor+=1
+    print(f"第六轮精确回归：逼近 {approx}，分块 {block}，带权 {weighted}，约数矩 {divisor}；合计 {approx+block+weighted+divisor}")
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
-    bad = re.findall(r"(?m)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined).*$", s)
+    bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
     require(not bad, "\n".join(bad))
     print("最终 TeX 日志无所列硬错误及溢出。")
 
@@ -704,5 +780,6 @@ if __name__ == "__main__":
         review3_audit()
         review4_audit()
         review5_audit()
+        review6_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
