@@ -1,4 +1,4 @@
-# 证明依赖与验收状态（第十六批）
+# 证明依赖与验收状态（第十七批）
 
 本表区分独立推导、引用已知无条件定理、条件性接口、数值证书及出版验收。编号证明的数量不能代替数学正确性验收。以 `main.tex` 中稳定标签定位，不按易变的全书序号定位。
 
@@ -11,9 +11,9 @@
 | 半水平解析及精细常数0.832 | prop:1978half827、prop:half832 | 传统证明稿闭合；额外外引Pan–Ding、Buchstab粗糙数渐近式 |
 | Buchstab上界 | lem:buchstabgrid、prop:buchstaball | 延迟方程加整数网格证书，已独立复算 |
 | Fouvry强水平指数 | lem:fouvryexponent | 原论文推论2(i)，局部尺度条件不能取消 |
-| 筛权平方自由限制 | lem:boxroughrem、lem:greedycaps、lem:boxextend、prop:iwabox | 具体分块延拓证明；外引Lichtman记录的Iwaniec构造，未重证主项逼近；矩形应用仍待逐条复审 |
-| 混合水平0.835 | prop:fouvrysliced、prop:fouvrymix835 | 数值证书已通过；局部尺度分区已给出，需核对筛权构造和全部矩形余项 |
-| 全强水平0.836 | lem:fouvryprofile、prop:fouvrycert | 数值证书已通过；小乘积块的局部尺度接口尚待独立补齐；可明确外引Wu式(10.12)三个中间估计得到引用版 |
+| 筛权平方自由限制及矩形应用 | lem:boxextend、prop:iwabox、lem:multisieve、lem:shortdelete、lem:rectmasscheck | 具体分块延拓；外引Lichtman记录的标准Iwaniec构造与主项逼近；补齐多重集、非既约例外、局部尺度和边界质量，待全书专家审读 |
+| 混合水平0.835 | prop:mix835review、prop:fouvrymix835 | 外引标准Iwaniec型筛构造与Fouvry定理的证明稿；矩形条件已逐项登记，不代表独立重证外引构造或专家验收 |
+| 全强水平0.836 | lem:fouvryprofile、prop:fouvrycert、prop:wu836cited | 独立全局截断尚未完成；已另立引用版证明，明确使用Wu式(10.12)三个已发表中间估计，不引用其最终定理作为前提 |
 
 ## 当前可复核的证书
 
@@ -25,4 +25,4 @@
 
 ## 未通过最终验收
 
-1978年两篇原始论文及1966/1973原刊的逐页影像校勘；Iwaniec 1980原始论文全文；全书严格逐行审读；Python远端全量、XeLaTeX/Biber实际编译、Lean内核复验；出版校样。既有CI失败，日志404，不能用静态检查替代编译通过。0.832、0.835、0.836三个路线不属于新研究纪录。
+1978年两篇原始论文及1966/1973原刊的逐页影像校勘；Iwaniec 1980原始论文全文；全书严格逐行审读；Python远端全量、XeLaTeX/Biber实际编译、Lean内核复验；出版校样。最新已核查CI运行48588499200三个作业均失败，日志均404，不能用静态检查替代编译通过。0.832、0.835、0.836三个路线不属于新研究纪录。
