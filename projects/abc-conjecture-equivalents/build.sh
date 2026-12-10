@@ -36,7 +36,7 @@ else
   echo "=== 独立编译：数学审计由另一任务执行 ==="
 fi
 echo "=== XeLaTeX / Biber ==="
-rm -f main.pdf main.bbl main.blg main.log
+rm -f main.pdf main.xdv main.bbl main.blg main.log build-diagnostics/tex-log-audit.json build-diagnostics/pdf-preflight.json build-diagnostics/sha256.txt
 latexmk -gg -xelatex -bibtex -interaction=nonstopmode -halt-on-error -file-line-error -recorder main.tex
 test -s main.pdf
 test -s main.bbl
@@ -60,11 +60,8 @@ pdftotext -layout main.pdf build-diagnostics/text.txt
 grep -q '三千弱水杂谈' build-diagnostics/text.txt
 grep -q '参考文献' build-diagnostics/text.txt
 grep -q 'ABC' build-diagnostics/text.txt
-# 保存警告；最后一次XeLaTeX运行的未定义引用或缺字为硬性阻塞。
-grep -nE 'Overfull|Underfull|Warning|Missing character' main.log > build-diagnostics/tex-warnings.txt || true
-if grep -nE 'There were undefined references|Citation .* undefined|Reference .* undefined|Missing character:|Please \(re\)run Biber' main.log; then
-  echo "最终编译仍存在未定义引用或缺字"
-  exit 1
-fi
+# 最终日志门禁：拒绝未解析引用、缺字、重复标签、重复目标及溢出。
+# XeLaTeX由latexmk以XDV模式调用时，日志记录XDV；实际PDF存在性已另行检查。
+python3 audit_tex_log.py main.log --report build-diagnostics/tex-log-audit.json
 sha256sum main.tex references.bib ../../templates/elegantbook/elegantbook.cls main.pdf > build-diagnostics/sha256.txt
 echo "BUILD PASSED: 实际PDF已生成；仍须人工逐页视觉检查。"
