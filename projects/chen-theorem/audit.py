@@ -524,3 +524,53 @@ for k in range(1,501):
         assert phi7(k)*int((n-1)%k==0)<=gcd(n-1,k)
         thirteenth+=3
 print(f"第十三批任意模数原特征和精确回归 {thirteenth} 项")
+
+# 第十六批：容量分解与平方自由分块的独立有限回归。
+from itertools import product
+sixteenth=0
+for v in product(range(1,6),repeat=3):
+    for B in range(1,6):
+        seq=(*v,B)
+        pref=1
+        D=1
+        for q in seq:
+            D=max(D,pref*q*q)
+            pref*=q
+        for R in range(1,min(D,80)+1):
+            P1=P2=1
+            for q in seq:
+                if P1*q<=R:
+                    P1*=q
+                else:
+                    assert P2*q*R<=D
+                    P2*=q
+            assert P1<=R and P2*R<=D and P1*P2==pref
+            sixteenth+=1
+# 重复大素数区间：独立枚举无序集合与卷积的有序元组。
+for intervals in (((),()),((5,7),),((5,7),(5,7)),
+                  ((5,7),(11,13)),((5,7),(5,7),(11,13)),
+                  ((5,7),(5,7),(11,13),(11,13))):
+    if any(not I for I in intervals):
+        continue
+    for mask in ((5,7,11,13),(5,11,13),(7,13),()):
+        allowed=tuple(tuple(p for p in I if p in mask) for I in intervals)
+        coeff=Counter()
+        expected=Counter()
+        from math import prod, factorial
+        scale=prod(factorial(k) for k in Counter(intervals).values())
+        for b in (1,2,3,6):
+            sign=(-1)**len(factors(b))
+            for ps in product(*allowed):
+                coeff[b*prod(ps)]+=sign
+                if len(set(ps))==len(ps):
+                    expected[b*prod(ps)]=sign
+        for n,val in coeff.items():
+            fs=factors(n)
+            if len(fs)==len(set(fs)):
+                assert val==scale*expected[n]
+            else:
+                assert any(p>3 and fs.count(p)>1 for p in fs)
+            assert abs(val)<=scale
+            sixteenth+=1
+        assert set(expected)<=set(coeff)
+print(f"第十六批容量与分块权精确回归 {sixteenth} 项")
