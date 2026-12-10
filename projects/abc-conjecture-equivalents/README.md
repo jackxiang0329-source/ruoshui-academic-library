@@ -429,3 +429,14 @@ bash build.sh --compile-only
 主稿与便携内嵌正文、书目回读一致；100专题、112辅助编号、62书目键不变，196处专题及60处辅助引用目标存在，LaTeX环境配对通过，重新执行88条方向见证检查通过。主稿233053个UTF-16代码单元、71782个Han脚本字符，非正文净字数。工作流48550850742状态completed/failure；完整PARI、全书XeLaTeX/Biber联编及独立专家审校仍未完成，不标记出版定稿。
 
 提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/3b966f8fd5d71daccd0a6bce76750a4b195b9264)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/7502039ff9bdde71f32a3f1909c19c6447e10996)、[回归审计](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/87a80203715c830ca42cb91dcd47dc4767f2756e)。
+
+
+## 出版级综合验收第16批：相对判别式误差与函数域单位方程
+
+复审022–024、037、056–058共七专题，修订023、056、057、058。023由局部不同指数上界推出归一化相对判别式在有理素数p处贡献至多(1−1/q+floor(log_p q))log p（[L:K]≤q），将固定覆盖坏素数误差收紧q^(-1)∑_{p∈S}log p；不要求Galois扩张，不限制基域次数，不混同相对与绝对判别式。056利用单位方程u+v=1的共同极点和互斥三纤维结构，按度数m、三个有序支集大小及正整数重数组合计数，得到有限可分有序解数上界；亏格0、三点标记时为6且达到。057给出正特征非恒定单位方程的Frobenius归类：有限多个可分代表，各自的共同Frobenius幂族互不相交；不计常数解。058证明任意正特征本原多项式幂值在剥离最大共同p^s次幂后的次数上界M/p^s≤r−1；p不整除uvw时可对底数同时取根，恢复严格倒数和大于1的障碍。保留纯不可分反例，未将函数域定理写成整数ABC证明。对照Stacks Project 53.12（https://stacks.math.columbia.edu/tag/0C1B）及函数域单位方程文献摘要；没有新增书目或声称完成原始专著逐页核验。022、024的外引及有效常数算法边界仍保留。
+
+实际JavaScript整数检查：p=2,3,5,7,11,13、1≤q≤64、1≤e≤q、1≤e0≤16的199680项不同指数上界数值包络（不是199680个实际数域）；s=3..6、m=1..4的16组有序支集及重数公式与直接枚举一致。两类共199696项检查。新增前一类Python回归入口，完整远端Python脚本未原样运行。有限计算不是对一般局部不同指数定理或函数域解数界的替代证明。
+
+远端回读主稿与便携内嵌正文、书目一致；100专题、112辅助编号、62书目键保持不变，197处专题引用、61处辅助引用有效，LaTeX环境配对通过，88条登记双向见证重新检查通过。主稿235197个UTF-16代码单元、72630个Han脚本字符，非正文净字数。工作流48551561376状态completed/failure；完整PARI、全书XeLaTeX/Biber联编及独立专家审校仍未完成，不能标记出版定稿。
+
+提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/01c36fde4d78b5c28eeb75a9072380062c368d66)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/4897283badef9106541544a5c273954ceb1c2900)、[回归审计](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/e49f1f7bbeb0d5d40a1dd90b166bd540f6d71042)。
