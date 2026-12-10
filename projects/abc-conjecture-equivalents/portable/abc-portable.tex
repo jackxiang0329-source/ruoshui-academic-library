@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % 单文件离线构建入口；请置于空目录，执行 latexmk -xelatex abc-portable.tex。
 % 内嵌原始仓库模板及书目；不得在已有同名文件的目录编译。
-% 来源 blob: main=ef5848c66eb59ccd8610219d58efaadbb98a9e14; bib=7cb667a620ebd5375d4338ef2dfa7b722662c2de; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
+% 来源 blob: main=97233193d3a06fd9c9d90e8421494a44f46e9a92; bib=a2b00e4ce873f31858ee7b8df6db3d998b8c17dc; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
 \begin{filecontents*}{elegantbook.cls}
 % -----------------------------------------------------------------------------
 % Start of file `elegantbook.cls'.
@@ -1822,6 +1822,27 @@
   url = {https://publi.math.unideb.hu/paper/972/download/},
 }
 
+@book{evertsegyory,
+  author = {Evertse, J.-H. and Győry, K.},
+  title = {Unit Equations in Diophantine Number Theory},
+  publisher = {Cambridge University Press},
+  year = {2015},
+  series = {Cambridge Studies in Advanced Mathematics},
+  number = {146},
+  doi = {10.1017/CBO9781316160749},
+  note = {第4章，第61--95页}
+}
+
+@article{lagarias2011,
+  author = {Lagarias, J. C. and Soundararajan, K.},
+  title = {Smooth solutions to the $abc$ equation: the $xyz$ Conjecture},
+  journaltitle = {Journal de Théorie des Nombres de Bordeaux},
+  year = {2011},
+  volume = {23},
+  number = {1},
+  pages = {209--234},
+  doi = {10.5802/jtnb.757}
+}
 \end{filecontents*}
 \documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=onecol,11pt,openany,oneside]{elegantbook}
 % Debian/Ubuntu 的 Noto TTC 明确选择简体中文面，避免默认 JP 面。
@@ -1987,11 +2008,57 @@ c\le K_\varepsilon R^{1+\varepsilon}.
 \]
 此即全书的 ABC 基准命题。下列双向推导均相对于此式。参见 Oesterlé \cite{oesterle} 第169页猜想3、式(14?)，及 \cite{evertse} 第94页。
 
+\paragraph{研究背景与基本性质。}
+加法关系与乘法分解之间没有显然的单调联系。例如，连续整数可以具有截然不同的素因子结构。ABC 猜想刻画的不是素因子的重数，而是全部不同素因子共同支撑的整数规模。对任意非零整数 $n$，若 $|n|=\prod_p p^{e_p}$，则
+\[
+\log|n|=\sum_p e_p\log p,\qquad
+\log\rad(n)=\sum_{e_p>0}\log p.
+\]
+因而两者的差正是重复素因子贡献的总量。根基具有三个初等性质：$\rad(n^k)=\rad(n)$（$k\ge1$）；$\rad(mn)\le\rad(m)\rad(n)$；若 $\gcd(m,n)=1$，最后一个不等式取等号。
+
+\paragraph{辅助引理：标准三元组的互素性。}
+由 $c=a+b$ 得 $\gcd(a,c)=\gcd(a,b)=\gcd(b,c)$。所以在加法方程中，任意一对互素即可保证三数两两互素。因此 $R=\rad(a)\rad(b)\rad(c)$，且 $2\le R\le abc$。这一等式在后面的幂变换、Frey 曲线及局部赋值计算中反复使用；它不能推广至任意三个仅有共同公因子1的整数。
+
+\paragraph{典型算例。}
+三元组 $(1,8,9)$ 的乘积为 $2^3 3^2$，故 $R=6<c=9$。另一个例子为 $(1,80,81)$，其乘积为 $2^4\cdot5\cdot3^4$，故 $R=30$。这些例子表明 $c\le R$ 不是普遍成立的初等不等式。相比之下，$(1,2,3)$ 的根基为6，大于和项3。猜想的意义在于对任意小的正误差指数均存在一个全局常数，而不要求每个三元组都具有小于1的品质。
+
+\paragraph{量词与边界。}
+常数 $K_\varepsilon$ 在选择 $\varepsilon$ 之后确定，但必须同时适用于全部标准三元组；它不允许依赖 $a,b,c$。仅证明某个固定指数大于1的估计，不足以建立猜想。常数的存在与是否可以有效计算也是两个不同的问题，后文将单独讨论。
+
 \entry{002}{有限例外判据}
 \topicclass{等价判据 · 基本高度}
 对每个 $\varepsilon>0$，仅有有限多个标准三元组满足 $c>R^{1+\varepsilon}$。
-\forward 以 $\varepsilon/2$ 应用基准命题。若 $R>K_{\varepsilon/2}^{2/\varepsilon}$，则 $c\le R^{1+\varepsilon}$；剩余情形的 $c$ 由基准命题一致控制，故三元组有限。
-\backward 令 $K_\varepsilon$ 为集合 $\{1\}\cup\{c/R^{1+\varepsilon}:c>R^{1+\varepsilon}\}$ 的最大值。该集合有限非空；例外集合为空时常数为1。
+\paragraph{预备引理：有限高度层。}
+对实数 $T\ge2$，满足 $c\le T$ 的标准三元组个数不超过
+\[
+\sum_{j=2}^{\lfloor T\rfloor}(j-1)
+=\frac{\lfloor T\rfloor(\lfloor T\rfloor-1)}2.
+\]
+这是因为一旦确定 $c=j$，只需选取 $1\le a<j$，而 $b=j-a$ 已被唯一确定。实际本原的有序三元组恰有 $\varphi(j)$ 个。有限高度意味着有限三元组，这一事实完全不依赖 ABC 猜想。
+
+\forward 
+由基准猜想取 $K=K_{\varepsilon/2}$。若某个三元组属于例外集合，则两条不等式合并给出
+\[
+R^{1+\varepsilon}<c\le K R^{1+\varepsilon/2},
+\qquad R^{\varepsilon/2}<K.
+\]
+因此
+\[
+c\le K(K^{2/\varepsilon})^{1+\varepsilon/2}
+=K^{2+2/\varepsilon}.
+\]
+有限高度引理随即保证例外集合有限。这里将误差减半是必要的论证环节：直接使用同一个 $\varepsilon$ 只能得到比值有界，并不能自动得到超过1的例外只有有限个。
+
+\backward 
+将例外集合记作 $\mathcal E_\varepsilon$，令
+\[
+K_\varepsilon=\max\bigl(\{1\}\cup
+ \{c/R^{1+\varepsilon}:(a,b,c)\in\mathcal E_\varepsilon\}\bigr).
+\]
+若三元组在集合之外，其归一化比值不超过1；若在集合之内，其比值至多为所定义的有限最大值。两种情形使用的是同一个常数，故不需要知道例外集合中每个元素的具体数值。
+
+\paragraph{算例与适用范围。}
+对 $(1,8,9)$，在 $\varepsilon=1/10$ 时有 $9>6^{11/10}$，可用整数比较 $9^{10}>6^{11}$ 验证。这表明例外集合允许非空。有限例外判据不声称存在一个与误差参数无关的固定有限例外集合。
 
 \entry{003}{根基下界判据}
 \topicclass{等价判据 · 基本高度}
@@ -1999,14 +2066,57 @@ c\le K_\varepsilon R^{1+\varepsilon}.
 \forward 取 $\varepsilon=\eta/(1-\eta)$ 并将基准式取 $1/(1+\varepsilon)$ 次幂。
 \backward 对给定 $\varepsilon>0$，取 $\eta=\varepsilon/(1+\varepsilon)$，移项得 $c\le C_\eta^{-(1+\varepsilon)}R^{1+\varepsilon}$，若常数小于1可增至1。
 
+\paragraph{预备事实：正指数的不等式变换。}
+若 $X,Y,C>0$ 且 $X\le CY^\alpha$，其中 $\alpha>0$，则取正的 $1/\alpha$ 次幂保持不等式方向，得到 $Y\ge C^{-1/\alpha}X^{1/\alpha}$。反向也完全等价。因此本条的主要问题不是不等式技巧，而是两套误差参数的准确对应。
+
+\paragraph{误差参数的双射。}
+定义
+\[
+f(\varepsilon)=\frac{\varepsilon}{1+\varepsilon},
+\qquad
+g(\eta)=\frac{\eta}{1-\eta}.
+\]
+函数 $f:(0,\infty)\to(0,1)$ 严格递增且满射，$g$ 为其逆函数。具体地，
+\[
+1-f(\varepsilon)=\frac1{1+\varepsilon},
+\qquad 1+g(\eta)=\frac1{1-\eta}.
+\]
+在正向证明中可选 $C_\eta=K_{\eta/(1-\eta)}^{-(1-\eta)}$；在反向证明中则可取 $K_\varepsilon=\max(1,C_{\varepsilon/(1+\varepsilon)}^{-(1+\varepsilon)})$。这种显式对应保证常数只依赖误差参数。
+
+\paragraph{数学意义。}
+根基下界特别适合处理完全幂或多项式值：若一个整数是高次幂，其不同素因子的乘积可能远小于其绝对值，因而与根基下界产生冲突。后文的许多有限性结论均由比较这种上、下界得到。对 $\eta\ge1$，$R\ge1\ge c^{1-\eta}$ 已经无条件成立，因此只需讨论 $0<\eta<1$。
+
 \entry{004}{品质的上极限}
 \topicclass{等价判据 · 基本高度}
 定义 $q=H/r$，则
 \[
 \lim_{T\to\infty}\sup_{c\ge T}q(a,b,c)=1.
 \]
-\forward 由\topicref{002}可知每个 $\varepsilon>0$ 的例外均具有有界的 $c$，故上极限至多为1。取 $(1,2^n-1,2^n)$，有 $R\le 2c$，从而 $q\ge\log c/\log(2c)\to1$，故上极限恰为1。
-\backward 若上极限为1，则对每个 $\varepsilon>0$ 存在 $T$，使 $c\ge T$ 时 $q\le1+\varepsilon$；余下三元组有限，由\topicref{002}推出\topicref{001}。
+\paragraph{预备知识：尾部上确界。}
+令 $\mathcal T$ 为标准三元组集合，并定义
+\[
+Q(T)=\sup\{q(a,b,c):(a,b,c)\in\mathcal T,\ c\ge T\}.
+\]
+对每个 $T$，集合非空，例如 $(1,n,n+1)$ 可令 $n$ 任意大。集合随 $T$ 增大而缩小，故 $Q(T)$ 单调不增，允许暂时取扩展实数值。其极限正是本条所述上极限。
+
+\paragraph{无条件下界的详细论证。}
+对 $n\ge1$，三元组 $(1,2^n-1,2^n)$ 本原，且
+\[
+R=2\rad(2^n-1)\le2(2^n-1)<2^{n+1}.
+\]
+于是 $q\ge n/(n+1)$。对任意固定的 $T$，取充分大的 $n$ 使 $2^n\ge T$，再令 $n$ 趋于无穷，便知 $Q(T)\ge1$。注意这一论证只给出下界，不断言该序列的品质一定收敛到1；上界须由猜想性条件提供。
+
+\forward 由\topicref{002}，有限例外判据成立。
+由 $r>0$，有严格等价关系
+\[
+q>1+\varepsilon
+\quad\Longleftrightarrow\quad
+c>R^{1+\varepsilon}.
+\]
+若有限例外判据成立，取 $T$ 严格大于所有例外三元组的高度，即有 $Q(T)\le1+\varepsilon$。令 $\varepsilon\downarrow0$，结合无条件下界 $Q(T)\ge1$，即得所需极限。\backward 若 $Q(T)$ 的极限为1，则取充分大的 $T$ 使 $Q(T)<1+\varepsilon$，全部严格例外必落在有限高度层中。由\topicref{002}的逆向证明恢复基准猜想。
+
+\paragraph{数值说明。}
+$(1,8,9)$ 的品质为 $\log9/\log6$，约为 $1.2263$。$(1,80,81)$ 的品质为 $\log81/\log30$，约为 $1.2920$。有限的高品质算例不与猜想矛盾；猜想只限制固定正超额以上的三元组数量。
 
 \entry{005}{对数高度与根基}
 \topicclass{等价判据 · 基本高度}
@@ -2017,6 +2127,24 @@ H\le(1+\varepsilon)r+B_\varepsilon .
 \forward 对\topicref{001}取自然对数，令 $B_\varepsilon=\log K_\varepsilon$。
 \backward 对该不等式取指数，令 $K_\varepsilon=\max(1,e^{B_\varepsilon})$。这是\topicref{001}的同族表述。
 
+\paragraph{局部贡献与全局高度。}
+利用三元组两两互素，根基的对数可写为
+\[
+r=\sum_{p\mid abc}\log p
+=\log\rad(a)+\log\rad(b)+\log\rad(c).
+\]
+它是每个有限素数最多计算一次的截断贡献。另一方面，$H$ 是三元组最大坐标的对数。将乘法不等式变为加法不等式后，可以将有限位置的素因子贡献和无穷位置的高度放在同一尺度中比较。
+
+\paragraph{超额函数。}
+固定 $\varepsilon>0$，定义
+\[
+F_\varepsilon(a,b,c)=H-(1+\varepsilon)r.
+\]
+本条等价于 $F_\varepsilon$ 在全部标准三元组上有统一上界。若 $0<\varepsilon_1\le\varepsilon_2$，则 $F_{\varepsilon_2}\le F_{\varepsilon_1}$，因为 $r>0$。所以只需建立任意接近零的一族正误差参数的上界，即可恢复所有较大的参数。这也解释了后文离散误差判据的结构。
+
+\paragraph{例子及几何意义。}
+对 $(1,8,9)$，$H=2\log3$、$r=\log2+\log3$。在 $\varepsilon=1/10$ 时，超额为 $(9\log3-11\log2)/10>0$。当三元组用有理点 $a/c$ 表示时，$H$ 变成射影直线上的对数高度，$r$ 变成与三个标记点有关的截断计数。这一转化是后面算术几何推广的出发点。
+
 \entry{010}{根基预算下的极值函数}
 \topicclass{等价判据 · 基本高度}
 对 $X\ge2$ 定义扩展实数
@@ -2024,20 +2152,60 @@ H\le(1+\varepsilon)r+B_\varepsilon .
 M(X)=\sup\{c:(a,b,c)\text{ 为标准三元组},\ R\le X\}.
 \]
 空集的上确界在此约定为1。则对每个 $\varepsilon>0$，$M(X)=O_\varepsilon(X^{1+\varepsilon})$。
-\forward \topicref{001}在每个预算集合内给出一致上界。
-\backward 渐近记号给出某个 $X_0\ge2$ 及 $K$，对 $X\ge X_0$ 有 $M(X)\le KX^{1+\varepsilon}$。因预算集合随 $X$ 增大而嵌套，$2\le X<X_0$ 时 $M(X)\le M(X_0)<\infty$，增大常数即可覆盖全部 $X\ge2$。对任意标准三元组取 $X=R$，即得\topicref{001}。定义允许无穷值，因此不预设固定根基预算集合的有限性。
+\paragraph{极值函数的定义域。}
+预算 $X$ 不必是整数。由于根基是正整数，预算集合实际上只在允许的新根基出现时发生变化。其空集约定为1既不会影响渐近增长，也使 $M$ 对整个 $[2,\infty)$ 单调不减。允许无穷值很重要，因为定义极值函数本身不应暗中假定固定根基预算内的解有限。
+
+\paragraph{辅助事实：预算与有限性。}
+若 $M(X)<\infty$，则每个满足 $R\le X$ 的标准三元组都有 $c\le M(X)$，因此由有限高度引理可知预算集合有限。反之，若预算集合有限，则上确界是有限最大值（空集按约定处理）。在非空有限情形，$M(X)$ 由某个实际三元组取得。
+
+\forward 
+对任意预算 $X$ 及其允许的三元组，基准式给出
+\[
+c\le K_\varepsilon R^{1+\varepsilon}
+\le K_\varepsilon X^{1+\varepsilon}.
+\]
+取上确界仍保持该不等式；空集时右边至少为1。\backward 若只掌握 $X\ge X_0$ 的渐近估计，设其常数为 $K$、起始点为 $X_0\ge2$，则可统一取
+\[
+K'=\max\{K,M(X_0)/2^{1+\varepsilon},1\}.
+\]
+因 $X\ge2$，该常数同时覆盖 $2\le X<X_0$，故可对每个三元组令 $X=R$。
+
+\paragraph{算例与边界。}
+本原加法方程必有偶数项，而只有素数2作为支撑时，两个奇数项必均为1。$2\le X<6$ 的预算允许 $(1,1,2)$ 且无其他三元组，因为任何额外奇素数都会使根基至少为6，而仅有2的支撑时上述奇偶性论证适用。因此 $M(X)=2$。当 $X\ge6$ 时，$(1,8,9)$ 给出 $M(X)\ge9$。这些具体下界不等同于对 $M$ 的全局增长估计。根基预算也不同于限制最大素因子的光滑数预算，后者的相关问题见 \cite{lagarias2011}。
 
 \entry{012}{最大加数控制}
 \topicclass{等价判据 · 基本高度}
 令 $m=\max(a,b)$。对每个 $\varepsilon>0$，存在 $K_\varepsilon$，使 $m\le K_\varepsilon R^{1+\varepsilon}$。
-\forward $m\le c$，应用\topicref{001}。
-\backward $c\le2m$，故至多增大常数2倍。此式是最大加数与和项高度之间的等价归一化。
+\paragraph{高度尺度比较引理。}
+对正数 $a,b$ 与 $c=a+b$，令 $m=\max(a,b)$。由于 $a,b\le m$ 且至少一项等于 $m$，有
+\[
+m<c\le2m,\qquad
+0<\log c-\log m\le\log2.
+\]
+左边严格小于 $c$ 是正整数条件的结果；等号 $c=2m$ 仅当 $a=b$。对标准三元组，这只可能发生于 $(1,1,2)$。
+
+\forward 
+若基准猜想常数为 $K_\varepsilon$，则最大加数估计可用同一常数。\backward 若最大加数判据常数为 $L_\varepsilon$，则基准命题可用 $2L_\varepsilon$，并在需要时增至1。两种高度的差在对数尺度上至多为 $\log2$，故不会损失任何误差指数。
+
+\paragraph{适用范围。}
+例如 $(1,8,9)$ 的两个高度分别是 $\log8$ 与 $\log9$。更一般地，若某个正高度与 $c$ 在全体标准三元组上相差固定乘法因子，那么用该高度替换 $c$ 仍给出同一猜想。这一原则只对固定的比较常数成立；若比较因子随三元组无限增大，就必须重新分析指数损失。
 
 \entry{013}{离散误差参数判据}
 \topicclass{等价判据 · 基本高度}
 仅要求对每个正整数 $j$ 存在常数 $K_j$，使 $c\le K_jR^{1+1/j}$。
-\forward 取 $\varepsilon=1/j$。
-\backward 给定 $\varepsilon>0$，选 $j$ 满足 $1/j\le\varepsilon$；因 $R\ge1$，该界立即推出\topicref{001}。
+\paragraph{参数单调性。}
+如果对某个 $\delta>0$ 已经知道
+\[
+c\le K_\delta R^{1+\delta},
+\]
+那么对任意 $\varepsilon\ge\delta$，因 $R\ge1$，同一常数即可证明参数 $\varepsilon$ 的估计。故较小误差对应更强的命题，而非相反。
+
+\forward 在基准式中取 $\varepsilon=1/j$ 即得。
+\backward 
+实际上，任何正实数序列 $(\delta_j)$ 满足 $\inf_j\delta_j=0$，都可替代 $1/j$。给定 $\varepsilon>0$，选一个固定指标 $j=j(\varepsilon)$ 使 $\delta_j\le\varepsilon$；然后使用该指标对应的统一常数。整个过程既不要求序列单调，也不要求常数 $K_j$ 随 $j$ 有界。反之，若参数集合的下确界严格为正，则上述单调性不足以推出更小误差的估计。
+
+\paragraph{具体选取。}
+当 $\varepsilon=7/100$ 时，可选 $j=15$，因为 $1/15<7/100$。这时可以使用 $K_{15}$，而不需要估计 $K_{14}$ 或计算参数恰为 $7/100$ 的最优常数。离散化简化了参数登记，却没有把无限猜想转化为有限验证；更不能令 $j\to\infty$ 后未经论证地取一个统一常数。
 
 \chapter{初等归约与受限三元组}
 带符号方程、有理坐标及幂映射为后续归约提供工具。各受限判据的反向证明均明确构造标准三元组，而不是预设完整猜想。
@@ -2048,8 +2216,19 @@ M(X)=\sup\{c:(a,b,c)\text{ 为标准三元组},\ R\le X\}.
 \[
 \max(|x|,|y|,|z|)\le K_\varepsilon\rad(xyz)^{1+\varepsilon}.
 \]
-\forward 三数中必有一数的符号与另外两数不同；取绝对值并排列，使其成为标准三元组，根基不变。
-\backward 取 $(x,y,z)=(a,b,-c)$。
+\paragraph{预备引理：符号归一化。}
+设 $x+y+z=0$ 且各坐标非零。三者不可能同号，所以恰有一个坐标的符号与另外两个不同。不妨令 $x,y>0,z<0$，则 $|z|=x+y$。若原来两个坐标为负，只需将三者同时变号。置换和同时变号均不改变最大绝对值、根基及共同公因子。
+
+\forward 
+若素数 $p$ 整除两个坐标，则由零和关系必整除第三个。因此 $\gcd(x,y,z)=1$ 已保证任意两坐标互素。经符号变换所得三元组满足标准定义，且
+\[
+c=\max(|x|,|y|,|z|),\qquad
+\rad(xyz)=\rad(abc).
+\]
+对该标准三元组应用基准猜想，不产生额外的常数或指数损失。\backward 对任意标准三元组选择 $(x,y,z)=(a,b,-c)$，得到精确的同一不等式。
+
+\paragraph{算例与局限。}
+$(-8,9,-1)$ 经变号、置换后成为 $(1,8,-9)$，对应的标准正整数三元组为 $(1,8,9)$。两者的根基均为6。要求坐标非零是必要的，因为本书根基只对非零整数定义；若允许四个或更多坐标，单个符号类别不必只有一个元素，故这一归约不能直接用于多项零和方程。
 
 \entry{008}{有理数的截断计数}
 \topicclass{等价判据 · 带符号与单位方程}
@@ -2058,8 +2237,23 @@ M(X)=\sup\{c:(a,b,c)\text{ 为标准三元组},\ R\le X\}.
 h(t)=\log\max(|m|,n),\qquad N(t)=\log\rad(mn(m-n)).
 \]
 则对每个 $\varepsilon>0$，有 $h(t)\le(1+\varepsilon)N(t)+O_\varepsilon(1)$。
-\forward 将 $(m,n-m,-n)$ 应用于\topicref{007}。其最大绝对值在 $\max(|m|,n)$ 与 $2\max(|m|,n)$ 之间，故高度至多相差 $\log 2$。
-\backward 令 $t=a/c$。此时 $h(t)=H$，$N(t)=r$，应用\topicref{005}。
+\paragraph{预备知识：有理点的高度与归约。}
+有理数 $t=m/n$ 的最简表示在要求 $n>0$ 后唯一。将其视作射影点 $[m:n]$，在素数 $p$ 处，$p\mid m$ 等价于约化到0，$p\mid n$ 等价于约化到无穷，$p\mid m-n$ 等价于约化到1。由于 $\gcd(m,n)=1$，这三个事件在同一个素数处至多发生一次。于是
+\[
+N(t)=\sum_{\substack{p\mid m\\\text{或 }p\mid n\\\text{或 }p\mid(m-n)}}\log p.
+\]
+每个事件只贡献 $\log p$，而不考虑相应的整除重数，这就是截断的含义。
+
+\forward 
+置 $M=\max(|m|,n)$，$M'=\max(|m|,|n-m|,n)$。则
+\[
+M\le M'\le2M,\qquad
+0\le\log M'-h(t)\le\log2.
+\]
+带符号三元组 $(m,n-m,-n)$ 共同公因子为1，且三个坐标非零。对其施加 ABC 得 $\log M'\le(1+\varepsilon)N(t)+\log K_\varepsilon$，因此直接得到有理数高度的上界。\backward 取 $0<a/c<1$，最简坐标为 $[a:c]$，此时 $m-n=-b$，因而两种对数高度与截断计数均精确对应。本条假设遂给出 $H\le(1+\varepsilon)r+O_\varepsilon(1)$，由\topicref{005}恢复基准猜想。
+
+\paragraph{具体算例。}
+取 $t=8/9$，则在素数2处约化为0，在素数3处约化为无穷；$m-n=-1$ 不贡献其他素数。故 $h(t)=\log9$，$N(t)=\log6$。若取 $t=-8/1$，则有 $h(t)=\log8$，而对应零和三元组的最大绝对值为9。这个例子显示了非正有理点时为何需要高度比较，而不能直接认定二者相等。
 
 \entry{009}{统一的素数集合单位方程}
 \topicclass{等价判据 · 带符号与单位方程}
@@ -2067,36 +2261,115 @@ h(t)=\log\max(|m|,n),\qquad N(t)=\log\rad(mn(m-n)).
 \[
 h(u)\le(1+\varepsilon)\sum_{p\in S}\log p+B_\varepsilon .
 \]
-\forward 将 $u=m/n$ 约成最简分数。$u$ 与 $1-u$ 均为 $S$-单位，故 $mn(m-n)$ 的素因子都在 $S$ 中；应用\topicref{008}。
-\backward 对标准三元组取 $u=a/c,v=b/c$，并取 $S=\{p:p\mid abc\}$，即得\topicref{005}。固定 $S$ 的有限性不能替代上述对 $S$ 一致的定量界。
+\paragraph{预备知识：局部化整数环。}
+对有限素数集合 $S$，环 $\mathbb Z[S^{-1}]$ 由分母只含 $S$ 中素数的有理数构成。关于数域上二元单位方程的有效估计，参见 \cite{evertsegyory} 第4章（第61--95页）。这里的单位群为
+\[
+\mathbb Z[S^{-1}]^\times
+=\left\{\pm\prod_{p\in S}p^{e_p}: e_p\in\mathbb Z\right\}.
+\]
+这是由整数唯一分解得到的：有理数和其倒数均在该环中，当且仅当其最简分子与分母都不含 $S$ 以外的素数。
+
+\forward 
+把 $u=m/n$ 写成最简分数，则 $v=(n-m)/n$ 也是最简分数，因为 $\gcd(n-m,n)=\gcd(m,n)=1$。由单位性可知 $m,n,n-m$ 的所有素因子均属于 $S$，因而
+\[
+N(u)=\log\rad(mn(m-n))
+\le\sum_{p\in S}\log p.
+\]
+将上一专题的高度估计代入即可。\backward 对任意标准三元组取 $u=a/c,v=b/c$，并取恰好由 $abc$ 的素因子组成的集合 $S$，上式取等号，此时 $h(a/c)=\log c$，所以本条给出 $H\le(1+\varepsilon)r+B_\varepsilon$。由\topicref{005}恢复基准猜想。
+
+\paragraph{算例。}
+令 $S=\{2,3\}$，$u=8/9$，$v=1/9$。二者都是 $S$-单位，且和为1。相应的高度为 $\log9$，集合权重为 $\log2+\log3$。若把 $S$ 扩张为 $\{2,3,5\}$，仍为合法解，但权重不再是最小值。
+
+\paragraph{逻辑边界。}
+若已知某个固定 $S$ 只有有限多个解，只能取一个可能依赖整个集合的高度上界；不能据此推出对所有 $S$ 通用的 $B_\varepsilon$。本条的关键是集合权重的系数可以取任意 $1+\varepsilon$，且加法常数不依赖 $S$。
 
 \entry{011}{完全幂和项限制}
 \topicclass{等价判据 · 幂变换}
 固定任意整数 $k\ge2$。仅要求\topicref{001}对 $c$ 为完全 $k$ 次幂的标准三元组成立，即等价于完整猜想。
-\forward 取子集即得。
-\backward 给定标准三元组，令
+\forward 对完整猜想取完全幂和项的子集即得。
+\backward 下列幂变换给出所需归约。
+\paragraph{辅助引理：幂变换与误差传递。}
+固定整数 $k\ge2$。对标准三元组作变换
 \[
-A=c^k-b^k=aQ,\quad B=b^k,\quad C=c^k,\qquad
-Q=\sum_{j=0}^{k-1}c^{k-1-j}b^j .
+(A,B,C)=(c^k-b^k,b^k,c^k).
 \]
-由于 $\gcd(b,c)=1$，有 $\gcd(A,B)=1$；又 $Q\le kc^{k-1}$，从而 $\rad(ABC)\le kRc^{k-1}$。
-对变换后三元组应用受限猜想的参数 $\delta>0$，得
+因为 $0<b<c$，三坐标均为正；又
 \[
-c^{1-(k-1)\delta}\le K_\delta k^{1+\delta}R^{1+\delta}.
+\gcd(c^k-b^k,b^k)=\gcd(c^k,b^k)=1.
 \]
-给定 $\varepsilon>0$，取 $\delta=\varepsilon/[k+(k-1)\varepsilon]$；左侧指数为正，且 $(1+\delta)/(1-(k-1)\delta)=1+\varepsilon$。取相应次幂即得\topicref{001}。
+故新三元组仍标准。利用 $c-b=a$ 的幂差因式分解，有 $A=aQ$。多项式 $Q$ 的每一项至多为 $c^{k-1}$，共有 $k$ 项，故 $1\le Q\le kc^{k-1}$。再利用根基的次乘性，得到
+\[
+\rad(ABC)\le\rad(abc)\rad(Q)
+\le kRc^{k-1}.
+\]
+
+这一无条件估计的意义是：高度在取幂后增长为 $c^k$，而根基至多额外增长 $c^{k-1}$。若仅知道变换后的三元组满足参数 $\delta$ 的估计，则
+\[
+c^{k}\le K_\delta k^{1+\delta}
+ R^{1+\delta}c^{(k-1)(1+\delta)}.
+\]
+令 $d_\delta=1-(k-1)\delta$。当 $\delta<1/(k-1)$ 时，除以相应的 $c$ 的幂并取 $1/d_\delta$ 次幂，可得
+\[
+c\le (K_\delta k^{1+\delta})^{1/d_\delta}
+ R^{(1+\delta)/d_\delta}.
+\]
+指定目标误差 $\varepsilon$，解方程 $(1+\delta)/d_\delta=1+\varepsilon$，即得到上述目标误差所对应的参数。此时
+\[
+d_\delta=\frac{k}{k+(k-1)\varepsilon}>0.
+\]
+所以恢复的常数只依赖 $k$ 与 $\varepsilon$。这项传递引理本身不假定完整 ABC，也不要求受限猜想已经成立，可独立用于后续其他构造。
+
+\paragraph{算例。}
+由 $(a,b,c)=(1,8,9)$，取 $k=2$ 得 $(A,B,C)=(17,64,81)$。它仍本原，$C=9^2$，实际根基为 $2\cdot3\cdot17=102$，而通用估计给出 $2Rc=108$。若目标误差为 $1/10$，则变换后只需使用 $\delta=1/21$，因为 $(1+1/21)/(1-1/21)=11/10$。
 
 \entry{014}{排除小加数的限制}
 \topicclass{等价判据 · 幂变换}
 固定整数 $L\ge1$。仅要求\topicref{001}对 $\min(a,b)\ge L$ 的三元组成立，即等价于完整猜想。
-\forward 取子集。
-\backward 不妨交换 $a,b$ 使 $b\ge c/2$。在\topicref{011}中取 $k=2$，得到 $A=a(c+b)\ge c$ 与 $B=b^2\ge c^2/4$。当 $c\ge\max(L,2\sqrt L)$ 时二加数均不小于 $L$。应用受限猜想及\topicref{011}的指数计算；剩余 $c$ 有界，吸收到常数中。
+\paragraph{研究动机。}
+标准三元组中允许一个加数很小，例如固定为1的族。自然的问题是，仅控制两个加数均不小于某个固定阈值的三元组，是否真的比完整猜想弱。答案来自幂变换能够在保持本原性的同时放大两个加数。
+
+\forward 完整猜想涵盖两个加数均不小于 $L$ 的子集。
+\backward 
+交换原加数使 $b\ge a$，则 $b\ge c/2$。平方变换满足
+\[
+A=(c-b)(c+b)=a(c+b),\quad B=b^2,\quad C=c^2.
+\]
+由于 $a\ge1$，有 $A\ge c$，而 $B\ge c^2/4$。因此若 $c\ge T_L=\max(L,2\sqrt L)$，则两个加数都至少为 $L$。平方变换的本原性及根基上界完全由前一专题的无条件引理保证。
+
+\paragraph{常数及有限余项。}
+将受限估计的参数取为 $\delta=\varepsilon/(2+\varepsilon)$，由幂变换引理得到
+\[
+c\le (K_\delta 2^{1+\delta})^{1/(1-\delta)}
+ R^{1+\varepsilon}\quad(c\ge T_L).
+\]
+当 $c<T_L$ 时，由 $R\ge1$ 可直接使用常数 $T_L$，因此统一常数可取这两个量与1的最大值。该证明无需枚举小高度层。
+
+\paragraph{算例与边界。}
+取 $L=10$ 及 $(1,8,9)$，其平方变换为 $(17,64,81)$，实际已经满足两个加数均至少为10，尽管通用充分条件 $c\ge T_L$ 在本例中并不满足。充分条件不是必要条件。本条只处理事先固定的 $L$；若阈值随 $c$ 增长，则需重新考察变换后加数与新高度的比值。
 
 \entry{017}{固定同余限制}
 \topicclass{等价判据 · 幂变换}
 固定任意正整数 $D$。仅要求\topicref{001}对 $D\mid abc$ 的标准三元组成立，即可推出\topicref{001}。
-\forward 取子集。
-\backward 参照 Ellenberg \cite{ellenberg} 预印本第2页定理3及引理4、5，以及 \cite{vf2020} 的幂映射思想，取固定整数 $k\ge2$，使 $k$ 是 $\varphi(D)$ 的倍数，且 $k\ge v_p(D)$ 对所有 $p\mid D$ 成立。令 $A=c^k-a^k,\ B=a^k,\ C=c^k$。若 $p\mid ac$，则 $p^{v_p(D)}\mid BC$；否则由于 $\varphi(p^{v_p(D)})\mid\varphi(D)$（由 Euler 函数的素因子分解式），Euler 定理给出 $c^k\equiv a^k\pmod{p^{v_p(D)}}$，故 $D\mid ABC$。同时 $\gcd(A,B)=1$，且由\topicref{011}交换 $a,b$ 后的估计，$\rad(ABC)\le kRc^{k-1}$。对受限猜想取 $\delta=\varepsilon/[k+(k-1)\varepsilon]$，照\topicref{011}移项即恢复\topicref{001}。$k$ 只依赖 $D$，不依赖三元组。
+\paragraph{文献定位与构造区别。}
+Ellenberg 的论文 \cite{ellenberg} 第2页定理3给出任意固定整除模数的同余 ABC 等价定理；原文引理4、5分别处理幂映射后的高度超额与模数整除。原文选用 $c$ 与两加数之差的偶次幂，并处理2处的公因子。本书采用前述较直接的 $c^k-a^k$ 构造；以下给出独立的整除证明，不将这一构造冒称为原文公式。
+
+\forward 完整猜想在满足 $D\mid abc$ 的子集上自然成立。
+\backward 
+写 $D=\prod_{p\mid D}p^{e_p}$。当 $D=1$ 时限制为空，直接成立。否则令
+\[
+k=2\varphi(D)\max_{p\mid D}e_p.
+\]
+于是 $k\ge2$、$k\ge e_p$，且对每个 $p\mid D$，$\varphi(p^{e_p})\mid k$。最后一式来自 Euler 函数对互素因子的乘法性。对任意标准三元组，考虑
+\[
+A=c^k-a^k,\qquad B=a^k,\qquad C=c^k.
+\]
+若 $p\mid a$ 或 $p\mid c$，则相应的 $B$ 或 $C$ 被 $p^k$ 整除，故被 $p^{e_p}$ 整除。若两者均不被 $p$ 整除，则 Euler 定理给出 $a^k\equiv c^k\equiv1\pmod{p^{e_p}}$，故 $p^{e_p}\mid A$。因此每个素数幂均整除乘积 $ABC$。由于这些素数幂两两互素，它们的乘积 $D$ 也整除 $ABC$。
+
+\paragraph{误差传递。}
+这一变换与前一幂变换引理仅交换 $a,b$ 的角色，故高度仍为 $c^k$，根基仍至多为 $kRc^{k-1}$。对受限猜想使用 $\delta=\varepsilon/[k+(k-1)\varepsilon]$，便得到完整基准估计。新常数可以依赖 $D$，因为整个证明开始时已经固定 $D$，而不能依赖原三元组。
+
+\paragraph{算例。}
+取 $D=12$，可选较小的 $k=4$，它是 $\varphi(12)$ 的倍数且不小于各素数赋值。对 $(1,2,3)$，得到 $(80,1,81)$，其中 $4\mid80$、$3\mid81$，故 $12\mid80\cdot81$。这也说明一般的整除限制不要求模数的全部素因子集中在同一坐标。
 
 \entry{035}{非本原三元组的公因子归一化}
 \topicclass{等价判据 · 公因子与参数化}
@@ -2104,8 +2377,23 @@ c^{1-(k-1)\delta}\le K_\delta k^{1+\delta}R^{1+\delta}.
 \[
 c\le K_\varepsilon g\,\rad(abc/g^3)^{1+\varepsilon}.
 \]
-\forward 将 $a,b,c$ 同除以 $g$，得到标准三元组，应用\topicref{001}。
-\backward 取 $g=1$ 即得\topicref{001}。这里根基必须施加在归一化乘积上；共同因子的任意素因子不属于本原三元组。
+\paragraph{归一化引理。}
+对任意正整数加法三元组，令 $g=\gcd(a,b,c)$，置
+\[
+a_0=a/g,\quad b_0=b/g,\quad c_0=c/g.
+\]
+则 $a_0+b_0=c_0$ 且共同公因子为1，所以它是标准三元组。反之，将任意标准三元组乘以同一个正整数 $g$，即可得到共同公因子恰为 $g$ 的三元组。这给出了全部非本原三元组与本原三元组、尺度因子之间的唯一对应。
+
+\paragraph{根基与尺度。}
+乘积满足精确恒等式 $abc=g^3a_0b_0c_0$。若不先除去 $g$，只能得到
+\[
+\rad(abc)=\rad(g a_0b_0c_0)
+\le\rad(g)\rad(a_0b_0c_0).
+\]
+右边可能严格大于本原乘积的根基，因为 $g$ 可能引入新的素因子。\forward 基准命题应用于本原三元组后，再将高度乘回 $g$，即得到本条。\backward 取 $g=1$，没有常数损失。
+
+\paragraph{反例与算例。}
+将 $(1,8,9)$ 同乘5，得到 $(5,40,45)$，其共同公因子为5，原乘积的根基为30，归一化后的根基仍为6。另一方面，族 $(2^n,2^n,2^{n+1})$ 的未归一化根基始终为2，而和项无界。这说明如果直接删去互素条件又不增加尺度因子，则任何固定指数的统一估计都不成立。
 
 \entry{038}{固定系数的线性丢番图方程}
 \topicclass{等价判据 · 公因子与参数化}
@@ -2114,14 +2402,52 @@ c\le K_\varepsilon g\,\rad(abc/g^3)^{1+\varepsilon}.
 \max(x,y,z)\le K_{u,v,w,\varepsilon}\rad(xyz)^{1+\varepsilon}
 \]
 与\topicref{001}等价。
-\forward 令 $g=\gcd(ux,vy,wz)$。逐素数比较，因 $x,y,z$ 的最小赋值为零，$g\mid\mathrm{lcm}(u,v,w)$。对归一化的 $(ux/g,vy/g,wz/g)$ 使用\topicref{001}，根基不超过 $\rad(uvw)\rad(xyz)$；又 $x,y,z\le wz$，得到所需界。
-\backward 对标准三元组取 $x=vw a,y=uw b,z=uv c$，再同除以三者公因子 $g'$。同一逐素数论证表明 $g'\mid\mathrm{lcm}(vw,uw,uv)$，故 $c$ 至多是归一化最大项的固定倍数。根基至多为 $\rad(uvw)R$。应用本条即得到\topicref{001}。
+\paragraph{辅助引理：固定系数对公因子的控制。}
+令 $L=\mathrm{lcm}(u,v,w)$，$g=\gcd(ux,vy,wz)$。对任意素数 $p$，由 $\gcd(x,y,z)=1$，至少有一个变量的 $p$ 赋值为零。如果例如 $v_p(x)=0$，则
+\[
+v_p(g)\le v_p(ux)=v_p(u)\le v_p(L).
+\]
+另两个变量同理。故逐素数得到 $g\mid L$。特别地，虽然变量可以任意大，由固定系数引起的归一化公因子却一致有界。
+
+\forward 
+归一化三元组为 $(ux/g,vy/g,wz/g)$，其和项为 $wz/g$。根基 $R_0$ 至多为 $\rad(uvw)\rad(xyz)$，因为除以公因子不会产生新素因子。又由 $ux,vy<wz$ 及系数均为正整数，得 $\max(x,y,z)\le wz$。所以
+\[
+\begin{aligned}
+\max(x,y,z)&\le gK_\varepsilon R_0^{1+\varepsilon}\\
+&\le LK_\varepsilon
+  \bigl(\rad(uvw)\rad(xyz)\bigr)^{1+\varepsilon}.
+\end{aligned}
+\]
+这给出所需的统一常数。
+
+\backward 
+对标准三元组定义 $(X,Y,Z)=(vw a,uw b,uv c)$。则 $uX+vY=wZ$。令 $d=\gcd(X,Y,Z)$，由辅助引理（此处固定系数为 $vw,uw,uv$）可知 $d\mid L'=\mathrm{lcm}(vw,uw,uv)$。对 $(X/d,Y/d,Z/d)$ 使用本条，得到
+\[
+\frac{uv}{L'}c\le \frac Zd
+\le K_{u,v,w,\varepsilon}
+  \bigl(\rad(uvw)R\bigr)^{1+\varepsilon}.
+\]
+移项便恢复基准猜想。正、反两向只使用固定系数的整除估计，不要求 $x,y,z$ 两两互素。
+
+\paragraph{算例。}
+取 $(u,v,w)=(2,3,5)$，标准三元组 $(1,2,3)$ 给出 $(X,Y,Z)=(15,20,18)$，满足 $2X+3Y=5Z=90$，三者共同公因子为1，但 $X,Y$ 并不互素。这种情形也被命题覆盖。若系数允许随解增长，上述固定常数估计就不再成立。
 
 \entry{059}{带符号三元组的指定坐标限制}
 \topicclass{等价判据 · 幂变换}
 固定素数幂 $D=p^e$（$e\ge1$）。仅要求\topicref{007}对第一坐标 $x$ 被 $D$ 整除的本原带符号零和三元组成立，与\topicref{001}等价。
-\forward 由\topicref{007}取子集。
-\backward 对标准三元组先应用\topicref{017}中不依赖受限猜想的整数幂变换，得到 $A+B=C$、$D\mid ABC$ 且 $A,B,C$ 两两互素。因为 $D$ 是素数幂，必有一个坐标被 $D$ 整除。将 $(A,B,-C)$ 置换使该坐标居首，应用受限\topicref{007}，得 $C=c^k\ll_\delta\rad(ABC)^{1+\delta}$。取 $\delta=\varepsilon/[k+(k-1)\varepsilon]$，用无条件估计 $\rad(ABC)\le kRc^{k-1}$ 并移项，即恢复\topicref{001}。这里不预设\topicref{011}、\topicref{017}或完整\topicref{007}成立。对于有多个不同素因子的 $D$，$D\mid ABC$ 不保证整除某个单一坐标；对于正整数加数位置的限制，也不能自由交换最大项与加数。本条不推广到这两个不同命题。
+\paragraph{整除集中引理。}
+若 $A,B,C$ 两两互素且 $p^e\mid ABC$，则至多一个坐标有正的 $p$ 赋值。由于
+\[
+v_p(A)+v_p(B)+v_p(C)\ge e,
+\]
+该唯一坐标的赋值必至少为 $e$。因此 $p^e$ 整除某一坐标，而不仅仅整除乘积。这是素数幂条件在本条中的核心作用。
+
+\forward 完整带符号判据在指定坐标的子集上成立。
+\backward 
+给定标准三元组，先选固定 $k$ 为 $\varphi(p^e)$ 的倍数且 $k\ge\max(2,e)$。取 $A=c^k-a^k,B=a^k,C=c^k$。其本原性、根基估计及 $p^e\mid ABC$ 已由前述无条件引理建立。依据集中引理将被 $p^e$ 整除的坐标置于 $(A,B,-C)$ 的第一位。因为受限命题允许正负号，其最大绝对值仍为 $C$，且置换不改变根基，故可直接施加受限估计。余下误差传递与幂变换引理相同，所得常数只依赖 $p,e,\varepsilon$。
+
+\paragraph{具体例子与不能推广的情形。}
+取 $p^e=8$，$k=4$，对 $(1,2,3)$ 得 $(80,1,81)$，可直接将80置于带符号三元组第一位。对合数模数 $D=6$，标准三元组 $(1,2,3)$ 满足 $D\mid abc$，却没有一个坐标可被6整除。这个例子只反驳从乘积整除到单坐标整除的直接推理；并不反驳其他方法可能建立的更强受限猜想。
 
 \entry{076}{三项本原整数等差数列}
 \topicclass{等价判据 · 公因子与参数化}
@@ -2130,8 +2456,22 @@ c\le K_\varepsilon g\,\rad(abc/g^3)^{1+\varepsilon}.
 \max(x,y,z)\ll_\varepsilon\rad(xyz)^{1+\varepsilon}
 \]
 与\topicref{001}等价。
-\forward 应用\topicref{038}的固定系数版本，取 $u=v=1,w=2$，变量顺序为 $(x,z,y)$。
-\backward 对标准三元组取 $(x,y,z)=(2a,c,2b)$，再除以三者的公因子 $g\mid2$。新三元组本原且成等差数列，最大项至少为 $c/2$，根基不超过 $2R$。应用本条恢复\topicref{001}。等差数列允许公差为零或负数；若要求严格递增，可交换首末项，且常数列本原时仅为 $(1,1,1)$，该有限例外可另行吸收到常数。
+\paragraph{预备知识：本原等差数列。}
+三项正整数构成等差数列当且仅当 $x+z=2y$。这里的本原性是 $\gcd(x,y,z)=1$，不要求两两互素；例如 $(2,3,4)$ 即为本原等差数列，但首末两项有公因子2。
+
+\forward 
+设 $g=\gcd(x,z,2y)$。由本原性及固定系数引理，$g\mid2$。归一化后得到标准三元组 $(x/g,z/g,2y/g)$。其根基不超过 $2\rad(xyz)$，且 $\max(x,y,z)\le2y$。对基准猜想应用这一变换，得到
+\[
+\max(x,y,z)\le2K_\varepsilon
+  \bigl(2\rad(xyz)\bigr)^{1+\varepsilon}.
+\]
+这也给出了原证明中固定系数定理的具体常数。
+
+\backward 
+由 $a+b=c$ 令 $(X,Y,Z)=(2a,c,2b)$，满足 $X+Z=2Y$。若奇素数整除三者，它必同时整除 $a,b$，矛盾；而 $a,b$ 至少有一个为奇数，所以三者公因子的2进赋值至多为1。故 $g=\gcd(X,Y,Z)$ 为1或2。归一化后 $Y/g\ge c/2$，根基至多为 $2R$，于是受限判据立即给出 $c\le2K_\varepsilon(2R)^{1+\varepsilon}$。
+
+\paragraph{算例。}
+取 $(a,b,c)=(1,8,9)$，可得到 $(2,9,16)$，本原、严格递增，根基为6。取 $(1,3,4)$，得到 $(2,4,6)$，除以2化为 $(1,2,3)$。这两个例子分别对应公因子为1与2的分支。若坚持严格递增，只须在必要时交换首末项，并单独处理唯一常数本原三元组。
 
 \entry{077}{本原勾股三元组的根基判据}
 \topicclass{等价判据 · 公因子与参数化}
@@ -2140,14 +2480,41 @@ c\le K_\varepsilon g\,\rad(abc/g^3)^{1+\varepsilon}.
 \rad(xyz)\gg_\varepsilon z^{2-\varepsilon}
 \]
 与\topicref{001}等价。
-\forward $(x^2,y^2,z^2)$ 为标准三元组，应用\topicref{003}，取 $0<\varepsilon<2$ 并置 $\eta=\varepsilon/2$；更大参数显然。
-\backward 给定标准三元组，不妨令 $a>b$（$a=b$ 时仅有 $(1,1,2)$）。构造 $X=2ab,\ Y=a^2-b^2,\ Z=a^2+b^2$。恒有 $X^2+Y^2=Z^2$。若奇素数整除任意两项，则由平方恒等式也整除第三项；从 $Z+Y=2a^2,\ Z-Y=2b^2$ 可知它同时整除 $a,b$，矛盾。若 $a,b$ 奇偶相异，则 $Y,Z$ 为奇数；若二者均奇，则 $v_2(X)=v_2(Z)=1$、$8\mid Y$。故 $g=\gcd(X,Y,Z)$ 分别为1或2，且除以 $g$ 后任意两项互素。记 $z=Z/g\ge c^2/4$，并有
+\paragraph{研究动机与预备事实。}
+勾股方程不仅要求和项为平方，而且两个加数也是平方。它比单独限制和项的条件更强，因此必须另行建立反向构造。经典平方恒等式
 \[
-\rad((X/g)(Y/g)(Z/g))\le 2R|a-b|(a^2+b^2)\le2Rc^3.
+(2ab)^2+(a^2-b^2)^2=(a^2+b^2)^2
 \]
-对本条取 $0<\delta<1/2$，得 $c^{4-2\delta}\ll_\delta Rc^3$，即 $R\gg_\delta c^{1-2\delta}$。给定 $0<\eta<1$，令 $\delta=\eta/2$ 即得\topicref{003}；唯一未变换的 $(1,1,2)$ 吸收到常数。该反向证明使用专门参数化，而不是\topicref{011}的单个完全幂限制。
+提供了从任意两个互素整数出发的自然映射。由于 $a=b$ 时标准三元组只有 $(1,1,2)$，可在构造时假设 $a>b$。
 
-\clearpage
+\forward 
+对本原勾股三元组，$(x^2,y^2,z^2)$ 为标准三元组，根基为 $\rad(xyz)$。若 $0<\varepsilon<2$，在根基下界判据中取 $\eta=\varepsilon/2$，即
+\[
+\rad(xyz)\ge C_{\varepsilon/2}(z^2)^{1-\varepsilon/2}
+=C_{\varepsilon/2}z^{2-\varepsilon}.
+\]
+对 $\varepsilon\ge2$，所需估计由根基至少为1直接成立。
+
+\backward 取 $X=2ab,\ Y=a^2-b^2,\ Z=a^2+b^2$。若奇素数整除任意两项，则由平方恒等式也整除第三项；从 $Z+Y=2a^2,\ Z-Y=2b^2$ 可知它同时整除 $a,b$，矛盾。若 $a,b$ 奇偶相异，则 $Y,Z$ 为奇数；若二者均奇，则 $v_2(X)=v_2(Z)=1$、$8\mid Y$。故 $g=\gcd(X,Y,Z)$ 分别为1或2，且除以 $g$ 后任意两项互素。
+
+归一化后的三项仍为勾股三元组。上述奇偶性分析保证公因子 $g\le2$，所以利用 $(a+b)^2\le2(a^2+b^2)$ 有
+\[
+z=(a^2+b^2)/g\ge c^2/4.
+\]
+另一方面，利用 $a^2-b^2=(a-b)c$ 可得
+\[
+XYZ=2abc(a-b)(a^2+b^2).
+\]
+因此除去公因子后根基不会增大，且 $\rad(xyz)\le2R|a-b|(a^2+b^2)\le2Rc^3$。设本条下界常数为 $C_\delta>0$，取 $0<\delta<1/2$，则
+\[
+C_\delta 4^{-(2-\delta)}c^{4-2\delta}
+\le2Rc^3.
+\]
+从而 $R\ge (C_\delta/2)4^{-(2-\delta)}c^{1-2\delta}$。令 $\delta=\eta/2$ 恰好恢复任意 $0<\eta<1$ 的根基下界。对例外 $(1,1,2)$，把常数进一步减至不超过 $2/2^{1-\eta}$ 即可。
+
+\paragraph{奇偶分支算例。}
+若 $(a,b,c)=(3,2,5)$，得到 $(X,Y,Z)=(12,5,13)$，已经本原。若 $(a,b,c)=(3,1,4)$，得到 $(6,8,10)$，归一化后为 $(3,4,5)$。这说明不能对所有互素参数直接宣称三项已经本原，必须先处理因子2。
+
 \entry{078}{单位分数和的本原分母高度}
 \topicclass{等价判据 · 公因子与参数化}
 设正整数 $x,y,z$ 满足
@@ -2159,8 +2526,31 @@ c\le K_\varepsilon g\,\rad(abc/g^3)^{1+\varepsilon}.
 \max(x,y,z)\ll_\varepsilon\rad(xyz)^{2+\varepsilon}
 \]
 与\topicref{001}等价。
-\forward 令 $x=gu,y=gv$ 且 $\gcd(u,v)=1$，方程给出 $z=guv/(u+v)$。因 $\gcd(uv,u+v)=1$，故 $g=t(u+v)$。三数为 $t u(u+v),t v(u+v),tuv$，公因子恰为 $t$（因为 $\gcd(u(u+v),v(u+v))=u+v$ 且 $\gcd(u+v,uv)=1$），所以 $t=1$。对标准三元组 $(u,v,u+v)$，有 $\rad(xyz)=\rad(uv(u+v))$，而 $\max(x,y,z)\le(u+v)^2$。对\topicref{001}取误差 $\varepsilon/2$ 即得。
-\backward 对标准三元组取 $(x,y,z)=(ac,bc,ab)$，它满足本原单位分数和。最大项为 $c\max(a,b)\ge c^2/2$，根基恰为 $R$。取本条参数 $2\varepsilon$ 后开平方恢复\topicref{001}。
+\paragraph{辅助引理：本原单位分数解的参数化。}
+从正整数解 $1/x+1/y=1/z$ 出发，清分母得 $xy=z(x+y)$。令 $g=\gcd(x,y)$，$x=gu,y=gv$，其中 $\gcd(u,v)=1$。代入得
+\[
+g uv=z(u+v).
+\]
+由于任一同时整除 $u+v$ 与 $uv$ 的素数必同时整除 $u,v$，故 $\gcd(u+v,uv)=1$。于是 $u+v\mid g$，令 $g=t(u+v)$，便有
+\[
+(x,y,z)=t\bigl(u(u+v),v(u+v),uv\bigr).
+\]
+括号内三数的共同公因子为1：前两项的公因子恰为 $u+v$，与第三项 $uv$ 互素。因此本原性等价于 $t=1$。反之，任意互素正整数 $u,v$ 均给出上述本原解，参数也可由 $u=x/\gcd(x,y)$、$v=y/\gcd(x,y)$ 唯一恢复。这是一个双射。
+
+\paragraph{高度与根基的精确恒等式。}
+置 $c=u+v$、$m=\max(u,v)$。本原参数化给出
+\[
+xyz=(uvc)^2,\qquad
+\rad(xyz)=\rad(uvc).
+\]
+而 $uv<uc,vc$，故 $\max(x,y,z)=cm$，从 $c/2\le m<c$ 得
+\[
+\frac12c^2\le\max(x,y,z)<c^2.
+\]
+因此高度增长恰为原三元组高度平方的固定倍数，而根基完全不变。\forward 用基准猜想参数 $\varepsilon/2$，有 $c^2\le K_{\varepsilon/2}^2R^{2+\varepsilon}$。\backward 若本条使用参数 $2\varepsilon$、常数 $L_{2\varepsilon}$，则 $c^2/2\le L_{2\varepsilon}R^{2+2\varepsilon}$，开平方给出统一常数 $\sqrt{2L_{2\varepsilon}}$。
+
+\paragraph{具体算例与范围。}
+取 $(u,v,c)=(2,3,5)$，得到 $(x,y,z)=(10,15,6)$，因为 $1/10+1/15=1/6$。其乘积为900，即 $30^2$，根基为30，最大分母为15，满足 $25/2\le15<25$。取 $u=v=1$ 则得到 $(2,2,1)$，仍满足本原条件。若改为三个两两互素分母，许多自然参数解将被排除，本条不声称那种更强限制与完整 ABC 等价。
 
 \chapter{根基函数与局部赋值}
 本章将局部截断损失、重复因子商与根基下界联系起来，继而讨论素因子分布和固定平移。
