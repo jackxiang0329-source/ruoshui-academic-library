@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==68, "辅助编号异常")
+    require(len(aux)==len(set(aux))==75, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -159,11 +159,23 @@ def logical_audit(tex, ids):
         require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第七轮辅助依赖 {node}")
     print("第七轮9条辅助支持登记通过；Siegel–Walfisz为无条件外引输入，不是本书独立重证")
 
+    eighth_support={
+        "singular-higher-moments":[],
+        "singular-mixed-shift-moments":["local-normalization","singular-higher-moments"],
+        "quantitative-unweight":[],
+        "power-minor-conditional-budget":["logarithmic-minor-bound","vaughan-coarse-bound","bessel-finite"],
+        "zero-density-weighted-tail":[],
+        "weighted-relative-moments":["quantitative-unweight","goldbach-almost-all-mean-square"],
+        "unweighted-relative-moments":["quantitative-unweight","weighted-relative-moments"],
+    }
+    for node,deps in eighth_support.items():
+        require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第八轮辅助依赖 {node}")
+    print("第八轮7条辅助支持登记通过；幂次主弧输入仍为明确假设")
     # 直接从正文辅助结论块提取引用。每条依赖必须指向严格前置结论，
     # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
     headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
     order={m[1]:i for i,m in enumerate(headings)}
-    require(len(order)==68,"实际辅助标题异常")
+    require(len(order)==75,"实际辅助标题异常")
     edges=0
     for i,m in enumerate(headings):
         body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
@@ -176,7 +188,7 @@ def logical_audit(tex, ids):
 
 
 
-    print("17个双向判据及14个条件输入登记通过；68个辅助编号通过")
+    print("17个双向判据及14个条件输入登记通过；75个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -783,6 +795,44 @@ def review7_audit():
                 tail+=1
     print(f"第七轮精确回归：逐点 {point}，平方和 {norm}，全周期正交 {ortho}，有限尾 {tail}；合计 {point+norm+ortho+tail}")
 
+def review8_audit():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import lcm
+    ps=(3,5,7); P=prod(ps)
+    ds=[d for d in range(1,P+1) if P%d==0]
+    C=prod(F(p*(p-2),(p-1)**2) for p in ps)
+    def h(d,k):
+        return prod((F(p-1,p-2)**k-1 for p in ps if d%p==0),start=F(1))
+    def V(n):
+        return 2*C*prod((F(p-1,p-2) for p in ps if n%p==0),start=F(1))
+    point=moment=mix=crt=0
+    for k in range(1,7):
+        M=(2*C)**k*prod((1+h(p,k)/p for p in ps),start=F(1))
+        require(sum(V(n)**k for n in range(1,P+1))/P==M,"有限Euler高阶矩")
+        for n in range(1,2*P+1):
+            require(V(n)**k==(2*C)**k*sum(h(d,k) for d in ds if n%d==0),"高阶矩逐点展开")
+            point+=1
+        for X in range(1,P+1):
+            require(abs(sum(V(n)**k for n in range(1,X+1))-M*X)<=(2*C)**k*sum(h(d,k) for d in ds),"有限Euler矩取整误差")
+            moment+=1
+    for shifts in ((0,1,2),(0,3,6),(1,5,11),(0,7,15)):
+        delta=prod(abs(a-b) for i,a in enumerate(shifts) for b in shifts[i+1:])
+        for mods in product(ds,repeat=3):
+            compatible=all((shifts[i]-shifts[j])%gcd(mods[i],mods[j])==0 for i in range(3) for j in range(i+1,3))
+            L=lcm(*mods)
+            actual=sum(all((n+a)%d==0 for a,d in zip(shifts,mods)) for n in range(L))
+            require(actual==int(compatible),"多重CRT相容性")
+            if compatible:
+                require(delta%(prod(mods)//L)==0,"最小公倍数差值因子")
+            crt+=1
+        for ks in ((1,1,1),(1,2,3),(2,2,2),(3,1,2)):
+            direct=sum(prod(V(n+a)**k for a,k in zip(shifts,ks)) for n in range(P))/P
+            local=2**sum(ks)*prod((sum(prod((F(p,p-1) if (n+a)%p==0 else F(p*(p-2),(p-1)**2))**k for a,k in zip(shifts,ks)) for n in range(p))/p for p in ps),start=F(1))
+            require(direct==local,"多移位局部平均")
+            mix+=1
+    print(f"第八轮精确回归：逐点 {point}，有限矩误差 {moment}，混合矩 {mix}，CRT {crt}；合计 {point+moment+mix+crt}")
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -837,5 +887,6 @@ if __name__ == "__main__":
         review5_audit()
         review6_audit()
         review7_audit()
+        review8_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
