@@ -23,7 +23,7 @@ for kind, env in re.findall(r"\\(begin|end)\{([^}]+)\}", s):
 assert not stack
 bib = Path(__file__).with_name("references.bib").read_text(encoding="utf-8")
 keys = re.findall(r"^@\w+\{([^,]+),", bib, re.M)
-assert len(keys) == 37
+assert len(keys) == 39
 assert r"\addbibresource{references.bib}" in s
 assert r"\printbibliography" in s
 assert r"\begin{thebibliography}" not in s
@@ -243,3 +243,20 @@ for a in range(-3,4):
                 assert (a+b*n+c*n*n) % B == 0
                 fixed_checks += 1
 print(f"多项式平移结果式与固定因子：{shift_checks}、{fixed_checks}组")
+
+# 第五专项：临界轨道的强整除与普通原始因子。
+critical = [0]
+for _ in range(13):
+    critical.append(critical[-1]**2+1)
+critical_count = 0
+for i in range(1,14):
+    for j in range(1,14):
+        assert gcd(critical[i],critical[j]) == critical[gcd(i,j)]
+        critical_count += 1
+for n in range(2,14):
+    old_product = 1
+    for j in range(1,n):
+        if n%j == 0:
+            old_product *= critical[j]
+    assert old_product < critical[n]
+print(f"临界轨道强整除：{critical_count}组，真因子乘积12组")
