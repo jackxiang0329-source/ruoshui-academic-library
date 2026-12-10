@@ -812,3 +812,52 @@ for k in (0.01,0.1,0.5,1,2,10,100):
         assert bound<=W*(1+1e-12)
         chapter910_inverse+=1
 print(f"第九十章：不同指数{chapter910_local}组、校正因子{chapter910_units}组、Frobenius{chapter910_frob}组、浮点反演{chapter910_inverse}组")
+
+
+# Szpiro局部指数余量及四次幂半稳定归约（有限回归，不代替证明）。
+szpiro_limits = {}
+for p in (2, 3, 5):
+    maximum, checked = -1, 0
+    for u in range(101):
+        for v in range(101):
+            m = min(3*u, 2*v)
+            if (p == 2 and u >= 8 and v >= 11) or (p == 3 and u >= 5 and v >= 9) or (p == 5 and m >= 12):
+                continue
+            for q in (0, 1):
+                f = 2 if p == 5 and m > 0 else 0
+                if p == 5 and u == v == 0 and q == 1:
+                    f = 1  # 此时截断根基只能来自坏约化
+                e = m+q-u-v-f
+                assert e <= {2:4, 3:3, 5:0}[p]
+                maximum = max(maximum, e)
+                checked += 1
+    szpiro_limits[p] = (checked, maximum)
+ss_count = ss_good = ss_mult = 0
+for c in range(2, 81):
+    for a in range(1, c):
+        b = c-a
+        if gcd(a,b) != 1:
+            continue
+        C, B = c**4, b**4
+        A = C-B
+        R0 = rad(a)*rad(b)*rad(c)
+        R1 = rad(A)*rad(B)*rad(C)
+        assert gcd(A,B)==1 and R1 <= 4*R0*c**3
+        z = (A,B,-C)
+        assert sum(x%2==0 for x in z)==1
+        i = next(i for i,x in enumerate(z) if x%2==0)
+        bb, aa = z[i], z[(i+1)%3]
+        if aa%4 != 3:
+            aa, bb = -aa, -bb
+        cc = aa+bb
+        assert bb%16 == 0 and aa%4 == 3
+        assert gcd(aa,bb)==1 and max(abs(aa),abs(bb),abs(cc))==C
+        q = aa*aa+aa*bb+bb*bb
+        assert 4*q >= 3*C*C and q%2==1
+        disc = (aa*bb*cc)**2//256
+        assert disc>0 and gcd(q,disc)==1
+        ss_count += 1
+        ss_good += bb%32!=0
+        ss_mult += bb%32==0
+assert (ss_count,ss_good,ss_mult)==(1965,971,994)
+print(f"Szpiro局部余量有限检查：{szpiro_limits}；半稳定四次幂归约：{ss_count}组（2处良好{ss_good}，乘法{ss_mult}）")
