@@ -36,3 +36,7 @@ python3 audit_pdf.py --portable
 ## 当前验收状态
 
 第19批数学代码对应[工作流48554267812](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48554267812)失败；当前重构后仍需实际完整 Python/PARI、XeLaTeX/Biber、PDF逐页视觉检查与独立专家复核。静态及有限回归不能替代数学证明；历史成功编译的 PDF 不自动适用于当前稿。
+
+## 长篇前言（2026年12月10日）
+
+参照同仓库《黎曼猜想的100个等价形式》的历史分期、核心公式、当代进展与编者寄语结构，将前言扩写为九节，共5800个汉字字符（不含标点、公式与LaTeX命令中的非汉字），从整数加法和乘法结构、费马方程、Mason–Stothers定理、1985年猜想提出、Frey曲线与Szpiro、Belyi与Vojta、有效界与动力系统，到IUT争议、2026年例外集及Pasten新界、12月7日Alpöge公告。对IUT正式发表与争议、Lean命题声明与完整证明严格区分；原始参考文献25个既有书目键，另以正文超链接指向出版社、作者资料和公开说明。未新增文件或书目条目，正文自“记号与阅读约定”起逐字保持不变。源码环境及引文键检查通过；未通过当前版完整编译或人工PDF校样。见[前言提交](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/12edfaeb1db795a092a09d8508ac9870d2d0d4d4)。
