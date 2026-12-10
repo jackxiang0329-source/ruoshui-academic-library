@@ -1,0 +1,215 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=onecol,11pt,openany,oneside]{elegantbook}
+\setCJKmainfont[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+\setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\addbibresource{references.bib}
+\definecolor{ChenInk}{HTML}{20394B}
+\definecolor{ChenAccent}{HTML}{376779}
+\definecolor{ChenPaper}{HTML}{F7F6F1}
+\colorlet{structurecolor}{ChenInk}
+\geometry{a4paper,left=25mm,right=25mm,top=28mm,bottom=28mm,headheight=15pt}
+\setstretch{1.30}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title{陈景润与哥德巴赫猜想}
+\author{三千弱水杂谈（编校）}
+\date{2026年}
+\hypersetup{pdftitle={陈景润与哥德巴赫猜想——原始论文校勘及证明详解},pdfauthor={三千弱水杂谈（编校）},linkcolor=ChenAccent,citecolor=ChenAccent,urlcolor=ChenAccent}
+\newtheorem{cllemma}{辅助引理}[chapter]
+\newtheorem{clprop}[cllemma]{命题}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\AA}{\mathcal A}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\lcm}{lcm}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[ChenPaper] (current page.south west) rectangle (current page.north east);
+\fill[ChenInk] (current page.south west) rectangle ([xshift=5mm]current page.north west);
+\draw[ChenAccent,line width=.6pt] ([xshift=28mm,yshift=-31mm]current page.north west) -- ([xshift=-28mm,yshift=-31mm]current page.north east);
+\node[anchor=west,align=left,font=\bfseries\fontsize{32}{44}\selectfont,text=ChenInk] at ([xshift=28mm,yshift=-88mm]current page.north west) {陈景润与\\哥德巴赫猜想};
+\node[anchor=west,font=\large,text=ChenAccent] at ([xshift=28mm,yshift=-130mm]current page.north west) {原始论文校勘及证明详解};
+\node[anchor=west,font=\large,text=ChenInk] at ([xshift=28mm,yshift=-158mm]current page.north west) {三千弱水杂谈（编校）};
+\node[anchor=south east,font=\fontsize{38}{48}\selectfont,text=ChenAccent!25!ChenPaper] at ([xshift=-26mm,yshift=30mm]current page.south east) {$1+2$};
+\end{tikzpicture}
+\null\vfill
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\AddToHook{shipout/background}[chen-watermark]{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[rotate=35,text=black!4!white,font=\sffamily\bfseries\fontsize{42}{52}\selectfont] at (current page.center) {三千弱水杂谈};
+\end{tikzpicture}}
+\chapter*{前言}
+\phantomsection\addcontentsline{toc}{chapter}{前言}
+哥德巴赫问题以加法为表述，却必须面对素数的乘法结构。素数定理描述了单个素数集合的平均规模，而两个加数同时为素数的要求涉及相关性；仅有平均密度，不能断言任意一个指定偶数必有相应表示。陈景润的贡献在于以精细筛法处理这个困难，证明充分大的偶数可以写成一个素数与一个至多含两个素因子的整数之和。这是独立成立的无条件定理，不是二元哥德巴赫猜想的完整证明。
+ 
+本书以1966年的简报、1973年的完整论证和1978年的定量改进为历史主线。原论文的文字、公式和编号属于原著；本书的辅助引理、推导及现代符号说明属于编校者。二者分开编号，以免现代解释被误认成作者原话。简报提供了能够看见全局结构的入口：先取得筛后候选数的下界，再扣除具有过多素因子的候选数。技术难点不是最后相减的代数，而是如何在主项和扣除项之间赢得足够的余量。
+ 
+读者需要区分三个层次：有限集合的恒等式可以逐项验证；解析估计需要满足其所引用定理的全部条件；最终从充分大参数的估计推出存在性时，还必须控制误差与常数的统一性。本文先证明若干有限层面的基础结论，明确指出哪些分析估计仍作为外引输入。任何待核定的原文、公式异文或形式化接口都登记在独立校勘记录中，不将未经验证的陈述伪装为已完成的证明。
+ 
+本书现阶段提供独立讲解而非原刊逐字影印。原著重排须在原始影像和权利状态核定后开展。1966年简报的文字提取已经取得，页面影像尚不能核验；1973年和1978年完整原件尚未逐页核验。本书不以第三方转录的自述替代原刊核对，不以有限算例替代全称证明，也不以外部 Lean 工程的审计报告替代独立内核执行。
+\tableofcontents
+\mainmatter
+\chapter{陈氏定理与问题的边界}
+\section{三个不同的命题}
+令 $\PP$ 为正素数集合，$\Omega(m)$ 为整数 $m\ge1$ 的素因子个数（计重数），并规定 $\Omega(1)=0$。记
+\[
+ P_2=\{m\ge2:\Omega(m)\le2\}.
+\]
+二元哥德巴赫猜想断言每个偶数 $N\ge4$ 都可写为 $N=p+q$，其中 $p,q\in\PP$。陈氏定理断言存在 $N_0$，使每个偶数 $N\ge N_0$ 都可写为 $N=p+m$，其中 $p\in\PP$、$m\in P_2$。后者由陈景润在1966年宣布，并在1973年完整发表；1978年继续改进定量结果 \cite{chen1966,chen1973cn,chen1973en,chen1978}。
+ 
+\begin{cllemma}[素因子计数与殆素数]\label{lem:p2}
+对 $m\ge2$，$m\in P_2$ 当且仅当 $m$ 是素数或两个素数的乘积（允许相等）。
+\end{cllemma}
+\begin{proof}
+由算术基本定理，$m=\prod_{j=1}^r q_j$，各 $q_j$ 为素数且允许重复，$r=\Omega(m)\ge1$。条件 $r\le2$ 只有 $r=1,2$ 两种可能。反向直接由乘法分解得出。
+\end{proof}
+定义表示数
+\[
+ R_2(N)=\sum_{\substack{p<N\\p\in\PP}}\ind_{N-p\in P_2},
+ \qquad R_1(N)=\sum_{\substack{p<N\\p\in\PP}}\ind_{N-p\in\PP}.
+\]
+则 $0\le R_1(N)\le R_2(N)$。$R_2(N)>0$ 不蕴含同一 $N$ 的 $R_1(N)>0$：逻辑上非空的大集合不能保证其指定子集非空。若 $R_2(N)>0$ 对所有充分大偶数成立，只能得到陈氏定理所述结论。对有限区间的穷举不能自动填补未知阈值之间的区间。
+\section{候选序列与同余条件}
+取偶数 $N>4$，只考虑奇素数 $3\le p<N-1$，记 $\AA_N=\{N-p\}$。这是无重数集合，其元素均为大于等于3的奇数。对 $d$ 为奇正整数，设 $\AA_d=\{a\in\AA_N:d\mid a\}$。
+\begin{cllemma}[精确同余归约]\label{lem:progression}
+$\#\AA_d=\#\{3\le p<N-1:p\in\PP,\ p\equiv N\pmod d\}$。若 $(d,N)=1$，则此为既约剩余类素数计数；若 $(d,N)>1$，计数至多为1。
+\end{cllemma}
+\begin{proof}
+映射 $p\mapsto N-p$ 为双射，且 $d\mid N-p$ 等价于所述同余。若 $(d,N)>1$，选一个共同素因子 $r$，同余推出 $r\mid p$，而 $p$ 为素数故 $p=r$，至多一个候选。
+\end{proof}
+这个区分保证后续使用算术级数中的素数估计时不会把非既约类错误地赋予 $\varphi(d)^{-1}$ 主项。对许多模数求和时，这些例外仍必须整体控制。
+\chapter{有限筛法的基本恒等式}
+\section{筛函数、容斥与 Buchstab 分解}
+令 $P(z)=\prod_{q<z,\ q\in\PP}q$，对有限正整数集合 $\mathcal B$ 记
+\[
+ S(\mathcal B,z)=\sum_{b\in\mathcal B}\ind_{(b,P(z))=1},
+ \qquad \mathcal B_d=\{b\in\mathcal B:d\mid b\}.
+\]
+\begin{cllemma}[精确 Möbius 容斥]\label{lem:mobius}
+\[
+ S(\mathcal B,z)=\sum_{d\mid P(z)}\mu(d)\#\mathcal B_d.
+\]
+\end{cllemma}
+\begin{proof}
+对固定 $b$，右侧内部和为 $\sum_{d\mid(b,P(z))}\mu(d)$，在最大公因数为1时取1，其余为0。交换两有限和即得。
+\end{proof}
+\begin{cllemma}[最小素因子分解]\label{lem:buchstab}
+若 $2\le z<y$，则
+\[
+ S(\mathcal B,y)=S(\mathcal B,z)-
+ \sum_{\substack{z\le q<y\\q\in\PP}} S(\mathcal B_q,q).
+\]
+\end{cllemma}
+\begin{proof}
+被第一层保留、却被第二层删除的数，其最小素因子唯一，且属于 $[z,y)$。按此最小素因子分类，每类恰是 $\mathcal B_q$ 中没有小于 $q$ 的素因子的元素。各类互不相交，遂得恒等式。整数1若出现，在两侧均被保留。
+\end{proof}
+容斥的完全展开涉及大量模数，解析数论通常不能逐一控制所有模数上的误差。因此需要上、下界筛权重，把符号恒等式替换为能配合分布估计的有限支持不等式。
+\section{上界筛的平方权重}
+\begin{cllemma}[Selberg 型有限上界]\label{lem:selberg}
+令实数 $\lambda_d$ 仅在 $d\mid P(z)$ 上有有限支持，且 $\lambda_1=1$，则
+\[
+ S(\mathcal B,z)\le
+ \sum_{d,e}\lambda_d\lambda_e\#\mathcal B_{\lcm(d,e)}.
+\]
+\end{cllemma}
+\begin{proof}
+若 $b$ 与 $P(z)$ 互素，则 $\sum_{d\mid b}\lambda_d=1$。否则其平方仍非负，因此筛指示函数逐点不超过该平方。求和并展开平方，利用 $d,e$ 同时整除 $b$ 等价于 $\lcm(d,e)\mid b$。
+\end{proof}
+该结论不假设任何素数分布。真正的筛法优化还要确定权重、控制余项以及计算主项；不能将这个有限上界直接当作完整线性筛定理。
+\chapter{1966年简报的证明结构}
+\section{原刊定位与符号转换}
+1966年5月15日英文简报第385--386页分三部分，给出问题背景、三条定量估计与最终组合不等式 \cite{chen1966}。本章以现代符号独立解释组合机制，以下记号与原文不完全相同，辅助引理编号不属于原刊。原刊文本提取中第一层同余符号存在疑点，必须回到影像核对，不能据此擅自改写原文。
+\section{三素因子候选的逐点扣除}
+令 $z=N^{1/10}$、$y=N^{1/3}$，取奇素数候选 $a=N-p\in\AA_N$。定义
+\[
+ T=\{a\in\AA_N:q\mid a\Rightarrow q>z\ (q\in\PP)\},
+ \qquad k(a)=\#\{q\in\PP:z<q\le y,\ q\mid a\}.
+\]
+记 $Q$ 为 $T$ 中恰有三个互异素因子、且恰有一个不超过 $y$ 的元素个数。定义 $E$ 为 $T$ 中含平方素因子的元素个数。
+\begin{clprop}[加权扣除的组合下界]\label{prop:weight}
+\[
+ R_2(N)\ge \#T-\tfrac12\sum_{a\in T}k(a)-\tfrac12 Q-E .
+\]
+\end{clprop}
+\begin{proof}
+逐点考虑 $a\in T$。若 $a$ 含平方素因子，则右侧相应权重不超过 $1-1=0$，不影响下界。否则 $a$ 无平方因子。若 $\Omega(a)\le2$，权重至多1，与表示数指示函数相容。若 $\Omega(a)\ge3$ 且 $k(a)\ge2$，权重非正。若 $\Omega(a)\ge3$ 且 $k(a)=0$，则至少三个素因子都大于 $y$，乘积大于 $y^3=N$，与 $a<N$ 矛盾。剩下 $k(a)=1$ 的情况：其余素因子均大于 $y$；若共有四个或更多，则至少三个大于 $y$，仍矛盾。因此正好有三个素因子且属于 $Q$，扣去另一半后权重为零。对所有候选求和，所需下界成立。
+\end{proof}
+注意 $T$ 中可能存在 $a$ 为两个相同素数乘积的合法表示。为了简化组合判别，本下界将这类元素一并扣除，只会使下界减小。
+\begin{cllemma}[平方因子余项]\label{lem:squares}
+当 $z>1$ 时，有
+\[
+ E\le \sum_{\substack{q>z\\q\in\PP}}\left\lfloor\frac N{q^2}\right\rfloor
+ \le \frac{N}{\lfloor z\rfloor}.
+\]
+\end{cllemma}
+\begin{proof}
+每个异常元素是某个 $q^2$ 的倍数，故用并集上界得到第一式。再以所有整数 $n>\lfloor z\rfloor$ 的倒平方和替换素数和，利用 $\sum_{n>m}n^{-2}\le\int_m^\infty t^{-2}\,dt=1/m$。
+\end{proof}
+所以 $E=O(N^{9/10})=o(N/(\log N)^2)$。原刊所用端点及余项记法须另行逐式对应；命题 \ref{prop:weight} 是自足的现代组合引理，不冒充原文公式。
+\section{局部因子与一致正性}
+为解释简报中的数值余量，定义
+\[
+ C_N=2e^{-\gamma}
+ \prod_{\substack{q\mid N\\q>2}}\frac{q-1}{q-2}
+ \prod_{q>2}\left(1-\frac1{(q-1)^2}\right),
+\]
+其中乘积均遍历素数，$\gamma$ 为欧拉常数。
+\begin{cllemma}[正的统一下界]\label{lem:constant}
+存在与 $N$ 无关的常数 $c_*>0$，使每个正偶数均满足 $C_N\ge c_*$。
+\end{cllemma}
+\begin{proof}
+每个有限修正因子至少为1。对 $u_q=(q-1)^{-2}$，有 $0<u_q\le1/4$ 且 $\sum_{q>2}u_q<\infty$。由于 $-\log(1-u)\le u/(1-u)\le4u/3$，无限乘积收敛到正数。乘上 $2e^{-\gamma}>0$ 即给出统一下界。
+\end{proof}
+\section{三项估计的数值余量}
+据1966年简报文本提取，第386页三条引理中的主项系数为 $9.976$、$15.355$、$4.4$；后两项在最终组合式中的权重均为 $1/2$。于是
+\begin{equation}\label{eq:margin}
+ 9.976-\tfrac12(15.355+4.4)=0.0985.
+\end{equation}
+三条解析估计在此仅作为原刊报告的输入，尚未重建证明。若已经证明与这些输入相容的组合不等式
+\[
+ R_2(N)\ge 0.0985\,\frac{C_N N}{(\log N)^2}-O(N^{0.91}),
+\]
+则由引理 \ref{lem:constant}，
+\[
+ \frac{N^{0.91}}{C_N N/(\log N)^2}
+ \le c_*^{-1} N^{-0.09}(\log N)^2\longrightarrow0.
+\]
+故充分大时可以保留系数 $0.098$，从而得到正性。这里明确写出尺度 $N/(\log N)^2$：原刊文本抽取显示主项中可能遗漏 $N$，影像未取得，不能确定是扫描识别、转录还是排版问题。上述推导仅陈述在正确尺度与一致误差成立时的逻辑结论，不将未核原式当作已校定文本。
+\chapter{1973年论文的校勘与分析框架}
+\section{刊本对照与分析输入}
+中文刊本为第2期111--128页，英文刊本的卷页为16卷157--176页 \cite{chen1973cn,chen1973en}。两种刊本应分别建立页码定位表，不得用一个页码覆盖另一个刊本。正式校勘以原刊影像为底本，第三方转录 \cite{transcription} 仅为辅助。
+ 
+分析输入可按以下依赖关系组织：Dirichlet 特征与大筛估计；$L$ 函数及零点区域；算术级数的平均分布；加权筛；转换原理和数值积分。各输入应记录参数范围、常数依赖、误差项及具体来源。下述现代版本为导航，不声称与原刊编号逐项一致。
+\section{从精确计数到筛余项}
+由引理 \ref{lem:progression}，对 $(d,N)=1$ 的模数，可用形式分解
+\[
+ \#\AA_d=\frac{X}{\varphi(d)}+r_d,
+\]
+其中 $X$ 是选定的共同主项尺度；这一等式定义 $r_d$，并非其大小的证明。若筛权重 $w_d$ 支持于 $d\le D$，则
+\[
+ \left|\sum_{d\le D}w_dr_d\right|
+ \le \sum_{d\le D}|w_d|\,|r_d|.
+\]
+要把误差估成 $o(N/(\log N)^2)$，必须调用适用于该权重及模数范围的分布定理，不能只凭单个固定模数的素数定理。非既约类还需从主项模型单独剥离。
+\section{转换原理的有限双计数}
+取三个互异素数 $q_1<q_2<q_3$，令 $\mathcal D$ 为满足选定区间约束且 $q_1q_2q_3<N$ 的三元组集合。相应三素因子补数的计数可以改写为
+\[
+ \sum_{(q_1,q_2,q_3)\in\mathcal D}
+   \ind_{N-q_1q_2q_3\in\PP}.
+\]
+其依据是唯一分解与有序约束；若允许重复素因子，则需要独立处理重数。转换把原先筛选补数的困难改写成对乘积产生的线性表达式之素性的上界估计。这个有限恒等式本身无解析假设；其高效上界才需要深层筛法及分布信息。
+\chapter{1978年改进与后续审计}
+\section{定量改进的比较规范}
+1978年改进论文的正式题录为《中国科学》第5期477--494页 \cite{chen1978}。在比较下界常数前，必须核对表示数的计数约定、局部因子归一化、是否计入重复素因子以及误差项的量词。不同归一化下的系数不能直接比较。本书在原件未核定之前，不填写未经验证的具体改进系数。
+\section{形式化证明的证据等级}
+第三方项目提供 Lean 4 源码及审计说明 \cite{transcription}。本书将原文命题、讲义命题、Lean 声明、依赖公理、参数差异与内核运行记录分别登记。只有在固定提交上独立执行构建及公理审计，才能报告本书已复现形式化证明；原项目报告的修正估计也不能自动视为原刊错误，须逐页核查。
+\backmatter
+\printbibliography[heading=bibintoc,title={参考文献}]
+\end{document}
