@@ -351,3 +351,14 @@ bash build.sh --compile-only
 039正文更新算例(1,8,9)的2处I2*、全局导子48，原粗界收紧为R/2≤N≤16R。新增原始文献1项，书目合计61；审计脚本书目计数同步修改。远端回读确认主稿、便携正文及书目一致，100专题、112辅助编号不变，61书目键均引用，无未知引用，180处专题及53处辅助引用目标存在。主稿215762个UTF-16代码单元、66470个Han脚本字符。工作流48545489560状态completed/failure；未生成新版全书PDF，独立专家终审尚未完成。
 
 提交：[数学正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/a0eade223ac74e7ed6c5e963ba5b285d56e166c0)、[书目](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/cf9daacfe0e52cf14e74f01795a6dfac71b9761a)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/65cb00a1164b57830812ceec8e2322d7c4481976)、[局部公式](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/eb3dbbf81886e390b5dc9799b3ec7fa848332de5)、[PARI交叉核验](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/f1f95bf104e5f24741b58979220075a53d486f0a)、[书目门禁](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/61cb260ea6d6f71dbfd3fa3c7c975e9f0a408fb0)。
+
+
+## 出版级综合验收第10批：Frey全部局部Tamagawa数及独立文献复核
+
+新增Barrios–Roy（Pacific J. Math. 318 (2022), 1–42，DOI 10.2140/pjm.2022.318.1）作者稿，实际查看第4、19、20、21页图像，核对引理2.1、2.2及定理3.7证明。作者稿表(3.19)的I0*一行与第20页Case 2的论证存在冲突：表列f2=2、t2=4，而该参数的原极小判别式赋值为8，三次式T(T²+T+1)只有一个F2根，因此Ogg及Tate给出f2=4、t2=2。书稿明示这一差别并采用可核验的计算，不声称已确认正式版是否已修正。对I1*给出简洁整变换(x,y)=(X+2,Y+X+2)并计算终止二次式；对偶数星型I_n*直接计算终止二次式T²+T；对乘法类型计算切锥。III*的类型与分支群仍调用局部分类定理。奇素数处使用Legendre符号统一计算Tamagawa数。全部属于Frey族的局部分类，不等于通用Tate算法实现。
+
+本轮在隔离Python实际运行两套2处判定（闭式余数及Tate辅助多项式，III/III*等共同使用外部已知分类）：c≤80的1965组本原正整数有序参数全部一致，原867组未知Tamagawa中495组为2、372组为4；[-128,128]内40170组非零互素且和非零的带符号参数全部一致。另实际用奇素数Legendre符号与直接枚举奇点、节点切锥对照6472次，分裂3241次、非分裂3231次，无不一致。两套计算共享理论输入，不是独立PARI或专家证明。远端局部Python脚本更新了闭式判据、辅助式交叉断言和小素数旧实现比对；完整远端脚本尚未原样运行。PARI交叉门禁现要求每个局部数据与本地三元组严格一致，不接受未知Tamagawa值。隔离环境无GP、Sage、cypari2，GitHub克隆报DNS失败，尚未执行全套PARI或全书联编。
+
+039正文、便携源码及书目同步；远端回读主稿及书目与便携内嵌文本一致。100专题、112辅助编号、62书目键全部引用且无未知键，180处专题、53处辅助引用目标均存在。主稿218264个UTF-16代码单元、67036个Han脚本字符，非正文净字数。工作流48546506360状态completed/failure；未生成新版全书PDF，独立专家终审仍待完成。
+
+提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/6eebc8a1df2544a60434f9ea7e3fe96b4f64ec38)、[书目](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/f22094d0da5c276c7968b5b8b2a5a91722fa2164)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/d3ee3209522ebaba5e2472062a96011d43e51c62)、[局部数据](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/132193d9594e7c2860aa2f57eb4f1d500b25c5dd)、[PARI门禁](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/9f403d54746c872ae90440cd2a3eb5fe2dcb3b0c)、[书目数量](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/5bacd9ad0fe34ee1ae1baf75f0aa23ef5eee4db8)。
