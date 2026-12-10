@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Frey曲线：精确2极小化及部分Tate分支；不是通用Tate算法。"""
+"""Frey曲线完整导子及几何Kodaira类型；后续Tamagawa数仍待独立验证。"""
 from math import gcd, prod
 from itertools import product
 from collections import Counter
@@ -73,6 +73,23 @@ def early_tate(A,p):
         return ('IV',n-2,3 if roots==2 else 1)
     return None
 
+def frey_two_type(a,b):
+    """Diamond–Kramer引理2、二次扭曲及Ogg公式；不计算未知Tamagawa数。"""
+    if b%2==0:
+        A,B=a,b
+    elif a%2==0:
+        A,B=-b,-a
+    else:
+        A,B=-a,a+b
+    e=vp(B,2)
+    assert A%2==1 and e>=1
+    if e==1: return ('III',5)
+    if A%4==1: return (f'I{2*e-4}*',4)
+    if e==2: return ('I1*',3)
+    if e==3: return ('III*',3)
+    if e==4: return ('I0',0)
+    return (f'I{2*e-8}',1)
+
 def factors(n):
     p=2
     while p*p<=n:
@@ -89,7 +106,13 @@ def compute(a,b):
     assert scaled == scale2_criterion(a,b)
     assert d == D // (2**12 if scaled else 1)
     local={p:early_tate(B,p) for p in sorted(set(factors(abs(d)))|{2})}
-    N=None if None in local.values() else prod(p**v[1] for p,v in local.items())
+    typ,f=frey_two_type(a,b)
+    if local[2] is None:
+        local[2]=(typ,f,None)
+    else:
+        assert local[2][:2]==(typ,f), (a,b,local[2],typ,f)
+    N=prod(p**v[1] for p,v in local.items())
+    assert all(v is not None for v in local.values())
     return dict(a=a,b=b,c=c,model=B,scaled=scaled,c4=I[0],c6=I[1],D=d,local=local,N=N)
 
 def audit_scale_residues():
@@ -115,5 +138,6 @@ if __name__=='__main__':
             row=compute(a,b); count['curves']+=1; count['scaled']+=row['scaled']; count['full_conductor']+=row['N'] is not None
             count['p2_'+(row['local'][2][0] if row['local'][2] else 'unresolved')]+=1
             count['odd_local']+=len(row['local'])-1
+            count['unknown_tamagawa']+=row['local'][2][2] is None
     print(json.dumps(dict(count),ensure_ascii=False))
     for a,b in [(1,1),(1,2),(1,3),(1,8),(3,16),(3,32),(-1,32)]:print(json.dumps(compute(a,b)))
