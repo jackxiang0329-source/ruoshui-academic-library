@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==27, "辅助编号异常")
+    require(len(aux)==len(set(aux))==36, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -88,7 +88,23 @@ def logical_audit(tex, ids):
     for node,deps in new_support.items():
         require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"辅助依赖顺序 {node}")
     print("第二轮11个辅助结论的前置支持登记通过（非形式化证明）")
-    print("17个双向判据及14个条件输入登记通过；27个辅助编号通过")
+
+    third_support={
+        "sampling-sieve":["orthogonality"],
+        "farey-large-sieve":["sampling-sieve"],
+        "chen-explicit-source":["local-normalization"],
+        "parity-identical-data":[],
+        "weighted-p2-lower":[],
+        "three-factor-switch":["weighted-p2-lower"],
+        "ap-character-variance":[],
+        "pintz-exception":[],
+        "exception-shift-cover":[],
+    }
+    for node,deps in third_support.items():
+        require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第三轮辅助依赖 {node}")
+    print("第三轮9个辅助结论的前置支持登记通过（非形式化证明）")
+
+    print("17个双向判据及14个条件输入登记通过；36个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -103,7 +119,7 @@ def source_audit():
     classes = re.findall(r"(?m)^\\topicclass\{([^}]+)\}", tex)
     require(len(classes) == len(ids), "逻辑分类数量不符")
     keys = re.findall(r"(?m)^@\w+\{([^,]+),", bib)
-    require(len(keys) == len(set(keys)) == 14, "书目数量或重复异常")
+    require(len(keys) == len(set(keys)) == 17, "书目数量或重复异常")
     require(all(k.strip() in keys for c in re.findall(r"\\cite\{([^}]+)\}", tex)
                 for k in c.split(",")), "失效引文")
     require(all(i in ids for i in re.findall(r"\\topicref\{(\d{3})\}", tex)), "失效专题引用")
@@ -417,6 +433,67 @@ def review2_audit():
             tri+=1
     print(f"第二轮严审：Selberg参数组 {count}，阶梯格点 {ladder}，gcd {gc}，离散系数 {tri}")
 
+def review3_audit():
+    def omega(n):
+        count=0
+        for p in range(2,isqrt(n)+1):
+            while n%p==0:
+                count+=1
+                n//=p
+        return count+int(n>1)
+    parity=0
+    for k in range(1,5):
+        ps=[2,3,5,7][:k]
+        P=prod(ps)
+        ds=[d for d in range(1,P+1) if P%d==0]
+        qs=[q for q in range(11,200) if trial(q)]
+        plus=[];minus=[]
+        for e,q in zip(ds,qs):
+            a,b=e*q,e*q*q
+            if omega(a)%2:a,b=b,a
+            plus.append(a);minus.append(b)
+        require(len(plus)==len(minus)==len(ds),"奇偶数据范围")
+        require(all(omega(m)%2==0 for m in plus) and all(omega(m)%2==1 for m in minus),"奇偶分类")
+        for d in ds:
+            require(sum(m%d==0 for m in plus)==sum(m%d==0 for m in minus),"除数数据相同")
+            parity+=1
+    weighted=triples=0
+    for N in range(4,602,2):
+        A=[N-p for p in range(2,N-1) if trial(p)]
+        for z in (2,3,5,7,11):
+            B=[m for m in A if all(m%p for p in range(2,z+1) if trial(p))]
+            y=max(z,next(t for t in range(1,N+1) if t**3>=N))
+            qs=[q for q in range(z+1,y+1) if trial(q)]
+            p2=sum(omega(m)<=2 for m in B)
+            require(all(1-sum(m%q==0 for q in qs)<=int(omega(m)<=2) for m in B),"加权逐点")
+            require(p2>=len(B)-sum(m%q==0 for q in qs for m in B),"加权下界")
+            weighted+=1
+            if z**4<N:continue
+            ps=[p for p in range(z+1,N) if trial(p)]
+            t=0
+            for q in ps:
+                if q**3>N-2:break
+                for r in ps:
+                    if r<q:continue
+                    if q*r*r>N-2:break
+                    for v in ps:
+                        if v<r:continue
+                        if q*r*v>N-2:break
+                        t+=int(trial(N-q*r*v))
+            require(p2==len(B)-t,"三因子转换")
+            triples+=1
+    shifts=0
+    for N in range(7,202,2):
+        C=[p for p in range(3,N-3,2) if trial(p)]
+        def represented(m):
+            return any(trial(p) and trial(m-p) for p in range(2,m-1))
+        for sub in (C,C[::2],C[-3:]):
+            E=sum(not represented(n) for n in range(4,N-2,2))
+            if len(sub)>E:
+                require(any(represented(N-p) for p in sub),"例外集移位")
+            shifts+=1
+    print(f"第三轮严审：奇偶除数数据{parity}，加权下界{weighted}，三因子{triples}，例外选择{shifts}")
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?m)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined).*$", s)
@@ -466,5 +543,6 @@ if __name__ == "__main__":
         final_batch_audit()
         review_audit()
         review2_audit()
+        review3_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
