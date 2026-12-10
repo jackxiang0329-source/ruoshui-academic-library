@@ -241,6 +241,26 @@ for V in (3,7,16,31):
         fifth+=1
 print(f"第五批新增有限回归 {fifth} 项（二维优化、逆级数、导体分块）")
 
+
+# 第六批：统一截断参数的有限有理数检查。
+# K 代表 L^64；此处只检查代数约束，不模拟渐近阈值。
+sixth = 0
+for B in range(2,41):
+    for T in range(1,81):
+        for W in (1,2,3,5):
+            for K in (2,16,64):
+                H = (K*W*W*max(B*T,B*B)+T-1)//T
+                assert H>=B and H>=K*W*W*B and H*T>=K*W*W*B*B
+                X = Fraction(B,T)+Fraction(1,B)
+                assert W*W*X*Fraction(B,H)<=Fraction(2,K)
+                assert W*W*X*(Fraction(B,H)+Fraction(1,B)+Fraction(B*B,H*H)) <= Fraction(4,K)+W*W*(Fraction(1,T)+Fraction(1,B*B))
+                sixth+=3
+# 每个互异素因子对 3^omega <= q^2 的局部界。
+for q in range(1,2001):
+    assert 3**len(set(factors(q)))<=q*q
+    sixth+=1
+print(f"第六批新增有限回归 {sixth} 项（截断参数及权重）")
+
 if "--log" in sys.argv:
     log = Path(sys.argv[sys.argv.index("--log")+1]).read_text(errors="replace")
     bad = r"undefined references|undefined citations|Citation .* undefined|Reference .* undefined|Missing character:|Overfull \\[hv]box|LaTeX Error|Rerun to get cross-references right"
