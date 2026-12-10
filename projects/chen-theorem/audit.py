@@ -440,11 +440,14 @@ print(f"第十批排序及补偿有限回归 {tenth} 项；另核对0.676常数"
 # 第十一批：十五项逐点核对，采用满足 H/A<=C、F^3<x 的整数阈值，
 # 单独核验纯有限代数，不模拟解析极限或全部原参数。
 eleventh=0
-for x0,A,B,C,E,F,H in ((30000,3,8,17,20,25,50),
-                      (90000,3,12,19,29,41,56),
-                      (400000,5,14,23,37,53,115)):
+coverage=[0]*16
+domains=((30000,3,8,17,20,25,50,range(3,30000,2)),
+         (90000,3,12,19,29,41,56,range(3,90000,2)),
+         (400000,5,14,23,37,53,115,range(5,400000,2)),
+         (10**8,3,12,101,107,137,300,(3*5*7*13,13*107*109*113)))
+for x0,A,B,C,E,F,H,candidates in domains:
     assert 0<A<B<C<E<F and H<=A*C and F**3<x0
-    for a0 in range(A,x0,2):
+    for a0 in candidates:
         fs0=factors(a0)
         if len(set(fs0))!=len(fs0) or any(p<A for p in fs0):
             continue
@@ -489,7 +492,10 @@ for x0,A,B,C,E,F,H in ((30000,3,8,17,20,25,50),
         assert S4a-J-Jp-K>=-U[13]-U[14]+U[15]
         rhs=4*S(A)-U[1]-U[2]-U[3]+U[4]+U[5]+U[6]-2*U[7]-2*U[8]-U[9]-U[10]+U[11]+U[12]-U[13]-U[14]+U[15]
         assert rhs<=4*int(len(fs0)<=2)
+        for j in range(1,16):
+            coverage[j]+=U[j]
         eleventh+=6
+assert all(coverage[1:]), coverage
 print(f"第十一批十五项逐点有限回归 {eleventh} 项")
 
 if "--log" in sys.argv:
