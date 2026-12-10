@@ -1045,3 +1045,33 @@ for m in range(2,21):
         weighted_cases+=1
 assert weighted_cases==209
 print(f"加权插值行数与整除指数：{weighted_cases}组")
+
+
+# 根基预算与混合矩：既约比例的注入、有限预算下界和指定整数偏移。
+from collections import defaultdict
+mixed_groups = defaultdict(set)
+mixed_count = 0
+for c in range(2, 401):
+    for a in range(1, c):
+        if gcd(a, c) != 1:
+            continue
+        R = rad(a) * rad(c-a) * rad(c)
+        assert R < c**3
+        key = (a, c)
+        assert key not in mixed_groups[R]
+        mixed_groups[R].add(key)
+        mixed_count += 1
+assert (mixed_count, len(mixed_groups)) == (48677, 17647)
+mixed_budgets = 0
+for T in range(2, 401, 7):
+    lower = sum(1 for c in range(2, T+1) for a in range(1, c)
+                if gcd(a,c) == 1)
+    observed = sum(len(v) for r,v in mixed_groups.items() if r <= T**3)
+    assert observed >= lower
+    mixed_budgets += 1
+assert mixed_budgets == 57
+for p in range(1, 101):
+    for q in range(1, 101):
+        k = (q+p-1)//p
+        assert k*p >= q
+print(f"混合高度矩：{mixed_count}组有序三元组，{len(mixed_groups)}种根基，{mixed_budgets}个预算，10000组偏移参数")
