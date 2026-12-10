@@ -624,7 +624,36 @@ Cauchy 积分公式给出
 局部因子绝对值在 $n\equiv1\pmod q$ 时为 $q-2\le q$，
 其余为1。乘积即不超过 $\prod_{q\mid(n-1,k)}q=\gcd(n-1,k)$。
 \end{proof}
-原特征的条件不可删除，也不能直接推广至任意含平方因子的模数；上述分解正是无平方因子假设起作用之处。
+上述局部乘积式使用了无平方因子假设；但不等式本身不需要该假设。
+为区分两者，补充如下推广。
+
+\begin{cllemma}[任意模数的原特征和]\label{lem:primitivegeneral}
+对正整数 $k$ 和整数 $n$，
+\[
+ \left|\sum_{\chi\bmod k}^{*}\chi(n)\right|\le (n-1,k).
+\]
+同样的不等式对全部特征求和也成立。
+\end{cllemma}
+\begin{proof}
+模数1与非单位元情形如引理 \ref{lem:primitive}。
+对单位元 $n$，由中国剩余定理，只需处理素数幂 $q^j$。
+模 $q^j$ 的非原特征恰是由模 $q^{j-1}$ 的全部特征诱导者；
+约化映射在单位群上满射，所以诱导不重复。
+由两次特征正交性，
+\[
+ \sum_{\chi\bmod q^j}^{*}\chi(n)=
+ \varphi(q^j)\ChenInd_{n\equiv1\pmod{q^j}}-
+ \varphi(q^{j-1})\ChenInd_{n\equiv1\pmod{q^{j-1}}}.
+\]
+这里 $j=1$ 时 $\varphi(1)=1$，模1的同余条件恒真。
+若 $q^j\mid n-1$，绝对值不超过 $q^j$；
+若 $q^{j-1}\mid n-1$ 而 $q^j\nmid n-1$，
+绝对值为 $\varphi(q^{j-1})\le q^{j-1}$；
+其他情形为零。各素数幂因子相乘即得结论。
+全部特征的和在 $n\equiv1\pmod k$ 时为 $\varphi(k)$，
+其余为零，故也满足所述界。
+\end{proof}
+这一推广不改变引理5中仅需奇无平方因子模数的原有应用。
 
 
 \section{引理5：三因子计数与平方筛展开}
@@ -2622,8 +2651,12 @@ Pan--Ding 定理给出对固定 $C_0,\eta>0$，$D=x^{1/2-\eta}$，
 \]
 具体应用 Wu 引理2.3 的第一、第三个平均式，分别取 $y=x$、
 $m r_2(m)=m r(m)$，取 $\alpha=a/2$。
-支集 $m\le x^{1-a}\le x^{1-\alpha}$、$mr_2(m)\le x$，
-权函数一致有界；其权 $\mu^2(d)3^{\omega(d)}$ 更强。
+支集 $m\le x^{1-a}\le x^{1-\alpha}$，且仅保留 $r(m)<x/m$ 的非空区间。
+在零权支集之外定义 $r_2(m)=x/m$，于是对全部正整数 $m$
+均有 $mr_2(m)\le x$，尤其满足原刊第221页所列
+$m\le x^\alpha$ 的函数条件，而其求和支集为 $m\le x^{1-\alpha}$。
+所有类的个数和权函数上界均固定，不随 $x$ 增长；
+原定理的权 $\mu^2(d)3^{\omega(d)}$ 更强。
 $D$ 小于任意固定对数损失的平方根水平。$d=1$ 给出
 $X_0=W+O(xL^{-C_0})$（对该类）。
 
@@ -2748,8 +2781,7 @@ Buchstab 变量 $u=(1-\sum_i t_i)/t_2$。
 第14项 $u\ge(1-2b-h_0)/b>3.5$；
 且二者 $u\le1/a$。Wu 引理2.10在这一紧区间给出
 粗糙数个数 $\le\omega_0 Y/\log p_2+O(Y/(\log p_2)^2)$。
-这里 $\omega(u)\le\omega_0$ 是原引理的已知数值输入，
-不是本书独立计算的 Buchstab 上界。
+这里的数值界 $\omega(u)\le\omega_0$ 由后文命题 \ref{prop:buchstaball} 独立证明，粗糙数渐近式仍作为外引。
 由四重素数倒数和有界，$W=O(x/L)$，可用引理 \ref{lem:1978pd}。
 弱收敛及区域边界零测性质给出常数：
 在四元组指数区域积分 $8\omega_0\,dt_1dt_2dt_3dt_4/(t_1t_2^2t_3t_4)$。
@@ -2760,6 +2792,58 @@ Buchstab 变量 $u=(1-\sum_i t_i)/t_2$。
 先积分 $t_1,t_4$，交换 $t_2,t_3$，使用
 $\int_a^t\log(v/a)dv/v^2=1/a-(1+\log(t/a))/t$ 得第二式。
 \end{proof}
+
+
+\section{Buchstab 函数上界的独立证书}
+上节粗糙数渐近公式仍为外引经典定理，但其中的数值上界可独立证明。
+记 $B(u)=u\omega(u)$，由 Buchstab 函数定义，
+$B(u)=1$（$1\le u\le2$），且 $B'(u)=B(u-1)/(u-1)$（$u>2$）。
+以下仅依赖此延迟方程，不使用粗糙数渐近式。
+
+\begin{cllemma}[有限区间的整数上界]\label{lem:buchstabgrid}
+对 $7/2\le u\le9/2$，有
+\[
+ \omega(u)\le 56152196161473/10^{14}<0.561522.
+\]
+\end{cllemma}
+\begin{proof}
+取 $H=1048576$、$J=10^{14}$、$u_i=i/H$。
+由单位区间递推，$B$ 非负且单调不减。
+以 $C_i/J$ 作为 $B(u_i)$ 的上界，令
+$C_i=J$（$H\le i\le2H$），其余 $2H<i\le9H/2$ 令
+\[
+ C_i=C_{i-1}+\left\lceil \frac{C_{i-H}}{i-H-1}\right\rceil .
+\]
+事实上，在 $[u_{i-1},u_i]$ 上，
+$B(u-1)\le B(u_{i-H})$ 且 $u-1\ge(i-H-1)/H$。
+积分长度为 $1/H$，乘以 $J$ 并向上取整，即得递推。
+对每个 $7H/2<i\le9H/2$ 和整个小区间，
+\[
+ J\omega(u)=JB(u)/u\le
+ \left\lceil \frac{HC_i}{i-1}\right\rceil .
+\]
+配套整数程序 \texttt{cert\_buchstab.js} 逐项计算，
+在 $1048576$ 个小区间上的最大上端为
+$56152196161473$，对应右端下标 $4422410$。
+递推仅用整数加、乘、除及向上取整；
+程序检查数值存储范围，故无浮点舍入或定宽整数溢出问题。
+所有端点均被闭区间覆盖，得所述严格比较。
+\end{proof}
+
+\begin{clprop}[半轴的统一 Buchstab 上界]\label{prop:buchstaball}
+对所有实数 $u\ge3.5$，有 $\omega(u)\le0.561522$。
+\end{clprop}
+\begin{proof}
+取 $c=0.561522$。引理 \ref{lem:buchstabgrid} 已覆盖 $[3.5,4.5]$。
+若已覆盖 $[3.5,v]$，其中 $v\ge4.5$，
+则对 $v\le t\le v+1$，有 $t-1\in[3.5,v]$，
+故 $B'(t)=\omega(t-1)\le c$。
+由 $B(v)\le cv$，积分得到
+$B(t)\le cv+c(t-v)=ct$。对整数长度区间归纳即得。
+\end{proof}
+因此命题 \ref{prop:1978four} 使用的 $\omega_0$ 数值输入已经解除；
+仍须引用粗糙数渐近公式本身。本证书并不声称证明了 Fouvry 定理，
+也不把对函数上界的有限计算等同于原始筛法论文的形式化验证。
 
 \section{半水平路线的严格常数证书}
 配套文件 \texttt{cert\_double\_sieve.js} 使用整数定点尺度 $J=10^{14}$，
