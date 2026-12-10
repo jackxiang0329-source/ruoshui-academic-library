@@ -151,3 +151,7 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 ## 第七轮全书实际编译成功（2026-12-10）
 
 [完整编译与PDF检查记录](review-round-07-full-build.md) · [已修订主稿](main.tex) · [单文件离线入口](portable/abc-portable.tex)。用户上传源码后，以原版ElegantBook实际XeLaTeX/Biber联编成功，修复061超宽、039疏松排版，优化目录和中文字体面。最终38页A4、19项文献、113个书签、510个内部命名链接无失效目标，23种字体全部嵌入及Unicode映射，末轮指定错误/警告模式无匹配；38页缩略图总览通过。远端主稿blob与本地实编译源码一致。完整PDF在对话交付，未上传仓库二进制；GitHub Actions阻塞未解决，原件待核及独立专家终审尚未完成。
+
+## 阅读重排版
+
+[新版阅读索引](chapter-index.md) · [版式验收记录](review-layout-redesign.md) · [单文件源码](portable/abc-portable.tex)。正文和目录统一001–100连续印刷编号，历史审校使用永久源标识，映射见 chapter-layout.json。原版ElegantBook实际编译45页，512个内部链接有效，19项文献保留，末轮无超宽、缺字及未定义引用，有5处轻微行间疏松提示。PDF已在对话交付。主稿提交 b550f46c8da283ddbaea5b6766e20c6aa4d48cc8。
