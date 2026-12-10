@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % 单文件离线构建入口；请置于空目录，执行 latexmk -xelatex abc-portable.tex。
 % 内嵌原始仓库模板及书目；不得在已有同名文件的目录编译。
-% 来源 blob: main=496efad55ebcafea5b2def418e9e1222fdfe3c7f; bib=7cb667a620ebd5375d4338ef2dfa7b722662c2de; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
+% 来源 blob: main=f9ce3c0c03944f7004ff3c3ed3eddaae16ddb3fa; bib=7cb667a620ebd5375d4338ef2dfa7b722662c2de; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
 \begin{filecontents*}{elegantbook.cls}
 % -----------------------------------------------------------------------------
 % Start of file `elegantbook.cls'.
@@ -1824,6 +1824,12 @@
 
 \end{filecontents*}
 \documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=onecol,11pt,openany,oneside]{elegantbook}
+% Debian/Ubuntu 的 Noto TTC 明确选择简体中文面，避免默认 JP 面。
+\IfFileExists{/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc}{%
+  \setCJKmainfont[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont=NotoSerifCJK-Bold.ttc,BoldFeatures={FontIndex=2}]{NotoSerifCJK-Regular.ttc}
+  \setCJKsansfont[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont=NotoSansCJK-Bold.ttc,BoldFeatures={FontIndex=2}]{NotoSansCJK-Regular.ttc}
+  \setCJKmonofont[Path=/usr/share/fonts/opentype/noto/,FontIndex=7]{NotoSansCJK-Regular.ttc}
+}{%
 \IfFontExistsTF{Noto Serif CJK SC}{%
   \setCJKmainfont[AutoFakeBold=2.2]{Noto Serif CJK SC}
   \setCJKsansfont{Noto Sans CJK SC}
@@ -1832,7 +1838,7 @@
   \setCJKmainfont[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
   \setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
   \setCJKmonofont{FandolFang-Regular.otf}
-}
+}}
 \usepackage{amsmath,amssymb,mathtools,booktabs}
 \addbibresource{references.bib}
 \DeclareMathOperator{\rad}{rad}
@@ -1848,7 +1854,7 @@
 \setlength{\cftsecindent}{1.7em}
 \setlength{\cftsecnumwidth}{3em}
 \setlength{\cftbeforesecskip}{0.12em}
-\titlespacing*{\section}{0pt}{1.6ex plus .5ex minus .2ex}{.8ex}
+\titlespacing*{\section}{0pt}{1.2ex plus .4ex minus .2ex}{.6ex}
 \titleformat{\section}[hang]{\large\bfseries\color{ABCInk}}{\thesection}{.7em}{}
 \title{ABC 猜想的等价形式}
 \author{三千弱水杂谈}
@@ -1928,7 +1934,10 @@ $\ll,\,\gg,\,O(\cdot)$ & 一致常数意义下的上界、下界和误差估计�
 \smallskip
 \noindent\textbf{逻辑关系。} 等价判据包含正、反两个方向；条件推论以 ABC 猜想为假设，不自动具有逆向蕴涵；有效加强、数域推广及相关猜想保留其额外条件；无条件定理和反例不依赖整数 ABC 猜想。专题号可用于交叉检索，参考文献采用统一数字编号。
 
-\tableofcontents
+\begingroup
+\small\tableofcontents
+\endgroup
+\hypersetup{linkcolor=ABCAccent}
 \mainmatter
 \chapter{基本猜想与渐近判据}
 全文称 $(a,b,c)$ 为标准三元组，当且仅当 $a,b,c$ 为正整数、$a+b=c$ 且 $\gcd(a,b)=1$。此时三数两两互素。对非零整数 $n$，定义 $\rad(n)=\prod_{p\mid n}p$，其中 $\rad(\pm1)=1$。记 $R=\rad(abc)$，$H=\log c$，$r=\log R$。有 $R\ge2$，且 $c$ 有界时标准三元组只有有限多个。除另有说明，所有正常数仅依赖所列固定参数，不依赖三元组。
@@ -2140,7 +2149,14 @@ D(abc)\le\log(ab)+\eta\log c+B_\eta.
 
 \entry{061}{局部赋值的截断高度差}
 \topicclass{等价判据 · 重数与截断}
-对标准三元组定义 $L_p=\max(v_p(a),v_p(b),v_p(c))\log p$，以及 $T_p=\min(1,\max(v_p(a),v_p(b),v_p(c)))\log p$。则对任意 $\eta>0$，
+对标准三元组定义
+\[
+\begin{aligned}
+L_p&=\max(v_p(a),v_p(b),v_p(c))\log p,\\
+T_p&=\min(1,\max(v_p(a),v_p(b),v_p(c)))\log p.
+\end{aligned}
+\]
+则对任意 $\eta>0$，
 \[
 \sum_p(L_p-T_p)\le \log(ab)+\eta\log c+O_\eta(1)
 \]
@@ -2645,7 +2661,11 @@ T(m)\ll_{F,\varepsilon}|m|^{1+\varepsilon}\quad (|m|\ge1).
 
 \entry{039}{仅在 Frey 曲线族上的修正 Szpiro}
 \topicclass{等价判据 · 椭圆曲线}
-仅对标准三元组对应的 Frey 曲线 $E_{a,b}:y^2=x(x-a)(x+b)$，要求每个 $\varepsilon>0$ 有 $\max(|c_{4,\min}|^3,|c_{6,\min}|^2)\ll_\varepsilon N_E^{6+\varepsilon}$，即与\topicref{001}等价。这里的导子界是\topicref{018}的曲线族限制。
+仅对标准三元组对应的 Frey 曲线 $E_{a,b}:y^2=x(x-a)(x+b)$，要求对每个 $\varepsilon>0$ 有
+\[
+\max(|c_{4,\min}|^3,|c_{6,\min}|^2)\ll_\varepsilon N_E^{6+\varepsilon}.
+\]
+此命题与\topicref{001}等价，所述导子界是\topicref{018}的曲线族限制。
 \paragraph{无条件局部引理。} 原方程有
 \[
 c_4=16(a^2+ab+b^2),\qquad \Delta=16a^2b^2c^2.
