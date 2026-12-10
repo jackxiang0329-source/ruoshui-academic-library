@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % 单文件离线构建入口；请置于空目录，执行 latexmk -xelatex abc-portable.tex。
 % 内嵌原始仓库模板及书目；不得在已有同名文件的目录编译。
-% 来源 blob: main=07b7522ebf212a599650744d438fd59e584aec19; bib=d7ddd5e78b402f1769fbd12be4e4cbb3973b5d50; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
+% 来源 blob: main=df4cd0b880888d6623ca92bbbc5adfc26f7ef929; bib=d7ddd5e78b402f1769fbd12be4e4cbb3973b5d50; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
 \begin{filecontents*}{elegantbook.cls}
 % -----------------------------------------------------------------------------
 % Start of file `elegantbook.cls'.
@@ -3704,10 +3704,10 @@ h(\iota(P))=m h_{K_X}(P)+O_X(1).
 \]
 对 $\gcd(x,y)=1$ 且 $F(x,y)\ne0$ 成立。无重因子是指在复数域上分解时无重复线性因子。
 
-\paragraph{预备知识：齐次二元型与零点除子。}
+\abclemma{binary-divisor}{齐次二元型的约化零点除子。}
 设 $F(X,Y)=\sum_{j=0}^d a_jX^jY^{d-j}$，$a_j\in\mathbb Z$，不全为零。其在 $\mathbb P^1$ 上的几何零点由线性因子确定。无重因子意味着每个几何点的零点重数为1；即使因子在 $\mathbb Q$ 上不可约，只要在代数闭包中互异，其零点除子 $D_F$ 的次数仍为 $d$。例如 $X^3-2Y^3$ 在有理数域上不可约，但具有三个互异几何零点。相反，$X^2Y$ 的零点约化后只有两个，不能以形式次数3直接套用本判据。
 
-\paragraph{辅助引理：二元型值与局部计数。}
+\abclemma{binary-truncation}{二元型值与局部截断计数。}
 固定 $F$，取有限坏素数集 $S_F$，包含内容因子的素数以及使几何零点退化或碰撞的素数。对本原整坐标 $P=[x:y]$，当 $p\notin S_F$ 时，坐标模 $p$ 不同时为零，且 $D_F$ 的闭包由 $F=0$ 给出，故
 \[
 \overline P\in\overline{D_F}\quad\Longleftrightarrow\quad
@@ -3724,7 +3724,7 @@ p\mid F(x,y).
 \]
 后一个上界不依赖猜想，且在后面所有幂值有限性证明中通用。
 
-\forward Granville--Langevin 判据的文献位置见 \cite{evertse} 第95页及习题6.5(i)，以及 Langevin \cite{langevin1999} 第2节。这里用前章的曲线高度路线独立组织归约。因为 $D_F$ 约化且次数为 $d\ge3$，由 \topicref{025} 有
+\forward Granville--Langevin 判据的文献位置见 \cite{evertse} 第95页及习题6.5(i)，以及 Langevin \cite{langevin1999} 第2节。Granville \cite{granville1998} 第994页定理5明确给出此指数，第998--999页第2、3节给出基于三点映射的归约。这里用前章的曲线高度路线独立组织归约。因为 $D_F$ 约化且次数为 $d\ge3$，由 \topicref{025} 有
 \[
 (d-2-\varepsilon)h(P)
 \le N_{D_F}^{(1)}(P)+B_{F,\varepsilon}.
@@ -3738,6 +3738,25 @@ R\ge C_{F,\eta}2^{-(1-\eta)}c^{1-\eta}.
 
 \paragraph{实例与限度。}
 对 $F=XY(X-Y)(X+Y)$，本条给出指数 $2-\varepsilon$；它也有初等幂差归约（见 \topicref{079}）。对 $F=X^3-2Y^3$，可得 $\rad(x^3-2y^3)\gg M^{1-\varepsilon}$。若把 $F$ 换成 $F^k$，根基完全不变，形式次数却增大为 $kd$，所以不允许删除无重因子条件。例如 $F=X^2Y$ 在 $(x,y)=(2^n,1)$ 上根基恒为2，已经反驳按重复次数计算的指数 $1-\varepsilon>0$。
+
+\abclemma{resultant-bound}{结果式控制互素多项式的公共素因子。}
+设非零多项式 $f,g\in\mathbb Z[T]$ 在 $\mathbb Q[T]$ 中互素，次数分别为 $m,n>0$。以 Sylvester 矩阵的行列式定义结果式 $J=\operatorname{Res}(f,g)$。矩阵对应线性映射 $(U,V)\mapsto Uf+Vg$，其中 $\deg U<n,\deg V<m$。其核为零：若 $Uf=-Vg$，互素性给出 $g\mid U$，次数限制迫使 $U=V=0$。所以 $J\ne0$（行列式符号随基的排列而定）。将伴随矩阵作用于常数多项式的坐标向量，得到整系数 $U,V$ 使 $Uf+Vg=\pm J$。因此
+\[
+\gcd(f(t),g(t))\mid |J|\quad(t\in\mathbb Z).
+\]
+在素数 $p\nmid J$ 处，两值绝不同时被 $p$ 整除。若一方是非零常数，可直接以该常数作公因子界。对齐次型应用两仿射图的同类恒等式，可恢复定理~\abcauxref{rational-map-height} 的固定公因子界。
+
+\abclemma{discriminant-good}{判别式与好素数处的简单根。}
+若 $f$ 次数 $d\ge2$、首项系数为 $a$、复根为 $\alpha_i$，定义
+\[
+\operatorname{disc}(f)=a^{2d-2}\prod_{i<j}(\alpha_i-\alpha_j)^2.
+\]
+由结果式的根乘积公式（按通常的 Sylvester 行列式符号约定），
+\[
+\operatorname{Res}(f,f')=(-1)^{d(d-1)/2}a\operatorname{disc}(f).
+\]
+因此无重根等价于判别式非零。排除整除 $a\operatorname{disc}(f)$ 的素数后，约化多项式保持次数 $d$，且与导数无公共根，故每个模 $p$ 根均简单。对一次多项式只须排除首项系数的素因子。判别式的符号不影响这一条件。齐次情形若无穷远点也是零点，应同时检查 $X=1$ 图，不能仅凭 $F(T,1)$ 的次数判断几何根数。
+例如 $f=T^3-2$ 的判别式为 $-108$，所以2、3是需要排除的素数；在其他素数处，全部模 $p$ 根均可唯一提升。
 
 \entry{081}{含三个有理线性因子的固定二元型}
 \topicclass{等价判据 · 二元型}
@@ -3925,7 +3944,7 @@ $k=3$ 时 $Q_3(x,y)=x^2-xy+y^2$；对 $(a,b,c)=(1,8,9)$，有 $1+8^3=513=9\cdot5
 \quad (m\in\mathbb Z,\ |m|\ge1,\ F(m)\ne0).
 \]
 
-\paragraph{预备引理：从仿射多项式到齐次型。}
+\abclemma{affine-homogeneous}{仿射多项式的齐次化与无穷远点。}
 令 $F(T)=a_dT^d+\cdots+a_0$，$a_d\ne0$。其通常齐次化为
 \[
 F_h(X,Y)=\sum_{j=0}^d a_j X^jY^{d-j}.
@@ -3947,6 +3966,23 @@ F_h(X,Y)=\sum_{j=0}^d a_j X^jY^{d-j}.
 
 \paragraph{重复根的处理与例子。}
 若一般非零 $F$ 有重根，可以写为固定常数乘不同不可约多项式的幂的乘积。以 $F_{\rm red}$ 表示不同本原因子各出现一次的乘积，则 $\rad(F(m))\ge\rad(F_{\rm red}(m))$（取整数内容分解）。若 $F_{\rm red}$ 次数 $r\ge2$，同一论证给出指数 $r-1-\varepsilon$，而非 $d-1-\varepsilon$。例如 $F(T)=(T-1)^2(T+1)$ 的约化部分为 $T^2-1$，可得到 $|m|^{1-\varepsilon}$ 的下界；不能因原多项式次数3而直接使用指数2。对 $F(T)=T^3-2$，无重根条件满足，因而 $\rad(m^3-2)\gg |m|^{2-\varepsilon}$。这些都是对固定多项式的一致估计，常数允许依赖其系数。
+
+\abctheorem{affine-sharp}{一元根基指数的无条件最优性。}
+设 $f\in\mathbb Z[T]$ 无重根、次数 $d\ge2$。存在无界正整数 $m$，$f(m)\ne0$，使
+\[
+\rad(f(m))\ll_f m^{d-1}.
+\]
+故专题中的条件下界不能普遍加强为指数 $d-1+\delta$（$\delta>0$）。
+
+\begin{proof}
+先证明非恒定整系数多项式的非零值有无穷多个不同素因子。若这些素因子全在有限集合 $S$ 中，取整数 $a$ 使 $f(a)\ne0$，令 $B=\prod_{p\in S}p$（空乘积为1）。多项式 $f(a+Bf(a)t)/f(a)$ 有整数系数、常数项为1，其余系数均被 $B$ 整除；它非常数。取整数 $t$ 使该商绝对值大于1，则其某个素因子不在 $S$，矛盾。因此可固定一个不整除首项系数和判别式的素数 $p$，使 $f$ 模 $p$ 有根。该根简单，按逐次 Hensel 提升（见后面的引理~\abcauxref{hensel-count}）得到模 $p^k$ 的根 $a_k\in[0,p^k-1]$。置 $m_k=a_k+p^k$。则 $p^k\le m_k<2p^k$，且 $p^k\mid f(m_k)$；充分大 $k$ 时 $f(m_k)\ne0$。由
+\[
+\rad(f(m_k))\le p\,|f(m_k)|/p^k
+\le 2p A_f m_k^{d-1}
+\]
+即得所述结果。
+\end{proof}
+这与 Granville \cite{granville1998} 第995页推论1后的最优性说明相呼应。它仅排除更大的统一幂指数，不证明临界指数 $d-1$ 本身具有统一正下界。
 
 \entry{027}{连续整数积的根基}
 \topicclass{条件推论}
@@ -4082,7 +4118,7 @@ C_{F,\varepsilon}|m|^{d-1-\varepsilon}
 T(m)\ll_{F,\varepsilon}|m|^{1+\varepsilon}\quad (|m|\ge1).
 \]
 
-\paragraph{平方部分的唯一分解。}
+\abclemma{square-decomposition}{整数平方部分的唯一分解。}
 对于 $N\ne0$，令 $T=\prod_{p\mid N}p^{\lfloor v_p(N)/2\rfloor}$，则 $T^2$ 是整除 $|N|$ 的最大完全平方因子。写 $D=\operatorname{sf}(|N|)$，有 $|N|=DT^2$。对于 $e\ge1$，$\lfloor e/2\rfloor\le e-1$，所以
 \[
 T\mid \frac{|N|}{\rad(N)},\qquad
@@ -4100,7 +4136,21 @@ T(m)\le \frac{|F(m)|}{\rad(F(m))}
 \end{proof}
 
 \paragraph{对大平方素因子的应用。}
-若某素数满足 $p^2\mid F(m)$，则 $p\mid T(m)$，因而 $p\ll_{F,\varepsilon}|m|^{1+\varepsilon}$。对 $1\le m\le X$，可以将平方因子筛的候选素数限制到 $O(X^{1+\varepsilon})$。但这并不足以直接控制所有 $p>X$ 的筛尾，因为候选素数仍可能多于 $X$，并且每个素数对应的模 $p^2$ 剩余类计数有端点误差。下一专题须另引 Granville 的条件筛法定理。
+若某素数满足 $p^2\mid F(m)$，则 $p\mid T(m)$，因而 $p\ll_{F,\varepsilon}|m|^{1+\varepsilon}$。对 $1\le m\le X$，可以将平方因子筛的候选素数限制到 $O(X^{1+\varepsilon})$。但这并不足以直接控制所有 $p>X$ 的筛尾，因为候选素数仍可能多于 $X$，并且每个素数对应的模 $p^2$ 剩余类计数有端点误差。下一专题将通过固定平移积与一元根基下界补全这一困难筛尾。
+
+\abctheorem{power-part-general}{任意高次幂因子的条件高度界。}
+对整数 $k\ge2$，定义 $T_k(N)=\prod_p p^{\lfloor v_p(N)/k\rfloor}$，使 $T_k(N)^k$ 为整除 $|N|$ 的最大 $k$ 次幂。逐素数有 $(k-1)\lfloor e/k\rfloor\le e-1$（$e\ge1$），故
+\[
+T_k(N)^{k-1}\mid |N|/\rad(N).
+\]
+假设 ABC，由一元根基界和齐次根基界分别推出
+\[
+\begin{aligned}
+T_k(f(m))^{k-1}&\ll_{f,\varepsilon}|m|^{1+\varepsilon},\\
+T_k(F(x,y))^{k-1}&\ll_{F,\varepsilon}M^{2+\varepsilon}.
+\end{aligned}
+\]
+其中一元多项式无重根且次数至少2，齐次型无重因子且次数至少3，坐标本原，所考察值非零。常数不依赖 $k$，因为使用的是同一个重复因子商的上界。取 $k=2$ 即得 Granville \cite{granville1998} 第995页定理6的两种平方部分估计。对任意 $k\ge2$，若 $p^k$ 整除值，则 $p^{k-1}$ 亦受该上界控制。
 
 \entry{050}{平方自由多项式值的自然密度}
 \topicclass{条件推论}
@@ -4128,25 +4178,74 @@ F(a+pt)\equiv F(a)+ptF'(a)\pmod{p^2}
 \]
 可唯一解出 $t\bmod p$。排除有限个内容及退化素数后，模 $p$ 根数至多 $d$，故 $\rho_F(p^2)\le d$。于是 $\sum_p\rho_F(p^2)/p^2$ 收敛。每个局部因子为正（无固定平方因子），而充分大素数的 $-\log(1-u)$ 在 $u=\rho_F(p^2)/p^2$ 时至多 $2u$，因此无限乘积收敛到正数。
 
+\abclemma{hensel-count}{简单根的逐层提升及局部根数。}
+以下一般引理中以 $f$ 表示所考察的整系数多项式；用于本专题的密度证明时取 $f=F$。对于一次多项式，只要求 $p$ 不整除首项系数。
+设 $p$ 不整除首项系数及判别式（一次情形只需首项系数），且 $a$ 是模 $p^j$ 的根，$j\ge1$。所有模 $p^{j+1}$ 的候选提升是 $a+tp^j$，$0\le t<p$。由二项式展开，
+\[
+f(a+tp^j)\equiv f(a)+tp^jf'(a)\pmod{p^{j+1}}.
+\]
+因此提升条件等价于 $f(a)/p^j+tf'(a)\equiv0\pmod p$。因导数为单位，恰有一解。归纳得到 $\rho_f(p^j)=\rho_f(p)\le d$ 对全部 $j\ge1$ 成立。各层相容的根构成 $\mathbb Z_p$ 中的根。若 $a$ 是奇异根，上述一次同余可能无解或有 $p$ 个解，不可强行采用唯一提升。例如 $T^2$ 在模2的根0可提升为模4的0与2。
+
+\abclemma{shift-separation}{不可约多项式的不同整数平移无公共根。}
+设 $g\in\mathbb Q[T]$ 非常数且不可约。若 $g(T+i)$ 与 $g(T+j)$ 有公共根，则它们仍不可约且首项系数相同，故必完全相等。假定 $i\ne j$，令 $\ell=j-i$，便有 $g(T+\ell)=g(T)$。但若次数为 $r$、首项系数为 $a_r$，两边之差的 $T^{r-1}$ 系数为 $r a_r\ell\ne0$，矛盾。因此对任意固定 $L\ge2$，
+\[
+G_L(T)=\prod_{j=0}^{L-1}g(T+j)
+\]
+在特征零无重根，次数 $Lr$。此证明不需 Galois 群；对可约 $g$ 结论不一定成立，例如 $T(T+1)$ 与其平移共享因子。
+
+\abctheorem{large-square-tail}{ABC 条件下的大素数平方筛尾。}
+设 $f\in\mathbb Z[T]$ 非常数且无重根。定义
+\[
+E_{>X}(X)=\#\{1\le n\le X:f(n)\ne0,\ \exists p>X,\ p^2\mid f(n)\}.
+\]
+则在 ABC 假设下 $E_{>X}(X)=o(X)$。
+
 \begin{proof}
-令 $A(X)$ 统计真正平方自由的非零值，并令 $E_Y(X)$ 统计 $1\le m\le X$、$F(m)\ne0$ 且存在 $p>Y$ 满足 $p^2\mid F(m)$ 的整数。于是
+先设 $f=g$ 在 $\mathbb Q[T]$ 中不可约、次数 $r\ge1$。固定整数 $L\ge2$，按长度 $L$ 将 $1,\ldots,\lfloor X\rfloor$ 划分为连续整数块，最后一块可不足 $L$ 项。设块首为 $t\ge1$。对完整的平移积 $G_L(t)$，引理~\abcauxref{shift-separation} 保证无重根。对于充分大的 $t$，每个因子都非零，并有 $|g(t+j)|\ll_{g,L}t^r$；由于 $L$ 固定，此估计对全部 $0\le j<L$ 一致。
+
+若块内有两个不同指标 $j_1,j_2$，分别存在 $p_i>X$ 使 $p_i^2\mid g(t+j_i)$，则逐素数有 $\rad(g(t+j_i))\le |g(t+j_i)|/p_i$。对于其余因子，使用 $\rad(g(t+j))\le |g(t+j)|$。利用根基的次乘性，得到
 \[
-A_Y(X)-E_Y(X)-O_F(1)\le A(X)\le A_Y(X).
+\rad(G_L(t))\ll_{g,L}t^{Lr}/X^2
+\le C_{g,L}t^{Lr-2}
 \]
-有限筛只给出上界及固定 $Y$ 的密度。要交换两个极限，需要证明
+（因为 $t\le X$）。即使两个素数相同，次乘性仍足以给出此上界。另一方面，对次数 $Lr\ge2$ 的 $G_L$ 应用 \topicref{026}，取误差 $1/2$，得
 \[
-\lim_{Y\to\infty}\limsup_{X\to\infty}E_Y(X)/X=0
+\rad(G_L(t))\gg_{g,L} t^{Lr-3/2}.
 \]
-或其他足以控制筛尾的估计。对于 $Y<p\le X$ 且 $Y$ 超过所有坏素数，根数上界及剩余类计数给出
+比较两式可知存在仅依赖 $g,L$ 的阈值，使 $t$ 超过阈值时上述两个指标不可能同时出现。有限初始块可整体计入常数。因此
 \[
-\sum_{Y<p\le X}\rho_F(p^2)(X/p^2+1)
-\ll_F X/Y+\pi(X).
+E_{>X}(X)\le X/L+O_{g,L}(1).
 \]
-由 Chebyshev 上界 $\vartheta(X)\ll X$，将素数分成 $p\le\sqrt X$ 与 $p>\sqrt X$ 两组，得 $\pi(X)\ll X/\log X$。所以这一段筛尾可初等控制。真正困难的是更大的素数平方；前一专题的平方因子界本身不能消除这部分。本书在这里调用 Granville 第992页定理1的完整条件密度结论，而不把上述有限筛论证冒充其全部证明。由于 $B'=1$ 且无重根，定理的局部因子正是所述 $\rho_F(p^2)$，故得到命题中的极限及正性。
+先令 $X\to\infty$ 再令 $L\to\infty$，得到所求零密度结论；绝不能在固定的 ABC 常数下随意令 $L$ 随 $X$ 增长。
+
+对一般 $f$，由 Gauss 引理写为非零整数内容与有限个不同本原不可约整系数因子的乘积。对充分大的 $X$，任何 $p>X$ 均不整除内容或任意两个因子的非零结果式。由引理~\abcauxref{resultant-bound}，这样的素数至多整除一个因子，故 $p^2\mid f(n)$ 时必有某个不可约因子的值被 $p^2$ 整除。对有限个因子使用刚才的结论并取并集，即得一般情形。
+\end{proof}
+这是一元情形的平移积证明，与 Granville \cite{granville1998} 第1001页式(4)和定理8证明的关键思想一致；原文先讨论齐次型，本书利用更强的一元指数直接分块。未在此证明任意二维矩形上的筛尾估计。
+
+\begin{proof}[平方自由密度的证明]
+令 $A(X)$ 统计真正平方自由的非零值。固定超过所有坏素数的 $Y$。有限筛给出的 $A_Y(X)$ 与 $A(X)$ 的差不超过中段筛尾、大素数筛尾以及有限个零值。对 $Y<p\le X$，由简单根计数，
+\[
+\sum_{Y<p\le X}\rho_f(p^2)(X/p^2+1)
+\ll_f X/Y+\pi(X).
+\]
+由 Chebyshev 界（\topicref{074}），$\pi(X)\ll X/\log X$：将素数分为不超过 $\sqrt X$ 与大于 $\sqrt X$ 两段，后一段每个素数至少贡献 $(\log X)/2$ 的 $\vartheta$ 权重。对 $p>X$，使用定理~\abcauxref{large-square-tail}。因此
+\[
+\limsup_{X\to\infty}
+\left|A(X)/X-\prod_{p\le Y}(1-\rho_f(p^2)/p^2)\right|
+\ll_f 1/Y.
+\]
+令 $Y\to\infty$，并使用已证明的 Euler 乘积正性，即得密度。这里真正依赖 ABC 的是大素数筛尾中的根基下界，而不是有限筛或局部乘积。若次数至多2，大素数候选范围至多为 $O_f(X)$，可直接以根数及 $\pi(O_f(X))=o(X)$ 完成筛尾，故此时无条件成立。
 \end{proof}
 
 \paragraph{局部算例和证明边界。}
-取 $F(T)=T^2+1$，在模4下无根，故 $p=2$ 的局部因子为1；奇素数 $p\equiv1\pmod4$ 时有两个模 $p$ 根且各唯一提升，$p\equiv3\pmod4$ 时无根。因此对应密度为 $\prod_{p\equiv1\ (4)}(1-2/p^2)$。该二次例子本身亦有无条件的筛法证明。反之 $F(T)=4T^2+4$ 的每个整数值都被4整除，局部因子为0，不满足本条。一般高次数情形的无限筛尾属于外部深层输入，仍须独立核查 Granville 论文的完整证明。
+取 $F(T)=T^2+1$，在模4下无根，故 $p=2$ 的局部因子为1；奇素数 $p\equiv1\pmod4$ 时有两个模 $p$ 根且各唯一提升，$p\equiv3\pmod4$ 时无根。因此对应密度为 $\prod_{p\equiv1\ (4)}(1-2/p^2)$。该二次例子本身亦有无条件的筛法证明。反之 $F(T)=4T^2+4$ 的每个整数值都被4整除，局部因子为0，不满足本条。一般高次数情形的无限筛尾已在上文由一元根基界推导；本书仍依赖该根基界的 Belyi 等外部输入，并不声称独立证明 Granville 的二维定理。
+
+\paragraph{固定平方因子与有限差分算法。}
+设 $\deg f=d$，定义前向差分 $\Delta f(n)=f(n+1)-f(n)$。整数值的固定因子满足
+\[
+B=\gcd(f(0),f(1),\ldots,f(d))>0
+\]
+（取正最大公因子，零值不影响）。事实上 Newton 展开 $f(n)=\sum_{j=0}^d\Delta^jf(0)\binom nj$ 对全部整数 $n$ 成立，而各差分是这些初始值的整数线性组合，$\binom nj$ 对负整数也为整数。故初始值的最大公因子整除全部值，反向显然。原文中的 $B'$ 可明确写成 $B/\rad(B)$。若 $q_p=v_p(B')$，则 $p^2\mid f(n)/B'$ 等价于 $p^{2+q_p}\mid f(n)$；局部密度因子相应改为 $1-\rho_f(p^{2+q_p})/p^{2+q_p}$。每个因子为正，因为 $v_p(B/B')$ 至多为1，且固定因子的赋值最小值由某个整数值达到。除有限个整除 $B'$ 的素数外，筛尾完全不变，因此上述证明也覆盖原文第992页定理1的固定因子版本。例 $f=T(T-1)(T-2)(T-3)$ 的固定因子为24，$B'=4$；尽管 $f(n)$ 本身没有平方自由值，归一化的值可以具有正密度。
 
 \entry{051}{代数无理数的 Roth 型逼近}
 \topicclass{条件推论}
@@ -4159,7 +4258,7 @@ A_Y(X)-E_Y(X)-O_F(1)\le A(X)\le A_Y(X).
 \paragraph{历史背景与 Liouville 型初等界。}
 Roth \cite{roth1955} 于1955年无条件证明代数无理数的有理逼近指数不能超过2。本条展示 ABC 经二元型判据通向同一数量级的条件证明。先令 $f\in\mathbb Z[T]$ 为 $\alpha$ 的本原不可约最小多项式，次数为 $d\ge2$，令 $F(X,Y)=Y^df(X/Y)$。由于特征零下不可约多项式可分，$F$ 无重因子；又因 $\alpha$ 无理且 $f$ 不可约，$F(x,y)\ne0$ 对 $y>0$ 的整数对恒成立。
 
-\paragraph{实位置的辅助估计。}
+\abclemma{real-approximation}{实位置的初等逼近估计。}
 在 $|x/y-\alpha|\le1$ 时，定义 $A_\alpha=\max_{|t-\alpha|\le1}|f'(t)|>0$。由实均值定理及 $f(\alpha)=0$，
 \[
 1\le|F(x,y)|=y^d|f(x/y)|
@@ -4212,6 +4311,17 @@ H_0\le(M_0/C_{F,\varepsilon_0})^{2/(d-2)}.
 
 \paragraph{与逼近的关系。}
 对于 $F(X,Y)=X^3-2Y^3$，方程 $|F(x,y)|=1$ 给出 $x/y$ 对 $\sqrt[3]2$ 的极好逼近（当 $y>0$ 且接近该根时）。由因式分解和均值估计可以看出其误差与 $y^{-3}$ 同阶，故与 Roth 型下界相冲突于充分大高度。二元型根基方法直接控制全体本原坐标，无须逐根区分实与复数零点。Thue 方程有限性已有无条件理论；本条所给常数若无有效 ABC 输入则未必可以数值计算。
+
+\abctheorem{thue-growth}{Thue 型值的统一条件增长率。}
+对固定无重因子齐次型 $F$，次数 $d\ge3$，由 \topicref{016} 与 $\rad(F)\le|F|$ 得
+\[
+|F(x,y)|\gg_{F,\varepsilon} M^{d-2-\varepsilon}
+\]
+对本原坐标且非零值成立。故若给定 $0\le\beta<d-2$ 和 $A>0$，满足 $0<|F(x,y)|\le AM^\beta$ 的本原整数对有限：取 $\varepsilon=(d-2-\beta)/2$，比较两界即得 $M^\varepsilon\ll A$。这里不需要不可约性；无重因子已足够。对于非本原坐标，写 $(x,y)=q(x_0,y_0)$，则
+\[
+q^{d-\beta}|F(x_0,y_0)|\le A M_0^\beta.
+\]
+先由 $q\ge1$ 得本原坐标高度有界，再由 $d-\beta>0$ 及非零整值控制 $q$。因此全部整数对亦有限。常数是否有效仍取决于输入的 ABC 常数。
 
 \entry{084}{实与有限素数处的同步逼近}
 \topicclass{条件推论}
@@ -4267,6 +4377,14 @@ M^{-2-\varepsilon}.
 
 \paragraph{例子与适用范围。}
 以 $f(T)=T^3-2$ 为例，其模5在 $T=3$ 处为零，导数 $3T^2$ 在该处不为零，故由 Hensel 引理存在 $\alpha_5\in\mathbb Z_5$ 且 $\alpha_5\equiv3\pmod5$。取 $t=3/2$ 则不满足这一特定模5近似；取 $t=8/1$ 虽满足模5近似却不满足所设实距离条件。这表明同步逼近要求两个位置同时受控。可选 $t=4/3$，它模5为3且距 $\sqrt[3]2$ 小于1，因此两处条件均满足。$S=\varnothing$ 时退化为实逼近。Ridout \cite{ridout1958} 已建立无条件的 $p$ 进 Roth 推广；这里仅展示由 ABC 得出的同一多项式、整局部根条件下的有限位置估计，不声称已替代一般子空间定理。
+
+\paragraph{不同局部根的联合归约。}
+同一最小多项式不是此方法的必要条件。取固定无重根整系数多项式 $g$，次数 $d\ge3$，它可以是若干不同本原不可约多项式的乘积。选择其一个实根 $\beta_\infty$，以及在有限素数集合 $S$ 上分别选择其整 $p$ 进根 $\beta_p$，这些根不必来自同一个不可约因子。对本原 $t=x/y$，要求 $g(t)\ne0$ 及所选位置的距离均不超过1。则上一证明逐字适用于 $N=y^dg(t)$：实均值定理和有限位置的整系数 Lipschitz 估计只要求各处的目标确实是 $g$ 的根。故
+\[
+|t-\beta_\infty|\prod_{p\in S}|t-\beta_p|_p
+\gg_{g,S,\varepsilon} M^{-2-\varepsilon}.
+\]
+若只给出一组固定代数目标，可把其不同最小多项式各取一次相乘；若次数不足3，可添加不重复的线性因子，但必须排除其有限个有理零点。此归约仍限定有理逼近点、整 $p$ 进目标及固定有限位置集，不声称替代所有形式的 Ridout 定理或子空间定理。
 
 \entry{085}{高次数二元型的完全幂值}
 \topicclass{条件推论}
