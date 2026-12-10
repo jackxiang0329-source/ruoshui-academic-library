@@ -340,3 +340,14 @@ bash build.sh --compile-only
 远端回读主稿与便携正文一致，100专题、112辅助结论编号保持，180处专题引用及53处辅助引用目标存在；书目未修改。主稿213912个UTF-16代码单元、65822个Han脚本字符，非正文净字数。隔离环境git ls-remote仍无法解析github.com，完整联编未完成；上轮构建48543351231失败，本轮最新状态未取得。原始文献全文、全书PDF与独立专家复核仍待完成。
 
 提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/7624109a724d1a8400e28c49860d64818ae6c666)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/47ff9d007e19109c40b94d9b52ba8f7154368ef0)、[交叉断言](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/a082026c471587bd865dbc0c2a961795d2a8ae65)、[余数回归](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/8ce31ea4c8e89980ea78689e7bc3759f02a095df)。
+
+
+## 出版级综合验收第9批：Frey完整导子及几何约化类型
+
+取得Diamond–Kramer 1995正式原文可读文本（MRL 2, 299–304，第300页引理2及第301–302页引理3；DOI 10.4310/MRL.1995.v2.n3.a6），原PDF截图请求失败，不记为视觉核验；Dieulefait–Soto arXiv:1811.05957v2第14页图像复核了归一化导子表。原曲线先经不改变同构类的交换根与平移归一化成B偶、A奇，再区分A模4；A≡−1时直接调用原文局部分类，A≡1时用−1二次扭曲、上编号断点和Swan导子计算（e=1另用Tate早期分支）。对扭曲的e=3,4分支，用Tate三次辅助式排除Ogg分支数可能重合的星型例外。获得所有本原参数的导子及几何Kodaira类型；并未重证原文全部局部分类及Tate算法，也不计算未知Tamagawa数。
+
+实际在JavaScript中枚举1965组有序正整数参数c≤80，得到类型分布：III 971、I1* 248、I0* 248、III* 122、I2* 122、I0 71、I4* 71、I2 32、I6* 32、I4 24、I8* 24。全部通过极小判别式赋值和Ogg公式的一致性核算。原867组未判定者现有闭式几何类型和导子，Tamagawa数仍保留None；原1098组早期分支由新增断言保留，实际完整Python和PARI运行未完成。本轮数字为依据定理计算的结果，不是独立PARI验证。PARI校验器对全部几何类型和导子硬比较，仅在先前Tamagawa未知时允许由GP补齐；未知值不得当成已验证数据。
+
+039正文更新算例(1,8,9)的2处I2*、全局导子48，原粗界收紧为R/2≤N≤16R。新增原始文献1项，书目合计61；审计脚本书目计数同步修改。远端回读确认主稿、便携正文及书目一致，100专题、112辅助编号不变，61书目键均引用，无未知引用，180处专题及53处辅助引用目标存在。主稿215762个UTF-16代码单元、66470个Han脚本字符。工作流48545489560状态completed/failure；未生成新版全书PDF，独立专家终审尚未完成。
+
+提交：[数学正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/a0eade223ac74e7ed6c5e963ba5b285d56e166c0)、[书目](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/cf9daacfe0e52cf14e74f01795a6dfac71b9761a)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/65cb00a1164b57830812ceec8e2322d7c4481976)、[局部公式](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/eb3dbbf81886e390b5dc9799b3ec7fa848332de5)、[PARI交叉核验](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/f1f95bf104e5f24741b58979220075a53d486f0a)、[书目门禁](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/61cb260ea6d6f71dbfd3fa3c7c975e9f0a408fb0)。
