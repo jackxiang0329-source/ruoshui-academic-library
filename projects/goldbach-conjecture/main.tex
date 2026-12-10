@@ -261,6 +261,10 @@ Montgomery--Vaughan 的幂次节省使用比普通小模数估计更深的短区
 \paragraph{导子限制与例外主项的符号。}
 广义奇异级数与经典级数之比可写为有限个带特征局部平均的乘积。不同导子指数可能令局部和完全消失，而相同导子的实特征在整除条件下产生确定的符号。这些结论是有限算术的结果，并不依赖关于素数分布的猜想。特别是例外实零点的二次贡献可能与主项相减，剩余间隙仅与零点到1的距离乘以对数同阶。若不将解析余项与这个实际间隙比较，即使相对误差趋于零，也不足以得到严格正性。综述 \cite{bg2026} 第6.2节及第8节分别讨论导子限制与可能的例外零点；本书给出局部因子和符号的独立归约，保留其显式公式与统一零点估计作为外引输入。对异常整数的整除计数另行处理，不把有限个导子误认为有限个异常整数。
 
+
+\paragraph{局部精确公式与全局一致性。}
+素数幂 Jacobi 和通过加法 Fourier 反演可以归结为乘积特征的 Gauss 和，从而把局部导子条件与整数的素数幂整除条件联系起来。Ostergaard、Pigno 与 Pinner 的2017年论文第229页定理1.1 \cite{opp2017} 给出更一般的精确相位公式。本书只在明确的本原性条件下独立重构二元情形的模长，并将其用于相对支配。不同论文对特征共轭及 Fourier 相位的约定须逐项核对，不可仅凭相似符号互换导子。对随参数变化的导子，截断尺度应与最小公倍数比较，而不能继续沿用固定导子的隐常数。另一方面，离散零点幂权的卷积向连续 Beta 积分的转化还需要端点和导数估计；虚部或零点数量增长时必须保留这些参数的损失。上述工作旨在补足可独立复核的算术与积分环节，不以这些局部结论替代完整的零点密度和显式公式证明。
+
 \par\hfill 三千弱水杂谈
 \par\hfill 2026年12月10日
 
@@ -2054,6 +2058,77 @@ Euler 积分给出 $B(1-d,1-d)=\int_0^1[u(1-u)]^{-d}du\ge1$。令 $v=-\log(u(1-u
 对固定 $r$，条件等价于 $r/(r,C)\mid N$，故计数为 $\lfloor X(r,C)/r\rfloor\le CX/Y$。对集合取并集上界。若只取偶数，计数不增加。
 \end{proof}
 \noindent 综述 \cite{bg2026} 式(6.5)--(6.6) 的导子稀疏性定理还需独立控制不满足整除条件的广义级数及乘积特征的导子；这里仅给出从整除条件到异常数的有限计数，不将该深层定理视为本书已经重证。
+
+
+
+\gblemma{prime-power-jacobi}{素数幂 Jacobi 和的精确模长}
+设 $q=p^a$，$\chi_1,\chi_2$ 均为模 $q$ 的本原特征，$\psi=\chi_1\chi_2$ 的导子为 $p^b$（$b=0$ 表示平凡特征）。记
+\[
+J_N=\sum_{x\bmod q}\chi_1(x)\chi_2(N-x),
+\]
+特征均在非单位处取零。若 $b\ge1$，则
+\[
+|J_N|=\begin{cases}
+p^{a-b/2},&v_p(N)=a-b,\\
+0,&v_p(N)\ne a-b.
+\end{cases}
+\]
+若 $b=0$，则 $J_N=\chi_2(-1)c_q(N)$。
+\begin{proof}
+对 $J_N$ 作有限加法 Fourier 反演，由引理~\gbauxref{primitive-gauss}，
+\[
+J_N=\frac{\tau(\chi_1)\tau(\chi_2)}q
+\sum_{u\bmod q,\ (u,q)=1}\overline{\psi(u)}e(-uN/q).
+\]
+若 $b\ge1$，按 $u$ 模 $p^b$ 分组。每个单位类的提升所产生的几何级数在 $p^{a-b}\nmid N$ 时为零；否则和等于 $p^{a-b}$ 乘模 $p^b$ 的本原 Gauss 和，其频率为 $-N/p^{a-b}$。该和在频率非互素时消失，互素时模长为 $p^{b/2}$。前面的两 Gauss 因子之积除以 $q$ 模长为1，故得到第一式。若 $b=0$，内和为 $c_q(N)$；此时 $\chi_2=\overline{\chi_1}$，利用 $\overline{\tau(\chi_1)}=\chi_1(-1)\tau(\overline{\chi_1})$ 及 $|\tau(\chi_1)|^2=q$ 即得第二式。$N=0$ 时将其赋值 $v_p(0)=+\infty$。
+\end{proof}
+\noindent 参见 Ostergaard--Pigno--Pinner \cite{opp2017} 第229页定理1.1，特别是 $k=2$ 的模长和导子条件。这里的两特征均本原，独立 Fourier 证明也覆盖乘积导子指数为0或1的边界，不声称重证原文的全部相位公式。
+
+\gbtheorem{product-conductor-relative}{乘积特征导子的相对支配}
+采用定理~\gbauxref{twisted-local-factorization} 的直接卷积约定，记 $\psi=\chi_1\chi_2$ 为模 $L$ 的乘积特征，$D$ 为其本原导子。对每个固定 $0<\epsilon<1/2$，
+\[
+|\mathfrak S(\chi_1,\chi_2;N)|
+\ll_\epsilon \mathfrak S(N)D^{-1/2+\epsilon}.
+\]
+\begin{proof}
+若某个 $p^a\Vert L$、$a\ge2$ 上两导子指数不同，整个级数由引理~\gbauxref{conductor-local-vanishing} 消失。其余非零情形，设 $p^b\Vert D$、$b\ge1$。若两局部特征均本原模 $p^a$，由引理~\gbauxref{prime-power-jacobi} 及 $|W_p(N)|=p^{a-1}(p-1)$ 或 $p^{a-1}(p-2)$，得到 $|A_p(N)|\le 3p^{-b/2}$，其中 $p=2$ 时用 $N$ 偶，分母为 $2^{a-1}$。若 $a=1$ 且一方平凡，$p$ 必为奇素数，由混合项局部公式 $|A_p(N)|\le 1/(p-2)\le 3p^{-1/2}$。对 $p\nmid D$ 使用 $|A_p(N)|\le1$。故乘积不超过 $3^{\omega(D)}D^{-1/2}$，其中 $\omega$ 为不同素因子数。对 $p$ 足够大有 $3\le p^\epsilon$，有限小素数的额外因子吸入常数，得到所述一致相对界。这里没有假定导子固定。
+\end{proof}
+\noindent 综述 \cite{bg2026} 第6.2节式(6.3)--(6.6) 使用其自身的 Gauss 和与特征约定，并在导子限制中写出带共轭的乘积。本文的 $D$ 是明确由直接卷积 $\chi_1(x)\chi_2(N-x)$ 定义的乘积导子，不能未经逐项转换就与原文导子等同。本式仅为相对上界，不是该文式(6.5) 的绝对小量定理。
+
+\gbtheorem{twisted-tail-uniform}{广义级数按导子尺度的统一截断尾界}
+沿用引理~\gbauxref{twisted-local-finite} 的 $b_q(N)$。对 $Q\ge L$ 及 $0<\epsilon<1$，
+\[
+\sum_{q>Q,\ L\mid q}|b_q(N)|
+\ll_\epsilon \mathfrak S(N)\tau(N)(Q/L)^{-1+\epsilon}.
+\]
+\begin{proof}
+由定理~\gbauxref{generalized-series-domination} 的支集论证，非零项只能在 $q=Lt$、$t$ 平方自由且 $(L,t)=1$ 处出现。对这样的 $t$，有限模数计数的中国剩余定理给出
+$K_{Lt}(N)=K_L(N)\prod_{p\mid t}(1+c_p(N)/(p-1)^2)$。
+由引理~\gbauxref{twisted-local-finite}，左边等于 $\sum_{d\mid t}b_{Ld}(N)$，且 $b_L=K_L$；在有限除数偏序上反演即得
+\[
+b_{Lt}(N)=b_L(N)\frac{\mu(t)^2c_t(N)}{\varphi(t)^2}.
+\]
+由有限带权计数的绝对值上界，$|b_L|\le\prod_{p\mid L}F_p(N)$。正偶数的遗漏局部乘积至少 $C_2>0$（每个奇素数因子不小于其基础因子，模2因子为2），故 $|b_L|\le C_2^{-1}\mathfrak S(N)$。对 $t>Q/L$ 使用定理~\gbauxref{ramanujan-divisor-tail}，得到结论。隐常数不依赖 $L$；但若 $Q/L$ 不增长，不能据此宣称尾项很小，尤其 $Q<L$ 时没有截入任何项。
+\end{proof}
+
+\gblemma{discrete-beta-error}{离散复幂卷积到连续 Beta 模型的误差}
+设整数 $N\ge4$，固定 $0<\sigma\le1$，复参数 $z,w$ 满足 $\sigma\le a=\Re z\le1$、$\sigma\le b=\Re w\le1$。则
+\[
+\begin{aligned}
+&\left|\sum_{n=1}^{N-1}n^{z-1}(N-n)^{w-1}
+ -N^{z+w-1}B(z,w)\right|\\
+&\quad\ll_\sigma(1+|z|+|w|)(1+\log N)
+ (N^{a-1}+N^{b-1}).
+\end{aligned}
+\]
+\begin{proof}
+令 $f(t)=t^{z-1}(N-t)^{w-1}$，实变量幂使用实对数。由引理~\gbauxref{beta-zero-integral}，连续项为 $\int_0^N f(t)dt$。两端长度1的积分分别为 $O_\sigma(N^{b-1})$、$O_\sigma(N^{a-1})$，因为 $a,b\ge\sigma>0$；孤立末项 $f(N-1)$ 也满足相同类型界。对每个 $1\le n\le N-2$，基本微积分给出 $|f(n)-\int_n^{n+1}f(t)dt|\le\int_n^{n+1}|f'(t)|dt$。在 $[1,N/2]$ 上，
+\[
+|f'(t)|\ll |z-1|N^{b-1}t^{a-2}
+ +|w-1|N^{b-2}t^{a-1}.
+\]
+因 $a\le1$，第一项积分至多 $O(|z-1|N^{b-1}\log N)$；第二项利用 $a\ge\sigma$ 为 $O_\sigma(|w-1|N^{a+b-2})$，且 $N^{a+b-2}\le N^{b-1}$。另一半区间交换 $a,b$ 与 $z,w$。合并全部误差即得。若 $z,w$ 的虚部受固定常数限制，则该界至多为对数级；若高度增长，必须保留参数因子。这只是单个离散幂权卷积的误差，不是完整显式公式中所有零点和的截断误差。
+\end{proof}
 
 
 \entry{064}{截断表示数的一阶矩}
