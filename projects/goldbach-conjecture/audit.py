@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==36, "辅助编号异常")
+    require(len(aux)==len(set(aux))==44, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -104,7 +104,22 @@ def logical_audit(tex, ids):
         require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第三轮辅助依赖 {node}")
     print("第三轮9个辅助结论的前置支持登记通过（非形式化证明）")
 
-    print("17个双向判据及14个条件输入登记通过；36个辅助编号通过")
+    fourth_support={
+        "buchstab-exact":[],
+        "chen-local-product":[],
+        "chen-product-uniform":["chen-local-product","local-normalization"],
+        "linear-sieve-initial":[],
+        "linear-sieve-budget":["linear-sieve-initial"],
+        "noncoprime-ap-exact":[],
+        "bv-weighted-remainder":["noncoprime-ap-exact"],
+        "exceptional-modulus-split":[],
+    }
+    for node,deps in fourth_support.items():
+        require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第四轮辅助依赖 {node}")
+    print("第四轮8个辅助结论的前置支持登记通过（非形式化证明）")
+
+
+    print("17个双向判据及14个条件输入登记通过；44个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -119,7 +134,7 @@ def source_audit():
     classes = re.findall(r"(?m)^\\topicclass\{([^}]+)\}", tex)
     require(len(classes) == len(ids), "逻辑分类数量不符")
     keys = re.findall(r"(?m)^@\w+\{([^,]+),", bib)
-    require(len(keys) == len(set(keys)) == 17, "书目数量或重复异常")
+    require(len(keys) == len(set(keys)) == 19, "书目数量或重复异常")
     require(all(k.strip() in keys for c in re.findall(r"\\cite\{([^}]+)\}", tex)
                 for k in c.split(",")), "失效引文")
     require(all(i in ids for i in re.findall(r"\\topicref\{(\d{3})\}", tex)), "失效专题引用")
@@ -494,6 +509,54 @@ def review3_audit():
             shifts+=1
     print(f"第三轮严审：奇偶除数数据{parity}，加权下界{weighted}，三因子{triples}，例外选择{shifts}")
 
+def review4_audit():
+    from fractions import Fraction as F
+    ps=[p for p in range(2,31) if trial(p)]
+    A=list(range(1,201))
+    def sift(A,P):
+        return sum(gcd(m,P)==1 for m in A)
+    buchstab=0
+    for z in range(2,21):
+        for y in range(z,31):
+            pz=prod(p for p in ps if p<z)
+            py=prod(p for p in ps if p<y)
+            rhs=sift(A,pz)-sum(sift([m for m in A if m%p==0],prod(q for q in ps if q<p)) for p in ps if z<=p<y)
+            require(sift(A,py)==rhs,"Buchstab 严格端点")
+            buchstab+=1
+    product_checks=0
+    for N in range(4,202,2):
+        for z in range(2,31):
+            primes=[p for p in ps if p<=z]
+            lhs=prod((F(1) if N%p==0 else F(p-2,p-1) for p in primes),start=F(1))
+            rhs=2*prod((F(p-1,p) for p in primes),start=F(1))*prod((1-F(1,(p-1)**2) for p in primes if p>2),start=F(1))*prod((F(p-1,p-2) for p in primes if p>2 and N%p==0),start=F(1))
+            require(lhs==rhs,"一维局部乘积")
+            product_checks+=1
+    noncoprime=0
+    for N in range(4,202,2):
+        for d in range(2,101):
+            h=gcd(d,N)
+            if h==1:continue
+            actual=[p for p in range(2,N-1) if trial(p) and (p-N)%d==0]
+            expected=[h] if trial(h) and h<=N-2 and (h-N)%d==0 else []
+            require(actual==expected,"非互素剩余类")
+            noncoprime+=1
+    from itertools import permutations
+    split=0
+    P0=2*3*5*7*11
+    for t in range(1,5):
+        for seq in permutations((2,3,5,7),t):
+            for limit in (10,30,100,200):
+                C=list(range(1,limit+1))
+                m=1; P=P0; rhs=0
+                for j,p in enumerate(seq):
+                    P//=p
+                    rhs+=(-1)**j*sift([n for n in C if n%m==0],P)
+                    m*=p
+                rhs+=(-1)**t*sift([n for n in C if n%m==0],P)
+                require(sift(C,P0)==rhs,"例外模数交错筛")
+                split+=1
+    print(f"第四轮严审：Buchstab {buchstab}，一维乘积 {product_checks}，非互素类 {noncoprime}，交错筛 {split}")
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?m)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined).*$", s)
@@ -544,5 +607,6 @@ if __name__ == "__main__":
         review_audit()
         review2_audit()
         review3_audit()
+        review4_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")

@@ -217,6 +217,12 @@ Pintz 在2018年的预印本 \cite{pintz2018} 第2页定理1给出指数 $0.72$ 
 
 本书的数学论证不以引用次数或辅助结论数量衡量，而以每条推导是否具有明确前提、正确范围及可独立核对的证明为准。一个原始文献中的定理可以作为外部输入；一个从该定理得到的归约则应当完整写出。对尚无全文或未复核的条件性成果，只记录已可核对的命题信息，不将其混入无条件证明链条。
 
+
+\paragraph{筛深度、分布水平与有效性的区别。}
+一维筛的下界函数在最初的区间内恒为零，只有当分布水平相对于筛深度足够大时，才可能取得严格正的主项。这一现象不仅是计算常数的问题，更揭示出筛法与素数分布之间的结构限制。Bombieri--Vinogradov 定理允许在一批模数上控制算术级数余项，却不能无条件把分布水平提高到任意接近整数本身的尺度。应用这个定理时，应明确总量是素数个数还是对数权重、剩余类是否互素、模数范围是否包含额外筛因子，以及所有误差项是否真正落入同一个定理的适用范围。第六章的筛函数、局部乘积与余项归约分别处理这些问题。
+
+显式陈氏定理的研究进一步说明，有效常数、无效常数与明确给出的数值阈值之间存在重要区别。倘若证明依赖某个可能存在的实零点而不能计算相关常数，即使知道结论在充分大的范围内成立，也未必能够将这一范围与有限计算闭合。2025年显式陈氏定理的作者将例外模数的大小分成两类，采用不同的算术级数估计和容斥办法 \cite{bjs2025}。本书据此安排了可独立证明的有限恒等式，同时将真正需要外引的解析估计清楚标出，不以一个形式容斥式替代例外零点的完整处理。
+
 \par\hfill 三千弱水杂谈
 \par\hfill 2026年12月10日
 
@@ -995,6 +1001,18 @@ Bordignon、Johnston 与 Starichkova \cite{bjs2025} 在 arXiv:2207.09452v6 第2�
 \]
 证明：对每个 $m$，$\sum_{d\mid(m,P(z))}\mu(d)$ 等于互素指标，有限求和交换即得。全容斥虽精确，但项数随不同素因子数指数增长；把精确式截断后必须另证上下界，不能随意丢掉余项。
 
+
+\gblemma{buchstab-exact}{Buchstab 恒等式及端点约定}
+对有限正整数集合 $\mathcal A$，定义 $\mathcal A_d=\{m\in\mathcal A:d\mid m\}$。本引理专用严格筛界 $P_{<}(z)=\prod_{p<z}p$，令 $S_{<}(\mathcal A,z)$ 为与该乘积互素的元素数。若 $2\le z\le y$，则
+\[
+S_{<}(\mathcal A,y)=S_{<}(\mathcal A,z)
+-\sum_{z\le p<y}S_{<}(\mathcal A_p,p),
+\]
+其中和式只取素数。
+\begin{proof}
+在较浅的筛后集合中，未通过较深筛的每个整数恰有一个最小素因子 $p\in[z,y)$。它属于 $\mathcal A_p$ 且不被任何小于 $p$ 的素数整除，故被右边相应的项恰计一次。反之，任一该项中的整数确实通过深度 $z$ 的筛而不通过深度 $y$ 的筛。各项互斥，得到恒等式，整数1也正确保留。对于本书通常采用的 $P(z)=\prod_{p\le z}p$，只需相应改用 $z<p\le y$ 并在每个分项内筛掉严格小于 $p$ 的素数；不能在分项中把 $p$ 本身筛去。
+\end{proof}
+
 \entry{055}{区间上的双线性筛局部余项}
 \topicclass{无条件结论 · 同余计数}
 对平方自由 $d$，令 $\rho_N(d)$ 为 $d\mid x(N-x)$ 的剩余类数。中国剩余定理给出
@@ -1008,6 +1026,39 @@ Bordignon、Johnston 与 Starichkova \cite{bjs2025} 在 arXiv:2207.09452v6 第2�
 =\frac{L\rho_N(d)}d+O(\rho_N(d)).
 \]
 这里 $\rho_N(d)\le2^{\omega(d)}$。对固定模数有精确均匀余项，但对大量模数求和仍须控制累计误差。
+
+
+\gblemma{chen-local-product}{一维候选筛的局部密度与乘积}
+固定偶数 $N$，定义平方自由数上的乘性函数 $g_N(1)=1$，且
+\[
+g_N(p)=
+\begin{cases}
+0,&p\mid N,\\
+1/(p-1),&p\nmid N.
+\end{cases}
+\]
+若 $z\ge2$，令 $V_N(z)=\prod_{p\le z}(1-g_N(p))$。则
+\[
+\begin{aligned}
+V_N(z)={}&2\prod_{p\le z}(1-1/p)\\
+&\cdot\prod_{2<p\le z}\left(1-\frac1{(p-1)^2}\right)
+\prod_{\substack{2<p\le z\\p\mid N}}\frac{p-1}{p-2}.
+\end{aligned}
+\]
+\begin{proof}
+在模 $p$ 的非零剩余类中，补数 $N-a$ 被 $p$ 整除当且仅当 $a\equiv N$。若 $p\mid N$，这一类不允许；否则恰有一个允许类，给出 $g_N(p)$。在互素模数间由中国剩余定理相乘。对 $p=2$，因 $N$ 偶，局部因子为1，除以 $1-1/2$ 得2。对奇素数 $p\nmid N$，比值 $(1-1/(p-1))/(1-1/p)$ 为 $1-(p-1)^{-2}$；当 $p\mid N$，比值为 $p/(p-1)$，即前一因子再乘 $(p-1)/(p-2)$。这些有限等式相乘即得结论。
+\end{proof}
+\noindent 此处密度针对真实素数候选的算术级数主项，而不是专题\topicref{055} 中全部整数上的双线性密度 $\rho_N(p)/p$。二者不可混用。
+
+\gbtheorem{chen-product-uniform}{一维筛乘积的参数一致渐近}
+对固定实数 $\alpha>0$，当偶数 $N$ 趋于无穷、$z=N^\alpha$ 时，
+\[
+V_N(z)=\frac{e^{-\gamma}\mathfrak S(N)}{\log z}(1+o(1)).
+\]
+\begin{proof}
+由引理~\gbauxref{chen-local-product}，使用 Mertens 素数乘积定理 $\prod_{p\le z}(1-1/p)\sim e^{-\gamma}/\log z$（经典外引，参见 \cite{iwakow2004}）。奇素数基础乘积的尾部对数绝对值为 $O(1/z)$，因为 $-\log(1-(p-1)^{-2})\ll p^{-2}$ 且可用所有整数尾和控制。对整除 $N$ 且大于 $z$ 的素数，个数不超过 $\log N/\log z$，每个修正因子的对数 $\log((p-1)/(p-2))\ll1/z$（$z\ge3$）。故被遗漏的修正因子乘积的对数绝对值为 $O(\log N/(z\log z))$。在 $z=N^\alpha$ 的条件下两种尾项均趋于0，且误差界不依赖 $N$ 的具体因子分解。最后由专题\topicref{023} 的定义得到所述式。
+\end{proof}
+\noindent 渐近只控制局部模型。真实筛后计数还需要相应的筛函数及余项；不能从 $V_N(z)>0$ 直接推出有素数表示。
 
 \entry{056}{筛深度与至多两个素因子}
 \topicclass{无条件结论 · 几乎素数}
@@ -1107,6 +1158,36 @@ r(N)\le \frac{N-3}{\mathcal H}
 \end{proof}
 \noindent 这是一条无条件有限上界。即使进一步获得理想数量级的上界，也不意味着表示数正；下界筛及奇偶问题仍须独立解决。Selberg 筛的系统背景见 \cite{friiwa2010}。
 
+
+\gblemma{linear-sieve-initial}{线性筛函数的初始区间解}
+设 $F,f$ 是线性筛的上、下界函数，$\gamma$ 为 Euler 常数。采用 \cite{bjs2025}（arXiv:2207.09452v6，第5页式(8)）的延迟微分方程及初值：
+\[
+\begin{gathered}
+sF(s)=2e^\gamma,\quad f(s)=0\quad(0<s\le2),\\
+(sF(s))'=f(s-1),\qquad (sf(s))'=F(s-1)
+\quad(s>2).
+\end{gathered}
+\]
+则 $F(s)=2e^\gamma/s$ 对 $0<s\le3$ 成立，而
+\[
+f(s)=\frac{2e^\gamma}{s}\log(s-1)\quad(2\le s\le4).
+\]
+\begin{proof}
+对 $2<s\le3$，有 $s-1\le2$，故 $(sF(s))'=0$，从初值在2处的连续性得到第一式的延长。对 $2<s\le4$，$1<s-1\le3$，故 $(sf(s))'=2e^\gamma/(s-1)$；从 $2f(2)=0$ 积分至 $s$，即得第二式。特别地，$f(s)>0$ 对 $2<s\le4$ 成立，但初始区间 $s\le2$ 的下界函数恒为0。
+\end{proof}
+
+\gbtheorem{linear-sieve-budget}{显式线性筛的可用余项条件（外引归约）}
+采用严格筛界 $p<z$。在 \cite{bjs2025} 第4--5页定理6的共同乘性密度特例中，令有限非负权重总量为 $M$，$|\mathcal A_d|=Mg(d)+r(d)$，且 $0\le g(p)<1$。设有限小素数集的乘积为 $K$，并已验证该定理式(4)的维数一乘积条件：排除这些素数后，对所有 $1<u<z$ 有相应的逆局部乘积小于 $(1+\epsilon)\log z/\log u$（$0<\epsilon\le1/74$）。令 $D\ge z^2$、$s=\log D/\log z$、$V=\prod_{p<z}(1-g(p))$。则原文式(6)、(10)、(11)给出
+\[
+S_{<}(\mathcal A,z)>
+\{f(s)-\epsilon C_2(\epsilon)e^2h(s)\}MV
+-\sum_{\substack{d\mid P_{<}(z)\\d<KD}}|r(d)|.
+\]
+此处 $h$、$C_2(\epsilon)$ 采用原文式(7)及表1，而非本书的孪生素数常数 $C_2$。例如原表 $\epsilon=1/1000$ 时 $C_2(\epsilon)=114$。若已证右端严格为正，才得到筛后集合非空。上界的原文式(5)要求 $D\ge z$，且误差项的符号与下界不同。
+\begin{proof}
+直接将定理6的一般权重密度 $g_n$ 特化为共同函数 $g$，此时式(11)使 $X_{\mathcal A}=MV$，其余条件及余项支集全部保留。本书未重证该外引线性筛定理；上述为使用条件的逐项归约。特别地，筛余项需要控制至 $KD$，而不只是 $D$；若 $K$ 随参数增长，必须纳入模数预算。
+\end{proof}
+
 \entry{059}{几乎素数中的 Liouville 奇偶分离}
 \topicclass{无条件结论 · 奇偶障碍}
 设 $\lambda(m)=(-1)^{\Omega(m)}$。若已知 $m\ge2,\Omega(m)\le2$，则
@@ -1135,7 +1216,7 @@ qrs\le N-2,\quad N-qrs\in\mathbb P
 \#\{m\in\mathcal A_N:d\mid m\}
 =\pi(N-2;d,N\bmod d).
 \]
-若 $d$ 与 $N$ 互素，可将该值形式上分成 $\operatorname{li}(N-2)/\varphi(d)$ 与余项；此分解是定义余项，不给出大小。若 $(d,N)>1$，素数必须整除 $d$，该情形另行处理。由此可见，筛法的实际强度依赖大量算术级数中素数计数的统一控制。
+若 $d$ 与 $N$ 互素，可将该值形式上分成 $\operatorname{li}(N-2)/\varphi(d)$ 与余项；此分解是定义余项，不给出大小。若 $(d,N)>1$，可能的唯一素数为 $(d,N)$，尚须检验同余及范围；下文给出精确分类。由此可见，筛法的实际强度依赖大量算术级数中素数计数的统一控制。
 
 
 \gblemma{ap-character-variance}{算术级数余项的特征正交恒等式}
@@ -1155,6 +1236,44 @@ A_q^*=\sum_{(n,q)=1}a_n,
 有限阿贝尔群 $(\mathbb Z/q\mathbb Z)^\times$ 的特征正交性来自：非平凡特征求和在乘任一使其值不为1的群元后保持不变，故和为0；平凡特征和为群阶。该群的特征数等于群阶（分解为循环群即可验证）。因此 $F(\chi)=\sum_r A_q(r)\chi(r)$，有限 Fourier Parseval 给出 $\sum_r|A_q(r)|^2=\varphi(q)^{-1}\sum_\chi|F(\chi)|^2$。减去常数分量，其 Fourier 系数只在主特征处为 $A_q^*$，即得所述式。$q=1$ 时双方均为0。
 \end{proof}
 \noindent 取 $a_n=\Lambda(n)$ 时，中心是实际互素总权重除以 $\varphi(q)$，并非自动等于 $X/\varphi(q)$。后者还需要素数定理及整除 $q$ 的素数幂误差。若对所有模数求和，非本原特征会重复出现；不能直接将只对本原特征的大筛估计套在全部特征上。
+
+
+\gblemma{noncoprime-ap-exact}{非互素剩余类的完全分类}
+设 $(d,N)>1$，$X=N-2$。若素数 $p\le X$ 满足 $p\equiv N\bmod d$，则 $(d,N)=(d,p)$，故 $(d,N)$ 必为素数且 $p=(d,N)$。反过来，若 $h=(d,N)$ 为素数、$h\le X$ 且 $h\equiv N\bmod d$，恰有这一项。
+\begin{proof}
+同余给出两个最大公因数相等；因 $p$ 为素数，其与 $d$ 的最大公因数只能为1或$p$。非互素假设排除前者。反向直接核对。因此 $\pi(X;d,N\bmod d)$ 在非互素情形只可能为0或1，且上述判据完全确定它。对数加权时唯一可能的贡献为 $\log h$。
+\end{proof}
+
+\gbtheorem{bv-weighted-remainder}{Bombieri--Vinogradov 到候选筛余项的归约}
+设 $\mathcal A_N$ 采用权重 $\log p$ 对应 $m=N-p$，$X=N-2\ge3$。记
+\[
+A_d=\sum_{\substack{p\le X\\d\mid N-p}}\log p,
+\qquad r_N(d)=A_d-X/\varphi(d)\quad((d,N)=1).
+\]
+对任意 $A>0$，存在 $B=B(A)>0$，在 $D\le X^{1/2}/(\log X)^B$ 时，
+\[
+\sum_{\substack{d\le D\\(d,N)=1}}|r_N(d)|
+\ll_A X(\log X)^{-A}.
+\]
+\begin{proof}
+使用经典 Bombieri--Vinogradov 定理的固定终点形式（\cite{kedlayaBV} 第17章定理17.1；历史出处 \cite{bombieri1965}）：对每个 $A>0$，存在 $B_0$ 使在上述尺度的模数范围内，$\sum_{d\le D}\max_{(a,d)=1}|\psi(X;d,a)-X/\varphi(d)|\ll_A X(\log X)^{-A}$。由专题\topicref{047} 的素数幂计数论证，$\psi(X;d,a)-\theta(X;d,a)$ 的绝对值一致不超过 $O(\sqrt X\log X)$；求和产生 $O(D\sqrt X\log X)$。取 $B\ge\max(B_0,A+2)$，该项亦为 $O_A(X(\log X)^{-A})$。再对每个互素模数选取剩余类 $N\bmod d$，即得结论。
+\end{proof}
+\noindent 该结论以 $X$ 为主项的尺度；若筛定理采用真实权重总量 $M=\theta(X)$，则必须另外处理中心差 $(X-M)/\varphi(d)$。可以使用素数定理误差，或改为独立给出相应余项估计。非互素模数则使用引理~\gbauxref{noncoprime-ap-exact}，不能直接套用定理。若 $z=X^\alpha$、$K$ 固定，则 $s=\log D/\log z$ 的上限趋于 $1/(2\alpha)$；当 $\alpha=1/2$ 时不能取得正的初始下界函数，即使平均余项足够小也不能据此证明二元猜想。
+
+\gblemma{exceptional-modulus-split}{例外模数的有限筛恢复恒等式}
+设筛素数集含互异素数 $p_1,\ldots,p_t$，令 $k=p_1\cdots p_t$。写 $m_j=p_1\cdots p_j$（$m_0=1$），$P_j=P_0/m_j$，其中 $P_0$ 为原全部筛素数的平方自由乘积。则对有限集合 $\mathcal A$，
+\[
+S(\mathcal A,P_0)=
+\sum_{j=0}^{t-1}(-1)^j S(\mathcal A_{m_j},P_{j+1})
++(-1)^t S(\mathcal A_{m_t},P_t),
+\]
+其中 $S(\mathcal C,P)=\#\{n\in\mathcal C:(n,P)=1\}$。
+\begin{proof}
+对每个 $j<t$，将 $S(\mathcal A_{m_j},P_{j+1})$ 按是否被 $p_{j+1}$ 整除分组，即得
+$S(\mathcal A_{m_j},P_j)=S(\mathcal A_{m_j},P_{j+1})-S(\mathcal A_{m_{j+1}},P_{j+1})$。
+逐项递代至 $t$ 即得交错展开。这里的 $p_i$ 必须互异且均属原筛集；最后一项并未消失，必须另作估计。若实际例外导子不是该形式，不能直接用此式宣称排除其影响。
+\end{proof}
+\noindent 这是一种有限容斥机制的独立演示。原文 \cite{bjs2025} 第3页、第4.2--4.3节及第6节区分小、大例外模数，前者吸收入误差，后者采用改造的容斥展开并估计终端余项。本书并未重构全部显式常数；保留例外零点的可能性，不将 Siegel--Walfisz 的无效常数当作数值可计算的常数。
 
 \chapter{例外集与平均估计}
 \entry{061}{例外集的零值判据}
