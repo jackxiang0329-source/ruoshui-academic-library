@@ -58,15 +58,14 @@ jobs:
           sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-pictures latexmk fonts-noto-cjk poppler-utils 2>&1 | tee projects/riemann-hypothesis-equivalents/build-diagnostics/apt-install.log
       - name: Compile ElegantBook
         working-directory: projects/riemann-hypothesis-equivalents
-        env:
-          TEXINPUTS: '.:../../templates/elegantbook//:'
         shell: bash
         run: |
           set -o pipefail
           mkdir -p build-diagnostics
-          kpsewhich elegantbook.cls | tee build-diagnostics/template-path.log
+          test -f ../../templates/elegantbook/elegantbook.cls
+          sha256sum ../../templates/elegantbook/elegantbook.cls | tee build-diagnostics/template-sha256.log
           xelatex --version | tee build-diagnostics/xelatex-version.log
-          latexmk -xelatex -bibtex- -interaction=nonstopmode -halt-on-error -file-line-error main.tex 2>&1 | tee build-diagnostics/latexmk.log
+          python3 -u compile_book.py 2>&1 | tee build-diagnostics/compile-book.log
           pdfinfo main.pdf | tee build-diagnostics/pdfinfo.log
           pdffonts main.pdf | tee build-diagnostics/pdffonts.log
       - name: Upload compiled PDF and diagnostics
