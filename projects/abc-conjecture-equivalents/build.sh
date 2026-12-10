@@ -62,6 +62,6 @@ grep -q '参考文献' build-diagnostics/text.txt
 grep -q 'ABC' build-diagnostics/text.txt
 # 最终日志门禁：拒绝未解析引用、缺字、重复标签、重复目标及溢出。
 # XeLaTeX由latexmk以XDV模式调用时，日志记录XDV；实际PDF存在性已另行检查。
-python3 audit_tex_log.py main.log --report build-diagnostics/tex-log-audit.json
+python3 audit_pdf.py --tex-log main.log --report build-diagnostics/tex-log-audit.json
 sha256sum main.tex references.bib ../../templates/elegantbook/elegantbook.cls main.pdf > build-diagnostics/sha256.txt
 echo "BUILD PASSED: 实际PDF已生成；仍须人工逐页视觉检查。"
