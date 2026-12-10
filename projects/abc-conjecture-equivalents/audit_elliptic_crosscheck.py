@@ -74,23 +74,14 @@ def validate(expected, rows, reference=compute):
             require(f == vp(disc, p)+1-components, f"{a,b,p} Ogg公式不符")
             require((f == 0) == (disc % p != 0), f"{a,b,p} 好坏约化不符")
             previous = ref["local"][p]
-            if previous is None:
-                local_resolved += 1
-            else:
-                require((name, f) == previous[:2], f"{a,b,p} 局部类型或导子不一致")
-                if previous[2] is None:
-                    local_resolved += 1
-                else:
-                    require(tam == previous[2], f"{a,b,p} Tamagawa数不一致")
-                    local_known += 1
+            require(previous is not None and previous[2] is not None, f"{a,b,p} 本地数据不完整")
+            require((name, f, tam) == previous, f"{a,b,p} 局部数据不一致：{previous} vs {(name,f,tam)}")
+            local_known += 1
             seen[p] = (name, f, tam)
         require(set(seen) == set(factors(abs(disc))) | {2}, f"{a,b} 素数覆盖不完整")
         require(n == prod(p**v[1] for p,v in seen.items()), f"{a,b} 全局导子与局部乘积不符")
-        if ref["N"] is None:
-            resolved += 1
-        else:
-            require(n == ref["N"], f"{a,b} 全局导子不一致")
-            known += 1
+        require(ref["N"] is not None and n == ref["N"], f"{a,b} 全局导子不一致")
+        known += 1
         results.append({"a": a, "b": b, "D": disc, "N": n, "local": seen})
     return {"curves": len(expected), "previously_known": known,
             "previously_unresolved": resolved, "local_compared": local_known,
