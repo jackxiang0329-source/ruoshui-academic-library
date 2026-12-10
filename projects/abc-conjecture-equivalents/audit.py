@@ -124,3 +124,21 @@ for t in range(2,1001):
     assert (t-1)**3+3*t*(t-1)+1==t**3
     four_count += 1
 print(f"勾股、奇次幂和、四项反例恒等式：{pyth_count}、{odd_count}、{four_count}组通过")
+
+# 第一轮审校：局部赋值代数界及Frey高度/奇偶性。
+local_count = frey_review_count = 0
+for u in range(31):
+    for v in range(31):
+        m = min(3*u,2*v)
+        if 0 < m < 12:
+            assert m+1 <= u+v+2
+            local_count += 1
+for a in range(1,101):
+    for b in range(1,101):
+        if gcd(a,b) != 1:
+            continue
+        t = a*a+a*b+b*b
+        assert 4*t >= 3*(a+b)**2
+        assert (16*t)%32 == 16
+        frey_review_count += 1
+print(f"局部赋值与Frey代数回归：{local_count}、{frey_review_count}组")
