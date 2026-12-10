@@ -190,6 +190,57 @@ for x in range(6,82,2):
             fourth += 1
 print(f"第四批新增有限回归 {fourth} 项")
 
+
+# 第五批：二维筛对角化和权重、逆级数系数及分块覆盖。
+fifth = 0
+def mob(n):
+    fs = factors(n)
+    return 0 if len(fs)!=len(set(fs)) else (-1)**len(fs)
+for ps0 in ((3,5),(3,5,7),(5,7,11),(3,7,11,13)):
+    all_d = [1]
+    for p in ps0:
+        all_d += [p*d for d in all_d]
+    def g2(d):
+        return Fraction(2**len(factors(d)),d)
+    def f2(d):
+        result=Fraction(1)
+        for p in factors(d):
+            result*=Fraction(p-2,2)
+        return result
+    for R in range(1,61):
+        ds=[d for d in all_d if d<=R]
+        G=sum((1/f2(d) for d in ds),Fraction(0))
+        weights={d: Fraction(mob(d),1)/g2(d)/f2(d)/G*
+                 sum((1/f2(k) for k in ds if d*k<=R and gcd(k,d)==1),Fraction(0))
+                 for d in ds}
+        assert weights[1]==1 and all(abs(v)<=1 for v in weights.values())
+        assert sum((weights[d]*weights[e]*g2(lcm(d,e)) for d in ds for e in ds),Fraction(0))==1/G
+        fifth+=2
+for H in range(1,81):
+    coeff=Counter()
+    for d in range(1,H+1):
+        for e in range(1,H+1):
+            coeff[d*e]+=mob(d)
+    assert coeff[1]==1
+    for n in range(2,H+1):
+        assert coeff[n]==0
+        fifth+=1
+    for n in range(H+1,H*H+1):
+        assert abs(coeff[n])<=sum(n%d==0 for d in range(1,n+1))
+        fifth+=1
+for V in (3,7,16,31):
+    for D in range(V+1,201):
+        B=V
+        seen=set(range(2,V+1))
+        while B<D:
+            part=set(range(B+1,min(2*B,D)+1))
+            assert not (seen&part)
+            seen |= part
+            B*=2
+        assert seen==set(range(2,D+1))
+        fifth+=1
+print(f"第五批新增有限回归 {fifth} 项（二维优化、逆级数、导体分块）")
+
 if "--log" in sys.argv:
     log = Path(sys.argv[sys.argv.index("--log")+1]).read_text(errors="replace")
     bad = r"undefined references|undefined citations|Citation .* undefined|Reference .* undefined|Missing character:|Overfull \\[hv]box|LaTeX Error|Rerun to get cross-references right"
