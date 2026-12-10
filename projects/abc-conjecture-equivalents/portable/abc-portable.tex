@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % 单文件离线构建入口；请置于空目录，执行 latexmk -xelatex abc-portable.tex。
 % 内嵌原始仓库模板及书目；不得在已有同名文件的目录编译。
-% 来源 blob: main=5e2b9e0846bd2558df8e65cbf7a11060fc142244; bib=ca105c1c8eb1efcf7512c9800d063e288f95ea62; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
+% 来源 blob: main=09faa04439f1706f797537fdb4ba947063dd4634; bib=1dd656e9bf80d1004ea9aa8d845ed0b88e0b0e2c; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
 \begin{filecontents*}{elegantbook.cls}
 % -----------------------------------------------------------------------------
 % Start of file `elegantbook.cls'.
@@ -1900,6 +1900,17 @@
   number = {2},
   pages = {199--204},
   doi = {10.4064/aa-31-2-199-204}
+}
+
+@article{wiles1995,
+  author = {Wiles, A.},
+  title = {Modular elliptic curves and Fermat's Last Theorem},
+  journaltitle = {Annals of Mathematics},
+  year = {1995},
+  volume = {141},
+  number = {3},
+  pages = {443--551},
+  url = {https://annals.math.princeton.edu/1995/141-3/p01}
 }
 \end{filecontents*}
 \documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=onecol,11pt,openany,oneside]{elegantbook}
@@ -4032,18 +4043,38 @@ M\le
 \entry{090}{阶乘等于整系数多项式值}
 \topicclass{条件推论}
 假设\topicref{001}。固定任意次数 $d\ge2$ 的 $F\in\mathbb Z[X]$（允许重根），则 $F(m)=n!$ 的整数 $m$ 与正整数 $n$ 仅有有限多组。
+
+\paragraph{预备知识与两种分支。}
+Luca \cite{luca} 第270页命题1明确允许任意次数至少2的整系数多项式。原文使用变量平移与幂项估计；这里采用已建立的多项式根基判据给出另一证明。注意 $F$ 不必无重根，所以不能直接用形式次数 $d$ 作为约化次数。由 Gauss 引理写 $F=A\prod_i f_i^{e_i}$，各 $f_i$ 为互异本原因子，$e_i\ge1$，$A$ 为非零整数。设 $G=\prod_i f_i$，$D=\deg G$。在 $F(m)\ne0$ 时，$G(m)\mid F(m)$，因而 $\rad(G(m))\mid\rad(F(m))$。
+
 \begin{proof}
-这是 Luca \cite{luca} 第270页命题1的结论。将 $F$ 写为 $A\prod_{i=1}^{r}f_i^{e_i}$，其中 $A\ne0$ 为整数，$f_i$ 为互异的本原不可约整系数因子。令 $G=\prod_i f_i$，次数 $D=\deg G$。
-
-若 $D\ge2$，则 $G$ 无重根。假设存在 $n\to\infty$ 的解，则 $|m|\to\infty$ 且 $\log(n!)=d\log|m|+O_F(1)$。由 $\rad(G(m))\mid\rad(F(m))$ 及\topicref{026}（取 $\varepsilon=(D-1)/2$），有
+\textbf{第一步：比较阶乘高度与根基。}
+因为 $F(m)=a_dm^d+O_F(|m|^{d-1})$，存在固定 $T$，使 $|m|\ge T$ 时
 \[
-\log\rad(n!)\ge(D-1-\varepsilon)\log|m|-O_{F,\varepsilon}(1)
-\gg_F n\log n.
+\tfrac12|a_d||m|^d\le |F(m)|\le A_F|m|^d.
 \]
-但 $\log\rad(n!)=\vartheta(n)=O(n)$，矛盾。
+若有 $n$ 无界的解，必有 $|m|\to\infty$（沿适当子序列），且
+\[
+d\log|m|=\log(n!)+O_F(1).
+\]
+由 $\log(n!)=\sum_{j=1}^n\log j$，积分比较或 Stirling 公式给出 $\log(n!)\sim n\log n$。另一方面，阶乘的每个素因子不超过 $n$，反之每个不超过 $n$ 的素数都整除阶乘。因此 $\log\rad(n!)=\vartheta(n)=O(n)$，这里的 Chebyshev 上界已在 \topicref{074} 初等证明。
 
-若 $D=1$，则 $F(X)=A(uX+v)^d$，$u,v\in\mathbb Z$ 且 $u\ne0$。由 Bertrand 定理，对充分大的 $n$ 存在素数 $n/2<p\le n$ 且 $p\nmid A$。于是 $v_p(n!)=1$，而 $v_p(F(m))=d\,v_p(um+v)$ 为 $d$ 的倍数，矛盾。此分支无条件成立。故两种情形中 $n$ 均有界，每个固定阶乘值的多项式方程仅有有限多个整数根。
+\textbf{第二步：约化次数至少2。}
+若 $D\ge2$，则 $G$ 无重根。令 $\delta=(D-1)/2>0$，由 \topicref{026} 得
+\[
+\vartheta(n)\ge\log\rad(G(m))
+\ge\delta\log|m|+\log C_{G,\delta}.
+\]
+结合第一步，得到 $\vartheta(n)\ge(\delta/d)\log(n!)-O_F(1)$。将两边除以 $n\log n$，左边趋于0，右边下极限至少为 $\delta/d>0$，矛盾。
+
+\textbf{第三步：约化次数为1。}
+此时 $F=A(um+v)^d$，$u\ne0$。对充分大的 $n$，Bertrand 定理保证存在 $n/2<p\le n$ 的素数，且可令 $p$ 大于 $A$ 的所有素因子。Legendre 公式 $v_p(n!)=\sum_{j\ge1}\lfloor n/p^j\rfloor$ 给出 $v_p(n!)=1$（$n\ge4$ 时 $p^2>n$）。但 $v_p(F(m))=d\,v_p(um+v)$ 是 $d\ge2$ 的倍数，矛盾。该分支无需 ABC。
+
+两种情形均排除无界 $n$。对每个固定 $n$，非零多项式 $F(T)-n!$ 次数为 $d$，至多有 $d$ 个整数根，故所有解有限。
 \end{proof}
+
+\paragraph{实例及不可删去的假设。}
+$F(T)=(T^2-1)^3$ 的约化部分次数2，属于第二步；$F(T)=2(T+1)^4$ 则属于第三步。次数1不可纳入一般有限性：$F(T)=T$ 对每个正整数 $n$ 都有解 $m=n!$。以上证明并未计算出所有允许的 $n$；这还需要有效的根基常数。
 
 \chapter{丢番图方程与幂值有限性}
 集中讨论广义费马型方程、高次幂间隔、阶乘平移和高重数整数。所列有限性结论的 ABC 前提不应省略。
@@ -4051,9 +4082,29 @@ M\le
 \entry{019}{费马方程的渐近排除}
 \topicclass{条件推论}
 假设 ABC 猜想。则存在整数 $n_0$，对 $n\ge n_0$，方程 $x^n+y^n=z^n$ 无正整数解。
+
+\paragraph{历史与量词。}
+费马大定理已由 Wiles 及 Taylor--Wiles 的模性方法无条件解决（见 \cite{wiles1995}）。这里讨论的是在 ABC 假设下仅用根基估计排除充分大的指数的简短途径。它不依赖模性定理，也不声称仅靠本论证处理全部小指数。
+
 \begin{proof}
-任一正整数解可约去三数的最大公因子，得到两两互素的正整数解。对标准三元组 $(x^n,y^n,z^n)$，根基至多为 $xyz\le z^3$。取 $\varepsilon=1/4$，\topicref{001}给出 $z^{n-15/4}\le K_{1/4}$。由于 $z\ge2$，当 $n>15/4+\log K_{1/4}/\log2$ 时不可能成立。此论证不提供 ABC 的逆向蕴涵。
+设 $n\ge2$ 且 $x^n+y^n=z^n$。除以 $g^n$（$g=\gcd(x,y,z)$）可令三底数共同公因子为1。若某素数整除任意两个底数，则由方程也整除第三个，故它们两两互素。由于底数为正，$x,y<z$ 且 $z\ge2$。新三元组的根基满足
+\[
+\rad(x^ny^nz^n)=\rad(xyz)\le xyz\le z^3.
+\]
+取基准猜想常数 $K_{1/4}\ge1$，有
+\[
+z^n\le K_{1/4}z^{15/4},
+\qquad z^{n-15/4}\le K_{1/4}.
+\]
+当 $n>15/4$，由 $z\ge2$ 得 $n\le 15/4+\log K_{1/4}/\log2$。因此可选
+\[
+n_0=1+\left\lfloor 15/4+\log K_{1/4}/\log2\right\rfloor .
+\]
+该整数阈值独立于底数，故排除全部 $n\ge n_0$ 的正整数解。
 \end{proof}
+
+\paragraph{一般参数与边界。}
+若使用任意 $\delta>0$，相同计算给出阈值 $3(1+\delta)+\log K_\delta/\log2$。减小 $\delta$ 会降低指数项，但未必降低总阈值，因为 $K_\delta$ 可能增长。不能令 $\delta\to0$ 并擅自假定常数有界。指数2的勾股方程具有无穷解，说明统一排除只能在足够大指数下成立；ABC 的存在性版本也不保证此处阈值有效。
 
 \entry{020}{弱 Hall 型下界}
 \topicclass{条件推论}
@@ -4061,35 +4112,97 @@ M\le
 \[
 d\ge C_\eta x^{1/2-\eta}.
 \]
+
+\paragraph{背景与本原条件。}
+Hall 型问题研究立方与平方之差能有多小。本条只讨论 $\gcd(x,y)=1$ 的情形，并允许任意小的正指数损失。令 $d=|x^3-y^2|>0$，$M=\max(x^3,y^2)$。因为 $\gcd(x^3,y^2)=1$，由减法关系可知 $\gcd(x^3,d)=\gcd(y^2,d)=1$。且 $d<M$，重新排列即可得到和项为 $M$ 的标准三元组。
+
 \begin{proof}
-三数 $x^3,y^2,d$ 两两互素，重新排列得到标准三元组，记 $M=\max(x^3,y^2)$。应用\topicref{001}得
+逐素数估计给出 $\rad(x^3 y^2 d)\le xyd$；由 $x\le M^{1/3}$、$y\le M^{1/2}$，得
 \[
-M\le K_\delta(xyd)^{1+\delta}
-\le K_\delta(M^{5/6}d)^{1+\delta}.
+\rad(x^3y^2d)\le M^{5/6}d.
 \]
-故 $d\ge K_\delta^{-1/(1+\delta)}M^{1/(1+\delta)-5/6}$。取 $\delta=\eta/(3-\eta)$，则指数等于 $1/6-\eta/3>0$。再利用 $M\ge x^3$ 即得结论。本条限定互素情形，不宣称完整 Hall 猜想或反向等价。
+使用根基下界 \topicref{003}，对任意 $0<\lambda<1/6$ 有
+\[
+C_\lambda M^{1-\lambda}\le M^{5/6}d,
+\qquad d\ge C_\lambda M^{1/6-\lambda}.
+\]
+令 $\lambda=\eta/3$，其中 $0<\eta<1/2$。因为指数为正且 $M\ge x^3$，得到 $d\ge C_{\eta/3}x^{1/2-\eta}$。若从乘法形式直接推导，所需误差是 $\delta=\lambda/(1-\lambda)=\eta/(3-\eta)$，与根基参数完全对应。
 \end{proof}
+
+\paragraph{算例与适用范围。}
+$x=2,y=3$ 时 $d=1$，且 $M=9$。小值并不与存在一个足够小的统一常数矛盾。若允许 $x,y$ 有共同因子，不能再直接把 $x^3,y^2,d$ 当作标准三元组；相应归一化公因子可能随坐标增长。原式中的零差必须排除，例如 $x=t^2,y=t^3$ 给出零差。本条没有证明无损失的指数 $1/2$，也不声称完整非本原 Hall 猜想与 ABC 等价。
 
 \entry{029}{Fermat--Catalan 型统一有限性}
 \topicclass{条件推论}
 假设\topicref{001}。固定 $0<\theta<1$。对于互素整数幂值 $X=x^p,Y=y^q,Z=z^r$，其中 $x,y,z\ge1$，$p,q,r\ge2$，$X+Y=Z$ 且 $1/p+1/q+1/r\le1-\theta$，幂值三元组只有有限多个。
+
+\paragraph{双曲签名与高度尺度。}
+设 $X=x^p,Y=y^q,Z=z^r$，其中底数正、指数至少2。由 $X+Y=Z$ 有 $X,Y<Z$。称满足 $1/p+1/q+1/r<1$ 的指数签名为双曲型。这里先要求一个固定间隙 $\theta>0$，以便全部签名共用同一个高度常数。互素性指幂值的共同公因子为1，等价于幂值两两互素。
+
 \begin{proof}
-有 $\rad(XYZ)\le xyz\le Z^{1-\theta}$。取 $\delta=\theta/[2(1-\theta)]$，\topicref{001}给出 $Z^{\theta/2}\le K_\delta$。故 $Z$ 有界；若底数为1，指数表示可无穷多，因此结论仅限幂值三元组。对固定双曲签名可取相应 $\theta$。
+利用 $\rad(XYZ)=\rad(xyz)\le xyz$ 以及 $x\le Z^{1/p}$ 等估计，得
+\[
+R\le Z^{1/p+1/q+1/r}\le Z^{1-\theta}.
+\]
+取 $\delta=\theta/[2(1-\theta)]>0$，则 $(1+\delta)(1-\theta)=1-\theta/2$。由基准猜想得到
+\[
+Z\le K_\delta Z^{1-\theta/2},
+\qquad Z\le K_\delta^{2/\theta}.
+\]
+于是有序幂值三元组至多有 $\sum_{j=2}^{\lfloor K_\delta^{2/\theta}\rfloor}(j-1)$ 个。这个粗计数不需要任何关于指数的先验上界。若所有底数至少2，则 $2^p,2^q,2^r\le Z$，指数亦各自有界；若某底数为1，则其指数可以任意改变而幂值不变，故不能无条件把幂值有限性换成指数表示有限性。
 \end{proof}
+
+\paragraph{固定签名示例。}
+对 $(p,q,r)=(2,3,7)$，倒数和为 $41/42$，故可取 $\theta=1/42$。对于 $(3,3,4)$，倒数和为 $11/12$，可取更大的间隙 $1/12$。下一专题将说明所有双曲签名存在共同的正间隙，因此不必预先固定签名。
 
 \entry{045}{完整的 Fermat--Catalan 有限性}
 \topicclass{条件推论}
 假设\topicref{001}，则满足 $x^p+y^q=z^r$、幂值互素、$p,q,r\ge2$ 且 $1/p+1/q+1/r<1$ 的正整数幂值三元组只有有限多个。
+
+\paragraph{离散签名引理。}
+设整数 $2\le u\le v\le w$ 且 $1/u+1/v+1/w<1$。证明倒数和至多 $41/42$。排序不改变倒数和，只用于分类，不改变加法方程中各指数的位置。
+若 $u\ge4$，则至多 $3/4$；若 $u=3,v\ge4$，则至多 $1/3+2/4=5/6$；若 $u=v=3$，严格不等式迫使 $w\ge4$，上界为 $11/12$。余下 $u=2$。$v=2$ 不可能；$v=3$ 时 $w\ge7$，上界为 $41/42$；$v=4$ 时 $w\ge5$，上界为 $19/20$；$v\ge5$ 时上界为 $9/10$。这些上界的最大值为 $41/42$，且只有排序签名 $(2,3,7)$ 取得。故
+\[
+1-\frac1p-\frac1q-\frac1r\ge\frac1{42}.
+\]
+
 \begin{proof}
-将指数排序为 $2\le u\le v\le w$。若 $u\ge4$，倒数和至多 $3/4$；若 $u=3,v\ge4$，至多 $5/6$；若 $u=v=3$，则 $w\ge4$，至多 $11/12$。剩余情形均有 $u=2$。若 $v=2$，不可能满足严格小于1；若 $v=3$，则 $w\ge7$，至多 $41/42$；若 $v=4$，则 $w\ge5$，至多 $19/20$；若 $v\ge5$，至多 $9/10$。因此统一取\topicref{029}的 $\theta=1/42$，即得结论。因此不必预先指定倒数和与1之间的间隙。
+对任意允许的签名，应用 \topicref{029}，取统一间隙 $\theta=1/42$。相应参数为 $\delta=1/82$，所以
+\[
+Z\le K_{1/82}^{84}.
+\]
+此界完全不依赖签名或底数，故全部本原幂值三元组有限。若底数均至少2，则指数也至多为 $84\log K_{1/82}/\log2$；允许底数1时仍应以不同幂值三元组计数。
 \end{proof}
+
+\paragraph{算例和边界签名。}
+$2^5+7^2=3^4$ 给出互素幂值 $(32,49,81)$，倒数和为 $1/5+1/2+1/4=19/20<1$。欧氏签名 $(3,3,3),(2,4,4),(2,3,6)$ 的倒数和恰为1，不满足严格条件；本论证在边界处没有正高度指数。特别地，结论为条件有限性，并非列出了全部 Fermat--Catalan 解。
 
 \entry{030}{高重数整数的加法有限性}
 \topicclass{条件推论}
 假设\topicref{001}。固定整数 $k\ge4$。若标准三元组中每个出现的素因子在其所属整数中的指数均至少为 $k$，则这样的三元组只有有限多个。
+
+\paragraph{预备引理：重数门槛。}
+正整数 $n$ 称为 $k$-满数，若 $p\mid n$ 时 $v_p(n)\ge k$，其中1按空支集约定也满足定义。由逐素数比较有
+\[
+\rad(n)^k\mid n,\qquad \rad(n)\le n^{1/k}.
+\]
+完全 $k$ 次幂满足这一条件，但 $k$-满数不要求各赋值均为 $k$ 的倍数，例如 $2^k3^{k+1}$。
+
 \begin{proof}
-逐素数比较得 $\rad(abc)\le(abc)^{1/k}\le c^{3/k}$。取 $\delta>0$ 满足 $3(1+\delta)<k$，由\topicref{001}得到 $c^{1-3(1+\delta)/k}\le K_\delta$。$k=3$ 时此论证不产生正指数，不作同样断言。
+对于标准三元组，若三项均为 $k$-满数，则
+\[
+R\le(abc)^{1/k}\le c^{3/k}.
+\]
+因 $k\ge4$，取 $\eta=(1-3/k)/2>0$，由根基下界有
+\[
+C_\eta c^{1-\eta}\le c^{3/k},
+\qquad c^\eta\le C_\eta^{-1}.
+\]
+故 $c$ 有统一上界。每个 $c$ 对应有限多个加数，因此三元组有限。等价地可从乘法形式取任意 $0<\delta<k/3-1$。
 \end{proof}
+
+\paragraph{次数边界。}
+当 $k=3$，上述比较的两个主指数均为1，误差后不再有正间隙。$k=2$ 的情况甚至存在无穷多平方项勾股恒等式。例如 $((2t)^2,(t^2-1)^2,(t^2+1)^2)$ 对偶数 $t\ge2$ 为标准三元组，三项均为平方；互素性来自 $\gcd(2t,t^2-1)=1$。所以不能将本条的门槛随意降至2。
 
 \entry{031}{互素高次幂之间的间隔}
 \topicclass{条件推论}
@@ -4097,16 +4210,57 @@ M\le K_\delta(xyd)^{1+\delta}
 \[
 d\gg_{p,q,\eta}M^{\lambda-\eta}.
 \]
+
+\paragraph{指数差的一般原理。}
+设 $\sigma=1/p+1/q<1$，$\lambda=1-\sigma>0$，并令 $M=\max(x^p,y^q)$。正整数底数互素保证两幂及差值两两互素，且差 $d$ 严格小于 $M$。有
+\[
+\rad(x^py^qd)\le xyd\le M^\sigma d.
+\]
+这一步把幂次信息转化为根基上界。
+
 \begin{proof}
-三数 $x^p,y^q,d$ 两两互素，最大项为 $M$。\topicref{001}给出 $M\le K_\delta(M^{1/p+1/q}d)^{1+\delta}$。取 $\delta=\eta/(1-\eta)$，移项得结论。特别地，$p=3,q=2$ 时恢复\topicref{020}的同族估计。
+对于任意 $0<\eta<\lambda$，直接使用 \topicref{003} 得
+\[
+C_\eta M^{1-\eta}\le M^\sigma d,
+\quad d\ge C_\eta M^{\lambda-\eta}.
+\]
+如果使用经典乘法形式，则 $d\ge K_\delta^{-1/(1+\delta)}M^{1/(1+\delta)-\sigma}$，选择 $\delta=\eta/(1-\eta)$ 即得到相同指数。两种归一化中的常数均不依赖具体解。对固定 $k>0$，若 $d\le k$，则
+\[
+M\le(k/C_\eta)^{1/(\lambda-\eta)}.
+\]
+因而互素的高次幂之间的固定有界间隔只允许有限多个解。
 \end{proof}
+
+\paragraph{实例与门槛。}
+当 $(p,q)=(3,2)$，$\lambda=1/6$，还原 Hall 型估计。对于 $(p,q)=(4,3)$，$\lambda=5/12$，允许差值的高度指数接近 $5/12$。$p=q=2$ 时 $\lambda=0$，本论证不能给出正指数；不过相邻平方的差仍可用初等因式分解研究。这里的证明不要求两幂大小可比，只使用最大高度 $M$。
 
 \entry{055}{固定非零差的高次幂方程}
 \topicclass{条件推论}
 假设\topicref{001}。固定正整数 $A,B,k$，以及整数 $p,q\ge2$ 满足 $1/p+1/q<1$。则 $|Ax^p-By^q|=k$ 的正整数解有限。
+
+\paragraph{固定差的公因子控制。}
+令 $U=Ax^p,V=By^q$，$M=\max(U,V)$，$g=\gcd(U,V)$。由于 $|U-V|=k$，$g\mid k$ 且 $g\le k$。因此 $(U/g,V/g,k/g)$ 经排列为标准三元组，最大项 $M/g$。这说明即使 $x,y$ 不互素，固定非零差仍提供统一归一化尺度。
+
 \begin{proof}
-令 $U=Ax^p,V=By^q,M=\max(U,V)$，$g=\gcd(U,V)$，则 $g\mid k$。三数 $U/g,V/g,k/g$ 可重新排列成标准三元组。应用\topicref{001}及 $\rad(UVk)\le \rad(ABk)xy$，得到 $M/g\ll_\delta M^{(1/p+1/q)(1+\delta)}$。选择 $\delta>0$ 使右侧指数小于1，再用 $g\le k$ 即得 $M$ 有界。因 $A,B$ 固定，$x,y$ 均有界。这里不要求 $x,y$ 互素，但固定差不可删除。
+令 $\sigma=1/p+1/q<1$。根基不因除去公因子而增加，因此
+\[
+R'\le\rad(UVk)\le\rad(ABk)xy
+\le L M^\sigma,
+\quad L=\rad(ABk)A^{-1/p}B^{-1/q}.
+\]
+由 \topicref{003} 取 $\eta=(1-\sigma)/2$，有
+\[
+C_\eta(M/g)^{1-\eta}\le LM^\sigma.
+\]
+利用 $g\le k$ 并移项，
+\[
+M^\eta\le Lk^{1-\eta}/C_\eta .
+\]
+于是 $M$ 有统一上界，进而 $x\le(M/A)^{1/p},y\le(M/B)^{1/q}$ 均有界。常数只依赖固定系数、指数与差，故解有限。
 \end{proof}
+
+\paragraph{非本原算例。}
+取 $A=B=1,p=3,q=2,k=4$，则 $(x,y)=(2,2)$ 满足 $|8-4|=4$。底数并不互素，但 $g=4$，归一化三元组为 $(1,1,2)$，完全符合证明。如果 $k=0$，例如 $x=t^q,y=t^p$，便有无穷多个解，故差非零是必要条件。允许 $k$ 随坐标增长时，归一化尺度亦须重新估计。
 
 \entry{080}{Pell 方程解的根基增长}
 \topicclass{条件推论}
@@ -4114,9 +4268,24 @@ d\gg_{p,q,\eta}M^{\lambda-\eta}.
 \[
 \rad(xy)\gg_{D,\varepsilon}x^{2-\varepsilon}.
 \]
+
+\paragraph{Pell 方程与指数序列。}
+经典 Pell 方程 $x^2-Dy^2=1$ 对非平方正整数 $D>1$ 有无穷多个正整数解。若 $(x_1,y_1)$ 为一个正解，则 $(x_1+y_1\sqrt D)^n=x_n+y_n\sqrt D$ 给出无限族，因共轭乘积为1而保持方程。ABC 所限制的不是解的存在，而是其素因子重数。
+
 \begin{proof}
-$(1,Dy^2,x^2)$ 为标准三元组，因 $x^2-Dy^2=1$，后两项互素。由\topicref{003}取 $\eta=\varepsilon/2$（先取 $0<\varepsilon<2$；其余参数由根基至少为1处理），得 $\rad(Dxy)\gg_\varepsilon x^{2-\varepsilon}$。固定 $D$ 后除去 $\rad(D)$ 即得结论。进一步由 $\rad(x)\le x,\ \rad(y)\le y<x$ 可得两者各自均 $\gg_{D,\varepsilon}x^{1-\varepsilon}$。本条不否定 Pell 方程解的无穷性，而是控制其解的重复素因子损失。
+由方程得 $\gcd(x,Dy)=1$，因为整除 $x,Dy$ 的素数会整除1。故 $(1,Dy^2,x^2)$ 是标准三元组，其根基恰为 $\rad(Dxy)$。对 $0<\varepsilon<2$ 取根基误差 $\varepsilon/2$，得到
+\[
+\rad(Dxy)\ge C_{\varepsilon/2}x^{2-\varepsilon}.
+\]
+由于 $\rad(Dxy)\le\rad(D)\rad(xy)$，可除去固定因子 $\rad(D)$ 得所需结论；较大误差参数由根基至少为1处理。又 $y<x$ 且 $\gcd(x,y)=1$，所以
+\[
+\rad(x)\rad(y)=\rad(xy)\gg x^{2-\varepsilon}.
+\]
+以 $\rad(y)\le y<x$ 及 $\rad(x)\le x$ 分别除去一项，得到 $\rad(x),\rad(y)\gg_{D,\varepsilon} x^{1-\varepsilon}$。
 \end{proof}
+
+\paragraph{对数渐近与实例。}
+沿任何 $x\to\infty$ 的 Pell 解序列，$y=\sqrt{(x^2-1)/D}$ 与 $x$ 相差固定倍数。因此上界 $\rad(x)\le x,\rad(y)\le y$ 与任意小误差的下界合并，给出 $\log\rad(x)/\log x\to1$ 及 $\log\rad(y)/\log y\to1$。对 $D=2$，$(3,2)$、$(17,12)$、$(99,70)$ 是连续幂构造的前三组。其平方自由核与根基行为不同，见 \topicref{093} 的反例。
 
 \entry{088}{阶乘平移的根基渐近式}
 \topicclass{条件推论}
@@ -4124,34 +4293,101 @@ $(1,Dy^2,x^2)$ 为标准三元组，因 $x^2-Dy^2=1$，后两项互素。由\top
 \[
 \log\rad(n!+k)\sim\log(n!)\sim n\log n.
 \]
+
+\paragraph{预备知识：阶乘的两种规模。}
+对正整数 $n$，$\rad(n!)=\prod_{p\le n}p$，故由 \topicref{074} 得 $\log\rad(n!)=\vartheta(n)=O(n)$。另一方面，由 $\log(n!)=\sum_{j=1}^n\log j$ 与积分比较，
+\[
+n\log n-n+1\le \log(n!)\le n\log n,
+\]
+因此 $\log(n!)\sim n\log n$。由此 $\log\rad(n!)/\log(n!)\to0$，正好符合固定平移判据 \topicref{087} 的假设。
+
 \begin{proof}
-$\log\rad(n!)=\vartheta(n)=O(n)$ 由 Chebyshev 上界得到，而 Stirling 公式给出 $\log(n!)\sim n\log n$。应用\topicref{087}即得。对充分大的 $n$，被取根基的整数为正；早期可能出现的零值不纳入渐近式。
+为展示常数，设 $u=n!$ 且 $u+k>0$（充分大 $n$ 自动成立）。令 $g=\gcd(u,|k|)\le |k|$。对归一化零和三元组 $(u/g,k/g,-(u+k)/g)$，其最大绝对值至少 $u/|k|$，根基至多 $\rad(u)\rad(k)\rad(u+k)$。由带符号根基下界，对 $0<\eta<1$ 有
+\[
+\log\rad(u+k)\ge(1-\eta)\log u
+-\vartheta(n)-O_{k,\eta}(1).
+\]
+两边除以 $\log u$ 并令 $n\to\infty$，下极限至少 $1-\eta$。让 $\eta\downarrow0$，再用 $\rad(u+k)\le u+|k|$ 得上极限至多1，故所需渐近成立。
 \end{proof}
+
+\paragraph{进一步推论。}
+任取 $\varepsilon>0$，对充分大 $n$ 有 $\rad(n!+k)\ge(n!)^{1-\varepsilon}$。这并不声称 $n!+k$ 平方自由；它只控制根基的对数尺度。若 $k=0$，根基对数比反而趋于0。固定非零 $k$ 的条件不能省略。
 
 \entry{089}{Brocard--Ramanujan 型阶乘完全幂方程}
 \topicclass{条件推论}
 假设\topicref{001}。对固定非零整数 $k$，方程 $n!+k=m^r$、$n,m\ge2,r\ge2$ 仅有有限多个正整数解。
+
+\paragraph{历史背景。}
+Brocard--Ramanujan 方程 $n!+1=m^2$ 是经典阶乘平方问题。Overholt \cite{overholt} 的短文发表于1993年，Luca \cite{luca} 第270页讨论了其弱 ABC 型假设。这里以完整 ABC 为前提，推导所有固定非零平移及变指数的统一有限性，并不声称原问题已无条件解决。
+
 \begin{proof}
-若有 $n\to\infty$ 的解，则 $\rad(n!+k)=\rad(m)\le (n!+k)^{1/2}$，与\topicref{088}的根基对数比趋于1矛盾。故 $n$ 有界，$m\ge2$ 又使固定正值的指数和底数均有界。$k=1,r=2$ 为 Brocard--Ramanujan 方程；这里证明的是在 ABC 猜想成立的条件下的有限性，而不是精确列出全部解。参见 \cite{overholt} 的经典结果：Overholt 使用较弱的 Szpiro 型假设推出 $k=1,r=2$ 的有限性，并非无条件证明。
+由 \topicref{088}，对充分大的 $n$（阈值可依赖 $k$）有
+\[
+\log\rad(n!+k)\ge\tfrac34\log(n!).
+\]
+又 $\log(n!+k)/\log(n!)\to1$，故可令 $n$ 足够大以使 $\log(n!+k)\le(5/4)\log(n!)$。若 $n!+k=m^r$ 且 $r\ge2$，则
+\[
+\log\rad(n!+k)=\log\rad(m)
+\le\log m\le\tfrac12\log(n!+k)
+\le\tfrac58\log(n!),
+\]
+与 $3/4>5/8$ 矛盾。故 $n$ 有界。对于每个固定 $n$，若 $n!+k\ge4$，则 $2^r\le n!+k$，使指数有界；每个指数最多一个正底数。因此三元组 $(n,m,r)$ 有限。
 \end{proof}
 
-\clearpage
+\paragraph{算例与局限。}
+当 $k=1,r=2$，直接验证 $4!+1=5^2$、$5!+1=11^2$、$7!+1=71^2$。这些只是已知具体解，不在此断言穷尽全部解。若 $k$ 允许依赖 $n$，可令 $k=m^2-n!$ 构造任意大的解，故固定条件不可删去。上述有限性证明没有提供有效的排除阈值。
+
 \entry{091}{互素高重数整数之间的间隔}
 \topicclass{条件推论}
 称正整数 $u$ 为 $k$-满数，若 $p\mid u$ 总蕴含 $v_p(u)\ge k$。固定整数 $k\ge3$，假设\topicref{001}。对互素的不同 $k$-满数 $u,v$，记 $M=\max(u,v)$，则任意 $0<\eta<1-2/k$ 有
 \[
 |u-v|\gg_{k,\eta}M^{1-2/k-\eta}.
 \]
+
+\paragraph{重数间隔的无条件估计。}
+设 $u,v$ 是不同的互素 $k$-满数，$d=|u-v|>0$，$M=\max(u,v)$。由互素性，$u,v,d$ 两两互素，最大项 $M$。逐素数使用 $k$-满数性质可得
+\[
+\rad(uvd)\le (uv)^{1/k}d\le M^{2/k}d.
+\]
+
 \begin{proof}
-令 $d=|u-v|>0$。由 $\rad(uvd)\le(uv)^{1/k}d\le M^{2/k}d$，及\topicref{003}的根基下界 $M^{1-\eta}\ll_\eta\rad(uvd)$，移项即得。特别地，两连续的 $k$-满数只有有限多对，因为相邻整数天然互素。$k=2$ 时该论证不提供正指数的间隔下界。
+对 $0<\eta<1-2/k$，应用根基下界得到
+\[
+C_\eta M^{1-\eta}\le M^{2/k}d,
+\quad d\ge C_\eta M^{1-2/k-\eta}.
+\]
+若 $d=1$，则 $M$ 有界，且相邻数必互素，所以连续 $k$-满数对只有有限多个。更一般地，若 $d\le B$ 固定，则
+\[
+M\le (B/C_\eta)^{1/(1-2/k-\eta)}.
+\]
+从而所有互素有界差的 $k$-满数对有限。
 \end{proof}
+
+\paragraph{混合门槛与算例。}
+若 $u,v$ 分别为 $k_1,k_2$-满数，同一估计将 $2/k$ 替换为 $1/k_1+1/k_2$，只要后者严格小于1。$k=2$ 时指数间隙消失，且确有无穷多个相邻强力数对：由 Pell 方程 $x^2-2y^2=1$ 的解平方乘方可取 $x^2$ 与 $2y^2$；为保证 $2y^2$ 强力，只需 $y$ 为偶数，例如 $(x+y\sqrt2)=(3+2\sqrt2)^n$ 的所有 $y$ 都为偶数。两数互素且相差1。
 
 \entry{092}{不同重数门槛的混合加法有限性}
 \topicclass{条件推论}
 固定正整数 $k_1,k_2,k_3$，满足 $\sigma=1/k_1+1/k_2+1/k_3<1$。假设\topicref{001}，则标准三元组中 $a,b,c$ 分别为 $k_1,k_2,k_3$-满数的情形仅有有限多个。
+
+\paragraph{混合重数与完全幂的差别。}
+对于分别为 $k_i$-满数的三个坐标，不要求其素数赋值有共同因子，仅要求每个正赋值不小于对应门槛。由于 $\sigma=\sum_i1/k_i<1$，各 $k_i\ge2$。令 $\theta=1-\sigma>0$。
+
 \begin{proof}
-逐素数估计给出 $R\le a^{1/k_1}b^{1/k_2}c^{1/k_3}\le c^\sigma$。选 $0<\eta<1-\sigma$ 应用\topicref{003}，得到 $c^{1-\eta-\sigma}\ll_\eta1$。故 $c$ 有界。此条包含\topicref{030}的相同重数门槛，并不要求三个整数分别为完全幂。
+逐素数得
+\[
+R\le a^{1/k_1}b^{1/k_2}c^{1/k_3}
+\le c^\sigma.
+\]
+选择 $\eta=\theta/2$，由 \topicref{003} 得 $C_\eta c^{1-\eta}\le c^\sigma$，所以
+\[
+c\le C_\eta^{-2/\theta}.
+\]
+这统一限制全部允许的三元组，不需要知道各素数具体的赋值。固定签名下有限性立即成立。若还允许所有满足严格倒数和小于1的整数门槛变化，由 \topicref{045} 的无条件签名引理可统一取 $\theta\ge1/42$；直接取 $\eta=1/84$ 就有 $C_{1/84}c^{1/84}\le1$。因此甚至在门槛不固定时，满足这些重数条件的本原三元组仍有限。
 \end{proof}
+
+\paragraph{实例和边界。}
+门槛 $(2,3,7)$ 的统一间隙为 $1/42$，而 $(4,4,4)$ 有间隙 $1/4$。$k_i=2$ 之类的边界组合如果倒数和不小于1，就不受上述正指数比较控制。完全幂方程是混合满数条件的特例；反之不成立，原因是各坐标中的素数赋值可以互不整除。
 
 \chapter{椭圆曲线与 Szpiro 猜想}
 先建立 Frey 曲线的无条件局部估计，再讨论修正 Szpiro、原始 Szpiro、模度数及椭圆曲线整点；各版本的指数与逻辑关系不可混同。
@@ -4163,13 +4399,59 @@ $\log\rad(n!)=\vartheta(n)=O(n)$ 由 Chebyshev 上界得到，而 Stirling 公�
 \max(|c_{4,\min}|^3,|c_{6,\min}|^2)\ll_\varepsilon N_E^{6+\varepsilon}.
 \]
 此命题与\topicref{001}等价，所述导子界是\topicref{018}的曲线族限制。
-\paragraph{无条件局部引理。} 原方程有
+
+\paragraph{预备知识：Weierstrass 不变量。}
+对整 Weierstrass 方程
 \[
-c_4=16(a^2+ab+b^2),\qquad \Delta=16a^2b^2c^2.
+y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6,
 \]
-对奇素数 $p\mid abc$，互素性给出 $p\nmid c_4$，故模型局部极小且为乘法约化，导子指数为1；其余奇素数为良好约化。因 $a^2+ab+b^2$ 为奇数，$v_2(c_4)=4$，极小化时只能至多缩放一次2（不变量按四次幂缩放）。因此 $|c_{4,\min}|\ge a^2+ab+b^2\ge3c^2/4$，且 $R/2\le N_E\le 2^8R$，其中2处的导子指数上界8是标准局部约化结果 \cite{silverman2}。又 $c_6$ 是次数3的固定齐次多项式，极小化只会缩小其绝对值。因此 $\max(|c_{4,\min}|^3,|c_{6,\min}|^2)\ll c^6$。以上局部引理不以任何 ABC 或 Szpiro 猜想为假设。
-\forward 使用局部引理 $N_E\gg R$ 及不变量上界，对\topicref{001}取误差 $\varepsilon/6$ 并取六次幂，即得所需导子界。
-\backward 只假定本条的 Frey 曲线族导子界，由局部引理得 $c^6\ll_\delta R^{6+\delta}$；取 $\delta=6\varepsilon$ 并开六次方即得\topicref{001}。不使用\topicref{018}的全体曲线结论。
+定义 $b_2=a_1^2+4a_2,\ b_4=2a_4+a_1a_3,\ b_6=a_3^2+4a_6$，并有 $c_4=b_2^2-24b_4$、$c_6=-b_2^3+36b_2b_4-216b_6$ 与 $1728\Delta=c_4^3-c_6^2$。在允许的坐标变换中，尺度 $u$ 使不变量分别按 $u^{-4},u^{-6},u^{-12}$ 变化。整体极小模型在每个素数处的判别式赋值最小。导子 $N_E=\prod_p p^{f_p}$ 记录局部约化；良好约化 $f_p=0$，乘法约化 $f_p=1$，加性约化在 $p\ge5$ 时 $f_p=2$。小素数处的野分歧需另处理；标准局部分类给出 $f_2\le8$（见 \cite{silverman2} 第IV章）。这些局部定理不以 ABC 为前提。
+
+\paragraph{无条件引理：Frey 曲线的三类估计。}
+标准三元组给出
+\[
+E_{a,b}: y^2=x^3+(b-a)x^2-abx.
+\]
+其三个根 $0,a,-b$ 互异，故非奇异。直接代入不变量公式得
+\[
+\begin{aligned}
+c_4&=16(a^2+ab+b^2),\\
+c_6&=32(a-b)(2a+b)(a+2b),\\
+\Delta&=16a^2b^2c^2.
+\end{aligned}
+\]
+最后一式也可由三根差的平方乘积乘16得到。
+
+\textbf{奇素数处。}
+若 $p\mid abc$ 且 $p$ 为奇素数，则互素性使 $p$ 只整除一项。若 $p\mid a$，有 $a^2+ab+b^2\equiv b^2\ne0$；$p\mid b$ 类同；若 $p\mid c$，则 $b\equiv-a$，该表达式同余于 $a^2\ne0$。故 $v_p(c_4)=0$。若存在降低判别式赋值的整模型，则尺度的正赋值会使新 $c_4$ 的赋值为负，矛盾。因此原模型在此处极小，且 $\Delta$ 被 $p$ 整除而 $c_4$ 为单位，故乘法约化、$f_p=1$。对于不整除 $abc$ 的奇素数，原判别式为单位，故良好约化。
+
+\textbf{素数2处。}
+本原加法三元组恰有一个偶数，所以 $a^2+ab+b^2$ 为奇数，$v_2(c_4)=4$。原模型是整的，局部极小化只能使不变量按 $2^{4t},2^{6t},2^{12t}$ 分别除去，$t$ 为非负整数。新 $c_4$ 必为整数，故 $t\le1$。因此
+\[
+c_{4,\min}\ge a^2+ab+b^2
+=c^2-ab\ge\tfrac34 c^2,\qquad
+|\Delta_{\min}|\ge 2^{-8}(abc)^2 .
+\]
+奇素数不需缩放，故这些也是整体极小模型的界。由于2整除 $abc$，奇部导子恰为 $R/2$，于是
+\[
+R/2\le N_E=2^{f_2}R/2\le 2^7R\le2^8R .
+\]
+最后 $|c_4|\le16c^2$，$|c_6|\le128c^3$，而极小化只能缩小绝对值，故极小不变量的六次高度 $\max(|c_{4,\min}|^3,|c_{6,\min}|^2)\ll c^6$。此为全书后续反向归约共享的无条件引理。
+
+\forward 对任意 $\varepsilon>0$，由基准猜想以参数 $\varepsilon/6$ 及上述高度上界得到
+\[
+\max(|c_{4,\min}|^3,|c_{6,\min}|^2)
+\ll_\varepsilon R^{6+\varepsilon}\ll_\varepsilon N_E^{6+\varepsilon}.
+\]
+\backward 仅假设当前 Frey 曲线族上的不变量界，不假设全体曲线的修正 Szpiro。由无条件引理，
+\[
+(3/4)^3c^6\le c_{4,\min}^3\ll_\delta N_E^{6+\delta}
+\ll_\delta R^{6+\delta}.
+\]
+选择 $\delta=6\varepsilon$ 并开六次方，恢复基准猜想。
+
+\paragraph{具体模型。}
+$(a,b,c)=(1,8,9)$ 时，原模型为 $y^2=x^3+7x^2-8x$，$c_4=1168,c_6=-38080,\Delta=82944$。奇部导子只含3且指数为1。这里不猜测2处实际导子指数；精确值需要执行局部约化算法，上述不等式已经足够完成双向证明。
 
 \entry{018}{修正 Szpiro 猜想}
 \topicclass{等价判据 · 椭圆曲线}
@@ -4178,25 +4460,51 @@ c_4=16(a^2+ab+b^2),\qquad \Delta=16a^2b^2c^2.
 \max(|c_4(E)|^3,|c_6(E)|^2)
 \le C_\varepsilon N_E^{6+\varepsilon}.
 \]
+\paragraph{预备知识与证明结构。}
+一般椭圆曲线并不具备 Frey 曲线的特殊因式分解。正向归约须把极小不变量恒等式变成本原 ABC 三元组，再控制其公因子及截断素因子，最后将不变量高度从不等式两侧消去。反向只需要上一专题的无条件 Frey 局部引理。Oesterlé 的原始文献第169页猜想4、4'及第170页式(17?)明确给出此等价关系及局部归约；以下写出一个允许较粗绝对常数的证明。
+
 \forward 参照 Oesterlé \cite{oesterle} 第169--170页猜想3、4、4'及式(17?)的归约。先假设 $c_4c_6\ne0$，令
 \[
 H_E=\max(|c_4|^3,|c_6|^2),\quad
 g=\gcd(c_4^3,c_6^2),\quad
-Q=\rad(c_4^3c_6^2\,1728\Delta/g^3).
+Q=\rad\!\left(\frac{c_4^3}{g}\frac{c_6^2}{g}\frac{1728\Delta}{g}\right).
 \]
-恒等式 $c_4^3-c_6^2=1728\Delta$ 保证除以 $g$ 的三项为本原零和三元组。应用\topicref{007}给出 $H_E/g\le K_\delta Q^{1+\delta}$。
+恒等式 $c_4^3-c_6^2=1728\Delta$ 保证 $g\mid1728\Delta$，并使
+\[
+(c_4^3/g,-c_6^2/g,-1728\Delta/g)
+\]
+成为三个非零整数的本原零和三元组。前两项的绝对值最大者为 $H_E/g$；第三项即使更大也不会削弱其上界。其根基恰为 $Q$（根基不受符号影响），因此应用 \topicref{007} 得 $H_E/g\le K_\delta Q^{1+\delta}$。
 
-下面补写所需的局部估计 $gQ\ll |c_4c_6|N_E$。设 $p\ge5$，$u=v_p(c_4)$，$v=v_p(c_6)$，$m=\min(3u,2v)$，$f_p=v_p(N_E)$。若 $m>0$，则 $p\mid\Delta$ 且 $p\mid c_4$，为加性约化，$f_p=2$。整体极小性保证 $m<12$：否则短 Weierstrass 模型的系数 $-c_4/48,-c_6/864$ 可分别除以 $p^4,p^6$，降低判别式赋值12。于是 $u+v+2-m\ge2-m/6>0$，且左侧为整数，故 $m+v_p(Q)\le u+v+f_p$。若 $m=0$，$p\mid Q$ 则至少整除 $c_4,c_6,\Delta$ 之一，前两者贡献 $u+v\ge1$，最后一种坏约化贡献 $f_p\ge1$，故同一估计成立。
+下面补写所需的局部估计 $gQ\ll |c_4c_6|N_E$。设 $p\ge5$，$u=v_p(c_4)$，$v=v_p(c_6)$，$m=\min(3u,2v)$，$f_p=v_p(N_E)$。若 $m>0$，则 $p\mid\Delta$ 且 $p\mid c_4$，为加性约化，$f_p=2$。整体极小性保证 $m<12$：否则短 Weierstrass 模型的系数 $-c_4/48,-c_6/864$ 可分别除以 $p^4,p^6$，降低判别式赋值12。由 $3u\ge m,2v\ge m$ 得 $u+v\ge 5m/6$，所以
+\[
+u+v+2-m\ge2-m/6>0.
+\]
+左边是整数，至少为1，而 $v_p(Q)$ 只能是0或1。故 $m+v_p(Q)\le u+v+f_p$。此处 $m<12$ 的严格性至关重要：若允许非极小模型任意缩放，就不能得到这一局部余量。若 $m=0$，$p\mid Q$ 则至少整除 $c_4,c_6,\Delta$ 之一，前两者贡献 $u+v\ge1$，最后一种坏约化贡献 $f_p\ge1$，故同一估计成立。
 
-在 $p=2,3$，若同时 $u\ge8,v\ge12$，则有理短模型 $y^2=x^3-27c_4x-54c_6$ 的判别式为 $6^{12}\Delta$；再以 $p^2$ 缩放可得 $p$ 整模型，判别式赋值比原极小模型低12，矛盾。因此 $m\le23$，两素数对 $gQ$ 至多贡献固定因子 $6^{24}$。这里使用局部极小性及标准约化分类 \cite{silverman2}，不重证 Tate 算法。
+\paragraph{小素数的统一处理。}
+在 $p=2,3$，不能直接使用 $p\ge5$ 的短模型整性和导子公式。为避免逐项列举 Tate 算法的野分歧分支，使用如下较粗的缩放反证。若同时 $u\ge8,v\ge12$，则有理短模型 $y^2=x^3-27c_4x-54c_6$ 的判别式为 $6^{12}\Delta$；以 $p^2$ 为尺度除去系数中的 $p^8,p^{12}$，两个新系数仍是 $p$ 整数；新判别式赋值为 $v_p(\Delta)+12v_p(6)-24=v_p(\Delta)-12$，矛盾。因此 $m\le23$，两素数对 $gQ$ 至多贡献固定因子 $6^{24}$。这里使用局部极小性及标准约化分类 \cite{silverman2}，不重证 Tate 算法。
 
-综上 $Q\ll H_E^{5/6}N_E/g$，从而
+\paragraph{全局合并与误差求解。}
+将所有 $p\ge5$ 的指数不等式相乘，并加入2、3处的固定因子，得到 $gQ\le 6^{24}|c_4c_6|N_E$。由 $|c_4|\le H_E^{1/3},|c_6|\le H_E^{1/2}$，可写 $Q\le6^{24}H_E^{5/6}N_E/g$。代入 ABC 估计，
+\[
+H_E\le K_\delta 6^{24(1+\delta)}
+H_E^{5(1+\delta)/6}N_E^{1+\delta}g^{-\delta}.
+\]
+取 $0<\delta<1/5$，移项得
 \[
 H_E^{(1-5\delta)/6}\ll_\delta N_E^{1+\delta}g^{-\delta}
 \le N_E^{1+\delta}.
 \]
-取 $\delta=\varepsilon/(36+5\varepsilon)$，即有 $6(1+\delta)/(1-5\delta)=6+\varepsilon$。若 $c_4=0$ 或 $c_6=0$，非零不变量在 $p\ge5$ 的赋值分别至多为5（$c_6$）或3（$c_4$），否则仍可缩放；其正赋值对应加性约化，故 $H_E$ 的相应指数至多10或9，均不超过 $6f_p=12$。在2、3处沿上述短模型缩放论证，非零不变量赋值分别至多11或7。因此该特殊情形无条件满足 $H_E\ll N_E^6$。
+取 $\delta=\varepsilon/(36+5\varepsilon)$，即有 $6(1+\delta)/(1-5\delta)=6+\varepsilon$。
+
+\paragraph{零不变量的独立分支。}
+若 $c_4=0$ 或 $c_6=0$，非零不变量在 $p\ge5$ 的赋值分别至多为5（$c_6$）或3（$c_4$），否则仍可缩放；其正赋值对应加性约化，故 $H_E$ 的相应指数至多10或9，均不超过 $6f_p=12$。在2、3处沿上述短模型缩放论证，非零不变量赋值分别至多11或7。因此该特殊情形无条件满足 $H_E\ll N_E^6$。
+在零不变量分支，所有 $p\ge5$ 的非零高度赋值均被 $6f_p$ 控制；2、3处的高度赋值分别至多由 $2\cdot11$ 或 $3\cdot7$ 控制，故贡献为绝对常数。该分支不使用含零坐标的 ABC 三元组。
+
 \backward 假定本条的全体曲线导子界，对\topicref{039}所定义的 Frey 曲线施加该界。只使用\topicref{039}中无条件的局部估计，即 $c_{4,\min}\ge3c^2/4$ 及 $N_E\le 2^8R$，不预设\topicref{039}的猜想性结论。于是 $c^6\ll_\delta R^{6+\delta}$，取 $\delta=6\varepsilon$ 并开六次方，即得\topicref{001}。原始 Szpiro 仅控制 $|\Delta_E|$，不能与本条混用。
+
+\paragraph{常数与例子。}
+例如 $y^2=x^3-x$ 有 $c_6=0$，所以不属于非零不变量的三元组归约；零不变量分支保证覆盖这类曲线。正向中的 $\delta=\varepsilon/(36+5\varepsilon)$ 自动小于 $1/5$，而反向中的 $\delta=6\varepsilon$ 来自 Frey 高度的六次幂，两者用途不同。原始 Szpiro 的判别式估计只控制差值，不能在上述正向代数过程中随意替换最大不变量高度。
 
 \entry{040}{原始 Szpiro 与弱 ABC 界}
 \topicclass{相关猜想与弱界}
@@ -4204,9 +4512,28 @@ H_E^{(1-5\delta)/6}\ll_\delta N_E^{1+\delta}g^{-\delta}
 \[
 c\ll_\varepsilon R^{3/2+\varepsilon}.
 \]
+
+\paragraph{两个高度为何不可混同。}
+原始 Szpiro 控制的是整体极小判别式；修正版本控制的是两个极小不变量的最大值。恒等式 $1728\Delta=c_4^3-c_6^2$ 只立即给出
+\[
+|\Delta|\le \frac{2}{1728}\max(|c_4|^3,|c_6|^2).
+\]
+差值小不能反过来控制两项各自的大小，因为它们可能接近。因此不能单靠此恒等式从原始版本推出修正版本。
+
 \begin{proof}
-沿\topicref{039}的 Frey 曲线极小化估计，$|\Delta_{E,\min}|\ge2^{-8}(abc)^2$。又 $ab\ge c-1\ge c/2$，故 $|\Delta_{E,\min}|\gg c^4$。结合 $N_E\ll R$，有 $c^4\ll_\delta R^{6+\delta}$，令 $\delta=4\varepsilon$ 即得。这里仅给出这一路径的弱反向界。Oesterlé \cite{oesterle} 第169页在猜想3后还记载了原始 Szpiro 推出指数 $6/5+\varepsilon$ 的较强弱 ABC 界；Stein \cite{stein} 第2节亦有该关系的说明。该较强估计来自所引文献；原始 Szpiro 与经典 ABC 的严格等价性不由上述论证得到。
+\textbf{从 ABC 到原始 Szpiro。}
+由 \topicref{018} 的正向证明，对任意 $\delta>0$ 有不变量高度上界 $C_\delta N_E^{6+\delta}$。代入上述恒等式即得原始 Szpiro。
+
+\textbf{从原始 Szpiro 到一个弱 ABC 界。}
+假设原始 Szpiro 对所有椭圆曲线成立。取任意标准三元组的 Frey 曲线，使用 \topicref{039} 的无条件估计。因 $(a-1)(b-1)\ge0$，有 $ab\ge a+b-1=c-1\ge c/2$，所以
+\[
+|\Delta_{\min}|\ge2^{-8}(abc)^2\ge 2^{-10}c^4.
+\]
+结合原始 Szpiro 及 $N_E\le2^8R$ 得 $c^4\ll_\delta R^{6+\delta}$。对目标误差 $\varepsilon$ 取 $\delta=4\varepsilon$，开四次方得 $c\ll_\varepsilon R^{3/2+\varepsilon}$。
 \end{proof}
+
+\paragraph{文献中的更强界。}
+Oesterlé \cite{oesterle} 第169页在猜想3之后明确指出其猜想2蕴含指数 $6/5+\varepsilon$ 的弱 ABC 形式，并在同页将修正版本单列为猜想4及半稳定版本4'。本书上面的直接 Frey 估计只证明 $3/2+\varepsilon$，不冒称已重证其更精细的 $6/5$ 归约。Stein \cite{stein} 第2节亦讨论相关关系。这里保留两种指数及各自的证明范围，不把原始 Szpiro 分类成已建立双向归约的精确 ABC 判据。
 
 \entry{041}{椭圆曲线的 \texorpdfstring{$j$}{j} 不变量高度}
 \topicclass{等价判据 · 椭圆曲线}
@@ -4215,18 +4542,54 @@ c\ll_\varepsilon R^{3/2+\varepsilon}.
 h(j(E))\le (6+\varepsilon)\log N_E+O_\varepsilon(1),
 \]
 与\topicref{001}等价。约定 $h(0)=0$。
-\forward 由\topicref{018}与 $j=c_4^3/\Delta$、$1728\Delta=c_4^3-c_6^2$，约分只会降低分子分母的最大绝对值，故 $h(j)\le\log\max(|c_4|^3,|\Delta|)$，应用\topicref{018}即可。
-\backward 取\topicref{039}的 Frey 曲线。对奇素数 $p\mid\Delta$ 有 $p\nmid c_4$，且 $v_2(c_4)=4$；故原模型中 $\gcd(c_4^3,\Delta)\le2^{12}$。约分后的分子至少为 $(a^2+ab+b^2)^3\ge(3/4)^3c^6$。于是 $h(j)\ge6\log c+3\log(3/4)$。由\topicref{039}的 $N_E\ll R$ 和本条不等式，取参数 $6\varepsilon$ 即得\topicref{001}。$j$ 对模型变换不变，故无需在此处重复极小化。
+
+\paragraph{有理高度与模型不变性。}
+若 $j=A/B$ 为最简有理数（$B>0$），其高度为 $h(j)=\log\max(|A|,B)$，并约定 $h(0)=0$。椭圆曲线的 $j=c_4^3/\Delta$ 在 Weierstrass 尺度变换下不变，因为分子与分母都按十二次幂变化。故计算 $j$ 时可用任一非奇异模型；应用全体曲线的修正 Szpiro 时则使用整体极小模型。
+
+\paragraph{无条件约分引理。}
+对于 Frey 曲线，令 $q=a^2+ab+b^2=c^2-ab$。由 \topicref{039} 的奇素数分析可知 $\gcd(c_4^3,\Delta)$ 没有奇素因子，而 $v_2(c_4^3)=12$，故该公因子至多 $2^{12}$。因此最简分子的绝对值至少为 $q^3\ge(3/4)^3c^6$。另一方面，原模型的 $|c_4|^3\le16^3c^6$，$|\Delta|\le16c^6$，所以约分前后的最大绝对值都不超过 $16^3c^6$。得到双边比较
+\[
+6\log c+3\log(3/4)
+\le h(j(E_{a,b}))\le6\log c+12\log2 .
+\]
+这项高度比较不使用 ABC、Szpiro 或本条待证的全体曲线界。
+
+\forward 对整体极小模型，利用 $1728\Delta=c_4^3-c_6^2$ 得 $|\Delta|\le H_E/864$，其中 $H_E=\max(|c_4|^3,|c_6|^2)$。约分只会降低最大值，故 $h(j)\le\log H_E$（若 $j=0$，因 $H_E\ge1$ 同样成立）。由 \topicref{018} 即得 $h(j)\le(6+\varepsilon)\log N_E+O_\varepsilon(1)$。
+\backward 假设全体曲线的 $j$ 高度界。对 Frey 曲线应用它，以参数 $\delta>0$，结合无条件约分引理及导子上界，
+\[
+6\log c\le(6+\delta)\log R+O_\delta(1).
+\]
+取 $\delta=6\varepsilon$，除以6再取指数便得到经典 ABC。
+
+\paragraph{算例与限制。}
+对 $(1,1,2)$，Frey 模型为 $y^2=x^3-x$，$c_6=0$，$j=1728$。高度为 $\log1728$，并且满足上面的双边估计。对任意椭圆曲线而言，$j$ 不能区分所有二次扭曲；这里的逆向只需要 Frey 曲线族的特定有理参数，不把 $j$ 高度认作所有极小不变量的逐曲线等值。
 
 \entry{042}{Frey 曲线的有理参数高度}
 \topicclass{等价判据 · 椭圆曲线}
 仅要求\topicref{041}对 Frey 曲线族成立，也等价于\topicref{001}。
-\forward 取\topicref{041}的子族。
-\backward 设 $t=a/c$，则
+
+\paragraph{参数空间与齐次映射。}
+设 $t=a/c$，因 $a,b>0$，有 $0<t<1$，且 $\gcd(a,c)=1$。由 Frey 不变量显式公式，
 \[
-j(E_{a,b})=256\frac{(1-t+t^2)^3}{t^2(1-t)^2}.
+j=256\frac{(a^2+ab+b^2)^3}{a^2b^2c^2}
+=256\frac{(1-t+t^2)^3}{t^2(1-t)^2}.
 \]
-该有理映射在射影直线上次数为6，分子分母的齐次化无公共零点，故高度满足 $h(j)=6h(t)+O(1)$；此处只需要无条件的约分估计：原模型的 $\gcd(c_4^3,\Delta)\le2^{12}$，故 $h(j)\ge6\log c+3\log(3/4)$，其推导见\topicref{041}反向段落但不使用\topicref{041}的猜想性高度上界。结合\topicref{039}的无条件导子比较及本条假设恢复\topicref{001}。这是\topicref{041}在单参数曲线族上的等价归约，并非新的独立深层猜想。
+齐次化后写成
+\[
+\Phi([X:Y])=[256(X^2-XY+Y^2)^3:
+X^2(Y-X)^2Y^2].
+\]
+两坐标均次数6；分母零点为 $X=0$、$Y=0$、$X=Y$，分子在这些点均非零，故无公共几何零点。这是次数6的射影直线自映射。标准高度函子性给出 $h(\Phi(P))=6h(P)+O(1)$；在当前正有理参数上，也可直接用 \topicref{041} 的无条件约分引理验证，不需要一般高度理论。
+
+\forward 由 \topicref{041} 的正向结论限制到 Frey 族即得。也可直接使用无条件上界 $h(j)\le6\log c+O(1)$，再应用 ABC 对数形式及 $R\le2N_E$。
+\backward 对任意标准三元组，$h(t)=\log c$。假设当前受限曲线族的高度界，结合 $h(j)\ge6h(t)+O(1)$ 与 $N_E\ll R$，得到
+\[
+6\log c\le(6+\delta)\log R+O_\delta(1).
+\]
+令 $\delta=6\varepsilon$ 并指数化恢复 ABC。这里不需要假设其他椭圆曲线的 $j$ 高度界；所调用的前一专题只是无条件约分引理。
+
+\paragraph{参数算例。}
+取 $t=1/2$，即标准三元组 $(1,1,2)$，代入得到 $j=1728$；取 $t=1/3$ 对应 $(1,2,3)$，也可由同一公式计算。交换加数使 $t$ 变为 $1-t$，但表达式保持不变。该对称性不会影响高度归约，表明参数映射不必一一对应才能恢复 ABC。
 
 \entry{043}{极小不变量的加权高度}
 \topicclass{等价判据 · 椭圆曲线}
@@ -4235,16 +4598,42 @@ j(E_{a,b})=256\frac{(1-t+t^2)^3}{t^2(1-t)^2}.
 H_W(E)=\max(1,|c_4(E)|^{1/2},|c_6(E)|^{1/3})
 \]
 （取整体极小整模型）。对任意 $\varepsilon>0$ 有 $H_W(E)\ll_\varepsilon N_E^{1+\varepsilon}$，与\topicref{001}等价。
-\forward $H_W^6=\max(1,|c_4|^3,|c_6|^2)$；在\topicref{018}中取误差 $6\varepsilon$ 后开六次方。
-\backward 对给定\topicref{018}的误差 $\delta>0$，在本条取 $\varepsilon=\delta/6$ 后取六次幂。此为修正 Szpiro 的同族归一化；不能用判别式高度单独替换。
+
+\paragraph{权重为何为二与三。}
+在 Weierstrass 尺度变化下，$c_4,c_6$ 的权重分别为4与6，取平方根、立方根后具有相同尺度权重2。定义的 $H_W(E)$ 用整体极小模型，因而不受任意非极小方程的虚假放大影响。由于 $E$ 非奇异，至少一个 $c_4,c_6$ 非零，且均为整数，所以 $H_E=\max(|c_4|^3,|c_6|^2)\ge1$，有精确恒等式
+\[
+H_W(E)^6=H_E,\qquad \log H_W(E)=\tfrac16\log H_E.
+\]
+
+\forward 由修正 Szpiro \topicref{018}，给定 $\varepsilon>0$ 取其参数 $6\varepsilon$，得到
+\[
+H_W(E)\le C_{6\varepsilon}^{1/6}N_E^{1+\varepsilon}.
+\]
+\backward 假设加权高度界，给定 $\delta>0$，取其参数 $\delta/6$，六次幂后即得
+\[
+H_E\le C_{\delta/6}^{\,6}N_E^{6+\delta}.
+\]
+这恢复 \topicref{018} 的全部量词，并由其独立逆向证明恢复 ABC。
+
+\paragraph{例子与同族关系。}
+$y^2=x^3-x$ 的极小模型有 $c_4=48,c_6=0$，故 $H_W=\sqrt{48}$。$c_6=0$ 不造成定义困难。若改用 $|\Delta|^{1/6}$，虽然同样具有合适的尺度权重，但只得到原始 Szpiro 的归一化，不能用来替代本条；关键差异仍是差值与最大值之间的控制方向。
 
 \entry{044}{模度数与 Faltings 高度的研究边界}
 \topicclass{相关猜想}
-设 $E/\mathbb Q$ 为最优模椭圆曲线，$d_E$ 为从 $X_0(N_E)$ 到 $E$ 的最优模参数化次数。Pasten \cite{pasten} 作者稿第16页猜想3.2要求存在统一的常数，使
+设 $E/\mathbb Q$ 为最优模椭圆曲线，$d_E$ 为其最优模参数化次数。讨论一致界 $\log d_E\ll\log N_E$ 及相关高度猜想，不将它们列为经典 ABC 的严格等价判据。
+
+\paragraph{模参数化及高度的区别。}
+模性定理把有理数域上的椭圆曲线与权2新形式联系起来。在最优曲线情形，取模参数化 $\phi:X_0(N_E)\to E$，其次数 $d_E$ 为正整数；Manin 常数 $c_f$ 由 Néron 微分的拉回与归一化新形式之间的比例确定。Faltings 高度衡量阿拉克洛夫几何复杂度，不应与 $h(j)$ 或极小不变量加权高度简单等同。Pasten \cite{pasten} 2018年作者稿第16页猜想3.1、3.2分别提出高度与模度数的对数导子上界。
+
+\paragraph{文献中的公式与推论。}
+在该文归一化下，最优曲线的公式(5)为
 \[
-\log d_E\ll\log N_E .
+\log d_E=2\log(2\pi c_f)+2\log\|f\|_2+2h_F(E),
 \]
-这是一致多项式增长界，并不指定指数为 $2+\varepsilon$。令 $c_f$ 为关联模形式的 Manin 常数，Frey 的版本控制 $\log(d_E/c_f^2)$。该作者稿第16页式(5)、(6)将模度数、Manin 常数、Petersson 范数与 Faltings 高度联系起来；注3.3说明含 Manin 常数的版本与该文猜想3.1（高度的对数导子界）有已知等价关系，并指出当加性约化仅限固定有限素数集时可借该文推论10.2控制 Manin 常数。这里讨论的是这些对数数量级版本，不能把它们直接替换为经典 ABC的精确 $1+\varepsilon$ 指数。此条讨论相关猜想与文献边界，不计入经典 ABC严格等价判据。
+其中 $\|f\|_2$ 是 Petersson 范数，$h_F$ 采用该文的高度归一化。公式(6)给出一般同源曲线的高度上界 $h_F(E)\le\tfrac12\log d_E+9$（其中 $d_E$ 使用最优参数化的次数）。所以模度数猜想 $\log d_E\ll\log N_E$ 蕴含该文的高度猜想 $h_F(E)\ll\log N_E$，继而得到原始 Szpiro 型控制。此处引用的是文献中的模性、范数估计和高度比较，不在本书重证这些输入。
+
+\paragraph{Manin 常数及逻辑边界。}
+Frey 所提版本控制 $\log(d_E/c_f^2)$。Pasten 同页注3.3指出，这一版本与其高度猜想有已知等价关系，并讨论何时能由高度界反向控制不带 Manin 常数的模度数：例如加性约化只发生于固定有限素数集时，可应用该文推论10.2。该说明针对作者稿中的对数数量级猜想，不能仅凭记号相似推断经典 ABC 的精确误差指数。本专题不将任意统一多项式界 $d_E\ll N_E^C$ 改写成 $d_E\ll_\varepsilon N_E^{2+\varepsilon}$。这些是不同强度的陈述。此处仅登记相关猜想的已引用关系，保留对更精确等价性及后续文献发展的独立核查。
 
 \entry{098}{椭圆曲线整点的直接根基论证}
 \topicclass{条件推论}
