@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % 单文件离线构建入口；请置于空目录，执行 latexmk -xelatex abc-portable.tex。
 % 内嵌原始仓库模板及书目；不得在已有同名文件的目录编译。
-% 来源 blob: main=2f422609eeb1792b17eb2725b5c17800b9c43e00; bib=91b2ae53040f3c336457c444422368d793964abd; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
+% 来源 blob: main=481c5cf182fa8e59060f5201ca49c2a061547b8c; bib=91b2ae53040f3c336457c444422368d793964abd; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
 \begin{filecontents*}{elegantbook.cls}
 % -----------------------------------------------------------------------------
 % Start of file `elegantbook.cls'.
@@ -5442,6 +5442,70 @@ $x_4=26=2\cdot13$，素数13为该项的一次原始素因子，而2不是原始
 第一不等式来自逐次反推 $\log x_j\le 2^{j-k}\log x_k$ 并求有限几何级数。每个真因子至多为 $k$，故上面的整除关系与大小矛盾。
 \end{proof}
 因此本专题的普通 Zsigmondy 集恰为 $\{1\}$。ABC 在这里的额外作用是保证充分大指标有赋值恰为1的原始素因子，不能将这一加强与普通原始素因子的无条件存在性混同。
+
+\abctheorem{critical-mobius}{单临界整系数多项式的原始部分与 Möbius 反演。}
+设 $d\ge2,\ b\ge1$ 为整数，$f(T)=T^d+b$，$u_0=0,\ u_{n+1}=f(u_n)$。对 $n\ge1$ 定义
+\[
+D_n=\prod_{\substack{p\mid u_n\\p\nmid u_1\cdots u_{n-1}}}p^{v_p(u_n)}.
+\]
+空乘积为1。则无条件成立
+\[
+u_n=\prod_{r\mid n}D_r,\qquad
+D_n=\prod_{r\mid n}u_r^{\mu(n/r)}.
+\]
+这里 $\mu$ 为 Möbius 函数，第二个乘积虽允许负指数，结果必为正整数。各 $D_n$ 两两互素；对于 $n\ge2$ 恒有 $D_n>1$，故该族的普通原始素因子不存在指标至多为1，且仅当 $b=1$ 时指标1例外。
+\begin{proof}
+由归纳 $f^j(T)=u_j+T^dH_j(T)$，其中 $H_j\in\mathbb Z[T]$。因而 $u_{m+j}\equiv u_j\pmod{u_m}$；指标的 Euclid 算法给出 $\gcd(u_m,u_n)=u_{\gcd(m,n)}$。若 $p$ 首次于指标 $r$ 出现，则 $p\mid u_n$ 当且仅当 $r\mid n$。设 $e=v_p(u_r)>0$，由
+\[
+u_{(k+1)r}=u_r+u_{kr}^dH_r(u_{kr})
+\]
+及 $de>e$ 归纳得到 $v_p(u_{kr})=e$。因此逐素数比较得第一个乘积公式；乘法形式的 Möbius 反演给出第二式。不同首次出现指标不能共享素数，故各 $D_n$ 两两互素。
+
+设 $n\ge2$，$k=\lfloor n/2\rfloor$。若 $u_k=1$，则 $k=1,b=1$，真因子乘积为1而 $u_n>1$。其余情形，由 $u_{j+1}>u_j^d$ 与 $u_j\ge1$，
+\[
+\sum_{j=1}^{k}\log u_j
+\le\left(\sum_{j=0}^{k-1}d^{-j}\right)\log u_k
+<d\log u_k<\log u_{k+1}\le\log u_n.
+\]
+每个真因子 $r$ 至多为 $k$，且 $D_r\le u_r$。因此 $u_n/\prod_{r\mid n,\ r<n}D_r>1$，即 $D_n>1$。当 $n=1$ 时 $D_1=b$，结论成立。
+\end{proof}
+
+\abctheorem{critical-simple-asymptotic}{一次原始素因子乘积的近满高度下界。}
+沿用上一结论的 $f$ 与 $u_n$，记
+\[
+S_n=\prod_{\substack{p\mid D_n\\v_p(u_n)=1}}p.
+\]
+假设\topicref{001}，则对每个 $\eta>0$，存在 $C_{d,b,\eta}>0$ 及指标界，使
+\[
+C_{d,b,\eta}u_n^{1-\eta}\le S_n\le u_n
+\]
+对充分大的 $n$ 成立。特别地，
+\[
+\lim_{n\to\infty}\frac{\log S_n}{\log u_n}=1.
+\]
+\begin{proof}
+只需考虑 $0<\eta<1$。固定正整数 $j$，使 $d^{-j}<\eta/8$。多项式 $F=f^j$ 次数 $q=d^j$，无重根：若 $F(\gamma)=F'(\gamma)=0$，由链式法则某个 $0\le i<j$ 满足 $f^i(\gamma)=0$，遂有 $f^{j-i}(0)=0$，与正次轨道全为正矛盾。
+
+取 $\delta=\eta q/8$，对固定 $F$ 应用\topicref{026}，并以 $u_n=F(u_{n-j})\le A_F u_{n-j}^{q}$ 换算高度，得到
+\[
+\rad(u_n)\gg_{d,b,j,\eta}u_n^{1-(1+\delta)/q}
+\gg_{d,b,\eta} u_n^{1-\eta/4}.
+\]
+此处先固定 $j$，再令 $n\to\infty$，常数不要求关于迭代次数一致。令 $s_1(N)$ 为非零整数 $N$ 中赋值恰为1的素数乘积。由\topicref{028} 的逐素数不等式，
+\[
+s_1(u_n)\ge\frac{\rad(u_n)^2}{u_n}
+\gg_{d,b,\eta}u_n^{1-\eta/2}.
+\]
+非原始素数均首次出现于 $n$ 的某个真因子指标。仍记 $k=\lfloor n/2\rfloor$，它们的乘积至多为 $\prod_{r=1}^k u_r$。对于 $n$ 充分大，由上一结论的几何级数估计和 $u_{m+1}>u_m^d$，
+\[
+\log\left(\prod_{r=1}^k u_r\right)
+\le \frac{d}{d-1}\log u_k
+\le \frac{d}{d-1}d^{k-n}\log u_n
+=o(\log u_n).
+\]
+故充分大时旧素数乘积至多为 $u_n^{\eta/2}$，从 $s_1(u_n)$ 中删去旧素数即得所需下界。上界由 $S_n\mid u_n$。取对数、除以趋于无穷的 $\log u_n$，再令 $\eta\downarrow0$ 即得极限。
+\end{proof}
+该结论控制的是一次原始素因子的乘积，而非素数个数；它依赖 ABC，不能与上一结论的无条件普通原始素因子存在性混同。$d,b$ 固定，所用 ABC 常数及异常指标未必有效。
 
 \chapter{数域推广与函数域类比}
 区分固定数域、有界次数统一估计、有效版本与函数域中的无条件定理。类比和加强均不自动成为经典猜想的等价形式。
