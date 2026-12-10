@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==83, "辅助编号异常")
+    require(len(aux)==len(set(aux))==89, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -184,11 +184,22 @@ def logical_audit(tex, ids):
     for node,deps in ninth_support.items():
         require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第九轮辅助依赖 {node}")
     print("第九轮8条辅助支持登记通过；真实零点排斥及统一密度输入仍须独立证明")
+    tenth_support={
+        "twisted-local-factorization":["generalized-series-domination"],
+        "conductor-local-vanishing":[],
+        "mixed-character-bound":["conductor-local-vanishing","twisted-local-factorization"],
+        "real-character-diagonal":["conductor-local-vanishing","mixed-character-bound"],
+        "exceptional-model-sign":["real-character-diagonal"],
+        "large-conductor-exception-count":[],
+    }
+    for node,deps in tenth_support.items():
+        require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第十轮辅助依赖 {node}")
+    print("第十轮6条辅助支持登记通过；例外零点模型的正性间隙不代替实际主弧余项")
     # 直接从正文辅助结论块提取引用。每条依赖必须指向严格前置结论，
     # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
     headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
     order={m[1]:i for i,m in enumerate(headings)}
-    require(len(order)==83,"实际辅助标题异常")
+    require(len(order)==89,"实际辅助标题异常")
     edges=0
     for i,m in enumerate(headings):
         body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
@@ -201,7 +212,7 @@ def logical_audit(tex, ids):
 
 
 
-    print("17个双向判据及14个条件输入登记通过；83个辅助编号通过")
+    print("17个双向判据及14个条件输入登记通过；89个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -895,6 +906,40 @@ def review9_audit():
             beta+=1
     print(f"第九轮精确回归：诱导Gauss {gauss}，有限Fourier {finite}，局部支配 {domination}，Beta {beta}；合计 {gauss+finite+domination+beta}")
 
+def review10_audit():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import lcm
+    C={1:(1,),3:(0,1,-1),4:(0,1,0,-1),5:(0,1,-1,-1,1),8:(0,1,0,-1,0,-1,0,1)}
+    def chi(r,x):return C[r][x%r]
+    def local(r,s,N,M):
+        a=[x for x in range(M) if gcd(x*(N-x),M)==1]
+        return F(sum(chi(r,x)*chi(s,N-x) for x in a),len(a))
+    checks=[0]*5
+    for r,s in product(C,repeat=2):
+        L=lcm(r,s)
+        for N in range(2,82,2):
+            for M in (L,2*L,3*L,5*L):
+                require(local(r,s,N,M)==local(r,s,N,L),"局部提升不变性")
+                checks[0]+=1
+            if r==s and r>1 and N%r==0:
+                require(local(r,s,N,L)==chi(r,-1) and local(1,r,N,L)==0,"实特征对角符号")
+                checks[1]+=1
+            if (r,s) in [(4,1),(1,4),(8,1),(1,8),(4,8),(8,4)]:
+                require(local(r,s,N,L)==0,"不等导子指数")
+                checks[2]+=1
+    for r in (3,4,5,8):
+        for N in range(2,202,2):
+            expected=F(-chi(r,N),r-2) if r in (3,5) and gcd(r,N)==1 else F(0)
+            require(local(1,r,N,r)==expected,"混合项公式")
+            checks[3]+=1
+    for X,C0,Y in product((10,37,100,250),(1,2,6,15),(1,3,7,12)):
+        R=list(range(Y,Y+7))
+        actual=sum(any(C0*n%r==0 for r in R) for n in range(1,X+1))
+        require(actual<=F(len(R)*C0*X,Y),"整除异常数")
+        checks[4]+=1
+    print(f"第十轮精确回归：局部提升、对角、消失、混合项、整除 {checks}；合计 {sum(checks)}")
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -951,5 +996,6 @@ if __name__ == "__main__":
         review7_audit()
         review8_audit()
         review9_audit()
+        review10_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
