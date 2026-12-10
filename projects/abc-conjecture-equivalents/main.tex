@@ -4505,8 +4505,125 @@ K(a-p_*)\le \sum_i y_i\delta_i\le K(b-p_*).
 \end{proof}
 Pasten 第6页第5.4节的分箱中心是已选箱内的参考向量，故每一坐标的同箱差值区间确实包含0。由上引理可补全原文从单边不等式过渡至取值范围的说明。此处并非仅因各差值绝对值至多 $1/m$ 就断言范围至多 $1/m$，也不需要将箱内参考点选在区间中心。
 
-\paragraph{第3--4节的进一步核查范围。}
-第3节的高度下界依赖两族多项式行的线性独立：在 $V$ 与其第一坐标平移集上相减后，利用上一注入性定理，最高加权次数项乘以非零因子 $1-z$，从而排除非零多项式行关系。局部整除部分还须在分母与 $Q$ 互素的有理数环中处理行消元，再回到整数行列式。第4节使用指数和正交性、Erdős--Turán 不等式及平方平均来控制坏乘子；已核对其公式，尚未在本书重证全部行列式高度与差异度估计。因此不能把本段的局部独立论证称为对主定理的完整独立认证。
+\paragraph{第3节的高度不等式：分母与整数行列式。}
+在前面的加权注入性定理中，进一步要求 $|v_i|\le mq/2$，令 $S=V\cup(V+e')$，其中 $e'=(1,0,\ldots,0)$。取整数 $Q\ge2$，并将分母与 $Q$ 互素的有理数构成的环记为
+\[
+\mathcal R_Q=\{a/b:a,b\in\mathbb Z,\ b\ne0,\ \gcd(b,Q)=1\}.
+\]
+所谓 $Q$-单位，指此环的可逆元，等价于最简分子分母都与 $Q$ 互素。设 $z,w_i$ 为该环的单位，$z\ne1$，$z-1\in Q^q\mathcal R_Q$。又设存在正整数单位 $\rho_*,\rho_i\le e^t$，使 $\rho_iw_i-\rho_*\in Q\mathcal R_Q$。令 $\psi(x,y)=z^xw^y$，用本原整数向量 $(b_s)_{s\in S}$ 表示其全部值的射影类，并定义 $h_S(\psi)=\log\max_s|b_s|$。
+
+\abclemma{localization-integer-divisibility}{局部化整除回到整数的判别。}
+对于任意非负整数 $a$，
+\[
+Q^a\mathcal R_Q\cap\mathbb Z=Q^a\mathbb Z.
+\]
+若整数矩阵的一组行可经 $\mathcal R_Q$ 上加减其他行的倍数，使其中第 $i$ 行各元素均属于 $Q^{a_i}\mathcal R_Q$，且这些行变换保持行列式，则其任意使用全部这些行的方阵行列式被 $Q^{\sum_i a_i}$ 整除。
+\begin{proof}
+若整数 $n=Q^au/v$ 且 $\gcd(v,Q)=1$，则 $Q^a\mid nv$，由互素性知 $Q^a\mid n$。反向显然。行变换后的行列式可从各行提取相应的 $Q^{a_i}$，余下矩阵在环 $\mathcal R_Q$ 上，故原行列式属于 $Q^{\sum_i a_i}\mathcal R_Q$。由于原矩阵整系数，再应用交集公式。
+\end{proof}
+这一引理特别适用于复合模数 $Q$，不要求 $Q$ 为素数或平方自由。
+
+\abctheorem{weighted-height-determinant}{加权插值的行列式高度下界。}
+在上述全部假设下，有绝对隐含常数的估计
+\[
+\frac{\log Q-t}{2}
+\le\frac{h_S(\psi)}D+\frac{t}{m+1}+O(m2^m).
+\]
+\begin{proof}
+若 $t>\log Q$ 则结论直接成立，故只需考虑 $t\le\log Q$。取 $n=x+\lceil K/2\rceil$，则由 $|v_i|\le mq/2$、$|y|\le K$ 及平移集的定义，$n\ge0$ 且 $n+|y|=O(D)$，常数绝对。令 $f_i=\rho_iw_i/\rho_*$，有 $f_i-1\in Q\mathcal R_Q$。选择 $\gamma$ 使 $b_s=\gamma z^nw^y$。因为所有 $z^nw^y$ 是 $Q$-单位且 $(b_s)$ 本原，对每个 $p\mid Q$ 必有 $v_p(\gamma)=0$，所以 $\gamma$ 也是 $Q$-单位。
+
+构造以 $S$ 为列指标的两族整数行：
+\[
+A_{r,\nu}=\binom nr\binom y\nu,\qquad qr+|\nu|<D,
+\]
+\[
+C_\beta=b_s\binom y\beta\rho_*^{K-|y|}\rho^{y-\beta},
+\qquad|\beta|<D/2.
+\]
+后一行在 $y\not\ge\beta$ 时按零定义，故不出现负整数幂的分母。记两族行数为 $N_0,N_1$。
+
+若两族行存在有理线性关系，则可写为 $P(x,y)+z^nf^yG(y)=0$，其中 $P$ 加权次数小于 $D$，$G$ 普通次数小于 $D/2$。对 $V$ 上的点及其平移点消去第二项，得到 $P(x+1,y)-zP(x,y)=0$。加权注入性保证它是恒等式，其最高权次部分为 $(1-z)P_{\rm top}$，所以 $P=0$；继而 $G=0$。两族二项式基底分别由其最高次项的三角变换知线性独立，故存在用全部 $N=N_0+N_1$ 行的非零整数方阵子式 $\Delta$。
+
+为计算其整除性，先将 $C_\beta$ 改写成
+\[
+\gamma \rho_*^{K-|\beta|}w^\beta
+ \binom y\beta z^n f^{y-\beta}.
+\]
+对 $y\ge\beta$ 使用二项式展开和恒等式
+$\binom y\beta\binom{y-\beta}{\nu-\beta}
+=\binom y\nu\binom\nu\beta$，得到其在所有 $A_{r,\nu}$（不限制权次）中的有限展开，系数为
+\[
+\gamma\rho_*^{K-|\beta|}w^\beta
+\binom\nu\beta(z-1)^r(f-1)^{\nu-\beta},
+\qquad \nu\ge\beta.
+\]
+当 $y\not\ge\beta$ 时展开两边都为零。每个系数属于 $Q^{qr+|\nu|-|\beta|}\mathcal R_Q$。减去已有低权次行后，余下的 $C_\beta$ 行全部属于 $Q^{D-|\beta|}\mathcal R_Q$。这些消元不改变所取子式；应用上一引理，
+\[
+Q^{\sum_\beta(D-|\beta|)}\mid\Delta.
+\]
+
+上界必须作用于消元前的整数矩阵，不能假定消元后行范数不增长。第一族行的元素绝对值至多 $2^{n+|y|}=\exp(O(D))$，第二族行至多
+$2^K\exp(h_S(\psi)+(K-|\beta|)t)$。Hadamard 不等式（参见 \cite{hornjohnson2013}）比较各行的欧氏范数，给出
+\[
+\log|\Delta|\le N_1h_S(\psi)
++\sum_\beta(K-|\beta|)t+O(ND).
+\]
+这里 $\log N=O(D)$，因为 $N\le(m+2)2^{D+m}$。将 $\nu$ 唯一写成 $2\beta+\epsilon$，$\epsilon\in\{0,1\}^m$，则 $|\nu|<D$ 保证 $|\beta|<D/2$；结合 $r\le m$，得到 $N_0\le(m+1)2^mN_1$。由于 $\Delta\ne0$，其整除性给出对数下界。与上界相减并使用 $K-D=q$，
+\[
+\sum_\beta(D-|\beta|)(\log Q-t)
+\le N_1(h_S(\psi)+qt)+O(ND).
+\]
+除以 $DN_1$，再用 $D-|\beta|>D/2$ 与 $q/D=1/(m+1)$ 即得结论。
+\end{proof}
+这对应 \cite{pasten2026bound} 第3--4页引理3.1。原文最后一段出现的 $N!$ 应按求和指标理解为 $N_1$ 项；本证明直接使用第二族行数而不依赖该排印。局部化整除、非零子式和消元前的实范数上界是三个独立步骤，缺一不可。
+
+\paragraph{有限圆周分布的外部输入。}
+对圆周上的 $N$ 个带重数点 $\theta_j$，定义未归一化差异度为
+$\sup_I|\#\{j:\theta_j\in I\}-N|I||$，其中 $I$ 遍历圆弧，$|I|$ 是归一化长度。Erdős--Turán 不等式 \cite{erdosturan1948,kuipersniederreiter1974} 给出对任意正整数 $L$ 的上界
+\[
+C\left(\frac{N}{L+1}
++\sum_{b=1}^L\frac1b
+\left|\sum_j e^{2\pi ib\theta_j}\right|\right)
+\]
+且 $C$ 为绝对常数。它适用于重复点及非均匀间距；不能在乘子不与模数互素时擅自删除重复点。
+
+\abctheorem{multiplier-arc-exception}{离散乘子的圆弧异常数界。}
+设 $J$ 是模整数 $A\ge1$ 的 $N\ge1$ 个互异剩余类，$X\ge1$，$0<\xi<1/4$。除
+\[
+O\left(\frac{X+A}{N\xi^3}\right)
+\]
+个区间 $(X,2X]$ 中的整数 $r$ 外，圆周上任意长度 $2\xi$ 的弧都含至少 $N\xi$ 个点 $rj/A\bmod1$，按重数计。隐含常数绝对。
+\begin{proof}
+写 $S_b(r)=\sum_{j\in J}e^{2\pi ibrj/A}$。有限几何级数正交性给出精确恒等式
+\[
+\sum_{r=1}^A|S_b(r)|^2
+=A\#\{(j,k)\in J^2:A\mid b(j-k)\}
+\le AN\gcd(A,b).
+\]
+最后一步因每个固定 $j$ 至多有 $\gcd(A,b)$ 个合适的剩余类。利用周期性，覆盖区间所需的完整周期数至多 $X/A+2$，故
+\[
+\sum_{X<r\le2X}|S_b(r)|^2
+\le (X+2A)Nb .
+\]
+若某弧只有少于 $N\xi$ 个点，则该乘子的差异度至少 $N\xi$。在 Erdős--Turán 不等式中取 $L=\lceil C_1/\xi\rceil$，其中 $C_1$ 为充分大的绝对常数，使首项被左侧吸收。记 $F(r)=\sum_{b\le L}|S_b(r)|/b$，则每个异常乘子满足 $F(r)\gg N\xi$。在整个有限乘子区间应用欧氏范数三角不等式，
+\[
+\left(\sum_r F(r)^2\right)^{1/2}
+\ll \sqrt{(X+A)N}\sum_{b\le L}b^{-1/2}
+\ll\sqrt{(X+A)NL}.
+\]
+因此若异常数为 $E$，有 $E N^2\xi^2\ll (X+A)NL$。代入 $L\ll1/\xi$ 即得。
+\end{proof}
+这是 \cite{pasten2026bound} 第4页引理4.1的定量结论。该定理排除的是整数乘子，并非直接给出素数乘子的正比例；还需要将异常数与区间内素数个数比较。原文第5节的选素数步骤及全部渐近参数依赖仍应另行审查。
+
+\paragraph{素数乘子的充分存在条件。}
+记绝对异常常数为 $C_2$。若 $X$ 足够大且
+\[
+\frac{C_2(X+A)}{N\xi^3}<\pi(2X)-\pi(X),
+\]
+则至少有一个区间内素数乘子满足上述每弧密度要求。证明只需将所有素数视为整数乘子的子集。由素数定理，若 $A\le X$ 且 $N\xi^3/\log X\to\infty$，则该充分条件最终成立。若 $A$ 大于 $X$，则必须保留 $A/X$ 因子；这正是使用周期平方平均时不能无条件将模数规模删除的原因。
+
+\paragraph{经典文献脉络与独立核查边界。}
+早期的有效指数型界见 \cite{stewarttijdeman1986,stewartyu1991,stewartyu}。此外 Murty--Pasten \cite{murtypasten2013} 从模形式出发研究有效丢番图逼近和单位方程，提供与对数线性形式不同的路径。本书本节完成了加权评价、行列式高度下界及异常乘子计数的证明链条，其中深层赋值乘积估计、Erdős--Turán 不等式仍作为已发表外部输入。并未据此宣称已审完预印本第5节所有分箱参数的全局匹配或得到其主定理的完整独立认证，更不将该次指数界等同于经典 ABC。
 
 \abctheorem{subexponential-bound-inversion}{次指数型根基界的逆向换算与逻辑强度。}
 假定存在绝对常数 $\kappa>0$，使充分大的标准三元组满足
