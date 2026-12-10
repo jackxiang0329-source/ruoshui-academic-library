@@ -114,6 +114,41 @@ for k in range(1, 202, 2):
         extra += 1
 print(f"第二批新增有限回归 {extra} 项；另核对精确系数及指数级数下界")
 
+
+# 第三批：整数除数函数、Farey分离、二进块以及欧拉权重。
+from math import comb
+third = 0
+for n in range(1,2001):
+    fs = Counter(factors(n))
+    d = d4 = 1
+    for a in fs.values():
+        d *= a+1
+        d4 *= comb(a+3,3)
+    assert d*d <= d4
+    phi = n
+    for p in fs:
+        phi = phi//p*(p-1)
+    # 以有限调和和代替对数，核对证明中的更精确乘积界。
+    assert Fraction(n,phi) <= 2*sum((Fraction(1,j) for j in range(1,n+1)),Fraction(0))
+    third += 2
+for X in range(1,31):
+    pts = sorted({Fraction(b,q)%1 for q in range(1,X+1) for b in range(1,q+1) if gcd(b,q)==1})
+    for j in range(len(pts)):
+        for k in range(j+1,len(pts)):
+            gap = pts[k]-pts[j]
+            assert min(gap,1-gap) >= Fraction(1,X*X)
+            third += 1
+for D in range(1,51):
+    for Q in range(D+1,101):
+        B = D
+        blocks = []
+        while B<Q:
+            blocks.append(B)
+            B *= 2
+        assert sum(blocks)<2*Q and sum((Fraction(1,b) for b in blocks),Fraction(0))<Fraction(2,D)
+        third += 1
+print(f"第三批新增有限回归 {third} 项")
+
 if "--log" in sys.argv:
     log = Path(sys.argv[sys.argv.index("--log")+1]).read_text(errors="replace")
     bad = r"undefined references|undefined citations|Citation .* undefined|Reference .* undefined|Missing character:|Overfull \\[hv]box|LaTeX Error|Rerun to get cross-references right"
