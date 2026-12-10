@@ -260,3 +260,49 @@ for n in range(2,14):
             old_product *= critical[j]
     assert old_product < critical[n]
 print(f"临界轨道强整除：{critical_count}组，真因子乘积12组")
+
+# 单临界多项式 x^d+b：Möbius 反演与原始部分（精确整数）。
+def mobius_small(n):
+    sign, p = 1, 2
+    while p*p <= n:
+        if n % p == 0:
+            n //= p
+            sign = -sign
+            if n % p == 0:
+                return 0
+        p += 1
+    return -sign if n > 1 else sign
+
+rigid_checks = mobius_checks = coprime_checks = old_checks = 0
+for d in range(2, 6):
+    for b in range(1, 7):
+        u, D = [0], [0]
+        for n in range(1, 7):
+            u.append(u[-1]**d + b)
+        for n in range(1, 7):
+            for m in range(1, 7):
+                assert gcd(u[m], u[n]) == u[gcd(m, n)]
+                rigid_checks += 1
+            numerator = denominator = previous = old_product = 1
+            for r in range(1, n+1):
+                if n % r:
+                    continue
+                sign = mobius_small(n//r)
+                if sign == 1:
+                    numerator *= u[r]
+                elif sign == -1:
+                    denominator *= u[r]
+                if r < n:
+                    previous *= D[r]
+                    old_product *= u[r]
+            assert numerator % denominator == 0
+            D.append(numerator//denominator)
+            assert D[n]*previous == u[n]
+            mobius_checks += 1
+            if n >= 2:
+                assert D[n] > 1 and old_product < u[n]
+                old_checks += 1
+            for r in range(1, n):
+                assert gcd(D[r], D[n]) == 1
+                coprime_checks += 1
+print(f"单临界轨道回归：强整除{rigid_checks}、反演{mobius_checks}、互素{coprime_checks}、增长{old_checks}组")
