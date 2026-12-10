@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==75, "辅助编号异常")
+    require(len(aux)==len(set(aux))==83, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -171,11 +171,24 @@ def logical_audit(tex, ids):
     for node,deps in eighth_support.items():
         require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第八轮辅助依赖 {node}")
     print("第八轮7条辅助支持登记通过；幂次主弧输入仍为明确假设")
+    ninth_support={
+        "induced-gauss":["primitive-gauss"],
+        "twisted-local-finite":[],
+        "beta-zero-integral":[],
+        "beta-uniform-near-one":["beta-zero-integral"],
+        "generalized-series-domination":["twisted-local-finite","induced-gauss"],
+        "gallagher-window":[],
+        "repulsion-tail-budget":["zero-density-weighted-tail"],
+        "zero-pair-budget":["generalized-series-domination","beta-uniform-near-one"],
+    }
+    for node,deps in ninth_support.items():
+        require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第九轮辅助依赖 {node}")
+    print("第九轮8条辅助支持登记通过；真实零点排斥及统一密度输入仍须独立证明")
     # 直接从正文辅助结论块提取引用。每条依赖必须指向严格前置结论，
     # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
     headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
     order={m[1]:i for i,m in enumerate(headings)}
-    require(len(order)==75,"实际辅助标题异常")
+    require(len(order)==83,"实际辅助标题异常")
     edges=0
     for i,m in enumerate(headings):
         body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
@@ -188,7 +201,7 @@ def logical_audit(tex, ids):
 
 
 
-    print("17个双向判据及14个条件输入登记通过；75个辅助编号通过")
+    print("17个双向判据及14个条件输入登记通过；83个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -203,7 +216,7 @@ def source_audit():
     classes = re.findall(r"(?m)^\\topicclass\{([^}]+)\}", tex)
     require(len(classes) == len(ids), "逻辑分类数量不符")
     keys = re.findall(r"(?m)^@\w+\{([^,]+),", bib)
-    require(len(keys) == len(set(keys)) == 23, "书目数量或重复异常")
+    require(len(keys) == len(set(keys)) == 24, "书目数量或重复异常")
     require(all(k.strip() in keys for c in re.findall(r"\\cite\{([^}]+)\}", tex)
                 for k in c.split(",")), "失效引文")
     require(all(i in ids for i in re.findall(r"\\topicref\{(\d{3})\}", tex)), "失效专题引用")
@@ -833,6 +846,55 @@ def review8_audit():
             mix+=1
     print(f"第八轮精确回归：逐点 {point}，有限矩误差 {moment}，混合矩 {mix}，CRT {crt}；合计 {point+moment+mix+crt}")
 
+def review9_audit():
+    from fractions import Fraction as F
+    from math import lcm,comb,factorial
+    from functools import lru_cache
+    @lru_cache(None)
+    def ds(n):return tuple(d for d in range(1,n+1) if n%d==0)
+    @lru_cache(None)
+    def mu(n):return 1 if n==1 else -sum(mu(d) for d in ds(n) if d!=n)
+    @lru_cache(None)
+    def phi(n):return sum(gcd(a,n)==1 for a in range(n))
+    @lru_cache(None)
+    def c(q,n):return sum(d*mu(q//d) for d in ds(gcd(q,n)))
+    chars={1:(1,),3:(0,1,-1),4:(0,1,0,-1),5:(0,1,-1,-1,1),8:(0,1,0,-1,0,-1,0,1)}
+    def chi(r,n):return chars[r][n%r]
+    def ind(r,q,n):return chi(r,n) if gcd(n,q)==1 else 0
+    # 取差的模平方的全 Galois 迹；Ramanujan 和使检查完全整数化。
+    gauss=0
+    for r in chars:
+        for m in range(1,13):
+            q=r*m
+            coeff=[ind(r,q,a) for a in range(q)]
+            for a in range(r):coeff[a*m]-=mu(m)*chi(r,m)*chi(r,a)
+            trace=sum(v*w*c(q,(a-b)%q) for a,v in enumerate(coeff) if v for b,w in enumerate(coeff) if w)
+            require(trace==0,"诱导Gauss和精确迹")
+            gauss+=1
+    finite=domination=0
+    for r in chars:
+        for t in chars:
+            L=lcm(r,t)
+            for M in (L,2*L,3*L):
+                for N in range(2,18,2):
+                    K=F(M*sum(ind(r,M,x)*ind(t,M,N-x) for x in range(M)),phi(M)**2)
+                    rhs=F(0)
+                    for q in ds(M):
+                        if q%L:continue
+                        v=sum(ind(r,q,x)*ind(t,q,y)*c(q,(x+y-N)%q) for x in range(q) if ind(r,q,x) for y in range(q) if ind(t,q,y))
+                        rhs+=F(v,phi(q)**2)
+                    require(K==rhs,"广义局部计数有限Fourier展开")
+                    finite+=1
+                    ordinary=F(M*sum(gcd(x*(N-x),M)==1 for x in range(M)),phi(M)**2)
+                    require(abs(K)<=ordinary,"有限支配")
+                    domination+=1
+    beta=0
+    for a in range(1,13):
+        for b in range(1,13):
+            require(sum(F((-1)**j*comb(b-1,j),a+j) for j in range(b))==F(factorial(a-1)*factorial(b-1),factorial(a+b-1)),"整数Beta积分")
+            beta+=1
+    print(f"第九轮精确回归：诱导Gauss {gauss}，有限Fourier {finite}，局部支配 {domination}，Beta {beta}；合计 {gauss+finite+domination+beta}")
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -888,5 +950,6 @@ if __name__ == "__main__":
         review6_audit()
         review7_audit()
         review8_audit()
+        review9_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
