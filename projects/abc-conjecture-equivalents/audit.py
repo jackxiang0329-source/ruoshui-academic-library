@@ -2,10 +2,18 @@
 from pathlib import Path
 from math import gcd
 import re
+import json
 
 s = Path(__file__).with_name("main.tex").read_text(encoding="utf-8")
 nums = re.findall(r"\\entry\{(\d{3})\}", s)
-assert nums == [f"{i:03d}" for i in range(1, len(nums)+1)]
+layout = json.loads(Path(__file__).with_name("chapter-layout.json").read_text(encoding="utf-8"))
+assert sorted(nums) == [f"{i:03d}" for i in range(1,101)]
+assert nums == layout["order"]
+assert len(layout["chapters"]) == 10
+assert [i for ch in layout["chapters"] for i in ch["ids"]] == nums
+assert re.findall(r"\\chapter\{([^\n]+)\}", s) == [ch["title"] for ch in layout["chapters"]]
+assert len(re.findall(r"\\topicclass\{[^}]+\}", s)) == 100
+assert all(k in nums for k in re.findall(r"\\topicref\{(\d{3})\}", s))
 stack = []
 for kind, env in re.findall(r"\\(begin|end)\{([^}]+)\}", s):
     if kind == "begin":
