@@ -1026,3 +1026,22 @@ for p in range(1,101):
         m=2*q//(3*p)+1
         assert 3*m*p>2*q
 print(f"根基分层组合关系：{moment_triples}组；指定矩阶10000组")
+
+
+# Pasten加权插值行数及整除指数：精确整数计数，不依赖浮点数。
+from math import comb as weighted_comb
+weighted_cases=0
+for m in range(2,21):
+    for q in (2,3,5,7,11,13,17,19,23,29,31):
+        D=(m+1)*q
+        K=D+q
+        L=(D+1)//2-1
+        N1=weighted_comb(L+m,m)
+        N0=sum(weighted_comb(D-1-q*r+m,m) for r in range(m+1))
+        J=sum((D-j)*weighted_comb(j+m-1,m-1) for j in range(L+1))
+        assert J*(m+1)==N1*((m+1)*D-m*L)
+        assert N0<=(m+1)*2**m*N1 and N0+N1<=2**(2*D)
+        assert 2*K+4<=4*D
+        weighted_cases+=1
+assert weighted_cases==209
+print(f"加权插值行数与整除指数：{weighted_cases}组")
