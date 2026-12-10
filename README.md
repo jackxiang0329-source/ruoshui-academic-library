@@ -8,6 +8,8 @@
 
 - [《黎曼猜想的等价形式精选（100 条）》](projects/riemann-hypothesis-equivalents/README.md) · ElegantBook 中文专题讲义（文献与证明路线稿）
 
+- [《ABC 猜想的等价形式》](projects/abc-conjecture-equivalents/README.md) · ElegantBook 中文专题讲义（首批20个命题，按逻辑关系分类）
+
 ## 百图讲义
 
 | 讲义 | 源码 |
