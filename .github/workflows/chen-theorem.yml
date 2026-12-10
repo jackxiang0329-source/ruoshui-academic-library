@@ -10,18 +10,45 @@ on:
 permissions:
   contents: read
 jobs:
-  audit-build:
+  finite-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python 全量有限回归
+        run: python3 -u projects/chen-theorem/audit.py
+  numeric-certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 双参数筛积分证书
+        run: node projects/chen-theorem/cert_double_sieve.js
+      - name: Buchstab 函数证书
+        run: node projects/chen-theorem/cert_buchstab.js
+  typeset:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Python 全量精确审计
-        run: python3 projects/chen-theorem/audit.py
       - name: 安装 XeLaTeX、Biber 和中文字体
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-science texlive-fonts-recommended texlive-fonts-extra latexmk biber fonts-liberation poppler-utils
+      - name: 字体及工具预检
+        run: |
+          xelatex --version
+          biber --version
+          kpsewhich FandolSong-Regular.otf
+          kpsewhich FandolHei-Regular.otf
+          kpsewhich FandolKai-Regular.otf
+          kpsewhich FandolFang-Regular.otf
       - name: 编译与日志检查
+        env:
+          CHEN_SKIP_AUDIT: '1'
         run: bash projects/chen-theorem/build.sh
       - name: 保存编译证据
         if: always()
