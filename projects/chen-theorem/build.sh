@@ -7,6 +7,8 @@ if [[ "${CHEN_SKIP_AUDIT:-0}" != 1 ]]; then
   python3 audit.py
   node cert_double_sieve.js
   node cert_buchstab.js
+  node cert_fouvry.js
+  node cert_merge.js
 fi
 latexmk -gg -xelatex -interaction=nonstopmode -halt-on-error -file-line-error -recorder main.tex
 test -s main.pdf
