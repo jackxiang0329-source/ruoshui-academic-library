@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % 单文件离线构建入口；请置于空目录，执行 latexmk -xelatex abc-portable.tex。
 % 内嵌原始仓库模板及书目；不得在已有同名文件的目录编译。
-% 来源 blob: main=481c5cf182fa8e59060f5201ca49c2a061547b8c; bib=91b2ae53040f3c336457c444422368d793964abd; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
+% 来源 blob: main=c313068c1749249d68204c327292afc8bc836d17; bib=91b2ae53040f3c336457c444422368d793964abd; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
 \begin{filecontents*}{elegantbook.cls}
 % -----------------------------------------------------------------------------
 % Start of file `elegantbook.cls'.
@@ -5594,6 +5594,89 @@ h(P)\le d(P)+r_T(P)+\psi_G(h(P)).
 在局部整数环 $\mathcal O_{K_{\mathfrak p}}$ 上，$T^n-a$ 的根为单位，且导数 $nT^{n-1}$ 在商代数中为单位。因此该首一多项式定义有限 etale 代数；其各域因子为非分歧局部扩张。加入 $x$ 后，$1-a$ 及 $n$ 仍为单位，重复相同论证加入 $y$。非分歧扩张的复合仍非分歧，故所述结论成立。这里不要求 $K$ 包含全部 $n$ 次单位根。
 \end{proof}
 对 $P=(a:1-a:1)$，根基支集之外恰好是 $a,1-a$ 都为单位的位置。因此相对判别式仅可能支撑在原根基支集及整除 $n$ 的素理想上。这只是支集控制，并非对判别式指数的完整一致估计；野分歧指数仍须另行控制。
+
+\abclemma{kummer-tame-index}{Fermat 提升的驯分歧指数。}
+沿用 $L=K(x,y)$、$x^n=a$、$y^n=1-a$，设 $\mathfrak p$ 的剩余特征 $p$ 不整除 $n$，记
+\[
+s=v_{\mathfrak p}(a),\quad t=v_{\mathfrak p}(1-a),\quad
+g_0=\gcd(n,s,t).
+\]
+这里最大公因子取正值，允许 $s,t$ 为负数或零。则对每个 $\mathfrak P\mid\mathfrak p$，
+\[
+e_{\mathfrak P/\mathfrak p}=n/g_0,\qquad
+\delta_{\mathfrak P/\mathfrak p}=n/g_0-1 .
+\]
+\begin{proof}
+取局部域 $F=K_{\mathfrak p}$ 的统一化元 $\pi$，写 $a=\pi^s u,\ 1-a=\pi^t v$，其中 $u,v$ 为单位。由于 $p\nmid n$，有限剩余域的适当扩张包含 $u,v$ 的剩余类的 $n$ 次根及全部 $n$ 次单位根。取对应的有限非分歧扩张 $F'/F$，Hensel 引理将这些非零单根提升，因此 $F'$ 包含所需单位根及 $u,v$ 的 $n$ 次根。
+
+在固定代数闭包中取 $\rho^n=\pi$。于是 $F'(x,y)=F'(\rho^s,\rho^t)$，因为可能的根选择仅相差已经属于 $F'$ 的单位根。由 Bézout 恒等式，存在整数 $A,B,C$ 使 $As+Bt+Cn=g_0$，故 $\rho^{g_0}\in F'(\rho^s,\rho^t)$；反过来 $g_0$ 整除 $s,t$，所以
+\[
+F'(x,y)=F'(\rho^{g_0}).
+\]
+多项式 $T^{n/g_0}-\pi$ 为 Eisenstein，故此扩张完全分歧，次数为 $n/g_0$。有限非分歧基变换不改变分歧指数：对 $E=F(x,y)$，复合 $EF'/E$ 非分歧，且 $F'/F$ 非分歧，比较两条塔的分歧指数即可。故 $E/F$ 的分歧指数为 $n/g_0$，与根的选取无关。该指数不被 $p$ 整除，因此为驯分歧，不同指数等于分歧指数减1。
+\end{proof}
+特别地，当 $s,t$ 都为 $n$ 的倍数时，即使 $\mathfrak p$ 属于三点根基支集，提升仍可能非分歧。只依据根基支集无法确定每一个局部不同指数。
+
+\abclemma{local-different-upper}{局部不同指数的统一上界。}
+设 $E/F$ 为有限扩张的 $p$ 进局部域，$e=e(E/F)$，$\delta=v_E(\mathfrak D_{E/F})$。采用整数归一化的局部赋值，则
+\[
+e-1\le\delta\le e-1+e\,v_F(e).
+\]
+\begin{proof}
+取最大非分歧中间域 $F_0/F$，则 $E/F_0$ 完全分歧，次数 $e$，且不同理想由该完全分歧扩张决定。取 $E$ 的统一化元 $\varpi$，其在 $F_0$ 上的最小多项式为 Eisenstein 多项式
+\[
+G(T)=T^e+\sum_{j=0}^{e-1}c_jT^j.
+\]
+标准局部整数环单生成定理给出 $\mathcal O_E=\mathcal O_{F_0}[\varpi]$，从而 $\delta=v_E(G'(\varpi))$。当 $e=1$ 时直接成立。对 $e\ge2$，导数中非零的第 $j$ 次来源项 $jc_j\varpi^{j-1}$（$1\le j<e$）的赋值模 $e$ 等于 $j-1$，首项 $e\varpi^{e-1}$ 的赋值模 $e$ 等于 $e-1$。各非零项的赋值互不相同，最低赋值不会相消。因此
+\[
+\delta\le v_E(e\varpi^{e-1})=e\,v_F(e)+e-1.
+\]
+这里使用 $F_0/F$ 非分歧，故 $v_{F_0}(e)=v_F(e)$。其余导数项因 Eisenstein 条件均有赋值至少 $e+j-1$，而首项至少有赋值 $e-1$，故下界也成立。
+\end{proof}
+
+\abctheorem{kummer-discriminant-uniform}{Fermat 提升的统一判别式与截断根基界。}
+令 $P=(a:1-a:1)$、$Q=(x:y:1)$，$n\ge2$ 固定。记 $D(K)$ 为归一化对数判别式，置
+\[
+C_n=\sum_{p\mid n}\left(1+\left\lfloor\frac{2\log n}{\log p}\right\rfloor\right)\log p .
+\]
+则无条件地
+\[
+h(Q)=\frac{h(P)}n,\qquad r_L(Q)=r_L(P),
+\]
+并且
+\[
+0\le D(L)+r_L(Q)-D(K)-r_K(P)\le C_n .
+\]
+特别地，
+\[
+D(L)-D(K)\le r_K(P)-r_L(Q)+C_n\le r_K(P)+C_n.
+\]
+常数仅依赖提升次数 $n$，不依赖底域 $K$ 的次数或点 $a$。
+\begin{proof}
+逐位置比较 $n$ 次幂坐标，得到绝对高度的精确缩放；在 $L$ 中所有有限位置的坐标赋值也同时乘以 $n$，故截断支集完全相同。记 $S$ 为 $P$ 在 $K$ 上的根基支集。由引理~\abcauxref{discriminant-tower} 与定理~\abcauxref{radical-extension-loss}，所求差值精确等于
+\[
+\frac1{[L:\mathbb Q]}\sum_{\mathfrak p}\sum_{\mathfrak P\mid\mathfrak p}
+f_{\mathfrak P/\mathfrak p}
+\left(\delta_{\mathfrak P/\mathfrak p}
+-\mathbf 1_S(\mathfrak p)(e_{\mathfrak P/\mathfrak p}-1)\right)
+\log N\mathfrak p .
+\]
+每一项非负。对于 $p\nmid n$，若 $\mathfrak p\notin S$，由引理~\abcauxref{kummer-good} 无分歧；若 $\mathfrak p\in S$，由引理~\abcauxref{kummer-tame-index} 为驯分歧，故括号恰为零。因此只须估计 $p\mid n$ 的有限位置。
+
+写 $e_0=e(\mathfrak p/p)$，$f_0=f(\mathfrak p/p)$，$e=e(\mathfrak P/\mathfrak p)$，$f_1=f(\mathfrak P/\mathfrak p)$。因为 $[L:K]\le n^2$，有 $e\le n^2$；引理~\abcauxref{local-different-upper} 给出
+\[
+\delta\le e\left(1+e_0\left\lfloor\frac{2\log n}{\log p}\right\rfloor\right).
+\]
+利用 $e_0\ge1$、$\log N\mathfrak p=f_0\log p$，每个固定的 $p\mid n$ 的归一化贡献至多为
+\[
+\left(1+\left\lfloor\frac{2\log n}{\log p}\right\rfloor\right)
+\frac{\sum_{\mathfrak P\mid p} e_0 f_0 e f_1}{[L:\mathbb Q]}\log p
+=\left(1+\left\lfloor\frac{2\log n}{\log p}\right\rfloor\right)\log p .
+\]
+最后对 $p\mid n$ 求和。该证明不假设扩张为 Galois，也没有将野分歧不同指数误当成 $e-1$。
+\end{proof}
+\paragraph{归约能力的边界。}
+此处控制的是根式提升本身的判别式与根基组合，并未证明受限邻域中的高度不等式。虽然提升后的高度精确缩小为原来的 $1/n$，直接在提升点上应用高度不等式再乘 $n$，通常会把右侧根基与判别式的系数一并放大。因此不能用上述引理代替非临界 Belyi 映射及误差传递，也不能由它推出整数 ABC 或一般数域 ABC。
 
 \paragraph{Chevalley--Weil 原理及适用范围。}
 对固定有限 etale 覆盖 $\widetilde X\to X$（光滑射影曲线），删去底域有限素理想后，覆盖可扩展为固定整数环上的有限 etale 态射。底曲线有理点由适当性延拓为好素数处截面；拉回覆盖给出有限 etale 局部代数，故提升点的域扩张在这些素数处非分歧。若覆盖只在去掉标记点的开曲线上 etale，则还须排除截面碰到被删除除子的素数。上面的 Fermat 提升正体现这一现象。Bilu--Strambi--Surroca \cite{bss2013} 的定理1.1及后续定量结果提供相对判别式的统一控制；本书此处不重证一般定量 Chevalley--Weil 定理，也不把有限 etale 的局部论证误作全部有界次数归约。
