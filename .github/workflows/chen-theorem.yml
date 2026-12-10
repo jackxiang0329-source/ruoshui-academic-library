@@ -1,0 +1,35 @@
+name: 陈景润讲义编译与数学审计
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/chen-theorem/**'
+      - 'templates/elegantbook/**'
+      - '.github/workflows/chen-theorem.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python 全量精确审计
+        run: python3 projects/chen-theorem/audit.py
+      - name: 安装 XeLaTeX、Biber 和中文字体
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-science texlive-fonts-recommended texlive-fonts-extra latexmk biber fonts-liberation poppler-utils
+      - name: 编译与日志检查
+        run: bash projects/chen-theorem/build.sh
+      - name: 保存编译证据
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chen-theorem-build
+          if-no-files-found: warn
+          path: |
+            projects/chen-theorem/main.pdf
+            projects/chen-theorem/main.log
+            projects/chen-theorem/main.blg
