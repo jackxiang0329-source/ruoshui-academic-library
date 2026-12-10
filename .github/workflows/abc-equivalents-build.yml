@@ -47,11 +47,18 @@ jobs:
           (
             set -e
             sudo apt-get update
-            sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-pictures texlive-bibtex-extra biber latexmk fonts-noto-cjk fonts-liberation poppler-utils
+            sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-pictures texlive-bibtex-extra biber latexmk fonts-noto-cjk fonts-liberation poppler-utils python3-venv
           ) 2>&1 | tee projects/abc-conjecture-equivalents/build-diagnostics/install.log
       - name: Compile and inspect the actual PDF
         shell: bash
         run: bash projects/abc-conjecture-equivalents/build.sh --compile-only
+      - name: Inspect actual PDF bookmarks, links and embedded fonts
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/abc-pdf-venv"
+          "$RUNNER_TEMP/abc-pdf-venv/bin/python" -m pip install PyMuPDF==1.26.7
+          cd projects/abc-conjecture-equivalents
+          "$RUNNER_TEMP/abc-pdf-venv/bin/python" audit_pdf.py main.pdf --report build-diagnostics/pdf-preflight.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
