@@ -261,6 +261,61 @@ for q in range(1,2001):
     sixth+=1
 print(f"第六批新增有限回归 {sixth} 项（截断参数及权重）")
 
+
+# 第七批：一维 Selberg 二次型、根基归约和积分(24)的整数证书。
+seventh = 0
+def phi7(d):
+    out=d
+    for p in set(factors(d)):
+        out=out//p*(p-1)
+    return out
+def f7(d):
+    out=1
+    for p in factors(d):
+        out*=p-2
+    return out
+for x in range(6,42,2):
+    for R in range(1,31):
+        ds=[d for d in range(1,R+1) if gcd(d,x)==1 and mob(d)!=0]
+        S=sum((Fraction(1,f7(d)) for d in ds),Fraction(0))
+        w={d:Fraction(mob(d)*phi7(d),f7(d))/S*
+             sum((Fraction(1,f7(k)) for k in ds if k*d<=R and gcd(k,d)==1),Fraction(0))
+             for d in ds}
+        for r0 in ds:
+            assert sum((w[d]/phi7(d) for d in ds if d%r0==0),Fraction(0))==Fraction(mob(r0),f7(r0))/S
+            seventh+=1
+        assert sum((w[d]*w[e]/phi7(lcm(d,e)) for d in ds for e in ds),Fraction(0))==1/S
+        seventh+=1
+for k in range(1,51):
+    for U in range(1,81):
+        Vk=sum((Fraction(1,phi7(n)) for n in range(1,U+1) if gcd(n,k)==1 and mob(n)!=0),Fraction(0))
+        H=sum((Fraction(1,n) for n in range(1,U+1)),Fraction(0))
+        assert Vk>=Fraction(phi7(k),k)*H
+        seventh+=1
+def ceildiv(a,b):
+    return (a+b-1)//b
+N=4096
+J=10**12
+lower=upper=0
+for j in range(N+1):
+    d=30*N
+    a=3*N+7*j
+    v,w=d-3*a,3*d-3*a
+    ell=sum(2*J*v**n//(n*w**n) for n in range(1,20,2))
+    rr=sum(ceildiv(2*J*v**n,n*w**n) for n in range(1,20,2))
+    rr+=ceildiv(2*J*v**21*w*w,21*w**21*(w*w-v*v))
+    assert ell<=rr
+    if j>0:
+        lower+=ell*d*d//(a*(d-a))
+    if j<N:
+        upper+=ceildiv(rr*d*d,a*(d-a))
+    seventh+=1
+lo=7*lower//(30*N)
+hi=ceildiv(7*upper,30*N)
+assert (lo,hi)==(490827284343,491163149320)
+assert (8+Fraction(24,10000))*Fraction(hi,J)/(1-Fraction(1,10000))<Fraction(39404,10000)
+print(f"第七批新增有限回归 {seventh} 项；积分(24)证书 [{lo}/{J}, {hi}/{J}]")
+
 if "--log" in sys.argv:
     log = Path(sys.argv[sys.argv.index("--log")+1]).read_text(errors="replace")
     bad = r"undefined references|undefined citations|Citation .* undefined|Reference .* undefined|Missing character:|Overfull \\[hv]box|LaTeX Error|Rerun to get cross-references right"
