@@ -191,3 +191,7 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 ## 核心理论二次深化第四专项
 
 [专项记录](deepening-special-04.md)。累计52项编号辅助结论、37项书目，正文140920字符、415处行间公式。补全Frey极小化有限搜索、半稳定修正Szpiro等价性、小素数赋值界与精确j高度。实际运行[audit_elliptic_local.py](audit_elliptic_local.py)：1965条曲线的2处极小化及6472次奇素数局部计算，1098条完整导子确定，867条后续加性分支未判定。[PARI校验入口](audit_elliptic_pari.gp)尚未运行。主稿提交 84e3570e1e0b7fc923ca345df105115e8dbf4445，单文件回读一致。新版全书联编与外部文献终审仍待完成。下一专项算术动力系统、数域与函数域。
+
+## 核心理论二次深化第五专项
+
+[专项记录](deepening-special-05.md)。累计69个编号辅助结论、39项书目，正文148750字符、431处行间公式。补全动力典范高度尾界、原始素因子权重、临界轨道无条件普通原始素因子、扩域根基与判别式、Fermat提升局部非分歧、Wronskian重数及Frobenius剥离。25363组有限回归与88条登记方向见证通过，主稿提交 5ba88bbc5fc1884411a35d333d27ab1d0a280310；单文件入口回读一致。完整Tate/PARI交叉校验仍受环境限制。下一专项为文献终审、全书联编及出版排版。
