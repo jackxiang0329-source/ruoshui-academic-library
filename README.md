@@ -11,6 +11,8 @@
 - [《ABC 猜想的等价形式》](projects/abc-conjecture-equivalents/README.md) · ElegantBook 中文专题讲义（100个专题已录入，严格审校中）
 - [《哥德巴赫猜想专题讲义》](projects/goldbach-conjecture/README.md) · ElegantBook 中文研究讲义（100专题初稿完成）
 
+- [《陈景润与哥德巴赫猜想——原始论文校勘及证明详解》](projects/chen-theorem/README.md) · ElegantBook 中文研究讲义（首批独立讲解及校勘账本）
+
 ## 百图讲义
 
 | 讲义 | 源码 |
