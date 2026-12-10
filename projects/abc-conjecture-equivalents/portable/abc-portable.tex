@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % 单文件离线构建入口；请置于空目录，执行 latexmk -xelatex abc-portable.tex。
 % 内嵌原始仓库模板及书目；不得在已有同名文件的目录编译。
-% 来源 blob: main=f9ce3c0c03944f7004ff3c3ed3eddaae16ddb3fa; bib=7cb667a620ebd5375d4338ef2dfa7b722662c2de; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
+% 来源 blob: main=ef5848c66eb59ccd8610219d58efaadbb98a9e14; bib=7cb667a620ebd5375d4338ef2dfa7b722662c2de; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
 \begin{filecontents*}{elegantbook.cls}
 % -----------------------------------------------------------------------------
 % Start of file `elegantbook.cls'.
@@ -1846,16 +1846,48 @@
 \definecolor{ABCAccent}{HTML}{376779}
 \definecolor{ABCPaper}{HTML}{F7F6F1}
 \colorlet{structurecolor}{ABCInk}
+\geometry{a4paper,left=25mm,right=25mm,top=28mm,bottom=28mm,headheight=15pt,headsep=6mm,footskip=12mm}
+\setstretch{1.30}
+\setlength{\parskip}{.18em plus .1em minus .06em}
 \setlength{\emergencystretch}{3em}
-\allowdisplaybreaks[2]
+\raggedbottom
+\allowdisplaybreaks[1]
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}
 \setcounter{tocdepth}{1}
 \setcounter{secnumdepth}{1}
-\setlength{\cftbeforechapskip}{0.7em}
-\setlength{\cftsecindent}{1.7em}
+\counterwithout{section}{chapter}
+\renewcommand{\thesection}{\ifnum\value{section}<100 0\fi\ifnum\value{section}<10 0\fi\arabic{section}}
+\renewcommand{\theHsection}{\arabic{section}}
+\definecolor{ABCMuted}{HTML}{596A70}
+\definecolor{ABCRule}{HTML}{B9C9CB}
+\colorlet{second}{ABCAccent}
+\setlength{\cftbeforechapskip}{.85em}
+\setlength{\cftsecindent}{1.4em}
 \setlength{\cftsecnumwidth}{3em}
-\setlength{\cftbeforesecskip}{0.12em}
-\titlespacing*{\section}{0pt}{1.2ex plus .4ex minus .2ex}{.6ex}
-\titleformat{\section}[hang]{\large\bfseries\color{ABCInk}}{\thesection}{.7em}{}
+\setlength{\cftbeforesecskip}{.10em}
+\renewcommand{\cftchapfont}{\sffamily\bfseries\color{ABCInk}}
+\renewcommand{\cftchappagefont}{\bfseries\color{ABCInk}}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecdotsep}{2}
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries\color{ABCInk}\raggedright}
+  {\large\color{ABCAccent}\xchaptertitle}{.75ex}
+  {\fontsize{23}{31}\selectfont}[\vspace{.65ex}{\color{ABCRule}\titlerule[.6pt]}]
+\titleformat{name=\chapter,numberless}[display]
+  {\sffamily\bfseries\color{ABCInk}\raggedright}{}{0pt}
+  {\fontsize{23}{31}\selectfont}[\vspace{.65ex}{\color{ABCRule}\titlerule[.6pt]}]
+\titlespacing*{\chapter}{0pt}{6pt}{2.1ex}
+\titleformat{\section}[hang]{\sffamily\bfseries\large\color{ABCInk}}
+  {\color{ABCAccent}\thesection}{.85em}{}
+\titlespacing*{\section}{0pt}{1.95ex plus .4ex minus .2ex}{.55ex}
+\fancyhf{}
+\fancyhead[L]{\small\color{ABCMuted}ABC 猜想的等价形式}
+\fancyhead[R]{\small\color{ABCMuted}\leftmark}
+\fancyfoot[C]{\small\color{ABCMuted}\thepage}
+\renewcommand{\headrule}{\color{ABCRule}\hrule width\textwidth height .4pt}
+\renewcommand{\headrulewidth}{.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\color{ABCMuted}\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
 \title{ABC 猜想的等价形式}
 \author{三千弱水杂谈}
 \date{2026年}
@@ -1863,25 +1895,27 @@
   pdfkeywords={ABC conjecture, number theory, Diophantine geometry},
   linkcolor=ABCAccent,citecolor=ABCAccent,urlcolor=ABCAccent,
   bookmarksopenlevel=1}
-\newcommand{\entry}[2]{\section{#1\texorpdfstring{\enspace}{\space}#2}\label{abc:#1}}
-\newcommand{\topicref}[1]{\hyperref[abc:#1]{专题~#1}}
-\newcommand{\topicclass}[1]{\par\noindent{\small\color{ABCAccent}\textbf{逻辑关系}\enspace #1}\par\smallskip}
-\newcommand{\forward}{\par\smallskip\noindent\textbf{\color{ABCInk}正向证明。}\enspace}
-\newcommand{\backward}{\par\smallskip\noindent\textbf{\color{ABCInk}反向证明。}\enspace}
+% #1 is the permanent source ID; \thesection is the printed sequence.
+\newcommand{\entry}[2]{\section{#2}\label{abc:#1}}
+\newcommand{\topicref}[1]{\hyperref[abc:#1]{专题~\ref*{abc:#1}}}
+\def\ABCClassSplit#1 · #2\relax{#1}
+\newcommand{\topicclass}[1]{\par\noindent{\small\sffamily\color{ABCMuted}\ABCClassSplit#1 · \relax}\par\nobreak\smallskip}
+\newcommand{\forward}{\par\smallskip\noindent\textbf{\color{ABCAccent}正向证明}\quad}
+\newcommand{\backward}{\par\smallskip\noindent\textbf{\color{ABCAccent}反向证明}\quad}
 \begin{document}
 \hypersetup{pageanchor=false}
 \begin{titlepage}
 \thispagestyle{empty}
 \begin{tikzpicture}[remember picture,overlay]
 \fill[ABCPaper] (current page.south west) rectangle (current page.north east);
-\fill[ABCInk] (current page.south west) rectangle ([xshift=10mm]current page.north west);
-\draw[ABCAccent,line width=.6pt] ([xshift=24mm,yshift=-28mm]current page.north west) -- ([xshift=-24mm,yshift=-28mm]current page.north east);
-\node[anchor=west,align=left,font=\bfseries\fontsize{35}{47}\selectfont,text=ABCInk]
-  at ([xshift=27mm,yshift=-91mm]current page.north west) {ABC 猜想的\\等价形式};
-\draw[ABCAccent,line width=1.1pt] ([xshift=28mm,yshift=-133mm]current page.north west) -- ++(30mm,0);
-\node[anchor=west,font=\large,text=ABCInk] at ([xshift=28mm,yshift=-148mm]current page.north west) {三千弱水杂谈};
-\node[anchor=south east,font=\fontsize{34}{42}\selectfont,text=ABCAccent!19!ABCPaper]
-  at ([xshift=-22mm,yshift=26mm]current page.south east) {$a+b=c$};
+\fill[ABCInk] (current page.south west) rectangle ([xshift=5mm]current page.north west);
+\draw[ABCAccent,line width=.55pt] ([xshift=28mm,yshift=-30mm]current page.north west) -- ([xshift=-28mm,yshift=-30mm]current page.north east);
+\node[anchor=west,align=left,font=\bfseries\fontsize{36}{49}\selectfont,text=ABCInk]
+  at ([xshift=28mm,yshift=-100mm]current page.north west) {ABC 猜想的\\等价形式};
+\draw[ABCAccent,line width=.9pt] ([xshift=29mm,yshift=-143mm]current page.north west) -- ++(24mm,0);
+\node[anchor=west,font=\large,text=ABCInk] at ([xshift=28mm,yshift=-158mm]current page.north west) {三千弱水杂谈};
+\node[anchor=south east,font=\fontsize{41}{48}\selectfont,text=ABCAccent!28!ABCPaper]
+  at ([xshift=-27mm,yshift=30mm]current page.south east) {$a+b=c$};
 \end{tikzpicture}
 \null\vfill
 \end{titlepage}
@@ -1889,7 +1923,7 @@
 \hypersetup{pageanchor=true}
 \AddToHook{shipout/background}[abc-watermark]{%
 \begin{tikzpicture}[remember picture,overlay]
-\node[rotate=35,text=black!5!white,font=\sffamily\bfseries\fontsize{42}{52}\selectfont] at (current page.center) {三千弱水杂谈};
+\node[rotate=35,text=black!3!white,font=\sffamily\bfseries\fontsize{42}{52}\selectfont] at (current page.center) {三千弱水杂谈};
 \end{tikzpicture}}
 \chapter*{前言}
 \phantomsection
@@ -1902,7 +1936,7 @@
 
 双向证明应当分别阅读：正向由经典 ABC 猜想及无条件数学结果推出相应判据，反向则只假定该判据和所需的无条件结果。特别是，原始 Szpiro 猜想与修正 Szpiro 猜想具有不同的内容；数域推广和有效版本也包含额外的量词或有效性要求。函数域中的定理虽提供了重要的几何类比，却不能替代整数情形的证明。这些区别贯穿全书。
 
-读者可以循着章节顺序，由初等整数变换逐步进入高度理论与椭圆曲线，也可以依据专题号检索具体结论。专题号是固定的检索标识，与章内节号不同；各条均注明逻辑关系。对一致常数、误差指数、局部条件及例外集合的讨论，是理解这些命题不可分割的一部分。
+读者可以循着章节顺序，由初等整数变换逐步进入高度理论与椭圆曲线，也可以依据专题号检索具体结论。专题按全书阅读顺序从001至100连续编号；各条均注明逻辑关系。对一致常数、误差指数、局部条件及例外集合的讨论，是理解这些命题不可分割的一部分。
 
 本书讨论的是 ABC 猜想的逻辑结构及其数学应用，不主张解决猜想本身。有限算例可以检验恒等式和归约中的计算，却不能替代全称命题的证明。对于不同版本的猜想或尚未建立的逆向蕴涵，应当保留其准确的逻辑地位。
 
@@ -1932,13 +1966,14 @@ $\ll,\,\gg,\,O(\cdot)$ & 一致常数意义下的上界、下界和误差估计�
 所有对数均为自然对数。空乘积为1。平方自由整数是指不被任何素数的平方整除的非零整数。根基与平方自由核并不相同：$\rad(n)$ 保留每个出现的素因子，而平方自由核只保留赋值为奇数的素因子。
 
 \smallskip
-\noindent\textbf{逻辑关系。} 等价判据包含正、反两个方向；条件推论以 ABC 猜想为假设，不自动具有逆向蕴涵；有效加强、数域推广及相关猜想保留其额外条件；无条件定理和反例不依赖整数 ABC 猜想。专题号可用于交叉检索，参考文献采用统一数字编号。
+\noindent\textbf{逻辑关系。} 等价判据包含正、反两个方向；条件推论以 ABC 猜想为假设，不自动具有逆向蕴涵；有效加强、数域推广及相关猜想保留其额外条件；无条件定理和反例不依赖整数 ABC 猜想。正文与目录使用同一套连续专题编号，参考文献采用统一数字编号。
 
 \begingroup
-\small\tableofcontents
+\setstretch{1.14}\small\tableofcontents
 \endgroup
 \hypersetup{linkcolor=ABCAccent}
 \mainmatter
+\setstretch{1.30}
 \chapter{基本猜想与渐近判据}
 全文称 $(a,b,c)$ 为标准三元组，当且仅当 $a,b,c$ 为正整数、$a+b=c$ 且 $\gcd(a,b)=1$。此时三数两两互素。对非零整数 $n$，定义 $\rad(n)=\prod_{p\mid n}p$，其中 $\rad(\pm1)=1$。记 $R=\rad(abc)$，$H=\log c$，$r=\log R$。有 $R\ge2$，且 $c$ 有界时标准三元组只有有限多个。除另有说明，所有正常数仅依赖所列固定参数，不依赖三元组。
 
@@ -2112,6 +2147,7 @@ c\le K_\varepsilon g\,\rad(abc/g^3)^{1+\varepsilon}.
 \]
 对本条取 $0<\delta<1/2$，得 $c^{4-2\delta}\ll_\delta Rc^3$，即 $R\gg_\delta c^{1-2\delta}$。给定 $0<\eta<1$，令 $\delta=\eta/2$ 即得\topicref{003}；唯一未变换的 $(1,1,2)$ 吸收到常数。该反向证明使用专门参数化，而不是\topicref{011}的单个完全幂限制。
 
+\clearpage
 \entry{078}{单位分数和的本原分母高度}
 \topicclass{等价判据 · 公因子与参数化}
 设正整数 $x,y,z$ 满足
@@ -2188,7 +2224,7 @@ U(a)U(b)U(c)\ll_\eta ab\,c^\eta
 \topicclass{条件推论}
 固定整数 $g\ge2$。ABC 蕴含存在无穷多个素数 $p\nmid g$ 满足 $g^{p-1}\not\equiv1\pmod{p^2}$。这是 Silverman \cite{silverman} 的结果的定性部分。
 \begin{proof}
-将\topicref{003}应用于 $1+(g^n-1)=g^n$，得到 $\rad(g^n-1)\gg_g g^{3n/4}$（取 $\eta=1/4$）。故 $s_1(g^n-1)\ge\rad(g^n-1)^2/(g^n-1)\gg_g g^{n/2}$。若 $p$ 恰以一次整除 $g^n-1$，记 $t$ 为 $g$ 模 $p$ 的乘法阶，则 $t\mid n,p-1$。若 $g^{p-1}\equiv1\pmod{p^2}$，因为 $(p-1)/t$ 与 $p$ 互素，二项式展开说明 $g^t\equiv1\pmod{p^2}$，进而 $p^2\mid g^n-1$，矛盾。于是 $s_1$ 的所有素因子均非 Wieferich。若只有有限多个此类素数，$s_1$ 一致有界，与增长下界矛盾。
+将\topicref{003}应用于 $1+(g^n-1)=g^n$，得到 $\rad(g^n-1)\gg_g g^{3n/4}$（取 $\eta=1/4$）。记 $s_1(N)=\prod_{v_p(N)=1}p$（$N\ne0$）。故 $s_1(g^n-1)\ge\rad(g^n-1)^2/(g^n-1)\gg_g g^{n/2}$。若 $p$ 恰以一次整除 $g^n-1$，记 $t$ 为 $g$ 模 $p$ 的乘法阶，则 $t\mid n,p-1$。若 $g^{p-1}\equiv1\pmod{p^2}$，因为 $(p-1)/t$ 与 $p$ 互素，二项式展开说明 $g^t\equiv1\pmod{p^2}$，进而 $p^2\mid g^n-1$，矛盾。于是 $s_1$ 的所有素因子均非 Wieferich。若只有有限多个此类素数，$s_1$ 一致有界，与增长下界矛盾。
 \end{proof}
 
 \entry{033}{指数序列中的重复素因子损失}
@@ -2251,113 +2287,6 @@ P^+(abc)\gg_{k,\varepsilon}c^{1/k-\varepsilon}.
 对每个 $\varepsilon>0$ 成立，但不能对所有固定差普遍将根基替换为平方自由核的乘积并保留正幂下界（下文以 $k=1$ 给出反例）。
 \begin{proof}
 将 $n,k,n+k$ 同除以 $\gcd(n,k)$ 后应用\topicref{007}及\topicref{003}，吸收固定的 $\rad(k)$ 和公因子，即得根基下界。令 $\operatorname{sf}(m)$ 为满足 $m=\operatorname{sf}(m)t^2$ 的正平方自由整数。对 $k=1$，Pell 方程 $u^2-2v^2=1$ 有无穷多个正整数解，取 $n=2v^2,n+1=u^2$，则 $\operatorname{sf}(n)\operatorname{sf}(n+1)=2$ 恒成立。因此两核乘积没有统一的正幂下界，不能用它替代根基。前半式也是\topicref{087}所用的固定差估计。
-\end{proof}
-
-\chapter{丢番图方程与幂值有限性}
-集中讨论广义费马型方程、高次幂间隔、阶乘平移和高重数整数。所列有限性结论的 ABC 前提不应省略。
-
-\entry{019}{费马方程的渐近排除}
-\topicclass{条件推论}
-假设 ABC 猜想。则存在整数 $n_0$，对 $n\ge n_0$，方程 $x^n+y^n=z^n$ 无正整数解。
-\begin{proof}
-任一正整数解可约去三数的最大公因子，得到两两互素的正整数解。对标准三元组 $(x^n,y^n,z^n)$，根基至多为 $xyz\le z^3$。取 $\varepsilon=1/4$，\topicref{001}给出 $z^{n-15/4}\le K_{1/4}$。由于 $z\ge2$，当 $n>15/4+\log K_{1/4}/\log2$ 时不可能成立。此论证不提供 ABC 的逆向蕴涵。
-\end{proof}
-
-\entry{020}{弱 Hall 型下界}
-\topicclass{条件推论}
-假设 ABC 猜想。对每个 $0<\eta<1/2$，存在 $C_\eta>0$，使所有互素正整数 $x,y$ 且 $d=|x^3-y^2|\ne0$ 满足
-\[
-d\ge C_\eta x^{1/2-\eta}.
-\]
-\begin{proof}
-三数 $x^3,y^2,d$ 两两互素，重新排列得到标准三元组，记 $M=\max(x^3,y^2)$。应用\topicref{001}得
-\[
-M\le K_\delta(xyd)^{1+\delta}
-\le K_\delta(M^{5/6}d)^{1+\delta}.
-\]
-故 $d\ge K_\delta^{-1/(1+\delta)}M^{1/(1+\delta)-5/6}$。取 $\delta=\eta/(3-\eta)$，则指数等于 $1/6-\eta/3>0$。再利用 $M\ge x^3$ 即得结论。本条限定互素情形，不宣称完整 Hall 猜想或反向等价。
-\end{proof}
-
-\entry{029}{Fermat--Catalan 型统一有限性}
-\topicclass{条件推论}
-假设\topicref{001}。固定 $0<\theta<1$。对于互素整数幂值 $X=x^p,Y=y^q,Z=z^r$，其中 $x,y,z\ge1$，$p,q,r\ge2$，$X+Y=Z$ 且 $1/p+1/q+1/r\le1-\theta$，幂值三元组只有有限多个。
-\begin{proof}
-有 $\rad(XYZ)\le xyz\le Z^{1-\theta}$。取 $\delta=\theta/[2(1-\theta)]$，\topicref{001}给出 $Z^{\theta/2}\le K_\delta$。故 $Z$ 有界；若底数为1，指数表示可无穷多，因此结论仅限幂值三元组。对固定双曲签名可取相应 $\theta$。
-\end{proof}
-
-\entry{045}{完整的 Fermat--Catalan 有限性}
-\topicclass{条件推论}
-假设\topicref{001}，则满足 $x^p+y^q=z^r$、幂值互素、$p,q,r\ge2$ 且 $1/p+1/q+1/r<1$ 的正整数幂值三元组只有有限多个。
-\begin{proof}
-将指数排序为 $2\le u\le v\le w$。若 $u\ge4$，倒数和至多 $3/4$；若 $u=3,v\ge4$，至多 $5/6$；若 $u=v=3$，则 $w\ge4$，至多 $11/12$。剩余情形均有 $u=2$。若 $v=2$，不可能满足严格小于1；若 $v=3$，则 $w\ge7$，至多 $41/42$；若 $v=4$，则 $w\ge5$，至多 $19/20$；若 $v\ge5$，至多 $9/10$。因此统一取\topicref{029}的 $\theta=1/42$，即得结论。因此不必预先指定倒数和与1之间的间隙。
-\end{proof}
-
-\entry{030}{高重数整数的加法有限性}
-\topicclass{条件推论}
-假设\topicref{001}。固定整数 $k\ge4$。若标准三元组中每个出现的素因子在其所属整数中的指数均至少为 $k$，则这样的三元组只有有限多个。
-\begin{proof}
-逐素数比较得 $\rad(abc)\le(abc)^{1/k}\le c^{3/k}$。取 $\delta>0$ 满足 $3(1+\delta)<k$，由\topicref{001}得到 $c^{1-3(1+\delta)/k}\le K_\delta$。$k=3$ 时此论证不产生正指数，不作同样断言。
-\end{proof}
-
-\entry{031}{互素高次幂之间的间隔}
-\topicclass{条件推论}
-假设\topicref{001}。固定整数 $p,q\ge2$ 且 $1/p+1/q<1$，令 $\lambda=1-1/p-1/q$。对互素正整数 $x,y$ 且 $d=|x^p-y^q|>0$，令 $M=\max(x^p,y^q)$。则对任意 $0<\eta<\lambda$，
-\[
-d\gg_{p,q,\eta}M^{\lambda-\eta}.
-\]
-\begin{proof}
-三数 $x^p,y^q,d$ 两两互素，最大项为 $M$。\topicref{001}给出 $M\le K_\delta(M^{1/p+1/q}d)^{1+\delta}$。取 $\delta=\eta/(1-\eta)$，移项得结论。特别地，$p=3,q=2$ 时恢复\topicref{020}的同族估计。
-\end{proof}
-
-\entry{055}{固定非零差的高次幂方程}
-\topicclass{条件推论}
-假设\topicref{001}。固定正整数 $A,B,k$，以及整数 $p,q\ge2$ 满足 $1/p+1/q<1$。则 $|Ax^p-By^q|=k$ 的正整数解有限。
-\begin{proof}
-令 $U=Ax^p,V=By^q,M=\max(U,V)$，$g=\gcd(U,V)$，则 $g\mid k$。三数 $U/g,V/g,k/g$ 可重新排列成标准三元组。应用\topicref{001}及 $\rad(UVk)\le \rad(ABk)xy$，得到 $M/g\ll_\delta M^{(1/p+1/q)(1+\delta)}$。选择 $\delta>0$ 使右侧指数小于1，再用 $g\le k$ 即得 $M$ 有界。因 $A,B$ 固定，$x,y$ 均有界。这里不要求 $x,y$ 互素，但固定差不可删除。
-\end{proof}
-
-\entry{080}{Pell 方程解的根基增长}
-\topicclass{条件推论}
-固定非平方正整数 $D>1$。若正整数 $x,y$ 满足 $x^2-Dy^2=1$，则 ABC 蕴含对任意 $\varepsilon>0$，
-\[
-\rad(xy)\gg_{D,\varepsilon}x^{2-\varepsilon}.
-\]
-\begin{proof}
-$(1,Dy^2,x^2)$ 为标准三元组，因 $x^2-Dy^2=1$，后两项互素。由\topicref{003}取 $\eta=\varepsilon/2$（先取 $0<\varepsilon<2$；其余参数由根基至少为1处理），得 $\rad(Dxy)\gg_\varepsilon x^{2-\varepsilon}$。固定 $D$ 后除去 $\rad(D)$ 即得结论。进一步由 $\rad(x)\le x,\ \rad(y)\le y<x$ 可得两者各自均 $\gg_{D,\varepsilon}x^{1-\varepsilon}$。本条不否定 Pell 方程解的无穷性，而是控制其解的重复素因子损失。
-\end{proof}
-
-\entry{088}{阶乘平移的根基渐近式}
-\topicclass{条件推论}
-假设\topicref{001}，固定非零整数 $k$。则
-\[
-\log\rad(n!+k)\sim\log(n!)\sim n\log n.
-\]
-\begin{proof}
-$\log\rad(n!)=\vartheta(n)=O(n)$ 由 Chebyshev 上界得到，而 Stirling 公式给出 $\log(n!)\sim n\log n$。应用\topicref{087}即得。对充分大的 $n$，被取根基的整数为正；早期可能出现的零值不纳入渐近式。
-\end{proof}
-
-\entry{089}{Brocard--Ramanujan 型阶乘完全幂方程}
-\topicclass{条件推论}
-假设\topicref{001}。对固定非零整数 $k$，方程 $n!+k=m^r$、$n,m\ge2,r\ge2$ 仅有有限多个正整数解。
-\begin{proof}
-若有 $n\to\infty$ 的解，则 $\rad(n!+k)=\rad(m)\le (n!+k)^{1/2}$，与\topicref{088}的根基对数比趋于1矛盾。故 $n$ 有界，$m\ge2$ 又使固定正值的指数和底数均有界。$k=1,r=2$ 为 Brocard--Ramanujan 方程；这里证明的是在 ABC 猜想成立的条件下的有限性，而不是精确列出全部解。参见 \cite{overholt} 的经典结果：Overholt 使用较弱的 Szpiro 型假设推出 $k=1,r=2$ 的有限性，并非无条件证明。
-\end{proof}
-
-\entry{091}{互素高重数整数之间的间隔}
-\topicclass{条件推论}
-称正整数 $u$ 为 $k$-满数，若 $p\mid u$ 总蕴含 $v_p(u)\ge k$。固定整数 $k\ge3$，假设\topicref{001}。对互素的不同 $k$-满数 $u,v$，记 $M=\max(u,v)$，则任意 $0<\eta<1-2/k$ 有
-\[
-|u-v|\gg_{k,\eta}M^{1-2/k-\eta}.
-\]
-\begin{proof}
-令 $d=|u-v|>0$。由 $\rad(uvd)\le(uv)^{1/k}d\le M^{2/k}d$，及\topicref{003}的根基下界 $M^{1-\eta}\ll_\eta\rad(uvd)$，移项即得。特别地，两连续的 $k$-满数只有有限多对，因为相邻整数天然互素。$k=2$ 时该论证不提供正指数的间隔下界。
-\end{proof}
-
-\entry{092}{不同重数门槛的混合加法有限性}
-\topicclass{条件推论}
-固定正整数 $k_1,k_2,k_3$，满足 $\sigma=1/k_1+1/k_2+1/k_3<1$。假设\topicref{001}，则标准三元组中 $a,b,c$ 分别为 $k_1,k_2,k_3$-满数的情形仅有有限多个。
-\begin{proof}
-逐素数估计给出 $R\le a^{1/k_1}b^{1/k_2}c^{1/k_3}\le c^\sigma$。选 $0<\eta<1-\sigma$ 应用\topicref{003}，得到 $c^{1-\eta-\sigma}\ll_\eta1$。故 $c$ 有界。此条包含\topicref{030}的相同重数门槛，并不要求三个整数分别为完全幂。
 \end{proof}
 
 \chapter{算术几何与高度理论}
@@ -2656,6 +2585,114 @@ T(m)\ll_{F,\varepsilon}|m|^{1+\varepsilon}\quad (|m|\ge1).
 若 $D=1$，则 $F(X)=A(uX+v)^d$，$u,v\in\mathbb Z$ 且 $u\ne0$。由 Bertrand 定理，对充分大的 $n$ 存在素数 $n/2<p\le n$ 且 $p\nmid A$。于是 $v_p(n!)=1$，而 $v_p(F(m))=d\,v_p(um+v)$ 为 $d$ 的倍数，矛盾。此分支无条件成立。故两种情形中 $n$ 均有界，每个固定阶乘值的多项式方程仅有有限多个整数根。
 \end{proof}
 
+\chapter{丢番图方程与幂值有限性}
+集中讨论广义费马型方程、高次幂间隔、阶乘平移和高重数整数。所列有限性结论的 ABC 前提不应省略。
+
+\entry{019}{费马方程的渐近排除}
+\topicclass{条件推论}
+假设 ABC 猜想。则存在整数 $n_0$，对 $n\ge n_0$，方程 $x^n+y^n=z^n$ 无正整数解。
+\begin{proof}
+任一正整数解可约去三数的最大公因子，得到两两互素的正整数解。对标准三元组 $(x^n,y^n,z^n)$，根基至多为 $xyz\le z^3$。取 $\varepsilon=1/4$，\topicref{001}给出 $z^{n-15/4}\le K_{1/4}$。由于 $z\ge2$，当 $n>15/4+\log K_{1/4}/\log2$ 时不可能成立。此论证不提供 ABC 的逆向蕴涵。
+\end{proof}
+
+\entry{020}{弱 Hall 型下界}
+\topicclass{条件推论}
+假设 ABC 猜想。对每个 $0<\eta<1/2$，存在 $C_\eta>0$，使所有互素正整数 $x,y$ 且 $d=|x^3-y^2|\ne0$ 满足
+\[
+d\ge C_\eta x^{1/2-\eta}.
+\]
+\begin{proof}
+三数 $x^3,y^2,d$ 两两互素，重新排列得到标准三元组，记 $M=\max(x^3,y^2)$。应用\topicref{001}得
+\[
+M\le K_\delta(xyd)^{1+\delta}
+\le K_\delta(M^{5/6}d)^{1+\delta}.
+\]
+故 $d\ge K_\delta^{-1/(1+\delta)}M^{1/(1+\delta)-5/6}$。取 $\delta=\eta/(3-\eta)$，则指数等于 $1/6-\eta/3>0$。再利用 $M\ge x^3$ 即得结论。本条限定互素情形，不宣称完整 Hall 猜想或反向等价。
+\end{proof}
+
+\entry{029}{Fermat--Catalan 型统一有限性}
+\topicclass{条件推论}
+假设\topicref{001}。固定 $0<\theta<1$。对于互素整数幂值 $X=x^p,Y=y^q,Z=z^r$，其中 $x,y,z\ge1$，$p,q,r\ge2$，$X+Y=Z$ 且 $1/p+1/q+1/r\le1-\theta$，幂值三元组只有有限多个。
+\begin{proof}
+有 $\rad(XYZ)\le xyz\le Z^{1-\theta}$。取 $\delta=\theta/[2(1-\theta)]$，\topicref{001}给出 $Z^{\theta/2}\le K_\delta$。故 $Z$ 有界；若底数为1，指数表示可无穷多，因此结论仅限幂值三元组。对固定双曲签名可取相应 $\theta$。
+\end{proof}
+
+\entry{045}{完整的 Fermat--Catalan 有限性}
+\topicclass{条件推论}
+假设\topicref{001}，则满足 $x^p+y^q=z^r$、幂值互素、$p,q,r\ge2$ 且 $1/p+1/q+1/r<1$ 的正整数幂值三元组只有有限多个。
+\begin{proof}
+将指数排序为 $2\le u\le v\le w$。若 $u\ge4$，倒数和至多 $3/4$；若 $u=3,v\ge4$，至多 $5/6$；若 $u=v=3$，则 $w\ge4$，至多 $11/12$。剩余情形均有 $u=2$。若 $v=2$，不可能满足严格小于1；若 $v=3$，则 $w\ge7$，至多 $41/42$；若 $v=4$，则 $w\ge5$，至多 $19/20$；若 $v\ge5$，至多 $9/10$。因此统一取\topicref{029}的 $\theta=1/42$，即得结论。因此不必预先指定倒数和与1之间的间隙。
+\end{proof}
+
+\entry{030}{高重数整数的加法有限性}
+\topicclass{条件推论}
+假设\topicref{001}。固定整数 $k\ge4$。若标准三元组中每个出现的素因子在其所属整数中的指数均至少为 $k$，则这样的三元组只有有限多个。
+\begin{proof}
+逐素数比较得 $\rad(abc)\le(abc)^{1/k}\le c^{3/k}$。取 $\delta>0$ 满足 $3(1+\delta)<k$，由\topicref{001}得到 $c^{1-3(1+\delta)/k}\le K_\delta$。$k=3$ 时此论证不产生正指数，不作同样断言。
+\end{proof}
+
+\entry{031}{互素高次幂之间的间隔}
+\topicclass{条件推论}
+假设\topicref{001}。固定整数 $p,q\ge2$ 且 $1/p+1/q<1$，令 $\lambda=1-1/p-1/q$。对互素正整数 $x,y$ 且 $d=|x^p-y^q|>0$，令 $M=\max(x^p,y^q)$。则对任意 $0<\eta<\lambda$，
+\[
+d\gg_{p,q,\eta}M^{\lambda-\eta}.
+\]
+\begin{proof}
+三数 $x^p,y^q,d$ 两两互素，最大项为 $M$。\topicref{001}给出 $M\le K_\delta(M^{1/p+1/q}d)^{1+\delta}$。取 $\delta=\eta/(1-\eta)$，移项得结论。特别地，$p=3,q=2$ 时恢复\topicref{020}的同族估计。
+\end{proof}
+
+\entry{055}{固定非零差的高次幂方程}
+\topicclass{条件推论}
+假设\topicref{001}。固定正整数 $A,B,k$，以及整数 $p,q\ge2$ 满足 $1/p+1/q<1$。则 $|Ax^p-By^q|=k$ 的正整数解有限。
+\begin{proof}
+令 $U=Ax^p,V=By^q,M=\max(U,V)$，$g=\gcd(U,V)$，则 $g\mid k$。三数 $U/g,V/g,k/g$ 可重新排列成标准三元组。应用\topicref{001}及 $\rad(UVk)\le \rad(ABk)xy$，得到 $M/g\ll_\delta M^{(1/p+1/q)(1+\delta)}$。选择 $\delta>0$ 使右侧指数小于1，再用 $g\le k$ 即得 $M$ 有界。因 $A,B$ 固定，$x,y$ 均有界。这里不要求 $x,y$ 互素，但固定差不可删除。
+\end{proof}
+
+\entry{080}{Pell 方程解的根基增长}
+\topicclass{条件推论}
+固定非平方正整数 $D>1$。若正整数 $x,y$ 满足 $x^2-Dy^2=1$，则 ABC 蕴含对任意 $\varepsilon>0$，
+\[
+\rad(xy)\gg_{D,\varepsilon}x^{2-\varepsilon}.
+\]
+\begin{proof}
+$(1,Dy^2,x^2)$ 为标准三元组，因 $x^2-Dy^2=1$，后两项互素。由\topicref{003}取 $\eta=\varepsilon/2$（先取 $0<\varepsilon<2$；其余参数由根基至少为1处理），得 $\rad(Dxy)\gg_\varepsilon x^{2-\varepsilon}$。固定 $D$ 后除去 $\rad(D)$ 即得结论。进一步由 $\rad(x)\le x,\ \rad(y)\le y<x$ 可得两者各自均 $\gg_{D,\varepsilon}x^{1-\varepsilon}$。本条不否定 Pell 方程解的无穷性，而是控制其解的重复素因子损失。
+\end{proof}
+
+\entry{088}{阶乘平移的根基渐近式}
+\topicclass{条件推论}
+假设\topicref{001}，固定非零整数 $k$。则
+\[
+\log\rad(n!+k)\sim\log(n!)\sim n\log n.
+\]
+\begin{proof}
+$\log\rad(n!)=\vartheta(n)=O(n)$ 由 Chebyshev 上界得到，而 Stirling 公式给出 $\log(n!)\sim n\log n$。应用\topicref{087}即得。对充分大的 $n$，被取根基的整数为正；早期可能出现的零值不纳入渐近式。
+\end{proof}
+
+\entry{089}{Brocard--Ramanujan 型阶乘完全幂方程}
+\topicclass{条件推论}
+假设\topicref{001}。对固定非零整数 $k$，方程 $n!+k=m^r$、$n,m\ge2,r\ge2$ 仅有有限多个正整数解。
+\begin{proof}
+若有 $n\to\infty$ 的解，则 $\rad(n!+k)=\rad(m)\le (n!+k)^{1/2}$，与\topicref{088}的根基对数比趋于1矛盾。故 $n$ 有界，$m\ge2$ 又使固定正值的指数和底数均有界。$k=1,r=2$ 为 Brocard--Ramanujan 方程；这里证明的是在 ABC 猜想成立的条件下的有限性，而不是精确列出全部解。参见 \cite{overholt} 的经典结果：Overholt 使用较弱的 Szpiro 型假设推出 $k=1,r=2$ 的有限性，并非无条件证明。
+\end{proof}
+
+\clearpage
+\entry{091}{互素高重数整数之间的间隔}
+\topicclass{条件推论}
+称正整数 $u$ 为 $k$-满数，若 $p\mid u$ 总蕴含 $v_p(u)\ge k$。固定整数 $k\ge3$，假设\topicref{001}。对互素的不同 $k$-满数 $u,v$，记 $M=\max(u,v)$，则任意 $0<\eta<1-2/k$ 有
+\[
+|u-v|\gg_{k,\eta}M^{1-2/k-\eta}.
+\]
+\begin{proof}
+令 $d=|u-v|>0$。由 $\rad(uvd)\le(uv)^{1/k}d\le M^{2/k}d$，及\topicref{003}的根基下界 $M^{1-\eta}\ll_\eta\rad(uvd)$，移项即得。特别地，两连续的 $k$-满数只有有限多对，因为相邻整数天然互素。$k=2$ 时该论证不提供正指数的间隔下界。
+\end{proof}
+
+\entry{092}{不同重数门槛的混合加法有限性}
+\topicclass{条件推论}
+固定正整数 $k_1,k_2,k_3$，满足 $\sigma=1/k_1+1/k_2+1/k_3<1$。假设\topicref{001}，则标准三元组中 $a,b,c$ 分别为 $k_1,k_2,k_3$-满数的情形仅有有限多个。
+\begin{proof}
+逐素数估计给出 $R\le a^{1/k_1}b^{1/k_2}c^{1/k_3}\le c^\sigma$。选 $0<\eta<1-\sigma$ 应用\topicref{003}，得到 $c^{1-\eta-\sigma}\ll_\eta1$。故 $c$ 有界。此条包含\topicref{030}的相同重数门槛，并不要求三个整数分别为完全幂。
+\end{proof}
+
 \chapter{椭圆曲线与 Szpiro 猜想}
 先建立 Frey 曲线的无条件局部估计，再讨论修正 Szpiro、原始 Szpiro、模度数及椭圆曲线整点；各版本的指数与逻辑关系不可混同。
 
@@ -2852,6 +2889,7 @@ d\le |S|+2g-2.
 非恒定映射 $f:X\to\mathbb P^1$ 在每个纤维上的分歧指数和为 $d$；三个纤维上的分歧贡献总计 $3d-|S|$。Hurwitz 公式给出总分歧 $2g-2+2d$，其余贡献非负。因此 $3d-|S|\le2g-2+2d$，移项即得。此为无条件函数域类比，非整数 ABC 的证明。
 \end{proof}
 
+\clearpage
 \entry{057}{正特征的可分性条件}
 \topicclass{无条件函数域定理}
 设代数闭域特征 $p>0$。若\topicref{056}的非恒定映射 $f$ 可分，则同一不等式成立。
@@ -2919,6 +2957,7 @@ Stewart 与 Yu \cite{stewartyu} 的经典估计（亦见 Baker \cite{baker2004} 
 取 $(a,b,c)=(2^n,2^n,2^{n+1})$，$R=2$ 恒定，而 $c\to\infty$。正确的非本原版本见\topicref{035}：必须引入公因子尺度，并对归一化的整数乘积取根基。该反例说明互素性是算术高度归一化的一部分。
 \end{proof}
 
+\clearpage
 \entry{099}{多项和的原指数直接推广为假}
 \topicclass{无条件反例}
 若对四个正整数 $a+b+c=d$、$\gcd(a,b,c,d)=1$，直接猜想 $d\ll_\varepsilon\rad(abcd)^{1+\varepsilon}$，则该命题为假，即使不存在相应带符号方程的非空真子集和为零。
