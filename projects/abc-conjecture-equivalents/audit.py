@@ -931,3 +931,34 @@ for F,d,A,targets in [
                     local_count+=1
 assert (real_count,local_count)==(11094,44376)
 print(f"低重数根基{low_count}组；射影实距离{real_count}项、有限位置{local_count}项")
+
+
+# 非本原幂值归一化及第二大双曲签名：有限回归。
+gap_count=gap_nonprimitive=0
+for A in range(1,5):
+    for B in range(1,5):
+        for x in range(1,13):
+            for y in range(1,13):
+                for p in range(2,6):
+                    for q in range(2,6):
+                        U,V=A*x**p,B*y**q
+                        if U==V: continue
+                        g=gcd(U,V)
+                        assert gcd(U//g,V//g)==1
+                        assert rad(A*B*x*y)%(rad(U//g)*rad(V//g))==0
+                        gap_count+=1
+                        gap_nonprimitive+=g>1
+assert (gap_count,gap_nonprimitive)==(36510,26270)
+sig_count=sig_second=0
+for u in range(2,101):
+    for v in range(u,101):
+        for w in range(v,101):
+            n,d=u*v+u*w+v*w,u*v*w
+            if n>=d: continue
+            assert 42*n<=41*d
+            sig_count+=1
+            if (u,v,w)==(2,3,7): continue
+            assert 24*n<=23*d
+            sig_second+=1
+assert (sig_count,sig_second)==(166545,166544)
+print(f"非本原归一化{gap_count}组（公因子大于1：{gap_nonprimitive}）；双曲签名{sig_count}组")
