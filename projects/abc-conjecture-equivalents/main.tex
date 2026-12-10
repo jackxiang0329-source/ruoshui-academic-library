@@ -4170,6 +4170,39 @@ c<\frac65 R\frac{(\log R)^k}{k!}.
 \paragraph{算例和强度。}
 $(1,1,2)$ 有 $R=2,k=1$，其显式右端为 $(12/5)\log2<2$，必须排除。对于 $(1,8,9)$，$R=6,k=2$，显式右端为 $(18/5)(\log6)^2$，大于9。有限算例不能认证显式猜想的全部量词。Baker \cite{baker2004} 第257页猜想4及 \cite{bakerexplicit} 所给数值版本与仅存在隐含常数的版本不同；上述仅是单向推出经典 ABC，并未证明显式加强本身。
 
+\abctheorem{baker-finite-prime-cutoff}{Baker 显式加强的有限素数截断常数。}
+固定 $0<\varepsilon<1$，令 $U=2/\varepsilon$，并定义
+\[
+B_\varepsilon=\prod_{p<U^{2/\varepsilon}}
+\max\{1,U p^{-\varepsilon/2}\},
+\]
+乘积遍历满足条件的素数。对于任何平方自由整数 $R\ge2$，设 $k=\omega(R)$，则无条件有
+\[
+\frac{(\log R)^k}{k!}\le B_\varepsilon R^\varepsilon .
+\]
+若本专题的 Baker 显式猜想成立，则经典 ABC 的常数可取 $K_\varepsilon=\max(2,6B_\varepsilon/5)$，不需要枚举全部标准三元组。
+\begin{proof}
+由非负指数级数，
+\[
+\frac{(\log R)^k}{k!}\le
+U^k\exp(\varepsilon\log R/2)
+=R^\varepsilon\prod_{p\mid R} U p^{-\varepsilon/2}.
+\]
+凡 $p\ge U^{2/\varepsilon}$，乘积中的相应因子至多为1。其余因子至多为有限素数乘积 $B_\varepsilon$，于是得到所需估计。对 $c>2$ 代入 Baker 猜想；$c=2$ 时采用常数2即可。对正有理数 $\varepsilon$，可用任一严格大于 $U^{2/\varepsilon}$ 的可计算整数 $J$，再以 $U^J$ 代替 $B_\varepsilon$，完全避免判断实数比较的相等边界。这给出有效常数，虽远非最优。
+\end{proof}
+这里有效的是从显式猜想到经典常数的转换，并非显式猜想本身的无条件证明。若只知道存在未知绝对常数的 Baker 型估计，也不能直接声称已取得具体可执行的 $K_\varepsilon$。
+
+\abclemma{fixed-rank-factor}{固定素因子数量时的对数因子及其增长。}
+对每个固定正整数 $k$ 与 $\varepsilon>0$，有
+\[
+\sup_{L\ge0}\frac{L^k e^{-\varepsilon L}}{k!}
+=\frac{(k/(e\varepsilon))^k}{k!}.
+\]
+\begin{proof}
+对 $L>0$ 取对数并求导，导数为 $k/L-\varepsilon$，只在 $L=k/\varepsilon$ 为零，且从正变负。端点 $L=0$ 的原函数为0，$L\to\infty$ 时也趋于0，因此唯一极大值为所列值。
+\end{proof}
+这解释了对固定 $k$ 的幂型误差吸收十分直接；但若 $k$ 允许变化，上式的右端不受一个固定常数控制（例如 $0<\varepsilon<1$ 时由 Stirling 公式即见），必须利用平方自由根基对 $k$ 的额外限制。对固定 $k$ 的局部估计不可替代全秩一致估计。
+
 \entry{072}{根基亏损的统一对数包络}
 \topicclass{等价判据 · 基本高度}
 存在非负函数 $e:[2,\infty)\to[0,\infty)$，满足 $e(T)\to0$，并使每个标准三元组有
@@ -4217,6 +4250,67 @@ b_{n+1}=c_n^2-1=b_n(c_n+1),
 \paragraph{增长尺度。}
 由于 $\log c_n=2^n\log3$，上述下界也可写为 $c_n/R_n>2\log c_n/(3\log3)$。这给出至少对数级的亏损，却不等价于存在固定正指数的亏损。对任意 $\varepsilon>0$，$\log c/c^\varepsilon\to0$，所以这一下界本身并不与经典 ABC 的亚幂亏损上界冲突。零误差与任意小的正误差必须区分。
 
+\paragraph{极端下界的尺度与历史。}
+记 $H=\log c$、$r=\log R$、$L=H-r$。Stewart--Tijdeman 的早期构造、van Frankenhuysen \cite{vflower2000} 及 Bright \cite{bright2024} 的格论方法表明，亏损 $L$ 的可能增长远大于上一段的简单对数级例子。Bright 的期刊论文第3节定理3.1（arXiv:2301.11056v2 第8页）无条件给出无穷多标准三元组满足
+\[
+L>6.563\,\frac{\sqrt H}{\log H}.
+\]
+其引言说明 van Frankenhuysen 的2000年论文已有常数 $6.068$ 的同型下界。上述数值常数采用 Bright 论文的陈述；这里不重证高维格的精细短向量常数，亦不将论文发表时的记录称为任何未来时点的最优记录。
+
+\abctheorem{elementary-loss-lattice-pigeonhole}{初等同余碰撞给出的根基亏损下界。}
+存在绝对常数 $\gamma>0$，使无穷多标准三元组满足
+\[
+\log(c/R)\ge \gamma\frac{\sqrt{\log c}}{\log\log c}.
+\]
+以下给出不追求精细常数的构造，只使用唯一分解、抽屉原理及素数定理。
+\begin{proof}
+取前 $k$ 个奇素数 $p_1,\ldots,p_k$，记 $x=p_k$、$P=\prod_{i=1}^k p_i$、$A=4x$，并考虑全部 $(A+1)^k$ 个不同正整数
+\[
+u=\prod_{i=1}^k p_i^{e_i},\qquad 0\le e_i\le A.
+\]
+设 $N=(A+1)^k$，取不超过 $N$ 的最大二次幂 $M$，故 $M>N/2$。全部 $u$ 均为奇数，模 $M$ 的奇剩余类仅有 $M/2<N$ 个。因此存在不同的 $u,v$ 同余模 $M$。不妨 $u>v$，除以奇数 $g=\gcd(u,v)$，令 $c=u/g$、$a=v/g$、$b=(u-v)/g$，即为标准三元组。因为 $g$ 为奇数，$M\mid b$；$a,c$ 的素因子都在 $P$ 的支集中。因此
+\[
+R=\rad(ac)\rad(b)
+\le P\cdot \frac{2b}{M}
+<\frac{2Pc}{M}.
+\]
+利用 $P\le x^k$、$M>N/2$ 得
+\[
+\log(c/R)>\log(N/(4P))
+\ge k\log4-\log4 .
+\]
+另一方面 $H=\log c\le A\log P\le4xk\log x$。素数定理给出 $k\sim x/\log x$，故充分大的 $x$ 有 $H\le 8x^2$、$k\ge x/(2\log x)$。由于所得亏损随 $k$ 趋于无穷，$H$ 也趋于无穷；函数 $\sqrt H/\log H$ 对充分大的 $H$ 单调增加。由此
+\[
+\frac{\sqrt H}{\log H}
+\le\frac{\sqrt8\,x}{\log(8x^2)}
+\le \frac{\sqrt8\,x}{2\log x}.
+\]
+与亏损下界比较，可取任一 $0<\gamma<(\log4)/\sqrt8$（并删去有限小指标）。所得三元组的高度无界，故确有无限多个。
+\end{proof}
+抽屉构造与精细格论构造共享同余条件与小素数支集，但不会给出 Bright 的数值常数。它也不是说每个高度层都存在这样的三元组。
+
+\abctheorem{optimal-constant-growth-limsup}{由极端下界推出最优 ABC 常数的增长限制。}
+定义
+\[
+K^*(\varepsilon)=\sup_{a+b=c,\ \gcd(a,b)=1}
+\frac{c}{R^{1+\varepsilon}},
+\]
+允许其值为 $+\infty$。若存在趋于无穷的高度序列 $H_j$ 上的标准三元组满足 $H_j-r_j\ge\kappa\sqrt{H_j}/\log H_j$，其中 $\kappa>0$ 固定，则
+\[
+\limsup_{\varepsilon\downarrow0}
+\varepsilon(\log(1/\varepsilon))^2\log K^*(\varepsilon)
+\ge \frac{\kappa^2}{16}.
+\]
+\begin{proof}
+取 $\varepsilon_j=\kappa/(2\sqrt{H_j}\log H_j)$。因该序列上的 $r_j\le H_j$，
+\[
+\log K^*(\varepsilon_j)\ge H_j-r_j-\varepsilon_j r_j
+\ge \frac{\kappa\sqrt{H_j}}{2\log H_j}.
+\]
+又 $\log(1/\varepsilon_j)=\tfrac12\log H_j+\log\log H_j+\log(2/\kappa)$，故其与 $\log H_j$ 之比趋于 $1/2$。相乘并取上极限，即得结论。
+\end{proof}
+应用 Bright 的已发表下界可取 $\kappa=6.563$，从而右侧为 $2.6920605625$。这排除了经典猜想常数在小误差下一致满足 $\log K^*(\varepsilon)=o(1/(\varepsilon(\log(1/\varepsilon))^2))$ 的可能性，但不产生所有充分小 $\varepsilon$ 上的同型逐点下界。若经典猜想成立，$K^*(\varepsilon)$ 对每个固定正误差有限；极端下界约束的是它随误差趋于零的增长，而非反驳固定正误差的猜想。
+
 \entry{095}{经典无条件指数型上界}
 \topicclass{无条件定理}
 Stewart 与 Yu \cite{stewartyu} 的经典估计（亦见 Baker \cite{baker2004} 第255页第2节）蕴含：存在有效的绝对正常数 $C$，对标准三元组有
@@ -4246,6 +4340,35 @@ R\gg \frac{(\log c)^3}{(\log\log c)^9}
 
 \paragraph{预算与有效性的差别。}
 固定根基预算 $X\ge2$，该有效界给出 $c<\exp(C X^{1/3}(\log X)^3)$，所以预算中的标准三元组可在有限范围内枚举。这只表明根基预算的有限性已有无条件有效证明；其增长率不是 $X^{1+\varepsilon}$，不能将这一可计算上界当成有效 ABC。事实上 $X^{1/3}(\log X)^3/\log X=X^{1/3}(\log X)^2$ 无界，显示两个上界之间的渐近尺度差别。
+
+\paragraph{2026年12月预印本提出的进一步上界。}
+Pasten \cite{pasten2026bound} 的预印本 arXiv:2612.02284v1（2026年12月1日提交，第1页定理1.1）陈述，对标准三元组，
+\[
+\log\log c\ll\frac{\log R}{\log\log R},
+\quad\text{即}\quad
+\log c\le R^{\kappa/\log\log R}
+\]
+（后一式允许有限例外）。此处将该文登记为尚待独立全文审查的预印本结果，不宣称已核实其全部论证或已获期刊同行评审。下述量级换算以该定理陈述为输入；不更改前面的 Stewart--Yu 历史定理。
+
+\abctheorem{subexponential-bound-inversion}{次指数型根基界的逆向换算与逻辑强度。}
+假定存在绝对常数 $\kappa>0$，使充分大的标准三元组满足
+\[
+\log\log c\le\kappa\frac{\log R}{\log\log R}.
+\]
+则对充分大的 $c$ 有
+\[
+\log R\ge\frac{1}{2\kappa}
+\log\log c\cdot\log\log\log c .
+\]
+\begin{proof}
+置 $Y=\log\log c$、$X=\log R$，对充分大的三元组 $X>e$。函数 $x/\log x$ 在 $x>e$ 时严格递增。令 $Z=Y\log Y/(2\kappa)$，当 $Y$ 充分大时 $Z>e$，且
+\[
+\frac{\kappa Z}{\log Z}
+=\frac{Y\log Y}{2(\log Y+\log\log Y-\log(2\kappa))}<Y .
+\]
+若 $X\le Z$ 则由单调性与假设得到 $Y\le\kappa X/\log X\le\kappa Z/\log Z<Y$，矛盾。因此 $X>Z$。
+\end{proof}
+于是该预印本所陈述的上界若成立，便蕴含 $R\ge(\log c)^{\log\log\log c/(2\kappa)}$，改进固定幂次的对数根基下界。同时由于 $\kappa/\log\log R\to0$，它蕴含每个 $\eta>0$ 的 $\log c\ll_\eta R^\eta$。这仍显著弱于经典 ABC 的 $\log c\le(1+\varepsilon)\log R+O_\varepsilon(1)$：上述次指数型右端 $R^{\kappa/\log\log R}$ 与 $\log R$ 的比值趋于无穷。不能将次指数界中的指数趋零误读为经典 ABC 中 $c$ 对根基的指数趋于1。预印本常数的有效性也须依据其完整证明单独确认。
 
 \entry{096}{互素性不能无归一化地删除}
 \topicclass{无条件反例}
