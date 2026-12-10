@@ -574,3 +574,36 @@ for intervals in (((),()),((5,7),),((5,7),(5,7)),
             sixteenth+=1
         assert set(expected)<=set(coeff)
 print(f"第十六批容量与分块权精确回归 {sixteenth} 项")
+
+# 第十七批：多重集、零补数、非既约主项及矩形外覆盖。
+seventeenth=0
+for x0 in range(8,61,2):
+    weights={n:(n*n+3*n+x0)%5 for n in range(1,2*x0+1)}
+    W=sum(weights.values())
+    positive=Counter()
+    for n,c in weights.items():
+        if n!=x0:
+            positive[abs(x0-n)]+=c
+    assert sum(positive.values())==W-weights[x0]
+    seventeenth+=1
+    for d in range(1,2*x0+1):
+        if gcd(d,x0)!=1:
+            continue
+        ph=phi7(d)
+        r=Fraction(sum(c for n,c in weights.items() if (n-x0)%d==0))-Fraction(sum(c for n,c in weights.items() if gcd(n,d)==1),ph)
+        R=Fraction(sum(c for n,c in positive.items() if n%d==0))-Fraction(sum(positive.values()),ph)
+        assert R-r==-weights[x0]+Fraction(weights[x0],ph)-Fraction(sum(c for n,c in weights.items() if gcd(n,d)>1),ph)
+        seventeenth+=1
+# 矩形左端为有理数；检查保留矩形的全域乘积范围，
+# 以及合规尺度 4MN>x。使用公比 5/4、xi=1/2。
+for x0 in range(20,121):
+    ends=[Fraction(1)]
+    while ends[-1]<=x0:
+        ends.append(ends[-1]*Fraction(5,4))
+    for M,M1 in zip(ends,ends[1:]):
+        for N,N1 in zip(ends,ends[1:]):
+            if M*N<=x0 and M1*N1>Fraction(x0,2):
+                assert 4*M*N>x0 and M*N<=x0
+                assert M*N>Fraction(8*x0,25) and M1*N1<=Fraction(25*x0,16)
+                seventeenth+=2
+print(f"第十七批多重集及矩形尺度有限回归 {seventeenth} 项")
