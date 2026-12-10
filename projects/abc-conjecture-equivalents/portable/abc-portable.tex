@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % 单文件离线构建入口；请置于空目录，执行 latexmk -xelatex abc-portable.tex。
 % 内嵌原始仓库模板及书目；不得在已有同名文件的目录编译。
-% 来源 blob: main=668bc02e3b9bc31cd4dc310187fabfce3c9913b4; bib=7d8a75d3ad80055d20fd09ee8fabf6e051d731e4; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
+% 来源 blob: main=385abaa8d0a3bfb6a6d8f94d577cc8a1090439ce; bib=7d8a75d3ad80055d20fd09ee8fabf6e051d731e4; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
 \begin{filecontents*}{elegantbook.cls}
 % -----------------------------------------------------------------------------
 % Start of file `elegantbook.cls'.
@@ -6985,6 +6985,23 @@ U^k\exp(\varepsilon\log R/2)
 \end{proof}
 这解释了对固定 $k$ 的幂型误差吸收十分直接；但若 $k$ 允许变化，上式的右端不受一个固定常数控制（例如 $0<\varepsilon<1$ 时由 Stirling 公式即见），必须利用平方自由根基对 $k$ 的额外限制。对固定 $k$ 的局部估计不可替代全秩一致估计。
 
+\paragraph{无需素数定理的显式递减误差。}
+令 $L=\log R$，当 $\log L\ge4$ 时记
+\[
+B(L)=\log L-\log\log L-1>1 .
+\]
+由 $R\ge(k+1)!$ 和积分比较 $\log(k!)\ge k\log k-k+1$，可得 $k(\log k-1)\le L$。若 $k>L/B(L)$，由于 $\log B(L)<\log\log L$，便有 $\log k-1>B(L)$，从而 $k(\log k-1)>L$，矛盾。因此 $k\le L/B(L)<L$。函数 $x\mapsto x\log(eL/x)$ 在 $0<x<L$ 上递增，再次使用阶乘下界，得
+\[
+\log\frac{L^k}{k!}
+\le k\log(eL/k)
+\le L\,\frac{1+\log B(L)}{B(L)} .
+\]
+这给出无条件的因子估计；若 Baker 显式猜想成立，则当 $\log\log R\ge4$ 时
+\[
+c<\frac65 R^{1+(1+\log B(L))/B(L)} .
+\]
+误差函数为正且递减至0，因为 $B'(L)>0$，而 $(1+\log B)/B$ 对 $B>1$ 递减。此为较粗的初等自证公式。Chim--Shorey--Sinha \cite{bakerexplicit} 的 MPIM 18-51 研究稿第2页式(1.4)、(1.6)及第3页定理1.3给出更精细的递减误差；同页定理1.4还在 Baker 假设下得到 $c<R^{1.72}$、$c<10R^{1.62991}$、$c<32R^{1.6}$（$R>2$）。这些是文献的条件结论，而非经典 ABC 或无条件上界；本书没有重证其全部数值阈值。
+
 \entry{072}{根基亏损的统一对数包络}
 \topicclass{等价判据 · 基本高度}
 存在非负函数 $e:[2,\infty)\to[0,\infty)$，满足 $e(T)\to0$，并使每个标准三元组有
@@ -7110,7 +7127,12 @@ Stewart--Yu \cite{stewartyu} 的2001年正式论文第170页定理1、式(5)给�
 \[
 \log c<P_* R^{C_1\log_3 R_*/\log_2 R}.
 \]
-因为三个整数两两互素，三个大于1的最大素因子各不相同，故 $P_*^3\le P^+(a)P^+(b)P^+(c)\le R$；其中一个整数为1时同样成立。对每个固定 $\varepsilon>0$，指数 $C_1\log_3 R_*/\log_2 R$ 最终小于 $\varepsilon$，有限的小根基区间可由显式连续函数上界吸收，因而得到 $\log c\ll_\varepsilon P_*R^\varepsilon$，有效常数只依赖 $\varepsilon$。当 $P_*$ 明显较小时，这个定理提供不同于统一根基估计的控制。此处将其作为无条件外部定理使用，不重证 $p$ 进对数线性形式估计，也不把这一历史界称为当前最强记录。
+因为三个整数两两互素，三个最大素因子中，大于1的彼此不同，故 $P_*^3\le P^+(a)P^+(b)P^+(c)\le R$；其中一个整数为1时同样成立。对每个固定 $\varepsilon>0$，指数 $C_1\log_3 R_*/\log_2 R$ 最终小于 $\varepsilon$，有限的小根基区间可由显式连续函数上界吸收，因而得到 $\log c\ll_\varepsilon P_*R^\varepsilon$，有效常数只依赖 $\varepsilon$。当 $P_*$ 明显较小时，这个定理提供不同于统一根基估计的控制。原文第171页式(7)进一步给出：若 $a<b$ 且 $b\ge16$，则存在有效绝对常数 $c_4>0$ 使
+\[
+P^+(abc)>c_4\,\frac{\log_2 b\,\log_3 b}
+ {\max\{1,\log_4 b\}}.
+\]
+这里 $b\ge16$ 保证迭代对数定义良好。为说明该量级，令 $P=P^+(abc)$、$T=\log_2 b$。由 \topicref{074} 的 Chebyshev 界，$\log R\ll P$，且对充分大的 $P$，函数 $x\log\log x/\log x$ 递增（直接求导）。定理2取对数后即给出 $T\ll P\log_2 P/\log P$；有限小 $P$ 由有效上界处理。若 $P\ge T^2$，则所需下界对充分大 $T$ 显然成立；否则 $\log P\le2\log T$。前一不等式又蕴含 $P\gg T$，故 $\log P\gg\log T$，并有 $\log_2 P\ll\log_2 T$。移项得 $P\gg T\log T/\log_2 T$，即原式的大参数尺度。有限范围可由有效常数吸收。这是从已引用的定理2作出的量级推导，不重证其对数线性形式输入。此处将其作为无条件外部定理使用，不重证 $p$ 进对数线性形式估计，也不把这一历史界称为当前最强记录。
 
 \paragraph{逆向根基下界。}
 设 $H=\log c$，对充分大的 $H$ 分两种情形。若 $R\ge H^3$，则显然 $R\ge H^3/(\log H)^9$。若 $R<H^3$，由 $\log R<3\log H$ 及引用的不等式得到
@@ -7753,6 +7775,40 @@ X_\varepsilon\le S_\varepsilon^{1/m}
 
 \paragraph{分析意义与限制。}
 这是超临界误差下某个有限阶幂矩可求和的等价表达。正向必须使用更小的误差以取得高度衰减，单凭同一参数下 $X_\varepsilon$ 有界并不能推出无穷级数收敛。反向只用非负性，因此没有条件收敛或求和顺序的问题。指数 $m$ 允许依赖 $\varepsilon$；当 $\varepsilon$ 趋近零时，本证明选择的 $m$ 会增大，不主张固定矩阶统一控制所有误差。
+
+\paragraph{按根基分层的更强充分矩阶。}
+对实数 $t>0$ 定义 $Z(t)=\sum_{\mathcal T}R^{-t}$，以及 $B(Y)=\#\{(a,b,c)\in\mathcal T:R\le Y\}$。在 ABC 假设下，对任意 $\xi>0$ 有
+\[
+B(Y)\ll_\xi Y^{2/3+\xi}\qquad(Y\ge2).
+\]
+\begin{proof}
+取 ABC 的固定误差1，故 $c\le K_1Y^2$。三个根基的两两乘积中至少一个不超过 $Y^{2/3}$，如 \topicref{099} 的计数证明所示。一个带位置的数对唯一决定三元组。对任意 $s>1$ 及 $\delta>0$，由引理~\abcauxref{radical-weighted-sum}，
+\[
+B(Y)\le 3Y^{2s/3}
+ \left(\sum_{n\le K_1Y^2}\rad(n)^{-s}\right)^2
+ \ll_{s,\delta}Y^{2s/3+4\delta}.
+\]
+取 $s=1+3\xi/4,\ \delta=\xi/8$，即得。这里只计有序本原三元组，不需要枚举固定支集上的指数。
+\end{proof}
+对根基作二进分层，每层 $2^j\le R<2^{j+1}$ 的贡献至多为 $O_\xi(2^{j(2/3+\xi-t)})$。故 ABC 蕴含 $Z(t)<\infty$ 对每个 $t>2/3$ 成立，且 $\sum_{R>Y}R^{-t}=O_{t,\xi}(Y^{2/3+\xi-t})$（$0<\xi<t-2/3$）。
+
+固定 $\varepsilon>0$，任取实数矩阶 $m>0$ 满足 $m\varepsilon>2/3$。取 $0<\delta<\varepsilon$ 使 $t=m(\varepsilon-\delta)>2/3$。用 ABC 的误差 $\delta$，
+\[
+X_\varepsilon^m\le K_\delta^m R^{-t}.
+\]
+因此级数收敛，且上述根基尾界同样传递给该矩。特别地，可在原等价判据中明确选取
+\[
+m=\left\lfloor\frac{2}{3\varepsilon}\right\rfloor+1 .
+\]
+反向仍只需非负项有界，故对每个 $\varepsilon>0$ 使用这一指定整数矩阶的收敛性也与经典 ABC 等价。该改进使用根基计数而非仅按高度粗计数，并不宣称 $2/3$ 是最佳收敛指数。
+
+\paragraph{无条件的必要矩阶限制。}
+另一方面，$R\le abc<c^3$ 给出 $X_\varepsilon\ge c^{-2-3\varepsilon}$。若 $m(2+3\varepsilon)\le2$，则
+\[
+\sum_{\mathcal T}X_\varepsilon^m
+\ge\sum_{c\ge2}\frac{\varphi(c)}{c^{m(2+3\varepsilon)}}=\infty .
+\]
+最后的发散性可由全书的本原三元组计数渐近式（定理~\abcauxref{height-asymptotic}）在每个二进高度层上证明：充分大 $j$ 时该层有至少固定正常数乘 $2^{2j}$ 个三元组，而每项权重至少为 $2^{-(j+1)m(2+3\varepsilon)}$。因此层贡献不趋于0。类似地，$R<c^3$ 蕴含 $Z(t)=\infty$ 当 $0<t\le2/3$。合并前述条件充分性可知：若经典 ABC 成立，则根基级数的收敛横坐标恰为 $2/3$，且在端点发散。这不意味着超临界比值的幂矩收敛门槛也已经精确确定；两个级数不同。
 
 \backmatter
 \printbibliography[heading=bibintoc,title={参考文献}]
