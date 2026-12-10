@@ -453,3 +453,14 @@ bash build.sh --compile-only
 远端回读主稿与便携内嵌正文、书目一致；100专题、112辅助编号、62书目键保持不变，199处专题引用、63处辅助引用有效，LaTeX环境配对及88条登记双向见证检查通过。主稿238038个UTF-16代码单元、73357个Han脚本字符，非正文净字数。工作流48552512835状态completed/failure；完整PARI、全书XeLaTeX/Biber联编、其余原始文献终审及独立专家审校仍未完成，不能标记出版定稿。
 
 提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/cfc40aa15655050ecf4eac78eda4d51c5e6dfbb7)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/86c70e82a3aa6626461554ad5165ce3da4a22be0)、[回归审计](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/e2fbbc7c4a4bf0014aa6b0a51ce9437447e5ece0)。
+
+
+## 出版级综合验收第18批：Pasten次指数界的精确行列式常数
+
+2026-12-10重新核对[arXiv:2612.02284](https://arxiv.org/abs/2612.02284)，仍显示2026-12-01提交的v1。实际查看[PDF](https://arxiv.org/pdf/2612.02284)第2–7页图像，复审引理2.1、3.1、4.1与第5节分箱、选素数和高度参数链。第4页原文为N_1而非N!，删去先前误读为排印问题的说法。第095专题新增第二族精确行数N1=binom(L+m,m)、L=ceil(D/2)−1及整除指数J=N1(D−mL/(m+1))，第一族行数N0=sum_{r=0}^m binom(D−1−qr+m,m)。证明Hadamard总误差可取5ND log 2，得到系数1−mL/((m+1)D)的精细高度下界，优于原粗系数1/2。另以已给Erdős–Turán常数C≥1推出异常乘子数的显式上界32C²(2C+1)(X+A)/(Nξ³)。未计算外部输入的实际常数，也未宣称整个次指数主定理完成独立专家认证或已获最终有效数值界。
+
+实际JavaScript BigInt回归：m=2..20、q为2至31的11个素数，共209组组合计数及包络验证。另实际构造m=2、q=2,3、v=(0,1),(0,−1)、Q=4,6的8组矩阵，取z=1+Q^q、w=(1+Q,1+2Q)、校正因子均为1，采用模1000003消元选择满秩列子式，再用整数Bareiss法计算精确非零行列式，均满足Q^J整除；q=2时40行135列、J=28，q=3时87行273列、J=95。这些是有限实例，不替代一般性注入性或高度引理证明。已登记209组Python计数回归，未原样执行完整远端Python脚本。
+
+主稿与便携内嵌正文、书目回读一致；100专题、112辅助编号、62书目键不变，199处专题引用及63处辅助引用有效，LaTeX环境配对与88条登记双向见证检查通过。主稿239431个UTF-16代码单元、73707个Han脚本字符（非正文净字数）。工作流48553420054状态completed/failure；audit和compile任务均无可见步骤，audit任务149176155077、compile任务149176155364均返回steps空列表，不能由此推断具体编译错误；完整PARI、全书XeLaTeX/Biber及独立专家终审未完成，仍不标记出版定稿。
+
+提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/15ef491b6e6c9cf6db5e18bc030b12b494ec7e9f)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/268211e98a2ad8e3817a3c61274da18fb4ff9467)、[回归审计](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/119abfcf597787c501671b19658ba06515ec0a47)。
