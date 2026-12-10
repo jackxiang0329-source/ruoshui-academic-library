@@ -316,6 +316,35 @@ assert (lo,hi)==(490827284343,491163149320)
 assert (8+Fraction(24,10000))*Fraction(hi,J)/(1-Fraction(1,10000))<Fraction(39404,10000)
 print(f"第七批新增有限回归 {seventh} 项；积分(24)证书 [{lo}/{J}, {hi}/{J}]")
 
+
+# 第八批：公式(27)的精确对数上下界与最后常数。
+J0=10**15
+def log_interval8(p,q):
+    v,w=p-q,p+q
+    lo=sum(2*J0*v**n//(n*w**n) for n in range(1,40,2))
+    hi=sum(ceildiv(2*J0*v**n,n*w**n) for n in range(1,40,2))
+    hi+=ceildiv(2*J0*v**41*w*w,41*w**41*(w*w-v*v))
+    return lo,hi
+a,b=log_interval8(2,1)
+c,d=log_interval8(4,3)
+e,f=log_interval8(3,2)
+assert (a,b,c,d,e,f)==(693147180559937,693147180559958,287682072451776,287682072451797,405465108108161,405465108108180)
+Klo=2*J0-9*d-b+3*e
+assert Klo==-65890508301648
+Clo=Fraction(8*(2*a+Klo),4*J0)
+assert Clo==Fraction(10563230822545808,4000000000000000)>Fraction(26408,10000)
+assert Fraction(26408,10000)-Fraction(39404,20000)==Fraction(6706,10000)
+assert Fraction(6706,10000)-Fraction(67,100)==Fraction(6,10000)
+# 核对负系数乘对数有理上界所得的部分分式恒等式。
+eighth=0
+for j in range(1001):
+    v=3+Fraction(j,1000)
+    lhs=(1/v-Fraction(5,2)/(v*(5-v)))*((v-5)/2+2/(v-1))
+    rhs=Fraction(1,2)-Fraction(9,4)/v-Fraction(1,4)/(5-v)+Fraction(3,4)/(v-1)
+    assert lhs==rhs and (1/v-Fraction(5,2)/(v*(5-v)))<0
+    eighth+=2
+print(f"第八批部分分式与符号精确回归 {eighth} 项；另验证公式(27)定点对数证书及0.67最终余量")
+
 if "--log" in sys.argv:
     log = Path(sys.argv[sys.argv.index("--log")+1]).read_text(errors="replace")
     bad = r"undefined references|undefined citations|Citation .* undefined|Reference .* undefined|Missing character:|Overfull \\[hv]box|LaTeX Error|Rerun to get cross-references right"
