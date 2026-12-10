@@ -195,3 +195,7 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 ## 核心理论二次深化第五专项
 
 [专项记录](deepening-special-05.md)。累计69个编号辅助结论、39项书目，正文148750字符、431处行间公式。补全动力典范高度尾界、原始素因子权重、临界轨道无条件普通原始素因子、扩域根基与判别式、Fermat提升局部非分歧、Wronskian重数及Frobenius剥离。25363组有限回归与88条登记方向见证通过，主稿提交 5ba88bbc5fc1884411a35d333d27ab1d0a280310；单文件入口回读一致。完整Tate/PARI交叉校验仍受环境限制。下一专项为文献终审、全书联编及出版排版。
+
+## 核心理论深化补充（单临界整数轨道）
+
+保持十章、100个专题及原分类，新增2个辅助定理，累计71项。第070专题推广至固定整数次数 d≥2、正整数常数 b 的单临界多项式，证明刚性整除、Möbius反演、普通原始部分两两互素与每个 n≥2 均有普通原始素因子；进一步在ABC前提下，利用固定次迭代多项式无重根及旧素因子权重剥离，证明一次原始素因子的乘积占近满对数高度。主稿提交 [13808eb](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/13808eb7a72fe24a23a200d008a71733c83bfbc4)，单文件提交 [b1a1efb](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/b1a1efb1631ecae641d3639d72e88a4bdadffdc8)，回归脚本 [c583f42](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/c583f42e95058112bf3f32e7785d2e1ca84d65f9)。连接器计算环境实际完成1488组精确整数检查（864强整除、144反演、360互素、120增长），非无限定理的替代证明；远端回读主稿及内嵌书目一致，专题顺序、辅助引用和引用键检查通过。Python脚本已同步，未确认CI执行。当前新版未取得全书XeLaTeX/Biber成功构建及逐页PDF视觉验收，不能声称出版定稿。普通原始因子存在性无条件，近满高度的一次原始素因子结论以ABC为前提，不新增严格等价专题。
