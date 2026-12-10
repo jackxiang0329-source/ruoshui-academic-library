@@ -21,7 +21,12 @@ for kind, env in re.findall(r"\\(begin|end)\{([^}]+)\}", s):
     else:
         assert stack and stack.pop() == env, env
 assert not stack
-keys = re.findall(r"\\bibitem\{([^}]+)\}", s)
+bib = Path(__file__).with_name("references.bib").read_text(encoding="utf-8")
+keys = re.findall(r"^@\w+\{([^,]+),", bib, re.M)
+assert len(keys) == 19
+assert r"\addbibresource{references.bib}" in s
+assert r"\printbibliography" in s
+assert r"\begin{thebibliography}" not in s
 assert len(set(keys)) == len(keys)
 for cite in re.findall(r"\\cite\{([^}]+)\}", s):
     assert all(key.strip() in keys for key in cite.split(","))
