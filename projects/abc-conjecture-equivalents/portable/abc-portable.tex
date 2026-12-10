@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % 单文件离线构建入口；请置于空目录，执行 latexmk -xelatex abc-portable.tex。
 % 内嵌原始仓库模板及书目；不得在已有同名文件的目录编译。
-% 来源 blob: main=05012950a85713916cf4531a6714d1dfdf97c856; bib=7d8a75d3ad80055d20fd09ee8fabf6e051d731e4; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
+% 来源 blob: main=03e111035c94798ff1d4890f5be283e90a295bd3; bib=7d8a75d3ad80055d20fd09ee8fabf6e051d731e4; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
 \begin{filecontents*}{elegantbook.cls}
 % -----------------------------------------------------------------------------
 % Start of file `elegantbook.cls'.
@@ -4359,6 +4359,18 @@ s_1(F(m))\ge
 \paragraph{进一步推论与门槛。}
 当 $d\ge3$ 时选 $0<\varepsilon<d-2$，可知 $s_1(F(m))$ 随 $|m|$ 趋于无穷，因此充分大的非零多项式值必至少有一个赋值恰为1的素数。事实上，对于固定有限素数集 $S$，若所有一次赋值素数均属于 $S$，则 $s_1(F(m))\le\prod_{p\in S}p$，只有有限多个这样的 $m$。这不意味着每个 $F(m)$ 完全平方自由，也不意味着一次赋值素数的数目必趋于无穷，因为单个素数也可很大。当 $d=2$ 时上述指数不再为正，不能由此论证推出同样的结论。
 
+\paragraph{去掉固定素数集后的低重数根基。}
+对固定整数 $k\ge2$，记 $L_k(N)=\prod_{1\le v_p(N)<k}p$，并记 $L_{k,S}(N)$ 为再去掉固定有限素数集 $S$ 后的乘积。逐素数比较得
+\[
+\rad(N)^k\mid |N|L_k(N)^{k-1}.
+\]
+事实上，$1\le e<k$ 时右边赋值为 $e+k-1\ge k$，$e\ge k$ 时仅第一因子便足够。因此由一元根基界，取其误差为 $(k-1)\varepsilon/k$，得到
+\[
+L_{k,S}(F(m))\gg_{F,k,S,\varepsilon}
+ |m|^{d-k/(k-1)-\varepsilon}.
+\]
+这里去掉 $S$ 至多损失固定因子 $\prod_{p\in S}p$。当 $k=2$ 时正好恢复一次赋值结论；当 $d=2,k\ge3$ 时指数 $2-k/(k-1)>0$，故充分大的二次多项式非零值也必含某个不在 $S$ 中且赋值介于1与 $k-1$ 之间的素数。这个结论并不保证该赋值恰为1。
+
 \entry{034}{无重根多项式的完全幂值}
 \topicclass{条件推论}
 假设\topicref{001}。设 $F\in\mathbb Z[X]$ 无重根，次数 $d\ge3$。则满足 $F(m)=y^k$、$|y|\ge2,k\ge2$ 的整数 $m$ 只有有限多个。
@@ -4558,6 +4570,53 @@ B=\gcd(f(0),f(1),\ldots,f(d))>0
 \]
 （取正最大公因子，零值不影响）。事实上 Newton 展开 $f(n)=\sum_{j=0}^d\Delta^jf(0)\binom nj$ 对全部整数 $n$ 成立，而各差分是这些初始值的整数线性组合，$\binom nj$ 对负整数也为整数。故初始值的最大公因子整除全部值，反向显然。原文中的 $B'$ 可明确写成 $B/\rad(B)$：若 $p^e\Vert B$，最小的允许因子在 $p$ 处恰有赋值 $\max(e-1,0)$。此归一化除去的是固定因子的超额重数，并非除去最大平方因子。若 $q_p=v_p(B')$，则 $p^2\mid f(n)/B'$ 等价于 $p^{2+q_p}\mid f(n)$；局部密度因子相应改为 $1-\rho_f(p^{2+q_p})/p^{2+q_p}$。每个因子为正，因为 $v_p(B/B')$ 至多为1，且固定因子的赋值最小值由某个整数值达到。除有限个整除 $B'$ 的素数外，筛尾完全不变，因此上述证明也覆盖原文第992页定理1的固定因子版本。例 $f=T(T-1)(T-2)(T-3)$ 的固定因子为24，$B'=4$；尽管 $f(n)$ 本身没有平方自由值，归一化的值可以具有正密度。
 
+\paragraph{更小的筛尾阈值。}
+事实上，在 ABC 假设下，对任意固定 $\theta>0$，有
+\[
+\#\{1\le n\le X:f(n)\ne0,\ 
+ \exists p>X^\theta,\ p^2\mid f(n)\}=o(X).
+\]
+先对不可约因子 $g$ 证明。取固定整数 $J$ 使 $J\theta>1$，再取任意固定块长 $L\ge\max(2,J)$。若同一块中有 $J$ 个这样的指标，平移积 $G_L(t)$ 的根基由次乘性满足
+\[
+\rad(G_L(t))\ll_{g,L}t^{Lr}X^{-J\theta}
+ \le C_{g,L}t^{Lr-J\theta}.
+\]
+而一元根基下界的指数为 $Lr-1-\eta$，取 $0<\eta<J\theta-1$，得到矛盾于充分大的 $t$。初始有限块及多项式零值并入常数，故上极限至多为 $(J-1)/L$。先令 $X\to\infty$ 再令 $L\to\infty$，结论成立。一般无重根 $f$ 按定理~\abcauxref{large-square-tail} 中的内容及结果式论证分解为不可约因子即可。这里 $\theta$ 始终固定，不能令它趋于0而不另行控制常数。
+
+\paragraph{任意固定高次幂自由值的密度。}
+固定整数 $k\ge2$，称非零整数 $n$ 为 $k$ 次幂自由，若不存在素数 $p$ 使 $p^k\mid n$。对非恒定无重根 $f\in\mathbb Z[T]$，令 $B$ 为其固定因子，并取
+\[
+B_k=\prod_{p\mid B}p^{\max(v_p(B)-k+1,0)},\qquad
+q_p=v_p(B_k).
+\]
+则 $B_k$ 是使 $B/B_k$ 为 $k$ 次幂自由的最小正因子；特别地，$B_2=B/\rad(B)$。在 ABC 假设下有
+\[
+\begin{aligned}
+&\#\{1\le n\le X:f(n)\ne0,\ |f(n)/B_k|
+ \text{ 为 }k\text{ 次幂自由}\}\\
+&\qquad=\mathfrak S_{f,k}X+o(X),\\
+&\mathfrak S_{f,k}=\prod_p
+ \left(1-\frac{\rho_f(p^{k+q_p})}{p^{k+q_p}}\right)>0 .
+\end{aligned}
+\]
+有限筛使用模 $p^{k+q_p}$ 的根数及中国剩余定理。由 $v_p(B/B_k)\le k-1$，每个局部因子严格为正。除固定坏素数外，由 Hensel 提升知 $\rho_f(p^k)\le\deg f$，故乘积收敛。固定 $Y$ 超过所有坏素数，对 $Y<p\le X$ 的筛尾，有
+\[
+\sum_{Y<p\le X}\rho_f(p^k)(X/p^k+1)
+ \ll_f X/Y^{k-1}+\pi(X).
+\]
+对 $p>X$，因 $p^k\mid f(n)$ 蕴含 $p^2\mid f(n)$，由大平方筛尾定理知贡献为 $o(X)$。先令 $X\to\infty$ 再令 $Y\to\infty$，得到密度。$k=2$ 与本专题开头及 Granville \cite{granville1998} 第992页定理1的固定因子形式一致。
+
+若 $k\ge3$，还可不用平移积来控制大素数：当 $d=\deg f\ge2$，由定理~\abcauxref{power-part-general}，固定 $0<\eta<k-2$，对 $1\le n\le X$ 的非零值有
+\[
+p^k\mid f(n)\ \Longrightarrow\
+ p\le C_{f,\eta}^{1/(k-1)}X^{(1+\eta)/(k-1)}.
+\]
+这里 $C_{f,\eta}$ 为重复因子商的上界常数，记 $\beta=(1+\eta)/(k-1)<1$。于是全部 $p>Y$ 的筛尾可直接用简单根计数，估计为
+\[
+O_{f,k,\eta}\left(X/Y^{k-1}+X^\beta/\log X\right).
+\]
+该式适用于充分大的 $X$ 及超过固定坏素数的 $Y$；它是筛尾上界，不是擅自声称密度主项已有同样的误差项，有限筛模数的增长仍需另行控制。若 $k\ge d$（包括一次多项式），则无须 ABC：由 $p^k\le |f(n)|\le A_fX^d$ 已有 $p\le A_f^{1/k}X$，可直接用素数计数完成筛尾。其余情形所给的证明仍以 ABC 为前提，不声称取代所有已有无条件幂自由值定理。
+
 \entry{051}{代数无理数的 Roth 型逼近}
 \topicclass{条件推论}
 假设\topicref{001}。若 $\alpha$ 是实代数无理数，则对任意 $\varepsilon>0$，
@@ -4695,7 +4754,49 @@ M^{-2-\varepsilon}.
 |t-\beta_\infty|\prod_{p\in S}|t-\beta_p|_p
 \gg_{g,S,\varepsilon} M^{-2-\varepsilon}.
 \]
-若只给出一组固定代数目标，可把其不同最小多项式各取一次相乘；若次数不足3，可添加不重复的线性因子，但必须排除其有限个有理零点。此归约仍限定有理逼近点、整 $p$ 进目标及固定有限位置集，不声称替代所有形式的 Ridout 定理或子空间定理。
+若只给出一组固定代数目标，可把其不同最小多项式各取一次相乘；若次数不足3，可添加不重复的线性因子，但必须排除其有限个有理零点。上述仿射归约限定整 $p$ 进目标，但换成射影距离后可以去掉这一限制。
+
+\paragraph{射影同步逼近：非整局部根与无穷远点。}
+设 $S$ 为固定有限素数集，$V=\{\infty\}\cup S$。对每个 $v\in V$，固定一个代数点 $\beta_v\in\mathbb P^1(\mathbb Q_v)$，即其有限仿射坐标为代数数，或它是无穷远点。令 $P=[x:y]\in\mathbb P^1(\mathbb Q)$，取本原整坐标，$M=\max(|x|,|y|)$。对任意局部点 $[a:b]$ 定义归一化行列式距离
+\[
+\mathfrak d_v(P,[a:b])=
+ \frac{|xb-ya|_v}
+ {\max(|x|_v,|y|_v)\max(|a|_v,|b|_v)} .
+\]
+该式与代表坐标的尺度无关；在有限位置取 $|p|_p=p^{-1}$，在实位置取通常绝对值。实位置使用最大范数而非 Euclid 范数，但这两种定义仅相差固定倍数。
+
+选择一个无重因子整系数齐次型 $G$，使每个 $\beta_v$ 均为其局部零点：对有限仿射目标取其最小多项式的齐次化，对无穷远点加入 $Y$，重复因子只取一次；若总次数不足3，加入不同的有理线性因子至次数至少3。记 $d=\deg G$，并排除 $G(P)=0$ 的有限有理点集。则 ABC 蕴含
+\[
+\prod_{v\in V}\mathfrak d_v(P,\beta_v)
+ \gg_{G,S,\varepsilon} M^{-2-\varepsilon}.
+\]
+
+\begin{proof}
+在各局部域中将 $\beta_v=[a:b]$ 的代表归一化，使 $\max(|a|_v,|b|_v)=1$。若 $|b|_v=1$，则 $G(ya/b,y)=0$，将 $G(x,y)-G(ya/b,y)$ 逐单项式作幂差分解；若 $|a|_v=1$，则改用 $G(x,xb/a)=0$ 并对第二坐标作相同分解。两种情形的所有坐标绝对值均不超过 $\max(|x|_v,|y|_v)$，差坐标绝对值恰为 $|xb-ya|_v$。记 $A_G$ 为 $G$ 的系数绝对值之和。
+
+实位置由普通三角不等式，幂差中的至多 $d$ 项各自受相应幂次控制，所以
+\[
+|G(x,y)|\le d A_G M^d\mathfrak d_\infty(P,\beta_\infty).
+\]
+在 $p\in S$ 处，本原性给出 $\max(|x|_p,|y|_p)=1$，整数系数绝对值也至多1。由超度量不等式（无须乘以项数），
+\[
+|G(x,y)|_p\le\mathfrak d_p(P,\beta_p).
+\]
+对非零整数 $N=G(x,y)$，乘积公式给出
+\[
+|N|\prod_{p\in S}|N|_p
+ \ge \rad(N)/\prod_{p\in S}p.
+\]
+将局部上界相乘，并由 \topicref{016} 对 $G$ 应用根基下界，遂得
+\[
+\prod_{v\in V}\mathfrak d_v(P,\beta_v)
+\ge
+ \frac{C_{G,\varepsilon}}{dA_G\prod_{p\in S}p}
+ M^{-2-\varepsilon}.
+\]
+全部常数对有理逼近点一致，允许依赖固定的型及位置集合。
+\end{proof}
+例如有限位置的目标为 $1/p$ 时，即使它不属于 $\mathbb Z_p$，也可用归一化代表 $[1:p]$，而距离就是 $|px-y|_p$。目标为无穷远点时，距离为 $|y|_v/\max(|x|_v,|y|_v)$，无需定义无限的仿射差。对原专题的有界实仿射邻域及整 $p$ 进目标，射影距离与原先的距离至多相差固定倍数。此为有理逼近点、固定有限位置下的条件证明，不声称替代一般 Ridout 定理或子空间定理，也不把已知无条件逼近结果当作 ABC 的逆向证据。
 
 \entry{085}{高次数二元型的完全幂值}
 \topicclass{条件推论}
