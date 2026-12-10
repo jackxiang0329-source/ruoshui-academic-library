@@ -12,22 +12,27 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Run source and dependency audits
+      - name: Install symbolic regression dependency
+        run: |
+          python3 -m venv "$RUNNER_TEMP/abc-audit-venv"
+          "$RUNNER_TEMP/abc-audit-venv/bin/python" -m pip install sympy==1.14.0
+          echo "$RUNNER_TEMP/abc-audit-venv/bin" >> "$GITHUB_PATH"
+      - name: Run independent source and mathematical audits
         shell: bash
         run: |
           set -o pipefail
           mkdir -p projects/abc-conjecture-equivalents/build-diagnostics
           (
-            python3 projects/abc-conjecture-equivalents/audit.py &&
-            python3 projects/abc-conjecture-equivalents/audit_dependencies.py
+            bash projects/abc-conjecture-equivalents/audit.sh
           ) 2>&1 | tee projects/abc-conjecture-equivalents/build-diagnostics/audit.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: abc-audit-diagnostics
-          path: projects/abc-conjecture-equivalents/build-diagnostics/audit.log
+          path: projects/abc-conjecture-equivalents/build-diagnostics/
           if-no-files-found: warn
   compile:
     runs-on: ubuntu-latest
@@ -46,7 +51,7 @@ jobs:
           ) 2>&1 | tee projects/abc-conjecture-equivalents/build-diagnostics/install.log
       - name: Compile and inspect the actual PDF
         shell: bash
-        run: bash projects/abc-conjecture-equivalents/build.sh
+        run: bash projects/abc-conjecture-equivalents/build.sh --compile-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:
