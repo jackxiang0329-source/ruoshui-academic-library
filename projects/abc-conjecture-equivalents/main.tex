@@ -716,8 +716,35 @@ xyz=(uvc)^2,\qquad
 \[
 D(abc)\le\log(ab)+\eta\log c+B_\eta.
 \]
-\forward 由于 $D(abc)=\log(ab)+H-r$，\topicref{003}取对数即给出所需界。
-\backward 同一恒等式给出 $r\ge(1-\eta)H-B_\eta$；指数化后应用\topicref{003}。
+
+\paragraph{预备引理：重数与支集的分解。}
+对非零整数 $n$ 写 $|n|=\prod_p p^{e_p}$，其中 $e_p=v_p(n)$，只有有限个指数非零。由唯一分解直接得到
+\[
+D(n)=\log|n|-\log\rad(n)
+=\log\prod_{e_p>0}p^{e_p-1}.
+\]
+因此 $D(n)\ge0$，且 $D(n)=0$ 当且仅当 $|n|$ 平方自由（包括1）。若 $m,n$ 互素，则 $D(mn)=D(m)+D(n)$；若不互素，准确的修正项为
+\[
+D(mn)-D(m)-D(n)=\log\rad(\gcd(|m|,|n|)).
+\]
+这是因为同时出现在两者中的每个素数在根基乘积中多计一次。对标准三元组，利用 $a+b=c$ 和两两互素，特别有
+\[
+D(abc)=D(a)+D(b)+D(c)=\log(ab)+H-r.
+\]
+
+\forward 设 $0<\eta<1$。根基下界给出 $r\ge(1-\eta)H+\log C_\eta$，其中 $C_\eta>0$ 与三元组无关。代入上述恒等式，即有
+\[
+D(abc)\le\log(ab)+\eta H-\log C_\eta.
+\]
+因此可以取 $B_\eta=\max(0,-\log C_\eta)$。
+\backward 假设本条成立。将精确恒等式代入并同时减去 $\log(ab)$，得到 $H-r\le\eta H+B_\eta$。故
+\[
+R\ge e^{-B_\eta}c^{1-\eta},
+\]
+即 \topicref{003}，进而恢复基准猜想。若 $B_\eta$ 为负也不影响推理；只须在需要时把常数增大。
+
+\paragraph{算例与边界。}
+对 $(1,8,9)$，$D(abc)=2\log2+\log3=\log12$，而 $\log(ab)=\log8$，故二者之差恰为 $\log(9/6)$。这说明猜想控制的是相对于 $\log(ab)$ 的额外重数损失，而不是断言三个整数的全部重数贡献都是 $o(\log c)$。例如 $a=1,b=2^n,c=2^n+1$ 时，仅 $D(b)$ 就有 $(n-1)\log2$ 的规模。
 
 \entry{060}{根基相对高度的指数损失}
 \topicclass{等价判据 · 重数与截断}
@@ -725,8 +752,24 @@ D(abc)\le\log(ab)+\eta\log c+B_\eta.
 \[
 \frac{c}{R}\le C_\eta c^\eta.
 \]
-\forward 对 $0<\eta<1$ 由\topicref{003}移项；若 $\eta\ge1$，因 $R\ge1$ 可直接成立。
-\backward 对 $0<\eta<1$ 移项即得\topicref{003}。此为根基与高度比值的同族形式，直接反映相对根基亏损的亚幂增长，不另作独立理论计数。
+
+\paragraph{预备知识：亚幂增长。}
+令 $V(a,b,c)=c/R$。该比值可以小于1，因此不应把其对数一概视为非负。为了描述真正的亏损，定义正部
+\[
+\ell(a,b,c)=\max(0,\log V(a,b,c)).
+\]
+称 $V$ 具有一致亚幂上界，是指对任意 $\eta>0$ 存在常数 $C_\eta$，对所有标准三元组有 $V\le C_\eta c^\eta$。这与
+\[
+\lim_{T\to\infty}\ \sup_{c\ge T}
+\frac{\ell(a,b,c)}{\log c}=0
+\]
+等价。事实上，上界给出比值至多 $\eta+\max(0,\log C_\eta)/\log T$；反之，尾部比值不超过任意给定正误差时，较小高度层的有限三元组可统一吸收进常数。
+
+\forward 对 $0<\eta<1$，由根基下界 $R\ge C c^{1-\eta}$ 得 $V\le C^{-1}c^\eta$。当 $\eta\ge1$ 时，$R\ge1$ 直接给出 $V\le c\le c^\eta$。
+\backward 对任意 $0<\eta<1$ 将本条移项，得 $R\ge C_\eta^{-1}c^{1-\eta}$。这是 \topicref{003} 的全部量词，故与完整 ABC 等价。
+
+\paragraph{适用范围。}
+在 $(1,8,9)$ 中，$V=3/2$；而 $(1,2,3)$ 中 $V=1/2$。取对数正部可同时处理两者。亚幂上界不意味着 $V$ 有绝对上界，也不意味着 $V\to1$。事实上，后文的零误差反例说明 $V$ 可以无界。
 
 \entry{061}{局部赋值的截断高度差}
 \topicclass{等价判据 · 重数与截断}
@@ -742,8 +785,27 @@ T_p&=\min(1,\max(v_p(a),v_p(b),v_p(c)))\log p.
 \sum_p(L_p-T_p)\le \log(ab)+\eta\log c+O_\eta(1)
 \]
 与\topicref{001}等价。
-\forward 两两互素给出恒等式 $\sum_p(L_p-T_p)=D(abc)=\log(ab)+H-r$，其中 $D$ 已在\topicref{006}定义。由\topicref{003}取对数即得；$\eta\ge1$ 时利用 $r\ge0$。
-\backward 同一恒等式消去 $\log(ab)$，得 $\log R\ge(1-\eta)\log c-O_\eta(1)$，对 $0<\eta<1$ 应用\topicref{003}。本条把\topicref{006}的重复素因子超额解释为局部截断损失，属于同族表述。
+
+\paragraph{预备引理：素数处的贡献。}
+固定一个素数 $p$，由三数两两互素，至多一个坐标的赋值为正。因此
+\[
+\max(v_p(a),v_p(b),v_p(c))=v_p(abc).
+\]
+令 $e=v_p(abc)$，则 $L_p=e\log p$；当 $e=0$ 时 $T_p=0$，当 $e\ge1$ 时 $T_p=\log p$。逐素数相减可得
+\[
+L_p-T_p=\max(e-1,0)\log p.
+\]
+这里的截断指只保留一个单位的赋值贡献，不是把超过某一阈值的素数全部删去。三个和式都只有有限个非零项。
+
+\forward 对全部素数求和，得到两条精确恒等式
+\[
+\sum_pL_p=\log(abc),\qquad \sum_pT_p=r.
+\]
+所以差的和等于 $D(abc)$，也等于 $\log(ab)+H-r$。当 $0<\eta<1$ 时，由 \topicref{003} 有 $r\ge(1-\eta)H+O_\eta(1)$，代入即得结论。对于 $\eta\ge1$，因 $r\ge0$，所需上界无条件成立。
+\backward 设本条对任意 $\eta>0$ 成立。选取 $0<\eta<1$，利用恒等式消去 $\log(ab)$，得 $r\ge(1-\eta)H-B_\eta$。指数化给出根基下界，故恢复 ABC。
+
+\paragraph{局部算例。}
+对 $(1,8,9)$，只有2和3两个素数有贡献。它们的未截断贡献分别为 $3\log2,2\log3$，截断贡献分别为 $\log2,\log3$，损失分别为 $2\log2,\log3$。这种写法为后面有效除子的局部交数与截断计数提供了整数模型。几何上的局部计数还需说明模型及坏素数，不能仅由此恒等式直接定义在任意曲线上。
 
 \entry{062}{删除固定有限素数集}
 \topicclass{等价判据 · 重数与截断}
@@ -752,8 +814,29 @@ T_p&=\min(1,\max(v_p(a),v_p(b),v_p(c)))\log p.
 c\ll_{\varepsilon,S_0} R_{S_0}^{1+\varepsilon}
 \]
 与\topicref{001}等价。
-\forward 因 $R\le R_{S_0}\prod_{p\in S_0}p$，直接应用\topicref{001}。
-\backward 由于 $R_{S_0}\le R$，本条蕴含\topicref{001}。固定 $S_0$ 不得替换为随三元组任意变化、且常数独立于 $S_0$ 的集合。
+
+\paragraph{预备引理：固定删去的权重。}
+设 $R_0=\prod_{p\in S_0}p$，空乘积为1。对任意标准三元组，按支集拆分有
+\[
+R=R_{S_0}R',\qquad
+R'=\prod_{\substack{p\mid abc\\p\in S_0}}p,\qquad R'\mid R_0.
+\]
+因此在对数尺度上有
+\[
+0\le r-\log R_{S_0}\le\sum_{p\in S_0}\log p.
+\]
+右端是仅由固定集合决定的常数，与赋值大小无关。例如即使 $2^m\mid abc$ 且 $m$ 趋于无穷，删除2所损失的截断权重也始终只是 $\log2$。
+
+\forward 由基准猜想及 $R\le R_0R_{S_0}$ 得
+\[
+c\le K_\varepsilon R_0^{1+\varepsilon}
+R_{S_0}^{1+\varepsilon}.
+\]
+所用常数显式依赖于 $S_0$。当 $R_{S_0}=1$ 时，这个估计仍有意义，它对仅由固定有限素数支撑的三元组给出高度上界。
+\backward 固定任意一个 $S_0$ 并假设该判据成立。因为 $R_{S_0}\le R$，同一常数即给出基准估计；不需要假定判据对所有集合同时成立。
+
+\paragraph{例子与量词。}
+取 $S_0=\{2\}$，对 $(1,8,9)$ 有 $R_{S_0}=3$，对 $(1,1,2)$ 则有 $R_{S_0}=1$。如果允许 $S_0$ 随每个三元组任意变化且仍要求常数独立于集合，取 $S_0$ 为 $abc$ 的完整素因子集合就会强制所有 $c$ 一致有界，与 $(1,n,n+1)$ 的无界高度矛盾。固定坏素数在几何论证中产生的正是此类有界误差。
 
 \entry{073}{重复因子商的统一上界}
 \topicclass{等价判据 · 重数与截断}
@@ -762,15 +845,74 @@ c\ll_{\varepsilon,S_0} R_{S_0}^{1+\varepsilon}
 U(a)U(b)U(c)\ll_\eta ab\,c^\eta
 \]
 与\topicref{001}等价。
-\forward 两两互素给出 $U(a)U(b)U(c)=abc/R$，故\topicref{060}乘以 $ab$ 即得。
-\backward 除以 $ab>0$ 得\topicref{060}，再恢复\topicref{001}。本式与\topicref{006}、\topicref{061}同属重数损失的乘法或对数表达。
+
+\paragraph{整数结构。}
+定义的 $U(n)$ 是正整数，且有精确分解
+\[
+U(n)=\prod_{p\mid n}p^{v_p(n)-1},\qquad
+\log U(n)=D(n).
+\]
+它不是最大完全平方因子，也不是平方自由核的倒数。例如 $n=2^3 3^2$ 时，$U(n)=12$，而其最大完全平方因子为36。根基舍去每个素数的全部超额重数，平方因子则按偶数次幂分解，两者不能混同。
+
+\forward 两两互素保证 $\rad(a)\rad(b)\rad(c)=R$，于是
+\[
+U(a)U(b)U(c)=\frac{abc}{R}=ab\,V(a,b,c).
+\]
+应用 \topicref{060} 的亚幂上界即得。
+\backward 假设乘积上界成立。由于 $ab>0$，两端同除以 $ab$，得到 $V\ll_\eta c^\eta$。对 $0<\eta<1$ 的全部参数成立即足以恢复 \topicref{003} 和基准猜想。
+
+\paragraph{算例及同族关系。}
+$(a,b,c)=(1,8,9)$ 时，$U(a)=1,U(b)=4,U(c)=3$，乘积为12。它除以 $ab=8$ 后恰为 $c/R=3/2$。对本条取对数即回到 \topicref{006} 的重数超额判据，逐素数拆分又回到 \topicref{061}。这些表述是同一个根基亏损量在乘法、对数和局部三种坐标下的表达，而非三个独立的深层定理。
 
 \entry{032}{非 Wieferich 素数的无穷性}
 \topicclass{条件推论}
-固定整数 $g\ge2$。ABC 蕴含存在无穷多个素数 $p\nmid g$ 满足 $g^{p-1}\not\equiv1\pmod{p^2}$。这是 Silverman \cite{silverman} 的结果的定性部分。
+固定整数 $g\ge2$。ABC 蕴含存在无穷多个素数 $p\nmid g$ 满足 $g^{p-1}\not\equiv1\pmod{p^2}$。更精确地，若 $W_g(X)$ 统计不超过 $X$ 的这类素数，则 $W_g(X)\gg_g\log X$（$X$ 充分大）。
+
+\paragraph{预备知识与文献。}
+当 $p\nmid g$ 时，Fermat 小定理保证 $g^{p-1}\equiv1\pmod p$。若该同余还能提升至模 $p^2$，称 $p$ 为底数 $g$ 的 Wieferich 素数。Silverman \cite{silverman} 在1988年研究了 ABC 对非 Wieferich 素数的影响；其定量下界在后续研究中亦得到明确记载。下面由根基下界和初等乘法阶计数给出自足的定量推导，不依赖原论文证明的具体步骤。
+
 \begin{proof}
-将\topicref{003}应用于 $1+(g^n-1)=g^n$，得到 $\rad(g^n-1)\gg_g g^{3n/4}$（取 $\eta=1/4$）。记 $s_1(N)=\prod_{v_p(N)=1}p$（$N\ne0$）。故 $s_1(g^n-1)\ge\rad(g^n-1)^2/(g^n-1)\gg_g g^{n/2}$。若 $p$ 恰以一次整除 $g^n-1$，记 $t$ 为 $g$ 模 $p$ 的乘法阶，则 $t\mid n,p-1$。若 $g^{p-1}\equiv1\pmod{p^2}$，因为 $(p-1)/t$ 与 $p$ 互素，二项式展开说明 $g^t\equiv1\pmod{p^2}$，进而 $p^2\mid g^n-1$，矛盾。于是 $s_1$ 的所有素因子均非 Wieferich。若只有有限多个此类素数，$s_1$ 一致有界，与增长下界矛盾。
+\textbf{第一步：一次赋值部分的增长。}
+令 $N_n=g^n-1$，对任意正整数 $N$ 记
+\[
+s_1(N)=\prod_{v_p(N)=1}p.
+\]
+逐素数比较可知 $s_1(N)\ge\rad(N)^2/N$：若赋值为1，两边该素数的指数同为1；若赋值为2，右边指数为0；若赋值大于2，右边指数为负，而左边指数为0。将根基下界以 $\eta=1/4$ 应用于 $1+N_n=g^n$，因 $\gcd(g,N_n)=1$，得到
+\[
+\rad(N_n)\ge C_g g^{3n/4},
+\qquad s_1(N_n)\ge C_g^2g^{n/2}.
+\]
+这里 $C_g>0$ 吸收了固定的 $\rad(g)$，且 $N_n<g^n$。
+
+\textbf{第二步：一次赋值素数必非 Wieferich。}
+若 $p\mid s_1(N_n)$，则 $p\nmid g$，并令 $t=\operatorname{ord}_p(g)$。由乘法阶定义，$t\mid n$ 且 $t\mid p-1$。写 $g^t=1+pu$，其中 $u$ 为整数。若 $g^{p-1}\equiv1\pmod{p^2}$，则
+\[
+(1+pu)^{(p-1)/t}
+\equiv1+pu(p-1)/t\pmod{p^2}.
+\]
+因 $(p-1)/t$ 不被 $p$ 整除，故 $p\mid u$。这会使 $g^t\equiv1\pmod{p^2}$，进而 $g^n\equiv1\pmod{p^2}$，与 $v_p(N_n)=1$ 矛盾。因此所有这些素数均非 Wieferich；该论证也适用于 $p=2$ 且 $g$ 为奇数。
+
+\textbf{第三步：对指数求和获得定量下界。}
+记 $W_g(X)$ 为不整除 $g$ 且不满足 Wieferich 同余的素数 $p\le X$ 的个数。对正整数 $M$，有
+\[
+\sum_{n=1}^M\log s_1(N_n)
+\ge \frac{\log g}{4}M(M+1)+2M\log C_g.
+\]
+因此充分大的 $M$ 时，左端至少为 $(\log g)M^2/8$。另一方面，一个出现在这些乘积中的素数 $p$ 必满足 $p\le g^M$。若其乘法阶为 $t$，则至多出现在 $\lfloor M/t\rfloor$ 个指数中；并且 $p\mid g^t-1$，故 $\log p<t\log g$。它对上面和式的总贡献至多为 $M\log g$。对所有可能的素数求和，得到
+\[
+\frac{\log g}{8}M^2
+\le M\log g\, W_g(g^M),
+\qquad W_g(g^M)\ge M/8.
+\]
+最后取 $M=\lfloor\log X/\log g\rfloor$，利用 $W_g$ 单调性可得
+\[
+W_g(X)\gg_g \log X.
+\]
+特别地，非 Wieferich 素数有无穷多个。
 \end{proof}
+
+\paragraph{例子和结论范围。}
+取 $g=2,n=6$，有 $N_6=63=3^2\cdot7$，一次赋值部分为7，且 $2^6=64\not\equiv1\pmod{49}$。本条给出下界，不说明非 Wieferich 素数的自然密度，也不提供 ABC 的逆向推导。
 
 \entry{033}{指数序列中的重复素因子损失}
 \topicclass{条件推论}
@@ -778,9 +920,34 @@ U(a)U(b)U(c)\ll_\eta ab\,c^\eta
 \[
 U_n/\rad(U_n)\ll_{g,\varepsilon}g^{n\varepsilon}.
 \]
+
+\paragraph{指数序列的结构。}
+写 $U_n=g^n-1$。恒有 $\gcd(U_n,g)=1$，这是由于 $U_n\equiv-1\pmod{p}$ 对每个 $p\mid g$ 成立。注意 $U_n$ 在此指指数序列的项，不是前一专题定义的函数 $U(\cdot)$。
+
 \begin{proof}
-\topicref{003}给出 $\rad(g)\rad(U_n)\gg_\varepsilon g^{n(1-\varepsilon)}$（$0<\varepsilon<1$；较大参数由单调性得到）。再用 $U_n<g^n$。该式控制重复因子的乘积，未断言 $U_n$ 自身平方自由。
+先固定 $0<\varepsilon<1$，对本原三元组 $(1,U_n,g^n)$ 使用根基下界，得到
+\[
+\rad(U_n)\rad(g)\ge C_\varepsilon g^{n(1-\varepsilon)}.
+\]
+由于 $U_n<g^n$，移项即有
+\[
+1\le\frac{U_n}{\rad(U_n)}
+\le C_\varepsilon^{-1}\rad(g)g^{n\varepsilon}.
+\]
+对 $\varepsilon\ge1$，由 $U_n/\rad(U_n)\le g^n$ 直接成立。取对数并除以 $n\log g$，再令任意正误差趋于零，便得到
+\[
+\lim_{n\to\infty}
+\frac{\log(U_n/\rad(U_n))}{n\log g}=0.
+\]
+又因 $\log U_n/(n\log g)\to1$，故同样推出
+\[
+\lim_{n\to\infty}\frac{\log\rad(U_n)}{\log U_n}=1,
+\]
+此处只取 $U_n>1$ 的尾部项。
 \end{proof}
+
+\paragraph{一次赋值部分的进一步控制。}
+上一专题的初等不等式给出 $s_1(U_n)\ge \rad(U_n)^2/U_n$。结合任意小的误差参数，可得 $\log s_1(U_n)/\log U_n\to1$。因此按对数尺度观察，几乎全部高度来自一次赋值部分。这并不表示所有充分大的 $U_n$ 都平方自由；例如 $g=2,n=6$ 时有重复素因子3。控制重数的对数规模与逐项完全无重复是不同命题。
 
 \entry{049}{指数数列的不同素因子数量无界}
 \topicclass{无条件结论}
@@ -789,9 +956,24 @@ U_n/\rad(U_n)\ll_{g,\varepsilon}g^{n\varepsilon}.
 \sup_{n\ge1}\omega(g^n-1)=\infty,
 \]
 其中 $\omega$ 统计不同素因子数。
+
+\paragraph{预备引理：指数序列的整除。}
+对正整数 $m,n$，有
+\[
+\gcd(g^m-1,g^n-1)=g^{\gcd(m,n)}-1.
+\]
+证明可用 Euclid 算法：当 $m>n$ 时，$g^m-1-g^{m-n}(g^n-1)=g^{m-n}-1$，从而公因子问题归约至指数 $m-n,n$；重复直至指数的最大公因子。特别地，$m\mid n$ 时 $g^m-1\mid g^n-1$。
+
 \begin{proof}
-这实际上无条件成立：任取 $m$ 个不同的且不整除 $g$ 的素数 $p_i$，取 $n$ 为各 $p_i-1$ 的最小公倍数，则 Fermat 小定理给出 $p_i\mid g^n-1$。因此本条仅为与指数数列素因子问题相关的无条件对照，而非依赖 ABC 的新推论；\topicref{032}关于非 Wieferich 性的结论具有额外内容。
+给定正整数 $M$，选取 $M$ 个不同且不整除 $g$ 的素数 $p_1,\ldots,p_M$，这是可能的，因为素数无穷而 $g$ 的素因子有限。取
+\[
+n=\mathrm{lcm}(p_1-1,\ldots,p_M-1).
+\]
+由 Fermat 小定理，对每个 $i$ 有 $g^n=(g^{p_i-1})^{n/(p_i-1)}\equiv1\pmod{p_i}$。故这些互异素数的乘积整除 $g^n-1$，其不同素因子个数至少为 $M$。因 $M$ 任意，所需上确界为无穷。
 \end{proof}
+
+\paragraph{算例和逻辑边界。}
+取 $g=2$ 与素数 $3,5,7$，则 $n=\mathrm{lcm}(2,4,6)=12$，$2^{12}-1=4095=3^2\cdot5\cdot7\cdot13$。四个素因子中有一个出现两次。本条只说明不同素因子个数在某些指数上无界，不说明每个充分大的指数都有很多素因子，也不保证这些素数具有一次赋值。后者正是 \topicref{032} 中条件结论的额外内容。
 
 \entry{074}{最大素因子的对数下界}
 \topicclass{条件推论}
@@ -799,9 +981,29 @@ U_n/\rad(U_n)\ll_{g,\varepsilon}g^{n\varepsilon}.
 \[
 P^+(abc)\ge C\log c.
 \]
+
+\paragraph{预备知识：Chebyshev 函数。}
+记 $\vartheta(x)=\sum_{p\le x}\log p$。为明确本条不依赖素数定理，可用中心二项式系数建立所需的无条件上界。对正整数 $m$，每个 $m<p\le2m$ 的素数均整除 $\binom{2m}{m}$，故
+\[
+\vartheta(2m)-\vartheta(m)
+\le\log\binom{2m}{m}\le2m\log2.
+\]
+对 $m=1,2,4,\ldots,2^{j-1}$ 求和，得到 $\vartheta(2^j)\le2(2^j-1)\log2$。对 $x\ge2$ 取最小满足 $x\le2^j$ 的 $j$，从而 $\vartheta(x)\le4x\log2$。
+
 \begin{proof}
-由\topicref{003}取 $\eta=1/2$ 得 $\log R\ge\tfrac12\log c-B$（固定 $B\ge0$）。另一方面 $\log R\le\vartheta(P^+(abc))$，其中 $\vartheta(X)=\sum_{p\le X}\log p$。经典 Chebyshev 上界 $\vartheta(X)\ll X$ 给出充分大 $c$ 时的结论。有限的剩余三元组通过减小 $C$ 吸收。仅控制最大素因子不等于控制全部根基，未证明逆向蕴涵。
+固定 ABC 参数 $\eta=1/2$，取 $B\ge0$ 使 $r\ge H/2-B$。若 $P=P^+(abc)$，则 $R$ 的全部素因子不超过 $P$，所以
+\[
+\frac{H}{2}-B\le r\le\vartheta(P)\le4P\log2.
+\]
+当 $H\ge4B$ 时，左端至少为 $H/4$，即 $P\ge H/(16\log2)$。为统一较小的 $H$，设 $T=\max(1,4B)$。若 $H<T$，则 $P\ge2$ 给出 $P\ge2H/T$。故常数可取
+\[
+C=\min\{1/(16\log2),2/T\}>0.
+\]
+此常数在 ABC 假设下是与三元组无关的绝对常数；由于基准猜想的常数未必有效，不能据此声称已算出数值。
 \end{proof}
+
+\paragraph{意义与限度。}
+对于 $(1,80,81)$，最大素因子为5，高度为 $\log81$。此类不等式排除所有素因子都过小的高三元组，但不能反推出根基的全部乘积足够大。若只知道最大素因子与对数高度同阶，也远不足以恢复近线性的根基下界。
 
 \entry{075}{素数个数受限时的最大素因子}
 \topicclass{条件推论}
@@ -809,9 +1011,24 @@ P^+(abc)\ge C\log c.
 \[
 P^+(abc)\gg_{k,\varepsilon}c^{1/k-\varepsilon}.
 \]
+
+\paragraph{预备事实：素数支集的大小。}
+若 $abc$ 有 $j$ 个不同素因子，则它的根基是这 $j$ 个素数的乘积。设 $j\le k$，每个素数至多为 $P=P^+(abc)$，所以
+\[
+R\le P^j\le P^k.
+\]
+这一估计不需要知道素数之间的间距，也不需要固定它们具体是哪几个素数。
+
 \begin{proof}
-记 $P=P^+(abc)$，由 $R\le P^k$ 与\topicref{003}得 $P\gg_\eta c^{(1-\eta)/k}$。当 $0<\varepsilon<1/k$ 时取 $\eta=k\varepsilon$；较大 $\varepsilon$ 时结论显然。本条的常数不依赖具体素数集合，与仅固定 $S$ 的有限性有别。
+当 $0<\varepsilon<1/k$ 时，令 $\eta=k\varepsilon$，属于 $(0,1)$。根基下界给出 $P^k\ge C_{k\varepsilon}c^{1-k\varepsilon}$，开 $k$ 次方得
+\[
+P\ge C_{k\varepsilon}^{1/k}c^{1/k-\varepsilon}.
+\]
+当 $\varepsilon\ge1/k$ 时，右侧高度幂不大于1，故 $P\ge2$ 直接成立。这样得到对所有正参数的估计。
 \end{proof}
+
+\paragraph{特殊情形和固定集合。}
+当 $k=1$ 时，本原加法三元组只能是 $(1,1,2)$：至少一项偶数，而另两项互素且不得含任何奇素数，只能都为1。当 $k=2$ 时，本条给出的幂指数可以任意接近 $1/2$。若进一步固定素数集合 $S$，则 $P\le\max S$，取 $\varepsilon=1/(2k)$ 即推出高度一致有界（这里 $k$ 可取 $|S|$）。但反向只知道每个固定集合中的解有限，并不提供不同集合之间的统一控制。
 
 \entry{087}{固定平移下的根基保持}
 \topicclass{条件推论}
@@ -819,9 +1036,32 @@ P^+(abc)\gg_{k,\varepsilon}c^{1/k-\varepsilon}.
 \[
 \lim_{n\to\infty}\frac{\log\rad(u_n+k)}{\log u_n}=1.
 \]
+
+\paragraph{固定平移与归一化。}
+令 $u=u_n$，对充分大的 $n$ 有 $u+k>0$。整数零和三元组 $(u,k,-u-k)$ 的共同公因子恰为 $d=\gcd(u,|k|)$，故 $1\le d\le|k|$。除以 $d$ 后三个坐标非零且两两互素。设其根基为 $R'$、最大绝对值为 $C'$，则无条件有
+\[
+C'\ge u/|k|,\qquad
+R'\le\rad(u)\rad(k)\rad(u+k).
+\]
+固定平移的素因子及尺度损失均可吸收进仅依赖 $k$ 的常数。
+
 \begin{proof}
-对充分大的 $n$，$u_n+k>0$。将 $(u_n,k,-u_n-k)$ 除以公因子 $g=\gcd(u_n,|k|)\le|k|$，得到本原零和三元组。最大绝对值至少为 $u_n/g$，归一化根基不超过 $\rad(u_n)\rad(k)\rad(u_n+k)$。由\topicref{007}及\topicref{003}的带符号版本，对每个 $0<\eta<1$ 得$\rad(u_n)\rad(k)\rad(u_n+k)\gg_{k,\eta}u_n^{1-\eta}$。取对数、除以 $\log u_n$，再取下极限得到至少 $1-\eta$。令 $\eta\downarrow0$；上极限至多1来自 $\rad(u_n+k)\le u_n+|k|$。此条不要求原序列的素因子集合固定。
+对归一化带符号三元组使用 \topicref{007} 与根基下界。任意 $0<\eta<1$ 均有
+\[
+\rad(u+k)\ge
+\frac{C_\eta u^{1-\eta}}
+{|k|^{1-\eta}\rad(k)\rad(u)}.
+\]
+取对数并除以 $\log u$，当 $n$ 趋于无穷时，固定常数的贡献趋于0；由假设 $\log\rad(u_n)/\log u_n\to0$，得到
+\[
+\liminf_{n\to\infty}
+\frac{\log\rad(u_n+k)}{\log u_n}\ge1-\eta.
+\]
+因为 $\eta$ 可以任意小，下极限至少为1。另一方面，$\rad(u_n+k)\le u_n+|k|$，故上极限至多为1。二者相同即证。
 \end{proof}
+
+\paragraph{进一步的条件估计。}
+若只假设 $\limsup\log\rad(u_n)/\log u_n\le\alpha$，其中 $0\le\alpha\le1$，同一证明给出平移后根基对数比的下极限至少为 $1-\alpha$。特别地，对于 $u_n=g^n$ 或 $u_n=n!$，原假设成立：前者根基固定，后者由 $\log\rad(n!)=\vartheta(n)=O(n)$ 与 $\log(n!)\gg n\log n$ 得证。这个结论允许平移量为负，但要求它事先固定且非零；取 $k=0$ 时结论通常不成立。
 
 \entry{093}{根基与平方自由核的固定差辨析}
 \topicclass{条件估计与反例}
@@ -830,9 +1070,39 @@ P^+(abc)\gg_{k,\varepsilon}c^{1/k-\varepsilon}.
 \rad(n(n+k))\gg_{k,\varepsilon}n^{1-\varepsilon}
 \]
 对每个 $\varepsilon>0$ 成立，但不能对所有固定差普遍将根基替换为平方自由核的乘积并保留正幂下界（下文以 $k=1$ 给出反例）。
+
+\paragraph{两个不同的平方自由概念。}
+对正整数 $m=\prod_p p^{e_p}$，定义
+\[
+\operatorname{sf}(m)=\prod_{e_p\ {\rm odd}}p,\qquad
+\rad(m)=\prod_{e_p>0}p.
+\]
+前者是平方自由核，满足 $m=\operatorname{sf}(m)t^2$；后者保留所有出现过的素数。另一个量 $s_1(m)$ 仅保留赋值恰为1的素数。三者满足 $s_1(m)\mid\operatorname{sf}(m)\mid\rad(m)$，但未必相等。例如72的三者分别为1、2、6。
+
 \begin{proof}
-将 $n,k,n+k$ 同除以 $\gcd(n,k)$ 后应用\topicref{007}及\topicref{003}，吸收固定的 $\rad(k)$ 和公因子，即得根基下界。令 $\operatorname{sf}(m)$ 为满足 $m=\operatorname{sf}(m)t^2$ 的正平方自由整数。对 $k=1$，Pell 方程 $u^2-2v^2=1$ 有无穷多个正整数解，取 $n=2v^2,n+1=u^2$，则 $\operatorname{sf}(n)\operatorname{sf}(n+1)=2$ 恒成立。因此两核乘积没有统一的正幂下界，不能用它替代根基。前半式也是\topicref{087}所用的固定差估计。
+\textbf{条件根基估计。}
+对充分大的 $n$，令 $d=\gcd(n,|k|)$，归一化 $(n,k,-n-k)$。其最大绝对值至少为 $n/|k|$，且归一化根基不超过 $\rad(k)\rad(n(n+k))$。由带符号根基下界，对 $0<\varepsilon<1$ 有
+\[
+\rad(n(n+k))\ge
+\frac{C_\varepsilon}{\rad(k)|k|^{1-\varepsilon}}n^{1-\varepsilon}.
+\]
+较大的参数由根基至少为1直接处理。
+
+\textbf{无条件反例。}
+取 Pell 方程 $u^2-2v^2=1$。可显式构造无穷多个正整数解
+\[
+u_j+v_j\sqrt2=(3+2\sqrt2)^j,\qquad j\ge1.
+\]
+乘法展开表明 $u_j,v_j$ 均为正整数；代数共轭相乘为1，故满足方程。又 $v_j\to\infty$。置 $n_j=2v_j^2$，则 $n_j+1=u_j^2$，从而
+\[
+\operatorname{sf}(n_j)=2,\qquad
+\operatorname{sf}(n_j+1)=1.
+\]
+所以两者乘积恒为2，而 $n_j$ 无界。任意正指数的统一下界都被此序列排除。
 \end{proof}
+
+\paragraph{边界与例子。}
+第一组 Pell 解 $(u,v)=(3,2)$ 对应 $(n,n+1)=(8,9)$；第二组 $(17,12)$ 对应 $(288,289)$。二者平方自由核的乘积均为2，根基却分别为6与102。反例已经排除对所有固定差的普遍替换，不能因此断言每个非零固定差都具有同样的 Pell 参数化。
 
 \chapter{算术几何与高度理论}
 从三点除子出发，利用 Belyi 映射、Hurwitz 公式与高度理论建立曲线和射影直线上的截断计数；随后讨论固定标记点及整点高度。
@@ -844,8 +1114,31 @@ P^+(abc)\gg_{k,\varepsilon}c^{1/k-\varepsilon}.
 h_{K_{\mathbb P^1}+D}(P)\le N_D^{(1)}(P)+\eta h(P)+O_\eta(1)
 \]
 对 $P\in\mathbb P^1(\mathbb Q)\setminus D$ 成立。
-\forward 因 $\deg(K_{\mathbb P^1}+D)=1$，故该高度与 $h$ 相差有界函数。以最简坐标 $P=[m:n]$ 表示，三个点的模 $p$ 归约互异，截断计数恰为\topicref{008}的 $N(t)$。由\topicref{008}取参数 $\delta=\eta/(1-\eta)$（$0<\eta<1$），移项得到 $(1-\eta)h\le N_D^{(1)}+O_\eta(1)$。$\eta\ge1$ 时由 $h,N_D^{(1)}\ge0$ 直接成立。
-\backward 对给定 $\varepsilon>0$，取 $\eta=\varepsilon/(1+\varepsilon)$，将高度不等式移项并除以 $1-\eta$，得到\topicref{008}。仅讨论有理点、固定三点除子，不将一般 Vojta 猜想等同于此命题。
+
+\paragraph{预备知识：射影直线、除子与高度。}
+有理点 $P=[m:n]$ 可选取互素整数坐标，标准高度定义为 $h(P)=\log\max(|m|,|n|)$。射影直线的典范除子 $K_{\mathbb P^1}$ 的次数为 $-2$，例如微分 $dt$ 在无穷远点具有二阶极点且无其他零极点，故 $K_{\mathbb P^1}\sim-2[\infty]$。任意次数 $d$ 的除子在线性等价意义下等于 $d[\infty]$，并由 Weil 高度的加法性及线性等价不变性得
+\[
+h_E(P)=d\,h(P)+O_E(1).
+\]
+这里的 $O(1)$ 在全部有理点上一致；一般正亏格曲线上同次数除子未必线性等价，不可直接沿用此式。
+
+\paragraph{局部截断计数。}
+对标准三点 $D=[0]+[1]+[\infty]$，每个素数处三点归约互异，且本原坐标不会同时归约为零。因此 $P\notin D$ 时
+\[
+N_D^{(1)}(P)=\sum_{p\mid mn(m-n)}\log p
+=\log\rad(mn(m-n)).
+\]
+这就是 \topicref{008} 中的计数。若 $D$ 采用其他固定模型，则有限个坏素数仅产生固定有界差；此处采用标准模型得到精确等式。
+
+\forward 因 $\deg(K_{\mathbb P^1}+D)=1$，所以其高度为 $h(P)+O(1)$。对 $0<\eta<1$，将 \topicref{008} 的误差选为 $\delta=\eta/(1-\eta)$，得到
+\[
+h(P)\le\frac{1}{1-\eta}N_D^{(1)}(P)+O_\eta(1).
+\]
+两边乘以 $1-\eta$ 后移项，即为本条。对于 $\eta\ge1$，由标准高度与计数非负可直接得到结论。
+\backward 取 $\eta=\varepsilon/(1+\varepsilon)$。本条及典范除子次数关系给出 $(1-\eta)h(P)\le N_D^{(1)}(P)+O_\eta(1)$。除以正数 $1-\eta$ 即恢复 \topicref{008}，继而恢复 ABC。
+
+\paragraph{几何解释与引用范围。}
+此式是有理数域上固定三点除子的截断高度形式，亦是后续曲线归约的入口。一般数域、有界次数代数点及更高维的 Vojta 型不等式还可能涉及判别式、例外子集和其他条件；这里不宣称这些更一般版本等价于整数 ABC。高度理论的系统背景参见 \cite{hindrysilverman} 第B部分。
 
 \entry{021}{曲线上的截断高度不等式}
 \topicclass{等价判据 · 几何高度}
@@ -854,8 +1147,79 @@ h_{K_{\mathbb P^1}+D}(P)\le N_D^{(1)}(P)+\eta h(P)+O_\eta(1)
 h_{K_X+D}(P)\le N_D^{(1)}(P)+\varepsilon h_A(P)+O_{X,D,A,\varepsilon}(1).
 \]
 截断计数在有限素数处按是否与除子相交计一次；固定模型的坏素数仅产生有界差。
-\forward 下面给出有理点情形的归约，与 van Frankenhuijsen 的截断型曲线高度定理 \cite{vf2007} 相对应。此证明以\topicref{015}及无条件的几何、高度定理为输入，不把待证的\topicref{021}或数域 ABC 当作前提。选择 $f:X\to\mathbb P^1$ 使 $D\subseteq D'=(f^{-1}\{0,1,\infty\})_{\rm red}$，且分歧仅在三点上方。Hurwitz 公式给出 $K_X+D'\sim f^*(\infty)$。在好素数处截断计数与拉回约化除子相匹配；将\topicref{015}应用于 $f(P)$，在好素数处 $N_{[0]+[1]+[\infty]}^{(1)}(f(P))=N_{D'}^{(1)}(P)$，高度函子性给出 $h(f(P))=h_{f^*[\infty]}(P)+O(1)$。令 $D_1=D'-D$，则 $N_{D'}^{(1)}\le N_D^{(1)}+N_{D_1}^{(1)}+O(1)$，且 $N_{D_1}^{(1)}\le h_{D_1}+O(1)$（有限位置未截断局部贡献支配截断贡献，固定模型和无穷位置的下界误差有界）。用高度加法性减去 $h_{D_1}$ 即得所需不等式。因 $A$ 正次数，存在固定 $t>0$ 使 $tA-f^*[\infty]$ 的高度有下界；取\topicref{015}的误差至多 $\varepsilon/t$。额外排除的有理点 $D'\setminus D$ 有限，各点高度与对 $D$ 的截断计数有限，故可吸收到常数。带有限标记点的 Belyi 存在性可参见 Surroca \cite{surroca} 第326页定理3；模型高度比较仍为外部定理。
-\backward 取 $X=\mathbb P^1,D=[0]+[1]+[\infty],A=[\infty]$，即\topicref{015}。
+
+\paragraph{外部定理与预备知识。}
+本条使用三类无条件输入。第一，带有限标记点的 Belyi 定理：对定义于 $\mathbb Q$ 的光滑射影曲线及有限代数点集，可以选取定义于 $\mathbb Q$ 的非恒定映射 $f:X\to\mathbb P^1$，使其分歧值及指定点的像都包含于 $\{0,1,\infty\}$。可核对 Surroca \cite{surroca} 第326页定理3及紧随其后的定义域说明。第二，特征零的 Riemann--Hurwitz 典范除子公式。第三，Weil 高度的函子性、加法性及丰沛高度的有界下界性质（参见 \cite{hindrysilverman} 第B部分）。Elkies \cite{elkies1991} 的曲线归约和 van Frankenhuijsen \cite{vf2007} 的截断高度结果提供历史背景；以下仅推导有理点版本。
+
+\paragraph{辅助引理一：局部计数和固定模型。}
+在 $\mathbb Z[S_0^{-1}]$ 上选择光滑射影模型，并适当扩大有限坏素数集 $S_0$，使给定的映射和除子均延拓，约化除子的不同几何点在好素数处不发生碰撞。对有理点 $P$，由适当性，$P$ 在每个好素数处有唯一的整模型延拓。若 $\mathcal E$ 为有效除子的闭包，记 $i_p(P,E)$ 为截面与该除子的非负局部交数；不在除子支集上的点具有有限交数。定义
+\[
+N_E^{(1)}(P)=\sum_{p\notin S_0}
+\min(1,i_p(P,E))\log p.
+\]
+若改变固定坏素数集或者在其中另行选取截断贡献，每个被改变的素数至多造成 $\log p$ 的差，所以总差为固定的 $O(1)$。若 $E,E'$ 有效，局部支集的并集给出
+\[
+N_{E+E'}^{(1)}(P)
+\le N_E^{(1)}(P)+N_{E'}^{(1)}(P)+O(1).
+\]
+对好素数而言可不加误差；保留 $O(1)$ 是为兼容不同固定模型。
+
+\paragraph{辅助引理二：有效除子高度支配截断计数。}
+由局部 Weil 函数的存在及全局高度分解，固定有效除子 $E$ 有
+\[
+N_E^{(1)}(P)\le h_E(P)+O_E(1)
+\quad(P\notin\operatorname{supp}(E)).
+\]
+证明要点如下。在好素数处局部 Weil 函数可选为 $i_p(P,E)\log p$，它支配截断贡献。无穷位置及有限个坏位置处的局部 Weil 函数对不在支集上的点具有统一下界：局部函数在接近有效除子时向正方向发散，在远离支集的紧集上有界。将这些有限下界与全局高度分解中的有界误差合并，即得所需不等式。这里不主张坏素数的未截断交数有上界；有界的是局部下界误差与截断贡献之差。
+
+\paragraph{辅助引理三：对数典范除子的拉回。}
+令 $D'=(f^{-1}\{0,1,\infty\})_{\rm red}$。在一个位于三点上方的几何点 $Q$ 处，记分歧指数为 $e_Q$。拉回三点除子的系数为 $e_Q$，而约化后的系数为1。因所有分歧均在三点上方，分歧除子为
+\[
+\operatorname{Ram}_f=f^*([0]+[1]+[\infty])-D'.
+\]
+Riemann--Hurwitz 公式 $K_X\sim f^*K_{\mathbb P^1}+\operatorname{Ram}_f$ 因而给出
+\[
+K_X+D'\sim f^*(K_{\mathbb P^1}+[0]+[1]+[\infty])
+\sim f^*[\infty].
+\]
+特别地，若 $d=\deg f$、$g_X$ 为曲线亏格，则 $2g_X-2+\deg D'=d$。这个等式是精确的次数恒等式，而不是渐近估计。
+
+\forward 先按 Belyi 定理选择 $f$，使 $\operatorname{supp}(D)\subseteq\operatorname{supp}(D')$。因 $D$ 约化，差 $D_1=D'-D$ 为有效除子。先对 $P\notin D'$ 论证。
+
+\textbf{第一步：在好素数处比较截断计数。}
+扩大固定坏素数集，使映射和所有纤维闭包满足上述局部条件。在好素数处，$f(P)$ 与三个目标点之一相交，当且仅当 $P$ 与其逆像约化并集相交。这个条件只记录是否相交，不记录分歧重数，故
+\[
+N_{[0]+[1]+[\infty]}^{(1)}(f(P))
+=N_{D'}^{(1)}(P)+O(1).
+\]
+
+\textbf{第二步：应用三点高度判据。}
+令 $B=f^*[\infty]$，它的次数为 $d>0$。由 \topicref{015} 对 $f(P)$ 的估计、辅助引理三以及高度函子性，对任意 $\delta>0$ 有
+\[
+h_{K_X+D'}(P)
+\le N_{D'}^{(1)}(P)+\delta h_B(P)+O_\delta(1).
+\]
+这里全部映射和除子已经固定，因而所有有界误差均与 $P$ 无关。
+
+\textbf{第三步：去掉额外标记点。}
+由高度加法性，$h_{K_X+D}=h_{K_X+D'}-h_{D_1}+O(1)$。用前两个辅助引理，得到
+\[
+\begin{aligned}
+h_{K_X+D}(P)
+&\le N_D^{(1)}(P)+N_{D_1}^{(1)}(P)\\
+&\quad-h_{D_1}(P)+\delta h_B(P)+O(1)\\
+&\le N_D^{(1)}(P)+\delta h_B(P)+O(1).
+\end{aligned}
+\]
+取消额外除子的高度正是本步骤的关键，不能简单地删去 $N_{D_1}^{(1)}$。
+
+\textbf{第四步：任意正次数高度及有限例外。}
+因 $\deg A>0$，选正整数 $t$ 使 $\deg(tA-B)>0$。在射影曲线上正次数除子是丰沛的，故其高度有统一下界；由高度加法性得到 $h_B(P)\le t h_A(P)+O(1)$。取 $\delta=\varepsilon/t$，遂得所需误差项 $\varepsilon h_A(P)$。最后，$D'\setminus D$ 只有有限个几何点，其中有理点当然有限。对这些仍在 $X\setminus D$ 的点，各项高度及对 $D$ 的截断计数都是有限数值，增大加法常数便可恢复全部定义域。
+
+\backward 取 $X=\mathbb P^1$、$D=[0]+[1]+[\infty]$ 及 $A=[\infty]$，本条即变成 \topicref{015}。因此全称曲线高度形式与经典 ABC 等价；这里反向并未借用其他曲线的猜想性结论。
+
+\paragraph{算例与逻辑边界。}
+对 $X=\mathbb P^1$ 及 $f(t)=t^2$，约化逆像为 $D'=[0]+[1]+[-1]+[\infty]$。于是 $\deg(K_X+D')=2=\deg f$，验证了拉回恒等式。若取 $D$ 为标准三点，则 $D_1=[-1]$，其附加截断贡献必须与 $h_{[-1]}$ 一起取消。本条也允许 $D=0$，但这不意味着一般除子高度可简单按次数相减；正次数高度比较使用了丰沛性。带标记点的 Belyi 存在性及一般高度理论作为外部定理使用，未在本书重证。
 
 \entry{025}{射影直线上任意约化除子}
 \topicclass{等价判据 · 几何高度}
@@ -863,8 +1227,28 @@ h_{K_X+D}(P)\le N_D^{(1)}(P)+\varepsilon h_A(P)+O_{X,D,A,\varepsilon}(1).
 \[
 (d-2)h(P)\le N_D^{(1)}(P)+\varepsilon h(P)+O_{D,\varepsilon}(1).
 \]
-\forward 取\topicref{021}中的 $X=\mathbb P^1,A=[\infty]$；$\deg(K_X+D)=d-2$，而射影直线同次数除子的高度相差有界函数。
-\backward 取三点除子即\topicref{015}。量词为所有这样的除子；不宣称固定任意高次数除子时也必能反推\topicref{001}。
+
+\paragraph{除子次数与有理点。}
+约化有效除子可以含非有理闭点，次数是其各闭点剩余域次数之和，亦等于在代数闭包上不同几何点的个数。因此次数 $d\ge3$ 不等于必含三个有理点。例如 $[0]$ 加上 $t^2+1=0$ 对应的闭点具有次数3，却仅有一个有理点。射影直线的 Picard 群由次数决定，故任意次数 $d$ 的除子线性等价于 $d[\infty]$。
+
+\forward 在曲线判据中取 $X=\mathbb P^1$ 及 $A=[\infty]$。由 $\deg K_X=-2$ 及高度的线性等价不变性，
+\[
+h_{K_X+D}(P)=(d-2)h(P)+O_D(1).
+\]
+将此恒等式代入 \topicref{021}，即得到所需不等式，且加法常数仅依赖 $D,\varepsilon$。
+\backward 本条假设对所有次数至少3的约化除子成立，因此可直接选标准三点除子。此时 $d=3$，不等式化为
+\[
+h(P)\le N_D^{(1)}(P)+\varepsilon h(P)+O(1).
+\]
+这就是 \topicref{015}，由其逆向证明恢复基准猜想。
+
+\paragraph{算例。}
+取 $D=[0]+[1]+[-1]+[\infty]$。对 $P=[m:n]$ 本原且不在支集上，除坏素数外局部计数为 $mn(m-n)(m+n)$ 的素数支集。若按并集计数，在2处也仍可用其根基表达。故可推出
+\[
+\rad(mn(m-n)(m+n))
+\gg_\varepsilon \max(|m|,|n|)^{2-\varepsilon}.
+\]
+此为后面四线性因子判据的几何来源。若只固定某个高次数除子，逆向选择标准三点就不再合法；固定除子需要附加结构，如后面的 \topicref{083}。
 
 \entry{036}{三个任意固定有理标记点}
 \topicclass{等价判据 · 几何高度}
@@ -873,8 +1257,36 @@ h_{K_X+D}(P)\le N_D^{(1)}(P)+\varepsilon h_A(P)+O_{X,D,A,\varepsilon}(1).
 h(P)\le(1+\varepsilon)N_D^{(1)}(P)+O_{D,\varepsilon}(1),
 \qquad P\notin D.
 \]
-\forward 存在 $\gamma\in\mathrm{PGL}_2(\mathbb Q)$ 将三点映到 $0,1,\infty$。固定有理线性分式变换使高度仅差 $O_\gamma(1)$；除分母、行列式以及标记点坏归约所涉及的有限素数外，归约为双射且保持相交，故截断计数只差有界量。应用\topicref{008}。
-\backward 对 $\gamma^{-1}$ 重复同样的高度与局部比较，将本式移回标准三点，得到\topicref{008}。与\topicref{025}不同，本条对每个固定的有理三点集合分别成立。
+
+\paragraph{预备引理：三点的显式线性分式归约。}
+取三个互异有理点的本原坐标 $Q_i=[u_i:v_i]$，定义线性型 $L_i(X,Y)=u_iY-v_iX$。因为三点互异，$L_i(Q_j)\ne0$ 对 $i\ne j$ 成立。映射
+\[
+\gamma([X:Y])=
+[L_1(X,Y)L_3(Q_2):L_3(X,Y)L_1(Q_2)]
+\]
+分别将 $Q_1,Q_2,Q_3$ 映到 $0,1,\infty$。其矩阵行列式非零，因为 $L_1,L_3$ 线性无关且两个系数非零，所以 $\gamma$ 为定义于 $\mathbb Q$ 的自同构。
+
+\paragraph{辅助引理：固定矩阵的高度误差。}
+选择整系数矩阵 $M$ 代表 $\gamma$，令 $\Delta=\det M\ne0$。对本原列向量 $v=(x,y)^t$，设 $w=Mv$，$d=\gcd(w_1,w_2)>0$。由伴随矩阵恒等式 $\operatorname{adj}(M)w=\Delta v$，可知 $d\mid |\Delta|$，因为 $\gcd(x,y)=1$。若采用无穷范数，固定矩阵及其有理逆矩阵给出
+\[
+\frac{\|v\|_\infty}{\|M^{-1}\|_\infty}
+\le\|w\|_\infty\le\|M\|_\infty\|v\|_\infty .
+\]
+其中矩阵范数取最大绝对行和。归一化后的高度为 $\log(\|w\|_\infty/d)$，所以与 $\log\|v\|_\infty$ 的差一致有界。
+
+\paragraph{局部计数的比较。}
+当 $p\nmid\Delta$ 时，$M$ 在模 $p$ 下可逆，因此射影直线的归约点在该变换下双射对应；三个标记点的相交事件保持不变。若需改变固定模型，可将相关分母和碰撞素数一起纳入有限坏素数集。于是
+\[
+h(\gamma P)=h(P)+O_\gamma(1),\quad
+N_{\{0,1,\infty\}}^{(1)}(\gamma P)
+=N_D^{(1)}(P)+O_\gamma(1).
+\]
+
+\forward 把标准三点的有理高度估计 \topicref{008} 应用于 $\gamma P$，再用两个比较式移回 $P$，即得本条。所有误差只依赖固定三点及 $\varepsilon$。
+\backward 对任意不在标准三点上的有理点 $T$，取 $P=\gamma^{-1}T$。应用本条并用同样的两条比较式，得到 $h(T)\le(1+\varepsilon)N_{\{0,1,\infty\}}^{(1)}(T)+O(1)$。这正是 \topicref{008}，因此恢复 ABC。
+
+\paragraph{算例。}
+对于标记点 $2,3,\infty$，可取 $\gamma(t)=t-2$。有理点 $8/3$ 被映为 $2/3$。原点的高度为 $\log8$，像点高度为 $\log3$；二者差 $\log(8/3)$，属于固定变换的有界误差。该例表明高度一般并不严格不变。
 
 \entry{063}{有理射影坐标的局部交叉乘积}
 \topicclass{等价判据 · 几何高度}
@@ -887,8 +1299,32 @@ M=\max(|x|,|y|),\qquad L_i=u_i y-v_i x.
 \rad(L_1L_2L_3)\gg_{Q_1,Q_2,Q_3,\eta} M^{1-\eta}
 \]
 与\topicref{001}等价。
-\forward 对每个素数，$P$ 与 $Q_i$ 的模 $p$ 归约相等当且仅当 $p\mid L_i$，故三点除子的截断计数为 $\log\rad(L_1L_2L_3)$。应用\topicref{036}，重新选择误差参数即可。
-\backward 同样的归约恒等式将本条转成\topicref{036}。即使标记点在有限个坏素数处发生碰撞，截断计数按其约化并集计算；采用分别计数的约定时差异至多为固定常数。
+
+\paragraph{预备引理：行列式判别归约相交。}
+对本原整坐标 $P=[x:y]$ 及 $Q_i=[u_i:v_i]$，两对坐标在每个素数处都不是零向量。两个非零向量在 $\mathbb F_p^2$ 中代表同一个射影点，当且仅当它们线性相关，亦即
+\[
+u_i y-v_i x\equiv0\pmod p.
+\]
+因此 $\bar P=\bar Q_i$ 当且仅当 $p\mid L_i$。因为 $P\ne Q_i$，整数 $L_i$ 非零，故相交素数只有有限多个。
+
+按标记点约化并集进行截断，每个素数至多计一次。因此标准模型下有精确等式
+\[
+N_D^{(1)}(P)=\log\rad(L_1L_2L_3).
+\]
+若按标记点分别计数，则只有 $Q_i,Q_j$ 归约碰撞时才会出现重复。碰撞素数整除非零整数 $u_iv_j-u_jv_i$，故总差至多为固定常数
+\[
+2\sum_{p\mid\prod_{i<j}(u_iv_j-u_jv_i)}\log p.
+\]
+
+\forward 由 \topicref{036} 有 $\log M\le(1+\delta)\log\rad(L_1L_2L_3)+B_\delta$。指定 $0<\eta<1$，取 $\delta=\eta/(1-\eta)$，两边移项并指数化即得
+\[
+\rad(L_1L_2L_3)\ge
+e^{-(1-\eta)B_\delta}M^{1-\eta}.
+\]
+\backward 若本条成立，对给定 $\varepsilon>0$ 取 $\eta=\varepsilon/(1+\varepsilon)$，取对数并除以 $1-\eta$，恢复 \topicref{036}，继而恢复基准猜想。
+
+\paragraph{具体碰撞算例。}
+取 $Q_1=[0:1]$、$Q_2=[2:1]$、$Q_3=[1:0]$，在素数2处前两点归约相同。若 $P=[8:9]$，三个交叉乘积为 $-8,10,9$，根基为30。2虽同时整除前两个线性型，但并集截断仍只贡献 $\log2$。这正说明局部归约碰撞为何只能在固定坏素数处引起有界差。
 
 \entry{064}{射影直线上的统一单位距离}
 \topicclass{等价判据 · 几何高度}
@@ -897,8 +1333,19 @@ M=\max(|x|,|y|),\qquad L_i=u_i y-v_i x.
 h(P)\le(1+\varepsilon)\sum_{p\in S}\log p+O_{Q_1,Q_2,Q_3,\varepsilon}(1)
 \]
 对任意 $\varepsilon>0$ 成立，则与\topicref{001}等价。
-\forward 由\topicref{036}及截断计数的定义直接得到，常数不依赖 $S$。
-\backward 对每个 $P$ 取 $S$ 为其与任一标记点归约相交的素数集合；该集合由\topicref{063}的非零交叉乘积给出，因而有限。所需不等式成为\topicref{036}。固定 $S$ 的单位方程有限性不足以推出这一统一定量形式。
+
+\paragraph{预备知识：积分性和最小素数支集。}
+定义 $S(P)$ 为 $P$ 与任一固定标记点模素数归约相等的素数集合。由交叉乘积判据，
+\[
+S(P)=\{p:p\mid L_1(P)L_2(P)L_3(P)\}.
+\]
+当 $P$ 不在三个点上时，该乘积非零，因此 $S(P)$ 有限。所述局部条件正是 $S(P)\subseteq S$，并不要求 $S$ 中每个素数都实际发生相交。在采用固定的积分模型时，也可预先加入固定坏素数，其代价只是加法常数。
+
+\forward 假设 ABC 成立。由 \topicref{036}，$h(P)\le(1+\varepsilon)N_D^{(1)}(P)+B_\varepsilon$。而定义给出 $N_D^{(1)}(P)\le\sum_{p\in S}\log p$，故结论成立。常数不依赖集合 $S$，这是该判据的实质。
+\backward 假设本条对所有有限 $S$ 成立。对任意允许的 $P$，取恰好 $S=S(P)$（在其他模型下可加上固定坏素数）。其局部条件自动满足，而且集合权重恰等于截断计数或与之相差有界。于是本条恢复 \topicref{036} 的不等式，进而恢复 ABC。
+
+\paragraph{与单位方程的联系。}
+当三个点为标准三点时，$P=[m:n]$ 的局部条件等价于 $m,n,m-n$ 的所有素因子均属于 $S$，也就是 $m/n$ 与 $(n-m)/n$ 都是 $S$-单位。因此此命题是 \topicref{009} 经任意固定射影变换后的几何形式。若 $S$ 为空，则局部条件极强；若扩张 $S$，允许的点集合扩大，但常数保持不变。固定 $S$ 的有限性定理没有这种一致的线性系数信息。
 
 \entry{065}{有理映射值的截断计数}
 \topicclass{条件推论}
@@ -906,9 +1353,28 @@ h(P)\le(1+\varepsilon)\sum_{p\in S}\log p+O_{Q_1,Q_2,Q_3,\varepsilon}(1)
 \[
 (r-2)h(P)\le N_D^{(1)}(P)+\varepsilon h(P)+O_{\psi,\varepsilon}(1).
 \]
+
+\paragraph{预备知识：有理映射的纤维与分歧。}
+令 $d=\deg\psi$。因特征为零，非恒定有理映射可分。对任一几何目标点 $t$，其逆像的不同几何点所对应分歧指数之和为 $d$。若纤维中有 $r_t$ 个不同几何点，则该纤维的分歧贡献为 $d-r_t$。三个目标点互异，其逆像两两不交，因此记 $r=r_0+r_1+r_\infty$，总分歧贡献为 $3d-r$。
+
 \begin{proof}
-三个纤维的分歧贡献为 $3d-r$；Riemann--Hurwitz 给出 $3d-r\le2d-2$，所以 $r\ge d+2\ge3$。应用\topicref{025}即可。若 $\psi$ 仅在三点上方分歧，则 $r=d+2$，并得到 $d h(P)\le N_D^{(1)}(P)+\varepsilon h(P)+O(1)$。若有其他分歧点，则 $r>d+2$；仍可用 $d$ 代替 $r-2$ 得到较弱不等式，但不能宣称二者相等。本条是\topicref{025}的几何应用，不另计等价判据。
+Riemann--Hurwitz 对 $\mathbb P^1\to\mathbb P^1$ 给出
+\[
+-2=-2d+\sum_Q(e_Q-1),\qquad
+\sum_Q(e_Q-1)=2d-2.
+\]
+三纤维的贡献只是整个非负分歧和的一部分，故 $3d-r\le2d-2$，即
+\[
+r\ge d+2\ge3.
+\]
+现在 $D$ 是次数为 $r$ 的约化有效除子，故 \topicref{025} 的全部假设均满足，应用它便得到命题。若其他目标点上方无分歧，则 $3d-r=2d-2$，故 $r=d+2$；反之若有其他分歧点，其分歧贡献为正，便有严格不等式 $r>d+2$。此时仍可由 $h(P)\ge0$ 得出较弱的
+\[
+d\,h(P)\le N_D^{(1)}(P)+\varepsilon h(P)+O(1).
+\]
 \end{proof}
+
+\paragraph{多项式形式和例子。}
+由于 $F,G$ 没有公共几何零点，$F,G,F-G$ 两两没有公共几何零点。在除去固定坏素数后，$P=[x:y]$ 与 $D$ 相交当且仅当 $F(x,y)G(x,y)(F-G)(x,y)$ 被该素数整除，故其对数根基与 $N_D^{(1)}(P)$ 相差 $O_\psi(1)$。对于 $\psi(t)=t^2$，三个纤维包含 $0,\pm1,\infty$，所以 $d=2,r=4$，等号成立。对于 $\psi(t)=t^2+2$，纤维包含 $t^2=-2,t^2=-1,\infty$，共有5个几何点；分歧点0的像为2，不属于标准三点，所以 $r=5>d+2$。本条区分这两种情形。
 
 \entry{083}{有理点在固定除子上的单一判据}
 \topicclass{等价判据 · 几何高度}
@@ -918,8 +1384,34 @@ h(P)\le(1+\varepsilon)\sum_{p\in S}\log p+O_{Q_1,Q_2,Q_3,\varepsilon}(1)
 \quad(P\notin D)
 \]
 对每个 $\varepsilon>0$ 成立，与\topicref{001}等价。
-\forward 由\topicref{025}取该除子。
-\backward 取其三个有理点组成的子除子 $D_0$，令 $D_1=D-D_0$。由局部截断计数的次可加性和有效除子的高度比较，$N_D^{(1)}\le N_{D_0}^{(1)}+N_{D_1}^{(1)}+O(1)\le N_{D_0}^{(1)}+(d-3)h(P)+O(1)$。移项得 $(1-\varepsilon)h(P)\le N_{D_0}^{(1)}+O(1)$。有限个被排除的有理点 $D_1$ 不在 $D_0$ 上，其高度和对 $D_0$ 的计数均有限，调整常数即可补入。对\topicref{036}的给定参数 $\delta>0$，取 $\varepsilon=\delta/(1+\delta)$，除以 $1-\varepsilon$ 得\topicref{036}，继而恢复\topicref{001}。这是\topicref{081}的射影高度对应形式，依赖同一固定三点归约。
+
+\paragraph{预备引理：剩余除子的截断上界。}
+选择 $D$ 中三个互异的有理点，记其和为 $D_0$。由于 $D$ 约化，$D_1=D-D_0$ 为次数 $d-3$ 的有效除子。在 $P\notin D$ 时，由 \topicref{021} 中不依赖 ABC 的局部次可加性及有效除子高度比较，
+\[
+N_D^{(1)}(P)\le N_{D_0}^{(1)}(P)+h_{D_1}(P)+O(1).
+\]
+射影直线上 $h_{D_1}(P)=(d-3)h(P)+O(1)$，故
+\[
+N_D^{(1)}(P)\le
+N_{D_0}^{(1)}(P)+(d-3)h(P)+O(1).
+\]
+即使 $D_1$ 含非有理闭点，该次数公式依然成立；若 $D_1=0$，额外计数与高度贡献均可取零。
+
+\forward 由 \topicref{025} 直接对所固定的 $D$ 应用相应估计，不必再假设其他结构。
+\backward 假设仅对这个固定 $D$ 的判据成立。将上面的无条件估计代入，得
+\[
+(d-2)h(P)\le N_{D_0}^{(1)}(P)
+ +(d-3)h(P)+\varepsilon h(P)+O(1).
+\]
+移项后即为 $(1-\varepsilon)h(P)\le N_{D_0}^{(1)}(P)+O(1)$。额外排除的有理点位于 $D_1$，只有有限个，且不在 $D_0$ 上，故可增大常数将它们全部纳入。对任意 $\delta>0$，取 $\varepsilon=\delta/(1+\delta)$，得到
+\[
+h(P)\le(1+\delta)N_{D_0}^{(1)}(P)+O_\delta(1)
+\quad(P\notin D_0).
+\]
+由固定三有理点判据 \topicref{036} 恢复基准猜想。这里逆向只用固定除子的假设和无条件高度比较，不预设曲线猜想。
+
+\paragraph{例子与适用边界。}
+取 $D=[0]+[1]+[-1]+[\infty]$，令 $D_0=[0]+[1]+[\infty]$，则 $D_1=[-1]$。对本原坐标 $P=[m:n]$ 且 $m+n\ne0$，额外根基的对数至多为 $\log|m+n|\le h(P)+\log2$，恰好损失一个高度次数。去掉这一贡献后仍保留一个单位的高度系数，足以恢复标准三点。若除子不含三个互异有理点，上述选择 $D_0$ 的方法便无法使用；此处不声称那种情形一定不等价，也不声称已建立其逆向推导。
 
 \entry{054}{曲线上的统一整点高度}
 \topicclass{条件推论}
