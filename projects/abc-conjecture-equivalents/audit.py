@@ -563,3 +563,29 @@ print(f"例外集根基数对比较：{pair_checks}组")
 # 加权插值与有限群正交计数的独立标准库审计。
 import runpy
 runpy.run_path(str(Path(__file__).with_name("audit_height.py")))
+
+# 分箱碰撞校正：遍历小复合模数及全部箱内配对。
+collision_box_checks=correction_pair_checks=0
+for Q0 in range(2,41):
+    units=[u for u in range(1,Q0) if gcd(u,Q0)==1]
+    for M in range(1,Q0):
+        B=3
+        bins={}
+        for j,u in enumerate(units):
+            for rho in range(1,M+1):
+                key=(j%B,rho*u%Q0)
+                bins.setdefault(key,[]).append((j,rho,u))
+        largest=max(bins.values(),key=len)
+        assert len(largest)*Q0*B>=len(units)*M
+        assert len({j for j,rho,u in largest})==len(largest)
+        for (_,r),items in bins.items():
+            g=gcd(r,Q0)
+            Q=Q0//g
+            _,rho0,u0=items[0]
+            for j,rho,u in items:
+                assert gcd(rho,Q0)==g and rho%g==0
+                assert gcd(rho//g,Q)==1
+                assert ((rho//g)*u-(rho0//g)*u0)%Q==0
+                correction_pair_checks+=1
+        collision_box_checks+=1
+print(f"分箱碰撞{collision_box_checks}组、校正因子{correction_pair_checks}项通过")
