@@ -1,0 +1,46 @@
+"""核查源码结构及完全幂代换的有限回归；不验证ABC猜想。"""
+from pathlib import Path
+from math import gcd
+import re
+
+s = Path(__file__).with_name("main.tex").read_text(encoding="utf-8")
+nums = re.findall(r"\\entry\{(\d{3})\}", s)
+assert nums == [f"{i:03d}" for i in range(1, len(nums)+1)]
+stack = []
+for kind, env in re.findall(r"\\(begin|end)\{([^}]+)\}", s):
+    if kind == "begin":
+        stack.append(env)
+    else:
+        assert stack and stack.pop() == env, env
+assert not stack
+keys = re.findall(r"\\bibitem\{([^}]+)\}", s)
+assert len(set(keys)) == len(keys)
+for cite in re.findall(r"\\cite\{([^}]+)\}", s):
+    assert all(key.strip() in keys for key in cite.split(","))
+assert len(re.findall(r"\\forward ", s)) == len(re.findall(r"\\backward ", s))
+def rad(n):
+    n = abs(n)
+    result, p = 1, 2
+    while p*p <= n:
+        if n % p == 0:
+            result *= p
+            while n % p == 0:
+                n //= p
+        p += 1
+    return result*n
+count = 0
+for c in range(2, 31):
+    for b in range(1, c):
+        a = c-b
+        if gcd(a,b) != 1:
+            continue
+        R = rad(a)*rad(b)*rad(c)
+        for k in range(2, 5):
+            A, B, C = c**k-b**k, b**k, c**k
+            Q = sum(c**(k-1-j)*b**j for j in range(k))
+            assert A+B == C and gcd(A,B) == 1 and A == a*Q
+            assert Q <= k*c**(k-1)
+            assert rad(A)*rad(B)*rad(C) <= k*R*c**(k-1)
+            count += 1
+print(f"编号、环境、引用和方向段落结构检查通过：{len(nums)}条")
+print(f"完全幂代换有限回归通过：{count}组；不是无限命题的证明。")
