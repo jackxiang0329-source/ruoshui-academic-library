@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Frey曲线完整导子及几何Kodaira类型；后续Tamagawa数仍待独立验证。"""
+"""Frey曲线完整局部闭式数据；通用PARI独立复核仍待执行。"""
 from math import gcd, prod
 from itertools import product
 from collections import Counter
@@ -73,22 +73,60 @@ def early_tate(A,p):
         return ('IV',n-2,3 if roots==2 else 1)
     return None
 
-def frey_two_type(a,b):
-    """Diamond–Kramer引理2、二次扭曲及Ogg公式；不计算未知Tamagawa数。"""
-    if b%2==0:
-        A,B=a,b
-    elif a%2==0:
-        A,B=-b,-a
-    else:
-        A,B=-a,a+b
+def normalize_even(a,b):
+    if b%2==0: return a,b
+    if a%2==0: return -b,-a
+    return -a,a+b
+
+def frey_two_data(a,b):
+    """闭式局部数据；包括Tamagawa数，参见主稿039。"""
+    A,B=normalize_even(a,b)
     e=vp(B,2)
     assert A%2==1 and e>=1
-    if e==1: return ('III',5)
-    if A%4==1: return (f'I{2*e-4}*',4)
-    if e==2: return ('I1*',3)
-    if e==3: return ('III*',3)
-    if e==4: return ('I0',0)
-    return (f'I{2*e-8}',1)
+    if e==1: return ('III',5,2)
+    if A%4==1: return (f'I{2*e-4}*',4,2 if e==2 else 4)
+    if e==2: return ('I1*',3,4 if (A%8,B%16) in ((7,4),(3,12)) else 2)
+    if e==3: return ('III*',3,2)
+    if e==4: return ('I0',0,1)
+    n=2*e-8
+    return (f'I{n}',1,n if A%8==7 else 2)
+
+def frey_two_type(a,b):
+    return frey_two_data(a,b)[:2]
+
+def frey_two_tate_check(a,b):
+    """直接计算终止辅助多项式；III*使用原文分类。"""
+    A,B=normalize_even(a,b)
+    e=vp(B,2)
+    if e==1: return ('III',5,2)
+    if A%4==1:
+        a2,a4=B-A-1,-A*B
+        assert a2%2==0 and a4%4==0
+        if e==2:
+            roots=sum((z**3+(a2//2)*z*z+(a4//4)*z)%2==0 for z in range(2))
+            return ('I0*',4,1+roots)
+        n=2*e-4
+        assert vp(a2,2)==1 and vp(a4,2)==(n+4)//2
+        roots=sum(((a2//2)*z*z+(a4//2**e)*z)%2==0 for z in range(2))
+        return (f'I{n}*',4,4 if roots==2 else 2)
+    if e==2:
+        _,a2,a3,a4,a6=change((0,B-A,0,-A*B,0),1,2,1,2)
+        assert vp(a2,2)==1 and vp(a3,2)==2 and vp(a4,2)>=3 and vp(a6,2)>=4
+        roots=sum((z*z+(a3//4)*z-a6//16)%2==0 for z in range(2))
+        return ('I1*',3,4 if roots==2 else 2)
+    if e==3: return ('III*',3,2)
+    if e==4: return ('I0',0,1)
+    roots=sum((z*z+z-(B-A-1)//4)%2==0 for z in range(2))
+    n=2*e-8
+    return (f'I{n}',1,n if roots==2 else 2)
+
+def frey_odd_data(a,b,p):
+    if a*b*(a+b)%p: return ('I0',0,1)
+    n=2*vp(a*b*(a+b),p)
+    u=b if a%p==0 else -a if b%p==0 else a
+    symbol=pow(u%p,(p-1)//2,p)
+    assert symbol in (1,p-1)
+    return (f'I{n}',1,n if symbol==1 else 2)
 
 def factors(n):
     p=2
@@ -105,14 +143,16 @@ def compute(a,b):
     B,scaled=minimal2(A); I=inv(B); d=I[2]
     assert scaled == scale2_criterion(a,b)
     assert d == D // (2**12 if scaled else 1)
-    local={p:early_tate(B,p) for p in sorted(set(factors(abs(d)))|{2})}
-    typ,f=frey_two_type(a,b)
-    if local[2] is None:
-        local[2]=(typ,f,None)
-    else:
-        assert local[2][:2]==(typ,f), (a,b,local[2],typ,f)
+    local={p:frey_odd_data(a,b,p) for p in factors(abs(d)) if p!=2}
+    local[2]=frey_two_data(a,b)
+    assert local[2]==frey_two_tate_check(a,b)
+    for p,value in local.items():
+        if p<=100: # 旧算法逐点枚举，限制为小素数交叉检查
+            early=early_tate(B,p)
+            if early is not None:
+                assert early==value, (a,b,p,early,value)
     N=prod(p**v[1] for p,v in local.items())
-    assert all(v is not None for v in local.values())
+    assert all(v[2] is not None for v in local.values())
     return dict(a=a,b=b,c=c,model=B,scaled=scaled,c4=I[0],c6=I[1],D=d,local=local,N=N)
 
 def audit_scale_residues():
@@ -139,5 +179,8 @@ if __name__=='__main__':
             count['p2_'+(row['local'][2][0] if row['local'][2] else 'unresolved')]+=1
             count['odd_local']+=len(row['local'])-1
             count['unknown_tamagawa']+=row['local'][2][2] is None
+            count['p2_tamagawa_'+str(row['local'][2][2])]+=1
+            if row['local'][2][0].endswith('*'):
+                count['formerly_unknown_tamagawa_'+str(row['local'][2][2])]+=1
     print(json.dumps(dict(count),ensure_ascii=False))
     for a,b in [(1,1),(1,2),(1,3),(1,8),(3,16),(3,32),(-1,32)]:print(json.dumps(compute(a,b)))
