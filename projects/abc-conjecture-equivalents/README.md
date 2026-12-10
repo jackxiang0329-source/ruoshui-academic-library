@@ -135,3 +135,7 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 ## 严格审校第五轮（章节重构与同族精简）
 
 [十章阅读索引](chapter-index.md) · [章节映射](chapter-layout.json) · [第五轮记录](review-round-05.md)。19章重组为10章，保留100个永久专题编号及逻辑分类，正文阅读顺序不再数值递增。45个基准/等价表达按9组同族标记（非独立方法计数）。252处专题引用改为标签超链接，100处分类标识；精简061、073、079等重复论证并写全039受限界。两份自动审计脚本适配章节映射，CI增加方向依赖检查。远端100条、10章、252引用目标、19书目、88条依赖见证结构检查通过。主稿提交 [91eb69c](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/91eb69cad01cc320c9577abac58d57155a8767d5)，56561字符；构建48500458202失败，未取得PDF，实际目录与超链接未验证。下一轮统一术语、前言、封面及排版。
+
+## 严格审校第六轮（文字与版式）
+
+[审校记录](review-round-06.md) · [独立参考文献数据库](references.bib)。完成简洁封面、六段学术前言、11组符号说明、目录和证明样式配置、术语统一与草稿式措辞清理。保留三千弱水杂谈署名和内页水印。ElegantBook类内置biblatex，故将19项书目迁移到references.bib，CI启用Biber并增加后端日志。远端回读100条、10章、44对双向段落、248处专题引用、19项已使用书目，54966字符。主稿 [7926fc4](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/7926fc4229f6a3e63cf6cc494099f0899473c1b0)，构建48501342464仍失败，尚未取得PDF，不能确认视觉排版和编译根因。第七轮实际编译及逐页核查。
