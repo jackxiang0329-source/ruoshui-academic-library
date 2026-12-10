@@ -403,6 +403,39 @@ for h in range(-20,21,2):
         ninth+=2
 print(f"第九批固定移位有限回归 {ninth} 项")
 
+
+# 第十批：1978年排序补偿权、双参数平均所需组合恒等式和常数再利用。
+tenth=0
+for k in range(0,101):
+    assert max(k-2,0)==sum((-1)**(j-3)*(j-2)*comb(k,j) for j in range(3,k+1))
+    tenth+=1
+from itertools import combinations
+for x in range(100,1001,10):
+    for kden,sden in ((12,4),(10,4),(9,4)):
+        for a in range(3,x,2):
+            fs=factors(a)
+            if len(fs)!=len(set(fs)) or gcd(a,x)!=1 or any(p**kden<x for p in fs):
+                continue
+            small=[p for p in fs if p**sden<x]
+            s1=len(small)
+            s2=s3=s4=0
+            for p,q in combinations(fs,2):
+                if p*q*q>=x or any(v<q for v in fs if v not in (p,q)):
+                    continue
+                if p**sden>=x:
+                    s2+=1
+                elif q**sden>=x:
+                    s3+=1
+            for p,q,r0 in combinations(small,3):
+                if all(v>=q for v in fs if v not in (p,q,r0)):
+                    s4+=1
+            if len(fs)>=3:
+                assert (s2,s3,s4)==(int(s1==0),int(s1==1),max(s1-2,0))
+            assert 2-s1-2*s2-s3+s4<=2*int(len(fs)<=2)
+            tenth+=1
+assert Fraction(10563230822545808,4000000000000000)-4*Fraction(491163149320,10**12)==Fraction("0.676155108356452")>Fraction("0.676")
+print(f"第十批排序及补偿有限回归 {tenth} 项；另核对0.676常数")
+
 if "--log" in sys.argv:
     log = Path(sys.argv[sys.argv.index("--log")+1]).read_text(errors="replace")
     bad = r"undefined references|undefined citations|Citation .* undefined|Reference .* undefined|Missing character:|Overfull \\[hv]box|LaTeX Error|Rerun to get cross-references right"
