@@ -362,3 +362,16 @@ bash build.sh --compile-only
 039正文、便携源码及书目同步；远端回读主稿及书目与便携内嵌文本一致。100专题、112辅助编号、62书目键全部引用且无未知键，180处专题、53处辅助引用目标均存在。主稿218264个UTF-16代码单元、67036个Han脚本字符，非正文净字数。工作流48546506360状态completed/failure；未生成新版全书PDF，独立专家终审仍待完成。
 
 提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/6eebc8a1df2544a60434f9ea7e3fe96b4f64ec38)、[书目](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/f22094d0da5c276c7968b5b8b2a5a91722fa2164)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/d3ee3209522ebaba5e2472062a96011d43e51c62)、[局部数据](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/132193d9594e7c2860aa2f57eb4f1d500b25c5dd)、[PARI门禁](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/9f403d54746c872ae90440cd2a3eb5fe2dcb3b0c)、[书目数量](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/5bacd9ad0fe34ee1ae1baf75f0aa23ef5eee4db8)。
+
+
+## 出版级综合验收第11批：修正Szpiro及半稳定子族归约
+
+实际查看[Oesterlé 1988原文](https://www.numdam.org/article/SB_1987-1988__30__165_0.pdf)第168–170页图像，核对猜想2（半稳定原始Szpiro）、猜想3、4、4'、式(12?)、(13?)、(14?)、(16?)、(17?)；原文更精细局部整除界为6，本书仅独立推导较粗但改进的432。对非零不变量，m=min(3u,2v)，q为截断根基指数，m+q-u-v-f≤floor(m/6)+1；结合2、3处m≤21、16，局部指数上界分别为4、3，从而gQ≤432|c4c6|N。保留零不变量分支的独立界，并给出从ABC常数到修正Szpiro常数的显式传递。反向保留无条件粗导子上界，不依赖第9、10批尚未经PARI独立复核的精确表。
+
+半稳定逆向由16次幂改为4次幂：(A,B,C)=(c^4-b^4,b^4,c^4)，R'≤4Rc³，必有16|ABC。重新排列零和参数并整体变号得到偶数b'及a'≡−1(mod4)，使用显式半稳定模型。若偶数赋值为4，2处良好、N=R'/2；更大时为乘法、N=R'；两者皆满足所需N≤R'。参数δ=ε/(4+3ε)，显式误差常数及仅半稳定Frey族的修正Szpiro、j高度受限形式已补入，不增加44项专题编号。040区别原文半稳定原始Szpiro的更弱前提与书稿自证的全体曲线前提。
+
+实际JS整数计算在u,v=0..100的保守局部赋值范围内检查2处3662、3处2738、p≥5代表1971个组合（最后一组排除u=v=0、q=1的坏约化特例，该特例直接由f≥1处理），最大余量4、3、0。另实际对1965组c≤80的本原正整数有序参数验证四次幂归约、根基上界、归一化及c4下界，全部通过，2处良好971组、乘法994组。新增同类Python回归入口，完整Python脚本尚未原样运行。上述有限检查与理论证明分开，不是证明ABC或独立专家复核。
+
+主稿与便携内嵌正文、书目回读一致；100专题、112辅助编号、62书目键全部引用；180处专题、53处辅助引用目标均存在。主稿219974个UTF-16代码单元、67703个Han脚本字符（非正文净字数）。工作流48547370238状态completed/failure；完整PARI及XeLaTeX/Biber尚未通过，未生成新版全书PDF，不标记出版定稿。
+
+提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/23140e505f957fd487547fce7387a0f3c4a820e1)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/45092eeb078ae3f76e7e8c242366c964d24ba8d4)、[回归审计](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/7a14046767bc2d90678e326ab0b16215074e4407)。
