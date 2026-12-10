@@ -24,12 +24,12 @@ jobs:
       - name: Install XeLaTeX and fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-pictures latexmk fonts-noto-cjk poppler-utils
+          sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-bibtex-extra biber latexmk fonts-noto-cjk poppler-utils
       - name: Build PDF
         working-directory: projects/abc-conjecture-equivalents
         run: |
           test -f ../../templates/elegantbook/elegantbook.cls
-          TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+          TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
           pdfinfo main.pdf
           pdffonts main.pdf
       - uses: actions/upload-artifact@v4
@@ -39,4 +39,5 @@ jobs:
           path: |
             projects/abc-conjecture-equivalents/main.pdf
             projects/abc-conjecture-equivalents/main.log
+            projects/abc-conjecture-equivalents/main.blg
           if-no-files-found: warn
