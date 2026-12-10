@@ -775,3 +775,40 @@ for d in range(2,5):
                 assert gcd(D[n],D[r])==1 and gcd(u[n],u[r])==u[gcd(n,r)]
                 chapter78_critical+=1
 print(f"第七八章回归：曲线{chapter78_curves}组、奇素数局部{chapter78_local}项、轨道刚性{chapter78_critical}组")
+
+# 第九十章终审：不同指数与截断损失、校正因子、Frobenius及标量反演。
+chapter910_local=chapter910_units=chapter910_frob=chapter910_inverse=0
+for e in range(1,21):
+    for f in range(1,11):
+        for w in range(9):
+            if e==1 and w>0:
+                continue
+            for I in (0,1):
+                delta=e-1+w
+                loss=f*I*(e-1)
+                disc=f*delta
+                assert disc>=loss
+                assert (disc==loss)==(w==0 and (I==1 or e==1))
+                chapter910_local+=1
+for Q0 in range(2,81):
+    for rho in range(1,Q0):
+        g=gcd(rho,Q0)
+        Q=Q0//g
+        assert Q>1 and gcd(rho//g,Q)==1
+        chapter910_units+=1
+for p in (2,3,5,7,11,13):
+    for a in range(p):
+        for b in range(p):
+            assert (pow(a,p,p)+pow(b,p,p))%p==pow((a+b)%p,p,p)
+            chapter910_frob+=1
+from math import exp, log
+for k in (0.01,0.1,0.5,1,2,10,100):
+    for j in range(4,81):
+        W=exp(j/4+1)
+        Y=k*W/log(W)
+        if log(Y)-log(k)<=0:
+            continue
+        bound=Y/k*(log(Y)-log(k)+log(log(Y)-log(k)))
+        assert bound<=W*(1+1e-12)
+        chapter910_inverse+=1
+print(f"第九十章：不同指数{chapter910_local}组、校正因子{chapter910_units}组、Frobenius{chapter910_frob}组、浮点反演{chapter910_inverse}组")
