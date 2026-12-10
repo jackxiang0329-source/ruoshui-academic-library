@@ -23,7 +23,7 @@ for kind, env in re.findall(r"\\(begin|end)\{([^}]+)\}", s):
 assert not stack
 bib = Path(__file__).with_name("references.bib").read_text(encoding="utf-8")
 keys = re.findall(r"^@\w+\{([^,]+),", bib, re.M)
-assert len(keys) == 46
+assert len(keys) == 48
 assert r"\addbibresource{references.bib}" in s
 assert r"\printbibliography" in s
 assert r"\begin{thebibliography}" not in s
@@ -434,3 +434,41 @@ for u,v,w in ((2,3,7),(3,3,4),(2,4,5),(2,5,5),(3,4,5)):
                 ratio_count += 1
 assert 1-Fraction(41,42)*Fraction(83,82)==Fraction(1,84)
 print(f"签名分类{sig_count}组、系数公因子{coeff_count}组、射影幂值{ratio_count}组")
+
+# 抽屉原理的同余碰撞构造：只检验有限的小参数，非渐近证明。
+from itertools import product
+collision_checks = 0
+for k in range(1,7):
+    primes = (3,5,7,11,13,17)[:k]
+    P = 1
+    for p in primes:
+        P *= p
+    for A in (2,3,4)+((4*primes[-1],) if k<=3 else ()):
+        N = (A+1)**k
+        M = 1 << (N.bit_length()-1)
+        seen = {}
+        pair = None
+        for powers in product(range(A+1),repeat=k):
+            u = 1
+            for p,e in zip(primes,powers):
+                u *= p**e
+            t = u%M
+            if t in seen:
+                pair = (u,seen[t])
+                break
+            seen[t] = u
+        assert pair is not None
+        u,v = sorted(pair,reverse=True)
+        g = gcd(u,v)
+        c,a,b = u//g,v//g,(u-v)//g
+        assert a+b==c and gcd(a,b)==1 and b%M==0 and 2*M>N
+        ac = a*c
+        for p in primes:
+            while ac%p==0:
+                ac //= p
+        assert ac==1
+        if A==4*primes[-1]:
+            assert N>=4**k*P
+        collision_checks += 1
+assert Fraction(6563,1000)**2/16 == Fraction(26920605625,10000000000)
+print(f"抽屉原理同余碰撞：{collision_checks}组；极端下界常数换算通过")
