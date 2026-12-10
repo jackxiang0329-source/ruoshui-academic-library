@@ -11,6 +11,68 @@ def require(ok, message):
     if not ok:
         raise AssertionError(message)
 
+
+# 冻结100项分类；仅登记实际证明使用的独立恒等式或归约。
+# 此图不是把 G 与等价命题互相作为证明前提；双向蕴涵是命题间的关系。
+CLASS_MAP = {
+    "基准猜想": ["001"],
+    "等价判据": ["002","003","004","005","006","007","009","010","011","012","031","032","051","061","076","080","093"],
+    "无条件结论": ["008","013","014","015","016","017","018","019","020","021","022","023","024","025","026","027","028","029","030","034","035","036","037","038","039","040","041","044","047","053","054","055","056","057","058","059","060","062","064","065","066","067","068","069","070","073","074","075","077","078","079","081","084","085","086","087","088","089","090","092","095","098","099","100"],
+    "充分条件": ["033","042","043","049","083","094","096","097"],
+    "条件推论": ["045","046","048","050","071"],
+    "已知外引定理": ["052","063","072"],
+    "已知外引结果": ["082"],
+    "条件研究": ["091"],
+}
+EQ_SUPPORT = {
+    "002": [], "003": [], "004": [], "005": ["003"],
+    "006": ["003"], "007": ["003"], "009": ["004"],
+    "010": ["002"], "011": ["002"], "012": [],
+    "031": ["002"], "032": ["031"], "051": [],
+    "061": ["002"], "076": [], "080": ["079"], "093": [],
+}
+# 这部分列的是充分条件或条件推论的证明支持及尚需的输入，
+# 不把充分条件的数学前提记作已经证明的事实。
+CONDITIONAL_INPUTS = {
+    "033": "主弧正下界与次弧严格小量（另需有限范围）",
+    "042": "T(N) 的一致 Hardy–Littlewood 主项",
+    "043": "T(N) 超过素数幂误差上界",
+    "045": "R(N) 的相对渐近",
+    "046": "r(N) 的相对渐近",
+    "048": "三种相对渐近之一",
+    "049": "R(N) 的统一线性下界",
+    "050": "R(N) 的统一线性下界",
+    "071": "G",
+    "083": "充分大范围证明与有限范围证书",
+    "094": "已建立算子表示式及严格范数控制",
+    "096": "T(N) 的一致正主项和误差界与阈值闭合",
+    "097": "已建立算子表示式及单侧二次型下界",
+    "091": "Dirichlet GRH 与额外谱假设之一；全文未核验",
+}
+def logical_audit(tex, ids):
+    entries = list(re.finditer(r"(?m)^\\entry\{(\d{3})\}\{([^\n]+)\}\n\\topicclass\{([^}]+)\}",tex))
+    require(len(entries)==100, "专题及紧邻分类异常")
+    actual = {m[1]:m[3].split(" · ")[0] for m in entries}
+    expected = {i:k for k,values in CLASS_MAP.items() for i in values}
+    require(len(expected)==100 and actual==expected, "逐项分类异常")
+    require(set(EQ_SUPPORT)==set(CLASS_MAP["等价判据"]), "双向判据登记异常")
+    need=set(CLASS_MAP["充分条件"]+CLASS_MAP["条件推论"]+CLASS_MAP["条件研究"])
+    require(set(CONDITIONAL_INPUTS)==need and all(CONDITIONAL_INPUTS.values()), "条件依赖登记异常")
+    # 仅独立局部公式作为依赖；基准猜想不允许作为证明等价性的隐含前提。
+    for node, deps in EQ_SUPPORT.items():
+        require(all(d in ids and d!="001" and int(d)<int(node) for d in deps), f"等价证明支持异常 {node}")
+        require(all(actual[d] in ("等价判据","无条件结论") for d in deps), f"不允许的依赖 {node}")
+    for i,m in enumerate(entries):
+        body=tex[m.end():entries[i+1].start() if i+1<len(entries) else len(tex)]
+        if m[1] in EQ_SUPPORT:
+            require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
+    aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
+    refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
+    require(len(aux)==len(set(aux))==16, "辅助编号异常")
+    require(all(k in aux for k in refs), "辅助引用失效")
+    print("17个双向判据及14个条件输入登记通过；16个辅助编号通过")
+    print("登记结构检查不能替代证明的独立数学审查。")
+
 def source_audit():
     tex = (ROOT / "main.tex").read_text(encoding="utf-8")
     bib = (ROOT / "references.bib").read_text(encoding="utf-8")
@@ -35,6 +97,7 @@ def source_audit():
             require(bool(stack) and stack.pop() == env, f"环境失配 {env}")
     require(not stack, "未闭合环境")
     require("三千弱水杂谈" in tex and "FandolSong-Regular.otf" in tex, "缺失署名或字体")
+    logical_audit(tex, ids)
     print("源码结构:", len(ids), "专题;", len(chapters), "章;", len(keys), "书目")
     print("逻辑分类:", dict(Counter(x.split(" · ")[0] for x in classes)))
 
@@ -239,19 +302,96 @@ def final_batch_audit():
         require(actual==expected, f"固定移位相关 {a}")
     print(f"第三批精确回归：局部提升{local}，多元局部{multi}，容斥{bon}，Frobenius{frob}，三元剥离{X+1}，分块卷积{X+1}，二阶矩1，移位相关20")
 
+def review_audit():
+    # 精确有限局部因子：以有理数检查均值、方差及固定移位。
+    from fractions import Fraction as F
+    local = 0
+    for p in (3,5,7,11,13,17,19,23,29,31):
+        a=1-F(1,(p-1)**2)
+        d=F(p,(p-1)**2)
+        values=[a+d*int(n==0) for n in range(p)]
+        require(sum(values)/p==1,"局部均值")
+        require(sum(v*v for v in values)/p==1+F(1,(p-1)**3),"局部二阶矩")
+        for shift in range(p):
+            actual=sum(values[n]*values[(n+shift)%p] for n in range(p))/p
+            expected=1+F(1,(p-1)**3) if shift==0 else 1-F(1,(p-1)**4)
+            require(actual==expected,f"移位因子 {p},{shift}")
+            local+=1
+    # 以确切素因子分解比较 g 与非负卷积。
+    def factor(n):
+        out={}
+        for p in range(2,n+1):
+            if p*p>n: break
+            while n%p==0:
+                out[p]=out.get(p,0)+1
+                n//=p
+        if n>1:out[n]=out.get(n,0)+1
+        return out
+    def g(n):
+        fs=factor(n)
+        return prod((F(1,p-2) for p in fs),start=F(1)) if all(p>2 and k==1 for p,k in fs.items()) else F(0)
+    def b(n):
+        fs=factor(n)
+        return prod((F(2,p*(p-2)) for p in fs),start=F(1)) if all(p>2 and k==1 for p,k in fs.items()) else F(0)
+    for n in range(1,1001):
+        conv=sum(F(d,n)*b(d) for d in range(1,n+1) if n%d==0)
+        require(g(n)<=conv and (g(n)==0 or g(n)==conv), f"非负卷积 {n}")
+    # 精确筛分解：包括小素数被筛去的边界。
+    sift=0
+    for N in range(4,201,2):
+        small=[p for p in range(2,isqrt(N)+1) if trial(p)]
+        for m in range(2,N):
+            require(int(trial(m))==int(all(m%p for p in small))+int(trial(m) and m<=isqrt(N)),f"精确筛 {N},{m}")
+            sift+=1
+    print(f"第一轮严审精确回归：局部相关 {local}，卷积 {1000}，筛分解 {sift}")
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?m)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined).*$", s)
     require(not bad, "\n".join(bad))
     print("最终 TeX 日志无所列硬错误及溢出。")
 
+
+def pdf_audit(path):
+    """实际PDF预检；需要 PyMuPDF，不替代人工校样。"""
+    import fitz
+    doc=fitz.open(path)
+    require(len(doc)>0 and not doc.needs_pass,"PDF空或加密")
+    text=[]
+    links=0
+    for i,page in enumerate(doc):
+        require(abs(page.rect.width-595.28)<2 and abs(page.rect.height-841.89)<2, f"非A4第{i+1}页")
+        page_text=page.get_text()
+        require("\ufffd" not in page_text,f"Unicode替换字符第{i+1}页")
+        text.append(page_text)
+        for link in page.get_links():
+            if link["kind"]==fitz.LINK_GOTO:
+                require(0<=link.get("page",-1)<len(doc),f"无效内部链接第{i+1}页")
+                links+=1
+    alltext="".join(text)
+    for term in ("哥德巴赫","三千弱水杂谈","前言","参考文献"):
+        require(term in alltext, f"缺少可抽取文本 {term}")
+    destinations=[]
+    for level,title,page,dest in doc.get_toc(simple=False):
+        require(1<=page<=len(doc),f"书签目标异常 {title}")
+        match=re.fullmatch(r"section\.(\d+)",dest.get("nameddest",""))
+        if level==2 and match:
+            destinations.append(int(match.group(1)))
+    require(destinations==list(range(1,101)),f"专题书签异常 {destinations}")
+    print(f"PDF预检：{len(doc)}页，100专题书签，{links}个内部链接；中文可抽取")
+    print("仍须人工逐页视觉校样。")
+    doc.close()
+
 if __name__ == "__main__":
     if len(sys.argv)==3 and sys.argv[1]=="--log":
         log_audit(sys.argv[2])
+    elif len(sys.argv)==3 and sys.argv[1]=="--pdf":
+        pdf_audit(sys.argv[2])
     elif len(sys.argv)==1:
         source_audit()
         finite_audit()
         advanced_audit()
         final_batch_audit()
+        review_audit()
     else:
-        raise SystemExit("用法：audit.py [--log main.log]")
+        raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
