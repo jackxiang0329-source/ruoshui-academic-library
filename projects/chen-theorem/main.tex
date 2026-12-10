@@ -298,6 +298,231 @@ $\exp(-3L/10+7/10)\le\exp(-L/10)=x^{-1/10}$。
 \end{proof}
 这给出第三方转录所列引理1的独立证明，包括原复积分的绝对收敛与概率型尾估计。它不复刻原作者的求导步骤，也不宣称已与原刊逐行核定。积分端点 $y=0$ 用连续延拓定义，不在复幂中直接代入零。
 
+
+\section{引理2：从加性大筛到乘性大筛}
+以下独立推导第三方转录中公式(2)、(3)的常数与范围。记 $e(t)=e^{2\pi it}$，令 $M\ge0$、$N\ge1$ 为整数，$a_n$ 为任意复数，并写
+\[
+ S(t)=\sum_{M<n\le M+N}a_ne(nt),\qquad
+ Z=\sum_{M<n\le M+N}|a_n|^2.
+\]
+\begin{cllemma}[圆周上的中心采样不等式]\label{lem:sampling}
+若 $\theta_1,\ldots,\theta_R$ 在 $\mathbb R/\mathbb Z$ 上两两圆周距离至少为 $\delta\in(0,1]$，则
+\[
+ \sum_{j=1}^R |S(\theta_j)|^2
+ \le (\delta^{-1}+\pi(N-1))Z.
+\]
+\end{cllemma}
+\begin{proof}
+消去中心频率，令 $F(t)=e(-(M+(N+1)/2)t)S(t)$，$h(t)=|F(t)|^2=|S(t)|^2$。尽管 $F$ 未必以1为周期，$h$ 及 $|F'|$ 均以1为周期。取圆周上以 $\theta_j$ 为中心、长度 $\delta$ 的区间 $I_j$，其内部两两不交。
+由微积分基本定理，对 $u\in[-\delta/2,\delta/2]$，$h(\theta_j)-h(\theta_j+u)$ 至多为连接两点的区间上 $|h'|$ 的积分。对 $u$ 平均；任一点被覆盖的长度不超过 $\delta/2$，故
+\[
+ h(\theta_j)\le \delta^{-1}\int_{I_j}h(t)\,dt+
+ \tfrac12\int_{I_j}|h'(t)|\,dt.
+\]
+求和，再用 $|h'|\le2|F||F'|$ 及 Cauchy--Schwarz 不等式，
+\[
+ \sum_jh(\theta_j)\le\delta^{-1}\|F\|_2^2+
+ \|F\|_2\|F'\|_2,
+\]
+其中范数积分均取一整周期。频率差为整数，故指数正交性给出
+\[
+ \|F\|_2^2=Z,\qquad
+ \|F'\|_2^2=4\pi^2\sum_{M<n\le M+N}
+ (n-M-(N+1)/2)^2|a_n|^2
+ \le\pi^2(N-1)^2Z.
+\]
+代入得证。中心化消除了对起点 $M$ 的无关依赖。
+\end{proof}
+
+\begin{cllemma}[Farey 点的圆周分离]\label{lem:farey}
+对整数 $X\ge1$，取所有 $1\le q\le X$、$1\le b\le q$、$(b,q)=1$ 的 $b/q$ 在圆周上的像。互异点的距离至少为 $X^{-2}$。
+\end{cllemma}
+\begin{proof}
+不同既约分数 $b/q,c/r$ 的差不是整数，故对任意整数 $\ell$，
+$|b/q-c/r-\ell|=|br-cq-\ell qr|/(qr)\ge1/(qr)\ge X^{-2}$。
+模数1的代表点为0（模1），只出现一次。取对 $\ell$ 的最小值即得圆周距离界。
+\end{proof}
+
+\begin{cllemma}[原特征的 Gauss 和与转移]\label{lem:gauss}
+设 $\chi$ 是模 $q$ 的原 Dirichlet 特征，定义
+$\tau(\chi)=\sum_{b\bmod q}\chi(b)e(b/q)$。则
+\[
+ \sum_{b\bmod q}\overline{\chi(b)}e(nb/q)
+ =\chi(n)\tau(\bar\chi),\qquad |\tau(\chi)|^2=q.
+\]
+\end{cllemma}
+\begin{proof}
+当 $(n,q)=1$，变量替换 $b\mapsto nb$ 给出第一式。
+当 $(n,q)=d>1$，令 $q'=q/d$。单位群的约化映射
+$(\mathbb Z/q\mathbb Z)^\times\to(\mathbb Z/q'\mathbb Z)^\times$ 满射：
+可对每个素数幂分量分别提升单位元，再用中国剩余定理合并。
+若 $\chi$ 在其核上恒等于1，则由满射可降到模 $q'$ 的特征，
+与原性矛盾。因此存在单位元 $u\equiv1\pmod{q'}$，满足 $\chi(u)\ne1$。
+此时 $nu\equiv n\pmod q$；在和式中以 $ub$ 代替 $b$，得到该和等于自身乘以 $\overline{\chi(u)}$，故为零，与 $\chi(n)=0$ 一致。
+第二式由离散 Fourier 正交性：
+\[
+ \sum_{n\bmod q}\left|\sum_{b\bmod q}
+ \overline{\chi(b)}e(nb/q)\right|^2
+ =q\sum_{b\bmod q}|\chi(b)|^2=q\varphi(q).
+\]
+左侧依第一式为 $\varphi(q)|\tau(\bar\chi)|^2$。将 $\chi$ 换为共轭特征即得结论。模数1的唯一特征单独直接验证。
+\end{proof}
+
+\begin{clprop}[公式(2)的独立重构]\label{prop:largesieve}
+对 $X\ge1$ 为整数，有
+\[
+ \sum_{q\le X}\frac q{\varphi(q)}
+ \sum_{\chi\bmod q}^{*}\left|
+ \sum_{M<n\le M+N}a_n\chi(n)\right|^2
+ \le (X^2+\pi N)Z.
+\]
+\end{clprop}
+\begin{proof}
+依引理 \ref{lem:gauss}，对每个原特征有
+\[
+ \tau(\bar\chi)\sum_n a_n\chi(n)
+ =\sum_{\substack{b\bmod q\\(b,q)=1}}
+ \overline{\chi(b)}S(b/q).
+\]
+对原特征求模平方和，再扩展到所有特征；有限单位群的特征正交性给出
+\[
+ \frac q{\varphi(q)}\sum_\chi^*
+ \left|\sum_n a_n\chi(n)\right|^2
+ \le \sum_{\substack{b\bmod q\\(b,q)=1}}|S(b/q)|^2.
+\]
+对 $q\le X$ 求和，由引理 \ref{lem:farey} 和 \ref{lem:sampling}
+以 $\delta=X^{-2}$ 应用中心采样界，得更强的 $X^2+\pi(N-1)$，
+从而得出所述式子。
+\end{proof}
+
+\begin{clprop}[公式(3)的二进分块]\label{prop:dyadic}
+对整数 $1\le D\le Q$，有
+\[
+ \sum_{D<q\le Q}\frac1{\varphi(q)}
+ \sum_{\chi\bmod q}^{*}|\sum_n a_n\chi(n)|^2
+ \le(8Q+2\pi N/D)Z.
+\]
+\end{clprop}
+\begin{proof}
+当 $D=Q$ 无项。否则取整数 $J\ge0$ 使 $2^JD<Q\le2^{J+1}D$，
+并按区间 $(B,\min(2B,Q)]$ 分块，其中 $B=2^jD$，$0\le j\le J$。
+每块先利用 $q^{-1}\le B^{-1}$，再用命题 \ref{prop:largesieve}
+以 $X=2B$ 估计，得到 $(4B+\pi N/B)Z$。
+注意 $\sum_{j=0}^JB<2Q$、$\sum_{j=0}^JB^{-1}<2/D$，
+故有结论。第三方转录原式只要求绝对隐常数，本证明给出显式版本。
+\end{proof}
+
+\section{引理3：四次矩的有限多项式核心}
+第三方转录给出的四次矩式涉及 $q\le Q$ 与 $\Re s\ge1/2$。
+模数1的原特征对应 $\zeta(s)$，在 $s=1$ 有极点，故不能不加限制地纳入此范围。并且有限 Dirichlet 多项式的估计含截断长度的对数，不能未经论证直接删除高度依赖。以下先证明有限版本。
+\begin{cllemma}[除数平方的对数四次界]\label{lem:divisor4}
+记 $d(n)$ 为正因子数，$d_4(n)$ 为有序四元正整数乘积等于 $n$ 的个数。对 $T\ge1$，
+\[
+ \sum_{n\le T}\frac{d(n)^2}{n}\le (1+\log T)^4.
+\]
+\end{cllemma}
+\begin{proof}
+两个函数均为乘性函数。在素数幂 $p^a$ 上有
+$d(p^a)^2=(a+1)^2\le\binom{a+3}{3}=d_4(p^a)$，
+因为差为 $(a+1)a(a-1)/6\ge0$。逐素数相乘得到 $d^2\le d_4$。
+因此
+\[
+ \sum_{n\le T}\frac{d(n)^2}{n}
+ \le\sum_{abcd\le T}\frac1{abcd}
+ \le\left(\sum_{j\le T}\frac1j\right)^4
+ \le(1+\log T)^4.
+\]
+最后一步为调和和的积分比较。
+\end{proof}
+
+\begin{clprop}[截断 Dirichlet 多项式的四次矩]\label{prop:polymoment}
+设 $H\ge1$、$Q\ge2$ 为整数、$\Re s\ge1/2$，则
+\[
+ \sum_{q\le Q}\frac q{\varphi(q)}\sum_{\chi\bmod q}^{*}
+ \left|\sum_{n\le H}\frac{\chi(n)}{n^s}\right|^4
+ \le(Q^2+\pi H^2)(1+2\log H)^4 .
+\]
+\end{clprop}
+\begin{proof}
+平方展开为 $\sum_{m\le H^2}b_m\chi(m)$，
+其中 $b_m=m^{-s}\#\{(u,v):u,v\le H,\ uv=m\}$。
+于是 $|b_m|^2\le d(m)^2/m$。
+对该平方多项式应用命题 \ref{prop:largesieve}，再用引理 \ref{lem:divisor4}，
+得出结论。
+\end{proof}
+例如取 $H=\lceil Q(1+|s|)\rceil$，右侧的量级是
+$Q^2(1+|s|)^2(\log(2Q(1+|s|)))^4$。
+这只控制有限多项式，并不是完整 $L$ 函数的四次矩：必须另行建立带导体、高度和截断误差的近似公式，或引用有确切出处且覆盖所需参数的混合大筛定理。本轮没有证明该解析桥梁，也不声称原强式必然错误；仅确认其不能由上述计算直接得出。
+
+\section{引理6的 Cauchy 圆接口与加权四次矩}
+设如下命题为外引输入，$B>0$ 为绝对常数，对 $Q\ge2$、$\Re s\ge1/2$，
+\begin{equation}\label{eq:heightinput}
+ \sum_{2\le q\le Q}\sum_\chi^*|L(s,\chi)|^4
+ \le BQ^2(1+|s|)^2
+       \log^4(2Q(1+|s|)).
+\end{equation}
+这里使用略宽的正则化谱因子 $1+|s|$，与第三方修正接口的 $|s|$ 在此半平面相差至多绝对常数。
+\begin{cllemma}[Cauchy 四次矩传递]\label{lem:cauchymoment}
+令 $x\ge e$，$\ell=\log x$，$s_0=1/2+1/\ell+i\nu$，$r=1/\ell$。
+若各原特征的 $L$ 函数在闭圆盘 $|s-s_0|\le r$ 的邻域全纯，且式 \ref{eq:heightinput} 成立，则
+\[
+ \sum_{2\le q\le Q}\sum_\chi^*|L'(s_0,\chi)|^4
+ \ll BQ^2\ell^4(1+|\nu|)^2
+ \log^4(2Q(1+|\nu|)).
+\]
+\end{cllemma}
+\begin{proof}
+圆盘最左点实部恰为 $1/2$，故式 \ref{eq:heightinput} 覆盖整个边界。
+Cauchy 积分公式给出
+\[
+ L'(s_0,\chi)=\frac1{2\pi r}
+ \int_0^{2\pi}L(s_0+re^{i\theta},\chi)e^{-i\theta}\,d\theta.
+\]
+用概率测度 $d\theta/(2\pi)$ 下的 Jensen 不等式，得
+\[
+ |L'(s_0,\chi)|^4\le r^{-4}
+ \int_0^{2\pi}|L(s_0+re^{i\theta},\chi)|^4
+ \frac{d\theta}{2\pi}.
+\]
+交换有限和与积分，注意 $1+|s|\le 4(1+|\nu|)$，
+以及 $\log(8Q(1+|\nu|))\ll\log(2Q(1+|\nu|))$，即得所述。
+\end{proof}
+\begin{cllemma}[欧拉函数权重的初等上界]\label{lem:totient}
+对整数 $q\ge1$，有
+\[
+ q/\varphi(q)\le2(1+\log q).
+\]
+\end{cllemma}
+\begin{proof}
+恒等式
+\[
+ \frac q{\varphi(q)}
+ =\prod_{p\mid q}(1+1/p)
+ \prod_{p\mid q}(1-1/p^2)^{-1}
+\]
+中第一积等于 $\sum_{d\mid q}\mu^2(d)/d$，不超过 $1+\log q$。
+第二积不超过 $\prod_{j=2}^\infty(1-1/j^2)^{-1}=2$，
+后者由有限乘积的望远镜消去得到。
+\end{proof}
+\begin{clprop}[二进模数块上的导数四次矩]\label{prop:weightedmoment}
+在引理 \ref{lem:cauchymoment} 的条件下，对整数 $D\ge2$，
+\[
+ \sum_{D<q\le2D}\frac1{\varphi(q)}
+ \sum_\chi^*|L'(s_0,\chi)|^4
+ \ll BD(1+\log(2D))\ell^4(1+|\nu|)^2
+      \log^4(4D(1+|\nu|)).
+\]
+\end{clprop}
+\begin{proof}
+引理 \ref{lem:totient} 给出块内 $1/\varphi(q)\le
+2(1+\log(2D))/D$。将求和扩大至 $2\le q\le2D$，
+再应用引理 \ref{lem:cauchymoment}。
+\end{proof}
+这一步展示公式(15)之后高度对数与导数损失如何进入误差估计。
+对 $\nu$ 的全实轴积分必须保留 $\log(1+|\nu|)$ 的增长并检验核的衰减；
+不能只在 $|\nu|$ 有界时证明而套用到整个积分。本轮所证是条件接口，
+不等于已经证明引理6的 $M_2$ 余项。
+
 \section{引理4：原特征和的局部分解}
 \begin{cllemma}[无平方因子模数的原特征和]\label{lem:primitive}
 设 $k$ 是奇的无平方因子正整数。对任意整数 $n$，有
