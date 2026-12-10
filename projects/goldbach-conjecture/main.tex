@@ -1,0 +1,384 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=onecol,11pt,openany,oneside]{elegantbook}
+% 使用 TeX Live 的独立简体中文字体，避免系统 TTC 默认选中日文字形。
+\setCJKmainfont[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+\setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\addbibresource{references.bib}
+\DeclareMathOperator{\rad}{rad}
+\definecolor{GBInk}{HTML}{20394B}
+\definecolor{GBAccent}{HTML}{376779}
+\definecolor{GBPaper}{HTML}{F7F6F1}
+\colorlet{structurecolor}{GBInk}
+\geometry{a4paper,left=25mm,right=25mm,top=28mm,bottom=28mm,headheight=15pt,headsep=6mm,footskip=12mm}
+\setstretch{1.30}
+\setlength{\parskip}{.18em plus .1em minus .06em}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\counterwithout{section}{chapter}
+\renewcommand{\thesection}{\ifnum\value{section}<100 0\fi\ifnum\value{section}<10 0\fi\arabic{section}}
+\renewcommand{\theHsection}{\arabic{section}}
+\definecolor{GBMuted}{HTML}{596A70}
+\definecolor{GBRule}{HTML}{B9C9CB}
+\colorlet{second}{GBAccent}
+\setlength{\cftbeforechapskip}{.85em}
+\setlength{\cftsecindent}{1.4em}
+\setlength{\cftsecnumwidth}{3em}
+\setlength{\cftbeforesecskip}{.10em}
+\renewcommand{\cftchapfont}{\sffamily\bfseries\color{GBInk}}
+\renewcommand{\cftchappagefont}{\bfseries\color{GBInk}}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecdotsep}{2}
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries\color{GBInk}\raggedright}
+  {\large\color{GBAccent}\xchaptertitle}{.75ex}
+  {\fontsize{23}{31}\selectfont}[\vspace{.65ex}{\color{GBRule}\titlerule[.6pt]}]
+\titleformat{name=\chapter,numberless}[display]
+  {\sffamily\bfseries\color{GBInk}\raggedright}{}{0pt}
+  {\fontsize{23}{31}\selectfont}[\vspace{.65ex}{\color{GBRule}\titlerule[.6pt]}]
+\titlespacing*{\chapter}{0pt}{6pt}{2.1ex}
+\titleformat{\section}[hang]{\sffamily\bfseries\large\color{GBInk}}
+  {\color{GBAccent}\thesection}{.85em}{}
+\titlespacing*{\section}{0pt}{1.95ex plus .4ex minus .2ex}{.55ex}
+\fancyhf{}
+\fancyhead[L]{\small\color{GBMuted}哥德巴赫猜想专题讲义}
+\fancyhead[R]{\small\color{GBMuted}\leftmark}
+\fancyfoot[C]{\small\color{GBMuted}\thepage}
+\renewcommand{\headrule}{\color{GBRule}\hrule width\textwidth height .4pt}
+\renewcommand{\headrulewidth}{.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\color{GBMuted}\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\title{哥德巴赫猜想专题讲义}
+\author{三千弱水杂谈}
+\date{2026年}
+\hypersetup{pdftitle={哥德巴赫猜想专题讲义},pdfauthor={三千弱水杂谈},
+  pdfkeywords={Goldbach conjecture, additive number theory, sieve methods},
+  linkcolor=GBAccent,citecolor=GBAccent,urlcolor=GBAccent,
+  bookmarksopenlevel=1}
+% #1 is the permanent source ID; \thesection is the printed sequence.
+\newcommand{\entry}[2]{\section{#2}\label{gb:#1}}
+\newcommand{\topicref}[1]{\hyperref[gb:#1]{专题~\ref*{gb:#1}}}
+\def\GBClassSplit#1 · #2\relax{#1}
+\newcommand{\topicclass}[1]{\par\noindent{\small\sffamily\color{GBMuted}\GBClassSplit#1 · \relax}\par\nobreak\smallskip}
+\newcommand{\forward}{\par\smallskip\noindent\textbf{\color{GBAccent}正向证明}\quad}
+\newcommand{\backward}{\par\smallskip\noindent\textbf{\color{GBAccent}反向证明}\quad}
+% 独立的章内辅助结论编号，不改变专题编号。
+\newcounter{gbaux}[chapter]
+\renewcommand{\thegbaux}{\arabic{chapter}.\arabic{gbaux}}
+\providecommand{\theHgbaux}{}
+\renewcommand{\theHgbaux}{\theHchapter.\arabic{gbaux}}
+\newcommand{\gbauxhead}[3]{\par\addvspace{.85em}\refstepcounter{gbaux}%
+  \noindent\label{aux:#2}{\sffamily\bfseries\color{GBAccent}#1~\thegbaux}\enspace
+  {\bfseries #3}\par\nobreak\smallskip}
+\newcommand{\abclemma}[2]{\gbauxhead{引理}{#1}{#2}}
+\newcommand{\abctheorem}[2]{\gbauxhead{定理}{#1}{#2}}
+\newcommand{\gbauxref}[1]{\hyperref[aux:#1]{\ref*{aux:#1}}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[GBPaper] (current page.south west) rectangle (current page.north east);
+\fill[GBInk] (current page.south west) rectangle ([xshift=5mm]current page.north west);
+\draw[GBAccent,line width=.55pt] ([xshift=28mm,yshift=-30mm]current page.north west) -- ([xshift=-28mm,yshift=-30mm]current page.north east);
+\node[anchor=west,align=left,font=\bfseries\fontsize{36}{49}\selectfont,text=GBInk]
+  at ([xshift=28mm,yshift=-100mm]current page.north west) {哥德巴赫猜想\\专题讲义};
+\draw[GBAccent,line width=.9pt] ([xshift=29mm,yshift=-143mm]current page.north west) -- ++(24mm,0);
+\node[anchor=west,font=\large,text=GBInk] at ([xshift=28mm,yshift=-158mm]current page.north west) {三千弱水杂谈};
+\node[anchor=south east,font=\fontsize{41}{48}\selectfont,text=GBAccent!28!GBPaper]
+  at ([xshift=-27mm,yshift=30mm]current page.south east) {$2n=p+q$};
+\end{tikzpicture}
+\null\vfill
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\AddToHook{shipout/background}[gb-watermark]{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[rotate=35,text=black!3!white,font=\sffamily\bfseries\fontsize{42}{52}\selectfont] at (current page.center) {三千弱水杂谈};
+\end{tikzpicture}}
+\chapter*{前言}
+\phantomsection
+\addcontentsline{toc}{chapter}{前言}
+
+\section*{一、从乘法的原子到加法的奥秘}
+
+素数是整数乘法结构的基本组成部分。欧几里得证明素数有无穷多个，算术基本定理又告诉我们，每个大于1的整数都可以唯一分解为素数的乘积。然而，加法并不服从这样的唯一性。一个整数可以有许多种加法分解，若要求加数都为素数，原本简单的问题便立即出现了新的困难。偶数10可以写为 $3+7$ 或 $5+5$，偶数28可以写为 $5+23$ 或 $11+17$；这些算例让人自然地猜测，任意不小于4的偶数都可以写成两个素数之和。
+
+问题的关键不在于找到许多成功的例子，而在于排除所有可能的失败。素数定理能够说明素数平均有多稠密，却不保证两个位置上的素性能够同时发生。正如两条稠密程度相同的数列可以具有完全不同的交集性质，关于单个素数的计数估计并不直接决定素数之和的覆盖能力。
+
+\section*{二、1742年的通信与现代命题}
+
+1742年，哥德巴赫与欧拉的通信提出了关于素数加法表示的著名问题。当时的素数约定与现代定义并不完全相同，因而不能逐字把古老表述当作现代命题。今天所说的二元哥德巴赫猜想是：每个大于2的偶数是两个素数之和；三元哥德巴赫猜想则是每个大于5的奇数是三个素数之和。三元命题已经有无条件证明，二元命题须单独研究。关于这一历史起点，参见 Helfgott 的论文引言 \cite{helfgott2013} 及历史资料 \cite{goldbachhistory}。
+
+哥德巴赫问题之所以重要，不只是因为一句话能够写完，更因为它将素数的乘法属性和整数的加法结构结合在一起。它要求在给定的整数上完成逐点的存在性判断，而不只是讨论平均分布。一个在几乎所有偶数上都正确的估计，仍可能容许无穷多个稀疏的反例。
+
+\section*{三、圆法：把加法方程变成积分（1920年代）}
+
+Hardy 与 Littlewood 的圆法把加法表示数转化为指数和的 Fourier 系数。对 $e(t)=\exp(2\pi it)$，令
+\[
+S_N(\alpha)=\sum_{p\le N}(\log p)e(p\alpha).
+\]
+则
+\[
+\int_0^1 S_N(\alpha)^2 e(-N\alpha)\,d\alpha
+=\sum_{p+q=N}\log p\log q.
+\]
+等式只依赖指数函数的正交性，不需要任何关于素数分布的猜想。困难在于如何估计右边的正性，或等价地如何控制积分在不同弧段的贡献。
+
+1923年 Hardy--Littlewood 的经典论文 \cite{hl1923} 提出了素数加法表示的深刻渐近预期。局部同余约束形成奇异级数，使不同偶数的表示数具有系统性的波动。主弧反映分母较小的有理点附近的结构，次弧则承载更难控制的振荡。二元问题中，仅依赖通常的二次均方界往往不足以让次弧误差小于预期主项；三元问题有额外的指数和因子可供利用，这一差别具有决定意义。
+
+\section*{四、筛法、三素数定理与例外集（1930--1975年）}
+
+筛法从整数中排除具有小素因子的候选数。Brun 的工作开启了近代组合筛法的重要方向，但把一个集合筛到没有小素因子，并不自动等价于其中的元素全部为素数。筛法的奇偶障碍与素因子个数的奇偶性有关，不应与普通的整数奇偶性混淆。
+
+1937年，Vinogradov 证明每个充分大的奇数可以表示为三个素数之和 \cite{vinogradov1937}。这个结论无需假设广义黎曼猜想，但其中的充分大条件仍然需要单独处理。它为后来解决全部三元问题建立了分析工具。另一方面，关于二元问题的例外集，Montgomery 与 Vaughan 在1975年给出了幂次节省的上界 \cite{mv1975}。如果偶数例外集合的基数至多为 $O(X^{1-\delta})$，那么它的相对密度趋于零；这仍不意味着例外集合为空或有限。
+
+中国数学家陈景润于1966年宣布、1973年发表详细的著名结果 \cite{chen1973}：每个充分大的偶数可以写成一个素数与一个至多具有两个素因子的整数之和，其中素因子按重数计。这就是通常所称的“1+2”。它不是“1+1”，但它展示了精细筛法如何在极难的加法问题中达到接近目标的结论。书中将明确区分素数、半素数及至多两个素因子的整数。
+
+\section*{五、三元猜想的解决与计算验证（2013--2014年）}
+
+2013年，Harald Helfgott 公布三元哥德巴赫猜想的证明 \cite{helfgott2013}。其论证综合了显式指数和估计、大筛、主次弧控制及经过认证的有限计算。证明覆盖所有大于5的奇数，而不仅是充分大的奇数。三元定理不能倒推二元猜想：对于奇数的三个素数表示，没有理由规定其中一个素数必须取某个指定值。
+
+2014年，Oliveira e Silva、Herzog 与 Pardi 的论文 \cite{ohp2014} 记录了对不超过 $4\cdot10^{18}$ 的偶数进行的二元猜想计算验证。这一极大的有限区间是一项重要的可核查成果，也是显式分析和计算交界处的典型例子。它的意义是排除该范围内的反例，而不是消除无限范围上的数学困难。若另有理论证明每个超过某个阈值的偶数都可表示，只有阈值与计算范围能够严格衔接，才构成完整证明。
+
+\section*{六、2026年的研究进展与新的条件路线}
+
+2026年9月23日，Bhowmik 与 Grimmelt 的综述发表于 \emph{Analysis Mathematica} \cite{bg2026}，系统讨论哥德巴赫问题例外集、圆法及相关零点问题，并给出显式主弧公式方面的新结果。这一研究脉络提示我们，精确控制例外集和彻底消除例外集是不同的研究目标。
+
+2026年11月13日，山东大学数学研究中心公布 Jiamin Li 与 Jianya Liu 的论文 \cite{liliu2026}。公开摘要提出一种谱论条件路线：在狄利克雷 $L$ 函数的广义黎曼猜想以及两个额外谱假设之一的前提下，推导充分大偶数的二元表示。作者使用奇特征正交性提取加权相关，并以紧自伴 Hilbert--Schmidt 算子描述误差。这里额外谱假设的有效性及证明中的阈值仍需原文逐条审核；本书仅记录摘要层面的条件性主张，不能将广义黎曼猜想单独视作足够条件，更不能将新路线当作已经完成的无条件证明。
+
+人工智能与形式化证明为计算、搜索及定理核验提供了新的途径，但形式化命题必须核对公理与依赖，数值验证必须说明范围，学术公告必须区分条件和结论。对任何宣称解决二元猜想的新结果，最重要的不是消息传播速度，而是其精确命题和可复核证明。
+
+\section*{七、为什么从一百个专题认识哥德巴赫猜想？}
+
+本书以一百个专题为组织目标，从基本加法表示、生成函数和 Fourier 分析出发，逐步进入局部密度、奇异级数、圆法、筛法、例外集、三元定理、计算认证和条件研究路线。并非每个与哥德巴赫有关的结论都与二元猜想双向等价。本书在各专题标明逻辑身份：基准猜想、等价判据、无条件结论、条件推论、充分条件、已知外引定理或研究问题。对于真正的等价形式，必须分别证明两个方向；对深层定理，则明确所使用的外部文献及适用条件。
+
+读者不妨先从一个小问题入手：怎样在不列举所有素数对的情况下计算某个偶数的表示数？接着思考，为什么一个非负整数系数的正性可以通过复指数积分来研究？再进一步，局部同余条件为什么会产生乘积，平均估计为什么不能自动转化为逐点估计？这些问题构成全书相互衔接的数学线索。
+
+从1742年到2026年，已经过去284年。哥德巴赫猜想依然提醒我们，数学的难度从来不能用命题的长度衡量。也许某天，我们会面临与黎曼猜想讲义相似的书名玩笑：到底应当称它为猜想，还是称为定理？在严格证据足以回答这个问题之前，本书愿意先把每一步已经理解的数学写清楚。认识一项定理的边界，有时与认识它的力量同样重要。
+
+\par\hfill 三千弱水杂谈
+\par\hfill 2026年12月10日
+
+\chapter*{记号与阅读约定}
+\phantomsection
+\addcontentsline{toc}{chapter}{记号与阅读约定}
+设 $\mathbb P$ 为现代意义下的正素数集合（不含1），$\chi(n)=\mathbf1_{\mathbb P}(n)$，非正整数处取0。记 $e(t)=\exp(2\pi it)$，$\Lambda$ 为冯·曼戈尔特函数，$\mu$ 为莫比乌斯函数，$\Omega(n)$ 按重数计素因子。二元表示均允许素数重复；除特别说明，表示数均按有序对计。
+\[
+r(N)=\sum_{p+q=N}1,\qquad
+R(N)=\sum_{p+q=N}\log p\log q.
+\]
+记 $G$ 为二元猜想：每个偶数 $N\ge4$ 均满足 $r(N)>0$。各含误差项的渐近估计均在注明的参数范围内理解，常数不允许暗中依赖正在趋于无穷的变量。
+
+\begingroup
+\setstretch{1.14}\small\tableofcontents
+\endgroup
+\mainmatter
+\chapter{基本猜想与等价表述}
+\entry{001}{二元哥德巴赫猜想}
+\topicclass{基准猜想 · 加法表示}
+对每个偶数 $N\ge4$，存在 $p,q\in\mathbb P$ 使 $N=p+q$。$N=4$ 只有 $2+2$；当 $N>4$ 为偶数时，不可能恰有一个加数为2，否则另一加数为大于2的偶数。因此后续仅需考虑两个奇素数之和，且不能把 $N=4$ 排除后忘记补回。
+
+\entry{002}{表示数的正性}
+\topicclass{等价判据 · 离散卷积}
+令
+\[
+r(N)=\sum_{j=1}^{N-1}\chi(j)\chi(N-j).
+\]
+则 $G$ 等价于对每个偶数 $N\ge4$ 有 $r(N)\ge1$。
+\forward 每个素数表示对应和式中的一个1，故下界成立。
+\backward 各项为0或1，非零和必含一个1，对应 $j,N-j$ 均为素数。此处没有渐近假设。
+
+\entry{003}{半区间与无序表示}
+\topicclass{等价判据 · 对称性}
+令 $u(N)$ 为满足 $p\le q$ 的素数对数，$d(N)=\chi(N/2)$（$N$ 偶）。交换两加数给出
+\[
+r(N)=2u(N)-d(N).
+\]
+证明：非对角无序对各产生两个有序对，对角仅产生一个，且对角存在当且仅当 $N/2$ 是素数。因此 $G$ 等价于 $u(N)>0$，也等价于每个偶数 $N\ge4$ 存在区间 $[2,N/2]$ 内的素数 $p$ 使 $N-p$ 为素数。不能以有序表示数至少2作为一般等价判据：$N=4,6$ 各只有一个对角表示。
+
+\chapter{生成函数与有限代数}
+\entry{004}{形式幂级数的系数判据}
+\topicclass{等价判据 · 生成函数}
+在 $\mathbb Z[[z]]$ 中定义 $P(z)=\sum_{p\in\mathbb P}z^p$。则
+\[
+[z^N]P(z)^2=r(N).
+\]
+每个系数只包含有限个乘积，故无需解析收敛。由专题\topicref{002}，$G$ 等价于全部偶次系数（次数至少4）严格为正。
+
+\entry{005}{奇素数的移位生成函数}
+\topicclass{等价判据 · 奇数编码}
+令 $A(w)=\sum_{p>2}w^{(p-1)/2}$。对 $n\ge3$，
+\[
+[w^{n-1}]A(w)^2=r(2n).
+\]
+因为 $(p-1)/2+(q-1)/2=n-1$ 当且仅当 $p+q=2n$，而 $2n>4$ 的素数表示只能用奇素数。故全部 $k\ge2$ 的系数 $[w^k]A(w)^2$ 为正与 $G$ 等价，另用 $4=2+2$ 补边界。
+
+\entry{006}{截断多项式与有限证书}
+\topicclass{无条件结论 · 有限代数}
+给定整数 $X\ge4$，令 $P_X(z)=\sum_{p\le X}z^p$。对 $N\le X$ 有 $[z^N]P_X^2=r(N)$，因为任何表示的加数都小于 $N$。因此有限乘法即可精确检查区间。若用长度 $M>2X$ 的离散 Fourier 变换进行循环卷积，次数最高 $2X$，不发生绕回混叠；浮点计算还必须配合误差认证，不能将近似系数直接视为整数证书。
+
+\chapter{局部同余与奇异级数}
+\entry{007}{单素数局部密度}
+\topicclass{无条件结论 · 局部计数}
+对素数 $\ell$，令 $\nu_\ell(N)$ 为满足 $x\not\equiv0,N\pmod\ell$ 的剩余类个数。若 $\ell\mid N$，两禁类重合，故 $\nu_\ell(N)=\ell-1$；否则为 $\ell-2$。对偶数 $N$，$\ell=2$ 时为1，所有奇素数处均为正。因此不存在单素数局部障碍。这只涉及剩余类，不证明素数同时出现。
+
+\entry{008}{平方自由模数的精确局部计数}
+\topicclass{无条件结论 · 中国剩余定理}
+若 $d$ 平方自由，则
+\[
+\#\{x\bmod d:\gcd(x(N-x),d)=1\}
+=\prod_{\ell\mid d}\nu_\ell(N).
+\]
+由中国剩余定理，各素数位置的选择彼此独立，乘法原理给出等式。对偶数 $N$，任意固定有限素数集合均有允许的剩余类；这不等同于对无界素数集合存在同一个满足条件的整数。
+
+\entry{009}{二元奇异级数的正性}
+\topicclass{无条件结论 · Euler 乘积}
+令
+\[
+C_2=\prod_{\ell>2}\left(1-\frac1{(\ell-1)^2}\right).
+\]
+因 $\sum_{\ell>2}(\ell-1)^{-2}<\infty$ 且因子均正，利用 $\log(1-x)=-x+O(x^2)$ 得 $C_2>0$。将局部密度除以独立模型密度，得偶数 $N$ 的奇异级数
+\[
+\mathfrak S(N)=2C_2\prod_{\substack{\ell\mid N\\\ell>2}}
+\frac{\ell-1}{\ell-2}\ge2C_2.
+\]
+确实，$\nu_\ell(N)/\ell$ 除以 $(1-1/\ell)^2$，当 $\ell\nmid N$ 时得到 $1-(\ell-1)^{-2}$，当 $\ell\mid N$ 时得到 $\ell/(\ell-1)$。两者之比为 $(\ell-1)/(\ell-2)$。奇异级数为正是渐近模型的局部输入，不是表示数本身的正性。
+
+\chapter{Fourier 正交性与圆法}
+\entry{010}{对数加权的正性}
+\topicclass{等价判据 · 正权重}
+定义 $R(N)$ 如前。因为表示中的每个权重为正，
+\[
+(\log2)^2 r(N)\le R(N)\le(\log N)^2r(N).
+\]
+因此 $G$ 等价于全部偶数 $N\ge4$ 满足 $R(N)>0$。证明只用正权重和 $2\le p,q<N$。
+
+\entry{011}{圆周积分判据}
+\topicclass{等价判据 · Fourier 系数}
+设 $S_N(\alpha)=\sum_{p\le N}(\log p)e(p\alpha)$。有限展开及正交关系 $\int_0^1 e(k\alpha)\,d\alpha=\mathbf1_{k=0}$ 给出
+\[
+R(N)=\int_0^1 S_N(\alpha)^2 e(-N\alpha)\,d\alpha.
+\]
+结合专题\topicref{010} 得等价判据。注意被积函数中的平方不能换成模平方，后者提取的是素数差而非素数和。
+
+\entry{012}{主弧与次弧的严格闭合条件}
+\topicclass{充分条件 · 圆法}
+取可测集合 $\mathfrak M\subset[0,1]$，令 $\mathfrak m$ 为其补集。设主弧积分实部至少 $A_N>0$，次弧积分模至多 $B_N<A_N$。则由专题\topicref{011}，
+\[
+R(N)\ge A_N-B_N>0.
+\]
+若此估计对全部偶数 $N>X_0$ 成立，并验证 $4\le N\le X_0$，则 $G$ 成立。严格不等号、统一阈值以及两弧确实构成完整分割均不可省略。
+
+\chapter{加权素数幂与渐近公式}
+\entry{013}{冯·曼戈尔特权重的素数幂误差}
+\topicclass{无条件结论 · 权重剥离}
+设 $T(N)=\sum_{a+b=N}\Lambda(a)\Lambda(b)$，其中 $a,b\ge1$。则
+\[
+0\le T(N)-R(N)\ll\sqrt N(\log N)^3.
+\]
+证明：差中每个非零项至少有一端为 $p^k$，$k\ge2$。不超过 $N$ 的此类数至多 $\sum_{2\le k\le\log_2 N}N^{1/k}\le \sqrt N\log_2 N$。每端决定另一端，每项权重至多 $(\log N)^2$，两端的并集计数至多两倍。这一保守上界不依赖素数定理。
+
+\entry{014}{Hardy--Littlewood 型渐近的蕴涵}
+\topicclass{充分条件 · 渐近主项}
+假设对偶数 $N\to\infty$ 一致有
+\[
+T(N)=\mathfrak S(N)N+o(N).
+\]
+由专题\topicref{009}，主项至少 $2C_2N$；由专题\topicref{013}，素数幂误差为 $o(N)$。故充分大偶数满足 $R(N)>0$。若只知道沿某个子序列的渐近，结论也只能用于该子序列。该假设比单纯的存在性更强，逆向未证。
+
+\entry{015}{素数幂的显式排除门槛}
+\topicclass{充分条件 · 非渐近判据}
+由专题\topicref{013} 的计数过程直接得
+\[
+T(N)-R(N)\le
+2\sqrt N\,(\log_2 N)(\log N)^2.
+\]
+若 $T(N)$ 严格超过右端，则该偶数具有素数表示。若仅有 $T(N)>0$，可能全部贡献来自素数幂，不能直接推出结论。这个判据为显式估计提供无需隐藏常数的比较尺度。
+
+\chapter{筛法与陈氏定理}
+\entry{016}{筛集合的精确解释}
+\topicclass{等价判据 · 筛法归约}
+对偶数 $N>4$ 取 $\mathcal A_N=\{N-p: p<N,\ p\in\mathbb P,\ N-p\ge2\}$。若一个 $m\in\mathcal A_N$ 不被任何不超过 $\sqrt{N}$ 的素数整除，则 $m$ 必为素数：若合数，则最小素因子至多 $\sqrt m\le\sqrt N$。但筛到此深度可能也删除小素数，故单独要求筛后集合非空不是无条件等价。精确的等价判据是筛后集合非空，或存在 $p+q=N$ 且 $q\le\sqrt N$ 为素数；两类合起来覆盖所有表示。
+
+\entry{017}{陈氏定理的逻辑地位}
+\topicclass{已知外引定理 · 1+2}
+陈景润证明：每个充分大的偶数 $N$ 可写成 $p+m$，其中 $p$ 为素数、$m\ge2$ 且 $\Omega(m)\le2$。引用原论文 \cite{chen1973}，不在此重证深层筛法定理。若 $m$ 有两个素因子（允许相等），则 $m$ 并非素数。因此不能把该结论直接改写为二元猜想。若 $G$ 成立，相应的1+2存在性自然成立，因为素数的 $\Omega$ 为1。
+
+\entry{018}{奇偶筛障碍的具体逻辑警示}
+\topicclass{无条件结论 · 反例}
+即使 $m$ 是奇整数且没有不超过 $z$ 的素因子，也可能是两个大素数的乘积。取任意奇素数 $p>z$，$m=p^2$ 就满足筛条件但不是素数。此例只说明有限深度筛的逻辑局限，并不冒充一般筛法奇偶障碍的完整定理。若还知道 $m\le z^2$，则合数情形被排除；这正说明筛深度与范围上界必须配合。
+
+\chapter{例外集与平均估计}
+\entry{019}{例外集的零值判据}
+\topicclass{等价判据 · 例外集合}
+定义
+\[
+E(X)=\#\{N:4\le N\le X,\ 2\mid N,\ r(N)=0\}.
+\]
+则 $G$ 等价于 $E(X)=0$ 对所有 $X\ge4$ 成立。因为 $E$ 是非负整数值的单调函数，也等价于 $\lim_{X\to\infty} E(X)=0$。若极限是正整数，只能说明存在有限个例外。
+
+\entry{020}{二次平均误差与例外集}
+\topicclass{无条件结论 · 条件估计归约}
+若对偶数 $X<N\le2X$ 有预测主项 $M(N)\ge cX$（$c>0$），则
+\[
+\#\{N:X<N\le2X,\ 2\mid N,\ R(N)=0\}
+\le \frac1{c^2X^2}\sum_{\substack{X<N\le2X\\2\mid N}}|R(N)-M(N)|^2.
+\]
+每个例外对右端未归一化的和贡献至少 $c^2X^2$，故结论立即成立。若均方和为 $o(X^2)$，则充分大区间中例外数小于1，从而为0；若只是 $o(X^3)$，则只能推出例外比例趋于0。
+
+\entry{021}{幂次节省不意味着消灭反例}
+\topicclass{已知外引定理 · 例外集}
+Montgomery--Vaughan 的定理给出某个 $\delta>0$，使 $E(X)\ll X^{1-\delta}$，参见 \cite{mv1975,bg2026}。这是外引结果，不在本节重证。它蕴涵偶数中例外的相对密度为零，但不能推出有限性。例如集合 $\{2^k:k\ge2\}$ 的计数是 $O(\log X)$ 却是无限集合。这个例子只是逻辑模型，并非真实哥德巴赫反例。
+
+\chapter{三元哥德巴赫与加法基}
+\entry{022}{二元命题推出三元命题}
+\topicclass{条件推论 · 三素数}
+若 $G$ 成立，对每个奇数 $N\ge7$，偶数 $N-3\ge4$ 可表示为 $p+q$，故 $N=3+p+q$。这一证明只建立二元到三元的方向。三元表示允许三个加数自由变化，无法保证存在一个固定加数为3的表示。
+
+\entry{023}{Helfgott 三元定理}
+\topicclass{已知外引定理 · 三元问题}
+每个奇数 $N>5$ 是三个素数之和。这是 Helfgott 的定理 \cite{helfgott2013}，论文主定理及第7节给出结论及其分析、计算闭合过程。本书引用其结论，不声称重证全部显式常数。Vinogradov 的早期定理 \cite{vinogradov1937} 已覆盖充分大奇数；从充分大到全部范围需要额外的严格衔接。
+
+\entry{024}{每个大于1的整数至多四素数}
+\topicclass{无条件结论 · 加法基}
+由专题\topicref{023} 得：奇数 $N\ge7$ 用三个素数；偶数 $N\ge10$ 时 $N-3\ge7$ 为奇数，故 $N$ 用四个素数。余下整数 $2,3,4,5,6,8,9$ 分别可用素数本身或 $2+2,3+3,3+5,3+3+3$ 等表示。因此所有 $N\ge2$ 至多为四个素数之和。该结论不保证偶数只用两个。
+
+\chapter{计算验证与显式阈值}
+\entry{025}{筛表算法的有限正确性}
+\topicclass{无条件结论 · 计算证书}
+对整数 $X\ge4$，初始化数组 $b(0)=b(1)=0$，其余为1，依次对每个未标记的 $p\le\sqrt X$ 将 $p^2,p^2+p,\ldots$ 标为0。任何合数有不超过自身平方根的最小素因子，故终态正好是 $\chi$。对每个偶数 $N\le X$ 遍历 $2\le p\le N/2$ 检查 $b(p)b(N-p)=1$，由专题\topicref{003}，找到即给出有限见证，找不到则在该有限范围内排除表示。
+
+\entry{026}{已发表的有限验证}
+\topicclass{已知外引结果 · 计算范围}
+Oliveira e Silva、Herzog、Pardi 的论文 \cite{ohp2014} 报告对所有 $4\le N\le4\cdot10^{18}$ 的偶数完成二元哥德巴赫验证。本文不重跑该规模计算，亦不把更大的未经核查的网络记录写成已确认结果。任何有限验证的逻辑量词均限于其已覆盖区间。
+
+\entry{027}{有限验证与充分大定理的拼接}
+\topicclass{充分条件 · 阈值闭合}
+设整数 $B\ge4$ 已经有限验证，且无条件定理保证所有偶数 $N>B$ 均有素数表示，则 $G$ 成立。证明只是全集的二分。若理论仅对 $N>C>B$ 成立，则 $(B,C]$ 中尚未覆盖的偶数必须另行处理；一个不明确的“充分大”不足以宣称验证区间与理论区间相接。
+
+\chapter{条件路线、研究边界与逻辑审计}
+\entry{028}{广义黎曼猜想与额外谱假设}
+\topicclass{条件研究 · 文献登记}
+2026年11月13日公开的 Li--Liu 论文摘要 \cite{liliu2026} 声称在狄利克雷广义黎曼猜想以及两个额外谱假设之一成立时，可推出充分大偶数的二元表示，并控制素数位于中间区间。本文仅登记摘要内容，不将其作为已核验定理使用。特别地，假设形如 $A\land(B\lor C)$，即使 $A$ 已证，也还需要 $B$ 或 $C$。充分大结论还须进行专题\topicref{027} 的阈值闭合。
+
+\entry{029}{平均成功与逐点正性的区别}
+\topicclass{无条件结论 · 逻辑模型}
+令 $a(2n)=0$ 当 $n$ 是2的正整数幂，否则为1。则
+\[
+\frac1X\sum_{2\le n\le X}a(2n)\longrightarrow1,
+\]
+因为零值至多 $\log_2 X$ 个，但仍有无穷多个零值。这说明平均值趋近1不足以推出逐点非零。此模型不是素数表示数；它仅检验从均值到全称命题的推理是否合法。
+
+\entry{030}{二元猜想的完整证明验收条件}
+\topicclass{等价判据 · 反例排除}
+$G$ 等价于存在有限整数 $B\ge4$，使所有 $4\le N\le B$ 的偶数有已证表示，且所有偶数 $N>B$ 有已证表示。正向任选 $B$；反向由专题\topicref{027}。形式上此判据只是量词分解，不能将未证的第二部分视为既成事实。全书的证明审查将分别记录渐近阈值、有限证书、条件依赖和逆向蕴涵。
+
+\backmatter
+\printbibliography[heading=bibintoc,title={参考文献}]
+\end{document}
