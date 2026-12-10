@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Frey曲线：精确2极小化及部分Tate分支；不是通用Tate算法。"""
+from math import gcd, prod
+from itertools import product
+from collections import Counter
+import json
+
+def vp(n,p):
+    if not n: return float('inf')
+    n=abs(n); e=0
+    while n%p==0: n//=p; e+=1
+    return e
+
+def inv(A):
+    a,b,c,d,e=A
+    b2=a*a+4*b; b4=a*c+2*d; b6=c*c+4*e
+    b8=a*a*e+4*b*e-a*c*d+b*c*c-d*d
+    c4=b2*b2-24*b4; c6=-b2**3+36*b2*b4-216*b6
+    D=-b2*b2*b8-8*b4**3-27*b6*b6+9*b2*b4*b6
+    assert c4**3-c6*c6==1728*D
+    return c4,c6,D,b2,b6,b8
+
+def change(A,u,r,s,t):
+    a,b,c,d,e=A
+    B=(a+2*s,b-s*a+3*r-s*s,c+r*a+2*t,d-s*c+2*r*b-(t+r*s)*a+3*r*r-2*s*t,e+r*d+r*r*b+r**3-t*c-r*t*a-t*t)
+    div=[u**j for j in (1,2,3,4,6)]
+    if any(n%k for n,k in zip(B,div)): return None
+    C=tuple(n//k for n,k in zip(B,div))
+    I,J=inv(A),inv(C)
+    assert I[:3]==tuple(j*u**k for j,k in zip(J[:3],(4,6,12)))
+    return C
+
+def minimal2(A):
+    assert vp(inv(A)[0],2)==4
+    for r,s,t in product(range(4),range(2),range(8)):
+        B=change(A,2,r,s,t)
+        if B is not None:
+            assert vp(inv(B)[0],2)==0
+            return B,True
+    return A,False
+
+def early_tate(A,p):
+    c4,c6,D,b2,b6,b8=inv(A); n=vp(D,p)
+    if n==0: return ('I0',0,1)
+    if vp(c4,p)==0:
+        # 计算节点切锥在剩余域中的两个斜率。
+        a,b,c,d,e=A
+        pts=[(x,y) for x in range(p) for y in range(p) if (y*y+a*x*y+c*y-x**3-b*x*x-d*x-e)%p==0 and (a*y-3*x*x-2*b*x-d)%p==0 and (2*y+a*x+c)%p==0]
+        assert len(pts)==1
+        x,y=pts[0]
+        roots=sum((z*z+a*z-(3*x+b))%p==0 for z in range(p))
+        assert roots in (0,2)
+        return (f'I{n}',1,n if roots==2 else gcd(2,n))
+    # 将唯一奇点移到原点；仅实现早期加性分支II、III、IV。
+    a,b,c,d,e=A
+    pts=[(x,y) for x in range(p) for y in range(p) if (y*y+a*x*y+c*y-x**3-b*x*x-d*x-e)%p==0 and (a*y-3*x*x-2*b*x-d)%p==0 and (2*y+a*x+c)%p==0]
+    assert len(pts)==1
+    x,y=pts[0]; B=change(A,1,x,0,y); a,b,c,d,e=B
+    _,_,_,_,b6,b8=inv(B)
+    assert c%p==d%p==e%p==0
+    if vp(e,p)<2:return ('II',n,1)
+    if vp(b8,p)<3:return ('III',n-1,2)
+    if vp(b6,p)<3:
+        roots=sum((z*z+(c//p)*z-e//(p*p))%p==0 for z in range(p))
+        return ('IV',n-2,3 if roots==2 else 1)
+    return None
+
+def factors(n):
+    p=2
+    while p*p<=n:
+        if n%p==0:
+            yield p
+            while n%p==0:n//=p
+        p+=1
+    if n>1:yield n
+
+def compute(a,b):
+    c=a+b; assert gcd(a,b)==1 and a*b*c!=0
+    A=(0,b-a,0,-a*b,0); c4,c6,D,*_=inv(A)
+    B,scaled=minimal2(A); I=inv(B); d=I[2]
+    local={p:early_tate(B,p) for p in sorted(set(factors(abs(d)))|{2})}
+    N=None if None in local.values() else prod(p**v[1] for p,v in local.items())
+    return dict(a=a,b=b,c=c,model=B,scaled=scaled,c4=I[0],c6=I[1],D=d,local=local,N=N)
+
+if __name__=='__main__':
+    count=Counter()
+    for c in range(2,81):
+        for a in range(1,c):
+            b=c-a
+            if gcd(a,b)!=1:continue
+            row=compute(a,b); count['curves']+=1; count['scaled']+=row['scaled']; count['full_conductor']+=row['N'] is not None
+            count['p2_'+(row['local'][2][0] if row['local'][2] else 'unresolved')]+=1
+            count['odd_local']+=len(row['local'])-1
+    print(json.dumps(dict(count),ensure_ascii=False))
+    for a,b in [(1,1),(1,2),(1,3),(1,8),(3,16),(3,32),(-1,32)]:print(json.dumps(compute(a,b)))
