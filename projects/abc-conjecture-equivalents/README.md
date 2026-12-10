@@ -329,3 +329,14 @@ bash build.sh --compile-only
 上一轮第024专题新增高度常数传递已代数复查：将高度加法性单边上界与截断高度上界、N-h_D'上界相加，再取delta=1/(2t)即可；结论仍依赖所列四个可计算常数及有限例外点处理，不冒称给出全部有效算法。主稿未修改；远端回读确认主稿、书目、模板、便携源码一致，保留100专题、112辅助结论、60项参考文献。工作流48543351231状态completed/failure；当前全书PDF及完整数学审计均未完成，不标记出版定稿。
 
 提交：[终稿日志审计](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/6390af223a911429d38d8cc910eea30f49230897)、[构建入口强化](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/f73ec5330cb49b2aace53ef972709451a26cec72)。
+
+
+## 出版级综合验收第8批：Frey曲线2处极小化的闭式充要判据
+
+主稿039专题将原64种整变换枚举化简为三个互斥同余条件：b偶时16|b且a≡−1(mod 4)；a偶时16|a且b≡1(mod 4)；c偶时16|c且a≡1(mod 4)。用判别式赋值及五项系数整性证明第一种充要性，再通过交换非零根及整平移推导其余情形。获得精确极小判别式及c4公式；尺度2可行时确定2处良好或乘法约化及全局导子。尺度不可行时仍需完整Tate算法。此为无条件局部论证，不依赖ABC或Szpiro。
+
+独立JavaScript及隔离Python整数实现对照全部模64的3072类至少一个参数为奇数的余数组合（192类可缩放），以及区间[-128,128]内40170组非零且和非零的带符号互素有序参数（2614组可缩放），均无不一致；原正整数c≤80的1965组在JS中仍有127组可缩放。余数检查覆盖五条整性条件依赖的模数；有序参数并非互异同构类。已将闭式判据断言及3072类回归写入原Python脚本，未实际执行该脚本的全套测试。此前867组后续加性分支未解决，PARI未运行。
+
+远端回读主稿与便携正文一致，100专题、112辅助结论编号保持，180处专题引用及53处辅助引用目标存在；书目未修改。主稿213912个UTF-16代码单元、65822个Han脚本字符，非正文净字数。隔离环境git ls-remote仍无法解析github.com，完整联编未完成；上轮构建48543351231失败，本轮最新状态未取得。原始文献全文、全书PDF与独立专家复核仍待完成。
+
+提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/7624109a724d1a8400e28c49860d64818ae6c666)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/47ff9d007e19109c40b94d9b52ba8f7154368ef0)、[交叉断言](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/a082026c471587bd865dbc0c2a961795d2a8ae65)、[余数回归](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/8ce31ea4c8e89980ea78689e7bc3759f02a095df)。
