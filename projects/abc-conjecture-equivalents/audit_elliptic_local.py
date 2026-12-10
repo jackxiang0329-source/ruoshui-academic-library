@@ -30,6 +30,14 @@ def change(A,u,r,s,t):
     assert I[:3]==tuple(j*u**k for j,k in zip(J[:3],(4,6,12)))
     return C
 
+def scale2_criterion(a,b):
+    """带符号本原Frey参数的闭式2处极小化判据。"""
+    if b % 2 == 0:
+        return b % 16 == 0 and a % 4 == 3
+    if a % 2 == 0:
+        return a % 16 == 0 and b % 4 == 1
+    return (a+b) % 16 == 0 and a % 4 == 1
+
 def minimal2(A):
     assert vp(inv(A)[0],2)==4
     for r,s,t in product(range(4),range(2),range(8)):
@@ -78,6 +86,8 @@ def compute(a,b):
     c=a+b; assert gcd(a,b)==1 and a*b*c!=0
     A=(0,b-a,0,-a*b,0); c4,c6,D,*_=inv(A)
     B,scaled=minimal2(A); I=inv(B); d=I[2]
+    assert scaled == scale2_criterion(a,b)
+    assert d == D // (2**12 if scaled else 1)
     local={p:early_tate(B,p) for p in sorted(set(factors(abs(d)))|{2})}
     N=None if None in local.values() else prod(p**v[1] for p,v in local.items())
     return dict(a=a,b=b,c=c,model=B,scaled=scaled,c4=I[0],c6=I[1],D=d,local=local,N=N)
