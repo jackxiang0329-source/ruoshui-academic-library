@@ -15,8 +15,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Install symbolic regression dependency
+      - name: Install symbolic regression and PARI/GP dependencies
         run: |
+          sudo apt-get update
+          sudo apt-get install -y pari-gp
+          gp --version
           python3 -m venv "$RUNNER_TEMP/abc-audit-venv"
           "$RUNNER_TEMP/abc-audit-venv/bin/python" -m pip install sympy==1.14.0
           echo "$RUNNER_TEMP/abc-audit-venv/bin" >> "$GITHUB_PATH"
