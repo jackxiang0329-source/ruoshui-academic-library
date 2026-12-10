@@ -143,3 +143,7 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 ## 严格审校第七轮（构建诊断，未完成）
 
 [构建诊断记录](review-round-07.md) · [实际编译脚本](build.sh)。隔离环境实际通过4页组件样例的XeLaTeX/Biber编译；修复Fandol回退文件名、中文等宽族及书签间距警告，更新工作流诊断和字体依赖。此样例不是全书。新运行48502289256仍failure，两个任务无步骤、日志404、无产物；未得到完整ElegantBook PDF。可在具备仓库访问与TeX依赖的环境运行 `bash projects/abc-conjecture-equivalents/build.sh`。第七轮实际全书编译及逐页验收保持未完成，第八轮暂不标记通过。
+
+## 第七轮续审（全公式及书目实编译）
+
+[续审记录](review-round-07-continuation.md) · [独立组件测试脚本](audit_components.py) · [单文件离线入口](portable/abc-portable.tex)。945个不同公式（82行间、863行内）逐个实编译通过，19项完整书目Biber/XeLaTeX联编通过；校验值与远端源码一致。最小运行器探针48503996036同样失败且日志不可用，说明阻塞不限于TeX构建。单文件内嵌原版类、书目与100专题，已回读对比，尚未实际编译。完整ElegantBook及逐页PDF验收仍未完成。
