@@ -23,7 +23,7 @@ for kind, env in re.findall(r"\\(begin|end)\{([^}]+)\}", s):
 assert not stack
 bib = Path(__file__).with_name("references.bib").read_text(encoding="utf-8")
 keys = re.findall(r"^@\w+\{([^,]+),", bib, re.M)
-assert len(keys) == 51
+assert len(keys) == 54
 assert r"\addbibresource{references.bib}" in s
 assert r"\printbibliography" in s
 assert r"\begin{thebibliography}" not in s
@@ -507,3 +507,55 @@ for x in range(10):
                     assert c%Q**q==0
                     power_checks += 1
 print(f"局部赋值{valuation_checks}组、模数分解{modulus_checks}组、模数幂整除{power_checks}组")
+
+# 加权多项式评价矩阵：模1009满列秩足以推出对应整数矩阵的有理满列秩。
+def bounded_vectors(m,K):
+    if m==0:
+        yield ()
+    else:
+        for i in range(K+1):
+            for v in bounded_vectors(m-1,K-i):
+                yield (i,)+v
+rank_cases = ((2,2,(0,1)),(2,2,(-2,3)),(2,3,(0,1)),
+              (2,3,(4,-3)),(3,2,(0,1,2)),(3,2,(-3,4,-1)))
+prime = 1009
+for m,q,v in rank_cases:
+    D,K=(m+1)*q,(m+2)*q
+    mon=[(r,)+y for r in range(m+1) for y in bounded_vectors(m,D-1-q*r)]
+    pts=[]
+    for y in bounded_vectors(m,K):
+        vy=sum(a*b for a,b in zip(v,y))
+        pts.extend(((j-vy)//(m*q),)+y for j in range(K) if (j-vy)%(m*q)==0)
+    basis={}
+    for point in pts:
+        row=[]
+        for ex in mon:
+            value=1
+            for x,e in zip(point,ex):
+                value=value*pow(x,e,prime)%prime
+            row.append(value)
+        for k in range(len(row)):
+            if not row[k]:
+                continue
+            if k in basis:
+                c=row[k]
+                for j in range(k,len(row)):
+                    row[j]=(row[j]-c*basis[k][j])%prime
+            else:
+                inv=pow(row[k],prime-2,prime)
+                basis[k]=[x*inv%prime for x in row]
+                break
+        if len(basis)==len(mon):
+            break
+    assert len(basis)==len(mon)
+    print(f"加权评价矩阵 m={m}, q={q}, v={v}: {len(pts)}个格点，秩{len(mon)}")
+pair_checks=0
+for c in range(2,201):
+    for a in range(1,c):
+        b=c-a
+        if gcd(a,b)!=1:
+            continue
+        x,y,z=rad(a),rad(b),rad(c)
+        assert min(x*y,x*z,y*z)**3<=(x*y*z)**2
+        pair_checks+=1
+print(f"例外集根基数对比较：{pair_checks}组")
