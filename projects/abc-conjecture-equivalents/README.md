@@ -307,3 +307,14 @@ bash build.sh --compile-only
 正文、书目、便携源码已同步提交并远端回读逐字核对内嵌模板、书目及正文与三项Git blob标记。100专题、112辅助编号、60书目键不变，60键均有引用且无未知键；主稿211387个UTF-16代码单元、64905个Han脚本字符（不是正文净字数）。此次未完整执行Python审计或XeLaTeX/Biber，新版构建48541710401为completed/failure；未生成新PDF。尚有完整Tate/PARI计算、外部全文复审及独立专家复核待完成。
 
 提交：[主稿](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/7e16664d6e8c2a5f4d37bad6473f8d10dea6b0c0)、[书目](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/325ebf2840e2f806b66dc0ecae899b1c0d231187)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/477346e0dbf8563631e8835ef9d13afa07e09f23)。
+
+
+## 出版级综合验收第6批：几何原件核对、记号与有效性专项
+
+实际查看[Vojta综述](https://math.berkeley.edu/~vojta/cime/cime.pdf#page=107)正式第219–221页图像，核对带标记点Belyi定理31.1、命题31.2及式(31.2.1)–(31.2.5)中的对数典范除子、截断计数及不同指数比较。明确有界次数时的误差控制和强ABC假设，不将它当成整数ABC的无条件推广。实际复查[Luca原文](https://hrcak.srce.hr/file/7833#page=2)第270页图像的式(3)及命题1；Overholt原文仅取得出版社书目信息，vf2002/vf2007仅有出版社摘要，不把综述或转述视为原论文全文审查。
+
+主稿修订九处定点内容：记号表补最大素因子在单位上的约定、一次赋值部分和判别式归一化；统一素因子、平展术语，将数域专题中的15处误差符号epsilon统一为varepsilon（保留后文指数向量的epsilon）；更正024零标记除子与典范除子高度的区分，展开有效常数传递，明确所需的四个误差常数、Belyi映射及有限例外点的有效计算仍是额外算法输入；补充001、021、023、089的引用与边界。不是独立重证外部定理，也未宣称得到有效ABC。
+
+三份源码远端回读核对主稿、内嵌书目、模板及Git blob标记一致；100专题、112辅助结论、60书目键全部引用且无未知键；180处专题引用及52处辅助引用均有目标，88条方向见证重新通过JavaScript结构检查；主稿212585个UTF-16代码单元、65362个Han脚本字符（非正文净字数）。本轮未执行全套Python、PARI/GP或完整XeLaTeX/Biber联编，构建48542493794为completed/failure。仍无新版PDF；最终视觉校样和专家终审待完成。
+
+提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/b94e799d000c3c0b17dd1c24ff50a2296fed8655)、[书目](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/be412dd53d706e76eea013c558f436829179a634)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/51ba9931ed66364105b0f0b95b9ed3fe49722265)。
