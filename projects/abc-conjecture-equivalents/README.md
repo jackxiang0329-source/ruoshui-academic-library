@@ -318,3 +318,14 @@ bash build.sh --compile-only
 三份源码远端回读核对主稿、内嵌书目、模板及Git blob标记一致；100专题、112辅助结论、60书目键全部引用且无未知键；180处专题引用及52处辅助引用均有目标，88条方向见证重新通过JavaScript结构检查；主稿212585个UTF-16代码单元、65362个Han脚本字符（非正文净字数）。本轮未执行全套Python、PARI/GP或完整XeLaTeX/Biber联编，构建48542493794为completed/failure。仍无新版PDF；最终视觉校样和专家终审待完成。
 
 提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/b94e799d000c3c0b17dd1c24ff50a2296fed8655)、[书目](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/be412dd53d706e76eea013c558f436829179a634)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/51ba9931ed66364105b0f0b95b9ed3fe49722265)。
+
+
+## 出版级综合验收第7批：实际组件编译及终稿日志门禁
+
+远端上轮构建48542620961的compile与audit两项任务均failure、steps为空，产物总数0；两条任务日志接口均返回404 BlobNotFound，无法由此确定远端失败原因。隔离环境实际git ls-remote报无法解析github.com；有XeLaTeX（TeX Live 2025/dev Debian）、Biber 2.20、latexmk、Fandol字体，但无PARI/GP，未能将完整仓库主稿导入该编译环境。
+
+新增audit_tex_log.py：最终日志出现未定义引用、重复标签/目标、缺字、要求重新编译或Biber、严重错误、横向或纵向Overfull盒子时判失败；记录行号、点数及其他警告。实际运行latexmk -gg -xelatex -bibtex联编独立book类中文样本（含第024专题有效高度常数传递的两条公式、平展术语、交叉引用和一条样例书目）：生成3页PDF，最终日志0硬错误、0溢出、0其他警告；实际查看第1页渲染。第一次门禁误把latexmk的XDV输出当作未生成PDF，已修正为允许PDF或XDV日志记录，并由build.sh另行检查真实PDF非空。另实际编译带重复标签、缺失引用和刻意过宽盒子的反例，门禁拒绝（4条硬错误记录、1个130.15001pt溢出）。在正常日志上注入缺字、重复目标、Biber重跑、引用重跑、纵向溢出以及空日志6种反例，均被拒绝。远端脚本blob 259fd412d5d2d992042964d1b4070c5e77e88e28与本地实测完全一致。上述是独立组件、故障样例与日志检测测试，不是全书编译。门禁已接入build.sh，并清理上一轮PDF/XDV、书目及验收报告；尚未在全书环境实测。
+
+上一轮第024专题新增高度常数传递已代数复查：将高度加法性单边上界与截断高度上界、N-h_D'上界相加，再取delta=1/(2t)即可；结论仍依赖所列四个可计算常数及有限例外点处理，不冒称给出全部有效算法。主稿未修改；远端回读确认主稿、书目、模板、便携源码一致，保留100专题、112辅助结论、60项参考文献。工作流48543351231状态completed/failure；当前全书PDF及完整数学审计均未完成，不标记出版定稿。
+
+提交：[终稿日志审计](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/6390af223a911429d38d8cc910eea30f49230897)、[构建入口强化](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/f73ec5330cb49b2aace53ef972709451a26cec72)。
