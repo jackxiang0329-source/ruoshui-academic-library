@@ -306,3 +306,35 @@ for d in range(2, 6):
                 assert gcd(D[r], D[n]) == 1
                 coprime_checks += 1
 print(f"单临界轨道回归：强整除{rigid_checks}、反演{mobius_checks}、互素{coprime_checks}、增长{old_checks}组")
+
+# Fermat 提升：驯分歧指数的循环群计算、野分歧统一上界。
+tame_count = wild_count = 0
+for n in range(2, 31):
+    for s in range(-15, 16):
+        for t in range(-15, 16):
+            reached, pending = {0}, [0]
+            while pending:
+                x = pending.pop()
+                for v in (s, t):
+                    y = (x+v) % n
+                    if y not in reached:
+                        reached.add(y)
+                        pending.append(y)
+            assert len(reached) == n//gcd(gcd(n,s),t)
+            tame_count += 1
+    for p in range(2,n+1):
+        if n%p or any(p%q==0 for q in range(2,p)):
+            continue
+        k, power = 0, 1
+        while power*p <= n*n:
+            power *= p
+            k += 1
+        for e in range(1,n*n+1):
+            v, m = 0, e
+            while m%p == 0:
+                m //= p
+                v += 1
+            for e0 in range(1,9):
+                assert e-1+e*e0*v <= e*e0*(1+k)
+                wild_count += 1
+print(f"Fermat提升有限回归：循环群{tame_count}组、不同指数上界{wild_count}组")
