@@ -227,3 +227,19 @@ for x in range(-40,41):
             assert abs(L) <= 2*max(abs(x),abs(y))*max(abs(u),abs(v))
             geometry_count += 1
 print(f"射影坐标和固定约分有限回归：{geometry_count}组")
+
+# 第三专项：平移结果式与固定因子有限回归。
+shift_checks = fixed_checks = 0
+for j in range(1,21):
+    J = j*j*(j*j+4)
+    for n in range(-100,101):
+        assert J % gcd(n*n+1,(n+j)**2+1) == 0
+        shift_checks += 1
+for a in range(-3,4):
+    for b in range(-3,4):
+        for c in range(1,4):
+            B = gcd(gcd(a,a+b+c),a+2*b+4*c)
+            for n in range(-40,41):
+                assert (a+b*n+c*n*n) % B == 0
+                fixed_checks += 1
+print(f"多项式平移结果式与固定因子：{shift_checks}、{fixed_checks}组")
