@@ -92,7 +92,21 @@ def compute(a,b):
     N=None if None in local.values() else prod(p**v[1] for p,v in local.items())
     return dict(a=a,b=b,c=c,model=B,scaled=scaled,c4=I[0],c6=I[1],D=d,local=local,N=N)
 
+def audit_scale_residues():
+    # 五条系数整性只依赖a,b模64；至少一个为奇数即可检查2处判别。
+    count=scaled=0
+    for a,b in product(range(64),repeat=2):
+        if a%2==b%2==0:
+            continue
+        _, actual=minimal2((0,b-a,0,-a*b,0))
+        assert actual == scale2_criterion(a,b), (a,b)
+        count+=1
+        scaled+=actual
+    assert (count,scaled)==(3072,192)
+    return {"residue_classes":count,"scaled_classes":scaled}
+
 if __name__=='__main__':
+    print(json.dumps(audit_scale_residues()))
     count=Counter()
     for c in range(2,81):
         for a in range(1,c):
