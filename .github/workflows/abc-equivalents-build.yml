@@ -14,24 +14,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 projects/abc-conjecture-equivalents/audit.py
-      - run: python3 projects/abc-conjecture-equivalents/audit_dependencies.py
+      - name: Run source and dependency audits
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p projects/abc-conjecture-equivalents/build-diagnostics
+          (
+            python3 projects/abc-conjecture-equivalents/audit.py &&
+            python3 projects/abc-conjecture-equivalents/audit_dependencies.py
+          ) 2>&1 | tee projects/abc-conjecture-equivalents/build-diagnostics/audit.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: abc-audit-diagnostics
+          path: projects/abc-conjecture-equivalents/build-diagnostics/audit.log
+          if-no-files-found: warn
   compile:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Install XeLaTeX and fonts
+      - name: Install XeLaTeX, Biber and required fonts
+        shell: bash
         run: |
-          sudo apt-get update
-          sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-bibtex-extra biber latexmk fonts-noto-cjk poppler-utils
-      - name: Build PDF
-        working-directory: projects/abc-conjecture-equivalents
-        run: |
-          test -f ../../templates/elegantbook/elegantbook.cls
-          TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
-          pdfinfo main.pdf
-          pdffonts main.pdf
+          set -o pipefail
+          mkdir -p projects/abc-conjecture-equivalents/build-diagnostics
+          (
+            set -e
+            sudo apt-get update
+            sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-pictures texlive-bibtex-extra biber latexmk fonts-noto-cjk fonts-liberation poppler-utils
+          ) 2>&1 | tee projects/abc-conjecture-equivalents/build-diagnostics/install.log
+      - name: Compile and inspect the actual PDF
+        shell: bash
+        run: bash projects/abc-conjecture-equivalents/build.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -40,4 +55,5 @@ jobs:
             projects/abc-conjecture-equivalents/main.pdf
             projects/abc-conjecture-equivalents/main.log
             projects/abc-conjecture-equivalents/main.blg
+            projects/abc-conjecture-equivalents/build-diagnostics/
           if-no-files-found: warn
