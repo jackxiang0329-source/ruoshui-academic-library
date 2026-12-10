@@ -4,7 +4,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 export TEXINPUTS=".:../../templates/elegantbook//:${TEXINPUTS:-}"
 test -s ../../templates/elegantbook/elegantbook.cls
 python3 audit.py
-latexmk -gg -xelatex -bibtex -interaction=nonstopmode -halt-on-error -file-line-error -recorder main.tex
+latexmk -gg -xelatex -interaction=nonstopmode -halt-on-error -file-line-error -recorder main.tex
 test -s main.pdf
 test -s main.bbl
 test -s main.blg
