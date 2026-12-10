@@ -77,8 +77,12 @@ def validate(expected, rows, reference=compute):
             if previous is None:
                 local_resolved += 1
             else:
-                require((name, f, tam) == previous, f"{a,b,p} 局部约化不一致：{previous} vs {(name,f,tam)}")
-                local_known += 1
+                require((name, f) == previous[:2], f"{a,b,p} 局部类型或导子不一致")
+                if previous[2] is None:
+                    local_resolved += 1
+                else:
+                    require(tam == previous[2], f"{a,b,p} Tamagawa数不一致")
+                    local_known += 1
             seen[p] = (name, f, tam)
         require(set(seen) == set(factors(abs(disc))) | {2}, f"{a,b} 素数覆盖不完整")
         require(n == prod(p**v[1] for p,v in seen.items()), f"{a,b} 全局导子与局部乘积不符")
