@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % 单文件离线构建入口；请置于空目录，执行 latexmk -xelatex abc-portable.tex。
 % 内嵌原始仓库模板及书目；不得在已有同名文件的目录编译。
-% 来源 blob: main=457f42f0c22e59d47f951bc825635a0dfe2326c9; bib=6a9bb799a8e26fff46e424c6b2a8411c5b4237ec; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
+% 来源 blob: main=a86d719df79586817c115f45301a6e492080288a; bib=56529df70918b0c0ec4c76ccb758a305174a2436; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
 \begin{filecontents*}{elegantbook.cls}
 % -----------------------------------------------------------------------------
 % Start of file `elegantbook.cls'.
@@ -1931,6 +1931,28 @@
   series = {London Mathematical Society Lecture Note Series},
   number = {96}
 }
+
+@article{deweger1987,
+ author={de Weger, B. M. M.},
+ title={Solving exponential diophantine equations using lattice basis reduction algorithms},
+ journaltitle={Journal of Number Theory},
+ year={1987}, volume={26}, number={3}, pages={325--367},
+ url={https://www.sciencedirect.com/science/article/pii/0022314X87900886}
+}
+@article{granvilletucker2002,
+ author={Granville, A. and Tucker, T. J.},
+ title={It's as easy as abc},
+ journaltitle={Notices of the American Mathematical Society},
+ year={2002}, volume={49}, pages={1224--1231},
+ url={https://intra.dms.umontreal.ca/~andrew/2002.php}
+}
+@article{vflower2000,
+ author={van Frankenhuysen, M.},
+ title={A lower bound in the abc conjecture},
+ journaltitle={Journal of Number Theory},
+ year={2000}, volume={82}, number={1}, pages={91--95},
+ doi={10.1006/jnth.1999.2484}
+}
 \end{filecontents*}
 \documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=onecol,11pt,openany,oneside]{elegantbook}
 % Debian/Ubuntu 的 Noto TTC 明确选择简体中文面，避免默认 JP 面。
@@ -2011,6 +2033,17 @@
 \newcommand{\topicclass}[1]{\par\noindent{\small\sffamily\color{ABCMuted}\ABCClassSplit#1 · \relax}\par\nobreak\smallskip}
 \newcommand{\forward}{\par\smallskip\noindent\textbf{\color{ABCAccent}正向证明}\quad}
 \newcommand{\backward}{\par\smallskip\noindent\textbf{\color{ABCAccent}反向证明}\quad}
+% 独立的章内辅助结论编号，不改变专题编号。
+\newcounter{abcaux}[chapter]
+\renewcommand{\theabcaux}{\arabic{chapter}.\arabic{abcaux}}
+\providecommand{\theHabcaux}{}
+\renewcommand{\theHabcaux}{\theHchapter.\arabic{abcaux}}
+\newcommand{\abcauxhead}[3]{\par\addvspace{.85em}\refstepcounter{abcaux}%
+  \noindent\label{aux:#2}{\sffamily\bfseries\color{ABCAccent}#1~\theabcaux}\enspace
+  {\bfseries #3}\par\nobreak\smallskip}
+\newcommand{\abclemma}[2]{\abcauxhead{引理}{#1}{#2}}
+\newcommand{\abctheorem}[2]{\abcauxhead{定理}{#1}{#2}}
+\newcommand{\abcauxref}[1]{\hyperref[aux:#1]{\ref*{aux:#1}}}
 \begin{document}
 \hypersetup{pageanchor=false}
 \begin{titlepage}
@@ -2088,6 +2121,13 @@ $\ll,\,\gg,\,O(\cdot)$ & 一致常数意义下的上界、下界和误差估计�
 
 以标准三元组、根基与高度为基础，先建立一致幂上界、有限例外及其渐近归一化。
 
+\paragraph{研究史与证明路线。}
+Stothers 于1981年研究多项式恒等式，Mason 于1984年出版函数域丢番图方程专著（\cite{stothers1981,mason1984}）。这些研究为不同零点数控制次数的函数域理论提供背景。Oesterlé 在1988年 Bourbaki 报告 \cite{oesterle} 第169页明确记载猜想源于1985年与 Masser 的讨论，并列为猜想3、式(14?)；同页定理2给出多项式对照。原文采用非零互素整数零和形式，本书以符号归一化换成正整数加法。第169--170页还讨论修正 Szpiro 的全体曲线和半稳定曲线版本。问号是原文猜想公式编号的一部分，并非未确定的引用位置。
+
+1987年 de Weger \cite{deweger1987} 利用格基约化研究固定有限素数支集的指数丢番图方程。固定支集的数值搜索与对所有支集的一致猜想应当区分。1999年 Ellenberg 作者稿 \cite{ellenberg} 第1页以对数超额函数表述猜想，第2页定理3建立固定模数整除限制的归约。Granville 与 Tucker 的2002年综述 \cite{granvilletucker2002} 从多种经典丢番图问题介绍 ABC 的背景。另一方面，van Frankenhuysen \cite{vflower2000} 专门研究猜想的极端下界问题。有限搜索、统一上界和极端下界各自回答不同问题，不能相互替代。
+
+本书先组织初等整数归约，再进入几何、椭圆曲线及动力系统；研究史中的条件结果均按其实际前提使用，不将逻辑等价关系理解为猜想本身已得到证明。
+
 \entry{001}{一致幂上界（基准命题）}
 \topicclass{基准猜想 · 基本高度}
 对每个 $\varepsilon>0$，存在 $K_\varepsilon\ge1$，使
@@ -2104,7 +2144,7 @@ c\le K_\varepsilon R^{1+\varepsilon}.
 \]
 因而两者的差正是重复素因子贡献的总量。根基具有三个初等性质：$\rad(n^k)=\rad(n)$（$k\ge1$）；$\rad(mn)\le\rad(m)\rad(n)$；若 $\gcd(m,n)=1$，最后一个不等式取等号。
 
-\paragraph{辅助引理：标准三元组的互素性。}
+\abclemma{primitive}{标准三元组的互素性与根基乘积。}
 由 $c=a+b$ 得 $\gcd(a,c)=\gcd(a,b)=\gcd(b,c)$。所以在加法方程中，任意一对互素即可保证三数两两互素。因此 $R=\rad(a)\rad(b)\rad(c)$，且 $2\le R\le abc$。这一等式在后面的幂变换、Frey 曲线及局部赋值计算中反复使用；它不能推广至任意三个仅有共同公因子1的整数。
 
 \paragraph{典型算例。}
@@ -2116,7 +2156,7 @@ c\le K_\varepsilon R^{1+\varepsilon}.
 \entry{002}{有限例外判据}
 \topicclass{等价判据 · 基本高度}
 对每个 $\varepsilon>0$，仅有有限多个标准三元组满足 $c>R^{1+\varepsilon}$。
-\paragraph{预备引理：有限高度层。}
+\abclemma{height-count}{有限高度层及精确计数。}
 对实数 $T\ge2$，满足 $c\le T$ 的标准三元组个数不超过
 \[
 \sum_{j=2}^{\lfloor T\rfloor}(j-1)
@@ -2135,7 +2175,7 @@ R^{1+\varepsilon}<c\le K R^{1+\varepsilon/2},
 c\le K(K^{2/\varepsilon})^{1+\varepsilon/2}
 =K^{2+2/\varepsilon}.
 \]
-有限高度引理随即保证例外集合有限。这里将误差减半是必要的论证环节：直接使用同一个 $\varepsilon$ 只能得到比值有界，并不能自动得到超过1的例外只有有限个。
+引理~\abcauxref{height-count} 随即保证例外集合有限。这里将误差减半是必要的论证环节：直接使用同一个 $\varepsilon$ 只能得到比值有界，并不能自动得到超过1的例外只有有限个。
 
 \backward 
 将例外集合记作 $\mathcal E_\varepsilon$，令
@@ -2148,13 +2188,28 @@ K_\varepsilon=\max\bigl(\{1\}\cup
 \paragraph{算例与适用范围。}
 对 $(1,8,9)$，在 $\varepsilon=1/10$ 时有 $9>6^{11/10}$，可用整数比较 $9^{10}>6^{11}$ 验证。这表明例外集合允许非空。有限例外判据不声称存在一个与误差参数无关的固定有限例外集合。
 
+\abctheorem{height-asymptotic}{本原加法三元组的高度计数渐近。}
+记 $N(X)$ 为 $c\le X$ 的有序标准三元组数，则无条件地
+\[
+N(X)=\frac{3}{\pi^2}X^2+O(X\log X).
+\]
+\begin{proof}
+由 Möbius 函数的恒等式 $\sum_{d\mid n}\mu(d)=\mathbf 1_{n=1}$，有 $\varphi(c)=c\sum_{d\mid c}\mu(d)/d$。记 $J_d=\lfloor X/d\rfloor$，交换有限求和得
+\[
+\sum_{c\le X}\varphi(c)
+=\frac12\sum_{d\le X}\mu(d)J_d(J_d+1).
+\]
+由于 $J_d(J_d+1)=(X/d)^2+O(X/d)$，误差为 $O(X\log X)$。绝对收敛的 Euler 乘积给出 $\sum_{d\ge1}\mu(d)/d^2=1/\zeta(2)=6/\pi^2$；其 $d>X$ 的尾和为 $O(1/X)$。故去掉 $c=1$ 的贡献1即得所述公式。
+\end{proof}
+无序三元组的计数为 $(N(X)+1)/2$（$X\ge2$），因为仅 $(1,1,2)$ 在交换两加数时不变。这个渐近式解释了后文非负级数中二次计数增长的来源。
+
 \entry{003}{根基下界判据}
 \topicclass{等价判据 · 基本高度}
 对每个 $0<\eta<1$，存在 $C_\eta>0$，使 $R\ge C_\eta c^{1-\eta}$。
 \forward 取 $\varepsilon=\eta/(1-\eta)$ 并将基准式取 $1/(1+\varepsilon)$ 次幂。
 \backward 对给定 $\varepsilon>0$，取 $\eta=\varepsilon/(1+\varepsilon)$，移项得 $c\le C_\eta^{-(1+\varepsilon)}R^{1+\varepsilon}$，若常数小于1可增至1。
 
-\paragraph{预备事实：正指数的不等式变换。}
+\abclemma{power-invert}{正指数不等式的可逆变换。}
 若 $X,Y,C>0$ 且 $X\le CY^\alpha$，其中 $\alpha>0$，则取正的 $1/\alpha$ 次幂保持不等式方向，得到 $Y\ge C^{-1/\alpha}X^{1/\alpha}$。反向也完全等价。因此本条的主要问题不是不等式技巧，而是两套误差参数的准确对应。
 
 \paragraph{误差参数的双射。}
@@ -2180,7 +2235,7 @@ g(\eta)=\frac{\eta}{1-\eta}.
 \[
 \lim_{T\to\infty}\sup_{c\ge T}q(a,b,c)=1.
 \]
-\paragraph{预备知识：尾部上确界。}
+\abclemma{tail-sup}{尾部上确界的单调性。}
 令 $\mathcal T$ 为标准三元组集合，并定义
 \[
 Q(T)=\sup\{q(a,b,c):(a,b,c)\in\mathcal T,\ c\ge T\}.
@@ -2205,6 +2260,25 @@ c>R^{1+\varepsilon}.
 
 \paragraph{数值说明。}
 $(1,8,9)$ 的品质为 $\log9/\log6$，约为 $1.2263$。$(1,80,81)$ 的品质为 $\log81/\log30$，约为 $1.2920$。有限的高品质算例不与猜想矛盾；猜想只限制固定正超额以上的三元组数量。
+
+\abctheorem{quality-inf}{品质下极限的无条件精确值。}
+与上极限1的猜想性断言不同，无条件地有
+\[
+\lim_{T\to\infty}\inf_{c\ge T}q(a,b,c)=\frac13.
+\]
+\begin{proof}
+由 $ab\le c^2/4$ 及 $R\le abc$，得 $R\le c^3/4$，所以 $q>1/3$。考虑三元组 $(n,n+1,2n+1)$，它们两两互素。对 $p=2$，模4排除 $n=0,3$；对奇素数 $p$，三个线性同余 $p^2\mid n,n+1,2n+1$ 分别给出一个不同的模 $p^2$ 剩余类。中国剩余定理表明，只排除 $p\le Y$ 的平方因子时，允许的 $n$ 具有密度
+\[
+D_Y=\frac12\prod_{2<p\le Y}(1-3/p^2).
+\]
+由于 $\sum_p p^{-2}<\infty$，此乘积趋于正数 $D$。为控制筛尾，若 $1\le n\le X$ 且某项被 $p^2$ 整除，则 $p\le\sqrt{2X+1}$；每个相关剩余类最多贡献 $X/p^2+1$ 个整数。故 $p>Y$ 的筛尾至多
+\[
+3X\sum_{j>Y}j^{-2}+3\sqrt{2X+1}
+=O(X/Y+\sqrt X).
+\]
+先令 $X\to\infty$，再令 $Y\to\infty$，知三个数同时平方自由的整数 $n$ 具有正密度 $D$。对无界的这些 $n$，有 $R=n(n+1)(2n+1)$，故 $\log R/\log(2n+1)\to3$，即 $q\to1/3$。
+\end{proof}
+此处线性型筛尾与高次多项式平方自由值的困难大素数筛尾不同，完全不依赖 ABC 或 Granville 的条件定理。
 
 \entry{005}{对数高度与根基}
 \topicclass{等价判据 · 基本高度}
@@ -2233,6 +2307,28 @@ F_\varepsilon(a,b,c)=H-(1+\varepsilon)r.
 \paragraph{例子及几何意义。}
 对 $(1,8,9)$，$H=2\log3$、$r=\log2+\log3$。在 $\varepsilon=1/10$ 时，超额为 $(9\log3-11\log2)/10>0$。当三元组用有理点 $a/c$ 表示时，$H$ 变成射影直线上的对数高度，$r$ 变成与三个标记点有关的截断计数。这一转化是后面算术几何推广的出发点。
 
+\abctheorem{optimal-envelope}{最优对数常数的凸性与取到性。}
+假设 ABC 成立，定义
+\[
+B_*(t)=\sup_{(a,b,c)}(H-(1+t)r),\quad
+B(t)=\max(0,B_*(t))\quad(t>0).
+\]
+则 $B_*$ 与 $B$ 有限、单调不增、凸且连续；每个 $B_*(t)$ 由某个标准三元组取得，并且 $\lim_{t\downarrow0}B_*(t)=+\infty$。
+\begin{proof}
+各三元组对应的 $H-r-tr$ 是斜率为 $-r<0$ 的仿射函数。其上确界单调不增，且由逐项比较，
+\[
+B_*(\theta t+(1-\theta)u)
+\le\theta B_*(t)+(1-\theta)B_*(u)
+\quad(0\le\theta\le1).
+\]
+有限凸函数在开区间内部连续：固定区间 $a<t_0<b$，用连接 $a,t_0,b$ 的弦斜率控制 $t_0$ 附近的差商即可。取与常数0的最大值保持凸性、单调性和连续性。
+
+固定 $t>0$，由更小参数 $t/2$ 得 $H-(1+t)r\le B_*(t/2)-(t/2)r$。当 $r$ 充分大时，此式严格小于 $(1,1,2)$ 给出的 $-t\log2$。因此只需考虑有界 $R$；由 ABC 的较小参数界，$c$ 也有界，依引理~\abcauxref{height-count} 候选集合有限非空，故最大值取得。
+
+最后，\topicref{094} 的无条件反例使 $H-r$ 无界。任给 $L>0$，固定一组满足 $H-r>2L$ 的三元组，再取 $0<t<L/r$，便有 $H-(1+t)r>L$，即得极限。
+\end{proof}
+$e^{B(t)}$ 是要求常数至少为1时的最小允许常数。连续性与有限候选集不自动提供可计算的连续模或候选高度界，因此本定理不蕴含有效 ABC。
+
 \entry{010}{根基预算下的极值函数}
 \topicclass{等价判据 · 基本高度}
 对 $X\ge2$ 定义扩展实数
@@ -2260,6 +2356,24 @@ K'=\max\{K,M(X_0)/2^{1+\varepsilon},1\}.
 
 \paragraph{算例与边界。}
 本原加法方程必有偶数项，而只有素数2作为支撑时，两个奇数项必均为1。$2\le X<6$ 的预算允许 $(1,1,2)$ 且无其他三元组，因为任何额外奇素数都会使根基至少为6，而仅有2的支撑时上述奇偶性论证适用。因此 $M(X)=2$。当 $X\ge6$ 时，$(1,8,9)$ 给出 $M(X)\ge9$。这些具体下界不等同于对 $M$ 的全局增长估计。根基预算也不同于限制最大素因子的光滑数预算，后者的相关问题见 \cite{lagarias2011}。
+
+\abclemma{budget-lower}{根基预算的无条件线性下界。}
+对 $X\ge4$，有 $M(X)>X/4$。
+\begin{proof}
+令 $n=\lfloor\log_2(X/2)\rfloor\ge1$，取 $(1,2^n-1,2^n)$，其根基小于 $2^{n+1}\le X$，且 $2^n>X/4$。故所述下界成立。
+\end{proof}
+$M(X)$ 对每个有限预算无条件有限，可由 \topicref{095} 的历史指数型上界推出。结合预算判据，ABC 等价于
+\[
+\lim_{X\to\infty}\frac{\log M(X)}{\log X}=1.
+\]
+正向任取正误差控制上极限，线性下界控制下极限；反向由极限得到充分大的 $X$ 上 $M(X)\le X^{1+\varepsilon}$，有界预算再吸收入常数。
+
+对固定 $\beta>0$，另有精确恒等式
+\[
+\sup_{X\ge2}\frac{M(X)}{X^\beta}
+=\sup_{(a,b,c)}\frac{c}{R^\beta}.
+\]
+左侧对任意三元组取 $X=R$ 即得大于等于方向。若右侧为有限值 $S$，则 $R\le X$ 时 $c\le SR^\beta\le SX^\beta$，故另一方向成立；若右侧无穷，第一方向已给出相等。预算集合总含 $(1,1,2)$。
 
 \entry{012}{最大加数控制}
 \topicclass{等价判据 · 基本高度}
@@ -2294,6 +2408,9 @@ c\le K_\delta R^{1+\delta},
 
 \paragraph{具体选取。}
 当 $\varepsilon=7/100$ 时，可选 $j=15$，因为 $1/15<7/100$。这时可以使用 $K_{15}$，而不需要估计 $K_{14}$ 或计算参数恰为 $7/100$ 的最优常数。离散化简化了参数登记，却没有把无限猜想转化为有限验证；更不能令 $j\to\infty$ 后未经论证地取一个统一常数。
+
+\paragraph{抽象量词的反例。}
+固定 $\delta_0>0$，对抽象正数序列 $R_n=n,C_n=n^{1+\delta_0}$（$n\ge2$），每个 $\delta\ge\delta_0$ 都有 $C_n\le R_n^{1+\delta}$，但对 $0<\delta<\delta_0$ 比值 $C_n/R_n^{1+\delta}=n^{\delta_0-\delta}$ 无界。它不是 ABC 三元组的反例，只说明参数单调性不足以从远离0的参数集推出完整量词；任何更强的推导均需利用额外算术结构。
 
 \chapter{初等归约与受限三元组}
 带符号方程、有理坐标及幂映射为后续归约提供工具。各受限判据的反向证明均明确构造标准三元组，而不是预设完整猜想。
@@ -2376,7 +2493,7 @@ N(u)=\log\rad(mn(m-n))
 固定任意整数 $k\ge2$。仅要求\topicref{001}对 $c$ 为完全 $k$ 次幂的标准三元组成立，即等价于完整猜想。
 \forward 对完整猜想取完全幂和项的子集即得。
 \backward 下列幂变换给出所需归约。
-\paragraph{辅助引理：幂变换与误差传递。}
+\abclemma{power-map}{完全幂变换的本原性与根基损失。}
 固定整数 $k\ge2$。对标准三元组作变换
 \[
 (A,B,C)=(c^k-b^k,b^k,c^k).
@@ -2410,6 +2527,34 @@ d_\delta=\frac{k}{k+(k-1)\varepsilon}>0.
 \paragraph{算例。}
 由 $(a,b,c)=(1,8,9)$，取 $k=2$ 得 $(A,B,C)=(17,64,81)$。它仍本原，$C=9^2$，实际根基为 $2\cdot3\cdot17=102$，而通用估计给出 $2Rc=108$。若目标误差为 $1/10$，则变换后只需使用 $\delta=1/21$，因为 $(1+1/21)/(1-1/21)=11/10$。
 
+\abctheorem{transfer}{高度与根基的临界指数传递。}
+设无条件变换把原标准三元组送到目标受限三元组，其高度和根基记为 $C',R'$。对所有充分大原高度，假设存在固定实数 $u>0,v\ge0$ 及正常数 $A,B$，使
+\[
+C'\ge A c^{u+v},\qquad R'\le B R^u c^v.
+\]
+若目标族对每个正误差 $\delta$ 满足 $C'\le K'_\delta(R')^{1+\delta}$，则完整 ABC 成立。
+\begin{proof}
+代入得
+\[
+c^{u-v\delta}\le A^{-1}K'_\delta B^{1+\delta}R^{u(1+\delta)}.
+\]
+给定目标 $\varepsilon>0$，取
+\[
+\delta=\frac{u\varepsilon}{u+v(1+\varepsilon)}.
+\]
+此时 $u-v\delta=u(u+v)/(u+v(1+\varepsilon))>0$，且 $u(1+\delta)/(u-v\delta)=1+\varepsilon$。两端取 $1/(u-v\delta)$ 次幂，恢复目标不等式。未覆盖的有限高度层由统一常数吸收。证明不假定原三元组满足 ABC。
+\end{proof}
+
+\paragraph{变换的复合规律。}
+若依次作参数 $(u_1,v_1)$、$(u_2,v_2)$ 的变换，且中间高度除下界外另有 $C_1\ll c^{u_1+v_1}$，则
+\[
+\begin{aligned}
+C_2&\gg c^{(u_1+v_1)(u_2+v_2)},\\
+R_2&\ll R^{u_1u_2}c^{v_1u_2+(u_1+v_1)v_2}.
+\end{aligned}
+\]
+两个根基指数之和为 $(u_1+v_1)(u_2+v_2)$，故复合仍属于临界传递型。中间高度上界是必要的，只有下界不能代入根基的正幂上界。完全幂变换的参数为 $(1,k-1)$，多次复合的有效高度指数为各幂次之积。
+
 \entry{014}{排除小加数的限制}
 \topicclass{等价判据 · 幂变换}
 固定整数 $L\ge1$。仅要求\topicref{001}对 $\min(a,b)\ge L$ 的三元组成立，即等价于完整猜想。
@@ -2422,7 +2567,7 @@ d_\delta=\frac{k}{k+(k-1)\varepsilon}>0.
 \[
 A=(c-b)(c+b)=a(c+b),\quad B=b^2,\quad C=c^2.
 \]
-由于 $a\ge1$，有 $A\ge c$，而 $B\ge c^2/4$。因此若 $c\ge T_L=\max(L,2\sqrt L)$，则两个加数都至少为 $L$。平方变换的本原性及根基上界完全由前一专题的无条件引理保证。
+由于 $a\ge1$，有 $A\ge c$，而 $B\ge c^2/4$。因此若 $c\ge T_L=\max(L,2\sqrt L)$，则两个加数都至少为 $L$。平方变换的本原性及根基上界由引理~\abcauxref{power-map} 保证。
 
 \paragraph{常数及有限余项。}
 将受限估计的参数取为 $\delta=\varepsilon/(2+\varepsilon)$，由幂变换引理得到
@@ -2459,6 +2604,9 @@ A=c^k-a^k,\qquad B=a^k,\qquad C=c^k.
 \paragraph{算例。}
 取 $D=12$，可选较小的 $k=4$，它是 $\varphi(12)$ 的倍数且不小于各素数赋值。对 $(1,2,3)$，得到 $(80,1,81)$，其中 $4\mid80$、$3\mid81$，故 $12\mid80\cdot81$。这也说明一般的整除限制不要求模数的全部素因子集中在同一坐标。
 
+\paragraph{同时施加三类限制。}
+固定 $D\ge1,k_0\ge2,L\ge1$。选 $k\ge2$ 为 $k_0$ 与所有 $\varphi(p^{e_p})$ 的共同倍数，且 $k\ge e_p$（$p^{e_p}\Vert D$）。对原三元组交换加数使 $b\ge c/2$，再取 $(A,B,C)=(c^k-b^k,b^k,c^k)$。逐素数的 Euler 同余论证保证 $D\mid ABC$；$C$ 是完全 $k_0$ 次幂。由 $c-b=a\ge1$，得 $A\ge c^{k-1}$、$B\ge(c/2)^k$，故当 $c\ge\max(L,2L^{1/k},2)$ 时，两个加数均至少为 $L$。若 ABC 仅对同时满足这三类限制的族成立，定理~\abcauxref{transfer} 仍恢复完整 ABC；反向直接取子集。此结论依赖能同时满足限制的具体构造，不能从两个子集分别充分就推断任意交集充分。
+
 \entry{035}{非本原三元组的公因子归一化}
 \topicclass{等价判据 · 公因子与参数化}
 对所有正整数 $a+b=c$，令 $g=\gcd(a,b,c)$。则对每个 $\varepsilon>0$，
@@ -2490,7 +2638,7 @@ a_0=a/g,\quad b_0=b/g,\quad c_0=c/g.
 \max(x,y,z)\le K_{u,v,w,\varepsilon}\rad(xyz)^{1+\varepsilon}
 \]
 与\topicref{001}等价。
-\paragraph{辅助引理：固定系数对公因子的控制。}
+\abclemma{coeff-gcd}{固定系数的公因子控制。}
 令 $L=\mathrm{lcm}(u,v,w)$，$g=\gcd(ux,vy,wz)$。对任意素数 $p$，由 $\gcd(x,y,z)=1$，至少有一个变量的 $p$ 赋值为零。如果例如 $v_p(x)=0$，则
 \[
 v_p(g)\le v_p(ux)=v_p(u)\le v_p(L).
@@ -2509,7 +2657,7 @@ v_p(g)\le v_p(ux)=v_p(u)\le v_p(L).
 这给出所需的统一常数。
 
 \backward 
-对标准三元组定义 $(X,Y,Z)=(vw a,uw b,uv c)$。则 $uX+vY=wZ$。令 $d=\gcd(X,Y,Z)$，由辅助引理（此处固定系数为 $vw,uw,uv$）可知 $d\mid L'=\mathrm{lcm}(vw,uw,uv)$。对 $(X/d,Y/d,Z/d)$ 使用本条，得到
+对标准三元组定义 $(X,Y,Z)=(vw a,uw b,uv c)$。则 $uX+vY=wZ$。令 $d=\gcd(X,Y,Z)$，由引理~\abcauxref{coeff-gcd}（此处固定系数为 $vw,uw,uv$）可知 $d\mid L'=\mathrm{lcm}(vw,uw,uv)$。对 $(X/d,Y/d,Z/d)$ 使用本条，得到
 \[
 \frac{uv}{L'}c\le \frac Zd
 \le K_{u,v,w,\varepsilon}
@@ -2523,7 +2671,7 @@ v_p(g)\le v_p(ux)=v_p(u)\le v_p(L).
 \entry{059}{带符号三元组的指定坐标限制}
 \topicclass{等价判据 · 幂变换}
 固定素数幂 $D=p^e$（$e\ge1$）。仅要求\topicref{007}对第一坐标 $x$ 被 $D$ 整除的本原带符号零和三元组成立，与\topicref{001}等价。
-\paragraph{整除集中引理。}
+\abclemma{prime-concentration}{素数幂的整除集中。}
 若 $A,B,C$ 两两互素且 $p^e\mid ABC$，则至多一个坐标有正的 $p$ 赋值。由于
 \[
 v_p(A)+v_p(B)+v_p(C)\ge e,
@@ -2532,7 +2680,7 @@ v_p(A)+v_p(B)+v_p(C)\ge e,
 
 \forward 完整带符号判据在指定坐标的子集上成立。
 \backward 
-给定标准三元组，先选固定 $k$ 为 $\varphi(p^e)$ 的倍数且 $k\ge\max(2,e)$。取 $A=c^k-a^k,B=a^k,C=c^k$。其本原性、根基估计及 $p^e\mid ABC$ 已由前述无条件引理建立。依据集中引理将被 $p^e$ 整除的坐标置于 $(A,B,-C)$ 的第一位。因为受限命题允许正负号，其最大绝对值仍为 $C$，且置换不改变根基，故可直接施加受限估计。余下误差传递与幂变换引理相同，所得常数只依赖 $p,e,\varepsilon$。
+给定标准三元组，先选固定 $k$ 为 $\varphi(p^e)$ 的倍数且 $k\ge\max(2,e)$。取 $A=c^k-a^k,B=a^k,C=c^k$。其本原性与根基估计由引理~\abcauxref{power-map} 建立，$p^e\mid ABC$ 由 \topicref{017} 的无条件同余构造得到。依据集中引理将被 $p^e$ 整除的坐标置于 $(A,B,-C)$ 的第一位。因为受限命题允许正负号，其最大绝对值仍为 $C$，且置换不改变根基，故可直接施加受限估计。余下误差传递与幂变换引理相同，所得常数只依赖 $p,e,\varepsilon$。
 
 \paragraph{具体例子与不能推广的情形。}
 取 $p^e=8$，$k=4$，对 $(1,2,3)$ 得 $(80,1,81)$，可直接将80置于带符号三元组第一位。对合数模数 $D=6$，标准三元组 $(1,2,3)$ 满足 $D\mid abc$，却没有一个坐标可被6整除。这个例子只反驳从乘积整除到单坐标整除的直接推理；并不反驳其他方法可能建立的更强受限猜想。
@@ -2614,7 +2762,7 @@ C_\delta 4^{-(2-\delta)}c^{4-2\delta}
 \max(x,y,z)\ll_\varepsilon\rad(xyz)^{2+\varepsilon}
 \]
 与\topicref{001}等价。
-\paragraph{辅助引理：本原单位分数解的参数化。}
+\abclemma{unit-fraction}{本原单位分数解的参数化。}
 从正整数解 $1/x+1/y=1/z$ 出发，清分母得 $xy=z(x+y)$。令 $g=\gcd(x,y)$，$x=gu,y=gv$，其中 $\gcd(u,v)=1$。代入得
 \[
 g uv=z(u+v).
