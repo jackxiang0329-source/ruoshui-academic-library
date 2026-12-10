@@ -623,3 +623,39 @@ for c in range(2,101):
             assert sign*x+sign*y-sign*c==0 and gcd(gcd(x,y),c)==1
             chapter12_sign_checks += 1
 print(f"前两章终审回归：误差参数{chapter12_parameter_checks}组、单位分数{chapter12_unit_checks}组、符号{chapter12_sign_checks}组")
+
+# 第三、四章终审：局部碰撞、双仿射Bezout及一次赋值。
+chapter34_cross = chapter34_forms = chapter34_wieferich = chapter34_pell = 0
+marks=((0,1),(1,1),(1,0),(2,1),(-3,5))
+for x in range(-20,21):
+    for y in range(21):
+        if gcd(x,y)!=1:
+            continue
+        for i,(u,v) in enumerate(marks):
+            for U,V in marks[i+1:]:
+                L,K,D=u*y-v*x,U*y-V*x,u*V-U*v
+                assert U*L-u*K==D*x and V*L-v*K==D*y
+                assert D%gcd(L,K)==0
+                chapter34_cross+=1
+        for d in range(1,5):
+            for a in range(-2,3):
+                for b in range(a+1,3):
+                    F,G=x**d+a*y**d,x**d+b*y**d
+                    M,Z=max(abs(x),abs(y)),max(abs(F),abs(G))
+                    assert F-G==(a-b)*y**d and b*F-a*G==(b-a)*x**d
+                    assert abs(a-b)%gcd(F,G)==0
+                    assert Z*max(2,abs(a)+abs(b))>=abs(a-b)*M**d
+                    chapter34_forms+=1
+for g in range(2,21):
+    for n in range(1,31):
+        N=g**n-1
+        for p in (2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97):
+            if N%p==0 and N%(p*p)!=0:
+                assert pow(g,p-1,p*p)!=1
+                chapter34_wieferich+=1
+u,v=1,0
+for j in range(1,101):
+    u,v=3*u+4*v,2*u+3*v
+    assert u*u-2*v*v==1
+    chapter34_pell+=1
+print(f"第三四章终审回归：行列式{chapter34_cross}、齐次型{chapter34_forms}、非Wieferich{chapter34_wieferich}、Pell{chapter34_pell}组")
