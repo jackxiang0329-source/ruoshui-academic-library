@@ -30,7 +30,18 @@ assert r"\begin{thebibliography}" not in s
 assert len(set(keys)) == len(keys)
 for cite in re.findall(r"\\cite\{([^}]+)\}", s):
     assert all(key.strip() in keys for key in cite.split(","))
-assert len(re.findall(r"\\forward ", s)) == len(re.findall(r"\\backward ", s))
+# 每个专题分别核对方向，避免全局总数相等掩盖错放或漏写。
+dependency = json.loads(Path(__file__).with_name("proof-dependencies.json").read_text(encoding="utf-8"))
+equivalent = set(dependency["categories"]["equivalence"])
+entries = list(re.finditer(r"\\entry\{(\d{3})\}\{([^}]+)\}", s))
+assert len(entries) == 100 and len(equivalent) == 44
+for i, entry in enumerate(entries):
+    body = s[entry.start():entries[i+1].start() if i+1<len(entries) else len(s)]
+    expected = int(entry.group(1) in equivalent)
+    assert len(re.findall(r"\\forward\b",body)) == expected, entry.group(1)
+    assert len(re.findall(r"\\backward\b",body)) == expected, entry.group(1)
+    assert len(re.findall(r"\\topicclass\{[^}]+\}",body)) == 1, entry.group(1)
+print("逐专题方向检查：44项各含一正一反，其余56项无方向宏。")
 def rad(n):
     n = abs(n)
     result, p = 1, 2
@@ -589,3 +600,26 @@ for Q0 in range(2,41):
                 correction_pair_checks+=1
         collision_box_checks+=1
 print(f"分箱碰撞{collision_box_checks}组、校正因子{correction_pair_checks}项通过")
+
+# 前两章终审：固定幂次的误差参数与本原单位分数参数。
+chapter12_parameter_checks = chapter12_unit_checks = chapter12_sign_checks = 0
+for k in range(2,31):
+    for x in range(1,21):
+        for y in range(1,21):
+            eps = Fraction(x,y)
+            delta = eps/(k+(k-1)*eps)
+            assert 0 < delta < Fraction(1,k-1)
+            assert (1+delta)/(1-(k-1)*delta)==1+eps
+            chapter12_parameter_checks += 1
+for c in range(2,101):
+    for x in range(1,c):
+        y=c-x
+        if gcd(x,y)!=1:
+            continue
+        A,B,C=x*c,y*c,x*y
+        assert gcd(gcd(A,B),C)==1 and A*B==C*(A+B) and 2*max(A,B)>=c*c
+        chapter12_unit_checks += 1
+        for sign in (1,-1):
+            assert sign*x+sign*y-sign*c==0 and gcd(gcd(x,y),c)==1
+            chapter12_sign_checks += 1
+print(f"前两章终审回归：误差参数{chapter12_parameter_checks}组、单位分数{chapter12_unit_checks}组、符号{chapter12_sign_checks}组")
