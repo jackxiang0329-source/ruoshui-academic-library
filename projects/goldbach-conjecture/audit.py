@@ -16,14 +16,14 @@ def source_audit():
     bib = (ROOT / "references.bib").read_text(encoding="utf-8")
     ids = re.findall(r"(?m)^\\entry\{(\d{3})\}", tex)
     require(ids == [f"{i:03d}" for i in range(1, len(ids)+1)], "专题顺序或重复错误")
-    require(len(ids) == 60, "第二批应为60专题；后续扩充时同步更新登记")
+    require(len(ids) == 100, "全书应为100专题")
     chapters = re.findall(r"(?m)^\\chapter\{([^}]+)\}", tex)
     require(len(chapters) == 10, "章节数量异常")
-    require(all(len(re.findall(r"(?m)^\\entry\{", part)) == 6 for part in tex.split(r"\chapter{")[1:]), "每章应有6专题")
+    require(all(len(re.findall(r"(?m)^\\entry\{", part)) == 10 for part in tex.split(r"\chapter{")[1:]), "每章应有10专题")
     classes = re.findall(r"(?m)^\\topicclass\{([^}]+)\}", tex)
     require(len(classes) == len(ids), "逻辑分类数量不符")
     keys = re.findall(r"(?m)^@\w+\{([^,]+),", bib)
-    require(len(keys) == len(set(keys)) == 9, "书目数量或重复异常")
+    require(len(keys) == len(set(keys)) == 12, "书目数量或重复异常")
     require(all(k.strip() in keys for c in re.findall(r"\\cite\{([^}]+)\}", tex)
                 for k in c.split(",")), "失效引文")
     require(all(i in ids for i in re.findall(r"\\topicref\{(\d{3})\}", tex)), "失效专题引用")
@@ -152,6 +152,93 @@ def advanced_audit():
     print(f"深化回归：Ramanujan数值 {ram}，整数乘性 {multiplicative}，三元局部 {ternary}，周期平均1，编码/位集各 {2*X+1}，分段筛 {seg}")
     print("复指数和用数值容差，其余上述检查为精确有限算术。")
 
+def final_batch_audit():
+    # 局部素数幂提升及任意模数的精确计数
+    moduli=(4,8,9,12,18,25,27,36,45,49,60,72,100,125)
+    local=0
+    for N in range(4,104,2):
+        for d in moduli:
+            num=d
+            den=1
+            for p in (2,3,5,7):
+                if d%p==0:
+                    num*=p-1 if N%p==0 else p-2
+                    den*=p
+            require(num%den==0 and num//den==sum(gcd(x*(N-x),d)==1 for x in range(d)), f"局部提升 {N},{d}")
+            local+=1
+
+    # 一般多元局部密度用独立循环卷积检验
+    multi=0
+    for p in (2,3,5,7,11,13,17,19):
+        row=[1 if n else 0 for n in range(p)]
+        for k in range(2,9):
+            row=[sum(row[(n-x)%p] for x in range(1,p)) for n in range(p)]
+            for n in range(p):
+                c=p-1 if n==0 else -1
+                require(p*row[n]==(p-1)**k+(-1)**k*c, f"多元局部 {p},{k},{n}")
+                multi+=1
+
+    from math import comb
+    bon=0
+    for k in range(0,21):
+        for J in range(0,23):
+            value=sum((-1)**j*comb(k,j) for j in range(min(J,k)+1))
+            rhs=1 if k==0 else (-1)**J*(comb(k-1,J) if J<k else 0)
+            require(value==rhs, f"容斥 {k},{J}")
+            require(value>=int(k==0) if J%2==0 else value<=int(k==0), "截断方向")
+            bon+=1
+
+    # 素数阶系数同余及三元表示2的剥离
+    X=120
+    primes=[p for p in range(2,X+1) if trial(p)]
+    odd=[p for p in primes if p>2]
+    def power_conv(ps,k):
+        row=[1]+[0]*X
+        for _ in range(k):
+            row=[sum(row[n-p] for p in ps if p<=n) for n in range(X+1)]
+        return row
+    frob=0
+    for k in (2,3,5,7):
+        row=power_conv(primes,k)
+        for n in range(X+1):
+            require(row[n]%k==int(n%k==0 and trial(n//k)), f"Frobenius {k},{n}")
+            frob+=1
+    all3=power_conv(primes,3)
+    odd3=power_conv(odd,3)
+    odd2=power_conv(odd,2)
+    for n in range(X+1):
+        pred=odd3[n]+3*int(n-4 in odd) if n%2 else 3*(odd2[n-2] if n>=2 else 0)+int(n==6)
+        require(all3[n]==pred, f"三元剥离 {n}")
+    # 分块有序卷积与整表比较
+    blocks=[primes[:10],primes[10:20],primes[20:]]
+    full=power_conv(primes,2)
+    block=Counter()
+    for i,P in enumerate(blocks):
+        for j in range(i,len(blocks)):
+            for x in P:
+                for y in blocks[j]:
+                    block[x+y]+=1 if i==j else 2
+    for n in range(X+1):
+        require(block[n]==full[n], f"分块卷积 {n}")
+
+    # 有限奇异级数二阶矩及移位相关，以整周期有理数核验
+    from fractions import Fraction
+    from math import lcm
+    ps=(3,5,7,11)
+    period=prod(ps)
+    C=prod(Fraction(p*(p-2),(p-1)**2) for p in ps)
+    ds=[d for d in range(1,period+1) if period%d==0]
+    g={d:prod((Fraction(1,p-2) for p in ps if d%p==0), start=Fraction(1)) for d in ds}
+    vals=[2*C*prod(Fraction(p-1,p-2) for p in ps if n%p==0) for n in range(period)]
+    actual=sum(v*v for v in vals)/period
+    expected=4*C*C*prod(1+(Fraction(p-1,p-2)**2-1)/p for p in ps)
+    require(actual==expected and actual>4,"奇异级数二阶矩")
+    for a in range(1,21):
+        actual=sum(vals[n]*vals[(n+a)%period] for n in range(period))/period
+        expected=4*C*C*sum(g[d]*g[e]/lcm(d,e) for d in ds for e in ds if a%gcd(d,e)==0)
+        require(actual==expected, f"固定移位相关 {a}")
+    print(f"第三批精确回归：局部提升{local}，多元局部{multi}，容斥{bon}，Frobenius{frob}，三元剥离{X+1}，分块卷积{X+1}，二阶矩1，移位相关20")
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?m)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined).*$", s)
@@ -165,5 +252,6 @@ if __name__ == "__main__":
         source_audit()
         finite_audit()
         advanced_audit()
+        final_batch_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log]")
