@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % 单文件离线构建入口；请置于空目录，执行 latexmk -xelatex abc-portable.tex。
 % 内嵌原始仓库模板及书目；不得在已有同名文件的目录编译。
-% 来源 blob: main=67acd4e0c5fe208226f10ce13dafd543605160dc; bib=5b1d4088c97046921ecf6f62ed19c0105e500065; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
+% 来源 blob: main=98eee0f8771b5dafbd3607bb721a2b56aa2b5d30; bib=f6c35ceeda74a613a4a448205cd42d97fec83aab; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
 \begin{filecontents*}{elegantbook.cls}
 % -----------------------------------------------------------------------------
 % Start of file `elegantbook.cls'.
@@ -2165,6 +2165,16 @@
   author={Horn, Roger A. and Johnson, Charles R.},
   title={Matrix Analysis},
   edition={2}, publisher={Cambridge University Press}, year={2013}
+}
+
+@article{diamondkramer1995,
+  author={Diamond, Fred and Kramer, Kenneth},
+  title={Modularity of a family of elliptic curves},
+  journaltitle={Mathematical Research Letters},
+  year={1995}, volume={2}, number={3}, pages={299--304},
+  doi={10.4310/MRL.1995.v2.n3.a6},
+  note={第300页引理2；第301--302页引理3},
+  url={https://intlpress.com/site/pub/files/_fulltext/journals/mrl/1995/0002/0003/MRL-1995-0002-0003-a006.pdf},
 }
 \end{filecontents*}
 \documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=onecol,11pt,openany,oneside]{elegantbook}
@@ -5195,7 +5205,7 @@ R/2\le N_E=2^{f_2}R/2\le 2^7R\le2^8R .
 选择 $\delta=6\varepsilon$ 并开六次方，恢复基准猜想。
 
 \paragraph{具体模型。}
-$(a,b,c)=(1,8,9)$ 时，原模型为 $y^2=x^3+7x^2-8x$，$c_4=1168,c_6=-38080,\Delta=82944$。奇部导子只含3且指数为1。这里不猜测2处实际导子指数；精确值需要执行局部约化算法，上述不等式已经足够完成双向证明。
+$(a,b,c)=(1,8,9)$ 时，原模型为 $y^2=x^3+7x^2-8x$，$c_4=1168,c_6=-38080,\Delta=82944$。奇部导子只含3且指数为1。下文的完整导子公式给出 $f_2=4$、$N_E=48$；上述粗界本身已足够完成双向证明。
 
 \abclemma{model-change}{整模型的坐标变换及素数处极小性。}
 设 $x=u^2X+r,\ y=u^3Y+su^2X+t$。直接代入长 Weierstrass 方程并比较系数，得到
@@ -5270,6 +5280,34 @@ m_p&1&n&1&2&3&n+5&7&8,9
 \]
 良好约化与乘法约化由极小判别式和 $c_4$ 的赋值直接识别。乘法约化是分裂还是非分裂，由节点切锥是否分解成两个剩余域上的不同直线决定；对于长模型在奇点 $(x_0,y_0)$ 的切锥，斜率方程是 $z^2+a_1z-(3x_0+a_2)=0$。分裂时局部 Tamagawa 数为 $n$，非分裂时为 $\gcd(2,n)$。加性约化时，先把奇点移到原点，使 $p\mid a_3,a_4,a_6$；若 $p^2\nmid a_6$ 则为 $II$，否则若 $p^3\nmid b_8$ 则为 $III$，再否则若 $p^3\nmid b_6$ 则为 $IV$。其余分支须继续执行算法，不能只根据原始判别式的赋值推测。在 $p\ge5$ 加性约化的导子指数为2；在2、3处可有野分歧，必须保留真实的导子指数。上述分类和 Ogg 公式作为无条件外部输入，本书不重新证明其正规模型理论。
 
+\paragraph{完整导子指数：归一化与二次扭曲。}
+令 $(A,B)$ 为与原方程同构且 $B$ 为偶数的参数：若 $b$ 偶取 $(a,b)$，若 $a$ 偶取 $(-b,-a)$，否则取 $(-a,a+b)$。上述交换及整平移均不改变曲线。记 $\nu=v_2(B)=v_2(abc)$。Diamond--Kramer \cite{diamondkramer1995} 第300页引理2对 $A\equiv-1\pmod4$ 的情形给出
+\[
+\begin{array}{c|ccccc}
+\nu&1&2&3&4&\nu\ge5\\\hline
+\text{Kodaira 型}&III&I_1^*&III^*&I_0&I_{2\nu-8}\\
+f_2&5&3&3&0&1
+\end{array}
+\]
+这是无条件的局部分类定理，本文以其为输入，不宣称重新证明完整 Tate 算法。原文引理2通过非分歧二次扭曲和显式坐标变换应用 Tate 判别。特别地，非分歧扭曲不改变导子指数与几何 Kodaira 型，但可改变分裂性和 Tamagawa 数。
+
+若 $A\equiv1\pmod4$，则 $E_{A,B}$ 是 $E_{-A,-B}$ 的 $-1$ 二次扭曲。设 $\ell$ 为奇素数，使用其有理 $\ell$ 进 Tate 模表示。对 $\nu=2,3$，归一化曲线的导子指数为3，且由同一论文第301--302页引理3，其惯性表示绝对不可约（模 $\ell$ 的不可约性蕴含有理 Tate 模在惯性上的不可约性）。因而正上编号分歧群的不变子空间只有全空间或零空间，唯一正分歧断点为 $1/2$：加性约化的导子指数为 $2+\operatorname{Sw}$，而 Swan 导子为1。$-1$ 二次特征的局部导子指数为2（$\mathbb Q_2(i)$ 的判别式赋值为2），故其正断点为1。扭曲时两个断点不相等；在 $1/2<u\le1$ 上原表示平凡而特征非平凡，故扭曲表示无不变向量；由分歧群的递降性，在所有更小的正编号上亦无不变向量。在 $u>1$ 上两者均平凡。于是扭曲的 Swan 导子为2，且惯性不变子空间为零，导子指数为4。对 $\nu\ge4$，原曲线半稳定，野惯性作用平凡，同样的断点论证给出扭曲导子指数4。对 $\nu=1$ 无需扭曲理论：直接用 Tate 的早期分支，或在上述奇点为原点的方程中取 $y=Y+X$，有 $a'_6=0$、$v_2(b'_8)=v_2(a^2b^2)=2$（此处参数为 $A,B$），得到 $III$ 型及指数5。
+
+因此不改变原曲线的符号归一化后，完整公式为
+\[
+\begin{array}{c|ccccc}
+\nu&1&2&3&4&\nu\ge5\\\hline
+A\equiv-1\pmod4&5&3&3&0&1\\
+A\equiv1\pmod4&5&4&4&4&4
+\end{array}
+\qquad N_E=2^{f_2}R/2.
+\]
+当 $A\equiv1\pmod4$ 且 $\nu\ge2$ 时，上一段极小化判据给出 $v_2(\Delta_{\min})=4+2\nu$，而 $f_2=4$。由 Ogg 公式，几何分支数为 $2\nu+1$；在 $\nu=2$ 时为5，在 $\nu\ge3$ 时为奇数且至少7。结合加性类型的分支数表，得到 $I_{2\nu-4}^*$ 型，但 $\nu=3,4$ 时分支数也分别允许 $IV^*,II^*$。为排除这两种例外，取 $y=Y+X$，使 $a'_1=2,a'_2=B-A-1,a'_4=-AB,a'_3=a'_6=0$。Tate 的三次辅助多项式为
+\[
+T^3+(a'_2/2)T^2+(a'_4/4)T+a'_6/8.
+\]
+当 $\nu=3,4$ 且 $A\equiv1\pmod4$ 时，其模2约化为 $T^2(T+1)$，有一重根和一二重根，故进入 $I_n^*$ 分支而非三重根的 $IV^*,II^*$ 分支。由此 $I_{2\nu-4}^*$ 对所有 $\nu\ge2$ 成立。这里使用 Tate 的辅助三次式分支判别，仍不据此猜测 Tamagawa 数。该公式给出比原粗界更强的统一估计 $R/2\le N_E\le16R$。
+
 \abctheorem{frey-semistable}{签名归一化后的半稳定 Frey 模型。}
 允许非零带符号整数 $a,b,c$ 满足 $a+b=c$、$\gcd(a,b)=1$。若 $a\equiv-1\pmod4$ 且 $16\mid b$，则令
 \[
@@ -5287,18 +5325,18 @@ c'_4=a^2+ab+b^2,\qquad
 其中 $c'_4$ 为奇数，故2处已经极小。若 $v_2(b)=4$，判别式在2处为单位，故良好约化；若 $v_2(b)\ge5$，则为乘法约化。奇素数处仍适用引理~\abcauxref{frey-local-bounds} 的证明（符号不影响局部单位性），所以此模型整体极小且处处半稳定。写 $R=\rad(abc)$，则 $N_E=R/2$ 或 $R$，分别对应上述两种2处情形。
 
 \paragraph{可复现的局部计算。}
-配套脚本以整数运算实现引理~\abcauxref{frey-two-minimal}、良好与乘法约化及 Tate 的早期加性分支。和项不超过80的1965个有序本原三元组全部完成极小化；其中127个缩小了2处模型。6472次奇素数局部计算通过，1098条曲线的各处导子均由已实现分支确定，余867条的2处后续加性分支未判定。下表仅列实际执行所得数据，横线表示未判定。
+配套脚本以整数运算实现引理~\abcauxref{frey-two-minimal}、良好与乘法约化及 Tate 的早期加性分支。和项不超过80的1965个有序本原三元组全部完成极小化；其中127个缩小了2处模型。6472次奇素数局部计算通过，1098条曲线的各处导子均由已实现分支确定，早期算法余867条的2处后续加性分支未判定。上述闭式分类补齐其导子指数与几何类型；下表将早期计算与闭式定理的结果合并，尚未对全部局部 Tamagawa 数执行独立 PARI 复核。
 \[
 \begin{array}{r|r|r|r|c|r}
 a&b&c&\Delta_{\min}&\text{2处类型}&N_E\\\hline
 1&1&2&64&III&32\\
 1&2&3&576&III&96\\
-1&8&9&82944&\text{未判定}&\text{--}\\
+1&8&9&82944&I_2^*&48\\
 3&16&19&3249&I_0&57\\
 3&32&35&44100&I_2&210
 \end{array}
 \]
-本表不是全套 Tate 算法的执行结果；尤其 $(1,8,9)$ 的2处类型仍须使用完整实现复核。配套的 PARI/GP 交叉校验脚本使用标准 \texttt{elllocalred}、\texttt{ellminimalmodel} 和 \texttt{ellglobalred} 接口，待具备对应计算环境时运行。
+本表不是全套 Tate 算法的执行结果；其中 $(1,8,9)$ 的2处类型及导子来自上述闭式分类，仍须用完整实现独立复核。配套的 PARI/GP 交叉校验脚本使用标准 \texttt{elllocalred}、\texttt{ellminimalmodel} 和 \texttt{ellglobalred} 接口，待具备对应计算环境时运行。
 
 \entry{018}{修正 Szpiro 猜想}
 \topicclass{等价判据 · 椭圆曲线}
