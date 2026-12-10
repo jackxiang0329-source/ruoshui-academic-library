@@ -23,7 +23,7 @@ for kind, env in re.findall(r"\\(begin|end)\{([^}]+)\}", s):
 assert not stack
 bib = Path(__file__).with_name("references.bib").read_text(encoding="utf-8")
 keys = re.findall(r"^@\w+\{([^,]+),", bib, re.M)
-assert len(keys) == 44
+assert len(keys) == 45
 assert r"\addbibresource{references.bib}" in s
 assert r"\printbibliography" in s
 assert r"\begin{thebibliography}" not in s
@@ -362,3 +362,31 @@ for x in range(1,41):
         assert 0 < epsilon < 1 and epsilon/(1-epsilon) == eta
         conversion_checks += 1
 print(f"有限覆盖不同指数代数上界{cover_checks}组、误差换算{conversion_checks}组")
+
+# 多项 ABC 的非线性例外曲线及零和分块：精确整数回归。
+from itertools import product
+conic_checks = subset_checks = normalization_checks = block_checks = 0
+for k in range(2,513):
+    c = 2**k
+    b = c-1
+    x = (1,2*b,b*b,-c*c)
+    assert sum(x)==0 and x[1]**2 == 4*x[0]*x[2] and 2*b < 2*c
+    conic_checks += 1
+    for mask in range(1,15):
+        assert sum(x[j] for j in range(4) if mask & (1<<j)) != 0
+        subset_checks += 1
+for x in product((-4,-2,-1,1,2,4),repeat=4):
+    if sum(x)!=0:
+        continue
+    def zero(mask):
+        return sum(x[j] for j in range(4) if mask & (1<<j))==0
+    assert all(not zero(s) for s in range(1,15)) == all(not zero(s) for s in range(1,8))
+    normalization_checks += 1
+    remaining = 15
+    while remaining:
+        block = min((s for s in range(1,16) if s & remaining == s and zero(s)),
+                    key=lambda s: bin(s).count("1"))
+        assert all(not zero(s) for s in range(1,16) if s!=block and s & block==s)
+        remaining ^= block
+    block_checks += 1
+print(f"例外二次曲线{conic_checks}组、真子和{subset_checks}组、归一化{normalization_checks}组、分块{block_checks}组")
