@@ -155,3 +155,7 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 ## 阅读重排版
 
 [新版阅读索引](chapter-index.md) · [版式验收记录](review-layout-redesign.md) · [单文件源码](portable/abc-portable.tex)。正文和目录统一001–100连续印刷编号，历史审校使用永久源标识，映射见 chapter-layout.json。原版ElegantBook实际编译45页，512个内部链接有效，19项文献保留，末轮无超宽、缺字及未定义引用，有5处轻微行间疏松提示。PDF已在对话交付。主稿提交 b550f46c8da283ddbaea5b6766e20c6aa4d48cc8。
+
+## 深度扩写第一批（印刷001–020）
+
+[扩写记录](expansion-batch-01.md)。以45页重排版为基础，保留所有专题及连续印刷编号，前20条补充完整引理、双向归约、参数常数及算例，合并短证明。正文50007→61690字符，行间公式84→128，文献19→21。实际完成91895组有限代数检验（部分与历史重合），不是猜想证明；远端静态核查通过。主稿提交453df5cc3481d9ebe92f7932fb258b4769cb083b，单文件入口已同步。扩写版尚未实际联编；45页PDF属于上一版本。下一批印刷021–040。
