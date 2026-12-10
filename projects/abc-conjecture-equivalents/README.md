@@ -278,3 +278,12 @@ bash build.sh --compile-only
 新增audit_pdf.py（PyMuPDF 1.26.7、Poppler）：根据源稿专题数量检查Hyperref的section.N命名书签顺序及实际页目标、内部GoTo与已解析命名链接、A4页面尺寸、中文署名和参考文献可提取文本、字体嵌入，并记录每页文本量、外链数、缺ToUnicode警告、PDF与源稿SHA256及JSON报告。实际使用XeLaTeX/latexmk编译三页独立book类样本；发现默认书签标题无编号、合法命名链接可能被标为LINK_NAMED，已依据真实命名目标修正算法。正常样本3专题书签、7内部链接、7种字体均嵌入，0错误、2个Fandol字体无ToUnicode映射警告（文本仍可提取）；故意增加一个源稿专题、故意破坏一个PDF链接目标的两次负向测试均返回非零。远端脚本Git blob 46532cdfe845fd30479ad196bf704b4bf70befab与本地实测代码一致。此为三页测试样本，不是当前全书PDF；警告须人工核查，不以结构通过代替视觉校样。CI编译后增加独立PDF预检步骤，JSON纳入诊断产物。
 
 提交：[PDF预检](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/7a9b8311d32f5e413e168a11be9aa4c8cb44d2d3)、[CI接入](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/16385baa6b50cb8fbe445723d2e916f52b23a485)、[快照校验](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/6e1ddf398111feed3ccfc96252b9e8d716b9f65d)、[审计入口](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/607397b0118f51b2e5dbfc55680c1c02e903f23b)。最新[CI 48539527328](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48539527328)仍失败；此前48538330144产物列表为空。当前容器git ls-remote实际仍报Could not resolve host，未取得新版全书PDF，未运行全套Python审计。可在能访问仓库的环境运行构建，或将当前单文件源码作为附件提供给隔离TeX环境。仍不标记出版定稿。
+
+
+## 出版级综合验收第3批：依赖分类与条件隔离
+
+正文未改动，主稿blob 70a714561564ef4cf8086e762fda6cfd7d9fd646。对100个正文专题逐项核对逻辑分类与登记编号，而不只对比类别数量。新增规则类型约束：正向只允许基准/等价输入并得到等价结论；反向只允许等价输入并得到基准/等价结论；条件推论只允许基准、等价或已登记条件推论输入，不得作为双向等价见证的输入。拒绝自依赖、重复前提、重复外部输入、未被任何见证采用的双向规则以及重复条件结论。禁止GRANVILLE、GNT1、GNT2及受限/有效ABC等条件性外部输入进入双向见证；VF2020、VF2002的额外输入当前规则模型尚未表示，因此拒绝在现有规则中使用。
+
+实际在连接器JavaScript计算环境对当前远端原件运行对应新增约束：100项分类、127条规则（44正向、44反向、39条件）通过；七项故障注入（正文误分类、条件推论混入反向、自依赖、外部条件泄漏、未登记见证、重复条件结论、未建模受限假设）均拒绝。另对原件重新计算88条见证与闭包，正向可达45项，正向及条件合计可达84项，空前提闭包为空；100专题顺序与布局登记一致。GNT1、GNT2、PELL、STEWART、VF2020、VF2002六个外部节点没有出现在当前规则中，不代表已完成这些外部定理的验证；规则图不等于全文证明依赖。Python新增脚本已提交并远端回读确认blob 3c74de0a7bdc674476d32a776312ea12e19b5055，尚未实际运行其完整Python版本。
+
+提交：[依赖审计强化](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/5352d1f3fc9dbe409fdbcd3ac18d036aba4bb2a3)。[CI 48540534606](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48540534606)仍失败；任务步骤数量为audit 0、compile 0，不能定位远端根因。当前源码快照的完整Python审计及XeLaTeX/Biber联编仍未确认，不继承历史校样验收，不标记出版定稿。此为人工登记的结构审计及故障注入，不是ABC猜想证明或独立专家审查。
