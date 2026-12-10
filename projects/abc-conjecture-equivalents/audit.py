@@ -23,7 +23,7 @@ for kind, env in re.findall(r"\\(begin|end)\{([^}]+)\}", s):
 assert not stack
 bib = Path(__file__).with_name("references.bib").read_text(encoding="utf-8")
 keys = re.findall(r"^@\w+\{([^,]+),", bib, re.M)
-assert len(keys) == 48
+assert len(keys) == 51
 assert r"\addbibresource{references.bib}" in s
 assert r"\printbibliography" in s
 assert r"\begin{thebibliography}" not in s
@@ -472,3 +472,38 @@ for k in range(1,7):
         collision_checks += 1
 assert Fraction(6563,1000)**2/16 == Fraction(26920605625,10000000000)
 print(f"抽屉原理同余碰撞：{collision_checks}组；极端下界常数换算通过")
+
+# 实与p进对数方法的局部代数恒等式、模数整除（不检验外部深层定理）。
+def vp_positive(n,p):
+    assert n>0
+    e = 0
+    while n%p==0:
+        n //= p
+        e += 1
+    return e
+valuation_checks = modulus_checks = power_checks = 0
+for c in range(2,131):
+    for a in range(1,c):
+        b = c-a
+        if gcd(a,b)!=1 or a==b:
+            continue
+        for p in range(2,c+1):
+            if c%p or any(p%q==0 for q in range(2,p)):
+                continue
+            assert vp_positive(abs(a*a-b*b),p)>=vp_positive(c,p)
+            valuation_checks += 1
+for x in range(10):
+    for y in range(10):
+        for z in range(10):
+            if x+y+z==0:
+                continue
+            c = 2**x*3**y*5**z
+            for d in range(1,13):
+                Q = 2**(x//d)*3**(y//d)*5**(z//d)
+                rem = 2**(x%d)*3**(y%d)*5**(z%d)
+                assert Q**d*rem == c
+                modulus_checks += 1
+                for q in range(1,d+1):
+                    assert c%Q**q==0
+                    power_checks += 1
+print(f"局部赋值{valuation_checks}组、模数分解{modulus_checks}组、模数幂整除{power_checks}组")
