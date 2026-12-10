@@ -287,3 +287,12 @@ bash build.sh --compile-only
 实际在连接器JavaScript计算环境对当前远端原件运行对应新增约束：100项分类、127条规则（44正向、44反向、39条件）通过；七项故障注入（正文误分类、条件推论混入反向、自依赖、外部条件泄漏、未登记见证、重复条件结论、未建模受限假设）均拒绝。另对原件重新计算88条见证与闭包，正向可达45项，正向及条件合计可达84项，空前提闭包为空；100专题顺序与布局登记一致。GNT1、GNT2、PELL、STEWART、VF2020、VF2002六个外部节点没有出现在当前规则中，不代表已完成这些外部定理的验证；规则图不等于全文证明依赖。Python新增脚本已提交并远端回读确认blob 3c74de0a7bdc674476d32a776312ea12e19b5055，尚未实际运行其完整Python版本。
 
 提交：[依赖审计强化](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/5352d1f3fc9dbe409fdbcd3ac18d036aba4bb2a3)。[CI 48540534606](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48540534606)仍失败；任务步骤数量为audit 0、compile 0，不能定位远端根因。当前源码快照的完整Python审计及XeLaTeX/Biber联编仍未确认，不继承历史校样验收，不标记出版定稿。此为人工登记的结构审计及故障注入，不是ABC猜想证明或独立专家审查。
+
+
+## 出版级综合验收第4批：完整导子交叉验证入口
+
+主稿及编号未改动。原GP仅输出七个样例，现覆盖正整数互素参数a+b≤80的1965组有序参数及一个带符号样例(-1,32)，共1966组；不将有序参数计为互不相同的同构类。使用PARI的ellminimalmodel、ellglobalred、elllocalred获取极小判别式、导子及每个坏素数（另包括2）的局部数据，参照[PARI官方函数手册](https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html)。Python入口核对样本完整性、极小判别式、Kodaira型、Tamagawa数、Ogg公式、局部导子乘积和此前已判定分支；缺少GP、异常输出、重复或漏项、不一致均判失败。完整报告包含逐曲线数据，执行诊断保留标准输出和标准错误。
+
+实际在隔离Python环境对校验器运行一个预设样例（a=b=1，判别式64、导子32、2处III型与Tamagawa数2），并注入八种故障：缺结束标记、重复记录、错误局部指数、错误全局导子、错误Tamagawa数、意外素数、缺失素数、结束后额外输出，均拒绝。样本枚举实测1966组；Python语法检查通过，校验器和GP脚本Git blob分别为f8f765aff197ea7d9564da9b43e9522a0843bd66及4e2c82869c240b28acfb73cc170912c807adaaf0，与远端一致。样例使用预设参考数据，不是实际PARI调用；当前容器无GP/Sage，未执行完整交叉验证，原867组未判定参数仍不得视为解决。CI已安装pari-gp并将交叉验证列为第六项强制审计；对应运行48541150912：completed/failure。仍无新全书PDF，文献终审和独立专家审核未完成。
+
+提交：[GP覆盖扩展](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/07108987edbb9a4abe1b4cb811db0e5da571afbf)、[交叉校验器](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/4704daf136838fe0a3c8d72292da4c79951c236a)、[审计接入](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/ccff3f4453b79e55520ef8ebdcd78eb4db4e45f0)、[CI依赖](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/3d659fa6ae719e05ca5a350f30c2c5b2462b2ee0)。未宣称出版定稿或证明ABC。
