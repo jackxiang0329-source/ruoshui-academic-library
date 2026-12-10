@@ -94,3 +94,33 @@ for c in range(2, 101):
         assert 2*max(x,y,z) >= c*c
         unit_count += 1
 print(f"单位分数三元组有限回归通过：{unit_count}组")
+
+# 勾股参数化及奇次幂和；根基乘积上界用精确整数验证。
+pyth_count = odd_count = four_count = 0
+for c in range(3, 101):
+    for a in range(c//2+1, c):
+        b = c-a
+        if gcd(a,b) != 1:
+            continue
+        X, Y, Z = 2*a*b, a*a-b*b, a*a+b*b
+        g = gcd(gcd(X,Y), Z)
+        x, y, z = X//g, Y//g, Z//g
+        assert g in (1,2) and x*x+y*y == z*z
+        assert gcd(x,y)==gcd(x,z)==gcd(y,z)==1
+        assert 4*z >= c*c
+        assert rad(x)*rad(y)*rad(z) <= 2*rad(a)*rad(b)*rad(c)*c**3
+        pyth_count += 1
+for c in range(2,31):
+    for a in range(1,c):
+        b = c-a
+        if gcd(a,b) != 1:
+            continue
+        for k in (3,5):
+            v = a**k+b**k
+            assert v%c==0 and v//c<=c**(k-1)
+            assert rad(a)*rad(b)*rad(v)<=rad(a)*rad(b)*rad(c)*c**(k-1)
+            odd_count += 1
+for t in range(2,1001):
+    assert (t-1)**3+3*t*(t-1)+1==t**3
+    four_count += 1
+print(f"勾股、奇次幂和、四项反例恒等式：{pyth_count}、{odd_count}、{four_count}组通过")
