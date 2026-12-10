@@ -68,9 +68,27 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==16, "辅助编号异常")
+    require(len(aux)==len(set(aux))==27, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
-    print("17个双向判据及14个条件输入登记通过；16个辅助编号通过")
+
+    # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
+    new_support={
+        "ramanujan-divisor-tail":["ramanujan-tail"],
+        "shift-log-error":["mean-log","shift-product"],
+        "major-ap-transfer":[],
+        "major-model-sum":[],
+        "singular-integral-cutoff":["orthogonality"],
+        "major-minor-budget":["major-model-sum","singular-integral-cutoff","ramanujan-divisor-tail"],
+        "selberg-diagonal":[],
+        "selberg-optimal":["selberg-diagonal"],
+        "selberg-goldbach-upper":["selberg-optimal"],
+        "exception-two-errors":["bessel-finite"],
+        "prime-ladder":[],
+    }
+    for node,deps in new_support.items():
+        require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"辅助依赖顺序 {node}")
+    print("第二轮11个辅助结论的前置支持登记通过（非形式化证明）")
+    print("17个双向判据及14个条件输入登记通过；27个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -85,7 +103,7 @@ def source_audit():
     classes = re.findall(r"(?m)^\\topicclass\{([^}]+)\}", tex)
     require(len(classes) == len(ids), "逻辑分类数量不符")
     keys = re.findall(r"(?m)^@\w+\{([^,]+),", bib)
-    require(len(keys) == len(set(keys)) == 12, "书目数量或重复异常")
+    require(len(keys) == len(set(keys)) == 14, "书目数量或重复异常")
     require(all(k.strip() in keys for c in re.findall(r"\\cite\{([^}]+)\}", tex)
                 for k in c.split(",")), "失效引文")
     require(all(i in ids for i in re.findall(r"\\topicref\{(\d{3})\}", tex)), "失效专题引用")
@@ -345,6 +363,60 @@ def review_audit():
             sift+=1
     print(f"第一轮严审精确回归：局部相关 {local}，卷积 {1000}，筛分解 {sift}")
 
+def review2_audit():
+    from fractions import Fraction as F
+    from math import lcm
+    # 逐模数验证有限 Selberg 二次型、最优权重和实际筛余项。
+    ps=(2,3,5,7)
+    P=prod(ps)
+    def mu(d):
+        return (-1)**sum(d%p==0 for p in ps)
+    count=0
+    for N in range(4,102,2):
+        def rho(d):
+            return prod(1 if N%p==0 else 2 for p in ps if d%p==0)
+        def w(d):
+            return F(rho(d),d)
+        def k(d):
+            return prod((1/w(p)-1 for p in ps if d%p==0),start=F(1))
+        for L in (1,3,7,15,35,210):
+            D=[d for d in range(1,min(P,L)+1) if P%d==0]
+            H=sum(1/k(r) for r in D)
+            y={r:F(mu(r))/(k(r)*H) for r in D}
+            lam={d:sum(mu(r//d)*y[r] for r in D if r%d==0)/w(d) for d in D}
+            require(lam[1]==1,"Selberg 权重约束")
+            require(all(sum(w(d)*lam[d] for d in D if d%r==0)==y[r] for r in D),"Selberg 反演")
+            Q=sum(lam[d]*lam[e]*w(lcm(d,e)) for d in D for e in D)
+            require(Q==1/H==sum(k(r)*y[r]**2 for r in D),"Selberg 最优二次型")
+            S=sum(gcd(x*(N-x),P)==1 for x in range(2,N-1))
+            upper=(N-3)/H+sum(abs(lam[d]*lam[e])*rho(lcm(d,e)) for d in D for e in D)
+            require(S<=upper,"实际筛余项")
+            r=sum(trial(x) and trial(N-x) for x in range(2,N-1))
+            require(r<=upper+2*len(ps),"二元表示上界")
+            count+=1
+    # 精确的有限阶梯覆盖，不依赖 G 的无限形式。
+    B=20
+    primes=[p for p in range(3,202,2) if trial(p)]
+    require(all(q-p<=B-2 for p,q in zip(primes,primes[1:])),"阶梯间距")
+    require(all(any(trial(p) and trial(n-p) for p in range(2,n-1)) for n in range(4,B+1,2)),"有限二元输入")
+    ladder=0
+    for n in range(7,primes[-1]+B+1,2):
+        require(any(4<=n-p<=B for p in primes),"阶梯格点覆盖")
+        ladder+=1
+    # 检查 gcd 除数上界与离散模型全圆周系数。
+    gc=0
+    for n in range(1,101):
+        for q in range(1,101):
+            g=gcd(n,q)
+            require(g<=sum(d for d in range(1,g+1) if g%d==0),"gcd 除数上界")
+            gc+=1
+    tri=0
+    for X in range(2,81):
+        for n in range(2,X+2):
+            require(sum(1<=n-m<=X for m in range(1,X+1))==n-1,"离散积分全圆周系数")
+            tri+=1
+    print(f"第二轮严审：Selberg参数组 {count}，阶梯格点 {ladder}，gcd {gc}，离散系数 {tri}")
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?m)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined).*$", s)
@@ -393,5 +465,6 @@ if __name__ == "__main__":
         advanced_audit()
         final_batch_audit()
         review_audit()
+        review2_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
