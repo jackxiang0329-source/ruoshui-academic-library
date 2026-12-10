@@ -296,3 +296,14 @@ bash build.sh --compile-only
 实际在隔离Python环境对校验器运行一个预设样例（a=b=1，判别式64、导子32、2处III型与Tamagawa数2），并注入八种故障：缺结束标记、重复记录、错误局部指数、错误全局导子、错误Tamagawa数、意外素数、缺失素数、结束后额外输出，均拒绝。样本枚举实测1966组；Python语法检查通过，校验器和GP脚本Git blob分别为f8f765aff197ea7d9564da9b43e9522a0843bd66及4e2c82869c240b28acfb73cc170912c807adaaf0，与远端一致。样例使用预设参考数据，不是实际PARI调用；当前容器无GP/Sage，未执行完整交叉验证，原867组未判定参数仍不得视为解决。CI已安装pari-gp并将交叉验证列为第六项强制审计；对应运行48541150912：completed/failure。仍无新全书PDF，文献终审和独立专家审核未完成。
 
 提交：[GP覆盖扩展](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/07108987edbb9a4abe1b4cb811db0e5da571afbf)、[交叉校验器](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/4704daf136838fe0a3c8d72292da4c79951c236a)、[审计接入](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/ccff3f4453b79e55520ef8ebdcd78eb4db4e45f0)、[CI依赖](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/3d659fa6ae719e05ca5a350f30c2c5b2462b2ee0)。未宣称出版定稿或证明ABC。
+
+
+## 出版级综合验收第5批：外部定理原件定位及正文修订
+
+本轮修订066、067、071、095四个专题的文献定位和适用范围，并补入Stewart–Yu定理2的分布敏感界及其弱化推导。正式2001年论文[作者公开PDF](https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/s0012-7094-01-10815-6.pdf)第170、171页图像已实际核对：定理1式(5)覆盖所有正整数本原三元组，定理2式(6)要求c>2，最大素因子对1的约定为1。用根基R与最小最大素因子P_*换写；由两两互素得P_*³≤R，再由迭代对数比趋零得到有效的弱化形式。未重证原论文的深层p进线性形式。
+
+[GNT 2013期刊先行版](https://people.math.rochester.edu/faculty/ttucker/Papers.dir/Prim.pdf#page=1)实际取得可读全文文本，第2页定理1.1、1.2及推论1.3、1.4、第13页注5.5已核对；截图接口失败，不能记为视觉核验。区分数域ABC条件、函数域Yamanoi输入、正典范高度、非例外目标、动态非分歧。原第066、067专题的有理域证明保留，不将外引定理作为经典ABC的反向见证。[Baker显式猜想MPIM 18-51研究稿](https://pure.mpg.de/pubman/item/item_3189879_3/component/file_3189880/Chim-Shorey-Sinha_On%20Bakers%20explicit%20abc-conjecture_oa_2019.pdf#page=6)文本第2页猜想1.2、式(1.3)及第3页定理1.3、1.4已核查；截图失败，不混用期刊页码，不把条件界当无条件定理。vf2002与vf2007仅再次核对出版社摘要，未取得全文。其余未核外引仍保留。
+
+正文、书目、便携源码已同步提交并远端回读逐字核对内嵌模板、书目及正文与三项Git blob标记。100专题、112辅助编号、60书目键不变，60键均有引用且无未知键；主稿211387个UTF-16代码单元、64905个Han脚本字符（不是正文净字数）。此次未完整执行Python审计或XeLaTeX/Biber，新版构建48541710401为completed/failure；未生成新PDF。尚有完整Tate/PARI计算、外部全文复审及独立专家复核待完成。
+
+提交：[主稿](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/7e16664d6e8c2a5f4d37bad6473f8d10dea6b0c0)、[书目](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/325ebf2840e2f806b66dc0ecae899b1c0d231187)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/477346e0dbf8563631e8835ef9d13afa07e09f23)。
