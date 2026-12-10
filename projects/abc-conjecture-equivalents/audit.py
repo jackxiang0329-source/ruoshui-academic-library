@@ -44,3 +44,19 @@ for c in range(2, 31):
             count += 1
 print(f"编号、环境、引用和方向段落结构检查通过：{len(nums)}条")
 print(f"完全幂代换有限回归通过：{count}组；不是无限命题的证明。")
+
+# 固定同余限制：验证欧拉指数选取、互素性及整除条件。
+congruence_count = 0
+for D in range(1, 31):
+    phi = sum(gcd(i, D) == 1 for i in range(1, D+1))
+    k = phi
+    while k < max(2, (D-1).bit_length()):
+        k += phi
+    for c in range(2, 31):
+        for a in range(1, c):
+            if gcd(a, c) != 1:
+                continue
+            A, B, C = c**k-a**k, a**k, c**k
+            assert A+B == C and gcd(A,B) == 1 and A*B*C % D == 0
+            congruence_count += 1
+print(f"固定同余限制有限回归通过：{congruence_count}组")
