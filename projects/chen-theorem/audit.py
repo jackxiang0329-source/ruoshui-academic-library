@@ -4,6 +4,7 @@ from pathlib import Path
 from collections import Counter
 from fractions import Fraction
 from math import gcd, isqrt
+from functools import lru_cache
 import re
 import sys
 
@@ -26,6 +27,7 @@ assert not stack
 assert len(re.findall(r"\\chapter\{", tex)) == 5
 assert Fraction("9.976") - (Fraction("15.355") + Fraction("4.4")) / 2 == Fraction("0.0985")
 
+@lru_cache(maxsize=None)
 def factors(n):
     result = []
     d = 2
@@ -38,6 +40,7 @@ def factors(n):
         result.append(n)
     return result
 
+@lru_cache(maxsize=None)
 def prime(n):
     return n >= 2 and all(n % d for d in range(2, isqrt(n)+1))
 
@@ -216,6 +219,10 @@ for ps0 in ((3,5),(3,5,7),(5,7,11),(3,7,11,13)):
         assert weights[1]==1 and all(abs(v)<=1 for v in weights.values())
         assert sum((weights[d]*weights[e]*g2(lcm(d,e)) for d in ds for e in ds),Fraction(0))==1/G
         fifth+=2
+tau_table = [0]*6401
+for d0 in range(1,6401):
+    for n0 in range(d0,6401,d0):
+        tau_table[n0]+=1
 for H in range(1,81):
     coeff=Counter()
     for d in range(1,H+1):
@@ -226,7 +233,7 @@ for H in range(1,81):
         assert coeff[n]==0
         fifth+=1
     for n in range(H+1,H*H+1):
-        assert abs(coeff[n])<=sum(n%d==0 for d in range(1,n+1))
+        assert abs(coeff[n])<=tau_table[n]
         fifth+=1
 for V in (3,7,16,31):
     for D in range(V+1,201):
@@ -344,6 +351,57 @@ for j in range(1001):
     assert lhs==rhs and (1/v-Fraction(5,2)/(v*(5-v)))<0
     eighth+=2
 print(f"第八批部分分式与符号精确回归 {eighth} 项；另验证公式(27)定点对数证书及0.67最终余量")
+
+
+# 第九批：固定移位的组合扣除与异常集合包含关系。
+ninth = 0
+for h in range(-20,21,2):
+    if h==0:
+        continue
+    for X in range(40,401,10):
+        U=X+h
+        A=[p+h for p in range(3,X+1,2)
+           if prime(p) and p+h>=3 and gcd(p,h)==1]
+        R2=sum(prime(p) and p+h>=2 and len(factors(p+h))<=2 for p in range(2,X+1))
+        total=Qh=exception=0
+        for a in A:
+            fs=factors(a)
+            if any(q**10<=U for q in fs):
+                continue
+            k=sum(q**3<=U for q in set(fs))
+            rep=len(fs)!=len(set(fs))
+            bad=len(fs)==3 and not rep and k==1
+            total+=2-k-int(bad)-2*int(rep)
+            if bad:
+                Qh+=1
+                p=a-h
+                p1,p2,p3=fs
+                assert p1**10>U and p1**3<=U<p2**3
+                assert p1*p2*p2<=U and p1*p2*p3<=U
+                if p**4<=U:
+                    exception+=1
+                else:
+                    assert prime(p)
+            ninth+=1
+        assert 2*R2>=total
+        # 独立枚举转换计数，按第三素数不排序的定义。
+        primes=[p for p in range(2,U+1) if prime(p)]
+        Om=0
+        small=[p for p in primes if p**4<=U]
+        for p1 in primes:
+            if not (p1**10>U and p1**3<=U):
+                continue
+            for p2 in primes:
+                if not (p2**3>U and p1*p2*p2<=U):
+                    continue
+                for p3 in primes:
+                    if p1*p2*p3>U:
+                        break
+                    if all((p1*p2*p3-h)%q!=0 for q in small):
+                        Om+=1
+        assert Qh<=Om+exception and exception**4<=U
+        ninth+=2
+print(f"第九批固定移位有限回归 {ninth} 项")
 
 if "--log" in sys.argv:
     log = Path(sys.argv[sys.argv.index("--log")+1]).read_text(errors="replace")
