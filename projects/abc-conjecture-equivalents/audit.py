@@ -659,3 +659,68 @@ for j in range(1,101):
     assert u*u-2*v*v==1
     chapter34_pell+=1
 print(f"第三四章终审回归：行列式{chapter34_cross}、齐次型{chapter34_forms}、非Wieferich{chapter34_wieferich}、Pell{chapter34_pell}组")
+
+# 第五、六章终审：变指数固定差、固定因子与扭曲的精确代数回归。
+chapter56_signatures=chapter56_gap=chapter56_divisor=chapter56_twist=0
+for p in range(2,31):
+    for q in range(2,31):
+        if (p,q)==(2,2):
+            continue
+        assert 6*(p+q)<=5*p*q
+        chapter56_signatures+=1
+for A in range(1,4):
+    for B in range(1,4):
+        for p in range(2,7):
+            for q in range(2,7):
+                if (p,q)==(2,2):
+                    continue
+                for x in range(1,9):
+                    for y in range(1,9):
+                        U,V=A*x**p,B*y**q
+                        k=abs(U-V)
+                        if not k:
+                            continue
+                        M,g=max(U,V),gcd(U,V)
+                        assert k%g==0 and (x*y)**6<=M**5
+                        assert gcd(gcd(U//g,V//g),k//g)==1
+                        chapter56_gap+=1
+for a in range(-2,3):
+    for b in range(-2,3):
+        for c in range(-2,3):
+            for d in (1,2):
+                def f(n):
+                    return a+b*n+c*n*n+d*n*n*n
+                B=gcd(gcd(f(0),f(1)),gcd(f(2),f(3)))
+                assert B>0
+                for n in range(-20,21):
+                    assert f(n)%B==0
+                    chapter56_divisor+=1
+for d in range(3,8):
+    for x in range(-8,9):
+        for y in range(-8,9):
+            if not y or gcd(x,y)!=1:
+                continue
+            F=x**d+2*y**d
+            if not F:
+                continue
+            v,D,z=abs(F),(-1 if F<0 else 1),1
+            p=2
+            while p*p<=v:
+                e=0
+                while v%p==0:
+                    v//=p
+                    e+=1
+                D*=p**(e%2)
+                z*=p**(e//2)
+                p+=1
+            D*=v
+            assert D*z*z==F
+            t=Fraction(x,y)
+            if d%2==0:
+                w=Fraction(z,y**(d//2))
+                assert t**d+2==D*w*w
+            else:
+                w=Fraction(z,y**((d+1)//2))
+                assert t**d+2==D*y*w*w
+            chapter56_twist+=1
+print(f"第五六章终审回归：签名{chapter56_signatures}、固定差{chapter56_gap}、固定因子{chapter56_divisor}、扭曲{chapter56_twist}组")
