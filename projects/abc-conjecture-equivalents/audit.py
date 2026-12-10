@@ -23,7 +23,7 @@ for kind, env in re.findall(r"\\(begin|end)\{([^}]+)\}", s):
 assert not stack
 bib = Path(__file__).with_name("references.bib").read_text(encoding="utf-8")
 keys = re.findall(r"^@\w+\{([^,]+),", bib, re.M)
-assert len(keys) == 39
+assert len(keys) == 41
 assert r"\addbibresource{references.bib}" in s
 assert r"\printbibliography" in s
 assert r"\begin{thebibliography}" not in s
@@ -338,3 +338,27 @@ for n in range(2, 31):
                 assert e-1+e*e0*v <= e*e0*(1+k)
                 wild_count += 1
 print(f"Fermat提升有限回归：循环群{tame_count}组、不同指数上界{wild_count}组")
+
+# 固定有限覆盖的相对次数界：以整数幂计算局部不同指数上界。
+cover_checks = conversion_checks = 0
+for q in range(1,26):
+    for prime in (2,3,5,7,11,13,17,19,23,29,31):
+        k, power = 0, 1
+        while power*prime <= q:
+            power *= prime
+            k += 1
+        for e in range(1,q+1):
+            for e0 in range(1,7):
+                v, n = 0, e
+                while n%prime == 0:
+                    n //= prime
+                    v += 1
+                assert e-1+e*e0*v <= e*e0*(1+k)
+                cover_checks += 1
+for x in range(1,41):
+    for y in range(1,41):
+        eta = Fraction(x,y)
+        epsilon = eta/(1+eta)
+        assert 0 < epsilon < 1 and epsilon/(1-epsilon) == eta
+        conversion_checks += 1
+print(f"有限覆盖不同指数代数上界{cover_checks}组、误差换算{conversion_checks}组")
