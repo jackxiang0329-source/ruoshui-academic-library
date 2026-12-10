@@ -440,3 +440,16 @@ bash build.sh --compile-only
 远端回读主稿与便携内嵌正文、书目一致；100专题、112辅助编号、62书目键保持不变，197处专题引用、61处辅助引用有效，LaTeX环境配对通过，88条登记双向见证重新检查通过。主稿235197个UTF-16代码单元、72630个Han脚本字符，非正文净字数。工作流48551561376状态completed/failure；完整PARI、全书XeLaTeX/Biber联编及独立专家审校仍未完成，不能标记出版定稿。
 
 提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/01c36fde4d78b5c28eeb75a9072380062c368d66)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/4897283badef9106541544a5c273954ceb1c2900)、[回归审计](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/e49f1f7bbeb0d5d40a1dd90b166bd540f6d71042)。
+
+
+## 出版级综合验收第17批：显式Baker误差、Stewart–Yu原文及根基分层矩判据
+
+复审071、095、099、100相关段落，实质修订071、095、100。实际查看[Stewart–Yu 2001正式论文](https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/s0012-7094-01-10815-6.pdf)第170–171页图像，定理1式(5)、定理2式(6)的指数、最大素因子约定、R*=max(R,16)与分母log₂R均核对一致；补录式(7)最大素因子下界及由定理2与Chebyshev界推出其量级的证明。正式论文的有效性不等于已计算出常数。实际查看[Chim–Shorey–Sinha MPIM 18-51研究稿](https://archive.mpim-bonn.mpg.de/id/eprint/3173/1/preprint_2018_51.pdf)第2–3页图像，核对猜想1.2式(1.3)、定理1.3及1.4，正式2019年PDF链接无法完整打开，未登记为正式版视觉核验。明确c<R^1.72、c<10R^1.62991及c<32R^1.6均以Baker显式猜想为前提。071补充不依赖素数定理的初等显式误差：L=log R、B=log L−log log L−1，当log L≥4时，log(L^k/k!)≤L(1+log B)/B，由阶乘积分界和单调性证明，Baker条件下由此导出递减误差；不声称优于原文精细界或证明Baker猜想。
+
+100按根基预算而非粗略高度计数：ABC条件下B(Y)≪_ξ Y^(2/3+ξ)，用099的两两根基乘积最小值及加权整数和证明。根基级数∑R^(−t)在t>2/3时条件收敛，在0<t≤2/3时由R<c³及本原三元组计数无条件发散，故ABC假设下其收敛横坐标恰为2/3。比值矩∑(c/R^(1+ε))^m在ABC条件下mε>2/3即收敛，因此可把原等价判据的整数矩阶固定为floor(2/(3ε))+1；逆向仍由非负项有界性推出ABC。无条件发散门槛m(2+3ε)≤2与该充分门槛不同，不声称比值矩已具有最优阈值；亦不声称仅根基级数的收敛横坐标为2/3即可反推ABC。
+
+实际JavaScript回归：c≤400的48677组本原三元组检查最小根基数对立方≤R²及R<c³；9个根基预算的有限截断数对计数上界；10000组正有理误差p/q的指定矩阶整数不等式；620组符合阶乘门槛的Baker因子浮点数值对照（非区间算术认证）。共59306项（含浮点对照）。新增Python整数回归入口，完整远端Python脚本尚未原样运行；有限计算不是无限级数收敛、猜想或外部定理的证明。
+
+远端回读主稿与便携内嵌正文、书目一致；100专题、112辅助编号、62书目键保持不变，199处专题引用、63处辅助引用有效，LaTeX环境配对及88条登记双向见证检查通过。主稿238038个UTF-16代码单元、73357个Han脚本字符，非正文净字数。工作流48552512835状态completed/failure；完整PARI、全书XeLaTeX/Biber联编、其余原始文献终审及独立专家审校仍未完成，不能标记出版定稿。
+
+提交：[正文](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/cfc40aa15655050ecf4eac78eda4d51c5e6dfbb7)、[便携源码](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/86c70e82a3aa6626461554ad5165ce3da4a22be0)、[回归审计](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/e2fbbc7c4a4bf0014aa6b0a51ce9437447e5ece0)。
