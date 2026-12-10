@@ -149,6 +149,47 @@ for D in range(1,51):
         third += 1
 print(f"第三批新增有限回归 {third} 项")
 
+
+# 第四批：平方自由权重、最小公倍数重数、最大公因数调和界。
+from math import lcm
+fourth = 0
+for d in range(1,501):
+    fs = factors(d)
+    if len(set(fs)) != len(fs):
+        continue
+    divisors = [j for j in range(1,d+1) if d%j==0]
+    assert sum(lcm(a,b)==d for a in divisors for b in divisors)==3**len(fs)
+    fourth += 1
+for h in range(1,101):
+    divisors = [j for j in range(1,h+1) if h%j==0]
+    for D in range(1,51):
+        lhs = sum((Fraction(gcd(h,k),k) for k in range(1,D+1)),Fraction(0))
+        rhs = len(divisors)*sum((Fraction(1,k) for k in range(1,D+1)),Fraction(0))
+        assert lhs <= rhs
+        fourth += 1
+for x in range(6,82,2):
+    for R in range(1,41):
+        def f_sf(k):
+            fs=factors(k)
+            out=1
+            for p in fs:
+                out*=p-2
+            return out
+        def A(U,b):
+            return sum((Fraction(1,f_sf(k)) for k in range(1,U+1)
+                        if gcd(k,b)==1 and len(factors(k))==len(set(factors(k)))),Fraction(0))
+        norm=A(R,x)
+        for d in range(1,R+1):
+            fs=factors(d)
+            if gcd(d,x)!=1 or len(set(fs))!=len(fs):
+                continue
+            phi=d
+            for p in fs:
+                phi=phi//p*(p-1)
+            assert Fraction(phi,f_sf(d))*A(R//d,x*d)<=norm
+            fourth += 1
+print(f"第四批新增有限回归 {fourth} 项")
+
 if "--log" in sys.argv:
     log = Path(sys.argv[sys.argv.index("--log")+1]).read_text(errors="replace")
     bad = r"undefined references|undefined citations|Citation .* undefined|Reference .* undefined|Missing character:|Overfull \\[hv]box|LaTeX Error|Rerun to get cross-references right"
