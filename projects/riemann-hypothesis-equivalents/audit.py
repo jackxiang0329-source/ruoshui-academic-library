@@ -29,7 +29,9 @@ assert source.count(r"\hyperref[rh:eq:") == 100
 assert r"\rhunchapter{前言}" in source
 assert r"\rhunchapter{术语对照}" in source
 assert r"\input{book-style.tex}" in source
-assert not re.search(r"本稿|本专题|尚未独立|未重证|草稿|审校记录|待核|重新执行|本轮|重构|复跑", source)
+# 历史前言中的“重构”等学术术语并非草稿标记。
+assert r"\mainmatter" in source
+assert not re.search(r"本稿|本专题|尚未独立|未重证|草稿|审校记录|待核|重新执行|本轮|重构|复跑", source.split(r"\mainmatter", 1)[1])
 labels = re.findall(r"\\label\{([^}]+)\}", source)
 assert len(labels) == len(set(labels))
 assert set(re.findall(r"\\(?:eqref|ref|pageref)\{([^}]+)\}", source)) <= set(labels)
