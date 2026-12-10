@@ -724,3 +724,54 @@ for d in range(3,8):
                 assert t**d+2==D*y*w*w
             chapter56_twist+=1
 print(f"第五六章终审回归：签名{chapter56_signatures}、固定差{chapter56_gap}、固定因子{chapter56_divisor}、扭曲{chapter56_twist}组")
+
+# 第七、八章终审：替代Frey模型的局部估计与临界轨道刚性。
+chapter78_curves=chapter78_local=chapter78_critical=0
+for c in range(2,201):
+    for a in range(1,c):
+        b=c-a
+        if gcd(a,b)!=1:
+            continue
+        A,B=2*(a-b),c*c
+        q=A*A-3*B
+        C4,C6=16*q,-64*A**3+288*A*B
+        disc=16*B*B*(A*A-4*B)
+        assert disc==-256*a*b*c**4 and C4**3-C6**2==1728*disc
+        def v2(n):
+            assert n
+            return (abs(n)&-abs(n)).bit_length()-1
+        e=v2(c)
+        assert v2(q)==(0 if e==0 else 2 if e==1 else 5 if e==2 else 4)
+        assert v2(C4)<=9 and 2*abs(disc)>=256*c**5
+        n=a*b*c
+        p=2
+        while p*p<=n:
+            if n%p==0:
+                if p!=2:
+                    assert C4%p!=0
+                    chapter78_local+=1
+                while n%p==0:
+                    n//=p
+            p+=1
+        if n>2:
+            assert C4%n!=0
+            chapter78_local+=1
+        chapter78_curves+=1
+for d in range(2,5):
+    for b in range(1,5):
+        u=[0]
+        for n in range(1,7):
+            u.append(u[-1]**d+b)
+        D=[0]
+        for n in range(1,7):
+            old=1
+            for r in range(1,n):
+                if n%r==0:
+                    old*=D[r]
+            assert u[n]%old==0
+            D.append(u[n]//old)
+            assert n==1 or D[n]>1
+            for r in range(1,n):
+                assert gcd(D[n],D[r])==1 and gcd(u[n],u[r])==u[gcd(n,r)]
+                chapter78_critical+=1
+print(f"第七八章回归：曲线{chapter78_curves}组、奇素数局部{chapter78_local}项、轨道刚性{chapter78_critical}组")
