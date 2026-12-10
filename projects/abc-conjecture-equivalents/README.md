@@ -2,9 +2,9 @@
 
 三千弱水杂谈 · 中文数学专题讲义。复用仓库 ElegantBook 4.7 模板，与黎曼猜想专题并列。主稿：[main.tex](main.tex)。
 
-## 当前状态（第五批已提交）
+## 当前状态（全十章首轮数学复核完成）
 
-100个专题的内容录入已齐备，进入严格审校阶段。最终登记为1基准、44等价表达、39条件推导、16其他专题；等价表达包括同族改写和外引定理，并非44个独立研究方法。详见[全书分类表](classification.md)与[验收清单](acceptance-checklist.md)。尚无成功编译记录，不是出版定稿。
+100个专题已完成首轮分章数学复核，进入出版级综合验收。最终登记为1基准、44等价表达、39条件推导、16其他专题；等价表达包括同族改写和外引定理，并非44个独立研究方法。详见[全书分类表](classification.md)与[验收清单](acceptance-checklist.md)。旧版本曾实际编译，但本次扩写主稿尚未成功全书联编，不是出版定稿。
 
 ## 首批内容（2026-12-10，历史记录）
 
@@ -26,10 +26,12 @@
 在本目录中，使用完整TeX Live、XeLaTeX与Noto CJK或Fandol字体：
 
 ```sh
-TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+python3 -m pip install sympy==1.14.0  # 建议在已激活的虚拟环境中执行
+bash audit.sh
+bash build.sh --compile-only
 ```
 
-封面以TikZ自绘，正文水印为“三千弱水杂谈”。未编译或未视觉核验的版本不作出版定稿声明。
+默认 `bash build.sh` 先运行数学审计再编译；`--compile-only` 单独执行编译，不代表数学审计通过。两个阶段均通过才满足构建验收条件。构建脚本启用 Biber，检查实际生成的书目键、日志及源码与 PDF 的 SHA-256；不要使用 `-bibtex-` 禁用书目后端。封面以TikZ自绘，正文水印为“三千弱水杂谈”。未编译或未视觉核验的版本不作出版定稿声明。
 
 ## 本轮质检记录
 
@@ -255,3 +257,16 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 ## 出版终审第5批：第九、十章（第一轮人工复核覆盖100个专题）
 
 本批逐条复核最后14个专题（其中2个经典等价表达），累计覆盖十章100专题及44个经典等价表达。修订15处既有正文：归一化判别式与截断根基损失的等号充要条件、模型与支集适用范围、次数1覆盖、误差函数局部有界性、几何整曲线、正特征纤维长度及野分歧严格性、Nevanlinna有限逆像计数、凸组合及分箱的非空条件、校正后模数必大于1、预印本日期及已发表外部输入说明。新增sharp-asymptotic-inversion定理，在假设 log log c≤κ log R/log log R 下，通过重复代入严格推出 liminf log R/(log log c·log log log c)≥1/κ；该反演以预印本陈述为前提，不等于经典ABC。复核[Pasten v1](https://arxiv.org/pdf/2612.02284v1)第1、5、6页原始图像（arXiv提交12月1日，PDF署12月2日）及[Vojta 1998](https://arxiv.org/pdf/math/9806171)第6页猜想2.1、2.3；复查例外集论文arXiv:2410.12234的v2版本记录。van Frankenhuijsen 2020年原PDF此次访问未成功，未冒称重新核对其原页。实际在连接器计算环境执行3440项局部不同指数代数比较、3160项校正因子互素检查、377项有限域Frobenius恒等式，共6977项精确有限检查，以及539项浮点标量反演检验；浮点检查不计为精确整数证明，也不构造真实局部域扩张。对应Python代码已提交，但未运行全套Python。主稿 [685bb26](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/685bb2613f455cc61c3deb3c00fee0297a24c74c)，质检 [6960ce7](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/6960ce7eafb8217d681914a50bb263f2bd8e9832)，单文件 [af676af](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/af676af76911dd1102dc800e1e8174630d413d81)。远端回读：100专题（基准1、等价44、条件推论39、其他16），112辅助标签，60项书目，210662个JavaScript UTF-16源码代码单元；正文、书目、布局、标签、专题引用、LaTeX环境配对及44组逐专题正反方向均一致。最新[CI运行48537362891](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48537362891)的compile及audit均failure，两个日志接口实际返回404 BlobNotFound，根因未定位。第一轮分章数学人工复核覆盖全部专题，不是全部外部定理重证、独立专家认证或出版定稿。下一阶段优先解除编译阻塞、执行全套审计、核对所有原始文献及统一符号术语，再以真实PDF逐页视觉验收；不宣称经典ABC已证明。
+
+
+## 出版级综合验收第1批：构建及审计入口修复
+
+当前正文未改动：100专题、112项辅助结论、60个书目键全部被引用；主稿210662个JavaScript UTF-16源码单元，全文源码包含64577个Han脚本字符（含前言、标题及注释，不是纯正文净字数）。20万源码规模目标已达成，不得宣称20万中文正文已经达成。
+
+确认README旧命令的 -bibtex- 禁用了书目后端；在隔离环境用最小BibLaTeX样例实际复现：退出码0但无bbl、引用未定义，改用 -bibtex 后实际调用Biber 2.20且产生bbl。旧CI的compile任务重复执行audit.py、audit_dependencies.py，可能在XeLaTeX启动前因审计失败退出；但现有CI未提供步骤或日志，不能据此认定远端失败根因。
+
+新build.sh支持独立编译，清理旧PDF、bbl、blg和log，启用Biber、校验实际bbl书目键全集及blg警告、最终引用及缺字，生成源码和PDF哈希。新audit.sh依次运行audit.py（含audit_height.py）、audit_dependencies.py、audit_nevanlinna.py、audit_elliptic_local.py，分别保留日志及退出码；任何脚本失败整体非零且不跳过后续测试。CI审计使用隔离venv固定SymPy 1.14.0，编译和审计任务彼此独立。audit_elliptic_local.py仍为部分Tate分支，未判定者不视为已完成完整导子验证。
+
+实际将audit.sh及audit_nevanlinna.py复原到临时环境，并用git hash-object核对分别为6f0ea5dc2091c729b5bfd504b7f4b6cab24d5403及dee3977babea683ac4b4ff97a32b171a6ea08d63，与远端完全一致。原版Nevanlinna脚本实际执行：81个有理映射、810组精确检查通过。audit.sh以该真实脚本和另外三个测试占位脚本测试：全成功时返回0，注入首项退出7时仍执行后续全部脚本、记录7、整体退出1。此为入口控制流测试，不是完整全书审计通过。当前容器git ls-remote仍报Could not resolve host: github.com，未取得完整主稿本地编译。
+
+提交： [build.sh](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/fa7a3146819eba3c9d9cc58e1c476e755169dcc8)、[audit.sh](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/c0fd518764fcc59445817f8e63f311c1aca6bb91)、[CI](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/e0d1adbdf0365150bf20e2eacd28b0214896eb36)。新工作流[48538330144](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48538330144)仍failure；构建故障根因未定位。未生成新版全书PDF，不标记出版定稿。
