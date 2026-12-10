@@ -147,3 +147,7 @@ TEXINPUTS='.:../../templates/elegantbook//:' latexmk -xelatex -bibtex- -interact
 ## 第七轮续审（全公式及书目实编译）
 
 [续审记录](review-round-07-continuation.md) · [独立组件测试脚本](audit_components.py) · [单文件离线入口](portable/abc-portable.tex)。945个不同公式（82行间、863行内）逐个实编译通过，19项完整书目Biber/XeLaTeX联编通过；校验值与远端源码一致。最小运行器探针48503996036同样失败且日志不可用，说明阻塞不限于TeX构建。单文件内嵌原版类、书目与100专题，已回读对比，尚未实际编译。完整ElegantBook及逐页PDF验收仍未完成。
+
+## 第七轮全书实际编译成功（2026-12-10）
+
+[完整编译与PDF检查记录](review-round-07-full-build.md) · [已修订主稿](main.tex) · [单文件离线入口](portable/abc-portable.tex)。用户上传源码后，以原版ElegantBook实际XeLaTeX/Biber联编成功，修复061超宽、039疏松排版，优化目录和中文字体面。最终38页A4、19项文献、113个书签、510个内部命名链接无失效目标，23种字体全部嵌入及Unicode映射，末轮指定错误/警告模式无匹配；38页缩略图总览通过。远端主稿blob与本地实编译源码一致。完整PDF在对话交付，未上传仓库二进制；GitHub Actions阻塞未解决，原件待核及独立专家终审尚未完成。
