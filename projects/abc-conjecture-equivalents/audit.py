@@ -23,7 +23,7 @@ for kind, env in re.findall(r"\\(begin|end)\{([^}]+)\}", s):
 assert not stack
 bib = Path(__file__).with_name("references.bib").read_text(encoding="utf-8")
 keys = re.findall(r"^@\w+\{([^,]+),", bib, re.M)
-assert len(keys) == 33
+assert len(keys) == 35
 assert r"\addbibresource{references.bib}" in s
 assert r"\printbibliography" in s
 assert r"\begin{thebibliography}" not in s
@@ -212,3 +212,18 @@ for u in range(1, 8):
                 assert u*(1+delta)/(u-v*delta) == 1+eps
                 transfer_count += 1
 print(f"临界指数传递有限回归：{transfer_count}组")
+
+# 几何专项：有理点行列式及二次映射的固定约分界。
+geometry_count = 0
+for x in range(-40,41):
+    for y in range(0,41):
+        if gcd(x,y) != 1:
+            continue
+        F,G = x*x+y*y,x*x-y*y
+        assert gcd(F,G) == (2 if x%2 and y%2 else 1)
+        assert max(x*x,y*y) <= F <= 2*max(x*x,y*y)
+        for u,v in ((0,1),(1,1),(1,0),(2,3),(-3,5)):
+            L = u*y-v*x
+            assert abs(L) <= 2*max(abs(x),abs(y))*max(abs(u),abs(v))
+            geometry_count += 1
+print(f"射影坐标和固定约分有限回归：{geometry_count}组")
