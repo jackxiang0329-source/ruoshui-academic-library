@@ -23,7 +23,7 @@ for kind, env in re.findall(r"\\(begin|end)\{([^}]+)\}", s):
 assert not stack
 bib = Path(__file__).with_name("references.bib").read_text(encoding="utf-8")
 keys = re.findall(r"^@\w+\{([^,]+),", bib, re.M)
-assert len(keys) == 30
+assert len(keys) == 33
 assert r"\addbibresource{references.bib}" in s
 assert r"\printbibliography" in s
 assert r"\begin{thebibliography}" not in s
@@ -193,3 +193,22 @@ for n in range(1,1001):
         assert x*P>=rad(n)
         local_review+=1
 print(f"第二轮回归：12、{pyth_review}、{phi_review}、{local_review}组")
+
+# 二次深化：独立辅助结论编号及链接目标。
+aux_labels = re.findall(r"\\abc(?:lemma|theorem)\{([^}]+)\}", s)
+assert len(aux_labels) == len(set(aux_labels))
+assert set(re.findall(r"\\abcauxref\{([^}]+)\}", s)) <= set(aux_labels)
+print(f"独立辅助结论编号与引用：{len(aux_labels)}项")
+# 临界指数传递的精确有理数恒等式
+from fractions import Fraction
+transfer_count = 0
+for u in range(1, 8):
+    for v in range(8):
+        for p in range(1, 11):
+            for q in range(1, 11):
+                eps = Fraction(p,q)
+                delta = u*eps/(u+v*(1+eps))
+                assert u-v*delta > 0
+                assert u*(1+delta)/(u-v*delta) == 1+eps
+                transfer_count += 1
+print(f"临界指数传递有限回归：{transfer_count}组")
