@@ -23,7 +23,7 @@ for kind, env in re.findall(r"\\(begin|end)\{([^}]+)\}", s):
 assert not stack
 bib = Path(__file__).with_name("references.bib").read_text(encoding="utf-8")
 keys = re.findall(r"^@\w+\{([^,]+),", bib, re.M)
-assert len(keys) == 54
+assert len(keys) == 60
 assert r"\addbibresource{references.bib}" in s
 assert r"\printbibliography" in s
 assert r"\begin{thebibliography}" not in s
@@ -559,3 +559,7 @@ for c in range(2,201):
         assert min(x*y,x*z,y*z)**3<=(x*y*z)**2
         pair_checks+=1
 print(f"例外集根基数对比较：{pair_checks}组")
+
+# 加权插值与有限群正交计数的独立标准库审计。
+import runpy
+runpy.run_path(str(Path(__file__).with_name("audit_height.py")))
