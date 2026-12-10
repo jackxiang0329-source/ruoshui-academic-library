@@ -436,6 +436,62 @@ for x in range(100,1001,10):
 assert Fraction(10563230822545808,4000000000000000)-4*Fraction(491163149320,10**12)==Fraction("0.676155108356452")>Fraction("0.676")
 print(f"第十批排序及补偿有限回归 {tenth} 项；另核对0.676常数")
 
+
+# 第十一批：十五项逐点核对，采用满足 H/A<=C、F^3<x 的整数阈值，
+# 单独核验纯有限代数，不模拟解析极限或全部原参数。
+eleventh=0
+for x0,A,B,C,E,F,H in ((30000,3,8,17,20,25,50),
+                      (90000,3,12,19,29,41,56),
+                      (400000,5,14,23,37,53,115)):
+    assert 0<A<B<C<E<F and H<=A*C and F**3<x0
+    for a0 in range(A,x0,2):
+        fs0=factors(a0)
+        if len(set(fs0))!=len(fs0) or any(p<A for p in fs0):
+            continue
+        def ok(selected,t):
+            return all(v>=t for v in fs0 if v not in selected)
+        def S(t):
+            return int(min(fs0)>=t)
+        U=[0]*16
+        V=J=G=K=Jp=S1p=S3p=S4a=0
+        for p in fs0:
+            U[1]+=int(A<=p<B and ok((p,),p))
+            U[2]+=int(A<=p<F)
+            U[3]+=int(A<=p<E)
+            V+=int(A<=p<B)
+            S1p+=int(B<=p<E and ok((p,),B))
+        for p,q in combinations(fs0,2):
+            U[4]+=int(A<=p<q<B)
+            U[5]+=int(A<=p<B<=q and p*q<H)
+            U[6]+=int(A<=p<B and C<=q<E and ok((p,q),p))
+            bound=p*q*q<x0
+            U[7]+=int(F<=p and bound and ok((p,q),q))
+            U[8]+=int(E<=p and bound and ok((p,q),q))
+            U[9]+=int(A<=p<F<=q and bound and ok((p,q),q))
+            U[10]+=int(B<=p<E<=q and bound and ok((p,q),F))
+            G+=int(A<=p<B<=q<C and ok((p,q),p))
+            S3p+=int(B<=p<E<=q and bound and ok((p,q),q))
+        for p,q,r0 in combinations(fs0,3):
+            U[11]+=int(B<=p<q<r0<E and ok((p,q,r0),q))
+            U[12]+=int(B<=p<E and F<=q<r0 and p*r0*r0<x0 and ok((p,q,r0),q))
+            J+=int(A<=p<q<r0<B and ok((p,q,r0),p))
+            Jp+=int(A<=p<q<B<=r0 and q*r0<H and ok((p,q,r0),p))
+            K+=int(B<=p<E<=q<r0<F and ok((p,q,r0),r0))
+            S4a+=int(A<=p<q<r0<F and ok((p,q,r0),q))
+        for p,q,r0,s0 in combinations(fs0,4):
+            U[13]+=int(A<=p<q<r0<s0<B and ok((p,q,r0,s0),q))
+            U[14]+=int(A<=p<q<r0<B<=s0 and r0*s0<H and ok((p,q,r0,s0),q))
+            U[15]+=int(B<=p<E<=q<r0<s0<F and ok((p,q,r0,s0),r0))
+        assert 2*S(B)==2*S(A)-U[1]-V+U[4]-J
+        assert S1p==U[3]-V-G-U[6]
+        assert S3p==U[10]-U[12]+K
+        assert G>=U[5]-Jp
+        assert S4a-J-Jp-K>=-U[13]-U[14]+U[15]
+        rhs=4*S(A)-U[1]-U[2]-U[3]+U[4]+U[5]+U[6]-2*U[7]-2*U[8]-U[9]-U[10]+U[11]+U[12]-U[13]-U[14]+U[15]
+        assert rhs<=4*int(len(fs0)<=2)
+        eleventh+=6
+print(f"第十一批十五项逐点有限回归 {eleventh} 项")
+
 if "--log" in sys.argv:
     log = Path(sys.argv[sys.argv.index("--log")+1]).read_text(errors="replace")
     bad = r"undefined references|undefined citations|Citation .* undefined|Reference .* undefined|Missing character:|Overfull \\[hv]box|LaTeX Error|Rerun to get cross-references right"
