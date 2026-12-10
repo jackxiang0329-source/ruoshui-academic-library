@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % 单文件离线构建入口；请置于空目录，执行 latexmk -xelatex abc-portable.tex。
 % 内嵌原始仓库模板及书目；不得在已有同名文件的目录编译。
-% 来源 blob: main=385abaa8d0a3bfb6a6d8f94d577cc8a1090439ce; bib=7d8a75d3ad80055d20fd09ee8fabf6e051d731e4; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
+% 来源 blob: main=5181efa27f187e3f99c6501b8eaf44fadb91224e; bib=7d8a75d3ad80055d20fd09ee8fabf6e051d731e4; class=53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2
 \begin{filecontents*}{elegantbook.cls}
 % -----------------------------------------------------------------------------
 % Start of file `elegantbook.cls'.
@@ -7312,7 +7312,7 @@ K(a-p_*)\le \sum_i y_i\delta_i\le K(b-p_*).
 \begin{proof}
 除以 $K>0$ 后，在 $\delta_i$ 的权重 $y_i/K$ 之外，给0补充权重 $1-\sum_i y_i/K$。所有参与凸组合的点（包括0）均位于 $[a-p_*,b-p_*]$。凸组合仍在该区间内，乘回 $K$ 即得。
 \end{proof}
-Pasten 第6页第5.4节的分箱中心是已选箱内的参考向量，故每一坐标的同箱差值区间确实包含0。由上引理可补全原文从单边不等式过渡至取值范围的说明。此处并非仅因各差值绝对值至多 $1/m$ 就断言范围至多 $1/m$，也不需要将箱内参考点选在区间中心。
+Pasten 第6页第5.4节的舍入差以已选箱内的参考向量为基准，故每一坐标的同箱差值区间确实包含0。由上引理可补全原文从单边不等式过渡至取值范围的说明。此处并非仅因各差值绝对值至多 $1/m$ 就断言范围至多 $1/m$，也不需要将箱内参考点选在区间中心。
 
 \paragraph{第3节的高度不等式：分母与整数行列式。}
 在前面的加权注入性定理中，进一步要求 $|v_i|\le mq/2$，令 $S=V\cup(V+e')$，其中 $e'=(1,0,\ldots,0)$。取整数 $Q\ge2$，并将分母与 $Q$ 互素的有理数构成的环记为
@@ -7384,7 +7384,43 @@ $2^K\exp(h_S(\psi)+(K-|\beta|)t)$。Hadamard 不等式（参见 \cite{hornjohnso
 \]
 除以 $DN_1$，再用 $D-|\beta|>D/2$ 与 $q/D=1/(m+1)$ 即得结论。
 \end{proof}
-这对应 \cite{pasten2026bound} 第3--4页引理3.1。原文最后一段出现的 $N!$ 应按求和指标理解为 $N_1$ 项；本证明直接使用第二族行数而不依赖该排印。局部化整除、非零子式和消元前的实范数上界是三个独立步骤，缺一不可。
+这对应 \cite{pasten2026bound} 第3--4页引理3.1。
+
+\paragraph{行数与整除指数的精确计算。}
+令 $L=\lceil D/2\rceil-1$，则第二族行的指标恰为 $|\beta|\le L$。将松弛变量 $\beta_m=L-|\beta|$ 加入后，每个指标对应 $L$ 的一个 $m+1$ 元非负整数分拆（有序）。由隔板计数及坐标对称性，
+\[
+N_1=\binom{L+m}{m},\qquad
+\sum_\beta|\beta|=\frac{mL}{m+1}N_1 .
+\]
+第一族按 $r$ 分层亦有精确行数
+\[
+N_0=\sum_{r=0}^m\binom{D-1-qr+m}{m}.
+\]
+因此非零子式的整除指数为
+\[
+J=\sum_\beta(D-|\beta|)
+=N_1\left(D-\frac{mL}{m+1}\right).
+\]
+该式虽以分数书写，实际是整数。它比逐行用 $D-|\beta|>D/2$ 更精确。
+
+为使实范数误差也可核算，仍取 $n=x+\lceil K/2\rceil$。在 $S$ 上，$0\le x+v\cdot y/(mq)<2+2/m\le3$；又 $|v_i|/(mq)\le1/2$ 且 $|y|\le K$，故 $0\le n\le K+4$。因为 $D\ge6$ 且 $K\le4D/3$，有 $n+|y|\le2K+4\le10D/3<4D$。第一族每项绝对值至多 $2^{4D}$，第二族至多 $2^K\exp(h_S(\psi)+(K-|\beta|)t)$。此外
+\[
+N\le(m+2)2^{D+m}\le2^{2D}
+\]
+因为 $m+2\le2^{m+1}$ 且 $2m+1\le D$。从而方阵子式每行的欧氏范数相对于最大元素的附加因子至多 $\sqrt N\le2^D$。Hadamard 不等式遂给出明确的上界
+\[
+\log|\Delta|\le N_1h_S(\psi)
++\sum_\beta(K-|\beta|)t+5ND\log2.
+\]
+结合整除性，除以 $DN_1$ 后得到（$0\le t\le\log Q$）
+\[
+\left(1-\frac{mL}{(m+1)D}\right)(\log Q-t)
+\le\frac{h_S(\psi)}D+\frac{t}{m+1}
++5\left(1+\frac{N_0}{N_1}\right)\log2 .
+\]
+系数严格大于 $(m+2)/(2(m+1))$，而最后一项至多 $5(1+(m+1)2^m)\log2$。这给出原高度引理中绝对隐含常数的一种明确选择；并不计算整个次指数定理的最终常数，因为后者还依赖赋值乘积估计与素数分布等输入。
+
+原文第4页首段的求和项数为 $N_1$；本证明直接使用第二族行数。局部化整除、非零子式和消元前的实范数上界是三个独立步骤，缺一不可。
 
 \paragraph{有限圆周分布的外部输入。}
 对圆周上的 $N$ 个带重数点 $\theta_j$，定义未归一化差异度为
@@ -7394,7 +7430,11 @@ C\left(\frac{N}{L+1}
 +\sum_{b=1}^L\frac1b
 \left|\sum_j e^{2\pi ib\theta_j}\right|\right)
 \]
-且 $C$ 为绝对常数。它适用于重复点及非均匀间距；不能在乘子不与模数互素时擅自删除重复点。
+且 $C$ 为绝对常数。它适用于重复点及非均匀间距；不能在乘子不与模数互素时擅自删除重复点。若希望记录异常常数，设 $C\ge1$ 为上述不等式的一个已给绝对常数，取 $L=\lceil2C/\xi\rceil$。异常时由首项吸收得 $F(r)\ge N\xi/(2C)$，而平方平均和三角不等式给出
+\[
+\sum_r F(r)^2\le4L(X+2A)N.
+\]
+故异常数至多 $16C^2L(X+2A)/(N\xi^2)$，又 $L\le(2C+1)/\xi$，可取 $32C^2(2C+1)(X+A)/(N\xi^3)$ 作为明确的异常上界。这里的有效性以给定 Erdős--Turán 常数为前提，不把未指定的 $C$ 当作已经求出的数值。
 
 \abctheorem{multiplier-arc-exception}{离散乘子的圆弧异常数界。}
 设 $J$ 是模整数 $A\ge1$ 的 $N\ge1$ 个互异剩余类，$X\ge1$，$0<\xi<1/4$。除
