@@ -432,3 +432,12 @@ GitHub Actions第16次运行（48713192490）compile及audit均报告失败，�
 正文及编译修复4ee36ead8d2f65f24faa358840f1fc214002b2ac，审计888f5cdbd295e0f73128807bc0b4a6b5498c7420。实际独立Python枚举61447组有限整数容量、预算及可行向量，分别比较平方、立方凸目标，全部通过；登记review43_audit。重新读取远端静态检查：{"topics":100,"chapters":10,"aux":138,"edges":168,"topicrefs":68,"proofs":133,"proofEnds":133,"han":55700,"bib":28,"missing":[],"unused":[],"registry":43,"missingFunctions":[],"dangerousSubstack":false,"fixedSubstack":true}。完整audit.py未执行。有限测试不是一般Laplace证明或零点密度估计。
 
 实际将新增引理陈述及证明复制入临时ctexart/Fandol/A4文档，连续两次XeLaTeX成功，1页A4，字体嵌入，无Overfull、缺字、LaTeX Warning及硬错误，已查看页面；未联编新引理后的文献说明及真实交叉引用。当前本地xelatex、latexmk可用，未找到ElegantBook类，github.com无DNS解析结果。审计提交工作流：[{"id":48788679888,"number":124,"status":"completed","conclusion":"failure"}]；任务：[{"name":"compile","conclusion":"failure","steps":null},{"name":"audit","conclusion":"failure","steps":null}]。最新全书实际编译、完整审计、全书出版级逐页校样及独立专家终审仍未验收。不能以旧109页校样或局部编译证明最新版已成功。二元哥德巴赫猜想未解决。
+
+
+## 全书严格审校第四十四轮
+
+冻结100专题、10章。新增pintz-case-eight-margin（139条辅助结论）：在明确有限零点族及原刊(9.31)–(9.32)式权重输入下，保留排斥指数中的ε，拆分完整最小参数权重与其余权重，利用L*≥3.96及有理数指数级数证书得总尾权<0.3，并控制最大类尾权≤(52/5)l^{11/7}，推出平方和<1−l。只有另有统一l≥h>0才能取得固定间隙；不将log q和log X归一化距离混同。补充有限上端计数积分的精确端点项及第9节十进小数核算。实际查看arXiv:1804.09084v2第38–43页PDF截图，核对(2.44)的HTML定义、(9.2)、(9.5)–(9.6)、(9.13)–(9.30)、(9.31)–(9.37)。原文(9.5)印c4*=0.715，(9.28)写0.0715，标为待核对数值不一致，不擅自选定较小值；仅在给定原文数值输入下核算0.98311306与0.9999046941。未重证引理6、7及解析密度输入，也未核验陈氏1973年原刊；不宣称否定原论文或解决二元猜想。前言同步扩充。
+
+正文ac9fef49fb79ce1703c560b08e1e000b738206d4，审计674eadaaeb73b71230d77c1510db4de670a0d57f。实际本地Python Fraction执行5项有理数证书，全部通过，登记review44_audit。重新读取远端静态检查：{"topics":100,"chapters":10,"aux":139,"edges":168,"topicrefs":68,"proofs":134,"proofEnds":134,"han":56359,"bib":28,"missing":[],"unused":[],"registry":44,"missingFunctions":[],"fixedSubstack":true}。完整audit.py未执行；显式依赖顺序检查不代替隐含假设终审。
+
+实际将新引理陈述及证明复制至临时ctexart/Fandol/A4文档，连续两次XeLaTeX成功生成1页A4，字体嵌入，日志未检出Overfull、缺字、LaTeX Warning或未定义控制序列，已查看渲染页。新引理后的原文讨论未联编，非ElegantBook全书验收。本地没有完整当前工作区，kpsewhich未找到ElegantBook类，github.com无DNS解析结果；Library仅有第四十一轮109页旧校样和补丁，无最新源码压缩包，第124次工作流无构建产物。审计提交工作流：[{"id":48789713794,"number":127,"status":"completed","conclusion":"failure"}]；任务：[{"name":"compile","conclusion":"failure","steps":null},{"name":"audit","conclusion":"failure","steps":null}]。最新版全书编译、完整审计、出版级逐页校样及独立专家终审未验收。二元哥德巴赫猜想未解决。
