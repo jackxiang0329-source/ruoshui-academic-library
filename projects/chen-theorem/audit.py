@@ -24,7 +24,30 @@ for typ, name in re.findall(r"\\(begin|end)\{([^}]+)\}", tex):
     else:
         assert stack and stack.pop() == name, name
 assert not stack
-assert len(re.findall(r"\\chapter\{", tex)) == 5
+# 章节重组后，以稳定章标签核查结构，而非沿用原先五章的断言。
+chapter_labels = re.findall(r"\\chapter\{[^}]+\}\\label\{(ch:[^}]+)\}", tex)
+assert chapter_labels == [
+    "ch:scope", "ch:finite", "ch:1966", "ch:1973base",
+    "ch:conversion", "ch:remainder", "ch:mainterm", "ch:theoremone",
+    "ch:theoremtwo", "ch:1978", "ch:half", "ch:strong",
+    "ch:mixed", "ch:verification",
+], chapter_labels
+# 仅检查显式 LaTeX 引用，不把无环性误作数学独立性或完整性。
+nodes = re.findall(
+    r"\\begin\{(?:cllemma|clprop)\}\[[^\n]*?\]\\label\{([^}]+)\}"
+    r"([\s\S]*?)\\end\{proof\}", tex)
+assert len(nodes) == len(re.findall(r"\\begin\{proof\}", tex))
+proof_index = {label: i for i, (label, _) in enumerate(nodes)}
+assert len(proof_index) == len(nodes)
+edges = {
+    label: set(re.findall(r"\\ref\{([^}]+)\}", body)) & proof_index.keys()
+    for label, body in nodes
+}
+# 所有显式证明间引用须指向本书已在前文出现的结论。
+assert all(proof_index[dep] < proof_index[label]
+           for label, deps in edges.items() for dep in deps), "出现前向证明依赖"
+print(f"结构检查：{len(chapter_labels)}章、{len(nodes)}项编号证明、"
+      f"{sum(map(len, edges.values()))}条显式证明依赖")
 assert Fraction("9.976") - (Fraction("15.355") + Fraction("4.4")) / 2 == Fraction("0.0985")
 
 if "--log" in sys.argv:
