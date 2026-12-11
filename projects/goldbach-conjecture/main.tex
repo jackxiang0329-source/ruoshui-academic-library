@@ -286,6 +286,9 @@ Pintz 第一篇论文的主引理1不仅给出广义奇异级数的支配关系�
 \paragraph{有限区间均方与主弧的定量衔接。}
 Ramanujan 和的平方可以展开为非负的除数指标组合，从而在从1开始的有限区间得到由欧拉函数控制的精确二次矩上界。结合欧拉函数相关权重的平均估计，可不损失额外小幂地控制奇异级数的均方截断尾；变宽主弧的积分截断据此获得相应的范数节省。真实指数和与主弧模型之差则通过 Fourier Bessel 不等式直接控制其系数平方和。Bhowmik 与 Grimmelt 的综述 \cite{bg2026} 第2.1节及第4节分别展示局部主项与经典几乎所有定理的背景。这些均方估计可以导出稀疏例外集，却不能保证每个偶数的余项都小于主项。
 
+\paragraph{移位相关的统一性。}
+固定移位的混合矩可通过多重除数展开计算，但若用移位差值的乘积控制最小公倍数，隐常数便可能随移位增大。直接对无约束非负主项作局部边际求和，可以获得不依赖移位的尾界，并允许相同移位或随主变量增长的移位。此类统一性只属于奇异级数模型，不能自动转化为真实素数表示数的统一相关定理。
+
 \par\hfill 三千弱水杂谈
 \par\hfill 2026年12月10日
 
@@ -810,24 +813,57 @@ K(a)=4\prod_{\substack{\ell>2\\\ell\mid a}}
 \end{proof}
 
 
-\gbtheorem{singular-mixed-shift-moments}{多个固定移位的混合矩}
-设 $a_1,\ldots,a_m$ 为互异非负整数，$k_1,\ldots,k_m$ 为固定正整数，$K=\sum_jk_j$。则
+\gblemma{mixed-lcm-marginal}{多重最小公倍数主项的统一边际尾界}
+沿用定理~\gbauxref{singular-higher-moments} 的权重 $h_{k_j}$。固定正整数 $m,k_1,\ldots,k_m$，记 $K=\sum_j k_j$。对任意 $Y\ge1$ 及 $1\le j\le m$，
+\[
+\sum_{\substack{d_1,\ldots,d_m\ge1\\d_j>Y}}
+\frac{\prod_i h_{k_i}(d_i)}{[d_1,\ldots,d_m]}
+\ll_{\boldsymbol k}\frac{(1+\log Y)^{k_j}}Y.
+\]
+不限制 $d_i$ 之间的公因数；全部主项之和亦为有限常数，仅依赖指数向量。
+\begin{proof}
+由非负性，先在有限奇素数集上求和，再单调扩展至全部奇素数。固定 $d_j$ 为奇平方自由数。对于 $p\mid d_j$，其局部因子（含 $h_{k_j}(p)$）恰为
+\[
+\frac{h_{k_j}(p)}p\prod_{i\ne j}(1+h_{k_i}(p)).
+\]
+对于 $p\nmid d_j$，其局部因子恰为
+\[
+1+\frac{\prod_{i\ne j}(1+h_{k_i}(p))-1}p.
+\]
+后者为 $1+O_{\boldsymbol k}(p^{-2})$，故全部此类因子的乘积一致有界。定义奇平方自由数上的非负乘性权重 $u_j$，令
+$u_j(p)=h_{k_j}(p)\prod_{i\ne j}(1+h_{k_i}(p))$，$u_j(1)=1$，其余置零。因为 $u_j(p)=k_j/p+O_{\boldsymbol k}(p^{-2})$，定理~\gbauxref{singular-higher-moments} 中的非负卷积支配论证同样给出
+$\sum_{d\le T}u_j(d)\ll_{\boldsymbol k}(1+\log T)^{k_j}$，及
+$\sum_{d>Y}u_j(d)/d\ll_{\boldsymbol k}(1+\log Y)^{k_j}/Y$。
+由前述局部分解，固定 $d_j$ 的全部边际和不超过常数乘 $u_j(d_j)/d_j$，故所求尾界成立。对所有 $d_i$ 的无约束主项也可直接写成
+$\prod_{p>2}(1+(\prod_i(1+h_{k_i}(p))-1)/p)$，其因子为 $1+O_{\boldsymbol k}(p^{-2})$，所以绝对收敛。此处未使用移位的差值，也不要求模数彼此互素。
+\end{proof}
+
+\gbtheorem{singular-mixed-shift-moments}{多个移位的统一混合矩}
+设 $a_1,\ldots,a_m$ 为任意非负整数，$k_1,\ldots,k_m$ 为固定正整数，$K=\sum_jk_j$。记 $T_j=X+a_j$，$X\ge2$，则
 \[
 \sum_{n\le X}\prod_{j=1}^m\mathfrak S(2(n+a_j))^{k_j}
 =C_{\boldsymbol a,\boldsymbol k}X+
-O_{\boldsymbol a,\boldsymbol k}((1+\log X)^K),
+O_{\boldsymbol k}\left(\prod_j(1+\log T_j)^{k_j}\right),
 \]
-其中常数是局部平均的绝对收敛乘积
+其中
 \[
 C_{\boldsymbol a,\boldsymbol k}
 =2^K\prod_{p>2}\frac1p
 \sum_{t\bmod p}\prod_j F_p(2(t+a_j))^{k_j}.
 \]
-此处 $F_p$ 为引理~\gbauxref{local-normalization} 的局部因子。
+此处 $F_p$ 为引理~\gbauxref{local-normalization} 的局部因子。误差常数与移位无关；特别地，当 $0\le a_j\le X$ 时，误差为 $O_{\boldsymbol k}((1+\log X)^K)$。
 \begin{proof}
-按定理~\gbauxref{singular-higher-moments} 展开各因子，得到非负的多重除数和。固定平方自由奇数 $d_j$，同余 $n\equiv-a_j\bmod d_j$ 可解当且仅当 $(d_i,d_j)\mid a_i-a_j$ 对所有 $i,j$ 成立；可解时为模 $D=[d_1,\ldots,d_m]$ 的一个类。令 $\Delta=\prod_{i<j}|a_i-a_j|$（空积为1）。若某素数同时出现在 $r$ 个 $d_j$ 中，则它至少整除 $\binom r2$ 个差，且 $\binom r2\ge r-1$；故 $\prod d_j/D\mid\Delta$。于是主项绝对和受
-$\Delta\prod_j\sum_d h_{k_j}(d)/d$ 控制。对 $d_j\le X+a_j$ 的有限和，计数取整误差由 $\prod_j\sum_{d\le X+a_j}h_{k_j}(d)$ 控制，为所述对数幂。补全主项时，按至少一个 $d_j>X+a_j$ 分拆，用前一定理的尾界及 $D^{-1}\le\Delta/\prod d_j$，乘回 $X$ 后亦不超过所述误差。
-最后按素数分解绝对收敛主项：模 $p$ 的可解选择正对应局部平均中的指标乘积，基础因子由 $(2C_2)^K$ 补入，得到公式。若移位重复，先合并相同移位的指数再应用，不可把 $\Delta=0$ 当成有限上界。此为奇异级数混合矩，而非任意素数模式的逐点存在定理。
+按定理~\gbauxref{singular-higher-moments} 展开各因子，得到非负的多重除数和。固定平方自由奇数 $d_j$，同余 $n\equiv-a_j\bmod d_j$ 可解当且仅当 $(d_i,d_j)\mid a_i-a_j$ 对所有 $i,j$ 成立；可解时为模 $D=[d_1,\ldots,d_m]$ 的一个类。这一判据也允许相同移位。对每个可解类，区间 $1\le n\le X$ 的计数为 $X/D+O(1)$，且绝对误差不超过1，不要求 $D\le X$。有限范围为 $d_j\le T_j$；总取整误差由
+$\prod_j\sum_{d\le T_j}h_{k_j}(d)$ 控制，至多为所述对数乘积。
+ 
+主项的全部非负和受引理~\gbauxref{mixed-lcm-marginal} 的无约束主项支配；尾项按至少一个 $d_j>T_j$ 分拆，乘回 $X$ 后不超过
+\[
+O_{\boldsymbol k}\left(
+\sum_j \frac{X}{T_j}(1+\log T_j)^{k_j}\right),
+\]
+此项被前述对数乘积吸收。故不再需要用移位差值的乘积支配公因数，也不会在相同移位处出现零因子。
+ 
+最后按素数分解绝对收敛主项。模 $p$ 的可解选择正对应局部平均中的指标乘积；恢复基础因子 $(2C_2)^K$ 即得常数。每个局部因子相对于基础因子的比值为 $1+O_{\boldsymbol k}(p^{-2})$，与移位一致；故乘积绝对收敛且为正。相同移位还可直接合并指数，两种计算给出相同常数。以上只研究奇异级数模型的混合矩，并未假定实际素数表示服从 Hardy--Littlewood 渐近。
 \end{proof}
 
 \chapter{Fourier 正交性与圆法}
