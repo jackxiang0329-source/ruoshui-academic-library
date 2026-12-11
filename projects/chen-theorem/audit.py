@@ -735,3 +735,86 @@ def review_conversion():
     assert (selberg,char,blocks)==(968,28800,144)
     print(f"第二十批专项复审：Selberg={selberg}，特征/Euler={char}，截断={blocks}，合计={selberg+char+blocks}")
 review_conversion()
+
+# 第二十一批：主项积分的独立整数复算及固定偶数移位的闭端点。
+# 专项范围与历史回归可能重叠，不加入历史累计。
+def review_main_shift():
+    from fractions import Fraction as F
+    from math import gcd, isqrt
+    def ceil(n,d):
+        return -(-n//d)
+    def log_bounds(p,q,J,K):
+        v,w=p-q,p+q
+        lo=hi=0
+        for k in range(1,2*K,2):
+            a,b=2*J*v**k,k*w**k
+            lo+=a//b
+            hi+=ceil(a,b)
+        k=2*K+1
+        hi+=ceil(2*J*v**k*w*w,k*w**k*(w*w-v*v))
+        return lo,hi
+    N=4096; J=10**12; d=30*N
+    left=right=0
+    for j in range(N+1):
+        a=3*N+7*j
+        lo,hi=log_bounds(2*d-3*a,d,J,10)
+        if j:
+            right+=lo*d*d//(a*(d-a))
+        if j<N:
+            left+=ceil(hi*d*d,a*(d-a))
+    I=(7*right//d,ceil(7*left,d))
+    assert I==(490827284343,491163149320),I
+    J=10**15
+    l2,u2=log_bounds(2,1,J,20)
+    l43,u43=log_bounds(4,3,J,20)
+    l32,u32=log_bounds(3,2,J,20)
+    K4=2*J-9*u43-u2+3*l32
+    profile=F(8*(2*l2+K4),4*J)
+    assert profile==F(10563230822545808,4000000000000000)
+    assert profile-4*F(I[1],10**12)>F('0.676')
+    M=1300; spf=list(range(M+1))
+    for p in range(2,isqrt(M)+1):
+        if spf[p]==p:
+            for n in range(p*p,M+1,p):
+                if spf[n]==n:
+                    spf[n]=p
+    fs=[()]*(M+1)
+    for n in range(2,M+1):
+        fs[n]=(spf[n],)+fs[n//spf[n]]
+    ps=[n for n in range(2,M+1) if spf[n]==n]
+    cases=checks=triples=small=endpoint=0
+    for h in (-30,-12,-6,-2,2,6,12,30):
+        for X2 in (*range(201,2002,17),862):
+            U2=X2+2*h
+            if U2<6:
+                continue
+            A=[p+h for p in ps if 3<=p and 2*p<=X2 and p+h>=3 and gcd(p,h)==1]
+            total=0
+            R=sum(1 for p in ps if 2*p<=X2 and p+h>=2 and len(fs[p+h])<=2)
+            R_sf=sum(1 for p in ps if 2*p<=X2 and p+h>=2 and len(fs[p+h])<=2 and len(set(fs[p+h]))==len(fs[p+h]))
+            for a in A:
+                ff=fs[a]
+                if any(2*q**10<=U2 for q in ff):
+                    continue
+                k=sum(2*q**3<=U2 for q in set(ff))
+                E=len(set(ff))<len(ff)
+                Q=len(ff)==3 and not E and k==1
+                w=2-k-int(Q)-2*int(E)
+                assert w<=2*int(len(ff)<=2 and not E)
+                total+=w; checks+=1
+                if Q:
+                    p1,p2,p3=ff; p=a-h
+                    assert 2*p1**10>U2 and 2*p1**3<=U2<2*p2**3 and p2<p3
+                    assert 2*p1*p2*p2<U2 and 2*p1*p2*p3<=U2
+                    if 2*p**4>U2:
+                        assert all(p%q for q in ps if 2*q**4<=U2)
+                        triples+=1
+                    else:
+                        small+=1
+                    if 2*a==U2:
+                        endpoint+=1
+            assert total<=2*R_sf<=2*R
+            cases+=1
+    assert (cases,checks,triples,small,endpoint)==(856,82179,418,0,1)
+    print(f"第二十一批专项复审：积分两组端点复算一致；固定移位参数组{cases}，筛后候选{checks}，三元组注入{triples}，闭端点{endpoint}")
+review_main_shift()
