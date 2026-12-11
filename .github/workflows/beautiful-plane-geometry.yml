@@ -47,8 +47,7 @@ jobs:
           bash build.sh 2>&1 | tee build-diagnostics/build.log
           pdffonts main.pdf | tee build-diagnostics/fonts.txt
           pdftotext -layout main.pdf build-diagnostics/text.txt
-          grep -q '平面几何之美' build-diagnostics/text.txt
-          grep -q '福特圆相切定理' build-diagnostics/text.txt
+          python3 -c "from pathlib import Path; t=''.join(Path('build-diagnostics/text.txt').read_text(encoding='utf-8').split()); assert '平面几何之美' in t; assert '福特圆相切定理' in t"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
