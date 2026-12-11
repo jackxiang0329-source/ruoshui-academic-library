@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==137, "辅助编号异常")
+    require(len(aux)==len(set(aux))==138, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -252,7 +252,7 @@ def logical_audit(tex, ids):
     # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
     headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
     order={m[1]:i for i,m in enumerate(headings)}
-    require(len(order)==137,"实际辅助标题异常")
+    require(len(order)==138,"实际辅助标题异常")
     edges=0
     for i,m in enumerate(headings):
         body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
@@ -273,7 +273,7 @@ def logical_audit(tex, ids):
             require(int(dep)<=int(m[1]),f"专题引用顺序异常 {m[1]} -> {dep}")
             topic_edges+=1
     print(f"专题引用顺序检查：{topic_edges}处；仅为显式顺序约束")
-    print("17个双向判据及14个条件输入登记通过；137个辅助编号通过")
+    print("17个双向判据及14个条件输入登记通过；138个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -2236,6 +2236,30 @@ def review42_audit():
                 checks+=1
     print(f"第四十二轮公共模数与同类预算回归：{checks}组")
 
+def review43_audit():
+    """有限整数容量凸预算回归与已知TeX行首方括号回归。"""
+    from itertools import product, combinations_with_replacement
+    tex=(ROOT/"main.tex").read_text(encoding="utf-8")
+    require(r"\\sum_{\\substack{q\\le Q\\\\{}[r_i,r_j]\\mid q}}" in tex,"最小公倍数换行保护")
+    require(r"\\sum_{\\substack{q\\le Q\\\\[r_i,r_j]\\mid q}}" not in tex,"危险的换行可选参数")
+    checks=0
+    for n in range(1,5):
+        for caps0 in combinations_with_replacement(range(5),n):
+            caps=caps0[::-1]
+            for L in range(sum(caps)+2):
+                left=L
+                y=[]
+                for c in caps:
+                    y.append(min(c,left))
+                    left-=y[-1]
+                for x in product(*(range(c+1) for c in caps)):
+                    if sum(x)>L:
+                        continue
+                    for k in (2,3):
+                        require(sum(v**k for v in x)<=sum(v**k for v in y),"凸预算贪心极值")
+                    checks+=1
+    print(f"第四十三轮凸预算精确回归：{checks}组")
+
 AUDIT_TESTS = {
     "finite_audit": finite_audit,
     "advanced_audit": advanced_audit,
@@ -2279,6 +2303,7 @@ AUDIT_TESTS = {
     "review40_audit": review40_audit,
     "review41_audit": review41_audit,
     "review42_audit": review42_audit,
+    "review43_audit": review43_audit,
 }
 
 def main(argv):
