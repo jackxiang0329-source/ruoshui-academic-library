@@ -1576,6 +1576,52 @@ def review24_audit():
     print(f"第二十四轮精确回归：{checks}；共{sum(checks)}组，另核对{endpoints}个整周期取等端点")
 
 
+
+def review25_audit():
+    """有限奇素数乘积的无约束边际分解与移位局部平均。"""
+    from fractions import Fraction as F
+    from itertools import product
+    from math import lcm
+    ps=(3,5,7)
+    ds=[prod(p for p,b in zip(ps,bits) if b)
+        for bits in product((0,1),repeat=len(ps))]
+    checks=[0,0,0]
+    for ks in [(1,1),(1,2),(2,2),(1,1,1),(1,2,3)]:
+        m=len(ks)
+        h=[{d:prod((F(p-1,p-2)**k-1 for p in ps if d%p==0),start=F(1))
+            for d in ds} for k in ks]
+        marg=[{d:F(0) for d in ds} for _ in ks]
+        total=F(0)
+        for tup in product(ds,repeat=m):
+            w=prod((h[j][d] for j,d in enumerate(tup)),start=F(1))/lcm(*tup)
+            total+=w
+            for j,d in enumerate(tup):
+                marg[j][d]+=w
+        rhs=prod((1+(prod((1+h[j][p] for j in range(m)),start=F(1))-1)/p
+                  for p in ps),start=F(1))
+        require(total==rhs,"无约束主项Euler乘积")
+        checks[0]+=1
+        for j in range(m):
+            for d in ds:
+                v=F(1)
+                for p in ps:
+                    other=prod((1+h[i][p] for i in range(m) if i!=j),start=F(1))
+                    v*=h[j][p]*other/p if d%p==0 else 1+(other-1)/p
+                require(v==marg[j][d],"固定除数边际主项")
+                checks[1]+=1
+        for shifts in product(range(5),repeat=m):
+            direct=sum((prod((sum(h[j][d] for d in ds if (n+shifts[j])%d==0)
+                        for j in range(m)),start=F(1))
+                        for n in range(1,106)),F(0))/105
+            loc=prod((sum((prod((1+h[j][p] if (t+shifts[j])%p==0 else F(1)
+                       for j in range(m)),start=F(1)) for t in range(p)),F(0))/p
+                       for p in ps),start=F(1))
+            require(direct==loc,"混合矩局部平均含重复移位")
+            checks[2]+=1
+    require(checks==[5,96,325],"第二十五轮回归计数")
+    print(f"第二十五轮有限回归：{checks}；共{sum(checks)}组")
+
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -1670,5 +1716,6 @@ if __name__ == "__main__":
         review22_audit()
         review23_audit()
         review24_audit()
+        review25_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
