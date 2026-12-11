@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==138, "辅助编号异常")
+    require(len(aux)==len(set(aux))==139, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -252,7 +252,7 @@ def logical_audit(tex, ids):
     # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
     headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
     order={m[1]:i for i,m in enumerate(headings)}
-    require(len(order)==138,"实际辅助标题异常")
+    require(len(order)==139,"实际辅助标题异常")
     edges=0
     for i,m in enumerate(headings):
         body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
@@ -273,7 +273,7 @@ def logical_audit(tex, ids):
             require(int(dep)<=int(m[1]),f"专题引用顺序异常 {m[1]} -> {dep}")
             topic_edges+=1
     print(f"专题引用顺序检查：{topic_edges}处；仅为显式顺序约束")
-    print("17个双向判据及14个条件输入登记通过；138个辅助编号通过")
+    print("17个双向判据及14个条件输入登记通过；139个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -2260,6 +2260,22 @@ def review43_audit():
                     checks+=1
     print(f"第四十三轮凸预算精确回归：{checks}组")
 
+def review44_audit():
+    """Pintz末节小数及显式间隙的有理数证书。"""
+    from fractions import Fraction as F
+    from math import factorial
+    x=F(19,21)*F(99,25)
+    require(sum((x**j/factorial(j) for j in range(8)),F(0))>F(104,3),"指数级数尾项界")
+    require((F(23,10)*F(52,5)/5)**7<25**4,"幂次小量的精确比较")
+    require(2-F(49,2)/25==F(51,50),"线性间隙常数")
+    a,b,c,d,e=map(F,("0.622","6.805","0.0722","0.0826","0.0751"))
+    v=a*a+c*(2*a+b)+(d-c)*(2*a+2*d)+(e-c)*2*e
+    require(v==F("0.98311306") and v<F("0.9832"),"原文式9.22至9.26")
+    a,b,c=map(F,("0.86671","1.74516","0.0715"))
+    v=a*a+c*(2*a+b)
+    require(v==F("0.9999046941") and v<F("0.99991"),"原文式9.30")
+    print("第四十四轮5项有理数证书通过；不核验零点密度输入")
+
 AUDIT_TESTS = {
     "finite_audit": finite_audit,
     "advanced_audit": advanced_audit,
@@ -2304,6 +2320,7 @@ AUDIT_TESTS = {
     "review41_audit": review41_audit,
     "review42_audit": review42_audit,
     "review43_audit": review43_audit,
+    "review44_audit": review44_audit,
 }
 
 def main(argv):
