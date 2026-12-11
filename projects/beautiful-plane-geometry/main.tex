@@ -1,0 +1,290 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=onecol,11pt,openany,oneside]{elegantbook}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+\setCJKmainfont[AutoFakeBold=2.2]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+}{\setCJKmainfont[AutoFakeBold=2.2]{FandolSong-Regular}\setCJKsansfont{FandolHei-Regular}}
+\usepackage{tikz,mathtools}
+\usetikzlibrary{calc,intersections,angles,quotes}
+\definecolor{ink}{HTML}{173B52}
+\definecolor{teal}{HTML}{167C83}
+\definecolor{accent}{HTML}{B45E3E}
+\tikzset{edge/.style={draw=ink,line width=.8pt},aux/.style={draw=ink!55,dashed},key/.style={draw=teal,line width=1.25pt},dot/.style={circle,fill=accent,inner sep=1.6pt}}
+\newcommand{\BookTitle}{平面几何之美}
+\newcommand{\BookSubtitle}{课本之外的300个经典定理}
+\newcommand{\BookAuthor}{三千弱水杂谈}
+\title{\BookTitle}\subtitle{\BookSubtitle}\author{\BookAuthor}\date{2026年}
+\hypersetup{pdftitle={平面几何之美},pdfauthor={三千弱水杂谈}}
+\newcommand{\GeoEntry}[2]{\section{#1\quad #2}\label{geo:#1}}
+\newcommand{\GeoFigure}[2]{\begin{figure}[htbp]\centering\input{figures/#1.tex}\caption{#2}\label{fig:#1}\end{figure}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[ink] (current page.south west) rectangle (current page.north east);
+\draw[white!45,line width=.6pt] ([xshift=12mm,yshift=12mm]current page.south west) rectangle ([xshift=-12mm,yshift=-12mm]current page.north east);
+\begin{scope}[shift={([yshift=-28mm]current page.center)}]
+\draw[white!70] (0,0) circle (5cm);
+\draw[white!45] (0,0) circle (2.5cm);
+\draw[white!75,line width=1pt] (90:5)--(210:5)--(330:5)--cycle;
+\draw[teal!50!white,line width=1pt] (30:5)--(150:5)--(270:5)--cycle;
+\foreach \a in {30,90,150,210,270,330}{\fill[white] (\a:5) circle (1.4pt);}
+\end{scope}
+\end{tikzpicture}
+\vspace*{24mm}
+\begin{center}\color{white}
+{\fontsize{36}{46}\selectfont\bfseries 平面几何之美\par}
+\vspace{6mm}{\Large 课本之外的300个经典定理\par}
+\vfill{\large 三千弱水杂谈\par}\vspace{12mm}
+\end{center}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\frontmatter
+\chapter*{前言}
+几何之美既在图形，也在关系。看似毫无关联的点、线与圆，往往因一个恰当的旋转、投影或辅助构造而获得统一的解释。本书以三百条经典定理为选编目标，重视结论的意外性、证明的透明性以及方法的迁移价值；既保留综合几何的直观，也采用向量、复数、解析几何与凸几何的工具。
+
+本书按专题逐步充实。全书的目标目录与实际已撰写条目分别登记，未完成部分不列作正文。除另行说明，三角形均非退化，角度单位按公式上下文确定，距离为非负实数；凸包按有限凸组合定义。图形用于说明构造，证明不依赖图形的视觉精度。
+\tableofcontents
+\mainmatter
+\chapter{三角形的旋转与角三等分}
+\GeoEntry{001}{莫利三等分角定理}
+\noindent\textbf{定理。} 设三角形 $ABC$ 的角分别为 $3\alpha,3\beta,3\gamma$。每边两端靠近该边的内角三等分线相交，依次得到 $P$（靠近 $AB$）、$Q$（靠近 $BC$）、$T$（靠近 $CA$）。则 $PQT$ 为等边三角形，边长为 $8R\sin\alpha\sin\beta\sin\gamma$，其中 $R$ 为原三角形外接圆半径。
+\begin{proof}
+记 $k=8R\sin\alpha\sin\gamma$。由正弦定理及 $\sin3t=4\sin t\sin(60^\circ-t)\sin(60^\circ+t)$，
+\[
+ BP=k\sin(60^\circ+\gamma),\qquad
+ BQ=k\sin(60^\circ+\alpha).
+\]
+两射线夹角为 $\beta$。置 $x=60^\circ+\gamma,\ y=60^\circ+\alpha$，则 $x+y+\beta=180^\circ$。构造一个角为 $x,y,\beta$、外接圆半径为 $k/2$ 的辅助三角形；由正弦定理其夹角 $\beta$ 两邻边恰为 $BP,BQ$，对边为 $k\sin\beta$。由边角边全等，$PQ=k\sin\beta$。循环交换顶点得其余两边同长，且该长度为正。
+\end{proof}
+\GeoFigure{morley}{莫利三等分角定理的构型示意。}
+\noindent\textbf{文献与说明：} Coxeter 与 Greitzer，《Geometry Revisited》第2.9节；MathWorld：Morley's Theorem。
+
+\GeoEntry{002}{拿破仑定理}
+\noindent\textbf{定理。} 在非退化三角形的三边外侧分别作等边三角形，三个外作三角形的中心构成等边三角形。
+\begin{proof}
+按逆时针排列顶点 $a,b,c$（复坐标）。令 $u=\frac12+\frac{i}{2\sqrt3}$，$v=\overline u$，$\omega=e^{2\pi i/3}$。外作中心分别为 $X=ua+vb,\ Y=ub+vc,\ Z=uc+va$。利用 $\omega(-u)=v$、$\omega(u-v)=-u$、$\omega v=u-v$，比较系数得
+\[
+ Z-Y=\omega(Y-X).
+\]
+故 $|Z-Y|=|Y-X|$，又 $|Z-X|=|1+\omega|\,|Y-X|=|Y-X|$。若 $X=Y$，则 $v(c-a)=-u(b-a)+(v)(b-a)$，即 $c-a=(1-u/v)(b-a)=e^{-i\pi/3}(b-a)$，与逆时针方向矛盾。所以三个中心互异并构成等边三角形。
+\end{proof}
+\GeoFigure{napoleon}{拿破仑定理的构型示意。}
+\noindent\textbf{文献与说明：} Coxeter 与 Greitzer，第3.3节；MathWorld：Napoleon's Theorem。
+
+\GeoEntry{003}{庞培定理}
+\noindent\textbf{定理。} 设 $ABC$ 为等边三角形，$P$ 为平面任意一点。$PA,PB,PC$ 满足三角形不等式（允许退化）。
+\begin{proof}
+将平面绕 $A$ 旋转 $60^\circ$，方向选为把 $B$ 映到 $C$，令 $P$ 的像为 $P'$。由旋转保持距离，$CP'=BP$；又 $AP=AP'$ 且夹角为 $60^\circ$，故 $PP'=AP$。于是 $PC,CP',P'P$ 是三点 $P,C,P'$ 的三条距离，满足三角形不等式。
+\end{proof}
+\GeoFigure{pompeiu}{庞培定理的构型示意。}
+\noindent\textbf{文献与说明：} MathWorld：Pompeiu's Theorem。
+
+\chapter{特殊点、垂足与圆}
+\GeoEntry{004}{范奥贝尔定理}
+\noindent\textbf{定理。} 在严格凸四边形 $ABCD$ 四边外侧作正方形。按边序记其中心为 $U,V,W,T$，则 $UW=VT$，且两线段的方向互相垂直（若长度为零，则只保留向量旋转等式）。
+\begin{proof}
+按逆时针记四顶点复坐标为 $a,b,c,d$。置 $u=(1+i)/2,\ v=(1-i)/2$，则 $U=ua+vb$，其余中心循环类推。
+\[
+ U-W=u(a-c)+v(b-d),\qquad
+ V-T=u(b-d)-v(a-c).
+\]
+由于 $iu=-v,\ iv=u$，得到 $V-T=i(U-W)$，即所求。
+\end{proof}
+\GeoFigure{vanaubel}{范奥贝尔定理的构型示意。}
+\noindent\textbf{文献与说明：} MathWorld：van Aubel's Theorem；该页列出 van Aubel 1878年论文，第40--44页。
+
+\GeoEntry{005}{西姆松线定理及逆命题}
+\noindent\textbf{定理。} 设 $ABC$ 为非退化三角形，$P$ 为平面一点。$P$ 到三边所在直线的三个垂足共线，当且仅当 $P$ 位于外接圆上。
+\begin{proof}
+相似归一化后取外接圆为单位圆，记顶点复坐标为 $a,b,c$，$P$ 为 $p$。单位圆上两点 $b,c$ 的连线方程为 $z+bc\bar z=b+c$；故 $p$ 到该线的正交投影为 $d=(p+b+c-bc\bar p)/2$。其余两个垂足为 $e=(p+c+a-ca\bar p)/2,\ f=(p+a+b-ab\bar p)/2$。于是
+\[
+2(d-e)=(b-a)(1-c\bar p),\qquad
+2(f-e)=(b-c)(1-a\bar p).
+\]
+利用 $\bar a=1/a$ 等式，展开可得
+\[
+4[(d-e)\overline{(f-e)}-\overline{(d-e)}(f-e)]
+=\frac{(b-a)(b-c)(c-a)}{abc}(1-|p|^2).
+\]
+因三顶点互异，右边的系数非零；左边为零恰是两差向量线性相关的条件，包括两个垂足重合的情形。因此共线等价于 $|p|=1$。
+\end{proof}
+\GeoFigure{simson}{西姆松线定理及逆命题的构型示意。}
+\noindent\textbf{文献与说明：} Coxeter 与 Greitzer，第2.5节。
+
+\GeoEntry{006}{九点圆定理}
+\noindent\textbf{定理。} 非退化三角形的三边中点、三个高足、三个顶点至垂心连线的中点位于同一个半径为 $R/2$ 的圆上。
+\begin{proof}
+以外心为原点，顶点向量为 $a,b,c$，模均为 $R$。由 $(b+c)\cdot(b-c)=0$ 可知垂心 $h=a+b+c$。令 $n=h/2$。边 $BC$ 中点与 $n$ 之差为 $-a/2$，$AH$ 中点与 $n$ 之差为 $a/2$。设高足 $d=(b+c)/2+t(b-c)$，垂直性给出 $t|b-c|^2=a\cdot(b-c)$。从而
+\[
+ |d-n|^2=|-a/2+t(b-c)|^2=R^2/4.
+\]
+循环即得其余各点，包括直角三角形中重合的点。
+\end{proof}
+\GeoFigure{ninepoint}{九点圆定理的构型示意。}
+\noindent\textbf{文献与说明：} 经典九点圆；本节采用独立向量推导，原始出处待核。
+
+\GeoEntry{007}{垂心反射定理}
+\noindent\textbf{定理。} 三角形垂心关于任意一边所在直线的反射点在外接圆上。
+\begin{proof}
+沿用单位圆复坐标 $a,b,c$，垂心 $h=a+b+c$。关于 $BC$ 的反射为 $z\mapsto b+c-bc\bar z$，因为该映射固定 $b,c$ 且是反向等距变换。故 $h'=b+c-bc(1/a+1/b+1/c)=-bc/a$，其模为1。其他两边循环得证。
+\end{proof}
+\noindent\textbf{文献与说明：} 本节采用独立复数推导。
+
+\GeoEntry{008}{热尔岗点与纳格尔点的等截共轭}
+\noindent\textbf{定理。} 内切圆三个切点的顶点劈线共点；三个旁切圆在各自对边上的切点的顶点劈线也共点。两组切点在每一边上关于中点对称。
+\begin{proof}
+记 $a=BC,b=CA,c=AB,s=(a+b+c)/2$。同一点引出的切线段相等，故内切圆在 $BC$ 上的切点 $D$ 满足 $BD=s-b,DC=s-c$。循环得三边比值乘积为1，由塞瓦定理共点。对 $A$ 旁切圆，设对边切点为 $D'$，向 $AB,AC$ 的延长线作切点，则两条从 $A$ 引出的切线长均为 $s$（由三边长度与切线等长关系相加得到）。于是 $BD'=s-c,D'C=s-b$。其他边循环，三比值恰为内切情形的倒数，故亦共点。又 $BD+BD'=a$，即两点关于中点对称。
+\end{proof}
+\noindent\textbf{文献与说明：} MathWorld：Gergonne Point、Nagel Point；前者书目列 Coxeter 与 Greitzer，第11--13页。
+
+\GeoEntry{009}{法尼亚诺最小周长定理}
+\noindent\textbf{定理。} 在锐角三角形 $ABC$ 的三条边段上分别选取 $X,Y,Z$（依次在 $BC,CA,AB$）。折线周长 $XY+YZ+ZX$ 的最小值由垂足三角形取得。
+\begin{proof}
+将 $X$ 关于 $CA,AB$ 反射为 $X',X''$，则周长等于 $X'Y+YZ+ZX''$，不小于 $X'X''=2AX\sin A$，又 $AX\ge h_a$（$h_a$ 为 $A$ 到 $BC$ 的垂距）。因此下界为 $2h_a\sin A$。设三个垂足为 $D,E,F$。因 $B,C,E,F$ 中的 $E,F$ 实际分别是 $B$ 到 $CA$、$C$ 到 $AB$ 的垂足，$B,C,E,F$ 共圆于以 $BC$ 为直径的圆，由弦长公式 $EF=a\cos A$；循环得垂足三角形周长
+\[
+ a\cos A+b\cos B+c\cos C
+ =R(\sin2A+\sin2B+\sin2C)
+ =4R\sin A\sin B\sin C
+ =2h_a\sin A.
+\]
+其中第三个等号由 $A+B+C=\pi$ 的和差公式推出，最后一步用 $h_a=2R\sin B\sin C$。锐角保证垂足在边段内，故下界可达。
+\end{proof}
+\GeoFigure{fagnano}{法尼亚诺最小周长定理的构型示意。}
+\noindent\textbf{文献与说明：} Coxeter 与 Greitzer，第4.5节。
+
+\chapter{四边形与距离恒等式}
+\GeoEntry{010}{托勒密不等式}
+\noindent\textbf{定理。} 平面任意四点 $A,B,C,D$ 满足 $AC\cdot BD\le AB\cdot CD+AD\cdot BC$。当四点互异且按此顺序位于同一圆上时等号成立。
+\begin{proof}
+取复坐标 $a,b,c,d$，代数恒等式
+\[
+(a-c)(b-d)=(a-b)(c-d)+(a-d)(b-c)
+\]
+取模即得不等式。对于按序共圆的互异四点，两项的比 $(a-b)(c-d)/[(a-d)(b-c)]$ 为正实数：可令圆心为原点，将各点写为 $Re^{it_j}$，按 $t_1<t_2<t_3<t_4<t_1+2\pi$ 取角；使用 $e^{iu}-e^{iv}=2ie^{i(u+v)/2}\sin((u-v)/2)$，指数因子抵消，两个正弦乘积均为正。故复数三角不等式取等。
+\end{proof}
+\noindent\textbf{文献与说明：} 经典托勒密等式；本节为独立复数推导。
+
+\GeoEntry{011}{蝴蝶定理}
+\noindent\textbf{定理。} 设 $M$ 为圆内非零弦 $PQ$ 的中点。过 $M$ 的两条不同直线与圆分别交于 $A,B$ 和 $C,D$。若 $AC,BD$ 与 $PQ$ 的交点 $X,Y$ 均唯一且有限，则 $M$ 为 $XY$ 的中点。
+\begin{proof}
+令 $M=(0,0)$，$PQ$ 为横轴，圆方程为 $x^2+y^2+\lambda y-p^2=0$，其中 $p>0$。先取两条直线斜率 $m,n$ 有限，其交点横坐标分别为 $u_1,u_2$ 和 $v_1,v_2$。韦达定理给出
+\[
+ u_1+u_2=-\lambda m/(1+m^2),\quad u_1u_2=-p^2/(1+m^2)
+\]
+及对 $v,n$ 的同类式。两交点横坐标为
+\[
+ x_X=\frac{u_1v_1(n-m)}{nv_1-mu_1},\quad
+ x_Y=\frac{u_2v_2(n-m)}{nv_2-mu_2}.
+\]
+将和通分，去掉因子 $n-m$，分子为
+$n v_1v_2(u_1+u_2)-m u_1u_2(v_1+v_2)=0$。
+故 $x_X+x_Y=0$。若有竖直弦，微扰该直线并保持圆不变，圆内点所引割线的两个交点连续变化；在唯一有限交点假设下，$X,Y$ 也连续，故结论由极限成立。
+\end{proof}
+\noindent\textbf{文献与说明：} 经典蝴蝶定理；本节独立坐标推导。
+
+\GeoEntry{012}{英国国旗定理及平行四边形推广}
+\noindent\textbf{定理。} 设 $ABCD$ 为平行四边形，$P$ 为任意点。则 $PA^2+PC^2-PB^2-PD^2=AC^2/2-BD^2/2$；对矩形，右边为零。
+\begin{proof}
+以两对角线交点为原点，令 $A=u,C=-u,B=v,D=-v,P=p$。两对距离平方和分别为 $2|p|^2+2|u|^2$ 与 $2|p|^2+2|v|^2$。相减即得结论。矩形对角线等长，因此差为零。
+\end{proof}
+\GeoFigure{flag}{英国国旗定理及平行四边形推广的构型示意。}
+\noindent\textbf{文献与说明：} 本节为独立向量推导。
+
+\GeoEntry{013}{莱布尼茨加权重心恒等式}
+\noindent\textbf{定理。} 给定平面点 $A_1,\ldots,A_n$ 和正权重 $w_j$，设 $W=\sum w_j$，加权重心 $G=\sum w_j A_j/W$。则对任意 $P$，
+\[
+ \sum_j w_j PA_j^2=WPG^2+\frac1W\sum_{i<j}w_iw_j A_iA_j^2.
+\]
+\begin{proof}
+以 $G$ 为原点，记 $a_j,p$ 为相应向量，则 $\sum w_j a_j=0$。展开左边得 $W|p|^2+\sum w_j|a_j|^2$。再将双和 $\frac12\sum_{i,j}w_iw_j|a_i-a_j|^2$ 展开，交叉项为 $-|\sum w_j a_j|^2=0$，余项为 $W\sum w_j|a_j|^2$。代入即得。
+\end{proof}
+\noindent\textbf{文献与说明：} 本节为独立向量推导。
+
+\chapter{正多边形的代数结构}
+\GeoEntry{014}{正多边形距离乘积定理}
+\noindent\textbf{定理。} 设正 $n$ 边形（$n\ge3$）顶点为 $V_0,\ldots,V_{n-1}$，外接圆半径为 $R$，中心取作复平面原点，且 $V_0=R$。任意点 $z$ 满足 $\prod_j |z-V_j|=|z^n-R^n|$；从任一顶点到其余顶点的距离乘积为 $nR^{n-1}$。
+\begin{proof}
+各顶点复坐标为 $R e^{2\pi ij/n}$，恰为 $z^n-R^n$ 的全部根。将该首一多项式因式分解后取模即得第一式。对因式分解求导并代入 $z=R$，得 $\prod_{j=1}^{n-1}(R-V_j)=nR^{n-1}$。取模并利用旋转对称即得第二式。
+\end{proof}
+\GeoFigure{polygonproduct}{正多边形距离乘积定理的构型示意。}
+\noindent\textbf{文献与说明：} 本节为独立复数推导。
+
+\GeoEntry{015}{正多边形距离平方与四次方和}
+\noindent\textbf{定理。} 设正 $n$ 边形（$n\ge3$）的外接圆半径为 $R$，点 $P$ 距中心为 $d$，则
+\[
+ \sum_j PV_j^2=n(d^2+R^2),\quad
+ \sum_j PV_j^4=n(d^4+4d^2R^2+R^4).
+\]
+\begin{proof}
+令 $\theta_j=\theta_0+2\pi j/n$ 为 $OP$ 与各顶点半径的夹角。$PV_j^2=d^2+R^2-2dR\cos\theta_j$。单位根几何级数给出 $\sum_j\cos\theta_j=\sum_j\cos2\theta_j=0$（$n\ge3$），故 $\sum_j\cos^2\theta_j=n/2$。对平方距离及其平方分别求和，代入两个恒等式即得。若 $d=0$，两式直接成立。
+\end{proof}
+\noindent\textbf{文献与说明：} 本节为独立三角函数推导。
+
+\chapter{圆锥曲线的焦点性质}
+\GeoEntry{016}{椭圆焦点切线垂足圆定理}
+\noindent\textbf{定理。} 椭圆 $x^2/a^2+y^2/b^2=1$（$a>b>0$）的任一焦点到任一切线的垂足，都在以长轴为直径的圆上。
+\begin{proof}
+记 $c=\sqrt{a^2-b^2}$，焦点 $F=(c,0)$，切点 $T=(a\cos t,b\sin t)$。切线法向量 $n=(\cos t/a,\sin t/b)$，方程为 $n\cdot x=1$。垂足 $H=F+q n$，其中 $q=(1-c\cos t/a)/|n|^2$。展开
+\[
+ |H|^2=c^2+\frac{1-c^2\cos^2t/a^2}{|n|^2}.
+\]
+因 $b^2|n|^2=1-c^2\cos^2t/a^2$，故 $|H|^2=c^2+b^2=a^2$。另一焦点由中心对称得到。
+\end{proof}
+\GeoFigure{ellipsefeet}{椭圆焦点切线垂足圆定理的构型示意。}
+\noindent\textbf{文献与说明：} 本节独立解析证明。
+
+\GeoEntry{017}{椭圆两焦点至切线距离乘积定理}
+\noindent\textbf{定理。} 上述椭圆的两焦点 $F_1,F_2$ 到任一切线 $\ell$ 的距离满足 $d(F_1,\ell)d(F_2,\ell)=b^2$。
+\begin{proof}
+沿用上一节法向量。两个距离分别为 $(1\mp c\cos t/a)/|n|$，分子为正，因为 $c<a$。乘积为 $(1-c^2\cos^2t/a^2)/|n|^2=b^2$。这一公式不依赖切点参数。
+\end{proof}
+\noindent\textbf{文献与说明：} 本节独立解析证明。
+
+\chapter{凸几何的三条基础定理}
+\GeoEntry{018}{拉东平面凸包相交定理}
+\noindent\textbf{定理。} 任意四个平面点（作为四个带编号的点）可以划分成两个非空组，使其凸包有公共点。
+\begin{proof}
+四个增广向量 $(A_j,1)\in\mathbb R^3$ 线性相关，故存在不全为零的实数 $\lambda_j$ 满足 $\sum\lambda_j A_j=0,\sum\lambda_j=0$。正系数集合 $I$ 和负系数集合 $J$ 都非空，设 $t=\sum_{I}\lambda_j=-\sum_J\lambda_j>0$，则
+\[
+ \sum_{i\in I}\frac{\lambda_i}{t}A_i
+ =\sum_{j\in J}\frac{-\lambda_j}{t}A_j.
+\]
+两侧分别是凸组合。零系数点任意分配，不影响交点存在。
+\end{proof}
+\GeoFigure{radon}{拉东平面凸包相交定理的构型示意。}
+\noindent\textbf{文献与说明：} 本节独立线性代数证明；原始文献定位待核。
+
+\GeoEntry{019}{赫利平面凸集定理}
+\noindent\textbf{定理。} 有限个平面凸集 $C_1,\ldots,C_n$（$n\ge3$）若任意三个交集非空，则全部交集非空。
+\begin{proof}
+对 $n$ 归纳。$n=3$ 即假设。若 $n\ge4$，由归纳假设，对 $i=1,2,3,4$ 各取 $p_i\in\bigcap_{j\ne i}C_j$。上一节拉东定理将这四点分为两组，凸包有公共点 $p$。对任意 $C_j$，至少一组不含下标 $j$（当 $j>4$ 时两组都不含），该组所有点均属于 $C_j$，故由凸性 $p\in C_j$。因此 $p$ 属于全部凸集。
+\end{proof}
+\noindent\textbf{文献与说明：} 本节基于拉东定理的独立归纳证明。
+
+\GeoEntry{020}{卡拉泰奥多里平面凸包定理}
+\noindent\textbf{定理。} 平面任意集合 $S$ 的凸包内任一点 $p$，可表示为 $S$ 中至多三个点的凸组合。
+\begin{proof}
+凸包按定义是有限凸组合的集合。选取表示 $p=\sum_{j=1}^m t_j a_j$ 中项数最少者，其中 $t_j>0,\sum t_j=1$。若 $m>3$，增广向量 $(a_j,1)$ 线性相关，存在非零系数 $\lambda_j$，满足 $\sum \lambda_j=0,\sum\lambda_j a_j=0$。令 $\delta=\min_{\lambda_j>0} t_j/\lambda_j$，则新系数 $t_j-\delta\lambda_j$ 非负，和为1，仍表示 $p$，且至少一个为零，与最少项数矛盾。因此 $m\le3$。
+\end{proof}
+\noindent\textbf{文献与说明：} 本节独立线性代数证明。
+
+\backmatter
+\chapter*{参考文献与资料}
+\addcontentsline{toc}{chapter}{参考文献与资料}
+H. S. M. Coxeter and S. L. Greitzer, \emph{Geometry Revisited}, Mathematical Association of America, 1967. 本批核对章节索引：2.5、2.9、3.3、4.5。
+
+\noindent\url{https://www.cambridge.org/core/books/geometry-revisited/C220BC3BF7C2634DBF4F3BB7291B6E19/listing}
+
+\noindent MathWorld 专题（作为二手文献入口）：
+\begin{itemize}
+\item \url{https://mathworld.wolfram.com/MorleysTheorem.html}
+\item \url{https://mathworld.wolfram.com/NapoleonsTheorem.html}
+\item \url{https://mathworld.wolfram.com/PompeiusTheorem.html}
+\item \url{https://mathworld.wolfram.com/vanAubelsTheorem.html}
+\item \url{https://mathworld.wolfram.com/GergonnePoint.html}
+\item \url{https://mathworld.wolfram.com/NagelPoint.html}
+\end{itemize}
+\end{document}
