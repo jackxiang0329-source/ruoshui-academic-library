@@ -1622,6 +1622,37 @@ def review25_audit():
     print(f"第二十五轮有限回归：{checks}；共{sum(checks)}组")
 
 
+
+def review26_audit():
+    """公共绝对尾包络的有限素数乘积精确回归。"""
+    from itertools import product
+    from fractions import Fraction as F
+    ps=(2,3,5,7,11)
+    ds=sorted(prod(p for p,b in zip(ps,bits) if b)
+              for bits in product((0,1),repeat=len(ps)))
+    phi={d:prod(p-1 for p in ps if d%p==0) for d in ds}
+    den=phi[ds[-1]]**2
+    checks=[0,0,0]
+    for N in range(2,242,2):
+        c={t:prod(p-1 if N%p==0 else -1 for p in ps if t%p==0) for t in ds}
+        coeff={t:c[t]*(den//phi[t]**2) for t in ds}
+        for L in range(1,31):
+            eligible=[t for t in ds if gcd(t,L)==1]
+            signed=sum(coeff[t] for t in eligible)
+            expected=prod((1+F(c[p],phi[p]**2) for p in ps if gcd(p,L)==1),start=F(1))
+            require(F(signed,den)==expected and 2*signed>=den,"有限遗漏局部乘积")
+            checks[0]+=1
+            for T in (1,2,4,8,16,32,64):
+                common=sum(abs(coeff[t]) for t in ds if t>T)
+                tail=sum(abs(coeff[t]) for t in eligible if t>T)
+                require(tail<=common,"公共非负尾支配")
+                checks[1]+=1
+                require(den*tail<=2*signed*common,"有限相对尾支配")
+                checks[2]+=1
+    require(checks==[3600,25200,25200],"第二十六轮回归计数")
+    print(f"第二十六轮有限精确回归：{checks}；共{sum(checks)}组")
+
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -1717,5 +1748,6 @@ if __name__ == "__main__":
         review23_audit()
         review24_audit()
         review25_audit()
+        review26_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
