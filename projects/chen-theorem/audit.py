@@ -8,6 +8,10 @@ from functools import lru_cache
 import re
 import sys
 
+# 本脚本以 assert 表达有限数学断言，禁止 -O 或 PYTHONOPTIMIZE 静默跳过。
+if not __debug__:
+    raise SystemExit("禁止使用优化模式运行数学审计（请移除 -O / PYTHONOPTIMIZE）")
+
 root = Path(__file__).resolve().parent
 tex = (root / "main.tex").read_text(encoding="utf-8")
 bib = (root / "references.bib").read_text(encoding="utf-8")
