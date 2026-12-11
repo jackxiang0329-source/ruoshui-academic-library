@@ -13,7 +13,7 @@
 
 - [《陈景润与哥德巴赫猜想——原始论文校勘及证明详解》](projects/chen-theorem/README.md) · ElegantBook 中文研究讲义（首批独立讲解及校勘账本）
 
-- [《平面几何之美：课本之外的300个经典定理》](projects/beautiful-plane-geometry/README.md) · ElegantBook 中文专题讲义（累计300条初稿，待终审）
+- [《平面几何之美：课本之外的300个经典定理》](projects/beautiful-plane-geometry/README.md) · ElegantBook 中文专题讲义（300条、15章，待终审）
 
 ## 百图讲义
 
