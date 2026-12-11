@@ -1,0 +1,154 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=onecol,11pt,openany,oneside]{elegantbook}
+\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont[AutoFakeBold=2.2]{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}}{\setCJKmainfont[AutoFakeBold=2.2]{FandolSong-Regular}\setCJKsansfont{FandolHei-Regular}}
+\usepackage{mathtools,tikz}
+\title{积分之美}
+\subtitle{连接离散与连续的数学恒等式}
+\author{三千弱水杂谈}
+\hypersetup{pdftitle={积分之美},pdfauthor={三千弱水杂谈}}
+\definecolor{ink}{HTML}{173B52}
+\newcommand{\IntEntry}[2]{\section{#1\quad #2}\label{int:#1}}
+\newcommand{\Source}[1]{\par\smallskip\noindent\textbf{原始条目：}#1。\par}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[ink] (current page.south west) rectangle (current page.north east);
+\draw[white!40] ([xshift=12mm,yshift=12mm]current page.south west) rectangle ([xshift=-12mm,yshift=-12mm]current page.north east);
+\begin{scope}[shift={([yshift=-25mm]current page.center)}]
+\draw[white!70,thick,domain=-3:3,samples=100] plot (\x,{2*exp(-\x*\x/2)});
+\draw[white!40] (-3,0)--(3,0);
+\foreach \x in {-2.5,-2,...,2.5}{\draw[white!35] (\x,0)--(\x,{2*exp(-\x*\x/2)});}
+\end{scope}
+\end{tikzpicture}
+\vspace*{30mm}
+\begin{center}\color{white}
+{\fontsize{38}{46}\selectfont\bfseries 积分之美\par}
+\vspace{6mm}{\Large 连接离散与连续的数学恒等式\par}
+\vfill{\large 三千弱水杂谈\par}\vspace{12mm}
+\end{center}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\frontmatter
+\chapter*{前言}
+积分并非仅仅是求面积的工具。有限和、生成函数、算术函数、行列式与曲率，都可以借助积分获得统一的表达。本书重视成立条件、证明方法以及不同数学结构之间的联系。简单变形并不另计为独立成果；定义与基本工具则服务于真正的恒等关系。
+\tableofcontents
+\mainmatter
+\chapter{组合恒等式与积分核}
+\IntEntry{I01}{二项式交错和的 Beta 积分}
+设 $m,n\in\mathbb Z_{\ge0}$，则
+\[
+\sum_{k=0}^n(-1)^k\binom nk\frac1{m+k+1}=\frac{m!n!}{(m+n+1)!}.
+\]
+此外，整数 $0\le k\le n$ 满足 $\binom nk\int_0^1x^k(1-x)^{n-k}\,dx=1/(n+1)$。
+\begin{proof}
+将 $(1-x)^n$ 作有限二项式展开后乘以 $x^m$ 并积分。记 $B_{m,n}=\int_0^1x^m(1-x)^n\,dx$。当 $n\ge1$，分部积分得 $B_{m,n}=\frac n{m+1}B_{m+1,n-1}$，且 $B_{m,0}=1/(m+1)$。迭代即得阶乘比；将 $m,n$ 分别换为 $k,n-k$ 得第二式。
+\end{proof}
+\Source{C005、C009}
+\IntEntry{I02}{有限复指数和的平方积分}
+对正整数 $n$，有
+\[
+\int_0^\pi\left|\frac{\sin(n\theta/2)}{\sin(\theta/2)}\right|^2\,d\theta=\pi n.
+\]
+\begin{proof}
+几何和 $S=\sum_{j=0}^{n-1}e^{ij\theta}$ 的模平方恰为被积函数（在端点按连续延拓）。在 $[0,2\pi]$ 上展开 $|S|^2$，复指数正交性使仅有 $j=k$ 的 $n$ 项留下，积分为 $2\pi n$。模平方关于 $\theta=\pi$ 对称，半区间的积分为 $\pi n$。
+\end{proof}
+\Source{C022}
+\IntEntry{I03}{中心二项式系数的卷积}
+对非负整数 $n$，
+\[
+\sum_{k=0}^n\binom{2k}{k}\binom{2n-2k}{n-k}=4^n.
+\]
+\begin{proof}
+由分部积分递推，$J_k=\int_0^\pi\sin^{2k}t\,dt=\pi\binom{2k}{k}/4^k$。广义二项式展开给出 $\sum_{k\ge0}J_kz^k/\pi=(1-z)^{-1/2}$（$|z|<1$）。平方后为 $(1-z)^{-1}$，比较 $z^n$ 的系数即得结论。
+\end{proof}
+\Source{C040}
+\chapter{数论函数的 Mellin 表示}
+\IntEntry{I04}{Theta 函数与完成的 Zeta 函数}
+定义 $\theta(x)=\sum_{n\in\mathbb Z}e^{-\pi n^2x}$（$x>0$）。若 $\Re s>1$，则
+\[
+\pi^{-s/2}\Gamma(s/2)\zeta(s)=
+\tfrac12\int_0^\infty(\theta(x)-1)x^{s/2-1}\,dx .
+\]
+特别地，若 $\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$，则 $2\xi(s)=\tfrac12s(s-1)\int_0^\infty(\theta(x)-1)x^{s/2-1}\,dx$。
+\begin{proof}
+令 $\sigma=\Re s$。每项绝对值的积分之和为 $\Gamma(\sigma/2)\pi^{-\sigma/2}\sum_{n\ge1}n^{-\sigma}<\infty$，故可交换求和与积分。逐项令 $u=\pi n^2x$，得到 Gamma 因子与 $n^{-s}$，求和即得。
+\end{proof}
+\Source{N017、N018、N020}
+\IntEntry{I05}{Dirichlet 特征的周期积分}
+设 $\chi$ 为模 $q$ 的 Dirichlet 特征，$\Re s>1$。则
+\[
+L(s,\chi)=\frac1{\Gamma(s)}\int_0^\infty
+ x^{s-1}\frac{\sum_{a=1}^q\chi(a)e^{-ax}}{1-e^{-qx}}\,dx .
+\]
+\begin{proof}
+利用 $\chi(a+rq)=\chi(a)$ 及几何级数展开分母，分式等于 $\sum_{n\ge1}\chi(n)e^{-nx}$。绝对积分之和不超过 $\Gamma(\Re s)\zeta(\Re s)$；代换 $u=nx$ 即可逐项积分。
+\end{proof}
+\Source{N028}
+\chapter{代数对称性与特殊函数}
+\IntEntry{I06}{对称对数积分}
+\[
+\int_0^1\frac{\log(1+x)}{1+x^2}\,dx=\frac{\pi}{8}\log2.
+\]
+\begin{proof}
+令 $x=\tan t$，则被积对数为 $\tfrac12\log2+\log\cos(\pi/4-t)-\log\cos t$。后两项在 $[0,\pi/4]$ 上积分相等，故仅常数项留下。
+\end{proof}
+\Source{A005}
+\IntEntry{I07}{差分正则化的零积分}
+\[
+\int_0^\infty\left(\frac1{1+x^2}-\frac1{1+x}\right)\frac{dx}{x}=0.
+\]
+\begin{proof}
+被积函数等于 $1/(1+x)-x/(1+x^2)$，在零点有有限极限，在无穷远为 $O(x^{-2})$。其原函数 $\log(1+x)-\tfrac12\log(1+x^2)$ 在两端极限均为零。
+\end{proof}
+\Source{A009}
+\IntEntry{I08}{三次分母的倒数对称}
+\[
+\int_0^\infty\frac{x\,dx}{1+x^3}=
+\int_0^\infty\frac{dx}{1+x^3}=\frac{2\pi}{3\sqrt3}.
+\]
+\begin{proof}
+倒数代换 $x=1/t$ 给出第一个等号。第二个积分令 $u=x^3$，为 $\frac13 B(1/3,2/3)$。由 Euler 反射公式 $\Gamma(z)\Gamma(1-z)=\pi/\sin\pi z$ 得所求值。
+\end{proof}
+\Source{A028、A029}
+\chapter{分析中的归一化与积分次序}
+\IntEntry{I09}{归一化的积分 Jensen 不等式}
+设 $a<b$，$f>0$ 几乎处处，$f,\log f\in L^1([a,b])$，则
+\[
+\frac1{b-a}\int_a^b\log f(x)\,dx
+\le\log\left(\frac1{b-a}\int_a^b f(x)\,dx\right).
+\]
+\begin{proof}
+置 $M=(b-a)^{-1}\int_a^b f>0$。由 $\log u\le u-1$ 对 $u=f/M$ 积分，得到结论；等号当且仅当 $f=M$ 几乎处处。
+\end{proof}
+\Source{F027}
+\IntEntry{I10}{绝对连续函数的端点积分估计}
+若 $f$ 在 $[a,b]$ 上绝对连续，则
+\[
+\int_a^b|f(x)-f(a)|\,dx\le\int_a^b(b-t)|f'(t)|\,dt.
+\]
+\begin{proof}
+绝对连续性给出 $|f(x)-f(a)|\le\int_a^x|f'(t)|dt$。对非负可测函数应用 Tonelli 定理，积分区域 $a\le t\le x\le b$ 交换次序，得到权重 $b-t$。取 $f(x)=\min(x,1/2)$、$[a,b]=[0,1]$，原权重 $t$ 的右端为 $1/8$，左端为 $3/8$，原式不成立。
+\end{proof}
+\Source{F030}
+\chapter{几何与特殊积分}
+\IntEntry{I11}{Bernoulli 双纽线的周长}
+极坐标曲线 $r^2=\cos 2\theta$ 的两个叶瓣总周长为
+\[
+4\int_0^1\frac{dr}{\sqrt{1-r^4}}=\frac{\Gamma(1/4)^2}{\sqrt{2\pi}}.
+\]
+\begin{proof}
+第一象限相应叶瓣的一半满足 $0\le\theta\le\pi/4$，$r'=-\sin(2\theta)/r$，故 $ds=d\theta/r$。因 $\sin 2\theta=\sqrt{1-r^4}$，可写成 $ds=|dr|/\sqrt{1-r^4}$。对称性给出四倍积分。令 $u=r^4$ 得 $4\int_0^1dr/\sqrt{1-r^4}=B(1/4,1/2)$，再用 $\Gamma(1/2)=\sqrt\pi$ 及 Euler 反射公式即可。
+\end{proof}
+\Source{G009}
+\IntEntry{I12}{闭曲面的法向量平衡}
+设 $\Omega\subset\mathbb R^3$ 为有界分片光滑区域，$S=\partial\Omega$ 取外法向，则
+\[
+\int_S\mathbf n\,dS=\mathbf0.
+\]
+\begin{proof}
+对任意常向量 $\mathbf a$，常向量场 $\mathbf F=\mathbf a$ 的散度为零。散度定理给出 $\mathbf a\cdot\int_S\mathbf n\,dS=0$。取三个坐标单位向量，所有分量均为零。
+\end{proof}
+\Source{G049}
+\end{document}
