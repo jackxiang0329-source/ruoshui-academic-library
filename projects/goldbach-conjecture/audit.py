@@ -1886,6 +1886,52 @@ def review31_audit():
     print(f"第三十一轮：{count}组数值换算，{checks}组合成有理数预算")
 
 
+
+def review33_audit():
+    """有限分块与导子区间的精确检查，不验证解析大筛。"""
+    from fractions import Fraction as F
+    checks=[0,0,0]
+    for R0 in range(2,65):
+        for D in range(1,257):
+            R=R0
+            starts=[]
+            while R<=D:
+                starts.append(R)
+                R*=2
+            require(sum((F(1,r) for r in starts),F(0))<=F(2,R0),"导子倒数几何级数")
+            require(sum(starts)<2*D,"导子末项几何级数")
+            checks[0]+=2
+            require(all(sum(r<=k<2*r for r in starts)==1 for k in range(R0,D+1)),"导子区间不重不漏")
+            checks[1]+=1
+    ps=[p for p in range(2,1025) if trial(p)]
+    for N in range(256,1025,8):
+        qset=[q for q in ps if q**8>=N and q**3<N and N%q]
+        big=[p for p in ps if p**3>=N and N%p]
+        for eta in (F(1,2),F(1,7),F(1,32)):
+            if not qset:
+                continue
+            # 从首个合格素数起分块，验证一般半开覆盖的有限性质。
+            w=F(qset[0]); blocks=[]
+            while w<=qset[-1]:
+                qs=[q for q in qset if w<=q<w*(1+eta)]
+                bound=(N-2)*w.denominator//w.numerator
+                bs=set()
+                for i,a in enumerate(big):
+                    if a*a>bound:
+                        break
+                    for b in big[i:]:
+                        if a*b>bound:
+                            break
+                        bs.add(a*b)
+                for q in qs:
+                    blocks.extend(N-q*b for b in bs)
+                w*=1+eta
+            require(len(blocks)==len(set(blocks)) and all(gcd(n,N)==1 and n!=0 for n in blocks),"分块单射及扩大集合互素无零")
+            checks[2]+=1
+    require(checks==[32256,16128,288],"第三十三轮回归计数")
+    print(f"第三十三轮有限精确检查：{checks}，共{sum(checks)}组")
+
+
 AUDIT_TESTS = {
     "finite_audit": finite_audit,
     "advanced_audit": advanced_audit,
@@ -1919,6 +1965,7 @@ AUDIT_TESTS = {
     "review29_audit": review29_audit,
     "review30_audit": review30_audit,
     "review31_audit": review31_audit,
+    "review33_audit": review33_audit,
 }
 
 def main(argv):
