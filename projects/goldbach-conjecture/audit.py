@@ -1728,6 +1728,61 @@ def review29_audit():
     print(f"第二十九轮：{checks[0]}组精确有理数反演；{checks[1]}组数值检查")
 
 
+
+def review30_audit():
+    """基本判别式实特征的边际比例与统一一阶间隙（有限整数检查）。"""
+    def squarefree(n):
+        return all(n%(p*p) for p in range(2,isqrt(n)+1))
+    def kr(d,n):
+        if n==0:
+            return int(abs(d)==1)
+        v=1
+        while n%2==0:
+            if d%2==0:
+                return 0
+            if d%8 in (3,5):
+                v=-v
+            n//=2
+        a=d%n if n>1 else 0
+        while a:
+            while a%2==0:
+                a//=2
+                if n%8 in (3,5):
+                    v=-v
+            if a%4==n%4==3:
+                v=-v
+            a,n=n%a,a
+        return v if n==1 else 0
+    Ds=[D for D in range(-150,151) if D not in (0,1) and
+        ((D%4==1 and squarefree(abs(D))) or
+         (D%4==0 and D//4%4 in (2,3) and squarefree(abs(D//4))))]
+    checks=[0,0,0]
+    exceptional=0
+    for disc in Ds:
+        r=abs(disc)
+        ch=[kr(disc,x) for x in range(r)]
+        for N in range(2,242,2):
+            W=[x for x in range(r) if gcd(x*(N-x),r)==1]
+            require(bool(W),"允许剩余类非空")
+            a=sum(ch[x] for x in W)
+            pp=sum(ch[x]==ch[(N-x)%r]==1 for x in W)
+            require(pp<=sum(ch[x]==1 for x in W),"符号边际上界")
+            checks[0]+=1
+            if r!=3:
+                require(3*abs(a)<=len(W) and 3*pp<=2*len(W),"统一混合符号间隙")
+                checks[1]+=1
+                for num,den in ((1,100),(1,5),(1,2),(1,1)):
+                    h=sum(num**((ch[x]==1)+(ch[(N-x)%r]==1))*
+                          den**((ch[x]==-1)+(ch[(N-x)%r]==-1)) for x in W)
+                    require(3*h>=len(W)*num*den,"一阶统一间隙")
+                    checks[2]+=1
+            elif pp==len(W):
+                exceptional+=1
+    require(len(Ds)==92 and checks==[11040,10920,43680] and exceptional==40,
+            "第三十轮有限回归计数")
+    print(f"第三十轮精确整数检查：{checks}，合计{sum(checks)}组")
+
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -1827,5 +1882,6 @@ if __name__ == "__main__":
         review27_audit()
         review28_audit()
         review29_audit()
+        review30_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
