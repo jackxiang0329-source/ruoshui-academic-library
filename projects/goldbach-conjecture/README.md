@@ -421,3 +421,14 @@ GitHub Actions第16次运行（48713192490）compile及audit均报告失败，�
 正文405181e4598954a1ad44ed574f74b12d273472f5及极点计数补正720287ad46a4ecbc2c521ec4f21b4e8438dd2593；审计d39790dc1acb1984072b27720d3f44a0ac608fd3。实际独立Python精确回归6546组（公共模数整除与计数1125组、同类非负权重平方和5421组），全部通过，登记review42_audit。重新读取远端静态检查：{"topics":100,"chapters":10,"aux":137,"edges":168,"topicrefs":68,"proofs":132,"proofEnds":132,"han":55113,"bib":28,"missing":[],"unused":[],"registry":42,"missingFunctions":[]}。未执行完整audit.py，静态检查不能排除全部隐含假设。
 
 本地将两条新结论、证明及文献说明复制入临时ctexart/Fandol/A4文档（文献引用改文字），连续两次XeLaTeX成功，2页A4，字体嵌入，日志无Overfull、缺字、LaTeX Warning或未定义控制序列；实际渲染检查两页，第二页较短须整书环境下再校样。不是ElegantBook全书编译。当前xelatex、latexmk可用，kpsewhich未找到ElegantBook类，github.com无DNS解析结果。正文最终提交工作流：[{"id":48786801577,"number":121,"status":"completed","conclusion":"failure"}]；任务：[{"name":"compile","conclusion":"failure","steps":null},{"name":"audit","conclusion":"failure","steps":null}]。完整审计、全书编译、真实目录与交叉引用、出版级逐页校样、独立数学专家终审未验收，未解决二元哥德巴赫猜想。
+
+
+## 全书严格审校第四十三轮
+
+冻结100专题、10章。新增pintz-convex-weight-budget（138条辅助结论）：在非负紧支集核函数的Laplace成本坐标中证明指数差目标严格凸，通过前缀和与正部积分证明贪心最优，处理零预算、全部饱和及前缀预算增量定义域；明确Pintz定理J的归一化预算及核函数条件不由有限优化推出。前言同步扩充。实际读取arXiv:1804.09084v2 HTML第4节条件1、2、式(4.16)、(4.26)、定理H、I、J、K、L及(4.31)–(4.48)，区分普通计数、同类计数、加权预算和有限优化；PDF链接本轮访问失败，未新增PDF原页核验或复核第9节全部数值常数。未核验陈氏1973原刊。
+
+从已有Library校样及对应补丁goldbach-xelatex-46a3ad4.patch发现仍未合并的真实TeX问题：substack第二行以左方括号开头会被换行命令解析为可选长度参数。当前main.tex恰一处，实际用原公式最小文档运行XeLaTeX复现Missing number, treated as zero（退出1），在方括号前插入空分组后同式编译成功（退出0）。修复已合入主分支，review43_audit加入防回退。另实际检查Library旧校样哥德巴赫猜想专题讲义-全书校样-46a3ad4.pdf：109页A4，xdvipdfmx生成，字体嵌入，中文书名及封面渲染正确；该文件名对应第四十一轮旧提交的补丁校样，不是当前最新版编译。未重新取得完整工作区或独立核验旧PDF全部页面。
+
+正文及编译修复4ee36ead8d2f65f24faa358840f1fc214002b2ac，审计888f5cdbd295e0f73128807bc0b4a6b5498c7420。实际独立Python枚举61447组有限整数容量、预算及可行向量，分别比较平方、立方凸目标，全部通过；登记review43_audit。重新读取远端静态检查：{"topics":100,"chapters":10,"aux":138,"edges":168,"topicrefs":68,"proofs":133,"proofEnds":133,"han":55700,"bib":28,"missing":[],"unused":[],"registry":43,"missingFunctions":[],"dangerousSubstack":false,"fixedSubstack":true}。完整audit.py未执行。有限测试不是一般Laplace证明或零点密度估计。
+
+实际将新增引理陈述及证明复制入临时ctexart/Fandol/A4文档，连续两次XeLaTeX成功，1页A4，字体嵌入，无Overfull、缺字、LaTeX Warning及硬错误，已查看页面；未联编新引理后的文献说明及真实交叉引用。当前本地xelatex、latexmk可用，未找到ElegantBook类，github.com无DNS解析结果。审计提交工作流：[{"id":48788679888,"number":124,"status":"completed","conclusion":"failure"}]；任务：[{"name":"compile","conclusion":"failure","steps":null},{"name":"audit","conclusion":"failure","steps":null}]。最新全书实际编译、完整审计、全书出版级逐页校样及独立专家终审仍未验收。不能以旧109页校样或局部编译证明最新版已成功。二元哥德巴赫猜想未解决。
