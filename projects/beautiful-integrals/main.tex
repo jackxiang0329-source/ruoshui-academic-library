@@ -3248,4 +3248,183 @@ Tonelli 后先积分 $x$ 得 $\Gamma(s)\int_0^\infty(\cosh t)^{-s-\alpha}dt$。�
 先加入频域阻尼 $e^{-\varepsilon|\xi|^2}$，$\varepsilon>0$。I185 的 Gaussian Fourier 积分由复时间右半平面的解析延拓给核 $(4\pi(\varepsilon+it))^{-d/2}\exp[-|x-y|^2/(4(\varepsilon+it))]$，幂取右半平面连续分支。Fubini 由阻尼及 $f\in L^1$ 保证。令 $\varepsilon\downarrow0$，频域由 $\widehat f\in L^1$ 控制，空间核模长不超过 $(4\pi |t|)^{-d/2}$，故两侧控制收敛，得到公式。此处是 Schwartz 初值的自由 Schr\"odinger 传播积分。
 \end{proof}
 \Source{新增：复时间热核与自由 Schr\"odinger 积分}
+\chapter{Hermite 谱、Mehler 核与 Gaussian 能量}
+\IntEntry{I298}{Mehler 双 Hermite 生成积分}
+采用 I44 的 Hermite 多项式，对实 $x,y$、$|r|<1$，
+\[
+ \sum_{n\ge0}\frac{r^nH_n(x)H_n(y)}{2^nn!}
+ =\frac1{\sqrt{1-r^2}}
+ \exp\frac{2rxy-r^2(x^2+y^2)}{1-r^2}.
+\]
+\begin{proof}
+取独立实随机变量 $Z,W$，密度为 $\pi^{-1/2}e^{-z^2}$。由 Gaussian 指数矩和 I44 的生成函数，$H_n(x)=2^n\mathbb E(x+iZ)^n$。因此左端为 $\mathbb E\exp[2r(x+iZ)(y+iW)]$：绝对交换由 $\exp(2|r||x+iZ||y+iW|)\le\exp(|r|(x^2+y^2+Z^2+W^2))$ 控制。合并密度，二次型矩阵为 $\left(\begin{smallmatrix}1&r\\r&1\end{smallmatrix}\right)$，线性项为 $2ir(y,x)$。正定 Gaussian 积分对复线性项由整函数延拓成立，代入逆矩阵和行列式 $1-r^2$ 即得。与 DLMF 18.18.28 一致。
+\end{proof}
+\Source{新增：DLMF 18.18.28；双 Gaussian 积分证明}
+\IntEntry{I299}{谐振子热核的 Mehler 积分}
+记 $h_n(x)=e^{-x^2/2}H_n(x)/(2^nn!\sqrt\pi)^{1/2}$，$t>0$。则
+\[
+ \sum_{n\ge0}e^{-(2n+1)t}h_n(x)h_n(y)
+ =\frac{\exp\!\left[-\frac{(x^2+y^2)\cosh(2t)-2xy}
+ {2\sinh(2t)}\right]}{\sqrt{2\pi\sinh(2t)}}=:M_t(x,y).
+\]
+\begin{proof}
+I44 给标准正交性。若 $f\in L^2(dx)$ 与全部 $h_n$ 正交，则 $F(z)=\int f(x)e^{-x^2/2}e^{zx}dx$ 为整函数，Cauchy--Schwarz 控制任意紧参数集及导数；其各阶零点导数均为0（Hermite 多项式张成所有多项式）。故 $F=0$，取纯虚参数并用 $L^1$ Fourier 单射性得 $f=0$。由 Rodrigues 式或生成函数验证 $(-d^2/dx^2+x^2)h_n=(2n+1)h_n$。在 I298 取 $r=e^{-2t}$ 并整理，即给谱定义的谐振子热核。级数在 $L^2(dxdy)$ 收敛，因为平方谱权可和；逐点公式与其几乎处处极限一致。
+\end{proof}
+\Source{新增：Hermite 谱与 I298}
+\IntEntry{I300}{谐振子热迹与谱 Zeta 积分}
+对 $t>0$，
+\[
+ \int_{\mathbb R}M_t(x,x)dx=\frac1{2\sinh t}.
+\]
+且 $\Re s>1$ 时
+\[
+ \frac1{\Gamma(s)}\int_0^\infty\frac{t^{s-1}}{2\sinh t}dt
+ =(1-2^{-s})\zeta(s).
+\]
+\begin{proof}
+I299 的对角展开各项非负，Tonelli 与标准正交性给 $\sum_{n\ge0}e^{-(2n+1)t}=1/(2\sinh t)$。再逐项 Gamma 积分，绝对积分和在 $\Re s>1$ 有限，得到奇数谱的 Dirichlet 级数。本条是 I134 的谱解释及 I299 的迹推论，最终去重不将双曲正弦核重新计数。
+\end{proof}
+\Source{新增：I299、I134 的谐振子谱对应}
+\IntEntry{I301}{Ornstein--Uhlenbeck 积分半群}
+令 $d\gamma(x)=e^{-x^2/2}dx/\sqrt{2\pi}$，$P_tf(x)=\int f(e^{-t}x+\sqrt{1-e^{-2t}}y)d\gamma(y)$。对 $s,t\ge0$，
+\[
+ P_sP_t=P_{s+t},\qquad
+ \int P_tf\,d\gamma=\int f\,d\gamma.
+\]
+\begin{proof}
+先对有界可测 $f$，利用独立标准 Gaussian 线性组合的方差相加，复合噪声方差为 $1-e^{-2(s+t)}$，得到半群；若 $x$ 本身独立标准 Gaussian，则新变量方差为1，故测度不变。Jensen 及不变性给 $L^p(\gamma)$ 收缩（$1\le p<\infty$），因而结论延拓至这些空间。记概率论型 Hermite 多项式由 $e^{ux-u^2/2}=\sum \mathrm{He}_n(x)u^n/n!$ 定义；在积分中代入生成函数可得 $P_t\mathrm{He}_n=e^{-nt}\mathrm{He}_n$，参数微分由 Gaussian 指数矩控制。
+\end{proof}
+\Source{新增：Gaussian Markov 半群的积分实现}
+\IntEntry{I302}{Gaussian Poincaré 锐不等式}
+对 $f\in C_c^\infty(\mathbb R)$，有
+\[
+ \int|f-\textstyle\int f\,d\gamma|^2d\gamma
+ \le\int|f'|^2d\gamma,
+\]
+且常数1最优。
+\begin{proof}
+$\mathrm{He}_n/\sqrt{n!}$ 为 $L^2(\gamma)$ 标准正交基，由 I299 的完备性经尺度及权函数的酉变换得到。记展开系数 $c_n$。Gaussian 分部积分和 Rodrigues 式给 $\langle f',\mathrm{He}_{n-1}/\sqrt{(n-1)!}\rangle=\sqrt n\,c_n$（$n\ge1$）。故方差为 $\sum_{n\ge1}|c_n|^2$，导数能量为 $\sum_{n\ge1}n|c_n|^2$。以 $f_R(x)=x\chi(x/R)$，其中 $\chi$ 为光滑紧支撑且零点附近为1，令 $R\to\infty$，函数及导数分别在 $L^2(\gamma)$ 中趋于 $x,1$，得到锐性。
+\end{proof}
+\Source{新增：Gaussian 谱隙的 Hermite 积分证明}
+\chapter{锐 Hardy 权与变分积分}
+\IntEntry{I303}{高维 Hardy 不等式的平方分解}
+设整数 $d\ge3$、$f\in C_c^\infty(\mathbb R^d\setminus\{0\})$，则
+\[
+ \int|\nabla f|^2dx-\frac{(d-2)^2}{4}\int\frac{|f|^2}{|x|^2}dx
+ =\int |x|^{2-d}|\nabla(|x|^{(d-2)/2}f)|^2dx.
+\]
+\begin{proof}
+令 $a=(d-2)/2$、$v=|x|^af$。展开 $\nabla f=|x|^{-a}(\nabla v-avx/|x|^2)$ 的模平方。交叉项经分部积分为零，因为 $\operatorname{div}(|x|^{-d}x)=0$ 在远离原点处成立，且支撑避开奇点。剩余两项给公式。取非零 $\chi\in C_c^\infty(\mathbb R)$ 与 $v_R(x)=\chi(\log|x|/R)$；令 $u=\log|x|$，右端为 $|S^{d-1}|R^{-1}\int|\chi'|^2$，带权 $f_R$ 平方积分为 $|S^{d-1}|R\int|\chi|^2$，故常数 $(d-2)^2/4$ 不可提高。
+\end{proof}
+\Source{新增：Hardy 基态变换及锐性}
+\IntEntry{I304}{二维圆盘的临界对数 Hardy 积分}
+设 $R>0$、$f\in C_c^\infty(\{x\in\mathbb R^2:0<|x|<R\})$，则
+\[
+ \int|\nabla f|^2dx\ge\frac14
+ \int\frac{|f(x)|^2}{|x|^2\log^2(R/|x|)}dx.
+\]
+\begin{proof}
+忽略非负角向能量，令 $u=\log(R/r)$，径向能量变为 $\int_0^\infty|\partial_u g|^2du$，带权项为 $\int_0^\infty|g|^2du/u^2$，其中 $g(u,\theta)=f(Re^{-u},\theta)$。对固定角度展开 $\int|g'-g/(2u)|^2du$，交叉项分部积分，得前者减去四分之一后者。对角度积分即得。为证锐性，取径向 $g(u)=u^{1/2}\chi(\log u/L)$，其中 $\chi$ 光滑紧支撑非零。换 $\log u$ 后差值与带权项之比为 $L^{-2}\int|\chi'|^2/\int|\chi|^2\to0$。
+\end{proof}
+\Source{新增：二维临界 Hardy 权}
+\IntEntry{I305}{Gaussian 权的熵生成积分}
+若 $f$ 为有界光滑函数且 $0<c\le f\le C$、导数有界，则令 $P_t$ 如 I301，有
+\[
+ \int f\log f\,d\gamma-\left(\int f\,d\gamma\right)
+ \log\left(\int f\,d\gamma\right)
+ =\int_0^\infty\int\frac{|(P_tf)'|^2}{P_tf}d\gamma\,dt.
+\]
+\begin{proof}
+对 $t>0$，Gaussian 核微分给 $\partial_tP_tf=(\partial_x^2-x\partial_x)P_tf$。可通过对噪声变量作 Gaussian 分部积分验证；在时间紧子区间上核导数至多多项式增长，故与 Gaussian 测度积分可交换。对 $\int P_tf\log P_tf\,d\gamma$ 求导，并用 Gaussian 分部积分，得到负的右侧内积分。$t\downarrow0$ 时 $P_tf\to f$，$t\to\infty$ 时逐点趋于 $\int f\,d\gamma$，由有界性及正下界可用控制收敛取两端。积分导数即得。
+\end{proof}
+\Source{新增：Ornstein--Uhlenbeck 熵耗散恒等式}
+\IntEntry{I306}{Gaussian 对数 Sobolev 的半群证明}
+在 I305 条件下，
+\[
+ \int f\log f\,d\gamma-(\int f\,d\gamma)\log(\int f\,d\gamma)
+ \le\frac12\int\frac{|f'|^2}{f}d\gamma.
+\]
+\begin{proof}
+在 I301 的积分内微分得 $(P_tf)'=e^{-t}P_tf'$。对概率核用加权 Cauchy--Schwarz，
+$|P_tf'|^2\le P_tf\cdot P_t(|f'|^2/f)$。代入 I305 并用测度不变性及 $\int_0^\infty e^{-2t}dt=1/2$ 即得。对光滑紧支撑实 $g$ 取 $f=g^2+\varepsilon$，令 $\varepsilon\downarrow0$，控制收敛给 $\operatorname{Ent}_\gamma(g^2)\le2\int|g'|^2d\gamma$。这里证明不依赖预先假定的对数 Sobolev 不等式。
+\end{proof}
+\Source{新增：Gaussian 半群熵不等式}
+\chapter{代数周期与 Picard--Fuchs 方程}
+\IntEntry{I307}{Appell 双变量 Beta 周期}
+设 $c>a>0$、实数 $b_1,b_2$、$|x|,|y|<1$，则
+\[
+ \frac1{B(a,c-a)}\int_0^1
+ \frac{t^{a-1}(1-t)^{c-a-1}dt}{(1-xt)^{b_1}(1-yt)^{b_2}}
+ =\sum_{m,n\ge0}\frac{(a)_{m+n}(b_1)_m(b_2)_n}{(c)_{m+n}m!n!}x^my^n.
+\]
+\begin{proof}
+使用在 $[0,1]$ 一致绝对收敛的两个二项级数，复参数 $x,y$ 的幂取从零连续的解析分支。逐项积分后 Beta 比值为 $(a)_{m+n}/(c)_{m+n}$。所得即 Appell $F_1$ 的定义级数，是 I119 的双变量推广。
+\end{proof}
+\Source{新增：Appell F1 的 Euler 积分}
+\IntEntry{I308}{Lauricella 单纯形参数周期}
+设 $a_j>0$（$1\le j\le n+1$），$A=\sum a_j$、实 $b$、$|z_j|<1$，则以 I87 的单纯形 $D$ 为区域，
+\[
+ \frac{\Gamma(A)}{\prod_j\Gamma(a_j)}\int_D
+ \frac{\prod_j t_j^{a_j-1}}{(1-\sum_{j=1}^nz_jt_j)^b}d\mathbf t
+ =\sum_{\mathbf m\ge0}
+ \frac{(b)_{|\mathbf m|}\prod_{j=1}^n(a_j)_{m_j}z_j^{m_j}}
+ {(A)_{|\mathbf m|}\prod_{j=1}^nm_j!}.
+\]
+\begin{proof}
+在单纯形上 $\sum |z_j|t_j\le\max|z_j|<1$，故二项级数和各有限多项式展开的绝对和一致有界。Tonelli 或 Fubini 后应用 I87，对多重指数逐项求矩即得。所得是 Lauricella $F_D$ 级数；与 I307 同属多变量超几何积分家族，最终联合审查独立性。
+\end{proof}
+\Source{新增：Lauricella FD 与 Dirichlet 权}
+\IntEntry{I309}{Legendre 族周期的 Picard--Fuchs 方程}
+设 $0<z<1$，令 $P(z)=\int_0^1 [t(1-t)(1-zt)]^{-1/2}dt$。则
+\[
+ z(1-z)P''+(1-2z)P'-\tfrac14P=0.
+\]
+\begin{proof}
+由 I119，$P(z)=\pi\sum_{n\ge0}c_nz^n$，$c_n=((1/2)_n/n!)^2$，其收敛半径为1。逐项微分，方程的 $z^n$ 系数为 $(n+1)^2c_{n+1}-(n+1/2)^2c_n=0$。这也是 $P(z)=2K(\sqrt z)$ 的微分方程（DLMF 19.4(ii)），其中 $z$ 为参数而非模数。这里通过实轴周期积分建立方程，不假定一般代数族均有此二阶方程。
+\end{proof}
+\Source{新增：DLMF 19.4(ii)、15.10.1}
+\IntEntry{I310}{互补椭圆周期的 Wronskian}
+在 I309 中令 $Q(z)=P(1-z)$，则
+\[
+ P(z)Q'(z)-P'(z)Q(z)=-\frac{\pi}{z(1-z)}.
+\]
+\begin{proof}
+I309 的方程在 $z\mapsto1-z$ 下不变，故 Abel 公式给 Wronskian 为 $C/[z(1-z)]$。由 I172 和 I173 可求常数：写 $K=K(\sqrt z)$、$K_c=K(\sqrt{1-z})$，$E,E_c$ 同理，利用 $P=2K,Q=2K_c$ 得
+$z(1-z)(PQ'-P'Q)=-2(KE_c+EK_c-KK_c)=-\pi$。此条是互补关系在周期微分方程中的表达，不重复计作独立母公式。
+\end{proof}
+\Source{新增：I173、I309 的周期 Wronskian}
+\chapter{特征 Theta 积分与 Dirichlet 函数方程}
+\IntEntry{I311}{本原特征的加权 Poisson 求和}
+设 $\chi$ 为模 $q>1$ 的本原 Dirichlet 特征，$\chi(-1)=(-1)^a$、$a\in\{0,1\}$。令
+$\theta_\chi(t)=\sum_{n\in\mathbb Z}\chi(n)n^ae^{-\pi n^2t/q}$，零指标取0。则
+\[
+ \theta_\chi(t)=\frac{\tau(\chi)}{i^a\sqrt q}
+ t^{-a-1/2}\theta_{\bar\chi}(1/t)\quad(t>0).
+\]
+\begin{proof}
+对 Schwartz 函数 $F$ 采用 $\mathcal F F(v)=\int F(x)e^{-2\pi ivx}dx$。按剩余类分组并周期化，$\sum_{n\equiv r\bmod q}F(n)=q^{-1}\sum_m e^{2\pi imr/q}\mathcal F F(m/q)$；绝对收敛由快速衰减保证。乘 $\chi(r)$ 求和，使用 I278 的本原特征 Gauss 和恒等式，得 $\tau(\chi)q^{-1}\sum_m\bar\chi(m)\mathcal F F(m/q)$。取 $F(x)=x^ae^{-\pi tx^2/q}$，Gaussian Fourier 公式及一次频率微分给 $\mathcal F F(m/q)=(-i)^a(q/t)^{1/2}(m/t)^ae^{-\pi m^2/(qt)}$，即结论。
+\end{proof}
+\Source{新增：本原特征 Poisson 求和；DLMF 25.15}
+\IntEntry{I312}{Dirichlet L 函数的完成积分}
+沿用 I311，定义 $\Lambda(s,\chi)=(q/\pi)^{(s+a)/2}\Gamma((s+a)/2)L(s,\chi)$。则
+\[
+ \Lambda(s,\chi)=\tfrac12\int_0^\infty
+ \theta_\chi(t)t^{(s+a)/2-1}dt,\qquad
+ \Lambda(s,\chi)=\frac{\tau(\chi)}{i^a\sqrt q}\Lambda(1-s,\bar\chi).
+\]
+\begin{proof}
+在 $\Re s>1$，正负指标由奇偶性给相同项，逐项 Gamma 积分绝对收敛，得到第一式。$t\to\infty$ 时 Theta 指数衰减，$t\downarrow0$ 时 I311 给反演后的指数衰减乘固定幂；无零模是这里要求 $q>1$ 本原特征的重要原因。故积分对 $s$ 的紧集绝对一致收敛，定义整函数。将积分中 $t=1/u$ 并应用 I311，得到第二式。此为函数方程证明，不包含关于零点位置的任何推断。
+\end{proof}
+\Source{新增：DLMF 25.15；特征 Theta Mellin 证明}
+\IntEntry{I313}{Hurwitz Zeta 的有限特征分解}
+若 $\chi$ 为模 $q$ 的 Dirichlet 特征，$\Re s>1$，则
+\[
+ \Gamma(s)L(s,\chi)=
+ \int_0^\infty \frac{x^{s-1}\sum_{r=1}^q\chi(r)e^{-rx}}{1-e^{-qx}}dx
+ =q^{-s}\Gamma(s)\sum_{r=1}^q\chi(r)\zeta(s,r/q).
+\]
+\begin{proof}
+按正整数的剩余类分组，绝对收敛保证交换和式与积分；对每个剩余类使用 I139 的 Hurwitz Gamma 积分，或令 $u=qx$ 直接得到第二式。对非主特征，$\sum\chi(r)=0$，各 Hurwitz 函数在 $s=1$ 的留数相消，故其有限组合在该点可去。本条与 I05 的周期核同源，补充 Hurwitz 分解而不重复计算周期核本身。
+\end{proof}
+\Source{新增：I05 与 I139 的特征分解}
 \end{document}
