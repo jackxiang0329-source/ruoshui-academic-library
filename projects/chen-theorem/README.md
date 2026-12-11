@@ -151,3 +151,7 @@
 ## 第二十四批：完整数值证书复跑与正文联检
 
 直接执行四份远端完整JavaScript证书，全部网格端点复算一致。新增 [cert_verify.js](cert_verify.js)，对实际输出、正文24个积分端点及方向、Buchstab端点与最终合成做联检，内置5项负向篡改测试。实际隔离环境联检通过，CLI分支用真实执行输出模拟文件与子进程接口；完整Node CLI尚未在私有仓库本地执行。正式构建与CI纳入联检，保存cert-evidence.json。全书仍为14章123项证明、140标签、273引用、216显式依赖、15书目，数学证据等级不变。最新核实CI运行48713289662三个作业失败且无产物，DNS阻碍本地拉取，完整TeX、Python全量、Lean、原刊和专家验收仍未通过。
+
+## 第二十五批：出版产物联检
+
+新增[audit_release.py](audit_release.py)与[test_audit_release.py](test_audit_release.py)，真实三页样本通过TeX/PDF页数、A4、15条书目、12项字体嵌入核验；十四项负向子测试在普通及优化模式通过。数学审计禁止优化模式，正式构建清除旧产物并保存release-evidence.json。完整工程未实际编译；最新核查CI运行48715651537三作业失败且无产物。本地DNS无法解析github.com，完整Python、TeX、Lean、原刊及专家验收仍待完成。主稿14章123项证明及数学证据等级不变。
