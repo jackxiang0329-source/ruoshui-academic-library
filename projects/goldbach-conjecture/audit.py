@@ -1338,6 +1338,30 @@ def review18_audit():
     print(f"第十八轮首因子中心修正：{checks}项精确有限回归")
 
 
+
+def review19_audit():
+    """大导子几何分块的有限预算回归（不验证解析大筛本身）。"""
+    from fractions import Fraction as F
+    n=0
+    for start in range(2,40):
+        for D in range(1,180):
+            R=start
+            rs=[]
+            while R<=D:
+                rs.append(R)
+                R*=2
+            require(sum((F(1,r) for r in rs),F(0))<=F(2,start),"导子倒数几何和")
+            require(sum(rs)<=2*D,"导子正幂几何和")
+            n+=1
+    m=0
+    for u in range(1,18):
+        for v in range(1,18):
+            for r in range(1,22):
+                require((u*u+4*r*r)*(v*v+4*r*r)<=(u*v+2*r*(u+v)+4*r*r)**2,"大筛根式展开")
+                m+=1
+    print(f"第十九轮有限预算回归：几何和{n}组，平方支集根式{m}组")
+
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -1427,5 +1451,6 @@ if __name__ == "__main__":
         review15_audit()
         review17_audit()
         review18_audit()
+        review19_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
