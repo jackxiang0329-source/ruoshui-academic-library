@@ -1,0 +1,48 @@
+name: Beautiful Integrals XeLaTeX
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/beautiful-integrals/**'
+      - 'templates/elegantbook/**'
+      - '.github/workflows/beautiful-integrals.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node projects/beautiful-integrals/audit-mzv.mjs
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 XeLaTeX 与中文字体
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-bibtex-extra latexmk fonts-noto-cjk poppler-utils
+      - name: 编译与检查中文文本
+        working-directory: projects/beautiful-integrals
+        run: |
+          set -o pipefail
+          mkdir -p build-diagnostics
+          bash build.sh 2>&1 | tee build-diagnostics/build.log
+          pdffonts main.pdf | tee build-diagnostics/fonts.txt
+          pdftotext -layout main.pdf build-diagnostics/text.txt
+          grep -q '积分之美' build-diagnostics/text.txt
+          grep -q 'Clausen' build-diagnostics/text.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beautiful-integrals-build
+          path: |
+            projects/beautiful-integrals/main.pdf
+            projects/beautiful-integrals/main.log
+            projects/beautiful-integrals/build-diagnostics/
+          if-no-files-found: warn
