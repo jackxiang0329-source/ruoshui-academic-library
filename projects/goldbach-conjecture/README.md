@@ -441,3 +441,12 @@ GitHub Actions第16次运行（48713192490）compile及audit均报告失败，�
 正文ac9fef49fb79ce1703c560b08e1e000b738206d4，审计674eadaaeb73b71230d77c1510db4de670a0d57f。实际本地Python Fraction执行5项有理数证书，全部通过，登记review44_audit。重新读取远端静态检查：{"topics":100,"chapters":10,"aux":139,"edges":168,"topicrefs":68,"proofs":134,"proofEnds":134,"han":56359,"bib":28,"missing":[],"unused":[],"registry":44,"missingFunctions":[],"fixedSubstack":true}。完整audit.py未执行；显式依赖顺序检查不代替隐含假设终审。
 
 实际将新引理陈述及证明复制至临时ctexart/Fandol/A4文档，连续两次XeLaTeX成功生成1页A4，字体嵌入，日志未检出Overfull、缺字、LaTeX Warning或未定义控制序列，已查看渲染页。新引理后的原文讨论未联编，非ElegantBook全书验收。本地没有完整当前工作区，kpsewhich未找到ElegantBook类，github.com无DNS解析结果；Library仅有第四十一轮109页旧校样和补丁，无最新源码压缩包，第124次工作流无构建产物。审计提交工作流：[{"id":48789713794,"number":127,"status":"completed","conclusion":"failure"}]；任务：[{"name":"compile","conclusion":"failure","steps":null},{"name":"audit","conclusion":"failure","steps":null}]。最新版全书编译、完整审计、出版级逐页校样及独立专家终审未验收。二元哥德巴赫猜想未解决。
+
+
+## 全书严格审校第四十五轮
+
+本轮优先整书构建验收，不增加专题或辅助结论；正文及书目仍为第四十四轮（100专题、10章、139条辅助结论、134对proof、56359汉字、28条书目）。用户上传第四十四轮项目ZIP，解包后核对main.tex、audit.py、references.bib及ElegantBook类的Git blob，与对应远端版本完全一致。原样运行build.sh实际在review43_audit失败：Python原始字符串中的TeX反斜杠被重复转义，导致已正确修复的substack公式被误判。仅修正两处检测字符串，提交c94e045993cd9fdae618bd1fcdfdc8a0be2dab3c，修正后本地与远端audit.py blob均为81e0d8ad8a33f1975e8c3d6b81b06c7d590d3883。
+
+实际重新执行全部源码门禁及44项登记回归，全部通过；build.sh后续latexmk启动全书编译，第三遍遭工具执行时限中断，清除损坏辅助索引后独立执行XeLaTeX、Biber、XeLaTeX、XeLaTeX及xdvipdfmx，全部退出0。最终PDF 113页A4，100个专题书签、570个内部链接、52个外链；audit.py --log、--pdf通过，26种字体全部嵌入，Biber无WARN/ERROR，TeX无所列硬错误、未定义引用、缺字或Overfull，尚有6处Underfull。113页全部渲染为缩略图并查看五张联系表，抽查封面等页面；发现PDF物理第13页仅有前言署名与日期，若干章尾偏短，仍须进一步分页优化及逐页高分辨率视觉终审。PDF SHA256: 9328590442843e864d1d60bbd08e5cca3e42c3775b9c0b1d783421581bd73d85。
+
+本轮已取得对应当前正文的真实全书PDF，不再以历史109页校样或临时片段代替。未声称build.sh单次不间断执行成功；上述各构建及审计阶段均分别完成。此次未新增原典核验或数学结论，Pintz数值差异、陈氏原刊及全书隐含假设、独立专家终审仍待完成。二元哥德巴赫猜想未解决。
