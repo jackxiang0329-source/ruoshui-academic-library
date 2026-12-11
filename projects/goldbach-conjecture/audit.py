@@ -1266,13 +1266,28 @@ def review17_audit():
         # 正文以 z 为起点，证明对任何覆盖首因子的半开分块均成立。
         if not qs:
             continue
-        original={N-q*r*s for q in qs for r in big for s in big
-                  if r<=s and q*r*s<=X}
+        original=set()
+        for q in qs:
+            for i,r in enumerate(big):
+                if q*r*r>X:
+                    break
+                for t in big[i:]:
+                    if q*r*t>X:
+                        break
+                    original.add(N-q*r*t)
         w=F(qs[0])
         outer=set()
         while w<=qs[-1]:
             Q=[q for q in qs if w<=q<w*F(5,4)]
-            B={r*s for r in big for s in big if r<=s and w*r*s<=X}
+            B=set()
+            bound=X*w.denominator//w.numerator
+            for i,r in enumerate(big):
+                if r*r>bound:
+                    break
+                for t in big[i:]:
+                    if r*t>bound:
+                        break
+                    B.add(r*t)
             block={N-q*b for q in Q for b in B}
             require(len(block)==len(Q)*len(B) and not outer.intersection(block),"转换分块单射")
             require(all(4*(N-n)<5*X for n in block),"分块放宽界")
