@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==101, "辅助编号异常")
+    require(len(aux)==len(set(aux))==105, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -222,11 +222,20 @@ def logical_audit(tex, ids):
     for node,deps in thirteenth_support.items():
         require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第十三轮辅助依赖 {node}")
     print("第十三轮3条辅助支持登记通过；严格间隙的五条件仅为必要条件")
+    fourteenth_support={
+        "chen-original-normalization":[],
+        "chen-squarefree-transfer":["chen-explicit-source"],
+        "chen-half-weight-switch":[],
+        "chen-modulus-injection":["bv-weighted-remainder"],
+    }
+    for node,deps in fourteenth_support.items():
+        require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第十四轮辅助依赖 {node}")
+    print("第十四轮4条辅助支持登记通过；陈氏原定理为外引，有限半权归约不代替实际筛下界")
     # 直接从正文辅助结论块提取引用。每条依赖必须指向严格前置结论，
     # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
     headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
     order={m[1]:i for i,m in enumerate(headings)}
-    require(len(order)==101,"实际辅助标题异常")
+    require(len(order)==105,"实际辅助标题异常")
     edges=0
     for i,m in enumerate(headings):
         body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
@@ -239,7 +248,7 @@ def logical_audit(tex, ids):
 
 
 
-    print("17个双向判据及14个条件输入登记通过；101个辅助编号通过")
+    print("17个双向判据及14个条件输入登记通过；105个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -254,9 +263,11 @@ def source_audit():
     classes = re.findall(r"(?m)^\\topicclass\{([^}]+)\}", tex)
     require(len(classes) == len(ids), "逻辑分类数量不符")
     keys = re.findall(r"(?m)^@\w+\{([^,]+),", bib)
-    require(len(keys) == len(set(keys)) == 26, "书目数量或重复异常")
+    require(len(keys) == len(set(keys)) == 27, "书目数量或重复异常")
     require(all(k.strip() in keys for c in re.findall(r"\\cite\{([^}]+)\}", tex)
                 for k in c.split(",")), "失效引文")
+    used={k.strip() for c in re.findall(r"\\cite\{([^}]+)\}",tex) for k in c.split(",")}
+    require(used==set(keys),"书目存在未引用条目")
     require(all(i in ids for i in re.findall(r"\\topicref\{(\d{3})\}", tex)), "失效专题引用")
     stack = []
     for kind, env in re.findall(r"\\(begin|end)\{([^}]+)\}", tex):
@@ -1160,6 +1171,60 @@ def review13_audit():
             counts[2]+=1
     print(f"第十三轮精确回归：局部间隙、异常计数、跨组权重 {counts}；合计 {sum(counts)}")
 
+def review14_audit():
+    from itertools import product
+    ps=[n for n in range(2,2001) if trial(n)]
+    def fac(n):
+        a=[]
+        for p in ps:
+            if p*p>n:break
+            while n%p==0:a.append(p);n//=p
+        if n>1:a.append(n)
+        return a
+    fs={n:fac(n) for n in range(2,2001)}
+    counts=[0,0,0,0]
+    # 有理幂边界通过整数幂精确判定；包括小于正文阈值的边界压力测试。
+    for N in range(4,1201,2):
+        A=[N-p for p in ps if p<=N-2 and gcd(p,N)==1 and p**3>=N]
+        B=[m for m in A if fs[m][0]**8>=N]
+        triples=[]
+        for i,q in enumerate(ps):
+            if q**8<N:continue
+            if q**3>=N:break
+            for j in range(i,len(ps)):
+                r=ps[j]
+                if r**3<N:continue
+                if q*r*r>N-2:break
+                for s in ps[j:]:
+                    m=q*r*s
+                    if m>N-2:break
+                    if gcd(m,N)>1:continue
+                    triples.append(N-m)
+        require(len(set(triples))==len(triples),"转换三元组唯一性")
+        C=set(p for p in triples if all(q**3>=N for q in fs[p]))
+        good=sum(len(fs[m])<=2 and len(set(fs[m]))==len(fs[m]) for m in B)
+        penalty=sum(sum(q**3<N for q in set(fs[m])) for m in B)
+        rep=sum(len(set(fs[m]))!=len(fs[m]) for m in B)
+        for m in B:
+            f=fs[m];k=sum(q**3<N for q in set(f));I=int(N-m in C and len(f)==3)
+            if len(set(f))==len(f):
+                require(2-k-I<=2*int(len(f)<=2),"逐点半权下界")
+                counts[0]+=1
+        require(2*good>=2*len(B)-penalty-len(C)-2*rep,"有限半权下界")
+        counts[1]+=1
+        zmin=next(k for k in range(2,N+1) if k**8>=N)
+        require(rep<=N//(zmin-1),"重复因子上界")
+        counts[2]+=1
+    for D,z,y in product((30,80,150,300),(2,3,5,7),(8,12,19)):
+        seen=set()
+        for q in ps:
+            if not z<=q<y:continue
+            for d in range(1,D//q+1):
+                if d>1 and (len(fs[d])!=len(set(fs[d])) or max(fs[d])>=z):continue
+                require(q*d not in seen,"中间素因子模数单射")
+                seen.add(q*d);counts[3]+=1
+    print(f"第十四轮精确回归：逐点半权、总下界、重复因子、模数单射 {counts}；合计 {sum(counts)}")
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -1167,35 +1232,60 @@ def log_audit(path):
     print("最终 TeX 日志无所列硬错误及溢出。")
 
 
+def pdf_navigation_audit(doc, expected_topics):
+    """同时校验直接跳转与命名目标；PyMuPDF 1.26.7。"""
+    import fitz
+    names=doc.resolve_names()
+    internal=external=0
+    def target(link,where):
+        pg=link.get("page",-1)
+        require(isinstance(pg,int) and 0<=pg<len(doc),f"无效目标 {where}")
+        if link["kind"]==fitz.LINK_NAMED:
+            name=link.get("nameddest")
+            require(name in names and names[name].get("page")==pg,f"无效命名目标 {where}: {name}")
+        return pg
+    for i,page in enumerate(doc):
+        for link in page.get_links():
+            if link["kind"] in (fitz.LINK_GOTO,fitz.LINK_NAMED):
+                target(link,f"第{i+1}页");internal+=1
+            elif link["kind"]==fitz.LINK_URI:
+                require(bool(link.get("uri")),f"空外链第{i+1}页");external+=1
+            else:
+                raise AssertionError(f"未支持的链接类型 {link['kind']}")
+    destinations=[]
+    for level,title,page,dest in doc.get_toc(simple=False):
+        require(1<=page<=len(doc),f"无效书签页 {title}")
+        require(dest["kind"] in (fitz.LINK_GOTO,fitz.LINK_NAMED),f"非内部书签 {title}")
+        require(target(dest,title)==page-1,f"书签页不一致 {title}")
+        match=re.match(r"^\s*(\d{3})(?:\s|$)",title)
+        if level==2 and match:
+            number=int(match.group(1))
+            named=dest.get("nameddest")
+            if named:
+                require(named==f"section.{number}",f"专题名称目标不一致 {title}")
+            require(names.get(f"section.{number}",{}).get("page")==page-1,f"专题命名目标页不一致 {title}")
+            destinations.append(number)
+    require(destinations==list(range(1,expected_topics+1)),f"专题书签异常 {destinations}")
+    return internal,external,len(destinations)
+
 def pdf_audit(path):
     """实际PDF预检；需要 PyMuPDF，不替代人工校样。"""
     import fitz
-    doc=fitz.open(path)
-    require(len(doc)>0 and not doc.needs_pass,"PDF空或加密")
-    text=[]
-    links=0
-    for i,page in enumerate(doc):
-        require(abs(page.rect.width-595.28)<2 and abs(page.rect.height-841.89)<2, f"非A4第{i+1}页")
-        page_text=page.get_text()
-        require("\ufffd" not in page_text,f"Unicode替换字符第{i+1}页")
-        text.append(page_text)
-        for link in page.get_links():
-            if link["kind"]==fitz.LINK_GOTO:
-                require(0<=link.get("page",-1)<len(doc),f"无效内部链接第{i+1}页")
-                links+=1
-    alltext="".join(text)
-    for term in ("哥德巴赫","三千弱水杂谈","前言","参考文献"):
-        require(term in alltext, f"缺少可抽取文本 {term}")
-    destinations=[]
-    for level,title,page,dest in doc.get_toc(simple=False):
-        require(1<=page<=len(doc),f"书签目标异常 {title}")
-        match=re.fullmatch(r"section\.(\d+)",dest.get("nameddest",""))
-        if level==2 and match:
-            destinations.append(int(match.group(1)))
-    require(destinations==list(range(1,101)),f"专题书签异常 {destinations}")
-    print(f"PDF预检：{len(doc)}页，100专题书签，{links}个内部链接；中文可抽取")
-    print("仍须人工逐页视觉校样。")
-    doc.close()
+    with fitz.open(path) as doc:
+        require(len(doc)>0 and not doc.needs_pass,"PDF空或加密")
+        text=[]
+        for i,page in enumerate(doc):
+            require(abs(page.rect.width-595.28)<2 and abs(page.rect.height-841.89)<2,f"非A4第{i+1}页")
+            page_text=page.get_text()
+            require("\ufffd" not in page_text,f"Unicode替换字符第{i+1}页")
+            require("三千弱水杂谈" in page_text,f"缺少可抽取署名或水印第{i+1}页")
+            text.append(page_text)
+        for term in ("哥德巴赫","前言","参考文献"):
+            require(term in "".join(text),f"缺少可抽取文本 {term}")
+        internal,external,topics=pdf_navigation_audit(doc,100)
+        require(internal>0,"整本讲义缺少内部链接")
+        print(f"PDF预检：{len(doc)}页，{topics}专题书签，{internal}内部链接，{external}外链；中文署名或水印逐页可抽取")
+        print("仍须人工逐页视觉校样。")
 
 if __name__ == "__main__":
     if len(sys.argv)==3 and sys.argv[1]=="--log":
@@ -1220,5 +1310,6 @@ if __name__ == "__main__":
         review11_audit()
         review12_audit()
         review13_audit()
+        review14_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
