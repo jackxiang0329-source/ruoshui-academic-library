@@ -31,12 +31,17 @@ if [[ "${CHEN_SKIP_AUDIT:-0}" != 1 ]]; then
   run_stage Python全量审计 python3 -u audit.py
   run_stage 数值证书与正文端点联检 node cert_verify.js
 fi
+run_stage 清除旧编译产物 rm -f -- main.pdf main.xdv main.log main.blg main.bbl release-evidence.json
 run_stage 全书编译 latexmk -gg -xelatex -interaction=nonstopmode -halt-on-error -file-line-error -recorder main.tex
 for file in main.pdf main.bbl main.blg main.log; do
   run_stage "产物检查：$file" test -s "$file"
 done
 run_stage TeX日志检查 python3 audit.py --log main.log
 run_stage Biber日志检查 check_biber
+check_release() {
+  python3 audit_release.py main references.bib | tee release-evidence.json
+}
+run_stage 出版产物联检 check_release
 run_stage PDF信息 pdfinfo main.pdf
 run_stage PDF字体 pdffonts main.pdf
 printf '\n通过：本次全书构建及日志检查\n' | tee -a "$evidence"
