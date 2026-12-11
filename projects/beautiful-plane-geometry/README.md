@@ -52,3 +52,5 @@
 第九、十章审校：累计225/300条内部初核，16条修订，见math-review-round5.md。
 
 第十一、十二章审校：累计267/300条内部初核，16条修订，见math-review-round6.md。
+
+首轮内部审校已完成全部300条；本轮13条修订，详见math-review-round7.md与publication-checklist.md。出版验收未完成。
