@@ -140,14 +140,25 @@ $\#\ChenA_d=\#\{3\le p<N-1:p\in\ChenPrimes,\ p\equiv N\pmod d\}$。若 $(d,N)=1$
  T=\{a\in\ChenA_N:q\mid a\Rightarrow q>z\ (q\in\ChenPrimes)\},
  \qquad k(a)=\#\{q\in\ChenPrimes:z<q\le y,\ q\mid a\}.
 \]
-记 $Q$ 为 $T$ 中恰有三个互异素因子、且恰有一个不超过 $y$ 的元素个数。定义 $E$ 为 $T$ 中含平方素因子的元素个数。
+明确区分两个异常集合：
+\[
+ \begin{aligned}
+ \mathcal Q&=\{a\in T:\mu^2(a)=1,\ \Omega(a)=3,\ k(a)=1\},\\
+ \mathcal E&=\{a\in T:\exists q\in\ChenPrimes,\ q^2\mid a\},\\
+ Q&=\#\mathcal Q,\qquad E=\#\mathcal E.
+ \end{aligned}
+\]
+因此 $\mathcal Q\cap\mathcal E=\varnothing$。
+仅要求恰有三个不同素因子是不够的：它还允许 $q_1^2q_2q_3$，
+而后文引理 \ref{lem:omegaQ} 需要三个不同素数的精确乘积。
+这里的平方自由条件与逐点扣除及转换计数一致。
 \begin{clprop}[加权扣除的组合下界]\label{prop:weight}
 \[
  R_2(N)\ge \#T-\tfrac12\sum_{a\in T}k(a)-\tfrac12 Q-E .
 \]
 \end{clprop}
 \begin{proof}
-逐点考虑 $a\in T$。若 $a$ 含平方素因子，则右侧相应权重不超过 $1-1=0$，不影响下界。否则 $a$ 无平方因子。若 $\Omega(a)\le2$，权重至多1，与表示数指示函数相容。若 $\Omega(a)\ge3$ 且 $k(a)\ge2$，权重非正。若 $\Omega(a)\ge3$ 且 $k(a)=0$，则至少三个素因子都大于 $y$，乘积大于 $y^3=N$，与 $a<N$ 矛盾。剩下 $k(a)=1$ 的情况：其余素因子均大于 $y$；若共有四个或更多，则至少三个大于 $y$，仍矛盾。因此正好有三个素因子且属于 $Q$，扣去另一半后权重为零。对所有候选求和，所需下界成立。
+逐点考虑 $a\in T$。若 $a$ 含平方素因子，则 $a\in\mathcal E$ 而 $a\notin\mathcal Q$，相应权重为 $-k(a)/2\le0$。否则 $a$ 无平方因子。若 $\Omega(a)\le2$，权重至多1，与表示数指示函数相容。若 $\Omega(a)\ge3$ 且 $k(a)\ge2$，权重非正。若 $\Omega(a)\ge3$ 且 $k(a)=0$，则至少三个素因子都大于 $y$，乘积大于 $y^3=N$，与 $a<N$ 矛盾。剩下 $k(a)=1$ 的情况：其余素因子均大于 $y$；若共有四个或更多，则至少三个大于 $y$，仍矛盾。因此正好有三个素因子且属于 $Q$，扣去另一半后权重为零。对所有候选求和，所需下界成立。
 \end{proof}
 注意 $T$ 中可能存在 $a$ 为两个相同素数乘积的合法表示。为了简化组合判别，本下界将这类元素一并扣除，只会使下界减小。
 \begin{cllemma}[平方因子余项]\label{lem:squares}
@@ -238,7 +249,7 @@ $\#\ChenA_d=\#\{3\le p<N-1:p\in\ChenPrimes,\ p\equiv N\pmod d\}$。若 $(d,N)=1$
 \[
  2.6408-\tfrac12\cdot3.9404=0.6706.
 \]
-引理 \ref{lem:squares} 保证 $E=O(x^{9/10})$，而 $D_x$ 一致远离零。因此
+引理 \ref{lem:squares} 保证 $E=O(x^{9/10})$，而由引理 \ref{lem:constant} 与 $C_x=2e^{-\gamma}D_x$，$D_x$ 一致远离零。因此
 \[
  E\big/(xD_x/(\log x)^2)\longrightarrow0
 \]
@@ -352,7 +363,7 @@ $|b/q-c/r-\ell|=|br-cq-\ell qr|/(qr)\ge1/(qr)\ge X^{-2}$。
 \end{proof}
 
 \begin{cllemma}[原特征的 Gauss 和与转移]\label{lem:gauss}
-设 $\chi$ 是模 $q$ 的原 Dirichlet 特征，定义
+设 $q\ge1$ 为整数、$n$ 为任意整数，$\chi$ 是模 $q$ 的原 Dirichlet 特征，定义
 $\tau(\chi)=\sum_{b\bmod q}\chi(b)e(b/q)$。则
 \[
  \sum_{b\bmod q}\overline{\chi(b)}e(nb/q)
@@ -360,7 +371,7 @@ $\tau(\chi)=\sum_{b\bmod q}\chi(b)e(b/q)$。则
 \]
 \end{cllemma}
 \begin{proof}
-当 $(n,q)=1$，变量替换 $b\mapsto nb$ 给出第一式。
+当 $(n,q)=1$，令 $c\equiv nb\pmod q$。因 $\overline{\chi(n^{-1})}=\chi(n)$，将 $b\equiv n^{-1}c$ 代入即得第一式。
 当 $(n,q)=d>1$，令 $q'=q/d$。单位群的约化映射
 $(\mathbb Z/q\mathbb Z)^\times\to(\mathbb Z/q'\mathbb Z)^\times$ 满射：
 可对每个素数幂分量分别提升单位元，再用中国剩余定理合并。
@@ -467,13 +478,12 @@ $Q^2(1+|s|)^2(\log(2Q(1+|s|)))^4$。
 \begin{cllemma}[原特征的部分和界]\label{lem:pv}
 对模 $q\ge2$ 的原特征 $\chi$ 与实数 $u\ge0$，有
 \[
- \left|\sum_{n\le u}\chi(n)\right|
- \ll \sqrt q(1+\log q).
+ \left|\sum_{1\le n\le u}\chi(n)\right|
+ \le \sqrt q(1+\log q).
 \]
-隐常数绝对。
 \end{cllemma}
 \begin{proof}
-原特征在 $q>1$ 时非主，故一整周期和为零。只需考虑余下长度 $0\le h<q$ 的区间。由引理 \ref{lem:gauss}，
+原特征在 $q>1$ 时非主，故一整周期和为零。令 $h=\lfloor u\rfloor-q\lfloor\lfloor u\rfloor/q\rfloor$，只需考虑余下的 $h$ 项，其中 $0\le h<q$。由引理 \ref{lem:gauss}，
 \[
  \sum_{n=1}^h\chi(n)=\frac1{\tau(\bar\chi)}
  \sum_{b=1}^{q-1}\overline{\chi(b)}
@@ -482,16 +492,20 @@ $Q^2(1+|s|)^2(\log(2Q(1+|s|)))^4$。
 几何级数给出内和绝对值不超过
 $1/|\sin(\pi b/q)|\le q/(2\min(b,q-b))$，
 其中使用 $\sin(\pi v)\ge2v$（$0\le v\le1/2$）。
-求和，利用 $\sum_{j\le q}1/j\le1+\log q$ 及
-$|\tau(\bar\chi)|=\sqrt q$，即得结论。
+对于每个 $1\le j\le\lfloor q/2\rfloor$，至多有两个 $b$ 满足
+$\min(b,q-b)=j$。因此内和绝对值的总和不超过
+$q\sum_{1\le j\le\lfloor q/2\rfloor}1/j\le q(1+\log q)$。
+再除以 $|\tau(\bar\chi)|=\sqrt q$，得到所述显式常数。
 \end{proof}
 
 \begin{cllemma}[半平面截断余项]\label{lem:ltruncate}
-对上述原特征，$\sigma=\Re s>0$，整数 $H\ge1$，
+对上述原特征，$\sigma=\Re s>0$，整数 $H\ge1$，有
 \[
- L(s,\chi)=\sum_{n\le H}\frac{\chi(n)}{n^s}
- +O\left(\sqrt q(1+\log q)
- H^{-\sigma}(1+|s|/\sigma)\right).
+ \begin{aligned}
+ L(s,\chi)&=\sum_{n\le H}\frac{\chi(n)}{n^s}+R_\chi,\\
+ |R_\chi|&\le\sqrt q(1+\log q)
+ H^{-\sigma}(1+|s|/\sigma).
+ \end{aligned}
 \]
 \end{cllemma}
 \begin{proof}
@@ -502,39 +516,47 @@ $|\tau(\bar\chi)|=\sqrt q$，即得结论。
  +s\int_H^T A(t)t^{-s-1}\,dt.
 \]
 由引理 \ref{lem:pv}，首项随 $T\to\infty$ 消失，积分绝对收敛；
-余项的绝对值由 $H^{-\sigma}$ 和
-$|s|\int_H^\infty t^{-\sigma-1}dt=|s|H^{-\sigma}/\sigma$ 控制。
+将引理 \ref{lem:pv} 的显式上界用于边界项和积分，分别得到 $\sqrt q(1+\log q)H^{-\sigma}$ 及其乘以 $|s|/\sigma$ 的上界，相加即得所述余项。
 同一估计在 $\Re s>0$ 的任意紧集上一致成立，故级数在此半平面全纯；
 它在 $\Re s>1$ 与通常 Dirichlet $L$ 函数一致，由解析延拓唯一性得出所述等式。
 \end{proof}
 
 \begin{clprop}[修正后的完整混合四次矩]\label{prop:fullmoment}
-存在绝对常数 $B>0$，对整数 $Q\ge2$ 及 $\Re s\ge1/2$ 有
+可取绝对常数 $B=110000$，对整数 $Q\ge2$ 及 $\Re s\ge1/2$ 有
 \[
  \sum_{2\le q\le Q}\sum_\chi^*|L(s,\chi)|^4
  \le BQ^2|s|^2\log^4(2Q(1+|s|)).
 \]
 \end{clprop}
 \begin{proof}
-记 $U=1+|s|$，取整数 $H=\lceil QU\rceil$。
-由于 $\sigma\ge1/2$，引理 \ref{lem:ltruncate} 的余项 $R_\chi$ 满足
+记 $U=1+|s|$、$\ell_0=\log(2QU)$，取整数 $H=\lceil QU\rceil$。
+由 $Q\ge2$、$\sigma\ge1/2$，有 $QU\ge3$、
+$QU\le H\le2QU$，以及 $\ell_0\ge1+\log Q$。
+引理 \ref{lem:ltruncate} 的显式余项界给出
 \[
- |R_\chi|^4\ll q^2(1+\log q)^4 U^4/H^2.
+ |R_\chi|\le 2\sqrt q(1+\log q)\,U/\sqrt H.
 \]
-每个模数的原特征数不超过 $\varphi(q)\le q$，因而
+每个模数的原特征数不超过 $q$，故
 \[
+ \begin{aligned}
  \sum_{2\le q\le Q}\sum_\chi^*|R_\chi|^4
- \ll Q^4(1+\log Q)^4 U^4/H^2
- \ll Q^2 U^2(1+\log Q)^4.
+ &\le 16U^4 H^{-2}\sum_{2\le q\le Q}q^3(1+\log q)^4\\
+ &\le16Q^2U^2\ell_0^4 .
+ \end{aligned}
 \]
-对截断多项式用命题 \ref{prop:polymoment}，并注意其权重
-$q/\varphi(q)\ge1$。结合 $|a+b|^4\le8(|a|^4+|b|^4)$，
-以及 $H\le2QU$，得
+其中使用 $\sum_{q\le Q}q^3\le Q^4$ 和 $H\ge QU$。
+对截断多项式用命题 \ref{prop:polymoment}，
+其权 $q/\varphi(q)\ge1$，且 $1+2\log H\le3\ell_0$、
+$Q^2+\pi H^2\le17Q^2U^2$（用 $\pi<4$）。
+于是截断四次矩不超过 $81\cdot17Q^2U^2\ell_0^4$。
+最后用 $|A+B|^4\le8(|A|^4+|B|^4)$ 及
+$U\le3|s|$，得到
 \[
  \sum_{2\le q\le Q}\sum_\chi^*|L(s,\chi)|^4
- \ll Q^2U^2\log^4(2QU).
+ \le100296Q^2|s|^2\ell_0^4
+ \le110000Q^2|s|^2\ell_0^4 .
 \]
-最后 $|s|\ge1/2$，故 $U\le3|s|$，得出所述绝对常数版本。
+这给出明确的统一绝对常数，并保留所有高度对数。
 \end{proof}
 该论证补全了引理3的有限多项式到完整 $L$ 函数的解析桥梁。
 第三方转录末行未保留的高度对数在本证明中明确出现。
@@ -644,7 +666,7 @@ Cauchy 积分公式给出
 \end{cllemma}
 \begin{proof}
 模数1与非单位元情形如引理 \ref{lem:primitive}。
-对单位元 $n$，由中国剩余定理，只需处理素数幂 $q^j$。
+对单位元 $n$，由中国剩余定理，模 $k$ 的每个特征唯一分解为各素数幂单位群上的局部特征；其导体等于各局部导体之积（因约化到因子模数的映射逐分量作用）。因此原特征和分解为各素数幂上的原特征和之积，只需处理素数幂 $q^j$。
 模 $q^j$ 的非原特征恰是由模 $q^{j-1}$ 的全部特征诱导者；
 约化映射在单位群上满射，所以诱导不重复。
 由两次特征正交性，
@@ -1761,7 +1783,7 @@ $490827284343$、$491163149320$；
 对充分大偶数 $x$ 有 $Q\le\Omega+x^{1/4}$。
 \end{cllemma}
 \begin{proof}
-每个 $Q$ 中元素有唯一分解 $p_1p_2p_3$，
+由 $\mathcal Q$ 的平方自由定义，每个 $a\in\mathcal Q$ 有唯一递增分解 $a=p_1p_2p_3$，
 其中 $x^{1/10}<p_1\le x^{1/3}<p_2<p_3$。
 因为乘积小于 $x$，有 $p_2^2<x/p_1$，且 $p_3<Y$。
 若对应的补数素数 $p=x-p_1p_2p_3>x^{1/4}$，
