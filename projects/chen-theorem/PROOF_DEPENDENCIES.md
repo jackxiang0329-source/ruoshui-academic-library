@@ -1,8 +1,8 @@
 # 全书显式证明依赖索引
 
-第十九批，主稿内容对象 `945c8b960ac7bcf5c798c0491d37b79029088bb5`。由 LaTeX 编号环境的显式 `\\ref` 自动提取。此索引不覆盖隐含假设、文献输入或未显式引用的论证，不能据此断言数学证明已全部验收。
+第二十批，主稿内容对象 `dbf25957f9e8ee46de683b10c7456bfb842e3694`。由 LaTeX 编号环境的显式 `\\ref` 自动提取。此索引不覆盖隐含假设、文献输入或未显式引用的论证，不能据此断言数学证明已全部验收。
 
-共 123 项编号证明、215 条去重证明间显式引用，全部指向前文。
+共 123 项编号证明、217 条去重证明间显式引用，全部指向前文。
 
 ## 第1章 陈氏定理与问题的边界（2项）
 
@@ -55,7 +55,7 @@
 | 稳定标签 | 结论 | 显式证明依赖 |
 |---|---|---|
 | `lem:pairs` | 素数对的初等规模 | — |
-| `lem:lambdaunit` | 原文 Selberg 权重的单位界 | — |
+| `lem:lambdaunit` | Selberg 权重的单位界 | — |
 | `lem:lcmweight` | 最小公倍数的有序重数 | — |
 | `prop:chen5` | 公式(5)的有限平方筛 | — |
 | `lem:chen6` | 公式(6)的精确正交分解 | — |
@@ -68,7 +68,7 @@
 | `lem:dimtwo` | 二维筛的有限优化 | `lem:lambdaunit` |
 | `lem:dimmass` | 坏素因子下的筛质量下界 | — |
 | `prop:boundary` | 平滑窄边界的对数节省 | `lem:pairs`、`lem:gammatail`、`lem:dimtwo`、`lem:dimmass` |
-| `prop:lemma5close` | 引理5的平滑归约闭合 | `lem:chen6`、`lem:pairs`、`prop:boundary`、`prop:chen5`、`prop:m3`、`prop:m5` |
+| `prop:lemma5close` | 引理5的平滑归约闭合 | `lem:perron`、`lem:pairs`、`prop:boundary`、`prop:chen5`、`lem:chen6`、`prop:m3`、`prop:m5` |
 
 ## 第6章 导体分组与引理6的误差估计（17项）
 
@@ -88,7 +88,7 @@
 | `lem:pairmom` | 素数对多项式的二次与四次矩 | `prop:dyadic`、`lem:divisor4` |
 | `lem:hchoice` | 截断长度的统一选择 | — |
 | `prop:blockA` | 大导体块第一项的统一界 | `lem:pairmom`、`prop:inversemean`、`lem:kernelmoment`、`lem:hchoice` |
-| `prop:blockB` | 大导体块第二项的两种 Hölder 估计 | `prop:splitshift`、`lem:cauchymoment`、`prop:weightedmoment`、`lem:kernelmoment`、`lem:pairmom`、`prop:inversefourth` |
+| `prop:blockB` | 大导体块第二项的两种 Hölder 估计 | `prop:splitshift`、`lem:cauchymoment`、`prop:weightedmoment`、`lem:kernelmoment`、`lem:pairmom`、`prop:inversefourth`、`lem:subpow` |
 | `lem:swsmoothed` | 平滑特征和的小导体估计 | — |
 | `prop:m2close` | 小导体块与总余项闭合 | `lem:swsmoothed`、`prop:blockA`、`prop:blockB`、`lem:blockcover`、`prop:conductor`、`prop:lemma5close` |
 
@@ -200,4 +200,4 @@
 
 ## 审校顺序
 
-第1—4章已开展定义、基础推导及四次矩常数的专项复审；第5—14章仍须开展同等级专项审校。原刊校勘、全部数学依赖和专家审读仍未验收。
+第1—6章已开展专项数学审读，第7—14章仍须开展同等级专项审校。原刊校勘、隐含依赖和专家审读仍未验收。
