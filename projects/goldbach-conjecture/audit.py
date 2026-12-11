@@ -1932,6 +1932,47 @@ def review33_audit():
     print(f"第三十三轮有限精确检查：{checks}，共{sum(checks)}组")
 
 
+
+def review34_audit():
+    """四素数除数闭集上的最优权重、退化密度精确回归。"""
+    from fractions import Fraction as F
+    from math import lcm
+    ps=(2,3,5,7)
+    ds=[prod(p for i,p in enumerate(ps) if mask>>i&1) for mask in range(16)]
+    mu={d:(-1)**mask.bit_count() for mask,d in enumerate(ds)}
+    profiles=((F(1,2),F(1,3),F(2,5),F(1,7)),
+              (F(1,4),F(3,4),F(1,5),F(6,7)),
+              (F(0),F(1,3),F(0),F(2,7)),(F(0),)*4)
+    counts=[0,0,0,0]; sets=0
+    for mask in range(1,1<<16,2):
+        D=[d for i,d in enumerate(ds) if mask>>i&1]
+        if any(e not in D for d in D for e in ds if d%e==0):
+            continue
+        sets+=1
+        for profile in profiles:
+            def w(d):
+                return prod((v for p,v in zip(ps,profile) if d%p==0),start=F(1))
+            E=[d for d in D if w(d)>0]
+            k={d:prod((1/v-1 for p,v in zip(ps,profile) if d%p==0),start=F(1)) for d in E}
+            H=sum((1/k[d] for d in E),F(0))
+            y={d:F(mu[d],1)/k[d]/H for d in E}
+            lam={d:sum((mu[r//d]*y[r] for r in E if r%d==0),F(0))/w(d)
+                 if d in E else F(0) for d in D}
+            require(lam[1]==1,"最优权重归一化")
+            counts[0]+=1
+            for d in E:
+                Hd=sum((1/k[t] for t in E if gcd(t,d)==1 and d*t in E),F(0))
+                require(lam[d]==mu[d]*Hd/(w(d)*k[d]*H),"最优权重显式公式")
+                counts[1]+=1
+                require(abs(lam[d])<=1 and mu[d]*lam[d]>0,"最优权重符号与绝对界")
+                counts[2]+=1
+            require(sum((lam[d]*lam[e]*w(lcm(d,e)) for d in D for e in D),F(0))==1/H,
+                    "含零密度的二次型最小值")
+            counts[3]+=1
+    require(sets==167 and counts==[668,3402,3402,668],"第三十四轮有限回归计数")
+    print(f"第三十四轮精确回归：{counts}，合计{sum(counts)}组")
+
+
 AUDIT_TESTS = {
     "finite_audit": finite_audit,
     "advanced_audit": advanced_audit,
@@ -1966,6 +2007,7 @@ AUDIT_TESTS = {
     "review30_audit": review30_audit,
     "review31_audit": review31_audit,
     "review33_audit": review33_audit,
+    "review34_audit": review34_audit,
 }
 
 def main(argv):
