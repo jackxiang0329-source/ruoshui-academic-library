@@ -54,3 +54,5 @@
 第十一、十二章审校：累计267/300条内部初核，16条修订，见math-review-round6.md。
 
 首轮内部审校已完成全部300条；本轮13条修订，详见math-review-round7.md与publication-checklist.md。出版验收未完成。
+
+第二阶段精选第一批：合并四组，替换四条，300条、15章、124幅图；详见selection-round1.md。未完成正式出版验收。
