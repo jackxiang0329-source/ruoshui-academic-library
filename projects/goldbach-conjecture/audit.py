@@ -1362,6 +1362,51 @@ def review19_audit():
     print(f"第十九轮有限预算回归：几何和{n}组，平方支集根式{m}组")
 
 
+
+def review20_audit():
+    """有限中心修正及有符号扩大集合；不验证渐近解析定理。"""
+    from fractions import Fraction as F
+    ps=[p for p in range(2,600) if trial(p)]
+    checks=[0,0,0]
+    for N in range(256,600,2):
+        qs=[q for q in ps if q**8>=N and q**3<N and N%q]
+        big=[p for p in ps if p**3>=N and N%p]
+        zps=[p for p in ps if p**8<N]
+        A={N-p for p in ps if p<=N-2 and p**3>=N and N%p}
+        M=len(A)
+        def g(d):
+            if gcd(d,N)>1:
+                return F(0)
+            return F(1,sum(gcd(k,d)==1 for k in range(1,d+1)))
+        def rem(d):
+            return sum(x%d==0 for x in A)-M*g(d)
+        for q in qs:
+            Aq={x for x in A if x%q==0}
+            for d in [1]+zps+[p*r for i,p in enumerate(zps) for r in zps[i+1:]]:
+                require(sum(x%d==0 for x in Aq)-len(Aq)*g(d)==rem(q*d)-rem(q)*g(d),"子集余项中心修正")
+                checks[0]+=1
+        if not qs:
+            continue
+        for factor in [F(5,4),F(3,2),F(7,4)]:
+            w=F(qs[0])
+            D=set()
+            C={N-q*r*s for q in qs for r in big for s in big if r<=s and q*r*s<=N-2}
+            while w<=qs[-1]:
+                Q=[q for q in qs if w<=q<w*factor]
+                B={r*s for r in big for s in big if r<=s and w*r*s<=N-2}
+                D.update(N-q*b for q in Q for b in B)
+                w*=factor
+            require(C<=D and all(N-n<factor*N for n in D) and 0 not in D,"扩大集合包含及放宽界")
+            weights=Counter(map(abs,D))
+            for d in range(1,41):
+                require(sum(n%d==0 for n in D)==sum(a for n,a in weights.items() if n%d==0),"绝对值整除加权")
+                require(sum(gcd(n,d)==1 for n in D)==sum(a for n,a in weights.items() if gcd(n,d)==1),"绝对值筛加权")
+                checks[1]+=1
+            checks[2]+=1
+    require(checks==[724,20160,504],"第二十轮计数口径")
+    print(f"第二十轮有限回归：{checks}；共{sum(checks)}组")
+
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -1452,5 +1497,6 @@ if __name__ == "__main__":
         review17_audit()
         review18_audit()
         review19_audit()
+        review20_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
