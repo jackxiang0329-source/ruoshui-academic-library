@@ -1252,7 +1252,7 @@ def review14_audit():
 
 def review15_audit():
     from fractions import Fraction as F
-    n=128; a=F(1,8); b=F(1,3); h=(b-a)/n
+    n=512; a=F(1,8); b=F(1,3); h=(b-a)/n
     lower=F(0); upper=F(0)
     def bounds(x):
         v=(x-1)/(x+1)
@@ -1263,11 +1263,11 @@ def review15_audit():
         upper+=h*bounds(2-3*t)[1]/(t*(1-t))
         t+=h
         lower+=h*bounds(2-3*t)[0]/(t*(1-t))
-    require(h==F(5,3072),"积分网格")
-    require(lower>F(35,100) and upper<F(37,100),"转换积分有理证书")
-    require(bounds(F(3,2))[0]>F(2,5),"对数下界")
-    require(F(2,5)-F(37,100)==F(3,100),"主项间隙")
-    print("第十五轮精确积分证书通过：128个子区间，0.35<c<0.37，主项间隙>0.03")
+    require(h==F(5,12288),"积分网格")
+    require(lower>F(362,1000) and upper<F(364,1000),"转换积分有理证书")
+    require(bounds(F(3,2))[0]>F(81,200),"对数下界")
+    require(F(81,200)-F(364,1000)>F(1,25),"主项间隙")
+    print("转换积分精确证书通过：512个子区间，0.362<c<0.364，主项间隙>0.04")
 
 
 def review17_audit():
