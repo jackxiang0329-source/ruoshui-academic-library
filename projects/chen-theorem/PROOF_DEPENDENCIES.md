@@ -1,8 +1,8 @@
 # 全书显式证明依赖索引
 
-第二十一批，主稿内容对象 `794cabf23d8797c352add24d02ea7f3828c0d165`。由 LaTeX 编号环境的显式 `\\ref` 自动提取。此索引不覆盖隐含假设、文献输入或未显式引用的论证，不能据此断言数学证明已全部验收。
+第二十二批，主稿内容对象 `4026f7689f82315bd84328ccf609e02dd5a06930`。由 LaTeX 编号环境的显式 `\\ref` 自动提取。此索引不覆盖隐含假设、文献输入或未显式引用的论证，不能据此断言数学证明已全部验收。
 
-共 123 项编号证明、218 条去重证明间显式引用，全部指向前文。
+共 123 项编号证明、216 条去重证明间显式引用，全部指向前文。
 
 ## 第1章 陈氏定理与问题的边界（2项）
 
@@ -168,7 +168,7 @@
 | `lem:wellfactorrestrict` | 良好可分解权的限制 | — |
 | `lem:fouvryexponent` | 强水平的指数代数 | — |
 | `lem:fouvryprimeSW` | 素数短因子的互素分布条件 | — |
-| `lem:fouvryprofile` | 强水平系数的筛函数归一化 | `prop:1978four`、`lem:1978triples`、`lem:1978oneD`、`prop:buchstaball` |
+| `lem:fouvryprofile` | 强水平系数的筛函数归一化 | `lem:1978oneD`、`prop:1978four`、`prop:buchstaball` |
 | `lem:fouvryreduce` | 两个直接筛积分的降维 | `prop:1978firstsix` |
 | `lem:fouvryprimitive` | 积分包络的精确原函数 | — |
 | `prop:fouvrycert` | 强水平组合的严格数值证书 | `lem:fouvryprofile`、`lem:1978grid` |
@@ -190,7 +190,7 @@
 | `lem:shortdelete` | 短素数序列的非既约例外 | `lem:fouvryrect`、`lem:fouvryprimeSW` |
 | `lem:rectmasscheck` | 三个转换项的矩形外覆盖质量 | `prop:fouvrysliced`、`lem:fouvryrect`、`lem:primemeasure`、`lem:fouvrymassslice` |
 | `prop:mix835review` | 混合水平的外引构造版证明 | `prop:iwabox`、`lem:fouvryrect`、`lem:shortdelete`、`lem:multisieve`、`lem:rectmasscheck`、`prop:fouvrysliced`、`prop:fouvrymix835` |
-| `prop:wu836cited` | 直接引用三个已发表中间估计的版本 | `lem:fouvryprofile`、`prop:buchstaball`、`prop:1978firstsix`、`lem:1978triples`、`prop:1978fifteen`、`prop:fouvrycert` |
+| `prop:wu836cited` | 直接引用三个已发表中间估计的版本 | `lem:fouvryprofile`、`prop:1978firstsix`、`lem:1978triples`、`prop:1978fifteen`、`prop:fouvrycert` |
 
 ## 第14章 形式化验证与文献边界（0项）
 
@@ -200,4 +200,4 @@
 
 ## 审校顺序
 
-第1—9章共82项已开展专项数学审读；第10—13章41项仍需同等级专项审校，第14章需文献及形式化验收。原刊校勘、隐含依赖和独立专家审读尚未完成。
+第1—13章共123项编号证明均已开展专项数学审读。第14章仍需文献及形式化验收。专项覆盖不等于全部隐含依赖、原刊校勘、独立专家审读或出版验收通过。
