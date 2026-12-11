@@ -41,7 +41,30 @@ function verify(tex, half, buch, strong, merge) {
   assert(1000n*a>832n*4n*J && 1000n*b>835n*16n*J && 1000n*sn>836n*4n*J, '最终严格比较');
   return {status:'通过',scope:'仅数值、正文端点与舍入方向；不验证解析接口',tableRows:24,buchstabMax:buch.max,half:{numerator:String(a),denominator:String(4n*J)},mixed:{numerator:String(b),denominator:String(16n*J)},strong:{numerator:String(sn),denominator:String(4n*J)}};
 }
-module.exports={verify};
+function rejectionTests(tex,half,buch,strong,merge) {
+  const args=[half,buch,strong,merge];
+  let count=0;
+  function rejects(name,body) {
+    try { body(); } catch(error) { count++; return; }
+    throw Error('负向测试未拒绝：'+name);
+  }
+  function mutate(i,fn) {
+    const copy=JSON.parse(JSON.stringify(args));
+    fn(copy[i]);
+    return copy;
+  }
+  const row='0&'+half.bounds[0]+'&\\text{下}';
+  const changedValue=tex.replace(row,'0&'+String(BigInt(half.bounds[0])+1n)+'&\\text{下}');
+  const changedDirection=tex.replace(row,'0&'+half.bounds[0]+'&\\text{上}');
+  if(changedValue===tex||changedDirection===tex)throw Error('负向测试正文标记缺失');
+  rejects('正文整数',()=>verify(changedValue,...args));
+  rejects('舍入方向',()=>verify(changedDirection,...args));
+  rejects('实际积分输出',()=>verify(tex,...mutate(2,x=>{x.values[8]=String(BigInt(x.values[8])+1n)})));
+  rejects('常数合并输出',()=>verify(tex,...mutate(3,x=>{x.half.numerator='1'})));
+  rejects('Buchstab阈值',()=>verify(tex,...mutate(1,x=>{x.threshold='1'})));
+  return count;
+}
+module.exports={verify,rejectionTests};
 if(require.main===module) {
   const {spawnSync}=require('node:child_process');
   const {readFileSync}=require('node:fs');
@@ -52,6 +75,9 @@ if(require.main===module) {
     if(p.status!==0)throw Error(name+' 失败：'+(p.stderr||p.signal||p.status));
     return JSON.parse(p.stdout);
   }
-  const result=verify(readFileSync(join(__dirname,'main.tex'),'utf8'),run('cert_double_sieve.js'),run('cert_buchstab.js'),run('cert_fouvry.js'),run('cert_merge.js'));
+  const tex=readFileSync(join(__dirname,'main.tex'),'utf8');
+  const actual=['cert_double_sieve.js','cert_buchstab.js','cert_fouvry.js','cert_merge.js'].map(run);
+  const result=verify(tex,...actual);
+  result.negativeTests=rejectionTests(tex,...actual);
   console.log(JSON.stringify(result,null,2));
 }
