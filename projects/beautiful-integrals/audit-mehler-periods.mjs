@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 function audit(main,ledger){
  const ids=[...main.matchAll(/\\IntEntry\{(I\d+)\}/g)].map(x=>x[1]),sources=[...main.matchAll(/\\Source\{([^}]+)\}/g)];
- if(ledger.length!==500||new Set(ledger.map(x=>x.id)).size!==500||ledger.some(x=>x.status==="待审")||ids.length<313||ids.some((x,i)=>x!=="I"+String(i+1).padStart(2,"0"))||sources.length!==ids.length)throw Error("structure");
+ if(ledger.length!==500||new Set(ledger.map(x=>x.id)).size!==500||ledger.some(x=>x.status==="待审")||ids.length<315||ids.some((x,i)=>x!=="I"+String(i+1).padStart(2,"0"))||sources.length!==ids.length)throw Error("structure");
  const stack=[];for(const x of main.matchAll(/\\(begin|end)\{([^}]+)\}/g)){if(x[1]==="begin")stack.push(x[2]);else if(stack.pop()!==x[2])throw Error("environment "+x[2]);}if(stack.length)throw Error("unclosed");
  let maxerr=0,exact=0;const groups={};function count(g){groups[g]=(groups[g]||0)+1}
  function check(g,a,b,tol=1e-9){const e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" err "+e);maxerr=Math.max(maxerr,e);count(g)}
@@ -36,6 +36,18 @@ function audit(main,ledger){
  }
  // Gaussian Poincare equality for linear polynomials and variance for pure Hermite.
  for(let n=1;n<=8;n++){const H=x=>hs(x/Math.SQRT2,n)[n];const D=x=>Math.sqrt(n)*hs(x/Math.SQRT2,n-1)[n-1];const phi=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);check("I302 Hermite energy",simp(x=>D(x)**2*phi(x),-16,16),n*simp(x=>H(x)**2*phi(x),-16,16))}
+ function supplemental(check,simp){
+ for(const q of [.25,.5,.8])for(const lam of [.5,2])for(const A of [.7,2])for(let s=1;s<=6;s++){
+  let v=0;for(let k=-200;k<=400;k++){const lx=Math.log(A)+k*Math.log(q);let logP=0;for(let j=0;j<650;j++)logP+=Math.log1p(Math.exp(Math.log(lam)+lx+j*Math.log(q)));v+=Math.exp(s*lx-logP)}
+  let prod=1;for(let j=1;j<s;j++)prod*=1-q**j;
+  check("I314 Jackson integer moments",(1-q)*v,(1-q)*q**(-s*(s-1)/2)*prod/lam**s)
+ }
+ function agm(b){let a=1;for(let j=0;j<100;j++){const aa=(a+b)/2,bb=Math.sqrt(a*b);a=aa;b=bb;if(Math.abs(a-b)<=1e-15*a)break}return a}
+ const g=4*simp(t=>Math.exp(-(t**4)),0,5,32768);
+ const lhs=simp(u=>Math.exp(-u)*(Math.PI/(2*agm(Math.exp(-u))))**3,0,80,32768);
+ check("I315 elliptic cubic moment",lhs,g**8/(128*Math.PI**2))
+}
+ supplemental(check,simp);
  return {sections:ids.length,proofs:(main.match(/\\begin\{proof\}/g)||[]).length,sources:sources.length,pending:ledger.filter(x=>x.status==="待专项核验").length,cases:Object.values(groups).reduce((a,b)=>a+b,0),exact,groups,maxerr};
 }
 const main=readFileSync(new URL('main.tex',import.meta.url),'utf8');
