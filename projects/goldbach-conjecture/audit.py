@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==117, "辅助编号异常")
+    require(len(aux)==len(set(aux))==118, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -239,11 +239,20 @@ def logical_audit(tex, ids):
     for node,deps in fifteenth_support.items():
         require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第十五轮辅助依赖 {node}")
     print("第十五轮3条辅助支持登记通过；三项实际筛估计仍是明确前提")
+    twentieth_support={
+        "chen-enlarged-cardinality":["chen-prime-reciprocal-measure","chen-geometric-boxes"],
+        "chen-uniform-sieve-interface":["chen-product-uniform"],
+        "chen-level-budget":["chen-uniform-sieve-interface"],
+        "chen-nonexplicit-reconstruction":["chen-level-budget","chen-uniform-sieve-interface","chen-enlarged-cardinality","chen-conversion-mean-remainder","chen-asymptotic-budget"],
+    }
+    for node,deps in twentieth_support.items():
+        require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第二十轮后续依赖 {node}")
+    print("第二十轮及后续4条关键支持链登记通过（非形式化证明）")
     # 直接从正文辅助结论块提取引用。每条依赖必须指向严格前置结论，
     # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
     headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
     order={m[1]:i for i,m in enumerate(headings)}
-    require(len(order)==117,"实际辅助标题异常")
+    require(len(order)==118,"实际辅助标题异常")
     edges=0
     for i,m in enumerate(headings):
         body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
@@ -256,7 +265,7 @@ def logical_audit(tex, ids):
 
 
 
-    print("17个双向判据及14个条件输入登记通过；117个辅助编号通过")
+    print("17个双向判据及14个条件输入登记通过；118个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
