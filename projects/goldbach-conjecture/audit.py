@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==132, "辅助编号异常")
+    require(len(aux)==len(set(aux))==133, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -252,7 +252,7 @@ def logical_audit(tex, ids):
     # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
     headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
     order={m[1]:i for i,m in enumerate(headings)}
-    require(len(order)==132,"实际辅助标题异常")
+    require(len(order)==133,"实际辅助标题异常")
     edges=0
     for i,m in enumerate(headings):
         body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
@@ -273,7 +273,7 @@ def logical_audit(tex, ids):
             require(int(dep)<=int(m[1]),f"专题引用顺序异常 {m[1]} -> {dep}")
             topic_edges+=1
     print(f"专题引用顺序检查：{topic_edges}处；仅为显式顺序约束")
-    print("17个双向判据及14个条件输入登记通过；132个辅助编号通过")
+    print("17个双向判据及14个条件输入登记通过；133个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -2123,6 +2123,28 @@ def review38_audit():
             checks+=1
     print(f"第三十八轮有限向量精确回归：{checks}组")
 
+def review39_audit():
+    """高阶中心矩尖锐界与等号、严格门槛的整数回归。"""
+    from itertools import product
+    checks=0
+    for n in range(1,7):
+        for u in product(range(4),repeat=n):
+            S=sum(u)
+            if not S:
+                continue
+            Z=u.count(0)
+            h=n-Z
+            for p in (2,3,4,5):
+                D=sum(abs(n*x-S)**p for x in u)
+                lhs=h**(p-1)*D
+                rhs=S**p*(Z*h**(p-1)+Z**p)
+                require(lhs>=rhs,"高阶中心矩零值界")
+                require((lhs==rhs)==(len({x for x in u if x})==1),"高阶中心矩等号")
+                if n>1 and (n-1)**(p-1)*D<S**p*((n-1)**(p-1)+1):
+                    require(Z==0,"高阶中心矩严格门槛")
+                checks+=1
+    print(f"第三十九轮高阶中心矩精确回归：{checks}组")
+
 AUDIT_TESTS = {
     "finite_audit": finite_audit,
     "advanced_audit": advanced_audit,
@@ -2162,6 +2184,7 @@ AUDIT_TESTS = {
     "review36_audit": review36_audit,
     "review37_audit": review37_audit,
     "review38_audit": review38_audit,
+    "review39_audit": review39_audit,
 }
 
 def main(argv):
