@@ -7,7 +7,7 @@
 - `formal/lean-toolchain` 指定 `leanprover/lean4:v4.32.2`（blob `0ec5999cc044e45c8e7c613fc6830e018b47d595`）。
 - `formal/lake-manifest.json`（blob `69185d2b947aa9a6630fd2342cd1888eeedcb483`）中 Mathlib 提交 `905b95818eb32af7874a58b427f50c1711a5e96c`。
 - `formal/Audit.lean`（blob `c2e7b5e0a43bf7d542de0851349504cfae69e48b`）调用 `Lean.collectAxioms`，白名单为 `propext`、`Classical.choice`、`Quot.sound`。此处只核对源码，不把外部报告当作独立执行结果。
-- 本次登记逐文件blob，不声称已固定整个外部仓库提交或全部依赖。
+- 第二十八批已固定外部完整提交 `11dcca8fc3ab340358503278c46d72aef072a6e7`，并按该提交重新读取18个关键文件，全部指纹一致。详见 `lean-lock.json`。尚未下载整个仓库或实际运行构建与依赖检查。
 
 ## 30项对照
 
@@ -17,10 +17,10 @@
 | `lem:constant` | Defs | `twinConst`（52行）；`chenConst`（57行） | 归一化 | Lean chenConst x 对应讲义 D_x，不是讲义 C_x；C_x=2e^(−γ)D_x。 |
 | `lem:gamma` | Defs | `chenPhi`（66行） | 定义/桥接 | Lean 取不完全Gamma积分为定义，不能以此替代轮廓反演证明。 |
 | `lem:gammatail` | Sieve | `chenPhi_eq_zero`（91行）；`chenPhi_nonneg`（104行）；`chenPhi_le_one`（118行）；`chenPhi_monotoneOn`（140行）；`chenPhi_ge`（303行） | 同型定理 | 尾界 log x≥10⁴，y≥exp(2(log x)^−0.1)。 |
-| `prop:largesieve` | Sieve | `large_sieve`（417行） | 同型/范围 | Lean 此声明用实系数，讲义允许复系数；X²+πN 一致。 |
+| `prop:largesieve` | Sieve | `large_sieve`（417行） | 同型/范围 | Lean 此声明用实系数；第14章已通过原特征集合共轭对称性证明复系数桥梁，常数X²+πN不变。 |
 | `prop:dyadic` | Sieve | `large_sieve_dyadic`（426行） | 弱式对应 | Lean 存在绝对常数，未定位讲义显式系数8与2π。 |
 | `prop:fullmoment` | Fourth | `lFunction_fourth_moment_with_height_log`（370行） | 同型/常数 | 保留高度对数，模数≥2，Re(s)≥1/2；存在常数，不直接认证110000。 |
-| `lem:primitive` | Sieve | `primitive_char_sum_bound`（817行） | 范围差异 | 奇平方自由模数，m为自然数且m≠1。 |
+| `lem:primitive` | Sieve | `primitive_char_sum_bound`（817行） | 范围差异 | 奇平方自由模数，m为自然数且m≠1；第14章以m=r+2k的同余代表证明任意整数自变量桥梁，模数限制保留。 |
 | `lem:primitivegeneral` | Sieve | `primitive_char_sum_bound`（817行） | 独立扩展 | 此声明不覆盖任意模数，未定位讲义素数幂扩展。 |
 | `lem:lambdaunit` | L5 | `abs_sieveWeight_le_one`（375行）；`sieveWeight_support_squarefree`（160行） | 接口对应 | 在共同参数与支集下比较。 |
 | `lem:lcmweight` | L5 | `abs_sieveLcmCoeff_le`（1624行）；`sieveLcmCoeff_eq_zero_of_not_squarefree`（1640行） | 接口对应 | 平方自由支集及3^ω(d)界，须对齐筛水平。 |
@@ -39,7 +39,7 @@
 | `prop:weight` | Main | `key_inequality`（26行） | 组合目标 | Lean 汇合Ω及x^0.91，讲义先扣Q、E，有限不等式不逐字等同。 |
 | `prop:chenfinal` | Main | `chenCount_lower`（109行）；`chen_theorem`（142行） | 最终目标 | 0.67及存在性一致，充分大用atTop表达。 |
 | `prop:1973extra` | Main | `chenCount_lower`（109行） | 非等价强化 | 0.67不能推出0.676。 |
-| `prop:shiftfinal` | Main | `chenCountShift_lower`（175行）；`chen_twin`（246行） | 范围差异 | Lean h为自然数且正偶，负移位未定位。 |
+| `prop:shiftfinal` | Main | `chenCountShift_lower`（175行）；`chen_twin`（246行） | 范围差异 | Lean h为自然数且正偶，负移位未定位；自然数截断推广到实截断仅凭渐近等价可保留任意小于0.67的系数，不能自动保留0.67。 |
 | `prop:half832` | - | — | 未定位 | 后续1978及2004半水平路线不在已核声明中。 |
 | `prop:mix835review` | - | — | 未定位 | Fouvry与Iwaniec型混合路线未找到对应声明。 |
 | `prop:wu836cited` | - | — | 未定位 | 吴杰中间估计引用版不在已核声明中。 |
@@ -62,3 +62,7 @@
 ## 内核复验边界
 
 需固定外部完整提交和依赖，实际运行 `lake build`、`lake env lean AuditAnalysis.lean`、`lake env lean AuditSieve.lean`、`lake env lean Audit.lean`、`lake env lean AuditAll.lean`，保留退出码及日志，再逐项桥接定义和量词。当前本地无Lean且github.com DNS失败，命令未实际执行。0.676、负移位、任意模数扩展及1978年后的路线，不得由上述已核声明推断已形式化。
+
+## 第二十八批桥梁复核
+
+固定完整外部提交后重新核对18个文件。讲义第14章新增两个传统数学桥梁：实系数到复系数的大筛常数保持；奇平方自由模数下自然数自变量到任意整数自变量（含1和负数）。二者尚未转为经过Lean内核检查的桥接声明。固定正偶移位自然数截断到实截断的精确系数限制已注明。独立复验前使用 `verify_lean_snapshot.py` 核对固定版本；此脚本仅预检，不运行外部代码。
