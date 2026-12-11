@@ -29,10 +29,7 @@ for font in FandolSong-Regular.otf FandolHei-Regular.otf FandolHei-Bold.otf Fand
 done
 if [[ "${CHEN_SKIP_AUDIT:-0}" != 1 ]]; then
   run_stage Python全量审计 python3 -u audit.py
-  run_stage 半水平证书 node cert_double_sieve.js
-  run_stage Buchstab证书 node cert_buchstab.js
-  run_stage 强水平数值证书 node cert_fouvry.js
-  run_stage 常数合并证书 node cert_merge.js
+  run_stage 数值证书与正文端点联检 node cert_verify.js
 fi
 run_stage 全书编译 latexmk -gg -xelatex -interaction=nonstopmode -halt-on-error -file-line-error -recorder main.tex
 for file in main.pdf main.bbl main.blg main.log; do
