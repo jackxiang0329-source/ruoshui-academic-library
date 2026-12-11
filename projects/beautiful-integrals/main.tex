@@ -4571,4 +4571,157 @@ I412 在 $m=2$ 时仅含 $e_0=1,e_2=K$；应用 I100 的无边界 Gauss--Bonnet 
 沿弧长取局部正交法标架 $n_j$，令 $x=\gamma(s)+\sum u_jn_j(s)$。行列式绝对值为 $1-\sum u_j\gamma''\cdot n_j$，因为法坐标列为法标架，沿弧长导数的其他法向分量不影响行列式。横截面为 $(D-1)$ 维半径 $r$ 的球，各一阶矩为零。由 I111 求球体积，再沿弧长积分得结果。局部法标架无需全局固定，体积密度在正交换架下不变。此式推广 I395。
 \end{proof}
 \Source{新增：I395 的任意余维推广}
+\chapter{Airy 乘积积分与谱投影}
+\IntEntry{I415}{Airy 双核的双侧指数积分}
+设 $t>0$、$a,b\in\mathbb R$，则
+\[
+ \int_{\mathbb R}e^{tx}\operatorname{Ai}(x+a)\operatorname{Ai}(x+b)dx
+ =\frac{\exp[t^3/12-t(a+b)/2-(a-b)^2/(4t)]}{2\sqrt{\pi t}}.
+\]
+\begin{proof}
+采用 I77 的角频率 Fourier 约定。由 Airy 围道表示（DLMF 9.5.4），对 $h>0$ 可取竖直线 $\Re w=h$：
+$\operatorname{Ai}(x)=(2\pi)^{-1}\int_{\mathbb R}
+e^{(h+iu)^3/3-(h+iu)x}du$。
+从标准两射线围道变形至竖线时，在虚部 $\pm R$ 的水平连接段上，实部 $v\in[h,R/\sqrt3]$，三次指数的实部 $v^3/3-vR^2-xv$ 一致指数衰减，故连接段消失。取 $h=t/2$，Fourier 反演给 $e^{hx}\operatorname{Ai}(x+a)$ 的变换为 $e^{(h-i\xi)^3/3-a(h-i\xi)}$。两函数平方可积（DLMF 9.7），Plancherel 后余积分为
+$(2\pi)^{-1}e^{2h^3/3-h(a+b)}\int e^{-2h\xi^2+i(a-b)\xi}d\xi$。Gaussian 变换即得所述式。
+\end{proof}
+\Source{新增：DLMF 9.5.4、9.7；Gaussian Plancherel}
+\IntEntry{I416}{Airy 核的 Christoffel--Darboux 型积分}
+设 $x,y$ 为实数，定义 $K_A(x,y)=\int_0^\infty\operatorname{Ai}(x+u)\operatorname{Ai}(y+u)du$。则
+\[
+ K_A(x,y)=\frac{\operatorname{Ai}(x)\operatorname{Ai}'(y)-
+ \operatorname{Ai}'(x)\operatorname{Ai}(y)}{x-y}\quad(x\ne y),
+ \qquad
+ K_A(x,x)=\operatorname{Ai}'(x)^2-x\operatorname{Ai}(x)^2.
+\]
+\begin{proof}
+记 $A(u)=\operatorname{Ai}(x+u), B(u)=\operatorname{Ai}(y+u)$。由 Airy 方程 $(AB'-A'B)'=(y-x)AB$，无穷端的 Wronskian 由指数衰减趋零，积分即得非对角式。对 $y\to x$ 取极限（核积分在紧参数集可由指数尾部控制），使用 $\operatorname{Ai}''(x)=x\operatorname{Ai}(x)$ 得对角式。亦可直接微分 $A'^2-(x+u)A^2$，其导数为 $-A^2$。
+\end{proof}
+\Source{新增：Airy 方程与 Wronskian；DLMF 9.2、9.7}
+\IntEntry{I417}{Airy 变换的等距反演与投影}
+对 Schwartz 函数定义 $(Tf)(x)=\int_{\mathbb R}\operatorname{Ai}(x+y)f(y)dy$。则 $T$ 延拓为 $L^2(\mathbb R)$ 的酉自逆算子，且 $TP_+T$ 为正交投影，其中 $P_+$ 是乘以正半轴示性函数的算子。该投影的积分核为 I416 的 $K_A$。
+\begin{proof}
+Airy 振荡 Fourier 表示（DLMF 9.5.1）在温和分布意义给 $\widehat{\operatorname{Ai}}(\xi)=e^{i\xi^3/3}$；可先以频率光滑截断，再在 Schwartz 测试函数上取极限。故 $\widehat{Tf}(\xi)=e^{i\xi^3/3}\widehat f(-\xi)$。乘子模长为1，由 Plancherel 得等距；重复两次相位抵消，故 $T^2=I$，于是 $T$ 酉且自伴。对紧支撑光滑测试函数，$TP_+T$ 的核表达由 Fubini 得到：正半轴变量趋无穷时两 Airy 因子在固定紧集上一致指数衰减。通过双线性型及稠密性得到投影解释；不将全实轴投影误作迹类算子。
+\end{proof}
+\Source{新增：DLMF 9.5.1；Airy Fourier 乘子}
+\IntEntry{I418}{截断 Airy 核的迹积分}
+对实 $s$，限制 I416 的核到 $L^2(s,\infty)$，所得算子 $K_s$ 为正迹类收缩，且
+\[
+ \operatorname{tr}K_s=\int_s^\infty (v-s)\operatorname{Ai}(v)^2dv.
+\]
+\begin{proof}
+令 $B:L^2(0,\infty)\to L^2(s,\infty)$ 的核为 $\operatorname{Ai}(x+u)$。其 Hilbert--Schmidt 范数平方经 Tonelli 等于右侧积分，因下端有限、上端指数衰减而有限。$K_s=BB^*$，故正且迹为 $\|B\|_{\rm HS}^2$；又 I417 给它是正交投影的压缩，范数不超过1。由 I416 对角式可另写为 $\int_s^\infty[\operatorname{Ai}'(x)^2-x\operatorname{Ai}(x)^2]dx$。这给 I220 的正迹类框架一个具体核。
+\end{proof}
+\Source{新增：I416、I417；Hilbert--Schmidt 分解}
+\IntEntry{I419}{Airy 平方矩的三步递推}
+令 $M_n=\int_0^\infty x^n\operatorname{Ai}(x)^2dx$，$n\ge0$。则
+\[
+ M_0=\operatorname{Ai}'(0)^2,\quad
+ M_1=-\operatorname{Ai}(0)\operatorname{Ai}'(0)/3,\quad
+ M_2=\operatorname{Ai}(0)^2/5,
+ \qquad M_n=\frac{n(n-1)(n-2)}{2(2n+1)}M_{n-3}\ (n\ge3).
+\]
+\begin{proof}
+写 $A=\operatorname{Ai}$、$D_j=\int_0^\infty x^jA'^2dx$。由 $(A'^2-xA^2)'=-A^2$ 得 $M_0=A'(0)^2$，乘 $x^n$ 分部积分得 $(n+1)M_n=nD_{n-1}$。由 $A''=xA$ 再分部积分，$D_0=-A(0)A'(0)-M_1$、$D_1=A(0)^2/2-M_2$；当 $n\ge3$，$D_{n-1}=(n-1)(n-2)M_{n-3}/2-M_n$。所有无穷端边界项由指数衰减消失，零端边界项如上单列。消去 $D_j$ 即得。初值可用 DLMF 9.2.3、9.2.4 的 Gamma 特值。
+\end{proof}
+\Source{新增：Airy 方程的平方矩分部积分}
+\chapter{Ramanujan 模形式与平方系数积分}
+\IntEntry{I420}{Ramanujan tau 系数的对数导数递推}
+定义归一化 $\Delta(z)=\eta(z)^{24}=\sum_{n\ge1}\tau(n)q^n$，$q=e^{2\pi iz}$。则
+\[
+ (n-1)\tau(n)=-24\sum_{j=1}^{n-1}\sigma_1(j)\tau(n-j)\quad(n\ge2),
+ \qquad \tau(1)=1 .
+\]
+\begin{proof}
+DLMF 27.14 中的判别式含 $(2\pi)^{12}$，本条明确除去该常数。对 $|q|<1$，乘积 $\Delta=q\prod_{m\ge1}(1-q^m)^{24}$ 的对数导数为 $q\Delta'/\Delta=1-24\sum_{m\ge1}mq^m/(1-q^m)=1-24\sum_{j\ge1}\sigma_1(j)q^j$，此处导数针对 $q$。在紧子圆盘上绝对一致收敛，故比较幂级数得递推。它为下列 Mellin 积分提供可精确生成的系数，不涉及 tau 的素数大小估计。
+\end{proof}
+\Source{新增：DLMF 27.14；eta 乘积对数导数}
+\IntEntry{I421}{Ramanujan 完成函数的严格对数凸性}
+定义 $L_\Delta^*(s)=\int_0^\infty y^{s-1}\eta(iy)^{24}dy$。对实 $s$，有
+\[
+ (\log L_\Delta^*)''(s)=
+ \frac{\int_0^\infty y^{s-1}(\log y)^2\eta(iy)^{24}dy}{L_\Delta^*(s)}
+ -\left(\frac{\int_0^\infty y^{s-1}\log y\,\eta(iy)^{24}dy}{L_\Delta^*(s)}\right)^2>0 .
+\]
+\begin{proof}
+eta 乘积在正虚轴严格正，反演给两端指数衰减，故可任意次参数微分。上式为概率密度 $y^{s-1}\eta(iy)^{24}/L_\Delta^*(s)$ 下 $\log y$ 的方差，其严格正因密度在全正半轴为正。反演 I244 在权12给 $L_\Delta^*(s)=L_\Delta^*(12-s)$，故实轴唯一最小点为6；中心奇阶导数为0，偶阶导数为正。由 I243，此函数即通常未中心平移的完成 $L(\Delta,s)$；结论不涉及其复零点位置。
+\end{proof}
+\Source{新增：I243、I244；正 eta 权的对数矩}
+\IntEntry{I422}{Rankin--Selberg 平方系数的展开积分}
+令 $z=x+iy$，$\mathcal F=\{ |x|\le1/2,\ |z|\ge1,\ y>0\}$，
+$E(z,s)=\sum_{\Gamma_\infty\backslash PSL_2(\mathbb Z)}(\Im \gamma z)^s$，
+其中 $\Gamma_\infty$ 为平移子群。对实 $s>2$，
+\[
+ \int_{\mathcal F}y^{12}|\Delta(z)|^2E(z,s)\frac{dx\,dy}{y^2}
+ =\frac{\Gamma(s+11)}{(4\pi)^{s+11}}
+ \sum_{n\ge1}\frac{|\tau(n)|^2}{n^{s+11}}.
+\]
+\begin{proof}
+标准模变换 $\Delta(-1/z)=z^{12}\Delta(z)$、$\Delta(z+1)=\Delta(z)$ 由 eta 变换或全模群尖点形式理论给出，故 $y^{12}|\Delta|^2$ 和双曲面积元均不变。对实 $s>2$，Eisenstein 和非负，Tonelli 允许逐陪集换元展开；基本域的陪集像铺满平移商条带（边界零测），于是积分为 $\int_0^\infty y^{s+10}\int_0^1|\Delta(x+iy)|^2dx\,dy$。每个正高度上 Fourier 级数绝对收敛，Parseval 给 $\sum|\tau(n)|^2e^{-4\pi ny}$。逐项 Gamma 积分得右式；I243 的系数界 $O(n^6)$ 使其在 $s>2$ 有限。此处未使用 Rankin--Selberg 延拓或留数定理，也不假定 Ramanujan 猜想。
+\end{proof}
+\Source{新增：全模群基本域展开；I420 与 I243}
+\chapter{二维格点 Zeta 的 Fourier 展开及行列式}
+\IntEntry{I423}{二维格点 Zeta 的 Bessel 展开}
+设 $x\in\mathbb R,y>0$，$Z_{x,y}(s)=\sum_{(m,n)\ne(0,0)}[(m+nx)^2+n^2y^2]^{-s}$。对 $\Re s>1$，
+\[
+\begin{aligned}
+ Z_{x,y}(s)&=2\zeta(2s)
+ +\frac{2\sqrt\pi\Gamma(s-1/2)}{\Gamma(s)}
+ y^{1-2s}\zeta(2s-1)\\
+ &\quad+\frac{8\pi^s y^{1/2-s}}{\Gamma(s)}
+ \sum_{n,k\ge1}(k/n)^{s-1/2}
+ K_{s-1/2}(2\pi kny)\cos(2\pi knx).
+\end{aligned}
+\]
+\begin{proof}
+$n=0$ 项为 $2\zeta(2s)$。对 $n\ne0$，Gamma 参数与 I78 的平移 Poisson 公式给
+$\sum_m e^{-t(m+nx)^2}=\sqrt{\pi/t}\sum_{k\in\mathbb Z}e^{-\pi^2k^2/t+2\pi iknx}$。零频积分为 $\sqrt\pi\Gamma(s-1/2)(|n|y)^{1-2s}/\Gamma(s)$；非零频由 I181 求指数倒数积分，得到 $2\sqrt\pi(\pi|k|/(|n|y))^{s-1/2}K_{s-1/2}(2\pi|kn|y)/\Gamma(s)$。合并四种符号即得。交换在 $\Re s>1$ 合法：零频绝对和有限，非零频的 Bessel 指数衰减控制任意固定幂。非零频双和对 $s$ 的紧集亦一致收敛，由此给亚纯延拓。
+\end{proof}
+\Source{新增：I228、I181；二维格点的单方向 Poisson 展开}
+\IntEntry{I424}{二维格点 Zeta 在零点的 eta 行列式}
+沿用 I423，令 $z=x+iy$，则
+\[
+ Z_{x,y}(0)=-1,\qquad
+ Z_{x,y}'(0)=-2\log(2\pi)-4\log|\eta(z)|.
+\]
+\begin{proof}
+I423 在 $s=0$ 邻域的 Bessel 双和局部一致全纯，且 $1/\Gamma(s)=s+O(s^2)$。取值只剩 $2\zeta(0)=-1$；求导第一项为 $4\zeta'(0)=-2\log(2\pi)$，第二项由 $\Gamma(-1/2)=-2\sqrt\pi,\zeta(-1)=-1/12$ 得 $\pi y/3$。第三项使用 $K_{-1/2}(u)=\sqrt{\pi/(2u)}e^{-u}$，得 $4\sum_{n,k\ge1}e^{-2\pi kny}\cos(2\pi knx)/k$，即 $-4\sum_n\log|1-e^{2\pi inz}|$。与 eta 首幂合并即得。标准特殊值见 DLMF 25.6、10.39。本条为明确未缩放格点谱的 Zeta 行列式 $\exp[-Z'(0)]=(2\pi)^2|\eta(z)|^4$；若谱乘常数，行列式须按 $Z(0)$ 另作尺度修正。
+\end{proof}
+\Source{新增：I423；DLMF 25.6、10.39；eta 乘积}
+\chapter{格林核、点值极值与边界谱}
+\IntEntry{I425}{带质量 Dirichlet 能量的锐点值积分}
+设 $m,L>0$、$0<a<L$，对 $f\in H_0^1(0,L)$，
+\[
+ |f(a)|^2\le
+ \frac{\sinh(ma)\sinh(m(L-a))}{m\sinh(mL)}
+ \int_0^L(|f'|^2+m^2|f|^2)dx.
+\]
+\begin{proof}
+I331 的 Green 核 $g(x)=G_m(x,a)$ 属于 $H_0^1$，由分段齐次方程与导数跳跃得到 $\int (f'\bar g'+m^2 f\bar g)dx=f(a)$，先对光滑函数再用稠密性与一维点值连续性推广。取 $f=g$，得 $g$ 的能量为 $g(a)$。能量内积的 Cauchy--Schwarz 给不等式，并且 $f=Cg$ 取等，故常数最优。$m\downarrow0$ 的极限为 $a(L-a)/L$，与 I268 的桥核对角相符。
+\end{proof}
+\Source{新增：I331 的再生核能量极值}
+\IntEntry{I426}{点相互作用的 Green 核秩一修正}
+沿用 I425，对 $\alpha\ge0$，以二次型
+$q_\alpha(f)=\int_0^L(|f'|^2+m^2|f|^2)dx+\alpha|f(a)|^2$
+定义正算子。其逆核为
+\[
+ G_\alpha(x,y)=G_m(x,y)-
+ \frac{\alpha G_m(x,a)G_m(a,y)}{1+\alpha G_m(a,a)}.
+\]
+\begin{proof}
+对 $h\in L^2$，设 $u_0=G_mh$，$u=u_0-\alpha u_0(a)G_m(\cdot,a)/(1+\alpha G_m(a,a))$。I425 的再生关系给 $q_\alpha$ 的极化型对任意 $v\in H_0^1$ 满足 $q_\alpha(u,v)=\int h\bar v$；分母正且 $u(a)=u_0(a)/(1+\alpha G_m(a,a))$。正定性给唯一解，故核公式成立。这里通过闭二次型定义点项，不把 Dirac 质量误作有界乘法算子。其迹差为 $-\alpha\int_0^L G_m(x,a)^2dx/(1+\alpha G_m(a,a))$，由秩一核迹公式得出。
+\end{proof}
+\Source{新增：I425 的秩一能量修正}
+\IntEntry{I427}{Green 对角的质量微分积分}
+沿用 I331，记 $v=m^2>0$，则
+\[
+ -\frac{\partial}{\partial v}G_{\sqrt v}(a,a)
+ =\int_0^L G_{\sqrt v}(a,x)^2dx
+ =\frac{G_{\sqrt v}(a,a)}{2m}
+ \left[\frac1m+L\coth(mL)-a\coth(ma)-(L-a)\coth(m(L-a))\right].
+\]
+\begin{proof}
+Dirichlet 正弦标准基 $\phi_n$ 给 $G_{\sqrt v}(a,a)=\sum_{n\ge1}\phi_n(a)^2/[(n\pi/L)^2+v]$。在 $v$ 的正紧区间上一致收敛，且导数级数由 $O(n^{-4})$ 控制。逐项微分，再由 Parseval 得第一式。第二式直接对 I331 的双曲正弦闭式取对数导数，并使用 $\partial_v=(2m)^{-1}\partial_m$。这一正积分也给 I426 迹差的显式常数，而非新的 Green 母公式。
+\end{proof}
+\Source{新增：I331 的谱微分与 Parseval}
 \end{document}
