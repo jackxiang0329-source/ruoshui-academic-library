@@ -818,3 +818,44 @@ def review_main_shift():
     assert (cases,checks,triples,small,endpoint)==(856,82179,418,0,1)
     print(f"第二十一批专项复审：积分两组端点复算一致；固定移位参数组{cases}，筛后候选{checks}，三元组注入{triples}，闭端点{endpoint}")
 review_main_shift()
+
+# 第二十二批：换元的精确有理数核对、独立Buchstab递推和常数合成。
+# 专项检验不重复纳入历史有限计数累计。
+def review_double_sieve():
+    from array import array
+    from fractions import Fraction as F
+    H=1048576
+    J=10**14
+    C=array('q',[0])*(9*H//2+1)
+    maximum=at=0
+    for i in range(H,len(C)):
+        C[i]=J if i<=2*H else C[i-1]+(-(-C[i-H]//(i-H-1)))
+        if i>7*H//2:
+            v=-(-(H*C[i])//(i-1))
+            if v>maximum:
+                maximum,at=v,i
+    assert (maximum,at)==(56152196161473,4422410)
+    a,b,h=F(1,12),F(29,250),F(1,3)
+    checks=0
+    for l,r,kind in ((2*a,a+b,4),(a+b,2*b,4),(a+b,2*b,5),(2*b,h,5)):
+        for i in range(1001):
+            v=l+(r-l)*i/1000
+            lo=max(a,v-b) if kind==4 else a
+            hi=v/2 if kind==4 else min(b,v-b)
+            raw=hi*(v-lo)/(lo*(v-hi))
+            formula=((v-a)/a if v<=a+b else b/(v-b)) if kind==4 else ((v-a)*(v-b)/(a*b) if v<=2*b else b*(v-a)/(a*(v-b)))
+            assert raw==formula and formula>=1
+            checks+=1
+    assert checks==4004
+    w=(4,-1,-1,-1,1,1,-2,-2,-1,-1,-1,-1)
+    half=(1347333891240080,389260319383114,2043926295379162,1733247390463598,69628195036902,211328429675248,461001566280,43448362919296,517240282787688,546922689239224,2362430991251,18494620342302)
+    strong=(13473609226226944,3891860388041530,20432155407981906,17327283332284220,697373640990636,2118112078681956,4608890092102,434368536720094,5161956935944999,5468385604048281,23309818845844,182859411930934)
+    n=sum(i*j for i,j in zip(w,strong))
+    d=sum(10*half[i]-strong[i] for i in (8,10,11))
+    assert sum(i*j for i,j in zip(w,half))==331019432114979
+    assert (n,d)==(3344156871878262,12847174490633)
+    assert F(n-d,4*10**15)>F('0.832')
+    assert F(4*n-d,16*10**15)>F('0.835')
+    assert F(n,4*10**15)>F('0.836')
+    print(f"第二十二批专项复审：Buchstab={H}小区间，换元={checks}有理数检查，三路线整数合成通过")
+review_double_sieve()
