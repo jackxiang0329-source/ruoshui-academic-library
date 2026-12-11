@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==135, "辅助编号异常")
+    require(len(aux)==len(set(aux))==137, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -252,7 +252,7 @@ def logical_audit(tex, ids):
     # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
     headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
     order={m[1]:i for i,m in enumerate(headings)}
-    require(len(order)==135,"实际辅助标题异常")
+    require(len(order)==137,"实际辅助标题异常")
     edges=0
     for i,m in enumerate(headings):
         body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
@@ -273,7 +273,7 @@ def logical_audit(tex, ids):
             require(int(dep)<=int(m[1]),f"专题引用顺序异常 {m[1]} -> {dep}")
             topic_edges+=1
     print(f"专题引用顺序检查：{topic_edges}处；仅为显式顺序约束")
-    print("17个双向判据及14个条件输入登记通过；135个辅助编号通过")
+    print("17个双向判据及14个条件输入登记通过；137个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -2193,6 +2193,49 @@ def review41_audit():
                     checks+=1
     print(f"第四十一轮有限整除预算回归：{checks}组")
 
+def review42_audit():
+    """公共模数整除划分及非负有序对平方和的有限回归。"""
+    from itertools import product
+    from math import lcm, gcd
+    checks=0
+    for rs in product(range(1,6),repeat=3):
+        for C,Y in product((1,2,3),(2,5,10)):
+            X=60
+            groups={}
+            for N in range(1,X+1):
+                active=tuple(r for r in sorted(set(rs)) if C*N%r==0)
+                q=lcm(*active)
+                require(C*N%q==0 and N%(q//gcd(q,C))==0,"公共模数整除")
+                groups.setdefault(active,[]).append(N)
+            bad=0
+            for active,ns in groups.items():
+                q=lcm(*active)
+                require(len(ns)<=X*gcd(q,C)//q,"公共模数类计数")
+                if q>Y:
+                    bad+=len(ns)
+            require(Y*bad<=2**len(set(rs))*C*X,"公共模数排除集")
+            checks+=1
+    for n in range(1,5):
+        pairs=[(i,j) for i in range(n) for j in range(i+1,n)]
+        for mask in range(1<<len(pairs)):
+            parent=list(range(n))
+            def root(i):
+                while parent[i]!=i:
+                    i=parent[i]
+                return i
+            edges=[(i,j) for b,(i,j) in enumerate(pairs) if mask>>b&1]
+            for i,j in edges:
+                parent[root(i)]=root(j)
+            for w in product(range(3),repeat=n):
+                exact=sum(x*x for x in w)+2*sum(w[i]*w[j] for i,j in edges)
+                sums={}
+                for i,x in enumerate(w):
+                    k=root(i)
+                    sums[k]=sums.get(k,0)+x
+                require(exact<=sum(x*x for x in sums.values()),"同类有序对平方和")
+                checks+=1
+    print(f"第四十二轮公共模数与同类预算回归：{checks}组")
+
 AUDIT_TESTS = {
     "finite_audit": finite_audit,
     "advanced_audit": advanced_audit,
@@ -2235,6 +2278,7 @@ AUDIT_TESTS = {
     "review39_audit": review39_audit,
     "review40_audit": review40_audit,
     "review41_audit": review41_audit,
+    "review42_audit": review42_audit,
 }
 
 def main(argv):
