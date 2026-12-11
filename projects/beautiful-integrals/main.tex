@@ -2302,4 +2302,184 @@ $1/(e^u-1)-2/(e^{2u}-1)=1/(e^u+1)$，
 整理即得。末积分在0端有界、无穷端指数衰减，且对 $s$ 的紧集局部一致绝对收敛，恒等定理将结论延拓到 $s\ne1$。此式与 DLMF 25.5.12 一致。
 \end{proof}
 \Source{N011；DLMF 25.5.12}
+\chapter{积分算子与谱行列式}
+\IntEntry{I216}{Carleman 算子的 Mellin 对角化}
+在 $L^2(0,\infty;dx)$ 上先对紧支撑光滑函数定义
+$Cf(x)=\int_0^\infty f(y)/(x+y)\,dy$。令 $Uf(u)=e^{u/2}f(e^u)$，则 $U$ 为到 $L^2(\mathbb R)$ 的酉映射，且
+\[
+ \widehat{UCf}(\xi)=\frac{\pi}{\cosh(\pi\xi)}\widehat{Uf}(\xi).
+\]
+\begin{proof}
+变量代换给 $\|Uf\|_2=\|f\|_2$，逆映射亦显然。令 $y=e^v$，得到 $UCf=k*Uf$，其中 $k(w)=1/(2\cosh(w/2))$。由于 $k\in L^1$，卷积有界。计算角频率 Fourier 变换，令 $t=e^w$，得到 $\int_0^\infty t^{-1/2-i\xi}/(1+t)dt=B(1/2-i\xi,1/2+i\xi)=\pi/\cosh(\pi\xi)$，应用 I77 即得。稠密延拓到全空间成立。
+\end{proof}
+\Source{新增：Carleman 算子与 Beta 反射积分}
+\IntEntry{I217}{Hilbert 型积分不等式的锐常数}
+若 $f,g\in L^2(0,\infty)$，则
+\[
+ \int_0^\infty\int_0^\infty\frac{|f(x)g(y)|}{x+y}\,dx\,dy
+ \le\pi\|f\|_2\|g\|_2.
+\]
+\begin{proof}
+对非负紧支撑截断使用 I216 和 Plancherel，算子范数至多为乘子上确界 $\pi$，Cauchy--Schwarz 给出上界；单调收敛推广至一般函数。为证锐性，取 $Uf_R=(2R)^{-1/2}\mathbf1_{[-R,R]}$，则 $\|f_R\|_2=1$，且
+$\langle Cf_R,f_R\rangle=\int_{\mathbb R}k(w)(1-|w|/(2R))_+dw\to\int k=\pi$。
+这里 $(t)_+=\max(t,0)$。故常数不能改小。
+\end{proof}
+\Source{新增：Carleman 核的最优积分界；I216}
+\IntEntry{I218}{齐次 Hardy 核的加权谱}
+若 $0<\beta<1$，在 $L^2(0,\infty;dx/x)$ 上定义
+\[
+ T_\beta f(x)=\int_0^\infty
+ \frac{(y/x)^\beta}{1+y/x}f(y)\frac{dy}{y}.
+\]
+则 $\|T_\beta\|=\pi/\sin(\pi\beta)$。
+\begin{proof}
+令 $x=e^u,y=e^v$，该空间等距化为普通 $L^2(\mathbb R)$，算子是核 $k(w)=e^{-\beta w}/(1+e^{-w})$ 的卷积。其 Fourier 变换由 Beta 积分给 $\pi/\sin(\pi(\beta+i\xi))$。模平方的分母为 $\sin^2(\pi\beta)+\sinh^2(\pi\xi)$，故上确界在零频。Plancherel 及取频谱集中在零点附近的单位向量得到范数。$\beta=1/2$ 对应 I216；本条保留非对称权的推广价值，最终与同源族联合审查。
+\end{proof}
+\Source{新增：齐次核的加权 Mellin 谱}
+\IntEntry{I219}{有限秩积分核的 Fredholm 行列式}
+设 $(X,\mu)$ 为 $\sigma$ 有限测度空间，$u_j,v_j\in L^2(\mu)$（$1\le j\le r$），令 $K(x,y)=\sum_{j=1}^r u_j(x)\overline{v_j(y)}$，$M_{ij}=\int\overline{v_i}u_jd\mu$。则
+\[
+ 1+\sum_{n=1}^{r}\frac{z^n}{n!}
+ \int_{X^n}\det[K(x_i,x_j)]\prod_{i=1}^n d\mu(x_i)
+ =\det(I_r+zM).
+\]
+\begin{proof}
+有限维 Cauchy--Binet 公式把核行列式展开为所有 $n$ 元指标子集对应的两个行列式乘积。对每项应用 I58，其交叉积绝对可积由 Cauchy--Schwarz 保证。所得积分除以 $n!$ 即 $M$ 的全部 $n$ 阶主子式之和。按主子式展开 $\det(I+zM)$ 得结论；$n>r$ 的核行列式恒为零。
+\end{proof}
+\Source{新增：Fredholm 级数的有限秩证明}
+\IntEntry{I220}{正谱积分核的 Fredholm 无穷乘积}
+设 $\phi_j$ 为 $L^2(X,\mu)$ 的标准正交序列，$\lambda_j\ge0$，$\sum_j\lambda_j<\infty$。在 $\sum_j\lambda_j|\phi_j(x)|^2<\infty$ 的满测集上定义
+$K(x,y)=\sum_j\lambda_j\phi_j(x)\overline{\phi_j(y)}$，其余点取零。则
+\[
+ 1+\sum_{n\ge1}\frac{z^n}{n!}\int_{X^n}
+ \det[K(x_i,x_j)]d\mu^n
+ =\prod_{j\ge1}(1+z\lambda_j).
+\]
+\begin{proof}
+Tonelli 给出对角级数几乎处处有限，Cauchy--Schwarz 保证核的绝对收敛。截断核的 $n$ 阶行列式按 Cauchy--Binet 展成非负项，即各 $n$ 元指标子集的 $\prod\lambda_j$ 乘基函数行列式模平方，故随截断单调递增，极限由行列式连续性为所示核行列式。I219 与单调收敛给第 $n$ 项积分除以 $n!$ 等于 $\lambda$ 的第 $n$ 个初等对称和，它不超过 $(\sum\lambda_j)^n/n!$。因此级数与乘积在复平面紧集绝对一致收敛，取极限得结论。
+\end{proof}
+\Source{新增：正迹类谱核的 Fredholm 乘积}
+\IntEntry{I221}{Fredholm 对数行列式的循环积分}
+在 I219 的有限秩假设下，若 $|z|\|M\|<1$，则取零点值为0的解析对数，
+\[
+ \log\det(I_r-zM)=-\sum_{n\ge1}\frac{z^n}{n}
+ \int_{X^n}K(x_1,x_2)\cdots K(x_n,x_1)d\mu^n.
+\]
+\begin{proof}
+展开有限个核因子，每个变量出现一个 $u$ 和一个 $\bar v$，故绝对可积。Fubini 后恰得 $\operatorname{tr}M^n$，包括 $n=1$ 的对角积分。将复矩阵三角化，行列式为特征值因子的乘积，迹幂为特征值幂和。对各因子应用 $-\log(1-w)=\sum w^n/n$，在给定圆盘内绝对收敛，得到结论。
+\end{proof}
+\Source{新增：Fredholm 循环迹展开}
+\IntEntry{I222}{Brownian 协方差核的谱行列式}
+在 $L^2(0,1)$ 上令 $K(x,y)=\min(x,y)$，则
+\[
+ \det(I+zK)=\prod_{j=1}^\infty
+ \left(1+\frac{z}{\pi^2(j-1/2)^2}\right)=\cosh\sqrt z,
+\]
+右端按整函数 $\sum_{m\ge0}z^m/(2m)!$ 理解。
+\begin{proof}
+对连续 $f$，$g=Kf$ 满足 $-g''=f$、$g(0)=g'(1)=0$。标准正交基 $\sqrt2\sin((j-1/2)\pi x)$ 满足该边值问题，故特征值为 $[\pi(j-1/2)]^{-2}$。基的完备性可由将函数在 $x=1$ 偶延拓至 $(0,2)$ 后应用正弦级数得到。谱核级数绝对一致收敛（基函数一致有界），与原核给出相同算子，连续性使二者逐点相等。由 I220 得乘积；Euler 正弦乘积消去偶数因子即得双曲余弦乘积。
+\end{proof}
+\Source{新增：混合边界 Green 核与谱行列式}
+\chapter{Radon 变换与积分几何反演}
+本章沿用 I77 的角频率 Fourier 约定，$d\theta$ 为单位球面通常面积测度。
+\IntEntry{I223}{Radon 变换的 Fourier 切片定理}
+设 $d\ge2$，$f\in\mathcal S(\mathbb R^d)$，定义
+$Rf(\theta,p)=\int_{\theta^\perp} f(p\theta+y)dy$，$\theta\in S^{d-1}$。则
+\[
+ \int_{\mathbb R}Rf(\theta,p)e^{-i\sigma p}dp
+ =\widehat f(\sigma\theta).
+\]
+\begin{proof}
+正交坐标 $(p,y)\mapsto p\theta+y$ 的绝对 Jacobian 为1；Schwartz 衰减保证双重积分绝对收敛。换序合并得到 $d$ 维 Fourier 积分，其中 $\theta\cdot(p\theta+y)=p$。由所有方向覆盖整个频域及 Fourier 反演，$R$ 在 Schwartz 空间上为单射。
+\end{proof}
+\Source{新增：Fourier 切片定理；SIAM Introduction to the Mathematics of Medical Imaging，第6章}
+\IntEntry{I224}{Radon 变换的滤波反投影}
+在 I223 的条件下，定义一维滤波 $D^{d-1}$ 为 Fourier 乘子 $|\sigma|^{d-1}$。则
+\[
+ f(x)=\frac{1}{2(2\pi)^{d-1}}\int_{S^{d-1}}
+ (D^{d-1}Rf)(\theta,x\cdot\theta)d\theta.
+\]
+\begin{proof}
+将 $d$ 维 Fourier 反演作极坐标换元，把正径向积分扩展到整个实轴并乘 $1/2$，得到 $(2\pi)^{-d}/2$ 乘 $\int_{S^{d-1}}\int_{\mathbb R}|\sigma|^{d-1}\widehat f(\sigma\theta)e^{i\sigma x\cdot\theta}d\sigma d\theta$。I223 将内核换为 Radon 数据的一维 Fourier 变换。内积分为 $2\pi$ 倍滤波结果，常数即得。Schwartz 衰减保证换序及频域积分合法。
+\end{proof}
+\Source{新增：Radon 滤波反投影公式}
+\IntEntry{I225}{Radon 正算子的 Riesz 核}
+对 $d\ge2$、$f\in\mathcal S(\mathbb R^d)$，
+\[
+ R^*Rf(x):=\int_{S^{d-1}}Rf(\theta,x\cdot\theta)d\theta
+ =|S^{d-2}|\int_{\mathbb R^d}\frac{f(x+y)}{|y|}dy.
+\]
+\begin{proof}
+超平面平移给内积分 $\int_{\theta^\perp} f(x+y)dy$。对每个超平面作极坐标，径向权为 $r^{d-2}$。球面上对所有 $(\theta,\omega)$ 且 $\theta\perp\omega$ 积分，$\omega$ 的边缘测度由旋转不变性为 $|S^{d-2}|$ 倍球面面积测度（以常函数1确定常数）。故整体为 $|S^{d-2}|\int_0^\infty r^{d-2}\int_{S^{d-1}}f(x+r\omega)d\omega dr$，即所述积分。绝对收敛来自 $d\ge2$ 和快速衰减。
+\end{proof}
+\Source{新增：Radon 正算子与 Riesz 位势；I187}
+\IntEntry{I226}{Radon 数据的加权 Plancherel 公式}
+在 I223 条件下，
+\[
+ \int_{\mathbb R^d}|f|^2dx=
+ \frac1{2(2\pi)^{d-1}}\int_{S^{d-1}}\int_{\mathbb R}
+ |D^{(d-1)/2}Rf(\theta,p)|^2dp\,d\theta .
+\]
+\begin{proof}
+对固定方向使用一维 Plancherel，右侧内积分为 $(2\pi)^{-1}\int|\sigma|^{d-1}|\widehat f(\sigma\theta)|^2d\sigma$。极坐标全径向积分使每个非零频点计两次，故再乘外系数后恰为 $(2\pi)^{-d}\int|\widehat f|^2$，由多维 Plancherel 得结论。该乘子作用在 $L^2$ 意义下定义，无需假定滤波后仍为 Schwartz 函数。
+\end{proof}
+\Source{新增：Radon 变换的加权等距性}
+\IntEntry{I227}{径向 Radon 变换的 Abel 积分}
+若 $f(x)=F(|x|)$ 为二维 Schwartz 函数，则
+\[
+ Rf(\theta,p)=2\int_{|p|}^\infty
+ \frac{rF(r)}{\sqrt{r^2-p^2}}dr,\qquad
+ F(r)=-\frac1\pi\int_r^\infty\frac{g'(p)}{\sqrt{p^2-r^2}}dp\quad(r>0),
+\]
+其中 $g(p)=Rf(\theta,p)$（$p>0$）。
+\begin{proof}
+在直线上取坐标 $y$，令 $r=\sqrt{p^2+y^2}$ 得第一式。写 $u=p^2,v=r^2$，$G(u)=g(\sqrt u)$，$H(v)=F(\sqrt v)$，则 $G(u)=\int_u^\infty H(v)(v-u)^{-1/2}dv$。再作一次右侧 Abel 积分，Fubini 与 $B(1/2,1/2)=\pi$ 给 $\int_w^\infty G(u)(u-w)^{-1/2}du=\pi\int_w^\infty H(v)dv$。对 $w>0$ 先令 $u=w+t$ 再求导，快速衰减与局部光滑性保证合法，得到 $H(w)=-\pi^{-1}\int_w^\infty G'(u)(u-w)^{-1/2}du$。换回 $p$ 即得。
+\end{proof}
+\Source{新增：二维径向 Radon 与右侧 Abel 反演}
+\chapter{格点 Theta 函数与 Epstein Zeta 积分}
+\IntEntry{I228}{正定二次型的格点 Theta 对偶}
+设 $A$ 为实对称正定 $d$ 阶矩阵，$t>0$，定义 $\Theta_A(t)=\sum_{m\in\mathbb Z^d}e^{-\pi t m^{\mathsf T}Am}$。则
+\[
+ \Theta_A(t)=t^{-d/2}(\det A)^{-1/2}\Theta_{A^{-1}}(1/t).
+\]
+\begin{proof}
+由正交对角化与一维 Gaussian Fourier 积分，
+$\widehat f(\xi)=t^{-d/2}(\det A)^{-1/2}
+e^{-\xi^{\mathsf T}A^{-1}\xi/(4\pi t)}$，其中 $f(x)=e^{-\pi t x^{\mathsf T}Ax}$。对 $\mathbb Z^d$ 周期化，按 I78 的论证在单位立方体逐坐标求 Fourier 系数，快速衰减保证一致收敛。取零点得 $\sum_m f(m)=\sum_n\widehat f(2\pi n)$，即所示对偶。
+\end{proof}
+\Source{新增：多维 Poisson 求和}
+\IntEntry{I229}{Epstein Zeta 的 Mellin 积分及延拓}
+定义 $Z_A(s)=\sum_{m\in\mathbb Z^d\setminus\{0\}}(m^{\mathsf T}Am)^{-s}$（$\Re s>d/2$），$\Lambda_A(s)=\pi^{-s}\Gamma(s)Z_A(s)$，$D=(\det A)^{-1/2}$。则
+\[
+\begin{split}
+ \Lambda_A(s)&=\frac{D}{s-d/2}-\frac1s
+ +\int_1^\infty(\Theta_A(t)-1)t^{s-1}dt\\
+ &\quad+D\int_1^\infty(\Theta_{A^{-1}}(t)-1)t^{d/2-s-1}dt.
+\end{split}
+\]
+\begin{proof}
+最小特征值为正，按格点壳层计数可知原 Dirichlet 级数绝对收敛。逐项 Gamma 积分得 $\Lambda_A(s)=\int_0^\infty(\Theta_A(t)-1)t^{s-1}dt$。在1处分割；对小参数部分应用 I228，分出 $Dt^{-d/2}-1$ 并积分，余项作 $t=1/u$ 换元。两大参数尾积分对 $s$ 的紧集均指数收敛，故定义整函数，右侧提供全平面亚纯延拓。极点仅为 $0,d/2$，留数分别为 $-1,D$。
+\end{proof}
+\Source{新增：Epstein Zeta；Encyclopedia of Mathematics，Epstein zeta-function}
+\IntEntry{I230}{Epstein Zeta 的对偶函数方程}
+沿用 I229 的定义，有亚纯恒等式
+\[
+ \Lambda_A(s)=(\det A)^{-1/2}\Lambda_{A^{-1}}(d/2-s).
+\]
+并且 $Z_A(0)=-1$，在 $s=d/2$ 处留数为 $\pi^{d/2}/(\sqrt{\det A}\Gamma(d/2))$。
+\begin{proof}
+将 I229 的 $A$ 换为 $A^{-1}$、$s$ 换为 $d/2-s$，并乘 $D$；两个尾积分互换，两个有理项亦互换，故函数方程成立。由 $\Gamma(s)\sim1/s$ 与 I229 在零点的留数，得 $Z_A(0)=-1$；在 $d/2$ 处 Gamma 因子有限非零，直接求得留数。维数1且 $A=(1)$ 时，$Z_A(s)=2\zeta(2s)$，退化为经典 Zeta 函数方程。
+\end{proof}
+\Source{新增：Epstein Zeta 函数方程；I229}
+\IntEntry{I231}{二次型的热迹与谱 Gamma 积分}
+设 $\lambda_m=4\pi^2m^{\mathsf T}Am$（$m\ne0$），则当 $\Re s>d/2$，
+\[
+ \sum_{m\ne0}\lambda_m^{-s}
+ =\frac1{\Gamma(s)}\int_0^\infty t^{s-1}
+ [\Theta_A(4\pi t)-1]dt.
+\]
+\begin{proof}
+对每个正谱值使用 Gamma 积分；绝对积分和有限由 I229 的收敛性给出。此式为 I229 在平坦环面 Laplace 谱中的尺度形式，不另计作独立 Mellin 母公式。小时间热迹的主项由 I228 给出 $(4\pi t)^{-d/2}D$，减去零模后为该主项减1，加上指数小余项。
+\end{proof}
+\Source{新增：平坦环面热迹；I228、I229}
 \end{document}
