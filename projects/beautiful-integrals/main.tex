@@ -2482,4 +2482,75 @@ e^{-\xi^{\mathsf T}A^{-1}\xi/(4\pi t)}$，其中 $f(x)=e^{-\pi t x^{\mathsf T}Ax
 对每个正谱值使用 Gamma 积分；绝对积分和有限由 I229 的收敛性给出。此式为 I229 在平坦环面 Laplace 谱中的尺度形式，不另计作独立 Mellin 母公式。小时间热迹的主项由 I228 给出 $(4\pi t)^{-d/2}D$，减去零模后为该主项减1，加上指数小余项。
 \end{proof}
 \Source{新增：平坦环面热迹；I228、I229}
+\chapter{合流超几何函数与广义 Mellin 积分}
+\IntEntry{I232}{Kummer 合流超几何的 Beta 指数积分}
+设实数 $b>a>0$、$z\in\mathbb C$，则
+\[
+ {}_1F_1(a;b;z)=\frac1{B(a,b-a)}
+ \int_0^1e^{zt}t^{a-1}(1-t)^{b-a-1}dt.
+\]
+\begin{proof}
+指数级数在闭区间绝对一致收敛，Beta 权可积。第 $n$ 项积分除以 $B(a,b-a)$ 为 $(a)_n/(b)_n$，恰得定义级数。换 $t=1-u$ 还得 Kummer 变换 \({}_1F_1(a;b;z)=e^z{}_1F_1(b-a;b;-z)\)。参见 DLMF 13.4.1，注意其正则化记号与普通函数的 Gamma 因子区别。
+\end{proof}
+\Source{新增：DLMF 13.4.1}
+\IntEntry{I233}{Tricomi 函数的积分微分方程}
+对 $a>0,b\in\mathbb R,x>0$，定义
+\[
+ U(a,b,x)=\frac1{\Gamma(a)}
+ \int_0^\infty e^{-xt}t^{a-1}(1+t)^{b-a-1}dt.
+\]
+则 $xU''+(b-x)U'-aU=0$，且当 $x\to+\infty$ 时 $U(a,b,x)\sim x^{-a}$。
+\begin{proof}
+参数 $x$ 在正实紧区间内时可逐次微分，因远端指数衰减且零端权可积。将微分方程左侧代入，积分核恰为
+$[xt(t+1)-bt-a]e^{-xt}t^{a-1}(1+t)^{b-a-1}$，
+即 $-d[e^{-xt}t^a(1+t)^{b-a}]/dt$。边界项为零。令 $u=xt$，乘 $x^a$ 后由控制收敛趋于1（$x\ge1$ 时额外因子由 $(1+u)^{|b-a-1|}$ 控制）。该积分是 DLMF 13.4.4 的表示。
+\end{proof}
+\Source{新增：DLMF 13.4.4}
+\IntEntry{I234}{Tricomi 函数的 Mellin 积分}
+若 $a>0,b\in\mathbb R,\ \max(0,b-1)<s<a$，则
+\[
+ \int_0^\infty x^{s-1}U(a,b,x)dx
+ =\frac{\Gamma(s)\Gamma(a-s)\Gamma(1+s-b)}
+ {\Gamma(a)\Gamma(1+a-b)}.
+\]
+\begin{proof}
+代入 I233 并用 Tonelli，先积分 $x$ 得 $\Gamma(s)t^{-s}$。剩余积分为 $\Gamma(s)/\Gamma(a)$ 乘 $\int_0^\infty t^{a-s-1}(1+t)^{b-a-1}dt$。Beta 第二形式给结果。所列条件保证两端积分有限，并蕴含 $1+a-b>0$。
+\end{proof}
+\Source{新增：Tricomi 表示与 Beta 积分}
+\IntEntry{I235}{Whittaker 函数的指数权矩}
+设实数 $\kappa,\mu,s$ 满足 $a=1/2+\mu-\kappa>0$ 及 $s+1/2>|\mu|$，则
+\[
+ \int_0^\infty x^{s-1}e^{-x/2}W_{\kappa,\mu}(x)dx
+ =\frac{\Gamma(s+\mu+1/2)\Gamma(s-\mu+1/2)}
+ {\Gamma(s+1-\kappa)}.
+\]
+\begin{proof}
+DLMF 13.14.3 给 $W_{\kappa,\mu}(x)=e^{-x/2}x^{\mu+1/2}U(a,1+2\mu,x)$。将 I233 代入，非负性允许先积分 $x$，得 $\Gamma(s+\mu+1/2)/\Gamma(a)$ 乘
+$\int_0^\infty t^{a-1}(1+t)^{2\mu-a-(s+\mu+1/2)}dt$。
+其 Beta 参数为 $a,s-\mu+1/2$，均为正，整理即得。
+\end{proof}
+\Source{新增：DLMF 13.14.3、13.4.4}
+\IntEntry{I236}{Gamma 乘积的 Meijer G 密度}
+令独立随机变量 $X_j$ 具有形状 $a_j>0$、率1的 Gamma 分布（$1\le j\le r$），$Y=\prod_jX_j$。则 $Y$ 的密度为
+\[
+ p(y)=\frac1{\prod_j\Gamma(a_j)}\frac1{2\pi i}
+ \int_{c-i\infty}^{c+i\infty}\prod_{j=1}^r\Gamma(a_j+s-1)y^{-s}ds,
+ \quad c>1-\min_j a_j,\quad y>0.
+\]
+\begin{proof}
+各密度的 Mellin 变换为 $\Gamma(a_j+s-1)/\Gamma(a_j)$，乘积密度由乘法卷积给出。取对数坐标的加权密度，Fourier 变换为上述 Gamma 因子的乘积；Stirling 渐近保证变换可积。各加权对数密度连续、有界、可积，其卷积连续，故反演逐点成立。该垂线积分按 DLMF 16.17.1 的定义即 $G_{0,r}^{r,0}(y\mid a_1-1,\ldots,a_r-1)$ 除以 $\prod\Gamma(a_j)$；不假定一般 Meijer G 参数都可使用同一围道。
+\end{proof}
+\Source{新增：DLMF 16.17.1；Gamma 乘积}
+\IntEntry{I237}{带幂 Gamma 乘积的 Fox H 型积分}
+在 I236 的假设下令 $q_j>0$，$Y=\prod_jX_j^{q_j}$。其密度为
+\[
+ p(y)=\frac1{y\prod_j\Gamma(a_j)}\frac1{2\pi i}
+ \int_{c-i\infty}^{c+i\infty}\prod_{j=1}^r
+ \Gamma(a_j+q_js)y^{-s}ds,\quad
+ c>-\min_j(a_j/q_j),\quad y>0.
+\]
+\begin{proof}
+令 $V=\log Y=\sum_jq_j\log X_j$。每个乘 $e^{cv}$ 的加权对数密度的 Fourier 变换为 $\Gamma(a_j+q_j(c-i\xi))/\Gamma(a_j)$，且加权密度连续、有界、可积。其卷积的 Fourier 变换为乘积，Stirling 渐近给指数衰减因子 $\exp[-\pi|\xi|\sum_jq_j/2]$，故 Fourier 反演合法。换回 $y$，Jacobian 为 $1/y$，得到公式。此处只证明 Fox H 无分母 Gamma 乘积型的正尺度情形，不声称一般 Fox H 围道积分总是收敛。$q_j=1$ 时退化为 I236，最终计数需考虑推广关系。
+\end{proof}
+\Source{新增：带幂 Gamma 乘积的 Mellin--Barnes 表示}
 \end{document}
