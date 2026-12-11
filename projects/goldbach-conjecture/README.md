@@ -410,3 +410,14 @@ GitHub Actions第16次运行（48713192490）compile及audit均报告失败，�
 正文fc5c1ae20a061c5bb46885ef4de73d559531f963；审计46a3ad442a46b47f76a4d7dd83a3824d968eefa6。实际本地Python执行1799组有限整除预算回归，含整除并集计数及小素因子导子界，全部通过，登记review41_audit。重新读取远端静态检查：{"topics":100,"chapters":10,"aux":135,"edges":168,"topicrefs":68,"proofs":130,"proofEnds":130,"han":54018,"bib":28,"missing":[],"unused":[],"registry":41,"missingFunctions":[]}。完整audit.py未执行，显式依赖顺序检查不代替独立数学终审。
 
 实际将新增定理陈述及证明复制至临时ctexart/Fandol/A4文档，文献引用以原刊文字替代；连续两次XeLaTeX成功，2页A4，字体嵌入，日志未检出Overfull、缺字、LaTeX Warning或未定义控制序列，实际查看两页渲染。第二页仅有证明尾段，仍需整书语境下排版；文献说明和真实交叉引用未联编。该片段不是ElegantBook全书验收。当前本地有xelatex、latexmk、biber，kpsewhich未找到ElegantBook类，github.com无DNS解析结果。审计提交工作流48775251060（第117次）audit与compile均失败，步骤为空，尝试下载两任务日志均返回404 BlobNotFound，具体根因未定位；未盲改构建配置。全书编译、完整审计、真实目录及交叉引用、出版级逐页校样和独立专家终审未验收。二元哥德巴赫猜想未解决。
+
+
+## 全书严格审校第四十二轮
+
+冻结100专题、10章。新增pintz-common-modulus、pintz-character-components（累计137条辅助结论）：活跃导子整除划分至多2^J类，排除公共模数q>Y的整数不超过2^J CX/Y；保留类上的权重可由统一模数的指数权重控制。用乘积特征导子约束构造连通图，证明路径导子上界与同类有序零点对平方和界，明确额外极点计数、共轭封闭、重数、固定有界导子与高度时的混合项排除、q=1的边界。修订次弧使用P≤X^{2/5}的条件，不将主弧范围4/9−ε直接用于次弧。前言同步扩充。上述有限算术归约不产生零点密度、排斥估计或固定正间隙，不声称重证Pintz定理或证明二元哥德巴赫猜想。
+
+实际获取Pintz arXiv:1804.09084v2原PDF并查看第3、5–9、43页图像，核对(2.6)、(2.11)–(2.17)、(2.21)–(2.46)、(9.31)–(9.37)。明确通常分支、Siegel零点定理B、固定正间隙与仅严格小于1的区别；未复核第3–9节全部数值估计，未核验本轮陈氏原刊。
+
+正文405181e4598954a1ad44ed574f74b12d273472f5及极点计数补正720287ad46a4ecbc2c521ec4f21b4e8438dd2593；审计d39790dc1acb1984072b27720d3f44a0ac608fd3。实际独立Python精确回归6546组（公共模数整除与计数1125组、同类非负权重平方和5421组），全部通过，登记review42_audit。重新读取远端静态检查：{"topics":100,"chapters":10,"aux":137,"edges":168,"topicrefs":68,"proofs":132,"proofEnds":132,"han":55113,"bib":28,"missing":[],"unused":[],"registry":42,"missingFunctions":[]}。未执行完整audit.py，静态检查不能排除全部隐含假设。
+
+本地将两条新结论、证明及文献说明复制入临时ctexart/Fandol/A4文档（文献引用改文字），连续两次XeLaTeX成功，2页A4，字体嵌入，日志无Overfull、缺字、LaTeX Warning或未定义控制序列；实际渲染检查两页，第二页较短须整书环境下再校样。不是ElegantBook全书编译。当前xelatex、latexmk可用，kpsewhich未找到ElegantBook类，github.com无DNS解析结果。正文最终提交工作流：[{"id":48786801577,"number":121,"status":"completed","conclusion":"failure"}]；任务：[{"name":"compile","conclusion":"failure","steps":null},{"name":"audit","conclusion":"failure","steps":null}]。完整审计、全书编译、真实目录与交叉引用、出版级逐页校样、独立数学专家终审未验收，未解决二元哥德巴赫猜想。
