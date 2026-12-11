@@ -265,6 +265,14 @@ def logical_audit(tex, ids):
 
 
 
+    # 专题引用只能向前或引用本专题；预告性文字不使用证明依赖标记。
+    topic_edges=0
+    for i,m in enumerate(entries):
+        body=tex[m.end():entries[i+1].start() if i+1<len(entries) else len(tex)]
+        for dep in re.findall(r"\\topicref\{(\d{3})\}",body):
+            require(int(dep)<=int(m[1]),f"专题引用顺序异常 {m[1]} -> {dep}")
+            topic_edges+=1
+    print(f"专题引用顺序检查：{topic_edges}处；仅为显式顺序约束")
     print("17个双向判据及14个条件输入登记通过；129个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
@@ -1845,43 +1853,60 @@ def pdf_audit(path):
         print(f"PDF预检：{len(doc)}页，{topics}专题书签，{internal}内部链接，{external}外链；中文署名或水印逐页可抽取")
         print("仍须人工逐页视觉校样。")
 
-if __name__ == "__main__":
-    if len(sys.argv)==3 and sys.argv[1]=="--log":
-        log_audit(sys.argv[2])
-    elif len(sys.argv)==3 and sys.argv[1]=="--pdf":
-        pdf_audit(sys.argv[2])
-    elif len(sys.argv)==1:
+AUDIT_TESTS = {
+    "finite_audit": finite_audit,
+    "advanced_audit": advanced_audit,
+    "final_batch_audit": final_batch_audit,
+    "review_audit": review_audit,
+    "review2_audit": review2_audit,
+    "review3_audit": review3_audit,
+    "review4_audit": review4_audit,
+    "review5_audit": review5_audit,
+    "review6_audit": review6_audit,
+    "review7_audit": review7_audit,
+    "review8_audit": review8_audit,
+    "review9_audit": review9_audit,
+    "review10_audit": review10_audit,
+    "review11_audit": review11_audit,
+    "review12_audit": review12_audit,
+    "review13_audit": review13_audit,
+    "review14_audit": review14_audit,
+    "review15_audit": review15_audit,
+    "review17_audit": review17_audit,
+    "review18_audit": review18_audit,
+    "review19_audit": review19_audit,
+    "review20_audit": review20_audit,
+    "review22_audit": review22_audit,
+    "review23_audit": review23_audit,
+    "review24_audit": review24_audit,
+    "review25_audit": review25_audit,
+    "review26_audit": review26_audit,
+    "review27_audit": review27_audit,
+    "review28_audit": review28_audit,
+    "review29_audit": review29_audit,
+    "review30_audit": review30_audit,
+}
+
+def main(argv):
+    """分离源码门禁与有限回归，便于定位失败；默认仍执行全部检查。"""
+    if not argv:
         source_audit()
-        finite_audit()
-        advanced_audit()
-        final_batch_audit()
-        review_audit()
-        review2_audit()
-        review3_audit()
-        review4_audit()
-        review5_audit()
-        review6_audit()
-        review7_audit()
-        review8_audit()
-        review9_audit()
-        review10_audit()
-        review11_audit()
-        review12_audit()
-        review13_audit()
-        review14_audit()
-        review15_audit()
-        review17_audit()
-        review18_audit()
-        review19_audit()
-        review20_audit()
-        review22_audit()
-        review23_audit()
-        review24_audit()
-        review25_audit()
-        review26_audit()
-        review27_audit()
-        review28_audit()
-        review29_audit()
-        review30_audit()
+        for name, test in AUDIT_TESTS.items():
+            print(f"开始 {name}", flush=True)
+            test()
+    elif argv == ["--source"]:
+        source_audit()
+    elif argv == ["--list-tests"]:
+        print("\n".join(AUDIT_TESTS))
+    elif len(argv)==2 and argv[0]=="--test" and argv[1] in AUDIT_TESTS:
+        print(f"开始 {argv[1]}", flush=True)
+        AUDIT_TESTS[argv[1]]()
+    elif len(argv)==2 and argv[0]=="--log":
+        log_audit(argv[1])
+    elif len(argv)==2 and argv[0]=="--pdf":
+        pdf_audit(argv[1])
     else:
-        raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
+        raise SystemExit("用法：audit.py [--source | --list-tests | --test 名称 | --log main.log | --pdf main.pdf]")
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
