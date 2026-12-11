@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==98, "辅助编号异常")
+    require(len(aux)==len(set(aux))==101, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -214,11 +214,19 @@ def logical_audit(tex, ids):
     for node,deps in twelfth_support.items():
         require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第十二轮辅助依赖 {node}")
     print("第十二轮5条辅助支持登记通过；显式公式为外引，保留尺度选择和例外零点分支")
+    thirteenth_support={
+        "pintz-relative-gap":["twisted-local-factorization","conductor-valuation-support","prime-power-jacobi"],
+        "zero-family-sparse-union":["conductor-relative-sparsity"],
+        "zero-group-budget":["beta-uniform-near-one"],
+    }
+    for node,deps in thirteenth_support.items():
+        require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第十三轮辅助依赖 {node}")
+    print("第十三轮3条辅助支持登记通过；严格间隙的五条件仅为必要条件")
     # 直接从正文辅助结论块提取引用。每条依赖必须指向严格前置结论，
     # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
     headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
     order={m[1]:i for i,m in enumerate(headings)}
-    require(len(order)==98,"实际辅助标题异常")
+    require(len(order)==101,"实际辅助标题异常")
     edges=0
     for i,m in enumerate(headings):
         body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
@@ -231,7 +239,7 @@ def logical_audit(tex, ids):
 
 
 
-    print("17个双向判据及14个条件输入登记通过；98个辅助编号通过")
+    print("17个双向判据及14个条件输入登记通过；101个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -1084,6 +1092,74 @@ def review12_audit():
         counts[3]+=1
     print(f"第十二轮精确回归：支集、相对界、绝对系数、异常计数 {counts}；合计 {sum(counts)}")
 
+def review13_audit():
+    from math import gcd,lcm
+    from itertools import product
+    from functools import lru_cache
+    from fractions import Fraction as F
+    @lru_cache(None)
+    def ds(n):return tuple(d for d in range(1,n+1) if n%d==0)
+    @lru_cache(None)
+    def mu(n):return 1 if n==1 else -sum(mu(d) for d in ds(n) if d!=n)
+    @lru_cache(None)
+    def ram(m,n):return sum(d*mu(m//d) for d in ds(gcd(m,n)))
+    def trace(c,m):
+        nz=[(j,v) for j,v in enumerate(c) if v]
+        return sum(v*w*ram(m,(j-k)%m) for j,v in nz for k,w in nz)
+    def allchars(p,a):
+        q=p**a;units=[x for x in range(q) if gcd(x,q)==1];m=len(units)
+        if p!=2 or a<=2:
+            g=next(g for g in units if len({pow(g,k,q) for k in range(m)})==m)
+            ex=[{pow(g,k,q):j*k%m for k in range(m)} for j in range(m)]
+        else:
+            order=m//2
+            ex=[{((-1)**e*pow(5,k,q))%q:(j*e*(m//2)+2*l*k)%m for e in (0,1) for k in range(order)} for j in (0,1) for l in range(order)]
+        def cond(c):
+            for b in range(a+1):
+                r={}
+                for x,v in c.items():
+                    k=x%p**b
+                    if k in r and r[k]!=v:break
+                    r[k]=v
+                else:return b
+            raise AssertionError("导子")
+        return q,m,units,ex,cond
+    counts=[0,0,0]
+    for p,a in [(2,2),(2,3),(2,4),(3,1),(3,2),(3,3),(5,1),(5,2),(7,1)]:
+        q,m,units,chars,cond=allchars(p,a)
+        for c,d in product(chars,repeat=2):
+            b1,b2=cond(c),cond(d)
+            if max(b1,b2)!=a:continue
+            b=cond({x:(c[x]+d[x])%m for x in units})
+            for N in range(q):
+                if p==2 and N%2:continue
+                W=[x for x in units if (N-x)%q in d];den=len(W)
+                M=q//gcd(q,N)
+                if 36%M==0 and 3%(p**abs(b1-b2))==0 and 36%(p**b)==0:continue
+                coeff=[0]*m
+                for x in W:coeff[(c[x]+d[(N-x)%q])%m]+=1
+                sq=[0]*m
+                for j,v in enumerate(coeff):
+                    for k,w in enumerate(coeff):sq[(j-k)%m]+=v*w
+                # 校验平方模与目标值之差的模平方Galois迹；迹为零才保证代数差为零。
+                if b1!=b2 and a>=2:
+                    require(trace(sq,m)==0,"不等导子局部迹")
+                elif b1!=b2:
+                    want=0 if N%p==0 else 1
+                    sq[0]-=want;require(trace(sq,m)==0 and 4*want<=3*den**2,"混合项间隙")
+                else:
+                    want=(p**(2*a-b) if N%p**(a-b)==0 and N%p**(a-b+1)!=0 else 0) if b else ram(q,N)**2
+                    sq[0]-=want;require(trace(sq,m)==0 and 4*want<=3*den**2,"Jacobi间隙")
+                counts[0]+=1
+    for L,X,Y in product(range(1,151),(50,100,300),(2,5,10)):
+        require(sum(L//gcd(L,n)<=Y for n in range(1,X+1))<=sum(X*d//L for d in ds(L) if d<=Y),"异常整数计数")
+        counts[1]+=1
+    for w in product((F(0),F(1,3),F(2,3),F(1)),repeat=4):
+        for g in product(range(2),repeat=4):
+            require(sum(w[i]*w[j] for i in range(4) for j in range(4) if g[i]!=g[j])==sum(w)**2-sum(sum(w[i] for i in range(4) if g[i]==k)**2 for k in range(2)),"分组权重")
+            counts[2]+=1
+    print(f"第十三轮精确回归：局部间隙、异常计数、跨组权重 {counts}；合计 {sum(counts)}")
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -1143,5 +1219,6 @@ if __name__ == "__main__":
         review10_audit()
         review11_audit()
         review12_audit()
+        review13_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")

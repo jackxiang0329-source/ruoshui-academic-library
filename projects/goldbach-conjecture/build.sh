@@ -12,5 +12,6 @@ python3 audit.py --log main.log
 if grep -nE '\b(WARN|ERROR)[[:space:]]+-' main.blg; then
   exit 1
 fi
+"${PDF_PYTHON:-python3}" audit.py --pdf main.pdf
 pdfinfo main.pdf
 pdffonts main.pdf
