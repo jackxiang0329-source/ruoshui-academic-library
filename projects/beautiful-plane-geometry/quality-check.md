@@ -61,3 +61,7 @@
 ## 第十四批（261–280）
 
 261–262补入一般位置下任意有限阶克利福德圆链的奇偶归纳及反演直线链，明确排除退化；263–267给出雅可比、狩谷、玛丽昂--沃尔特、范奥贝尔劈线、卡诺垂线判据；268–280给出圆锥曲线平行弦、渐近线、反射、共焦正交坐标、艾沃里对角线、约阿希姆斯塔尔不变量、椭圆型焦散周期族及焦弦、质心、准圆。参考入口核对：Cambridge Clifford chain、MathWorld Marion's Theorem、Carnot's Perpendicularity Theorem、van Aubel's Theorem、Elementary Geometry Ceva/Kiepert/Jacobi；Stachel, The geometry of billiards in ellipses and their poncelet grids (2021), DOI 10.1007/s00022-021-00606-2；Ivory’s theorem revisited (2017), DOI 10.1093/integr/xyx006。有限回归1552次通过，检验艾沃里对角线及椭圆台球弦端点、反射不变量。有限检查不代替一般证明。第十三批48814780414两作业失败，日志下载接口实际返回404 BlobNotFound，不能确定根因。工作流改为逐脚本记录日志，构建脚本增加失败行提示；尚未确认修复有效。全书数学终审、视觉及实际PDF验收仍待完成。
+
+## 第十五批（281–300）
+
+新增20条证明初稿、8幅图，累计300条。281–285采用射影欧拉计数、关联矩阵及随机诱导子图证明点线关联上界；286–289处理凸包周长、固定周长多边形、狄多及加权费马；290–296给出对偶圆锥曲线、四交点界、九点网格、复数笛卡尔与索迪递推、有向反演距离、螺旋相似；297–300证明多边形傅里叶生成、外切多边形、泰弗贝格分割及有限基尔施布劳恩延拓。实际有限回归5000次通过，检验整数曲率及复数圆心积递推与傅里叶消模态；不替代证明。对104明确初始点共线也适用，261显式补足交换的八点互异及低阶交点条件。文献入口核对：Lagarias、Mallows、Wilks, Beyond the Descartes Circle Theorem, arXiv:math/0101066；Apollonian Circle Packings I, arXiv:math/0010298；UNAM Petr–Neumann–Douglas theorem through linear algebra；No-Dimensional Tverberg Theorems and Algorithms, DOI 10.1007/s00454-022-00380-1。原始文献逐条精确定位待完成。第十四批48816702776两作业failure且无步骤摘要。尚无实际成功PDF及全书独立终审证据。合稿与去重不在本批假称完成，详见consolidation-review.md。
