@@ -1470,6 +1470,64 @@ def review22_audit():
     print(f"第二十二轮有限回归：{checks}；共{sum(checks)}组；枚举含{diag}个对角三元组")
 
 
+
+def review23_audit():
+    """缩小分块的有限边缘区间、整除界与真实中心相减。"""
+    from fractions import Fraction as F
+    ps=[p for p in range(2,1501) if trial(p)]
+    phi={d:sum(gcd(a,d)==1 for a in range(1,d+1)) for d in range(1,65)}
+    checks=[0,0,0]
+    extras=neg=0
+    for N in range(256,1501,4):
+        X=N-2
+        Q=[q for q in ps if q**8>=N and q**3<N and N%q]
+        big=[r for r in ps if r**3>=N and N%r]
+        if not Q:
+            continue
+        C=set()
+        for q in Q:
+            for i,r in enumerate(big):
+                if q*r*r>X:
+                    break
+                for t in big[i:]:
+                    if q*r*t>X:
+                        break
+                    C.add(N-q*r*t)
+        for eta in (F(1,3),F(1,8),F(1,16)):
+            # 以最小合格素数为起点测试任意覆盖首因子的半开分块。
+            w=F(Q[0])
+            outer=set()
+            while w<=Q[-1]:
+                qs=[q for q in Q if w<=q<w*(1+eta)]
+                if qs:
+                    bound=X*w.denominator//w.numerator
+                    bs=set()
+                    for i,r in enumerate(big):
+                        if r*r>bound:
+                            break
+                        for t in big[i:]:
+                            if r*t>bound:
+                                break
+                            bs.add(r*t)
+                    outer.update(N-q*b for q in qs for b in bs)
+                w*=1+eta
+            E=outer-C
+            require(C<=outer and all(2-eta*X<n<2 for n in E) and len(E)<=eta*X+1,"边缘区间包含与基数")
+            checks[0]+=1
+            extras+=len(E)
+            neg+=sum(n<0 for n in E)
+            for d in range(1,65):
+                e=sum(n%d==0 for n in E)
+                a=sum(n%d==0 for n in C)
+                b=sum(n%d==0 for n in outer)
+                require(e<=eta*X/d+1,"边缘区间倍数上界")
+                checks[1]+=1
+                require(F(a)-F(len(C),phi[d])==(F(b)-F(len(outer),phi[d]))-(F(e)-F(len(E),phi[d])),"真实中心精确相减")
+                checks[2]+=1
+    require(checks==[924,59136,59136] and extras==691 and neg==679,"第二十三轮回归计数")
+    print(f"第二十三轮有限回归：{checks}；共{sum(checks)}组，边缘元素混合计数{extras}，其中负数{neg}")
+
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -1562,5 +1620,6 @@ if __name__ == "__main__":
         review19_audit()
         review20_audit()
         review22_audit()
+        review23_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
