@@ -1678,6 +1678,23 @@ def review27_audit():
     print(f"第二十七轮有限回归：{counts}；共{sum(counts)}组")
 
 
+
+def review28_audit():
+    """抵消核的有限数值检查；不是解析不等式的证明。"""
+    from math import expm1, log, fsum
+    ncheck=0
+    for N in (4,5,8,16,31,64,127,256,1024):
+        for d in (0.5,0.25,0.1,0.01,0.0001,1e-10,1e-25,1e-45):
+            g=min(1,d*log(N))
+            vals=[-expm1(-d*log(n*(N-n))) for n in range(1,N)]
+            gd=fsum(vals)
+            require(0.25*N*g<=gd<=2*N*g,"离散抵消间隙数值检查")
+            require(all(v>=0 for v in vals),"离散抵消核非负")
+            ncheck+=2
+    require(ncheck==144,"第二十八轮有限数值检查计数")
+    print(f"第二十八轮抵消核有限数值检查：{ncheck}组")
+
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -1775,5 +1792,6 @@ if __name__ == "__main__":
         review25_audit()
         review26_audit()
         review27_audit()
+        review28_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
