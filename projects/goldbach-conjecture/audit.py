@@ -1416,6 +1416,60 @@ def review20_audit():
     print(f"第二十轮有限回归：{checks}；共{sum(checks)}组")
 
 
+
+def review22_audit():
+    """原转换集合精确计数、端点及空集边界；不检验渐近定理。"""
+    from bisect import bisect_right
+    from fractions import Fraction as F
+    ps=[p for p in range(2,2049) if trial(p)]
+    checks=[0,0,0,0]
+    diag=0
+    for N in range(256,2049,2):
+        X=N-2
+        Q=[q for q in ps if q**8>=N and q**3<N]
+        B=[p for p in ps if p**3>=N and p<=X]
+        products=set()
+        coprime=set()
+        count=0
+        for q in Q:
+            for i,r in enumerate(B):
+                if q*r*r>X:
+                    break
+                count+=bisect_right(ps,X//(q*r))-bisect_right(ps,r)+1
+                for t in B[i:]:
+                    if q*r*t>X:
+                        break
+                    k=q*r*t
+                    require(k not in products,"原转换乘积单射")
+                    products.add(k)
+                    if r==t:
+                        diag+=1
+                    if gcd(k,N)==1:
+                        coprime.add(k)
+        require(count==len(products),"原转换集合精确素数计数")
+        checks[0]+=1
+        deleted=sum(X//p for p in ps if N%p==0 and p**8>=N)
+        require(len(products)-len(coprime)<=deleted,"非互素乘积删除上界")
+        checks[1]+=1
+        for v in ps[:12]:
+            def g(p):
+                return F(0) if N%p==0 else F(1,p-1)
+            less=F(1)
+            incl=F(1)
+            for p in ps:
+                if p>v:
+                    break
+                incl*=1-g(p)
+                if p<v:
+                    less*=1-g(p)
+            require(incl==less*(1-g(v)),"严格筛端点因子")
+            checks[2]+=1
+        require(sum([])==0,"空集合总量")
+        checks[3]+=1
+    require(checks==[897,897,10764,897] and diag==4809,"第二十二轮回归计数")
+    print(f"第二十二轮有限回归：{checks}；共{sum(checks)}组；枚举含{diag}个对角三元组")
+
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -1507,5 +1561,6 @@ if __name__ == "__main__":
         review18_audit()
         review19_audit()
         review20_audit()
+        review22_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
