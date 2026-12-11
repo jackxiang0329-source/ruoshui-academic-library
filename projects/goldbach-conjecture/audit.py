@@ -1853,6 +1853,39 @@ def pdf_audit(path):
         print(f"PDF预检：{len(doc)}页，{topics}专题书签，{internal}内部链接，{external}外链；中文署名或水印逐页可抽取")
         print("仍须人工逐页视觉校样。")
 
+
+def review31_audit():
+    """近1权重换算数值回归及合成算术预算精确检查。"""
+    from math import log, exp, expm1
+    from fractions import Fraction as F
+    count=0
+    for X in (10**3,10**6,10**12,10**30):
+        for H in (1,2,5,10):
+            for i in range(11):
+                for j in range(11):
+                    d=(i+j)*H/(10*log(X))
+                    for k in range(11):
+                        N=X*(.5+.05*k)
+                        err=expm1(d*log(X/N))
+                        t=2*H*log(2)/log(X)
+                        require(err<=t*exp(t)*(1+1e-12),"近1权重换算数值界")
+                        count+=1
+    checks=0
+    for eta in (F(1,10),F(1,5),F(1,2)):
+        for b in (F(1,2),F(1),F(2)):
+            for n in range(1,12):
+                for mask in range(32):
+                    weights=[F(i+1,n+5) for i in range(5)]
+                    good=sum(w for i,w in enumerate(weights) if mask>>i&1)
+                    total=sum(weights)
+                    actual=sum(w*(F(1) if mask>>i&1 else eta/b)
+                               for i,w in enumerate(weights))
+                    require(actual<=good+eta*total/b,"合成算术预算")
+                    checks+=1
+    require(count==21296 and checks==3168,"第三十一轮回归计数")
+    print(f"第三十一轮：{count}组数值换算，{checks}组合成有理数预算")
+
+
 AUDIT_TESTS = {
     "finite_audit": finite_audit,
     "advanced_audit": advanced_audit,
@@ -1885,6 +1918,7 @@ AUDIT_TESTS = {
     "review28_audit": review28_audit,
     "review29_audit": review29_audit,
     "review30_audit": review30_audit,
+    "review31_audit": review31_audit,
 }
 
 def main(argv):
