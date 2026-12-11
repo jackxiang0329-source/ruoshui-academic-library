@@ -25,14 +25,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: 双参数筛积分证书
-        run: node projects/chen-theorem/cert_double_sieve.js
-      - name: Buchstab 函数证书
-        run: node projects/chen-theorem/cert_buchstab.js
-      - name: 强水平积分数值证书（不代表解析接口通过）
-        run: node projects/chen-theorem/cert_fouvry.js
-      - name: 两种水平常数整数合并
-        run: node projects/chen-theorem/cert_merge.js
+      - name: 四份数值证书及正文端点联检
+        run: |
+          set -o pipefail
+          node projects/chen-theorem/cert_verify.js | tee projects/chen-theorem/cert-evidence.json
+      - name: 保存数值证书联检证据
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chen-numeric-evidence
+          if-no-files-found: warn
+          path: projects/chen-theorem/cert-evidence.json
   typeset:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
