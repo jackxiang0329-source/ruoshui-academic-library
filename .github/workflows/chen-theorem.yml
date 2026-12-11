@@ -17,8 +17,23 @@ jobs:
       - uses: actions/checkout@v4
       - name: 出版产物审计单元测试
         run: python3 -m unittest discover -s projects/chen-theorem -p 'test_audit_release.py' -v
-      - name: Python 全量有限回归
-        run: python3 -u projects/chen-theorem/audit.py
+      - name: 源码结构与书目检查
+        run: |
+          set -o pipefail
+          python3 -u projects/chen-theorem/audit.py --structure-only | tee projects/chen-theorem/structure-evidence.txt
+      - name: Python 全量有限数学回归
+        run: |
+          set -o pipefail
+          python3 -u projects/chen-theorem/audit_math.py | tee projects/chen-theorem/math-evidence.txt
+      - name: 保存结构与数学回归证据
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chen-finite-audit-evidence
+          if-no-files-found: warn
+          path: |
+            projects/chen-theorem/structure-evidence.txt
+            projects/chen-theorem/math-evidence.txt
   numeric-certificates:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
