@@ -678,3 +678,60 @@ assert all(q**10>1994 for q in review_f[1989])
 assert sum(q**3<=1994 for q in set(review_f[1989]))==1
 assert 8*9*(81*17+16)==100296<110000
 print(f"第十九批专项复审：{review_cases}个偶数，{review_checked}个筛后候选，旧定义多计{review_old_extra}个平方因子候选，正确Q={review_q}；四次矩常数算术检查通过")
+
+# 第二十批专项审校：维数1/2 Selberg权、特征核与Euler修正、截断长度。
+# 独立有理数/整数测试；与历史回归可能重叠，单独报告。
+def review_conversion():
+    from fractions import Fraction as F
+    from math import gcd, prod
+    from itertools import combinations
+    ps=(3,5,7,11)
+    D=sorted(prod(c) for j in range(5) for c in combinations(ps,j))
+    mu=lambda d:(-1)**sum(d%p==0 for p in ps)
+    selberg=0
+    for x in (2,6,10,14,22,30,210):
+        for R in (1,3,5,7,11,15,21,35,77,231):
+            for dim in (1,2):
+                ds=[d for d in D if d<=R and gcd(d,x)==1]
+                g={d:prod((F(1,p-1) if dim==1 else F(2,p) for p in ps if d%p==0),start=F(1)) for d in ds}
+                f={d:prod((1/(F(1,p-1) if dim==1 else F(2,p))-1 for p in ps if d%p==0),start=F(1)) for d in ds}
+                G=sum(1/f[d] for d in ds)
+                lam={d:mu(d)*sum(1/f[k] for k in ds if d*k<=R and gcd(k,d)==1)/(g[d]*f[d]*G) for d in ds}
+                assert lam[1]==1 and all(abs(v)<=1 for v in lam.values())
+                y={r:sum(lam[d]*g[d] for d in ds if d%r==0) for r in ds}
+                assert all(y[r]==F(mu(r),1)/(f[r]*G) for r in ds)
+                assert sum(f[r]*y[r]**2 for r in ds)==1/G
+                selberg+=len(ds)+3
+    def kernel(l,n,x):
+        if gcd(n,l)>1:
+            return 0
+        return prod((p-1)*int((n-x)%p==0)-1 for p in ps if l%p==0)
+    char=0
+    for d in D:
+        divisors=[l for l in D if l>1 and d%l==0]
+        phi=prod(p-1 for p in ps if d%p==0)
+        for x in (2,4,8,16,32):
+            for A in range(1,21):
+                for p in (2,3,5,7,11,13):
+                    for j in (1,2,3):
+                        n=p**j
+                        an=A*n
+                        actual=phi*int((an-x)%d==0)-int(gcd(an,d)==1)
+                        replacement=int(gcd(A,d)==1)*sum(kernel(l,an,x) for l in divisors)
+                        correction=int(gcd(A,d)==1)*sum(kernel(l,an,x) for l in divisors if d//l%p==0)
+                        assert actual==replacement-correction,(d,x,A,p,j)
+                        char+=1
+    blocks=0
+    for L in (2,3,5):
+        for B in (2,5,20,100):
+            for T in (2,7,30,200):
+                for W in (1,3,9):
+                    u=L**64*W**2*max(F(B),F(B*B,T))
+                    H=(u.numerator+u.denominator-1)//u.denominator
+                    assert H>=B
+                    assert W**2*(F(B,T)+F(1,B))*F(B,H)<=F(2,L**64)
+                    assert F(B*B,H*H)<=F(B,H)
+                    blocks+=1
+    assert (selberg,char,blocks)==(968,28800,144)
+    print(f"第二十批专项复审：Selberg={selberg}，特征/Euler={char}，截断={blocks}，合计={selberg+char+blocks}")
+review_conversion()
