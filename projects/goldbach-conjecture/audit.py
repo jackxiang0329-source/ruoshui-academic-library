@@ -1695,6 +1695,39 @@ def review28_audit():
     print(f"第二十八轮抵消核有限数值检查：{ncheck}组")
 
 
+
+def review29_audit():
+    """符号分布的精确有理数反演及抵消核有限数值检查。"""
+    from fractions import Fraction as F
+    from math import expm1, exp, log, fsum
+    checks=[0,0]
+    for ps in ((3,),(5,),(7,),(11,),(3,5),(3,7),(5,7),(3,5,7)):
+        r=prod(ps)
+        def chi(x):
+            return prod(0 if x%p==0 else 1 if pow(x%p,(p-1)//2,p)==1 else -1 for p in ps)
+        for N in range(2,242,2):
+            W=[x for x in range(r) if gcd(x*(N-x),r)==1]
+            A=F(sum(chi(x) for x in W),len(W))
+            B=F(sum(chi(x)*chi(N-x) for x in W),len(W))
+            for s in (1,-1):
+                for t in (1,-1):
+                    require(F(sum(chi(x)==s and chi(N-x)==t for x in W),len(W))==(1+(s+t)*A+s*t*B)/4,"四符号比例反演")
+                    checks[0]+=1
+    for N in (16,17,32,64,127,256,1024):
+        for d in (0.5,0.1,0.01,1e-5,1e-15,1e-35):
+            g=min(1,d*log(N))
+            def f(n,s):
+                return -expm1(-d*log(n)) if s==1 else 1+exp(-d*log(n))
+            for s in (1,-1):
+                for t in (1,-1):
+                    scale=g**((s==1)+(t==1))
+                    D=fsum(f(n,s)*f(N-n,t) for n in range(1,N))
+                    require(N*scale/32<=D<=4*N*scale,"四符号离散抵消核数值界")
+                    checks[1]+=1
+    require(checks==[3840,168],"第二十九轮回归计数")
+    print(f"第二十九轮：{checks[0]}组精确有理数反演；{checks[1]}组数值检查")
+
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -1793,5 +1826,6 @@ if __name__ == "__main__":
         review26_audit()
         review27_audit()
         review28_audit()
+        review29_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
