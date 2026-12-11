@@ -1653,6 +1653,31 @@ def review26_audit():
     print(f"第二十六轮有限精确回归：{checks}；共{sum(checks)}组")
 
 
+
+def review27_audit():
+    """单导子异常集的有限整除归约；不验证解析零点估计。"""
+    from math import lcm
+    counts=[0,0,0]
+    for a in range(1,61):
+        for b in range(1,61):
+            L=lcm(a,b)
+            for n in range(1,121):
+                ga,gb=gcd(a,n),gcd(b,n)
+                require(gcd(L,n)==lcm(ga,gb)<=ga*gb,"最小公倍数与最大公因数恒等式")
+                counts[0]+=1
+                for t in (2,3,5):
+                    if ga<t and gb<t and L>=t**4:
+                        require(L//gcd(L,n)>t*t,"单导子排除蕴涵")
+                        counts[1]+=1
+    for r in range(1,121):
+        for t in range(2,13):
+            for X in (30,60,120):
+                require(sum(gcd(r,n)>=t for n in range(1,X+1))<=sum(X//d for d in range(t,r+1) if r%d==0),"单导子异常数的有限倍数界")
+                counts[2]+=1
+    require(counts==[432000,520171,3960],"第二十七轮回归计数")
+    print(f"第二十七轮有限回归：{counts}；共{sum(counts)}组")
+
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -1749,5 +1774,6 @@ if __name__ == "__main__":
         review24_audit()
         review25_audit()
         review26_audit()
+        review27_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
