@@ -2035,4 +2035,231 @@ $\lambda=0$ 显然。$\lambda>0$ 时令 $u=\lambda t$；分部积分，两端边
 \]
 \noindent\textbf{文献定理与尺度核对。} DLMF 10.22.56 中较小尺度为 $a=4\pi$，较大尺度为 $b=4\pi y$，幂参数 $\lambda=1-\rho$，两阶分别为 $\nu,\mu$。将正则化超几何函数换为普通超几何函数（除以 $\Gamma(1+\nu)$），即得上述公式。原 N089 将 $y^{-\rho-\nu}$ 误写为 $y^{\rho+\nu}$。所取较窄实参数范围保证零端为 $O(x^{\rho+\mu+\nu-1})$、无穷端为 $O(x^{\rho-2})$，因此绝对收敛，分母 Gamma 参数也为正。其他参数范围须参照原定理单独核对。
 \Source{N089（尺度修正）；DLMF 10.22.56}
+\chapter{正定矩阵积分与随机矩阵}
+以下记 $\mathcal P_d$ 为实对称正定 $d\times d$ 矩阵锥，$dX=\prod_{i\le j}dx_{ij}$，即独立矩阵元的 Lebesgue 测度。行列式记为 $\det X$，迹记为 $\operatorname{tr}X$。采用此测度时，非对角元素只计一次。
+\IntEntry{I194}{正定矩阵的 Cholesky 积分坐标}
+若 $X=LL^{\mathsf T}$，$L$ 为对角元严格为正的下三角矩阵，则
+\[
+ dX=2^d\prod_{i=1}^d l_{ii}^{d+1-i}\prod_{i\ge j}dl_{ij}.
+\]
+\begin{proof}
+Cholesky 分解给出双射。按首列分块写 $L=\left(\begin{smallmatrix}l&0\\v&M\end{smallmatrix}\right)$，则 $x_{11}=l^2$，首列余部为 $lv$，右下块为 $vv^{\mathsf T}+MM^{\mathsf T}$。先以 $Y=MM^{\mathsf T}$ 为变量，按 $(l,v,Y)$ 排列导数矩阵是块下三角，行列式为 $2l\cdot l^{d-1}=2l^d$。归纳余下 $d-1$ 阶分块，即得乘积。
+\end{proof}
+\Source{新增：矩阵积分的 Cholesky Jacobian}
+\IntEntry{I195}{矩阵 Gamma 积分}
+对实数 $a>(d-1)/2$，有
+\[
+ \Gamma_d(a):=\int_{\mathcal P_d}e^{-\operatorname{tr}X}
+ (\det X)^{a-(d+1)/2}dX
+ =\pi^{d(d-1)/4}\prod_{j=1}^d\Gamma(a-(j-1)/2).
+\]
+\begin{proof}
+采用 I194，$\operatorname{tr}X=\sum_{i\ge j}l_{ij}^2$，$\det X=\prod l_{ii}^2$。每个严格下三角元的积分为 $\sqrt\pi$，对角元积分为 $2\int_0^\infty e^{-u^2}u^{2a-i}du=\Gamma(a-(i-1)/2)$。由 Tonelli 直接相乘，得到公式及收敛条件。参见 NIST DLMF 第35.3节。
+\end{proof}
+\Source{新增：DLMF 35.3}
+\IntEntry{I196}{矩阵合同变换与 Laplace 积分}
+若 $A\in\mathcal P_d,\ a>(d-1)/2$，则
+\[
+ \int_{\mathcal P_d}e^{-\operatorname{tr}(AX)}
+ (\det X)^{a-(d+1)/2}dX
+ =(\det A)^{-a}\Gamma_d(a).
+\]
+\begin{proof}
+对任意可逆实矩阵 $B$，线性变换 $Y\mapsto BYB^{\mathsf T}$ 在对称矩阵空间上的绝对 Jacobian 为 $|\det B|^{d+1}$。由奇异值分解，正交合同在 Frobenius 内积下保体积（该体积与约定测度只差固定常数），故只需考察正对角 $B=\operatorname{diag}(b_i)$。每个对角变量乘 $b_i^2$，非对角变量乘 $b_ib_j$，乘积即所述幂。取 $B=A^{-1/2}$，迹化为 $\operatorname{tr}Y$，行列式与 Jacobian 合计为 $(\det A)^{-a}$，应用 I195。
+\end{proof}
+\Source{新增：矩阵 Gamma 核的合同协变性}
+\IntEntry{I197}{矩阵 Beta 积分}
+若 $a,b>(d-1)/2$，则
+\[
+ \int_{0<U<I}(\det U)^{a-(d+1)/2}
+ (\det(I-U))^{b-(d+1)/2}dU
+ =\frac{\Gamma_d(a)\Gamma_d(b)}{\Gamma_d(a+b)}.
+\]
+\begin{proof}
+将两个 I195 积分相乘，变量为 $X,Y\in\mathcal P_d$。先令 $S=X+Y$，线性变换 $(X,Y)\mapsto(S,X)$ 的绝对 Jacobian 为1；再令 $X=S^{1/2}US^{1/2}$。对固定 $S$，I196 的合同 Jacobian 为 $(\det S)^{(d+1)/2}$，全变换因保留 $S$ 而为块三角。区域恰为 $S>0,0<U<I$，迹核为 $e^{-\operatorname{tr}S}$，两个行列式给出 $\det S$ 的合并幂。Tonelli 将积分分解为 $\Gamma_d(a+b)$ 乘待求积分，除以正值即得。
+\end{proof}
+\Source{新增：DLMF 35.3，多元 Beta 函数}
+\IntEntry{I198}{矩阵第二类 Beta 积分}
+在 I197 参数条件下，
+\[
+ \int_{\mathcal P_d}\frac{(\det V)^{a-(d+1)/2}}{(\det(I+V))^{a+b}}dV
+ =\frac{\Gamma_d(a)\Gamma_d(b)}{\Gamma_d(a+b)}.
+\]
+\begin{proof}
+令 $U=I-(I+V)^{-1}$，这是 $\mathcal P_d$ 到 $0<U<I$ 的双射。其微分为 $dU=(I+V)^{-1}(dV)(I+V)^{-1}$，I196 给绝对 Jacobian $(\det(I+V))^{-(d+1)}$。同时 $\det U=\det V/\det(I+V)$，$\det(I-U)=1/\det(I+V)$。代入 I197 即得。本条与 I197 是同一矩阵 Beta 积分的两个坐标版本，最终独立计数时归并。
+\end{proof}
+\Source{新增：矩阵分式线性变换}
+\IntEntry{I199}{Wishart 分布的矩阵 Laplace 变换}
+设 $\Sigma\in\mathcal P_d,\ a>(d-1)/2$，在矩阵锥上定义密度
+\[
+ p(X)=\frac{e^{-\operatorname{tr}(\Sigma^{-1}X)/2}
+ (\det X)^{a-(d+1)/2}}
+ {2^{da}(\det\Sigma)^a\Gamma_d(a)}.
+\]
+则对半正定实对称矩阵 $T$，
+\[
+ \mathbb E[e^{-\operatorname{tr}(TX)}]
+ =\det(I+2\Sigma^{1/2}T\Sigma^{1/2})^{-a}.
+\]
+\begin{proof}
+I196 取 $A=\Sigma^{-1}/2$ 验证密度归一化；再取 $A=\Sigma^{-1}/2+T>0$ 求变换。提出合同因子得到所示行列式。若 $2a=n$ 为整数且 $n\ge d$，对 $n$ 个独立 $N(0,\Sigma)$ 向量的外积和，Gaussian 二次型积分给出同一变换；由有限测度的多元 Laplace 变换唯一性，外积和具有此密度。
+\end{proof}
+\Source{新增：Wishart 矩阵分布}
+\IntEntry{I200}{Wishart 行列式的 Mellin 矩}
+在 I199 条件下，若实数 $s$ 满足 $a+s>(d-1)/2$，则
+\[
+ \mathbb E[(\det X)^s]
+ =2^{ds}(\det\Sigma)^s\frac{\Gamma_d(a+s)}{\Gamma_d(a)}.
+\]
+\begin{proof}
+在密度中乘 $(\det X)^s$，使用 I196 并将形状参数从 $a$ 改为 $a+s$。取对数并在 $s=0$ 附近微分，由正负小阶矩的有限性控制对数因子，进一步得到
+$\mathbb E[\log\det X]=d\log2+\log\det\Sigma+\sum_{j=1}^d\Psi(a-(j-1)/2)$。
+对数行列式的方差为 $\sum_{j=1}^d\Psi'(a-(j-1)/2)$。
+\end{proof}
+\Source{新增：Wishart 行列式矩与对数矩}
+\IntEntry{I201}{矩阵 Beta 权下的行列式矩}
+在 I197 条件下，以该积分归一化定义矩阵 $U$ 的概率密度，则对 $a+s,b+t>(d-1)/2$ 的实数 $s,t$，
+\[
+ \mathbb E[(\det U)^s(\det(I-U))^t]
+ =\frac{\Gamma_d(a+s)\Gamma_d(b+t)\Gamma_d(a+b)}
+ {\Gamma_d(a)\Gamma_d(b)\Gamma_d(a+b+s+t)}.
+\]
+\begin{proof}
+将密度的两个行列式幂分别增加 $s,t$，由 I197 求出新归一化常数，再除以原常数。该专题属于矩阵 Beta 母公式的概率应用，不将参数平移本身重复计为新母公式。
+\end{proof}
+\Source{新增：矩阵 Beta 概率矩}
+\chapter{Gram 行列式、正交多项式与随机矩阵}
+\IntEntry{I202}{Gram 行列式的 Vandermonde 积分}
+设正测度 $\mu$ 在实轴有至 $2n-2$ 阶有限绝对矩 $m_k=\int x^k d\mu(x)$，则
+\[
+ \int_{\mathbb R^n}\prod_{i<j}(x_i-x_j)^2\prod_i d\mu(x_i)
+ =n!\det[m_{i+j}]_{i,j=0}^{n-1}.
+\]
+\begin{proof}
+将 Vandermonde 乘积写成幂基行列式的平方，使用 I58 的 Andr\'eief 恒等式；矩条件保证所有乘积绝对可积。若 $p_j$ 为首一正交多项式且平方范数 $h_j>0$，则由幂基到 $p_j$ 的单位三角变换保持 Gram 行列式不变，故右端也是 $n!\prod_{j=0}^{n-1}h_j$。本条是 I58 在正交多项式中的结构性应用。
+\end{proof}
+\Source{新增：Hankel 矩行列式与 I58}
+\IntEntry{I203}{Laguerre 随机矩阵归一化积分}
+若 $\alpha>-1$、整数 $n\ge1$，则
+\[
+ \int_{(0,\infty)^n}\prod_{i<j}(x_i-x_j)^2
+ \prod_{i=1}^n x_i^\alpha e^{-x_i}dx_i
+ =\prod_{j=0}^{n-1}(j+1)!\Gamma(j+\alpha+1).
+\]
+\begin{proof}
+取广义 Laguerre 多项式
+$L_j^{(\alpha)}(x)=x^{-\alpha}e^x(j!)^{-1}(d/dx)^j(e^{-x}x^{j+\alpha})$。
+其最高次系数为 $(-1)^j/j!$。对低次多项式分部积分 $j$ 次，边界项消失：在0处相关导数的指数至少为 $\alpha+1>0$，无穷远指数衰减。故首一多项式 $p_j=(-1)^jj!L_j^{(\alpha)}$ 的平方范数为 $j!\Gamma(j+\alpha+1)$，同样由分部积分得到。应用 I202，$n!\prod j!=\prod(j+1)!$ 即得。
+\end{proof}
+\Source{新增：Laguerre 酉系综积分}
+\IntEntry{I204}{平均特征多项式的 Heine 积分}
+设 $\mu$ 为具有所有有限绝对矩、无限支撑的正测度，记 $Z_n=\int\Delta(x)^2\prod d\mu(x_i)$。首一正交多项式 $p_n(z)$ 满足
+\[
+ p_n(z)=Z_n^{-1}\int_{\mathbb R^n}
+ \prod_{j=1}^n(z-x_j)\Delta(x)^2\prod_j d\mu(x_j).
+\]
+\begin{proof}
+右端为首一 $n$ 次多项式。将其乘 $z^k$（$k<n$）再对 $\mu(z)$ 积分；写 $\prod(z-x_j)\Delta(x)$ 为扩展 Vandermonde 行列式（采用升序幂基符号）。其余因子 $\Delta(x)z^k$ 在全部 $n+1$ 变量上的反对称化为零，因为相应行列式出现重复幂 $k$。乘积积分测度具有置换不变性，故所得积分为零。由首一正交多项式唯一性即得。
+\end{proof}
+\Source{新增：Heine 正交多项式积分}
+\IntEntry{I205}{Christoffel--Darboux 核的积分再生}
+在 I204 条件下，令 $h_j=\int p_j^2d\mu$、$K_n(x,y)=\sum_{j=0}^{n-1}p_j(x)p_j(y)/h_j$。则
+\[
+ \int K_n(x,t)K_n(t,y)d\mu(t)=K_n(x,y),
+ \qquad \int K_n(x,x)d\mu(x)=n.
+\]
+且当 $x\ne y$，
+\[
+ K_n(x,y)=\frac{p_n(x)p_{n-1}(y)-p_{n-1}(x)p_n(y)}
+ {h_{n-1}(x-y)}.
+\]
+\begin{proof}
+前两式由有限正交展开直接得到。乘法算子 $x$ 对实多项式内积对称，故 $xp_j=p_{j+1}+b_jp_j+(h_j/h_{j-1})p_{j-1}$，其中 $j=0$ 无最后项。将 $xK_n-yK_n$ 展开，三项递推使相邻项望远镜消去，保留最高阶边界项即得第三式。对角值以连续极限定义。
+\end{proof}
+\Source{新增：正交投影核与 Christoffel--Darboux 公式}
+\IntEntry{I206}{行列式点过程的一点边缘}
+在 I204 条件下，以 $\Delta(x)^2/Z_n$ 为相对于 $\mu^{\otimes n}$ 的密度，则对任意有界可测 $f$，
+\[
+ \mathbb E\left[\sum_{i=1}^n f(x_i)\right]=
+ \int f(x)K_n(x,x)d\mu(x).
+\]
+\begin{proof}
+以 $q_j=p_j/\sqrt{h_j}$ 为标准正交基，I202 将联合密度写成 $\det[q_{j-1}(x_i)]^2/n!$。沿第一列展开两个行列式，积分余下 $n-1$ 个变量；I58 与正交性给余子式内积为 $(n-1)!\delta_{jk}$。于是第一坐标边缘密度为 $K_n(x,x)/n$，再利用变量交换对称性得结论。取 $f=1$ 恢复 I205 的迹公式。
+\end{proof}
+\Source{新增：正交多项式系综的一点相关函数}
+\chapter{概率分布、特征函数与信息积分}
+\IntEntry{I207}{正态二次型的行列式变换}
+设 $Z$ 为 $d$ 维标准正态向量，$A$ 为实对称矩阵。若 $I+2A>0$，则
+\[
+ \mathbb E[e^{-Z^{\mathsf T}AZ}]=\det(I+2A)^{-1/2}.
+\]
+\begin{proof}
+正交对角化 $A$，标准正态密度在正交变换下不变。每个一维积分为 $(1+2\lambda_j)^{-1/2}$，相乘得结果。若某 $1+2\lambda_j\le0$，相应一维积分发散。对半正定 $A$ 的情形，这也提供 I199 中 Gaussian 外积和的 Laplace 变换。
+\end{proof}
+\Source{新增：Gaussian 二次型}
+\IntEntry{I208}{Isserlis 配对积分}
+设 $Z$ 为中心实 Gaussian 向量，协方差为 $\Sigma$（允许半正定）。对任意指标 $i_1,\ldots,i_{2m}$，
+\[
+ \mathbb E\prod_{k=1}^{2m}Z_{i_k}
+ =\sum_{\mathcal M}\prod_{\{r,s\}\in\mathcal M}\Sigma_{i_ri_s},
+\]
+其中 $\mathcal M$ 遍历 $2m$ 个位置的所有无序完美配对，奇数阶矩为零。
+\begin{proof}
+以 $Z=B G$ 表示（$G$ 为标准正态向量），配方积分得 $\mathbb E e^{t^{\mathsf T}Z}=e^{t^{\mathsf T}\Sigma t/2}$。对独立形式变量 $u_k$，令 $t=\sum_k u_ke_{i_k}$；求 $\prod_k u_k$ 的系数。指数中每个二次项选择两个位置，恰好覆盖所有位置的选择对应完美配对；指数阶乘消去各对的排列数。Gaussian 尾部控制参数微分，故系数即所述矩。奇数阶无可能配对。
+\end{proof}
+\Source{新增：Isserlis--Wick 公式}
+\IntEntry{I209}{Gaussian 向量的熵与相对熵}
+设 $P=N(m,\Sigma)$、$Q=N(n,\Lambda)$，两协方差均正定，密度分别为 $p,q$。则
+\[
+ -\int p\log p=\tfrac12\log((2\pi e)^d\det\Sigma),
+\]
+\[
+ \int p\log(p/q)=\tfrac12\left[
+ \log\frac{\det\Lambda}{\det\Sigma}-d+
+ \operatorname{tr}(\Lambda^{-1}\Sigma)
+ +(m-n)^{\mathsf T}\Lambda^{-1}(m-n)\right].
+\]
+\begin{proof}
+将两个正态密度的对数写成常数加二次型。利用 $\mathbb E_P[(X-m)(X-m)^{\mathsf T}]=\Sigma$，以及中心化一次矩为零，二次型均值分别为 $d$ 和 $\operatorname{tr}(\Lambda^{-1}\Sigma)+(m-n)^{\mathsf T}\Lambda^{-1}(m-n)$。代入即得。所有二次矩有限，因此积分有意义。
+\end{proof}
+\Source{新增：多元正态的 Shannon 熵与 KL 散度}
+\IntEntry{I210}{Gaussian 密度的 Hellinger 亲和积分}
+设 $P=N(m,\Sigma)$、$Q=N(n,\Lambda)$ 且协方差正定，令 $S=(\Sigma+\Lambda)/2$。则
+\[
+ \int_{\mathbb R^d}\sqrt{p(x)q(x)}dx
+ =\frac{(\det\Sigma\det\Lambda)^{1/4}}{(\det S)^{1/2}}
+ \exp\left[-\tfrac18(m-n)^{\mathsf T}S^{-1}(m-n)\right].
+\]
+\begin{proof}
+平方根密度乘积的指数为两个 Mahalanobis 平方和的负四分之一。令 $A=\Sigma^{-1}+\Lambda^{-1}$；配方后中心为 $A^{-1}(\Sigma^{-1}m+\Lambda^{-1}n)$，最小平方和为 $(m-n)^{\mathsf T}(\Sigma+\Lambda)^{-1}(m-n)$，可由约束 $u-v=n-m$ 下的正定二次型极小化得到。Gaussian 积分的行列式因子用 $\det A=\det(\Sigma+\Lambda)/(\det\Sigma\det\Lambda)$ 化简，即得。
+\end{proof}
+\Source{新增：Bhattacharyya--Hellinger 积分}
+\IntEntry{I211}{Gamma 比例的 Beta 独立性}
+设 $X,Y$ 为相互独立的 Gamma 随机变量，形状 $a,b>0$，共有率参数 $\lambda>0$。则 $S=X+Y$ 与 $U=X/S$ 相互独立，分别为 $\operatorname{Gamma}(a+b,\lambda)$ 与 $\operatorname{Beta}(a,b)$。
+\begin{proof}
+联合密度正比于 $x^{a-1}y^{b-1}e^{-\lambda(x+y)}$。令 $x=su,y=s(1-u)$，Jacobian 为 $s$，新密度分解为 $\lambda^{a+b}s^{a+b-1}e^{-\lambda s}/\Gamma(a+b)$ 与 $u^{a-1}(1-u)^{b-1}/B(a,b)$ 的乘积。此条是 I87 的概率独立性解释，不能将同一个 Beta 常数重复计数。
+\end{proof}
+\Source{新增：Gamma--Beta 分解}
+\IntEntry{I212}{Student 分布的 Gamma 混合积分}
+设 $Z\sim N(0,1)$、$V\sim\operatorname{Gamma}(\nu/2,1/2)$ 相互独立，$\nu>0$（第二参数为率）。则 $T=Z/\sqrt{V/\nu}$ 的密度为
+\[
+ f_\nu(t)=\frac{\Gamma((\nu+1)/2)}
+ {\sqrt{\nu\pi}\Gamma(\nu/2)}
+ (1+t^2/\nu)^{-(\nu+1)/2}.
+\]
+\begin{proof}
+给定 $V=v$，条件密度为 $\sqrt{v/(2\pi\nu)}e^{-vt^2/(2\nu)}$。乘 Gamma 密度对 $v>0$ 积分，使用 $\int_0^\infty v^{(\nu+1)/2-1}e^{-(1+t^2/\nu)v/2}dv$ 的 Gamma 值即得。Tonelli 同时保证结果是归一化概率密度。
+\end{proof}
+\Source{新增：Student t 分布的尺度混合}
+\IntEntry{I213}{对称稳定分布的绝对矩积分}
+设 $0<\alpha\le2$，实随机变量 $X$ 的特征函数为 $\mathbb E e^{itX}=e^{-|t|^\alpha}$，且 $0<p<\min(\alpha,2)$。则
+\[
+ \mathbb E|X|^p=
+ \frac{2\Gamma(1+p)\sin(\pi p/2)}{\pi p}
+ \Gamma(1-p/\alpha).
+\]
+\begin{proof}
+先证明 $C_p=\int_0^\infty(1-\cos u)u^{-p-1}du=\pi/[2\Gamma(1+p)\sin(\pi p/2)]$。将幂核写为 $\Gamma(1+p)^{-1}\int_0^\infty v^p e^{-vu}dv$，Tonelli 后内积分为 $1/v-v/(1+v^2)$，故 I34 给出 $C_p$。对每个 $x$ 有 $C_p|x|^p=\int_0^\infty(1-\cos(tx))t^{-p-1}dt$。取期望并用 Tonelli，右端化为 $\int_0^\infty(1-e^{-t^\alpha})t^{-p-1}dt$。令 $u=t^\alpha$，应用 I190 的分部积分结果，得 $\Gamma(1-p/\alpha)/p$。这也直接证明所取矩有限。
+\end{proof}
+\Source{新增：稳定特征函数与分数阶绝对矩}
 \end{document}
