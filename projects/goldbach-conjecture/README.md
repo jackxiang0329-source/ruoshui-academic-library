@@ -379,3 +379,14 @@ GitHub Actions第16次运行（48713192490）compile及audit均报告失败，�
 正文47156b2e8a67d339affb3210beba542c2511d400及反例补正2179c2e6b9ddfb012d9bf85df564c2c5a5c9f195；审计35d62f40e14bd89210a36eedb8aa22a68534c298。实际JavaScript及本地Python独立执行同一19524组非零有限向量整数回归，验证精确分解、尖锐界、等号条件及严格门槛，计数不重复累加，登记review38_audit。最终静态检查：{"topics":100,"chapters":10,"aux":132,"edges":166,"topicrefs":68,"proofs":127,"proofEnds":127,"han":51532,"bib":28,"missing":[],"unused":[],"registry":38,"missingFunctions":[]}。完整audit.py未执行。
 
 本地ctexart/Fandol/A4临时片段连续两次XeLaTeX成功，生成1页A4，字体嵌入，未检出所列溢出、缺字及未定义控制序列警告；实际渲染检查。片段对应反例补正前正文，不是最终全书或真实ElegantBook模板。本地未找到ElegantBook类，GitHub域名解析失败。审计提交的工作流查询结果：[{"id":48740525414,"number":106,"status":"completed","conclusion":"failure"}]。全书编译、完整审计、原刊逐页校勘、出版级校样和独立专家终审仍未验收；二元哥德巴赫猜想未解决。
+
+
+## 全书严格审校第三十九轮
+
+冻结100专题、10章。新增higher-central-moment-sharp（133条辅助结论），由正值支集偏差和及Jensen严格凸性给出任意实阶p>1的尖锐中心矩下界、等号条件与严格全覆盖门槛，明确实际平均数与外部预测主项不可互换。专题067修正偶数相对自然密度1与全体正整数密度1/2的区别，补全二进尺度至任意上界的几何求和。专题070补足整数取整和一般实向量尖锐性构造，不声称素数表示数可实现该极值。前言同步扩充。
+
+成功核对Montgomery–Vaughan《The exceptional set in Goldbach's problem》Acta Arithmetica 27 (1975),353–370，DOI 10.4064/aa-27-1-353-370。实际查看ICM原刊扫描 https://matwbn.icm.edu.pl/ksiazki/aa/aa27/aa27126.pdf#page=1 的第353–355页截图，定理1明确指数δ有效可计算、不依赖GRH，原E计入整数2；式(2.2)–(2.4)、(3.1)采用截断素数和及主次弧分解。本书更新专题063，不将截断零值认定为真实反例，不声称重证Gallagher输入、具体有效阈值或新指数。Pintz原PDF本轮仍未打开。
+
+正文cd1daa6a1972dab95f101725c5223dac97ef58e6、原刊校勘ecc9627fd05d8839f3940c98f6fd26cb00d96bf2；审计b6dd4efdbe0411728f9aeaaca8f83c5f17e9c5f0。实际JavaScript及本地Python分别执行21816组非零有限向量与整数阶2、3、4、5的精确回归，验证下界、等号条件及严格门槛，全部通过；计数不重复累加。登记review39_audit。最终静态检查：{"topics":100,"chapters":10,"aux":133,"edges":167,"topicrefs":68,"proofs":128,"proofEnds":128,"han":52332,"bib":28,"missing":[],"unused":[],"registry":39,"missingFunctions":[]}。未实际执行完整audit.py，有限回归不代替一般实阶证明，显式引用无环不排除全部隐含依赖。
+
+本地实际将新引理及证明复制到ctexart/Fandol/A4临时片段（交叉引用改为文字），连续两次XeLaTeX退出成功，1页A4，字体嵌入，最终日志未检出Overfull、缺字、未定义控制序列及LaTeX Warning，已渲染检查。临时片段不是全书ElegantBook编译。当前本地未找到ElegantBook类，GitHub域名仍无解析结果。审计提交工作流：[{"id":48749466928,"number":110,"status":"completed","conclusion":"failure"}]。完整审计、全书编译、实际目录与交叉引用、原典全面校勘、出版级逐页校样和独立专家终审均未验收。二元哥德巴赫猜想未解决。
