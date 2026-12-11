@@ -1528,6 +1528,54 @@ def review23_audit():
     print(f"第二十三轮有限回归：{checks}；共{sum(checks)}组，边缘元素混合计数{extras}，其中负数{neg}")
 
 
+
+def review24_audit():
+    """Ramanujan平方的非负局部展开及尖锐区间上界。"""
+    from fractions import Fraction as F
+    Q,X=360,720
+    mu=[1]*(Q+1)
+    phi=list(range(Q+1))
+    ps=[]
+    for p in range(2,Q+1):
+        if phi[p]==p:
+            ps.append(p)
+            for d in range(p,Q+1,p):
+                phi[d]-=phi[d]//p
+                mu[d]*=-1
+            for d in range(p*p,Q+1,p*p):
+                mu[d]=0
+    checks=[0,0,0]
+    endpoints=0
+    for q in range(1,Q+1):
+        ds=[d for d in range(1,q+1) if q%d==0]
+        h={1:1}
+        rem=q
+        for p in ps:
+            if rem%p:
+                continue
+            k=0
+            while rem%p==0:
+                rem//=p
+                k+=1
+            h={d*e:a*b for d,a in h.items()
+               for e,b in [(p**(k-1),p**(2*k-2)),(p**k,p**(2*k-1)*(p-2))]}
+        require(sum(F(v,d) for d,v in h.items())==phi[q],"非负展开整周期平均")
+        checks[0]+=1
+        acc=0
+        for n in range(1,X+1):
+            c=sum(d*mu[q//d] for d in ds if n%d==0)
+            require(c*c==sum(v for d,v in h.items() if n%d==0),"Ramanujan平方局部展开")
+            checks[1]+=1
+            acc+=c*c
+            require(acc<=n*phi[q],"有限区间尖锐上界")
+            if n%q==0:
+                require(acc==n*phi[q],"整周期取等号")
+                endpoints+=1
+            checks[2]+=1
+    require(checks==[360,259200,259200] and endpoints==4502,"第二十四轮回归计数")
+    print(f"第二十四轮精确回归：{checks}；共{sum(checks)}组，另核对{endpoints}个整周期取等端点")
+
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -1621,5 +1669,6 @@ if __name__ == "__main__":
         review20_audit()
         review22_audit()
         review23_audit()
+        review24_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
