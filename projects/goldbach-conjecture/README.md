@@ -399,3 +399,14 @@ GitHub Actions第16次运行（48713192490）compile及audit均报告失败，�
 正文03a71b852464a92f80e9b81504a39e13ed9b7365，审计1f5b8cf292d7e2dc70d1cf02039e935b82743ec8。实际本地Python Fraction执行1815组有限截断窗回归，检验右端裁剪、窗积分与重叠核精确恒等式以及支集长度上界，全部通过；登记review40_audit。最终静态重新读取检查：{"topics":100,"chapters":10,"aux":134,"edges":168,"topicrefs":68,"proofs":129,"proofEnds":129,"han":53149,"bib":28,"missing":[],"unused":[],"registry":40,"missingFunctions":[]}。完整audit.py未执行；静态显式依赖检查不能排除所有隐含假设。
 
 实际本地将新增定理陈述和证明复制入临时ctexart/Fandol/A4测试文档，交叉引用和引文编号以文字替代；连续两次XeLaTeX成功生成1页A4，字体嵌入，未检出Overfull、缺字、LaTeX Warning及未定义控制序列，已渲染查看页面。未编译新增引理后的文献说明及全书真实交叉引用，非ElegantBook整书验收。当前本地有XeLaTeX及latexmk，kpsewhich未找到ElegantBook类，github.com仍无DNS解析结果。审计提交工作流：[{"id":48750222518,"number":114,"status":"completed","conclusion":"failure"}]；任务：[{"name":"audit","conclusion":"failure","runner":null,"steps":null},{"name":"compile","conclusion":"failure","runner":null,"steps":null}]。完整工作区审计、全书编译、出版级逐页校样、原典全面校勘及独立数学专家终审均未验收。二元哥德巴赫猜想未解决。
+
+
+## 全书严格审校第四十一轮
+
+冻结100专题、10章。新增mv-final-closure（135条辅助结论）：以1975原刊式(3.2)、引理4.1、例外主弧展开、式(7.1)及(8.5)作为明确外引，完整重构第8节参数闭合。分开无例外、例外导子互素、局部固定间隙及零点距离间隙；归一化S(N)与N/φ(N)，不把相对小量误作绝对小量；以除数界排除gcd(N,r)>√P的整数，剩余截断误差O(XP^{-1/3})，空局部乘积迫使r≤24√P；有效零点下界使主项≫XP^{-1/4}/log P，严格超过次弧门槛XP^{-1/3}。固定δ后吸收对数幂并二进求和。该归约不重证零点密度、原刊算术系数或二元猜想。前言同步扩充。
+
+实际查看Montgomery–Vaughan 1975原刊PDF索引6–9（刊页364–370）及索引2（356–357），核对例外式(6.17)、(6.21)、(7.1)及其例外形式、(8.1)–(8.6)、引理4.1式(4.1)、第9节及参考文献。结合第三十九、四十轮记录，原刊353–370页均已有页面查阅记录；不声称逐条重证原文或完成全部参考文献的原典核验。第9节RH条件式(9.2)与无条件式(9.3)明确区分，不在本轮重证定理2。
+
+正文fc5c1ae20a061c5bb46885ef4de73d559531f963；审计46a3ad442a46b47f76a4d7dd83a3824d968eefa6。实际本地Python执行1799组有限整除预算回归，含整除并集计数及小素因子导子界，全部通过，登记review41_audit。重新读取远端静态检查：{"topics":100,"chapters":10,"aux":135,"edges":168,"topicrefs":68,"proofs":130,"proofEnds":130,"han":54018,"bib":28,"missing":[],"unused":[],"registry":41,"missingFunctions":[]}。完整audit.py未执行，显式依赖顺序检查不代替独立数学终审。
+
+实际将新增定理陈述及证明复制至临时ctexart/Fandol/A4文档，文献引用以原刊文字替代；连续两次XeLaTeX成功，2页A4，字体嵌入，日志未检出Overfull、缺字、LaTeX Warning或未定义控制序列，实际查看两页渲染。第二页仅有证明尾段，仍需整书语境下排版；文献说明和真实交叉引用未联编。该片段不是ElegantBook全书验收。当前本地有xelatex、latexmk、biber，kpsewhich未找到ElegantBook类，github.com无DNS解析结果。审计提交工作流48775251060（第117次）audit与compile均失败，步骤为空，尝试下载两任务日志均返回404 BlobNotFound，具体根因未定位；未盲改构建配置。全书编译、完整审计、真实目录及交叉引用、出版级逐页校样和独立专家终审未验收。二元哥德巴赫猜想未解决。
