@@ -390,3 +390,12 @@ GitHub Actions第16次运行（48713192490）compile及audit均报告失败，�
 正文cd1daa6a1972dab95f101725c5223dac97ef58e6、原刊校勘ecc9627fd05d8839f3940c98f6fd26cb00d96bf2；审计b6dd4efdbe0411728f9aeaaca8f83c5f17e9c5f0。实际JavaScript及本地Python分别执行21816组非零有限向量与整数阶2、3、4、5的精确回归，验证下界、等号条件及严格门槛，全部通过；计数不重复累加。登记review39_audit。最终静态检查：{"topics":100,"chapters":10,"aux":133,"edges":167,"topicrefs":68,"proofs":128,"proofEnds":128,"han":52332,"bib":28,"missing":[],"unused":[],"registry":39,"missingFunctions":[]}。未实际执行完整audit.py，有限回归不代替一般实阶证明，显式引用无环不排除全部隐含依赖。
 
 本地实际将新引理及证明复制到ctexart/Fandol/A4临时片段（交叉引用改为文字），连续两次XeLaTeX退出成功，1页A4，字体嵌入，最终日志未检出Overfull、缺字、未定义控制序列及LaTeX Warning，已渲染检查。临时片段不是全书ElegantBook编译。当前本地未找到ElegantBook类，GitHub域名仍无解析结果。审计提交工作流：[{"id":48749466928,"number":110,"status":"completed","conclusion":"failure"}]。完整审计、全书编译、实际目录与交叉引用、原典全面校勘、出版级逐页校样和独立专家终审均未验收。二元哥德巴赫猜想未解决。
+
+
+## 全书严格审校第四十轮
+
+冻结100专题、10章。新增mv-short-interval-budget（134条辅助结论）：在第063专题以先按本原导子定义短区间误差总和A，再用Gallagher窗函数将其传至各本原频率窗L²范数，结合原刊引理5.5式(5.4)及Cauchy–Schwarz，建立|R1−M0|≪(N/φ(N))X(A+A²)。明确截断窗端点、模型交叉项及余项双乘积、例外模型系数和频率窗包含关系；固定P=X^θ的指数节省是依赖θ的常量而非随X趋零，例外分支必须保留(1−β)log P，不能自动推出主项正性。前言同步扩充。实际查看Montgomery–Vaughan 1975原刊第356–363页扫描图像（PDF索引2–5），核对式(3.2)–(3.3)、引理3.1、4.1、4.2、4.3及式(4.1)–(4.2)、引理5.5式(5.4)、式(6.1)–(6.17)的相关主弧展开和预算。原刊引理4.3第358页以T=P^6和有效距离下界修正Gallagher非有效输入；本书保留为外引，不声称重证零点密度估计或例外零点分支的主项正性。原刊第364–370页本轮未逐页核验。
+
+正文03a71b852464a92f80e9b81504a39e13ed9b7365，审计1f5b8cf292d7e2dc70d1cf02039e935b82743ec8。实际本地Python Fraction执行1815组有限截断窗回归，检验右端裁剪、窗积分与重叠核精确恒等式以及支集长度上界，全部通过；登记review40_audit。最终静态重新读取检查：{"topics":100,"chapters":10,"aux":134,"edges":168,"topicrefs":68,"proofs":129,"proofEnds":129,"han":53149,"bib":28,"missing":[],"unused":[],"registry":40,"missingFunctions":[]}。完整audit.py未执行；静态显式依赖检查不能排除所有隐含假设。
+
+实际本地将新增定理陈述和证明复制入临时ctexart/Fandol/A4测试文档，交叉引用和引文编号以文字替代；连续两次XeLaTeX成功生成1页A4，字体嵌入，未检出Overfull、缺字、LaTeX Warning及未定义控制序列，已渲染查看页面。未编译新增引理后的文献说明及全书真实交叉引用，非ElegantBook整书验收。当前本地有XeLaTeX及latexmk，kpsewhich未找到ElegantBook类，github.com仍无DNS解析结果。审计提交工作流：[{"id":48750222518,"number":114,"status":"completed","conclusion":"failure"}]；任务：[{"name":"audit","conclusion":"failure","runner":null,"steps":null},{"name":"compile","conclusion":"failure","runner":null,"steps":null}]。完整工作区审计、全书编译、出版级逐页校样、原典全面校勘及独立数学专家终审均未验收。二元哥德巴赫猜想未解决。
