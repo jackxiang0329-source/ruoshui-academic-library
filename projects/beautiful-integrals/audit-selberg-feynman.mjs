@@ -19,7 +19,6 @@ function audit(main,ledger){
     sum=add(sum,mul(coef,mul(beta(a+j+(k>=1?1:0),b),beta(a+2*g-j+(k>=2?1:0),b))))
    }return sum}
    const z=moment(0);
-   const rec=mul(rat(2n*fact(2*g-1),fact(g-1)),mul(beta(a,b+g),mul(rat(fact(a+b+g-1)*fact(b-1),fact(a+b+g-1)*fact(b+g-1)),beta(a+g,b+g))));
    const rhs=mul(rat(2n*fact(2*g-1)*fact(a-1)*fact(b-1),fact(g-1)*fact(a+b+g-1)),beta(a+g,b+g));
    eq("I242 Selberg recurrence",z,rhs);
    const m1=mul(z,rat(BigInt(a+g),BigInt(a+b+2*g)));
@@ -40,7 +39,7 @@ function audit(main,ledger){
   const left=simp(t=>{let x=Math.tan(t);return (1+x*x)/((x*x+a*a)*((x-p)**2+b*b))},-Math.PI/2,Math.PI/2);
   check("I253 massive two-point",left,Math.PI*(a+b)/(a*b*((a+b)**2+p*p)));
  }
- for(const p of [.25,.5,1,2,4]){const val=2*Math.PI*Math.PI/p*simp(t=>1,0,Math.PI/2);check("I250 d=3 a=b=1 parameter integral",val,Math.PI**3/p)}
+ for(const p of [.25,.5,1,2,4]){const val=4*Math.PI/p*simp(w=>{const u=Math.exp(w);return u*(Math.log1p(Math.exp(-u))-Math.log(-Math.expm1(-u)))},-40,8);check("I250 d=3 angular reduction",val,Math.PI**3/p)}
  for(const a of [1,2,3,5])for(const b of [1,2,4])for(const c of [1,3,5]){
   const det=(a+c)*(b+c)-c*c;
   eq("I252 weighted triangle tree",rat(BigInt(det)),rat(BigInt(a*b+a*c+b*c)));
