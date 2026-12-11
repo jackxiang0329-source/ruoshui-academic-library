@@ -2240,8 +2240,8 @@ def review43_audit():
     """有限整数容量凸预算回归与已知TeX行首方括号回归。"""
     from itertools import product, combinations_with_replacement
     tex=(ROOT/"main.tex").read_text(encoding="utf-8")
-    require(r"\\sum_{\\substack{q\\le Q\\\\{}[r_i,r_j]\\mid q}}" in tex,"最小公倍数换行保护")
-    require(r"\\sum_{\\substack{q\\le Q\\\\[r_i,r_j]\\mid q}}" not in tex,"危险的换行可选参数")
+    require(r"\sum_{\substack{q\le Q\\{}[r_i,r_j]\mid q}}" in tex,"最小公倍数换行保护")
+    require(r"\sum_{\substack{q\le Q\\[r_i,r_j]\mid q}}" not in tex,"危险的换行可选参数")
     checks=0
     for n in range(1,5):
         for caps0 in combinations_with_replacement(range(5),n):
