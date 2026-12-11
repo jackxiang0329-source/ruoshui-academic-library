@@ -62,4 +62,14 @@ function audit(main,ledger){
 }
 const main=readFileSync(new URL('main.tex',import.meta.url),'utf8');
 const ledger=JSON.parse(readFileSync(new URL('audit-ledger.json',import.meta.url),'utf8'));
-console.log(JSON.stringify(audit(main,ledger),null,2));
+function sourceAudit(src,index){
+ const stripped=src.split("\n").map(l=>l.replace(/(?<!\\)%.*$/,"")).join("\n");
+ let depth=0;for(let i=0;i<stripped.length;i++){if(stripped[i]==="\\"){i++;continue}if(stripped[i]==="{")depth++;if(stripped[i]==="}"&&--depth<0)throw Error("unmatched brace");}if(depth!==0)throw Error("unclosed brace");
+ let math=null,line=1;for(let i=0;i<stripped.length;i++){const c=stripped[i];if(c==="\n")line++;if(c==="\\"){const n=stripped[i+1];if(n==="["||n==="("){if(math)throw Error("nested math line "+line);math=n}else if(n==="]"||n===")"){if(math!==(n==="]"?"[":"("))throw Error("math close line "+line);math=null}i++;continue}if(c==="$"){if(math==="$")math=null;else if(!math)math="$";else throw Error("dollar in math line "+line)}}if(math)throw Error("unclosed math");
+ for(const x of src.matchAll(/\\Source\{([^\n]+)\}/g))if(/(^|[^\\])[_#&]/.test(x[1]))throw Error("source special character");
+ const entries=[...src.matchAll(/\\IntEntry\{(I\d+)\}\{([^\n]+)\}/g)].map(x=>({id:x[1],title:x[2]}));if(index.entries.length!==entries.length||entries.some((e,i)=>e.id!==index.entries[i].id||e.title!==index.entries[i].title))throw Error("index mismatch");
+ const ids=new Set(entries.map(e=>e.id)),pairs=new Set();for(const r of index.relations){const key=[r.id,r.related].sort().join(":");if(!ids.has(r.id)||!ids.has(r.related)||r.id===r.related||pairs.has(key))throw Error("invalid relation");pairs.add(key)}
+ return {braceBalance:depth,mathDelimiters:"balanced",sourceSpecialCharacters:"no unescaped underscore/hash/ampersand in single-line source tags",indexEntries:entries.length,indexRelations:pairs.size,limitation:"lexical subset check for this manuscript, not a TeX parser or compiler"};
+}
+const index=JSON.parse(readFileSync(new URL('dedup-index.json',import.meta.url),'utf8'));
+console.log(JSON.stringify({...audit(main,ledger),sourceAudit:sourceAudit(main,index)},null,2));
