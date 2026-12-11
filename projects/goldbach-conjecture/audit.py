@@ -1313,6 +1313,31 @@ def review17_audit():
     print(f"第十七轮有限分块及余项回归：{checks}项")
 
 
+
+def review18_audit():
+    """首素因子互素中心修正：精确有理数有限检验。"""
+    from fractions import Fraction as F
+    from itertools import combinations
+    phi={d:sum(gcd(k,d)==1 for k in range(1,d+1)) for d in range(1,129)}
+    checks=0
+    for N in range(256,2049,128):
+        ps=[p for p in range(2,60) if trial(p) and N%p]
+        Q=[p for p in ps if p**8>=N and p**3<N]
+        P=[p for p in ps if p**3<N]
+        ds=[1]+P+[p*q for p,q in combinations(P,2)]
+        for D in (1,8,16,32,64,128):
+            eligible=[d for d in ds if d<=D]
+            H=sum((F(1,t) for t in range(1,D+1)),F(0))
+            for k in range(len(Q)+1):
+                qs=Q[:k]
+                lhs=sum((F(sum(d%q==0 for q in qs),phi[d]) for d in eligible),F(0))
+                rhs=sum((F(1,q-1)*sum((F(1,phi[t]) for t in range(1,D//q+1)),F(0)) for q in qs),F(0))
+                bound=F(len(qs),min(qs)-1)*H*H if qs else F(0)
+                require(lhs<=rhs<=bound,"首因子中心修正")
+                checks+=1
+    print(f"第十八轮首因子中心修正：{checks}项精确有限回归")
+
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -1401,5 +1426,6 @@ if __name__ == "__main__":
         review14_audit()
         review15_audit()
         review17_audit()
+        review18_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
