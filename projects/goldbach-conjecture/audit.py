@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==133, "辅助编号异常")
+    require(len(aux)==len(set(aux))==134, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -252,7 +252,7 @@ def logical_audit(tex, ids):
     # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
     headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
     order={m[1]:i for i,m in enumerate(headings)}
-    require(len(order)==133,"实际辅助标题异常")
+    require(len(order)==134,"实际辅助标题异常")
     edges=0
     for i,m in enumerate(headings):
         body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
@@ -273,7 +273,7 @@ def logical_audit(tex, ids):
             require(int(dep)<=int(m[1]),f"专题引用顺序异常 {m[1]} -> {dep}")
             topic_edges+=1
     print(f"专题引用顺序检查：{topic_edges}处；仅为显式顺序约束")
-    print("17个双向判据及14个条件输入登记通过；133个辅助编号通过")
+    print("17个双向判据及14个条件输入登记通过；134个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -2145,6 +2145,31 @@ def review39_audit():
                 checks+=1
     print(f"第三十九轮高阶中心矩精确回归：{checks}组")
 
+def review40_audit():
+    """有限截断窗的端点和精确平方积分回归；不检验解析外引。"""
+    from fractions import Fraction as F
+    from itertools import product
+    checks=0
+    for n in range(1,6):
+        for u in product((-1,0,2),repeat=n):
+            for h in (F(1,2),F(1),F(3,2),F(2),F(5,2)):
+                knots=sorted({F(j)+v for j in range(1,n+1) for v in (F(0),h)})
+                integral=F(0)
+                peak=0
+                for a,b in zip(knots,knots[1:]):
+                    x=(a+b)/2
+                    z=sum(u[j-1] for j in range(1,n+1) if x-h<j<=x)
+                    y=min(x,F(n))
+                    length=max(F(0),y-(x-h))
+                    clipped=sum(u[j-1] for j in range(1,n+1) if y-length<j<=y)
+                    require(z==clipped and 0<=length<=h,"截断窗端点")
+                    integral+=(b-a)*z*z
+                    peak=max(peak,abs(z))
+                pair=sum(u[i-1]*u[j-1]*max(F(0),h-abs(i-j)) for i in range(1,n+1) for j in range(1,n+1))
+                require(integral==pair and 0<=integral<=(n+h)*peak**2,"窗平方积分")
+                checks+=1
+    print(f"第四十轮截断窗精确回归：{checks}组")
+
 AUDIT_TESTS = {
     "finite_audit": finite_audit,
     "advanced_audit": advanced_audit,
@@ -2185,6 +2210,7 @@ AUDIT_TESTS = {
     "review37_audit": review37_audit,
     "review38_audit": review38_audit,
     "review39_audit": review39_audit,
+    "review40_audit": review40_audit,
 }
 
 def main(argv):
