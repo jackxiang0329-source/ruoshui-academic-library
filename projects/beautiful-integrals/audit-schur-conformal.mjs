@@ -51,4 +51,9 @@ function audit(main,ledger){
 }
 const main=readFileSync(new URL('main.tex',import.meta.url),'utf8');
 const ledger=JSON.parse(readFileSync(new URL('audit-ledger.json',import.meta.url),'utf8'));
-console.log(JSON.stringify(audit(main,ledger),null,2));
+const index=JSON.parse(readFileSync(new URL('dedup-index.json',import.meta.url),'utf8'));
+const entries=[...main.matchAll(/\\IntEntry\{(I\d+)\}\{([^\n]+)\}/g)].map(x=>({id:x[1],title:x[2]}));
+if(index.entries.length!==entries.length||entries.some((e,i)=>e.id!==index.entries[i].id||e.title!==index.entries[i].title))throw Error("dedup index out of sync");
+const ids=new Set(entries.map(x=>x.id)),pairs=new Set();
+for(const r of index.relations){if(!ids.has(r.id)||!ids.has(r.related)||r.id===r.related)throw Error("bad relation");const key=[r.id,r.related].sort().join(":");if(pairs.has(key))throw Error("duplicate relation");pairs.add(key)}
+console.log(JSON.stringify({...audit(main,ledger),indexEntries:entries.length,indexRelations:pairs.size},null,2));
