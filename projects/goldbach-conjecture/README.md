@@ -361,3 +361,12 @@ GitHub Actions第16次运行（48713192490）compile及audit均报告失败，�
 正文a137e5b1f2faf57b9ce8339157105b2c47bbc3e3，书目37d267d631cfceaf43aaabbd910c4e735b4d996b，辅助编号b92b3784a141b0f7889df513accceed996c36a67，回归及书目门禁810e6bf9f432804c38a58db6cade5ebe5a60cc3e。静态重新读取检查100连续专题、10章各10专题、131唯一辅助标签、166处辅助块引用严格前置、68处专题引用无倒序、126对proof环境、28条书目全部引用无失效、50514汉字字符、36项回归登记均有定义。实际独立Python构造121种密度配置：242项基数与筛后基数检查、1555项精确除数统计、3110项平方自由及奇偶、242项筛后素因子分类，共5149项通过，逻辑纳入review36_audit。初稿中的两个向后引用在写入前被门禁拒绝，改为独立陈述后通过。未执行完整audit.py，有限测试不替代解析证明。
 
 实际复制新增定理、证明、文献讨论及新书目至真实ElegantBook类临时片段，执行XeLaTeX、Biber、XeLaTeX、XeLaTeX成功，生成2页A4（正文1页、书目1页），实际渲染查看两页，最终日志未检出Overfull、缺字或警告，字体嵌入，新引文实际解析为[1]。片段未使用完整书稿及目录水印，书目页采用模板默认英文标题，不作为中文全书版式验收或发布成果。GitHub域名本地仍无解析结果，当前完整工作区未取得。工作流状态：[{"id":48737148956,"run":100,"status":"failure","jobs":[{"name":"compile","runner":null,"steps":null,"conclusion":"failure"},{"name":"audit","runner":null,"steps":null,"conclusion":"failure"}]}]。完整审计、全书编译、陈氏原刊逐页校勘、出版级视觉校样及独立专家终审尚未完成。二元哥德巴赫猜想未解决。
+
+
+## 全书严格审校第三十七轮
+
+保持100专题、10章、131条辅助结论，深化第053专题现有定理后的独立论证。在精确有限局部密度构造中统一选q>P+2、T=q−1，并控制外部素因子大于2T，得到奇类B_T=0、偶类B_T=M，仍保持筛后分别为素数与半素数；不声称构造满足渐近筛尺度条件。重新实际查看Friedlander–Iwaniec《Asymptotic sieve for primes》原刊1041–1044页PDF截图，核对(1.4)、(1.6)、(1.8)、(1.9)、(R)、(R1)、(B)、(B1)–(B3)、(1.16)、(1.17)。明确D>x^{2/3}、所有截断终点、Möbius系数及平方自由条件和密度依赖；陈氏转换集合的平均余项不能直接代替这些输入。前言同步补充。未在本轮核验1973年陈氏原刊。
+
+正文784e90dee46f72b7020928954d5949936d38c2fc；回归5c2a8edccabe7ef2021640d87f60ef7fab2c7224。实际独立Python运行1918项：121项集合基数与不交、1555项精确局部统计、242项有限双线性绝对和（符号由平方自由构造的奇偶确定），全部通过，逻辑写入review37_audit。最终静态检查：{"topics":100,"aux":131,"edges":166,"topicrefs":68,"proofs":126,"han":51095,"bib":28,"registry":37}。未执行完整audit.py。显式引用检查不能排除全部隐藏依赖。
+
+实际用已恢复的真实ElegantBook类（Git blob 53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2）及本书主要字体、页面参数，复制本轮新增两个段落和单条实际参考文献到临时片段；执行与build.sh相同的latexmk -gg -xelatex -bibtex -interaction=nonstopmode -halt-on-error -file-line-error -recorder，退出码0，产生2页A4（正文与书目各1页）；日志未检出所列硬错误、溢出及Biber警告，字体嵌入。实际渲染检查两页，参考文献中文标题与引文[1]正确显示。确认现有latexmk选项可驱动真实模板的Biber构建，不因-bibtex名称而改动构建脚本。片段非完整工作区，不含全书目录、水印及真实交叉引用。工作流状态：[{"id":48738414218,"run":103,"status":"failure","jobs":[{"name":"compile","runner":null,"steps":null,"conclusion":"failure"},{"name":"audit","runner":null,"steps":null,"conclusion":"failure"}]}]。本地github.com仍无DNS解析结果。完整工作区、全书审计、全书PDF、出版级逐页校样及独立专家终审未验收，二元哥德巴赫猜想未解决。
