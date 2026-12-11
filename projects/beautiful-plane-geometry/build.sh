@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
+trap 'rc=$?; echo "构建失败：行号 $LINENO，退出码 $rc，命令 $BASH_COMMAND" >&2; exit "$rc"' ERR
+export PYTHONUNBUFFERED=1
 cd "$(dirname "$0")"
 python3 audit.py
 export TEXINPUTS=".:../../templates/elegantbook//:"

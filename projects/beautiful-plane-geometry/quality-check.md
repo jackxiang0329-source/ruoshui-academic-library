@@ -57,3 +57,7 @@
 ## 第十三批（241–260）
 
 241严格嵌套实椭圆的闭合证明以正定矩阵支撑函数及不变积分为基础；242给出富斯逆命题；243–244分别证明三色计数与蒙斯基等面积分割，明确引用实数域二进赋值延拓这一外部定理，处理非相容剖分。245–247给出帕尔覆盖、勃萨克直径缩减及最优常数；248–260包括勒洛三角形、等宽差体与曲率、距离对计数、格点临界和孔洞公式、互反律、质心、傅里叶面积界、中点迭代、布劳威尔及彩色卡拉泰奥多里。文献入口：Monsky, American Mathematical Monthly 77 (1970), 161–164, DOI 10.1080/00029890.1970.11992441；MathWorld Poncelet's Porism、Bicentric Quadrilateral、Borsuk's Conjecture、Reuleaux Triangle。有限回归8400次通过，针对矩形孔洞皮克计数与富斯角互补关系；不替代一般证明。第十二批构建48813479722两个任务均failure且步骤摘要为空。高阶克利福德圆链的一般归纳尚未完成，未计入本批。实际编译和独立数学终审尚未验收。
+
+## 第十四批（261–280）
+
+261–262补入一般位置下任意有限阶克利福德圆链的奇偶归纳及反演直线链，明确排除退化；263–267给出雅可比、狩谷、玛丽昂--沃尔特、范奥贝尔劈线、卡诺垂线判据；268–280给出圆锥曲线平行弦、渐近线、反射、共焦正交坐标、艾沃里对角线、约阿希姆斯塔尔不变量、椭圆型焦散周期族及焦弦、质心、准圆。参考入口核对：Cambridge Clifford chain、MathWorld Marion's Theorem、Carnot's Perpendicularity Theorem、van Aubel's Theorem、Elementary Geometry Ceva/Kiepert/Jacobi；Stachel, The geometry of billiards in ellipses and their poncelet grids (2021), DOI 10.1007/s00022-021-00606-2；Ivory’s theorem revisited (2017), DOI 10.1093/integr/xyx006。有限回归1552次通过，检验艾沃里对角线及椭圆台球弦端点、反射不变量。有限检查不代替一般证明。第十三批48814780414两作业失败，日志下载接口实际返回404 BlobNotFound，不能确定根因。工作流改为逐脚本记录日志，构建脚本增加失败行提示；尚未确认修复有效。全书数学终审、视觉及实际PDF验收仍待完成。

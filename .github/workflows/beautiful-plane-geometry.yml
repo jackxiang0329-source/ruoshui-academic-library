@@ -14,19 +14,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          python3 projects/beautiful-plane-geometry/audit.py
-          python3 projects/beautiful-plane-geometry/audit_identities.py
-          python3 projects/beautiful-plane-geometry/audit_batch4.py
-          python3 projects/beautiful-plane-geometry/audit_batch5.py
-          python3 projects/beautiful-plane-geometry/audit_batch6.py
-          python3 projects/beautiful-plane-geometry/audit_batch7.py
-          python3 projects/beautiful-plane-geometry/audit_batch8.py
-          python3 projects/beautiful-plane-geometry/audit_batch9.py
-          python3 projects/beautiful-plane-geometry/audit_batch10.py
-          python3 projects/beautiful-plane-geometry/audit_batch11.py
-          python3 projects/beautiful-plane-geometry/audit_batch12.py
-          python3 projects/beautiful-plane-geometry/audit_batch13.py
+      - name: 逐脚本运行审计并保留日志
+        working-directory: projects/beautiful-plane-geometry
+        run: |
+          set -o pipefail
+          mkdir -p build-diagnostics
+          for f in audit.py audit_identities.py $(find . -maxdepth 1 -name 'audit_batch*.py' -printf '%f\n' | sort -V); do
+            echo "::group::$f"
+            python3 -u "$f" 2>&1 | tee "build-diagnostics/$f.log"
+            echo "::endgroup::"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beautiful-plane-geometry-audit
+          path: projects/beautiful-plane-geometry/build-diagnostics/
+          if-no-files-found: warn
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 35
