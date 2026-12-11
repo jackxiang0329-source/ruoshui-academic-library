@@ -630,3 +630,51 @@ for x0 in range(20,121):
                 assert M*N>Fraction(8*x0,25) and M1*N1<=Fraction(25*x0,16)
                 seventeenth+=2
 print(f"第十七批多重集及矩形尺度有限回归 {seventeenth} 项")
+
+# 第十九批专项复审：区别三个不同素因子与三个计重数素因子。
+# 本段的计数与历史回归部分重叠，单列报告，不加入历史累计。
+review_M = 3000
+review_spf = list(range(review_M+1))
+for p in range(2,isqrt(review_M)+1):
+    if review_spf[p]==p:
+        for n in range(p*p,review_M+1,p):
+            if review_spf[n]==n:
+                review_spf[n]=p
+review_f=[()]*(review_M+1)
+for a in range(2,review_M+1):
+    review_f[a]=(review_spf[a],)+review_f[a//review_spf[a]]
+review_primes=[p for p in range(3,review_M+1,2) if review_spf[p]==p]
+review_cases=review_checked=review_old_extra=review_q=0
+for N in range(6,review_M+1,2):
+    total=R=0
+    for p in review_primes:
+        if p>=N-1:
+            break
+        a=N-p
+        fs=review_f[a]
+        R+=len(fs)<=2
+        if any(q**10<=N for q in fs):
+            continue
+        ds=set(fs)
+        k=sum(q**3<=N for q in ds)
+        E=len(ds)!=len(fs)
+        Q=len(fs)==3 and not E and k==1
+        old=len(ds)==3 and k==1
+        review_old_extra+=old and E
+        assert not(Q and E)
+        assert 2-k-int(Q)-2*int(E)<=2*int(len(fs)<=2)
+        total+=2-k-int(Q)-2*int(E)
+        if Q:
+            p1,p2,p3=fs
+            assert p1**10>N and p1**3<=N<p2**3 and p2<p3
+            assert p1*p2*p2<N and p1*p2*p3<N
+            review_q+=1
+        review_checked+=1
+    assert 2*R>=total
+    review_cases+=1
+assert (review_cases,review_checked,review_old_extra,review_q)==(1498,346375,81,7609)
+assert review_f[1989]==(3,3,13,17) and review_spf[1994-1989]==1994-1989
+assert all(q**10>1994 for q in review_f[1989])
+assert sum(q**3<=1994 for q in set(review_f[1989]))==1
+assert 8*9*(81*17+16)==100296<110000
+print(f"第十九批专项复审：{review_cases}个偶数，{review_checked}个筛后候选，旧定义多计{review_old_extra}个平方因子候选，正确Q={review_q}；四次矩常数算术检查通过")
