@@ -155,3 +155,7 @@
 ## 第二十五批：出版产物联检
 
 新增[audit_release.py](audit_release.py)与[test_audit_release.py](test_audit_release.py)，真实三页样本通过TeX/PDF页数、A4、15条书目、12项字体嵌入核验；十四项负向子测试在普通及优化模式通过。数学审计禁止优化模式，正式构建清除旧产物并保存release-evidence.json。完整工程未实际编译；最新核查CI运行48715651537三作业失败且无产物。本地DNS无法解析github.com，完整Python、TeX、Lean、原刊及专家验收仍待完成。主稿14章123项证明及数学证据等级不变。
+
+## 第二十六批：独立数学回归实际通过
+
+新增[audit_math.py](audit_math.py)，保留全部原数学回归与专项检查，可独立执行 `python -u audit_math.py`。真实运行12.56秒、退出0，2058327项历史有限回归与第19—22批专项全部通过；执行文件Git blob与远端一致。优化模式拒绝测试通过。[实际执行证据](AUDIT_EVIDENCE.md)。`audit.py --structure-only`为结构入口，默认仍执行全量审计；远端实际完整原稿静态核对通过。CI分离输出，最新核查运行48717275414三个作业仍失败无产物。完整包装入口本地未运行，ElegantBook完整编译、Lean、原刊与专家验收尚未完成。
