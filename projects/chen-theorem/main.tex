@@ -721,8 +721,8 @@ $x^{1-\epsilon/2}\sum_{j\le x^{1/3}}j^{-1+\epsilon/2}
 \ll_\epsilon x^{1-\epsilon/3}$。
 \end{proof}
 
-\begin{cllemma}[原文 Selberg 权重的单位界]\label{lem:lambdaunit}
-对与 $x$ 互素的无平方因子整数 $d$，令
+\begin{cllemma}[Selberg 权重的单位界]\label{lem:lambdaunit}
+对与偶数 $x$ 互素的无平方因子正整数 $d$，令
 $f(d)=\prod_{p\mid d}(p-2)$，$g(d)=1/\varphi(d)$，
 并定义
 \[
@@ -732,12 +732,15 @@ $f(d)=\prod_{p\mid d}(p-2)$，$g(d)=1/\varphi(d)$，
  \frac{A(R/d;xd)}{A(R;x)}
  \quad(d\le R).
 \]
-和式中的 $k$ 必为奇数，非无平方因子项视为零。
+本节只在 $b$ 为 $x$ 或 $xd$ 时使用 $A(U;b)$。
+因此和式中的 $k$ 必为奇数；约定 $k$ 非平方自由时该项为零，
+$U<1$ 时和为空，且 $f(1)=g(1)=1$。
+由于 $x$ 偶且 $(d,x)=1$，所有实际出现的 $f(d)$ 均为正。
 其他 $d$ 令 $\lambda_d=0$。则 $\lambda_1=1$，
 且 $|\lambda_d|\le1$。
 \end{cllemma}
 \begin{proof}
-对 $d$ 无平方因子，按 $t=(k,d)$ 分解，
+对与 $x$ 互素的平方自由 $d\le R$，只对平方自由的 $k$ 按 $t=(k,d)$ 分解，
 $k=tj$ 且 $(j,xd)=1$。于是
 \[
  A(R;x)=\sum_{t\mid d}\frac1{f(t)}A(R/t;xd)
@@ -851,10 +854,17 @@ $C_\eta x^\eta/d$。若 $p_1\mid d$ 或 $p_2\mid d$，
 $\sum_{d\le D,p\mid d}1/d\le(1+\log D)/p$。
 利用 $p_1,p_2>z$ 及引理 \ref{lem:pairs}，得第一项。
 剩余情形须有 $n=p^j$、$p\mid d$，因为 $\Lambda$ 仅支持素数幂。
-对固定 $p\mid d$，$\sum_{p^j<Y}\log p/\log Y\le1$，
+对固定 $p\mid d$，由于 $j\log p<\log Y$，
+$\sum_{p^j<Y}\log p/\log Y\le1$，
 故每对素数的剩余损失至多 $\omega(d)$。
-由于 $\omega(d)\le\log d/\log2$，
-对 $d$ 求和并利用 $\#\mathcal T\ll x^{2/3}$，得第二项。
+交换有限和，有
+\[
+ \sum_{d\le D}\frac{\omega(d)}d
+ =\sum_{p\le D}\frac1p\sum_{k\le D/p}\frac1k
+ \le(1+\log D)^2.
+\]
+再用引理 \ref{lem:pairs} 的素数对数量界，得到第二项。
+这里已保留素数幂权重，且并集上界即使重复计入也只会增大非负误差。
 \end{proof}
 
 \begin{cllemma}[非本原特征的 Euler 修正]\label{lem:eulerrepair}
@@ -885,7 +895,7 @@ $\sum_{b\mid h,b\le D}\sum_{j\le D/b}1/j$，即得结论。
 \begin{clprop}[诱导特征的 Euler 修正总误差]\label{prop:m5}
 在上述平方筛和轮廓归约中，将非主特征的 $L'/L$ 替换为其原特征的 $L'/L$ 时，所产生的总误差绝对值
 \[
- \ll_\eta x^{2/3+3\eta}(1+\log x)^3
+ \ll_\eta x^{2/3+2\eta}(1+\log x)^3
  \qquad(\eta>0).
 \]
 \end{clprop}
@@ -910,19 +920,20 @@ $(x-p_1p_2p^j,l)$（取 $x$ 在模 $l$ 下逆元并用最大公因数不变性�
 注意 $h=x-p_1p_2p^j$ 严格为正，且不超过 $x$；
 这一点使除数界可用。
 由引理 \ref{lem:weightgrowth}，权重可上界为
-$C_\eta x^\eta/(lk)$，比值 $\log p/\log Y\le1$。
+$C_\eta x^\eta/(lk)$，保留比值 $\log p/\log Y$，不以1替代。
 对 $l$ 用引理 \ref{lem:gcdharm} 及 $\tau(h)\ll_\eta x^\eta$；
 对 $k$ 用 $\sum_{k\le D,p\mid k}k^{-1}\le(1+\log D)/p$。
 至此可放宽已不再需要的限制，得到
 \[
  \ll_\eta x^{2\eta}(1+\log D)^2
- \sum_{\mathcal T}\sum_{\substack{p^j<Y\\j\ge1}}\frac1p .
+ \sum_{\mathcal T}\sum_{p<Y}\frac1p
+ \sum_{\substack{j\ge1\\p^j<Y}}\frac{\log p}{\log Y}.
 \]
-每个 $p$ 的指数个数至多 $\log x/\log p$。
-粗用 $\sum_{p\le x}1/p\le1+\log x$，
-内和 $O((1+\log x)^2)$，最终由引理 \ref{lem:pairs} 得
-$O_\eta(x^{2/3+2\eta}(1+\log x)^4)$。
-用 $1+\log x\ll_\eta x^\eta$ 即得所述界。
+最内层和不超过1；因此只需调和和
+$\sum_{p<Y}p^{-1}\le1+\log Y\le1+\log x$。
+由引理 \ref{lem:pairs}，所得界为
+$O_\eta(x^{2/3+2\eta}(1+\log x)^3)$。
+这一步无需再用一个 $x^\eta$ 吸收对数，也不依赖额外的素数分布定理。
 \end{proof}
 上述两个误差均有固定幂次节省（取充分小的 $\eta$），因而是
 $o(x/\log^{2.01}x)$。这独立完成了第三方转录中公式(8)、(9)至(11)
@@ -1008,7 +1019,7 @@ $\prod_{p\mid b,\ p>2}(1-2/p)^{-1}$。
 \begin{clprop}[平滑窄边界的对数节省]\label{prop:boundary}
 取 $L=\log x$、$\delta=2L^{-1/10}$，
 并保持引理 \ref{lem:pairs} 的素数对及 $Y$。
-定义未平滑量
+定义未平滑量（以下 $n$ 均为正整数；若 $n=Y$ 恰为整数，则补数为零，因 $(0,P)=P>1$ 而不计入）
 \[
  M=\sum_{\mathcal T}\frac1{\log Y}
  \sum_{\substack{n\le Y\\(x-p_1p_2n,P)=1}}\Lambda(n).
@@ -1036,7 +1047,7 @@ $\sum_{2\le j\le L/\log2}Y^{1/j}\ll L\sqrt Y$。
 \]
 故此部分为 $O(Lx^{5/6})$。
 
-对剩余素数 $n$，取 $R=x^{1/100}$、$w=R^\kappa$。
+对剩余素数 $n$，另取二维辅助筛水平 $R_0=x^{1/100}$、$w=R_0^\kappa$，与本章原平方筛水平 $R$ 区分。
 因 $Y\ge x^{1/3}$ 且 $Ye^{-\delta}>w$（充分大时），
 $n$ 不被任何 $p\le w$ 整除。
 令 $b=2xp_1p_2$，则 $b\le x^3$（充分大时）。
@@ -1045,7 +1056,7 @@ $n\equiv0$ 和 $n\equiv x(p_1p_2)^{-1}\pmod p$
 是两个不同的禁止类；后者由 $(x-p_1p_2n,P)=1$ 排除。
 引理 \ref{lem:dimtwo}、\ref{lem:dimmass} 给出每对素数的边界计数
 \[
- \ll \delta Y\frac{(1+\log L)^2}{L^2}+R^4 .
+ \ll \delta Y\frac{(1+\log L)^2}{L^2}+R_0^4 .
 \]
 这里需要较引理 \ref{lem:pairs} 更强的求和：
 由 Mertens 素数倒数和，在固定幂区间
@@ -1060,15 +1071,31 @@ $(x^{1/10},x^{1/3}]$、$(x^{1/3},x^{1/2}]$ 上的倒数和均为 $O(1)$，
 \end{proof}
 
 \begin{clprop}[引理5的平滑归约闭合]\label{prop:lemma5close}
-令 $\Omega$ 为第三方转录定义的三素数计数，即
+令 $\Omega_3=\Omega_3(x)$ 为参照第三方转录定义的三素数计数（区别于第一章按重数计素因子的函数 $\Omega(a)$），即
 对 $(p_1,p_2)\in\mathcal T$、素数 $p_3\le Y$，
 计入满足 $(x-p_1p_2p_3,P)=1$ 的三元组（不要求 $p_3\ge p_2$）。
 令 $M_1=W\sum_{d\le D}c_d/\varphi(d)$。
-以 $\mathcal R$ 表示在引理 \ref{lem:chen6} 非主特征项中，
-替换为相应原特征对数导数之后的有符号轮廓和的绝对值。
+记
+\[
+ \begin{aligned}
+ J_\xi(Y)&=-\frac1{2\pi i}\int_{(2)}Y^sK(s)
+                         \frac{L'}{L}(s,\xi)\,ds,\\
+ \mathcal R&=\left|
+ \sum_{\substack{d\le D\\(d,x)=1}}\frac{c_d}{\varphi(d)}
+ \sum_{\substack{l\mid d\\l>1}}
+ \sum_{\xi\bmod l}^{*}\overline{\xi(x)}
+ \sum_{\substack{(p_1,p_2)\in\mathcal T\\(p_1p_2,d)=1}}
+ \frac{\xi(p_1p_2)J_\xi(Y)}{\log Y}
+ \right|.
+ \end{aligned}
+\]
+这里 $J_\xi$ 按引理 \ref{lem:perron} 定义为绝对收敛的积分；
+$\mathcal R$ 是去掉诱导 Euler 修正后整个有符号和的绝对值，
+不是逐个特征绝对值之和。由于 $c_d$ 的支集平方自由，
+导体 $l$ 与 $d/l$ 互素；$l>1$ 恰对应非主特征。
 则在 Mertens 乘积定理下，
 \[
- \Omega\le (M_1+\mathcal R)/(1-\epsilon)
+ \Omega_3\le (M_1+\mathcal R)/(1-\epsilon)
           +o(x/L^{2.01}).
 \]
 \end{clprop}
@@ -1076,7 +1103,7 @@ $(x^{1/10},x^{1/3}]$、$(x^{1/3},x^{1/2}]$ 上的倒数和均为 $O(1)$，
 每个 $p_3>Y^{1-\epsilon}$ 的计数项在 $M$ 中的权重至少 $1-\epsilon$。
 小素数 $p_3\le Y^{1-\epsilon}$ 的总数由引理 \ref{lem:pairs}
 控制为 $O_\epsilon(x^{1-\epsilon/3})$。
-于是 $\Omega\le M/(1-\epsilon)+O_\epsilon(x^{1-\epsilon/3})$。
+于是 $\Omega_3\le M/(1-\epsilon)+O_\epsilon(x^{1-\epsilon/3})$。
 依命题 \ref{prop:boundary}、\ref{prop:chen5} 及引理 \ref{lem:chen6}，
 $M$ 不超过 $M_1+\mathcal R$ 加上非既约和诱导 Euler 修正的绝对误差，
 以及平滑损失。命题 \ref{prop:m3}、\ref{prop:m5} 给出幂次节省，
@@ -1113,7 +1140,7 @@ $|Y^s|$ 在条带有界，而 $K(\sigma+iT)=O_x(|T|^{-m-1})$
                   \frac{L'}{L}(s,\chi)\,ds,
  \qquad b=1+1/L,\quad L=\log x .
 \]
-由引理 \ref{lem:perron}、\ref{lem:rightshift}，它等于相应平滑 von Mangoldt 和。对 $m\ge1$ 定义
+由引理 \ref{lem:perron}、\ref{lem:rightshift}，它等于相应平滑 von Mangoldt 和，也等于命题 \ref{prop:lemma5close} 中的 $J_\chi(Y)$。对 $m\ge1$ 定义
 \[
  U_{\chi,m}=\sum_{\substack{(p_1,p_2)\in\mathcal T\\(p_1p_2,m)=1}}
           \frac{\chi(p_1p_2)F_\chi(Y)}{\log Y},
@@ -1176,7 +1203,7 @@ $l\le V$ 与 $2^{j-1}V<l\le2^jV$（$j\ge1$），
 \]
 \end{cllemma}
 \begin{proof}
-由 $p_1>x^{1/10}$、$p_2>x^{1/3}$ 及 $p_1p_2\le x^{2/3}$，
+由本章采用的固定 $0<\epsilon<1/10$，$D=x^{1/2-\epsilon}>L^{100}$ 对充分大的 $x$ 成立。由 $p_1>x^{1/10}$、$p_2>x^{1/3}$ 及 $p_1p_2\le x^{2/3}$，
 乘积严格大于 $T_0$ 且不超过 $x^{2/3}$。
 半开区间唯一覆盖全部乘积，至多 $1+7L/(30\log2)$ 个（取上整也可）。
 导体块同样唯一覆盖且有 $O(L)$ 个。仅对内层素数对之和使用三角不等式，
@@ -1239,9 +1266,14 @@ $O(|s|^2 Q_0^2(1+L)^4/H^2)$。
 $B=2^jH$，保留 $n\le H^2$；块数 $O(1+\log H)$。
 对每块应用命题 \ref{prop:dyadic}，由引理 \ref{lem:tauunweighted}，
 得到 $(Q_0/B+1/D_0)O((1+L)^3)$。
-Cauchy--Schwarz 先损失一个块数，求和时
-$\sum_j B^{-1}\le2/H$，而常数项损失另一个块数，
-遂得所述 $(1+L)^5$ 上界。
+设非空块数为 $J\ll1+\log H$。
+对每个特征先用 $|\sum_j V_j|^2\le J\sum_j|V_j|^2$，
+然后对正测度求和；由 $\sum_j B^{-1}\le2/H$，
+得到 $O(J(1+L)^3(Q_0/H+J/D_0))$。
+由于 $J\ll1+L$，该项不超过
+$O((1+L)^5(Q_0/H+1/D_0))$。
+最后与截断误差用 $|A+B|^2\le2(|A|^2+|B|^2)$ 合并，
+即得所述界。
 $H=1$ 时有限系数部分为空，仍由余项估计覆盖。
 \end{proof}
 
@@ -1420,7 +1452,7 @@ $|L'/L|\le\sum_{n\ge2}\log(n)n^{-b}=O(L^2)$，
  C xL^6 W_B
  \sqrt{(B/T+1/B)(B/H+1/B+B^2/H^2)}.
 \]
-引理 \ref{lem:hchoice} 使该式为 $O(xL^{-26})$，
+引理 \ref{lem:hchoice} 使根号与 $W_B$ 的乘积为 $O(L^{-32})$，故该式为 $O(xL^{-26})$，
 强于目标界。所有估计与 $m$ 无关。
 \end{proof}
 
@@ -1447,7 +1479,11 @@ $v=1/2,u=1$ 积分。以下把全部固定次对数损失统一放宽到 $L^{20}
  C\sqrt x L^{20}W_B
        (B+T/B)^{1/2}(B^2+H^2)^{1/4}.
 \]
-因 $H\le2L^{64}W_B^2B$，这不超过
+因 $B\le T$，有 $H\le2L^{64}W_B^2B$。
+于是
+$(B^2+H^2)^{1/4}\ll L^{32}W_B\sqrt B$，
+且 $\sqrt B(B+T/B)^{1/2}=\sqrt{B^2+T}\le B+\sqrt T$。
+故所得上界不超过
 \[
  C\sqrt x L^{52}W_B^2(B+\sqrt T).
 \]
@@ -1460,12 +1496,24 @@ $\langle|S_H(\beta+it)|^2\rangle_B
  C\sqrt x L^{20}W_B
  (B^2+T^2)^{1/4}(B+H/B)^{1/2}.
 \]
-这里 $H/B^2\ll L^{64}W_B^2/T=o(1)$，故上式
+这里 $B>T$，故 $H=\lceil L^{64}W_B^2 B^2/T\rceil$，
+\[
+ H/B^2\le L^{64}W_B^2/T+1/B^2
+ \ll L^{64}x^{-37/120}+L^{-200}=o(1).
+\]
+上式用 $W_B\le B^{1/8}$、$B\le x^{1/2}$、$T\ge x^{13/30}$。
+因此 $(B^2+T^2)^{1/4}\ll B^{1/2}$ 且
+$(B+H/B)^{1/2}\ll B^{1/2}$，得到
 $O(\sqrt x L^{20}W_B B)$。
-最后 $B\le x^{1/2-\epsilon}$、$\sqrt T\le x^{1/3}$，
-以及 $W_B=x^{o(1)}$。任意固定对数幂都可被
-$x^{\min(\epsilon,1/6)/2}$ 吸收。
-两个情形均有固定幂次节省，从而为 $O_\epsilon(x/L^{20})$。
+最后令 $\delta_*=\min(\epsilon,1/6)>0$。
+由 $B\le x^{1/2-\epsilon}$、$\sqrt T\le x^{1/3}$，
+有 $\sqrt x(B+\sqrt T)\le2x^{1-\delta_*}$。
+引理 \ref{lem:subpow} 给出一致的 $W_B=x^{o(1)}$；
+固定 $\epsilon$ 后，对充分大 $x$ 有
+$L^{72}W_B^2\ll_\epsilon x^{\delta_*/2}$。
+两个情形都不超过 $O_\epsilon(x^{1-\delta_*/2}L^{-20})$，
+特别得到所需 $O_\epsilon(x/L^{20})$。
+这里的幂次节省依赖固定 $\epsilon$，不宣称对 $\epsilon\downarrow0$ 一致。
 \end{proof}
 以上以统一的 $H$ 及真实积分核替代转录中(19)、(20)的逐项参数，
 给出了满足相同目标的独立大导体证明，而非逐字校勘。
@@ -1474,7 +1522,7 @@ $x^{\min(\epsilon,1/6)/2}$ 吸收。
 为避免在整个无限高度条带中误用零点自由区域，
 本书对公式(21)采用经典 Siegel--Walfisz 定理的特征和形式。
 准确外引为 Vaughan 的 \emph{The Bombieri--Vinogradov Theorem}
-第1节第2页的特征形式（式(5)后的变体）\cite{vaughansw}。
+第1节第2页式(7)之后明确列出的特征形式\cite{vaughansw}。
 仅使用下述较弱结论：对固定 $A,C>0$，
 当 $q\le(\log u)^A$、$\chi$ 为非主特征时，
 \[
@@ -1509,7 +1557,7 @@ $F_\chi(Y)$ 的绝对值不超过 $2\sup_{u\le Y}|\psi(u,\chi)|$。
 \[
  \mathcal R=O_\epsilon(x/L^{13}),
  \qquad
- \Omega\le\frac{M_1}{1-\epsilon}+o(x/L^{2.01}).
+ \Omega_3\le\frac{M_1}{1-\epsilon}+o(x/L^{2.01}).
 \]
 \end{clprop}
 \begin{proof}
@@ -1517,9 +1565,7 @@ $F_\chi(Y)$ 的绝对值不超过 $2\sup_{u\le Y}|\psi(u,\chi)|$。
 $|U_{\chi,m}|\ll_C L^{-C}\sum_{\mathcal T}Y/\log Y
 \ll_C xL^{-C+1}$，其中甚至使用初等的
 $\sum_{\mathcal T}Y\ll x(1+L)^2$ 即可。
-取 $C=400$，对原特征数用 $q$ 控制。
-因 $3^{\omega(q)}\le q^2$（每个素因子至少2），
-小导体块的总损失至多 $O(xL^{-399}L^{300})=O(xL^{-99})$，
+取 $C=400$，对原特征数用 $\varphi(q)\le q$ 控制，抵消 $N_m$ 的分母 $q$。因 $3^{\omega(q)}\le q^2$（每个素因子至少2），且 $\sum_{q\le L^{100}}q^2\le L^{300}$，小导体块的总损失至多 $O(xL^{-399}L^{300})=O(xL^{-99})$，
 强于 $xL^{-20}$。对大导体块，命题 \ref{prop:blockA}、
 \ref{prop:blockB} 给出一致 $O_\epsilon(xL^{-20})$。
 引理 \ref{lem:blockcover} 的 $O(L^2)$ 块数及命题
@@ -1757,14 +1803,14 @@ $490827284343$、$491163149320$；
 使用前述经典无条件输入 Mertens、Siegel--Walfisz 及素数定理，
 对所有充分大偶数 $x$ 有
 \[
- \Omega\le3.9404\,xD_x/L^2 .
+ \Omega_3\le3.9404\,xD_x/L^2 .
 \]
 \end{clprop}
 \begin{proof}
 由命题 \ref{prop:m2close}、\ref{prop:lemma7}、
 \ref{prop:pairintegral}，
 \[
- \frac{\Omega L^2}{xD_x}
+ \frac{\Omega_3 L^2}{xD_x}
  \le\frac{8+24\epsilon}{1-\epsilon}(I+o(1))+o(1).
 \]
 最后余项可相除，因为 $D_x$ 具有绝对正下界。
@@ -1779,15 +1825,15 @@ $490827284343$、$491163149320$；
 
 \section{公式(28)的异常集合接口}
 \begin{cllemma}[有序三素数与筛后异常集合]\label{lem:omegaQ}
-沿用命题 \ref{prop:weight} 的 $Q$，以及引理5定义的 $\Omega$，
-对充分大偶数 $x$ 有 $Q\le\Omega+x^{1/4}$。
+沿用命题 \ref{prop:weight} 的 $Q$，以及引理5定义的 $\Omega_3$，
+对充分大偶数 $x$ 有 $Q\le\Omega_3+x^{1/4}$。
 \end{cllemma}
 \begin{proof}
 由 $\mathcal Q$ 的平方自由定义，每个 $a\in\mathcal Q$ 有唯一递增分解 $a=p_1p_2p_3$，
 其中 $x^{1/10}<p_1\le x^{1/3}<p_2<p_3$。
 因为乘积小于 $x$，有 $p_2^2<x/p_1$，且 $p_3<Y$。
 若对应的补数素数 $p=x-p_1p_2p_3>x^{1/4}$，
-则 $(p,P)=1$，故该唯一三元组被 $\Omega$ 计入。
+则 $(p,P)=1$，故该唯一三元组被 $\Omega_3$ 计入。
 其余补数素数至多 $x^{1/4}$ 个，映射 $p\mapsto x-p$ 单射。
 于是所述界成立。
 \end{proof}
@@ -2098,7 +2144,7 @@ $\#T-\tfrac12\sum_{a\in T}k(a)$。
 由命题 \ref{prop:weight} 及引理 \ref{lem:omegaQ}，
 \[
  R_2(x)\ge\#T-\tfrac12\sum_{a\in T}k(a)
-               -\tfrac12\Omega-\tfrac12 x^{1/4}-E .
+               -\tfrac12\Omega_3-\tfrac12 x^{1/4}-E .
 \]
 使用命题 \ref{prop:lemma8}、\ref{prop:lemma9} 及引理 \ref{lem:squares}，
 得到
@@ -2130,7 +2176,7 @@ Bombieri--Vinogradov 和线性筛定理的独立重构版本。
 \begin{proof}
 命题 \ref{prop:m2close}、\ref{prop:lemma7}、
 \ref{prop:pairintegral} 对每个固定充分小 $\epsilon>0$ 给出
-$\limsup \Omega L^2/(xD_x)\le(8+24\epsilon)I/(1-\epsilon)$。
+$\limsup \Omega_3 L^2/(xD_x)\le(8+24\epsilon)I/(1-\epsilon)$。
 对这些已经成立的上界取下确界，即得上极限不超过 $8I$。
 这不要求任何随 $x$ 变化的 $\epsilon$ 的一致性。
 命题 \ref{prop:weightedprofile}、引理 \ref{lem:cert27} 给出
