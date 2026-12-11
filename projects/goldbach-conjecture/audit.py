@@ -1973,6 +1973,39 @@ def review34_audit():
     print(f"第三十四轮精确回归：{counts}，合计{sum(counts)}组")
 
 
+
+def review35_audit():
+    """有限Euler乘积权重及截断：精确整数与有理数检查。"""
+    from fractions import Fraction as F
+    from math import factorial
+    checks=[0,0,0,0]
+    for v in (2,3,5,11,19,31,43,47):
+        ps=[p for p in range(2,v+1) if trial(p)]
+        require(prod(p**(v//p) for p in ps)<=factorial(v)<=v**v,"阶乘素因子预算")
+        checks[0]+=1
+        for N in (4,6,10,12,30,42,60,210,330,2310,30030,510510):
+            rho={p:1 if N%p==0 else 2 for p in ps}
+            weights=[(1,1)]
+            for p in ps:
+                weights=[item for d,w in weights for item in ((d,w*(p-rho[p])),(d*p,w*rho[p]))]
+            total=prod(ps)
+            require(sum(w for d,w in weights)==total,"归一化总质量")
+            checks[1]+=1
+            for p in ps:
+                require(sum(w for d,w in weights if d%p==0)*p==rho[p]*total,"素因子边际权重")
+                checks[1]+=1
+            cut=v**8
+            require(2*sum(w for d,w in weights if d<=cut)>=total,"截断保留一半质量")
+            checks[2]+=1
+            Z=prod((F(p,p-rho[p]) for p in ps),start=F(1))
+            base=prod((F(p,p-1)**2 for p in ps),start=F(1))
+            loss=F(1,2)*prod((F(p-2,p-1) for p in range(3,N+1,2) if N%p==0 and trial(p)),start=F(1))
+            require(Z>=base*loss,"奇异级数局部乘积比较")
+            checks[3]+=1
+    require(checks==[8,804,96,96],"第三十五轮回归计数")
+    print(f"第三十五轮精确回归：{checks}，共{sum(checks)}组")
+
+
 AUDIT_TESTS = {
     "finite_audit": finite_audit,
     "advanced_audit": advanced_audit,
@@ -2008,6 +2041,7 @@ AUDIT_TESTS = {
     "review31_audit": review31_audit,
     "review33_audit": review33_audit,
     "review34_audit": review34_audit,
+    "review35_audit": review35_audit,
 }
 
 def main(argv):
