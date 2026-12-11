@@ -288,7 +288,7 @@ def source_audit():
     classes = re.findall(r"(?m)^\\topicclass\{([^}]+)\}", tex)
     require(len(classes) == len(ids), "逻辑分类数量不符")
     keys = re.findall(r"(?m)^@\w+\{([^,]+),", bib)
-    require(len(keys) == len(set(keys)) == 27, "书目数量或重复异常")
+    require(len(keys) == len(set(keys)) == 28, "书目数量或重复异常")
     require(all(k.strip() in keys for c in re.findall(r"\\cite\{([^}]+)\}", tex)
                 for k in c.split(",")), "失效引文")
     used={k.strip() for c in re.findall(r"\\cite\{([^}]+)\}",tex) for k in c.split(",")}
@@ -2006,6 +2006,55 @@ def review35_audit():
     print(f"第三十五轮精确回归：{checks}，共{sum(checks)}组")
 
 
+
+def review36_audit():
+    """精确局部密度的实际平方自由集合构造。"""
+    from fractions import Fraction as F
+    from itertools import product
+    checks=[0,0,0,0]
+    for ps in ((),(2,),(2,3),(2,3,5),(2,3,5,7)):
+        for profile in product((F(0),F(1,2),F(2,3)),repeat=len(ps)):
+            P=prod(ps); M=prod(w.denominator for w in profile)
+            ds=[prod(p for p,b in zip(ps,bits) if b) for bits in product((0,1),repeat=len(ps))]
+            A=[set(),set()]; q=max(ps,default=1)+1
+            def fresh():
+                nonlocal q
+                while any(q%d==0 for d in range(2,isqrt(q)+1)): q+=1
+                p=q; q+=1; return p
+            for e in ds:
+                count=prod(w.numerator if e%p==0 else w.denominator-w.numerator for p,w in zip(ps,profile))
+                k=sum(e%p==0 for p in ps)
+                for _ in range(count):
+                    u,v,t=fresh(),fresh(),fresh()
+                    A[(k+1)%2].add(e*u); A[(k+2)%2].add(e*v*t)
+            require(len(A[0])==len(A[1])==M and not A[0]&A[1],"集合基数及不交")
+            checks[0]+=1
+            for d in ds:
+                target=M*prod((w for p,w in zip(ps,profile) if d%p==0),start=F(1))
+                require(all(sum(n%d==0 for n in a)==target for a in A),"精确除数统计")
+                checks[1]+=1
+            def factors(n):
+                ans=[]; p=2
+                while p*p<=n:
+                    while n%p==0: ans.append(p); n//=p
+                    p+=1
+                if n>1: ans.append(n)
+                return ans
+            for parity,a in enumerate(A):
+                for n in a:
+                    fs=factors(n)
+                    require(len(fs)==len(set(fs)) and len(fs)%2==parity,"平方自由及奇偶")
+                    checks[2]+=1
+                    if gcd(n,P)==1:
+                        require(len(fs)==(1 if parity else 2),"筛后素数或半素数")
+                        checks[3]+=1
+            target=M*prod((1-w for w in profile),start=F(1))
+            require(target>0 and all(sum(gcd(n,P)==1 for n in a)==target for a in A),"筛后精确基数")
+            checks[0]+=1
+    require(checks==[242,1555,3110,242],"第三十六轮回归计数")
+    print(f"第三十六轮有限精确回归：{checks}，共{sum(checks)}组")
+
+
 AUDIT_TESTS = {
     "finite_audit": finite_audit,
     "advanced_audit": advanced_audit,
@@ -2042,6 +2091,7 @@ AUDIT_TESTS = {
     "review33_audit": review33_audit,
     "review34_audit": review34_audit,
     "review35_audit": review35_audit,
+    "review36_audit": review36_audit,
 }
 
 def main(argv):
