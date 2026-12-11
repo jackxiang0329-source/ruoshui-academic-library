@@ -304,6 +304,9 @@ Ramanujan 和的平方可以展开为非负的除数指标组合，从而在从1
 \paragraph{上界筛的权重与退化局部密度。}
 Selberg 主二次型的最优权重可用有限整除偏序反演显式写出。除数闭合性保证权重绝对值不超过1，从而把区间同余计数的误差化为不含未知权重的有限上界。零局部密度的模数须先从正定二次型中分离，不能直接取其倒数；实际余项与主密度仍须区别。即使上界估计精确，也不自动产生二元表示的正下界。
 
+\paragraph{上界筛的主项增长。}
+最优权重的有限误差控制还需配合主二次型分母的增长下界。将小素数有限 Euler 乘积归一化为除数权重，并估计 $\log d$ 的加权平均，可以保证截断到筛水平内仍保留正比例的乘积质量。逐素数比较局部因子即可恢复经典奇异级数的依赖，进而得到二元表示数的无条件数量级上界；这一论证不提供正下界，也不需要假定 Hardy--Littlewood 渐近。
+
 \par\hfill 三千弱水杂谈
 \par\hfill 2026年12月10日
 
@@ -1810,10 +1813,51 @@ r(N)\le \frac{N-3}{\mathcal H}
 r(N)\le\frac{N-3}{\mathcal H}
 +L^2(1+\log L)^2+2\pi(z).
 \]
-这一有限界只用区间同余计数，不含待估的最优权重。它本身尚未给出 $\mathcal H$ 的增长下界；选择 $L,z$ 及推导正确数量级仍需进一步的主项估计。
+这一有限界只用区间同余计数，不含待估的最优权重。下文再用有限 Euler 乘积估计 $\mathcal H$，完成数量级上界。
 \end{proof}
 \noindent 这是一条无条件有限上界。即使进一步获得理想数量级的上界，也不意味着表示数正；下界筛及奇偶问题仍须独立解决。Selberg 筛的系统背景见 \cite{friiwa2010}。
 
+
+\gbtheorem{selberg-goldbach-order}{二元表示数的无条件数量级上界}
+沿用定理~\gbauxref{selberg-goldbach-upper}，当 $z=L\ge256$ 时，
+\[
+\mathcal H\ge\frac{C_2}{128}\frac{(\log L)^2}{\mathfrak S(N)}.
+\]
+因此对所有偶数 $N\ge4$，
+\[
+r(N)\ll \mathfrak S(N)\frac{N}{(\log N)^2},
+\]
+其中隐常数绝对，不依赖 $N$ 的素因子分解。
+\begin{proof}
+取 $v=L^{1/8}\ge2$，令 $P(v)$ 为不超过 $v$ 的素数乘积，$a(p)=1/k(p)=w(p)/(1-w(p))$，并在平方自由整数上乘性延拓。定义有限乘积
+\[
+Z(v)=\sum_{d\mid P(v)}a(d)=\prod_{p\le v}(1-w(p))^{-1}.
+\]
+以 $a(d)/Z(v)$ 为 $P(v)$ 的除数上的概率权重。按是否含某个素数分组，得
+\[
+\frac1{Z(v)}\sum_{d\mid P(v)}a(d)\log d
+=\sum_{p\le v}w(p)\log p
+\le2\sum_{p\le v}\frac{\log p}{p}.
+\]
+令 $m=\lfloor v\rfloor$。由 $m!$ 的素因子分解，
+$\sum_{p\le m}\lfloor m/p\rfloor\log p\le\log(m!)\le m\log m$，且 $\lfloor m/p\rfloor\ge m/(2p)$，故右端至多 $4\log v=(\log L)/2$。因此权重中 $d>L$ 的部分不超过总量的一半，直接由 $\log d>\log L$ 得
+\[
+\mathcal H\ge\sum_{\substack{d\mid P(v)\\d\le L}}a(d)
+\ge Z(v)/2.
+\]
+这一步保留了支集截断，不能将整个 Euler 乘积直接视为 $\mathcal H$。
+
+对 $p=2$，$(1-w(p))^{-1}/(1-1/p)^{-2}=1/2$；对奇素数 $p\nmid N$，比值为 $(p-1)^2/(p(p-2))\ge1$；对奇素数 $p\mid N$，比值为 $(p-1)/p\ge(p-2)/(p-1)$。由专题\topicref{023} 的奇异级数定义，
+\[
+Z(v)\ge
+\frac{C_2}{\mathfrak S(N)}
+\left(\prod_{p\le v}(1-1/p)^{-1}\right)^2.
+\]
+这里将修正因子乘积扩大到 $N$ 的全部奇素因子，只会减小下界。有限素数乘积的几何级数展开包含每个 $n\le v$ 的项 $1/n$，故括号内的乘积至少为 $\sum_{n\le v}1/n\ge\log v$。结合前式即得 $\mathcal H$ 的所述下界，无须假设素数定理。
+
+在有限上界中选 $L=z=N^{1/4}$，充分大的 $N$ 使 $L\ge256$。主项为 $O(\mathfrak S(N)N/(\log N)^2)$，余项 $O(N^{1/2}(1+\log N)^2+N^{1/4})=o(N/(\log N)^2)$；因 $\mathfrak S(N)\ge2C_2>0$，余项可吸收。有限个较小偶数可统一增大绝对常数。该结论仅为上界，不说明 $r(N)>0$，也不追求最优筛常数。
+\end{proof}
+\noindent 可对照 Kedlaya 的讲义 \emph{Notes on Analytic Number Theory} 第13.2节定理13.1、式(13.2.3)--(13.2.5)，\url{https://kskedlaya.org/ant/chap-selberg.html}；这里的有限乘积截断和初等主项下界由本书独立推导。
 
 \gblemma{linear-sieve-initial}{线性筛函数的初始区间解}
 设 $F,f$ 是线性筛的上、下界函数，$\gamma$ 为 Euler 常数。采用 \cite{bjs2025}（arXiv:2207.09452v6，第5页式(8)）的延迟微分方程及初值：
