@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==108, "辅助编号异常")
+    require(len(aux)==len(set(aux))==110, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -243,7 +243,7 @@ def logical_audit(tex, ids):
     # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
     headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
     order={m[1]:i for i,m in enumerate(headings)}
-    require(len(order)==108,"实际辅助标题异常")
+    require(len(order)==110,"实际辅助标题异常")
     edges=0
     for i,m in enumerate(headings):
         body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
@@ -256,7 +256,7 @@ def logical_audit(tex, ids):
 
 
 
-    print("17个双向判据及14个条件输入登记通过；108个辅助编号通过")
+    print("17个双向判据及14个条件输入登记通过；110个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -1252,6 +1252,52 @@ def review15_audit():
     require(F(2,5)-F(37,100)==F(3,100),"主项间隙")
     print("第十五轮精确积分证书通过：128个子区间，0.35<c<0.37，主项间隙>0.03")
 
+
+def review17_audit():
+    """转换集合的有限几何分块及精确剩余类误差。"""
+    from fractions import Fraction as F
+    checks=0
+    for N in range(256, 4097, 128):
+        X=N-2
+        ps=[p for p in range(2,X+1) if trial(p) and N%p]
+        qs=[p for p in ps if p**8>=N and p**3<N]
+        big=[p for p in ps if p**3>=N]
+        # 不用浮点根；直接以最小合格素数为起点的有限分块。
+        # 正文以 z 为起点，证明对任何覆盖首因子的半开分块均成立。
+        if not qs:
+            continue
+        original={N-q*r*s for q in qs for r in big for s in big
+                  if r<=s and q*r*s<=X}
+        w=F(qs[0])
+        outer=set()
+        while w<=qs[-1]:
+            Q=[q for q in qs if w<=q<w*F(5,4)]
+            B={r*s for r in big for s in big if r<=s and w*r*s<=X}
+            block={N-q*b for q in Q for b in B}
+            require(len(block)==len(Q)*len(B) and not outer.intersection(block),"转换分块单射")
+            require(all(4*(N-n)<5*X for n in block),"分块放宽界")
+            outer.update(block)
+            checks+=1
+            small=[p for p in range(2,30) if trial(p) and p**3<N]
+            for d in [1]+small+[p*q for i,p in enumerate(small) for q in small[i+1:]]:
+                T=sum(n%d==0 for n in block)
+                if gcd(d,N)>1:
+                    require(T==0,"非互素模数")
+                else:
+                    G=[u for u in range(d) if gcd(u,d)==1]
+                    a={u:sum(q%d==u for q in Q) for u in G}
+                    b={u:sum(k%d==u for k in B) for u in G}
+                    A=F(sum(a.values()),len(G)); C=F(len(B),len(G))
+                    E=sum((a[u]-A)*(b[N*pow(u,-1,d)%d]-C) for u in G)
+                    require(T==A*len(B)+E,"分块余项恒等式")
+                    require(E*E<=sum((v-A)**2 for v in a.values())*sum((v-C)**2 for v in b.values()),"分块余项方差界")
+                checks+=1
+            w*=F(5,4)
+        require(original<=outer,"转换集合包含关系")
+        checks+=1
+    print(f"第十七轮有限分块及余项回归：{checks}项")
+
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -1339,5 +1385,6 @@ if __name__ == "__main__":
         review13_audit()
         review14_audit()
         review15_audit()
+        review17_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
