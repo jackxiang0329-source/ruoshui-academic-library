@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==134, "辅助编号异常")
+    require(len(aux)==len(set(aux))==135, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -252,7 +252,7 @@ def logical_audit(tex, ids):
     # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
     headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
     order={m[1]:i for i,m in enumerate(headings)}
-    require(len(order)==134,"实际辅助标题异常")
+    require(len(order)==135,"实际辅助标题异常")
     edges=0
     for i,m in enumerate(headings):
         body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
@@ -273,7 +273,7 @@ def logical_audit(tex, ids):
             require(int(dep)<=int(m[1]),f"专题引用顺序异常 {m[1]} -> {dep}")
             topic_edges+=1
     print(f"专题引用顺序检查：{topic_edges}处；仅为显式顺序约束")
-    print("17个双向判据及14个条件输入登记通过；134个辅助编号通过")
+    print("17个双向判据及14个条件输入登记通过；135个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -2170,6 +2170,29 @@ def review40_audit():
                 checks+=1
     print(f"第四十轮截断窗精确回归：{checks}组")
 
+def review41_audit():
+    """例外导子整除裁剪及有限计数上界；非零点估计验证。"""
+    from math import gcd, isqrt
+    checks=0
+    for P in (4,9,16,25,36,64,100,144,225):
+        X=3*P
+        B=isqrt(P)
+        for r in range(1,P+1):
+            ds=[d for d in range(1,r+1) if r%d==0]
+            actual=sum(gcd(N,r)>B for N in range(1,X+1))
+            budget=sum(X//d for d in ds if d>B)
+            require(actual<=budget,"例外导子整除并集")
+            require(budget*B<=X*len(ds),"整除并集上界")
+            checks+=1
+    for a in range(4):
+        for mask in range(16):
+            r=2**a*prod(p for i,p in enumerate((3,5,7,11)) if mask>>i&1)
+            for N in range(2,202,2):
+                if all(r%p or N%p==0 for p in (5,7,11)):
+                    require(24*gcd(N,r)>=r,"小素因子导子上界")
+                    checks+=1
+    print(f"第四十一轮有限整除预算回归：{checks}组")
+
 AUDIT_TESTS = {
     "finite_audit": finite_audit,
     "advanced_audit": advanced_audit,
@@ -2211,6 +2234,7 @@ AUDIT_TESTS = {
     "review38_audit": review38_audit,
     "review39_audit": review39_audit,
     "review40_audit": review40_audit,
+    "review41_audit": review41_audit,
 }
 
 def main(argv):
