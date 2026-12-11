@@ -295,6 +295,9 @@ Pintz 第一篇论文的主引理1不仅给出广义奇异级数的支配关系�
 \paragraph{陈氏定理的非显式证明闭合。}
 本书将转换扩大集合的基数、平均余项及统一维数一条件结合起来，并在专题060中逐项推导半权筛需要的三个真实计数估计。这里的结论不以陈氏定理本身为前提，而依赖经典解析数论和线性筛定理。为处理可能的例外实零点，保留无效常数，并明确先固定筛参数再取极限的顺序。因此这不是显式阈值的重新证明，也不是将几乎素数升级为素数的证明。
 
+\paragraph{线性筛水平与外引常数的使用顺序。}
+本书在使用线性筛时分别检查上筛的 $H\ge z$ 与下筛的 $H\ge z^2$，并将有限小素数乘积 $K_\varepsilon$ 纳入余项模数上限。所有无效常数与筛参数先固定，再令主变量趋于无穷，最后才缩小筛误差参数；不能把形式上的筛函数渐近值误作已经满足余项条件的实际估计。
+
 \par\hfill 三千弱水杂谈
 \par\hfill 2026年12月10日
 
@@ -2035,32 +2038,58 @@ $\limsup L|\mathcal D|/N\le(1+\eta)c$。这是对扩大集合独立取得的上�
 \noindent 对应 \cite{bjs2025} 第8节引理52及式(182)、(184)--(188) 的非显式版本；此处不使用原文的显式误差系数。
 
 \gblemma{chen-uniform-sieve-interface}{统一维数一条件与非显式筛误差接口}
-令 $N$ 为偶数，在素数上定义 $g_N(p)=0$（若 $p\mid N$），否则 $g_N(p)=1/(p-1)$；在平方自由整数上乘性延拓。对任意固定 $0<\varepsilon\le1/74$，存在与 $N$ 无关的固定有限素数乘积 $K_\varepsilon$，使 \cite{bjs2025} 定理6的式(4)成立。对有限整数集合 $\mathcal T$，若所有元素与 $N$ 互素，令 $M=|\mathcal T|$、$r_{\mathcal T}(d)=|\mathcal T_d|-Mg_N(d)$。在上界筛参数 $s=\log H/\log v\ge1$ 时，
+令 $N$ 为偶数。对素数 $p$ 定义
 \[
-S(\mathcal T,v)\le (F(s)+\Delta_\varepsilon)M V_N(v)
-+\sum_{\substack{d\mid P_{<}(v)\\d<K_\varepsilon H}}|r_{\mathcal T}(d)|,
+g_N(p)=
+\begin{cases}
+0,&p\mid N,\\
+1/(p-1),&p\nmid N,
+\end{cases}
 \]
-下界在 $s\ge2$ 时以 $f(s)-\Delta_\varepsilon$ 及负余项给出，其中可选一列固定 $\varepsilon\downarrow0$ 使 $\Delta_\varepsilon\to0$。
+并将其完全乘性延拓到正整数。对平方自由 $d$，这与 $g_N(d)=\prod_{p\mid d}g_N(p)$ 一致。记
+\[
+V_N(v)=\prod_{p<v}(1-g_N(p)).
+\]
+对任意固定 $0<\varepsilon\le1/74$，存在与 $N$ 无关的固定有限素数乘积 $K_\varepsilon$，使原文 \cite{bjs2025} 定理6的局部乘积条件（4）成立。令
+\[
+\Delta_\varepsilon
+=\varepsilon\max\{C_1(\varepsilon),C_2(\varepsilon)\},
+\]
+其中 $C_i(\varepsilon)$ 为原文定理6表1的常数；由该表后的单调性说明及有界性，$\Delta_\varepsilon\to0$ 当 $\varepsilon\downarrow0$。
+对有限整数集合 $\mathcal T$，若每个 $t\in\mathcal T$ 均与 $N$ 互素，令
+\[
+M=|\mathcal T|,\quad
+\mathcal T_d=\{t\in\mathcal T:d\mid t\},\quad
+r_{\mathcal T}(d)=|\mathcal T_d|-Mg_N(d).
+\]
+记 $s=\log H/\log v$。则线性筛上界在 $H\ge v$ 时给出
+\[
+S(\mathcal T,v)
+<
+(F(s)+\Delta_\varepsilon)M V_N(v)
++\sum_{\substack{d\mid P_{<}(v)\\d<K_\varepsilon H}}
+|r_{\mathcal T}(d)|,
+\]
+而下界在 $H\ge v^2$ 时给出
+\[
+S(\mathcal T,v)
+>
+(f(s)-\Delta_\varepsilon)M V_N(v)
+-\sum_{\substack{d\mid P_{<}(v)\\d<K_\varepsilon H}}
+|r_{\mathcal T}(d)|.
+\]
 \begin{proof}
 对 $p\ge3$，有
 \[
 (1-g_N(p))^{-1}\le
 (1-1/p)^{-1}(1-(p-1)^{-2})^{-1}.
 \]
-由 Mertens 素数乘积定理，严格端点的累积乘积除以 $e^\gamma\log x$ 趋于1；因此对任意充分大的 $W$，在 $v>u\ge W$ 上，两累积乘积之比一致不超过 $(1+o_W(1))\log v/\log u$。第二因子的全尾乘积为 $1+O(1/W)$。排除所有 $p<W$，使两误差乘积小于 $1+\varepsilon$。若 $u<W<v$，以 $W$ 代替 $u$ 后的对数比不增；若 $v\le W$，乘积为空且右侧严格大于1。取 $K_\varepsilon=\prod_{p<W}p$，得到统一条件。
+取充分大的固定 $W>2$。由 Mertens 素数乘积定理，第一因子的区间乘积在 $u\ge W$ 时一致不超过 $(1+\varepsilon/2)\log v/\log u$；第二因子的尾乘积为 $1+O(1/W)$。增大 $W$ 后，两者乘积严格小于 $(1+\varepsilon)\log v/\log u$。令 $K_\varepsilon=\prod_{p<W}p$。若 $u<W<v$，删去 $p<W$ 后从 $W$ 起算，且 $\log v/\log W\le\log v/\log u$；若 $v\le W$，乘积为空。故原文定理6的条件（4）对所有 $1<u<v$ 成立。这里 $p=2$ 已因 $N$ 偶而满足 $g_N(2)=0$，且被 $W>2$ 排除。
 
-由于 $N>1$，与 $N$ 互素的整数不含0。若集合含负整数，以 $a(n)=\#\{t\in\mathcal T:|t|=n\}$（$n\ge1$）作为非负权重；保留正负同绝对值的重数，因此总量、整除计数及互素筛计数均不变。现在可直接用原文定理6、式(5)、(6)、(10)、(11)。原文表1之后说明 $C_i(\varepsilon)$ 随 $\varepsilon^{-1}$ 增大而不增，且 $e^2h(s)\le1$ 对 $s\ge1$ 成立，故可取 $\Delta_\varepsilon=\varepsilon\max_i C_i(\varepsilon)\to0$。每次先固定 $\varepsilon$ 和 $K_\varepsilon$，再令 $N\to\infty$，最后才令 $\varepsilon\downarrow0$。在此顺序下，若平均分布可用至 $\sqrt N/L^{B_0}$，则取 $H=\sqrt N/L^{B_0+1}$ 即能容纳固定的 $K_\varepsilon$。不能直接把 $H$ 当成余项所需的最大模数。
+由于 $N>1$，与 $N$ 互素的整数不含零。若 $\mathcal T$ 含负整数，以
+$a(n)=\#\{t\in\mathcal T:|t|=n\}$（$n\ge1$）作为原文定理6的非负权重；正负数同绝对值时保留重数。因此总质量、每个平方自由模数的整除质量及筛后质量均与 $\mathcal T$ 完全相同。原文定理6的误差项恰为 $d\mid P_{<}(v)$、$d<K_\varepsilon H$ 上的余项绝对值和。又 $e^2h(s)\le1$ 对 $s\ge1$ 成立，故原文上下界中的 $\varepsilon C_i(\varepsilon)e^2h(s)$ 均不超过 $\Delta_\varepsilon$。其上界要求 $H\ge v$，下界要求 $H\ge v^2$，即得所述两式。原文表1说明 $C_i(\varepsilon)$ 随 $\varepsilon^{-1}$ 增大而不增，并在 $\varepsilon^{-1}\ge10^5$ 时保持同一整数上界，故 $\Delta_\varepsilon\to0$。整个论证先固定 $\varepsilon$ 与 $K_\varepsilon$，再令 $N$ 趋于无穷；不把无效常数当作可计算常数。
 \end{proof}
-
-\entry{060}{筛局部条件与素数分布余项}
-\topicclass{无条件结论 · 算术级数归约}
-记 $\pi(X;d,a)=\#\{p\le X:p\equiv a\pmod d\}$。对 $\mathcal A_N=\{N-p:p\le N-2,\ p\in\mathbb P\}$（与专题\topicref{051} 一致，排除补数1），
-\[
-\#\{m\in\mathcal A_N:d\mid m\}
-=\pi(N-2;d,N\bmod d).
-\]
-若 $d$ 与 $N$ 互素，可将该值形式上分成 $\operatorname{li}(N-2)/\varphi(d)$ 与余项；此分解是定义余项，不给出大小。若 $(d,N)>1$，可能的唯一素数为 $(d,N)$，尚须检验同余及范围；下文给出精确分类。由此可见，筛法的实际强度依赖大量算术级数中素数计数的统一控制。
-
+\noindent 该接口仅将原文显式线性筛定理6特化到本书的共同乘性密度；它不独立证明该外引定理。后续使用时必须分别核对上筛 $H\ge v$、下筛 $H\ge v^2$ 及误差模数上限 $K_\varepsilon H$，不能只检查 $s$ 的形式区间。
 
 \gblemma{ap-character-variance}{算术级数余项的特征正交恒等式}
 设 $a_n$ 是有限复数列，支集在 $1\le n\le X$。固定 $q\ge1$，对互素类 $r\bmod q$ 定义
