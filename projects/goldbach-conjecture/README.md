@@ -370,3 +370,12 @@ GitHub Actions第16次运行（48713192490）compile及audit均报告失败，�
 正文784e90dee46f72b7020928954d5949936d38c2fc；回归5c2a8edccabe7ef2021640d87f60ef7fab2c7224。实际独立Python运行1918项：121项集合基数与不交、1555项精确局部统计、242项有限双线性绝对和（符号由平方自由构造的奇偶确定），全部通过，逻辑写入review37_audit。最终静态检查：{"topics":100,"aux":131,"edges":166,"topicrefs":68,"proofs":126,"han":51095,"bib":28,"registry":37}。未执行完整audit.py。显式引用检查不能排除全部隐藏依赖。
 
 实际用已恢复的真实ElegantBook类（Git blob 53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2）及本书主要字体、页面参数，复制本轮新增两个段落和单条实际参考文献到临时片段；执行与build.sh相同的latexmk -gg -xelatex -bibtex -interaction=nonstopmode -halt-on-error -file-line-error -recorder，退出码0，产生2页A4（正文与书目各1页）；日志未检出所列硬错误、溢出及Biber警告，字体嵌入。实际渲染检查两页，参考文献中文标题与引文[1]正确显示。确认现有latexmk选项可驱动真实模板的Biber构建，不因-bibtex名称而改动构建脚本。片段非完整工作区，不含全书目录、水印及真实交叉引用。工作流状态：[{"id":48738414218,"run":103,"status":"failure","jobs":[{"name":"compile","runner":null,"steps":null,"conclusion":"failure"},{"name":"audit","runner":null,"steps":null,"conclusion":"failure"}]}]。本地github.com仍无DNS解析结果。完整工作区、全书审计、全书PDF、出版级逐页校样及独立专家终审未验收，二元哥德巴赫猜想未解决。
+
+
+## 全书严格审校第三十八轮
+
+冻结100专题、10章。新增support-variance-sharp（132条辅助结论），在第065专题以正值支集的条件平均数分解方差，得到零值数Z≤nV/(m²+V)、等号充要条件和严格全覆盖充分门槛(n−1)V<m²；用一个零值的等值向量说明边界不可放宽，用(1,1,10)说明门槛非必要。第069专题交叉引用及前言同步扩充。没有假设Goldbach本身或由密度一推出全覆盖。Pintz预印本题录已查询，原PDF访问失败，本轮未新增原页校勘或声称改进例外集指数。
+
+正文47156b2e8a67d339affb3210beba542c2511d400及反例补正2179c2e6b9ddfb012d9bf85df564c2c5a5c9f195；审计35d62f40e14bd89210a36eedb8aa22a68534c298。实际JavaScript及本地Python独立执行同一19524组非零有限向量整数回归，验证精确分解、尖锐界、等号条件及严格门槛，计数不重复累加，登记review38_audit。最终静态检查：{"topics":100,"chapters":10,"aux":132,"edges":166,"topicrefs":68,"proofs":127,"proofEnds":127,"han":51532,"bib":28,"missing":[],"unused":[],"registry":38,"missingFunctions":[]}。完整audit.py未执行。
+
+本地ctexart/Fandol/A4临时片段连续两次XeLaTeX成功，生成1页A4，字体嵌入，未检出所列溢出、缺字及未定义控制序列警告；实际渲染检查。片段对应反例补正前正文，不是最终全书或真实ElegantBook模板。本地未找到ElegantBook类，GitHub域名解析失败。审计提交的工作流查询结果：[{"id":48740525414,"number":106,"status":"completed","conclusion":"failure"}]。全书编译、完整审计、原刊逐页校勘、出版级校样和独立专家终审仍未验收；二元哥德巴赫猜想未解决。
