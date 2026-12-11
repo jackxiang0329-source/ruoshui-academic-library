@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==105, "辅助编号异常")
+    require(len(aux)==len(set(aux))==108, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -231,11 +231,19 @@ def logical_audit(tex, ids):
     for node,deps in fourteenth_support.items():
         require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第十四轮辅助依赖 {node}")
     print("第十四轮4条辅助支持登记通过；陈氏原定理为外引，有限半权归约不代替实际筛下界")
+    fifteenth_support={
+        "chen-prime-reciprocal-measure":["chen-half-weight-switch"],
+        "chen-integral-certificate":["chen-prime-reciprocal-measure"],
+        "chen-asymptotic-budget":["chen-half-weight-switch","chen-integral-certificate","linear-sieve-initial"],
+    }
+    for node,deps in fifteenth_support.items():
+        require(node in aux and all(d in aux and aux.index(d)<aux.index(node) for d in deps),f"第十五轮辅助依赖 {node}")
+    print("第十五轮3条辅助支持登记通过；三项实际筛估计仍是明确前提")
     # 直接从正文辅助结论块提取引用。每条依赖必须指向严格前置结论，
     # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
     headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
     order={m[1]:i for i,m in enumerate(headings)}
-    require(len(order)==105,"实际辅助标题异常")
+    require(len(order)==108,"实际辅助标题异常")
     edges=0
     for i,m in enumerate(headings):
         body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
@@ -248,7 +256,7 @@ def logical_audit(tex, ids):
 
 
 
-    print("17个双向判据及14个条件输入登记通过；105个辅助编号通过")
+    print("17个双向判据及14个条件输入登记通过；108个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
@@ -1225,6 +1233,25 @@ def review14_audit():
                 seen.add(q*d);counts[3]+=1
     print(f"第十四轮精确回归：逐点半权、总下界、重复因子、模数单射 {counts}；合计 {sum(counts)}")
 
+def review15_audit():
+    from fractions import Fraction as F
+    n=128; a=F(1,8); b=F(1,3); h=(b-a)/n
+    lower=F(0); upper=F(0)
+    def bounds(x):
+        v=(x-1)/(x+1)
+        s=2*sum((v**(2*k+1)/(2*k+1) for k in range(12)),F(0))
+        return s,s+2*v**25/(25*(1-v*v))
+    for j in range(n):
+        t=a+j*h
+        upper+=h*bounds(2-3*t)[1]/(t*(1-t))
+        t+=h
+        lower+=h*bounds(2-3*t)[0]/(t*(1-t))
+    require(h==F(5,3072),"积分网格")
+    require(lower>F(35,100) and upper<F(37,100),"转换积分有理证书")
+    require(bounds(F(3,2))[0]>F(2,5),"对数下界")
+    require(F(2,5)-F(37,100)==F(3,100),"主项间隙")
+    print("第十五轮精确积分证书通过：128个子区间，0.35<c<0.37，主项间隙>0.03")
+
 def log_audit(path):
     s = Path(path).read_text(encoding="utf-8", errors="replace")
     bad = re.findall(r"(?mi)^.*(?:Overfull \\[hv]box|Missing character:|Undefined control sequence|There were undefined references|Citation .* undefined|Reference .* undefined|multiply defined|destination with the same identifier|duplicate destination|LaTeX Error:|Emergency stop|Fatal error).*$", s)
@@ -1311,5 +1338,6 @@ if __name__ == "__main__":
         review12_audit()
         review13_audit()
         review14_audit()
+        review15_audit()
     else:
         raise SystemExit("用法：audit.py [--log main.log | --pdf main.pdf]")
