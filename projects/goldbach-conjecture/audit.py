@@ -68,7 +68,7 @@ def logical_audit(tex, ids):
             require(r"\forward" in body and r"\backward" in body, f"缺少双向证明 {m[1]}")
     aux=re.findall(r"\\gb(?:lemma|theorem)\{([^{}]+)\}",tex)
     refs=re.findall(r"\\gbauxref\{([^{}]+)\}",tex)
-    require(len(aux)==len(set(aux))==128, "辅助编号异常")
+    require(len(aux)==len(set(aux))==129, "辅助编号异常")
     require(all(k in aux for k in refs), "辅助引用失效")
 
     # 新增结论的实际局部支持；有向边指向独立的前置辅助结论。
@@ -252,7 +252,7 @@ def logical_audit(tex, ids):
     # 因此此显式子图无环；不能据此排除没有交叉引用标记的隐含假设。
     headings=list(re.finditer(r"(?m)^\\gb(?:lemma|theorem)\{([^{}]+)\}",tex))
     order={m[1]:i for i,m in enumerate(headings)}
-    require(len(order)==128,"实际辅助标题异常")
+    require(len(order)==129,"实际辅助标题异常")
     edges=0
     for i,m in enumerate(headings):
         body=tex[m.end():headings[i+1].start() if i+1<len(headings) else len(tex)]
@@ -265,7 +265,7 @@ def logical_audit(tex, ids):
 
 
 
-    print("17个双向判据及14个条件输入登记通过；128个辅助编号通过")
+    print("17个双向判据及14个条件输入登记通过；129个辅助编号通过")
     print("登记结构检查不能替代证明的独立数学审查。")
 
 def source_audit():
