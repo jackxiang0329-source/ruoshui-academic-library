@@ -295,6 +295,9 @@ Ramanujan 和的平方可以展开为非负的除数指标组合，从而在从1
 \paragraph{有限零点族的统一算术预算。}
 对大最小公倍数的特征对，可先按不同导子排除与主变量具有较大公因数的整数，再利用最小公倍数与最大公因数的赋值关系控制所有特征对。这样将逐对并集的数量损失改为单导子并集，但需要权衡异常集的幂次指数。结合公共截断尾界，有限零点双和的算术截断可在同一异常集合之外控制；其总权重、解析显式公式误差以及可能的例外零点正性间隙仍须保留。
 
+\paragraph{例外零点抵消后的误差比较。}
+在实特征的负对角分支，连续主项与离散主项都存在随零点距离缩小的正性间隙。直接对抵消后的核作积分比较，可以使离散化误差也保留这一距离因子，而不是分别估计两个大项。零点排斥和密度估计只有在提供足够强的加权尾和时才能保证其余双和小于实际间隙；解析显式公式的余项也必须达到相同尺度。本书将这些充分条件与 Pintz 对例外零点分支的外引定理分别陈述。
+
 \par\hfill 三千弱水杂谈
 \par\hfill 2026年12月10日
 
@@ -2766,6 +2769,33 @@ Euler 积分给出 $B(1-d,1-d)=\int_0^1[u(1-u)]^{-d}du\ge1$。令 $v=-\log(u(1-u
 \end{proof}
 \noindent 在引理~\gbauxref{real-character-diagonal} 的条件下，极点与该实零点组成的连续主项为 $N\mathfrak S(N)(1+\chi(-1)J_d(N))$。负号时仅有 $d\log N$ 级的相对间隙，因而一般 $o(1)$ 相对误差不足以推出正性；必须逐项比较误差与这个间隙，不能由此排除例外零点。
 
+\gblemma{exceptional-gap-discrete}{例外零点抵消间隙的离散与连续比较}
+设整数 $N\ge4$，$0<d\le1/2$，记 $\lambda=d\log N$、$g=\min(1,\lambda)$。定义
+\[
+G_{\rm d}(N,d)=\sum_{n=1}^{N-1}\{1-[n(N-n)]^{-d}\},
+\qquad
+G_{\rm c}(N,d)=N(1-J_d(N)),
+\]
+其中 $J_d(N)$ 如引理~\gbauxref{exceptional-model-sign}。存在绝对常数 $c,C>0$，使
+\[
+cNg\le G_{\rm d}(N,d)\le CNg,\qquad
+|G_{\rm d}(N,d)-G_{\rm c}(N,d)|\le Cg.
+\]
+特别地，对充分大的 $N$，$G_{\rm c}(N,d)\asymp Ng$ 一致成立于全部 $0<d\le1/2$。
+\begin{proof}
+对 $1\le n\le N-1$，有 $N-1\le n(N-n)\le N^2/4$，而 $\log(N-1)\ge\frac12\log N$。故每项夹在 $1-e^{-\lambda/2}$ 与 $1-e^{-2\lambda}$ 之间。由 $1-e^{-u}\asymp\min(1,u)$（$u\ge0$）得到第一组界。
+
+为避免分别估计两个主项，直接令 $f(t)=1-[t(N-t)]^{-d}$，$0<t<N$。在 $[1,N-1]$ 上，$f$ 非负且不超过 $2g$，先单调递增后单调递减，故总变差不超过 $4g$。由逐单位区间的积分与左端值之差不超过该区间变差，得到
+\[
+\left|\sum_{n=1}^{N-1}f(n)-\int_1^{N-1}f(t)\,dt\right|\le6g.
+\]
+余下两端利用对称性只需处理 $0<t<1$。写 $u=\log(t(N-t))$，则
+$|1-e^{-du}|\le d|u|\max(1,e^{-du})$。
+由于 $N-t\ge3$、$d\le1/2$，有
+$\max(1,e^{-du})\le t^{-1/2}$，且 $|u|\le|\log t|+\log N$。积分得到 $O(d(1+\log N))=O(\lambda)$。另由 $|f(t)|\le1+t^{-1/2}$ 得到绝对常数上界；二者取较小值即为 $O(g)$。最后，变量代换 $t=Nv$ 及 Beta 积分给出 $\int_0^N f(t)\,dt=G_{\rm c}(N,d)$，合并即得。第一组界及 $O(g)$ 的差给出连续模型的一致正性。
+\end{proof}
+\noindent 当实本原特征 $\chi$ 满足 $r\mid N$ 且 $\chi(-1)=-1$ 时，引理~\gbauxref{real-character-diagonal} 表明上述两项模型恰对应极点和该实零点的抵消（离散极点项为 $N-1$，连续极点项为 $N$）。应当比较抵消后的整体误差，而非分别用不含 $d$ 的误差控制两个大项。本引理不适用于未经核实的混合特征符号，也不控制真实素数指数和的解析余项。
+
 \gblemma{large-conductor-exception-count}{有限导子集合导致的整除异常计数}
 设 $\mathcal R$ 是有限正整数集合，$C$ 为固定正整数。若每个 $r\in\mathcal R$ 满足 $r\ge Y>0$，则
 \[
@@ -3064,6 +3094,25 @@ w_i=N^{\Re z_i-1},\quad W=\sum_i w_i,\quad
 \begin{proof}
 逐项使用引理~\gbauxref{beta-uniform-near-one}，再按组求和；不同组的有序对权重和恰为 $\sum_{j\ne k}W_jW_k=W^2-\sum_jW_j^2$。同组项必须单独估计，不能将所有零点项直接视为跨组小量。此式也适用于含极点的索引集（极点权重为1）。若采用前述严格间隙，$\eta=\sqrt3/2$ 并不自动保证全部跨组贡献小于主项；必须结合真实权重及同组贡献。若采用增长导子的绝对小量，则需先排除相应异常整数，再除以经典奇异级数的正下界。
 \end{proof}
+
+\gbtheorem{exceptional-gap-error-budget}{例外实零点分支的条件正性预算}
+设 $N\in[X/2,X]$ 为偶数，$X$ 充分大；存在本原实特征 $\chi$（导子 $r>1$）及实零点 $\beta=1-d$，$0<d\le1/2$。假设 $r\mid N$ 且 $\chi(-1)=-1$。有限零点族除极点 $1$ 及 $\beta$ 外的权重和记为 $V=\sum_i N^{\Re z_i-1}$，其中 $1-H/\log X\le\Re z_i\le1$，$H>0$ 固定。令 $g=\min(1,d\log N)$。若实际表示数或其截断加权版本具有以该族连续 Beta 双和为主项的公式，系数模长至多1，极点及例外零点的两对角项系数均为1，并将其余所有解析误差的绝对值控制为 $N\mathfrak S(N)e_N$（$e_N\ge0$），则该计数满足
+\[
+R_{\rm model}(N)\ge N\mathfrak S(N)
+\{c_0g-C_H(4V+V^2)-e_N\}
+\]
+（这里 $R_{\rm model}$ 表示所假设公式左端的实值计数，$c_0>0$ 为绝对常数）。特别地，若 $V=o(g)$ 且 $e_N=o(g)$，则得到严格正性。
+\begin{proof}
+由引理~\gbauxref{real-character-diagonal}，极点与例外零点之间的两个混合算术因子均为零，两个对角项的和为 $\mathfrak S(N)G_{\rm c}(N,d)$。用引理~\gbauxref{exceptional-gap-discrete} 控制其下界。其余双和每项至少有一个索引来自剩余族，且两个特殊索引的总权重为 $1+N^{-d}\le2$，故这些有序对的权重和为
+$2(1+N^{-d})V+V^2\le4V+V^2$。
+由定理~\gbauxref{generalized-series-domination} 和引理~\gbauxref{beta-uniform-near-one} 逐项取绝对值，得到所述估计。再扣除假设给定的解析误差即可。这里 $V=o(g)$ 蕴涵 $V^2=o(g)$，因为 $0<g\le1$。
+
+若进一步具有引理~\gbauxref{repulsion-tail-budget} 的条件，令 $\lambda_X=d\log X$，在 $\lambda_X\to0$ 的范围内有
+$V\ll_{C,\kappa,H}\lambda_X^{c(1-\kappa)}$：因为 $N\ge X/2$，$0\le1-\Re z_i\le1$ 时 $N^{\Re z_i-1}\le2X^{\Re z_i-1}$。又 $g\asymp\lambda_X$，所以当固定的排斥与密度指数满足 $c(1-\kappa)>1$ 时，这个条件界足以给出 $V=o(g)$。等号情形仅给出同阶估计，须另比常数；指数小于1则不能由该界推出所需小量。实际密度、排斥强度及 $e_N=o(g)$ 都是额外输入，不能由本引理产生。
+\end{proof}
+\noindent Pintz \cite{pintz2018} 第5页在式(2.15)之后明确指出通常主项正性界可能在 Siegel 零点分支失效，定理B及式(2.16)--(2.17) 单独处理该分支；第6页式(2.19)--(2.21) 给出通常分支的 Beta 权重及非极点预算。本定理仅为抵消分支的条件误差接口，未重证定理B，也未假设原文中的 $P,H,T$ 可任意选择。特别地，本书没有据此排除例外实零点或证明二元哥德巴赫猜想。
+
+
 
 \entry{064}{截断表示数的一阶矩}
 \topicclass{无条件结论 · 有限矩}
