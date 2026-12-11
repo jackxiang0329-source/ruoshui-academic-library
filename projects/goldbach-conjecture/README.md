@@ -343,3 +343,12 @@ GitHub Actions第16次运行（48713192490）compile及audit均报告失败，�
 正文提交01d42ee9e0013a10670a4566059f56eea216951f，回归提交a8357b673136d331b92a8490d09d964eeb27aecf。最终重新读取并静态检查100连续专题、10章各10专题、129唯一辅助标签、165处辅助块引用严格前置、67处专题引用不指向后续专题、124对proof环境、27书目全部引用无失效引文、49362汉字字符、34项回归登记均有定义。实际独立Python Fraction测试167个非空除数闭集、4组密度向量（包括部分零及全零）：668组归一化、3402组显式公式、3402组符号及绝对值界、668组二次型最小值，共8140组全部通过，已纳入review34_audit。未执行完整audit.py。有限测试不替代一般定理证明。
 
 实际将新增最优权重证明及有限余项公式复制入临时ctexart/Fandol/A4文档，连续两次XeLaTeX成功，生成1页A4，字体嵌入，日志未发现Overfull、缺字或未定义控制序列；已渲染查看页面。该测试仅覆盖新增证明片段，不是ElegantBook全书编译，临时文件不作为发布成果。本地xelatex和latexmk可用，kpsewhich未找到elegantbook.cls，github.com无DNS解析结果。工作流状态：[{"id":48735088015,"run":91,"status":"failure","jobs":[{"name":"compile","runner":null,"steps":null,"conclusion":"failure"},{"name":"audit","runner":null,"steps":null,"conclusion":"failure"}]}]。尚未完成完整工作区审计、全书PDF、原刊逐页校勘、出版级视觉校样或独立数学专家终审。未证明二元哥德巴赫猜想。
+
+
+## 全书严格审校第三十五轮
+
+保持100专题、10章。新增selberg-goldbach-order（累计130条辅助结论）：有限Euler乘积归一化为非负除数权重，由阶乘整除预算得加权平均log d≤(log L)/2，保留至少一半截断质量；逐素数比较局部因子并以调和和下界得H≥(C2/128)(log L)^2/S(N)，选择L=z=N^{1/4}并吸收有限同余余项，独立导出经典无条件二元表示数数量级上界，不用素数定理、Hardy–Littlewood猜想或二元Goldbach本身，绝不推出正性。前言同步补充。实际查看Kedlaya《Notes on Analytic Number Theory》第13.2节定理13.1、式(13.2.3)–(13.2.5)，核对最优权重及上界框架；Selberg 1950年ICM报告第286–292页的文字索引可读取，PDF截图访问失败，未完成原典页面核验；未核验1947年短文原件及1973年陈景润原刊。
+
+正文提交0d3444ef90b801853cc6a97acd77b19b4b13e67d，审计门禁45bac78545dfbe71802c5a8c08a29110abead441，回归301933c2dbbdbca6ca6772321f479a47b0acda40。最终静态检查100连续专题、10章各10专题、130唯一辅助标签、166处辅助块引用严格前置、68处专题引用无向后引用、125对proof环境、27条书目全部引用无失效引文、49825汉字字符、35项回归函数均已定义。实际本地独立整数及Fraction测试：8组阶乘预算、804组总质量及素因子边际（含96组总质量）、96组截断保留一半质量、96组局部乘积比较，合计1004组通过；计数登记为review35_audit。完整audit.py未运行，有限测试不代替无限数学证明。
+
+从用户此前上传的仓库压缩包恢复ElegantBook类，git hash-object核验与当前GitHub类文件blob 53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2完全一致。该压缩包不含当前Goldbach项目。实际用相同类、原文类选项、Fandol字体及主要页面参数临时包装完整新增定理，引用编号用占位，XeLaTeX连续两次成功生成1页A4测试PDF，字体嵌入，最终日志未检出Overfull、缺字、未定义控制序列或警告；实际渲染查看页面。本轮已由ctexart片段推进到真实ElegantBook模板片段编译，仍非全书验收。工作流状态：[{"id":48736251648,"run":95,"status":"failure","jobs":[{"name":"compile","runner":null,"steps":null,"conclusion":"failure"},{"name":"audit","runner":null,"steps":null,"conclusion":"failure"}]}]。GitHub域名仍无DNS解析结果，无法取得当前完整源码工作区；未完成完整audit.py、全书PDF、真实目录及交叉引用、水印、逐页校样或独立专家终审。临时片段不作为出版成果。未解决二元哥德巴赫猜想。
