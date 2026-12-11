@@ -2055,6 +2055,53 @@ def review36_audit():
     print(f"第三十六轮有限精确回归：{checks}，共{sum(checks)}组")
 
 
+
+def review37_audit():
+    """有限局部密度相同而双线性绝对和不同的实际构造。"""
+    from fractions import Fraction as F
+    from itertools import product
+    from math import isqrt
+    def prime(n):
+        return n>=2 and all(n%d for d in range(2,isqrt(n)+1))
+    checks=[0,0,0]
+    for ps in ((),(2,),(2,3),(2,3,5),(2,3,5,7)):
+        P=prod(ps); q=P+3
+        while not prime(q): q+=1
+        T=q-1
+        ds=[prod(p for p,b in zip(ps,bits) if b) for bits in product((0,1),repeat=len(ps))]
+        for profile in product((F(0),F(1,2),F(2,3)),repeat=len(ps)):
+            M=prod(w.denominator for w in profile)
+            pos=2*T+1; A=[set(),set()]
+            def fresh():
+                nonlocal pos
+                while not prime(pos): pos+=1
+                u=pos; pos+=1; return u
+            for e in ds:
+                k=sum(e%p==0 for p in ps)
+                mass=prod(w.numerator if e%p==0 else w.denominator-w.numerator for p,w in zip(ps,profile))
+                for _ in range(mass):
+                    u=fresh(); odd=e*u if k%2==0 else e*u*fresh()
+                    v=fresh(); even=e*q*v if k%2==0 else e*q*v*fresh()
+                    A[1].add(odd); A[0].add(even)
+            require(len(A[0])==len(A[1])==M and not A[0]&A[1],"双线性反例集合基数")
+            checks[0]+=1
+            for d in ds:
+                target=M*prod((w for p,w in zip(ps,profile) if d%p==0),start=F(1))
+                require(all(sum(n%d==0 for n in a)==target for a in A),"同一精确局部密度")
+                checks[1]+=1
+            for parity,a in enumerate(A):
+                sums={}
+                for k in a:
+                    for n in range(T+1,2*T+1):
+                        if k%n==0:
+                            m=k//n
+                            sums[m]=sums.get(m,0)+(-1)**parity
+                require(sum(abs(v) for v in sums.values())==(M if parity==0 else 0),"有限双线性绝对和")
+                checks[2]+=1
+    require(checks==[121,1555,242],"第三十七轮回归计数")
+    print(f"第三十七轮精确回归：{checks}，合计{sum(checks)}组")
+
+
 AUDIT_TESTS = {
     "finite_audit": finite_audit,
     "advanced_audit": advanced_audit,
@@ -2092,6 +2139,7 @@ AUDIT_TESTS = {
     "review34_audit": review34_audit,
     "review35_audit": review35_audit,
     "review36_audit": review36_audit,
+    "review37_audit": review37_audit,
 }
 
 def main(argv):
