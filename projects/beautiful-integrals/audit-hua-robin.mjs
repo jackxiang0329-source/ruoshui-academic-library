@@ -186,3 +186,49 @@ function auditGeometryLatticeArithmetic(){
  return {cases,exact,maxerr,groups};
 }
 console.log(JSON.stringify({geometryLatticeArithmeticAudit:auditGeometryLatticeArithmetic()},null,2));
+
+function auditSimplexMatrixDickman(){
+ let cases=0,maxerr=0;const groups={};
+ function check(g,a,b,tol=1e-9){const e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" ("+e+")");cases++;groups[g]=(groups[g]||0)+1;maxerr=Math.max(maxerr,e)}
+ function simp(f,a,b,n=4096){if(a===b)return 0;let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return (b-a)*v/(3*n)}
+ function fact(n){let v=1;for(let i=2;i<=n;i++)v*=i;return v}
+ for(let a=1;a<=4;a++)for(let b=1;b<=4;b++)for(const c of [.4,1.3,3]){
+  const d=1.7,B=fact(a-1)*fact(b-1)/fact(a+b-1);
+  check("I501 Beta marginal",simp(t=>t**(a-1)*(1-t)**(b-1)/(c*t+d*(1-t))**(a+b),0,1)/B,c**(-a)*d**(-b))
+ }
+ for(const c of [[-2,0,1],[0,1,3],[-1,.5,2]])for(const z of [-1,-.5,.5,1,2]){
+  const den=i=>c.reduce((p,x,j)=>i===j?p:p*(c[i]-x),1);
+  const expected=2/z**2*c.reduce((p,x,i)=>p+Math.exp(z*x)/den(i),0);
+  const direct=2*simp(t=>Math.exp(z*(c[2]+(c[0]-c[2])*t))*Math.expm1(z*(c[1]-c[2])*(1-t))/(z*(c[1]-c[2])),0,1);
+  check("I502 triangle exponential",direct,expected);
+  const f=y=>2*c.reduce((p,x,i)=>p+Math.max(0,x-y)/den(i),0);
+  check("I503 triangle density transform",simp(y=>f(y)*Math.exp(z*y),c[0],c[1])+simp(y=>f(y)*Math.exp(z*y),c[1],c[2]),expected);
+ }
+ // Resolvent integral after t=v/(1-v), with analytic limits at v=1.
+ for(const a of [.3,1,3])for(const b of [.4,1,4]){
+  const f=v=>1/((a*(1-v)+v)*(b*(1-v)+v));
+  check("I505 logarithmic divided difference",simp(f,0,1),a===b?1/a:(Math.log(a)-Math.log(b))/(a-b));
+ }
+ // Half power substitution t=u^2 followed by u=v/(1-v); smooth endpoints.
+ for(const a of [.3,1,3])for(const b of [.4,1,4]){
+  check("I506 scalar square root",2/Math.PI*simp(v=>a/(a*(1-v)**2+v*v),0,1),Math.sqrt(a));
+  check("I507 scalar geometric mean",2/Math.PI*simp(v=>a*b/(b*(1-v)**2+a*v*v),0,1),Math.sqrt(a*b));
+ }
+ // Noncommuting 2x2 real symmetric positive matrices; matrix log derivative via central difference.
+ const A=[2,.3,.3,1],H=[.4,-.2,-.2,.5];
+ const mul=(a,b)=>[a[0]*b[0]+a[1]*b[2],a[0]*b[1]+a[1]*b[3],a[2]*b[0]+a[3]*b[2],a[2]*b[1]+a[3]*b[3]];
+ const inv=a=>{const d=a[0]*a[3]-a[1]*a[2];return[a[3]/d,-a[1]/d,-a[2]/d,a[0]/d]};
+ function logm(a){const m=(a[0]+a[3])/2,r=Math.hypot((a[0]-a[3])/2,a[1]),p=(Math.log(m+r)+Math.log(m-r))/2,q=r===0?1/m:(Math.log(m+r)-Math.log(m-r))/(2*r);return[p+q*(a[0]-m),q*a[1],q*a[2],p+q*(a[3]-m)]}
+ const h=1e-5,lp=logm(A.map((v,i)=>v+h*H[i])),lm=logm(A.map((v,i)=>v-h*H[i]));
+ for(let i=0;i<4;i++)check("I504 noncommuting derivative",simp(v=>{const R=inv(A.map((x,j)=>(1-v)*x+(j===0||j===3?v:0)));return mul(mul(R,H),R)[i]},0,1),(lp[i]-lm[i])/(2*h),1e-8);
+ // Numerical method of steps with trapezoid on the delay ODE; finite interval only.
+ const N=65536,L=10,rho=new Float64Array(N*L+1);rho.fill(1,0,N+1);
+ for(let i=N+1;i<rho.length;i++)rho[i]=rho[i-1]-.5*(rho[i-1-N]/(i-1)+rho[i-N]/i);
+ const eGamma=Math.exp(.5772156649015328606);
+ function moment(s,k){let y=0;for(let i=0;i<rho.length;i++){let u=i/N;y+=(i===0||i===rho.length-1?.5:1)*Math.exp(-s*u)*u**k*rho[i]}return y/N}
+ for(const s of [0,.25,.5,1,2])check("I508 delay equation transform",moment(s,0),eGamma*Math.exp(simp(t=>t===0?-1:Math.expm1(-t)/t,0,s)),2e-8);
+ check("I509 first moment",moment(0,1)/eGamma,1,2e-8);
+ check("I509 second moment",moment(0,2)/eGamma,1.5,2e-8);
+ return {cases,maxerr,groups};
+}
+console.log(JSON.stringify({simplexMatrixDickmanAudit:auditSimplexMatrixDickman()},null,2));
