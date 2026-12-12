@@ -118,6 +118,12 @@ COMPETITION = {
     'ZM051':'倒数平方根凸性构造，局部二阶展开反推三阶微分条件并确定等号',
     'ZM060':'构造消除未知二阶初值的权函数，积分锐估计及全部等号函数',
     'PD098':'构造负均值连续周期强迫，利用局部反正切长度屏障排除任何有限解',
+    'JS009':'积分夹逼锁定隐式根尺度，中点求积高阶余项经中值定理反演',
+    'JS013':'先定位极点距离主尺度，再以余切展开求高阶根偏移',
+    'JS065':'逐周期双矩消去，二阶泰勒余项的一致估计与黎曼和极限',
+    'JS070':'截断分部积分消除对数奇性，刻画算子值域及连续逆映射',
+    'JS087':'串联非线性平衡的隐式分配、能量公式与非整数阶渐近修正',
+    'JS090':'指数变换线性化并以正值区间刻画全部最大解与退化边界',
 }
 
 def normalize(s):
@@ -171,7 +177,7 @@ def main():
         score=len(a&b)/max(1,len(a|b))
         if score>=0.55:candidates.append((score,i,j))
     candidates.sort(key=lambda r:(-r[0],r[1],r[2]))
-    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-27.tsv'
+    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-28.tsv'
     if args.check: assert qpath.read_text(encoding='utf-8')==near,'候选清单过期'
     else:qpath.write_text(near,encoding='utf-8')
     print('500/500 个主考点标签互异；规范化题干完全重复 0 组；待语义复核候选',len(candidates),'组')
