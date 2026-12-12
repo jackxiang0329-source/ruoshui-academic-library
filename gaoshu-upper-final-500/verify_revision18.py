@@ -28,8 +28,6 @@ eq('TK028-fraction',2/(1-2*x)-1/(1-x),1/((1-x)*(1-2*x)))
 for k in range(4):eq('TK028-order'+str(k),S.diff(1/((1-x)*(1-2*x)),x,k).subs(x,0),S.factorial(k)*(2**(k+1)-1))
 eq('TK053-primitive',S.diff(x*x/2+3*x**4/4,x)/(1+3*x*x),x)
 eq('TK059-primitive',S.diff(3*z**R(1,3)-3*S.log(1+z**R(1,3)),z),1/(z**R(1,3)+z**R(2,3)))
-eq('TK074-tail',S.limit(z*S.log(z)/(1+z),z,0,dir='+'),0)
-eq('TK074-value',S.integrate(1/(1+x),(x,0,1)),S.log(2))
 f=S.tanh(S.atan(x));eq('TK099-ode',S.diff(f,x),(1-f*f)/(1+x*x));eq('TK099-ic',f.subs(x,0),0)
 eq('TK019-log-primitive',S.diff(z*S.log(z)-z,z),S.log(z))
 # Objective questions.

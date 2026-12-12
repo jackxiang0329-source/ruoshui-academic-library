@@ -30,7 +30,6 @@ for order,value in [(1,0),(2,0),(3,6)]:
 f=(-x+S.sqrt(12-3*x*x))/2
 for order,value in [(1,-1),(2,-S.Rational(2,3)),(3,-S.Rational(2,3))]:
     eq('JS019-order'+str(order),S.diff(f,x,order).subs(x,1),value)
-eq('JS021', S.diff(S.log(1+S.sqrt(1+x*x)),x),x/(S.sqrt(1+x*x)*(1+S.sqrt(1+x*x))))
 eq('JS024-first',S.limit(1+t**S.Rational(4,3),t,0),1)
 eq('JS024-second',S.limit(S.Rational(7,3)*t**S.Rational(1,3),t,0),0)
 eq('JS024-second-form',S.diff(t+t**S.Rational(7,3),t,2),S.Rational(28,9)*t**S.Rational(1,3))
@@ -71,8 +70,6 @@ primitive('JS054',3*x/8+S.sin(2*x)/4+S.sin(4*x)/32,S.cos(x)**4)
 u=1+t
 primitive('JS055',S.sqrt(u*u-1)/u,1/(u*u*S.sqrt(u*u-1)),t)
 primitive('JS057',2*S.sqrt(t)-2*S.log(1+S.sqrt(t)),1/(1+S.sqrt(t)),t)
-primitive('JS058',S.Rational(2,3)*(1+S.exp(x))**S.Rational(3,2),S.exp(x)*S.sqrt(1+S.exp(x)))
-primitive('JS059',x*x/2-S.log(1+x*x)/2,x**3/(1+x*x))
 primitive('JS060',((x*x+1)*S.atan(x)-x)/2,x*S.atan(x))
 primitive('JS061',-S.cos(x)/(1+S.sin(x)),1/(1+S.sin(x)))
 # u>1 与 0<u<1 两个连通区间分别参数化，核验原函数。
@@ -88,7 +85,6 @@ eq('JS064-split',H.subs(t,1)-2*H.subs(t,S.exp(-a14)),a14-1+2*S.exp(-a14))
 eq('JS064-critical',S.diff(a14-1+2*S.exp(-a14),a14).subs(a14,S.log(2)),0)
 eq('JS064-minimum',(a14-1+2*S.exp(-a14)).subs(a14,S.log(2)),S.log(2))
 eq('JS065',2*S.integrate(x*x/(1+x*x),(x,0,2)),4-2*S.atan(2))
-eq('JS066',S.integrate(x*S.log(1+x),(x,0,1)),S.Rational(1,4))
 eq('JS069',S.pi*S.integrate(1/(3+2*t*t),(t,0,S.oo)),S.pi**2/(2*S.sqrt(6)))
 F=x*x+x**6/3-x-x**3/3
 eq('JS070-first',S.diff(F,x).subs(x,2),63)
@@ -166,8 +162,6 @@ eq('JS008-main',S.limit(-n*(n+1)*(2*n+1)/(12*n**3),n,S.oo),-S.Rational(1,6))
 eq('JS008-remainder-bound',S.limit(1/(3*n),n,S.oo),0)
 eq('JS009-left',S.limit((S.exp(2*x)-1)/x,x,0,dir='-'),2)
 eq('JS009-right',S.limit((1-S.cos(b*x))/x**2,x,0,dir='+'),b*b/2)
-eq('JS010-removable',S.limit((x*x-4)/((x-2)*(x+1)),x,2),S.Rational(4,3))
-eq('JS010-pole-residue',S.limit((x+1)*(x*x-4)/((x-2)*(x+1)),x,-1),1)
 eq('JS013-left',S.limit(S.sqrt(x*x+x**4)/x,x,0,dir='-'),-1)
 eq('JS013-right',S.limit(S.sqrt(x*x+x**4)/x,x,0,dir='+'),1)
 eq('JS014-factor',t*t-2*t-3,(t-3)*(t+1))
@@ -263,6 +257,28 @@ a18,b18=S.symbols('a18 b18',positive=True)
 eq('JS068-tangent-integral',2*S.integrate(1/(a18*a18+b18*b18*t*t),(t,0,S.oo)),S.pi/(a18*b18))
 eq('JS068-diagonal',S.integrate(S.log(a18*a18),(x,0,S.pi/2)),S.pi*S.log(a18))
 
+# 第十九轮计算题改写后的独立关键式核验。
+R19=S.Rational
+th19=S.pi/2-S.atan(x); rr19=S.sqrt(1+x*x)
+# 由 sin(theta)=1/r, cos(theta)=x/r 用加法公式消去多倍角。
+s19,c19=1/rr19,x/rr19
+for k19 in (1,2,3,4,5):
+    eq('JS021-order-'+str(k19),S.diff(S.atan(x),x,k19),(-1)**(k19-1)*S.factorial(k19-1)*rr19**(-k19)*s19)
+    s19,c19=(s19*x+c19)/rr19,(c19*x-s19)/rr19
+eq('JS010-half-angle',(1-S.cos(2*x))/S.sin(2*x),S.tan(x))
+eq('JS010-subsequence-positive',S.tan(S.pi*(2+R19(1,4))),1)
+eq('JS010-subsequence-negative',S.tan(S.pi*(2-R19(1,4))),-1)
+z19=(t*t-t**(-2))/2
+primitive('JS058-transform',t-1/(3*t**3),S.diff(z19,t)/t,t)
+# t>0 时 t^2-z=(t^2+t^(-2))/2>0，核验平方即可。
+eq('JS058-inverse-square',(t*t-z19)**2,z19*z19+1)
+u19=x/S.sqrt(1+x*x)
+eq('JS059-transform',S.diff(u19,x)/(2*u19*u19-1),1/((x*x-1)*S.sqrt(1+x*x)))
+# 对数绝对值在各连通区间上的导数相同；用两个分式导数检验。
+eq('JS059-primitive',S.diff(u19,x)/(2*S.sqrt(2))*(S.sqrt(2)/(S.sqrt(2)*u19-1)-S.sqrt(2)/(S.sqrt(2)*u19+1)),1/((x*x-1)*S.sqrt(1+x*x)))
+eq('JS066-symmetric-integrand',S.sin(x)*S.cos(x)/(S.sin(x)+S.cos(x))**2,(1-1/(S.sin(x)+S.cos(x))**2)/2)
+eq('JS066-tangent-integral',S.integrate(1/(1+t)**2,(t,0,S.oo)),1)
+eq('JS066-value',S.pi/4*(S.pi/4-R19(1,2)),S.pi*(S.pi-2)/16)
 covered={k.split('-')[0] for k in checks}
 print(f'计算题专项检查：{sum(checks.values())}/{len(checks)}；覆盖 {len(covered)} 个题号')
 if not all(checks.values()):

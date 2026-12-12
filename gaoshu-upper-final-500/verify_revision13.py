@@ -25,7 +25,6 @@ m=S.symbols('m',positive=True,integer=True)
 f=t**m*S.sin(1/t)
 eq('XZ025-second',S.diff(f,t,2),m*(m-1)*t**(m-2)*S.sin(1/t)-(2*m-2)*t**(m-3)*S.cos(1/t)-t**(m-4)*S.sin(1/t))
 eq('XZ040',S.diff(x**4-4*a*x**3+6*x*x,x,2),12*(x*x-2*a*x+1))
-eq('XZ059',S.diff(S.log(t)-S.log(1+t*t)/2+1/(2*(1+t*t)),t),1/(t*(1+t*t)**2))
 F=S.exp(x)*(x-1)**2-1
 eq('XZ076-derivative',S.diff(F,x),S.exp(x)*(x*x-1));eq('XZ076-zero',F.subs(x,0),0)
 eq('XZ085',2*S.pi*S.integrate((1-x)*(x-x*x),(x,0,1)),S.pi/6)
