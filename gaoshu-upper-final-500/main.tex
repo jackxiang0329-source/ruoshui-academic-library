@@ -1,70 +1,93 @@
 % !TeX program = xelatex
+% 正式版本使用上游 ElegantBook；兼容入口只用于本地版式检查。
 \ifdefined\GaoshuCompat
   \documentclass[UTF8,11pt,oneside,openany]{ctexbook}
 \else
-  \documentclass[lang=cn,11pt,oneside]{elegantbook}
+  \documentclass[lang=cn,color=blue,mode=fancy,11pt,oneside,openany]{elegantbook}
 \fi
-\usepackage{amsmath,amssymb,geometry,xcolor,enumitem,fancyhdr,booktabs,draftwatermark,needspace}
+\usepackage{amsmath,amssymb,geometry,xcolor,enumitem,fancyhdr,booktabs,draftwatermark,needspace,tabularx,tikz,titlesec}
 \usepackage{hyperref}
-\geometry{a4paper,top=25mm,bottom=25mm,left=24mm,right=24mm}
-\definecolor{ink}{HTML}{244D5B}
-\definecolor{muted}{HTML}{57666A}
-\hypersetup{hidelinks,pdftitle={高等数学（上）期末考试精选500题},pdfauthor={三千弱水杂谈}}
-\SetWatermarkText{三千弱水杂谈}
-\SetWatermarkScale{0.48}
-\SetWatermarkAngle{35}
-\SetWatermarkLightness{0.96}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
+\geometry{a4paper,top=27mm,bottom=26mm,left=27mm,right=25mm,headsep=6mm,footskip=12mm}
+\definecolor{ink}{HTML}{173B4B}
+\definecolor{muted}{HTML}{53676E}
+\definecolor{gold}{HTML}{C4A46A}
+\definecolor{paper}{HTML}{F7F4ED}
+\definecolor{linecolor}{HTML}{D6DFDF}
+\ifdefined\GaoshuCompat\else
+  \colorlet{structurecolor}{ink}\colorlet{main}{ink}\colorlet{second}{gold}
+\fi
+\hypersetup{hidelinks,pdftitle={高等数学（上）期末考试精选500题},pdfauthor={三千弱水杂谈},pdfdisplaydoctitle=true}
+\setCJKmainfont[BoldFont={Noto Sans CJK SC},ItalicFont={AR PL KaitiM GB}]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{2\ccwd}
+\setlength{\parskip}{2.5pt plus 1pt}
+\linespread{1.27}
 \setlength{\headheight}{16pt}
 \setcounter{tocdepth}{1}
 \raggedbottom
 \allowdisplaybreaks[2]
+\AtBeginDocument{\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}\setlength{\abovedisplayshortskip}{5pt plus 2pt}\setlength{\belowdisplayshortskip}{6pt plus 2pt}}
+\SetWatermarkText{}
+\SetWatermarkScale{0.27}
+\SetWatermarkAngle{35}
+\SetWatermarkLightness{0.98}
+\titleformat{\chapter}[display]{\normalfont\sffamily\bfseries\color{ink}}{\large 第\chinese{chapter}章}{6pt}{\Huge} [\vspace{7pt}{\color{gold}\titlerule[1pt]}]
+\titleformat{name=\chapter,numberless}[display]{\normalfont\sffamily\bfseries\color{ink}}{}{0pt}{\Huge}[\vspace{7pt}{\color{gold}\titlerule[1pt]}]
+\titlespacing*{\chapter}{0pt}{5pt}{22pt}
+\titleformat{\section}{\normalfont\sffamily\large\bfseries\color{ink}}{\thesection}{0.75em}{}[\vspace{2pt}{\color{linecolor}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{20pt plus 2pt}{8pt}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{ink} 高等数学（上）期末考试精选500题}
-\fancyhead[R]{\small\color{muted}\nouppercase{\rightmark}}
+\fancyhead[L]{\small\color{muted} 高等数学（上）· 期末考试精选500题}
+\fancyhead[R]{\small\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{muted}\thepage}
 \renewcommand{\chaptermark}[1]{\markboth{#1}{}}
-\renewcommand{\sectionmark}[1]{\markright{#1}}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\newcommand{\blank}{\ensuremath{\underline{\hspace{3.1em}}}}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\color{muted}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\providecommand{\blank}{}\renewcommand{\blank}{\ensuremath{\underline{\hspace{3.3em}}}}
 \newcommand{\QuestionID}[1]{\hypertarget{q:#1}{}\hyperlink{a:#1}{\textbf{\color{ink}#1}}}
 \newcommand{\AnswerID}[2]{\hypertarget{a:#1}{}\hyperlink{q:#1}{\textbf{\color{ink}#2}}}
 \newcommand{\IndexID}[1]{\hyperlink{q:#1}{#1}}
-\newcommand{\qitem}[2]{\par\Needspace{3\baselineskip}\noindent\hangindent=4.7em\hangafter=1\makebox[4.7em][l]{\QuestionID{TK#1}}#2\par\medskip}
-\newcommand{\aitem}[5]{\par\Needspace{4\baselineskip}\noindent\AnswerID{TK#1}{TK#1}\quad{\small\color{muted}#2\enspace·\enspace#3}\par\nopagebreak[4]\noindent\textbf{答案：}#4\par\nopagebreak[3]\noindent\textbf{解析：}#5\par\medskip}
+\newcommand{\AnswerMeta}[2]{{\small\color{muted}\sffamily #1\enspace·\enspace#2}}
+\newcommand{\AnswerHeading}[4]{\par\Needspace{5\baselineskip}\smallskip\noindent\AnswerID{#1}{#1}\enspace{\color{ink}\textbf{#2}}\hfill\AnswerMeta{#3}{#4}\par\nopagebreak[4]}
+\newcommand{\SolutionLead}{\noindent\textbf{\color{ink}解\quad} \ignorespaces}
+\newcommand{\qitem}[2]{\par\Needspace{3\baselineskip}\noindent\hangindent=4.25em\hangafter=1\makebox[4.25em][l]{\QuestionID{TK#1}}#2\par\medskip}
+\newcommand{\aitem}[5]{\AnswerHeading{TK#1}{}{#2}{#3}\noindent\textbf{\color{ink}答案\quad}#4\par\nopagebreak[3]\SolutionLead#5\par\medskip}
+\newsavebox{\choicebox}
+\newif\ifwidechoice
+\newcommand{\MeasureOption}[1]{\sbox{\choicebox}{#1}\ifdim\wd\choicebox>0.40\linewidth\widechoicetrue\fi}
+\newcommand{\OptionLine}[2]{\par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textbf{#1.}}#2\par}
+\newcommand{\ChoiceOptions}[4]{\par\smallskip\begingroup\widechoicefalse\MeasureOption{#1}\MeasureOption{#2}\MeasureOption{#3}\MeasureOption{#4}\ifwidechoice
+  \OptionLine{A}{#1}\OptionLine{B}{#2}\OptionLine{C}{#3}\OptionLine{D}{#4}
+\else
+  \noindent\begin{tabularx}{\linewidth}{@{}lX@{\hspace{1em}}lX@{}}\textbf{A.}& #1 &\textbf{B.}& #2\\[3pt]\textbf{C.}& #3 &\textbf{D.}& #4\end{tabularx}\par
+\fi\endgroup\smallskip}
+\newcommand{\ChapterGuide}[1]{\par\noindent\begin{minipage}{\linewidth}\color{muted}\small\textbf{\color{ink}复习要点}\quad #1\end{minipage}\par\medskip}
 \title{高等数学（上）期末考试精选500题}
 \author{三千弱水杂谈}
 \begin{document}
 \frontmatter
-\begin{titlepage}
-\thispagestyle{empty}
-\vspace*{35mm}
-{\color{ink}\rule{\textwidth}{1.4pt}\par}
-\vspace{12mm}
-{\Huge\bfseries 高等数学（上）\par}
-\vspace{5mm}
-{\Huge\bfseries 期末考试精选500题\par}
-\vspace{12mm}
-{\Large 普通本科理工科\par}
-\vfill
-{\large\color{muted} 三千弱水杂谈\par}
-\vspace{3mm}
-{\color{ink}\rule{\textwidth}{0.7pt}\par}
-\end{titlepage}
+\input{cover.tex}
+\SetWatermarkText{三千弱水杂谈}
 \chapter*{前言}
 \addcontentsline{toc}{chapter}{前言}
-高等数学是理工科本科阶段学习自然科学、工程技术及后续专业课程的重要基础。本书以高等数学上册的一元微积分与常微分方程为范围，围绕函数与极限、导数与微分、微分中值定理与导数的应用、不定积分、定积分、定积分的应用及微分方程七个模块组织练习。试题按照填空、单项选择、判断、计算和证明五种题型编排，每类各一百道，共五百道。
+高等数学的期末复习不应止于记忆公式和重复计算，更重要的是在变化的条件中识别方法、判断定理能否适用，并将计算结论与函数性质联系起来。本书面向普通本科理工科学生，以一元微积分和常微分方程为范围，精选五百道试题，兼顾基本方法、综合训练和难题突破。
 
-本书强调概念辨析、计算方法与推理论证的相互联系。客观题用于检查基本概念、公式与定理条件；计算题重在选择适当的方法并写出关键步骤；证明题侧重辅助函数、连续性、中值定理和积分性质的应用。建议读者先独立完成试题，再阅读对应解析，归纳错误原因，并结合本校实际教学范围有针对性地练习。
+全书依照高等数学上册的教学顺序分为七章：函数与极限、导数与微分、微分中值定理与导数的应用、不定积分、定积分、定积分的应用、微分方程。每章按填空、单项选择、判断、计算、证明五类题型组织；全书每类一百道。试题篇与解答篇分开，解答按相同的章节和题型次序排列，便于独立练习与集中查阅。
 
-全书将试题与参考答案解析分篇编排，采用统一题号便于查找。阅读电子版时，可点击试题题号跳转至对应解析，点击解析题号返回原题；知识点索引中的题号亦可直接定位试题。未特别说明时，变量与函数值均取实数，反三角函数取主值，不定积分在定义域的任一连通区间内讨论，积分常数为任意实常数。难度等级为编者对解题步骤与知识综合程度的估计，不代表实测得分率。不同高校的课程进度与考试范围可能有所不同，请以任课教师公布的教学要求为准。
+阅读时，建议先辨认题目的关键条件，再选择恰当的解题方法。客观题不只核对结果，也应理解选项与命题成立的依据；计算题应完整写出变量代换、积分限及参数范围；证明题要说明定理的前提和推理过程。解答中的难度标识为编者估计，供复习取舍，不代表学生实测得分率。
+
+未特别说明时，变量和函数值均取实数，区间端点满足 $a<b$，反三角函数取主值，不定积分在被积函数定义域的任一连通区间内讨论，积分常数均可取任意实数。选择题仅有一个正确选项；判断题需辨明命题正误，并宜给出理由或反例。不同学校的教学要求可能略有差异，请以实际教学范围为准。
+
+电子版可点击题号在试题与解答之间双向跳转，亦可从书末索引定位相应试题。
 \tableofcontents
 \mainmatter
 \part{试题篇}
 \input{generated/questions.tex}
-\part{答案解析篇}
+\part{解答篇}
+\setcounter{chapter}{0}
+\renewcommand{\theHchapter}{answer.\arabic{chapter}}
 \input{generated/answers.tex}
 \backmatter
 \input{generated/index.tex}

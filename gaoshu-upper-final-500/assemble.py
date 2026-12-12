@@ -103,6 +103,21 @@ def assemble():
                 r"(\\par\\medskip\\par\\Needspace\{3\\baselineskip\}\\noindent)(\\QuestionID\{XZ\d{3}\}[\s\S]*?\\end\{enumerate\})",
                 lambda m: r"\par\medskip\noindent\begin{minipage}{\linewidth}" + "\n" + m[2] + "\n" + r"\end{minipage}\par", q)
             require(nblocks == 100, "选择题整题分页保护数量异常")
+        if prefix == "XZ":
+            def compact(m):
+                opts = re.findall(r"(?m)^\\item (.+)$", m[0])
+                require(len(opts) == 4, "选择题选项转换异常")
+                return r"\ChoiceOptions" + "".join("{" + opt + "}" for opt in opts)
+            q, nopts = re.subn(r"\\begin\{enumerate\}[^\n]*\n[\s\S]*?\\end\{enumerate\}", compact, q)
+            require(nopts == 100, "选择题紧凑选项数异常")
+        if prefix != "TK":
+            def heading(m):
+                id, label, level, tag = m.groups()
+                key = label.split("：",1)[1] if "：" in label else ""
+                answer = "答案：" + key if key else ""
+                return r"\AnswerHeading{" + id + "}{" + answer + "}{" + level + "}{" + tag + "}\n" + r"\SolutionLead "
+            a, nh = re.subn(r"\\par\\Needspace\{4\\baselineskip\}\\noindent\\AnswerID\{([^{}]+)\}\{([^{}]+)\}\\quad (基础|中等综合|较难综合|压轴)\\quad\\textit\{([^{}]+)\}\\par\\nopagebreak\[3\]\n", heading, a)
+            require(nh == 100, "解析标题样式转换数异常")
         check_braces(q, filename + " 派生试题")
         check_braces(a, filename + " 派生解析")
         questions.append(q.rstrip())
@@ -119,6 +134,36 @@ def assemble():
         lines.append(r"\section*{" + chapter + "}")
         for tag, ids in tags.items():
             lines.append(r"\noindent\textbf{" + tag + "}\\quad " + "、".join(r"\IndexID{" + num + "}" for num in ids) + r"\par")
+    titles = list(index)
+    kind_names = ["填空题", "单项选择题", "判断题", "计算题", "证明题"]
+    guides = [
+        "极限运算、等价无穷小、数列收敛、连续性与间断点；注意参数和单侧极限。",
+        "导数定义、复合及隐函数求导、高阶导数与微分；注意定义域与局部可导条件。",
+        "中值定理、泰勒公式、单调性与极值、凹凸性及渐近线；重视定理条件和等号。",
+        "凑微分、换元、分部积分、部分分式及三角积分；注意连通区间上的积分常数。",
+        "牛顿—莱布尼茨公式、变限积分、对称性、积分估计与反常积分；截断后取极限。",
+        "平面面积、旋转体体积、弧长与变力做功；先画出关系、明确积分限与微元。",
+        "分离变量、线性方程、常系数方程与初值条件；核对常值解、解区间及积分常数。",
+    ]
+    def by_module(streams, is_question):
+        modules = []
+        for stream in streams:
+            parts = re.split(r"(?m)^\\section\{([^{}\n]+)\}", stream)
+            require(parts[1::2] == titles, "模块顺序异常")
+            modules.append(parts[2::2])
+        out = []
+        for i, title in enumerate(titles):
+            out.append(r"\chapter{" + title + "}")
+            if is_question:
+                out.append(r"\ChapterGuide{" + guides[i] + "}")
+            for j, kind in enumerate(kind_names):
+                out.append(r"\section{" + kind + "（" + str(SPECS[j][2][i]) + "题）}")
+                out.append(modules[j][i].strip())
+        result = "\n\n".join(out) + "\n"
+        check_braces(result, "模块化正文")
+        return result
+    questions = [by_module(questions, True).rstrip()]
+    answers = [by_module(answers, False).rstrip()]
     return {"questions.tex": "\n\n".join(questions) + "\n",
             "answers.tex": "\n\n".join(answers) + "\n",
             "index.tex": "\n".join(lines) + "\n"}, report, dict(levels)

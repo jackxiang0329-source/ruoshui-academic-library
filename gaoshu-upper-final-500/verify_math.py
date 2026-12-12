@@ -43,7 +43,7 @@ G = x**3/3-3*x*x/2+2*x
 eq("JS073", 2*G.subs(x,1)-2*G.subs(x,2)+G.subs(x,3), S.Rational(11,6))
 eq("JS082", S.pi*S.integrate(4*x*x-x**4,(x,0,2)), 64*S.pi/15)
 eq("JS083", 2*S.pi*S.integrate(x*(2*x-x*x),(x,0,2)), 8*S.pi/3)
-eq("JS085", S.diff(S.log(1/S.cos(x)+S.tan(x)),x), 1/S.cos(x))
+eq("JS085", S.diff((4+9*x*x)**S.Rational(3,2)/27,x), x*S.sqrt(4+9*x*x))
 eq("JS088", 2450*S.pi*S.integrate(x*x*(4-x),(x,0,4)), 156800*S.pi/3)
 z = x*S.sqrt(4+2*S.log(x))
 eq("JS091-ode", S.diff(z,x), z/x+x/z)
