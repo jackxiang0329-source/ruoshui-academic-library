@@ -2017,3 +2017,41 @@ function auditLatticePotential(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({latticePotentialAudit:auditLatticePotential()},null,2));
+
+function auditBeukersIntegrals(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b,tol=1e-9){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ const z2=Math.PI**2/6,z3=1.2020569031595942854,alpha=(Math.sqrt(5)-1)/2,beta=Math.SQRT2-1;
+ const comb=(n,k)=>{let a=1;for(let j=1;j<=k;j++)a=a*(n-j+1)/j;return a};
+ const p=(n,k)=>Math.round((-1)**k*comb(n,k)*comb(n+k,k));
+ const H=(k,r)=>{let s=0;for(let i=1;i<=k;i++)s+=i**(-r);return s};
+ function moment(k,l,r){return k===l?(r===1?z2-H(k,2):2*(z3-H(k,3))):(H(l,r)-H(k,r))/(l-k)}
+ // Stable endpoint distances in tanh-sinh quadrature.
+ function nodes(h){let a=[];for(let k=-Math.ceil(4/h);k<=Math.ceil(4/h);k++){let u=k*h,v=Math.PI*Math.sinh(u),w=Math.exp(-Math.abs(v)),x=v<0?w/(1+w):1/(1+w),y=v<0?1/(1+w):w/(1+w);a.push([x,y,h*Math.PI*Math.cosh(u)*x*y])}return a}
+ function direct(n,h){let U=0,V=0;const a=nodes(h);for(const [x,X,wx] of a)for(const [y,Y,wy] of a){let q=x*y,d=X+x*Y,g=q*X*Y;U+=wx*wy*(g/d)**n/d;for(const [z,Z,wz] of a){let D=Z+q*z;V+=wx*wy*wz*(g*z*Z/D)**n/D}}return [U,V]}
+ for(let n=0;n<=3;n++){
+  let U=0,V=0,B=0,A=0;for(let k=0;k<=n;k++){B+=p(n,k)*(-1)**k*comb(n,k);A+=p(n,k)**2;for(let l=0;l<=n;l++){U+=(-1)**n*p(n,k)*(-1)**l*comb(n,l)*moment(k,l,1);V+=p(n,k)*p(n,l)*moment(k,l,2)}}
+  let [u,v]=direct(n,.1),[u2,v2]=direct(n,.075);
+  ck("I749 direct double vs linear form",u,U);ck("I750 direct triple vs linear form",v,V);
+  ck("I749 quadrature refinement",u,u2);ck("I750 quadrature refinement",v,v2);
+  ck("I751 Apery zeta2 coefficients",B,[1,3,19,147][n]);ck("I751 Apery zeta3 coefficients",A,[1,5,73,1445][n]);
+  if(!(u>0&&v>0))throw Error("positive integral");
+  ck("I752 double exponential bound",Math.max(0,u-z2*alpha**(5*n)),0);ck("I752 triple exponential bound",Math.max(0,v-2*z3*beta**(4*n)),0)
+ }
+ // Exact arithmetic for scaled off-diagonal rational moments.
+ const gcd=(a,b)=>b===0n?a:gcd(b,a%b);
+ let d=1n;for(let n=1;n<=20;n++){let nn=BigInt(n);d=d/gcd(d,nn)*nn;
+  for(let k=0;k<=n;k++)for(let l=k+1;l<=n;l++)for(const r of [1,2]){let sum=0n;for(let j=k+1;j<=l;j++)sum+=(d/BigInt(j))**BigInt(r);let den=BigInt(l-k);
+   if((d*sum)%den!==0n)throw Error("nonintegral scaled moment");ck("I751 exact off-diagonal divisibility",Number((d*sum)%den),0)
+  }
+ }
+ for(const x of [.1,.3,.5,.7,.9])for(const y of [.12,.32,.52,.72,.92]){
+  let g=x*(1-x)*y*(1-y);
+  ck("I752 double kernel bound",Math.max(0,g/(1-x*y)-alpha**5),0);
+  for(const z of [.1,.3,.5,.7,.9])ck("I752 triple kernel bound",Math.max(0,g*z*(1-z)/(1-(1-x*y)*z)-beta**4),0)
+ }
+ ck("I752 sharp double maximum",alpha**2*(1-alpha)/(1+alpha),alpha**5);
+ ck("I752 sharp triple maximum",(beta*(1-beta)/(1+beta))**2,beta**4);
+ if(!(Math.exp(2)*alpha**5<1&&Math.exp(3)*beta**4<1))throw Error("arithmetic decay");
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({beukersIntegralAudit:auditBeukersIntegrals()},null,2));
