@@ -2121,3 +2121,26 @@ function auditRobinHalfLine(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({robinHalfLineAudit:auditRobinHalfLine()},null,2));
+
+function auditRingFourier(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b,tol=1e-9){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f,l,h,N=96){let d=(h-l)/N/2,sum=0;for(let i=0;i<N;i++){let c=l+(2*i+1)*d;for(let j=0;j<4;j++)sum+=d*W[j]*(f(c-d*X[j])+f(c+d*X[j]))}return sum}
+ function G(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.PI/(Math.sin(Math.PI*z)*G(1-z));z-=1;let a=.9999999999998099;for(let i=0;i<c.length;i++)a+=c[i]/(z+i+1);let t=z+7.5;return Math.sqrt(2*Math.PI)*t**(z+.5)*Math.exp(-t)*a}
+ function angular(s,n,q){return quad(x=>Math.cos(n*x)/((1-q)**2+4*q*Math.sin(x/2)**2)**s,0,Math.PI,192)/Math.PI}
+ function series(s,n,q){let t=q**n;for(let i=0;i<n;i++)t*=(s+i)/(i+1);let a=t;for(let j=0;j<10000;j++){t*=q*q*(s+n+j)*(s+j)/((n+j+1)*(j+1));a+=t;if(j>10&&t<1e-17*Math.max(1,a))return a}throw Error("series truncation")}
+ function beta(s,n,q){return q**n*Math.sin(Math.PI*s)/Math.PI*quad(v=>{let d=v>0?v+Math.log1p(Math.exp(-v)):Math.log1p(Math.exp(v)),logt=v-d,logy=-d;let x=Math.exp(logt),y=Math.exp(logy);return Math.exp((n+s)*logt+(1-s)*logy-s*Math.log(y+(1-q*q)*x))},-360,360,2880)}
+ for(const s of [.25,.5,.75,1,1.5,2])for(const q of [.1,.4,.75,.9])for(let n=0;n<=8;n++){let a=angular(s,n,q),b=series(s,n,q);ck("I761 direct angular vs series",a,b);if(s<1)ck("I762 beta mixture",beta(s,n,q),b);if(s===1)ck("I761 Poisson special case",a,q**n/(1-q*q))}
+ for(const s of [.2,.5,.8])for(const q of [.2,.5,.8,.95])for(let n=0;n<=8;n++){let a=series(s,n,q),b=series(s,n+1,q),c=series(s,n+2,q);if(!(b>0&&b/a<q&&c/b>b/a))throw Error("strict log convex");ck("I762 ratio upper bound",Math.max(0,b/a-q),0)}
+ for(const s of [.1,.25,.4])for(let n=0;n<=8;n++){let a=beta(s,n,1),b=G(1-2*s)*G(n+s)/(G(s)*G(1-s)*G(n+1-s));ck("I763 integrable boundary",a,b)}
+ for(let n=0;n<=15;n++){let v=quad(u=>2*Math.sin(n*u)**2/Math.sin(u),0,Math.PI/2)/Math.PI,expected=0;for(let j=1;j<=n;j++)expected+=2/(Math.PI*(2*j-1));ck("I763 critical difference",v,expected)}
+ for(const s of [.75,1,1.5,2,3]){let expected=G(s-.5)/(2*Math.sqrt(Math.PI)*G(s));let v=quad(l=>Math.exp(l-s*Math.log1p(Math.exp(2*l))),-120,120,960)/Math.PI;ck("I763 scaled limiting kernel",v,expected)}
+ function K(k){return quad(t=>1/Math.sqrt(1-k*k*Math.sin(t)**2),0,Math.PI/2,192)}
+ for(const a of [.5,1,2])for(const b of [.3,.8,1.7])for(const z of [.2,.7,2]){
+  let chi=(a*a+b*b+z*z)/(2*a*b),q=1/(chi+Math.sqrt(chi*chi-1)),R=Math.sqrt((a+b)**2+z*z);
+  for(let n=0;n<=4;n++){let v=quad(t=>Math.cos(n*t)/Math.sqrt((a-b)**2+z*z+4*a*b*Math.sin(t/2)**2),0,Math.PI,192)/Math.PI;
+   ck("I764 direct ring potential",v,Math.sqrt(q/(a*b))*series(.5,n,q));if(n===0)ck("I764 elliptic average",v,2*K(2*Math.sqrt(a*b)/R)/(Math.PI*R))}
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({ringFourierAudit:auditRingFourier()},null,2));
