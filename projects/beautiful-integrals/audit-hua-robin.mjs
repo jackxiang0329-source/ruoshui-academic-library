@@ -390,3 +390,46 @@ function auditGreenFractionalBrownian(){
  return {cases,maxerr,groups};
 }
 console.log(JSON.stringify({greenFractionalBrownianAudit:auditGreenFractionalBrownian()},null,2));
+
+function auditSimplexHeatPrimes(){
+ let cases=0,maxerr=0,exact=0;const groups={};
+ function check(g,a,b,tol=1e-9){const e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" ("+e+")");cases++;groups[g]=(groups[g]||0)+1;maxerr=Math.max(maxerr,e)}
+ function eq(g,a,b){if(a!==b)throw Error(g+" exact mismatch "+a+" "+b);cases++;exact++;groups[g]=(groups[g]||0)+1}
+ function simp(f,a,b,n=8192){let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return (b-a)*v/(3*n)}
+ function fact(n){let v=1;for(let i=2;i<=n;i++)v*=i;return v}
+ function det(A){if(!A.length)return 1;return A[0].reduce((v,x,j)=>v+(-1)**j*x*det(A.slice(1).map(r=>r.filter((_,k)=>k!==j))),0)}
+ for(const pts of [[[0,0],[1,0],[0,1]],[[0,0],[2,1],[1,3],[-1,2]],[[1,0],[2,0],[3,0]],[[0,0,0],[1,0,0],[0,2,0],[0,0,3]],[[0,0,0],[1,2,0],[0,1,2],[2,0,1],[1,1,1]]]){
+  const d=pts[0].length,N=pts.length,S=Array.from({length:d},(_,i)=>Array.from({length:d},(_,j)=>N*pts.reduce((v,p)=>v+p[i]*p[j],0)-pts.reduce((v,p)=>v+p[i],0)*pts.reduce((v,p)=>v+p[j],0)));
+  let sum=0;function visit(t){if(t.length===d+1){const A=t.slice(1).map(p=>p.map((x,i)=>x-t[0][i]));sum+=det(A)**2;return}for(const p of pts)visit([...t,p])}visit([]);
+  eq("I541 finite simplex squared",BigInt(sum)*BigInt(N)**BigInt(2*d),BigInt((d+1)*fact(d)*det(S))*BigInt(N)**BigInt(d+1));
+ }
+ function gamma(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.PI/(Math.sin(Math.PI*z)*gamma(1-z));z--;let a=.99999999999980993;for(let j=0;j<c.length;j++)a+=c[j]/(z+j+1);let t=z+c.length-.5;return Math.sqrt(2*Math.PI)*t**(z+.5)*Math.exp(-t)*a}
+ for(let d=1;d<=12;d++){let v=1,w=1;for(let j=1;j<=d;j++){v*=2*gamma((j+2)/2)/gamma(j/2);w*=Math.sqrt(2)*gamma((j+1)/2)/gamma(j/2)}check("I542 squared Gaussian volume",(d+1)*v/fact(d)**2,(d+1)/fact(d));check("I544 telescoping Gaussian determinant",w,2**(d/2)*gamma((d+1)/2)/Math.sqrt(Math.PI))}
+ function cross(a,b,c){return(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])}
+ function area(v){let pts=[[0,0]];for(const x of v)pts=pts.concat(pts.map(p=>[p[0]+x[0],p[1]+x[1]]));pts=[...new Map(pts.map(p=>[p.join(","),p])).values()].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);function half(arr){let h=[];for(const p of arr){while(h.length>1&&cross(h.at(-2),h.at(-1),p)<=0)h.pop();h.push(p)}return h}let h=half(pts).slice(0,-1).concat(half(pts.slice().reverse()).slice(0,-1));return Math.abs(h.reduce((a,p,i)=>a+p[0]*h[(i+1)%h.length][1]-p[1]*h[(i+1)%h.length][0],0))}
+ for(const v of [[[1,0],[0,1]],[[2,1],[-1,3],[1,1]],[[1,0],[2,0],[0,3],[1,-2]],[[2,3],[-1,-1],[3,-2],[0,0]]]){let q=0;for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++)q+=Math.abs(det([v[i],v[j]]));eq("I543 planar hull area",area(v),2*q)}
+ for(const a of [.3,1,2])for(const t of [.4,1,2]){
+  const g=(x,v)=>Math.exp(-x*x/(2*v))/Math.sqrt(2*Math.PI*v),p=(x,v)=>(g(x-a,v)+g(x+a,v))/2,score=x=>(a*Math.tanh(a*x/t)-x)/t,B=a+12*Math.sqrt(t+1);
+  const info=simp(x=>p(x,t)*score(x)**2,-B,B);
+  const ent=v=>simp(x=>{let q=p(x,v);return q===0?0:-q*Math.log(q)},-B,B);
+  const h=1e-4*t;check("I545 entropy derivative",(ent(t+h)-ent(t-h))/(2*h),info/2,2e-8);
+  check("I547 binary posterior variance",simp(x=>p(x,t)*a*a*(1-Math.tanh(a*x/t)**2),-B,B),t-t*t*info);
+ }
+ for(const a of [.4,1])for(const b of [.6,1.5])for(const t of [.5,1.5]){
+  const info=(means,v)=>simp(x=>{let p=0,d=0;for(const m of means){let z=Math.exp(-((x-m)**2)/(2*v))/Math.sqrt(2*Math.PI*v)/means.length;p+=z;d-=z*(x-m)/v}return p===0?0:d*d/p},-20,20);
+  const A=info([-a,a],t),B=info([-b,b],1),C=info([-a-b,-a+b,a-b,a+b],t+1);
+  if(!Number.isFinite(C)||C>A*B/(A+B)+1e-10)throw Error("I546 inequality");cases++;groups["I546 smoothed binary inequality"]=(groups["I546 smoothed binary inequality"]||0)+1;
+ }
+ function gcd(a,b){return b?gcd(b,a%b):a}function mu(n){let v=1;for(let p=2;p*p<=n;p++)if(n%p===0){n/=p;v=-v;if(n%p===0)return 0}return n>1?-v:v}
+ for(let m=1;m<=200;m++){let v=0;for(let k=1;k<=m;k++)if(m%k===0)v+=mu(k);eq("I548 prime power coefficient",v,m===1?1:0)}
+ const primes=[];for(let n=2;n<=200;n++){if(primes.every(p=>n%p!==0))primes.push(n)}
+ for(const s of [1.2,1.5,2,3]){
+  let a=0,b=0,c=0,d=0;for(const p of primes){a+=p**(-s);b+=Math.log(p)*p**(-s)}
+  for(let k=1;k<=80;k++){let L=0,D=0;for(const p of primes){let u=p**(-k*s);L-=Math.log1p(-u);D+=Math.log(p)*u/(1-u)}c+=mu(k)*L/k;d+=mu(k)*D}
+  check("I548 finite Euler product",a,c);check("I549 finite Euler derivative",b,d)
+ }
+ function ram(q,n){let v=0;for(let d=1;d<=q;d++)if(q%d===0&&n%d===0)v+=d*mu(q/d);return v}
+ for(let q=1;q<=20;q++)for(let r=1;r<=20;r++){let L=q*r/gcd(q,r),v=0;for(let n=0;n<L;n++)v+=ram(q,n)*ram(r,n);let phi=0;for(let a=1;a<=q;a++)if(gcd(a,q)===1)phi++;eq("I550 exact Ramanujan orthogonality",v,q===r?L*phi:0)}
+ return {cases,exact,maxerr,groups};
+}
+console.log(JSON.stringify({simplexHeatPrimesAudit:auditSimplexHeatPrimes()},null,2));
