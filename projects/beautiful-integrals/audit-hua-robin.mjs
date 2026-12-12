@@ -280,3 +280,48 @@ function auditDiskGramDistance(){
  return {cases,exact,maxerr,groups};
 }
 console.log(JSON.stringify({diskGramDistanceAudit:auditDiskGramDistance()},null,2));
+
+function auditPfaffianDawson(){
+ let cases=0,maxerr=0,exact=0;const groups={};
+ function check(g,a,b,tol=1e-9){const e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" ("+e+")");cases++;groups[g]=(groups[g]||0)+1;maxerr=Math.max(maxerr,e)}
+ function eq(g,a,b){if(a!==b)throw Error(g+" exact mismatch");cases++;exact++;groups[g]=(groups[g]||0)+1}
+ function simp(f,a,b,n=8192){if(a===b)return 0;let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return (b-a)*v/(3*n)}
+ function pf(A){if(!A.length)return 1n;let z=0n;for(let j=1;j<A.length;j++){let B=A.filter((_,i)=>i!==0&&i!==j).map(r=>r.filter((_,i)=>i!==0&&i!==j));z+=(j%2?1n:-1n)*A[0][j]*pf(B)}return z}
+ function gcd(a,b){return b===0n?a:gcd(b,a%b)}
+ function lcm(a,b){return a/gcd(a,b)*b}
+ for(const n of [2,4,6,8])for(const offset of [1,3,5])for(const step of [1,2,4]){
+  const x=Array.from({length:n},(_,i)=>BigInt(offset+step*i*i+ i)),den=x.reduce((v,a)=>x.reduce((w,b)=>lcm(w,a+b),v),1n);
+  let p=1n,q=1n;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){p*=x[j]-x[i];q*=x[j]+x[i]}
+  eq("I519 exact Schur Pfaffian",pf(x.map(a=>x.map(b=>den*(b-a)/(a+b))))*q,den**BigInt(n/2)*p);
+ }
+ function det(A){if(!A.length)return 1n;let v=0n;for(let j=0;j<A.length;j++)v+=(j%2?-1n:1n)*A[0][j]*det(A.slice(1).map(r=>r.filter((_,i)=>i!==j)));return v}
+ // Discrete counting measure checks of I518, including repeated variable tuples.
+ for(const n of [2,4])for(const k of [n,n+1,n+2]){
+  const f=Array.from({length:n},(_,i)=>Array.from({length:k},(_,j)=>BigInt((j+1)**i+i*j)));
+  const K=Array.from({length:k},(_,i)=>Array.from({length:k},(_,j)=>BigInt((j-i)*(1+i+j))));
+  const M=f.map(a=>f.map(b=>a.reduce((v,x,i)=>v+b.reduce((w,y,j)=>w+x*K[i][j]*y,0n),0n)));
+  let sum=0n;function visit(t){if(t.length===n){sum+=det(f.map(row=>t.map(j=>row[j])))*pf(t.map(i=>t.map(j=>K[i][j])));return}for(let j=0;j<k;j++)visit([...t,j])}visit([]);
+  let fac=1n;for(let j=2;j<=n;j++)fac*=BigInt(j);eq("I518 finite measure identity",sum,fac*pf(M));
+ }
+ function fact(n){let v=1;for(let j=2;j<=n;j++)v*=j;return v}
+ for(let a=1;a<=6;a++){
+  // n=2, radial Beta coordinate integral independently evaluated.
+  const lhs=fact(2*a)*simp(t=>t**(a-1)*(1-t)**(a-1)*(1-2*t)**2,0,1);
+  check("I520 two-variable Bures",lhs,2*fact(a-1)*fact(a)/(2*a+1));
+ }
+ for(const s of [4,5,6,7,8]){
+  let z=0,w=0,integral=0,N=200;for(let n=1;n<=100000;n++){z+=n**(-s);w+=n**(1-s)}
+  for(let n=1;n<=N;n++)integral+=simp(t=>t*t/(n+t)**(s+1),0,1,256);
+  check("I521 truncated interval integral",integral,(2/(s-2)-2*w/(s-1)-z+1)/s)
+ }
+ const D=x=>x*simp(v=>Math.exp(-x*x*(1-v*v)),0,1);
+ for(const x of [.1,.3,1,2,3,5])check("I522 sine representation",D(x),.5*simp(t=>Math.exp(-t*t/4)*Math.sin(x*t),0,16));
+ for(const a of [.5,1,2])for(const b of [.7,1,3])check("I522 frequency Gaussian integral",Math.PI/(8*a*b)*simp(t=>Math.exp(-(1/a**2+1/b**2)*t*t/4),0,30),Math.PI**1.5/(8*Math.hypot(a,b)));
+ // Mellin after the positive v-integral; t=1-v removes the endpoint power.
+ function gamma(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.PI/(Math.sin(Math.PI*z)*gamma(1-z));z--;let a=.99999999999980993;for(let j=0;j<c.length;j++)a+=c[j]/(z+j+1);let t=z+c.length-.5;return Math.sqrt(2*Math.PI)*t**(z+.5)*Math.exp(-t)*a}
+ for(const s of [-.5,0,.5]){const k=8,h=(s+1)/2;const lhs=.5*gamma(h)*simp(t=>{const p=k*(1-h)-1;return k*t**p*(2-t**k)**(-h)},0,1);check("I523 reduced Mellin integral",lhs,.25*gamma(h)*gamma(.5)*gamma(1-h)/gamma(1.5-h))}
+ const ps=[[.2,.3,.5],[.1,.5,.4],[.5,.25,.25],[.05,.15,.8]];
+ for(const p of ps)for(const q of ps){const a=p.reduce((v,x,i)=>v+x*Math.log(x/q[i]),0),b=simp(t=>(1-t)*p.reduce((v,x,i)=>v+(x-q[i])**2/(q[i]+t*(x-q[i])),0),0,1);check("I524 discrete entropy path",a,b)}
+ return {cases,exact,maxerr,groups};
+}
+console.log(JSON.stringify({pfaffianDawsonAudit:auditPfaffianDawson()},null,2));
