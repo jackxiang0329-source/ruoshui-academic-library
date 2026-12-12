@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""计算题专项符号检查；人工编码题目及答案，不能替代完整论证。"""
+import sympy as S
+
+x = S.symbols('x', real=True)
+t = S.symbols('t', positive=True)
+a,b,c,C,D = S.symbols('a b c C D', real=True)
+checks = {}
+
+def eq(key, lhs, rhs):
+    if key in checks:
+        raise ValueError('重复检查标识：'+key)
+    residual = S.simplify(S.trigsimp(lhs-rhs))
+    checks[key] = residual == 0
+    if not checks[key]:
+        print(key, residual)
+
+def primitive(key, F, f, v=x):
+    eq(key, S.diff(F,v), f)
+
+# 极限及导数：选取重点题目的计算结论。
+eq('JS001', S.limit((S.sin(x)-x*S.cos(x))/x**3,x,0), S.Rational(1,3))
+eq('JS002', S.limit((S.log(1+x+x*x)-x)/x**2,x,0), S.Rational(1,2))
+eq('JS003', S.limit((S.sqrt(1+t*t)-1-t*t/2)/t**4,t,0,dir='+'), -S.Rational(1,8))
+eq('JS004', S.limit(S.log(t)/S.log(t+1),t,S.oo), 1)
+eq('JS006', S.limit(2/(S.sqrt(1+1/t)+S.sqrt(1-1/t)),t,S.oo), 1)
+eq('JS011', S.limit((S.log(1+2*x)-2*S.log(1+x))/x**2,x,0), -1)
+eq('JS012', S.limit(((1+x)**(1/x)-S.E)/x,x,0), -S.E/2)
+eq('JS015', S.limit((S.exp(S.sin(x))-1-x)/x**2,x,0), S.Rational(1,2))
+eq('JS016', S.limit((S.sin(x)-S.log(1+x)-x*x/2)/x**3,x,0), -S.Rational(1,2))
+eq('JS018', S.diff((1+x*x)**S.atan(x),x), (1+x*x)**S.atan(x)*(S.log(1+x*x)+2*x*S.atan(x))/(1+x*x))
+f=S.sqrt(25-x*x)
+eq('JS019-first', S.diff(f,x).subs(x,3), -S.Rational(3,4))
+eq('JS019-second', S.diff(f,x,2).subs(x,3), -S.Rational(25,64))
+eq('JS020-first', (S.sin(x)/(1-S.cos(x))).subs(x,S.pi),0)
+eq('JS020-second', (S.diff(S.sin(x)/(1-S.cos(x)),x)/(1-S.cos(x))).subs(x,S.pi),-S.Rational(1,4))
+eq('JS021', S.diff(S.log(1+S.sqrt(1+x*x)),x),x/(S.sqrt(1+x*x)*(1+S.sqrt(1+x*x))))
+eq('JS024', S.diff(t**S.Rational(1,3),t).subs(t,8), S.Rational(1,12))
+eq('JS025-first', 1/S.diff(x+x**3,x).subs(x,1),S.Rational(1,4))
+eq('JS025-second', -S.diff(x+x**3,x,2).subs(x,1)/S.diff(x+x**3,x).subs(x,1)**3,-S.Rational(3,32))
+eq('JS028', S.diff(S.asin(x/S.sqrt(1+x*x)),x),1/(1+x*x))
+# 对隐式方程的局部二阶泰勒多项式回代：核对至二次项。
+y=2-S.log(2)*x+S.log(2)*x*x/2
+res=S.series(x*S.log(y)+y-2,x,0,3).removeO()
+eq('JS029', res,0)
+eq('JS031',S.series(S.cos(2*x),x,0,5).removeO(),1-2*x*x+2*x**4/3)
+f=x**3-6*x*x+9*x+1
+eq('JS033-max',f.subs(x,1),5)
+eq('JS033-min',f.subs(x,3),1)
+g=(1-t)/(1+t)**2
+eq('JS034-derivative', S.diff(g,t),(t-3)/(1+t)**3)
+eq('JS034-min',g.subs(t,3),-S.Rational(1,8))
+eq('JS034-max',S.limit(g,t,0,dir='+'),1)
+eq('JS036', (x**3+2*x*x+1)/(x*x-1), x+2+(x+3)/(x*x-1))
+eq('JS037', S.diff(x*S.exp(-x*x),x,2),2*x*(2*x*x-3)*S.exp(-x*x))
+eq('JS039', S.limit((S.atan(x)-x+x**3/3)/x**5,x,0),S.Rational(1,5))
+V=S.symbols('V', positive=True)
+r=(V/(2*S.pi))**S.Rational(1,3)
+eq('JS041-critical',S.diff(2*S.pi*t*t+2*V/t,t).subs(t,r),0)
+eq('JS041-area',2*S.pi*r*r+2*V/r,6*S.pi*r*r)
+# 20 道不定积分全部覆盖。JS050 在三个连通区间分别参数化。
+primitive('JS044',S.log(1+x)**2/2,S.log(1+x)/(1+x))
+primitive('JS045',-S.log(2+S.cos(x)),S.sin(x)/(2+S.cos(x)))
+primitive('JS046',S.exp(x)*(x*x-2*x+2),x*x*S.exp(x))
+primitive('JS047',x*S.asin(x)+S.sqrt(1-x*x),S.asin(x))
+primitive('JS048',t*(S.log(t)**2-2*S.log(t)+2),S.log(t)**2,t)
+primitive('JS049',S.exp(2*x)*(2*S.cos(3*x)+3*S.sin(3*x))/13,S.exp(2*x)*S.cos(3*x))
+for key,u,sign in [('left',-2-t,1),('middle',2-4*t/(1+t),-1),('right',2+t,1)]:
+    F=S.log(sign*(u-2)/(u+2))/4
+    primitive('JS050-'+key,F,S.diff(u,t)/(u*u-4),t)
+primitive('JS051',S.log(t)-S.log(t+1)+1/(t+1),1/(t*(t+1)**2),t)
+primitive('JS052',S.log(x*x+2*x+5)-S.atan((x+1)/2)/2,(2*x+1)/(x*x+2*x+5))
+primitive('JS053',-S.cos(x)**3/3+S.cos(x)**5/5,S.sin(x)**3*S.cos(x)**2)
+primitive('JS054',3*x/8+S.sin(2*x)/4+S.sin(4*x)/32,S.cos(x)**4)
+u=1+t
+primitive('JS055',S.sqrt(u*u-1)/u,1/(u*u*S.sqrt(u*u-1)),t)
+primitive('JS056',2*S.asin(x/2)+x*S.sqrt(4-x*x)/2,S.sqrt(4-x*x))
+primitive('JS057',2*S.sqrt(t)-2*S.log(1+S.sqrt(t)),1/(1+S.sqrt(t)),t)
+primitive('JS058',S.atan(S.exp(x)),S.exp(x)/(1+S.exp(2*x)))
+primitive('JS059',x*x/2-S.log(1+x*x)/2,x**3/(1+x*x))
+primitive('JS060',((x*x+1)*S.atan(x)-x)/2,x*S.atan(x))
+primitive('JS061',-S.cos(x)/(1+S.sin(x)),1/(1+S.sin(x)))
+primitive('JS062',x-S.log(1+S.exp(x)),1/(1+S.exp(x)))
+u=x+1
+primitive('JS063',3*S.atan(u)/2+(u+2)/(2*(1+u*u)),(x*x+1)/(x*x+2*x+2)**2)
+# 定积分：数值及变限积分求导，分段/换元后的表达式单独验证。
+eq('JS064',S.integrate(x**3-2*x+1,(x,0,2)),2)
+eq('JS065',2*S.integrate(x*x/(1+x*x),(x,0,2)),4-2*S.atan(2))
+eq('JS066',S.integrate(t**S.Rational(1,2)-t**(-S.Rational(1,2)),(t,1,2))/2,(2-S.sqrt(2))/3)
+eq('JS067',S.integrate(t*t*S.log(t),(t,0,1)),-S.Rational(1,9))
+eq('JS068',S.integrate(S.sqrt(4-x*x),(x,0,2)),S.pi)
+eq('JS069',S.pi*S.integrate(1/(3+2*t*t),(t,0,S.oo)),S.pi**2/(2*S.sqrt(6)))
+F=x*x+x**6/3-x-x**3/3
+eq('JS070-first',S.diff(F,x).subs(x,2),63)
+eq('JS070-second',S.diff(F,x,2).subs(x,2),158)
+eq('JS071-critical',S.solve(x*x-1,x)[0],-1)
+eq('JS072',S.integrate(1/(1+x),(x,0,1)),S.log(2))
+p=x*x-3*x+2
+eq('JS073',S.integrate(p,(x,0,1))-S.integrate(p,(x,1,2))+S.integrate(p,(x,2,3)),S.Rational(11,6))
+eq('JS074',S.integrate(t*S.exp(-2*t),(t,0,S.oo)),S.Rational(1,4))
+p=S.symbols('p', real=True)
+primitive('JS075-truncated',t**(1-p)/(1-p),t**(-p),t)
+eq('JS076',S.integrate(1/(x*x+2*x+5),(x,-S.oo,S.oo)),S.pi/2)
+eq('JS077',2*S.pi*4*2,16*S.pi)
+eq('JS078',S.integrate(S.sin(x)**6,(x,0,S.pi/2)),5*S.pi/32)
+eq('JS079',S.log(1+(2*S.sqrt(2))**2)/2,S.log(3))
+# 定积分应用 9 道。
+eq('JS080',S.integrate(2*x+3-x*x,(x,-1,3)),S.Rational(32,3))
+eq('JS081',2*S.integrate(x-x**3,(x,0,1)),S.Rational(1,2))
+eq('JS082',S.pi*S.integrate(4*x*x-x**4,(x,0,2)),64*S.pi/15)
+eq('JS083-shell',2*S.pi*S.integrate(x*(2*x-x*x),(x,0,2)),8*S.pi/3)
+eq('JS083-washer',S.pi*S.integrate(x-x*x/4,(x,0,4)),8*S.pi/3)
+eq('JS084',S.pi*S.integrate(9-(3-x)**2,(x,0,2)),28*S.pi/3)
+eq('JS085',S.log(1/S.cos(S.pi/4)+S.tan(S.pi/4)),S.log(1+S.sqrt(2)))
+eq('JS086',S.integrate(2*S.sin(x/2),(x,0,2*S.pi)),8)
+eq('JS087',S.integrate(200*x,(x,S.Rational(1,10),S.Rational(3,10))),8)
+eq('JS088',2450*S.pi*S.integrate(x*x*(4-x),(x,0,4)),156800*S.pi/3)
+# 微分方程 12 道：回代及给定初值；一般解的完备性另由解析论证。
+y=2*S.exp(x**3)
+eq('JS089-ode',S.diff(y,x),3*x*x*y)
+eq('JS089-ic',y.subs(x,0),2)
+y=2/(1+C*S.exp(-2*x))
+eq('JS090-ode',S.diff(y,x),y*(2-y))
+eq('JS090-zero',0*(2-0),0)
+y=t*S.sqrt(4+2*S.log(t))
+eq('JS091-ode',S.diff(y,t),y/t+t/y)
+eq('JS091-ic',y.subs(t,1),2)
+y=(S.exp(2*x)-1-2*x)/4
+eq('JS092-ode',S.diff(y,x)-2*y,x)
+eq('JS092-ic',y.subs(x,0),0)
+y=t*t*S.log(t)/4-t*t/16+C/t**2
+eq('JS093-ode',t*S.diff(y,t)+2*y,t*t*S.log(t))
+y=1/(1+x)
+eq('JS094-ode',S.diff(y,x)+y,x*y*y)
+eq('JS094-ic',y.subs(x,0),1)
+z=S.symbols('z',real=True)
+y=1+2*S.Integral(S.exp(z*z),(z,0,x))
+eq('JS095-ode',S.diff(y,x,2),2*x*S.diff(y,x))
+eq('JS095-ic1',y.subs(x,0).doit(),1)
+eq('JS095-ic2',S.diff(y,x).subs(x,0),2)
+y=C*S.exp(-3*x)+D*S.exp(2*x)
+eq('JS096-ode',S.diff(y,x,2)+S.diff(y,x)-6*y,0)
+y=(1-3*x)*S.exp(3*x)
+eq('JS097-ode',S.diff(y,x,2)-6*S.diff(y,x)+9*y,0)
+eq('JS097-ic1',y.subs(x,0),1)
+eq('JS097-ic2',S.diff(y,x).subs(x,0),0)
+y=S.exp(-x)*(C*S.cos(2*x)+D*S.sin(2*x))
+eq('JS098-ode',S.diff(y,x,2)+2*S.diff(y,x)+5*y,0)
+y=C*S.exp(x)+D*S.exp(2*x)-x*S.exp(x)+x/2+S.Rational(3,4)
+eq('JS099-ode',S.diff(y,x,2)-3*S.diff(y,x)+2*y,S.exp(x)+x)
+y=(1+x)*S.sin(x)
+eq('JS100-ode',S.diff(y,x,2)+y,2*S.cos(x))
+eq('JS100-ic1',y.subs(x,0),0)
+eq('JS100-ic2',S.diff(y,x).subs(x,0),1)
+covered={k.split('-')[0] for k in checks}
+print(f'计算题专项检查：{sum(checks.values())}/{len(checks)}；覆盖 {len(covered)} 个题号')
+if not all(checks.values()):
+    raise SystemExit(1)
