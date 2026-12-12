@@ -81,3 +81,23 @@ jobs:
       - name: 出版配图门槛（每条至少一幅）
         working-directory: projects/beautiful-plane-geometry
         run: python3 audit.py --require-all-figures
+
+  figure-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装逐图编译依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-pictures fonts-noto-cjk poppler-utils
+      - name: 逐图独立编译和渲染
+        working-directory: projects/beautiful-plane-geometry
+        run: python3 audit_figures.py --output "$RUNNER_TEMP/geometry-figures" --jobs 4 --render
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beautiful-plane-geometry-figure-render
+          path: |
+            [object Object]RUNNER_TEMP_PLACEHOLDER
+          if-no-files-found: warn

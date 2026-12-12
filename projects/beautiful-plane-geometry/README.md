@@ -134,3 +134,5 @@
 第四十四轮配图专项：新增20幅TikZ主图，292/300条已配图，剩8条；见missing-figures.md与math-review-round44.md。
 
 第四十五轮配图专项收尾：300/300条均有独立TikZ主图，缺图0条；源码覆盖完成，待全量编译和视觉验收。详见math-review-round45.md。
+
+第四十六轮出版精修：300条/300幅图源保持；六幅图修订、28幅独立实编译和视觉初核、共享图形样式、逐图审计及版面浮动控制。详见math-review-round46.md与figure-audit-round46.json。全书编译仍待验收。
