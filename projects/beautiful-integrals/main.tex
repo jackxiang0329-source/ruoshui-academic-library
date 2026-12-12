@@ -5275,4 +5275,87 @@ $\int_{[0,L]^3}e^{-a(|x-y|+|y-z|+|z-x|)}dxdydz$。
 平方展开后，常数项与交叉项的积分为 $4L+2Le^{-aL}$，两个一次指数项合计 $-8(1-e^{-aL})/a$，两个二次指数项合计 $(1-e^{-2aL})/a$，最后除以 $a^2$。因而得到所列闭式。该量等于 $\langle f,K_a^2f\rangle$，而非 $\operatorname{tr}K_a^2$；$a\downarrow0$ 时由支配收敛得 $L^3$。
 \end{proof}
 \Source{新增：指数核作用于常数函数的直接积分}
+\chapter{Gaussian 联合积分与阈值相关}
+记 $\phi(x)=(2\pi)^{-1/2}e^{-x^2/2}$，$\Phi(x)=\int_{-\infty}^x\phi(t)dt$。以下 $p_\rho(x,y)$ 表示标准二维正态密度：
+\[
+ p_\rho(x,y)=\frac1{2\pi\sqrt{1-\rho^2}}
+ \exp\left(-\frac{x^2-2\rho xy+y^2}{2(1-\rho^2)}\right),\quad |\rho|<1.
+\]
+\IntEntry{I474}{二维 Gaussian 阈值积分的相关参数导数}
+对 $a,b\in\mathbb R$，记
+$F_\rho(a,b)=\int_{-\infty}^a\int_{-\infty}^b p_\rho(x,y)\,dy\,dx$，则
+\[
+ \frac{\partial}{\partial\rho}F_\rho(a,b)=p_\rho(a,b),\qquad
+ F_\rho(a,b)=\Phi(a)\Phi(b)+\int_0^\rho p_t(a,b)\,dt .
+\]
+\begin{proof}
+直接微分密度验证 $\partial_\rho p_\rho=\partial_x\partial_y p_\rho$。在 $\rho$ 的任一紧子区间内，密度及所用导数均由常数倍多项式乘 $e^{-c(x^2+y^2)}$ 控制，其中 $c>0$，故参数微分可以移入积分。依次积分两个空间导数，无穷端项消失，只余 $p_\rho(a,b)$。在 $\rho=0$ 时两变量独立，积分参数导数即得第二式。负 $\rho$ 时按有向积分理解。
+\end{proof}
+\Source{新增：二维正态密度微分恒等式；Plackett 关系的直接证明}
+\IntEntry{I475}{二维 Gaussian 象限积分的反正弦公式}
+设 $(X,Y)$ 的密度为 $p_\rho$。则
+\[
+ \mathbb P(X>0,Y>0)=\frac14+\frac{\arcsin\rho}{2\pi},
+ \qquad
+ \mathbb E[\operatorname{sgn}X\,\operatorname{sgn}Y]
+ =\frac2\pi\arcsin\rho .
+\]
+\begin{proof}
+由中心对称性，正象限概率等于 $F_\rho(0,0)$。代入 I474 得 $p_t(0,0)=1/(2\pi\sqrt{1-t^2})$，积分即得第一式。两个同号象限等概率，异号事件为其补集，故符号乘积均值为第一式的四倍减一。以 $Y=\rho X+\sqrt{1-\rho^2}\,Z$（$Z$ 为独立标准正态）表示，令 $\rho$ 趋于 $\pm1$，有界收敛给出端点延拓。本条为 I474 的零阈值特例。
+\end{proof}
+\Source{新增：I474；中心对称性}
+\IntEntry{I476}{相关 Gaussian 变量的绝对乘积矩}
+对上述标准二维正态变量，$-1\le\rho\le1$，有
+\[
+ \mathbb E|XY|=\frac2\pi
+ \left(\sqrt{1-\rho^2}+\rho\arcsin\rho\right).
+\]
+\begin{proof}
+设 $M(\rho)=\int_{\mathbb R^2}|xy|p_\rho(x,y)\,dx\,dy$。对 $|\rho|<1$，I474 的高斯控制允许参数微分。利用 $\partial_\rho p_\rho=\partial_x\partial_y p_\rho$，在两坐标轴两侧分别分部积分，轴上的边界项因绝对值在零点消失而抵消，无穷远项指数衰减。得 $M'(\rho)=\mathbb E[\operatorname{sgn}X\,\operatorname{sgn}Y]$。由 I475 与 $M(0)=(\mathbb E|X|)^2=2/\pi$ 积分即得。端点可用 I475 的独立变量表示与 $|XY|\le X^2+|XZ|$ 作支配收敛，或直接由 $Y=\pm X$ 得到值1。
+\end{proof}
+\Source{新增：I474、I475；分部积分与绝对矩}
+\IntEntry{I477}{二维 Gaussian 截断一阶矩}
+设 $|\rho|<1$、$a,b\in\mathbb R$、$\sigma=\sqrt{1-\rho^2}$，则
+\[
+\begin{aligned}
+ &\int_a^\infty\int_b^\infty x\,p_\rho(x,y)\,dy\,dx\\
+ &=\phi(a)\Phi((\rho a-b)/\sigma)
+ +\rho\phi(b)\Phi((\rho b-a)/\sigma).
+\end{aligned}
+\]
+\begin{proof}
+由密度直接求导得 $xp_\rho=-\partial_x p_\rho-\rho\partial_y p_\rho$。各导数绝对可积，故在矩形区域逐一积分，得到 $\int_b^\infty p_\rho(a,y)dy+\rho\int_a^\infty p_\rho(x,b)dx$。配方给出 $p_\rho(a,y)=\phi(a)\phi((y-\rho a)/\sigma)/\sigma$，第二个边积分同理，结合 $\Phi(-u)=1-\Phi(u)$ 即得。即使 $\rho<0$，仍保留第二项符号，不将截断一阶矩错误地当作非负量。
+\end{proof}
+\Source{新增：Gaussian 密度梯度与矩形边界积分}
+\IntEntry{I478}{三维 Gaussian 正象限的角度积分}
+设 $(X_1,X_2,X_3)$ 为中心三维正态向量，每个分量方差为1，相关矩阵正定，记 $\rho_{ij}=\mathbb E X_iX_j$。则
+\[
+ \mathbb P(X_1>0,X_2>0,X_3>0)
+ =\frac18+\frac{\arcsin\rho_{12}+\arcsin\rho_{13}+\arcsin\rho_{23}}{4\pi}.
+\]
+\begin{proof}
+记 $S_i=\operatorname{sgn}X_i$，零点事件概率为零。三者均正的指示函数为 $\prod_i(1+S_i)/8$。中心对称性使所有奇数个符号的乘积期望为零。每一对的边缘分布为标准二维正态，由 I475 得 $\mathbb ES_iS_j=2\arcsin(\rho_{ij})/\pi$。展开乘积即得。该证明使用三个变量时无四阶符号项的特性，不能直接推广为任意维数的两两角度和。
+\end{proof}
+\Source{新增：I475；三维符号展开}
+\chapter{平行边界之间的调和核}
+\IntEntry{I479}{无限带域 Poisson 核的 Fourier 积分}
+设 $h>0$、$0<y<h$，记
+\[
+ P_y(x)=\frac{\sin(\pi y/h)}
+ {2h[\cosh(\pi x/h)-\cos(\pi y/h)]}.
+\]
+采用 Fourier 变换 $\widehat f(\xi)=\int_{\mathbb R}e^{-i\xi x}f(x)dx$，则
+\[
+ \widehat P_y(\xi)=
+ \begin{cases}
+ \sinh((h-y)|\xi|)/\sinh(h|\xi|),&\xi\ne0,\\
+ 1-y/h,&\xi=0.
+ \end{cases}
+\]
+\begin{proof}
+令 $\theta=\pi y/h$、$t=\tanh(\pi x/(2h))$。代换得
+$\int_{\mathbb R}P_y(x)dx=(\sin\theta/\pi)\int_{-1}^1[(1-\cos\theta)+(1+\cos\theta)t^2]^{-1}dt=1-\theta/\pi$。
+另有 $P_y(x)=-(2h)^{-1}\Im\coth(\pi(x+iy)/(2h))$，故在带域内调和。在 $y$ 的紧子区间上，核及所用二阶导数关于 $|x|$ 指数衰减，因此可对 Fourier 积分微分并在 $x$ 上分部积分，得 $\partial_y^2\widehat P_y=\xi^2\widehat P_y$。当 $y\downarrow0$，核非负、总质量趋1，且任意固定 $\delta>0$ 的 $|x|\ge\delta$ 尾积分趋0（分母远离零且指数增长）；故 Fourier 边界值趋1。当 $y\uparrow h$，总质量趋0，边界值趋0。解这一常系数两点边值问题即得所列结果。$\xi=0$ 时为线性解。
+\end{proof}
+\Source{新增：带域调和核的质量积分与 Fourier 边值问题}
 \end{document}
