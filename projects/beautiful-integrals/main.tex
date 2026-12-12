@@ -9725,4 +9725,101 @@ $\log d_n=\sum_{p^k\le n}\log p=n+o(n)$（和遍历素数幂）。
 若 $\zeta(2)=p/q$ 为有理数（$q$ 为正整数），则 I751 使 $qd_n^2U_n$ 成为严格正整数，但它趋于0，矛盾；$\zeta(3)$ 同理使用 $qd_n^3V_n$。这里明确依赖素数定理，不把它视作本章已独立证明的结果，也不声称证明更高奇数 Zeta 值的无理性。
 \end{proof}
 \Source{新增：I749--I751；Beukers (1979)；极值计算及素数定理的 Chebyshev 函数形式}
+\chapter{Kaneko--Tsumura 对称 Mellin 核与多重 Zeta 特值}
+本章参考 M. Kaneko、H. Tsumura，\emph{Multi-poly-Bernoulli numbers and related zeta functions}，Nagoya Mathematical Journal，DOI: 10.1017/nmj.2017.16；多对数的积分定义见 DLMF 25.12.11。以下采用 I153 的降序多重指标约定。定义
+\[
+ \mathcal E(s,w)=\frac1{\Gamma(s)\Gamma(w)}
+ \int_0^\infty\int_0^\infty
+ \frac{u^{s-1}v^{w-1}}{e^u+e^v-1}du\,dv,
+ \qquad \Re s,\Re w>0.
+\]
+正实底数的复幂采用实对数定义。本章讨论正实部范围，不把该积分无条件延伸到非正整数参数。
+\IntEntry{I753}{Kaneko--Tsumura 单指标函数的对称双 Mellin 积分}
+对正实部参数 $s,w$，有
+\[
+ \mathcal E(s,w)
+ =\frac1{\Gamma(w)}\int_0^\infty
+ v^{w-1}\frac{\operatorname{Li}_s(1-e^v)}{1-e^v}dv
+ =\mathcal E(w,s).
+\]
+其中负实轴上的多对数取从零连续延拓的实轴分支。对于正整数 $k,m$，左端即通常的单指标 Kaneko--Tsumura 特值 $\eta(k;m)$，故 $\eta(k;m)=\eta(m;k)$。
+\begin{proof}
+对于 $z<0$、$\Re s>0$，DLMF 25.12.11（亦可将 I148 的积分关于 $z$ 从 $|z|<1$ 沿负实轴解析延拓）给
+$\operatorname{Li}_s(z)/z=\Gamma(s)^{-1}\int_0^\infty u^{s-1}(e^u-z)^{-1}du$。
+该延拓的合法性来自负实轴紧邻域内分母一致远离零及无穷端指数衰减。取 $z=1-e^v$ 即得内层核。
+因为 $e^u+e^v-1\ge e^{\max(u,v)}\ge e^{(u+v)/2}$，双积分的绝对值由可分离的 Gamma 核控制；对参数的紧集，乘任意有限次 $\log u,\log v$ 后仍可积。因此 Fubini 合法，双积分关于两个参数在各自正实部半平面内全纯。交换 $u,v$ 得对称性。不需要把在 $|z|>1$ 发散的多对数幂级数代入积分。
+\end{proof}
+\Source{新增：Kaneko--Tsumura, DOI 10.1017/nmj.2017.16；DLMF 25.12.11；对称 Mellin 核}
+\IntEntry{I754}{负实多对数的分式换元与多重 Zeta 正整数特值}
+设 $k,m$ 为正整数，$\mathcal C_k$ 为所有由正整数组成且总和为 $k$ 的有序指标。对 $0<x<1$，
+\[
+ -\operatorname{Li}_k\!\left(-\frac{x}{1-x}\right)
+ =\sum_{\mathbf a\in\mathcal C_k}\operatorname{Li}_{\mathbf a}(x).
+\]
+若 $w(\mathbf a)=0^{a_1-1}1\cdots0^{a_r-1}1$，则
+\[
+ \eta(k;m)=
+ \sum_{\mathbf a\in\mathcal C_k}
+ \sum_{v\in w(\mathbf a)\shuffle 1^{m-1}} I_1(0v).
+\]
+交错方式计重数，$I_1$ 如 I153。特别地
+\[
+ \eta(k;1)=k\zeta(k+1),\qquad
+ \eta(2;2)=\frac{17}{4}\zeta(4).
+\]
+\begin{proof}
+记左端为 $L_k(x)$，则 $L_1(x)=-\log(1-x)$，$L_k'(x)=L_{k-1}(x)[x^{-1}+(1-x)^{-1}]$（$k\ge2$）。由 I153 的微分递推，右端从权 $k-1$ 的指标生成权 $k$ 指标的两种方式为增加首指标1或在首部添一个1（前者指将首指标加1）。两类互不相交，导数分别乘 $1/x$ 与 $1/(1-x)$；初值在零点均为0。因此归纳得第一式。
+在 I753 的单积分中令 $x=1-e^{-v}$，得
+$\eta(k;m)=\int_0^1 L_k(x)(-\log(1-x))^{m-1}dx/[x(m-1)!]$。
+由 I153，后一个对数幂除以阶乘等于 $I_x(1^{m-1})$。对 $x<1$ 应用 I154 的同一单纯形分割证明（此处允许以1开头的词），再积分外层 $dx/x$，即得到交错式。所有最终词以0开头、以1结尾，故均为收敛的多重 Zeta 值；非负性允许取 $x\uparrow1$ 的极限。
+由对称性及 $\operatorname{Li}_1(1-e^v)=-v$，直接用 I130 的 Bose 核得 $\eta(k;1)=\eta(1;k)=k\zeta(k+1)$。
+对 $k=m=2$，两个词分别为 $01$ 与 $11$，与单词1交错后添首字母0，得到
+$\eta(2;2)=\zeta(2,2)+2\zeta(3,1)+3\zeta(2,1,1)$。
+I155 的级数乘积给 $\zeta(2,2)=[\zeta(2)^2-\zeta(4)]/2=3\zeta(4)/4$；I158 给 $\zeta(3,1)=\zeta(4)/4$；I156 的对偶变换将词 $0111$ 变为 $0001$，故 $\zeta(2,1,1)=\zeta(4)$。相加即得。
+\end{proof}
+\Source{新增：I153--I156、I158、I753；多对数分式变换与有限交错}
+\IntEntry{I755}{对称 Mellin 核的正项 Newton 级数与精确差分}
+对 $\Re s>0$、整数 $n\ge0$，定义
+\[
+ B_n(s)=\frac1{\Gamma(s)}
+ \int_0^\infty u^{s-1}e^{-u}(1-e^{-u})^n du
+ =\sum_{j=0}^n(-1)^j\binom nj(j+1)^{-s}.
+\]
+则对 $\Re s,\Re w>0$，
+\[
+ \mathcal E(s,w)=\sum_{n=0}^\infty B_n(s)B_n(w).
+\]
+当 $s,w>0$ 为实数时，级数各项严格正，有限截断严格递增并从下方逼近积分。此外 $B_n(1)=1/(n+1)$，$B_n(2)=H_{n+1}^{(1)}/(n+1)$。
+\begin{proof}
+有限二项展开及逐项 Gamma 积分给第一式。令 $q(u)=1-e^{-u}$，则
+\[
+ \frac1{e^u+e^v-1}=
+ \frac{e^{-u-v}}{1-q(u)q(v)}
+ =e^{-u-v}\sum_{n\ge0}q(u)^nq(v)^n .
+\]
+实正参数由 Tonelli 得级数，严格正性来自 $0<q(u)<1$。对复参数，将积分中的幂取绝对值；绝对积分和由 I753 的双 Gamma 上界控制，再乘有限的 Gamma 倒数模长即可，故同样绝对收敛。这不是对两个带交错符号的无穷二项和进行形式重排。
+令 $x=q(u)$，得 $B_n(s)=\Gamma(s)^{-1}\int_0^1 x^n[-\log(1-x)]^{s-1}dx$。$s=1$ 直接积分；$s=2$ 时展开 $-\log(1-x)$ 并用
+$\sum_{k\ge1}1/[k(n+k+1)]=H_{n+1}^{(1)}/(n+1)$ 即得。由此亦得 $\eta(1;2)=\sum_{n\ge0}H_{n+1}^{(1)}/(n+1)^2=2\zeta(3)$，与 I754 一致。
+\end{proof}
+\Source{新增：I753、I164；正几何展开、有限差分与 Gamma 积分}
+\IntEntry{I756}{对称 Zeta 核的严格正定 Gram 行列式}
+对任意两两不同的正实数 $s_1,\ldots,s_N$，有
+\[
+ \det[\mathcal E(s_i,s_j)]_{i,j=1}^N>0 .
+\]
+特别地，若 $s\ne w$ 且二者均为正实数，
+\[
+ \mathcal E(s,w)^2<
+ \mathcal E(s,s)\mathcal E(w,w).
+\]
+\begin{proof}
+由 I755，向量 $b_i=(B_n(s_i))_{n\ge0}$ 属于 $\ell^2$，其 Gram 元正是 $\mathcal E(s_i,s_j)$。若实系数 $c_i$ 满足 $\sum_i c_i b_i=0$，则对每个整数 $n\ge0$，
+\[
+ \int_0^1 x^n g(x)dx=0,\qquad
+ g(x)=\sum_i\frac{c_i}{\Gamma(s_i)}[-\log(1-x)]^{s_i-1}.
+\]
+因 $s_i>0$，每一项在0端可积，在1端仅有对数幂增长或衰减，故 $g\in L^1(0,1)$。由 Weierstrass 多项式一致逼近，对任意连续函数 $f$ 有 $\int fg=0$；又 $g$ 在开区间内连续，若某点非零可选非负连续函数支撑于其同号邻域而使积分非零，矛盾。因此 $g$ 恒为0。
+令 $u=-\log(1-x)$，便有 $\sum_i c_i u^{s_i-1}/\Gamma(s_i)=0$ 对所有 $u>0$ 成立。将指数排序，除以最大指数对应的幂并令 $u\to\infty$，最大项系数必为零；反复应用得所有 $c_i=0$。所以 Gram 矩阵严格正定，其行列式为正；二阶主子式给严格 Cauchy--Schwarz 不等式。若参数重复，矩阵出现相同行列，不能继续声称严格正定。本条仅给该核的正定性，不声称任意非主子式均为正。
+\end{proof}
+\Source{新增：I755、I58；正项谱分解与多项式密度}
 \end{document}

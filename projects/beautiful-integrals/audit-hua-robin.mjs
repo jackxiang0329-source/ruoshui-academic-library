@@ -2055,3 +2055,36 @@ function auditBeukersIntegrals(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({beukersIntegralAudit:auditBeukersIntegrals()},null,2));
+
+function auditEtaMellin(){
+ let cases=0,maxerr=0;const groups={};
+ function ck(g,a,b,tol=1e-9){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ function G(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.PI/(Math.sin(Math.PI*z)*G(1-z));z-=1;let a=.9999999999998099;for(let i=0;i<c.length;i++)a+=c[i]/(z+i+1);let t=z+7.5;return Math.sqrt(2*Math.PI)*t**(z+.5)*Math.exp(-t)*a}
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f,l,h,N=128){let d=(h-l)/N/2,sum=0;for(let i=0;i<N;i++){let c=l+(2*i+1)*d;for(let j=0;j<4;j++)sum+=d*W[j]*(f(c-d*X[j])+f(c+d*X[j]))}return sum}
+ function nodes(s){let d=106/256/2,out=[],g=G(s);for(let i=0;i<256;i++){let c=-100+(2*i+1)*d;for(let j=0;j<4;j++)for(const sign of [-1,1]){let l=c+sign*d*X[j],u=Math.exp(l);out.push([u,d*W[j]*Math.exp(s*l)/g,-Math.expm1(-u)])}}return out}
+ const memo=new Map();
+ function N(s){if(!memo.has(s))memo.set(s,nodes(s));return memo.get(s)}
+ function eta(s,t,cut=-1){let sum=0;for(const [u,a,q] of N(s))for(const [v,b,r] of N(t)){let M=Math.max(u,v),m=Math.min(u,v),den=1+Math.exp(m-M)*(-Math.expm1(-m)); // 1 + exp(-M)(exp(m)-1)
+ let kernel=Math.exp(-M)/den;sum+=a*b*kernel*(cut<0?1:-Math.expm1((cut+1)*Math.log(q*r)))}return sum}
+ const z2=Math.PI**2/6,z3=1.2020569031595942854,z4=Math.PI**4/90,z5=1.0369277551433699263;
+ for(const [k,z] of [[1,z2],[2,z3],[3,z4],[4,z5]])ck("I754 eta(k,1) special value",eta(k,1),k*z);
+ ck("I754 eta(2,2) special value",eta(2,2),17*z4/4);
+ for(const [s,t] of [[.5,1.5],[.7,2],[1,3],[1.5,2.5],[2,3]]){
+  let a=eta(s,t);ck("I753 symmetry",a,eta(t,s));
+  let refined=eta(s,s)*eta(t,t)-a*a;if(!(refined>0))throw Error("strict Gram determinant");
+  ck("I756 positive 2x2 minor",Math.min(0,refined),0);
+ }
+ const comb=(n,k)=>{let a=1;for(let j=1;j<=k;j++)a=a*(n-j+1)/j;return a};
+ function B(n,s){return N(s).reduce((sum,[u,w,q])=>sum+w*Math.exp(-u)*q**n,0)}
+ for(const s of [.5,1,1.5,2,3])for(let n=0;n<=12;n++){let exact=0;for(let j=0;j<=n;j++)exact+=(-1)**j*comb(n,j)*(j+1)**(-s);let v=B(n,s);ck("I755 finite differences",v,exact);if(!(v>0))throw Error("positive B");
+  if(s===1)ck("I755 B_n(1)",v,1/(n+1));if(s===2){let h=0;for(let j=1;j<=n+1;j++)h+=1/j;ck("I755 B_n(2)",v,h/(n+1))}
+ }
+ for(const [s,t] of [[.5,1.5],[1,2],[2,3]])for(const cut of [2,8,12]){let v=0;for(let n=0;n<=cut;n++)v+=B(n,s)*B(n,t);ck("I755 finite geometric kernel",eta(s,t,cut),v)}
+ // Independent negative-argument polylogarithm integral vs nested series.
+ function comps(k){if(k===0)return [[]];let a=[];for(let j=1;j<=k;j++)for(const r of comps(k-j))a.push([j,...r]);return a}
+ function li(word,x){let M=160,tail=Array(M+1).fill(1);for(let j=word.length-1;j>=1;j--){let next=Array(M+1).fill(0);for(let n=1;n<=M;n++)next[n]=next[n-1]+tail[n-1]/n**word[j];tail=next}let sum=0;for(let n=1;n<=M;n++)sum+=x**n*tail[n-1]/n**word[0];return sum}
+ for(let k=1;k<=5;k++)for(const x of [.1,.3,.6,.8]){let z=x/(1-x),direct=z/G(k)*quad(l=>Math.exp(k*l)/(Math.exp(Math.exp(l))+z),-60,5,128);let sum=comps(k).reduce((s,a)=>s+li(a,x),0);ck("I754 Landen composition sum",direct,sum)}
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({etaMellinAudit:auditEtaMellin()},null,2));
