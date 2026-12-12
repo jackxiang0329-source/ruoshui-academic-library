@@ -1905,3 +1905,44 @@ function auditTwistedTheta(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({twistedThetaAudit:auditTwistedTheta()},null,2));
+
+function auditCauchyLaguerre(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ function G(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.PI/(Math.sin(Math.PI*z)*G(1-z));z-=1;let a=.9999999999998099;for(let i=0;i<c.length;i++)a+=c[i]/(z+i+1);let t=z+7.5;return Math.sqrt(2*Math.PI)*t**(z+.5)*Math.exp(-t)*a}
+ function det(M){let A=M.map(r=>[...r]),d=1;for(let k=0;k<A.length;k++){let j=k;for(let i=k+1;i<A.length;i++)if(Math.abs(A[i][k])>Math.abs(A[j][k]))j=i;if(j!==k){[A[k],A[j]]=[A[j],A[k]];d=-d}let v=A[k][k];if(v===0)return 0;d*=v;for(let i=k+1;i<A.length;i++){let c=A[i][k]/v;for(let j=k+1;j<A.length;j++)A[i][j]-=c*A[k][j]}}return d}
+ const prod=a=>a.reduce((s,v)=>s*v,1),arr=n=>Array.from({length:n},(_,i)=>i);
+ function formula(a,b,p,q){let S=a+b-1,out=prod(p.map(i=>G(a+i)))*prod(q.map(j=>G(b+j)));for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++)out*=(p[j]-p[i])*(q[j]-q[i]);for(let i of p)for(let j of q)out/=S+i+j;return out}
+ function matrix(a,b,p,q){return p.map(i=>q.map(j=>G(a+i)*G(b+j)/(a+b-1+i+j)))}
+ for(const a of [.5,1,2])for(const b of [.8,1.5,3])for(let n=1;n<=4;n++){
+  let p=arr(n),q=p.slice(),Z=det(matrix(a,b,p,q)),z=formula(a,b,p,q);
+  ck("I737 determinant ratio",Z/z,1);
+  for(const k of [1,2])for(const l of [0,1,2]){
+   let r=p.slice(),s=q.slice();r[n-1]+=k;s[n-1]+=l;
+   let actual=det(matrix(a,b,r,s))/Z,expected=formula(a,b,r,s)/z;
+   ck("I738 shifted determinant ratio",actual/expected,1);
+  }
+  let r=p.slice();r[n-1]++;let X=det(matrix(a,b,r,q))/Z,Y=det(matrix(a,b,p,r))/Z,XY=det(matrix(a,b,r,r))/Z,S=a+b-1,D=S+2*n-2,h=n*(S+n-1);
+  ck("I740 X",X,n*(a+n-1)*(S+n-1)/(D+1));ck("I740 Y",Y,n*(b+n-1)*(S+n-1)/(D+1));
+  ck("I740 covariance",XY-X*Y,X*Y/(D*(D+2)));
+  ck("I739 mean trace",X+Y,h);
+  // Scale both exponent weights: moments scale by (a+b+i+j-1) power.
+  for(const rate of [.5,2]){let scaled=matrix(a,b,p,q).map((row,i)=>row.map((v,j)=>v*rate**(-(S+i+j))));ck("I739 rate scaling",det(scaled)/Z/rate**(-h),1)}
+ }
+ // Independent quadrature of the N=1 weight in logarithmic radial and angular coordinates.
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f,l,h,N){let d=(h-l)/N/2,sum=0;for(let i=0;i<N;i++){let c=l+(2*i+1)*d;for(let j=0;j<4;j++)sum+=d*W[j]*(f(c-d*X[j])+f(c+d*X[j]))}return sum}
+ for(const a of [.5,1,2])for(const b of [.8,1.5,3])for(const i of [0,1,2])for(const j of [0,1]){
+  let radial=quad(v=>Math.exp((a+b+i+j-1)*v-Math.exp(v)),-150,8,632);
+  let angular=quad(v=>{let logDen=v>0?v+Math.log1p(Math.exp(-v)):Math.log1p(Math.exp(v));return Math.exp((a+i)*v-(a+b+i+j)*logDen)},-150,150,1200);
+  ck("I737 direct two variable moment",radial*angular,G(a+i)*G(b+j)/(a+b+i+j-1))
+ }
+ // Discrete two-family Andreief on a three-node grid, N=2, with direct nonnegative weights.
+ const grid=[.4,1.2,2.7];
+ for(const a of [.5,1,2])for(const b of [.8,1.5,3]){
+  let m=Array.from({length:2},(_,i)=>Array.from({length:2},(_,j)=>grid.reduce((s,x)=>s+grid.reduce((t,y)=>t+x**(a+i-1)*y**(b+j-1)*Math.exp(-x-y)/(x+y),0),0)));
+  let z=0;for(const x of grid)for(const xx of grid)for(const y of grid)for(const yy of grid)z+=(xx-x)**2*(yy-y)**2*(x*xx)**(a-1)*(y*yy)**(b-1)*Math.exp(-x-xx-y-yy)/((x+y)*(x+yy)*(xx+y)*(xx+yy));
+  ck("I737 discrete double Andreief",z,4*det(m));
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({cauchyLaguerreAudit:auditCauchyLaguerre()},null,2));

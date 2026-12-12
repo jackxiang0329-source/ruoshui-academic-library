@@ -9338,7 +9338,7 @@ $J(t)=D_A^{-1}t^{-d/2}H_A(1/t)-1$。
  \int_0^\infty\frac{H_a(t)-H_c(t)}{t}dt
  =2\log\frac{\sin(\pi c)}{\sin(\pi a)}.
 \]
-相应无零本征值的双侧平方谱 $(n+a)^2$ 的 Zeta 行列式为
+与 I333 同源的结论为：相应无零本征值的双侧平方谱 $(n+a)^2$ 的 Zeta 行列式为
 $4\sin^2(\pi a)$；若谱整体乘正常数，该行列式不变。
 \begin{proof}
 由 I733，小参数端两个热迹的 $t^{-1/2}$ 主项相消，差为 $O(t^{-1/2}e^{-c_0/t})$（$c_0>0$）；大参数端两者均指数衰减。因此其差的 Mellin 积分为整函数 $F(s)$，所求为 $F(0)$。在 $\Re s>1/2$ 逐项积分，得
@@ -9351,4 +9351,84 @@ $F(0)=2\log[\Gamma(a)\Gamma(1-a)/(\Gamma(c)\Gamma(1-c))]$。
 DLMF 5.5.3 的 Gamma 反射公式给所列结果。双侧谱函数在零点的值为0，其导数为 $2\log[\Gamma(a)\Gamma(1-a)/(2\pi)]$，取负导数的指数得行列式。整体乘常数的谱函数多出指数因子，零点值为0使导数不变。这里无零模，不能直接令 $a=0$；当 $a\to0$ 时行列式趋零，恰反映出现零本征值。
 \end{proof}
 \Source{新增：I330、I733；DLMF 25.11.13、25.11.18、5.5.3；双侧谱与相对热迹}
+\chapter{Cauchy--Laguerre 双矩阵权的多重积分}
+取整数 $N\ge1$，实数 $a,b>0$ 且 $a+b>1$，记 $S=a+b-1$。定义 Vandermonde 乘积 $\Delta(x)=\prod_{i<j}(x_j-x_i)$ 及非负权
+\[
+ W(x,y)=\frac{\Delta(x)^2\Delta(y)^2}{\prod_{i,j=1}^N(x_i+y_j)}
+ \prod_{i=1}^N x_i^{a-1}y_i^{b-1}e^{-x_i-y_i},
+ \qquad x_i,y_i>0.
+\]
+以下在全正正交象限积分，不限制变量次序。Cauchy 双矩阵模型的背景参见 Bertola、Gekhtman、Szmigielski，\emph{Cauchy--Laguerre two-matrix model and the Meijer-G random point field}，Commun. Math. Phys. 326 (2014)，arXiv:1211.5369。本章各公式由下述积分证明推出。
+\IntEntry{I737}{Cauchy--Laguerre 双族 Vandermonde 归一化积分}
+记 $Z_N=\int W(x,y)d^Nx\,d^Ny$。则
+\[
+ Z_N=(N!)^2
+ \frac{\prod_{i=0}^{N-1}\Gamma(a+i)\Gamma(b+i)(i!)^2}
+ {\prod_{i,j=0}^{N-1}(S+i+j)} .
+\]
+\begin{proof}
+由 I512 的 Cauchy 行列式公式，原权可表示为 $\Delta(x)\Delta(y)\det[(x_i+y_j)^{-1}]$ 乘单变量权。对任意非负整数 $i,j$，先令 $r=x+y,t=x/(x+y)$，由 Gamma--Beta 积分得到
+\[
+ M_{ij}=\iint_{(0,\infty)^2}
+ \frac{x^{a+i-1}y^{b+j-1}e^{-x-y}}{x+y}dx\,dy
+ =\frac{\Gamma(a+i)\Gamma(b+j)}{S+i+j}.
+\]
+条件 $S>0$ 保证每个矩有限。展开三个行列式，每项绝对积分均为有限个上述矩之积，故 Fubini 合法，不必预先假定原多重积分有限。对两组变量分别用 I58，得 $Z_N=(N!)^2\det[M_{ij}]_{i,j=0}^{N-1}$。提出 Gamma 因子，再用 I512，注意 $\prod_{i<j}(j-i)=\prod_{i=0}^{N-1}i!$，即得。$N=1$ 时公式退化为两个变量的 Gamma--Beta 积分。
+\end{proof}
+\Source{新增：I58、I512；arXiv:1211.5369 的 Cauchy--Laguerre 模型背景}
+\IntEntry{I738}{双矩阵 Schur 混合矩的移位 Cauchy 行列式}
+用 $W/Z_N$ 定义概率密度。取两个长度不超过 $N$ 的分拆 $\lambda,\mu$，不足部分补零，令 $p_i=i+\lambda_{N-i}$、$q_i=i+\mu_{N-i}$（$0\le i<N$）。则
+\[
+ \begin{aligned}
+ \mathbb E[s_\lambda(x)s_\mu(y)]
+ ={}&\prod_i\frac{\Gamma(a+p_i)\Gamma(b+q_i)}
+ {\Gamma(a+i)\Gamma(b+i)}\\
+ &\times\prod_{i<j}\frac{(p_j-p_i)(q_j-q_i)}{(j-i)^2}
+ \prod_{i,j}\frac{S+i+j}{S+p_i+q_j}.
+ \end{aligned}
+\]
+\begin{proof}
+由 Schur 多项式的交错行列式定义（I345、I433），$s_\lambda(x)\Delta(x)=\det[x_j^{p_i}]$（列指标从1起）；$y$ 族类似。两个指数序列均严格递增。在重合节点处以多项式连续延拓解释。将它们代入 I737 的三行列式展开，所需矩为 $M_{p_i q_j}$，仍全部有限。两次 I58 给未归一化积分为 $(N!)^2\det[M_{p_iq_j}]$；再用 I512 并除以 I737 的归一化常数，得公式。该式同时允许两组非空分拆，而不仅是单族 Schur 矩；空分拆时因子相应消去。
+\end{proof}
+\Source{新增：I737、I345、I433；移位双矩与 Cauchy 行列式}
+\IntEntry{I739}{双矩阵固定总迹的单纯形积分与 Gamma 分离}
+令 $T=\sum_i(x_i+y_i)$，$u_i=x_i/T,v_i=y_i/T$，并记
+$h=N(a+b+N-2)=N(S+N-1)>0$。
+在 $2N$ 个正坐标和为1的单纯形上（消去最后一个坐标，采用普通坐标 Lebesgue 测度），定义
+\[
+ W_0(u,v)=\frac{\Delta(u)^2\Delta(v)^2}{\prod_{i,j}(u_i+v_j)}
+ \prod_i u_i^{a-1}v_i^{b-1}.
+\]
+则
+\[
+ \int_{\sum(u_i+v_i)=1}W_0(u,v)d\mathbf u\,d\mathbf v
+ =\frac{Z_N}{\Gamma(h)} .
+\]
+且 $T$ 与归一化坐标独立，$T$ 服从形状为 $h$、速率为1的 Gamma 分布。若 $P$ 是次数为 $\ell\ge0$ 的齐次多项式，则
+\[
+ \mathbb E[P(x,y)]=\frac{\Gamma(h+\ell)}{\Gamma(h)}
+ \mathbb E_0[P(u,v)] ,
+\]
+其中 $\mathbb E_0$ 为固定迹概率平均。
+\begin{proof}
+径向坐标变换的 Jacobian 为 $T^{2N-1}$（I87）。两个 Vandermonde 平方贡献 $2N(N-1)$ 次幂，交叉分母贡献 $-N^2$ 次幂，单变量幂权贡献 $N(a+b-2)$ 次幂。合并得 $W(x,y)d^Nx\,d^Ny=e^{-T}T^{h-1}dT\,W_0\,d\mathbf u\,d\mathbf v$。由 Tonelli 及 I737 的有限性，固定迹积分为 $Z_N/\Gamma(h)$；归一化后的乘积密度即证独立性。对齐次多项式利用 $P(x,y)=T^\ell P(u,v)$，单纯形上多项式有界，Gamma 矩有限，故可分离积分。取 $P=s_\lambda(x)s_\mu(y)$ 并令 $\ell=|\lambda|+|\mu|$，可结合 I738 得固定迹 Schur 混合矩的精确乘积式。
+\end{proof}
+\Source{新增：I87、I349、I737、I738；齐次径向积分}
+\IntEntry{I740}{双矩阵两族迹的正协方差精确积分}
+记 $X=\sum_i x_i,\ Y=\sum_i y_i,\ D=S+2N-2>0$。则
+\[
+ \mathbb E X=\frac{N(a+N-1)(S+N-1)}{D+1},
+ \quad
+ \mathbb E Y=\frac{N(b+N-1)(S+N-1)}{D+1},
+\]
+\[
+ \boxed{\operatorname{Cov}(X,Y)
+ =\frac{\mathbb E X\,\mathbb E Y}{D(D+2)}>0.}
+\]
+\begin{proof}
+取 I738 中单盒分拆 $(1)$，其 Schur 多项式为变量之和，仅将指数序列最后一项 $N-1$ 改为 $N$。Gamma 因子之比为 $a+N-1$，Vandermonde 因子之比为 $N$（空乘积在 $N=1$ 时为1），分母因子之比望远镜化为 $(S+N-1)/(S+2N-1)$，故得到 $\mathbb E X$；交换两族得 $\mathbb E Y$。
+若两个分拆均为 $(1)$，只有最后一行和最后一列的交点需要修正单独乘积：该交点的原分母为 $D$，单独移位后均为 $D+1$，共同移位后为 $D+2$。因此
+$\mathbb E[XY]/(\mathbb E X\,\mathbb E Y)=(D+1)^2/[D(D+2)]$。减去1即得协方差。作为一致性检查，两个均值之和等于 I739 的 Gamma 形状 $h$。该正相关属于本章的 Cauchy 耦合权，不主张任意双矩阵模型均有正协方差。
+\end{proof}
+\Source{新增：I738、I739；单盒分拆与交叉分母修正}
 \end{document}
