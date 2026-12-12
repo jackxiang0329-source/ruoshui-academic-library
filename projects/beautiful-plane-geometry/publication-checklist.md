@@ -179,3 +179,5 @@
 第七十九轮：六条正文精修、一幅临界圆周双分图独立编译及目视检查、622148 项精确断言通过；整书验收仍待完成。详见 math-review-round79.md、figure-audit-round79.json、audit_batch79.js。
 
 第八十轮：五条正文精修、一幅拉东双分图独立编译及目视检查、286192 项精确断言通过；269条去重显式定理引用无环无悬空，整书验收仍待完成。详见 math-review-round80.md、figure-audit-round80.json、dependency-audit-round80.json、audit_batch80.js。
+
+第八十一轮：正文与目录、章节、索引、依赖登记对照通过；271条显式依赖无环无悬空；消除三组重复推导，修复CI遗漏audit_batch*.js及构建配图门槛。完整源码检出、整书编译、逐页验收仍未完成。详见 math-review-round81.md、audit_batch81.js。
