@@ -1874,3 +1874,34 @@ function auditBubbleSpectrum(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({bubbleSpectrumAudit:auditBubbleSpectrum()},null,2));
+
+function auditTwistedTheta(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ function theta(A,a,b,t){let d=a.length,re=0,im=0,N=24;for(let n=-N;n<=N;n++)for(let m=d===1?0:-N;m<=(d===1?0:N);m++){let x=n+a[0],y=d===1?0:m+a[1],Q=A[0]*x*x+(d===1?0:2*A[1]*x*y+A[2]*y*y),ph=2*Math.PI*(b[0]*x+(d===1?0:b[1]*y)),v=Math.exp(-Math.PI*t*Q);re+=v*Math.cos(ph);im+=v*Math.sin(ph)}return [re,im]}
+ function inv(A){if(A.length===1)return {B:[1/A[0]],D:1/Math.sqrt(A[0])};let q=A[0]*A[2]-A[1]**2;return {B:[A[2]/q,-A[1]/q,A[0]/q],D:1/Math.sqrt(q)}}
+ const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+ for(const A of [[.5],[1],[2],[1,.3,1.5],[2,-.4,.8]]){let d=A.length===1?1:2,{B,D}=inv(A);for(const a of d===1?[[0],[.2],[.5],[-.3]]:[[0,0],[.2,.4],[-.3,.1],[0,.5]])for(const b of d===1?[[0],[.17],[-.4]]:[[0,0],[.17,.25],[-.4,.1]])for(const t of [.15,.5,1,2,5]){
+  let v=theta(A,a,b,t),u=theta(B,b.map(x=>-x),a,1/t),phase=2*Math.PI*dot(a,b),fac=D*t**(-d/2);
+  ck("I733 real duality",v[0],fac*(Math.cos(phase)*u[0]-Math.sin(phase)*u[1]));ck("I733 imaginary duality",v[1],fac*(Math.sin(phase)*u[0]+Math.cos(phase)*u[1]));
+ }}
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f,l,h,N=128){let d=(h-l)/N/2,sum=0;for(let i=0;i<N;i++){let c=l+(2*i+1)*d;for(let j=0;j<4;j++)sum+=d*W[j]*(f(c-d*X[j])+f(c+d*X[j]))}return sum}
+ // Integrate over log time, using the dual series for the small-time half.
+ function Hdiff(a,c,v){let t=Math.exp(v),s=0;if(v<0){for(let n=1;n<=20;n++)s+=2*Math.exp(-Math.PI*n*n/t)*(Math.cos(2*Math.PI*n*a)-Math.cos(2*Math.PI*n*c))/Math.sqrt(t);return s}for(let n=-20;n<=20;n++)s+=Math.exp(-Math.PI*t*(n+a)**2)-Math.exp(-Math.PI*t*(n+c)**2);return s}
+ for(const a of [.08,.15,.3,.5,.72,.9])for(const c of [.12,.25,.5,.8])ck("I736 relative heat integral",quad(v=>Hdiff(a,c,v),-12,0)+quad(v=>Hdiff(a,c,v),0,14),2*Math.log(Math.sin(Math.PI*c)/Math.sin(Math.PI*a)));
+ // Compare independently evaluated uncompleted sums with the split Mellin expression.
+ function G(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];z-=1;let a=.9999999999998099;for(let i=0;i<c.length;i++)a+=c[i]/(z+i+1);let t=z+7.5;return Math.sqrt(2*Math.PI)*t**(z+.5)*Math.exp(-t)*a}
+ for(const a of [.2,.35,.5,.7])for(const s of [2,2.5,3]){
+  let sum=0;for(let n=-4000;n<=4000;n++)sum+=Math.abs(n+a)**(-2*s);
+  let actual=1/(s-.5)+quad(v=>theta([1],[a],[0],Math.exp(v))[0]*Math.exp(s*v),0,12)+quad(v=>{let t=Math.exp(v),j=0;for(let n=1;n<=20;n++)j+=2*Math.exp(-Math.PI*t*n*n)*Math.cos(2*Math.PI*n*a);return j*Math.exp((.5-s)*v)},0,12);
+  ck("I735 shifted Mellin split",actual,G(s)*Math.PI**(-s)*sum);
+ }
+ // Double noninteger characteristics: compare direct positive-time integral with original absolutely convergent series.
+ for(const a of [.2,.4,.7])for(const b of [.17,.5])for(const s of [2,2.5]){
+  let series=[0,0];for(let n=-4000;n<=4000;n++){let x=n+a,w=Math.abs(x)**(-2*s),ph=2*Math.PI*b*x;series[0]+=w*Math.cos(ph);series[1]+=w*Math.sin(ph)}
+  const ph=2*Math.PI*a*b;
+  for(let k=0;k<2;k++){let actual=quad(v=>theta([1],[a],[b],Math.exp(v))[k]*Math.exp(s*v),0,12)+quad(v=>{let u=theta([1],[-b],[a],Math.exp(v));return (k===0?Math.cos(ph)*u[0]-Math.sin(ph)*u[1]:Math.sin(ph)*u[0]+Math.cos(ph)*u[1])*Math.exp((.5-s)*v)},0,12);ck("I734 Mellin complex component",actual,G(s)*Math.PI**(-s)*series[k])}
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({twistedThetaAudit:auditTwistedTheta()},null,2));

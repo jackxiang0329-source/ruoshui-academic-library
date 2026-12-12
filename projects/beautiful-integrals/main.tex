@@ -9269,4 +9269,86 @@ $\log(1+z/r)=\int_r^\infty z/[s(s+z)]ds$。
 Tonelli 交换积分，满足 $r(u)<s$ 的区间长度为 $u_+-u_-=\sqrt{\Lambda(s)}/s$，得谱表示。阈值处密度为 $O(\sqrt{s-M^2})$，无穷远密度 $\sqrt{\Lambda(s)}/s$ 趋1；减除因子使积分收敛。逐项微分有可积控制，得导数公式。特别地 $C_4(0)=0$，$z>0$ 时严格为正；未减除的两个四维动量积分分别发散，不能拆开当作有限数相减。
 \end{proof}
 \Source{新增：I248、I253、I729；球壳平移控制与减除色散积分}
+\chapter{带特征的格点 Theta 积分与相对谱行列式}
+设 $A$ 为实对称正定 $d$ 阶矩阵，$Q_A(x)=x^\mathsf TAx$，$D_A=(\det A)^{-1/2}$，$a,b\in\mathbb R^d$。定义带特征的格点热和
+\[
+ \Theta_A(a,b;t)=\sum_{n\in\mathbb Z^d}
+ e^{-\pi tQ_A(n+a)}e^{2\pi i b^\mathsf T(n+a)},\qquad t>0.
+\]
+相位作用于 $n+a$ 而非 $n$，此约定决定对偶公式中的常数相位。以下 $a\notin\mathbb Z^d$ 表示至少一个分量非整数。
+\IntEntry{I733}{双特征格点 Theta 的 Fourier 对偶}
+在上述约定下，
+\[
+ \Theta_A(a,b;t)=D_A t^{-d/2}
+ e^{2\pi i a^\mathsf Tb}\Theta_{A^{-1}}(-b,a;1/t).
+\]
+\begin{proof}
+以 Fourier 变换 $\widehat f(\xi)=\int f(x)e^{-2\pi i x^\mathsf T\xi}dx$，取 $f(x)=e^{-\pi tQ_A(x)}e^{2\pi i b^\mathsf Tx}$。Gaussian 变换给
+$\widehat f(\xi)=D_A t^{-d/2}e^{-\pi Q_{A^{-1}}(\xi-b)/t}$。
+对 $f$ 作格点周期化；其 Fourier 系数为 $\widehat f(m)$，两侧因 Gaussian 衰减均绝对一致收敛于基本立方体。取 $a$ 处的值，得到
+$\sum_n f(n+a)=\sum_m e^{2\pi i m^\mathsf Ta}\widehat f(m)$。
+将相位拆为 $e^{2\pi i a^\mathsf Tb}e^{2\pi i a^\mathsf T(m-b)}$ 即得。对偶两次时相位抵消，且 $\Theta_A(-a,-b;t)=\Theta_A(a,b;t)$，由格点反射可直接验证。若 $a=b=0$，恢复 I228。
+\end{proof}
+\Source{新增：I78、I228；Gaussian Fourier 变换与带相位周期化}
+\IntEntry{I734}{双非整数特征的整 Mellin 积分及对偶方程}
+设 $a,b\notin\mathbb Z^d$。对 $\Re s>d/2$ 定义
+\[
+ Z_A(a,b;s)=\sum_{n\in\mathbb Z^d}
+ \frac{e^{2\pi i b^\mathsf T(n+a)}}{Q_A(n+a)^s}.
+\]
+则完成函数
+\[
+ F_A(a,b;s)=\pi^{-s}\Gamma(s)Z_A(a,b;s)
+ =\int_0^\infty \Theta_A(a,b;t)t^{s-1}dt
+\]
+由积分延拓为整函数，并满足
+\[
+ F_A(a,b;s)=D_Ae^{2\pi i a^\mathsf Tb}
+ F_{A^{-1}}(-b,a;d/2-s).
+\]
+\begin{proof}
+正定性及格点壳层计数给 Dirichlet 级数在 $\Re s>d/2$ 的绝对收敛；在同一区域逐项 Gamma 积分合法。因 $a$ 非整数格点，$\inf_n Q_A(n+a)>0$；将指数拆为两半并用 $t\ge1$ 时的固定 Gaussian 和控制，可得 $\Theta_A(a,b;t)=O(e^{-ct})$（某 $c>0$）。由 I733 及 $b$ 非整数格点，零端为 $O(t^{-d/2}e^{-c'/t})$。两端估计对 $s$ 的任意紧集均可积，乘任意固定次 $\log t$ 也仍可积，故积分全纯并允许逐次求导。将 I733 代入并作 $t=1/u$ 换元即得函数方程。这里完成函数整性不需要假设任何零点猜想。
+\end{proof}
+\Source{新增：I229、I230、I733；Mellin 积分与指数端点控制}
+\IntEntry{I735}{单特征退化的 Mellin 极点与零模减除}
+设 $a\notin\mathbb Z^d$，令
+$H_A(t)=\Theta_A(a,0;t)$、$J(t)=\Theta_{A^{-1}}(0,a;t)-1$。
+则其完成积分的亚纯延拓分别为
+\[
+ \begin{aligned}
+ F_H(s)&=\frac{D_A}{s-d/2}
+ +\int_1^\infty H_A(t)t^{s-1}dt
+ +D_A\int_1^\infty J(t)t^{d/2-s-1}dt,\\
+ F_J(w)&=-\frac1w
+ +\int_1^\infty J(t)t^{w-1}dt
+ +D_A^{-1}\int_1^\infty H_A(t)t^{d/2-w-1}dt .
+ \end{aligned}
+\]
+其中 $F_H(s)$ 在 $\Re s>d/2$、$F_J(w)$ 在 $\Re w>0$ 分别等于相应热和的全半轴 Mellin 积分；且
+$F_H(s)=D_AF_J(d/2-s)$。唯一极点分别为 $s=d/2$（留数 $D_A$）和 $w=0$（留数 $-1$）。
+\begin{proof}
+I733 给 $H_A(t)=D_At^{-d/2}(1+J(1/t))$，反向解得
+$J(t)=D_A^{-1}t^{-d/2}H_A(1/t)-1$。
+两函数在无穷远均指数衰减（$J$ 已减去零模）。在小参数端，$H_A$ 的主项为 $D_At^{-d/2}$，$J$ 的主项为 $-1$，余项为指数小量乘幂函数。分别于1处切分并对小参数端换元，直接积分主项，得到两式。四个尾积分均为整函数，故极点及留数如上。将 $w=d/2-s$ 代入第二式并乘 $D_A$，逐项与第一式相同。若不从第二个热和中减去1，其大参数端不衰减，不能沿用此证明。
+\end{proof}
+\Source{新增：I229、I733、I734；零模减除与亚纯 Mellin 对偶}
+\IntEntry{I736}{圆周平移热迹的相对对数积分}
+设 $0<a,c<1$，$H_a(t)=\sum_{n\in\mathbb Z}e^{-\pi t(n+a)^2}$。则实际绝对收敛的积分为
+\[
+ \int_0^\infty\frac{H_a(t)-H_c(t)}{t}dt
+ =2\log\frac{\sin(\pi c)}{\sin(\pi a)}.
+\]
+相应无零本征值的双侧平方谱 $(n+a)^2$ 的 Zeta 行列式为
+$4\sin^2(\pi a)$；若谱整体乘正常数，该行列式不变。
+\begin{proof}
+由 I733，小参数端两个热迹的 $t^{-1/2}$ 主项相消，差为 $O(t^{-1/2}e^{-c_0/t})$（$c_0>0$）；大参数端两者均指数衰减。因此其差的 Mellin 积分为整函数 $F(s)$，所求为 $F(0)$。在 $\Re s>1/2$ 逐项积分，得
+\[
+ F(s)=\pi^{-s}\Gamma(s)
+ [\zeta(2s,a)+\zeta(2s,1-a)-\zeta(2s,c)-\zeta(2s,1-c)].
+\]
+由 DLMF 25.11.13，括号在 $s=0$ 消失；利用 $\lim_{s\to0}s\Gamma(s)=1$ 及 DLMF 25.11.18 的 Hurwitz Zeta 导数特值，
+$F(0)=2\log[\Gamma(a)\Gamma(1-a)/(\Gamma(c)\Gamma(1-c))]$。
+DLMF 5.5.3 的 Gamma 反射公式给所列结果。双侧谱函数在零点的值为0，其导数为 $2\log[\Gamma(a)\Gamma(1-a)/(2\pi)]$，取负导数的指数得行列式。整体乘常数的谱函数多出指数因子，零点值为0使导数不变。这里无零模，不能直接令 $a=0$；当 $a\to0$ 时行列式趋零，恰反映出现零本征值。
+\end{proof}
+\Source{新增：I330、I733；DLMF 25.11.13、25.11.18、5.5.3；双侧谱与相对热迹}
 \end{document}
