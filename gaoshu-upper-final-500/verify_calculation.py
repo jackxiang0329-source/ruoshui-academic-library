@@ -70,23 +70,26 @@ for key,u,sign in [('left',-2-t,1),('middle',2-4*t/(1+t),-1),('right',2+t,1)]:
     primitive('JS050-'+key,F,S.diff(u,t)/(u*u-4),t)
 primitive('JS051',S.log(t)-S.log(t+1)+1/(t+1),1/(t*(t+1)**2),t)
 primitive('JS052',S.log(x*x+2*x+5)-S.atan((x+1)/2)/2,(2*x+1)/(x*x+2*x+5))
-primitive('JS053',-S.cos(x)**3/3+S.cos(x)**5/5,S.sin(x)**3*S.cos(x)**2)
+primitive('JS053',S.sin(2*x)/4-x/4-S.sin(4*x)/16,S.sin(x)**2*S.cos(2*x))
 primitive('JS054',3*x/8+S.sin(2*x)/4+S.sin(4*x)/32,S.cos(x)**4)
 u=1+t
 primitive('JS055',S.sqrt(u*u-1)/u,1/(u*u*S.sqrt(u*u-1)),t)
 primitive('JS056',2*S.asin(x/2)+x*S.sqrt(4-x*x)/2,S.sqrt(4-x*x))
 primitive('JS057',2*S.sqrt(t)-2*S.log(1+S.sqrt(t)),1/(1+S.sqrt(t)),t)
-primitive('JS058',S.atan(S.exp(x)),S.exp(x)/(1+S.exp(2*x)))
+primitive('JS058',S.Rational(2,3)*(1+S.exp(x))**S.Rational(3,2),S.exp(x)*S.sqrt(1+S.exp(x)))
 primitive('JS059',x*x/2-S.log(1+x*x)/2,x**3/(1+x*x))
 primitive('JS060',((x*x+1)*S.atan(x)-x)/2,x*S.atan(x))
 primitive('JS061',-S.cos(x)/(1+S.sin(x)),1/(1+S.sin(x)))
-primitive('JS062',x-S.log(1+S.exp(x)),1/(1+S.exp(x)))
+# u>1 与 0<u<1 两个连通区间分别参数化，核验原函数。
+for name,u,sign in [('left',t/(1+t),-1),('right',1+t,1)]:
+    z=u*u-2
+    primitive('JS062-'+name,S.log(sign*(u-1)/(u+1)),S.diff(z,t)/((z+1)*u),t)
 u=x+1
 primitive('JS063',3*S.atan(u)/2+(u+2)/(2*(1+u*u)),(x*x+1)/(x*x+2*x+2)**2)
 # 定积分：数值及变限积分求导，分段/换元后的表达式单独验证。
 eq('JS064',S.integrate(x**3-2*x+1,(x,0,2)),2)
 eq('JS065',2*S.integrate(x*x/(1+x*x),(x,0,2)),4-2*S.atan(2))
-eq('JS066',S.integrate(t**S.Rational(1,2)-t**(-S.Rational(1,2)),(t,1,2))/2,(2-S.sqrt(2))/3)
+eq('JS066',S.integrate(x*S.log(1+x),(x,0,1)),S.Rational(1,4))
 eq('JS067',S.integrate(t*t*S.log(t),(t,0,1)),-S.Rational(1,9))
 eq('JS068',S.integrate(S.sqrt(4-x*x),(x,0,2)),S.pi)
 eq('JS069',S.pi*S.integrate(1/(3+2*t*t),(t,0,S.oo)),S.pi**2/(2*S.sqrt(6)))
