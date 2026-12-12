@@ -27,6 +27,14 @@ def check(pdf, expected):
                     continue
                 if link.get("page") != targets[dest]["page"]:
                     raise ValueError("内部跳转目标页面不一致：" + dest)
+                # 同一页可能有多个题号；必须检查可点击文字，而非仅检查起止页码。
+                rect = fitz.Rect(link["from"])
+                if rect.is_empty or rect.is_infinite or not page.rect.contains(rect):
+                    raise ValueError("内部跳转链接矩形无效：" + dest)
+                label = re.sub(r"\s+", "", page.get_textbox(rect + (-2, -2, 2, 2)))
+                ids = re.findall(r"(?:TK|XZ|PD|JS|ZM)\d{3}", label)
+                if ids != [dest[2:]]:
+                    raise ValueError(f"题号文字与跳转目标不一致：{label!r} -> {dest}")
                 links.setdefault(dest, set()).add(page.number)
         forward, back, index = set(), set(), set()
         for num in expected:
