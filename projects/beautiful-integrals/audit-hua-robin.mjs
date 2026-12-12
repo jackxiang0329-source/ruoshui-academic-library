@@ -1203,3 +1203,44 @@ function auditRenewalLifetime(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({renewalLifetimeAudit:auditRenewalLifetime()},null,2));
+
+function auditToeplitzSpectra(){
+ let cases=0,maxerr=0;const groups={};
+ function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ function mat(n,f){return Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>f(i,j)))}
+ function mul(A,B){return mat(A.length,(i,j)=>A[i].reduce((s,a,k)=>s+a*B[k][j],0))}
+ function trace(A){return A.reduce((s,a,i)=>s+a[i],0)}
+ function logdet(A){let n=A.length,L=mat(n,()=>0),s=0;for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let v=A[i][j];for(let k=0;k<j;k++)v-=L[i][k]*L[j][k];if(i===j){if(v<=0)throw Error("nonpositive");L[i][j]=Math.sqrt(v);s+=Math.log(v)}else L[i][j]=v/L[j][j]}return s}
+ function closed(c,n,r){let M=c.length-1,s=0;function rec(j,k,lo,hi,v){if(j===r){if(k===0)s+=Math.max(0,n-hi+lo)*v;return}for(let h=-M;h<=M;h++)rec(j+1,k+h,Math.min(lo,k+h),Math.max(hi,k+h),v*c[Math.abs(h)])}rec(0,0,0,0,1);return s}
+ function circle(f){let s=0,N=4096;for(let j=0;j<N;j++)s+=f(2*Math.PI*j/N)/N;return s}
+ for(const c of [[2,.3],[3,-.4,.2],[1,.15,.1,-.05]])for(const n of [1,2,3,5,8,12]){
+  const A=mat(n,(i,j)=>c[Math.abs(i-j)]||0);let P=mat(n,(i,j)=>i===j?1:0);
+  for(let r=1;r<=4;r++){P=mul(P,A);ck("I648 closed walk trace",trace(P),closed(c,n,r))}
+  const r=3,M=c.length-1,N=Math.max(n,r*M+1);
+  let moment=circle(t=>(c[0]+c.slice(1).reduce((s,x,k)=>s+2*x*Math.cos((k+1)*t),0))**r);
+  ck("I649 polynomial trace slope",closed(c,N+1,r)-closed(c,N,r),moment)
+ }
+ for(const rho of [-.8,-.3,0,.2,.7])for(const n of [1,2,3,5,8,16]){
+  let A=mat(n,(i,j)=>rho**Math.abs(i-j));
+  ck("I650 logdet",logdet(A),(n-1)*Math.log1p(-rho*rho));
+  if(n>=2){let B=mat(n,(i,j)=>(i===j?(i===0||i===n-1?1:1+rho*rho):Math.abs(i-j)===1?-rho:0)/(1-rho*rho));let P=mul(A,B);for(let i=0;i<n;i++)for(let j=0;j<n;j++)ck("I650 inverse",P[i][j],i===j?1:0)}
+  ck("I650 log integral",circle(t=>Math.log((1-rho*rho)/(1-2*rho*Math.cos(t)+rho*rho))),Math.log1p(-rho*rho))
+ }
+ for(const [a,b] of [[1,0],[2,.3],[2,-.8],[5,2],[1,.49]]){
+  let lp=(a+Math.sqrt(a*a-4*b*b))/2,lm=b*b/lp,q=lm/lp;
+  ck("I651 circular logarithm",circle(t=>Math.log(a+2*b*Math.cos(t))),Math.log(lp));
+  let prev=Infinity;
+  for(const n of [1,2,3,4,5,8,12,20]){
+   let A=mat(n,(i,j)=>i===j?a:Math.abs(i-j)===1?b:0),B=mat(n-1,(i,j)=>i===j?a:Math.abs(i-j)===1?b:0);
+   let ld=logdet(A),ld0=logdet(B);
+   ck("I651 finite logarithmic correction",ld-n*Math.log(lp),Math.log1p(-(q**(n+1)))-Math.log1p(-q));
+   let E=Math.exp(ld-ld0);
+   ck("I652 finite prediction ratio",E,lp*(1-q**(n+1))/(1-q**n));
+   ck("I652 prediction monotonicity",Math.max(0,E-prev),0);
+   ck("I652 prediction lower bound",Math.max(0,lp-E),0);
+   prev=E;
+  }
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({toeplitzSpectraAudit:auditToeplitzSpectra()},null,2));
