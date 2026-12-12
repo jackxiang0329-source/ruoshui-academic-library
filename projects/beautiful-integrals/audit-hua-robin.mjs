@@ -1016,3 +1016,61 @@ function auditNoncentralQuadratic(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({noncentralQuadraticAudit:auditNoncentralQuadratic()},null,2));
+
+function auditMatrixEntropyPath(){
+ let cases=0,maxerr=0;const groups={};
+ function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" error "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ function sim(f,a,b,n=4000){let h=(b-a)/n,s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+h*i);return s*h/3}
+ // Real symmetric two by two matrices in [a,b,d] coordinates.
+ function add(A,B,s=1){return A.map((v,i)=>v+s*B[i])}
+ function scale(A,s){return A.map(v=>s*v)}
+ function inv(A){let [a,b,d]=A,D=a*d-b*b;return [d/D,-b/D,a/D]}
+ function trp(A,B){return A[0]*B[0]+2*A[1]*B[1]+A[2]*B[2]}
+ function eig(A){let [a,b,d]=A,m=(a+d)/2,r=Math.hypot((a-d)/2,b);return [m+r,m-r]}
+ function fn(A,f){let [l,m]=eig(A);if(Math.abs(l-m)<1e-13)return [f(l),0,f(l)];let g=(f(l)-f(m))/(l-m),h=f(m)-g*m;return [g*A[0]+h,g*A[1],g*A[2]+h]}
+ function sandwich(A,B){let [a,b,d]=A,[e,f,g]=B;return [a*a*e+2*a*b*f+b*b*g,a*b*e+(a*d+b*b)*f+b*d*g,b*b*e+2*b*d*f+d*d*g]}
+ function sqrt(A){return fn(A,Math.sqrt)}
+ function geo(A,B){let S=sqrt(A),T=inv(S);return sandwich(S,sqrt(sandwich(T,B)))}
+ function psd(g,A){let e=eig(A)[1];ck(g,Math.min(0,e),0)}
+ function D(A,B){return trp(A,add(fn(A,Math.log),fn(B,Math.log),-1))}
+ const As=[[1.2,.2,2],[2,-.6,1],[3,.7,2],[.8,0,.8]],Bs=[[2,.4,1.4],[1.2,.3,2.4],[3,-.5,.9],[1,0,1]];
+ for(const A of As)for(const B of Bs){
+  const [a,b,d]=A,lg=fn(A,Math.log);
+  const gap=sim(u=>{const v=1-u;return b*b*v/((a*v+u)*((a*v+u)*(d*v+u)-b*b*v*v))},0,1);
+  ck("I628 Schur compression gap",gap,Math.log(a)-lg[0]);
+  const H=add(B,A,-1);
+  for(const th of [.2,.5,.8]){
+   // Scalar diagonal path: integrate the exact inner resolvent square.
+   let g=s=>s<=th?(1-th)*s:th*(1-s),f=s=>g(s)*H[0]**2/(A[0]+s*H[0])**2;
+   ck("I629 scalar concavity remainder",sim(f,0,th)+sim(f,th,1),Math.log(A[0]+th*H[0])-(1-th)*Math.log(A[0])-th*Math.log(B[0]));
+   const M=add(A,H,th);psd("I629 noncommuting log gap PSD",add(fn(M,Math.log),add(scale(fn(A,Math.log),1-th),scale(fn(B,Math.log),th)),-1));
+   // Concavity of geometric mean for two noncommuting pairs.
+   let G=geo(add(scale(A,1-th),scale(B,th)),add(scale(B,1-th),scale(As[0],th)));
+   psd("I631 geometric joint concavity",add(G,add(scale(geo(A,B),1-th),scale(geo(B,As[0]),th)),-1));
+   const PA=add(scale(A,1-th),scale(B,th)),QA=add(scale(B,1-th),scale(As[0],th));
+   const delta=(1-th)*D(A,B)+th*D(B,As[0])-D(PA,QA);
+   ck("I632 joint convexity",Math.min(0,delta),0)
+  }
+  // I630: second derivative from divided differences in a rotated eigenbasis.
+  let path=sim(s=>{let M=add(A,H,s),[l,m]=eig(M);let hh=trp(H,H);if(l-m<1e-12)return (1-s)*hh/l;
+    let E=scale(add(M,[m,0,m],-1),1/(l-m)),x=trp(E,H),y=H[0]+H[2]-x,off=Math.max(0,(hh-x*x-y*y)/2);
+    return (1-s)*(x*x/l+y*y/m+2*off*Math.log(l/m)/(l-m))},0,1);
+  ck("I630 noncommuting entropy path",path,D(B,A)-H[0]-H[2]);
+  for(const t of [.2,1,3]){
+   let x=[1,-.4],W=inv(add(inv(A),inv(B),t)),w=[W[0]*x[0]+W[1]*x[1],W[1]*x[0]+W[2]*x[1]];
+   let IA=inv(A),IB=inv(B),y=[IA[0]*w[0]+IA[1]*w[1],IA[1]*w[0]+IA[2]*w[1]],z=[t*(IB[0]*w[0]+IB[1]*w[1]),t*(IB[1]*w[0]+IB[2]*w[1])];
+   let quad=(M,v)=>M[0]*v[0]**2+2*M[1]*v[0]*v[1]+M[2]*v[1]**2;
+   ck("I631 parallel variational minimum",quad(A,y)+quad(B,z)/t,x[0]*w[0]+x[1]*w[1]);
+  }
+  // I632: solve (L_B+tR_A) in the left/right eigenbases; weights are traces of projector products.
+  let [p1,p2]=eig(A),[q1,q2]=eig(B);
+  let PP=p1-p2<1e-12?[1,0,0]:scale(add(A,[p2,0,p2],-1),1/(p1-p2));
+  let QQ=q1-q2<1e-12?[1,0,0]:scale(add(B,[q2,0,q2],-1),1/(q1-q2));
+  let Ps=[PP,add([1,0,1],PP,-1)],Qs=[QQ,add([1,0,1],QQ,-1)],ps=[p1,p2],qs=[q1,q2];
+  // Transform t=u/(1-u), cancel the subtraction analytically before numerical integration.
+  let val=sim(u=>{let sum=0;for(let i=0;i<2;i++)for(let j=0;j<2;j++){let p=ps[i],q=qs[j];sum+=p*(p-q)*trp(Ps[i],Qs[j])/(q*(1-u)+p*u)}return sum},0,1);
+  ck("I632 modular resolvent integral",val,D(A,B))
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({matrixEntropyPathAudit:auditMatrixEntropyPath()},null,2));
