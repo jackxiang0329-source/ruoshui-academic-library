@@ -41,7 +41,7 @@ eq("JS070a", (2*x*(1+x**4)-(1+x*x)).subs(x,2), 63)
 eq("JS070b", S.diff(2*x*(1+x**4)-(1+x*x),x).subs(x,2), 158)
 G = x**3/3-3*x*x/2+2*x
 eq("JS073", 2*G.subs(x,1)-2*G.subs(x,2)+G.subs(x,3), S.Rational(11,6))
-eq("JS082", S.pi*S.integrate(4*x*x-x**4,(x,0,2)), 64*S.pi/15)
+eq("JS082", S.pi/2-2*S.pi*S.integrate((x*x-S.Rational(1,2))**2,(x,1/S.sqrt(2),1)), S.pi*(4+2*S.sqrt(2))/15)
 eq("JS083", 2*S.pi*S.integrate(x*(2*x-x*x),(x,0,2)), 8*S.pi/3)
 eq("JS085", S.diff((4+9*x*x)**S.Rational(3,2)/27,x), x*S.sqrt(4+9*x*x))
 eq("JS088", 2450*S.pi*S.integrate(x*x*(4-x),(x,0,4)), 156800*S.pi/3)
