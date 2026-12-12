@@ -2287,3 +2287,41 @@ eq(4*sim(a=>a**3*tail(a),0,12,16384),7*Math.PI**4/720,"I780 fourth");
 return {count,max};
 }
 console.log("I779--I783",auditBridgeMaximum());
+
+// I784--I787: Hurwitz Euler--Maclaurin 与独立积分/谱和对照。
+function auditHurwitzCorrelations(){
+ let count=0,max=0;
+ function eq(a,b,label){let e=Math.abs(a-b)/Math.max(1,Math.abs(a),Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(label+" "+e+" "+a+" "+b);count++;max=Math.max(max,e);}
+ function sim(f,a,b,n=8192){let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return v*(b-a)/(3*n);}
+ function quad(f){return sim(v=>v===0?0:8*v**7*f(v**8),0,1,32768);}
+ function hz(s,x){let N=24,z=N+x,v=0;for(let k=0;k<N;k++)v+=(k+x)**(-s);v+=z**(1-s)/(s-1)+.5*z**(-s);let p=s;const b=[1/12,-1/720,1/30240,-1/1209600];for(let j=0;j<b.length;j++){if(j)p*=(s+2*j-1)*(s+2*j);v+=b[j]*p*z**(-s-2*j-1);}return v;}
+ const lanc=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];
+ function lg(x){if(x<.5)return lg(x+1)-Math.log(x);let z=x-1,a=.99999999999980993;for(let k=0;k<lanc.length;k++)a+=lanc[k]/(z+k+1);let t=z+7.5;return .5*Math.log(2*Math.PI)+(z+.5)*Math.log(t)-t+Math.log(a);}
+ function A(s){return Math.exp(lg(1-s))*(2*Math.PI)**(s-1);}
+ for(const s of [-2,-1,-.7,-.2,0,.2,.4]){
+ eq(quad(x=>hz(s,x)),0,"I784 mean");
+ for(let k=1;k<=5;k++){eq(quad(x=>hz(s,x)*Math.cos(2*Math.PI*k*x)),A(s)*k**(s-1)*Math.sin(Math.PI*s/2),"I784 cosine");eq(quad(x=>hz(s,x)*Math.sin(2*Math.PI*k*x)),A(s)*k**(s-1)*Math.cos(Math.PI*s/2),"I784 sine");}}
+ function zeta(p){let N=16384,v=0;for(let k=1;k<=N;k++)v+=k**(-p);return v+N**(1-p)/(p-1)-.5*N**(-p)+p/12*N**(-p-1);}
+ for(const s of [-1,-.7,-.3,0,.2])for(const t of [-1,-.6,-.2,0,.1])eq(quad(x=>hz(s,x)*hz(t,x)),2*A(s)*A(t)*Math.cos(Math.PI*(s-t)/2)*zeta(2-s-t),"I785 product");
+ function frac(x){return x-Math.floor(x);}
+ function B2(x){return x*x-x+1/6;}
+ function B4(x){return x**4-2*x**3+x*x-1/30;}
+ for(let m=1;m<=4;m++)for(let n=1;n<=4;n++)for(const a of [0,.2,.5]){
+ let d=m,k=n;while(k){let q=d%k;d=k;k=q;}let M=m/d,N=n/d,b=.3;
+ let cuts=[0,1];for(let j=0;j<=m+1;j++){let x=(j-a)/m;if(x>0&&x<1)cuts.push(x);}for(let j=0;j<=n+1;j++){let x=(j-b)/n;if(x>0&&x<1)cuts.push(x);}cuts.sort((a,b)=>a-b);
+ let v=0;for(let j=1;j<cuts.length;j++)v+=sim(x=>B2(frac(m*x+a))*B2(frac(n*x+b))/4,cuts[j-1],cuts[j],128);
+ eq(v,-B4(frac(N*a-M*b))/(24*N*N*M*M),"I785 shifted Bernoulli");
+ }
+ const C=.5772156649015328606+Math.log(2*Math.PI),N=32768;
+ let v=0;function f(n){return ((C+Math.log(n))**2+Math.PI**2/4)/n**2;}
+ for(let n=1;n<=N;n++)v+=f(n);const L=C+Math.log(N);
+ v+=(L*L+2*L+2+Math.PI**2/4)/N-.5*f(N);
+ eq(quad(x=>(lg(x)-.5*Math.log(2*Math.PI))**2),v/(2*Math.PI*Math.PI),"I786 logGamma variance");
+ function T(s,t,u){let v=0;for(let m=1;m<=1536;m++)for(let n=1;n<=1536;n++)v+=m**(s-1)*n**(t-1)*(m+n)**(u-1);return v;}
+ for(const [s,t,u] of [[-1,-1,-2],[-1,-2,-2],[-2,-2,-2],[-.8,-1,-1.2]]){
+ let v=2*A(s)*A(t)*A(u)*(Math.cos(Math.PI*(s+t-u-1)/2)*T(s,t,u)+Math.cos(Math.PI*(s+u-t-1)/2)*T(s,u,t)+Math.cos(Math.PI*(t+u-s-1)/2)*T(t,u,s));
+ eq(quad(x=>hz(s,x)*hz(t,x)*hz(u,x)),v,"I787 triple");
+ }
+ return {count,max};
+}
+console.log("I784--I787",auditHurwitzCorrelations());
