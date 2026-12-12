@@ -107,18 +107,27 @@
 - 填空、选择、判断、计算、证明五类共 500 道题均已完成专项编者复核，尚未取得外部独立审校认证。
 - 本轮工作流运行 48963178172（queued/null），任务状态：500题结构与索引一致性：failure；最小运行器诊断（不检出源码）：null；重点数学答案符号抽检：null；全书 XeLaTeX 中文编译：skipped。 本轮未取得完整 PDF 编译及视觉验收结果。全书进入最终成书验收阶段，不标记为出版定稿。详见 [第八轮审校记录](audit/round-08.md)。
 
-## 编译
+## 第九轮成书排版与导航
 
-依赖：Python 3（符号抽检另需 SymPy）、XeLaTeX、中文字体及 LaTeX 宏包（ctex、amsmath、amssymb、geometry、xcolor、enumitem、fancyhdr、booktabs、draftwatermark）。安装 ElegantBook 时使用该文档类，否则使用 ctexbook。
+- 500 题规范化题干文本扫描未发现完全重复，未发现指定草稿字样；语义去重仍待最终复核。题量、难度初评及 405 项索引不变。
+- 统一试题、解析题号及分页预留；修订 JS061 长公式排版。生成 500 对试题/解析定位和 500 个索引跳转，源码集合校验与远端回读一致。
+- 正式主文档仅使用 ElegantBook；新增 [compat.tex](compat.tex)、[build_book.py](build_book.py)、[verify_pdf.py](verify_pdf.py)。正式 PDF 不得以兼容类或旧产物冒充。
+- 八页兼容样例双次编译通过，实际主文档及兼容入口与远端 Git blob 哈希一致；样例 3 个题号、6 个锚点及 9 条导航路径经实际 PDF 检查通过。样例并非全书，未取得正式 ElegantBook 全书验收。
+- 最新查询运行 48964406223：queued/null；最小运行器诊断（不检出源码）：failure；重点数学答案符号抽检：queued；500题结构与索引一致性：queued。 详见 [第九轮审校记录](audit/round-09.md)。
+
+## 编译与最终验收
+
+依赖 Python 3、XeLaTeX、中文字体、ElegantBook 文档类及相应宏包（amsmath、amssymb、geometry、xcolor、enumitem、fancyhdr、booktabs、draftwatermark、needspace、hyperref）。数学抽检另需 SymPy 1.14.0；PDF 导航验收另需 PyMuPDF 1.26.7。
 
 在本目录运行：
 
 ```sh
-python3 assemble.py
 python3 assemble.py --check
-# 可选：安装 sympy 后运行 python3 verify_math.py、python3 verify_calculation.py 和 python3 verify_proof.py
-xelatex -interaction=nonstopmode -halt-on-error main.tex
-xelatex -interaction=nonstopmode -halt-on-error main.tex
+python3 -m pip install 'sympy==1.14.0' 'PyMuPDF==1.26.7'
+python3 build_book.py --math
+python3 verify_pdf.py build/elegantbook/main.pdf
 ```
 
-编译产物为 main.pdf。首次 GitHub Actions 运行 48957872830 失败；拆分工作流后的运行 [48958631270](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48958631270) 中，结构检查和符号抽检两个任务均失败，PDF 编译任务被跳过。两项任务的步骤列表为空，日志下载均返回 404 BlobNotFound，无法确认失败原因，尚未取得全书 PDF。需继续排查 GitHub Actions 执行与日志访问、独立编译和视觉排版，并完成逐题数学复核及难度校准。
+编辑原始分册后先执行 `python3 assemble.py` 同步派生正文。正式构建输出 `build/elegantbook/main.pdf`、`main.log`、`build-result.json`；构建脚本验证实际文档类并拒绝缺字、溢出、未定义引用等指定日志错误。缺少 ElegantBook 时可使用 `python3 build_book.py --compat` 做兼容诊断，产物位于 `build/compat/`，不可作为正式成书。
+
+当前状态：500 道题专项编者复核完成，统一合稿与导航源码已同步；正式全书编译、完整 PDF 导航实测、逐页视觉验收及最终语义查重仍未完成，不标记为出版定稿。历史各轮记录中的数据为当时状态，以最新章节为准。
