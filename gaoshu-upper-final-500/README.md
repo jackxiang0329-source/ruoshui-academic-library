@@ -31,6 +31,30 @@
 
 五份远端源码逐份回读，五类题型均有 100 道试题及对应的 100 条答案或解析，编号连续且一一对应，共计 500 道。当前为完整初稿，不代表数学审校或出版验收完成。下一阶段优先检查跨题型重复、错误答案、证明前提、教材适配性和难度等级，然后统一 ElegantBook 文档及试题篇、答案解析篇，执行 XeLaTeX 编译和 PDF 视觉检查。
 
+## 第一轮去重与统一合稿
+
+已保留原题号、章节配额和客观题答案分布，替换以下 23 道重复或近重复题：
+
+- 选择题：XZ010、XZ015、XZ022、XZ024、XZ036、XZ052、XZ060、XZ061、XZ064、XZ067、XZ081、XZ082、XZ089、XZ091、XZ092、XZ095。
+- 计算题：JS004、JS005、JS044、JS069、JS075、JS085、JS091。
+
+本轮为定向筛查，不代表全书语义去重或逐题独立数学复核已完成。
+
+统一主文档 [main.tex](main.tex) 已建立，包含简洁封面、前言、目录、试题篇、答案解析篇与“三千弱水杂谈”水印。五份独立分册继续作为内容的唯一维护来源；[generated/questions.tex](generated/questions.tex) 和 [generated/answers.tex](generated/answers.tex) 为自动派生正文，避免直接编辑生成文件。
+
+合稿时实际对远端原始源码进行了编号、每章题量、花括号配对、数学模式边界、LaTeX 环境配对、选择题每题四项及答案分布、判断题正误分布检查，均符合预设条件。该检查由本轮合稿程序完成，不等于已执行独立的 Python 脚本或 XeLaTeX 编译。
+
 ## 编译
 
-在本目录使用 XeLaTeX 分别编译 01-fill.tex、02-choice.tex、03-judgment.tex、04-calculation.tex 与 05-proof.tex，每份通常编译两次以更新目录。安装 ElegantBook 时优先使用该类，否则使用 ctexbook。当前保留五份独立源码，后续统一为试题篇、答案解析篇及知识点索引。远端暂仅保存源码，第二至五批尚未进行真实编译验收。
+依赖：Python 3、XeLaTeX、中文字体及 LaTeX 宏包（ctex、amsmath、amssymb、geometry、xcolor、enumitem、fancyhdr、booktabs、draftwatermark）。安装 ElegantBook 时使用该文档类，否则使用 ctexbook。
+
+在本目录运行：
+
+```sh
+python3 assemble.py
+python3 assemble.py --check
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+```
+
+编译产物为 main.pdf。当前合稿源码已提交，尚未完成本次实际编译、PDF 视觉验收、全书逐题独立数学审校、统一知识点索引和难度校准。选择题及判断题仍有难度标签待补充。
