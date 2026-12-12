@@ -232,3 +232,51 @@ function auditSimplexMatrixDickman(){
  return {cases,maxerr,groups};
 }
 console.log(JSON.stringify({simplexMatrixDickmanAudit:auditSimplexMatrixDickman()},null,2));
+
+function auditDiskGramDistance(){
+ let cases=0,maxerr=0,exact=0;const groups={};
+ function check(g,a,b,tol=1e-9){const e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" ("+e+")");cases++;groups[g]=(groups[g]||0)+1;maxerr=Math.max(maxerr,e)}
+ function eq(g,a,b){if(a!==b)throw Error(g+" exact mismatch");cases++;exact++;groups[g]=(groups[g]||0)+1}
+ function simp(f,a,b,n=4096){if(a===b)return 0;let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return (b-a)*v/(3*n)}
+ function fact(n){let v=1n;for(let j=2;j<=n;j++)v*=BigInt(j);return v}
+ for(let a=0;a<=3;a++)for(let n=0;n<=6;n++){
+  const h=Number(fact(a+1)*fact(n))/Number(fact(n+a+1));
+  check("I510 monomial norm",simp(v=>(a+1)*v**n*(1-v)**a,0,1),h);
+  for(const z of [.2,.5,.8]){
+   let v=0,N=128;
+   // angular coefficient extracted from complex powers by binomial series
+   for(let j=0;j<N;j++){let t=2*Math.PI*j/N,x=z*.7*Math.cos(t),y=-z*.7*Math.sin(t),den=(1-x)**2+y*y,rr=(1-x)/den,ii=y/den,re=1,im=0;
+    for(let k=0;k<a+2;k++)[re,im]=[re*rr-im*ii,re*ii+im*rr];
+    v+=re*Math.cos(n*t)-im*Math.sin(n*t)
+   }
+   check("I510 angular coefficient",v/N,(z*.7)**n/h);
+  }
+ }
+ for(const a of [0,1,2])for(const b of [.5,1,2.5])for(const z of [.2,.5,.8]){
+  let term=1,F=1;for(let n=0;n<1000;n++){term*=(b+n)**2/(a+2+n)/(n+1)*z*z;F+=term;if(term<1e-17*F)break}
+  const direct=simp(r=>{let v=0,N=128;for(let j=0;j<N;j++)v+=(1-2*z*r*Math.cos(2*Math.PI*j/N)+z*z*r*r)**(-b);return 2*(a+1)*r*(1-r*r)**a*v/N},0,1,1024);
+  check("I511 disk quadrature",direct,F);
+ }
+ // Exact rational determinant by integer scaling and fraction-free elimination.
+ function gcd(a,b){return b===0n?(a<0n?-a:a):gcd(b,a%b)}
+ function lcm(a,b){return a/gcd(a,b)*b}
+ function detInt(A){A=A.map(r=>r.slice());let prev=1n;for(let k=0;k<A.length-1;k++){let pivot=A[k][k];if(!pivot)throw Error("zero pivot");for(let i=k+1;i<A.length;i++)for(let j=k+1;j<A.length;j++){let v=A[i][j]*pivot-A[i][k]*A[k][j];if(v%prev)throw Error("Bareiss division");A[i][j]=v/prev}for(let i=k+1;i<A.length;i++)A[i][k]=0n;prev=pivot}return A.at(-1).at(-1)}
+ function gram(a){let n=a.length,L=1n;for(const x of a)for(const y of a)L=lcm(L,BigInt(x+y));return {num:detInt(a.map(x=>a.map(y=>L/BigInt(x+y)))),den:L**BigInt(n)}}
+ for(let n=1;n<=8;n++)for(const step of [1,2,3]){let a=Array.from({length:n},(_,i)=>1+i*step),g=gram(a),p=1n,q=1n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(i<j)p*=BigInt(a[j]-a[i])**2n;q*=BigInt(a[i]+a[j])}eq("I512 exact Gram",g.num*q,g.den*p)}
+ for(let n=1;n<=10;n++){let L=1n;for(let k=1;k<=2*n-1;k++)L=lcm(L,BigInt(k));let D=detInt(Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>L/BigInt(i+j+1)))),p=1n,q=1n;for(let k=0;k<n;k++)p*=fact(k)**4n;for(let k=0;k<2*n;k++)q*=fact(k);eq("I513 exact Hilbert determinant",D*q,L**BigInt(n)*p)}
+ for(let n=1;n<=6;n++)for(const q of [n+1,n+3,n+5]){let a=Array.from({length:n},(_,i)=>i+1),g=gram(a),h=gram([...a,q]),p=1n,d=BigInt(2*q);for(const x of a){p*=BigInt(q-x)**2n;d*=BigInt(q+x)**2n}eq("I514 exact determinant ratio",h.num*g.den*d,h.den*g.num*p)}
+ // Discrete distributions: independent pair sums versus CDF and quantile integration.
+ const distributions=[{x:[-2,0,3],p:[.2,.5,.3]},{x:[-1,1,2,4],p:[.1,.4,.2,.3]},{x:[0],p:[1]},{x:[-3,5],p:[.6,.4]}];
+ const cdf=(d,t)=>d.x.reduce((v,x,i)=>v+(x<=t?d.p[i]:0),0);
+ const dist=(a,b)=>a.x.reduce((v,x,i)=>v+b.x.reduce((w,y,j)=>w+a.p[i]*b.p[j]*Math.abs(x-y),0),0);
+ for(const a of distributions){let u=0,v=0;for(let i=0;i<a.x.length;i++){let w=u+a.p[i];v+=2*a.x[i]*(w*w-w-u*u+u);u=w}check("I515 discrete quantile",dist(a,a),v);
+  for(const b of distributions){const cuts=[...new Set([...a.x,...b.x])].sort((x,y)=>x-y);let sum=0;for(let j=1;j<cuts.length;j++)sum+=2*(cuts[j]-cuts[j-1])*(cdf(a,(cuts[j]+cuts[j-1])/2)-cdf(b,(cuts[j]+cuts[j-1])/2))**2;check("I516 discrete CDF",sum,2*dist(a,b)-dist(a,a)-dist(b,b))}
+ }
+ // Exponential distributions give an independently integrable rational frequency kernel.
+ for(const a of [.4,1,2,3])for(const b of [.5,1,2.5]){
+  const freq=2/Math.PI*simp(v=>{const t=v/(1-v);return v===1?0:(a-b)**2/((a*a+t*t)*(b*b+t*t)*(1-v)**2)},0,1);
+  check("I517 exponential characteristic integral",freq,1/a+1/b-4/(a+b));
+ }
+ return {cases,exact,maxerr,groups};
+}
+console.log(JSON.stringify({diskGramDistanceAudit:auditDiskGramDistance()},null,2));
