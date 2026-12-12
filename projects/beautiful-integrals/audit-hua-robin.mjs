@@ -764,3 +764,45 @@ function auditFractionalFejer(){
  return {cases,exact,maxerr,groups};
 }
 console.log(JSON.stringify({fractionalFejerAudit:auditFractionalFejer()},null,2));
+
+function auditFermiGauss(){
+ let cases=0,maxerr=0;const groups={};
+ function check(g,a,b,tol=1e-9){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" ("+e+")");cases++;groups[g]=(groups[g]||0)+1;maxerr=Math.max(maxerr,e)}
+ function simp(f,a,b,n=32768){let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return (b-a)*v/(3*n)}
+ function fact(n){let v=1;for(let j=2;j<=n;j++)v*=j;return v}
+ const f=(x,a)=>1/(1+Math.exp(x-a)),A=(m,a)=>simp(x=>x**m*f(x,a),0,65);
+ for(let m=0;m<=6;m++)for(const a of [-2,-1,-.3]){
+  let v=0;for(let k=1;k<=200;k++)v+=(-1)**(k-1)*Math.exp(k*a)/k**(m+1);
+  check("I594 negative chemical potential",A(m,a),fact(m)*v)
+ }
+ // Odd moments are computed independently by the eta-series with Euler acceleration.
+ function eta(s){let row=Array.from({length:60},(_,i)=>1/(i+1)**s),v=0;for(let j=0;j<60;j++){v+=row[0]/2**(j+1);row=row.slice(0,-1).map((x,i)=>x-row[i+1])}return v}
+ for(let m=0;m<=6;m++)for(const a of [0,.5,1,3,5]){
+  let p=a**(m+1)/(m+1);for(let j=1;j<=m;j+=2)p+=2*fact(m)/fact(m-j)*a**(m-j)*eta(j+1);
+  check("I595 reflection polynomial",A(m,a)-(-1)**m*A(m,-a),p)
+ }
+ for(const a of [-2,-.4,0,1,2])for(const b of [-2,-.4,0,1,2]){
+  let x=Math.exp(a),y=Math.exp(b),v=a===b?Math.log1p(x)-x/(1+x):(y*Math.log1p(x)-x*Math.log1p(y))/(y-x);
+  check("I596 Fermi overlap",simp(t=>f(t,a)*f(t,b),0,50),v)
+ }
+ function P(n,x){if(n===0)return 1;let a=1,b=x;for(let k=1;k<n;k++)[a,b]=[b,((2*k+1)*x*b-k*a)/(k+1)];return b}
+ const der=(n,x)=>n*(P(n-1,x)-x*P(n,x))/(1-x*x);
+ const K=(n,x,y)=>{let v=0;for(let j=0;j<n;j++)v+=(2*j+1)*P(j,x)*P(j,y)/2;return v};
+ for(let n=1;n<=12;n++){
+  for(const x of [-.7,0,.4,1]){
+   const k=K(n,x,x);
+   check("I597 normalized minimizing polynomial",simp(t=>(K(n,x,t)/k)**2,-1,1),1/k);
+  }
+  let xs=[],ws=[];
+  for(let j=1;j<=n;j++){
+   let x=Math.cos(Math.PI*(j-.25)/(n+.5));for(let z=0;z<30;z++){let dx=P(n,x)/der(n,x);x-=dx;if(Math.abs(dx)<1e-15)break}
+   xs.push(x);let w=2/((1-x*x)*der(n,x)**2);ws.push(w);check("I600 Legendre node weight",w,1/K(n,x,x));
+  }
+  for(let m=0;m<2*n;m++)check("I598 monomial quadrature",xs.reduce((v,x,i)=>v+ws[i]*x**m,0),m%2?0:2/(m+1));
+  // For f(x)=x^(2n), the error equals the squared norm of the monic orthogonal polynomial.
+  let c=1;for(let j=1;j<=n;j++)c*=(2*j-1)/j;
+  check("I599 sharp monomial remainder",2/(2*n+1)-xs.reduce((v,x,i)=>v+ws[i]*x**(2*n),0),2/((2*n+1)*c*c))
+ }
+ return {cases,maxerr,groups};
+}
+console.log(JSON.stringify({fermiGaussAudit:auditFermiGauss()},null,2));
