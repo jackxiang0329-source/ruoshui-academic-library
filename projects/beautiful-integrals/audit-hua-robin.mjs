@@ -2561,3 +2561,37 @@ function auditBernoulliGcdGram(){
  return {count,max};
 }
 console.log("I813--I816",auditBernoulliGcdGram());
+
+
+// I817--I820：实阶频率匹配、素数幂矩阵与锐常数的有限抽检。
+function auditFractionalGcd(){
+ let count=0,max=0,bounds=0;
+ function eq(a,b,label){let e=Math.abs(a-b)/Math.max(1,Math.abs(a),Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(label+": "+e);count++;max=Math.max(max,e);}
+ function gcd(a,b){while(b){let c=a%b;a=b;b=c;}return a;}
+ const zeta2=Math.PI*Math.PI/6;
+ for(let m=1;m<=12;m++)for(let n=1;n<=12;n++){
+ let d=gcd(m,n),M=m/d,N=n/d,T=4096,K=Math.floor(T/Math.max(M,N)),v=0;
+ for(let j=1;j<=K;j++)v+=1/(M*N*j*j*zeta2);
+ let target=1/(M*N);
+ if(v>target+1e-12||target-v>1/(M*N*zeta2*K)+1e-12)throw Error("I817 truncation");bounds++;
+ }
+ for(const q of [.1,.25,.5,.7,.9])for(let k=0;k<=12;k++){
+ let v=0,N=4096;for(let j=0;j<N;j++){let x=2*Math.PI*j/N;v+=(1-q*q)/(1-2*q*Math.cos(x)+q*q)*Math.cos(k*x)/N;}eq(v,q**k,"I818 Fourier");
+ }
+ const primes=[2,3,5];
+ for(const a of [.6,.9,1,1.5,2]){
+ let S=[];for(let i=0;i<=3;i++)for(let j=0;j<=2;j++)for(let k=0;k<=1;k++)S.push({n:2**i*3**j*5**k,e:[i,j,k]});
+ for(const u of S)for(const v of S){let k=(gcd(u.n,v.n)**2/(u.n*v.n))**a,t=primes.reduce((s,p,i)=>s*p**(-a*Math.abs(u.e[i]-v.e[i])),1);eq(k,t,"I819 tensor");}
+ for(const p of primes){let q=p**(-a),hi=(1+q)/(1-q),lo=1/hi;
+ for(const N of [4,16,64,256]){let plus=1,minus=1;for(let j=1;j<N;j++){plus+=2*(1-j/N)*q**j;minus+=2*(1-j/N)*(-q)**j;}
+ if(plus>hi+1e-12||minus<lo-1e-12)throw Error("I819 bounds");bounds+=2;
+ let bp=2*q/(N*(1-q)**2)+2*q**N/(1-q);
+ if(hi-plus>bp+1e-12||Math.abs(minus-lo)>bp+1e-12)throw Error("I819 approximation");bounds+=2;
+ }
+ }
+ }
+ let prod=1;for(let p=2;p<=10000;p++){let prime=true;for(let d=2;d*d<=p;d++)if(p%d===0){prime=false;break;}if(prime)prod*=(1+p**-2)/(1-p**-2);}
+ if(prod>2.5||2.5-prod>0.001)throw Error("I820 Euler product");bounds++;
+ return {count,max,bounds};
+}
+console.log("I817--I820",auditFractionalGcd());
