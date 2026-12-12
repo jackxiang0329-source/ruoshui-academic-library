@@ -2325,3 +2325,40 @@ function auditHurwitzCorrelations(){
  return {count,max};
 }
 console.log("I784--I787",auditHurwitzCorrelations());
+
+// I788--I791: 带权 Green 核、交错单纯形系数及谱矩有限复核。
+function auditWeightedBesselGreen(){
+ let count=0,max=0;
+ function eq(a,b,label){const e=Math.abs(a-b)/Math.max(1,Math.abs(a),Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(label+": "+e);count++;max=Math.max(max,e);}
+ function sim(f,a,b,n=16384){let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+(b-a)*i/n);return s*(b-a)/(3*n);}
+ function g(a,x){return a===2?-Math.log(x):-Math.expm1((2-a)*Math.log(x))/(2-a);}
+ // 直接组合权与核，避免在奇异端点先计算巨大 g 再平方。
+ function wg(a,x){return a===2?-x*Math.log(x):(x**(a-1)-x)/(2-a);}
+ for(const a of [.5,1,1.5,2,2.5,3,4,5,6,8]){
+  let nu=a/2-1;
+  eq(sim(v=>v===0?0:8*v**7*wg(a,v**8),0,1),1/(2*a),"I788 trace");
+  eq(2/a*sim(v=>v===0?0:8*v**15*wg(a,v**8)**2,0,1),1/(16*(nu+1)**2*(nu+2)),"I790 trace square");
+  for(let n=1;n<=8;n++){
+   let c=1,integrated=1;for(let j=1;j<=n;j++){c/=4*j*(nu+j);integrated/=((a+2*j-2)*(2*j));}
+   eq(c,integrated,"I789 simplex coefficient");
+  }
+  for(const z of [-5,-2,-.5,.1,.4]){
+   let c=1,D=1,Dp=0,Dpp=0;for(let j=1;j<=60;j++){c/=-4*j*(nu+j);D+=c*z**j;Dp+=j*c*z**(j-1);if(j>=2)Dpp+=j*(j-1)*c*z**(j-2);}
+   eq(z*Dpp+(nu+1)*Dp+D/4,0,"I790 determinant ODE");
+   let term=1,shift=1;for(let j=1;j<=60;j++){term*=-z/(4*j*(nu+1+j));shift+=term;}
+   eq(-Dp/D,shift/(4*(nu+1)*D),"I791 resolvent ratio");
+  }
+ }
+ for(const a of [1,2,3,4,6]){
+  const n=512;let tr=0,tr2=0,one=0,two=0,sw=0;
+  for(let i=0;i<n;i++){let x=(i+.5)/n,w=x**(a-1)/n,v=g(a,x);tr+=v*w;tr2+=v*v*w*w+2*v*v*w*sw;sw+=w;}
+  for(let i=0;i<n;i++){let x=(i+.5)/n,w=x**(a-1)/n;one+=g(a,x)*w;for(let j=0;j<n;j++){let y=(j+.5)/n;two+=g(a,Math.max(x,y))**2*w*y**(a-1)/n;}}
+  eq(tr,one,"I788 discrete trace");eq(tr2,two,"I790 discrete trace");
+ }
+ // nu=-1/2: D=cos sqrt(z)；nu=1/2: D=sin sqrt(z)/sqrt(z)。
+ for(const z of [.1,.5,1,2,3,5,8]){
+  for(const nu of [-.5,.5]){let term=1,d=1;for(let j=1;j<=40;j++){term*=-z/(4*j*(nu+j));d+=term;}eq(d,nu<0?Math.cos(Math.sqrt(z)):Math.sin(Math.sqrt(z))/Math.sqrt(z),"I789 half order");}
+ }
+ return {count,max};
+}
+console.log("I788--I791",auditWeightedBesselGreen());

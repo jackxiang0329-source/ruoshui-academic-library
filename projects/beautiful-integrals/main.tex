@@ -10518,4 +10518,121 @@ $\int_0^1v^{m+n-1}(-\log v)^{-u}dv=\Gamma(1-u)(m+n)^{u-1}$，
 得积分式；这是 I165 的实参数扩展。零端多对数乘积为 $O(v^2)$，一端两多对数有界，且 $-u>0$，因此积分有限。本式不声称任意复参数或临界边界也可直接交换三重 Fourier 级数。
 \end{proof}
 \Source{新增：I784、I165；零总频率约束与正 Mellin 积分}
+\chapter{Bessel 型带权 Green 核的行列式与倒幂谱积分}
+设 $\nu>-1$，$a=2\nu+2>0$，在 $(0,1)$ 上使用测度 $d\mu(x)=x^{a-1}dx$。定义
+\[
+ g(x)=\int_x^1 r^{1-a}dr,\qquad
+ G(x,y)=g(\max(x,y)),\qquad 0<x,y<1.
+\]
+当 $a=2$ 时 $g(x)=-\log x$；当 $a\ne2$ 时 $g(x)=(1-x^{2-a})/(2-a)$。端点可能奇异，以下不假设核在闭正方形上有界。
+\IntEntry{I788}{带权 Green 核的正迹类分解与精确迹积分}
+记 $K$ 为以 $G$ 为核的 $L^2(\mu)$ 算子，则 $K$ 为正、单射、迹类算子，并且
+\[
+ \operatorname{tr}K=\int_0^1G(x,x)x^{a-1}dx
+ =\frac1{2a}=\frac1{4(\nu+1)}.
+\]
+\begin{proof}
+定义从 $L^2(\mu)$ 到 $L^2((0,1),dr)$ 的算子
+$(Vf)(r)=r^{(1-a)/2}\int_0^r f(x)d\mu(x)$。
+其核的 Hilbert--Schmidt 范数平方由 Tonelli 得
+\[
+ \|V\|_{\mathrm{HS}}^2
+ =\int_0^1 r^{1-a}\int_0^r x^{a-1}dx\,dr
+ =\frac1{2a}.
+\]
+计算内积可知 $K=V^*V$，核为所定义的 $G$，故 $K$ 正且迹类，迹等于 $\|V\|_{\mathrm{HS}}^2$。若 $Kf=0$，则 $Vf=0$，而 $f$ 关于有限测度 $\mu$ 可积，故其原函数 $\int_0^r f\,d\mu$ 连续且处处为零，从而 $f=0$ 几乎处处。对角积分用 Tonelli 交换 $x,r$ 即得同一常数。这个论证不依赖对奇异端点核使用连续核迹公式。
+\end{proof}
+\Source{新增：I220、I331；Hilbert--Schmidt 因子分解与正积分换序}
+\IntEntry{I789}{带权 Green 行列式的交错单纯形积分与 Bessel 整函数}
+定义 $D_\nu(z)=\det(I-zK)$，则对任意复数 $z$，
+\[
+\begin{aligned}
+ D_\nu(z)&=\sum_{n=0}^\infty
+ \frac{(-z/4)^n}{n!(\nu+1)_n},\\
+ (\nu+1)_n&=\prod_{j=1}^n(\nu+j),\quad(\nu+1)_0=1 .
+\end{aligned}
+\]
+特别地，对 $z>0$，
+\[
+ D_\nu(z)=\Gamma(\nu+1)
+ \left(\frac2{\sqrt z}\right)^\nu J_\nu(\sqrt z).
+\]
+\begin{proof}
+由 I788，$K$ 为正迹类。其第 $n$ 个 Fredholm 系数为
+\[
+ c_n=\frac1{n!}\int_{(0,1)^n}\det[G(x_i,x_j)]_{i,j=1}^n
+ \prod_{i=1}^n d\mu(x_i).
+\]
+为说明奇异端点下该公式仍合法，将 $V$ 的值域沿任意完整正交基作有限维投影 $P_N$，则 $V^*P_NV$ 为正有限秩算子，并在迹范数中趋于 $K$，因为
+$\operatorname{tr}(V^*(I-P_N)V)=\|(I-P_N)V\|_{\mathrm{HS}}^2\to0$。
+其 Gram 核逐点趋于 $G$，且由 Hadamard 不等式，行列式介于0与 $\prod_i g(x_i)$ 之间。后者可积（I788）；有限秩 Andr\'eief 公式（I58）、支配收敛与迹类行列式的迹范数连续性给出上述系数公式（亦可用整个函数紧集一致收敛再提取系数）。
+在 $0<x_1<\cdots<x_n<1$ 上，设 $x_{n+1}=1$，逐行作相邻差，或用三角 Gram 分解，得到
+\[
+ \det[G(x_i,x_j)]=\prod_{i=1}^n[g(x_i)-g(x_{i+1})].
+\]
+代入 $g$ 的积分表示，利用对称性消去 $n!$，便有
+\[
+ c_n=\int_{0<x_1<r_1<\cdots<x_n<r_n<1}
+ \prod_{i=1}^n x_i^{a-1}r_i^{1-a}\,dx_i\,dr_i.
+\]
+从最内层 $x_1,r_1$ 开始依次积分。若前 $j-1$ 对积分在上限 $x_j$ 下贡献 $C_{j-1}x_j^{2j-2}$，则再积分 $x_j,r_j$ 得
+$C_j=C_{j-1}/[(a+2j-2)(2j)]$，并在下一上限处产生 $2j$ 次幂。因此
+$c_n=\prod_{j=1}^n[(a+2j-2)(2j)]^{-1}
+=1/[4^n n!(\nu+1)_n]$。
+Fredholm 展开给第一式。由 Bessel 函数的幂级数定义，正实 $z$ 下第二式成立。整个函数表达不需要为复数的非整数幂额外选择支路。
+\end{proof}
+\Source{新增：I58、I788；Gram 行列式、交错单纯形与 Bessel 幂级数}
+\IntEntry{I790}{Bessel 正零点的倒幂和与 Rayleigh 递推积分}
+记 $j_{\nu,k}$ 为 $J_\nu$ 的正零点，按重数排列。对整数 $m\ge1$，有
+\[
+ \sigma_m=\sum_{k\ge1}j_{\nu,k}^{-2m}
+ =\int_{(0,1)^m}\prod_{i=1}^mG(x_i,x_{i+1})
+ \prod_{i=1}^m d\mu(x_i),\quad x_{m+1}=x_1 .
+\]
+这些量满足
+\[
+ \sigma_1=\frac1{4(\nu+1)},\qquad
+ (\nu+m)\sigma_m=\sum_{i=1}^{m-1}\sigma_i\sigma_{m-i}
+ \quad(m\ge2).
+\]
+特别地，
+\[
+ \sigma_2=\frac1{16(\nu+1)^2(\nu+2)},\qquad
+ \sigma_3=\frac1{32(\nu+1)^3(\nu+2)(\nu+3)}.
+\]
+\begin{proof}
+由 I788，$K$ 为正单射紧算子且非零本征值 $\lambda_k$ 可求和。迹类谱乘积
+$D_\nu(z)=\prod_k(1-z\lambda_k)$ 的零点恰为 $\lambda_k^{-1}$，按重数计；乘积在紧集上一致收敛且在非零因子的点不消失。由 I789，这些零点与正 Bessel 零点的平方对应，且没有其他零点。因此 $\sigma_m=\operatorname{tr}K^m$。
+当 $m=1$，对角积分已由 I788 证明。对 $m\ge2$，$K$ 为 Hilbert--Schmidt 算子；其迭代核由非负积分换序得到，且 $K^{m-1}$ 仍为 Hilbert--Schmidt。利用两 Hilbert--Schmidt 算子乘积的迹内积公式，即得循环积分。具体可先在非负函数上用 Tonelli 识别迭代核，再以 Hilbert--Schmidt 核的唯一性识别为平方可积代表。所有循环积分有限，因为对应的迹为有限正谱和。
+在原点邻域令 $R(z)=-D_\nu'(z)/D_\nu(z)$，由绝对收敛的谱乘积，
+$R(z)=\sum_{m\ge1}\sigma_m z^{m-1}$。
+直接从 I789 的幂级数得
+$zD_\nu''+(\nu+1)D_\nu'+D_\nu/4=0$，
+从而 $zR'=zR^2-(\nu+1)R+1/4$。比较常数项及 $z^{m-1}$ 的系数即得递推，代入前两阶得特值。这里不预先假定 Bessel 零点的无穷乘积或 Rayleigh 和公式。
+\end{proof}
+\Source{新增：I788、I789、I221；迹类谱乘积与 Riccati 递推}
+\IntEntry{I791}{带权 Bessel Green 预解迹的修正 Bessel 比值}
+对 $t>0$，
+\[
+ \boxed{\operatorname{tr}[K(I+tK)^{-1}]
+ =\sum_{k\ge1}\frac1{j_{\nu,k}^2+t}
+ =\frac{I_{\nu+1}(\sqrt t)}{2\sqrt t I_\nu(\sqrt t)}.}
+\]
+右端在 $t=0$ 按连续极限取 $1/[4(\nu+1)]$。此外对整数 $r\ge0$，
+\[
+ (-1)^r\frac{d^r}{dt^r}
+ \operatorname{tr}[K(I+tK)^{-1}]
+ =r!\sum_{k\ge1}(j_{\nu,k}^2+t)^{-r-1}>0 .
+\]
+\begin{proof}
+谱定理和 I790 给出第一等号。令 $D_\nu$ 如 I789，逐项对其幂级数微分得
+$D_\nu'(z)=-D_{\nu+1}(z)/[4(\nu+1)]$。
+对 $t>0$，所有谱乘积因子 $1+t\lambda_k$ 均为正，且 $D_\nu(-t)>0$。因此迹等于
+$-D_\nu'(-t)/D_\nu(-t)
+=D_{\nu+1}(-t)/[4(\nu+1)D_\nu(-t)]$。
+由修正 Bessel 函数的正实幂级数，
+$D_\nu(-t)=\Gamma(\nu+1)(2/\sqrt t)^\nu I_\nu(\sqrt t)$，
+约去 Gamma 和幂因子即得所求比值。对谱和逐项微分合法，因为在 $t\ge0$ 的紧区间内第 $r$ 阶导数由 $r!\lambda_k^{r+1}$ 控制，后者可求和；严格正性来自非空正谱。这给出比值函数的完全单调性，也说明零参数的连续值。不把 $t<0$ 时可能出现的谱极点混入本结论。
+\end{proof}
+\Source{新增：I789、I790；正谱预解式与修正 Bessel 幂级数}
 \end{document}
