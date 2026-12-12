@@ -32,6 +32,11 @@ def main():
     args = parser.parse_args()
     mode = "compat" if args.compat else "elegantbook"
     cls = "ctexbook.cls" if args.compat else "elegantbook.cls"
+    out = ROOT / "build" / mode
+    out.mkdir(parents=True, exist_ok=True)
+    # 移除上次残留的同名产物，防止失败后误读旧 PDF 或旧验收记录。
+    for name in ("main.pdf", "main.log", "main.aux", "main.toc", "main.out", "build-result.json"):
+        (out / name).unlink(missing_ok=True)
     for executable in ("xelatex", "kpsewhich"):
         if not shutil.which(executable):
             raise SystemExit("缺少编译工具：" + executable)
@@ -42,11 +47,6 @@ def main():
     if args.math:
         for script in ("verify_math.py", "verify_calculation.py", "verify_proof.py"):
             run([sys.executable, script])
-    out = ROOT / "build" / mode
-    out.mkdir(parents=True, exist_ok=True)
-    # 移除上次残留的同名产物，防止失败后误读旧 PDF 或旧验收记录。
-    for name in ("main.pdf", "main.log", "main.aux", "main.toc", "main.out", "build-result.json"):
-        (out / name).unlink(missing_ok=True)
     source = "compat.tex" if args.compat else "main.tex"
     cmd = ["xelatex", "-interaction=nonstopmode", "-halt-on-error",
            "-file-line-error", "-jobname=main", "-output-directory=" + str(out), source]
