@@ -5,3 +5,9 @@
 五幅历史图修订：eulerquad增大两中点距离；inversion改为精确半径表达；feuerbachconic独立计算九点圆半径；vanaubelcevian与ptolemysecond改用命名路径交点。五幅近期图直接解析远程源码，检查自极交点、笛沙格交点、米克尔圆半径、等动力带权距离、西姆松垂足，初步坐标复核通过。300条、15章、200图、256条显式引用无环，目录、证明环境、索引及图名一致。新增图形回归程序与实际编译情况另记。
 
 最新核查工作流48960641673失败，两任务runner_id=0、steps=[]；本地git ls-remote实际失败（github.com无法解析）。全书编译、完整Python审计、全图视觉验收、原始文献核验及独立终审仍未完成。本轮首次合并检查脚本语法错误，未写入仓库，缩小批次后重新执行。
+
+## 图源坐标回归及实际编译
+
+新增 audit_round27.js，直接读取仓库中五幅近期图的源码，复核交点、共线、正交、共圆、等动力及垂足关系，并另测新证明相关恒等式与特殊垂直构型。实际在连接器中执行同一个 audit 函数，共842次断言，分项{"selfpolar":9,"desargues":7,"miquel":9,"axis":7,"simson":9,"orthogonal":400,"pedal":400,"perpendicular":1}，最大归一化残差1.953914147049366e-8；保存后的Node脚本未另行运行。数值检验不替代证明。
+
+五幅历史修订图复制到临时article测试文档，沿用正文TikZ库和主要样式，执行XeLaTeX（-interaction=nonstopmode -halt-on-error -file-line-error）成功生成3页PDF，经pdftoppm以100dpi渲染并查看组合预览，未见明显裁切或缺失交点。临时PDF不入库。此验收仅涉及五幅修订图，不能替代全书编译。
