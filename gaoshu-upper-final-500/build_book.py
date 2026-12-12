@@ -16,6 +16,7 @@ LOG_ERRORS = {
     "latex_error": r"(?:LaTeX|Package [^\n]+) Error:",
     "overfull_box": r"Overfull \\[hv]box",
     "undefined_reference": r"(?:undefined references|Reference [^\n]+ undefined)",
+    "rerun_required": r"(?:Label\(s\) may have changed|Rerun to get cross-references right|Rerun to get outlines right|rerunfilecheck Warning: File [^\n]+ has changed)",
     "bad_destination": r"(?:destination with the same identifier|destination [^\n]+ does not exist|duplicate destination)",
 }
 
@@ -35,7 +36,7 @@ def main():
     out = ROOT / "build" / mode
     out.mkdir(parents=True, exist_ok=True)
     # 移除上次残留的同名产物，防止失败后误读旧 PDF 或旧验收记录。
-    for name in ("main.pdf", "main.log", "main.aux", "main.toc", "main.out", "build-result.json"):
+    for name in ("main.pdf", "main.log", "main.aux", "main.toc", "main.out", "build-result.json", "navigation.txt"):
         (out / name).unlink(missing_ok=True)
     for executable in ("xelatex", "kpsewhich"):
         if not shutil.which(executable):
