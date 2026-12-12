@@ -572,3 +572,43 @@ function auditChordGaussian(){
  return {cases,exact,maxerr,groups};
 }
 console.log(JSON.stringify({chordGaussianAudit:auditChordGaussian()},null,2));
+
+function auditDedekindPolynomial(){
+ let cases=0,exact=0,maxerr=0;const groups={};
+ function check(g,a,b,tol=1e-9){const e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" ("+e+")");cases++;groups[g]=(groups[g]||0)+1;maxerr=Math.max(maxerr,e)}
+ function eq(g,a,b){if(a!==b)throw Error(g+" exact mismatch");cases++;exact++;groups[g]=(groups[g]||0)+1}
+ function gcd(a,b){return b?gcd(b,a%b):a}
+ function ded(h,k){let v=0n;for(let j=1;j<k;j++)v+=BigInt(2*j-k)*BigInt(2*((h*j)%k)-k);return v}
+ for(let h=1;h<=24;h++)for(let k=1;k<=24;k++)if(gcd(h,k)===1){
+  let v=0;for(let j=1;j<k;j++)v+=1/(Math.tan(Math.PI*j/k)*Math.tan(Math.PI*((h*j)%k)/k));
+  check("I571 cotangent finite spectrum",v/(4*k),Number(ded(h,k))/(4*k*k));
+  eq("I572 exact reciprocity",3n*(BigInt(h*h)*ded(h,k)+BigInt(k*k)*ded(k,h)),BigInt(h*k*(h*h+k*k+1-3*h*k)));
+ }
+ const fact=n=>{let v=1n;for(let j=2;j<=n;j++)v*=BigInt(j);return v};
+ const C=(n,k)=>fact(n)/(fact(k)*fact(n-k));
+ function H(n){let a=Array(n+1).fill(0n);for(let j=0;j<=Math.floor(n/2);j++)a[n-2*j]=(-1n)**BigInt(j)*fact(n)*2n**BigInt(n-2*j)/(fact(j)*fact(n-2*j));return a}
+ function mul(a,b){let c=Array(a.length+b.length-1).fill(0n);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)c[i+j]+=a[i]*b[j];return c}
+ function gaussianScaled(a){let d=Math.floor((a.length-1)/2),v=0n;for(let j=0;j<=d;j++)v+=a[2*j]*fact(2*j)*4n**BigInt(d-j)/fact(j);return [v,4n**BigInt(d)]}
+ for(let a=0;a<=7;a++)for(let b=0;b<=7;b++)for(let c=0;c<=7;c++){
+  let [v,D]=gaussianScaled(mul(mul(H(a),H(b)),H(c)));
+  let i=(a+b-c)/2,j=(a+c-b)/2,k=(b+c-a)/2;
+  let w=[i,j,k].every(x=>x>=0&&Number.isInteger(x))?2n**BigInt(i+j+k)*fact(a)*fact(b)*fact(c)/(fact(i)*fact(j)*fact(k)):0n;
+  eq("I573 exact Hermite triple",v,D*w)
+ }
+ function shift(a,t){let b=Array(a.length).fill(0n);for(let j=0;j<a.length;j++)for(let k=0;k<=j;k++)b[k]+=a[j]*C(j,k)*BigInt(t)**BigInt(j-k);return b}
+ for(let m=0;m<=7;m++)for(let n=0;n<=7;n++)for(const a of [-1,0,2])for(const b of [-2,1]){
+  let [v,D]=gaussianScaled(mul(shift(H(m),a),shift(H(n),b))),w=0n;
+  for(let j=0;j<=Math.min(m,n);j++)w+=fact(m)*fact(n)*2n**BigInt(j)*BigInt(2*a)**BigInt(m-j)*BigInt(2*b)**BigInt(n-j)/(fact(j)*fact(m-j)*fact(n-j));
+  eq("I574 exact shifted Hermite",v,D*w)
+ }
+ // Scale ordinary Laguerre coefficients by m! or n! to keep exact integers.
+ function L(n){return Array.from({length:n+1},(_,j)=>(-1n)**BigInt(j)*C(n,j)*fact(n)/fact(j))}
+ for(let m=0;m<=10;m++)for(let n=0;n<=10;n++)for(const s of [1,2,3,5]){
+  let a=mul(L(m),L(n)),v=0n,w=0n;
+  for(let j=0;j<a.length;j++)v+=a[j]*fact(j)*BigInt(s)**BigInt(m+n-j);
+  for(let j=0;j<=Math.min(m,n);j++)w+=C(m,j)*C(n,j)*BigInt(s-1)**BigInt(m+n-2*j);
+  eq("I575 exact Laplace product",v,fact(m)*fact(n)*w)
+ }
+ return {cases,exact,maxerr,groups};
+}
+console.log(JSON.stringify({dedekindPolynomialAudit:auditDedekindPolynomial()},null,2));
