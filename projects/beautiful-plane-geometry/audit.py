@@ -25,6 +25,7 @@ for i,m in enumerate(entries):
     assert chapter==entry["chapter"] and i+1==entry["order"],m[1]
     own_figs=re.findall(r"\\GeoFigure\{([^}]+)\}",block)
     assert own_figs==([entry["slug"]] if entry["figure"] else []),("定理与配图归属不一致",m[1],own_figs)
+    assert not re.search(r"第\s*\d{1,3}\s*条",block),("正文数字条目引用必须使用GeoRef",m[1])
     refs=sorted(set(re.findall(r"\\GeoRef\{(\d{3})\}",block)))
     assert refs==dependencies[m[1]]==entry["explicit_references"],m[1]
     assert all(k in by_id and k!=m[1] for k in refs),m[1]
