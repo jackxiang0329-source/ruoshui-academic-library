@@ -1673,3 +1673,37 @@ function auditMultiMass(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({multiMassAudit:auditMultiMass()},null,2));
+
+function auditDerivativeMass(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b,tol=1e-9){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ const x=[-2,-1,0,1,2,3],w=[1,2,3,3,2,1],dot=(a,b)=>a.reduce((s,u,i)=>s+u*b[i],0),v=(p,z)=>p.reduceRight((s,c)=>s*z+c,0);
+ function bin(n,k){let q=1;for(let j=1;j<=k;j++)q*= (n-j+1)/j;return q}
+ function L(p,a,j){let s=0;for(let k=j;k<p.length;k++)s+=p[k]*bin(k,j)*a**(k-j);return s}
+ const ip=(p,q,ww=w)=>x.reduce((s,z,i)=>s+ww[i]*v(p,z)*v(q,z),0);
+ function orth(n,inner){let P=[],H=[];for(let k=0;k<=n;k++){let p=Array(k+1).fill(0);p[k]=1;for(let j=0;j<k;j++){let c=inner(p,P[j])/H[j];for(let i=0;i<=j;i++)p[i]-=c*P[j][i]}P.push(p);H.push(inner(p,p))}return {P,H}}
+ function solve(M,b){let A=M.map((r,i)=>[...r,b[i]]),n=b.length;for(let k=0;k<n;k++){let p=A[k][k];for(let j=k;j<=n;j++)A[k][j]/=p;for(let i=0;i<n;i++)if(i!==k){let c=A[i][k];for(let j=k;j<=n;j++)A[i][j]-=c*A[k][j]}}return A.map(r=>r[n])}
+ function det(M){let A=M.map(r=>[...r]),d=1;for(let k=0;k<A.length;k++){let p=A[k][k];d*=p;for(let i=k+1;i<A.length;i++){let c=A[i][k]/p;for(let j=k+1;j<A.length;j++)A[i][j]-=c*A[k][j]}}return d}
+ function K(o,n,z,y){let s=0;for(let i=0;i<=n;i++)s+=v(o.P[i],z)*v(o.P[i],y)/o.H[i];return s}
+ const O=orth(4,ip);
+ for(const nodes of [[[-.5,0],[-.5,1]],[[-1,0],[-1,1],[1,0]],[[.2,0],[.2,1],[.2,2]]])for(const t of [.2,1,3]){
+  const r=nodes.length,F=p=>nodes.map(([a,j])=>L(p,a,j));
+  const T=Array.from({length:r},(_,i)=>Array.from({length:r},(_,j)=>t*((i===j?1:0)+.25)));
+  const Ti=Array.from({length:r},(_,i)=>Array.from({length:r},(_,j)=>((i===j?1:0)-.25/(1+.25*r))/t));
+  const inner=(p,q)=>ip(p,q)+dot(F(p),T.map(row=>dot(row,F(q))));
+  const N=orth(4,inner),U=O.P.map(F);
+  const B=n=>Array.from({length:r},(_,i)=>Array.from({length:r},(_,j)=>U.slice(0,n+1).reduce((s,u,k)=>s+u[i]*u[j]/O.H[k],0)));
+  const A=n=>B(n).map((row,i)=>row.map((z,j)=>z+Ti[i][j]));
+  const k=(n,z)=>Array.from({length:r},(_,i)=>U.slice(0,n+1).reduce((s,u,j)=>s+u[i]*v(O.P[j],z)/O.H[j],0));
+  for(let n=0;n<=4;n++){let c=solve(A(n-1),U[n]);ck("I707 Gram ratio",N.H.slice(0,n+1).reduce((s,z,i)=>s*z/O.H[i],1),det(A(n))*det(T));ck("I708 norm",N.H[n],O.H[n]+dot(U[n],c));
+   for(const z of [-1.5,-.3,0,1.2,2.2]){ck("I708 polynomial",v(N.P[n],z),v(O.P[n],z)-dot(k(n-1,z),c));for(const y of [-.7,0,1.5])ck("I709 kernel",K(N,n,z,y),K(O,n,z,y)-dot(k(n,z),solve(A(n),k(n,y))))}
+   if(n>=r-1){const b=nodes.map((_,i)=>i-.75),co=solve(B(n),b);let q=Array(n+1).fill(0);for(let j=0;j<=n;j++){let h=dot(U[j],co)/O.H[j];for(let l=0;l<=j;l++)q[l]+=h*O.P[j][l]}F(q).forEach((z,i)=>ck("I709 constraints",z,b[i]));ck("I709 minimum",ip(q,q),dot(b,co));ck("I709 penalty",inner(q,q),dot(b,co)+dot(b,T.map(row=>dot(row,b))))}
+   if(n>=r){const W=z=>nodes.reduce((s,[a])=>s*(z-a),1);const weighted=orth(n-r,(p,q)=>ip(p,q,w.map((u,i)=>u*W(x[i])**2)));for(const z of [-1.3,.4,2.1])for(const y of [-.4,1.1])ck("I710 squared weight",K(O,n,z,y)-dot(k(n,z),solve(B(n),k(n,y))),W(z)*W(y)*K(weighted,n-r,z,y))}
+  }
+ }
+ // Exact finite-difference coefficient identities, including the first correction.
+ for(let j=0;j<=5;j++)for(let k=0;k<=j;k++){let s=0;for(let l=0;l<=j;l++)s+=(-1)**(j-l)*bin(j,l)*l**k;let fact=1;for(let z=1;z<=j;z++)fact*=z;ck("I711 finite difference exact",s,k===j?fact:0)}
+ // Evaluate the finite difference on monomials at rational binary nodes.
+ for(const a of [-1,0,.5])for(let j=0;j<=3;j++)for(let d=j;d<=5;d++){const e=1/16;let s=0;for(let l=0;l<=j;l++)s+=(-1)**(j-l)*bin(j,l)*(a+l*e)**d;let fact=1;for(let z=1;z<=j;z++)fact*=z;let rhs=0;for(let k=j;k<=d;k++){let delta=0;for(let l=0;l<=j;l++)delta+=(-1)**(j-l)*bin(j,l)*l**k;rhs+=bin(d,k)*a**(d-k)*e**(k-j)*delta/fact}ck("I711 finite Taylor expansion",s/(fact*e**j),rhs)}
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({derivativeMassAudit:auditDerivativeMass()},null,2));
