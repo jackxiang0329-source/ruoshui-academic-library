@@ -1562,3 +1562,35 @@ function auditGammaPoissonSpectrum(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({gammaPoissonSpectrumAudit:auditGammaPoissonSpectrum()},null,2));
+
+function auditMatrixExpGibbs(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ const add=(a,b)=>a.map((v,i)=>v+b[i]),scale=(a,t)=>a.map(v=>v*t),sub=(a,b)=>add(a,scale(b,-1)),mul=(a,b)=>[a[0]*b[0]+a[1]*b[2],a[0]*b[1]+a[1]*b[3],a[2]*b[0]+a[3]*b[2],a[2]*b[1]+a[3]*b[3]],tr=a=>a[0]+a[3],I=[1,0,0,1],zero=[0,0,0,0];
+ function exp(a,t=1){let m=(a[0]+a[3])/2,d=(a[0]-a[3])/2,r=Math.hypot(d,a[1]),u=t*r,k=r===0?t:Math.sinh(u)/r;return scale(add(scale(I,Math.cosh(u)),scale([d,a[1],a[1],-d],k)),Math.exp(t*m))}
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f,n=8){let sum=0,h=1/n/2;for(let j=0;j<n;j++){let q=(2*j+1)*h;for(let i=0;i<4;i++)sum+=h*W[i]*(f(q-h*X[i])+f(q+h*X[i]))}return sum}
+ // Independent power-series coefficients of exp(A+zH).
+ function coeff(A,H,n){let terms=Array.from({length:n+1},()=>zero.slice());terms[0]=I.slice();let out=terms.map(v=>v.slice());for(let k=1;k<=64;k++){terms=terms.map((v,j)=>scale(add(mul(v,A),j?mul(terms[j-1],H):zero),1/k));out=out.map((v,j)=>add(v,terms[j]))}return out[n]}
+ function hess(A,H){let Z=tr(exp(A)),rho=scale(exp(A),1/Z),m=tr(mul(rho,H)),C=sub(H,scale(I,m));return quad(u=>tr(mul(mul(mul(exp(A,1-u),C),exp(A,u)),C)))/Z}
+ for(const A of [[.2,.3,.3,-.7],[1,0,0,-1],[.4,0,0,.4],[-.8,.5,.5,1.2]])for(const H of [[.6,-.4,-.4,.2],[0,1,1,0],[.3,0,0,.3],[1,0,0,-.4]]){
+  for(const t of [.2,1,-.6]){let B=add(A,scale(H,t)),d=sub(exp(B),exp(A));for(let i=0;i<4;i++)ck("I688 Duhamel matrix entry",quad(u=>mul(mul(exp(A,1-u),scale(H,t)),exp(B,u))[i]),d[i])}
+  const C1=coeff(A,H,1),C2=coeff(A,H,2);
+  for(let i=0;i<4;i++){
+   ck("I689 first coefficient",quad(u=>mul(mul(exp(A,1-u),H),exp(A,u))[i]),C1[i]);
+   let v=quad(x=>quad(y=>{let r=x*y;return x*mul(mul(mul(mul(exp(A,1-x),H),exp(A,x-r)),H),exp(A,r))[i]}));
+   ck("I689 second simplex coefficient",v,C2[i])
+  }
+  let Z=tr(exp(A)),Z1=tr(C1),Z2=2*tr(C2);
+  ck("I690 trace first derivative",Z1,tr(mul(exp(A),H)));
+  ck("I690 trace Hessian",Z2,quad(u=>tr(mul(mul(mul(exp(A,1-u),H),exp(A,u)),H))));
+  let J=hess(A,H);ck("I691 log partition Hessian",J,Z2/Z-(Z1/Z)**2);ck("I691 positivity",Math.max(0,-J),0);
+  if(H[1]===0&&H[0]===H[3])ck("I691 scalar equality",J,0);
+  for(const t of [.4,1,-.5]){
+   let D=scale(H,t),B=add(A,D),rho=scale(exp(A),1/Z),lhs=Math.log(tr(exp(B)))-Math.log(Z)-tr(mul(rho,D));
+   let rhs=quad(s=>(1-s)*hess(add(A,scale(D,s)),D));
+   ck("I692 exponential path entropy",rhs,lhs);ck("I692 nonnegativity",Math.max(0,-rhs),0)
+  }
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({matrixExpGibbsAudit:auditMatrixExpGibbs()},null,2));

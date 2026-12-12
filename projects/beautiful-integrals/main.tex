@@ -8374,4 +8374,75 @@ $[(1+t)^2/((1+t+u)(1+t+v))]^{a+k}$。
 对 $k$ 按 I683 求和，利用负二项生成函数化简即得第一式。联合分布对称且边缘均为 $\mu$，故 $T_c$ 自伴随；条件 Jensen 给 $L^2$ 收缩性。由 I685 连续应用两次条件期望得到 $T_cL_n=c^nL_n$。I686 的完备性使有限多项式展开在 $L^2$ 中稠密，利用算子的有界性即可将特征值乘法 $c^nd^n=(cd)^n$ 推广为算子半群等式。中心化函数的零阶系数为零，故平方范数按谱求和给最后的不等式，且 $L_1$ 达等号。令 $c=e^{-\tau}$ 可改写成加法时间半群；这里只证明积分算子的半群律，不额外断言已构造具有连续样本路径的扩散过程。
 \end{proof}
 \Source{新增：I683、I685、I686、I681；后验联合变换与可逆积分半群}
+\chapter{非交换矩阵指数的单纯形积分与 Gibbs 配分函数}
+本章矩阵均为有限阶复矩阵，$I$ 为单位矩阵，$\operatorname{tr}$ 为迹，$\|\,\cdot\,\|$ 为算子范数。涉及谱凸性时，明确要求矩阵为 Hermitian。单纯形积分采用坐标 Lebesgue 测度，即 $t_0=1-\sum_{j=1}^n t_j$、$t_j\ge0$，对 $dt_1\cdots dt_n$ 积分，体积为 $1/n!$。
+\IntEntry{I688}{非交换矩阵指数的精确 Duhamel 差分积分}
+对任意同阶矩阵 $A,B$，
+\[
+ e^B-e^A=\int_0^1 e^{(1-t)A}(B-A)e^{tB}dt .
+\]
+因此对任意矩阵方向 $H$，
+\[
+ D\exp(A)[H]=\int_0^1e^{(1-t)A}He^{tA}dt.
+\]
+\begin{proof}
+对 $F(t)=e^{(1-t)A}e^{tB}$ 微分。各指数仅与自身的生成矩阵交换，故
+$F'(t)=e^{(1-t)A}(B-A)e^{tB}$。
+由微积分基本定理即得差分式。令 $B=A+\varepsilon H$，除以 $\varepsilon$ 后令其趋零；矩阵指数幂级数在有界集合上一致收敛，故积分极限成立。差分公式还给 $\|e^B-e^A\|\le \|B-A\|\exp(\max(\|A\|,\|B\|))$，由此及同一估计可知微分余项在 $\|H\|\to0$ 时为 $O(\|H\|^2)$，故所列微分为 Fr\'echet 微分。若 $A,H$ 交换，退化为 $e^AH$；一般不可将积分内因子任意交换。
+\end{proof}
+\Source{新增：矩阵指数幂级数与乘积微分；I504 的矩阵对数微分对照}
+\IntEntry{I689}{矩阵指数任意阶微分的有序单纯形积分}
+对 $n\ge1$，
+\[
+ \left.\frac{d^n}{dz^n}e^{A+zH}\right|_{z=0}
+ =n!\int_{\Delta_n}e^{t_0A}He^{t_1A}H
+ \cdots He^{t_nA}dt_1\cdots dt_n.
+\]
+其中 $\Delta_n$ 的坐标及测度如章首所定。
+\begin{proof}
+将 I688 应用于时间 $s$ 的指数，可写成
+$e^{s(A+zH)}=e^{sA}+z\int_0^s e^{(s-r)A}He^{r(A+zH)}dr$。
+反复代入右端，至第 $n$ 项的有序时间区域为 $0\le r_n\le\cdots\le r_1\le1$。令各相邻时间差为 $t_0=1-r_1,t_j=r_j-r_{j+1}$（$1\le j<n$），$t_n=r_n$，Jacobian 绝对值为1，即得所列系数。第 $n$ 项范数不超过 $e^{\|A\|}|z|^n\|H\|^n/n!$；迭代余项同样被 $e^{\|A\|+|z|\|H\|}|z|^{n+1}\|H\|^{n+1}/(n+1)!$ 控制，故展开绝对收敛且等于原指数。逐项微分即得。与 I581 的标量差商对应：在 $A$ 的对角基下，矩阵元展开为沿中间指标链的 $H$ 元素乘积与标量指数的单纯形积分，而非直接把矩阵当作可交换节点。
+\end{proof}
+\Source{新增：I688、I581；有序时间迭代及单纯形体积}
+\IntEntry{I690}{Hermitian 矩阵指数迹的对数平均 Hessian 积分}
+设 $A,H$ 为 Hermitian，令 $Z(t)=\operatorname{tr}e^{A+tH}$。若 $A$ 在正交本征基中的本征值为 $\lambda_i$，则
+\[
+ Z'(0)=\operatorname{tr}(e^AH),\quad
+ Z''(0)=\int_0^1\operatorname{tr}
+ (e^{(1-u)A}He^{uA}H)du
+ =\sum_{i,j}|H_{ij}|^2\mathscr L(e^{\lambda_i},e^{\lambda_j}),
+\]
+其中 $\mathscr L(x,y)=(x-y)/(\log x-\log y)$，$x=y$ 时取 $x$。
+\begin{proof}
+将 I688 的微分取迹，由迹的循环性得第一式；该式在任意 $t$ 成立，再微分一次得第二式。对角化 $A$ 后，积分内迹为 $\sum_{i,j}|H_{ij}|^2e^{(1-u)\lambda_i+u\lambda_j}$。逐项积分得到对数平均，重根情形直接积分常数而非除以零。所有权重严格正，因此若 $H\ne0$ 则 $Z''(0)>0$，且 $\lambda_{\min}(e^A)\operatorname{tr}H^2\le Z''(0)\le\lambda_{\max}(e^A)\operatorname{tr}H^2$。把 $A$ 换成 $A+tH$ 即得任意点的严格凸性。公式不需要 $A,H$ 交换。
+\end{proof}
+\Source{新增：I688、I689；迹循环性与标量对数平均积分}
+\IntEntry{I691}{Gibbs 配分函数对数的中心化正 Hessian 积分}
+令 $A,H$ 为 Hermitian，$F(A)=\log\operatorname{tr}e^A$，$\rho_A=e^A/\operatorname{tr}e^A$，$m=\operatorname{tr}(\rho_A H)$。则
+\[
+ \left.\frac{d}{dt}F(A+tH)\right|_{t=0}=m,\qquad
+ \left.\frac{d^2}{dt^2}F(A+tH)\right|_{t=0}
+ =\int_0^1\operatorname{tr}
+ [\rho_A^{1-u}(H-mI)\rho_A^u(H-mI)]du\ge0 .
+\]
+等号当且仅当 $H$ 为实标量乘 $I$。
+\begin{proof}
+由 I690 及对数求导，二阶导数为 $Z''(0)/Z(0)-m^2$。注意 $\rho_A^{1-u}\rho_A^u=\rho_A$ 且 $\operatorname{tr}\rho_A=1$，展开中心化二次式，交叉项恰给 $-2m^2$，常数项给 $m^2$，即得等式。在 $\rho_A$ 本征基中，积分为 $\sum_{i,j}|(H-mI)_{ij}|^2\mathscr L(p_i,p_j)$，所有 $p_i>0$，故非负且零值条件精确。把 $A$ 换成任意 $A+tH$ 得全路径凸性；$F$ 沿标量方向为仿射，而在其余方向严格凸。本式并非将非交换情形误写成普通方差 $\operatorname{tr}(\rho_AH^2)-m^2$；仅当 $A,H$ 交换时退化为该方差。
+\end{proof}
+\Source{新增：I690、I209；对数配分函数与中心化迹积分}
+\IntEntry{I692}{Gibbs 密度相对熵的指数路径二重积分}
+设 $A,B$ 为 Hermitian，$H=B-A$，$\rho_t=e^{A+tH}/\operatorname{tr}e^{A+tH}$，$H_t=H-\operatorname{tr}(\rho_t H)I$。定义正定密度矩阵的相对熵 $D(P\|Q)=\operatorname{tr}P(\log P-\log Q)$。则
+\[
+ D(\rho_0\|\rho_1)=
+ \int_0^1(1-t)\int_0^1
+ \operatorname{tr}(\rho_t^{1-u}H_t\rho_t^uH_t)\,du\,dt .
+\]
+特别地 $D(\rho_0\|\rho_1)\ge0$，等号当且仅当 $\rho_0=\rho_1$。
+\begin{proof}
+谱函数演算给 $\log\rho_t=A+tH-F(A+tH)I$。代入相对熵并利用 $\operatorname{tr}\rho_0=1$，得到
+$D(\rho_0\|\rho_1)=F(B)-F(A)-\operatorname{tr}(\rho_0H)$。
+对一元光滑函数 $F(A+tH)$ 使用带积分余项的 Taylor 公式，再用 I691 即得所列式。若 $H$ 不是标量矩阵，则所有 $t$ 的中心化 Hessian 均严格正，故积分严格正；若 $H$ 为标量矩阵，归一化指数不变。反之 $\rho_0=\rho_1$ 时，由上述对数表示知 $B-A$ 为标量矩阵。该结果适用于任意严格正定、迹为1的密度矩阵（可取 $A=\log P,B=\log Q$），不直接覆盖奇异矩阵。与 I630 的密度矩阵线性路径不同，本条沿对数参数的线性路径即归一化指数路径积分，登记相关而不重复认定为独立母式。
+\end{proof}
+\Source{新增：I691、I630、I632；指数参数路径的 Taylor 积分余项}
 \end{document}
