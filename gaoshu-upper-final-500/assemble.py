@@ -98,6 +98,11 @@ def assemble():
             a, na = re.subn(r"\\noindent\\textbf\{((" + prefix + r"\d{3})(?:：[^{}]+)?)\}\\quad ([^\n]+?)\\par\n",
                             lambda m: r"\par\Needspace{4\baselineskip}\noindent\AnswerID{" + m[2] + "}{" + m[1] + r"}\quad " + m[3] + r"\par\nopagebreak[3]" + "\n", a)
             require(nq == na == 100, f"{filename}: 题号导航生成数异常")
+        if prefix == "XZ":
+            q, nblocks = re.subn(
+                r"(\\par\\medskip\\par\\Needspace\{3\\baselineskip\}\\noindent)(\\QuestionID\{XZ\d{3}\}[\s\S]*?\\end\{enumerate\})",
+                lambda m: r"\par\medskip\noindent\begin{minipage}{\linewidth}" + "\n" + m[2] + "\n" + r"\end{minipage}\par", q)
+            require(nblocks == 100, "选择题整题分页保护数量异常")
         check_braces(q, filename + " 派生试题")
         check_braces(a, filename + " 派生解析")
         questions.append(q.rstrip())

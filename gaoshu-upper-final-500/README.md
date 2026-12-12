@@ -123,6 +123,10 @@
 - PDF 导航检查修复同页题号错链漏检；正常八页样例 9/9 路径通过，交换同页两题链接的反例被新版正确拒绝。构建脚本增加残留导航日志清理及未稳定引用检查，CI 保留 PDF 验收失败退出码。
 - 最新运行 48965300149（queued/null）：重点数学答案符号抽检：queued；最小运行器诊断（不检出源码）：queued；500题结构与索引一致性：queued。 仍未取得正式全书编译与逐页视觉验收结果。详见 [第十轮审校记录](audit/round-10.md)。
 
+## 第十一轮全书实际编译
+
+用户上传完整源码 ZIP 后，实际运行原 Python 合稿检查及三套数学脚本全部通过（271 项）。全书首次兼容双次编译为 114 页；修复 100 道选择题分页保护后重新编译为 112 页，七类日志检查均为零。1000 个题号锚点、1500 条 PDF 导航和 100 道选择题同页四选项均实际检查通过。本轮无数学内容变更，仍需 ElegantBook 正式编译及最终视觉审校。详见 [第十一轮记录](audit/round-11.md)。
+
 ## 编译与最终验收
 
 依赖 Python 3、XeLaTeX、中文字体、ElegantBook 文档类及相应宏包（amsmath、amssymb、geometry、xcolor、enumitem、fancyhdr、booktabs、draftwatermark、needspace、hyperref）。数学抽检另需 SymPy 1.14.0；PDF 导航验收另需 PyMuPDF 1.26.7。
@@ -138,4 +142,4 @@ python3 verify_pdf.py build/elegantbook/main.pdf
 
 编辑原始分册后先执行 `python3 assemble.py` 同步派生正文。正式构建输出 `build/elegantbook/main.pdf`、`main.log`、`build-result.json`；构建脚本验证实际文档类并拒绝缺字、溢出、未定义引用等指定日志错误。缺少 ElegantBook 时可使用 `python3 build_book.py --compat` 做兼容诊断，产物位于 `build/compat/`，不可作为正式成书。
 
-当前状态：500 道题专项编者复核完成，三套数学脚本 271 项完整复跑通过，统一合稿与导航源码已同步；正式全书编译、完整 PDF 导航实测、逐页视觉验收及最终语义查重仍未完成，不标记为出版定稿。历史各轮记录中的数据为当时状态，以最新章节为准。
+当前状态：500 道题专项编者复核完成，271 项数学检查通过，完整 ctexbook 兼容版 112 页双次编译及 1500 条导航实测通过；ElegantBook 正式编译、逐页视觉终审及最终语义查重仍待完成，不标记为出版定稿。历史各轮记录中的数据为当时状态，以最新章节为准。
