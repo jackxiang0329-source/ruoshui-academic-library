@@ -325,3 +325,32 @@ function auditPfaffianDawson(){
  return {cases,exact,maxerr,groups};
 }
 console.log(JSON.stringify({pfaffianDawsonAudit:auditPfaffianDawson()},null,2));
+
+function auditBesselErfRearrangement(){
+ let cases=0,maxerr=0,exact=0;const groups={};
+ function check(g,a,b,tol=1e-9){const e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" ("+e+")");cases++;groups[g]=(groups[g]||0)+1;maxerr=Math.max(maxerr,e)}
+ function eq(g,a,b){if(a!==b)throw Error(g+" exact mismatch");cases++;exact++;groups[g]=(groups[g]||0)+1}
+ function simp(f,a,b,n=4096){if(a===b)return 0;let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return (b-a)*v/(3*n)}
+ function fact(n){let v=1;for(let j=2;j<=n;j++)v*=j;return v}
+ function J(n,x){let t=(x/2)**n/fact(n),v=t;for(let k=1;k<100;k++){t*=-x*x/(4*k*(n+k));v+=t;if(Math.abs(t)<1e-18*Math.max(1,Math.abs(v)))break}return v}
+ for(const n of [0,1,2,3])for(const a of [.4,1.5,3])for(const b of [.7,2,4])for(const R of [.5,1,1.5]){
+  check("I525 mixed Bessel",simp(r=>r*J(n,a*r)*J(n,b*r),0,R),R*(a*J(n+1,a*R)*J(n,b*R)-b*J(n,a*R)*J(n+1,b*R))/(a*a-b*b));
+  const x=a*R,d=n*J(n,x)/x-J(n+1,x);
+  check("I526 Bessel square",simp(r=>r*J(n,a*r)**2,0,R),R*R/2*(d*d+(1-n*n/x**2)*J(n,x)**2));
+ }
+ for(const n of [0,1,2,3])for(const m of [1,2,3,4])for(const z of [.5,2,4])
+  check("I527 integer Sonine",simp(r=>r**(n+1)*(1-r*r)**(m-1)*J(n,z*r),0,1),2**(m-1)*fact(m-1)*z**(-m)*J(n+m,z));
+ function erfc(x){if(x>=9)return 0;return 2/Math.sqrt(Math.PI)*simp(t=>Math.exp(-t*t),x,9,2048)}
+ function erf(x){return Math.sign(x)*(1-erfc(Math.abs(x)))}
+ for(const a of [.5,1,2])for(const b of [.7,1.5,3])
+  check("I528 erfc overlap",simp(x=>erfc(a*x)*erfc(b*x),0,12,4096),(a+b-Math.hypot(a,b))/(a*b*Math.sqrt(Math.PI)));
+ for(const a of [-1,.4,2])for(const b of [-.7,1,2])for(const c of [.5,1,2])
+  check("I529 weighted erf",simp(x=>Math.exp(-c*x*x)*erf(a*x)*erf(b*x),0,12,4096),Math.asin(a*b/Math.sqrt((c+a*a)*(c+b*b)))/Math.sqrt(Math.PI*c));
+ const dot=(x,y)=>x.reduce((v,a,i)=>v+a*y[i],0);function perms(a){if(!a.length)return [[]];return a.flatMap((x,i)=>perms(a.filter((_,j)=>j!==i)).map(p=>[x,...p]))}
+ const f=[0,1,3,5,7],g=[1,2,4,6,9],upper=dot(f,g);
+ for(const p of perms(g))eq("I530 finite rearrangement",dot(f,p)<=upper,true);
+ const V=[-2,0,0,3,7];for(let m=1;m<V.length;m++){let best=Infinity;for(let mask=0;mask<32;mask++){let count=0,v=0;for(let i=0;i<5;i++)if(mask&(1<<i)){count++;v+=V[i]}if(count===m)best=Math.min(best,v)}eq("I531 finite threshold",best,V.slice(0,m).reduce((a,b)=>a+b,0))}
+ for(const d of [1,2,3,5,8])for(const p of [1,2,4])for(const R of [.5,1,2])check("I532 radial extremizer",d/R**d*simp(r=>r**(d-1+p),0,R),d/(d+p)*R**p);
+ return {cases,exact,maxerr,groups};
+}
+console.log(JSON.stringify({besselErfRearrangementAudit:auditBesselErfRearrangement()},null,2));
