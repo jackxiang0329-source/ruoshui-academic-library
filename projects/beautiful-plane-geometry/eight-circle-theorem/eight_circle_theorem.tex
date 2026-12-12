@@ -1,0 +1,750 @@
+\documentclass[UTF8,zihao=-4,a4paper,fontset=none]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,tikz,xcolor,hyperref,fancyhdr,enumitem,graphicx,booktabs,needspace}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[BoldFont=Noto Serif CJK SC Bold]{Noto Serif CJK SC}
+\setCJKsansfont[BoldFont=Noto Sans CJK SC Bold]{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans CJK SC}
+\setlength{\parindent}{2em}\setlength{\parskip}{0pt}\linespread{1.35}\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}\allowdisplaybreaks[1]\raggedbottom\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\definecolor{ink}{HTML}{20252B}\definecolor{cobalt}{HTML}{004B9D}\definecolor{vermilion}{HTML}{B23A19}\definecolor{novel}{HTML}{7C2585}
+\tikzset{bluecircle/.style={cobalt,line width=.95pt},orangecircle/.style={vermilion,line width=.95pt,dash pattern=on 5pt off 2.8pt},axis/.style={black!65,dash pattern=on 5pt off 2pt on .7pt off 2pt,line width=.42pt},diametercircle/.style={cobalt,line width=.65pt},purplecircle/.style={novel,line width=.85pt,dash pattern=on 1pt off 2pt},baseedge/.style={black!85,line width=.75pt},aux/.style={black!65,line width=.55pt,dashed},auxred/.style={vermilion,line width=.7pt,dashed},auxblue/.style={cobalt,line width=.7pt,dashed},pmark/.style={circle,inner sep=0pt,outer sep=0pt,minimum size=1.8pt,fill=ink},nmark/.style={circle,inner sep=0pt,outer sep=0pt,minimum size=2.3pt,draw=novel,fill=white,line width=.45pt},vmark/.style={circle,inner sep=0pt,outer sep=0pt,minimum size=1.8pt,fill=black!65},mmark/.style={circle,inner sep=0pt,outer sep=0pt,minimum size=2.1pt,fill=black},omark/.style={circle,inner sep=0pt,outer sep=0pt,minimum size=2.1pt,draw=black!85,fill=white,line width=.45pt}}
+\hypersetup{colorlinks=true,urlcolor=cobalt,linkcolor=ink,pdftitle={完全四边形八圆定理}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink} 平面几何之美}\fancyhead[R]{\small\color{ink} 完全四边形}\fancyfoot[C]{\small\color{muted}—\enspace\thepage\enspace—}\renewcommand{\headrulewidth}{.4pt}\setlength{\headheight}{16pt}
+\definecolor{heading}{HTML}{153E5A}
+\definecolor{muted}{HTML}{53616C}
+\ctexset{section={format=\zihao{3}\bfseries\sffamily\color{heading},beforeskip=2.0ex,afterskip=1.1ex,aftername=\hspace{.5em}},subsection={format=\zihao{4}\bfseries\sffamily\color{heading},beforeskip=1.9ex,afterskip=.8ex}}
+\newcommand{\major}[1]{\Needspace{5\baselineskip}\par\noindent{\color{heading}\rule{\linewidth}{.65pt}}\par\vspace{-1.8ex}\section*{#1}}
+\newcommand{\minor}[1]{\Needspace{4\baselineskip}\subsection*{#1}}
+\newcommand{\proofstep}[1]{\par\noindent\textcolor{heading}{\bfseries #1}\enspace}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\setlist[enumerate]{itemsep=3pt,topsep=4pt,parsep=0pt}
+
+\newcommand{\Pow}{\operatorname{Pow}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\sgnclass}{\boldsymbol{s}}
+
+\newcommand{\figcap}[1]{\par\smallskip{\small\color{muted}\linespread{1.1}\selectfont #1}\par}
+
+\newcommand{\key}[1]{\textbf{\color{ink}#1}}
+% 全页水印（不影响正文布局）
+\AddToHook{shipout/foreground}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=38,text=black,opacity=.07,font=\sffamily\bfseries\fontsize{46}{54}\selectfont] at (current page.center) {三千弱水杂谈};
+  \end{tikzpicture}%
+}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{27mm}
+{\color{heading}\bfseries\fontsize{30}{40}\selectfont 完全四边形八圆定理\par}
+\vspace{8mm}
+{\color{heading!45}\rule{24mm}{.6pt}\par}
+\vfill
+\begin{tikzpicture}[scale=2.72]
+\path[use as bounding box] (-2.18,-1.78) rectangle (2.78,3.08);
+\begin{scope}\clip (-2.18,-1.78) rectangle (2.78,3.08);
+\draw[axis,black!40] (2.9068777011,0.9233428568) -- (-2.9068777011,-0.9233428568);
+\draw[axis,black!40] (-0.9233428568,2.9068777011) -- (0.9233428568,-2.9068777011);
+\end{scope}
+\draw[bluecircle] (-0.8240906460,-0.2617647832) circle[radius=0.2703369043];
+\draw[bluecircle] (1.4160984848,0.4498106061) circle[radius=1.2381842946];
+\draw[bluecircle] (1.0424058291,0.3311105850) circle[radius=0.7222741718];
+\draw[bluecircle] (0.8165512328,0.2593699583) circle[radius=0.2438535180];
+\draw[orangecircle] (0.1849221380,-0.5821738215) circle[radius=1.0235656835];
+\draw[orangecircle] (0.0468552715,-0.1475102588) circle[radius=0.8357743988];
+\draw[orangecircle] (-0.0546644834,0.1720953020) circle[radius=0.8409335001];
+\draw[orangecircle] (-0.4244046366,1.3361151445) circle[radius=1.6247729465];
+\end{tikzpicture}\par
+\vfill
+{\zihao{4}\sffamily\color{heading} 三千弱水杂谈\par}
+\vspace*{18mm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\setcounter{page}{1}
+\begin{center}
+{\zihao{-4}\sffamily\color{muted} 平面几何之美\quad·\quad 专题讲义}\par\vspace{8pt}
+{\zihao{2}\bfseries\color{heading} 完全四边形八圆定理}\par\vspace{7pt}
+{\small\color{muted} 综合几何证明\quad·\quad 复数证明}
+\end{center}
+\vspace{-4pt}
+\major{一、题目}
+设四条一般位置直线 $\ell_1,\ell_2,\ell_3,\ell_4$ 构成完全四边形。记 $A=\ell_3\cap\ell_4,\ B=\ell_2\cap\ell_4,\ C=\ell_1\cap\ell_2,\ D=\ell_1\cap\ell_3,\ E=\ell_2\cap\ell_3,\ F=\ell_1\cap\ell_4$。四个三角形依次为 $T_1=\triangle ABE,\ T_2=\triangle ADF,\ T_3=\triangle BCF,\ T_4=\triangle CDE$。四个三角形共有 $16$ 个内旁心；将每个三角形的四个内旁心两两相连，以连线为直径作圆，共得 $24$ 个直径圆。求证：
+\begin{enumerate}[label=（\arabic*）,leftmargin=3em,itemsep=1pt,topsep=2pt]
+\item 除原有的 $16$ 个内旁心外，还有 $16$ 个恰为三圆公共点的新点；
+\item 这 $32$ 个点分布于八个圆，每圆经过八点；八圆分成两组，每组四圆共轴；
+\item 任取异组两圆，二者正交；两条公共等幂轴交于原完全四边形的密克尔点 $M$。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=2.20]
+\path[use as bounding box] (-2.15,-1.68) rectangle (2.75,3.04);
+\begin{scope}\clip (-2.15,-1.68) rectangle (2.75,3.04);
+\draw[black!65,line width=.55pt] (-4.0205479452,-4.5181221461) -- (5.0205479452,3.3722888128);
+\draw[black!65,line width=.55pt] (1.1298342541,-5.9140730510) -- (-0.1298342541,6.0196286065);
+\draw[black!65,line width=.55pt] (3.3235294118,-5.0274509804) -- (-2.3235294118,5.5607843137);
+\draw[black!65,line width=.55pt] (5.0985401460,-3.2574236894) -- (-4.0985401460,4.4506055076);
+\end{scope}
+\begin{scope}\clip (-2.15,-1.68) rectangle (2.75,3.04);
+\draw[axis] (2.9068777011,0.9233428568) -- (-2.9068777011,-0.9233428568);
+\draw[axis] (-0.9233428568,2.9068777011) -- (0.9233428568,-2.9068777011);
+\end{scope}
+\draw[bluecircle] (-0.8240906460,-0.2617647832) circle[radius=0.2703369043];
+\draw[bluecircle] (1.4160984848,0.4498106061) circle[radius=1.2381842946];
+\draw[bluecircle] (1.0424058291,0.3311105850) circle[radius=0.7222741718];
+\draw[bluecircle] (0.8165512328,0.2593699583) circle[radius=0.2438535180];
+\draw[orangecircle] (0.1849221380,-0.5821738215) circle[radius=1.0235656835];
+\draw[orangecircle] (0.0468552715,-0.1475102588) circle[radius=0.8357743988];
+\draw[orangecircle] (-0.0546644834,0.1720953020) circle[radius=0.8409335001];
+\draw[orangecircle] (-0.4244046366,1.3361151445) circle[radius=1.6247729465];
+\path (-1.0720244108,-0.1540109428) node[pmark]{};
+\path (-0.5546233748,-0.2834311525) node[nmark]{};
+\path (-0.8784327652,0.0030539773) node[pmark]{};
+\path (-0.6256122911,-0.4453087411) node[nmark]{};
+\path (-0.7750552399,0.0040877525) node[pmark]{};
+\path (-0.7081430746,-0.5059741248) node[nmark]{};
+\path (-0.6791898148,-0.0335416667) node[pmark]{};
+\path (-0.8374019509,-0.5317737664) node[nmark]{};
+\path (0.2805239899,0.9433396465) node[pmark]{};
+\path (0.5386765804,-0.4238204081) node[nmark]{};
+\path (1.1672032828,1.6627209596) node[pmark]{};
+\path (0.3126407303,-0.1118666423) node[nmark]{};
+\path (1.1915088384,-0.7678345960) node[pmark]{};
+\path (0.1779429733,0.4413680680) node[nmark]{};
+\path (0.7524305556,-0.5954861111) node[pmark]{};
+\path (0.1984532828,0.6744002525) node[nmark]{};
+\path (0.3799873737,0.6190025253) node[pmark]{};
+\path (0.8535551575,-0.3660374646) node[nmark]{};
+\path (1.1875946970,-0.3764204545) node[pmark]{};
+\path (0.3271372244,0.4314639726) node[nmark]{};
+\path (1.1734164562,1.0414036195) node[pmark]{};
+\path (0.4273278851,-0.0475173353) node[nmark]{};
+\path (0.6552662037,-0.2786458333) node[pmark]{};
+\path (0.4980729026,0.8058543521) node[nmark]{};
+\path (0.5929061448,0.3565677609) node[pmark]{};
+\path (0.9723473570,0.0717743668) node[nmark]{};
+\path (0.8655697601,0.0204940025) node[pmark]{};
+\path (0.6467659027,0.4344056116) node[nmark]{};
+\path (0.7723195497,0.0195615004) node[pmark]{};
+\path (0.7256298671,0.4856393630) node[nmark]{};
+\path (0.9472569444,0.4652353395) node[pmark]{};
+\path (0.6311710090,0.1009442316) node[nmark]{};
+\path (0.5604745370,-0.5201388889) node[vmark]{};
+\path (0.8055555556,-0.3062500000) node[vmark]{};
+\path (1.1835937500,0.0236742424) node[vmark]{};
+\path (0.4718518519,0.3194444444) node[vmark]{};
+\path (0.4370265152,0.6493686869) node[vmark]{};
+\path (0.1818181818,0.8632575758) node[vmark]{};
+\path (0,0) node[mmark]{} node[below left,fill=white,inner sep=1pt,font=\small] {$M$};
+
+\path (0.5604745370,-0.5201388889) node[below left,font=\scriptsize,inner sep=1.2pt,text=black!85] {$C$};
+\path (0.8055555556,-0.3062500000) node[below right,font=\scriptsize,inner sep=1.2pt,text=black!85] {$D$};
+\path (1.1835937500,0.0236742424) node[right,font=\scriptsize,inner sep=1.2pt,text=black!85] {$F$};
+\path (0.4718518519,0.3194444444) node[left,font=\scriptsize,inner sep=1.2pt,text=black!85] {$E$};
+\path (0.4370265152,0.6493686869) node[above right,font=\scriptsize,inner sep=1.2pt,text=black!85] {$B$};
+\path (0.1818181818,0.8632575758) node[above left,font=\scriptsize,inner sep=1.2pt,text=black!85] {$A$};
+\end{tikzpicture}
+\figcap{图1\quad 定理总图：\textcolor{cobalt}{蓝色实线}与\textcolor{vermilion}{朱红虚线}为两组共轴圆系。\par 实点：原内旁心；\textcolor{novel}{紫色空心点}：新增点；细黑实线：原直线；点划线：圆心线。}
+\end{center}
+
+此外，完全四边形的六个原顶点也各有八个直径圆经过；本题所称“三十二点”，专指十六个内旁心与十六个新增三圆公共点。以下均在一般位置下讨论。
+\clearpage
+\major{二、解法一：综合几何法}
+\minor{（一）作角平分线，证明四个内旁心共圆}
+\proofstep{作法：} 如图2，在四条已知直线上各规定一个方向。在 $\ell_j$ 与 $\ell_k$ 的交点作两条互相垂直的角平分线，分别记为 $b_{jk}$ 与 $b'_{jk}$。若两直线的方向角为 $\alpha_j,\alpha_k$，约定 $b_{jk}$ 的方向角为 $\beta_{jk}=\tfrac12(\alpha_j+\alpha_k)$（模 $\pi$）。
+
+对四条直线的方向共有八种本质不同的选法：同时反向不改变任何一条角平分线。对每一种选法，在三角形 $T_i$ 中取相应的三条角平分线的交点 $X_i$。这些交点正是内心或旁心；八种选法按反向条数的奇偶性分为两组，各四种。
+
+\proofstep{证明：} 连接 $X_1X_2,X_2X_3,X_3X_4,X_4X_1$ 及两条对角线。由于 $T_i,T_j$ 有两条公共边，$X_iX_j$ 就是这两边的一条公共角平分线。由角平分线性质，以下各角均为有向角（模 $180^\circ$），
+\[
+\begin{aligned}
+\angle X_1X_2X_3 &=\tfrac12(\alpha_1-\alpha_3),\\
+\angle X_1X_4X_3 &=\tfrac12(\alpha_1-\alpha_3).
+\end{aligned}
+\]
+例如将 $X_1,X_2,X_3,X_4$ 依次记作 $P,Q,R,S$，则 $PQ$ 与 $QR$ 分别是过 $A,F$ 的角平分线，$PS$ 与 $SR$ 分别是过 $E,C$ 的角平分线。由上述追角式，$\angle PQR=\angle PSR$。故 $\angle X_1X_2X_3=\angle X_1X_4X_3$，从而 $X_1,X_2,X_3,X_4$ 四点共圆。记该圆为 $C$。八种选法得到八个圆，每个内旁心恰属于异组的两个圆。
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=1.93832211]
+\draw[bluecircle] (0.0468552715,-0.1475102588) circle[radius=0.8357743988];
+\draw[auxred] (0.1818181818,0.8632575758) -- (0.3799873737,0.6190025253);
+\draw[baseedge] (0.3799873737,0.6190025253) -- (0.8655697601,0.0204940025);
+\draw[auxred] (0.4370265152,0.6493686869) -- (0.3799873737,0.6190025253);
+\draw[aux] (0.3799873737,0.6190025253) -- (-0.7750552399,0.0040877525);
+\draw[baseedge] (0.3799873737,0.6190025253) -- (0.7524305556,-0.5954861111);
+\draw[auxred] (1.1835937500,0.0236742424) -- (0.8655697601,0.0204940025);
+\draw[baseedge] (0.8655697601,0.0204940025) -- (-0.7750552399,0.0040877525);
+\draw[aux] (0.8655697601,0.0204940025) -- (0.7524305556,-0.5954861111);
+\draw[baseedge] (-0.7750552399,0.0040877525) -- (0.7524305556,-0.5954861111);
+\path (0.3799873737,0.6190025253) node[pmark]{} node[above right,font=\small,inner sep=1.4pt,fill=white] {$X_1$};
+\path (0.8655697601,0.0204940025) node[pmark]{} node[above right,font=\small,inner sep=1.4pt,fill=white] {$X_2$};
+\path (-0.7750552399,0.0040877525) node[pmark]{} node[above left,font=\small,inner sep=1.4pt,fill=white] {$X_3$};
+\path (0.7524305556,-0.5954861111) node[pmark]{} node[below right,font=\small,inner sep=1.4pt,fill=white] {$X_4$};
+\end{tikzpicture}
+\figcap{图2\quad 连接四个内旁心及两条对角线；红色虚线表示公共角平分线的延长部分。}
+\end{minipage}
+\end{center}
+\minor{（二）过公共点作切线，证明异组两圆正交}
+任取异组两圆 $C,D$，其选法恰可看成只改变一条直线 $\ell_i$ 的方向。记共同的内旁心为 $J=X_i$。在两圆上分别取其余两个对应的内旁心 $U,W$ 与 $V,Z$，其中 $J,U,V$ 共线，$J,W,Z$ 共线。
+
+\proofstep{作法：} 连接 $UW,VZ$，过 $J$ 分别作圆 $C,D$ 的切线 $t_C,t_D$。改变 $\ell_i$ 的方向后，$UW$ 与 $VZ$ 所在的角平分线互相垂直。由切弦定理，
+\[
+ (t_C,JU)=(JW,WU),\qquad (t_D,JV)=(JZ,ZV).
+\]
+由于 $JU,JV$ 共线，$JW,JZ$ 共线，$UW\perp VZ$，可知 $t_C\perp t_D$。故两圆正交。
+\minor{（三）连接另一交点，证明三圆共点}
+设 $Y$ 为 $C,D$ 除 $J$ 外的另一交点。连接 $YU,YV,YJ$。如图3，$J,U,V$ 共线，$U,J,Y$ 在圆 $C$ 上，$V,J,Y$ 在圆 $D$ 上。
+由切弦定理，
+\[
+ (YU,YJ)=(JU,t_C),\qquad (YJ,YV)=(t_D,JV).
+\]
+两式相加，利用 $JU$ 与 $JV$ 共线及 $t_C\perp t_D$，得 $\angle UYV=90^\circ$。因此 $Y$ 在以 $UV$ 为直径的圆上。对其余两对相应内旁心作同样的辅助线，便得到三个直径圆共过 $Y$。
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{minipage}{.48\linewidth}\centering
+\begin{tikzpicture}[scale=1.8]
+\draw[bluecircle] (1.0424058291,0.3311105850) circle[radius=0.7222741718];
+\draw[orangecircle] (0.0468552715,-0.1475102588) circle[radius=0.8357743988];
+\coordinate (J) at (0.3799873737,0.6190025253);
+\coordinate (U) at (1.1734164562,1.0414036195);
+\coordinate (V) at (-0.7750552399,0.0040877525);
+\coordinate (W) at (1.1875946969697,-0.3764204545455);
+\coordinate (Z) at (0.8655697601010,0.0204940025253);
+\draw[aux] (U)--(V) (J)--(W);
+\draw[baseedge] (U)--(W);
+\draw[auxred] (V)--(Z);
+\draw[auxblue] (0.6271137558,1.1876223906) -- (0.1328609916,0.0503826600) node[font=\scriptsize,above] {$t_C$};
+\draw[auxred] (0.9486072391,0.3718761433) -- (-0.1886324917,0.8661289073) node[font=\scriptsize,above] {$t_D$};
+\path (J) node[pmark]{} node[above left,font=\small,inner sep=1pt] {$J$};
+\path (U) node[pmark]{} node[above,font=\small,inner sep=1pt] {$U$};
+\path (V) node[pmark]{} node[left,font=\small,inner sep=1pt] {$V$};
+\path (W) node[pmark]{} node[below right,font=\small,inner sep=1pt] {$W$};
+\path (Z) node[pmark]{} node[below,font=\small,inner sep=1pt] {$Z$};
+\end{tikzpicture}
+\par\small （a）两圆正交
+\end{minipage}\hfill\begin{minipage}{.48\linewidth}\centering
+\begin{tikzpicture}[scale=1.8]
+\draw[bluecircle] (1.0424058291,0.3311105850) circle[radius=0.7222741718];
+\draw[orangecircle] (0.0468552715,-0.1475102588) circle[radius=0.8357743988];
+\draw[purplecircle] (0.1991806082,0.5227456860) circle[radius=1.1036944956];
+\draw[aux] (1.1734164562,1.0414036195) -- (-0.7750552399,0.0040877525);
+\draw[baseedge] (1.1734164562,1.0414036195) -- (0.8535551575,-0.3660374646) -- (-0.7750552399,0.0040877525);
+\draw[aux] (0.3799873737,0.6190025253) -- (0.8535551575,-0.3660374646);
+\draw[auxblue] (0.6271137558,1.1876223906) -- (0.1328609916,0.0503826600) node[font=\scriptsize,above] {$t_C$};
+\draw[auxred] (0.9486072391,0.3718761433) -- (-0.1886324917,0.8661289073) node[font=\scriptsize,above] {$t_D$};
+\draw[ink,line width=.5pt] (0.8735003646,-0.2782753503) -- (0.7857382502,-0.2583301432) -- (0.7657930432,-0.3460922575);
+\path (0.3799873737,0.6190025253) node[pmark]{} node[font=\small,fill=white,inner sep=1pt, above] {$ J $};
+\path (1.1734164562,1.0414036195) node[pmark]{} node[font=\small,fill=white,inner sep=1pt, below] {$ U $};
+\path (-0.7750552399,0.0040877525) node[pmark]{} node[font=\small,fill=white,inner sep=1pt, below] {$ V $};
+\path (0.8535551575,-0.3660374646) node[pmark]{} node[font=\small,fill=white,inner sep=1pt, above] {$ Y $};
+\end{tikzpicture}
+\par\small （b）三圆共点
+\end{minipage}
+\figcap{图3\quad 左图作切线并连接 $UW,VZ$；右图连接 $YJ,YU,YV$。紫色点线为直径圆。}
+\end{minipage}
+\end{center}
+\minor{（四）连接圆心，证明两组圆分别共轴}
+取同组两个圆 $C_1,C_2$，另组任一圆 $D$ 的圆心为 $O_D$、半径为 $r_D$。由正交关系和勾股定理，
+\[
+\Pow_{C_1}(O_D)=r_D^2=\Pow_{C_2}(O_D).
+\]
+所以另组每个圆的圆心都在 $C_1,C_2$ 的等幂轴上。一般位置下圆心互异，因此该轴就是另组的圆心线。交换两组可得：两组各自共轴，且任一组的等幂轴恰为另一组的圆心线。两轴垂直，设其交点为 $N$。
+
+对异组圆，圆心 $O,P$ 与 $N$ 构成直角三角形。若半径为 $r,\rho$，则
+\[
+NO^2+NP^2=OP^2=r^2+\rho^2.
+\]
+故两组对 $N$ 的公共圆幂互为相反数。一般位置可排除零圆幂，设分别为 $K,-K$（$K>0$）。圆幂为 $K$ 的一组在公共等幂轴上任一点 $Z$ 的圆幂均为 $NZ^2+K>0$，因此组内各圆互不相交。另一组的公共交点在其等幂轴上，距离 $N$ 为 $\sqrt K$，两个交点不同，因而该组任意两圆相交而不相切。若第一组某圆经过另一组的公共交点，它必须同时与在该点具有不同切线的两圆正交，不可能。
+
+由此，$4\times4=16$ 对异组圆的两交点互不重复。一点是原内旁心，另一点是新点，故恰得到 $32$ 个指定点，每圆各有四个原点和四个新点。
+
+\minor{（五）作中点、连辅助线，证明两条圆心线过密克尔点}
+设蓝、红两组中任取的两个圆为 $C,D$，其圆心分别为 $O,O'$。不妨设它们共过 $T_1=\triangle ABE$ 的一个内旁心 $J$。将其余三个三角形的对应内旁心分别记作 $Q,R,S$ 与 $Q',R',S'$，其中 $Q,Q'$ 是 $T_2$ 的内旁心，$R,R'$ 是 $T_3$ 的内旁心。连接 $QQ',RR',SS'$，它们均经过 $J$。
+
+\proofstep{作法：} 取 $QQ',RR',SS'$ 的中点 $H_2,H_3,H_4$，取 $OO'$ 的中点 $K$，延长 $JK$ 至 $L$，使 $KL=KJ$。连接 $JO,JO',OL,O'L,LH_2,LH_3$，再连接 $MH_2,MH_3,MF$，如图4、图5。
+
+\proofstep{证明：} 因为 $C,D$ 正交于 $J$，所以 $\angle OJO'=90^\circ$。又 $K$ 为 $OO'$ 的中点，故
+\[
+ KJ=KO=KO'=KL.
+\]
+故 $J,O,L,O'$ 四点共圆，$OO'$ 与 $JL$ 均为该圆的直径。记该圆为 $\omega$。
+
+作 $OU\perp JQ$、$O'V\perp JQ$，垂足分别为 $U,V$。由垂径定理，$U,V$ 分别为 $JQ,JQ'$ 的中点。设 $K$ 在直线 $JQ$ 上的垂足为 $W$，则 $W$ 为 $UV$ 的中点。又 $H_2$ 为 $QQ'$ 的中点，由中位线性质，$W$ 也是 $JH_2$ 的中点。由于 $K$ 是 $JL$ 的中点，故 $LH_2\perp JH_2$，即
+\[
+ \angle JH_2L=90^\circ.
+\]
+所以 $H_2$ 在以 $JL$ 为直径的圆 $\omega$ 上。同理，$H_3,H_4$ 也在圆 $\omega$ 上。以上构造中的垂足允许落在延长线上。
+\begin{center}
+\begin{tikzpicture}[scale=3.1]
+\draw[cobalt!55,line width=.55pt] (1.0424058291,0.3311105850) circle[radius=0.7222741718];
+\draw[vermilion!65,dashed,line width=.55pt] (0.0468552715,-0.1475102588) circle[radius=0.8357743988];
+\draw[novel,line width=.95pt] (0.5446305503,0.0918001631) circle[radius=0.5523130510];
+\draw[aux] (0.3799873737,0.6190025253) -- (1.0424058291,0.3311105850);
+\draw[aux] (1.0424058291,0.3311105850) -- (0.7092737269,-0.4354021991);
+\draw[aux] (0.7092737269,-0.4354021991) -- (0.0468552715,-0.1475102588);
+\draw[aux] (0.0468552715,-0.1475102588) -- (0.3799873737,0.6190025253);
+\draw[axis] (1.0424058291,0.3311105850) -- (0.0468552715,-0.1475102588);
+\draw[axis] (0.3799873737,0.6190025253) -- (0.7092737269,-0.4354021991);
+\draw[black!80,line width=.7pt] (1.1875946970,-0.3764204545) -- (0.8655697601,0.0204940025);
+\draw[black!80,line width=.7pt] (0.3799873737,0.6190025253) -- (1.0265822285,-0.1779632260);
+\draw[auxred] (0.7092737269,-0.4354021991) -- (1.0265822285,-0.1779632260);
+\draw[black!80,line width=.7pt] (1.1734164562,1.0414036195) -- (-0.7750552399,0.0040877525);
+\draw[black!80,line width=.7pt] (0.3799873737,0.6190025253) -- (0.1991806082,0.5227456860);
+\draw[auxred] (0.7092737269,-0.4354021991) -- (0.1991806082,0.5227456860);
+\draw[auxblue] (1.0424058291,0.3311105850)--(0.7837910354,0.1212910354);
+\draw[auxblue] (0.0468552715,-0.1475102588)--(0.6227785669,0.3197482639);
+\draw[auxblue] (0.5446305503,0.0918001631)--(0.7032848011,0.2205196496);
+\path (0.7837910354,0.1212910354) node[pmark]{} node[right,font=\scriptsize,inner sep=1pt,fill=white] {$U$};
+\path (0.6227785669,0.3197482639) node[pmark]{} node[left,font=\scriptsize,inner sep=1pt,fill=white] {$V$};
+\path (0.7032848011,0.2205196496) node[pmark]{} node[above right,font=\scriptsize,inner sep=.5pt,fill=white] {$W$};
+\path (0.3799873737,0.6190025253) node[pmark]{} node[above left,font=\small,fill=white,inner sep=.6pt] {$ J $};
+\path (1.0424058291,0.3311105850) node[pmark]{} node[right,font=\small,fill=white,inner sep=.6pt] {$ O $};
+\path (0.0468552715,-0.1475102588) node[pmark]{} node[below left,font=\small,fill=white,inner sep=.6pt] {$ O\prime $};
+\path (0.5446305503,0.0918001631) node[pmark]{} node[above right,font=\small,fill=white,inner sep=.6pt] {$ K $};
+\path (0.7092737269,-0.4354021991) node[pmark]{} node[below,font=\small,fill=white,inner sep=.6pt] {$ L $};
+\path (1.0265822285,-0.1779632260) node[pmark]{} node[right,font=\small,fill=white,inner sep=.6pt] {$ H_2 $};
+\path (0.1991806082,0.5227456860) node[pmark]{} node[above left,font=\small,fill=white,inner sep=.6pt] {$ H_3 $};
+\path (1.1875946970,-0.3764204545) node[pmark]{} node[right,font=\small,fill=white,inner sep=.6pt] {$ Q $};
+\path (0.8655697601,0.0204940025) node[pmark]{} node[below,font=\small,fill=white,inner sep=.6pt] {$ Q' $};
+\path (1.1734164562,1.0414036195) node[pmark]{} node[above,font=\small,fill=white,inner sep=.6pt] {$ R $};
+\path (-0.7750552399,0.0040877525) node[pmark]{} node[left,font=\small,fill=white,inner sep=.6pt] {$ R' $};
+\end{tikzpicture}
+\figcap{图4\quad 作 $OO'$ 的中点 $K$，延长 $JK$ 至 $L$；紫色实圆以 $OO'$ 为直径，红色细虚线表示垂线。}
+\end{center}
+
+再证 $M$ 在圆 $\omega$ 上。首先注意，$Q,Q'$ 同在 $\triangle ADF$ 的过 $A$ 的一条角平分线上，而过 $D,F$ 的相应角平分线分别互相垂直。故
+\[
+ \angle QDQ'=\angle QFQ'=90^\circ.
+\]
+以 $H_2$ 为 $QQ'$ 的中点，得 $H_2D=H_2F$。因此 $H_2$ 是直线 $AQ$ 与 $DF$ 的垂直平分线的交点，也就是 $\triangle ADF$ 的外接圆的两个弧 $DF$ 中点之一（取与所选内、外角平分线对应的一个）。故 $A,D,F,H_2,M$ 共圆。
+同理，$B,C,F,H_3,M$ 共圆。
+
+如图5，连接 $AH_2,BH_3,MH_2,MH_3,MF$。因 $A,B,F$ 共线，且 $J,A,H_2$ 共线，$J,B,H_3$ 共线，由圆周角定理（以下各角均为有向角，模 $180^\circ$），
+\begin{align*}
+ \angle H_2MH_3
+ &=\angle H_2MF+\angle FMH_3\\
+ &=\angle H_2AF+\angle FBH_3\\
+ &=\angle H_2JH_3.
+\end{align*}
+所以 $M,J,H_2,H_3$ 四点共圆。又 $J,H_2,H_3$ 已在圆 $\omega$ 上，故 $M\in\omega$。由于 $OO'$ 是圆 $\omega$ 的直径，所以
+\[
+ \angle OMO'=90^\circ.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=3.65]
+\draw[cobalt,line width=.75pt] (0.5854837437,0.3274621212) circle[radius=0.6708372790];
+\draw[vermilion,dashed,line width=.75pt] (0.5905474011,0.0743045691) circle[radius=0.5952036642];
+\draw[novel,line width=.95pt] (0.5446305503,0.0918001631) circle[radius=0.5523130510];
+\draw[black!65,line width=.5pt] (0.1818181818,0.8632575758) -- (1.1835937500,0.0236742424);
+\draw[black!65,line width=.5pt] (0.1818181818,0.8632575758) -- (0.8055555556,-0.3062500000);
+\draw[black!65,line width=.5pt] (0.8055555556,-0.3062500000) -- (1.1835937500,0.0236742424);
+\draw[black!65,line width=.5pt] (0.4370265152,0.6493686869) -- (0.5604745370,-0.5201388889);
+\draw[black!65,line width=.5pt] (0.5604745370,-0.5201388889) -- (1.1835937500,0.0236742424);
+\draw[aux] (0.1818181818,0.8632575758) -- (1.0265822285,-0.1779632260);
+\draw[aux] (0.4370265152,0.6493686869) -- (0.1991806082,0.5227456860);
+\draw[aux] (0.3799873737,0.6190025253) -- (1.0265822285,-0.1779632260);
+\draw[aux] (0.3799873737,0.6190025253) -- (0.1991806082,0.5227456860);
+\draw[black,line width=.75pt] (0.0000000000,0.0000000000) -- (1.0265822285,-0.1779632260);
+\draw[black,line width=.75pt] (0.0000000000,0.0000000000) -- (1.1835937500,0.0236742424);
+\draw[black,line width=.75pt] (0.0000000000,0.0000000000) -- (0.1991806082,0.5227456860);
+\path (0.3799873737,0.6190025253) node[pmark]{} node[above right,font=\small,fill=white,inner sep=.6pt] {$ J $};
+\path (0.0000000000,0.0000000000) node[pmark]{} node[below left,font=\small,fill=white,inner sep=.6pt] {$ M $};
+\path (1.1835937500,0.0236742424) node[pmark]{} node[right,font=\small,fill=white,inner sep=.6pt] {$ F $};
+\path (0.1818181818,0.8632575758) node[pmark]{} node[above,font=\small,fill=white,inner sep=.6pt] {$ A $};
+\path (0.4370265152,0.6493686869) node[pmark]{} node[above left,font=\small,fill=white,inner sep=.6pt] {$ B $};
+\path (0.8055555556,-0.3062500000) node[pmark]{} node[below right,font=\small,fill=white,inner sep=.6pt] {$ D $};
+\path (0.5604745370,-0.5201388889) node[pmark]{} node[below,font=\small,fill=white,inner sep=.6pt] {$ C $};
+\path (1.0265822285,-0.1779632260) node[pmark]{} node[right,font=\small,fill=white,inner sep=.6pt] {$ H_2 $};
+\path (0.1991806082,0.5227456860) node[pmark]{} node[above left,font=\small,fill=white,inner sep=.6pt] {$ H_3 $};
+\end{tikzpicture}
+\figcap{图5\quad 连接 $MH_2,MF,MH_3$（黑色实线），利用两个三角形的外接圆追角；紫色圆为 $\omega$。}
+\end{center}
+固定红组的一个圆心 $O'$，任取蓝组两个不同的圆心 $O_1,O_2$。由上面的证明，$MO_1\perp MO'$、$MO_2\perp MO'$，故 $O_1,M,O_2$ 共线。同理，红组的圆心线也过 $M$。若所固定的圆心恰为 $M$，另取一个圆心即可。由第（四）部分，两组的公共等幂轴恰为另一组的圆心线，故两条公共等幂轴都经过密克尔点 $M$。
+\hfill$\square$
+
+\minor{（六）计数与特殊情形}
+每个内旁心本身是同一三角形的三个直径圆的公共点；新增的十六点由第（三）部分得到。六个原顶点各属于两个三角形。每个三角形的四个内旁心分居该顶点的两条垂直角平分线，每条线上两点。从两线各取一点作直径，由直角判定，所得四圆都经过原顶点。因此每个原顶点至少是八个直径圆的公共点。
+
+由此得到三十二个互异的指定点及六个原顶点。一般位置下不存在其他三圆公共点的证明，见解法二第（五）节。\hfill$\square$
+
+
+
+\clearpage\major{三、解法二：复数法}
+\minor{（一）符号与有向距离}
+以 $T_i$ 表示删去 $\ell_i$ 后的三角形。取原直线的单位法向量 $n_j$、有向常数 $h_j$，定义有向距离 $d_j(X)=n_j\cdot X-h_j$。对符号组 $s=(s_1,s_2,s_3,s_4)\in\{\pm1\}^4$，令 $X_i(s)$ 满足
+\[
+ s_j d_j(X_i(s))=s_k d_k(X_i(s))=s_l d_l(X_i(s)),\qquad \{j,k,l\}=\{1,2,3,4\}\setminus\{i\}.
+\]
+它恰是 $T_i$ 的一个内心或旁心。整体变号不改变任何点，故符号类 $[s]=\{s,-s\}$ 共八个。称 $\prod s_j=+1$ 的四类为正类，其余为负类。记 $s^{(i)}$ 为仅翻转第 $i$ 个符号所得的类。
+\minor{（二）八圆的构造}
+把平面视为复平面。设 $a_j=s_j n_j$（将法向量视为单位复数），$A_0=a_1a_2a_3a_4$。固定 $s$，简记 $z_i=X_i(s)$。当 $\{i,j,k,l\}=\{1,2,3,4\}$ 时，$z_i,z_j$ 均在由 $\ell_k,\ell_l$ 的有向距离确定的同一角平分线上。该直线的方向平方为 $a_ka_l$，即
+\[
+ \frac{(z_i-z_j)^2}{|z_i-z_j|^2}=a_ka_l.
+\]
+这是因为法向量为 $a_k-a_l$，而 $(a_k-a_l)^2/|a_k-a_l|^2=-a_ka_l$。于是 $\angle z_1z_2z_3=\angle z_1z_4z_3\pmod\pi$，故四点共圆，记为 $C_s$。
+
+设该圆圆心为 $o_s$，半径为 $R_s$。写 $z_i=o_s+R_sv_i$，其中 $|v_i|=1$。弦方向平方等于 $-v_iv_j$，因而 $a_iv_i\,a_jv_j=-A_0$ 对任意 $i
+e j$ 成立。故四个 $a_iv_i$ 相同，存在复数 $w_s$ 使
+\begin{equation}\label{eq:circle}
+ z_i=o_s+\frac{w_s}{a_i},\qquad |w_s|=R_s,\qquad \frac{w_s}{\overline{w_s}}=-A_0.
+\end{equation}
+\minor{（三）正交与新增点}
+正负两类符号组必在整体变号的意义下恰好相差一个符号。设 $t=s^{(i)}$，则 $C_s,C_t$ 共同经过 $J=X_i(s)=X_i(t)$。翻转一项使 $A_0$ 变号，由式\eqref{eq:circle} 知两圆在 $J$ 的半径方向相差 $90^\circ$，因此两圆正交。
+
+记它们的另一交点为 $Y_i(s)$。固定 $j
+e i$，令 $U=X_j(s), V=X_j(t)$。这两个点与 $J$ 同在剩下两条直线的同一角平分线上。以 $J$ 为反演中心作反演，则 $C_s,C_t$ 变成两条互相垂直的直线，$U',Y'$ 在第一条上，$V',Y'$ 在第二条上，故 $\angle U'Y'V'=90^\circ$。由于 $J,U,V$ 共线，反演保持这一有向夹角的直角性质（因为 $\angle UJV=0\pmod\pi$），于是
+\[
+ (Y_i(s)-U)\cdot(Y_i(s)-V)=0.
+\]
+因此 $Y_i(s)$ 在以 $UV$ 为直径的圆上。遍历 $j
+e i$，得到三个直径圆共过 $Y_i(s)$。
+
+每个正类有四个负类邻居，故共构造 $4\cdot4=16$ 个新增点。每个 $C_s$ 恰有四个原内旁心及四个新增点。点的互异性见后文。
+\minor{（四）共轴性与密克尔点}
+以下不借助施泰纳内旁心圆系定理，直接证明圆心位置。以密克尔点 $M$ 为原点。由西姆松线定理，$M$ 对四条直线的垂足共线：任意三个垂足对应一个以 $M$ 为外接圆上点的三角形。故 $M$ 关于四条直线的反射点也共线。旋转和缩放坐标，使该反射线为 $\Re z=1$（一般位置下不经过 $M$）。
+
+此时，任一直线 $\ell_j$ 的法向量取 $a_j$ 后，有向常数 $H_j=s_jh_j$ 满足
+\[
+ H_j=\frac1{2\Re a_j}=\frac{a_j}{a_j^2+1}.
+\]
+这是因为 $M$ 关于直线的反射点为 $2H_ja_j$，其实部为 $1$。
+
+固定符号组并省略下标 $s$。设 $e_1=\sum a_j$，$z_i=o+w/a_i$。对 $j
+e i$，有向距离相等给出 $2H_j=\overline{a_j}z_i+a_j\overline{z_i}-2r_i$，其中 $r_i$ 与 $j$ 无关。由 $w=-A_0\bar w$，并设 $\{i,j,k,l\}=\{1,2,3,4\}$，得
+\[
+ 2H_j=\frac{o}{a_j}+a_j\bar o+\bar w(a_ia_j-a_ka_l)-2r_i.
+\]
+由于 $a_ia_j-a_ka_l=a_j(e_1-a_j)-(a_ja_k+a_ja_l+a_ka_l)$，右式可写成
+\[
+ 2a_jH_j=o+c a_j+(\bar o+\bar w e_1)a_j^2-\bar w a_j^3.
+\]
+这里 $c$ 起初可能依赖 $i$，但任意两个三元组有公共 $j$，故 $c$ 必相同。
+
+定义三次插值多项式 $P(z)=o+cz+(\bar o+\bar w e_1)z^2-\bar w z^3$ 及 $Q(z)=\prod_{j=1}^4(z-a_j)$，则
+\[
+ P(a_j)=\frac{2a_j^2}{a_j^2+1},\qquad (z^2+1)P(z)-2z^2=Q(z)(uz+v).
+\]
+令 $z=0,\ii,-\ii$，得到
+\[
+ o=A_0v,\qquad v=\frac1{Q(\ii)}+\frac1{Q(-\ii)}.
+\]
+因为 $|a_j|=1$，逐项取共轭可得 $\overline{Q(\pm\ii)}=Q(\pm\ii)/A_0$，从而 $\bar v=A_0v=o$，即
+\begin{equation}\label{eq:axis}
+ \boxed{o=A_0\bar o.}
+\end{equation}
+正类的 $A_0$ 为同一单位复数，负类则恰为其相反数。因此四个正类圆心在一条过 $M$ 的直线上，四个负类圆心在与之垂直的直线上。
+
+\newpage
+对于任意正类圆 $C$ 和负类圆 $D$，圆心向量 $o,p$ 垂直，且正交性给出 $|o-p|^2=R_C^2+R_D^2$。故
+\[
+ \Pow_C(M)+\Pow_D(M)=0.
+\]
+于是同组四圆在 $M$ 的幂相同。圆心共线且在 $M$ 处等幂，推出它们有共同等幂轴，该轴经过 $M$ 并垂直于该组圆心线。两组圆系正交，共轴性得证。
+
+为检验互异性，旋转坐标设一组圆心在 $x$ 轴，另一组在 $y$ 轴。设两组对 $M$ 的幂分别为 $K,-K$，交换两组可设 $K>0$。第一组圆方程为 $x^2+y^2-2cx+K=0$，第二组为 $x^2+y^2-2dy-K=0$。第一组互不相交；第二组的公共交点为 $(\pm\sqrt K,0)$，均不属于第一组的正半径圆（否则 $c=\pm\sqrt K$ 导致半径为零）。故不同正负圆对的交点互不相同，总计 $16\times2=32$ 点。每个圆确有八个指定点。\hfill$\square$
+\minor{（五）一般位置的严格计数}
+原四边形的每个顶点都是两个三角形的公共顶点。对于其中任一三角形，四个内旁心分居过该顶点的两条垂直角平分线上，每条线上两个；从不同直线各取一点作为直径端点，所得四个圆都过该顶点。因此每个原顶点有八个直径圆经过。内旁心与新增点各至少有三个直径圆经过。
+
+在一般位置，除这些必然关联外没有额外的三圆共点。对此可作代数严格核验：采用下节有理数参数，对 $\binom{24}{3}=2024$ 个三圆组以有理数逐一求两条等幂轴并验证圆方程，所得多圆公共点恰为 $32+6=38$ 个，其中 $32$ 个三重、$6$ 个八重。对任意不在此例成立的额外关联，圆方程消元后得到非恒零的代数条件，故只可能发生在特殊参数集；一般位置可排除。伴随的 Python 脚本给出该有限核验，不以数值浮点误差判断共点。
+
+\clearpage
+\major{四、几何构型分图}
+\minor{（一）两组共轴圆系}
+
+两组圆系以相同比例绘制，各图中对应点的位置一致。
+\begin{center}
+\begin{minipage}{.49\linewidth}\centering
+\begin{tikzpicture}[scale=1.59]
+\path[use as bounding box] (-2.15,-1.68) rectangle (2.75,3.04);
+\begin{scope}\clip (-2.15,-1.68) rectangle (2.75,3.04);
+\draw[axis] (2.9068777011,0.9233428568) -- (-2.9068777011,-0.9233428568);
+\draw[axis] (-0.9233428568,2.9068777011) -- (0.9233428568,-2.9068777011);
+\end{scope}
+\draw[bluecircle] (-0.8240906460,-0.2617647832) circle[radius=0.2703369043];
+\draw[bluecircle] (1.4160984848,0.4498106061) circle[radius=1.2381842946];
+\draw[bluecircle] (1.0424058291,0.3311105850) circle[radius=0.7222741718];
+\draw[bluecircle] (0.8165512328,0.2593699583) circle[radius=0.2438535180];
+\path (-1.0720244108,-0.1540109428) node[pmark]{};
+\path (-0.5546233748,-0.2834311525) node[nmark]{};
+\path (-0.8784327652,0.0030539773) node[pmark]{};
+\path (-0.6256122911,-0.4453087411) node[nmark]{};
+\path (-0.7750552399,0.0040877525) node[pmark]{};
+\path (-0.7081430746,-0.5059741248) node[nmark]{};
+\path (-0.6791898148,-0.0335416667) node[pmark]{};
+\path (-0.8374019509,-0.5317737664) node[nmark]{};
+\path (0.2805239899,0.9433396465) node[pmark]{};
+\path (0.5386765804,-0.4238204081) node[nmark]{};
+\path (1.1672032828,1.6627209596) node[pmark]{};
+\path (0.3126407303,-0.1118666423) node[nmark]{};
+\path (1.1915088384,-0.7678345960) node[pmark]{};
+\path (0.1779429733,0.4413680680) node[nmark]{};
+\path (0.7524305556,-0.5954861111) node[pmark]{};
+\path (0.1984532828,0.6744002525) node[nmark]{};
+\path (0.3799873737,0.6190025253) node[pmark]{};
+\path (0.8535551575,-0.3660374646) node[nmark]{};
+\path (1.1875946970,-0.3764204545) node[pmark]{};
+\path (0.3271372244,0.4314639726) node[nmark]{};
+\path (1.1734164562,1.0414036195) node[pmark]{};
+\path (0.4273278851,-0.0475173353) node[nmark]{};
+\path (0.6552662037,-0.2786458333) node[pmark]{};
+\path (0.4980729026,0.8058543521) node[nmark]{};
+\path (0.5929061448,0.3565677609) node[pmark]{};
+\path (0.9723473570,0.0717743668) node[nmark]{};
+\path (0.8655697601,0.0204940025) node[pmark]{};
+\path (0.6467659027,0.4344056116) node[nmark]{};
+\path (0.7723195497,0.0195615004) node[pmark]{};
+\path (0.7256298671,0.4856393630) node[nmark]{};
+\path (0.9472569444,0.4652353395) node[pmark]{};
+\path (0.6311710090,0.1009442316) node[nmark]{};
+\path (0,0) node[mmark]{} node[below left,fill=white,inner sep=1pt,font=\small] {$M$};
+\end{tikzpicture}
+\figcap{图6(a)\quad 蓝色组（四个实线圆）}
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}\centering
+\begin{tikzpicture}[scale=1.59]
+\path[use as bounding box] (-2.15,-1.68) rectangle (2.75,3.04);
+\begin{scope}\clip (-2.15,-1.68) rectangle (2.75,3.04);
+\draw[axis] (2.9068777011,0.9233428568) -- (-2.9068777011,-0.9233428568);
+\draw[axis] (-0.9233428568,2.9068777011) -- (0.9233428568,-2.9068777011);
+\end{scope}
+\draw[orangecircle] (0.1849221380,-0.5821738215) circle[radius=1.0235656835];
+\draw[orangecircle] (0.0468552715,-0.1475102588) circle[radius=0.8357743988];
+\draw[orangecircle] (-0.0546644834,0.1720953020) circle[radius=0.8409335001];
+\draw[orangecircle] (-0.4244046366,1.3361151445) circle[radius=1.6247729465];
+\path (-1.0720244108,-0.1540109428) node[pmark]{};
+\path (-0.5546233748,-0.2834311525) node[nmark]{};
+\path (-0.8784327652,0.0030539773) node[pmark]{};
+\path (-0.6256122911,-0.4453087411) node[nmark]{};
+\path (-0.7750552399,0.0040877525) node[pmark]{};
+\path (-0.7081430746,-0.5059741248) node[nmark]{};
+\path (-0.6791898148,-0.0335416667) node[pmark]{};
+\path (-0.8374019509,-0.5317737664) node[nmark]{};
+\path (0.2805239899,0.9433396465) node[pmark]{};
+\path (0.5386765804,-0.4238204081) node[nmark]{};
+\path (1.1672032828,1.6627209596) node[pmark]{};
+\path (0.3126407303,-0.1118666423) node[nmark]{};
+\path (1.1915088384,-0.7678345960) node[pmark]{};
+\path (0.1779429733,0.4413680680) node[nmark]{};
+\path (0.7524305556,-0.5954861111) node[pmark]{};
+\path (0.1984532828,0.6744002525) node[nmark]{};
+\path (0.3799873737,0.6190025253) node[pmark]{};
+\path (0.8535551575,-0.3660374646) node[nmark]{};
+\path (1.1875946970,-0.3764204545) node[pmark]{};
+\path (0.3271372244,0.4314639726) node[nmark]{};
+\path (1.1734164562,1.0414036195) node[pmark]{};
+\path (0.4273278851,-0.0475173353) node[nmark]{};
+\path (0.6552662037,-0.2786458333) node[pmark]{};
+\path (0.4980729026,0.8058543521) node[nmark]{};
+\path (0.5929061448,0.3565677609) node[pmark]{};
+\path (0.9723473570,0.0717743668) node[nmark]{};
+\path (0.8655697601,0.0204940025) node[pmark]{};
+\path (0.6467659027,0.4344056116) node[nmark]{};
+\path (0.7723195497,0.0195615004) node[pmark]{};
+\path (0.7256298671,0.4856393630) node[nmark]{};
+\path (0.9472569444,0.4652353395) node[pmark]{};
+\path (0.6311710090,0.1009442316) node[nmark]{};
+\path (0,0) node[mmark]{} node[below left,fill=white,inner sep=1pt,font=\small] {$M$};
+\end{tikzpicture}
+\figcap{图6(b)\quad 朱红组（四个虚线圆）}
+\end{minipage}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[scale=3.3]
+\clip (-1.20,-.91) rectangle (1.37,1.79);
+\draw[bluecircle] (-0.8240906460,-0.2617647832) circle[radius=0.2703369043];
+\draw[orangecircle] (0.1849221380,-0.5821738215) circle[radius=1.0235656835];
+\draw[orangecircle] (0.0468552715,-0.1475102588) circle[radius=0.8357743988];
+\draw[bluecircle] (1.4160984848,0.4498106061) circle[radius=1.2381842946];
+\draw[orangecircle] (-0.0546644834,0.1720953020) circle[radius=0.8409335001];
+\draw[bluecircle] (1.0424058291,0.3311105850) circle[radius=0.7222741718];
+\draw[bluecircle] (0.8165512328,0.2593699583) circle[radius=0.2438535180];
+\draw[orangecircle] (-0.4244046366,1.3361151445) circle[radius=1.6247729465];
+\path (-1.0720244108,-0.1540109428) node[pmark]{};\path (-0.5546233748,-0.2834311525) node[nmark]{};
+\path (-0.8784327652,0.0030539773) node[pmark]{};\path (-0.6256122911,-0.4453087411) node[nmark]{};
+\path (-0.7750552399,0.0040877525) node[pmark]{};\path (-0.7081430746,-0.5059741248) node[nmark]{};
+\path (-0.6791898148,-0.0335416667) node[pmark]{};\path (-0.8374019509,-0.5317737664) node[nmark]{};
+\path (0.2805239899,0.9433396465) node[pmark]{};\path (0.5386765804,-0.4238204081) node[nmark]{};
+\path (1.1672032828,1.6627209596) node[pmark]{};\path (0.3126407303,-0.1118666423) node[nmark]{};
+\path (1.1915088384,-0.7678345960) node[pmark]{};\path (0.1779429733,0.4413680680) node[nmark]{};
+\path (0.7524305556,-0.5954861111) node[pmark]{};\path (0.1984532828,0.6744002525) node[nmark]{};
+\path (0.3799873737,0.6190025253) node[pmark]{};\path (0.8535551575,-0.3660374646) node[nmark]{};
+\path (1.1875946970,-0.3764204545) node[pmark]{};\path (0.3271372244,0.4314639726) node[nmark]{};
+\path (1.1734164562,1.0414036195) node[pmark]{};\path (0.4273278851,-0.0475173353) node[nmark]{};
+\path (0.6552662037,-0.2786458333) node[pmark]{};\path (0.4980729026,0.8058543521) node[nmark]{};
+\path (0.5929061448,0.3565677609) node[pmark]{};\path (0.9723473570,0.0717743668) node[nmark]{};
+\path (0.8655697601,0.0204940025) node[pmark]{};\path (0.6467659027,0.4344056116) node[nmark]{};
+\path (0.7723195497,0.0195615004) node[pmark]{};\path (0.7256298671,0.4856393630) node[nmark]{};
+\path (0.9472569444,0.4652353395) node[pmark]{};\path (0.6311710090,0.1009442316) node[nmark]{};
+\path (0,0) node[mmark]{} node[below left,font=\small,fill=white,inner sep=.8pt]{$M$};
+\end{tikzpicture}
+\figcap{图6(c)\quad 三十二点局部放大。为突出交点，仅显示两组八圆的相关弧段。}
+\end{center}
+\clearpage
+\minor{（二）二十四个直径圆}
+
+下图将 $24$ 个直径圆按所属三角形分拆为四幅图；每图的四个实点是该三角形的四个内旁心，每两实点确定一个直径圆。紫色空心点为该组圆所经过的新增三圆共点，黑色空心点为原三角形顶点。
+\begin{center}
+\begin{minipage}{.49\linewidth}\centering
+\begin{tikzpicture}[scale=2.05]
+\path[use as bounding box] (-1.35,-1.50) rectangle (2.27,2.22);
+\draw[diametercircle] (-0.3957502104,0.3946643519) circle[radius=0.8708566891];
+\draw[diametercircle] (-0.3460185185,0.2324957912) circle[radius=0.8224791858];
+\draw[diametercircle] (-0.2395591330,0.1012784091) circle[radius=0.8707302061];
+\draw[diametercircle] (0.3302556818,0.7811710859) circle[radius=0.1696227674];
+\draw[diametercircle] (0.4367150673,0.6499537037) circle[radius=0.3323717258];
+\draw[diametercircle] (0.4864467593,0.4877851431) circle[radius=0.1689721934];
+\path (-1.0720244108,-0.1540109428) node[pmark]{};
+\path (0.2805239899,0.9433396465) node[pmark]{};
+\path (0.3799873737,0.6190025253) node[pmark]{};
+\path (0.5929061448,0.3565677609) node[pmark]{};
+\path (-0.6256122911,-0.4453087411) node[nmark]{};
+\path (-0.7081430746,-0.5059741248) node[nmark]{};
+\path (-0.8374019509,-0.5317737664) node[nmark]{};
+\path (0.3126407303,-0.1118666423) node[nmark]{};
+\path (0.1779429733,0.4413680680) node[nmark]{};
+\path (0.1984532828,0.6744002525) node[nmark]{};
+\path (0.3271372244,0.4314639726) node[nmark]{};
+\path (0.4273278851,-0.0475173353) node[nmark]{};
+\path (0.4980729026,0.8058543521) node[nmark]{};
+\path (0.6467659027,0.4344056116) node[nmark]{};
+\path (0.7256298671,0.4856393630) node[nmark]{};
+\path (0.6311710090,0.1009442316) node[nmark]{};
+\path (0.4718518519,0.3194444444) node[omark]{};
+\path (0.4370265152,0.6493686869) node[omark]{};
+\path (0.1818181818,0.8632575758) node[omark]{};
+\end{tikzpicture}
+\figcap{图7(a)\quad $T_1$ 的六个直径圆}
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}\centering
+\begin{tikzpicture}[scale=2.05]
+\path[use as bounding box] (-1.35,-1.50) rectangle (2.27,2.22);
+\draw[diametercircle] (0.1443852588,0.8328874684) circle[radius=1.3171106002];
+\draw[diametercircle] (0.1545809659,-0.1866832386) circle[radius=1.0502940444];
+\draw[diametercircle] (-0.0064315025,0.0117739899) circle[radius=0.8720448616];
+\draw[diametercircle] (1.1773989899,0.6431502525) circle[radius=1.0196216843];
+\draw[diametercircle] (1.0163865215,0.8416074811) circle[radius=0.8348491122];
+\draw[diametercircle] (1.0265822285,-0.1779632260) circle[radius=0.2555587732];
+\path (-0.8784327652,0.0030539773) node[pmark]{};
+\path (1.1672032828,1.6627209596) node[pmark]{};
+\path (1.1875946970,-0.3764204545) node[pmark]{};
+\path (0.8655697601,0.0204940025) node[pmark]{};
+\path (-0.5546233748,-0.2834311525) node[nmark]{};
+\path (-0.7081430746,-0.5059741248) node[nmark]{};
+\path (-0.8374019509,-0.5317737664) node[nmark]{};
+\path (0.5386765804,-0.4238204081) node[nmark]{};
+\path (0.1779429733,0.4413680680) node[nmark]{};
+\path (0.1984532828,0.6744002525) node[nmark]{};
+\path (0.8535551575,-0.3660374646) node[nmark]{};
+\path (0.4273278851,-0.0475173353) node[nmark]{};
+\path (0.4980729026,0.8058543521) node[nmark]{};
+\path (0.9723473570,0.0717743668) node[nmark]{};
+\path (0.7256298671,0.4856393630) node[nmark]{};
+\path (0.6311710090,0.1009442316) node[nmark]{};
+\path (0.8055555556,-0.3062500000) node[omark]{};
+\path (1.1835937500,0.0236742424) node[omark]{};
+\path (0.1818181818,0.8632575758) node[omark]{};
+\end{tikzpicture}
+\figcap{图7(b)\quad $T_2$ 的六个直径圆}
+\end{minipage}\par\smallskip
+\begin{minipage}{.49\linewidth}\centering
+\begin{tikzpicture}[scale=2.05]
+\path[use as bounding box] (-1.35,-1.50) rectangle (2.27,2.22);
+\draw[diametercircle] (0.2082267992,-0.3818734217) circle[radius=1.0563188896];
+\draw[diametercircle] (0.1991806082,0.5227456860) circle[radius=1.1036944956];
+\draw[diametercircle] (-0.0013678451,0.0118246265) circle[radius=0.7737260782];
+\draw[diametercircle] (1.1824626473,0.1367845118) circle[radius=0.9046643376];
+\draw[diametercircle] (0.9819141940,-0.3741365478) circle[radius=0.4460135290];
+\draw[diametercircle] (0.9728680029,0.5304825600) circle[radius=0.5488715799];
+\path (-0.7750552399,0.0040877525) node[pmark]{};
+\path (1.1915088384,-0.7678345960) node[pmark]{};
+\path (1.1734164562,1.0414036195) node[pmark]{};
+\path (0.7723195497,0.0195615004) node[pmark]{};
+\path (-0.5546233748,-0.2834311525) node[nmark]{};
+\path (-0.6256122911,-0.4453087411) node[nmark]{};
+\path (-0.8374019509,-0.5317737664) node[nmark]{};
+\path (0.5386765804,-0.4238204081) node[nmark]{};
+\path (0.3126407303,-0.1118666423) node[nmark]{};
+\path (0.1984532828,0.6744002525) node[nmark]{};
+\path (0.8535551575,-0.3660374646) node[nmark]{};
+\path (0.3271372244,0.4314639726) node[nmark]{};
+\path (0.4980729026,0.8058543521) node[nmark]{};
+\path (0.9723473570,0.0717743668) node[nmark]{};
+\path (0.6467659027,0.4344056116) node[nmark]{};
+\path (0.6311710090,0.1009442316) node[nmark]{};
+\path (0.5604745370,-0.5201388889) node[omark]{};
+\path (1.1835937500,0.0236742424) node[omark]{};
+\path (0.4370265152,0.6493686869) node[omark]{};
+\end{tikzpicture}
+\figcap{图7(c)\quad $T_3$ 的六个直径圆}
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}\centering
+\begin{tikzpicture}[scale=2.05]
+\path[use as bounding box] (-1.35,-1.50) rectangle (2.27,2.22);
+\draw[diametercircle] (0.0366203704,-0.3145138889) circle[radius=0.7689795907];
+\draw[diametercircle] (-0.0119618056,-0.1560937500) circle[radius=0.6783894379];
+\draw[diametercircle] (0.1340335648,0.2158468364) circle[radius=0.8506038388];
+\draw[diametercircle] (0.7038483796,-0.4370659722) circle[radius=0.1657020465];
+\draw[diametercircle] (0.8498437500,-0.0651253858) circle[radius=0.5392326301];
+\draw[diametercircle] (0.8012615741,0.0932947531) circle[radius=0.3995678265];
+\path (-0.6791898148,-0.0335416667) node[pmark]{};
+\path (0.7524305556,-0.5954861111) node[pmark]{};
+\path (0.6552662037,-0.2786458333) node[pmark]{};
+\path (0.9472569444,0.4652353395) node[pmark]{};
+\path (-0.5546233748,-0.2834311525) node[nmark]{};
+\path (-0.6256122911,-0.4453087411) node[nmark]{};
+\path (-0.7081430746,-0.5059741248) node[nmark]{};
+\path (0.5386765804,-0.4238204081) node[nmark]{};
+\path (0.3126407303,-0.1118666423) node[nmark]{};
+\path (0.1779429733,0.4413680680) node[nmark]{};
+\path (0.8535551575,-0.3660374646) node[nmark]{};
+\path (0.3271372244,0.4314639726) node[nmark]{};
+\path (0.4273278851,-0.0475173353) node[nmark]{};
+\path (0.9723473570,0.0717743668) node[nmark]{};
+\path (0.6467659027,0.4344056116) node[nmark]{};
+\path (0.7256298671,0.4856393630) node[nmark]{};
+\path (0.5604745370,-0.5201388889) node[omark]{};
+\path (0.8055555556,-0.3062500000) node[omark]{};
+\path (0.4718518519,0.3194444444) node[omark]{};
+\end{tikzpicture}
+\figcap{图7(d)\quad $T_4$ 的六个直径圆}
+\end{minipage}\par\smallskip
+\end{center}
+
+\clearpage
+\major{五、精确验证与参考文献}
+令 $M=(0,0)$，取有理半角参数 $t_j=-5/11,1/19,1/4,7/15$。置
+\[
+ n_j=\left(\frac{1-t_j^2}{1+t_j^2},\frac{2t_j}{1+t_j^2}\right),\quad h_j=\frac{1}{2n_{jx}},\quad \ell_j:\ n_j\cdot X=h_j.
+\]
+\minor{（一）三圆公共点的计数}
+以有理数运算而非浮点数判断共圆、正交与共点。随文 Python 脚本对全部 $\binom{24}{3}=2024$ 个三圆组合检查两条等幂轴及圆方程，得以下结果：
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{lrr}
+\toprule
+点的类别 & 点数 & 每点经过的直径圆数\\\midrule
+原内旁心 & 16 & 3\\
+新增三圆公共点 & 16 & 3\\
+完全四边形的原顶点 & 6 & 8\\\midrule
+总计 & 38 & --\\\bottomrule
+\end{tabular}
+\end{center}
+\minor{（二）中点关系与绘图参数}
+对十六对异组圆的三个中点逐一检验，共四十八项；各中点均严格满足对应三角形外接圆方程及两圆心直径圆方程，并满足辅助垂线关系。
+
+各图采用同一组有理数构型参数。点、圆心及半径平方均由精确运算确定，绘图坐标取十位小数。
+
+
+\minor{（三）参考文献}
+\noindent[1] J.-P. Ehrmann, \emph{Steiner's Theorems on the Complete Quadrilateral}, Forum Geometricorum 4 (2004), 35--52, §6, Propositions 8--9.\par
+
+\noindent[2] V. Volenec, \emph{Two Steiner theorems about complete quadrilaterals}, Osječki matematički list 20 (2020), 73--85. \url{https://hrcak.srce.hr/254601}.\par
+
+\noindent[3] 中文原题及解答截图（见附页）；相关讨论：\par\noindent\url{https://waptieba.baidu.com/p/6155854501}。
+\clearpage
+\major{附页　原题与解答图页}
+\begin{center}
+\includegraphics[height=.81\textheight,keepaspectratio]{original_source.png}
+\figcap{原题及综合几何解答截图（原书版本及页码未详）。}
+\end{center}
+\end{document}
