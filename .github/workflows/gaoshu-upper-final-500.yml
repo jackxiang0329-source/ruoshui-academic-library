@@ -46,7 +46,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: 安装 SymPy
-        run: python -m pip install 'sympy==1.13.3'
+        run: python -m pip install 'sympy==1.14.0'
       - name: 运行符号抽检
         run: |
           python verify_math.py
@@ -71,24 +71,19 @@ jobs:
           xelatex --version
           kpsewhich ctexbook.cls
           kpsewhich draftwatermark.sty
-          kpsewhich elegantbook.cls || echo 'ElegantBook 未安装，本次使用 ctexbook 兼容类'
+          kpsewhich elegantbook.cls || echo 'ElegantBook 未安装；正式构建将明确失败，不会自动降级'
           fc-list :lang=zh | head -10 || true
-      - name: 双次编译
+      - name: 正式 ElegantBook 构建及日志检查
         run: |
-          xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
-          xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
-          test -s main.pdf
-          pdfinfo main.pdf
-          if grep -E 'Missing character:|Undefined control sequence|LaTeX Error:' main.log; then
-            echo '存在字体或编译错误'
-            exit 1
-          fi
+          python3 build_book.py
+          pdfinfo build/elegantbook/main.pdf
       - name: 保存 PDF 与日志
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: gaoshu-upper-final-500
           path: |
-            gaoshu-upper-final-500/main.pdf
-            gaoshu-upper-final-500/main.log
+            gaoshu-upper-final-500/build/elegantbook/main.pdf
+            gaoshu-upper-final-500/build/elegantbook/main.log
+            gaoshu-upper-final-500/build/elegantbook/build-result.json
           if-no-files-found: warn
