@@ -63,6 +63,15 @@
 - 在临时环境使用本地已有的 100 道填空题源码与重建的兼容排版样例（含封面、前言、目录、两篇正文、索引样例及水印），实际两次 XeLaTeX 编译通过，输出 22 页，日志未见 Missing character、Undefined control sequence、LaTeX Error 或 Overfull 警告；检查了一页正文的渲染效果，随后缩小并减淡水印，样例再次双次编译成功。该测试采用 ctexbook，未验证完整远端 500 题或 ElegantBook。临时环境 DNS 无法解析 github.com，未能克隆远端全书；未上传测试 PDF，也不将其作为最终成书。
 - 最新远端工作流 [48959245539](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48959245539) 中结构及数学任务均失败，PDF 编译跳过；目前仍未取得全书编译成功记录。结构一致性检查通过与远端 CI 执行失败是不同层面的状态。
 
+## 第四轮填空题审校
+
+- 回读并复核 100 道填空题，替换 11 道重复或考查层次偏低题目，累计替换 46 道；各章题量保持不变。
+- 本册难度初评调整为基础 16、中等综合 59、较难综合 20、压轴 5。全书当前为基础 149、中等综合 221、较难综合 116、压轴 14；尚未达到统一难度比例目标。
+- 全书三份派生正文已同步并回读一致，知识点索引更新为 385 个模块内条目，覆盖全部 500 题。
+- 与远端 Git blob 完全一致的 01-fill.tex 实际双次 XeLaTeX 编译通过，输出 19 页，检查日志及一页渲染图，采用 ctexbook；不是完整主文档编译。
+- 与远端 Git blob 完全一致的 verify_math.py 已在 SymPy 1.14.0 下真实运行，54/54 项通过。
+- 新增最小运行器诊断任务，最近已确认的远端工作流 48960031694 仍失败，完整 PDF 编译仍待完成。详见 [第四轮审校记录](audit/round-04.md)。
+
 ## 编译
 
 依赖：Python 3（符号抽检另需 SymPy）、XeLaTeX、中文字体及 LaTeX 宏包（ctex、amsmath、amssymb、geometry、xcolor、enumitem、fancyhdr、booktabs、draftwatermark）。安装 ElegantBook 时使用该文档类，否则使用 ctexbook。
