@@ -2212,3 +2212,46 @@ eq(t4,2*sim(x=>x*(1-x)**2,0,1),"I772 四边闭路体积");
 return {count,exact,max};
 }
 console.log("I769--I773",auditAlternatingTransfer());
+
+// I774--I778: 正交模态、Gaussian 积分、概率密度、矩及谱尾抽检。
+function auditBridgeArea(){
+let count=0,max=0;
+function eq(a,b,label){const e=Math.abs(a-b)/Math.max(1,Math.abs(a),Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(label+": "+e);count++;max=Math.max(max,e);}
+function sim(f,a,b,n=2048){let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+(b-a)*i/n);return s*(b-a)/(3*n);}
+function phi(t){return t===0?1:(t/2)/Math.sinh(t/2);}
+function density(x){return Math.PI/2/Math.cosh(Math.PI*x)**2;}
+for(let k=1;k<=5;k++)for(let l=1;l<=5;l++){
+const w=2*Math.PI*k,v=2*Math.PI*l;
+eq(sim(x=>2*Math.sin(w*x)*Math.sin(v*x)/w,0,1),k===l?1/w:0,"I774 sin");
+eq(sim(x=>2*(1-Math.cos(w*x))*Math.cos(v*x)/w,0,1),k===l?-1/w:0,"I774 cos");
+eq(sim(x=>2*Math.sin(w*x)*Math.cos(v*x)/w,0,1),0,"I774 cross");
+eq(sim(x=>2*(1-Math.cos(w*x))*Math.sin(v*x)/w,0,1),0,"I774 cross");
+}
+const N=32768;
+for(const t of [0,.1,.3,.7,1,2,4,6,8,10]){
+let log=0;for(let k=1;k<=N;k++)log-=Math.log1p((t/(2*Math.PI*k))**2);
+// Euler--Maclaurin 的首两项尾修正；不作认证误差界。
+log-=(t/(2*Math.PI))**2*(1/N-1/(2*N*N));
+eq(Math.exp(log),phi(t),"I775 product");
+eq(2*sim(x=>density(x)*Math.cos(t*x),0,12,8192),phi(t),"I776 Fourier");
+eq(sim(x=>Math.exp(-x)*Math.cos(t*x),0,35,16384),1/(1+t*t),"I775 Laplace CF");
+}
+for(let q=1;q<=8;q++){
+let fact=1;for(let k=2;k<=q;k++)fact*=k;
+let eta=0; // Euler 变换提高交错级数精度。
+let a=Array.from({length:80},(_,k)=>1/(k+1)**q);
+for(let j=0;j<65;j++){eta+=a[0]/2**(j+1);a=a.slice(0,-1).map((v,k)=>v-a[k+1]);}
+const m=2*fact/(2*Math.PI)**q*eta;
+eq(2*sim(x=>x**q*density(x),0,12,8192),m,"I777 absolute moment");
+eq(2*q*sim(x=>x**(q-1)/(1+Math.exp(2*Math.PI*x)),0,12,8192),m,"I777 tail moment");
+}
+eq(2*sim(x=>x*x*density(x),0,12,8192),1/12,"I777 variance");
+eq(2*sim(x=>x**4*density(x),0,12,8192),7/240,"I777 fourth moment");
+for(const s of [.1,.5,1,2,5,10]){
+let log=0;for(let k=1;k<=N;k++)log-=Math.log1p(2*s/(2*Math.PI*k)**2);
+log-=2*s/(2*Math.PI)**2*(1/N-1/(2*N*N));
+eq(Math.exp(log),phi(Math.sqrt(2*s)),"I778 variance mixture");
+}
+return {count,max};
+}
+console.log("I774--I778",auditBridgeArea());
