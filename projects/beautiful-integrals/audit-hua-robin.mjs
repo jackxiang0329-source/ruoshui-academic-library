@@ -134,3 +134,55 @@ function auditJacobiBernoulliBinet(){
  return {cases,maxerr};
 }
 console.log(JSON.stringify({jacobiBernoulliBinetAudit:auditJacobiBernoulliBinet()},null,2));
+
+function auditGeometryLatticeArithmetic(){
+ let cases=0,maxerr=0,exact=0;const groups={};
+ function check(g,a,b,tol=1e-9){const e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" ("+e+")");cases++;groups[g]=(groups[g]||0)+1;maxerr=Math.max(maxerr,e)}
+ function eq(g,a,b){if(a!==b)throw Error(g+" exact mismatch");cases++;exact++;groups[g]=(groups[g]||0)+1}
+ function simp(f,a,b,n=8192){if(a===b)return 0;let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return (b-a)*v/(3*n)}
+ function gamma(x){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(x<.5)return Math.PI/(Math.sin(Math.PI*x)*gamma(1-x));x--;let a=.99999999999980993;for(let j=0;j<c.length;j++)a+=c[j]/(x+j+1);const t=x+c.length-.5;return Math.sqrt(2*Math.PI)*t**(x+.5)*Math.exp(-t)*a}
+ const beta=(a,b)=>gamma(a)*gamma(b)/gamma(a+b),omega=d=>Math.PI**(d/2)/gamma(1+d/2);
+ // Independent distance second and fourth moments, using isotropic one-point moments.
+ for(let d=1;d<=12;d++){
+  const f=p=>d*2**(p+d)*omega(d-1)/((p+d)*omega(d))*beta((p+d+1)/2,(d+1)/2);
+  check("I487 normalization",f(0),1);check("I487 second moment",f(2),2*d/(d+2));
+  check("I487 fourth moment",f(4),2*d/(d+4)+(2+4/d)*(d/(d+2))**2);
+ }
+ for(const d of [2,3,5,7])for(const p of [0,1,2,3]){
+  const lhs=2**(p+1)*(d-1)*omega(d-1)/((p+1)*omega(d))*simp(r=>r**(d-2)*(1-r*r)**((p+1)/2),0,1,65536);
+  const rhs=2**(p+1)*Math.PI**((d-1)/2)*gamma((p+3)/2)/((p+1)*omega(d)*gamma((p+d+2)/2));
+  // Square root endpoint at p=0 converges more slowly; use smooth sine substitution instead.
+  const stable=2**(p+1)*(d-1)*omega(d-1)/((p+1)*omega(d))*simp(v=>Math.sin(v)**(d-2)*Math.cos(v)**(p+2),0,Math.PI/2);
+  check("I488 chord moment",stable,rhs);
+ }
+ for(const a of [.3,1,3])for(const b of [.4,2,5])check("I489 two-dimensional angular case",simp(t=>1/(a*Math.cos(t)**2+b*Math.sin(t)**2),0,2*Math.PI),2*Math.PI/Math.sqrt(a*b));
+ for(let d=2;d<=12;d++)for(let k=2;k<=d;k++){
+  let f=1,g=1;for(let j=2;j<=k;j++){f*=gamma((d-j+3)/2)*gamma(d/2)/(gamma((d-j+1)/2)*gamma((d+2)/2));g*=(d-j+1)/d}check("I490 squared volume",f,g)
+ }
+ function bin(n,k){let v=1n;for(let j=1;j<=k;j++)v=v*BigInt(n-j+1)/BigInt(j);return v}
+ let walk=new Map([["0,0",1n]]);
+ for(let step=1;step<=24;step++){const next=new Map();for(const [key,v] of walk){const [x,y]=key.split(",").map(Number);for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const k=(x+a)+","+(y+b);next.set(k,(next.get(k)||0n)+v)}}walk=next;eq("I491 exact return counts",walk.get("0,0")||0n,step%2?0n:bin(step,step/2)**2n)}
+ for(const t of [.1,.4,.7,.9]){
+  let v=0,N=256;for(let i=0;i<N;i++)for(let j=0;j<N;j++)v+=1/(1-t*(Math.cos(2*Math.PI*i/N)+Math.cos(2*Math.PI*j/N))/2);
+  check("I491 elliptic integral",v/N**2,2/Math.PI*simp(x=>1/Math.sqrt(1-t*t*Math.sin(x)**2),0,Math.PI/2))
+ }
+ const cat=simp(x=>x===0?1:Math.atan(x)/x,0,1);
+ check("I492 reduced log spectrum",4/Math.PI*simp(x=>Math.asinh(Math.sin(x)),0,Math.PI/2),4/Math.PI*cat);
+ for(const a of [1,2,4])for(const b of [.1,.5,.9])for(let n=0;n<=8;n++){const d=Math.sqrt(a*a-b*b),q=b/(a+d);check("I493 Fourier coefficient",simp(x=>Math.cos(n*x)/(a-b*Math.cos(x)),0,2*Math.PI)/(2*Math.PI),q**n/d)}
+ function I(n,t){let v=1;for(let k=1;k<=n;k++)v*=t/k;let sum=v;for(let k=1;k<200;k++){v*=t*t/(k*(n+k));sum+=v;if(v<1e-18*Math.max(1,sum))break}return sum}
+ for(const t of [.1,.5,1,3,6]){let v=0;for(let n=-80;n<=80;n++)v+=(Math.exp(-2*t)*I(Math.abs(n),t))**2;check("I494 heat Parseval",v,Math.exp(-4*t)*I(0,2*t))}
+ // Exact finite arithmetic identities underlying the Euler products.
+ function gcd(a,b){return b?gcd(b,a%b):a}
+ function mu(n){let v=1;for(let p=2;p*p<=n;p++)if(n%p===0){n/=p;v=-v;if(n%p===0)return 0}return n>1?-v:v}
+ function jordan(n,k){let v=0n;for(let d=1;d<=n;d++)if(n%d===0)v+=BigInt(mu(d))*BigInt(n/d)**BigInt(k);return v}
+ for(let n=1;n<=120;n++)for(let k=1;k<=3;k++){let v=0n;for(let d=1;d<=n;d++)if(n%d===0)v+=jordan(d,k);eq("I495 divisor inversion",v,BigInt(n)**BigInt(k))}
+ for(let n=1;n<=200;n++){let sq=0,li=0;for(let d=1;d*d<=n;d++)if(n%(d*d)===0)sq+=mu(d);for(let d=1;d<=n;d++)if(n%d===0)li+=mu(n/d)*mu(n/d);eq("I496 squarefree divisor identity",sq,mu(n)**2)}
+ for(let m=1;m<=18;m++)for(let n=1;n<=18;n++){let v=0n;for(let d=1;d<=Math.min(m,n);d++)if(m%d===0&&n%d===0)v+=jordan(d,2);eq("I498 gcd decomposition",v,BigInt(gcd(m,n))**2n)}
+ // Compare subset expression to elementary two-band case and three equal bands.
+ function sincSum(a){let A=a.reduce((x,y)=>x+y,0),s=0,p=1,f=1;for(const x of a)p*=2*x;for(let j=1;j<a.length;j++)f*=j;for(let k=0;k<2**a.length;k++){let t=A,c=0;for(let j=0;j<a.length;j++)if(k&(1<<j)){t-=2*a[j];c++}s+=(-1)**c*Math.max(0,t)**(a.length-1)}return 2*Math.PI*s/(f*p)}
+ for(const a of [.5,1,2,3])for(const b of [.4,.8,1,4])check("I499 two bands",sincSum([a,b]),Math.PI/Math.max(a,b));
+ check("I499 three equal bands",sincSum([1,1,1]),3*Math.PI/4);
+ for(const a of [.2,.5,1,2])for(const s of [.5,1,3])check("I500 damped square",simp(x=>x===0?a*a:Math.exp(-s*x)*(Math.sin(a*x)/x)**2,0,40/s,65536),a*Math.atan(2*a/s)-s/4*Math.log1p(4*a*a/(s*s)));
+ return {cases,exact,maxerr,groups};
+}
+console.log(JSON.stringify({geometryLatticeArithmeticAudit:auditGeometryLatticeArithmetic()},null,2));
