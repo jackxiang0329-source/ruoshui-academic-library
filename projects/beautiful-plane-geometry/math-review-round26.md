@@ -5,3 +5,7 @@
 实际执行6500次有限数值断言，{"gergonne":3000,"ellipse":500,"axis":2000,"monge":500,"ptolemy":500}，最大归一化误差2.1094237467877974e-15。audit_round26.js保存实际执行函数。另检查新增图的坐标关系。首次蝴蝶构型交点过远，改用内部交点构型后复核通过。有限数值检验不代替数学证明。
 
 最新核查工作流48959690220失败，审计与构建runner_id=0、steps=[]；本轮本地git ls-remote实际报Could not resolve host: github.com。全书编译、完整Python审计、历史图全面验收、文献全文核对及独立终审未完成。新增八图尚未独立编译渲染。
+
+## 八幅新增图独立编译与渲染
+
+将主体提交中的八幅图源码复制入临时article文档，沿用正文TikZ库与样式，实际运行 `xelatex -interaction=nonstopmode -halt-on-error -file-line-error test.tex` 成功生成4页PDF，并用pdftoppm以110dpi渲染查看。重算026米克尔三圆构型，使公共点远离边上分点；重选199布罗卡轴三角形，使外心、等角中线交点和等动力点分布更清晰，调整K标注。重新编译成功，4页再次渲染，检查修改的两页。临时测试PDF不入库；此项仅为八图独立编译，不代表全书ElegantBook编译通过。
