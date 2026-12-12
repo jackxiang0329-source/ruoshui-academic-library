@@ -2255,3 +2255,35 @@ eq(Math.exp(log),phi(Math.sqrt(2*s)),"I778 variance mixture");
 return {count,max};
 }
 console.log("I774--I778",auditBridgeArea());
+
+// I779--I783: Theta 双式、正负矩、Laplace 尾积分和指数谱的有限数值复核。
+function auditBridgeMaximum(){
+let count=0,max=0;
+function eq(a,b,label){const e=Math.abs(a-b)/Math.max(1,Math.abs(a),Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(label+": "+e);count++;max=Math.max(max,e);}
+function sim(f,a,b,n=8192){let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+(b-a)*i/n);return s*(b-a)/(3*n);}
+function cdf(a){if(a===0)return 0;let s=0;if(a<.85){for(let j=0;j<64;j++)s+=Math.exp(-(((2*j+1)*Math.PI/a)**2)/8);return Math.sqrt(2*Math.PI)/a*s;}
+for(let k=1;k<=64;k++)s+=(k%2?1:-1)*Math.exp(-2*k*k*a*a);return 1-2*s;}
+function tail(a){if(a<.85)return 1-cdf(a);let s=0;for(let k=1;k<=64;k++)s+=(k%2?1:-1)*Math.exp(-2*k*k*a*a);return 2*s;}
+function eta(q){let a=Array.from({length:90},(_,k)=>1/(k+1)**q),r=0;for(let j=0;j<70;j++){r+=a[0]/2**(j+1);a=a.slice(0,-1).map((v,k)=>v-a[k+1]);}return r;}
+function gammaHalf(q){if(q===1)return Math.sqrt(Math.PI);if(q===2)return 1;return (q/2-1)*gammaHalf(q-2);}
+for(let i=2;i<=40;i++){let a=i/10,m=1,h=0;for(let k=1;k<=128;k++)m+=2*(k%2?-1:1)*Math.exp(-2*k*k*a*a);for(let j=0;j<128;j++)h+=Math.exp(-(((2*j+1)*Math.PI/a)**2)/8);eq(m,Math.sqrt(2*Math.PI)/a*h,"I779 theta");}
+for(let q=1;q<=12;q++)eq(q*sim(a=>a**(q-1)*tail(a),0,12,16384),2**(1-q/2)*gammaHalf(q+2)*eta(q),"I780 moment");
+for(let p=1;p<=8;p++){
+let actual=p*sim(v=>Math.exp(-p*v)*cdf(Math.exp(v)),-12,28,16384)+Math.exp(-28*p);
+let odd=0,N=32768;for(let j=0;j<N;j++)odd+=(2*j+1)**(-p-1);
+// 中点尾修正；未认证误差。
+odd+=(2*N)**(-p)/(2*p);
+eq(actual,p*Math.sqrt(2*Math.PI)/2*gammaHalf(p+1)*(8/Math.PI**2)**((p+1)/2)*odd,"I781 inverse moment");
+}
+for(const s of [.01,.05,.1,.3,.7,1,2,3,5,10,20,50]){
+let b=Math.sqrt(s/2),closed=Math.PI*b/Math.sinh(Math.PI*b);
+eq(2*s*sim(a=>a*Math.exp(-s*a*a)*cdf(a),0,Math.max(12,Math.sqrt(40/s)),65536),closed,"I782 cdf Laplace");
+let log=0,N=32768;for(let k=1;k<=N;k++)log-=Math.log1p(s/(2*k*k));log-=s/2*(1/N-1/(2*N*N));
+eq(Math.exp(log),closed,"I783 exponential spectrum");
+}
+eq(sim(a=>tail(a),0,12,16384),Math.sqrt(Math.PI/2)*Math.log(2),"I780 first");
+eq(2*sim(a=>a*tail(a),0,12,16384),Math.PI**2/12,"I780 second");
+eq(4*sim(a=>a**3*tail(a),0,12,16384),7*Math.PI**4/720,"I780 fourth");
+return {count,max};
+}
+console.log("I779--I783",auditBridgeMaximum());
