@@ -2396,3 +2396,33 @@ function auditBesselRobin(){
  return {count,max};
 }
 console.log("I792--I795",auditBesselRobin());
+
+
+// I796--I800：有限周期谱、零模减除、圆柱对数积分。
+function auditCycleSpectra(){
+ let count=0,max=0;
+ function eq(a,b,label,tol=1e-9){let e=Math.abs(a-b)/Math.max(1,Math.abs(a),Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(label+": "+e);count++;max=Math.max(max,e);}
+ for(const N of [3,4,5,7,12,20])for(const theta of [0,.3,1.2,Math.PI])for(const u of [.2,.7,1.5]){
+  let log=0,diag=0;for(let k=0;k<N;k++){let x=(2*Math.PI*k+theta)/N,v=2*Math.cosh(u)-2*Math.cos(x);log+=Math.log(v);diag+=1/v/N;}
+  eq(log,Math.log(2*(Math.cosh(N*u)-Math.cos(theta))),"I797 logdet");
+  eq(diag,Math.sinh(N*u)/(2*Math.sinh(u)*(Math.cosh(N*u)-Math.cos(theta))),"I796 diagonal");
+  for(let r=0;r<N;r++){let re=0,im=0,ar=0,ai=0;for(let k=0;k<N;k++){let x=(2*Math.PI*k+theta)/N,v=2*Math.cosh(u)-2*Math.cos(x);re+=Math.cos(r*x)/v/N;im+=Math.sin(r*x)/v/N;}
+   for(let l=-100;l<=100;l++){let v=Math.exp(-u*Math.abs(r-l*N))/(2*Math.sinh(u));ar+=v*Math.cos(l*theta);ai+=v*Math.sin(l*theta);}
+   eq(re,ar,"I796 real");eq(im,ai,"I796 imaginary");}
+ }
+ for(let N=3;N<=64;N++){
+ let s1=0,s2=0;for(let k=1;k<N;k++){let v=4*Math.sin(Math.PI*k/N)**2;s1+=1/v;s2+=1/v**2;}
+ eq(s1,(N*N-1)/12,"I798 trace");eq(s2,(N*N-1)*(N*N+11)/720,"I799 square trace");
+ for(let r=0;r<N;r++){let v=0;for(let k=1;k<N;k++)v+=Math.cos(2*Math.PI*k*r/N)/(4*Math.sin(Math.PI*k/N)**2*N);
+ eq(v,(N*N-1)/(12*N)-r*(N-r)/(2*N),"I798 inverse kernel");}
+ }
+ function sim(f,a,b,n=8192){let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return v*(b-a)/(3*n);}
+ let bulk=sim(x=>2*Math.asinh(Math.sin(x/2)),0,2*Math.PI)/(2*Math.PI);
+ eq(bulk,4/Math.PI*sim(x=>x===0?1:Math.atan(x)/x,0,1),"I800 bulk");
+ for(const N of [32,64,128,256,512]){
+ let h=0;for(let k=0;k<N;k++)h+=2*Math.asinh(Math.sin(Math.PI*k/N))/N;
+ if(Math.abs(h-bulk+Math.PI/(3*N*N))*N**4>10)throw Error("I800 asymptotic");count++;
+ }
+ return {count,max};
+}
+console.log("I796--I800",auditCycleSpectra());
