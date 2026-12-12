@@ -1641,3 +1641,35 @@ function auditPointMass(){
  return {cases,maxerr,groups};
 }
 console.log(JSON.stringify({pointMassAudit:auditPointMass()},null,2));
+
+function auditMultiMass(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ const x=[-2,-1,0,1,2,3],w=[1,2,3,3,2,1];const v=(p,z)=>p.reduceRight((s,c)=>s*z+c,0);const dot=(a,b)=>a.reduce((s,u,i)=>s+u*b[i],0);const ip=(p,q,xx,ww)=>xx.reduce((s,z,i)=>s+ww[i]*v(p,z)*v(q,z),0);
+ function orth(n,xx,ww){let P=[],H=[];for(let k=0;k<=n;k++){let p=Array(k+1).fill(0);p[k]=1;for(let j=0;j<k;j++){let c=ip(p,P[j],xx,ww)/H[j];for(let i=0;i<=j;i++)p[i]-=c*P[j][i]}P.push(p);H.push(ip(p,p,xx,ww))}return {P,H}}
+ function K(o,n,x,y){let s=0;for(let j=0;j<=n;j++)s+=v(o.P[j],x)*v(o.P[j],y)/o.H[j];return s}
+ function solve(M,b){let A=M.map((r,i)=>[...r,b[i]]),n=b.length;for(let k=0;k<n;k++){let p=A[k][k];for(let j=k;j<=n;j++)A[k][j]/=p;for(let i=0;i<n;i++)if(i!==k){let c=A[i][k];for(let j=k;j<=n;j++)A[i][j]-=c*A[k][j]}}return A.map(r=>r[n])}
+ function det(M){let A=M.map(r=>[...r]),n=A.length,d=1;for(let k=0;k<n;k++){let p=A[k][k];d*=p;for(let i=k+1;i<n;i++){let c=A[i][k]/p;for(let j=k+1;j<n;j++)A[i][j]-=c*A[k][j]}}return d}
+ function mom(xx,ww,n){return Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>xx.reduce((s,z,k)=>s+ww[k]*z**(i+j),0)))}
+ let O=orth(5,x,w);
+ for(const a of [[-1,1.5],[-2,0,2],[.2,.9,2.3]])for(const t of [.2,1,3].map(s=>a.map((_,i)=>s*(i+1)))){
+  const xx=[...x,...a],ww=[...w,...t],N=orth(4,xx,ww),r=a.length;
+  const B=n=>a.map(z=>a.map(y=>K(O,n,z,y)));const A=n=>B(n).map((row,i)=>row.map((z,j)=>z+(i===j?1/t[i]:0)));const k=(n,z)=>a.map(y=>K(O,n,z,y));
+  for(let n=0;n<=4;n++){let u=a.map(z=>v(O.P[n],z)),c=solve(A(n-1),u);
+   ck("I702 Hankel ratio",det(mom(xx,ww,n+1))/det(mom(x,w,n+1)),det(A(n))*t.reduce((s,z)=>s*z,1));
+   ck("I703 norm",N.H[n],O.H[n]+dot(u,c));
+   for(const z of [-2,-.5,0,1,2.5]){ck("I703 polynomial",v(N.P[n],z),v(O.P[n],z)-dot(k(n-1,z),c));
+    for(const y of [-1,0,2])ck("I704 kernel",K(N,n,z,y),K(O,n,z,y)-dot(k(n,z),solve(A(n),k(n,y))))}
+   if(n>=r-1){const b=a.map((_,i)=>i-1.25),Bn=B(n),Bnew=a.map(z=>a.map(y=>K(N,n,z,y))),co=solve(Bn,b),q=z=>dot(k(n,z),co);
+    ck("I705 minimum",x.reduce((s,z,i)=>s+w[i]*q(z)**2,0),dot(b,co));
+    ck("I705 increase",dot(b,solve(Bnew,b)),dot(b,co)+dot(b,b.map((z,i)=>z*t[i])));
+   }
+   if(n>=r){let W=z=>a.reduce((s,y)=>s*(z-y),1),weighted=orth(n-r,x,w.map((u,i)=>u*W(x[i])**2));
+    for(const z of [-1.3,.4,2.1])for(const y of [-.4,1.1])ck("I706 weighted kernel",K(O,n,z,y)-dot(k(n,z),solve(B(n),k(n,y))),W(z)*W(y)*K(weighted,n-r,z,y));
+   }
+  }
+ }
+ // Full interpolation on finite support: choose nodes in support and check inverse Gram.
+ const a=[-2,0,3],B=a.map(z=>a.map(y=>K(O,5,z,y)));for(let i=0;i<3;i++){let b=a.map((_,j)=>+(i===j)),col=solve(B,b);for(let j=0;j<3;j++)ck("I705 finite atom recovery",col[j],i===j?w[x.indexOf(a[i])]:0)}
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({multiMassAudit:auditMultiMass()},null,2));
