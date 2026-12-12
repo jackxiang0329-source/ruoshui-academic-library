@@ -2521,3 +2521,43 @@ function auditInverseCentralBinomial(){
  return {count,max,bounds};
 }
 console.log("I809--I812",auditInverseCentralBinomial());
+
+
+// I813--I816：Bernoulli 积分、Jordan 因子、逆矩阵与投影余量。
+function auditBernoulliGcdGram(){
+ let count=0,max=0;
+ function eq(a,b,label,scale=1){let e=Math.abs(a-b)/Math.max(scale,Math.abs(a),Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(label+": "+e+" "+a+" "+b);count++;max=Math.max(max,e);}
+ function gcd(a,b){while(b){let c=a%b;a=b;b=c;}return a;}
+ function mu(n){let s=1;for(let p=2;p<=n;p++){if(n%p===0){n/=p;s=-s;if(n%p===0)return 0;}}return s;}
+ function J(n,r){let v=0;for(let d=1;d<=n;d++)if(n%d===0)v+=mu(n/d)*d**(2*r);return v;}
+ const C=[0,1/12,1/180,1/840],nodes=[-.8611363115940526,-.3399810435848563,.3399810435848563,.8611363115940526],weights=[.3478548451374539,.6521451548625461,.6521451548625461,.3478548451374539];
+ function f(n,r,x){let t=n*x-Math.floor(n*x);let b=r===1?t-.5:r===2?t*t-t+1/6:t*t*t-1.5*t*t+.5*t;return n**r*b/Math.sqrt(C[r]);}
+ function integ(n,m,r){let l=n*m/gcd(n,m),v=0;for(let i=0;i<l;i++)for(let j=0;j<4;j++){let x=(i+(1+nodes[j])/2)/l;v+=weights[j]*f(n,r,x)*f(m,r,x)/(2*l);}return v;}
+ function det(A){let a=A.map(row=>row.slice()),v=1;for(let i=0;i<a.length;i++){let p=i;for(let j=i+1;j<a.length;j++)if(Math.abs(a[j][i])>Math.abs(a[p][i]))p=j;if(Math.abs(a[p][i])<1e-12)return 0;if(p!==i){[a[p],a[i]]=[a[i],a[p]];v=-v;}v*=a[i][i];for(let j=i+1;j<a.length;j++){let c=a[j][i]/a[i][i];for(let k=i+1;k<a.length;k++)a[j][k]-=c*a[i][k];}}return v;}
+ for(let r=1;r<=3;r++){
+ let G=Array.from({length:10},(_,i)=>Array.from({length:10},(_,j)=>integ(i+1,j+1,r)));
+ for(let n=1;n<=10;n++)for(let m=1;m<=10;m++)eq(G[n-1][m-1],gcd(n,m)**(2*r),"I813 integral",Math.max(1,n**r*m**r));
+ for(let n=1;n<=10;n++)for(let m=1;m<=10;m++){
+ let v=0;for(let d=1;d<=n;d++)if(n%d===0)for(let e=1;e<=m;e++)if(m%e===0)v+=mu(n/d)*mu(m/e)*G[d-1][e-1];
+ eq(v,n===m?J(n,r):0,"I813 primitive",Math.max(1,n**r*m**r));
+ }
+ for(const S of [[1,2,3,4,5,6,7,8,9,10],[1,2,3,6],[1,2,4,8],[1,3,5,9]]){
+ let A=S.map(n=>S.map(m=>G[n-1][m-1])),v=S.reduce((a,n)=>a*J(n,r),1);eq(det(A),v,"I814 determinant");
+ let B=S.map(n=>S.map(m=>S.reduce((a,d)=>a+(d%n===0&&d%m===0?mu(d/n)*mu(d/m)/J(d,r):0),0)));
+ for(let i=0;i<S.length;i++)for(let j=0;j<S.length;j++)eq(A[i].reduce((v,x,k)=>v+x*B[k][j],0),i===j?1:0,"I815 inverse",Math.max(1,S[i]**r/S[j]**r));
+ for(let n=1;n<=10;n++){
+ let coeff=S.map(e=>S.reduce((v,d)=>v+(n%d===0&&d%e===0?mu(d/e):0),0));
+ let err=G[n-1][n-1];for(let i=0;i<S.length;i++){err-=2*coeff[i]*G[n-1][S[i]-1];for(let j=0;j<S.length;j++)err+=coeff[i]*coeff[j]*A[i][j];}
+ let target=0;for(let d=1;d<=n;d++)if(n%d===0&&!S.includes(d))target+=J(d,r);
+ eq(err,target,"I816 projection",n**(2*r));
+ }
+ }
+ for(const S of [[2,3,6],[4,6,8],[2,5,10]]){
+ let D=[...new Set(S.flatMap(n=>Array.from({length:n},(_,j)=>j+1).filter(d=>n%d===0)))],v=0;
+ for(let i=0;i<D.length;i++)for(let j=i+1;j<D.length;j++)for(let k=j+1;k<D.length;k++){let T=[D[i],D[j],D[k]],e=det(S.map(n=>T.map(d=>n%d===0?1:0)));v+=e*e*T.reduce((a,d)=>a*J(d,r),1);}
+ eq(det(S.map(n=>S.map(m=>G[n-1][m-1]))),v,"I814 general Cauchy Binet");
+ }
+ }
+ return {count,max};
+}
+console.log("I813--I816",auditBernoulliGcdGram());

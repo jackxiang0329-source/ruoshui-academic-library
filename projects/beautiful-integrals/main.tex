@@ -11217,4 +11217,92 @@ I809 的中心二项式下界给正项尾部不超过
 $2\sum_{n>N} n^{-r-3/2}$，利用单调函数的积分比较得到显式上界。该误差控制适用于所有所列整数 $r,N$，与有限浮点抽检的误差不同。$r=1$ 恢复 I811 的临界积分；任意高阶是同一升阶族，不逐阶冒充独立母式。
 \end{proof}
 \Source{新增：I809--I811；重复对数 Mellin 积分与正项截断界}
+\chapter{周期 Bernoulli 函数的算术 Gram 积分与正交逼近}
+固定整数 $r\ge1$，令
+$C_r=2(r!)^2\zeta(2r)/(2\pi)^{2r}>0$，
+$ f_n(x)=n^r B_r(\{nx\})/\sqrt{C_r}$（$n\ge1$），在实 Hilbert 空间 $L^2(0,1)$ 中讨论。整数点取值不影响积分。记 $\mu$ 为 Möbius 函数，$J_{2r}(n)=n^{2r}\prod_{p\mid n,\ p\text{ 为素数}}(1-p^{-2r})$，$J_{2r}(1)=1$。
+\IntEntry{I813}{Bernoulli 算术 Gram 核的 Möbius 正交分解}
+定义 $h_n=\sum_{d\mid n}\mu(n/d)f_d$，则
+\[
+ \int_0^1 f_m(x)f_n(x)dx=\gcd(m,n)^{2r},\qquad
+ \int_0^1 h_m(x)h_n(x)dx=\delta_{mn}J_{2r}(n).
+\]
+且 $f_n=\sum_{d\mid n}h_d$。特别地 $\{h_n/\sqrt{J_{2r}(n)}\}_{n\ge1}$ 为其闭线性张成空间中的标准正交基（不主张在整个 $L^2$ 中完备）。
+\begin{proof}
+由 I482 的 Fourier 系数及 Parseval，
+$\int_0^1 B_r(\{x\})^2dx=C_r$；对整数尺度，公共频率满足 $km+\ell n=0$，同阶系数乘积求和给
+$\int_0^1 B_r(\{mx\})B_r(\{nx\})dx
+=C_r\gcd(m,n)^{2r}/(mn)^r$。
+这里 Fourier 级数在 $L^2$ 中使用，匹配后级数绝对收敛。代入归一化得到第一式。
+由 I495 的约数反演，
+$\gcd(m,n)^{2r}=\sum_{e\mid m,\ e\mid n}J_{2r}(e)$。
+将它代入 $h_m,h_n$ 的内积有限双和，交换有限求和，得到
+\[
+ \sum_{e\mid m,\ e\mid n}J_{2r}(e)
+ \left(\sum_{e\mid d\mid m}\mu(m/d)\right)
+ \left(\sum_{e\mid d\mid n}\mu(n/d)\right).
+\]
+括号分别为 $\delta_{em}$、$\delta_{en}$，故得正交范数。Möbius 反演给出逆变换，正范数保证线性独立。两族有限线性组合的张成空间相同，故闭包上的完备性成立。
+\end{proof}
+\Source{新增：I482、I495；周期 Fourier 内积与 Möbius 正交化}
+\IntEntry{I814}{算术 Gram 行列式的 Jordan 乘积及一般集合展开}
+设 $S=\{n_1<\cdots<n_s\}$ 为有限非空正整数集合，$A_S=(\int_0^1 f_{n_i}f_{n_j})_{i,j}$。若 $S$ 关于取正约数封闭，则
+\[
+ \boxed{\det A_S=\prod_{n\in S}J_{2r}(n).}
+\]
+对一般 $S$，令 $D$ 为其全部正约数的并集，$E_{n,d}=\mathbf1_{d\mid n}$（$n\in S,d\in D$），则
+\[
+ \det A_S=\sum_{\substack{T\subset D\\|T|=s}}
+ (\det E_{S,T})^2\prod_{d\in T}J_{2r}(d)>0 .
+\]
+\begin{proof}
+由 I813 的正交分解，
+$A_S=E\,\operatorname{diag}(J_{2r}(d))\,E^{\mathsf T}$。
+当 $S$ 取约数封闭时 $D=S$，按递增顺序 $E$ 为单位下三角矩阵，故其行列式为1，得到乘积式。对一般 $S$，Cauchy--Binet 公式（I252 的有限矩阵展开）给第二式。所有项非负，且选择 $T=S$ 时，对应子矩阵仍为单位下三角，贡献严格正，故 Gram 矩阵始终正定。
+进一步由 I58 的 Andr\'eief 恒等式，
+\[
+ \frac1{s!}\int_{(0,1)^s}
+ \det[f_{n_i}(x_j)]_{i,j=1}^s{}^2\,d\mathbf x
+ =\det A_S .
+\]
+各函数有界，有限乘积可积；将有限行列式展开再用 Fubini 即得此式。故上述乘积及一般集合展开同样给出明确的多重积分值。非封闭集合不可直接套用单一 Jordan 乘积。
+\end{proof}
+\Source{新增：I813、I58、I252；除数关联矩阵及 Cauchy--Binet}
+\IntEntry{I815}{取约数封闭集合的 Gram 逆矩阵与对偶函数积分}
+设 $S$ 如 I814 且取约数封闭。以集合元素作为行列下标，则
+\[
+ (A_S^{-1})_{m,n}=
+ \sum_{\substack{d\in S\\m\mid d,\ n\mid d}}
+ \frac{\mu(d/m)\mu(d/n)}{J_{2r}(d)}.
+\]
+定义
+\[
+ q_m=\sum_{\substack{d\in S\\m\mid d}}
+ \frac{\mu(d/m)}{J_{2r}(d)}h_d .
+\]
+则 $\int_0^1 q_m f_n=\delta_{mn}$，并且
+$\int_0^1 q_m q_n=(A_S^{-1})_{m,n}$。
+\begin{proof}
+由 I813，$f_n=\sum_{d\mid n}h_d$，且当 $n\in S$ 时每个约数都属于 $S$。对偶函数与 $f_n$ 的内积化为
+$\sum_{m\mid d\mid n}\mu(d/m)$，在 $m\mid n$ 时为 $\delta_{mn}$，否则为空和零。正交性也立即给出两个 $q$ 的内积为所列和。
+因为 $q_m$ 属于 $\operatorname{span}\{f_n:n\in S\}$，而 $A_S$ 可逆（I814），其在 $f$ 基中的坐标列必须为 $A_S^{-1}$ 的第 $m$ 列。因此对偶函数 Gram 矩阵恰为 $A_S^{-1}$。等价地，I814 的单位下三角矩阵的逆具有条目 $\mu(n/d)\mathbf1_{d\mid n}$，直接矩阵乘法也得到同一公式。取约数封闭的假设保证所有中间约数出现，不能任意删除。
+\end{proof}
+\Source{新增：I813、I814；Möbius 对偶与精确逆 Gram 矩阵}
+\IntEntry{I816}{Bernoulli 算术函数族的最佳平方逼近与缺失约数余量}
+设 $S$ 为有限取约数封闭集合，$n\ge1$ 任意。则
+\[
+ \boxed{\min_{(c_m)_{m\in S}}
+ \int_0^1\left|f_n(x)-\sum_{m\in S}c_m f_m(x)\right|^2dx
+ =\sum_{\substack{d\mid n\\d\notin S}}J_{2r}(d).}
+\]
+唯一最优系数为
+\[
+ c_m=\sum_{\substack{d\mid n,\ d\in S\\m\mid d}}\mu(d/m).
+\]
+特别地，若 $S=\{1,\ldots,N\}$，误差为 $\sum_{d\mid n,\ d>N}J_{2r}(d)$；若 $n>N$，则误差至少为 $J_{2r}(n)>0$。
+\begin{proof}
+由于取约数封闭，I813 的正反变换说明 $\operatorname{span}\{f_m:m\in S\}=\operatorname{span}\{h_d:d\in S\}$。将 $f_n$ 分解为正交和 $\sum_{d\mid n}h_d$，其正交投影恰为 $\sum_{d\mid n,\ d\in S}h_d$。误差平方为剩余正交分量的范数平方和，即所列 Jordan 余量。把投影中的每个 $h_d$ 以 Möbius 公式展开并按 $f_m$ 收集系数，得到唯一最优系数（I814 保证基线性独立）。对任意其他系数，由勾股恒等式，其误差平方等于最小值加上拟合函数与投影之差的范数平方。
+例如 $r=1$、$n=6$、$S=\{1,2,3\}$ 时投影为 $f_2+f_3-f_1$，最小平方误差为 $J_2(6)=24$。该结果描述所定义的周期整数尺度函数族的有限逼近，并不等同于 Nyman--Beurling 判据或任何黎曼猜想的证明。
+\end{proof}
+\Source{新增：I813--I815；正交投影与缺失约数误差}
 \end{document}
