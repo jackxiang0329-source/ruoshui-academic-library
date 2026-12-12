@@ -354,3 +354,39 @@ function auditBesselErfRearrangement(){
  return {cases,exact,maxerr,groups};
 }
 console.log(JSON.stringify({besselErfRearrangementAudit:auditBesselErfRearrangement()},null,2));
+
+function auditGreenFractionalBrownian(){
+ let cases=0,maxerr=0;const groups={};
+ function check(g,a,b,tol=1e-9){const e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" ("+e+")");cases++;groups[g]=(groups[g]||0)+1;maxerr=Math.max(maxerr,e)}
+ function simp(f,a,b,n=8192){if(a===b)return 0;let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return (b-a)*v/(3*n)}
+ function gamma(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.PI/(Math.sin(Math.PI*z)*gamma(1-z));z--;let a=.99999999999980993;for(let j=0;j<c.length;j++)a+=c[j]/(z+j+1);let t=z+c.length-.5;return Math.sqrt(2*Math.PI)*t**(z+.5)*Math.exp(-t)*a}
+ for(const z of [.15,.3,.5,.7,.85])check("I533 conjugate monomial reduced integral",-2*simp(r=>-r/z,0,z),z);
+ for(const r of [0,.2,.5,.8])for(let n=0;n<=6;n++)check("I534 Poisson harmonic modes",simp(t=>(1-r*r)*Math.cos(n*t)/(1-2*r*Math.cos(t)+r*r),0,2*Math.PI)/(2*Math.PI),r**n);
+ for(const r of [0,.1,.3,.6,.9]){
+  const inner=r===0?0:-Math.log(r)*r*r/2;
+  const outer=simp(v=>v===0?0:-16*v**7*Math.log(v),r**.25,1);
+  check("I535 radial Green mass",inner+outer,(1-r*r)/4);
+ }
+ check("I535 total mass",simp(r=>2*Math.PI*r*(1-r*r)/4,0,1),Math.PI/8);
+ for(const a of [.5,1,1.5,2,3])for(const b of [.5,1,1.5,2,3])for(const x of [.4,1,2]){
+  const q=simp(t=>2*Math.sin(t)**(2*b-1)*Math.cos(t)**(2*a-1),0,Math.PI/2);
+  check("I536 beta convolution",x**(a+b-1)*q/(gamma(a)*gamma(b)),x**(a+b-1)/gamma(a+b));
+ }
+ // Expand x^n=(t+(x-t))^n before evaluating the right fractional integral.
+ for(const a of [.5,1,1.5,2])for(let m=0;m<=4;m++)for(let n=0;n<=4;n++){
+  const left=gamma(m+1)/gamma(m+a+1)/(m+n+a+1);
+  let right=0,bin=1;for(let k=0;k<=n;k++){right+=bin*gamma(m+n-k+1)*gamma(a+k+1)/((a+k)*gamma(a)*gamma(m+n+a+2));bin=bin*(n-k)/(k+1)}
+  check("I537 monomial dual pairing",left,right);
+ }
+ for(const a of [1,2,3])for(const p of [.5,1,2,3]){
+  const f=x=>{if(a===1)return -Math.expm1(-x);if(a===2)return x-1+Math.exp(-x);return x*x/2-x+1-Math.exp(-x)};
+  check("I538 exponential Laplace",simp(x=>Math.exp(-p*x)*f(x),0,80/p,65536),p**(-a)/(p+1));
+ }
+ for(const a of [.3,.7,1,2])for(const p of [0,.1,.5,2,4]){
+  const c=a*Math.sqrt(p/2),v=2/Math.sqrt(Math.PI)*simp(u=>u===0?(c===0?1:0):Math.exp(-u*u-c*c/(u*u)),0,10);
+  check("I539 first passage transform",v,Math.exp(-a*Math.sqrt(2*p)));
+ }
+ for(const T of [.4,1,2,4])for(const p of [1,2,3,4,5])check("I540 bridge tail moment",simp(x=>p*x**(p-1)*Math.exp(-2*x*x/T),0,10*Math.sqrt(T)),(T/2)**(p/2)*gamma(1+p/2));
+ return {cases,maxerr,groups};
+}
+console.log(JSON.stringify({greenFractionalBrownianAudit:auditGreenFractionalBrownian()},null,2));
