@@ -177,3 +177,5 @@
 第七十八轮：六条正文精修、一幅外平行体双分图独立编译及目视检查、85194 项精确断言通过；整书验收仍待完成。详见 math-review-round78.md、figure-audit-round78.json、audit_batch78.js。
 
 第七十九轮：六条正文精修、一幅临界圆周双分图独立编译及目视检查、622148 项精确断言通过；整书验收仍待完成。详见 math-review-round79.md、figure-audit-round79.json、audit_batch79.js。
+
+第八十轮：五条正文精修、一幅拉东双分图独立编译及目视检查、286192 项精确断言通过；269条去重显式定理引用无环无悬空，整书验收仍待完成。详见 math-review-round80.md、figure-audit-round80.json、dependency-audit-round80.json、audit_batch80.js。
