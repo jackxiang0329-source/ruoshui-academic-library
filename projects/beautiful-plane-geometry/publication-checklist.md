@@ -175,3 +175,5 @@
 第七十七轮：五条正文精修、一幅等号构型双分图独立编译及目视检查、260214 项精确断言通过；整书验收仍待完成。详见 math-review-round77.md、figure-audit-round77.json、audit_batch77.js。
 
 第七十八轮：六条正文精修、一幅外平行体双分图独立编译及目视检查、85194 项精确断言通过；整书验收仍待完成。详见 math-review-round78.md、figure-audit-round78.json、audit_batch78.js。
+
+第七十九轮：六条正文精修、一幅临界圆周双分图独立编译及目视检查、622148 项精确断言通过；整书验收仍待完成。详见 math-review-round79.md、figure-audit-round79.json、audit_batch79.js。
