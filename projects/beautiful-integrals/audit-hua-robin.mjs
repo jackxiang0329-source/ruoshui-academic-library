@@ -1478,3 +1478,49 @@ function auditLogGamma(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({logGammaAudit:auditLogGamma()},null,2));
+
+function auditBetaJacobi(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ function rising(a,k){let x=1;for(let i=0;i<k;i++)x*=a+i;return x}
+ function falling(a,k){let x=1;for(let i=0;i<k;i++)x*=a-i;return x}
+ function C(n,k){return falling(n,k)/rising(1,k)}
+ function value(p,x){let v=0;for(let i=p.length-1;i>=0;i--)v=v*x+p[i];return v}
+ function derivative(p){return p.slice(1).map((x,i)=>x*(i+1))}
+ function inner(p,q,a,b){let v=0;for(let i=0;i<p.length;i++)for(let j=0;j<q.length;j++)v+=p[i]*q[j]*rising(a,i+j)/rising(a+b,i+j);return v}
+ function weighted(p,q,a,b){return a*b/((a+b)*(a+b+1))*inner(p,q,a+1,b+1)}
+ function P(j,a,b){let p=Array(j+1).fill(0);p[j]=1;let lambda=j*(j+a+b-1);for(let k=j-1;k>=0;k--)p[k]=-(k+1)*(k+a)*p[k+1]/(lambda-k*(k+a+b-1));return p}
+ function L(p,a,b){return p.map((x,k)=>-k*(k+a+b-1)*x+(k+1)*(k+a)*(p[k+1]||0))}
+ function post(p,a,b,N,x){let v=0;for(let k=0;k<=N;k++){let y=p.reduce((z,c,j)=>z+c*rising(a+k,j)/rising(a+b+N,j),0);v+=C(N,k)*x**k*(1-x)**(N-k)*y}return v}
+ for(const [a,b] of [[.4,.7],[1,1],[2,3],[1.2,4],[5,.5]]){
+  let s=a+b,one=[1],x=[0,1];
+  for(const f of [[1,2,-1],[0,0,1],[2,-1,0,1]])for(const g of [[1,1],[0,1,-2],[0,0,1,1]]){
+   ck("I678 weighted integration by parts",-inner(f,L(g,a,b),a,b),weighted(derivative(f),derivative(g),a,b))
+  }
+  for(let j=1;j<=4;j++){
+   let p=P(j,a,b),lambda=j*(j+s-1),h=inner(p,p,a,b);
+   ck("I679 energy eigenvalue",weighted(derivative(p),derivative(p),a,b),lambda*h);
+   for(let k=0;k<j;k++)ck("I679 orthogonality",inner(p,P(k,a,b),a,b),0);
+   for(const N of [1,2,4,6])for(const t of [0,.15,.5,.87,1]){
+    let theta=j>N?0:falling(N,j)/rising(s+N,j);
+    ck("I681 conditional kernel eigenvalue",post(p,a,b,N,t),theta*value(p,t))
+   }
+  }
+  for(const f of [[1,2,-1],[0,1],[0,0,1,2]]){
+   let v=inner(f,f,a,b)-inner(f,one,a,b)**2,e=weighted(derivative(f),derivative(f),a,b);
+   ck("I680 Poincare inequality",Math.max(0,v-e/s),0);
+   if(f.length===2)ck("I680 affine sharpness",v,e/s);
+   ck("I678 covariance with coordinate",inner(f,x,a,b)-inner(f,one,a,b)*a/s,weighted(derivative(f),one,a,b)/s)
+  }
+  // Polynomial inverse via triangular solve in the monomial basis, independently of spectral decomposition.
+  for(const f of [[0,1],[1,-2,3],[1,1,-1,2]]){
+   let n=f.length-1,u=Array(n+1).fill(0);
+   for(let k=n;k>=1;k--)u[k]=(f[k]+(k+1)*(k+a)*(u[k+1]||0))/(k*(k+s-1));
+   let spec=0;
+   for(let j=1;j<=n;j++){let p=P(j,a,b),h=inner(p,p,a,b),c=inner(f,p,a,b);spec+=c*c/(h*j*(j+s-1))}
+   ck("I682 inverse energy spectrum",weighted(derivative(u),derivative(u),a,b),spec);
+   ck("I682 covariance inverse pairing",weighted(derivative(u),derivative(f),a,b),inner(f,f,a,b)-inner(f,one,a,b)**2)
+  }
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({betaJacobiAudit:auditBetaJacobi()},null,2));
