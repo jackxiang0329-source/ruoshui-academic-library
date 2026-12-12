@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""重点数学答案的符号抽检；不替代逐题独立数学审校。依赖 sympy。"""
+import sympy as S
+
+x = S.symbols("x", real=True)
+a = S.symbols("a", positive=True)
+checks = {}
+
+def eq(key, actual, expected):
+    residual = S.simplify(actual - expected)
+    checks[key] = residual == 0
+    if residual != 0:
+        print(key, "差值：", residual)
+
+eq("TK019", S.limit((S.log(S.cos(x)) + x*x/2)/x**4, x, 0), -S.Rational(1,12))
+eq("TK049", 6*S.Rational(4,3)**2 - 3*S.Rational(4,3)**3, S.Rational(32,9))
+eq("TK079", S.integrate(x*x*S.exp(-a*x), (x,0,S.oo)), 2/a**3)
+r = (S.sqrt(5)-1)/2
+t0 = 1/S.sqrt(2)
+A = S.Rational(1,2)-x*x
+B = x-S.Rational(1,2)
+eq("TK088", sum(S.integrate(f,(x,l,h)) for f,l,h in [
+    (A*A-B*B,0,S.Rational(1,2)), (A*A,S.Rational(1,2),r),
+    (B*B,r,t0), (B*B-A*A,t0,1)]),
+    -5*S.sqrt(5)/12+S.sqrt(2)/15+S.Rational(109,120))
+eq("XZ010", S.limit((S.sqrt(1+x)-S.sqrt(1-x)-x)/x**3,x,0), S.Rational(1,8))
+eq("XZ022", S.diff(S.log(x)**x,x), S.log(x)**x*(S.log(S.log(x))+1/S.log(x)))
+eq("XZ060", S.diff(S.sin(x)**3/3-S.sin(x)**5/5,x), S.sin(x)**2*S.cos(x)**3)
+eq("XZ061", S.diff(S.exp(-x)*(S.sin(x)-S.cos(x))/2,x), S.exp(-x)*S.cos(x))
+eq("XZ064", S.diff((S.asin(x)-x*S.sqrt(1-x*x))/2,x), x*x/S.sqrt(1-x*x))
+eq("XZ067", S.diff(S.atan(S.log(x)),x), 1/(x*(1+S.log(x)**2)))
+eq("XZ081", 2*S.integrate(2-x*x-x,(x,0,1)), S.Rational(7,3))
+eq("XZ082", S.integrate(1/x**2,(x,1,2)), S.Rational(1,2))
+eq("PD094", S.diff(-x*x-2,x,2)-(-x*x-2), x*x)
+eq("JS005+", S.limit((S.sqrt(1+4*x)-1-2*x)/x**2,x,0), -2)
+eq("JS005-", S.limit((S.sqrt(1-4*x)-1+2*x)/x**2,x,0), -2)
+y = x+1
+eq("JS063", S.diff(S.Rational(3,2)*S.atan(y)+(y+2)/(2*(1+y*y)),x), (x*x+1)/(x*x+2*x+2)**2)
+eq("JS069", S.pi/2*2*S.integrate(1/(3+2*x*x),(x,0,S.oo)), S.pi**2/(2*S.sqrt(6)))
+eq("JS070a", (2*x*(1+x**4)-(1+x*x)).subs(x,2), 63)
+eq("JS070b", S.diff(2*x*(1+x**4)-(1+x*x),x).subs(x,2), 158)
+G = x**3/3-3*x*x/2+2*x
+eq("JS073", 2*G.subs(x,1)-2*G.subs(x,2)+G.subs(x,3), S.Rational(11,6))
+eq("JS083", S.pi*S.integrate(4*x*x-x**4,(x,0,2)), 64*S.pi/15)
+eq("JS084", 2*S.pi*S.integrate(x*(2*x-x*x),(x,0,2)), 8*S.pi/3)
+eq("JS085", S.diff(S.log(1/S.cos(x)+S.tan(x)),x), 1/S.cos(x))
+eq("JS088", 2450*S.pi*S.integrate(x*x*(4-x),(x,0,4)), 156800*S.pi/3)
+z = x*S.sqrt(4+2*S.log(x))
+eq("JS091-ode", S.diff(z,x), z/x+x/z)
+eq("JS091-ic", z.subs(x,1), 2)
+z = 1/(1+x)
+eq("JS094-ode", S.diff(z,x)+z, x*z*z)
+eq("JS094-ic", z.subs(x,0), 1)
+z = -x*S.exp(x)+x/2+S.Rational(3,4)
+eq("JS099", S.diff(z,x,2)-3*S.diff(z,x)+2*z, S.exp(x)+x)
+z = (1+x)*S.sin(x)
+eq("JS100-ode", S.diff(z,x,2)+z, 2*S.cos(x))
+eq("JS100-ic1", z.subs(x,0), 0)
+eq("JS100-ic2", S.diff(z,x).subs(x,0), 1)
+
+print(f"符号抽检：{sum(checks.values())}/{len(checks)} 通过")
+if not all(checks.values()):
+    raise SystemExit(1)
