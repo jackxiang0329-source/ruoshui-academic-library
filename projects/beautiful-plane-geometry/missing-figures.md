@@ -1,6 +1,6 @@
-# 缺图清单（第四十一轮）
+# 缺图清单（第四十二轮）
 
-当前覆盖232/300，剩余68条。按正文顺序：
+当前覆盖252/300，剩余48条。按正文顺序：
 
 - 081｜第2章｜等角共轭直线的外接圆锥曲线定理｜`figures/isogonalconic.tex`
 - 082｜第2章｜等截共轭直线的外接圆锥曲线定理｜`figures/isotomicconic.tex`
@@ -36,37 +36,17 @@
 - 134｜第8章｜笛沙格定理的射影逆命题｜`figures/desarguesconverse.tex`
 - 291｜第8章｜不同非退化圆锥曲线最多四个公共点定理｜`figures/conicbezout.tex`
 - 275｜第10章｜椭圆台球的约阿希姆斯塔尔不变量｜`figures/joachimsthal.tex`
-- 157｜第11章｜平面两凸体火腿三明治二等分定理｜`figures/hamsandwich.tex`
-- 162｜第11章｜平面凸体等周不等式｜`figures/isoperimetricconvex.tex`
-- 164｜第11章｜差体周长倍增定理｜`figures/differenceperimeter.tex`
-- 166｜第11章｜平面闵可夫斯基和的混合面积公式｜`figures/mixedarea.tex`
-- 167｜第11章｜闵可夫斯基混合面积不等式｜`figures/minkowskimixed.tex`
-- 172｜第11章｜凸体直径与周长不等式｜`figures/diameterperimeter.tex`
 - 249｜第11章｜等宽凸体的差体圆盘刻画｜`figures/constantwidthdifference.tex`
 - 250｜第11章｜光滑等宽凸曲线的曲率半径互补定理｜`figures/constantwidthcurvature.tex`
-- 252｜第11章｜平面有限点集最小间距的圆盘装填界｜`figures/packingbound.tex`
 - 286｜第11章｜闭折线凸包周长不增定理｜`figures/hullperimeter.tex`
-- 142｜第12章｜埃尔德什--塞凯赖什单调子列定理｜`figures/esmonotone.tex`
-- 150｜第12章｜简单平面图边数上界｜`figures/planarbound.tex`
 - 154｜第12章｜德洛内空圆与抛物面提升定理｜`figures/delaunaylift.tex`
-- 155｜第12章｜沃罗诺伊顶点与德洛内空圆三角形对偶定理｜`figures/delaunaydual.tex`
-- 156｜第12章｜平面有限点集中心点定理｜`figures/centerpoint.tex`
-- 251｜第12章｜平面单位距离对的二次计数上界｜`figures/unitdistancebound.tex`
 - 281｜第12章｜梅尔希奥尔射影直线配置不等式｜`figures/melchior.tex`
 - 282｜第12章｜德布鲁因--埃尔德什平面点线计数定理｜`figures/debruijnerdos.tex`
 - 283｜第12章｜平面直线图交叉数引理｜`figures/crossinglemma.tex`
 - 284｜第12章｜塞迈雷迪--特罗特平面点线关联上界｜`figures/szemereditrotter.tex`
-- 146｜第13章｜格点多边形埃尔哈特计数与互反律｜`figures/ehrhart2.tex`
-- 148｜第13章｜闵可夫斯基平面凸体格点定理及临界情形｜`figures/minkowski.tex`
 - 244｜第13章｜蒙斯基正方形奇数等面积分割不可能性定理｜`figures/monsky.tex`
 - 247｜第13章｜平面三部分直径缩减常数的最优性｜`figures/borsuksharp.tex`
 - 255｜第13章｜平面格点凸多边形的整数分解定理｜`figures/latticeidp.tex`
-- 174｜第14章｜一般角三等分尺规不可能性定理｜`figures/trisection.tex`
-- 175｜第14章｜倍立方尺规不可能性定理｜`figures/cubedoubling.tex`
-- 176｜第14章｜化圆为方尺规不可能性定理｜`figures/circlesquaring.tex`
-- 177｜第14章｜高斯--旺策尔正多边形可作判据｜`figures/gausswantzel.tex`
-- 178｜第14章｜有理角的有理余弦限制定理｜`figures/nivencos.tex`
-- 258｜第15章｜多边形中点迭代的重心收敛定理｜`figures/midpointiteration.tex`
 - 259｜第15章｜三角形上的布劳威尔不动点定理｜`figures/brouwertriangle.tex`
 - 297｜第15章｜彼得尔--道格拉斯--诺伊曼正多边形生成定理｜`figures/petrpolygon.tex`
 - 299｜第15章｜泰弗贝格平面凸包分割定理｜`figures/tverbergplane.tex`
