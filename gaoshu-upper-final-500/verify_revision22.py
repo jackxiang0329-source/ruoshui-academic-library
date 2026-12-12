@@ -48,5 +48,4 @@ for key,expr,rhs in [('mass',g,1),('moment',x*g,m),('square',g*g,1+12*(m-S.Ratio
 g=2/(3*m)*(1-x/(3*m))
 for key,expr,rhs in [('mass',g,1),('moment',x*g,m),('square',g*g,4/(9*m))]:eq('ZM086-left-'+key,S.integrate(expr,(x,0,3*m)),rhs)
 eq('ZM086-interface', (1+12*(m-S.Rational(1,2))**2).subs(m,S.Rational(1,3)),(4/(9*m)).subs(m,S.Rational(1,3)))
-eq('ZM092-volume',S.integrate(4*(R*R-x*x),(x,-R,R)),16*R**3/3)
 print(f'第二十二轮关键式检查：{len(checks)}/{len(checks)} 通过')
