@@ -7665,4 +7665,81 @@ $f(kh)-f(x)-f'(x)(kh-x)=(kh-x)^2\int_0^1(1-s)f''(x+s(kh-x))ds$。
 乘非负权 $\phi_n(x/h-k)$ 并求和，消去一次项，得到误差的积分表示。取绝对值，利用 I640 的二阶矩 $\sum_k(kh-x)^2\phi_n(x/h-k)=nh^2/12$ 即得。对 $f(x)=x^2/2$，二阶导数恒为1且误差恒为 $nh^2/24$，所以常数锐。此算子是采样准插值而非一般意义下的节点插值；它不声称对所有节点都有 $Q_hf(kh)=f(kh)$。本条为 I640 的逼近应用，登记同源关系。
 \end{proof}
 \Source{新增：I640 的周期矩与 Taylor 积分余项}
+\chapter{更新过程的 Laplace 积分与寿命分布}
+设 $X_1,X_2,\ldots$ 为独立同分布的严格正随机变量，分布为 $F$，Laplace 变换为 $\varphi(s)=\mathbb E e^{-sX_1}$。记 $S_0=0$、$S_n=\sum_{j=1}^n X_j$。对 $\min(X_j,1)$ 应用强大数定律可知 $S_n\to\infty$ 几乎处处。令 $N(t)=\max\{n:S_n\le t\}$，$U=\sum_{n=0}^\infty F^{*n}$（$F^{*0}=\delta_0$）。
+\IntEntry{I643}{更新测度与计数矩的 Laplace 积分}
+对 $s>0$ 及正整数 $r$，
+\[
+ \int_{[0,\infty)}e^{-st}U(dt)=\frac1{1-\varphi(s)},\qquad
+ \int_0^\infty e^{-st}\mathbb E\binom{N(t)}r\,dt
+ =\frac{\varphi(s)^r}{s(1-\varphi(s))^r}.
+\]
+\begin{proof}
+严格正的等待时间保证 $0<\varphi(s)<1$。独立性给 $\mathbb E e^{-sS_n}=\varphi(s)^n$，由 Tonelli 定理与几何级数得第一式，也说明 $U([0,T])\le e^{sT}/(1-\varphi(s))$。由组合恒等式，
+$\binom{N(t)}r=\sum_{n=r}^\infty\binom{n-1}{r-1}\mathbf1_{\{S_n\le t\}}$。
+对各项交换期望与时间积分，得到 $\varphi(s)^n/s$。使用二项式级数 $\sum_{n=r}^\infty\binom{n-1}{r-1}z^n=z^r/(1-z)^r$ 即得第二式。右端有限，而被积期望单调，故该期望对每个有限 $t$ 均有限。无需假定等待时间具有密度或有限均值。
+\end{proof}
+\Source{新增：非负积分交换、独立和的 Laplace 乘子与二项式级数}
+\IntEntry{I644}{Erlang 更新密度的单位根指数和}
+设等待时间密度为 $f(x)=\lambda^m x^{m-1}e^{-\lambda x}/(m-1)!$（$x>0$），其中 $\lambda>0$、$m\ge1$ 为整数。令 $\omega_j=e^{2\pi i j/m}$。则 $U=\delta_0+u(t)dt$，且
+\[
+ u(t)=\frac{\lambda}{m}\sum_{j=0}^{m-1}
+ \omega_j e^{\lambda t(\omega_j-1)},\qquad t>0 .
+\]
+\begin{proof}
+由 Gamma 卷积（Beta 积分或 Laplace 唯一性），$F^{*n}$ 的密度为形状 $mn$、速率 $\lambda$ 的 Gamma 密度。Tonelli 给
+$u(t)=\lambda e^{-\lambda t}\sum_{n\ge1}(\lambda t)^{mn-1}/(mn-1)!$。
+对指数级数应用单位根筛选 $(1/m)\sum_{j=0}^{m-1}\omega_j^{k+1}=\mathbf1_{\{m\mid k+1\}}$ 即得。指数级数绝对收敛，复共轭项配对保证结果为实数；非负性由原级数保证。$m=1$ 时 $u(t)=\lambda$，$m=2$ 时 $u(t)=\lambda(1-e^{-2\lambda t})/2$。若 $m\ge2$，则
+\[
+ |u(t)-\lambda/m|\le\frac{\lambda(m-1)}m
+ e^{-\lambda(1-\cos(2\pi/m))t}.
+\]
+故此族更新密度指数收敛，无需引用一般更新定理。
+\end{proof}
+\Source{新增：I643；Gamma 卷积与单位根筛选}
+\IntEntry{I645}{更新周期累积报酬的折扣积分}
+设 $g:[0,\infty)\to[0,\infty]$ 为 Borel 函数，定义当前周期年龄 $A_t=t-S_{N(t)}$，记 $\overline F(a)=\mathbb P(X_1>a)$。则
+\[
+ \int_0^\infty e^{-st}\mathbb E[g(A_t)]dt
+ =\frac{\int_0^\infty e^{-sa}g(a)\overline F(a)da}
+ {1-\varphi(s)},\quad s>0 .
+\]
+\begin{proof}
+几乎处处每个时刻属于唯一半开周期 $[S_n,S_{n+1})$。逐路径分段并令 $a=t-S_n$，得到
+$\int_0^\infty e^{-st}g(A_t)dt=\sum_{n\ge0}e^{-sS_n}\int_0^{X_{n+1}}e^{-sa}g(a)da$。
+由 Tonelli 及 $S_n$ 与 $X_{n+1}$ 独立，取期望并求几何级数即得。两端允许同为无穷；若 $g$ 为实值有符号函数且右端对 $|g|$ 有限，则仍成立。半开周期端点无 Lebesgue 质量，故不要求 $F$ 连续。取 $g=1$，利用 $\int_0^\infty e^{-sa}\overline F(a)da=(1-\varphi(s))/s$ 验证归一化。取 $g(a)=a^q$（$q>0$）则得到年龄幂矩的折扣积分。
+\end{proof}
+\Source{新增：I643；半开周期分解与尾概率积分}
+\IntEntry{I646}{年龄与剩余寿命的三参数联合积分}
+记 $R_t=S_{N(t)+1}-t$ 为剩余寿命。对 $s>0$、$p,q\ge0$，
+\[
+ \int_0^\infty e^{-st}\mathbb E e^{-pA_t-qR_t}dt
+ =\frac1{1-\varphi(s)}
+ \begin{cases}
+ \dfrac{\varphi(q)-\varphi(s+p)}{s+p-q},&s+p\ne q,\\[6pt]
+ \mathbb E[X_1e^{-qX_1}],&s+p=q,
+ \end{cases}
+\]
+其中 $\varphi(0)=1$。
+\begin{proof}
+沿用 I645 的周期分解。在第 $n$ 个周期内，年龄为 $a=t-S_n$，剩余寿命为 $X_{n+1}-a$。故由 Tonelli 与独立性，原积分等于
+$(1-\varphi(s))^{-1}\mathbb E\int_0^{X_1}e^{-(s+p)a-q(X_1-a)}da$。
+直接计算指数积分即得两个分支。当 $s+p=q$ 时 $q>0$，因而 $X_1 e^{-qX_1}$ 有界，无需有限均值假设。重合点的差商极限由控制收敛给出。$q=0$ 时恢复 I645 的指数报酬，$p=q=0$ 时结果为 $1/s$，与归一化一致。
+\end{proof}
+\Source{新增：I645；周期内联合指数积分与 Laplace 差商}
+\IntEntry{I647}{Erlang 更新的平衡寿命联合密度与幂矩积分}
+沿用 I644 的等待时间密度，记 $\mu=m/\lambda$。当 $t\to\infty$，$(A_t,R_t)$ 的分布在全变差意义下收敛到联合密度
+$\rho(a,r)=f(a+r)/\mu$（$a,r>0$）的随机向量 $(A_\infty,R_\infty)$。对实数 $p,q>-1$ 且 $m+p+q+1>0$，
+\[
+ \mathbb E A_\infty^pR_\infty^q
+ =\frac{\Gamma(p+1)\Gamma(q+1)}{\Gamma(p+q+2)}
+ \frac{\Gamma(m+p+q+1)}{m\Gamma(m)\lambda^{p+q}} .
+\]
+\begin{proof}
+尚未更新的部分具有年龄 $t$，质量为 $\overline F(t)$。对已有更新的部分，将所有最后更新时间 $v\in(0,t)$ 按更新密度 $u(v)$ 积分，并使用下一周期长度 $a+r$ 的独立密度，得到联合密度
+$\mathbf1_{\{0<a<t,\ r>0\}}u(t-a)f(a+r)$。
+由于要求下次更新晚于 $t$，各周期的贡献互斥。由 I644，$u$ 有界且趋于 $1/\mu$。又 $\int_0^\infty\int_0^\infty f(a+r)da\,dr=\mu$。控制收敛给连续部分密度的 $L^1$ 收敛，加上 $\overline F(t)\to0$，即得全变差收敛。对极限密度作变换 $x=a+r,\ v=a/x$，Jacobian 为 $x$，由 Beta 积分得到
+$\mu^{-1}B(p+1,q+1)\mathbb E X_1^{p+q+1}$，代入 Gamma 矩即得所列式。角端点和 $x=0$ 的可积条件正是题设条件，任一失效则非负积分发散。本条仅计算极限分布的矩，不从全变差收敛直接断言无界矩也收敛。$p=q=0$ 时结果为1。
+\end{proof}
+\Source{新增：I644 的显式密度极限；I87、I211 的 Beta 比例与 Gamma 矩}
 \end{document}

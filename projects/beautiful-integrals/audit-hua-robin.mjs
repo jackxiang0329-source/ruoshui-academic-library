@@ -1163,3 +1163,43 @@ function auditCardinalSpline(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({cardinalSplineAudit:auditCardinalSpline()},null,2));
+
+function auditRenewalLifetime(){
+ let cases=0,maxerr=0;const groups={};
+ function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ function fact(n){let p=1;for(let j=2;j<=n;j++)p*=j;return p}
+ function C(n,k){let p=1;for(let j=1;j<=k;j++)p*=(n-j+1)/j;return p}
+ // Composite 8-point Gauss-Legendre quadrature, with short panels near zero.
+ function integ(f,T){const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];let sum=0;const n=Math.ceil(T/.1),h=T/n/2;for(let j=0;j<n;j++){let c=(2*j+1)*h;for(let i=0;i<4;i++)sum+=h*W[i]*(f(c-h*X[i])+f(c+h*X[i]))}return sum}
+ function phi(m,l,s){return (l/(l+s))**m}
+ function tail(m,x){let p=Math.exp(-x),v=p;for(let i=1;i<m;i++){p*=x/i;v+=p}return v}
+ function uSeries(m,l,t){let x=l*t,p=Math.exp(-x),z=0;for(let i=0;i<=180;i++){if((i+1)%m===0)z+=p;p*=x/(i+1)}return l*z}
+ function uRoot(m,l,t){let v=0;for(let j=0;j<m;j++){let a=2*Math.PI*j/m;v+=Math.exp(l*t*(Math.cos(a)-1))*Math.cos(a+l*t*Math.sin(a))}return l*v/m}
+ for(const m of [1,2,3,4,6])for(const l of [.8,1.5,3]){
+  for(const t of [.1,.7,2,5,10])ck("I644 Erlang roots",uRoot(m,l,t),uSeries(m,l,t));
+  for(const s of [.5,1,2,4]){
+   let z=phi(m,l,s);
+   ck("I643 renewal density Laplace",1+integ(t=>Math.exp(-s*t)*uRoot(m,l,t),100),1/(1-z));
+   for(const r of [1,2,3]){
+    let sum=0;for(let n=r;n<=800;n++)sum+=C(n-1,r-1)*z**n/s;
+    ck("I643 count binomial moment series",sum,z**r/(s*(1-z)**r))
+   }
+   for(const p of [0,.3,1]){
+    let lhs=integ(a=>Math.exp(-(s+p)*a)*tail(m,l*a),80)/(1-z);
+    ck("I645 age exponential reward",lhs,(1-phi(m,l,s+p))/((s+p)*(1-z)));
+    for(const q of [0,s+p,2]){
+     let val=0;for(let k=0;k<m;k++)val+=l**m/fact(m-1)*C(m-1,k)*fact(k)/(l+q)**(k+1)*fact(m-1-k)/(l+s+p)**(m-k);
+     let d=s+p-q,rhs=Math.abs(d)<1e-12?m/l*(l/(l+q))**(m+1):(phi(m,l,q)-phi(m,l,s+p))/d;
+     ck("I646 joint age residual integral",val/(1-z),rhs/(1-z))
+    }
+   }
+  }
+  for(const p of [0,1,2])for(const q of [0,1,2]){
+   let v=0;for(let k=0;k<m;k++)v+=l**m/fact(m-1)*C(m-1,k)*fact(p+m-1-k)*fact(q+k)/l**(p+q+m+1);
+   let rhs=fact(p)*fact(q)/fact(p+q+1)*fact(m+p+q)/(m*fact(m-1)*l**(p+q));
+   ck("I647 equilibrium integer moment",v*l/m,rhs)
+  }
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({renewalLifetimeAudit:auditRenewalLifetime()},null,2));
