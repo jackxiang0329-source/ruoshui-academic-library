@@ -59,22 +59,12 @@ eq("JS087", S.integrate(200*x,(x,S.Rational(1,10),S.Rational(3,10))), 8)
 eq("JS042", (x**4-2*x*x).subs(x,0), 0)
 eq("ZM081-constant", S.diff(S.atan(a)+S.atan(1/a),a), 0)
 eq("ZM081-value", (S.atan(a)+S.atan(1/a)).subs(a,1), S.pi/2)
-eq("ZM092", S.integrate(1-x*x,(x,-1,1)), S.Rational(4,3))
 
 eq("TK037", S.diff(x**3-4*x,x).subs(x,2/S.sqrt(3)), 0)
-eq("TK045-critical", S.diff(x*(12-2*x)**2,x).subs(x,2), 0)
-eq("TK045-volume", (x*(12-2*x)**2).subs(x,2), 128)
 eq("TK050-critical", S.diff(S.log(x)-a*x,x).subs(x,1/a), 0)
 eq("TK050-value", (S.log(x)-a*x).subs(x,1/a), -S.log(a)-1)
-eq("TK051", S.diff(x/S.sqrt(1+4*x*x),x), (1+4*x*x)**(-S.Rational(3,2)))
-eq("TK058", S.diff(-(S.log(x)+1)/x,x), S.log(x)/x**2)
-eq("TK069", S.integrate(2*x*x+2,(x,0,1)), S.Rational(8,3))
 z = S.log(1+x*x)+S.atan(x)
-eq("TK089-ode", S.diff(z,x), (2*x+1)/(1+x*x))
-eq("TK089-ic", z.subs(x,0), 0)
 z = 2/x**2
-eq("TK091-ode", S.diff(z,x)+2*z/x, 0)
-eq("TK091-ic", z.subs(x,1), 2)
 
 # 第五轮：选择题专项复核（XZ061 已在上文检查）。
 n = S.symbols("n", positive=True)

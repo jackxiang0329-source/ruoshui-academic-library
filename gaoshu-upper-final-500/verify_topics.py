@@ -6,7 +6,7 @@ from itertools import combinations
 import argparse, re, unicodedata, csv, io
 from assemble import SPECS
 ROOT = Path(__file__).resolve().parent
-# 第十八至二十一轮新标准编者初评：选择具有非例行构造、严格锐界/反例或多层推理的题目。
+# 第十八至二十二轮新标准编者初评：选择具有非例行构造、严格锐界/反例或多层推理的题目。
 # 旧版“压轴”标签不自动等价于竞赛级；所有未复评项保持待复评。
 COMPETITION = {
     'TK060':'倒数代换后检验两个半轴常数与零点导数',
@@ -82,6 +82,13 @@ COMPETITION = {
     'ZM096':'行列式恒等式、单零点与端点符号、比值单调性共同证明交错零点定理',
     'PD074':'分部积分把全称命题化为权导数符号条件，利用局部多项式凸起证明必要性',
     'PD081':'在零均值与单位二次积分两个约束下构造显式归一化多项式，证明最大点值可任意大',
+    'PD027':'构造全轴角速度积分并用旋转不变量证明角函数提升，处理反正切主值失效',
+    'ZM009':'固定块长的带余除法与次可加估计，含负无穷的完整极限分类',
+    'ZM016':'二次修正构造双向中点凸函数，二进逼近传递并证明锐性',
+    'ZM049':'构造端点延拓的割线斜率，以端点导数符号排除极值在边界',
+    'ZM054':'选择最左最大点构造非对称两端点，反证固定权重凸性推出全权重凸性',
+    'ZM086':'双矩约束下构造截断仿射候选，平方差证最优唯一并完整分类临界参数',
+
 }
 
 def normalize(s):
@@ -135,7 +142,7 @@ def main():
         score=len(a&b)/max(1,len(a|b))
         if score>=0.55:candidates.append((score,i,j))
     candidates.sort(key=lambda r:(-r[0],r[1],r[2]))
-    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-21.tsv'
+    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-22.tsv'
     if args.check: assert qpath.read_text(encoding='utf-8')==near,'候选清单过期'
     else:qpath.write_text(near,encoding='utf-8')
     print('500/500 个主考点标签互异；规范化题干完全重复 0 组；待语义复核候选',len(candidates),'组')

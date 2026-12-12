@@ -22,9 +22,6 @@ z = S.symbols('z', real=True)
 seq = 1 + 3**(1-n)*(z-1)
 f = S.Function('f')
 H = f(x)-f(0)-x*x*(f(1)-f(0))
-eq('ZM049-left', H.subs(x, 0), 0)
-eq('ZM049-right', H.subs(x, 1), 0)
-eq('ZM049-derivative', S.diff(H, x), S.diff(f(x), x)-2*x*(f(1)-f(0)))
 eq('ZM055-slope', u*(f(v)-f(u))-(v-u)*f(u), u*f(v)-v*f(u))
 H = f(x)-x+x*x
 eq('ZM063-derivative', S.diff(H, x, 2), S.diff(f(x), x, 2)+2)
@@ -34,10 +31,8 @@ eq('ZM076-expand', (x-c)**2-x*x, -2*c*x+c*c)
 eq('ZM076-odd-example', S.integrate(x*(1+x*x), (x, -a, a)), 0)
 eq('ZM081-substitute', (1/t**2)/(1+1/t**2), 1/(1+t*t))
 eq('ZM081-total', S.integrate(1/(1+x*x), (x, 0, S.oo)), S.pi/2)
-eq('ZM086-constant', S.integrate(c*(x-S.Rational(1,2)), (x,0,1)), 0)
 # 体积及线性方程的推导。
 b, h = S.symbols('b h', positive=True)
-eq('ZM092-volume', S.integrate(S.pi*b*C*(1-x*x/a**2), (x,-a,a)), 4*S.pi*a*b*C/3)
 k = S.symbols('k', real=True)
 y1, y2, p, q = [S.Function(name)(x) for name in ('y1','y2','p','q')]
 W = y1*S.diff(y2,x)-S.diff(y1,x)*y2
