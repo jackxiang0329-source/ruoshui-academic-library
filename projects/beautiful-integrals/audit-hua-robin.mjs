@@ -2491,3 +2491,33 @@ function auditLogSineMoments(){
  return {count,max};
 }
 console.log("I805--I808",auditLogSineMoments());
+
+
+// I809--I812：逆中心二项式权、闭式与临界矩抽检。
+function auditInverseCentralBinomial(){
+ let count=0,max=0,bounds=0;
+ function eq(a,b,label,tol=1e-9){let e=Math.abs(a-b)/Math.max(1,Math.abs(a),Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(label+": "+e+" "+a+" "+b);count++;max=Math.max(max,e);}
+ function sim(f,n=32768){let v=f(0)+f(1);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(i/n);return v/(3*n);}
+ function series(z,p,N=10000){let c=1,v=0;for(let n=1;n<=N;n++){c*=z*n/(2*(2*n-1));v+=c/n**p;}return v;}
+ for(const z of [-3.7,-2,-.5,.1,.5,1,2,3,3.8]){
+ eq(series(z,1),sim(t=>z*(1-t)/(1-z*t*(1-t))),"I809 S1 beta");
+ eq(series(z,2),sim(t=>t===0?z:-Math.log1p(-z*t*(1-t))/t),"I809 S2 beta");
+ let x=Math.sqrt(Math.abs(z))/2,theta=z>0?Math.asin(x):Math.asinh(x);
+ eq(series(z,2),Math.sign(z)*2*theta*theta,"I810 S2");
+ eq(series(z,1),z>0?2*theta*x/Math.sqrt(1-x*x):-2*theta*x/Math.sqrt(1+x*x),"I810 S1");
+ }
+ const z3=1.2020569031595942854;
+ let A=Math.PI/3,cl=sim(v=>v===0?0:-8*A*v**7*Math.log(2*Math.sin(A*v**8/2)));
+ eq(series(1,3),2*Math.PI/3*cl-4*z3/3,"I811 weight3 at 1");
+ for(let r=1;r<=7;r++){
+ let fac=1;for(let j=1;j<=r;j++)fac*=j;
+ let integral=sim(v=>{if(v===0)return 0;let x=Math.PI/2*v**8;return 8*Math.PI/2*v**7*x*(-Math.log(Math.sin(x)))**r;});
+ let exact=2**(r+2)/fac*integral;
+ let N=32768,partial=series(4,r+2,N);
+ let bound=2/(r+.5)*N**(-r-.5);
+ if(partial-exact>1e-10||exact-partial>bound+1e-10)throw Error("I812 critical bound");bounds++;
+ if(r===1)eq(exact,Math.PI**2*Math.log(2)-3.5*z3,"I811 weight3 at 4");
+ }
+ return {count,max,bounds};
+}
+console.log("I809--I812",auditInverseCentralBinomial());
