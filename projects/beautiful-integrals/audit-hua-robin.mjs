@@ -1392,3 +1392,47 @@ function auditGIG(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({gigAudit:auditGIG()},null,2));
+
+function auditEllipsoidChords(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ function gamma(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.PI/(Math.sin(Math.PI*z)*gamma(1-z));z--;let x=.99999999999980993;for(let i=0;i<c.length;i++)x+=c[i]/(z+i+1);let t=z+7.5;return Math.sqrt(2*Math.PI)*t**(z+.5)*Math.exp(-t)*x}
+ const beta=(a,b)=>gamma(a)*gamma(b)/gamma(a+b),omega=d=>Math.PI**(d/2)/gamma(1+d/2);
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f,a,b,n=64){let h=(b-a)/n/2,sum=0;for(let j=0;j<n;j++){let c=a+(2*j+1)*h;for(let i=0;i<4;i++)sum+=h*W[i]*(f(c-h*X[i])+f(c+h*X[i]))}return sum}
+ function circle(f){return quad(f,0,2*Math.PI)}
+ function moment(d,q){return 2**q*gamma((d+1)/2)*gamma(1+q/2)/gamma((d+1+q)/2)}
+ for(const [a,b] of [[1,1],[2,.7],[.4,3],[1.5,2]])for(const th of [0,.2,.9,1.5,2.4]){
+  let v=[Math.cos(th),Math.sin(th)],h=Math.hypot(v[0]/a,v[1]/b),P=Math.hypot(a*v[1],b*v[0]);
+  ck("I668 projected half width",P,a*b*h);
+  for(const z of [-.8,0,.3,.9]){
+   let w=[-v[1]*z*P,v[0]*z*P],aa=h*h,bb=w[0]*v[0]/(a*a)+w[1]*v[1]/(b*b),cc=(w[0]/a)**2+(w[1]/b)**2-1;
+   ck("I668 quadratic chord roots",2*Math.sqrt(bb*bb-aa*cc)/aa,2*Math.sqrt(1-z*z)/h)
+  }
+  for(const d of [2,3,5])for(const q of [-1,0,1,2,3,4]){
+   // r=sin(theta) removes the endpoint singularity for q>=-1.
+   let lhs=quad(t=>(d-1)*Math.sin(t)**(d-2)*Math.cos(t)**(q+1)*(2/h)**q,0,Math.PI/2);
+   ck("I669 radial chord moments",lhs,moment(d,q)/h**q)
+  }
+  for(const p of [0,1,2])for(const q of [0,1,2]){
+   let v0=quad(t=>{let L=2*Math.cos(t)/h;return 2*P*Math.cos(t)*quad(z=>(L*(1-z))**p*(L*z)**q*L,0,1,8)},0,Math.PI/2)/(Math.PI*a*b);
+   let k=p+q+1,rhs=2**k*omega(1)/(omega(2)*h**(k-1))*beta(p+1,q+1)*gamma(1.5)*gamma(1+k/2)/gamma((3+k)/2);
+   ck("I670 two-sided exit moments",v0,rhs)
+  }
+ }
+ for(const [a,b] of [[1,1],[2,.7],[.4,3],[1.5,2]]){
+  let S=circle(t=>Math.hypot(a*Math.sin(t),b*Math.cos(t))),H=circle(t=>Math.hypot(Math.cos(t)/a,Math.sin(t)/b));
+  ck("I672 ellipse perimeter",S,a*b*H);
+  let M=circle(t=>{let h=Math.hypot(Math.cos(t)/a,Math.sin(t)/b);return 2*a*b*h*moment(2,1)/h})/(2*a*b*H);
+  ck("I672 line mean",M,Math.PI*Math.PI*a*b/S);
+  for(const p of [0,2,4]){
+   let ang=circle(t=>Math.hypot(a*Math.cos(t),b*Math.sin(t))**p)/(2*Math.PI);
+   let ball=2*2**(p+2)*omega(1)/((p+2)*omega(2))*beta((p+3)/2,1.5);
+   let exact=p===0?1:p===2?(a*a+b*b)/2:(5*(a**4+b**4)/8+5*a*a*b*b/12);
+   // fourth moment of difference of two uniform unit-disk coordinates:
+   // E D_i^4=5/8, E D_1^2 D_2^2=5/24.
+   ck("I671 affine distance moments",ball*ang,exact)
+  }
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({ellipsoidChordsAudit:auditEllipsoidChords()},null,2));
