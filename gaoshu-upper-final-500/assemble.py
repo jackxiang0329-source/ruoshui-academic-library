@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""从五份独立源码生成全书两篇正文，并检查结构。"""
+"""从五份独立源码生成两篇正文、双向题号导航及索引，并检查结构。"""
 from pathlib import Path
 from collections import Counter
 import re
@@ -92,6 +92,14 @@ def assemble():
                 require(level in {"基础", "中等综合", "较难综合", "压轴"}, f"{prefix}{num}: 难度错误")
                 levels[level] += 1
                 index.setdefault(chapter, {}).setdefault(tag, []).append(prefix + num)
+        if prefix != "TK":
+            q, nq = re.subn(r"\\noindent\\textbf\{(" + prefix + r"\d{3})\}",
+                            lambda m: r"\par\Needspace{3\baselineskip}\noindent\QuestionID{" + m[1] + "}", q)
+            a, na = re.subn(r"\\noindent\\textbf\{((" + prefix + r"\d{3})(?:：[^{}]+)?)\}\\quad ([^\n]+?)\\par\n",
+                            lambda m: r"\par\Needspace{4\baselineskip}\noindent\AnswerID{" + m[2] + "}{" + m[1] + r"}\quad " + m[3] + r"\par\nopagebreak[3]" + "\n", a)
+            require(nq == na == 100, f"{filename}: 题号导航生成数异常")
+        check_braces(q, filename + " 派生试题")
+        check_braces(a, filename + " 派生解析")
         questions.append(q.rstrip())
         answers.append(a.rstrip())
         report.append(record)
@@ -105,7 +113,7 @@ def assemble():
     for chapter, tags in index.items():
         lines.append(r"\section*{" + chapter + "}")
         for tag, ids in tags.items():
-            lines.append(r"\noindent\textbf{" + tag + "}\\quad " + "、".join(ids) + r"\par")
+            lines.append(r"\noindent\textbf{" + tag + "}\\quad " + "、".join(r"\IndexID{" + num + "}" for num in ids) + r"\par")
     return {"questions.tex": "\n\n".join(questions) + "\n",
             "answers.tex": "\n\n".join(answers) + "\n",
             "index.tex": "\n".join(lines) + "\n"}, report, dict(levels)
