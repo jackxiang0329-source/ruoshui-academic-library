@@ -1,0 +1,1919 @@
+% !TeX program = xelatex
+% 编译两次：xelatex ramanujan_100_review30.tex；需要 TeX Live (ctex, tikz, newtxmath, tocloft)。
+\documentclass[UTF8,12pt,fontset=fandol]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,geometry,xcolor,graphicx,adjustbox,fancyhdr,hyperref,tikz,newtxtext,newtxmath,eso-pic}
+\usepackage{microtype,tocloft}
+\linespread{1.22}
+\setlength{\cftbeforesecskip}{0.7em}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsecnumwidth}{5em}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cfttoctitlefont}{\hfill\sffamily\bfseries\LARGE}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\setlength{\cftaftertoctitleskip}{1.5em}
+\geometry{paperwidth=180mm,paperheight=260mm,top=24mm,bottom=23mm,left=23mm,right=23mm,headheight=18pt,headsep=7mm}
+\definecolor{ink}{HTML}{172D29}
+\definecolor{accent}{HTML}{274C43}
+\definecolor{gold}{HTML}{9A713C}
+\definecolor{muted}{HTML}{57615C}
+\definecolor{rulelight}{HTML}{D5D8CB}
+\definecolor{paper}{HTML}{FCFAF4}
+\definecolor{coverink}{HTML}{102D27}
+\definecolor{covergold}{HTML}{D5B67B}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=accent,pdftitle={拉玛努金：数学公式之美},pdfauthor={GPT、Claude、Gemini、DeepSeek},pdfsubject={精选一百条}}
+\ctexset{section={format=\Large\bfseries\color{ink},name={第,章},number=\chinese{section},beforeskip=0pt,afterskip=7pt}}
+\setlength{\parindent}{2\ccwd}\setlength{\parskip}{0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}拉玛努金数学公式之美}
+\fancyhead[R]{\small\color{gold}\currenttitle}
+\fancyfoot[L]{}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\currenttitle}{}
+\ExplSyntaxOn
+\cs_new_protected:Npn \ramrefnums #1 {\int_zero:N \l_tmpa_int \clist_map_inline:nn {#1} {\int_incr:N \l_tmpa_int \int_compare:nNnT {\l_tmpa_int} > {1} {,\,}\hyperlink{ref:##1}{##1}}}
+\ExplSyntaxOff
+\setcounter{tocdepth}{2}
+\newcounter{proofpart}
+\newcommand{\proofsection}[2]{\refstepcounter{proofpart}\subsubsection*{\theproofpart\quad #2}\label{proof:#1}}
+\newcommand{\formulalink}[1]{\hyperlink{formula:#1}{#1}}
+\newcommand{\proofref}[1]{\hyperref[proof:#1]{第\ref*{proof:#1}节}}
+\newcommand{\proofgroup}[1]{\par\bigskip\phantomsection\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcounter{formula}
+\newcommand{\fnum}{\ifnum\value{formula}<10 00\else\ifnum\value{formula}<100 0\fi\fi\arabic{formula}}
+\newcommand{\entry}[4]{%
+\par\addvspace{4mm}\noindent\begin{minipage}{\linewidth}%
+\refstepcounter{formula}\hypertarget{formula:\fnum}{}%
+\noindent\colorbox{accent!8!paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\small\color{ink}\textcolor{gold}{\bfseries\fnum}\hspace{0.8em}\textbf{#1}\hfill\mbox{\footnotesize\color{gold}[\ramrefnums{#4}]}}}\par
+\vspace{2.5mm}\noindent\makebox[\linewidth][c]{\adjustbox{max width=\linewidth,max totalheight=43mm}{\fontsize{14}{18}\selectfont\color{ink}$\displaystyle #2$}}\par\vspace{2mm}
+{\small\color{ink}\setlength{\parindent}{2\ccwd}\indent #3\par}\vspace{1mm}%
+{\color{rulelight}\hrule height .3pt}\end{minipage}\par}
+\newcommand{\chapterstart}[4]{\clearpage\refstepcounter{section}\renewcommand{\currenttitle}{第\chinese{section}章\enspace #2}\addcontentsline{toc}{section}{\protect\numberline{第\chinese{section}章}#2}\thispagestyle{plain}
+\begin{center}
+{\sffamily\color{gold}\large 第\chinese{section}章}\par\vspace{2mm}
+{\sffamily\color{ink}\fontsize{25}{33}\selectfont\bfseries #2}\par\vspace{2mm}
+{\color{gold}\rule{22mm}{.6pt}}
+\end{center}\vspace{1mm}
+{\color{ink}\normalsize\noindent\hspace*{2\ccwd}#4\par}\vspace{3mm}}
+\newcommand{\continued}[2]{\clearpage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\color{muted}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\bookwatermark}{公众号：三千弱水杂谈}
+\AddToShipoutPictureBG{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[rotate=45,scale=2.6,text=gold,opacity=0.075] at (current page.center) {\sffamily\bfseries \bookwatermark};
+\end{tikzpicture}%
+}
+\begin{document}
+\pagecolor{coverink}
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \coordinate (C) at ([xshift=26mm,yshift=-15mm]current page.center);
+  \draw[covergold,opacity=.55,line width=.35pt] ([xshift=12mm,yshift=-12mm]current page.north west) rectangle ([xshift=-12mm,yshift=12mm]current page.south east);
+  \begin{scope}[shift={(C)},rotate=28]
+  \foreach \a in {0,15,...,165}{\draw[covergold,opacity=.23,line width=.4pt,rotate=\a] (0,0) ellipse (49mm and 20mm);}
+  \draw[covergold,opacity=.75,line width=.6pt] (0,0) circle (30mm);
+  \fill[covergold] (0,0) circle (1mm);
+  \fill[covergold] (30mm,0) circle (.65mm);
+  \fill[covergold] (-30mm,0) circle (.65mm);
+  \end{scope}
+\end{tikzpicture}
+\begin{center}
+\color{covergold}\vspace*{10mm}
+{\small 1887—1920}\par\vspace{14mm}
+{\color{paper}\sffamily\fontsize{33}{43}\selectfont\bfseries 拉玛努金}\par\vspace{3mm}
+{\color{paper}\sffamily\fontsize{32}{42}\selectfont\bfseries 数学公式之美}\par\vspace{6mm}
+{\large 精选一百条}\par\vspace{4mm}
+{\color{covergold}\rule{18mm}{.5pt}}\par
+\vfill
+{\color{paper}\adjustbox{max width=\linewidth}{\fontsize{15}{19}\selectfont$\displaystyle\frac1\pi=\frac{2\sqrt2}{9801}\sum_{n=0}^{\infty}\frac{(4n)!}{(n!)^4}\frac{1103+26390n}{396^{4n}}$}}\par
+{\scriptsize\color{covergold}封面公式见第011条}\par
+\vspace{10mm}
+{\small GPT、Claude、Gemini、DeepSeek}\par\vspace{3mm}
+{\small 公众号：三千弱水杂谈}\par\vspace{5mm}
+\end{center}
+\end{titlepage}
+\pagecolor{paper}\color{ink}\pagenumbering{roman}
+\thispagestyle{empty}\vspace*{15mm}
+
+\begin{center}{\sffamily\fontsize{25}{34}\selectfont\bfseries 前言}\end{center}\vspace{6mm}
+\noindent\hspace*{2\ccwd}数学之美不在公式的繁复，而在一种出乎意料的必然：两种看似遥远的对象，在等号两边彼此认出。拉玛努金的数学正有这样的气质。从无穷根式到圆周率的级数，从整数分拆到模形式，从致哈代的书信到生命末期留下的拟 Theta 函数，他以极少的符号，展示了无穷世界惊人的秩序。
+
+本书以结构之美、结论的意外性和数学影响为选编原则。优先收录结构独特的恒等式、精确求值、对称变换与重要渐近式。每条公式独立编号，必要的符号与条件集中列于导读或附录，以便阅读而不牺牲严谨性。历史归属分开标注：包括拉玛努金原始成果、共同成果、早期经典背景及后续相关结果；不将近似值当作恒等式。
+
+数学公式的审美并无唯一尺度。本选集兼顾可读性与代表性。各条以公式、类型、说明和文献索引呈现，并附有相应的数学推导；其中部分推导使用已发表的经典定理。读者可由正文链接查阅证明，再由证明标题返回公式。公式类型指的是数学表达的性质，与历史归属分开。参考文献提供进一步研读的线索，部分笔记结果按专题或章节定位。愿每一个等号都引出新的问题，而不只是一个值得记忆的答案。
+\vfill
+{\color{gold}\rule{22mm}{.6pt}}\par
+{\small\color{muted}一百条公式\enspace·\enspace 十个专题}\par
+{\small\color{muted}署名：GPT、Claude、Gemini、DeepSeek}
+\clearpage\renewcommand{\currenttitle}{目录}
+\tableofcontents
+\clearpage\pagenumbering{arabic}
+\chapterstart{01}{数与无穷}{}{从一个整数到不可思议的无穷过程。最简单的符号，也可以通向最深的数学。}
+{\small\color{muted}\noindent\hspace*{2\ccwd}根式取实根，连分数以有限截断的极限理解。$P$ 为椭圆周长，$a,b$ 为正半轴。\par}\vspace{3mm}
+\entry{无穷嵌套平方根}{\sqrt{1+2\sqrt{1+3\sqrt{1+4\sqrt{1+\cdots}}}}=3}{\textcolor{accent}{\textbf{精确求值}}\quad 拉玛努金1911年提出的问题289（《印度数学会杂志》第3卷，第90页）。取有限嵌套根式的极限（从末端常数1开始）。 推导见附录二\proofref{4}。}{20}
+\entry{163 的近整数现象}{e^{\pi\sqrt{163}}\approx262537412640768744}{\textcolor{accent}{\textbf{近似式}}\quad 复乘法的近整数现象。Hermite（埃尔米特）于1859年已注意到此性质；后世常称拉玛努金常数。右侧整数减左侧实数约为 $7.499274\times10^{-13}$。 误差界见附录二\proofref{35}（依赖第083条特殊值）。}{24}
+\entry{一封书信里的黄金分割}{\begin{aligned}R(e^{-2\pi})&=\cfrac{e^{-2\pi/5}}{1+\cfrac{e^{-2\pi}}{1+\cfrac{e^{-4\pi}}{1+\cfrac{e^{-6\pi}}{1+\ddots}}}}\\[3pt]&=\sqrt{\frac{5+\sqrt5}{2}}-\frac{1+\sqrt5}{2}.\end{aligned}}{\textcolor{accent}{\textbf{精确求值}}\quad 1913 年致哈代书信中的特殊值。连分数依次取分子 $e^{-2\pi k}$（$k=1,2,\ldots$），各层分母均以 $1$ 起始；$R$ 见第021条。 见附录二\proofref{21}。}{8,25,30,40}
+\entry{1729 的两种立方和}{1729=1^3+12^3=9^3+10^3}{\textcolor{accent}{\textbf{精确求值}}\quad 哈代与拉玛努金的著名故事。1729 是能以两种方式表示为两个正整数立方和的最小正整数；此性质早在1657年已有 Frénicle de Bessy 的记载。最小性的有限枚举见附录二\proofref{15}。}{27,82}
+\entry{嵌套立方根}{\sqrt[3]{\sqrt[3]{2}-1}=\sqrt[3]{\frac19}-\sqrt[3]{\frac29}+\sqrt[3]{\frac49}}{\textcolor{accent}{\textbf{恒等式}}\quad 取实立方根；将右端写成 $3^{-2/3}(1-\sqrt[3]2+\sqrt[3]4)$，立方即可得到左端的被开方数。推导见附录二\proofref{11}。}{20}
+\entry{余弦的三个立方根}{\sqrt[3]{\cos\frac{2\pi}{7}}+\sqrt[3]{\cos\frac{4\pi}{7}}+\sqrt[3]{\cos\frac{8\pi}{7}}=\sqrt[3]{\frac{5-3\sqrt[3]7}{2}}}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金在《印度数学会杂志》第6卷第39页提出的问题524。三个三角函数的实立方根之和，化为一个代数根式。推导见附录二\proofref{11}。}{36}
+\entry{椭圆周长第二近似}{P\approx\pi(a+b)\left(1+\frac{3h}{10+\sqrt{4-3h}}\right),\qquad h=\frac{(a-b)^2}{(a+b)^2}}{\textcolor{accent}{\textbf{近似式}}\quad 拉玛努金第二近似式。$a,b>0$，$0\le h<1$。若右侧记作 $P_R$，则 $(P-P_R)/P\sim 3h^5/2^{17}$（$h\to0^+$）；圆的情形精确。另见文献\hyperlink{ref:21}{[21]}。 推导见附录二\proofref{15}。}{1,21}
+\entry{椭圆周长的 Gamma 特殊值}{P=a\sqrt{\frac\pi2}\left[\frac{\Gamma(1/4)}{\Gamma(3/4)}+\frac{\Gamma(3/4)}{\Gamma(5/4)}\right]}{\textcolor{accent}{\textbf{精确求值}}\quad 拉玛努金1914年论文第15节。$b=a/\sqrt2$，$a>0$；该式为精确值。 出处：文献\hyperlink{ref:1}{[1]}第15节。推导见附录二\proofref{12}。}{1,51}
+\entry{阶乘的精细渐近}{n!=\sqrt\pi\left(\frac ne\right)^n\left(8n^3+4n^2+n+\frac1{30}+O(n^{-1})\right)^{1/6}}{\textcolor{accent}{\textbf{渐近式}}\quad 当正整数 $n\to\infty$ 时，$O(n^{-1})$ 是六次根内的加性余项；将它省去所得近似的相对误差为 $O(n^{-4})$。推导见附录二\proofref{15}。}{22}
+\entry{三个立方数合成一个立方数}{\begin{aligned}(3x^2+5xy-5y^2)^3&+(4x^2-4xy+6y^2)^3\\&+(5x^2-5xy-3y^2)^3=(6x^2-4xy+4y^2)^3.\end{aligned}}{\textcolor{accent}{\textbf{恒等式}}\quad 对任意实数 $x,y$ 成立；取整数即可产生整数立方和。拉玛努金1913年提出的第441号问题，见文献\hyperlink{ref:37}{[37]}式(1.1)；展开两边即可证明。 推导见附录二\proofref{16}。}{37}
+\chapterstart{02}{圆周率与级数}{}{有限的常数，由无限的项逐层显现。模方程令圆周率的计算出现异常迅速的收敛。}
+{\small\color{muted}\noindent\hspace*{2\ccwd}记 $A_s(n)=(\tfrac12)_n(s)_n(1-s)_n/(n!)^3$。圆周率级数来自文献\hyperlink{ref:1}{[1]}或明确标注的经典相关公式；交错级数的收敛性质单独说明。\par}\vspace{3mm}
+\entry{1103 与 26390}{\frac1\pi=\frac{2\sqrt2}{9801}\sum_{n=0}^\infty\frac{(4n)!\,(1103+26390n)}{(n!)^4\,396^{4n}}}{\textcolor{accent}{\textbf{精确求值}}\quad 拉玛努金1914年论文第14节。绝对收敛；每增加一项约增加八位十进制精度。封面所示即本式。 出处：文献\hyperlink{ref:1}{[1]}第14节式(44)。 推导见附录二\proofref{42}。}{1,70,71}
+\entry{三次模方程级数}{\frac4\pi=\sum_{n=0}^\infty A_{1/2}(n)\frac{6n+1}{4^n}}{\textcolor{accent}{\textbf{精确求值}}\quad 原始成果。底数为 $1/4$。 出处：文献\hyperlink{ref:1}{[1]}第13节式(28)。 证明见附录二\proofref{23}。}{1,51,57}
+\entry{七次模方程级数}{\frac{16}{\pi}=\sum_{n=0}^\infty A_{1/2}(n)\frac{42n+5}{64^n}}{\textcolor{accent}{\textbf{精确求值}}\quad 原始成果。底数为 $1/64$。 出处：文献\hyperlink{ref:1}{[1]}第13节式(29)。 证明见附录二\proofref{23}。}{1,51,57}
+\clearpage
+\entry{三分之一参数级数}{\frac{27}{4\pi}=\sum_{n=0}^\infty A_{1/3}(n)(15n+2)\left(\frac2{27}\right)^n}{\textcolor{accent}{\textbf{精确求值}}\quad 原始成果。参数从半整数换为三分之一。 出处：文献\hyperlink{ref:1}{[1]}第14节式(31)。 推导见附录二\proofref{42}。}{1,70}
+\entry{85 型级数}{\frac{85\sqrt{85}}{18\pi\sqrt3}=\sum_{n=0}^\infty A_{1/6}(n)(133n+8)\left(\frac4{85}\right)^{3n}}{\textcolor{accent}{\textbf{精确求值}}\quad 拉玛努金1914年论文第14节。线性因子为 $133n+8$，公比参数为 $(4/85)^3$；级数绝对收敛。 出处：文献\hyperlink{ref:1}{[1]}第14节式(34)。 推导见附录二\proofref{42}。}{1,70}
+\entry{交错的四分之一参数级数}{\frac4\pi=\sum_{n=0}^\infty A_{1/4}(n)\frac{20n+3}{2}\left(-\frac14\right)^n}{\textcolor{accent}{\textbf{精确求值}}\quad 原始成果。正负交错而绝对收敛。 出处：文献\hyperlink{ref:1}{[1]}第14节式(35)。 推导见附录二\proofref{42}。}{1,70}
+\entry{四十九平方级数}{\frac1{3\pi\sqrt3}=\sum_{n=0}^\infty A_{1/4}(n)\frac{40n+3}{49^{2n+1}}}{\textcolor{accent}{\textbf{精确求值}}\quad 原始成果。底数为 $1/2401$。 出处：文献\hyperlink{ref:1}{[1]}第14节式(42)。 推导见附录二\proofref{42}。}{1,70}
+\clearpage
+\entry{圆周率的四次根式逼近}{\pi\approx\sqrt[4]{9^2+\frac{19^2}{22}}=\sqrt[4]{\frac{2143}{22}}}{\textcolor{accent}{\textbf{近似式}}\quad 拉玛努金1914年论文中的经验近似。右侧比 $\pi$ 小约 $1.007147\times10^{-9}$；不是恒等式。 出处：文献\hyperlink{ref:1}{[1]}第12节。 误差的有理数界见附录二\proofref{35}。}{1}
+\entry{奇数权重的立方级数}{\sum_{n=0}^{\infty}(4n+1)\left(\frac{(1/2)_n}{n!}\right)^3(-1)^n=\frac2\pi}{\textcolor{accent}{\textbf{精确求值}}\quad 相关经典拉玛努金型级数（Bauer 的恒等式）。通项绝对值渐近于 $4\pi^{-3/2}n^{-1/2}$，交错级数条件收敛；并非拉玛努金首创。 精确求值见附录二\proofref{32}。另见附录二\proofref{4}。}{29}
+\entry{四次幂与 Gamma 常数}{\sum_{n=0}^{\infty}(8n+1)\left(\frac{(1/4)_n}{n!}\right)^4=\frac{2\sqrt2}{\sqrt\pi\,\Gamma(3/4)^2}}{\textcolor{accent}{\textbf{精确求值}}\quad 1913 年致哈代第一封信中的级数，绝对收敛；亦可由罗杰斯—道格尔求和公式推出。 推导见附录二\proofref{4}。}{30,44}
+\chapterstart{03}{连分数的秘密}{}{无穷深的分母连接黄金比例、代数方程与无限乘积。}
+{\small\color{muted}\noindent\hspace*{2\ccwd}本章 $0<q<1$。$G,H$ 为 Rogers--Ramanujan 级数，$R(q)$ 为其连分数（本章首条给出）。黄金比例记 $g=(1+\sqrt5)/2$。\par}\vspace{3mm}
+\entry{连分数与级数之比}{\begin{aligned}R(q)&=\cfrac{q^{1/5}}{1+\cfrac{q}{1+\cfrac{q^2}{1+\cfrac{q^3}{1+\ddots}}}}\\[3pt]&=q^{1/5}\frac{H(q)}{G(q)}.\end{aligned}}{\textcolor{accent}{\textbf{恒等式}}\quad $0<q<1$。各层分子依次为 $q^k$（$k=1,2,\ldots$），各层分母以 $1$ 起始；$G,H$ 见第024、025条。 见附录二\proofref{17}。}{8}
+\entry{五次根式的指数连分数值}{R(e^{-2\pi\sqrt5})=\frac{\sqrt5}{1+\sqrt[5]{5^{3/4}(g-1)^{5/2}-1}}-g}{\textcolor{accent}{\textbf{精确求值}}\quad 致哈代书信中的特殊值。$g=(1+\sqrt5)/2$；五次根取实根。注意连分数采用第021条的归一化。 证明见附录二\proofref{24}。}{25,54,55}
+\entry{三次连分数与无穷乘积}{\begin{aligned}V(q)&=\cfrac{q^{1/3}}{1+\cfrac{q+q^2}{1+\cfrac{q^2+q^4}{1+\cfrac{q^3+q^6}{1+\ddots}}}}\\[3pt]&=q^{1/3}\prod_{j=1}^{\infty}\frac{(1-q^{6j-5})(1-q^{6j-1})}{(1-q^{6j-3})^2}.\end{aligned}}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金三次连分数，$0<q<1$；各层分子为 $q^k+q^{2k}$（$k\ge1$），各层分母以 $1$ 起始。 推导见附录二\proofref{39}。}{33,66,67}
+\entry{第一恒等式}{G(q)=\sum_{n=0}^\infty\frac{q^{n^2}}{(q;q)_n}=\frac1{(q,q^4;q^5)_\infty}}{\textcolor{accent}{\textbf{恒等式}}\quad 罗杰斯先得，拉玛努金后来独立发现。 出处：文献\hyperlink{ref:39}{[39]}式(1.2)及 DLMF 17.2.49。 推导见附录二\proofref{27}。}{7,39,58}
+\entry{第二恒等式}{H(q)=\sum_{n=0}^\infty\frac{q^{n(n+1)}}{(q;q)_n}=\frac1{(q^2,q^3;q^5)_\infty}}{\textcolor{accent}{\textbf{恒等式}}\quad 罗杰斯与拉玛努金独立发现；与第一式的剩余类相互对称。 出处：文献\hyperlink{ref:39}{[39]}式(1.2)及 DLMF 17.2.50。 推导见附录二\proofref{27}。}{7,39,58}
+\entry{五次恒等式}{R(q)^{-5}-11-R(q)^5=\frac{(q;q)_\infty^6}{q(q^5;q^5)_\infty^6}}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金连分数恒等式。五次幂产生模函数。 推导见附录二\proofref{28}。}{8,58}
+\entry{一次恒等式}{R(q)^{-1}-1-R(q)=\frac{(q^{1/5};q^{1/5})_\infty}{q^{1/5}(q^5;q^5)_\infty}}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金连分数恒等式。与五次形式相呼应。 推导见附录二\proofref{28}。}{8,58}
+\entry{二次模方程}{uv^2=\frac{v-u^2}{v+u^2},\qquad u=R(q),\ v=R(q^2)}{\textcolor{accent}{\textbf{恒等式}}\quad $0<q<1$，$u=R(q)$，$v=R(q^2)$；采用第021条的归一化，分母 $v+u^2>0$。 文献\hyperlink{ref:8}{[8]} 第19页定理5.2；乘积化归及全阶证明见附录二\proofref{53}。}{8,67,79}
+\entry{模八剩余类的连分数}{\begin{aligned}&\cfrac{1}{1+q+\cfrac{q^2}{1+q^3+\cfrac{q^4}{1+q^5+\ddots}}}\\[3pt]&\qquad=\prod_{n=1}^{\infty}\frac{(1-q^{8n-1})(1-q^{8n-7})}{(1-q^{8n-3})(1-q^{8n-5})}.\end{aligned}}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金—戈尔尼茨—戈登连分数的一种归一化，$0<q<1$。初始分母为 $1+q$；第 $k$ 层分子为 $q^{2k}$，分母以 $1+q^{2k+1}$ 起始。 推导见附录二\proofref{39}。}{38,66,67,69}
+\entry{十一阶的罗杰斯—拉玛努金关系}{H(q)G(q^{11})-q^2G(q)H(q^{11})=1}{\textcolor{accent}{\textbf{恒等式}}\quad $0<q<1$；$G,H$ 见第024、025条。此式属于拉玛努金四十个罗杰斯—拉玛努金恒等式的研究体系；见文献\hyperlink{ref:39}{[39]}式(1.4)，该式亦见拉玛努金公布其恒等式证明的短文。 推导见附录二\proofref{46}。}{39}
+\chapterstart{04}{不可思议的积分}{}{一个复杂的积分可能拥有异常简洁的答案；积分之间的对称性又揭示模变换。}
+{\small\color{muted}\noindent\hspace*{2\ccwd}积分按通常意义理解；$a>0$，$t,x$ 为实变量，其他条件见各条。主定理的解析延拓与增长条件见附录。\par}\vspace{3mm}
+\entry{一个积分与平方连分数}{\begin{aligned}4\int_0^\infty\frac{xe^{-\sqrt5x}}{\cosh x}\,\mathrm dx&=\cfrac{1}{1+\cfrac{1^2}{1+\cfrac{1^2}{1+\cfrac{2^2}{1+\ddots}}}}\\[3pt]&=\frac{1}{1+\mathop{\mathrm K}_{j=1}^{\infty}\dfrac{\lceil j/2\rceil^2}{1}}.\end{aligned}}{\textcolor{accent}{\textbf{精确求值}}\quad 致哈代第二封信，Preece（1931）给出一般形式，Perron（1953 年卷）提供严格证明。积分绝对收敛；分子为 $1^2,1^2,2^2,2^2,\ldots$，各层分母均为 $1$。$\mathrm K$ 记号见附录。 出处：文献\hyperlink{ref:26}{[26]} p.72 定理3.2。 收敛性、积分表示及一般定理的特化见附录二\proofref{51}、\proofref{54}。另见附录二\proofref{5}。}{26,41,80}
+\entry{立方连分数的积分}{\begin{aligned}2\int_0^\infty\frac{x^2e^{-\sqrt3x}}{\sinh x}\,\mathrm dx&=\cfrac{1}{1+\cfrac{1^3}{1+\cfrac{1^3}{3+\cfrac{2^3}{1+\ddots}}}}\\[3pt]&=\frac{1}{1+\mathop{\mathrm K}_{j=1}^{\infty}\dfrac{a_j}{b_j}}.\end{aligned}}{\textcolor{accent}{\textbf{精确求值}}\quad 积分绝对收敛。对 $k\ge1$，$a_{2k-1}=a_{2k}=k^3$，$b_{2k-1}=1,\ b_{2k}=2k+1$；分母序列为 $1,3,1,5,\ldots$（不计外层的 $1$）。见 Preece（1931）、Perron 的严格证明及综述勘误后的公式。 出处：文献\hyperlink{ref:26}{[26]} p.72 定理3.2（勘误后）。 收敛性、积分表示及一般定理的特化见附录二\proofref{51}、\proofref{54}。另见附录二\proofref{5}。}{26,41,80}
+\entry{指数平方根的余弦积分}{\int_0^\infty\frac{\cos(\pi x)}{e^{2\pi\sqrt x}-1}\,\mathrm dx=\frac{2-\sqrt2}{8}}{\textcolor{accent}{\textbf{精确求值}}\quad 致哈代第一封信中的特殊值，分母为指数平方根，答案却是代数数。积分在零点附近为 $O(x^{-1/2})$，在无穷远指数衰减，故绝对收敛。 出处：文献\hyperlink{ref:26}{[26]} p.71 定理3.1。 推导见附录二\proofref{40}。}{26,68}
+\entry{指数与黄金比例的积分}{\int_0^\infty\frac{\cos(2\pi x/5)}{e^{2\pi\sqrt x}-1}\,\mathrm dx=\frac{8-3\sqrt5}{16}}{\textcolor{accent}{\textbf{精确求值}}\quad 致哈代第一封信中的另一特殊值；综述定理3.1。积分在零点附近为 $O(x^{-1/2})$，在无穷远指数衰减，故绝对收敛。 出处：文献\hyperlink{ref:26}{[26]} p.71 定理3.1。 推导见附录二\proofref{40}。}{26,68}
+\entry{振荡积分的精确闭式}{\int_0^\infty\frac{\sin(2\pi tx)\cos(\pi x^2)}{\sinh(\pi x)}\,\mathrm dx=\frac{\cosh(\pi t)-\cos(\pi t^2)}{2\sinh(\pi t)}}{\textcolor{accent}{\textbf{精确求值}}\quad 拉玛努金1915年论文；$t>0$，见综述式(4.8)。零点处奇性可去，尾部指数衰减。 出处：文献\hyperlink{ref:26}{[26]} p.72 式(4.8)。 推导见附录二\proofref{41}。}{26,68}
+\entry{振荡积分的正弦对应式}{\int_0^\infty\frac{\sin(2\pi tx)\sin(\pi x^2)}{\sinh(\pi x)}\,\mathrm dx=\frac{\sin(\pi t^2)}{2\sinh(\pi t)}}{\textcolor{accent}{\textbf{精确求值}}\quad 拉玛努金1915年论文，$t>0$，综述式(4.8)。零点处奇性可去，尾部指数衰减。 出处：文献\hyperlink{ref:26}{[26]} p.72 式(4.8)。 推导见附录二\proofref{41}。}{26,68}
+\entry{高斯积分的倒数对称}{\sqrt\alpha\int_0^\infty\frac{e^{-x^2}}{\cosh(\alpha x)}\,\mathrm dx=\sqrt\beta\int_0^\infty\frac{e^{-x^2}}{\cosh(\beta x)}\,\mathrm dx}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金问题295及致哈代第一封信；$\alpha,\beta>0$，$\alpha\beta=\pi$。 出处：文献\hyperlink{ref:26}{[26]} p.71 式(2.4)。 推导见附录二\proofref{16}。}{26}
+\clearpage
+\entry{拉玛努金主定理}{\int_0^\infty x^{s-1}\left(\sum_{n=0}^\infty\frac{(-x)^n\Phi(n)}{n!}\right)dx=\Gamma(s)\Phi(-s)}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金提出、哈代严格化的主定理。在附录一所列充分条件下，括号内为处处收敛的幂级数；条件见附录一与文献\hyperlink{ref:19}{[19]}第3节。 见附录二\proofref{22}。}{19}
+\entry{Gamma 乘积的傅里叶变换}{\int_{-\infty}^\infty |\Gamma(a+ix)|^2e^{-itx}\,\mathrm dx=\frac{2\pi\Gamma(2a)}{4^a\cosh^{2a}(t/2)}}{\textcolor{accent}{\textbf{精确求值}}\quad 文献\hyperlink{ref:17}{[17]}第1节给出的傅里叶型积分，$a>0$，$t\in\mathbb R$。 推导见附录二\proofref{5}。}{17}
+\entry{双曲正割的余弦变换}{\int_0^\infty\operatorname{sech}^{2a}x\cos(2tx)\,\mathrm dx=\frac{\sqrt\pi\,|\Gamma(a+it)|^2}{2\Gamma(a)\Gamma(a+1/2)}}{\textcolor{accent}{\textbf{精确求值}}\quad 原始论文中的公式。$a>0$，$t\in\mathbb R$。 推导见附录二\proofref{5}。}{17}
+\entry{倒 Gamma 函数的积分}{\int_{-\infty}^\infty\frac{dx}{\Gamma(a+x)\Gamma(b-x)}=\frac{2^{a+b-2}}{\Gamma(a+b-1)}}{\textcolor{accent}{\textbf{精确求值}}\quad 原始论文中的积分。取实数 $a,b>1$ 可保证绝对收敛；倒 Gamma 函数按整函数理解。推导见附录二\proofref{6}。}{18,52}
+\entry{四个 Gamma 因子的积分}{\int_{-\infty}^\infty\frac{dx}{\Gamma(a+x)\Gamma(b-x)\Gamma(c+x)\Gamma(d-x)}=\frac{\Gamma(a+b+c+d-3)}{\Gamma(a+b-1)\Gamma(b+c-1)\Gamma(c+d-1)\Gamma(d+a-1)}}{\textcolor{accent}{\textbf{精确求值}}\quad 拉玛努金贝塔积分。取实数 $a,b,c,d>1$，这是充分条件；一般可取 $\Re(a+b+c+d)>3$。倒 Gamma 函数按整函数理解；见 DLMF 5.13.4（参数换名），推导见附录二\proofref{6}。}{18,52}
+\chapterstart{05}{整数的分拆}{}{把整数写成和的方式，竟然隐藏着整除、指数增长与无限乘积。}
+{\small\color{muted}\noindent\hspace*{2\ccwd}$p(n)$ 为整数 $n$ 的无序正整数分拆数，$p(0)=1$；$n\ge0$（另有说明除外）。本章 $|q|<1$。\par}\vspace{3mm}
+\entry{五分拆恒等式}{\sum_{n=0}^\infty p(5n+4)q^n=5\frac{(q^5;q^5)_\infty^5}{(q;q)_\infty^6}}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金的五分拆生成函数。$|q|<1$；比较系数即得模5同余。见 DLMF 27.14.15。 推导见附录二\proofref{28}。另见附录二\proofref{7}。}{2,4,45,58}
+\entry{七分拆恒等式}{\sum_{n=0}^\infty p(7n+5)q^n=7\frac{(q^7;q^7)_\infty^3}{(q;q)_\infty^4}+49q\frac{(q^7;q^7)_\infty^7}{(q;q)_\infty^8}}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金的七分拆生成函数。$|q|<1$；两项均有整数系数且被7整除。见文献\hyperlink{ref:45}{[45]}。 证明见附录二\proofref{37}。另见附录二\proofref{7}。}{4,45,62,64}
+\entry{分拆的三个素数同余}{\begin{aligned}p(5n+4)&\equiv0\pmod5,\\p(7n+5)&\equiv0\pmod7,\\p(11n+6)&\equiv0\pmod{11}.\end{aligned}}{\textcolor{accent}{\textbf{同余式}}\quad 拉玛努金发现的三条同余，对所有非负整数 $n$ 成立。1919年公布相关结果；哈代整理其遗稿，1921年以拉玛努金名义发表证明。三条同余的推导见附录二\proofref{29}。另见附录二\proofref{7}。}{2,4,42,46,59}
+\entry{哈代—拉玛努金渐近式}{p(n)\sim\frac1{4n\sqrt3}\exp\left(\pi\sqrt{\frac{2n}3}\right)\quad(n\to\infty)}{\textcolor{accent}{\textbf{渐近式}}\quad 哈代与拉玛努金的共同成果；$n\to\infty$，左右两侧之比趋于1。见 DLMF 27.14.8。 推导见附录二\proofref{30}。}{3,4}
+\entry{分拆同余延伸至素数平方}{\begin{aligned}p(25n+24)&\equiv0\pmod{25},\\p(49n+19)&\equiv0\pmod{49},\\p(121n+116)&\equiv0\pmod{121}.\end{aligned}}{\textcolor{accent}{\textbf{同余式}}\quad 对非负整数 $n$ 成立。拉玛努金1919年3月13日宣读的短文已列出这些同余；模7的更高次幂同余具有不同的指数规律。 推导见附录二\proofref{47}。}{2,47}
+\entry{五分割的欧拉乘积}{\frac{(q;q)_\infty}{(q^{25};q^{25})_\infty}=C(q^5)^{-1}-q-q^2 C(q^5)}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金五分割恒等式。$C(q)=q^{-1/5}R(q)$，$R$ 为第三章的 Rogers--Ramanujan 连分数；$0<q<1$。 见附录二\proofref{21}、\proofref{28}。}{8}
+\entry{欧拉乘积的立方}{\prod_{m=1}^{\infty}(1-q^m)^3=\sum_{n=0}^{\infty}(-1)^n(2n+1)q^{n(n+1)/2}}{\textcolor{accent}{\textbf{恒等式}}\quad 雅可比恒等式，拉玛努金分拆同余研究的重要工具；$|q|<1$。 见附录二\proofref{18}。}{5,6}
+\clearpage
+\entry{分拆数的精确收敛级数}{p(n)=\left.\frac1{\pi\sqrt2}\sum_{k=1}^\infty A_k(n)\sqrt{k}\,\frac{d}{dx}\frac{\sinh\!\left(\frac\pi k\sqrt{\frac23(x-\frac1{24})}\right)}{\sqrt{x-\frac1{24}}}\right|_{x=n}}{\textcolor{accent}{\textbf{精确求值}}\quad 拉德马赫（1937）在哈代—拉玛努金圆法基础上得到的后续精确公式。$n\ge1$，级数绝对收敛；系数见附录一，收敛论证见附录二。DLMF 27.14.9—11。 Bessel 等价形式及庞加莱级数推导见附录二\proofref{52}、\proofref{55}。另见附录二\proofref{8}。}{4,76,77}
+\entry{分拆与拟 Theta 函数}{1+\sum_{n=1}^\infty\frac{q^{n^2}}{(1+q)^2(1+q^2)^2\cdots(1+q^n)^2}=\sum_{n=0}^\infty\bigl(N_e(n)-N_o(n)\bigr)q^n}{\textcolor{accent}{\textbf{恒等式}}\quad 后续组合解释。分拆的秩为最大部件减去部件数；$N_e,N_o$ 分别统计偶秩与奇秩，空分拆秩为零。由戴森秩生成函数取 $z=-1$ 得到。 推导见附录二\proofref{7}。}{31,48}
+\entry{整数分拆的两个世界}{\sum_{n=0}^\infty\frac{q^{n^2}}{(q;q)_n^2}=\prod_{m=1}^\infty\frac1{1-q^m}}{\textcolor{accent}{\textbf{恒等式}}\quad 欧拉的经典分拆恒等式。按费雷尔图左上角最大正方形（Durfee 方阵）的边长分类；$|q|<1$。组合证明见附录二\proofref{7}。}{4,48}
+\chapterstart{06}{Theta 函数的对称}{}{平方数、三角数、双边级数与模方程彼此呼应。}
+{\small\color{muted}\noindent\hspace*{2\ccwd}$f(a,b)=\sum_{k\in\mathbb Z}a^{k(k+1)/2}b^{k(k-1)/2}$（$a,b\ne0,\ |ab|<1$）；$\varphi(q)=f(q,q)$，$\psi(q)=f(q,q^3)$；$|q|<1$。\par}\vspace{3mm}
+\entry{平方数级数的 Gamma 特殊值}{1+2\sum_{n=1}^\infty e^{-\pi n^2}=\frac{\pi^{1/4}}{\Gamma(3/4)}}{\textcolor{accent}{\textbf{精确求值}}\quad 笔记中的 Theta 特殊值；也等于 $\Gamma(1/4)/(\sqrt2\,\pi^{3/4})$。推导见附录二\proofref{12}。}{32,51}
+\entry{根号二的 Theta 特殊值}{\varphi(e^{-\pi\sqrt2})=\frac{\Gamma(9/8)}{\Gamma(5/4)}\sqrt{\frac{\Gamma(1/4)}{2^{1/4}\pi}}}{\textcolor{accent}{\textbf{精确求值}}\quad 精确特殊值，将指数平方和化为三个 Gamma 值。另见 MathWorld 文献\hyperlink{ref:32}{[32]}所列式(15)。 推导见附录二\proofref{48}。}{32,74}
+\entry{三次模方程}{(\alpha\beta)^{1/4}+\bigl((1-\alpha)(1-\beta)\bigr)^{1/4}=1}{\textcolor{accent}{\textbf{恒等式}}\quad 经典三次模方程，拉玛努金的核心工具。$0<q<1$，$\alpha=k(q)^2,\ \beta=k(q^3)^2$，$k(q)=\theta_2(0,q)^2/\theta_3(0,q)^2$。 证明见附录二\proofref{23}。}{1,6}
+\entry{七次模方程}{(\alpha\beta)^{1/8}+\bigl((1-\alpha)(1-\beta)\bigr)^{1/8}=1}{\textcolor{accent}{\textbf{恒等式}}\quad 经典七次模方程。$0<q<1$，$\alpha=k(q)^2,\ \beta=k(q^7)^2$，$k(q)$ 同前条。 证明见附录二\proofref{37}。}{1,6,62,63}
+\entry{雅可比三重积}{f(a,b)=(-a;ab)_\infty(-b;ab)_\infty(ab;ab)_\infty}{\textcolor{accent}{\textbf{恒等式}}\quad 经典背景。以拉玛努金的二元 Theta 记号书写；由 DLMF 17.8.1 换元得到。 见附录二\proofref{18}。}{5,6}
+\entry{平方数 Theta 乘积}{\varphi(q)=\sum_{k\in\mathbb Z}q^{k^2}=(-q;q^2)_\infty^2(q^2;q^2)_\infty}{\textcolor{accent}{\textbf{恒等式}}\quad 经典背景。平方数的级数成为无限乘积。 见附录二\proofref{18}。}{5,6}
+\entry{三角数 Theta 乘积}{\psi(q)=\sum_{k=0}^\infty q^{k(k+1)/2}=\frac{(q^2;q^2)_\infty^2}{(q;q)_\infty}}{\textcolor{accent}{\textbf{恒等式}}\quad 经典背景。三角数与欧拉乘积相联。 见附录二\proofref{18}。}{5,6}
+\entry{五次模方程}{\sqrt{\alpha\beta}+\sqrt{(1-\alpha)(1-\beta)}+2\sqrt[6]{16\alpha\beta(1-\alpha)(1-\beta)}=1}{\textcolor{accent}{\textbf{恒等式}}\quad 经典五次模方程。$0<q<1$，$\alpha=k(q)^2$，$\beta=k(q^5)^2$，记号同本章三次模方程。 证明见附录二\proofref{37}。}{1,6,62,63}
+\entry{平方与三角数乘积}{\psi(q)^2=\varphi(q)\psi(q^2)}{\textcolor{accent}{\textbf{恒等式}}\quad 笔记传统中的恒等式。可由三重积直接验证。 推导见附录二\proofref{1}。}{5,6}
+\entry{Theta 的倒数变换}{\sqrt{t}\,\varphi(e^{-\pi t})=\varphi(e^{-\pi/t})\quad(t>0)}{\textcolor{accent}{\textbf{恒等式}}\quad 经典背景。模变换是拉玛努金计算特殊值的核心。 推导见附录二\proofref{16}。}{5,6}
+\chapterstart{07}{级数与乘积的桥梁}{}{双边求和与无穷乘积并非偶然相遇，而是同一解析结构的不同面貌。}
+{\small\color{muted}\noindent\hspace*{2\ccwd}除另有说明，$0<|q|<1$，参数避开分母零点。$\Gamma_q$、Jackson 积分见符号表。立方 Theta 函数：$a(q)=\sum_{m,n\in\mathbb Z}q^{m^2+mn+n^2}$，$b(q)=(q;q)_\infty^3/(q^3;q^3)_\infty$，$c(q)=3q^{1/3}(q^3;q^3)_\infty^3/(q;q)_\infty$。\par}\vspace{3mm}
+\entry{拉玛努金双边求和}{\sum_{n\in\mathbb Z}\frac{(a;q)_n}{(b;q)_n}z^n=\frac{(q,b/a,az,q/(az);q)_\infty}{(b,q/a,z,b/(az);q)_\infty}}{\textcolor{accent}{\textbf{恒等式}}\quad 原始成果。$0<|q|<1$，$a\ne0$，$|b/a|<|z|<1$；各分母须非零，退化情形按适当极限理解；见 DLMF 17.8.2。 见附录二\proofref{19}。}{9,53}
+\entry{立方 Theta 的毕达哥拉斯关系}{a(q)^3=b(q)^3+c(q)^3}{\textcolor{accent}{\textbf{恒等式}}\quad Borwein 兄弟的立方 Theta 恒等式，源于拉玛努金三次理论。$0<q<1$；三个函数定义见本章导读。 证明见附录二\proofref{37}。}{35,62,63,64}
+\entry{拉玛努金 $q$-贝塔积分}{\int_0^\infty t^{\alpha-1}\frac{(-tq^{\alpha+\beta};q)_\infty}{(-t;q)_\infty}\,\mathrm dt=\frac{\Gamma(\alpha)\Gamma(1-\alpha)\Gamma_q(\beta)}{\Gamma_q(1-\alpha)\Gamma_q(\alpha+\beta)}}{\textcolor{accent}{\textbf{精确求值}}\quad 原始成果。$0<q<1,\ 0<\alpha<1,\ \beta>0$；通常积分，绝对收敛。见 DLMF 17.13.3 及文献\hyperlink{ref:17}{[17]}第6节。 部分分式证明见附录二\proofref{33}。}{10,17}
+\entry{无穷乘积与三角数的积分}{\int_0^\infty\frac{dx}{\prod_{j=0}^\infty(1+r^{2j}x^2)}=\frac{\pi}{2\displaystyle\sum_{n=0}^\infty r^{n(n+1)/2}}}{\textcolor{accent}{\textbf{精确求值}}\quad 取 $0<r<1$。令第065条 $q$-贝塔积分中的 $q=r^2,\alpha=1/2$、$\beta\to\infty$，再代入 $t=x^2$，亦可由三角数 Theta 乘积化简。极限与积分交换的依据见附录二；亦见文献\hyperlink{ref:17}{[17]}第6节。 推导见附录二\proofref{13}。}{10,6,17}
+\entry{有理级数的双边分解}{\sum_{n\in\mathbb Z}\frac{z^n}{1-aq^n}=\frac{(q,q,az,q/(az);q)_\infty}{(a,q/a,z,q/z;q)_\infty}}{\textcolor{accent}{\textbf{恒等式}}\quad 取第063条 $b=aq$ 即得（证明见附录）。$0<|q|<|z|<1$，$a\ne0$ 且 $a\notin q^{\mathbb Z}$。 推导见附录二\proofref{1}。}{9}
+\entry{两重求和与 Lambert 级数}{\sum_{n=1}^\infty\frac{n^2q^n}{1-q^n}=\sum_{n=1}^\infty\frac{q^n}{(1-q^n)^2}\sum_{k=1}^n\frac1{1-q^k}}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金的 Lambert 级数恒等式；$|q|<1$。左侧权重 $n^2$ 与右侧嵌套求和相等。 双重求和证明见附录二\proofref{34}。}{34}
+\entry{Gamma 函数与指数级数}{\sum_{n=1}^{\infty}\frac{n^3}{e^{2\pi n}-1}=\frac{\Gamma(1/4)^8}{5120\pi^6}-\frac1{240}}{\textcolor{accent}{\textbf{精确求值}}\quad 相关精确求值。由 $E_4(i)=\tfrac34\theta_3(0,e^{-\pi})^8$ 和 Theta 特殊值推出，右侧只含 Gamma 值与圆周率。推导见附录二\proofref{12}。}{14,32}
+\clearpage
+\entry{正负号的 Lambert 对偶}{\sum_{n=1}^\infty\frac{(-1)^{n-1}nq^n}{1-q^n}=\sum_{n=1}^\infty\frac{q^n}{(1+q^n)^2}}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金笔记中的 Lambert 级数恒等式；$|q|<1$。符号交替由分母平方吸收。绝对收敛的双重求和推导见附录二\proofref{13}。}{34}
+\entry{$q$-二项式定理}{\sum_{n=0}^\infty\frac{(a;q)_n}{(q;q)_n}z^n=\frac{(az;q)_\infty}{(z;q)_\infty}}{\textcolor{accent}{\textbf{恒等式}}\quad 经典背景。$|q|<1,\ |z|<1$；见 DLMF 17.5.2。函数方程证明见附录二\proofref{13}。}{7,9}
+\entry{$q$-高斯求和}{\sum_{n=0}^\infty\frac{(a,b;q)_n}{(q,c;q)_n}\left(\frac c{ab}\right)^n=\frac{(c/a,c/b;q)_\infty}{(c,c/(ab);q)_\infty}}{\textcolor{accent}{\textbf{恒等式}}\quad 经典背景。$|q|<1$，$a,b\ne0$，$|c/(ab)|<1$；各分母非零，退化情形按适当极限理解。见 DLMF 17.6.1。 见附录二\proofref{20}。}{7}
+\chapterstart{08}{末信中的拟 Theta}{}{1920 年的末信留下了一类新的函数；它们的模形式之影，是后来数论研究的深刻线索。}
+{\small\color{muted}\noindent\hspace*{2\ccwd}本章 $0<|q|<1$。函数定义集中列于附录，便于直接欣赏各恒等式。\par}\vspace{3mm}
+\entry{三阶拟 Theta 的双边展开}{f_3(q)=\frac{2}{(q;q)_\infty}\sum_{n\in\mathbb Z}\frac{(-1)^n q^{n(3n+1)/2}}{1+q^n}}{\textcolor{accent}{\textbf{恒等式}}\quad 三阶拟 Theta 函数的双边表示，$0<|q|<1$。函数定义见附录一；正负指标配对后的单边形式等价。 推导见附录二\proofref{31}。另见附录二\proofref{9}。}{11,31,60}
+\entry{三阶拟 Theta 的有理双边表示}{\phi_3(q)=\frac1{(q;q)_\infty}\sum_{n\in\mathbb Z}\frac{(-1)^n(1+q^n)q^{n(3n+1)/2}}{1+q^{2n}}}{\textcolor{accent}{\textbf{恒等式}}\quad 三阶拟 Theta 函数的双边表示，$0<|q|<1$。正负指标配对得到同一有理级数的单边表示。 推导见附录二\proofref{43}。另见附录二\proofref{9}。}{31,60,72}
+\entry{三阶函数的模形式之影}{2\phi_3(-q)-f_3(q)=\frac{(q;q)_\infty^3}{(q^2;q^2)_\infty^2}}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金末信中的关系，后由 Watson 证明。$|q|<1$；右侧为无限乘积。参见文献\hyperlink{ref:31}{[31]}所附标准参考式(11)。 推导见附录二\proofref{31}。}{12,31,61}
+\entry{拟 Theta 的另一个模组合}{f_3(q)+4\psi_3(-q)=\frac{(q;q)_\infty^3}{(q^2;q^2)_\infty^2}}{\textcolor{accent}{\textbf{恒等式}}\quad 与第075条具有相同的无限乘积表达；拉玛努金末信，Watson 证明。$|q|<1$。 推导见附录二\proofref{31}。}{12,31,61}
+\entry{三次指数的模影}{4\chi_3(q)-f_3(q)=3\frac{\varphi(-q^3)^2}{(q;q)_\infty}}{\textcolor{accent}{\textbf{恒等式}}\quad Watson 证明的三阶拟 Theta 关系。$|q|<1$；$\varphi(q)=\sum_{n\in\mathbb Z}q^{n^2}$。 推导见附录二\proofref{44}。}{12,31,73}
+\entry{三阶拟 Theta 与三角数}{2\rho(q)+\omega(q)=3\frac{\psi(q^3)^2}{(q^2;q^2)_\infty}}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金失落笔记第15页首式的相关形式；Watson 1936年第63页第三式。$|q|<1$，$\rho,\omega$ 见附录一。 推导见附录二\proofref{45}。}{31,73}
+\entry{拟 Theta 与三角数的乘积}{\nu(q)+q\omega(q^2)=\psi(q^2)(-q^2;q^2)_\infty}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金失落笔记第31页末式的相关形式；Watson 1936年第63页第四式。$|q|<1$，亦可将 $q$ 换为 $-q$。 推导见附录二\proofref{49}。}{31,75}
+\entry{三阶拟 Theta 的奇偶拆分}{\nu(-q)-\nu(q)=2q\omega(q^2)}{\textcolor{accent}{\textbf{恒等式}}\quad 将第079条分别用于 $q$ 与 $-q$ 后相减得到；$|q|<1$。 推导见附录二\proofref{1}。}{31}
+\chapterstart{09}{模形式与算术之美}{}{无限乘积的系数拥有乘法性，微分方程与素数界又将分析和算术结合起来。}
+{\small\color{muted}\noindent\hspace*{2\ccwd}$Q=e^{2\pi i\tau}$，$\operatorname{Im}\tau>0$，$D=Q\,d/dQ$；$\tau(n)$ 为 Tau 系数，$\sigma_a(n)=\sum_{d\mid n}d^a$；$E_2,E_4,E_6$ 的定义见符号表。\par}\vspace{3mm}
+\entry{判别式与 Tau 生成函数}{\Delta(\tau)=Q\prod_{m=1}^\infty(1-Q^m)^{24}=\sum_{n=1}^\infty\tau(n)Q^n}{\textcolor{accent}{\textbf{生成函数}}\quad 经典权12尖点形式，也是拉玛努金研究的生成函数。本书取 $\Delta=\eta^{24}$；DLMF 27.14.16 的判别式多因子 $(2\pi)^{12}$，而 27.14.18 的 Tau 系数与本书相同。 模性及归一化见附录二\proofref{36}。}{4,13}
+\entry{Tau 的 691 同余}{\tau(n)\equiv\sigma_{11}(n)\pmod{691}}{\textcolor{accent}{\textbf{同余式}}\quad 拉玛努金发现的同余，对 $n\ge1$ 成立；691 是 $B_{12}$ 分子的绝对值。见 DLMF 27.14.20；证明见附录二\proofref{10}。}{4,13,14}
+\entry{模不变量的整数特殊值}{\begin{gathered}j(\tau)=\frac{1728E_4^3}{E_4^3-E_6^2},\qquad E_4^3-E_6^2=1728\Delta,\\j\!\left(\frac{1+i\sqrt{163}}2\right)=-640320^3.\end{gathered}}{\textcolor{accent}{\textbf{精确求值}}\quad 经典复乘法背景。整数特殊值与第002条的近整数现象相连，并非拉玛努金首创。 第一组恒等式及复乘法特殊值的推导分别见附录二\proofref{36}、\proofref{38}。}{13,14,24,65}
+\entry{拉玛努金微分方程组}{\begin{aligned}DE_2&=\frac{E_2^2-E_4}{12},\\DE_4&=\frac{E_2E_4-E_6}{3},\\DE_6&=\frac{E_2E_6-E_4^2}{2}.\end{aligned}}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金原始成果。三个方程构成封闭微分系统，$D=Q\,d/dQ$。 证明见附录二\proofref{25}。}{13,56}
+\entry{戴德金函数的模变换}{\eta(-1/\tau)=\sqrt{-i\tau}\,\eta(\tau),\qquad\eta(\tau)=e^{\pi i\tau/12}\prod_{n=1}^\infty(1-Q^n)}{\textcolor{accent}{\textbf{恒等式}}\quad 经典模形式背景。$\Im\tau>0$，平方根取主支。由 DLMF 27.14.14 或 23.18.5 取 $(a,b,c,d)=(0,-1,1,0)$ 即得。 见附录二\proofref{21}。}{4,40}
+\entry{约数和的卷积恒等式}{\sum_{m=1}^{n-1}\sigma_1(m)\sigma_1(n-m)=\frac{5\sigma_3(n)+(1-6n)\sigma_1(n)}{12}}{\textcolor{accent}{\textbf{恒等式}}\quad 比较第一条微分方程两边 $Q^n$ 的系数即得，$n\ge1$。微分关系转化为精确的整数恒等式。 推导见附录二\proofref{2}。}{13}
+\entry{Tau 乘法性}{\tau(mn)=\tau(m)\tau(n)\quad(\gcd(m,n)=1)}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金猜想，Mordell 于1917年证明；$m,n$ 为互素正整数。由 DLMF 27.14.19 的一般乘法关系得到。 推导见附录二\proofref{10}。}{4,13,14,50}
+\clearpage
+\entry{素数幂递推}{\tau(p^{r+1})=\tau(p)\tau(p^r)-p^{11}\tau(p^{r-1})\quad(r\ge1)}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金猜想，Mordell 于1917年证明。$p$ 为素数，$r\ge1$；由一般乘法关系取 $m=p,n=p^r$ 得到。 推导见附录二\proofref{10}。}{4,13,14,50}
+\entry{拉玛努金—彼得松界}{\left|\tau(p)\right|\le2p^{11/2}\qquad(p\ \text{为素数})}{\textcolor{accent}{\textbf{不等式}}\quad 拉玛努金猜想，Deligne 于1974年借助韦伊猜想的证明得到。参见文献\hyperlink{ref:50}{[50]}。 一般纯性定理的应用见附录二\proofref{50}。另见附录二\proofref{10}。}{14,50}
+\entry{Tau 函数的欧拉乘积}{\sum_{n=1}^\infty\frac{\tau(n)}{n^s}=\prod_{p\ \text{素数}}\frac1{1-\tau(p)p^{-s}+p^{11-2s}}}{\textcolor{accent}{\textbf{恒等式}}\quad 由第087、088条得到欧拉乘积；结合第089条可知 $\Re s>13/2$ 时绝对收敛。论证见附录二\proofref{10}。}{14,50}
+\chapterstart{10}{Zeta 值与三角和}{}{素数、约数、圆周率和 Bernoulli 数在解析数论中融为一体。}
+{\small\color{muted}\noindent\hspace*{2\ccwd}$c_r(n)=\sum_{1\le k\le r,\,\gcd(k,r)=1}e^{2\pi ikn/r}$；$\sigma_a(n)=\sum_{d\mid n}d^a$；$\mu$ 为 Möbius 函数，$B_j$ 为 Bernoulli 数，约定 $t/(e^t-1)=\sum_{j\ge0}B_jt^j/j!$。\par}\vspace{3mm}
+\entry{Apéry 常数的快速级数}{\zeta(3)=\frac{7\pi^3}{180}-2\sum_{n=1}^\infty\frac1{n^3(e^{2\pi n}-1)}}{\textcolor{accent}{\textbf{精确求值}}\quad 相关推论。取奇数 Zeta 值变换中的 $m=1,\alpha=\beta=\pi$。系数计算见附录二\proofref{14}。}{16}
+\entry{七次 Zeta 值的快速级数}{\zeta(7)=\frac{19\pi^7}{56700}-2\sum_{n=1}^\infty\frac1{n^7(e^{2\pi n}-1)}}{\textcolor{accent}{\textbf{精确求值}}\quad 相关推论。取 $m=3,\alpha=\beta=\pi$。系数计算见附录二\proofref{14}。}{16}
+\entry{十一次 Zeta 值的快速级数}{\zeta(11)=\frac{1453\pi^{11}}{425675250}-2\sum_{n=1}^{\infty}\frac1{n^{11}(e^{2\pi n}-1)}}{\textcolor{accent}{\textbf{精确求值}}\quad 拉玛努金奇数 Zeta 变换的直接特例；$m=5,\alpha=\beta=\pi$。系数计算见附录二\proofref{14}。}{16}
+\entry{奇数 Zeta 值变换}{\begin{aligned}\alpha^{-m}L_m(\alpha)-(-\beta)^{-m}L_m(\beta)={}&-2^{2m}\sum_{k=0}^{m+1}\frac{(-1)^kB_{2k}B_{2m+2-2k}}{(2k)!(2m+2-2k)!}\\&\hspace{2em}\times\alpha^{m+1-k}\beta^k\end{aligned}}{\textcolor{accent}{\textbf{恒等式}}\quad 原始笔记公式，见文献\hyperlink{ref:16}{[16]}式(1.2)。$m$ 为正整数，$\alpha,\beta>0$，$\alpha\beta=\pi^2$；$L_m(t)=\zeta(2m+1)/2+\sum_{n\ge1}n^{-2m-1}/(e^{2nt}-1)$。 证明见附录二\proofref{26}。另见附录二\proofref{14}。}{16}
+\entry{约数函数乘积的 Dirichlet 级数}{\sum_{n=1}^\infty\frac{\sigma_a(n)\sigma_b(n)}{n^s}=\frac{\zeta(s)\zeta(s-a)\zeta(s-b)\zeta(s-a-b)}{\zeta(2s-a-b)}}{\textcolor{accent}{\textbf{恒等式}}\quad 原始成果。可取 $\Re s>1+\max(0,\Re a)+\max(0,\Re b)$。欧拉乘积推导见附录二\proofref{14}。}{13}
+\entry{除数函数展开}{\sum_{r=1}^\infty\frac{c_r(n)}{r^s}=\frac{\sigma_{1-s}(n)}{\zeta(s)}}{\textcolor{accent}{\textbf{恒等式}}\quad 原始成果。$\Re s>1$；$n$ 固定为正整数。见文献\hyperlink{ref:15}{[15]}式(7.2)（变量平移）。 推导见附录二\proofref{3}。}{15}
+\entry{约数和的圆周率展开}{\sigma_1(n)=\frac{\pi^2n}{6}\sum_{r=1}^\infty\frac{c_r(n)}{r^2}}{\textcolor{accent}{\textbf{恒等式}}\quad 原始成果。$n\ge1$；级数绝对收敛，由第096条取 $s=2$ 得到；见文献\hyperlink{ref:15}{[15]}式(6.3)。 推导见附录二\proofref{3}。}{15}
+\entry{约数和的拉玛努金展开}{\sigma_s(n)=n^s\zeta(s+1)\sum_{r=1}^\infty\frac{c_r(n)}{r^{s+1}}}{\textcolor{accent}{\textbf{恒等式}}\quad 取 $\Re s>0$，$n$ 为正整数。由前文的三角和狄利克雷级数及约数配对得到；见文献\hyperlink{ref:15}{[15]}式(6.1)。 推导见附录二\proofref{3}。}{15}
+\entry{三角和的 Möbius 闭式}{\sum_{\substack{1\le k\le r\\(k,r)=1}}e^{2\pi i kn/r}=\sum_{d\mid\gcd(r,n)}d\,\mu(r/d)}{\textcolor{accent}{\textbf{恒等式}}\quad $r,n$ 为正整数。由 Möbius 反演及有限等比数列求和得到；见 DLMF 27.10.5。 推导见附录二\proofref{3}。}{15,43}
+\entry{除数计数的三角展开}{d(n)=-\sum_{r=1}^\infty\frac{\log r}{r}\,c_r(n)}{\textcolor{accent}{\textbf{恒等式}}\quad 拉玛努金展开。$d(n)=\sigma_0(n)$；$n\ge1$，按 $r$ 递增的条件收敛级数。不能直接将第098条取 $s=0$；见文献\hyperlink{ref:15}{[15]}式(8.3)；边界收敛的证明见附录二\proofref{3}。}{15,81}
+\clearpage\renewcommand{\currenttitle}{符号与条件}
+\section*{附录一\quad 符号与条件}\addcontentsline{toc}{section}{附录一　符号与条件}
+\subsection*{一般记号}
+除另有说明，$n$ 为非负整数，$|q|<1$。有限与无穷乘积：
+\begin{gather*}
+(a)_n=\prod_{j=0}^{n-1}(a+j),\qquad (a;q)_n=\prod_{j=0}^{n-1}(1-aq^j),\\
+(a;q)_\infty=\prod_{j=0}^\infty(1-aq^j),\qquad (a;q)_{-n}=\frac1{(aq^{-n};q)_n},\\
+(a,b;q)_n=(a;q)_n(b;q)_n,\qquad(a;q)_0=1.
+\end{gather*}
+多参数乘积依此类推；负指标乘积要求 $q\ne0$，涉及分母时避开零点。$\Gamma$ 为 Gamma 函数，$\zeta$ 为黎曼 Zeta 函数，$\gamma$ 为欧拉—马歇罗尼常数。$0<q<1$ 时，
+\begin{gather*}
+\Gamma_q(z)=(1-q)^{1-z}\frac{(q;q)_\infty}{(q^z;q)_\infty},\\
+\int_0^\infty g(t)\,d_qt=(1-q)\sum_{k\in\mathbb Z}q^kg(q^k).
+\end{gather*}
+\subsection*{连分数与分支约定}
+第三章统一取 $0<q<1$，故 $q^{1/5}$ 和 $q^{1/3}$ 为正实根；实立方根、实五次根按实数意义取值。连分数以有限截断的极限定义，记号
+\[
+\mathop{\mathrm K}_{j=1}^{\infty}\frac{a_j}{b_j}
+=\cfrac{a_1}{b_1+\cfrac{a_2}{b_2+\cfrac{a_3}{b_3+\ddots}}}.
+\]
+在第021、024、025及048条中，$R,G,H$ 分别表示罗杰斯—拉玛努金连分数和两个级数，$C(q)=q^{-1/5}R(q)$。复参数双边级数须避开分母零点；涉及复数幂时，除另行约定，按主支理解；但模形式中 $Q=e^{2\pi i\tau}$ 的分数幂恒按 $Q^a=e^{2\pi ia\tau}$ 定义，不重新取主对数。
+\subsection*{Theta 函数与模形式}
+\begin{align*}
+\theta_2(0,q)&=2\sum_{n=0}^\infty q^{(n+1/2)^2},\\
+\theta_3(0,q)&=\sum_{n\in\mathbb Z}q^{n^2},\qquad
+\theta_4(0,q)=\sum_{n\in\mathbb Z}(-1)^nq^{n^2}\quad(0<q<1).
+\end{align*}
+\begin{align*}
+E_2&=1-24\sum_{n\ge1}\sigma_1(n)Q^n,\\E_4&=1+240\sum_{n\ge1}\sigma_3(n)Q^n,\\E_6&=1-504\sum_{n\ge1}\sigma_5(n)Q^n.
+\end{align*}
+\subsection*{拉德马赫级数的系数}
+令 $k\ge1$，$n\ge1$ 为整数，定义
+\begin{align*}
+ A_k(n)&=\sum_{\substack{0\le h<k\\\gcd(h,k)=1}}\exp\!\left(\pi i s(h,k)-\frac{2\pi i nh}{k}\right),\\
+ s(h,k)&=\sum_{j=1}^{k-1}\frac{j}{k}\left(\frac{hj}{k}-\left\lfloor\frac{hj}{k}\right\rfloor-\frac12\right).
+\end{align*}
+这里 $s(h,k)$ 是互素情形的戴德金和，$s(0,1)=0$。
+\subsection*{主定理的充分条件}
+取 $0<\delta<1$，$\Phi(z)$ 在 $\Re z\ge-\delta$ 的邻域解析，且存在常数 $C,P$ 及 $A<\pi/2$ 使 $|\Phi(v+iw)|\le C e^{Pv+A|w|}$；该增长条件保证括号内的幂级数对所有有限复数自变量绝对收敛。此时 Mellin 变换在 $0<\Re s<\delta$ 内成立。上述条件是指数型增长的充分条件；取 $A<\pi/2$ 与此处含 $n!$ 的归一化相适应。详见文献\hyperlink{ref:19}{[19]}第3节。
+\clearpage
+\subsection*{三阶拟 Theta 函数的定义}
+第八章所用的七个三阶拟 Theta 函数定义如下。$|q|<1$；见文献[11,12,31,49]（文献\hyperlink{ref:49}{[49]}式(3.1)—(3.7)）。
+\begin{align*}
+f_3(q)&=\sum_{n=0}^\infty\frac{q^{n^2}}{(-q;q)_n^2},\\
+\phi_3(q)&=\sum_{n=0}^\infty\frac{q^{n^2}}{(-q^2;q^2)_n},\\
+\psi_3(q)&=\sum_{n=1}^\infty\frac{q^{n^2}}{(q;q^2)_n},\\
+\chi_3(q)&=\sum_{n=0}^\infty\frac{q^{n^2}(-q;q)_n}{(-q^3;q^3)_n},\\
+\omega(q)&=\sum_{n=0}^\infty\frac{q^{2n(n+1)}}{(q;q^2)_{n+1}^2},\\
+\nu(q)&=\sum_{n=0}^\infty\frac{q^{n(n+1)}}{(-q;q^2)_{n+1}},\\
+\rho(q)&=\sum_{n=0}^\infty\frac{q^{2n(n+1)}(q;q^2)_{n+1}}{(q^3;q^6)_{n+1}}.
+\end{align*}
+七个定义均只含整数次幂。对任意 $0<r<1$，在 $|q|\le r$ 上，分母中的有限乘积绝对值有正下界，例如 $|(\pm q;q)_n|\ge\prod_{j\ge1}(1-r^j)>0$；分子中的有限乘积也有一致上界。因此各级数由平方指数衰减控制，在单位圆盘内局部一致收敛并定义全纯函数。双边表示先在去心圆盘上使用，再按原定义延拓到零点。
+这里的三阶、五阶等是历史分类标签。$\varphi$ 与 $\psi$（不带下标）指通常的拉玛努金 Theta 函数，与 $\phi_3,\psi_3$ 区分。
+\clearpage\renewcommand{\currenttitle}{若干公式的推导}
+\section*{附录二\quad 数学证明与推导}\addcontentsline{toc}{section}{附录二　数学证明与推导}
+本附录按数学专题组织证明与推导，正文编号与本附录相互对应。推导中引用的一般定理注明来源；有限系数判别所用的数学定理与数值抽查分别说明。
+\proofgroup{初等恒等式、根式与近似}
+\proofsection{4}{嵌套根式与超几何级数（第\formulalink{001}、\formulalink{019}、\formulalink{020}条）}
+第001条可用有限截断的比较法证明。令 $u_{N+1}=1$，依次定义
+\[
+ u_k=\sqrt{1+(k+1)u_{k+1}}\quad(k=N,N-1,\ldots,1).
+\]
+注意 $v_k=k+2$ 满足同一递推关系。反向归纳得 $1\le u_k\le v_k$，且 $u_k\ge\sqrt{k+2}$（$k\le N$）。因此
+\[
+ 0\le v_k-u_k=\frac{(k+1)(v_{k+1}-u_{k+1})}{v_k+u_k}
+ \le\frac{v_{k+1}-u_{k+1}}{1+1/\sqrt{k+2}}.
+\]
+连乘上式得到
+\[
+ 0\le 3-u_1\le (N+2)\prod_{k=1}^N(1+1/\sqrt{k+2})^{-1}\longrightarrow0.
+\]
+最后一步来自 $\log(1+t)\ge t/2$（$0\le t\le1$）及 $\sum_{k=1}^N(k+2)^{-1/2}$ 的平方根量级增长。这证明了按正文规定截断的根式极限为 $3$。
+
+第019条中，利用 Gamma 函数比值的渐近公式，正项权重
+\[
+ b_n=(4n+1)\left(\frac{(1/2)_n}{n!}\right)^3
+ \sim\frac4{\pi^{3/2}\sqrt n}.
+\]
+由 $b_{n+1}/b_n=\frac{4n+5}{4n+1}((n+1/2)/(n+1))^3<1$ 可知其递减（$n\ge0$）；故由交错级数判别法收敛，但绝对值级数发散。
+
+第020条可由 Rogers--Dougall 的 ${}_5F_4(1)$ 求和（文献\hyperlink{ref:44}{[44]}，式16.4.9）得到。取其中四个参数 $a=b=c=d=1/4$，则 $1+a-b-c-d=1/2>0$，且
+\[
+ \frac{(9/8)_n}{(1/8)_n}=8n+1.
+\]
+代入求和公式得到 $\sqrt\pi/[\Gamma(5/4)\Gamma(3/4)^3]$；再用 $\Gamma(5/4)=\Gamma(1/4)/4$ 与反射公式即化为正文右端。
+
+\proofsection{11}{代数根式与三角函数（第\formulalink{005}、\formulalink{006}条）}
+令 $u=\sqrt[3]2$。由 $u^3=2$ 直接展开得
+\[
+(1-u+u^2)^3=9(u-1).
+\]
+两边取实立方根即第005条。
+
+令 $a,b,c$ 为 $\cos(2\pi/7),\cos(4\pi/7),\cos(8\pi/7)$ 的实立方根。由七次单位根的等比数列求和，三个余弦值为多项式 $8t^3+4t^2-4t-1$ 的三个根（将 $t=(z+z^{-1})/2$ 代入即可验证）。因此
+\[
+a^3+b^3+c^3=-\tfrac12,\quad
+(ab)^3+(bc)^3+(ca)^3=-\tfrac12,\quad abc=\tfrac12.
+\]
+设 $S=a+b+c$、$T=ab+bc+ca$，分别展开立方，得
+\[
+ S^3=-2+3ST,\qquad T^3=-\tfrac54+\tfrac32ST.
+\]
+令 $X=S^3$，则 $ST=(X+2)/3$，$T^3=X/2-1/4$。利用 $(ST)^3=S^3T^3$，代入上述表达式，得到
+\[
+8(X+2)^3=108X^2-54X,
+\qquad (2X-5)^3=-189.
+\]
+故 $X=(5-3\sqrt[3]7)/2$，再取实立方根即第006条。此推导不依赖数值选择根的符号。
+
+\proofsection{15}{立方和的最小值与两种近似（第\formulalink{004}、\formulalink{007}、\formulalink{009}条）}
+第004条的最小性可通过有限枚举证明。若 $u^3+v^3\le1729$ 且 $1\le u\le v$，必有 $v\le12$。对 $v=1,\ldots,12$，将 $u=1,\ldots,v$ 逐一代入，保留不超过1729的和。按 $v$ 递增排列并比较这些整数，唯一出现重复的数为1729，对应 $(u,v)=(9,10),(1,12)$。这一检查至多涉及78对整数；不涉及无穷搜索。
+
+第007条的首项误差可以由完全椭圆积分的超几何展开得到。令 $h=((a-b)/(a+b))^2$，则精确周长满足
+\[
+ \frac{P}{\pi(a+b)}=\sum_{k=0}^{\infty}\binom{1/2}{k}^{\!2}h^k,
+ \qquad 0\le h<1.
+\]
+例如，周长积分可写为 $\frac{a+b}{2}\int_0^{2\pi}|1+\sqrt h\,e^{it}|\,\mathrm dt$；展开两个共轭的二项式级数并取常数项即得此式。对拉玛努金近似式的归一化表达 $1+3h/(10+\sqrt{4-3h})$ 在 $h=0$ 展开，与精确展开逐项相减，得到
+\[
+ \frac{P-P_R}{\pi(a+b)}=\frac{3}{2^{17}}h^5+O(h^6).
+\]
+由于 $P/[\pi(a+b)]=1+O(h)$，相对误差亦具有同一首项系数。这是近圆情形的首项误差。全范围的误差可由 Villarino 的系数比较引理（文献\hyperlink{ref:21}{[21]}，引理3.1）进一步控制。记 $B(h)=P/[\pi(a+b)]$、$A(h)=P_R/[\pi(a+b)]$。该引理保证 $B-A=\sum_{k\ge5}d_kh^k$，其中 $d_k>0$，且 $d_5=3/2^{17}$。因而 $(B-A)/h^5$ 随 $h$ 递增。令较小半轴趋于零，由周长积分的控制收敛得到 $B(1)=4/\pi$，而 $A(1)=14/11$。于是对 $0<h<1$，
+\[
+ \frac{3h^5}{2^{17}}<\frac{P-P_R}{\pi(a+b)}
+ <\left(\frac4\pi-\frac{14}{11}\right)h^5.
+\]
+再由周长积分 $P\ge4\max(a,b)$，可得 $P/[\pi(a+b)]\ge2(1+\sqrt h)/\pi$。因 $2x^{10}\le1+x$（$0\le x\le1$），相对误差满足
+\[
+ 0<\frac{P-P_R}{P}<1-\frac{7\pi}{22}<0.000403.
+\]
+圆的情形误差为零；右侧常数 $1-7\pi/22$ 在较小半轴趋于零时达到极限，故为最佳统一上界。这里使用引理3.1的全阶系数不等式，而非以有限系数比较代替该引理。
+
+第009条取对数形式的 Stirling 渐近展开，令
+\[
+ T_n=\left[\frac{n!}{\sqrt\pi(n/e)^n}\right]^6.
+\]
+由 $\log n!=(n+\tfrac12)\log n-n+\tfrac12\log(2\pi)+\tfrac1{12n}-\tfrac1{360n^3}+O(n^{-5})$ 得
+\[
+ T_n=8n^3\exp\!\left(\frac1{2n}-\frac1{60n^3}+O(n^{-5})\right).
+\]
+指数函数的泰勒展开给出
+\[
+ T_n=8n^3+4n^2+n+\frac1{30}+O(n^{-1}).
+\]
+取正六次根即得第009条；因为六次根内的主项为 $8n^3$，所以略去 $O(n^{-1})$ 的相对影响为 $O(n^{-4})$。
+进一步令 $T_n=8n^3+4n^2+n+\theta_n/30$，文献\hyperlink{ref:22}{[22]}定理1给出对每个正整数成立的界
+\[
+ L_n<\theta_n<L_n+\frac{20}{33n^3},\qquad
+ L_n=1-\frac{11}{8n}+\frac{79}{112n^2}.
+\]
+该定理还说明 $\theta_n$ 单调递增，结合极限1可知 $\theta_n<1$；且 $L_n>0$（相应二次多项式判别式为负）。记将 $\theta_n$ 置为1得到的阶乘近似为 $S_n$。由凹函数 $x^{1/6}$ 的切线不等式，
+\[
+ 0<\frac{S_n}{n!}-1\le\frac{1-\theta_n}{180T_n}
+ <\frac{11}{11520n^4}.
+\]
+此为全体正整数的显式相对误差界，使用了上述已发表定理，而非仅由渐近记号推断。
+
+\proofsection{16}{多项式恒等式与傅里叶对偶（第\formulalink{010}、\formulalink{037}、\formulalink{062}条）}
+第010条两端均为六次齐次多项式。按 $x^6,x^5y,\ldots,y^6$ 的顺序展开，两端的系数向量同为
+\[
+ (216,-432,720,-640,480,-192,64).
+\]
+故恒等式对任意实数 $x,y$ 成立（亦可扩展至复数）。
+
+为证明第037条，令 $I(\alpha)=\int_0^\infty e^{-x^2}/\cosh(\alpha x)\,\mathrm dx$，采用傅里叶变换 $\widehat f(\xi)=\int_{\mathbb R}f(x)e^{-2\pi i x\xi}\,\mathrm dx$。由高斯函数的傅里叶变换及第040条在 $a=1/2$ 时的特例（结合 Gamma 反射公式），得
+\[
+ \widehat{e^{-x^2}}(\xi)=\sqrt\pi e^{-\pi^2\xi^2},\qquad
+ \widehat{\operatorname{sech}(\alpha x)}(\xi)
+ =\frac{\pi}{\alpha\cosh(\pi^2\xi/\alpha)}.
+\]
+两函数及其变换均绝对可积。由傅里叶反演、Fubini 定理与偶对称性，
+\[
+ I(\alpha)=\frac{\pi\sqrt\pi}{\alpha}\int_0^\infty
+ \frac{e^{-\pi^2\xi^2}}{\cosh(\pi^2\xi/\alpha)}\,\mathrm d\xi
+ =\frac{\sqrt\pi}{\alpha}I(\pi/\alpha).
+\]
+乘以 $\sqrt\alpha$，即得第037条。
+
+第062条是高斯函数的泊松求和公式。对任意 $t>0$，函数 $g_t(x)=e^{-\pi t x^2}$ 为 Schwartz 函数，且
+\[
+ \widehat g_t(\xi)=t^{-1/2}e^{-\pi\xi^2/t}.
+\]
+因此 $\sum_{n\in\mathbb Z}g_t(n)=\sum_{n\in\mathbb Z}\widehat g_t(n)$，两端均绝对收敛；乘以 $\sqrt t$ 即得所需等式。这一推导依赖经典泊松求和公式，而非模方程的独立证明。
+
+\proofsection{35}{两个数值近似的误差界（第\formulalink{002}、\formulalink{018}条）}
+第002条的误差估计以第083条的特殊值为前提；下文第018条的论证则与该特殊值无关。记 $X=e^{\pi\sqrt{163}}$、$N=640320^3+744$，则 $Q=-1/X$。由 $j=E_4^3/\Delta$ 和第081条的乘积展开得到
+\[
+ j=Q^{-1}+744+196884Q+\sum_{n\ge2}c_n Q^n,
+ \qquad c_n\ge0.
+\]
+前两项系数只需将 $E_4^3\prod_{m\ge1}(1-Q^m)^{-24}$ 展开至二次。为估计尾项，令 $r=1/100$。有
+\[
+ E_4(r)\le 1+240\sum_{n\ge1}n^4r^n<4,
+ \qquad \prod_{m\ge1}(1-r^m)^{-24}<2.
+\]
+第一不等式用 $\sigma_3(n)\le n^4$ 和几何级数四阶导数；第二不等式取对数，并用 $-\log(1-u)\le u/(1-u)$，得上界 $24r/(1-r)^2<1/2$。由所有系数非负，对于 $|Q|<r$，
+\[
+ \left|\sum_{n\ge2}c_nQ^n\right|
+ <128\frac{|Q|^2}{r^3}.
+\]
+利用 $\pi>3.14,\sqrt{163}>12.76$ 可得 $X>e^{40}>10^{17}$（例如指数级数的前81项下界即足够），故尾项小于 $1.28\times10^{-26}$。代入第083条的特殊值，得到
+\[
+ N-X=\frac{196884}{X}-\sum_{n\ge2}c_nQ^n.
+\]
+因此 $|N-X|<2\times10^{-12}$，进而以 $N$ 代替分母中的 $X$ 所致误差小于 $4\times10^{-41}$。用有理数比较得到
+\[
+ 7.499273\times10^{-13}<N-X<7.499275\times10^{-13}.
+\]
+这是一项有显式误差界的推导；复乘法特殊值的独立求值见\proofref{38}。
+
+\medskip\noindent\textbf{第018条的独立误差界。} 使用 Machin 恒等式
+\[\pi=16\arctan(1/5)-4\arctan(1/239).\]
+该恒等式由正切倍角及差角公式得到，角度落在 $(0,\pi/2)$，故无分支歧义。对正数 $u<1$，取交错 Taylor 展开的前24项 $S_{24}(u)$，有
+\[
+ S_{24}(u)<\arctan u<S_{24}(u)+\frac{u^{49}}{49}.
+\]
+用这些有理上下界可证
+\[
+ \begin{gathered}
+ 3.141592653589793238462643383279<\pi,\\
+ \pi<3.141592653589793238462643383280.
+ \end{gathered}
+\]
+另对 $L=3.1415926525826461252060$、$U=3.1415926525826461252061$，直接以有理数四次幂比较，得 $L^4<2143/22<U^4$。相减便有
+\[
+ 1.0071471132\times10^{-9}
+ <\pi-\sqrt[4]{2143/22}<1.0071471133\times10^{-9}.
+\]
+上述误差界不依赖浮点数舍入；经验近似的历史出处仍见文献\hyperlink{ref:1}{[1]}第12节。
+
+\proofgroup{圆周率与椭圆积分}
+\proofsection{12}{椭圆积分与 Gamma 特殊值（第\formulalink{008}、\formulalink{053}、\formulalink{069}条）}
+以模数而非参数定义完全椭圆积分（DLMF 19.2.8）：
+\[
+ K(k)=\int_0^{\pi/2}\frac{d\theta}{\sqrt{1-k^2\sin^2\theta}},\quad
+ E(k)=\int_0^{\pi/2}\sqrt{1-k^2\sin^2\theta}\,d\theta.
+\]
+取 $k=1/\sqrt2$，在 $K$ 的积分中令 $\sin\theta=\sqrt2 t/\sqrt{1+t^2}$，则 $t$ 从0单调增至1，被积微分变成 $\sqrt2\,dt/\sqrt{1-t^4}$。其端点奇性可积，故可先在截断区间换元，再取极限。令 $v=t^4$，得
+\[
+K(k)=\sqrt2\int_0^1\frac{dt}{\sqrt{1-t^4}}
+=\frac{\sqrt2}{4}B(1/4,1/2)
+=\frac{\Gamma(1/4)^2}{4\sqrt\pi}.
+\]
+最后一步使用 Gamma 反射公式。由于互补模数也是 $k$，勒让德关系（DLMF 19.7.1）化为 $2EK-K^2=\pi/2$。当椭圆半轴为 $a,a/\sqrt2$ 时，周长为 $4aE(k)=a(2K+\pi/K)$。代入 $K$ 并用 $\Gamma(5/4)=\Gamma(1/4)/4$ 即得第008条。
+
+此时椭圆积分的诺姆（nome）为 $q=e^{-\pi}$，因为 $K(k')=K(k)$。利用 DLMF 20.9.4—5 的关系 $K(k)=\pi\theta_3(0,q)^2/2$ 及正值性，得
+\[
+\varphi(e^{-\pi})=\frac{\Gamma(1/4)}{\sqrt2\pi^{3/4}}
+=\frac{\pi^{1/4}}{\Gamma(3/4)}.
+\]
+这就是第053条。第069条另用标准权4模形式恒等式
+\[
+ E_4(\tau)=\tfrac12(\theta_2^8+\theta_3^8+\theta_4^8),
+\]
+其中三种 Theta 常数的诺姆均为 $e^{\pi i\tau}$。在 $\tau=i$，有 $\theta_2^4=\theta_4^4=\theta_3^4/2$，故 $E_4(i)=3\theta_3^8/4$。将第053条代入，再与 $E_4$ 的 傅里叶展开比较，即得第069条。这里引用的是经典 Theta 与模形式关系，并非重新证明其模变换理论。
+
+\proofsection{23}{三次模方程与两条圆周率级数（第\formulalink{055}、\formulalink{012}、\formulalink{013}条）}
+先取通常的雅可比 Theta 常数记号 $\theta_j(q)=\theta_j(0,q)$。对双重级数作格点变换 $(m,n)\mapsto((m+n)/2,(m-n)/2)$，将整数格点按同奇偶与异奇偶分开，得
+\begin{align*}
+\theta_3(q)^2&=\theta_3(q^2)^2+\theta_2(q^2)^2,\\
+\theta_4(q)^2&=\theta_3(q^2)^2-\theta_2(q^2)^2,\\
+\theta_2(q)^2&=2\theta_2(q^2)\theta_3(q^2).
+\end{align*}
+第三式对两个半整数指标作相同变换，所得格点恰有一个坐标为整数、另一个为半整数。三式的级数均绝对收敛；前两式平方相减即为雅可比四次恒等式。先证明第055条。由平方模数定义和雅可比恒等式 $\theta_3^4=\theta_2^4+\theta_4^4$，所求三次模方程等价于
+\[
+\theta_3(q)\theta_3(q^3)-\theta_4(q)\theta_4(q^3)
+=\theta_2(q)\theta_2(q^3).
+\]
+左端等于 $2\sum_{m+n\ \text{为奇数}}q^{m^2+3n^2}$，其中 $m,n\in\mathbb Z$。作线性变换
+\[
+(u,v)=\left(\frac{m+3n}{2},\frac{m-n}{2}\right).
+\]
+它保持二次型 $u^2+3v^2=m^2+3n^2$，且自身为逆变换。它将上述整数格点双射到半整数格点 $u,v\in\mathbb Z+1/2$ 中满足 $u-v\in2\mathbb Z$ 的部分。其余半整数格点由 $v\mapsto-v$ 双射得到，权重不变。因此两部分之和正是 $\theta_2(q)\theta_2(q^3)$，证毕。绝对收敛保证分组合法。
+
+下面统一推导第012、013条。以平方模数 $x$ 为自变量，记
+\[
+Z(x)=\frac{2K(\sqrt{x})}{\pi},\qquad L(x)=\frac{Z'(x)}{Z(x)}.
+\]
+这里撇号表示对 $x$ 求导。由二次超几何变换（DLMF 15.8.18，取两个上参数均为 $1/2$）及 Clausen 公式（16.12.2，取两个上参数均为 $1/4$；文献\hyperlink{ref:57}{[57]}），对于 $0<x<1/2$ 有
+\[
+F(4x(1-x))=Z(x)^2,\qquad
+F(z)=\sum_{n\ge0}\frac{(1/2)_n^3}{(n!)^3}z^n.
+\]
+事实上，$Z(x)={}_2F_1(1/2,1/2;1;x)={}_2F_1(1/4,1/4;1;4x(1-x))$，平方后即得。由椭圆积分求导公式和勒让德关系（文献[51,57]），
+\[
+L(x)+L(1-x)=\frac{1}{\pi x(1-x)Z(x)Z(1-x)}.
+\]
+具体地，记 $U=K(\sqrt x)$、$V=K(\sqrt{1-x})$，由 DLMF 19.4.1 与勒让德关系，
+\[
+ \frac{U'V-UV'}{UV}=\frac{\pi}{4x(1-x)UV}.
+\]
+故对 $\log q=-\pi V/U$ 求导有 $d\log q/dx=\pi^2/[4x(1-x)U^2]>0$，其反函数在 $0<x<1$ 上光滑，且 $dx/d\log q=x(1-x)Z(x)^2$。
+
+\clearpage
+取 $r=3$ 或 $7$，令 $s=1/4$ 或 $1/8$（依次对应），令 $a=k(q)^2$、$b=k(q^r)^2$。由第055、056条，
+\[
+(ab)^s+((1-a)(1-b))^s=1.
+\]
+取 $q=e^{-\pi/\sqrt r}$。由 nome 的互补关系，此时 $a=1-b$、$0<b<1/2$、$Z(a)=\sqrt r\,Z(b)$。记 $p=b(1-b)$、$d=1-2b>0$，则 $2p^s=1$。
+
+在该点将 $a$ 视为 $b$ 的光滑函数。nome 求导公式给出
+\[
+\frac{\mathrm da}{\mathrm db}=\frac{a(1-a)Z(a)^2}{r b(1-b)Z(b)^2}=1.
+\]
+最后一个等号仅在所选点成立。设 $f=ab$、$g=(1-a)(1-b)$，将 $a$ 视为 $b$ 的函数。在该点 $f=g=p$、$f'=1$、$g'=-1$，且 $f''=ba''+2$、$g''=-(1-b)a''+2$。因此对 $f^s+g^s=1$ 求两次导数得 $-da''+4+2(s-1)/p=0$，即
+\[
+a''=\frac{2(s-1)/p+4}{d}.
+\]
+另一方面，对 $a'$ 的比值表达式作对数求导，有 $a''=-2d/p+2(L(a)-L(b))$。于是
+\[
+L(a)-L(b)=\frac{s-2p}{pd}.
+\]
+由 $F(z)=Z(b)^2$ 及 $dz/db=4d$，有 $zF'(z)=2pF(z)L(b)/d$。结合勒让德关系消去 $L(a)$，得到
+\[
+zF'(z)=\frac{1}{\pi\sqrt r\,d}-\frac{s-2p}{d^2}F(z).
+\]
+取 $r=3$ 时 $p=1/16$、$d=\sqrt3/2$，故 $6zF'(z)+F(z)=4/\pi$（$z=1/4$）。取 $r=7$ 时 $p=1/256$、$d=3\sqrt7/8$，故 $42zF'(z)+5F(z)=16/\pi$（$z=1/64$）。逐项求导合法，因为两点均位于幂级数收敛圆内。两式正是第012、013条。
+
+三次模方程由本节的格点变换证明；七次模方程由\proofref{37}的模形式消失阶判别推出。两项论证均不以圆周率级数为前提。\par
+
+\proofsection{32}{条件收敛的 Bauer 级数（第\formulalink{019}条）}
+以文献\hyperlink{ref:44}{[44]}的 Rogers--Dougall 求和式（DLMF 16.4.9）为起点，取 $a=b=c=1/2,\ d=-N$，其中 $N$ 为正整数。此时级数终止，收敛条件 $1+a-b-c-d=N+1/2>0$ 满足。化简 Gamma 比值可得
+\[
+ \sum_{n=0}^{N}(-1)^n b_n w_{N,n}
+ =\frac{(3/2)_N(1/2)_N}{(N!)^2},
+\]
+其中 $b_n=(4n+1)((1/2)_n/n!)^3$，且
+\[
+ w_{N,n}=\prod_{j=0}^{n-1}\frac{N-j}{N+3/2+j}
+ \quad(0\le n\le N).
+\]
+约定 $w_{N,n}=0$（$n>N$）。这些权重在 $n$ 上非负、单调递减，$w_{N,0}=1$，对每个固定 $n$ 有 $w_{N,n}\to1$。\proofref{4}已证明 $b_n$ 单调趋于零。故对任意 $M$，加权交错尾和的绝对值不超过 $b_M$，该界与 $N$ 无关。先固定 $M$ 令 $N\to\infty$，再令 $M\to\infty$，便可合法去除权重；这里不能直接使用绝对收敛的控制收敛定理。
+
+另一方面，利用 Gamma 比值渐近式，
+\[
+ \lim_{N\to\infty}\frac{(3/2)_N(1/2)_N}{(N!)^2}
+ =\frac1{\Gamma(3/2)\Gamma(1/2)}=\frac2\pi.
+\]
+这就证明了第019条的精确求值。记 $S_N=\sum_{n=0}^{N-1}(-1)^nb_n$，则对 $k\ge1$，交错级数判别法给出严格夹逼 $0<S_{2k}<2/\pi<S_{2k+1}$，从而
+\[
+ \frac{2}{S_{2k+1}}<\pi<\frac{2}{S_{2k}},\qquad
+ \frac{2}{S_{2k}}-\frac{2}{S_{2k+1}}
+ =\frac{2b_{2k}}{S_{2k}S_{2k+1}}.
+\]
+由于 $S_{2k}\ge S_2=3/8$，区间宽度至多为 $128b_{2k}/9$，并为 $O(k^{-1/2})$。所有有限和均为有理数，这种夹逼无需浮点舍入，但收敛明显慢于第011--017条的几何型级数。
+
+\proofsection{42}{五条圆周率级数的统一推导（第\formulalink{011}、\formulalink{014}、\formulalink{015}、\formulalink{016}、\formulalink{017}条）}
+采用 Chan 与 Cooper 的一般定理（文献\hyperlink{ref:70}{[70]}，定理2.1式(13)及表3—5）。在该定理的 $c=0$ 情形，定义 $s_0=1$，
+\[
+ (n+1)^2s_{n+1}=(an^2+an+b)s_n.
+\]
+对表中给定的层数 $\ell$、次数 $N$ 及代数参数 $x,\lambda$，令 $r=\rho/\pi$，其中 $\rho$ 为原定理的正实指数参数。则
+\[
+ \sum_{n\ge0}\binom{2n}{n}s_n(n+\lambda)x^n
+ =\frac{1}{\pi r\sqrt{1-4ax}}.
+\]
+所需的三个递推序列及其阶乘形式如下；每行均由相邻项之比及初值直接验证。
+\begin{center}\small
+\begin{tabular}{c c c l}
+\hline
+$\ell$ & $a$ & $b$ & $\binom{2n}{n}s_n$\\ \hline
+1 &432&60& $\dfrac{(6n)!}{(3n)!(n!)^3}=1728^n A_{1/6}(n)$\\[5pt]
+2 &64&12& $\dfrac{(4n)!}{(n!)^4}=256^n A_{1/4}(n)$\\[5pt]
+3 &27&6& $\dfrac{(2n)!(3n)!}{(n!)^5}=108^n A_{1/3}(n)$\\[5pt]\hline
+\end{tabular}
+\end{center}
+其中 $A_s(n)$ 的定义与第二章一致。由上述递推也可直接比较各 Pochhammer 因子的相邻项之比。
+
+\medskip
+从文献\hyperlink{ref:70}{[70]}表3、4、5取出如下五组数据；$B$ 为将 $(n+\lambda)$ 改写成正文线性因子的乘数。第016条采用负的模参数，故 $r=\sqrt5$；其他四条均为正的模参数，$r=2\sqrt{N/\ell}$。
+\begin{center}\small
+\begin{tabular}{c c c c c c}
+\hline
+条目 & $\ell$ & $N$ & $x$ & $\lambda$ & $B$\\\hline
+011&2&29&$396^{-4}$&$1103/26390$&26390\\
+014&3&4&$4/18^3$&$2/15$&15\\
+015&1&7&$255^{-3}$&$8/133$&133\\
+016&2&5&$-2^{-10}$&$3/20$&10\\
+017&2&9&$28^{-4}$&$3/40$&$40/49$\\\hline
+\end{tabular}
+\end{center}
+\clearpage
+将一般定理乘以 $B$，逐行代入，并使用上述阶乘关系。第011条保留阶乘形式，其他四条改用 $A_s(n)$。代数常数 $B/(r\sqrt{1-4ax})$ 分别化为
+\[
+ \frac{9801}{2\sqrt2},\quad \frac{27}{4},\quad
+ \frac{85\sqrt{85}}{18\sqrt3},\quad 4,\quad \frac1{3\sqrt3}.
+\]
+例如第015条有 $1728x=(4/85)^3$，并且
+\[
+ \frac{133}{2\sqrt7\sqrt{1-1728/255^3}}
+ =\frac{85\sqrt{85}}{18\sqrt3}.
+\]
+第017条有 $256x=1/49^2$、$B(n+\lambda)=(40n+3)/49$，故右端正好是正文所列级数。第016条的归一化为 $256x=-1/4$，其线性因子为 $10n+3/2$。这就逐项得到全部五式。由相邻项之比，含线性因子的级数的绝对值比值极限分别为 $256/396^4,2/27,(4/85)^3,1/4,1/49^2$，均小于1，因而绝对收敛。
+
+上述推导使用文献\hyperlink{ref:70}{[70]}定理2.1及其已经发表的特殊模参数表；并未在此重新证明各个模参数的代数求值。第011条另有文献\hyperlink{ref:71}{[71]}的专门模形式证明，可作独立文献对照。这里的系数与常数化简并不依赖数值近似。
+
+\medskip
+\noindent\textbf{快速圆周率级数的截断误差。} 第011--017条都可写成 $S=\sum_{n\ge0}t_n$，其中 $t_n=A_s(n)(an+b)z^n$，$a,b>0$、$0<s<1$。第011条先使用上面的阶乘关系，第017条将 $1/49$ 并入线性因子。由
+\[
+ \frac{A_s(n+1)}{A_s(n)}=\frac{(n+1/2)(n+s)(n+1-s)}{(n+1)^3}<1
+\]
+及 $n\ge N\ge1$，得到 $|t_{n+1}/t_n|\le r_N=|z|(1+a/(aN+b))\le2|z|\le1/2$。因此若 $S_N=\sum_{n=0}^{N-1}t_n$，则
+\[
+ |S-S_N|\le\frac{|t_N|}{1-r_N}.
+\]
+第016条还因符号交替且项的绝对值从第1项起递减，可将误差界收紧为 $|t_N|$。若正文归一化为 $1/\pi=cS$（$c>0$），记 $E_N=|t_N|/(1-r_N)$，则当 $S_N>E_N$ 时，
+\[
+ \frac1{c(S_N+E_N)}\le\pi\le\frac1{c(S_N-E_N)}.
+\]
+这给出逐项可算的误差界；公比的极限仅描述渐近收敛速度，并不单独保证正确的十进制位数。
+
+\proofsection{48}{根号二的 Theta 特殊值（第\formulalink{054}条）}
+记 $K(k)$ 为第一类完全椭圆积分，$k'=\sqrt{1-k^2}$。先求二阶奇异模数。设 $k(q)=\theta_2(q)^2/\theta_3(q)^2$，$k'(q)=\theta_4(q)^2/\theta_3(q)^2$。由\proofref{23}的倍增式相加、相减可得
+\[
+ k(q^2)=\frac{1-k'(q)}{1+k'(q)}.
+\]
+取 $q=e^{-\pi/\sqrt2}$，则 $q^2=e^{-\pi\sqrt2}$。互补模数的 nome 由 $e^{-\pi t}$ 变为 $e^{-\pi/t}$，故 $k'(q)=k(q^2)$（DLMF 20.9.4--5 与 $K(k')/K(k)$ 的关系）。令 $k=k(q^2)$，则 $k=(1-k)/(1+k)$；因 $0<k<1$，唯一解为 $\sqrt2-1$。现仅引用该模数的 Gamma 求值（文献\hyperlink{ref:74}{[74]}，第298页；另见[32]）：
+\[
+ K(k)=\frac{\sqrt{1+\sqrt2}\,\Gamma(1/8)\Gamma(3/8)}{2^{13/4}\sqrt\pi}.
+\]
+Gamma 倍增和反射公式给出
+\begin{align*}
+ \Gamma(1/8)\Gamma(5/8)&=2^{3/4}\sqrt\pi\,\Gamma(1/4),\\
+ \Gamma(3/8)\Gamma(5/8)&=\frac{\pi}{\sin(3\pi/8)}.
+\end{align*}
+注意 $\sqrt{1+\sqrt2}/\sin(3\pi/8)=2^{3/4}$，于是
+\[K(k)=\frac{\Gamma(1/8)^2}{2^{13/4}\Gamma(1/4)}.\]
+由 $K(k)=\pi\varphi(e^{-\pi K(k')/K(k)})^2/2$，取正平方根，再用 $\Gamma(9/8)=\Gamma(1/8)/8$ 和 $\Gamma(5/4)=\Gamma(1/4)/4$，便得
+\[\varphi(e^{-\pi\sqrt2})=\frac{\Gamma(9/8)}{\Gamma(5/4)}\sqrt{\frac{\Gamma(1/4)}{2^{1/4}\pi}}.\]
+此处二阶奇异模数由书内倍增式推出，仅 Gamma 特殊值仍依赖文献，不以第054条为前提。
+
+\proofgroup{Theta 函数与基本超几何级数}
+\proofsection{18}{雅可比三重积及其特例（第\formulalink{049}、\formulalink{057}、\formulalink{058}、\formulalink{059}条）}
+设 $0<|q|<1$、$x\ne0$。由乘积 $B(x)=(-x;q)_\infty$ 满足 $B(x)=(1+x)B(qx)$，比较幂级数系数得到
+\[
+ B(x)=\sum_{n\ge0}\frac{q^{n(n-1)/2}x^n}{(q;q)_n}.
+\]
+定义 $P(x)=(q;q)_\infty(-x;q)_\infty(-q/x;q)_\infty$。这些乘积在 $x$ 的紧环域一致收敛，且 $P(qx)=x^{-1}P(x)$。设 Laurent 展开为 $P(x)=\sum_{n\in\mathbb Z}c_nx^n$，比较系数得 $c_{n+1}=q^nc_n$，故 $c_n=q^{n(n-1)/2}c_0$。利用上面的展开和第052条，常数项为
+\[
+ c_0=(q;q)_\infty\sum_{n\ge0}\frac{q^{n^2}}{(q;q)_n^2}=1.
+\]
+于是
+\[
+ \sum_{n\in\mathbb Z}q^{n(n-1)/2}x^n
+ =(q;q)_\infty(-x;q)_\infty(-q/x;q)_\infty.
+\]
+将底数换为 $ab$、$x$ 换为 $a$ 即第057条；取 $(a,b)=(q,q)$ 得第058条。取 $(a,b)=(q,q^3)$，双边指标 $n\ge1$ 与 $n\le0$ 分别对应奇数与偶数三角数指标，因而
+\[
+ f(q,q^3)=\sum_{m\ge0}q^{m(m+1)/2}
+ =(-q;q^2)_\infty(q^4;q^4)_\infty.
+\]
+利用 $1+q^{2j+1}=(1-q^{4j+2})/(1-q^{2j+1})$ 拆分乘积，即第059条；$q=0$ 的等式由连续性得到。
+
+再将 $x$ 换成 $-x$，对三重积两边在 $x=1$ 处求导。由紧环域上的正常收敛，可逐项求导，乘积端的导数为 $-(q;q)_\infty^3$。将级数端的指标 $n=-k$ 与 $n=k+1$（$k\ge0$）配对，得到
+\[
+ -(q;q)_\infty^3=-\sum_{k\ge0}(-1)^k(2k+1)q^{k(k+1)/2},
+\]
+即第049条。三重积的证明依赖第052条的分拆组合证明，而不依赖本附录后面的双边求和。
+
+\proofsection{19}{拉玛努金双边求和（第\formulalink{063}条）}
+固定 $0<|q|<1$、$a\ne0$、$0<|z|<1$，先假设 $a\notin q^{\mathbb Z}$。将待证等式两端乘以 $(b;q)_\infty$，左端写成
+\[
+ S(b)=\sum_{n\in\mathbb Z}(a;q)_n(bq^n;q)_\infty z^n.
+\]
+在圆盘 $|b|<|az|$ 内证明其解析性如下。对任意 $0<B<|az|$，在 $|b|\le B$ 上，正指标项的两个乘积分别由 $\prod_{j\ge0}(1+|a||q|^j)$ 与 $\prod_{j\ge0}(1+B|q|^j)$ 控制，故由几何级数判别一致收敛。对负指标 $n=-k$，有
+\[
+ (a;q)_{-k}(bq^{-k};q)_\infty
+ =(b;q)_\infty\prod_{j=1}^{k}\frac{q^j-b}{q^j-a}.
+\]
+在 $|b|\le B$ 上，负指标项的相邻因子模至多为 $(|q|^j+B)/((|a|-|q|^j)|z|)$（$j$ 充分大），其极限为 $B/|az|<1$；有限个初始因子有界，故负指标部分也正常收敛。待证的乘积端在该圆盘内无分母零点，同样解析：
+\[
+ T(b)=\frac{(q,b/a,az,q/(az);q)_\infty}
+ {(q/a,z,b/(az);q)_\infty}.
+\]
+取 $b=q^{m+1}$（$m$ 为充分大的非负整数），此时 $n<-m$ 的项因乘积中的零因子消失。令 $n=k-m$，应用第071条的 $q$-二项式定理，得
+\begin{align*}
+ S(q^{m+1})&=z^{-m}(a;q)_{-m}(q;q)_\infty
+ \sum_{k\ge0}\frac{(aq^{-m};q)_k}{(q;q)_k}z^k\\
+ &=z^{-m}(a;q)_{-m}(q;q)_\infty
+ \frac{(azq^{-m};q)_\infty}{(z;q)_\infty}.
+\end{align*}
+利用有限乘积关系
+\[
+ z^{-m}(a;q)_{-m}(azq^{-m};q)_m
+ =\frac{(q/(az);q)_m}{(q/a;q)_m},
+\]
+可见 $S(q^{m+1})=T(q^{m+1})$。这些点趋于圆盘内部的原点，由解析函数恒等定理，$S(b)=T(b)$ 在整个圆盘成立。除去归一化因子 $(b;q)_\infty$ 即得第063条；其余参数仅在各项有定义且满足收敛条件时取连续极限。特别地，负指标乘积的零分母不得直接代入；如需消去可去奇点，须先在非奇异参数处建立等式。此解析延拓证明可参见文献\hyperlink{ref:53}{[53]}；局部一致收敛已如上验证。
+
+\proofsection{20}{$q$-高斯求和（第\formulalink{072}条）}
+先取 $0<|q|<1$、$|b|<1$，令 $z=c/(ab)$，$|z|<1$。暂避开零分母及中间乘积的零点。利用第071条，
+\[
+ \frac{(b;q)_n}{(c;q)_n}
+ =\frac{(b;q)_\infty}{(c;q)_\infty}
+ \sum_{k\ge0}\frac{(c/b;q)_k}{(q;q)_k}(bq^n)^k.
+\]
+代入第072条左端，并交换两重求和。固定参数下，有限乘积系数有界，两重级数由常数倍的 $|z|^n|b|^k$ 控制，故绝对收敛。再次用第071条求内和，得
+\begin{align*}
+ \sum_{n\ge0}\frac{(a,b;q)_n}{(q,c;q)_n}z^n
+ &=\frac{(b;q)_\infty}{(c;q)_\infty}
+ \sum_{k\ge0}\frac{(c/b;q)_kb^k}{(q;q)_k}
+ \frac{(azq^k;q)_\infty}{(zq^k;q)_\infty}\\
+ &=\frac{(b,az;q)_\infty}{(c,z;q)_\infty}
+ \sum_{k\ge0}\frac{(z;q)_k}{(q;q)_k}b^k\\
+ &=\frac{(az,bz;q)_\infty}{(c,z;q)_\infty}.
+\end{align*}
+第二步用 $az=c/b$，第三步仍为第071条。代回 $az=c/b$、$bz=c/a$ 即为第072条。固定非零 $a,z$，且 $|z|<1$，令 $c=abz$。在 $b$ 的任意紧集上，分子有限乘积一致有界；若紧集避开 $abz=q^{-j}$（$j\ge0$），则分母有限乘积亦有一致正下界。因此级数正常收敛。乘积端在同一连通区域解析，由恒等定理去掉 $|b|<1$ 的限制。$z=0$ 时两端均为1；$q=0$ 时直接求几何级数即可（仍避开零分母）。
+
+\proofsection{13}{无穷乘积积分与级数（第\formulalink{066}、\formulalink{070}、\formulalink{071}条）}
+在第065条中取 $q=r^2$、$\alpha=1/2$，令 $\beta\to+\infty$。对每个 $t>0$，分子乘积单调减至1（其对数介于0与 $tq^{\alpha+\beta}/(1-q)$ 之间）；若固定 $\beta_0>0$，则当 $\beta\ge\beta_0$ 时，非负被积函数由 $\beta=\beta_0$ 时的可积函数控制。由控制收敛定理及 $q$-Gamma 函数的定义，
+\[
+\int_0^\infty\frac{t^{-1/2}\,\mathrm dt}{(-t;q)_\infty}
+=\frac{\pi(1-q)^{1/2}}{\Gamma_q(1/2)}
+=\pi\frac{(r;r^2)_\infty}{(r^2;r^2)_\infty}.
+\]
+代入 $t=x^2$，并以第059条化简乘积，即得第066条。
+
+对 $|q|<1$，展开第070条左端分母，再交换两个正整数指标，得到
+\begin{align*}
+\sum_{n,k\ge1}(-1)^{n-1}nq^{nk}
+&=\sum_{k\ge1}\sum_{n\ge1}(-1)^{n-1}n(q^k)^n\\
+&=\sum_{k\ge1}\frac{q^k}{(1+q^k)^2}.
+\end{align*}
+交换合法，因为 $\sum_{n\ge1} n|q|^n/(1-|q|^n)$ 有限。
+
+第071条也可由函数方程证明。记 $F(z)=(az;q)_\infty/(z;q)_\infty$，则 $F(0)=1$，且在 $|z|<1$ 内满足
+\[
+(1-z)F(z)=(1-az)F(qz).
+\]
+设 $F(z)=\sum_{n\ge0}c_nz^n$，比较系数得 $(1-q^n)c_n=(1-aq^{n-1})c_{n-1}$（$n\ge1$），从而 $c_n=(a;q)_n/(q;q)_n$。这就给出所求展开。
+
+\proofsection{34}{Lambert 级数的双重求和（第\formulalink{068}条）}
+令 $x_n=q^n/(1-q^n)$。对 $|q|<1$，以下各级数绝对收敛。记 $r=|q|<1$，有 $|x_n|\le r^n/(1-r)$；四重展开的绝对值总和至多为 $\sum_{n\ge1}nr^n/(1-r)^3<\infty$，因为内层几何级数分别给出 $r^n/(1-r^n)^2$ 与 $1/(1-r^k)$。将第068条右端展开为
+\begin{align*}
+ \sum_{n\ge1}\sum_{k=1}^n\sum_{m\ge1}\sum_{l\ge0}m q^{mn+lk}
+ &=\sum_{r\ge m\ge1}\frac{m q^r}{(1-q^m)(1-q^r)}\\
+ &=\sum_{r\ge1}\frac{r(r+1)}2x_r
+   +\sum_{r\ge m\ge1}m x_m x_r.
+\end{align*}
+第一步使用 $n=k+j,\ r=m+l$，其中 $j\ge0$，并分别对 $k$、$j$ 求和。直接通分可得
+\[
+ x_m x_k=x_{m+k}(1+x_m+x_k).
+\]
+乘以 $m$，对 $m,k\ge1$ 求和，再令 $r=m+k$，得到
+\begin{align*}
+ \sum_{r\ge1}\frac{r(r-1)}2x_r
+ &=\sum_{m,k\ge1}m x_m x_k
+   -\sum_{r>m\ge1}r x_m x_r\\
+ &=\sum_{r\ge m\ge1}m x_m x_r.
+\end{align*}
+末式按 $m<k$、$m=k$、$m>k$ 分组即可检验。代回便得到 $\sum_{r\ge1}r^2x_r$，正是正文左端。证明不需要额外的数论定理；文献\hyperlink{ref:34}{[34]}列有该恒等式。
+
+\proofsection{1}{Theta 乘积与双边级数（第\formulalink{061}、\formulalink{067}、\formulalink{080}条）}
+由第058、059条与乘积拆分
+\[
+(q;q)_\infty=(q;q^2)_\infty(q^2;q^2)_\infty,
+\qquad (-q;q^2)_\infty=\frac{(q^2;q^4)_\infty}{(q;q^2)_\infty},
+\]
+直接化简得
+\[
+\psi(q)^2=\frac{(q^2;q^2)_\infty^2}{(q;q^2)_\infty^2}
+=\varphi(q)\psi(q^2).
+\]
+这里还使用 $(q^2;q^2)_\infty=(q^2;q^4)_\infty(q^4;q^4)_\infty$。
+
+在第063条取 $b=aq$。对整数 $n$，由有限乘积的递推关系，
+\[
+\frac{(a;q)_n}{(aq;q)_n}=\frac{1-a}{1-aq^n}.
+\]
+将其代入双边求和，并利用 $(a;q)_\infty=(1-a)(aq;q)_\infty$ 约去因子，得到第067条。条件化为 $0<|q|<|z|<1$，并须避开 $a\in q^{\mathbb Z}$ 及 $a=0$。
+
+设 $T(q)=\psi(q^2)(-q^2;q^2)_\infty$。第079条表明 $\nu(q)+q\omega(q^2)=T(q)$。将 $q$ 换为 $-q$，由 $T(-q)=T(q)$ 可得
+\[
+\nu(-q)-q\omega(q^2)=T(q).
+\]
+两式相减即第080条。
+
+\proofgroup{罗杰斯—拉玛努金恒等式与连分数}
+\proofsection{17}{连分数与级数递推（第\formulalink{021}条）}
+固定 $0<q<1$，令
+\[
+ F(t)=\sum_{n=0}^{\infty}\frac{t^nq^{n^2}}{(q;q)_n},\qquad 0\le t\le1.
+\]
+由于 $(q;q)_n\ge(q;q)_\infty>0$，该级数在上述区间一致收敛。逐项相减并将指标平移，得到
+\[
+ F(t)-F(qt)=tqF(q^2t).
+\]
+令 $U_j=F(q^{j-1})/F(q^j)$（$j\ge1$），则
+\[
+ U_j=1+\frac{q^j}{U_{j+1}},\qquad 1\le U_j\le1+q^j.
+\]
+截断于第 $N$ 层时，将 $U_{N+1}$ 换为 $1$，再逐层递推。对 $u,v\ge1$，映射 $u\mapsto 1+q^j/u$ 满足
+\[
+ \left|\frac{q^j}{u}-\frac{q^j}{v}\right|\le q^j|u-v|.
+\]
+因此截断所得分母与 $U_1$ 的差不超过 $q^{N(N+1)/2+N+1}$，趋于零。由 $F(1)=G(q)$、$F(q)=H(q)$，得
+\[
+ \cfrac{q^{1/5}}{1+\cfrac{q}{1+\cfrac{q^2}{1+\ddots}}}
+ =\frac{q^{1/5}}{U_1}=q^{1/5}\frac{H(q)}{G(q)}.
+\]
+这里不依赖第024、025条的乘积恒等式，故连分数的收敛及级数比值均已得到证明。
+
+\proofsection{27}{贝利引理与罗杰斯—拉玛努金恒等式（第\formulalink{024}、\formulalink{025}条）}
+固定 $0<q<1$，记 $F(q)=(q;q)_\infty$。采用标准贝利对及弱贝利引理（文献\hyperlink{ref:58}{[58]}式17.12.3、17.12.4、17.12.6）：
+\begin{align*}
+ \beta_n&=\sum_{j=0}^n\frac{\alpha_j}{(q;q)_{n-j}(aq;q)_{n+j}},\\
+ \sum_{n\ge0}a^nq^{n^2}\beta_n
+ &=\frac1{(aq;q)_\infty}\sum_{n\ge0}a^nq^{n^2}\alpha_n,\\
+ \alpha_n&=\frac{(a;q)_n(1-aq^{2n})(-1)^n q^{n(3n-1)/2}a^n}{(q;q)_n(1-a)},\qquad
+ \beta_n=\frac1{(q;q)_n}.
+\end{align*}
+前两式分别为贝利对的定义及求和变换；第三式给出可用于该变换的一组标准贝利对。这里引用这两个一般性结论，而非直接引用待证的两个恒等式。取 $a\to1$，有限乘积中的因子 $1-a$ 消去后，对于 $n\ge1$ 有
+\[
+ \alpha_n=(-1)^nq^{n(3n-1)/2}(1+q^n),\qquad \alpha_0=1.
+\]
+极限也可直接在贝利对定义的有限和中取得。弱贝利引理遂给出
+\[
+ F(q)G(q)=\sum_{n\in\mathbb Z}(-1)^nq^{n(5n-1)/2}.
+\]
+应用第057条，取 $a=-q^2,b=-q^3$，右端为 $(q^2,q^3,q^5;q^5)_\infty$。将 $F(q)$ 按模5剩余类分解，即得第024条。
+
+对于第025条，在标准贝利对中取 $a=q$，消去 $(q;q)_n$，得到
+\[
+ F(q)H(q)=\sum_{n\ge0}(-1)^n q^{n(5n+3)/2}(1-q^{2n+1}).
+\]
+将第二部分的指标 $n$ 改写为 $-n-1$，便得到双边级数 $\sum_{n\in\mathbb Z}(-1)^nq^{n(5n+3)/2}$。第057条取 $a=-q^4,b=-q$，得到 $(q,q^4,q^5;q^5)_\infty$。除以 $F(q)$，即得第025条。上述级数均由二次指数控制而绝对收敛，分组合法。
+
+\proofsection{28}{五分割、连分数与分拆生成函数（第\formulalink{026}、\formulalink{027}、\formulalink{043}、\formulalink{048}条）}
+由第021、024、025条，记
+\[
+ C(q)=q^{-1/5}R(q)=\frac{(q,q^4;q^5)_\infty}{(q^2,q^3;q^5)_\infty}.
+\]
+引用五重积恒等式（文献\hyperlink{ref:58}{[58]}式17.8.3）：
+\begin{align*}
+ &\sum_{k\in\mathbb Z}(-1)^k Q^{k(3k-1)/2}z^{3k}(1+zQ^k)\\
+ &\hspace{1em}=(Q,-z,-Q/z;Q)_\infty(Qz^2,Q/z^2;Q^2)_\infty.
+\end{align*}
+设 $0<x<1$，$q=x^5$。取 $Q=q^5,z=q$，右端化为 $F(q^5)/C(q)$；取 $Q=q^5,z=q^2$，右端化为 $F(q^5)C(q)$。例如第一种化简利用
+\[
+ (-q,-q^4;q^5)_\infty=\frac{(q^2,q^8;q^{10})_\infty}{(q,q^4;q^5)_\infty}.
+\]
+将欧拉五边形数展开 $F(x)=\sum_{n\in\mathbb Z}(-1)^nx^{n(3n-1)/2}$ 按 $n\bmod5$ 分组。$n=5k,5k+2$ 两类正好对应第一种五重积（第一类取 $k\mapsto-k$）；$n=5k-1,5k+3$ 对应第二种五重积乘以 $-x^2$（第一类亦取 $k\mapsto-k$）。剩余 $n=5k+1$ 的和为 $-xF(x^{25})$。因此
+\[
+ F(x)=F(x^{25})\bigl(C(x^5)^{-1}-x-x^2 C(x^5)\bigr).
+\]
+这是第048条的直接推导，不依赖第027条。换元 $x=q^{1/5}$ 并除以 $x$，即得第027条，这也为附录二\proofref{21}中第003条的推导提供依据。
+
+令 $\xi$ 为本原五次单位根。上式的 $C(x^5)$ 在 $x\mapsto\xi^jx$ 时不变；因为其乘积表达在单位圆盘内解析，上式由恒等定理可延拓至 $|x|<1$。逐个相乘，利用
+\[
+ \prod_{j=0}^4 F(\xi^jx)=\frac{F(x^5)^6}{F(x^{25})},
+\]
+其中 $5\nmid m$ 的因子贡献 $1-x^{5m}$，$5\mid m$ 的因子贡献 $(1-x^m)^5$。置 $u=C(x^5)$，直接计算五次单位根乘积有
+\[
+ \prod_{j=0}^4(u^{-1}-\xi^jx-u\xi^{2j}x^2)=u^{-5}-11x^5-u^5x^{10}.
+\]
+这一多项式恒等式也可用 $\operatorname{Res}_z(z^5-1,u^{-1}-xz-ux^2z^2)$ 展开核对。两式结合，得到
+\[
+ \frac{F(q)^6}{F(q^5)^6}=C(q)^{-5}-11q-q^2 C(q)^5.
+\]
+除以 $q$ 并代入 $R(q)=q^{1/5}C(q)$，即得第026条。
+
+进一步，记 $N=u^{-5}-11x^5-u^5x^{10}$，则以下有限多项式恒等式成立：
+\begin{align*}
+ \frac{N}{u^{-1}-x-ux^2}
+ ={}&u^{-4}+u^{-3}x+2u^{-2}x^2+3u^{-1}x^3+5x^4\\
+ &-3ux^5+2u^2x^6-u^3x^7+u^4x^8.
+\end{align*}
+乘回分母即可逐项验证。根据前述五分割与单位根乘积，$F(x)^{-1}$ 等于上述多项式乘以 $F(x^{25})^5/F(x^5)^6$。由于 $u=C(x^5)$ 与该乘子都只含 $x^5$ 的整数次幂，提取指数模5为4的项，得到
+\[
+ \sum_{n\ge0}p(5n+4)x^{5n+4}=5x^4\frac{F(x^{25})^5}{F(x^5)^6}.
+\]
+除以 $x^4$，置 $q=x^5$，即得第043条。这里仅使用已经得到的连分数乘积式、五重积定理和形式幂级数运算；由解析性可推广至 $|q|<1$。
+
+\proofsection{21}{戴德金函数及连分数特殊值（第\formulalink{003}、\formulalink{048}、\formulalink{085}条）}
+取 $t>0$，令 $q=e^{-\pi t}$，并记 $\vartheta_j(t)=\theta_j(0,e^{-\pi t})$，其中
+\[
+ \vartheta_4(t)=\sum_{n\in\mathbb Z}(-1)^ne^{-\pi tn^2}.
+\]
+三重积给出
+\begin{align*}
+ \vartheta_2(t)&=2q^{1/4}(q^2;q^2)_\infty(-q^2;q^2)_\infty^2,\\
+ \vartheta_3(t)&=(q^2;q^2)_\infty(-q;q^2)_\infty^2,\\
+ \vartheta_4(t)&=(q^2;q^2)_\infty(q;q^2)_\infty^2.
+\end{align*}
+相乘并用 $(-q^2;q^2)_\infty(q^2;q^4)_\infty=1$，得 $\vartheta_2(t)\vartheta_3(t)\vartheta_4(t)=2\eta(it)^3$。对高斯函数应用带平移或调制的泊松求和公式，有
+\[
+ \vartheta_2(1/t)=\sqrt t\,\vartheta_4(t),\quad
+ \vartheta_3(1/t)=\sqrt t\,\vartheta_3(t),\quad
+ \vartheta_4(1/t)=\sqrt t\,\vartheta_2(t).
+\]
+相乘后取正实立方根（$\eta(it)>0$），得到 $\eta(i/t)=\sqrt t\,\eta(it)$。两端的复变量形式在上半平面解析，$-i\tau$ 的实部为正，故由恒等定理得到第085条。
+
+第003条可由第027条和此模变换推出。令 $Q=e^{-2\pi}$，则
+\[
+ R(Q)^{-1}-1-R(Q)=\frac{\eta(i/5)}{\eta(5i)}=\sqrt5.
+\]
+这里直接代入 $\eta(\tau)=e^{\pi i\tau/12}(e^{2\pi i\tau};e^{2\pi i\tau})_\infty$，指数因子恰好抵消。由第021条 $R(Q)>0$，取二次方程的唯一正根，即得
+\[
+ R(Q)=\sqrt{\frac{5+\sqrt5}{2}}-\frac{1+\sqrt5}{2}.
+\]
+这一步依赖第027条的连分数恒等式，其推导见\proofref{28}。
+
+同样，在第027条将 $q$ 换成 $q^5$ 后乘以 $q$，并代入 $C(q^5)=q^{-1}R(q^5)$，立即得到第048条：
+\[
+ \frac{(q;q)_\infty}{(q^{25};q^{25})_\infty}
+ =C(q^5)^{-1}-q-q^2C(q^5).
+\]
+
+\proofsection{24}{五次根式连分数特殊值（第\formulalink{022}条）}
+令 $g=(1+\sqrt5)/2$、$x=R(e^{-2\pi/\sqrt5})$、$y=R(e^{-2\pi\sqrt5})$。由第026条及第085条的模变换，
+\[
+x^{-5}-11-x^5
+=\left(\frac{\eta(i/\sqrt5)}{\eta(i\sqrt5)}\right)^6
+=5^{3/2}.
+\]
+利用 $2g^5=11+5\sqrt5$、$1+g^{10}=5^{3/2}g^5$，求关于 $x^5$ 的二次方程的正根，得
+\[
+x^5=\sqrt{g^{10}+1}-g^5
+=5^{3/4}g^{5/2}-g^5.
+\]
+因此 $x=g(5^{3/4}g^{-5/2}-1)^{1/5}$，取正实五次根。引用罗杰斯—拉玛努金连分数互反定理（文献\hyperlink{ref:55}{[55]}式(1.6)），
+\[
+(g+x)(g+y)=g\sqrt5.
+\]
+解出 $y$ 并用 $g^{-1}=g-1$，即得第022条。此证明依赖第026条及互反定理，后者不由待证特殊值推出。历史出处为文献\hyperlink{ref:54}{[54]}第897页式(0.3)，即拉玛努金致哈代第二封信中的结果。
+
+\proofsection{39}{两种连分数的统一求值（第\formulalink{023}、\formulalink{029}条）}
+设 $0<q<1$，为避免与本书第024条的 $G(q)$ 混淆，定义
+\[
+ \mathcal G(a,b,\lambda;Q)=\sum_{n=0}^\infty
+ \frac{(-\lambda/a;Q)_n a^n Q^{n(n+1)/2}}
+ {(Q,-bQ;Q)_n}.
+\]
+引用一般连分数定理（文献\hyperlink{ref:66}{[66]}式(3.2a)--(3.2c)），其左端为比值
+\[\frac{\mathcal G(aQ,b,\lambda Q;Q)}{\mathcal G(a,b,\lambda;Q)}.\]
+第一种连分数的各层分母以1起始，交替分子为
+\[
+ aQ^k+\lambda Q^{2k-1},\qquad bQ^k+\lambda Q^{2k},\quad k\ge1.
+\]
+第二种形式的初始分母为 $1+aQ$，第 $k$ 层的分子和分母为
+\[
+ \lambda Q^k-abQ^{2k},\qquad 1+aQ^{k+1}+bQ^k.
+\]
+取 $Q=q^2, a=q^{-1},\lambda=1$，则该比值为 $T_b/S_b$，其中
+\[
+ S_b=\sum_{n\ge0}\frac{(-q;q^2)_n q^{n^2}}{(q^2,-bq^2;q^2)_n},\quad
+ T_b=\sum_{n\ge0}\frac{(-q;q^2)_n q^{n^2+2n}}{(q^2,-bq^2;q^2)_n}.
+\]
+当 $b=1$ 时，第一种形式的奇、偶层分子恰为 $q^{2k-1}+q^{4k-2}$ 和 $q^{2k}+q^{4k}$。应用 Slater 的两个级数—乘积恒等式（文献\hyperlink{ref:67}{[67]}第154页，推论6.2.7的证明），得到
+\begin{align*}
+ S_1&=\frac{(-q;q^2)_\infty(q^3;q^3)_\infty(q^3;q^6)_\infty}{(q^2;q^2)_\infty},\\
+ T_1&=\frac{(-q;q^2)_\infty(q,q^5,q^6;q^6)_\infty}{(q^2;q^2)_\infty}.
+\end{align*}
+将 $(q^3;q^3)_\infty$ 按奇、偶指标拆分，消去公因子，得
+\[
+ \frac{T_1}{S_1}=\frac{(q,q^5;q^6)_\infty}{(q^3;q^6)_\infty^2}.
+\]
+乘以 $q^{1/3}$ 即为第023条。
+
+当 $b=0$ 时，第二种形式的初始分母为 $1+q$，分子为 $q^{2k}$，分母为 $1+q^{2k+1}$。引用戈尔尼茨—戈登的两个解析分拆恒等式（文献\hyperlink{ref:67}{[67]}推论6.2.8，亦见文献\hyperlink{ref:69}{[69]}），得
+\[
+ S_0=\frac1{(q,q^4,q^7;q^8)_\infty},\qquad
+ T_0=\frac1{(q^3,q^4,q^5;q^8)_\infty}.
+\]
+相除即为第029条。上述级数在所取参数下绝对收敛且分母不为零；乘积各因子为正，因 $\sum q^k<\infty$ 而收敛至非零值。对于两个正连分数，尾部各层映射 $x\mapsto c/(d+x)$（$d\ge1,x\ge0$）的 Lipschitz 常数至多为 $c$，且 $c\to0$ 按几何速度衰减，故截断极限存在。这里引用一般连分数定理和级数—乘积恒等式，不将两条待证的连分数本身当作前提。
+
+\proofsection{53}{二次模方程的模曲线证明（第\formulalink{028}条）}
+令 $0<q<1$，并置
+\[A=(q,q^4;q^5)_\infty,\quad B=(q^2,q^3;q^5)_\infty,\]
+\[C=(q^2,q^8;q^{10})_\infty,\quad D=(q^4,q^6;q^{10})_\infty.\]
+第021、024、025条给出 $u=q^{1/5}A/B$、$v=q^{2/5}C/D$。四个乘积均为正，故第028条与下式等价：
+\begin{align*}
+ CB^3D^2-A^2BD^3
+ &=q(AC^3B^2+A^3C^2D).
+\end{align*}
+为将有限系数比较提升为全阶证明，令 $q=e^{2\pi i\tau}$，$r(\tau)=R(q)$（分数幂按指数定义）。引用 Duke 的一般结论：$r$ 是 $\Gamma(5)$ 的主模函数，在紧化模曲线 $X(5)$ 上恰有一个一阶极点（文献\hyperlink{ref:79}{[79]}第6节，预印本第15页）。该结论不依赖待证二次模方程。
+
+设 $\Gamma(N)$ 为模 $N$ 主同余子群，取 $M=\operatorname{diag}(2,1)$。对于 $\gamma\in\Gamma(10)$，有 $M\gamma M^{-1}\in\Gamma(5)$，故 $u=r(\tau)$、$v=r(2\tau)$ 均为 $X(10)$ 上的亚纯函数。模2约化给出 $[\Gamma(5):\Gamma(10)]=6$（由中国剩余定理及 $\mathrm{SL}_2(\mathbb F_2)$ 的阶为6）；共轭由 $z\mapsto2z$ 实现，保持双曲面积；因两子群均具有有限余面积，其指数等于基本域面积之比，故 $[\Gamma(5):M\Gamma(10)M^{-1}]=6$。对应两个模曲线映射的次数均为6（取射影群像不改变这两个指数）。于是 $u,v$ 各自的极点除子次数均为6。
+
+令 $F=v-u^2-uv^3-u^3v^2$。在任一点，各单项式中 $u,v$ 的指数均不超过3，且求和不会增大最大极点阶，故极点除子被 $3(u)_\infty+3(v)_\infty$ 控制，总次数不超过36。非零亚纯函数在紧黎曼曲面上的零点总次数等于极点总次数，故只需证明 $F$ 在无穷尖点的零点阶大于36。
+
+记 $N(q)=CB^3D^2-A^2BD^3-q(AC^3B^2+A^3C^2D)$。直接通分可知
+\[ F=q^{2/5}\frac{N(q)}{B^3D^3}. \]
+为检验 $N(q)$，把每个乘积截断至 $q^8$；只需乘入指数不超过8的因子。两侧从常数项到 $q^8$ 的系数向量均为
+\[ (0,2,-4,-4,8,2,12,-20,-24). \]
+该向量可按整数卷积逐项复算。因此 $N(q)=O(q^9)$。无穷尖点的局部参数为 $t=e^{2\pi i\tau/10}$，即 $q=t^{10}$，且 $B(0)=D(0)=1$，从而 $F=O(t^{94})$。因为 $94>36$，必有 $F\equiv0$。在 $0<q<1$ 时 $v+u^2>0$，移项相除即得第028条。这一证明以主模函数定理和紧曲面的除子次数定理为基础，而非以有限数值抽查替代恒等式。
+
+\proofsection{46}{十一阶罗杰斯—拉玛努金关系（第\formulalink{030}条）}
+设 $F(q)=(q;q)_\infty$。由第024、025、057条，
+\[F(q)G(q)=f(-q^2,-q^3),\qquad F(q)H(q)=f(-q,-q^4).\]
+以下采用文献\hyperlink{ref:39}{[39]}第8节的格点求和思路，给出所需特例的推导。对 $0<x<1$，取 $(m,p)=(3,5)$ 或 $(1,3)$，二者均满足 $m^2+11=4p$。定义
+\[
+ S_{m,p}=\sum_{k=1}^{p}\sum_{r,s\in\mathbb Z}(-1)^{r+s}
+ x^{p(r+m(2k-1)/(2p))^2+11p(s+(2k-1)/(2p))^2}.
+\]
+这些格点级数绝对收敛。令 $t=r-ms,\ u=ps+k-1$，这是从原指标到 $(t,u)\in\mathbb Z^2$ 的双射。因 $m$ 为奇数，符号等于 $(-1)^t$，指数等于
+\[4(u+1/2+mt/4)^2+11t^2/4.\]
+故 $S_{3,5}=S_{1,3}$：在 $m=3$ 的和中以 $t\mapsto-t$ 并作整数平移 $u\mapsto u+t$ 即与 $m=1$ 的和相同。原和内 $k$ 与 $p+1-k$ 两项相等（令 $r\mapsto-r-m,\ s\mapsto-s-1$）；中央项的 $s$ 求和因 $s\mapsto-s-1$ 而抵消。因此可以只取 $1\le k\le(p-1)/2$。
+
+取 $(m,p)=(3,5)$，将 $k=1,2$ 的平方指数分别展开，得到
+\begin{align*}
+ S_{3,5}/2={}&x f(-x^2,-x^8)f(-x^{44},-x^{66})\\
+ &-x^5f(-x^4,-x^6)f(-x^{22},-x^{88}).
+\end{align*}
+第二项用到了 $\sum_{r\in\mathbb Z}(-1)^r x^{5r^2+9r}=-x^{-4}f(-x^4,-x^6)$，它由指标平移 $r=j-1$ 得到。取 $(m,p)=(1,3)$，仅有 $k=1$，从而
+\[S_{1,3}/2=x f(-x^2,-x^4)f(-x^{22},-x^{44})=xF(x^2)F(x^{22}).\]
+令 $q=x^2$，利用两和相等，除以非零因子 $xF(q)F(q^{11})$，即得
+\[H(q)G(q^{11})-q^2G(q)H(q^{11})=1.\]
+
+\proofgroup{定积分与积分变换}
+\proofsection{5}{两类连分数积分与傅里叶变换（第\formulalink{031}、\formulalink{032}、\formulalink{039}、\formulalink{040}条）}
+对第031、032条的积分分别展开双曲函数的倒数，可得另两种精确表示：
+\begin{align*}
+ 4\int_0^\infty\frac{xe^{-\sqrt5x}}{\cosh x}\,\mathrm dx
+ &=8\sum_{k=0}^\infty\frac{(-1)^k}{(2k+1+\sqrt5)^2},\\
+ 2\int_0^\infty\frac{x^2e^{-\sqrt3x}}{\sinh x}\,\mathrm dx
+ &=8\sum_{k=0}^\infty\frac1{(2k+1+\sqrt3)^3}.
+\end{align*}
+逐项积分合法，因为各项积分的绝对值之和分别由 $\sum(k+1)^{-2}$ 与 $\sum(k+1)^{-3}$ 控制。上述两级数为计算积分提供了不同途径；积分与连分数的等同性由文献\hyperlink{ref:80}{[80]}的一般定理特化得到，见\proofref{54}。
+
+第040条可由贝塔积分直接推出。设 $a>0$、$t\in\mathbb R$，令 $y=e^{2x}$，于是
+\begin{align*}
+ \int_{-\infty}^{\infty}\frac{e^{2itx}}{\cosh^{2a}x}\,\mathrm dx
+ &=2^{2a-1}\int_0^\infty\frac{y^{a+it-1}}{(1+y)^{2a}}\,\mathrm dy\\
+ &=2^{2a-1}\frac{\Gamma(a+it)\Gamma(a-it)}{\Gamma(2a)}.
+\end{align*}
+被积函数的虚部为奇函数，实部为偶函数；取全轴积分的一半并用 Gamma 倍增公式，即得第040条。由于 $a>0$，原积分绝对收敛。
+
+进一步令 $f(u)=(2\cosh(u/2))^{-2a}$，采用傅里叶变换约定
+\[
+ \widehat f(t)=\int_{\mathbb R}f(u)e^{itu}\,\mathrm du.
+\]
+上式给出
+\[
+ \widehat f(t)=\frac{|\Gamma(a+it)|^2}{\Gamma(2a)}.
+\]
+函数 $f$ 指数衰减，且由 Stirling 公式知 $\widehat f$ 亦可积。故傅里叶反演合法，由 $\int_{\mathbb R}\widehat f(t)e^{-itu}\,\mathrm dt=2\pi f(u)$ 即得第039条。
+
+\proofsection{6}{倒 Gamma 函数积分（第\formulalink{041}、\formulalink{042}条）}
+先取实数 $a,b>1$，设 $F_{a,b}$ 为定义在实轴上的函数：
+\[
+ F_{a,b}(y)=\begin{cases}
+ (2\cos(y/2))^{a+b-2}e^{i(a-b)y/2},&|y|<\pi,\\
+ 0,&|y|\ge\pi.
+ \end{cases}
+\]
+采用傅里叶变换 $\widehat F(x)=\int_{\mathbb R}F(y)e^{ixy}\,\mathrm dy$。令 $y=2t$，利用三角贝塔积分（DLMF 5.12.5），得到
+\[
+ \widehat F_{a,b}(x)=\frac{2\pi\Gamma(a+b-1)}{\Gamma(a+x)\Gamma(b-x)}.
+\]
+函数 $F_{a,b}$ 连续且具有紧支集；当 $x\to+\infty$ 时，反射公式给出 $1/\Gamma(b-x)=\sin(\pi(b-x))\Gamma(1-b+x)/\pi$；Gamma 比值渐近式给出 $\Gamma(1-b+x)/\Gamma(a+x)=O(x^{1-a-b})$。负半轴交换 $a,b$ 即可。故 $\widehat F_{a,b}(x)=O(|x|^{1-a-b})$，变换亦绝对可积。由傅里叶反演在 $y=0$ 处的等式
+\[
+ F_{a,b}(0)=\frac{1}{2\pi}\int_{\mathbb R}\widehat F_{a,b}(x)\,\mathrm dx
+\]
+及 $F_{a,b}(0)=2^{a+b-2}$ 即得第041条。
+
+再取实数 $c,d>1$，记 $S=a+b+c+d$。由反演公式与 Fubini 定理（两个函数及变换均可积），有
+\[
+ \int_{\mathbb R}\widehat F_{a,b}(x)\widehat F_{c,d}(x)\,\mathrm dx
+ =2\pi\int_{-\pi}^{\pi} F_{a,b}(y)F_{c,d}(-y)\,\mathrm dy.
+\]
+左端乘积绝对可积（各变换均有界且可积）。\par 右端乘积为 $(2\cos(y/2))^{S-4}e^{i(a-b-c+d)y/2}$。再次应用三角贝塔积分，得
+\[
+ \int_{-\pi}^{\pi} F_{a,b}(y)F_{c,d}(-y)\,\mathrm dy
+ =\frac{2\pi\Gamma(S-3)}{\Gamma(a+d-1)\Gamma(b+c-1)}.
+\]
+代回并约去常数即得第042条。此处推导在正文所列实参数大于1的充分条件下成立；更一般的复参数条件见 DLMF 5.13.4。
+
+\proofsection{22}{拉玛努金主定理的 Mellin 证明（第\formulalink{038}条）}
+沿用附录一的充分条件：$0<\delta<1$，$\Phi$ 在 $\Re w\ge-\delta$ 的邻域解析，且 $|\Phi(v+iw)|\le Ce^{Pv+A|w|}$，其中 $A<\pi/2$。对 $0<c<\delta$、$x>0$，定义
+\[
+ f(x)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}
+ \Gamma(s)\Phi(-s)x^{-s}\,\mathrm ds.
+\]
+由固定竖条上的 Stirling 估计（DLMF 5.11.9 及其一致版本），被积函数在任一固定竖线上为 $O((1+|y|)^{c-1/2}e^{-(\pi/2-A)|y|})$，其中 $y=\Im s$。因此积分绝对收敛。任意两条位于 $0<\Re s<\delta$ 内的竖直积分线给出同一结果：连接它们的水平线积分随高度趋于无穷而消失，因为存在指数衰减 $e^{-(\pi/2-A)|\Im s|}$，乘以至多固定次数的幂。
+
+将积分线左移到 $\Re s=-N-1/2$（$N\ge0$）。所跨越的极点是 Gamma 函数在 $s=-n$（$0\le n\le N$）处的简单极点；其留数为 $(-1)^n\Phi(n)x^n/n!$。对固定 $N$，水平边同样由 Stirling 估计趋于零。利用 $|\Gamma(1/2+iy)|^2=\pi/\cosh(\pi y)$，再将递推公式的每个分母因子取模下界 $j+1/2$（$0\le j\le N$），得到
+\[
+ |\Gamma(-N-1/2+iy)|\le
+ \frac{\Gamma(1/2)}{\Gamma(N+3/2)}
+ \left(\frac{\pi}{\cosh(\pi y)}\right)^{1/2}.
+\]
+因而新积分线上的积分绝对值不超过
+\[
+ \frac{C_1(xe^P)^{N+1/2}}{\Gamma(N+3/2)},
+\]
+其中 $C_1$ 与 $N$ 无关（利用 $A<\pi/2$ 积分指数尾部）。该上界趋于零，所以
+\[
+ f(x)=\sum_{n=0}^{\infty}\frac{(-x)^n\Phi(n)}{n!}.
+\]
+增长条件也直接保证该级数对所有有限 $x$ 绝对收敛。特别地，$f(x)=O(1)$ 当 $x\to0^+$；将竖线移到任意 $d\in(c,\delta)$ 可得 $f(x)=O(x^{-d})$ 当 $x\to\infty$。于是 $u\mapsto e^{cu}f(e^u)$ 在实轴绝对可积。
+
+在定义积分中令 $x=e^u$，可见 $e^{cu}f(e^u)$ 是连续可积函数 $y\mapsto\Gamma(c+iy)\Phi(-c-iy)$ 的逆傅里叶积分（取逆变换核 $e^{-iyu}$，因子 $1/(2\pi)$）。两函数均可积，故傅里叶反演给出
+\[
+ \int_{-\infty}^{\infty}e^{(c+iy)u}f(e^u)\,\mathrm du
+ =\Gamma(c+iy)\Phi(-c-iy).
+\]
+令 $x=e^u$，即第038条，且在整个带 $0<\Re s<\delta$ 内成立。这证明的是本书所采用的充分条件下的版本，而非不加增长限制的任意形式级数。
+
+\proofsection{33}{由 $q$-二项式定理推出贝塔积分（第\formulalink{065}条）}
+取正文的参数范围 $0<q<1$、$0<\alpha<1$、$\beta>0$，令 $a=\alpha+\beta$，记
+\[
+ W_k=\frac{(q^a;q)_\infty}{(q;q)_\infty}
+ \frac{(q^{1-a};q)_k}{(q;q)_k}q^{ak}.
+\]
+有限乘积比值有界，故 $|W_k|\le Cq^{ak}$。在 $|t|<1$ 时，双重展开的绝对值总和至多为 $C/[(1-q^a)(1-|t|)]$，因而可展开几何级数并换序。由第071条得
+\begin{align*}
+ \sum_{k\ge0}\frac{W_k}{1+tq^k}
+ &=\sum_{n\ge0}(-t)^n\sum_{k\ge0}W_kq^{kn},\\
+ \sum_{k\ge0}W_kq^{kn}
+ &=\frac{(q^a;q)_\infty}{(q;q)_\infty}
+ \frac{(q^{n+1};q)_\infty}{(q^{a+n};q)_\infty}
+ =\frac{(q^a;q)_n}{(q;q)_n}.
+\end{align*}
+再次使用第071条，便得到部分分式展开
+\[
+ \frac{(-tq^a;q)_\infty}{(-t;q)_\infty}
+ =\sum_{k\ge0}\frac{W_k}{1+tq^k}.
+\]
+右端在 $\Re t>0$ 上正常收敛，因为 $|1+tq^k|\ge1$；左端的乘积在该半平面的紧集上一致收敛，且分母无零点，故亦解析。两端已在 $|t|<1$ 与该半平面的交集相等，由恒等定理推广至全部正实数 $t$。
+
+乘以 $t^{\alpha-1}$ 并积分。欧拉贝塔积分给出
+\[
+ \int_0^\infty\frac{t^{\alpha-1}}{1+tq^k}\,\mathrm dt
+ =q^{-k\alpha}\Gamma(\alpha)\Gamma(1-\alpha).
+\]
+由于 $a-\alpha=\beta>0$，积分绝对值之和由常数倍 $\sum_{k\ge0}q^{k\beta}$ 控制，逐项积分合法。于是原积分等于
+\[
+ \Gamma(\alpha)\Gamma(1-\alpha)
+ \frac{(q^a;q)_\infty(q^{1-\alpha};q)_\infty}
+ {(q;q)_\infty(q^\beta;q)_\infty}.
+\]
+最后代入 $\Gamma_q(x)=(1-q)^{1-x}(q;q)_\infty/(q^x;q)_\infty$，即得正文右端。这里从第071条出发，并未使用第065或066条作为前提。标准文献为[10]式17.13.3。
+
+\proofsection{40}{有理参数积分的有限三角和（第\formulalink{033}、\formulalink{034}条）}
+记
+\[
+ I(r)=\int_0^\infty\frac{\cos(\pi r x)}{e^{2\pi\sqrt{x}}-1}\,\mathrm dx.
+\]
+引用拉玛努金1915年论文第6节的一般有限求值定理（文献\hyperlink{ref:68}{[68]}）。当 $a,b$ 为互素正奇数时，
+\begin{align*}
+ I(a/b)={}&\frac14\sum_{j=1}^{b}(b-2j)\cos(\pi aj^2/b)\\
+ &-\frac{b}{4a}\sqrt{b/a}\sum_{j=1}^{a}(a-2j)
+ \sin(\pi/4+\pi bj^2/a).
+\end{align*}
+取 $a=b=1$，两个和分别只有一项，因而
+\[
+ I(1)=\frac14-\frac{\sqrt2}{8}=\frac{2-\sqrt2}{8}.
+\]
+若 $a,b$ 奇偶相异，一般定理改为
+\begin{align*}
+ I(a/b)={}&\frac{\Sigma}{4\pi a\sqrt a}
+ -\frac12\sum_{j=1}^{b}j(1-j/b)\cos(\pi aj^2/b)\\
+ &+\frac b{2a}\sqrt{b/a}\sum_{j=1}^{a}j(1-j/a)
+ \sin(\pi/4+\pi bj^2/a),\\
+ \Sigma={}&\sqrt b\sum_{j=1}^{a}\cos(\pi/4+\pi bj^2/a).
+\end{align*}
+取 $a=2,b=5$，两余弦值相反，故 $\Sigma=0$。第一有限和的非零权重依次为 $4/5,6/5,6/5,4/5$，相应余弦均为 $\cos(2\pi/5)=(\sqrt5-1)/4$，故该和等于 $\sqrt5-1$。第二有限和只有 $j=1$ 有贡献，等于 $\sqrt2/4$。代回得到
+\[
+ I(2/5)=\frac{1-\sqrt5}{2}+\frac{5\sqrt5}{16}
+ =\frac{8-3\sqrt5}{16}.
+\]
+两积分在零点附近为 $O(x^{-1/2})$，无穷远处为 $O(e^{-2\pi\sqrt x})$，所以均为通常绝对收敛积分。本节证明是一般有理参数定理的特化，非该一般定理的重新证明。
+
+\proofsection{41}{振荡积分的复路径证明（第\formulalink{035}、\formulalink{036}条）}
+对实数 $t>0$，令
+\[
+ f_t(z)=\frac{e^{i\pi z^2+2\pi itz}}{\sinh(\pi z)},\qquad
+ J(t)=\operatorname{PV}\int_{\mathbb R}f_t(x)\,\mathrm dx.
+\]
+分子在零点等于1，所以 $f_t$ 在零点的留数为 $1/\pi$。由于分母为奇函数，实轴上的对称主值满足
+\[
+ J(t)=2i\int_0^\infty\frac{e^{i\pi x^2}\sin(2\pi tx)}{\sinh(\pi x)}\,\mathrm dx.
+\]
+右端零点处的奇性可去，尾部指数衰减，故积分绝对收敛。设 $J_\pm$ 为沿 $\mathbb R\pm i/2$ 自左向右的积分。在带状区域 $|\Im z|\le1/2$ 内只有零点一极点。绕过极点的半圆积分及 Cauchy 定理给出
+\[
+ J_-=J+i,\qquad J_+=J-i.
+\]
+为说明路径移动的合法性，在 $z=\pm R+iy$ 上，分母模至少为 $\sinh(\pi R)$，指数项的模为 $e^{-2\pi(\pm R)y-2\pi ty}$。对 $R\ge1$，利用 $1/\sinh(\pi R)\le3e^{-\pi R}$，每条竖边积分的绝对值至多为 $3e^{\pi t}(1-e^{-2\pi R})/(2\pi R)$。在水平线上，利用 $\sinh(\pi(x\pm i/2))=\pm i\cosh(\pi x)$，振幅是常数乘以 $e^{\mp\pi x}/\cosh(\pi x)$；在不衰减的一端趋于常数，余项为 $O(e^{-2\pi|x|})$。对纯振荡部分配方后分部积分，Fresnel 尾积分为 $O(1/R)$，故水平积分存在。这样可取矩形极限而不把条件收敛的积分当作绝对收敛积分。
+
+直接计算得 $f_t(z+i)=e^{-2\pi z-2\pi t}f_t(z)$。于是，在下边界上积分并作差，
+\begin{align*}
+ J_- -e^{2\pi t}J_+
+ &=2\int_{\mathbb R-i/2} e^{i\pi z^2+2\pi itz-\pi z}\,\mathrm dz\\
+ &=2e^{\pi t+i\pi/4}\int_{\mathbb R}e^{i\pi x^2+2\pi itx}\,\mathrm dx\\
+ &=2i e^{\pi t-i\pi t^2}.
+\end{align*}
+最后一步先配方 $x^2+2tx=(x+t)^2-t^2$，再由 Fresnel 积分的标准值（DLMF 7.2.7--9）得到 $\int_{\mathbb R}e^{i\pi x^2}\,\mathrm dx=e^{i\pi/4}$；两端尾积分各自收敛，故实平移不改变积分。代入 $J_\pm$ 并解出 $J/(2i)$，得到统一复值恒等式
+\[
+ \int_0^\infty\frac{\sin(2\pi tx)e^{i\pi x^2}}{\sinh(\pi x)}\,\mathrm dx
+ =\frac{\cosh(\pi t)-e^{-i\pi t^2}}{2\sinh(\pi t)}.
+\]
+分别取实部和虚部即得第035、036条。原始出处为文献\hyperlink{ref:68}{[68]}第4节式(33)、(34)；此处采用复路径证明，不依赖论文中的特殊求值结论。
+
+\proofsection{51}{两条积分连分数的收敛（第\formulalink{031}、\formulalink{032}条）}
+写 $K=\mathop{\mathrm K}_{j\ge1}a_j/b_j$。令 $c_0=1$，$c_j=(c_{j-1}a_j)^{-1}$，作等价变换后，各层分子成为1，分母成为 $d_j=c_jb_j$。若 $a_{2k-1}=a_{2k}=k^r$，则 $c_{2k}=1,c_{2k-1}=k^{-r}$，两例均有 $d_j>0,d_{2k}\ge1$。
+
+令 $A_j/B_j$ 为变换后第 $j$ 个收敛分数，取 $B_0=1,B_{-1}=0$。递推 $B_j=d_jB_{j-1}+B_{j-2}$ 给出 $B_{2k-1}\ge d_1$，并有 $B_{2k}\ge B_{2k-2}+d_1$。相邻收敛分数差的绝对值为 $(B_jB_{j-1})^{-1}$；奇偶子列分别单调，互相夹逼，差趋零，故 $K$ 收敛。外层 $1/(1+K)$ 也收敛。有限奇偶截断提供严格的有理数夹逼区间。具体地，$B_{2k}\ge1+kd_1$、$B_{2k-1}\ge d_1$，故相邻截断区间的宽度不超过
+\[\frac{1}{d_1(1+kd_1)}.\]
+外层映射 $x\mapsto1/(1+x)$ 在 $x\ge0$ 上的 Lipschitz 常数为1，因此该上界也适用于原积分连分数的夹逼宽度。两例均有 $d_1=1$。
+
+积分端在零附近有界，且无穷远具有指数衰减。以上论证独立建立了两端的存在性及连分数截断的误差控制。两端等同性由文献\hyperlink{ref:80}{[80]}的一般定理特化得到（见\proofref{54}），并不由截断一致性直接推出。
+
+\proofsection{54}{积分连分数的求值与误差界（第\formulalink{031}、\formulalink{032}条）}
+令 $a=(1+\sqrt5)/2$、$b=(1+\sqrt3)/2$。由几何级数展开，在 $x>0$ 有
+\[\frac1{\cosh x}=2\sum_{j\ge0}(-1)^je^{-(2j+1)x},\]
+\[\frac1{\sinh x}=2\sum_{j\ge0}e^{-(2j+1)x}.\]
+乘以各自的积分权重后，逐项绝对积分之和分别为 $8\sum_{j\ge0}(2j+1+\sqrt5)^{-2}$ 和 $8\sum_{j\ge0}(2j+1+\sqrt3)^{-3}$，均有限。因此可由绝对可积性交换积分与求和。
+\begin{align*}
+ I_1&=4\int_0^\infty\frac{xe^{-\sqrt5x}}{\cosh x}\,\mathrm dx
+ =2\sum_{j\ge0}\frac{(-1)^j}{(j+a)^2},\\
+ I_2&=2\int_0^\infty\frac{x^2e^{-\sqrt3x}}{\sinh x}\,\mathrm dx
+ =\sum_{j\ge0}\frac1{(j+b)^3}.
+\end{align*}
+记 Hurwitz Zeta 函数为 $\zeta(s,c)=\sum_{j\ge0}(j+c)^{-s}$（实数 $s>1,c>0$），则
+\[I_1=\tfrac12\bigl[\zeta(2,a/2)-\zeta(2,(a+1)/2)\bigr],\]
+\[I_2=\zeta(3,b).\]
+若前 $N$ 项之和分别记为 $S_N,T_N$，交错级数判别法和积分比较给出
+\[|I_1-S_N|\le\frac{2}{(N+a)^2},\]
+\[\frac1{2(N+b)^2}\le I_2-T_N\le\frac1{2(N+b-1)^2}\qquad(N\ge1).\]
+这些表示与连分数截断相互独立，可用于验证积分端的误差界。\proofref{51}已证明连分数的收敛性。
+
+\medskip\noindent\textbf{积分与连分数的等同性。} Perron 在文献\hyperlink{ref:80}{[80]}第22页式(1.2)、(1.4)给出两条一般积分连分数，并用 Bauer--Muir 变换严格推导（第一式的证明见第8节，第二式见该文后续推导）。为避免混淆外层分母，记 $\mathcal C(L;a_k,b_k,c_k,d_k)$ 为
+\[\cfrac{1}{L+\cfrac{a_1}{b_1+\cfrac{c_1}{d_1+\cfrac{a_2}{b_2+\ddots}}}}.\]
+对实数 $x>1$，记 $L=x^2-1$。上述定理在本书记号下为
+\begin{align*}
+\int_0^\infty\frac{te^{-xt}}{\cosh t}\,\mathrm dt
+ &=\mathcal C(L;4k^2,1,4k^2,L),\\
+\int_0^\infty\frac{t^2e^{-xt}}{\sinh t}\,\mathrm dt
+ &=\mathcal C(L;2k^3,1,2k^3,(2k+1)L).
+\end{align*}
+对有限连分数，若将第 $j$ 层分母乘以非零数 $s_j$，同时将相应分子乘以 $s_{j-1}s_j$，则所得分数为原分数的 $1/s_0$ 倍（外层分子保持1）；这由逐层通分即得。取 $s_{2k}=L^{-1}$（包括 $s_0$）、$s_{2k-1}=1$。于是一般积分乘以 $L$ 后，外层分母变成1，所有内层分子分别变成 $4k^2/L$、$2k^3/L$，偶数层分母分别变成1、$2k+1$。等价变换对每个截断成立，收敛后亦成立。
+
+第一式取 $x=\sqrt5$，即 $L=4$，直接得到第031条。第二式取 $x=\sqrt3$，即 $L=2$，直接得到第032条。两个参数均在一般定理的适用范围内。由此将积分端与连分数端严格联系起来；本节引用 Perron 的一般定理，不复述其 Bauer--Muir 变换的全部推导。
+
+历史上，Preece 的1931年论文给出一般表达式。Perron 指出，将积分核形式展开后逐项积分所产生的发散级数并不足以构成严格证明（文献\hyperlink{ref:80}{[80]}第22页），故这里以 Perron 的严格论证为依据。
+
+\proofgroup{整数分拆与模形式判别}
+\proofsection{7}{分拆同余与秩生成函数（第\formulalink{043}、\formulalink{044}、\formulalink{045}、\formulalink{051}、\formulalink{052}条）}
+记 $F(q)=(q;q)_\infty$，则 $F(q)^{-1}=\sum_{n\ge0}p(n)q^n$。在整数系数形式幂级数环中，$F(q)$ 的常数项为1，故任意整数次幂仍有整数系数。第043条右端含因子5，第044条右端的两项分别含因子7、49；比较系数即证明第045条中的模5、7同余。此处不以相同方法论证模11同余；模11的代数推导见\proofref{29}。
+
+还可由雅可比恒等式独立证明模5同余。利用 $(1-q^m)^5\equiv1-q^{5m}\pmod5$，逐项相乘有
+\[
+\frac1{F(q)}\equiv \frac{F(q)^4}{F(q^5)}\pmod5.
+\]
+欧拉五边形数恒等式给出 $F(q)=\sum_{k\in\mathbb Z}(-1)^kq^{k(3k-1)/2}$；第049条给出 $F(q)^3$。其乘积中指数为 $v=k(3k-1)/2+j(j+1)/2$。若 $v\equiv4\pmod5$，则
+\[
+24v+4=(6k-1)^2+3(2j+1)^2\equiv0\pmod5.
+\]
+模5的平方剩余为 $0,1,4$，上式迫使 $6k-1\equiv2j+1\equiv0\pmod5$。因此相应项的系数 $(-1)^{j+k}(2j+1)$ 被5整除。再乘以仅含 $q^5$ 的幂的 $F(q^5)^{-1}$，即得 $p(5n+4)\equiv0\pmod5$。
+
+对任意非空整数分拆，取其费雷尔图左上角最大正方形，设边长为 $d$。正方形右侧的图形共轭后、下方的图形本身，均为部件大小不超过 $d$ 的分拆，二者可独立选择。若其部件个数分别为 $u,v$，原分拆的最大部件为 $d+u$，部件个数为 $d+v$，秩即 $u-v$。于是以 $z$ 标记秩，得到
+\[
+\sum_{n\ge0}\sum_{m\in\mathbb Z}N(m,n)z^m q^n
+=\sum_{d\ge0}\frac{q^{d^2}}{(zq;q)_d(z^{-1}q;q)_d}.
+\]
+这是形式幂级数恒等式（各次系数为 Laurent 多项式）。取 $z=-1$ 得第051条，取 $z=1$ 得第052条；在 $|q|<1$ 时两式亦绝对收敛。
+
+\proofsection{29}{模11分拆同余的代数证明（第\formulalink{045}条）}
+以下采用 Hirschhorn 的剩余类消元方法（文献\hyperlink{ref:59}{[59]}），并给出可直接复核的有限多项式证书。所有等式在 $\mathbb F_{11}[[q]]$ 中理解。由欧拉展开，$F(q)$ 仅含指数模11属于 $\{0,1,2,4,5,7\}$ 的项；由第049条，$F(q)^3$ 仅含剩余类 $\{0,1,3,6,10\}$，因为其余的三角数剩余类4对应 $2n+1\equiv0\pmod{11}$。
+
+将 $F(q)^3$ 的五部分依序记为 $a,b,c,d,e$，权分别为 $0,1,3,6,10$。设 $J=a+b+c+d+e$。用 $[P]_r$ 表示多项式 $P$ 中权模11等于 $r$ 的单项式之和。由 $F(q)^{11}\equiv F(q^{11})$ 可知
+\[
+ J^4=F(q)^{12}=F(q^{11})F(q).
+\]
+因此代入这五个级数后，$P_r=[J^4]_r=0$ 对 $r=3,6,8,9,10$ 成立。纯代数恒等式如下：
+\[
+ [J^7]_6=\sum_{r\in\{3,6,8,9,10\}}A_rP_r,
+\]
+其中系数多项式（模11）为
+\begin{align*}
+ A_3&=4a^2c-b^3-bce, & A_6&=-a^3-abe+4d^2e,\\
+ A_8&=-acd+4ae^2-c^3, & A_9&=4b^2d-cde-e^3,\\
+ A_{10}&=-abd+4bc^2-d^3.
+\end{align*}
+验证方法：将 $J^4,J^7$ 按多项式定理展开，保留指定权的项，并比较两侧每个七次单项式的系数模11。此证书是有限的多项式恒等式，而不是对分拆数的有限抽样。具体而言，对五元非负整数向量 $\boldsymbol{v}$、$\sum v_i=d$，展开 $J^d$ 的系数为 $d!/\prod_i v_i!$，仅在 $\boldsymbol{v}\cdot(0,1,3,6,10)\equiv r\pmod{11}$ 时保留。比较 $d=7$ 的全部 $\binom{11}{4}=330$ 个系数（含零项），即可直接检验证书，无须重新求解消元方程。
+
+代入上述五个级数，得到 $[J^7]_6=0$。另一方面
+\[
+ F(q)^{-1}=\frac{F(q)^{21}}{F(q)^{22}}\equiv\frac{J^7}{F(q^{11})^2}.
+\]
+分母的逆只含指数为11倍数的项，故 $F(q)^{-1}$ 中指数模11为6的系数全部为零，即 $p(11n+6)\equiv0\pmod{11}$。模5的独立论证见\proofref{7}。模7也可独立证明：在 $\mathbb F_7[[q]]$ 中，$F(q)^3$ 由第049条仅含指数剩余类 $0,1,3$（三角数剩余类6对应系数 $2n+1$ 被7整除）。其平方的指数剩余类不含5。由 $F(q)^{-1}\equiv F(q)^6/F(q^7)$，即得 $p(7n+5)\equiv0\pmod7$。因此第045条的三类同余均已获得不依赖第043、044条的证明。
+
+模11同余还有一条独立的二元 Theta 级数推导。依文献\hyperlink{ref:83}{[83]}第1页，置 $X=e^{2\pi i\tau/24}$，使用下列带多项式权的 Theta 恒等式：
+\[
+ \eta(\tau)^{10}=\sum_{\substack{a\equiv2\pmod6\\b\equiv1\pmod6}}
+ \frac{ab(a^2-b^2)}6X^{2a^2+2b^2}.
+\]
+若指数被11整除，由 $-1$ 不是模11的平方剩余可知 $11\mid a,b$，故对应权系数被11整除（6在模11下可逆）。所有系数均为整数，因为 $a$ 为偶数，且 $a^2-b^2$ 被3整除。于是 $\eta(\tau)^{10}$ 的指数为11倍数的系数均为零模11。在形式 Laurent 级数环中，由 Frobenius 同余得 $\eta(\tau)^{11}\equiv\eta(11\tau)$；后者的倒数仅含11的倍数次幂。因此 $\eta(\tau)^{-1}=\sum_{n\ge0}p(n)X^{24n-1}$ 中指数被11整除的系数为零模11。因 $24n-1\equiv0\pmod{11}$ 等价于 $n\equiv6\pmod{11}$，即得模11同余。此替代证明引用一般 Theta 恒等式，不以待证同余为前提。
+
+\proofsection{37}{模形式的有限系数判别（第\formulalink{044}、\formulalink{056}、\formulalink{060}、\formulalink{064}条）}
+本节使用三个经典定理：正定偶整格的 Theta 级数定理、戴德金 $\eta$ 商的模性与尖点阶判据，以及模形式的消失阶上界（文献[62--64]）。它们均独立于本节待证公式。若 $F\in M_k(\Gamma_0(N),\chi)$ 非零，则
+\[
+ \operatorname{ord}_{\infty}F\le
+ \frac{k}{12}N\prod_{p\mid N}(1+1/p).
+\]
+对有限阶特征标可先取适当次幂消去特征标，再应用消失阶公式。因此，当差式的常数项至上述上界的整数部分全部为零时，差式恒等于零。这不是有限样本的经验外推。
+
+\textbf{七分拆生成函数（第044条）。}
+在本节第一部分令 $Q=e^{2\pi i\tau}$，$f_d=(Q^d;Q^d)_\infty$。取
+\[
+ F=\frac{\eta(7\tau)^7}{\eta(\tau)}=Q^2\frac{f_7^7}{f_1},
+ \qquad G=\eta(\tau)^3\eta(7\tau)^3=Qf_1^3f_7^3.
+\]
+两者的权均为3，层数为7，特征标均为 $\chi(d)=\left(\frac{-7}{d}\right)$（Kronecker 符号）。例如 $F$ 的两个 $\eta$ 商同余和为 $48,0$，$G$ 的为 $24,24$，均被24整除。由尖点阶公式，$F$ 在 $0,\infty$ 的阶分别为 $0,2$，$G$ 分别为 $1,1$，所以两者在全部尖点全纯。
+
+定义 $U_7(\sum a_nQ^n)=\sum a_{7n}Q^n$。因 $7$ 整除层数，$U_7$ 保持该模形式空间（此处亦可视作特征标在7处为零的 Hecke 算子）。由欧拉分拆生成函数，抽取 $F$ 中指数为7倍数的项，得到
+\[
+ U_7F=Q f_1^7\sum_{n\ge0}p(7n+5)Q^n.
+\]
+这里原式的 $f_7^7$ 经抽取变为 $f_1^7$，而 $Q^2/f_1$ 的指数条件为 $n+2\equiv0\pmod7$。现比较 $U_7F$ 与 $7G+49F$。两者均属于上述空间，且 $[\mathrm{SL}_2(\mathbb Z):\Gamma_0(7)]=8$，故只需比较到 $Q^2$。由 $p(5)=7,p(12)=77$ 得
+\[
+ U_7F=7Q+28Q^2+O(Q^3),\qquad
+ 7G+49F=7Q+28Q^2+O(Q^3).
+\]
+于是 $U_7F=7G+49F$。除以 $Q f_1^7$，即得第044条。该证明没有使用模7分拆同余作前提。
+
+\textbf{七次与五次模方程（第056、060条）。}
+以下令 $t=e^{2\pi i\tau}$，$q=t^4$，并记 $T_d(t)=\sum_{n\in\mathbb Z}t^{dn^2}$。对 $r=5,7$，设
+\[
+\begin{aligned}
+ A&=\theta_2(0,q)\theta_2(0,q^r),\\
+ B&=\theta_4(0,q)\theta_4(0,q^r),\\
+ C&=\theta_3(0,q)\theta_3(0,q^r).
+\end{aligned}
+\]
+由整数奇偶拆分，有
+\[
+\begin{aligned}
+ \theta_2(0,q)&=T_1-T_4,\\
+ \theta_4(0,q)&=2T_{16}-T_4,\\
+ \theta_3(0,q)&=T_4.
+\end{aligned}
+\]
+将每个 $T_d$ 的下标乘以 $r$ 即得对应的 $q^r$ 公式。所以 $A,B,C$ 都是 $T_iT_{rj}$（$i,j\in\{1,4,16\}$）的线性组合。二元二次型 $ix^2+rjy^2$ 的 Gram 矩阵为 $\operatorname{diag}(2i,2rj)$；其逆矩阵为 $\operatorname{diag}(1/(2i),1/(2rj))$；使逆矩阵乘以层数后成为偶整矩阵的最小正整数为 $\operatorname{lcm}(4i,4rj)$，整除 $64r$。行列式为 $4rij$。由于 $i,j$ 为平方数，Theta 级数定理给出共同的权1、层数 $64r$ 与特征标 $\chi_{-r}=\left(\frac{-r}{\cdot}\right)$。这一步同时保证各尖点全纯，而不仅是无穷远处的收敛。
+
+取 $r=7$，构造权2、平凡特征标的差式
+\[
+ F_7=(C-A-B)^2-4AB\in M_2(\Gamma_0(448)).
+\]
+群指数为 $448(1+1/2)(1+1/7)=768$，故只需验证 $[t^n]F_7=0$，$0\le n\le128$。取 $r=5$，构造权6、平凡特征标的差式
+\[
+ F_5=(C^2-A^2-B^2)^3-32A^2B^2C^2
+ \in M_6(\Gamma_0(320)).
+\]
+群指数为 $320(1+1/2)(1+1/5)=576$，故需验证到 $t^{288}$。这两项有限计算完全在整数环内进行。为便于复算，定义截断数组
+\[
+ v_d(n)=\begin{cases}1&n=0,\\2&n/d\text{ 是正整数的平方},\\0&\text{其他情形},\end{cases}
+\]
+所有乘法均用截断卷积 $(u*v)(n)=\sum_{j=0}^n u(j)v(n-j)$。先按上面的三个 Theta 拆分式形成 $A,B,C$，再按 $F_7,F_5$ 的多项式表达依次卷积。所得证书为
+\[
+\begin{array}{c|c|c}
+\text{差式}&\text{检验次数范围}&\text{非零系数数目}\\\hline
+F_7&0,\ldots,128&0\\
+F_5&0,\ldots,288&0
+\end{array}
+\]
+由消失阶上界，两差式均恒等于零。配套整数卷积程序可逐项重现上述证书，无须使用浮点数。
+
+最后回到实参数 $0<q<1$。各 Theta 常数均正（$\theta_4$ 可由三重积看出）。对 $r=7$，$C-A-B$ 在 $q\to0^+$ 时为 $4q+O(q^2)$，并且其平方恒等于 $4AB>0$，而该连续函数在连通区间内不可能变号，所以始终取正号。得到 $\sqrt A+\sqrt B=\sqrt C$。用 $\alpha=(\theta_2(0,q)/\theta_3(0,q))^4$，及 雅可比四次关系 $1-\alpha=(\theta_4(0,q)/\theta_3(0,q))^4$，并对 $\beta$ 作同样代换，即得第056条。
+
+对 $r=5$，由 $F_5=0$ 取唯一实立方根得
+\[
+ C^2-A^2-B^2=\sqrt[3]{32A^2B^2C^2}.
+\]
+除以 $C^2$ 并用上述 $\alpha,\beta$ 的定义，得到第060条。平方与立方过程中可能出现的符号问题因此得到明确解决。
+
+\textbf{立方 Theta 恒等式（第064条）。}
+仍令 $Q=e^{2\pi i\tau}$。二元二次型 $m^2+mn+n^2$ 的 Gram 矩阵为 $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$，行列式及层数均为3。因此 $a(Q)\in M_1(\Gamma_0(3),\chi_{-3})$。按第七章导读中已有的乘积定义，
+\[
+ b(Q)^3=\frac{\eta(\tau)^9}{\eta(3\tau)^3},\qquad
+ c(Q)^3=27\frac{\eta(3\tau)^9}{\eta(\tau)^3}.
+\]
+两者的权为3，特征标为 $\chi_{-3}$。两个 $\eta$ 商的同余和分别为 $(0,24)$ 与 $(24,0)$，尖点阶分别为 $(1,0)$ 与 $(0,1)$（按 $0,\infty$ 排列），故均全纯。于是 $a^3-b^3-c^3\in M_3(\Gamma_0(3),\chi_{-3})$。群指数为4，系数上界为1。由二次型取值1的六个整数解和乘积展开，得
+\[
+ a^3=1+18Q+O(Q^2),\quad b^3=1-9Q+O(Q^2),
+ \quad c^3=27Q+O(Q^2).
+\]
+差式的常数项与一次项均为零，从而恒等于零。这里采用书中 $b,c$ 的乘积定义，不需要另行假定其二元格点级数表示。
+
+\proofsection{47}{素数平方分拆同余（第\formulalink{047}条）}
+以下的幂级数同余均指逐系数同余。由二项式定理，$F(q)^\ell\equiv F(q^\ell)\pmod\ell$（$\ell$ 为素数）。第043条给出
+\[\sum_{m\ge0}\frac{p(5m+4)}5q^m=\frac{F(q^5)^5}{F(q)^6}\equiv F(q^5)^3 F(q)^4\pmod5.\]
+按第049条与欧拉五边形数定理展开 $F(q)^4=F(q)^3F(q)$。三角数指数模5仅取 $0,1,3$，五边形数指数仅取 $0,1,2$；若和为4模5，只可能为 $3+1$。而 $r(r+1)/2\equiv3\pmod5$ 时 $r\equiv2\pmod5$，其系数 $(-1)^r(2r+1)$ 被5整除。因此 $q^{5n+4}$ 的系数被5整除，推出 $p(25n+24)\equiv0\pmod{25}$。
+
+第044条除以7，继而模7约化，得到
+\[\sum_{m\ge0}\frac{p(7m+5)}7q^m\equiv F(q^7)^2F(q)^3\pmod7.\]
+三角数模7只取 $0,1,3,6$，故右侧 $q^{7n+2}$ 系数为零，推出 $p(49n+19)\equiv0\pmod{49}$。此论证不把 $19$ 误认为 $24$ 模49的逆元。
+
+最后引用 Atkin 于1967年证明的模11素数幂分拆同余定理（文献\hyperlink{ref:84}{[84]}，另见文献\hyperlink{ref:47}{[47]}引言）：若 $24N\equiv1\pmod{11^a}$，则 $p(N)\equiv0\pmod{11^a}$。取 $a=2$，由于 $24\cdot116-1=23\cdot121$，得到 $p(121n+116)\equiv0\pmod{121}$。第三式系一般定理的特例，非该深层定理的独立证明。
+
+\proofsection{8}{拉德马赫级数的绝对收敛（第\formulalink{050}条）}
+固定正整数 $n$，令 $t=n-1/24>0$，$K=\pi\sqrt{2/3}$。第050条中的求导因子可以改写为
+\[
+\frac{d}{dt}\frac{\sinh(K\sqrt t/k)}{\sqrt t}
+=\frac{z\cosh z-\sinh z}{2t^{3/2}},\qquad z=\frac{K\sqrt t}{k}.
+\]
+当 $k\to\infty$ 时，$z\cosh z-\sinh z=z^3/3+O(z^5)$，故该因子为 $O_n(k^{-3})$。由于戴德金和为实数，$A_k(n)$ 的每个求和项模长为1，因而 $|A_k(n)|\le k$。第050条的一般项遂为 $O_n(k^{-3/2})$，级数绝对收敛。还可给出有限截断的统一误差：记 $S_L(n)$ 为第050条前 $L\ge1$ 项之和，利用 $z\cosh z-\sinh z=\int_0^z v\sinh v\,dv\le z^3e^z/3$及积分比较，得到
+\[
+ |p(n)-S_L(n)|\le\frac{K^3}{3\pi\sqrt{2L}}\exp\!\left(\frac{K\sqrt t}{L+1}\right).
+\]
+此界较粗，但不要求 $n$ 或 $L$ 足够大。这里使用精确求值，另由\proofref{55}推出；仅凭收敛估计不能证明等式。
+
+\proofsection{52}{拉德马赫公式的 Bessel 形式（第\formulalink{050}条）}
+设 $X=n-1/24>0$，$z_k=\pi\sqrt{2X/3}/k$。直接求导得到
+\[\frac{d}{dX}\frac{\sinh z_k}{\sqrt X}=\frac{z_k\cosh z_k-\sinh z_k}{2X^{3/2}}.\]
+利用半整数阶修正 Bessel 函数恒等式
+\[I_{3/2}(z)=\sqrt{\frac{2}{\pi z}}\left(\cosh z-\frac{\sinh z}{z}\right),\]
+第050条等价于
+\[p(n)=\frac{2\pi}{(24n-1)^{3/4}}\sum_{k\ge1}\frac{A_k(n)}{k}I_{3/2}(z_k).\]
+由 $I_{3/2}(z)=O(z^{3/2})$（$z\to0^+$）及 $|A_k(n)|\le k$，再次得到绝对收敛。本节建立两种表达的等价和收敛性；精确求值另由\proofref{55}推导。
+
+\proofsection{55}{从庞加莱级数推出拉德马赫公式（第\formulalink{050}条）}
+本节采用文献\hyperlink{ref:76}{[76]}的一般庞加莱级数傅里叶展开引理（引理2），不以拉德马赫公式为前提。记 $Q=e^{2\pi i\tau}$，$\tau$ 在上半平面，$\eta$ 为戴德金函数，$v_\eta$ 为其乘子。设整数 $n\ge1$，$m=1/24-n<0$，$\kappa=5/2$。则 $\kappa-12m=2+12n$ 为偶整数。相应的庞加莱级数
+\[P_{\kappa,m}=\sum_{M\in\Gamma_\infty\backslash\Gamma}\bigl(Q^m\bigr)|_{\kappa,v_\eta^{24m}}M\]
+在上半平面局部一致绝对收敛，其中 $\Gamma=\mathrm{SL}_2(\mathbb Z)$，$\Gamma_\infty$ 为无穷尖点的稳定子，斜线算子为
+\[(f|_{\kappa,v}M)(\tau)=v(M)^{-1}(c\tau+d)^{-\kappa}f(M\tau).\]
+这里 $M=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$，幂采用标准主支。引理2(ii)给出其展开
+\[P_{\kappa,m}=Q^m+\sum_{\substack{\ell\in m+\mathbb Z\\\ell>0}}c_\ell Q^\ell,\]
+\begin{align*}
+ c_\ell={}&2\pi i^{-\kappa}\left(\frac{\ell}{|m|}\right)^{(\kappa-1)/2}\\
+ &\times\sum_{k\ge1}\frac{\mathcal A(m,\ell;k)}k
+ I_{\kappa-1}\left(\frac{4\pi\sqrt{|m|\ell}}k\right),\\
+ \mathcal A(m,\ell;k)={}&\sum_{\substack{d\bmod k\\(d,k)=1}}
+ v_\eta(M)^{-24m}e^{2\pi i(ma+\ell d)/k},
+\end{align*}
+其中 $M$ 的下行为 $(k,d)$，$ad\equiv1\pmod k$。由 $v_\eta^{24}=1$，$v_\eta^{24m}=v_\eta$；因此 $P_{\kappa,m}\eta^{-1}$ 是权2、平凡乘子的弱全纯模形式。其常数项必为零。记 $h=P_{\kappa,m}/\eta$，沿上半平面单位圆弧从 $\rho=e^{2\pi i/3}$ 至 $\rho+1$ 积分。变换 $\tau\mapsto-1/\tau$ 交换弧的两端，且 $h(-1/\tau)\,d(-1/\tau)=h(\tau)\,d\tau$，故弧积分为零。取高度 $Y>1$，将弧与两条竖边及水平线闭合。因 $h$ 在上半平面全纯，两竖边积分由周期性抵消，故 $\int_{-1/2}^{1/2}h(x+iY)\,dx=0$。傅里叶展开在该线绝对一致收敛，逐项积分只留下常数项，结论成立。
+
+由分拆生成函数 $\eta^{-1}=\sum_{j\ge0}p(j)Q^{j-1/24}$，乘积的常数项正好为 $p(n)+c_{1/24}$，故 $p(n)=-c_{1/24}$。
+
+\medskip
+现在对齐有限和的归一化。对 $k>0$，戴德金乘子公式为
+\[v_\eta(M)=\exp\!\left(\pi i\left[\frac{a+d}{12k}-s(d,k)-\frac14\right]\right).\]
+取 $\ell=1/24$，则 $v_\eta(M)^{-24m}=v_\eta(M)^{-1}$，代入有限和并消去含 $a+d$ 的项，得到
+\[\mathcal A(m,1/24;k)=e^{\pi i/4}\sum_{d\bmod k}^{*}e^{\pi i s(d,k)-2\pi i na/k}.\]
+星号表示互素剩余类。由于 $ad\equiv1\pmod k$，替换 $d\mapsto a$ 是置换，且 $s(d,k)=s(a,k)$（在戴德金和中重排剩余类），故右端等于 $e^{\pi i/4}A_k(n)$。此式对 $k=1$ 亦成立（戴德金和为零）。代入傅里叶系数，引入 $i^{-5/2}=e^{-5\pi i/4}$，即得
+\[p(n)=\frac{2\pi}{(24n-1)^{3/4}}\sum_{k\ge1}\frac{A_k(n)}k I_{3/2}\left(\frac{\pi\sqrt{24n-1}}{6k}\right).\]
+\proofref{52}已证明该式与第050条的求导形式等价，并建立绝对收敛性。因此精确等式由一般傅里叶展开引理、模变换与常数项论证推出。一般庞加莱级数引理的证明见文献[76]。原始圆法可参阅文献\hyperlink{ref:77}{[77]}，另有形式化证明项目[78]可供进一步研究。
+
+\proofsection{30}{由拉德马赫级数推出分拆渐近式（第\formulalink{046}条）}
+使用第050条的精确公式（见附录二\proofref{55}），记 $t=n-1/24$、$K=\pi\sqrt{2/3}$。在\proofref{8}已将求导因子写成 $(z\cosh z-\sinh z)/(2t^{3/2})$，其中 $z=K\sqrt t/k$。由于 $A_1(n)=1$，$k=1$ 的贡献满足
+\[
+ \frac{K}{4\pi\sqrt2\,t}e^{K\sqrt t}(1+O(t^{-1/2})).
+\]
+这是直接将双曲函数改写成指数函数所得。对于 $k\ge2$，有 $z\ge0$ 且 $z\le K\sqrt t/2$。利用
+\[
+ z\cosh z-\sinh z=\int_0^z v\sinh v\,\mathrm dv\le \frac{z^3e^z}{3},
+\]
+以及 $|A_k(n)|\le k$，可知这些项的绝对值之和至多为
+\[
+ \frac{K^3}{6\pi\sqrt2}e^{K\sqrt t/2}\sum_{k=2}^\infty k^{-3/2}.
+\]
+相对于 $e^{K\sqrt t}/t$，该界趋于零。进一步令 $z=K\sqrt t$，$M(t)=e^z/(4\sqrt3\,t)$。第一项除以 $M(t)$ 后精确等于 $1-1/z+(1+1/z)e^{-2z}$。利用 $\sum_{k=2}^\infty k^{-3/2}\le\int_1^\infty x^{-3/2}dx=2$，得适用于每个 $n\ge1$ 的显式估计
+\[
+ \left|\frac{p(n)}{M(t)}-1+\frac1z-(1+1/z)e^{-2z}\right|
+ \le\frac43 z^2e^{-z/2}.
+\]
+因此 $p(n)=M(t)[1-1/z+O(z^2e^{-z/2})]$（$n\to\infty$）。最后 $t/n\to1$、$\sqrt t-\sqrt n\to0$，即得第046条；此处余项是相对于移位主项 $M(t)$ 而言，不是相对于未移位的主项。这是借助后来的精确级数所作的证明，并非复原哈代与拉玛努金当年的圆法证明。
+
+\proofgroup{拟 Theta 函数与分拆秩}
+\proofsection{9}{三阶拟 Theta 的双边指标配对（第\formulalink{073}、\formulalink{074}条）}
+对 $0<|q|<1$，令 $n$ 为正整数。第073条求和中的负指标 $-n$ 对应项满足
+\[
+\frac{(-1)^{-n}q^{n(3n-1)/2}}{1+q^{-n}}
+=\frac{(-1)^nq^{n(3n+1)/2}}{1+q^n}.
+\]
+第074条同理，利用 $(1+q^{-n})/(1+q^{-2n})=q^n(1+q^n)/(1+q^{2n})$。双边项绝对可和，故两式分别等价于
+\begin{align*}
+f_3(q)&=\frac{1}{F(q)}\left(1+4\sum_{n\ge1}\frac{(-1)^nq^{n(3n+1)/2}}{1+q^n}\right),\\
+\phi_3(q)&=\frac{1}{F(q)}\left(1+2\sum_{n\ge1}\frac{(-1)^n(1+q^n)q^{n(3n+1)/2}}{1+q^{2n}}\right),
+\end{align*}
+其中 $F(q)=(q;q)_\infty$。在 $q=0$ 处由连续延拓取值1。指标配对仅证明两种表示等价，并不替代从拟 Theta 定义出发的求和定理。
+
+\proofsection{31}{拟 Theta 函数与分拆秩（第\formulalink{073}、\formulalink{075}、\formulalink{076}条）}
+为避免与连分数 $R(q)$ 混淆，记戴森秩生成函数为 $\mathcal R(z,q)$。采用一般的 Lambert 级数表示（文献\hyperlink{ref:60}{[60]}式(1.1)、(1.2)）：
+\begin{align*}
+ F(q)\mathcal R(z,q)=1+\sum_{n\ge1}
+ &\frac{(-1)^n(1+q^n)(1-z)(1-z^{-1})}{(1-zq^n)(1-z^{-1}q^n)}\\[-2pt]
+ &\times q^{n(3n+1)/2}.
+\end{align*}
+其中 $\mathcal R(z,q)=\sum_{n\ge0}q^{n^2}/(zq,z^{-1}q;q)_n$。本书只需 $|z|=1$、$|q|<1$ 的情形；此时两分母因子模均不小于 $1-|q|^n$，各级数在紧子圆盘上一致绝对收敛。取 $z=-1$，得到
+\[
+ F(q)f_3(q)=1+4\sum_{n\ge1}\frac{(-1)^nq^{n(3n+1)/2}}{1+q^n}.
+\]
+结合\proofref{9}已经证明的指标配对，立即得到第073条。一般的秩生成函数变换在此作为外部定理引用。
+
+为推出第075、076条，设 $D=(-q;q)_\infty$，$B(q)$ 为最小部件是奇数的互异部件分拆生成函数（不含空分拆），$T(q)=\sum_{k\ge1}(-1)^kq^{k^2}$。引用 Fine 及 Chen、Ji、Liu 的三个分拆恒等式（文献\hyperlink{ref:61}{[61]}预印本第3页定理1.1—1.3，式(1.14)—(1.16)，其独立组合证明位于第2—4节）：
+\begin{align*}
+ D f_3(q)&=1+2B(q),\\
+ D\phi_3(-q)&=1+B(q)+T(q),\\
+ 2D\psi_3(-q)&=-B(q)+T(q).
+\end{align*}
+消去 $B(q)$，有
+\[
+ D(2\phi_3(-q)-f_3(q))=D(f_3(q)+4\psi_3(-q))=1+2T(q).
+\]
+第057条取 $a=b=-q$，并按奇偶指标拆分乘积，得到
+\[
+ 1+2T(q)=\varphi(-q)=\frac{F(q)}{D}.
+\]
+因 $D=F(q^2)/F(q)$，除以 $D$ 即得第075、076条的共同乘积 $F(q)^3/F(q^2)^2$。这些操作对 $|q|<1$ 合法：$D$ 的无穷乘积不为零，且 $B(q)$ 的绝对值由互异部件分拆生成函数 $(-|q|;|q|)_\infty-1$ 控制。按最小部件分类还可得独立表达 $B(q)=\sum_{j\ge0}q^{2j+1}(-q^{2j+2};q)_\infty$。外部的三个分拆恒等式本身未在本书重复证明。
+
+\proofsection{43}{由秩生成函数推出双边表示（第\formulalink{074}条）}
+在\proofref{31}的一般秩生成函数中，令 $z=i$。由于
+\[
+ (1-iq^j)(1+iq^j)=1+q^{2j},\qquad (1-i)(1+i)=2,
+\]
+有 $\mathcal R(i,q)=\phi_3(q)$。因此
+\[
+ F(q)\phi_3(q)=1+2\sum_{n\ge1}
+ \frac{(-1)^n(1+q^n)q^{n(3n+1)/2}}{1+q^{2n}}.
+\]
+利用\proofref{9}的正负指标配对即得第074条。各级数在 $0<|q|<1$ 时绝对收敛；在 $q=0$ 处取连续延拓。此推导使用一般秩生成函数变换，而非预设所需的拟 Theta 双边表示。文献\hyperlink{ref:60}{[60]}式(1.1)、(1.2)及文献\hyperlink{ref:72}{[72]}式(44)亦可相互核对。
+
+\proofsection{44}{单位根消元与拟 Theta 乘积（第\formulalink{077}条）}
+沿用 $F(Q)=(Q;Q)_\infty$。采用广义 Lambert 求和（文献\hyperlink{ref:73}{[73]}式(1.11)）：
+\[
+ \mathcal A(z;Q)=\sum_{n\in\mathbb Z}\frac{(-1)^nQ^{n(n+1)/2}}{1+zQ^n}
+ =\frac{F(Q)^2}{(-z,-Q/z;Q)_\infty}.
+\]
+这里 $0<|Q|<1$，$z\ne0$ 且 $z\ne-Q^j$（$j\in\mathbb Z$）。负指标 $n=-m$ 的分母倒数可写成 $Q^m/(Q^m+z)$；两端的尾项因平方指数衰减而绝对可和。下文的 $z=1,Q=q^3$ 以及 $z=-q^3,Q=q^6$ 均避开这些极点：后一情形若有极点则 $q^3=q^{6j}$，与 $0<|q|<1$ 矛盾。
+
+先取 $\zeta=e^{i\pi/3}$，则 $\mathcal R(\zeta,q)=\chi_3(q)$，因为 $(1-\zeta x)(1-\bar\zeta x)=1-x+x^2$，且 $(1-\zeta)(1-\bar\zeta)=1$。由\proofref{31}的秩生成函数变换，结合 $z=-1$ 的情形，利用
+\[
+ \frac{4(1+x)}{1-x+x^2}-\frac4{1+x}=\frac{12x}{1+x^3},
+\]
+得到
+\begin{align*}
+ F(q)(4\chi_3(q)-f_3(q))
+ &=3+12\sum_{n\ge1}\frac{(-1)^nq^{3n(n+1)/2}}{1+q^{3n}}\\
+ &=6\mathcal A(1;q^3)=3\frac{F(q^3)^2}{(-q^3;q^3)_\infty^2}.
+\end{align*}
+第二个等号由正负指标配对得到。由第058条的乘积公式可知
+\[\varphi(-Q)=F(Q)/(-Q;Q)_\infty,\]
+故得到第077条。
+
+\proofsection{45}{拟 Theta 的三角数乘积（第\formulalink{078}条）}
+沿用上一节的 $F$ 和 $\mathcal A$ 记号。采用 Watson 的两条单边 Lambert 表示（文献\hyperlink{ref:73}{[73]}式(1.4)、(1.5)）。设 $x_n=q^{2n+1}$，$w_n=(-1)^nq^{3n(n+1)}$，则
+\begin{align*}
+ F(q^2)\omega(q)&=\sum_{n\ge0}w_n\frac{1+x_n}{1-x_n},\\
+ F(q^2)\rho(q)&=\sum_{n\ge0}w_n\frac{1-x_n^2}{1+x_n+x_n^2}.
+\end{align*}
+逐项运用有理恒等式
+\[
+ 2\frac{1-x^2}{1+x+x^2}+\frac{1+x}{1-x}
+ =3\frac{1+x^3}{1-x^3},
+\]
+即得
+\begin{align*}
+ F(q^2)(2\rho(q)+\omega(q))
+ &=3\sum_{n\ge0}\frac{(-1)^nq^{3n(n+1)}(1+q^{6n+3})}{1-q^{6n+3}}\\
+ &=3\mathcal A(-q^3;q^6)
+ =3\frac{F(q^6)^2}{(q^3;q^6)_\infty^2}.
+\end{align*}
+最后，按 $n$ 与 $-n-1$ 配对得到第二个等号。第059条给出
+\[\psi(q^3)=F(q^6)/(q^3;q^6)_\infty,\]
+从而推出第078条。上述单边及双边级数均绝对收敛，且在 $q=0$ 处由连续延拓成立。本节引用 Watson 的一般级数变换及广义 Lambert 求和，未将目标乘积关系本身当作假设。
+
+\proofsection{49}{拟 Theta 与三角数（第\formulalink{079}条）}
+设 $|Q|<1,\ |z|<1$。有限 $q$-二项式定理与第071条给出
+\begin{align*}
+ \sum_{n\ge0}(a;Q)_n z^n
+ &=\sum_{k\ge0}(-a)^k Q^{k(k-1)/2}
+   \sum_{n\ge k}{n\brack k}_Q z^n\\
+ &=\sum_{k\ge0}\frac{(-a)^kQ^{k(k-1)/2}z^k}{(z;Q)_{k+1}}.
+\end{align*}
+这里 ${n\brack k}_Q=(Q;Q)_n/((Q;Q)_k(Q;Q)_{n-k})$；第二个等号由第071条取参数 $Q^{k+1}$ 得到。由于 $(Q;Q)_n$ 及其倒数在固定 $|Q|<1$ 时一致有界（各因子非零且乘积收敛至非零值），且 $Q^{k(k-1)/2}$ 衰减，双重和绝对收敛，可交换次序。令 $a=q,\ Q=q^2,\ z=-q$，得到
+\[\nu(q)=\sum_{n\ge0}(q;q^2)_n(-q)^n.\]
+文献\hyperlink{ref:75}{[75]}预印本第14页式(48)（由式(45)--(47)导出，不依赖其后式(49)所用的目标恒等式）证明
+\[\sum_{n\ge0}(q;q^2)_n(-q)^n=(-q^2;q^2)_\infty\psi(q^2)-q\omega(q^2).\]
+两式合并即得第079条。$q=0$ 时直接成立。所用级数变换先于该文式(49)建立，故推导不依赖待证恒等式。
+
+\proofgroup{模形式、Zeta 值与算术函数}
+\proofsection{36}{判别式及其归一化（第\formulalink{081}、\formulalink{083}条）}
+按附录一的约定，$Q=e^{2\pi i\tau}$，$\Im\tau>0$。第085条及乘积定义分别给出
+\[
+ \eta(-1/\tau)=\sqrt{-i\tau}\,\eta(\tau),\qquad
+ \eta(\tau+1)=e^{\pi i/12}\eta(\tau).
+\]
+升至24次幂，得到 $\Delta(-1/\tau)=\tau^{12}\Delta(\tau)$ 与 $\Delta(\tau+1)=\Delta(\tau)$。因两个变换生成模群，且无穷乘积在上半平面局部一致收敛、无零点，$\Delta$ 为权12模形式。乘积在无穷远尖点的展开以 $Q$ 起始，故它是尖点形式；模群只有一个尖点等价类。整数系数来自每个因子 $(1-Q^m)^{24}$ 的有限二项式展开：固定次数仅有有限个因子贡献。定义 $\tau(n)=[Q^n]\Delta$ 即得第081条；此处不是将定义误称为独立猜想。
+
+又由经典维数定理 $\dim S_{12}(\mathrm{SL}_2(\mathbb Z))=1$（参见文献\hyperlink{ref:56}{[56]}），$E_4^3-E_6^2$ 为权12尖点形式，必为 $\Delta$ 的常数倍。比较一次系数 $3\cdot240-2(-504)=1728$，即得第083条的第一组恒等式。第二组复乘法特殊值见\proofref{38}的推导；该节引用一般复乘法定理，而非直接引用特殊值。
+
+\proofsection{38}{类数一与复乘法特殊值（第\formulalink{083}条）}
+本节求出第083条的整数特殊值，为第002条的近整数误差估计提供理论依据。引用复乘法的一般定理：负基本判别式 $D$ 的 Hilbert 类多项式属于 $\mathbb Z[X]$，其次数等于类数，根为相应的 $j$ 值（文献\hyperlink{ref:65}{[65]}）。
+
+因为 $-163\equiv1\pmod4$ 且163为素数，$D=-163$ 是负基本判别式。对该判别式，约化正定二元二次型 $[a,b,c]$ 满足 $|b|\le a\le c$、$b^2-4ac=-163$，且边界按 $b\ge0$ 取代表。由 $3a^2\le163$ 得 $1\le a\le7$。逐一检验 $|b|\le a$ 以及 $4a\mid b^2+163$，唯一符合约化条件者为 $[1,1,41]$。故类数为1。对应的上半平面点为 $(-1+i\sqrt{163})/2$，由 $j(\tau+1)=j(\tau)$ 可换成书中所用的 $\tau_0=(1+i\sqrt{163})/2$。一般复乘法定理说明 $j(\tau_0)$ 是整数；下面独立判定这个整数。
+
+设 $X=e^{\pi\sqrt{163}}$，$N=262537412640768744$。仅利用\proofref{35}中第018条的 Machin 公式及反正切级数的24项有理上下界（不使用第002条的误差估计），对 $\sqrt{163}$ 取分母 $10^{30}$ 的相邻有理上下界（整数平方根可直接计算），得到 $x_-<\pi\sqrt{163}<x_+<41$。令
+\[
+ S_{180}(x)=\sum_{j=0}^{180}\frac{x^j}{j!}.
+\]
+由于后续各项的比不超过 $41/181$，有严格夹逼
+\[
+\begin{split}
+ S_{180}(x_-)<X<&\ S_{180}(x_+)\\
+ &+\frac{x_+^{180}}{180!}\frac{41/181}{1-41/181}.
+\end{split}
+\]
+将 $x_-,x_+$ 分别向下、向上舍入至分母 $10^{30}$ 的有理网格后（舍入保持夹逼且上界仍小于41），按上述有限有理数运算得到 $N-1/10<X<N+1/10$。这些不等式可由配套程序的分数运算直接验证；计算中没有使用待证的 $j$ 特殊值。
+
+又由\proofref{36}的归一化，$j(\tau)=E_4^3/\Delta$。记 $J(Q)=Qj(\tau)$，则
+\[
+ J(Q)=E_4(Q)^3\prod_{n\ge1}(1-Q^n)^{-24}
+      =1+744Q+\sum_{n\ge2}d_nQ^n,
+\]
+所有 $d_n\ge0$。取 $r=1/1000$。由 $\sigma_3(n)\le n^4\le16^{n-1}$ 得 $E_4(r)<5/4$；又
+\[
+ -24\sum_{n\ge1}\log(1-r^n)\le\frac{24r}{(1-r)^2}<1/2,
+\]
+故 $J(r)<2(5/4)^3<4$。在 $Q_0=e^{2\pi i\tau_0}=-1/X$ 处，利用非负系数及 $|Q_0|<10^{-17}$，
+\[
+ |j(\tau_0)-(744-X)|\le\frac{4|Q_0|}{r^2}<4\times10^{-11}.
+\]
+因此 $j(\tau_0)$ 与整数 $744-N$ 的距离小于 $1/2$，必有
+\[
+ j\left(\frac{1+i\sqrt{163}}2\right)=744-N=-640320^3.
+\]
+这给出在一般复乘法定理基础上的特殊值推导，与第002条不存在循环依赖；复乘法的一般定理本身不在本书展开证明。
+
+\proofsection{25}{拉玛努金微分方程组（第\formulalink{084}条）}
+记 $D=(2\pi i)^{-1}\mathrm d/\mathrm d\tau$。由第085条、$\eta(\tau+1)=e^{\pi i/12}\eta(\tau)$ 及乘积对数求导 $24D\log\eta=E_2$，得到 $E_2$ 的准模变换律。若 $\gamma\in\mathrm{SL}_2(\mathbb Z)$、$J=c\tau+d$、$C=c/(2\pi i)$，则
+\[
+E_2(\gamma\tau)=J^2E_2(\tau)+12CJ.
+\]
+对权 $k$ 模形式 $f$ 的变换律 $f(\gamma\tau)=J^k f(\tau)$ 求导，得 $Df(\gamma\tau)=J^{k+2}Df(\tau)+kCJ^{k+1}f(\tau)$。故 $Df-kE_2f/12$ 是权 $k+2$ 的模形式；在无穷远处的全纯性由幂级数直接得到。取 $f=E_4,E_6$，利用全模群的权6、8空间分别由 $E_6,E_4^2$ 张成（维数定理），比较常数项，得
+\[
+DE_4-E_2E_4/3=-E_6/3,\qquad
+DE_6-E_2E_6/2=-E_4^2/2.
+\]
+\clearpage
+对 $E_2$ 的变换律求导可得
+\[
+(DE_2)(\gamma\tau)=J^4DE_2+2CJ^3E_2+12C^2J^2.
+\]
+由此直接检验 $E_2^2-12DE_2$ 按权4变换；该函数在上半平面及无穷远处全纯，常数项为1。由于权4空间由 $E_4$ 张成，故 $E_2^2-12DE_2=E_4$。第084条三式均得证。这里使用的外部基础是 Eisenstein 级数的模性与低权空间维数定理；并未借用第086条卷积恒等式。另见文献\hyperlink{ref:56}{[56]}式(6)—(8)。
+
+\proofsection{2}{约数和的卷积（第\formulalink{086}条）}
+令 $S=\sum_{n\ge1}\sigma_1(n)Q^n$，$T=\sum_{n\ge1}\sigma_3(n)Q^n$。把 $E_2=1-24S$、$E_4=1+240T$ 代入第084条的第一个微分方程，得
+\[
+-24DS=-4S+48S^2-20T.
+\]
+比较 $Q^n$ 的系数，整理即得第086条；各幂级数在 $|Q|<1$ 内绝对收敛。
+
+\proofsection{10}{691同余与欧拉乘积（第\formulalink{082}、\formulalink{087}、\formulalink{088}、\formulalink{089}、\formulalink{090}条）}
+采用归一化 Eisenstein 级数 $E_{12}=1+\frac{65520}{691}\sum_{n\ge1}\sigma_{11}(n)Q^n$。由经典模形式空间维数定理，$S_{12}(\mathrm{SL}_2(\mathbb Z))$ 由 $\Delta$ 张成；$E_4^3-E_{12}$ 是权12尖点形式。比较一次项得
+\[
+691E_4^3-691E_{12}=432000\Delta.
+\]
+两边 Fourier 系数均为整数。对 $n\ge1$ 取 $Q^n$ 的系数并模691约化，利用 $432000\equiv-65520\pmod{691}$ 及 $\gcd(65520,691)=1$，即得 $\tau(n)\equiv\sigma_{11}(n)\pmod{691}$。这是以模形式空间维数定理为基础的推导。
+
+权12的尖点形式空间为一维，且 $\Delta$ 的一次系数为1。对任意正整数 $m$，Hecke 算子 $T_m$ 保持此空间，故 $T_m\Delta=\lambda_m\Delta$。由一般 Hecke 算子的 Fourier 系数公式（文献\hyperlink{ref:63}{[63]}第40.5.6节的算子表达式），有
+\[
+ [Q^n]T_m\Delta=\sum_{d\mid\gcd(m,n)}d^{11}\tau(mn/d^2).
+\]
+该式可从 $T_m f=m^{11}\sum_{ad=m}d^{-12}\sum_{b=0}^{d-1}f((a\tau+b)/d)$ 直接展开：对 $b$ 的有限求和仅保留指数为 $d$ 的倍数的项，再提取 $Q^n$ 的系数。取 $n=1$ 得 $\lambda_m=\tau(m)$，故一般乘法关系为
+\[
+\tau(m)\tau(n)=\sum_{d\mid\gcd(m,n)}d^{11}\tau(mn/d^2).
+\]
+取互素的 $m,n$ 即第087条；取 $m=p,n=p^r$ 即第088条。令 $a_r=\tau(p^r)$，$a_0=1$。递推关系给出
+\[
+\sum_{r\ge0}a_rX^r=(1-\tau(p)X+p^{11}X^2)^{-1}.
+\]
+由于 $\tau(p)$ 为实数且第089条给出 $\tau(p)^2\le4p^{11}$，分母可分解为 $(1-\alpha_pX)(1-\beta_pX)$，两根参数满足 $|\alpha_p|=|\beta_p|=p^{11/2}$（重根情形亦成立）。比较系数可知 $|\tau(p^r)|\le(r+1)p^{11r/2}$。利用乘法性，得到 $|\tau(n)|\le d(n)n^{11/2}$。当 $\Re s>13/2$ 时，
+\[
+\sum_{n\ge1}\frac{|\tau(n)|}{n^{\Re s}}\le\zeta(\Re s-11/2)^2<\infty.
+\]
+因此可以按素数幂分组并取无穷乘积，得到第090条。第089条本身是 Deligne 的深刻定理，而非上述初等递推的结果。
+
+\proofsection{50}{拉玛努金—彼得松界（第\formulalink{089}条）}
+由第081条，$\Delta$ 是权12、层数1、首项系数为1的尖点模形式。因为 $S_{12}(\mathrm{SL}_2(\mathbb Z))$ 为一维，全部 Hecke 算子均以 $\Delta$ 为特征向量，比较 $Q$ 的一次系数可知归一化特征值为 $\tau(p)$，见\proofref{10}中 Hecke 算子的系数计算。
+
+引用 Deligne 的纯性定理（文献\hyperlink{ref:50}{[50]}）：对权 $k\ge2$、平凡特征标的归一化尖点新形式，若素数 $p$ 不整除层数，则其 Hecke 多项式 $X^2-a_pX+p^{k-1}$（平凡特征）两复根的绝对值均为 $p^{(k-1)/2}$。本例层数为1，不存在更低层数的旧形式，故归一化尖点特征形式为新形式；权为12，所有素数均满足条件。设两根为 $\alpha_p,\beta_p$，则
+\[\alpha_p+\beta_p=\tau(p),\qquad |\alpha_p|=|\beta_p|=p^{11/2}.\]
+三角不等式立即给出 $|\tau(p)|\le2p^{11/2}$。这里给出的是一般纯性定理到本书不等式的应用，不是韦伊猜想或 Deligne 定理本身的证明。
+
+\proofsection{14}{奇数 Zeta 值与约数函数（第\formulalink{091}、\formulalink{092}、\formulalink{093}、\formulalink{094}、\formulalink{095}条）}
+在第094条取 $\alpha=\beta=\pi$，且令 $m$ 为正奇数，利用 $(-1)^{-m}=-1$ 得
+\[
+\zeta(2m+1)+2\sum_{n\ge1}\frac{n^{-2m-1}}{e^{2\pi n}-1}
+=C_m\pi^{2m+1},
+\]
+其中
+\[
+C_m=-2^{2m}\sum_{k=0}^{m+1}
+\frac{(-1)^k B_{2k}B_{2m+2-2k}}{(2k)!(2m+2-2k)!}.
+\]
+以 Bernoulli 数的生成函数逐项比较系数（或使用递推 $\sum_{k=0}^{j}\binom{j+1}{k}B_k=0$，$j\ge1$），得到
+\[
+C_1=\frac7{180},\qquad C_3=\frac{19}{56700},\qquad
+C_5=\frac{1453}{425675250}.
+\]
+这证明第091—093条是第094条的直接特例；变换公式本身见文献\hyperlink{ref:16}{[16]}式(1.2)。上述指数级数均绝对收敛。
+
+证明第095条时，对任意素数 $p$，置 $A=p^a,B=p^b,x=p^{-s}$。在第095条的充分收敛半平面内，$|x|,|Ax|,|Bx|,|ABx|$ 均小于1。先假设 $A,B\ne1$，应用有限等比数列求和，再对四项分别求和，可得
+\[
+\sum_{k\ge0}\Bigl(\sum_{j=0}^k A^j\Bigr)\Bigl(\sum_{j=0}^k B^j\Bigr)x^k
+=\frac{1-ABx^2}{(1-x)(1-Ax)(1-Bx)(1-ABx)}.
+\]
+当 $A$ 或 $B$ 等于1时，等式由连续性仍成立。在第095条的半平面内，令 $u=\max(0,\Re a)+\max(0,\Re b)$，则
+\[
+ |\sigma_a(n)\sigma_b(n)|\le d(n)^2 n^u.
+\]
+由 $d(n)^2\le d_4(n)$（$d_4$ 为有序四因子计数函数；在素数幂处比较 $(k+1)^2\le\binom{k+3}{3}$ 即可），知原级数绝对收敛。利用约数和的乘法性，按素数取乘积，再用 Zeta 函数的欧拉乘积，即得第095条。
+
+\clearpage\renewcommand{\currenttitle}{若干公式的推导}
+
+\proofsection{26}{奇数 Zeta 值变换（第\formulalink{094}条）}
+设整数 $m\ge1$、$\alpha,\beta>0$、$\alpha\beta=\pi^2$，并记
+\[
+S_m(\alpha)=\sum_{n\ge1}\frac{n^{-2m-1}}{e^{2n\alpha}-1},
+\qquad H(s)=\Gamma(s)\zeta(s)\zeta(s+2m+1).
+\]
+由指数函数的 Mellin 反演，对于 $1<c<2$ 有
+\[
+S_m(\alpha)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}
+H(s)(2\alpha)^{-s}\,\mathrm ds.
+\]
+在积分线上两项狄利克雷级数均绝对收敛；展开后求和与积分的绝对值总和至多为 $(2\alpha)^{-c}\zeta(c)\zeta(c+2m+1)\int_{\mathbb R}|\Gamma(c+iy)|\,\mathrm dy$，该量有限，故可交换。用反射式 $\Gamma(s)\zeta(s)=(2\pi)^s\zeta(1-s)/(2\cos(\pi s/2))$（DLMF 25.4.1），再将该式用于 $w=-2m-s$，利用 $\cos(\pi w/2)=(-1)^m\cos(\pi s/2)$，直接相消即得
+\[
+H(s)=(-1)^m(2\pi)^{2s+2m}H(-2m-s).
+\]
+该式按亚纯函数恒等式理解。把积分线移至 $\Re s=-2m-c$；固定竖条内 Zeta 函数在远离极点时至多多项式增长，Stirling 公式保证水平线积分趋零。由上式与变量替换 $w=-2m-s$，新积分等于
+\[
+(-1)^m(\alpha/\beta)^m S_m(\beta).
+\]
+所经过的可能极点为 $s=0,-2m$ 和 $s=1-2k$（$0\le k\le m+1$）。在所跨越的负偶整数 $s=-2,-4,\ldots,-2m+2$，$\zeta(s)$ 的平凡零点抵消 Gamma 极点；而在 $s=-2m$，另一因子 $\zeta(s+2m+1)$ 有一阶极点，故须保留该留数。$s=0$ 的留数为 $-\zeta(2m+1)/2$；由上述函数方程，$s=-2m$ 的留数为 $(-1)^m(\alpha/\beta)^m\zeta(2m+1)/2$。
+\clearpage
+对 $s=1-2k$（$1\le k\le m+1$），留数为
+\[
+\frac{B_{2k}}{(2k)!}\zeta(2m+2-2k)(2\alpha)^{2k-1}.
+\]
+对 $k=0$ 同一表达式也成立，因为 $\zeta(s)$ 在 $s=1$ 的留数为1。使用偶数 Zeta 值公式（包括 $\zeta(0)=-1/2$），将这些留数之和乘以 $\alpha^{-m}$，得到
+\[
+2^{2m}\sum_{k=0}^{m+1}
+\frac{(-1)^{m-k}B_{2k}B_{2m+2-2k}}{(2k)!(2m+2-2k)!}
+\alpha^k\beta^{m+1-k}.
+\]
+由留数定理，将 $s=0,-2m$ 两项移至相应级数一侧，得到
+\[
+\alpha^{-m}L_m(\alpha)-(-\beta)^{-m}L_m(\beta)
+\]
+等于上式，其中 $L_m(t)=\zeta(2m+1)/2+S_m(t)$。将求和指标换为 $j=m+1-k$，即得第094条所列公式。这同时为第091—093条提供共同的理论依据。文献\hyperlink{ref:16}{[16]}式(1.2)给出相同的变换；证明使用 Zeta 函数方程、Mellin 反演及经典竖条估计，不使用待证的奇数 Zeta 特殊值。
+
+\begingroup\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}\proofsection{3}{拉玛努金和及其 Dirichlet 级数（第\formulalink{096}、\formulalink{097}、\formulalink{098}、\formulalink{099}、\formulalink{100}条）}\linespread{1.10}\small\selectfont
+由互素指标的 Möbius 反演式 $\mathbf 1_{\gcd(k,r)=1}=\sum_{d\mid\gcd(k,r)}\mu(d)$，先对 $k$ 求和，再利用有限等比数列，有
+\begin{align*}
+c_r(n)&=\sum_{d\mid r}\mu(d)\sum_{j=1}^{r/d}e^{2\pi i jn/(r/d)}\\
+&=\sum_{e\mid\gcd(r,n)}e\,\mu(r/e).
+\end{align*}
+这证明了第099条。固定正整数 $n$，有 $|c_r(n)|\le\sigma_1(n)$。于是当 $\Re s>1$ 时可以绝对收敛地重排：
+\begin{align*}
+\sum_{r\ge1}\frac{c_r(n)}{r^s}
+&=\sum_{d\mid n}d^{1-s}\sum_{m\ge1}\frac{\mu(m)}{m^s}\\
+&=\frac{\sigma_{1-s}(n)}{\zeta(s)}.
+\end{align*}
+这就是第096条。取 $s=2$，再用 $n\sigma_{-1}(n)=\sigma_1(n)$ 与 $\zeta(2)=\pi^2/6$，即得第097条。将 $s$ 换为 $s+1$，并使用约数配对 $n^s\sigma_{-s}(n)=\sigma_s(n)$，得到第098条。
+
+第100条属于边界情形。经典零点自由区域给出无条件估计
+\[
+ M(x)\ll x(\log x)\exp(-c\sqrt{\log x}),\qquad c>0
+\]
+（见文献\hyperlink{ref:81}{[81]}）。因指数衰减快于任意对数的负幂，可推出
+\[
+M(x)=\sum_{m\le x}\mu(m)=O\!\left(\frac{x}{(\log x)^3}\right),
+\]
+分部求和得 $\sum\mu(m)/m$ 与 $\sum\mu(m)\log m/m$ 均收敛。分别对权 $w_s(x)=x^{-s}$ 和 $x^{-s}\log x$ 分部求和。对 $1\le s\le2$、$x\ge e$，两种权分别满足 $|w_s(x)|\le x^{-1}$、$|w_s(x)|\le x^{-1}\log x$，导数分别由 $2x^{-2}$、$3x^{-2}\log x$ 控制。分部求和的无穷远边界项为零；从 $N$ 起的尾项分别一致为 $O((\log N)^{-2})$、$O((\log N)^{-1})$，因为对应积分为 $\int_N^\infty dx/[x(\log x)^3]$ 和 $\int_N^\infty dx/[x(\log x)^2]$。于是两级数在 $[1,2]$ 上一致收敛，允许将 $s\downarrow1$ 的极限与求和交换。利用 $1/\zeta(s)=(s-1)+O((s-1)^2)$ 在 $s=1$ 的解析展开，并对 $s>1$ 的狄利克雷级数求导，得
+\[
+\sum_{m\ge1}\frac{\mu(m)}m=0,\qquad
+\sum_{m\ge1}\frac{\mu(m)\log m}m=-1.
+\]
+对有限个约数 $d\mid n$ 分组，代入第099条，可知
+\begin{align*}
+-\sum_{r\ge1}\frac{c_r(n)\log r}{r}
+&=-\sum_{d\mid n}\sum_{m\ge1}\frac{\mu(m)(\log d+\log m)}m\\
+&=\sum_{d\mid n}1=d(n).
+\end{align*}
+严格地说，先将原和截断于 $r\le R$，右端各内和截断于 $m\le R/d$；因约数 $d\mid n$ 只有有限个，令 $R\to\infty$ 即可逐一取极限，无须假设绝对收敛。上述经典 Möbius 部分和估计是本推导所用的外部定理。若素数 $p\nmid n$，则 $c_p(n)=-1$。由于 $\log p\ge1$（$p\ge3$），而去掉有限项的素数倒数和仍发散，故 $\sum_{p\nmid n}(\log p)/p=\infty$，原级数并非绝对收敛。
+\par\endgroup
+
+\clearpage\renewcommand{\currenttitle}{参考文献}
+\section*{参考文献}\addcontentsline{toc}{section}{参考文献}
+{\small\color{muted}\noindent\hspace*{2\ccwd}下列文献包括原始论文、笔记研究及标准参考资料。部分引用为专题定位；电子资源可由链接查阅。}\par\vspace{3.5pt}
+\small\raggedright\setlength{\parindent}{0pt}\linespread{1.12}\selectfont
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:1}{}\textcolor{gold}{\textbf{[1]}}\quad S. Ramanujan. Modular equations and approximations to $\pi$. Quarterly Journal of Mathematics 45 (1914), 350–372. 第12—15节。\enspace\href{https://ramanujan.sirinudi.org/Volumes/published/ram06.html}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:2}{}\textcolor{gold}{\textbf{[2]}}\quad S. Ramanujan. Congruence properties of partitions. Mathematische Zeitschrift 9 (1921), 147–153. \href{https://doi.org/10.1007/BF01378341}{[DOI]}。\enspace\href{https://ramanujan.sirinudi.org/Volumes/published/ram30.html}{[1921年论文]}；\href{https://ramanujan.sirinudi.org/Volumes/published/ram28.html}{[1919年宣读的短文]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:3}{}\textcolor{gold}{\textbf{[3]}}\quad G. H. Hardy and S. Ramanujan. Asymptotic formulae in combinatory analysis. Proceedings of the London Mathematical Society (2) 17 (1918), 75–115. \href{https://doi.org/10.1112/plms/s2-17.1.75}{[DOI]}。\enspace\href{https://ramanujan.sirinudi.org/Volumes/published/ram36.html}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:4}{}\textcolor{gold}{\textbf{[4]}}\quad NIST Digital Library of Mathematical Functions (DLMF), §27.14, Unrestricted Partitions；另参见 K. Bringmann, W. Craig and K. Ono. Ramanujan’s partition generating functions modulo $\ell$. The Ramanujan Journal 68 (2025), Art. 85. \href{https://doi.org/10.1007/s11139-025-01241-0}{[DOI]}。\enspace\href{https://dlmf.nist.gov/27.14}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:5}{}\textcolor{gold}{\textbf{[5]}}\quad NIST DLMF, §20.11(ii), Ramanujan’s Theta Function and $q$-Series.\enspace\href{https://dlmf.nist.gov/20.11}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:6}{}\textcolor{gold}{\textbf{[6]}}\quad B. C. Berndt. Ramanujan’s Notebooks, Part III. Springer, 1991. 第16章，Theta 函数。\enspace\href{https://mathworld.wolfram.com/RamanujanThetaFunctions.html}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:7}{}\textcolor{gold}{\textbf{[7]}}\quad NIST DLMF, §17.5.2（$q$-二项式定理）、§17.2(vi)（式17.2.49—50）及 §17.6.1（$q$-Gauss 求和）。\enspace\href{https://dlmf.nist.gov/17.2}{[乘积与恒等式]}\enspace\href{https://dlmf.nist.gov/17.5}{[二项式求和]}\enspace\href{https://dlmf.nist.gov/17.6}{[高斯求和]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:8}{}\textcolor{gold}{\textbf{[8]}}\quad B. C. Berndt, H. H. Chan, S. S. Huang, S. Y. Kang, J. Sohn and S. H. Son. The Rogers–Ramanujan continued fraction. Journal of Computational and Applied Mathematics 105 (1999), 9–24. 另见 MathWorld 公式(9)、(20)、(22)—(35)。\enspace\href{https://doi.org/10.1016/S0377-0427(99)00033-3}{[DOI]}\enspace\href{https://mathworld.wolfram.com/Rogers-RamanujanContinuedFraction.html}{[补充资料]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:9}{}\textcolor{gold}{\textbf{[9]}}\quad B. C. Berndt. Ramanujan’s Notebooks, Part III, 第16章 Entry 17；NIST DLMF, §17.8, Ramanujan’s ${}_1\psi_1$ summation.\enspace\href{https://dlmf.nist.gov/17.8}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:10}{}\textcolor{gold}{\textbf{[10]}}\quad NIST DLMF, §17.13, Integrals（积分），公式17.13.3、17.13.4；注意前者为通常积分。\enspace\href{https://dlmf.nist.gov/17.13}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:11}{}\textcolor{gold}{\textbf{[11]}}\quad D. Klein and J. Kupka. Completions and algebraic formulas for the coefficients of Ramanujan’s mock theta functions. The Ramanujan Journal 56 (2021), 1029--1060, §1.\enspace\href{https://doi.org/10.1007/s11139-020-00324-4}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:12}{}\textcolor{gold}{\textbf{[12]}}\quad G. E. Andrews. The fifth and seventh order mock theta functions. Transactions of the AMS 293 (1986), 113–134；MathWorld, Mock Theta Function，公式(15)—(34)。\enspace\href{https://mathworld.wolfram.com/MockThetaFunction.html}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:13}{}\textcolor{gold}{\textbf{[13]}}\quad S. Ramanujan. On certain arithmetical functions. Transactions of the Cambridge Philosophical Society 22 (1916), 159–184.\enspace\href{https://ramanujan.sirinudi.org/Volumes/published/ram18.html}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:14}{}\textcolor{gold}{\textbf{[14]}}\quad NIST DLMF, §27.14(vi), Ramanujan’s Tau Function；P. Deligne, La conjecture de Weil I, Publications Mathématiques de l’IHÉS 43 (1974), 273–307.\enspace\href{https://dlmf.nist.gov/27.14.vi}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:15}{}\textcolor{gold}{\textbf{[15]}}\quad S. Ramanujan. On certain trigonometrical sums and their applications in the theory of numbers. Transactions of the Cambridge Philosophical Society 22 (1918), 259–276.\enspace\href{https://ramanujan.sirinudi.org/Volumes/published/ram21.html}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:16}{}\textcolor{gold}{\textbf{[16]}}\quad A. Dixit. Recent developments pertaining to Ramanujan’s formula for odd zeta values. Expositiones Mathematicae 42 (2024), no. 5, 125602. 式(1.2)；DOI：10.1016/j.exmath.2024.125602。另见 \href{https://dlmf.nist.gov/25.4.E1}{DLMF 25.4.1}（反射式）。另见 Berndt, Notebooks Part II, 第14章 Entry 21(i)，第173页。\enspace\href{https://doi.org/10.1016/j.exmath.2024.125602}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:17}{}\textcolor{gold}{\textbf{[17]}}\quad S. Ramanujan. Some definite integrals. Messenger of Mathematics 44 (1915), 10–18.\enspace\href{https://ramanujan.sirinudi.org/Volumes/published/ram11.html}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:18}{}\textcolor{gold}{\textbf{[18]}}\quad S. Ramanujan. Some definite integrals. Proceedings of the London Mathematical Society 17 (1918), Records for 17 Jan. 1918；NIST DLMF §5.13。\enspace\href{https://ramanujan.sirinudi.org/Volumes/published/ram22.html}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:19}{}\textcolor{gold}{\textbf{[19]}}\quad G. H. Hardy. Ramanujan: Twelve Lectures on Subjects Suggested by His Life and Work. Cambridge University Press, 1940, Lecture XI；T. Amdeberhan, O. R. Espinosa, I. Gonzalez, M. Harrison, V. H. Moll and A. Straub. Ramanujan’s Master Theorem. The Ramanujan Journal 29 (2012), 103–120，第3节。\enspace\href{https://doi.org/10.1007/s11139-011-9333-y}{[DOI]}；\href{https://dlmf.nist.gov/5.11.E9}{DLMF 5.11.9}（Gamma 渐近估计）\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:20}{}\textcolor{gold}{\textbf{[20]}}\quad S. Ramanujan. Question 289, Journal of the Indian Mathematical Society 3 (1911), 90；另见文献[36]；B. C. Berndt, Ramanujan’s Notebooks, Part II（根式与初等恒等式）。\enspace\href{https://ramanujan.sirinudi.org/html/published_papers.html}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:21}{}\textcolor{gold}{\textbf{[21]}}\quad M. B. Villarino. A note on the accuracy of Ramanujan’s approximative formula for the perimeter of an ellipse. Journal of Inequalities in Pure and Applied Mathematics 7 (2006), no. 1, Art. 21, Lemma 3.1.\enspace\href{https://emis.de/ft/14346}{[期刊全文]}\enspace\href{https://arxiv.org/abs/math/0506384}{[作者预印本]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:22}{}\textcolor{gold}{\textbf{[22]}}\quad M. D. Hirschhorn and M. B. Villarino. A refinement of Ramanujan’s factorial approximation. The Ramanujan Journal 34 (2014), 73–81. DOI：10.1007/s11139-013-9494-y。\enspace\href{https://doi.org/10.1007/s11139-013-9494-y}{[DOI]}；\href{https://arxiv.org/abs/1212.1428}{[预印本]}，第1页定理1。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:23}{}\textcolor{gold}{\textbf{[23]}}\quad C.-P. Chen. Ramanujan’s formula for the harmonic number. Applied Mathematics and Computation 317 (2018), 121--128. DOI：10.1016/j.amc.2017.08.053。\enspace\href{https://doi.org/10.1016/j.amc.2017.08.053}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:24}{}\textcolor{gold}{\textbf{[24]}}\quad E. W. Weisstein. Ramanujan Constant. MathWorld. 有关 Hermite（1859年）及近整数名称来源的历史说明。\enspace\href{https://mathworld.wolfram.com/RamanujanConstant.html}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:25}{}\textcolor{gold}{\textbf{[25]}}\quad B. C. Berndt. Ramanujan’s Notebooks, Part II. Springer, 1989；第12章，连分数。\enspace\href{https://mathworld.wolfram.com/RamanujanContinuedFractions.html}{\textcolor{gold}{[查阅]}}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:26}{}\textcolor{gold}{\textbf{[26]}}\quad B. C. Berndt and A. Dixit. Ramanujan’s Beautiful Integrals. Hardy–Ramanujan Journal 43 (2020), 69–82. 尤其第3节、第4节及 p. 72；DOI：10.46298/hrj.2021.7429。\enspace\href{https://hrj.episciences.org/7429}{[查阅]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:27}{}\textcolor{gold}{\textbf{[27]}}\quad G. H. Hardy. Ramanujan: Twelve Lectures on Subjects Suggested by His Life and Work. Cambridge University Press, 1940. 生平与数学贡献。另参见 MathWorld 词条 Taxicab Number：\href{https://mathworld.wolfram.com/TaxicabNumber.html}{[数论史资料]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:28}{}\textcolor{gold}{\textbf{[28]}}\quad G. H. Hardy. Ramanujan: Twelve Lectures, Chelsea 1999, p. 106；MathWorld, Ramanujan’s Hypergeometric Identity, (1)–(4)。\enspace\href{https://mathworld.wolfram.com/RamanujansHypergeometricIdentity.html}{[查阅]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:29}{}\textcolor{gold}{\textbf{[29]}}\quad G. Bauer. Von den Coefficienten der Reihen von Kugelfunctionen einer Variablen. Journal für die reine und angewandte Mathematik 56 (1859), 101–121. Bauer 的圆周率级数。\enspace\href{https://doi.org/10.1515/crll.1859.56.101}{[查阅]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:30}{}\textcolor{gold}{\textbf{[30]}}\quad B. C. Berndt and R. A. Rankin. Ramanujan: Letters and Commentary. AMS/LMS, 1995. 1913年书信；另见 Ramanujan’s series 的讨论。\enspace\href{https://mathoverflow.net/questions/285746/ramanujans-series-1-sum-n-1-infty8n1-left-frac1-cdot-5-cdots-4n-3/292294}{[查阅]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:31}{}\textcolor{gold}{\textbf{[31]}}\quad G. N. Watson. The final problem: An account of the mock theta functions. Journal of the London Mathematical Society 11 (1936), 55–80；DOI：\href{https://doi.org/10.1112/jlms/s1-11.1.55}{10.1112/jlms/s1-11.1.55}；MathWorld, Mock Theta Function, (3)–(14)，以及 Mock modular form 的双边表示。\enspace\href{https://mathworld.wolfram.com/MockThetaFunction.html}{[查阅]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:32}{}\textcolor{gold}{\textbf{[32]}}\quad B. C. Berndt and Ö. Rebák. Explicit Values for Ramanujan’s Theta Function. Hardy–Ramanujan Journal 44 (2021), 41–50（2022年上线）；MathWorld, Ramanujan Theta Functions, (15)–(16)。\enspace\href{https://doi.org/10.46298/hrj.2022.8923}{[查阅]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:33}{}\textcolor{gold}{\textbf{[33]}}\quad S. Cooper. Ramanujan’s Theta Functions. Springer, 2017. Level 6: Ramanujan’s Cubic Continued Fraction, pp. 361–422。\enspace\href{https://ideas.repec.org/h/spr/sprchp/978-3-319-56172-1_7.html}{[查阅]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:34}{}\textcolor{gold}{\textbf{[34]}}\quad M. D. Schmidt. A catalog of interesting and useful Lambert series identities. Online Journal of Analytic Combinatorics 21 (2026), 1--22，式(1c)、(1g)。\enspace\href{https://combinatorialpress.com/ojac-articles/issue-21-2026/a-catalog-of-interesting-and-useful-lambert-series-identities/}{[查阅]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:35}{}\textcolor{gold}{\textbf{[35]}}\quad J. M. Borwein, P. B. Borwein and F. G. Garvan. Some cubic modular identities of Ramanujan. Transactions of the AMS 343 (1994), 35–47，式(1.1)。\enspace\href{https://qseries.org/fgarvan/papers/cubic.pdf}{[论文]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:36}{}\textcolor{gold}{\textbf{[36]}}\quad B. C. Berndt, Y.-S. Choi and S.-Y. Kang. The Problems Submitted by Ramanujan to the Journal of the Indian Mathematical Society. Contemporary Mathematics 236 (1999), 15–56. 问题289、524。\enspace\href{https://experts.illinois.edu/en/publications/the-problems-submitted-by-ramanujan-to-the-journal-of-the-indian--2/}{[出版信息]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:37}{}\textcolor{gold}{\textbf{[37]}}\quad B. Reznick. Equal sums of two cubes of quadratic forms. International Journal of Number Theory 17 (2021), no. 3, 761–786. 第1节式(1.1)。\enspace\href{https://doi.org/10.1142/S1793042120400308}{[DOI]}\enspace\href{https://arxiv.org/abs/2002.00888}{[预印本]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:38}{}\textcolor{gold}{\textbf{[38]}}\quad B. C. Berndt. Ramanujan's Notebooks, Part III. Springer, 1991. 拉玛努金—戈尔尼茨—戈登连分数；另见\href{https://doi.org/10.1007/s40065-016-0149-x}{相关研究}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:39}{}\textcolor{gold}{\textbf{[39]}}\quad B. C. Berndt et al. Ramanujan's Forty Identities for the Rogers--Ramanujan Functions. Memoirs of the AMS 188 (2007), no. 880, vi+96 pp.\enspace\href{https://doi.org/10.1090/memo/0880}{[DOI]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:40}{}\textcolor{gold}{\textbf{[40]}}\quad NIST DLMF, §23.18, Modular Transformations.\enspace\href{https://dlmf.nist.gov/23.18}{[查阅]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:41}{}\textcolor{gold}{\textbf{[41]}}\quad C. T. Preece. Theorems Stated by Ramanujan (X). Journal of the London Mathematical Society 6 (1931), 22–32.\enspace\href{https://doi.org/10.1112/jlms/s1-6.1.22}{[查阅]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:42}{}\textcolor{gold}{\textbf{[42]}}\quad S. Ramanujan. Some properties of $p(n)$, the number of partitions of $n$. Proceedings of the Cambridge Philosophical Society 19 (1919), 207–210.\enspace\href{https://ramanujan.sirinudi.org/Volumes/published/ram25.html}{[查阅]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:43}{}\textcolor{gold}{\textbf{[43]}}\quad NIST DLMF, §27.10，公式27.10.4、27.10.5。\enspace\href{https://dlmf.nist.gov/27.10.E5}{[查阅]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:44}{}\textcolor{gold}{\textbf{[44]}}\quad NIST DLMF, §16.4，Rogers--Dougall Very Well-Poised Sum，式16.4.9。\enspace\href{https://dlmf.nist.gov/16.4.E9}{[查阅]}\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:45}{}\textcolor{gold}{\textbf{[45]}}\quad K. Bringmann, W. Craig and K. Ono. Ramanujan’s partition generating functions modulo $\ell$. The Ramanujan Journal 68 (2025), article 85. \href{https://doi.org/10.1007/s11139-025-01241-0}{[DOI]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:46}{}\textcolor{gold}{\textbf{[46]}}\quad B. C. Berndt and K. Ono. Ramanujan’s Unpublished Manuscript on the Partition and Tau Functions with Proofs and Commentary. Séminaire Lotharingien de Combinatoire 42 (1999), B42c. \href{https://www.mat.univie.ac.at/~slc/wpapers/s42berndt.pdf}{[查阅]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:47}{}\textcolor{gold}{\textbf{[47]}}\quad S. Ahlgren and K. Ono. Congruence properties for the partition function. PNAS 98 (2001), 12882–12884. \href{https://doi.org/10.1073/pnas.191488598}{[DOI]}；\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC60793/}{[全文]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:48}{}\textcolor{gold}{\textbf{[48]}}\quad Y. Fan, E. X. W. Xia and X. Zhao. New equalities and inequalities for the ranks and cranks of partitions. Advances in Applied Mathematics 146 (2023), 102486. 式(1.4)。\href{https://doi.org/10.1016/j.aam.2023.102486}{[DOI]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:49}{}\textcolor{gold}{\textbf{[49]}}\quad B. Chen. Mock theta functions and Appell–Lerch sums. Journal of Inequalities and Applications 2018, 156. 定理3.1，式(3.1)—(3.7)。\href{https://doi.org/10.1186/s13660-018-1748-1}{[DOI]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:50}{}\textcolor{gold}{\textbf{[50]}}\quad W. C. W. Li. The Ramanujan conjecture and its applications. Philosophical Transactions of the Royal Society A 378 (2020), no. 2163, 20180441（2019年12月9日在线发表），第2(a)节。 \href{https://doi.org/10.1098/rsta.2018.0441}{[DOI]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:51}{}\textcolor{gold}{\textbf{[51]}}\quad NIST DLMF, §19.2（式19.2.8），§19.7（式19.7.1），§19.20（式19.20.2），§20.9（式20.9.4—5）。\enspace\href{https://dlmf.nist.gov/19.2}{[定义]}\enspace\href{https://dlmf.nist.gov/19.7.E1}{[勒让德关系]}\enspace\href{https://dlmf.nist.gov/20.9}{[Theta 关系]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:52}{}\textcolor{gold}{\textbf{[52]}}\quad NIST DLMF, §5.12、§5.13，式5.12.5（三角贝塔积分）、5.13.4（拉玛努金贝塔积分）。\enspace\href{https://dlmf.nist.gov/5.12.E5}{[三角贝塔积分]}\enspace\href{https://dlmf.nist.gov/5.13.E4}{[拉玛努金积分]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:53}{}\textcolor{gold}{\textbf{[53]}}\quad S. O. Warnaar. Ramanujan’s ${}_1\psi_1$ summation. Notices of the AMS 60 (2013), no. 1, 18–22. 第2节（解析延拓证明）。\enspace\href{https://www.math.ucdavis.edu/~tracy/courses/math205A/Warnaar.pdf}{[作者综述]}；\href{https://arxiv.org/abs/1206.2435}{[预印本]}。\par\vspace{3.5pt}
+
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:54}{}\textcolor{gold}{\textbf{[54]}}\quad B. C. Berndt and H. H. Chan. Some Values for the Rogers--Ramanujan Continued Fraction. Canadian Journal of Mathematics 47 (1995), 897–914. 式(0.3)。\href{https://doi.org/10.4153/CJM-1995-046-5}{[DOI]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:55}{}\textcolor{gold}{\textbf{[55]}}\quad J. H. Yi. Evaluations of the Rogers--Ramanujan continued fraction $R(q)$ by modular equations. Acta Arithmetica 97 (2001), no. 2, 103--127. 第105页式(1.6)（互反定理）。\href{https://doi.org/10.4064/aa97-2-2}{[DOI]}；\href{https://www.impan.pl/shop/en/publication/transaction/download/product/82412}{[论文]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:56}{}\textcolor{gold}{\textbf{[56]}}\quad V. Knibbeler, S. Lombardo and A. P. Veselov. Automorphic Lie Algebras and Modular Forms. International Mathematics Research Notices, 2023, no. 6, 5209–5262. 式(6)—(8)。\href{https://doi.org/10.1093/imrn/rnab376}{[DOI]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:57}{}\textcolor{gold}{\textbf{[57]}}\quad NIST DLMF, §15.8（式15.8.18），§16.12（式16.12.2），§19.4（式19.4.1）。\href{https://dlmf.nist.gov/15.8}{[二次变换]}\enspace\href{https://dlmf.nist.gov/16.12}{[Clausen 公式]}\enspace\href{https://dlmf.nist.gov/19.4}{[求导]}。\par\vspace{3.5pt}
+
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:58}{}\textcolor{gold}{\textbf{[58]}}\quad NIST DLMF, §17.12，式17.12.3、17.12.4、17.12.6（贝利对及弱贝利引理）；§17.8，式17.8.3（五重积恒等式）。\enspace\href{https://dlmf.nist.gov/17.12}{[贝利引理]}\enspace\href{https://dlmf.nist.gov/17.8.E3}{[五重积]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:59}{}\textcolor{gold}{\textbf{[59]}}\quad M. D. Hirschhorn. A short and simple proof of Ramanujan's mod 11 partition congruence. Journal of Number Theory 139 (2014), 205--209，第2节。\enspace\href{https://doi.org/10.1016/j.jnt.2013.12.014}{[DOI]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:60}{}\textcolor{gold}{\textbf{[60]}}\quad F. G. Garvan. Transformation properties for Dyson's rank function. Transactions of the American Mathematical Society 371 (2019), 199--248. 预印本 arXiv:1601.05781，式(1.1)、(1.2)。\enspace\href{https://arxiv.org/abs/1601.05781}{[预印本]}；\href{https://qseries.org/fgarvan/papers/dysontrans.pdf}{[作者全文，第2页]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:61}{}\textcolor{gold}{\textbf{[61]}}\quad W. Y. C. Chen, K. Q. Ji and E. H. Liu. Partition identities for Ramanujan's third-order mock theta functions. Quarterly Journal of Mathematics 63 (2012), 353--365；作者预印本定理1.1--1.3。\enspace\href{https://doi.org/10.1093/qmath/haq039}{[DOI]}\enspace\href{https://arxiv.org/abs/1006.3194}{[预印本]}。\par\vspace{3.5pt}
+
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:62}{}\textcolor{gold}{\textbf{[62]}}\quad W. Stein. Modular Forms, A Computational Approach. AMS, 2007. 第9章（消失阶判别与 Sturm 上界）。\href{https://www.wstein.org/books/modform/modform/newforms.html}{[电子版]}；\href{https://www.lmfdb.org/knowledge/show/cmf.sturm_bound}{[上界说明]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:63}{}\textcolor{gold}{\textbf{[63]}}\quad J. Voight. Quaternion Algebras. Springer, 2021. 第40章，定理40.4.4及40.4.5（Theta 级数的层数与特征标）。\href{https://doi.org/10.1007/978-3-030-56694-4_40}{[章节]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:64}{}\textcolor{gold}{\textbf{[64]}}\quad K. Ono. The Web of Modularity. AMS, 2004. 定理1.64、1.65（$\eta$ 商及尖点阶），第1章（Hecke 算子）。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:65}{}\textcolor{gold}{\textbf{[65]}}\quad H. Cohen. A Course in Computational Algebraic Number Theory. Springer, 1993. 第5章（约化二次型、类数与复乘法计算）；另参见 \href{https://fredrikj.net/fdoc/html/acb_modular/class-polynomials.html}{Hilbert 类多项式说明}。\par\vspace{3.5pt}
+
+
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:66}{}\textcolor{gold}{\textbf{[66]}}\quad G. Bhatnagar. Ramanujan's $q$-continued fractions. In Applications and q-extensions of hypergeometric functions, Contemporary Mathematics 819, AMS, 2025, 199--219. 预印本 arXiv:2208.12656，式(3.1)、(3.2a)--(3.2c)。\href{https://arxiv.org/abs/2208.12656}{[预印本]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:67}{}\textcolor{gold}{\textbf{[67]}}\quad G. E. Andrews and B. C. Berndt. Ramanujan's Lost Notebook, Part I. Springer, 2005. 第6章，推论6.2.7、6.2.8及其证明（第154页附近）。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:68}{}\textcolor{gold}{\textbf{[68]}}\quad S. Ramanujan. Some definite integrals connected with Gauss's sums. Messenger of Mathematics 44 (1915), 75--85. 第4节式(33)、(34)及第6节。\href{https://ramanujan.sirinudi.org/Volumes/published/ram12.html}{[原始论文转录]}；另见 \href{https://dlmf.nist.gov/7.2.E9}{DLMF 7.2.9}（Fresnel 积分）。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:69}{}\textcolor{gold}{\textbf{[69]}}\quad L. J. Slater. Further identities of the Rogers--Ramanujan type. Proceedings of the London Mathematical Society (2) 54 (1952), 147--167。\href{https://doi.org/10.1112/plms/s2-54.2.147}{[DOI]}。\par\vspace{3.5pt}
+
+
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:70}{}\textcolor{gold}{\textbf{[70]}}\quad H. H. Chan and S. Cooper. Rational analogues of Ramanujan's series for $1/\pi$. Mathematical Proceedings of the Cambridge Philosophical Society 153 (2012), 361--383. 定理2.1、表2--5。\href{https://doi.org/10.1017/S0305004112000254}{[DOI]}；\href{https://mrc.sdu.edu.cn/ziliao/67.pdf}{[全文]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:71}{}\textcolor{gold}{\textbf{[71]}}\quad Y. Zhao. A modular proof of two of Ramanujan's formulae for $1/\pi$. Journal of the Australian Mathematical Society 109 (2020), 131--144. 式(1.2)。\href{https://doi.org/10.1017/S1446788718000599}{[DOI]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:72}{}\textcolor{gold}{\textbf{[72]}}\quad Y.-S. Choi. Modular transformations involving the Mordell integral in Ramanujan's lost notebook. Pacific Journal of Mathematics 272 (2014), no. 1, 59--85. 第80页式(44)。\href{https://doi.org/10.2140/pjm.2014.272.59}{[DOI]}；\href{https://msp.org/pjm/2014/272-1/pjm-v272-n1-p03-s.pdf}{[全文]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:73}{}\textcolor{gold}{\textbf{[73]}}\quad Y. Sanada. Some identities relating mock theta functions which are derived from denominator identity. Mathematical Journal of Okayama University 51 (2009), 121--131. 第122页定义2，第123页式(1.2)--(1.5)，第125页式(1.11)及第3节。\href{https://www.math.okayama-u.ac.jp/mjou/mjou51/_08_Sanada.pdf}{[全文]}。\par\vspace{3.5pt}
+
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:74}{}\textcolor{gold}{\textbf{[74]}}\quad J. M. Borwein and P. B. Borwein. Pi and the AGM. Wiley, 1987, p. 298. 二阶奇异模数的完全椭圆积分求值。\enspace\href{https://mathworld.wolfram.com/EllipticIntegralSingularValue.html}{[特殊值资料]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:75}{}\textcolor{gold}{\textbf{[75]}}\quad G. E. Andrews, A. Dixit and A. J. Yee. Partitions associated with the Ramanujan/Watson mock theta functions $\omega(q),\nu(q)$ and $\phi(q)$. Research in Number Theory 1 (2015), 19. 预印本第14页式(45)--(48)。\enspace\href{https://doi.org/10.1007/s40993-015-0020-8}{[DOI]}；\href{https://arxiv.org/abs/1502.06860v2}{[预印本]}。\par\vspace{3.5pt}
+
+
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:76}{}\textcolor{gold}{\textbf{[76]}}\quad W. de A. Pribitkin and B. Williams. Short proof of Rademacher's formula for partitions. Research in Number Theory 5 (2019), 17. 预印本 arXiv:1801.06244，引理2(ii)、引理3及定理4。\href{https://doi.org/10.1007/s40993-019-0155-0}{[DOI]}；\href{https://arxiv.org/abs/1801.06244}{[预印本]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:77}{}\textcolor{gold}{\textbf{[77]}}\quad H. Rademacher. A convergent series for the partition function $p(n)$. PNAS 23 (1937), 78--84. \href{https://doi.org/10.1073/pnas.23.2.78}{[DOI]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:78}{}\textcolor{gold}{\textbf{[78]}}\quad M. Eberl and L. C. Paulson. Rademacher's Series for the Partition Function. Archive of Formal Proofs, 2026-07-03. \href{https://isa-afp.org/entries/Rademacher_Series.html}{[形式化证明项目]}。\par\vspace{3.5pt}
+
+
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:79}{}\textcolor{gold}{\textbf{[79]}}\quad W. Duke. Continued fractions and modular functions. Bulletin of the American Mathematical Society 42 (2005), 137--162. 第6节，作者预印本第15页式(6.4)、(6.5)及其后主模函数论述。\href{https://doi.org/10.1090/S0273-0979-05-01047-5}{[DOI]}；\href{https://www.math.ucla.edu/~wdduke/preprints/bams4.pdf}{[作者预印本]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:80}{}\textcolor{gold}{\textbf{[80]}}\quad O. Perron. Über die Preece'schen Kettenbrüche. Sitzungsberichte der Bayerischen Akademie der Wissenschaften, mathematisch-naturwissenschaftliche Klasse, Jahrgang 1953 (1954), 21--56. 第22页式(1.2)、(1.4)。\href{https://publikationen.badw.de/en/003383728}{[原始扫描]}。\par\vspace{3.5pt}
+
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:81}{}\textcolor{gold}{\textbf{[81]}}\quad E. S. Lee and N. Leong. New explicit bounds for Mertens function and the reciprocal of the Riemann zeta-function. arXiv:2208.06141v5 (2026), 摘要（经典零点自由区域型的无条件 Mertens 估计）。\href{https://arxiv.org/abs/2208.06141v5}{[预印本]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:82}{}\textcolor{gold}{\textbf{[82]}}\quad K. Ono and S. Trebat-Leder. The 1729 K3 surface. Research in Number Theory 2 (2016), 26. 第1.1节，式(1.1)及第441号问题。\href{https://doi.org/10.1007/s40993-016-0058-2}{[DOI]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:83}{}\textcolor{gold}{\textbf{[83]}}\quad D. Zagier. Ramanujan's congruences for partitions modulo 5, 7 and 11. 作者公开稿，第1页。\href{https://people.mpim-bonn.mpg.de/zagier/files/preprints/RamanujanCongruence.pdf}{[全文]}。\par\vspace{3.5pt}
+\noindent\hangindent=2em\hangafter=1 \hypertarget{ref:84}{}\textcolor{gold}{\textbf{[84]}}\quad A. O. L. Atkin. Proof of a conjecture of Ramanujan. Glasgow Mathematical Journal 8 (1967), 14--32. \href{https://doi.org/10.1017/S0017089500000045}{[DOI]}。\par\vspace{3.5pt}
+\end{document}
