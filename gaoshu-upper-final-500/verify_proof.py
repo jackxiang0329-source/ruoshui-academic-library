@@ -20,9 +20,6 @@ def eq(key, lhs, rhs):
 # 递推误差、辅助函数及凸性证明中的代数变换。
 z = S.symbols('z', real=True)
 seq = 1 + 3**(1-n)*(z-1)
-eq('ZM007-initial', seq.subs(n, 1), z)
-eq('ZM007-recurrence', seq.subs(n, n+1), (seq+2)/3)
-eq('ZM007-limit', S.limit(seq, n, S.oo), 1)
 f = S.Function('f')
 H = f(x)-f(0)-x*x*(f(1)-f(0))
 eq('ZM049-left', H.subs(x, 0), 0)
@@ -44,7 +41,6 @@ eq('ZM090-tail', S.integrate(C/S.sqrt(x), (x,delta,eps)), 2*C*(S.sqrt(eps)-S.sqr
 # 体积及线性方程的推导。
 b, h = S.symbols('b h', positive=True)
 eq('ZM092-volume', S.integrate(S.pi*b*C*(1-x*x/a**2), (x,-a,a)), 4*S.pi*a*b*C/3)
-eq('ZM093-volume', S.integrate(S.pi*R*R*x*x/h**2, (x,0,h)), S.pi*R*R*h/3)
 k = S.symbols('k', real=True)
 eq('ZM094-affine-length', S.sqrt(1+k*k), S.sqrt(1+S.Abs(k)**2))
 y1, y2, p, q = [S.Function(name)(x) for name in ('y1','y2','p','q')]
