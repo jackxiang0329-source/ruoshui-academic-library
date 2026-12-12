@@ -904,3 +904,53 @@ function auditRadauArithmetic(){
  return {cases,exact:cases,groups};
 }
 console.log(JSON.stringify({radauArithmeticAudit:auditRadauArithmetic()},null,2));
+
+function auditMassiveHyperbolic(){
+ let cases=0,maxerr=0;const groups={};
+ function check(g,a,b,tol=1e-9){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" ("+e+")");cases++;groups[g]=(groups[g]||0)+1;maxerr=Math.max(maxerr,e)}
+ function simp(f,a,b,n=16384){let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return (b-a)*v/(3*n)}
+ function gamma(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.PI/(Math.sin(Math.PI*z)*gamma(1-z));z--;let a=.99999999999980993;for(let j=0;j<c.length;j++)a+=c[j]/(z+j+1);let t=z+c.length-.5;return Math.sqrt(2*Math.PI)*t**(z+.5)*Math.exp(-t)*a}
+ const B=(a,b)=>gamma(a)*gamma(b)/gamma(a+b);
+ function heat(a,m,d,r){return simp(y=>Math.exp((a-d/2)*y-m*m*Math.exp(y)-r*r/4*Math.exp(-y)),-50,25)/((4*Math.PI)**(d/2)*gamma(a))}
+ for(const d of [1,2,3,4])for(const a of [.5,1,1.5,2,3])for(const m of [.7,1,2])for(const r of [.3,1,2]){
+  const nu=a-d/2,K=simp(t=>Math.exp(-m*r*Math.cosh(t))*Math.cosh(nu*t),0,15);
+  check("I612 heat versus Bessel integral",heat(a,m,d,r),2*(r/(2*m))**nu*K/((4*Math.PI)**(d/2)*gamma(a)));
+ }
+ // In dimension one B_{1,m}=exp(-m|x|)/(2m). Direct convolution against the same form.
+ for(const m of [.6,1,2])for(const n of [.7,1,2])for(const r of [0,.5,2]){
+  const f=y=>Math.exp(-m*Math.abs(r-y)-n*Math.abs(y))/(4*m*n);
+  const lhs=simp(f,-100,0)+simp(f,0,r)+simp(f,r,100);
+  // B_{2,M}(r) = exp(-Mr)(1+Mr)/(4M^3)
+  const rhs=simp(u=>{let M=Math.sqrt(u*m*m+(1-u)*n*n);return Math.exp(-M*r)*(1+M*r)/(4*M**3)},0,1);
+  check("I613 one-dimensional different mass convolution",lhs,rhs)
+ }
+ for(const m of [.5,1,2])for(const q of [-.5,0,.5,1,2,3]){
+  // normalized B_{1,m} density in d=1; remove r=0 singularity by r=v^2.
+  const lhs=simp(v=>v===0?(q===-.5?2*m:0):2*m*v**(2*q+1)*Math.exp(-m*v*v),0,Math.sqrt(100/m));
+  check("I614 radial exponential moment",lhs,(2/m)**q*gamma((1+q)/2)*gamma(1+q/2)/gamma(.5));
+ }
+ for(const m of [.5,1,2])for(const a of [.5,1,1.5,2,3])for(const d of [1,2,3]){
+  if(4*a<=d)continue;
+  // Integrate frequency radius after beta substitution t=r^2/(m^2+r^2).
+  // Logit coordinate handles endpoint singularities of all these half-integer parameters.
+  const x=d/2,y=2*a-x,rad=simp(v=>{const t=1/(1+Math.exp(-v));return Math.exp(x*v-2*a*Math.log1p(Math.exp(v)))},-120,120);
+  const area=2*Math.PI**(d/2)/gamma(d/2);
+  const lhs=area*m**(d-4*a)*rad/(2*(2*Math.PI)**d);
+  check("I615 frequency square norm",lhs,gamma(2*a-d/2)*m**(d-4*a)/((4*Math.PI)**(d/2)*gamma(2*a)));
+ }
+ for(const p of [.5,1,2,3])for(const q of [.5,1,2,4])for(const h of [-2,-.4,0,1,2]){
+  const lhs=simp(x=>Math.cosh(x)**(-p)*Math.cosh(x-h)**(-q),-60,60);
+  // Evaluate the Euler integral in logit coordinate instead of evaluating the same real-line integrand.
+  const A=(p+q)/2;
+  const rhs=2**(p+q-1)*Math.exp(-q*h)*simp(y=>Math.exp(A*y-p*Math.log1p(Math.exp(y))-q*Math.log1p(Math.exp(y-2*h))),-120,120);
+  check("I616 beta Euler representation",lhs,rhs)
+ }
+ for(const h of [-4,-2,-.5,0,.2,1,3]){
+  const c=simp(x=>1/(Math.cosh(x)*Math.cosh(x-h)),-40,40);
+  const d=simp(x=>1/(Math.cosh(x)**2*Math.cosh(x-h)**2),-40,40);
+  check("I617 first shifted overlap",c,h===0?2:2*h/Math.sinh(h));
+  check("I617 squared shifted overlap",d,h===0?4/3:4*(h*Math.cosh(h)-Math.sinh(h))/Math.sinh(h)**3);
+ }
+ return {cases,maxerr,groups};
+}
+console.log(JSON.stringify({massiveHyperbolicAudit:auditMassiveHyperbolic()},null,2));
