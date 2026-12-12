@@ -1849,3 +1849,28 @@ function auditAppellBoundary(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({appellBoundaryAudit:auditAppellBoundary()},null,2));
+
+function auditBubbleSpectrum(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ function G(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.PI/(Math.sin(Math.PI*z)*G(1-z));z-=1;let a=.9999999999998099;for(let i=0;i<c.length;i++)a+=c[i]/(z+i+1);let t=z+7.5;return Math.sqrt(2*Math.PI)*t**(z+.5)*Math.exp(-t)*a}
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f,l,h,N){let d=(h-l)/N/2,sum=0;for(let i=0;i<N;i++){let c=l+(2*i+1)*d;for(let j=0;j<4;j++)sum+=d*W[j]*(f(c-d*X[j])+f(c+d*X[j]))}return sum}
+ for(const m of [.4,1,2])for(const n of [.6,1,3])for(const z of [0,.1,1,4,12]){
+  const M=m+n,th=M*M,gap=4*m*n,den=u=>u*m*m+(1-u)*n*n+u*(1-u)*z;
+  const d2=quad(u=>1/den(u),0,1,96);
+  ck("I729 spectrum",d2,quad(t=>{let v=Math.exp(t),s=th+v;return 2*Math.sqrt(v/(v+gap))/(s+z)},-160,160,1280));
+  for(const k of [.25,.5,.75]){
+   const pref=G(1-k)/G(2-2*k),val=G(k)*quad(u=>den(u)**(-k),0,1,96);
+   const spec=(t,j)=>{let v=Math.exp(t),s=th+v;return pref*Math.exp(t+(.5-k)*(t+Math.log(v+gap))+(k-1)*Math.log(s)-(j+1)*Math.log(s+z))};
+   ck("I730 continuous parameter spectrum",val,quad(t=>spec(t,0),-160,160,1280));
+   ck("I730 first derivative",G(k+1)*quad(u=>u*(1-u)*den(u)**(-k-1),0,1,96),quad(t=>spec(t,1),-160,160,1280));
+  }
+  const exact=z===0?2*Math.sqrt(Math.PI)/M:2*Math.sqrt(Math.PI)*Math.atan(Math.sqrt(z)/M)/Math.sqrt(z);
+  ck("I731 three dimensional closed form",Math.sqrt(Math.PI)*quad(u=>1/Math.sqrt(den(u)),0,1,96),exact);
+  const reduced=quad(u=>Math.log1p(u*(1-u)*z/(u*m*m+(1-u)*n*n)),0,1,96);
+  ck("I732 subtracted spectrum",reduced,quad(t=>{let v=Math.exp(t),s=th+v;return z*v*Math.sqrt(v*(v+gap))/(s*s*(s+z))},-160,160,1280));
+  ck("I732 subtracted derivative",quad(u=>u*(1-u)/den(u),0,1,96),quad(t=>{let v=Math.exp(t),s=th+v;return v*Math.sqrt(v*(v+gap))/(s*(s+z)**2)},-160,160,1280));
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({bubbleSpectrumAudit:auditBubbleSpectrum()},null,2));
