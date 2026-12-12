@@ -1740,3 +1740,43 @@ function auditMixedBesselMellin(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({mixedBesselMellinAudit:auditMixedBesselMellin()},null,2));
+
+function auditRamanujanDivisor(){
+ let cases=0,maxerr=0;const groups={};
+ function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
+ const mu=n=>{let s=1;for(let d=2;d*d<=n;d++)if(n%d===0){n/=d;s=-s;if(n%d===0)return 0}return n>1?-s:s};
+ const divisors=n=>Array.from({length:n},(_,i)=>i+1).filter(d=>n%d===0);
+ const c=(q,n)=>divisors(gcd(q,n)).reduce((s,d)=>s+d*mu(q/d),0);
+ const phi=q=>Array.from({length:q},(_,i)=>i+1).filter(a=>gcd(a,q)===1).length;
+ function sigma(n,a,D=Infinity){return divisors(n).filter(d=>d<=D).reduce((s,d)=>s+d**(-a),0)}
+ // I716: independently count finite common multiples; verify nonnegative tail bound.
+ for(const N of [12,24,60,100])for(const a of [.2,.5,1,2])for(const D of [1,3,8]){
+  let direct=0,rhs=0,bound=0;
+  for(let n=1;n<=N;n++)direct+=(sigma(n,a)-sigma(n,a,D))**2/N;
+  for(let d=D+1;d<=N;d++)for(let e=D+1;e<=N;e++){let L=lcm(d,e),w=(d*e)**(-a);rhs+=w*Math.floor(N/L)/N;bound+=w/L}
+  ck("I716 finite common multiples",direct,rhs);ck("I716 upper bound",Math.max(0,direct-bound),0)
+ }
+ // I717: finite regrouping of truncated Ramanujan expansion.
+ for(let n=1;n<=32;n++)for(const Q of [4,9,16,30])for(const a of [.2,.7,1.5]){
+  let s=0,r=0;for(let q=1;q<=Q;q++)s+=c(q,n)*q**(-1-a);
+  for(const d of divisors(n))for(let k=1;k<=Q/d;k++)r+=d**(-a)*mu(k)*k**(-1-a);
+  ck("I717 finite Mobius regrouping",s,r)
+ }
+ // I718: shifted finite orthogonality over actual periods, plus finite divisor identity.
+ for(let q=1;q<=12;q++)for(let r=1;r<=12;r++)for(const h of [0,1,3,8]){
+  let L=lcm(q,r),s=0;for(let n=1;n<=L;n++)s+=c(q,n)*c(r,n+h);
+  ck("I718 exact shifted orthogonality",s/L,q===r?c(q,h):0)
+ }
+ // I719: truncated spectral norm by direct averaging over common period.
+ const period=840;
+ for(const a of [.2,.5,1,2])for(let Q=1;Q<=6;Q++)for(const P of [7,8]){
+  let s=0,t=0;for(let n=1;n<=period;n++){let v=0;for(let q=Q+1;q<=P;q++)v+=c(q,n)*q**(-1-a);s+=v*v/period}
+  for(let q=Q+1;q<=P;q++)t+=phi(q)*q**(-2-2*a);
+  ck("I719 finite Parseval tail",s,t)
+ }
+ // Exact finite summatory totient rearrangement underlying the sharp asymptotic.
+ for(let N=1;N<=100;N++){let s=0,t=0;for(let q=1;q<=N;q++)s+=phi(q);for(let d=1;d<=N;d++){let k=Math.floor(N/d);t+=mu(d)*k*(k+1)/2}ck("I719 summatory totient",s,t)}
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({ramanujanDivisorAudit:auditRamanujanDivisor()},null,2));
