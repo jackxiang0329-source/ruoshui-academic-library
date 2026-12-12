@@ -6,7 +6,7 @@ from itertools import combinations
 import argparse, re, unicodedata, csv, io
 from assemble import SPECS
 ROOT = Path(__file__).resolve().parent
-# 第十八至二十轮新标准编者初评：选择具有非例行构造、严格锐界/反例或多层推理的题目。
+# 第十八至二十一轮新标准编者初评：选择具有非例行构造、严格锐界/反例或多层推理的题目。
 # 旧版“压轴”标签不自动等价于竞赛级；所有未复评项保持待复评。
 COMPETITION = {
     'TK060':'倒数代换后检验两个半轴常数与零点导数',
@@ -70,6 +70,18 @@ COMPETITION = {
     'ZM084':'奇异端点截断、积分柯西、等号排除及显式光滑逼近证明锐性',
     'ZM099':'以正弦测试函数及两次分部积分比较零点间隔，处理严格条件与锐性',
     'ZM100':'倒数变换给出严格爆破界，结合单调性及局部延拓排除有限端点值',
+    'PD017':'构造对数的对数尺度上振荡的数列，控制相邻与倍增比值并以双指数子列否定收敛',
+    'ZM003':'两次不同尺度的尾和夹逼推出离散凸可和数列的二阶尾差，幂次反例证明锐性',
+    'ZM026':'双尺度递归展开与二项式收缩估计，同时构造临界分数幂连续解',
+    'ZM031':'利用全整数次正反迭代的次序约束，证明逆函数平均方程的平移刚性',
+    'ZM082':'两层最优不等式、等号传播与保持连续性的阶跃逼近',
+    'ZM088':'从反常积分柯西条件反推点值衰减，并构造可和面积的非一致连续尖峰族',
+    'ZM090':'双侧差商夹逼渐近密度，严格区分固定相对步长与趋零步长的极限顺序',
+    'ZM094':'由弧长约束的点态向量支撑不等式建立全局面积最优及圆弧唯一性',
+    'ZM095':'固定面积与限高约束下的加权重排，保持面积的连续逼近并证明不可达性',
+    'ZM096':'行列式恒等式、单零点与端点符号、比值单调性共同证明交错零点定理',
+    'PD074':'分部积分把全称命题化为权导数符号条件，利用局部多项式凸起证明必要性',
+    'PD081':'在零均值与单位二次积分两个约束下构造显式归一化多项式，证明最大点值可任意大',
 }
 
 def normalize(s):
@@ -123,7 +135,7 @@ def main():
         score=len(a&b)/max(1,len(a|b))
         if score>=0.55:candidates.append((score,i,j))
     candidates.sort(key=lambda r:(-r[0],r[1],r[2]))
-    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-20.tsv'
+    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-21.tsv'
     if args.check: assert qpath.read_text(encoding='utf-8')==near,'候选清单过期'
     else:qpath.write_text(near,encoding='utf-8')
     print('500/500 个主考点标签互异；规范化题干完全重复 0 组；待语义复核候选',len(candidates),'组')

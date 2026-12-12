@@ -34,15 +34,11 @@ eq('ZM076-expand', (x-c)**2-x*x, -2*c*x+c*c)
 eq('ZM076-odd-example', S.integrate(x*(1+x*x), (x, -a, a)), 0)
 eq('ZM081-substitute', (1/t**2)/(1+1/t**2), 1/(1+t*t))
 eq('ZM081-total', S.integrate(1/(1+x*x), (x, 0, S.oo)), S.pi/2)
-eq('ZM082-complete-square', (A-2*lam*B+lam*lam*D).subs(lam, B/D), A-B*B/D)
 eq('ZM086-constant', S.integrate(c*(x-S.Rational(1,2)), (x,0,1)), 0)
-eq('ZM088-tail', S.integrate(x**(-2), (x,R,T)), 1/R-1/T)
-eq('ZM090-tail', S.integrate(C/S.sqrt(x), (x,delta,eps)), 2*C*(S.sqrt(eps)-S.sqrt(delta)))
 # 体积及线性方程的推导。
 b, h = S.symbols('b h', positive=True)
 eq('ZM092-volume', S.integrate(S.pi*b*C*(1-x*x/a**2), (x,-a,a)), 4*S.pi*a*b*C/3)
 k = S.symbols('k', real=True)
-eq('ZM094-affine-length', S.sqrt(1+k*k), S.sqrt(1+S.Abs(k)**2))
 y1, y2, p, q = [S.Function(name)(x) for name in ('y1','y2','p','q')]
 W = y1*S.diff(y2,x)-S.diff(y1,x)*y2
 repl = {S.diff(y,x,2): -p*S.diff(y,x)-q*y for y in (y1,y2)}

@@ -33,8 +33,6 @@ eq('XZ099-ode',S.diff(y,x),1+(y-x)**2+2*(y-x));eq('XZ099-ic',y.subs(x,0),1)
 f=x*x+x**R(7,3)
 eq('PD028-second',S.diff(f,x,2),2+R(28,9)*x**R(1,3))
 f=20*x**3-30*x*x+12*x-1
-for k in range(3):eq('PD081-moment'+str(k),S.integrate(x**k*f,(x,0,1)),0)
-eq('PD081-factor',f,(2*x-1)*(10*x*x-10*x+1))
 y=x*S.sin(2*x)/4
 eq('PD092-resonance',S.diff(y,x,2)+4*y,S.cos(2*x))
 eq('ZM007-increment',1/(u*(1-u))-1/u,1/(1-u))

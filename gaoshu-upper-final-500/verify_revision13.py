@@ -34,7 +34,6 @@ eq('PD043-endpoints',f.subs(x,0)+f.subs(x,1),0);eq('PD043-first',S.diff(f,x).sub
 eq('PD065',((x+2*S.pi)+S.sin(x+2*S.pi))-(x+S.sin(x)),2*S.pi)
 eq('PD085',2*S.pi*(S.integrate(-x,(x,-1,0))+S.integrate(x,(x,0,1))),2*S.pi)
 y=x*S.sin(x)/2;eq('PD095-ode',S.diff(y,x,2)+y,S.cos(x));eq('PD095-shift',y.subs(x,x+2*S.pi)-y,S.pi*S.sin(x))
-eq('ZM003-counterexample',(-1)**(n+1)-(-1)**n,-2*(-1)**n)
 eq('ZM037-auxiliary',S.diff(a*x*(b-x)/2,x,2),-a)
 eq('ZM067-converse',S.integrate(c*x*x,(x,0,t)),c*t**3/3)
 print(f'第十三轮新增关键式抽检：{len(checks)}/{len(checks)} 通过。')

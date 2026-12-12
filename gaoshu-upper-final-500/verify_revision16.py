@@ -14,7 +14,6 @@ y=-x+2*x*x-5*x**3/2
 eq('TK022-implicit',S.series(x*S.exp(y)+y-x*x,x,0,4).removeO(),0)
 m=S.symbols('m',integer=True,positive=True)
 f=t**m*S.sin(1/t**2)
-eq('TK029-second',S.diff(f,t,2),m*(m-1)*t**(m-2)*S.sin(1/t**2)-(4*m-6)*t**(m-4)*S.cos(1/t**2)-4*t**(m-6)*S.sin(1/t**2))
 F=S.log(1+x)-2*x/(2+x); G=x**3/(1+x)**3
 eq('TK036-ratio',S.diff(F,x)/S.diff(G,x),(1+x)**3/(3*(2+x)**2))
 eq('TK036-sharp',S.limit(F/G,x,0,dir='+'),R(1,12))
