@@ -189,6 +189,12 @@
 
 [第二十二轮审校记录](audit/round-22.md) · [修订明细](revision22.tsv) · [独立考点登记](topic-register.tsv) · [相似候选](audit/topic-similarity-22.tsv)。
 
+## 第二十三轮：竞赛级精编及全书回归
+
+实际改写17题（填空2、选择4、判断5、证明6）并重写解析。最新难度标签0/69/226/205，原难题431道（86.2%）；新增4道竞赛级初审题、1道旧题复评通过，累计84道，尚差166道达到至少250道竞赛级硬指标。500个主考点名称互异，完全重复题干0组；唯一文字相似候选沿用人工复核保留结论。十五套数学脚本实际通过749项；152页兼容双次编译、七类日志零错误、1500条PDF实际导航与100道选择题同页检查全部通过。正式 ElegantBook 编译、远端 CI 全量验收及语义、视觉终审仍待完成。
+
+[第二十三轮记录](audit/round-23.md) · [修订明细](revision23.tsv) · [独立考点登记](topic-register.tsv)。
+
 ## 编译与最终验收
 
 依赖 Python 3、XeLaTeX、中文字体、ElegantBook 文档类及相应宏包（amsmath、amssymb、geometry、xcolor、enumitem、fancyhdr、booktabs、draftwatermark、needspace、hyperref）。数学抽检另需 SymPy 1.14.0；PDF 导航验收另需 PyMuPDF 1.26.7。
@@ -205,4 +211,4 @@ python3 verify_pdf.py build/elegantbook/main.pdf
 
 编辑原始分册后先执行 `python3 assemble.py` 同步派生正文。正式构建输出 `build/elegantbook/main.pdf`、`main.log`、`build-result.json`；构建脚本验证实际文档类并拒绝缺字、溢出、未定义引用等指定日志错误。缺少 ElegantBook 时可使用 `python3 build_book.py --compat` 做兼容诊断，产物位于 `build/compat/`，不可作为正式成书。
 
-当前状态：第二十二轮完整兼容版149页，717项关键式检查、500题结构与主考点名称、1500条实际PDF导航通过；原评级难题84%，竞赛级编者初审79道，尚差171道。正式编译、全文语义复核、剩余解析深化及视觉终审仍待完成。
+当前状态：第二十三轮完整兼容版152页，749项关键式、500题结构与主考点名称、1500条实际PDF导航通过；基础题0，原难题86.2%，竞赛级编者初审84道，尚差166道。正式编译、语义复核、剩余解析深化及视觉终审仍待完成。
