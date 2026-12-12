@@ -7586,4 +7586,83 @@ $R_H(s,t)-R_H(s,T)R_H(t,T)/T^{2H}$，即 Gaussian 条件协方差；其有限维
 $T^{2H+2}[1/(2H+2)-1/4]$，化简即得。$H=1/2$、$T=1$ 时恢复 I270 的方差 $1/12$。该条是 I636 的条件投影推论，不能把一般 $H$ 的桥写成普通线性扣除 $B_H(t)-(t/T)B_H(T)$。
 \end{proof}
 \Source{新增：I270、I634、I636；Gaussian 正交投影}
+\chapter{基数 B 样条的积分、离散矩与逼近}
+记 $b_n=\mathbf1_{[0,1]}^{*n}$ 为 $n$ 个单位区间示性函数的卷积（$n\ge1$），其中 $b_1$ 在端点的取值不影响积分。$n\ge2$ 时取连续代表，支撑为 $[0,n]$，且 $b_n(x)=b_n(n-x)$、$\int b_n=1$。记 $v_+=\max(v,0)$。
+\IntEntry{I638}{基数 B 样条的整数节点与 Eulerian 数}
+对 $n\ge2$ 及整数 $1\le m\le n-1$，有
+\[
+ (n-1)!\,b_n(m)=
+ \sum_{j=0}^{m}(-1)^j\binom nj(m-j)^{n-1}
+ =\left\langle{n-1\atop m-1}\right\rangle ,
+\]
+其中 $\left\langle{r\atop k}\right\rangle$ 是 $r$ 个元素的排列中恰有 $k$ 个下降位置的排列数。
+\begin{proof}
+沿用 I499 证明中的立方体容斥体积，令各区间长度为1，微分其分布函数即得
+$b_n(x)=(n-1)!^{-1}\sum_{j=0}^n(-1)^j\binom nj(x-j)_+^{n-1}$。
+对 $r\ge1$，记 $A_r(z)=\sum_{\pi\in S_r}z^{1+\operatorname{des}(\pi)}$。对整数 $m\ge1$ 的所有 $r$ 元组 $(u_1,\ldots,u_r)\in\{1,\ldots,m\}^r$，按值从小到大排列下标，相等时按下标递增排序，得到唯一排列 $\pi$。对应有序值序列弱递增，且在 $\pi$ 的每个下降位置严格递增。若下降数为 $k$，可选序列数为 $\binom{m+r-1-k}{r}$（$m\le k$ 时取零）。乘 $z^m$ 并求和，利用二项式级数得
+$\sum_{m\ge1}m^r z^m=A_r(z)/(1-z)^{r+1}$（$|z|<1$）。取 $r=n-1$ 并比较 $z^m$ 的系数即得结论。本式将连续密度的整数取值与排列计数联系起来，不将 I499 的截断幂密度本身重新计为独立母式。
+\end{proof}
+\Source{新增：I499 的容斥密度；排列排序与 Eulerian 生成函数}
+\IntEntry{I639}{基数 B 样条平移的导数 Gram 积分}
+设 $n\ge2$、$0\le r\le n-1$ 为整数，$h\in\mathbb R$。以 $b_n^{(r)}$ 表示弱导数，则
+\[
+ \int_{\mathbb R}b_n^{(r)}(x)b_n^{(r)}(x-h)dx
+ =\sum_{k=-r}^r(-1)^k\binom{2r}{r+k}
+ b_{2n-2r}(n-r+h+k).
+\]
+\begin{proof}
+由于 $b_j(x)=\int_{x-1}^x b_{j-1}(u)du$（$j\ge2$），迭代弱微分可得
+$b_n^{(r)}(x)=\sum_{i=0}^r(-1)^i\binom ri b_{n-r}(x-i)$。
+每一项均有界且紧支撑，故平方及平移乘积可积。令 $m=n-r$。对任意实数 $a$，利用 $b_m(u)=b_m(m-u)$ 得
+$\int b_m(u)b_m(u-a)du=b_{2m}(m+a)$。
+将导数展开代入，按 $k=j-i$ 合并双和；系数为
+$(-1)^k\sum_i\binom ri\binom r{i+k}=(-1)^k\binom{2r}{r+k}$，
+其中超出范围的二项式系数取零，等式由 Vandermonde 卷积得到。因而原式成立。$r=0$ 给平移自相关，$h=0$ 给各阶导数的平方范数。$n-r=1$ 时使用示性函数的几乎处处代表，积分不受端点取值影响。
+\end{proof}
+\Source{新增：I77、I499；卷积对称性与有限差分 Gram 结构}
+\IntEntry{I640}{中心 B 样条的周期化矩积分}
+设 $n\ge2$，$\phi_n(x)=b_n(x+n/2)$。对整数 $0\le j<n$ 及任意实数 $x$，
+\[
+ \sum_{k\in\mathbb Z}(x-k)^j\phi_n(x-k)
+ =\int_{\mathbb R}u^j\phi_n(u)du .
+\]
+特别地 $j=0$ 时和为1；$n\ge2$ 时一阶矩为0；$n\ge3$ 时二阶矩为 $n/12$。
+\begin{proof}
+左端是连续的1周期函数，且每个 $x$ 附近只有有限非零项。其第 $\ell$ 个 Fourier 系数为
+$\int_{\mathbb R}u^j\phi_n(u)e^{-2\pi i\ell u}du$，
+因为平移后的积分区间铺满实轴。采用角频率 Fourier 变换，
+$\widehat\phi_n(\xi)=[\sin(\xi/2)/(\xi/2)]^n$，这是中心单位区间均匀密度的卷积乘子。紧支撑允许对 $\xi$ 微分，所列系数等于 $i^j\widehat\phi_n^{(j)}(2\pi\ell)$。对 $\ell\ne0$，乘子在 $2\pi\ell$ 处具有 $n$ 阶零点，故 $j<n$ 时所有非零频率系数消失。连续周期函数的 Fourier 系数唯一性表明左端等于零频系数。零阶矩为质量1，一阶矩因偶性为零，二阶矩为 $n$ 个独立中心均匀变量的方差之和 $n/12$。结论不要求 Fourier 级数逐项绝对收敛。
+\end{proof}
+\Source{新增：I77、I499；周期化、Fourier 零点及矩消失}
+\IntEntry{I641}{等距有限差分的 B 样条平均积分}
+设整数 $n\ge2$、$h>0$，$f\in C^n([x,x+nh])$。则
+\[
+ \frac1{h^n}\sum_{j=0}^n(-1)^{n-j}\binom nj f(x+jh)
+ =\int_0^n f^{(n)}(x+hu)b_n(u)du .
+\]
+因此对实值 $f$，左端介于该区间上 $f^{(n)}$ 的最小值与最大值之间。
+\begin{proof}
+由微积分基本定理，
+$[f(x+h)-f(x)]/h=\int_0^1 f'(x+ht)dt$。
+在紧区间上反复应用基本定理并利用连续导数的 Fubini 定理，得到
+$h^{-n}\Delta_h^nf(x)=\int_{[0,1]^n} f^{(n)}(x+h\sum_i t_i)dt_1\cdots dt_n$。
+将单位立方体上的独立均匀坐标和的密度识别为 $b_n$ 即得积分式。又 $b_n\ge0$ 且质量为1，故成立上述界及中值形式。此式亦由 I581 对等距节点应用差商公式得到（差商为 $\Delta_h^nf(x)/(n!h^n)$）；本条仅提供立方体积分及非负平均的解释，不重复计作独立母式。
+\end{proof}
+\Source{新增：I581 的等距特例；立方体迭代积分}
+\IntEntry{I642}{中心 B 样条采样逼近的精确二阶常数}
+设 $n\ge3$、$h>0$，实值 $f\in C^2(\mathbb R)$ 且 $\|f''\|_\infty<\infty$。定义
+\[
+ (Q_h f)(x)=\sum_{k\in\mathbb Z} f(kh)\phi_n(x/h-k).
+\]
+则对所有 $x\in\mathbb R$，
+\[
+ |Q_h f(x)-f(x)|\le \frac{nh^2}{24}\|f''\|_\infty .
+\]
+该常数对所有满足条件的 $f$ 不可减小。
+\begin{proof}
+每一点的和为有限和。由 I640 的零阶及一阶矩，$Q_h$ 保持常数及一次函数。对每个 $k$，Taylor 积分余项给
+$f(kh)-f(x)-f'(x)(kh-x)=(kh-x)^2\int_0^1(1-s)f''(x+s(kh-x))ds$。
+乘非负权 $\phi_n(x/h-k)$ 并求和，消去一次项，得到误差的积分表示。取绝对值，利用 I640 的二阶矩 $\sum_k(kh-x)^2\phi_n(x/h-k)=nh^2/12$ 即得。对 $f(x)=x^2/2$，二阶导数恒为1且误差恒为 $nh^2/24$，所以常数锐。此算子是采样准插值而非一般意义下的节点插值；它不声称对所有节点都有 $Q_hf(kh)=f(kh)$。本条为 I640 的逼近应用，登记同源关系。
+\end{proof}
+\Source{新增：I640 的周期矩与 Taylor 积分余项}
 \end{document}

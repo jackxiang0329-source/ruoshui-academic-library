@@ -1118,3 +1118,48 @@ function auditFractionalBrownian(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({fractionalBrownianAudit:auditFractionalBrownian()},null,2));
+
+function auditCardinalSpline(){
+ let cases=0,maxerr=0;const groups={};
+ function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ function fact(n){let p=1;for(let j=2;j<=n;j++)p*=j;return p}
+ function C(n,k){return k<0||k>n?0:fact(n)/(fact(k)*fact(n-k))}
+ // Stable recursion (avoids cancellation in the truncated-power formula).
+ function b(n,x){if(n===1)return x>=0&&x<1?1:0;if(x<=0||x>=n)return 0;return (x*b(n-1,x)+(n-x)*b(n-1,x-1))/(n-1)}
+ function tr(n,x){if(x<=0||x>=n)return 0;let s=0;for(let j=0;j<=n;j++)s+=(-1)**j*C(n,j)*Math.max(x-j,0)**(n-1);return s/fact(n-1)}
+ function euler(r,k){if(r===1)return k===0?1:0;if(k<0||k>=r)return 0;return (k+1)*euler(r-1,k)+(r-k)*euler(r-1,k-1)}
+ function sim(f,a,b,n=120){let h=(b-a)/n,s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+ // 8-point Gauss Legendre quadrature on each polynomial interval.
+ function gauss(f,a,b){const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];let m=(a+b)/2,h=(b-a)/2;return h*X.reduce((s,x,i)=>s+W[i]*(f(m-h*x)+f(m+h*x)),0)}
+ function piece(f,cuts){let xs=[...new Set(cuts)].sort((a,b)=>a-b),s=0;for(let i=1;i<xs.length;i++)s+=gauss(f,xs[i-1],xs[i]);return s}
+ function der(n,r,x){let s=0;for(let i=0;i<=r;i++)s+=(-1)**i*C(r,i)*b(n-r,x-i);return s}
+ for(let n=2;n<=8;n++){
+  for(let m=1;m<n;m++)ck("I638 Eulerian integer knots",fact(n-1)*b(n,m),euler(n-1,m-1));
+  for(const x of [.1,.5,1.25,n/2,n-.3])ck("I638 truncated-power density",tr(n,x),b(n,x));
+  for(let r=0;r<n;r++)for(const h of [-1.25,0,.4,1,2.5]){
+   let cuts=[];for(let j=0;j<=n;j++)cuts.push(j,j+h);
+   let lhs=piece(x=>der(n,r,x)*der(n,r,x-h),cuts),rhs=0;
+   for(let k=-r;k<=r;k++)rhs+=(-1)**k*C(2*r,r+k)*b(2*n-2*r,n-r+h+k);
+   ck("I639 derivative Gram",lhs,rhs)
+  }
+  for(const x of [-.3,0,.125,.7,1.2]){
+   for(let j=0;j<n;j++){
+    let lhs=0;for(let k=-n-3;k<=n+3;k++)lhs+=(x-k)**j*b(n,x-k+n/2);
+    let rhs=piece(u=>(u-n/2)**j*b(n,u),Array.from({length:n+1},(_,i)=>i));
+    ck("I640 periodic moments",lhs,rhs)
+   }
+   if(n>=3)for(const h of [.25,1,2]){
+    let lhs=0;for(let k=-n-3;k<=n+3;k++)lhs+=(k*h)**2/2*b(n,x-k+n/2);
+    ck("I642 quadratic sharpness",lhs-(x*h)**2/2,n*h*h/24)
+   }
+  }
+  for(const a of [-.5,0,.8])for(const h of [.3,.8,1.2]){
+   // polynomial f(z)=z^(n+2); exact Gauss on each spline segment.
+   let lhs=0;for(let j=0;j<=n;j++)lhs+=(-1)**(n-j)*C(n,j)*(a+j*h)**(n+2)/h**n;
+   let rhs=piece(u=>fact(n+2)/2*(a+h*u)**2*b(n,u),Array.from({length:n+1},(_,i)=>i));
+   ck("I641 finite difference average",lhs,rhs)
+  }
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({cardinalSplineAudit:auditCardinalSpline()},null,2));
