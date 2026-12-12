@@ -954,3 +954,34 @@ function auditMassiveHyperbolic(){
  return {cases,maxerr,groups};
 }
 console.log(JSON.stringify({massiveHyperbolicAudit:auditMassiveHyperbolic()},null,2));
+
+
+function auditPoissonGammaStable(){
+ let cases=0,maxerr=0;const groups={};
+ function check(g,a,b){const e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" error "+e);cases++;groups[g]=(groups[g]||0)+1;maxerr=Math.max(maxerr,e)}
+ function sim(f,a,b,n=24000){const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+ function probs(l){let p=Math.exp(-l),v=[p];for(let n=1;n<=45;n++){p*=l/n;v.push(p)}return v}
+ function expectation(l,m,f){const p=probs(l),q=probs(m);let sum=0;for(let i=0;i<p.length;i++)for(let j=0;j<q.length;j++)sum+=p[i]*q[j]*f(i,j);return sum}
+ function partitions(k){let out=[[]];for(let i=0;i<k;i++){let next=[];for(const p of out){next.push([...p,[i]]);for(let j=0;j<p.length;j++)next.push(p.map((b,t)=>t===j?[...b,i]:b.slice()))}out=next}return out}
+ const f=[[1,2],[-1,3],[2,-1],[3,1]];
+ for(const l of [.2,.7,1.5])for(const m of [.3,1,2]){
+  for(const z of [-.4,0,.2,.5])check("I618 two-atom exponential",expectation(l,m,(i,j)=>Math.exp(z*(i+2*j))),Math.exp(l*Math.expm1(z)+m*Math.expm1(2*z)));
+  for(let k=1;k<=4;k++){
+   let rhs=0;for(const p of partitions(k)){let a=1;for(const b of p)a*=l*b.reduce((s,i)=>s*f[i][0],1)+m*b.reduce((s,i)=>s*f[i][1],1);rhs+=a}
+   check("I619 mixed moments",expectation(l,m,(i,j)=>f.slice(0,k).reduce((s,v)=>s*(v[0]*i+v[1]*j),1)),rhs);
+  }
+  for(const h of [-.5,.3,.7]){const k=-h/2,L=l*Math.exp(h),M=m*Math.exp(k),D=l*Math.expm1(h)+m*Math.expm1(k);for(const z of [-.3,.15,.4])check("I620 tilted exponential",expectation(l,m,(i,j)=>Math.exp(h*i+k*j-D+z*(i-j))),Math.exp(L*Math.expm1(z)+M*Math.expm1(-z)))}
+ }
+ for(const b of [.5,1,2,4])for(const u of [0,.2,1,3])for(const a of [.5,1,2])check("I621 gamma logarithmic exponent",sim(t=>t===0?a*u:a*(-Math.expm1(-u*t))*Math.exp(-b*t)/t,0,80/b),a*Math.log1p(u/b));
+ // For alpha=1/2, the Levy density in log coordinates:
+ // f_X(x)=c/(2 sqrt(pi)) x^(-3/2) exp(-c^2/(4x)).
+ // q values chosen so Gamma ratios simplify exactly.
+ for(const c of [.5,1,2,3]){
+  const density=y=>c/(2*Math.sqrt(Math.PI))*Math.exp(-y/2-c*c*Math.exp(-y)/4);
+  for(const t of [.2,1,3])check("I622 half-stable Laplace density",sim(y=>density(y)*Math.exp(-t*Math.exp(y)),-20,160),Math.exp(-c*Math.sqrt(t)));
+  for(const [q,expected] of [[-2,12/c**4],[-1,2/c**2],[-.5,2/(c*Math.sqrt(Math.PI))],[0,1]])check("I622 half-stable negative moment",sim(y=>density(y)*Math.exp(q*y),-20,160),expected);
+ }
+ return {cases,maxerr,groups};
+}
+
+console.log(JSON.stringify({poissonGammaStableAudit:auditPoissonGammaStable()},null,2));
