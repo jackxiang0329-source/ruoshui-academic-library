@@ -985,3 +985,34 @@ function auditPoissonGammaStable(){
 }
 
 console.log(JSON.stringify({poissonGammaStableAudit:auditPoissonGammaStable()},null,2));
+
+function auditNoncentralQuadratic(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" "+b+" "+e);maxerr=Math.max(maxerr,e);cases++;groups[g]=(groups[g]||0)+1}
+ function sim(f,a,b,n=16000){let h=(b-a)/n,s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+h*i);return s*h/3}
+ function pois(l){let p=Math.exp(-l),a=[p];for(let k=1;k<=60;k++){p*=l/k;a.push(p)}return a}
+ function mean(l,f){return pois(l).reduce((s,p,k)=>s+p*f(k),0)}
+ for(const d of [1,2,3,5,8])for(const l of [0,.2,1,3,6]){
+  for(const t of [.05,.3,1,4])ck("I623 Laplace mixture",mean(l/2,k=>(1+2*t)**(-d/2-k)),(1+2*t)**(-d/2)*Math.exp(-l*t/(1+2*t)));
+  ck("I624 first moment",mean(l/2,k=>d+2*k),d+l);
+  ck("I624 second moment",mean(l/2,k=>(d+2*k)*(d+2*k+2)),(d+l)**2+2*d+4*l)
+ }
+ for(const a of [1,2,3])for(const b of [1,2,4])for(const l of [0,.5,2])for(const m of [0,1,3]){
+  // Conditional mean of U from direct joint Gamma integration via 1/(X+Y).
+  const lhs=mean(l,j=>mean(m,k=>(a+j)/(a+b+j+k)));
+  // Unit rate version: sum t transform with x=t/(1+t), then integrate x in [0,1].
+  const rhs=sim(x=>{const v=1-x;return v**(a+b-1)*Math.exp(-(l+m)*x)*(a+l*v)},0,1);
+  ck("I625 independent ratio mean",lhs,rhs)
+ }
+ for(const a of [.5,1,2,3])for(const b of [.5,1,2,4]){
+  // d=2, r=1/2, central: angular integral times radial inverse moment.
+  const rhs=Math.sqrt(Math.PI/2)*sim(t=>1/Math.sqrt(a*Math.cos(t)**2+b*Math.sin(t)**2),0,Math.PI/2)*2/Math.PI;
+  // t=exp(y) for the inverse moment integral.
+  const lhs=sim(y=>Math.exp(y/2)/(Math.sqrt((1+2*a*Math.exp(y))*(1+2*b*Math.exp(y)))*Math.sqrt(Math.PI)),-60,60);
+  ck("I626 central diagonal inverse half moment",lhs,rhs);
+  ck("I627 circle quadratic first moment",sim(t=>a*Math.cos(t)**2+b*Math.sin(t)**2,0,Math.PI/2)*2/Math.PI,(a+b)/2);
+  ck("I627 circle quadratic second moment",sim(t=>(a*Math.cos(t)**2+b*Math.sin(t)**2)**2,0,Math.PI/2)*2/Math.PI,(3*a*a+2*a*b+3*b*b)/8);
+  ck("I627 circle inverse moment",sim(t=>1/(a*Math.cos(t)**2+b*Math.sin(t)**2),0,Math.PI/2)*2/Math.PI,1/Math.sqrt(a*b))
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({noncentralQuadraticAudit:auditNoncentralQuadratic()},null,2));

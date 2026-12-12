@@ -7324,4 +7324,90 @@ $\mathbb E X^{-r}=\Gamma(r)^{-1}\int_0^\infty t^{r-1}e^{-ct^\alpha}dt$。
 边界项分别为 $O(t^{1-q})$ 和 $O(t^{-q})$，故均消失。交换非负积分后再令 $v=ct^\alpha$，当 $q<\alpha$ 时再次使用上述恒等式（指数 $q/\alpha$）即可。若 $\alpha\le q<1$，零点附近 $1-e^{-ct^\alpha}\sim ct^\alpha$，原积分发散。对 $q\ge1$，取 $\alpha<r<1$，则在 $X\ge1$ 时 $X^q\ge X^r$，亦发散。$q=0$ 显然成立。这里以给定的 Laplace 变换为假设，不把本条作为该分布的存在性证明；I213 处理的是对称稳定分布而非此处的正稳定变量。
 \end{proof}
 \Source{新增：I190 的分数幂差分与 Gamma 积分；正稳定 Laplace 变换}
+\chapter{非中心卡方分布与 Gaussian 二次型的矩积分}
+本章记 $G_a$ 为形状 $a>0$、尺度2的 Gamma 随机变量，即密度 $x^{a-1}e^{-x/2}/[2^a\Gamma(a)]$（$x>0$）。各独立随机变量的独立性均在使用处注明。
+\IntEntry{I623}{非中心卡方分布的 Poisson--Gamma 混合积分}
+设 $Z\sim N(0,I_d)$，$d\ge1$ 为整数，$\mu\in\mathbb R^d$，$\lambda=|\mu|^2$。对任意非负 Borel 函数 $f$，有
+\[
+ \mathbb E f(|Z+\mu|^2)=
+ e^{-\lambda/2}\sum_{k=0}^\infty
+ \frac{(\lambda/2)^k}{k!}
+ \int_0^\infty f(x)\frac{x^{d/2+k-1}e^{-x/2}}
+ {2^{d/2+k}\Gamma(d/2+k)}dx .
+\]
+当 $\lambda=0$ 时只保留 $k=0$ 项；两端可同为无穷。
+\begin{proof}
+由独立标准正态坐标逐个配方积分，$X=|Z+\mu|^2$ 的 Laplace 变换为
+\[
+ \mathbb E e^{-tX}=(1+2t)^{-d/2}
+ \exp[-\lambda t/(1+2t)],\qquad t\ge0.
+\]
+将指数写为 $-\lambda/2+(\lambda/2)/(1+2t)$ 后展开，得到各 $G_{d/2+k}$ 的 Laplace 变换的 Poisson 权重和。权重非负且总和为1，故定义概率混合测度；非负实轴上有限测度的 Laplace 变换唯一性给出分布相等。该唯一性也可由推前至 $y=e^{-x}\in(0,1]$ 后的整数矩唯一性（多项式在 $[0,1]$ 上稠密）得到。对非负函数积分即得结论；对可积复函数亦成立。此处不是将随机 Gaussian 坐标直接等同于 Gamma 增量。
+\end{proof}
+\Source{新增：I207 的 Gaussian 配方、I618 的 Poisson 权重与 Laplace 唯一性}
+\IntEntry{I624}{非中心卡方的实阶 Mellin 矩及发散阈值}
+沿用 I623，记 $a=d/2$。当实数 $q>-a$ 时，
+\[
+ \mathbb E X^q=2^q\frac{\Gamma(a+q)}{\Gamma(a)}
+ e^{-\lambda/2}{}_1F_1(a+q;a;\lambda/2).
+\]
+若 $q\le-a$，该矩发散。
+\begin{proof}
+由 I623 及非负积分交换，逐个 Gamma 积分给
+$\mathbb E G_{a+k}^q=2^q\Gamma(a+k+q)/\Gamma(a+k)$。当 $q>-a$ 时各项有限；若 $\lambda>0$，相邻级数项的比为
+$\lambda(a+k+q)/[2(k+1)(a+k)]$，趋于零。利用升阶乘 $(u)_k=\Gamma(u+k)/\Gamma(u)$，级数即为所列合流超几何函数。若 $q\le-a$，第0项的 Gamma 积分已经在零点发散，且其权重 $e^{-\lambda/2}>0$。当 $\lambda=0$ 时即为中心卡方矩。特别地 $q=1$ 得 $\mathbb E X=d+\lambda$，$q=2$ 得 $\operatorname{Var}(X)=2d+4\lambda$。本条是 I623 的 Mellin 应用。
+\end{proof}
+\Source{新增：I623、Gamma 矩与合流超几何级数}
+\IntEntry{I625}{双非中心 Beta 比例的积分混合}
+设 $X,Y$ 相互独立，分别为自由度 $d_1,d_2\ge1$（整数）、非中心参数 $\lambda_1,\lambda_2\ge0$ 的 I623 型变量。置 $a=d_1/2,b=d_2/2$，$U=X/(X+Y)$。对非负 Borel 函数 $f$，
+\[
+\begin{aligned}
+ \mathbb E f(U)&=e^{-(\lambda_1+\lambda_2)/2}
+ \sum_{j,k\ge0}\frac{(\lambda_1/2)^j(\lambda_2/2)^k}{j!k!}\\
+ &\quad{}\times\int_0^1
+ \frac{f(u)u^{a+j-1}(1-u)^{b+k-1}}{B(a+j,b+k)}du .
+\end{aligned}
+\]
+参数为零的权重按 I623 理解。
+\begin{proof}
+将两个边缘分布分别用 I623 表示，独立性及 Tonelli 给联合双混合。固定指标 $j,k$ 时，两 Gamma 变量尺度同为2。作变量替换 $(x,y)=(su,s(1-u))$，$s>0,0<u<1$，Jacobian 为 $s$。对 $s$ 积分后得到 Beta 密度，与 I211 相容。特别地，$r>-a,s_0>-b$ 时 $U^r(1-U)^{s_0}$ 的期望为上述权重乘 $B(a+j+r,b+k+s_0)/B(a+j,b+k)$ 的双和。其有限性可由原密度估计：Gamma 比的渐近公式给该比值至多按 $1+j+k$ 的某个固定幂增长，Poisson 权重具有所有幂矩。若任一条件失效，第 $(0,0)$ 项已发散，故范围精确。仅在中心情形直接恢复 I211 的 Beta 独立性；本式未主张非中心比例与总和独立。
+\end{proof}
+\Source{新增：I623 的独立双混合及 I211 的 Beta 比例}
+\IntEntry{I626}{正定 Gaussian 二次型的逆幂行列式积分}
+设 $A$ 为实对称正定 $d$ 阶矩阵，$Z\sim N(0,I_d)$，$\mu\in\mathbb R^d$，$Q=(Z+\mu)^TA(Z+\mu)$。若 $0<r<d/2$，则
+\[
+ \mathbb E Q^{-r}=\frac1{\Gamma(r)}
+ \int_0^\infty\frac{t^{r-1}
+ \exp[-t\mu^TA(I_d+2tA)^{-1}\mu]}
+ {\sqrt{\det(I_d+2tA)}}dt .
+\]
+若 $r\ge d/2$，负阶矩发散。
+\begin{proof}
+正交对角化 $A$，在变换后的正态坐标中逐项配方，给出
+$\mathbb E e^{-tQ}=\det(I_d+2tA)^{-1/2}
+ e^{-t\mu^TA(I_d+2tA)^{-1}\mu}$。
+由 $x^{-r}=\Gamma(r)^{-1}\int_0^\infty t^{r-1}e^{-tx}dt$ 及 Tonelli 得所列积分，允许无穷值。零端被积函数渐近于 $t^{r-1}$；无穷远处，行列式平方根渐近于 $(2t)^{d/2}\sqrt{\det A}$，指数因子趋于 $e^{-|\mu|^2/2}>0$。因此有限条件精确为 $0<r<d/2$。当 $A$ 为单位阵时与 I624 的负阶矩一致；一般矩阵并非单一尺度 Gamma 混合。
+\end{proof}
+\Source{新增：I207 的行列式变换、I624 与 Gamma 逆幂积分}
+\IntEntry{I627}{中心 Gaussian 二次型的球面比例积分}
+设 $A$ 为实对称正定 $d$ 阶矩阵，$d\ge2$，$q\in\mathbb R$。以 $\sigma$ 表示单位球面的归一化面积测度。记 $a_1,\ldots,a_d$ 为 $A$ 的特征值，则
+\[
+\begin{aligned}
+ \int_{S^{d-1}}(\omega^TA\omega)^q d\sigma(\omega)
+ &=\frac{\Gamma(d/2)}{\Gamma(1/2)^d}
+ \int_{\mathcal D}\left(\sum_{j=1}^d a_j u_j\right)^q
+ \prod_{j=1}^d u_j^{-1/2}du_1\cdots du_{d-1},
+\end{aligned}
+\]
+其中 $\mathcal D=\{u_j>0,\ \sum_{j<d}u_j<1\}$，$u_d=1-\sum_{j<d}u_j$。
+\begin{proof}
+由旋转不变性先将 $A$ 对角化。标准 Gaussian 向量的半径与方向独立，方向服从 $\sigma$；其各坐标平方独立且服从 $G_{1/2}$。对平方坐标作总和与比例换元，Jacobian 为总和的 $(d-1)$ 次幂；将总和积分掉得到 Dirichlet$(1/2,\ldots,1/2)$ 密度（I87）。代入方向平方即得。由于 $\min a_j>0$，任意实 $q$ 的球面积分均有限。对 $q>-d/2$，还可独立使用径向分解得到
+\[
+ \mathbb E(Z^TAZ)^q
+ =2^q\frac{\Gamma(d/2+q)}{\Gamma(d/2)}
+ \int_{S^{d-1}}(\omega^TA\omega)^q d\sigma(\omega).
+\]
+若 $q\le-d/2$，右侧不能按 Gamma 函数的解析延拓解释为概率矩，因为径向积分发散。本条与 I489 的特定行列式球面矩联合审查。
+\end{proof}
+\Source{新增：I87、I118、I489；Gaussian 径向分解与 Dirichlet 比例}
 \end{document}
