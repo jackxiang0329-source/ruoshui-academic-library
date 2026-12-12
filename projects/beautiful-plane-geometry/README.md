@@ -2,7 +2,7 @@
 
 复用仓库 ElegantBook 4.7。署名：三千弱水杂谈。
 
-累计300条陈述及证明初稿，252幅独立TikZ图，15个正式主题章节。300条正文录入目标达成；终审与编译未验收。原三位录入编号永久保留，正文按主题重排；catalog.json 仍按编号登记，order 为正文顺序。条目与来源状态见 catalog.json。尚未逐条核对原始文献，已取得若干批次插图的独立PDF编译及渲染记录，但尚未取得全书PDF编译与逐页验收结果。
+累计300条陈述及证明初稿，272幅独立TikZ图，15个正式主题章节。300条正文录入目标达成；终审与编译未验收。原三位录入编号永久保留，正文按主题重排；catalog.json 仍按编号登记，order 为正文顺序。条目与来源状态见 catalog.json。尚未逐条核对原始文献，已取得若干批次插图的独立PDF编译及渲染记录，但尚未取得全书PDF编译与逐页验收结果。
 
 ## 编译
 
@@ -128,3 +128,5 @@
 第四十一轮配图专项：每条至少一幅TikZ主图为出版硬约束；232/300条已有图，剩68条。见missing-figures.md与math-review-round41.md。严格验收命令：`python3 audit.py --require-all-figures`。
 
 第四十二轮配图专项：新增20幅TikZ主图，252/300条已配图，剩48条；详见missing-figures.md与math-review-round42.md。
+
+第四十三轮配图专项：新增20幅TikZ主图，272/300条已配图，剩28条；见missing-figures.md与math-review-round43.md。
