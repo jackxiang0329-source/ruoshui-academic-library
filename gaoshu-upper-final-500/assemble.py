@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""从五份独立源码生成全书两篇正文，并检查结构。"""
+from pathlib import Path
+from collections import Counter
+import re
+import argparse
+import json
+
+ROOT = Path(__file__).resolve().parent
+SPECS = [
+    ("01-fill.tex", "TK", [20,15,15,15,15,8,12], r"\\qitem\{(\d{3})\}", r"\\aitem\{(\d{3})\}"),
+    ("02-choice.tex", "XZ", [20,15,20,12,13,8,12], r"\\subsection\*\{XZ(\d{3})\}", r"\\textbf\{XZ(\d{3})：[ABCD]\}"),
+    ("03-judgment.tex", "PD", [20,16,24,8,15,7,10], r"\\textbf\{PD(\d{3})\}", r"\\textbf\{PD(\d{3})：(?:正确|错误)\}"),
+    ("04-calculation.tex", "JS", [16,14,13,20,16,9,12], r"\\textbf\{JS(\d{3})\}", r"\\textbf\{JS(\d{3})\}"),
+    ("05-proof.tex", "ZM", [20,12,32,5,21,5,5], r"\\textbf\{ZM(\d{3})\}", r"\\textbf\{ZM(\d{3})\}"),
+]
+EXPECTED_IDS = [f"{i:03d}" for i in range(1, 101)]
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def check_braces(s, name):
+    depth = 0
+    for c in re.sub(r"\\[{}$%]", "", s):
+        if c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            require(depth >= 0, f"{name}: 花括号提前闭合")
+    require(depth == 0, f"{name}: 花括号不平衡")
+    require(len(re.findall(r"(?<!\\)\$", s)) % 2 == 0, f"{name}: 数学模式边界异常")
+    stack = []
+    for kind, env in re.findall(r"\\(begin|end)\{([^{}]+)\}", s):
+        if kind == "begin":
+            stack.append(env)
+        else:
+            require(bool(stack) and stack.pop() == env, f"{name}: 环境不匹配 {env}")
+    require(not stack, f"{name}: 存在未闭合环境")
+
+def assemble():
+    questions, answers, report = [], [], []
+    for filename, prefix, quotas, qpat, apat in SPECS:
+        src = (ROOT / filename).read_text(encoding="utf-8")
+        chapters = list(re.finditer(r"(?m)^\\chapter\{[^{}\n]+\}", src))
+        require(len(chapters) == 2, f"{filename}: 需要两个正文章节")
+        q = src[chapters[0].start():chapters[1].start()]
+        a = src[chapters[1].start():src.index(r"\end{document}")]
+        require(re.findall(qpat, q) == EXPECTED_IDS, f"{filename}: 试题编号异常")
+        require(re.findall(apat, a) == EXPECTED_IDS, f"{filename}: 解析编号异常")
+        qcounts = [len(re.findall(qpat, x)) for x in re.split(r"(?m)^\\section\{[^{}\n]+\}", q)[1:]]
+        acounts = [len(re.findall(apat, x)) for x in re.split(r"(?m)^\\section\{[^{}\n]+\}", a)[1:]]
+        require(qcounts == quotas == acounts, f"{filename}: 章节配额异常")
+        check_braces(q, filename + " 试题")
+        check_braces(a, filename + " 解析")
+        record = {"file": filename, "questions": 100, "answers": 100, "chapters": qcounts}
+        if prefix == "XZ":
+            options = re.findall(r"\\begin\{enumerate\}(.*?)\\end\{enumerate\}", q, re.S)
+            require(len(options) == 100 and all(len(re.findall(r"(?m)^\\item ", x)) == 4 for x in options), "选择题选项异常")
+            keys = Counter(re.findall(r"\\textbf\{XZ\d{3}：([ABCD])\}", a))
+            require(keys == Counter(dict.fromkeys("ABCD", 25)), "选择题答案分布异常")
+            record["keys"] = dict(keys)
+            q = re.sub(r"\\subsection\*\{(XZ\d{3})\}\n", r"\\par\\medskip\\noindent\\textbf{\1}\\quad ", q)
+        if prefix == "PD":
+            keys = Counter(re.findall(r"\\textbf\{PD\d{3}：(正确|错误)\}", a))
+            require(keys == Counter({"正确": 50, "错误": 50}), "判断题正误分布异常")
+            record["keys"] = dict(keys)
+        questions.append(q.rstrip())
+        answers.append(a.rstrip())
+        report.append(record)
+    return {"questions.tex": "\n\n".join(questions) + "\n", "answers.tex": "\n\n".join(answers) + "\n"}, report
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="仅检查已生成正文与原始源码是否一致")
+    args = parser.parse_args()
+    contents, report = assemble()
+    dest = ROOT / "generated"
+    if not args.check:
+        dest.mkdir(exist_ok=True)
+    for name, data in contents.items():
+        path = dest / name
+        if args.check:
+            require(path.exists() and path.read_text(encoding="utf-8") == data, f"{path}: 生成正文已过期")
+        else:
+            path.write_text(data, encoding="utf-8")
+    print(json.dumps({"questions": 500, "answers": 500, "files": report}, ensure_ascii=False, indent=2))
+    print("结构质检通过；此结果不替代数学审校或 LaTeX 编译。")
+
+if __name__ == "__main__":
+    main()
