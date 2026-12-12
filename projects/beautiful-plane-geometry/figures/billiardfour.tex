@@ -1,22 +1,30 @@
-\begin{tikzpicture}[scale=.77,font=\small]
-\foreach \shift/\kind in {0/0,9.1/1}{
-\begin{scope}[xshift=\shift cm]
-\draw[edge] (0,0) ellipse (4 and 3);
-\fill[teal!8] (0,0) ellipse (3.2 and 1.8);
-\draw[key] (0,0) ellipse (3.2 and 1.8);
-\ifnum\kind=0
- \coordinate (A) at (4,0); \coordinate (B) at (0,3); \coordinate (C) at (-4,0); \coordinate (D) at (0,-3);
- \foreach \x/\y in {1/1,-1/1,-1/-1,1/-1}{\fill[accent] ({\x*64/25},{\y*27/25}) circle (1.1pt);}
- \node[above right,inner sep=1pt] at ({64/25},{27/25}) {$T$};
- \node at (0,-3.7) {轴端点四周期};
-\else
- \coordinate (A) at (3.2,1.8); \coordinate (B) at (-3.2,1.8); \coordinate (C) at (-3.2,-1.8); \coordinate (D) at (3.2,-1.8);
- \foreach \p in {(3.2,0),(0,1.8),(-3.2,0),(0,-1.8)}{\fill[accent] \p circle (1.1pt);}
- \draw[aux] (A)--($(A)+(1,1)$);
- \node at (0,-3.7) {非轴端点四周期};
-\fi
-\draw[accent,line width=.85pt] (A)--(B)--(C)--(D)--cycle;
-\foreach \p/\q in {A/B,B/C,C/D,D/A}{\draw[accent,->,line width=.85pt] ($(\p)!.35!(\q)$)--($(\p)!.61!(\q)$);}
-\foreach \p in {A,B,C,D}{\fill[ink] (\p) circle (1pt);}
-\end{scope}}
+\begin{tikzpicture}[scale=1.12,font=\small]
+\pgfmathsetmacro{\hh}{12*sqrt(2)/25}
+\pgfmathsetmacro{\ll}{sqrt(337)/25}
+\begin{scope}
+\draw[edge] (0,0) circle (2);
+\fill[teal!8] (0,0) ellipse (1.6 and 1.2);
+\draw[key] (0,0) ellipse (1.6 and 1.2);
+\coordinate (P) at ({2*(.6*\hh+.8*\ll)},{2*(.8*\hh-.6*\ll)});
+\coordinate (R) at ({2*(.6*\hh-.8*\ll)},{2*(.8*\hh+.6*\ll)});
+\coordinate (U) at ($(0,0)-(P)$); \coordinate (V) at ($(0,0)-(R)$);
+\draw[accent,line width=.95pt] (P)--(R)--(U)--(V)--cycle;
+\draw[aux] (P)--(U) (R)--(V);
+\pic[draw=accent,angle radius=3mm] {right angle=P--R--U};
+\foreach \p/\pos/\lab in {P/right/P,R/above/R,U/left/-P,V/below/-R}{\node[dot,label=\pos:$\lab$] at (\p) {};}
+\node at (0,-2.5) {归一化外圆};
+\end{scope}
+\begin{scope}[xshift=5.5cm]
+\draw[edge] (0,0) ellipse (2 and 1.5);
+\fill[teal!8] (0,0) ellipse (1.6 and .9);
+\draw[key] (0,0) ellipse (1.6 and .9);
+\coordinate (P) at ({2*(.6*\hh+.8*\ll)},{1.5*(.8*\hh-.6*\ll)});
+\coordinate (R) at ({2*(.6*\hh-.8*\ll)},{1.5*(.8*\hh+.6*\ll)});
+\coordinate (U) at ($(0,0)-(P)$); \coordinate (V) at ($(0,0)-(R)$);
+\draw[accent,line width=.95pt] (P)--(R)--(U)--(V)--cycle;
+\draw[aux] (P)--(U) (R)--(V);
+\foreach \p/\q in {P/R,R/U,U/V,V/P}{\draw[accent,->] ($(\p)!.36!(\q)$)--($(\p)!.62!(\q)$);}
+\foreach \p/\pos/\lab in {P/right/X,R/above/Y,U/left/-X,V/below/-Y}{\node[dot,label=\pos:$\lab$] at (\p) {};}
+\node at (0,-2.5) {恢复外椭圆};
+\end{scope}
 \end{tikzpicture}
