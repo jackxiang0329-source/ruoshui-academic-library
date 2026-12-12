@@ -81,6 +81,15 @@
 - 最小运行器诊断在 [48960047646](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48960047646) 与 [48960581364](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48960581364) 均失败，日志缺失，PDF 编译被跳过，根因未确认。本轮未取得选择题分册或完整主文档的编译结果。
 - 已完成填空、选择共 200 道题的专项编者复核，判断、计算、证明共 300 道仍需专项复核。详见 [第五轮审校记录](audit/round-05.md)。
 
+## 第六轮判断题审校
+
+- 专项回读复核 100 道判断题及解析，实质修订 20 道，另完善 9 道命题的条件或记号；累计 88 个题号级优化修订记录。正误各 50 道，各章数量差不超过 1。
+- 全书难度初评：基础 124、中等综合 252、较难综合 102、压轴 22；难度为编者预估，尚未实测校准。
+- 三份派生正文重新生成并回读一致，402 个模块内知识点条目覆盖全部 500 个唯一题号。合稿脚本增加章内答案平衡、选项文字唯一性及索引题号集合检查。
+- 本轮新增 18 项 SymPy 检查实际运行全部通过，verify_math.py 扩充至 94 个检查标识；上轮 76 项整套通过，本轮新增 18 项通过，尚未实际重跑更新后完整 94 项脚本。
+- 最新已核实远端构建 [48961343385](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48961343385) 的最小诊断、结构与数学任务均失败，PDF 编译跳过，根因尚不明确。本轮未完成分册及主文档实际编译。
+- 已专项编者复核填空、选择、判断共 300 道，计算与证明共 200 道待专项复核。详见 [第六轮审校记录](audit/round-06.md)。
+
 ## 编译
 
 依赖：Python 3（符号抽检另需 SymPy）、XeLaTeX、中文字体及 LaTeX 宏包（ctex、amsmath、amssymb、geometry、xcolor、enumitem、fancyhdr、booktabs、draftwatermark）。安装 ElegantBook 时使用该文档类，否则使用 ctexbook。
