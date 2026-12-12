@@ -165,3 +165,5 @@
 第七十二轮：四条射影正文精修，40362 项整数齐次断言通过；本轮无插图修改或编译，整书验收仍待完成。详见 math-review-round72.md、audit_batch72.js。
 
 第七十三轮：六条正文精修、一幅双分图独立编译及目视检查、13422 项精确断言通过；整书验收仍待完成。详见 math-review-round73.md、figure-audit-round73.json、audit_batch73.js。
+
+第七十四轮：四条正文精修、双曲线弦中点双分图独立编译及目视检查、8232 项精确断言通过；整书验收仍待完成。详见 math-review-round74.md、figure-audit-round74.json、audit_batch74.js。
