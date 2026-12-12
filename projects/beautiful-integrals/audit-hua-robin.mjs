@@ -1244,3 +1244,47 @@ function auditToeplitzSpectra(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({toeplitzSpectraAudit:auditToeplitzSpectra()},null,2));
+
+function auditWeightedExtension(){
+ let cases=0,maxerr=0;const groups={};
+ function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ function gamma(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.PI/(Math.sin(Math.PI*z)*gamma(1-z));z--;let x=.99999999999980993;for(let i=0;i<c.length;i++)x+=c[i]/(z+i+1);let t=z+7.5;return Math.sqrt(2*Math.PI)*t**(z+.5)*Math.exp(-t)*x}
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f,a,b,step=.5){let n=Math.ceil((b-a)/step),h=(b-a)/n/2,sum=0;for(let j=0;j<n;j++){let c=a+(2*j+1)*h;for(let i=0;i<4;i++)sum+=h*W[i]*(f(c-h*X[i])+f(c+h*X[i]))}return sum}
+ function profile(s,r){return quad(z=>Math.exp(s*z-Math.exp(z)-r*r/4*Math.exp(-z)),-150,8)/gamma(s)}
+ function flux(s,r){return 2**(1-2*s)*quad(z=>Math.exp((1-s)*z-Math.exp(z)-r*r/4*Math.exp(-z)),-150,8)/gamma(s)}
+ for(const s of [.2,.35,.5,.65,.8]){
+  const k=2**(1-2*s)*gamma(1-s)/gamma(s);
+  for(const d of [1,2,3,5])for(const y of [.3,1,2]){
+   const pref=2*gamma(d/2+s)/(gamma(d/2)*gamma(s));
+   let mass=quad(z=>pref*Math.exp(d*z)/(1+Math.exp(2*z))**(d/2+s),-100,100);
+   // Dimensionless radial variable r/y.
+   ck("I653 spatial radial mass",mass,1);
+   const x=.7,heat=quad(z=>Math.exp(-(s+d/2)*z-(y*y+x*x)/4*Math.exp(-z)),-100,100)*y**(2*s)/(4**s*gamma(s)*(4*Math.PI)**(d/2));
+   ck("I653 pointwise heat mixture",heat,gamma(d/2+s)/(Math.PI**(d/2)*gamma(s))*y**(2*s)/(x*x+y*y)**(d/2+s))
+  }
+  for(const r of [.2,.5,1,2,4]){
+   const v=profile(s,r),F=flux(s,r),g=gamma(s);
+   const direct=r**(2-2*s)/2/g*quad(z=>Math.exp((s-1)*z-Math.exp(z)-r*r/4*Math.exp(-z)),-150,8);
+   ck("I654 transformed flux",F,direct);
+   const p1=-r/2/g*quad(z=>Math.exp((s-1)*z-Math.exp(z)-r*r/4*Math.exp(-z)),-150,8);
+   const p2=quad(z=>Math.exp(s*z-Math.exp(z)-r*r/4*Math.exp(-z))*(r*r/4*Math.exp(-2*z)-.5*Math.exp(-z)),-100,8)/g;
+   ck("I654 profile ODE",p2+(1-2*s)/r*p1,v);
+   if(s===.5){ck("I653 half-order profile",v,Math.exp(-r));ck("I654 half-order flux",F,Math.exp(-r))}
+  }
+  ck("I654 limiting flux",flux(s,1e-30),k);
+  let A=quad(z=>Math.exp((2-2*s)*z)*profile(s,Math.exp(z))**2,-80,6,1);
+  let B=quad(z=>Math.exp(2*s*z)*flux(s,Math.exp(z))**2,-80,6,1);
+  ck("I657 horizontal energy",A,s*k);
+  ck("I657 vertical energy",B,(1-s)*k);
+  ck("I655 total energy",A+B,k);
+  // Orthogonality with h(r)=r^2 e^-r, which vanishes at both ends;
+  // independent integration of the two weighted cross terms.
+  for(const a of [.5,1,2]){
+   let cross=quad(z=>{let r=Math.exp(z),h=r*r*Math.exp(-a*r),hp=(2*r-a*r*r)*Math.exp(-a*r);return Math.exp((2-2*s)*z)*profile(s,r)*h-r*flux(s,r)*hp},-80,6,1);
+   ck("I656 zero-boundary cross term",cross,0)
+  }
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({weightedExtensionAudit:auditWeightedExtension()},null,2));
