@@ -433,3 +433,52 @@ function auditSimplexHeatPrimes(){
  return {cases,exact,maxerr,groups};
 }
 console.log(JSON.stringify({simplexHeatPrimesAudit:auditSimplexHeatPrimes()},null,2));
+
+function auditBernsteinLogSpacing(){
+ let cases=0,exact=0,maxerr=0;const groups={};
+ function check(g,a,b,tol=1e-9){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" ("+e+")");cases++;groups[g]=(groups[g]||0)+1;maxerr=Math.max(maxerr,e)}
+ function eq(g,a,b){if(a!==b)throw Error(g+" exact mismatch");cases++;exact++;groups[g]=(groups[g]||0)+1}
+ function fact(n){let v=1n;for(let j=2;j<=n;j++)v*=BigInt(j);return v}
+ function C(n,k){return fact(n)/(fact(k)*fact(n-k))}
+ function simp(f,a,b,n=4096){let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return (b-a)*v/(3*n)}
+ // Independent polynomial coefficient extraction: n-th binomial Bernstein sum.
+ for(let n=0;n<=12;n++)for(let k=0;k<=n;k++){
+  let coeff=0n;
+  for(let j=0;j<=k;j++){let p=1n;for(let h=1;h<=k;h++)p*=BigInt(j+h);coeff+=(-1n)**BigInt(k-j)*C(n,j)*C(n-j,k-j)*p}
+  eq("I551 exact leading coefficient",coeff,fact(n)/fact(n-k));
+ }
+ for(let n=0;n<=30;n++){
+  let sum=0n;for(let j=0;j<=n;j++)sum+=C(2*j,j)*C(2*(n-j),n-j);
+  eq("I552 exact beta convolution",sum,4n**BigInt(n));
+  let spec=0n;for(let k=0;k<=n;k++)spec+=C(2*n+1,n-k);
+  // Sum eigenvalues over common denominator (2n+1)!.
+  eq("I552 exact spectral trace",spec,4n**BigInt(n));
+ }
+ // Abel regularization: integrate the two shifted log factors, independently from Fourier coefficients.
+ for(const q of [.3,.7,.9])for(const theta of [0,.3,1,Math.PI])for(let n=0;n<=8;n++){
+  const L=t=>-.5*Math.log(1-2*q*Math.cos(t)+q*q);
+  const v=simp(t=>(Math.log(2)+L(theta+t)+L(theta-t))*Math.cos(n*t),0,Math.PI)/Math.PI;
+  check("I553 Abel-regularized log spectrum",v,n===0?Math.log(2):q**n*Math.cos(n*theta)/n)
+ }
+ for(const a of [[1,2,-1],[2,-3,.5],[.3,.4,.7]])for(const q of [.3,.7,.9]){
+  const f=t=>a.reduce((v,c,i)=>v+c*Math.cos((i+1)*t),0),L=t=>-.5*Math.log(1-2*q*Math.cos(t)+q*q);
+  let v=0,N=256;for(let i=0;i<N;i++)for(let j=0;j<N;j++){let x=Math.PI*(i+.5)/N,y=Math.PI*(j+.5)/N;v+=f(x)*f(y)*(Math.log(2)+L(x+y)+L(x-y))}
+  check("I554 regularized energy",v/N**2,a.reduce((v,c,i)=>v+c*c*q**(i+1)/(2*(i+1)),0));
+ }
+ for(let n=2;n<=12;n++)for(const p of [0,1,2,3])check("I555 range moment",n*(n-1)*simp(r=>r**(n+p-2)*(1-r),0,1),n*(n-1)/((n+p-1)*(n+p)));
+ // Exact lattice simplex enumeration via stars and bars: upper bound for integer gaps.
+ for(let m=3;m<=6;m++)for(let N=1;N<=12;N++)for(let t=0;t<=N;t++){
+  let count=0n;function visit(k,rest){if(k===m-1){if(rest<=t)count++;return}for(let j=0;j<=Math.min(t,rest);j++)visit(k+1,rest-j)}visit(0,N);
+  let rhs=0n;for(let k=0;k<=m;k++){const rem=N-k*(t+1);if(rem>=0)rhs+=(-1n)**BigInt(k)*C(m,k)*C(rem+m-1,m-1)}
+  eq("I556 lattice inclusion exclusion analogue",count,rhs);
+ }
+ for(let m=3;m<=10;m++)for(let p=1;p<=4;p++){
+  let sum=0;for(let k=1;k<=m;k++)sum+=(-1)**(k+1)*Number(C(m,k))/k**p;
+  let beta=Number(fact(p)*fact(m-1))/Number(fact(m+p-1)),v=0;const cuts=[0,...Array.from({length:m},(_,i)=>1/(m-i))];
+  for(let j=1;j<cuts.length;j++)v+=simp(t=>{let tail=0;for(let k=1;k<=m;k++)tail+=(-1)**(k+1)*Number(C(m,k))*Math.max(0,1-k*t)**(m-1);return p*t**(p-1)*tail},cuts[j-1],cuts[j],1024);
+  check("I557 maximum spacing tail moment",v,beta*sum);
+  check("I558 minimum spacing tail moment",simp(t=>p*t**(p-1)*(1-m*t)**(m-1),0,1/m),beta/m**p);
+ }
+ return {cases,exact,maxerr,groups};
+}
+console.log(JSON.stringify({bernsteinLogSpacingAudit:auditBernsteinLogSpacing()},null,2));
