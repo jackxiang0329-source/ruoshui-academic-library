@@ -46,7 +46,7 @@ def main():
         raise SystemExit("缺少文档类 " + cls + "；请安装所需文档类。正式构建不自动降级。")
     run([sys.executable, "assemble.py", "--check"])
     if args.math:
-        for script in ("verify_math.py", "verify_calculation.py", "verify_proof.py", "verify_revision12.py", "verify_revision13.py", "verify_revision14.py"):
+        for script in ("verify_math.py", "verify_calculation.py", "verify_proof.py", "verify_revision12.py", "verify_revision13.py", "verify_revision14.py", "verify_revision15.py"):
             run([sys.executable, script])
     source = "compat.tex" if args.compat else "main.tex"
     cmd = ["xelatex", "-interaction=nonstopmode", "-halt-on-error",
@@ -70,7 +70,7 @@ def main():
     elif (ROOT / "elegantbook.cls").is_file():
         inputs.append("elegantbook.cls")
     if args.math:
-        inputs += ["verify_math.py", "verify_calculation.py", "verify_proof.py", "verify_revision12.py", "verify_revision13.py", "verify_revision14.py"]
+        inputs += ["verify_math.py", "verify_calculation.py", "verify_proof.py", "verify_revision12.py", "verify_revision13.py", "verify_revision14.py", "verify_revision15.py"]
     passed = not any(issues.values())
     result = {
         "mode": mode,
