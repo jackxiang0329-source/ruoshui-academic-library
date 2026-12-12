@@ -22,15 +22,10 @@ z = S.symbols('z', real=True)
 seq = 1 + 3**(1-n)*(z-1)
 f = S.Function('f')
 H = f(x)-f(0)-x*x*(f(1)-f(0))
-eq('ZM055-slope', u*(f(v)-f(u))-(v-u)*f(u), u*f(v)-v*f(u))
 H = f(x)-x+x*x
 eq('ZM063-derivative', S.diff(H, x, 2), S.diff(f(x), x, 2)+2)
 # 积分矩、对称加权及平方展开。
 eq('ZM073-moment', A-c*B, (x-c).expand().coeff(x, 1)*A+(x-c).expand().coeff(x, 0)*B)
-eq('ZM076-expand', (x-c)**2-x*x, -2*c*x+c*c)
-eq('ZM076-odd-example', S.integrate(x*(1+x*x), (x, -a, a)), 0)
-eq('ZM081-substitute', (1/t**2)/(1+1/t**2), 1/(1+t*t))
-eq('ZM081-total', S.integrate(1/(1+x*x), (x, 0, S.oo)), S.pi/2)
 # 体积及线性方程的推导。
 b, h = S.symbols('b h', positive=True)
 k = S.symbols('k', real=True)
