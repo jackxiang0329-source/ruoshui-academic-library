@@ -45,9 +45,12 @@ def run_one(source, output, render):
         if not pages or int(pages[1]) != 1 or not size:
             row["error"] = "预期单页且具有有效页面尺寸"
             return row
+        row["pages"] = int(pages[1])
         row["width_pt"], row["height_pt"] = map(float, size.groups())
+        row["rendered"] = False
         if render:
             subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-scale-to", "1200", "-png", "-singlefile", "test.pdf", "preview"], cwd=work, check=True, timeout=30, capture_output=True)
+        row["rendered"] = bool(render)
         row["status"] = "compiled"
     except (subprocess.SubprocessError, OSError) as exc:
         row["error"] = str(exc)
