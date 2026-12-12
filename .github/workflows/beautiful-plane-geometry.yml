@@ -14,16 +14,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: 逐脚本运行审计并保留日志
         working-directory: projects/beautiful-plane-geometry
         run: |
           set -o pipefail
           mkdir -p build-diagnostics
+          failed=0
           for f in audit.py audit_identities.py $(find . -maxdepth 1 -name 'audit_batch*.py' -printf '%f\n' | sort -V); do
             echo "::group::$f"
-            python3 -u "$f" 2>&1 | tee "build-diagnostics/$f.log"
+            if ! python3 -u "$f" 2>&1 | tee "build-diagnostics/$f.log"; then
+              echo "::error file=$f::Python 审计失败"
+              failed=1
+            fi
             echo "::endgroup::"
           done
+          for f in $(find . -maxdepth 1 -name 'audit_round*.js' -printf '%f\n' | sort -V); do
+            echo "::group::$f"
+            if ! node "$f" 2>&1 | tee "build-diagnostics/$f.log"; then
+              echo "::error file=$f::JavaScript 审计失败"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "$failed"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
