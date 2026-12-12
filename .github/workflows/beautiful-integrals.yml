@@ -19,25 +19,27 @@ jobs:
           node-version: '22'
       - name: 运行各批次可复跑数学审校
         run: |
-          node projects/beautiful-integrals/audit-mzv.mjs
-          node projects/beautiful-integrals/audit-elliptic-heat.mjs
-          node projects/beautiful-integrals/audit-matrix-probability.mjs
-          node projects/beautiful-integrals/audit-operators-radon.mjs
-          node projects/beautiful-integrals/audit-selberg-feynman.mjs
-          node projects/beautiful-integrals/audit-q-bridge.mjs
-          node projects/beautiful-integrals/audit-hankel-haar.mjs
-          node projects/beautiful-integrals/audit-mehler-periods.mjs
-          node projects/beautiful-integrals/audit-hahn-sobolev.mjs
-          node projects/beautiful-integrals/audit-spectral-roots.mjs
-          node projects/beautiful-integrals/audit-schur-conformal.mjs
-          node projects/beautiful-integrals/audit-free-multiloop.mjs
-          node projects/beautiful-integrals/audit-jack-bessel-means.mjs
-          node projects/beautiful-integrals/audit-elliptic-curvature.mjs
-          node projects/beautiful-integrals/audit-eta-sphere.mjs
-          node projects/beautiful-integrals/audit-airy-modular-green.mjs
-          node projects/beautiful-integrals/audit-whittaker-schur-tube.mjs
-          node projects/beautiful-integrals/audit-clausen-kronecker-fredholm.mjs
-          node projects/beautiful-integrals/audit-hua-robin.mjs
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          failed=0
+          for script in audit-mzv.mjs audit-elliptic-heat.mjs audit-matrix-probability.mjs audit-operators-radon.mjs audit-selberg-feynman.mjs audit-q-bridge.mjs audit-hankel-haar.mjs audit-mehler-periods.mjs audit-hahn-sobolev.mjs audit-spectral-roots.mjs audit-schur-conformal.mjs audit-free-multiloop.mjs audit-jack-bessel-means.mjs audit-elliptic-curvature.mjs audit-eta-sphere.mjs audit-airy-modular-green.mjs audit-whittaker-schur-tube.mjs audit-clausen-kronecker-fredholm.mjs audit-hua-robin.mjs; do
+            echo "::group::$script"
+            if node "projects/beautiful-integrals/$script" > "projects/beautiful-integrals/audit-diagnostics/$script.log" 2>&1; then
+              echo "PASS $script" | tee -a projects/beautiful-integrals/audit-diagnostics/summary.txt
+            else
+              echo "FAIL $script" | tee -a projects/beautiful-integrals/audit-diagnostics/summary.txt
+              failed=1
+            fi
+            cat "projects/beautiful-integrals/audit-diagnostics/$script.log"
+            echo "::endgroup::"
+          done
+          cat projects/beautiful-integrals/audit-diagnostics/summary.txt >> "$GITHUB_STEP_SUMMARY"
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beautiful-integrals-audit
+          path: projects/beautiful-integrals/audit-diagnostics/
+          if-no-files-found: warn
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 35
