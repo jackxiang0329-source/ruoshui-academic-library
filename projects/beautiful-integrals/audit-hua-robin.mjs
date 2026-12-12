@@ -806,3 +806,55 @@ function auditFermiGauss(){
  return {cases,maxerr,groups};
 }
 console.log(JSON.stringify({fermiGaussAudit:auditFermiGauss()},null,2));
+
+function auditOrthogonalEnsemble(){
+ const gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a;
+ function Q(a,b=1n){a=BigInt(a);b=BigInt(b);if(!b)throw Error("zero denominator");if(b<0n){a=-a;b=-b}const g=gcd(a,b);return [a/g,b/g]}
+ const plus=(a,b)=>Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),neg=a=>[-a[0],a[1]],minus=(a,b)=>plus(a,neg(b)),mul=(a,b)=>Q(a[0]*b[0],a[1]*b[1]),div=(a,b)=>Q(a[0]*b[1],a[1]*b[0]);
+ const sum=a=>a.reduce(plus,Q(0)),prod=a=>a.reduce(mul,Q(1)),val=(p,x)=>p.reduceRight((v,a)=>plus(mul(v,Q(x)),a),Q(0));
+ function det(A){if(!A.length)return Q(1);return sum(A[0].map((x,j)=>mul(j%2?neg(x):x,det(A.slice(1).map(r=>r.filter((_,k)=>k!==j))))))}
+ function combos(a,k){if(k===0)return [[]];if(a.length<k)return [];return combos(a.slice(1),k-1).map(t=>[a[0],...t]).concat(combos(a.slice(1),k))}
+ let cases=0;const groups={};function eq(g,a,b){if(a[0]!==b[0]||a[1]!==b[1])throw Error(g+" "+a+" != "+b);cases++;groups[g]=(groups[g]||0)+1}
+ function gram(xs,ws,N){let ps=[],hs=[];const ip=(a,b)=>sum(xs.map((x,i)=>mul(Q(ws[i]),mul(val(a,x),val(b,x)))));for(let j=0;j<=N;j++){let p=Array.from({length:j+1},(_,i)=>Q(i===j?1:0));for(let k=0;k<j;k++){let t=div(ip(p,ps[k]),hs[k]);for(let i=0;i<ps[k].length;i++)p[i]=minus(p[i],mul(t,ps[k][i]))}ps.push(p);hs.push(ip(p,p))}return {ps,hs}}
+ for(const [xs,ws] of [[[-2,-1,0,1,2,3],[1,1,1,1,1,1]],[[-3,-1,0,2,4,5],[1,2,3,2,1,4]]]){
+  const {ps,hs}=gram(xs,ws,5);
+  const V=t=>prod(t.flatMap((x,i)=>t.slice(i+1).map(y=>Q(y-x))));
+  const weight=t=>mul(mul(V(t),V(t)),prod(t.map(x=>Q(ws[xs.indexOf(x)]))));
+  for(let n=1;n<=3;n++){
+   const subsets=combos(xs,n),Z=sum(subsets.map(weight)),E=f=>div(sum(subsets.map(t=>mul(weight(t),f(t)))),Z);
+   const K=(x,y)=>sum(ps.slice(0,n).map((p,j)=>div(mul(val(p,x),val(p,y)),hs[j])));
+   for(let k=1;k<=n;k++)for(const t of combos(xs,k)){
+    const lhs=E(u=>Q(t.every(x=>u.includes(x))?1:0));
+    const rhs=mul(det(t.map(x=>t.map(y=>K(x,y)))),prod(t.map(x=>Q(ws[xs.indexOf(x)]))));
+    eq("I601 exact subset inclusion",lhs,rhs);
+   }
+   for(const z of [-1,0,1,2,3])for(const A of [xs.slice(0,2),xs.slice(1,4),xs.filter(x=>x>=0)]){
+    const M=ps.slice(0,n).map((p,i)=>ps.slice(0,n).map((q,j)=>plus(Q(i===j?1:0),div(sum(A.map(x=>mul(Q((z-1)*ws[xs.indexOf(x)]),mul(val(p,x),val(q,x))))),hs[i]))));
+    eq("I602 exact counting polynomial",E(t=>Q(BigInt(z)**BigInt(t.filter(x=>A.includes(x)).length))),det(M));
+   }
+   for(const f of [x=>x,x=>x*x,x=>x>=0?1:0]){
+    const S=t=>Q(t.reduce((v,x)=>v+f(x),0)),mean=E(S),variance=minus(E(t=>mul(S(t),S(t))),mul(mean,mean));
+    const rhs=div(sum(xs.flatMap((x,i)=>xs.map((y,j)=>mul(Q(ws[i]*ws[j]*(f(x)-f(y))**2),mul(K(x,y),K(x,y)))))),Q(2));
+    eq("I603 exact variance",variance,rhs);
+   }
+   for(const zs of [[-5],[6],[-5,6],[-4,0,7]]){
+    const lhs=E(t=>prod(zs.flatMap(z=>t.map(x=>Q(z-x)))));
+    eq("I604 exact characteristic products",lhs,div(det(zs.map(z=>zs.map((_,j)=>val(ps[n+j],z)))),V(zs)));
+   }
+   for(const z of [-5,-1,0,2,6]){
+    const lhs=E(t=>prod(t.map(x=>Q((z-x)**2))));
+    const Knext=sum(ps.slice(0,n+1).map((p,j)=>div(mul(val(p,z),val(p,z)),hs[j])));
+    eq("I605 exact confluent square",lhs,mul(hs[n],Knext));
+   }
+   for(const c of [-6,-5]){
+    const tw=ws.map((w,i)=>w*(xs[i]-c)),t=gram(xs,tw,n),A=div(val(ps[n+1],c),val(ps[n],c));
+    eq("I606 exact transformed norm",t.hs[n],neg(mul(A,hs[n])));
+    for(const x of xs)eq("I606 exact transformed polynomial",val(t.ps[n],x),div(minus(val(ps[n+1],x),mul(A,val(ps[n],x))),Q(x-c)));
+    const zt=sum(subsets.map(t=>mul(weight(t),prod(t.map(x=>Q(x-c))))));
+    eq("I606 exact transformed partition",div(zt,Z),mul(Q((-1)**n),val(ps[n],c)));
+   }
+  }
+ }
+ return {cases,exact:cases,groups};
+}
+console.log(JSON.stringify({orthogonalEnsembleAudit:auditOrthogonalEnsemble()},null,2));
