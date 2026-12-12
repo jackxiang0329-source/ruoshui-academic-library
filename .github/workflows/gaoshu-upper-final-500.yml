@@ -1,0 +1,40 @@
+name: 高等数学上册500题编译
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gaoshu-upper-final-500/**'
+      - '.github/workflows/gaoshu-upper-final-500.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: gaoshu-upper-final-500
+    steps:
+      - uses: actions/checkout@v4
+      - name: 合稿一致性及结构检查
+        run: python3 assemble.py --check
+      - name: 安装中文 LaTeX 环境
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-publishers fonts-noto-cjk
+          kpsewhich elegantbook.cls || echo 'ElegantBook 未安装，本次使用 ctexbook 兼容类'
+      - name: 全书编译
+        run: |
+          xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+          xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+          test -s main.pdf
+      - name: 保存 PDF 与日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaoshu-upper-final-500
+          path: |
+            gaoshu-upper-final-500/main.pdf
+            gaoshu-upper-final-500/main.log
+          if-no-files-found: warn
