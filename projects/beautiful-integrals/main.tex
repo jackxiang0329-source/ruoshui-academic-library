@@ -7010,4 +7010,74 @@ $K_n(x_i,x_i)=nP_n'(x_i)P_{n-1}(x_i)/2$。
 另一方面 $(1-x^2)P_n'(x)+nxP_n(x)$ 的次数至多 $n-1$（最高次消去且由 Rodrigues 式有奇偶性），与次数小于 $n-1$ 的多项式正交：对导数项分部积分后，所得乘 $P_n$ 的多项式次数小于 $n$。因此该式为 $P_{n-1}$ 的倍数；在 $x=1$ 使用 Rodrigues 式给 $P_j(1)=1$，倍数为 $n$。在零点得 $nP_{n-1}(x_i)=(1-x_i^2)P_n'(x_i)$，再取核对角值的倒数即得。本条是 I598 的显式 Legendre 特化，登记同源关系。
 \end{proof}
 \Source{新增：I40、I205、I598；Legendre 导数恒等式}
+\chapter{正交多项式系综的多点积分与乘积变换}
+沿用 I204 的测度条件，记 $p_j$ 为首一正交多项式、$h_j=\int p_j^2d\mu$、$K_n$ 为 I205 的再生核。记 $\Delta(x)=\prod_{i<j}(x_j-x_i)$，$n\ge1$，以及 $Z_n=n!\prod_{j=0}^{n-1}h_j$。随机向量 $(X_1,\ldots,X_n)$ 的联合密度为 $\Delta(x)^2/Z_n$（相对于 $\mu^{\otimes n}$）。定义 $\chi_n(z)=\prod_{i=1}^n(z-X_i)$。
+\IntEntry{I601}{正交投影系综的任意阶边缘积分}
+对 $1\le k\le n$，若 $F$ 为有界可测函数，则
+\[
+ \mathbb E\sum_{i_1,\ldots,i_k\ {\rm distinct}}
+ F(X_{i_1},\ldots,X_{i_k})
+ =\int_{\mathbb R^k}F(x_1,\ldots,x_k)
+ \det[K_n(x_i,x_j)]_{i,j=1}^k d\mu^{\otimes k}.
+\]
+\begin{proof}
+置 $q_j=p_j/\sqrt{h_j}$，$0\le j<n$。由 I202，密度为 $\det[q_{j-1}(x_i)]^2/n!$。沿前 $k$ 行作 Laplace 展开，两个行列式的余子式分别依赖余下 $n-k$ 个变量。由 I58 及基函数正交性，积分后不同列指标子集的交叉项为零，相同子集的余子式积分为 $(n-k)!$。因此前 $k$ 坐标的边缘密度为 $(n-k)!/n!$ 乘所有 $k$ 列子集对应的小行列式平方和。Cauchy--Binet 将该和化为 $\det[K_n(x_i,x_j)]$。有序不同指标的数量为 $n!/(n-k)!$，由交换对称性即得。所有积分由有限矩及有界 $F$ 控制。$k=1$ 正是 I206。
+\end{proof}
+\Source{新增：I58、I202、I206；Laplace 展开与 Cauchy--Binet}
+\IntEntry{I602}{系综乘法统计量的有限行列式积分}
+对任意有界可测复函数 $g$，有
+\[
+ \mathbb E\prod_{i=1}^n(1+g(X_i))
+ =\det\left[\delta_{ij}+\int g(t)q_i(t)q_j(t)d\mu(t)\right]_{i,j=0}^{n-1}.
+\]
+\begin{proof}
+将乘积按子集展开，由交换对称性及 I601 得左端为
+$1+\sum_{k=1}^n(k!)^{-1}\int\det[K_n(x_i,x_j)]\prod_{i=1}^k g(x_i)d\mu(x_i)$。有限秩公式 I219（取 $u_j=gq_j,v_j=q_j$）给出所列行列式。也可直接在联合密度的两个基函数行列式之间插入 $\prod(1+g)$，应用 I58。特别地，取 $g=(z-1)\mathbf1_A$，若 $N_A=\sum_i\mathbf1_A(X_i)$，则 $\mathbb E z^{N_A}=\prod_{j=1}^n(1-\lambda_j+z\lambda_j)$，其中 $\lambda_j$ 为矩阵 $[\int_A q_iq_jd\mu]$ 的特征值。该矩阵介于0与单位阵之间，故 $N_A$ 的分布等于独立 Bernoulli 变量之和（参数为这些特征值），并不表示原始点坐标独立。
+\end{proof}
+\Source{新增：I601 与 I219；有限投影的计数生成函数}
+\IntEntry{I603}{线性统计量的平方差方差积分}
+对有界可测实函数 $f$，令 $S_f=\sum_i f(X_i)$，则
+\[
+ \operatorname{Var}(S_f)=\frac12
+ \int_{\mathbb R^2}(f(x)-f(y))^2 K_n(x,y)^2d\mu(x)d\mu(y).
+\]
+\begin{proof}
+由 I601 的一阶、二阶公式，
+$\mathbb E S_f^2=\int f^2K_n(x,x)d\mu(x)+\int f(x)f(y)[K_n(x,x)K_n(y,y)-K_n(x,y)^2]d\mu(x)d\mu(y)$；当 $n=1$ 时第二项为零，公式仍成立，因为秩一行列式为零。减去均值平方，并用 I205 的 $\int K_n(x,y)^2d\mu(y)=K_n(x,x)$，对称化即得。若取 $f=\mathbf1_A$，则方差为 $\int_{A\times A^c}K_n(x,y)^2d\mu(x)d\mu(y)$，也等于 I602 的 $\sum_j\lambda_j(1-\lambda_j)$。该式为任意有限投影的方差结构，与 I449 的特定频带压缩算子不同。
+\end{proof}
+\Source{新增：I601 的二点边缘与 I205 的投影再生}
+\IntEntry{I604}{多个特征多项式乘积的行列式积分}
+设 $m\ge1$，复数 $z_1,\ldots,z_m$ 两两不同，则
+\[
+ \mathbb E\prod_{a=1}^m\chi_n(z_a)=
+ \frac{\det[p_{n+j-1}(z_a)]_{a,j=1}^m}{\Delta(z)}.
+\]
+\begin{proof}
+对拼接变量 $(x_1,\ldots,x_n,z_1,\ldots,z_m)$，扩展 Vandermonde 行列式为 $\Delta(x)\Delta(z)\prod_{i,a}(z_a-x_i)$，且以首一正交多项式替换幂基不改变行列式。于是将期望乘 $\Delta(z)$ 后的积分写为该扩展行列式乘 $\det[p_{j-1}(x_i)]_{i,j=1}^n$，再除以 $Z_n$。沿前 $n$ 行展开扩展行列式，应用 I58：仅选择列指标 $0,\ldots,n-1$ 的项非零，其积分为 $n!\prod_{j=0}^{n-1}h_j=Z_n$，展开符号为正。余下的 $m$ 行列式即为分子。有限矩保证积分存在，$m=1$ 恢复 I204。节点重合时以多项式连续性取极限，不能直接代入零分母。
+\end{proof}
+\Source{新增：扩展 Vandermonde、I58 与 I204 的多参数推广}
+\IntEntry{I605}{特征多项式平方的合流积分}
+对于任意实数 $z$，
+\[
+ \mathbb E\chi_n(z)^2
+ =p_n(z)p_{n+1}'(z)-p_{n+1}(z)p_n'(z)
+ =h_n K_{n+1}(z,z).
+\]
+\begin{proof}
+对 I604 取 $m=2$，令 $z_1=z,z_2\to z$，分子及分母同作一阶差商即得第一个等号；期望是多项式，故极限存在且等于平方矩。对 I205 取 $n+1$ 并令两核变量相等，得到第二个等号。由 $h_n>0$ 及核中常数项严格为正，平方矩处处为正。本条为 I604 的合流特例，不另计独立母式。
+\end{proof}
+\Source{新增：I604 的合流差商与 I205}
+\IntEntry{I606}{一次 Christoffel 权变换的范数积分}
+进一步设 $\mu$ 的支撑包含于紧区间 $[a,b]$，取 $c<a$，令 $d\widetilde\mu(t)=(t-c)d\mu(t)$。对于 $n\ge0$，
+\[
+ \widetilde p_n(t)=
+ \frac{p_{n+1}(t)-[p_{n+1}(c)/p_n(c)]p_n(t)}{t-c},
+ \qquad
+ \int \widetilde p_n^2d\widetilde\mu
+ =-\frac{p_{n+1}(c)}{p_n(c)}h_n .
+\]
+\begin{proof}
+由 I598 的零点论证，$p_n(c)\ne0$（$n=0$ 时 $p_0=1$）。分子在 $c$ 消失，故商为首一 $n$ 次多项式。令 $A=p_{n+1}(c)/p_n(c)$。对任意次数小于 $n$ 的多项式 $q$，$\int\widetilde p_n qd\widetilde\mu=\int(p_{n+1}-Ap_n)qd\mu=0$，所以它就是新测度下的首一正交多项式。以 $\widetilde p_n$ 代替 $q$，第一项仍为零；因 $\widetilde p_n-p_n$ 次数小于 $n$，第二项为 $-Ah_n$，即得。新权严格为正，故所得范数为正。由 I202 进一步有 $\widetilde Z_n/Z_n=(-1)^n p_n(c)$，与 I204 相容；这是同一变换的归一化推论。
+\end{proof}
+\Source{新增：I204、I598；一次权变换与正交范数}
 \end{document}
