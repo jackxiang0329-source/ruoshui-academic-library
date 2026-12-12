@@ -1618,3 +1618,26 @@ function auditBoundarySemicircle(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({boundarySemicircleAudit:auditBoundarySemicircle()},null,2));
+
+function auditPointMass(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ const x=[-2,-1,0,1,2],w=[1,2,3,2,1]; const val=(p,z)=>p.reduceRight((s,c)=>s*z+c,0);const inner=(p,q,xx,ww)=>xx.reduce((s,z,i)=>s+ww[i]*val(p,z)*val(q,z),0);
+ function orth(n,xx,ww){let P=[],H=[];for(let k=0;k<=n;k++){let p=Array(k+1).fill(0);p[k]=1;for(let j=0;j<k;j++){let c=inner(p,P[j],xx,ww)/H[j];for(let i=0;i<=j;i++)p[i]-=c*P[j][i]}P.push(p);H.push(inner(p,p,xx,ww))}return {P,H}}
+ function K(o,n,x,y){let s=0;for(let j=0;j<=n;j++)s+=val(o.P[j],x)*val(o.P[j],y)/o.H[j];return s}
+ function det(xx,ww,n){let M=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>xx.reduce((s,z,k)=>s+ww[k]*z**(i+j),0)));let d=1;for(let k=0;k<n;k++){let v=M[k][k];d*=v;for(let i=k+1;i<n;i++){let c=M[i][k]/v;for(let j=k+1;j<n;j++)M[i][j]-=c*M[k][j]}}return d}
+ let old=orth(3,x,w);
+ for(const a of [-2,-.5,0,1.5,3])for(const t of [.1,1,4]){
+  let xx=[...x,a],ww=[...w,t],fresh=orth(3,xx,ww);
+  for(let n=0;n<=3;n++){
+   let d=1+t*K(old,n-1,a,a);ck("I698 determinant",det(xx,ww,n+1)/det(x,w,n+1),1+t*K(old,n,a,a));
+   ck("I699 norm",fresh.H[n]/old.H[n],(1+t*K(old,n,a,a))/d);
+   for(const z of [-2,-.7,0,1.2,2]){ck("I699 polynomial",val(fresh.P[n],z),val(old.P[n],z)-t*val(old.P[n],a)*K(old,n-1,z,a)/d);
+    for(const y of [-1,0,2])ck("I700 kernel",K(fresh,n,z,y),K(old,n,z,y)-t*K(old,n,z,a)*K(old,n,a,y)/(1+t*K(old,n,a,a)))}
+   ck("I700 reciprocal",1/K(fresh,n,a,a),1/K(old,n,a,a)+t);
+  }
+ }
+ // Finite atomic measures: full interpolation degree recovers existing mass exactly.
+ let full=orth(4,x,w);for(let i=0;i<x.length;i++)ck("I701 finite atomic interpolation",1/K(full,4,x[i],x[i]),w[i]);
+ return {cases,maxerr,groups};
+}
+console.log(JSON.stringify({pointMassAudit:auditPointMass()},null,2));
