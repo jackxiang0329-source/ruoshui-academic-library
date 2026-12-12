@@ -2459,3 +2459,35 @@ function auditTorusDeterminants(){
  return {count,max,asym};
 }
 console.log("I801--I804",auditTorusDeterminants());
+
+
+// I805--I808：对数正弦端点变换、带频矩与联合矩复核。
+function auditLogSineMoments(){
+ let count=0,max=0;
+ function eq(a,b,label){let e=Math.abs(a-b)/Math.max(1,Math.abs(a),Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(label+": "+e);count++;max=Math.max(max,e);}
+ function sim(f,n=16384){let v=f(0)+f(1);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(i/n);return v/(3*n);}
+ const z2=Math.PI**2/6,z3=1.2020569031595942854;
+ function E(f){return sim(v=>v===0?0:8*v**7*f(Math.PI/2*v**8));}
+ const L=x=>Math.log(2*Math.sin(x));
+ for(const [n,val] of [[1,0],[2,z2/2],[3,-1.5*z3],[4,19*Math.PI**4/240]])eq(E(x=>L(x)**n),val,"I805 moment");
+ for(let k=1;k<=12;k++){
+ let H=0;for(let j=1;j<=k;j++)H+=1/j;let B=2*H-1/k;
+ for(const [n,val] of [[1,-1/(2*k)],[2,B/(2*k)],[3,-3/(8*k)*(B*B+1/k**2+2*z2)]])
+ eq(E(x=>L(x)**n*Math.cos(2*k*x)),val,"I806 Fourier derivative");
+ }
+ for(const s of [-.4,0,.3,1,2,4,7]){
+ let c=E(x=>Math.exp(s*L(x)));
+ for(let k=1;k<=10;k++){c*=(k-1-s/2)/(k+s/2);eq(E(x=>Math.exp(s*L(x))*Math.cos(2*k*x)),c,"I806 recurrence");}
+ }
+ function J(r,h){return sim(v=>{if(v===0)return 0;let x=Math.PI/4*v**8,l=L(x),c=Math.log(2*Math.cos(x));return 4*v**7*(l**r*c**h+c**r*l**h);});}
+ eq(J(1,1),-z2/4,"I807 covariance");eq(J(2,1),z3/4,"I807 mixed third");eq(J(2,2),Math.PI**4/160,"I807 mixed fourth");
+ for(let m=0;m<=12;m++){
+ let H=0,h=0,H2=0,h2=0,bin=1;for(let j=1;j<=2*m;j++){H+=1/j;H2+=1/j**2;if(j<=m){h+=1/j;h2+=1/j**2;bin*= (m+j)/j;}}
+ let mu=H-h,variance=z2/2-H2+h2/2;
+ eq(E(x=>Math.exp(2*m*L(x)))/bin,1,"I808 normalization");
+ eq(E(x=>Math.exp(2*m*L(x))*L(x))/bin,mu,"I808 mean");
+ eq(E(x=>Math.exp(2*m*L(x))*(L(x)-mu)**2)/bin,variance,"I808 variance");
+ }
+ return {count,max};
+}
+console.log("I805--I808",auditLogSineMoments());
