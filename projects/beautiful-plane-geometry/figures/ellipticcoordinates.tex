@@ -1,19 +1,18 @@
-\begin{tikzpicture}[scale=.92,font=\small]
-\coordinate (O) at (0,0);
-\coordinate (F) at ({sqrt(5)},0);
-\coordinate (G) at ({-sqrt(5)},0);
-\coordinate (P) at ({sqrt(5.4)},{sqrt(1.6)});
-\draw[aux] (-3.6,0)--(3.7,0) (0,-2.6)--(0,2.6);
-\draw[edge] (O) ellipse [x radius=3,y radius=2];
-\draw[key,domain=-2.25:2.25,samples=100] plot ({sqrt(3*(1+\x*\x/2))},\x);
-\draw[key,domain=-2.25:2.25,samples=100] plot ({-sqrt(3*(1+\x*\x/2))},\x);
-\draw[aux] (G)--(P)--(F);
-\coordinate (U) at ($(P)+(-.62,{.62*4*sqrt(5.4)/(9*sqrt(1.6))})$);
-\coordinate (V) at ($(P)+(.62,{-.62*4*sqrt(5.4)/(9*sqrt(1.6))})$);
-\coordinate (W) at ($(P)+(.45,{.45*9*sqrt(1.6)/(4*sqrt(5.4))})$);
-\coordinate (Z) at ($(P)+(-.45,{-.45*9*sqrt(1.6)/(4*sqrt(5.4))})$);
-\draw[accent,line width=.9pt] (U)--(V) (W)--(Z);
-\pic[draw=accent,angle radius=2.3mm] {right angle=V--P--W};
-\foreach \p/\pos in {O/below,F/below,G/below,P/above}
- \node[dot,label=\pos:$\p$] at (\p) {};
+\begin{tikzpicture}[scale=1.48,font=\small]
+\draw[aux,->] (0,0)--(3.9,0) node[right] {$x$};
+\draw[aux,->] (0,0)--(0,2.95) node[above] {$y$};
+\foreach \l/\sty in {-3/ink!55,0/ink,2/ink!55}{
+ \draw[\sty,line width=.8pt,domain=0:90,samples=90,variable=\t] plot ({sqrt(9-\l)*cos(\t)},{sqrt(4-\l)*sin(\t)});
+ \node[above left,inner sep=1pt,font=\scriptsize] at (0,{sqrt(4-\l)}) {$\lambda=\l$};
+}
+\foreach \m in {5,6,8}{
+ \draw[teal,line width=.85pt,domain=0:2.7,samples=90,variable=\t] plot ({sqrt((9-\m)*(1+\t*\t/(\m-4)))},\t);
+ \ifnum\m=6 \node[teal,below=12pt,inner sep=1pt,font=\scriptsize] at ({sqrt(9-\m)},0) {$\mu=\m$};\else \node[teal,below,inner sep=1pt,font=\scriptsize] at ({sqrt(9-\m)},0) {$\mu=\m$};\fi
+}
+\coordinate (P) at ({sqrt(27/5)},{sqrt(8/5)});
+\coordinate (U) at ($(P)+({9*sqrt(8/5)/26},{-4*sqrt(27/5)/26})$);
+\coordinate (V) at ($(P)+({3*sqrt(8/5)/12},{2*sqrt(27/5)/12})$);
+\draw[accent,line width=.9pt,->] (P)--($(P)!-1!(U)$) node[left,fill=white,inner sep=.6pt,font=\scriptsize] {$X_\mu$};
+\draw[accent,line width=.9pt,->] (P)--($(P)!-1!(V)$) node[left,fill=white,inner sep=.6pt,font=\scriptsize] {$X_\lambda$};
+\node[dot,label={[fill=white,inner sep=.6pt]above left:$P$}] at (P) {};
 \end{tikzpicture}
