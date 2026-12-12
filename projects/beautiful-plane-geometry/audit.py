@@ -1,5 +1,5 @@
 from pathlib import Path
-import re,json
+import re,json,sys
 root=Path(__file__).resolve().parent
 s=(root/"main.tex").read_text(encoding="utf-8")
 c=json.loads((root/"catalog.json").read_text(encoding="utf-8"))
@@ -23,6 +23,8 @@ for i,m in enumerate(entries):
     chapter=s[:m.start()].count(r"\chapter{")
     entry=by_id[m[1]]
     assert chapter==entry["chapter"] and i+1==entry["order"],m[1]
+    own_figs=re.findall(r"\\GeoFigure\{([^}]+)\}",block)
+    assert own_figs==([entry["slug"]] if entry["figure"] else []),("定理与配图归属不一致",m[1],own_figs)
     refs=sorted(set(re.findall(r"\\GeoRef\{(\d{3})\}",block)))
     assert refs==dependencies[m[1]]==entry["explicit_references"],m[1]
     assert all(k in by_id and k!=m[1] for k in refs),m[1]
@@ -51,3 +53,8 @@ for op,env in re.findall(r"\\(begin|end)\{([^}]+)\}",s):
 assert not stack
 print(f"结构检查通过：{len(c)}条、{len(chapters)}章、{len(figs)}幅图、{sum(map(len,dependencies.values()))}条不同显式引用。")
 print("显式引用无循环；此检查不证明不存在隐含数学依赖，更不代替数学审校、实际编译或视觉验收。")
+
+missing=[x for x in c if not x["figure"]]
+print(f"出版配图覆盖：{len(c)-len(missing)}/{len(c)}，缺图{len(missing)}条。")
+if "--require-all-figures" in sys.argv:
+    assert not missing,("出版配图门槛未达到",[(x["id"],x["name"]) for x in missing])
