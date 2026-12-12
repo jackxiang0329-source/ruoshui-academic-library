@@ -482,3 +482,45 @@ function auditBernsteinLogSpacing(){
  return {cases,exact,maxerr,groups};
 }
 console.log(JSON.stringify({bernsteinLogSpacingAudit:auditBernsteinLogSpacing()},null,2));
+
+function auditLagrangeExtremes(){
+ let cases=0,exact=0,maxerr=0;const groups={};
+ function check(g,a,b,tol=1e-9){const e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" ("+e+")");cases++;groups[g]=(groups[g]||0)+1;maxerr=Math.max(maxerr,e)}
+ function eq(g,a,b){if(a!==b)throw Error(g+" exact mismatch");cases++;exact++;groups[g]=(groups[g]||0)+1}
+ function fact(n){let v=1n;for(let j=2;j<=n;j++)v*=BigInt(j);return v}
+ function C(n,k){return fact(n)/(fact(k)*fact(n-k))}
+ function conv(a,b,N){let c=Array(N+1).fill(0n);for(let i=0;i<a.length;i++)for(let j=0;j<b.length&&i+j<=N;j++)c[i+j]+=a[i]*b[j];return c}
+ for(let m=2;m<=8;m++){
+  const N=16;let a=Array(N+1).fill(0n);a[0]=1n;
+  for(let step=0;step<N;step++){let p=[1n];for(let k=0;k<m;k++)p=conv(p,a,N);a=[1n,...p.slice(0,N)]}
+  for(let n=0;n<=N;n++)eq("I559 formal series inversion",a[n]*BigInt((m-1)*n+1),C(m*n,n));
+  for(let n=0;n<=12;n++){let p=1n,q=1n;for(let j=1;j<m;j++)for(let k=0;k<n;k++){p*=BigInt(j+m*k)*BigInt(m-1);q*=BigInt(j+1+(m-1)*k)*BigInt(m)}
+   p*=BigInt(m)**BigInt(m*n);q*=BigInt(m-1)**BigInt((m-1)*n);eq("I560 exact beta product moments",p*BigInt((m-1)*n+1),q*C(m*n,n))
+  }
+ }
+ function simp(f,a,b,n=32768){let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return (b-a)*v/(3*n)}
+ function gamma(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.PI/(Math.sin(Math.PI*z)*gamma(1-z));z--;let a=.99999999999980993;for(let j=0;j<c.length;j++)a+=c[j]/(z+j+1);let t=z+c.length-.5;return Math.sqrt(2*Math.PI)*t**(z+.5)*Math.exp(-t)*a}
+ // Factorized density transform with finite positive rates; use exact rational coefficients.
+ for(let n=1;n<=12;n++)for(let l=1;l<=4;l++)for(let t=0;t<=5;t++){
+  let p=1n,q=1n;for(let j=1;j<=n;j++){p*=BigInt(j*l);q*=BigInt(j*l+t)}
+  let sum=0n,den=1n;for(let j=1;j<=n;j++)den*=BigInt(j*l+t);
+  // Direct expansion of the maximum density into exponentials.
+  for(let j=1;j<=n;j++)sum+=(-1n)**BigInt(j-1)*BigInt(n*l)*C(n-1,j-1)*(den/BigInt(j*l+t));
+  eq("I561/I562 exact common-parameter transform",p*den,q*sum)
+ }
+ for(let n=1;n<=8;n++)for(const t of [-.5,0,.5,1,2]){
+  const v=n*simp(x=>4*x**(4*t+3)*(1-x**4)**(n-1),0,1);
+  check("I562 beta quadrature",v,gamma(n+1)*gamma(1+t)/gamma(n+1+t));
+ }
+ // Direct density integrals on a truncated real interval, tails bounded by exponential decay.
+ for(const t of [-1,-.5,0,.25,.5]){
+  const v=simp(x=>Math.exp((t-1)*x-Math.exp(-x)),-10,70,65536);
+  check("I563 Gumbel exponential moment",v,gamma(1-t));
+ }
+ for(const t of [-.5,-.25,0,.25,.5]){
+  const v=simp(x=>{let a=Math.exp(-Math.abs(x));return Math.exp(t*x)*a/(1+a)**2},-70,70,65536);
+  check("I564 logistic moment",v,t===0?1:Math.PI*t/Math.sin(Math.PI*t));
+ }
+ return {cases,exact,maxerr,groups};
+}
+console.log(JSON.stringify({lagrangeExtremesAudit:auditLagrangeExtremes()},null,2));
