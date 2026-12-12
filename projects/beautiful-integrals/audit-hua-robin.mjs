@@ -1436,3 +1436,45 @@ function auditEllipsoidChords(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({ellipsoidChordsAudit:auditEllipsoidChords()},null,2));
+
+function auditLogGamma(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ const C=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];
+ function lg(z){if(z<.5)return Math.log(Math.PI)-Math.log(Math.sin(Math.PI*z))-lg(1-z);z--;let x=.99999999999980993;for(let i=0;i<C.length;i++)x+=C[i]/(z+i+1);let t=z+7.5;return .5*Math.log(2*Math.PI)+(z+.5)*Math.log(t)-t+Math.log(x)}
+ function psi(z){let r=0;while(z<16){r-=1/z;z++}let v=1/(z*z);return r+Math.log(z)-1/(2*z)-v*(1/12-v*(1/120-v*(1/252-v*(1/240-v/132))))}
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f,T=160){let n=Math.ceil(T/.2),h=T/n/2,sum=0;for(let j=0;j<n;j++){let c=(2*j+1)*h;for(let i=0;i<4;i++)sum+=h*W[i]*(f(c-h*X[i])+f(c+h*X[i]))}return sum}
+ function k(a,t){return Math.exp(-a*t)/(-Math.expm1(-t))}
+ function comp(v){if(Math.abs(v)<1e-3)return v*v*(.5+v*(1/6+v*(1/24+v*(1/120+v/720))));return Math.expm1(v)-v}
+ function B(a,b,s){return lg(a)+lg(a+b+s)-lg(a+s)-lg(a+b)}
+ function F(a,z){return lg(a+z)-lg(a)-z*psi(a)}
+ for(const a of [.5,1,2,3.2])for(const b of [.3,1,2.5])for(const s of [.2,1,3,6]){
+  const rhs=B(a,b,s);
+  ck("I673 beta Laplace exponent",quad(t=>-Math.expm1(-s*t)*k(a,t)*(-Math.expm1(-b*t))/t),rhs);
+  for(const n of [10,100]){
+   let sum=0;for(let j=0;j<n;j++)sum+=Math.log1p(s/(a+j))-Math.log1p(s/(a+b+j));
+   ck("I674 finite exponent product",sum,rhs-B(a+n,b,s));
+   // The unrepresented tail exponent is bounded by s times the tail mean,
+   // and sum_{j>=n}1/(a+j)^2 <= 1/(a+n)^2+1/(a+n).
+   let bound=s*b*(1/(a+n)**2+1/(a+n));
+   ck("I674 positive tail bound",Math.max(0,sum-rhs,rhs-sum-bound),0)
+  }
+ }
+ for(const a of [.5,1,2,4])for(const z of [-.2,.2,1,2]){
+  ck("I675 compensated log moment",quad(t=>comp(-z*t)*k(a,t)/t),F(a,z));
+  for(const c of [.25,.5,.8]){
+   let v=quad(t=>comp(-z*t)*(k(a,t)-k(a,t/c))/t);
+   ck("I676 scale exponent difference",v,F(a,z)-F(a,c*z));
+   ck("I676 positive difference exponent",Math.max(0,-v),0)
+  }
+ }
+ const zeta={2:Math.PI**2/6,3:1.2020569031595942854,4:Math.PI**4/90,5:1.0369277551433699263,6:Math.PI**6/945};
+ function hz(n,a){let v=zeta[n];for(let j=1;j<a;j++)v-=j**(-n);return v}
+ function fact(n){let v=1;for(let i=2;i<=n;i++)v*=i;return v}
+ for(const a of [1,2,4])for(const b of [1,2,5])for(const n of [2,3,4,5,6]){
+  let lhs=quad(t=>t**(n-1)*(((-1)**n)*k(a,t)+k(b,t)));
+  ck("I677 cumulant integral",lhs,fact(n-1)*(((-1)**n)*hz(n,a)+hz(n,b)))
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({logGammaAudit:auditLogGamma()},null,2));
