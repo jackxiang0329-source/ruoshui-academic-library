@@ -22,9 +22,7 @@ def primitive(key, F, f, v=x):
 eq('JS001', S.limit((S.log(S.cos(x))+x*x/2+x**4/12)/x**6,x,0), -S.Rational(1,45))
 eq('JS002', S.limit((S.log(1+x+x*x/2)-x+x**3/6)/x**4,x,0), S.Rational(1,8))
 eq('JS003', S.limit((S.sqrt(1+t*t)-1-t*t/2)/t**4,t,0,dir='+'), -S.Rational(1,8))
-eq('JS004', S.limit(S.log(t)/S.log(t+1),t,S.oo), 1)
 eq('JS006', S.limit(2/(S.sqrt(1+1/t)+S.sqrt(1-1/t)),t,S.oo), 1)
-eq('JS011', S.limit((S.log(1+2*x)-2*S.log(1+x))/x**2,x,0), -1)
 eq('JS012', S.limit(((1+x)**(1/x)-S.E)/x,x,0), -S.E/2)
 eq('JS015', S.limit((S.exp(S.sin(x))-1-x)/x**2,x,0), S.Rational(1,2))
 eq('JS016', S.limit((S.sin(x)-S.log(1+x)-x*x/2)/x**3,x,0), -S.Rational(1,2))
@@ -33,20 +31,15 @@ for order,value in [(1,0),(2,0),(3,6)]:
 f=(-x+S.sqrt(12-3*x*x))/2
 for order,value in [(1,-1),(2,-S.Rational(2,3)),(3,-S.Rational(2,3))]:
     eq('JS019-order'+str(order),S.diff(f,x,order).subs(x,1),value)
-eq('JS020-first', (S.sin(x)/(1-S.cos(x))).subs(x,S.pi),0)
-eq('JS020-second', (S.diff(S.sin(x)/(1-S.cos(x)),x)/(1-S.cos(x))).subs(x,S.pi),-S.Rational(1,4))
 eq('JS021', S.diff(S.log(1+S.sqrt(1+x*x)),x),x/(S.sqrt(1+x*x)*(1+S.sqrt(1+x*x))))
 eq('JS024-first',S.limit(1+t**S.Rational(4,3),t,0),1)
 eq('JS024-second',S.limit(S.Rational(7,3)*t**S.Rational(1,3),t,0),0)
 eq('JS024-second-form',S.diff(t+t**S.Rational(7,3),t,2),S.Rational(28,9)*t**S.Rational(1,3))
-eq('JS025-first', 1/S.diff(x+x**3,x).subs(x,1),S.Rational(1,4))
-eq('JS025-second', -S.diff(x+x**3,x,2).subs(x,1)/S.diff(x+x**3,x).subs(x,1)**3,-S.Rational(3,32))
 eq('JS028', S.diff(S.asin(x/S.sqrt(1+x*x)),x),1/(1+x*x))
 # 对隐式方程的局部二阶泰勒多项式回代：核对至二次项。
 y=2-S.log(2)*x+S.log(2)*x*x/2
 res=S.series(x*S.log(y)+y-2,x,0,3).removeO()
 eq('JS029', res,0)
-eq('JS031',S.series(S.cos(2*x),x,0,5).removeO(),1-2*x*x+2*x**4/3)
 a15=S.symbols('a15',positive=True)
 f=x**3-3*a15*x
 eq('JS033-max',f.subs(x,-S.sqrt(a15)),2*a15**S.Rational(3,2))
@@ -76,7 +69,6 @@ for key,u,signs in [('left',-1-t,(-1,-1,-1)),('midleft',-t/(1+t),(-1,-1,1)),('mi
     F=S.log(i*u)-3*S.log(j*(u-1))/4-1/(2*(u-1))-S.log(k*(u+1))/4
     primitive('JS050-'+key,F,S.diff(u,t)/(u*(u-1)**2*(u+1)),t)
 primitive('JS051',S.log(t)-S.log(t+1)+1/(t+1),1/(t*(t+1)**2),t)
-primitive('JS052',S.log(x*x+2*x+5)-S.atan((x+1)/2)/2,(2*x+1)/(x*x+2*x+5))
 primitive('JS053',S.sin(2*x)/4-x/4-S.sin(4*x)/16,S.sin(x)**2*S.cos(2*x))
 primitive('JS054',3*x/8+S.sin(2*x)/4+S.sin(4*x)/32,S.cos(x)**4)
 u=1+t
@@ -115,7 +107,6 @@ eq('JS072-critical',S.diff(I,a_pos).subs(a_pos,S.Rational(1,4)),0)
 eq('JS072-minimum',I.subs(a_pos,S.Rational(1,4)),S.Rational(1,4))
 p=x*x-3*x+2
 eq('JS073',S.integrate(p,(x,0,1))-S.integrate(p,(x,1,2))+S.integrate(p,(x,2,3)),S.Rational(11,6))
-eq('JS074',S.integrate(t*S.exp(-2*t),(t,0,S.oo)),S.Rational(1,4))
 p=S.symbols('p', real=True)
 primitive('JS075-truncated',t**(1-p)/(1-p),t**(-p),t)
 eq('JS076',S.integrate(1/(x*x+2*x+5),(x,-S.oo,S.oo)),S.pi/2)
@@ -154,9 +145,6 @@ eq('JS094-ode',S.diff(y,x)+y,x*y*y)
 eq('JS094-ic',y.subs(x,0),1)
 z=S.symbols('z',real=True)
 y=1+2*S.Integral(S.exp(z*z),(z,0,x))
-eq('JS095-ode',S.diff(y,x,2),2*x*S.diff(y,x))
-eq('JS095-ic1',y.subs(x,0).doit(),1)
-eq('JS095-ic2',S.diff(y,x).subs(x,0),2)
 y=S.exp(x)*(x**3/6+x*x/2+3*x/2-S.Rational(1,4))+S.exp(-x)/4
 eq('JS096-ode',S.diff(y,x,2)-2*S.diff(y,x)+y,S.exp(x)*(1+x)+S.exp(-x))
 eq('JS096-ic1',y.subs(x,0),0)
@@ -225,6 +213,32 @@ eq('JS071-other-root',S.solve(x*x-1,x)[1],1)
 primitive('JS075-log-case',S.log(t),1/t,t)
 bounds=[0,S.pi/2,3*S.pi/2,5*S.pi/2,7*S.pi/2,4*S.pi]
 eq('JS077-direct',sum((-1)**k*S.integrate(x*S.cos(x),(x,l,h)) for k,(l,h) in enumerate(zip(bounds,bounds[1:]))),16*S.pi)
+
+# 第十六轮：八道替换题的当前关键式（旧题检查已移除）。
+r16u=S.series(S.log(1+x)/x,x,0,4).removeO()
+r16v=S.series(S.log(r16u),x,0,4).removeO()
+eq('JS004-log',r16v,-x/2+5*x*x/24-x**3/8)
+eq('JS004-final',S.series(S.exp(r16v/x),x,0,3).removeO().coeff(x,2),-119*S.exp(-S.Rational(1,2))/1152)
+eq('JS011-derivative',S.diff(S.log((1+x)/(1-x))-2*S.atan(x)-4*x**3/3,x),4*x**6/(1-x**4))
+r16X=t-S.log(1+t)
+eq('JS020-first',S.diff(t*t,t)/S.diff(r16X,t),2*(1+t))
+eq('JS020-second',S.diff(2*(1+t),t)/S.diff(r16X,t),2*(1+t)/t)
+eq('JS020-cusp-limit',S.limit((t*t-2*r16X)/r16X**S.Rational(3,2),t,0,dir='+'),4*S.sqrt(2)/3)
+r16d=t/(1+t)
+eq('JS025-second',S.diff(r16d,t)*r16d,t/(1+t)**3)
+eq('JS025-third',S.diff(t/(1+t)**3,t)*r16d,t*(1-2*t)/(1+t)**5)
+for k in range(5):
+    eq('JS031-geometric-'+str(k),sum((-1)**j*x**(2*j) for j in range(k+1))+(-1)**(k+1)*x**(2*k+2)/(1+x*x),1/(1+x*x))
+r16F=S.atan(x)/9-11*S.atan(x/2)/144-x/(24*(x*x+4))
+primitive('JS052',r16F,1/((x*x+1)*(x*x+4)**2))
+eq('JS074-zero',S.integrate(1/(1+t*t)**2,(t,0,S.oo)),S.pi/4)
+eq('JS074-one',S.integrate(t/(1+t*t)**2,(t,0,S.oo)),S.Rational(1,2))
+eq('JS074-two',S.integrate(t*t/(1+t*t)**2,(t,0,S.oo)),S.pi/4)
+r16y=S.Integral(S.exp(z*z),(z,0,x))+(S.exp(x*x)-1)/2
+eq('JS095-ode',S.diff(r16y,x,2)-2*x*S.diff(r16y,x),S.exp(x*x))
+eq('JS095-ic1',r16y.subs(x,0).doit(),0)
+eq('JS095-ic2',S.diff(r16y,x).subs(x,0),1)
+eq('JS095-critical',S.diff(r16y,x).subs(x,-1),0)
 
 covered={k.split('-')[0] for k in checks}
 print(f'计算题专项检查：{sum(checks.values())}/{len(checks)}；覆盖 {len(covered)} 个题号')
