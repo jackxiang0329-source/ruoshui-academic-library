@@ -40,6 +40,8 @@ def check_braces(s, name):
 
 def assemble():
     questions, answers, report = [], [], []
+    index = {}
+    levels = Counter()
     for filename, prefix, quotas, qpat, apat in SPECS:
         src = (ROOT / filename).read_text(encoding="utf-8")
         chapters = list(re.finditer(r"(?m)^\\chapter\{[^{}\n]+\}", src))
@@ -65,16 +67,36 @@ def assemble():
             keys = Counter(re.findall(r"\\textbf\{PD\d{3}：(正确|错误)\}", a))
             require(keys == Counter({"正确": 50, "错误": 50}), "判断题正误分布异常")
             record["keys"] = dict(keys)
+        sections = re.split(r"(?m)^\\section\{([^{}\n]+)\}", a)
+        for chapter, body in zip(sections[1::2], sections[2::2]):
+            if prefix == "TK":
+                items = re.findall(r"\\aitem\{(\d{3})\}\{([^{}]+)\}\{([^{}]+)\}", body)
+            else:
+                items = re.findall(r"\\textbf\{" + prefix + r"(\d{3})(?:：[^{}]+)?\}\\quad (基础|中等综合|较难综合|压轴)\\quad\\textit\{([^{}]+)\}", body)
+            require(len(items) == len(re.findall(apat, body)), f"{filename}: 难度或知识点缺失")
+            for num, level, tag in items:
+                require(level in {"基础", "中等综合", "较难综合", "压轴"}, f"{prefix}{num}: 难度错误")
+                levels[level] += 1
+                index.setdefault(chapter, {}).setdefault(tag, []).append(prefix + num)
         questions.append(q.rstrip())
         answers.append(a.rstrip())
         report.append(record)
-    return {"questions.tex": "\n\n".join(questions) + "\n", "answers.tex": "\n\n".join(answers) + "\n"}, report
+    require(sum(levels.values()) == 500, "知识点索引题量错误")
+    lines = [r"\chapter*{知识点索引}", r"\addcontentsline{toc}{chapter}{知识点索引}",
+             "题号对应试题篇及答案解析篇。知识点按七个教学模块归类。"]
+    for chapter, tags in index.items():
+        lines.append(r"\section*{" + chapter + "}")
+        for tag, ids in tags.items():
+            lines.append(r"\noindent\textbf{" + tag + "}\\quad " + "、".join(ids) + r"\par")
+    return {"questions.tex": "\n\n".join(questions) + "\n",
+            "answers.tex": "\n\n".join(answers) + "\n",
+            "index.tex": "\n".join(lines) + "\n"}, report, dict(levels)
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="仅检查已生成正文与原始源码是否一致")
     args = parser.parse_args()
-    contents, report = assemble()
+    contents, report, levels = assemble()
     dest = ROOT / "generated"
     if not args.check:
         dest.mkdir(exist_ok=True)
@@ -84,7 +106,7 @@ def main():
             require(path.exists() and path.read_text(encoding="utf-8") == data, f"{path}: 生成正文已过期")
         else:
             path.write_text(data, encoding="utf-8")
-    print(json.dumps({"questions": 500, "answers": 500, "files": report}, ensure_ascii=False, indent=2))
+    print(json.dumps({"questions": 500, "answers": 500, "difficulty": levels, "files": report}, ensure_ascii=False, indent=2))
     print("结构质检通过；此结果不替代数学审校或 LaTeX 编译。")
 
 if __name__ == "__main__":
