@@ -91,3 +91,46 @@ function auditGaussianStrip(){
  return {cases,maxerr};
 }
 console.log(JSON.stringify({gaussianStripAndExponentialAudit:auditGaussianStrip()},null,2));
+
+function auditJacobiBernoulliBinet(){
+ let cases=0,maxerr=0;function check(a,b){const e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error("Jacobi/Bernoulli/Binet "+a+" != "+b+" ("+e+")");cases++;maxerr=Math.max(maxerr,e)}
+ function simp(f,a,b,n=8192){if(a===b)return 0;let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return (b-a)*v/(3*n)}
+ function fact(n){let v=1;for(let j=2;j<=n;j++)v*=j;return v}
+ function bin(n,k){let p=1;for(let j=1;j<=k;j++)p=p*(n-j+1)/j;return p}
+ function J(n,a,b,x){let t=0;for(let k=0;k<=n;k++)t+=bin(n+a,k)*bin(n+b,n-k)*((x-1)/2)**(n-k)*((x+1)/2)**k;return t}
+ for(const a of [0,1,2])for(const b of [0,1,3])for(let n=0;n<=4;n++){
+  const w=x=>(1-x)**a*(1+x)**b;
+  const norm=2**(a+b+1)*fact(n+a)*fact(n+b)/((2*n+a+b+1)*fact(n)*fact(n+a+b));
+  check(simp(x=>w(x)*J(n,a,b,x)**2,-1,1),norm);
+  for(let m=0;m<n;m++)check(simp(x=>w(x)*J(n,a,b,x)*J(m,a,b,x),-1,1),0);
+  for(const z of [1.5,2,4]){
+   let t=1,F=1;for(let j=0;j<2000;j++){t*=(n+1+j)*(n+b+1+j)/(2*n+a+b+2+j)/(j+1)*2/(z+1);F+=t;if(t<1e-17*F)break}
+   const beta=fact(n+b)*fact(n+a)/fact(2*n+a+b+1);
+   check(simp(x=>w(x)*J(n,a,b,x)/(z-x),-1,1),2**(n+a+b+1)*beta*F/(z+1)**(n+1));
+  }
+ }
+ const B=[1,-.5,1/6,0,-1/30,0,1/42,0,-1/30];
+ const frac=x=>x-Math.floor(x),gcd=(a,b)=>b?gcd(b,a%b):a;
+ function poly(r,x){let v=0;for(let k=0;k<=r;k++)v+=bin(r,k)*B[k]*x**(r-k);return v}
+ for(const m of [1,2,5])for(const n of [1,3,6])for(const [a,b] of [[0,0],[.13,.37],[-.2,.4]])for(const r of [1,2,3])for(const q of [1,2,3]){
+  const cuts=[0,1];for(const [k,h] of [[m,a],[n,b]])for(let j=Math.floor(h)+1;j<k+h;j++){const t=(j-h)/k;if(t>0&&t<1)cuts.push(t)}cuts.sort((x,y)=>x-y);let val=0;
+  for(let i=1;i<cuts.length;i++){const u=cuts[i-1],v=cuts[i],mid=(u+v)/2;if(v===u)continue;const k=Math.floor(m*mid+a),l=Math.floor(n*mid+b);val+=simp(x=>poly(r,m*x+a-k)*poly(q,n*x+b-l),u,v,1024)}
+  const d=gcd(m,n),M=m/d,N=n/d;
+  check(val,(-1)**(q+1)*fact(r)*fact(q)/fact(r+q)*poly(r+q,frac(N*a-M*b))/N**r/M**q)
+ }
+ // Abel-regularized logarithms: finite q rather than the singular boundary integral.
+ for(const m of [1,2,5])for(const n of [1,3,6])for(const [a,b] of [[0,0],[.13,.37]])for(const q of [.4,.8,.95]){
+  const d=gcd(m,n),M=m/d,N=n/d,L=x=>.5*Math.log(1-2*q*Math.cos(2*Math.PI*x)+q*q);let rhs=0;
+  for(let j=1;j<=2000;j++)rhs+=q**((M+N)*j)*Math.cos(2*Math.PI*j*(N*a-M*b))/(2*M*N*j*j);
+  check(simp(x=>L(m*x+a)*L(n*x+b),0,1,16384),rhs)
+ }
+ function lg(x){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(x<.5)return Math.log(Math.PI/Math.sin(Math.PI*x))-lg(1-x);let z=x-1,a=.99999999999980993;for(let j=0;j<c.length;j++)a+=c[j]/(z+j+1);const t=z+c.length-.5;return .5*Math.log(2*Math.PI)+(z+.5)*Math.log(t)-t+Math.log(a)}
+ for(const x of [.25,.5,1,1.5,2,5,10]){
+  check(simp(lg,x,x+1),x*Math.log(x)-x+.5*Math.log(2*Math.PI));
+  const R=lg(x)-(x-.5)*Math.log(x)+x-.5*Math.log(2*Math.PI);
+  check(simp(t=>Math.exp(-x*t)*(t<.01?1/12-t*t/720+t**4/30240:(1/Math.expm1(t)-1/t+.5)/t),0,40/x,65536),R);
+  check(simp(u=>u===0?1/(Math.PI*x):2*Math.atan(u/x)/Math.expm1(2*Math.PI*u),0,8,32768),R)
+ }
+ return {cases,maxerr};
+}
+console.log(JSON.stringify({jacobiBernoulliBinetAudit:auditJacobiBernoulliBinet()},null,2));
