@@ -57,4 +57,4 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-编译产物为 main.pdf。当前合稿源码已提交，尚未完成本次实际编译、PDF 视觉验收、全书逐题独立数学审校、统一知识点索引和难度校准。选择题及判断题仍有难度标签待补充。
+编译产物为 main.pdf。当前合稿源码已提交，远端两篇生成正文已与五份原始源码逐字符比较，完全一致。新增专用 GitHub Actions 工作流，第一次运行 [48957872830](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48957872830) 返回 failure；步骤列表为空、日志下载返回 404 BlobNotFound，未取得 PDF 或日志产物，失败原因尚无法确定。尚未通过实际编译及 PDF 视觉验收。全书逐题独立数学审校、统一知识点索引和难度校准仍待完成，选择题及判断题的难度标签待补充。
