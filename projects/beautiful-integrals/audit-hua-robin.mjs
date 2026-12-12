@@ -1594,3 +1594,27 @@ function auditMatrixExpGibbs(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({matrixExpGibbsAudit:auditMatrixExpGibbs()},null,2));
+
+function auditBoundarySemicircle(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f){let n=128,h=Math.PI/n/2,sum=0;for(let j=0;j<n;j++){let c=(2*j+1)*h;for(let i=0;i<4;i++)sum+=h*W[i]*(f(c-h*X[i])+f(c+h*X[i]))}return sum}
+ function integrate(h,f){let v=quad(t=>{let den=h>=0?(1-h)**2+4*h*Math.sin(t/2)**2:(1+h)**2-4*h*Math.cos(t/2)**2;return 2/Math.PI*Math.sin(t)**2/den*f(2*Math.cos(t))});if(Math.abs(h)>1)v+=(1-1/h**2)*f(h+1/h);return v}
+ function Q(n,h,x){if(!n)return 1;let p=1,q=x-h;for(let j=1;j<n;j++){let r=x*q-p;p=q;q=r}return q}
+ function choose(n,k){let v=1;for(let j=1;j<=k;j++)v*= (n-j+1)/j;return v}
+ function moment(h,n){let v=0;for(let k=n%2;k<=n;k+=2){let j=(n-k)/2;v+=h**k*(k+1)/(2*j+k+1)*choose(2*j+k+1,j)}return v}
+ function walk(h,N,k){let a=Array(N).fill(0);a[0]=1;for(let j=0;j<k;j++)a=a.map((v,i)=>(i===0?h*v:0)+(a[i-1]||0)+(a[i+1]||0));return a[0]}
+ for(const h of [-2,-1.3,-1,-.6,0,.4,1,1.4,2]){
+  ck("I694 total mass",integrate(h,x=>1),1);
+  for(const z of [-6,-4,4,6]){let g=2/(z+Math.sign(z)*Math.sqrt(z*z-4));ck("I693 real resolvent",integrate(h,x=>1/(z-x)),g/(1-h*g))}
+  for(let n=0;n<=10;n++){ck("I695 integrated moments",integrate(h,x=>x**n),moment(h,n));ck("I695 independent walks",walk(h,12,n),moment(h,n))}
+  for(let n=0;n<=5;n++)for(let m=0;m<=n;m++)ck("I696 full orthogonality",integrate(h,x=>Q(n,h,x)*Q(m,h,x)),n===m?1:0);
+  if(Math.abs(h)>1)for(let n=0;n<=6;n++)ck("I696 isolated atom polynomial",Q(n,h,h+1/h),h**(-n));
+  for(let N=1;N<=6;N++){
+   for(let k=0;k<2*N;k++)ck("I697 exact truncated moments",walk(h,N,k),moment(h,k));
+   for(const z of [-5,5]){let v=1/(z-h);if(N>1){let tail=1/z;for(let j=2;j<N;j++)tail=1/(z-tail);v=1/(z-h-tail)}ck("I697 finite resolvent",v,Q(N-1,0,z)/Q(N,h,z))}
+  }
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({boundarySemicircleAudit:auditBoundarySemicircle()},null,2));
