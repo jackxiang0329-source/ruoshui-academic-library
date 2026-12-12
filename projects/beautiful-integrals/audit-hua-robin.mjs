@@ -1987,3 +1987,33 @@ function auditStirlingRemainder(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({stirlingRemainderAudit:auditStirlingRemainder()},null,2));
+
+function auditLatticePotential(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b,tol=1e-9){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f,l,h,N=8){let d=(h-l)/N/2,sum=0;for(let i=0;i<N;i++){let c=l+(2*i+1)*d;for(let j=0;j<4;j++)sum+=d*W[j]*(f(c-d*X[j])+f(c+d*X[j]))}return sum}
+ const cache=new Map();
+ function A(m,n){m=Math.abs(m);n=Math.abs(n);let key=[Math.min(m,n),Math.max(m,n)].join(",");if(cache.has(key))return cache.get(key);if(m===0&&n===0)return 0;
+  // Reflect into the first quadrant, split at x=y and use Duffy coordinates.
+  function ratio(x,y){let a=Math.sin((m*x+n*y)/2),b=Math.sin((m*x-n*y)/2),d=Math.sin(x/2)**2+Math.sin(y/2)**2;return (a*a+b*b)/d}
+  let val=quad(u=>quad(v=>u*(ratio(Math.PI*u,Math.PI*u*v)+ratio(Math.PI*u*v,Math.PI*u)),0,1,12),0,1,12);cache.set(key,val);return val}
+ ck("I745 unit neighbor",A(1,0),1);
+ for(let m=0;m<=5;m++)for(let n=0;n<=5;n++){let val=(A(m+1,n)+A(m-1,n)+A(m,n+1)+A(m,n-1))/4-A(m,n);ck("I745 discrete Poisson",val,m===0&&n===0?1:0)}
+ let s=0;for(let n=1;n<=12;n++){s+=1/(2*n-1);ck("I746 diagonal two dimensional integral",A(n,n),4*s/Math.PI)}
+ ck("I746 second axis",A(2,0),4-8/Math.PI);ck("I746 off diagonal",A(2,1),8/Math.PI-1);
+ // Independently accumulate odd harmonic sums, compare controlled expansion on a finite range.
+ const gamma=.5772156649015328606;
+ for(const n of [10,20,40,80,160,320]){let v=0;for(let j=1;j<=n;j++)v+=4/(Math.PI*(2*j-1));let approx=2/Math.PI*Math.log(Math.SQRT2*n)+(2*gamma+3*Math.log(2))/Math.PI+1/(12*Math.PI*n*n);if(Math.abs(v-approx)>1/(40*n**4))throw Error("I747 fourth-order estimate");ck("I747 scaled second correction",Math.min(0,1/(40*n**4)-Math.abs(v-approx)),0)}
+ const fac=n=>{let a=1;for(let j=2;j<=n;j++)a*=j;return a};
+ // Count closed paths by paired coordinate multiplicities, independently of Fourier moments.
+ function prob(d,k){if(k%2)return 0;let n=k/2;function S(j,left){if(j===1)return 1/fac(left)**2;let a=0;for(let i=0;i<=left;i++)a+=S(j-1,left-i)/fac(i)**2;return a}return fac(k)*S(d,n)/(2*d)**k}
+ for(let d=1;d<=3;d++)for(let k=0;k<=8;k++){
+  function avg(j,s){if(j===0)return (s/d)**k;return quad(x=>avg(j-1,s+Math.cos(x)),0,Math.PI,3)/Math.PI}
+  ck("I748 return Fourier moment",avg(d,0),prob(d,k))
+ }
+ for(let d=1;d<=5;d++){let p=Array.from({length:25},(_,k)=>prob(d,k)),f=Array(25).fill(0);for(let k=1;k<25;k++){f[k]=p[k];for(let j=1;j<k;j++)f[k]-=f[j]*p[k-j];if(f[k]<-1e-14)throw Error("negative first return")}
+  for(const r of [.1,.2,.4]){let G=p.reduce((s,v,k)=>s+v*r**k,0),F=f.reduce((s,v,k)=>s+v*r**k,0);ck("I748 finite renewal truncation",F,1-1/G)}
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({latticePotentialAudit:auditLatticePotential()},null,2));

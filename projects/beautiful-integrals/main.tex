@@ -9535,4 +9535,83 @@ $\max(0,U_N-U_{N+1})\le D_N<U_N$（若左端为正则也是严格不等式）。
 $x^{2N+2}D_N(x,h)\to h(2N+1)c_N$，与上界的主项相同。这也说明比值增量的误差比单独 Stirling 截断多一阶衰减，前提是 $h$ 固定。
 \end{proof}
 \Source{新增：I741--I743；余项差分的正核与增量锐渐近}
+\chapter{方格随机游走的势核与回返积分}
+在 $\mathbb Z^d$ 上考虑简单对称随机游走，每步以概率 $1/(2d)$ 取 $\pm e_j$。记 $p_k(v)$ 为从原点出发第 $k$ 步位于 $v$ 的概率，$\phi_d(\theta)=d^{-1}\sum_{j=1}^d\cos\theta_j$。圆周积分取 $[-\pi,\pi]^d$，归一化测度为 $d\theta/(2\pi)^d$。以下势核取 Abel 极限定义，与形式无穷和区别开来。
+\IntEntry{I745}{二维方格非零格点的势核积分与离散 Poisson 方程}
+对 $v\in\mathbb Z^2$，定义
+\[
+ A(v)=\lim_{r\uparrow1}\sum_{k\ge0}r^k[p_k(0)-p_k(v)].
+\]
+则极限存在且
+\[
+ A(v)=\frac1{(2\pi)^2}\int_{[-\pi,\pi]^2}
+ \frac{1-\cos(v^\mathsf T\theta)}{1-\phi_2(\theta)}d\theta .
+\]
+设 $(Pf)(v)=\frac14\sum_{|e|_1=1}f(v+e)$，则
+\[
+ (P-I)A(v)=\mathbf1_{v=0},\qquad A(0)=0,\quad A(e_1)=1.
+\]
+\begin{proof}
+独立步长的特征函数及圆周 Fourier 正交性给
+$p_k(v)=(2\pi)^{-2}\int e^{-iv^\mathsf T\theta}\phi_2(\theta)^kd\theta$。
+对 $0\le r<1$，几何级数绝对一致收敛，偶对称性消去虚部，得到同一积分但分母为 $1-r\phi_2$。在 $\phi_2\ge0$ 的部分，分母不小于 $1-\phi_2$；在 $\phi_2<0$ 的部分，分母至少为1。零点邻域 $1-\phi_2(\theta)$ 与 $|\theta|^2$ 同阶，而 $1-\cos(v^\mathsf T\theta)=O_v(|\theta|^2)$。故存在可积控制，支配收敛给结论。积分非负，对 $v\ne0$ 严格正。
+对有限的四邻域求和，余弦平均变为 $\phi_2(\theta)\cos(v^\mathsf T\theta)$，所以 $(P-I)A(v)$ 恰是 $\cos(v^\mathsf T\theta)$ 的归一化圆周积分，即 $\mathbf1_{v=0}$。反射及坐标置换使四个单位邻点的势核值相等，在原点代入方程得 $A(e_1)=1$。本证明只需 Abel 极限，不把两个各自发散的 Green 级数直接相减。
+\end{proof}
+\Source{新增：I491、I493；格点 Fourier 反演、势核差分与支配收敛}
+\IntEntry{I746}{方格对角线势核的奇数调和和精确积分}
+对整数 $n\ge1$，有
+\[
+ A(n,n)=\frac1\pi\int_0^\pi
+ \frac{1-\cos(2nu)}{\sin u}du
+ =\frac4\pi\sum_{j=1}^n\frac1{2j-1}.
+\]
+特别地 $A(1,1)=4/\pi$。另有
+$A(2,0)=4-8/\pi$ 及 $A(2,1)=8/\pi-1$。
+\begin{proof}
+在 I745 的圆周积分中令 $\theta_1=u+w,\theta_2=u-w$（各角按 $2\pi$ 取模）。该整数线性映射在二维环面上为满射并保持归一化 Haar 测度：对任意 Fourier 字符，复合映射后的频率为 $(k_1+k_2,k_1-k_2)$，仅零频率映至零频率。因此所有三角多项式积分不变，再由连续函数的一致逼近及有限测度唯一性推广至可积函数。分母化为 $1-\cos u\cos w$，分子为 $1-\cos(2nu)$。
+对 $\sin u\ne0$，由 I493 的零频率公式（或半角换元），$w$ 的归一化积分为 $1/|\sin u|$；当 $\cos u<0$ 时可平移 $w$ 一个 $\pi$，当 $\cos u=0$ 时直接成立。Tonelli 定理及被积函数周期 $\pi$ 给第一个等式。端点附近分子是二阶零点，故余积分有限。
+将第 $n$ 个积分减去第 $n-1$ 个，利用
+$\cos(2(n-1)u)-\cos(2nu)=2\sin((2n-1)u)\sin u$，
+所得增量为 $(2/\pi)\int_0^\pi\sin((2n-1)u)du=4/(\pi(2n-1))$。从 $A(0)=0$ 累加即得。
+在 $v=(1,0)$ 的离散 Poisson 方程中，利用反射对称得 $4=A(2,0)+2A(1,1)$；在 $v=(1,1)$ 处得 $4A(1,1)=2A(2,1)+2A(1,0)$。代入已求值即证两额外恒等式。
+\end{proof}
+\Source{新增：I745、I493；环面整数变换与有限三角差分}
+\IntEntry{I747}{方格对角势核的对数主项及受控二阶修正}
+记 $\gamma$ 为 Euler 常数，则当整数 $n\to\infty$，
+\[
+ A(n,n)=\frac2\pi\log(\sqrt2\,n)+
+ \frac{2\gamma+3\log2}{\pi}
+ +\frac1{12\pi n^2}+O(n^{-4}).
+\]
+\begin{proof}
+由 I746，$A(n,n)=(4/\pi)(H_{2n}-H_n/2)$，其中 $H_n=\sum_{j=1}^n1/j$。
+由 Gamma 递推的对数导数及 $\psi(1)=-\gamma$（Gamma Euler 乘积求导），$H_n=\psi(n)+1/n+\gamma$。对 I741 的定义取 $N=1$ 并应用 I743 的导数余项界，严格得到
+$\psi(x)=\log x-1/(2x)-1/(12x^2)+O(x^{-4})$。
+因此 $H_n=\log n+\gamma+1/(2n)-1/(12n^2)+O(n^{-4})$。在 $H_{2n}-H_n/2$ 中，一阶逆幂恰好抵消，二阶逆幂系数为 $1/48$，常数项为 $\gamma/2+\log2$。乘 $4/\pi$ 并将 $\log n$ 改写为 $\log(\sqrt2\,n)-(\log2)/2$，即得结论。
+这里只推导对角线方向的受控展开，不将该二阶系数误用于任意格点方向。一般二维势核背景可参见 G. F. Lawler 的二维随机游走讲义（https://www.math.uchicago.edu/~lawler/russia.pdf）。
+\end{proof}
+\Source{新增：I746、I741、I743；调和数与受控 Stirling 导数余项}
+\IntEntry{I748}{整数格点回返概率的临界维数积分判据}
+对 $d\ge1$，令 $G_d(r)=\sum_{k\ge0}r^kp_k(0)$（$0\le r<1$），$F_d(r)=\sum_{k\ge1}r^kf_k$，其中 $f_k$ 为首次正时间回到原点恰在第 $k$ 步的概率。则
+\[
+ G_d(r)=\frac1{(2\pi)^d}\int_{[-\pi,\pi]^d}
+ \frac{d\theta}{1-r\phi_d(\theta)},\qquad
+ F_d(r)=1-\frac1{G_d(r)} .
+\]
+特别地，最终回返概率等于
+\[
+ \begin{cases}
+ 1,&d=1,2,\\
+ 1-G_d(1)^{-1}<1,&d\ge3,
+ \end{cases}
+ \quad
+ G_d(1)=\frac1{(2\pi)^d}\int_{[-\pi,\pi]^d}
+ \frac{d\theta}{1-\phi_d(\theta)}
+ \quad(d\ge3).
+\]
+\begin{proof}
+与 I745 同样由特征函数及几何级数得到原点积分。每条正时间返回原点的路径可按首次返回时刻唯一分层；独立增量给 $p_k(0)=\sum_{j=1}^k f_jp_{k-j}(0)$（$k\ge1$），且 $p_0(0)=1$。对正项级数卷积得 $G_d=1+F_dG_d$，故第二式成立。
+积分唯一奇点（在环面意义下）为 $\theta=0$，其附近 $1-\phi_d(\theta)$ 与 $|\theta|^2$ 同阶，可由 $1-\cos x=2\sin^2(x/2)$ 及零端极限验证。局部积分是否有限等价于 $\int_0^\epsilon u^{d-3}du$ 是否有限。为使 $r\uparrow1$ 合法，将区域分为 $\phi_d\ge0$ 与 $\phi_d<0$：前者由单调收敛得到极限（允许无穷），后者由分母至少为1及支配收敛得到有限极限。另一方面 $G_d$、$F_d$ 的概率系数非负，级数极限分别为总访问期望及最终回返概率。于是 $d\le2$ 时 $G_d(r)\to\infty$，$F_d(r)\to1$；$d\ge3$ 时 $G_d(1)$ 有限且大于1（两步返回概率严格正），故最终回返概率严格小于1。该证明不要求预先知道格点局部中心极限定理。
+\end{proof}
+\Source{新增：I491、I745；首返更新方程与积分奇点的维数判定}
 \end{document}
