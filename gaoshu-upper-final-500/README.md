@@ -99,6 +99,14 @@
 - 专项验证已接入 GitHub Actions。最新已核实 [48962454065](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48962454065) 仍显示最小运行器诊断、结构及数学任务失败，编译跳过；尚无全书及计算题分册实际编译通过记录。
 - 已完成四类共 400 道专项编者复核，剩余证明题 100 道。详见 [第七轮审校记录](audit/round-07.md)。
 
+## 第八轮证明题审校及全书阶段验收
+
+- 专项复核 ZM001—ZM100 共 100 道证明题，实质升级 8 道，另完善 13 道题的前提、证明过程、等号条件或收敛性估计。累计 101 道次实质升级记录，非不同题号去重计数。
+- 新增 [verify_proof.py](verify_proof.py)，实际运行 22/22 项通过，覆盖 15 个证明题题号，远端 Git blob 哈希与实测文件一致；仅为关键式抽检，不是形式化完整证明。已接入 GitHub Actions。
+- 全书三份派生正文同步并回读一致，405 个模块内知识点条目覆盖全部 500 个唯一题号。全书难度初评：基础 124、中等综合 249、较难综合 103、压轴 24。
+- 填空、选择、判断、计算、证明五类共 500 道题均已完成专项编者复核，尚未取得外部独立审校认证。
+- 本轮工作流运行 48963178172（queued/null），任务状态：500题结构与索引一致性：failure；最小运行器诊断（不检出源码）：null；重点数学答案符号抽检：null；全书 XeLaTeX 中文编译：skipped。 本轮未取得完整 PDF 编译及视觉验收结果。全书进入最终成书验收阶段，不标记为出版定稿。详见 [第八轮审校记录](audit/round-08.md)。
+
 ## 编译
 
 依赖：Python 3（符号抽检另需 SymPy）、XeLaTeX、中文字体及 LaTeX 宏包（ctex、amsmath、amssymb、geometry、xcolor、enumitem、fancyhdr、booktabs、draftwatermark）。安装 ElegantBook 时使用该文档类，否则使用 ctexbook。
@@ -108,7 +116,7 @@
 ```sh
 python3 assemble.py
 python3 assemble.py --check
-# 可选：安装 sympy 后运行 python3 verify_math.py 和 python3 verify_calculation.py
+# 可选：安装 sympy 后运行 python3 verify_math.py、python3 verify_calculation.py 和 python3 verify_proof.py
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
