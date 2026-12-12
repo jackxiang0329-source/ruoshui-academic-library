@@ -1074,3 +1074,47 @@ function auditMatrixEntropyPath(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({matrixEntropyPathAudit:auditMatrixEntropyPath()},null,2));
+
+function auditFractionalBrownian(){
+ let cases=0,maxerr=0;const groups={};
+ function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ function sim(f,a,b,n=16000){let h=(b-a)/n,s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+h*i);return s*h/3}
+ function gamma(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.PI/(Math.sin(Math.PI*z)*gamma(1-z));z--;let x=.99999999999980993;for(let i=0;i<c.length;i++)x+=c[i]/(z+i+1);let t=z+7.5;return Math.sqrt(2*Math.PI)*t**(z+.5)*Math.exp(-t)*x}
+ function K(b){return Math.PI/(2*gamma(1+b)*Math.sin(Math.PI*b/2))}
+ function cosLaplace(b,a){if(a===0)return 0;return sim(y=>Math.exp(b*y)*a*a/(Math.exp(2*y)+a*a),-150,150)/gamma(1+b)}
+ function R(b,s,t){return (s**b+t**b-Math.abs(s-t)**b)/2}
+ for(const b of [.25,.5,.75,1,1.25,1.5,1.75]){
+  for(const a of [-3,-.2,0,.5,1,2])ck("I633 Laplace-reduced cosine power",cosLaplace(b,a),K(b)*Math.abs(a)**b);
+  for(const s of [0,.25,1,2])for(const t of [.2,1,3]){
+   const v=(cosLaplace(b,s)+cosLaplace(b,t)-cosLaplace(b,s-t))/(2*K(b));
+   ck("I634 Laplace-reduced spectral covariance",v,R(b,s,t));
+  }
+  for(const [a,c,d,e] of [[0,1,2,3],[.2,.8,1.1,2.4],[1,2,0,.3]]){
+   const exact=R(b,c,e)-R(b,a,e)-R(b,c,d)+R(b,a,d);
+   let val=sim(u=>{let inner=b===1?0:(Math.sign(e-u)*Math.abs(e-u)**(b-1)-Math.sign(d-u)*Math.abs(d-u)**(b-1))/(b-1);return b*(b-1)/2*inner},a,c);
+   ck("I635 separated increment kernel",val,exact);
+  }
+  if(b>1)for(const [a,c,d,e] of [[0,1,0,1],[0,1,.5,1.5],[0,2,.2,1]]){
+   // Split at the two singular-line endpoints. Integrate analytic inner integral with
+   // a power map on each subinterval to smooth both endpoints of the outer integral.
+   let cuts=[a,...[d,e].filter(v=>v>a&&v<c),c].sort((x,y)=>x-y);
+   let total=0;
+   for(let j=0;j+1<cuts.length;j++){
+    let lo=cuts[j],hi=cuts[j+1],mid=(lo+hi)/2;
+    function g(u){return b/2*(Math.sign(e-u)*Math.abs(e-u)**(b-1)-Math.sign(d-u)*Math.abs(d-u)**(b-1))}
+    total+=sim(v=>g(lo+(mid-lo)*v**8)*8*(mid-lo)*v**7,0,1)+sim(v=>g(hi-(hi-mid)*v**8)*8*(hi-mid)*v**7,0,1)
+   }
+   ck("I635 overlapping increment kernel",total,R(b,c,e)-R(b,a,e)-R(b,c,d)+R(b,a,d))
+  }
+  for(const T of [.4,1,2,3]){
+   // Smooth both endpoints through split power maps.
+   function integ(g){let m=T/2;return sim(v=>g(m*v**8)*8*m*v**7,0,1)+sim(v=>g(T-m*v**8)*8*m*v**7,0,1)}
+   function J(t){return .5*(T*t**b+T**(b+1)/(b+1)-(t**(b+1)+(T-t)**(b+1))/(b+1))}
+   ck("I636 integrated covariance",integ(J),T**(b+2)/(b+2));
+   ck("I636 endpoint covariance",integ(t=>R(b,t,T)),T**(b+1)/2);
+   ck("I637 conditioned bridge area",integ(t=>J(t)-T/2*R(b,t,T)),T**(b+2)*(1/(b+2)-.25))
+  }
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({fractionalBrownianAudit:auditFractionalBrownian()},null,2));
