@@ -1814,3 +1814,38 @@ function auditCarlson(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({carlsonAudit:auditCarlson()},null,2));
+
+function auditAppellBoundary(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b,tol=1e-9){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ function G(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.PI/(Math.sin(Math.PI*z)*G(1-z));z-=1;let a=.9999999999998099;for(let i=0;i<c.length;i++)a+=c[i]/(z+i+1);let t=z+7.5;return Math.sqrt(2*Math.PI)*t**(z+.5)*Math.exp(-t)*a}
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f,l,h,N=96){let d=(h-l)/N/2,sum=0;for(let i=0;i<N;i++){let c=l+(2*i+1)*d;for(let j=0;j<4;j++)sum+=d*W[j]*(f(c-d*X[j])+f(c+d*X[j]))}return sum}
+ for(const u of [.2,.35,.5,.65,.8])for(const rho of [.25,.5,1.25,1.5,1.75]){
+  const v=1-u,m=Math.min(u,v),M=Math.max(u,v);
+  const actual=(quad(z=>Math.exp((2-rho)*z),-160,Math.log(m),640)+quad(r=>m*r**(-rho),m,M)+quad(r=>(1-r)*r**(-rho),M,1))/(u*v);
+  const exact=(1-u**(2-rho)-v**(2-rho))/(u*v*(1-rho)*(2-rho));
+  ck("I725 uniform critical corner",actual,exact);
+ }
+ function F3(a,c,b,d,C,x,y){let sum=0,tm=1;for(let m=0;m<100;m++){let tn=tm;for(let n=0;n<100;n++){sum+=tn;tn*=y*(c+n)*(d+n)/((C+m+n)*(n+1));if(tn<1e-18)break}tm*=x*(a+m)*(b+m)/((C+m)*(m+1));if(tm<1e-18)break}return sum}
+ for(const [b,d,e] of [[1,1,1],[2,1,2],[1,3,2]])for(const a of [.5,1,2])for(const c of [.5,1.5])for(const x of [.1,.4,.7])for(const y of [.2,.5]){
+  const C=b+d+e;
+  const val=quad(t=>quad(v=>t**(b-1)*((1-t)*v)**(d-1)*((1-t)*(1-v))**(e-1)*(1-t)/(1-x*t)**a/(1-y*(1-t)*v)**c,0,1,8),0,1,8)*G(C)/(G(b)*G(d)*G(e));
+  ck("I726 triangular quadrature",val,F3(a,c,b,d,C,x,y))
+ }
+ ck("I726 explicit boundary",2*quad(z=>{let t=Math.exp(z);return -z*t/(-Math.expm1(z))},-100,0,400),Math.PI**2/3);
+ function F4(A,B,C,D,x,y){let sum=0,tm=1;for(let m=0;m<300;m++){let tn=tm;for(let n=0;n<300;n++){sum+=tn;tn*=y*(A+m+n)*(B+m+n)/((D+n)*(n+1));if(n>10&&tn<1e-20)break}tm*=x*(A+m)*(B+m)/((C+m)*(m+1));if(m>80&&tm<1e-25)break}return sum}
+ // The critical gap must be evaluated as c-(a+b), not (c-a)-b.
+ function direct(a,b,c,s){let k=Math.sqrt(Math.PI/(2*c))/(2*Math.PI*Math.sqrt(a*b)),gap=c-(a+b);return k*quad(z=>{let t=Math.exp(z);return Math.exp((s-1.5)*z-gap*t)*(-Math.expm1(-2*a*t))*(-Math.expm1(-2*b*t))},-160,140,1200)}
+ for(const c of [1,2])for(const r of [.1,.2,.3])for(const v of [.1,.25,.4])for(const s of [.6,1,2,3]){
+  const a=r*c,b=v*c,A=(s+1.5)/2,B=(s+.5)/2;
+  const exact=2**(s-2)*Math.sqrt(a*b)*G(A)*G(B)/c**(s+1)/G(1.5)**2*F4(A,B,1.5,1.5,r*r,v*v);
+  ck("I727 triple Bessel direct",direct(a,b,c,s),exact)
+ }
+ for(const a of [.2,.5,1,2])for(const b of [.3,.7,1.5])for(const s of [.6,.9,1.1,1.25]){
+  const c=a+b,q=s-1.5,k=Math.sqrt(Math.PI/(2*c))/(2*Math.PI*Math.sqrt(a*b));
+  const exact=k*G(q)*((2*c)**(-q)-(2*a)**(-q)-(2*b)**(-q));
+  ck("I728 critical elementary reduction",direct(a,b,c,s),exact)
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({appellBoundaryAudit:auditAppellBoundary()},null,2));
