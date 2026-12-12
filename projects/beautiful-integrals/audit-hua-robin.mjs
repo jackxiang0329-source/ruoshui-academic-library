@@ -1946,3 +1946,44 @@ function auditCauchyLaguerre(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({cauchyLaguerreAudit:auditCauchyLaguerre()},null,2));
+
+function auditStirlingRemainder(){
+ let cases=0,maxerr=0;const groups={};
+ function ck(g,a,b,tol=1e-9){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ function logG(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-logG(1-z);z-=1;let a=.9999999999998099;for(let i=0;i<c.length;i++)a+=c[i]/(z+i+1);let t=z+7.5;return Math.log(2*Math.PI)/2+(z+.5)*Math.log(t)-t+Math.log(a)}
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f,l,h,N=192){let d=(h-l)/N/2,sum=0;for(let i=0;i<N;i++){let c=l+(2*i+1)*d;for(let j=0;j<4;j++)sum+=d*W[j]*(f(c-d*X[j])+f(c+d*X[j]))}return sum}
+ const c=[1/12,1/360,1/1260,1/1680,1/1188,691/360360],fact=n=>{let v=1;for(let i=2;i<=n;i++)v*=i;return v};
+ // Stable exact positive kernel approximation: sum first moment exactly, subtract convergent correction.
+ const nodes=Array.from({length:600},(_,i)=>2*Math.PI*(i+1));
+ function kernel(n,t){let z=0;for(const a of nodes)z+=a**(-2*n-2)/(a*a+t*t);return c[n]/fact(2*n)-2*t*t*z}
+ function E(n,x,j=0,h=0){return quad(u=>{let t=u/x;return Math.exp(-u)*t**(2*n+j)*kernel(n,t)*(h>0?-Math.expm1(-h*t):1)/x},0,80)}
+ const L=x=>(x-.5)*Math.log(x)-x;
+ const R=x=>logG(x)-L(x)-Math.log(2*Math.PI)/2;
+ function p(n,x){let v=0;for(let k=0;k<n;k++)v+=(-1)**k*c[k]*x**(-2*k-1);return v}
+ for(const x of [.75,1,1.5,2,4,8,16])for(let n=0;n<=3;n++){
+  let e=E(n,x),upper=c[n]*x**(-2*n-1);
+  ck("I741 Lanczos reference",e,(-1)**n*(R(x)-p(n,x)));
+  ck("I741 upper bound",Math.max(0,e-upper),0);if(e<=0)throw Error("nonpositive E");
+  ck("I742 remainder recurrence",e+E(n+1,x),upper);
+  let F=x**(2*n+1)*e,F2=(x*2)**(2*n+1)*E(n,x*2);
+  if(!(F2>F&&F2<c[n]))throw Error("monotonicity");
+  ck("I742 scaled gap",c[n]-F,x**(2*n+1)*E(n+1,x));
+  for(let j=1;j<=3;j++){let v=E(n,x,j),ub=c[n]*fact(2*n+j)/fact(2*n)*x**(-2*n-j-1);
+   if(!(v>0&&v<ub))throw Error("derivative bound");
+   ck("I743 differentiated recurrence",v+E(n+1,x,j),ub)
+  }
+  for(const h of [.2,1,3]){let d=E(n,x,0,h),U=c[n]*(x**(-2*n-1)-(x+h)**(-2*n-1)),U1=c[n+1]*(x**(-2*n-3)-(x+h)**(-2*n-3));
+   ck("I744 direct increment",d,(-1)**(n+1)*(logG(x+h)-logG(x)-(L(x+h)-L(x)+p(n,x+h)-p(n,x))));
+   ck("I744 difference of positive kernels",d,e-E(n,x+h));
+   if(!(d>Math.max(0,U-U1)&&d<U))throw Error("increment bound")
+  }
+ }
+ // Independent Binet second integral for the first remainder.
+ for(const x of [.5,1,2,5,10]){
+   const r=quad(v=>2*Math.atan(v/x)/Math.expm1(2*Math.PI*v),0,50,256);
+   ck("I741 Binet second quadrature",E(0,x),r);
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({stirlingRemainderAudit:auditStirlingRemainder()},null,2));

@@ -9431,4 +9431,108 @@ $h=N(a+b+N-2)=N(S+N-1)>0$。
 $\mathbb E[XY]/(\mathbb E X\,\mathbb E Y)=(D+1)^2/[D(D+2)]$。减去1即得协方差。作为一致性检查，两个均值之和等于 I739 的 Gamma 形状 $h$。该正相关属于本章的 Cauchy 耦合权，不主张任意双矩阵模型均有正协方差。
 \end{proof}
 \Source{新增：I738、I739；单盒分拆与交叉分母修正}
+\chapter{Stirling 级数的严格余项与完全单调积分}
+沿用 I485 的 Binet 余项
+$R(x)=\log\Gamma(x)-(x-\tfrac12)\log x+x-\tfrac12\log(2\pi)$，其中 $x>0$。
+记 $a_n=2\pi n$（$n\ge1$），并对整数 $k\ge0$ 定义
+\[
+ c_k=2(2k)!\sum_{n\ge1}a_n^{-2k-2}
+ =\frac{2(2k)!\zeta(2k+2)}{(2\pi)^{2k+2}}>0 .
+\]
+偶数 Zeta 值公式（I146）给 $c_k=|B_{2k+2}|/((2k+1)(2k+2))$，其中 $B_j$ 为 Bernoulli 数。以下约定空和为零；所谓余项界是实正参数的不等式，不以形式渐近级数代替收敛论证。
+\IntEntry{I741}{Stirling 任意阶余项的正核积分与严格夹逼}
+对整数 $N\ge0$，定义
+\[
+ E_N(x)=(-1)^N\left[R(x)-
+ \sum_{k=0}^{N-1}(-1)^kc_k x^{-2k-1}\right].
+\]
+则有
+\[
+ E_N(x)=2\int_0^\infty e^{-xt}t^{2N}
+ \sum_{n\ge1}\frac{a_n^{-2N}}{t^2+a_n^2}dt,
+ \qquad 0<E_N(x)<c_N x^{-2N-1}.
+\]
+特别地，交错截断给出 Stirling 对数公式的上下界，且误差严格小于首个未保留项的绝对值。
+\begin{proof}
+I485--I486（亦见 DLMF 4.36.3）给出
+$R(x)=2\int_0^\infty e^{-xt}\sum_{n\ge1}(t^2+a_n^2)^{-1}dt$。
+对每个 $t\ge0$ 和 $a_n>0$，有限几何恒等式给
+\[
+ \frac1{a_n^2+t^2}=
+ \sum_{k=0}^{N-1}\frac{(-1)^kt^{2k}}{a_n^{2k+2}}
+ +\frac{(-1)^Nt^{2N}}{a_n^{2N}(a_n^2+t^2)} .
+\]
+有限主项与余项分别有可积绝对上界，因为 $\sum_n a_n^{-2k-2}<\infty$，且 $\int_0^\infty e^{-xt}t^{2k}dt=(2k)!x^{-2k-1}$。逐项积分得到所列公式。对每个 $t>0$，余项核严格为正且严格小于 $t^{2N}\sum_n a_n^{-2N-2}$，积分即得界。$N=0$ 时恢复 I485 的正性并给出 $R(x)<1/(12x)$。不主张无限 Stirling 级数收敛；这里恒等式仅对有限截断成立。
+\end{proof}
+\Source{新增：I146、I485、I486；DLMF 4.36.3；有限几何余项}
+\IntEntry{I742}{Stirling 归一化余项的单调性与首项锐常数}
+对每个整数 $N\ge0$，函数
+$F_N(x)=x^{2N+1}E_N(x)$ 在 $x>0$ 严格递增，并满足
+\[
+ \lim_{x\downarrow0}F_N(x)=0,\qquad
+ \lim_{x\to\infty}F_N(x)=c_N.
+\]
+而且
+\[
+ 0<c_N-F_N(x)<c_{N+1}/x^2,\qquad
+ \lim_{x\to\infty}x^2[c_N-F_N(x)]=c_{N+1}.
+\]
+\begin{proof}
+在 I741 中令 $u=xt$，得到
+\[
+ F_N(x)=2\int_0^\infty e^{-u}u^{2N}
+ \sum_{n\ge1}\frac{a_n^{-2N}}{a_n^2+(u/x)^2}du .
+\]
+对每个 $u>0$，各项严格递增于 $x$，且由可积函数
+$2e^{-u}u^{2N}\sum_n a_n^{-2N-2}$ 控制。两端逐点极限分别为0及上述控制核，支配收敛（或对 $n$ 也使用计数测度的支配收敛）给首两个极限。
+由 I741 的定义直接得 $E_N+E_{N+1}=c_N x^{-2N-1}$，于是 $c_N-F_N=F_{N+1}/x^2$。应用刚证明的结论得严格误差与下一阶锐系数。常数 $c_N$ 因无穷远极限而不可减小，不能把有限范围内的数值拟合作为锐性证明。
+\end{proof}
+\Source{新增：I741；尺度换元、支配收敛与余项递推}
+\IntEntry{I743}{Stirling 余项的完全单调导数及严格误差}
+设 $j,N$ 为非负整数，则
+\[
+ \begin{aligned}
+ (-1)^j E_N^{(j)}(x)
+ &=2\int_0^\infty e^{-xt}t^{2N+j}
+ \sum_{n\ge1}\frac{a_n^{-2N}}{t^2+a_n^2}dt,\\
+ 0<(-1)^j E_N^{(j)}(x)
+ &<\frac{2(2N+j)!\zeta(2N+2)}
+ {(2\pi)^{2N+2}x^{2N+j+1}} .
+ \end{aligned}
+\]
+上界系数在 $x\to\infty$ 时为锐常数。特别地，写 $\psi=\Gamma'/\Gamma$，有
+\[
+ 0<\log x-\frac1{2x}-\psi(x)<\frac1{12x^2}.
+\]
+\begin{proof}
+在任意紧正参数区间 $x\in[\epsilon,M]$ 内，$j$ 阶微分的绝对值由
+$2e^{-\epsilon t}t^{2N+j}\sum_n a_n^{-2N-2}$ 控制，故可逐阶微分。核为严格正值，且分母严格大于 $a_n^2$，从而得到界。令 $u=xt$ 并乘 $x^{2N+j+1}$，用相同的支配收敛论证，得上界系数的极限锐性。取 $N=0,j=1$，对 I485 中 $R(x)$ 的定义求导得 $R'(x)=\psi(x)-\log x+1/(2x)$，于是得到多伽玛函数的所列一阶估计。此处未通过对一般渐近符号作形式微分来推断误差。
+\end{proof}
+\Source{新增：I136、I741、I742；正 Laplace 核与受控参数微分}
+\IntEntry{I744}{Gamma 比值的 Stirling 增量余项与双端误差界}
+设 $x,h>0$、整数 $N\ge0$。令
+$L(x)=(x-\tfrac12)\log x-x$，并定义比值截断
+\[
+ P_N(x,h)=L(x+h)-L(x)+
+ \sum_{k=0}^{N-1}(-1)^k c_k[(x+h)^{-2k-1}-x^{-2k-1}].
+\]
+则
+\[
+ \begin{aligned}
+ D_N(x,h)&=(-1)^{N+1}
+ [\log(\Gamma(x+h)/\Gamma(x))-P_N(x,h)]\\
+ &=2\int_0^\infty e^{-xt}(1-e^{-ht})t^{2N}
+ \sum_{n\ge1}\frac{a_n^{-2N}}{t^2+a_n^2}dt .
+ \end{aligned}
+\]
+记 $U_N=c_N[x^{-2N-1}-(x+h)^{-2N-1}]$，则
+$0<D_N<U_N$，并有更细的严格夹逼
+$\max(0,U_N-U_{N+1})\le D_N<U_N$（若左端为正则也是严格不等式）。
+\begin{proof}
+由 $R$ 的定义，常数 $\log(2\pi)/2$ 在比值中抵消。代入 I741 可知 $D_N=E_N(x)-E_N(x+h)$；由其正核表达直接得积分式，不需分别估计两个余项后相减。
+使用 $1-e^{-ht}>0$，再将分母替换为严格较小的 $a_n^2$，所得上界由 Gamma 积分精确等于 $U_N$。另一方面 $E_N+E_{N+1}=c_N x^{-2N-1}$，在 $x,x+h$ 作差得 $D_N+D_{N+1}=U_N$，故 $D_N>U_N-U_{N+1}$。因 $D_N$ 严格正，所列夹逼成立。
+若固定 $h>0$ 并令 $x\to\infty$，代入 $u=xt$ 且使用 $x(1-e^{-hu/x})\le hu$ 及逐点极限 $hu$，支配收敛给
+$x^{2N+2}D_N(x,h)\to h(2N+1)c_N$，与上界的主项相同。这也说明比值增量的误差比单独 Stirling 截断多一阶衰减，前提是 $h$ 固定。
+\end{proof}
+\Source{新增：I741--I743；余项差分的正核与增量锐渐近}
 \end{document}
