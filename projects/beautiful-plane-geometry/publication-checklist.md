@@ -157,3 +157,5 @@
 第六十八轮：三条正文精修、一幅非同心施泰纳圆链插图重绘及独立编译、245项精确断言通过；跨轮次去重覆盖率未重新计算，整书验收仍待完成。详见 math-review-round68.md、figure-audit-round68.json。
 
 第六十九轮：三条正文精修、两幅图独立编译及目视检查、147项精确断言通过；跨轮次去重覆盖率未重新计算，整书验收仍待完成。详见 math-review-round69.md、figure-audit-round69.json。
+
+第七十轮：四条正文精修、一幅双分图独立编译及目视检查、97项精确断言通过；整书验收及累计图源覆盖率重算仍待完成。详见 math-review-round70.md、figure-audit-round70.json。
