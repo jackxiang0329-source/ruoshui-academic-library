@@ -2595,3 +2595,34 @@ function auditFractionalGcd(){
  return {count,max,bounds};
 }
 console.log("I817--I820",auditFractionalGcd());
+
+
+// I821--I824：周期核 Mellin 积分、双矩消去与双对数特值。
+function auditMalmstenMoments(){
+ let count=0,max=0;
+ function eq(a,b,label){let e=Math.abs(a-b)/Math.max(1,Math.abs(a),Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(label+": "+e+" "+a+" "+b);count++;max=Math.max(max,e);}
+ function sim(f,a,b,n=32768){let sum=f(a)+f(b);for(let i=1;i<n;i++)sum+=(i%2?4:2)*f(a+(b-a)*i/n);return sum*(b-a)/(3*n);}
+ function integrate(f){return sim(v=>v===0?0:8*v**7*f(v**8),0,1)+sim(f,1,80);}
+ function logGamma(z){let p=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.log(Math.PI)-Math.log(Math.sin(Math.PI*z))-logGamma(1-z);z--;let x=.99999999999980993;for(let i=0;i<p.length;i++)x+=p[i]/(z+i+1);let t=z+7.5;return .5*Math.log(2*Math.PI)+(z+.5)*Math.log(t)-t+Math.log(x);}
+ for(const b of [.7,1,2,4])for(const a of [.5,1,2]){
+  const h=.35,k=t=>Math.exp(-a*t)*(-Math.expm1(-h*t))/(-Math.expm1(-b*t));
+  for(const s of [2,3,4]){
+   let sum=0;for(let n=0;n<100000;n++){let x=a+b*n;sum+=x**(-s)*(-Math.expm1(-s*Math.log1p(h/x)));}
+   let fac=s===4?6:s===3?2:1;
+   eq(integrate(t=>t**(s-1)*k(t)),fac*sum,"I821 Mellin");
+  }
+  // [1,-2,1] 的双矩消去，以 expm1 的平方稳定评价零端。
+  let K=t=>Math.exp(-a*t)*Math.expm1(-h*t)**2/(-Math.expm1(-b*t));
+  eq(integrate(t=>K(t)/t),logGamma(a/b)-2*logGamma((a+h)/b)+logGamma((a+2*h)/b),"I822 gamma product");
+  // 独立将每项除以 t 的 Frullani 积分写为无限对数差。
+  let finite=0;for(let n=0;n<200000;n++){let x=a+b*n;finite+=Math.log1p(h*h/(x*(x+2*h)));}
+  // 正项尾部受 h^2 sum (a+bn)^-2 控制。
+  let exact=integrate(t=>K(t)/t),bound=h*h/(b*(a+b*(200000-1)));
+  if(exact<finite-1e-10||exact-finite>bound+1e-10)throw Error("I822 tail");
+  count++;
+ }
+ eq(integrate(t=>Math.log(t)/(Math.exp(t)+1)),-.5*Math.log(2)**2,"I823 loglog");
+ eq(integrate(t=>Math.log(t)*Math.exp(-t)/(1+Math.exp(-2*t))),Math.PI/4*(Math.log(2*Math.PI)+2*(logGamma(.75)-logGamma(.25))),"I824 loglog");
+ return {count,max};
+}
+console.log("I821--I824",auditMalmstenMoments());
