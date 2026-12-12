@@ -65,7 +65,7 @@ jobs:
       - name: 安装中文 LaTeX 环境
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-publishers fonts-noto-cjk poppler-utils
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-publishers fonts-noto-cjk poppler-utils python3-venv
       - name: 环境诊断
         run: |
           xelatex --version
@@ -77,6 +77,11 @@ jobs:
         run: |
           python3 build_book.py
           pdfinfo build/elegantbook/main.pdf
+      - name: 检查实际 PDF 题号导航
+        run: |
+          python3 -m venv build/pdf-check-env
+          build/pdf-check-env/bin/python -m pip install 'PyMuPDF==1.26.7'
+          build/pdf-check-env/bin/python verify_pdf.py build/elegantbook/main.pdf | tee build/elegantbook/navigation.txt
       - name: 保存 PDF 与日志
         if: always()
         uses: actions/upload-artifact@v4
@@ -86,4 +91,5 @@ jobs:
             gaoshu-upper-final-500/build/elegantbook/main.pdf
             gaoshu-upper-final-500/build/elegantbook/main.log
             gaoshu-upper-final-500/build/elegantbook/build-result.json
+            gaoshu-upper-final-500/build/elegantbook/navigation.txt
           if-no-files-found: warn
