@@ -6299,4 +6299,98 @@ $c_q(n)=\sum_{1\le a\le q,\ (a,q)=1}e^{2\pi i an/q}$（整数 $n$）。则
 被积函数在每个区间 $[j/L,(j+1)/L)$ 恒定，积分等于公共周期 $j=0,\ldots,L-1$ 的平均。展开两个有限指数和，几何级数表明仅有 $a/q-b/r\in\mathbb Z$ 的频率对保留。因二者为最简分数且按模1取值，频率一致当且仅当 $q=r$ 且 $a=b$（$q=1$ 时频率为零类，亦适用）。因此对角保留 $\varphi(q)$ 项，非对角无保留项。这里必须使用整数阶梯参数；将 $\lfloor Lx\rfloor$ 直接改为连续 $Lx$ 并不等同原 Ramanujan 和的定义。
 \end{proof}
 \Source{新增：I279 的 Ramanujan 和与有限 Fourier 正交}
+\chapter{Bernstein 积分算子的谱与迹}
+对整数 $n\ge0$，令 $b_{n,j}(x)=\binom nj x^j(1-x)^{n-j}$（$0\le j\le n$），并定义 Bernstein--Durrmeyer 算子
+\[
+ (D_nf)(x)=(n+1)\sum_{j=0}^n b_{n,j}(x)
+ \int_0^1 b_{n,j}(y)f(y)dy .
+\]
+\IntEntry{I551}{Bernstein--Durrmeyer 积分算子的精确多项式谱}
+设 $L_k(x)=P_k(2x-1)$ 为移位 Legendre 多项式，则对 $0\le k\le n$，
+\[
+ D_n L_k=\frac{n!(n+1)!}{(n-k)!(n+k+1)!}L_k.
+\]
+对 $k>n$，有 $D_nL_k=0$。
+\begin{proof}
+核关于 $x,y$ 对称，故 $D_n$ 在 $L^2(0,1)$ 自伴。由 Beta 积分，
+$(n+1)\int_0^1 b_{n,j}(y)y^kdy=(j+1)\cdots(j+k)/[(n+2)\cdots(n+k+1)]$，空积为1。分子是关于 $j$ 的首一 $k$ 次多项式。若 $J$ 服从二项分布 $(n,x)$，其下降阶乘矩 $\mathbb E[J(J-1)\cdots(J-\ell+1)]=n!x^\ell/(n-\ell)!$（$\ell\le n$），可由二项生成函数微分得到。故 $D_n$ 保持各次数不超过 $k$ 的多项式空间，且 $k\le n$ 时 $D_nx^k$ 的首项系数就是所列特征值。自伴性与 I40 的正交性表明 $D_n L_k$ 同时属于次数不超过 $k$ 的空间及其低一次子空间的正交补，因而为 $L_k$ 的倍数。比较首项系数即得。$k>n$ 时各 $b_{n,j}$ 均与 $L_k$ 正交，故算子将其消去。
+\end{proof}
+\Source{新增：Beta 矩、二项下降阶乘与 I40}
+\IntEntry{I552}{Bernstein 对称积分核的迹与有限和}
+沿用 I551，令 $K_n(x,y)=(n+1)\sum_{j=0}^n b_{n,j}(x)b_{n,j}(y)$。则
+\[
+ \int_0^1 K_n(x,x)dx
+ =\frac{n+1}{2n+1}\frac{4^n}{\binom{2n}{n}}
+ =\sum_{k=0}^n\frac{n!(n+1)!}{(n-k)!(n+k+1)!}.
+\]
+\begin{proof}
+直接逐项积分，利用 $B(2j+1,2n-2j+1)$，将结果写为
+$(n+1)n!^2/(2n+1)!\sum_{j=0}^n\binom{2j}{j}\binom{2n-2j}{n-j}$。由 I03 的中心二项式卷积求值得第一个等号。另一方面，$K_n$ 是双变量次数至多 $n$ 的多项式，在 I40 的归一化移位 Legendre 基中展开；I551 给出仅有对角系数非零，且恰为所列特征值。沿对角积分利用基函数单位范数得最后一式。这是有限秩谱与 Beta 积分的同一迹，不另计每个特征值为独立公式。
+\end{proof}
+\Source{新增：I03、I551；核的有限谱展开}
+\chapter{区间对数位势与 Chebyshev 谱}
+记 $T_n(\cos\theta)=\cos(n\theta)$，$d\nu(y)=dy/(\pi\sqrt{1-y^2})$ 为 $(-1,1)$ 上的反正弦概率测度。
+\IntEntry{I553}{反正弦权对数核的 Chebyshev 特征积分}
+对 $x\in[-1,1]$，有
+\[
+ \int_{-1}^1 -\log|x-y|\,T_n(y)d\nu(y)
+ =\begin{cases}\log2,&n=0,\\T_n(x)/n,&n\ge1.\end{cases}
+\]
+\begin{proof}
+令 $x=\cos\theta,y=\cos\phi$，其中 $\theta,\phi\in[0,\pi]$。由余弦差分解，
+$-\log|\cos\theta-\cos\phi|=\log2+L(\theta+\phi)+L(\theta-\phi)$，其中 $L(t)=-\log|2\sin(t/2)|$。令 $L_q(t)=-\log|1-qe^{it}|$（$0<q<1$），其绝对一致收敛 Fourier 展开为 $\sum_{k\ge1}q^k\cos(kt)/k$。当 $q\uparrow1$，由 Fourier 系数的平方可和性及几乎处处收敛，$L_q\to L$ 在一周期的 $L^2$ 范数下成立。平移和限制至长度 $\pi$ 的区间保持 $L^1$ 收敛，包括 $\theta=0,\pi$ 的端点情形。故可先对 $L_q(\theta+\phi)+L_q(\theta-\phi)$ 积分，再取极限；由余弦加法及正交性得到 $n=0$ 的常数及 $n\ge1$ 的 $T_n(x)/n$。对数端点奇性因此亦已处理。
+\end{proof}
+\Source{新增：I42、I274；对数核的 Abel 正则化}
+\IntEntry{I554}{反正弦权零均值多项式的对数能量}
+设 $f(x)=\sum_{n=1}^N a_nT_n(x)$，其中 $a_n$ 为实数，则
+\[
+ \int_{-1}^1\int_{-1}^1 -\log|x-y| f(x)f(y)d\nu(x)d\nu(y)
+ =\frac12\sum_{n=1}^N\frac{a_n^2}{n}.
+\]
+\begin{proof}
+变换至两个角变量后，对数核由 I553 的两个周期对数项组成，每项的绝对值在方形上的积分有限（固定一个角变量，另一变量的积分由一周期的绝对积分控制）。因此乘有界多项式后可使用 Fubini。逐项应用 I553，再由 I42 的正交范数 $\int T_nT_m\,d\nu=\delta_{nm}/2$（$n,m\ge1$），即得。该二次型在零均值多项式空间严格正定；常数分量若存在，须另加 $\log2$ 乘常数系数的平方。本条是 I553 的能量配对。
+\end{proof}
+\Source{新增：I553 的谱配对与 I42}
+\chapter{均匀次序统计量与间距极值}
+以下 $U_1,\ldots,U_n$ 为独立均匀于 $(0,1)$ 的变量，$n\ge2$，其次序统计量记作 $U_{(1)}<\cdots<U_{(n)}$（几乎处处成立）。
+\IntEntry{I555}{均匀样本极差的 Beta 幂矩积分}
+令 $R=U_{(n)}-U_{(1)}$，则对 $p>-(n-1)$，
+\[
+ \mathbb E R^p=n(n-1)\int_0^1 r^{n+p-2}(1-r)dr
+ =\frac{n(n-1)}{(n+p-1)(n+p)}.
+\]
+\begin{proof}
+有序样本的联合密度在 $0<u_1<\cdots<u_n<1$ 上为 $n!$，由原立方体分成 $n!$ 个排列区域得到。固定两端 $u,v$ 后，内部有序区域体积为 $(v-u)^{n-2}/(n-2)!$，故两端联合密度为 $n(n-1)(v-u)^{n-2}$。令 $r=v-u$，积分 $0<u<1-r$ 即得极差密度。零端行为为常数倍 $r^{n-2}$，故所列条件恰为幂矩有限条件。$r=1$ 附近没有新的限制。
+\end{proof}
+\Source{新增：有序样本密度与单纯形截面}
+\IntEntry{I556}{最大均匀间距的容斥体积积分}
+取 $m=n+1$，定义间距 $S_1=U_{(1)}$、$S_j=U_{(j)}-U_{(j-1)}$（$2\le j\le n$）、$S_m=1-U_{(n)}$，令 $M=\max_j S_j$。记 $v_+=\max(v,0)$。则对 $0\le t\le1$，
+\[
+ \mathbb P(M\le t)=\sum_{k=0}^m(-1)^k\binom mk(1-kt)_+^{m-1}.
+\]
+\begin{proof}
+从有序样本到前 $m-1$ 个间距的线性变换 Jacobian 为1，故间距向量均匀于 $\{s_j\ge0,\sum s_j=1\}$，采用前 $m-1$ 坐标的归一化体积。指定 $k$ 个间距均大于 $t$ 时，将这些坐标各减去 $t$，余单纯形总质量为 $1-kt$；若为正，其体积比为 $(1-kt)^{m-1}$，否则概率为零。容斥对 $m$ 个事件 $\{S_j>t\}$ 求并集补即得。严格与非严格端点在该连续分布下没有区别。
+\end{proof}
+\Source{新增：均匀单纯形平移缩放与有限容斥}
+\IntEntry{I557}{最大均匀间距的任意正阶矩}
+沿用 I556，若 $p>0$，则
+\[
+ \mathbb E M^p=\frac{\Gamma(p+1)\Gamma(m)}{\Gamma(m+p)}
+ \sum_{k=1}^m(-1)^{k+1}\binom mk k^{-p}.
+\]
+特别地，$\mathbb E M=H_m/m$，其中 $H_m=\sum_{k=1}^m1/k$。
+\begin{proof}
+由 I81 的尾积分，$\mathbb E M^p=p\int_0^1t^{p-1}\mathbb P(M>t)dt$。将 I556 的有限容斥和代入，对第 $k$ 项在 $0<t<1/k$ 作 $v=kt$，得 $p k^{-p}B(p,m)$，即所列公式。$p=1$ 时，交错和等于 $\int_0^1[1-(1-x)^m]dx/x=\sum_{j=0}^{m-1}\int_0^1(1-x)^jdx=H_m$。本条为 I556 的尾矩推论，不重复计为独立母式。
+\end{proof}
+\Source{新增：I556、I81；有限 Beta 尾积分}
+\IntEntry{I558}{最小均匀间距的精确幂矩积分}
+沿用 I556 的间距定义，令 $W=\min_j S_j$，则对 $p>0$，
+\[
+ \mathbb E W^p
+ =\frac{\Gamma(p+1)\Gamma(m)}{m^p\Gamma(m+p)}.
+\]
+\begin{proof}
+事件 $W>t$ 要求全部 $m$ 个坐标大于 $t$。按 I556 的平移缩放，$0\le t\le1/m$ 时概率为 $(1-mt)^{m-1}$，其余 $t>1/m$ 时为0。尾积分作 $v=mt$ 代换，得 $p m^{-p}B(p,m)$。特别地，$\mathbb E W=1/m^2$。此处包括靠近0和1的两个端部间距；若只取内部间距，需重新确定容斥事件数。
+\end{proof}
+\Source{新增：I556 的全坐标截断与 I81}
 \end{document}
