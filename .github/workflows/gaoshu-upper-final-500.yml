@@ -8,27 +8,68 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: gaoshu-upper-final-500-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  build:
+  structure:
+    name: 500题结构与索引一致性
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 5
     defaults:
       run:
         working-directory: gaoshu-upper-final-500
     steps:
       - uses: actions/checkout@v4
-      - name: 合稿一致性及结构检查
+      - name: 原始源码与生成正文逐字核对
         run: python3 assemble.py --check
+  mathematics:
+    name: 重点数学答案符号抽检
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: gaoshu-upper-final-500
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 安装 SymPy
+        run: python -m pip install 'sympy==1.13.3'
+      - name: 运行符号抽检
+        run: python verify_math.py
+  build:
+    name: 全书 XeLaTeX 中文编译
+    needs: structure
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: gaoshu-upper-final-500
+    steps:
+      - uses: actions/checkout@v4
       - name: 安装中文 LaTeX 环境
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-publishers fonts-noto-cjk
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-publishers fonts-noto-cjk poppler-utils
+      - name: 环境诊断
+        run: |
+          xelatex --version
+          kpsewhich ctexbook.cls
+          kpsewhich draftwatermark.sty
           kpsewhich elegantbook.cls || echo 'ElegantBook 未安装，本次使用 ctexbook 兼容类'
-      - name: 全书编译
+          fc-list :lang=zh | head -10 || true
+      - name: 双次编译
         run: |
           xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
           xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
           test -s main.pdf
+          pdfinfo main.pdf
+          if grep -E 'Missing character:|Undefined control sequence|LaTeX Error:' main.log; then
+            echo '存在字体或编译错误'
+            exit 1
+          fi
       - name: 保存 PDF 与日志
         if: always()
         uses: actions/upload-artifact@v4
