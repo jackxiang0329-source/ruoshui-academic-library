@@ -92,7 +92,6 @@ eq('JS071-critical',S.solve(x*x-1,x)[0],-1)
 p=x*x-3*x+2
 eq('JS073',S.integrate(p,(x,0,1))-S.integrate(p,(x,1,2))+S.integrate(p,(x,2,3)),S.Rational(11,6))
 p=S.symbols('p', real=True)
-primitive('JS075-truncated',t**(1-p)/(1-p),t**(-p),t)
 eq('JS076',S.integrate(1/(x*x+2*x+5),(x,-S.oo,S.oo)),S.pi/2)
 eq('JS077',2*S.pi*4*2,16*S.pi)
 eq('JS078',S.integrate(S.sin(x)**6,(x,0,S.pi/2)),5*S.pi/32)
@@ -131,9 +130,6 @@ eq('JS096-ode',S.diff(y,x,2)-2*S.diff(y,x)+y,S.exp(x)*(1+x)+S.exp(-x))
 eq('JS096-ic1',y.subs(x,0),0)
 eq('JS096-ic2',S.diff(y,x).subs(x,0),1)
 y=(1-3*x)*S.exp(3*x)
-eq('JS097-ode',S.diff(y,x,2)-6*S.diff(y,x)+9*y,0)
-eq('JS097-ic1',y.subs(x,0),1)
-eq('JS097-ic2',S.diff(y,x).subs(x,0),0)
 y=S.exp(-x)*x*S.sin(2*x)/4
 eq('JS098-ode',S.diff(y,x,2)+2*S.diff(y,x)+5*y,S.exp(-x)*S.cos(2*x))
 eq('JS098-ic1',y.subs(x,0),0)
@@ -162,8 +158,6 @@ eq('JS014-fixed-point',S.sqrt(2*3+3),3)
 eq('JS017-linear',S.expand((1+3*x)**2-(1-6*x)).coeff(x,1),12)
 for k in range(2,11):
     eq('JS022-order'+str(k),S.diff(x*x*S.exp(2*x),x,k).subs(x,0),k*(k-1)*2**(k-2))
-eq('JS026-tangent',S.diff(t*S.log(t),t).subs(t,S.E),2)
-eq('JS026-normal',2*(-S.Rational(1,2)),-1)
 eq('JS027-left',S.diff(x*x*(1-x),x).subs(x,1),-1)
 eq('JS027-right',S.diff(x*x*(x-1),x).subs(x,1),1)
 f=x**3*S.sin(1/x)
@@ -181,7 +175,6 @@ eq('JS043-critical',S.diff(x+S.sqrt(R*R-x*x),x).subs(x,R/S.sqrt(2)),0)
 eq('JS043-area',4*(R/S.sqrt(2))**2,2*R*R)
 # 补足原有检查中较弱的项目。
 eq('JS071-other-root',S.solve(x*x-1,x)[1],1)
-primitive('JS075-log-case',S.log(t),1/t,t)
 bounds=[0,S.pi/2,3*S.pi/2,5*S.pi/2,7*S.pi/2,4*S.pi]
 eq('JS077-direct',sum((-1)**k*S.integrate(x*S.cos(x),(x,l,h)) for k,(l,h) in enumerate(zip(bounds,bounds[1:]))),16*S.pi)
 
@@ -292,6 +285,24 @@ A20=2*S.acos(d20/2)-d20*S.sqrt(4-d20*d20)/2
 eq('JS081-derivative',S.diff(A20,d20),-S.sqrt(4-d20*d20))
 eq('JS081-endpoint',A20.subs(d20,2),0)
 eq('JS081-leading',4*S.sqrt(2)*S.integrate(S.sqrt(u20),(u20,0,d20/2))/d20**S.Rational(3,2),S.Rational(4,3))
+
+# 第27轮：替换三个旧计算题的检查。
+v=(3+S.sqrt(57))/8
+u=v*v-1
+eq('JS026-quadratic',4*v*v-3*v-3,0)
+eq('JS026-tangency',S.Rational(3,4)*u,(1+u)*(v-1))
+# 用正参数检查阻尼积分的原函数和参数导数。
+s=S.symbols('s',positive=True)
+eq('JS075-damped-primitive',S.diff(-S.exp(-s*x)*(s*S.sin(x)+S.cos(x))/(1+s*s),x),S.exp(-s*x)*S.sin(x))
+eq('JS075-parameter-derivative',S.diff(S.pi/2-S.atan(s),s),-1/(1+s*s))
+eq('JS075-Abel-endpoint',S.limit(S.pi/2-S.atan(s),s,0,dir='+'),S.pi/2)
+# g(x)=exp(-2x) 的非平凡实例：双端积分公式给出同一衰减解。
+y=(S.exp(-2*x)-S.exp(-x))/3
+eq('JS097-ode',S.diff(y,x,2)-y,S.exp(-2*x))
+eq('JS097-origin',y.subs(x,0),0)
+eq('JS097-infinity',S.limit(y,x,S.oo),0)
+eq('JS097-initial-slope',S.diff(y,x).subs(x,0),-S.Rational(1,3))
+
 covered={k.split('-')[0] for k in checks}
 print(f'计算题专项检查：{sum(checks.values())}/{len(checks)}；覆盖 {len(covered)} 个题号')
 if not all(checks.values()):

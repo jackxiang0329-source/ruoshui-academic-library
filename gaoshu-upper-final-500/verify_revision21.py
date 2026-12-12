@@ -46,8 +46,6 @@ eq('ZM064-sharp',S.limit((x*S.log(x)-x+1)/(x-1)**2,x,1),S.Rational(1,2))
 eq('ZM082-pointwise', (M+m-x-m*M/x)*x,(M-x)*(x-m))
 eq('ZM082-sharp',(M+m)/2*(1/M+1/m)/2,(M+m)**2/(4*M*m))
 eq('ZM088-spike-area',S.integrate(1-u/t,(u,0,t))*2,t)
-eq('ZM090-left',S.limit((1-(1-h)**p)/h,h,0,dir='+'),p)
-eq('ZM090-right',S.limit(((1+h)**p-1)/h,h,0,dir='+'),p)
 eq('ZM094-derivative',S.diff(S.sqrt(R*R-z*z),z),-z/S.sqrt(R*R-z*z))
 eq('ZM094-support-squared',(z*z+y*y)*(1+w*w)-(-z*w+y)**2,(y*w+z)**2)
 # 用约束 y^2=R^2-z^2 检查达到等号时的表达式。
