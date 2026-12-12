@@ -58,13 +58,27 @@ def assemble():
         record = {"file": filename, "questions": 100, "answers": 100, "chapters": qcounts}
         if prefix == "XZ":
             options = re.findall(r"\\begin\{enumerate\}(.*?)\\end\{enumerate\}", q, re.S)
-            require(len(options) == 100 and all(len(re.findall(r"(?m)^\\item ", x)) == 4 for x in options), "选择题选项异常")
-            keys = Counter(re.findall(r"\\textbf\{XZ\d{3}：([ABCD])\}", a))
+            option_rows = [re.findall(r"(?m)^\\item (.+)$", x) for x in options]
+            require(len(option_rows) == 100 and all(len(x) == 4 and len(set(x)) == 4 for x in option_rows), "选择题选项缺失或文字重复")
+            sequence = re.findall(r"\\textbf\{XZ\d{3}：([ABCD])\}", a)
+            require(not re.search(r"([ABCD])\1\1", "".join(sequence)), "选择题连续相同答案超过两道")
+            offset = 0
+            for size in quotas:
+                counts = [sequence[offset:offset + size].count(k) for k in "ABCD"]
+                require(max(counts) - min(counts) <= 1, "选择题章内答案分布异常")
+                offset += size
+            keys = Counter(sequence)
             require(keys == Counter(dict.fromkeys("ABCD", 25)), "选择题答案分布异常")
             record["keys"] = dict(keys)
             q = re.sub(r"\\subsection\*\{(XZ\d{3})\}\n", r"\\par\\medskip\\noindent\\textbf{\1}\\quad ", q)
         if prefix == "PD":
-            keys = Counter(re.findall(r"\\textbf\{PD\d{3}：(正确|错误)\}", a))
+            sequence = re.findall(r"\\textbf\{PD\d{3}：(正确|错误)\}", a)
+            offset = 0
+            for size in quotas:
+                part = sequence[offset:offset + size]
+                require(abs(part.count("正确") - part.count("错误")) <= 1, "判断题章内正误分布异常")
+                offset += size
+            keys = Counter(sequence)
             require(keys == Counter({"正确": 50, "错误": 50}), "判断题正误分布异常")
             record["keys"] = dict(keys)
         sections = re.split(r"(?m)^\\section\{([^{}\n]+)\}", a)
@@ -82,6 +96,10 @@ def assemble():
         answers.append(a.rstrip())
         report.append(record)
     require(sum(levels.values()) == 500, "知识点索引题量错误")
+    require(len(index) == 7, "知识点索引模块数异常")
+    indexed_ids = [num for tags in index.values() for ids in tags.values() for num in ids]
+    expected = {prefix + num for _, prefix, _, _, _ in SPECS for num in EXPECTED_IDS}
+    require(len(indexed_ids) == 500 and set(indexed_ids) == expected, "知识点索引缺号或重号")
     lines = [r"\chapter*{知识点索引}", r"\addcontentsline{toc}{chapter}{知识点索引}",
              "题号对应试题篇及答案解析篇。知识点按七个教学模块归类。"]
     for chapter, tags in index.items():
