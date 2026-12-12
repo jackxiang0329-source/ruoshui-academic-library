@@ -2170,3 +2170,45 @@ eq(h,Math.sqrt(Math.PI)/(a*Math.sqrt(t))*erf+Math.expm1(-a*a*t)/(a*a*t),"I768 �
 return {count,max};
 }
 console.log("I765--I768",auditBoxPotentials());
+
+// I769--I773: 独立小阶排列枚举、积分多项式、谱和、预解核抽检。
+function auditAlternatingTransfer(){
+let count=0,exact=0,max=0;
+function eq(a,b,label){const e=Math.abs(a-b)/Math.max(1,Math.abs(a),Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(label+": "+e);count++;max=Math.max(max,e);}
+function ex(a,b,label){if(a!==b)throw Error(label+": "+a+" != "+b);count++;exact++;}
+function fac(n){let f=1n;for(let k=2;k<=n;k++)f*=BigInt(k);return f;}
+function bin(n,k){return fac(n)/(fac(k)*fac(n-k));}
+function omega(k){return Math.PI*(k+.5);}
+function lam(k){return (k%2?-1:1)/omega(k);}
+function enumerate(n){let c=0n;function walk(mask,last,i){if(i===n){c++;return;}for(let v=0;v<n;v++)if(!(mask&(1<<v))&&(i===0||(i%2?v>last:v<last)))walk(mask|(1<<v),v,i+1);}walk(0,0,0);return c;}
+let p=[1n];
+for(let n=1;n<=10;n++){
+ const denom=fac(n),v=p.reduce((s,c,j)=>s+c*(denom/BigInt(j+1)),0n)*BigInt(n);
+ ex(v%denom,0n,"I770 体积整性");const E=v/denom;
+ ex(E,enumerate(n),"I770 精确排列枚举");
+ if(n>=2){let q=0;for(let k=0;k<16384;k++)q+=2*lam(k)**(n-1)/omega(k)**2;eq(q,Number(E)/Number(denom),"I770 谱矩");}
+ const next=Array(n+1).fill(0n);
+ for(let j=0;j<p.length;j++){const num=BigInt(n)*p[j];ex(num%BigInt(j+1),0n,"I770 多项式积分整除");const a=num/BigInt(j+1);for(let i=0;i<=j+1;i++)next[i]+=a*bin(j+1,i)*(i%2?-1n:1n);}
+ p=next;
+}
+for(const z of [-1.2,-.9,-.5,-.1,.1,.4,.8,1.2]){
+ let series=0;for(let k=0;k<16384;k++)series+=2*lam(k)/(omega(k)**2*(1-z*lam(k)));
+ eq(1+z+z*z*series,(1+Math.sin(z))/Math.cos(z),"I771 生成函数");
+ const f=x=>((1+Math.sin(z))/Math.cos(z))*Math.cos(z*x)-Math.sin(z*x);
+ for(const x of [0,.1,.3,.5,.7,1]){
+ const A=(1+Math.sin(z))/Math.cos(z),tf=(A*Math.sin(z*(1-x))+Math.cos(z*(1-x))-1)/z;
+ eq(f(x),1+z*tf,"I771 预解方程");
+ }
+ let tr=0,N=8192;for(let k=0;k<N;k++)tr+=1/(omega(k)**2-z*z);
+ // 中点尾积分的主项，误差 O(N^-3)；这里只是浮点抽查。
+ tr+=1/(Math.PI*Math.PI*N);
+ eq(tr,Math.tan(z)/(2*z),"I773 预解迹");
+}
+function sim(f,a,b,n=1024){let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+(b-a)*i/n);return s*(b-a)/(3*n);}
+for(let k=0;k<12;k++)for(const x of [0,.13,.29,.57,.81,1])eq(Math.sin(omega(k)*(1-x))/omega(k),lam(k)*Math.cos(omega(k)*x),"I769 本征函数");
+let t3=0,t4=0;for(let k=0;k<16384;k++){t3+=lam(k)**3;t4+=lam(k)**4;}
+eq(t3,6*(sim(z=>z*z/2,0,.5)+sim(z=>(1-z)**2/2,.5,1)),"I772 三边闭路体积");
+eq(t4,2*sim(x=>x*(1-x)**2,0,1),"I772 四边闭路体积");
+return {count,exact,max};
+}
+console.log("I769--I773",auditAlternatingTransfer());
