@@ -664,3 +664,48 @@ function auditExitGammaDivided(){
  return {cases,exact,maxerr,groups};
 }
 console.log(JSON.stringify({exitGammaDividedAudit:auditExitGammaDivided()},null,2));
+
+function auditFiniteHilbertHankel(){
+ let cases=0,exact=0,maxerr=0;const groups={};
+ function check(g,a,b,tol=1e-9){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" ("+e+")");cases++;groups[g]=(groups[g]||0)+1;maxerr=Math.max(maxerr,e)}
+ function eq(g,a,b){if(a!==b)throw Error(g+" exact mismatch");cases++;exact++;groups[g]=(groups[g]||0)+1}
+ function simp(f,a,b,n=8192){let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return (b-a)*v/(3*n)}
+ function poly(n,u){if(!n)return [1];let a=[1],b=[0,u?2:1];for(let j=1;j<n;j++){let c=[0,...b.map(x=>2*x)];for(let i=0;i<a.length;i++)c[i]-=a[i];a=b;b=c}return b}
+ const val=(a,x)=>a.reduceRight((v,c)=>v*x+c,0);
+ // Exact polynomial subtraction avoids loss at the singularity.
+ function diff(a,x,y){let v=0;for(let k=1;k<a.length;k++)for(let j=0;j<k;j++)v-=a[k]*x**j*y**(k-1-j);return v}
+ for(let n=0;n<=8;n++)for(const x of [-.83,-.4,0,.35,.9]){
+  const T=poly(n,false),U=poly(n,true);
+  check("I582 subtracted principal value",simp(t=>diff(T,x,Math.cos(t)),0,Math.PI)/Math.PI,n===0?0:-val(poly(n-1,true),x));
+  check("I583 subtracted principal value",simp(t=>Math.sin(t)**2*diff(U,x,Math.cos(t)),0,Math.PI)/Math.PI+x*val(U,x),val(poly(n+1,false),x));
+ }
+ function H(n,x){let a=1,b=2*x;if(n===0)return a;for(let j=1;j<n;j++)[a,b]=[b,2*x*b-2*j*a];return b}
+ for(let n=0;n<=8;n++)for(const xi of [0,.4,1,2,3]){
+  let a=simp(x=>Math.exp(-x*x/2)*H(n,x)*(n%2?Math.sin(xi*x):Math.cos(xi*x)),0,14)/Math.sqrt(Math.PI/2);
+  check("I584 Hermite Fourier parity",a,(-1)**Math.floor(n/2)*Math.exp(-xi*xi/2)*H(n,xi));
+ }
+ function fac(n){let v=1;for(let j=2;j<=n;j++)v*=j;return v}
+ function J(n,x){let t=(x/2)**n/fac(n),v=t;for(let k=1;k<150;k++){t*=-x*x/(4*k*(n+k));v+=t;if(Math.abs(t)<1e-18)break}return v}
+ function L(n,a,x){let u=1,v=1+a-x;if(n===0)return u;for(let k=1;k<n;k++)[u,v]=[v,((2*k+1+a-x)*v-(k+a)*u)/(k+1)];return v}
+ for(const nu of [0,1,2])for(let n=0;n<=5;n++)for(const rho of [.4,1,1.6]){
+  let v=simp(r=>r**(nu+1)*Math.exp(-r*r/2)*L(n,nu,r*r)*J(nu,rho*r),0,14,16384);
+  check("I585 integer order Hankel",v,(-1)**n*rho**nu*Math.exp(-rho*rho/2)*L(n,nu,rho*rho),1e-9)
+ }
+ // Harmonic P(x,y)=Re(x+iy)^l, directions u=(cos theta,sin theta).
+ for(let l=0;l<=6;l++)for(let k=0;k<=10;k++)for(const th of [0,.3,1]){
+  let v=simp(t=>Math.cos(l*t)*Math.cos(t-th)**k,0,2*Math.PI);
+  let j=(k-l)/2,w=j>=0&&Number.isInteger(j)?2*Math.PI*fac(k)*Math.cos(l*th)/(2**k*fac(j)*fac(l+j)):0;
+  check("I587 planar harmonic angular moment",v,w)
+ }
+ // I586 for P=x^2-y^2: factorized one-dimensional Fourier quadratures.
+ for(const a of [0,.3,1,2])for(const b of [0,.7,1.5]){
+  let g=t=>simp(x=>Math.exp(-x*x/2)*Math.cos(t*x),-14,14)/Math.sqrt(2*Math.PI);
+  let h=t=>simp(x=>x*x*Math.exp(-x*x/2)*Math.cos(t*x),-14,14)/Math.sqrt(2*Math.PI);
+  check("I586 quadratic harmonic Fourier",h(a)*g(b)-g(a)*h(b),(b*b-a*a)*Math.exp(-(a*a+b*b)/2))
+ }
+ // Exact trace cancellation for Re(x+iy)^l coefficient array.
+ const fact=n=>{let v=1n;for(let k=2;k<=n;k++)v*=BigInt(k);return v};
+ for(let l=2;l<=20;l++){let c=Array(l+1).fill(0n);for(let j=0;j<=l;j+=2)c[j]=(-1n)**BigInt(j/2)*fact(l)/(fact(j)*fact(l-j));for(let j=0;j<=l-2;j++)eq("I586 harmonic trace cancellation",BigInt((l-j)*(l-j-1))*c[j]+BigInt((j+2)*(j+1))*c[j+2],0n)}
+ return {cases,exact,maxerr,groups};
+}
+console.log(JSON.stringify({finiteHilbertHankelAudit:auditFiniteHilbertHankel()},null,2));
