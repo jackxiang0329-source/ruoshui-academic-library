@@ -11588,4 +11588,117 @@ $\int_0^{1-h}\log(1+h/x)\,dx=-(1-h)\log(1-h)-h\log h$，
 $R(0)-R(h)$ 为上述平方差的一半，虽是偶函数，在原点却没有有限右导数。
 \end{proof}
 \Source{新增：I786、I826；Gamma 递推、端点分段与对数平方积分}
+\chapter{对数端点的高阶平移矩与临界正则性}
+沿用上章的周期函数 $f$，记 $D_p(h)=\int_0^1|f(x+h)-f(x)|^p\,dx$。
+取 $0<h<1/2$，$L=\log(1/h)$。以下将跨越周期端点的短区间与其余区间分别处理。
+
+\IntEntry{I829}{端点模型的任意实阶对数矩}
+对任意实数 $p>1$，
+\[
+ K_p=\int_0^\infty\log^p(1+1/u)\,du
+ =\Gamma(p+1)\zeta(p).
+\]
+\begin{proof}
+在零点附近被积函数为 $O(1+|\log u|^p)$，在无穷远为 $O(u^{-p})$。
+分部积分时边界项 $u\log^p(1+1/u)$ 两端均趋零。
+令 $t=\log(1+1/u)$，得
+\[
+ K_p=p\int_0^\infty\frac{t^{p-1}}{e^t-1}\,dt.
+\]
+展开 $(e^t-1)^{-1}=\sum_{n\ge1}e^{-nt}$，由非负逐项积分及 Gamma 积分得到结论。
+当 $p=2$ 时即为 I828 中的 $2\zeta(2)$；$p=1$ 时原积分在无穷远发散，不能直接代入。
+\end{proof}
+\Source{新增：I828；Gamma 积分与 Zeta 的 Mellin 表示}
+
+\IntEntry{I830}{周期对数 Gamma 的一阶绝对平移矩}
+对 $0<h<1/2$，
+\[
+ D_1(h)=2\int_0^h\log\Gamma(x)\,dx
+       -2\int_{1-h}^1\log\Gamma(x)\,dx
+       =2h(L+1)+O(h^2).
+\]
+\begin{proof}
+在 $(0,1)$ 上，$\psi'(x)=\sum_{n\ge0}(n+x)^{-2}>0$，
+而 $\psi(1)=-\gamma<0$，故 $\log\Gamma$ 严格递减。
+未越过端点时 $f(x+h)-f(x)<0$；越过端点时差为正。
+分别去掉绝对值、换元，利用一周期积分的平移不变性，即得所列精确式，
+其中中心化常数抵消。由 $\log\Gamma(x)=-\log x+O(x)$
+及 $\log\Gamma(1-t)=O(t)$，对长度为 $h$ 的两段积分得到渐近式。
+\end{proof}
+\Source{新增：I828；Gamma 递推、单调性及端点换元}
+
+\IntEntry{I831}{任意实阶平移矩的不完全 Gamma 主项}
+设 $p>1$ 固定，记上不完全 Gamma 函数
+$\Gamma(a,z)=\int_z^\infty t^{a-1}e^{-t}\,dt$。则
+\[
+ D_p(h)=\Gamma(p+1,L)+h\Gamma(p+1)\zeta(p)+E_p(h),
+\]
+其中
+\[
+ E_p(h)=
+ \begin{cases}
+ O_p(h^p),&1<p<2,\\
+ O_p(h^2(1+L^{p-1})),&p\ge2.
+ \end{cases}
+\]
+\begin{proof}
+写 $f(x)=-\log x+r(x)$，$r$ 在闭区间上光滑且 $r(0)=r(1)$。
+越过周期端点的一段令 $x=1-h+ht$，差为 $L-\log t+O(h)$，
+误差对 $0<t<1$ 一致。对实数 $a,b$ 用
+\[
+ \big||a+b|^p-|a|^p\big|
+ \le C_p(|a|^{p-1}|b|+|b|^p)
+\]
+（由中值定理及幂函数基本不等式），得到该段积分为
+$h\int_0^1(L-\log t)^p\,dt+O_p(h^2(1+L^{p-1}))$。
+令 $v=L-\log t$，因 $he^L=1$，主项即 $\Gamma(p+1,L)$。
+
+未越过端点时差为 $-\log(1+h/x)+O(h)$。
+记 $q=p-1$，代入同一不等式，误差由
+$C_p[h\int_0^{1-h}\log^q(1+h/x)\,dx+h^p]$ 控制。
+当 $0<q<1$ 时用 $\log(1+h/x)\le h/x$，积分为 $O_q(h^q)$；
+当 $q=1$ 时积分为 $O(h(1+L))$；当 $q>1$ 时令 $x=hu$，
+由 I829 得积分为 $O_q(h)$。故该段的误差分别为
+$O_p(h^p)$、$O(h^2(1+L))$、$O_p(h^2)$。
+主项换元 $x=hu$ 后，延长上限到无穷的误差为
+$O_p(h\int_{(1-h)/h}^\infty u^{-p}\,du)=O_p(h^p)$。
+由 I829 计算主项 $hK_p$。合并两段即得结论；
+在 $1<p<2$ 时，$h^2(1+L^{p-1})=O_p(h^p)$。
+
+若 $p=k\ge2$ 为整数，不完全 Gamma 的递推给出
+\[
+ D_k(h)=hk!\left(\sum_{j=0}^k\frac{L^j}{j!}+\zeta(k)\right)
+ +O_k(h^2(1+L^{k-1})).
+\]
+其中 $k=2$ 恢复 I828，故不能把各整数阶特例重复算作独立母式。
+\end{proof}
+\Source{新增：I828、I829；端点分段、实幂误差界与不完全 Gamma 积分}
+
+\IntEntry{I832}{圆周分数阶 Sobolev 积分的锐临界指数}
+对 $1\le p<\infty$、$0<s<1$，设圆周距离为
+$d(x,y)=\min(|x-y|,1-|x-y|)$。则
+\[
+ \int_0^1\int_0^1
+ \frac{|f(x)-f(y)|^p}{d(x,y)^{1+sp}}\,dx\,dy<\infty
+ \quad\Longleftrightarrow\quad sp<1.
+\]
+\begin{proof}
+函数 $f$ 的对数端点保证其属于所有有限阶 $L^p$。
+由非负积分换元和周期性，双重积分等于
+$2\int_0^{1/2}D_p(h)h^{-1-sp}\,dh$，允许两边同时为无穷。
+对 $p=1$ 用 I830；对 $p>1$，由 I831 及
+\[
+ \frac{\Gamma(p+1,L)}{e^{-L}L^p}
+ =\int_0^\infty (1+t/L)^p e^{-t}\,dt\longrightarrow1
+\]
+（当 $L\ge1$ 时用 $(1+t)^pe^{-t}$ 控制），得到
+$D_p(h)\sim hL^p$；$p=1$ 时为 $2hL$。
+离开零点，$D_p(h)\le 2^p\|f\|_p^p$。
+因此收敛性等价于
+$\int_0^\epsilon h^{-sp}(\log(1/h))^p\,dh<\infty$。
+令 $h=e^{-t}$，得到指数权 $e^{-(1-sp)t}t^p$。
+当且仅当 $sp<1$ 时可积；临界 $sp=1$ 仍发散。
+这给出圆周上 $W^{s,p}$ 的精确阈值，而非仅给出充分条件。
+\end{proof}
+\Source{新增：I830、I831；周期差商与非负二重积分}
 \end{document}
