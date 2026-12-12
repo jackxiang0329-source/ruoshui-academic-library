@@ -7,7 +7,6 @@ def eq(label,lhs,rhs):
     checks.append(label)
 eq('TK001',S.limit((S.sqrt(1+x+x*x)-1-x/2)/x**2,x,0),S.Rational(3,8))
 eq('TK004 对数极限',S.limit((t-S.log(1+t))/t**2,t,0),S.Rational(1,2))
-eq('TK023',S.diff((1+x*x)**S.log(1+x),x).subs(x,1),S.Rational(3,2)*2**S.log(2)*S.log(2))
 eq('TK040',(u-2+2/u).subs(u,S.sqrt(2)),2*S.sqrt(2)-2)
 eq('TK057 换元原函数',S.diff(t-S.log((1+t)/(1-t))/2,t),-t*t/(1-t*t))
 eq('TK073',((a*a+(2-a)**2)/4).subs(a,S.Rational(1,2)),S.Rational(5,8))

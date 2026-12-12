@@ -44,7 +44,6 @@ a=S.symbols('a',positive=True); z=S.symbols('z',real=True); U=S.exp(x*x)*(1/a-S.
 eq('XZ094-linear',S.diff(U,x)-2*x*U,-1);eq('XZ094-ic',U.subs(x,0).doit(),1/a)
 eq('PD010-remainder',S.simplify(n*n*(1/n+n**(-R(3,2))-1/n)),S.sqrt(n))
 eq('PD063-shift',(x+2*S.pi-S.sin(x+2*S.pi))-(x-S.sin(x)),2*S.pi)
-eq('PD098-resonance',S.integrate(S.cos(x)**2,(x,0,2*S.pi)),S.pi)
 s=S.symbols('s',positive=True)
 h=S.symbols('h',positive=True); f=x-(1-S.cos(2*S.pi*x/h))/(1-S.cos(2*S.pi/h))
 eq('ZM019-step',f.subs(x,x+h)-f,h)

@@ -26,7 +26,6 @@ eq("XZ010", S.limit((S.sqrt(1+x)-S.sqrt(1-x)-x)/x**3,x,0), S.Rational(1,8))
 eq("XZ022", S.diff(S.log(x)**x,x), S.log(x)**x*(S.log(S.log(x))+1/S.log(x)))
 eq("XZ064", S.diff((S.asin(x)-x*S.sqrt(1-x*x))/2,x), x*x/S.sqrt(1-x*x))
 eq("XZ067", S.diff(S.atan(S.log(x)),x), 1/(x*(1+S.log(x)**2)))
-eq("XZ082", S.integrate(1/x**2,(x,1,2)), S.Rational(1,2))
 eq("JS005+", S.limit((S.sqrt(1+4*x)-1-2*x)/x**2,x,0), -2)
 eq("JS005-", S.limit((S.sqrt(1-4*x)-1+2*x)/x**2,x,0), -2)
 y = x+1
@@ -63,23 +62,18 @@ z = 2/x**2
 # 第五轮：选择题专项复核（XZ061 已在上文检查）。
 n = S.symbols("n", positive=True)
 eq("XZ001", S.limit((S.log(1+2*x)-2*x)/x**2,x,0), -2)
-eq("XZ003", S.limit(n*(S.sqrt(n*n+2*n)-n-1),n,S.oo), -S.Rational(1,2))
 eq("XZ013-left", S.limit((S.Abs(x)-S.sin(x))/x,x,0,dir="-"), -2)
 eq("XZ013-right", S.limit((S.Abs(x)-S.sin(x))/x,x,0,dir="+"), 0)
 eq("XZ037", (x**3-3*x).subs(x,-1), (x**3-3*x).subs(x,2))
 eq("XZ041-boundary", (x**2+2*x+1).subs(x,-1), 0)
 eq("XZ047", S.limit(S.log(1+x)/x,x,0,dir="+"), 1)
 eq("XZ065", S.diff(S.log(1+S.exp(x))+1/(1+S.exp(x)),x), S.exp(2*x)/(1+S.exp(x))**2)
-eq("XZ084", 4*S.pi*S.integrate(1-x*x,(x,-1,1)), 16*S.pi/3)
 eq("XZ086", S.integrate(2*x-3,(x,0,3)), 0)
 y = (1-x)*S.exp(x)
 eq("XZ093-ode", S.diff(y,x,2)-2*S.diff(y,x)+y, 0)
 eq("XZ093-ic1", y.subs(x,0), 1)
 eq("XZ093-ic2", S.diff(y,x).subs(x,0), 0)
 y = (x**3-1)/3
-eq("XZ096-ode", S.diff(y,x,2), 2*x)
-eq("XZ096-ic1", y.subs(x,1), 0)
-eq("XZ096-ic2", S.diff(y,x).subs(x,1), 1)
 
 # 第六轮：判断题反例及关键计算专项复核
 t = S.symbols("t", nonnegative=True)

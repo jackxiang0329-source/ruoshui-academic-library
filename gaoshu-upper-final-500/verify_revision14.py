@@ -32,7 +32,6 @@ eq('PD050-derivative',S.diff(S.sin(t)/t,t,2),-S.sin(t)/t-2*S.cos(t)/t**2+2*S.sin
 eq('PD062-example',((x+1)**2/2+S.sin(2*S.pi*(x+1)))-(x*x/2+S.sin(2*S.pi*x)),x+R(1,2))
 p=S.symbols('p',positive=True);eq('PD078-antiderivative',S.diff(S.log(t)**(1-p)/(1-p),t),1/(t*S.log(t)**p))
 eq('PD089-factor',S.expand(x*x-(2-x)**2),2*(x-(2-x)))
-eq('PD097-counterexample',S.diff(x+a,x),1)
 eq('ZM036-sharp',S.integrate(x,(x,0,R(1,2)))+S.integrate(1-x,(x,R(1,2),1)),R(1,4))
 eq('ZM070-example',S.integrate(x*x,(x,0,1))-S.integrate(x,(x,0,1))**2,R(1,12))
 eq('ZM085-weight',S.integrate((R(1,2)-x)**2,(x,0,1)),R(1,12))

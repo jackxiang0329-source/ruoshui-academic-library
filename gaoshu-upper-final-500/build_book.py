@@ -47,7 +47,7 @@ def main():
     run([sys.executable, "assemble.py", "--check"])
     run([sys.executable, "verify_topics.py", "--check"])
     if args.math:
-        for script in ("verify_math.py", "verify_calculation.py", "verify_proof.py", "verify_revision12.py", "verify_revision13.py", "verify_revision14.py", "verify_revision15.py", "verify_revision16.py", "verify_revision17.py", "verify_revision18.py", "verify_revision19.py", "verify_revision20.py", "verify_revision21.py", "verify_revision22.py", "verify_revision23.py", "verify_revision24.py"):
+        for script in ("verify_math.py", "verify_calculation.py", "verify_proof.py", "verify_revision12.py", "verify_revision13.py", "verify_revision14.py", "verify_revision15.py", "verify_revision16.py", "verify_revision17.py", "verify_revision18.py", "verify_revision19.py", "verify_revision20.py", "verify_revision21.py", "verify_revision22.py", "verify_revision23.py", "verify_revision24.py", "verify_revision25.py"):
             run([sys.executable, script])
     source = "compat.tex" if args.compat else "main.tex"
     cmd = ["xelatex", "-interaction=nonstopmode", "-halt-on-error",
@@ -66,13 +66,13 @@ def main():
     inputs = ["main.tex", "cover.tex", "assemble.py", "01-fill.tex", "02-choice.tex",
               "03-judgment.tex", "04-calculation.tex", "05-proof.tex",
               "generated/questions.tex", "generated/answers.tex", "generated/index.tex",
-              "verify_topics.py", "topic-register.tsv", "audit/topic-similarity-24.tsv"]
+              "verify_topics.py", "topic-register.tsv", "audit/topic-similarity-25.tsv"]
     if args.compat:
         inputs.append("compat.tex")
     elif (ROOT / "elegantbook.cls").is_file():
         inputs.append("elegantbook.cls")
     if args.math:
-        inputs += ["verify_math.py", "verify_calculation.py", "verify_proof.py", "verify_revision12.py", "verify_revision13.py", "verify_revision14.py", "verify_revision15.py", "verify_revision16.py", "verify_revision17.py", "verify_revision18.py", "verify_revision19.py", "verify_revision20.py", "verify_revision21.py", "verify_revision22.py", "verify_revision23.py", "verify_revision24.py"]
+        inputs += ["verify_math.py", "verify_calculation.py", "verify_proof.py", "verify_revision12.py", "verify_revision13.py", "verify_revision14.py", "verify_revision15.py", "verify_revision16.py", "verify_revision17.py", "verify_revision18.py", "verify_revision19.py", "verify_revision20.py", "verify_revision21.py", "verify_revision22.py", "verify_revision23.py", "verify_revision24.py", "verify_revision25.py"]
     passed = not any(issues.values())
     result = {
         "mode": mode,
