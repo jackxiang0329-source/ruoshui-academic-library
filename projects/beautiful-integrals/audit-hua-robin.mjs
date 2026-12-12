@@ -63,3 +63,31 @@ function audit(main,ledger){
 const main=readFileSync(new URL('main.tex',import.meta.url),'utf8');
 const ledger=JSON.parse(readFileSync(new URL('audit-ledger.json',import.meta.url),'utf8'));
 console.log(JSON.stringify(audit(main,ledger),null,2));
+
+function auditGaussianStrip(){
+ const phi=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+ function simp(f,a,b,n=2048){if(a===b)return 0;let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return (b-a)*v/(3*n)}
+ const Phi=x=>x>9?1:x< -9?0:.5+simp(phi,0,x,512);
+ let cases=0,maxerr=0;
+ function check(a,b){const e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error("Gaussian/strip audit "+a+" != "+b+" error "+e);cases++;maxerr=Math.max(maxerr,e)}
+ for(const r of [-.8,-.4,0,.4,.8]){const q=Math.sqrt(1-r*r);
+  for(const a of [-1,0,.6])for(const b of [-.5,0,.8]){
+   const p=t=>Math.exp(-(a*a-2*t*a*b+b*b)/(2*(1-t*t)))/(2*Math.PI*Math.sqrt(1-t*t));
+   check(simp(x=>phi(x)*Phi((b-r*x)/q),-9,a),Phi(a)*Phi(b)+simp(p,0,r));
+   check(simp(x=>x*phi(x)*Phi((r*x-b)/q),a,9),phi(a)*Phi((r*a-b)/q)+r*phi(b)*Phi((r*b-a)/q));
+  }
+  check(2*simp(x=>x*phi(x)*(2*q*phi(r*x/q)+r*x*(2*Phi(r*x/q)-1)),0,9),2/Math.PI*(q+r*Math.asin(r)));
+ }
+ for(const h of [.7,1,2])for(const frac of [.15,.4,.8])for(const xi of [0,.5,2,5]){
+  const theta=Math.PI*frac,P=x=>Math.sin(theta)/(2*h*(Math.cosh(Math.PI*x/h)-Math.cos(theta)));
+  check(2*simp(x=>P(x)*Math.cos(xi*x),0,24*h,16384),xi===0?1-frac:Math.sinh((1-frac)*h*xi)/Math.sinh(h*xi));
+ }
+ for(const a of [.35,1,2.5])for(const L of [.6,1.5,3]){
+  const b=1.7,c=2*a;
+  check(simp(r=>2*(L-r)*Math.exp(-(a+b)*r),0,L),2*L/(a+b)-2*(1-Math.exp(-(a+b)*L))/(a+b)**2);
+  check(simp(r=>6*r*(L-r)*Math.exp(-c*r),0,L),6*(c*L-2+(c*L+2)*Math.exp(-c*L))/c**3);
+  check(simp(x=>((2-Math.exp(-a*x)-Math.exp(-a*(L-x)))/a)**2,0,L),(4*L+2*L*Math.exp(-a*L))/a**2+(-7+8*Math.exp(-a*L)-Math.exp(-2*a*L))/a**3);
+ }
+ return {cases,maxerr};
+}
+console.log(JSON.stringify({gaussianStripAndExponentialAudit:auditGaussianStrip()},null,2));
