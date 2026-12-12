@@ -161,6 +161,10 @@
 - 当前难度初评25/141/193/141；难题334道（66.8%），压轴141道（28.2%），距250道硬指标尚差109道，未经学生实测校准。
 - 九套数学验证脚本实际通过507项（同步剔除被替换旧题的检查），141页兼容双次编译、七类日志检查、1500条PDF导航、100道选择题同页完整性均通过，索引480项。正式 ElegantBook 编译、其余解析深化和逐页视觉终审尚待完成。
 
+## 第十八轮：竞赛级标准及独立主考点
+
+实质重写50道（13/13/5/2/17），全部配套详细解析。难度标签19/123/202/156，难题71.6%。按新竞赛级标准初审18道，距至少250道尚差232道（可含旧题复评）；原压轴不自动认定为竞赛级。500个主考点名称唯一，规范化题干无完全重复，仍有7组相似候选。562项关键式检查、143页兼容双次编译、1500条PDF导航、100道选择题四项同页通过。正式 ElegantBook、数学语义复核、剩余解析深化与逐页终审尚待完成。[审校记录](audit/round-18.md) · [修订明细](revision18.tsv) · [主考点登记](topic-register.tsv)。
+
 ## 编译与最终验收
 
 依赖 Python 3、XeLaTeX、中文字体、ElegantBook 文档类及相应宏包（amsmath、amssymb、geometry、xcolor、enumitem、fancyhdr、booktabs、draftwatermark、needspace、hyperref）。数学抽检另需 SymPy 1.14.0；PDF 导航验收另需 PyMuPDF 1.26.7。
@@ -169,6 +173,7 @@
 
 ```sh
 python3 assemble.py --check
+python3 verify_topics.py --check
 python3 -m pip install 'sympy==1.14.0' 'PyMuPDF==1.26.7'
 python3 build_book.py --math
 python3 verify_pdf.py build/elegantbook/main.pdf
@@ -176,4 +181,4 @@ python3 verify_pdf.py build/elegantbook/main.pdf
 
 编辑原始分册后先执行 `python3 assemble.py` 同步派生正文。正式构建输出 `build/elegantbook/main.pdf`、`main.log`、`build-result.json`；构建脚本验证实际文档类并拒绝缺字、溢出、未定义引用等指定日志错误。缺少 ElegantBook 时可使用 `python3 build_book.py --compat` 做兼容诊断，产物位于 `build/compat/`，不可作为正式成书。
 
-当前状态：第十七轮完整兼容版141页，507项数学关键式检查及500题结构、1500条实际PDF导航通过。难题66.8%，压轴28.2%；距压轴至少50%的目标尚差109道。正式 ElegantBook 编译、剩余解析深化及逐页视觉终审仍待完成。历史数据以最新轮次为准。
+当前状态：第十八轮完整兼容版143页，562项关键式检查、500题结构与主考点名称、1500条实际PDF导航通过。原难题71.6%，原压轴31.2%；新竞赛级初审18道，至少尚差232道。正式编译、语义复核与视觉终审仍待完成。

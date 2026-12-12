@@ -12,7 +12,6 @@ def eq(key, actual, expected):
     if residual != 0:
         print(key, "差值：", residual)
 
-eq("TK019", S.limit((S.log(S.cos(x)) + x*x/2)/x**4, x, 0), -S.Rational(1,12))
 eq("TK049", 6*S.Rational(4,3)**2 - 3*S.Rational(4,3)**3, S.Rational(32,9))
 eq("TK079", S.integrate(x*x*S.exp(-a*x), (x,0,S.oo)), 2/a**3)
 r = (S.sqrt(5)-1)/2
@@ -26,7 +25,6 @@ eq("TK088", sum(S.integrate(f,(x,l,h)) for f,l,h in [
 eq("XZ010", S.limit((S.sqrt(1+x)-S.sqrt(1-x)-x)/x**3,x,0), S.Rational(1,8))
 eq("XZ022", S.diff(S.log(x)**x,x), S.log(x)**x*(S.log(S.log(x))+1/S.log(x)))
 eq("XZ060", S.diff(S.sin(x)**3/3-S.sin(x)**5/5,x), S.sin(x)**2*S.cos(x)**3)
-eq("XZ061", S.diff(S.exp(-x)*(S.sin(x)-S.cos(x))/2,x), S.exp(-x)*S.cos(x))
 eq("XZ064", S.diff((S.asin(x)-x*S.sqrt(1-x*x))/2,x), x*x/S.sqrt(1-x*x))
 eq("XZ067", S.diff(S.atan(S.log(x)),x), 1/(x*(1+S.log(x)**2)))
 eq("XZ081", 2*S.integrate(2-x*x-x,(x,0,1)), S.Rational(7,3))
@@ -91,7 +89,6 @@ eq("XZ013-right", S.limit((S.Abs(x)-S.sin(x))/x,x,0,dir="+"), 0)
 eq("XZ037", (x**3-3*x).subs(x,-1), (x**3-3*x).subs(x,2))
 eq("XZ041-boundary", (x**2+2*x+1).subs(x,-1), 0)
 eq("XZ047", S.limit(S.log(1+x)/x,x,0,dir="+"), 1)
-eq("XZ056", S.diff((S.log(1+x*x)+1/(1+x*x))/2,x), x**3/(1+x*x)**2)
 eq("XZ058", S.diff(S.atan((x-1)/3)/3,x), 1/((x-1)**2+9))
 eq("XZ065", S.diff(S.log(1+S.exp(x))+1/(1+S.exp(x)),x), S.exp(2*x)/(1+S.exp(x))**2)
 eq("XZ069", S.diff(S.sin(x*x)-S.sin(x),x,2).subs(x,0), 2)

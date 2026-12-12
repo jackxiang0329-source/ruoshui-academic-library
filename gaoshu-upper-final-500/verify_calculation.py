@@ -89,7 +89,6 @@ eq('JS064-critical',S.diff(a14-1+2*S.exp(-a14),a14).subs(a14,S.log(2)),0)
 eq('JS064-minimum',(a14-1+2*S.exp(-a14)).subs(a14,S.log(2)),S.log(2))
 eq('JS065',2*S.integrate(x*x/(1+x*x),(x,0,2)),4-2*S.atan(2))
 eq('JS066',S.integrate(x*S.log(1+x),(x,0,1)),S.Rational(1,4))
-eq('JS068',5*S.integrate(1/(1+5*t*t),(t,0,S.oo))-S.pi/2,(S.sqrt(5)-1)*S.pi/2)
 eq('JS069',S.pi*S.integrate(1/(3+2*t*t),(t,0,S.oo)),S.pi**2/(2*S.sqrt(6)))
 F=x*x+x**6/3-x-x**3/3
 eq('JS070-first',S.diff(F,x).subs(x,2),63)
@@ -191,7 +190,6 @@ eq('JS035-derivative',S.diff(f,x),3*(x*x-t*t))
 eq('JS035-maximum-comparison',f.subs(x,2)-f.subs(x,-t),2*(1-t)*(t+2)**2)
 eq('JS035-minimum-comparison',f.subs(x,-1)-f.subs(x,t),(2*t-1)*(t+1)**2)
 eq('JS035-endpoint-comparison',f.subs(x,2)-f.subs(x,-1),9*(1-t*t))
-eq('JS038',S.limit(S.log(t)/S.sqrt(t),t,S.oo),0)
 f=x**3-3*x+1
 for k,v in [(-2,-1),(-1,3),(0,1),(1,-1),(2,3)]:
     eq('JS040-value'+str(k),f.subs(x,k),v)
@@ -248,6 +246,22 @@ eq('JS067',S.integrate(t**3*S.exp(-2*t),(t,0,S.oo)),-(-S.Rational(3,8)))
 y=t*(1-S.sqrt(1+2*S.log(t)))
 eq('JS091-ode',S.diff(y,t),y/t+1/(y/t-1))
 eq('JS091-ic',y.subs(t,1),0)
+
+# 第十八轮：实际替换的两道计算题重新编码。
+s18=S.E-1;c18=S.log(s18);d18=1+s18*c18-s18
+H18=1+s18*x-S.exp(x)
+eq('JS038-stationary',S.diff(H18,x).subs(x,c18),0)
+eq('JS038-gap',H18.subs(x,c18),d18)
+L18=1+s18*x-d18/2
+eq('JS038-left',(S.exp(x)-L18).subs(x,0),d18/2)
+eq('JS038-right',(S.exp(x)-L18).subs(x,1),d18/2)
+eq('JS038-middle',(S.exp(x)-L18).subs(x,c18),-d18/2)
+r18=S.symbols('r18',real=True)
+eq('JS068-rationalize',((1+r18)**2*S.cos(x)**2+(1-r18)**2*S.sin(x)**2),1+2*r18*S.cos(2*x)+r18*r18)
+eq('JS068-derivative',S.diff(S.log(1+2*r18*S.cos(x)+r18*r18),r18),(1+(r18*r18-1)/(1+2*r18*S.cos(x)+r18*r18))/r18)
+a18,b18=S.symbols('a18 b18',positive=True)
+eq('JS068-tangent-integral',2*S.integrate(1/(a18*a18+b18*b18*t*t),(t,0,S.oo)),S.pi/(a18*b18))
+eq('JS068-diagonal',S.integrate(S.log(a18*a18),(x,0,S.pi/2)),S.pi*S.log(a18))
 
 covered={k.split('-')[0] for k in checks}
 print(f'计算题专项检查：{sum(checks.values())}/{len(checks)}；覆盖 {len(covered)} 个题号')

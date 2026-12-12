@@ -29,7 +29,7 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compat", action="store_true", help="显式使用 ctexbook；不作为正式 ElegantBook 版本")
-    parser.add_argument("--math", action="store_true", help="在编译前运行九份数学抽检脚本（需 SymPy）")
+    parser.add_argument("--math", action="store_true", help="在编译前运行十份数学抽检脚本（需 SymPy）")
     args = parser.parse_args()
     mode = "compat" if args.compat else "elegantbook"
     cls = "ctexbook.cls" if args.compat else "elegantbook.cls"
@@ -45,8 +45,9 @@ def main():
     if lookup.returncode or not lookup.stdout.strip():
         raise SystemExit("缺少文档类 " + cls + "；请安装所需文档类。正式构建不自动降级。")
     run([sys.executable, "assemble.py", "--check"])
+    run([sys.executable, "verify_topics.py", "--check"])
     if args.math:
-        for script in ("verify_math.py", "verify_calculation.py", "verify_proof.py", "verify_revision12.py", "verify_revision13.py", "verify_revision14.py", "verify_revision15.py", "verify_revision16.py", "verify_revision17.py"):
+        for script in ("verify_math.py", "verify_calculation.py", "verify_proof.py", "verify_revision12.py", "verify_revision13.py", "verify_revision14.py", "verify_revision15.py", "verify_revision16.py", "verify_revision17.py", "verify_revision18.py"):
             run([sys.executable, script])
     source = "compat.tex" if args.compat else "main.tex"
     cmd = ["xelatex", "-interaction=nonstopmode", "-halt-on-error",
@@ -64,13 +65,14 @@ def main():
         raise SystemExit("编译日志未确认预期文档类：" + cls)
     inputs = ["main.tex", "cover.tex", "assemble.py", "01-fill.tex", "02-choice.tex",
               "03-judgment.tex", "04-calculation.tex", "05-proof.tex",
-              "generated/questions.tex", "generated/answers.tex", "generated/index.tex"]
+              "generated/questions.tex", "generated/answers.tex", "generated/index.tex",
+              "verify_topics.py", "topic-register.tsv", "audit/topic-similarity-18.tsv"]
     if args.compat:
         inputs.append("compat.tex")
     elif (ROOT / "elegantbook.cls").is_file():
         inputs.append("elegantbook.cls")
     if args.math:
-        inputs += ["verify_math.py", "verify_calculation.py", "verify_proof.py", "verify_revision12.py", "verify_revision13.py", "verify_revision14.py", "verify_revision15.py", "verify_revision16.py", "verify_revision17.py"]
+        inputs += ["verify_math.py", "verify_calculation.py", "verify_proof.py", "verify_revision12.py", "verify_revision13.py", "verify_revision14.py", "verify_revision15.py", "verify_revision16.py", "verify_revision17.py", "verify_revision18.py"]
     passed = not any(issues.values())
     result = {
         "mode": mode,
