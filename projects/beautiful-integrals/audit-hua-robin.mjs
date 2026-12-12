@@ -1288,3 +1288,56 @@ function auditWeightedExtension(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({weightedExtensionAudit:auditWeightedExtension()},null,2));
+
+function auditGaussianInformation(){
+ let cases=0,maxerr=0;const groups={};
+ function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f,a,b,step=.2){let n=Math.ceil((b-a)/step),h=(b-a)/n/2,sum=0;for(let j=0;j<n;j++){let c=a+(2*j+1)*h;for(let i=0;i<4;i++)sum+=h*W[i]*(f(c-h*X[i])+f(c+h*X[i]))}return sum}
+ function post(xs,ps,t,y){
+  let log=xs.map((x,j)=>Math.log(ps[j])-(y-x)**2/(2*t)),hi=Math.max(...log),ws=log.map(z=>Math.exp(z-hi)),sum=ws.reduce((a,b)=>a+b,0);ws=ws.map(z=>z/sum);
+  let m=0,c=0,A=0,B=0,Q=0,P2=0;
+  for(let j=0;j<xs.length;j++){let x=xs[j],v=ws[j],u=(y-x)/t,dt=(u*u-1/t)/2;m+=v*x;A-=v*u;B+=v*(u*u-1/t);Q+=v*x*dt;P2+=v*dt}
+  for(let j=0;j<xs.length;j++)c+=ws[j]*(xs[j]-m)**2;
+  return {m,c,A,B,Q,P2,lp:hi+Math.log(sum)-.5*Math.log(2*Math.PI*t)}
+ }
+ const priors=[{xs:[-1,1],ps:[.5,.5]},{xs:[-1,1],ps:[.2,.8]},{xs:[-1,0,1.3],ps:[.2,.3,.5]}];
+ function avg(xs,ps,t,f){let z=0;for(let i=0;i<xs.length;i++){z+=ps[i]*quad(u=>Math.exp(-u*u/2)/Math.sqrt(2*Math.PI)*f(post(xs,ps,t,xs[i]+Math.sqrt(t)*u),u),-10,10)}return z}
+ for(const {xs,ps} of priors)for(const t of [.3,.7,1,2,4]){
+  for(const y of [-2,-.3,0,.5,2]){
+   let a=post(xs,ps,t,y);ck("I658 Hessian quotient",a.B-a.A*a.A,a.c/(t*t)-1/t)
+  }
+  let M=avg(xs,ps,t,a=>a.c),J=avg(xs,ps,t,a=>a.A*a.A);
+  let derM=avg(xs,ps,t,a=>a.m*a.m*a.P2-2*a.m*a.Q),C2=avg(xs,ps,t,a=>a.c*a.c)/(t*t);
+  ck("I659 differentiated conditional mean energy",derM,C2);
+  ck("I660 entropy derivative identity",avg(xs,ps,t,a=>-a.P2*(1+a.lp)),J/2);
+  ck("I660 MMSE Fisher identity",M,t-t*t*J);
+  let H2=avg(xs,ps,t,a=>(a.B-a.A*a.A)**2);
+  ck("I662 information dissipation", -1/(t*t)+2*M/(t*t*t)-C2/(t*t),-H2);
+  ck("I662 entropy power concavity",Math.max(0,J*J-H2),0)
+ }
+ // Binary finite alphabet: integrate the MMSE in SNR, using standard normal quadrature.
+ // At SNR zero, use the prior variance. At high SNR the nearest-point error bounds the tail.
+ function mmse(xs,ps,g){
+  if(g===0){let m=xs.reduce((s,x,i)=>s+ps[i]*x,0);return xs.reduce((s,x,i)=>s+ps[i]*(x-m)**2,0)}
+  // Direct scaled channel avoids large-noise numerical cancellation.
+  return avg(xs,ps,1,(a,u)=>0)+xs.reduce((sum,x,i)=>sum+ps[i]*quad(u=>{
+    let y=Math.sqrt(g)*x+u,logs=xs.map((v,j)=>Math.log(ps[j])-(y-Math.sqrt(g)*v)**2/2),mx=Math.max(...logs),w=logs.map(v=>Math.exp(v-mx)),z=w.reduce((a,b)=>a+b,0),m=xs.reduce((a,v,j)=>a+v*w[j]/z,0);
+    return Math.exp(-u*u/2)/Math.sqrt(2*Math.PI)*xs.reduce((a,v,j)=>a+w[j]/z*(v-m)**2,0)
+  },-10,10),0)
+ }
+ for(const {xs,ps} of priors.slice(0,2)){
+  for(const g of [.25,1,3,8]){
+   let I=0;
+   for(let i=0;i<xs.length;i++)I+=ps[i]*quad(u=>{
+    let y=Math.sqrt(g)*xs[i]+u,ls=xs.map((v,j)=>Math.log(ps[j])-(y-Math.sqrt(g)*v)**2/2),mx=Math.max(...ls);
+    return Math.exp(-u*u/2)/Math.sqrt(2*Math.PI)*(-u*u/2-mx-Math.log(ls.reduce((s,v)=>s+Math.exp(v-mx),0)))
+   },-10,10);
+   ck("I660 integrated SNR mutual information",quad(v=>mmse(xs,ps,v),0,g,.25)/2,I)
+  }
+  let H=-ps.reduce((s,v)=>s+v*Math.log(v),0);
+  ck("I661 binary entropy MMSE integral",quad(v=>mmse(xs,ps,v),0,80,.25)/2,H)
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({gaussianInformationAudit:auditGaussianInformation()},null,2));

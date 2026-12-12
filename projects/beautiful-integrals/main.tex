@@ -7901,4 +7901,81 @@ $\int_0^\infty r^{1-2s}e^{-r^2(1/v+1/w)/4}dr
 最后一步用总和 $v+w$ 与比例 $v/(v+w)$ 的换元，得到 $\Gamma(s+1)$。由 I655 的一维总能量减去第一式即得第二式。空间能量比例再由 Plancherel 与缩放推出；若 $f=0$，两能量均为零，比例按两项恒等式而非除以零理解。此处为 I655 总能量的细分，不重复计作独立母式。
 \end{proof}
 \Source{新增：I653、I655；双 Gamma 混合及总和与比例换元}
+\chapter{Gaussian 信道的后验矩、互信息与熵功率积分}
+设 $X$ 为取值于 $\mathbb R^d$ 的有界随机向量，$Z$ 为与其独立的标准 Gaussian 向量，$Y_t=X+\sqrt t Z$（$t>0$），密度为 $p_t$。记 $m_t(y)=\mathbb E[X\mid Y_t=y]$，$C_t(y)=\mathbb E[(X-m_t(y))(X-m_t(y))^T\mid Y_t=y]$，条件分布一律由正的 Gaussian 卷积密度给出。记 $M(t)=\mathbb E|X-m_t(Y_t)|^2$，$J(t)=\int p_t|\nabla\log p_t|^2$。以下对数均为自然对数。
+\IntEntry{I658}{Gaussian 后验协方差的对数密度 Hessian 积分}
+对任意 $t>0$ 及 $y\in\mathbb R^d$，
+\[
+ \nabla m_t(y)=t^{-1}C_t(y),\qquad
+ \nabla^2\log p_t(y)=t^{-2}C_t(y)-t^{-1}I_d .
+\]
+特别地，$\int p_t\operatorname{tr} C_t=M(t)$。
+\begin{proof}
+设 $\mu$ 是 $X$ 的分布，$g_t$ 为方差 $tI_d$ 的 Gaussian 密度。后验分布为 $g_t(y-x)\mu(dx)/p_t(y)$，分母处处正。由于 $X$ 有界，可在局部参数紧集上微分分子及分母。其第 $j$ 个空间导数等于原后验测度乘 $(x_j-m_{t,j}(y))/t$。将之对 $x_i$ 积分得到 Jacobian 的 $(i,j)$ 元素为 $C_{t,ij}/t$。又 $\nabla\log p_t=(m_t-y)/t$（I547），继续微分即得 Hessian。最后按条件期望积分，得到协方差迹的恒等式。该结果允许任意有界先验（包括离散或奇异测度），不要求先验自身有密度。
+\end{proof}
+\Source{新增：I547；Gaussian 后验积分的商法则}
+\IntEntry{I659}{Gaussian 加噪误差的协方差平方微分积分}
+在本章条件下，
+\[
+ M'(t)=\frac1{t^2}\int_{\mathbb R^d}
+ p_t(y)\operatorname{tr}(C_t(y)^2)dy\ge0 .
+\]
+\begin{proof}
+记 $q_t(y)=\int xg_t(y-x)\mu(dx)$，则 $q_t=p_tm_t$，且 $p_t,q_t$ 分别满足热方程 $\partial_t p_t=\Delta p_t/2$、$\partial_t q_t=\Delta q_t/2$（向量逐分量）。由条件期望正交性，$M(t)=\mathbb E|X|^2-\int |q_t|^2/p_t$。对后一积分微分，得
+\[
+ \frac{d}{dt}\int p_t|m_t|^2
+ =\int m_t\cdot\Delta q_t-\frac12\int |m_t|^2\Delta p_t
+ =-\int p_t\|\nabla m_t\|_{\rm HS}^2 .
+\]
+第二步用分部积分及 $\nabla q_t=m_t\otimes\nabla p_t+p_t\nabla m_t$，含 $\nabla p_t$ 的交叉项相消。合法性如下：在 $t$ 的正紧区间上，$p_t,q_t$ 及各阶所需导数具有 Gaussian 衰减乘多项式的统一上界，$m_t$ 有界，$\nabla m_t$ 由 I658 有界；参数微分的商式恰为有界 $m_t$ 乘 $\partial_tq_t,\partial_tp_t$，因而可积控制且边界项消失。代入 I658 即得结论。本条不是对 $M$ 的单调性仅作定性断言，而给出精确导数。
+\end{proof}
+\Source{新增：I547、I658；热方程与条件均值能量微分}
+\IntEntry{I660}{Gaussian 信噪比的互信息与最小均方误差积分}
+对 $\gamma\ge0$，令 $W_\gamma=\sqrt\gamma X+Z$，定义
+$\mathcal I(\gamma)=\mathbb E\log[g_1(W_\gamma-\sqrt\gamma X)/p_{W_\gamma}(W_\gamma)]$，
+$\mathcal M(\gamma)=\mathbb E|X-\mathbb E[X\mid W_\gamma]|^2$。则
+\[
+ \mathcal I(\gamma)=\frac12\int_0^\gamma\mathcal M(v)dv .
+\]
+\begin{proof}
+对 $\gamma>0$，$W_\gamma$ 与 $Y_{1/\gamma}$ 仅相差确定性正比例缩放，故 $\mathcal M(\gamma)=M(1/\gamma)$。熵的缩放公式给
+$\mathcal I(\gamma)=h(p_{1/\gamma})-\frac d2\log(2\pi e/\gamma)$。
+由 I545、I547 及链式法则，
+$\mathcal I'(\gamma)=d/(2\gamma)-J(1/\gamma)/(2\gamma^2)=\mathcal M(\gamma)/2$。
+为处理零端，记 $\phi=g_1$、$p=p_{W_\gamma}$，拆分对数得
+$\mathcal I(\gamma)+\int p\log(p/\phi)=\gamma\mathbb E|X|^2/2$。
+相对熵非负性（由 $z\log z-z+1\ge0$）同时给 $\mathcal I(\gamma)\ge0$ 及上述第二项非负，因此 $\mathcal I(\gamma)\to0$ 当 $\gamma\downarrow0$。均方误差被 $\mathbb E|X|^2$ 控制，故从正下限积分并令下限趋零即得。该证明适用于有界连续或离散先验，互信息以自然单位计量。
+\end{proof}
+\Source{新增：I545、I547；熵缩放与互信息积分恒等式}
+\IntEntry{I661}{有限字母先验的 Shannon 熵积分}
+若 $X$ 仅取互异有限个向量 $x_1,\ldots,x_k$，概率 $\pi_j>0$ 且和为1，则
+\[
+ -\sum_{j=1}^k\pi_j\log\pi_j
+ =\frac12\int_0^\infty\mathcal M(\gamma)d\gamma .
+\]
+\begin{proof}
+由有限条件概率的 Bayes 公式，
+$\mathcal I(\gamma)=H(X)-H(X\mid W_\gamma)$，其中 $H(X)=-\sum_j\pi_j\log\pi_j$。$k=1$ 时两端为零。若 $k\ge2$，令 $\delta=\min_{i\ne j}|x_i-x_j|>0$。以离 $W_\gamma$ 最近的 $\sqrt\gamma x_j$ 判别原符号（平局任意处理）；当 $|Z|<\sqrt\gamma\delta/2$ 时判别必正确，因此错误概率 $e_\gamma\to0$。令 $E$ 为判别错误的指示变量。因为 $E$ 由 $X,W_\gamma$ 决定，条件熵的链式分解给
+$H(X\mid W_\gamma)=H(E\mid W_\gamma)+H(X\mid E,W_\gamma)
+\le h_2(e_\gamma)+e_\gamma\log(k-1)$，
+其中 $h_2(e)=-e\log e-(1-e)\log(1-e)$，端点按连续值定义。第一项由凹性界定，第二项因判别正确时符号唯一、错误时最多 $k-1$ 种而成立。故条件熵趋零。令 I660 中 $\gamma\to\infty$，由非负性得所列有限积分。此处是有限字母条件下的 I660 极限推论，不将其直接用于连续先验的微分熵。
+\end{proof}
+\Source{新增：I660；有限条件熵链式分解与 Gaussian 最近点判别}
+\IntEntry{I662}{Gaussian 热流熵功率的凹性积分}
+定义 $\mathcal N(t)=(2\pi e)^{-1}\exp(2h(p_t)/d)$。则
+\[
+\begin{aligned}
+ J'(t)&=-\int p_t(y)\|\nabla^2\log p_t(y)\|_{\rm HS}^2dy,\\
+ \mathcal N''(t)&=\frac{\mathcal N(t)}d
+ \left[\frac{J(t)^2}d-\int p_t\|\nabla^2\log p_t\|_{\rm HS}^2\right]\le0 .
+\end{aligned}
+\]
+\begin{proof}
+由 I547，$J(t)=d/t-M(t)/t^2$。求导并代入 I659 得
+$J'(t)=-d/t^2+2M(t)/t^3-t^{-4}\mathbb E\operatorname{tr}(C_t(Y_t)^2)$，
+与 I658 的 Hessian 平方展开完全相符。I545 给 $\mathcal N'=\mathcal N J/d$，再微分即得第二式等号。由矩阵 Cauchy--Schwarz，
+$\|\nabla^2\log p_t\|_{\rm HS}^2\ge(\Delta\log p_t)^2/d$。
+又 $\int p_t\Delta\log p_t=-J(t)$（分部积分；Gaussian 衰减及 I658 有界 Hessian、至多线性的评分保证边界消失）。再用概率测度下的 Jensen 不等式，得所需非正性。若先验为确定常向量，$p_t$ 是各向同性 Gaussian，$\mathcal N(t)=t$ 且等号成立。本条在有界先验加 Gaussian 噪声的范围证明熵功率凹性，不声称已经证明任意初始密度的一般版本。
+\end{proof}
+\Source{新增：I545、I547、I658、I659；Hessian 平方积分与迹不等式}
 \end{document}
