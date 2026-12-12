@@ -858,3 +858,49 @@ function auditOrthogonalEnsemble(){
  return {cases,exact:cases,groups};
 }
 console.log(JSON.stringify({orthogonalEnsembleAudit:auditOrthogonalEnsemble()},null,2));
+
+function auditRadauArithmetic(){
+ const gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a;
+ function Q(a,b=1n){a=BigInt(a);b=BigInt(b);if(!b)throw Error("zero denominator");if(b<0n){a=-a;b=-b}let g=gcd(a,b);return [a/g,b/g]}
+ const plus=(a,b)=>Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),neg=a=>[-a[0],a[1]],minus=(a,b)=>plus(a,neg(b)),mul=(a,b)=>Q(a[0]*b[0],a[1]*b[1]),div=(a,b)=>Q(a[0]*b[1],a[1]*b[0]),sum=a=>a.reduce(plus,Q(0));
+ const val=(p,x)=>p.reduceRight((v,a)=>plus(mul(v,Q(x)),a),Q(0));
+ function pmul(a,b){let c=Array.from({length:a.length+b.length-1},()=>Q(0));for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)c[i+j]=plus(c[i+j],mul(a[i],b[j]));return c}
+ function mono(k){return Array.from({length:k+1},(_,i)=>Q(i===k?1:0))}
+ function rem(a,b){let c=a.slice();for(let k=c.length-1;k>=b.length-1;k--){let t=div(c[k],b.at(-1));for(let j=0;j<b.length;j++)c[k-b.length+1+j]=minus(c[k-b.length+1+j],mul(t,b[j]))}return c.slice(0,b.length-1)}
+ let cases=0;const groups={};function eq(g,a,b){if(a[0]!==b[0]||a[1]!==b[1])throw Error(g+" "+a+" != "+b);cases++;groups[g]=(groups[g]||0)+1}
+ function gram(xs,ws,N){let ps=[],hs=[];const ip=(a,b)=>sum(xs.map((x,i)=>mul(Q(ws[i]),mul(val(a,x),val(b,x)))));for(let j=0;j<=N;j++){let p=mono(j);for(let k=0;k<j;k++){let t=div(ip(p,ps[k]),hs[k]);for(let i=0;i<ps[k].length;i++)p[i]=minus(p[i],mul(t,ps[k][i]))}ps.push(p);hs.push(ip(p,p))}return {ps,hs}}
+ for(const [xs,ws] of [[[-3,-2,-1,0,1,2,3,4],[1,1,1,1,1,1,1,1]],[[-4,-3,-1,0,2,3,5,6],[2,1,3,2,4,1,2,3]]]){
+  const a=xs[0],b=xs.at(-1),I=p=>sum(xs.map((x,i)=>mul(Q(ws[i]),val(p,x))));
+  const {ps}=gram(xs,ws,5);
+  for(let n=1;n<=5;n++)for(const z of [b+1,b+2,b+5]){
+   let p=ps[n],pz=val(p,z),pz2=mul(pz,pz);
+   // The interpolation polynomial for 1/(z-t) modulo p is (p(z)-p(t))/(p(z)(z-t)).
+   let q=Array.from({length:n},()=>Q(0));for(let j=1;j<=n;j++)for(let k=0;k<j;k++)q[k]=plus(q[k],div(mul(p[j],Q(BigInt(z)**BigInt(j-1-k))),pz));
+   let lhs=minus(sum(xs.map((x,i)=>Q(ws[i],z-x))),I(q));
+   let rhs=div(sum(xs.map((x,i)=>mul(Q(ws[i],z-x),mul(val(p,x),val(p,x))))),pz2);
+   eq("I607 rational quadrature remainder",lhs,rhs);
+  }
+  for(let n=1;n<=5;n++){
+   let r=gram(xs,ws.map((w,i)=>w*(xs[i]-a)),n-1).ps[n-1],node=pmul([Q(-a),Q(1)],r);
+   for(let k=0;k<=2*n-2;k++)eq("I608 exact Radau moments",I(mono(k)),I(rem(mono(k),node)));
+   eq("I608 exact sharp remainder",minus(I(mono(2*n-1)),I(rem(mono(2*n-1),node))),I(pmul([Q(-a),Q(1)],pmul(r,r))));
+  }
+  for(let n=2;n<=5;n++){
+   let r=gram(xs,ws.map((w,i)=>w*(xs[i]-a)*(b-xs[i])),n-2).ps[n-2],ends=pmul([Q(-a),Q(1)],[Q(-b),Q(1)]),node=pmul(ends,r);
+   for(let k=0;k<=2*n-3;k++)eq("I609 exact Lobatto moments",I(mono(k)),I(rem(mono(k),node)));
+   eq("I609 exact sharp remainder",minus(I(mono(2*n-2)),I(rem(mono(2*n-2),node))),I(pmul(ends,pmul(r,r))));
+  }
+ }
+ // Finite prime-power exponent tables test the coprime decomposition coefficient by coefficient.
+ for(const p of [2n,3n,5n,7n])for(let i=0;i<=8;i++)for(let j=0;j<=8;j++)for(const k of [0,1,2])for(const l of [0,1,2]){
+  const g=p**BigInt(Math.min(i,j)),m=p**BigInt(i),n=p**BigInt(j),L=m*n/g;
+  eq("I610 exact prime-power coefficient",Q(g**BigInt(k)*L**BigInt(l)),Q(g**BigInt(k+l)*(m/g*n/g)**BigInt(l)));
+ }
+ // Independent coefficient expansion of (1-xy-xz-yz+2xyz)/((1-x)(1-y)(1-z)).
+ for(let i=0;i<=10;i++)for(let j=0;j<=10;j++)for(let k=0;k<=10;k++){
+  let v=1-Number(i>=1&&j>=1)-Number(i>=1&&k>=1)-Number(j>=1&&k>=1)+2*Number(i>=1&&j>=1&&k>=1);
+  eq("I611 exact local Euler coefficient",Q(v),Q([i,j,k].filter(x=>x>0).length<=1?1:0));
+ }
+ return {cases,exact:cases,groups};
+}
+console.log(JSON.stringify({radauArithmeticAudit:auditRadauArithmetic()},null,2));
