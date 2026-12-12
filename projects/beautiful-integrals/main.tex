@@ -6393,4 +6393,75 @@ $-\log|\cos\theta-\cos\phi|=\log2+L(\theta+\phi)+L(\theta-\phi)$，其中 $L(t)=
 事件 $W>t$ 要求全部 $m$ 个坐标大于 $t$。按 I556 的平移缩放，$0\le t\le1/m$ 时概率为 $(1-mt)^{m-1}$，其余 $t>1/m$ 时为0。尾积分作 $v=mt$ 代换，得 $p m^{-p}B(p,m)$。特别地，$\mathbb E W=1/m^2$。此处包括靠近0和1的两个端部间距；若只取内部间距，需重新确定容斥事件数。
 \end{proof}
 \Source{新增：I556 的全坐标截断与 I81}
+\chapter{Lagrange 反演与 Fuss--Catalan 矩积分}
+\IntEntry{I559}{Lagrange--Bürmann 反演的围道积分}
+设 $\phi$ 在零点邻域全纯，$\phi(0)\ne0$，$w=w(z)$ 为 $w=z\phi(w)$ 且 $w(0)=0$ 的局部全纯解。若 $F$ 在零点邻域全纯，$n\ge1$，则
+\[
+ [z^n]F(w(z))=\frac1{2\pi i n}
+ \oint_{|u|=\varepsilon}\frac{F'(u)\phi(u)^n}{u^n}du .
+\]
+其中圆周取逆时针定向，$\varepsilon>0$ 充分小。
+\begin{proof}
+映射 $z=u/\phi(u)$ 在零点的导数非零，由全纯逆函数定理存在局部逆 $w$。Cauchy 系数积分可选取该小圆在 $z$ 平面的像为围道，换元后得到
+\[
+ \frac1{2\pi i}\oint F(u)\frac{(u/\phi(u))'}{(u/\phi(u))^{n+1}}du .
+\]
+注意被积式等于 $-F(u)((\phi(u)/u)^n)'/n$。沿闭围道作分部积分（全微分的闭路积分为零），便得到结论。因此亦有 $[z^n]F(w(z))=[u^{n-1}]F'(u)\phi(u)^n/n$。这里仅用局部解析性，不要求反演在整个复平面单值。
+\end{proof}
+\Source{新增：Cauchy 系数积分、局部逆函数与闭路分部积分}
+\IntEntry{I560}{Fuss--Catalan 数的独立 Beta 乘积矩}
+设整数 $m\ge2$，记 $R_m=m^m/(m-1)^{m-1}$。令 $X_j$（$1\le j\le m-1$）相互独立，且服从 Beta 分布，其两个形状参数为 $a_j=j/m$ 与 $b_j-a_j$，其中 $b_j=(j+1)/(m-1)$。定义 $Y=R_m\prod_{j=1}^{m-1}X_j$。对每个非负整数 $n$，
+\[
+ \mathbb E Y^n=\frac1{(m-1)n+1}\binom{mn}{n}.
+\]
+\begin{proof}
+各形状参数严格为正，由 Beta 积分得
+$\mathbb E Y^n=R_m^n\prod_{j=1}^{m-1}(a_j)_n/(b_j)_n$，其中 $(a)_n=\Gamma(a+n)/\Gamma(a)$。对 $\Gamma(mn+1)$ 和 $\Gamma((m-1)n+2)$ 分别使用 Gauss 乘法公式（DLMF 5.5.6），以 $n=0$ 时的值归一化，并消去分子中的 $(1)_n$ 与 $n!$，得到
+$\Gamma(mn+1)/[\Gamma(n+1)\Gamma((m-1)n+2)]$，即所列式。也可直接比较两侧相邻整数矩之比验证该等式。取 I559 中 $\phi(u)=(1+u)^m,F(u)=u$，可知 $1+w(z)$ 的系数正是该数列，且满足 $1+w=1+z(1+w)^m$。$m=2$ 时恢复 Catalan 数，其概率表示与 I358 的半圆平方矩相容。此处构造了任意整数 $m$ 的正测度表示，不仅是生成函数系数计算。
+\end{proof}
+\Source{新增：I559、Beta 矩与 DLMF 5.5.6（Gauss 乘法公式）}
+\chapter{指数次序统计与极值分布积分}
+\IntEntry{I561}{指数样本有序间距的联合 Laplace 积分}
+设 $E_1,\ldots,E_n$ 独立服从速率 $\lambda>0$ 的指数分布，$E_{(0)}=0$，$E_{(j)}$ 为第 $j$ 个次序统计量。定义 $D_j=E_{(j)}-E_{(j-1)}$。若 $s_j\ge0$，则
+\[
+ \mathbb E\exp\left(-\sum_{j=1}^n s_jD_j\right)
+ =\prod_{j=1}^n\frac{(n-j+1)\lambda}{(n-j+1)\lambda+s_j}.
+\]
+\begin{proof}
+有序区域 $0<x_1<\cdots<x_n$ 上的联合密度为 $n!\lambda^n\exp(-\lambda\sum_jx_j)$。作三角线性变换 $d_j=x_j-x_{j-1}$，Jacobian 为1，且 $\sum_jx_j=\sum_j(n-j+1)d_j$。密度于是分解为各自归一化的指数密度乘积。逐坐标积分即可，且该分解证明各间距独立。这里的间距与 I556 的有总质量约束的均匀间距不同。
+\end{proof}
+\Source{新增：有序指数密度与三角坐标变换}
+\IntEntry{I562}{指数样本最大值的 Beta 变换}
+沿用 I561，令 $M_n=E_{(n)}$，则对实数 $s>-\lambda$，
+\[
+ \mathbb E e^{-sM_n}
+ =n\int_0^1 u^{s/\lambda}(1-u)^{n-1}du
+ =\frac{\Gamma(n+1)\Gamma(1+s/\lambda)}
+ {\Gamma(n+1+s/\lambda)}.
+\]
+\begin{proof}
+由独立性，$M_n$ 的分布函数在 $x\ge0$ 为 $(1-e^{-\lambda x})^n$。微分后以 $u=e^{-\lambda x}$ 换元即得 Beta 积分，其零端要求 $s>-\lambda$，这也为有限性的必要条件。取 $s\ge0$，I561 将所有参数设为 $s$ 亦给出同一 Gamma 比。由指数间距独立性，$\mathbb E M_n=H_n/\lambda$、$\operatorname{Var}(M_n)=\sum_{k=1}^n k^{-2}/\lambda^2$。本条是 I561 的和变量变换，与 I557 的有界间距极值不同。
+\end{proof}
+\Source{新增：I561；指数最大值分布与 Beta 积分}
+\IntEntry{I563}{Gumbel 极值分布的 Gamma 指数矩}
+设 $G$ 的分布函数为 $\exp(-e^{-x})$（$x\in\mathbb R$），则对实数 $t<1$，
+\[
+ \int_{\mathbb R}e^{tx}e^{-x-e^{-x}}dx=\Gamma(1-t).
+\]
+\begin{proof}
+分布函数微分即得密度。令 $u=e^{-x}$，积分化为 $\int_0^\infty u^{-t}e^{-u}du$，故由 Gamma 积分得到公式，且 $t<1$ 为精确收敛条件。I562 的最大值分布还表明 $\lambda M_n-\log n$ 依分布收敛至 $G$：对每个固定 $x$，当 $n$ 足够大时其分布函数为 $(1-e^{-x}/n)^n$，极限即为所给分布函数。这里直接计算极限分布的矩，不由弱收敛擅自推出矩收敛。
+\end{proof}
+\Source{新增：极值分布密度、指数换元及 Gamma 积分}
+\IntEntry{I564}{两个 Gumbel 变量之差的 Logistic 双侧积分}
+设 $G_1,G_2$ 为独立的 I563 型变量，$L=G_1-G_2$。则 $L$ 的分布函数为 $(1+e^{-x})^{-1}$，且对 $|t|<1$，
+\[
+ \int_{\mathbb R}\frac{e^{tx}e^{-x}}{(1+e^{-x})^2}dx
+ =\Gamma(1+t)\Gamma(1-t)=\frac{\pi t}{\sin(\pi t)}.
+\]
+在 $t=0$ 按连续性取值1。
+\begin{proof}
+由 I563 的换元，$A=e^{-G_1},B=e^{-G_2}$ 为独立的单位速率指数变量。于是 $L=\log(B/A)$，条件于 $A=a$，
+$\mathbb P(B\le e^x a)=1-\exp(-e^x a)$，再对 $a>0$ 积分得到 $1-(1+e^x)^{-1}$，即所列分布函数。微分得到密度。指数矩由独立性和 I563 等于 $\Gamma(1-t)\Gamma(1+t)$，Euler 反射及递推公式给出正弦比。也可令 $u=e^{-x}$，直接将左端化为 $B(1-t,1+t)$。两端尾部的指数阶分别要求 $t<1$ 和 $t>-1$，故参数区间精确。本条与 I563 的关系已由独立差分解释，不将两种计算视为两条独立母式。
+\end{proof}
+\Source{新增：I563、独立指数比与 Beta 反射公式}
 \end{document}
