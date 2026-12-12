@@ -1,20 +1,22 @@
-\begin{tikzpicture}[scale=.85,font=\small]
-\coordinate (O) at (0,0);
-\coordinate (A) at (4,0);
-\coordinate (B) at (0,3);
-\coordinate (C) at (-4,0);
-\coordinate (D) at (0,-3);
-\coordinate (T) at ({64/25},{27/25});
-\draw[edge] (O) ellipse [x radius=4,y radius=3];
-\fill[teal!8] (O) ellipse [x radius=3.2,y radius=1.8];
-\draw[key] (O) ellipse [x radius=3.2,y radius=1.8];
-\draw[aux] (C)--(A) (D)--(B);
-\draw[accent,line width=1pt] (A)--(B)--(C)--(D)--cycle;
-\draw[->,accent,line width=1pt] (3,0.75)--(2,1.5);
-\draw[->,accent,line width=1pt] (-1,2.25)--(-2,1.5);
-\draw[->,accent,line width=1pt] (-3,-.75)--(-2,-1.5);
-\draw[->,accent,line width=1pt] (1,-2.25)--(2,-1.5);
-\foreach \x/\y in {1/1,-1/1,-1/-1,1/-1}{\node[dot] at ({\x*64/25},{\y*27/25}) {};}
-\foreach \p/\pos in {A/right,B/above,C/left,D/below,O/below left,T/above right}
- \node[dot,label=\pos:$\p$] at (\p) {};
+\begin{tikzpicture}[scale=.77,font=\small]
+\foreach \shift/\kind in {0/0,9.1/1}{
+\begin{scope}[xshift=\shift cm]
+\draw[edge] (0,0) ellipse (4 and 3);
+\fill[teal!8] (0,0) ellipse (3.2 and 1.8);
+\draw[key] (0,0) ellipse (3.2 and 1.8);
+\ifnum\kind=0
+ \coordinate (A) at (4,0); \coordinate (B) at (0,3); \coordinate (C) at (-4,0); \coordinate (D) at (0,-3);
+ \foreach \x/\y in {1/1,-1/1,-1/-1,1/-1}{\fill[accent] ({\x*64/25},{\y*27/25}) circle (1.1pt);}
+ \node[above right,inner sep=1pt] at ({64/25},{27/25}) {$T$};
+ \node at (0,-3.7) {轴端点四周期};
+\else
+ \coordinate (A) at (3.2,1.8); \coordinate (B) at (-3.2,1.8); \coordinate (C) at (-3.2,-1.8); \coordinate (D) at (3.2,-1.8);
+ \foreach \p in {(3.2,0),(0,1.8),(-3.2,0),(0,-1.8)}{\fill[accent] \p circle (1.1pt);}
+ \draw[aux] (A)--($(A)+(1,1)$);
+ \node at (0,-3.7) {非轴端点四周期};
+\fi
+\draw[accent,line width=.85pt] (A)--(B)--(C)--(D)--cycle;
+\foreach \p/\q in {A/B,B/C,C/D,D/A}{\draw[accent,->,line width=.85pt] ($(\p)!.35!(\q)$)--($(\p)!.61!(\q)$);}
+\foreach \p in {A,B,C,D}{\fill[ink] (\p) circle (1pt);}
+\end{scope}}
 \end{tikzpicture}
