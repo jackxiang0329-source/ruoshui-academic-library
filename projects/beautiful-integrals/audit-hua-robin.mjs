@@ -612,3 +612,55 @@ function auditDedekindPolynomial(){
  return {cases,exact,maxerr,groups};
 }
 console.log(JSON.stringify({dedekindPolynomialAudit:auditDedekindPolynomial()},null,2));
+
+function auditExitGammaDivided(){
+ let cases=0,exact=0,maxerr=0;const groups={};
+ function check(g,a,b,tol=1e-9){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" ("+e+")");cases++;groups[g]=(groups[g]||0)+1;maxerr=Math.max(maxerr,e)}
+ function eq(g,a,b){if(a!==b)throw Error(g+" exact mismatch");cases++;exact++;groups[g]=(groups[g]||0)+1}
+ function simp(f,a,b,n=8192){let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return (b-a)*v/(3*n)}
+ // Occupation of constant and first eigenmode; split at the kernel kink.
+ for(const L of [.5,1,2,3])for(const z of [.1,.3,.5,.8])for(const t of [.2,1,3]){
+  let x=L*z,k=Math.sqrt(2*t);
+  const Q=y=>2*Math.sinh(k*Math.min(x,y))*Math.sinh(k*(L-Math.max(x,y)))/(k*Math.sinh(k*L));
+  let occ=simp(Q,0,x)+simp(Q,x,L);
+  check("I576/I577 constant resolvent",1-t*occ,Math.cosh(k*(x-L/2))/Math.cosh(k*L/2));
+  for(let n=1;n<=3;n++){
+   let f=y=>Q(y)*Math.sin(n*Math.PI*y/L);
+   check("I577 sine resolvent",simp(f,0,x)+simp(f,x,L),Math.sin(n*Math.PI*x/L)/(t+n*n*Math.PI*Math.PI/(2*L*L)));
+  }
+ }
+ // Exit moments solve m_j''=-2j m_{j-1} with zero endpoints on (0,1).
+ // Polynomial recursion and comparison to independently summed eigenvalues.
+ let a=[1];
+ for(let p=1;p<=5;p++){
+  let b=Array(a.length+2).fill(0);for(let j=0;j<a.length;j++)b[j+2]=-2*p*a[j]/((j+1)*(j+2));b[1]=-b.reduce((x,y)=>x+y,0);
+  let integ=b.reduce((v,c,j)=>v+c/(j+1),0),z=0,fac=1;for(let j=1;j<=p;j++)fac*=j;for(let n=1;n<20001;n+=2)z+=n**(-2*p-2);
+  check("I578 exit moment ODE versus spectral sum",integ,8/Math.PI**2*(2/Math.PI**2)**p*fac*z);a=b;
+ }
+ const fact=n=>{let v=1n;for(let j=2;j<=n;j++)v*=BigInt(j);return v};
+ const fac=n=>Number(fact(n));
+ const C=(n,k)=>fact(n)/(fact(k)*fact(n-k));
+ for(let a=1;a<=5;a++)for(let b=1;b<=5;b++)for(const l of [.5,1,2])for(const m of [.7,2])for(let p=1;p<=3;p++){
+  const c=l/(l+m),beta=(u,v,z)=>simp(t=>t**(u-1)*(1-t)**(v-1),0,z);
+  const left=fac(a+b+p-1)/(fac(a-1)*fac(b-1))*(beta(a+p,b,c)/l**p+beta(b+p,a,1-c)/m**p)/p;
+  let sum=0;for(let i=0;i<a;i++)for(let j=0;j<b;j++)sum+=l**i*m**j*fac(p+i+j-1)/(fac(i)*fac(j)*(l+m)**(p+i+j));
+  check("I579/I580 beta partition versus finite sum",left,sum);
+ }
+ // Direct positive tail quadrature independently of the beta partition.
+ function Q(a,x){let v=1,t=1;for(let j=1;j<a;j++){t*=x/j;v+=t}return Math.exp(-x)*v}
+ for(let a=1;a<=4;a++)for(let b=1;b<=4;b++)for(const l of [.7,2])for(const m of [.8,1.5])for(let p=1;p<=3;p++){
+  let sum=0;for(let i=0;i<a;i++)for(let j=0;j<b;j++)sum+=l**i*m**j*fac(p+i+j-1)/(fac(i)*fac(j)*(l+m)**(p+i+j));
+  check("I580 direct tail quadrature",simp(x=>x**(p-1)*Q(a,l*x)*Q(b,m*x),0,60,32768),sum);
+ }
+ // For f(x)=x^k, the difference quotient equals the complete homogeneous polynomial.
+ // The simplex Dirichlet monomial integral gives exactly that same polynomial.
+ for(let n=1;n<=6;n++)for(let k=0;k<=12;k++)for(const shift of [-2,1]){
+  const xs=Array.from({length:n+1},(_,i)=>BigInt(shift+2*i));
+  let ds=xs.map((x,i)=>xs.reduce((v,y,j)=>i===j?v:v*(x-y),1n)),D=ds.reduce((v,x)=>v*x,1n);
+  let dd=xs.reduce((v,x,i)=>v+x**BigInt(k)*(D/ds[i]),0n);
+  let h=0n;if(k>=n){let rem=k-n;function visit(j,r,prod){if(j===n){h+=prod*xs[j]**BigInt(r);return}for(let l=0;l<=r;l++)visit(j+1,r-l,prod*xs[j]**BigInt(l))}visit(0,rem,1n)}
+  eq("I581 exact monomial simplex difference",dd,D*h);
+ }
+ return {cases,exact,maxerr,groups};
+}
+console.log(JSON.stringify({exitGammaDividedAudit:auditExitGammaDivided()},null,2));
