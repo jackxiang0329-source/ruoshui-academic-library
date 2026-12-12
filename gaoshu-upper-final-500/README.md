@@ -13,11 +13,11 @@
 
 ## 选择题验收
 
-七章题量依次为 20、15、20、12、13、8、12；题号 XZ001—XZ100，400 个选项，100 条参考答案及解析，A/B/C/D 各 25 题。已进行远端源码结构复核及题干歧义修订。数学正确性仍需全书审校；逐题难度、知识点标签和独立编译验收尚未完成，不能视为出版定稿。
+七章题量依次为 20、15、20、12、13、8、12；题号 XZ001—XZ100，400 个选项，100 条参考答案及解析，A/B/C/D 各 25 题。已进行远端源码结构复核及题干歧义修订。数学正确性仍需全书审校；逐题难度和知识点标签已补齐，独立编译验收尚未完成。
 
 ## 判断题验收
 
-七章题量依次为 20、16、24、8、15、7、10；题号 PD001—PD100，正确与错误各 50 道，逐题附知识点标签及证明、反例或纠正说明。已回读远端源码并核查编号、题量、正误分布及花括号配对。已替换依赖超纲非初等原函数理论的题目。逐题难度标签和实际 XeLaTeX 编译、全书独立数学审校尚未完成。
+七章题量依次为 20、16、24、8、15、7、10；题号 PD001—PD100，正确与错误各 50 道，逐题附知识点标签及证明、反例或纠正说明。已回读远端源码并核查编号、题量、正误分布及花括号配对。已替换依赖超纲非初等原函数理论的题目。逐题难度标签已补齐，实际 XeLaTeX 编译、全书独立数学审校尚未完成。
 
 ## 计算题验收
 
@@ -44,17 +44,27 @@
 
 合稿时实际对远端原始源码进行了编号、每章题量、花括号配对、数学模式边界、LaTeX 环境配对、选择题每题四项及答案分布、判断题正误分布检查，均符合预设条件。该检查由本轮合稿程序完成，不等于已执行独立的 Python 脚本或 XeLaTeX 编译。
 
+## 第二轮审校与索引
+
+- 新替换 PD040、PD057、PD061、PD073、PD082、PD094 六道高度重合的判断题；两轮累计替换 29 道，题量仍为 500。
+- 选择题与判断题补齐 200 道难度标签，选择题补齐 100 道知识点标签。选择题全书 A/B/C/D 各 25 道，各章四种答案数量之差不超过 1，最长同字母连续段为 2。
+- 全书难度初评：基础 160、中等综合 212、较难综合 114、压轴 14。评级尚未通过统一标尺校准，与最初目标比例有差异。
+- [generated/index.tex](generated/index.tex) 已接入主文档，按七模块生成 379 个模块内知识点条目，索引恰好覆盖 500 个不重复题号。
+- [verify_math.py](verify_math.py) 包含 32 项重点公式的符号抽检。同等表达式已在临时执行环境中真实运行，32 项全部通过；这是人工选取并编码的公式抽检，不是自动验证所有题干、选项与证明。
+- 远端试题、答案及索引三份生成正文与原始源码逐字符比较一致；结构检查由本轮远端合稿程序执行。Python 合稿脚本尚无独立成功运行记录。
+
 ## 编译
 
-依赖：Python 3、XeLaTeX、中文字体及 LaTeX 宏包（ctex、amsmath、amssymb、geometry、xcolor、enumitem、fancyhdr、booktabs、draftwatermark）。安装 ElegantBook 时使用该文档类，否则使用 ctexbook。
+依赖：Python 3（符号抽检另需 SymPy）、XeLaTeX、中文字体及 LaTeX 宏包（ctex、amsmath、amssymb、geometry、xcolor、enumitem、fancyhdr、booktabs、draftwatermark）。安装 ElegantBook 时使用该文档类，否则使用 ctexbook。
 
 在本目录运行：
 
 ```sh
 python3 assemble.py
 python3 assemble.py --check
+# 可选：安装 sympy 后运行 python3 verify_math.py
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-编译产物为 main.pdf。当前合稿源码已提交，远端两篇生成正文已与五份原始源码逐字符比较，完全一致。新增专用 GitHub Actions 工作流，第一次运行 [48957872830](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48957872830) 返回 failure；步骤列表为空、日志下载返回 404 BlobNotFound，未取得 PDF 或日志产物，失败原因尚无法确定。尚未通过实际编译及 PDF 视觉验收。全书逐题独立数学审校、统一知识点索引和难度校准仍待完成，选择题及判断题的难度标签待补充。
+编译产物为 main.pdf。首次 GitHub Actions 运行 48957872830 失败；拆分工作流后的运行 [48958631270](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48958631270) 中，结构检查和符号抽检两个任务均失败，PDF 编译任务被跳过。两项任务的步骤列表为空，日志下载均返回 404 BlobNotFound，无法确认失败原因，尚未取得全书 PDF。需继续排查 GitHub Actions 执行与日志访问、独立编译和视觉排版，并完成逐题数学复核及难度校准。
