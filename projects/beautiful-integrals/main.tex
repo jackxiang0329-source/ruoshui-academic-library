@@ -9822,4 +9822,88 @@ $\sum_{k\ge1}1/[k(n+k+1)]=H_{n+1}^{(1)}/(n+1)$ 即得。由此亦得 $\eta(1;2)=
 令 $u=-\log(1-x)$，便有 $\sum_i c_i u^{s_i-1}/\Gamma(s_i)=0$ 对所有 $u>0$ 成立。将指数排序，除以最大指数对应的幂并令 $u\to\infty$，最大项系数必为零；反复应用得所有 $c_i=0$。所以 Gram 矩阵严格正定，其行列式为正；二阶主子式给严格 Cauchy--Schwarz 不等式。若参数重复，矩阵出现相同行列，不能继续声称严格正定。本条仅给该核的正定性，不声称任意非主子式均为正。
 \end{proof}
 \Source{新增：I755、I58；正项谱分解与多项式密度}
+\chapter{半直线 Robin 热核的边界积分与相对谱}
+设 $t>0$，$g_t(r)=(4\pi t)^{-1/2}\exp(-r^2/(4t))$，$x,y>0$。Robin 边界参数 $h\in\mathbb R$ 采用向内坐标导数 $f'(0)=hf(0)$，因此 $h<0$ 对应一个负本征值。记 $A_h=-d^2/dx^2$ 为半直线上的自伴算子，定义域为满足该边界条件的 $H^2(0,\infty)$ 函数；$A_D$ 为 Dirichlet 算子。其标准自伴性由一维分部积分及端点边界形式得到。以下也可仅将公式理解为显式核的积分恒等式。背景参见 J. D. Bondurant 与 S. A. Fulling，\emph{The Dirichlet-to-Robin Transform}，arXiv:math-ph/0408054。余误差函数定义为 $\operatorname{erfc}(r)=2\pi^{-1/2}\int_r^\infty e^{-v^2}dv$（DLMF 7.2.2）。
+\IntEntry{I757}{半直线 Robin 热核的连续镜像积分与闭式}
+对任意实数 $h$，
+\[
+ \begin{aligned}
+ K_h(t;x,y)&=g_t(x-y)+g_t(x+y)
+ -2h\int_0^\infty e^{-hu}g_t(x+y+u)du\\
+ &=g_t(x-y)+g_t(x+y)\\
+ &\quad-h e^{h(x+y)+h^2t}
+ \operatorname{erfc}\!\left(\frac{x+y}{2\sqrt t}+h\sqrt t\right).
+ \end{aligned}
+\]
+该核满足热方程、Robin 边界条件，并为 $e^{-tA_h}$ 的积分核。
+\begin{proof}
+令 $r=x+y$。Gaussian 二次衰减控制所有实 $h$ 下的积分及局部参数导数。将 $u$ 的指数配方并换元即得第二式。
+由 I185，逐项微分得 $\partial_t K_h=\partial_x^2K_h$。写 $J(r)=\int_0^\infty e^{-hu}g_t(r+u)du$，分部积分给 $J'(r)=-g_t(r)+hJ(r)$；两个镜像项的导数在 $x=0$ 抵消，故 $\partial_xK_h(t;0,y)=2hg_t(y)-2h^2J(y)=hK_h(t;0,y)$。
+为识别算子核，取 $\kappa>\max(0,-h)$。由 I186 与 Tonelli 对绝对值的控制，
+\[
+ \int_0^\infty e^{-\kappa^2t}K_h(t;x,y)dt
+ =\frac1{2\kappa}\left[e^{-\kappa|x-y|}
+ +\frac{\kappa-h}{\kappa+h}e^{-\kappa(x+y)}\right].
+\]
+右端满足 Robin 条件、无穷远衰减及 $x=y$ 处一阶导数跳跃 $-1$，即 $(A_h+\kappa^2)^{-1}$ 的 Green 核。其唯一性亦可由边界条件排除齐次衰减解 $Ce^{-\kappa x}$。算子下界为 $-\max(0,-h)^2$：对满足边界条件的函数，二次型为 $\int|f'|^2+h|f(0)|^2$，当 $h<0$ 时用 $\int|f'-hf|^2=\int|f'|^2+h|f(0)|^2+h^2\int|f|^2$ 得下界。对紧支撑光滑测试函数配对，两侧的 Laplace 变换绝对收敛（显式积分由 Gaussian 核及 $\kappa+h>0$ 控制），并对全部上述 $\kappa$ 相同。由 Laplace 变换唯一性及 $t>0$ 的连续性，显式核等于热半群的核。该论证也覆盖 $h<0$，无须假设热半群为概率守恒核。
+\end{proof}
+\Source{新增：I185、I186；Bondurant--Fulling, arXiv:math-ph/0408054；DLMF 7.2.2}
+\IntEntry{I758}{Robin 与 Dirichlet 边界的有限相对热迹积分}
+令 $K_D(t;x,y)=g_t(x-y)-g_t(x+y)$。则实际收敛的对角差积分为
+\[
+ T_h(t)=\int_0^\infty[K_h(t;x,x)-K_D(t;x,x)]dx
+ =\frac12e^{h^2t}\operatorname{erfc}(h\sqrt t).
+\]
+对 Neumann 边界 $h=0$，$T_0(t)=1/2$；对固定 $h$，当 $t\downarrow0$，
+\[
+ T_h(t)=\frac12-\frac h{\sqrt\pi}\sqrt t+O_h(t).
+\]
+\begin{proof}
+由 I757，对角差是 $2g_t(2x)-2hJ(2x)$。第一项积分为 $1/2$；第二项绝对可积，由换元 $r=2x+u$ 与 Fubini 得
+$-h\int_0^\infty g_t(r)\int_0^r e^{-hu}du\,dr$。
+对于 $h\ne0$，此式等于 $-\int_0^\infty g_t(r)(1-e^{-hr})dr$；对于 $h=0$，两个表达式均为零。于是 $T_h(t)=\int_0^\infty e^{-hr}g_t(r)dr$。完成平方即得余误差函数闭式。$h=0$ 时由 Gaussian 对称性得值；从 $\operatorname{erfc}(z)=1-2z/\sqrt\pi+O(z^3)$（由定义对零点积分 Taylor 展开）得到小时间公式。各单独热迹在无限半直线上发散，本条仅主张其核差的可积对角积分，不以两个无穷量相减。
+\end{proof}
+\Source{新增：I757、I392；Gaussian 对角差与换序}
+\IntEntry{I759}{Robin 边界的正负参数谱积分及束缚态项}
+设 $a>0$，则
+\[
+ T_a(t)=\frac a\pi\int_0^\infty
+ \frac{e^{-tk^2}}{k^2+a^2}dk,\qquad
+ T_{-a}(t)=e^{a^2t}-T_a(t).
+\]
+并且 $A_{-a}$ 的归一化负能本征函数为
+$\varphi(x)=\sqrt{2a}\,e^{-ax}$，本征值为 $-a^2$；这是唯一负本征值。
+\begin{proof}
+展开正积分
+$(k^2+a^2)^{-1}=\int_0^\infty e^{-v(k^2+a^2)}dv$，Tonelli 后计算 Gaussian 积分，右端为
+$a/(2\sqrt\pi)\int_0^\infty e^{-a^2v}(v+t)^{-1/2}dv$。
+令 $w=a\sqrt{v+t}$，即为 $e^{a^2t}\operatorname{erfc}(a\sqrt t)/2$，与 I758 相同。利用 $\operatorname{erfc}(-z)=2-\operatorname{erfc}(z)$ 得负参数公式。
+直接计算 $\|\varphi\|_2=1$、$\varphi'(0)=-a\varphi(0)$ 及 $-\varphi''=-a^2\varphi$。任一负本征值 $-\lambda^2$（$\lambda>0$）的平方可积解必为 $Ce^{-\lambda x}$；边界条件强制 $\lambda=a$，故唯一。其秩一热核在对角线上的积分正是 $e^{a^2t}$。当 $a\downarrow0$ 时，正参数谱积分趋 $1/2$：令 $k=au$ 后由支配收敛直接得到；不能把 $a=0$ 代入原密度并将其误判为零。
+\end{proof}
+\Source{新增：I758、I186；正 Schwinger 参数积分与负本征值}
+\IntEntry{I760}{半直线 Robin 边界差的相对热迹对数积分}
+对实数 $a,b$ 与 $\kappa>\max(0,-a,-b)$，有
+\[
+ \boxed{\displaystyle
+ \int_0^\infty e^{-\kappa^2t}
+ \frac{T_a(t)-T_b(t)}t\,dt
+ =\log\frac{\kappa+b}{\kappa+a}.}
+\]
+另外，对任意实数 $h$ 与 $\kappa>\max(0,-h)$，
+\[
+ \int_0^\infty e^{-\kappa^2t}T_h(t)dt
+ =\frac1{2\kappa(\kappa+h)}.
+\]
+\begin{proof}
+由 I758 的 Gaussian 正积分表达，Tonelli 及 I186 得第二式：
+$\int_0^\infty e^{-hr}e^{-\kappa r}dr/(2\kappa)$。
+对第一式，I758 的小时间展开使差为 $O(\sqrt t)$；大时间处 $T_h$ 由 I758、I759 控制为 $O(1+e^{\max(0,-h)^2t})$，故所给质量参数条件保证绝对收敛。在任意满足条件的 $\kappa$ 紧区间内，可用同一估计控制微分。令左端为 $L(\kappa)$，则
+\[
+ L'(\kappa)=-2\kappa\left[
+ \frac1{2\kappa(\kappa+a)}-\frac1{2\kappa(\kappa+b)}\right]
+ =\frac1{\kappa+b}-\frac1{\kappa+a}.
+\]
+这与右端的导数相同。令 $\kappa\to\infty$，由某个固定可行参数下的可积控制与支配收敛，$L(\kappa)\to0$；右端也趋0，故常数为零。$a=b$ 时积分为零；若 $a<b$，则由 $T_h(t)=\int_0^\infty e^{-hr}g_t(r)dr$ 知被积差严格正，所得对数亦正。此处给出收敛的相对热积分，不把它误称为单个无限体积算子的普通行列式。
+\end{proof}
+\Source{新增：I758、I759、I332；Laplace 预解式与相对热积分}
 \end{document}

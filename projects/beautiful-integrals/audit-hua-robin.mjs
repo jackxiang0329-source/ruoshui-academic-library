@@ -2088,3 +2088,36 @@ function auditEtaMellin(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({etaMellinAudit:auditEtaMellin()},null,2));
+
+function auditRobinHalfLine(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b,tol=1e-9){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f,l,h,N=96){let d=(h-l)/N/2,sum=0;for(let i=0;i<N;i++){let c=l+(2*i+1)*d;for(let j=0;j<4;j++)sum+=d*W[j]*(f(c-d*X[j])+f(c+d*X[j]))}return sum}
+ const g=(t,r)=>Math.exp(-r*r/(4*t))/Math.sqrt(4*Math.PI*t);
+ function erfc(x){if(x<0)return 2-erfc(-x);if(x>28)return 0;return 2/Math.sqrt(Math.PI)*quad(v=>Math.exp(-v*v),x,x+12,48)}
+ function J(t,r,h){return quad(u=>Math.exp(-h*u)*g(t,r+u),0,Math.max(0,-2*h*t-r)+18*Math.sqrt(t),96)}
+ function T(t,h){return .5*Math.exp(h*h*t)*erfc(h*Math.sqrt(t))}
+ for(const t of [.05,.2,.7,1.5])for(const h of [-1,-.4,0,.3,1,2])for(const r of [0,.2,1,3]){
+  let j=J(t,r,h),closed=.5*Math.exp(h*r+h*h*t)*erfc(r/(2*Math.sqrt(t))+h*Math.sqrt(t));
+  ck("I757 completed square",j,closed);
+  let jp=quad(u=>-(r+u)/(2*t)*Math.exp(-h*u)*g(t,r+u),0,Math.max(0,-2*h*t-r)+18*Math.sqrt(t),96);
+  ck("I757 boundary derivative identity",jp,-g(t,r)+h*j);
+ }
+ for(const t of [.05,.2,.7,1.5])for(const h of [-1,-.4,0,.3,1,2]){
+  let v=T(t,h);ck("I758 diagonal trace",quad(r=>Math.exp(-h*r)*g(t,r),0,Math.max(0,-2*h*t)+18*Math.sqrt(t)),v);
+  if(h>0)ck("I759 continuum integral",h/Math.PI*quad(k=>Math.exp(-t*k*k)/(k*k+h*h),0,12/Math.sqrt(t),192),v);
+  if(h<0)ck("I759 bound state separation",v+T(t,-h),Math.exp(h*h*t));
+ }
+ // Evaluate weighted traces without exp(h^2 t) overflow: use the scaled Gaussian representation for positive h.
+ function weighted(t,h,k){if(h===0)return .5*Math.exp(-k*k*t);if(h<0)return Math.exp(-(k*k-h*h)*t)-weighted(t,-h,k);let z=h*Math.sqrt(t);if(z>24){let inv=1/(2*z*z),series=1-inv+3*inv**2-15*inv**3+105*inv**4;return Math.exp(-k*k*t)*series/(2*Math.sqrt(Math.PI)*z)}return Math.exp(-(k*k-h*h)*t)*erfc(z)/2}
+ for(const k of [1.3,2,3])for(const h of [-1,-.5,0,.4,1.5]){
+  ck("I760 Laplace trace",quad(l=>{let t=Math.exp(l);return t*weighted(t,h,k)},-40,7,256),1/(2*k*(k+h)));
+ }
+ // Near t=0 subtract analytically via the Gaussian integral difference, avoiding cancellation.
+ for(const k of [1.3,2,3])for(const a of [-1,-.4,0,.5])for(const b of [-.5,0,.7,1.5]){
+  const val=quad(l=>{let t=Math.exp(l);if(t<1e-9){return Math.exp(-k*k*t)*((b-a)*Math.sqrt(t)/Math.sqrt(Math.PI)+(a*a-b*b)*t/2)}return weighted(t,a,k)-weighted(t,b,k)},-60,7,384);
+  ck("I760 relative logarithm",val,Math.log((k+b)/(k+a)))
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({robinHalfLineAudit:auditRobinHalfLine()},null,2));
