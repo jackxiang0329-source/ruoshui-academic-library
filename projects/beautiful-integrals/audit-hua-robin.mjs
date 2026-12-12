@@ -2362,3 +2362,37 @@ function auditWeightedBesselGreen(){
  return {count,max};
 }
 console.log("I788--I791",auditWeightedBesselGreen());
+
+// I792--I795：权核循环迹、边界函数与相对预解积分的有限抽检。
+function auditBesselRobin(){
+ let count=0,max=0;
+ function eq(x,y,label){let e=Math.abs(x-y)/Math.max(1,Math.abs(x),Math.abs(y));if(!Number.isFinite(e)||e>1e-9)throw Error(label+": "+e+" "+x+" "+y);count++;max=Math.max(max,e);}
+ function sim(f,n=16384){let v=f(0)+f(1);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(i/n);return v/(3*n);}
+ function D(a,z){let c=1,v=1;for(let j=1;j<=80;j++){c*=-z/(2*j*(a+2*j-2));v+=c;}return v;}
+ function weighted(a,x,c){return (a===2?-x*Math.log(x):(x**(a-1)-x)/(2-a))+c*x**(a-1);}
+ for(const a of [.5,1,1.5,2,2.5,3,4,6,8]){
+ for(const c of [-2,-.5,-.1,0,.2,1,3]){
+  eq(sim(v=>v===0?0:8*v**7*weighted(a,v**8,c)),(.5+c)/a,"I792 trace");
+  eq(2/a*sim(v=>v===0?0:8*v**15*weighted(a,v**8,c)**2), (.5+2*c)/(a*a*(a+2))+c*c/(a*a),"I792 square trace");
+  for(const z of [-8,-1,.2,1,3]){
+   let b=1,r=1;for(let j=1;j<=70;j++){b*=-z/(2*j*(a+2*j-2));r+=(1+2*j*c)*b;}
+   eq(r,D(a,z)-c*z/a*D(a+2,z),"I793 coefficients");
+  }
+ }
+ for(const t of [0,.1,1,3,8]){
+  let denom=D(a,-t),w=x=>D(a,-t*x*x)/denom,H=D(a+2,-t)/(a*denom);
+  eq(sim(v=>v===0?0:8*v**(8*a-1)*w(v**8)),H,"I795 H");
+  let num=D(a+2,-t),np=D(a+4,-t)/(2*(a+2)),dp=num/(2*a);
+  let derivative=(num+t*np)/(a*denom)-t*num*dp/(a*denom*denom);
+  eq(sim(v=>v===0?0:8*v**(8*a-1)*w(v**8)**2),derivative,"I795 norm derivative");
+ }
+ }
+ for(const c of [-3,-1,-.5,-.2]){
+ let l=0,r=100;for(let i=0;i<80;i++){let m=(l+r)/2;if(1+c*m*Math.tanh(m)>0)l=m;else r=m;}
+ let k=(l+r)/2,t=k*k;
+ eq(1+c*k*Math.tanh(k),0,"I794 negative root");
+ eq((D(1,-t)+c*t*D(3,-t))/D(1,-t),0,"I794 determinant root");
+ }
+ return {count,max};
+}
+console.log("I792--I795",auditBesselRobin());
