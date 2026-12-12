@@ -1780,3 +1780,37 @@ function auditRamanujanDivisor(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({ramanujanDivisorAudit:auditRamanujanDivisor()},null,2));
+
+function auditCarlson(){
+ let cases=0,maxerr=0;const groups={};
+ function ck(g,a,b,tol=1e-10){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f){let sum=0,N=96,d=.5/N;for(let i=0;i<N;i++){let c=(2*i+1)*d;for(let j=0;j<4;j++)sum+=d*W[j]*(f(c-d*X[j])+f(c+d*X[j]))}return sum}
+ function integ(x,y,z,f){return quad(u=>{let v=u/(1-u),t=v*v;return v/(1-u)**2/Math.sqrt((t+x)*(t+y)*(t+z))*f(t)})}
+ const rf=(x,y,z)=>integ(x,y,z,t=>1),rj=(x,y,z,p)=>integ(x,y,z,t=>3/(t+p)),rd=(x,y,z)=>rj(x,y,z,z),rg=(x,y,z)=>integ(x,y,z,t=>.5*t*(x/(t+x)+y/(t+y)+z/(t+z)));
+ const shift=(x,y,z)=>{let l=Math.sqrt(x*y)+Math.sqrt(y*z)+Math.sqrt(z*x);return {l,a:[(x+l)/4,(y+l)/4,(z+l)/4]}};
+ for(const x of [0,.15,1,3])for(const y of [.2,1,4])for(const z of [.3,1,5]){
+   let R=rf(x,y,z),D=rd(x,y,z),{l,a}=shift(x,y,z);
+   ck("I720 RF duplication",R,rf(...a));
+   ck("I723 RD duplication",D,rd(...a)/4+3/(Math.sqrt(z)*(z+l)));
+   for(let j=1;j<=5;j++){
+    let m=Math.min(...a),M=Math.max(...a),A=a.reduce((s,v)=>s+v,0)/3,d=Math.max(...a.map(v=>Math.abs(v-A))),V=a.reduce((s,v)=>s+(v-A)**2,0);
+    ck("I721 spread",M-m,(Math.max(x,y,z)-Math.min(x,y,z))/4**j);
+    ck("I721 lower bound",Math.max(0,1/Math.sqrt(A)-R),0);
+    ck("I721 upper bound",Math.max(0,R-1/Math.sqrt(m)),0);
+    if(d<A)ck("I721 quadratic bound",Math.max(0,R*Math.sqrt(A)-1-Math.expm1(V/(4*(A-d)**2))),0);
+    a=shift(...a).a;
+   }
+   if(x>0){
+    ck("I722 cyclic boundary",rd(y,z,x)+rd(z,x,y)+D,3/Math.sqrt(x*y*z));
+    let G=rg(x,y,z);
+    ck("I724 reduction",2*G,z*R-(x-z)*(y-z)*D/3+Math.sqrt(x*y/z));
+    ck("I724 symmetry",G,rg(z,x,y));
+   }
+   for(const p of [.4,1.5,3])for(const q of [.25,2]){
+    ck("I722 divided difference",(rj(x,y,z,p)-rj(x,y,z,q))/(q-p),integ(x,y,z,t=>3/((t+p)*(t+q))));
+   }
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({carlsonAudit:auditCarlson()},null,2));
