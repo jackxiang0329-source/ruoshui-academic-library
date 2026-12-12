@@ -8771,4 +8771,96 @@ $B_{n,\varepsilon}=\sum_{s=0}^n(L_\varepsilon p_s)(L_\varepsilon p_s)^\mathsf T/
 对多项式在 $a$ 作有限 Taylor 展开。有限差分 $\Delta^j$ 消去所有低于 $j$ 次的多项式，且 $\Delta^j z^j=j!$（每次差分使首项次数降一且乘原次数）。除以 $j!\varepsilon^j$ 后主项为 $q^{(j)}(a)/j!$，其余有限项为 $O(|\varepsilon|)$；$j=0$ 直接成立。有限正交展开给 Gram 矩阵逐项收敛及核向量在紧集一致收敛。$T^{-1}+B_{n,\varepsilon}$ 的最小本征值不低于 $T^{-1}$ 的最小本征值，逆矩阵连续且一致有界；重复 I709 的再生论证即得核收敛。这里的惩罚作用于差分向量，等价于原节点值之间的耦合二次型，通常不是独立正点质量。若只让有限个固定正质量节点靠拢，极限仅为合并后的点质量，不能直接产生高阶导数惩罚。
 \end{proof}
 \Source{新增：I581、I704、I709；有限差分合流与有限维连续性}
+\chapter{修正 Bessel 混合核的 Mellin 积分与临界尺度}
+本章以 $I_\nu,K_\mu$ 分别表示第一、第二类修正 Bessel 函数。所有参数为实数，$\nu\ge0$，尺度严格为正。记 $(c)_k$ 为升阶乘，$\,{}_2F_1$ 为 Gauss 超几何函数，$B$ 为 Beta 函数。端点条件均针对实际积分，而非仅针对解析延拓。
+\IntEntry{I712}{异尺度修正 Bessel 混合核的超几何 Mellin 积分}
+设 $0<a<b$、$s+\nu>|\mu|$，令 $A=(s+\nu+\mu)/2$、$B_0=(s+\nu-\mu)/2$、$C=\nu+1$。则
+\[
+\begin{aligned}
+ &\int_0^\infty x^{s-1}I_\nu(ax)K_\mu(bx)\,dx\\
+ &\quad=\frac{2^{s-2}a^\nu}{b^{s+\nu}}
+ \frac{\Gamma(A)\Gamma(B_0)}{\Gamma(C)}
+ {}_2F_1(A,B_0;C;a^2/b^2).
+\end{aligned}
+\]
+所列零端条件是必要的；$a>b$ 时无实阶 $s$ 能使积分收敛。
+\begin{proof}
+由 I182 或 DLMF 10.43.19，若 $q>|\mu|$，则
+$\int_0^\infty x^{q-1}K_\mu(bx)\,dx
+=2^{q-2}b^{-q}\Gamma((q+\mu)/2)\Gamma((q-\mu)/2)$。
+将 DLMF 10.25.2 的幂级数
+$I_\nu(ax)=\sum_{k\ge0}(ax/2)^{\nu+2k}/(k!\Gamma(\nu+k+1))$
+代入。所有项非负，Tonelli 定理允许交换求和与积分。取 $q=s+\nu+2k$，提出与 $k$ 无关的因子，利用 $\Gamma(A+k)=\Gamma(A)(A)_k$ 等式，得到所列超几何级数，其参数 $a^2/b^2<1$，故收敛。
+由 DLMF 10.30.1--10.30.3，$I_\nu(ax)$ 在零端与 $x^\nu$ 同阶；当 $\mu\ne0$ 时 $K_\mu(bx)$ 与 $x^{-|\mu|}$ 同阶（利用 $K_{-\mu}=K_\mu$），当 $\mu=0$ 时与 $-\log x$ 同阶。由此可得精确零端条件。无穷远处乘积与 $e^{(a-b)x}/(2\sqrt{ab}\,x)$ 渐近等价（DLMF 10.30.4、10.25.3），故 $a>b$ 时指数增长不可由任何幂权抵消。
+\end{proof}
+\Source{新增：I182；DLMF 10.25.2、10.25.3、10.30.1--10.30.4、10.43.19}
+\IntEntry{I713}{等尺度混合核的 Gamma 商与临界收敛}
+设 $b>0$ 且 $|\mu|-\nu<s<1$，沿用 I712 的 $A,B_0,C$。则
+\[
+ \int_0^\infty x^{s-1}I_\nu(bx)K_\mu(bx)\,dx
+ =\frac{2^{s-2}}{b^s}
+ \frac{\Gamma(A)\Gamma(B_0)\Gamma(1-s)}
+ {\Gamma(C-A)\Gamma(C-B_0)}.
+\]
+若 $|\mu|-\nu\ge1$，不存在收敛的实阶 Mellin 矩。若 $|\mu|-\nu<1$，则
+\[
+ \lim_{s\uparrow1}(1-s)
+ \int_0^\infty x^{s-1}I_\nu(bx)K_\mu(bx)\,dx=\frac1{2b}.
+\]
+\begin{proof}
+在 $a\uparrow b$ 时，$I_\nu(ax)$ 的非负级数各项不减（$\nu\ge0$），故由单调收敛可取极限。因为 $C-A-B_0=1-s>0$，DLMF 15.4.20 的 Gauss 求和给所列 Gamma 商，且分母参数正。无穷远处乘积与 $1/(2bx)$ 渐近等价，故 $s<1$ 为必要条件；零端条件同 I712。若收敛区间为空则不存在积分值。在 $s\uparrow1$ 时 $C-A\to B_0(1)$、$C-B_0\to A(1)$（均正，此处以自变量标记参数），利用 $(1-s)\Gamma(1-s)\to1$ 即得极点系数。该系数只描述临界发散，不给 $s=1$ 的发散积分赋予有限值。
+\end{proof}
+\Source{新增：I712；DLMF 15.4.20、10.25.3、10.30.4}
+\IntEntry{I714}{第一类修正 Bessel 核的指数抵消 Mellin 积分}
+若 $\nu\ge0$ 且 $-\nu<s<1/2$，则
+\[
+ \int_0^\infty x^{s-1}e^{-x}I_\nu(x)\,dx
+ =\frac{2^{-s}\Gamma(s+\nu)\Gamma(1/2-s)}
+ {\sqrt\pi\,\Gamma(\nu+1-s)}.
+\]
+上述开区间为精确收敛域；在 $s\uparrow1/2$ 时，积分乘以 $1/2-s$ 的极限为 $1/\sqrt{2\pi}$。
+\begin{proof}
+由 DLMF 10.32.2，
+$I_\nu(x)=(x/2)^\nu(\sqrt\pi\Gamma(\nu+1/2))^{-1}
+\int_{-1}^1 e^{xt}(1-t^2)^{\nu-1/2}\,dt$。
+因被积函数非负，Tonelli 定理允许先积分 $x$，且 $s+\nu>0$。所得积分为
+\[
+ \frac{2^{-\nu}\Gamma(s+\nu)}{\sqrt\pi\Gamma(\nu+1/2)}
+ \int_{-1}^1(1-t)^{-s-1/2}(1+t)^{\nu-1/2}\,dt .
+\]
+令 $u=(1+t)/2$，由 Beta 积分得结论。零端 $I_\nu(x)$ 与 $x^\nu$ 同阶，无穷远 $e^{-x}I_\nu(x)\sim (2\pi x)^{-1/2}$，故边界均不可包含。极点系数由 Gamma 商连续性及 $\varepsilon\Gamma(\varepsilon)\to1$ 得到。
+\end{proof}
+\Source{新增：DLMF 10.32.2、10.30.1、10.30.4；Beta 积分与 Tonelli 定理}
+\IntEntry{I715}{第二类修正 Bessel 核的正负指数 Mellin 积分}
+对实 $\mu$，若 $s>|\mu|$，则
+\[
+ \int_0^\infty x^{s-1}e^{-x}K_\mu(x)\,dx
+ =\frac{\sqrt\pi\,\Gamma(s-\mu)\Gamma(s+\mu)}
+ {2^s\Gamma(s+1/2)}.
+\]
+若 $|\mu|<s<1/2$，则
+\[
+\begin{aligned}
+ &\int_0^\infty x^{s-1}e^xK_\mu(x)\,dx\\
+ &\quad=2^{s-1}\Gamma(s)
+ [B(s-\mu,1-2s)+B(s+\mu,1-2s)].
+\end{aligned}
+\]
+特别地，后一积分仅在 $|\mu|<1/2$ 时存在非空实阶收敛域。
+\begin{proof}
+使用 DLMF 10.32.9 的表示
+$K_\mu(x)=\int_0^\infty e^{-x\cosh u}\cosh(\mu u)\,du$。
+Tonelli 定理及 Gamma 积分给出
+$\Gamma(s)\int_0^\infty \cosh(\mu u)(\cosh u\pm1)^{-s}du$，
+其中加号对应 $e^{-x}$，减号对应 $e^x$。后者在 $u=0$ 的单点不影响积分。
+令 $t=e^{-u}$，则 $\cosh u\pm1=(1\pm t)^2/(2t)$。变换后得到
+\[
+ 2^{s-1}\Gamma(s)\int_0^1
+ \frac{t^{s-\mu-1}+t^{s+\mu-1}}{(1\pm t)^{2s}}\,dt .
+\]
+加号时，将第二项作倒数换元并与第一项拼接为
+$\int_0^\infty t^{s-\mu-1}(1+t)^{-2s}dt
+=B(s-\mu,s+\mu)$，再用 Gamma 倍增公式化简。减号时两项分别为 Beta 积分，给第二式。零端由 I712 的 $K_\mu$ 渐近得 $s>|\mu|$；无穷远 $K_\mu(x)\sim \sqrt{\pi/(2x)}e^{-x}$，故加号情形无额外上界，而指数抵消情形要求 $s<1/2$。两种公式不能忽略收敛域相互代换。
+\end{proof}
+\Source{新增：DLMF 10.32.9、10.25.3、10.30.2--10.30.3；Beta 积分与 Gamma 倍增公式}
 \end{document}

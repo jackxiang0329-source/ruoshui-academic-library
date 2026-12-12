@@ -1707,3 +1707,36 @@ function auditDerivativeMass(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({derivativeMassAudit:auditDerivativeMass()},null,2));
+
+function auditMixedBesselMellin(){
+ let cases=0,maxerr=0;const groups={};
+ function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ function G(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.PI/(Math.sin(Math.PI*z)*G(1-z));z-=1;let a=.9999999999998099;for(let i=0;i<c.length;i++)a+=c[i]/(z+i+1);let t=z+7.5;return Math.sqrt(2*Math.PI)*t**(z+.5)*Math.exp(-t)*a}
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f,l,h){let N=Math.ceil((h-l)*4),d=(h-l)/N/2,sum=0;for(let i=0;i<N;i++){let c=l+(2*i+1)*d;for(let j=0;j<4;j++)sum+=d*W[j]*(f(c-d*X[j])+f(c+d*X[j]))}return sum}
+ function F(A,B,C,z){let v=1,sum=1;for(let k=0;k<10000;k++){v*=z*(A+k)*(B+k)/((C+k)*(k+1));sum+=v;if(v<1e-16*sum)return sum}throw Error("hypergeometric truncation")}
+ const beta=(a,b)=>G(a)*G(b)/G(a+b);
+ function mixed(a,b,s,mu){return quad(t=>{let x=Math.exp(t);return Math.exp((s-1)*t-(b-a)*x)*(-Math.expm1(-2*a*x))/(2*Math.sqrt(a*b))*(mu===1.5?1+1/(b*x):1)},-120,120)}
+ for(const b of [.7,1,2.2])for(const r of [.15,.4,.75,.9])for(const mu of [.5,1.5])for(const s of [1.4,2,3,4]){
+  let a=r*b,A=(s+.5+mu)/2,B=(s+.5-mu)/2,C=1.5;
+  ck("I712 direct half integer integral",mixed(a,b,s,mu),2**(s-2)*a**.5/b**(s+.5)*G(A)*G(B)/G(C)*F(A,B,C,r*r));
+ }
+ for(const b of [.5,1,2,3])for(const s of [.25,.4,.5,.6,.75]){
+  let A=(s+1)/2,B=s/2;
+  ck("I713 direct critical half integer integral",mixed(b,b,s,.5),2**(s-2)/b**s*G(A)*G(B)*G(1-s)/(G(1.5-A)*G(1.5-B)));
+ }
+ for(const s of [-.25,-.1,0,.1,.25]){
+  let lhs=quad(t=>Math.exp((s-.5)*t)*(-Math.expm1(-2*Math.exp(t)))/Math.sqrt(2*Math.PI),-120,120);
+  ck("I714 direct half integer integral",lhs,2**(-s)*G(s+.5)*G(.5-s)/(Math.sqrt(Math.PI)*G(1.5-s)));
+ }
+ const logcosh=z=>Math.abs(z)+Math.log1p(Math.exp(-2*Math.abs(z)))-Math.log(2),logsinh=z=>z+Math.log(-Math.expm1(-2*z))-Math.log(2);
+ function reduced(s,mu,plus){return G(s)*quad(v=>{let u=Math.exp(v);return Math.exp(v+logcosh(mu*u)-s*(Math.log(2)+2*(plus?logcosh(u/2):logsinh(u/2))))},-120,8)}
+ for(const mu of [0,.1,.25,.5,1,1.5])for(const d of [.25,.5,1,2]){
+  let s=mu+d;ck("I715 damping cosh integral",reduced(s,mu,true),Math.sqrt(Math.PI)*G(s-mu)*G(s+mu)/(2**s*G(s+.5)));
+ }
+ for(const mu of [0,.05,.1,.15])for(const s of [.3,.35,.4]){
+  ck("I715 cancellation cosh integral",reduced(s,mu,false),2**(s-1)*G(s)*(beta(s-mu,1-2*s)+beta(s+mu,1-2*s)));
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({mixedBesselMellinAudit:auditMixedBesselMellin()},null,2));
