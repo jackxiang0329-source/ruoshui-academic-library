@@ -72,6 +72,15 @@
 - 与远端 Git blob 完全一致的 verify_math.py 已在 SymPy 1.14.0 下真实运行，54/54 项通过。
 - 新增最小运行器诊断任务，最近已确认的远端工作流 48960031694 仍失败，完整 PDF 编译仍待完成。详见 [第四轮审校记录](audit/round-04.md)。
 
+## 第五轮选择题审校
+
+- 专项回读并复核 100 道选择题、400 个选项及对应解析，升级 22 道原基础题，累计替换 68 道；另完善 XZ061、XZ091 的解析或选项。
+- 全书难度初评：基础 127、中等综合 241、较难综合 116、压轴 16。选择题难度初评：34、52、12、2。未实测校准。
+- 全书三份派生正文重新生成并回读一致，索引 395 个模块内知识点条目、500 个唯一题号；客观题答案分布不变。
+- 与远端 Git blob SHA-1 完全一致的 verify_math.py 在 SymPy 1.14.0 下实际完整运行，76/76 项通过。选择题专项另有 23/23 项检查通过，其中 XZ061 已计入旧脚本。
+- 最小运行器诊断在 [48960047646](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48960047646) 与 [48960581364](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/48960581364) 均失败，日志缺失，PDF 编译被跳过，根因未确认。本轮未取得选择题分册或完整主文档的编译结果。
+- 已完成填空、选择共 200 道题的专项编者复核，判断、计算、证明共 300 道仍需专项复核。详见 [第五轮审校记录](audit/round-05.md)。
+
 ## 编译
 
 依赖：Python 3（符号抽检另需 SymPy）、XeLaTeX、中文字体及 LaTeX 宏包（ctex、amsmath、amssymb、geometry、xcolor、enumitem、fancyhdr、booktabs、draftwatermark）。安装 ElegantBook 时使用该文档类，否则使用 ctexbook。
