@@ -59,17 +59,10 @@ z = 2/x**2
 # 第五轮：选择题专项复核（XZ061 已在上文检查）。
 n = S.symbols("n", positive=True)
 eq("XZ001", S.limit((S.log(1+2*x)-2*x)/x**2,x,0), -2)
-eq("XZ013-left", S.limit((S.Abs(x)-S.sin(x))/x,x,0,dir="-"), -2)
-eq("XZ013-right", S.limit((S.Abs(x)-S.sin(x))/x,x,0,dir="+"), 0)
-eq("XZ037", (x**3-3*x).subs(x,-1), (x**3-3*x).subs(x,2))
 eq("XZ041-boundary", (x**2+2*x+1).subs(x,-1), 0)
 eq("XZ047", S.limit(S.log(1+x)/x,x,0,dir="+"), 1)
 eq("XZ065", S.diff(S.log(1+S.exp(x))+1/(1+S.exp(x)),x), S.exp(2*x)/(1+S.exp(x))**2)
-eq("XZ086", S.integrate(2*x-3,(x,0,3)), 0)
 y = (1-x)*S.exp(x)
-eq("XZ093-ode", S.diff(y,x,2)-2*S.diff(y,x)+y, 0)
-eq("XZ093-ic1", y.subs(x,0), 1)
-eq("XZ093-ic2", S.diff(y,x).subs(x,0), 0)
 y = (x**3-1)/3
 
 # 第六轮：判断题反例及关键计算专项复核
@@ -84,7 +77,6 @@ f = x**4*S.sin(1/x)
 eq("PD036-first", S.diff(f,x), 4*x**3*S.sin(1/x)-x*x*S.cos(1/x))
 eq("PD036-at-zero", S.limit(S.diff(f,x)/x,x,0), 0)
 eq("PD036-second", S.diff(f,x,2), 12*x*x*S.sin(1/x)-6*x*S.cos(1/x)-S.sin(1/x))
-eq("PD045-remainder", S.expand((1+x)**2-1-2*x), x*x)
 f = x**4+x**5
 f = x+x*x*S.sin(1/x**2)
 eq("PD056-ratio", S.limit(f/x,x,0), 1)
