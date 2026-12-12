@@ -709,3 +709,58 @@ function auditFiniteHilbertHankel(){
  return {cases,exact,maxerr,groups};
 }
 console.log(JSON.stringify({finiteHilbertHankelAudit:auditFiniteHilbertHankel()},null,2));
+
+function auditFractionalFejer(){
+ let cases=0,exact=0,maxerr=0;const groups={};
+ function check(g,a,b,tol=1e-9){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" ("+e+")");cases++;groups[g]=(groups[g]||0)+1;maxerr=Math.max(maxerr,e)}
+ function eq(g,a,b){if(a!==b)throw Error(g+" exact mismatch");cases++;exact++;groups[g]=(groups[g]||0)+1}
+ function simp(f,a,b,n=32768){let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return (b-a)*v/(3*n)}
+ function gamma(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.PI/(Math.sin(Math.PI*z)*gamma(1-z));z--;let a=.99999999999980993;for(let j=0;j<c.length;j++)a+=c[j]/(z+j+1);let t=z+c.length-.5;return Math.sqrt(2*Math.PI)*t**(z+.5)*Math.exp(-t)*a}
+ // I588: alpha=1, beta=1,2; alpha=2,beta=1,2 elementary forms.
+ for(const a of [1,2])for(const b of [1,2])for(const l of [.3,1,2])for(const p of [2,3,4]){
+  let f=t=>a===1?(b===1?Math.exp(-l*t):-Math.expm1(-l*t)/l):(b===1?Math.cos(Math.sqrt(l)*t):Math.sin(Math.sqrt(l)*t)/Math.sqrt(l));
+  check("I588 elementary Laplace special cases",simp(t=>Math.exp(-p*t)*f(t),0,40/p),p**(a-b)/(p**a+l));
+ }
+ // I589: finite series for alpha=1/2 and alpha=1, substituted into the Volterra equation via beta moments.
+ for(const a of [.5,1])for(const l of [.2,.5,1])for(const t of [.2,.5,1]){
+  let v=0,w=0;for(let n=0;n<=60;n++){v+=(-l)**n*t**(a*n)/gamma(1+a*n);w+=(-l)**n*t**(a*(n+1))/gamma(1+a*(n+1))}
+  check("I589 fractional series substitution",v+l*w,1);
+ }
+ // Logarithmic spectral variable v=r^alpha/lambda: finite symmetric log range.
+ for(const a of [.25,.5,.75,.9])for(const l of [.4,1,2]){
+  const theta=Math.PI*a;
+  const den=y=>Math.exp(-Math.abs(y))/(1+2*Math.cos(theta)*Math.exp(-Math.abs(y))+Math.exp(-2*Math.abs(y)));
+  const weight=y=>Math.sin(theta)/(Math.PI*a)*den(y);
+  check("I590 spectral mass",simp(weight,-70,70),1);
+  for(const p of [.3,1,3]){
+   const v=simp(y=>weight(y)/(p+Math.exp((Math.log(l)+y)/a)),-70,70);
+   check("I590 spectral Stieltjes transform",v,p**(a-1)/(p**a+l));
+  }
+  for(const q of [.2,.4,.6]){
+   const ss=a*q;
+   const v=gamma(ss)*l**(-q)*simp(y=>Math.exp(-q*y)*weight(y),-100,100);
+   check("I591 spectral Mellin moment",v,gamma(ss)*l**(-q)*Math.sin(Math.PI*ss)/(a*Math.sin(Math.PI*q)));
+  }
+ }
+ // At alpha=1/2 and modest arguments compare the positive mixture with entire series.
+ for(const l of [.3,.7,1])for(const t of [.1,.5,1,2]){
+  let v=0;for(let n=0;n<=80;n++)v+=(-l*Math.sqrt(t))**n/gamma(1+n/2);
+  const w=simp(y=>Math.exp(-t*l*l*Math.exp(2*y))/(Math.PI*Math.cosh(y)),-40,40);
+  check("I590 time mixture versus series",w,v);
+ }
+ for(let N=1;N<=100;N++){
+  let n=BigInt(N),a=Array.from({length:2*N+1},(_,i)=>BigInt(Math.max(0,N-Math.abs(i-N))));
+  let sum=a.reduce((v,x)=>v+x*x,0n),diff=0n;for(let j=1;j<a.length;j++)diff+=(a[j]-a[j-1])**2n;
+  eq("I592 exact spectral square mass",3n*sum,n*(2n*n*n+1n));
+  eq("I593 exact spectral difference mass",diff,2n*n);
+  eq("I593 exact normalized chord moment",diff*(2n*n*n+1n),6n*sum);
+ }
+ for(const N of [1,2,3,5,10,20]){
+  const f=t=>t===0?N:(Math.sin(N*t/2)/Math.sin(t/2))**2/N;
+  const m=simp(t=>f(t)**2,-Math.PI,Math.PI)/(2*Math.PI);
+  check("I592 direct squared kernel",m,(2*N*N+1)/(3*N));
+  check("I593 direct chord moment",simp(t=>2*(1-Math.cos(t))*f(t)**2,-Math.PI,Math.PI)/(2*Math.PI*m),6/(2*N*N+1));
+ }
+ return {cases,exact,maxerr,groups};
+}
+console.log(JSON.stringify({fractionalFejerAudit:auditFractionalFejer()},null,2));
