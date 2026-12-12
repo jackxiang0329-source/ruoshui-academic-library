@@ -524,3 +524,51 @@ function auditLagrangeExtremes(){
  return {cases,exact,maxerr,groups};
 }
 console.log(JSON.stringify({lagrangeExtremesAudit:auditLagrangeExtremes()},null,2));
+
+function auditChordGaussian(){
+ let cases=0,exact=0,maxerr=0;const groups={};
+ function check(g,a,b,tol=1e-9){const e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>tol)throw Error(g+" "+a+" != "+b+" ("+e+")");cases++;groups[g]=(groups[g]||0)+1;maxerr=Math.max(maxerr,e)}
+ function eq(g,a,b){if(a!==b)throw Error(g+" exact mismatch");cases++;exact++;groups[g]=(groups[g]||0)+1}
+ function simp(f,a,b,n=8192){let v=f(a)+f(b);for(let i=1;i<n;i++)v+=(i%2?4:2)*f(a+(b-a)*i/n);return (b-a)*v/(3*n)}
+ function gamma(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.PI/(Math.sin(Math.PI*z)*gamma(1-z));z--;let a=.99999999999980993;for(let j=0;j<c.length;j++)a+=c[j]/(z+j+1);let t=z+c.length-.5;return Math.sqrt(2*Math.PI)*t**(z+.5)*Math.exp(-t)*a}
+ const omega=d=>Math.PI**(d/2)/gamma(1+d/2);
+ // I565: separable radial Gaussian; independent orthogonal offset and difference integral.
+ for(let d=2;d<=9;d++)for(const a of [.5,1,2])for(const b of [.7,1,3]){
+  const radial=.5*(a*b/(a+b))**(-d/2)*gamma(d/2);
+  const chord=d*omega(d)*(Math.PI/(a+b))**(d/2)*radial;
+  check("I565 Gaussian line decomposition",chord,(Math.PI**2/(a*b))**(d/2));
+ }
+ for(let d=2;d<=10;d++)for(const q of [-1,0,1,2,3,4,6]){
+  const v=2**q*(d-1)*simp(t=>Math.sin(t)**(d-2)*Math.cos(t)**(q+1),0,Math.PI/2);
+  check("I567 angular chord quadrature",v,2**q*gamma((d+1)/2)*gamma(1+q/2)/gamma((d+1+q)/2));
+ }
+ // Compare chord expression to independently derived ball-overlap distance moments I487.
+ for(let d=2;d<=10;d++)for(const p of [-3,-2,0,.5,1,d-.5]){
+  const q=d+1-p,chord=2**q*gamma((d+1)/2)*gamma(1+q/2)/gamma((d+1+q)/2);
+  const e=d*omega(d)*omega(d-1)*chord/((d-p)*(d+1-p))/omega(d)**2;
+  const b=d*2**(d-p)*omega(d-1)/((d-p)*omega(d))*gamma((d-p+1)/2)*gamma((d+1)/2)/gamma(d+1-p/2);
+  check("I566 ball energy versus overlap",e,b);
+ }
+ // Exact polynomial correlation from independent Gaussian moments, with r=3/5, sqrt(1-r^2)=4/5.
+ function fact(n){let v=1n;for(let j=2;j<=n;j++)v*=BigInt(j);return v}
+ function C(n,k){return fact(n)/(fact(k)*fact(n-k))}
+ function mom(n){if(n%2)return 0n;let v=1n;for(let j=1;j<n;j+=2)v*=BigInt(j);return v}
+ // E[X^a Z^b] as polynomial in r using Wick pairings, independently checked at r=3/5.
+ function poly(a,b){let c=Array(Math.min(a,b)+1).fill(0n);for(let k=0;k<c.length;k++)c[k]=C(a,k)*C(b,k)*fact(k)*mom(a-k)*mom(b-k);return c}
+ for(let a=1;a<=9;a++)for(let b=1;b<=9;b++){
+  let v=0n;for(let j=0;j<=b;j++)v+=C(b,j)*3n**BigInt(j)*4n**BigInt(b-j)*mom(a+j)*mom(b-j);
+  let c=poly(a,b),u=0n;for(let k=0;k<c.length;k++)u+=c[k]*3n**BigInt(k)*5n**BigInt(b-k);
+  eq("I568 exact Gaussian correlation polynomial",v,u);
+  let deriv=poly(a-1,b-1);
+  for(let k=1;k<c.length;k++)eq("I568 exact Price coefficient",BigInt(k)*c[k],BigInt(a*b)*deriv[k-1]);
+  eq("I569 exact covariance integral",c.slice(1).reduce((x,y)=>x+y,0n),mom(a+b)-mom(a)*mom(b));
+  for(let m=1;m<=c.length;m++){
+   const low=c.slice(0,m).reduce((x,y)=>x+y,0n);
+   // Taylor remainder at r=1: each monomial derivative integrates to its original coefficient.
+   let rem=0n;for(let k=m;k<c.length;k++){let numerator=c[k]*fact(k)*fact(m-1)*fact(k-m),denominator=fact(k-m)*fact(m-1)*fact(k);rem+=numerator/denominator}
+   eq("I570 exact polynomial remainder",low+rem,mom(a+b));
+  }
+ }
+ return {cases,exact,maxerr,groups};
+}
+console.log(JSON.stringify({chordGaussianAudit:auditChordGaussian()},null,2));
