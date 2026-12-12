@@ -1341,3 +1341,54 @@ function auditGaussianInformation(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({gaussianInformationAudit:auditGaussianInformation()},null,2));
+
+function auditGIG(){
+ let cases=0,maxerr=0;const groups={};
+ function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);cases++;maxerr=Math.max(maxerr,e);groups[g]=(groups[g]||0)+1}
+ const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function quad(f,a,b,step=.2){let n=Math.ceil((b-a)/step),h=(b-a)/n/2,sum=0;for(let j=0;j<n;j++){let c=a+(2*j+1)*h;for(let i=0;i<4;i++)sum+=h*W[i]*(f(c-h*X[i])+f(c+h*X[i]))}return sum}
+ function Z(p,a,b){return quad(u=>Math.exp(p*u-a*Math.exp(u)-b*Math.exp(-u)),-20,20)}
+ function fact(n){let v=1;for(let j=2;j<=n;j++)v*=j;return v}
+ for(const p of [-2,-.5,0,.75,2])for(const a of [.5,1,2])for(const b of [.4,1.3]){
+  let z=Z(p,a,b);
+  ck("I663 reciprocal",Z(-p,b,a),z);
+  for(const c of [.4,2])ck("I663 scaling",Z(p,a/c,b*c),c**p*z);
+  for(const q of [-1,.5,2]){
+   let lhs=quad(u=>Math.exp((p+q)*u-a*Math.exp(u)-b*Math.exp(-u)-.3*Math.exp(u)-.2*Math.exp(-u)),-20,20)/z;
+   ck("I663 tilted moment",lhs,Z(p+q,a+.3,b+.2)/z);
+   ck("I664 recurrence",a*Z(p+q+1,a,b)/z,((p+q)*Z(p+q,a,b)+b*Z(p+q-1,a,b))/z)
+  }
+ }
+ for(const a of [.4,1,2])for(const c of [.3,1,2]){
+  let z=Z(-.5,a,c*c);
+  ck("I665 IG normalization",z,Math.sqrt(Math.PI)/c*Math.exp(-2*c*Math.sqrt(a)));
+  for(const s of [.2,1,3])ck("I665 transform",Z(-.5,a+s,c*c)/z,Math.exp(-2*c*(Math.sqrt(a+s)-Math.sqrt(a))));
+  for(const d of [.5,1.5])for(const t of [.4,1,3]){
+   function dens(x,c){return c/Math.sqrt(Math.PI)*x**(-1.5)*Math.exp(-a*x-c*c/x+2*c*Math.sqrt(a))}
+   let v=quad(x=>dens(x,c)*dens(t-x,d),0,t,.01);
+   ck("I665 convolution density",v,dens(t,c+d))
+  }
+ }
+ for(const p of [1,2,4])for(const a of [.7,2])for(const b of [.6,1.5]){
+  let norm=a**p/(fact(p-1)*Z(-p,a,b)),norm2=b**p/(fact(p-1)*Z(-p,b,a));
+  ck("I666 factorized normalization",norm,norm2);
+  for(const u of [.2,.8,2])for(const v of [.3,1,3]){
+   let x=1/(u+v),y=v/(u*(u+v)),jac=1/(u*u*(u+v)**2);
+   let lhs=norm*x**(-p-1)*y**(p-1)*Math.exp(-a*x-b/x-a*y)*jac;
+   let rhs=norm2*u**(-p-1)*v**(p-1)*Math.exp(-b*u-a/u-b*v);
+   ck("I666 Jacobian factorization",lhs,rhs)
+  }
+ }
+ for(const p of [-.5,1,2])for(const a of [.8,2])for(const b of [.4,1.2])for(const beta of [-.7,0,.9]){
+  let z=Z(p,a,b);
+  for(const w of [-1,0,1.5]){
+   let A=a+beta*beta/2,B=b+w*w/2,P=p-.5;
+   let h=quad(u=>{let t=Math.exp(u);return Math.exp(p*u-a*t-b/t-(w-beta*t)**2/(2*t))/Math.sqrt(2*Math.PI*t)},-20,20)/z;
+   ck("I667 mixed density",h,Math.exp(beta*w)*Z(P,A,B)/(Math.sqrt(2*Math.PI)*z));
+   let h1=quad(u=>{let t=Math.exp(u);return Math.exp((p+1)*u-a*t-b/t-(w-beta*t)**2/(2*t))/Math.sqrt(2*Math.PI*t)},-20,20)/z;
+   ck("I667 posterior mean",h1/h,Z(P+1,A,B)/Z(P,A,B))
+  }
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({gigAudit:auditGIG()},null,2));
