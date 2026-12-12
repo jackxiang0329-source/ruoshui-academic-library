@@ -1524,3 +1524,41 @@ function auditBetaJacobi(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({betaJacobiAudit:auditBetaJacobi()},null,2));
+
+function auditGammaPoissonSpectrum(){
+ let cases=0,maxerr=0;const groups={};function ck(g,a,b){let e=Math.abs(a-b)/Math.max(1,Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(g+" "+a+" != "+b+" err "+e);maxerr=Math.max(maxerr,e);cases++;groups[g]=(groups[g]||0)+1}
+ function rising(a,n){let r=1;for(let j=0;j<n;j++)r*=a+j;return r}
+ function fact(n){return rising(1,n)}
+ function C(n,k){let v=1;for(let j=1;j<=k;j++)v*= (n-j+1)/j;return v}
+ function lag(a,n){return Array.from({length:n+1},(_,j)=>(-1)**j*rising(a+j,n-j)/(fact(j)*fact(n-j)))}
+ function meix(a,c,n,k){let v=0;for(let j=0;j<=Math.min(n,k);j++)v+=C(k,j)*(1-1/c)**j*rising(a+j,n-j)/fact(n-j);return v}
+ function inner(p,q,a){let z=0;for(let i=0;i<p.length;i++)for(let j=0;j<q.length;j++)z+=p[i]*q[j]*rising(a,i+j);return z}
+ for(const a of [.5,1,2.5,4])for(const c of [.2,.45,.7]){
+  let t=c/(1-c),weights=[(1-c)**a];for(let k=1;k<=350;k++)weights.push(weights[k-1]*c*(a+k-1)/k);
+  ck("I683 NB mass",weights.reduce((s,v)=>s+v,0),1);
+  ck("I683 NB mean",weights.reduce((s,v,k)=>s+k*v,0),a*t);
+  for(let n=0;n<=4;n++){
+   let p=lag(a,n),norm=rising(a,n)/fact(n);
+   for(let m=0;m<=n;m++){
+    ck("I684 Laguerre norm",inner(p,lag(a,m),a),m===n?norm:0);
+    ck("I684 Meixner norm",weights.reduce((s,v,k)=>s+v*meix(a,c,n,k)*meix(a,c,m,k),0),m===n?norm/c**n:0)
+   }
+   for(const k of [0,1,3,8,12]){
+    let l=p.reduce((s,v,j)=>s+v*rising(a+k,j)/(1+t)**j,0);
+    ck("I685 posterior Laguerre",l,c**n*meix(a,c,n,k))
+   }
+   for(const x of [.2,1,3,6]){
+    let w=Math.exp(-t*x),sum=0;for(let k=0;k<=180;k++){sum+=w*meix(a,c,n,k);w*=t*x/(k+1)}
+    let L=p.reduce((s,v,j)=>s+v*x**j,0);
+    ck("I685 reverse Poisson",sum,L)
+   }
+  }
+  for(const u of [0,.4,2])for(const v of [0,.6,3]){
+   let z=(1+t)**2/((1+t+u)*(1+t+v));
+   ck("I687 joint Laplace",weights.reduce((s,w,k)=>s+w*z**(a+k),0),(1+u+v+(1-c)*u*v)**(-a))
+  }
+  ck("I686 linear sharpness",a*t/Math.sqrt(a*(a*t*(1+t))),Math.sqrt(c))
+ }
+ return {cases,maxerr,groups}
+}
+console.log(JSON.stringify({gammaPoissonSpectrumAudit:auditGammaPoissonSpectrum()},null,2));
