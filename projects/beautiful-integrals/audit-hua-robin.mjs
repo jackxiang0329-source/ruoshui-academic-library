@@ -2144,3 +2144,29 @@ function auditRingFourier(){
  return {cases,maxerr,groups}
 }
 console.log(JSON.stringify({ringFourierAudit:auditRingFourier()},null,2));
+
+// I765--I768: 有限样例复核，不替代一般证明。
+function auditBoxPotentials(){
+let count=0,max=0;
+function eq(a,b,label){const e=Math.abs(a-b)/Math.max(1,Math.abs(a),Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(label+": "+e);count++;max=Math.max(max,e);}
+function sim(f,a,b,n=256){let z=f(a)+f(b);for(let i=1;i<n;i++)z+=(i%2?4:2)*f(a+(b-a)*i/n);return z*(b-a)/(3*n);}
+function J(a,b,c){return b*Math.asinh(c/Math.hypot(a,b))+c*Math.asinh(b/Math.hypot(a,c))-a*Math.atan(b*c/(a*Math.hypot(a,b,c)));}
+for(const a of [.7,1,1.6])for(const b of [.8,1.1,1.5])for(const c of [.9,1.2,1.4]){
+eq(sim(y=>sim(z=>1/Math.hypot(a,y,z),0,c),0,b),J(a,b,c),"I766 面积分");
+let solid=0;for(const [A,B,C] of [[a,b,c],[b,c,a],[c,a,b]])solid+=A*sim(y=>sim(z=>Math.hypot(A,y,z)**(-3),0,C),0,B);
+eq(solid,Math.PI/2,"I767 临界通量");
+const vol=(a*J(a,b,c)+b*J(b,c,a)+c*J(c,a,b))/2;
+// 先解析积分 z，再用 Duffy 分区与 u=w^2 消除端点低阶奇性。
+const direct=sim(w=>sim(v=>w===0?0:2*a*b*w**3*Math.asinh(c/(w*w*Math.hypot(a,b*v))),0,1),0,1,1024)
+ +sim(w=>sim(v=>w===0?0:2*a*b*w**3*Math.asinh(c/(w*w*Math.hypot(a*v,b))),0,1),0,1,1024);
+eq(vol,direct,"I765/766 体积分");
+}
+eq(1.5*J(1,1,1),3*Math.log((1+Math.sqrt(3))/Math.sqrt(2))-Math.PI/4,"I766 立方体特值");
+for(const a of [.5,1,1.5,2])for(const t of [.1,.5,1,2,4]){
+const h=2/a**2*sim(u=>(a-u)*Math.exp(-t*u*u),0,a,1024);
+const erf=2/Math.sqrt(Math.PI)*sim(v=>Math.exp(-v*v),0,a*Math.sqrt(t),1024);
+eq(h,Math.sqrt(Math.PI)/(a*Math.sqrt(t))*erf+Math.expm1(-a*a*t)/(a*a*t),"I768 一维乘积因子");
+}
+return {count,max};
+}
+console.log("I765--I768",auditBoxPotentials());
