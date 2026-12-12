@@ -47,7 +47,6 @@ g=(1-t)/(1+t)**2
 eq('JS034-derivative', S.diff(g,t),(t-3)/(1+t)**3)
 eq('JS034-min',g.subs(t,3),-S.Rational(1,8))
 eq('JS034-max',S.limit(g,t,0,dir='+'),1)
-eq('JS036', (x**3+2*x*x+1)/(x*x-1), x+2+(x+3)/(x*x-1))
 eq('JS037', S.diff(x*S.exp(-x*x),x,2),2*x*(2*x*x-3)*S.exp(-x*x))
 eq('JS039', S.limit((S.atan(x)-x+x**3/3)/x**5,x,0),S.Rational(1,5))
 V=S.symbols('V', positive=True)
@@ -90,11 +89,6 @@ F=x*x+x**6/3-x-x**3/3
 eq('JS070-first',S.diff(F,x).subs(x,2),63)
 eq('JS070-second',S.diff(F,x,2).subs(x,2),158)
 eq('JS071-critical',S.solve(x*x-1,x)[0],-1)
-a_pos=S.symbols('a_pos',positive=True)
-I=S.Rational(1,3)-a_pos+4*a_pos**S.Rational(3,2)/3
-eq('JS072-middle',S.integrate(a_pos-x*x,(x,0,S.sqrt(a_pos)))+S.integrate(x*x-a_pos,(x,S.sqrt(a_pos),1)),I)
-eq('JS072-critical',S.diff(I,a_pos).subs(a_pos,S.Rational(1,4)),0)
-eq('JS072-minimum',I.subs(a_pos,S.Rational(1,4)),S.Rational(1,4))
 p=x*x-3*x+2
 eq('JS073',S.integrate(p,(x,0,1))-S.integrate(p,(x,1,2))+S.integrate(p,(x,2,3)),S.Rational(11,6))
 p=S.symbols('p', real=True)
@@ -105,7 +99,6 @@ eq('JS078',S.integrate(S.sin(x)**6,(x,0,S.pi/2)),5*S.pi/32)
 eq('JS079',S.log(1+(2*S.sqrt(2))**2)/2,S.log(3))
 # 定积分应用 9 道。
 eq('JS080',S.integrate(a15*x-(1+1/a15)*x*x,(x,0,a15*a15/(a15+1))),a15**5/(6*(a15+1)**2))
-eq('JS081',2*S.integrate(x-x**3,(x,0,1)),S.Rational(1,2))
 eq('JS082',S.pi/2-2*S.pi*S.integrate((t*t-S.Rational(1,2))**2,(t,1/S.sqrt(2),1)),S.pi*(4+2*S.sqrt(2))/15)
 eq('JS083-shell',2*S.pi*S.integrate(x*(2*x-x*x),(x,0,2)),8*S.pi/3)
 eq('JS083-washer',S.pi*S.integrate(x-x*x/4,(x,0,4)),8*S.pi/3)
@@ -179,11 +172,6 @@ eq('JS030-derivative',S.diff(f,x)/x,3*x*S.sin(1/x)-S.cos(1/x))
 eq('JS030-sequence1',S.cos(2*n*S.pi),1)
 eq('JS030-sequence2',S.cos((2*n+1)*S.pi),-1)
 eq('JS032',1/(S.E-1),(S.log(S.E)-S.log(1))/(S.E-1))
-f=x**3-3*t*t*x
-eq('JS035-derivative',S.diff(f,x),3*(x*x-t*t))
-eq('JS035-maximum-comparison',f.subs(x,2)-f.subs(x,-t),2*(1-t)*(t+2)**2)
-eq('JS035-minimum-comparison',f.subs(x,-1)-f.subs(x,t),(2*t-1)*(t+1)**2)
-eq('JS035-endpoint-comparison',f.subs(x,2)-f.subs(x,-1),9*(1-t*t))
 f=x**3-3*x+1
 for k,v in [(-2,-1),(-1,3),(0,1),(1,-1),(2,3)]:
     eq('JS040-value'+str(k),f.subs(x,k),v)
@@ -279,6 +267,31 @@ eq('JS059-primitive',S.diff(u19,x)/(2*S.sqrt(2))*(S.sqrt(2)/(S.sqrt(2)*u19-1)-S.
 eq('JS066-symmetric-integrand',S.sin(x)*S.cos(x)/(S.sin(x)+S.cos(x))**2,(1-1/(S.sin(x)+S.cos(x))**2)/2)
 eq('JS066-tangent-integral',S.integrate(1/(1+t)**2,(t,0,S.oo)),1)
 eq('JS066-value',S.pi/4*(S.pi/4-R19(1,2)),S.pi*(S.pi-2)/16)
+# 第二十轮：计算题四道替换后的实际题目关键式。
+v20=1+t
+z20=1/S.sqrt(v20*v20-1)
+g20=S.sqrt(1+x*x)-x/v20
+eq('JS035-stationary',S.diff(g20,x).subs(x,z20),0)
+eq('JS035-convex',S.diff(g20,x,2),1/(1+x*x)**S.Rational(3,2))
+eq('JS035-path-value',2*g20.subs(x,z20),2*S.sqrt(v20*v20-1)/v20)
+d20=2*S.sqrt((v20+1)/(v20-1))
+eq('JS035-boundary',d20/v20+2*S.sqrt(v20*v20-1)/v20,d20)
+# 用正倒数变量进行渐近展开，避免在负半轴误用根式符号。
+u20=S.symbols('u20',positive=True)
+F20=S.sqrt(1+u20*u20)/u20*(S.pi/2-S.atan(u20))
+eq('JS036-asymptote-series',S.series(F20,u20,0,3).removeO(),S.pi/(2*u20)-1+S.pi*u20/4-u20*u20/6)
+eq('JS036-cancel',S.series(F20-S.pi/(2*u20)+1-S.pi*u20/(4*(1+u20*u20)),u20,0,3).removeO(),-u20*u20/6)
+# 将参数限制在 (0,1) 后核对半角代换及积分。
+a20=1/(1+t); D20=(1-a20)**2+(1+a20)**2*u20*u20
+eq('JS072-substitution', (1-2*a20*(1-u20*u20)/(1+u20*u20)+a20*a20)*(1+u20*u20),D20)
+eq('JS072-integral',S.integrate(2/D20,(u20,0,S.oo)),S.pi/(1-a20*a20))
+eq('JS072-derivative',S.pi/a20+(a20*a20-1)*S.pi/(1-a20*a20)/a20,0)
+eq('JS072-inversion',a*a*(1-2*S.cos(x)/a+1/(a*a)),1-2*a*S.cos(x)+a*a)
+d20=S.symbols('d20',positive=True)
+A20=2*S.acos(d20/2)-d20*S.sqrt(4-d20*d20)/2
+eq('JS081-derivative',S.diff(A20,d20),-S.sqrt(4-d20*d20))
+eq('JS081-endpoint',A20.subs(d20,2),0)
+eq('JS081-leading',4*S.sqrt(2)*S.integrate(S.sqrt(u20),(u20,0,d20/2))/d20**S.Rational(3,2),S.Rational(4,3))
 covered={k.split('-')[0] for k in checks}
 print(f'计算题专项检查：{sum(checks.values())}/{len(checks)}；覆盖 {len(covered)} 个题号')
 if not all(checks.values()):
