@@ -2426,3 +2426,36 @@ function auditCycleSpectra(){
  return {count,max};
 }
 console.log("I796--I800",auditCycleSpectra());
+
+
+// I801--I804：有限环面谱积、零模与扭转比值、长宽比极限抽检。
+function auditTorusDeterminants(){
+ let count=0,max=0,asym=0;
+ function eq(a,b,label){let e=Math.abs(a-b)/Math.max(1,Math.abs(a),Math.abs(b));if(!Number.isFinite(e)||e>1e-9)throw Error(label+": "+e);count++;max=Math.max(max,e);}
+ function u(k,N){return 2*Math.asinh(Math.sin(Math.PI*k/N));}
+ function direct(N,M,phi,skip){let v=0;for(let k=0;k<N;k++)for(let l=0;l<M;l++){if(skip&&k===0&&l===0)continue;v+=Math.log(4*Math.sin(Math.PI*k/N)**2+4*Math.sin((2*Math.PI*l+phi)/(2*M))**2);}return v;}
+ function corr(N,M,phi){let v=0;for(let k=1;k<N;k++){let q=Math.exp(-M*u(k,N));v+=Math.log1p(-2*q*Math.cos(phi)+q*q);}return v;}
+ function sumu(N){let v=0;for(let k=1;k<N;k++)v+=u(k,N);return v;}
+ function etaLog(r){let v=-Math.PI*r/12;for(let k=1;k<=200;k++)v+=Math.log1p(-Math.exp(-2*Math.PI*r*k));return v;}
+ for(const N of [3,4,5,7,12,20])for(const M of [3,4,8,13,24]){
+ let p=direct(N,M,0,true),z=2*Math.log(M)+M*sumu(N)+corr(N,M,0);
+ eq(p,z,"I801 pseudodeterminant");eq(p,direct(M,N,0,true),"I801 symmetry");
+ for(const phi of [.1,.5,1.3,Math.PI]){
+ let d=direct(N,M,phi,false),b=Math.log(4*Math.sin(phi/2)**2)+M*sumu(N)+corr(N,M,phi);
+ eq(d,b,"I803 twisted determinant");
+ eq(d-p+2*Math.log(M),Math.log(4*Math.sin(phi/2)**2)+corr(N,M,phi)-corr(N,M,0),"I804 ratio");
+ }
+ }
+ for(const r of [.5,1,2,3]){
+ eq(etaLog(1/r),.5*Math.log(r)+etaLog(r),"I802 aspect symmetry");
+ for(const N of [32,64,128,256]){let M=N*r, v=corr(N,M,0),limit=4*(etaLog(r)+Math.PI*r/12);
+ if(Math.abs(v-limit)*N*N>20)throw Error("I802 limit");asym++;
+ for(const phi of [.4,1.2,Math.PI]){
+ let lim=0;for(let k=1;k<=200;k++){let q=Math.exp(-2*Math.PI*r*k);lim+=2*(Math.log1p(-2*q*Math.cos(phi)+q*q)-2*Math.log1p(-q));}
+ let e=Math.abs(corr(N,M,phi)-corr(N,M,0)-lim)*N*N;if(e>30)throw Error("I804 limit");asym++;
+ }
+ }
+ }
+ return {count,max,asym};
+}
+console.log("I801--I804",auditTorusDeterminants());
