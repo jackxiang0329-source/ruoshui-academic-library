@@ -30,9 +30,13 @@ for order,value in [(1,0),(2,0),(3,6)]:
 f=(-x+S.sqrt(12-3*x*x))/2
 for order,value in [(1,-1),(2,-S.Rational(2,3)),(3,-S.Rational(2,3))]:
     eq('JS019-order'+str(order),S.diff(f,x,order).subs(x,1),value)
-eq('JS024-first',S.limit(1+t**S.Rational(4,3),t,0),1)
-eq('JS024-second',S.limit(S.Rational(7,3)*t**S.Rational(1,3),t,0),0)
-eq('JS024-second-form',S.diff(t+t**S.Rational(7,3),t,2),S.Rational(28,9)*t**S.Rational(1,3))
+# JS024: exact polynomial residual after matching through order nine.
+b57,e57=S.symbols('b57 e57', real=True)
+x57=t**3+t**5
+y57=x57+b57*t**6+2*b57*t**8+e57*t**9
+eq('JS024-residual',S.expand(y57-x57-b57*x57**2-e57*x57**3),-b57*t**10-e57*(3*t**11+3*t**13+t**15))
+eq('JS024-order10',S.limit((y57-x57-b57*x57**2-e57*x57**3)/t**10,t,0),-b57)
+eq('JS024-order11',S.limit((y57-x57-b57*x57**2-e57*x57**3).subs(b57,0)/t**11,t,0),-3*e57)
 
 # 对隐式方程的局部二阶泰勒多项式回代：核对至二次项。
 y=2-S.log(2)*x+S.log(2)*x*x/2
