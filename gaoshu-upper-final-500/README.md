@@ -234,7 +234,7 @@ python3 verify_pdf.py build/elegantbook/main.pdf
 
 编辑原始分册后先执行 `python3 assemble.py` 同步派生正文。正式构建输出 `build/elegantbook/main.pdf`、`main.log`、`build-result.json`；构建脚本验证实际文档类并拒绝缺字、溢出、未定义引用等指定日志错误。缺少 ElegantBook 时可使用 `python3 build_book.py --compat` 做兼容诊断，产物位于 `build/compat/`，不可作为正式成书。
 
-当前状态：第七十六轮源码修订完成；竞赛级编者初审276道（55.2%），较难综合140道，旧压轴待复评84道。正式ElegantBook编译、全量历史回归与视觉终审仍未完成。
+当前状态：第七十七轮源码修订完成；竞赛级编者初审279道（55.8%），较难综合137道，旧压轴待复评84道。正式ElegantBook编译、全量历史回归与视觉终审仍未完成。
 
 
 ## 第二十八轮：计算题竞赛化专项
@@ -434,3 +434,7 @@ python3 verify_pdf.py build/elegantbook/main.pdf
 ## 第七十六轮：退化反函数连续模与四拐点分岔
 
 原位升级 TK031、TK042，完整重写解析。竞赛级编者初审276道（55.2%），较难综合140，旧压轴待复评84；专项有限数值核验 4589 项通过，独立结构断言 547 项通过。未运行原Python合稿、全量历史数学回归、正式编译及语义视觉终审。[审校记录](audit/round-76.md) · [修订明细](revision76.tsv) · [数学抽检](verify_revision76.js)。
+
+## 第七十七轮：高阶导数根交错、奇次对数原函数零点、高斯端点层
+
+原位升级 TK033、TK054、TK057，完整重写解析。竞赛级编者初审279道（55.8%），较难综合137，旧压轴待复评84；专项有限检查 962 项通过、独立结构断言 569 项通过。未运行原Python合稿、全量历史回归、正式编译及语义视觉终审。[审校记录](audit/round-77.md) · [修订明细](revision77.tsv) · [数学抽检](verify_revision77.js)。
