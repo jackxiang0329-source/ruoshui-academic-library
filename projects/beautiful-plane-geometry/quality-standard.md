@@ -4,7 +4,7 @@
 
 ## 1. 项目基线与续接（P0）
 
-**第121轮续接更新：** 最新正文 blob 为 `83d074468dcdcc56dcefefb65e6d0b6178ea66b5`。158/161已精选重组，158为闭凸集最近点投影与严格分离定理，原平行体多边形证明迁入161，166引用同步。实际本地280页复编、111个回归脚本均通过，现行300幅图均有编译证据；历史视觉记录173幅。以 `math-review-round121.md` 及后续实际版本为准；远端CI仍失败，独立数学、文献及逐页视觉终审待完成。
+**第122轮续接更新：** 最新正文 blob 为 `a27936f39ff9c1cebbeb57e38eea61c9c485c7af`。136补齐垂心重合分类；136、159、210三幅图重绘、独立编译渲染及目视初核通过。本地280页复编、112个回归脚本均通过，现行300幅图具编译证据，历史视觉记录173幅。以 `math-review-round122.md` 及后续实际版本为准；远端CI仍失败，语义去重、独立数学、文献与逐页视觉终审待完成。
 
 - 仓库：jackxiang0329-source/ruoshui-math-notes；项目：projects/beautiful-plane-geometry；主分支 main。保持 ElegantBook 4.7、作者署名“三千弱水杂谈”、15个主题章节、300条永久编号及300幅独立TikZ主图。未经明确授权，不推翻既有架构或修改其他项目。
 - 每次新会话先读本规范、README、最新 math-review-round*.md、catalog.json、dependency-index.json、publication-checklist.md 与最新源码/上传包，按真实版本和证据选择未验收任务；不得仅根据轮次或历史回复断言完成。
