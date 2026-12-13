@@ -1479,7 +1479,7 @@ I100 中 $\chi(D)=1$，三条边均为测地线，故光滑段 $k_g=0$。角点�
 乘积 Gaussian 积分给 $\int_{\mathbb R^d}e^{-|x|^2}dx=\pi^{d/2}$。用极坐标得到 $s_{d-1}\int_0^\infty e^{-r^2}r^{d-1}dr=s_{d-1}\Gamma(d/2)/2$。又 $\omega_d=s_{d-1}\int_0^1r^{d-1}dr=s_{d-1}/d$，即得。$d=3$ 时恢复球面积与体积公式。
 \end{proof}
 \Source{G098--G100（高维推广）}
-\IntEntry{I112}{正弦幂的复 Fourier 系数}
+\IntEntry{I112}{正弦幂的 Fourier 自相关与谱方差}
 设整数 $n\ge0$、$0\le m\le n$。则
 \[
  \int_{-\pi}^{\pi}\sin^n x\,e^{-i(2m-n)x}dx
@@ -1487,9 +1487,18 @@ I100 中 $\chi(D)=1$，三条边均为测地线，故光滑段 $k_g=0$。角点�
 \]
 \begin{proof}
 展开 $(e^{ix}-e^{-ix})^n/(2i)^n$，乘复指数后由正交性仅保留指数为 $2m-n$ 的项。取实部得到 C017：偶数 $n$ 时为 $(-1)^{m+n/2}2\pi2^{-n}\binom nm$，奇数时为零。取负虚部得到 C018：奇数 $n$ 时为 $(-1)^{m+(n+1)/2}2\pi2^{-n}\binom nm$，偶数时为零。
-亦可直接从 I86 得出：$\sin x=\cos(x-\pi/2)$，周期换元后 Fourier 系数乘 $e^{-i(2m-n)\pi/2}$，与上式相同。故本条标记为合并候选，保留编号作交叉阅读，不重复认定独立性。
+亦可直接从 I86 得出：$\sin x=\cos(x-\pi/2)$，周期换元后 Fourier 系数乘 $e^{-i(2m-n)\pi/2}$，与上式相同。故相移系数只作下述自相关的前置工具。
+进一步令 $f(x)=\sin^n x$（$n\ge1$），$C_n(t)=\int_{-\pi}^{\pi}f(x)f(x+t)dx$。由周期正交和 Vandermonde 卷积，
+\[
+ \frac{C_n(t)}{C_n(0)}=\frac{\sum_{m=0}^n\binom nm^2 e^{i(2m-n)t}}{\binom{2n}n}.
+\]
+设 $J_n=\int_{-\pi}^{\pi}\sin^{2n}x\,dx$。由周期分部积分及 Beta 积分（DLMF 5.12.1），$J_n/J_{n-1}=(2n-1)/(2n)$，所以
+\[
+ -\frac{C_n''(0)}{C_n(0)}=\frac{\int_{-\pi}^{\pi}|f'|^2dx}{J_n}=\frac{n^2}{2n-1}.
+\]
+用 $1-\cos u\le u^2/2$ 逐项估计谱和，得到锐界 $0\le1-C_n(t)/C_n(0)\le n^2t^2/[2(2n-1)]$；锐性来自 $t\to0$ 的二阶 Taylor 展开。原相移式作为前置，不重复计为母公式。
 \end{proof}
-\par\smallskip\noindent\textbf{同源阅读：}\hyperref[int:I86]{I86}。等价坐标式：周期相移，不重复计为独立母公式。\par
+\par\smallskip\noindent\textbf{同源阅读：}\hyperref[int:I86]{I86}。相移系数作为前置；本条深化自相关与锐误差界。\par
 \Source{C017、C018}
 \IntEntry{I113}{Dirichlet 核的积分质量}
 对整数 $n\ge0$，
@@ -3017,7 +3026,7 @@ $[\alpha+\beta+(2n-k-1)\gamma]m_k=[\alpha+(n-k)\gamma]m_{k-1}$。迭代并用对
 在 I88 的 Selberg 积分令 $\beta=B$，各变量代为 $x_i/B$，整体乘 $B^{n\alpha+n(n-1)\gamma}$。当 $B\ge2$，延拓为零的权 $(1-x_i/B)^{B-1}\mathbf1_{x_i<B}$ 不超过 $e^{-x_i/2}$，而 Vandermonde 幂最多多项式增长，故控制收敛。右端用 Gamma 比值渐近 $\Gamma(B+u)/\Gamma(B+v)\sim B^{u-v}$，各幂恰抵消，得到公式。$\gamma=1$ 时恢复 I203；本条的新增价值在连续耦合参数。
 \end{proof}
 \Source{新增：Selberg 积分 I88 的 Laguerre 极限}
-\IntEntry{I241}{B 型根系的 Gaussian 积分}
+\IntEntry{I241}{B 型根系的球面积分与径向分解}
 设 $\alpha>0,\gamma\ge0$，则
 \[
  \int_{\mathbb R^n}e^{-\sum_i u_i^2}
@@ -3029,8 +3038,15 @@ $[\alpha+\beta+(2n-k-1)\gamma]m_k=[\alpha+(n-k)\gamma]m_{k-1}$。迭代并用对
 \]
 \begin{proof}
 被积函数对每个变量为偶函数；限制在正象限并乘 $2^n$ 后令 $x_i=u_i^2$，各 Jacobian 的 $1/2$ 恰好抵消，得到 I240。$\alpha=\gamma+1/2$ 对应 B 型各根采用同一幂参数的情形。本条为 I240 的根系坐标形式，保留几何解释而不另计相同母公式。
+进一步记 $h(u)=\prod_i|u_i|^{2\alpha-1}\prod_{i<j}|u_i^2-u_j^2|^{2\gamma}$、$\kappa=n\alpha+n(n-1)\gamma$，则 $h$ 齐次次数为 $2\kappa-n$。极坐标与 Tonelli 给出球面标准面积测度下的积分
+\[
+ \int_{S^{n-1}}h(\omega)d\sigma(\omega)
+ =\frac{2}{\Gamma(\kappa)}\prod_{j=0}^{n-1}
+ \frac{\Gamma(\alpha+j\gamma)\Gamma(1+(j+1)\gamma)}{\Gamma(1+\gamma)}.
+\]
+其中 $n=1$ 时球面为两点，采用计数测度。因为径向因子积分为 $\int_0^\infty e^{-r^2}r^{2\kappa-1}dr=\Gamma(\kappa)/2$（DLMF 5.2.1），球面积分有限。将 Gaussian 权归一化，$|u|^2$ 与方向独立，前者密度为 $t^{\kappa-1}e^{-t}/\Gamma(\kappa)$，后者密度与 $h$ 成正比；这是同一极坐标乘积测度的结论。
 \end{proof}
-\par\smallskip\noindent\textbf{同源阅读：}\hyperref[int:I240]{I240}。等价坐标式：平方换元，不重复计数。\par
+\par\smallskip\noindent\textbf{同源阅读：}\hyperref[int:I240]{I240}。平方换元作为前置；本条深化球面积分与径向分解。\par
 \Source{新增：B 型根系与 Laguerre--Selberg 积分}
 \IntEntry{I242}{Dixon--Anderson 导出的 Selberg 递推}
 记 $S_n(\alpha,\beta,\gamma)$ 为 I88 的积分，$\alpha,\beta,\gamma>0$，则
@@ -19616,5 +19632,15 @@ Christoffel 函数与点质量：\hyperref[int:I701]{I701}\par
 对数积分尾界与有限部 $C_0$：\hyperref[int:I829]{I829}、\hyperref[int:I888]{I888}\par
 最优采样与方差：\hyperref[int:I963]{I963}\par
 最优传输 $W_1$ 与有限矩重建：\hyperref[int:I990]{I990}、\hyperref[int:I1000]{I1000}\par
+Fourier 自相关与谱方差：\hyperref[int:I86]{I86}、\hyperref[int:I112]{I112}\par
+Selberg 积分与根系球面权：\hyperref[int:I88]{I88}、\hyperref[int:I240]{I240}、\hyperref[int:I241]{I241}\par
+模反演与完成函数：\hyperref[int:I243]{I243}、\hyperref[int:I244]{I244}\par
+Askey--Wilson 权与移参：\hyperref[int:I263]{I263}、\hyperref[int:I264]{I264}\par
+球面径向分解与 Gamma 分布：\hyperref[int:I241]{I241}\par
+严格对数凸性：\hyperref[int:I427]{I427}\par
+单纯形投影密度：\hyperref[int:I503]{I503}\par
+矩阵 Beta 对数协方差：\hyperref[int:I201]{I201}\par
+格林核与径向源：\hyperref[int:I534]{I534}、\hyperref[int:I535]{I535}\par
+独立指数谱尾概率界：\hyperref[int:I783]{I783}\par
 \endgroup
 \end{document}
