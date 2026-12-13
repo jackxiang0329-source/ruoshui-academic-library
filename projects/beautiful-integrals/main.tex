@@ -13767,4 +13767,141 @@ Fourier 反演定理给出连续有界密度。
 例如 I885 的极端退化情形阈值为 $n/2$。
 \end{proof}
 \Source{新增：I280、I882、I885、I890；绝对可积 Fourier 反演}
+\chapter{随机游走 Bessel 密度的光滑性与热正则化误差}
+沿用 I892，设 $n\ge5$，固定各步长 $a_j>0$。
+记 $\Phi(r)=\prod_{j=1}^nJ_0(a_jr)$、$\gamma=n/2-2>0$，
+$g$ 为终点向量的二维概率密度。
+由 I892，$|\Phi(r)|\le C(1+r)^{-n/2}$。
+本章所有常数允许依赖步长及固定阶数。
+
+\IntEntry{I893}{Bessel 乘积密度的高阶导数与临界连续模}
+对非负整数 $k<\gamma$，$g\in C^k(\mathbb R^2)$，
+且每个 $k$ 阶偏导数有绝对收敛的 Fourier 积分表示。
+记 $\beta=\gamma-k$，则对 $0<h=|x-x'|\le1/2$ 及 $|\nu|=k$，
+\[
+ |\partial^\nu g(x)-\partial^\nu g(x')|
+ \le C_k\begin{cases}
+ h^\beta,&0<\beta<1,\\
+ h\log(e/h),&\beta=1,\\
+ h,&\beta>1.
+ \end{cases}
+\]
+\begin{proof}
+在 Fourier 反演公式中，每次求导乘以一个频率分量
+（采用逆变换指数 $e^{-i\xi\cdot x}$）。
+$k$ 阶被积函数绝对值由
+$|\xi|^k C(1+|\xi|)^{-n/2}$ 控制，
+极坐标下尾部指数为 $-1-\beta<-1$。
+逐次用支配收敛证明求导公式及连续性。
+比较两点的指数因子，差绝对值不超过
+$\min(2,h|\xi|)$。半径 $0<r<1$ 的积分为 $O(h)$；
+其余部分由常数倍
+\[
+ h\int_1^{1/h}r^{-\beta}\,dr+
+ \int_{1/h}^{\infty}r^{-1-\beta}\,dr
+\]
+控制，逐一计算即得三种连续模。
+在 $\beta=1$ 不声称一般都有 Lipschitz 界。
+本条仅提供一致的充分光滑性条件，并非每个空间点的最优局部阶数。
+\end{proof}
+\Source{新增：I77、I280、I892；加权 Fourier 反演与频率分割}
+
+\IntEntry{I894}{原点径向 Taylor 展开的绝对积分系数}
+记 $g(x)=G(|x|)$。设整数 $k\ge0$ 满足 $2k<\gamma$，
+并取 $0<\eta\le2$、$2k+\eta<\gamma$。则
+\[
+ G(u)=\sum_{j=0}^k c_j u^{2j}+O(u^{2k+\eta}),\qquad
+ c_j=\frac{(-1)^j}{2\pi\,4^j(j!)^2}
+ \int_0^\infty r^{2j+1}\Phi(r)\,dr .
+\]
+\begin{proof}
+旋转不变性与极坐标 Fourier 反演给出
+$G(u)=(2\pi)^{-1}\int_0^\infty r\Phi(r)J_0(ur)\,dr$。
+由角平均，$J_0(v)$ 是 $\cos(v\cos\theta)$ 的平均值。
+余弦 Taylor 展开及
+$(2\pi)^{-1}\int_0^{2\pi}\cos^{2j}\theta\,d\theta
+=(2j)!/(4^j(j!)^2)$（Beta 换元）给出前 $k+1$ 项。
+对 $|v|\le1$，余项为 $O(|v|^{2k+2})$；
+对 $|v|\ge1$，由 $|J_0(v)|\le1$ 与多项式界，
+余项为 $O(|v|^{2k})$。合并为
+$O(|v|^{2k+\eta})$。加权积分的尾部指数
+$1+2k+\eta-n/2<-1$，故可逐项积分并控制余项。
+不将绝对收敛条件外的形式系数视为通常反常积分。
+\end{proof}
+\Source{新增：I47、I892、I893；角平均 Taylor 余项}
+
+\IntEntry{I895}{Gaussian 热正则化的分阶余项估计}
+定义 $\tau>0$ 时的热正则化
+$g_\tau=g*K_\tau$，其中
+$K_\tau(x)=(4\pi\tau)^{-1}e^{-|x|^2/(4\tau)}$。
+设 $2k<\gamma$、$k\ge0$ 为整数，$\beta=\gamma-2k$。
+当 $0<\tau\le1/2$ 时，
+\[
+ \left\|g_\tau-\sum_{j=0}^k\frac{\tau^j}{j!}\Delta^jg\right\|_\infty
+ \le C_k\begin{cases}
+ \tau^{k+\beta/2},&0<\beta<2,\\
+ \tau^{k+1}\log(e/\tau),&\beta=2,\\
+ \tau^{k+1},&\beta>2.
+ \end{cases}
+\]
+特别地 $g_\tau(0)=(4\pi\tau)^{-1}\mathbb E e^{-R^2/(4\tau)}$，
+且各阶系数可由 I894 的绝对积分计算。
+\begin{proof}
+Gaussian 的 Fourier 乘子为 $e^{-\tau|\xi|^2}$；
+I893 保证 $\Delta^jg$ 的 Fourier 表示绝对收敛，
+乘子为 $(-|\xi|^2)^j$。
+对 $v\ge0$，Taylor 余项由
+$C_k v^k\min(v,1)$ 控制（$v\le1$ 用余项公式，
+$v\ge1$ 用指数及多项式界；$k=0$ 同样成立）。
+于是半径 $r<1$ 部分为 $O(\tau^{k+1})$，
+其余部分由常数倍
+\[
+ \tau^k\left\{\tau\int_1^{\tau^{-1/2}}r^{1-\beta}\,dr+
+ \int_{\tau^{-1/2}}^\infty r^{-1-\beta}\,dr\right\}
+\]
+控制。直接积分得所列三种界，且不依赖空间点。
+原点等式由卷积定义及终点概率测度的偶对称性得到。
+在原点，$\Delta^jg(0)=4^j(j!)^2c_j$：
+可直接比较 I894 的系数与 Laplace 乘子的积分公式，
+无需对 Taylor 余项作形式微分。
+\end{proof}
+\Source{新增：I882、I887、I893、I894；Gaussian 乘子与分阶误差}
+
+\IntEntry{I896}{随机游走密度的精确 Sobolev 临界指数}
+采用 Fourier 定义的非齐次 Sobolev 空间 $H^s(\mathbb R^2)$，
+对于任意实数 $s$，
+\[
+ g\in H^s(\mathbb R^2)\quad\Longleftrightarrow\quad
+ s<(n-2)/2 .
+\]
+该阈值与固定正步长的具体取值无关，包括极端退化闭合模型。
+\begin{proof}
+由 Plancherel 及径向对称性，判定积分为
+$\int_0^\infty (1+r^2)^s r|\Phi(r)|^2\,dr$。
+I892 的衰减上界给出充分条件 $2s+1-n<-1$。
+为证明必要性，使用 NIST DLMF 10.17.3 的固定阶实轴渐近式
+$J_0(t)=\sqrt{2/(\pi t)}\{\cos(t-\pi/4)+O(t^{-1})\}$。
+因步长固定且严格正，乘积平方给出
+\[
+ |\Phi(r)|^2=\frac{(2/\pi)^n}{r^n\prod_j a_j}
+ \{P(r)+O(r^{-1})\},\qquad
+ P(r)=\prod_j\cos^2(a_jr-\pi/4).
+\]
+有限三角多项式 $Q(r)=\prod_j\cos(a_jr-\pi/4)$
+可将相同频率合并为 $\sum_\lambda b_\lambda e^{i\lambda r}$。
+它不恒为零（各余弦零点的有限并为可数集），
+故 $\sum_\lambda |b_\lambda|^2=M>0$。
+对 $P=|Q|^2$，任意非零频率在 $[T,2T]$ 上的积分
+一致为 $O(1)$，所以
+$\int_T^{2T}P(r)\,dr=MT+O(1)$。
+误差 $O(r^{-1})$ 在同区间积分为 $O(1)$，
+故 $r^n|\Phi(r)|^2$ 的积分下界为正常数倍 $T$。
+在 $[T,2T]$ 上 $(1+r^2)^s r^{1-n}$ 与
+$T^{2s+1-n}$ 双边可比。原判定积分的每个充分大二进区间
+贡献至少为正常数倍 $T^{2s+2-n}$。
+当 $s\ge(n-2)/2$ 时，这些贡献不趋零，故积分发散；
+端点亦排除。证明不依赖步长频率有理无关，
+也未把 Sobolev 阈值等同于逐点经典可微阶数。
+\end{proof}
+\Source{新增：I77、I892、I893；NIST DLMF 10.17.3（https://dlmf.nist.gov/10.17.3），Plancherel 与有限频率平均}
 \end{document}
