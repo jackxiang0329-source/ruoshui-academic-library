@@ -9,6 +9,12 @@ ROOT = Path(__file__).resolve().parent
 # 第十八至二十二轮新标准编者初评：选择具有非例行构造、严格锐界/反例或多层推理的题目。
 # 旧版“压轴”标签不自动等价于竞赛级；所有未复评项保持待复评。
 COMPETITION = {
+    'TK016':'半角共轭显式求解全参数轨道，带余项六阶展开及初值恢复',
+    'TK029':'逐阶相位导数归纳，固定相位序列反证必要性，逐阶差商确定两种严格不同的临界',
+    'TK032':'三点等幅交错构造、仿射差的符号冲突与唯一极形，任意区间双端锐极限',
+    'TK058':'选择端点消失的积分因子并作任意阶几何和，正则化对数尾积分，严格确定有限部分',
+    'TK065':'分瓣唯一驻点、原函数有向变化与总变差转换，峰值三阶修正及可求和余项',
+    'TK084':'双曲边界函数全参数分类、沿两支消去参数导数比较面积，并给出远端归一化尺度',
     'TK015':'把连续变量拆成整数与小数相位，精确分离主振荡与二阶余项，以紧区间双向构造刻画联合聚点曲线并分类零点连续可导性',
     'TK051':'辨别非单射映射的方向变化并在两折返点拼接原函数，处理临界参数奇点可去性，以导数比较求全轴精确一致误差与平方根尺度',
     'TK083':'证明闭环的单射与双分支次序，用有向垫圈积分和全微分消除非单调参数，借有限区间分部积分递推精确计算三次有理核',
@@ -306,7 +312,7 @@ def main():
         score=len(a&b)/max(1,len(a|b))
         if score>=0.55:candidates.append((score,i,j))
     candidates.sort(key=lambda r:(-r[0],r[1],r[2]))
-    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-66.tsv'
+    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-67.tsv'
     if args.check: assert qpath.read_text(encoding='utf-8')==near,'候选清单过期'
     else:qpath.write_text(near,encoding='utf-8')
     print('500/500 个主考点标签互异；规范化题干完全重复 0 组；待语义复核候选',len(candidates),'组')
