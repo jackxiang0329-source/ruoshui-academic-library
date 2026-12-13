@@ -4,7 +4,7 @@
 
 ## 1. 项目基线与续接（P0）
 
-**第119轮续接更新：** 第118轮正文、工作流与审校证据已同步主分支；最新正文 blob 为 `a5c6dff4008b5057dc7e7917cc820554b8bb9c6e`，本地整书280页复编、108个回归脚本均通过。原第118轮未同步描述属于历史基线，不再作为待办。下一轮以 `math-review-round119.md` 及更新的实际版本为准；远端CI、独立数学终审、文献及视觉验收仍待完成。
+**第120轮续接更新：** 第118轮成果已同步；最新正文 blob 为 `f32d09e50bf30f304b06f7feac1d8eb3ab63e2d0`。044/045已去重，045为折弦中点定理；266插图图文同页。本地279页整书复编及109个回归脚本均通过，300幅图具现行编译证据。以 `math-review-round120.md` 及后续实际版本为准；远端CI仍失败，独立数学终审、文献及逐页视觉验收待完成。
 
 - 仓库：jackxiang0329-source/ruoshui-math-notes；项目：projects/beautiful-plane-geometry；主分支 main。保持 ElegantBook 4.7、作者署名“三千弱水杂谈”、15个主题章节、300条永久编号及300幅独立TikZ主图。未经明确授权，不推翻既有架构或修改其他项目。
 - 每次新会话先读本规范、README、最新 math-review-round*.md、catalog.json、dependency-index.json、publication-checklist.md 与最新源码/上传包，按真实版本和证据选择未验收任务；不得仅根据轮次或历史回复断言完成。
