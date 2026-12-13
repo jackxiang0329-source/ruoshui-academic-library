@@ -13,7 +13,8 @@ def eq(key, actual, expected):
         print(key, "差值：", residual)
 
 eq("TK049", 6*S.Rational(4,3)**2 - 3*S.Rational(4,3)**3, S.Rational(32,9))
-eq("TK079", S.integrate(x*x*S.exp(-a*x), (x,0,S.oo)), 2/a**3)
+eq("TK079-kernel", a*S.integrate(S.exp(-a*x)*x*(1-x),(x,0,1))/(1-S.exp(-a)), (1+S.exp(-a))/(a*(1-S.exp(-a)))-2/a**2)
+eq("TK079-fourth", S.limit(((1+S.exp(-a))/(a*(1-S.exp(-a)))-2/a**2-S.Rational(1,6)+a*a/360)/a**4,a,0,dir="+"), S.Rational(1,15120))
 r = (S.sqrt(5)-1)/2
 t0 = 1/S.sqrt(2)
 A = S.Rational(1,2)-x*x
