@@ -29,7 +29,7 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compat", action="store_true", help="显式使用 ctexbook；不作为正式 ElegantBook 版本")
-    parser.add_argument("--math", action="store_true", help="在编译前运行全部数学抽检脚本（需 SymPy）")
+    parser.add_argument("--math", action="store_true", help="在编译前运行仓库中的历史数学抽检脚本（需 SymPy、Node.js）")
     args = parser.parse_args()
     mode = "compat" if args.compat else "elegantbook"
     cls = "ctexbook.cls" if args.compat else "elegantbook.cls"
@@ -46,9 +46,17 @@ def main():
         raise SystemExit("缺少文档类 " + cls + "；请安装所需文档类。正式构建不自动降级。")
     run([sys.executable, "assemble.py", "--check"])
     run([sys.executable, "verify_topics.py", "--check"])
+    math_scripts = []
     if args.math:
-        for script in ("verify_math.py", "verify_calculation.py", "verify_proof.py", "verify_revision12.py", "verify_revision13.py", "verify_revision14.py", "verify_revision15.py", "verify_revision16.py", "verify_revision17.py", "verify_revision18.py", "verify_revision19.py", "verify_revision20.py", "verify_revision21.py", "verify_revision22.py", "verify_revision23.py", "verify_revision24.py", "verify_revision25.py", "verify_revision26.py", "verify_revision27.py", "verify_revision28.py", "verify_revision29.py", "verify_revision30.py", "verify_revision31.py"):
-            run([sys.executable, script])
+        math_scripts = ["verify_math.py", "verify_calculation.py", "verify_proof.py"]
+        revisions = sorted(
+            (p for p in ROOT.glob("verify_revision*") if re.fullmatch(r"verify_revision\d+\.(py|js)", p.name)),
+            key=lambda p: (int(re.search(r"\d+", p.name).group()), p.suffix))
+        math_scripts.extend(p.name for p in revisions)
+        if any(s.endswith(".js") for s in math_scripts) and not shutil.which("node"):
+            raise SystemExit("数学历史抽检需要 Node.js；不得跳过 JavaScript 检查。")
+        for script in math_scripts:
+            run(["node" if script.endswith(".js") else sys.executable, script])
     source = "compat.tex" if args.compat else "main.tex"
     cmd = ["xelatex", "-interaction=nonstopmode", "-halt-on-error",
            "-file-line-error", "-jobname=main", "-output-directory=" + str(out), source]
@@ -66,13 +74,13 @@ def main():
     inputs = ["main.tex", "cover.tex", "assemble.py", "01-fill.tex", "02-choice.tex",
               "03-judgment.tex", "04-calculation.tex", "05-proof.tex",
               "generated/questions.tex", "generated/answers.tex", "generated/index.tex",
-              "verify_topics.py", "topic-register.tsv", "audit/topic-similarity-83.tsv"]
+              "verify_topics.py", "topic-register.tsv", "audit/topic-similarity-84.tsv"]
     if args.compat:
         inputs.append("compat.tex")
     elif (ROOT / "elegantbook.cls").is_file():
         inputs.append("elegantbook.cls")
     if args.math:
-        inputs += ["verify_math.py", "verify_calculation.py", "verify_proof.py", "verify_revision12.py", "verify_revision13.py", "verify_revision14.py", "verify_revision15.py", "verify_revision16.py", "verify_revision17.py", "verify_revision18.py", "verify_revision19.py", "verify_revision20.py", "verify_revision21.py", "verify_revision22.py", "verify_revision23.py", "verify_revision24.py", "verify_revision25.py", "verify_revision26.py", "verify_revision27.py", "verify_revision28.py", "verify_revision29.py", "verify_revision30.py", "verify_revision31.py"]
+        inputs += math_scripts
     passed = not any(issues.values())
     result = {
         "mode": mode,
@@ -81,6 +89,7 @@ def main():
         "log_check_passed": passed,
         "issues": issues,
         "math_scripts_run": args.math,
+        "math_script_files": math_scripts,
         "visual_review_completed": False,
         "inputs_sha256": {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in inputs},
         "pdf_sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(),
