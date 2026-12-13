@@ -11,7 +11,13 @@ for(let t of [.001,.003,.01]){let x=t-Math.log1p(t);near((t*t-2*x)/x**1.5,4*Math
 for(let u of [-3,-1,-.2,0,.2,1,3]){let G2=v=>2*v*(1+v*v)/(2+v*v)**3,h=1e-5;near((G2(u+h)-G2(u-h))/(2*h)*(1+u*u)/(2+u*u),2*(1+u*u)*(1-u*u)*(3*u*u+2)/(2+u*u)**5,1e-9,"JS025")}
 for(let x of [.01,.03,.05,-.01,-.03])near(Math.abs(Math.sin(x)-x*Math.cos(x))/Math.abs(x)**3,1/3,.001,"JS030");
 for(let n=0;n<=8;n++)for(let x of [.1,.3,.5,1]){let r=simp(t=>t**(2*n+2)/(1+t*t),0,x,2000),top=x**(2*n+3)/(2*n+3);ok(r<=top+1e-12&&r>=top/(1+x*x)-1e-12,"JS031")}
-for(let a of [.1,.5,1,2,4])for(let t of [.1,.5,1,2,5])ok(Math.log(t/a)-t<=-Math.log(a)-1+1e-12,"JS033");
+function checkJS033(){
+let checks=0;
+for(let a of [.1,.5,1,2,4])for(let ratio of [1.01,1.1,1.5,2,5]){let b=a*ratio,G=Math.sqrt(a*b),L=(b-a)/Math.log(b/a),A=(a+b)/2;if(!(a<G&&G<L&&L<A&&A<b))throw Error("JS033 order");checks++}
+for(let t of [.001,.002,.005,.01,.02]){let v=(Math.sinh(t)/t-1)/(Math.cosh(t)-1);if(Math.abs(v-1/3)>t*t/10+1e-8)throw Error("JS033 local ratio");checks++}
+return checks;
+}
+count+=checkJS033();
 for(let i=-100;i<=100;i++)for(let a of [-1,0,1,4,8]){let t=(i/10)**2;ok(1+a*(1-t)/(1+t)**2>=-1e-12,"JS034")}
 for(let k of [.1,.5,1,2,3,5]){let r=Math.max(1,(2/k)**(1/3)),S=t=>k*t*t+4/t;for(let i=0;i<100;i++)ok(S(r)<=S(1+i/10)+1e-12,"JS041")}
 for(let k of [1,1.5,2,4,10])for(let j=0;j<100;j++){let t=k+j/10;ok((t+1)/Math.sqrt(1+t*t)<=(k+1)/Math.sqrt(1+k*k)+1e-12,"JS043")}
