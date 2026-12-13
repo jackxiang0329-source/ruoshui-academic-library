@@ -9,6 +9,10 @@ ROOT = Path(__file__).resolve().parent
 # 第十八至二十二轮新标准编者初评：选择具有非例行构造、严格锐界/反例或多层推理的题目。
 # 旧版“压轴”标签不自动等价于竞赛级；所有未复评项保持待复评。
 COMPETITION = {
+    'XZ076':'全轴单调支分割、极值点二阶反演求根距、逃逸根的对数二次校正',
+    'PD055':'构造连续窄峰的二阶导数，以双重尾积分同时实现凸性、单调性、低阶衰减和有限积分，否定高阶衰减',
+    'JS081':'圆弓高度精确分配、统一根式余项和一阶分配修正抵消，求非整数阶的第二个渐近系数',
+    'JS092':'周期积分因子化为常系数平均漂移、精确相容判据及零均值归一化控制参数退化后的统一极限',
     'TK076':'零端等价比较、非线性相位换元、半周期柯西必要性及绝对积分级数比较确定完整参数边界',
     'TK081':'切线交点精确消元、平移后比较曲率积分核、对数高阶消去给出面积范围及最佳渐近尺度',
     'TK093':'倒数线性化后按参数根的位置与重数分类最大解区间，区分内部二重爆破与定义域端点二重爆破',
@@ -234,7 +238,7 @@ def main():
         score=len(a&b)/max(1,len(a|b))
         if score>=0.55:candidates.append((score,i,j))
     candidates.sort(key=lambda r:(-r[0],r[1],r[2]))
-    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-43.tsv'
+    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-44.tsv'
     if args.check: assert qpath.read_text(encoding='utf-8')==near,'候选清单过期'
     else:qpath.write_text(near,encoding='utf-8')
     print('500/500 个主考点标签互异；规范化题干完全重复 0 组；待语义复核候选',len(candidates),'组')
