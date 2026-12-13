@@ -16981,4 +16981,173 @@ $(\sum_j\sqrt{a_j})^2/N$，由 Cauchy--Schwarz 得出；
 整数算法不需要将该连续分配直接取整。
 \end{proof}
 \Source{新增：I963；离散边际收益、交换判据与异方差采样}
+\chapter{广义正交积分、最优实验设计与矩空间极值}
+续 I960--I968。设实连续向量函数 $\Phi$ 的分量在
+紧区间 $X=[a,b]$ 上线性独立。对概率测度 $\pi$ 记
+$M_\pi=\int_X\Phi(x)\Phi(x)^{\mathsf T}d\pi(x)$，
+称为信息矩阵。本章只在 $M_\pi$ 正定时使用其逆；
+设计最优性均针对所声明的误差模型。
+
+\IntEntry{I969}{广义幂矩外推的最优信息设计与全变差等价}
+沿用 I965 的广义幂向量 $\Phi(x)$，记
+$v=(1,0,\ldots,0)^{\mathsf T}$，最优符号测度
+$\nu_*=\sum_j w_j\delta_{x_j}$，$\rho=\sum_j|w_j|$，
+最优对偶函数 $p=c^{\mathsf T}\Phi$。
+则
+\[
+ \min_{\pi:\,M_\pi>0}v^{\mathsf T}M_\pi^{-1}v=\rho^2,
+ \qquad \pi_*=\sum_j\frac{|w_j|}{\rho}\delta_{x_j}
+\]
+是唯一最优概率设计。其最优信息权重函数为
+$\Phi^{\mathsf T}M_{\pi_*}^{-1}v=\rho p$ 于 $X$。
+\begin{proof}
+对任意正定设计令 $g=\Phi^{\mathsf T}M_\pi^{-1}v$。
+则 $\int\Phi g\,d\pi=v$，故符号测度 $g\,d\pi$
+满足原矩条件，且
+\[
+ \rho\le\int|g|d\pi\le(\int g^2d\pi)^{1/2}
+ =(v^{\mathsf T}M_\pi^{-1}v)^{1/2}.
+\]
+I965 的全部支撑节点评价向量线性独立，
+且 $w_j\ne0$，所以 $M_{\pi_*}$ 正定。
+又因 $p(x_j)=\operatorname{sgn}w_j$，
+$\rho M_{\pi_*}c=\sum_j w_j\Phi(x_j)=v$。
+因此 $M_{\pi_*}^{-1}v=\rho c$，
+而 $\int p^2d\pi_*=1$，故达到下界。
+任一达到下界的设计在两次不等式中均取等，
+由 I965 的唯一性知 $g\,d\pi=\nu_*$，
+由 Cauchy--Schwarz 等号知 $|g|=\rho$ 几乎处处，
+从而 $\pi=|\nu_*|/\rho$。
+若采用独立同方差的线性回归采样，
+理想连续预算 $N$ 的最小预测方差为 $\sigma^2\rho^2/N$；
+实际整数分配仍须按 I963、I968 处理。
+\end{proof}
+\Source{新增：I961、I963、I965；信息矩阵与全变差最优设计}
+
+\IntEntry{I970}{预测方差最优性缺口的正积分恒等式}
+沿用 I969，任取正定概率设计 $\pi$，令
+$g_\pi=\Phi^{\mathsf T}M_\pi^{-1}v$。
+则有精确分解
+\[
+ \begin{split}
+ v^{\mathsf T}M_\pi^{-1}v-\rho^2
+ ={}&\int(g_\pi-\rho p)^2d\pi\\
+ &+\rho^2\int(1-p^2)d\pi .
+ \end{split}
+\]
+若方差缺口不超过 $\eta$，且
+$E_\delta=\{x:\operatorname{dist}(x,S)\ge\delta\}$ 非空，
+$S$ 为 I965 的接触点集，则
+\[
+ \pi(E_\delta)\le
+ \frac{\eta}{\rho^2\min_{E_\delta}(1-p^2)}.
+\]
+近最优概率设计在弱拓扑下趋于唯一最优设计 $\pi_*$。
+\begin{proof}
+由矩条件 $\int g_\pi p\,d\pi=c^{\mathsf T}v=\rho$，
+展开平方并利用 $\pi(X)=1$ 即得恒等式。
+两项皆非负，故第二项给出集中界，
+分母严格正来自 I965 的精确接触集。
+第一项给出 $\|g_\pi-\rho p\|_{L^2(\pi)}\le\sqrt\eta$。
+因 $\Phi$ 在紧区间上有界，
+$\int\Phi\,\rho p\,d\pi$ 与 $v$ 之差趋于零。
+任一近最优设计序列的弱收敛子列极限
+（紧区间上的概率测度弱紧）必支撑在 $S$，
+且满足 $\int\Phi\,\rho p\,d\pi=v$。
+节点评价矩阵可逆，故其节点质量唯一，
+等于 $|w_j|/\rho$。每个子列的极限相同，
+由弱紧性即得全序列收敛。
+不宣称原设计的全变差距离趋零，也不要求
+信息矩阵在所有非最优设计上具有统一逆界。
+\end{proof}
+\Source{新增：I966、I969；正平方余项及对偶接触集集中}
+
+\IntEntry{I971}{行列式最优设计的积分灵敏度与二次模型锐例}
+设 $\Phi:X\to\mathbb R^d$ 连续且分量线性独立。
+正定设计 $\pi_*$ 最大化 $\det M_\pi$ 的充要条件为
+\[
+ \Phi(x)^{\mathsf T}M_{\pi_*}^{-1}\Phi(x)\le d
+ \quad(x\in X).
+\]
+此时上式在 $\pi_*$ 几乎处处取等。
+在 $X=[-1,1]$、$\Phi=(1,x,x^2)^{\mathsf T}$ 时，
+唯一最优设计为 $(-1,0,1)$ 三点各质量 $1/3$，
+最大行列式为 $4/27$，且灵敏度函数为
+\[
+ 3-\frac92 x^2(1-x^2).
+\]
+\begin{proof}
+所有信息矩阵组成有限维紧凸集：
+它是紧集 $\{\Phi(x)\Phi(x)^{\mathsf T}\}$ 的凸包
+（有限维 Carathéodory 定理及积分逼近）。
+分量线性独立保证存在正定信息矩阵，
+故行列式最大值为正。
+若 $\pi_*$ 最优，沿 $(1-t)\pi_*+t\delta_x$
+对 $\log\det M$ 在 $t=0$ 求右导数，得
+$\operatorname{tr}(M_*^{-1}(\Phi\Phi^{\mathsf T}-M_*))
+=\Phi^{\mathsf T}M_*^{-1}\Phi-d\le0$。
+反之若灵敏度条件成立，则对任意正定 $M$，
+设 $\lambda_i$ 为 $M_*^{-1/2}MM_*^{-1/2}$ 的特征值，
+\[
+ \log\det M-\log\det M_*=\sum_i\log\lambda_i
+ \le\operatorname{tr}(M_*^{-1}M)-d\le0.
+\]
+奇异矩阵行列式为零，不可能改善最优值。
+等号仅在所有 $\lambda_i=1$ 时成立，
+故最优信息矩阵唯一，但一般不保证设计测度唯一。
+灵敏度在最优测度下的积分为 $d$，
+于是几乎处处取等。
+二次模型直接计算
+$M_*=\left(\begin{smallmatrix}1&0&2/3\\0&2/3&0\\2/3&0&2/3\end{smallmatrix}\right)$，
+其行列式与逆给出所列公式。
+灵敏度等号仅在 $-1,0,1$，故任一最优测度支撑于此；
+由一、二阶矩等于 $0,2/3$ 及总质量为一，
+得三点质量各 $1/3$，证明唯一性。
+此目标优化整体信息体积，不等同于 I969 的单一目标方差。
+\end{proof}
+\Source{新增：I960、I964、I969；行列式方向导数与信息灵敏度等价定理}
+
+\IntEntry{I972}{外部区间多项式预测的端点极小极大设计}
+设 $X=[a,b]$，$a<b$，$q\ge1$，
+$\Phi=(1,x,\ldots,x^q)^{\mathsf T}$，
+目标区间 $[c,d]$ 满足 $c<d\le a$。
+记预测方差因子
+$V_\pi(t)=\Phi(t)^{\mathsf T}M_\pi^{-1}\Phi(t)$。
+则任意正定设计的 $V_\pi(t)$ 在 $(-\infty,a]$
+严格递减，且
+\[
+ \min_{\pi:M_\pi>0}\max_{t\in[c,d]}V_\pi(t)
+ =T_q\!\left(\frac{2c-a-b}{b-a}\right)^2 .
+\]
+唯一最优设计的支撑为升序 Chebyshev 极值节点
+$x_j=(a+b)/2-(b-a)\cos(j\pi/q)/2$，
+质量为 $|\ell_j(c)|/\sum_k|\ell_k(c)|$，
+其中 $\ell_j$ 为这些节点的 Lagrange 基多项式。
+\begin{proof}
+对 $\pi$ 的次数不超过 $q$ 的多项式空间作
+Gram--Schmidt 正交化，得到标准正交多项式 $P_k$，
+取最高次系数为正。正定性保证每阶范数非零。
+对 $k\ge1$，$P_k$ 在 $(a,b)$ 内恰有 $k$ 个单实根：
+若变号根不足 $k$ 个，以这些根的首一乘积乘 $P_k$，
+所得函数在区间上同号，且在至少一个支撑点非零
+（正定性保证至少 $q+1$ 个不同支撑点），
+其积分不能为零，与低阶正交性矛盾。
+因此在 $t\le a$，$|P_k(t)|$ 是严格递减的正函数，
+因每个因子均为根与 $t$ 的正距离。
+由正交基变换
+$V_\pi(t)=\sum_{k=0}^q P_k(t)^2$，
+故 $V_\pi$ 严格递减，最大值在 $c$。
+令 $p(x)=(-1)^q T_q((2x-a-b)/(b-a))$。
+其区间绝对值不超过一，在升序极值节点取 $(-1)^j$。
+由于 $c<a$，$\ell_j(c)$ 的符号为 $(-1)^j$，
+且 $\sum_j\ell_j(c)\Phi(x_j)=\Phi(c)$。
+故对偶下界 $p(c)$ 由该插值权重的绝对值和达到。
+与 I969 相同的 Cauchy--Schwarz 及等号论证给出
+最优方差 $p(c)^2$ 和所列概率质量。
+对偶接触点只有上述 $q+1$ 个，
+由矩阵可逆及等号条件得到唯一性。
+这解决了单侧外部区间的最大预测方差问题；
+跨越采样区间两侧的目标集合不由本结论覆盖。
+\end{proof}
+\Source{新增：I956、I960、I969；正交多项式根、再生核及端点最优设计}
 \end{document}
