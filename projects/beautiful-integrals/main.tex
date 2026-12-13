@@ -17480,4 +17480,178 @@ $m_2\le1$。候选 $M_*=I$ 的线性方向项
 不声称一般模型的距离阶必达到 $\sqrt\lambda$。
 \end{proof}
 \Source{新增：I973、I976、I978；岭正则化、Frobenius 二次缺口与矩极值}
+\chapter{积分算子与谱逼近}
+本章由有限维积分信息矩阵转向 Hilbert 空间上的积分算子，
+讨论分区投影、迹范数、Galerkin 余项和随机特征采样。
+已有 Fredholm 行列式及特殊核谱见 I219--I221、I769、I773，
+此处不重复其推导。
+
+\IntEntry{I981}{分区平均积分核的正交误差与谱逼近}
+设 $(X,\mu)$ 为概率空间，$k\in L^2(X\times X)$ 为实对称核，
+$T$ 为对应的 Hilbert--Schmidt 积分算子。
+取有限可测分区 $C_1,\ldots,C_n$，各块质量 $\mu_i>0$，
+令 $P$ 为块常数子空间的正交投影。
+则 $PTP$ 的积分核为
+\[
+ k_P(x,y)=\frac{1}{\mu_i\mu_j}
+ \int_{C_i}\int_{C_j}k(s,t)d\mu(t)d\mu(s),
+ \quad (x,y)\in C_i\times C_j .
+\]
+其误差满足
+\[
+ \|T-PTP\|_{\rm HS}^2=\|k\|_2^2-\|k_P\|_2^2 .
+\]
+若 $X$ 为紧度量空间，块直径至多 $h$，且
+$|k(x,y)-k(s,t)|\le L(d(x,s)+d(y,t))$，
+则 $\|T-PTP\|_{\rm HS}\le2Lh$。
+当 $T\succeq0$ 时，对降序排列并以零补足的特征值有
+\[
+ |\lambda_j(T)-\lambda_j(PTP)|\le2Lh .
+\]
+\begin{proof}
+$P$ 的作用是对每块取平均；两次应用 Fubini 定理
+得到 $k_P$。它是 $L^2(X\times X)$ 中矩形块常数
+子空间的正交投影，因为每块上 $k-k_P$ 的积分为零。
+Pythagoras 恒等式与积分核的 Hilbert--Schmidt 等距
+给出第一式。对 Lipschitz 核，逐块取平均可得
+$|k-k_P|\le2Lh$，再利用总质量为一。
+若 $T$ 正，则 $PTP$ 亦正。由紧自伴算子的极小极大原理，
+同一单位向量的 Rayleigh 商之差不超过
+$\|T-PTP\|_{\rm op}\le\|T-PTP\|_{\rm HS}$，
+逐阶取极值即得谱误差界。
+有限维空间中只对存在的指标使用该估计；
+无限维空间中有限秩算子的余下特征值取零。
+该论证不依赖点采样核的可定义性。
+\end{proof}
+\Source{新增：I205、I219、I976；条件平均、Hilbert--Schmidt 等距与极小极大原理}
+
+\IntEntry{I982}{正特征积分核的迹缺口与迹范数误差}
+设 $\mathcal H$ 为实可分 Hilbert 空间，
+$\varphi:X\to\mathcal H$ 强可测且
+$\tau=\int\|\varphi(x)\|^2d\mu(x)<\infty$。
+令 $k(x,y)=\langle\varphi(x),\varphi(y)\rangle$，
+$T$ 为其积分算子。沿用 I981 的分区，记
+$\bar\varphi_i=\mu_i^{-1}\int_{C_i}\varphi\,d\mu$。
+则 $T$ 为正迹类算子，$\operatorname{tr}T=\tau$，
+并有精确缺口
+\[
+ \Delta=\operatorname{tr}T-\operatorname{tr}(PTP)
+ =\sum_i\int_{C_i}\|\varphi(x)-\bar\varphi_i\|^2d\mu(x).
+\]
+迹范数满足
+\[
+ \|T-PTP\|_1\le
+ (\sqrt{\tau}+\sqrt{\tau-\Delta})\sqrt{\Delta}
+ \le 2\sqrt{\tau\Delta}.
+\]
+若 $\varphi$ 关于度量为 $L$-Lipschitz，分区直径至多 $h$，
+则 $\Delta\le L^2h^2/2$。
+\begin{proof}
+定义 $F:L^2(\mu)\to\mathcal H$，
+$Ff=\int f(x)\varphi(x)d\mu(x)$。
+由 Parseval 恒等式及 Tonelli 定理，
+$\|F\|_{\rm HS}^2=\int\|\varphi\|^2=\tau$；
+也可对 $\mathcal H$ 的标准正交基逐项计算 $F^*$。
+因此 $T=F^*F$ 正且迹类。
+$FP$ 的特征函数为逐块平均 $\bar\varphi_i$，
+故 $\|FP\|_{\rm HS}^2=\sum_i\mu_i\|\bar\varphi_i\|^2$。
+块内平方展开给出 $\Delta=\|F-FP\|_{\rm HS}^2$。
+用
+$F^*F-(FP)^*FP=F^*(F-FP)+(F-FP)^*FP$
+及 Hilbert--Schmidt 乘积的迹范数不等式即得所列界。
+最后块内方差恒等式为
+\[
+ \int_{C_i}\|\varphi-\bar\varphi_i\|^2d\mu
+ =\frac1{2\mu_i}\int_{C_i}\int_{C_i}
+ \|\varphi(x)-\varphi(y)\|^2d\mu(x)d\mu(y).
+\]
+将 Lipschitz 界代入并求和得 $\Delta\le L^2h^2/2$。
+迹差与迹范数距离并不相等；后者的界来自因子分解。
+\end{proof}
+\Source{新增：I219、I220、I981；特征因子分解、块内方差与 Schatten 乘积}
+
+\IntEntry{I983}{Galerkin 正则预解式的精确能量与残差积分}
+设 $T$ 为实 Hilbert 空间上的有界正自伴算子，
+$\lambda>0$，$A=T+\lambda I$，$P$ 为有限秩正交投影。
+令 $u=A^{-1}f$，并在 $\operatorname{ran}P$ 中取唯一 $u_P$
+满足 $PAu_P=Pf$。记 $e=u-u_P$、$r=f-Au_P$。
+则
+\[
+ \langle f,u\rangle-\langle f,u_P\rangle
+ =\langle Ae,e\rangle=\langle r,A^{-1}r\rangle,
+\]
+且
+\[
+ \frac{\|r\|^2}{\|T\|+\lambda}
+ \le\langle f,u\rangle-\langle f,u_P\rangle
+ \le\frac{\|r\|^2}{\lambda}.
+\]
+此外
+$\langle Ae,e\rangle=\min_{v\in\operatorname{ran}P}
+\langle A(u-v),u-v\rangle$。
+若 $T$ 为积分算子、$P$ 为 I981 的块平均投影，
+则残差可由原积分核作用于块常数函数直接计算。
+\begin{proof}
+$A\succeq\lambda I$ 保证逆及压缩逆存在。
+Galerkin 方程给出 $\langle Ae,v\rangle=0$
+对 $v\in\operatorname{ran}P$ 成立。
+因 $f=Au$，有
+$\langle f,e\rangle=\langle Ae,e\rangle+
+\langle Au_P,e\rangle=\langle Ae,e\rangle$。
+又 $r=Ae$，得残差恒等式。
+由 $\lambda I\preceq A\preceq(\|T\|+\lambda)I$
+反转正定序得残差双侧估计。
+对任意子空间向量 $v$，将 $u-v=e+(u_P-v)$
+代入能量二次型，交叉项消失，余下第二个平方项非负，
+故得最佳逼近性质。
+若为积分核模型，则
+$r(x)=f(x)-\lambda u_P(x)-\int k(x,y)u_P(y)d\mu(y)$，
+其平方范数是可直接估计的积分量。
+因此该结论提供后验误差证书，
+但数值计算残差本身的误差仍需另行控制。
+\end{proof}
+\Source{新增：I978、I981；Galerkin 正交、预解式与能量范数}
+
+\IntEntry{I984}{随机特征协方差的精确均方谱逼近}
+设 $\varphi$ 如 I982，且
+$\int\|\varphi(x)\|^4d\mu(x)<\infty$。
+在 $\mathcal H$ 中定义正迹类协方差型算子
+$C=\int(\varphi\otimes\varphi)d\mu$，
+其中 $(z\otimes z)h=\langle z,h\rangle z$，
+这里不要求特征均值为零。
+取独立同分布样本 $X_1,\ldots,X_N\sim\mu$，
+$\widehat C_N=N^{-1}\sum_j\varphi(X_j)\otimes\varphi(X_j)$。
+则
+\[
+ \mathbb E\|\widehat C_N-C\|_{\rm HS}^2
+ =\frac{1}{N}
+ \left(\int\|\varphi\|^4d\mu-\|C\|_{\rm HS}^2\right).
+\]
+记括号内为 $V$，则对任意 $\delta>0$，
+\[
+ \mathbb P\{\sup_j|\lambda_j(\widehat C_N)-\lambda_j(C)|
+ \ge\delta\}\le\min(1,V/(N\delta^2)).
+\]
+$I982$ 的 $T$ 与 $C$ 的非零特征值及其重数相同。
+\begin{proof}
+由四阶矩条件，$Y=\varphi\otimes\varphi$ 是
+Hilbert--Schmidt 空间中的平方可积随机元，
+且 $\|Y\|_{\rm HS}^2=\|\varphi\|^4$。
+$C=\mathbb EY$，由迹范数可积性也为正迹类。
+独立性与中心化使不同样本的交叉内积期望为零，
+故 $\mathbb E\|\widehat C_N-C\|_{\rm HS}^2
+=N^{-1}\mathbb E\|Y-C\|_{\rm HS}^2$。
+展开平方即得精确公式。
+由极小极大原理，全部相应特征值误差均不超过
+$\|\widehat C_N-C\|_{\rm op}\le\|\widehat C_N-C\|_{\rm HS}$；
+用 Markov 不等式得到概率界，有限维时取合法指标。
+I982 中 $T=F^*F$，而 $C=FF^*$。
+若 $T f=sf$、$s>0$，则 $Ff\ne0$，
+$C(Ff)=sFf$；反向由 $F^*$ 建立，
+两映射在相应特征空间上互为带常数的逆。
+故非零谱及重数一致。
+这给出随机特征对积分算子正谱的均方控制，
+并非对任意非正核或相关样本的无条件保证。
+\end{proof}
+\Source{新增：I220、I963、I982；Hilbert--Schmidt 随机元方差与非零谱对应}
 \end{document}
