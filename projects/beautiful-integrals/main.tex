@@ -6359,8 +6359,13 @@ $2\int_0^1\int_0^u[Q(u)-Q(v)]dv\,du=2\int_0^1(2u-1)Q(u)du$。
 \]
 \begin{proof}
 由 I515 的指示函数积分，$\mathbb E|X-Y|=\int(F(1-G)+G(1-F))dt$。两个同分布差的期望由 I515 给出。各项均有限，因为绝对差不超过两变量绝对值之和。将三式相减并化简即得平方积分。若该积分为零，则两个右连续分布函数几乎处处相同，进而处处相同。因此 $D$ 非负且仅在两分布一致时为零；这里不将 $D$ 本身称为满足三角不等式的距离，其平方根则由 $L^2$ 范数给出度量。
+若两分布共同支撑于 $[a,b]$（$a<b$），令 $W_1=\int_a^b|F-G|dt$（见 I990），则
+\[
+ \frac{2W_1^2}{b-a}\le D(F,G)\le 2W_1.
+\]
+下界来自 Cauchy--Schwarz，上界来自 $|F-G|\le1$。两个系数均锐：端点两点分布的质量之差为 $q\in[0,1]$ 时，$W_1=(b-a)q$、$D=2(b-a)q^2$，其中 $q=1$ 也达到上界。下界等号恰为 $|F-G|$ 在区间内几乎处处恒定；上界等号恰为 $|F-G|\in\{0,1\}$ 几乎处处成立。
 \end{proof}
-\Source{新增：I515；独立样本的指示函数配对}
+\Source{新增：I515；独立样本的指示函数配对；\textbf{关联阅读：}\hyperref[int:I990]{I990}（最优传输的锐比较）}
 \IntEntry{I517}{一维能量距离的特征函数积分}
 沿用 I516，记 $\varphi_X(t)=\mathbb E e^{itX}$、$\varphi_Y(t)=\mathbb E e^{itY}$，则
 \[
@@ -6368,16 +6373,12 @@ $2\int_0^1\int_0^u[Q(u)-Q(v)]dv\,du=2\int_0^1(2u-1)Q(u)du$。
  \frac{|\varphi_X(t)-\varphi_Y(t)|^2}{t^2}dt.
 \]
 \begin{proof}
-由 I56 的余弦差分积分，对任意 $v\in\mathbb R$，
-$|v|=(2/\pi)\int_0^\infty(1-\cos(tv))dt/t^2$。
-对每种绝对差分别应用 Tonelli；独立性给
-$\mathbb E\cos(t(X-Y))=\Re(\varphi_X(t)\overline{\varphi_Y(t)})$，
-以及 $\mathbb E\cos(t(X-X'))=|\varphi_X(t)|^2$ 等。因为三种绝对差均有有限期望，三种积分可作线性组合。代入 I516 后分子正好为 $|\varphi_X-\varphi_Y|^2$，故得所列式。近零处由有限一阶绝对矩得 $\varphi_X-\varphi_Y=O(t)$；无穷端有界，因而积分收敛。本条与 I516 为同一概率量的互补表示，不重复计作独立母式。
-对任意具有边缘分布 $F,G$ 的耦合 $(U,V)$，记 $B=\mathbb E|U-V|$。令 $D_{h,T}$ 为上式仅在 $[h,T]$（$0<h<T$）上的积分，则
+由 I56，$|v|=(2/\pi)\int_0^\infty(1-\cos(tv))dt/t^2$。对 I516 的三种绝对差分别应用 Tonelli；独立性将余弦期望写为特征函数乘积的实部。三项积分有限，合并后分子为 $|\varphi_X-\varphi_Y|^2$，即得上式。
+任取边缘分布为 $F,G$ 的耦合 $(U,V)$，记 $B=\mathbb E|U-V|$。由 $|\varphi_X(t)-\varphi_Y(t)|\le\min(2,B|t|)$，积分在两端收敛。若 $D_{h,T}$ 为上式在 $[h,T]$（$0<h<T$）的积分，则
 \[
  0\le D-D_{h,T}\le\frac2\pi\left(B^2h+\frac4T\right).
 \]
-这是因为 $|\varphi_X(t)-\varphi_Y(t)|\le \min(2,Bt)$，低频端用 $Bt$，高频端用2。若两分布均有有限二阶矩且均值相等，设 $Q=\mathbb EX^2+\mathbb EY^2$。由 $|e^{iu}-1-iu|\le u^2/2$，低频差不超过 $Qt^2/2$，于是可将 $B^2h$ 替换为 $Q^2h^3/12$。这给出有限频带积分的可计算误差证书。
+若二阶矩有限且均值相等，设 $Q=\mathbb EX^2+\mathbb EY^2$。由 $|e^{iu}-1-iu|\le u^2/2$，低频差不超过 $Qt^2/2$，故可将 $B^2h$ 换为 $Q^2h^3/12$。本条为 I516 的互补表示，并给出频带积分的误差证书。
 \end{proof}
 \Source{新增：I56、I516；特征函数乘积与 Tonelli 定理；\textbf{关联阅读：}\hyperref[int:I516]{I516}（互补表示与频域截断证书）}
 \chapter{Pfaffian 积分与反对称矩阵}
@@ -14624,32 +14625,26 @@ $\Re s<\alpha$。且
  \sim \alpha K\log(1/\epsilon).
 \]
 \begin{proof}
-令 $M=2C$，$F(u)=\mathbb P(R\le u)$。由 I885 知 $F(0)=0$、$R\le M$，并有 $F(u)=Ku^\alpha+O(u^{\alpha+1/2})$。层蛋糕公式给出
-\[
- H(s):=\mathbb ER^{-s}=M^{-s}+s\int_0^M u^{-s-1}F(u)\,du.
-\]
-对正实阶由 Tonelli 得式并判定收敛；非正实阶由有界性保证，公式也可由逐点积分得到。复阶取绝对值即化为实部，原积分绝对收敛恰为 $\Re s<\alpha$，该域内可用绝对收敛交换积分。
-固定 $0<b<M$，将 $(0,b)$ 上的 $Ku^\alpha$ 分离，得
+令 $M=2C$、$F(u)=\mathbb P(R\le u)$，由 I885 有 $R\le M$、$F(u)=Ku^\alpha+O(u^{\alpha+1/2})$。由层蛋糕公式（正实阶用 Tonelli，复阶以绝对值控制），原积分绝对收敛恰为 $\Re s<\alpha$，且
 \[
 \begin{aligned}
- H(s)&=\frac{sKb^{\alpha-s}}{\alpha-s}+A(s),\\
- A(s)&=M^{-s}+s\int_0^b u^{-s-1}(F(u)-Ku^\alpha)\,du\\
- &\quad+s\int_b^M u^{-s-1}F(u)\,du.
+ H(s)&:=\mathbb ER^{-s}=\frac{sKM^{\alpha-s}}{\alpha-s}+A(s),\\
+ A(s)&=M^{-s}+s\int_0^M u^{-s-1}(F(u)-Ku^\alpha)\,du.
 \end{aligned}
 \]
-余项界使 $A$ 在 $\Re s<\alpha+1/2$ 内全纯（紧子集上积分及参数导数均受可积函数控制）。故 $H$ 在该半平面亚纯，唯一极点为 $\alpha$，留数 $-\alpha K$，实轴发散系数即 $\alpha K$。特别地，有限部为
+余项及参数导数在紧子集上有可积控制，故 $A$ 在 $\Re s<\alpha+1/2$ 全纯。于是 $H$ 在该域亚纯，唯一极点为 $\alpha$，留数 $-\alpha K$，且有限部为
 \[
- C_0:=\lim_{s\uparrow\alpha}\left(H(s)-\frac{\alpha K}{\alpha-s}\right)
- =A(\alpha)+\alpha K\log b-K.
+ C_0=\lim_{s\uparrow\alpha}\left(H(s)-\frac{\alpha K}{\alpha-s}\right)
+ =A(\alpha)+\alpha K\log M-K.
 \]
-对 $0<\epsilon<b$，截断矩由 Tonelli 等于
+对 $0<\epsilon<M$，截断矩等于
 \[
  M^{-\alpha}+\alpha\int_\epsilon^M u^{-\alpha-1}F(u)\,du
  -\epsilon^{-\alpha}F(\epsilon).
 \]
-代入同一小球余项可得 $\alpha K\log(1/\epsilon)+C_0+O(\sqrt\epsilon)$：被删去的余项积分和边界余项均为 $O(\sqrt\epsilon)$。因此距离截断的有限部恰等于参数极点的有限部，且与辅助分点 $b$ 无关。仅有小球等价式时不能保证有限部存在。
+将小球展开代入，得 $\alpha K\log(1/\epsilon)+C_0+O(\sqrt\epsilon)$；被删去的余项积分和边界余项均为 $O(\sqrt\epsilon)$。两种有限部相同，且不依赖所取上界 $M$。仅有小球等价式不足以保证有限部存在。
 \end{proof}
-\Source{新增：I875、I883、I885；层蛋糕积分与临界夹逼}
+\Source{新增：I875、I883、I885；层蛋糕积分与临界夹逼；\textbf{关联阅读：}\hyperref[int:I887]{I887}（同一小球展开的 Gaussian 变换）}
 \chapter{非极端共线闭合的鞍点积分与四步对数奇性}
 沿用 I881 的平面独立均匀方向模型，所有步长 $a_j>0$。
 本章考虑不同于 I885 的非极端共线闭合，尤其是四步的鞍点情形。
@@ -19583,6 +19578,12 @@ $2^{-n}\sum_{i=0}^j(-1)^i\binom{m}{i}
 \[
  W_1=\frac{2^{-n}}m\sum_{j=0}^{m-1}\binom{m-1}{j}=\frac1m.
 \]
+同一构造的能量距离平方量（I516）亦可精确计算：
+\[
+ D(\mu_n,\nu_n)=\frac{2}{m4^n}\sum_{j=0}^n\binom nj^2
+ =\frac{2}{m4^n}\binom{2n}{n}.
+\]
+最后一步由 Vandermonde 卷积，两种距离给出不同尺度的误差证书。
 重建规则对两组相同矩只能给出同一个输出；
 由 $W_1$ 的三角不等式，至少有一个误差不小于两输入距离的一半。
 同一下界也适用于随机重建规则的最坏情形期望误差：
@@ -19592,5 +19593,25 @@ $2^{-n}\sum_{i=0}^j(-1)^i\binom{m}{i}
 本章最后强调：积分恒等式既能产生精确求解方法，
 也能证明仅凭有限积分信息无法唯一恢复原对象。
 \end{proof}
-\Source{新增：I641、I961、I990；有限差分消矩及精确一维传输距离，本文推导}
+\Source{新增：I641、I961、I990；有限差分消矩及精确一维传输距离，本文推导；\textbf{关联阅读：}\hyperref[int:I516]{I516}（能量距离平方量）}
+\chapter*{术语与符号索引（选读）}
+\phantomsection\addcontentsline{toc}{chapter}{术语与符号索引（选读）}
+下列为基础工具与近期深化专题的入口；符号沿用各专题的局部定义，并非全书统一变量表。点击专题编号可跳转。
+\begingroup\small\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+Beta 与 Gamma 积分：\hyperref[int:I01]{I01}、\hyperref[int:I34]{I34}\par
+Mellin 变换：\hyperref[int:I23]{I23}、\hyperref[int:I34]{I34}\par
+Barnes 引理：\hyperref[int:I59]{I59}\par
+矩阵 Beta 积分：\hyperref[int:I197]{I197}\par
+Laplace 变换与随机谱：\hyperref[int:I269]{I269}、\hyperref[int:I783]{I783}\par
+完全单调性与谱矩：\hyperref[int:I427]{I427}\par
+截断幂与差商：\hyperref[int:I503]{I503}、\hyperref[int:I641]{I641}\par
+分布函数、分位数与能量距离：\hyperref[int:I515]{I515}、\hyperref[int:I516]{I516}、\hyperref[int:I517]{I517}\par
+Dirichlet 格林核：\hyperref[int:I535]{I535}\par
+谱截断与误差：\hyperref[int:I554]{I554}、\hyperref[int:I783]{I783}\par
+矩阵几何平均与 Jensen 缺口：\hyperref[int:I631]{I631}、\hyperref[int:I977]{I977}\par
+Christoffel 函数与点质量：\hyperref[int:I701]{I701}\par
+对数积分尾界与有限部：\hyperref[int:I829]{I829}、\hyperref[int:I888]{I888}\par
+最优采样与方差：\hyperref[int:I963]{I963}\par
+最优传输与有限矩重建：\hyperref[int:I990]{I990}、\hyperref[int:I1000]{I1000}\par
+\endgroup
 \end{document}
