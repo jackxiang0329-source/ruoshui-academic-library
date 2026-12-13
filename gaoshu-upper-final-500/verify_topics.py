@@ -9,6 +9,9 @@ ROOT = Path(__file__).resolve().parent
 # 第十八至二十二轮新标准编者初评：选择具有非例行构造、严格锐界/反例或多层推理的题目。
 # 旧版“压轴”标签不自动等价于竞赛级；所有未复评项保持待复评。
 COMPETITION = {
+    'XZ031':'导数界产生双侧逐点最优包络，证明乘积积分双锐界不可达，构造连续斜率逼近并刻画全部可达值',
+    'PD088':'由逐段弧长反演导数绝对值，按有限零点分区，严格证明任意阶光滑拼接的充要条件和端点符号和，构造非全局反射',
+    'JS098':'指数共轭及零初值卷积拆分共振和非共振频率，任意整数根相位精确积分降阶，统一控制非共振项并求归一化能量',
     'XZ020':'对数归一化与几何级数控制逐尺度误差，构造唯一连续周期轮廓并证明锐常数和聚点集',
     'PD075':'两次参数归一化与微分消去变号障碍，Rolle定理给出零点上界，构造双根反例',
     'JS077':'周期分块与变限求导导出精确相位导数，证明两支极值唯一并求一阶偏移',
@@ -330,7 +333,7 @@ def main():
         score=len(a&b)/max(1,len(a|b))
         if score>=0.55:candidates.append((score,i,j))
     candidates.sort(key=lambda r:(-r[0],r[1],r[2]))
-    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-73.tsv'
+    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-74.tsv'
     if args.check: assert qpath.read_text(encoding='utf-8')==near,'候选清单过期'
     else:qpath.write_text(near,encoding='utf-8')
     print('500/500 个主考点标签互异；规范化题干完全重复 0 组；待语义复核候选',len(candidates),'组')
