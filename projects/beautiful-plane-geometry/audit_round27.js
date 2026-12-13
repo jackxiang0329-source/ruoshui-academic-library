@@ -2,7 +2,7 @@
 function audit(files){
  // 仅解析现行图源中的数值、分数、平方根及两点线性插值；不执行TeX。
  const scalar=raw=>{const x=raw.replace(/\bsqrt\(([-.\d]+)\)/g,(_,n)=>String(Math.sqrt(+n))).replace(/[{}]/g,'');if(!/^[\d.()+*/\-\s]+$/.test(x))throw Error('unsupported coordinate: '+raw);const v=Function('"use strict";return ('+x+')')();if(!Number.isFinite(v))throw Error('nonfinite coordinate: '+raw);return v};
- const coords=s=>{const out={};for(const m of s.matchAll(/\\coordinate \((\w+)\) at \(([^;]+)\);/g)){const [name,raw]=[m[1],m[2]];const k=raw.match(/^\$\((\w+)\)!([-.\d]+)!\((\w+)\)\$$/);if(k){const a=out[k[1]],b=out[k[3]];if(!a||!b)throw Error('missing interpolation endpoint '+name);out[name]=a.map((x,i)=>x+Number(k[2])*(b[i]-x))}else{const pair=raw.split(',');if(pair.length!==2)throw Error('unsupported point '+name);out[name]=pair.map(scalar)}}return out};
+ const coords=s=>{const out={};for(const m of s.matchAll(/\\coordinate \((\w+)\) at \(([^;]+)\);/g)){const [name,raw]=[m[1],m[2]];const k=raw.match(/^\$\((\w+)\)!([-\.\d]+)!\((\w+)\)\$$/);if(k){const a=out[k[1]],b=out[k[3]];if(!a||!b)throw Error('missing interpolation endpoint '+name);out[name]=a.map((x,i)=>x+Number(k[2])*(b[i]-x))}else{const pair=raw.split(',');if(pair.length!==2)throw Error('unsupported point '+name);out[name]=pair.map(scalar)}}return out};
  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,k)=>a.map(v=>v*k),dot=(a,b)=>a[0]*b[0]+a[1]*b[1],cross=(a,b)=>a[0]*b[1]-a[1]*b[0],dist=(a,b)=>Math.hypot(...sub(a,b));
  const line=(p,a,b)=>Math.abs(cross(sub(p,a),sub(b,a)))/dist(a,b);
  const pr=(p,a,b)=>{const u=sub(b,a);return add(a,mul(u,dot(sub(p,a),u)/dot(u,u)))};
