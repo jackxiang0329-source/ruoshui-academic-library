@@ -17310,4 +17310,174 @@ d(\pi'-\pi)$，
 故不能仅凭原测度的微小变化断言预测稳定。
 \end{proof}
 \Source{新增：I970、I973；相对谱扰动、逆矩阵二阶余项与总变差}
+\chapter{积分矩阵的算子凸性、谱正则化与最优设计稳定性}
+续 I973--I976，以下矩阵为有限维实对称矩阵，
+$\preceq$ 表示半正定序，矩阵范数分别用谱范数和 Frobenius 范数。
+
+\IntEntry{I977}{逆矩阵积分 Jensen 不等式的精确平方缺口}
+设 $\pi$ 为概率测度，$A(x)$ 可测且
+$0<\alpha I\preceq A(x)\preceq LI$ 几乎处处，
+记 $M=\int A\,d\pi$、$D(x)=A(x)-M$。
+则
+\[
+ \int A^{-1}d\pi-M^{-1}
+ =M^{-1}\left(\int DA^{-1}D\,d\pi\right)M^{-1}\succeq0.
+\]
+并且
+\[
+ \frac1L M^{-1}\left(\int D^2d\pi\right)M^{-1}
+ \preceq\int A^{-1}d\pi-M^{-1}
+ \preceq\frac1\alpha M^{-1}\left(\int D^2d\pi\right)M^{-1}.
+\]
+矩阵等号成立当且仅当 $A=M$ 几乎处处。
+\begin{proof}
+统一谱界保证所有积分逐元素绝对收敛。
+应用 I973 的预解式恒等式，
+$A^{-1}=M^{-1}-M^{-1}DM^{-1}+M^{-1}DA^{-1}DM^{-1}$。
+积分后线性项为零，得到精确缺口。
+由 $L^{-1}I\preceq A^{-1}\preceq\alpha^{-1}I$，
+分别作合同变换并积分，得到双侧估计。
+若缺口为零，则 $\int D^2d\pi=0$，
+取迹即 $\int\|D\|_{\rm F}^2d\pi=0$，
+故 $D=0$ 几乎处处。逆向显然。
+这比单纯的算子凸不等式给出更多信息：
+积分矩阵的波动直接决定逆矩阵 Jensen 缺口。
+\end{proof}
+\Source{新增：I61、I973、I976；预解式二次余项与算子序}
+
+\IntEntry{I978}{奇异信息矩阵的岭正则化与可估目标判据}
+设 $M\succeq0$，$W\succeq0$，
+$P_0$ 为 $\ker M$ 的正交投影，$M^\dagger$ 为 Moore--Penrose 逆。
+对 $\lambda>0$，有
+\[
+ \operatorname{tr}[W(M+\lambda I)^{-1}]
+ =\lambda^{-1}\operatorname{tr}(WP_0)
+ +\operatorname{tr}(WM^\dagger)-E_\lambda.
+\]
+其中
+\[
+ 0\le E_\lambda\le\lambda\operatorname{tr}[W(M^\dagger)^2].
+\]
+故岭预测泛函具有有限极限当且仅当
+$\operatorname{ran}W\subseteq\operatorname{ran}M$；
+若不成立，其发散首项为 $\operatorname{tr}(WP_0)/\lambda$。
+设 $\mathcal M$ 为紧的信息矩阵集合
+$\{M_\pi:\pi\text{ 为概率设计}\}$。
+定义 $F_0(M)$ 为上述极限（允许 $+\infty$），则
+\[
+ \lim_{\lambda\downarrow0}\min_{M\in\mathcal M}
+ \operatorname{tr}[W(M+\lambda I)^{-1}]
+ =\min_{M\in\mathcal M}F_0(M).
+\]
+岭最优矩阵的每个聚点均为 $F_0$ 的最优解。
+\begin{proof}
+在 $M$ 的标准正交特征基下记特征值为 $s_i$，
+$W$ 在该基下的对角元为 $w_i\ge0$。
+零特征值项为 $w_i/\lambda$，正特征值项用
+$(s_i+\lambda)^{-1}=s_i^{-1}-\lambda/[s_i(s_i+\lambda)]$
+展开，立得余界。
+$\operatorname{tr}(WP_0)=\|W^{1/2}P_0\|_{\rm F}^2$，
+故为零等价于 $W$ 在 $\ker M$ 上为零，
+亦即所列值域包含条件。
+记岭泛函为 $F_\lambda$，它连续且随 $\lambda\downarrow0$
+单调上升，$F_0=\sup_{\lambda>0}F_\lambda$ 下半连续，
+故在紧集上取得扩展实数最小值。
+令 $\lambda_j\downarrow0$，取最优矩阵子列趋于 $M_0$。
+固定 $\delta>0$，当 $\lambda_j<\delta$ 时
+$F_{\lambda_j}(M_j)\ge F_\delta(M_j)$，
+取极限下确界再令 $\delta\downarrow0$，
+得到不小于 $F_0(M_0)$ 的下界。
+反向上界来自对任意固定可行 $M$ 有
+$F_\lambda(M)\le F_0(M)$。
+这证明极限与聚点断言，包括最小值无穷的情形。
+若 $\mathcal M$ 含正定矩阵，最小值必有限。
+\end{proof}
+\Source{新增：I969、I973、I976；谱分解、广义逆与单调紧性论证}
+
+\IntEntry{I979}{行列式最优设计的谱对数积分稳定性}
+沿用 I971，设 $M_*$ 为正定行列式最优信息矩阵。
+对任意正定 $M=M_\pi$，令
+$B=M_*^{-1/2}MM_*^{-1/2}$，$D=B-I$。
+则
+\[
+ \begin{split}
+ \log\det M_*-\log\det M
+ ={}&\int_X[d-\Phi^{\mathsf T}M_*^{-1}\Phi]d\pi\\
+ &+\int_0^1(1-t)
+ \operatorname{tr}\bigl[D^2(I+tD)^{-2}\bigr]dt .
+ \end{split}
+\]
+若 $L\ge\max(1,\lambda_{\max}(B))$，则
+\[
+ \log\det M_*-\log\det M\ge
+ \frac{\|B-I\|_{\rm F}^2}{2L^2}.
+\]
+在行列式最优设计中可统一取 $L=d$，
+故近最优信息矩阵的相对 Frobenius 距离
+不超过 $d\sqrt{2\eta}$，其中 $\eta$ 为对数行列式缺口。
+\begin{proof}
+对标量 $s>0$，Taylor 积分余项给出
+$s-1-\log s=(s-1)^2\int_0^1(1-t)/(1+t(s-1))^2dt$。
+应用于 $B$ 的特征值并求和，
+再用 $\operatorname{tr}B=\int\Phi^{\mathsf T}M_*^{-1}\Phi\,d\pi$，
+即可得到分解。
+由 I971 的灵敏度条件第一项非负，
+第二项中 $1+t(s-1)\le L$，
+故积分不小于 $\sum(s-1)^2/(2L^2)$。
+又 $\lambda_{\max}(B)\le\operatorname{tr}B\le d$，
+$d\ge1$，故可取统一常数。
+结论控制信息矩阵而非设计测度本身；
+测度唯一性需要额外的接触集及矩条件。
+\end{proof}
+\Source{新增：I971、I976；谱对数 Taylor 积分余项与灵敏度}
+
+\IntEntry{I980}{正定多目标岭设计的二次稳定性与线性模型锐例}
+设 $W\succeq wI$、$w>0$，可行信息矩阵集合紧凸，
+$0\preceq M\preceq LI$ 且含有正定矩阵。
+记 $F_\lambda(M)=\operatorname{tr}[W(M+\lambda I)^{-1}]$。
+对任意 $\lambda>0$，岭最优信息矩阵 $M_\lambda$ 唯一，
+且
+\[
+ F_\lambda(M)-F_\lambda(M_\lambda)
+ \ge\frac{w}{(L+\lambda)^3}\|M-M_\lambda\|_{\rm F}^2.
+\]
+设 $M_0$ 为无正则化的最优矩阵，$C=F_0(M_0)$。
+当 $0<\lambda<w/(2C)$ 时，$M_\lambda>0$，且
+\[
+ 0\le F_0(M_\lambda)-C
+ \le 2\lambda C^2\operatorname{tr}(W)/w^2.
+\]
+特别地 $M_\lambda\to M_0$，并有 $O(\sqrt\lambda)$ 的
+Frobenius 距离上界。
+在 $[-1,1]$ 的线性模型 $\Phi=(1,x)^{\mathsf T}$、
+$W=I$ 中，所有 $\lambda\ge0$ 的唯一最优设计
+均为两端点各质量 $1/2$，最优值 $2/(1+\lambda)$。
+\begin{proof}
+应用 I973 的逆矩阵缺口恒等式于 $M_\lambda+\lambda I$
+及 $M+\lambda I$。线性项非负，由最优点沿可行线段
+的右导数非负得到。二次项为
+$\|(M+\lambda I)^{-1/2}(M-M_\lambda)
+(M_\lambda+\lambda I)^{-1}W^{1/2}\|_{\rm F}^2$，
+各外侧因子的最小奇异值乘积至少为
+$\sqrt w/(L+\lambda)^{3/2}$，即得二次下界及唯一性。
+I978 给出无正则化最优点存在；由于 $W>0$，奇异点
+泛函无穷，故 $M_0>0$，由同一缺口证明唯一。
+$F_\lambda(M_\lambda)\le F_\lambda(M_0)\le C$，
+于是 $M_\lambda+\lambda I\succeq (w/C)I$。
+给定 $\lambda$ 范围内 $M_\lambda\succeq(w/(2C))I$，
+由逆差恒等式得
+$F_0(M_\lambda)-F_\lambda(M_\lambda)
+\le2\lambda C^2\operatorname{tr}(W)/w^2$。
+再用 $F_\lambda(M_\lambda)\le C$ 得所列界；
+在无正则化最优点应用同一二次下界（仅比较正定点）
+便得到距离阶。
+线性模型中 $M=\left(\begin{smallmatrix}1&m_1\\m_1&m_2\end{smallmatrix}\right)$，
+$m_2\le1$。候选 $M_*=I$ 的线性方向项
+为 $(1-m_2)/(1+\lambda)^2\ge0$，
+故由二次缺口知唯一最优矩阵为 $I$。
+对应测度必支撑在 $\{-1,1\}$ 且均值零，
+所以测度亦唯一。该例的最优矩阵不随岭参数变化，
+不声称一般模型的距离阶必达到 $\sqrt\lambda$。
+\end{proof}
+\Source{新增：I973、I976、I978；岭正则化、Frobenius 二次缺口与矩极值}
 \end{document}
