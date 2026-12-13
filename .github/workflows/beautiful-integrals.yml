@@ -34,6 +34,12 @@ jobs:
           done
           cat projects/beautiful-integrals/audit-diagnostics/summary.txt >> "$GITHUB_STEP_SUMMARY"
           exit "$failed"
+      - name: Cantor 自相似能量独立审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          python3 projects/beautiful-integrals/audit-cantor-energy.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-cantor-energy.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
