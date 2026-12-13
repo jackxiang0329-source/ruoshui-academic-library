@@ -1,0 +1,21 @@
+"use strict";
+// 第147轮：解析数字、分数及sqrt坐标；圆弧及动态构造按图源参数独立重算。
+const fs=require("node:fs"),path=require("node:path");
+function audit(src){
+ let counts={},name="",max=0;
+ const ck=(x,y=0)=>{const e=Math.abs(x-y)/Math.max(1,Math.abs(x),Math.abs(y));if(!Number.isFinite(e)||e>2e-7)throw Error(name+": "+x+" != "+y);max=Math.max(max,e);counts[name]=(counts[name]||0)+1};
+ const ok=x=>ck(Number(x),1),add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,t)=>a.map(x=>x*t),dot=(a,b)=>a[0]*b[0]+a[1]*b[1],cross=(a,b)=>a[0]*b[1]-a[1]*b[0],d=(a,b)=>Math.hypot(...sub(a,b)),pt=(a,b)=>{ck(a[0],b[0]);ck(a[1],b[1])},col=(a,b,c)=>ck(cross(sub(b,a),sub(c,a))),perp=(a,b,c,e)=>ck(dot(sub(b,a),sub(e,c)));
+ const num=s=>{s=s.replace(/[{}]/g,"").trim();const m=s.match(/^(-?[\d.]+\*)?sqrt\(([\d.\/]+)\)(\/[\d.]+)?$/);if(m)return (m[1]?Number(m[1].slice(0,-1)):1)*Math.sqrt(num(m[2]))/(m[3]?Number(m[3].slice(1)):1);if(s.includes("/")){const [a,b]=s.split("/").map(Number);return a/b}return Number(s)};
+ const parse=s=>Object.fromEntries([...s.matchAll(/\\coordinate \((\w+)\) at \(([-\d.{}\/]+|{[^{}]+}),([-\d.{}\/]+|{[^{}]+})\);/g)].map(m=>[m[1],[num(m[2]),num(m[3])]]));
+ const pts=()=>parse(src[name]),on=(...s)=>ok(s.every(x=>src[name].includes(x))),area=(a,b,c)=>Math.abs(cross(sub(b,a),sub(c,a))),foot=(p,a,b)=>add(a,mul(sub(b,a),dot(sub(p,a),sub(b,a))/dot(sub(b,a),sub(b,a))));
+ name="twins";{const {L,R}=pts(),a=2,b=1,t=a*b/(a+b);on("(-4,0)--(2,0)","(2,0) arc (0:180:3)","(0,0) arc (0:180:2)","(2,0) arc (0:180:1)","(L) circle ({2/3})","(R) circle ({2/3})");for(const [P,U,r,sign] of [[L,[-a,0],a,-1],[R,[b,0],b,1]]){ck(P[0],sign*t);ck(d(P,U),r+t);ck(d(P,[b-a,0])+t,a+b);ck(P[1]**2,4*r*t);ok(P[1]>t);ck(d(P,[0,P[1]]),t)}ok(d(L,R)>2*t);on("(L)--node[midway,above] {$t$}","(R)--node[midway,above] {$t$}");}
+ name="arbelos";{const a=2,b=1,h=Math.sqrt(8),r=Math.sqrt(2),O=[b-a,0],P=[0,h],Q=[0,0];on("(-4,0)--(2,0)","(2,0) arc (0:180:3)","(0,0) arc (0:180:2)","(2,0) arc (0:180:1)","(0,{sqrt(2)}) circle ({sqrt(2)})","(0,{sqrt(8)})");ck(d(O,P),a+b);ck(h*h,4*a*b);ck(d(P,Q),2*r);ck(d(P,[0,r]),r);ck(d(Q,[0,r]),r);ck(Math.PI*r*r,Math.PI*((a+b)**2-a*a-b*b)/2);perp([-4,0],[2,0],Q,P);}
+ name="pappusellipse";{const {O,C,P,T,U}=pts(),R=4,r=1,t=1.5;on("(O) circle (4)","(C) circle (1)","(P) circle (1.5)","ellipse [x radius=2.5,y radius={sqrt(21)/2}]");ck(d(O,P),R-t);ck(d(C,P),r+t);ck(d(O,T),R);ck(d(P,T),t);ck(d(C,U),r);ck(d(P,U),t);col(O,P,T);col(C,U,P);ck(d(O,P)+d(C,P),R+r);ck((P[0]-1)**2/2.5**2+P[1]**2/(21/4),1);ck(2.5**2-21/4,d(O,C)**2/4);}
+ name="pappusarea";{const {A,B,C,D,E,F,G,H,L,M,K}=pts(),U=add(K,[2,1]),v=sub(A,H);on("$(K)+(2,1)$","{$S_1=4$}","{$S_2=5$}");pt(sub(D,B),sub(E,A));pt(sub(F,C),sub(G,A));pt(sub(L,B),v);pt(sub(M,C),v);col(E,D,H);col(G,F,H);col(A,H,K);col(B,C,K);col(L,M,U);pt(sub(U,K),v);ck(area(A,B,E),4);ck(area(A,C,G),5);ck(area(B,C,L),9);ck(area(B,K,L),4);ck(area(K,C,U),5);ok(cross(sub(B,A),sub(C,A))*cross(sub(B,A),sub(E,A))<0);ok(cross(sub(C,A),sub(B,A))*cross(sub(C,A),sub(G,A))<0);ok(cross(sub(C,B),sub(A,B))*cross(sub(C,B),sub(L,B))<0);}
+ name="viviani";{const {A,B,C,P}=pts();ck(d(A,B),d(B,C));ck(d(B,C),d(C,A));let sum=0;for(const [a,b] of [[A,B],[B,C],[C,A]]){const x=foot(P,a,b);col(a,b,x);perp(P,x,a,b);ok(dot(sub(x,a),sub(x,b))<=0);ok(cross(sub(b,a),sub(P,a))>0);sum+=d(x,P)}ck(sum,2*Math.sqrt(3));ck(sum,d(C,foot(C,A,B)));on("$(A)!(P)!(B)$","$(B)!(P)!(C)$","$(C)!(P)!(A)$","right angle=B--D--P","right angle=C--E--P","right angle=A--F--P");}
+ name="symmedian";{const {A,B,C,M,D,I}=pts();pt(M,mul(add(B,C),.5));for(const x of [M,D,I]){col(B,C,x);ok(dot(sub(x,B),sub(x,C))<0)}ck(d(B,D)/d(D,C),d(A,B)**2/d(A,C)**2);ck(d(B,I)/d(I,C),d(A,B)/d(A,C));const u=mul(sub(B,A),1/d(A,B)),v=mul(sub(C,A),1/d(A,C)),w=mul(sub(I,A),1/d(I,A));ck(dot(u,w),dot(v,w));const m=mul(sub(M,A),1/d(M,A)),n=mul(sub(D,A),1/d(D,A));ck(dot(m,w),dot(n,w));ck(cross(m,w),-cross(n,w));on("(A)--(M)","(A)--(I)","(A)--(D)");}
+ return {counts,total:Object.values(counts).reduce((a,b)=>a+b,0),maxNormalizedResidual:max};
+}
+const names=["twins","arbelos","pappusellipse","pappusarea","viviani","symmedian"];
+const src=Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname,"figures",n+".tex"),"utf8")]));
+console.log(JSON.stringify(audit(src)));
