@@ -13017,6 +13017,34 @@ $(2\pi)^{-1}\int_{-\pi}^{\pi}(c-2b\cos y)^{-1}\,dy
 \]
 当 $a=b$ 时，归一化后回到 I491，
 故不可将等尺度特例再次算作独立母式。
+
+进一步记 $A=(t+4a)(t+4b)$，$m=16ab/A$，
+$\mathcal K(m)=K(\sqrt m)$，$\mathcal E(m)=E(\sqrt m)$，
+其中 $E(k)=\int_0^{\pi/2}\sqrt{1-k^2\sin^2 u}\,du$。
+则二阶预解积分满足
+\[
+ \left\langle(t+Q)^{-2}\right\rangle
+ =\frac{[2t+4(a+b)]\mathcal E(m)}
+ {\pi A^{3/2}(1-m)}.
+\]
+为证明此式，对固定 $t>0$ 在原积分号下求导合法，
+故左侧为 $-R_{a,b}'(t)$。
+对 $0<m<1$，
+$\mathcal K(m)+2m\mathcal K'(m)=\mathcal E(m)/(1-m)$：
+左侧在积分号下合并为
+$\int_0^{\pi/2}(1-m\sin^2u)^{-3/2}du$。
+两边乘以 $1-m$ 后的被积函数之差
+$-m\,d[\sin u\cos u/\sqrt{1-m\sin^2u}]/du$ 的积分为零。
+再由 $m'=-mA'/A$ 对原闭式求导，得到结论。
+也可直接对一个角变量先积分，
+将二阶预解积分写成
+\[
+ \frac2\pi\int_0^{\pi/2}
+ \frac{v+2b}{[v(v+4b)]^{3/2}}\,du,\qquad
+ v=t+4a\sin^2u .
+\]
+此为原一阶角积分关于 $t$ 的负导数。
+两个表达式为数值计算提供独立的检验路径，但不重复计数母公式。
 \end{proof}
 \Source{新增：I21、I491；正切半角换元与椭圆周期}
 
@@ -13066,6 +13094,17 @@ $1/(2\pi\sqrt{ab})+O_{a,b}(t)$，代入得到第一式。
 $K(k)=\log(4/\epsilon)+O(\epsilon^2(1+|\log\epsilon|))$。
 确实，令 $g(x)=(1-x^2)^{-1/2}-1$，则 $g(x)=O(x^2)$ 于 $x\le1/2$；将
 $g(x)/\sqrt{x^2+\epsilon^2}$ 与 $g(x)/x$ 作差，在 $x<\epsilon$ 上积分为 $O(\epsilon^2)$，在 $\epsilon\le x\le1/2$ 上用 $O(\epsilon^2/x)$ 控制，在 $x\ge1/2$ 上用 $O(\epsilon^2g(x))$ 控制。结合已有根式替换界及 $\operatorname{arsinh}(1/\epsilon)=\log(2/\epsilon)+O(\epsilon^2)$ 即得。代入 I842 后，第一式的余项可加强为 $O_{a,b}(t(1+|\log t|))$，第二式的余项加强为 $O_{a,b}(t^2(1+|\log t|))$。
+
+由 I842 的二阶预解闭式及 $\mathcal E(m)\to1$（支配收敛），
+又有
+\[
+ \lim_{t\downarrow0}t\left\langle(t+Q)^{-2}\right\rangle
+ =\frac1{4\pi\sqrt{ab}}.
+\]
+事实上 $A(1-m)=t(t+4a+4b)$，
+代入闭式后直接取极限即得。
+这与 I849 的首个局部密度系数及 I851 的临界主项相符；
+这里没有直接对前面的渐近余项求导。
 \end{proof}
 \Source{新增：I172、I491、I748、I842；椭圆临界常数及正项参数积分}
 
@@ -19831,6 +19870,44 @@ $W_2(\mu,\mu_N)^2\le\mathbb E[(Y-X)^2]\le h^2/4$，
 以格中点 Dirac 测度使二阶传输界取等；
 再取 $f(x)=x^2/2$，积分误差界也取等，故两常数均最优。
 一般有噪观测可能不满足斜率单调性，不能直接套用本重建而声称正质量。
+
+\medskip\noindent\textbf{网格数据的锐稳定性及抗噪恢复。}
+若 $\mu_N,\nu_N$ 均支撑在同一网格，记
+$e_j=C_{\mu_N}(x_j)-C_{\nu_N}(x_j)$，
+$\delta=\max_{0\le j\le N}|e_j|$。则
+\[
+ W_1(\mu_N,\nu_N)=\sum_{j=0}^{N-1}|e_{j+1}-e_j|
+ \le(2N-1)\delta .
+\]
+由 I990，$W_1$ 是分布函数差绝对值的积分。
+在每个开网格子区间，分布函数差等于停损函数差的斜率，
+即 $(e_{j+1}-e_j)/h$，乘区间长度 $h$ 得等式。
+因 $e_N=0$，前 $N-1$ 个差各至多 $2\delta$，
+末差至多 $\delta$，故得上界。
+常数可达：从每个节点质量均为 $1/(N+1)$ 的测度出发，
+将其停损数据扰动为 $e_j=(-1)^j\delta$（$j<N$）及 $e_N=0$。
+按上述斜率差公式恢复质量，各质量变化的绝对值至多 $4N\delta$。
+取 $0<\delta<1/[4N(N+1)]$ 即保持非负，且质量总和仍为一。
+恢复出的停损数据恰等于扰动数据（斜率相同且右端为零），
+各相邻差均达到上述界，故 $2N-1$ 不可减小。
+
+若测得 $\widetilde c_j$，且
+$|\widetilde c_j-C_\mu(x_j)|\le\eta$，
+在网格概率单纯形中选取使
+$\max_j|C_\sigma(x_j)-\widetilde c_j|$ 最小的任一测度 $\widehat\mu_N$。
+此最小值因单纯形紧且目标连续而达到，并不要求解唯一。
+无噪舍入测度 $\mu_N$ 可行且其残差至多 $\eta$，
+故 $\widehat\mu_N$ 与 $\mu_N$ 的停损数据差至多 $2\eta$。
+由上界及三角不等式，
+\[
+ \begin{aligned}
+ W_1(\mu,\widehat\mu_N)&\le h/2+2(2N-1)\eta,\\
+ W_2(\mu,\widehat\mu_N)&\le h/2+\sqrt{2(2N-1)\eta}.
+ \end{aligned}
+\]
+第二式使用 $[0,1]$ 上的 $W_2^2\le W_1$（I990）。
+这给出保持非负概率质量的抗噪恢复方案及误差证书；
+此处只证明网格间的稳定性常数锐利，不声称有噪恢复整体界为最优。
 \end{proof}
 \Source{新增：I988、I990、I991；分段线性插值、正概率重建与凸序，本文推导}
 
@@ -19919,6 +19996,7 @@ Hilbert 变换与 Plancherel 恒等式：\hyperref[int:I254]{I254}、\hyperref[i
 Chebyshev 能量的最优截断界：\hyperref[int:I553]{I553}、\hyperref[int:I554]{I554}\par
 临界逆幂积分的有限部与任意阶对数修正：\hyperref[int:I851]{I851}、\hyperref[int:I853]{I853}\par
 非整数临界差、分数幂展开、极点抵消及双尺度：\hyperref[int:I854]{I854}、\hyperref[int:I855]{I855}、\hyperref[int:I853]{I853}\par
-网格概率重建与二阶积分误差：\hyperref[int:I999]{I999}\par
+网格概率重建、二阶积分误差与抗噪稳定性：\hyperref[int:I999]{I999}\par
+二维格点预解积分与椭圆周期：\hyperref[int:I842]{I842}、\hyperref[int:I843]{I843}\par
 \endgroup
 \end{document}
