@@ -39,3 +39,11 @@
 - 实际执行 audit-publication-round03.js：BigInt 精确整数运算，997项断言：{"I40 Legendre":81,"I43 Laguerre":81,"I44 Hermite":81,"I45 convolution":729,"I58 Andreief":25}。通过。覆盖所列有限阶多项式积分、卷积系数及有限测度行列式；其余解析复核不等于数值覆盖。
 - 外部来源定点核对：https://dlmf.nist.gov/18.17.E2 （I45），https://dlmf.nist.gov/18.17.E5 与 https://dlmf.nist.gov/18.17.E6 （I46），https://dlmf.nist.gov/5.13.E3 （I59）。I46 引用的原书未直接核读。
 - CI 49097940218 的 build/audit 失败且步骤为空；本地 xelatex、latexmk、ctex.sty 可用，未挂载模板时 kpsewhich 找不到 elegantbook.cls。未定位 CI 根因，不宣称编译修复。
+
+## 第四轮实际终审记录
+
+- 审阅 I61—I100 共40条；36条解析复核、4条文献依赖定理单独登记。累计解析复核106条，文献依赖定理5条。修订12条，其中 I70 原直接换元核心重写为正积分余项及双侧误差证书；I88 与 I242 的依赖关系暂保留，I238 未完成逐条终审。I100 仅检索摘要交叉核对，未直接核读 do Carmo 原书。
+- 补不等式等号/锐性（I62、I63、I67、I68、I79），明确变换与整数参数（I82、I87、I89、I90），完善几何正则性（I96、I100）。保持1000编号与240章。
+- 实际执行 audit-publication-round04.js：1656项精确有理数断言通过，{"I62 covariance":198,"I62 monotone sign":198,"I67 weighted bound":60,"I67 sharpness":1,"I70 positive trapezoid remainder":100,"I87 simplex":384,"I88 Selberg gamma=1":80,"I89 Mehta gamma=1":10,"I95 rectangle moment":625}。I70 通过有限项 atanh 级数的严格有理数上下界核查局部余项，不是对无限级数误差界的独立认证；I88/I89 仅检验 gamma=1；I95 只检验矩形。一般情形由正文解析论证或已登记文献依赖承担。
+- 定点来源：https://dlmf.nist.gov/4.36.E3、https://dlmf.nist.gov/10.22.E41、https://dlmf.nist.gov/5.14.E4、https://dlmf.nist.gov/5.14.E6、https://dlmf.nist.gov/5.14.E7；Gauss–Bonnet 检索摘要来源 Encyclopedia of Mathematics 及 Shifrin, Differential Geometry, Theorem 1.8，未直接核读全书。
+- 第3轮 CI 已失败（49098348550），未完成全书编译，仍不宣称定位根因或出版验收。外部文献全面核验、版面和独立性终审未完成。
