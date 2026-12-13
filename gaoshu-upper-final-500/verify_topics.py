@@ -9,6 +9,9 @@ ROOT = Path(__file__).resolve().parent
 # 第十八至二十二轮新标准编者初评：选择具有非例行构造、严格锐界/反例或多层推理的题目。
 # 旧版“压轴”标签不自动等价于竞赛级；所有未复评项保持待复评。
 COMPETITION = {
+    'ZM032':'三重乘积的结合律消元、无界放大迫使精确方程、全轴有界范数锐界及可微饱和构造',
+    'ZM059':'构造多尺度外推系数的部分分式恒等式，精确正核余项、单调收敛及任意阶最佳常数',
+    'ZM093':'对称半径参数化、体积约束消元与全局锐下界，定量锥度间隙排除非圆柱并独立求圆锥特例',
     'ZM005':'有限离散逆变换、任意权重的误差包络充要条件及正项临界反例，区分加权趋零与原级数收敛',
     'ZM018':'利用幂坐标差分将局部漂移化为常数步长，证明首达时间锐渐近及随步数移动初值的相变，构造临界任意内点',
     'ZM087':'利用正负峰值及两端零值控制总变差，结合零均值的点态割线界推出锐常数并构造连续导数逼近',
@@ -206,7 +209,7 @@ def main():
         score=len(a&b)/max(1,len(a|b))
         if score>=0.55:candidates.append((score,i,j))
     candidates.sort(key=lambda r:(-r[0],r[1],r[2]))
-    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-35.tsv'
+    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-36.tsv'
     if args.check: assert qpath.read_text(encoding='utf-8')==near,'候选清单过期'
     else:qpath.write_text(near,encoding='utf-8')
     print('500/500 个主考点标签互异；规范化题干完全重复 0 组；待语义复核候选',len(candidates),'组')
