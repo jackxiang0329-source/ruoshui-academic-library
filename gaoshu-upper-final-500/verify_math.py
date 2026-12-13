@@ -39,11 +39,22 @@ for k55 in range(4):
 eq('JS005-defect',S.Rational(1,5)-(u55**4+v55**4)/2,S.Rational(1,180))
 y = x+1
 eq("JS063", S.diff(S.Rational(3,2)*S.atan(y)+(y+2)/(2*(1+y*y)),x), (x*x+1)/(x*x+2*x+2)**2)
-eq("JS069", S.pi/2*2*S.integrate(1/(3+2*x*x),(x,0,S.oo)), S.pi**2/(2*S.sqrt(6)))
+# JS069: exact integration on common grid using one-sided polynomial pieces.
+for m59,n59 in [(1,1),(2,3),(4,6),(5,7)]:
+    d59=S.gcd(m59,n59)
+    p59,q59=m59//d59,n59//d59
+    w59=S.Symbol('w59', real=True)
+    val59=sum(S.integrate(((k%q59+w59)/q59-S.Rational(1,2))*((k%p59+w59)/p59-S.Rational(1,2)),(w59,0,1)) for k in range(p59*q59))/(p59*q59)
+    eq('JS069-'+str(m59)+'-'+str(n59),val59,S.Rational(1,12*p59*q59))
 G = x**3/3-3*x*x/2+2*x
 eq("JS073",S.integrate(S.cos(2*x)*S.sin(x),(x,0,S.pi/4))-S.integrate(S.cos(2*x)*S.sin(x),(x,S.pi/4,3*S.pi/4))+S.integrate(S.cos(2*x)*S.sin(x),(x,3*S.pi/4,S.pi)),(4*S.sqrt(2)-2)/3)
 eq("JS082", S.pi/2-2*S.pi*S.integrate((x*x-S.Rational(1,2))**2,(x,1/S.sqrt(2),1)), S.pi*(4+2*S.sqrt(2))/15)
-eq("JS083", 2*S.pi*S.integrate(x*(2*x-x*x),(x,0,2)), 8*S.pi/3)
+# JS083: exact intersection and scaled deficit.
+z59=S.Symbol('z59', real=True)
+a59=S.Symbol('a59', real=True, nonnegative=True)
+s59=(a59+S.sqrt(2-a59*a59))/2
+eq('JS083-interface',(s59-a59)**2,1-s59*s59)
+eq('JS083-volume',S.pi*(S.integrate((z59-a59)**2,(z59,a59,s59))+S.integrate(1-z59*z59,(z59,s59,1))),S.pi*((s59-a59)**3/3+S.Rational(2,3)-s59+s59**3/3))
 eq("JS085", S.diff((4+9*x*x)**S.Rational(3,2)/27,x), x*S.sqrt(4+9*x*x))
 eq("JS088", 2450*S.pi*S.integrate(x*x*(4-x),(x,0,4)), 156800*S.pi/3)
 z = x*S.sqrt(4+2*S.log(x))

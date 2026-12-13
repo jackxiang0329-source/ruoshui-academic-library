@@ -9,6 +9,9 @@ ROOT = Path(__file__).resolve().parent
 # 第十八至二十二轮新标准编者初评：选择具有非例行构造、严格锐界/反例或多层推理的题目。
 # 旧版“压轴”标签不自动等价于竞赛级；所有未复评项保持待复评。
 COMPETITION = {
+    'XZ011':'以等距分割的望远镜消元和介值性证明充分性，构造周期函数叠加线性漂移并精确匹配端点以证明必要性',
+    'JS069':'先约去公因子并利用周期性，再在最细公共网格上证明双余数映射双射，将不连续积分化为独立离散平均和公共相位，求精确协方差与平方距离',
+    'JS083':'严格确定球截面和锥截面的主导半径及唯一交界，构造缩放积分计算切触退化的次阶亏损而避免闭式相消',
     'TK053':'用逆变量构造归一化原函数并控制负无穷端，利用隐式方程逐阶估计并消去对数项，得到非平凡的次阶极限',
     'TK079':'按整数区间求几何和，闭式积分经双曲型Laurent展开消去表面极点，求出周期均值及首个和次个非零修正',
     'TK086':'分离两端所在的三段力函数区间，精确确定滑动积分导数的符号及全参数极形，提取最优中心合并的线性临界尺度',
@@ -283,7 +286,7 @@ def main():
         score=len(a&b)/max(1,len(a|b))
         if score>=0.55:candidates.append((score,i,j))
     candidates.sort(key=lambda r:(-r[0],r[1],r[2]))
-    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-58.tsv'
+    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-59.tsv'
     if args.check: assert qpath.read_text(encoding='utf-8')==near,'候选清单过期'
     else:qpath.write_text(near,encoding='utf-8')
     print('500/500 个主考点标签互异；规范化题干完全重复 0 组；待语义复核候选',len(candidates),'组')

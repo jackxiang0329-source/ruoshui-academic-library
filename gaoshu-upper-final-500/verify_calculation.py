@@ -81,7 +81,13 @@ primitive('JS063',3*S.atan(u)/2+(u+2)/(2*(1+u*u)),(x*x+1)/(x*x+2*x+2)**2)
 # 定积分：数值及变限积分求导，分段/换元后的表达式单独验证。
 a14=S.symbols('a14',positive=True)
 H=t*S.log(t)+(a14-1)*t
-eq('JS069',S.pi*S.integrate(1/(3+2*t*t),(t,0,S.oo)),S.pi**2/(2*S.sqrt(6)))
+# JS069: exact integration on common grid using one-sided polynomial pieces.
+for m59,n59 in [(1,1),(2,3),(4,6),(5,7)]:
+    d59=S.gcd(m59,n59)
+    p59,q59=m59//d59,n59//d59
+    w59=S.Symbol('w59', real=True)
+    val59=sum(S.integrate(((k%q59+w59)/q59-S.Rational(1,2))*((k%p59+w59)/p59-S.Rational(1,2)),(w59,0,1)) for k in range(p59*q59))/(p59*q59)
+    eq('JS069-'+str(m59)+'-'+str(n59),val59,S.Rational(1,12*p59*q59))
 F=x*x+x**6/3-x-x**3/3
 eq('JS071-critical',S.solve(x*x-1,x)[0],-1)
 p=x*x-3*x+2
@@ -99,8 +105,12 @@ eq('JS079-positive',4*S.integrate(1/(5-x*x),(x,0,1)),2/S.sqrt(5)*S.log((S.sqrt(5
 # 定积分应用 9 道。
 eq('JS080',S.integrate(a15*x-(1+1/a15)*x*x,(x,0,a15*a15/(a15+1))),a15**5/(6*(a15+1)**2))
 eq('JS082',S.pi/2-2*S.pi*S.integrate((t*t-S.Rational(1,2))**2,(t,1/S.sqrt(2),1)),S.pi*(4+2*S.sqrt(2))/15)
-eq('JS083-shell',2*S.pi*S.integrate(x*(2*x-x*x),(x,0,2)),8*S.pi/3)
-eq('JS083-washer',S.pi*S.integrate(x-x*x/4,(x,0,4)),8*S.pi/3)
+# JS083: exact intersection and scaled deficit.
+z59=S.Symbol('z59', real=True)
+a59=S.Symbol('a59', real=True, nonnegative=True)
+s59=(a59+S.sqrt(2-a59*a59))/2
+eq('JS083-interface',(s59-a59)**2,1-s59*s59)
+eq('JS083-volume',S.pi*(S.integrate((z59-a59)**2,(z59,a59,s59))+S.integrate(1-z59*z59,(z59,s59,1))),S.pi*((s59-a59)**3/3+S.Rational(2,3)-s59+s59**3/3))
 eq('JS084',S.pi*S.integrate(9-(3-x)**2,(x,0,2)),28*S.pi/3)
 eq('JS085',S.integrate(t*S.sqrt(4+9*t*t),(t,0,1))+S.integrate(t*S.sqrt(4+9*t*t),(t,0,2)),(13*S.sqrt(13)+80*S.sqrt(10)-16)/27)
 # Round 49: ellipse evolute, speed and area.
