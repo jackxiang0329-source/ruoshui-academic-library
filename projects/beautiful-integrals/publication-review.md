@@ -131,3 +131,11 @@
 - 实际执行 audit-publication-round15.js：1315项 BigInt 精确断言通过：{"I502 divided difference coefficients":1040,"I513 Hilbert determinant":7,"I519 Schur Pfaffian":168,"I516 discrete energy distance":100}。I502 限有限节点及多项式差商系数，I513 限1至7阶 Hilbert 矩阵，I519 限1至7个整数节点（含奇阶增广），I516 限有限离散分布。有限测试不代替一般证明，未独立数值验证新增 Bessel、Brownian 或 Bures 连续积分。
 - 文献参照：NIST DLMF https://dlmf.nist.gov/10.22（Bessel 积分）；Dickman 分布相关期刊 https://link.springer.com/article/10.1007/s13540-024-00289-x 与 Lagarias Euler 常数综述检索摘要；de Bruijn 相关期刊 https://doi.org/10.1093/imrn/rnv251。正文已有推导，本轮不另记为文献公式定点核验，不声称直接核验全部外部定理。
 - 第十四轮 CI 查询：[{"id":49102541034,"status":"completed","conclusion":"failure"}]。本轮未改模板，未取得全书 PDF 编译、实质去重、全面文献核验或版面验收。
+
+## 第十六轮实际终审记录
+
+- 审阅 I541—I580 共40条，40条解析复核（I560 同时核对所用 Gauss 乘法公式，未重复计数）；累计解析复核548条、此前文献定点核对38条、条件复核5条，合计591条定向审校；修订15条，保留1000编号。I549/I554/I557/I580 列合并候选。经典定理依赖仍待全面核源。
+- I547 补 Fisher 信息锐界及等号，I548 补复参数和 Möbius 截断误差，I551/I552 补完整谱、谱隙与迹渐近，I554 扩至实 L2 零均值空间，I557/I558/I560/I561/I563 扩阶矩或指数矩，I569 补等号充要条件，I576/I578 补退出时间的指数矩与实阶矩精确阈值，I579/I580 明确最小 Gamma 变量负阶矩与原尾积分的不同收敛域。
+- 实际执行 audit-publication-round16.js：1938项 BigInt 精确断言通过：{"I572 Dedekind reciprocity":555,"I573 Hermite triple moments":729,"I575 Laguerre overlap":324,"I560 Fuss-Catalan moment ratio":330}。I572 限1至30的互素整数对，I573 限0至8阶 Hermite 三重积，I575 限0至8阶及指定正整数尺度，I560 限2至12的整数 m、0至29的相邻矩比。有限测试不代替一般证明；未独立数值验证新增 Brownian 或连续概率积分。
+- I560 定点核对 NIST DLMF https://dlmf.nist.gov/5.5.E6 的 Gauss 乘法公式；本条保留解析推导计数。未把其余已有定理引用视作重新核验。
+- 第十五轮 CI 49102986335 已失败。build 151045120714、audit 151045121266 步骤均为空；两项日志下载均返回404 BlobNotFound。缺少实际 TeX 错误记录，未定位编译根因。未改模板、未取得全书 PDF、实质去重、全面文献或版面验收。
