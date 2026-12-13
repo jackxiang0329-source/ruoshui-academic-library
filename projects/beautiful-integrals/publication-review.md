@@ -99,3 +99,11 @@
 - 实际执行 audit-publication-round11.js：810项 BigInt 精确断言通过：{"I361 Narayana coefficients":630,"I368 banana polynomial":100,"I380 finite Cauchy sum":80}。I361 仅验有限多项式系数，I368 限小维正整数边权，I380 限有限截断及整数指数的代数恒等式；不替代一般证明，不宣称已独立检验 I378 的所有误差项。
 - 文献核对：Schwarz--Christoffel 定理10.9.1（https://complexanalysis.org/web/sec_schwarz-christoffel-transformation.html）；Miller--Schmid PDF第2页式(1.6)（https://sites.math.rutgers.edu/~sdmiller/voronoi/miller-schmid-expos.pdf）；Suzuki doi:10.1112/jlms.12785 式(5.15)；https://link.springer.com/article/10.1007/s00365-025-09705-8 式(4.1)、(4.2)。I344 仅核对 Annals 书目信息并解析复核极值比，不作原始证明核验。
 - 第十轮 CI 查询：[{"id":49101255076,"status":"completed","conclusion":"failure"}]。本轮未完成全书编译、版面、全面文献或全书独立性验收，未改模板。
+
+## 第十二轮实际终审记录
+
+- 审阅 I381—I420 共40条，34条解析复核、5条文献公式定点核对（I382、I384、I401、I403、I407）、1条条件复核（I398 所引 Speicher 第4节原文未直接核读）。累计解析复核395条、文献定点核对31条、条件复核5条，合计431条定向审校；修订13条，保留1000编号。I385/I395/I413 列合并候选，未直接删改编号。
+- I381 补 Gaussian 平滑有限截断证书，I386 补精确收敛域，I387 补非退化外部 Abel 值，I388 补显式均值速率，I391 补球面热迹 t/15 项及 O(t²) 余项，I392 补指数尾双侧界，I399 补锐点值界，I403/I404 补 Mellin 收敛必要性，I418 补迹的单调凸性，其他补参数和边界条件。
+- 实际执行 audit-publication-round12.js：527项 BigInt 精确断言通过：{"I382 q-Dyson constant term":128,"I403 four squares":300,"I420 tau recurrence":99}。I382 限3变量、0至3的整数指数、q=1/2与1/3的有限 Laurent 常数项；I403 限1至300的格点表示数；I420 限2至100的有限乘积系数。未独立数值检验热迹渐近余项及一般积分求值；有限测试不代替一般证明。
+- 来源：Zeilberger–Bressoud 期刊重刊摘要 https://www.sciencedirect.com/science/article/pii/S0012365X06001518；Spiridonov https://arxiv.org/pdf/0805.3135 第9页定理1式(3.1)直接核对；DLMF https://dlmf.nist.gov/20.2.E1、https://dlmf.nist.gov/20.4.E2、https://dlmf.nist.gov/27.13（第(iv)节）；Chafaï https://djalil.chafai.net/blog/2021/05/22/the-funk-hecke-formula/（概率归一化公式，Dai–Xu 原书未直接核读）。I398 仅核对 Speicher 加法性检索摘要，保留条件复核。
+- 第十一轮 CI 查询：[{"id":49101572228,"status":"completed","conclusion":"failure"}]。未改模板、未取得全书 PDF、版面、实质去重及全面文献验收。
