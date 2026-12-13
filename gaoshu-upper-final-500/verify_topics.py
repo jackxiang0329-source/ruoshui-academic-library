@@ -9,6 +9,9 @@ ROOT = Path(__file__).resolve().parent
 # 第十八至二十二轮新标准编者初评：选择具有非例行构造、严格锐界/反例或多层推理的题目。
 # 旧版“压轴”标签不自动等价于竞赛级；所有未复评项保持待复评。
 COMPETITION = {
+    'XZ083':'对弧长与弦长分别作一致中点三阶展开，消去切向加速度项，识别曲率权重并通过黎曼和计算精确常数',
+    'XZ100':'构造双侧指数积分解并消去无界齐次模态，分解左右半轴加权平均，利用连续性排除两个角点且显式实现其余边界和内点',
+    'PD070':'以加权柯西给出矩下界及等号支撑刚性，构造高度和宽度随过渡层联动的连续梯形函数，精确保持两矩并证明不可达下确界',
     'XZ035':'由速度公共因子和高阶局部展开确定奇异切线及分支接触，联立不同参数的等坐标方程消去并判定唯一自交点的横截性质',
     'JS005':'把局部消项转化为前四个矩的匹配，以二次节点多项式的正交条件唯一消元，验证实节点与权重并计算首个不可消除的误差',
     'JS079':'分离正负参数的三角与双曲有理核，证明全域单调满射，提取内部二次退化的有限部分与无穷端点对数尺度并反推逆函数渐近',
@@ -274,7 +277,7 @@ def main():
         score=len(a&b)/max(1,len(a|b))
         if score>=0.55:candidates.append((score,i,j))
     candidates.sort(key=lambda r:(-r[0],r[1],r[2]))
-    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-55.tsv'
+    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-56.tsv'
     if args.check: assert qpath.read_text(encoding='utf-8')==near,'候选清单过期'
     else:qpath.write_text(near,encoding='utf-8')
     print('500/500 个主考点标签互异；规范化题干完全重复 0 组；待语义复核候选',len(candidates),'组')
