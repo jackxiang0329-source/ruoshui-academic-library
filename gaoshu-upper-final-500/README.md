@@ -234,7 +234,7 @@ python3 verify_pdf.py build/elegantbook/main.pdf
 
 编辑原始分册后先执行 `python3 assemble.py` 同步派生正文。正式构建输出 `build/elegantbook/main.pdf`、`main.log`、`build-result.json`；构建脚本验证实际文档类并拒绝缺字、溢出、未定义引用等指定日志错误。缺少 ElegantBook 时可使用 `python3 build_book.py --compat` 做兼容诊断，产物位于 `build/compat/`，不可作为正式成书。
 
-当前状态：第八十轮源码修订完成；竞赛级编者初审288道（57.6%），较难综合128道，旧压轴待复评84道。正式ElegantBook编译、全量历史回归与视觉终审仍未完成。
+当前状态：第八十一轮源码修订完成；竞赛级编者初审291道（58.2%），较难综合125道，旧压轴待复评84道。正式ElegantBook编译、全量历史回归与视觉终审仍未完成。
 
 
 ## 第二十八轮：计算题竞赛化专项
@@ -450,3 +450,7 @@ python3 verify_pdf.py build/elegantbook/main.pdf
 ## 第八十轮：离散能量有限部分、双根式包络、反正切双临界积分
 
 原位升级 TK009、TK043、TK070，完整重写解析。竞赛级编者初审288道（57.6%），较难综合128，旧压轴待复评84；专项有限检查 3556 项通过、独立结构断言 569 项通过。修正构建输入摘要中的过期相似度路径；未运行原Python合稿、全量历史回归、正式编译及语义视觉终审。[审校记录](audit/round-80.md) · [修订明细](revision80.tsv) · [数学抽检](verify_revision80.js)。
+
+## 第八十一轮：平方根有理逼近、参数逆分支、三角中心矩
+
+原位升级 TK001、TK026、TK080，完整重写解析。竞赛级编者初审291道（58.2%），较难综合125，旧压轴待复评84；专项有限检查 3371 项通过、独立结构断言 569 项通过。未运行原Python合稿、全量历史回归、正式编译及语义视觉终审。[审校记录](audit/round-81.md) · [修订明细](revision81.tsv) · [数学抽检](verify_revision81.js)。
