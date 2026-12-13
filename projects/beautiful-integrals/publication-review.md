@@ -68,3 +68,10 @@
 - 实际执行 audit-publication-round07.js：617项BigInt精确断言通过，{"I198 scalar direct moment":121,"I198 scalar inverse moment":121,"I194 Cholesky Jacobian":20,"I219 Fredholm principal minors":320,"I208 Gaussian pairings":35}。I198 数值测试仅为标量整数形状特例，一般矩阵与发散条件由解析证明；I194 验有限维整数 Jacobian，I219 验离散主子式，I208 验一维配对计数，不是一般性证明的替代。
 - 实际核对 NIST DLMF https://dlmf.nist.gov/10.9.E8 与 https://dlmf.nist.gov/10.22.E56；文献求值仍单独登记。
 - 第6轮 CI 49099690146 已失败。未定位全书编译根因，未更改模板，不宣称 PDF、版面或全书文献验收完成。
+
+## 第八轮实际终审记录
+
+- 审阅 I221—I260 共40条；39条解析复核（I235、I222等经典定理依赖仍须文献核查），I247 的推导条件复核并单列 Eisenstein Fourier 展开待核，不计为已核验外部文献。累计解析复核258条、此前文献依赖定理核验12条，新增条件复核1条；合计271条有定向审校记录。修订7条，标记 I231/I241/I244/I255 为合并候选，I242 为 I88 内部证明链、I237/I259/I260 同源联合审查；保留1000编号。
+- I234、I249 补收敛必要性；I258 新增有限高度能量余项、最优常数与锐性证明；I221、I228、I239、I260 补参数或插值细节。
+- 实际执行 audit-publication-round08.js，398项 BigInt 精确断言通过：{"I252 spanning tree":48,"I260 Laurent constant":150,"I239 first moment":100,"I239 second moment":100}。I239 只验 n=2、gamma=1 的整数参数，I252 限完整图小维带权枚举，I260 限2、3变量小指数；不代替一般解析证明。
+- 第7轮提交 6db4303 对应 CI 49099992904 已失败。未取得成功全书编译、外部文献全量核验、全书独立性或版面验收；未改模板。
