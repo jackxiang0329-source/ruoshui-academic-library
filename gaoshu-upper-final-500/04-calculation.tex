@@ -95,7 +95,7 @@
 \]
 另求 $I_2(0),I_2(1),I_2(2)$。\par\medskip
 \noindent\textbf{JS075}\quad 不用傅里叶变换，证明反常积分 $\int_0^{+\infty}\sin x/x\,\mathrm dx$ 收敛而不绝对收敛，并求其值。\par\medskip
-\noindent\textbf{JS076}\quad 计算 $\displaystyle\int_{-\infty}^{+\infty}\frac{dx}{x^2+2x+5}$。\par\medskip
+\noindent\textbf{JS076}\quad 设 $a,b>0$、$c\in\mathbb R$。求 $\displaystyle I(a,b,c)=\int_{-\infty}^{+\infty}\frac{dx}{(x^2+a^2)((x-c)^2+b^2)}$ 的全参数闭式，并求 $\displaystyle J(a,b,c)=\int_{-\infty}^{+\infty}\frac{dx}{(x^2+a^2)^2((x-c)^2+b^2)}$。须处理 $c=0,a=b$ 的退化情形。\par\medskip
 \noindent\textbf{JS077}\quad 计算 $\displaystyle\int_0^{4\pi}x\lvert\cos x\rvert\,dx$。\par\medskip
 \noindent\textbf{JS078}\quad 设 $I_n=\int_0^{\pi/2}\sin^n x\,\mathrm dx$（整数 $n\ge0$）。推导递推式并计算 $I_6$；证明 $\sqrt n I_n\to\sqrt{\pi/2}$，再求精确极限 \[\lim_{n\to\infty}n^2\left(\sqrt{\frac{2(n+1/2)}{\pi}}I_n-1\right).\]不得直接引用 Stirling 公式。\par\medskip
 \noindent\textbf{JS079}\quad 设 $a>-4$，$I(a)=\int_0^1[1+ax(1-x)]^{-1}\,dx$。求全参数闭式表达式，证明 $I$ 从 $(-4,+\infty)$ 到 $(0,+\infty)$ 为严格递减双射，并求 $\lim_{\varepsilon\downarrow0}[I(-4+\varepsilon)-\pi/\sqrt\varepsilon]$ 和 $\lim_{a\to\infty}aI(a)/\ln a$。若 $I(a_b)=b$，再求 $\lim_{b\to\infty}(b+1)^2(a_b+4)$。\par\medskip
@@ -497,8 +497,55 @@ I_m(-1+\varepsilon)=I_1(-1+\varepsilon)\prod_{j=1}^{m-1}(1-\varepsilon/(2j)).
 有限乘积等于 $1-\frac\varepsilon2\sum_{j=1}^{m-1}1/j+O(\varepsilon^2)$，与 $I_1=1/\varepsilon+o(1)$ 相乘，得左端所求为 $-\frac12\sum_{j=1}^{m-1}1/j$（$m=1$ 时空和为0）。由倒数对偶，右端有限部分完全相同。最后 $I_2(1)=1/2$（令 $u=1+x^2$），而 $I_2(0)+I_2(2)=\pi/2$ 且两者由对偶相等，故均为 $\pi/4$。注意递推只在共同收敛区间建立，有限部分必须先扣除正确的极点主项，不能对两个发散积分分别取极限。\par\medskip
 \noindent\textbf{JS075}\quad 压轴\quad\textit{狄利克雷积分的指数阻尼求值与尾项一致控制}\par
 先把 $\sin x/x$ 在零点补为 $1$。对 $A\ge1,B>A$，分部积分得 $\left|\int_A^B\sin x/x\,\mathrm dx\right|\le 3/A$，故原积分收敛。在每个区间 $[k\pi+\pi/6,k\pi+5\pi/6]$（$k\ge1$）上 $|\sin x|\ge1/2$，该段绝对积分至少 $1/[3(k+1)]$，故不绝对收敛。\par 对 $s>0$ 设 $J(s)=\int_0^{+\infty}e^{-sx}\sin x/x\,\mathrm dx$。在 $s$ 的任意正紧区间，参数差商由 $e^{-cx}$ 控制（$c>0$），在有限区间先求导、再用一致尾估计取极限，得 \[J'(s)=-\int_0^{+\infty}e^{-sx}\sin x\,\mathrm dx=-\frac1{1+s^2}.\] 第二个等号由指数三角原函数及端点值得出。又 $|J(s)|\le1/s\to0$（$s\to+\infty$），所以 $J(s)=\pi/2-\arctan s$。\par 最后对 $s\ge0$，权 $w_s(x)=e^{-sx}/x$ 在 $[A,+\infty)$ 正且递减，分部积分给出 $|\int_A^B w_s\sin x|\le2w_s(A)\le2/A$。有限区间上的被积函数随 $s\downarrow0$ 一致收敛；结合此一致尾界可交换阻尼极限与反常积分，故原积分为 $\pi/2$。不能只凭点态收敛去掉阻尼因子。\par\medskip
-\noindent\textbf{JS076}\quad 较难综合\quad\textit{反常积分拆分}\par
-配方为 $(x+1)^2+4$，原函数为 $\frac12\arctan[(x+1)/2]$。在任一有限点拆分，两端积分分别收敛，其和为 $\frac12(\pi/2+\pi/2)=\pi/2$。\par\medskip
+\noindent\textbf{JS076}\quad 压轴\quad\textit{双洛伦兹有理核卷积的全参数消极点及参数微分}\par
+两个被积函数均在实轴连续，且在两端分别为 $O(|x|^{-4})$、$O(|x|^{-6})$，故原反常积分绝对收敛，不是仅有柯西主值。
+ 
+先设 $c\ne0$。作实部分分式
+\[
+\frac1{(x^2+a^2)((x-c)^2+b^2)}
+=\frac{Ax+B}{x^2+a^2}+\frac{-A(x-c)+D}{(x-c)^2+b^2}.
+\]
+通分后，三次项自动抵消。令二次、一次项为零，常数项为一，得到
+\[
+B+D=Ac,\quad 2cB=A(c^2+b^2-a^2),\quad
+Aca^2+B(c^2+b^2)+Da^2=1.
+\]
+置 $M=[c^2+(a+b)^2][c^2+(a-b)^2]>0$。由前两式解出 $B,D$，代入第三式可得
+\[
+A=\frac{2c}{M},\quad B=\frac{c^2+b^2-a^2}{M},\quad
+D=\frac{c^2+a^2-b^2}{M}.
+\]
+反向通分可以逐项验证这些系数。积分时不能把两个奇分子项作为各自绝对收敛的全轴反常积分。先在 $[-R,R]$ 上积分，$Ax/(x^2+a^2)$ 的积分恰为零，而另一线性分子的积分为
+\[
+-\frac A2\ln\frac{(R-c)^2+b^2}{(-R-c)^2+b^2}\longrightarrow0.
+\]
+剩余两个反正切积分分别趋于 $\pi B/a$ 和 $\pi D/b$。原积分绝对收敛，故该截断极限确实等于它。于是
+\[
+I=\frac{\pi}{Mab}\left[b(c^2+b^2-a^2)+a(c^2+a^2-b^2)\right].
+\]
+分子括号等于 $(a+b)[c^2+(a-b)^2]$，约分得到
+\[
+\boxed{I(a,b,c)=\frac{\pi(a+b)}{ab[c^2+(a+b)^2]}}.
+\]
+ 
+对 $c=0$，可用连续性严格延拓此公式。函数 $v\mapsto(v^2+b^2)^{-1}$ 导数在实轴有界，设其上界为 $L_b$，则被积函数随 $c$ 变化的差值绝对值不超过 $L_b|c|/(x^2+a^2)$，积分后得到趋零的上界。因闭式右侧也连续，结论适用于 $c=0$，包括 $a=b$（此时 $I(a,a,0)=\pi/(2a^3)$）。也可直接对 $(x^2+a^2)^{-2}$ 作三角换元验证该值。
+ 
+下面保持 $b,c$ 固定，对 $a$ 求导。任意固定 $a_0>0$，令 $a$ 限于 $[a_0/2,3a_0/2]$；对被积函数求参数导数，其绝对值由
+\[
+\frac{3a_0}{b^2[x^2+(a_0/2)^2]^2}
+\]
+控制，该函数全轴可积。有限区间上可直接积分求导，两端尾部由上述统一可积上界控制，所以反常积分可以求导，得到 $\partial_a I=-2aJ$。
+ 
+令 $S=a+b$，对已求闭式作对数求导：
+\[
+\frac{\partial_a I}{I}=\frac1S-\frac1a-\frac{2S}{c^2+S^2}.
+\]
+因此
+\[
+\boxed{J=\frac{I}{2a}\left[\frac1a-\frac1{a+b}
++\frac{2(a+b)}{c^2+(a+b)^2}\right]}.
+\]
+所有分母严格为正，无须排除重合情形；例如 $J(a,a,0)=3\pi/(8a^5)$。本题不仅要求部分分式积分，还需要避免不合法地拆分发散项、处理退化参数、证明参数微分合法性。\par\medskip
 \noindent\textbf{JS077}\quad 较难综合\quad\textit{周期与对称加权积分}\par
 记原积分为 $I$。作换元 $x=4\pi-t$，利用 $\lvert\cos(4\pi-t)\rvert=\lvert\cos t\rvert$，得 $I=\int_0^{4\pi}(4\pi-t)\lvert\cos t\rvert\,dt$。两式相加得 $2I=4\pi\int_0^{4\pi}\lvert\cos x\rvert\,dx$。又 $\lvert\cos x\rvert$ 以 $\pi$ 为周期，一个周期的积分为 $2$，故 $I=16\pi$。也可按四个周期分段计算。\par\medskip
 \noindent\textbf{JS078}\quad 压轴\quad\textit{Wallis积分的半整数归一化与二阶渐近常数}\par

@@ -96,7 +96,17 @@ for n51 in [2,3,4,5]:
     pts51=[S.Integer(0)]+[(2*j+1)*S.pi/(2*n51) for j in range(n51)]+[S.pi]
     eq('JS073-'+str(n51),sum((-1)**j*S.integrate(S.cos(n51*x)*S.sin(x),(x,l,h)) for j,(l,h) in enumerate(zip(pts51,pts51[1:]))),(2*n51/S.sin(S.pi/(2*n51))-2)/(n51*n51-1))
 p=S.symbols('p', real=True)
-eq('JS076',S.integrate(1/(x*x+2*x+5),(x,-S.oo,S.oo)),S.pi/2)
+# JS076: partial fractions and coincident kernels.
+a61,b61=S.symbols('a61 b61', positive=True)
+c61=S.Symbol('c61', real=True, nonzero=True)
+M61=(c61*c61+(a61+b61)**2)*(c61*c61+(a61-b61)**2)
+A61=2*c61/M61
+B61=(c61*c61+b61*b61-a61*a61)/M61
+D61=(c61*c61+a61*a61-b61*b61)/M61
+eq('JS076-pf',(A61*x+B61)*((x-c61)**2+b61*b61)+(-A61*(x-c61)+D61)*(x*x+a61*a61),1)
+eq('JS076-I',S.pi*(B61/a61+D61/b61),S.pi*(a61+b61)/(a61*b61*(c61*c61+(a61+b61)**2)))
+eq('JS076-coincident-I',S.integrate(1/(x*x+a61*a61)**2,(x,-S.oo,S.oo)),S.pi/(2*a61**3))
+eq('JS076-coincident-J',S.integrate(1/(x*x+a61*a61)**3,(x,-S.oo,S.oo)),3*S.pi/(8*a61**5))
 eq('JS077',2*S.pi*4*2,16*S.pi)
 eq('JS078',S.integrate(S.sin(x)**6,(x,0,S.pi/2)),5*S.pi/32)
 eq('JS079-negative',4*S.integrate(1/(3+x*x),(x,0,1)),2*S.pi/(3*S.sqrt(3)))
