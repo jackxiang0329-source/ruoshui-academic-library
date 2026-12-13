@@ -88,7 +88,12 @@
 \noindent\textbf{JS071}\quad 设 $F(x)=\int_0^x(t^2-1)e^{-t^2}\,dt$，求 $F$ 的单调区间与局部极值点的横坐标。\par\medskip
 \noindent\textbf{JS072}\quad 设 $a\ge0$，求 $J(a)=\int_0^\pi\ln(1-2a\cos x+a^2)\,\mathrm dx$，其中 $a=1$ 时按反常积分理解。\par\medskip
 \noindent\textbf{JS073}\quad 计算 $\displaystyle\int_0^3\lvert x^2-3x+2\rvert\,dx$。\par\medskip
-\noindent\textbf{JS074}\quad 设 $I(p)=\displaystyle\int_0^{+\infty}\frac{x^p}{(1+x^2)^2}\,\mathrm dx$，确定收敛的全部参数 $p$，证明 $I(p)=I(2-p)$，并计算 $I(0),I(1),I(2)$。\par\medskip
+\noindent\textbf{JS074}\quad 对整数 $m\ge1$，设 $I_m(p)=\displaystyle\int_0^\infty x^p/(1+x^2)^m\,\mathrm dx$。确定收敛区间及倒数对偶关系，推导 $I_{m+1}(p)$ 与 $I_m(p)$ 的递推式；求两端发散参数的有限部分
+\[
+\lim_{p\downarrow-1}\left(I_m(p)-\frac1{p+1}\right),\qquad
+\lim_{p\uparrow2m-1}\left(I_m(p)-\frac1{2m-1-p}\right).
+\]
+另求 $I_2(0),I_2(1),I_2(2)$。\par\medskip
 \noindent\textbf{JS075}\quad 不用傅里叶变换，证明反常积分 $\int_0^{+\infty}\sin x/x\,\mathrm dx$ 收敛而不绝对收敛，并求其值。\par\medskip
 \noindent\textbf{JS076}\quad 计算 $\displaystyle\int_{-\infty}^{+\infty}\frac{dx}{x^2+2x+5}$。\par\medskip
 \noindent\textbf{JS077}\quad 计算 $\displaystyle\int_0^{4\pi}x\lvert\cos x\rvert\,dx$。\par\medskip
@@ -130,30 +135,22 @@
 \noindent\textbf{JS005}\quad 较难综合\quad\textit{含参数极限}\par
 在零点邻域作展开 $\sqrt{1+ax}=1+ax/2-a^2x^2/8+o(x^2)$。有限极限要求 $b=a/2$，再由 $-a^2/8=-2$ 得 $a=\pm4$。故 $(a,b)=(4,2)$ 或 $(-4,-2)$。\par\medskip
 \noindent\textbf{JS006}\quad 压轴\quad\textit{右端点黎曼和的四阶欧拉–麦克劳林修正}\par
-令 $h=1/n$、$f(x)=x^2e^x$，则 $S_n=h\sum_{k=1}^nf(kh)$。对 $f\in C^6[0,1]$，复合 Euler–Maclaurin 公式（可由周期 Bernoulli 核分部积分四次得到）给出
+令 $h=1/n$、$f(x)=x^2e^x$。不引用超纲求积公式：在每个小区间中点 $t$ 对 $f$ 作五阶泰勒展开，因六阶导数有界，余项一致为 $O(h^6)$。两端平均减去区间平均时奇次项消失，故小区间梯形误差为
 \[
-h\sum_{k=1}^nf(kh)=\int_0^1f(x)\,dx
-+\frac h2[f(1)-f(0)]
-+\frac{h^2}{12}[f'(1)-f'(0)]
--\frac{h^4}{720}[f'''(1)-f'''(0)]
-+O(h^6).
+\frac h2[f(t-h/2)+f(t+h/2)]-\int_{t-h/2}^{t+h/2}f
+=\frac{h^3}{12}f''(t)+\frac{h^5}{480}f^{(4)}(t)+O(h^7).
 \]
-注意三阶幂 $h^3$ 项消失，这是 Bernoulli 奇数项 $B_3$ 为零所致；余项为 $O(h^6)$，足以在乘 $n^4$ 后消失。逐项计算
+对 $f'$ 和 $f'''$ 在同一中点展开，记区间端点增量为 $\Delta$，则
 \[
-\int_0^1x^2e^x\,dx=e-2,\quad f(1)-f(0)=e,
+\Delta f'=hf''(t)+\frac{h^3}{24}f^{(4)}(t)+O(h^5),\qquad
+\Delta f'''=hf^{(4)}(t)+O(h^3).
 \]
+因此局部误差等于 $h^2\Delta f'/12-h^4\Delta f'''/720+O(h^7)$，求和时端点增量望远镜消去，$nO(h^7)=O(h^6)$。再由右端点和比梯形和多 $h[f(1)-f(0)]/2$，得到
 \[
-f'(x)=e^x(x^2+2x),\quad f'(1)-f'(0)=3e,
+S_n=\int_0^1 f+\frac h2[f(1)-f(0)]+\frac{h^2}{12}[f'(1)-f'(0)]-\frac{h^4}{720}[f'''(1)-f'''(0)]+O(h^6).
 \]
-\[
-f'''(x)=e^x(x^2+6x+6),\quad f'''(1)-f'''(0)=13e-6.
-\]
-代入即得
-\[
-S_n=(e-2)+\frac e{2n}+\frac e{4n^2}
--\frac{13e-6}{720n^4}+O(n^{-6}).
-\]
-故所求极限为 $\boxed{-(13e-6)/720}$。必须保留四阶端点修正并控制六阶余项；只使用黎曼和收敛或一阶梯形误差无法确定该极限。\par\medskip\noindent\textbf{JS007}\quad 压轴\quad\textit{递推数列的收敛速度}\par
+直接计算积分为 $e-2$，三个端点差依次为 $e,3e,13e-6$。故所求极限为 $\boxed{-(13e-6)/720}$。四阶项的系数来自局部对称消项与端点增量的精确配平，不需要使用课程之外的公式。\par\medskip
+\noindent\textbf{JS007}\quad 压轴\quad\textit{递推数列的收敛速度}\par
 首先归纳得 $a_n>0$，且 $0<a_{n+1}<a_n$，故数列单调有下界，存在极限 $L\ge0$。将递推式取极限得 $L=L/(1+L^2)$，从而 $L=0$。为了求速度，令 $b_n=1/a_n^2$，则 $b_{n+1}-b_n=(1+a_n^2)^2/a_n^2-1/a_n^2=2+a_n^2\to2$。累加得到 $b_n=b_1+2(n-1)+\sum_{j=1}^{n-1}a_j^2$。证明最后一项除以 $n$ 趋零：任给 $\varepsilon>0$，选 $N$ 使 $j\ge N$ 时 $a_j^2<\varepsilon$；固定的前 $N-1$ 项除以 $n$ 趋零，余项平均不超过 $\varepsilon$。故 $b_n/n\to2$，于是 $\sqrt n\,a_n=\sqrt{n/b_n}\to1/\sqrt2$。答案分别为 $0,1/\sqrt2$；这里不需直接引用超出课程范围的数列判别定理。\par\medskip
 \noindent\textbf{JS008}\quad 压轴\quad\textit{求和极限与一致余项估计}\par
 令 $u_k=k/n^2$，则 $0<u_k\le1/n$。泰勒公式给出 $\ln(1+u)=u-u^2/2+r(u)$，其中 $0\le r(u)\le u^3/3$ 对 $u\ge0$ 成立（可由三阶拉格朗日余项得到）。因此原式等于\[ -\frac{1}{2n^3}\sum_{k=1}^n k^2+n\sum_{k=1}^n r(u_k). \]余项满足 $0\le n\sum r(u_k)\le n^2/(3n^3)=1/(3n)$，故趋零。主项为 $-n(n+1)(2n+1)/(12n^3)$，极限为 $-1/6$。由于求和项数也随 $n$ 增大，必须对余项作统一估计，不能对每一项分别取极限后随意求和。\par\medskip
@@ -295,8 +292,23 @@ $F'=(x^2-1)e^{-x^2}$，在 $(-\infty,-1),(1,+\infty)$ 为正，在 $(-1,1)$ 为�
 当 $0<a<1$，记 $D=1-2a\cos x+a^2$，它在 $x\in[0,\pi]$ 上有正下界。对固定内点参数，邻域中一阶参数偏导连续且一致有界，由中值定理和一致连续性可将差商移入积分。利用 $2(a-\cos x)=(D+a^2-1)/a$，得到 $J'(a)=\pi/a+(a^2-1)I(a)/a$，其中 $I(a)=\int_0^\pi D^{-1}\,\mathrm dx$。以 $t=\tan(x/2)$ 换元，得 $I(a)=\int_0^\infty2/[(1-a)^2+(1+a)^2t^2] \,\mathrm dt=\pi/(1-a^2)$，所以 $J'(a)=0$。由 $a\downarrow0$ 时对数核一致趋于0，得 $J(a)=0$。对 $a>1$，提出 $a^2$ 后得到 $J(a)=2\pi\ln a+J(1/a)=2\pi\ln a$。最后在 $1/2\le a<1$ 时，有 $D=(1-a)^2+4a\sin^2(x/2)\ge2(x/\pi)^2$ 且 $D\le4$，故 $|\ln D|$ 由 $C+2|\ln x|$ 控制（$C$ 为固定常数）。先在 $[\delta,\pi]$ 上取一致极限，再令 $\delta\downarrow0$，利用此可积上界使近零积分一致趋零，证明 $J(1)=0$ 且反常积分收敛。综上 $0\le a\le1$ 时 $J(a)=0$，$a>1$ 时 $J(a)=2\pi\ln a$。参数奇点不能在未验证收敛时直接代入普通积分公式。\par\medskip
 \noindent\textbf{JS073}\quad 较难综合\quad\textit{绝对值积分}\par
 零点为 $1,2$，在中间区间取负。原函数 $G=x^3/3-3x^2/2+2x$。结果为 $G(1)-G(0)-[G(2)-G(1)]+G(3)-G(2)=11/6$。\par\medskip
-\noindent\textbf{JS074}\quad 压轴\quad\textit{含参双端反常积分的对偶}\par
-零点附近被积函数与 $x^p$ 等价，要求 $p>-1$；无穷远处与 $x^{p-4}$ 等价，要求 $p-4<-1$，即 $p<3$。所以收敛区间为 $(-1,3)$，两个临界值均发散。在此范围内先对截断积分作 $x=1/t$，再令端点趋于零、无穷，得到 $I(p)=\int_0^\infty t^{2-p}/(1+t^2)^2\,\mathrm dt=I(2-p)$。令 $u=1+x^2$ 得 $I(1)=\frac12\int_1^\infty u^{-2}\,\mathrm du=1/2$。另一方面 $I(0)+I(2)=\int_0^\infty(1+x^2)^{-1}\,\mathrm dx=\pi/2$，由对偶性两者相等，故 $I(0)=I(2)=\pi/4$。对偶换元必须建立在两端均收敛的基础上。\par\medskip
+\noindent\textbf{JS074}\quad 压轴\quad\textit{双端反常积分的参数极点有限部分与递推}\par
+在零端与 $x^p$ 等价，在无穷远与 $x^{p-2m}$ 等价，所以恰当 $-1<p<2m-1$ 时收敛，且在收敛区间截断换元 $x=1/t$ 得 $I_m(p)=I_m(2m-2-p)$。对 $x^{p+1}/(1+x^2)^m$ 求导，其在两端均趋零；截断积分后取极限，得到
+\[
+0=(p+1)I_m(p)-2m\{I_m(p)-I_{m+1}(p)\}.
+\]
+因此在 $-1<p<2m-1$ 有 $I_{m+1}(p)=(2m-1-p)I_m(p)/(2m)$。
+\par\textbf{基阶有限部分。} 令 $\varepsilon=p+1\in(0,1)$。先在 $x=1$ 分割 $I_1(-1+\varepsilon)$，对第二段作倒数代换，再减去 $\int_0^1 x^{-1+\varepsilon}\,\mathrm dx=1/\varepsilon$，得
+\[
+I_1(-1+\varepsilon)-\frac1\varepsilon
+=\int_0^1\frac{x^{1-\varepsilon}-x^{1+\varepsilon}}{1+x^2}\,\mathrm dx.
+\]
+当 $0<\varepsilon\le1/2$ 时，分子两项绝对值均不超过 $x^{1/2}$。故可先在 $[\delta,1]$ 取一致极限0，再由 $2\int_0^\delta x^{1/2}\,\mathrm dx$ 控制零端，得到基阶有限部分为0。
+\par\textbf{递推有限部分。} 反复使用递推式，
+\[
+I_m(-1+\varepsilon)=I_1(-1+\varepsilon)\prod_{j=1}^{m-1}(1-\varepsilon/(2j)).
+\]
+有限乘积等于 $1-\frac\varepsilon2\sum_{j=1}^{m-1}1/j+O(\varepsilon^2)$，与 $I_1=1/\varepsilon+o(1)$ 相乘，得左端所求为 $-\frac12\sum_{j=1}^{m-1}1/j$（$m=1$ 时空和为0）。由倒数对偶，右端有限部分完全相同。最后 $I_2(1)=1/2$（令 $u=1+x^2$），而 $I_2(0)+I_2(2)=\pi/2$ 且两者由对偶相等，故均为 $\pi/4$。注意递推只在共同收敛区间建立，有限部分必须先扣除正确的极点主项，不能对两个发散积分分别取极限。\par\medskip
 \noindent\textbf{JS075}\quad 压轴\quad\textit{狄利克雷积分的指数阻尼求值与尾项一致控制}\par
 先把 $\sin x/x$ 在零点补为 $1$。对 $A\ge1,B>A$，分部积分得 $\left|\int_A^B\sin x/x\,\mathrm dx\right|\le 3/A$，故原积分收敛。在每个区间 $[k\pi+\pi/6,k\pi+5\pi/6]$（$k\ge1$）上 $|\sin x|\ge1/2$，该段绝对积分至少 $1/[3(k+1)]$，故不绝对收敛。\par 对 $s>0$ 设 $J(s)=\int_0^{+\infty}e^{-sx}\sin x/x\,\mathrm dx$。在 $s$ 的任意正紧区间，参数差商由 $e^{-cx}$ 控制（$c>0$），在有限区间先求导、再用一致尾估计取极限，得 \[J'(s)=-\int_0^{+\infty}e^{-sx}\sin x\,\mathrm dx=-\frac1{1+s^2}.\] 第二个等号由指数三角原函数及端点值得出。又 $|J(s)|\le1/s\to0$（$s\to+\infty$），所以 $J(s)=\pi/2-\arctan s$。\par 最后对 $s\ge0$，权 $w_s(x)=e^{-sx}/x$ 在 $[A,+\infty)$ 正且递减，分部积分给出 $|\int_A^B w_s\sin x|\le2w_s(A)\le2/A$。有限区间上的被积函数随 $s\downarrow0$ 一致收敛；结合此一致尾界可交换阻尼极限与反常积分，故原积分为 $\pi/2$。不能只凭点态收敛去掉阻尼因子。\par\medskip
 \noindent\textbf{JS076}\quad 较难综合\quad\textit{反常积分拆分}\par
