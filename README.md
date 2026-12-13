@@ -15,6 +15,8 @@
 
 - [《平面几何之美：课本之外的300个经典定理》](projects/beautiful-plane-geometry/README.md) · ElegantBook 中文专题讲义（300条、15章，待终审）
 
+- [《沙努埃尔猜想：从基础到证明》](projects/schanuel-conjecture/README.md) · 本科基础导读与中文译读（XeLaTeX 编译通过）
+
 ## 百图讲义
 
 | 讲义 | 源码 |
