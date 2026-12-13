@@ -75,3 +75,11 @@
 - I234、I249 补收敛必要性；I258 新增有限高度能量余项、最优常数与锐性证明；I221、I228、I239、I260 补参数或插值细节。
 - 实际执行 audit-publication-round08.js，398项 BigInt 精确断言通过：{"I252 spanning tree":48,"I260 Laurent constant":150,"I239 first moment":100,"I239 second moment":100}。I239 只验 n=2、gamma=1 的整数参数，I252 限完整图小维带权枚举，I260 限2、3变量小指数；不代替一般解析证明。
 - 第7轮提交 6db4303 对应 CI 49099992904 已失败。未取得成功全书编译、外部文献全量核验、全书独立性或版面验收；未改模板。
+
+## 第九轮实际终审记录
+
+- 审阅 I261—I300 共40条，33条解析复核、6条文献公式核对（I261、I262、I263、I265、I283、I288）、1条条件复核（I286，原书未直接核读）。累计解析复核291条、文献定理/公式定点核对18条、条件复核2条，合计311条定向审校；修订12条，保留1000个编号。I264、I266、I281、I300 列合并候选；其他同源关系按台账保留，不认定独立专题数。
+- I269 补 Brownian bridge 平方泛函指数矩的精确存在阈值及谱截断对数误差界，I270 补最优方差界，I284/I285 补收敛必要性，I296 将余项明确为 O(lambda^-1)，其余补测度、参数、支路、连续性及换序依据。
+- 实际执行 audit-publication-round09.js：2240项 BigInt 精确有理数断言通过：{"I287 Toeplitz determinant":384,"I270 Green energy":256,"I277 geometric inner product":1600}。I287 限有限 Toeplitz 行列式，I270 限多项式单项式对的 Green 双线性能量，I277 限有限几何和系数；不替代一般证明，也未独立数值检验新增 I269 的无穷乘积误差界。
+- 定点核对 https://dlmf.nist.gov/17.8.E1、https://dlmf.nist.gov/17.8.E2、https://dlmf.nist.gov/18.28.E2、https://dlmf.nist.gov/18.28.E4、https://dlmf.nist.gov/18.25.E4、https://dlmf.nist.gov/18.25.E5、https://dlmf.nist.gov/10.43.E30、https://dlmf.nist.gov/10.43.E31 及 https://terrytao.wordpress.com/2013/02/08/the-harish-chandra-itzykson-zuber-integral-formula/ 开篇公式；I286 Meckes 定理3.1 检索摘要及 https://pmc.ncbi.nlm.nih.gov/articles/PMC6560678/ 公式3.2 交叉核对，未直接核读原书。
+- 第八轮提交 ac90e88 的 CI 查询：[{"id":49100423232,"status":"completed","conclusion":"failure"}]。本轮未完成全书编译、版面、全书独立性或全面外部文献验收，未改模板。
