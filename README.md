@@ -17,6 +17,8 @@
 
 - [《沙努埃尔猜想：从基础到证明》](projects/schanuel-conjecture/README.md) · 本科基础导读与中文译读（XeLaTeX 编译通过）
 
+- [《扩展黎曼猜想：基础与证明导读》](projects/extended-riemann-hypothesis/README.md) · 本科基础与首批中文译读（XeLaTeX 编译通过，待逐段精译）
+
 ## 百图讲义
 
 | 讲义 | 源码 |
