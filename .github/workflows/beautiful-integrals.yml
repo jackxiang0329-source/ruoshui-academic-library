@@ -270,31 +270,25 @@ jobs:
           set -o pipefail
           mkdir -p projects/beautiful-integrals/audit-diagnostics
           node projects/beautiful-integrals/audit-publication-round06.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round06.log
-      - name: 出版终审第七轮专项审校
+      - name: 出版终审第七至二十七轮专项审校（逐项诊断）
         if: always()
         run: |
           set -o pipefail
           mkdir -p projects/beautiful-integrals/audit-diagnostics
-          node projects/beautiful-integrals/audit-publication-round07.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round07.log
-          node projects/beautiful-integrals/audit-publication-round08.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round08.log
-          node projects/beautiful-integrals/audit-publication-round09.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round09.log
-          node projects/beautiful-integrals/audit-publication-round10.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round10.log
-          node projects/beautiful-integrals/audit-publication-round11.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round11.log
-          node projects/beautiful-integrals/audit-publication-round12.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round12.log
-          node projects/beautiful-integrals/audit-publication-round13.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round13.log
-          node projects/beautiful-integrals/audit-publication-round14.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round14.log
-          node projects/beautiful-integrals/audit-publication-round15.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round15.log
-          node projects/beautiful-integrals/audit-publication-round16.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round16.log
-          node projects/beautiful-integrals/audit-publication-round17.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round17.log
-          node projects/beautiful-integrals/audit-publication-round18.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round18.log
-          node projects/beautiful-integrals/audit-publication-round19.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round19.log
-          node projects/beautiful-integrals/audit-publication-round20.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round20.log
-          node projects/beautiful-integrals/audit-publication-round21.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round21.log
-          node projects/beautiful-integrals/audit-publication-round22.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round22.log
-          node projects/beautiful-integrals/audit-publication-round23.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round23.log
-          node projects/beautiful-integrals/audit-publication-round24.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round24.log
-          node projects/beautiful-integrals/audit-publication-round25.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round25.log
-          node projects/beautiful-integrals/audit-publication-round26.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round26.log
+          failed=0
+          for script in audit-publication-round07.js audit-publication-round08.js audit-publication-round09.js audit-publication-round10.js audit-publication-round11.js audit-publication-round12.js audit-publication-round13.js audit-publication-round14.js audit-publication-round15.js audit-publication-round16.js audit-publication-round17.js audit-publication-round18.js audit-publication-round19.js audit-publication-round20.js audit-publication-round21.js audit-publication-round22.js audit-publication-round23.js audit-publication-round24.js audit-publication-round25.js audit-publication-round26.js audit-publication-round27.js; do
+            echo "::group::$script"
+            if node "projects/beautiful-integrals/$script" > "projects/beautiful-integrals/audit-diagnostics/${script%.js}.log" 2>&1; then
+              echo "PASS $script" | tee -a projects/beautiful-integrals/audit-diagnostics/publication-summary.txt
+            else
+              echo "FAIL $script" | tee -a projects/beautiful-integrals/audit-diagnostics/publication-summary.txt
+              failed=1
+            fi
+            cat "projects/beautiful-integrals/audit-diagnostics/${script%.js}.log"
+            echo "::endgroup::"
+          done
+          cat projects/beautiful-integrals/audit-diagnostics/publication-summary.txt >> "$GITHUB_STEP_SUMMARY"
+          exit "$failed"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
