@@ -4078,6 +4078,32 @@ $P_n(-t)=(-1)^nP_n(t)$，故 $P_n$ 项系数为零。
 \]
 \begin{proof}
 函数 $h(x)=(2\cosh(x/2))^{-2\lambda}$ 的角频率 Fourier 变换，令 $v=e^x$ 得 $B(\lambda-it,\lambda+it)$。两侧均绝对可积（Gamma 乘积由 Stirling 控制），Fourier 反演即得。解析延拓可取复 $u$ 满足 $|\Im u|<\pi$，右侧幂取从实轴连续的解析分支。
+
+\medskip\noindent\textbf{指数倾斜后的概率矩。}
+取 $0<\phi<\pi$，以
+\[
+ d\rho_\phi(t)=
+ \frac{(2\sin\phi)^{2\lambda}}{2\pi\Gamma(2\lambda)}
+ e^{(2\phi-\pi)t}|\Gamma(\lambda+it)|^2dt
+\]
+定义概率测度。对实数 $-2\phi<r<2(\pi-\phi)$，
+由上式取 $u=-i(r+2\phi-\pi)$，得到矩生成函数
+\[
+ M_\phi(r)=\int e^{rt}d\rho_\phi(t)
+ =\left(\frac{\sin\phi}{\sin(\phi+r/2)}\right)^{2\lambda}.
+\]
+在 $r=0$ 归一化，Stirling 估计保证任意紧子区间内
+的指数加权多项式可积，故可逐阶求导。
+对 $\log M_\phi$ 求一、二阶导数即得
+\[
+ \mathbb E T=-\lambda\cot\phi,\qquad
+ \operatorname{Var}(T)=\frac{\lambda}{2\sin^2\phi}.
+\]
+特别地 $\phi=\pi/2$ 时分布对称。
+这里的实参数范围也是绝对收敛的最大开区间：
+Stirling 渐近给出 Gamma 平方权在两端与
+$|t|^{2\lambda-1}e^{-\pi|t|}$ 同阶，
+故在两个边界点均不可积，区间外更不收敛。
 \end{proof}
 \Source{新增：Beta 核 Fourier 反演}
 \IntEntry{I319}{Meixner--Pollaczek 多项式的生成积分}
@@ -4097,6 +4123,34 @@ $P_n(-t)=(-1)^nP_n(t)$，故 $P_n$ 项系数为零。
 先取实 $z,w$ 足够小，使用从1连续的对数分支。设 $A_z=1-e^{i\phi}z$，$B_z=\overline{A_z}$。生成函数乘积等于 $(A_zB_zA_wB_w)^{-\lambda}$ 乘 $\exp(it\log(A_zA_w/(B_zB_w)))$。应用 I318，令 $u=\log(A_zA_w/(B_zB_w))-i(2\phi-\pi)$。所得积分为 $\Gamma(2\lambda)(2\sin\phi)^{-2\lambda}(1-zw)^{-2\lambda}$，因为
 $e^{-i(\phi-\pi/2)}A_zA_w+e^{i(\phi-\pi/2)}B_zB_w=2\sin\phi(1-zw)$。
 Stirling 指数衰减在充分小的复参数邻域仍保留严格余量，故可逐阶求导取系数。比较幂级数即得。
+
+\medskip\noindent\textbf{首一递推与精确平方范数。}
+令 $s=\sin\phi>0$、$c=\cos\phi$，直接对生成函数微分并通分，
+得到
+\[
+ (1-2cz+z^2)\partial_zG=(2\lambda c+2ts-2\lambda z)G.
+\]
+比较 $z^n$ 系数（约定 $P_{-1}=0$）可得
+\[
+ (n+1)P_{n+1}=2[(n+\lambda)c+ts]P_n
+ -(n+2\lambda-1)P_{n-1}.
+\]
+从 $P_0=1$ 归纳可知 $P_n$ 为实系数 $n$ 次多项式，
+最高次系数为 $(2s)^n/n!$。
+令 $Q_n=n!P_n/(2s)^n$，则 $Q_0=1$、
+$Q_1=t+\lambda\cot\phi$，且对 $n\ge1$，
+\[
+ \begin{aligned}
+ tQ_n={}&Q_{n+1}-(n+\lambda)\cot\phi\,Q_n\\
+ &+\frac{n(n+2\lambda-1)}{4s^2}Q_{n-1}.
+ \end{aligned}
+\]
+以 I318 的归一化概率权记期望，正交积分给出
+$h_n=\mathbb E[Q_n(T)^2]=n!(2\lambda)_n/(4s^2)^n$。
+因此递推的最后一个系数恰为 $h_n/h_{n-1}>0$；
+$n=1$ 时与 I318 的方差一致。
+生成核、正交范数和递推由同一权导出，
+不作为互相独立的母积分重复计数。
 \end{proof}
 \Source{新增：Meixner--Pollaczek 正交生成核；DLMF 18.19}
 \chapter{Sobolev 极值与球面共形积分}
@@ -19838,6 +19892,59 @@ $\lim_{h\downarrow0}(m_k-A_{k,h})/h=k(k+1)m_{k+1}/2$，
 上界在 $h=[2^{k+1}\varepsilon/((k+1)k!m_{k+1})]^{1/(k+1)}$
 取得最小；未知矩时可用 $m_{k+1}\le1$ 代替。
 该选择仅优化所给误差上界，不保证实际误差最小。
+
+\medskip\noindent\textbf{二阶外推与共享节点噪声。}
+令 $R_{k,h}=2A_{k,h/2}-A_{k,h}$，并记
+\[
+ B_k=\frac12\left[
+ \left(\sum_{j=0}^k j\right)^2+\sum_{j=0}^k j^2\right].
+\]
+则
+\[
+ 0\le m_k-R_{k,h}\le \frac{B_k}{2}h^2 m_{k+2},
+ \qquad
+ \lim_{h\downarrow0}\frac{m_k-R_{k,h}}{h^2}
+ =\frac{B_k}{2}m_{k+2}.
+\]
+事实上，固定 $x\in[0,1]$，令
+$g_x(v)=\prod_{j=0}^k(1+jvx)^{-1}$。
+对 $v\ge0$ 对数求导并恢复 $g_x$，
+\[
+ g_x''(v)=g_x(v)x^2\left[
+ \left(\sum_{j=0}^k\frac{j}{1+jvx}\right)^2+
+ \sum_{j=0}^k\frac{j^2}{(1+jvx)^2}\right].
+\]
+故 $0\le g_x''(v)\le 2B_k x^2$，在 $v=0$ 上界取等。
+二重积分恒等式
+\[
+ g_x(0)-2g_x(h/2)+g_x(h)
+ =\int_0^{h/2}\int_0^{h/2}g_x''(u+v)\,du\,dv
+\]
+乘以 $x^k$ 后对概率测度积分即证误差界；
+以该一致上界应用支配收敛得到所列极限。
+这证明二阶偏差常数的渐近锐性。
+
+若同一节点的重复观测使用同一数值，
+将线性组合写在 $t_\ell=\ell h/2$（$0\le\ell\le2k$）上。
+令 $b_j=(-1)^j\binom{k}{j}$（越界取零），
+$c_\ell=2^{k+1}b_\ell-b_{\ell/2}$，
+其中 $\ell$ 为奇数时第二项规定为零。
+则 $\widetilde R_{k,h}=(k!h^k)^{-1}
+\sum_{\ell=0}^{2k}c_\ell\widetilde S(t_\ell)$。
+若逐节点绝对误差不超过 $\varepsilon$，
+\[
+ |\widetilde R_{k,h}-m_k|
+ \le \frac{B_k}{2}h^2m_{k+2}
+ +\frac{\varepsilon}{k!h^k}\sum_{\ell=0}^{2k}|c_\ell|.
+\]
+噪声系数是此线性算子的精确无穷范数增益：
+可取各非零 $c_\ell$ 同符号的噪声使线性噪声项取等。
+另有 $\sum|c_\ell|\le(2^{k+1}+1)2^k$，
+这是忽略共享节点抵消后的安全界。
+以 $m_{k+2}\le1$ 优化安全上界，
+对固定 $k$ 取 $h\asymp\varepsilon^{1/(k+2)}$，
+得到 $O(\varepsilon^{2/(k+2)})$ 的误差证书；
+不声称该指数是所有非线性矩恢复算法的 minimax 最优阶。
 \end{proof}
 \Source{新增：I52、I641、I958；Stieltjes 型积分、等距差分与噪声传播，本文推导}
 
@@ -20161,6 +20268,8 @@ Askey--Wilson 权与移参：\hyperref[int:I263]{I263}、\hyperref[int:I264]{I26
 Wilson 权与平方变量矩：\hyperref[int:I265]{I265}、\hyperref[int:I266]{I266}\par
 Hilbert 变换与 Plancherel 恒等式：\hyperref[int:I254]{I254}、\hyperref[int:I255]{I255}\par
 连续 Hahn 权的任意阶偶矩、Fourier--Beta 证明与正交范数：\hyperref[int:I316]{I316}、\hyperref[int:I317]{I317}\par
+Meixner--Pollaczek 权、指数倾斜与首一递推：\hyperref[int:I318]{I318}、\hyperref[int:I319]{I319}\par
+Stieltjes 差分矩与二阶外推：\hyperref[int:I997]{I997}\par
 随机重建不可辨识性：\hyperref[int:I1000]{I1000}\par
 Chebyshev 能量的最优截断界：\hyperref[int:I553]{I553}、\hyperref[int:I554]{I554}\par
 临界逆幂积分的有限部与任意阶对数修正：\hyperref[int:I851]{I851}、\hyperref[int:I853]{I853}\par
