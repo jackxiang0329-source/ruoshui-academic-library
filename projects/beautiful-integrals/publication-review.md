@@ -47,3 +47,10 @@
 - 实际执行 audit-publication-round04.js：1656项精确有理数断言通过，{"I62 covariance":198,"I62 monotone sign":198,"I67 weighted bound":60,"I67 sharpness":1,"I70 positive trapezoid remainder":100,"I87 simplex":384,"I88 Selberg gamma=1":80,"I89 Mehta gamma=1":10,"I95 rectangle moment":625}。I70 通过有限项 atanh 级数的严格有理数上下界核查局部余项，不是对无限级数误差界的独立认证；I88/I89 仅检验 gamma=1；I95 只检验矩形。一般情形由正文解析论证或已登记文献依赖承担。
 - 定点来源：https://dlmf.nist.gov/4.36.E3、https://dlmf.nist.gov/10.22.E41、https://dlmf.nist.gov/5.14.E4、https://dlmf.nist.gov/5.14.E6、https://dlmf.nist.gov/5.14.E7；Gauss–Bonnet 检索摘要来源 Encyclopedia of Mathematics 及 Shifrin, Differential Geometry, Theorem 1.8，未直接核读全书。
 - 第3轮 CI 已失败（49098348550），未完成全书编译，仍不宣称定位根因或出版验收。外部文献全面核验、版面和独立性终审未完成。
+
+## 第五轮实际终审记录
+
+- 审阅 I101—I140 共40条；36条解析复核、4条文献依赖定理单独登记。累计解析复核142条，文献依赖定理9条。修订15条，I122 新增完整 Beta 积分证明，I137 新增显式周期余项界，I112/I124 确认同源并列合并候选，I110 与 I11/I174 的重叠单独记录；不删编号，不把合并候选计作已认证独立专题。
+- 实际执行 audit-publication-round05.js：4999项精确整数/有理数断言通过，{"I122 Saalschutz finite sum":675,"I122 reflected rising factorial":3375,"I124 Dixon alternating sum":343,"I126 q-binomial coefficient":198,"I126 Jackson polynomial integral":33,"I109 parallel body coefficient":375}。I109 仅验多项式系数，I122 仅验有限整数参数，I124 有限非负整数，I126 有限 q 与次数；一般结论依赖正文解析证明，未独立检验 I137 复参数界。
+- 来源：NIST DLMF https://dlmf.nist.gov/16.4.E3、https://dlmf.nist.gov/16.4.E4、https://dlmf.nist.gov/25.11.E29 已核对公式；Fenchel 定理检索摘要与 Guo 2003 书目信息/摘要核对，未直接核读原文全文。I124 内部证明依赖 I260，尚未终审 I260。
+- 第4轮 CI 查询结果：[{"id":49098872185,"status":"completed","conclusion":"failure"}]。本轮未定位全书编译根因、未声称完成 PDF、版面、文献或全书独立性终审。
