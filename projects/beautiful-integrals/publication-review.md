@@ -139,3 +139,11 @@
 - 实际执行 audit-publication-round16.js：1938项 BigInt 精确断言通过：{"I572 Dedekind reciprocity":555,"I573 Hermite triple moments":729,"I575 Laguerre overlap":324,"I560 Fuss-Catalan moment ratio":330}。I572 限1至30的互素整数对，I573 限0至8阶 Hermite 三重积，I575 限0至8阶及指定正整数尺度，I560 限2至12的整数 m、0至29的相邻矩比。有限测试不代替一般证明；未独立数值验证新增 Brownian 或连续概率积分。
 - I560 定点核对 NIST DLMF https://dlmf.nist.gov/5.5.E6 的 Gauss 乘法公式；本条保留解析推导计数。未把其余已有定理引用视作重新核验。
 - 第十五轮 CI 49102986335 已失败。build 151045120714、audit 151045121266 步骤均为空；两项日志下载均返回404 BlobNotFound。缺少实际 TeX 错误记录，未定位编译根因。未改模板、未取得全书 PDF、实质去重、全面文献或版面验收。
+
+## 第十七轮实际终审记录
+
+- 审阅 I581—I620 共40条，40条解析复核；累计解析复核588条、此前文献定点核对38条、条件复核5条，合计631条定向审校；修订17条，保留1000编号。I600/I605/I615/I617 列合并候选，未删除。经典定理依赖仍待全面核源。
+- I581 补差商锐界，I585 扩阶数至 nu>-1，I588/I591/I594/I610 扩复参数，I590 补严格完全单调与各阶长时间渐近，I593 补二阶 Jackson 逼近，I597 补能量缺口，I600 补锐误差常数，I602 补空集概率界，I607 补左区间符号及首个未精确矩，I611/I616 补精确收敛范围，I618—I620 扩非有界 Poisson 积分条件。
+- 实际执行 audit-publication-round17.js：1635项 BigInt 精确断言通过：{"I581 monomial simplex difference":936,"I592 Fejer mass":120,"I593 Jackson chord moment":120,"I598 orthogonal quotient":210,"I599 monic error norm":60,"I619 Poisson partition coefficients":189}。I581 限有限节点单项式，I592/I593 限 N=1至120 的整数谱卷积，I598/I599 限有限离散测度的正交余式及首个误差矩（未直接求全部节点），I619 限同函数计数分拆系数。有限测试不代替一般证明，未独立数值核验新增连续核渐近。
+- 文献交叉参照 NIST DLMF https://dlmf.nist.gov/3.5.v 式(3.5.18)–(3.5.20_1)；Mainardi 2014 https://www.aimsciences.org/article/doi/10.3934/dcdsb.2014.19.2267 期刊摘要。均按正文解析推导计数，不声称对 Mainardi 全文重新核验。
+- 第十六轮 CI 49103408468 已完成且失败。读取主分支时发现高数及几何项目并行更新，基于最新提交保留其他项目文件。未改模板，尚未取得全书 PDF、实质去重、全面文献或版面验收。
