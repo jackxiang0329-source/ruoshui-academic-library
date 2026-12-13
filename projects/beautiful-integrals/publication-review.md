@@ -147,3 +147,11 @@
 - 实际执行 audit-publication-round17.js：1635项 BigInt 精确断言通过：{"I581 monomial simplex difference":936,"I592 Fejer mass":120,"I593 Jackson chord moment":120,"I598 orthogonal quotient":210,"I599 monic error norm":60,"I619 Poisson partition coefficients":189}。I581 限有限节点单项式，I592/I593 限 N=1至120 的整数谱卷积，I598/I599 限有限离散测度的正交余式及首个误差矩（未直接求全部节点），I619 限同函数计数分拆系数。有限测试不代替一般证明，未独立数值核验新增连续核渐近。
 - 文献交叉参照 NIST DLMF https://dlmf.nist.gov/3.5.v 式(3.5.18)–(3.5.20_1)；Mainardi 2014 https://www.aimsciences.org/article/doi/10.3934/dcdsb.2014.19.2267 期刊摘要。均按正文解析推导计数，不声称对 Mainardi 全文重新核验。
 - 第十六轮 CI 49103408468 已完成且失败。读取主分支时发现高数及几何项目并行更新，基于最新提交保留其他项目文件。未改模板，尚未取得全书 PDF、实质去重、全面文献或版面验收。
+
+## 第十八轮实际终审记录
+
+- 审阅 I621—I660 共40条，40条解析复核（I660 同时参照期刊摘要，不重复计数）；累计解析复核628条、此前文献定点核对38条、条件复核5条，合计671条定向审校；修订14条，保留1000编号。I621/I631/I641/I657 列合并候选，未删除。
+- I621/I622 扩指数及复阶矩参数，I626 补半正定秩阈值，I629/I630 补迹凹性与相对熵定量界，I634/I635 补严格正定及相邻区间，I643 补所有正指数矩，I647 补混合矩收敛，I648 补有限迹误差，I651 补临界半正权行列式及对数修正，I653 补 L2 边界速率与极限，I659/I660 补误差导数下界及互信息严格凹性。
+- 实际执行 audit-publication-round18.js：1015项 BigInt 精确断言通过：{"I638 Eulerian spline nodes":91,"I640 partition of unity":96,"I640 first moment":96,"I640 second moment":96,"I648 closed walk trace":216,"I651 tridiagonal determinant":360,"I651 critical determinant":60}。I638 限阶数2至14的整数节点；I640 限阶数3至10、12点有理网格的前三个矩；I648 限指定整数带宽2、矩阵阶数1至9、幂次1至6；I651 限指定整数三对角权、矩阵阶数1至10（含临界值）。有限测试不代替一般证明；新增连续积分未全部独立数值验证。
+- I660 文献参照 Guo–Shamai–Verdú, IEEE Trans. Inf. Theory 51(4), 1261–1282 (2005), https://doi.org/10.1109/TIT.2005.844072，期刊摘要核对 I-MMSE 结论，不声称重审全文。
+- 第十七轮 CI 49103760919 失败，audit 151047563554、build 151047563662 的 steps 均为空；两项 check-run 注释接口均拒绝访问（400）。未定位编译根因。基于最新主分支保留几何项目并行更新；未改模板，尚未取得全书 PDF、实质去重、全面文献或版面验收。
