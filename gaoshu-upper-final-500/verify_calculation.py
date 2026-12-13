@@ -81,7 +81,10 @@ eq('JS069',S.pi*S.integrate(1/(3+2*t*t),(t,0,S.oo)),S.pi**2/(2*S.sqrt(6)))
 F=x*x+x**6/3-x-x**3/3
 eq('JS071-critical',S.solve(x*x-1,x)[0],-1)
 p=x*x-3*x+2
-eq('JS073',S.integrate(p,(x,0,1))-S.integrate(p,(x,1,2))+S.integrate(p,(x,2,3)),S.Rational(11,6))
+# Round 51: split integral at all cosine zeros.
+for n51 in [2,3,4,5]:
+    pts51=[S.Integer(0)]+[(2*j+1)*S.pi/(2*n51) for j in range(n51)]+[S.pi]
+    eq('JS073-'+str(n51),sum((-1)**j*S.integrate(S.cos(n51*x)*S.sin(x),(x,l,h)) for j,(l,h) in enumerate(zip(pts51,pts51[1:]))),(2*n51/S.sin(S.pi/(2*n51))-2)/(n51*n51-1))
 p=S.symbols('p', real=True)
 eq('JS076',S.integrate(1/(x*x+2*x+5),(x,-S.oo,S.oo)),S.pi/2)
 eq('JS077',2*S.pi*4*2,16*S.pi)
@@ -149,8 +152,14 @@ eq('JS008-remainder-bound',S.limit(1/(3*n),n,S.oo),0)
 eq('JS014-factor',t*t-2*t-3,(t-3)*(t+1))
 eq('JS014-fixed-point',S.sqrt(2*3+3),3)
 
-for k in range(2,11):
-    eq('JS022-order'+str(k),S.diff(x*x*S.exp(2*x),x,k).subs(x,0),k*(k-1)*2**(k-2))
+# Round 51: derivative recurrence and polynomial cases.
+for lam in [1,2,3,4]:
+    for fn,init in [(S.cos, [1,0]),(S.sin,[0,lam])]:
+        coeff=list(map(S.sympify,init))
+        for j in range(6):
+            coeff.append((j*j-lam*lam)*coeff[j])
+        for k in range(7):
+            eq('JS022-'+fn.__name__+'-'+str(lam)+'-'+str(k),S.diff(fn(lam*S.asin(x)),x,k).subs(x,0),coeff[k])
 eq('JS027-left',S.diff(x*x*(1-x),x).subs(x,1),-1)
 eq('JS027-right',S.diff(x*x*(x-1),x).subs(x,1),1)
 f=x**3*S.sin(1/x)

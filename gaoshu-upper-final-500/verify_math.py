@@ -22,7 +22,11 @@ eq("TK088", sum(S.integrate(f,(x,l,h)) for f,l,h in [
     (A*A-B*B,0,S.Rational(1,2)), (A*A,S.Rational(1,2),r),
     (B*B,r,t0), (B*B-A*A,t0,1)]),
     -5*S.sqrt(5)/12+S.sqrt(2)/15+S.Rational(109,120))
-eq("XZ010", S.limit((S.sqrt(1+x)-S.sqrt(1-x)-x)/x**3,x,0), S.Rational(1,8))
+# Round 51: layer count identity and oscillation envelope.
+s51,u51=S.symbols('s51 u51',real=True)
+m51=s51-u51
+eq("XZ010-layer",m51*s51**2-m51**3/3-m51**2/2+5*m51/6,2*s51**3/3-s51**2/2+s51*(S.Rational(5,6)+u51-u51**2)+u51**3/3-u51**2/2-5*u51/6)
+eq("XZ010-maximum",S.Rational(5,6)+S.Rational(1,2)-S.Rational(1,4),S.Rational(13,12))
 eq("XZ022", S.diff(S.log(x)**x,x), S.log(x)**x*(S.log(S.log(x))+1/S.log(x)))
 eq("XZ064", S.diff((S.asin(x)-x*S.sqrt(1-x*x))/2,x), x*x/S.sqrt(1-x*x))
 
@@ -32,7 +36,7 @@ y = x+1
 eq("JS063", S.diff(S.Rational(3,2)*S.atan(y)+(y+2)/(2*(1+y*y)),x), (x*x+1)/(x*x+2*x+2)**2)
 eq("JS069", S.pi/2*2*S.integrate(1/(3+2*x*x),(x,0,S.oo)), S.pi**2/(2*S.sqrt(6)))
 G = x**3/3-3*x*x/2+2*x
-eq("JS073", 2*G.subs(x,1)-2*G.subs(x,2)+G.subs(x,3), S.Rational(11,6))
+eq("JS073",S.integrate(S.cos(2*x)*S.sin(x),(x,0,S.pi/4))-S.integrate(S.cos(2*x)*S.sin(x),(x,S.pi/4,3*S.pi/4))+S.integrate(S.cos(2*x)*S.sin(x),(x,3*S.pi/4,S.pi)),(4*S.sqrt(2)-2)/3)
 eq("JS082", S.pi/2-2*S.pi*S.integrate((x*x-S.Rational(1,2))**2,(x,1/S.sqrt(2),1)), S.pi*(4+2*S.sqrt(2))/15)
 eq("JS083", 2*S.pi*S.integrate(x*(2*x-x*x),(x,0,2)), 8*S.pi/3)
 eq("JS085", S.diff((4+9*x*x)**S.Rational(3,2)/27,x), x*S.sqrt(4+9*x*x))
