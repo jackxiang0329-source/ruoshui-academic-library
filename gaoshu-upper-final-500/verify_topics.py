@@ -362,7 +362,7 @@ def main():
         score=len(a&b)/max(1,len(a|b))
         if score>=0.55:candidates.append((score,i,j))
     candidates.sort(key=lambda r:(-r[0],r[1],r[2]))
-    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-94.tsv'
+    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-95.tsv'
     if args.check: assert qpath.read_text(encoding='utf-8')==near,'候选清单过期'
     else:qpath.write_text(near,encoding='utf-8')
     print('500/500 个主考点标签互异；规范化题干完全重复 0 组；待语义复核候选',len(candidates),'组')
