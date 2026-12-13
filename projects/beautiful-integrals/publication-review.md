@@ -54,3 +54,10 @@
 - 实际执行 audit-publication-round05.js：4999项精确整数/有理数断言通过，{"I122 Saalschutz finite sum":675,"I122 reflected rising factorial":3375,"I124 Dixon alternating sum":343,"I126 q-binomial coefficient":198,"I126 Jackson polynomial integral":33,"I109 parallel body coefficient":375}。I109 仅验多项式系数，I122 仅验有限整数参数，I124 有限非负整数，I126 有限 q 与次数；一般结论依赖正文解析证明，未独立检验 I137 复参数界。
 - 来源：NIST DLMF https://dlmf.nist.gov/16.4.E3、https://dlmf.nist.gov/16.4.E4、https://dlmf.nist.gov/25.11.E29 已核对公式；Fenchel 定理检索摘要与 Guo 2003 书目信息/摘要核对，未直接核读原文全文。I124 内部证明依赖 I260，尚未终审 I260。
 - 第4轮 CI 查询结果：[{"id":49098872185,"status":"completed","conclusion":"failure"}]。本轮未定位全书编译根因、未声称完成 PDF、版面、文献或全书独立性终审。
+
+## 第六轮实际终审记录
+
+- 审阅 I141—I180 共40条，39条解析复核、1条文献依赖定理核验；累计解析复核181条，文献依赖定理10条。修订16条。I141补精确余项及显式上界，I144补移位有限均值与p进收敛速率，I161扩展单位双圆盘，I174列为合并候选。保持1000编号，不认定为1000个已认证独立专题。
+- 实际执行 audit-publication-round06.js，2147项BigInt精确有理数断言通过：{"I144 Bernoulli difference":91,"I144 finite shifted mean":546,"I147 Bernoulli convolution":300,"I157 finite geometric identity":660,"I166 partial fraction":400,"I159 shuffle coefficient":150}。I144只验有限均值与差分公式，p进速率由正文证明；I159只验交错组合系数，I157与I166只验有限代数核，不替代无限级数收敛证明。
+- 核对 NIST DLMF 4.22.1、4.22.3、25.12.6、25.12.9、25.12.11；I178 直接核对 Kwan (2026) 期刊PDF第2278页 Lemma 3.1 (3.1)，DOI 10.1017/S1474748026101844，未直接核读其引用的 Bailey 证明。
+- 第5轮 CI 49099232167 已失败；本轮未定位全书编译根因，未宣称PDF、版面、文献全面或独立性终审完成。
