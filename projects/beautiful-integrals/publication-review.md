@@ -91,3 +91,11 @@
 - 实际执行 audit-publication-round10.js：773项 BigInt 精确断言通过：{"I309 Picard-Fuchs coefficients":100,"I334 path determinant":252,"I334 positive coefficient expansion":252,"I302 Hermite orthogonality":169}。I309 检验有限级数系数，I302 有限阶 Hermite 正交，I334 有限整数对角参数的行列式和正系数展开；不替代解析证明，未独立数值检验 I334 的渐近余项。
 - I315 核对 arXiv:1303.2259v2 第1页式(1)、第3页定理1式(6)；I337 核对 arXiv:0903.5084v1 第3页定理3.1(i)；I330 核对 https://dlmf.nist.gov/25.11.E13 与 https://dlmf.nist.gov/25.11.E18 。I321 仅检索书目与摘要、解析复核常数，不作原文核验。
 - 第九轮 CI 49100947355 已失败，build 151038688936 与 audit 151038689147 步骤均为空，两项日志下载均为404 BlobNotFound。核读现有 workflow 与 build.sh，已有模板路径及预检、失败日志采集机制；无真实 TeX 错误日志，未定位根因，未擅改模板或构建参数。全书 PDF、版面、独立性及全面文献验收尚未完成。
+
+## 第十一轮实际终审记录
+
+- 审阅 I341—I380 共40条，34条解析复核、5条文献公式定点核对（I350、I355、I356、I370、I371）、1条条件复核（I344，Lieb 1983 主定理未直接核读）。累计解析复核361条、文献定点核对26条、条件复核4条，合计391条定向审校；修订10条，保留1000编号。I362/I372 为合并候选，其余同源关系登记于台账。
+- I342/I348/I374/I377 补边界发散，I352 补唯一极小元，I365 补协方差严格正定性，I366 补总指数必要条件，I378/I380 补有限截断定量证书；I369 补参数范围。
+- 实际执行 audit-publication-round11.js：810项 BigInt 精确断言通过：{"I361 Narayana coefficients":630,"I368 banana polynomial":100,"I380 finite Cauchy sum":80}。I361 仅验有限多项式系数，I368 限小维正整数边权，I380 限有限截断及整数指数的代数恒等式；不替代一般证明，不宣称已独立检验 I378 的所有误差项。
+- 文献核对：Schwarz--Christoffel 定理10.9.1（https://complexanalysis.org/web/sec_schwarz-christoffel-transformation.html）；Miller--Schmid PDF第2页式(1.6)（https://sites.math.rutgers.edu/~sdmiller/voronoi/miller-schmid-expos.pdf）；Suzuki doi:10.1112/jlms.12785 式(5.15)；https://link.springer.com/article/10.1007/s00365-025-09705-8 式(4.1)、(4.2)。I344 仅核对 Annals 书目信息并解析复核极值比，不作原始证明核验。
+- 第十轮 CI 查询：[{"id":49101255076,"status":"completed","conclusion":"failure"}]。本轮未完成全书编译、版面、全面文献或全书独立性验收，未改模板。
