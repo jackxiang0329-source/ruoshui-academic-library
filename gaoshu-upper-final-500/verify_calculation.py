@@ -94,7 +94,16 @@ eq('JS083-shell',2*S.pi*S.integrate(x*(2*x-x*x),(x,0,2)),8*S.pi/3)
 eq('JS083-washer',S.pi*S.integrate(x-x*x/4,(x,0,4)),8*S.pi/3)
 eq('JS084',S.pi*S.integrate(9-(3-x)**2,(x,0,2)),28*S.pi/3)
 eq('JS085',S.integrate(t*S.sqrt(4+9*t*t),(t,0,1))+S.integrate(t*S.sqrt(4+9*t*t),(t,0,2)),(13*S.sqrt(13)+80*S.sqrt(10)-16)/27)
-eq('JS086',S.integrate(2*S.sin(x/2),(x,0,2*S.pi)),8)
+# Round 49: ellipse evolute, speed and area.
+aa49,bb49=S.symbols('aa49 bb49',positive=True)
+delta49=aa49**2-bb49**2
+v249=aa49**2*S.sin(x)**2+bb49**2*S.cos(x)**2
+eq('JS086-center-x',aa49*S.cos(x)-v249*S.cos(x)/aa49,delta49/aa49*S.cos(x)**3)
+eq('JS086-center-y',bb49*S.sin(x)-v249*S.sin(x)/bb49,-delta49/bb49*S.sin(x)**3)
+A49,B49=delta49/aa49,delta49/bb49
+eq('JS086-length',4*(B49**3-A49**3)/(B49**2-A49**2),4*(aa49**3-bb49**3)/(aa49*bb49))
+eq('JS086-area-integral',S.integrate(S.cos(x)**4*S.sin(x)**2,(x,0,S.pi/2)),S.pi/32)
+eq('JS086-area',12*A49*B49*S.pi/32,3*S.pi*delta49**2/(8*aa49*bb49))
 eq('JS088',2450*S.pi*S.integrate(x*x*(4-x),(x,0,4)),156800*S.pi/3)
 # 微分方程 12 道：回代及给定初值；一般解的完备性另由解析论证。
 y=1/(1-S.atan(x))-1
@@ -150,9 +159,13 @@ eq('JS030-derivative',S.diff(f,x)/x,3*x*S.sin(1/x)-S.cos(1/x))
 eq('JS030-sequence1',S.cos(2*n*S.pi),1)
 eq('JS030-sequence2',S.cos((2*n+1)*S.pi),-1)
 
-f=x**3-3*x+1
-for k,v in [(-2,-1),(-1,3),(0,1),(1,-1),(2,3)]:
-    eq('JS040-value'+str(k),f.subs(x,k),v)
+# Round 49: rational response and merging stationary points.
+eps=S.symbols('eps', positive=True)
+F49=x+a*x/(1+x*x)
+eq('JS040-derivative',S.diff(F49,x),(x**4+(2-a)*x*x+1+a)/(1+x*x)**2)
+eq('JS040-critical-factor', (x**4+(2-a)*x*x+1+a).subs(a,8+eps),(x*x-3)**2+eps*(1-x*x))
+r49=S.sqrt(6)/6
+eq('JS040-gap-coefficient',S.integrate((2-12*x*x)/16,(x,-r49,r49)),1/(6*S.sqrt(6)))
 eq('JS042-factor',x**4-2*a*x*x,(x*x-a)**2-a*a)
 R=S.symbols('R',positive=True)
 eq('JS043-critical',S.diff(x+S.sqrt(R*R-x*x),x).subs(x,R/S.sqrt(2)),0)
