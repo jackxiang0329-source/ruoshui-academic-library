@@ -23,7 +23,7 @@ eq('JS001', S.limit((S.log(S.cos(x))+x*x/2+x**4/12)/x**6,x,0), -S.Rational(1,45)
 eq('JS002', S.limit((S.log(1+x+x*x/2)-x+x**3/6)/x**4,x,0), S.Rational(1,8))
 eq('JS003', S.limit((S.sqrt(1+t*t)-1-t*t/2)/t**4,t,0,dir='+'), -S.Rational(1,8))
 eq('JS012', S.limit(((1+x)**(1/x)-S.E)/x,x,0), -S.E/2)
-eq('JS015', S.limit((S.exp(S.sin(x))-1-x)/x**2,x,0), S.Rational(1,2))
+
 eq('JS016', S.limit((S.sin(x)-S.log(1+x)-x*x/2)/x**3,x,0), -S.Rational(1,2))
 for order,value in [(1,0),(2,0),(3,6)]:
     eq('JS018-order'+str(order),S.diff((1+x*x)**S.atan(x),x,order).subs(x,0),value)
@@ -33,7 +33,7 @@ for order,value in [(1,-1),(2,-S.Rational(2,3)),(3,-S.Rational(2,3))]:
 eq('JS024-first',S.limit(1+t**S.Rational(4,3),t,0),1)
 eq('JS024-second',S.limit(S.Rational(7,3)*t**S.Rational(1,3),t,0),0)
 eq('JS024-second-form',S.diff(t+t**S.Rational(7,3),t,2),S.Rational(28,9)*t**S.Rational(1,3))
-eq('JS028', S.diff(S.asin(x/S.sqrt(1+x*x)),x),1/(1+x*x))
+
 # 对隐式方程的局部二阶泰勒多项式回代：核对至二次项。
 y=2-S.log(2)*x+S.log(2)*x*x/2
 res=S.series(x*S.log(y)+y-2,x,0,3).removeO()
@@ -48,12 +48,12 @@ eq('JS034-derivative', S.diff(g,t),(t-3)/(1+t)**3)
 eq('JS034-min',g.subs(t,3),-S.Rational(1,8))
 eq('JS034-max',S.limit(g,t,0,dir='+'),1)
 eq('JS037', S.diff(x*S.exp(-x*x),x,2),2*x*(2*x*x-3)*S.exp(-x*x))
-eq('JS039', S.limit((S.atan(x)-x+x**3/3)/x**5,x,0),S.Rational(1,5))
+
 V=S.symbols('V', positive=True)
 r=(V/(2*S.pi))**S.Rational(1,3)
 # 20 道不定积分全部覆盖。JS050 在四个连通区间分别参数化。
 primitive('JS044',S.atan(x)/18+x/(6*(1+x*x))+S.atan(x/2)/18,1/((1+x*x)**2*(4+x*x)))
-primitive('JS045',-S.log(2+S.cos(x)),S.sin(x)/(2+S.cos(x)))
+
 primitive('JS046',S.exp(x)*(x*x*(S.sin(x)-S.cos(x))+2*x*S.cos(x)-S.sin(x)-S.cos(x))/2,x*x*S.exp(x)*S.sin(x))
 primitive('JS048',x**3*S.atan(x)/3-x*x/6+S.log(1+x*x)/6,x*x*S.atan(x))
 primitive('JS049',S.exp(2*x)*(2*S.cos(3*x)+3*S.sin(3*x))/13,S.exp(2*x)*S.cos(3*x))
@@ -67,7 +67,7 @@ u=1+t
 primitive('JS055',S.sqrt(u*u-1)/u,1/(u*u*S.sqrt(u*u-1)),t)
 primitive('JS057',2*S.sqrt(t)-2*S.log(1+S.sqrt(t)),1/(1+S.sqrt(t)),t)
 primitive('JS060',((x*x+1)*S.atan(x)-x)/2,x*S.atan(x))
-primitive('JS061',-S.cos(x)/(1+S.sin(x)),1/(1+S.sin(x)))
+
 # u>1 与 0<u<1 两个连通区间分别参数化，核验原函数。
 for name,u,sign in [('left',t/(1+t),-1),('right',1+t,1)]:
     z=u*u-2
@@ -142,7 +142,7 @@ eq('JS008-main',S.limit(-n*(n+1)*(2*n+1)/(12*n**3),n,S.oo),-S.Rational(1,6))
 eq('JS008-remainder-bound',S.limit(1/(3*n),n,S.oo),0)
 eq('JS014-factor',t*t-2*t-3,(t-3)*(t+1))
 eq('JS014-fixed-point',S.sqrt(2*3+3),3)
-eq('JS017-linear',S.expand((1+3*x)**2-(1-6*x)).coeff(x,1),12)
+
 for k in range(2,11):
     eq('JS022-order'+str(k),S.diff(x*x*S.exp(2*x),x,k).subs(x,0),k*(k-1)*2**(k-2))
 eq('JS027-left',S.diff(x*x*(1-x),x).subs(x,1),-1)
@@ -152,7 +152,7 @@ eq('JS030-first-at-zero',S.limit(f/x,x,0),0)
 eq('JS030-derivative',S.diff(f,x)/x,3*x*S.sin(1/x)-S.cos(1/x))
 eq('JS030-sequence1',S.cos(2*n*S.pi),1)
 eq('JS030-sequence2',S.cos((2*n+1)*S.pi),-1)
-eq('JS032',1/(S.E-1),(S.log(S.E)-S.log(1))/(S.E-1))
+
 f=x**3-3*x+1
 for k,v in [(-2,-1),(-1,3),(0,1),(1,-1),(2,3)]:
     eq('JS040-value'+str(k),f.subs(x,k),v)
@@ -327,6 +327,12 @@ eq('JS090-linearized',S.diff(z,x,2),z)
 eq('JS090-initial-value',z.subs(x,0),1)
 eq('JS090-initial-slope',S.diff(z,x).subs(x,0),a)
 eq('JS090-nonlinear',S.diff(z,x,2)/z-(S.diff(z,x)/z)**2+(S.diff(z,x)/z)**2,1)
+
+from verify_revision30 import check_cases
+for key, value in check_cases().items():
+    if key.startswith('JS'):
+        assert key not in checks, key
+        checks[key]=value
 
 covered={k.split('-')[0] for k in checks}
 print(f'计算题专项检查：{sum(checks.values())}/{len(checks)}；覆盖 {len(covered)} 个题号')
