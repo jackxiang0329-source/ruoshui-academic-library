@@ -28,7 +28,17 @@ s51,u51=S.symbols('s51 u51',real=True)
 m51=s51-u51
 eq("XZ010-layer",m51*s51**2-m51**3/3-m51**2/2+5*m51/6,2*s51**3/3-s51**2/2+s51*(S.Rational(5,6)+u51-u51**2)+u51**3/3-u51**2/2-5*u51/6)
 eq("XZ010-maximum",S.Rational(5,6)+S.Rational(1,2)-S.Rational(1,4),S.Rational(13,12))
-eq("XZ022", S.diff(S.log(x)**x,x), S.log(x)**x*(S.log(S.log(x))+1/S.log(x)))
+# XZ022: exact derivative identities after log differentiation.
+u62=S.Symbol("u62", positive=True)
+p62=S.Symbol("p62", positive=True)
+a62=S.Symbol("a62", real=True)
+L62=S.log(1+p62)/p62-a62/(1+p62)
+A62=(1+p62)**2*(S.log(1+p62)-p62/(1+p62))/p62**2
+B62=(1+p62)**3*(S.log(1+p62)+2/(1+p62)-1/(2*(1+p62)**2)-S.Rational(3,2))/p62**3
+eq("XZ022-first",S.diff(L62,p62),(a62-A62)/(1+p62)**2)
+eq("XZ022-second",S.diff(L62,p62,2),2*(B62-a62)/(1+p62)**3)
+eq("XZ022-A0",S.limit(A62,p62,0,dir="+"),S.Rational(1,2))
+eq("XZ022-B0",S.limit(B62,p62,0,dir="+"),S.Rational(1,3))
 eq("XZ064", S.diff((S.asin(x)-x*S.sqrt(1-x*x))/2,x), x*x/S.sqrt(1-x*x))
 
 # Round 55: exact moment identities and endpoint-kernel checks.
