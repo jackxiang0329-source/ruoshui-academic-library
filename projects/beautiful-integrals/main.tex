@@ -15098,4 +15098,159 @@ $R_2$ 的尾积分不超过 $C_R/(2T^2)$。
 故不可将其当作近共振时的一致界。
 \end{proof}
 \Source{新增：I897、I906、I915；DLMF 10.17.1、10.17.3、10.17(iii)（https://dlmf.nist.gov/10.17.iii），二阶谱展开与显式余项}
+\chapter{任意阶 Bessel 谱尾加速、共振一致界与 Mellin 全平面延拓}
+沿用 I897、I906、I924 的记号，$n\ge5$，各步长 $a_j>0$，
+$s_*=(n-2)/2$，$C_0=(2/\pi)^n/(2\pi\prod_j a_j)$，
+$W(r)=(1+r^2)^{s_*}r|\Phi(r)|^2/(2\pi)$，
+$E(T)=\int_0^T W(r)\,dr$。注意 $W$ 是实非负谱权，
+其复变量解析讨论仅使用实轴积分或局部幂级数。
+
+\IntEntry{I925}{任意阶 Bessel 谱展开的可计算余项}
+令 $M\ge2$ 为整数，$t=1/r$，$\theta_j=a_jr-\pi/4$，
+记 $h_k=a_k(0)$ 为 DLMF 10.17.1 的系数，即
+$h_0=1$，$h_k=- (2k-1)^2h_{k-1}/(8k)$。
+定义多项式
+\[
+ P_j(t;r)=\sum_{0\le 2k<M}(-1)^kh_{2k}(t/a_j)^{2k}\cos\theta_j
+ -\sum_{0\le 2k+1<M}(-1)^kh_{2k+1}(t/a_j)^{2k+1}\sin\theta_j .
+\]
+令 $e,o$ 分别为不小于 $M$ 的最小偶数及奇数，
+$D_j=|h_e|a_j^{-e}+|h_o|a_j^{-o}$，
+$F_j(t)=\sum_{k=0}^{M-1}|h_k|a_j^{-k}t^k+D_jt^M$。
+再设 $H=\lfloor(M-1)/2\rfloor$，
+\[
+ G(t)=\sum_{k=0}^H\left|\binom{s_*}{k}\right|t^{2k}
+ +\left|\binom{s_*}{H+1}\right|
+ \max(1,2^{s_*-H-1})t^M .
+\]
+取 $U_p(r)$ 为形式多项式
+$C_0(\sum_{k=0}^H\binom{s_*}{k}t^{2k})\prod_jP_j(t;r)^2$
+的 $t^p$ 系数（$0\le p<M$）。
+则各 $U_p$ 为有限三角多项式，且
+\[
+ W(r)=\sum_{p=0}^{M-1}\frac{U_p(r)}{r^{p+1}}+R_M(r),
+ \quad |R_M(r)|\le C_M r^{-M-1}\quad(r\ge1),
+\]
+其中 $C_M=C_0\sum_{k\ge M}[t^k](G(t)\prod_jF_j(t)^2)$。
+\begin{proof}
+DLMF 10.17.3、10.17(iii) 对零阶 Bessel 的偶、奇级数分别
+给出首个遗漏项的余项界；两组均至少保留一项，故
+$\sqrt{\pi a_jr/2}J_0(a_jr)=P_j(t;r)+t^M\epsilon_j(r)$，
+$|\epsilon_j(r)|\le D_j$，因 $0<t\le1$。
+将 $(1+t^2)^{s_*}$ 对 $t^2$ Taylor 展开至 $H$ 阶，
+Lagrange 余项及 $2H+2\ge M$ 给出
+绝对余项不超过 $G$ 最后一项。
+把各余项视作次数 $M$ 的有界系数，乘开归一化平方乘积；
+每项系数的绝对值由相应非负系数多项式 $G\prod F_j^2$
+控制，而次数小于 $M$ 的系数完全由已知项决定。
+余下项次数至少为 $M$，用 $t^k\le t^M$ 即得显式界。
+最后乘 $C_0/r$。该公式为固定有限阶的余项估计，
+不是无穷渐近级数的收敛断言。
+\end{proof}
+\Source{新增：I924；NIST DLMF 10.17.1、10.17.3、10.17(iii)（https://dlmf.nist.gov/10.17），多项式余项控制}
+
+\IntEntry{I926}{精确振荡尾核与近共振一致截断界}
+把 I925 的 $U_p(r)$ 按相同频率合并为
+$\sum_\lambda u_{p,\lambda}e^{i\lambda r}$，记 $a=u_{0,0}$。
+定义
+\[
+ J_p(x)=\int_1^\infty e^{ixv}v^{-1-p}\,dv .
+\]
+当 $p\ge1$ 时允许任意实 $x$，有 $|J_p(x)|\le1/p$；
+$p=0$ 时只对 $x\ne0$ 按反常积分定义。
+对整数 $p\ge1$、$x\ne0$，
+$pJ_p(x)=e^{ix}+ixJ_{p-1}(x)$。
+令
+\[
+ B_M(T)=E(T)-a\log T+
+ \sum_{(p,\lambda)\ne(0,0)}u_{p,\lambda}T^{-p}J_p(\lambda T),
+\]
+求和限于 I925 的有限频率及阶数。则
+\[
+ |B_M(T)-B|\le C_M/(MT^M),\qquad T\ge1.
+\]
+\begin{proof}
+$p\ge1$ 的绝对界由直接积分得到。
+$p=0,x\ne0$ 的收敛由分部积分得到。
+对 $e^{ixv}v^{-p}$ 积分其导数，
+无穷边界为零，得递推式。
+在 $E(T)-a\log T-B=-\int_T^\infty(W(r)-a/r)\,dr$
+中插入 I925 的有限展开，逐项置 $r=Tv$，
+恰得 $B_M(T)-B=-\int_T^\infty R_M(r)\,dr$；
+积分余项即给所列界。
+若 $n,M$ 固定且所有步长落在固定正紧区间，
+则 $C_M$ 在该参数族上一致有界，因此误差上界不含
+最小非零频率的倒数。$J_0(x)$ 本身在 $x\to0$ 时
+并非有界：其余弦部分为 $-\log|x|-\gamma_{\rm E}+o(1)$
+（由 I919），所以不声称有限部 $B$ 对步长处处连续。
+零频率须准确合并并单独去除主项；
+本界不包括有限积分、尾核计算或频率识别的舍入误差。
+\end{proof}
+\Source{新增：I919、I924、I925；精确尾核与一致余项}
+
+\IntEntry{I927}{Chebyshev 节点消矩的离散正交与稳定性}
+沿用 I918、I922 的矩目标 $d_j=(1/M_0)^{(j)}(0)$，
+其中 $M_0$ 为原截断的对数矩生成函数，$M_0(0)=1$。
+选定 $N\ge m+1$ 及 $b>0$，节点
+$x_i=b\cos\theta_i$，$\theta_i=(i+1/2)\pi/N$（$0\le i<N$）。
+令线性泛函 $\mathcal L(x^j)=d_j$（$0\le j\le m$），
+$\gamma_j=\mathcal L(T_j(x/b))$，$T_j$ 为 Chebyshev 多项式。
+等方差最小范数消矩权重为
+\[
+ w_i=\frac1N\left(\gamma_0+
+ 2\sum_{j=1}^m\gamma_j\cos(j\theta_i)\right),\qquad
+ \|w\|_2^2=\frac{\gamma_0^2+2\sum_{j=1}^m\gamma_j^2}{N}.
+\]
+对 Chebyshev 基矩目标的扰动，
+$\|\Delta w\|_2\le\sqrt{2/N}\|\Delta\gamma\|_2$。
+\begin{proof}
+由有限几何级数，
+$\sum_{i=0}^{N-1}\cos(k\theta_i)=0$ 对 $1\le k<2N$ 成立
+（奇数由对称性，偶数由几何级数）。
+积化和差给出矩阵 $U_{ji}=\cos(j\theta_i)$ 的行正交性，
+且 $UU^{\mathsf T}=\operatorname{diag}(N,N/2,\ldots,N/2)$。
+Chebyshev 多项式为次数不超过 $m$ 的一组基，
+故原单项式约束等价于 $Uw=\gamma$。
+按 I922 的等方差公式，最小范数解为
+$U^{\mathsf T}(UU^{\mathsf T})^{-1}\gamma$，
+代入即得权重、范数与扰动界。
+行归一化后矩阵的非零奇异值全为一；
+未经归一化的条件数至多 $\sqrt2$。
+这些结论是 Chebyshev 基下的矩目标稳定性，
+不保证由单项式矩转换到该基时同样稳定，
+也未声称这些节点对所有噪声模型全局最优。
+\end{proof}
+\Source{新增：I918、I922；Chebyshev 多项式、离散余弦正交}
+
+\IntEntry{I928}{临界谱 Mellin 变换的全平面亚纯延拓}
+设 $Z(z)=\int_0^\infty r^{-z}W(r)\,dr$（$0<\Re z<2$）。
+则 $Z$ 可亚纯延拓至整个复平面，可能的极点仅为
+$z=0,-1,-2,\ldots$ 及 $z=2,4,6,\ldots$，且至多为简单极点。
+若 $W(r)=\sum_{k\ge0}c_k r^{2k+1}$ 在零附近展开，
+则在 $z=2k+2$ 的留数为 $-c_k$；
+在 $z=-p$ 的留数为 $u_{p,0}$，其中 $U_p$
+由 I925 的任意 $M>p$ 给出。系数为零时相应极点可去。
+\begin{proof}
+取固定 $0<d<1$。Bessel 整函数幂级数及
+$(1+r^2)^{s_*}$ 在 $|r|<1$ 的二项式级数
+表明 $W(r)$ 在零附近具有所列收敛奇幂级数
+（实轴上的 $|\Phi|^2=\Phi^2$）。
+减去前 $K$ 项后，$(0,d)$ 段余量为
+$O(r^{2K+1})$，故其 Mellin 积分在 $\Re z<2K+2$
+全纯；被减项为 $c_k d^{2k+2-z}/(2k+2-z)$。
+中间有限区间 $[d,T]$ 的积分为整函数。
+在 $[T,\infty)$（$T\ge1$）用 I925，
+余项积分在 $\Re z>-M$ 全纯，且绝对截断修正误差
+不超过 $C_M T^{-M-\Re z}/(M+\Re z)$。
+零频项的显式积分为 $u_{p,0}T^{-z-p}/(z+p)$。
+非零频项 $\int_T^\infty e^{i\lambda r}r^{-1-p-z}\,dr$
+原在 $\Re z+p>0$ 绝对收敛；反复分部积分，
+每次余项增加一阶衰减，边界项为 $z$ 的整函数。
+任意次数后在更大的左半条带绝对收敛，
+从而该振荡积分延拓为整函数。
+各有限阶构造在原条带相同，故由解析延拓唯一性彼此相容。
+让 $M,K$ 任意增大，覆盖全平面，得到所列可能极点和留数。
+此结论并不要求所有可能极点实际出现。
+\end{proof}
+\Source{新增：I911、I913、I925；两端减项及振荡 Mellin 积分分部}
 \end{document}
