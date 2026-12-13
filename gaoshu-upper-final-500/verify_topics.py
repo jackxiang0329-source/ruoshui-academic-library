@@ -9,6 +9,10 @@ ROOT = Path(__file__).resolve().parent
 # 第十八至二十二轮新标准编者初评：选择具有非例行构造、严格锐界/反例或多层推理的题目。
 # 旧版“压轴”标签不自动等价于竞赛级；所有未复评项保持待复评。
 COMPETITION = {
+    'TK044':'完整分类切点根数，在合并端控制退化导数并精确反演三阶位置，在逃逸端严格证明双重对数尺度',
+    'TK045':'归约严格单调的有理临界函数以证明全局唯一性，再求移动最优点两端尺度与指数归一化极限',
+    'TK059':'统一有理化后以三次有限几何和拆出任意阶发散多项式，按模三余数分类原函数及无穷远有限部分',
+    'TK073':'分段求导得三次退化驻点方程，严格处理边界饱和及唯一极形，提取立方根位移与4/3次幂最优值修正',
     'TK071':'倒数换元建立互反矩相等，用单调全轴代换同步降阶两种核，精确求值并给出临界参数双尺度',
     'TK078':'分离光滑上端项和两侧符号相反的非整数幂，精确提取导数尖峰的系数及最优点态Hölder阶，严格排除二阶可导',
     'TK092':'在两半轴独立积分得到自由常数，归纳任意阶对数项的导数并用差商核查跨零正则性，证明共振奇性不能用常数消除及提取归一化系数',
@@ -298,7 +302,7 @@ def main():
         score=len(a&b)/max(1,len(a|b))
         if score>=0.55:candidates.append((score,i,j))
     candidates.sort(key=lambda r:(-r[0],r[1],r[2]))
-    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-64.tsv'
+    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-65.tsv'
     if args.check: assert qpath.read_text(encoding='utf-8')==near,'候选清单过期'
     else:qpath.write_text(near,encoding='utf-8')
     print('500/500 个主考点标签互异；规范化题干完全重复 0 组；待语义复核候选',len(candidates),'组')
