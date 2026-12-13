@@ -9,6 +9,12 @@ ROOT = Path(__file__).resolve().parent
 # 第十八至二十二轮新标准编者初评：选择具有非例行构造、严格锐界/反例或多层推理的题目。
 # 旧版“压轴”标签不自动等价于竞赛级；所有未复评项保持待复评。
 COMPETITION = {
+    'TK005':'混合偏导严格符号控制交换优化，再对最优排列分别计算求积偏差',
+    'TK008':'非线性坐标变换后求任意阶唯一拼接系数，正系数递推排除更高阶光滑',
+    'TK014':'由正切微分递推与半角恒等式推导系数，证明全区间正余项、严格单调及最佳常数',
+    'TK061':'归一化三角代换统一三相原函数，退化参数下分别求固定点与移动内层的下一阶',
+    'TK062':'构造倒数对称原函数、判定全局峰和接触阶，再以精确几何尾控制紧区间相对次阶',
+    'TK068':'端点积分估计建立增长匹配的唯一窗口，精确反演三阶修正并处理参数一致性',
     'TK013':'精确几何余项转化为端点积分，移动奇点尺度下保留首个修正并统一控制无穷尾',
     'TK041':'由极值判定三个实根，移动根端点积分微分建立面积比严格单调满射，再对重根局部缩放给出临界常数',
     'TK055':'利用复共轭或实递推生成所有极点系数，构造显式原函数并分类无穷远独立归一化后的有限部分拼接',
@@ -356,7 +362,7 @@ def main():
         score=len(a&b)/max(1,len(a|b))
         if score>=0.55:candidates.append((score,i,j))
     candidates.sort(key=lambda r:(-r[0],r[1],r[2]))
-    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-82.tsv'
+    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-83.tsv'
     if args.check: assert qpath.read_text(encoding='utf-8')==near,'候选清单过期'
     else:qpath.write_text(near,encoding='utf-8')
     print('500/500 个主考点标签互异；规范化题干完全重复 0 组；待语义复核候选',len(candidates),'组')
