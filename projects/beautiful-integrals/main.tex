@@ -12566,4 +12566,153 @@ $H_p(t)\ge(t+D)^{-p}$ 知无穷端不收敛。
 故不把所有候选极点宣称为实际极点。
 \end{proof}
 \Source{新增：I501、I849、I850；广义 Stieltjes 核的 Mellin 对角化}
+\chapter{相关 Gaussian 变量的对数比积分与高阶累积量}
+令 $X,Y$ 为标准二维正态变量，相关系数 $r\in(-1,1)$。
+其联合密度为
+\[
+ p_r(x,y)=\frac{\exp[-(x^2-2rxy+y^2)/(2(1-r^2))]}
+ {2\pi\sqrt{1-r^2}}.
+\]
+本章均取实对数，零点处的函数值任意指定，不影响积分。
+
+\IntEntry{I857}{二维相关 Gaussian 变量的任意实阶联合绝对矩}
+对实数 $p,q>-1$，有
+\[
+ \begin{aligned}
+ \mathbb E(|X|^p|Y|^q)
+ ={}&\frac{2^{(p+q)/2}}{\pi}
+ \Gamma((p+1)/2)\Gamma((q+1)/2)\\
+ &{}\times {}_2F_1(-p/2,-q/2;1/2;r^2).
+ \end{aligned}
+\]
+此处的参数条件也是绝对收敛的充要条件。
+\begin{proof}
+联合密度在有界矩形上严格正且连续。
+分别固定另一坐标在 $[1,2]$，可知 $p,q>-1$ 为必要条件。
+充分性由正定二次型的 Gaussian 上界及各坐标零端可积性得到。
+记 $b=1-r^2$。将积分按四象限分拆，交叉指数的和为
+$4\cosh(rxy/b)$，从而
+\[
+ \mathbb E(|X|^p|Y|^q)
+ =\frac2{\pi\sqrt b}\int_0^\infty\int_0^\infty
+ x^py^qe^{-(x^2+y^2)/(2b)}\cosh(rxy/b)\,dx\,dy.
+\]
+展开双曲余弦的非负偶数项，由 Tonelli 定理逐项积分。
+使用 Gamma 积分及 $(2n)!=4^nn!(1/2)_n$，得到
+\[
+ \frac{2^{(p+q)/2}b^{(p+q+1)/2}}{\pi}
+ \Gamma((p+1)/2)\Gamma((q+1)/2)
+ {}_2F_1((p+1)/2,(q+1)/2;1/2;r^2).
+\]
+再用 Euler 超几何变换，因 $r^2<1$，幂因子完全抵消，
+得到所列结果。$r=0$ 时回到两个独立 Gamma 矩；
+$p=q=1$ 恢复 I476 的绝对乘积矩。
+注意退化相关系数 $r=\pm1$ 时，原积分只要求 $p+q>-1$，
+不可直接沿用非退化情形的必要条件。
+\end{proof}
+\Source{新增：I119、I120、I474、I476；四象限偶幂展开与 Euler 变换}
+
+\IntEntry{I858}{相关正态变量绝对比值的 Mellin 积分闭式}
+令 $V=\log|X/Y|$，$a=\arcsin r$，$b=\sqrt{1-r^2}$。
+则对 $|\Re z|<1$，
+\[
+ \mathbb E e^{zV}=
+ \int_0^\infty x^z\frac b\pi
+ \left[\frac1{(x-r)^2+b^2}+\frac1{(x+r)^2+b^2}\right]dx
+ =\frac{\cos(az)}{\cos(\pi z/2)}.
+\]
+所列竖带恰为绝对收敛域。
+\begin{proof}
+取独立标准正态变量 $Y,U$，令 $X=rY+bU$。
+对比值 $T=U/Y$ 作 $(u,y)=(ty,y)$ 换元，
+Jacobian 为 $|y|$；积分掉 $y$ 得密度 $1/[\pi(1+t^2)]$。
+故 $X/Y$ 的密度为 $b/[\pi((x-r)^2+b^2)]$，
+再合并正负半轴即得第一式。
+合并密度在零端趋于严格正的常数，在无穷端与 $x^{-2}$ 同阶，
+故绝对收敛域正是 $-1<\Re z<1$；紧子域内的幂及对数幂控制
+还保证积分关于 $z$ 全纯。
+
+先对实数 $-1<z<0$ 计算。置 $\theta=\arccos r$，
+$w=r+ib=e^{i\theta}$，则合并密度等于
+$\pi^{-1}\Im[(x-w)^{-1}+(x+\overline w)^{-1}]$。
+对 $c\in\mathbb C\setminus(-\infty,0]$，
+\[
+ \int_0^\infty\frac{x^z}{x+c}\,dx
+ =-\frac{\pi c^z}{\sin\pi z},
+\]
+取主值幂；正实 $c$ 时由 Beta 积分得到，
+一般 $c$ 由解析唯一性得到（在紧子域内 $|x+c|$ 与 $1+x$
+有统一正比例下界）。分别取 $c=-w,\overline w$，
+其辐角为 $\theta-\pi,-\theta$。取虚部并合并，
+分子含 $2\sin(\pi z/2)\cos((\theta-\pi/2)z)$，
+除以 $\sin\pi z$ 后即为所列余弦比。
+$\theta-\pi/2=-a$，余弦为偶函数。
+最后由全纯唯一性推广到整个竖带。
+这也给出 I857 中 $p=-q=z$ 的一个非平凡降阶恒等式。
+\end{proof}
+\Source{新增：I53、I475、I857；正态比值换元与复 Beta 积分}
+
+\IntEntry{I859}{对数绝对值协方差的反正弦平方恒等式}
+令 $A=\log|X|$、$B=\log|Y|$，则
+\[
+ \operatorname{Cov}(A,B)=\tfrac12(\arcsin r)^2,\qquad
+ \operatorname{Var}(A-B)=\frac{\pi^2}{4}-(\arcsin r)^2.
+\]
+\begin{proof}
+由一维 Gamma 积分，
+$\mathbb E e^{zA}=2^{z/2}\Gamma((1+z)/2)/\sqrt\pi$
+在 $\Re z>-1$ 有效。零点附近可逐次微分，
+故 $\operatorname{Var}(A)=\psi'(1/2)/4$。
+由 $\psi'(u)=\sum_{n\ge0}(n+u)^{-2}$，
+$\psi'(1/2)=4\sum_{n\ge0}(2n+1)^{-2}=\pi^2/2$。
+因此 $\operatorname{Var}(A)=\operatorname{Var}(B)=\pi^2/8$。
+由 I858，$A-B$ 的累积量生成函数在零点邻域为
+$\log\cos(az)-\log\cos(\pi z/2)$，其中 $a=\arcsin r$。
+其二阶导数在零点为 $\pi^2/4-a^2$。
+代入方差的双线性展开即得协方差式。
+所有对数矩有限，所用微分由零点邻域的指数矩控制。
+当 $r=\pm1$，直接由 $|X|=|Y|$ 得到同样结果，
+不需要对退化联合密度积分。特别地，协方差仅在 $r=0$ 时为零。
+\end{proof}
+\Source{新增：I858；Gamma 对数矩与对数比的二阶累积量}
+
+\IntEntry{I860}{对数比的任意阶累积量与对称 Laplace 分解}
+沿用 I858，记 $\beta=\pi/2$，$\lambda=|a|/\beta\in[0,1)$。
+$V$ 的所有奇数阶累积量为零，偶数阶为
+\[
+ \kappa_{2k}(V)=\frac{(2k)!}{k}
+ \frac{(2^{2k}-1)\zeta(2k)}{\pi^{2k}}
+ (\beta^{2k}-a^{2k}),\qquad k\ge1.
+\]
+此外，$V$ 与独立随机变量级数 $\sum_{n\ge0}W_n$
+同分布，其中每个 $W_n$ 以概率 $\lambda^2$ 为零，
+其余概率服从密度 $(2n+1)e^{-(2n+1)|x|}/2$ 的对称 Laplace 分布。
+该级数在 $L^2$ 中收敛。
+\begin{proof}
+Euler 正弦乘积取比得到
+$\cos u=\prod_{n\ge0}(1-u^2/[\pi^2(n+1/2)^2])$。
+在零点附近逐项取对数、展开，并由
+$\sum_{n\ge0}(n+1/2)^{-2k}=(2^{2k}-1)\zeta(2k)$
+求和；幂级数在充分小的闭圆盘内绝对一致收敛。
+对 I858 的余弦比取对数即得累积量公式。
+例如 $\kappa_4(V)=2(\beta^4-a^4)$，不能与四阶中心矩混同。
+
+对实数 $t$，I858 在 $z=it$ 处给出特征函数
+$\cosh(at)/\cosh(\beta t)$。由同一乘积，
+\[
+ \frac{\cosh(at)}{\cosh(\beta t)}
+ =\prod_{n\ge0}
+ \left[\lambda^2+\frac{1-\lambda^2}{1+t^2/(2n+1)^2}\right].
+\]
+括号为所述混合变量的特征函数，
+其中 Laplace 部分由指数积分直接计算。
+各 $W_n$ 均值为零，方差为 $2(1-\lambda^2)/(2n+1)^2$。
+独立性和方差可和性使部分和在 $L^2$ 中为 Cauchy 列，
+故存在 $L^2$ 极限；其特征函数为有限乘积的极限
+（利用 $|e^{itx}-e^{ity}|\le |t||x-y|$）。
+由特征函数唯一性得到分布分解。
+当 $r=0$ 时无零原子混合，当 $|r|\uparrow1$ 时总方差趋零。
+这里的分解为独立混合变量的无穷和，不把它直接称为无穷可分性的证明。
+\end{proof}
+\Source{新增：I858、I859、I674；Euler 乘积、累积量与独立对称变量级数}
 \end{document}
