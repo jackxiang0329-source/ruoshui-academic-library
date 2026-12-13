@@ -123,3 +123,11 @@
 - 实际执行 audit-publication-round14.js：1554项 BigInt 精确断言通过：{"I462 pentagonal coefficients":181,"I480 Jacobi orthogonality":1024,"I491 square lattice returns":25,"I482 Bernoulli B1 correlation":324}。I462 验有限 Euler 乘积系数0至180，I480 验0至7阶、整数参数0至3的 Jacobi 正交，I491 验0至24步有限格点返回计数，I482 验无相移 r=s=1、尺度1至18的分片精确积分；不代替一般证明，新增概率分布及无穷积分误差未独立数值抽检。
 - 定点核对 NIST DLMF https://dlmf.nist.gov/17.8.E1、https://dlmf.nist.gov/17.8.E3（五重乘积）；https://dlmf.nist.gov/5.9.E10（Binet 第二积分）。I462/I486 自有推导仍计入解析复核，Jacobi 表18.3.1 为原文已有参照。
 - 第十三轮 CI 查询：[{"id":49102229897,"status":"completed","conclusion":"failure"}]。本轮未改模板，未完成全书 PDF 编译、实质去重、全面文献核验或版面验收。
+
+## 第十五轮实际终审记录
+
+- 审阅 I501—I540 共40条，40条解析复核；累计解析复核508条、此前文献定点核对38条、条件复核5条，合计551条定向审校；修订19条，保留1000编号。I503/I513/I517/I535 列合并候选。外部经典定理依赖仍待全面核源。
+- I502 扩复参数，I503 补密度正则性，I505 补锐界，I506 扩半正定序，I509 补 Dickman 分布固定点，I510/I511 补锐点值及单位圆边界收敛，I514 补指定单项式无限族逼近判据，I520 补奇阶 Bures 积分，I521 补 Mellin 全收敛半平面及 s=2 特值，I524 去掉密度比的有界限制，I525—I527 扩阶数至 nu>-1，I536/I537 补锐 L1 范数与共轭 Lp 对偶，I539/I540 补实阶矩及必要条件。
+- 实际执行 audit-publication-round15.js：1315项 BigInt 精确断言通过：{"I502 divided difference coefficients":1040,"I513 Hilbert determinant":7,"I519 Schur Pfaffian":168,"I516 discrete energy distance":100}。I502 限有限节点及多项式差商系数，I513 限1至7阶 Hilbert 矩阵，I519 限1至7个整数节点（含奇阶增广），I516 限有限离散分布。有限测试不代替一般证明，未独立数值验证新增 Bessel、Brownian 或 Bures 连续积分。
+- 文献参照：NIST DLMF https://dlmf.nist.gov/10.22（Bessel 积分）；Dickman 分布相关期刊 https://link.springer.com/article/10.1007/s13540-024-00289-x 与 Lagarias Euler 常数综述检索摘要；de Bruijn 相关期刊 https://doi.org/10.1093/imrn/rnv251。正文已有推导，本轮不另记为文献公式定点核验，不声称直接核验全部外部定理。
+- 第十四轮 CI 查询：[{"id":49102541034,"status":"completed","conclusion":"failure"}]。本轮未改模板，未取得全书 PDF 编译、实质去重、全面文献核验或版面验收。
