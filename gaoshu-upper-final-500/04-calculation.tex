@@ -14,8 +14,10 @@
 \noindent\textbf{JS003}\quad 求 $\displaystyle\lim_{x\to+\infty}x^3\left(\sqrt{x^2+1}-x-\frac1{2x}\right)$。\par\medskip
 \noindent\textbf{JS004}\quad 求 $\displaystyle\lim_{x\to0}\frac{[\ln(1+x)/x]^{1/x}-e^{-1/2}-(5/24)e^{-1/2}x}{x^2}$。\par\medskip
 \noindent\textbf{JS005}\quad 求全部实数 $a,b$，使 $\displaystyle\lim_{x\to0}\frac{\sqrt{1+ax}-1-bx}{x^2}=-2$。\par\medskip
-\noindent\textbf{JS006}\quad 设 $S_n=\frac1n\sum_{k=1}^n e^{k/n}$。求 $\displaystyle\lim_{n\to\infty}n^2\left[S_n-(e-1)-\frac{e-1}{2n}\right]$。\par\medskip
-\noindent\textbf{JS007}\quad 设 $0<a_1<1$，$a_{n+1}=a_n/(1+a_n^2)$。求 $\lim a_n$ 及 $\lim_{n\to\infty}\sqrt n\,a_n$，并给出严格的收敛论证。\par\medskip
+\noindent\textbf{JS006}\quad 设 $S_n=\displaystyle\frac1n\sum_{k=1}^n\left(\frac kn\right)^2e^{k/n}$。求
+\[
+\lim_{n\to\infty}n^4\left[S_n-(e-2)-\frac e{2n}-\frac e{4n^2}\right].
+\]\par\medskip\noindent\textbf{JS007}\quad 设 $0<a_1<1$，$a_{n+1}=a_n/(1+a_n^2)$。求 $\lim a_n$ 及 $\lim_{n\to\infty}\sqrt n\,a_n$，并给出严格的收敛论证。\par\medskip
 \noindent\textbf{JS008}\quad 计算 $\displaystyle\lim_{n\to\infty}n\sum_{k=1}^n\left[\ln\left(1+\frac{k}{n^2}\right)-\frac{k}{n^2}\right]$。\par\medskip
 \noindent\textbf{JS009}\quad 对整数 $n\ge2$，设 $a_n>0$ 满足 $\sum_{k=1}^n(a_n+k)^{-1}=\ln2$。证明正根存在唯一，并求 $\displaystyle\lim_{n\to\infty}n(a_n-n+\tfrac12)$。\par\medskip
 \noindent\textbf{JS010}\quad 求 $f(x)=[1-\cos(2\pi/x)]/\sin(2\pi/x)$ 的全部有限间断点并分类。\par\medskip
@@ -127,9 +129,31 @@
 零点附近 $\ln(1+x)/x>0$。记 $u(x)=\ln(1+x)/x$，由对数的四阶展开，$u=1-x/2+x^2/3-x^3/4+o(x^3)$。对 $u$ 再取对数并保留三阶，得到 \[\ln u=-x/2+5x^2/24-x^3/8+o(x^3).\]因此 $x^{-1}\ln u=-1/2+5x/24-x^2/8+o(x^2)$。令 $v=5x/24-x^2/8+o(x^2)$，使用 $e^v=1+v+v^2/2+o(v^2)$，得 \[[\ln(1+x)/x]^{1/x}=e^{-1/2}\left(1+\frac{5x}{24}-\frac{119x^2}{1152}+o(x^2)\right).\]逐项代回，所求极限为 $-119e^{-1/2}/1152$。两次对数和最后指数的二次交叉项都不可省略。\par\medskip
 \noindent\textbf{JS005}\quad 较难综合\quad\textit{含参数极限}\par
 在零点邻域作展开 $\sqrt{1+ax}=1+ax/2-a^2x^2/8+o(x^2)$。有限极限要求 $b=a/2$，再由 $-a^2/8=-2$ 得 $a=\pm4$。故 $(a,b)=(4,2)$ 或 $(-4,-2)$。\par\medskip
-\noindent\textbf{JS006}\quad 压轴\quad\textit{指数黎曼和的二阶离散误差}\par
-令 $h=1/n$，按有限等比数列求和得 $S_n=(e-1)he^h/(e^h-1)$。用泰勒公式：$he^h/(e^h-1)=\bigl(1+h+h^2/2+o(h^2)\bigr)/\bigl(1+h/2+h^2/6+o(h^2)\bigr)$。分母在零点邻域非零，其倒数为 $1-h/2+h^2/12+o(h^2)$。相乘得到 $1+h/2+h^2/12+o(h^2)$。故 $S_n=(e-1)[1+1/(2n)+1/(12n^2)+o(n^{-2})]$，所求极限为 $(e-1)/12$。仅用黎曼和的极限只能得到主项 $e-1$，无法判断误差；精确求和后再展开避免了逐项余项不一致的问题。\par\medskip
-\noindent\textbf{JS007}\quad 压轴\quad\textit{递推数列的收敛速度}\par
+\noindent\textbf{JS006}\quad 压轴\quad\textit{右端点黎曼和的四阶欧拉–麦克劳林修正}\par
+令 $h=1/n$、$f(x)=x^2e^x$，则 $S_n=h\sum_{k=1}^nf(kh)$。对 $f\in C^6[0,1]$，复合 Euler–Maclaurin 公式（可由周期 Bernoulli 核分部积分四次得到）给出
+\[
+h\sum_{k=1}^nf(kh)=\int_0^1f(x)\,dx
++\frac h2[f(1)-f(0)]
++\frac{h^2}{12}[f'(1)-f'(0)]
+-\frac{h^4}{720}[f'''(1)-f'''(0)]
++O(h^6).
+\]
+注意三阶幂 $h^3$ 项消失，这是 Bernoulli 奇数项 $B_3$ 为零所致；余项为 $O(h^6)$，足以在乘 $n^4$ 后消失。逐项计算
+\[
+\int_0^1x^2e^x\,dx=e-2,\quad f(1)-f(0)=e,
+\]
+\[
+f'(x)=e^x(x^2+2x),\quad f'(1)-f'(0)=3e,
+\]
+\[
+f'''(x)=e^x(x^2+6x+6),\quad f'''(1)-f'''(0)=13e-6.
+\]
+代入即得
+\[
+S_n=(e-2)+\frac e{2n}+\frac e{4n^2}
+-\frac{13e-6}{720n^4}+O(n^{-6}).
+\]
+故所求极限为 $\boxed{-(13e-6)/720}$。必须保留四阶端点修正并控制六阶余项；只使用黎曼和收敛或一阶梯形误差无法确定该极限。\par\medskip\noindent\textbf{JS007}\quad 压轴\quad\textit{递推数列的收敛速度}\par
 首先归纳得 $a_n>0$，且 $0<a_{n+1}<a_n$，故数列单调有下界，存在极限 $L\ge0$。将递推式取极限得 $L=L/(1+L^2)$，从而 $L=0$。为了求速度，令 $b_n=1/a_n^2$，则 $b_{n+1}-b_n=(1+a_n^2)^2/a_n^2-1/a_n^2=2+a_n^2\to2$。累加得到 $b_n=b_1+2(n-1)+\sum_{j=1}^{n-1}a_j^2$。证明最后一项除以 $n$ 趋零：任给 $\varepsilon>0$，选 $N$ 使 $j\ge N$ 时 $a_j^2<\varepsilon$；固定的前 $N-1$ 项除以 $n$ 趋零，余项平均不超过 $\varepsilon$。故 $b_n/n\to2$，于是 $\sqrt n\,a_n=\sqrt{n/b_n}\to1/\sqrt2$。答案分别为 $0,1/\sqrt2$；这里不需直接引用超出课程范围的数列判别定理。\par\medskip
 \noindent\textbf{JS008}\quad 压轴\quad\textit{求和极限与一致余项估计}\par
 令 $u_k=k/n^2$，则 $0<u_k\le1/n$。泰勒公式给出 $\ln(1+u)=u-u^2/2+r(u)$，其中 $0\le r(u)\le u^3/3$ 对 $u\ge0$ 成立（可由三阶拉格朗日余项得到）。因此原式等于\[ -\frac{1}{2n^3}\sum_{k=1}^n k^2+n\sum_{k=1}^n r(u_k). \]余项满足 $0\le n\sum r(u_k)\le n^2/(3n^3)=1/(3n)$，故趋零。主项为 $-n(n+1)(2n+1)/(12n^3)$，极限为 $-1/6$。由于求和项数也随 $n$ 增大，必须对余项作统一估计，不能对每一项分别取极限后随意求和。\par\medskip
