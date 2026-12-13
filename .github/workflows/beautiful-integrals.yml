@@ -289,6 +289,25 @@ jobs:
           done
           cat projects/beautiful-integrals/audit-diagnostics/publication-summary.txt >> "$GITHUB_STEP_SUMMARY"
           exit "$failed"
+      - name: 出版终审第三十至三十七轮专项审校（逐项诊断）
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          failed=0
+          for round in 30 31 32 33 34 35 36 37; do
+            script="audit-publication-round${round}.py"
+            log="projects/beautiful-integrals/audit-diagnostics/${script%.py}.log"
+            if /tmp/beautiful-integrals-venv/bin/python "projects/beautiful-integrals/$script" > "$log" 2>&1; then
+              echo "PASS $script" | tee -a projects/beautiful-integrals/audit-diagnostics/publication-recent-summary.txt
+            else
+              echo "FAIL $script" | tee -a projects/beautiful-integrals/audit-diagnostics/publication-recent-summary.txt
+              failed=1
+            fi
+            cat "$log"
+          done
+          cat projects/beautiful-integrals/audit-diagnostics/publication-recent-summary.txt >> "$GITHUB_STEP_SUMMARY"
+          exit "$failed"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
