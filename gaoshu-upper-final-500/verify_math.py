@@ -30,8 +30,12 @@ eq("XZ010-maximum",S.Rational(5,6)+S.Rational(1,2)-S.Rational(1,4),S.Rational(13
 eq("XZ022", S.diff(S.log(x)**x,x), S.log(x)**x*(S.log(S.log(x))+1/S.log(x)))
 eq("XZ064", S.diff((S.asin(x)-x*S.sqrt(1-x*x))/2,x), x*x/S.sqrt(1-x*x))
 
-eq("JS005+", S.limit((S.sqrt(1+4*x)-1-2*x)/x**2,x,0), -2)
-eq("JS005-", S.limit((S.sqrt(1-4*x)-1+2*x)/x**2,x,0), -2)
+# Round 55: exact moment identities and endpoint-kernel checks.
+u55=(1-1/S.sqrt(3))/2
+v55=(1+1/S.sqrt(3))/2
+for k55 in range(4):
+    eq('JS005-moment-'+str(k55),(u55**k55+v55**k55)/2,S.Rational(1,k55+1))
+eq('JS005-defect',S.Rational(1,5)-(u55**4+v55**4)/2,S.Rational(1,180))
 y = x+1
 eq("JS063", S.diff(S.Rational(3,2)*S.atan(y)+(y+2)/(2*(1+y*y)),x), (x*x+1)/(x*x+2*x+2)**2)
 eq("JS069", S.pi/2*2*S.integrate(1/(3+2*x*x),(x,0,S.oo)), S.pi**2/(2*S.sqrt(6)))

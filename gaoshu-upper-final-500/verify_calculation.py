@@ -89,7 +89,9 @@ p=S.symbols('p', real=True)
 eq('JS076',S.integrate(1/(x*x+2*x+5),(x,-S.oo,S.oo)),S.pi/2)
 eq('JS077',2*S.pi*4*2,16*S.pi)
 eq('JS078',S.integrate(S.sin(x)**6,(x,0,S.pi/2)),5*S.pi/32)
-eq('JS079',S.log(1+(2*S.sqrt(2))**2)/2,S.log(3))
+eq('JS079-negative',4*S.integrate(1/(3+x*x),(x,0,1)),2*S.pi/(3*S.sqrt(3)))
+eq('JS079-zero',S.integrate(S.Integer(1),(x,0,1)),1)
+eq('JS079-positive',4*S.integrate(1/(5-x*x),(x,0,1)),2/S.sqrt(5)*S.log((S.sqrt(5)+1)/(S.sqrt(5)-1)))
 # 定积分应用 9 道。
 eq('JS080',S.integrate(a15*x-(1+1/a15)*x*x,(x,0,a15*a15/(a15+1))),a15**5/(6*(a15+1)**2))
 eq('JS082',S.pi/2-2*S.pi*S.integrate((t*t-S.Rational(1,2))**2,(t,1/S.sqrt(2),1)),S.pi*(4+2*S.sqrt(2))/15)
@@ -141,8 +143,12 @@ eq('JS100-ode',S.diff(y,x,2)+y,2*S.cos(x))
 eq('JS100-ic1',y.subs(x,0),0)
 eq('JS100-ic2',S.diff(y,x).subs(x,0),1)
 # 补充剩余题号的关键式检查；收敛性、单调性及反例论证仍以人工解析为准。
-eq('JS005-plus',S.limit((S.sqrt(1+4*x)-1-2*x)/x**2,x,0),-2)
-eq('JS005-minus',S.limit((S.sqrt(1-4*x)-1+2*x)/x**2,x,0),-2)
+# Round 55: exact moment identities and endpoint-kernel checks.
+u55=(1-1/S.sqrt(3))/2
+v55=(1+1/S.sqrt(3))/2
+for k55 in range(4):
+    eq('JS005-moment-'+str(k55),(u55**k55+v55**k55)/2,S.Rational(1,k55+1))
+eq('JS005-defect',S.Rational(1,5)-(u55**4+v55**4)/2,S.Rational(1,180))
 n=S.symbols('n', positive=True, integer=True)
 eq('JS007-reciprocal',1/(t/(1+t*t))**2-1/t**2,2+t*t)
 eq('JS007-difference-limit',S.limit(2+t*t,t,0),2)
