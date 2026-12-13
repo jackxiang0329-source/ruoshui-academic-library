@@ -4031,8 +4031,45 @@ Plancherel 定理表明
  \frac{(1-2b-n)_n(-m)_n}{(2a)_n(1-S-n-m)_n}=0.
 \]
 分母各因子非零，因 $S>0$。最高次系数为 $(n+S-1)_n/n!$，对 $n\ge1$ 为正；$p_0=1$。因权正且矩有限，首一正交多项式唯一，系数为实，故得到通常正交性。与 DLMF 18.19、18.20 的连续 Hahn 族一致。
+
+\medskip\noindent\textbf{精确平方范数与首一递推。}
+以 I316 的归一化概率权记期望为 $\mathbb E$，
+令 $L_n=(n+S-1)_n/n!$（$L_0=1$）。
+则
+\[
+ H_n=\mathbb E[p_n(T)^2]
+ =L_n\frac{(2a)_n(2b)_n(a+b)_n^2}{(S)_{2n}}.
+\]
+证明时在前述有限求和中取 $m=n$：
+Pfaff--Saalschütz 的商此时为
+$(-1)^n n!(2b)_n/[(2a)_n(S+n)_n]$。
+恢复第零项及 $p_n$ 的前因子，
+由 I316 得
+\[
+ \mathbb E[p_n(T)(a-iT)_n]
+ =(-i)^n\frac{(2a)_n(2b)_n(a+b)_n^2}{(S)_{2n}}.
+\]
+另一方面，$(a-it)_n-(-i)^np_n(t)/L_n$ 的次数小于 $n$，
+故正交性给出同一积分等于 $(-i)^nH_n/L_n$。
+比较即证所列范数。$n=0$ 单独有 $H_0=1$。
+乘回 I316 的总质量后，与 NIST DLMF 18.19.4 一致；
+当 $n=0,S=1$ 时，文献的 Gamma 表达式须按连续极限理解，
+上述 Pochhammer 表达式则无此表面奇点。
+
+令首一多项式 $P_n=p_n/L_n$，$h_n=H_n/L_n^2$。
+则 $P_0=1,P_1=t$，且
+\[
+ P_{n+1}(t)=tP_n(t)-\frac{h_n}{h_{n-1}}P_{n-1}(t),
+ \qquad n\ge1.
+\]
+事实上 $tP_n-P_{n+1}$ 的次数至多 $n$，
+与各 $P_j$（$j\le n-2$）正交；
+权的偶性与首一正交多项式的唯一性给出
+$P_n(-t)=(-1)^nP_n(t)$，故 $P_n$ 项系数为零。
+余下系数由 $\langle tP_n,P_{n-1}\rangle=h_n$ 得出。
+因此递推系数严格为正，并可直接由前述精确范数计算。
 \end{proof}
-\Source{新增：DLMF 18.19、18.20；Barnes 与 Saalschütz 推导}
+\Source{新增：NIST DLMF 18.19.3--18.19.4（\url{https://dlmf.nist.gov/18.19.E4}）、18.20.9（\url{https://dlmf.nist.gov/18.20.E9}）；Barnes 与 Saalschütz 推导、首一范数递推}
 \IntEntry{I318}{Meixner--Pollaczek 权的 Fourier 积分}
 若 $\lambda>0$、$u\in\mathbb R$，则
 \[
@@ -20000,6 +20037,46 @@ $\sqrt{2\eta}/[2(1+\sqrt{2\eta})]$。
 与上述可任意细化网格的恢复上界结合，
 可知全区间有界噪声下的 $W_1$ 最坏情形误差阶为
 $\sqrt\eta$，指数不能改进；这里不声称确定了最优渐近系数。
+
+\medskip\noindent\textbf{非均匀网格与合法观测下的精确恢复常数。}
+现在允许任意严格递增网格
+$0=x_0<x_1<\cdots<x_N=1$，
+记 $h_j=x_{j+1}-x_j$、$h_*=\max_jh_j$、
+$h_{\min}=\min_jh_j$。
+所有前述斜率恢复公式仍成立，只须将割线分母改为 $h_j$。
+同样的逐格随机舍入保持节点观测和均值，并给出
+\[
+ W_1(\mu,\mu_N),\,W_2(\mu,\mu_N)\le h_*/2 .
+\]
+二阶光滑积分误差不超过 $h_*^2\|f''\|_\infty/8$。
+取最长格的中点原子可验证这些统一常数最优。
+对两个网格测度，仍有精确等式
+\[
+ W_1(\mu_N,\nu_N)=\sum_{j=0}^{N-1}|e_{j+1}-e_j|
+ \le(2N-1)\|e\|_\infty .
+\]
+这是因为格内斜率的分母 $h_j$ 恰被该格积分长度消去。
+锐性构造亦不依赖等距性：取均匀节点质量，
+以 $e_j=(-1)^j\delta$（$j<N$）、$e_N=0$ 扰动数据。
+斜率差的变化至多 $4\delta/h_{\min}$；
+若 $0<\delta\le h_{\min}/[4(N+1)]$，
+正负两种扰动均保持质量非负且总和为一。
+故仍可达到系数 $2N-1$。
+
+在更具体的噪声模型下，可以确定精确最坏情形恢复误差：
+设真实测度支撑于上述网格，观测向量本身是某个网格概率测度
+的合法停损数据，且逐节点误差至多 $\eta$，
+其中 $0\le\eta\le h_{\min}/[4(N+1)]$。
+直接按割线差公式反演观测，误差至多 $(2N-1)\eta$。
+反之，以均匀节点质量的停损数据作为共同观测，
+分别取上述正、负交替扰动（$\delta=\eta$）为两真实输入。
+两输入距离正好为 $2(2N-1)\eta$；
+三角不等式迫使任一算法的最坏情形误差至少为 $(2N-1)\eta$，
+随机算法的最坏情形期望误差亦然。
+故此模型的 minimax 误差恰为 $(2N-1)\eta$。
+必须强调，这个精确结论要求真实测度支撑于网格、
+观测合法且噪声足够小；任意非合法噪声或任意连续测度
+仍使用前述约束恢复界，不将该精确常数直接外推。
 \end{proof}
 \Source{新增：I988、I990、I991；分段线性插值、正概率重建与凸序，本文推导}
 
@@ -20083,13 +20160,13 @@ Askey--Wilson 权与移参：\hyperref[int:I263]{I263}、\hyperref[int:I264]{I26
 独立指数谱尾概率界：\hyperref[int:I783]{I783}\par
 Wilson 权与平方变量矩：\hyperref[int:I265]{I265}、\hyperref[int:I266]{I266}\par
 Hilbert 变换与 Plancherel 恒等式：\hyperref[int:I254]{I254}、\hyperref[int:I255]{I255}\par
-连续 Hahn 权的任意阶偶矩与 Fourier--Beta 证明：\hyperref[int:I316]{I316}\par
+连续 Hahn 权的任意阶偶矩、Fourier--Beta 证明与正交范数：\hyperref[int:I316]{I316}、\hyperref[int:I317]{I317}\par
 随机重建不可辨识性：\hyperref[int:I1000]{I1000}\par
 Chebyshev 能量的最优截断界：\hyperref[int:I553]{I553}、\hyperref[int:I554]{I554}\par
 临界逆幂积分的有限部与任意阶对数修正：\hyperref[int:I851]{I851}、\hyperref[int:I853]{I853}\par
 非整数临界差、分数幂展开、极点抵消及双尺度：\hyperref[int:I854]{I854}、\hyperref[int:I855]{I855}、\hyperref[int:I853]{I853}\par
 网格概率重建、二阶积分误差与抗噪稳定性：\hyperref[int:I999]{I999}\par
-停损积分逆稳定性与最坏情形误差：\hyperref[int:I998]{I998}、\hyperref[int:I999]{I999}\par
+停损积分逆稳定性、非均匀网格与最坏情形误差：\hyperref[int:I998]{I998}、\hyperref[int:I999]{I999}\par
 二维格点预解积分与椭圆周期：\hyperref[int:I842]{I842}、\hyperref[int:I843]{I843}\par
 \endgroup
 \end{document}
