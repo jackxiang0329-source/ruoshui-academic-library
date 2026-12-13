@@ -1,0 +1,592 @@
+\documentclass[UTF8,zihao=-4,fontset=fandol,twoside]{ctexart}
+\usepackage[paperwidth=190mm,paperheight=260mm,inner=27mm,outer=24mm,top=23mm,bottom=23mm,headheight=14pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,xcolor,hyperref,fancyhdr,ragged2e,needspace,enumitem,tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{newtxmath}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setCJKmainfont[BoldFont=Noto Serif CJK SC Bold,ItalicFont=AR PL KaitiM GB]{Noto Serif CJK SC}
+\setCJKsansfont[BoldFont=Noto Sans CJK SC Bold]{Noto Sans CJK SC}
+\setCJKfamilyfont{song}[BoldFont=Noto Serif CJK SC Bold]{Noto Serif CJK SC}
+\definecolor{ink}{HTML}{242424}
+\definecolor{accent}{HTML}{505050}
+\definecolor{muted}{HTML}{626262}
+\definecolor{paperblue}{HTML}{F2F6F6}
+\hypersetup{hidelinks,bookmarksnumbered=true,pdftitle={沙努埃尔猜想：从基础到证明},pdfauthor={原文 OpenAI；中文研读本}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt plus .3pt}
+\linespread{1.34}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=3000 \widowpenalty=3000 \displaywidowpenalty=3000
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}\setlength{\abovedisplayshortskip}{4pt plus 2pt}\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 1pt}\setlength{\jot}{5pt}}
+\renewcommand{\arraystretch}{1.16}
+\ctexset{section={format=\raggedright\CJKfamily{song}\bfseries\zihao{2},name={第,章},number=\chinese{section},nameformat=\CJKfamily{song}\bfseries\zihao{4}\color{muted},aftername=\enspace,beforeskip=12pt,afterskip=18pt},subsection={format=\raggedright\sffamily\bfseries\zihao{4},number=\arabic{section}.\arabic{subsection},beforeskip=17pt,afterskip=8pt,aftername=\enspace}}
+\setlist[enumerate]{leftmargin=2.4em,label=（\arabic*）,itemsep=2pt,topsep=5pt,parsep=0pt}
+\renewcommand{\contentsname}{目录}
+\makeatletter
+\renewcommand*\l@part[2]{\par\addvspace{13pt}\noindent{\CJKfamily{song}\bfseries\zihao{4} #1}\hfill{\normalfont #2}\par\nobreak\vspace{4pt}}
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{3.8em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{4.6em}{2.8em}}
+\renewcommand\@dotsep{1.8}
+\makeatother
+\newcommand{\guide}[1]{\par\Needspace{4\baselineskip}\begingroup\small\color{muted}\noindent{\sffamily\bfseries 本章导读}\enspace #1\par\endgroup\vspace{11pt}}
+\newcommand{\unit}[1]{\par\addvspace{9pt}\Needspace{3\baselineskip}\noindent{\sffamily\bfseries #1}\par\nobreak\vspace{2pt}\noindent\ignorespaces}
+\newcommand{\lecture}[2]{\par\addvspace{20pt}\Needspace{7\baselineskip}\noindent{\CJKfamily{song}\bfseries\zihao{4}\color{muted}#1}\par\nobreak\vspace{3pt}\noindent{\CJKfamily{song}\bfseries\zihao{2}#2}\par\nobreak\vspace{10pt}\phantomsection\addcontentsline{toc}{section}{\protect\numberline{#1}#2}\markboth{沙努埃尔猜想}{上篇\enspace 基础知识}}
+\newcommand{\paperchapter}[1]{\par\addvspace{22pt}\Needspace{9\baselineskip}\refstepcounter{section}\noindent{\CJKfamily{song}\bfseries\zihao{4}\color{muted}第\chinese{section}章}\par\nobreak\vspace{3pt}\noindent{\CJKfamily{song}\bfseries\zihao{2}#1}\par\nobreak\vspace{10pt}\addcontentsline{toc}{section}{\protect\numberline{第\chinese{section}章}#1}\markboth{沙努埃尔猜想}{下篇\enspace 原论文中文译读}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE]{\small\color{muted}\nouppercase{\leftmark}}
+\fancyhead[RO]{\small\color{muted}\nouppercase{\rightmark}}
+\renewcommand{\sectionmark}[1]{\markboth{沙努埃尔猜想}{第\chinese{section}章\quad #1}}
+\renewcommand{\subsectionmark}[1]{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[LE,RO]{\small\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[LE,RO]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\Qb}{\overline{\mathbb Q}}\newcommand{\trdeg}{\operatorname{trdeg}}\newcommand{\rk}{\operatorname{rk}}\newcommand{\ord}{\operatorname{ord}}\newcommand{\Lie}{\operatorname{Lie}}\newcommand{\Gm}{\mathbb G_m}\newcommand{\Ga}{\mathbb G_a}\newcommand{\OO}{\mathcal O}\newcommand{\mm}{\mathfrak m}
+\newcommand{\stmt}[2]{\par\addvspace{9pt}\Needspace{4\baselineskip}\noindent{\sffamily\bfseries #1}\par\nobreak\vspace{2pt}\noindent #2\par\addvspace{5pt}}
+\newcommand{\note}[1]{\par\addvspace{7pt}\Needspace{3\baselineskip}\begingroup\small\color{muted}\leftskip=1em\rightskip=1em\noindent{\sffamily\bfseries 说明}\enspace #1\par\endgroup\addvspace{7pt}}
+\newcommand{\partpage}[3]{\clearpage\thispagestyle{empty}\vspace*{65mm}\begin{center}{\sffamily\zihao{3}#1}\par\vspace{8mm}{\CJKfamily{song}\bfseries\zihao{1}#2}\par\vspace{10mm}\rule{22mm}{.35pt}\end{center}\vfill\clearpage}
+\pdfstringdefDisableCommands{\def\quad{\space}\def\qquad{\space}}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+\definecolor{coverivory}{HTML}{FAF8F2}
+\definecolor{coverink}{HTML}{17343B}
+\definecolor{covergold}{HTML}{B18A52}
+\begin{tikzpicture}[remember picture,overlay]
+  \coordinate (SW) at (current page.south west);
+  \fill[coverivory] (SW) rectangle (current page.north east);
+  % A restrained geometric border, with a single accent rule.
+  \draw[covergold!60,line width=.35pt] ($(SW)+(12mm,12mm)$) rectangle ($(SW)+(178mm,248mm)$);
+  \draw[covergold,line width=1.2pt] ($(SW)+(27mm,222mm)$) -- ++(23mm,0);
+  \node[anchor=west,inner sep=0pt,text=coverink] at ($(SW)+(27mm,195mm)$)
+    {\CJKfamily{song}\fontsize{37}{48}\selectfont 沙努埃尔猜想};
+  \node[anchor=west,inner sep=0pt,text=coverink!85] at ($(SW)+(27mm,179mm)$)
+    {\fontsize{17}{21}\selectfont\itshape Schanuel's Conjecture};
+  \node[anchor=west,inner sep=0pt,text=coverink!75] at ($(SW)+(27mm,157mm)$)
+    {\CJKfamily{song}\fontsize{19}{25}\selectfont 从基础到证明};
+  % The curve is the image of a straight line under the complex exponential.
+  \begin{scope}[shift={($(SW)+(116mm,89mm)$)},x=1mm,y=1mm]
+    \clip (-72,-50) rectangle (51,52);
+    \foreach \r in {8,16,24,32,40}{
+      \draw[coverink!13,line width=.28pt] (0,0) circle[radius=\r];
+    }
+    \foreach \a in {0,30,...,330}{
+      \draw[coverink!13,line width=.24pt] (0,0)--(\a:43);
+    }
+    \foreach \offset in {0,60,120,180,240,300}{
+      \draw[covergold!60,line width=.42pt,domain=-8.2:0.35,samples=200,smooth,variable=\u]
+        plot ({39*exp(.32*\u)*cos(\u r+\offset)},{39*exp(.32*\u)*sin(\u r+\offset)});
+    }
+    \draw[coverink,line width=.9pt,domain=-13:0.35,samples=280,smooth,variable=\u]
+      plot ({39*exp(.32*\u)*cos(\u r+120)},{39*exp(.32*\u)*sin(\u r+120)});
+    \fill[covergold] (0,0) circle[radius=.8];
+  \end{scope}
+  \draw[covergold!75,line width=.45pt] ($(SW)+(27mm,32mm)$)--($(SW)+(163mm,32mm)$);
+  \node[anchor=west,inner sep=0pt,text=coverink!85] at ($(SW)+(27mm,24mm)$)
+    {\small 原文：OpenAI\quad 中文研读本};
+\end{tikzpicture}
+\null\vfill
+\end{titlepage}
+\pagenumbering{Roman}
+\phantomsection\section*{前言}\thispagestyle{plain}\markboth{前言}{前言}\addcontentsline{toc}{section}{前言}
+沙努埃尔猜想是超越数论中的一个重要问题。它把指数函数的取值与代数独立性联系起来。本书以数学分析、线性代数和复变函数为起点，面向数学专业本科生；对证明所需的域论、代数几何与周期理论，只介绍与原论文直接相关的内容。
+
+阅读本书时，可以依次解决三个问题：猜想究竟断言什么？原论文为何要引入这些工具？其关键论证需要满足哪些条件？
+
+上篇为基础导读，共九讲。从代数独立性和复对数入手，逐步建立所需的代数、几何与分析工具；各讲依次介绍定义、典型例子及有关工具在证明中的作用。下篇为原论文的中文译读，依照原文七节的顺序编排，沿用定理、命题、引理和已编号公式的编号。为便于中文阅读，译文适当调整了语序与段落结构，并增加必要的解释。本文不是逐字对照的全译本。
+
+\unit{关于原论文} 原论文声称证明了沙努埃尔猜想。其主要论证依赖文献 [19] 中的固定直线判据、算术轨道估计和平均消失阶估计。本书保留原文的结论和证明结构，但没有独立核验该文献及全部证明。因此，下篇的定理名称与编号均沿用原文，并不表示有关结论已经得到独立确认。
+
+\unit{阅读方法} 建议先读第一至第五讲以及下篇第一章，弄清猜想的准确含义及其推论；再读其余各讲和下篇第二、五、七章，掌握最小反例、留数与维数计数的思路；最后细读第三、四、六章，并结合文献 [19] 核对关键估计。附录列出了进一步研读和核查的要点。
+\clearpage\thispagestyle{plain}\markboth{目录}{目录}
+{\normalsize\linespread{1.42}\selectfont\setcounter{tocdepth}{1}\tableofcontents}\clearpage
+\pagenumbering{arabic}\phantomsection\addcontentsline{toc}{part}{上篇\quad 基础知识}\partpage{上篇}{基础知识}{从代数独立性与复对数入手，逐步建立理解原论文所需的代数、几何与分析工具。}
+\lecture{第一讲}{代数数、超越数与代数独立性}
+\stmt{定义 1.1（代数数与超越数）}{若 $\alpha\in\C$ 是某个非零有理系数一元多项式的根，则称为代数数；否则称为超越数。全体代数数构成域 $\Qb$。例如 $\sqrt2,i$ 是代数数，$e,\pi$ 是超越数。}
+\stmt{定义 1.2（线性独立与代数独立）}{设 $z_1,\ldots,z_m\in\C$。若等式
+\[q_1z_1+\cdots+q_mz_m=0,\qquad q_1,\ldots,q_m\in\Q,\]
+只能在 $q_1=\cdots=q_m=0$ 时成立，则称这些数在 $\Q$ 上线性独立。
+
+若不存在非零多项式 $P\in\Q[X_1,\ldots,X_m]$，使得
+\[P(z_1,\ldots,z_m)=0,\]
+则称这些数在 $\Q$ 上代数独立。}
+线性独立与代数独立的差别在于，前者只要求不存在非平凡的一次齐次关系，而后者要求不存在任何非零多项式关系。\par 例如，$\sqrt2$ 与 $\sqrt3$ 在 $\Q$ 上线性独立，但二元非零多项式 $P(X,Y)=X^2-2$ 在 $(\sqrt2,\sqrt3)$ 处取值为零。又如，若 $t$ 是超越数，则 $t,t^2$ 在 $\Q$ 上线性独立，却满足 $Y-X^2=0$。由此可见，沙努埃尔猜想所讨论的远不只是某个数是否为无理数。
+\stmt{定义 1.3（超越次数）}{设 $K/F$ 为域扩张。若集合 $T\subset K$ 在 $F$ 上代数独立，并且 $K$ 是 $F(T)$ 的代数扩张，则称 $T$ 为 $K/F$ 的一个超越基。超越基的基数称为超越次数，记为 $\trdeg_F K$。若 $K/F$ 有限生成，则超越次数等于从生成元中所能选出的代数独立元素的最大个数。}
+例如 $\trdeg_\Q\Q(\sqrt2)=0$；若 $t$ 超越，$\trdeg_\Q\Q(t,t^2)=1$；若 $u,v$ 代数独立，则 $\trdeg_\Q\Q(u,v,u+v)=2$。加入代数元素不会改变超越次数。基域从 $\Q$ 改成 $\Qb$，也不改变这里的有限超越次数或代数独立性。
+
+\unit{练习}（1）证明 $1,\sqrt2$ 在 $\Q$ 上线性独立，但代数相关。（2）若 $t$ 是超越数，证明 $1,t,t^2$ 在 $\Q$ 上线性独立。
+
+\noindent\textbf{解答}\enspace （1）利用 $\sqrt2$ 的无理性可证线性独立；而非零多项式 $X-1$ 在 $(1,\sqrt2)$ 处为零，故二者代数相关。（2）若三者线性相关，便可得到一个以 $t$ 为根的非零有理系数多项式，与 $t$ 超越矛盾。
+\lecture{第二讲}{猜想的表述及其推论}
+若 $z_1,\ldots,z_m$ 在 $\Q$ 上线性独立，则沙努埃尔猜想断言
+\[\trdeg_{\Q}\Q\bigl(z_1,\ldots,z_m,e^{z_1},\ldots,e^{z_m}\bigr)\ge m.\]
+换言之，只要这 $m$ 个指数参数在有理数域上线性独立，就可以从参数及其指数值组成的 $2m$ 个数中选出至少 $m$ 个代数独立的数。这里并不要求全部 $2m$ 个数都代数独立。
+\stmt{例 1（$m=1$）}{若 $z\ne0$，则 $z,e^z$ 至少有一个超越。这个特例已可由 Hermite--Lindemann 定理得到：非零代数数的指数值超越。}
+\stmt{例 2（$e$ 与 $\pi$）}{取 $z_1=1,z_2=i\pi$。分别比较实部和虚部可知，二者在有理数域上线性独立，且 $e^{z_1}=e,e^{z_2}=-1$。由于 $i$ 是代数数，添入 $i$ 不改变超越次数。若猜想成立，则
+\[2\le\trdeg_\Q\Q(1,i\pi,e,-1)=\trdeg_\Q\Q(e,\pi).\]
+故 $e,\pi$ 代数独立。仅仅知道 $e$ 与 $\pi$ 分别是超越数，并不能得出这一结论。}
+\stmt{例 3（对数）}{若 $\alpha_1,\ldots,\alpha_m$ 是非零代数数，选取 $z_j$ 满足 $e^{z_j}=\alpha_j$，且 $z_j$ 有理线性独立，则猜想推出 $z_j$ 代数独立。特别是 $\log2,\log3$ 的线性独立性可由素因数分解的唯一性证明。}
+\stmt{例 4（等号）}{取 $z=(1,i\pi)$ 时，猜想中的不等式右端为 2，左端至多为 2。因此，如果猜想成立，此处必取等号。
+
+一般地，加入与原参数有理线性相关的新参数，不会增加超越次数。事实上，若
+\[qz=\sum_i n_i z_i,\qquad q,n_i\in\Z,\quad q\ne0,\]
+则
+\[(e^z)^q=\prod_i(e^{z_i})^{n_i}.\]
+因此 $e^z$ 在原生成域上是代数的。}
+\stmt{例 5（对数的线性独立性）}{证明 $\log 2,\log 3$ 在 $\Q$ 上线性独立。}
+\par\Needspace{3\baselineskip}\noindent\textbf{解}\enspace 设 $q_1\log 2+q_2\log 3=0$，其中 $q_1,q_2\in\Q$。清除分母后，得到整数 $m,n$，使
+\[m\log 2+n\log 3=0.\]
+两边取指数，得到
+\[2^m3^n=1.\]
+由素因数分解的唯一性，必有 $m=n=0$，从而 $q_1=q_2=0$。这就证明了线性独立性。若沙努埃尔猜想成立，则还可推出二者的代数独立性。
+\note{素因数分解只能用来验证猜想的前提；从线性独立到代数独立并不是初等推论。}
+\lecture{第三讲}{复指数、复对数、周期与留数}
+欧拉公式 $e^{x+iy}=e^x(\cos y+i\sin y)$ 表明 $e^z=1$ 当且仅当 $z\in2\pi i\Z$。因此复对数不是全局单值函数：同一个非零复数的任意两个对数相差 $2\pi i$ 的整数倍。记 $\theta=2\pi i$。
+
+对路径 $u(s)=e^{sz}$（$0\le s\le1$），有 $u'(s)=ze^{sz}$，故
+\[\int_u\frac{du}{u}=\int_0^1\frac{ze^{sz}}{e^{sz}}\,ds=z.\]
+单位圆 $u=e^{it}$，$0\le t\le2\pi$，则积分为 $2\pi i$。这一步将指数函数的问题转化为路径积分的问题。路径绕原点一次，积分增加 $\theta$。在不经过零点的单连通局部区域，可以选取单值对数，满足 $d\log y=dy/y$。
+
+\stmt{留数}{若 $f(\xi)=\sum_{n=-N}^\infty a_n\xi^n$，则 $f(\xi)d\xi$ 在 $0$ 的留数为 $a_{-1}$。恰当微分 $df$ 的留数为 0，因为产生 $\xi^{-1}$ 的项只能来自常数项的导数，而常数导数为 0。}
+若 $y=\xi^m h(\xi)$，$m\in\Z$ 且 $h(0)\ne0$，则
+\[\begin{gathered}\frac{dy}{y}=m\frac{d\xi}{\xi}+\frac{dh}{h},\\ \operatorname{Res}_0(dy/y)=m.\end{gathered}\]
+例如 $y=\xi^{-3}(1+\xi)$，其对数微分留数为 $-3$。这是原文第二章产生“非零整数向量”的基本机制。注意：不是对 $\log y$ 求留数，而是对有理微分 $dy/y$ 求留数。
+\lecture{第四讲}{域导子与 Kähler 微分}
+在通常的微积分中，指数函数满足 $d(e^x)=e^x\,dx$。本文却需要使用另一种微分，即域上的导子。\par 域导子 $\delta:K\to K$ 是满足可加性和乘积法则 $\delta(ab)=a\delta b+b\delta a$ 的映射。它不一定连续，也不能直接对指数函数使用链式法则。
+
+导子在 $\Q$ 上恒为零。若 $a$ 在 $\Q$ 上代数，由其最小多项式 $P(a)=0$ 得 $P'(a)\delta a=0$。特征为零时 $P'(a)\ne0$，故 $\delta a=0$。
+
+在 $K=\Q(t)$（$t$ 超越）上，可以指定 $\delta t=1$ 并对有理函数按通常规则求导。也可指定 $\delta t=0$。若 $t_1,\ldots,t_r$ 是超越基，可任意指定它们的导数，再延拓到代数扩张；理由同上，代数元素的导数由其最小多项式及已知系数导数唯一确定。
+
+Kähler 微分空间 $\Omega^1_{K/F}$ 用符号 $da$ 和关系 $d(a+b)=da+db$、$d(ab)=a\,db+b\,da$、$dc=0$（$c\in F$）构造。任何 $F$-导子都可通过一个 $K$-线性映射作用于该空间得到。若特征为零，$K/F$ 有有限超越次数 $r$，则超越基的微分构成一组基，
+\[\dim_K\Omega^1_{K/F}=r.\]
+例如 $K=\Q(t)$ 时 $d(t^2)=2t\,dt$，所以 $dt,d(t^2)$ 线性相关。反过来，代数独立的 $t,u$ 有独立的 $dt,du$。
+
+原文定义 $w(z)=dz-d(e^z)/e^z$。由指数乘法公式和 Leibniz 规则，$w(z+z')=w(z)+w(z')$，故 $w$ 是有理线性映射。特别地，$w(2\pi i)=d(2\pi i)$，$w(1)=-de/e$。
+\note{若 $w(z_1),\ldots,w(z_m)$ 在 $\C$ 上线性独立，它们全属于由 $dK$ 张成的空间，其中 $K=\Q(z,e^z)$，于是 $\trdeg_\Q K\ge m$。这就是定理 1.5 推出定理 1.1 的关键，这一推导只需用到线性代数。}
+\lecture{第五讲}{代数几何初步}
+\textbf{代数簇与 Zariski 闭包：} 多项式方程的公共零点集合是仿射代数集。例如 $Y-X^2=0$ 是一条曲线。点 $x=(t_1,\ldots,t_N)$ 在 $\Q$ 上的代数轨迹（locus）由所有在 $x$ 处为零的有理系数多项式确定；相应坐标环是 $\Q[X_1,\ldots,X_N]/I(x)$，其分式域就是 $\Q(t_1,\ldots,t_N)$。所以该不可约轨迹的维数等于超越次数。
+
+\textbf{泛点与光滑性：} 原文的“泛点”是相对于定义域 $\Q$ 而言：$x$ 不满足轨迹之外的额外有理多项式关系。若在定义于 $\Q$ 的非空 Zariski 开集上缩小轨迹，仍保留这样的点。不要把它误解为“任意复点都在所有复系数开集内”。
+
+\textbf{切空间、常秩定理与芽：} 例如 $F(X,Y)=Y-X^2$，在 $(a,a^2)$ 的切空间满足 $dY-2a\,dX=0$。一般地，切空间由定义方程的一阶线性化描述。常秩定理说，局部秩固定的解析映射，其像在足够小的邻域中是光滑流形，并局部具有截面。芽（germ）只关心点的充分小邻域内的行为；两个集合若在某个邻域一致，就有相同的芽。
+
+\textbf{除子与射影模型：} 除子可粗略理解为余维一的零点或极点集合。在正则的局部横截参数 $\xi$ 下，有理函数可写成 $\xi^m$ 乘以单位。把仿射簇放到正规射影模型上，可在“无穷远处”找到非恒定有理函数的零或极点。该步骤需要代数几何定理，不是仅凭复平面直觉就能完整论证。
+
+\textbf{诺特性与可构造集：} 多项式环的理想升链稳定（Hilbert 基定理）。因此若无限多个泰勒系数都需为零，而每个系数是参数的多项式，则在固定代数族中，有限多个条件就可能已等价于全部条件。可构造集是有限个局部闭集的并；Chevalley 定理断言代数映射下可构造集的像仍可构造。这些是第 5、7 节把无限解析条件变成有限代数条件的工具。
+\lecture{第六讲}{仿射群与伽罗瓦作用}
+把一维仿射变换写为 $u\mapsto au+b$，其中 $a\ne0$。复合给出
+\[\begin{aligned}(a,b)(a',b')&=(aa',b+ab'),\\ (a,b)^{-1}&=(a^{-1},-a^{-1}b).\end{aligned}\]
+这里 $b$ 可以是 $s$ 维向量，$a$ 统一缩放所有分量，于是得到半直积群 $M=\Gm\ltimes\Ga^s$。其单位元是 $(1,0)$；对纯平移的共轭为 $(a,b)(1,m)(a,b)^{-1}=(1,am)$。相应的李代数公式就是 $\operatorname{Ad}(a,b)(0,m)=(0,am)$。
+
+伽罗瓦群由保持基域元素不变的域自同构组成。比如 $\Q(\sqrt2)$ 的非平凡自同构把 $\sqrt2$ 映到 $-\sqrt2$。设 $\rho^N=y$，若伽罗瓦元素固定 $y$，则 $g\rho/\rho$ 为 $N$ 次单位根。选定 $\zeta_N=e^{2\pi i/N}$，可写 $g\rho=\zeta_N^b\rho$，这便是 Kummer 理论在本文中的原型。
+
+\textbf{2 进数入门：} $\Z_2=\varprojlim_j\Z/2^j\Z$，可将其理解为一族彼此相容的模 $2^j$ 的余数。$\Q_2$ 是其分式域。如果一个 $2$ 进整数模每个 $2^j$ 都为零，它就是零。伽罗瓦作用于各级 $2^j$ 次单位根形成分圆特征 $\chi$，作用于各级端点各次方根的作用则确定平移向量 $b$。
+
+\textbf{高度与饱和格：} 有理数 $p/q$ 的对数高度是 $\log\max(|p|,|q|)$（既约且 $q>0$）。数域高度有类似的统一定义。格是向量空间中的整数模；饱和表示若一个格向量的非零整数倍落在子格里，则该向量已在子格里。格的指数（index）衡量子格与饱和格之间的有限差距。原文用这些概念控制伽罗瓦轨道的复杂度。
+\lecture{第七讲}{相对同调与周期比较}
+在 $\C^\times$ 中，从 1 到 $y$ 的一条路径与绕零点的闭路共同构成相对同调的两个基本方向。边界映射记录路径终点减起点；闭路边界为零。于是有短正合列
+\[0\to\Q(1)\to H_1(\Gm,\{1,y\};\Q)\to\Q(0)\to0.\]
+$\Q(1)$ 表示环路的 Tate 结构，权为 $-2$；$\Q(0)$ 表示边界的权零结构。这里先把权看成不同类型方向的编号，不必先掌握完整的混合 Hodge 理论。
+
+Betti 实现使用拓扑路径；de Rham 实现使用微分形式与积分；2 进算术实现使用有限覆盖及伽罗瓦作用。比较矩阵将三类描述联系起来。在一个端点的情形，原文的复周期比较矩阵与连接矩阵分别为
+\[\begin{gathered}c=\begin{pmatrix}\theta&\ell\\0&1\end{pmatrix},\qquad A=\begin{pmatrix}0&-dy/y\\0&0\end{pmatrix},\\ dc+Ac=0.\end{gathered}\]
+第一列是闭路的积分与边界，第二列是标记路径的积分与边界。若 $\ell=\log y$，等式可直接由 $d\ell=dy/y$ 核验。
+
+Hodge 滤过与权滤过都是一族按包含关系排列的线性子空间。本文在多项式表示、对偶、张量、对称幂、子商等操作下追踪它们，用来满足 [19] 的技术假设。\textbf{说明}\quad 这些矩阵可以手算理解，但从比较矩阵和伽罗瓦稠密性直接推出周期代数独立，并不是普通线性代数结论；原文需要 [19] 的固定直线判据。
+\lecture{第八讲}{截断泰勒展开与消失阶}
+本讲的目标是理解证明中一个重要的计数方法。设有 $h$ 个变量。由组合数学中的隔板法，总次数不超过 $d$ 的单项式共有 $\binom{d+h}{h}$ 个；总次数小于 $j$ 的单项式共有 $\binom{j+h-1}{h}$ 个。对于固定的 $h$，两者分别为 $O(d^h)$ 与 $O(j^h)$。\par 所谓 $j$ 阶截断泰勒数据（jet，亦译为喷射），就是只保留泰勒级数中总次数小于 $j$ 的各项。
+
+举例：在一维中加入方程 $u^r=0$ 后，模 $u^j$ 的空间由 $1,u,\ldots,u^{\min(r,j)-1}$ 张成，维数为 $\min(r,j)$。在 $h$ 维空间上，若有一个最低阶为 $u$ 的非零解析方程，且 $u$ 有统一上界，那么截断空间维数从 $O(j^h)$ 降为 $O(j^{h-1})$。
+
+对于有限维向量空间 $V$，设下降滤过 $F^1\supset F^2\supset\cdots\supset F^n$，其中 $F^j$ 是至少消失 $j$ 阶的向量集合。选相适应的基，若某个基向量属于前 $j$ 层而不属于第 $j+1$ 层，则它的截断消失阶为 $j$。平均截断消失阶为
+\[\frac{1}{\dim V}\sum_{j=1}^{n}\dim F^j.\]
+若 $\dim V=q\asymp d^h$ 且 $\operatorname{codim}F^j\le Cj^{h-1}$，取 $n=Ld$，则平均至少为 $Ld-O_L(1)$。而原文借助 [19] 取得平均至多 $C'd$，其中 $C'$ 与 $L$ 无关。先取 $L>C'$，再取 $d$ 足够大，两者矛盾。
+\note{这是整篇文章最容易由本科数学直接理解的定量骨架。艰深之处在于证明上界确实适用，并且其常数与截断阶 $n$ 无关。}
+\stmt{例（平均消失阶的计算）}{设 $d,L$ 为正整数，$h=2$，$q=\binom{d+2}{2}$，并且 $\operatorname{codim}F^j\le Cj$。令 $n=Ld$。求平均截断消失阶的下界。}
+\par\Needspace{3\baselineskip}\noindent\textbf{解}\enspace 由定义及等差数列求和公式，得到
+\begin{align*}
+\frac{1}{q}\sum_{j=1}^{Ld}\dim F^j
+&\ge Ld-\frac{C}{q}\sum_{j=1}^{Ld}j\\
+&=Ld-\frac{CLd(Ld+1)}{2q}\\
+&\ge Ld-CL(L+1).
+\end{align*}
+最后一步使用 $2q=(d+1)(d+2)\ge d^2$ 和 $d\ge1$。若另有一个上界 $C'd$，先取 $L>C'$，再令 $d$ 足够大，即可导出矛盾。这就是下篇第五至第七章反证的基本形式。
+\lecture{第九讲}{证明路线与自测题}
+原论文的七章依次完成以下论证：
+\begin{enumerate}[label=第\arabic*章\quad,leftmargin=4.4em,labelsep=.6em,align=left]
+\item 将超越次数问题归结为微分形式 $w(z)$ 的线性独立性。
+\item 利用反例的最小性，排除非零有理平移；再设法从留数中构造这样的平移。
+\item 若所有端点均为代数数，借助 Kummer 理论和固定直线判据排除反例。
+\item 若端点可以变化，利用算术逼近，证明精细分支的像包含在群 $H$ 中。
+\item 假设群的解析芽不包含在局部像中，通过泰勒截断的维数计数，得到平均消失阶的下界。
+\item 利用算术比较定理，得到与截断阶无关的平均消失阶上界。
+\item 比较上下界，导出矛盾；再将子群包含关系推广到初始点，完成留数反证。
+\end{enumerate}
+
+\textbf{自测 1：} 证明 $w(z)$ 有理线性。由 $e^{z+z'}=e^ze^{z'}$ 得可加性；可加映射在特征零下自动有理线性。
+
+\textbf{自测 2：} 设 $q$ 维滤过满足 $\operatorname{codim}F^j\le Cj^{h-1}$。推得平均阶下界。解：逐项写 $\dim F^j=q-\operatorname{codim}F^j$，求和后除以 $q$，得 $n-C\sum j^{h-1}/q$；利用 $q\ge d^h/h!$ 与 $n=Ld$ 即可。
+
+\textbf{自测 3：} 为什么 $d\log y$ 与 $dz$ 在代数导子下不能直接相消？因为后者只有域的加法、乘法规则，没有假定遵循超越函数的链式法则。若直接认为 $w(z)=0$，恰好混淆了两种微分。
+\clearpage
+\phantomsection\addcontentsline{toc}{part}{下篇\quad 原论文中文译读}\partpage{下篇}{原论文中文译读}{依照原论文七节的顺序，保留定理编号、主要论证和外部文献依赖。每章先说明阅读重点，再展开推导。}
+\setcounter{section}{0}
+\phantomsection\section*{摘要}\thispagestyle{plain}\addcontentsline{toc}{section}{原文摘要}
+我们证明沙努埃尔猜想：若 $m$ 个复数在有理数域上线性独立，则这些数与其指数值中至少有 $m$ 个在 $\Q$ 上代数独立。特别地，$e,\pi,\log\pi,e^\pi,\pi^e$ 共同代数独立。我们也证明四指数猜想及其强形式。由 Macintyre 和 Wilkie 的定理，沙努埃尔猜想蕴含实指数域的一阶理论可判定。证明把 $z$ 视为从 1 到 $e^z$ 的路径上 $du/u$ 的积分，并利用周期的算术估计。
+\paperchapter{引言}
+\guide{从猜想的表述和典型推论入手，随后把超越次数问题归结为微分形式的线性独立性。阅读本章可结合上篇第一、二、四讲。}
+Lindemann--Weierstrass 定理断言，若若干代数数在有理数域上线性独立，则它们的指数值在有理数域上代数独立。对于任意复参数，即使单个指数值也可能是代数数，如 $e^{i\pi}=-1$。Stephen Schanuel 提议把参数及其指数值同时计入。他猜想，$m$ 个有理线性独立的复参数所产生的 $2m$ 个数中，总可以找到 $m$ 个代数独立的数。参见 Lang [16，第 III 章历史注记] 与 Waldschmidt [23，猜想 3.1]。
+
+\stmt{定理 1.1（沙努埃尔猜想）}{对于任意 $z=(z_1,\ldots,z_m)\in\C^m$，\[\trdeg_\Q\Q(z_1,\ldots,z_m,e^{z_1},\ldots,e^{z_m})\ge\rk_\Q z.\]}
+对有理线性独立的 $z_j$，下界为 $m$；反之，从任意元组中选取有理数域上的基并应用独立情形，即可得到上述不等式。
+
+本文借助人工智能参与发展的算术张量几何，主要使用其中关于周期的估计。其出发点是将指数参数表示为路径积分。沿路径 $u=\exp(sz_j)$（$0\le s\le1$），有\[z_j=\int_1^{e^{z_j}}\frac{du}{u}.\] 在所选路径的意义下，右端等于 $z_j$。接下来研究这些积分如何随端点变化，同时满足参数和指数值之间的代数关系。将环路周期 $\theta=2\pi i$ 加入原有参数，并在扩大的有理线性张成空间中选取一组基：以 $\theta$ 为第一个基向量，其余基向量从 $z_j$ 中选取。
+
+先设所有端点都是代数数。在包含端点和 $i$ 的数域上，伽罗瓦群在 2 进相对同调中缩放绕零环路，并给其余基路径添加环路的倍数。考虑缩放和平移坐标的有界次数多项式。在单位元处的取值泛函的伽罗瓦平移张成其 $\Q_2$ 对偶，即使在基域作任意有限扩张后仍成立。通过逆周期比较，该泛函把多项式映到所选积分处的值。因此 [19，推论 7.2] 的固定直线判据排除积分之间任何非零有理多项式关系（第三章）。
+
+若至少有一个端点是超越数，就让端点在代数簇上变化。首先，利用邻近的解析分支以及具有指定共轭点的代数点（参见 [19，§4, 引理 4.1--4.2]）逼近所研究的点。算术轨道估计 [19，定理 6.1] 给出轨道张成空间中高度受控的有理数域上的基。次数为一时，由其零化空间得到描述群作用的低高度方程（第四章）；次数较高时，同一估计控制轨道生成模在饱和 2 进格中的指数。\par 其次，将候选周期与实际路径积分比较，构造从代数簇到仿射变换群的局部映射。将分支上选定点的像平移至单位元，在群与局部像的交集上限制群上的多项式，并考察它们在单位元处的消失阶。\par 最后，在与消失阶相适应的基下，利用共轭点处的比较得到平均截断消失阶的上界。该上界与多项式次数成正比，且不依赖截断阶（[19，命题 7.1]）。第六章使用 [19，定理 5.2、5.5] 及 §8.1 的相容表示。若局部像不包含群在单位元处的芽，取足够大的截断阶便会使平均消失阶超过这一上界，从而导出矛盾。
+\subsection*{沙努埃尔猜想的应用}
+\unit{一、特殊值的代数独立性} $e$ 与 $\pi$ 的代数独立是 Gel'fond 的一个预测的特例，见 [23，§3.1]；Nesterenko [18，推论 5] 证明了 $\pi,e^\pi$ 的代数独立性。Ribenboim [20，p.326, (S7)] 由沙努埃尔猜想推出 17 个数的代数独立，包括下列五个数及后续例子，亦见 [15，p.974]。
+\stmt{推论 1.2（五个常数的代数独立性）}{$e,\pi,\log\pi,e^\pi,\pi^e$ 在 $\Q$ 上代数独立。这里 $\log\pi$ 是实对数，$\pi^e=\exp(e\log\pi)$。}
+\par\Needspace{3\baselineskip}\noindent\textbf{证明}\enspace 从 $1,i\pi$ 开始，其指数值为 $e,-1$，由下界得到 $e,\pi$ 独立。因此 $\log\pi$ 无理，否则 $\log\pi=a/b$（$a,b\in\Z,b>0$）给出 $\pi^b=e^a$。于是 $1,i\pi,\log\pi$ 有理秩为 3；该三元组及其指数值在加入 $i$ 后生成 $\Q(i,\pi,e,\log\pi)$。由于 $i$ 代数且下界为 3，$\log\pi$ 在 $\Q(e,\pi)$ 上超越。
+
+再取五个参数 $1,i\pi,\pi,\log\pi,e\log\pi$。取虚部即可消去 $i\pi$ 对应的系数，其余四个是代数独立的 $e,\pi,\log\pi$ 的不同单项式，所以这五个数在有理数域上线性独立。其指数值为 $e,-1,e^\pi,\pi,\pi^e$。这些参数与指数值在加入 $i$ 后生成上述五常数的域。定理 1.1 给出超越次数至少为 5，而加入 $i$ 不改变超越次数。\unskip\nobreak\hfill$\square$\par
+
+同样，$i\pi,\log2,\pi\log2$ 有理线性独立：取虚部消去 $i\pi$，再将其余关系除以 $\log2$，利用 $\pi$ 的无理性。故定理 1.1 推出 $\pi,\log2,2^\pi$ 代数独立。应用于 $1,e$ 则得到 $e,e^e$ 的代数独立性。
+
+代数数的对数与四指数猜想：若指数值都代数，全部超越次数必须来自其对数。这给出对数代数独立性猜想 [23，猜想 3.3]，也解决归于 Schneider、Lang 和 Ramachandra 的四指数猜想 [23，猜想 3.7]。给定两对复数 $x_1,x_2$ 与 $y_1,y_2$，矩阵 $(x_iy_j)_{1\le i,j\le2}$ 的行列式为零。若四个 $e^{x_iy_j}$ 都代数，矩阵元素便是代数数的对数，这将迫使某一对有理线性相关。秩一表述见 [22，p.58]；同一论证还给出 Roy 的对数矩阵工作所启发的强四指数猜想 [23，猜想 3.4]。
+\unit{二、对数与四指数猜想}
+\stmt{推论 1.3（对数与四指数）}{非零代数数的对数若在有理数域上线性独立，则代数独立。特别地，$\pi$ 与所有素数的实对数代数独立（意指任意有限子集）。若复数对 $x_1,x_2$ 与 $y_1,y_2$ 各自在 $\Q$ 上线性独立，则至少一个 $e^{x_iy_j}$ 超越。强形式：若两对各自在 $\Qb$ 上线性独立，则至少一个 $x_iy_j$ 不属于 1 与所有代数数对数的 $\Qb$-线性张成空间。}
+\par\Needspace{3\baselineskip}\noindent\textbf{证明}\enspace 第一项直接由定理 1.1 推出。取 $i\pi$ 和有限个不同素数的实对数。任意有理线性关系中，虚部消去 $i\pi$；清除分母再指数化，得到素数间的乘法关系，必为平凡关系。将第一个坐标除以 $i$ 不改变代数独立性。
+
+对任意代数数对数的列表，取其中的有理数域上的基来表示各元素，则所有有理多项式关系均由有理线性关系生成 [22，p.52]。
+
+为证明四指数的两项断言，假设四个指数值均为代数数，或强形式下四个乘积均在所说的张成空间内。取其中有限个对数的有理数域上的基，将各乘积表示为该基上的仿射形式 $L_{ij}$，普通情形的系数域为 $\Q$，强情形为 $\Qb$。代数独立性把行列式为零变成多项式恒等式 $L_{11}L_{22}=L_{12}L_{21}$。由于两组数均线性独立，四个乘积都非零，故各 $L_{ij}$ 均非零。若它们全为常数，则 $y_1/y_2=L_{11}/L_{12}$ 属系数域，矛盾。否则换行列使 $L_{11}$ 非常数，它是素元，因而整除 $L_{12}$ 或 $L_{21}$。因次数至多一，对应商为常数。代入即得 $y_2/y_1$ 或 $x_2/x_1$ 属系数域，违背独立性。\unskip\nobreak\hfill$\square$\par
+
+\unit{三、指数与对数的迭代} 从 $\Qb$ 出发，逐次加入该域各元素的指数值并取 $\C$ 中的代数闭包，取并集为 $E$。类似地逐次加入所有非零元素的全部复对数并取代数闭包，得 $L$。两域分别对其操作封闭，且是具有该性质的最小代数闭子域。Cheng 等 [9，定理 1] 从沙努埃尔猜想推出 $E,L$ 在 $\Qb$ 上线性无交，特别地 $E\cap L=\Qb$。因为 $i\pi$ 是 $-1$ 的对数而 $e\in E$，故 $\pi\in L\setminus E,e\in E\setminus L$。事实上 $\pi$ 与其逐次对数（每次任取一个）在 $E$ 上代数独立，$e$ 与其逐次指数在 $L$ 上代数独立 [9，推论 3、4]。
+
+\unit{四、实指数域的可判定性} Tarski 证明有序实域的一阶理论可判定，并问加入指数函数后是否仍如此 [5，pp.1--2]。Macintyre--Wilkie [17] 将问题归约至实数情形的沙努埃尔猜想；Wilkie 的模型完备性见 [24，第二主定理]。Berarducci--Gallinaro [5] 在实数情形的沙努埃尔猜想成立的假设下得到完全公理化。
+\stmt{推论 1.4（实指数域）}{结构 $(\R,<,+,\cdot,\exp)$ 的一阶理论可判定。其公理为有序域公理、可定义完备性及 $\exp'=\exp,\exp(0)=1$。可定义完备性意为每个非空、有上界的可定义集合（允许参数）有上确界。}
+\par\Needspace{3\baselineskip}\noindent\textbf{证明}\enspace 定理 1.1 应用于实元组给出实数情形的沙努埃尔猜想。在此假设下 [5，定理 14.4] 证明 [5，定义 4.5] 所列公理的完备性。实指数域是一个模型，故公理一致。公理可递归枚举：导数条件可用一阶 $\epsilon$--$\delta$ 公式表达，上确界公理可枚举公式并对参数全称量化。因此可同时搜索某句子及其否定的证明。由完备性和一致性，恰有一个搜索成功。\unskip\nobreak\hfill$\square$\par
+\note{可判定是存在一个对任意输入语句都终止并给出正确真假结果的算法，不等于计算效率高。}
+\subsection{指数图上的微分独立性}
+为证明定理 1.1，需要由积分及端点生成的域的超越次数下界。写 $y=e^z$，沿 $u=e^{sz}$ 有 $z=\int_1^y du/u$。解析上，端点变化的一阶积分变化是 $dy/y$；但域导子只需可加和满足乘积规则，不必连续或遵守指数链式法则。定义
+\[w(z)=dz-\frac{d(e^z)}{e^z}\in\Omega^1_{\C/\Q}.\]
+$d$ 是到 Kähler 微分空间的泛导子，与复线性泛函复合恰好给出所有域导子 $\C\to\C$。若 $y$ 是代数数，所有导子在 $y$ 上取零值，于是 $w(z)=dz$。对于积分为 1、端点为 $e$ 的路径，$w(1)=-de/e$。由指数乘法公式，$w$ 可加且有理线性。
+\stmt{定理 1.5（微分独立性）}{任意有限复数列 $z$，$w(z_j)$ 的复线性张成空间维数为 $\rk_\Q z$。等价地，对于每个可加映射 $f:\C\to\C$，存在域导子 $\delta$ 使对任意 $z\in\C$，均有\[\delta z-\frac{\delta(e^z)}{e^z}=f(z).\]}
+等价性：选 $\C$ 的一组有理数域上的基。上述关于秩的结论表明对应的 $w(b)$ 在复数域上线性独立；规定 $w(b)\mapsto f(b)$ 并延拓为 $\Omega^1_{\C/\Q}$ 的线性泛函。反之，在有理数域上线性独立有限各元素上规定的任意值均可延拓为可加映射，所以相应 $w(z_j)$ 的任何复线性关系只能是平凡关系。
+
+为推出定理 1.1，令 $K=\Q(z,e^z)$（逐坐标取指数）。$dK$ 在 $\Omega^1_{\C/\Q}$ 中的复张成空间维数为 $\trdeg_\Q K$：超越基的微分由可分性张成，并可通过把超越基延拓到 $\C$ 而保持独立。该空间包含全部 $w(z_j)$，故维数至少为 $\rk_\Q z$。
+
+Schanuel 下界取等号的情形：设 $V$ 是 $(z,e^z)$ 在 $\Q$ 上的轨迹，位于 $\C^m\times(\C^\times)^m$。原文断言，它与指数图的交在该点光滑，维数为 $\dim V-\rk_\Q z$。$V$ 在泛点光滑；坐标 $(Z,Y)$ 下，指数图局部方程为 $Z_j-z_j-\log(Y_j/e^{z_j})=0$，选取在 1 处为零的对数分支。在 $V$ 上由定理 1.5 知其微分秩为 $\rk_\Q z$。对冗余方程，任意整数行 $u$ 满足 $uz=0$，则 $uZ=0,Y^u=1$ 在 $V$ 上成立；对应对数之和指数为 1 且在中心为零，故作为芽恒为零。因此只保留有理数域上的基对应方程即可应用隐函数定理。由 $\dim V=\trdeg_\Q K$，等号当且仅当初始点是此交的孤立点。
+
+相关工作：Ax 的微分定理 [2，定理 3] 研究 $\delta y=y\delta z$ 的解（$y\ne0$）；当 $y=e^z$ 时就是 $\delta$ 消去 $w(z)$。Kirby [14] 将指数导子的早期使用归于 Wilkie，并按相应微分关系取商。对由指数图生成的有限超越次数强扩张，Kirby [14，定义 5.3、定理 6.3 的证明] 给出相对形式 $-w(z_j)$ 的独立性。在 Schanuel 假设下，这可用于任意在有理数域上线性独立列表的有理张成空间上以 $\Q$ 为基域、指数定义域为 $\{0\}$ 的图；有理组合的指数只使域代数扩张，扩张标量到 $\C$ 保持微分独立。原文定理 1.5 试图直接证明独立性，从而推出猜想。路径积分解释也见于 1-motive 理论。André [7，p.26] 指出无阿贝尔部分的 1-motive 广义周期猜想恢复沙努埃尔猜想，Bertolin [6，推论 1.3, §3.5] 证明了随代数闭定义域变化的等价性，取定义域为指数端点生成域在 $\C$ 中的代数闭包即可。
+\subsection{证明概要}
+若微分秩小于有理秩，加入 $\theta=2\pi i$ 不会减少差距：若已在有理线性张成空间中，两种秩均不变，否则有理秩增加 1，而微分秩至多增加 1。选取元素个数最少的有理线性独立反例 $\theta,z_1,\ldots,z_s$。随着域导子 $\delta$ 变化，向量
+\[\left(\delta\theta,\delta z_1-\frac{\delta(e^{z_1})}{e^{z_1}},\ldots,\delta z_s-\frac{\delta(e^{z_s})}{e^{z_s}}\right)\]
+恰好构成 $\C^{s+1}$ 的一个真子空间。该空间不含首坐标为零的非零整数向量：取消去该向量末 $s$ 个坐标的 $s-1$ 个独立整数行，保留 $\theta$ 并投影到相应的整数线性组合；由反例的最小性可知，投影为满射，如果原子空间还包含投影的核，那么它便是整个空间，与真子空间的假设矛盾。
+
+接下来利用留数构造一个上述子空间不可能包含的向量。端点全为代数数时第三章已可排除反例，否则让 $(t,z,y)$ 在 $(\theta,z,e^z)$ 的代数关系下变化。选取在初始点与 $z$ 一致的局部对数，固定 $\theta$，形成仿射变换 $(a,b)=(t/\theta,(z-\log y)/\theta)$，其在初始点的微分为上述向量除以 $\theta$。
+
+要得到非零留数，就要找到某个 $y_i$ 的零点或极点。然而在初始点附近，所有 $y_i$ 都不为零。为此，需要转到射影模型上进行计算，并证明所得留数仍属于原来的子空间。第二章将问题归约为寻找包含在局部像中的代数子群芽，并要求某个端点在其逆像上变化。在逆像的图像上有 $\log y=z-\theta b$；在其 Zariski 闭包仍能构造有理微分 $dy/y-dz+\theta db$。在闭包的光滑部分，取微分秩达到最大值的开集。原文证明，在这个开集上，各点的整个切空间经该微分所得的像都是同一个线性子空间。恰当微分的留数为零，所以在某个端点函数具有零点或极点的除子处取留数，便得到一个非零整数向量；仿射群共轭作用使平移向量乘以 $a$，从而可将向量转移到原子空间。
+
+为得到所需的子群，本文采用一系列代数簇上的小解析分支来逼近初始点。路径上的算术作用为每条分支确定一个群。第四章证明，将分支的像平移至单位元后，它包含在这个群中。接下来要证明的是另一个方向的包含关系：群在单位元处的芽包含在整个代数簇的局部像中。\par 设群的维数为 $h$，则次数不超过 $d$ 的多项式空间的维数与 $d^h$ 同阶。如果上述包含关系不成立，交集上的低于 $j$ 阶的独立泰勒系数只有 $O(j^{h-1})$ 个，且此估计对所选分支一致成立（第五章）。取截断阶 $n=Ld$。在与消失阶相适应的基中，除了比例为 $O_L(1/d)$ 的基向量外，其余基向量的截断消失阶均为 $Ld$，所以平均消失阶至少为 $Ld-O_L(1)$。另一方面，第六章给出的上界为 $Cd$，其中 $C$ 与 $d,L$ 无关。先取 $L>C$，再取充分大的 $d$，最后选择足够接近初始点的分支，就会得到矛盾。第七章据此将子群及能使端点变化的切向量的存在性推广至初始点。
+\paperchapter{留数论证与仿射群}
+\guide{本章建立反证的核心：反例对应的线性空间不含非零有理平移向量。若能在局部像中找到满足条件的子群，就可以利用留数构造这样的向量，从而导出矛盾。}
+记 $\theta=2\pi i$。由于 $w(\theta)=d\theta$，若定理 1.5 存在反例，则加入 $\theta$ 后，再选取一组以 $\theta$ 为首的有理数域上的基，仍可得到反例。现在取满足下列条件的最小整数 $s$：
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.4em,itemsep=1pt]\item $\theta,z_1,\ldots,z_s$ 在 $\Q$ 上线性独立；\item $d\theta,w(z_1),\ldots,w(z_s)$ 在 $\C$ 上线性相关。\end{enumerate}
+令 $y_i=e^{z_i}$。对于每个 $i$，必有 $y_i\ne1$，否则 $z_i$ 为 $\theta$ 的整数倍。命题 3.2 说明：若所有 $y_i$ 都是代数数，则 $\theta,z_1,\ldots,z_s$ 代数独立，包括 $s=0$ 的情形；由于此时 $dy_i=0$，这与上述微分形式线性相关的假设矛盾。因此不妨设 $y_1$ 为超越数。
+
+考虑点 $x=(\theta,z,y)$ 在 $\Q$ 上的代数轨迹，即由该点满足的全部有理系数多项式方程确定的不可约簇。取其中一个光滑仿射开子簇，记为 $W$。仍用 $(t,z,y)$ 表示其坐标函数，其中 $t$ 在 $x$ 处的取值为 $\theta$。适当缩小开子簇，使 $t,y_i,y_i-1$ 均可逆。由于 $x$ 是相对于 $\Q$ 的泛点，任何定义于 $\Q$ 的非空开子簇仍包含 $x$。在 $x$ 的邻域内选取对数分支，使其在 $x$ 处的取值为 $z$。
+
+在 $x$ 处，偏差 $z-\log y$ 为零。以下以周期 $\theta$ 为单位度量这一偏差，并用比值 $t/\theta$ 表示周期的变化。考虑仿射群
+\[M=\Gm\ltimes\Ga^s,\quad (a,b)(a',b')=(aa',b+ab').\]
+映射及其左对数微分为
+\[\begin{aligned}\Phi&=\left(\frac{t}{\theta},\frac{z-\log y}{\theta}\right),\\ \omega=\Phi^{-1}d\Phi&=\left(\frac{dt}{t},\frac{dz-dy/y}{t}\right).\end{aligned}\]
+向量除以 $y$ 时，按对应分量分别相除。将微分通过左平移移到单位元处，相当于将 $d\Phi$ 的两个分量都除以 $t/\theta$。这里取的是 $W$ 上的解析微分：$t$ 是变量，分母中的 $\theta$ 是常数。$\omega$ 的公式定义于 $\Q$，适当缩小开集后，$A_p=\omega_p(T_pW)$ 维数恒定，因此 $\Phi$ 在局部具有常秩。
+
+\unit{第一步：将反例转化为真子空间} 在 $x$ 处，每个切向量都来自 $\C$ 的域导子，因为 $\Q(x)$ 到 $\C$ 的导子可选取超越基，再利用扩张的可分性加以延拓。将 $d\theta,w(z_i)$ 作用于该导子，便得到 $\omega_x$ 的坐标乘以 $\theta$，故 $A_x$ 是 $\Lie M_\C$ 的真子空间。
+
+\unit{第二步：排除非零有理平移} 实际上，$A_x$ 不含非零有理平移。若 $0\ne m\in\Q^s$，取 $s-1$ 个线性独立的整系数行向量组成矩阵 $L$，使 $Lm=0$。对一维子空间 $\C(0,m)$ 取商后，$x$ 处微分由 $d\theta,w((Lz)_j)$ 表示（除常数因子 $1/\theta$），因为 $e^{Lz}=y^L$。由于 $\theta$ 和 $Lz$ 各项在有理数域上线性独立，由反例的最小性可知，投影为满射（$L$ 为空也一样）。投影的核为一维，又因为 $A_x$ 是真子空间，故它的余维恰为一，并且与投影的核只有零向量这一公共元素。特别地 $(0,m)\notin A_x$。
+\note{这一论证只用到线性代数。设投影 $V\to V/K$ 的核 $K$ 一维。若真子空间 $A$ 投影满且含 $K$，则 $A=V$；故 $A\cap K=0$。}
+\unit{第三步：利用子群与留数导出矛盾} 下面试图通过留数产生这种平移。需要局部像中有一个子群，以及其逆像上一条使 $y_1$ 发生变化的切方向。这两个条件由第七章证明的命题 2.1 保证。
+\stmt{命题 2.1（局部像中的子群）}{设 $\theta=2\pi i$ 与 $z_1,\ldots,z_s$ 有理线性独立，$y=e^z$，且 $y_1$ 超越。在 $(\theta,z,y)$ 的轨迹上用上述 $\Phi,\omega$，存在代数子群 $H\subset M_\C$，其单位元处的芽包含在 $\Phi(W,x)$ 中，并且存在切向量 $v\in T_xW$，满足\[\omega_x(v)\in\Lie H,\qquad dy_1(v)\ne0.\]}
+\unit{由命题 3.2 与 2.1 推导定理 1.5} 由常秩定理，$\Phi$ 到其光滑像芽为浸没（submersion，即微分满射的光滑映射）。$\Phi(x)=1$，故 $H$ 的局部逆像在 $x$ 处光滑，切空间含 $v$，且通过浸没映射到 $H$ 的单位元附近。在这个逆像中取包含 $x$ 的充分小的连通邻域，记为 $B$。
+
+为寻找 $y_1$ 有非零阶的除子，必须越过其在 $x$ 附近为单位的限制。取 $\Phi|_B$ 的图在 $W_\C\times H$ 中的复 Zariski 闭包 $G$，第二坐标写 $u=(a,b)$。解析延拓使图的任意非空解析开片在 $G$ 中关于 Zariski 拓扑稠密，也保证不可约性；$dy_1(v)\ne0$ 使 $y_1$ 在 $G$ 上非恒定。
+
+因 $t=\theta a$ 在 $G$ 上成立，图附近的 $\Phi u^{-1}$ 是平移，其平移量与微分为
+\[\begin{aligned}F&=\frac{z-\log y}{\theta}-b,\\ dF&=\frac{dz-dy/y}{\theta}-db.\end{aligned}\]
+沿图求导为零；但在 $G$ 光滑部分的全切空间上，$dF$ 给出独立于对数分支的代数微分。在微分达到最大秩的开集上，其像是一个不随点变化的子空间 $D\subset\C^s$。论证借鉴 [8，引理 3.10]：由稠密性有图上一点处于此开集；常秩定理将邻近图点的 $dF$ 像等同于同一像流形在零处的切空间，因为 $F$ 在图上为零。到 Grassmann 簇的代数映射由稠密性而恒定。
+
+\unit{提取留数} 为在 $D$ 中找到整数向量，用 Rosenlicht 的简单极点论证 [21，命题 4 的证明]（亦见 [12]）。在 $G$ 的正规射影模型上选素除子 $E$ 使 $\ord_E y_1\ne0$；否则 $y_1$ 处处正则，因而为常数。在一般的光滑点处取一个横截圆盘，以 $\xi$ 为局部参数，写成
+\[y_i=\xi^{m_i}h_i,\qquad h_i\text{ 为全纯单位}.\]
+于是
+\[\frac{dy_i}{y_i}=m_i\frac{d\xi}{\xi}+\frac{dh_i}{h_i}.\]
+亚纯函数 $z_i,b_i$ 的微分的留数均为零。故 $-\theta dF$ 中 $d\xi/\xi$ 的系数为 $m=(m_i)_i$。任取一个在 $D$ 上恒为零的线性泛函。它作用于 $-\theta dF$ 后，在稠密开集上恒为零，因而作为有理微分恒为零。取留数可知，该泛函在 $m$ 上也取零值。这就证明了 $0\ne m\in D\cap\Z^s$。
+
+\unit{返回初始点} 最后将留数转移到 $A_x$。在图上 $dF$ 秩最大的点 $(p,u)$，由 $B$ 上满秩性质，$A_p$ 包含 $\Lie H$；在 $G$ 的全切空间上有
+\[(0,dF)=\operatorname{Ad}(u)(\omega-u^{-1}du).\]
+这是在 $\Phi=u$ 处微分 $\Phi u^{-1}$ 所得。$u^{-1}du$ 取值于 $\Lie H\subset A_p$，且 $m\in D$，故 $(0,m)\in\operatorname{Ad}(u)A_p$。因 $\operatorname{Ad}(a,b)(0,m)=(0,am)$，得到 $(0,a^{-1}m)\in A_p$，从而 $(0,m)\in A_p$。图像的每个非空解析开集都稠密，故 $dF$ 最大秩点可任意接近 $(x,1)$；$A_p$ 在附近维数恒定，取极限得 $(0,m)\in A_x$。这与前面已经证明的结论——$A_x$ 不含非零有理平移向量——矛盾。\unskip\nobreak\hfill$\square$\par
+\paperchapter{环路与路径上的算术作用}
+\guide{本章先处理指数值全为代数数的情形，并为后文建立路径上的伽罗瓦作用。关键的外部定理是文献 [19] 的固定直线判据。}
+先设所有端点都是代数数。文献 [19] 的推论 7.2（固定直线判据）将代数独立性问题归结为路径上的伽罗瓦作用。$\theta,z_1,\ldots,z_s$ 的多项式关系对应一个非零多项式；先对它应用逆比较映射，再在单位元处取值，所得结果为零。下面将证明：在次数不超过任意给定整数的多项式空间中，该取值泛函在伽罗瓦群作用下所得的轨道张成整个对偶空间；即使对基域作有限扩张，结论仍然成立。随后还要研究端点随参数变化的情形，因为第四章的解析分支上可能出现新的乘法关系。
+\subsection{环路与标记路径的周期}
+取数域 $E\subset\C$ 上光滑几何整的代数簇 $Z$，以及取值不为 1 的可逆正则函数 $y_1,\ldots,y_s$。允许 $Z=\operatorname{Spec}E$。在 $Z(\C)$ 的一个单连通解析坐标邻域内，选取从 1 到 $y_i$ 的连续路径族，积分 $\ell_i=\log y_i$。所选路径的同伦类称为标记。沿正方向再绕原点一周，积分便增加 $\theta$。周期矩阵及模环路的秩见 [6，引理 3.2、注记 3.3、命题 3.4]；共用环路的路径见 [3，例 4.4]。
+
+每个纤维的有理相对同调满足下列短正合列
+\[\begin{gathered}0\longrightarrow\Q(1)\longrightarrow V_i\xrightarrow{\partial}\Q(0)\longrightarrow0,\\ V_i=H_1(\Gm,\{1,y_i\};\Q).\end{gathered}\]
+正向环路生成权 $-2$ 的 Tate 直线 $\Q(1)$，$[y_i]-[1]$ 生成权零商。Betti 环路和路径基、de Rham 积分和边界坐标下，比较及连接 $d+A_i$ 的矩阵分别为
+\[c_i=\begin{pmatrix}\theta&\ell_i\\0&1\end{pmatrix},\qquad A_i=\begin{pmatrix}0&-dy_i/y_i\\0&0\end{pmatrix}.\]
+第一列记录环路积分及边界，第二列记录路径积分及边界。单端点情形为 [6，引理 3.2] 上同调矩阵的转置并交换两组基的顺序。微分得到 $dc_i+A_ic_i=0$。de Rham 同调的 Hodge 滤过层 $F^0$ 为第二轴，即 $du/u$ 的零化空间；相对端点的对偶对数 de Rham 复形中，$F^1$ 只保留在零、无穷远有极点的一次对数形式，由 $du/u$ 全局生成 [10，11]。
+
+另保留一份 Tate 直线，包括 $s=0$ 时。比较矩阵合为 $c=(\theta,\ell)\in M(\C)$，其中 $(a,b)$ 对 Tate 直线乘以 $a$，在 $V_i$ 上为上行 $(a,b_i)$、下行 $(0,1)$ 的矩阵。在 $W$ 上还有代数矩阵 $\sigma=(t,z)$，所以 $\Phi=c^{-1}\sigma$ 比较候选周期与标记路径积分。
+\subsection{端点各次方根的伽罗瓦作用}
+记 $\Gamma$ 为 $Z/E$ 算术基本群在整数环路与相对同调格张量 $\Z_2$ 上的像。置 $K=E(Z)$。$K$ 的绝对伽罗瓦群到算术基本群满射，因为正规整簇的连通有限 étale 覆盖在泛点仍连通，故可在 $K$ 上计算 $\Gamma$。分圆特征 $a=\chi$ 给出环路作用；$g\in\operatorname{Gal}(\overline K/K)$ 使终点为 $y_i$ 的标记路径增加 $b_i(g)$ 倍的环路。
+
+为了确定平移系数模 $N=2^j$ 的取值，只需考察提升路径的终点。将路径经 $u\mapsto u^N$ 从 1 提升，终点为局部代数分支 $\rho_{i,j}=\exp(\ell_i/N)$。置 $\zeta_j=\exp(\theta/N)$，则
+\[\frac{g\rho_{i,j}}{\rho_{i,j}}=\zeta_j^{b_i(g)}.\]
+这是因为模 $N$ 的边界生成元的提升构成模 $N$ 环路的挠子（torsor），加一个环路使端点乘以 $\zeta_j$。有限幂覆盖给出算术相容性，也可用 étale 路径对覆盖的取值解释。对曲线和端点应用 Artin 有限系数比较，转到相对映射锥再取逆极限 [1，Exp. XVI]。
+
+在几何纤维上，一次相对上同调类由 $\Z/N$ 挠子及两端点平凡化表示；与路径配对即通过输运比较平凡化。平凡挠子可确定边界，而幂覆盖在边界核上检测全部环路，因为 $\zeta_j$ 将 $\mu_N$ 与 $\Z/N$ 识别，伽罗瓦按分圆特征 $\chi$ 模 $N$ 的取值作用。带指定两端点提升的幂映射 $\mu_N$ 挠子与路径的配对为零，当且仅当第二提升恰是路径提升的终点。由函子性，并注意到幂映射和起点的提升均定义在 $K$ 上，可知这一描述与伽罗瓦作用相容，亦见 [11]。
+
+关于有限生成复子域上 1-motive 的幂零部分比较，见 Jossen [13，定理 1、6.2]。$s\ge1$ 时考虑将 1 映到 $y$ 的 1-motive $[\Z\to\Gm^s]$。分圆 2 进塔上其分次部分固定；[13] 与 Bertolin [6，命题 3.4] 给出平移张成空间的 $\Q_2$ 维数，即 $y_i$ 生成群模单位根的秩。[4] 则将函数域添加方根所得扩张的次数分为常数域的贡献和模常数最优基的贡献。为保留对路径标记的控制，下面直接计算。
+\stmt{引理 3.1（Kummer 像）}{记 $L=\{\lambda\in\Z^s:y^\lambda\text{ 是 }K\text{ 中的单位根}\}$，其中 $y^\lambda=\prod_i y_i^{\lambda_i}$。对 $\lambda\in L$，令 $r_\lambda=\lambda\ell/\theta$；它在所选坐标邻域内为有理常数，因为 $\exp(\lambda\ell)=y^\lambda$ 为单位根。$\Gamma$ 在 $\Q_2$ 上的 Zariski 闭包是以下定义于有理数域的代数群在 $\Q_2$ 上的基变换：\[H=\{(a,b)\in M:\lambda b=r_\lambda(a-1)\quad(\lambda\in L)\}.\]在带诱导标记的支配有限覆盖及常数域有限扩张后，描述仍成立。}
+\par\Needspace{3\baselineskip}\noindent\textbf{证明}\enspace 令 $D$ 是 $y^\lambda$ 的阶，则标记根的乘积（指数为 $D\lambda$）等于 $\zeta_j^{Dr_\lambda}$。对等式两边施以 $g$ 的作用，左右两边分别乘以 $\zeta_j^{D\lambda b(g)}$ 与 $\zeta_j^{(\chi(g)-1)Dr_\lambda}$。取逆极限得 $D\lambda b=(a-1)Dr_\lambda$。无论 $D$ 为奇数还是偶数，在 $\Q_2$ 中均可除以 $D$，故 $\Gamma\subset H$。
+
+下面证明反向包含关系。首先证明 $\ker\chi$ 上的平移在 $\Q_2$ 上张成 $L$ 各行公共核。上式已给出一侧包含。计算零化空间，设 $u\in\Q_2^s$ 在这些平移向量上取零值。群法则使 $ub$ 成为经阿贝尔分圆像分解的余循环。因 $K$ 的常数为数域，分圆特征的像是无限的。取 $g_0$ 使 $a_0=\chi(g_0)\ne1$，比较两种不同顺序的乘积（Sah 引理，见 [13]），得到
+\[\begin{gathered}(a_0-1)ub(g)=(\chi(g)-1)ub(g_0),\\ ub(g)=(\chi(g)-1)c_0,\qquad c_0=\frac{ub(g_0)}{a_0-1}.\end{gathered}\]
+将 $u,c_0$ 同乘一个 2 的幂使它们成为 2 进整数。对每个 $j$ 取 $u$ 模 $2^j$ 的整数代表行 $u_j$，则 $\prod_i\rho_{i,j}^{u_{j,i}}/\zeta_j^{c_0}$（$c_0$ 按模 $2^j$ 解释）被绝对伽罗瓦群固定。这个属于 $K$ 的元素的 $2^j$ 次幂为 $y^{u_j}$，故所需根已在 $K$ 中。
+
+指数行随 $j$ 变化，需在同一有限生成群中使用各级可除性。令 $R$ 为 $K^\times$ 中某个正整数次幂属于 $y_i$ 生成群的元素。$R$ 的除子在正规射影模型上支撑于所有 $y_i$ 除子的支撑并集，故除子像有限生成。几何整性与固有性（properness）给出其核为 $R\cap E^\times$。$y_i$ 的常数乘积构成有限生成群；取有限位点集 $S$，使其生成元在 $S$ 外为单位。这些常数乘积在 $E$ 中的根均为 $S$-单位，Dirichlet $S$-单位定理给出核有限生成。因此 $R$ 有限生成，包括 $Z$ 为点时。
+
+将 $\Z^s$ 的标准基映到 $y_i$ 在 $R$ 的自由商中的像。因上面构造的根属于 $R$，$u_j$ 的像在其中可被 $2^j$ 整除。张量 $\Z_2$ 后，$u$ 的像模每个 $2^j$ 为零，故在有限自由 $\Z_2$ 模中为零。因此 $u\in L\otimes\Q_2$，因为 $L$ 是到自由商的映射核。
+
+平移向量张成的空间恰为 $L$ 中各行向量的公共核。由于该加法子群对整数倍与加法封闭，它在此空间中关于 Zariski 拓扑稠密。对分圆特征的每个取值选一个提升，再对公共核作平移，便得到 $H$ 的相应纤维；这些纤维在无限分圆像上稠密，因为取 $b_* $ 使 $\lambda b_*=r_\lambda$，则 $(a,b)\mapsto(a,b-(a-1)b_*)$ 将 $H$ 作为簇等同于 $\Gm$ 与公共核的乘积。
+
+在支配有限覆盖或常数扩张上取支配 $Z$ 的分支，诱导标记下单位根关系不变（域嵌入单射），$r_\lambda$ 不变。新函数域是 $K$ 的有限扩张，绝对伽罗瓦群映到 $\Gamma$ 的有限指数子群；其闭包的有限个平移覆盖 $H$。乘积描述使 $H$ 不可约，故该闭包为 $H$；新算术像含此子群且包含于 $\Gamma$。\unskip\nobreak\hfill$\square$\par
+\subsection{多项式上的平移与固定直线判据}
+为把多项式关系变为一个线性泛函的消去，令群作用于多项式。对 $d\ge1$，$A_d$ 是 $(a,b)$ 中总次数至多 $d$ 的有理系数多项式空间。定义左平移表示 $\rho(g)p(u)=p(g^{-1}u)$，记 $e_0$ 为单位元 $(1,0)$ 处取值。对 $g=(c',h')$，变量替换为
+\[a\mapsto a/c',\qquad b_i\mapsto(b_i-h_i')/c',\qquad1\mapsto1.\]
+从而 $A_1=\Q(-1)\oplus B^\vee$，其中 $B$ 是 $\bigoplus_i V_i$ 内边界相等的元组。对偶中环路协向量给出 $b_i$，各边界协向量在 $B$ 上共同限制为 1。坐标 $a$ 来自单独 Tate 直线的对偶；$s=0$ 时取 $B=\Q(0)$。用基元素 1 齐次化，$A_d\simeq\operatorname{Sym}^d A_1$，同样公式给出比较 $\rho(c)$。
+
+为了应用算术估计，需要检查系统、对偶及 Tate 扭转按 [19，§8.1] 相容表示。这里只用 Tate 对象、光滑仿射曲线相对光滑除子的上同调，以及有限直和、张量和相容子商。相容性要求定义映射是尊重混合 Hodge 结构的 Betti 平坦映射、de Rham 坐标下的水平代数映射和 2 进算术映射，并由比较识别。行列式配对使 $V_i\simeq V_i^\vee\otimes\Q(1)$，因为边界列给出 $\det V_i=\Q(1)$，所以可用相对同调。$B$ 的定义映射是边界之差；对称幂是张量按置换差取商，在 $\Q$ 上与有理对称化算子之像同一。由上述正合列与函子性，这些构造与三个实现交换。
+
+约化前取饱和交格和商格。对称幂用张量商的单项式基，对偶用对偶格。变量替换在单位缩放及整系数的 2 进平移下保持格。固定格的变换最多要求一个固定的更深层次。由 Tate 直线和 $V_i$ 的权及严格性 [10]，$A_d$ 的绝对权与 Hodge 指标至多 $2d$。
+\stmt{命题 3.2（代数端点的代数独立性）}{若 $\theta=2\pi i,z_1,\ldots,z_s$ 在有理数域上线性独立且各 $e^{z_i}$ 代数，则 $\theta,z_1,\ldots,z_s$ 代数独立。}
+\par\Needspace{3\baselineskip}\noindent\textbf{证明}\enspace 应用文献 [19] 的推论 7.2，即固定直线判据。其内容在本处可表述如下：对一个定义在点上的相容呈示系统，若存在一个整系数的 Betti 行泛函，使它在伽罗瓦群作用下的轨道即使在基域作任意有限扩张后，仍张成整个 2 进对偶空间，则先作逆比较、再应用该泛函，不会将任何非零有理 de Rham 向量映为零。判据所考察的直线，就是该向量张成的一维空间。\par 首先取一个包含 $i$ 及所有端点的数域；必要时作有限扩张，使所需直线及比较数据均有定义。由于此处的底空间只是一个点，滤过的横截性自然满足。
+
+在给定的端点处取多项式空间 $A_d$，并令 $\ell=z$。由引理 3.1 可知 $H=M$：否则，某个非平凡的端点乘积为单位根，取对数便会在 $\theta,z_1,\ldots,z_s$ 之间产生非平凡的有理线性关系。平移 $e_0\rho(g)$ 在 $g^{-1}$ 取值，故被全部平移消去的多项式在 $M$ 的 Zariski 稠密集上消失，必为零。这就验证了任意给定次数的多项式空间上的张成条件。引理 3.1 还保证，对基域作任意有限扩张后，该条件仍然成立。多项式关系对应次数至多 $d$ 的有理 de Rham 多项式 $p$，满足 $p(\theta,z)=0$。逆向比较映射作替换 $u\mapsto cu$，于是 $e_0\rho(c)^{-1}p=p(c)=p(\theta,z)=0$。检验迫使 $p=0$。\unskip\nobreak\hfill$\square$\par
+\note{第三章的逻辑瓶颈不是 Kummer 轨道的线性张成，而是固定直线判据能否把算术轨道信息转为复周期的代数独立性。该检验是原文引用的外部结论，不是普通伽罗瓦理论的直接推论。}
+\paperchapter{解析分支与算术单值群}
+\guide{本章通过两种精度的解析分支逼近初始点，利用高度估计把近似关系提升为严格的代数关系。注意式（4.1）的两个包含方向。}
+现在回到命题 2.1，考察端点 $y_1$ 可以变化的情形。对靠近 $x$ 的 $p$，置 $\Phi_p(w)=\Phi(p)^{-1}\Phi(w)$、$Y_p=\Phi_p(W,p)$（单位元处的像芽）。我们利用映入 $W$ 的代数簇上的解析分支来逼近 $x$。引理 3.1 的算术单值群（monodromy group） $H$ 由承载分支的簇上模单位根的乘法关系确定。我们的目标是选取适当的解析分支 $S$ 及点 $p\in S$，使下列两个包含关系及一个非零条件同时成立：
+\begin{equation}\tag{4.1}\Phi_p(S,p)\subset(H_\C,1)\subset Y_p,\qquad d(y_1|_S)_p\ne0.\end{equation}
+由于 $d(\Phi_p)_p=\omega_p$，由左侧包含关系及非零条件便可选取一个切向量，使其在 $\omega_p$ 下的像属于 $\Lie H$，而且 $y_1$ 沿该方向发生变化。左侧包含关系需将 $H$ 的线性方程变为 $S$ 上恒等式；右侧包含关系针对整个代数簇 $W$，需消失阶估计。随分支趋近 $x$，$p,H$ 均可变化。
+\subsection{两个解析分支上的伽罗瓦共轭}
+$H$ 的方程随分支改变。引理 3.1 确定方程但不控制系数。下面回顾文献 [19] 中的三类估计。借助这些估计，可以将系数高度较低的方程从近似成立提升为严格成立。为此，需要同时利用同一覆盖的两个解析分支：在精细分支上，有界次数且系数高度较低的多项式，其非零取值的绝对值有一个下界，并且大于逼近误差；较粗分支则为算术轨道估计提供高度较低的代数点，两条分支必须采用相同的路径标记。
+
+将 $y_1$ 纳入 $W$ 的闭仿射嵌入坐标。基底光滑不可约仿射且定义于 $\Q$，$x$ 是泛点，$y_1(x)$ 超越。这里的铺展模型（spreading）指为进行算术比较而预先固定的代数模型。允许缩小原来的开集，选取有限 étale 覆盖并指定 $x$ 的提升，还允许在一个包含 $i$ 的固定数域上定义模型。固定 $x$ 附近的提升。当整数尺度 $k\to\infty$，若一个正量随 $k$ 增长至多为 $k^{o(1)}$，就称它具有次多项式增长：对任意固定 $\varepsilon>0$，当 $k$ 充分大时，它不超过 $k^\varepsilon$。对于有理向量，本文还要求各坐标约成最简分数后的分子绝对值和分母本身满足这一上界；这比只对其对数高度作同样的限制更强。
+
+\unit{精细分支上的间隙估计} 采用 [19，§4.1、引理 4.1]，两个提升与指数 $\alpha_0$ 另见 §4.2、引理 4.2。存在常数 $0<\gamma,\alpha_0<1$ 及趋于无穷大的尺度 $k$，每个尺度有光滑且几何整的分支 $Z$ 映到 $W$，定义在数域 $E$ 上，且 $[E:\Q]$ 具有次多项式增长。此时 $Z$ 是仿射空间某开集的有限 étale 覆盖，投影由 $W$ 中包含 $y_1$ 的坐标子元组给出。这里的解析分支指多圆盘上一个解析截面的像，故在 $W$ 中是多圆盘的图，$y_1$ 限制为浸没映射。将分支与其图像等同。其中精细分支 $S$ 满足
+\[\sup_{p\in S}\|p-x\|=o(e^{-Ck})\qquad\text{（对每个固定的 }C>0\text{）}.\]
+对 $W$ 仿射坐标中有界次数、系数在固定数域且对数高度为次多项式量的多项式序列，当尺度 $k$ 充分大时，在精细分支每一点，该尺度的多项式或者为零，或者模至少 $\exp(-k^\gamma)$。只使用此间隙情形。
+
+第二个较粗的分支及连接路径一致收敛于 $x$，所以两个分支使用 $x$ 附近相同局部对数标记路径。在任意预先固定的铺展模型后，在所选局部坐标片提升两个分支和连接路径，取相应拉回中含这些提升的几何分支，仍记为 $Z$。加入固定数据后，定义分支的进一步扩张次数至多为固定覆盖的次数，故 $[E:\Q]$ 仍为次多项式量。$\gamma,\alpha_0$ 在这些选择之前固定。
+
+\unit{分支上的共轭点回归} 为取得同一代数点的多个共轭并实现不同标记，通过有限覆盖记录有限精度标记。[19，引理 4.2] 给出：对 $Z/E$ 的次数为 $D$ 的连通有限 étale 覆盖（$D$ 可随 $k$ 变），存在覆盖上的单个闭点，其共轭位于所选取分支的每个提升上。每个提升给一个嵌入组（packet），由闭点剩余域扩张所选 $E$ 嵌入且把点映到该提升的嵌入组成。嵌入组权重为嵌入组所含嵌入的数目除以剩余域绝对次数；覆盖可有额外常数，其次数已计入 $D$（参见 [19，§2] 的指定提升论证）。记 $\delta$ 为最小嵌入组权重、$h$ 为预先固定的铺展模型上的像点的绝对对数高度。当 $k$ 充分大时，
+\[\begin{aligned}\text{精细分支：}\quad &(1+h+\log k)/\delta\le Dk^{\alpha_0},\\ \text{较粗分支：}\quad &1+h\le k^{o(1)},\qquad 1/\delta\le Dk^{o(1)}.\end{aligned}\]
+较粗分支估计也适用于更大尺度的新覆盖。两个分支可使用不同闭点。扩大剩余域加入更多数据时，组内每个嵌入的延拓数等于扩张次数；取全部延拓使嵌入组所含嵌入的数目与绝对次数同倍增长，权重不变。
+
+\unit{算术轨道估计} 使用 [19，定理 6.1]。固定 $W$ 上相容呈示的系统、标记格 $\Lambda$。先对该系统的对偶作 Tate 扭转，使 Hodge 指标非负，再选取进行 Hodge 比较所需的固定铺展模型。拉回每个所得分支 $Z$，记其算术像 $\Gamma$。对元素为次多项式量的整向量序列 $e\in\Lambda$，置 $S_2=\langle\Gamma e\rangle_{\Q_2}$。当 $k$ 充分大时，$S_2$ 有高度具有次多项式增长的有理向量组成的 $\Q_2$ 基，控制 $H$ 方程系数。同时有平均阶估计所需的指数界
+\[[S_2\cap(\Lambda\otimes\Z_2):\langle\Gamma e\rangle_{\Z_2}]\le k^{o(1)}.\]
+当轨道估计的证明将尺度增加到 $k'\ge k$ 并用新覆盖时，较粗分支估计仍可用；次数因子显式，关于 $k$ 的次多项式上界也是关于 $k'$ 的次多项式上界。
+
+对固定 $d$ 应用于 $A_d^\vee$ 及元素为 0 或 1 的 $e_0$。第三章的呈示允许所需扭转及预先固定的铺展模型，实际上 $A_d$ 的 Hodge 指标已非负。
+\subsection{从近似关系到分支上的方程}
+先对所选次数与截断泰勒数据阶取全部预先固定的铺展模型，再形成 $Z/E$ 分支及其算术像 $\Gamma$，特别是次数为一与次数为 $d$ 的轨道估计和第六章比较使用同一 $\Gamma$。
+
+取共同标记下引理 3.1 的 $H$。其方程切出仿射线性空间，称平面。$L$ 的基各行在 $b$ 坐标独立，$a$ 自由，$H$ 为该平面上 $a\ne0$ 的稠密开集。设
+\[\begin{gathered}I_d=\{p\in A_d:p|_H=0\},\qquad Q_d=A_d/I_d,\\ q=\dim Q_d=\binom{d+\dim H}{\dim H}.\end{gathered}\]
+维数由平面仿射坐标的延拓得到。轨道计算用预先选定的共同扩展模型的 $\Gamma$，不替换成共轭点回归估计中记录标记的变化覆盖之像。与命题 3.2 一样，$e_0$ 轨道由 $\Gamma$ 上取值组成，因稠密性零化空间为 $I_d\otimes\Q_2$，所以张成 $Q_d^\vee\otimes\Q_2$。轨道估计及固定维数消元给出 $I_d$ 的由高度具有次多项式增长的有理向量构成的基（克拉默法则使核基元素为固定大小子式之比）。
+
+当 $d=1$ 时，$\lambda\mapsto\lambda b-r_\lambda(a-1)$ 由 $L$ 有理线性延拓，给出 $L\otimes\Q$ 与 $I_1$ 之间的同构。这是因为 $L$ 的基所对应的方程线性独立，且其公共零点恰为该仿射平面。$I_1$ 低高度基的各项中，$b$ 的系数给出 $\lambda$，常数项给出 $r_\lambda$，二者均为次多项式高度。现在对这组基给出的每个方程应用间隙估计。$S$ 上恒等式 $\lambda\log y=r_\lambda\theta$ 由 $L$ 延拓到有理张成，故
+\[\lambda z-r_\lambda t=\lambda(z-\log y)+r_\lambda(\theta-t)\quad\text{在 }S\text{ 上}.\]
+右端两个解析偏差在 $x$ 处均为零，因而在 $p$ 处均为 $O(\|p-x\|)$。即使乘上随尺度变化的系数，对于任意固定的 $C>0$，右端在 $S$ 上仍是 $o(e^{-Ck})$。左端是满足间隙估计条件的多项式。由于 $\gamma<1$，当 $k$ 足够大时，它必在 $S$ 上恒为零。再用 $\lambda\log y=r_\lambda\theta$ 并除以 $\theta$ 得
+\[\lambda(z-\log y)/\theta=r_\lambda(t/\theta-1),\]
+这正是群 $H_\C$ 的定义方程。因此 $\Phi(S)\subset H_\C$。再作左平移，就得到式（4.1）中的第一个包含关系。
+
+\unit{商的 Hodge 结构} 算术比较还需 $Q_d$ 在 $S$ 每点继承混合 Hodge 结构。$A_1$ 中每个非零定义方程张成 Tate 子结构，因为比较 $\rho(c)$ 将 $\lambda b-r_\lambda(a-1)$ 映到 $\theta^{-1}(\lambda b-r_\lambda a)$（使用 $\lambda\ell=r_\lambda\theta$）。协向量 $b_i$ 消去第三章的第二轴，而 $a$ 来自 $\Q(-1)$；像在 $F^1$ 中且非平凡投影到权二，故类型为 $(1,1)$。将独立定义方程纳入环境仿射坐标组，每个在平面上消失的多项式的单项式都含至少一个这些坐标。故这些直线与 $A_{d-1}$（$A_0=\Q$）的乘积之和给出 $I_d$。所以 $I_d$ 在分支上是混合 Hodge 子结构且在 $\Gamma$ 平移下稳定。尽管 $I_d$ 依赖分支，下面的滤过必须在选取分支前就在固定基底 $W$ 上定义。
+\paperchapter{局部交集的泰勒截断}
+\guide{若局部像不包含子群，则交集的截断泰勒数据受到维数约束。本章重点是引理 5.1 的统一上界以及引理 5.2 的滤过解释。}
+第四章已经证明 $\Phi_p(S,p)\subset(H,1)$。现在还需要证明 $(H,1)\subset Y_p=\Phi_p(W,p)$。假设这一包含关系不成立，则 $Y_p$ 的某个局部定义方程限制在 $H$ 上后不恒为零，因此交集的维数至少下降一维。\par 仅仅知道维数下降还不够：我们必须把交集的重数考虑进去，并且得到对变化的 $p,H$ 均有效的统一上界。为此，本章通过截断泰勒级数来计算相应空间的维数。
+
+例如，在以 $u$ 为坐标的直线上，加入方程 $u^r=0$ 并对 $u^j$ 取商后，剩下 $\min(r,j)$ 个独立系数。当 $r\ge j$ 时，虽交集维数零，但 $j$ 个系数全保留。因此要利用维数下降，须先控制接触阶。该界还可用有限多个代数条件检验 $p$ 处的包含。对任意 $p\in W(\C)$ 可定义 $Y_p$，局部选择对数，其加性常数在 $\Phi_p(w)=\Phi(p)^{-1}\Phi(w)$ 中抵消。
+\stmt{引理 5.1（统一接触阶与可构造性）}{在 $\Q$ 上缩小 $W$ 后，任取 $p\in W(\C)$ 及形如 $\Lambda b=r(a-1)$ 的复子群 $H$，其中 $\Lambda$ 为秩 $c$ 的复 $c\times s$ 矩阵，$r\in\C^c$，允许 $c=0$。记 $h=\dim H$；在 $M_\C$ 于 1 处的局部解析环 $\OO$（极大理想 $\mm$）中，记 $H,Y_p$ 的理想为 $J_H,J_Y$。若 $(H,1)\not\subset Y_p$，则 $j\ge1$ 时\[\dim_\C\OO/(J_H+J_Y+\mm^j)\le C_1j^{h-1},\]其中 $C_1$ 与 $p,H,j$ 无关。另外，使得存在这类 $H$ 和 $v\in T_pW$ 满足 $(H,1)\subset Y_p$、$\omega_p(v)\in\Lie H$、$dy_1(v)\ne0$ 的 $p$ 的集合，是定义于 $\Q$ 的可构造集。}
+\par\Needspace{3\baselineskip}\noindent\textbf{证明}\enspace 在较小仿射开集选择定义于 $\Q$ 的 étale 坐标。正规化映射为
+\[\Phi_p(w)=\left(\frac{t(w)}{t(p)},\frac{z(w)-z(p)-\log(y(w)/y(p))}{t(p)}\right),\]
+用在中心为零的对数分支。$\log(1+v)$ 在 0 展开只有有理系数；因 $t,y_i$ 是单位且 étale 坐标微分保持正则性，所有泰勒系数都是 $p$ 的定义于 $\Q$ 的正则函数。
+
+\unit{构造局部像的方程} 再缩小以使一个非零满秩子式可逆。在只变化那些源坐标的坐标切片上，所选输出坐标确定一个局部可逆的映射。递归求逆只除以坐标环中的单位。由常秩，在该切片上的像与整个映射的局部像相同，故得到 $Y_p$ 的图方程，其泰勒系数在 $p$ 正则。
+
+\unit{将无限条件化为有限条件} 用切空间的有序基对过 1 的平面进行线性参数化，代入图方程，所得级数的系数为这些基元素上的 $\Q[W]$ 多项式。由诺特性，取至 $N$ 阶系数生成的理想升链最终稳定。在所有可能的 $h$ 上取共同稳定指标 $C$，每个更高系数是至 $C$ 阶系数的多项式组合。因此只需检验不超过 $C$ 阶的系数是否全部为零，便可判断包含关系是否成立。加入 $(\dot a,\dot b)\mapsto\Lambda\dot b-r\dot a$ 的核的秩与基条件以及对 $v$ 的条件，再投影消去参数、基与向量，由 Chevalley 定理得可构造性。
+
+\unit{估计截断空间的维数} 若包含关系不成立，某个限制级数的阶 $u$ 满足 $1\le u\le C$。在光滑 $h$ 维平面上，模 $j$ 阶乘以该级数，对次数小于 $j-u$ 的多项式是单射（消失阶可加）。于是所求维数至多
+\[\begin{aligned}&\binom{j+h-1}{h}-\binom{\max(j-u,0)+h-1}{h}\\ &\qquad\le C\binom{j+h-2}{h-1}.\end{aligned}\]
+差值最多计数 $C$ 个低于 $j$ 的齐次分量，即使 $j\le u$ 亦然。由于 $1\le h\le s+1$，得到统一的 $C_1j^{h-1}$ 界，且计入所有重数。\unskip\nobreak\hfill$\square$\par
+\subsection{按消失阶定义的横截滤过}
+现在要在 $Q_d$ 上构造一个滤过，其中第 $j$ 层由在交集 $H\cap Y_p$ 的单位元处至少消失 $j$ 阶的多项式组成。算术估计要求 $W$ 上固定滤过，而 $H$ 随分支改变。在检验消失时可将 $H$ 方程乘任意 1 处解析芽。沿 $\Phi_p$ 拉回乘子到 $(W,p)$；给定截断 $n\ge1$，模 $\mm_p^n$ 可用 $p$ 处次数小于 $n$ 的泰勒多项式替换。改变坐标原点不增加次数，故可用 $W$ 固定坐标中的单项式。为每个单项式保留一份辅助 $A_d$，仅在选取分支后施加辅助多项式属于 $I_d$ 的条件。
+
+固定 $d,n\ge1$，记 $\mathcal T$ 为所选 étale 坐标中次数小于 $n$ 的单项式集合（含 1）。取 $U=A_d\oplus A_d^{\mathcal T}$ 及其直和格。在各项中用 $\rho(\sigma)$ 标架写 de Rham 向量，故新坐标由 $\rho(\sigma)^{-1}$ 得。定义行
+\[\lambda_w(P,(P_T))=P(1)+\sum_{T\in\mathcal T}T(w)P_T(1).\]
+对 $1\le j\le n$，令 $F^j(p)$ 是那些在 $p$ 的 de Rham 向量，其局部水平延拓在 $w$ 与 $\lambda_w$ 配对，且在 $w=p$ 至少消失 $j$ 阶。$j\le0$ 取全空间，$j>n$ 取零。
+
+下面给出各层滤过空间的具体表达式。$p$ 处坐标为 $P$ 的水平向量在 $w$ 的坐标为
+\[\begin{aligned}&\rho\bigl(\sigma(w)^{-1}c(w)c(p)^{-1}\sigma(p)\bigr)P\\ &\qquad=\rho\bigl(\Phi(w)^{-1}\Phi(p)\bigr)P.\end{aligned}\]
+由 $\rho$ 的定义中的逆元，在单位元处取值得 $P(\Phi_p(w))$。故检验为
+\begin{equation}\tag{5.1}P\circ\Phi_p+\sum_{T\in\mathcal T}T(P_T\circ\Phi_p)\in\mm_p^j.\end{equation}
+该滤过是代数且横截的，即连接使滤过层最多下降一。定义该滤过的行泛函为 $\lambda$ 至 $j-1$ 阶的对偶协变导数，定义于 $\Q$。泰勒截断映射满射的证明如下：取 $P=0$、常数 $P_T$，使 $\sum_TTP_T$ 表示任意所需的低于 $j$ 阶标量泰勒截断。因此核是子丛。若 $F^j$ 的局部截面与阶小于 $j-1$ 的行配对为零，也与该行的导数（阶小于 $j$）配对为零。微分第一个配对关系说明该截面的协变导数消去所有阶小于 $j-1$ 的行，故属于 $F^{j-1}$。
+
+对于对应于群 $H$ 的分支，在式 (5.1) 中要求所有辅助多项式属于 $I_d$，而第一项只保留它模 $I_d$ 的等价类。下面的引理说明，这一条件恰好刻画多项式在交集上的消失阶。
+\Needspace{5\baselineskip}\stmt{引理 5.2（子群交集上的泰勒截断）}{在精细分支上，考虑如下子空间链：\[\begin{gathered} B_0=I_d\oplus I_d^{\mathcal T}\subset B_1=A_d\oplus I_d^{\mathcal T}\subset U,\\ B_1/B_0=Q_d.\end{gathered}\]在 $\sigma$ 所确定的标架下，取 $F^j(p)$ 与 $B_{1,\C}$ 的交，再投影至 $Q_{d,\C}$，记所得空间为 $(F_p')^j$。则\[(F_p')^j=\ker\left(Q_{d,\C}\to\OO/(J_H+J_Y+\mm^j)\right),\quad1\le j\le n.\]特别地 $(F_p')^1=\ker e_0$。}
+\par\Needspace{3\baselineskip}\noindent\textbf{证明}\enspace 限制映射是良定义的，因为 $I_d$ 在 $H$ 上恒为零。对核中任意元素的代表元 $P$，沿 $\Phi_p$ 拉回理想表达式；$J_Y$ 项消失。$I_d$ 中的线性方程生成 $J_H$，故模 $\mm_p^j$ 仅剩这些方程与 $\Phi_p$ 复合后的线性组合。将解析系数换成次数小于 $j$ 的泰勒多项式，并按 $\mathcal T$ 中的单项式展开，取相反数即可得到 (5.1) 中修正项 $P_T\in I_{d,\C}$。
+
+反之，取浸没映射到 $Y_p$ 的一个局部截面，使它将单位元映到 $p$。沿这个截面拉回式 (5.1)。误差在 $Y_p$ 上仍至少消失 $j$ 阶，标量系数可从该光滑芽延拓到周围空间的解析芽。$Y_p$ 上极大理想的 $j$ 次幂在 $\OO$ 中的逆像为 $J_Y+\mm^j$。各 $P_T$ 在 $H$ 上恒为零，故 $P\in J_H+J_Y+\mm^j$。$j=1$ 时商为剩余域。\unskip\nobreak\hfill$\square$\par
+\paperchapter{平均消失阶的算术上界}
+\guide{本章是论文最技术性的部分。利用文献 [19] 的比较定理，在共轭点之间输运信息，得到不依赖截断阶的平均消失阶上界。}
+记 $q=\dim Q_d$。若 $(H,1)$ 不包含在 $Y_p$ 内，引理 5.1、5.2 给出 $(F_p')^j$ 余维至多 $C_1j^{\dim H-1}$（$1\le j\le n$）。记 $h=\dim H$，则 $q=\binom{d+h}{h}$。取 $n=Ld$，$L$ 为固定正整数，相适应的基中不在最后一层的比例为余维除以 $q$，至多 $C_1(Ld)^{h-1}/q=O_L(1/d)$。最后一层中的向量的截断消失阶均为 $Ld$，故包含关系不成立迫使平均阶至少 $Ld-O_L(1)$。接下来要证明一个与 $d$ 成线性关系、而与 $L$ 无关的上界。
+
+选取一组与滤过相适应的基。若某个基向量的截断消失阶为 $j$，它便在前 $j$ 个指标为正的滤过层的维数中各被计数一次。因此，平均截断消失阶等于 $h(F_p')/q$，其中\[h(F_p')=\sum_{j=1}^n\dim(F_p')^j.\] 单位元处的取值泛函在第一层上恒为零。它在算术群作用下的各个平移能够张成对偶空间，但这些平移未必仍在第一层上取零值。下面在若干共轭纤维中分别使用单位元处的取值泛函，再将它们输运到同一纤维，由此得到张成对偶所需要的线性泛函。
+
+用第四章 $\alpha_0,\gamma$，一次性选择
+\[\begin{gathered}\alpha_0<\alpha<1,\\ \max\{\gamma,7/10,(1+\alpha)/2\}<\beta_-<\beta_+<1.\end{gathered}\]
+\stmt{命题 6.1（平均消失阶）}{存在 $\eta_0=\eta_0(\beta_+)>0$，与 $d,n$ 无关，使每个固定 $d,n$，当尺度 $k$ 充分大时，在整个精细分支上都有\[\frac{h(F_p')}{q}\le\frac{3-\eta_0}{2\eta_0}\,2d.\]}
+\subsection{横截滤过的平均阶估计}
+下面列出文献 [19] 的命题 7.1 在精细分支上给出的平均消失阶估计。取带代数横截滤过的固定相容呈示的系统。在形成算术像 $\Gamma$ 前，作 [19，定理 5.5] 横截滤过比较所需的预先固定的铺展模型。在每个尺度上，需要验证以下三个条件。
+\begin{enumerate}
+\item 在标记系统内取由两个高度具有次多项式增长的有理子空间组成的链，它们在 $\Q_2$ 上受 $\Gamma$ 保持，并在整个分支上是混合 Hodge 子结构。取模之前，先取饱和的交格。记 $Q$ 为秩 $q>0$ 的子商，绝对权与 Hodge 指标由整数 $a_*\ge0$ 控制。
+\item 通过比较将指定横截滤过拉回 Betti 坐标。在与子空间链相交之前，允许对主动滤过（active flag）作微小调整；对任意固定的 $C>0$，调整误差均为 $o(e^{-Ck})$。要求存在同时与调整后的滤过和子空间链相适应的标架，标架矩阵及其逆的大小均不超过 $\exp(O(k^\gamma))$，其中 $\gamma<\beta_-$。于是两滤过每步都由同一基的子集张成。记 $Q$ 上诱导滤过为 $F'$，其指标非负，$h(F')$ 为指标为正的滤过层维数之和。
+\item $Q$ 的商格上一个整数行 $e$，在与权滤过相适应、且可选取高度具有次多项式增长的基及其提升下，坐标的高度也具有次多项式增长，必须在整个分支上将 $(F')^1$ 映为零；其算术平移须在对偶 2 进格中张成指数具有次多项式增长的子模。
+\end{enumerate}
+对足够小的固定 $\epsilon>0$，取 $m=\lfloor\epsilon\log_2k\rfloor$。在记录格基模 $2^m$ 的覆盖上，取一个原标记组和 $q$ 个给出轨道模基的平移后的嵌入组。各嵌入组来自同一闭点，各像点一致趋向所选的 $x$ 的提升，最小嵌入组权重 $\delta$ 满足 $1+h+\log k\le\delta k^\alpha$（此处 $h$ 是第四章像点高度）。这些条件下可在原标记组选点使
+\[\limsup_{k\to\infty}\frac{h(F')}{q}\le\frac{(3-\eta_0)a_*}{2\eta_0}.\]
+$\eta_0$ 仅依赖 $\beta_+$。应用时还验证标架和嵌入组的条件。为得到分支上每点的界，将证明各层维数在每条分支上保持不变。
+
+为理解指数在 [19，命题 7.1] 的作用，记商格 $L_Q$。先在全部数位范围上取子商；长度为 $l$ 的二进制数位块是该格的分次因子 [19，§5.1]。对从 $b\ge0$ 位开始的块，乘 $2^b$ 给出
+\[L_Q/2^lL_Q\simeq2^bL_Q/2^{b+l}L_Q.\]
+因此整系数的 2 进映射在该因子上按模 $2^l$ 作用，与 $b$ 无关。选取生成轨道模的 $q$ 个平移，设该模的指数为 $D$，初等因子为 $2^{v_1},\ldots,2^{v_q}$。模 $2^l$ 时在两份 $L_Q$（复元素的两个实坐标）上的联合核大小为 $2^{2\sum_j\min(l,v_j)}\le D^2$。因此，给定各行泛函的取值后，每个数位块至多有 $D^2$ 种可能；$D\le k^{o(1)}$ 使固定块数的对数损失为 $o(\log k)$。这样各行可用比链更短的块。
+
+[19，命题 7.1] 的证明一次应用比较定理 [19，定理 5.5] 为所有块、所有行选嵌入。这些嵌入上的滤过估计来自 [19，定理 5.2] 的滤过状态（flag states）。只有在原标记组中对同一滤过测量各行，才能有联合界；分别为每行选嵌入不能保证此点。
+\subsection{共轭点上的泰勒截断滤过}
+\unit{命题 6.1 的证明} 固定 $d,n$。对第五章的 $(U,F)$ 以及两次轨道估计所需 $A_1,A_d$ 的 Hodge 比较取预先选定的共同扩展模型。在该模型上构造 $Z/E,\Gamma$，用 $Q=Q_d$、(5.1) 的滤过 $F$ 和 $e=e_0$ 验证前述条件。
+
+\unit{链及其格} 由第四章，$B_0,B_1$ 高度为次多项式量，是混合 Hodge 子结构且受 $\Gamma$ 保持。由严格性取 $a_*=2d$，因 1 在 $Q_d$ 中非零，$q>0$。经整数消元可得各空间及商上与权相适应的低高度整数基。具体地，将权滤过与各空间相交，清除分母，在最小的非零滤过层用逐次扩展欧几里得算法把本原向量扩为幺模基；投影消去该向量，在余坐标重复。固定维数下所有基变换矩阵及其逆矩阵的元素均具有次多项式增长。先对链做，再分别对各因子的诱导权做，并在链基中提升。这样得到高度较低的提升向量而不假定两滤过在 $\Z$ 上同时分裂。
+
+\unit{权和 Hodge 滤过} 记 $W_m$ 为权滤过、$G$ 为 Hodge 滤过（[19，§§5.2a--b] 称静态滤过）。Deligne 的两滤过分裂 [10] 在此很简单：权 $2j$ 的分次只有类型 $(j,j)$，奇权分次为零。因此 $G^j\cap W_{2j}$ 到分次为同构，因为 $G^j\cap W_{2j-1}=0$ 且诱导第 $j$ Hodge 滤过层为全空间。由严格性可知，这一分裂与子空间链相容；当各空间的维数不变时，它连续变化。各直和项中选与该链相适应的正交归一基。整个空间的 Hodge 分裂各项在趋近 $x$ 时仍趋向一个直和分解，故组合标架及逆有界，与归一基的选择无关。
+
+为估计子商上的基变换矩阵，选取一组同时与权滤过和该子空间链相适应的有理数域上的基，以子式求交基及补空间，基变换及逆为次多项式量。[19，§§5.2a--b, 9.2d] 的比较采用随权、尺度变化的坐标。将权为 $m$ 的格基向量乘以一个与 $k^{-m/2}$ 同量级的 2 的幂；对所选同权 Hodge 基向量作相同比例的缩放。原来的基变换保持权滤过。因此，权为 $m$ 的列中，只有对应于权 $m'\le m$ 的行才可能出现非零元素；新矩阵中此元素乘以缩放因子之比，故为 $O(k^{(m-m')/2})$。逆矩阵同理。在各子商上改用所选的与权滤过相适应的格基后，矩阵及逆的界至多改变次多项式因子。
+
+\unit{泰勒截断滤过} 处理主动滤过时，必须注意操作的顺序。即使两个子空间十分接近，它们分别与第三个子空间相交所得的维数也可能不同。先在完整系统中将 Betti 滤过 $\rho(c)^{-1}F$ 替换为 $\rho(\sigma)^{-1}F$，再与链相交。因为 $c(x)=\sigma(x)=(\theta,z(x))$，由解析性和精细分支的逼近性质可知，对任意固定的 $C>0$，上述替换的误差均为 $o(e^{-Ck})$。商上所得滤过正是引理 5.2 的 $F_p'$。
+
+新标架下的滤过方程是定义于 $\Q$ 的正则方程。所有检验它与链的交的子式，在清除固定分母后，为原坐标中有界次数、定义在固定数域上、对数高度具有次多项式增长的多项式分子（用铺展前 $W$ 上显式截断泰勒数据公式）。每个分子的零点集由连续性可知为闭集，再由间隙估计可知也是开集：邻近点值小于 $\exp(-k^\gamma)$ 故必为零。由于分支连通，每个子式要么整个分支为零，要么处处非零。因此，各交空间的维数恒定；利用非零子式进行消元，便可求得交空间的基。
+
+对于主动滤过的每一层与子空间链的每一项所形成的交空间，先取两个下一层的交空间的和（分别将其中一个指标移至下一层）。再利用此前消元所得的向量，将该和的一组基扩充为当前交空间的一组基。仅保留新增列。在子空间链的各分次空间中，这些新增向量的像分别给出主动滤过各层的基。将保留的向量合在一起，就得到同时与两种滤过相适应的一组基。该基的坐标均可表示为多项式取值之比；由克拉默法则可知，逆矩阵的元素也具有相同形式。对固定 $d,n$，清除分母后进一步子式仍次数有界、系数的对数高度具有次多项式增长。由于点有界且非零分母满足间隙，矩阵及逆均至多 $\exp(O(k^\gamma))$。由于基变换与子空间链相适应，矩阵呈分块上三角形式。对角块及其逆矩阵的估计也适用于相应的子商，即使再作高度具有次多项式增长的格基变换，仍可得到同类估计。特别是引理 5.2 中维数在每条分支上保持不变。
+
+\unit{取值泛函的输运} 现在在共轭纤维 1 处取值以实现 $e_0$ 的平移。商格对偶是 $Q_d^\vee$ 与 $A_d$ 对偶格的交，且饱和。由轨道估计 [19，定理 6.1]，选取 $q$ 个元素 $g_i\in\Gamma$，使 $e_i=e_0\rho(g_i)$ 在上述 2 进对偶格中生成一个子模，其指数具有次多项式增长。由于取逆是 $\Gamma$ 上的双射，可以先在轨道模对其两倍取商所得的向量空间中选取一组基，再应用 Nakayama 引理。
+
+记 $U$ 的秩为 $r_0$，将完整格基标记到 $m=\lfloor\epsilon\log_2k\rfloor$ 个二进制数位，其中 $0<\epsilon r_0^2<\alpha-\alpha_0$。模 $2^m$ 的标记轨道大小至多 $2^{mr_0^2}$，故连通覆盖次数至多此数。由共轭点回归估计和其后的输运构造 [19，引理 4.2、§4.2]，得到同一闭点在精细分支上的嵌入组：原标记为第 0 组，$g_i$ 平移为第 $i$ 组。次数界给出
+\[\frac{1+h+\log k}{\delta}\le2^{mr_0^2}k^{\alpha_0}\le k^\alpha.\]
+嵌入组数有界，像在同一固定嵌入下，各像点一致趋向指定的 $x$ 的提升。重合的嵌入组可复用；加入进一步有限数据时取嵌入全部提升，保持权重。
+
+这里有两种精度。沿单连通分支内的路径，可将各纤维与标记纤维识别。在这种识别下，算术输运由 $\Gamma$ 的元素表示，因而无论取模的精度如何，都保持该子空间链不变。由于所用的格已经饱和，先取子商再约化，与先约化再取相应子商相容。嵌入组标记提供更多信息，但仅至深度 $m$：从第 0 组到第 $i$ 组的输运模 $2^m$ 同余于 $g_i$。
+
+图 1 说明当 $Q=Q_d$ 时，怎样在长度为 $l\le m$ 的数位块上计算第 0 组中的泛函 $e_i$。先沿图中上方箭头输运向量，再在右侧的单位元处取值，所得结果等于 $e_0\rho(g_i)=e_i$ 作用于原向量。同一组内输运保持行到这一精度。对 $O(\log k)$ 个连续数位的比较，使用 [19，命题 7.1 的证明] 的分块方法：把范围分成有界个长度至多 $m$ 的块，但先在全范围取链。利用高度较低的提升向量，可以将取值泛函的坐标控制在所需范围内；由引理 5.2 可知，该泛函在滤过的第一层上恒为零。
+\begin{center}
+\begin{tabular}{ccc}
+$L_Q/2^lL_Q$ & $\xrightarrow{\quad\rho(g_i)\bmod 2^l\quad}$ & $L_Q/2^lL_Q$\\
+$\downarrow e_i$ & & $\downarrow e_0$\\
+$\Z/2^l\Z$ & $\xrightarrow{\qquad\mathrm{id}\qquad}$ & $\Z/2^l\Z$
+\end{tabular}\par\smallskip
+\small 图 1（据原文重绘）：从第 0 组（左）到第 $i$ 组（右）的模 $2^l$ 商上输运。每个复元素的两个实坐标分别应用。接收点消失条件作用于 $e_0$，而非源点的平移 $e_i$。
+\end{center}
+于是验证了平均阶界的假设。
+
+\unit{分支上的一致性} 将所选点处的估计推广到整条分支：若所要证明的不等式在无穷多个尺度上不成立，则固定 $d,n$ 下 $q$ 和各层维数仅有有限种可能，且每个分支恒定。取这些整数固定且不等式在整个分支上均不成立的子序列。所选点处的平均值于是恒定并严格超过上界，这与上极限估计矛盾。\unskip\nobreak\hfill$\square$\par
+\note{这一节最难的地方在于外部算术比较定理及其技术假设。读者第一遍可将命题 6.1 视为依赖外部定理、尚待核查的结论；若目标是验证证明，必须回到 [19] 逐项检查，不可将本节的引用当作独立证明。}
+\paperchapter{子群的包含关系与反证的完成}
+\guide{本章比较前两章得到的上下界，推出子群包含关系，再利用可构造性把存在性结论推广至初始点，完成反证。}
+\unit{命题 2.1 的证明} 在精细分支上，平均消失阶的算术上界与 $d$ 成正比，并且不依赖截断阶。取整数 $L>(3-\eta_0)/\eta_0$，令 $n=Ld$。若 $(H,1)\subset Y_p$ 不成立，设 $h=\dim H$，引理 5.1、5.2 给出
+\[\begin{aligned}\frac{h(F_p')}{q}&\ge n-\frac{C_1\sum_{j=1}^n j^{h-1}}{\binom{d+h}{h}}\\ &\ge Ld-C_1h!L^h.\end{aligned}\]
+这是因为分子中的求和项至多为 $n^h$，分母至少为 $d^h/h!$。$1\le h\le s+1$，可固定足够大的 $d$，使该下界对每个 $h$ 都超过命题 6.1 的上界。固定上述 $d,n$，再令 $k$ 充分大，即证 (4.1) 的右侧包含关系。
+
+由于 $y_1$ 是多圆盘坐标，存在 $S$ 的切向量 $v$ 使 $y_1$ 变化。对式（4.1）左侧的包含关系沿方向 $v$ 求微分，得 $\omega_p(v)\in\Lie H$。
+
+$H$ 可随分支变化，因此不能直接对这些群取极限，而应证明在 $x$ 处也存在满足要求的 $H$ 和 $v$。由引理 5.1，满足这些条件且 $(H,1)\subset Y_p$ 的点构成定义于 $\Q$ 的可构造集。由收敛性可知，其 Zariski 闭包包含 $x$，由于 $x$ 是泛点，该闭包必为整个 $W$。因此，该集合包含一个定义于 $\Q$ 的非空开集，故由泛点的性质可知它含有 $x$。由于 $\Phi(x)=1$，有 $Y_x=\Phi(W,x)$。\unskip\nobreak\hfill$\square$\par
+
+至此，按原论文的论证，最小反例的两种情形都已被排除。若所有端点均为代数数，由命题 3.2 导出矛盾；若至少有一个端点为超越数，则由命题 2.1 和第二章的留数论证，得到 $A_x$ 含有非零整数平移向量，同样矛盾。因此定理 1.5 成立。最后，因为 $w(z_j)$ 都属于 $K=\Q(z,e^z)$ 中元素的微分所张成的复线性空间，定理 1.5 推出定理 1.1。
+\clearpage\phantomsection\section*{参考文献}\markboth{参考文献}{参考文献}\addcontentsline{toc}{section}{参考文献}
+\small\raggedright\sloppy
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.8em]\setlength{\itemsep}{4pt}
+\item M. Artin, A. Grothendieck and J.-L. Verdier (eds.), \textit{Théorie des topos et cohomologie étale des schémas (SGA 4)}, Lecture Notes in Math. 269, 270, 305, Springer, 1972--1973.
+\item J. Ax, On Schanuel's conjectures, Ann. of Math. (2) 93 (1971), 252--268.
+\item B. Bakker and J. Tsimerman, Functional transcendence of periods and the geometric André--Grothendieck period conjecture, Forum Math. Sigma 13 (2025), e97, 1--24.
+\item F. Baril Boudreau and A. Perucca, Kummer theory for function fields, J. Number Theory 271 (2025), 504--525. arXiv:2407.10783v1.
+\item A. Berarducci and F. Gallinaro, On the elementary theory of the real exponential field, arXiv:2603.08365v3, 2026.
+\item C. Bertolin, Périodes de 1-motifs et transcendance, J. Number Theory 97 (2002), 204--221.
+\item C. Bertolin, Third kind elliptic integrals and 1-motives, with a letter of Y. André and an appendix by M. Waldschmidt, arXiv:1905.07247v2, 2019.
+\item D. Blázquez-Sanz, G. Casale, J. Freitag and J. Nagloo, A differential approach to Ax--Schanuel, I, Ann. of Math. (2), to appear. arXiv:2102.03384v5.
+\item C. Cheng, B. Dietel, M. Herblot, J. Huang, J. Krieger, D. Marques, J. Mason, M. Mereb and S. R. Wilson, Some consequences of Schanuel's conjecture, J. Number Theory 129 (2009), 1464--1467. arXiv:0804.3550v2.
+\item P. Deligne, Théorie de Hodge II, Publ. Math. Inst. Hautes Études Sci. 40 (1971), 5--57.
+\item P. Deligne, Théorie de Hodge III, Publ. Math. Inst. Hautes Études Sci. 44 (1974), 5--77.
+\item R. Jaoui and J. Kirby, Integration in finite terms and exponentially algebraic functions, arXiv:2510.26248v1, 2025.
+\item P. Jossen, On the Mumford--Tate conjecture for 1-motives, Invent. Math. 195 (2014), 393--439. arXiv:1107.5259v2.
+\item J. Kirby, Exponential algebraicity in exponential fields, Bull. Lond. Math. Soc. 42 (2010), 879--890. arXiv:0810.4285v2.
+\item J. Kirby, Finitely presented exponential fields, Algebra Number Theory 7 (2013), 943--980.
+\item S. Lang, \textit{Introduction to Transcendental Numbers}, Addison-Wesley, Reading, MA, 1966.
+\item A. Macintyre and A. J. Wilkie, On the decidability of the real exponential field, in P. Odifreddi (ed.), \textit{Kreiseliana: About and Around Georg Kreisel}, A K Peters, Wellesley, MA, 1996, 441--467.
+\item Yu. V. Nesterenko, Modular functions and transcendence questions, Sb. Math. 187 (1996), no. 9, 1319--1348.
+\item OpenAI, \textit{Monodromy and algebraic relations among periods}, OpenAI Math Release preprint, \nolinkurl{OAI:Monodromy-and-algebraic-relations-among-periods-December-11-2026}, 2026. （原文核心引用，未随本 PDF 提供。）
+\item P. Ribenboim, \textit{My Numbers, My Friends. Popular Lectures on Number Theory}, Springer, New York, 2000.
+\item M. Rosenlicht, On Liouville's theory of elementary functions, Pacific J. Math. 65 (1976), 485--492.
+\item D. Roy, Points whose coordinates are logarithms of algebraic numbers on algebraic varieties, Acta Math. 175 (1995), 49--73.
+\item M. Waldschmidt, Open Diophantine problems, Mosc. Math. J. 4 (2004), 245--305. arXiv:math/0312440v2.
+\item A. J. Wilkie, Model completeness results for expansions of the ordered field of real numbers by restricted Pfaffian functions and the exponential function, J. Amer. Math. Soc. 9 (1996), 1051--1094.
+\end{enumerate}
+\normalsize\par\justifying
+\clearpage\phantomsection\section*{术语索引}\markboth{术语索引}{术语索引}\addcontentsline{toc}{section}{术语索引}
+阅读高级章节时，可先查阅下表。个别英文术语有多种中文译法，本书选取较便于理解的写法，并保留英文原词，便于与原论文核对。
+\begin{center}\small\renewcommand{\arraystretch}{1.42}
+\begin{tabular}{@{}p{.37\linewidth}p{.55\linewidth}@{}}\toprule
+\textbf{术语} & \textbf{本文中的含义}\\\midrule
+transcendence degree（超越次数） & 一个域扩张中可选取的最大代数独立元素数。\\
+derivation（导子） & 满足可加性与乘积法则的映射；不必对指数函数满足链式法则。\\
+locus（代数轨迹） & 由指定点的全部基域系数多项式关系所确定的代数簇。\\
+generic point（泛点） & 相对于定义域而言，不满足该簇之外的额外代数关系的点。\\
+germ（芽） & 只记录一个点充分小邻域中的局部行为。\\
+submersion（浸没映射） & 微分满射的光滑映射；可局部选取截面。\\
+monodromy group（单值群） & 由路径延拓或相应的算术作用所产生的群。\\
+Kummer theory（Kummer 理论） & 通过各次方根和单位根描述域扩张及伽罗瓦作用。\\
+jet（泰勒截断、喷射） & 按指定阶截断的泰勒展开所保留的信息。\\
+filtration（滤过） & 按包含关系排列的一族子空间。\\
+subpower（次多项式增长） & 上界为 $k^{o(1)}$，即比任意固定正幂 $k^\varepsilon$ 增长得慢。\\
+sheet（解析分支） & 在多圆盘上由解析截面给出的局部图像。\\
+packet（嵌入组） & 将同一代数点映到某个指定提升的域嵌入所组成的集合。\\
+constructible（可构造） & 有限个局部闭集的并。\\\bottomrule
+\end{tabular}\end{center}
+\clearpage\phantomsection\section*{附录\quad 进一步研读与证明核查}\markboth{进一步学习与证明核查}{进一步学习与证明核查}\addcontentsline{toc}{section}{附录　进一步研读与证明核查}
+\textbf{建议学习顺序。} 先复习线性代数、数学分析与复变函数中的对数和留数，再学习抽象代数中的域扩张、超越基和伽罗瓦理论。在此基础上学习交换代数与代数几何（局部环、除子、维数及可构造性），最后研读 Kähler 微分、étale 同调、混合 Hodge 结构及周期的算术估计。
+
+第一遍不必证明所有高级定理，但必须能清楚陈述每个尚待核查的外部定理的输入与输出。下面为独立审查的优先清单，而不是宣称原文存在错误的列表。
+\begin{enumerate}
+\item 取得 [19] 的完整、对应版本，核查固定直线判据 [19, 推论 7.2] 的全部假设是否满足，尤其是从 2 进轨道张成到复周期非消失的桥梁。这决定命题 3.2。
+\item 检查 [19, 引理 4.1--4.2] 的精细分支间隙与共轭点回归估计，确认是否同时适用于原文的铺展、变化覆盖与所选坐标 $y_1$；注意尺度 $k$ 及次多项式高度的量词。
+\item 检查 [19, 定理 6.1] 的轨道估计能否给出所需的有理数域上的基与饱和格指数界，特别是高次表示及对偶的格结构。
+\item 核对 [19, 定理 5.2、5.5、命题 7.1] 对滤过的相容呈示、横截性、权、共轭嵌入组、同一嵌入及二进制数位块的要求；检验常数 $\eta_0$ 是否真的与 $d,n$ 无关。这是命题 6.1 的核心。
+\item 检查命题 2.1 到定理 1.5 的解析与代数转移，特别是图的 Zariski 闭包、常秩、留数在固定空间中及可构造集回到泛点的步骤。
+\end{enumerate}
+\textbf{研读小结：} 如果接受定理 1.5，则定理 1.1 的推导非常短；如果已证明命题 6.1 及第五章的计数，子群包含的反证也很短。然而这不能替代对这些核心命题的证明审查。原文 [19] 的数学内容是本讲义不能单独补齐的依赖。
+\end{document}
