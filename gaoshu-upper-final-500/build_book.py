@@ -74,7 +74,7 @@ def main():
     inputs = ["main.tex", "cover.tex", "assemble.py", "01-fill.tex", "02-choice.tex",
               "03-judgment.tex", "04-calculation.tex", "05-proof.tex",
               "generated/questions.tex", "generated/answers.tex", "generated/index.tex",
-              "verify_topics.py", "topic-register.tsv", "audit/topic-similarity-86.tsv"]
+              "verify_topics.py", "topic-register.tsv", "audit/topic-similarity-87.tsv"]
     if args.compat:
         inputs.append("compat.tex")
     elif (ROOT / "elegantbook.cls").is_file():
