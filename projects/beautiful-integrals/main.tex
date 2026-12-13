@@ -36,7 +36,7 @@
 \chapter*{前言}
 积分并非仅仅是求面积的工具。有限和、生成函数、算术函数、行列式与曲率，都可以借助积分获得统一的表达。本书重视成立条件、证明方法以及不同数学结构之间的联系。简单变形并不另计为独立成果；定义与基本工具则服务于真正的恒等关系。
 
-\noindent\textbf{阅读说明。} 专题编号是检索标识，而非独立定理的计数。正文中带有“同源阅读”的条目，明确指出母公式、推论或等价坐标式，可点击编号跳转；保留这些应用有助于理解结构之间的联系。其余专题的独立性仍须逐项审查。
+\noindent\textbf{阅读说明。} 专题编号是检索标识，而非独立定理的计数。正文中带有“同源阅读”的条目，明确指出母公式、推论或等价坐标式，可点击编号跳转；保留这些应用有助于理解结构之间的联系。其余专题的独立性仍须逐项审查。 本书“绝对收敛”指绝对值积分有限；“有限部”指减去明确指定的发散主项后存在的有限极限；“锐常数”指在所列假设下不能统一改进的常数，不必存在非退化等号例。
 
 \noindent\textbf{前置知识与阅读顺序。} 初学者宜先掌握换元、分部积分、Beta 与 Gamma 积分，以及绝对收敛和支配收敛，再阅读特殊函数与积分变换；涉及随机变量的专题须区分概率密度、分布相等与逐路径相等，涉及谱展开的专题须区分逐点收敛、均方收敛及绝对一致收敛。建议先读 \hyperref[int:I01]{I01}、\hyperref[int:I34]{I34}、\hyperref[int:I23]{I23}、\hyperref[int:I269]{I269}，再循主题导航阅读相关内容。
 \chapter*{主题导航}
@@ -6373,8 +6373,13 @@ $|v|=(2/\pi)\int_0^\infty(1-\cos(tv))dt/t^2$。
 对每种绝对差分别应用 Tonelli；独立性给
 $\mathbb E\cos(t(X-Y))=\Re(\varphi_X(t)\overline{\varphi_Y(t)})$，
 以及 $\mathbb E\cos(t(X-X'))=|\varphi_X(t)|^2$ 等。因为三种绝对差均有有限期望，三种积分可作线性组合。代入 I516 后分子正好为 $|\varphi_X-\varphi_Y|^2$，故得所列式。近零处由有限一阶绝对矩得 $\varphi_X-\varphi_Y=O(t)$；无穷端有界，因而积分收敛。本条与 I516 为同一概率量的互补表示，不重复计作独立母式。
+对任意具有边缘分布 $F,G$ 的耦合 $(U,V)$，记 $B=\mathbb E|U-V|$。令 $D_{h,T}$ 为上式仅在 $[h,T]$（$0<h<T$）上的积分，则
+\[
+ 0\le D-D_{h,T}\le\frac2\pi\left(B^2h+\frac4T\right).
+\]
+这是因为 $|\varphi_X(t)-\varphi_Y(t)|\le \min(2,Bt)$，低频端用 $Bt$，高频端用2。若两分布均有有限二阶矩且均值相等，设 $Q=\mathbb EX^2+\mathbb EY^2$。由 $|e^{iu}-1-iu|\le u^2/2$，低频差不超过 $Qt^2/2$，于是可将 $B^2h$ 替换为 $Q^2h^3/12$。这给出有限频带积分的可计算误差证书。
 \end{proof}
-\Source{新增：I56、I516；特征函数乘积与 Tonelli 定理}
+\Source{新增：I56、I516；特征函数乘积与 Tonelli 定理；\textbf{关联阅读：}\hyperref[int:I516]{I516}（互补表示与频域截断证书）}
 \chapter{Pfaffian 积分与反对称矩阵}
 对 $2m$ 阶反对称矩阵 $M$，本章采用归一化
 \[
@@ -14619,35 +14624,30 @@ $\Re s<\alpha$。且
  \sim \alpha K\log(1/\epsilon).
 \]
 \begin{proof}
-令 $M=2C$，由 I885 知 $F(0)=0$，且 $R\le M$。
-对 $s>0$ 用 I883 的层蛋糕式
-$\mathbb ER^{-s}=M^{-s}+s\int_0^M u^{-s-1}F(u)\,du$，
-以 $F(u)\sim Ku^\alpha$ 判定收敛，非正实阶由有界性控制。
-复参数取绝对值即化为实部，得到绝对收敛域。
-对任意 $0<\eta<K$，选 $0<b<M$ 使
-$(K-\eta)u^\alpha\le F(u)\le(K+\eta)u^\alpha$ 于 $0<u<b$。
-将积分分为 $(0,b)$ 和 $(b,M)$。
-后者在 $s\uparrow\alpha$ 时一致有界；
-前者乘 $\alpha-s$ 后由
-$(K\pm\eta)b^{\alpha-s}$ 夹住，再令 $\eta\downarrow0$。
-注意这只是实轴方向的极点型发散系数，
-没有证明复域的亚纯延拓。
-对截断矩，同样由 Tonelli 得精确式
+令 $M=2C$，$F(u)=\mathbb P(R\le u)$。由 I885 知 $F(0)=0$、$R\le M$，并有 $F(u)=Ku^\alpha+O(u^{\alpha+1/2})$。层蛋糕公式给出
 \[
- M^{-\alpha}+\alpha\int_\epsilon^M
- u^{-\alpha-1}F(u)\,du-\epsilon^{-\alpha}F(\epsilon).
+ H(s):=\mathbb ER^{-s}=M^{-s}+s\int_0^M u^{-s-1}F(u)\,du.
 \]
-最后一项有界，积分用同一夹逼除以 $\log(1/\epsilon)$
-取极限即得。仅由小球等价式不能推出截断误差为 $O(1)$，
-故本条不作此更强断言。
-使用 I885 的加强余项，可将实轴结论推进为复参数延拓：固定 $0<b<M$，在层蛋糕公式的 $(0,b)$ 段减去 $Ku^\alpha$，剩余积分在 $\Re s<\alpha+1/2$ 内全纯，因局部误差为 $O(u^{\alpha+1/2})$。
-首项为 $sKb^{\alpha-s}/(\alpha-s)$，故延拓在该半平面内仅有简单极点 $s=\alpha$，留数 $-\alpha K$。
-同一误差乘 $u^{-\alpha-1}$ 可积，从而距离截断还满足
+对正实阶由 Tonelli 得式并判定收敛；非正实阶由有界性保证，公式也可由逐点积分得到。复阶取绝对值即化为实部，原积分绝对收敛恰为 $\Re s<\alpha$，该域内可用绝对收敛交换积分。
+固定 $0<b<M$，将 $(0,b)$ 上的 $Ku^\alpha$ 分离，得
 \[
- \mathbb E[R^{-\alpha}\mathbf1_{\{R>\epsilon\}}]
- =\alpha K\log(1/\epsilon)+C_0+O(\sqrt\epsilon).
+\begin{aligned}
+ H(s)&=\frac{sKb^{\alpha-s}}{\alpha-s}+A(s),\\
+ A(s)&=M^{-s}+s\int_0^b u^{-s-1}(F(u)-Ku^\alpha)\,du\\
+ &\quad+s\int_b^M u^{-s-1}F(u)\,du.
+\end{aligned}
 \]
-这里常数 $C_0=M^{-\alpha}+\alpha K\log b-K+\alpha\int_0^b u^{-\alpha-1}(F(u)-Ku^\alpha)du+\alpha\int_b^M u^{-\alpha-1}F(u)du$，与 $b$ 的选择无关。其存在依赖加强余项，而不仅依赖此前的等价式。
+余项界使 $A$ 在 $\Re s<\alpha+1/2$ 内全纯（紧子集上积分及参数导数均受可积函数控制）。故 $H$ 在该半平面亚纯，唯一极点为 $\alpha$，留数 $-\alpha K$，实轴发散系数即 $\alpha K$。特别地，有限部为
+\[
+ C_0:=\lim_{s\uparrow\alpha}\left(H(s)-\frac{\alpha K}{\alpha-s}\right)
+ =A(\alpha)+\alpha K\log b-K.
+\]
+对 $0<\epsilon<b$，截断矩由 Tonelli 等于
+\[
+ M^{-\alpha}+\alpha\int_\epsilon^M u^{-\alpha-1}F(u)\,du
+ -\epsilon^{-\alpha}F(\epsilon).
+\]
+代入同一小球余项可得 $\alpha K\log(1/\epsilon)+C_0+O(\sqrt\epsilon)$：被删去的余项积分和边界余项均为 $O(\sqrt\epsilon)$。因此距离截断的有限部恰等于参数极点的有限部，且与辅助分点 $b$ 无关。仅有小球等价式时不能保证有限部存在。
 \end{proof}
 \Source{新增：I875、I883、I885；层蛋糕积分与临界夹逼}
 \chapter{非极端共线闭合的鞍点积分与四步对数奇性}
