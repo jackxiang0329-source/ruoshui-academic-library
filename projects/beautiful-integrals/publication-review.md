@@ -61,3 +61,10 @@
 - 实际执行 audit-publication-round06.js，2147项BigInt精确有理数断言通过：{"I144 Bernoulli difference":91,"I144 finite shifted mean":546,"I147 Bernoulli convolution":300,"I157 finite geometric identity":660,"I166 partial fraction":400,"I159 shuffle coefficient":150}。I144只验有限均值与差分公式，p进速率由正文证明；I159只验交错组合系数，I157与I166只验有限代数核，不替代无限级数收敛证明。
 - 核对 NIST DLMF 4.22.1、4.22.3、25.12.6、25.12.9、25.12.11；I178 直接核对 Kwan (2026) 期刊PDF第2278页 Lemma 3.1 (3.1)，DOI 10.1017/S1474748026101844，未直接核读其引用的 Bailey 证明。
 - 第5轮 CI 49099232167 已失败；本轮未定位全书编译根因，未宣称PDF、版面、文献全面或独立性终审完成。
+
+## 第七轮实际终审记录
+
+- 审阅 I181—I220 共40条，38条解析复核、2条文献定理核验；累计解析复核219条，文献依赖定理12条。修订16条。I198 原第二类 Beta 归一化直接换元作背景，新增矩阵均值、逆矩与发散条件；I201 直接形状参数平移列合并候选。I191 增加显式热迹误差，I217 补非零函数不取等号。保持1000编号，独立性终审未完成。
+- 实际执行 audit-publication-round07.js：617项BigInt精确断言通过，{"I198 scalar direct moment":121,"I198 scalar inverse moment":121,"I194 Cholesky Jacobian":20,"I219 Fredholm principal minors":320,"I208 Gaussian pairings":35}。I198 数值测试仅为标量整数形状特例，一般矩阵与发散条件由解析证明；I194 验有限维整数 Jacobian，I219 验离散主子式，I208 验一维配对计数，不是一般性证明的替代。
+- 实际核对 NIST DLMF https://dlmf.nist.gov/10.9.E8 与 https://dlmf.nist.gov/10.22.E56；文献求值仍单独登记。
+- 第6轮 CI 49099690146 已失败。未定位全书编译根因，未更改模板，不宣称 PDF、版面或全书文献验收完成。
