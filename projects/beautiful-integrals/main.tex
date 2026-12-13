@@ -17919,4 +17919,145 @@ $W_1^2\le B\int_a^b w(t)dt$，
 这是同一权函数下的 Cauchy--Schwarz 比较。
 \end{proof}
 \Source{新增：I516、I983；加权 Dirichlet 能量对偶及一维分布函数积分，本文推导}
+\chapter{风险度量、统计推断与概率积分}
+本章将 I989--I992 的分布函数积分方法用于点预测及概率预测。
+除特别说明外，随机变量均支撑于有限区间 $[a,b]$，
+分布函数记为 $F$。这一假设避免无穷矩与尾部交换问题。
+
+\IntEntry{I993}{分位数回归损失的精确积分缺口}
+取 $0<\alpha<1$，记 $u_+=\max(u,0)$，令
+\[
+ L_\alpha(t)=\mathbb E[\alpha(X-t)_+
+ +(1-\alpha)(t-X)_+].
+\]
+则对任意 $s,t\in[a,b]$ 有有向积分恒等式
+\[
+ L_\alpha(t)-L_\alpha(s)=\int_s^t(F(u)-\alpha)du.
+\]
+全体最小点恰为满足 $F(t-)\le\alpha\le F(t)$ 的点，
+其中 $F(t-)=\mathbb P(X<t)$。
+\begin{proof}
+对固定 $X=x$，损失关于 $t$ 是连续分段仿射函数，
+在 $t\ne x$ 处导数为 $\mathbf1_{\{x<t\}}-\alpha$。
+由绝对连续性及 Fubini 可交换积分与期望；
+把严格指标改为非严格指标不改变积分，
+因为对每个 $x$ 仅在单点有差异。
+于是得缺口恒等式。
+损失凸，左右导数分别为 $F(t-)-\alpha$ 和 $F(t)-\alpha$，
+由凸函数最优判据得到所述条件，包括端点。
+区间外损失分别严格递减、严格递增，故无额外最小点。
+若 $q$ 满足条件，单调性保证有向积分
+$\int_q^t(F(u)-\alpha)du\ge0$。
+在分布函数存在平台时最优点可能不唯一，
+不能无条件使用 $F(q)=\alpha$ 代替左右极限条件。
+\end{proof}
+\Source{新增：I81、I991；分位数损失及分布函数积分，本文推导}
+
+\IntEntry{I994}{期望短缺风险度量的积分变分与对偶}
+沿用 I993，令 $Q(v)=\inf\{x\in[a,b]:F(x)\ge v\}$，
+$0<v<1$。则
+\[
+ \frac1{1-\alpha}\int_\alpha^1 Q(v)dv
+ =\min_{t\in\mathbb R}
+ \left[t+\frac{\mathbb E(X-t)_+}{1-\alpha}\right]
+ =\sup_{\substack{0\le R\le(1-\alpha)^{-1}\\ \mathbb ER=1}}
+ \mathbb E(RX).
+\]
+上确界可由仅依赖 $X$ 的随机权重取得。
+\begin{proof}
+记 $c=(1-\alpha)^{-1}$，取 I993 的一个最优分位点 $q$。
+因 $t+c\mathbb E(X-t)_+=cL_\alpha(t)+\mathbb EX$
+（利用 $(t-X)_+-(X-t)_+=t-X$），
+其最小点正是上述分位点。
+分位数函数把均匀测度推送为 $X$ 的分布；
+当 $v<\alpha$ 时 $Q(v)\le q$，
+当 $v>\alpha$ 时 $Q(v)\ge q$。
+于是 $\mathbb E(X-q)_+=\int_\alpha^1(Q(v)-q)dv$，
+得到第一个等号。
+对可行 $R$，任意 $t$ 有
+$\mathbb E(RX)=t+\mathbb E[R(X-t)]\le t+c\mathbb E(X-t)_+$。
+令 $R=c$ 于 $X>q$、$R=0$ 于 $X<q$。
+若 $p=\mathbb P(X=q)>0$，在 $X=q$ 处设
+$R=[1-c\mathbb P(X>q)]/p$。
+分位点条件保证该值属于 $[0,c]$。
+若 $p=0$，条件推出 $\mathbb P(X>q)=1-\alpha$，
+无需补偿。所得 $R$ 满足 $\mathbb ER=1$，
+并在 $t=q$ 处达到对偶上界。
+一般而言直接以条件期望 $\mathbb E[X\mid X\ge q]$
+代替上述尾部分位数积分并不正确，特别是分位点存在原子时。
+\end{proof}
+\Source{新增：I515、I991、I993；期望短缺与阈值优化，本文推导}
+
+\IntEntry{I995}{Expectile 非对称平方损失的锐二次界}
+取 $0<\tau<1$，令
+\[
+ L(t)=\mathbb E[\tau(X-t)_+^2+(1-\tau)(t-X)_+^2],
+ \quad H(t)=\tau\mathbb E(X-t)_+-(1-\tau)\mathbb E(t-X)_+ .
+\]
+存在唯一 $e\in[a,b]$ 满足 $H(e)=0$，
+且 $e$ 为 $L$ 的唯一全局最小点。
+写 $m=\min(\tau,1-\tau)$、$M=\max(\tau,1-\tau)$，
+则
+\[
+ L(t)-L(e)=-2\int_e^t H(u)du,\qquad
+ m(t-e)^2\le L(t)-L(e)\le M(t-e)^2 .
+\]
+\begin{proof}
+有界支撑保证在任何紧参数区间可对期望求导，
+得到 $L'(t)=-2H(t)$。
+对 $s<t$，由正部函数的分段线性性质逐点积分后有
+\[
+ H(s)-H(t)=\int_s^t
+ [\tau(1-F(u))+(1-\tau)F(u)]du.
+\]
+导数在原子处的取值不影响 Lebesgue 积分。
+括号介于 $m$ 与 $M$ 之间，
+故 $H$ 连续严格递减，且 $H(a)\ge0\ge H(b)$。
+唯一零点存在；导数符号给出唯一最小点。
+对 $t\ge e$，有 $m(u-e)\le-H(u)\le M(u-e)$
+于 $e\le u\le t$；积分给出二次界。
+对 $t<e$ 同理由 $m(e-u)\le H(u)\le M(e-u)$
+并反转积分方向。
+两个常数均不能普遍改善：取 $X$ 为固定常数 $e$，
+两侧缺口分别恰为 $\tau(t-e)^2$ 或 $(1-\tau)(t-e)^2$。
+当 $\tau=1/2$ 时，$e=\mathbb EX$ 且二次界化为等式。
+\end{proof}
+\Source{新增：I81、I991、I993；非对称平方损失及强凸性，本文推导}
+
+\IntEntry{I996}{CRPS 概率预测评分与能量距离恒等式}
+对预测分布函数 $F$ 和观测值 $y\in[a,b]$，
+定义连续排序概率评分
+\[
+ S(F,y)=\int_a^b(F(t)-\mathbf1_{\{y\le t\}})^2dt .
+\]
+若 $X,X'$ 独立同分布且分布函数为 $F$，则
+\[
+ S(F,y)=\mathbb E|X-y|-\tfrac12\mathbb E|X-X'|.
+\]
+若真实观测 $Y$ 的分布函数为 $G$，则
+\[
+ \mathbb E S(F,Y)-\mathbb E S(G,Y)
+ =\int_a^b(F(t)-G(t))^2dt.
+\]
+\begin{proof}
+利用单阈值指标的差，
+$|x-y|=\int_a^b|\mathbf1_{\{x\le t\}}-\mathbf1_{\{y\le t\}}|dt$。
+对 $X$ 取期望得到 被积函数
+$F(t)+I-2F(t)I$，其中 $I=\mathbf1_{\{y\le t\}}$。
+对独立的 $X,X'$，相应 被积函数 为 $2F(t)(1-F(t))$。
+两者相减即为 $(F(t)-I)^2$，证明第一式。
+再对 $Y$ 取期望，并用
+$\mathbb E\mathbf1_{\{Y\le t\}}=G(t)$，有
+$\mathbb E(F(t)-\mathbf1_{\{Y\le t\}})^2
+=(F(t)-G(t))^2+G(t)(1-G(t))$。
+积分并减去真实分布的评分，得第二式。
+若缺口为零，$F=G$ 几乎处处，
+由分布函数右连续性及右端点质量为一推出两分布相同；
+故该评分严格适当，即真实分布唯一最小化期望评分。
+按 I516 的能量距离平方约定，此缺口恰为其一半，
+同时等于 I992 取 $w=1$ 时的能量对偶范数平方。
+因此本条属于已有积分恒等式在概率预测中的应用，
+是否计作独立专题须终审，不声称新发现。
+\end{proof}
+\Source{新增：I516、I989、I992；CRPS 与严格适当评分，本文推导}
 \end{document}
