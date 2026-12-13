@@ -12856,4 +12856,157 @@ $\log\mathbb E e^{-s\tau}
 而是在另一个概率空间构造独立的 $Z,\tau$。
 \end{proof}
 \Source{新增：I576、I858、I860、I863；退出时间 Laplace 变换与方差混合}
+\chapter{随机断棒的有序单纯形积分与联合极值}
+设 $n\ge2$，$X=(X_1,\ldots,X_n)$ 在
+$\Delta_{n-1}=\{x_i\ge0,\ \sum_i x_i=1\}$ 上均匀分布，
+即以前 $n-1$ 个坐标的 Lebesgue 测度计，概率密度为 $(n-1)!$。
+这也是 $n-1$ 个独立均匀断点产生的 $n$ 段长度的联合分布。
+记 $Y_1\le\cdots\le Y_n$ 为其有序坐标，$Y_0=0$。
+本章关注联合结构；最大及最小间距的边缘公式见 I556--I558。
+
+\IntEntry{I865}{有序单纯形的加权间距变换}
+定义
+\[
+ T_i=(n-i+1)(Y_i-Y_{i-1}),\quad 1\le i\le n.
+\]
+则 $T=(T_1,\ldots,T_n)$ 仍在 $\Delta_{n-1}$ 上均匀分布，且
+\[
+ Y_j=\sum_{i=1}^j\frac{T_i}{n-i+1}.
+\]
+特别地，对 $b_i>-1$，
+\[
+ \mathbb E\prod_{i=1}^n T_i^{b_i}
+ =\frac{\Gamma(n)\prod_i\Gamma(1+b_i)}
+ {\Gamma(n+\sum_i b_i)}.
+\]
+该参数范围为绝对收敛的充要条件。
+\begin{proof}
+坐标相等的集合为零测集，原单纯形被 $n!$ 个排列室等分。
+因置换不变，有序向量 $Y$ 在递增排列室上均匀分布。
+由望远镜求和，
+$\sum_i(n-i+1)(Y_i-Y_{i-1})=\sum_iY_i=1$，
+故 $T$ 落在标准单纯形内。
+反变换即所列求和式，它将每个 $T_i\ge0$ 且总和为一的向量
+映为递增、非负、总和为一的 $Y$，因而两域双射。
+这是两个仿射超平面之间的非退化线性变换的限制，
+Jacobian 为非零常数；归一化后所得密度必为均匀密度。
+最后应用 Dirichlet 积分 I87。各参数大于 $-1$ 保证收敛；
+若某个 $b_i\le-1$，可在该坐标趋零而其余坐标远离零的
+边界局部区域作积分比较（$n=2$ 时另一坐标趋一），得到发散。
+这一变换与 I561 的指数样本间距变换有关，
+但归一化后的 $T_i$ 并不相互独立。
+\end{proof}
+\Source{新增：I87、I556--I558、I561；排列室与线性间距变换}
+
+\IntEntry{I866}{任意有序坐标的混合矩与协方差}
+记
+$S_j=\sum_{i=1}^j(n-i+1)^{-1}$、
+$U_j=\sum_{i=1}^j(n-i+1)^{-2}$。则
+\[
+ \mathbb E Y_j=\frac{S_j}{n},\qquad
+ \mathbb E(Y_jY_k)=\frac{S_jS_k+U_{\min(j,k)}}{n(n+1)},
+\]
+\[
+ \operatorname{Cov}(Y_j,Y_k)
+ =\frac{nU_{\min(j,k)}-S_jS_k}{n^2(n+1)}.
+\]
+更一般地，对非负整数 $m_1,\ldots,m_n$，
+令 $M=\sum_jm_j$，则
+\[
+ \mathbb E\prod_jY_j^{m_j}
+ =\frac{\Gamma(n)}{\Gamma(n+M)}
+ \sum_{\substack{k_{ji}\ge0,\ 1\le i\le j\le n\\
+                 \sum_{i\le j}k_{ji}=m_j}}
+ \left(\prod_j\frac{m_j!}{\prod_{i\le j}k_{ji}!}\right)
+ \prod_{i=1}^n
+ \frac{(\sum_{j\ge i}k_{ji})!}
+ {(n-i+1)^{\sum_{j\ge i}k_{ji}}}.
+\]
+\begin{proof}
+I865 给出 $\mathbb ET_i=1/n$、
+$\mathbb E(T_iT_\ell)=(1+\mathbf1_{i=\ell})/[n(n+1)]$。
+代入有序坐标的线性表示后求和，
+对角项的贡献恰为 $U_{\min(j,k)}$。
+再扣除两个均值的乘积即得协方差。
+对任意整数混合矩，将各线性和用多项式定理展开，
+记第 $j$ 个因子中 $T_i$ 的指数为 $k_{ji}$。
+其在全部因子中的总指数是 $\sum_{j\ge i}k_{ji}$。
+对每个有限项使用 I865 的 Gamma 商，即得所列式。
+特别地，记 $H_n=\sum_{i=1}^n1/i$，
+由 $S_1=1/n$、$U_1=1/n^2$、$S_n=H_n$ 得
+\[
+ \operatorname{Cov}(Y_1,Y_n)=\frac{1-H_n}{n^3(n+1)}<0.
+\]
+这里得到的是极值之间的联合矩，而非 I557、I558 的单个极值矩。
+\end{proof}
+\Source{新增：I87、I865；Dirichlet 混合矩与多项式展开}
+
+\IntEntry{I867}{最大与最小间距的联合容斥积分}
+对 $0\le u\le v$，有
+\[
+ \mathbb P(Y_1\ge u,\ Y_n\le v)=
+ \sum_{j=0}^n(-1)^j\binom nj
+ [1-nu-j(v-u)]_+^{n-1},
+\]
+其中 $x_+=\max(x,0)$。
+此外，当 $0\le u<1/n$ 时，
+\[
+ \mathbb P(Y_n\le v\mid Y_1\ge u)
+ =\mathbb P\left(Y_n\le\frac{v-u}{1-nu}\right).
+\]
+\begin{proof}
+事件要求所有 $X_i\ge u$，并禁止任何 $X_i>v$。
+在所有坐标均不小于 $u$ 的域中应用有限容斥：
+若指定的 $j$ 个坐标超过 $v$，将这些坐标分别平移 $v$，
+其余坐标平移 $u$。剩余非负坐标的总量为
+$A_j=1-nu-j(v-u)$。当 $A_j>0$ 时，
+该域与原单纯形相差线性缩放 $A_j$，
+体积比为 $A_j^{n-1}$；当 $A_j\le0$ 时体积为零
+（等于零时至多为一个点）。边界等号不影响概率。
+按子集大小合并容斥和即得。
+条件事件 $Y_1\ge u$ 的概率为 $(1-nu)^{n-1}$。
+在该域内作变换 $X_i=u+(1-nu)Z_i$，
+得到均匀的标准单纯形向量 $Z$；
+最大坐标变为 $u+(1-nu)\max_i Z_i$，故得条件分布式。
+$u=0$ 时恢复 I556；$v\ge1$ 时恢复 I558 的最小间距分布。
+本式的有效区间包括空事件，无须额外分段。
+\end{proof}
+\Source{新增：I556、I558、I865；双侧单纯形截断与容斥体积}
+
+\IntEntry{I868}{最大最小间距比的 Beta 积分闭式}
+令 $R=Y_n/Y_1$（几乎处处有定义）。对 $r>1$，
+\[
+ \mathbb P(R\le r)
+ = n\int_0^\infty e^{-nt}(1-e^{-(r-1)t})^{n-1}dt
+ =\prod_{j=1}^{n-1}\frac{j(r-1)}{n+j(r-1)}.
+\]
+当 $r\to\infty$ 时，
+\[
+ \mathbb P(R>r)\sim\frac{nH_{n-1}}r.
+\]
+因此对 $p>0$，$\mathbb ER^p<\infty$ 当且仅当 $p<1$；
+特别地，极值比虽然几乎处处有限，其均值却为无穷。
+\begin{proof}
+取 $n$ 个独立单位指数变量 $E_i$，
+由总量与比例的 Gamma 换元知
+$(E_i/\sum_j E_j)_i$ 在单纯形上均匀分布（I87、I211）。
+公共分母抵消，故 $R$ 与 $\max_i E_i/\min_i E_i$ 同分布。
+以唯一最小指数变量的下标分层，令其值为 $t$。
+其余 $n-1$ 个指数变量必须落在 $[t,rt]$ 内。
+由独立密度直接积分并乘以 $n$，
+得到 $n\int_0^\infty e^{-t}(e^{-t}-e^{-rt})^{n-1}dt$，
+即所列积分。
+令 $w=e^{-(r-1)t}$，积分为
+$\frac n{r-1}\mathrm B(\frac n{r-1},n)$。
+因 $n$ 为整数，用 Gamma 递推展开即得有限乘积。
+写每个乘积因子为 $(1+n/[j(r-1)])^{-1}$，
+对固定 $n$ 在 $r=\infty$ 展开，
+得到 $1-nH_{n-1}/(r-1)+O_n(r^{-2})$，
+从而得尾等价式。
+最后由 Tonelli 定理，
+$\mathbb ER^p=p\int_0^\infty r^{p-1}\mathbb P(R>r)dr$，
+允许无穷；无穷端收敛恰等价于 $p<1$。
+当 $r\le1$ 时分布函数为零（$n\ge2$），与右极限相容。
+\end{proof}
+\Source{新增：I87、I211、I561、I865、I867；指数比例、Beta 积分与尾矩判别}
 \end{document}
