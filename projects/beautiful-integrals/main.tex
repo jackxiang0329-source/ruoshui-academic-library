@@ -16170,4 +16170,165 @@ $-2\mathbb E\arctan(\xi/T_m)\ne0$，
 不能仅由共振项个数断言消去。
 \end{proof}
 \Source{新增：I933、I940、I946、I947；多频率线性叠加与共振对数消去}
+\chapter{多尺度共振、对数矩层级与外推最优性}
+沿用 I945--I948 的 $T_m=\sum_{j=1}^mU_j$、
+$L_m(\xi)=\mathbb E\log(T_m-i\xi)$ 及 $A_m(\varepsilon,\lambda)$。
+所有复对数取主值，$m\ge1$ 为固定整数。
+
+\IntEntry{I949}{均匀和的复对数矩有限差分闭式}
+记 $H_m=\sum_{j=1}^m1/j$，则对实数 $\xi$，
+\[
+ L_m(\xi)=\frac1{m!}\sum_{j=0}^m(-1)^{m-j}\binom mj
+ (j-i\xi)^m\bigl(\log(j-i\xi)-H_m\bigr).
+\]
+在 $j=\xi=0$ 时该项按连续性取零。
+\begin{proof}
+令 $G_m(z)=z^m(\log z-H_m)/m!$。
+由 $H_m-H_{m-1}=1/m$ 直接求导，
+$G_m'=G_{m-1}$，其中 $G_0(z)=\log z$。
+对 $\xi\ne0$，在 $[0,1]^m$ 上逐次应用微积分基本定理，
+\[
+ \int_{[0,1]^m}G_m^{(m)}(u_1+\cdots+u_m-i\xi)\,d\mathbf u
+ =\Delta^mG_m(-i\xi),
+\]
+这里 $\Delta G(z)=G(z+1)-G(z)$。
+展开差分即得公式。I947 已证 $L_m$ 连续，
+且 $z^m\log z\to0$ 于闭右半平面零点，
+故公式延拓至 $\xi=0$。
+有限差分给出闭式，但并不保证大阶数浮点计算稳定。
+\end{proof}
+\Source{新增：I944、I945、I947；重复积分与对数原函数}
+
+\IntEntry{I950}{远共振尺度的全阶对数矩展开与小尺度模量}
+对整数 $N\ge0$、实数 $\xi\ne0$，有
+\[
+ L_m(\xi)=\log(-i\xi)+
+ \sum_{k=1}^N\frac{(-1)^{k+1}\mathbb E T_m^k}{k(-i\xi)^k}
+ +\rho_N,\quad
+ |\rho_N|\le\frac{\mathbb E T_m^{N+1}}{(N+1)|\xi|^{N+1}}.
+\]
+对 $0<x=|\xi|\le1$，还有
+\[
+ |L_m(\xi)-L_m(0)|
+ \le x(1+\log3+\log(1/x)).
+\]
+当 $m\ge2$ 时，
+$|L_m(\xi)-L_m(0)|\le |\xi|\mathbb E(1/T_m)
+\le2|\xi|\log2$。
+\begin{proof}
+沿 $t\in[0,T_m]$ 积分 $1/(t-i\xi)$，
+用有限几何展开至 $N$ 项，余项绝对值
+不超过 $t^N/|\xi|^{N+1}$，因 $|t-i\xi|\ge|\xi|$。
+积分再取期望即得第一式，毋须 $|\xi|>m$。
+沿虚方向从 $0$ 到 $\xi$ 积分对数导数，
+绝对值由 $\operatorname{arsinh}(x/T_m)$ 控制。
+由于 $T_m\ge U_1$，期望不超过
+$\int_0^1\operatorname{arsinh}(x/u)du$。
+在 $u<x$ 用 $\operatorname{arsinh}(x/u)\le\log(3x/u)$，
+在 $u\ge x$ 用 $\operatorname{arsinh}(x/u)\le x/u$，
+得到所列模量。若 $m\ge2$，
+$T_m\ge U_1+U_2$，且
+$\int_0^1\int_0^1du\,dv/(u+v)=2\log2$，
+直接使用 $\operatorname{arsinh}y\le y$ 即得线性界。
+\end{proof}
+\Source{新增：I945、I947、I949；有限几何余项与均匀和的负阶矩}
+
+\IntEntry{I951}{幂次多尺度共振的加权对数消去充要条件}
+设 $\lambda=a\varepsilon^\alpha$，$a\ne0$ 为固定实数、
+$\alpha>0$。则
+\[
+ A_m(\varepsilon,\lambda)=
+ \min(\alpha,1)\log(1/\varepsilon)+B_m(a,\alpha)+o(1),
+\]
+其中
+\[
+ B_m(a,\alpha)=
+ \begin{cases}
+ -\gamma_{\rm E}-\log(-ia),&0<\alpha<1,\\
+ -\gamma_{\rm E}-L_m(a),&\alpha=1,\\
+ \kappa_m,&\alpha>1 .
+ \end{cases}
+\]
+对 $0<\alpha<1$，余项绝对值不超过
+$m\varepsilon/(2|\lambda|)+|\lambda|+m\varepsilon/2$。
+对 $\alpha=1$，不超过 $\varepsilon(m/2+|a|)$。
+对 $\alpha>1$，令 $x=|a|\varepsilon^{\alpha-1}\le1$，
+不超过 $x(1+\log3+\log(1/x))+\varepsilon(m/2+x)$。
+若 $\lambda=0$ 恒成立，则对数系数为 $1$、常数为 $\kappa_m$。
+对有限个固定系数 $c_j$ 的此类模式之和，
+记 $\theta_j=\min(\alpha_j,1)$，恒零频率取 $\theta_j=1$。
+则归一化滤波误差具有有限极限当且仅当
+\[
+ \sum_j c_j\theta_j=0.
+\]
+\begin{proof}
+I947 给出
+$A_m=\log(1/\varepsilon)-L_m(\lambda/\varepsilon)
+-\gamma_{\rm E}+E$，其中
+$|E|\le\varepsilon m/2+|\lambda|$。
+对 $\alpha<1$，使用 I950 的 $N=0$ 估计，
+把 $L_m(\lambda/\varepsilon)$ 替换为
+$\log(-ia)+(\alpha-1)\log\varepsilon$。
+对 $\alpha=1$ 直接代入；对 $\alpha>1$
+用 I950 的小尺度模量及
+$-\gamma_{\rm E}-L_m(0)=\kappa_m$。
+恒零频率由 I944 或 I947 得出。
+上述三类余项均趋零，线性组合得到加权判据：
+若系数和非零，模长以该系数的模乘 $\log(1/\varepsilon)$
+为主项；否则有限常数就是各 $B_m$ 的线性组合。
+依 I940，原外推误差（$F-Q$）为该和乘 $\varepsilon^m$。
+固定的绝对临界矩余项可另加其矩极限（I945）。
+判据不自动适用于随 $\varepsilon$ 变化的系数。
+\end{proof}
+\Source{新增：I942、I947、I948、I950；多尺度匹配与加权消去}
+
+\IntEntry{I952}{同尺度消去后的解析修正与误差阶最优性}
+对任意固定实数 $\xi$ 与整数 $N\ge0$，有
+\[
+ \begin{split}
+ A_m(\varepsilon,\varepsilon\xi)={}&
+ \log(1/\varepsilon)-\gamma_{\rm E}-L_m(\xi)\\
+ &+\sum_{k=1}^N
+ \frac{(-1)^{k+1}\varepsilon^k}{k\,k!}
+ \mathbb E(T_m-i\xi)^k+E_N ,
+ \end{split}
+\]
+且
+$|E_N|\le
+\varepsilon^{N+1}(m+|\xi|)^{N+1}/((N+1)(N+1)!)$。
+若有限系数满足 $\sum_j c_j=0$，则
+\[
+ \sum_j c_j A_m(\varepsilon,\varepsilon\xi_j)
+ =-\sum_j c_jL_m(\xi_j)
+ -i\varepsilon\sum_j c_j\xi_j+O(\varepsilon^2).
+\]
+更一般地，若 $\sum_j c_j\xi_j^\ell=0$
+对 $\ell=0,\ldots,q-1$ 成立，而
+$S_q=\sum_j c_j\xi_j^q\ne0$（$q\ge1$），
+则从上述有限常数减项后的首个非零解析修正为
+\[
+ \frac{(-1)^{q+1}(-i)^q S_q}{q\,q!}\varepsilon^q
+ +O(\varepsilon^{q+1}).
+\]
+因此减去有限常数后，归一化误差的 $q$ 阶一般不可改善。
+\begin{proof}
+由 I947 的混合表示，唯一需展开的是
+$\mathbb E H(\varepsilon(T_m-i\xi))$。
+在 I937 的 $H$ 积分表示中对 $e^{-wv}$
+作 $N$ 阶 Taylor 展开；因 $\Re w\ge0$，
+积分型余项绝对值不超过 $|wv|^{N+1}/(N+1)!$。
+再积分 $dv/v$ 并取期望，得到显式界。
+当 $\sum c_j=0$ 时对数项、Euler 常数和
+一阶修正的共同均值 $m/2$ 均消去。
+一般情形展开 $(T_m-i\xi_j)^k$；
+若 $k<q$，所有项因给定矩条件消失；
+若 $k=q$，仅最高次项 $(-i)^q S_q$ 保留。
+取 $N=q$ 得非零首项与误差阶。
+例如 $c_j=(-1)^{q-j}\binom qj$、$\xi_j=j$
+（$0\le j\le q$），由有限差分可知低阶矩为零、
+$q$ 阶矩为 $q!$，故每个阶数均有达到该阶的模型。
+这证明的是有限常数减项后的修正阶最优性，
+并不声称未减项的原误差自动具有额外阶数。
+\end{proof}
+\Source{新增：I937、I947、I948、I949；整函数余项、矩消去及有限差分锐性}
 \end{document}
