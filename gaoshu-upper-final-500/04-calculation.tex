@@ -97,7 +97,7 @@
 \noindent\textbf{JS075}\quad 不用傅里叶变换，证明反常积分 $\int_0^{+\infty}\sin x/x\,\mathrm dx$ 收敛而不绝对收敛，并求其值。\par\medskip
 \noindent\textbf{JS076}\quad 计算 $\displaystyle\int_{-\infty}^{+\infty}\frac{dx}{x^2+2x+5}$。\par\medskip
 \noindent\textbf{JS077}\quad 计算 $\displaystyle\int_0^{4\pi}x\lvert\cos x\rvert\,dx$。\par\medskip
-\noindent\textbf{JS078}\quad 设 $I_n=\int_0^{\pi/2}\sin^n x\,dx$，推导 $I_n=(n-1)I_{n-2}/n$（整数 $n\ge2$），并计算 $I_6$。\par\medskip
+\noindent\textbf{JS078}\quad 设 $I_n=\int_0^{\pi/2}\sin^n x\,\mathrm dx$（整数 $n\ge0$）。推导递推式并计算 $I_6$；证明 $\sqrt n I_n\to\sqrt{\pi/2}$，再求精确极限 \[\lim_{n\to\infty}n^2\left(\sqrt{\frac{2(n+1/2)}{\pi}}I_n-1\right).\]不得直接引用 Stirling 公式。\par\medskip
 \noindent\textbf{JS079}\quad 求 $a>0$，使 $\displaystyle\int_0^a\frac{x}{1+x^2}\,dx=\ln3$。\par\medskip
 \section{定积分的应用}
 \noindent\textbf{JS080}\quad 设 $a>0$，求抛物线 $y=ax-x^2$ 与曲线 $y=x^2/a$ 所围成的有界区域面积，并讨论其是否随 $a$ 严格递增。\par\medskip
@@ -315,8 +315,25 @@ I_m(-1+\varepsilon)=I_1(-1+\varepsilon)\prod_{j=1}^{m-1}(1-\varepsilon/(2j)).
 配方为 $(x+1)^2+4$，原函数为 $\frac12\arctan[(x+1)/2]$。在任一有限点拆分，两端积分分别收敛，其和为 $\frac12(\pi/2+\pi/2)=\pi/2$。\par\medskip
 \noindent\textbf{JS077}\quad 较难综合\quad\textit{周期与对称加权积分}\par
 记原积分为 $I$。作换元 $x=4\pi-t$，利用 $\lvert\cos(4\pi-t)\rvert=\lvert\cos t\rvert$，得 $I=\int_0^{4\pi}(4\pi-t)\lvert\cos t\rvert\,dt$。两式相加得 $2I=4\pi\int_0^{4\pi}\lvert\cos x\rvert\,dx$。又 $\lvert\cos x\rvert$ 以 $\pi$ 为周期，一个周期的积分为 $2$，故 $I=16\pi$。也可按四个周期分段计算。\par\medskip
-\noindent\textbf{JS078}\quad 压轴\quad\textit{递推积分}\par
-对 $\sin^{n-1}x\sin x$ 分部积分，边界项为零，得 $I_n=(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^2x\,dx=(n-1)(I_{n-2}-I_n)$。故递推式成立。由 $I_0=\pi/2$，得到 $I_6=(5/6)(3/4)(1/2)I_0=5\pi/32$。\par\medskip
+\noindent\textbf{JS078}\quad 压轴\quad\textit{Wallis积分的半整数归一化与二阶渐近常数}\par
+\textbf{递推及首项。} 对 $\sin^{n-1}x\sin x$ 分部积分（$n\ge2$），边界项为零，得到 $I_n=(n-1)(I_{n-2}-I_n)$，即 $I_n=(n-1)I_{n-2}/n$。$I_0=\pi/2,I_1=1$，故 $I_6=5\pi/32$。递推还给出 $(n+1)I_nI_{n+1}=nI_{n-1}I_n$（$n\ge1$），由 $I_0I_1=\pi/2$ 得 $I_nI_{n+1}=\pi/[2(n+1)]$。因为 $0<\sin x<1$ 在内部成立，$I_{n+2}<I_{n+1}<I_n$，且 $I_{n+2}/I_n=(n+1)/(n+2)\to1$。夹逼得 $I_{n+1}/I_n\to1$，由乘积恒等式即有 $nI_n^2\to\pi/2$，取正平方根得到首项。\par\textbf{半整数归一化。} 记 $R_n=\sqrt{2(n+1/2)/\pi}\,I_n>0$，已知 $R_n\to1$。由递推式
+\[
+\frac{R_{n+2}}{R_n}=\frac{n+1}{n+2}\sqrt{\frac{n+5/2}{n+1/2}}.
+\]
+置 $t=n+3/2$，则
+\[
+\ln\frac{R_{n+2}}{R_n}
+=\ln\frac{t-1/2}{t+1/2}+\frac12\ln\frac{t+1}{t-1}.
+\]
+由有限阶泰勒公式 $\ln[(1+s)/(1-s)]=2s+2s^3/3+O(s^5)$（在 $|s|\le1/2$ 有一致余项），将 $s=1/(2t),1/t$ 代入，两个一阶项精确消去，得
+\[
+\ln(R_{n+2}/R_n)=\frac{1}{4(n+3/2)^3}+O(n^{-5}).
+\]
+\textbf{沿同奇偶子列求尾和。} 从 $n$ 起每隔2项作有限望远镜求和，再令项数趋于无穷；由于 $R_k\to1$，得到
+\[
+-\ln R_n=\frac14\sum_{j=0}^\infty(n+3/2+2j)^{-3}+O\left(\sum_{j=0}^\infty(n+2j)^{-5}\right).
+\]
+对正递减函数作积分比较，主和介于 $\int_0^\infty(n+3/2+2x)^{-3}\,\mathrm dx$ 与该积分加首项之间，故等于 $1/[4(n+3/2)^2]+O(n^{-3})$。五次尾和为 $O(n^{-4})$。因此 $n^2\ln R_n\to-1/16$，且 $\ln R_n\to0$；用 $(e^u-1)/u\to1$ 得所求极限 $\boxed{-1/16}$。两种奇偶性均由相同估计控制，无需预先假定它们的渐近展开相同。\par\medskip
 \noindent\textbf{JS079}\quad 较难综合\quad\textit{含参数积分}\par
 由 $a>0$，定积分有定义。令 $u=1+x^2$，则 $\mathrm du=2x\,\mathrm dx$，两端分别为 $1$ 与 $1+a^2$。故\[\int_0^a\frac{x}{1+x^2}\,\mathrm dx=\frac12\int_1^{1+a^2}\frac{\mathrm du}{u}=\frac12\ln(1+a^2).\]令其等于 $\ln3$，由对数函数严格递增，得到 $1+a^2=9$，所以 $a=2\sqrt2$（舍去负根）。在 $a>0$ 上积分值严格递增，故满足条件的参数唯一。\par\medskip
 \section{定积分的应用}
