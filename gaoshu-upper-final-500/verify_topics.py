@@ -9,6 +9,13 @@ ROOT = Path(__file__).resolve().parent
 # 第十八至二十二轮新标准编者初评：选择具有非例行构造、严格锐界/反例或多层推理的题目。
 # 旧版“压轴”标签不自动等价于竞赛级；所有未复评项保持待复评。
 COMPETITION = {
+    'ZM030':'利用高斯导数递推、根处交替符号和韦达系数证明全阶实根交错及平方和',
+    'ZM034':'用最大值点端点倍增控制全弦误差，构造非对称折线族证明常数2最佳',
+    'ZM035':'对数导数化为成对平方差、区分根处等号及构造含非实根的逆命题反例',
+    'ZM043':'通过正切的Riccati型导数恒等式与有理微分残差证明全局五阶锐下界',
+    'ZM070':'双均值的点态耦合界、连续等号刚性及精确保持均值的折线逼近，反演得到下界',
+    'PD073':'在不要求可导时对移动积分限求导，建立正核平均方程并传播最大值',
+    'JS064':'符号对偶函数的双零矩消去所有仿射参数，以符号变化与连续性证明唯一最优',
     'XZ008':'将全轴约束转为双向整数轨道，利用两个极限同时为零证明刚性',
     'JS015':'二次迭代的因式分解、三不动点序区间及奇偶子列的全参数分类',
     'JS017':'移动基点与二阶小步长产生有限相位偏移，完整构造差商聚点区间',
@@ -187,7 +194,7 @@ def main():
         score=len(a&b)/max(1,len(a|b))
         if score>=0.55:candidates.append((score,i,j))
     candidates.sort(key=lambda r:(-r[0],r[1],r[2]))
-    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-30.tsv'
+    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-31.tsv'
     if args.check: assert qpath.read_text(encoding='utf-8')==near,'候选清单过期'
     else:qpath.write_text(near,encoding='utf-8')
     print('500/500 个主考点标签互异；规范化题干完全重复 0 组；待语义复核候选',len(candidates),'组')

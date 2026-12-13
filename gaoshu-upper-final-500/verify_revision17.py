@@ -35,8 +35,6 @@ eq('PD028-second',S.diff(f,x,2),2+R(28,9)*x**R(1,3))
 f=20*x**3-30*x*x+12*x-1
 y=x*S.sin(2*x)/4
 eq('PD092-resonance',S.diff(y,x,2)+4*y,S.cos(2*x))
-for m in range(5):eq('ZM030-even'+str(m),S.diff(S.exp(-x*x),x,2*m).subs(x,0),(-1)**m*S.factorial(2*m)/S.factorial(m))
 eq('ZM041-derivative',S.diff(x/(1+x*x)**R(1,3)-S.atan(x),x),(1+x*x/3-(1+x*x)**R(1,3))/(1+x*x)**R(4,3))
-eq('ZM043-derivative',S.diff((1-x*x/3)*S.sin(x)-x*S.cos(x),x),x*(S.sin(x)-x*S.cos(x))/3)
 eq('ZM045-sharp',S.limit((S.sqrt(1+x)-1-x/2+x*x/8)/x**3,x,0,dir='+'),R(1,16))
 print(f'第十七轮新增非计算题关键式：{len(checks)}/{len(checks)} 通过')

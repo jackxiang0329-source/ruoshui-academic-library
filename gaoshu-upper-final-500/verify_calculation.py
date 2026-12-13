@@ -77,9 +77,6 @@ primitive('JS063',3*S.atan(u)/2+(u+2)/(2*(1+u*u)),(x*x+1)/(x*x+2*x+2)**2)
 # 定积分：数值及变限积分求导，分段/换元后的表达式单独验证。
 a14=S.symbols('a14',positive=True)
 H=t*S.log(t)+(a14-1)*t
-eq('JS064-split',H.subs(t,1)-2*H.subs(t,S.exp(-a14)),a14-1+2*S.exp(-a14))
-eq('JS064-critical',S.diff(a14-1+2*S.exp(-a14),a14).subs(a14,S.log(2)),0)
-eq('JS064-minimum',(a14-1+2*S.exp(-a14)).subs(a14,S.log(2)),S.log(2))
 eq('JS069',S.pi*S.integrate(1/(3+2*t*t),(t,0,S.oo)),S.pi**2/(2*S.sqrt(6)))
 F=x*x+x**6/3-x-x**3/3
 eq('JS071-critical',S.solve(x*x-1,x)[0],-1)
@@ -330,6 +327,12 @@ eq('JS090-nonlinear',S.diff(z,x,2)/z-(S.diff(z,x)/z)**2+(S.diff(z,x)/z)**2,1)
 
 from verify_revision30 import check_cases
 for key, value in check_cases().items():
+    if key.startswith('JS'):
+        assert key not in checks, key
+        checks[key]=value
+
+from verify_revision31 import check_cases as check_round31
+for key, value in check_round31().items():
     if key.startswith('JS'):
         assert key not in checks, key
         checks[key]=value

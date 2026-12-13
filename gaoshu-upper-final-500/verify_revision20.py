@@ -40,7 +40,6 @@ eq('XZ051-right',f.subs(x,1),0)
 eq('XZ051-limit',S.limit(f.subs(x,R(1,2)),e,0),R(1,2))
 eq('PD072-total',S.integrate(1-2*x,(x,0,1)),0)
 eq('PD072-partial',S.integrate(1-2*x,(x,0,t)),t*(1-t))
-eq('PD073-weighted-example',S.integrate(x*S.sin(2*S.pi*(x+t)),(x,0,1)),-S.cos(2*S.pi*t)/(2*S.pi))
 eq('PD076-transform',S.diff(S.sqrt(u),u)/(1+S.sqrt(u)),1/(2*S.sqrt(u)*(1+S.sqrt(u))))
 # 证明题中可独立核验的关键恒等式与锐界。
 f=S.Function('f')
