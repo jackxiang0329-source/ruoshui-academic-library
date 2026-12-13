@@ -115,3 +115,11 @@
 - 实际执行 audit-publication-round13.js：4299项 BigInt 精确断言通过：{"I432 Gaunt integral":729,"I436 massless Green determinant":100,"I460 projection variance":3306,"I446 local Euler coefficients":164}。I432 限0至8阶的 Legendre 多项式积分，I436 限无质量 Green 核与有限整数间距，I446 限指定奇素数的有限局部系数，I460 限2至20维的秩计数代数；不替代一般证明，I422、I449 的新增解析估计未独立数值抽检。
 - 文献定点核对 NIST DLMF https://dlmf.nist.gov/34.3.E5、https://dlmf.nist.gov/34.3.E21、https://dlmf.nist.gov/16.12.E2、https://dlmf.nist.gov/27.13.E7、https://dlmf.nist.gov/16.4.E6、https://dlmf.nist.gov/16.4.E7；Burtscher–Heckman 2021 https://link.springer.com/article/10.1007/s12220-021-00707-z 引言及 Corollary 4.2。
 - 第十二轮 CI 查询：[{"id":49101967301,"status":"completed","conclusion":"failure"}]。本轮未改模板，未取得全书 PDF、版面、实质去重及全面文献验收。
+
+## 第十四轮实际终审记录
+
+- 审阅 I461—I500 共40条，39条解析复核、1条文献公式定点核对（I463）。累计解析复核468条、文献定点核对38条、此前条件复核5条，合计511条定向审校；修订14条，保留1000编号。I462/I465/I470/I471 列合并候选。经典定理依赖仍待全面核源。
+- I465 补高阶完全单调性，I467 扩大固定 Y 的精确收敛域，I468/I469 补对数行列式的独立指数和分布与累积量，I478 扩至半正定相关矩阵，I485/I486 补完全单调性及 Stirling 双侧界，I490 补 Gram 因子独立与必要性，I491 扩负参数及临界发散，I495 扩复参数，I498 补精确收敛域，I499 补最大带宽锐上界及充要等号条件。
+- 实际执行 audit-publication-round14.js：1554项 BigInt 精确断言通过：{"I462 pentagonal coefficients":181,"I480 Jacobi orthogonality":1024,"I491 square lattice returns":25,"I482 Bernoulli B1 correlation":324}。I462 验有限 Euler 乘积系数0至180，I480 验0至7阶、整数参数0至3的 Jacobi 正交，I491 验0至24步有限格点返回计数，I482 验无相移 r=s=1、尺度1至18的分片精确积分；不代替一般证明，新增概率分布及无穷积分误差未独立数值抽检。
+- 定点核对 NIST DLMF https://dlmf.nist.gov/17.8.E1、https://dlmf.nist.gov/17.8.E3（五重乘积）；https://dlmf.nist.gov/5.9.E10（Binet 第二积分）。I462/I486 自有推导仍计入解析复核，Jacobi 表18.3.1 为原文已有参照。
+- 第十三轮 CI 查询：[{"id":49102229897,"status":"completed","conclusion":"failure"}]。本轮未改模板，未完成全书 PDF 编译、实质去重、全面文献核验或版面验收。
