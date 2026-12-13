@@ -13904,4 +13904,151 @@ $T^{2s+1-n}$ 双边可比。原判定积分的每个充分大二进区间
 也未把 Sobolev 阈值等同于逐点经典可微阶数。
 \end{proof}
 \Source{新增：I77、I892、I893；NIST DLMF 10.17.3（https://dlmf.nist.gov/10.17.3），Plancherel 与有限频率平均}
+\chapter{Bessel 频率平均与临界 Sobolev 能量的锐渐近}
+沿用 I896，$n\ge5$，各步长 $a_j>0$ 固定，
+$\Phi(r)=\prod_{j=1}^n J_0(a_jr)$，$g$ 为平面终点密度。
+约定 $\widehat g(\xi)=\int_{\mathbb R^2}e^{i\xi\cdot x}g(x)\,d^2x$，
+$\|g\|_{H^s}^2=(2\pi)^{-2}\int_{\mathbb R^2}
+(1+|\xi|^2)^s|\widehat g(\xi)|^2\,d^2\xi$。
+记 $s_*=(n-2)/2$。
+
+\IntEntry{I897}{任意步长 Bessel 平方乘积的精确频率平均}
+令
+\[
+ Q(r)=\prod_{j=1}^n\cos(a_jr-\pi/4)
+      =\sum_\lambda b_\lambda e^{i\lambda r},
+ \quad
+ b_\lambda=2^{-n}\sum_{\substack{\sigma_j=\pm1\\
+ \sum_j\sigma_ja_j=\lambda}}e^{-i\pi\sum_j\sigma_j/4}.
+\]
+求和按相同实频率合并。定义
+\[
+ M=\sum_\lambda|b_\lambda|^2,\qquad
+ A=\frac{(2/\pi)^n M}{\prod_j a_j}.
+\]
+则 $M>0$，且
+$\int_1^T r^n|\Phi(r)|^2\,dr=AT+O(\log T)$。
+若不存在非零 $\eta\in\{-1,0,1\}^n$ 使 $\sum_j\eta_ja_j=0$，
+则 $M=2^{-n}$；若各步等长，则
+$M=4^{-n}\binom{2n}{n}$。
+\begin{proof}
+展开余弦得到有限频率表示；$Q$ 不恒为零，
+故至少一个合并系数非零。写 $|Q|^2=M+P(r)$，
+其中 $P$ 为无零频率的有限三角多项式，原函数有界。
+由 DLMF 10.17.3（固定阶正实轴渐近）知
+$r^n|\Phi(r)|^2=(2/\pi)^n|Q(r)|^2/\prod_j a_j+O(r^{-1})$，
+积分即得第一式。无所列关系时所有符号频率互异，
+直接平方求和。等长时相同频率对应相同负号个数，
+相位相同，故 $M=4^{-n}\sum_{k=0}^n\binom nk^2$；
+Vandermonde 恒等式化为所列值。
+本结果允许任意频率共振，不要求步长有理无关。
+\end{proof}
+\Source{新增：I896；DLMF 10.17.3（https://dlmf.nist.gov/10.17.E3），有限频率常数项}
+
+\IntEntry{I898}{临界 Sobolev 截断能量的对数系数与高频尾量}
+定义
+\[
+ E_s(T)=\frac1{2\pi}\int_0^T(1+r^2)^s r|\Phi(r)|^2\,dr .
+\]
+则
+\[
+ E_{s_*}(T)=\frac A{2\pi}\log T+O(1).
+\]
+若 $s<s_*$，记 $\delta=s_*-s>0$，则
+\[
+ \|g\|_{H^s}^2-E_s(T)
+ =\frac A{4\pi\delta}T^{-2\delta}
+   +O(T^{-2\delta-1}).
+\]
+\begin{proof}
+由 I897 的逐点展开及
+$(1+r^2)^s=r^{2s}(1+O(r^{-2}))$，
+对 $r\ge1$，径向积分的被积函数（不含 $1/(2\pi)$）为
+$r^{-1-2\delta}\{A+P_1(r)+O(r^{-1})\}$，
+其中 $P_1$ 的原函数有界。
+临界 $\delta=0$ 时，分部积分给
+$\int_1^T P_1(r)/r\,dr=O(1)$，误差项绝对可积。
+当 $\delta>0$ 时，分部积分给
+$\int_T^\infty r^{-1-2\delta}P_1(r)\,dr=O(T^{-1-2\delta})$；
+误差项的尾积分亦有此阶。常数项直接积分。
+有限区间被积函数连续可积，故不影响结论。
+该截断量为范数平方，而非范数本身。
+\end{proof}
+\Source{新增：I896、I897；Plancherel 与有界原函数的分部积分}
+
+\IntEntry{I899}{Gaussian 热正则化的三种锐 Sobolev 渐近}
+设 $s<s_*$、$\delta=s_*-s$，$g_\tau=e^{\tau\Delta}g$。
+令
+\[
+ J(\delta)=\int_0^\infty v^{-1-\delta}(1-e^{-v})^2\,dv
+ =\frac{2\Gamma(2-\delta)}{\delta}
+ \begin{cases}
+ (2^{\delta-1}-1)/(\delta-1),&\delta\ne1,\\
+ \log2,&\delta=1,
+ \end{cases}
+\]
+其中 $0<\delta<2$。当 $\tau\downarrow0$，
+\[
+ \|g_\tau-g\|_{H^s}^2\sim
+ \begin{cases}
+ \dfrac{A}{4\pi}J(\delta)\tau^\delta,&0<\delta<2,\\
+ \dfrac{A}{4\pi}\tau^2\log(1/\tau),&\delta=2,\\
+ \tau^2\|\Delta g\|_{H^s}^2,&\delta>2 .
+ \end{cases}
+\]
+\begin{proof}
+对 $J$，两端收敛分别要求 $\delta<2$ 与 $\delta>0$。
+分部积分边界项为零，得
+$J=(2/\delta)\int_0^\infty v^{-\delta}(e^{-v}-e^{-2v})\,dv$。
+用 $e^{-v}-e^{-2v}=v\int_1^2e^{-tv}\,dt$，
+由 Tonelli 和 Gamma 积分即得闭式。
+热差范数平方由 I895 的 Fourier 乘子及 Plancherel 得
+$(2\pi)^{-1}\int_0^\infty(1-e^{-\tau r^2})^2
+(1+r^2)^s r|\Phi(r)|^2\,dr$。
+半径小于一的贡献为 $O(\tau^2)$。
+当 $0<\delta<2$，在其余区间用 I898 的被积函数展开，
+置 $u=\sqrt\tau r$，除以 $\tau^\delta$。
+权函数 $w(u)=u^{-1-2\delta}(1-e^{-u^2})^2$ 可积，
+且 $\int_0^\infty w=J(\delta)/2$。
+对每个非零频率 $\lambda$，Riemann--Lebesgue 引理给
+$\int_0^\infty w(u)e^{i\lambda u/\sqrt\tau}\,du\to0$；
+去掉 $u<\sqrt\tau$ 的误差由可积性趋零。
+原展开的 $O(r^{-1})$ 项缩放后由常数倍 $w$ 控制，
+且对每个 $u>0$ 趋零，故支配收敛给出第一式。
+若 $\delta=2$，在 $1\le r\le\tau^{-1/2}$，
+$(1-e^{-\tau r^2})^2=\tau^2r^4+O(\tau^3r^6)$。
+乘 $r^{-5}$ 后积分误差为 $O(\tau^2)$；
+其余高频区间亦为 $O(\tau^2)$。
+主项为 $\tau^2(A+P_1(r)+O(r^{-1}))/r$，
+用 I898 的临界积分论证即得对数系数。
+若 $\delta>2$，则 $s+2<s_*$，由 I896 知 $\Delta g\in H^s$。
+因 $(1-e^{-\tau r^2})/\tau\le r^2$ 且逐点趋于 $r^2$，
+支配收敛得到最后一式。该范数平方常数为正，
+因为 $\widehat g$ 在零附近连续且 $\widehat g(0)=1$。
+\end{proof}
+\Source{新增：I895、I898；Gamma 积分、Riemann--Lebesgue 引理与热乘子}
+
+\IntEntry{I900}{分数阶 Sobolev 能量的热差平方 Mellin 恒等式}
+设 $0<d<2$、$s<s_*$，则允许等式两边同时为无穷，
+\[
+ \int_0^\infty \tau^{-1-d}\|g_\tau-g\|_{H^s}^2\,d\tau
+ =\frac{J(d)}{2\pi}\int_0^\infty
+ (1+r^2)^s r^{1+2d}|\Phi(r)|^2\,dr .
+\]
+该积分有限恰当 $s+d<s_*$。
+\begin{proof}
+将热差范数平方代入左端。所有被积函数非负，
+故 Tonelli 定理无须预设总积分有限。
+对 $r>0$ 置 $v=\tau r^2$，内积分化为 $r^{2d}J(d)$；
+$r=0$ 的内积分为零。得精确恒等式。
+原点附近 $\Phi$ 有界，右侧局部可积；
+在 $r\ge1$，$r^{2d}(1+r^2)^s$ 与
+$(1+r^2)^{s+d}$ 双边可比，故由 I896 得充要条件。
+亦可直接使用 I899 的三种渐近判定 $\tau=0$ 端点：
+$d=\delta<2$ 时对数发散；
+$\tau\ge1$ 的贡献由 $\|g_\tau-g\|_{H^s}\le\|g\|_{H^s}$ 控制。
+此式采用非齐次权与齐次分数阶乘子的混合能量，
+并不将其误称为完整 $H^{s+d}$ 范数的精确等式。
+\end{proof}
+\Source{新增：I896、I899；非负 Mellin 积分与分数阶 Fourier 乘子}
 \end{document}
