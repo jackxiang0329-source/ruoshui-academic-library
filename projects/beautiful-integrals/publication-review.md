@@ -107,3 +107,11 @@
 - 实际执行 audit-publication-round12.js：527项 BigInt 精确断言通过：{"I382 q-Dyson constant term":128,"I403 four squares":300,"I420 tau recurrence":99}。I382 限3变量、0至3的整数指数、q=1/2与1/3的有限 Laurent 常数项；I403 限1至300的格点表示数；I420 限2至100的有限乘积系数。未独立数值检验热迹渐近余项及一般积分求值；有限测试不代替一般证明。
 - 来源：Zeilberger–Bressoud 期刊重刊摘要 https://www.sciencedirect.com/science/article/pii/S0012365X06001518；Spiridonov https://arxiv.org/pdf/0805.3135 第9页定理1式(3.1)直接核对；DLMF https://dlmf.nist.gov/20.2.E1、https://dlmf.nist.gov/20.4.E2、https://dlmf.nist.gov/27.13（第(iv)节）；Chafaï https://djalil.chafai.net/blog/2021/05/22/the-funk-hecke-formula/（概率归一化公式，Dai–Xu 原书未直接核读）。I398 仅核对 Speicher 加法性检索摘要，保留条件复核。
 - 第十一轮 CI 查询：[{"id":49101572228,"status":"completed","conclusion":"failure"}]。未改模板、未取得全书 PDF、版面、实质去重及全面文献验收。
+
+## 第十三轮实际终审记录
+
+- 审阅 I421—I460 共40条，34条解析复核、6条文献公式定点核对（I432、I440、I445、I452、I453、I454）。累计解析复核429条、文献定点核对37条、此前条件复核5条，合计471条定向审校；修订9条，保留1000编号。I427/I429/I441/I450 列合并候选；经典定理依赖仍待全面核源。
+- I422 将绝对收敛域扩大为 Re s>1，I426 补负参数精确正定阈值，I428/I429/I453/I455 补收敛必要性，I437 明确逆矩阵三对角条目，I449 补大带宽对数渐近，I456 补参数。
+- 实际执行 audit-publication-round13.js：4299项 BigInt 精确断言通过：{"I432 Gaunt integral":729,"I436 massless Green determinant":100,"I460 projection variance":3306,"I446 local Euler coefficients":164}。I432 限0至8阶的 Legendre 多项式积分，I436 限无质量 Green 核与有限整数间距，I446 限指定奇素数的有限局部系数，I460 限2至20维的秩计数代数；不替代一般证明，I422、I449 的新增解析估计未独立数值抽检。
+- 文献定点核对 NIST DLMF https://dlmf.nist.gov/34.3.E5、https://dlmf.nist.gov/34.3.E21、https://dlmf.nist.gov/16.12.E2、https://dlmf.nist.gov/27.13.E7、https://dlmf.nist.gov/16.4.E6、https://dlmf.nist.gov/16.4.E7；Burtscher–Heckman 2021 https://link.springer.com/article/10.1007/s12220-021-00707-z 引言及 Corollary 4.2。
+- 第十二轮 CI 查询：[{"id":49101967301,"status":"completed","conclusion":"failure"}]。本轮未改模板，未取得全书 PDF、版面、实质去重及全面文献验收。
