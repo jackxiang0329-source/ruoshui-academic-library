@@ -9,6 +9,9 @@ ROOT = Path(__file__).resolve().parent
 # 第十八至二十二轮新标准编者初评：选择具有非例行构造、严格锐界/反例或多层推理的题目。
 # 旧版“压轴”标签不自动等价于竞赛级；所有未复评项保持待复评。
 COMPETITION = {
+    'XZ034':'建立任意偏轴点的法线方程及尖点判别域，通过距离平方的奇偶比较与半轴导数唯一性解决多法线下的全局最近点选择',
+    'XZ066':'将二次差分化为周期的一次增量，在整数轨道上利用有界性消除二阶漂移，再以无理双周期稠密性两次降阶并构造单条件反例',
+    'PD097':'由凸性和加权分部积分推出必要性，在无穷远端构造压缩型积分迭代并逐阶验证微分方程，证明唯一正解及尾支撑决定严格单调性的精确条件',
     'XZ011':'以等距分割的望远镜消元和介值性证明充分性，构造周期函数叠加线性漂移并精确匹配端点以证明必要性',
     'JS069':'先约去公因子并利用周期性，再在最细公共网格上证明双余数映射双射，将不连续积分化为独立离散平均和公共相位，求精确协方差与平方距离',
     'JS083':'严格确定球截面和锥截面的主导半径及唯一交界，构造缩放积分计算切触退化的次阶亏损而避免闭式相消',
@@ -286,7 +289,7 @@ def main():
         score=len(a&b)/max(1,len(a|b))
         if score>=0.55:candidates.append((score,i,j))
     candidates.sort(key=lambda r:(-r[0],r[1],r[2]))
-    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-59.tsv'
+    lines=['题号1\t题号2\t字符三元组相似度（非语义判定）']+[f'{i}\t{j}\t{s:.3f}' for s,i,j in candidates]; near='\n'.join(lines)+'\n'; qpath=ROOT/'audit'/'topic-similarity-60.tsv'
     if args.check: assert qpath.read_text(encoding='utf-8')==near,'候选清单过期'
     else:qpath.write_text(near,encoding='utf-8')
     print('500/500 个主考点标签互异；规范化题干完全重复 0 组；待语义复核候选',len(candidates),'组')
