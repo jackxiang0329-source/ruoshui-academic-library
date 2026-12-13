@@ -83,3 +83,11 @@
 - 实际执行 audit-publication-round09.js：2240项 BigInt 精确有理数断言通过：{"I287 Toeplitz determinant":384,"I270 Green energy":256,"I277 geometric inner product":1600}。I287 限有限 Toeplitz 行列式，I270 限多项式单项式对的 Green 双线性能量，I277 限有限几何和系数；不替代一般证明，也未独立数值检验新增 I269 的无穷乘积误差界。
 - 定点核对 https://dlmf.nist.gov/17.8.E1、https://dlmf.nist.gov/17.8.E2、https://dlmf.nist.gov/18.28.E2、https://dlmf.nist.gov/18.28.E4、https://dlmf.nist.gov/18.25.E4、https://dlmf.nist.gov/18.25.E5、https://dlmf.nist.gov/10.43.E30、https://dlmf.nist.gov/10.43.E31 及 https://terrytao.wordpress.com/2013/02/08/the-harish-chandra-itzykson-zuber-integral-formula/ 开篇公式；I286 Meckes 定理3.1 检索摘要及 https://pmc.ncbi.nlm.nih.gov/articles/PMC6560678/ 公式3.2 交叉核对，未直接核读原书。
 - 第八轮提交 ac90e88 的 CI 查询：[{"id":49100423232,"status":"completed","conclusion":"failure"}]。本轮未完成全书编译、版面、全书独立性或全面外部文献验收，未改模板。
+
+## 第十轮实际终审记录
+
+- 审阅 I301—I340 共40条，36条解析复核、3条文献公式定点核对（I315、I330、I337）、1条条件复核（I321 原文主定理未直接核读）。累计解析复核327条、文献定理/公式21条、条件复核3条，合计351条定向审校；修订13条，保留1000编号。I310、I313、I316 为合并候选；I327/I329 保留为受控替代，不认定原 C046/N054 已解决。
+- I302 补谱缺口稳定性及不取等号，I303/I304 补等号，I306 补锐常数证明，I314 补望远镜首矩，I331 补零质量迹，I334 补二阶离散误差、严格低估与正系数公式，I338 补收敛必要性。
+- 实际执行 audit-publication-round10.js：773项 BigInt 精确断言通过：{"I309 Picard-Fuchs coefficients":100,"I334 path determinant":252,"I334 positive coefficient expansion":252,"I302 Hermite orthogonality":169}。I309 检验有限级数系数，I302 有限阶 Hermite 正交，I334 有限整数对角参数的行列式和正系数展开；不替代解析证明，未独立数值检验 I334 的渐近余项。
+- I315 核对 arXiv:1303.2259v2 第1页式(1)、第3页定理1式(6)；I337 核对 arXiv:0903.5084v1 第3页定理3.1(i)；I330 核对 https://dlmf.nist.gov/25.11.E13 与 https://dlmf.nist.gov/25.11.E18 。I321 仅检索书目与摘要、解析复核常数，不作原文核验。
+- 第九轮 CI 49100947355 已失败，build 151038688936 与 audit 151038689147 步骤均为空，两项日志下载均为404 BlobNotFound。核读现有 workflow 与 build.sh，已有模板路径及预检、失败日志采集机制；无真实 TeX 错误日志，未定位根因，未擅改模板或构建参数。全书 PDF、版面、独立性及全面文献验收尚未完成。

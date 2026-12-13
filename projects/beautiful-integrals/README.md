@@ -1,5 +1,7 @@
 # 积分之美
 
+> 第十轮出版精修：I301—I340 已定向审校，累计351条有定向记录，详见 [终审记录](publication-review.md)。PDF 构建仍待验收。
+
 > 第九轮出版精修：I261—I300 已定向审校，累计311条有定向记录，详见 [终审记录](publication-review.md)。PDF 构建仍待验收。
 
 > 第八轮出版精修：I221—I260 已定向审校，详见 [终审记录](publication-review.md) 与 [台账](review-ledger.tsv)。1000 个编号不等于 1000 个独立公式；PDF 构建尚未验收。
