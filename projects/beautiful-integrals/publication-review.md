@@ -695,3 +695,11 @@
 - 本地实际运行 audit-publication-round96.py：Fraction 精确有理数和整数计数、mpmath 1.3.0，70位工作精度，860/860断言通过。Newton 子式194、有限核子式68、交错重数465及总数20（以上747项精确），系数界72、直接系数积分18、Newton 尾界20、Zeta 特例积分3。首次直接积分未达容差，采用 u=t^4 换元后通过；容差1e-45，最大归一化比较差异3.8486636085e-71。覆盖有限整数参数、1至3阶子式、有限交错词、6组实或复参数及有限截断，不是一般实参数任意阶或浮点区间认证，也未直接求积原双重核的全部样例。脚本 blob 57af36dbd4c37f045d9236c6e679c4f8fdc05c15；接入完整 audit，quick-audit 不变，未重跑全部历史测试。
 - 静态扫描：1000个唯一专题、494处显式专题超链接均有目标，显式 begin/end 环境配对。四个新增摘录 blob 67cf6fec1b6a149051bac9ee442fdf4b1fa89183、bce43fea9751eba210c10648739793297d55bd52、c695bf0b6ef1ae3ce7064fee05db91d5553d5ebb、23a807ed08a75d6e77444d877a7e98c3d18809d2 与本地编译文本一致；ctexart+XeLaTeX 两遍实编译2页 A4，日志无 Overfull、Missing character、Undefined control sequence，逐页渲染检查未见明显裁切或缺字。非 ElegantBook 整书验收。
 - 第95轮远端 CI 49235322007 返回失败；本轮未定位远端根因，未更改原模板、runner 或失败判定。整书构建、实质去重、全面文献核验及逐页验收仍待完成。
+
+
+## 第九十七轮实际复审记录
+
+- 基线 4ad53b0c04ccc073271983822d3b6f0cd3b25b8b，正文 blob d4634c72c09e1fedf6c00ea645caebfb34fa2f60。I757 补 Robin 边界参数严格单调性与 Dirichlet 极限误差；I758 补任意阶参数导数及小时间有符号 Taylor 余项；I759 补长时间谱展开有符号余项与锐系数；I760 补零质量延拓及精确绝对收敛域，区分相等边界参数的退化情形。复核 Bondurant–Fulling 论文摘要及 DLMF 7.12.1 实正参数余项；未完成全文文献核验。更新4行台账、4项索引说明及8条既有同源关系，保留1259条关系、原编号、模板与章序。
+- 本地实际运行 audit-publication-round97.py：mpmath 45位工作精度，393/393断言通过。镜像积分30、正性30、参数导数90、Dirichlet 界12、Gaussian 热迹积分18、热迹导数72、Taylor 余项45、正谱积分12、束缚态反射12、谱余项60、相对热迹对数积分6、Frullani 积分6。首次相对热迹求积出现数值消减，采用近零 Taylor 展开及大参数 erfc 有符号余项稳定计算，重跑通过；比较容差1e-32，最大归一化比较差异1.66677883745e-45。有限样例并非严格浮点区间认证；未数值验证发散域或任意阶导数。脚本 blob bbaa69a81a674de4d69a1b033cdc5b8c2c66225d；接入完整 audit，quick-audit 不变，未重跑全部历史测试。
+- 静态扫描：1000个唯一专题、494处显式专题超链接均有目标，显式 begin/end 环境配对。四个新增摘录 blob 4480a5271b54e192dd82383dd2acc502c00cf4a8、6de242df12fbc8e3daf4d00975c86df13810c4a8、cd2528cca5f8178a2f605ec7640ad60fa488758e、c9fc2761c6b6c51541c977d4415c54e79c6d9513 与本地编译文本一致；ctexart+XeLaTeX 两遍实编译2页 A4，日志无 Overfull、Missing character、Undefined control sequence，逐页渲染检查未见明显裁切或缺字。非 ElegantBook 整书验收。
+- 第96轮 CI 49236264180 返回失败；未定位远端根因，未更改原模板、runner 或失败判定。整书构建、实质去重、全面文献核验及逐页验收仍待完成。
