@@ -10,7 +10,7 @@
 |------|------|
 | `未解决的数学分析和数论问题.tex` | 编译主文件，含主体内容、排版设置与附录 |
 | [共享旧版模板](../../templates/elegantbook-legacy/) | 文档类及封面绘图 |
-| `翻译质检规范.md` | 翻译质量检查规范（公式、推导、术语、标点、中文习惯、排版六类） |
+| [共享翻译质检规范](../../translations/garding-history-of-analysis-zh/翻译质检规范.md) | 复用原 Gärding 译著的六类质检规则；本专题按自身术语与数学内容增补核验 |
 
 ## 内容结构
 
@@ -48,3 +48,7 @@ xelatex 未解决的数学分析和数论问题.tex
 - [ ] 补充原著信息（作者、出版社、年份）
 - [ ] 撰写译者序（替换占位文本）
 - [ ] 翻译作者序言
+
+## 规范复用与历史
+
+2026-12-14：原本专题的 `翻译质检规范.md` 与 Gärding 译著质检规则的 Git blob 完全相同（`5aa38c99d3777e0d4719d1c1287c58854e013a47`），已撤下重复副本，统一从[原规范](../../translations/garding-history-of-analysis-zh/翻译质检规范.md)读取。[旧路径固定历史版本](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/0188f423c800621f01222356b9d1cbb3378c5730/topics/open-analysis-and-number-theory/翻译质检规范.md)可用于追溯，迁移清单保持原样。仅调整文档导航，不更改任何 TeX、PDF、数学内容或既有质检状态。该规范不是本专题数学证明已经通过终审的证据。
