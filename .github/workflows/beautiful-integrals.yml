@@ -10,6 +10,27 @@ on:
 permissions:
   contents: read
 jobs:
+  quick-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 独立标准库数学回归
+        working-directory: projects/beautiful-integrals
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          mkdir -p quick-audit-diagnostics
+          for round in 68 69; do
+            python3 "audit-publication-round${round}.py" 2>&1 | tee "quick-audit-diagnostics/round${round}.log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beautiful-integrals-quick-audit
+          path: projects/beautiful-integrals/quick-audit-diagnostics/
+          if-no-files-found: warn
   audit:
     runs-on: ubuntu-latest
     steps:
@@ -289,13 +310,13 @@ jobs:
           done
           cat projects/beautiful-integrals/audit-diagnostics/publication-summary.txt >> "$GITHUB_STEP_SUMMARY"
           exit "$failed"
-      - name: 出版终审第三十至六十八轮专项审校（逐项诊断）
+      - name: 出版终审第三十至六十九轮专项审校（逐项诊断）
         if: always()
         run: |
           set -o pipefail
           mkdir -p projects/beautiful-integrals/audit-diagnostics
           failed=0
-          for round in 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68; do
+          for round in 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69; do
             script="audit-publication-round${round}.py"
             log="projects/beautiful-integrals/audit-diagnostics/${script%.py}.log"
             if /tmp/beautiful-integrals-venv/bin/python "projects/beautiful-integrals/$script" > "$log" 2>&1; then
