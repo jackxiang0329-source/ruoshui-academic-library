@@ -535,3 +535,10 @@
 - 本地实际运行 audit-publication-round74.py：2142项计数断言通过（精确有理数、三种网格、三种支撑及混合权、矩匹配与通过64阶复指数 Taylor 多项式和严格余项界检验点态不等式，复合断言计一项），Git blob be285d567dfda625a80a778b8018746004a2a8ba；未直接数值积分频带。实际重跑第73轮1421项通过，Git blob 3c7074e21162d786f4617085de14b1801fb7fc9e；合计3563项，未重跑其他历史脚本。有限检查不替代一般证明。
 - 连接器静态扫描更新后正文：1000个唯一专题编号、452处专题引用均有目标，显式 begin/end 环境栈配对通过。新增 I517 证明以 ctexart + XeLaTeX 实际编译为1页 A4 PDF 并渲染检查，日志无 Overfull 或 Missing character；局部预览使用普通 I1000 文本引用，正式源码采用可点击引用，不等同 ElegantBook 整书编译。
 - 第73轮 CI 49214058904 的 build/audit/quick-audit 三作业均失败且 steps 为 null。本地实际检测 xelatex、latexmk 存在，kpsewhich elegantbook.cls 无输出，git ls-remote 返回128并报告 Could not resolve host: github.com。尚未取得完整本地编译输入或定位远端根因；第74轮接入原完整 audit 及 quick-audit，不改变模板和失败标准。整书编译、PDF逐页视觉验收、全书实质去重及全面文献终审仍未完成。
+
+## 第七十五轮实际复审记录
+
+- 基线正文 blob 433a72546ec82b9be42536bce8a531805a3106ed。联合复核 I56/I268/I269/I331/I427/I991：I56 明确零参数、一致尾界及两阶段 Abel 极限；I269 明确标准桥假设、正指数矩对数截断证书及临界首模渐近；I427 明确内点及边界退化，给精确谱矩缺口、正谱区间和首模极点系数及有界余项；I991 明确概率测度及 F/G 定义；I268/I331 增补零质量母核导航，仅供阅读互见，非循环证明。保留编号、章序、模板；更新6行台账及2条同源关系（共1238条），共同母式不重复计数。未新增外部文献核验。
+- 本地实际运行 audit-publication-round75.py：1504项精确有理数计数断言通过（有限对数级数界、临界乘积、有限谱矩缺口及退化、首模余项；复合断言计一项），Git blob 97ed275c2462545766f3d597d51cef8e5293e740；实际重跑第74轮2142项通过，本地 blob be285d567dfda625a80a778b8018746004a2a8ba，与远端一致，两轮合计3646项。未重跑其他历史脚本；有限测试不替代一般证明。
+- 连接器实际静态扫描更新正文：1000个唯一专题编号、456处专题引用均有目标，显式 begin/end 环境栈配对通过。I269/I427 新增证明实际以 ctexart + XeLaTeX 编译为1页 A4 PDF 并渲染检查，日志无 Overfull 或 Missing character；仅局部摘录，不等同 ElegantBook 整书验收。
+- 第74轮 CI 49214593540 的 build/audit/quick-audit 三作业均失败、steps 为 null。本地实际检测 xelatex、latexmk 可用，kpsewhich elegantbook.cls 无输出，git ls-remote 返回128（Could not resolve host: github.com）。本轮将 quick-audit 改为逐项记录 PASS/FAIL 且最终仍失败退出，避免单项失败吞掉后续诊断；build 编译检查明确启用严格 shell 失败传播，未修改 runner、模板或放宽任何验收标准。第75轮接入原完整 audit 及 quick-audit。尚未取得整书编译输入或定位远端根因，整书编译、PDF逐页验收、全书实质去重及全面文献终审未完成。

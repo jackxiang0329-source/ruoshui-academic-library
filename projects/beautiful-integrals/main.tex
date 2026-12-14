@@ -891,7 +891,16 @@ $n=0$ 时积分给 $Q_0(a)=\frac12\log((a+1)/(a-1))$，$n=1$ 时给 $Q_1=aQ_0-1$
 \begin{proof}
 对 $\varepsilon>0$，利用 $\sin x/x=\int_0^1\cos(tx)dt$ 及 Fubini，
 $\int_0^\infty e^{-\varepsilon x}\sin x\,dx/x=\arctan(1/\varepsilon)$。
-分部积分或 Dirichlet 判别给出对 $\varepsilon\ge0$ 一致的尾积分界 $O(1/R)$，故 $\varepsilon\downarrow0$ 得第一式。第二式在两端绝对收敛，分部积分后为 $a\int_0^\infty\sin(ax)dx/x$；缩放并分 $a$ 的符号即可。取 $a=2$ 并除以2，得到 sinc 平方积分。积化和差也给 A095、A097。
+对于 $\varepsilon\ge0$，令 $h_\varepsilon(x)=e^{-\varepsilon x}/x$。
+当 $T>R>0$ 时，$h_\varepsilon$ 非负且单调下降，
+分部积分给出
+$\left|\int_R^T h_\varepsilon(x)\sin x\,dx\right|
+\le h_\varepsilon(R)+h_\varepsilon(T)+\int_R^T|h_\varepsilon'(x)|dx
+=2h_\varepsilon(R)\le2/R$。
+因此无阻尼积分亦收敛；先在有限区间应用支配收敛，再令
+$R\to\infty$，得到第一式。第二式在两端绝对收敛。
+$a=0$ 时两端均为零；$a\ne0$ 时分部积分，边界项消失，
+得到 $a\int_0^\infty\sin(ax)dx/x$；缩放并分 $a$ 的符号即可。取 $a=2$ 并除以2，得到 sinc 平方积分。积化和差也给 A095、A097。
 \end{proof}
 \Source{A094--A097、A100}
 \IntEntry{I57}{Taylor 多项式的积分余项}
@@ -3433,9 +3442,9 @@ $W(t)=|(e^{2it};q)_\infty/(ae^{it},be^{it},ce^{it},de^{it};q)_\infty|^2$。则
 \begin{proof}
 由 $E[W_s W_t]=\min(s,t)$ 展开得协方差。对于连续函数 $f$，$g=Kf$ 满足 $-g''=f$ 且 $g(0)=g(1)=0$，可由分段积分直接微分验证。对正弦函数解边值问题即得特征值。正弦基在 $L^2(0,1)$ 完备，故这是全部谱；其和 $\sum(n\pi)^{-2}$ 有限。
 \end{proof}
-\Source{新增：Dirichlet Green 核与 Brownian bridge}
+\Source{新增：Dirichlet Green 核与 Brownian bridge；\textbf{同源阅读：}\hyperref[int:I331]{I331}（$L=1$ 的零质量核；本条保留概率协方差解释，不重复计共同母式）}
 \IntEntry{I269}{Brownian bridge 平方积分的 Laplace 变换}
-若 $\lambda\ge0$，则
+沿用 \hyperref[int:I268]{I268} 的标准 Brownian bridge $B_t$（$0\le t\le1$）。若 $\lambda\ge0$，则
 \[
  \mathbb E\exp\left(-\lambda\int_0^1 B_t^2dt\right)
  =\left(\frac{\sqrt{2\lambda}}{\sinh\sqrt{2\lambda}}\right)^{1/2}.
@@ -3453,6 +3462,25 @@ $W(t)=|(e^{2it};q)_\infty/(ae^{it},be^{it},ce^{it},de^{it};q)_\infty|^2$。则
  =\left(\frac{\sqrt{2u}}{\sin\sqrt{2u}}\right)^{1/2},
 \]
 其中 $u=0$ 取极限；乘积收敛来自 $\sum n^{-2}<\infty$。若 $u\ge\pi^2/2$，第一项 $Z_1^2/\pi^2$ 的指数矩已发散，而 $Q\ge Z_1^2/\pi^2$，故全指数矩发散。
+\medskip\noindent\textbf{正指数矩的截断与临界尺度。}
+设 $z=2u/\pi^2\in[0,1)$，$N\ge1$。对正指数矩，
+\[
+ 0\le \log\frac{\mathbb E e^{uQ}}{\mathbb E e^{uQ_N}}
+ \le \frac{z}{2N[1-z/(N+1)^2]}.
+\]
+事实上，独立谱展开给出左侧为
+$\frac12\sum_{n>N}-\log(1-z/n^2)$。
+由 $-\log(1-x)=\int_0^x(1-s)^{-1}ds\le x/(1-x)$
+（$0\le x<1$），以及 $\sum_{n>N}n^{-2}\le1/N$ 即证。
+此为相对误差的对数证书；不能直接当作绝对误差界。
+当 $z\uparrow1$ 时，
+\[
+ \mathbb E e^{uQ}\sim\sqrt{2}(1-z)^{-1/2}.
+\]
+确实，分离第一谱因子后，剩余乘积在 $0\le z\le1$
+一致收敛，因为其对数尾和由上述证书一致控制；且
+$\prod_{n=2}^M(1-1/n^2)=(M+1)/(2M)$，故极限系数为 $\sqrt2$。
+这区分了第一谱模造成的发散与其余谱模的有限贡献。
 \end{proof}
 \Source{新增：Brownian bridge 二次泛函的谱积分}
 \IntEntry{I270}{Brownian bridge 的线性泛函}
@@ -4695,7 +4723,7 @@ $c^{-2}\psi'(a)=c^{-2}\zeta(2,a)$，也可直接由谱级数得到。
 \begin{proof}
 两端为零，且在 $x=y$ 处连续、右导数减左导数为 $-1$；分段齐次方程与正定性保证该核为逆算子。直接用 $2\sinh(mx)\sinh(m(L-x))=\cosh(mL)-\cosh(m(2x-L))$ 求对角积分。正弦标准正交基给特征值 $[(n\pi/L)^2+m^2]^{-1}$，其核级数绝对一致收敛，故对角积分亦等于谱值之和。$m\downarrow0$ 时核趋于 $\min(x,y)(L-\max(x,y))/L$，由对角积分直接求得无质量迹 $L^2/6$；同样由谱项单调收敛得到。
 \end{proof}
-\Source{新增：有质量 Dirichlet Green 核}
+\Source{新增：有质量 Dirichlet Green 核；\textbf{关联阅读：}\hyperref[int:I268]{I268}（单位区间零质量核的概率解释），\hyperref[int:I427]{I427}（谱微分及严格正谱参数范围）}
 \IntEntry{I332}{相对谱行列式的热迹积分}
 设 $A_0$ 为 I331 的无质量 Dirichlet 算子，$A_m=A_0+m^2$。则
 \[
@@ -6008,7 +6036,7 @@ $q_\alpha(f)=\int_0^L(|f'|^2+m^2|f|^2)dx+\alpha|f(a)|^2$
 \Source{新增：I425 的秩一能量修正}
 \newpage
 \IntEntry{I427}{Green 对角的质量微分积分}
-沿用 I331，记 $v=m^2>0$，则
+沿用 I331，固定内点 $0<a<L$，记 $v=m^2>0$，则
 \[
  \begin{aligned}
  -\frac{\partial}{\partial v}G_{\sqrt v}(a,a)
@@ -6025,7 +6053,30 @@ Dirichlet 正弦标准基 $\phi_n$ 给 $G_{\sqrt v}(a,a)=\sum_{n\ge1}\phi_n(a)^2
  M_k(v)=\sum_{n\ge1}\frac{\phi_n(a)^2}{[(n\pi/L)^2+v]^{k+1}},
  \qquad M_{k+1}(v)^2<M_k(v)M_{k+2}(v).
 \]
-各 $M_k(v)>0$。后一式由 Cauchy--Schwarz 得出；至少两个不同频率的 $\phi_n(a)$ 非零（事实上有无穷多个），故不能取等号。于是 $G_{\sqrt v}(a,a)$ 严格完全单调，归一化导数序列严格对数凸。此为 Green 母公式的谱矩应用。
+各 $M_k(v)>0$。后一式由 Cauchy--Schwarz 得出，其严格性由下述缺口恒等式说明。于是 $G_{\sqrt v}(a,a)$ 严格完全单调，归一化导数序列严格对数凸。此为 Green 母公式的谱矩应用。
+\medskip\noindent\textbf{端点退化、严格性与谱阈值。}
+令 $\lambda_n=(n\pi/L)^2$、$b_n=\phi_n(a)^2$、
+$r_n=(\lambda_n+v)^{-1}$。对 $v>0$ 的谱定义实际上可延至
+$v>-\lambda_1$，此时 $-d^2/dx^2+v$ 的 Dirichlet 谱严格为正。
+原双曲函数表达仅在 $v>0$ 使用；零及负参数使用谱定义。
+任一紧参数子区间内的级数及任意固定阶导数均绝对一致收敛，
+由 $O(n^{-2k-2})$ 的一致包络可逐项微分。
+直接展开非负级数得到精确缺口
+\[
+ M_k M_{k+2}-M_{k+1}^2
+ =\sum_{i<j}b_i b_j r_i^{k+1}r_j^{k+1}(r_i-r_j)^2.
+\]
+若 $0<a<L$，则 $b_1>0$；若 $b_2=0$，必有 $a=L/2$，
+此时 $b_3>0$。故缺口严格为正。
+若 $a=0$ 或 $a=L$，则所有 $b_n=0$，各 $M_k=0$，
+严格不等式退化为等号，不使用对数导数。
+对固定内点 $a$，当 $v\downarrow-\lambda_1$ 时，
+\[
+ M_k(v)=\frac{b_1}{(v+\lambda_1)^{k+1}}+O(1).
+\]
+余项有界，因为 $b_n\le2/L$，且对 $n\ge2$ 有
+$\lambda_n+v\ge\lambda_n-\lambda_1$，相应倒数幂级数收敛。
+这给出首模极点的精确系数；不把正谱区间的结论外推至阈值之外。
 \end{proof}
 \Source{新增：I331 的谱微分与 Parseval；\textbf{同源阅读：}\hyperref[int:I331]{I331}、\hyperref[int:I426]{I426}（谱微分与秩一迹差，不重复计母公式）}
 \chapter{合流超几何乘积与 Legendre 积分}
@@ -20510,7 +20561,7 @@ $H(s,t)=\min(F(s),G(t))$，恰为共同分位数耦合的联合分布函数。
 \Source{新增：I81、I515、I516；单调分位数耦合与交叉阈值积分，本文推导}
 
 \IntEntry{I991}{凸序与停损变换的精确积分缺口}
-设 $\mu,\nu$ 支撑于 $[a,b]$ 且均值相同。记
+设 $\mu,\nu$ 为支撑于 $[a,b]$ 的概率测度（$a<b$），均值相同，分布函数分别为 $F,G$。记
 \[
  D(t)=\int(x-t)_+\,d(\nu-\mu)(x)
  =\int_t^b(F(s)-G(s))ds .
