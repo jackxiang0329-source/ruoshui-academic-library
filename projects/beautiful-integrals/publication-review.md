@@ -570,3 +570,10 @@
 - 本地实际运行 audit-publication-round79.py，mpmath 1.3.0、50位十进制工作精度，231项数值比较及不等式检查通过；比较判据 |差|/max(1,|参考值|)<1e-32，最大归一化差异 4.9415145e-45。Git blob 41905e8191f47b1d7ae1eb7e433bf2dbe24a8f46。数值比较并非严格数值误差上界；在极小互补模数处 E 的检查含绝对容差，不能视为相对精度认证。重跑第76轮6644项精确有理数断言，git hash-object b41dce90945962aace51549ee1299041cbf0697f；未重跑其他历史脚本。本轮仅接入完整 audit，quick-audit 保持标准库项目。
 - 连接器静态扫描更新正文：1000个唯一专题编号、467处专题引用均有目标，显式 begin/end 环境栈配对通过。I171/I173 新增核心证明用 ctexart + XeLaTeX 实际编译成单页 A4 PDF，渲染检查无明显缺字、裁切，日志无 Overfull 或 Missing character。不是 ElegantBook 整书验收。
 - 第78轮 CI 49217972465 的 audit/build/quick-audit 三作业均失败且 steps 为 null。本地 xelatex、latexmk 可用，kpsewhich elegantbook.cls 无输出，git ls-remote 报 Could not resolve host: github.com。未取得整书编译输入、未定位远端失败根因；未改变模板、runner 或失败判定。整书编译、逐页验收、全书实质去重及全面文献终审尚未完成。
+
+## 第八十轮实际复审记录
+
+- 基线提交 b473becd7f3f64719b7ddffdac5459c3f53bea6d，正文 blob 63b264730c7aa285545ffa2c685bdbbb56851377。在 I175 补充 Landen 比值仿射逆推、精确区间宽度单调性和双指数上界，结合 I171 的 AGM 界得到 E 的双侧证书。保留原编号和章节；不声称浮点舍入已获认证，不重复计母公式。未重新全面核对文献。
+- 本地实际执行 audit-publication-round80.py：mpmath 1.3.0，80位工作精度，405/405项有限回归断言通过（绝对容差 1e-70），覆盖9个互补模数、0至8轮逆推；不等于严格区间计算或全书回归。新增脚本接入完整 audit，quick-audit 不变。
+- 静态扫描：1000个唯一专题、468处显式专题超链接目标存在，显式 begin/end 环境配对通过。新增核心证明用 ctexart + XeLaTeX 实编译单页并渲染检查，未见明显裁切或缺字，日志无 Overfull、Missing character、Undefined control sequence。非 ElegantBook 整书验收。
+- 第79轮 CI 49219042086 三作业失败，steps 为 null，build 日志下载返回 404 BlobNotFound。当前本地 kpsewhich elegantbook.cls 无输出；未定位远程失败根因，未改模板、runner 或验收标准。全书编译、逐页终审、全书实质去重及完整文献终审仍待完成。
