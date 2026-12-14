@@ -8,3 +8,4 @@ export TEXINPUTS=".:../../templates/elegantbook//:"
 latexmk -xelatex -bibtex- -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 test -s main.pdf
 pdfinfo main.pdf
+python3 audit_pdf.py --pdf main.pdf --aux main.aux --catalog catalog.json --log main.log --output build-diagnostics/pdf-preflight.json
