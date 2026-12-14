@@ -421,3 +421,9 @@
 - 基线正文 blob 018c6aee737a2d4291d64f9b80114d987a6046bb。I328 由整数二项式多项式精确分解 Lambert 级数，以 Euler--Maclaurin 及 Bernoulli 数给出任意固定有限阶展开和 O(h^{2R+2}) 余项，补 s=2 的超代数余项及 s=3 的显式前三阶修正，区分渐近与收敛、固定整数与增长参数。I329 补 eta 配对反演的尺度常数、两端指数界与整 Mellin 函数关系，不认定未定义模形式 f 或 Hecke 本征性。定点复核 NIST DLMF 2.10(i)、23.18，更新2行台账及2处索引，保留编号、章序和模板，不重复计母积分。未做全面文献新颖性核验。
 - 实际本地执行 audit-publication-round57.py：341项精确二项式系数、96项 Lambert 渐近、132项 q-Zeta 定义级数和余项（55位工作精度）、66项 eta 反演直接乘积（55位工作精度）、5项双精度独立网格 Mellin 数值求积，共640项通过。首次直接高精度 Mellin 求积超时，改为两组不同网格的对数坐标复合梯形求积，仍保留高精度点态乘积检查。另实际重跑第56轮518项通过，合计1158项。本地脚本 Git blob 分别为 0573b6fd94f56cea4b638db6011cc6e78410810c、5b867dc3a8b4fd09dd0bdcd9368e760895dbc967。有限数值检查不替代一般证明；未重跑更早测试。
 - 第56轮 CI 49194399973 的 audit/build 均失败且 steps 为空。本地实际检查 xelatex、latexmk 可用，kpsewhich 未找到 elegantbook.cls，git ls-remote 报 Could not resolve host: github.com。未取得完整本地源码、未整书编译或视觉验收；新增脚本接入既有 CI，不改变 runner、模板或依赖，出版终验未完成。
+
+## 第五十八轮实际复审记录
+
+- 基线正文 blob 6154e4a8aaeb0e3e27bb9611bfb075561611fe90。I330 补质量平移相对谱 Zeta 函数全纯延拓、Gamma 乘积、截断尾界及预解迹；I333 补有质量扭转圆周谱行列式、迹积分谱和、非整数扭转极限及周期零模移除的归一化；I334 补相对离散行列式严格单调收敛及对数四阶修正，明确固定参数余项条件。定点核对 NIST DLMF 5.5.3、5.8.3、5.11(iii)。更新3行台账及2组术语索引，保留编号、章序和模板，不重复计同源母式；未做全面文献新颖性核验。
+- 实际本地运行 audit-publication-round58.py（mpmath 1.3.0，50位工作精度）：80项半谱 Gamma 乘积、截断尾界及迹断言，111项扭转谱闭式、迹、零模极限断言，189项离散递推、单调性及四阶系数断言，共380项通过。本地 Git blob 0ee724af7563c6990cc20541c6aa26bea57a484f。数值检查不替代解析证明；本轮未重跑旧脚本。
+- 第57轮 CI 49195213018 的 audit/build 均失败且 steps 返回空。本地实测 xelatex、latexmk 可用，kpsewhich 未找到 elegantbook.cls，git ls-remote 报 Could not resolve host: github.com。未取得完整本地源码，未完成整书编译或视觉验收；新增脚本接入既有 CI，不改变 runner、模板和依赖，出版终验未完成。
