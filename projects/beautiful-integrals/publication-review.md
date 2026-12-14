@@ -507,3 +507,10 @@
 - 基线正文 blob c1712a6a83b5fececb64c6c9b5754aa11d90fea8。I996 补共享预测样本的多观测平均 CRPS 方差、交叉协方差及非退化方差下限；区分独立重抽样。沿用既有核分解，不另计母积分，更新一行台账；未新增文献核源。
 - 本地实际执行 audit-publication-round70.py：1610项精确有理数断言通过（离散有限分布、共享样本方差、观测条件方差和多观测平均）；本地 Git blob 95784106814f63d3a8d0c78fa30f2d6577e10338。有限检查不替代一般证明；未重跑旧脚本。
 - 连接器静态扫描修改后正文：1000个唯一专题编号、444处专题引用均有目标、显式 begin/end 环境栈配对通过。仅为结构检查。实际本地 xelatex、latexmk 可用，kpsewhich elegantbook.cls 无输出，git ls-remote 报 Could not resolve host: github.com。未完成整书编译或PDF视觉验收；新增回归接入 quick-audit 及完整 audit，不改变失败标准。
+
+## 第七十一轮实际复审记录
+
+- 基线正文 blob 2c02255a3ec97a1acbe259ee0b270cb380aca4e0。I998 补有界密度差的 Kolmogorov 锐振幅稳定性，给出 Lipschitz 三角形下界、凸序可比较的交替三角形锐例及平方根指数最优性，明确绝对连续性条件；不主张 W1 系数最优。核对同源索引已有 I516/I990/I991 关联，在正文补可点击母式导航，不重复计数；保留编号、章序、模板，更新1行台账；未新增外部文献核验。
+- 实际本地执行 audit-publication-round71.py：20638项计数断言通过（有理数分段常密度对、精确内部极值、凸序与交替三角形锐例；复合断言计一项），Git blob 2117bd6d5174d2b8df4dcb4327d254468b0deb75。实际重跑第70轮1610项通过，本地 blob 95784106814f63d3a8d0c78fa30f2d6577e10338 与远端一致；共22248项，未重跑其他历史脚本。有限测试不替代一般证明。
+- 连接器静态扫描更新后正文：1000个唯一专题编号、447处专题引用均有目标、显式 begin/end 环境栈配对通过。局部新增证明已用 ctexart + XeLaTeX 实际编译为1页 PDF，并渲染检查中文和公式，无明显裁切或缺字；不是 ElegantBook 整书验收。
+- 第70轮 CI 49211548524 的 audit/build/quick-audit 三作业均失败且 steps 为 null；实际取 build 与 quick-audit 日志均返回404 BlobNotFound。当前本地 xelatex、latexmk 存在，kpsewhich elegantbook.cls 无输出，git ls-remote 报 Could not resolve host: github.com。远端模板文件存在，但未取得完整本地源码，远端失败根因未定位。第71轮接入原完整 audit 及 quick-audit，保留模板与原失败判定。整书编译、PDF逐页视觉验收和全书实质去重仍未完成。
