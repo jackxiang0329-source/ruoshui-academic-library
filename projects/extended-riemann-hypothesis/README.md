@@ -1,8 +1,8 @@
 # 扩展黎曼猜想：基础与证明导读
 
-## 最新正式版本（第54轮）
+## 最新正式版本（第55轮）
 
-本项目依据用户提供的145页英文文稿 *The extended Riemann hypothesis for Dedekind zeta functions* 整理中文数学讲义。第54轮转入出版级精简整合：**正式讲义244页**（较第53版306页减少62页），**独立研究审计资料66页**。保留8讲本科前置知识、原文20节及附录A、125处显式公式编号、79处原文陈述标记、40条书目。第37—53轮全部详细审计及历史质检成果另册保存，不再累加到正式讲义。第18章关键插值、探针截断和仿射分享推导已原位补充。
+本项目依据用户提供的145页英文文稿 *The extended Riemann hypothesis for Dedekind zeta functions* 整理中文数学讲义。第54轮转入出版级精简整合：**正式讲义244页**（较第53版306页减少62页），**独立研究审计资料66页**。保留8讲本科前置知识、原文20节及附录A、125处显式公式编号、79处原文陈述标记、40条书目。第37—53轮全部详细审计及历史质检成果另册保存，不再累加到正式讲义。第18章关键插值、探针截断和仿射分享推导已原位补充。第55轮对照原文第120—123页补严浅点控制器替换、滤波门分母与共享边界、两个因子的水平误差估计，正式讲义仍244页、资料册66页。
 
 当前仍为教学型中文研读稿，并非完整逐句终审译本；原文所声称的证明和 [ATG]、[Geom]、[ACH] 等依赖文献尚未完整独立核验。不能将本讲义作为相关猜想已获数学界认可的依据。
 
@@ -11,7 +11,7 @@
 - 正式讲义：[`main.tex`](main.tex)（唯一正式入口）。
 - 研究审计资料：[`audit-supplement.tex`](audit-supplement.tex)，通过 [`audit_collection.tex`](audit_collection.tex) 纳入第37—53轮审计。
 - [项目总指令](PROJECT_INSTRUCTIONS.md)（第54轮起适用出版级精简整合规则）。
-- [第54轮详细验收记录](AUDIT_ROUND_54.md)。
+- [第55轮详细验收记录](AUDIT_ROUND_55.md)；[第54轮精简整合记录](AUDIT_ROUND_54.md)。
 
 在项目目录执行：
 
@@ -19,11 +19,16 @@
 bash build.sh
 ```
 
-需要 XeLaTeX、TeX Live、CTeX、AMS 数学宏包、NewTX Math、TikZ、tcolorbox、Python3、Poppler 及 Liberation Serif、Liberation Sans、Noto Serif CJK SC、Noto Sans CJK SC、AR PL KaitiM GB 字体。脚本执行全部第39—53轮有限回归，分别至少三轮编译两册，检查封面、目录、日志与PDF，产出 `main.pdf` 和 `audit-supplement.pdf`。第54轮本地实际完整构建通过，536083项有限回归全部通过，两册最终日志无溢出、缺字或未解析引用警告，保留既有非致命xeCJK字体提示。远端CI与本地结果分开验收。PDF不入库。
+需要 XeLaTeX、TeX Live、CTeX、AMS 数学宏包、NewTX Math、TikZ、tcolorbox、Python3、Poppler 及 Liberation Serif、Liberation Sans、Noto Serif CJK SC、Noto Sans CJK SC、AR PL KaitiM GB 字体。脚本执行全部第39—53轮有限回归，分别至少三轮编译两册，检查封面、目录、日志与PDF，产出 `main.pdf` 和 `audit-supplement.pdf`。第54轮本地实际完整构建通过，536083项有限回归全部通过，两册最终日志无溢出、缺字或未解析引用警告，保留既有非致命xeCJK字体提示。第55轮两册分别实际完成三轮编译，536083项历史回归通过；build.sh首次运行受执行时限中断，资料册后两轮单独完成，最终严格日志及文本检查通过。远端CI与本地结果分开验收。PDF不入库。
 
 ## 后续精译与精简原则
 
 以220—250页为阶段性篇幅目标，优先原位精译、校正和去重，不因页数牺牲必要证明或前置知识。后续优先核验引理18.2、几何探针、排序提升及控制器，并继续全文逐句精译和专业终审；详细外部依赖审计单独存档，有必要的推导原位融入正文。有限回归不是独立证明。
+
+## 第55轮验收（2026-12-14）
+
+- 正式讲义244页，独立审计册66页；公式编号、陈述及章节结构不变，未新增正文审计章节。
+- 详见 [AUDIT_ROUND_55.md](AUDIT_ROUND_55.md)。主稿 Git blob `af890f971575dc299d688cc00f7dd15e566b5d76`。
 
 ## 历史验收记录（以下为各轮当时的实际记录）
 
