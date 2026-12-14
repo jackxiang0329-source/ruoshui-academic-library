@@ -409,3 +409,9 @@
 - 基线正文 blob 84e72e0372d87fdfbe733f34210112f865efc2c3。I1000 补小区间 Chebyshev 离散余弦系数与同时增长的低阶矩统一估计、Jackson 核的直接 Lipschitz 逼近证明及概率测度存在性恢复规则，结合第54轮下界建立全区间统一有界绝对噪声模型的 W1 minimax 对数误差阶；上界仅需 O(log(1/epsilon)) 个预定正节点。不声称最优常数、高效浮点算法或文献新颖性。I997 增补固定阶矩和完整测度恢复区别及交叉引用；I324 简化概率体积归一化记号。更新3行台账及术语索引，保留全部编号、章序和模板。
 - 本地实际运行 audit-publication-round55.py：243项精确多项式系数、2005项100位工作精度离散余弦正交与矩恢复及证书检查、76项精确 Jackson 核 Fourier 系数断言，共2324项通过；实际重跑第54轮3540项通过，合计5864项。第55轮脚本本地 Git blob cb86f19ea9f506743b5853002c173d6e4b12eddd。有限检查不替代解析证明，未重跑更早测试，未新增外部文献核验。
 - 第54轮 CI 49192864987 的 audit/build 均失败且 steps 返回空；本地实测 xelatex、latexmk 存在，但 kpsewhich 未找到 elegantbook.cls，git ls-remote 仍报 Could not resolve host: github.com。未完成整书编译或视觉验收；新增脚本接入既有 CI，不修改 runner 或模板。出版终验未完成。
+
+## 第五十六轮实际复审记录
+
+- 基线正文 blob e8fd0aab140c23bb802ae601dee0b95eb2eeeeac。I328 补 q=e^{-h} 经典极限一阶系数，分 s>=3 支配收敛和 s=2 临界 Riemann 和，给出额外 -1/2 的尾部修正。I997 补有理 Chebyshev 核、部分分式系数总变差指数界与固定阶矩差渐近式，建立统一绝对噪声下固定 k 的匹配 minimax 阶 Theta_k(epsilon log(1/epsilon)^{2k})，区分完整测度恢复、最优常数和文献新颖性；I1000 更新交叉引用。更新3行台账及术语索引，不改编号、章序及模板。
+- 实际本地执行 audit-publication-round56.py：469项精确有理数核、部分分式、总变差与矩系数断言，49项双精度 q-Zeta 定义级数一阶收敛检查，共518项通过。初次最细 h=1/512 对 s=8 未达到末点 0.04 误差阈值；增补 h=1/1024 并保留阈值后通过。另实际重跑第55轮2324项通过，合计2842项。本地 Git blob 分别为 5b867dc3a8b4fd09dd0bdcd9368e760895dbc967、cb86f19ea9f506743b5853002c173d6e4b12eddd。有限检查不替代解析证明，未重跑更早测试，未新增外部文献核验。
+- 第55轮 CI 49193305524 的 audit/build 均失败且 steps 为空。本地实际检查 xelatex、latexmk 存在，kpsewhich 未找到 elegantbook.cls，git ls-remote 仍报 Could not resolve host: github.com。未完成整书编译或视觉验收；新增脚本接入既有 CI，不修改 runner 或模板，出版终验未完成。
