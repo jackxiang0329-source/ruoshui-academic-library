@@ -2,20 +2,20 @@
 
 ## 内容与进度
 
-本项目依据用户提供的 145 页英文文稿 *The extended Riemann hypothesis for Dedekind zeta functions* 整理中文数学讲义。第四十五版基于完整源码实际整书编译，共 276 页；全部新增依赖审计正文均已纳入本次完整验收，保留八讲本科前置知识，累计补充一百一十二个算例（含审计算例）；原文20节及附录已覆盖详细教学型译读，第1—20节及附录A已完成第一轮逐段审校，40条书目已对照原文整理，仍未完成全书专业终审。
+本项目依据用户提供的 145 页英文文稿 *The extended Riemann hypothesis for Dedekind zeta functions* 整理中文数学讲义。第四十六版基于完整源码实际整书编译，共 280 页；全部新增依赖审计正文均已纳入本次完整验收，保留八讲本科前置知识，累计补充一百一十四个算例（含审计算例）；原文20节及附录已覆盖详细教学型译读，第1—20节及附录A已完成第一轮逐段审校，40条书目已对照原文整理，仍未完成全书专业终审。
 
-**当前为第四十五批研读稿，已进入深度依赖审计阶段，仍不是完整逐句终审译本。** 原文所声称的证明以及 [ATG]、[Geom]、[ACH] 等依赖文献尚未独立核验；不能将本讲义作为相关猜想已获数学界认可的依据。
+**当前为第四十六批研读稿，已进入深度依赖审计阶段，仍不是完整逐句终审译本。** 原文所声称的证明以及 [ATG]、[Geom]、[ACH] 等依赖文献尚未独立核验；不能将本讲义作为相关猜想已获数学界认可的依据。
 
 ## 编译
 
-主文件 `main.tex` 包含封面 TikZ、目录、正文、公式和主要参考文献，并通过 `\input{audit_round_39.tex}`、`\input{audit_round_40.tex}`、`\input{audit_round_41.tex}`、`\input{audit_round_42.tex}`、`\input{audit_round_43.tex}`、`\input{audit_round_44.tex}`、`\input{audit_round_45.tex}` 纳入新增依赖审计。请在项目目录内编译。使用 XeLaTeX；需要 TeX Live、CTeX、AMS 数学宏包、NewTX Math、TikZ、tcolorbox 等，以及 Liberation Serif、Liberation Sans、Noto Serif CJK SC、Noto Sans CJK SC、AR PL KaitiM GB 字体。
+主文件 `main.tex` 包含封面 TikZ、目录、正文、公式和主要参考文献，并通过 `\input{audit_round_39.tex}`、`\input{audit_round_40.tex}`、`\input{audit_round_41.tex}`、`\input{audit_round_42.tex}`、`\input{audit_round_43.tex}`、`\input{audit_round_44.tex}`、`\input{audit_round_45.tex}`、`\input{audit_round_46.tex}` 纳入新增依赖审计。请在项目目录内编译。使用 XeLaTeX；需要 TeX Live、CTeX、AMS 数学宏包、NewTX Math、TikZ、tcolorbox 等，以及 Liberation Serif、Liberation Sans、Noto Serif CJK SC、Noto Sans CJK SC、AR PL KaitiM GB 字体。
 
 ```sh
 xelatex -halt-on-error -interaction=nonstopmode main.tex
 xelatex -halt-on-error -interaction=nonstopmode main.tex
 ```
 
-也可在项目目录执行 `bash build.sh`，自动完成第39—45轮有限回归、重复编译、日志与PDF基本检查。第四十五轮已在本地完整运行通过；远端CI仍未通过，详见第四十五轮审校记录。
+也可在项目目录执行 `bash build.sh`，自动完成第39—46轮有限回归、重复编译、日志与PDF基本检查。第四十六轮已在本地完整运行通过；远端CI仍未通过，详见第四十六轮审校记录。
 
 ## 第一版验收（历史记录）
 
@@ -26,7 +26,7 @@ xelatex -halt-on-error -interaction=nonstopmode main.tex
 
 ## 后续精译顺序
 
-正文20节及附录A已完成第一轮逐段审校，书目已对照原文整理，第三十七轮建立第一阶段核心依赖审计及待核验的证明义务。第三十八轮已补充[ACH]高度估计的条件归约、局部包络及同时选择审计。第三十九轮已补充A2、A4—A6、A8节的局部代数与误差预算审计。第四十轮恢复读取原论文原始TeX，核对第3节共同基本域量词与随机依赖，并独立补全共享位网络的有限切割秩等式。第四十一轮核查第4节共同泛函、地方权重、局部最大值、差额及剩余域初始斜率，新增严格整书构建脚本与CI。第四十二轮已恢复整书编译，补全模谱分块比较、格分离与齐次极小性，第四十三轮补全中点插入的整块下降及方格估计的边界积分、插值、反射耦合和卷积预算；第四十四轮补全统一块提升的格舍入、二阶矩及迹和同余预算；第四十五轮补全A5边界截断、共同减项、非负权重有限生成、固定批次和范数预算，以及A4微观谱极限的对角选点；下一轮优先核查严格谱比较、谱空间扩张与方格引理的全局条件。完整逐句译审、出版级终审及原文主定理和关键外部依赖的独立证明核验尚未完成。
+正文20节及附录A已完成第一轮逐段审校，书目已对照原文整理，第三十七轮建立第一阶段核心依赖审计及待核验的证明义务。第三十八轮已补充[ACH]高度估计的条件归约、局部包络及同时选择审计。第三十九轮已补充A2、A4—A6、A8节的局部代数与误差预算审计。第四十轮恢复读取原论文原始TeX，核对第3节共同基本域量词与随机依赖，并独立补全共享位网络的有限切割秩等式。第四十一轮核查第4节共同泛函、地方权重、局部最大值、差额及剩余域初始斜率，新增严格整书构建脚本与CI。第四十二轮已恢复整书编译，补全模谱分块比较、格分离与齐次极小性，第四十三轮补全中点插入的整块下降及方格估计的边界积分、插值、反射耦合和卷积预算；第四十四轮补全统一块提升的格舍入、二阶矩及迹和同余预算；第四十五轮补全A5边界截断、共同减项、非负权重有限生成、固定批次和范数预算，以及A4微观谱极限的对角选点；第四十六轮核对普通严格谱比较、扩域、子集归一化及曲率的条件推导；下一轮优先核查移位交叉分解、模谱平坦存在性及全局高度依赖。完整逐句译审、出版级终审及原文主定理和关键外部依赖的独立证明核验尚未完成。
 
 ## 第二版验收（2026-12-13）
 
@@ -373,3 +373,10 @@ xelatex -halt-on-error -interaction=nonstopmode main.tex
 - 新增18774项有限回归，第39—45轮全量重跑291931项全部通过，见 [audit_round_45.py](audit_round_45.py)。
 - **整书XeLaTeX连续两轮实际编译成功，276页。** 本地 [build.sh](build.sh) 完整通过，最终无Overfull、Underfull、缺字或未解析引用警告，仍有两项既有非致命xeCJK提示。目录为单页；新增审计正文四页。编译主稿Git blob `d32688034631b59645a333ca0411d89247244c2e`。
 - [GitHub Actions运行49245259784](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/49245259784) 仍为failure；本地整书构建通过。[第四十五轮审校记录](AUDIT_ROUND_45.md)。严格谱比较、方格引理、ERH主定理独立核验及全文专业终审仍未完成。PDF不入库。
+
+## 第四十六版验收（2026-12-14）
+
+- 对照[ATG]命题3.1与[Geom] prices.tex、curvature.tex，补全有序代数分离、催化比较、扩域下降、子集归一化及曲率条件推导；新增2个算例，累计114个。
+- 新增11506项有限回归，第39—46轮全量重跑303437项全部通过，见 [audit_round_46.py](audit_round_46.py)。
+- **整书XeLaTeX连续两轮实际编译成功，280页。** 本地 [build.sh](build.sh) 完整通过，最终无Overfull、Underfull、缺字或未解析引用警告，仍有两项既有非致命xeCJK提示。目录一页，新增审计四页。编译主稿Git blob `743c476e401dff7f12da6bdafb95068d31c51eef`。
+- [GitHub Actions运行49250425261](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/49250425261) 仍为failure；本地整书构建通过。[第四十六轮审校记录](AUDIT_ROUND_46.md)。交叉分解、模谱平坦存在性、全局高度及ERH主定理独立核验和全文专业终审仍未完成。PDF不入库。
