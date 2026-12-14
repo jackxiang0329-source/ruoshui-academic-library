@@ -439,3 +439,9 @@
 - 基线正文 blob 426fbd6671bf8cc183533b06baf3f731603bce0a。I984 补正迹类谱投影层积分证明，将有限谱平方误差上界 KV/N 改进为全部有序谱平方和 V/N；I986 用三重 Rolle 定理的 Hermite 余项推广固定前两阶矩锐界至三阶导数定号的 C^3 函数，区分严格等号、非严格符号与退化情形。保留原编号、章序、模板，不另计同源母积分。更新2行台账。
 - 实际本地运行 audit-publication-round60.py：2250项二维正谱有理旋转检查、5712项离散概率矩和 Hermite 缺口断言，共7962项通过（计复合断言为一项）；本地脚本 Git blob ca79f151774b33d733a96fd85a594441d60ffe91。有限检查不替代解析证明，未重跑旧脚本，未新增外部文献核验。
 - 本地实际检查 xelatex、latexmk 存在，kpsewhich 未找到 elegantbook.cls，git ls-remote 仍报 Could not resolve host: github.com。已核第52轮 CI 两作业失败，build 日志下载返回404；尚未定位历轮构建失败根因。未整书编译或 PDF 视觉验收；第60轮脚本接入原 CI，出版终验未完成。
+
+## 第六十一轮实际复审记录
+
+- 基线正文 blob 39cb263ffed18628731248abb76fd27a157b85eb。I984 从 Ky Fan 变分与第60轮全谱平方误差界推出有序谱绝对误差和的谱尾证书及均值收敛；补多项式谱尾的安全速率，区分算子迹范数。I986 从 Hermite 缺口、最近接触点投影和固定均值条件推出 W1 平方稳定性，给出显式安全常数及退化情形，不主张常数最优。保留原编号、章序、模板，不另计同源母积分。更新2行台账。
+- 实际本地执行 audit-publication-round61.py：20412项精确有限谱随机样本期望与谱尾断言、4284项精确离散矩及 Wasserstein 距离断言，共24696项通过。本地 Git blob f24fcf0bde6f3e2865aa3b17511bf3d8f60613f6，与远端脚本一致。有限检查不替代一般解析证明；未重跑旧脚本，未新增外部文献核验。
+- 第60轮 CI 49205999858 的 audit/build 均失败且步骤为空，build 日志下载返回404。核实模板在仓库中存在；本地 xelatex、latexmk、ctex.sty 可用，但本地无 elegantbook.cls，git ls-remote 仍无法解析 github.com。修复 build.sh 原预检条件组可能掩盖中间命令失败的问题：逐项累计必需命令及 TeX 文件缺失，显式返回失败。实际执行 bash -n 通过，在缺模板的本地测试目录运行，预检记录 Missing TeX file: elegantbook.cls 并返回1；本地 Git blob 4d144e7c1100e98d3e7b7f6d6b4974f0a87c064b 与远端一致。该修复不等同于远端失败根因定位。新增第61轮 CI 专项回归，保留模板、runner及原有失败判定。未完成整书编译或 PDF 视觉验收，出版终验未完成。
