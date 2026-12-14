@@ -679,3 +679,11 @@
 - 本地实际运行 audit-publication-round94.py：mpmath 50位工作精度及 Fraction 精确有理数，387/387断言通过，比较容差1e-35，最大归一化比较差异2.73806673196e-51。独立降维49、Poisson 方程49、正性49、对角求值8、Abel 界20、有符号余项28、更新方程正性80、回返级数夹逼12、对数界6、首返概率界6、Wallis 系数80。首次运行极小级数尾项的严格浮点比较失败，改为使用既定容差后重跑通过；非浮点区间认证。覆盖有限格点、截断阶数及实参数，不是一般证明替代。脚本 blob 1653ec0e4fd9d56dbb8e7f5aed4a975fedd694db；接入完整 audit，quick-audit 不变，未重跑历史测试。
 - 静态扫描：1000个唯一专题、494处显式专题超链接均有目标，显式 begin/end 环境配对。四个新增摘录 blob 4e4f1087b11bc4797e5542dfa8fb74d0be2b0b23、dae80bc0e02844eb758a4c89b959924a977d4d1d、a7a15dca53b5fd5046d66c37cc21b6f919fb707e、53cb8aad974ef192dcbd308205c461df0e6a6c1a 与本地实际编译文本一致；ctexart+XeLaTeX 两遍编译2页 A4，日志无 Overfull、Missing character、Undefined control sequence，逐页渲染检查未见明显裁切或缺字。非 ElegantBook 整书验收。
 - 远端整书编译、全书实质去重、全面文献核验与逐页终审尚未完成；未改模板、runner 或失败判定。
+
+
+## 第九十五轮实际复审记录
+
+- 基线 f0a3f70d553812a362803d63b91bfd22a72cac47，正文 blob 4259d34389af6e07497d65152304fa5d8abb97fd。I749 补 Legendre 矩有理式、正项级数及显式截断界；I750 补对数矩级数、绝对尾界及正负项区别；I751 补有理逼近方向及纯有理误差；I752 补严格对数凸性、相邻积分比值锐极限及改进上界。更新4行台账、4项索引说明和既有同源关系，保留1259条关系、原编号、模板与章序。未新增外部文献定点核验，保留素数定理依赖。
+- 本地实际执行 audit-publication-round95.py：Fraction 精确有理数及 mpmath 1.3.0，100位工作精度，580/580断言通过。精确 Legendre 矩225、导数矩189、公分母18、U/V 级数尾界各36、Zeta 有理逼近各8、相邻比值16、严格对数凸14、改进上界14、直接一维矩/对数矩求积各8；16个求积等式在工作精度下归一化比较差异均为0（容差1e-75，不表示精确零误差）。覆盖 n=0..8、有限整数矩、有限截断和 n=0..3 的直接一维积分；未直接求积原三重积分、验证所有复参数或严格认证浮点舍入。脚本 blob 1003b46d33e16611d018e289903dac27744a8cd5。接入完整 audit，quick-audit 不变，未重跑全部历史测试。
+- 静态扫描：1000个唯一专题、494处显式专题超链接均有目标，显式 begin/end 环境配对。新增摘录 blob f8f6449052aad89c5f83985133b11c1850459ff8、3ec01d81b3da5a54aaf3698fcae6424150efb334、843d333721de3b4cdb93248567839204fe129381、fd646184d14959a84b07839a12b787f8b5159ced 与本地实编译文本一致；ctexart+XeLaTeX 两遍编译2页 A4，日志未见 Overfull、Missing character、Undefined control sequence，逐页渲染检查未见明显裁切或缺字。非 ElegantBook 整书验收。
+- 第94轮 CI 49234322561 的 build、audit、quick-audit 均失败且 steps 均为 null；未定位远端根因，未改模板、runner 或失败判定。整书构建、实质去重、全面文献核验及逐页验收仍待完成。
