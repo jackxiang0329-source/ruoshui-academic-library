@@ -2,18 +2,20 @@
 
 ## 内容与进度
 
-本项目依据用户提供的 145 页英文文稿 *The extended Riemann hypothesis for Dedekind zeta functions* 整理中文数学讲义。第三十八版最后一次完整编译共 251 页；第三十九、四十批分别新增三页、四页独立编译审计正文，整书页数待复编，保留八讲本科前置知识，累计补充一百零三个算例（含审计算例）；原文20节及附录已覆盖详细教学型译读，第1—20节及附录A已完成第一轮逐段审校，40条书目已对照原文整理，仍未完成全书专业终审。
+本项目依据用户提供的 145 页英文文稿 *The extended Riemann hypothesis for Dedekind zeta functions* 整理中文数学讲义。第三十八版最后一次完整编译共 251 页；第三十九至四十一批分别新增三页、四页、三页独立编译审计正文，整书页数待复编，保留八讲本科前置知识，累计补充一百零四个算例（含审计算例）；原文20节及附录已覆盖详细教学型译读，第1—20节及附录A已完成第一轮逐段审校，40条书目已对照原文整理，仍未完成全书专业终审。
 
-**当前为第四十批研读稿，已进入深度依赖审计阶段，仍不是完整逐句终审译本。** 原文所声称的证明以及 [ATG]、[Geom]、[ACH] 等依赖文献尚未独立核验；不能将本讲义作为相关猜想已获数学界认可的依据。
+**当前为第四十一批研读稿，已进入深度依赖审计阶段，仍不是完整逐句终审译本。** 原文所声称的证明以及 [ATG]、[Geom]、[ACH] 等依赖文献尚未独立核验；不能将本讲义作为相关猜想已获数学界认可的依据。
 
 ## 编译
 
-主文件 `main.tex` 包含封面 TikZ、目录、正文、公式和主要参考文献，并通过 `\input{audit_round_39.tex}`、`\input{audit_round_40.tex}` 纳入新增依赖审计。请在项目目录内编译。使用 XeLaTeX；需要 TeX Live、CTeX、AMS 数学宏包、NewTX Math、TikZ、tcolorbox 等，以及 Liberation Serif、Liberation Sans、Noto Serif CJK SC、Noto Sans CJK SC、AR PL KaitiM GB 字体。
+主文件 `main.tex` 包含封面 TikZ、目录、正文、公式和主要参考文献，并通过 `\input{audit_round_39.tex}`、`\input{audit_round_40.tex}`、`\input{audit_round_41.tex}` 纳入新增依赖审计。请在项目目录内编译。使用 XeLaTeX；需要 TeX Live、CTeX、AMS 数学宏包、NewTX Math、TikZ、tcolorbox 等，以及 Liberation Serif、Liberation Sans、Noto Serif CJK SC、Noto Sans CJK SC、AR PL KaitiM GB 字体。
 
 ```sh
 xelatex -halt-on-error -interaction=nonstopmode main.tex
 xelatex -halt-on-error -interaction=nonstopmode main.tex
 ```
+
+也可在项目目录执行 `bash build.sh`，自动完成第39—41轮有限回归、重复编译、日志与PDF基本检查。GitHub Actions 已配置专用工作流；首次运行未成功，详见第四十一轮审校记录。
 
 ## 第一版验收（历史记录）
 
@@ -24,7 +26,7 @@ xelatex -halt-on-error -interaction=nonstopmode main.tex
 
 ## 后续精译顺序
 
-正文20节及附录A已完成第一轮逐段审校，书目已对照原文整理，第三十七轮建立第一阶段核心依赖审计及待核验的证明义务。第三十八轮已补充[ACH]高度估计的条件归约、局部包络及同时选择审计。第三十九轮已补充A2、A4—A6、A8节的局部代数与误差预算审计。第四十轮恢复读取原论文原始TeX，核对第3节共同基本域量词与随机依赖，并独立补全共享位网络的有限切割秩等式。下一轮优先补做整书编译，继续核查第4节共同泛函、模谱扩张、方格紧致性与统一提升。完整逐句译审、出版级终审及原文主定理和关键外部依赖的独立证明核验尚未完成。
+正文20节及附录A已完成第一轮逐段审校，书目已对照原文整理，第三十七轮建立第一阶段核心依赖审计及待核验的证明义务。第三十八轮已补充[ACH]高度估计的条件归约、局部包络及同时选择审计。第三十九轮已补充A2、A4—A6、A8节的局部代数与误差预算审计。第四十轮恢复读取原论文原始TeX，核对第3节共同基本域量词与随机依赖，并独立补全共享位网络的有限切割秩等式。第四十一轮核查第4节共同泛函、地方权重、局部最大值、差额及剩余域初始斜率，新增严格整书构建脚本与CI。下一轮继续恢复整书编译、核查模谱扩张、方格紧致性及统一提升。完整逐句译审、出版级终审及原文主定理和关键外部依赖的独立证明核验尚未完成。
 
 ## 第二版验收（2026-12-13）
 
@@ -337,3 +339,10 @@ xelatex -halt-on-error -interaction=nonstopmode main.tex
 - 144151组有限回归通过，见 [audit_round_40.py](audit_round_40.py)。[新增审计正文](audit_round_40.tex) 独立预览连续两轮 XeLaTeX 成功，4页全部渲染检查，最终无Overfull、Underfull、缺字或未解析引用警告，仅原有两项非致命xeCJK提示。
 - 主稿已接入第四十轮审计并修订前言；新增TeX及测试脚本本地与远程Git blob一致。受本地DNS限制，尚未完成整书复编，最后完整编译记录仍为第38版251页。
 - [第四十轮审校记录](AUDIT_ROUND_40.md)。有限网络切割秩证明独立补全，不等于独立核验高斯切割定理、全局高度估计、ERH主定理或全书逐句译审。PDF不入库。
+
+## 第四十一版审校（2026-12-14）
+
+- 对照原论文第4节及[ACH]定理A.1，补全局部泛函紧致性、最大值可取性、扩域比较、射影高度、差额预算及整提升独立性；新增二点对角张量算例，累计104个。
+- 25685组有限回归通过，见 [audit_round_41.py](audit_round_41.py)。[新增审计正文](audit_round_41.tex) 独立预览连续两轮XeLaTeX成功，3页全部渲染检查，最终无Overfull、Underfull、缺字或未解析引用警告。
+- 新增 [build.sh](build.sh) 与专用GitHub Actions工作流。首次运行 [49228273583](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/49228273583) 结论failure，无步骤记录、日志404、无产物；整书编译未通过验收，最近完整编译仍为第38版251页。
+- [第四十一轮审校记录](AUDIT_ROUND_41.md)。共同H的存在仍依赖外部比较定理，完整逐句终审、ERH主定理及外部定理独立核验尚未完成。PDF不入库。
