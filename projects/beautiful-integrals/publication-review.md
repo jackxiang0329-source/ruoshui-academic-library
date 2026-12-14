@@ -514,3 +514,10 @@
 - 实际本地执行 audit-publication-round71.py：20638项计数断言通过（有理数分段常密度对、精确内部极值、凸序与交替三角形锐例；复合断言计一项），Git blob 2117bd6d5174d2b8df4dcb4327d254468b0deb75。实际重跑第70轮1610项通过，本地 blob 95784106814f63d3a8d0c78fa30f2d6577e10338 与远端一致；共22248项，未重跑其他历史脚本。有限测试不替代一般证明。
 - 连接器静态扫描更新后正文：1000个唯一专题编号、447处专题引用均有目标、显式 begin/end 环境栈配对通过。局部新增证明已用 ctexart + XeLaTeX 实际编译为1页 PDF，并渲染检查中文和公式，无明显裁切或缺字；不是 ElegantBook 整书验收。
 - 第70轮 CI 49211548524 的 audit/build/quick-audit 三作业均失败且 steps 为 null；实际取 build 与 quick-audit 日志均返回404 BlobNotFound。当前本地 xelatex、latexmk 存在，kpsewhich elegantbook.cls 无输出，git ls-remote 报 Could not resolve host: github.com。远端模板文件存在，但未取得完整本地源码，远端失败根因未定位。第71轮接入原完整 audit 及 quick-audit，保留模板与原失败判定。整书编译、PDF逐页视觉验收和全书实质去重仍未完成。
+
+## 第七十二轮实际复审记录
+
+- 基线正文 blob 949cb8ba755f40777e15f77c4749833cb9cf967d。I1000 增补任意固定有限非负 Stieltjes 节点的无噪不可辨识性，用 Lagrange 系数消去构造交替符号概率测度，推出 W1 最坏误差下界，覆盖重复和零节点；明确不外推任意自适应策略及不主张最优常数。补 I997/I990/I516 同源导航，不重复计共同母式；保留编号、章序、模板，更新一行台账；未新增外部文献核验。
+- 实际本地运行 audit-publication-round72.py：9367项计数断言通过（有理采样节点、归一与符号、精确采样一致、离散 W1 下界；复合断言计一项），Git blob 721f12ad93b9f0d486ff5749c4c3f47fcaf8aff4。实际重跑第71轮20638项通过，blob 2117bd6d5174d2b8df4dcb4327d254468b0deb75；共30005项。未重跑其他历史脚本，有限测试不替代一般证明。
+- 连接器静态扫描更新后正文：1000个唯一专题编号、450处专题引用均有目标，显式 begin/end 环境栈配对通过。新增证明用 ctexart + XeLaTeX 实际编译为1页 A4 PDF，渲染检查无明显裁切或缺字，日志无 Overfull 或 Missing character；不等同 ElegantBook 整书编译。
+- 第71轮 CI 49212119756 已失败，build/audit/quick-audit 三作业 steps 为 null。实际本地 xelatex、latexmk 存在，kpsewhich elegantbook.cls 无输出，git ls-remote 报 Could not resolve host: github.com；未取得完整本地源码或远端失败根因。第72轮接入原完整 audit 及 quick-audit，不改变模板和失败判定；整书编译、PDF逐页视觉验收、全书实质去重及文献终审尚未完成。
