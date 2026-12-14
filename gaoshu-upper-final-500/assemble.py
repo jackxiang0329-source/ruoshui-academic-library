@@ -128,7 +128,7 @@ def assemble():
     indexed_ids = [num for tags in index.values() for ids in tags.values() for num in ids]
     expected = {prefix + num for _, prefix, _, _, _ in SPECS for num in EXPECTED_IDS}
     require(len(indexed_ids) == 500 and set(indexed_ids) == expected, "知识点索引缺号或重号")
-    lines = [r"\chapter*{知识点索引}", r"\addcontentsline{toc}{chapter}{知识点索引}",
+    lines = [r"\chapter*{知识点索引}", r"\markboth{知识点索引}{}", r"\addcontentsline{toc}{chapter}{知识点索引}",
              "题号对应试题篇及答案解析篇。知识点按七个教学模块归类。"]
     for chapter, tags in index.items():
         lines.append(r"\section*{" + chapter + "}")
