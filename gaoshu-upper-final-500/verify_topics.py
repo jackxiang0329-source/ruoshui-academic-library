@@ -9,6 +9,9 @@ ROOT = Path(__file__).resolve().parent
 # 第十八至二十二轮新标准编者初评：选择具有非例行构造、严格锐界/反例或多层推理的题目。
 # 旧版“压轴”标签不自动等价于竞赛级；所有未复评项保持待复评。
 COMPETITION = {
+    'TK037':'任意退化阶下先证明中值点唯一及尺度，再以非零缩放导数严格反演三阶位置；双系数可唯一恢复',
+    'TK085':'斜率尺度代换、端点层对数发散分离及一致加权误差界，提取精确有限部分',
+    'TK099':'能量降阶与周期构造，奇异积分正则分解，严格分离对数发散和常数项',
     'TK005':'混合偏导严格符号控制交换优化，再对最优排列分别计算求积偏差',
     'TK008':'非线性坐标变换后求任意阶唯一拼接系数，正系数递推排除更高阶光滑',
     'TK014':'由正切微分递推与半角恒等式推导系数，证明全区间正余项、严格单调及最佳常数',
@@ -339,6 +342,7 @@ def rows():
                 records.append((id,ch,level,tag,'竞赛级编者初审' if id in COMPETITION else '待竞赛标准逐题复评' if level=='压轴' else '非竞赛压轴',COMPETITION.get(id,''),questions[n]))
     assert len(records)==500 and len({r[0] for r in records})==500
     assert len({r[3] for r in records})==500,'主考点标签有重复'
+    assert len(COMPETITION)==300, '竞赛级编者初审数必须为300'
     assert set(COMPETITION)<= {r[0] for r in records}
     return records
 
