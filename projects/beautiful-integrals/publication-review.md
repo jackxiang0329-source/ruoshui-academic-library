@@ -577,3 +577,10 @@
 - 本地实际执行 audit-publication-round80.py：mpmath 1.3.0，80位工作精度，405/405项有限回归断言通过（绝对容差 1e-70），覆盖9个互补模数、0至8轮逆推；不等于严格区间计算或全书回归。新增脚本接入完整 audit，quick-audit 不变。
 - 静态扫描：1000个唯一专题、468处显式专题超链接目标存在，显式 begin/end 环境配对通过。新增核心证明用 ctexart + XeLaTeX 实编译单页并渲染检查，未见明显裁切或缺字，日志无 Overfull、Missing character、Undefined control sequence。非 ElegantBook 整书验收。
 - 第79轮 CI 49219042086 三作业失败，steps 为 null，build 日志下载返回 404 BlobNotFound。当前本地 kpsewhich elegantbook.cls 无输出；未定位远程失败根因，未改模板、runner 或验收标准。全书编译、逐页终审、全书实质去重及完整文献终审仍待完成。
+
+## 第八十一轮实际复审记录
+
+- 基线 b8653a67646c4763946910c38d10f01cff6d44c1，正文 blob 6ffba25076584c3652d5b5e3c33bc709a4013eee。I176 增补正参数域全部混合导数公式与严格完全单调性、齐次 Euler 恒等式、单零边界切向微分及平方根误差证书。零参数方向右差商趋于负无穷，与连续性不矛盾；误差界不在双零边界一致。保留编号、章序和原文献标签；本轮为正文独立推导，未全面复核文献或实质去重。
+- 实际本地运行 audit-publication-round81.py：mpmath 1.3.0、60位十进制工作精度，244/244项断言通过，比较判据 |差|/max(1,|参考值|)<1e-43，最大归一化差异1.5229069e-61；本地 git hash-object 656752632158563f7ac5a7463fbeebbdb9c418c5。首次直接无穷区间积分在零阶比较失利（约5.77e-33），将导数核作有限区间换元后通过，未放宽容差。有限回归只覆盖总阶不超过3的4组正参数及4组边界参数，不是严格舍入认证；未重跑全部历史脚本。脚本接入完整 audit，quick-audit 不变。
+- 静态扫描：1000个唯一专题、468处显式专题超链接均有目标，显式 begin/end 环境配对。核心证明用 ctexart+XeLaTeX 编译单页 A4，实际渲染检查未发现明显缺字裁切，日志无 Overfull、Missing character、Undefined control sequence；正文补明极限 h 向零的方向，未整书编译。
+- 第80轮 CI 49220496373 三作业失败，steps 均为 null；本地 xelatex 可用，kpsewhich elegantbook.cls 无输出。未改模板、runner 或失败判定，未确定远端失败根因。整书编译、逐页终审、全书实质去重及全面文献终审未完成。
