@@ -415,3 +415,9 @@
 - 基线正文 blob e8fd0aab140c23bb802ae601dee0b95eb2eeeeac。I328 补 q=e^{-h} 经典极限一阶系数，分 s>=3 支配收敛和 s=2 临界 Riemann 和，给出额外 -1/2 的尾部修正。I997 补有理 Chebyshev 核、部分分式系数总变差指数界与固定阶矩差渐近式，建立统一绝对噪声下固定 k 的匹配 minimax 阶 Theta_k(epsilon log(1/epsilon)^{2k})，区分完整测度恢复、最优常数和文献新颖性；I1000 更新交叉引用。更新3行台账及术语索引，不改编号、章序及模板。
 - 实际本地执行 audit-publication-round56.py：469项精确有理数核、部分分式、总变差与矩系数断言，49项双精度 q-Zeta 定义级数一阶收敛检查，共518项通过。初次最细 h=1/512 对 s=8 未达到末点 0.04 误差阈值；增补 h=1/1024 并保留阈值后通过。另实际重跑第55轮2324项通过，合计2842项。本地 Git blob 分别为 5b867dc3a8b4fd09dd0bdcd9368e760895dbc967、cb86f19ea9f506743b5853002c173d6e4b12eddd。有限检查不替代解析证明，未重跑更早测试，未新增外部文献核验。
 - 第55轮 CI 49193305524 的 audit/build 均失败且 steps 为空。本地实际检查 xelatex、latexmk 存在，kpsewhich 未找到 elegantbook.cls，git ls-remote 仍报 Could not resolve host: github.com。未完成整书编译或视觉验收；新增脚本接入既有 CI，不修改 runner 或模板，出版终验未完成。
+
+## 第五十七轮实际复审记录
+
+- 基线正文 blob 018c6aee737a2d4291d64f9b80114d987a6046bb。I328 由整数二项式多项式精确分解 Lambert 级数，以 Euler--Maclaurin 及 Bernoulli 数给出任意固定有限阶展开和 O(h^{2R+2}) 余项，补 s=2 的超代数余项及 s=3 的显式前三阶修正，区分渐近与收敛、固定整数与增长参数。I329 补 eta 配对反演的尺度常数、两端指数界与整 Mellin 函数关系，不认定未定义模形式 f 或 Hecke 本征性。定点复核 NIST DLMF 2.10(i)、23.18，更新2行台账及2处索引，保留编号、章序和模板，不重复计母积分。未做全面文献新颖性核验。
+- 实际本地执行 audit-publication-round57.py：341项精确二项式系数、96项 Lambert 渐近、132项 q-Zeta 定义级数和余项（55位工作精度）、66项 eta 反演直接乘积（55位工作精度）、5项双精度独立网格 Mellin 数值求积，共640项通过。首次直接高精度 Mellin 求积超时，改为两组不同网格的对数坐标复合梯形求积，仍保留高精度点态乘积检查。另实际重跑第56轮518项通过，合计1158项。本地脚本 Git blob 分别为 0573b6fd94f56cea4b638db6011cc6e78410810c、5b867dc3a8b4fd09dd0bdcd9368e760895dbc967。有限数值检查不替代一般证明；未重跑更早测试。
+- 第56轮 CI 49194399973 的 audit/build 均失败且 steps 为空。本地实际检查 xelatex、latexmk 可用，kpsewhich 未找到 elegantbook.cls，git ls-remote 报 Could not resolve host: github.com。未取得完整本地源码、未整书编译或视觉验收；新增脚本接入既有 CI，不改变 runner、模板或依赖，出版终验未完成。

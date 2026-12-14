@@ -4472,6 +4472,94 @@ $-1/(e^u-1)+1/u$ 在零点的极限 $1/2$
 来自整体格点尾部，而非逐项一阶导数。
 这些结果沿用本条明确定义的 $q$-Zeta，
 不自动适用于其他归一化。
+
+
+\medskip\noindent\textbf{任意有限阶展开：Lambert 多项式与 Euler--Maclaurin。}
+固定整数 $s\ge2$，令 $h=-\log q>0$。
+定义有理数 $a_{s,p}$（$1\le p\le s-1$）为
+\[
+ \binom{X}{s-1}=\frac{X(X-1)\cdots(X-s+2)}{(s-1)!}
+ =\sum_{p=1}^{s-1}a_{s,p}X^p.
+\]
+由本条 Lambert 级数，令 $\ell=s+j-1$，
+并注意 $\binom{\ell}{s-1}=0$ 于 $1\le\ell<s-1$，
+得精确分解
+\[
+ Z_{e^{-h}}(s)=(1-e^{-h})^s
+ \sum_{p=1}^{s-1}a_{s,p}D_p(h),\qquad
+ D_p(h)=\sum_{\ell\ge1}\frac{\ell^p}{e^{h\ell}-1}.
+\]
+这里只交换有限个多项式系数与绝对收敛的指数尾级数。
+记 Bernoulli 数由生成函数
+$u/(e^u-1)=\sum_{j\ge0}B_j u^j/j!$
+在零点附近确定，特别地 $B_1=-1/2$。
+对任意固定整数 $R\ge1$，有
+\[
+ \begin{aligned}
+ h^{p+1}D_p(h)
+ &=p!\zeta(p+1)-\frac h2\mathbf1_{\{p=1\}}\\
+ &\quad-\sum_{\substack{1\le r\le R\\2r\ge p}}
+ \frac{B_{2r}B_{2r-p}}{2r(2r-p)!}h^{2r}
+ +O_{p,R}(h^{2R+2}).
+ \end{aligned}
+\]
+证明：令 $f_p(u)=u^p/(e^u-1)$。
+由于 $p\ge1$，它在零点有光滑延拓，
+全部导数在无穷远指数衰减并绝对可积。
+展开生成函数得 $f_p(0)=\mathbf1_{\{p=1\}}$，
+且
+\[
+ f_p^{(2r-1)}(0)=
+ \begin{cases}
+ (2r-1)!B_{2r-p}/(2r-p)!,&2r\ge p,\\
+ 0,&2r<p .
+ \end{cases}
+\]
+另一方面，由正项展开及 Gamma 积分，
+$\int_0^\infty f_p(u)du=p!\zeta(p+1)$。
+对 $h\sum_{\ell\ge1}f_p(h\ell)$ 应用
+Euler--Maclaurin 求和公式至 $2R+2$ 阶
+（NIST DLMF \S2.10(i)，含周期 Bernoulli 函数余项），
+得到积分项、$-hf_p(0)/2$ 及奇阶端点导数项。
+余项绝对值由常数倍
+$h^{2R+2}\int_0^\infty|f_p^{(2R+2)}(u)|du$ 控制。
+把最后一个 $h^{2R+2}$ 端点项并入同阶余项，
+即得上式。这里的常数依赖固定 $p,R$，
+不声称对任意增长的截断阶一致。
+
+将其逐项代入有限分解，可得归一化函数
+\[
+ \frac{h^s Z_{e^{-h}}(s)}{(1-e^{-h})^s}
+ =\sum_{p=1}^{s-1}a_{s,p}h^{s-p-1}
+       \bigl(h^{p+1}D_p(h)\bigr).
+\]
+因为 $s-p-1\ge0$，每个固定截断的总余项仍为
+$O_{s,R}(h^{2R+2})$。再乘
+$((1-e^{-h})/h)^s$ 的普通 Taylor 展开，
+便得到任意有限阶的 $Z_{e^{-h}}(s)$ 渐近展开。
+在这一固定整数 $s$ 模型下只出现整数幂，
+不存在需要另加的对数项；不是对复数 $s$ 的一致展开。
+
+例如，记 $A(h)=(1-e^{-h})/h$，则对任意固定整数 $K\ge1$，
+\[
+ \frac{Z_{e^{-h}}(2)}{A(h)^2}
+ =\zeta(2)-\frac h2+\frac{h^2}{24}+O_K(h^K).
+\]
+这是因为 $f_1(u)+u/2$ 在零点为偶函数，
+其三阶及更高奇阶导数为零。
+相邻的 $s=3$ 则给出
+\[
+ \frac{Z_{e^{-h}}(3)}{A(h)^3}
+ =\zeta(3)-\frac{\zeta(2)}2h+\frac5{24}h^2
+ -\frac1{48}h^3+O(h^4).
+\]
+此处 $a_{3,1}=-1/2$、$a_{3,2}=1/2$；
+$h^2$ 的 $5/24$ 来自 $D_1$ 的端点值
+与 $D_2$ 的一阶端点导数两项，
+不能只保留前者。两式的一阶系数与上段的
+直接支配收敛、Riemann 和证明相容。
+这些渐近结论不等于无穷级数收敛性，
+也不把同一 Lambert 母式的推论重复计数。
 \end{proof}
 \Source{新增：I327 的 Lambert 展开；与 C047 区分}
 \IntEntry{I329}{三次 Theta 乘积的明确 Mellin 核}
@@ -4489,6 +4577,51 @@ $F(\tau)=\eta(\tau)^6\eta(9\tau)^3/\eta(3\tau)^3$。则
 \]
 \begin{proof}
 直接相乘两个已定义的收敛乘积，比较 Dedekind eta 的首幂，得第一式；第二式随即成立。大 $u$ 端 $F(iu)=O(e^{-2\pi u})$。小 $u$ 端利用经典 eta 反演 $\eta(iv)=v^{-1/2}\eta(i/v)$，得到 $F(iu)=O(u^{-3}e^{-4\pi/(9u)})$，所以 Mellin 积分绝对收敛且对任意复阶参数定义整函数。这里仅给出原 N054 右端在通常三次 Theta 定义下的确切 eta 乘积及 Mellin 意义；原材料未定义 $f$，不能据此认定其 $L(f,2)$ 是哪一个模形式的临界值。三次 Theta 乘积参考 A simple proof of an expansion of an eta-quotient as a Lambert series, doi:10.1017/S000497270003834X，Lemma 2.1（式2.3、2.4）。
+
+
+\medskip\noindent\textbf{反演配对及整 Mellin 变换的函数关系。}
+定义配对乘积
+\[
+ G(\tau)=\frac{\eta(9\tau)^6\eta(\tau)^3}{\eta(3\tau)^3}.
+\]
+由 Dedekind eta 反演（NIST DLMF \S23.18）
+$\eta(iv)=v^{-1/2}\eta(i/v)$，逐因子代入可得
+\[
+ F(iu)=3^{-3/2}u^{-3}G(i/(9u)),\qquad
+ G(iu)=3^{-9/2}u^{-3}F(i/(9u)).
+\]
+例如第一式中尺度系数为
+$9^{-3/2}3^{3/2}=3^{-3/2}$，
+第二式亦可将第一式中的 $u$ 换成 $1/(9u)$ 得出。
+直接从 eta 乘积的首幂得到
+$G(iu)=O(e^{-4\pi u})$ 于无穷端，
+与原来的 $F(iu)=O(e^{-2\pi u})$ 相配。
+反演于是给出零点端的界
+\[
+ F(iu)=O(u^{-3}e^{-4\pi/(9u)}),\qquad
+ G(iu)=O(u^{-3}e^{-2\pi/(9u)}).
+\]
+设
+\[
+ M_F(z)=\int_0^\infty u^{z-1}F(iu)du,\qquad
+ M_G(z)=\int_0^\infty u^{z-1}G(iu)du .
+\]
+两端的指数界允许对任意紧复参数集统一控制
+被积函数及每阶关于 $z$ 的导数（多出 $(\log u)^j$），
+故两个 Mellin 变换均为整函数。
+在第一式中作代换 $v=1/(9u)$，
+其积分幂次和 Jacobian 合并为
+$u^{z-4}|du|=9^{3-z}v^{2-z}dv$，因此
+\[
+ M_F(z)=3^{9/2-2z}M_G(3-z),\qquad z\in\mathbb C.
+\]
+换言之，若定义
+$\Lambda_F(z)=3^zM_F(z)$、
+$\Lambda_G(z)=3^zM_G(z)$，则
+$\Lambda_F(z)=3^{3/2}\Lambda_G(3-z)$。
+上述恒等式仅依赖明确的 eta 乘积及反演，
+不预设原材料中的未定义模形式 $f$、
+Hecke 本征性或 Euler 乘积。
 \end{proof}
 \Source{新增替代：N054 未核实；三次 Theta 乘积与 eta 反演}
 \chapter{谱 Zeta 正则化与边值问题}
@@ -21051,6 +21184,8 @@ Askey--Wilson 权与移参：\hyperref[int:I263]{I263}、\hyperref[int:I264]{I26
 Wilson 权与平方变量矩：\hyperref[int:I265]{I265}、\hyperref[int:I266]{I266}\par
 Hilbert 变换与 Plancherel 恒等式：\hyperref[int:I254]{I254}、\hyperref[int:I255]{I255}\par
 连续 Hahn 权的任意阶偶矩、Fourier--Beta 证明与正交范数：\hyperref[int:I316]{I316}、\hyperref[int:I317]{I317}\par
+q-Zeta 的任意有限阶渐近与 Lambert 级数：\hyperref[int:I328]{I328}\par
+三次 Theta、eta 反演与整 Mellin 变换：\hyperref[int:I329]{I329}\par
 Meixner--Pollaczek 权、指数倾斜与首一递推：\hyperref[int:I318]{I318}、\hyperref[int:I319]{I319}\par
 Stieltjes 差分矩、Chebyshev 端点插值与固定矩最优恢复：\hyperref[int:I997]{I997}\par
 Fubini--Study 体积、Dirichlet 单纯形矩与极值：\hyperref[int:I324]{I324}\par
