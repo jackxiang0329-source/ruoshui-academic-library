@@ -4348,6 +4348,37 @@ Jacobian 矩阵为 $y_0^{-1}I+y_0^{-2}y\mathbf1^{\mathsf T}$，
 再比较右侧系数即可。所有展开仅在 $|z|<1$ 使用。
 这把射影体积推送与单纯形的极值统计联系起来；
 并不把前述 Dirichlet 母积分另计为独立定理。
+
+
+\medskip\noindent\textbf{最小坐标及最大、最小坐标的联合分布。}
+仍令 $m=n+1\ge2$，记 $V=\min_jY_j$。
+对 $t\ge0$，将每个坐标减去 $t$，体积缩放给出
+\[
+ \mathbb P(V>t)=(1-mt)_+^{m-1}.
+\]
+故 $mV$ 服从 $\mathrm{Beta}(1,m-1)$ 分布；
+对实数 $r>-1$，
+\[
+ \mathbb EV^r=
+ \frac{\Gamma(1+r)\Gamma(m)}
+      {m^r\Gamma(m+r)}.
+\]
+该式包括 $r=0$，而 $r\le-1$ 时矩发散：
+$mV$ 的密度 $(m-1)(1-u)^{m-2}$ 在 $u=0$
+附近趋于严格正的常数。特别地 $\mathbb EV=1/m^2$。
+进一步，对 $0\le a\le b\le1$，
+\[
+ \mathbb P(V>a,M\le b)
+ =\sum_{j=0}^m(-1)^j\binom mj
+ [1-ma-j(b-a)]_+^{m-1}.
+\]
+证明时先要求所有坐标大于 $a$；
+对指定的 $j$ 个坐标进一步要求大于 $b$。
+平移这些坐标后单纯形总和为 $1-ma-j(b-a)$，
+再由有限容斥得到公式。若总和非正，事件概率为零；
+因 $m\ge2$，恰处于边界的点或面也为零测。
+取 $a=0$ 恢复最大坐标的分布，取 $b=1$
+恢复最小坐标的尾分布。这里没有假设 $M,V$ 独立。
 \end{proof}
 \Source{新增：Fubini--Study 体积；I249}
 \IntEntry{I325}{射影超平面线丛的第一 Chern 数}
@@ -20305,6 +20336,68 @@ $C_{N,k}\le 4^k N^{2k}/[k!\prod_{r=0}^{k-1}(2r+1)]$。
 本结论假设可在所需 Chebyshev 节点获得有界绝对误差的
 数据，并以精确算术分析；不声称朴素多项式系数运算在
 有限精度下稳定，也不将上界宣称为全体估计器的 minimax 值。
+
+
+\medskip\noindent\textbf{端点插值的精确偏差与最坏情形证书。}
+对任意节点 $0=t_0<t_1<\cdots<t_N\le1/2$，
+令 $P_{N,x}$ 是函数 $f_x(t)=(1+xt)^{-1}$
+在这些节点的次数不超过 $N$ 的插值多项式。
+对 $x\in[0,1]$，有精确余项
+\[
+ f_x(t)-P_{N,x}(t)
+ =\frac{(-x)^{N+1}\prod_{j=0}^N(t-t_j)}
+ {(1+xt)\prod_{j=0}^N(1+xt_j)}.
+\]
+当 $x=0$ 两边为零；当 $x>0$ 时，
+$1-(1+xt)P_{N,x}(t)$ 是次数不超过 $N+1$
+且在所有节点为零的多项式，故是节点乘积的常数倍。
+取 $t=-1/x$ 即确定上式的常数；
+原有理等式在 $1+xt\ne0$ 时成立。
+
+记 $e_s$ 为 $t_1,\ldots,t_N$ 的 $s$ 次
+基本对称多项式（$e_0=1$），并取 $1\le k\le N$。
+在零点比较 $t^k$ 的 Taylor 系数，得到
+\[
+ b_{N,k}(x):=x^k-\frac{(-1)^kP_{N,x}^{(k)}(0)}{k!}
+ =\frac{\sum_{r=1}^k e_{N+1-r}x^{N+1+k-r}}
+ {\prod_{j=1}^N(1+t_jx)} .
+\]
+确实，节点乘积中 $t^r$ 的系数为
+$(-1)^{N+1-r}e_{N+1-r}$（$r\ge1$），
+再乘 $(1+xt)^{-1}$ 的 Taylor 系数，
+所有贡献的符号均为 $(-1)^k$。
+每一项非负，且随 $x\in[0,1]$ 单调增加：
+对 $x>0$，$x^q/\prod_{j=1}^N(1+t_jx)$
+的对数导数为 $q/x-\sum_j t_j/(1+t_jx)>0$
+（这里 $q\ge N+1$）。
+因此无噪插值估计的偏差始终为低估，
+且对所有概率测度的最大偏差恰为
+\[
+ B_{N,k}=\frac{\sum_{r=1}^k e_{N+1-r}}
+                   {\prod_{j=1}^N(1+t_j)},
+\]
+由点质量 $\delta_1$ 取得。这是由于插值是有限线性算子，
+偏差为 $\int b_{N,k}(x)d\mu(x)$。
+对分子中每个乘积，用 $t_j/(1+t_j)\le1/3$
+控制选中的因子，用 $(1+t_j)^{-1}\le1$ 控制未选中的因子，
+得到
+\[
+ B_{N,k}\le \sum_{r=1}^k
+ \binom N{r-1}3^{-(N+1-r)}
+ =O_k(N^{k-1}3^{-N}).
+\]
+这比前一段以粗略几何级数控制插值偏差的证书更紧。
+当使用已知 $S(0)=1$ 时，令
+$G=\sum_{j=1}^N|L_j^{(k)}(0)|/k!$。
+在各正节点的噪声仅受绝对值 $\varepsilon$ 约束的模型中，
+此固定插值算法的精确最坏情形绝对误差为
+$B_{N,k}+\varepsilon G$。
+上界由三角不等式给出；
+下界取 $\mu=\delta_1$，并让各节点噪声的符号
+与估计量线性系数的符号相反，使低估偏差同向累加。
+若所有节点（包括零点）均有噪声，则把 $G$ 换成全节点范数。
+这一等号针对所指定的线性算法和不受合法变换约束的噪声；
+不能直接解释为任意估计器的 minimax 误差。
 \end{proof}
 \Source{新增：I52、I641、I958；Stieltjes 型积分、等距差分与噪声传播，本文推导}
 
@@ -20594,6 +20687,40 @@ $2^{-n}\sum_{i=0}^j(-1)^i\binom{m}{i}
 这是明确的不可辨识性下界，不声称它是所有矩重建问题的最佳常数。
 本章最后强调：积分恒等式既能产生精确求解方法，
 也能证明仅凭有限积分信息无法唯一恢复原对象。
+
+
+\medskip\noindent\textbf{Stieltjes 全区间观测的不可辨识性下界。}
+沿用上述二项式奇偶构造，记 $m=n+1$，
+$S_\rho(t)=\int(1+tx)^{-1}d\rho(x)$。
+由 I997 的等距有限差分公式，$t\ge0$ 时
+\[
+ S_{\mu_n}(t)-S_{\nu_n}(t)=
+ \frac{2^{1-m}m!(t/m)^m}{\prod_{j=0}^m(1+jt/m)} .
+\]
+$t=0$ 时两边均为零。对 $t>0$，分母至少为
+$m!(t/m)^m$，且当 $t\to\infty$ 时两者之比趋于一。
+因此两变换在 $[0,\infty)$ 的绝对上确界距离
+恰为 $2^{1-m}$，尽管 $W_1(\mu_n,\nu_n)=1/m$。
+给定 $0<\varepsilon<1/2$，取
+$m=\lceil\log_2(1/\varepsilon)\rceil$，
+则二者变换的逐点平均作为同一个观测函数，
+对每个真实输入的统一绝对误差均不超过 $\varepsilon$。
+即使算法能够读取整个带噪变换，亦无法区分这两个输入。
+由三角不等式，任意输出 $[0,1]$ 上概率测度的
+恢复规则，其最坏情形 $W_1$ 误差至少为
+\[
+ \frac1{2\lceil\log_2(1/\varepsilon)\rceil}.
+\]
+随机规则的最坏情形期望误差也满足该界，
+因为对每个相同观测下的随机输出应用三角不等式后
+可取期望。下界同样适用于自适应有限采样。
+注意这针对完整概率测度的恢复，而非固定阶矩：
+对任意固定 $k\ge1$，取
+$\rho=\delta_0$、$\sigma=(1-2\varepsilon)\delta_0+
+2\varepsilon\delta_1$，其变换距离至多 $2\varepsilon$，
+但第 $k$ 阶矩差为 $2\varepsilon$，
+故单矩恢复也至少有 $\varepsilon$ 的最坏情形绝对误差。
+这一下界尚不足以证明 I997 的对数幂因子最优。
 \end{proof}
 \Source{新增：I641、I961、I990；有限差分消矩及精确一维传输距离，本文推导；\textbf{关联阅读：}\hyperref[int:I516]{I516}（能量距离平方量）}
 \chapter*{术语与符号索引（选读）}
@@ -20630,9 +20757,9 @@ Hilbert 变换与 Plancherel 恒等式：\hyperref[int:I254]{I254}、\hyperref[i
 连续 Hahn 权的任意阶偶矩、Fourier--Beta 证明与正交范数：\hyperref[int:I316]{I316}、\hyperref[int:I317]{I317}\par
 Meixner--Pollaczek 权、指数倾斜与首一递推：\hyperref[int:I318]{I318}、\hyperref[int:I319]{I319}\par
 Stieltjes 差分矩、高阶噪声与 Chebyshev 端点插值：\hyperref[int:I997]{I997}\par
-Fubini--Study 体积、Dirichlet 单纯形矩与最大坐标：\hyperref[int:I324]{I324}\par
+Fubini--Study 体积、Dirichlet 单纯形矩与极值：\hyperref[int:I324]{I324}\par
 Talenti 泡的径向矩与球面共形算子：\hyperref[int:I320]{I320}、\hyperref[int:I323]{I323}\par
-随机重建不可辨识性：\hyperref[int:I1000]{I1000}\par
+有限矩及 Stieltjes 全区间重建不可辨识性：\hyperref[int:I1000]{I1000}\par
 Chebyshev 能量的最优截断界：\hyperref[int:I553]{I553}、\hyperref[int:I554]{I554}\par
 临界逆幂积分的有限部与任意阶对数修正：\hyperref[int:I851]{I851}、\hyperref[int:I853]{I853}\par
 非整数临界差、分数幂展开、极点抵消及双尺度：\hyperref[int:I854]{I854}、\hyperref[int:I855]{I855}、\hyperref[int:I853]{I853}\par
