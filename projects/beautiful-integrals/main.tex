@@ -4276,7 +4276,7 @@ Hermitian 系数矩阵为 $g_{j\bar k}=\delta_{jk}/(1+|z|^2)-\bar z_jz_k/(1+|z|^
 \medskip\noindent\textbf{归一化射影体积的单纯形矩。}
 对齐次坐标 $[Z_0:\cdots:Z_n]$，定义
 $Y_j=|Z_j|^2/\sum_{\ell=0}^n|Z_\ell|^2$。
-以 $n!\omega^n/(n!\pi^n)=\omega^n/\pi^n$ 为概率测度。
+以 $\omega^n/\pi^n$ 为归一化概率测度（由前式知总质量为一）。
 则 $(Y_0,\ldots,Y_n)$ 在标准 $n$ 维单纯形上
 服从参数全为一的 Dirichlet 分布。
 具体而言，令 $\alpha_0,\ldots,\alpha_n>-1$ 为实数，
@@ -20398,6 +20398,10 @@ $B_{N,k}+\varepsilon G$。
 若所有节点（包括零点）均有噪声，则把 $G$ 换成全节点范数。
 这一等号针对所指定的线性算法和不受合法变换约束的噪声；
 不能直接解释为任意估计器的 minimax 误差。
+
+完整概率测度的恢复与固定阶矩的估计是不同问题；
+前者的匹配对数误差阶及同时增长的矩阶控制见
+\hyperref[int:I1000]{I1000}。
 \end{proof}
 \Source{新增：I52、I641、I958；Stieltjes 型积分、等距差分与噪声传播，本文推导}
 
@@ -20721,6 +20725,139 @@ $\rho=\delta_0$、$\sigma=(1-2\varepsilon)\delta_0+
 但第 $k$ 阶矩差为 $2\varepsilon$，
 故单矩恢复也至少有 $\varepsilon$ 的最坏情形绝对误差。
 这一下界尚不足以证明 I997 的对数幂因子最优。
+
+
+\medskip\noindent\textbf{匹配的对数上界与最优误差阶。}
+下面在同一全区间绝对噪声模型中证明匹配上界。
+存在绝对常数 $C$，使充分小的 $\varepsilon>0$ 下，
+可仅用 $O(\log(1/\varepsilon))$ 个预定正节点的观测，
+构造概率测度估计 $\widehat\mu$，满足
+\[
+ W_1(\widehat\mu,\mu)\le
+ \frac{C}{1+\log(1/\varepsilon)}.
+\]
+结合上面的不可辨识性下界，完整测度恢复的
+minimax 误差阶恰为 $\Theta(1/\log(1/\varepsilon))$。
+这里指统一绝对误差受限的确定性噪声，
+不是随机独立噪声的统计模型，也不声称最优常数。
+
+\smallskip\noindent\textbf{第一步：低阶矩的统一控制。}
+固定 $a=1/64$，取整数 $N\ge8$，在 $[0,a]$ 内选择
+\[
+ \theta_j=\frac{(j+1/2)\pi}{N+1},\qquad
+ t_j=\frac a2(1-\cos\theta_j),\quad 0\le j\le N .
+\]
+设两概率测度 $\mu,\nu$ 与同一观测均相容，
+即在这些节点的变换值距观测至多 $\varepsilon$。
+记 $\sigma=\mu-\nu$、$d_r=\int x^r\,d\sigma(x)$。
+由有限几何级数，
+\[
+ S_\mu(t)-S_\nu(t)=P(t)+E(t),\quad
+ P(t)=\sum_{r=0}^N(-1)^r d_rt^r,\quad
+ |E(t)|\le2a^{N+1}\quad(0\le t\le a).
+\]
+所以节点上的 $|P(t_j)|\le\delta:=2\varepsilon+2a^{N+1}$。
+将 $P(ay)$ 展为 $\sum_{i=0}^N b_iT_i(1-2y)$。
+在上述角节点，离散余弦正交关系为
+\[
+ \sum_{j=0}^N\cos(i\theta_j)\cos(l\theta_j)
+ =\begin{cases}
+ N+1&i=l=0,\\
+ (N+1)/2&i=l>0,\\
+ 0&i\ne l.
+ \end{cases}
+\]
+其中 $0\le i,l\le N$；由积化和差及有限等比和
+（$\sum_j\cos(r\theta_j)=0$，$1\le r\le2N$）
+直接得到。故 $|b_i|\le2\delta$。
+记 $\|Q\|_{\mathrm{coef}}$ 为多项式 $Q$ 的
+单项式系数绝对值之和。由 Chebyshev 递推，
+\[
+ \|T_i(1-2y)\|_{\mathrm{coef}}\le7^i .
+\]
+初值分别为 $1,3$，下一项的上界不超过
+前一项的六倍与再前一项之和，故归纳成立。
+比较 $P(ay)$ 的系数，对 $0\le r\le m\le N$ 得
+\[
+ |d_r|\le 2(N+1)7^N a^{-m}\delta .
+\]
+与固定阶端点导数估计不同，此处同时控制一批阶数，
+因而必须保留对 $m,N$ 的显式依赖。
+
+\smallskip\noindent\textbf{第二步：Lipschitz 函数的多项式逼近。}
+取任意 $1$-Lipschitz 函数 $f:[0,1]\to\mathbb R$，
+减去常数后设 $f(0)=0$，于是 $\|f\|_\infty\le1$。
+令 $F(\theta)=f((1-\cos\theta)/2)$，
+它是偶的 $2\pi$ 周期函数，Lipschitz 常数至多 $1/2$。
+对整数 $L\ge2$，置
+\[
+ J_L(\theta)=\left|\sum_{j=0}^{L-1}e^{ij\theta}\right|^4
+ =\left(\frac{\sin(L\theta/2)}{\sin(\theta/2)}\right)^4
+\]
+（在零点取连续值），并以
+$A_L=\int_{-\pi}^{\pi}J_L(\theta)d\theta$ 归一化。
+这是非负偶三角多项式，次数为 $2(L-1)$。
+对 $|\theta|\le1/L$，正弦初等界给
+$J_L(\theta)\ge(2L/\pi)^4$，故
+$A_L\ge32L^3/\pi^4$。
+又在 $0<|\theta|\le\pi$ 上，
+$J_L(\theta)\le\min(L^4,\pi^4/|\theta|^4)$，
+分段积分给
+$\int_{-\pi}^{\pi}|\theta|J_L(\theta)d\theta
+\le(1+\pi^4)L^2$。
+因此归一化卷积
+\[
+ F_L(\theta)=A_L^{-1}\int_{-\pi}^{\pi}
+ F(\theta-u)J_L(u)du
+\]
+满足 $\|F_L-F\|_\infty\le C_0/L$，
+其中 $C_0=\pi^4(1+\pi^4)/64$；
+并且 $\|F_L\|_\infty\le1$。
+卷积是偶三角多项式，余弦系数的绝对值均至多 $2$
+（由积分正交计算系数）。
+令 $L=\lfloor m/2\rfloor+1$，$m\ge2$，
+将其中 $\cos(i\theta)$ 换成 $T_i(1-2x)$，
+得到次数不超过 $m$ 的多项式 $Q$，满足
+\[
+ \|f-Q\|_\infty\le C_0/L,\qquad
+ \|Q\|_{\mathrm{coef}}\le2(m+1)7^m .
+\]
+这给出了所需 Jackson 型逼近的直接证明，
+不需要预先调用一个未注明常数的逼近定理。
+
+\smallskip\noindent\textbf{第三步：误差平衡及概率测度恢复。}
+令 $N=\lfloor\log_{64}(1/\varepsilon)\rfloor$、
+$m=\lfloor N/8\rfloor$，只考虑 $N\ge16$；
+较大的噪声可用平凡界 $W_1\le1$ 处理。
+此时 $\varepsilon\le64^{-N}$，
+$\delta\le4\cdot64^{-N}$。
+由前两步及 $|\sigma|([0,1])\le2$，
+\[
+ \begin{aligned}
+ \left|\int f\,d\sigma\right|
+ &\le 2C_0/L+2(m+1)7^m\max_{r\le m}|d_r|\\
+ &\le 2C_0/L+16(m+1)(N+1)2^{-N}.
+ \end{aligned}
+\]
+最后一步使用
+$7^N(7\cdot64)^m64^{-N}\le2^{-N}$，
+这由 $7\le8$、$7\cdot64\le512$、$m\le N/8$
+直接推出。故右侧为 $O(1/N)$。
+取所有 $1$-Lipschitz 函数的上确界即得到 $W_1$。
+也可直接用 I990：若 $D(x)=F_\mu(x)-F_\nu(x)$，
+取 $f(x)=-\int_0^x\operatorname{sgn}D(u)du$，
+有限测度 Fubini 给 $\int f\,d\sigma=\int_0^1|D(u)|du$，
+所以不必另外调用一般空间的对偶定理。
+
+实际构造时，在 $[0,1]$ 上的概率测度中选取
+使最大节点残差最小的一个测度作为输出。
+概率测度集合在弱收敛下紧，而各节点核是有界连续函数，
+故有限个残差的最大值连续、最小值可取得。
+真实测度是残差不超过 $\varepsilon$ 的候选，
+输出与真实测度均相容，上述估计适用。
+这是存在性恢复规则；没有声称已经实现高效有限精度求解器。
+下界适用于读取全部正半轴的算法，上界仅使用有限正节点，
+所以在所述模型下两者确实给出匹配的 minimax 阶。
 \end{proof}
 \Source{新增：I641、I961、I990；有限差分消矩及精确一维传输距离，本文推导；\textbf{关联阅读：}\hyperref[int:I516]{I516}（能量距离平方量）}
 \chapter*{术语与符号索引（选读）}
@@ -20759,7 +20896,7 @@ Meixner--Pollaczek 权、指数倾斜与首一递推：\hyperref[int:I318]{I318}
 Stieltjes 差分矩、高阶噪声与 Chebyshev 端点插值：\hyperref[int:I997]{I997}\par
 Fubini--Study 体积、Dirichlet 单纯形矩与极值：\hyperref[int:I324]{I324}\par
 Talenti 泡的径向矩与球面共形算子：\hyperref[int:I320]{I320}、\hyperref[int:I323]{I323}\par
-有限矩及 Stieltjes 全区间重建不可辨识性：\hyperref[int:I1000]{I1000}\par
+有限矩不可辨识性与 Stieltjes 对数最优恢复：\hyperref[int:I1000]{I1000}\par
 Chebyshev 能量的最优截断界：\hyperref[int:I553]{I553}、\hyperref[int:I554]{I554}\par
 临界逆幂积分的有限部与任意阶对数修正：\hyperref[int:I851]{I851}、\hyperref[int:I853]{I853}\par
 非整数临界差、分数幂展开、极点抵消及双尺度：\hyperref[int:I854]{I854}、\hyperref[int:I855]{I855}、\hyperref[int:I853]{I853}\par

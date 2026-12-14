@@ -403,3 +403,9 @@
 - 基线正文 blob 4dd7e0b4fd85117108ff919f9e12fed9a68eaae8。I324 补最小射影坐标实幂矩及最大最小坐标联合分布，明确负阶矩收敛条件；I997 补有理核精确插值余项、单向锐偏差及固定线性算法的最坏情形误差等号，偏差界改善为 O_k(N^{k-1}3^{-N})；I1000 以二项式奇偶测度证明 Stieltjes 全区间有界噪声下 W1 重建的对数下界，并单列固定矩的线性噪声下界，不宣称 Chebyshev 对数幂最优。更新3行台账及术语索引，不改编号、章序或模板。新增内容未做外部文献优先性核验。
 - 本地实际运行 audit-publication-round54.py：2340项精确有理节点插值偏差及噪声断言、720项 Stieltjes 不可辨识性断言、480项最小坐标矩及联合分布界断言，共3540项通过；实际重跑第53轮4502项通过，合计8042项。Git blob 分别为 4e2a38244b6293bb323df02f75a3dc6316cc6f02、18f16f70e9157ca8ab404cc144c7023172227d09。有限模型检查不替代一般证明，未重跑更早脚本。
 - 第53轮 CI 49192211131 的 audit/build 均失败且 steps 返回空。实际检查 xelatex、latexmk 存在，但 git ls-remote 仍报 Could not resolve host: github.com，且本地 kpsewhich 未找到 elegantbook.cls；未完成整书编译或视觉验收。第54轮脚本接入既有 CI，不改变 runner 或模板。出版终验未完成。
+
+## 第五十五轮实际复审记录
+
+- 基线正文 blob 84e72e0372d87fdfbe733f34210112f865efc2c3。I1000 补小区间 Chebyshev 离散余弦系数与同时增长的低阶矩统一估计、Jackson 核的直接 Lipschitz 逼近证明及概率测度存在性恢复规则，结合第54轮下界建立全区间统一有界绝对噪声模型的 W1 minimax 对数误差阶；上界仅需 O(log(1/epsilon)) 个预定正节点。不声称最优常数、高效浮点算法或文献新颖性。I997 增补固定阶矩和完整测度恢复区别及交叉引用；I324 简化概率体积归一化记号。更新3行台账及术语索引，保留全部编号、章序和模板。
+- 本地实际运行 audit-publication-round55.py：243项精确多项式系数、2005项100位工作精度离散余弦正交与矩恢复及证书检查、76项精确 Jackson 核 Fourier 系数断言，共2324项通过；实际重跑第54轮3540项通过，合计5864项。第55轮脚本本地 Git blob cb86f19ea9f506743b5853002c173d6e4b12eddd。有限检查不替代解析证明，未重跑更早测试，未新增外部文献核验。
+- 第54轮 CI 49192864987 的 audit/build 均失败且 steps 返回空；本地实测 xelatex、latexmk 存在，但 kpsewhich 未找到 elegantbook.cls，git ls-remote 仍报 Could not resolve host: github.com。未完成整书编译或视觉验收；新增脚本接入既有 CI，不修改 runner 或模板。出版终验未完成。
