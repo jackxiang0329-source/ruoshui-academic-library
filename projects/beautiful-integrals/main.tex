@@ -509,6 +509,7 @@ $\sum_{k=1}^p(-1)^{k-1}\binom pk(1-t^k)=(1-t)^p$，
 \]
 最后一步用 Euler 反射公式。参见 DLMF 19.5.1、5.12.1、5.5.3。
 \end{proof}
+\par\smallskip\noindent\textbf{同源阅读：}\hyperref[int:I119]{I119}、\hyperref[int:I176]{I176}。第一类完全椭圆积分展开是 Euler 超几何积分的特例，保留专门推导以利学习；不将该式再计为独立母公式，附带 Beta 常数仍另作全书同源评估。\par
 \Source{N051、N057、N077}
 \IntEntry{I22}{Dirichlet beta 函数与 Catalan 常数}
 记 $\beta(s)=\sum_{n\ge0}(-1)^n(2n+1)^{-s}$。当 $\Re s>0$，
@@ -2429,8 +2430,56 @@ $M(1,k')=(1+k')M(1,h')/2$，即第一式。由于 $k=2\sqrt h/(1+h)$，对第一
  \le\frac{\sum_i(x_i^{(n)}-A_n)^2}{8m_n^{5/2}}.}
 \]
 右端不超过 $3(M_0-m_0)^2/(8m_1^{5/2}16^n)$，给出精确算术中的二阶误差证书。实际浮点实现另需有向舍入或区间计算。倍增公式对照 DLMF 19.26(iii)，上述显式误差界为正文直接推导；不将其视为最优界。
+
+\medskip\noindent\textbf{统一超几何表示与正项余量。}
+利用对称性排序 $0\le x\le y\le M=z$，其中 $y>0$。记 $p=1-x/M$、$q=1-y/M$，则 $0\le q\le p\le1$。在 $R_F$ 中令 $t=M(1-u)/u$，得到
+\[
+ R_F(x,y,M)=\frac1{2\sqrt M}\int_0^1
+ \frac{u^{-1/2}\,du}{\sqrt{(1-pu)(1-qu)}}.
+\]
+由 Appell $F_1$ 的 Euler 积分（DLMF 16.15.1），当 $p<1$ 时此式等于
+\[
+ M^{-1/2}F_1(1/2;1/2,1/2;3/2;p,q).
+\]
+单零边界 $p=1,q<1$ 由可积包络 $C u^{-1/2}(1-u)^{-1/2}$ 及单调收敛得到同一正项级数的边界值，不把双零边界纳入。令 $c_j=(1/2)_j/j!$，按总次数截断的和为
+\[
+ S_N=\frac1{\sqrt M}\sum_{n=0}^N\frac{1}{2n+1}
+       \sum_{j=0}^n c_jc_{n-j}p^jq^{n-j}.
+\]
+由二项级数相乘，$\sum_{j=0}^n c_jc_{n-j}=1$。因此在 $\rho=\max(p,q)<1$ 时，逐项积分和正项尾和估计给出
+\[
+ \boxed{0\le R_F-S_N\le
+ \frac{\rho^{N+1}}{\sqrt M(2N+3)(1-\rho)}.}
+\]
+这里 $N\ge0$ 为整数；$\rho=1$ 时级数仍按上述单零条件收敛，但该几何型余量界不适用，也不保证接近边界时计算高效。
+
+\medskip\noindent\textbf{与 Legendre 及 Gauss 超几何积分的同源关系。}
+记 $D=1-k^2\sin^2\theta$、$r=1-k^2$，$0\le k<1$。在 $K,E$ 中令 $u=\sin^2\theta$，由 I119 的 Euler 积分立即得到
+\[
+ \begin{aligned}
+ K(k)&=\frac\pi2\,{}_2F_1(1/2,1/2;1;k^2),\\
+ E(k)&=\frac\pi2\,{}_2F_1(-1/2,1/2;1;k^2).
+ \end{aligned}
+\]
+第一式即 I21，属于 I119 的特例，第二式连接 I91 的周长公式。
+
+单零面上由齐次性得到 $R_F(0,y,M)=M^{-1/2}K(\sqrt{1-y/M})$。定义
+\[
+ R_D(x,y,z)=\frac32\int_0^\infty
+ \frac{dt}{(t+z)\sqrt{(t+x)(t+y)(t+z)}}
+\]
+（此处 $x,y\ge0,\ x+y>0,\ z>0$，两端绝对收敛）。在 $K-E=k^2\int_0^{\pi/2}\sin^2\theta/\sqrt D\,d\theta$ 中令 $t=\cot^2\theta$，即得
+\[
+ E=R_F(0,r,1)-\tfrac{k^2}3R_D(0,r,1).
+\]
+同一换元给出 $R_D(0,1,r)=3\int_0^{\pi/2}\sin^2\theta\,D^{-3/2}d\theta$。由 I172 的全导数积分恒等式，$rR_D(0,1,r)/3=\int_0^{\pi/2}\cos^2\theta/\sqrt D\,d\theta$，故
+\[
+ \boxed{E=rR_F(0,r,1)+\tfrac{k^2r}3R_D(0,1,r).}
+\]
+后式是两个非负项的和，避免前式在 $k\uparrow1$ 时两大项相减的消去风险，但不等于浮点误差认证。$k=1$ 时仅 $E$ 有有限极限1（支配收敛），不得向发散的 $R_F(0,0,1)$ 直接代入。以上统一表示对照 DLMF 19.5.1--2、19.25.1、16.15.1；正项尾界为正文推导。
 \end{proof}
-\Source{新增：DLMF 19.16、19.25、19.26(iii)；完全单调性及误差证书为正文推导}
+\par\smallskip\noindent\textbf{同源阅读：}\hyperref[int:I21]{I21}、\hyperref[int:I91]{I91}、\hyperref[int:I119]{I119}、\hyperref[int:I172]{I172}。共同核与特例不重复计数；保留一般三参数收敛域、微分、倍增及正项余量的独立内容。\par
+\Source{新增：DLMF 19.16、19.25、19.26(iii)、19.5.1--2、16.15.1；完全单调性及误差证书为正文推导}
 \chapter{Mellin--Barnes 积分及 Ramanujan 型核}
 \IntEntry{I177}{Beta 核的 Mellin--Barnes 反演}
 若 $a>0,\ x>0,\ 0<c<a$，则

@@ -591,3 +591,10 @@
 - 本地实际执行 audit-publication-round82.py：mpmath 1.3.0、70位工作精度，567/567项断言通过，归一化比较容差1e-55，最大归一化比较差异7.697327217e-71。涵盖7组参数（含单零、相等、跨尺度），0至10轮迭代、排列对称性、不变性、极差、夹逼及收敛界。脚本本地 git hash-object 4f4be2767f173656a3c8d7e5e48fdc3b4ce7ec2d；仅有限回归，未重跑全部历史脚本。
 - 静态扫描：1000个唯一专题、468处显式专题超链接均有目标，显式 begin/end 环境配对。新增核心证明 ctexart+XeLaTeX 实际编译单页 A4，渲染检查无明显缺字或裁切，日志无 Overfull、Missing character、Undefined control sequence。并非 ElegantBook 整书编译。
 - 第81轮 CI 49221145108 的 quick-audit、audit、build 全部失败且 steps 均为 null；本地 xelatex 可用而 kpsewhich elegantbook.cls 无输出。远程失败根因未确定；未改变模板、runner 或验收标准。全书实质去重、全面文献终审及逐页整书验收仍未完成。
+
+## 第八十三轮实际复审记录
+
+- 基线 eebb67499c71ff373e1472e77eda683c70549b30，正文 blob 0ed22f3e2965e68a9d7fb40102ac33c2ff7c63e5。审查 I21、I91、I110、I119、I171--I176 十条同源依赖，确认 K 展开为 Euler 特例、I174 为 I110/I173 组合特值、I175 的 K 递推依赖 I171、E 递推依赖 I172，保留几何应用与定量误差证书，未将专题数当独立公式数。I176 补一般正参数 Appell F1 表示、单零边界正项收敛及总次数截断显式余量；补 K/E Gauss 表示、RD 公式和 E 的两个非负项表示及端点限制。实际核查 NIST DLMF 15.6.1、16.15.1、19.5.1--2、19.25.1 与 19.25(vii)。更新10行台账，新增7条同源索引（共1251），保留原编号、模板及章序。不是全书实质去重或完整文献终审。
+- 本地实际运行 audit-publication-round83.py，mpmath 1.3.0，90位十进制工作精度，234/234断言通过，归一化比较判据 |差|/max(1,|参考值|)<1e-48，最大归一化比较差异1.004073855e-69。首次65位工作精度在 q=1e-12 的互补模数换算中比较误差4.84303228e-45，增加工作精度后重跑通过，容差未放宽。覆盖7组正参数的积分和总次数截断、9组互补模数的 K/E/RD/齐次性和 E 的有限端点；不是严格区间认证，未重跑全部历史脚本。本地脚本 blob b34ea69075da4e2d8b1af88513d19650cbfc001d。新增脚本接入完整 audit，quick-audit 不变。
+- 静态扫描：1000个唯一专题、474处显式专题超链接均有目标，显式 begin/end 环境配对。新增 I176 核心摘录 blob 26f47e4d525f4da8ab7e630a6cc14f2c294de073，以 ctexart+XeLaTeX 实际编译单页 A4；首次出现5.61024pt行宽溢出，调整后日志无 Overfull、Missing character、Undefined control sequence，渲染检查未见明显裁切或缺字。不是 ElegantBook 整书验收。
+- 第82轮 CI 49222326714 的 quick-audit、audit、build 全部失败且 steps 均为 null；本地 xelatex、latexmk 可用，kpsewhich elegantbook.cls 无输出。未定位远程失败根因，未改变模板、runner 或失败判定。整书编译、全书实质去重、全面文献终审及逐页终审尚未完成。
