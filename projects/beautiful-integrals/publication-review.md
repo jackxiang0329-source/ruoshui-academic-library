@@ -466,3 +466,10 @@
 - 本地实际执行 audit-publication-round64.py：33750项有理数对偶配对及权重证书断言，5075项有限等权样本期望短缺、对偶缺口、极值条件和距离界断言，共38825项通过。本地 Git blob 32057dbe35fdfa71f094ebb211e3132cd8b95fce，与远端一致。有限测试不替代解析证明；未重跑旧脚本，未新增外部文献核验。
 - 实际扫描更新后正文：1000个专题编号唯一、435处专题 hyperref 无悬空引用、显式 begin/end 环境栈配对通过。此为结构回归，并非数学实质去重或 TeX 编译验证。
 - 第63轮 CI 49207166599 的 audit/build 均失败且步骤为空，build 日志获取返回404。实际本地 xelatex、latexmk 存在，kpsewhich 未找到 elegantbook.cls，git ls-remote 报 Could not resolve host: github.com。未取得完整本地源码，远端失败根因未定位。第64轮专项回归接入原 CI，未更改模板及 runner；未完成整书编译或 PDF 视觉验收，出版终验未完成。
+
+## 第六十五轮实际复审记录
+
+- 基线正文 blob 6bff288767bd81a73a7c9e5f14645e440d666e81。I993 补分布扰动下超额分位数损失的 W1 与一致范数双界，区分损失稳定性与分位点位置稳定性；I995 补 Expectile 关于 W1 的锐 Lipschitz 常数 M/m、反射及极限锐例；I996 从指标中心化和桥协方差核推出两个精确方差分量的双积分公式，说明退化核分量与观测值无关。保留原编号、章序、模板，不重复计同源母积分，更新3行台账。
+- 本地实际执行 audit-publication-round65.py：3675项分位数超额损失断言，3683项 Expectile 稳定性与锐例断言，1120项 CRPS 核方差、有限样本无偏性和方差断言，共8478项通过。本地 Git blob ae23c6c850707880942d13d9af13c89736e21d2d，与远端一致。有限测试不替代解析证明；未重跑旧脚本，未新增外部文献核验。
+- 通过连接器实际扫描更新后正文：1000个专题编号唯一，435处专题 hyperref 无悬空引用，显式 begin/end 环境栈配对通过。此为结构回归，并非实质性数学去重或 TeX 编译验证。
+- 第64轮 CI 49207609164 的 audit/build 均失败且步骤为空，build 日志获取返回404，诊断附件列表为空。本地实际执行 command -v 确认 xelatex、latexmk 存在；kpsewhich 未找到 elegantbook.cls，git ls-remote 返回128并报告 Could not resolve host: github.com。尚未获得完整本地编译源码，远端失败根因未定位。第65轮专项回归接入原 CI，保留模板与 runner，整书编译及 PDF 视觉验收未完成，出版终验未完成。
