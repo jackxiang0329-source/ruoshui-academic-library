@@ -433,3 +433,9 @@
 - 基线正文 blob eccd930cdbfa5138b4f38f26e4a6d20168ee2004。I334 补所有正质量、长度及网格数的非渐近对数误差双侧界，由 Jensen 不等式和双曲函数单调性证明，并用夹逼得到锐二阶首项；I335 补二面体 Gaussian 积分最大实收敛域 k>-1/m、径向 Gamma 与角向 Beta 独立分布，以及 m>2 的单极点、m=2 的双极点发散常数，区分原积分与解析延拓，不外推一般根系。更新2行台账和2处索引，保留编号、章序及模板，不新增同源母积分计数。未新增外部文献核验。
 - 实际本地运行 audit-publication-round59.py（mpmath 1.3.0，50位工作精度）：224项全参数行列式双侧界检查、125项端点适配径向角向数值求积与矩检查、15项临界发散系数检查，共364项通过。另实际重跑第58轮380项通过，合计744项。两轮本地脚本 Git blob 分别为 9203f5123c7aeef5417632764964e82df22cd8b8、0ee724af7563c6990cc20541c6aa26bea57a484f。有限数值检查不替代解析证明；未重跑更早测试。
 - 第58轮提交 252144a18c7a9da8d74c2951afece262adf8b09e 已确认存在于主分支；CI 49201709789 的 audit/build 均失败且 steps 为空。本地实际检查 xelatex、latexmk 存在，kpsewhich 未找到 elegantbook.cls，git ls-remote 报 Could not resolve host: github.com。未取得完整本地源码，未完成整书编译或视觉验收。新增脚本接入既有 CI，不改变 runner、模板或依赖，出版终验未完成。
+
+## 第六十轮实际复审记录
+
+- 基线正文 blob 426fbd6671bf8cc183533b06baf3f731603bce0a。I984 补正迹类谱投影层积分证明，将有限谱平方误差上界 KV/N 改进为全部有序谱平方和 V/N；I986 用三重 Rolle 定理的 Hermite 余项推广固定前两阶矩锐界至三阶导数定号的 C^3 函数，区分严格等号、非严格符号与退化情形。保留原编号、章序、模板，不另计同源母积分。更新2行台账。
+- 实际本地运行 audit-publication-round60.py：2250项二维正谱有理旋转检查、5712项离散概率矩和 Hermite 缺口断言，共7962项通过（计复合断言为一项）；本地脚本 Git blob ca79f151774b33d733a96fd85a594441d60ffe91。有限检查不替代解析证明，未重跑旧脚本，未新增外部文献核验。
+- 本地实际检查 xelatex、latexmk 存在，kpsewhich 未找到 elegantbook.cls，git ls-remote 仍报 Could not resolve host: github.com。已核第52轮 CI 两作业失败，build 日志下载返回404；尚未定位历轮构建失败根因。未整书编译或 PDF 视觉验收；第60轮脚本接入原 CI，出版终验未完成。
