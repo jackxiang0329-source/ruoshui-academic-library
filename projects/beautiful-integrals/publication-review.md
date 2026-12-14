@@ -640,3 +640,10 @@
 - 本地实际运行 audit-publication-round89.py，mpmath 1.3.0，50位工作精度，120/120断言通过，容差1e-32，最大归一化差异8.09576184e-50；第一次直接谱积分的端点求积误差约4.52e-28，采用 t=v^2 换元后重跑通过，未放宽容差。覆盖3组质量、4个阈值间距、3个kappa、4组动量平方及直接积分/谱积分对照。未直接覆盖全部高阶导数与联合极限，非严格浮点区间认证。脚本 blob 7fc0f800eff368342ef551d99322e56f8c5c7163。另实际复跑第85轮320/320、第88轮171/171，脚本 blob 与历史记录相符；本轮共执行通过611项，未重跑其余历史测试。
 - 静态扫描：1000个唯一专题、491处显式专题超链接均有目标，显式 begin/end 环境配对。第89轮核心新增摘录 blob 23367a2cde5af3d7f01c28b8b4216fbec8bef4de，ctexart+XeLaTeX 局部实编译2页，样张按两段证明分页，日志无 Overfull、Missing character、Undefined control sequence，逐页渲染检查通过。另补做第85轮 I723、I724 遗留新增正文局部实编译2页，两个摘录 blob 6c2671d9152aed14009361974bf710de8d3f39fe、f259f423f8b8207c10833e977e450668bad7261f 与当前仓库原文完全相符；日志及渲染检查通过，更新两行台账。第85轮局部编译遗留结清，非 ElegantBook 整书验收。
 - 第88轮 CI 49227751960 的 audit、quick-audit、build 均失败且 steps 为 null。已确认仓库模板存在且 build.sh 设置 TEXINPUTS；本地 xelatex、latexmk 可用，但 git ls-remote 仍无法解析 github.com，未取得完整当前源码构建环境，未定位远端失败根因。未改模板或失败判定；整书构建、全面文献终审及逐页验收仍未完成。
+
+## 第九十轮实际复审记录
+
+- 基线 c067041bd0a198d81b0af9148b0f22c5f4293a90。I733 补双特征平移相位、盒形格点截断的显式绝对尾界；I734 补双非整数完成 Mellin 积分及任意固定阶导数在指定复竖直带上的统一指数尾界，说明特征退化时不一致。核对 NIST DLMF 1.8(iv)、1.14(i) 的 Poisson 与 Fourier 约定。复审 I735、I736 的零模及相对行列式同源关系；修订3条已有关系（共1259），更新4行台账，未为数量增加重复母式。I735、I736 未新增证明。
+- 本地实际执行 audit-publication-round90.py，mpmath 1.3.0，45位工作精度，66/66断言通过，比较容差1e-32，最大归一化比较差异3.767007871e-46。覆盖一维与非对角二维的3组时间参数、平移相位、Poisson 对偶、4种格点截断大小，以及两组一维特征及其对偶的实幂尾积分（以有限格点的不完全Gamma和核验）；未直接测试一般复参数、任意阶导数或更高维，非浮点区间认证。脚本 blob 8dac213124bd83820261b4cf3d217244ba82bcf2。本轮未重跑全部历史测试。
+- 静态扫描：1000个唯一专题、494处显式专题超链接均有目标，显式 begin/end 环境配对。两个新增摘录 blob 012c1a3694e6d92dc6692ac17e928698b36612ab、4ca7f292ce671858b56bba39529c9a2065e0d2f9 与本地实编译文本一致；ctexart+XeLaTeX 实编译2页，日志无 Overfull、Missing character、Undefined control sequence，实际逐页渲染检查无明显裁切或缺字。非 ElegantBook 整书验收。
+- 第89轮 CI 49228925574 的 build、quick-audit、audit 均失败且 steps 为 null；本地 xelatex 可用，默认 kpsewhich 未找到 elegantbook.cls，仓库模板已知存在。未定位远端失败根因，未改模板或失败判定。整书编译、全书实质去重、全面文献终审及逐页验收仍未完成。
