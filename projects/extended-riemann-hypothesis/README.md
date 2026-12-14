@@ -2,13 +2,13 @@
 
 ## 内容与进度
 
-本项目依据用户提供的 145 页英文文稿 *The extended Riemann hypothesis for Dedekind zeta functions* 整理中文数学讲义。第三十八版共 251 页，保留八讲本科前置知识，累计补充一百零一个算例；原文20节及附录已覆盖详细教学型译读，第1—20节及附录A已完成第一轮逐段审校，40条书目已对照原文整理，仍未完成全书专业终审。
+本项目依据用户提供的 145 页英文文稿 *The extended Riemann hypothesis for Dedekind zeta functions* 整理中文数学讲义。第三十八版最后一次完整编译共 251 页；第三十九批新增三页独立编译审计正文，整书页数待复编，保留八讲本科前置知识，累计补充一百零二个算例（含审计算例）；原文20节及附录已覆盖详细教学型译读，第1—20节及附录A已完成第一轮逐段审校，40条书目已对照原文整理，仍未完成全书专业终审。
 
-**当前为第三十八批研读稿，已进入深度依赖审计阶段，仍不是完整逐句终审译本。** 原文所声称的证明以及 [ATG]、[Geom]、[ACH] 等依赖文献尚未独立核验；不能将本讲义作为相关猜想已获数学界认可的依据。
+**当前为第三十九批研读稿，已进入深度依赖审计阶段，仍不是完整逐句终审译本。** 原文所声称的证明以及 [ATG]、[Geom]、[ACH] 等依赖文献尚未独立核验；不能将本讲义作为相关猜想已获数学界认可的依据。
 
 ## 编译
 
-主文件 `main.tex` 自包含封面 TikZ、目录、正文、公式和主要参考文献。使用 XeLaTeX；需要 TeX Live、CTeX、AMS 数学宏包、NewTX Math、TikZ、tcolorbox 等，以及 Liberation Serif、Liberation Sans、Noto Serif CJK SC、Noto Sans CJK SC、AR PL KaitiM GB 字体。
+主文件 `main.tex` 包含封面 TikZ、目录、正文、公式和主要参考文献，并通过 `\\input{audit_round_39.tex}` 纳入第三阶段依赖审计。请在项目目录内编译。使用 XeLaTeX；需要 TeX Live、CTeX、AMS 数学宏包、NewTX Math、TikZ、tcolorbox 等，以及 Liberation Serif、Liberation Sans、Noto Serif CJK SC、Noto Sans CJK SC、AR PL KaitiM GB 字体。
 
 ```sh
 xelatex -halt-on-error -interaction=nonstopmode main.tex
@@ -24,7 +24,7 @@ xelatex -halt-on-error -interaction=nonstopmode main.tex
 
 ## 后续精译顺序
 
-正文20节及附录A已完成第一轮逐段审校，书目已对照原文整理，第三十七轮建立第一阶段核心依赖审计及待核验的证明义务。第三十八轮已补充[ACH]高度估计的条件归约、局部包络及同时选择审计。下一轮重点核查A2—A6节模谱比较、方格放大、块模拟与迹后的误差拼接，以及A8共享位网络，同时逐步核查原论文一致素数超额与构造量词。完整逐句译审、出版级终审及原文主定理和关键外部依赖的独立证明核验尚未完成。
+正文20节及附录A已完成第一轮逐段审校，书目已对照原文整理，第三十七轮建立第一阶段核心依赖审计及待核验的证明义务。第三十八轮已补充[ACH]高度估计的条件归约、局部包络及同时选择审计。第三十九轮已补充A2、A4—A6、A8节的局部代数与误差预算审计。下一轮优先补做整书编译，继续核查模谱扩张、方格紧致性、统一提升、共享位网络切割保持性及原论文一致素数超额与构造量词。完整逐句译审、出版级终审及原文主定理和关键外部依赖的独立证明核验尚未完成。
 
 ## 第二版验收（2026-12-13）
 
@@ -323,3 +323,10 @@ xelatex -halt-on-error -interaction=nonstopmode main.tex
 - 14684组有限回归及结构检查通过，见 [audit_round_38.py](audit_round_38.py)。八轮XeLaTeX实际编译成功，最终连续两轮通过，251页；最终日志无Overfull、Underfull、缺字或未解析引用警告，仅原有两项非致命xeCJK提示。渲染检查物理页244—251，修复长哈希溢出和标题孤字换行。
 - 编译源码Git blob：`f1d88e89ebba42612270df046579ad62f827261f`。
 - [第三十八轮数学审校记录](AUDIT_ROUND_38.md)。本轮为局部独立推导与依赖高度引理、共享位增益的条件审计；A2—A6深层比较、A8共享位网络、ERH主定理独立核验、逐句译审及出版级终审仍未完成。PDF不入库。
+
+## 第三十九版审校（2026-12-14）
+
+- 对照 [ACH] 原始TeX A2、A4—A6及A8节，新增第三阶段依赖审计与一个幺半群算例，补全种子分组、有限差分边带抵消、CAT(0) 插值平方距离界、块模拟有限生成性、随机二阶矩、迹后误差拼接和奇偶校验局部范数恒等式。
+- 10514组有限回归通过，见 [audit_round_39.py](audit_round_39.py)。新增正文 [audit_round_39.tex](audit_round_39.tex) 在同版式独立预览中连续两轮 XeLaTeX 成功，3页，渲染检查全部3页，无Overfull、Underfull、缺字或未解析引用警告；仅原有两个非致命xeCJK提示。
+- 本轮未完成整书编译（本地环境无法直接克隆私有仓库），最后完整编译记录仍为第三十八版251页。新增正文及测试脚本本地与远程Git blob一致，主文件已接入审计。
+- [第三十九轮审校记录](AUDIT_ROUND_39.md)。原论文PDF本会话未取到，未声称新增逐句译文；完整逐句译审、外部定理完整独立核验及ERH主定理独立核验仍未完成。
