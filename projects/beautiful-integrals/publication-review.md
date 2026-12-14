@@ -494,3 +494,10 @@
 - 文献核验：Gneiting–Raftery (2007), JASA 102, 359–378, DOI 10.1198/016214506000001437，实际查看作者网站原文第367页截图及式(20)–(21)，确认正向奖励与负向损失的区别；Ferro (2014), DOI 10.1002/qj.2270，仅核期刊书目及摘要。均匀方差闭式由正文推导，不主张新颖性。
 - 本地实际执行 audit-publication-round68.py：2651项均匀模型多项式及极值断言、3675项离散评分差及能量距离断言，共6326项通过。远端回读文本与提交文本完全相同；但连接器报告 blob e4ca1092388f6750701ad17212640034f89d6c37，与本地 git hash-object 9f8d038f0dfad25ed7f7400f4f532492875d2035 不一致，字节级哈希一致性尚未确认。实际重跑第67轮脚本9477项通过，本地 blob 82913c77a5e34f13429849c39190083e3c0d8265 与此前远端一致；两轮合计15803项。未重跑其他历史脚本。
 - 更新后实际扫描1000个专题编号唯一、444处专题 hyperref 有目标，显式 begin/end 环境配对通过；不替代编译和全书实质去重。第67轮CI 49209723941 的 audit/build 均失败且步骤为空；本地实际检测 xelatex、latexmk、kpsewhich 可用，kpsewhich elegantbook.cls 无输出，git ls-remote 报 Could not resolve host: github.com。整书编译和PDF视觉验收仍未完成，第68轮回归接入原工作流。
+
+## 第六十九轮实际复审记录
+
+- 基线正文 blob a17ff68ba6e7f877026e8414a99bcab14ff037fb。I996 补独立随机观测下 CRPS 无偏 U 统计量的全方差分解，给出双桥核的平均一阶方差、校准模型 G=F 的简化式、均匀模型无条件方差闭式及非消失的观测方差；明确不适用于相关观测和预测样本。保留原编号、章序、模板及既有同源标记，不另计母积分，更新1行台账。
+- 第68轮哈希异常复核：从远端回读原文本重建 audit-publication-round68.py，实际 git hash-object 得 e4ca1092388f6750701ad17212640034f89d6c37，与远端完全一致；实际重跑 6326 项通过。此前报告的本地哈希差异现已消除，但未查明当时产生差异的原因。第69轮 audit-publication-round69.py 实际执行712项精确有理数断言（有限样本随机观测枚举、平均桥核方差、均匀模型），本地 git hash-object 7822c18de109d7acecff71efd4a5dd1bade1aa39，与远端一致。两份脚本合计7038项，另通过本地 bash -e -o pipefail 管道按相同命令重跑并生成两份日志；重复运行不另计测试量。未重跑其他历史脚本，未新增外部文献核验。
+- 实际扫描更新正文1000个编号唯一，444处专题引用有目标，显式 begin/end 环境配对通过。新增独立 quick-audit 作业，仅依赖 checkout 和系统 Python，执行68/69两轮标准库脚本，留存日志；原完整 audit 与 build 作业、原失败判定不变，第69轮仍接入完整 audit。此为隔离诊断，不证明远端 runner 可用。
+- 第68轮 CI 49210331756 的 audit/build 均失败且步骤为空，build 日志返回404。本地实际 command -v 确认 xelatex、latexmk、kpsewhich 可用；kpsewhich elegantbook.cls 无输出，git ls-remote 返回128（Could not resolve host: github.com）。未取得完整本地源码，整书编译、PDF逐页视觉验收、全书实质去重及出版终验未完成。
