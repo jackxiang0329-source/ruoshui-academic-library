@@ -480,3 +480,10 @@
 - 本地实际执行 audit-publication-round66.py：15072项停损稳定性、等号条件与不变号改进断言，26560项四阶舍入多项式恒等式及平方缺口断言，共41632项通过。Git blob b75f8a2cc97e050e3ce7a6f62cb3135b3c53406c，本地 git hash-object 与远端一致。有限模型测试不替代解析证明，未重跑旧脚本，未新增外部文献核验。
 - 连接器实际扫描修改后正文：1000个专题编号唯一，435处专题 hyperref 有目标，显式 begin/end 环境栈配对通过；仅为结构回归，非数学实质去重或 TeX 编译验证。
 - 第65轮 CI 49208728592 的 audit/build 均失败且步骤为空，诊断附件为空。通过连接器确认远端 templates/elegantbook/elegantbook.cls 存在，但未能将完整正文和模板同步至本地编译目录。实际本地 command -v 确认 xelatex、latexmk 存在，kpsewhich 未找到 elegantbook.cls，git ls-remote 返回128并报告 Could not resolve host: github.com。远端失败根因未定位。第66轮专项回归接入原 CI，保留模板与 runner；整书编译及 PDF 视觉验收未完成，出版终验未完成。
+
+## 第六十七轮实际复审记录
+
+- 基线正文 blob 6492bf18c06ae53cdea9b5309b8bc0d50bf97f75。通过连接器扫描1597处去空白及部分TeX间距命令后长度至少50的显式显示公式，发现唯一跨专题完全相同的公式组 I920/I923。核对二者条件及证明后，I923 改为引用 I920 的二阶原函数及尾积分比较，保留二重对数换元和独有谱权误差检验，显式标注同源不另计独立母式；为阅读保留结论式。此扫描不识别任意代数等价或变元替换，非全书实质去重终验。I989 补导数控制下协方差的双侧锐界及非退化严格正性，给出仿射锐例。更新2行台账，保留原编号、章序、模板。
+- 文献：核对美国国家科学院 Hoeffding 传记书目（https://nap.nationalacademies.org/resource/biomems/whoeffding.html）及 Cuadras 期刊摘要（https://www.sciencedirect.com/science/article/pii/S0047259X01920007）与 DOI 10.1006/jmva.2001.2000。仅核书目及摘要，未逐页核验1940年与2002年原文；正文证明独立推导，不主张新颖性。
+- 本地实际执行 audit-publication-round67.py：9477项精确有理数协方差、导数界、严格正性及锐例断言通过；本地 git hash-object 为 82913c77a5e34f13429849c39190083e3c0d8265，与远端一致。另实际重跑第66轮原脚本41632项通过，git hash-object b75f8a2cc97e050e3ce7a6f62cb3135b3c53406c 与远端一致，两轮合计51109项。有限检查不替代解析证明，未重跑其余历史脚本；未对I923渐近独立新增数值测试。
+- 第66轮 CI 49209097371 的 audit/build 均失败且步骤为空。本地实测 xelatex、latexmk、kpsewhich 存在，kpsewhich elegantbook.cls 无输出，git ls-remote 报 Could not resolve host: github.com。本轮未能编译整书，远端失败根因未定位。第67轮脚本接入既有 CI；整书编译、PDF视觉验收和出版终验仍未完成。
