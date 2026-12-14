@@ -549,3 +549,10 @@
 - 本地实际运行 audit-publication-round76.py：6644项精确有理数计数断言通过（40个参数测试组，最高20阶生成函数形式除法、Bernoulli 多项式反射、非正整数值代数系数、移位、倍乘、半整数及 s=0 截断核对；复合断言计一项），Git blob b41dce90945962aace51549ee1299041cbf0697f；实际重跑第75轮1504项通过，git hash-object 为 97ed275c2462545766f3d597d51cef8e5293e740，与远端一致。合计8148项。未直接数值积分复参数核，未重跑其他历史脚本；有限代数回归不替代解析证明。
 - 连接器实际静态扫描更新正文：1000个唯一专题编号、462处专题引用均有目标，显式 begin/end 环境栈配对通过。I133 新增核心证明实际以 ctexart + XeLaTeX 编译为1页 A4 PDF 并渲染检查，日志无 Overfull 或 Missing character；仅局部摘录，不等同 ElegantBook 整书验收。
 - 第75轮 CI 49215433040 的 build/audit/quick-audit 三作业均失败且 steps 为 null。本地实际检查 xelatex、latexmk 可用，kpsewhich elegantbook.cls 无输出，git ls-remote 返回128（Could not resolve host: github.com）。未取得整书编译输入或定位远端根因。第76轮接入原完整 audit 及 quick-audit，不改变模板、runner 或失败判定；整书编译、PDF逐页验收、全书实质去重及全面文献终审尚未完成。
+
+## 第七十七轮实际复审记录
+
+- 基线正文 blob 7d8b61f5c2dc06b00be92f5d8b49e4d10c9a750b。联合修订 I59/I177/I178/I363：复参数 Barnes 第一引理的分隔直线、主对数割平面上的 Mellin--Barnes 反演、有限左右移线的留数符号和扇区余项，第二引理由正实文献定理经全纯延拓及参数平移推出复参数安全域（仍未独立证明该引理），多维反演补右半平面的充分域而非最大域。实际核对 NIST DLMF 5.13.1、5.13.3（https://dlmf.nist.gov/5.13）、5.11（https://dlmf.nist.gov/5.11）及 Kwan 期刊 HTML Lemma 3.1 (3.1)，DOI 10.1017/S1474748026101844；未核读 Bailey 原证明。更新4行台账、增加1条共核关系并深化1条既有关系（共1241条）。保留编号、章序、模板；不重复计共同母核。
+- 本地实际运行 audit-publication-round77.py，mpmath 1.3.0、42位十进制工作精度，15项数值比较通过，判据为 |差|/max(1,|参考值|)<1e-28，最大归一化差异 5.2105882e-41；不是严格数值误差上界或精确断言。Git blob 8eadcfef7966faa4314ff5963946f9143cf15bce。实际重跑第76轮6644项精确有理数断言，git hash-object b41dce90945962aace51549ee1299041cbf0697f 与远端一致。未直接数值检验多维积分，未重跑其他历史脚本。第77轮仅接入有 mpmath 虚拟环境的完整 audit，quick-audit 保持标准库测试。
+- 连接器实际静态扫描更新正文：1000个唯一专题编号、464处专题引用均有目标，显式 begin/end 环境栈配对通过。I177 核心新增证明以 ctexart + XeLaTeX 实际编译为1页 A4 PDF，渲染检查无明显缺字、裁切或 Overfull 警告；仅局部摘录，不等同 ElegantBook 整书验收。
+- 第76轮 CI 49216117732 的 build/audit/quick-audit 三作业均失败，steps 为 null。本地实际检查 xelatex、latexmk 可用，kpsewhich elegantbook.cls 无输出，git ls-remote 报 Could not resolve host: github.com。整书编译输入未取得、远端失败根因未定位；未变更模板、runner或失败标准。整书编译、PDF逐页验收、全书实质去重及全面文献终审尚未完成。
