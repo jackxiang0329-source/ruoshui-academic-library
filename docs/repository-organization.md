@@ -64,7 +64,7 @@ Aksoy M01—M11共11份阶段脚本并入既有 LEGACY_QA.md，原始45,263字�
 两书各自的 `check_source.py` / `check_structure.py` 同时改成
 直接从数据合订本读取并验证 SHA，不需要恢复分散 CSV 才能运行。
 旧 CSV 与单篇报告仍可通过
-[第二轮精简前备份](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/backup/pre-deep-simplify-2026-11-22)
+[第二轮精简前备份](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/cbb28ecc21d097f8f8a3ca3f993855e4b4655972)
 从 GitHub 提取。
 
 **统计：**第一阶段结束时1,564个受跟踪文件；第二阶段减少**265个**，
@@ -106,7 +106,7 @@ LaTeX依赖/图形引用/法律来源授权核对时删除成品、模板与独�
 
 - **活跃说明保持短小。** 顶层 `README.md` 做导航；考研 `README.md` 描述使用方法，`PROGRESS.md` 只列当前题量与待核项，`docs/CONTINUE.md` 只列现行跨项目断点。历史累积记录通过 Git 历史与独立来源审计查阅，不再在三份文档里反复堆积。
 - **统一运行入口。** 考研结构质检以 `scripts/check_graduate_entrance_project.py` 为准，负责全题库引用、来源 ID、题解环境以及 15 批页码；GitHub Actions 不再每录几十题新增一个永久执行步骤。特定的数学印式或批次页码详审仍保留在 `docs/BOSHI_*` 和相关 `scripts/check_boshi_*` 中。
-- **禁删资产。** 不删除章节 `.tex`、学校试题 `.tex`、参考原卷、已发布 PDF/ZIP、译著术语和质检证据。旧工作流与 32 个按日期命名的临时累计检查脚本已由统一检查取代，精简前文件完整保留在 [备份分支](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/backup/pre-simplify-2026-11-22)。
+- **禁删资产。** 不删除章节 `.tex`、学校试题 `.tex`、参考原卷、已发布 PDF/ZIP、译著术语和质检证据。旧工作流与 32 个按日期命名的临时累计检查脚本已由统一检查取代，精简前文件完整保留在 [备份分支](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/ba6e6ad4fbdbff51b981a8cc064f025df2afd8be)。
 - **构建产物有边界。** 新生成的 `.aux`、`.log`、`.out`、`.toc`、`build/` 应受 `.gitignore` 控制；用于公开阅读的 `solutions.pdf` 仍保留。已有多个项目内同 SHA 的封面、字体/类模板在 Git 对象层去重，不在确认各项目编译路径前擅自删除。
 - **第二阶段需逐项目核验。** 对 `books/`、`translations/`、`topics/` 的目录继续按主稿引用、Git SHA、发布清单和工作流做可达性检查，再处理冗余临时文件；禁止按扩展名全局批量删除。
 
@@ -124,6 +124,6 @@ LaTeX依赖/图形引用/法律来源授权核对时删除成品、模板与独�
 
 三种来源共有3,003个原一级题号，其中数学分析2,380题、高等代数623题。原先318份已编译源稿、2份原创补充稿和1份大连理工待核稿，已经重构为30份正式知识章节与2份独立原创章节；另有1个只保存9道未核题的pending文件。正式入口是 [analysis.tex](../exams/graduate-entrance-problems/analysis.tex) 与 [algebra.tex](../exams/graduate-entrance-problems/algebra.tex)，共享排版样式但独立编译。
 
-完整题号与旧文件、章节关系见[3,003行来源索引](../exams/graduate-entrance-problems/source-map.tsv)。旧源稿全文和所有历史审计脚本均可通过[重构前原样备份](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/backup/pre-topic-3003-refactor-2026-11-22)恢复。已停止维护依赖旧源文件路径的三个历史批次脚本，正式QA由[全库结构检查](../scripts/check_graduate_entrance_project.py)与[博士家园15批审计](../scripts/check_boshi_15pass_all.py)代替。
+完整题号与旧文件、章节关系见[3,003行来源索引](../exams/graduate-entrance-problems/source-map.tsv)。旧源稿全文和所有历史审计脚本均可通过[重构前原样备份](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/e32b19f30117f8f9331c424e31cf0ce2d8743c2a)恢复。已停止维护依赖旧源文件路径的三个历史批次脚本，正式QA由[全库结构检查](../scripts/check_graduate_entrance_project.py)与[博士家园15批审计](../scripts/check_boshi_15pass_all.py)代替。
 
 原合卷阅读PDF作为历史归档保留在 [legacy/solutions-combined.pdf](../exams/graduate-entrance-problems/legacy/solutions-combined.pdf)，不是新学科独立编译验收成品。两份独立PDF须以真正XeLaTeX工作流成功为准。为避免误删，数学试题来源疑点和质量问题仍通过SOURCE_GAPS、ERRATA和原审计保留，章节重构不代表数学证明全部重新审核。
