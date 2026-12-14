@@ -473,3 +473,10 @@
 - 本地实际执行 audit-publication-round65.py：3675项分位数超额损失断言，3683项 Expectile 稳定性与锐例断言，1120项 CRPS 核方差、有限样本无偏性和方差断言，共8478项通过。本地 Git blob ae23c6c850707880942d13d9af13c89736e21d2d，与远端一致。有限测试不替代解析证明；未重跑旧脚本，未新增外部文献核验。
 - 通过连接器实际扫描更新后正文：1000个专题编号唯一，435处专题 hyperref 无悬空引用，显式 begin/end 环境栈配对通过。此为结构回归，并非实质性数学去重或 TeX 编译验证。
 - 第64轮 CI 49207609164 的 audit/build 均失败且步骤为空，build 日志获取返回404，诊断附件列表为空。本地实际执行 command -v 确认 xelatex、latexmk 存在；kpsewhich 未找到 elegantbook.cls，git ls-remote 返回128并报告 Could not resolve host: github.com。尚未获得完整本地编译源码，远端失败根因未定位。第65轮专项回归接入原 CI，保留模板与 runner，整书编译及 PDF 视觉验收未完成，出版终验未完成。
+
+## 第六十六轮实际复审记录
+
+- 基线正文 blob 907dc192d11a503aa0f42321b18129d89725f21a。I998 补停损振幅界各步的充要等号条件及精确非负缺口，证明凸序可比较时绝对上确界的系数可从二改进至一，并沿用交替节点锐例；I999 由保均值随机舍入推出任意实阶 r>=1 的无噪网格传输锐上界，给出四阶最优常数 12^(-1/4) 及非格中点锐例，区分无噪与带噪模型。保留原编号、章序、模板，不重复计同源母积分，更新2行台账。
+- 本地实际执行 audit-publication-round66.py：15072项停损稳定性、等号条件与不变号改进断言，26560项四阶舍入多项式恒等式及平方缺口断言，共41632项通过。Git blob b75f8a2cc97e050e3ce7a6f62cb3135b3c53406c，本地 git hash-object 与远端一致。有限模型测试不替代解析证明，未重跑旧脚本，未新增外部文献核验。
+- 连接器实际扫描修改后正文：1000个专题编号唯一，435处专题 hyperref 有目标，显式 begin/end 环境栈配对通过；仅为结构回归，非数学实质去重或 TeX 编译验证。
+- 第65轮 CI 49208728592 的 audit/build 均失败且步骤为空，诊断附件为空。通过连接器确认远端 templates/elegantbook/elegantbook.cls 存在，但未能将完整正文和模板同步至本地编译目录。实际本地 command -v 确认 xelatex、latexmk 存在，kpsewhich 未找到 elegantbook.cls，git ls-remote 返回128并报告 Could not resolve host: github.com。远端失败根因未定位。第66轮专项回归接入原 CI，保留模板与 runner；整书编译及 PDF 视觉验收未完成，出版终验未完成。
