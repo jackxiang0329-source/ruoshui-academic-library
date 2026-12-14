@@ -626,3 +626,10 @@
 - 本地实际执行 audit-publication-round87.py，mpmath 1.3.0，55位工作精度，90/90断言通过，比较容差1e-36，最大归一化比较差异3.838336367e-44。测试含2组半阶核的独立Laplace闭式与直接求积、4个尺度间隙、5个alpha、简单极点极限及4组阶数的零端局部主项；未直接数值积分验证一般阶数的二阶极点、联合极限或所有误差阶。有限回归非浮点区间认证。脚本 blob 061d41c7d3bbfab44ad6c04dfc23e9c9222b96ce。接入完整 audit，未重跑全部历史测试。
 - 静态扫描：1000个唯一专题、487处显式专题超链接均有目标，显式 begin/end 环境配对。新增摘录 blob 319728295806cf73405d8f58d7e51e338278c3fd、8119c0b85051e155f54d43dd8a528eb1b5dd06c5，ctexart+XeLaTeX 实编译2页，调整样张分页后渲染检查，无 Overfull、Missing character、Undefined control sequence。非 ElegantBook 整书编译。
 - 第86轮 CI 49225637918 的 quick-audit、audit、build 均失败且 steps 为 null。本地 xelatex 可用，kpsewhich elegantbook.cls 无输出；未定位远程失败根因，未改模板或失败判定。第85轮新增正文补编译及整书编译、全面文献终审和逐页验收仍未完成。
+
+## 第八十八轮实际复审记录
+
+- 基线 b955b8069c4cf32031c1b7b4787884d148f183c0。I730 增补负动量平方边界的维数分类、Beta 主项及三类显式余项，覆盖 I729 的二维特例；区分谱密度有界性与 Stieltjes 积分阈值有限性，固定正质量和维数，未主张联合极限一致。核对 DLMF 5.12.3；I729、I731、I732、I253 的适用域及母式关系复审，更新5行台账、新增1条同源索引（共1259），非全书去重完成。
+- 本地实际执行 audit-publication-round88.py，mpmath 1.3.0，60位工作精度，171/171断言通过，归一化比较容差1e-35，最大归一化比较差异2.207924756e-51。测试含3组质量、4个维数、4个阈值间距、原参数积分与谱积分独立求积、三维反双曲正切闭式及有限阈值直接积分；有限回归非严格浮点区间认证，未重跑全部历史测试。脚本 blob 18357c900cfcbd01d54cc6ef0b801c9e61af150f。接入完整 audit。
+- 静态扫描：1000个唯一专题、490处显式专题超链接均有目标，显式 begin/end 环境配对。新增摘录 blob 83a022bd22bbc830b274e593bca4eeb89222fc17，ctexart+XeLaTeX 实编译1页，日志无 Overfull、Missing character、Undefined control sequence，实际渲染检查未见明显裁切或缺字。非 ElegantBook 整书编译。
+- 第87轮 CI 49226813166 三个作业失败且 steps 均为 null。仓库已核实存在 templates/elegantbook/elegantbook.cls，build.sh 已设置 TEXINPUTS；本地 xelatex、latexmk 可用，默认 kpsewhich 未检出该类，不能据此断言仓库模板缺失。尚未定位远程失败根因，未改模板或失败判定。第85轮新增正文补编译及整书编译、全面文献终审和逐页验收仍未完成。
