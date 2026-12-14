@@ -4312,6 +4312,42 @@ Jacobian 矩阵为 $y_0^{-1}I+y_0^{-2}y\mathbf1^{\mathsf T}$，
 \]
 这给出射影几何体积与概率单纯形的联系，
 仍与 Beta/Dirichlet 母积分同源，不重复计数。
+
+
+\medskip\noindent\textbf{最大射影坐标的分布与精确矩。}
+令 $m=n+1$、$M=\max_{0\le j<n+1}Y_j$，
+并记 $H_m=\sum_{j=1}^m1/j$、$H_m^{(2)}=\sum_{j=1}^m1/j^2$。
+对 $0\le t\le1$，有
+\[
+ \mathbb P(M>t)=\sum_{j=1}^m(-1)^{j-1}
+ \binom mj(1-jt)_+^{m-1}.
+\]
+事实上，指定 $j$ 个坐标大于 $t$，将这些坐标
+各减去 $t$，剩余单纯形的总和为 $1-jt$，
+其坐标体积按 $(1-jt)^{m-1}$ 缩放；
+若 $jt\ge1$ 则原事件概率为零。
+有限容斥原理给出所列尾概率，边界零测。
+对任意实数 $r>0$，由尾积分和 Beta 积分得
+\[
+ \mathbb EM^r=
+ \frac{\Gamma(r+1)\Gamma(m)}{\Gamma(m+r)}
+ \sum_{j=1}^m\frac{(-1)^{j-1}}{j^r}\binom mj .
+\]
+特别地
+\[
+ \mathbb EM=\frac{H_m}{m},\qquad
+ \mathbb EM^2=\frac{H_m^2+H_m^{(2)}}{m(m+1)}.
+\]
+为验证最后两式，使用有限部分分式恒等式
+\[
+ \prod_{j=1}^m(1-z/j)^{-1}
+ =1+z\sum_{j=1}^m\frac{(-1)^{j-1}\binom mj}{j-z}.
+\]
+两侧在各极点的留数一致，差为常数且在 $z=0$ 为零，
+故恒等式成立。对左侧取对数并在 $z=0$ 展开至二阶，
+再比较右侧系数即可。所有展开仅在 $|z|<1$ 使用。
+这把射影体积推送与单纯形的极值统计联系起来；
+并不把前述 Dirichlet 母积分另计为独立定理。
 \end{proof}
 \Source{新增：Fubini--Study 体积；I249}
 \IntEntry{I325}{射影超平面线丛的第一 Chern 数}
@@ -20192,6 +20228,83 @@ $\varepsilon\exp(O_k(\sqrt{\log(1/\varepsilon)}))$。
 它允许节点数量和位置随精度变化，特别需要
 越来越靠近零的采样节点；不适用于固定有限采样集，
 不包含浮点舍入误差分析，亦不主张 minimax 最优性。
+
+
+\medskip\noindent\textbf{Chebyshev 端点插值：对数因子的近线性恢复。}
+在相同的任意节点有界噪声模型中，可以改用对
+$S(t)$ 本身的多项式插值，而不必对差分结果再次外推。
+取整数 $N\ge k$，选取
+\[
+ t_j=\frac{1-\cos(j\pi/N)}4,\qquad 0\le j\le N.
+\]
+设 $L_j$ 为这些节点的 Lagrange 基多项式，
+定义 $\widetilde P_N(t)=\sum_j\widetilde S(t_j)L_j(t)$，
+以及估计量
+$\widehat m_k=(-1)^k\widetilde P_N^{(k)}(0)/k!$。
+如果每个采样节点误差至多 $\varepsilon$，则
+\[
+ |\widehat m_k-m_k|
+ \le C_{N,k}(\varepsilon+2^{-N-1}),\qquad
+ C_{N,k}=\frac{4^k}{k!}
+ \prod_{r=0}^{k-1}\frac{N^2-r^2}{2r+1}.
+\]
+其中 $C_{N,k}$ 是所有节点均允许噪声时的精确
+线性噪声增益；若 $S(0)=1$ 直接代入，
+实际增益可减去 $|L_0^{(k)}(0)|/k!$。
+
+证明分为两步。第一步，对任意递增节点
+$0=t_0<t_1<\cdots<t_N$，由
+$L_j(t)=\prod_{i\ne j}(t-t_i)/(t_j-t_i)$
+可知对 $1\le k\le N$，
+$(-1)^{j+k}L_j^{(k)}(0)>0$。
+当 $j=0$ 时，由全部因子 $1-t/t_i$ 的展开得出；
+当 $j>0$ 时，先提出因子 $t$，
+其余分子因子展开中 $t^{k-1}$ 的系数符号为
+$(-1)^{N-k}$，分母符号为 $(-1)^{N-j}$，
+故同样得到所列符号。对这里选取的 Chebyshev 节点，
+令 $T_N(\cos\theta)=\cos(N\theta)$。
+因 $T_N(1-4t_j)=(-1)^j$，插值唯一性给出
+\[
+ \sum_{j=0}^N(-1)^j L_j(t)=T_N(1-4t).
+\]
+于是
+$\sum_j|L_j^{(k)}(0)|=4^kT_N^{(k)}(1)$。
+由三角定义微分得
+$(1-x^2)T_N''-xT_N'+N^2T_N=0$，
+先在 $-1<x<1$ 成立，再由多项式恒等性延至端点。
+求 $r$ 阶导数并在 $x=1$ 代入，得到
+\[
+ (2r+1)T_N^{(r+1)}(1)
+ =(N^2-r^2)T_N^{(r)}(1).
+\]
+从 $T_N(1)=1$ 迭代即得 $C_{N,k}$。
+对噪声取与线性系数同号的极端值可验证增益精确性。
+
+第二步，有限几何级数给出
+\[
+ S(t)=\sum_{r=0}^N(-t)^r m_r+E_N(t),\qquad
+ |E_N(t)|\le t^{N+1}\quad(0\le t\le1/2).
+\]
+其中余项是 $\int(-tx)^{N+1}/(1+tx)d\mu(x)$，
+所以并不需要交换无穷级数与积分。
+次数不超过 $N$ 的主多项式被插值精确恢复，
+其 $k$ 阶导数在零点恰为 $(-1)^k k!m_k$。
+节点上的余项绝对值至多 $2^{-N-1}$；
+与噪声共同使用第一步的精确范数便得误差证书。
+
+当 $0<\varepsilon<1/2$，取
+$N=\max\{k,\lceil\log_2(1/\varepsilon)\rceil\}$，
+则 $2^{-N-1}\le\varepsilon/2$，并且
+$C_{N,k}\le 4^k N^{2k}/[k!\prod_{r=0}^{k-1}(2r+1)]$。
+固定 $k$ 时得到
+\[
+ |\widehat m_k-m_k|
+ =O_k\bigl(\varepsilon(1+\log(1/\varepsilon))^{2k}\bigr).
+\]
+这比前述二进制可变阶证书的渐近放大因子更小。
+本结论假设可在所需 Chebyshev 节点获得有界绝对误差的
+数据，并以精确算术分析；不声称朴素多项式系数运算在
+有限精度下稳定，也不将上界宣称为全体估计器的 minimax 值。
 \end{proof}
 \Source{新增：I52、I641、I958；Stieltjes 型积分、等距差分与噪声传播，本文推导}
 
@@ -20516,8 +20629,8 @@ Wilson 权与平方变量矩：\hyperref[int:I265]{I265}、\hyperref[int:I266]{I
 Hilbert 变换与 Plancherel 恒等式：\hyperref[int:I254]{I254}、\hyperref[int:I255]{I255}\par
 连续 Hahn 权的任意阶偶矩、Fourier--Beta 证明与正交范数：\hyperref[int:I316]{I316}、\hyperref[int:I317]{I317}\par
 Meixner--Pollaczek 权、指数倾斜与首一递推：\hyperref[int:I318]{I318}、\hyperref[int:I319]{I319}\par
-Stieltjes 差分矩、高阶噪声与可变阶外推：\hyperref[int:I997]{I997}\par
-Fubini--Study 体积与 Dirichlet 单纯形矩：\hyperref[int:I324]{I324}\par
+Stieltjes 差分矩、高阶噪声与 Chebyshev 端点插值：\hyperref[int:I997]{I997}\par
+Fubini--Study 体积、Dirichlet 单纯形矩与最大坐标：\hyperref[int:I324]{I324}\par
 Talenti 泡的径向矩与球面共形算子：\hyperref[int:I320]{I320}、\hyperref[int:I323]{I323}\par
 随机重建不可辨识性：\hyperref[int:I1000]{I1000}\par
 Chebyshev 能量的最优截断界：\hyperref[int:I553]{I553}、\hyperref[int:I554]{I554}\par
