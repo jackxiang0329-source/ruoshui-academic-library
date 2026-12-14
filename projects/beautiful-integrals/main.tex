@@ -7169,6 +7169,14 @@ $2\int_0^1\int_0^u[Q(u)-Q(v)]dv\,du=2\int_0^1(2u-1)Q(u)du$。
  \frac{2W_1^2}{b-a}\le D(F,G)\le 2W_1.
 \]
 下界来自 Cauchy--Schwarz，上界来自 $|F-G|\le1$。两个系数均锐：端点两点分布的质量之差为 $q\in[0,1]$ 时，$W_1=(b-a)q$、$D=2(b-a)q^2$，其中 $q=1$ 也达到上界。下界等号恰为 $|F-G|$ 在区间内几乎处处恒定；上界等号恰为 $|F-G|\in\{0,1\}$ 几乎处处成立。
+\par\noindent\textbf{母公式导航：}
+\hyperref[int:I517]{I517} 给出同一能量距离的频域表达及截断误差；
+\hyperref[int:I992]{I992} 在单位权时为其一半的能量对偶表达，
+一般权重及共轭指数是进一步推广；
+\hyperref[int:I996]{I996} 的评分缺口亦为其一半，但另含有限样本方差分析；
+\hyperref[int:I998]{I998} 使用同一平方积分建立停损变换的逆稳定性。
+这些共同的平方积分表达不重复计为独立母公式，
+各应用中的附加结论仍按其自身条件审查。
 \end{proof}
 \Source{新增：I515；独立样本的指示函数配对；\textbf{关联阅读：}\hyperref[int:I990]{I990}（最优传输的锐比较）}
 \newpage
@@ -20836,8 +20844,18 @@ $S(F,y)=\int_a^b(F(t)-\mathbf1_{\{y\le t\}})^2dt$。
  S(F,y)=\mathbb E|X-y|-\tfrac12\mathbb E|X-X'|,
 \]
 其中 $X,X'$ 独立同分布于 $F$。真实观测 $Y\sim G$ 也支撑于 $[a,b]$ 时，
-期望评分缺口为 $\int_a^b(F-G)^2dt=D(F,G)/2$，
-这里 $D$ 是 I516 的能量距离平方量；不把该缺口重复计作新恒等式。
+期望评分缺口精确指
+\[
+ \mathbb E_{Y\sim G}\bigl[S(F,Y)-S(G,Y)\bigr]
+ =\int_a^b(F-G)^2dt=D(F,G)/2.
+\]
+这里 $D$ 是 \hyperref[int:I516]{I516} 的能量距离平方量。
+\textbf{同源阅读：}\hyperref[int:I515]{I515}、
+\hyperref[int:I516]{I516}。评分的绝对差表示与平方积分缺口
+均由这两个母公式导出，不重复计数。
+本书采用非负损失（越小越好）的符号约定；
+Gneiting--Raftery (2007) 第367页式(20)--(21)
+先采用相反的奖励约定，并在该页明确给出负向评分版本。
 本条进一步研究有限独立预测样本 $X_1,\ldots,X_n$（$n\ge2$）。
 记
 \[
@@ -20922,8 +20940,46 @@ $\mathbb E[Z_X(s)Z_X(t)]=K(s,t)$，
 即得两式。各指标函数有界，区间有限，
 所有交换积分均由 Fubini 定理保证。
 此式使用已有协方差核，不另计母积分。
+
+\medskip\noindent\textbf{均匀分布的有限样本方差闭式。}
+当 $F$ 为 $[0,1]$ 上的均匀分布且 $0\le y\le1$ 时，
+\[
+ \theta=\frac{y^3+(1-y)^3}{3},\qquad
+ V_g=\frac1{45}-\frac{y^2(1-y)^2}{3},
+ \qquad V_r=\frac1{90}.
+\]
+事实上，直接积分 $S(F,y)$ 得 $\theta$。
+对固定 $x$，若 $x,z$ 位于 $y$ 的同一侧，
+$h(x,z)=\min(|x-y|,|z-y|)$，否则 $h(x,z)=0$。
+因此对独立均匀变量 $Z$，
+\[
+ \mathbb E h(x,Z)=
+ \begin{cases}
+ (y^2-x^2)/2,&0\le x\le y,\\
+ x-y+y^2/2-x^2/2,&y\le x\le1.
+ \end{cases}
+\]
+在两段分别减去 $\theta$、平方后积分，展开并合并同类项，
+得 $V_g$ 的上述多项式。另一方面，$K(s,t)=s(1-t)$
+于 $s\le t$，故由对称性
+\[
+ V_r=2\int_0^1(1-t)^2\int_0^t s^2\,ds\,dt
+ =\frac23\int_0^1 t^3(1-t)^2dt=\frac1{90}.
+\]
+由此得到对每个整数 $n\ge2$ 成立的精确公式
+\[
+ \operatorname{Var}(U_n)=
+ \frac4n\left(\frac1{45}-\frac{y^2(1-y)^2}{3}\right)
+ +\frac1{45n(n-1)}.
+\]
+该方差在 $y=1/2$ 最小，在 $y=0,1$ 最大，因为
+$0\le y(1-y)\le1/4$，且 $V_g$ 相应介于 $1/720$
+与 $1/45$ 之间。对一般非退化区间 $[a,b]$ 上的均匀分布，
+将 $y$ 换成 $(y-a)/(b-a)$，并将方差乘以 $(b-a)^2$，
+即可得到相应公式。这里观测值固定，不能把它直接解释为
+随机观测下的无条件方差；该闭式可作为有限样本算法的核验基准。
 \end{proof}
-\Source{新增：I515、I516、I989；CRPS、二阶 U 统计量的正交核分解，本文推导}
+\Source{新增：I515、I516、I989；CRPS、二阶 U 统计量的正交核分解，本文推导。文献：T. Gneiting and A. E. Raftery, \emph{Strictly Proper Scoring Rules, Prediction, and Estimation}, J. Amer. Statist. Assoc. 102 (2007), 359--378，第367页式(20)--(21)，\href{https://doi.org/10.1198/016214506000001437}{DOI: 10.1198/016214506000001437}；已核原文对应页及符号约定。C. A. T. Ferro, \emph{Fair scores for ensemble forecasts} (2014)，\href{https://doi.org/10.1002/qj.2270}{DOI: 10.1002/qj.2270}，仅核书目及摘要。均匀模型方差闭式由本条推导，未作新颖性核验}
 \chapter{积分逆问题、重建与稳定性}
 最后一章讨论从积分观测恢复矩、从停损变换控制分布距离、
 从有限采样重建概率测度以及有限矩的不可辨识性。
