@@ -1,21 +1,31 @@
 # 扩展黎曼猜想：基础与证明导读
 
-## 内容与进度
+## 最新正式版本（第54轮）
 
-本项目依据用户提供的 145 页英文文稿 *The extended Riemann hypothesis for Dedekind zeta functions* 整理中文数学讲义。第五十三版基于完整源码实际整书编译，共 306 页；全部新增依赖审计正文均已纳入本次完整验收，保留八讲本科前置知识，累计补充一百二十八个算例（含审计算例）；原文20节及附录已覆盖详细教学型译读，第1—20节及附录A已完成第一轮逐段审校，40条书目已对照原文整理，仍未完成全书专业终审。
+本项目依据用户提供的145页英文文稿 *The extended Riemann hypothesis for Dedekind zeta functions* 整理中文数学讲义。第54轮转入出版级精简整合：**正式讲义244页**（较第53版306页减少62页），**独立研究审计资料66页**。保留8讲本科前置知识、原文20节及附录A、125处显式公式编号、79处原文陈述标记、40条书目。第37—53轮全部详细审计及历史质检成果另册保存，不再累加到正式讲义。第18章关键插值、探针截断和仿射分享推导已原位补充。
 
-**当前为第五十三批研读稿，已进入深度依赖审计阶段，仍不是完整逐句终审译本。** 原文所声称的证明以及 [ATG]、[Geom]、[ACH] 等依赖文献尚未独立核验；不能将本讲义作为相关猜想已获数学界认可的依据。
+当前仍为教学型中文研读稿，并非完整逐句终审译本；原文所声称的证明和 [ATG]、[Geom]、[ACH] 等依赖文献尚未完整独立核验。不能将本讲义作为相关猜想已获数学界认可的依据。
 
-## 编译
+## 编译入口与治理规范
 
-主文件 `main.tex` 包含封面 TikZ、目录、正文、公式和主要参考文献，并通过 `\input{audit_round_39.tex}`、`\input{audit_round_40.tex}`、`\input{audit_round_41.tex}`、`\input{audit_round_42.tex}`、`\input{audit_round_43.tex}`、`\input{audit_round_44.tex}`、`\input{audit_round_45.tex}`、`\input{audit_round_46.tex}`、`\input{audit_round_47.tex}`、`\input{audit_round_48.tex}`、`\input{audit_round_49.tex}`、`\input{audit_round_50.tex}`、`\input{audit_round_51.tex}`、`\input{audit_round_52.tex}` 纳入新增依赖审计。请在项目目录内编译。使用 XeLaTeX；需要 TeX Live、CTeX、AMS 数学宏包、NewTX Math、TikZ、tcolorbox 等，以及 Liberation Serif、Liberation Sans、Noto Serif CJK SC、Noto Sans CJK SC、AR PL KaitiM GB 字体。
+- 正式讲义：[`main.tex`](main.tex)（唯一正式入口）。
+- 研究审计资料：[`audit-supplement.tex`](audit-supplement.tex)，通过 [`audit_collection.tex`](audit_collection.tex) 纳入第37—53轮审计。
+- [项目总指令](PROJECT_INSTRUCTIONS.md)（第54轮起适用出版级精简整合规则）。
+- [第54轮详细验收记录](AUDIT_ROUND_54.md)。
+
+在项目目录执行：
 
 ```sh
-xelatex -halt-on-error -interaction=nonstopmode main.tex
-xelatex -halt-on-error -interaction=nonstopmode main.tex
+bash build.sh
 ```
 
-也可在项目目录执行 `bash build.sh`，自动完成第39—53轮有限回归、重复编译、日志与PDF基本检查。第五十三轮已在本地完整运行通过；远端CI仍未通过，详见第五十三轮审校记录。
+需要 XeLaTeX、TeX Live、CTeX、AMS 数学宏包、NewTX Math、TikZ、tcolorbox、Python3、Poppler 及 Liberation Serif、Liberation Sans、Noto Serif CJK SC、Noto Sans CJK SC、AR PL KaitiM GB 字体。脚本执行全部第39—53轮有限回归，分别至少三轮编译两册，检查封面、目录、日志与PDF，产出 `main.pdf` 和 `audit-supplement.pdf`。第54轮本地实际完整构建通过，536083项有限回归全部通过，两册最终日志无溢出、缺字或未解析引用警告，保留既有非致命xeCJK字体提示。远端CI与本地结果分开验收。PDF不入库。
+
+## 后续精译与精简原则
+
+以220—250页为阶段性篇幅目标，优先原位精译、校正和去重，不因页数牺牲必要证明或前置知识。后续优先核验引理18.2、几何探针、排序提升及控制器，并继续全文逐句精译和专业终审；详细外部依赖审计单独存档，有必要的推导原位融入正文。有限回归不是独立证明。
+
+## 历史验收记录（以下为各轮当时的实际记录）
 
 ## 第一版验收（历史记录）
 
