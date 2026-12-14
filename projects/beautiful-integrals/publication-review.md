@@ -619,3 +619,10 @@
 - 本地实际运行 audit-publication-round86.py，mpmath 1.3.0，65位工作精度，195/195断言通过，归一化比较容差1e-45，最大归一化比较差异7.498206309e-58。测试使用 a=c=1、正整数 b,d 的3组 F2 参数，以分段多项式卷积作独立径向求积，另用均匀权闭式及 F3 均匀单纯形双临界对角线闭式交叉验证。未数值覆盖一般非整数权或 F3 非对角线趋近，不是严格浮点区间认证。脚本 blob 9ef1fb15b0f7ba95358643ec1b00f7920baf8775；接入完整 audit，quick-audit 不变，未重跑全部历史脚本。
 - 静态扫描：1000个唯一专题、483处显式专题超链接均有目标，显式 begin/end 环境配对。核心新增摘录 blob b685bdaee2767f1cf376b6e8474a6e3e288e84c9、b8e7b86b9ca66ca249e6cbc6ff29c02a40a2dac3，用 ctexart+XeLaTeX 实编译2页，首次有1.14139pt行宽溢出，调整公式后日志无 Overfull、Missing character、Undefined control sequence，逐页渲染检查无明显裁切或缺字。非 ElegantBook 整书编译。
 - 第85轮 CI 49224647531 三个作业失败且 steps 均为 null；本地 xelatex 可用、kpsewhich elegantbook.cls 无输出，git ls-remote 无法解析 github.com。未定位远程失败根因；未改模板、runner 或失败判定。第85轮整书及新增正文编译仍未验收，整书编译、全面文献终审及逐页验收未完成。
+
+## 第八十七轮实际复审记录
+
+- 基线 bdac0422911b2f87fadd8bafacfcd2f4e8e4bb0e。I727 增补零端 Mellin 极点主部：非零阶为简单极点，零阶为二阶极点并给出简单项系数；注明临界尺度必须有非空原积分收敛带。I728 增补固定 s、尺度间隙趋零的对数/幂次发散及亚临界收敛，给出按 alpha 分段的主项误差阶；不主张联合极限一致。核查 NIST DLMF 10.30、10.31、10.40。I182 母矩及 I725 有限角点对照，更新4行台账、新增1条同源索引（共1258），非全书去重完成。
+- 本地实际执行 audit-publication-round87.py，mpmath 1.3.0，55位工作精度，90/90断言通过，比较容差1e-36，最大归一化比较差异3.838336367e-44。测试含2组半阶核的独立Laplace闭式与直接求积、4个尺度间隙、5个alpha、简单极点极限及4组阶数的零端局部主项；未直接数值积分验证一般阶数的二阶极点、联合极限或所有误差阶。有限回归非浮点区间认证。脚本 blob 061d41c7d3bbfab44ad6c04dfc23e9c9222b96ce。接入完整 audit，未重跑全部历史测试。
+- 静态扫描：1000个唯一专题、487处显式专题超链接均有目标，显式 begin/end 环境配对。新增摘录 blob 319728295806cf73405d8f58d7e51e338278c3fd、8119c0b85051e155f54d43dd8a528eb1b5dd06c5，ctexart+XeLaTeX 实编译2页，调整样张分页后渲染检查，无 Overfull、Missing character、Undefined control sequence。非 ElegantBook 整书编译。
+- 第86轮 CI 49225637918 的 quick-audit、audit、build 均失败且 steps 为 null。本地 xelatex 可用，kpsewhich elegantbook.cls 无输出；未定位远程失败根因，未改模板或失败判定。第85轮新增正文补编译及整书编译、全面文献终审和逐页验收仍未完成。
