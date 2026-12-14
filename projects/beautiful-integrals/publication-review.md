@@ -563,3 +563,10 @@
 - 本地实际运行 audit-publication-round78.py，mpmath 1.3.0、32位十进制工作精度，43项数值比较及不等式检查通过；数值比较判据为 |差|/max(1,|参考值|)<1e-23，最大归一化差异 2.3881531e-32。Git blob 896745d574db51e97d277e99dfc0921eafc7848b。未直接数值积分等尺度双 Bessel 核（仅比较超几何值与 Gamma 商），未另行数值检验一般 L2 截断。重跑第76轮6644项精确有理数断言通过，git hash-object b41dce90945962aace51549ee1299041cbf0697f；未重跑第77轮及其他历史脚本。本轮仅接入完整 audit，quick-audit 保持原标准库项目。
 - 连接器静态扫描更新正文：1000个唯一专题编号、465处专题引用均有目标，显式 begin/end 环境栈配对通过。I49/I193/I280 摘录以 ctexart + XeLaTeX 编译单页 A4 PDF；首次出现行宽溢出，调整后重新编译并渲染检查，最终日志无 Overfull 或 Missing character。不是 ElegantBook 整书验收。
 - 第77轮 CI 49217162152 的 build/audit/quick-audit 三作业均失败且 steps 为 null；本地 xelatex 可用，kpsewhich elegantbook.cls 无输出，git ls-remote 仍报告 Could not resolve host: github.com。远端失败根因未定位，未变更模板、runner 或失败标准。整书编译、逐页验收、全书实质去重及全面文献终审尚未完成。
+
+## 第七十九轮实际复审记录
+
+- 基线正文 blob ff7eb1b97af36471a151fe2267678eb2ae3452e0。修订 I119/I120/I171/I173/I176：Euler 复参数割平面主支、Gauss 求和边界极限、AGM 双侧误差证书及二次递推、互补模数临界对数项初等显式界及 E 上界、Carlson 非负实参数收敛域与连续性。实际查阅 NIST DLMF 15.6、15.4、19.8、19.12、19.16（https://dlmf.nist.gov/）；不主张临界 O(q) 余项最优，不把精确算术夹逼作为浮点舍入认证。更新5行台账，新增2条同源关系（共1244条），保留编号、章序、模板。
+- 本地实际运行 audit-publication-round79.py，mpmath 1.3.0、50位十进制工作精度，231项数值比较及不等式检查通过；比较判据 |差|/max(1,|参考值|)<1e-32，最大归一化差异 4.9415145e-45。Git blob 41905e8191f47b1d7ae1eb7e433bf2dbe24a8f46。数值比较并非严格数值误差上界；在极小互补模数处 E 的检查含绝对容差，不能视为相对精度认证。重跑第76轮6644项精确有理数断言，git hash-object b41dce90945962aace51549ee1299041cbf0697f；未重跑其他历史脚本。本轮仅接入完整 audit，quick-audit 保持标准库项目。
+- 连接器静态扫描更新正文：1000个唯一专题编号、467处专题引用均有目标，显式 begin/end 环境栈配对通过。I171/I173 新增核心证明用 ctexart + XeLaTeX 实际编译成单页 A4 PDF，渲染检查无明显缺字、裁切，日志无 Overfull 或 Missing character。不是 ElegantBook 整书验收。
+- 第78轮 CI 49217972465 的 audit/build/quick-audit 三作业均失败且 steps 为 null。本地 xelatex、latexmk 可用，kpsewhich elegantbook.cls 无输出，git ls-remote 报 Could not resolve host: github.com。未取得整书编译输入、未定位远端失败根因；未改变模板、runner 或失败判定。整书编译、逐页验收、全书实质去重及全面文献终审尚未完成。

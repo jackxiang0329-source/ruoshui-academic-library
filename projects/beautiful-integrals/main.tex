@@ -1623,7 +1623,7 @@ I100 中 $\chi(D)=1$，三条边均为测地线，故光滑段 $k_g=0$。角点�
  \int_0^1 t^{b-1}(1-t)^{c-b-1}(1-zt)^{-a}dt.
 \]
 \begin{proof}
-展开末因子的二项级数，其在闭区间绝对一致收敛。逐项积分，第 $j$ 项的 Beta 比值为 $(b)_j/(c)_j$，即超几何级数。这里 $(a)_j$ 为上升阶乘。实 $z<1$ 时积分亦给出实轴解析延拓。
+展开末因子的二项级数，其在闭区间绝对一致收敛。逐项积分，第 $j$ 项的 Beta 比值为 $(b)_j/(c)_j$，即超几何级数。这里 $(a)_j$ 为上升阶乘。更一般地，允许 $a,b,c\in\mathbb C$，但仍须 $\Re c>\Re b>0$。对 $z\in\mathbb C\setminus[1,\infty)$，$1-zt$（$0\le t\le1$）不落在非正实轴，故可用主对数。任取该割平面中的紧集，末因子及其任意固定阶 $z$ 导数一致有界；两端由 $t^{\Re b-1}(1-t)^{\Re(c-b)-1}$ 控制，积分全纯。因此由单位圆内的级数恒等式及恒等定理，该式给出超几何函数在割平面上的主支。此处使用普通超几何函数，而非 DLMF 15.6.1 中的正则化函数；归一化因子为 $1/B(b,c-b)$。
 \end{proof}
 \Source{C012、C026、C034、N076；DLMF 15.6}
 \IntEntry{I120}{Gauss 超几何求和}
@@ -1633,7 +1633,8 @@ I100 中 $\chi(D)=1$，三条边均为测地线，故光滑段 $k_g=0$。角点�
  \frac{\Gamma(c)\Gamma(c-a-b)}{\Gamma(c-a)\Gamma(c-b)}.
 \]
 \begin{proof}
-在 I119 中令 $z\uparrow1$。若 $a\ge0$，以 $(1-t)^{-a}$ 控制末因子；若 $a<0$，末因子至多为1。控制收敛后积分化为 $B(b,c-b-a)/B(b,c-b)$。非终止级数在1处绝对收敛，因为 Gamma 比值渐近给出项为 $O(j^{a+b-c-1})$；终止时结论显然。
+在 I119 中令 $z\uparrow1$。若 $a\ge0$，以 $(1-t)^{-a}$ 控制末因子；若 $a<0$，末因子至多为1。控制收敛后积分化为 $B(b,c-b-a)/B(b,c-b)$。非终止级数在1处绝对收敛，因为 Gamma 比值渐近给出项为 $O(j^{a+b-c-1})$，故 Abel 极限等于该级数值；终止时由有限多项式连续性取极限。对复参数仍有同式，只需 $\Re c>\Re b>0$ 及 $\Re(c-a-b)>0$：沿实 $0\le z<1$ 趋于1，因 $1-zt$ 为正实数，末因子之模为 $(1-zt)^{-\Re a}$，按 $\Re a$ 的符号使用上述支配；复参数的非终止级数项模为 $O(j^{\Re(a+b-c)-1})$，故极限一致。这里没有把 $z=1$ 的 Euler 积分无条件外推到平衡或发散参数；更一般的 Gauss 求和参数域见 DLMF 15.4.20。
+\par\smallskip\noindent\textbf{同源阅读：}\hyperref[int:I119]{I119}。本条是 Euler 积分的边界求值，保留特值结论，不重复计共同母核。
 \end{proof}
 \Source{C027；DLMF 15.4}
 \IntEntry{I121}{Chu--Vandermonde 有限求和}
@@ -2248,6 +2249,18 @@ I168 的阻尼对数 Fourier 展开在固定 $r<1$ 一致收敛，积分后为 $
 \]
 \begin{proof}
 令 $u=x-ab/x$，则 $dx/x=du/\sqrt{u^2+4ab}$，且分母为 $x\sqrt{u^2+(a+b)^2}$。由偶性和 $u=2v$ 得原积分在 $(a,b)$ 换为 $((a+b)/2,\sqrt{ab})$ 后不变。迭代时较大项单调下降、较小项单调上升，二者极限由平均值递推必相等且为正。所有积分受 $(x^2+\min(a,b)^2)^{-1}$ 控制，取极限得结论。令 $a=1,b=k'$，用 $x=k'\tan t$ 后再反射角度，得到 $K(k)=\pi/(2M(1,k'))$。
+
+\medskip\noindent\textbf{AGM 迭代的定量证书。}
+令 $A_n=\max(a_n,b_n)$、$B_n=\min(a_n,b_n)$。对 $a=1,b=q$，其中 $q=\sqrt{1-k^2}>0$，由单调夹逼及原积分公式，
+\[
+ \frac{\pi}{2A_n}\le K(k)\le\frac{\pi}{2B_n}.
+\]
+上下界之差除以下界为 $(A_n-B_n)/B_n$。此外
+\[
+ A_{n+1}-B_{n+1}=\frac{(\sqrt{A_n}-\sqrt{B_n})^2}{2}
+ \le\frac{(A_n-B_n)^2}{8B_n}.
+\]
+因此相对间隙 $\delta_n=(A_n-B_n)/B_n$ 满足 $\delta_{n+1}\le\delta_n^2/8$，因 $B_{n+1}\ge B_n$。这给出精确算术下的停止准则；浮点实现仍需控制舍入误差。若 $q=1$，两界从初始即相等；不把 $q=0$ 纳入正参数迭代。
 \end{proof}
 \Source{新增：DLMF 19.8(i)}
 \IntEntry{I172}{完全椭圆积分的微分耦合}
@@ -2270,8 +2283,33 @@ $\int_0^{\pi/2}\sin^2t\,D^{-3/2}dt=(1-k^2)^{-1}\int_0^{\pi/2}\cos^2t\,D^{-1/2}dt
 \]
 \begin{proof}
 记左端为 $F(k)$。对四个积分使用 I172 及 $dk'/dk=-k/k'$，代入后各项系数相消，得 $F'=0$。取 $k\downarrow0$，$K(k)\to\pi/2,\ E(k')\to1$，而 $E(k)-K(k)=O(k^2)$。又 $K(k')=O(1+|\log k|)$：令 $u=\pi/2-t$，其分母平方为 $\sin^2u+k^2\cos^2u$，在 $0\le u\le\pi/4$ 上下界比较于 $u^2+k^2$，其余区间一致有界。故 $(E(k)-K(k))K(k')\to0$，得到常数。
+
+\medskip\noindent\textbf{临界对数项的直接积分误差。}
+对 $0<q\le1$，令 $k=\sqrt{1-q^2}$、$T=q^{-1/2}$。在 $K(k)$ 中令 $t=\tan\theta$，再于 $t>T$ 作代换 $t=1/(qu)$，得到
+\[
+ K(k)=2\int_0^T\frac{dt}{\sqrt{(1+t^2)(1+q^2t^2)}}.
+\]
+由 $0\le1-(1+w)^{-1/2}\le w/2$（$w\ge0$），可知
+\[
+ 0\le 2\operatorname{arsinh}T-K(k)
+ \le q^2\int_0^T\frac{t^2\,dt}{\sqrt{1+t^2}}\le q/2.
+\]
+另一方面
+\[
+ 0\le2\operatorname{arsinh}T-\log(4/q)
+ =2\log\frac{1+\sqrt{1+q}}2\le q/2.
+\]
+最后一步来自 $\sqrt{1+q}\le1+q/2$ 及 $\log(1+u)\le u$。两项均在 $[0,q/2]$，故其差的绝对值不超过 $q/2$，即
+\[
+ \boxed{|K(k)-\log(4/q)|\le q/2.}
+\]
+再记 $D=\cos^2\theta+q^2\sin^2\theta$，则
+\[
+ 0\le E(k)-1=\int_0^{\pi/2}\frac{q^2\sin^2\theta}{\sqrt D+\cos\theta}\,d\theta\le q^2K(k).
+\]
+由此直接得到 $E(k)\to1$，而 $K(k)=\log(4/q)+O(q)$；这里不主张余项阶最优（更细展开见 DLMF 19.12）。
 \end{proof}
-\Source{新增：DLMF 19.7.1}
+\Source{新增：DLMF 19.7.1；19.12（临界渐近对照）}
 \IntEntry{I174}{自互补模数的椭圆周期}
 \[
  K(1/\sqrt2)=\frac{\Gamma(1/4)^2}{4\sqrt\pi},
@@ -2295,14 +2333,14 @@ $M(1,k')=(1+k')M(1,h')/2$，即第一式。由于 $k=2\sqrt h/(1+h)$，对第一
 \end{proof}
 \Source{新增：DLMF 19.8(ii)}
 \IntEntry{I176}{Carlson 对称积分与齐次关系}
-对 $x,y,z>0$，定义
+对 $x,y,z\ge0$ 且至多一个为零，定义
 \[
  R_F(x,y,z)=\frac12\int_0^\infty
  \frac{dt}{\sqrt{(t+x)(t+y)(t+z)}}.
 \]
-则 $R_F(\lambda x,\lambda y,\lambda z)=\lambda^{-1/2}R_F(x,y,z)$（$\lambda>0$），且对 $0\le k<1$，$K(k)=R_F(0,1-k^2,1)$，后式以连续极限解释零参数。
+则 $R_F(\lambda x,\lambda y,\lambda z)=\lambda^{-1/2}R_F(x,y,z)$（$\lambda>0$），且对 $0\le k<1$，$K(k)=R_F(0,1-k^2,1)$，后式的零参数可直接按收敛的反常积分理解。
 \begin{proof}
-对称性直接来自积分核；令 $t=\lambda u$ 得齐次性。在 $K(k)$ 中令 $u=\cot^2\theta$，直接得到 $R_F(0,1-k^2,1)$。零参数下核近0为 $O(t^{-1/2})$，无穷远为 $O(t^{-3/2})$，因此积分收敛。
+对称性直接来自积分核；令 $t=\lambda u$ 得齐次性。在 $K(k)$ 中令 $u=\cot^2\theta$，直接得到 $R_F(0,1-k^2,1)$。恰有一个零参数时核近0与 $t^{-1/2}$ 同阶，无穷远与 $t^{-3/2}$ 同阶，故积分绝对收敛。若有两个零参数而第三个正，则零端与 $t^{-1}$ 同阶；若三者皆零，则与 $t^{-3/2}$ 同阶，均发散。因而上述非负实参数域恰是普通反常积分的收敛域。域内任一点附近至少有两个参数一致远离零，第三个非负，因此零端有一致可积的 $O(t^{-1/2})$ 包络，远端有 $O(t^{-3/2})$ 包络；支配收敛给出连续性。等式 $K(k)=R_F(0,1-k^2,1)$ 的 $k\uparrow1$ 边界对应两个零参数，恰是 \hyperref[int:I173]{I173} 所审校的对数发散，而非有限连续延拓。
 \end{proof}
 \Source{新增：DLMF 19.16、19.25}
 \chapter{Mellin--Barnes 积分及 Ramanujan 型核}
