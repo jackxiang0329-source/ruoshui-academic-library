@@ -459,3 +459,10 @@
 - 本地实际运行 audit-publication-round63.py：53760项有限等权样本耦合代价与联合分布等号检查（r=2,3,4），427项离散凸序、分位数积分、距离与方差差断言（其中76对满足凸序），共54187项通过。本地 Git blob cbdcaff2d0cb848feff87aee8d1ed5f1f172d08c，与远端一致。有限检查不替代一般解析证明，未重跑旧脚本，未新增外部文献核验。
 - 实际扫描修改后正文：1000个专题编号唯一，435处专题 hyperref 均有目标，显式 begin/end 环境栈配对通过。此为结构回归，并非实质性去重或 TeX 编译验证。
 - 第62轮 CI 49206801049 的 audit/build 均失败且步骤为空，build 日志获取返回404。本地实测 xelatex、latexmk 存在，kpsewhich 未找到 elegantbook.cls，git ls-remote 仍报 Could not resolve host: github.com。未取得完整本地源码，未定位远端失败根因。第63轮专项回归接入原 CI，保留模板与 runner，未完成整书编译或 PDF 视觉验收，出版终验未完成。
+
+## 第六十四轮实际复审记录
+
+- 基线正文 blob aae1c44db735a75376d8b55d276718cfeb37359b。I992 补一般共轭指数的加权能量对偶、极值函数及固定总权重下的下确界与可达条件；I994 补精确非负对偶缺口、原子水平集上全部最优权及期望短缺的 W1 锐 Lipschitz 界。保留原编号、章序、模板，不重复计同源母积分；更新2行台账。
+- 本地实际执行 audit-publication-round64.py：33750项有理数对偶配对及权重证书断言，5075项有限等权样本期望短缺、对偶缺口、极值条件和距离界断言，共38825项通过。本地 Git blob 32057dbe35fdfa71f094ebb211e3132cd8b95fce，与远端一致。有限测试不替代解析证明；未重跑旧脚本，未新增外部文献核验。
+- 实际扫描更新后正文：1000个专题编号唯一、435处专题 hyperref 无悬空引用、显式 begin/end 环境栈配对通过。此为结构回归，并非数学实质去重或 TeX 编译验证。
+- 第63轮 CI 49207166599 的 audit/build 均失败且步骤为空，build 日志获取返回404。实际本地 xelatex、latexmk 存在，kpsewhich 未找到 elegantbook.cls，git ls-remote 报 Could not resolve host: github.com。未取得完整本地源码，远端失败根因未定位。第64轮专项回归接入原 CI，未更改模板及 runner；未完成整书编译或 PDF 视觉验收，出版终验未完成。
