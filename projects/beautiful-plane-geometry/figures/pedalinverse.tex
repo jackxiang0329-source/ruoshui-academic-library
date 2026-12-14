@@ -1,53 +1,29 @@
 \begin{tikzpicture}[scale=.82,font=\small]
-\begin{scope}
-\coordinate (O) at (0,0);
-\coordinate (P) at (0.8,0.7);
-\coordinate (Q) at (2.831858407,2.477876106);
-\coordinate (A) at (1.879385242,0.684040287);
-\coordinate (B) at (-1.462707403,1.36399672);
-\coordinate (C) at (-0.876742294,-1.797588093);
-\coordinate (D) at (-1.268585801,0.316610283);
-\coordinate (E) at (1.291215523,0.154449893);
-\coordinate (F) at (0.839784966,0.895549353);
-\coordinate (Dp) at (-1.519675124,1.671367038);
-\coordinate (Ep) at (3.297406602,1.960832455);
-\coordinate (Fp) at (2.443546163,0.56926045);
-\draw[ink!45,line width=.65pt] (O) circle (2);
+\foreach \panel/\shift in {0/0,1/5.65}{
+\begin{scope}[xshift=\shift cm]
+\coordinate (O) at (0,0); \coordinate (P) at (.8,.7);
+\coordinate (Q) at ($(O)!{4/(.8^2+.7^2)}!(P)$);
+\coordinate (A) at (20:2); \coordinate (B) at (137:2); \coordinate (C) at (244:2);
+\ifnum\panel=0 \coordinate (U) at (P); \else \coordinate (U) at (Q); \fi
+\coordinate (D) at ($(B)!(U)!(C)$); \coordinate (E) at ($(C)!(U)!(A)$); \coordinate (F) at ($(A)!(U)!(B)$);
+\draw[ink!55,line width=.65pt] (O) circle (2);
 \draw[edge] (A)--(B)--(C)--cycle;
-\draw[aux] (O)--(P) (P)--(D) (P)--(E) (P)--(F);
-\draw[key] (D)--(E)--(F)--cycle;
-\foreach \pt/\pos in {A/right,B/above,C/below left,O/below left,D/left,E/below,F/above}{
- \fill[ink] (\pt) circle (1.1pt) node[\pos] {$\pt$};
-}
-\fill[accent] (P) circle (1.5pt);
-\draw[ink!55,thin] (P)--(.25,1.12) node[above left,text=ink,fill=white,inner sep=1pt] {$P$};
-\node at (0,-2.55) {（a）$P$ 的垂足三角形};
-\end{scope}
-\begin{scope}[xshift=5.5cm]
-\coordinate (O) at (0,0);
-\coordinate (P) at (0.8,0.7);
-\coordinate (Q) at (2.831858407,2.477876106);
-\coordinate (A) at (1.879385242,0.684040287);
-\coordinate (B) at (-1.462707403,1.36399672);
-\coordinate (C) at (-0.876742294,-1.797588093);
-\coordinate (D) at (-1.268585801,0.316610283);
-\coordinate (E) at (1.291215523,0.154449893);
-\coordinate (F) at (0.839784966,0.895549353);
-\coordinate (Dp) at (-1.519675124,1.671367038);
-\coordinate (Ep) at (3.297406602,1.960832455);
-\coordinate (Fp) at (2.443546163,0.56926045);
-\draw[ink!45,line width=.65pt] (O) circle (2);
-\draw[edge] (A)--(B)--(C)--cycle;
-\draw[aux] (B)--(Dp) (A)--(Ep) (A)--(Fp);
-\draw[aux] (O)--(Q) (Q)--(Dp) (Q)--(Ep) (Q)--(Fp);
-\draw[accent,dashed,line width=1.05pt] (Dp)--(Ep)--(Fp)--cycle;
-\foreach \pt/\pos in {B/left,C/below left,O/below left,Q/above}{
- \fill[ink] (\pt) circle (1.1pt) node[\pos] {$\pt$};
-}
-\foreach \pt/\lab/\pos in {Dp/D'/above left,Ep/E'/right,Fp/F'/below right}{
- \fill[accent] (\pt) circle (1.1pt) node[\pos] {$\lab$};
-}
-\fill[ink] (A) circle (1.1pt) node[below=3pt] {$A$};
-\node at (0,-2.55) {（b）$Q$ 的垂足三角形};
-\end{scope}
+\ifnum\panel=1 \draw[aux] (B)--(D) (A)--(E) (A)--(F); \fi
+\draw[aux] (U)--(D) (U)--(E) (U)--(F);
+\draw[ink!65,densely dotted] (O)--(U);
+\fill[teal!10] (D)--(E)--(F)--cycle;
+\ifnum\panel=0
+\draw[key] (D)--(E)--(F)--cycle; \draw[key,->] (D)--($(D)!.55!(E)$);
+\foreach \pt/\pos in {D/left,E/below,F/above left}{\node[dot,label={[fill=white,inner sep=.6pt]\pos:$\pt$}] at (\pt) {};}
+\node[dot,label=right:$P$] at (U) {};
+\node at (0,-2.65) {$(a)\quad OP<R$};
+\else
+\draw[key,dashed] (D)--(E)--(F)--cycle; \draw[key,->] ($(D)!.38!(E)$)--($(D)!.55!(E)$);
+\foreach \pt/\pos in {D/above left,E/right,F/below right}{\node[dot,label={[fill=white,inner sep=.6pt]\pos:$\pt'$}] at (\pt) {};}
+\node[dot,label=above:$Q$] at (U) {};
+\node at (0,-2.65) {$(b)\quad OQ>R$};
+\fi
+\foreach \pt/\pos in {A/below right,B/above,C/below left,O/below left}{\node[dot,label={[fill=white,inner sep=.6pt]\pos:$\pt$}] at (\pt) {};}
+\end{scope}}
+\node at (3.2,-3.35) {$OP\cdot OQ=R^2,\quad \dfrac{D'E'}{DE}=\dfrac{E'F'}{EF}=\dfrac{F'D'}{FD}=\dfrac{R}{OP}$};
 \end{tikzpicture}
