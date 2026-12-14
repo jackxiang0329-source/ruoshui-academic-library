@@ -521,3 +521,10 @@
 - 实际本地运行 audit-publication-round72.py：9367项计数断言通过（有理采样节点、归一与符号、精确采样一致、离散 W1 下界；复合断言计一项），Git blob 721f12ad93b9f0d486ff5749c4c3f47fcaf8aff4。实际重跑第71轮20638项通过，blob 2117bd6d5174d2b8df4dcb4327d254468b0deb75；共30005项。未重跑其他历史脚本，有限测试不替代一般证明。
 - 连接器静态扫描更新后正文：1000个唯一专题编号、450处专题引用均有目标，显式 begin/end 环境栈配对通过。新增证明用 ctexart + XeLaTeX 实际编译为1页 A4 PDF，渲染检查无明显裁切或缺字，日志无 Overfull 或 Missing character；不等同 ElegantBook 整书编译。
 - 第71轮 CI 49212119756 已失败，build/audit/quick-audit 三作业 steps 为 null。实际本地 xelatex、latexmk 存在，kpsewhich elegantbook.cls 无输出，git ls-remote 报 Could not resolve host: github.com；未取得完整本地源码或远端失败根因。第72轮接入原完整 audit 及 quick-audit，不改变模板和失败判定；整书编译、PDF逐页视觉验收、全书实质去重及文献终审尚未完成。
+
+## 第七十三轮实际复审记录
+
+- 基线正文 blob be7b2d6f4cec856bdde99740107a8055db32bdb2。I1000 增补确定性自适应 Stieltjes 查询无噪声下界 1/[4(2N+1)]。以固定基准网格概率测度运行策略，利用齐次约束的有限维可行方向使至少半数坐标饱和，构造同轨迹测度对并由全变差推出 W1 下界；明确停止时刻一致、允许零噪声，不主张最优常数或随机自适应下界。沿用既有母式，不新增编号或独立母积分，更新一行台账；未新增外部文献核验。
+- 实际本地运行 audit-publication-round73.py：1421项计数断言通过（有理数节点、齐次方程、饱和坐标、概率归一、TV/W1下界及12个具体自适应轨迹；复合断言计一项），Git blob 3c7074e21162d786f4617085de14b1801fb7fc9e。实际重跑第72轮9367项通过，本地 blob 721f12ad93b9f0d486ff5749c4c3f47fcaf8aff4，共10788项。未重跑其他历史脚本；有限测试不替代一般证明。
+- 连接器静态扫描更新后正文：1000个唯一专题编号、450处专题引用均有目标，显式 begin/end 环境栈配对通过。新增证明以 ctexart + XeLaTeX 实际编译为1页 A4 PDF 并渲染核查，无明显缺字或裁切，日志无 Overfull 或 Missing character；不是 ElegantBook 整书验收。
+- 第72轮 CI 49213374908 的 build/audit/quick-audit 三作业均失败、steps 为 null。本地实际检测 xelatex、latexmk 可用，kpsewhich elegantbook.cls 无输出，git ls-remote 仍报告 Could not resolve host: github.com；本轮原始源码下载尝试未成功（下载工具要求预先公开浏览该URL）。尚未获得整书本地编译输入或远端根因。第73轮接入原完整 audit 和 quick-audit，不改变模板、runner及失败判定；整书编译、逐页视觉验收、全书实质去重及文献终审尚未完成。
