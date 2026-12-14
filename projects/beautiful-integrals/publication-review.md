@@ -671,3 +671,11 @@
 - 本地实际运行 audit-publication-round93.py：mpmath 1.3.0，85位工作精度，585/585断言通过，比较容差1e-60，最大归一化比较差异2.3555448763e-78。Stieltjes 恒等式72及余项72、导数 Jensen 96、Hankel 正行列式48、增量 Jensen 96、递推96、单调凹性96、Binet 直接求积3和增量直接求积6。覆盖6个正参数、N=0..3、导数阶0..3的 Jensen 界、3阶 Hankel 行列式、4个增量以及 N=0 的独立核积分；未测试任意阶导数、任意阶矩阵或所有参数，不是严格浮点区间认证。脚本 blob db6158458a72b6cdb9577912be2f053964231b7a。接入完整 audit，quick-audit 不变，未重跑全部历史测试。
 - 静态扫描：1000个唯一专题、494处显式专题超链接均有目标，显式 begin/end 环境配对。四个新增摘录 blob c06e7fc618458b9fc5d057f12bc5f7bc38380ac2、2ce73cd1df3ac3dfb1ee679237aee70002c98a66、e8f85e2a4f290dffe6bd2fb0d76b5b1f1af2e905、42539d8db6c2b06af139eb7458f2ca3246ae569f 与本地实际编译文本一致；ctexart+XeLaTeX 两遍实编译2页 A4，日志未见 Overfull、Missing character、Undefined control sequence，逐页渲染检查未见明显裁切或缺字。非 ElegantBook 整书验收。
 - 第92轮 CI 49232661189 的 quick-audit、build、audit 全部失败且 steps 均为 null；尚未定位远端失败根因。本轮未改模板、runner 或失败判定。整书编译、全书实质去重、全面文献终审及逐页验收仍待完成。
+
+
+## 第九十四轮实际复审记录
+
+- 基线 785b029f0300b533eb8c9bb411a872492b52b2cb，正文 blob 31acfaa817dfe0d01ba51e7b852cbcc95c299877。I745 补固定格点 Abel 显式误差及有限步尾界；I746 补任意整数格点一维降维积分；I747 补任意有限阶有符号严格余项及六阶常数；I748 补一维生成函数及二维 Wallis 对数发散夹逼。更新4行台账、4项索引说明和既有同源关系，保留1259条关系、全部编号、模板与章序。未新增外部文献定点核验。
+- 本地实际运行 audit-publication-round94.py：mpmath 50位工作精度及 Fraction 精确有理数，387/387断言通过，比较容差1e-35，最大归一化比较差异2.73806673196e-51。独立降维49、Poisson 方程49、正性49、对角求值8、Abel 界20、有符号余项28、更新方程正性80、回返级数夹逼12、对数界6、首返概率界6、Wallis 系数80。首次运行极小级数尾项的严格浮点比较失败，改为使用既定容差后重跑通过；非浮点区间认证。覆盖有限格点、截断阶数及实参数，不是一般证明替代。脚本 blob 1653ec0e4fd9d56dbb8e7f5aed4a975fedd694db；接入完整 audit，quick-audit 不变，未重跑历史测试。
+- 静态扫描：1000个唯一专题、494处显式专题超链接均有目标，显式 begin/end 环境配对。四个新增摘录 blob 4e4f1087b11bc4797e5542dfa8fb74d0be2b0b23、dae80bc0e02844eb758a4c89b959924a977d4d1d、a7a15dca53b5fd5046d66c37cc21b6f919fb707e、53cb8aad974ef192dcbd308205c461df0e6a6c1a 与本地实际编译文本一致；ctexart+XeLaTeX 两遍编译2页 A4，日志无 Overfull、Missing character、Undefined control sequence，逐页渲染检查未见明显裁切或缺字。非 ElegantBook 整书验收。
+- 远端整书编译、全书实质去重、全面文献核验与逐页终审尚未完成；未改模板、runner 或失败判定。
