@@ -584,3 +584,10 @@
 - 实际本地运行 audit-publication-round81.py：mpmath 1.3.0、60位十进制工作精度，244/244项断言通过，比较判据 |差|/max(1,|参考值|)<1e-43，最大归一化差异1.5229069e-61；本地 git hash-object 656752632158563f7ac5a7463fbeebbdb9c418c5。首次直接无穷区间积分在零阶比较失利（约5.77e-33），将导数核作有限区间换元后通过，未放宽容差。有限回归只覆盖总阶不超过3的4组正参数及4组边界参数，不是严格舍入认证；未重跑全部历史脚本。脚本接入完整 audit，quick-audit 不变。
 - 静态扫描：1000个唯一专题、468处显式专题超链接均有目标，显式 begin/end 环境配对。核心证明用 ctexart+XeLaTeX 编译单页 A4，实际渲染检查未发现明显缺字裁切，日志无 Overfull、Missing character、Undefined control sequence；正文补明极限 h 向零的方向，未整书编译。
 - 第80轮 CI 49220496373 三作业失败，steps 均为 null；本地 xelatex 可用，kpsewhich elegantbook.cls 无输出。未改模板、runner 或失败判定，未确定远端失败根因。整书编译、逐页终审、全书实质去重及全面文献终审未完成。
+
+## 第八十二轮实际复审记录
+
+- 基线 b09775b9b12065c31a12cf4ca977068bda461f5d，正文 blob dc68747a40a573d7476c6804790ece603c8a671d。I176 增补 Carlson 倍增公式的直接换元证明、单零边界合法性、迭代参数极差精确缩小为原来的 4^{-n}、均值消去一阶项后的显式非负误差上界 O(16^{-n})。查阅 NIST DLMF 19.26(iii)；正文误差界为独立推导，非最优界断言，亦非浮点舍入认证。保留1000专题编号和模板，不另计母公式。
+- 本地实际执行 audit-publication-round82.py：mpmath 1.3.0、70位工作精度，567/567项断言通过，归一化比较容差1e-55，最大归一化比较差异7.697327217e-71。涵盖7组参数（含单零、相等、跨尺度），0至10轮迭代、排列对称性、不变性、极差、夹逼及收敛界。脚本本地 git hash-object 4f4be2767f173656a3c8d7e5e48fdc3b4ce7ec2d；仅有限回归，未重跑全部历史脚本。
+- 静态扫描：1000个唯一专题、468处显式专题超链接均有目标，显式 begin/end 环境配对。新增核心证明 ctexart+XeLaTeX 实际编译单页 A4，渲染检查无明显缺字或裁切，日志无 Overfull、Missing character、Undefined control sequence。并非 ElegantBook 整书编译。
+- 第81轮 CI 49221145108 的 quick-audit、audit、build 全部失败且 steps 均为 null；本地 xelatex 可用而 kpsewhich elegantbook.cls 无输出。远程失败根因未确定；未改变模板、runner 或验收标准。全书实质去重、全面文献终审及逐页整书验收仍未完成。

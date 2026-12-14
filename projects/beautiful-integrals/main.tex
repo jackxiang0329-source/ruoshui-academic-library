@@ -2395,8 +2395,42 @@ $M(1,k')=(1+k')M(1,h')/2$，即第一式。由于 $k=2\sqrt h/(1+h)$，对第一
 \end{aligned}
 \]
 因此当 $h\downarrow0$ 时，$\Delta/\sqrt h\to1/\sqrt{yz}$，零参数方向的右差商趋于 $-\infty$。这说明单零边界虽连续，却不能沿零参数方向作有限的一阶微分；该平方根误差界只对固定的正 $y,z$ 给出，不宣称在双零边界一致。此结论为正文直接推导，不依赖数值回归或浮点舍入认证。
+
+\medskip\noindent\textbf{倍增变换及其定量误差证书。}
+设 $x,y,z\ge0$ 且至多一个为零，记 $\lambda=\sqrt{xy}+\sqrt{yz}+\sqrt{zx}$。则
+\[
+ R_F(x,y,z)=R_F\left(\frac{x+\lambda}{4},\frac{y+\lambda}{4},\frac{z+\lambda}{4}\right).
+\]
+为证明此式，在 $t>0$ 令 $a=\sqrt{t+x},\ b=\sqrt{t+y},\ c=\sqrt{t+z}$，并令 $u=t+ab+bc+ca$。直接计算得
+\[
+\begin{aligned}
+ u+x&=(a+b)(a+c),\\
+ u+y&=(b+a)(b+c),\\
+ u+z&=(c+a)(c+b),\\
+ \frac{du}{dt}&=\frac{(a+b)(b+c)(c+a)}{2abc}>0.
+\end{aligned}
+\]
+因 $u(0+)=\lambda$、$u(+\infty)=+\infty$，先在有限正区间换元再取端点极限，得 $R_F(x,y,z)=2R_F(x+\lambda,y+\lambda,z+\lambda)$，再用齐次性即得倍增公式。
+
+从 $\boldsymbol{x}^{(0)}=(x,y,z)$ 出发重复此变换，记 $m_n=\min_i x_i^{(n)}$、$M_n=\max_i x_i^{(n)}$、$A_n=\sum_i x_i^{(n)}/3$。因 $3m_n\le\lambda_n\le3M_n$，$m_n$ 不减、$M_n$ 不增，并且
+\[
+ M_n-m_n=4^{-n}(M_0-m_0).
+\]
+由于初始至少两个参数为正，$m_1>0$。三参数趋于共同的正极限，且由积分核的比较及倍增不变性，$M_n^{-1/2}\le R_F(x,y,z)\le m_n^{-1/2}$（$n\ge1$）。
+
+还可利用均值消去一次项得到更细的证书。固定 $n\ge1$，令 $m=m_n$、$A=A_n$、$d_i=x_i^{(n)}-A$，令 $g(s)=R_F(A+sd_1,A+sd_2,A+sd_3)$，$0\le s\le1$。有 $g(0)=A^{-1/2}$、$g'(0)=0$（$\sum_i d_i=0$）。将积分核二次微分并用 Cauchy--Schwarz 不等式，得到
+\[
+ 0\le g''(s)\le\frac58\sum_i d_i^2\int_0^\infty(t+m)^{-7/2}dt
+ =\frac{\sum_i d_i^2}{4m^{5/2}}.
+\]
+微分由正下界 $m$ 给出的可积包络保证；二阶 Taylor 积分余项于是给出
+\[
+ \boxed{0\le R_F(x,y,z)-A_n^{-1/2}
+ \le\frac{\sum_i(x_i^{(n)}-A_n)^2}{8m_n^{5/2}}.}
+\]
+右端不超过 $3(M_0-m_0)^2/(8m_1^{5/2}16^n)$，给出精确算术中的二阶误差证书。实际浮点实现另需有向舍入或区间计算。倍增公式对照 DLMF 19.26(iii)，上述显式误差界为正文直接推导；不将其视为最优界。
 \end{proof}
-\Source{新增：DLMF 19.16、19.25；完全单调性及平方根误差证书为正文推导}
+\Source{新增：DLMF 19.16、19.25、19.26(iii)；完全单调性及误差证书为正文推导}
 \chapter{Mellin--Barnes 积分及 Ramanujan 型核}
 \IntEntry{I177}{Beta 核的 Mellin--Barnes 反演}
 若 $a>0,\ x>0,\ 0<c<a$，则
