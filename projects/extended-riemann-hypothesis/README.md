@@ -2,20 +2,20 @@
 
 ## 内容与进度
 
-本项目依据用户提供的 145 页英文文稿 *The extended Riemann hypothesis for Dedekind zeta functions* 整理中文数学讲义。第五十一版基于完整源码实际整书编译，共 300 页；全部新增依赖审计正文均已纳入本次完整验收，保留八讲本科前置知识，累计补充一百二十四个算例（含审计算例）；原文20节及附录已覆盖详细教学型译读，第1—20节及附录A已完成第一轮逐段审校，40条书目已对照原文整理，仍未完成全书专业终审。
+本项目依据用户提供的 145 页英文文稿 *The extended Riemann hypothesis for Dedekind zeta functions* 整理中文数学讲义。第五十二版基于完整源码实际整书编译，共 304 页；全部新增依赖审计正文均已纳入本次完整验收，保留八讲本科前置知识，累计补充一百二十六个算例（含审计算例）；原文20节及附录已覆盖详细教学型译读，第1—20节及附录A已完成第一轮逐段审校，40条书目已对照原文整理，仍未完成全书专业终审。
 
-**当前为第五十一批研读稿，已进入深度依赖审计阶段，仍不是完整逐句终审译本。** 原文所声称的证明以及 [ATG]、[Geom]、[ACH] 等依赖文献尚未独立核验；不能将本讲义作为相关猜想已获数学界认可的依据。
+**当前为第五十二批研读稿，已进入深度依赖审计阶段，仍不是完整逐句终审译本。** 原文所声称的证明以及 [ATG]、[Geom]、[ACH] 等依赖文献尚未独立核验；不能将本讲义作为相关猜想已获数学界认可的依据。
 
 ## 编译
 
-主文件 `main.tex` 包含封面 TikZ、目录、正文、公式和主要参考文献，并通过 `\input{audit_round_39.tex}`、`\input{audit_round_40.tex}`、`\input{audit_round_41.tex}`、`\input{audit_round_42.tex}`、`\input{audit_round_43.tex}`、`\input{audit_round_44.tex}`、`\input{audit_round_45.tex}`、`\input{audit_round_46.tex}`、`\input{audit_round_47.tex}`、`\input{audit_round_48.tex}`、`\input{audit_round_49.tex}`、`\input{audit_round_50.tex}`、`\input{audit_round_51.tex}` 纳入新增依赖审计。请在项目目录内编译。使用 XeLaTeX；需要 TeX Live、CTeX、AMS 数学宏包、NewTX Math、TikZ、tcolorbox 等，以及 Liberation Serif、Liberation Sans、Noto Serif CJK SC、Noto Sans CJK SC、AR PL KaitiM GB 字体。
+主文件 `main.tex` 包含封面 TikZ、目录、正文、公式和主要参考文献，并通过 `\input{audit_round_39.tex}`、`\input{audit_round_40.tex}`、`\input{audit_round_41.tex}`、`\input{audit_round_42.tex}`、`\input{audit_round_43.tex}`、`\input{audit_round_44.tex}`、`\input{audit_round_45.tex}`、`\input{audit_round_46.tex}`、`\input{audit_round_47.tex}`、`\input{audit_round_48.tex}`、`\input{audit_round_49.tex}`、`\input{audit_round_50.tex}`、`\input{audit_round_51.tex}`、`\input{audit_round_52.tex}` 纳入新增依赖审计。请在项目目录内编译。使用 XeLaTeX；需要 TeX Live、CTeX、AMS 数学宏包、NewTX Math、TikZ、tcolorbox 等，以及 Liberation Serif、Liberation Sans、Noto Serif CJK SC、Noto Sans CJK SC、AR PL KaitiM GB 字体。
 
 ```sh
 xelatex -halt-on-error -interaction=nonstopmode main.tex
 xelatex -halt-on-error -interaction=nonstopmode main.tex
 ```
 
-也可在项目目录执行 `bash build.sh`，自动完成第39—51轮有限回归、重复编译、日志与PDF基本检查。第五十一轮已在本地完整运行通过；远端CI仍未通过，详见第五十一轮审校记录。
+也可在项目目录执行 `bash build.sh`，自动完成第39—52轮有限回归、重复编译、日志与PDF基本检查。第五十二轮已在本地完整运行通过；远端CI仍未通过，详见第五十二轮审校记录。
 
 ## 第一版验收（历史记录）
 
@@ -415,3 +415,10 @@ xelatex -halt-on-error -interaction=nonstopmode main.tex
 - 新增15603项有限回归，第39—51轮全量重跑439549项通过，见 [audit_round_51.py](audit_round_51.py)。
 - **整书XeLaTeX连续两轮实际编译成功，300页。** 本地 [build.sh](build.sh) 完整通过，最终无Overfull、Underfull、缺字或未解析引用警告，仅两项既有非致命xeCJK提示。目录单页，新增审计四页，编译主稿Git blob `97a3122e20d7c3655d6530b8b906b68fb1c4e939`。
 - [GitHub Actions运行49262295514](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/49262295514) 仍为failure，本地整书构建通过。详见[第五十一轮审校记录](AUDIT_ROUND_51.md)。模谱平坦存在性、全局高度、ERH主定理独立核验及全文专业终审仍未完成。PDF不入库。
+
+## 第五十二版验收（2026-12-14）
+
+- 对照[ATG]第10—11节和[Geom]稀疏压紧证明，补全唯一见证、稀疏匹配、短记录打包及统一工作上限；新增2个教学算例，累计126个。
+- 新增72331项有限回归，第39—52轮全量重跑511880项通过，见 [audit_round_52.py](audit_round_52.py)。
+- **整书XeLaTeX连续两轮实际编译成功，304页。** 本地 [build.sh](build.sh) 完整通过，最终无Overfull、Underfull、缺字或未解析引用警告，仅两项既有非致命xeCJK提示。目录单页，新增审计四页，编译主稿Git blob `75ae83689fd1fd9cb41c619724fb0cf1fffbcd20`。
+- [GitHub Actions运行49263790793](https://github.com/jackxiang0329-source/ruoshui-math-notes/actions/runs/49263790793) 为failure，本地整书构建通过。详见[第五十二轮审校记录](AUDIT_ROUND_52.md)。完整排序提升、几何探针、置换降阶、控制器反证、模谱平坦、全局高度、ERH主定理独立核验及全文专业终审仍未完成。PDF不入库。
