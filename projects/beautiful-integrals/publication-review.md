@@ -598,3 +598,10 @@
 - 本地实际运行 audit-publication-round83.py，mpmath 1.3.0，90位十进制工作精度，234/234断言通过，归一化比较判据 |差|/max(1,|参考值|)<1e-48，最大归一化比较差异1.004073855e-69。首次65位工作精度在 q=1e-12 的互补模数换算中比较误差4.84303228e-45，增加工作精度后重跑通过，容差未放宽。覆盖7组正参数的积分和总次数截断、9组互补模数的 K/E/RD/齐次性和 E 的有限端点；不是严格区间认证，未重跑全部历史脚本。本地脚本 blob b34ea69075da4e2d8b1af88513d19650cbfc001d。新增脚本接入完整 audit，quick-audit 不变。
 - 静态扫描：1000个唯一专题、474处显式专题超链接均有目标，显式 begin/end 环境配对。新增 I176 核心摘录 blob 26f47e4d525f4da8ab7e630a6cc14f2c294de073，以 ctexart+XeLaTeX 实际编译单页 A4；首次出现5.61024pt行宽溢出，调整后日志无 Overfull、Missing character、Undefined control sequence，渲染检查未见明显裁切或缺字。不是 ElegantBook 整书验收。
 - 第82轮 CI 49222326714 的 quick-audit、audit、build 全部失败且 steps 均为 null；本地 xelatex、latexmk 可用，kpsewhich elegantbook.cls 无输出。未定位远程失败根因，未改变模板、runner 或失败判定。整书编译、全书实质去重、全面文献终审及逐页终审尚未完成。
+
+## 第八十四轮实际复审记录
+
+- 基线 8a004de6a6a1a2a515df5ed7f26d2f7839d4b709，正文 blob c9d90b60f1d8c58b3e9fc644a5ff29a698e2c1a6。跨章复审 I176、I720--I724 六条。I720 倍增证明与 I176 完全同源，实际删减重复证明，保留 I723 所需换元记号及导航；I721 的基本夹逼与极差结论同源，保留不同的指数型相对误差证书。I722 增补 RJ 非负实参数精确收敛域、尺度齐次、全正参数 p 向零的对数显式界、单零参数 p 向零的平方根显式界、第三类完全椭圆积分 Pi 表示与端点限制。区分 RD=RJ 特例与 RG；保留 I723、I724 的独立边界修正及降阶。实际核查 NIST DLMF 19.16、19.25；显式误差界为正文推导。更新6行台账、1条既有同源关系、新增2条（共1253），保留编号、章序、模板。不是全书实质去重或完整文献终审。
+- 本地实际执行 audit-publication-round84.py，mpmath 1.3.0，70位十进制工作精度，234/234断言通过，归一化比较容差1e-48，最大归一化比较差异5.799033175e-65。覆盖5组前三参数、5个p、4个互补模数和6个特征参数，检验排列、齐次性、单调性、退化界、RD特例、Pi表示和端点界。脚本本地 Git blob 3980f565014c797b651cbd54b1e8486dd328115a；有限回归，不是严格浮点区间认证，未重跑全部历史测试。新增脚本接入完整 audit，quick-audit 不变。
+- 静态扫描：1000个唯一专题、479处显式专题超链接均有目标，显式 begin/end 环境配对。I722 核心摘录 blob 20c3f255cd28681b1dc344f2cbf4bf81bd63a98f，以 ctexart+XeLaTeX 实编译单页 A4，日志无 Overfull、Missing character、Undefined control sequence，渲染检查未见明显缺字或裁切。不是 ElegantBook 整书验收。
+- 第83轮 CI 49223322565 三作业失败且 steps 均为 null；build 日志下载404 BlobNotFound。当前本地 xelatex 可用、kpsewhich elegantbook.cls 无输出。未定位远程失败根因；未改模板、runner 或失败判定。整书编译、全书实质去重、全面文献终审及逐页验收未完成。
