@@ -487,3 +487,10 @@
 - 文献：核对美国国家科学院 Hoeffding 传记书目（https://nap.nationalacademies.org/resource/biomems/whoeffding.html）及 Cuadras 期刊摘要（https://www.sciencedirect.com/science/article/pii/S0047259X01920007）与 DOI 10.1006/jmva.2001.2000。仅核书目及摘要，未逐页核验1940年与2002年原文；正文证明独立推导，不主张新颖性。
 - 本地实际执行 audit-publication-round67.py：9477项精确有理数协方差、导数界、严格正性及锐例断言通过；本地 git hash-object 为 82913c77a5e34f13429849c39190083e3c0d8265，与远端一致。另实际重跑第66轮原脚本41632项通过，git hash-object b75f8a2cc97e050e3ce7a6f62cb3135b3c53406c 与远端一致，两轮合计51109项。有限检查不替代解析证明，未重跑其余历史脚本；未对I923渐近独立新增数值测试。
 - 第66轮 CI 49209097371 的 audit/build 均失败且步骤为空。本地实测 xelatex、latexmk、kpsewhich 存在，kpsewhich elegantbook.cls 无输出，git ls-remote 报 Could not resolve host: github.com。本轮未能编译整书，远端失败根因未定位。第67轮脚本接入既有 CI；整书编译、PDF视觉验收和出版终验仍未完成。
+
+## 第六十八轮实际复审记录
+
+- 基线正文 blob 316a917c97cc6ef285b2a0933f2cac67e1a16047。I516 增加母公式导航，明确 I517 的频域表示、I992 的单位权对偶、I996 的期望评分缺口及 I998 的停损稳定性共享平方积分；保留各自附加结论，公共表达不重复计母公式。I996 明确期望评分差的基准与损失符号约定，从条件核均值和桥核积分推导均匀分布的有限样本方差闭式、观测点极值及尺度变换。更新2行台账，保留原编号、章序及模板。
+- 文献核验：Gneiting–Raftery (2007), JASA 102, 359–378, DOI 10.1198/016214506000001437，实际查看作者网站原文第367页截图及式(20)–(21)，确认正向奖励与负向损失的区别；Ferro (2014), DOI 10.1002/qj.2270，仅核期刊书目及摘要。均匀方差闭式由正文推导，不主张新颖性。
+- 本地实际执行 audit-publication-round68.py：2651项均匀模型多项式及极值断言、3675项离散评分差及能量距离断言，共6326项通过。远端回读文本与提交文本完全相同；但连接器报告 blob e4ca1092388f6750701ad17212640034f89d6c37，与本地 git hash-object 9f8d038f0dfad25ed7f7400f4f532492875d2035 不一致，字节级哈希一致性尚未确认。实际重跑第67轮脚本9477项通过，本地 blob 82913c77a5e34f13429849c39190083e3c0d8265 与此前远端一致；两轮合计15803项。未重跑其他历史脚本。
+- 更新后实际扫描1000个专题编号唯一、444处专题 hyperref 有目标，显式 begin/end 环境配对通过；不替代编译和全书实质去重。第67轮CI 49209723941 的 audit/build 均失败且步骤为空；本地实际检测 xelatex、latexmk、kpsewhich 可用，kpsewhich elegantbook.cls 无输出，git ls-remote 报 Could not resolve host: github.com。整书编译和PDF视觉验收仍未完成，第68轮回归接入原工作流。
