@@ -1,30 +1,26 @@
-\begin{tikzpicture}[scale=1.12,font=\small]
+\begin{tikzpicture}[scale=1.1,font=\small]
 \pgfmathsetmacro{\hh}{12*sqrt(2)/25}
 \pgfmathsetmacro{\ll}{sqrt(337)/25}
-\begin{scope}
-\draw[edge] (0,0) circle (2);
-\fill[teal!8] (0,0) ellipse (1.6 and 1.2);
-\draw[key] (0,0) ellipse (1.6 and 1.2);
-\coordinate (P) at ({2*(.6*\hh+.8*\ll)},{2*(.8*\hh-.6*\ll)});
-\coordinate (R) at ({2*(.6*\hh-.8*\ll)},{2*(.8*\hh+.6*\ll)});
+\foreach \shift/\sy/\kind in {0/2/0,5.5/1.5/1}{
+\begin{scope}[xshift=\shift cm]
+\draw[edge] (0,0) ellipse (2 and \sy);
+\fill[teal!8] (0,0) ellipse (1.6 and {.6*\sy});
+\draw[key] (0,0) ellipse (1.6 and {.6*\sy});
+\coordinate (P) at ({2*(.6*\hh+.8*\ll)},{\sy*(.8*\hh-.6*\ll)});
+\coordinate (R) at ({2*(.6*\hh-.8*\ll)},{\sy*(.8*\hh+.6*\ll)});
 \coordinate (U) at ($(0,0)-(P)$); \coordinate (V) at ($(0,0)-(R)$);
 \draw[accent,line width=.95pt] (P)--(R)--(U)--(V)--cycle;
 \draw[aux] (P)--(U) (R)--(V);
-\pic[draw=accent,angle radius=3mm] {right angle=P--R--U};
-\foreach \p/\pos/\lab in {P/right/P,R/above/R,U/left/-P,V/below/-R}{\node[dot,label=\pos:$\lab$] at (\p) {};}
-\node at (0,-2.5) {归一化外圆};
-\end{scope}
-\begin{scope}[xshift=5.5cm]
-\draw[edge] (0,0) ellipse (2 and 1.5);
-\fill[teal!8] (0,0) ellipse (1.6 and .9);
-\draw[key] (0,0) ellipse (1.6 and .9);
-\coordinate (P) at ({2*(.6*\hh+.8*\ll)},{1.5*(.8*\hh-.6*\ll)});
-\coordinate (R) at ({2*(.6*\hh-.8*\ll)},{1.5*(.8*\hh+.6*\ll)});
-\coordinate (U) at ($(0,0)-(P)$); \coordinate (V) at ($(0,0)-(R)$);
-\draw[accent,line width=.95pt] (P)--(R)--(U)--(V)--cycle;
-\draw[aux] (P)--(U) (R)--(V);
-\foreach \p/\q in {P/R,R/U,U/V,V/P}{\draw[accent,->] ($(\p)!.36!(\q)$)--($(\p)!.62!(\q)$);}
-\foreach \p/\pos/\lab in {P/right/X,R/above/Y,U/left/-X,V/below/-Y}{\node[dot,label=\pos:$\lab$] at (\p) {};}
-\node at (0,-2.5) {恢复外椭圆};
-\end{scope}
+\foreach \p/\q in {P/R,R/U,U/V,V/P}{\draw[accent,->] ($(\p)!.34!(\q)$)--($(\p)!.60!(\q)$);}
+\ifnum\kind=0
+ \pic[draw=accent,angle radius=4pt] {right angle=P--R--U};
+ \foreach \p/\pos/\lab in {P/right/P,R/above/R,U/left/-P,V/below/-R}{\node[dot,label=\pos:$\lab$] at (\p) {};}
+ \node at (0,-2.55) {$(a)\quad \operatorname{tr}S=1$};
+\else
+ \foreach \p/\pos/\lab in {P/right/X,R/above/Y,U/left/-X,V/below/-Y}{\node[dot,label=\pos:$\lab$] at (\p) {};}
+ \node at (0,-2.55) {$(b)\quad \eta=144/25$};
+\fi
+\node[dot,label=below right:$O$] at (0,0) {};
+\end{scope}}
+\node at (2.75,-3.05) {$X\mapsto Y\mapsto -X\mapsto -Y\mapsto X$};
 \end{tikzpicture}
