@@ -1,5 +1,5 @@
 """Check the coordinates actually present in four current TikZ main figures.
-Decimal source coordinates: absolute tolerance 2e-8 for squared distances,
+Decimal, braced rational and polar source coordinates: absolute tolerance 2e-8 for squared distances,
 inner products and component comparisons. Rational checks for 159/266;
 159 perimeter inequality uses floating-point square roots.
 Not a general theorem proof or a visual/whole-book audit.
@@ -8,7 +8,7 @@ from fractions import Fraction as F
 from pathlib import Path
 from itertools import combinations
 import re
-from math import sqrt
+from math import sqrt, cos, sin, radians
 
 ROOT = Path(__file__).resolve().parent / 'figures'
 TOL = 2e-8
@@ -33,13 +33,27 @@ def foot(p,a,b):
 def intersection(a,b,c,d):
     u,v=sub(b,a),sub(d,c)
     return add(a,scale(cross(sub(c,a),v)/cross(u,v),u))
+NUM = r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)'
+COMP = rf'(?:\{{{NUM}\s*/\s*{NUM}\}}|{NUM})'
+
+def rational(token):
+    token = token.strip('{}')
+    if '/' in token:
+        a, b = token.split('/')
+        return F(a.strip()) / F(b.strip())
+    return F(token)
+
 def coords(name):
     s=(ROOT/(name+'.tex')).read_text(encoding='utf-8')
     r={}
-    for k,x,y in re.findall(r'\\coordinate\s*\((\w+)\)\s*at\s*\(([-.\d]+),\s*([-.\d]+)\)',s):
-        p=(F(x),F(y))
+    def put(k,p):
         if k in r: assert r[k]==p, ('panel coordinates differ',name,k)
         r[k]=p
+    for k,x,y in re.findall(rf'\\coordinate\s*\((\w+)\)\s*at\s*\(({COMP}),\s*({COMP})\)',s):
+        put(k,(rational(x),rational(y)))
+    for k,a,radius in re.findall(rf'\\coordinate\s*\((\w+)\)\s*at\s*\(({NUM}):({NUM})\)',s):
+        t=radians(float(a)); radius=float(radius)
+        put(k,(radius*cos(t),radius*sin(t)))
     return r
 
 def point_near(i,a,b):
@@ -80,7 +94,21 @@ def perimeter(V): return sum(sqrt(norm(sub(v,w))) for v,w in zip(V,V[1:]+V[:1]))
 check(i,perimeter(L)-perimeter(K)>=2*(sqrt(D2)-sqrt(D2-delta*delta)))
 
 # 210: actual P,Q, circle and six projections, preserving named correspondence.
-i='210'; c=coords('pedalinverse'); O,P,Q,A,B,C=(c[k] for k in ('O','P','Q','A','B','C'))
+i='210'; c=coords('pedalinverse'); O,P,A,B,C=(c[k] for k in ('O','P','A','B','C'))
+# Current two-panel TikZ uses polar vertices and dynamic inversion/projections.
+# Parse the explicit inversion parameters and verify the source construction;
+# independently evaluate the specified projections instead of inventing stored coordinates.
+if 'Q' not in c:
+    s=(ROOT/'pedalinverse.tex').read_text(encoding='utf-8')
+    m=re.search(rf'\\coordinate \(Q\) at \(\$\(O\)!\{{({NUM})/\(({NUM})\^2\+({NUM})\^2\)\}}!\(P\)\$\);',s)
+    check(i,m is not None)
+    power,x,y=map(F,m.groups()); check(i,O==(0,0)); check(i,(x,y)==P); check(i,power==4)
+    check(i,r'\ifnum\panel=0 \coordinate (U) at (P); \else \coordinate (U) at (Q); \fi' in s)
+    c['Q']=add(O,scale(power/(x*x+y*y),sub(P,O)))
+    for name,a,b in (('D','B','C'),('E','C','A'),('F','A','B')):
+        check(i,rf'\coordinate ({name}) at ($({a})!(U)!({b})$);' in s)
+        c[name]=foot(P,c[a],c[b]); c[name+'p']=foot(c['Q'],c[a],c[b])
+Q=c['Q']
 for a in (A,B,C): near(i,norm(sub(a,O)),4)
 point_near(i,Q,add(O,scale(4/norm(sub(P,O)),sub(P,O))))
 for name,a,b in (('D',B,C),('E',C,A),('F',A,B)):
@@ -93,6 +121,8 @@ check(i,area(c['D'],c['E'],c['F'])*area(c['Dp'],c['Ep'],c['Fp'])<0)
 # 266: compute named intersections, then verify the exact directed construction.
 i='266'; c=coords('vanaubelcevian'); A,B,C,P=(c[k] for k in ('A','B','C','P'))
 D=intersection(A,P,B,C); E=intersection(B,P,C,A); G=intersection(C,P,A,B)
+for name,value in (('D',D),('E',E),('F',G)):
+    if name in c: check(i,c[name]==value)
 def parameter(x,a,b): return dot(sub(x,a),sub(b,a))/norm(sub(b,a))
 for x,a,b in ((D,B,C),(E,C,A),(G,A,B),(P,A,D)):
     check(i,0<parameter(x,a,b)<1)
