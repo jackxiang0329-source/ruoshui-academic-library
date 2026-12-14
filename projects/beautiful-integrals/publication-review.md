@@ -663,3 +663,11 @@
 - 本地实际执行 audit-publication-round92.py：Python Fraction 精确有理数运算，810/810断言通过（归一化27、Schur 369、移参243、迹矩与协方差及固定迹162、Beta 特例9）。27组 N,a,b=1,2,3，通过三重行列式直接展开与乘积公式交叉验证；仅有限正整数参数和非负整数移参，未直接测试一般实指数、发散边界或连续联合密度。脚本 blob 87a03fdc2692d9d5e6c650415a9bf15814bd6979。接入完整 audit，quick-audit 不变，未重跑全部历史脚本。
 - 静态扫描：1000个唯一专题、494处显式专题超链接均有目标，显式 begin/end 环境配对。四个新增摘录 blob bf84828ddfe6f320e9aca6bc29b8fe3369090c10、37d49cd5710cddf0a93a0c65e4c2c39982cd61e7、4c37fc3b6e68bff311cf4e2f1e03ec33802f2c8f、336326a94ea2732794a66a84e2bd132a4576eedc 与本地编译文本一致；ctexart+XeLaTeX 局部实际两遍编译2页 A4，调整小标题独立起段后日志未见 Overfull、Missing character、Undefined control sequence；非 ElegantBook 整书验收。
 - 本轮未定位远端 CI 失败根因，未改模板、runner 或失败判定；整书编译、全书实质去重、全面文献终审及逐页验收仍待完成。
+
+
+## 第九十三轮实际复审记录
+
+- 基线 0926a5160e92d92d52983557438e844eba39c7ed，正文 blob 2472f728d056a660eba5893854ad29ee2a436557。I741 补固定正参数下无限 Stirling 级数的发散证明；I742 补 Stieltjes 表示、严格完全单调、各阶右导数与零收敛半径；I743 补任意导数 Jensen 下界和任意阶 Hankel 严格正定；I744 补全正增量的更强 Jensen 界、严格递增及严格凹。更新4行台账、4项索引说明及既有同源关系，保留1259条关系、原编号、模板与章序。未新增外部文献定点核验。
+- 本地实际运行 audit-publication-round93.py：mpmath 1.3.0，85位工作精度，585/585断言通过，比较容差1e-60，最大归一化比较差异2.3555448763e-78。Stieltjes 恒等式72及余项72、导数 Jensen 96、Hankel 正行列式48、增量 Jensen 96、递推96、单调凹性96、Binet 直接求积3和增量直接求积6。覆盖6个正参数、N=0..3、导数阶0..3的 Jensen 界、3阶 Hankel 行列式、4个增量以及 N=0 的独立核积分；未测试任意阶导数、任意阶矩阵或所有参数，不是严格浮点区间认证。脚本 blob db6158458a72b6cdb9577912be2f053964231b7a。接入完整 audit，quick-audit 不变，未重跑全部历史测试。
+- 静态扫描：1000个唯一专题、494处显式专题超链接均有目标，显式 begin/end 环境配对。四个新增摘录 blob c06e7fc618458b9fc5d057f12bc5f7bc38380ac2、2ce73cd1df3ac3dfb1ee679237aee70002c98a66、e8f85e2a4f290dffe6bd2fb0d76b5b1f1af2e905、42539d8db6c2b06af139eb7458f2ca3246ae569f 与本地实际编译文本一致；ctexart+XeLaTeX 两遍实编译2页 A4，日志未见 Overfull、Missing character、Undefined control sequence，逐页渲染检查未见明显裁切或缺字。非 ElegantBook 整书验收。
+- 第92轮 CI 49232661189 的 quick-audit、build、audit 全部失败且 steps 均为 null；尚未定位远端失败根因。本轮未改模板、runner 或失败判定。整书编译、全书实质去重、全面文献终审及逐页验收仍待完成。
