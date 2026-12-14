@@ -6,7 +6,7 @@
 - 旧来源`jackxiang0329-source/math-book-translations`，原main SHA `29622c68b3ad863a770ca1708da4d4cf383732af`。
 - 14本共714个历史来源文件；已迁的**696份原始文件Git SHA全部相符**；**18份历史PDF/ZIP仍未迁入**，不应声称恢复完成。
 - 旧来源仓库API当前返回404，尚不能区分删除、改名或权限失效；原始完整Git提交历史没有并入main。
-- [历史迁移分支](https://github.com/jackxiang0329-source/ruoshui_math_tran/tree/consolidation/import-legacy-books-2026-10-26)和[Draft PR #40](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/40)继续保留审计用途，**不要把旧分支直接覆盖现在的main**。
+- [固定历史迁移快照](https://github.com/jackxiang0329-source/ruoshui_math_tran/tree/ece5a9c1ce76afbcc2dc660d3da2364045e2f9ea)和[PR #40](https://github.com/jackxiang0329-source/ruoshui_math_tran/pull/40)保留审计用途，**不要把旧文件树覆盖现在的main**。分支历史通过双亲归档合并纳入主分支；后续读取固定提交，不依赖临时分支名称。
 
 ## 主分支已恢复的14本历史图书
 
@@ -39,3 +39,8 @@
 ## 2026-10-29：历史迁移JSON双台账无损合订
 
 原两份 `legacy-translation-inventory-2026-10-26.json` 和 `legacy-translation-blobs-2026-10-26.json` 已归入 [统一迁移审计档案](legacy-translation-archive-2026-10-26.json)，分别封存原始JSON文本、历史Git Blob SHA-1及 UTF-8字节数。原14本书、714条来源记录、696份已复制与18份留在源库的文件状态未被更改。旧脚本通过 `scripts/verify_legacy_migration.py` 的数据读取接口恢复原文，不能把文件精简当成权利审查或迁移完整性放行。
+
+
+## 2026-12-14：历史审计谱系归并
+
+本次仅保留历史提交可达性及修正上述导航，不恢复旧译稿、不改变任何书稿、构建、质检或发布门禁。递归树对照固定历史候选 `ece5a9c1ce76afbcc2dc660d3da2364045e2f9ea`（2174 文件项）、恢复提交 `df02b82d6e39830b2903d99bf10e27538dbc94f3`（1850 项）、本次归并前 main `eed6848b028aeb3422a6c0fbe396063fa10da73e`（1080 项）：历史候选有1737项的原blob出现在恢复提交或当时main，437项未找到相同blob；这437项需要逐项判断是否为已更新稿、迁移、删减或独有成果，不宣称内容已全部等价迁入。现行合订审计JSON中两份 raw_json 与历史候选原文件逐字一致，原blob和714/696/18计数一致。18份源库缺件与原外部仓库完整历史仍待恢复；此归档合并只纳入本仓库旧分支历史，不等于翻译、数学、版权、编译或出版验收。保留现行迁移待审标记，不发布。
