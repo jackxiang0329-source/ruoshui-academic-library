@@ -501,3 +501,9 @@
 - 第68轮哈希异常复核：从远端回读原文本重建 audit-publication-round68.py，实际 git hash-object 得 e4ca1092388f6750701ad17212640034f89d6c37，与远端完全一致；实际重跑 6326 项通过。此前报告的本地哈希差异现已消除，但未查明当时产生差异的原因。第69轮 audit-publication-round69.py 实际执行712项精确有理数断言（有限样本随机观测枚举、平均桥核方差、均匀模型），本地 git hash-object 7822c18de109d7acecff71efd4a5dd1bade1aa39，与远端一致。两份脚本合计7038项，另通过本地 bash -e -o pipefail 管道按相同命令重跑并生成两份日志；重复运行不另计测试量。未重跑其他历史脚本，未新增外部文献核验。
 - 实际扫描更新正文1000个编号唯一，444处专题引用有目标，显式 begin/end 环境配对通过。新增独立 quick-audit 作业，仅依赖 checkout 和系统 Python，执行68/69两轮标准库脚本，留存日志；原完整 audit 与 build 作业、原失败判定不变，第69轮仍接入完整 audit。此为隔离诊断，不证明远端 runner 可用。
 - 第68轮 CI 49210331756 的 audit/build 均失败且步骤为空，build 日志返回404。本地实际 command -v 确认 xelatex、latexmk、kpsewhich 可用；kpsewhich elegantbook.cls 无输出，git ls-remote 返回128（Could not resolve host: github.com）。未取得完整本地源码，整书编译、PDF逐页视觉验收、全书实质去重及出版终验未完成。
+
+## 第七十轮实际复审记录
+
+- 基线正文 blob c1712a6a83b5fececb64c6c9b5754aa11d90fea8。I996 补共享预测样本的多观测平均 CRPS 方差、交叉协方差及非退化方差下限；区分独立重抽样。沿用既有核分解，不另计母积分，更新一行台账；未新增文献核源。
+- 本地实际执行 audit-publication-round70.py：1610项精确有理数断言通过（离散有限分布、共享样本方差、观测条件方差和多观测平均）；本地 Git blob 95784106814f63d3a8d0c78fa30f2d6577e10338。有限检查不替代一般证明；未重跑旧脚本。
+- 连接器静态扫描修改后正文：1000个唯一专题编号、444处专题引用均有目标、显式 begin/end 环境栈配对通过。仅为结构检查。实际本地 xelatex、latexmk 可用，kpsewhich elegantbook.cls 无输出，git ls-remote 报 Could not resolve host: github.com。未完成整书编译或PDF视觉验收；新增回归接入 quick-audit 及完整 audit，不改变失败标准。
