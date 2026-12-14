@@ -542,3 +542,10 @@
 - 本地实际运行 audit-publication-round75.py：1504项精确有理数计数断言通过（有限对数级数界、临界乘积、有限谱矩缺口及退化、首模余项；复合断言计一项），Git blob 97ed275c2462545766f3d597d51cef8e5293e740；实际重跑第74轮2142项通过，本地 blob be285d567dfda625a80a778b8018746004a2a8ba，与远端一致，两轮合计3646项。未重跑其他历史脚本；有限测试不替代一般证明。
 - 连接器实际静态扫描更新正文：1000个唯一专题编号、456处专题引用均有目标，显式 begin/end 环境栈配对通过。I269/I427 新增证明实际以 ctexart + XeLaTeX 编译为1页 A4 PDF 并渲染检查，日志无 Overfull 或 Missing character；仅局部摘录，不等同 ElegantBook 整书验收。
 - 第74轮 CI 49214593540 的 build/audit/quick-audit 三作业均失败、steps 为 null。本地实际检测 xelatex、latexmk 可用，kpsewhich elegantbook.cls 无输出，git ls-remote 返回128（Could not resolve host: github.com）。本轮将 quick-audit 改为逐项记录 PASS/FAIL 且最终仍失败退出，避免单项失败吞掉后续诊断；build 编译检查明确启用严格 shell 失败传播，未修改 runner、模板或放宽任何验收标准。第75轮接入原完整 audit 及 quick-audit。尚未取得整书编译输入或定位远端根因，整书编译、PDF逐页验收、全书实质去重及全面文献终审未完成。
+
+## 第七十六轮实际复审记录
+
+- 基线正文 blob d6603fbfb7e68f19d0bf2262bbcd9a292efbff0a。联合复核 I130/I131/I132/I133/I137/I139：明确原 Mellin 核的绝对收敛条件、eta 延拓与零因子点、周期 Bernoulli 尾界及条件收敛、Hurwitz Zeta 任意有限阶减项和参数导数的局部一致包络、Gamma 极点抵消及非正整数特值；以 I137 的截断表示在 s=0 交叉核对。实际核对 NIST DLMF 24.2.3（https://dlmf.nist.gov/24.2.E3）、24.4.3（https://dlmf.nist.gov/24.4.E3）、25.11.13--14（https://dlmf.nist.gov/25.11.E14），不主张新颖性。保留原编号、章序、模板，更新6行台账及2条同源索引（共1240条），不重复计共同母式。
+- 本地实际运行 audit-publication-round76.py：6644项精确有理数计数断言通过（40个参数测试组，最高20阶生成函数形式除法、Bernoulli 多项式反射、非正整数值代数系数、移位、倍乘、半整数及 s=0 截断核对；复合断言计一项），Git blob b41dce90945962aace51549ee1299041cbf0697f；实际重跑第75轮1504项通过，git hash-object 为 97ed275c2462545766f3d597d51cef8e5293e740，与远端一致。合计8148项。未直接数值积分复参数核，未重跑其他历史脚本；有限代数回归不替代解析证明。
+- 连接器实际静态扫描更新正文：1000个唯一专题编号、462处专题引用均有目标，显式 begin/end 环境栈配对通过。I133 新增核心证明实际以 ctexart + XeLaTeX 编译为1页 A4 PDF 并渲染检查，日志无 Overfull 或 Missing character；仅局部摘录，不等同 ElegantBook 整书验收。
+- 第75轮 CI 49215433040 的 build/audit/quick-audit 三作业均失败且 steps 为 null。本地实际检查 xelatex、latexmk 可用，kpsewhich elegantbook.cls 无输出，git ls-remote 返回128（Could not resolve host: github.com）。未取得整书编译输入或定位远端根因。第76轮接入原完整 audit 及 quick-audit，不改变模板、runner 或失败判定；整书编译、PDF逐页验收、全书实质去重及全面文献终审尚未完成。
