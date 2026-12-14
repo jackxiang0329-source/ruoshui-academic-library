@@ -3,16 +3,20 @@
 \draw[aux,->] (0,0)--(0,2.95) node[above] {$y$};
 \foreach \l/\sty in {-3/ink!55,0/ink,2/ink!55}{
  \draw[\sty,line width=.8pt,domain=0:90,samples=90,variable=\t] plot ({sqrt(9-\l)*cos(\t)},{sqrt(4-\l)*sin(\t)});
- \node[above left,inner sep=1pt,font=\scriptsize] at (0,{sqrt(4-\l)}) {$\lambda=\l$};
+ \node[left,inner sep=1pt,font=\scriptsize] at (0,{sqrt(4-\l)}) {$\lambda=\l$};
 }
-\foreach \m in {5,6,8}{
- \draw[teal,line width=.85pt,domain=0:2.7,samples=90,variable=\t] plot ({sqrt((9-\m)*(1+\t*\t/(\m-4)))},\t);
- \ifnum\m=6 \node[teal,below=12pt,inner sep=1pt,font=\scriptsize] at ({sqrt(9-\m)},0) {$\mu=\m$};\else \node[teal,below,inner sep=1pt,font=\scriptsize] at ({sqrt(9-\m)},0) {$\mu=\m$};\fi
-}
+\begin{scope}
+\clip (0,0) rectangle (3.65,2.75);
+\foreach \m/\sty in {5/solid,6/solid,8/dashed}{\draw[teal,\sty,line width=.85pt,domain=0:2.75,samples=100,variable=\t] plot ({sqrt((9-\m)*(1+\t*\t/(\m-4)))},\t);}
+\end{scope}
+\foreach \m in {5,6,8}{\ifnum\m=6 \node[teal,below=12pt,inner sep=1pt,font=\scriptsize] at ({sqrt(9-\m)},0) {$\mu=\m$};\else \node[teal,below,inner sep=1pt,font=\scriptsize] at ({sqrt(9-\m)},0) {$\mu=\m$};\fi}
+\foreach \l in {-3,0,2}{\foreach \m in {5,6,8}{\fill[ink] ({sqrt((9-\l)*(9-\m)/5)},{sqrt((4-\l)*(\m-4)/5)}) circle (1pt);}}
 \coordinate (P) at ({sqrt(27/5)},{sqrt(8/5)});
-\coordinate (U) at ($(P)+({9*sqrt(8/5)/26},{-4*sqrt(27/5)/26})$);
-\coordinate (V) at ($(P)+({3*sqrt(8/5)/12},{2*sqrt(27/5)/12})$);
-\draw[accent,line width=.9pt,->] (P)--($(P)!-1!(U)$) node[left,fill=white,inner sep=.6pt,font=\scriptsize] {$X_\mu$};
-\draw[accent,line width=.9pt,->] (P)--($(P)!-1!(V)$) node[left,fill=white,inner sep=.6pt,font=\scriptsize] {$X_\lambda$};
-\node[dot,label={[fill=white,inner sep=.6pt]above left:$P$}] at (P) {};
+\coordinate (U) at ($(P)+({-9*sqrt(8/5)/26},{4*sqrt(27/5)/26})$);
+\coordinate (V) at ($(P)+({-3*sqrt(8/5)/12},{-2*sqrt(27/5)/12})$);
+\draw[accent,line width=.9pt,->] (P)--(U) node[above left,fill=white,inner sep=.5pt,font=\scriptsize] {$X_\mu$};
+\draw[accent,line width=.9pt,->] (P)--(V) node[below left,fill=white,inner sep=.5pt,font=\scriptsize] {$X_\lambda$};
+\pic[draw=accent,angle radius=4pt] {right angle=V--P--U};
+\node[dot,label={[fill=white,inner sep=.5pt]right:$P$}] at (P) {};
+\node at (1.9,-.72) {$P=X(0,6)$};
 \end{tikzpicture}
