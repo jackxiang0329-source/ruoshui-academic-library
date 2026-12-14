@@ -528,3 +528,10 @@
 - 实际本地运行 audit-publication-round73.py：1421项计数断言通过（有理数节点、齐次方程、饱和坐标、概率归一、TV/W1下界及12个具体自适应轨迹；复合断言计一项），Git blob 3c7074e21162d786f4617085de14b1801fb7fc9e。实际重跑第72轮9367项通过，本地 blob 721f12ad93b9f0d486ff5749c4c3f47fcaf8aff4，共10788项。未重跑其他历史脚本；有限测试不替代一般证明。
 - 连接器静态扫描更新后正文：1000个唯一专题编号、450处专题引用均有目标，显式 begin/end 环境栈配对通过。新增证明以 ctexart + XeLaTeX 实际编译为1页 A4 PDF 并渲染核查，无明显缺字或裁切，日志无 Overfull 或 Missing character；不是 ElegantBook 整书验收。
 - 第72轮 CI 49213374908 的 build/audit/quick-audit 三作业均失败、steps 为 null。本地实际检测 xelatex、latexmk 可用，kpsewhich elegantbook.cls 无输出，git ls-remote 仍报告 Could not resolve host: github.com；本轮原始源码下载尝试未成功（下载工具要求预先公开浏览该URL）。尚未获得整书本地编译输入或远端根因。第73轮接入原完整 audit 和 quick-audit，不改变模板、runner及失败判定；整书编译、逐页视觉验收、全书实质去重及文献终审尚未完成。
+
+## 第七十四轮实际复审记录
+
+- 基线正文 blob 32edc0e1f8e13587a6e1ffca0ef4a333ea641128。联合复核 I516/I517/I990/I1000，I517 增补共同紧支撑、匹配前 n 阶矩条件下的特征函数差 W1-Lipschitz 余项界与显式低频截断证书，I1000 增补交叉引用及参数代入。保留编号、章序、模板，更新2行台账及1条同源索引关系（共1236条）；不另计母式。全书显示公式去空白及部分间距命令、归一化长度20至450的跨专题完全重复扫描仅命中此前已标明的 I920/I923；不是任意代数等价或全书实质去重。未新增文献核验或随机自适应策略定理。
+- 本地实际运行 audit-publication-round74.py：2142项计数断言通过（精确有理数、三种网格、三种支撑及混合权、矩匹配与通过64阶复指数 Taylor 多项式和严格余项界检验点态不等式，复合断言计一项），Git blob be285d567dfda625a80a778b8018746004a2a8ba；未直接数值积分频带。实际重跑第73轮1421项通过，Git blob 3c7074e21162d786f4617085de14b1801fb7fc9e；合计3563项，未重跑其他历史脚本。有限检查不替代一般证明。
+- 连接器静态扫描更新后正文：1000个唯一专题编号、452处专题引用均有目标，显式 begin/end 环境栈配对通过。新增 I517 证明以 ctexart + XeLaTeX 实际编译为1页 A4 PDF 并渲染检查，日志无 Overfull 或 Missing character；局部预览使用普通 I1000 文本引用，正式源码采用可点击引用，不等同 ElegantBook 整书编译。
+- 第73轮 CI 49214058904 的 build/audit/quick-audit 三作业均失败且 steps 为 null。本地实际检测 xelatex、latexmk 存在，kpsewhich elegantbook.cls 无输出，git ls-remote 返回128并报告 Could not resolve host: github.com。尚未取得完整本地编译输入或定位远端根因；第74轮接入原完整 audit 及 quick-audit，不改变模板和失败标准。整书编译、PDF逐页视觉验收、全书实质去重及全面文献终审仍未完成。
