@@ -556,3 +556,10 @@
 - 本地实际运行 audit-publication-round77.py，mpmath 1.3.0、42位十进制工作精度，15项数值比较通过，判据为 |差|/max(1,|参考值|)<1e-28，最大归一化差异 5.2105882e-41；不是严格数值误差上界或精确断言。Git blob 8eadcfef7966faa4314ff5963946f9143cf15bce。实际重跑第76轮6644项精确有理数断言，git hash-object b41dce90945962aace51549ee1299041cbf0697f 与远端一致。未直接数值检验多维积分，未重跑其他历史脚本。第77轮仅接入有 mpmath 虚拟环境的完整 audit，quick-audit 保持标准库测试。
 - 连接器实际静态扫描更新正文：1000个唯一专题编号、464处专题引用均有目标，显式 begin/end 环境栈配对通过。I177 核心新增证明以 ctexart + XeLaTeX 实际编译为1页 A4 PDF，渲染检查无明显缺字、裁切或 Overfull 警告；仅局部摘录，不等同 ElegantBook 整书验收。
 - 第76轮 CI 49216117732 的 build/audit/quick-audit 三作业均失败，steps 为 null。本地实际检查 xelatex、latexmk 可用，kpsewhich elegantbook.cls 无输出，git ls-remote 报 Could not resolve host: github.com。整书编译输入未取得、远端失败根因未定位；未变更模板、runner或失败标准。整书编译、PDF逐页验收、全书实质去重及全面文献终审尚未完成。
+
+## 第七十八轮实际复审记录
+
+- 基线正文 blob 3c04db1b0fd6af77b5c3b4eb70c3b5fe5ad35558。联合修订 I49/I193/I280/I281：零阶 Bessel 尺度差分指数阻尼精确值、参数微分及无阻尼误差；双 Bessel 等尺度边界的支配收敛与 Gauss 求和；径向 Fourier 零频及二阶界；一般 L2 Hankel 数据截断的均方含义。复核 NIST DLMF 10.22.56--57（https://dlmf.nist.gov/10.22）及 15.4（https://dlmf.nist.gov/15.4）。原 Weber--Schafheitlin 文献定理未独立证明；不外推临界参数 rho=1。更新4行台账、新增1条同源关系并深化1条既有关系（共1242条）。保留编号、章序和模板。
+- 本地实际运行 audit-publication-round78.py，mpmath 1.3.0、32位十进制工作精度，43项数值比较及不等式检查通过；数值比较判据为 |差|/max(1,|参考值|)<1e-23，最大归一化差异 2.3881531e-32。Git blob 896745d574db51e97d277e99dfc0921eafc7848b。未直接数值积分等尺度双 Bessel 核（仅比较超几何值与 Gamma 商），未另行数值检验一般 L2 截断。重跑第76轮6644项精确有理数断言通过，git hash-object b41dce90945962aace51549ee1299041cbf0697f；未重跑第77轮及其他历史脚本。本轮仅接入完整 audit，quick-audit 保持原标准库项目。
+- 连接器静态扫描更新正文：1000个唯一专题编号、465处专题引用均有目标，显式 begin/end 环境栈配对通过。I49/I193/I280 摘录以 ctexart + XeLaTeX 编译单页 A4 PDF；首次出现行宽溢出，调整后重新编译并渲染检查，最终日志无 Overfull 或 Missing character。不是 ElegantBook 整书验收。
+- 第77轮 CI 49217162152 的 build/audit/quick-audit 三作业均失败且 steps 为 null；本地 xelatex 可用，kpsewhich elegantbook.cls 无输出，git ls-remote 仍报告 Could not resolve host: github.com。远端失败根因未定位，未变更模板、runner 或失败标准。整书编译、逐页验收、全书实质去重及全面文献终审尚未完成。
