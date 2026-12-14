@@ -633,3 +633,10 @@
 - 本地实际执行 audit-publication-round88.py，mpmath 1.3.0，60位工作精度，171/171断言通过，归一化比较容差1e-35，最大归一化比较差异2.207924756e-51。测试含3组质量、4个维数、4个阈值间距、原参数积分与谱积分独立求积、三维反双曲正切闭式及有限阈值直接积分；有限回归非严格浮点区间认证，未重跑全部历史测试。脚本 blob 18357c900cfcbd01d54cc6ef0b801c9e61af150f。接入完整 audit。
 - 静态扫描：1000个唯一专题、490处显式专题超链接均有目标，显式 begin/end 环境配对。新增摘录 blob 83a022bd22bbc830b274e593bca4eeb89222fc17，ctexart+XeLaTeX 实编译1页，日志无 Overfull、Missing character、Undefined control sequence，实际渲染检查未见明显裁切或缺字。非 ElegantBook 整书编译。
 - 第87轮 CI 49226813166 三个作业失败且 steps 均为 null。仓库已核实存在 templates/elegantbook/elegantbook.cls，build.sh 已设置 TEXINPUTS；本地 xelatex、latexmk 可用，默认 kpsewhich 未检出该类，不能据此断言仓库模板缺失。尚未定位远程失败根因，未改模板或失败判定。第85轮新增正文补编译及整书编译、全面文献终审和逐页验收仍未完成。
+
+## 第八十九轮实际复审记录
+
+- 基线 0d689c944e47cd67a20c7bc137d0b6c674772372。确认第88轮已合并，I732 补连续维数的四维减除极限、固定紧集 O(kappa) 显式界及任意正整数阶导数极限；补负阈值的有限值、平方根差与导数发散的显式余量。对照 DLMF 5.5、5.12 的 Gamma/Beta 公式，定量界为正文推导，不主张联合极限一致。更新 I730、I732 同源说明，修订既有1条同源索引（总数1259，不为凑数新增重复关系）。
+- 本地实际运行 audit-publication-round89.py，mpmath 1.3.0，50位工作精度，120/120断言通过，容差1e-32，最大归一化差异8.09576184e-50；第一次直接谱积分的端点求积误差约4.52e-28，采用 t=v^2 换元后重跑通过，未放宽容差。覆盖3组质量、4个阈值间距、3个kappa、4组动量平方及直接积分/谱积分对照。未直接覆盖全部高阶导数与联合极限，非严格浮点区间认证。脚本 blob 7fc0f800eff368342ef551d99322e56f8c5c7163。另实际复跑第85轮320/320、第88轮171/171，脚本 blob 与历史记录相符；本轮共执行通过611项，未重跑其余历史测试。
+- 静态扫描：1000个唯一专题、491处显式专题超链接均有目标，显式 begin/end 环境配对。第89轮核心新增摘录 blob 23367a2cde5af3d7f01c28b8b4216fbec8bef4de，ctexart+XeLaTeX 局部实编译2页，样张按两段证明分页，日志无 Overfull、Missing character、Undefined control sequence，逐页渲染检查通过。另补做第85轮 I723、I724 遗留新增正文局部实编译2页，两个摘录 blob 6c2671d9152aed14009361974bf710de8d3f39fe、f259f423f8b8207c10833e977e450668bad7261f 与当前仓库原文完全相符；日志及渲染检查通过，更新两行台账。第85轮局部编译遗留结清，非 ElegantBook 整书验收。
+- 第88轮 CI 49227751960 的 audit、quick-audit、build 均失败且 steps 为 null。已确认仓库模板存在且 build.sh 设置 TEXINPUTS；本地 xelatex、latexmk 可用，但 git ls-remote 仍无法解析 github.com，未取得完整当前源码构建环境，未定位远端失败根因。未改模板或失败判定；整书构建、全面文献终审及逐页验收仍未完成。
