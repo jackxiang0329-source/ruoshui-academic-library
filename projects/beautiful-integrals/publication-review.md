@@ -427,3 +427,9 @@
 - 基线正文 blob 6154e4a8aaeb0e3e27bb9611bfb075561611fe90。I330 补质量平移相对谱 Zeta 函数全纯延拓、Gamma 乘积、截断尾界及预解迹；I333 补有质量扭转圆周谱行列式、迹积分谱和、非整数扭转极限及周期零模移除的归一化；I334 补相对离散行列式严格单调收敛及对数四阶修正，明确固定参数余项条件。定点核对 NIST DLMF 5.5.3、5.8.3、5.11(iii)。更新3行台账及2组术语索引，保留编号、章序和模板，不重复计同源母式；未做全面文献新颖性核验。
 - 实际本地运行 audit-publication-round58.py（mpmath 1.3.0，50位工作精度）：80项半谱 Gamma 乘积、截断尾界及迹断言，111项扭转谱闭式、迹、零模极限断言，189项离散递推、单调性及四阶系数断言，共380项通过。本地 Git blob 0ee724af7563c6990cc20541c6aa26bea57a484f。数值检查不替代解析证明；本轮未重跑旧脚本。
 - 第57轮 CI 49195213018 的 audit/build 均失败且 steps 返回空。本地实测 xelatex、latexmk 可用，kpsewhich 未找到 elegantbook.cls，git ls-remote 报 Could not resolve host: github.com。未取得完整本地源码，未完成整书编译或视觉验收；新增脚本接入既有 CI，不改变 runner、模板和依赖，出版终验未完成。
+
+## 第五十九轮实际复审记录
+
+- 基线正文 blob eccd930cdbfa5138b4f38f26e4a6d20168ee2004。I334 补所有正质量、长度及网格数的非渐近对数误差双侧界，由 Jensen 不等式和双曲函数单调性证明，并用夹逼得到锐二阶首项；I335 补二面体 Gaussian 积分最大实收敛域 k>-1/m、径向 Gamma 与角向 Beta 独立分布，以及 m>2 的单极点、m=2 的双极点发散常数，区分原积分与解析延拓，不外推一般根系。更新2行台账和2处索引，保留编号、章序及模板，不新增同源母积分计数。未新增外部文献核验。
+- 实际本地运行 audit-publication-round59.py（mpmath 1.3.0，50位工作精度）：224项全参数行列式双侧界检查、125项端点适配径向角向数值求积与矩检查、15项临界发散系数检查，共364项通过。另实际重跑第58轮380项通过，合计744项。两轮本地脚本 Git blob 分别为 9203f5123c7aeef5417632764964e82df22cd8b8、0ee724af7563c6990cc20541c6aa26bea57a484f。有限数值检查不替代解析证明；未重跑更早测试。
+- 第58轮提交 252144a18c7a9da8d74c2951afece262adf8b09e 已确认存在于主分支；CI 49201709789 的 audit/build 均失败且 steps 为空。本地实际检查 xelatex、latexmk 存在，kpsewhich 未找到 elegantbook.cls，git ls-remote 报 Could not resolve host: github.com。未取得完整本地源码，未完成整书编译或视觉验收。新增脚本接入既有 CI，不改变 runner、模板或依赖，出版终验未完成。
