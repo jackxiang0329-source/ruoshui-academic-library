@@ -612,3 +612,10 @@
 - 本地实际执行 audit-publication-round85.py，mpmath 1.3.0，70位工作精度，320/320断言通过，归一化比较容差1e-48，最大归一化比较差异2.015734654e-71。涵盖6组 RD 参数的12轮倍增尾项、3组退化参数及5个第三参数、6组 RG 含双零及原点，并比较直接求积。脚本本地 Git blob 6405b94c356fac7b6a66afd68e7081b6837b68a8。有限回归不是严格浮点区间认证，未重跑全部历史测试。接入完整 audit，quick-audit 不变。
 - 静态扫描：1000个唯一专题、479处显式专题超链接均有目标，显式 begin/end 环境配对。未执行本轮新增正文的实际 LaTeX 编译，不将静态扫描视为编译验收。
 - 第84轮 CI 49223999837 的 quick-audit、audit、build 全部失败且 steps 均为 null；本地 xelatex 可用、kpsewhich elegantbook.cls 无输出。未定位远程失败根因，未改模板、runner 或失败判定。整书编译、全面文献终审及逐页验收仍未完成。
+
+## 第八十六轮实际复审记录
+
+- 基线 15cc76cb87c56cfdd3c5d8ce8e444bfe6e645a61，正文 blob 1d64df67a095bf3ba03e40816aadcd6d7ccf599c。I725 增补沿变量方向逼近 F2 临界线的对数、幂次主项与亚临界三类显式余量；区分固定变量的指数极点极限。I726 增补 F3 两分离顶点的双临界对数系数及一致有界余项，允许独立趋近。核对 NIST DLMF 16.13、16.15 的定义和母式，新增边界证明为正文直接推导。审查 I307、I176、I119、I430 的母式关联，保留特例的独立边界及计算价值。更新5行台账、新增2条同源索引（共1257），未宣称全书实质去重完成。
+- 本地实际运行 audit-publication-round86.py，mpmath 1.3.0，65位工作精度，195/195断言通过，归一化比较容差1e-45，最大归一化比较差异7.498206309e-58。测试使用 a=c=1、正整数 b,d 的3组 F2 参数，以分段多项式卷积作独立径向求积，另用均匀权闭式及 F3 均匀单纯形双临界对角线闭式交叉验证。未数值覆盖一般非整数权或 F3 非对角线趋近，不是严格浮点区间认证。脚本 blob 9ef1fb15b0f7ba95358643ec1b00f7920baf8775；接入完整 audit，quick-audit 不变，未重跑全部历史脚本。
+- 静态扫描：1000个唯一专题、483处显式专题超链接均有目标，显式 begin/end 环境配对。核心新增摘录 blob b685bdaee2767f1cf376b6e8474a6e3e288e84c9、b8e7b86b9ca66ca249e6cbc6ff29c02a40a2dac3，用 ctexart+XeLaTeX 实编译2页，首次有1.14139pt行宽溢出，调整公式后日志无 Overfull、Missing character、Undefined control sequence，逐页渲染检查无明显裁切或缺字。非 ElegantBook 整书编译。
+- 第85轮 CI 49224647531 三个作业失败且 steps 均为 null；本地 xelatex 可用、kpsewhich elegantbook.cls 无输出，git ls-remote 无法解析 github.com。未定位远程失败根因；未改模板、runner 或失败判定。第85轮整书及新增正文编译仍未验收，整书编译、全面文献终审及逐页验收未完成。
