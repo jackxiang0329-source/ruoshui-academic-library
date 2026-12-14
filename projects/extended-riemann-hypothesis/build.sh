@@ -5,7 +5,7 @@ mkdir -p build-diagnostics
 for font in 'Liberation Serif' 'Liberation Sans' 'Noto Serif CJK SC' 'Noto Sans CJK SC' 'AR PL KaitiM GB'; do
   fc-match -f '%{family}\n' "$font" | grep -F "$font" >/dev/null || { echo "Missing font: $font" >&2; exit 1; }
 done
-for round in 39 40 41 42 43 44 45; do
+for round in 39 40 41 42 43 44 45 46; do
   python3 "audit_round_$round.py" | tee "build-diagnostics/audit-$round.log"
 done
 for pass in 1 2 3 4; do
@@ -19,4 +19,4 @@ pdfinfo main.pdf | tee build-diagnostics/pdfinfo.txt
 pdftoppm -f 1 -l 1 -r 100 -png main.pdf build-diagnostics/cover
 pages=$(pdfinfo main.pdf | awk '/^Pages:/{print $2}')
 pdftoppm -f "$pages" -l "$pages" -r 100 -png main.pdf build-diagnostics/last
-sha256sum main.tex audit_round_{39,40,41,42,43,44,45}.tex audit_round_{39,40,41,42,43,44,45}.py main.pdf | tee build-diagnostics/sha256.txt
+sha256sum main.tex audit_round_{39,40,41,42,43,44,45,46}.tex audit_round_{39,40,41,42,43,44,45,46}.py main.pdf | tee build-diagnostics/sha256.txt
