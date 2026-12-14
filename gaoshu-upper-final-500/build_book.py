@@ -48,11 +48,8 @@ def main():
     run([sys.executable, "verify_topics.py", "--check"])
     math_scripts = []
     if args.math:
-        math_scripts = ["verify_math.py", "verify_calculation.py", "verify_proof.py"]
-        revisions = sorted(
-            (p for p in ROOT.glob("verify_revision*") if re.fullmatch(r"verify_revision\d+\.(py|js)", p.name)),
-            key=lambda p: (int(re.search(r"\d+", p.name).group()), p.suffix))
-        math_scripts.extend(p.name for p in revisions)
+        from verify_all_math import collect_scripts
+        math_scripts = collect_scripts()
         if any(s.endswith(".js") for s in math_scripts) and not shutil.which("node"):
             raise SystemExit("数学历史抽检需要 Node.js；不得跳过 JavaScript 检查。")
         for script in math_scripts:
@@ -80,7 +77,7 @@ def main():
     elif (ROOT / "elegantbook.cls").is_file():
         inputs.append("elegantbook.cls")
     if args.math:
-        inputs += math_scripts
+        inputs += ["verify_all_math.py"] + math_scripts
     passed = not any(issues.values())
     result = {
         "mode": mode,
