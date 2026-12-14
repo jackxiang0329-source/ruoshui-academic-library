@@ -655,3 +655,11 @@
 - 本地实际执行 audit-publication-round91.py：mpmath 1.3.0，50位工作精度，65/65断言通过，容差1e-32，最大归一化比较差异5.34552942e-51。三组一维尺度和平移、四个实或复参数的去极点积分、截断界及五组趋零平移积分，使用有限格点与不完全 Gamma 函数/直接求积作交叉验证。未直接覆盖一般维数、极点处取值或任意阶导数；有限回归不是严格浮点区间认证。脚本 blob c3797290b2ed304e451f063012022d7d1b555a6b。完整 audit 新增第91轮，quick-audit 不变，未重跑历史脚本。
 - 源码静态扫描：1000个唯一专题、494处显式专题超链接均有目标，显式 begin/end 环境配对。新增摘录 blob 1ea6f1cf4c7f2a3b045f71ffe0b03751e136b9e0、9625f99adfbd90f207ef15e82ed1b235b5d4a7d7 与本地实际编译文本一致；ctexart+XeLaTeX 实际两遍编译2页 A4，日志未见 Overfull、Missing character、Undefined control sequence，逐页渲染检查未见明显裁切或缺字。非 ElegantBook 整书验收。
 - 本轮未重新定位远程 CI 失败根因，未改模板、runner 或失败判定。整书编译、全书实质去重、全面文献终审和逐页验收仍未完成。
+
+
+## 第九十二轮实际复审记录
+
+- 基线 73b95d34c866ab6fb30078635b6ec9237eb0c981，正文 blob 49eb1c57a9541f05998109dffb13b86f4563294c。I737 补实参数归一化收敛域的充要证明（单坐标及双坐标趋零局部下界）；I738 补行列式实指数幂矩的精确存在域及 Schur 移参，明确带 Schur 因子时条件仅为充分；I739 补实阶径向矩、负阶发散及 N=1 Beta/Gamma 分离；I740 补边际方差及严格相关系数。更新4行台账、既有同源关系及4项索引说明，保留1259条关系、全部编号、模板与章序；未新增外部文献核验。
+- 本地实际执行 audit-publication-round92.py：Python Fraction 精确有理数运算，810/810断言通过（归一化27、Schur 369、移参243、迹矩与协方差及固定迹162、Beta 特例9）。27组 N,a,b=1,2,3，通过三重行列式直接展开与乘积公式交叉验证；仅有限正整数参数和非负整数移参，未直接测试一般实指数、发散边界或连续联合密度。脚本 blob 87a03fdc2692d9d5e6c650415a9bf15814bd6979。接入完整 audit，quick-audit 不变，未重跑全部历史脚本。
+- 静态扫描：1000个唯一专题、494处显式专题超链接均有目标，显式 begin/end 环境配对。四个新增摘录 blob bf84828ddfe6f320e9aca6bc29b8fe3369090c10、37d49cd5710cddf0a93a0c65e4c2c39982cd61e7、4c37fc3b6e68bff311cf4e2f1e03ec33802f2c8f、336326a94ea2732794a66a84e2bd132a4576eedc 与本地编译文本一致；ctexart+XeLaTeX 局部实际两遍编译2页 A4，调整小标题独立起段后日志未见 Overfull、Missing character、Undefined control sequence；非 ElegantBook 整书验收。
+- 本轮未定位远端 CI 失败根因，未改模板、runner 或失败判定；整书编译、全书实质去重、全面文献终审及逐页验收仍待完成。
