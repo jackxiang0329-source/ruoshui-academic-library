@@ -6,15 +6,27 @@
 
 ## 内容导航
 
-- [数学译著](mathematics/translations/README.md) · [目录](mathematics/translations/)
-- [数学讲义与笔记](mathematics/lecture-notes/README.md) · [目录](mathematics/lecture-notes/)
-- [数学分析](mathematics/analysis/README.md) · [目录](mathematics/analysis/)
-- [线性代数与高等代数](mathematics/linear-algebra/README.md) · [目录](mathematics/linear-algebra/)
-- [解析几何](mathematics/analytic-geometry/README.md) · [目录](mathematics/analytic-geometry/)
-- [复变函数](mathematics/complex-analysis/README.md) · [目录](mathematics/complex-analysis/)
-- [概率统计](mathematics/probability-statistics/README.md) · [目录](mathematics/probability-statistics/)
+### 数学基础与专业学习
+
+- [数学分析](mathematics/analysis/README.md)
+- [线性代数与高等代数](mathematics/linear-algebra/README.md)
+- [解析几何](mathematics/analytic-geometry/README.md)
+- [复变函数](mathematics/complex-analysis/README.md)
+- [概率统计](mathematics/probability-statistics/README.md)
+
+### 讲义与译著
+
+- [数学讲义与笔记](mathematics/lecture-notes/README.md)
+- [数学译著](mathematics/translations/README.md)
+
+### 物理与工程
+
 - [统一物理资源库 · 物理译著](https://github.com/jackxiang0329-source/ruoshui-physics-bank/tree/main/translations)（本库旧副本暂保留待验收）
-- [电工电子](engineering/electrical-electronics/README.md) · [目录](engineering/electrical-electronics/)
+- [电工电子](engineering/electrical-electronics/README.md)
+
+## 维护与审计
+
+[容量报告](maintenance/capacity-report.md) · [迁移审计](docs/migration-audit/) · [研发指令](AGENTS.md)
 
 ## 统一研发与容量规范
 
