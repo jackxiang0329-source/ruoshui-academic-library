@@ -59,7 +59,7 @@ jobs:
             mathematics/lecture-notes/projects/tongji-calculus-8-review/BUILD.log
             ${{ runner.temp }}/tongji-math-regression.log
           if-no-files-found: error
-      - name: Publish V12 after successful checks without overwriting concurrent source changes
+      - name: Publish verified pending version after successful checks
         if: github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
@@ -98,14 +98,20 @@ jobs:
               return text.replace(old, new, 1)
 
           progress = json.loads(read('progress.json'))
-          if progress.get('version') != '12.0' or progress['build'].get('status') != 'pending_whole_book':
-              print('No V12 pending release; build artifact only.')
+          if progress['build'].get('status') != 'pending_whole_book':
+              print('No pending release; build artifact only.')
               raise SystemExit(0)
           info = subprocess.check_output(['pdfinfo', 'gaoshu_notes.pdf'], text=True)
           pages = int(re.search(r'^Pages:\s+(\d+)$', info, re.MULTILINE).group(1))
           assert pages > 0
           run_url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
-          progress['published_version'] = '12.0'
+          version = progress['version']
+          old_version = progress['published_version']
+          old_pages = progress['pages']
+          expanded = len(progress['expanded_section_ids'])
+          previous_count = progress['review']['prior_symbolic_checks_passed']
+          new_count = progress['review']['symbolic_checks_passed']
+          progress['published_version'] = version
           progress['pages'] = pages
           progress['build'].update({
               'status': 'passed',
@@ -122,23 +128,23 @@ jobs:
           write('progress.json', json.dumps(progress, ensure_ascii=False, indent=2) + '\n')
           readme = read('README.md')
           for old, new in [
-              ('V12.0 源码（正式 PDF V10.0）', 'V12.0'),
-              ('编译成品 PDF（V10.0，169页）', f'编译成品 PDF（V12.0，{pages}页）'),
-              ('正式 PDF 仍为 V10.0 的169页，目标约300页。', f'当前正式 PDF V12.0 共{pages}页，目标约300页。'),
-              ('## V12.0 待整书编译', '## V12.0 整书编译'),
-              ('旧130项已在 V11 构建中重跑通过，本轮未重新执行。', '既有130项及新增22项在本次 GitHub Actions 全部重新运行并通过。'),
-              ('全书构建与正式 PDF 发布尚待验收，校样不计入整书页数。', f'整书 XeLaTeX 编译通过：{pages}页。[构建记录]({run_url})；未逐页视觉终审，不将校样页数计入整书。'),
+              (f'V{version} 源码（正式 PDF V{old_version}）', f'V{version}'),
+              (f'编译成品 PDF（V{old_version}，{old_pages}页）', f'编译成品 PDF（V{version}，{pages}页）'),
+              (f'正式 PDF 仍为 V{old_version} 的{old_pages}页，目标约300页。', f'当前正式 PDF V{version} 共{pages}页，目标约300页。'),
+              (f'## V{version} 待整书编译', f'## V{version} 整书编译'),
+              (f'既有{previous_count}项本轮未重新执行。全书构建与正式 PDF 发布尚待验收，校样不计入整书页数。', f'既有{previous_count}项及新增{new_count}项在本次整书构建中全部重新执行通过。整书实际编译：{pages}页。[构建记录]({run_url})。未逐页视觉终审，校样不计入整书页数。'),
           ]:
               readme = replace_once(readme, old, new)
-          readme = readme.replace('本轮整体命令超时，分轮执行相同流程成功。', 'V10.0 阶段整体命令超时，分轮执行相同流程成功。').replace('当前成品来自本地实际成功编译；GitHub Actions 尚未运行。', 'V10.0 历史成品来自本地实际成功编译；其 GitHub Actions 未运行。')
           write('README.md', readme)
           quality = read('QUALITY.md')
-          quality = replace_once(quality, '## V12.0（源码；整书未复编）', '## V12.0')
-          quality = replace_once(quality, '本轮保留上一正式 PDF V10.0（169页）及其 BUILD.log，V12.0 全书页数未知。', f'本轮整书 XeLaTeX/Biber/xdvipdfmx 实际编译通过，{pages}页；目录、书签稳定，全文解析通过。构建：{run_url}。PDF SHA-256：{progress["build"]["pdf_sha256"]}。尚未逐页视觉终审或独立数学终审。')
-          quality = replace_once(quality, '旧130项已在 V11.0 整书 CI 重跑通过，本轮未重新执行。', '既有130项及新增22项在本轮整书 CI 全部重跑通过。')
+          quality = replace_once(quality, f'## V{version}（源码；整书未复编）', f'## V{version}')
+          quality = replace_once(quality, f'既有{previous_count}项本轮未重新执行。', f'既有{previous_count}项及新增{new_count}项已在本次整书 CI 全部重跑通过。')
+          quality = replace_once(quality, f'本轮保留上一正式 PDF V{old_version}（{old_pages}页）及其 BUILD.log，V{version} 全书页数未知。', f'整书 XeLaTeX/Biber/xdvipdfmx 实际编译通过，{pages}页；目录、书签稳定，全文解析通过。构建：{run_url}。PDF SHA-256：{progress["build"]["pdf_sha256"]}。尚未逐页视觉终审或独立数学终审。')
           write('QUALITY.md', quality)
           nav = Path('../../README.md')
-          nav.write_text(replace_once(nav.read_text(encoding='utf-8'), 'V12.0 源码（74节专项深化；22项新增符号计算及独立 XeLaTeX 校样通过；正式 PDF V10.0，169页；整书复编待验收）', f'V12.0（{pages}页；74节专项深化；152项符号计算及整书 XeLaTeX 编译通过；持续数学审校中）'), encoding='utf-8')
+          nav_old = f'V{version} 源码（{expanded}节专项深化全覆盖；{new_count}项新增符号计算及独立 XeLaTeX 校样通过；正式 PDF V{old_version}，{old_pages}页；整书复编待验收）'
+          nav_new = f'V{version}（{pages}页；{expanded}节专项深化全覆盖；{previous_count + new_count}项符号计算及整书 XeLaTeX 编译通过；持续数学审校中）'
+          nav.write_text(replace_once(nav.read_text(encoding='utf-8'), nav_old, nav_new), encoding='utf-8')
           index = json.loads(read('source-index.json'))
           paths = sorted({item['path'] for item in index['files']})
           assert 'SHA256SUMS' in paths and 'source-index.json' not in paths
@@ -150,6 +156,6 @@ jobs:
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git add -- gaoshu_notes.pdf BUILD.log README.md QUALITY.md progress.json SHA256SUMS source-index.json ../../README.md
-            git commit -m "build(tongji-calculus): publish verified V12 whole-book PDF"
+            git commit -m "build(tongji-calculus): publish verified whole-book PDF"
             git push origin HEAD:refs/heads/main
           fi
