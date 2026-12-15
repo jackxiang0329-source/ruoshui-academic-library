@@ -1,0 +1,35 @@
+name: ERH whole-book XeLaTeX
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mathematics/lecture-notes/projects/extended-riemann-hypothesis/**'
+      - '.github/workflows/extended-riemann-hypothesis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: mathematics/lecture-notes
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XeLaTeX and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-pictures fonts-noto-cjk fonts-liberation fonts-arphic-gkai00mp poppler-utils
+          fc-cache -f
+      - name: Run mathematical regression and build
+        run: bash projects/extended-riemann-hypothesis/build.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extended-riemann-hypothesis-build
+          path: |
+            mathematics/lecture-notes/projects/extended-riemann-hypothesis/main.pdf
+            mathematics/lecture-notes/projects/extended-riemann-hypothesis/main.log
+            mathematics/lecture-notes/projects/extended-riemann-hypothesis/build-diagnostics/
+          if-no-files-found: warn
