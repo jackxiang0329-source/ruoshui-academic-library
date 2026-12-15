@@ -1,0 +1,2184 @@
+\chapter{随机向量}
+
+\section*{§ 4.1 学习指导}
+
+\subsection*{联合分布与独立性}
+
+随机向量 $(X,Y)$ 是从概率空间到 $\mathbb R^2$ 的 Borel 可测映射。其联合分布函数为 $F(x,y)=P(X\le x,Y\le y)$，边缘分布函数为 $F_X(x)=\lim_{y\to\infty}F(x,y)$、$F_Y(y)=\lim_{x\to\infty}F(x,y)$。矩形增量
+\[
+P(a<X\le b,c<Y\le d)=F(b,d)-F(a,d)-F(b,c)+F(a,c)
+\]
+非负；联合分布函数并非只需分别单调，还须满足矩形增量非负等条件。离散联合概率按行列求和获得边缘分布；绝对连续联合分布按另一坐标积分获得边缘密度。边缘分布本身一般不能确定联合分布。
+
+定义4.3.1（D1）：若任意 Borel 集 $A,B$ 满足
+\[
+P(X\in A,Y\in B)=P(X\in A)P(Y\in B),
+\]
+则 $X,Y$ 独立。定义4.3.2（D2）：对所有实数 $x,y$，$F(x,y)=F_X(x)F_Y(y)$。下面严格证明两定义等价。D1推出D2只需选取半直线。反之假定D2（原稿此处误设D1，造成论证循环），联合测度 $\mu$ 与边缘乘积测度 $\nu=\mu_X\otimes\mu_Y$ 在所有下方矩形 $(-\infty,x]\times(-\infty,y]$ 上相等。这些矩形连同全集构成生成 $\mathcal B(\mathbb R^2)$ 的 $\pi$ 系统；两概率测度的相等集族是 $\lambda$ 系统。由 $\pi$-$\lambda$ 定理，两测度在整个 Borel 代数上相等，特别在 $A\times B$ 上相等，即D1。也可用矩形增量和单调类定理证明，但应包括无界区间以构成正确的代数。
+
+例如独立抛公平硬币两次，两个指示变量同分布且独立，但作为样本空间上的函数并不相同。独立性是联合分布的性质，不能从同分布、零协方差或边缘支持直接推出。独立随机向量的 Borel 可测函数仍独立。
+
+\subsection*{条件分布与变量变换}
+
+离散情形在 $P(Y=y)>0$ 时用概率之比；若有联合密度 $f$，在 $f_Y(y)>0$ 处可选取条件密度 $f_{X\mid Y}(x\mid y)=f(x,y)/f_Y(y)$。连续变量的单点事件通常概率为零，不能将这一公式当成普通事件条件概率之比；它给出正则条件分布的一个版本，在边缘零测集上可任意修改。
+
+若二维可微变换在支持内分片可逆，且逆映射的雅可比行列式适用，则新密度为各有效逆支的 $f(x,y)|\det D(x,y)/D(u,v)|$ 之和。务必先确定像域和逆支数，必要时另处理退化或奇异质量。若 $U=X+Y$，可取辅助变量 $X$ 得 $f_U(u)=\int f(x,u-x)dx$；仅当 $X,Y$ 独立时方可改写为边缘密度卷积。
+
+\section*{§4.2 习题解答}
+
+\subsection*{习题4.1}
+
+\noindent\textbf{1.} 用联合分布函数 $F$ 表示四种事件概率。
+
+解：按矩形增量、补事件及左极限，
+\[
+\begin{aligned}
+P(a<X\le b,Y\le y)&=F(b,y)-F(a,y),\\
+P(X>a,Y>b)&=1-F_X(a)-F_Y(b)+F(a,b),\\
+P(X=a,Y\le y)&=F(a,y)-F(a-,y),\\
+P(X=a,Y<y)&=F(a,y-)-F(a-,y-).
+\end{aligned}
+\]
+双左极限表示 $P(X<a,Y<y)$，由单调连续性可交换取极限次序。
+
+\noindent\textbf{2.} 若 $F_X,F_Y$ 分别在 $x_0,y_0$ 连续，证明 $F$ 在 $(x_0,y_0)$ 联合连续。
+
+解：对任意 $(x,y)$，两个下方矩形事件的对称差包含于两个坐标各自半直线事件的对称差之并，故
+\[
+|F(x,y)-F(x_0,y_0)|
+\le |F_X(x)-F_X(x_0)|+|F_Y(y)-F_Y(y_0)|.
+\]
+右端在 $(x,y)\to(x_0,y_0)$ 时趋零。无需独立性假设。
+
+\subsection*{习题4.2}
+
+\noindent\textbf{1.} 独立抛公平硬币三次，$X$ 为前两次正面数，$Y$ 为三次正面总数，求联合及边缘分布列。
+
+解：$X\sim B(2,1/2)$，$Y=X+Z$，其中第三次指示变量 $Z$ 独立且服从 $B(1,1/2)$。因此 $P(X=i,Y=j)=\binom2i/8$（$j=i,i+1$），其余为零。
+\begin{center}
+\begin{tabular}{c|cccc|c}
+$X\backslash Y$&0&1&2&3&边缘\\\hline
+0&$1/8$&$1/8$&0&0&$1/4$\\
+1&0&$1/4$&$1/4$&0&$1/2$\\
+2&0&0&$1/8$&$1/8$&$1/4$\\\hline
+边缘&$1/8$&$3/8$&$3/8$&$1/8$&1
+\end{tabular}
+\end{center}
+$Y\sim B(3,1/2)$；$X,Y$ 不独立，例如 $P(X=2,Y=0)=0$ 而边缘概率乘积为正。
+
+\noindent\textbf{2.} 求任意事件 $A,B$ 的指示变量的联合及边缘分布。
+
+解：设 $a=P(A),b=P(B),c=P(AB)$，按四个原子列出下表：
+\begin{center}
+\begin{tabular}{c|cc|c}
+$\mathbf1_A\backslash\mathbf1_B$&0&1&边缘\\\hline
+0&$1-a-b+c$&$b-c$&$1-a$\\
+1&$a-c$&$c$&$a$\\\hline
+边缘&$1-b$&$b$&1
+\end{tabular}
+\end{center}
+非负性等价于 $\max(0,a+b-1)\le c\le\min(a,b)$。两指示变量独立当且仅当 $c=ab$。
+
+\noindent\textbf{3.} 独立掷公平骰子5次，$X_i$ 为点数 $i$ 出现次数。求指定计数概率及 $X_1,X_2$ 的联合、边缘分布。
+
+解：多项分布计数给出
+\[
+\begin{aligned}
+P(X_1=1,X_2=3,X_3=1)&=20/6^5,\\
+P(X_4=2,X_6=1)&=\frac{5!}{2!1!2!}(1/6)^3(4/6)^2.
+\end{aligned}
+\]
+对 $i,j\ge0,i+j\le5$，
+\[
+P(X_1=i,X_2=j)=\frac{5!}{i!j!(5-i-j)!}
+(1/6)^{i+j}(2/3)^{5-i-j},
+\]
+其余为零。各边缘均为 $B(5,1/6)$，概率为 $\binom5i(1/6)^i(5/6)^{5-i}$。同分布但不独立，因为两计数之和不超过5。
+
+\noindent\textbf{4.} 联合密度为 $cy(1-x)$（$0<y<x<1$），其余为零。求 $c$、边缘密度及 $P(X+Y<1)$。
+
+解：$1=c\int_0^1(1-x)x^2/2\,dx=c/24$，故 $c=24$。积分次序须与上下限一致。
+\textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/4d21c40f-8895-430f-97ea-b2f7ac656423/1017128319a33039edd8dc8199d87ba9cc9d6e39bc46d669ffbb9b1026735138.jpg}{MinerU 原始图像链接}]}
+
+在 $0<x<1$ 上 $f_X(x)=12x^2(1-x)$；在 $0<y<1$ 上 $f_Y(y)=12y(1-y)^2$，其余均为零。两密度积分均为1。直线 $y=1-x$ 与 $y=x$ 交于 $x=1/2$，故
+\[
+\begin{aligned}
+P(X+Y<1)&=12\int_0^{1/2}(1-x)x^2dx\\
+&\quad+12\int_{1/2}^1(1-x)^3dx\\
+&=\frac5{16}+\frac3{16}=\frac12.
+\end{aligned}
+\]
+
+\noindent\textbf{5.} 联合密度为 $2(1-x^2-y^2)/\pi$（$x^2+y^2\le1$），求边缘密度及落入半径 $r\in(0,1)$ 圆盘概率。
+
+解：极坐标积分为 $4\int_0^1 s(1-s^2)ds=1$。令 $a=\sqrt{1-x^2}$，当 $|x|<1$ 时
+\[
+f_X(x)=\frac2\pi\int_{-a}^a(a^2-y^2)dy
+=\frac8{3\pi}(1-x^2)^{3/2}.
+\]
+由对称性 $f_Y$ 同式，支持外为零。半径概率为 $4\int_0^r s(1-s^2)ds=2r^2-r^4$。
+
+\noindent\textbf{6.} 写出两组二维正态参数对应的联合及边缘密度、矩阵表示。
+
+解：令 $z=(x,y)^\mathsf T$，$\mu=(\mu_1,\mu_2)^\mathsf T$，
+\[
+\Sigma=\begin{pmatrix}\sigma_1^2&\rho\sigma_1\sigma_2\\
+\rho\sigma_1\sigma_2&\sigma_2^2\end{pmatrix},\quad
+f(z)=\frac{\exp[-(z-\mu)^\mathsf T\Sigma^{-1}(z-\mu)/2]}
+{2\pi\sqrt{\det\Sigma}}.
+\]
+（1）$\mu=(1,0)^\mathsf T,\Sigma=\left(\begin{smallmatrix}1&1/2\\1/2&1\end{smallmatrix}\right)$，$\det\Sigma=3/4$，逆矩阵为 $\frac43\left(\begin{smallmatrix}1&-1/2\\-1/2&1\end{smallmatrix}\right)$，故
+\[
+f(x,y)=\frac1{\pi\sqrt3}\exp[-\tfrac23((x-1)^2-(x-1)y+y^2)].
+\]
+边缘为 $N(1,1),N(0,1)$。（2）$\mu=(1,1)^\mathsf T,\Sigma=\frac14\left(\begin{smallmatrix}1&-1/2\\-1/2&1\end{smallmatrix}\right)$，$\det\Sigma=3/64$，逆矩阵为 $\frac{16}3\left(\begin{smallmatrix}1&1/2\\1/2&1\end{smallmatrix}\right)$，故
+\[
+f(x,y)=\frac4{\pi\sqrt3}\exp[-\tfrac83((x-1)^2+(x-1)(y-1)+(y-1)^2)].
+\]
+两个边缘均为 $N(1,1/4)$，即密度 $\sqrt{2/\pi}\exp[-2(t-1)^2]$。第一组边缘密度分别为标准正态密度的平移和原式。
+
+\noindent\textbf{7.} 证明 $k\exp[-(ax^2+2bxy+cy^2)]$ 为全平面密度的充要条件。
+
+解：非负归一要求 $k>0$。实对称矩阵 $A=\left(\begin{smallmatrix}a&b\\b&c\end{smallmatrix}\right)$ 可正交对角化，积分化为两个一维 Gaussian 积分的乘积；若任一特征值非正，则沿相应坐标积分发散，故 $A$ 必正定。由 Sylvester 判据等价于 $a>0,ac-b^2>0$（自动 $c>0$）。此时积分为 $\pi/\sqrt{\det A}$，所以
+\[
+k=\sqrt{ac-b^2}/\pi.
+\]
+反向代入即非负且归一。
+
+\subsection*{习题4.3}
+
+\noindent\textbf{1.} 证明联合分布函数或密度分离变量时的独立性。
+
+解：若 $F(x,y)=U(x)V(y)$，$U\ge0$ 且 $U(\infty)$ 有限，则因 $F(\infty,\infty)=1$，两因子极限有限且正，并满足 $U(\infty)V(\infty)=1$（可先固定某个使联合概率正的坐标，保证极限存在）。边缘为 $U(x)V(\infty)$、$U(\infty)V(y)$，相乘即 $F$。若 $f(x,y)=u(x)v(y)$ 几乎处处成立，$u\ge0$ 且可积，由非负与归一化可取 $v\ge0$ 几乎处处，令 $I=\int u,J=\int v$，有 $IJ=1$，边缘为 $Ju,Iv$，乘积即 $f$。分解必须在全平面（包括支持外零值）成立。
+
+\noindent\textbf{2.} 单位圆盘均匀分布的两个坐标是否独立？
+
+解：$f(x,y)=1/\pi$ 于单位圆盘内，其余为零。边缘密度均为 $2\sqrt{1-t^2}/\pi$（$|t|<1$）。取 $A=(0.8,0.9)$，两个边缘在 $A$ 上概率皆正，而 $A\times A$ 完全在圆盘外，联合概率零，故不独立。
+
+\noindent\textbf{3.} 边长 $a>0$ 的均匀正方形以两条对角线为坐标轴，两坐标是否独立？
+
+解：支持为 $|x|+|y|\le L$，$L=a/\sqrt2$，联合密度 $1/a^2$。边缘为 $2(L-|t|)/a^2$（$|t|<L$）。取两个坐标均大于 $3L/4$ 的事件，边缘概率正而联合概率零，故不独立。与沿边取轴时的独立性不同；坐标旋转不一定保持分量独立。
+\textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/4d21c40f-8895-430f-97ea-b2f7ac656423/82de72dd79cf3c70f673417a27bf0dbf77cc2048857e07418d2edecb0067efe0.jpg}{MinerU 原始图像链接}]}
+
+\noindent\textbf{4.} 若随机向量 $\boldsymbol X,\boldsymbol Y$ 独立，证明任意跨组分量 $X_i,Y_j$ 独立。
+
+解：坐标投影为 Borel 可测函数，$\{X_i\in A\}$、$\{Y_j\in B\}$ 分别属于两向量生成的 $\sigma$ 代数，故交概率等于乘积。此不要求同组内分量独立。
+
+\noindent\textbf{5.} $X_1,\ldots,X_n$ 相互独立，证明两不交分组向量独立，并证明分别作用 Borel 函数后仍独立。
+
+解：联合测度为各边缘测度乘积，将前 $k$ 项与其余项重新分组，利用乘积测度的唯一性得两个子向量的联合测度为其边缘乘积。对 Borel 函数 $g,h$，事件 $\{g(\boldsymbol X)\in A\},\{h(\boldsymbol Y)\in B\}$ 是分别属于两组的可测原像，因此独立。仅有两两独立不足以推出分组独立。
+
+\noindent\textbf{6.} 两组变量各自相互独立，且两个组向量独立，证明全部变量相互独立。
+
+解：任取各坐标 Borel 集，先利用组间独立将联合矩形概率分为两组概率乘积，再利用组内独立分解为各坐标概率之积。对未选变量取全集，故任意子族亦满足定义。
+
+\noindent\textbf{7.} 证明常值随机变量与任意随机变量独立。
+
+解：若 $X\equiv C$，则 $\{X\in A\}$ 是全集或空集。无论哪种，$P(X\in A,Y\in B)=P(X\in A)P(Y\in B)$。几乎处处常值也同样成立。
+
+\subsection*{习题4.4}
+
+\noindent\textbf{1.} $X,Y$ 独立且均服从 $B(n,p)$，求给定 $X+Y=m$ 时 $X$ 的分布。
+
+解：当 $0<p<1$ 且 $0\le m\le2n$，$X+Y\sim B(2n,p)$。因此
+\[
+P(X=k\mid X+Y=m)=\frac{\binom nk\binom n{m-k}}{\binom{2n}m},
+\quad \max(0,m-n)\le k\le\min(n,m).
+\]
+原题限制 $m\le n$ 时支持为 $0,\ldots,m$。条件分布为超几何分布，参数 $p$ 消去；Vandermonde 恒等式保证归一。端点 $p=0,1$ 仅对实际有正概率的和条件化。
+
+\noindent\textbf{2.} $X,Y$ 独立且分别服从 $\operatorname{Pois}(\lambda_1),\operatorname{Pois}(\lambda_2)$，求给定和为 $n$ 时 $X$ 的分布。
+
+解：$\lambda_1+\lambda_2>0$ 时，和服从参数 $\lambda_1+\lambda_2$ 的泊松分布。将联合概率除以和的概率，得
+\[
+P(X=k\mid X+Y=n)=\binom nk
+\left(\frac{\lambda_1}{\lambda_1+\lambda_2}\right)^k
+\left(\frac{\lambda_2}{\lambda_1+\lambda_2}\right)^{n-k}.
+\]
+即条件二项分布，$k=0,\ldots,n$。若两参数均零，仅和为0有正概率。
+
+\noindent\textbf{3.} 单位圆盘均匀分布，求两方向条件密度。
+
+解：由习题4.3第2题的边缘密度，对 $|y|<1$，
+\[
+f_{X\mid Y}(x\mid y)=
+\frac{\mathbf1_{\{|x|<\sqrt{1-y^2}\}}}{2\sqrt{1-y^2}}.
+\]
+即给定 $y$ 后在对应水平弦上均匀。交换 $x,y$ 即得另一条件密度。端点边缘密度为零，不由比值确定条件版本。
+
+\noindent\textbf{4.} 联合密度 $f(x,y)=y^{-1}e^{-y-x/y}$（$x,y>0$）。求给定 $y>0$ 的条件密度及 $P(X>1\mid Y=y)$。
+
+解：$\int_0^\infty y^{-1}e^{-x/y}dx=1$，故 $f_Y(y)=e^{-y}$，总积分1。条件密度 $y^{-1}e^{-x/y}$（$x>0$）为率 $1/y$ 的指数分布，故尾概率 $e^{-1/y}$。
+
+\noindent\textbf{5.} 联合密度 $cx^2y$ 于 $x^2<y<1$，求常数、条件密度及独立性。
+
+解：按 $0<y<1,-\sqrt y<x<\sqrt y$ 积分，
+\[
+1=c\int_0^1 y(2y^{3/2}/3)dy=4c/21,\quad c=21/4.
+\]
+\textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/4d21c40f-8895-430f-97ea-b2f7ac656423/1bdeaf2049e9b920c47c282b51ac5f487de6498a64263989c739a5b6fb8cf238.jpg}{MinerU 原始图像链接}]}
+
+边缘密度为 $f_Y(y)=2cy^{5/2}/3$（$0<y<1$）、$f_X(x)=cx^2(1-x^4)/2$（$|x|<1$）。因此
+\[
+f_{X\mid Y}(x\mid y)=\frac{3x^2}{2y^{3/2}}
+\quad (|x|<\sqrt y,\ 0<y<1),
+\]
+\[
+f_{Y\mid X}(y\mid x)=\frac{2y}{1-x^4}
+\quad (x^2<y<1,\ 0<|x|<1).
+\]
+支持外为零，$x=0$ 处的条件版本可任取。条件支持依赖给定值，且边缘支持乘积包含联合零密度的正面积区域，故不独立。
+
+\noindent\textbf{6.} $X$ 在 $[0,1]$ 均匀，给定 $X=x$ 时 $Y$ 在 $[x,1]$ 均匀，求 $Y$ 的密度。
+
+解：联合密度 $1/(1-x)$ 于 $0<x<y<1$，$x=1$ 是零概率点。对 $0<y<1$，
+\[
+f_Y(y)=\int_0^y\frac{dx}{1-x}=-\ln(1-y).
+\]
+其余为零，积分 $\int_0^1-\ln(1-y)dy=1$。分布函数为 $y+(1-y)\ln(1-y)$（$0<y<1$）。
+
+\noindent\textbf{7.} $X$ 密度 $p$，$U$ 独立均匀于 $[0,1]$，目标密度 $q$。令 $r(x)=a q(x)/p(x)$（$p(x)>0$），其余为0，$M=\{U\le r(X)\}$。证明接受后的分布为 $q$。
+
+解：原题仅要求在 $p>0$ 处 $p/q\ge a$，遗漏了目标分布的支持必须受提议分布支配。正确条件为 $p(x)\ge a q(x)$ 几乎处处，$a>0$，故 $0<a\le1$。如此 $0\le r\le1$，由条件概率及独立性，
+\[
+P(X\le z,M)=\int_{-\infty}^z r(x)p(x)dx
+=a\int_{-\infty}^z q(x)dx.
+\]
+取 $z\to\infty$ 得 $P(M)=a$，相除即所求。若 $q$ 在 $p=0$ 处有正质量，接受后密度仅为 $q$ 在 $\{p>0\}$ 上截断再归一化，而非原目标。例：$p=\mathbf1_{(0,1)}$、$q=\tfrac12\mathbf1_{(0,2)}$ 满足原局部比例条件，但无法生成 $(1,2)$ 上样本。此题保留缺条件的说明。
+
+
+\subsection*{习题4.5}
+
+\noindent\textbf{1.} 用相同球占位数证明负二项分布的再生性（定理4.5.7）。
+
+解：采用失败次数约定，$L_r$ 的分布为
+$P(L_r=k)=\binom{k+r-1}{r-1}p^rq^k$，$k\ge0$，其中 $q=1-p$，$0<p\le1$，$r$ 为正整数。若 $L_r,L_s$ 独立且成功率相同，则
+\[
+\begin{aligned}
+P(L_r+L_s=k)
+&=p^{r+s}q^k\sum_{j=0}^k\binom{j+r-1}{r-1}
+\binom{k-j+s-1}{s-1}\\
+&=p^{r+s}q^k\binom{k+r+s-1}{r+s-1}.
+\end{aligned}
+\]
+最后恒等式来自把 $k$ 个相同球放入 $r+s$ 个房间，按前 $r$ 个房间的球数 $j$ 分类。故形状参数相加。若采用总等待次数约定，则加上确定的位移 $r+s$，仍成立。原稿交叉引用习题1.2第15题，实际对应占位恒等式见第16题。
+
+\noindent\textbf{2.} 独立变量 $X$ 取1、2、3的概率为 $1/2,3/8,1/8$，$Y$ 取0、1的概率为 $1/3,2/3$，求和 $S=X+Y$ 与积 $T=XY$ 的分布。
+
+解：独立性给出每对取值的概率为边缘概率乘积。按映射后相同取值合并：
+\begin{center}
+\begin{tabular}{c|cc|c}
+$X\backslash Y$&0&1&边缘\\\hline
+1&$1/6$&$1/3$&$1/2$\\
+2&$1/8$&$1/4$&$3/8$\\
+3&$1/24$&$1/12$&$1/8$\\\hline
+边缘&$1/3$&$2/3$&1
+\end{tabular}
+
+\medskip
+\begin{tabular}{c|cccc}
+$s$&1&2&3&4\\\hline
+$P(S=s)$&$1/6$&$11/24$&$7/24$&$1/12$
+\end{tabular}
+
+\medskip
+\begin{tabular}{c|cccc}
+$t$&0&1&2&3\\\hline
+$P(T=t)$&$1/3$&$1/3$&$1/4$&$1/12$
+\end{tabular}
+\end{center}
+两分布各自归一；积为0对应整个 $Y=0$ 列，不可漏加。
+
+\noindent\textbf{3.} 两个独立 $U(0,1)$ 变量的和的密度。
+
+解：卷积的有效区间是 $\max(0,s-1)<x<\min(1,s)$。因此
+\[
+f_S(s)=\begin{cases}s,&0<s<1,\\2-s,&1\le s<2,\\0,&\text{其他}.\end{cases}
+\]
+两段各积分 $1/2$，所得为三角分布。
+\textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/4d21c40f-8895-430f-97ea-b2f7ac656423/bf7a3de8a5e5f46f853fc1c5f320b3a392ae9bb2c1f2d10ed806bc077411b18b.jpg}{MinerU 原始图像链接}]}
+
+\noindent\textbf{4.} 联合密度 $f(x,y)=xe^{-x(1+y)}$（$x,y>0$），求 $Z=XY$ 的密度。
+
+解：取 $U=X,Z=XY$，逆变换 $x=u,y=z/u$，像域 $u,z>0$，雅可比绝对值 $1/u$。故
+\[
+f_{U,Z}(u,z)=e^{-u-z},\qquad u,z>0.
+\]
+积分为1，并且 $U,Z$ 独立同服从率1的指数分布。特别 $f_Z(z)=e^{-z}$（$z>0$），其余为零；原来的 $X,Y$ 不要求独立。
+
+\noindent\textbf{5.} $X,Y$ 独立标准正态，求 $R=\sqrt{X^2+Y^2}$ 的密度。
+
+解：联合密度 $(2\pi)^{-1}e^{-(x^2+y^2)/2}$。极坐标雅可比为 $r$，积分角度得到
+\[
+f_R(r)=re^{-r^2/2},\quad r>0.
+\]
+其余为零；$F_R(r)=1-e^{-r^2/2}$（$r\ge0$），对应尺度1的 Rayleigh 分布。
+
+\noindent\textbf{6.} $X,Y$ 独立标准正态，证明 $Z=X/Y$ 为标准 Cauchy 分布。
+
+解：$P(Y=0)=0$，可在该事件任意定义比值。取辅助变量 $Y=y$，逆变换 $x=zy$，雅可比为 $|y|$。因此
+\[
+\begin{aligned}
+f_Z(z)&=\int_{\mathbb R}\frac{|y|}{2\pi}
+e^{-(1+z^2)y^2/2}dy\\
+&=\frac1{\pi(1+z^2)},\qquad z\in\mathbb R.
+\end{aligned}
+\]
+绝对值和负半轴积分均不可遗漏。
+
+\noindent\textbf{7.} 两独立 $U(0,1)$ 变量之和 $S$，令 $Z=S$ 当 $S\le1$，否则 $Z=S-1$。求分布。
+
+解：在 $0<z<1$，逆支为 $s=z,z+1$，导数均为1。由第3题，
+$f_Z(z)=f_S(z)+f_S(z+1)=z+(1-z)=1$，其余为零。故 $Z\sim U(0,1)$。端点无原子。
+\textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/4d21c40f-8895-430f-97ea-b2f7ac656423/2740dd685a6032573e0765cb14354a4a41ab45f656a4e775edb8a06d4e82463f.jpg}{MinerU 原始图像链接}]}
+
+\noindent\textbf{8.} $X,Y$ 独立标准正态，求 $U=X+Y,V=X-Y$ 的联合密度。
+
+解：逆变换 $x=(u+v)/2,y=(u-v)/2$，雅可比绝对值 $1/2$，平方和为 $(u^2+v^2)/2$。故
+\[
+f_{U,V}(u,v)=\frac1{4\pi}e^{-(u^2+v^2)/4},\quad (u,v)\in\mathbb R^2.
+\]
+它分解为两个 $N(0,2)$ 密度之积，故 $U,V$ 独立，方差均为2。
+
+\noindent\textbf{9.} $X,Y$ 独立服从率 $\lambda>0$ 的指数分布，求 $U=X+Y,V=e^X$ 的联合密度。
+
+解：逆变换 $x=\ln v,y=u-\ln v$，像域 $u>0,1<v<e^u$，雅可比绝对值 $1/v$。于是
+\[
+f_{U,V}(u,v)=\frac{\lambda^2}{v}e^{-\lambda u},
+\quad u>0,\quad 1<v<e^u.
+\]
+其余为零。对 $v$ 积分得 $f_U(u)=\lambda^2ue^{-\lambda u}$（$u>0$），为形状2的 Gamma 密度，验证总质量为1。
+
+\noindent\textbf{10.} $X_1,X_2$ 独立同服从率 $\lambda$ 的指数分布，求最大值 $M$ 与最小值 $L$ 的联合密度。
+
+解：除零概率的相等事件外，每对 $(m,l)$（$0<l<m$）有两个逆支 $(m,l),(l,m)$，各雅可比绝对值为1。因此
+\[
+f_{M,L}(m,l)=2\lambda^2e^{-\lambda(m+l)},\quad 0<l<m.
+\]
+其余为零。边缘 $f_L(l)=2\lambda e^{-2\lambda l}$，$f_M(m)=2\lambda e^{-\lambda m}(1-e^{-\lambda m})$，均在正半轴。支持非乘积，二者不独立；若改取间距 $D=M-L$，则 $(L,D)$ 的密度为 $2\lambda e^{-2\lambda l}\lambda e^{-\lambda d}$，故独立。
+
+\noindent\textbf{11.} 独立变量 $X,Y$ 密度分别为 $f_1,f_2$，用添加变量法求 $Z=X/Y$ 的密度。
+
+解：$P(Y=0)=0$，取 $(Z,Y)$，逆变换 $(zy,y)$ 的雅可比绝对值为 $|y|$，所以
+\[
+f_Z(z)=\int_{\mathbb R}|y|f_1(zy)f_2(y)dy.
+\]
+非负且由 Tonelli 定理及 $x=zy$ 换元知积分为1。若不独立，则应将乘积替换为联合密度 $f_{X,Y}(zy,y)$。
+
+\noindent\textbf{12.} 联合密度为 $h(\sqrt{x^2+y^2})$，求半径与角度的联合密度并证明独立性；证明固定旋转保持联合密度。
+
+解：归一化给出 $2\pi\int_0^\infty rh(r)dr=1$。定义全象限极角 $\Theta=\operatorname{atan2}(Y,X)\bmod 2\pi$，则
+\[
+f_{R,\Theta}(r,\theta)=rh(r)
+=[2\pi rh(r)]\frac1{2\pi},\quad r>0,\ 0\le\theta<2\pi.
+\]
+所以半径与全象限角独立，角度均匀。若严格采用原题 $S=\arctan(Y/X)$ 的主值，则角度范围 $(-\pi/2,\pi/2)$，有两个角度逆支，联合密度为 $2rh(r)$，仍与半径独立，但不能将 $S$ 当作全象限角。
+旋转 $(U,V)=(X\cos\alpha+Y\sin\alpha,-X\sin\alpha+Y\cos\alpha)$ 保持平方和及面积（雅可比绝对值1），故新密度仍为 $h(\sqrt{u^2+v^2})$。
+
+\noindent\textbf{13.} 单位圆盘均匀点 $(X,Y)$，令 $W=X^2+Y^2$，$U=X\sqrt{-2\ln W/W}$、$V=Y\sqrt{-2\ln W/W}$。证明相关均匀及正态分布。
+
+解：由第12题，$R=\sqrt W$ 与全象限极角 $\Theta$ 独立，$F_R(r)=r^2$（$0\le r\le1$）。故 $W\sim U(0,1)$、$\Theta\sim U(0,2\pi)$ 且独立。原题写 $\arctan(Y/X)$ 却要求角度在 $[0,2\pi)$ 均匀，不成立；应使用全象限角。点 $W=0$ 或1的概率为零，可任意定义端点变换。
+令 $T=\sqrt{-2\ln W}$，则 $P(T\le t)=1-e^{-t^2/2}$（$t\ge0$），且与 $\Theta$ 独立。于是 $U=T\cos\Theta,V=T\sin\Theta$，由极坐标逆雅可比 $1/t$ 得
+\[
+f_{U,V}(u,v)=\frac1{2\pi}e^{-(u^2+v^2)/2}.
+\]
+因此两个分量独立标准正态。
+
+\noindent\textbf{14.} $A,B$ 独立同服从 $U(0,1)$，令
+$U=\sqrt{-2\ln A}\cos(2\pi B)$，
+$V=\sqrt{-2\ln A}\sin(2\pi B)$，证明两者独立标准正态。
+
+解：$T=\sqrt{-2\ln A}$ 的密度为 $te^{-t^2/2}$（$t>0$），$\Theta=2\pi B$ 在 $[0,2\pi)$ 上均匀，二者由分组独立性而独立。联合密度为 $te^{-t^2/2}/(2\pi)$；极坐标变换的面积元为 $t\,dt\,d\theta$，故二维直角坐标密度为 $(2\pi)^{-1}e^{-(u^2+v^2)/2}$，分解成标准正态密度之积。这是 Box--Muller 变换；计算时应避免对0取对数。
+
+
+\section*{§ 4.3 综合练习题}
+
+\noindent\textbf{1.} 独立 $X\sim\operatorname{Pois}(1),Y\sim\operatorname{Pois}(2)$，求 $P(X+Y\ne0)$、$P(\max(X,Y)=1)$、$P(\min(X,Y)\ne0)$。
+
+解：由独立性与非负整数支持，
+\[
+\begin{aligned}
+P(X+Y\ne0)&=1-e^{-3},\\
+P(\max(X,Y)=1)&=(2e^{-1})(3e^{-2})-e^{-3}=5e^{-3},\\
+P(\min(X,Y)\ne0)&=(1-e^{-1})(1-e^{-2})\\
+&=1-e^{-1}-e^{-2}+e^{-3}.
+\end{aligned}
+\]
+最后一式须两个变量均非零，原参考答案错误。
+
+\noindent\textbf{2.} 联合分布函数在 $x,y>0$ 时为 $a-2^{-x}-2^{-y}+b2^{-x-y}$，其他处为0，求参数、边缘及独立性。
+
+解：两坐标趋正无穷得 $a=1$；固定 $y>0$，令 $x\downarrow0$，由右连续性得 $(b-1)2^{-y}=0$，故 $b=1$。于是 $F=(1-2^{-x})(1-2^{-y})$ 于正象限。边缘均为 $F_0(t)=1-2^{-t}$（$t>0$），其余为0，即率 $\ln2$ 的指数分布。乘积形式成立于全平面，故独立。
+
+\noindent\textbf{3.} 独立 $X\in\{0,1\},Y\in\{0,1,2\}$，已知 $P(X=0,Y=0)=1/8$、$P(X=0,Y=1)=1/16$、$P(Y=0)=1/2$，补全联合分布表。
+
+解：独立性给出 $P(X=0)=(1/8)/(1/2)=1/4$，继而 $P(Y=1)=(1/16)/(1/4)=1/4$，$P(Y=2)=1/4$。各格为边缘乘积。
+\begin{center}
+\begin{tabular}{c|ccc|c}
+$X\backslash Y$&0&1&2&边缘\\\hline
+0&$1/8$&$1/16$&$1/16$&$1/4$\\
+1&$3/8$&$3/16$&$3/16$&$3/4$\\\hline
+边缘&$1/2$&$1/4$&$1/4$&1
+\end{tabular}
+\end{center}
+原参考表第一行第三格误写 $1/4$。
+
+\noindent\textbf{4.} $X,Y$ 独立同服从 $N(2,\sigma^2)$，$P(X\le-1)=1/4$，求 $P(\max(X,Y)\le2,\min(X,Y)\le-1)$。
+
+解：$P(X\le2)=1/2$，$P(-1<X\le2)=1/4$。从两者皆不超过2中扣除两者皆位于 $(-1,2]$：
+\[
+(1/2)^2-(1/4)^2=3/16.
+\]
+
+\noindent\textbf{5.} $Y$ 取2、3、5的概率分别0.1、0.2、0.7，给定 $Y=y$ 时 $X\sim U(-1,y)$，求 $P(X\le0)$。
+
+解：条件概率为 $1/(y+1)$，故全概率为 $0.1/3+0.2/4+0.7/6=0.2$。随机端点的均匀分布须解释为条件分布。
+
+\noindent\textbf{6.} 用联合分布函数表示 $P(-X<a,Y<y)$，选项为 $1-F(-a,y)$、$1-F(-a,y-)$、$F(\infty,y-)-F(-a,y-)$、$F(\infty,y)-F(-a,y)$。
+
+解：$-X<a$ 等价于 $X>-a$，因此概率为 $P(Y<y)-P(X\le-a,Y<y)=F(\infty,y-)-F(-a,y-)$，选C。端点原子存在时不能删去左极限。
+
+\noindent\textbf{7.} 两分布函数 $F_1,F_2$ 对应密度 $f_1,f_2$，$a,b,c>0$。判断四种归一条件：A. $aF_1+bF_2$ 为分布函数当且仅当 $a+b=1$；B. $cF_1F_2$ 为分布函数当且仅当 $c=1$；C. $af_1+bf_2$ 为密度当且仅当 $a+b=1$；D. $cf_1f_2$ 为密度当且仅当 $c=1$。
+
+解：A由分布函数的单调、右连续及两端极限；B由非负单调函数乘积的单调性、右连续及两端极限；C由非负与积分归一。D实际要求 $0<I=\int f_1f_2<\infty$ 且 $c=1/I$，不一定 $c=1$。例如两密度皆为 $U(0,2)$ 的密度，则 $I=1/2$，须 $c=2$。选D。
+
+\noindent\textbf{8.} $X,U$ 同分布、$Y,V$ 同分布，判断和、差、联合分布、分别乘常数后同分布何者必成立。
+
+解：可测函数作用于同分布变量仍同分布，故 $aX$ 与 $aU$、$aY$ 与 $aV$ 同分布（选D，$a=0$ 也成立）。反例：令 $X,Y$ 为独立公平 Bernoulli 变量，$U=X,V=X$。边缘相同，但 $U+V$ 不取1，$X+Y$ 以正概率取1；$U-V$ 恒零而 $X-Y$ 不恒零；联合亦不同。
+
+\noindent\textbf{9.} 一天新生儿总数 $N$、男婴数 $M$ 的联合概率为
+\[
+P(N=n,M=m)=\frac{e^{-14}7.14^m6.86^{n-m}}{m!(n-m)!},
+\quad 0\le m\le n.
+\]
+求边缘及条件分布。
+
+解：置 $K=N-M$，则 $(M,K)$ 的概率为参数7.14与6.86的两个泊松概率乘积，故独立。于是 $M\sim\operatorname{Pois}(7.14)$，$N\sim\operatorname{Pois}(14)$。
+\[
+P(M=m\mid N=n)=\binom nm(0.51)^m(0.49)^{n-m}.
+\]
+给定 $M=m$ 时 $N=m+K$，故 $P(N=n\mid M=m)=e^{-6.86}6.86^{n-m}/(n-m)!$（$n\ge m$），其余为零。
+
+\noindent\textbf{10.} 联合密度 $cx$ 于 $0\le y\le x\le1$，其余为零。求常数、联合分布函数、边缘与条件密度、和的密度。
+
+解：$1=c\int_0^1x^2dx=c/3$，故 $c=3$。若 $x\le0$ 或 $y\le0$，$F(x,y)=0$；否则令 $a=\min(x,1),b=\min(y,1),d=\min(a,b)$，则
+\[
+F(x,y)=3\int_0^a t\min(t,b)dt
+=d^3+\frac32 b(a^2-d^2).
+\]
+这包含所有越界情形。边缘密度为 $f_X(x)=3x^2$（$0<x<1$）、$f_Y(y)=3(1-y^2)/2$（$0<y<1$）。条件密度为 $f_{Y\mid X}(y\mid x)=1/x$（$0<y<x<1$）、$f_{X\mid Y}(x\mid y)=2x/(1-y^2)$（$0<y<x<1$），其余为零。
+和 $S=X+Y$ 的积分范围为 $s/2<x<\min(s,1)$，故
+\[
+f_S(s)=\begin{cases}9s^2/8,&0<s<1,\\
+3/2-3s^2/8,&1\le s<2,\\0,&\text{其他}.\end{cases}
+\]
+两段积分为 $3/8,5/8$，总质量1。
+
+\noindent\textbf{11.} 证明 $F(x,y)=0$ 当 $\min(x,y)<0$，在 $0\le\min(x,y)<1$ 时为 $\min(x,y)$，其余为1，是联合分布函数，且两分量同分布。
+
+解：令 $U\sim U(0,1)$，构造 $X=Y=U$。则 $P(X\le x,Y\le y)=P(U\le\min(x,y))$，恰为所给函数。边缘均匀，且 $P(X=Y)=1$，联合分布集中在对角线上，并无二维 Lebesgue 密度。原题将函数记为 $p$，这里改用 $F$ 以免误认为密度。
+
+\noindent\textbf{12.} 联合密度在 $|y|\le x\le1$ 上为1，其余为0。求条件密度、$P(X>1/2)$、$P(Y>1/4\mid X>1/2)$、$P(Y>1/4\mid X=1/2)$。
+
+解：支持面积 $\int_0^1 2x\,dx=1$。边缘 $f_X(x)=2x$（$0<x<1$）、$f_Y(y)=1-|y|$（$|y|<1$）。给定 $x$ 时 $Y$ 在 $(-x,x)$ 均匀；给定 $y$ 时 $X$ 在 $(|y|,1)$ 均匀，密度分别 $1/(2x),1/(1-|y|)$。
+\[
+\begin{aligned}
+P(X>1/2)&=\int_{1/2}^1 2x\,dx=3/4,\\
+P(Y>1/4,X>1/2)&=\int_{1/2}^1(x-1/4)dx=1/4.
+\end{aligned}
+\]
+故第三问为 $1/3$；第四问按上述条件密度版本为 $(1/2-1/4)/1=1/4$。
+
+\noindent\textbf{13.} 联合密度 $f(x,y)=(1+xy)/4$ 于 $|x|,|y|<1$，证明 $X,Y$ 不独立，但 $X^2,Y^2$ 独立。
+
+解：密度非负，分别积分得边缘均为 $1/2$ 于 $(-1,1)$。边缘乘积恒为 $1/4$，与联合密度在正面积区域不等，故不独立。对 $0<u,v<1$，平方变换有四个逆支，雅可比绝对值 $1/(4\sqrt{uv})$。符号交叉项相消，故
+\[
+f_{X^2,Y^2}(u,v)=\frac1{4\sqrt{uv}}
+=\frac1{2\sqrt u}\frac1{2\sqrt v}.
+\]
+边缘各为对应平方均匀变量的密度，乘积成立，故独立。
+
+\noindent\textbf{14.} 求下列联合密度的边缘，并判断独立性：
+（1）$x^{m-1}(y-x)^{n-1}/[\Gamma(m)\Gamma(n)]$ 于 $y>x>0$，$m,n>0$；
+（2）$(y-x)e^{-y}/4$ 于 $-y<x<y,y>0$。
+
+解：（1）原识别式缺少衰减因子。令 $z=y-x$，总积分为两个正幂函数的无穷积分乘积，发散，因此现有式不是密度，不能直接求边缘概率。参考答案对应补入 $e^{-y}$，即 $X\sim\operatorname{Gamma}(m,1)$、$Z=Y-X\sim\operatorname{Gamma}(n,1)$ 独立（形状、率约定）。此时
+\[
+f_X(x)=\frac{x^{m-1}e^{-x}}{\Gamma(m)},\quad
+f_Y(y)=\frac{y^{m+n-1}e^{-y}}{\Gamma(m+n)}
+\]
+均在正半轴，其余为零。后一式由 Beta 积分或 Gamma 再生性得出。$Y>X$ 几乎处处，边缘支持乘积包含 $y<x$ 的正概率区域，故 $X,Y$ 不独立。补指数是据参考答案推定，待原PDF核实。
+（2）对 $x$ 积分得 $f_Y(y)=y^2e^{-y}/2$（$y>0$），总质量1。对 $y>|x|$ 积分，
+\[
+f_X(x)=\frac14(|x|+1-x)e^{-|x|}
+=\begin{cases}(1-2x)e^x/4,&x\le0,\\ e^{-x}/4,&x>0.\end{cases}
+\]
+两边缘在各自支持内部为正，联合支持受 $|x|<y$ 限制，故不独立。
+
+\noindent\textbf{15.} $X_1,X_2$ 独立且 $P(X_i=k)=pq^k$（$k\ge0,q=1-p,0<p<1$），令 $M=\max(X_1,X_2)$，求 $(X_1,M)$ 联合、$M$ 边缘及给定 $X_1$ 时条件分布。
+
+解：当 $j<i$ 时联合概率为零；$j=i$ 要求 $X_2\le i$；$j>i$ 要求 $X_2=j$。因此
+\[
+P(X_1=i,M=j)=
+\begin{cases}pq^i(1-q^{i+1}),&j=i,\\
+p^2q^{i+j},&j>i,\\0,&j<i.\end{cases}
+\]
+$P(M\le j)=(1-q^{j+1})^2$，故 $P(M=j)=(1-q^{j+1})^2-(1-q^j)^2$（$j\ge0$）。给定 $X_1=i$ 时除去因子 $pq^i$ 即得条件分布；第一坐标恒为 $i$。
+
+\noindent\textbf{16.} 顾客总数 $N\sim\operatorname{Pois}(\lambda)$，每人条件独立且以概率 $p$ 购物。证明购物数 $X$ 与未购物数 $Y$ 独立泊松。
+
+解：对 $i,j\ge0$，
+\[
+\begin{aligned}
+P(X=i,Y=j)
+&=\frac{e^{-\lambda}\lambda^{i+j}}{(i+j)!}
+\binom{i+j}i p^i(1-p)^j\\
+&=\frac{e^{-\lambda p}(\lambda p)^i}{i!}
+\frac{e^{-\lambda(1-p)}[\lambda(1-p)]^j}{j!}.
+\end{aligned}
+\]
+即两个泊松概率之积，参数分别 $\lambda p,\lambda(1-p)$，端点退化亦成立。
+
+\noindent\textbf{17.} 证明独立连续型变量 $X,Y$ 满足 $P(X=Y)=0$，并讨论离散型。
+
+解：事实上只需其中一者无原子。若 $X$ 无原子，由独立性及 Tonelli 定理，
+\[
+P(X=Y)=\int_{\mathbb R}\mu_X(\{y\})\,d\mu_Y(y)=0.
+\]
+离散时同式化为 $\sum_tP(X=t)P(Y=t)$，一般非零。例如两个独立公平 Bernoulli 变量相等概率为 $1/2$；若支持不交则仍为零。
+
+\noindent\textbf{18.} $X,Y,Z$ 独立同服从 $U(0,1)$。求 $S=X+Y,D=X-Y$ 的联合密度及独立性，并求 $T=X+Y+Z$ 的密度。
+
+解：（1）逆变换为 $x=(s+d)/2,y=(s-d)/2$，雅可比绝对值 $1/2$。像域 $0<s<2,|d|<\min(s,2-s)$，其内密度为 $1/2$，其余为零。边缘支持分别 $(0,2),(-1,1)$，例如 $0<s<1/4,1/2<d<3/4$ 上边缘乘积概率正但联合概率零，故不独立。
+（2）在单位立方体中用容斥扣除坐标超过1的单纯形体积，得
+\[
+F_T(t)=\frac16\sum_{k=0}^3(-1)^k\binom3k(t-k)_+^3,
+\quad (x)_+=\max(x,0).
+\]
+求导得到
+\[
+f_T(t)=\begin{cases}t^2/2,&0<t<1,\\
+(-2t^2+6t-3)/2,&1\le t<2,\\
+(3-t)^2/2,&2\le t<3,\\0,&\text{其他}.\end{cases}
+\]
+三段积分分别 $1/6,2/3,1/6$。
+
+\noindent\textbf{19.} $X$ 等概率取 $-1,0,1$，$Y\sim U(0,1)$ 与其独立，求 $Z=X+Y$ 的密度。
+
+解：按 $X$ 条件化，$f_Z(z)=\frac13\sum_{k=-1}^1\mathbf1_{(k,k+1)}(z)$。这在 $(-1,2)$ 上几乎处处为 $1/3$，其余为零，即 $Z\sim U(-1,2)$。
+
+\noindent\textbf{20.} $X\sim N(0,1)$，$Y$ 以相等概率取正负1且与 $X$ 独立，证明 $XY\sim N(0,1)$。
+
+解：$P(XY\le t)=\tfrac12P(X\le t)+\tfrac12P(-X\le t)=\Phi(t)$，由标准正态的对称性成立。事实上任意独立符号变量与对称 $X$ 相乘均保持其分布。
+
+\noindent\textbf{21.} $X,Y$ 独立同服从率1的指数分布，求最大最小值、和差以及两个指标 $I_k=\mathbf1_{\{X\ge kY\}}$（$k=1,2$）的边缘与联合分布。
+
+解：（1）令 $M=\max(X,Y),L=\min(X,Y)$，由两逆支得
+$f_{M,L}(m,l)=2e^{-m-l}$（$0<l<m$），边缘 $f_M(m)=2e^{-m}(1-e^{-m})$、$f_L(l)=2e^{-2l}$，均在正半轴。
+（2）令 $S=X+Y,D=X-Y$，逆变换雅可比绝对值 $1/2$，联合密度为 $e^{-s}/2$（$s>0,|d|<s$）。积分得 $f_S(s)=se^{-s}$（$s>0$）、$f_D(d)=e^{-|d|}/2$（全实轴），其余密度为零。
+（3）$P(I_k=1)=\int_0^\infty e^{-ky}e^{-y}dy=1/(k+1)$。事件 $I_2=1$ 包含于 $I_1=1$，所以
+\begin{center}
+\begin{tabular}{c|cc|c}
+$I_1\backslash I_2$&0&1&边缘\\\hline
+0&$1/2$&0&$1/2$\\
+1&$1/6$&$1/3$&$1/2$\\\hline
+边缘&$2/3$&$1/3$&1
+\end{tabular}
+\end{center}
+这两个指示变量不独立。
+
+\noindent\textbf{22.} $X_i$ 相互独立且服从率 $\lambda_i>0$ 的指数分布，证明第 $i$ 个变量为最小值的概率为 $\lambda_i/\sum_j\lambda_j$。
+
+解：各连续变量相等的概率为零。给定 $X_i=t$ 的密度版本下，其余变量都大于 $t$ 的概率为 $\prod_{j\ne i}e^{-\lambda_jt}$，故
+\[
+P(X_i=\min_j X_j)=
+\int_0^\infty \lambda_i e^{-(\sum_j\lambda_j)t}dt
+=\frac{\lambda_i}{\sum_j\lambda_j}.
+\]
+并且最小值的尾概率为 $\prod_j e^{-\lambda_jt}$，故服从率 $\sum_j\lambda_j$ 的指数分布。上述积分亦说明最小值和最小值所在指标相互独立。
+
+
+\chapter{随机变量的数字特征}
+
+\section*{§ 5.1 学习指导}
+
+\subsection*{数学期望与积分变换}
+
+在概率空间 $(\Omega,\mathcal F,P)$ 上，非负随机变量 $X$ 的期望定义为 Lebesgue 积分 $EX=\int_\Omega X\,dP$，允许取正无穷。一般实随机变量写成 $X=X^+-X^-$，其中 $X^+=\max(X,0)$、$X^-=\max(-X,0)$。只有当两部分不同时为无穷时才可定义广义期望；有限期望等价于 $E|X|<\infty$。不能将条件收敛的对称截断积分当作有限期望。
+
+令 $\mu_X=P\circ X^{-1}$ 为分布测度。对任意非负或可积 Borel 函数 $g$，积分变换公式为
+\[
+E g(X)=\int_{\mathbb R}g(x)\,\mu_X(dx).
+\]
+先对指示函数验证，再由线性推广到简单函数，利用单调收敛定理推广到非负函数，最后对正负部分相减。这是 Lebesgue--Stieltjes 积分的测度论形式，适用于原子、密度及奇异连续分布；经典 Riemann--Stieltjes 积分则另有存在条件，不能无条件视为相同定义。对随机向量同样成立，积分测度必须采用联合分布，而不是任意选用边缘测度。矩形 $(a,b]\times(c,d]$ 的联合分布测度等于
+\[
+F(b,d)-F(a,d)-F(b,c)+F(a,c).
+\]
+该公式也说明为何分布函数的矩形增量必须非负。
+
+\subsection*{独立性、矩与不等式}
+
+若 $X,Y$ 独立且均可积，由乘积测度和 Tonelli 定理，$E|XY|=E|X|E|Y|<\infty$，再由 Fubini 定理得 $E(XY)=EX\,EY$。反向一般不成立；即使协方差为零也未必独立。方差定义为 $\operatorname{Var}(X)=E[(X-EX)^2]$；有限二阶矩保证期望有限。若 $X,Y$ 均有有限二阶矩，则
+\[
+\begin{aligned}
+\operatorname{Cov}(X,Y)&=E(XY)-EX\,EY,\\
+\operatorname{Var}(aX+bY)&=a^2\operatorname{Var}(X)
++b^2\operatorname{Var}(Y)+2ab\operatorname{Cov}(X,Y).
+\end{aligned}
+\]
+相关系数仅当两个方差均为正且有限时定义。Cauchy--Schwarz 不等式给出 $|\rho|\le1$，取等当且仅当中心化变量几乎处处成比例。Markov 不等式来自 $t\mathbf1_{\{Z\ge t\}}\le Z$（$Z\ge0,t>0$）；取 $Z=(X-EX)^2$ 即得到 Chebyshev 不等式。
+
+\subsection*{关于子 $\sigma$ 代数的条件期望}
+
+若 $X\in L^1(P)$、$\mathcal G\subseteq\mathcal F$ 为子 $\sigma$ 代数，则在 $\mathcal G$ 上定义有限符号测度 $\nu(A)=\int_A X\,dP$。它关于 $P|_{\mathcal G}$ 绝对连续，由 Radon--Nikodym 定理得到几乎处处唯一的可积 $\mathcal G$ 可测函数 $Z$，满足
+\[
+\int_A Z\,dP=\int_A X\,dP,\qquad A\in\mathcal G.
+\]
+记 $Z=E(X\mid\mathcal G)$。它具有线性、保序、全期望与塔式性质；如果 $H$ 为有界 $\mathcal G$ 可测函数，则 $E(HX\mid\mathcal G)=H E(X\mid\mathcal G)$。对更一般的 $H$，必须检查乘积可积性。若 $X$ 已关于 $\mathcal G$ 可测，则条件期望等于 $X$ 几乎处处。
+
+当 $\mathcal G=\sigma(Y)$ 时记为 $E(X\mid Y)$。原稿误写为条件方差 $D(X\mid Y)$，二者不可混用。由 Doob--Dynkin 引理，存在 Borel 函数 $g$ 使 $E(X\mid Y)=g(Y)$ 几乎处处。若已有正则条件分布 $K(y,dx)$，可取 $g(y)=\int xK(y,dx)$ 于可积的边缘几乎处处点；这就是 $E(X\mid Y=y)$ 的一个版本，不应声称在每个零概率的给定点都唯一。
+
+\textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/4d21c40f-8895-430f-97ea-b2f7ac656423/bfe1d2484e29fee57d6ef5c87681f4e8f036c668ae60653b23c03cf0d5124e36.jpg}{MinerU 原始图像链接}]}
+
+图5.1：条件期望与复合函数。
+
+若 $X\in L^2$，条件方差为 $E[(X-E(X\mid\mathcal G))^2\mid\mathcal G]$，全方差公式是
+\[
+\operatorname{Var}(X)=E[\operatorname{Var}(X\mid\mathcal G)]
++\operatorname{Var}(E(X\mid\mathcal G)).
+\]
+由平方展开与塔式性质证明；条件期望是 $L^2$ 中对 $\mathcal G$ 可测子空间的正交投影。
+
+\section*{§ 5.2 习题解答}
+
+\subsection*{习题5.1}
+
+\noindent\textbf{1.} 对事件 $A$，证明 $E\mathbf1_A=P(A)$。
+
+解：指示函数只取0和1，按简单函数积分定义 $\int_\Omega\mathbf1_A\,dP=1\cdot P(A)+0\cdot P(A^c)=P(A)$。该等式把事件概率转化为随机变量期望，是计数变量指示分解的基础。
+
+\noindent\textbf{2.} 袋中编号 $k$ 的球有 $k$ 只（$k=1,\ldots,n$），均匀取一球，求号码 $X$ 的期望。
+
+解：总球数 $n(n+1)/2$，故 $P(X=k)=2k/[n(n+1)]$。利用平方和公式，
+\[
+EX=\frac{\sum_{k=1}^n k^2}{\sum_{k=1}^n k}=\frac{2n+1}{3}.
+\]
+号码并非等概率，不能直接取 $(n+1)/2$。
+
+\noindent\textbf{3.} 袋内 $N$ 球中白球数 $X$ 随机，$EX=a$，均匀抽一球，求白球概率。
+
+解：$N\ge1$，给定 $X=k$ 时白球概率 $k/N$。全概率公式给出 $P(\text{白})=\sum_{k=0}^N(k/N)P(X=k)=a/N$，其中 $0\le a\le N$。
+
+\noindent\textbf{4.} $n$ 把钥匙中仅一把正确，比较不重复尝试与每次独立均匀随机尝试的平均次数。
+
+解：不重复时正确钥匙在随机排列中的位置 $T$ 均匀于 $1,\ldots,n$，故 $ET=(n+1)/2$。每次独立有放回尝试时 $T\sim G(1/n)$，其尾概率 $P(T>k)=(1-1/n)^k$（$k\ge0$），故 $ET=\sum_{k\ge0}P(T>k)=n$。仅说错误钥匙不被除去而未规定独立均匀选择，不能唯一确定期望。
+
+\noindent\textbf{5.} 在非退化三角形 $ABC$ 内均匀取点 $P$，证明三角形 $ABP$ 的面积期望等于原面积的三分之一。
+
+解：设底边长 $a$、高 $h$，$H$ 为 $P$ 到底边的距离。距底边高于 $t$ 的区域是相似三角形，故 $P(H>t)=(1-t/h)^2$（$0\le t\le h$）。由尾积分公式，
+\[
+EH=\int_0^h(1-t/h)^2dt=h/3,\qquad
+E(S_{ABP})=\tfrac12aEH=S_{ABC}/3.
+\]
+也可利用均匀点的重心位置证明。
+\textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/4d21c40f-8895-430f-97ea-b2f7ac656423/c5fe9dbcb4858bb8c5022dc4dc02d4ef70adf2f6a1eb73d8ae7c055e4cb75c69.jpg}{MinerU 原始图像链接}]}
+
+\noindent\textbf{6.} 求两密度对应的期望：（1）$xe^{-x/2}/4$；（2）$\beta^\alpha x^{\alpha-1}e^{-\beta x}/\Gamma(\alpha)$，均在 $x>0$，其余为零。
+
+解：第二式为形状 $\alpha>0$、率 $\beta>0$ 的 Gamma 分布。换元 $t=\beta x$ 得
+\[
+EX=\frac{\Gamma(\alpha+1)}{\beta\Gamma(\alpha)}=\frac\alpha\beta.
+\]
+第一式对应 $\alpha=2,\beta=1/2$，故 $EX=4$。两式均已归一化。
+
+\noindent\textbf{7.} $X\sim\operatorname{Pois}(\lambda)$，求 $E[1/(X+1)]$。
+
+解：$\lambda>0$ 时，
+\[
+E\frac1{X+1}=e^{-\lambda}\sum_{k=0}^{\infty}\frac{\lambda^k}{(k+1)!}
+=\frac{1-e^{-\lambda}}{\lambda}.
+\]
+$\lambda=0$ 时 $X\equiv0$，期望为1，亦为上式的连续极限。
+
+\noindent\textbf{8.} $X\sim\operatorname{Exp}(\lambda)$，求 $EX^n$。
+
+解：率 $\lambda>0$，对整数 $n\ge0$，
+\[
+EX^n=\lambda\int_0^\infty x^ne^{-\lambda x}dx
+=\frac{\Gamma(n+1)}{\lambda^n}=\frac{n!}{\lambda^n}.
+\]
+更一般地实指数 $n>-1$ 同样给出 Gamma 函数形式，$n\le-1$ 则零点附近积分发散。
+
+\noindent\textbf{9.} 分布函数为0（$x<0$）、$(1+2x)/5$（$0\le x<1$）、1（$x\ge1$），求期望。
+
+解：由习题3.4第8题，质量为0处 $1/5$、1处 $2/5$，内部密度 $2/5$。按分布测度积分线性，
+\[
+EX=0\cdot\tfrac15+1\cdot\tfrac25+\int_0^1\tfrac25 x\,dx=\tfrac35.
+\]
+若把分布函数直接求导并忽略原子，会漏掉 $2/5$ 的贡献。
+
+\noindent\textbf{10.} 独立非负整数变量 $X,Y$ 期望有限，求最小值与最大值的期望公式。
+
+解：非负整数变量 $Z=\sum_{n\ge1}\mathbf1_{\{Z\ge n\}}$，由单调收敛 $EZ=\sum_{n\ge1}P(Z\ge n)$。取 $Z=\min(X,Y)$，独立性给出
+\[
+E\min(X,Y)=\sum_{n=1}^\infty P(X\ge n)P(Y\ge n).
+\]
+再用逐点恒等式 $\max(X,Y)+\min(X,Y)=X+Y$，得到 $E\max(X,Y)=EX+EY-E\min(X,Y)$。第二式本身不需要独立。
+
+\noindent\textbf{11.} $N$ 件产品中有 $M$ 件次品，随机不放回检查至首件次品，求检验次数 $T$ 的期望。
+
+解：$1\le M\le N$。随机排列中次品位置是均匀 $M$ 元子集。$P(T>k)=\binom{N-k}M/\binom NM$（$0\le k\le N-M$），所以
+\[
+ET=\sum_{k=0}^{N-M}P(T>k)
+=\frac{\binom{N+1}{M+1}}{\binom NM}=\frac{N+1}{M+1}.
+\]
+最后用曲棍球杆恒等式。$M=0$ 时无首件次品，须另约定停止规则。
+
+\noindent\textbf{12.} 每日报纸需求近似 $N(1000,100^2)$，进价0.3元、售价0.5元、退货价0.2元，求最大平均收益的订货量。
+
+解：设订货 $s\ge0$，以非负需求 $D=\max(X,0)$ 表示实际售量上界，其中 $X$ 服从题设正态分布。利润为
+\[
+\pi(s,D)=0.2s-0.3(s-D)_+.
+\]
+这里售完时利润 $0.2s$，未售完每份相对少得0.3元。对 $s>0$，平均利润导数 $0.2-0.3F_D(s)$ 单调不增，最优连续解满足 $F_D(s)=2/3$，故
+\[
+s_*=1000+100\Phi^{-1}(2/3)\approx1043.073.
+\]
+整数最优只需比较1043与1044。增量 $E\pi(1044,D)-E\pi(1043,D)=0.2-0.3\int_{1043}^{1044}F_D(t)dt<0$，故1043份最优。正态近似允许负需求，截断为零避免物理矛盾，不改变正订货量处的分位条件。
+
+\noindent\textbf{13.} 阳性概率 $p$，$k$ 人一组混合检验，若组检阳性则逐个检验，求每人检验次数的分布及 $p=0.01,k=10$ 时平均工作量减少比例。
+
+解：采用独立同分布且检验无误的理想模型。组检阴性概率 $(1-p)^k$，每组总检验次数 $T$ 为1或 $k+1$，概率分别为 $(1-p)^k,1-(1-p)^k$。按每人分摊工作量 $T/k$ 的分布相应为 $1/k,1+1/k$。若按个人血样参与检验的次数，则分别为1、2，不应混用。平均每组检验次数 $ET=1+k[1-(1-p)^k]$，相对于逐个检验 $k$ 次的节省比例为
+\[
+1-\frac{ET}{k}=(1-p)^k-\frac1k.
+\]
+代入得 $0.99^{10}-0.1\approx0.804382$，即约80.44\%。这是理论计数模型，不代表实际检测方案的医学有效性。
+
+\noindent\textbf{14.} 若 $X\ge0,EX=0$，证明 $P(X=0)=1$。
+
+解：对任意正整数 $n$，Markov 不等式给出 $P(X\ge1/n)\le nEX=0$。由 $\{X>0\}=\bigcup_{n\ge1}\{X\ge1/n\}$，其概率为零，故结论成立。
+
+\noindent\textbf{15.} 若 $X,Y$ 可积且对所有 $A\in\mathcal F$ 有 $E(X\mathbf1_A)\le E(Y\mathbf1_A)$，证明 $X\le Y$ 几乎处处。
+
+解：取 $A=\{X>Y\}$，则 $Z=(X-Y)\mathbf1_A\ge0$ 且 $EZ\le0$。由第14题 $Z=0$ 几乎处处，故 $P(A)=0$。这也是条件期望唯一性及保序性的基础。
+
+\noindent\textbf{16.} $X_1,X_2,\ldots$ 独立同服从 $U(0,1)$，令 $T=\min\{k:\sum_{i=1}^kX_i>1\}$，证明 $ET=e$。
+
+解：对 $n\ge1$，$T>n$ 等价于 $\sum_{i=1}^nX_i\le1$。该事件对应单位立方体内标准 $n$ 维单纯形，体积为 $1/n!$（逐次积分或归纳）。因此 $P(T>n)\to0$，$T$ 几乎必有限。再由非负整数尾和公式，
+\[
+ET=\sum_{n=0}^\infty P(T>n)=\sum_{n=0}^\infty\frac1{n!}=e.
+\]
+$n=0$ 时空和为0，尾概率为1，不能漏掉此项。
+
+
+\subsection*{习题5.2}
+
+\noindent\textbf{1.} $P(X=k)=a^k/(1+a)^{k+1}$（$k\ge0,a>0$），求期望与方差。
+
+解：令 $p=1/(1+a),q=a/(1+a)$，则 $X$ 为首次成功前的失败数，母函数 $G(t)=p/(1-qt)$。由 $EX=G'(1)=q/p=a$、$E[X(X-1)]=G''(1)=2q^2/p^2=2a^2$，得
+\[
+\operatorname{Var}(X)=2a^2+a-a^2=a(1+a).
+\]
+
+\noindent\textbf{2.} 求密度 $xe^{-x/2}/4$ 与 Gamma 密度 $\beta^\alpha x^{\alpha-1}e^{-\beta x}/\Gamma(\alpha)$（$x>0$）对应的方差。
+
+解：第二式采用形状 $\alpha>0$、率 $\beta>0$，原识别稿的 $\beta^a$ 按归一化应为 $\beta^\alpha$。由 Gamma 积分，
+$EX=\alpha/\beta$、$EX^2=\alpha(\alpha+1)/\beta^2$，故方差 $\alpha/\beta^2$。第一式为 $\alpha=2,\beta=1/2$ 的特例，方差8。
+
+\noindent\textbf{3.} 标准正态变量 $Z$，求 $EZ^2,\operatorname{Var}(Z^2)$；再求自由度 $n$ 的卡方分布的期望与方差。
+
+解：正态密度 $\phi'(z)=-z\phi(z)$，分部积分得 $EZ^{2r}=(2r-1)EZ^{2r-2}$，边界项因指数衰减为零。因此 $EZ^2=1,EZ^4=3$，方差2。若 $Z_1,\ldots,Z_n$ 独立标准正态，则平方亦独立，$\chi_n^2=\sum_i Z_i^2$ 的期望为 $n$、方差 $2n$。
+
+\noindent\textbf{4.} $X\sim LN(\mu,\sigma^2)$，求期望与方差。
+
+解：写 $X=e^Z,Z\sim N(\mu,\sigma^2)$。正态指数矩由配方得 $Ee^{tZ}=e^{t\mu+t^2\sigma^2/2}$，故
+\[
+EX=e^{\mu+\sigma^2/2},\qquad
+\operatorname{Var}(X)=e^{2\mu+\sigma^2}(e^{\sigma^2}-1).
+\]
+此处 $\mu,\sigma^2$ 是对数的参数，而非 $X$ 的均值及方差。
+
+\noindent\textbf{5.} 非负整数变量 $X$ 有有限二阶矩，证明
+$\operatorname{Var}(X)=2\sum_{n\ge1}nP(X\ge n)-EX(EX+1)$。
+
+解：对整数 $k\ge0$，$k^2=\sum_{n=1}^k(2n-1)$。由 Tonelli 定理，
+\[
+EX^2=\sum_{n\ge1}(2n-1)P(X\ge n)
+=2\sum_{n\ge1}nP(X\ge n)-EX.
+\]
+减去 $(EX)^2$ 即得。有限二阶矩保证各项有限，不涉及无穷相减。
+
+\noindent\textbf{6.} 若 $Ee^{aX}<\infty$（$a>0$），证明 $P(X\ge x)\le e^{-ax}Ee^{aX}$。
+
+解：指数函数严格递增，故 $\{X\ge x\}=\{e^{aX}\ge e^{ax}\}$，对非负变量 $e^{aX}$ 使用 Markov 不等式即得。实际上不必假设 $X\ge0$；可对允许的 $a$ 取下确界得到 Chernoff 型界。
+
+\noindent\textbf{7.} Borel 集 $A$ 上非负 Borel 函数 $f$ 满足 $f\ge\varepsilon>0$，且 $Ef(X)<\infty$，证明 $P(X\in A)\le Ef(X)/\varepsilon$。
+
+解：逐点有 $\varepsilon\mathbf1_{\{X\in A\}}\le f(X)$。取期望并除以 $\varepsilon$ 得结论。即广义 Markov 不等式。
+
+\noindent\textbf{8.} 证明平方期望不等式及正弦、余弦的两个推论。
+
+解：对 $X\in L^2$，$\operatorname{Var}(X)\ge0$ 即 $(EX)^2\le EX^2$。若仅有有限一阶矩而二阶矩无穷，该不等式作为扩展实数关系仍成立；若期望未定义则原命题不能无条件写出。对有界变量 $\sin X,\cos X$ 使用同一不等式，结合倍角公式，
+\[
+\begin{aligned}
+(E\sin X)^2&\le E\sin^2 X=\tfrac12(1-E\cos2X),\\
+(E\cos X)^2&\le E\cos^2 X=\tfrac12(1+E\cos2X).
+\end{aligned}
+\]
+
+\noindent\textbf{9.} 若 $a\le X\le b$ 几乎处处，证明 $a\le EX\le b$ 及 $\operatorname{Var}(X)\le(b-a)^2/4$。
+
+解：期望保序给第一式。令 $\mu=EX$，由 $(X-a)(b-X)\ge0$ 得 $EX^2\le(a+b)\mu-ab$。所以
+\[
+\operatorname{Var}(X)\le(b-\mu)(\mu-a)
+=\frac{(b-a)^2}{4}-\left(\mu-\frac{a+b}2\right)^2.
+\]
+若 $a<b$，最终上界取等当且仅当在两个端点各有概率 $1/2$；$a=b$ 时恒为零。
+
+\noindent\textbf{10.} $0\le X\le C$，非负偶函数 $f$ 在正半轴非减，证明概率下界及其 Chebyshev 型特例。
+
+解：需补充 $f(0)\le f(t)$（$t>0$）及 $f(C)>0$，例如 $f$ 在整个 $[0,\infty)$ 非减。否则只要求在开正半轴非减时，$f(0)$ 可以任意大，原结论不一定成立。对 $0<\varepsilon\le C$，
+\[
+Ef(X)\le f(\varepsilon)P(X<\varepsilon)+f(C)P(X\ge\varepsilon)
+\le f(\varepsilon)+f(C)P(X\ge\varepsilon).
+\]
+移项得 $P(X\ge\varepsilon)\ge[Ef(X)-f(\varepsilon)]/f(C)$。若 $\varepsilon>C$，右端非正，结论平凡。若 $|Y-EY|\le C$ 且 $C>0$，取 $X=|Y-EY|,f(t)=t^2$，再使用 Markov 不等式，
+\[
+\frac{\operatorname{Var}(Y)-\varepsilon^2}{C^2}
+\le P(|Y-EY|\ge\varepsilon)
+\le\frac{\operatorname{Var}(Y)}{\varepsilon^2}.
+\]
+下界还可与0取最大值，上界与1取最小值。
+
+\subsection*{习题5.3}
+
+\noindent\textbf{1.} 求下列联合分布的期望、方差、协方差与相关系数。
+
+\begin{center}
+\begin{tabular}{c|ccc}
+$Y\backslash X$&1&2&3\\\hline
+1&$1/6$&$1/9$&$1/18$\\
+2&$1/3$&$1/9$&$1/9$
+\end{tabular}
+\end{center}
+
+解：按现有题面，六格总和为 $8/9$，不是合法分布，无法直接计算概率意义下的数字特征。原参考解的 $X=3$ 边缘为 $5/18$，$Y=2$ 边缘为 $2/3$，且乘积为6的概率为 $2/9$；三者均指向末格应为 $2/9$ 而非 $1/9$。以下仅给出这一推定修复下的结果，原PDF待核。
+\begin{center}
+\begin{tabular}{c|ccc|c}
+$Y\backslash X$&1&2&3&边缘\\\hline
+1&$1/6$&$1/9$&$1/18$&$1/3$\\
+2&$1/3$&$1/9$&$2/9$&$2/3$\\\hline
+边缘&$1/2$&$2/9$&$5/18$&1
+\end{tabular}
+\end{center}
+按行列加权求和得 $EX=16/9,EX^2=35/9,EY=5/3,EY^2=3$。因此 $\operatorname{Var}(X)=59/81,\operatorname{Var}(Y)=2/9$。原解互换了两个变量的数字特征。联合加权和 $E(XY)=3$，故
+\[
+\operatorname{Cov}(X,Y)=3-\frac{16}{9}\frac53=\frac1{27},
+\qquad \rho=\frac1{\sqrt{118}}.
+\]
+
+\noindent\textbf{2.} 联合密度 $2-x-y$ 于单位正方形内部，其余为零，求全部一、二阶数字特征。
+
+解：密度非负，总积分1。由对称性，边缘密度均为 $3/2-t$（$0<t<1$）。所以 $EX=EY=5/12$、$EX^2=EY^2=1/4$，两方差均为 $11/144$。另有
+\[
+E(XY)=\int_0^1\int_0^1xy(2-x-y)dxdy=\frac16.
+\]
+故协方差 $-1/144$，相关系数 $-1/11$。
+
+\noindent\textbf{3.} $X,Y$ 独立同服从率 $\lambda>0$ 的指数分布，令 $W=3X+1$（$X\ge Y$）或 $W=6Y$（$X<Y$），求 $EW$。
+
+解：交换对称性及无平局性给出 $P(X\ge Y)=1/2$，且 $E[X\mathbf1_{\{X\ge Y\}}]=E[Y\mathbf1_{\{Y>X\}}]=E\max(X,Y)/2$。由最小值服从率 $2\lambda$ 的指数分布，
+$E\max(X,Y)=2/\lambda-1/(2\lambda)=3/(2\lambda)$。于是
+\[
+EW=\frac92 E\max(X,Y)+\frac12=\frac{27}{4\lambda}+\frac12.
+\]
+
+\noindent\textbf{4.} $X\sim\operatorname{Pois}(\lambda),Y\sim U(\lambda,\lambda+2)$，相关系数 $-1/2$，求 $W=X/3+Y/2$ 的期望与方差。
+
+解：$\lambda>0$ 才能定义题设相关系数。$EX=\lambda,EY=\lambda+1$，方差分别 $\lambda,1/3$，协方差 $-\frac12\sqrt{\lambda/3}$。由线性组合公式，
+\[
+EW=\frac{5\lambda}{6}+\frac12,\qquad
+\operatorname{Var}(W)=\frac{\lambda}{9}+\frac1{12}
+-\frac16\sqrt{\frac{\lambda}{3}}.
+\]
+期望不依赖相关性，方差必须保留交叉项。
+
+\noindent\textbf{5.} 两个独立标准正态变量的最大值与最小值之差，求其期望与方差。
+
+解：差等于 $|X-Y|$，而 $X-Y\sim N(0,2)$。标准正态 $Z$ 满足 $E|Z|=\sqrt{2/\pi},E|Z|^2=1$，故
+\[
+E|X-Y|=\frac2{\sqrt\pi},\qquad
+\operatorname{Var}(|X-Y|)=2-\frac4\pi.
+\]
+
+\noindent\textbf{6.} $X_1,\ldots,X_{10}$ 独立同分布，令 $U=\sum_{i=1}^6X_i,V=\sum_{i=5}^{10}X_i$，求相关系数。
+
+解：若共同方差 $\sigma^2>0$ 有限，两方差均为 $6\sigma^2$。只有共享的第5、6项产生协方差，故 $\operatorname{Cov}(U,V)=2\sigma^2$，$\rho=1/3$。若共同方差为零，相关系数未定义，原题仅写方差存在并不充分。
+
+\noindent\textbf{7.} $(X,Y)$ 协方差矩阵为 $\left(\begin{smallmatrix}1&1\\1&4\end{smallmatrix}\right)$，求 $U=X-2Y,V=2X-Y$ 的相关系数。
+
+解：由二次型计算，$\operatorname{Var}(U)=1+16-4=13$，$\operatorname{Var}(V)=4+4-4=4$。双线性展开得
+\[
+\operatorname{Cov}(U,V)=2-1-4+8=5,\quad
+\rho(U,V)=\frac5{2\sqrt{13}}.
+\]
+
+\noindent\textbf{8.} 若 $X,Y$ 独立且二阶矩有限，证明乘积方差公式。
+
+解：由独立性 $E(X^2Y^2)=EX^2EY^2$、$E(XY)=EX\,EY$。代入 $EX^2=\operatorname{Var}(X)+(EX)^2$ 及 $Y$ 对应式，展开并消去均值平方乘积，即
+\[
+\operatorname{Var}(XY)=\operatorname{Var}(X)\operatorname{Var}(Y)
++\operatorname{Var}(X)(EY)^2+\operatorname{Var}(Y)(EX)^2.
+\]
+
+\noindent\textbf{9.} 联合密度 $f(x,y)=p(x+y)/(x+y)$ 于 $x,y>0$，其中 $p$ 是正半轴密度，均值 $\mu$、方差 $\sigma^2$。求全部数字特征。
+
+解：取 $S=X+Y,T=X/S$，逆变换 $(st,s(1-t))$ 的雅可比绝对值为 $s$，故 $f_{S,T}=p(s)$（$s>0,0<t<1$）。于是 $S,T$ 独立，$S$ 密度 $p$，$T\sim U(0,1)$。令 $M_2=\mu^2+\sigma^2$，则
+\[
+EX=EY=\mu/2,\quad EX^2=EY^2=M_2/3,\quad E(XY)=M_2/6.
+\]
+因此两方差均为 $(\mu^2+4\sigma^2)/12$，协方差为 $(2\sigma^2-\mu^2)/12$。该变换同时验证了联合密度归一。
+
+\noindent\textbf{10.} $EX=EY=0,\operatorname{Var}(X)=\operatorname{Var}(Y)=1$，相关系数为 $\rho$，证明 $E\max(X^2,Y^2)\le1+\sqrt{1-\rho^2}$。
+
+解：由 $\max(a,b)=(a+b+|a-b|)/2$，
+\[
+E\max(X^2,Y^2)=1+\tfrac12E|(X+Y)(X-Y)|.
+\]
+Cauchy--Schwarz 给出后一项不超过
+$\frac12\sqrt{E(X+Y)^2E(X-Y)^2}=\sqrt{1-\rho^2}$。端点 $\rho=\pm1$ 时两平方几乎处处相等，结论仍成立。
+
+\noindent\textbf{11.} 证明含相关系数的二维 Chebyshev 不等式。
+
+解：假设两方差均为正且有限，定义标准化变量 $U=(X-EX)/\sqrt{\operatorname{Var}(X)}$、$V=(Y-EY)/\sqrt{\operatorname{Var}(Y)}$。事件至少一个绝对标准化偏差不小于 $\varepsilon>0$ 等价于 $\max(U^2,V^2)\ge\varepsilon^2$。由第10题与 Markov 不等式，
+\[
+P(|U|\ge\varepsilon\ \text{或}\ |V|\ge\varepsilon)
+\le\min\left(1,\frac{1+\sqrt{1-\rho^2}}{\varepsilon^2}\right).
+\]
+
+\noindent\textbf{12.} $n$ 个球独立均匀投入 $M\ge1$ 个盒子，求非空盒数 $K$ 的期望。
+
+解：令 $I_j$ 表示第 $j$ 盒非空，$K=\sum_{j=1}^M I_j$。某盒空的概率为 $(1-1/M)^n$，故
+\[
+EK=M[1-(1-1/M)^n].
+\]
+指示变量之间通常不独立，但线性期望不需要独立性。$n=0$ 时 $K=0$。若采用等可能占位向量模型，则 $M>1$ 时空盒概率为 $\binom{n+M-2}{M-2}/\binom{n+M-1}{M-1}$，需另行计算。
+
+\noindent\textbf{13.} $N$ 对同号卡片共 $2N$ 张，均匀移去 $m$ 张，求剩余完整数对数的期望。
+
+解：令 $r=2N-m$，对 $N\ge1$、$0\le m\le2N$，每对完整保留的概率为 $r(r-1)/[2N(2N-1)]$（$r=0,1$ 时为零）。用指示分解得
+\[
+EK=N\frac{r(r-1)}{2N(2N-1)}
+=\frac{(2N-m)(2N-m-1)}{2(2N-1)}.
+\]
+不要求各对保留事件独立。
+
+
+\subsection*{习题5.4}
+
+\noindent\textbf{1.} 独立同服从几何分布 $G(p)$ 的 $X,Y$，求给定 $X+Y=m$ 时 $X$ 的条件分布及期望。
+
+解：按本书从1开始的等待次数约定，$P(X=k)=pq^{k-1}$（$k\ge1,q=1-p$）。当 $0<p<1,m\ge2$ 时，各 $1\le k\le m-1$ 对应的联合概率均为 $p^2q^{m-2}$，故
+\[
+P(X=k\mid X+Y=m)=\frac1{m-1},\quad k=1,\ldots,m-1,
+\qquad E(X\mid X+Y=m)=m/2.
+\]
+若采用从0开始的失败次数约定，条件支持为 $0,\ldots,m$、概率 $1/(m+1)$，期望仍为 $m/2$。$p=1$ 时仅实际取值的和可条件化。
+
+\noindent\textbf{2.} 联合密度 $\lambda^2e^{-\lambda x}$ 于 $0<y<x$，求 $E(X\mid Y=y)$（$y>0,\lambda>0$）。
+
+解：$f_Y(y)=\int_y^\infty\lambda^2e^{-\lambda x}dx=\lambda e^{-\lambda y}$，所以条件密度为 $\lambda e^{-\lambda(x-y)}$（$x>y$）。即给定 $Y=y$ 后 $X-y$ 服从率 $\lambda$ 的指数分布，故 $E(X\mid Y=y)=y+1/\lambda$。
+
+\noindent\textbf{3.} $X\sim N(0,1)$，$Y$ 等概率取 $\pm1$，令 $Z=XY$，求 $Z$ 的分布并讨论 $X,Z$ 的相关与独立。
+
+解：原题没有明确 $X,Y$ 独立；若补充该条件，则由符号对称性 $Z\sim N(0,1)$。此时 $EX=EZ=0$ 且 $E(XZ)=E(X^2Y)=EX^2EY=0$，故不相关。然而 $|X|=|Z|$ 几乎处处，若独立则 $|X|,|Z|$ 也独立，取概率严格介于0与1的事件 $\{|X|\le1\}$ 会得到 $P(A)=P(A)^2$ 的矛盾，因此不独立。若不补充独立性，结论不成立：令 $Y$ 为 $X$ 的符号，则 $Y$ 仍等概率取 $\pm1$，但 $Z=|X|$ 并非标准正态。原件待核。
+
+\noindent\textbf{4.} 矿工每次在三个通道中独立等概率选择：第一条2小时到安全地带，第二、三条分别3、5小时返回起点，求总时间的期望。
+
+解：尝试次数 $N$ 服从成功率 $1/3$ 的几何分布，$EN=3$，总时间 $T\le5N$，因此 $ET<\infty$，可合法使用递推。设 $m=ET$，按首次选择条件化，
+\[
+m=\tfrac13\cdot2+\tfrac13(3+m)+\tfrac13(5+m),
+\quad m=10.
+\]
+即平均10小时。若选择策略随历史变化且不再均匀，须另建模型。
+
+\noindent\textbf{5.} 雌虫数 $N\sim\operatorname{Pois}(\lambda)$，每只产卵数的期望为 $\mu$，与 $N$ 独立；卵孵化概率为 $p$，求下一代幼虫总数的期望。
+
+解：设 $M_i$ 是第 $i$ 只雌虫产卵数，给定 $N$ 时各 $EM_i=\mu$。总卵数 $S=\sum_{i=1}^NM_i$ 满足 $E(S\mid N)=N\mu$，故 $ES=\lambda\mu$。给定卵数 $S$，幼虫总数 $L$ 的条件期望为 $pS$，故
+\[
+EL=pES=p\lambda\mu.
+\]
+计算均值无需各雌虫的产卵数相互独立，但需保证给定 $N$ 后的均值与题设一致。
+
+\noindent\textbf{6.} 若 $X$ 有偶密度且 $EX^2<\infty$，证明 $X,|X|$ 不相关而不独立。
+
+解：$EX=0$，$X|X|$ 是奇函数且绝对值为 $X^2$，可积，因此 $E(X|X|)=0$。由绝对连续性，$X$ 与 $|X|$ 都非退化，方差正且有限，故相关系数为0。但 $|X|$ 是 $X$ 的可测函数；若二者独立，则 $|X|$ 与自身独立，所有由其生成的事件概率均为0或1，迫使其几乎处处常值。绝对连续分布不可能集中在 $\{-c,c\}$，矛盾。
+
+\noindent\textbf{7.} $X_1\sim U(0,1)$，给定 $X_{i-1}=x$ 时 $X_i\sim U(x,x+1)$（$i=2,\ldots,n$），求 $EX_n$。
+
+解：条件期望为 $E(X_i\mid X_{i-1})=X_{i-1}+1/2$，且 $0\le X_i\le i$ 几乎处处，保证可积。取全期望得 $EX_i=EX_{i-1}+1/2$，初值 $EX_1=1/2$，故 $EX_n=n/2$。无需额外假设所有增量相互独立。
+
+\noindent\textbf{8.} $X,Y$ 独立同分布且取非负整数，证明给定 $X+Y=n$ 时两者的条件期望相同。
+
+解：仅在 $P(X+Y=n)>0$ 时条件期望由普通条件概率确定。令 $p_k=P(X=k)=P(Y=k)$，则
+\[
+E(X\mid X+Y=n)=
+\frac{\sum_{k=0}^n k p_kp_{n-k}}{\sum_{k=0}^n p_kp_{n-k}}.
+\]
+以 $k\mapsto n-k$ 换元，等于 $E(Y\mid X+Y=n)$。两期望相加等于 $n$，所以各为 $n/2$。原题的任意 $n$ 需加正概率条件。
+
+\noindent\textbf{9.} 独立同分布且可积的 $X,Y$，证明 $E(X\mid\sigma(X+Y))=E(Y\mid\sigma(X+Y))=(X+Y)/2$ 几乎处处。
+
+解：记 $S=X+Y,\mathcal G=\sigma(S)$。对任意 $A\in\mathcal G$，存在 Borel 集 $B$ 使 $A=\{S\in B\}$。由于 $(X,Y)$ 与 $(Y,X)$ 同分布，
+$E(X\mathbf1_A)=E(Y\mathbf1_A)$。由条件期望的积分刻画与几乎处处唯一性，两条件期望相等。其和为 $E(S\mid\mathcal G)=S$，故各为 $S/2$。证明实际只需交换性及可积性，不必独立。
+
+\noindent\textbf{10.} 对 $X\in L^2$，证明全方差公式。
+
+解：令 $M=E(X\mid\mathcal G)$，条件 Jensen 不等式给出 $EM^2\le EX^2$，故 $M\in L^2$。展开 $(X-M)^2$ 并利用条件期望性质，
+\[
+E[(X-M)^2\mid\mathcal G]=E(X^2\mid\mathcal G)-M^2.
+\]
+取期望，再加上 $\operatorname{Var}(M)=EM^2-(EX)^2$，得
+\[
+\operatorname{Var}(X)=E[\operatorname{Var}(X\mid\mathcal G)]
++\operatorname{Var}(E(X\mid\mathcal G)).
+\]
+可积性保证各项有限。交叉项消失也可解释为 $L^2$ 正交投影。
+
+\noindent\textbf{11.} 在 $[0,1]$ 的 Lebesgue 概率空间上，$X(\omega)=\omega$。$\mathcal G$ 由 $A=[0,1/2]$ 生成，$\mathcal H$ 由四个等长区间 $[0,1/4),[1/4,1/2),[1/2,3/4),[3/4,1]$ 生成。求条件期望并验证平滑公式。
+
+解：有限分割的条件期望在每个原子上等于该原子的平均值。于是可选
+\[
+E(X\mid\mathcal G)=
+\begin{cases}1/4,&0\le\omega\le1/2,\\3/4,&1/2<\omega\le1.\end{cases}
+\]
+$\mathcal H$ 的四原子上分别取 $1/8,3/8,5/8,7/8$，即四级阶梯函数。
+\textcolor{gray}{[原图待补：\href{https://cdn-mineru.openxlab.org.cn/result/2026-11-29/4d21c40f-8895-430f-97ea-b2f7ac656423/47322216cfa9039114708b0de797327de4968b1d5cefa37f9ab7ff5762c1db54.jpg}{MinerU 原始图像链接}]}
+
+须注意原题两种分割对单点 $1/2$ 的归属不同，按原样 $\mathcal G$ 不严格包含于 $\mathcal H$；但在零测集意义下它们等价于嵌套分割。把前两原子的平均值再平均，得 $1/4$；把后两原子的平均值再平均，得 $3/4$。故
+\[
+E(E(X\mid\mathcal H)\mid\mathcal G)=E(X\mid\mathcal G)\quad\text{a.s.}
+\]
+而 $E(X\mid\mathcal G)$ 有 $\mathcal H$ 可测的几乎处处相等版本，故
+\[
+E(E(X\mid\mathcal G)\mid\mathcal H)=E(X\mid\mathcal G)\quad\text{a.s.}
+\]
+若将 $A$ 改为 $[0,1/2)$，两代数严格嵌套，可直接用塔式性质。原题重复标号 $A_3$ 改为 $A_4$。
+
+
+\section*{§ 5.3 综合练习题}
+
+\noindent\textbf{1.} $X,Y$ 独立同服从 $N(0,1/2)$，求 $E|X-Y|$ 与方差。
+
+解：差服从 $N(0,1)$，绝对值具有半正态密度 $2\phi(t)$（$t>0$）。积分得 $E|X-Y|=\sqrt{2/\pi}$，二阶矩为1，方差 $1-2/\pi$。
+
+\noindent\textbf{2.} $\rho(X,Y)=0.6,\operatorname{Var}(X)=4,\operatorname{Var}(Y)=1$，求 $\operatorname{Var}(3X-2Y+1)$。
+
+解：协方差为 $0.6\cdot2\cdot1=1.2$，故
+\[
+\operatorname{Var}(3X-2Y+1)=9\cdot4+4\cdot1-12\cdot1.2=25.6.
+\]
+
+\noindent\textbf{3.} $X\sim\operatorname{Pois}(1)$，令 $I_k=\mathbf1_{\{X>k+1\}}$（$k=1,2$），求 $P(I_1=I_2)$ 与协方差。
+
+解：两指标仅在 $X=3$ 时不同，故 $P(I_1=I_2)=1-e^{-1}/6$。因为 $I_1I_2=I_2$，
+\[
+\operatorname{Cov}(I_1,I_2)=P(X>3)P(X\le2)
+=\left(1-\frac{8}{3e}\right)\frac{5}{2e}.
+\]
+原参考答案含不同的指数及第三个数值，与当前题设不对应，须核对原件。
+
+\noindent\textbf{4.} $EX=1,EY=2$，$P(X+Y<4)=0.7$、$P(X+Y\le2)=0.3$，用 Chebyshev 不等式估计和的方差。
+
+解：令 $S=X+Y$，$ES=3$。不交事件 $\{S\ge4\}$ 与 $\{S\le2\}$ 的概率均为0.3，故 $P(|S-3|\ge1)=0.6$。若方差有限，Chebyshev 不等式给出 $\operatorname{Var}(S)\ge0.6$；若二阶矩无穷，则该扩展意义下的下界仍成立。
+
+\noindent\textbf{5.} 若 $Y=aX+b$ 几乎处处，$a\ne0$ 且 $0<\operatorname{Var}(X)<\infty$，求相关系数。
+
+解：$\operatorname{Cov}(X,Y)=a\operatorname{Var}(X)$，$\operatorname{Var}(Y)=a^2\operatorname{Var}(X)$，故 $\rho=a/|a|$。
+
+\noindent\textbf{6.} $X\sim N(0,1),Y\sim N(1,4)$ 且相关系数为1。判断四个等式：A. $Y=-2X-1$；B. $Y=2X-1$；C. $Y=-2X+1$；D. $Y=2X+1$（均指几乎处处）。
+
+解：令 $U=X,V=(Y-1)/2$，两者均值0、方差1、协方差1，故 $E(U-V)^2=0$，即 $U=V$ 几乎处处。因此 $Y=2X+1$，选D，原参考答案B与均值矛盾。
+
+\noindent\textbf{7.} $X_1,\ldots,X_n$ 独立同分布，方差 $\sigma^2>0$，$\bar X=n^{-1}\sum_i X_i$。判断关于 $\operatorname{Cov}(X_1,\bar X)$ 与和差方差的四个选项。
+
+解：$\operatorname{Cov}(X_1,\bar X)=\sigma^2/n$，$\operatorname{Var}(\bar X)=\sigma^2/n$，所以
+\[
+\operatorname{Var}(X_1+\bar X)=\frac{n+3}{n}\sigma^2,\qquad
+\operatorname{Var}(X_1-\bar X)=\frac{n-1}{n}\sigma^2.
+\]
+原选项A为 $\sigma^2/n$，B为 $\sigma^2$，C为 $(n+2)\sigma^2/n$，D为 $(n+1)\sigma^2/n$。当 $n>1$ 时仅A正确；$n=1$ 时A、B均正确。原答案D错误。
+
+\noindent\textbf{8.} $(X,Y)$ 服从二维正态分布，均值为 $(0,-1)$，方差为 $(1,4)$，相关系数为0。判断：A. 独立；B. 不相关；C. $P(X-Y\le1)=1/2$；D. $aX+bY$（$ab\ne0$）服从一维正态分布。原题要求选择不正确项。
+
+解：二维正态零相关蕴含独立，故A、B正确。$X-Y\sim N(1,5)$，由对称性C正确。线性组合服从 $N(-b,a^2+4b^2)$，D亦正确。当前题面四项都成立，无可选的不正确项；原参考答案C不成立为错误选项，须核验原题参数和符号。
+
+\noindent\textbf{9.} 独立伯努利试验成功率 $p$，令 $T$ 为成功、失败均出现时的试验次数，$L$ 为首个游程长度，求各自期望及方差。
+
+解：设 $q=1-p,0<p<1$，则 $T=L+1$。给定首次成功，$L\sim G(q)$；给定首次失败，$L\sim G(p)$（从1开始）。因此
+\[
+EL=p/q+q/p=\frac{p^2+q^2}{pq},\quad ET=1+EL=\frac{1-pq}{pq}.
+\]
+由全方差公式，
+\[
+\begin{aligned}
+\operatorname{Var}(L)&=p\frac{p}{q^2}+q\frac{q}{p^2}
++pq(1/q-1/p)^2\\
+&=\frac{q}{p^2}+\frac{p}{q^2}-2.
+\end{aligned}
+\]
+$\operatorname{Var}(T)=\operatorname{Var}(L)$，因为二者相差常数1。原参考答案给出不同甚至可能为负的方差，应以此恒等式修正。$p=0,1$ 时两种结果不会均出现，首游程无限长。
+
+\noindent\textbf{10.} $f(x)=\lambda e^{-\lambda|x|}/2$（$\lambda>0$），求期望与方差。
+
+解：偶密度且 $E|X|=1/\lambda<\infty$，故 $EX=0$。二阶矩
+$\lambda\int_0^\infty x^2e^{-\lambda x}dx=2/\lambda^2$，即方差。不能只靠奇函数对称性而忽略绝对收敛。
+
+\noindent\textbf{11.} 在长 $a>0$ 的线段上独立均匀取两点，求距离 $D$ 的 $n$ 阶矩；再独立均匀取 $n$ 点，求极差 $R$ 的期望。
+
+解：（1）对 $0<d<a$，距离大于 $d$ 的区域是边长 $a-d$ 的两个直角三角形，故 $P(D>d)=(1-d/a)^2$。密度为 $2(a-d)/a^2$，所以对整数 $n\ge0$，
+\[
+ED^n=\frac2{a^2}\int_0^a d^n(a-d)dd
+=\frac{2a^n}{(n+1)(n+2)}.
+\]
+（2）最小值尾概率为 $(1-t/a)^n$，最大值分布函数为 $(t/a)^n$（$0<t<a$），故期望分别 $a/(n+1),na/(n+1)$。相减得 $ER=a(n-1)/(n+1)$（$n\ge1$）。
+
+\noindent\textbf{12.} 在三角形两边 $AB,AC$ 上独立均匀取 $P,Q$，证明四边形 $PBCQ$ 的面积期望为原面积的 $3/4$。
+
+解：令 $U=AP/AB,V=AQ/AC$，二者独立均匀于 $(0,1)$。同夹角面积公式给出 $S_{APQ}=UV S_{ABC}$，故 $ES_{APQ}=S_{ABC}/4$。用原面积减去该面积即得。若两边取点相关，单凭均匀边缘分布不保证结论。
+
+\noindent\textbf{13.} $X\sim\operatorname{Pois}(\lambda)$，求 $r$ 阶下降阶乘矩（整数 $r\ge2$）。
+
+解：
+\[
+E[X(X-1)\cdots(X-r+1)]
+=e^{-\lambda}\sum_{k=r}^\infty
+\frac{\lambda^k}{(k-r)!}=\lambda^r.
+\]
+$\lambda=0$ 时结果也成立。由该式可重建任意整数阶普通矩。
+
+\noindent\textbf{14.} 若密度关于 $a$ 对称且期望有限，证明 $EX=a$。
+
+解：令 $Z=X-a$，则密度为偶函数，且 $E|Z|\le E|X|+|a|<\infty$。正负两半轴积分抵消，$EZ=0$，故 $EX=a$。
+
+\noindent\textbf{15.} $X,Y$ 独立同服从 $N(0,\sigma^2)$，求半径、差的绝对值的期望和方差，以及 $\max(|X|,|Y|)$ 的方差。
+
+解：当 $\sigma>0$，（1）$R=\sqrt{X^2+Y^2}$ 服从尺度 $\sigma$ 的 Rayleigh 分布，由 Gamma 积分得 $ER=\sigma\sqrt{\pi/2}$，$ER^2=2\sigma^2$，故方差 $(2-\pi/2)\sigma^2$。
+（2）$X-Y\sim N(0,2\sigma^2)$，故 $E|X-Y|=2\sigma/\sqrt\pi$，方差 $2(1-2/\pi)\sigma^2$。
+（3）恒等式
+\[
+\max(|X|,|Y|)=\frac{|X+Y|+|X-Y|}{2}
+\]
+逐点成立。和与差是零协方差的联合正态变量，故独立；其绝对值也独立。方差为两相同半正态方差之和的 $1/4$，即 $(1-2/\pi)\sigma^2$。$\sigma=0$ 时均退化为零。
+
+\noindent\textbf{16.} 联合密度为 $1/2$ 于 $|x|+|y|\le1$，求均值、方差、协方差，并判定独立性。
+
+解：菱形面积为2，密度归一。边缘密度均为 $1-|t|$（$|t|<1$），故均值0，二阶矩 $2\int_0^1t^2(1-t)dt=1/6$。联合密度关于任一坐标反射对称，$E(XY)=0$，协方差0，因此不相关。但两个坐标同时位于 $(0.6,0.8)$ 时联合概率为零，边缘概率均为正，故不独立。
+
+\noindent\textbf{17.} 每包商品附一张卡，$N$ 种卡独立等概率出现，求集齐全部卡所需购买次数的期望。
+
+解：已经收集 $i$ 种时，新卡概率为 $(N-i)/N$，直到下一种新卡的等待次数期望为 $N/(N-i)$。分解总等待时间并用期望线性，
+\[
+ET=\sum_{i=0}^{N-1}\frac{N}{N-i}=N\sum_{j=1}^N\frac1j.
+\]
+各等待时间无需再证明独立即可计算均值。若卡片出现概率不均匀，则不能沿用该式。
+
+\noindent\textbf{18.} $n$ 球独立均匀投入 $N$ 盒，求空盒数 $K$ 的期望与方差。
+
+解：设 $I_j$ 为空盒指示变量。对 $N\ge2,n\ge1$，令 $a=(1-1/N)^n,b=(1-2/N)^n$，则 $EI_j=a$、$E(I_iI_j)=b$（$i\ne j$）。因此
+\[
+EK=Na,\qquad \operatorname{Var}(K)=Na(1-a)+N(N-1)(b-a^2).
+\]
+第二项反映空盒事件的相关性，不能按二项分布直接求方差。$n=0$ 时 $K=N$，$N=1,n\ge1$ 时 $K=0$，方差皆为零。
+
+\noindent\textbf{19.} 两个相同均值 $\mu$、方差 $\sigma^2$ 的正态变量，分别在独立情形和联合正态相关系数为 $\rho$ 时求最大值期望，并在独立情形求最小值期望。
+
+解：逐点有 $\max(X,Y)=(X+Y+|X-Y|)/2$，最小值相应取减号。联合正态时 $X-Y\sim N(0,2\sigma^2(1-\rho))$，故
+\[
+E\max(X,Y)=\mu+\sigma\sqrt{\frac{1-\rho}{\pi}},\qquad
+E\min(X,Y)=\mu-\sigma\sqrt{\frac{1-\rho}{\pi}}.
+\]
+独立时 $\rho=0$ 即得题目第一问。$\rho=1$ 时差退化为零，公式按连续极限仍成立。
+
+\noindent\textbf{20.} 正的独立同分布变量 $X_1,\ldots,X_n$，证明前 $k$ 项和占总和比例的期望为 $k/n$。
+
+解：令 $S=\sum_iX_i>0$，$Z_i=X_i/S$。由交换性，$Z_i$ 同分布，且 $0\le Z_i\le1$ 保证可积。因 $\sum_iZ_i=1$，得 $EZ_i=1/n$，于是 $E(\sum_{i=1}^k X_i/S)=k/n$。无需假定 $EX_i$ 有限。
+
+\noindent\textbf{21.} $EX=\mu,EX^2=\sigma^2<\infty$，证明两侧单尾界 $P(X-\mu>\varepsilon)$、$P(X-\mu<-\varepsilon)$ 均不超过 $\sigma^2/(\sigma^2+\varepsilon^2)$。
+
+解：令 $Z=X-\mu$，$v=EZ^2=\sigma^2-\mu^2$。对 $t\ge0,\varepsilon>0$，在 $Z>\varepsilon$ 上 $(Z+t)^2>(\varepsilon+t)^2$，故
+\[
+P(Z>\varepsilon)\le\frac{v+t^2}{(\varepsilon+t)^2}.
+\]
+令 $t=v/\varepsilon$ 得 Cantelli 界 $v/(v+\varepsilon^2)$；对 $-Z$ 同理。因 $v\le\sigma^2$，原题所给较弱的界成立。如果原题本意为方差 $\sigma^2$，则直接等于 Cantelli 界。$v=0$ 时两尾概率均为0。
+
+\noindent\textbf{22.} 独立同分布序列 $X_i$，共同方差 $0<\sigma^2<\infty$。求两个长度 $n$、起点相差 $m$ 的部分和的相关系数；再求不同样本残差 $X_i-\bar X,X_j-\bar X$ 的相关系数。
+
+解：（1）设 $m$ 为非负整数，两个和分别为 $\sum_{i=1}^n X_i$、$\sum_{i=1}^nX_{m+i}$。共同项数 $\max(n-m,0)$，故协方差为该数乘 $\sigma^2$，两方差均为 $n\sigma^2$，相关系数为 $\max(1-m/n,0)$。
+（2）当 $n\ge2,1\le i<j\le n$，
+\[
+\begin{aligned}
+\operatorname{Var}(X_i-\bar X)&=(1-1/n)\sigma^2,\\
+\operatorname{Cov}(X_i-\bar X,X_j-\bar X)&=-\sigma^2/n.
+\end{aligned}
+\]
+故相关系数为 $-1/(n-1)$。原题写 $0\le i<j\le n$，但序列从1开始，$X_0$ 未定义；若额外定义独立同分布的 $X_0$，其与样本内残差的协方差为0，相关系数为0（$n\ge2$）。$n=1$ 或共同方差为0时有关零方差残差的相关系数未定义。
+
+\noindent\textbf{23.} 联合密度为2于 $0<x<y<1$，其余为零，求两个方向条件期望。
+
+解：边缘 $f_Y(y)=2y$、$f_X(x)=2(1-x)$，均在 $(0,1)$。给定 $Y=y$ 时 $X$ 在 $(0,y)$ 均匀，给定 $X=x$ 时 $Y$ 在 $(x,1)$ 均匀。因此
+\[
+E(X\mid Y)=Y/2,\qquad E(Y\mid X)=(X+1)/2\quad\text{a.s.}
+\]
+在边缘密度为正的点，条件函数分别为 $y/2,(x+1)/2$。零概率端点不要求唯一。
+
+\noindent\textbf{24.} $X,Y$ 独立同服从率 $\lambda>0$ 的指数分布，求给定 $X+Y=z$ 的条件方差。
+
+解：令 $S=X+Y$，逆变换 $(x,s-x)$ 雅可比为1，联合密度 $f_{X,S}(x,s)=\lambda^2e^{-\lambda s}$（$0<x<s$）。边缘 $f_S(s)=\lambda^2se^{-\lambda s}$，故 $X\mid S=s$ 在 $(0,s)$ 均匀。对于 $z>0$，
+\[
+E(X\mid S=z)=z/2,\qquad
+\operatorname{Var}(X\mid S=z)=z^2/12.
+\]
+于是条件方差随机变量可写为 $S^2/12$。条件分布不依赖共同率参数。
+
+
+\chapter{特征函数}
+
+\section*{§ 6.1 学习指导}
+
+\subsection*{特征函数、唯一性与反演}
+
+对任意实随机变量 $X$，定义 $\varphi_X(t)=E e^{\mathrm i tX}$（$t\in\mathbb R$）。由于被积函数绝对值恒为1，特征函数总存在，且 $\varphi(0)=1$、$|\varphi(t)|\le1$、$\varphi(-t)=\overline{\varphi(t)}$。由控制收敛定理，它一致连续，因为
+$|\varphi(t+h)-\varphi(t)|\le E|e^{\mathrm ihX}-1|\to0$。其正定性来自
+\[
+\sum_{j,k=1}^m c_j\overline{c_k}\varphi(t_j-t_k)
+=E\left|\sum_{j=1}^m c_j e^{\mathrm it_jX}\right|^2\ge0.
+\]
+这里系数 $c_j$ 可以是复数。Bochner 定理断言，连续于原点、归一化且正定的函数恰为概率测度的特征函数。
+
+特征函数唯一确定分布。若 $a<b$ 是分布函数 $F$ 的连续点，Lévy 反演公式为
+\[
+F(b)-F(a)=\lim_{T\to\infty}\frac1{2\pi}
+\int_{-T}^T\frac{e^{-\mathrm ita}-e^{-\mathrm itb}}{\mathrm it}
+\varphi(t)\,dt.
+\]
+$t=0$ 处按连续延拓取 $b-a$；若端点存在原子，右端等于 $P(a<X<b)+[P(X=a)+P(X=b)]/2$，不能直接写为 $F(b)-F(a)$。若 $\varphi\in L^1(\mathbb R)$，则分布有连续密度
+$f(x)=(2\pi)^{-1}\int_{\mathbb R}e^{-\mathrm itx}\varphi(t)dt$。唯一性也可通过与方差趋于零的正态密度卷积、应用 Fourier 反演并取弱极限来说明。
+
+若 $E|X|^k<\infty$，可由控制收敛在积分号下求导，$\varphi^{(j)}(0)=\mathrm i^jEX^j$（$j\le k$）。反过来不能把任意阶导数存在直接当作相应绝对矩有限。对二阶矩，若 $(1-\operatorname{Re}\varphi(t))/t^2$ 在原点有有限极限，则 Fatou 引理给出 $EX^2/2$ 不超过该极限，再用控制收敛得到等号。特别地，有限二阶矩推出
+$\varphi(t)=1+\mathrm itEX-\frac12t^2EX^2+o(t^2)$。
+
+\subsection*{卷积、联合特征函数与正态分布}
+
+随机向量 $Z$ 的特征函数为 $\varphi_Z(u)=E e^{\mathrm i u^\mathsf T Z}$。对 $(X,Y)$，和的特征函数为 $\varphi_{X,Y}(t,t)$。独立性等价于对所有实数 $s,t$ 有
+\[
+\varphi_{X,Y}(s,t)=\varphi_X(s)\varphi_Y(t).
+\]
+必要性来自乘积测度，充分性来自多维特征函数唯一性。仅在对角线 $s=t$ 上成立不足以推出独立；它只说明和的分布等于边缘分布的卷积。可参看本章综合练习第2题的反例。
+
+多维正态分布可由特征函数
+$\exp(\mathrm i u^\mathsf T\mu-\frac12u^\mathsf T\Sigma u)$ 刻画，其中 $\Sigma$ 对称半正定，允许退化分布。线性变换 $AZ+b$ 的均值与协方差为 $A\mu+b,A\Sigma A^\mathsf T$。联合正态且协方差矩阵为对角矩阵时，特征函数分解，分量相互独立；仅各边缘为正态且不相关则不够。
+
+\subsection*{矩母函数、概率母函数与弱收敛}
+
+矩母函数 $M_X(t)=Ee^{tX}$ 可能为无穷；若在原点的某开邻域有限，则唯一确定分布，并可在该邻域内求导获得矩。对非负整数变量，概率母函数 $G_X(z)=Ez^X=\sum_{k\ge0}P(X=k)z^k$ 至少在 $|z|\le1$ 上绝对收敛（约定 $z^0=1$）。独立和对应函数乘积，但求矩时需检查有限性；概率母函数在1处的左导数给出下降阶乘矩，允许为正无穷。
+
+Lévy 连续性定理说明：若概率测度弱收敛，则特征函数逐点收敛；反之，若一列特征函数逐点收敛到在原点连续的函数，则该极限为特征函数且对应分布弱收敛。原点连续性不可省略。例如 $N(0,n)$ 的特征函数在非零点趋零，而在原点恒为1，其逐点极限不连续，故并不对应概率分布。该定理将在第七章用于中心极限定理。
+
+\section*{§ 6.2 习题解答}
+
+\subsection*{习题6.1}
+
+\noindent\textbf{1.} 求两分布列的特征函数：（1）$-1,1$ 各取概率 $1/2$；（2）$-1,0,1$ 概率分别为 $1/4,1/2,1/4$。
+
+解：按定义对各质量点加权求和：
+\[
+\varphi_1(t)=\tfrac12(e^{-\mathrm it}+e^{\mathrm it})=\cos t,\qquad
+\varphi_2(t)=\tfrac12(1+\cos t)=\cos^2(t/2).
+\]
+两函数在原点均为1。
+
+\noindent\textbf{2.} Gamma 分布密度为 $\lambda^r x^{r-1}e^{-\lambda x}/\Gamma(r)$（$x>0,\lambda,r>0$），求特征函数。
+
+解：对复数 $z$ 满足 $\operatorname{Re}z>0$，Gamma 积分为
+$\int_0^\infty x^{r-1}e^{-zx}dx=\Gamma(r)z^{-r}$，可由正实轴换元及右半平面的解析延拓得到，复幂取右半平面连续对数。因此
+\[
+\varphi(t)=\frac{\lambda^r}{(\lambda-\mathrm it)^r}
+=(1-\mathrm it/\lambda)^{-r}.
+\]
+参数采用形状 $r$、率 $\lambda$，非尺度参数。
+
+\noindent\textbf{3.} 密度为 $e^{-|x|}/2$，求特征函数。
+
+解：在正负半轴分别积分，
+\[
+\varphi(t)=\frac12\left(\frac1{1-\mathrm it}+
+\frac1{1+\mathrm it}\right)=\frac1{1+t^2}.
+\]
+密度偶对称，结果为实偶函数。
+
+\noindent\textbf{4.} 已知 $\varphi(t)=(1+e^{\mathrm it})^4/16$，求期望与方差。
+
+解：$ (1+e^{\mathrm it})/2$ 为公平 Bernoulli 变量的特征函数。由独立和及唯一性，$X\sim B(4,1/2)$，故 $EX=2,\operatorname{Var}(X)=1$。亦可先由展开识别有限支持，再合法使用导数公式。
+
+\noindent\textbf{5.} 若特征函数满足 $\varphi(t)=1+o(t^2)$（$t\to0$），证明 $\varphi\equiv1$。
+
+解：不预设二阶矩存在。令 $t_n\ne0,t_n\to0$，由 Fatou 引理，
+\[
+\frac12EX^2
+=E\lim_{n\to\infty}\frac{1-\cos(t_nX)}{t_n^2}
+\le\liminf_{n\to\infty}\frac{1-\operatorname{Re}\varphi(t_n)}{t_n^2}=0.
+\]
+故 $X=0$ 几乎处处，特征函数恒为1。若直接从形式上的二阶 Taylor 系数推出 $EX^2=0$ 而未证明矩存在，则论证不完整。
+
+\noindent\textbf{6.} 证明特征函数为实值当且仅当分布关于0对称。
+
+解：$\varphi_{-X}(t)=\varphi_X(-t)=\overline{\varphi_X(t)}$。若 $\varphi_X$ 实值，则两特征函数相同，由唯一性得 $X$ 与 $-X$ 同分布；反向直接成立。用分布函数表达即 $F(x)=1-F((-x)-)$，原子存在时左极限不可省略。
+
+\noindent\textbf{7.} $a_k\ge0,\sum_{k\ge0}a_k=1$，判断 $\sum_{k\ge0}a_ke^{\mathrm ikt}$ 与 $\sum_{k\ge0}a_k\cos kt$ 是否为特征函数。
+
+解：第一式对应非负整数分布 $P(X=k)=a_k$。第二式对应对称分布
+$P(Y=0)=a_0$、$P(Y=k)=P(Y=-k)=a_k/2$（$k\ge1$）。两级数由 Weierstrass 判别法一致绝对收敛，质量非负且总和1，故均为特征函数。
+
+\noindent\textbf{8.} 直接判断 $\cos t$ 与 $\sin t/t$ 的正定性（后者在0处定义为1）。
+
+解：任取复数 $c_j$ 和实数 $t_j$，有
+\[
+\begin{aligned}
+\sum_{j,k}c_j\overline{c_k}\cos(t_j-t_k)
+&=\tfrac12\left|\sum_j c_je^{\mathrm it_j}\right|^2
++\tfrac12\left|\sum_j c_je^{-\mathrm it_j}\right|^2\ge0,\\
+\sum_{j,k}c_j\overline{c_k}\frac{\sin(t_j-t_k)}{t_j-t_k}
+&=\tfrac12\int_{-1}^1\left|\sum_j c_je^{\mathrm it_jx}\right|^2dx\ge0.
+\end{aligned}
+\]
+第二式使用 $\sin u/u=\frac12\int_{-1}^1e^{\mathrm iux}dx$，包含 $u=0$ 的连续延拓。两者正定，分别对应公平正负1与 $U(-1,1)$。
+
+\noindent\textbf{9.} 证明 $1-\operatorname{Re}\varphi(2t)\le4[1-\operatorname{Re}\varphi(t)]$。
+
+解：对任意实数 $u$，
+$1-\cos2u=2(1-\cos u)(1+\cos u)\le4(1-\cos u)$。令 $u=tX$，取期望即可，不需要矩存在。
+
+\noindent\textbf{10.} 若 $\varphi$ 为特征函数，证明 $\int_0^1\varphi(ut)du$ 和 $\int_0^\infty e^{-u}\varphi(ut)du$ 均为特征函数。
+
+解：设 $X$ 具有特征函数 $\varphi$，另取与 $X$ 独立的 $U\sim U(0,1)$、$V\sim\operatorname{Exp}(1)$。条件化得
+\[
+\varphi_{UX}(t)=\int_0^1\varphi(ut)du,\qquad
+\varphi_{VX}(t)=\int_0^\infty e^{-u}\varphi(ut)du.
+\]
+被积函数绝对值由相应概率密度控制，故交换积分合法。这给出两函数对应的实际概率模型。
+
+\subsection*{习题6.2}
+
+\noindent\textbf{1.} 若 $\varphi(t)=(\sin t/t)^2$，求分布。
+
+解：$\sin t/t$ 是 $U(-1,1)$ 的特征函数，因此平方对应两个独立均匀变量之和。卷积为
+\[
+f(x)=\begin{cases}(2-|x|)/4,&|x|<2,\\0,&\text{其他}.\end{cases}
+\]
+有效积分长度为两个区间 $(-1,1)$ 与 $(x-1,x+1)$ 的交长，故所得为归一化的三角密度。
+
+\noindent\textbf{2.} 用特征函数证明负二项与 Gamma 分布的再生性。
+
+解：（1）按本书总等待次数约定，$NB(r,p)$ 是 $r$ 次成功的等待时间（$r$ 为正整数），特征函数为 $[pe^{\mathrm it}/(1-qe^{\mathrm it})]^r$，$q=1-p$。独立同成功率两变量的特征函数相乘，形状参数相加，故 $NB(r_1+r_2,p)$。若按失败次数定义，则特征函数去掉分子中的 $e^{\mathrm it}$，再生性同样成立。
+（2）Gamma 分布形状 $r>0$、率 $\lambda>0$ 的特征函数为 $(1-\mathrm it/\lambda)^{-r}$。在相同率参数下，独立和的特征函数为 $(1-\mathrm it/\lambda)^{-(r_1+r_2)}$。由唯一性即为形状 $r_1+r_2$ 的 Gamma 分布。
+
+\noindent\textbf{3.} $X_1,\ldots,X_n$ 独立同服从标准 Cauchy 分布，证明样本均值仍服从标准 Cauchy 分布。
+
+解：标准 Cauchy 特征函数为 $e^{-|t|}$。于是
+$\varphi_{\bar X}(t)=\prod_{k=1}^n e^{-|t/n|}=e^{-|t|}$，由唯一性结论成立。标准 Cauchy 无有限期望，不能误用要求可积的大数定律。
+
+\noindent\textbf{4.} $X_1,\ldots,X_n$ 独立同服从 $N(\mu,\sigma^2)$，证明 $\bar X\sim N(\mu,\sigma^2/n)$。
+
+解：独立性及缩放公式给出
+\[
+\varphi_{\bar X}(t)=
+\left[\exp(\mathrm i\mu t/n-\sigma^2t^2/(2n^2))\right]^n
+=\exp(\mathrm i\mu t-\sigma^2t^2/(2n)).
+\]
+由正态特征函数的形式与唯一性得结论。$\sigma^2=0$ 时均值退化在 $\mu$，公式仍成立。
+
+% 原识别稿由习题6.2直接进入习题6.4，未见习题6.3；不虚构缺失题目。
+
+
+\subsection*{习题6.4}
+
+\noindent\textbf{1.} 联合密度为两个二维正态密度的等权混合：
+\[
+f(x,y)=\frac{e^{-2(x^2-xy+y^2)/3}+e^{-2(x^2+xy+y^2)/3}}{2\sqrt3\pi}.
+\]
+求边缘、相关系数及独立性。
+
+解：两个分量的均值向量均为零、方差均为1，相关系数分别为 $1/2,-1/2$。两分量的边缘均为标准正态，因此混合后的边缘仍为标准正态。全期望给出 $E(XY)=\frac12(1/2)+\frac12(-1/2)=0$，故相关系数为0。联合密度在原点取 $1/(\sqrt3\pi)$，边缘密度乘积为 $1/(2\pi)$，二者不等；由连续性可知在原点附近正面积区域上亦不等，故不独立。这也证明该混合分布不是联合正态分布。
+
+\noindent\textbf{2.} 独立标准正态 $X_1,X_2,X_3$，证明
+\[
+Y_1=(X_1-X_2)/\sqrt2,\quad
+Y_2=(X_1+X_2-2X_3)/\sqrt6,\quad
+Y_3=(X_1+X_2+X_3)/\sqrt3
+\]
+相互独立且均标准正态。
+
+解：三个系数行向量的长度均为1，内积两两为0。以它们为行构造矩阵 $A$，则 $AA^\mathsf T=I_3$。原向量特征函数为 $\exp(-\|t\|^2/2)$，变换后的为 $\exp(-\|A^\mathsf Tt\|^2/2)=\prod_{j=1}^3e^{-t_j^2/2}$。由联合特征函数唯一性及分解判据，三个分量独立且标准正态。
+
+\noindent\textbf{3.} $(X,Y)$ 联合正态，证明 $(aX+bY,cX+dY)$ 联合正态，其中 $ad-bc\ne0$。
+
+解：设 $Z=(X,Y)^\mathsf T$ 的均值、协方差为 $\mu,\Sigma$，令 $A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$。则
+\[
+\varphi_{AZ}(t)=\varphi_Z(A^\mathsf Tt)
+=\exp(\mathrm it^\mathsf TA\mu-t^\mathsf TA\Sigma A^\mathsf Tt/2).
+\]
+因此新向量联合正态，均值 $A\mu$、协方差 $A\Sigma A^\mathsf T$。若 $\Sigma$ 正定且 $A$ 可逆，新协方差正定；若允许退化正态，则不要求 $A$ 可逆。原题行列式条件仅为保证非退化变换。
+
+\subsection*{习题6.5}
+
+\noindent\textbf{1.} 求 $N(\mu,\sigma^2)$ 的矩母函数并证明再生性。
+
+解：对 $\sigma>0$，配方积分得到
+\[
+M(t)=\int_{\mathbb R}\frac{e^{tx-(x-\mu)^2/(2\sigma^2)}}{\sigma\sqrt{2\pi}}dx
+=e^{\mu t+\sigma^2t^2/2},\qquad t\in\mathbb R.
+\]
+独立正态变量的矩母函数相乘，指数中均值与方差分别相加。由原点邻域的矩母函数唯一性，独立和为正态，均值、方差为各自之和。退化正态也符合公式。
+
+\noindent\textbf{2.} 用矩母函数证明二项、泊松、负二项分布再生性。
+
+解：二项 $B(n,p)$ 的矩母函数为 $(1-p+pe^t)^n$，泊松 $\operatorname{Pois}(\lambda)$ 为 $\exp[\lambda(e^t-1)]$，总等待次数约定下的负二项 $NB(r,p)$ 为
+\[
+M(t)=\left(\frac{pe^t}{1-qe^t}\right)^r,\qquad qe^t<1,\quad q=1-p.
+\]
+负二项公式由几何等待时间独立相加获得。独立和的矩母函数为乘积，故在相同 $p$ 下二项的试验次数、负二项的形状相加，泊松的率参数相加。所有公式均在原点邻域有限，可用唯一性；若成功率不同，通常不具有所述再生性。
+
+\noindent\textbf{3.} 若 $M(t)=Ee^{tX}$，证明 $P(X\ge0)\le M(t)$（$t>0$）。
+
+解：在 $X\ge0$ 上 $e^{tX}\ge1$，故 $\mathbf1_{\{X\ge0\}}\le e^{tX}$。取期望即得。若 $M(t)=\infty$，界仅为平凡的扩展实数不等式。推广到阈值 $x$ 得 $P(X\ge x)\le e^{-tx}M(t)$。
+
+\noindent\textbf{4.} 非负整数变量母函数为 $A(z)$，求数列 $P(X>n)$ 与 $P(X=2n)$ 的生成函数（$n\ge0$）。
+
+解：设 $p_k=P(X=k)$。当 $|z|<1$ 时，绝对收敛允许交换求和，
+\[
+\sum_{n\ge0}P(X>n)z^n
+=\sum_{k\ge1}p_k\sum_{n=0}^{k-1}z^n
+=\frac{1-A(z)}{1-z}.
+\]
+对偶数系数，用奇偶消去：
+\[
+\sum_{n\ge0}p_{2n}z^n
+=\frac{A(\sqrt z)+A(-\sqrt z)}2.
+\]
+后一式不依赖平方根分支，在 $|z|\le1$ 有意义。它一般不是概率母函数（在1处的值是偶数概率，未必为1），而是所给数列的生成函数。
+
+\noindent\textbf{5.} 用概率母函数证明二项与泊松分布再生性。
+
+解：二项母函数 $G(z)=(q+pz)^n$ 由二项式定理得到，泊松母函数 $G(z)=\exp[\lambda(z-1)]$ 由指数级数得到。独立和的母函数为乘积；前者在共同 $p$ 下指数 $n$ 相加，后者 $\lambda$ 相加。比较幂级数系数即得独立和的分布，无需矩母函数唯一性定理。
+
+\noindent\textbf{6.} 从1至10独立均匀有放回取7个数，求和等于20的概率。
+
+解：单次母函数 $(z+\cdots+z^{10})/10$。令各取值减1，则求七个 $0,\ldots,9$ 的整数和为13的方案数。无限制非负解有 $\binom{19}6$ 个，减去某一项至少10的方案 $7\binom96$ 个；不可能两项同时至少10。因此
+\[
+P=\frac{\binom{19}6-7\binom96}{10^7}
+=\frac{26544}{10^7}=0.0026544.
+\]
+
+\noindent\textbf{7.} 三位号码000至999等概率，求数字和为9的概率。
+
+解：每个数字可为0至9。和为9的非负整数三元组自动满足每项不超过9，故由隔板法有 $\binom{11}2=55$ 个。概率 $55/1000=0.055$。街头遇到某辆车的实际概率未必均匀，此解采用题意的号码均匀模型。
+
+\noindent\textbf{8.} 独立非负整数变量 $X,Y$ 的母函数分别为 $A(z),B(z)$，证明 $P(X-Y=k)$ 是 $A(z)B(1/z)$ 的 $z^k$ 系数。
+
+解：在单位圆 $z=e^{\mathrm it}$ 上，两个级数的绝对和均为1，故双重级数可按指数重排：
+\[
+A(z)B(1/z)=\sum_{i,j\ge0}P(X=i)P(Y=j)z^{i-j}
+=\sum_{k\in\mathbb Z}P(X-Y=k)z^k.
+\]
+这在单位圆上是绝对收敛 Fourier 级数；若未给额外指数矩，不能假定存在包含单位圆的开环域。系数亦可通过乘以 $e^{-\mathrm ikt}$ 后在 $[-\pi,\pi]$ 积分并除以 $2\pi$ 提取。
+
+\noindent\textbf{9.} 甲乙各独立抛公平硬币 $n$ 次，求甲正面次数比乙多 $k$ 的概率。
+
+解：设正面数为 $X,Y$。差的生成函数为
+\[
+4^{-n}(1+z)^n(1+z^{-1})^n
+=4^{-n}z^{-n}(1+z)^{2n}.
+\]
+故 $P(X-Y=k)=4^{-n}\binom{2n}{n+k}$，$-n\le k\le n$，其余为0。该式对称且求和为1。
+
+\noindent\textbf{10.} 六位号码000000至999999均匀，求前三位与后三位数字和相等的概率。
+
+解：令 $H(z)=1+z+\cdots+z^9$。所求计数为 $H(z)^3H(z^{-1})^3$ 的常数项。因 $H(z^{-1})=z^{-9}H(z)$，等于 $H(z)^6$ 的 $z^{27}$ 系数。展开 $(1-z^{10})^6(1-z)^{-6}$ 得
+\[
+\begin{aligned}
+[z^{27}]H(z)^6
+&=\binom{32}5-6\binom{22}5+15\binom{12}5\\
+&=55252.
+\end{aligned}
+\]
+故概率 $55252/10^6=0.055252$，与原题给定结果一致。
+
+
+\section*{§ 6.3 综合练习题}
+
+\noindent\textbf{1.} 若 $X$ 的特征函数为 $\varphi(t)$，识别 $\overline{\varphi(t)}$、$\varphi(t/a)$（$a\ne0$）、$\varphi(t)^2$ 对应的分布。
+
+解：第一式为 $-X$ 的特征函数，第二式为 $X/a$ 的特征函数。第三式为 $X+X'$ 的特征函数，其中 $X'$ 是与 $X$ 独立的同分布副本。它一般不是 $2X$ 的特征函数，后者为 $\varphi(2t)$。
+
+\noindent\textbf{2.} 若 $\varphi_{X+Y}(t)=\varphi_X(t)\varphi_Y(t)$ 对所有 $t$ 成立，是否必独立？
+
+解：不必。构造 $X,Y$ 均取 $0,1,2$，联合概率表为
+\begin{center}
+\begin{tabular}{c|ccc|c}
+$X\backslash Y$&0&1&2&边缘\\\hline
+0&$1/9$&$2/9$&0&$1/3$\\
+1&0&$1/9$&$2/9$&$1/3$\\
+2&$2/9$&0&$1/9$&$1/3$\\\hline
+边缘&$1/3$&$1/3$&$1/3$&1
+\end{tabular}
+\end{center}
+沿反对角线相加，$X+Y$ 在 $0,1,2,3,4$ 的概率为 $1/9,2/9,3/9,2/9,1/9$，恰等于独立均匀变量之和的分布。因此和的特征函数等于两个边缘特征函数之积。然而 $P(X=0,Y=2)=0\ne1/9$，故不独立。只知道联合特征函数在对角线上的值无法确定整个联合分布。
+
+\noindent\textbf{3.} 若对所有 $s,t$ 有 $\varphi_{X,Y}(t,s)=\varphi_X(t)\varphi_Y(s)$，是否必独立？
+
+解：成立。乘积测度 $\mu_X\otimes\mu_Y$ 的联合特征函数恰为右式。由多维特征函数唯一性，它与 $(X,Y)$ 的联合分布相同，即独立。与第2题的区别是这里要求整个二维参数空间上的等式。
+
+\noindent\textbf{4.} 判断 $1,\ln(e+|t|),e^{-|t|},(\sin t/t)^2$ 中哪一个不是特征函数。
+
+解：第二式当 $t\ne0$ 时大于1，违反特征函数绝对值不超过1的必要条件，选B。其余分别对应零常量、标准 Cauchy 分布和两个独立 $U(-1,1)$ 变量之和，最后一式在0处连续延拓为1。
+
+\noindent\textbf{5.} 若特征函数实值，判断分布函数关系：A. $F(x)=F(-x)$；B. $F(x)=-F(-x)$；C. $1-F(x)=F(-x)$；D. $1-F(x)=F((-x)-)$。
+
+解：由习题6.1第6题，分布关于0对称，所以 $1-F(x)=P(X>x)=P(X<-x)=F((-x)-)$，选D。若分布在 $-x$ 处连续，C亦在该点成立；但不能对所有对称分布断言C，例如零常量在0处有跳跃。
+
+\noindent\textbf{6.} 若
+\[
+\varphi(t)=\frac{e^{\mathrm it}(1-e^{\mathrm int})}{n(1-e^{\mathrm it})},
+\]
+证明 $X$ 在 $1,\ldots,n$ 上离散均匀。
+
+解：$n$ 为正整数。有限等比和给出 $\varphi(t)=n^{-1}\sum_{k=1}^ne^{\mathrm ikt}$，在 $t\in2\pi\mathbb Z$ 处以连续延拓取1。此为离散均匀分布的特征函数，由唯一性得到 $P(X=k)=1/n$。
+
+\noindent\textbf{7.} 判断六个函数是否为特征函数并识别分布。
+
+解：（1）$\cos^2t=(e^{-2\mathrm it}+2+e^{2\mathrm it})/4$，对应 $-2,0,2$ 的质量 $1/4,1/2,1/4$。
+（2）$\sin t$ 在原点为0，不是特征函数。
+（3）$\cos2t$ 对应 $\pm2$ 各以概率 $1/2$。
+（4）$1/(1+\mathrm it)$ 对应 $-\operatorname{Exp}(1)$，密度 $e^x$（$x<0$）。
+（5）由绝对收敛几何级数，
+\[
+\frac1{2e^{-\mathrm it}-1}
+=\frac{e^{\mathrm it}}{2-e^{\mathrm it}}
+=\sum_{k=1}^\infty 2^{-k}e^{\mathrm ikt}.
+\]
+故对应从1开始、成功率 $1/2$ 的几何分布。
+（6）$(1-t)/(1+t^2)$ 是实函数但非偶函数，违反共轭对称性，不是特征函数。
+
+\noindent\textbf{8.} 实值特征函数 $\varphi$ 满足 $1-\varphi(2t)\le4[1-\varphi(t)]$ 与 $1+\varphi(2t)\ge2\varphi(t)^2$，证明之。
+
+解：第一式由 $1-\cos2u\le4(1-\cos u)$ 取期望。第二式由 $\varphi(t)=E\cos(tX)$，及
+\[
+1+\varphi(2t)=2E\cos^2(tX)\ge2(E\cos(tX))^2.
+\]
+最后一步是方差非负；余弦有界，故无需 $X$ 存在任何有限矩。
+
+\noindent\textbf{9.} 独立同分布的几何等待时间 $X_1,\ldots,X_r$，$P(X_i=k)=pq^{k-1}$（$k\ge1$），求单个及和的特征函数与矩母函数。
+
+解：几何级数给出
+\[
+\varphi_X(t)=\frac{pe^{\mathrm it}}{1-qe^{\mathrm it}},\qquad
+M_X(t)=\frac{pe^t}{1-qe^t}\quad(t<-\ln q).
+\]
+其中 $0<p<1,q=1-p$；矩母函数在 $t\ge-\ln q$ 时发散。独立和的两种函数分别是上述函数的 $r$ 次幂，对应总等待时间约定下的 $NB(r,p)$。
+
+\noindent\textbf{10.} 求自由度 $n$ 的卡方分布的特征函数与矩母函数，证明再生性。
+
+解：$\chi_n^2=\sum_{j=1}^n Z_j^2$，其中 $Z_j$ 独立标准正态。由 Gaussian 积分，
+\[
+Ee^{tZ_j^2}=(1-2t)^{-1/2},\quad t<1/2,
+\qquad Ee^{\mathrm itZ_j^2}=(1-2\mathrm it)^{-1/2}.
+\]
+故 $M(t)=(1-2t)^{-n/2}$、$\varphi(t)=(1-2\mathrm it)^{-n/2}$。复幂采用在原点连续且取1的分支。独立卡方变量的相应函数相乘，指数中的自由度相加，由唯一性分别得到再生性。原提示漏写指数中的参数 $t$，现已补全。
+
+\noindent\textbf{11.} 分别利用三种母函数计算 $\operatorname{Pois}(\lambda)$ 的期望、方差。
+
+解：其指数矩在全实轴有限，导数计算合法。
+（1）$\varphi(t)=e^{\lambda(e^{\mathrm it}-1)}$，故 $\varphi'(0)=\mathrm i\lambda,\varphi''(0)=-(\lambda+\lambda^2)$，得到 $EX=\lambda,EX^2=\lambda+\lambda^2$。
+（2）$M(t)=e^{\lambda(e^t-1)}$，$M'(0)=\lambda,M''(0)=\lambda+\lambda^2$，结果相同。
+（3）$G(z)=e^{\lambda(z-1)}$，$G'(1)=\lambda,G''(1)=\lambda^2$。第二导数给出 $E[X(X-1)]$ 而非 $EX^2$，故 $EX^2=G''(1)+G'(1)$。三种方法均得 $\operatorname{Var}(X)=\lambda$。
+
+\noindent\textbf{12.} 求母函数 $1/(2-z)$、$e^{z-2}$、$(1/2+z)^5$ 对应的分布。
+
+解：（1）$1/(2-z)=\sum_{k\ge0}2^{-k-1}z^k$，故 $P(X=k)=2^{-k-1}$，即失败次数约定的几何分布。
+（2）原式在1处为 $e^{-1}$ 而非1，展开系数 $e^{-2}/k!$ 总和不足1，不是合法概率母函数。若原件应为 $e^{z-1}$，则是参数1的泊松分布。
+（3）原式在1处为 $(3/2)^5\ne1$，不是概率母函数。若原意为 $(1/2+z/2)^5$，则是 $B(5,1/2)$；若保留原多项式并仅作归一化，则应除以 $(3/2)^5$，得到 $(1/3+2z/3)^5$，对应 $B(5,2/3)$。保留两种可能修复，不擅自认定原书内容。
+
+\noindent\textbf{13.} 联合正态 $(X,Y)$ 的均值为 $\mu_1,\mu_2$，方差为 $\sigma_1^2,\sigma_2^2$，相关系数 $\rho$，证明和的分布为相应正态分布。
+
+解：联合特征函数在 $(t,t)$ 处的值为
+\[
+\exp\left[\mathrm it(\mu_1+\mu_2)
+-\frac{t^2}{2}(\sigma_1^2+2\rho\sigma_1\sigma_2+\sigma_2^2)\right].
+\]
+故和的均值为 $\mu_1+\mu_2$，方差为括号内二次型，由唯一性得正态分布。若方差为0，则和是几乎处处常量。联合正态假设不能替换成仅边缘正态。
+
+\noindent\textbf{14.} 证明有限或可列凸组合 $\sum_k a_k\varphi_k(t)$ 仍为特征函数，其中 $a_k\ge0,\sum_ka_k=1$。
+
+解：令 $\mu_k$ 为对应概率测度，定义 $\mu(A)=\sum_ka_k\mu_k(A)$。由非负级数交换及归一性，$\mu$ 是概率测度。积分 $\int e^{\mathrm itx}d\mu(x)=\sum_ka_k\varphi_k(t)$，交换由绝对可积性保证。故凸组合为 $\mu$ 的特征函数，级数亦一致收敛。
+
+\noindent\textbf{15.} 若 $\varphi$ 是特征函数，证明 $1/(2-\varphi(t))$、$e^{\varphi(t)-1}$ 也是特征函数。
+
+解：设 $X_i$ 独立同分布、特征函数为 $\varphi$，令与序列独立的计数 $N$ 决定随机和。第一式展开为 $\sum_{k\ge0}2^{-k-1}\varphi(t)^k$，对应 $P(N=k)=2^{-k-1}$；第二式展开为 $\sum_{k\ge0}e^{-1}\varphi(t)^k/k!$，对应 $N\sim\operatorname{Pois}(1)$。空和规定为0，每个权重非负且总和1，由第14题成立。
+
+\noindent\textbf{16.} 独立同分布序列 $X_i$ 与非负整数 $N$ 独立，$S=\sum_{i=1}^NX_i$。求随机和的特征函数与矩母函数。
+
+解：给定 $N=n$，独立性使和的特征函数为 $\varphi(t)^n$，故
+\[
+\varphi_S(t)=\sum_{n\ge0}P(N=n)\varphi(t)^n=G_N(\varphi(t)).
+\]
+绝对收敛，因为 $|\varphi|\le1$。对矩母函数，条件化及非负性给出
+\[
+M_S(t)=\sum_{n\ge0}P(N=n)M_X(t)^n.
+\]
+若 $M_X(t)$ 有限，且 $G_N(M_X(t))$ 收敛，则得到有限矩母函数；否则可以为无穷。若 $N=0$，空和对应项恒为1，包括 $M_X(t)$ 无穷的情形。不能只凭单项矩母函数存在就断言随机和的矩母函数有限。
+
+\noindent\textbf{17.} 独立标准正态 $X_1,\ldots,X_n$，证明 $n^{-1/2}\sum_iX_i$ 标准正态。
+
+解：特征函数为 $\prod_{i=1}^n e^{-t^2/(2n)}=e^{-t^2/2}$，故由唯一性成立。这里对每个 $n$ 都精确成立，而非仅极限近似。
+
+\noindent\textbf{18.} 独立同分布变量 $X_i$ 满足 $EX_i=0,\operatorname{Var}(X_i)=1$。若 $n^{-1/2}\sum_{i=1}^nX_i$ 对所有 $n$ 同分布，证明 $X_i$ 标准正态。
+
+解：设共同特征函数为 $\varphi$。取 $n=1$ 可知该共同分布就是 $X_1$ 的分布，因此 $\varphi(t)=\varphi(t/\sqrt n)^n$。有限二阶矩保证
+\[
+\varphi(t/\sqrt n)=1-\frac{t^2}{2n}+o(n^{-1})
+\]
+对每个固定 $t$ 成立。令 $n\to\infty$，利用复数对数在1附近的连续分支及 $\ln(1+w)=w+O(|w|^2)$，得到 $\varphi(t)=e^{-t^2/2}$。由唯一性，$X_1\sim N(0,1)$。此证明不依赖第七章的中心极限定理，避免循环论证。
+
+
+\chapter{大数定律与中心极限定理}
+
+\section*{§ 7.1 学习指导}
+
+\subsection*{随机变量序列的收敛}
+
+对定义在同一概率空间上的实随机变量，几乎处处收敛 $X_n\to X$ a.s. 指 $P(\{\omega:X_n(\omega)\to X(\omega)\})=1$；依概率收敛 $X_n\xrightarrow{P}X$ 指对每个 $\varepsilon>0$，$P(|X_n-X|>\varepsilon)\to0$；$L^p$ 收敛（$p\ge1$）指 $E|X_n-X|^p\to0$。依分布收敛 $X_n\xrightarrow{d}X$ 只要求分布函数在极限分布的连续点收敛，甚至不需要变量定义在同一概率空间。几乎处处收敛与 $L^p$ 收敛各自蕴含依概率收敛，后者又蕴含依分布收敛；一般不能反推。若依分布收敛到常数，则也依概率收敛到该常数。
+
+依概率收敛的极限几乎处处唯一；任意依概率收敛序列均可选出几乎处处收敛的子序列：选 $n_j$ 使 $P(|X_{n_j}-X|>1/j)\le2^{-j}$，由第一 Borel--Cantelli 引理得到结论。若 $g$ 连续，则依概率或依分布收敛分别保持于 $g$ 的作用下；若 $g$ 仅在极限分布几乎处处连续，依分布版本仍成立。分母趋于非零常数时可使用比值的连续映射定理。
+
+\subsection*{弱、强大数定律}
+
+设 $S_n=\sum_{k=1}^n X_k$，各变量可积。一般形式的弱大数定律是 $(S_n-ES_n)/n\xrightarrow P0$，强大数定律则是 $(S_n-ES_n)/n\to0$ a.s.。对独立或两两不相关且二阶矩有限的变量，若
+\[
+\frac1{n^2}\sum_{k=1}^n\operatorname{Var}(X_k)\to0,
+\]
+则由 Chebyshev 不等式得到弱大数定律，此为 Markov 型充分条件。独立变量若满足 Kolmogorov 条件
+$\sum_{k\ge1}\operatorname{Var}(X_k)/k^2<\infty$，则由独立中心化级数的几乎处处收敛和 Kronecker 引理得到强大数定律。两条件均非一般必要条件。独立同分布且 $E|X_1|<\infty$ 时，Kolmogorov 强大数定律直接给出 $S_n/n\to EX_1$ a.s.，不要求方差有限。
+
+\subsection*{中心极限定理及近似}
+
+独立同分布、均值 $\mu$ 有限、方差 $0<\sigma^2<\infty$ 时，
+\[
+\frac{S_n-n\mu}{\sigma\sqrt n}\xrightarrow d N(0,1).
+\]
+证明可将变量标准化，使用有限二阶矩的特征函数展开 $1-t^2/2+o(t^2)$，再用 Lévy 连续性定理。
+
+对独立但不同分布的变量，令 $Y_k=X_k-EX_k$，$B_n^2=\sum_{k=1}^n EY_k^2>0$。Lindeberg 条件为对所有 $\varepsilon>0$，
+\[
+\frac1{B_n^2}\sum_{k=1}^n E[Y_k^2\mathbf1_{\{|Y_k|>\varepsilon B_n\}}]\to0.
+\]
+此条件蕴含 $B_n^{-1}\sum_kY_k\xrightarrow d N(0,1)$，并蕴含最大单项方差相对于总方差可忽略。Lyapunov 条件 $\sum_k E|Y_k|^{2+\delta}/B_n^{2+\delta}\to0$（某 $\delta>0$）是其充分条件，因为可逐项用 $\mathbf1_{\{|Y_k|>\varepsilon B_n\}}\le |Y_k|^\delta/(\varepsilon B_n)^\delta$ 估计。只有在适当的无穷小性条件下才可把 Lindeberg 条件当作必要条件。
+
+正态近似是渐近估计，不是有限样本的严格概率保证。整数变量用正态近似时，可按事件端点采用连续性校正；若题目要求最小样本量或严格保证，应核算精确二项、泊松等尾概率，或给出明确的误差上界。
+
+\section*{§ 7.2 习题解答}
+
+% 原识别稿未见习题7.1，保留原编号，不补造题目。
+\subsection*{习题7.2}
+
+\noindent\textbf{1.} 若 $X_n\xrightarrow P X$ 且 $P(X_n\ge0)=1$，证明 $P(X\ge0)=1$。
+
+解：对任意 $\varepsilon>0$，在 $X<-\varepsilon$ 且 $X_n\ge0$ 的事件上有 $|X_n-X|>\varepsilon$。故 $P(X<-\varepsilon)\le P(|X_n-X|>\varepsilon)\to0$。再令 $\varepsilon=1/m$，用可列并 $\{X<0\}=\bigcup_m\{X<-1/m\}$，得到结论。
+
+\noindent\textbf{2.} 正值变量序列 $X_n$ 几乎处处单调下降且依概率收敛到 $X$，证明其几乎处处收敛到 $X$。
+
+解：在单调性成立的概率1事件上，$X_n$ 有有限极限 $Y$（由0下界及 $X_1$ 上界），故 $X_n\to Y$ a.s.，从而依概率收敛到 $Y$。依概率极限几乎处处唯一，因为
+\[
+P(|X-Y|>\varepsilon)\le P(|X-X_n|>\varepsilon/2)+P(|X_n-Y|>\varepsilon/2)\to0.
+\]
+所以 $X=Y$ a.s.，结论成立。
+
+\noindent\textbf{3.} $X_1,X_2,\ldots$ 独立同服从 $U(0,a)$（$a>0$），令 $M_n=\max_{1\le k\le n}X_k$，证明 $M_n\xrightarrow P a$。
+
+解：原识别稿最大值下标从0开始，但未定义 $X_0$，此处按已定义序列从1开始。对 $0<\varepsilon<a$，
+\[
+P(|M_n-a|>\varepsilon)=P(M_n<a-\varepsilon)
+=(1-\varepsilon/a)^n\to0.
+\]
+若 $\varepsilon\ge a$，概率为0。进一步，由上式对 $n$ 可求和及 Borel--Cantelli 引理，对可列 $\varepsilon$ 取交可得 $M_n\to a$ a.s.。
+
+\noindent\textbf{4.} 独立同分布 $X_i$ 的密度为 $e^{-(x-a)}$（$x>a$），其余为零。令 $L_n=\min_{1\le i\le n}X_i$，证明两种收敛。
+
+解：$X_i-a\sim\operatorname{Exp}(1)$，故 $L_n-a\sim\operatorname{Exp}(n)$，对 $\varepsilon>0$ 有 $P(L_n-a>\varepsilon)=e^{-n\varepsilon}\to0$，从而依概率收敛到 $a$。又 $L_n$ 单调下降且有下界 $a$，由第2题的证明（平移后应用）得几乎处处收敛到 $a$。亦可直接对尾概率求和使用 Borel--Cantelli。
+
+\noindent\textbf{5.} 独立 Bernoulli 变量 $X_n$ 满足 $P(X_n=1)=p_n$。证明依概率收敛到0等价于 $p_n\to0$，几乎处处收敛到0等价于 $\sum_np_n<\infty$。
+
+解：取任意 $0<\varepsilon<1$，$P(|X_n|>\varepsilon)=p_n$，给出第一问。由于只取0、1，$X_n\to0$ 等价于仅有限次取1，即事件 $\{X_n=1\}$ 不无穷次发生。第一 Borel--Cantelli 引理给出级数收敛时该事件概率1；第二引理在事件独立且级数发散时给出无穷次发生概率1。因此第二问等价成立，其中必要性确实使用了独立性。
+
+\noindent\textbf{6.} $X_n\xrightarrow P X,Y_n\xrightarrow P Y$ 且 $X=Y$ a.s.，证明 $X_n-Y_n\xrightarrow P0$。
+
+解：在 $X=Y$ 的概率1事件上，
+$|X_n-Y_n|\le|X_n-X|+|Y_n-Y|$。对任意 $\varepsilon>0$，
+\[
+P(|X_n-Y_n|\ge\varepsilon)
+\le P(|X_n-X|\ge\varepsilon/2)+P(|Y_n-Y|\ge\varepsilon/2)\to0.
+\]
+依概率定义中的大于与不小于可通过缩小阈值互换。
+
+\noindent\textbf{7.} 若 $(X_n-X)^2\xrightarrow P0$，证明 $X_n^2\xrightarrow P X^2$。
+
+解：由 $P(|X_n-X|>\varepsilon)=P((X_n-X)^2>\varepsilon^2)$ 得 $X_n\xrightarrow P X$，再由连续映射定理得结论。直接证明：给定 $K>0$，在 $|X|\le K$、$|X_n-X|\le1$ 上，
+$|X_n^2-X^2|\le(2K+1)|X_n-X|$。先令 $n\to\infty$，再令 $K\to\infty$，同样得到所求。
+
+\noindent\textbf{8.} 非负变量 $X_n\to X$ a.s.，且 $EX_n\to EX<\infty$，证明 $E|X_n-X|\to0$。
+
+解：补充有限极限期望条件，否则结论不一定成立（例如取非负有限值但 $EX=\infty$ 的 $X$，令 $X_n=X+X\mathbf1_{\{X>n\}}$，则 $X_n\to X$ a.s.，各期望均为无穷，而 $E|X_n-X|=\infty$）。因为 $0\le\min(X_n,X)\le X$ 且几乎处处趋于 $X$，由控制收敛定理 $E\min(X_n,X)\to EX$。利用
+\[
+E|X_n-X|=EX_n+EX-2E\min(X_n,X)\to0.
+\]
+这也是非负函数情形的 Scheffé 引理。
+
+\subsection*{习题7.3}
+
+\noindent\textbf{1.} 证明两组独立变量满足弱大数定律：
+（1）$P(X_k=2^k)=P(X_k=-2^k)=2^{-2k-1}$，其余质量在0；
+（2）$X_k$ 等概率取 $\pm\sqrt{\ln k}$。
+
+解：（1）$EX_k=0,EX_k^2=2^{2k}2^{-2k}=1$，故总方差除以 $n^2$ 为 $1/n\to0$，由 Chebyshev 不等式成立。事实上 $\sum_k P(X_k\ne0)=\sum_k4^{-k}<\infty$，几乎处处仅有限项非零，因此强大数定律也成立。
+（2）$k=1$ 时两个符号对应同一取值0，应合并为概率1；一般 $EX_k=0,\operatorname{Var}(X_k)=\ln k$。于是
+\[
+0\le n^{-2}\sum_{k=1}^n\ln k\le(\ln n)/n\to0.
+\]
+故弱大数定律成立；又 $\sum_k(\ln k)/k^2<\infty$，强大数定律亦成立。
+
+\noindent\textbf{2.} 独立同分布变量的分布由权重 $2^{-k}$ 赋予取值 $2^{k-2\ln k}$（$k\ge1$），证明大数定律。
+
+解：该权重和为1；若两个标号对应相同值，应合并其质量。由非负性，
+\[
+EX_1=\sum_{k\ge1}2^{-2\ln k}
+=\sum_{k\ge1}k^{-2\ln2}<\infty,
+\]
+因为 $2\ln2>1$。而二阶矩级数 $\sum_{k\ge1}2^k k^{-4\ln2}$ 发散，故不能使用有限方差判据。由独立同分布可积变量的强大数定律，样本均值几乎处处收敛到上述有限期望，从而也依概率收敛。
+
+\noindent\textbf{3.} 同分布变量 $X_i$ 方差有限，相距至少2的变量独立，相邻变量可相关，证明弱大数定律。
+
+解：共同方差为 $\sigma^2$。非相邻协方差为零，由 Cauchy--Schwarz 相邻协方差绝对值不超过 $\sigma^2$。因此
+\[
+\operatorname{Var}(S_n)\le n\sigma^2+2(n-1)\sigma^2\le3n\sigma^2.
+\]
+除以 $n^2$ 并用 Chebyshev 不等式即得。无需假设相邻协方差相同，也无需整列联合独立。
+
+\noindent\textbf{4.} $n$ 个不同编号球均匀一一放入同编号盒，$S_n$ 为匹配数，证明 $(S_n-ES_n)/n\xrightarrow P0$。
+
+解：令 $I_k$ 为第 $k$ 个编号匹配的指示变量。$EI_k=1/n$，故 $ES_n=1$。对 $n\ge2$，不同两编号同时匹配概率为 $(n-2)!/n!=1/[n(n-1)]$，所以
+\[
+ES_n^2=\sum_kEI_k+2\sum_{i<j}E(I_iI_j)=1+1=2.
+\]
+故 $\operatorname{Var}(S_n)=1$，Chebyshev 给 $P(|S_n-1|/n>\varepsilon)\le1/(n^2\varepsilon^2)\to0$。$n=1$ 时方差为零。
+
+\noindent\textbf{5.} 独立 $X_i\sim U(-1,1)$，证明 $(2/n)\sum_{k=1}^n e^{-X_k^2}$ 依概率收敛到 $\int_{-1}^1e^{-x^2}dx$。
+
+解：令 $Y_i=2e^{-X_i^2}$，则独立同分布且有界，期望为 $\int_{-1}^1e^{-x^2}dx$。强大数定律给 $n^{-1}\sum Y_i$ 几乎处处收敛到该积分，从而所要求的依概率收敛成立。此为 Monte Carlo 积分的基本原理。
+
+\noindent\textbf{6.} 独立同分布 $X_k$ 的均值为 $a$、方差 $\sigma^2<\infty$，证明加权平均 $W_n=2\sum_{k=1}^n kX_k/[n(n+1)]$ 依概率收敛到 $a$。
+
+解：权重之和为1，故 $EW_n=a$。独立性给出
+\[
+\operatorname{Var}(W_n)=\frac{4\sigma^2}{n^2(n+1)^2}\sum_{k=1}^nk^2
+=\frac{2(2n+1)\sigma^2}{3n(n+1)}\to0.
+\]
+故 $W_n$ 在 $L^2$ 中收敛到 $a$，从而依概率收敛。无需将加权项误当成同分布变量。
+
+\noindent\textbf{7.} 独立同分布 $X_k$，$EX_k=\mu,\operatorname{Var}(X_k)=\sigma^2<\infty,P(X_k=0)=0$，求 $\sum X_k/\sum X_k^2$ 的依概率极限。
+
+解：$X_k$ 与 $X_k^2$ 两列各自独立同分布且可积，故样本均值分别几乎处处收敛到 $\mu$ 与 $\sigma^2+\mu^2>0$。分母几乎处处非零，由比值连续性，
+\[
+\frac{\sum_{k=1}^n X_k}{\sum_{k=1}^n X_k^2}\to
+\frac{\mu}{\sigma^2+\mu^2}\quad\text{a.s.}
+\]
+这比所要求的依概率收敛更强，不需要四阶矩。
+
+\noindent\textbf{8.} $f$ 在 $[0,1]$ 连续，证明单位立方体上 $f$ 作用于坐标平均值的积分趋于 $f(1/2)$。
+
+解：令 $X_i$ 独立均匀于 $(0,1)$。所给 $n$ 重积分正是 $E f(\bar X_n)$。强大数定律给 $\bar X_n\to1/2$ a.s.，连续性给 $f(\bar X_n)\to f(1/2)$ a.s.。紧区间上的连续函数有界，由控制收敛定理，
+\[
+\lim_{n\to\infty}\int_{[0,1]^n} f\left(n^{-1}\sum_{i=1}^n x_i\right)d x_1\cdots dx_n=f(1/2).
+\]
+
+\noindent\textbf{9.} 求单位立方体内 $\sum_{i=1}^n x_i^2$ 分别不超过 $n/4,n/2,\sqrt n$ 的区域体积极限。
+
+解：令 $U_i$ 独立均匀于 $(0,1)$，$Y_i=U_i^2$，则 $EY_i=1/3$，$\bar Y_n\xrightarrow P1/3$。各体积等于 $P(\bar Y_n\le c_n)$，对应阈值 $c_n=1/4,1/2,1/\sqrt n$。第一和第三个阈值最终严格低于 $1/3$ 且有固定正间隔，故概率趋0；第二个阈值严格高于 $1/3$，故概率趋1。三个极限依次为 $0,1,0$。
+
+
+\subsection*{习题7.4}
+
+\noindent\textbf{1.} 独立变量 $X_n$ 取 $\pm\sqrt n$ 的概率各为 $1/n$，取0的概率为 $1-2/n$，证明强大数定律。
+
+解：原题将起始下标写为 $n=1$，此时零点概率为 $-1$，不是合法分布。应从 $n\ge2$ 开始，或另给 $X_1$ 任一可积的合法分布。对 $n\ge2$，$EX_n=0,\operatorname{Var}(X_n)=2$。由于
+\[
+\sum_{n=2}^\infty\frac{\operatorname{Var}(X_n)}{n^2}
+=2\sum_{n=2}^\infty n^{-2}<\infty,
+\]
+Kolmogorov 判据给出 $n^{-1}\sum_{k=2}^nX_k\to0$ a.s.。任意有限的首项不影响极限。此处保留原题概率错误的核验说明。
+
+\noindent\textbf{2.} 独立变量 $X_n$ 密度为
+$f_n(x)=(n^{1/4}\sqrt\pi)^{-1}\exp[-(x-\theta^n)^2/\sqrt n]$，$0<\theta<1$，证明强大数定律。
+
+解：配合正态密度标准形式，$X_n\sim N(\theta^n,\sqrt n/2)$，并非标准差为 $\sqrt n/2$。因为 $\sum_n\operatorname{Var}(X_n)/n^2=\frac12\sum_n n^{-3/2}<\infty$，中心化平均值几乎处处趋零。又
+\[
+\frac1n\sum_{k=1}^n EX_k
+=\frac{\theta(1-\theta^n)}{n(1-\theta)}\to0,
+\]
+因此 $S_n/n\to0$ a.s.。
+
+\noindent\textbf{3.} 所有 $U_k,V_k$ 相互独立且均服从 $U(0,1)$，$f:[0,1]\to[0,1]$ 连续，令 $Y_k=\mathbf1_{\{V_k\le f(U_k)\}}$，证明样本均值的几乎处处极限。
+
+解：各 $Y_k$ 是相互独立的同分布 Bernoulli 变量。对 $U_k$ 条件化，
+\[
+EY_k=E[P(V_k\le f(U_k)\mid U_k)]=Ef(U_k)
+=\int_0^1 f(x)dx.
+\]
+由有界独立同分布变量的强大数定律，$n^{-1}\sum_{k=1}^nY_k\to\int_0^1f(x)dx$ a.s.。
+
+\noindent\textbf{4.} 独立变量满足 $\sum_{k\ge1}\operatorname{Var}(X_k)/k^2<\infty$，证明 $\operatorname{Var}(S_n)/n^2\to0$。
+
+解：令 $v_k=\operatorname{Var}(X_k)$。对任意 $\varepsilon>0$，选 $N$ 使 $\sum_{k>N}v_k/k^2<\varepsilon$。则 $n>N$ 时
+\[
+0\le\frac{\operatorname{Var}(S_n)}{n^2}
+=\frac{\sum_{k\le N}v_k}{n^2}+\sum_{k=N+1}^n\frac{v_k}{n^2}
+\le\frac{\sum_{k\le N}v_k}{n^2}+\varepsilon.
+\]
+取上极限不超过 $\varepsilon$，再令 $\varepsilon\downarrow0$。因此 Kolmogorov 条件蕴含 Markov 条件。
+
+\noindent\textbf{5.} 若 $|X_k|\le C$ a.s. 且 $S_{m^2}/m^2\to0$ a.s.，证明 $S_n/n\to0$ a.s.。
+
+解：取所有有界条件与子序列收敛同时成立的概率1事件。对 $m^2\le n<(m+1)^2$，
+\[
+\left|\frac{S_n}{n}\right|
+\le\frac{m^2}{n}\left|\frac{S_{m^2}}{m^2}\right|
++C\frac{n-m^2}{n}
+\le\left|\frac{S_{m^2}}{m^2}\right|+C\frac{2m+1}{m^2}.
+\]
+当 $n\to\infty$ 时 $m\to\infty$，右端趋零，故结论成立。不需要独立性。
+
+\noindent\textbf{6.} $U\sim U(0,2\pi)$，令 $X_k=\sin(kU)$，证明 $n^{-1}\sum_{k=1}^nX_k\to0$ a.s.。
+
+解：三角函数正交性给出 $EX_k=0,\operatorname{Var}(X_k)=1/2$、$\operatorname{Cov}(X_j,X_k)=0$（$j\ne k$）。因此 $\operatorname{Var}(S_{m^2}/m^2)=1/(2m^2)$。由 Chebyshev 不等式，
+$\sum_mP(|S_{m^2}/m^2|>\varepsilon)\le\sum_m(2m^2\varepsilon^2)^{-1}<\infty$。第一 Borel--Cantelli 引理与可列阈值给子序列几乎处处收敛，再由第5题得全序列收敛。另一直接证明：当 $u\notin2\pi\mathbb Z$，有限复等比和 $\sum_{k=1}^n e^{\mathrm iku}$ 的绝对值不超过 $2/|1-e^{\mathrm iu}|$，故其虚部除以 $n$ 趋零；当 $u\in2\pi\mathbb Z$ 时各正弦值均为0。实际上对每个 $u$ 都收敛。
+
+\subsection*{习题7.5}
+
+\noindent\textbf{1.} 独立同分布 $X_k\sim U(-a,a)$（$a>0$），用特征函数证明中心极限定理。
+
+解：$EX_k=0,\sigma^2=a^2/3$，特征函数 $\sin(at)/(at)$。标准化和的特征函数为
+\[
+\left[\frac{\sin(\sqrt3t/\sqrt n)}{\sqrt3t/\sqrt n}\right]^n.
+\]
+由 $\sin u/u=1-u^2/6+O(u^4)$，括号为 $1-t^2/(2n)+O(n^{-2})$，故极限为 $e^{-t^2/2}$。Lévy 连续性定理给 $S_n/(\sigma\sqrt n)\xrightarrow d N(0,1)$。
+
+\noindent\textbf{2.} $X_n\sim\operatorname{Pois}(n)$，证明 $(X_n-n)/\sqrt n\xrightarrow d N(0,1)$，并求 $\lim_{n\to\infty} e^{-n}\sum_{k=1}^n n^k/k!$。
+
+解：标准化变量的特征函数为
+\[
+\exp\{n(e^{\mathrm it/\sqrt n}-1-\mathrm it/\sqrt n)\}
+\to e^{-t^2/2}.
+\]
+由 Lévy 定理得到收敛。题中和式为 $P(X_n\le n)-P(X_n=0)$，第一项趋 $\Phi(0)=1/2$，第二项 $e^{-n}\to0$，故极限为 $1/2$。
+
+\noindent\textbf{3.} 若 $X_n\sim B(n,p_n)$ 且 $np_n\to\lambda\in[0,\infty)$，用特征函数证明泊松逼近。
+
+解：$\varphi_n(t)=[1+p_n(e^{\mathrm it}-1)]^n$。因 $p_n\to0,np_n^2\to0$，利用复对数在1附近的展开得
+\[
+\varphi_n(t)\to e^{\lambda(e^{\mathrm it}-1)}.
+\]
+极限为 $\operatorname{Pois}(\lambda)$ 的特征函数。由 Lévy 定理弱收敛。对于固定非负整数 $k$，用连续点 $k\pm1/2$ 的分布函数之差，得到 $P(X_n=k)\to e^{-\lambda}\lambda^k/k!$。这一步避免将整数跳跃点直接当成分布函数连续点。
+
+\noindent\textbf{4.} 10000名投保人每人缴12元，死亡赔付1000元，年死亡概率0.006，求年利润不少于60000元、以及亏本的概率。
+
+解：采用独立同风险且不计其他成本的题设模型，死亡数 $X\sim B(10000,0.006)$，利润 $120000-1000X$。故两概率分别为
+\[
+P(X\le60)=\sum_{k=0}^{60}\binom{10000}k.006^k.994^{10000-k}
+\approx0.53426263,
+\]
+\[
+P(X\ge121)=\sum_{k=121}^{10000}\binom{10000}k.006^k.994^{10000-k}
+\approx2.51142\times10^{-12}.
+\]
+以相邻项比值 $p_{k+1}/p_k=(10000-k)0.006/[(k+1)0.994]$ 累加得到以上数值。若按中心极限定理，均值60、方差59.64，连续性校正给第一问约 $\Phi(0.5/\sqrt{59.64})$；第二问近似 $1-\Phi(60.5/\sqrt{59.64})$。后者属于极端尾部，普通正态近似相对误差可能很大，不能将其当作精确风险概率。
+
+\noindent\textbf{5.} 液晶屏合格率80\%，要求至少10000件合格屏的概率不低于99.7\%，求最小生产量。
+
+解：假设各件质量独立，生产 $m$ 件时 $X_m\sim B(m,0.8)$。精确条件为
+\[
+P(X_m\ge10000)=1-\sum_{k=0}^{9999}\binom mk0.8^k0.2^{m-k}\ge0.997.
+\]
+连续性校正的正态近似先给出 $0.8m-9999.5\gtrsim\Phi^{-1}(0.997)\sqrt{0.16m}$。但最小整数需精确复核。由二项递推，从 $k=9999$ 向下累加（$p_{k-1}/p_k=k(1-p)/[(m-k+1)p]$），得到
+\[
+\begin{aligned}
+P(X_{12654}\ge10000)&\approx0.9968801478,\\
+P(X_{12655}\ge10000)&\approx0.9970417427.
+\end{aligned}
+\]
+通过追加一件独立产品的耦合可知达标概率随 $m$ 不减，因此最小生产量为12655件。若生产存在批次相关性，则该答案不适用。
+
+\noindent\textbf{6.} 判断两组独立变量是否服从中心极限定理：（1）$X_k\sim U(-k,k)$（$k\ge2$）；（2）$P(X_k=\pm2^k)=2^{-2k-1}$（各符号），其余质量在0。
+
+解：（1）均值为0，$B_n^2=\sum_{k=2}^n k^2/3\sim n^3/9$，且所有 $k\le n$ 的 $|X_k|/B_n\le n/B_n\to0$。因此任意固定阈值的 Lindeberg 截断项最终全为0，中心极限定理成立。
+（2）各方差为1，$B_n=\sqrt n$。然而 $\sum_kP(X_k\ne0)=\sum_k4^{-k}<\infty$，第一 Borel--Cantelli 引理说明几乎处处仅有限项非零，$S_n/\sqrt n\to0$ a.s.，不可能收敛到标准正态。即使总方差发散也不能单独保证中心极限定理。
+
+\noindent\textbf{7.} 独立 $X_k$ 在 $-k,0,k$ 上的概率为 $1/(2\sqrt k),1-1/\sqrt k,1/(2\sqrt k)$，证明中心极限定理。
+
+解：$EX_k=0,\operatorname{Var}(X_k)=k^{3/2},EX_k^4=k^{7/2}$。由幂和渐近公式，
+\[
+B_n^2=\sum_{k=1}^n k^{3/2}\sim\frac25n^{5/2},
+\qquad \sum_{k=1}^nEX_k^4\sim\frac29n^{9/2}.
+\]
+原稿首式幂次误写为 $5/3$。取 Lyapunov 指数 $\delta=2$，
+$\sum_kEX_k^4/B_n^4\sim(25/18)n^{-1/2}\to0$，故中心极限定理成立。也可由 $n/B_n\to0$ 直接验证 Lindeberg 条件。
+
+\noindent\textbf{8.} 独立公平掷骰子 $n$ 次，点数和为 $S_n$。证明 $(6S_n-21n)/\sqrt{105n}\xrightarrow d N(0,1)$，并求使 $P(|S_n/n-3.5|<0.10)\ge0.90$ 的最小次数。
+
+解：单次点数 $X$ 满足 $EX=7/2,\operatorname{Var}(X)=35/12$，故所给标准化正是独立同分布中心极限定理的形式。
+不作连续性校正的正态近似给出
+\[
+2\Phi\left(\frac{0.1\sqrt n}{\sqrt{35/12}}\right)-1\gtrsim0.9,
+\]
+即约 $n\ge790$（正态近似并非严格最小值）。精确计算采用点数和递推，令 $p_0(0)=1$，其他为0，$p_n(s)=\frac16\sum_{j=1}^6p_{n-1}(s-j)$。逐个 $n$ 检验
+$\sum_{3.4n<s<3.6n}p_n(s)\ge0.9$（严格不等号按整数端点处理）。数值递推搜索 $1\le n\le787$ 得首次达标在 $n=787$，概率约 $0.9008331877$。例如 $n=786$ 的概率约0.8988926654；由于整数端点使概率不必单调，不能仅比较这两个相邻值。该最小值通过逐项搜索而非正态近似得出。
+
+\noindent\textbf{9.} 独立变量已满足标准化和的中心极限定理，证明弱大数定律等价于 Markov 条件。
+
+解：设 $Y_n=(S_n-ES_n)/B_n\xrightarrow d N(0,1)$，其中 $B_n^2=\operatorname{Var}(S_n)>0$。充分性由 Chebyshev。必要性：若 $B_n/n$ 不趋0，则存在子序列及 $c>0$ 使 $B_{n_j}/n_j\ge c$。于是对任意 $\varepsilon>0$，
+\[
+P(|S_{n_j}-ES_{n_j}|/n_j>\varepsilon)
+\ge P(|Y_{n_j}|>\varepsilon/c)
+\to P(|Z|>\varepsilon/c)>0.
+\]
+与弱大数定律矛盾，故 $B_n/n\to0$，即 Markov 条件成立。这里依分布收敛到非退化正态的假设对必要性至关重要。
+
+
+\section*{§ 7.3 综合练习题}
+
+\noindent\textbf{1.} 独立同分布的连续型变量 $X_i$ 的分布函数为 $F$，求 $n^{-1}\sum_iF(X_i)$ 的依概率极限及其不超过2的概率极限。
+
+解：由概率积分变换，$F(X_i)$ 独立同服从 $U(0,1)$，故由大数定律，平均值依概率（乃至几乎处处）趋于 $1/2$。又每项均在 $[0,1]$ 内，所以平均值不超过2的概率对每个 $n$ 均为1，无需再取极限。
+
+\noindent\textbf{2.} 独立同分布 $X_i$ 满足 $EX_i=\operatorname{Var}(X_i)=1$，求正常数 $C$ 使 $C\sum_{i=1}^n(X_{2i}-X_{2i-1})/\sqrt n$ 依分布收敛到标准正态。
+
+解：各差 $D_i=X_{2i}-X_{2i-1}$ 独立同分布，均值0、方差2。由中心极限定理，$\sum_iD_i/\sqrt{2n}\xrightarrow dN(0,1)$，故 $C=1/\sqrt2$。若不限定 $C>0$，负值 $-1/\sqrt2$ 也因标准正态对称而成立。
+
+\noindent\textbf{3.} 独立同分布样本均值 $\bar X_n$ 的总体均值、方差为 $\mu,\sigma^2>0$。对 $P(|\bar X_n-\mu|\ge\delta)=\alpha$，给出 $n,\alpha,\delta$ 的正态近似换算。
+
+解：令 $z_u=\Phi^{-1}(u)$，$0<\alpha<1,\delta>0$。由中心极限定理，三式分别为
+\[
+\begin{aligned}
+\alpha&\approx2[1-\Phi(\delta\sqrt n/\sigma)],\\
+\delta&\approx\sigma z_{1-\alpha/2}/\sqrt n,\\
+n&\approx(\sigma z_{1-\alpha/2}/\delta)^2.
+\end{aligned}
+\]
+第三式作为计划样本量一般向上取整，但这只是正态近似；若需严格保证，可用 Chebyshev 的充分条件 $n\ge\sigma^2/(\alpha\delta^2)$ 或根据已知分布精确计算。对于固定 $\delta$，标准中心极限定理本身不给出移动远尾的相对误差保证。
+
+\noindent\textbf{4.} 独立同分布可积变量 $X_i$ 均值0，求 $\lim_nP(S_n\le n)$。
+
+解：由大数定律 $S_n/n\xrightarrow P0$，故 $P(S_n/n>1)\to0$，所求为1，选D。不需要方差存在。
+
+\noindent\textbf{5.} 独立同分布 $X_i$ 均值0、方差1，求 $\lim_nP(S_n\le\sqrt n)$。
+
+解：标准化和 $S_n/\sqrt n\xrightarrow dN(0,1)$，正态分布函数在1处连续，故极限 $\Phi(1)$，选C。
+
+\noindent\textbf{6.} 证明 Slutsky 型结论：若 $X_n\xrightarrow dX$ 且 $X_n-Y_n\xrightarrow P0$，则 $Y_n\xrightarrow dX$；若另有 $Y_n\xrightarrow P a$（常数），证明和、积、比值的相应收敛。
+
+解：第一问对 $F_X$ 的连续点 $x$，用事件包含关系得到
+\[
+P(X_n\le x-\varepsilon)-P(|X_n-Y_n|>\varepsilon)
+\le P(Y_n\le x)
+\le P(X_n\le x+\varepsilon)+P(|X_n-Y_n|>\varepsilon).
+\]
+选取使 $x\pm\varepsilon$ 为连续点的序列 $\varepsilon\downarrow0$，取上下极限即证。
+第二问，$X_n\xrightarrow dX$ 蕴含紧性：任意 $\eta>0$，存在 $K$ 使充分大的 $n$ 有 $P(|X_n|>K)<\eta$。故对任意 $\varepsilon>0$，
+\[
+P(|X_n(Y_n-a)|>\varepsilon)
+\le P(|X_n|>K)+P(|Y_n-a|>\varepsilon/K)\to0
+\]
+（先取上极限，再令 $\eta\downarrow0$）。所以 $X_nY_n-aX_n\xrightarrow P0$。和的对应差为 $Y_n-a\xrightarrow P0$；由连续映射及第一问，分别得到 $X_n+Y_n\xrightarrow dX+a$、$X_nY_n\xrightarrow d aX$。
+第三问若 $a\ne0$，$Y_n\ne0$ a.s.，则 $1/Y_n\xrightarrow P1/a$，利用乘积结论得到 $X_n/Y_n\xrightarrow dX/a$。无需两序列独立。
+
+\noindent\textbf{7.} 原题称 $X_i$ 为独立正态变量，要求证明
+\[
+T_n=\frac{\sqrt n\sum_iX_i}{\sum_iX_i^2},\qquad
+U_n=\frac{\sum_iX_i}{\sqrt{\sum_iX_i^2}}
+\]
+均依分布收敛到标准正态。
+
+解：按现有题面，独立正态不够。例如独立同服从 $N(1,1)$ 时，由大数定律，$T_n/\sqrt n\to1/2$、$U_n/\sqrt n\to1/\sqrt2$ a.s.，故二者均趋正无穷。参考提示采用独立标准正态，若补充 $X_i\sim N(0,1)$，令 $A_n=\sum_iX_i/\sqrt n$、$B_n=\sum_iX_i^2/n$，则 $A_n\sim N(0,1)$、$B_n\to1$ a.s.。由第6题，$T_n=A_n/B_n$、$U_n=A_n/\sqrt{B_n}$ 均依分布收敛到 $N(0,1)$。原PDF待核，不能无条件宣称原命题成立。
+
+\noindent\textbf{8.} 独立公平 Bernoulli 变量 $X_k$，$Y_n=\sum_{k=1}^nX_k/2^k$，用特征函数证明 $Y_n\xrightarrow d U(0,1)$。
+
+解：每个长度 $n$ 的二进制字符串概率均为 $2^{-n}$，且对应值 $j/2^n$（$j=0,\ldots,2^n-1$）各不相同。因此
+\[
+\varphi_{Y_n}(t)=2^{-n}\sum_{j=0}^{2^n-1}e^{\mathrm itj/2^n}
+\to\int_0^1e^{\mathrm itx}dx.
+\]
+这是一列 Riemann 和，极限为均匀分布的特征函数，在原点连续。由 Lévy 定理即得。事实上 $Y_n$ 单调上升且有界，几乎处处收敛到二进制随机数。
+
+\noindent\textbf{9.} 独立 $X_k$ 分别服从 $\operatorname{Pois}(k)$ 或 $\operatorname{Pois}(\sqrt k)$。判断第一列是否满足 Markov 条件，第二列是否服从强大数定律。
+
+解：（1）$B_n^2=\sum_{k=1}^n k=n(n+1)/2$，故 $B_n^2/n^2\to1/2$，不满足 Markov 条件。进一步，由泊松再生性 $S_n\sim\operatorname{Pois}(B_n^2)$，标准化趋标准正态，故由习题7.5第9题，它也不满足中心化弱大数定律。
+（2）$\operatorname{Var}(X_k)=\sqrt k$，故 $\sum_k\operatorname{Var}(X_k)/k^2=\sum_k k^{-3/2}<\infty$，中心化强大数定律成立。注意未中心化均值的期望并不趋于有限常数。
+
+\noindent\textbf{10.} 独立同分布 $X_i\sim U(0,1)$，求几何平均 $G_n=(\prod_i X_i)^{1/n}$ 的依概率极限。
+
+解：令 $Y_i=\ln X_i$，其绝对一阶矩 $\int_0^1|\ln x|dx=1$，且 $EY_i=-1$。由强大数定律 $\ln G_n=n^{-1}\sum_iY_i\to-1$ a.s.，再取指数得 $G_n\to e^{-1}$ a.s.。原参考答案写为 $e$，与 $0<G_n<1$ 矛盾。
+
+\noindent\textbf{11.} 原识别稿为“在区间 $[0,1]$ 上任意取一数 $\xi=0$．$\xi_1\xi_2\dots$．证明随机变量序列 $\{\xi_n\}$ 服从中心极限定理”。
+
+解：识别文字未明确 $\xi_n$ 的定义及抽样测度，无法无条件证明。若原题指在 $[0,1]$ 上按 Lebesgue 概率均匀选 $\xi$，以十进制展开 $\xi=0.\xi_1\xi_2\cdots$ 定义各位数字，则可如下证明：固定前 $m$ 位的任意字符串对应长度 $10^{-m}$ 的半开区间（双重展开的端点构成零测集，统一采用不以无限9结尾的展开）。故每个长度 $m$ 字符串概率 $10^{-m}$，推出各位数字独立同服从 $\{0,\ldots,9\}$ 上均匀分布。其均值 $9/2$、方差 $33/4$，所以
+\[
+\frac{\sum_{k=1}^n\xi_k-(9/2)n}{\sqrt{33n/4}}\xrightarrow d N(0,1).
+\]
+此为依据疑似小数点识别错误给出的条件性解答；原PDF核验前不认定为原题的最终恢复。
+
+\noindent\textbf{12.} 独立同分布 $X_i\sim\operatorname{Pois}(1)$，求四个极限：$P(S_n/n\le3)$、$P((S_n-n)/\sqrt n\le3)$、$P(\max_iX_i\le3)$、$P(\prod_iX_i\le3)$。
+
+解：由大数定律及中心极限定理，前两项分别趋1与 $\Phi(3)$。第三项等于 $[P(X_1\le3)]^n=(8/(3e))^n\to0$。第四项利用至少一个因子为0的事件：
+\[
+1-(1-e^{-1})^n=P(\exists i\le n:X_i=0)\le P(\prod_iX_i\le3)\le1.
+\]
+夹逼得到极限1。因此答案依次为 $1,\Phi(3),0,1$。
+
+\noindent\textbf{13.} 独立同分布 $X_i\sim\operatorname{Pois}(\lambda)$，证明中心极限定理并求 $P(|\bar X_n-\lambda|<\sqrt\lambda)$、$P(|\bar X_n-\lambda|<\sqrt{\lambda/n})$ 的极限。
+
+解：设 $\lambda>0$，$S_n\sim\operatorname{Pois}(n\lambda)$，其标准化特征函数为
+\[
+\exp\{n\lambda(e^{\mathrm it/\sqrt{n\lambda}}-1-\mathrm it/\sqrt{n\lambda})\}\to e^{-t^2/2}.
+\]
+故标准化和趋标准正态。由大数定律，第一概率趋1；第二概率等于标准化和落在 $(-1,1)$ 内的概率，趋 $2\Phi(1)-1$。若 $\lambda=0$，变量全为0，两个严格不等式的事件均为空，概率为0，且标准化方差为0，通常的中心极限定理形式不适用。
+
+\noindent\textbf{14.} 独立同分布可积 $X_i$，均值 $a$，$f$ 有界连续，证明 $Ef(\bar X_n)\to f(a)$ 并计算题设余弦幂的多重积分极限。
+
+解：由强大数定律及连续性，$f(\bar X_n)\to f(a)$ a.s.，由有界性和控制收敛得到期望收敛。取 $U_i$ 独立服从 $U(0,1)$，$f(t)=\cos^{2m}(\pi t/2)$（$m$ 为固定非负整数），原积分为 $Ef(\bar U_n)$，故
+\[
+\lim_{n\to\infty}\int_{[0,1]^n}\cos^{2m}\left(\frac{\pi}{2n}\sum_i x_i\right)dx
+=\cos^{2m}(\pi/4)=2^{-m}.
+\]
+
+\noindent\textbf{15.} 公平硬币独立重复抛掷，估计使正面频率在0.45与0.55之间的概率不低于90\%所需次数。
+
+解：$X_n\sim B(n,1/2)$，频率方差为 $1/(4n)$。Chebyshev 不等式给出
+$P(|X_n/n-1/2|\ge0.05)\le100/n$，所以 $n\ge1000$ 是严格充分条件。未经连续性校正的中心极限定理近似要求
+\[
+2\Phi(0.1\sqrt n)-1\gtrsim0.9,\qquad
+n\gtrsim100[\Phi^{-1}(0.95)]^2\approx270.55.
+\]
+因此约需271次，而原答案136次不正确。若按严格开区间求最小次数，用二项概率递推
+$p_{n,k}=(p_{n-1,k}+p_{n-1,k-1})/2$，从 $n=1$ 逐个检验 $\sum_{9n<20k<11n}p_{n,k}\ge0.9$，首次达标为262次，概率约0.90488513。整数端点使达标概率可能非单调；此最小值不等同于此后每一个 $n$ 均达标的统一阈值。
+
+\noindent\textbf{16.} 顾客数 $X\sim\operatorname{Pois}(100)$，准备120份快餐，求脱销概率及保证不脱销概率至少99\%的最小备餐数。
+
+解：按需求超过库存定义脱销，
+\[
+P(X>120)=1-e^{-100}\sum_{k=0}^{120}\frac{100^k}{k!}
+\approx0.0226693291.
+\]
+由泊松递推 $p_{k+1}=100p_k/(k+1)$，得到 $P(X\le123)\approx0.9887564635$、$P(X\le124)\approx0.9912264010$。由于分布函数单调，最小备餐数为124份。普通正态近似得到约0.0228，但精确泊松尾概率如上。
+
+\noindent\textbf{17.} 两两不相关的 $X_k$ 均值 $\mu_k$、方差 $\sigma_k^2$ 有限，$B_n^2=\sum_{k\le n}\sigma_k^2\to\infty$，证明中心化和除以 $B_n^2$ 依概率趋零。
+
+解：$Y_n=B_n^{-2}\sum_{k=1}^n(X_k-\mu_k)$ 的期望0，方差 $B_n^{-4}\sum_k\sigma_k^2=B_n^{-2}\to0$。由 Chebyshev 不等式，$Y_n\to0$ 在 $L^2$ 及依概率意义下均成立。注意分母是总方差而非总标准差。
+
+\noindent\textbf{18.} 独立 $X_k$ 一致有界于 $[-M,M]$，总方差 $B_n^2\to\infty$，证明中心极限定理。
+
+解：中心化变量 $Y_k=X_k-EX_k$ 满足 $|Y_k|\le2M$ a.s.。对任意 $\varepsilon>0$，当 $n$ 充分大时 $\varepsilon B_n>2M$，此时每个 Lindeberg 截断项均为0。因此 Lindeberg 条件成立，标准化和依分布收敛到标准正态。
+
+\noindent\textbf{19.} 独立变量 $X_k$ 等概率取 $\pm k^\alpha$（$\alpha\in\mathbb R$），确定弱大数定律、强大数定律及标准化中心极限定理成立的参数范围。
+
+解：$EX_k=0,\operatorname{Var}(X_k)=k^{2\alpha}$。
+若 $\alpha<1/2$，$\sum_k k^{2\alpha-2}<\infty$，由 Kolmogorov 条件得强大数定律，故弱大数定律亦成立。
+若 $\alpha\ge-1/2$，总方差发散：$\alpha=-1/2$ 时 $B_n^2\sim\ln n$，$\alpha>-1/2$ 时 $B_n^2\sim n^{2\alpha+1}/(2\alpha+1)$。对于 $-1/2\le\alpha\le0$，最大项绝对值为1；对于 $\alpha>0$，最大项为 $n^\alpha$，均有 $\max_{k\le n}|X_k|/B_n\to0$，故 Lindeberg 条件成立。特别当 $\alpha\ge1/2$ 时，中心极限定理成立但 $B_n^2/n^2$ 不趋0，由习题7.5第9题，弱、强大数定律都不成立。
+若 $\alpha<-1/2$，总方差收敛至 $B^2=\sum_{k\ge1}k^{2\alpha}\in(0,\infty)$。中心化独立级数 $\sum_kX_k$ 在 $L^2$ 中收敛到 $S$；其有限和四阶矩为
+\[
+ES_n^4=3B_n^4-2\sum_{k\le n}k^{4\alpha}.
+\]
+对任意尾和也有四阶矩不超过尾方差平方的3倍，故序列在 $L^4$ 中 Cauchy 并收敛到同一 $S$。于是 $E(S/B)^4=3-2\sum_k k^{4\alpha}/B^4<3$，所以标准化和的极限 $S/B$ 不是标准正态，中心极限定理不成立。
+综上，两种大数定律成立恰当 $\alpha<1/2$；中心极限定理成立恰当 $\alpha\ge-1/2$。原稿只验证充分性，本解补全必要性和临界点。
+
+\noindent\textbf{20.} 独立 $X_k$ 等概率取 $\pm\sqrt k$，证明 Lyapunov 中心极限定理适用。
+
+解：$EX_k=0,\operatorname{Var}(X_k)=k$，故 $B_n^2=n(n+1)/2$。取 $\delta=1$，有 $E|X_k|^3=k^{3/2}$，从而
+\[
+\frac{\sum_{k=1}^nE|X_k|^3}{B_n^3}
+\le\frac{n^{5/2}}{[n(n+1)/2]^{3/2}}
+=O(n^{-1/2})\to0.
+\]
+Lyapunov 条件成立，故 $S_n/B_n\xrightarrow dN(0,1)$。本例同时说明中心极限定理成立不必然意味着弱大数定律，因为 $B_n^2/n^2\to1/2$。
+
+
+\subsection*{参考文献}
+
+
+
+[1] 程士宏. 2004. 概率论. 北京: 科学出版社
+
+
+
+
+
+[2] 李少辅等. 2011. 概率论. 北京: 科学出版社
+
+
+
+
+
+[3] 茆诗松, 程依明, 濮晓龙. 2004. 概率论与数理统计教程. 北京: 高等教育出版社
+
+
+
+
+
+[4] 苏淳. 2005. 概率论. 北京: 科学出版社
+
+
+
+
+
+[5] 孙荣恒. 2006. 应用概率论. 北京: 科学出版社
+
+
+
+
+
+[6] 严士健, 王隽骧, 刘秀芳. 1997. 概率论基础. 北京: 科学出版社
+
+
+
+
+
+[7] 扬振明. 1999. 概率论. 北京: 科学出版社
+
+
+
+
+
+[8] A. H. 施利亚耶夫. 2007. 概率(第一卷). 周概容译. 北京: 科学出版社
+
+
+
+
+
+[9] Dimitri P. Bertsekas, John N. Tsitsiklis. 2009. 概率导论. 郑忠国, 童行伟译. 北京: 人民邮电出版社
+
+
+
+
+
+[10] Sheld M. Ross. 2007. 概率论基础教程. 郑忠国, 詹从赞译. 北京: 人民邮电出版社
+
+
+
+

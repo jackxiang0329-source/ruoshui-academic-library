@@ -1,0 +1,28 @@
+name: ElegantBook 编译验证
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 XeLaTeX 与中文字体
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-extra texlive-science texlive-bibtex-extra biber fonts-noto-cjk
+      - name: 编译全部21册书稿
+        run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probability-statistics-pdfs
+          path: |
+            build/*/*/main.pdf
+            build/*/*/main.log
+            build/*/*/run*.txt
+            build/summary.txt
+          if-no-files-found: warn
