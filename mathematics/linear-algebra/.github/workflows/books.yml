@@ -1,0 +1,148 @@
+name: 全库教材编译与质检
+on:
+  workflow_dispatch:
+    inputs:
+      book:
+        description: '书籍目录名；留空则编译全部 LaTeX 教材'
+        required: false
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - 'books/**/*.tex'
+      - 'books/**/*.csv'
+      - 'templates/**'
+      - 'tools/check.py'
+      - 'Makefile'
+      - '.github/workflows/books.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    outputs:
+      books: ${{ steps.plan.outputs.books }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 选择需要编译的书籍
+        id: plan
+        env:
+          REQUESTED_BOOK: ${{ inputs.book }}
+          BEFORE_SHA: ${{ github.event.before }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          all_books = sorted(p.parent.name for p in Path("books").glob("*/main.tex"))
+          requested = os.environ.get("REQUESTED_BOOK", "").strip()
+          if requested:
+              if requested not in all_books:
+                  raise SystemExit("未知或尚无 LaTeX 主入口的教材: " + requested)
+              selected = [requested]
+          elif os.environ["EVENT_NAME"] == "workflow_dispatch":
+              selected = all_books
+          else:
+              before = os.environ.get("BEFORE_SHA", "")
+              result = subprocess.run(["git", "diff", "--name-only", before, "HEAD"],
+                                      text=True, capture_output=True)
+              changed = result.stdout.splitlines()
+              if result.returncode or any(p.startswith(("templates/", ".github/workflows/")) or
+                      p in ("Makefile", "tools/check.py") for p in changed):
+                  selected = all_books
+              else:
+                  selected = sorted({p.split("/")[1] for p in changed
+                      if p.startswith("books/") and len(p.split("/")) >= 3
+                      and p.split("/")[1] in all_books})
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              print("books=" + json.dumps(selected), file=out)
+              print("count=" + str(len(selected)), file=out)
+          print("本次编译:", selected)
+          PY
+
+  compile:
+    needs: select
+    if: always() && needs.select.result != 'cancelled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        book: ${{ fromJSON(needs.select.outputs.books || '["zhao-lifeng-algebra-problem-methods","qian-jilin-algebra-solutions","liu-hongxing-algebra-exam-guide","xu-zhong-algebra-exam-lesson-plans"]') }}
+    name: 编译验收 / ${{ matrix.book }}
+    env:
+      BOOK: ${{ matrix.book }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 安装统一排版依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-bibtex-extra biber fonts-noto-cjk fonts-liberation poppler-utils python3-pymupdf
+      - name: 编译与专项检查
+        shell: bash
+        run: |
+          set -euo pipefail
+          export TEXINPUTS="$GITHUB_WORKSPACE/templates:$GITHUB_WORKSPACE:"
+          test "$(kpsewhich elegantbook.cls)" = "$GITHUB_WORKSPACE/templates/elegantbook.cls"
+          case "$BOOK" in
+            linear-algebra-1000) make check ;;
+            zhang-challenging-problems) make zhang-check ;;
+            *) make book BOOK="$BOOK" ;;
+          esac
+      - name: 通用 PDF 与日志验收
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$BOOK" in
+            linear-algebra-1000) pdfs=(build/main.pdf build/hints.pdf) ;;
+            zhang-challenging-problems) pdfs=(build/zhang-challenging-problems.pdf) ;;
+            *) pdfs=("build/$BOOK/main.pdf") ;;
+          esac
+          for pdf in "${pdfs[@]}"; do
+            test -s "$pdf"
+            pdfinfo "$pdf" > "${pdf%.pdf}.pdfinfo.txt"
+            pdftotext -layout "$pdf" "${pdf%.pdf}.txt"
+          done
+          python3 - "${pdfs[@]}" <<'PY'
+          import re, sys
+          from pathlib import Path
+          failed = False
+          for name in sys.argv[1:]:
+              pdf = Path(name)
+              log = pdf.with_suffix(".log").read_text(encoding="utf-8", errors="replace")
+              content = pdf.with_suffix(".txt").read_text(encoding="utf-8", errors="replace")
+              issues = [line for line in log.splitlines() if re.search(
+                  r"Missing character:|undefined references|undefined citations|multiply defined|Overfull \\[hv]box", line, re.I)]
+              if len(re.findall(r"[\u4e00-\u9fff]", content)) < 100:
+                  issues.append("中文可检索文本不足")
+              if "\ufffd" in content:
+                  issues.append("PDF 提取文本包含替换字符")
+              pdf.with_suffix(".quality.txt").write_text("\n".join(issues) or "自动检查通过；仍须人工视觉验收。", encoding="utf-8")
+              if issues:
+                  failed = True
+                  print(name, "\n".join(issues[:30]))
+          if failed:
+              raise SystemExit("自动质量检查未通过")
+          PY
+      - name: 保存本提交的 PDF 与验收报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.book }}-${{ github.sha }}
+          path: |
+            build/**/*.pdf
+            build/**/*.log
+            build/**/*.fls
+            build/**/*.pdfinfo.txt
+            build/**/*.quality.txt
+          if-no-files-found: warn
+          retention-days: 14

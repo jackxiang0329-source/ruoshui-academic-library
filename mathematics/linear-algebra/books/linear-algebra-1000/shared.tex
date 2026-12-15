@@ -1,0 +1,207 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper,oneside,openany]{book}
+\usepackage{fontspec,xeCJK}
+\usepackage{amsmath,mathtools}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{geometry,setspace,indentfirst,fancyhdr,titlesec,multicol}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage[unicode]{hyperref}
+\IfFontExistsTF{TeXGyreTermesX-Regular.otf}
+  {\setmainfont{TeXGyreTermesX}[UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,
+    BoldItalicFont=*-BoldItalic,Extension=.otf]}
+  {\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{%
+    \IfFontExistsTF{NimbusRoman-Regular.otf}
+      {\setmainfont{NimbusRoman}[UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,
+        BoldItalicFont=*-BoldItalic,Extension=.otf]}
+      {\setmainfont{Latin Modern Roman}}}}
+\IfFontExistsTF{TeX Gyre Heros}
+  {\setsansfont[Scale=.9]{TeX Gyre Heros}}
+  {\IfFontExistsTF{NimbusSans-Regular.otf}
+    {\setsansfont{NimbusSans}[Scale=.9,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,
+      BoldItalicFont=*-BoldItalic,Extension=.otf]}
+    {\setsansfont[Scale=.9]{Latin Modern Sans}}}
+\newcommand{\chinesenumber}[1]{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九%
+  \or 十\or 十一\or 十二\or 十三\or 十四\or 十五\or 十六\or 十七\or 十八\or 十九\or 二十\fi}
+\newcommand{\xchaptertitle}{第\chinesenumber{\value{chapter}}章}
+
+% 版式沿用《数学分析习题集：中高难度1000例》
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+  \setCJKsansfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Sans CJK SC}
+}{%
+  \setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+  \setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+}
+\IfFontExistsTF{Noto Sans Mono CJK SC}
+  {\setCJKmonofont{Noto Sans Mono CJK SC}}
+  {\setCJKmonofont{FandolFang-Regular.otf}}
+\definecolor{pine}{HTML}{163E37}
+\definecolor{cedar}{HTML}{854632}
+\definecolor{sage}{HTML}{537166}
+\definecolor{bookgold}{HTML}{854632}
+\definecolor{bookblue}{HTML}{245A51}
+\definecolor{rulegray}{HTML}{CDD9D2}
+\definecolor{softgreen}{HTML}{EDF3EF}
+\definecolor{covercream}{HTML}{F6F2E7}
+\definecolor{covergold}{HTML}{CFAB76}
+\colorlet{structurecolor}{pine}
+
+\geometry{a4paper,left=25mm,right=24mm,top=26mm,bottom=24mm,headheight=15pt,headsep=8mm}
+\setstretch{1.36}
+\setlength{\emergencystretch}{2.3em}
+\raggedbottom
+\setcounter{tocdepth}{0}
+\hypersetup{colorlinks=true,linkcolor=bookblue,urlcolor=bookblue,linktoc=all,bookmarksopen=true,
+  pdftitle={线性代数习题集：中高难度1000例},pdfauthor={线性代数专题汇编},
+  pdfsubject={20 章，1000 道中高难度线性代数习题},pdfkeywords={线性代数，习题，矩阵理论，谱论，数值线性代数}}
+\title{线性代数习题集：中高难度1000例}
+\author{线性代数专题汇编}
+\titleformat{\chapter}[display]{\color{pine}\sffamily\bfseries}
+  {\textcolor{bookgold}{\large\xchaptertitle}}{6pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-4pt}{8pt}
+\renewcommand{\chaptermark}[1]{\markboth{\xchaptertitle\quad #1}{}}
+\fancyhf{}
+\fancyheadoffset{0pt}
+\fancyhead[L]{\small\sffamily\color{pine}线性代数习题集}
+\fancyhead[R]{\footnotesize\sffamily\color{bookblue}\leftmark}
+\fancyfoot[R]{\small\sffamily\color{bookblue}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\color{rulegray}\hrule width\headwidth height\headrulewidth}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\small\sffamily\color{bookblue}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\newtcolorbox{exercisebox}[1][]{
+  enhanced,colback=white,colframe=rulegray,boxrule=.42pt,arc=1.4mm,auto outer arc,
+  left=4.1mm,right=4.1mm,top=1.85mm,bottom=1.9mm,boxsep=0pt,
+  before skip=7.6pt,after skip=7.6pt,
+  before upper={\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{3.5pt}%
+    \setlength{\abovedisplayskip}{6.5pt plus 1pt minus 1pt}%
+    \setlength{\belowdisplayskip}{6.5pt plus 1pt minus 1pt}%
+    \setlength{\abovedisplayshortskip}{5pt plus 1pt}%
+    \setlength{\belowdisplayshortskip}{5pt plus 1pt}},#1
+}
+\newcounter{bookexercise}
+\newcommand{\numbertag}[2]{\textcolor{#1}{\sffamily\bfseries 第\,#2\,题}\hspace{.65em}%
+  {\footnotesize\sffamily\color{sage}\exercisecategory{#2}\,\guidestar{\exercisegrade{#2}}}\hspace{.65em}%
+  \textcolor{rulegray}{\rule[-.2ex]{.45pt}{1.35ex}}\hspace{.8em}}
+\newenvironment{bookexercise}[1]{%
+  \begin{exercisebox}%
+  \refstepcounter{bookexercise}\label{ex:#1}\numbertag{pine}{#1}\ignorespaces
+}{\end{exercisebox}}
+\newenvironment{supplementexercise}[1]{%
+  \begin{exercisebox}[colframe=cedar!32!white]%
+  \refstepcounter{bookexercise}\label{ex:#1}\numbertag{cedar}{#1}\ignorespaces
+}{\end{exercisebox}}
+\newcommand{\exref}[1]{第\,\ref{ex:#1}\,题}
+\NewDocumentCommand{\topic}{O{} m m m o}{%
+  \IfNoValueTF{#5}{\chapter[#2（#3–#4题）]{#2}}{\chapter[#2（#3–#4题）]{#5}}%
+  \label{chap:\arabic{chapter}}%
+  \if\relax\detokenize{#1}\relax\chaptermark{#2}\else\chaptermark{#1}\fi%
+  {\noindent\sffamily\small\color{cedar}第 #3–#4 题\par}%
+  {\noindent\sffamily\small\color{sage}前置知识\quad \csname guidepre:\arabic{chapter}\endcsname\par}%
+  \vspace{5pt}%
+}
+\newcommand{\topicgroup}[1]{%
+  \par\medskip{\noindent\sffamily\bfseries\color{cedar}#1\par}\nopagebreak[4]\smallskip
+}
+\newcommand{\exercisebookcover}{%
+  \hypersetup{pageanchor=false}
+  \begin{titlepage}\thispagestyle{empty}
+    \begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+      \begin{scope}[shift={(current page.south west)}]
+        \fill[covercream] (0,0) rectangle (211,298);
+        \fill[pine] (0,0) rectangle (211,147);
+        \fill[cedar] (22,270) rectangle (38,271);
+        \draw[pine!30!covercream,line width=.45pt] (43,270.5)--(186,270.5);
+        \node[anchor=west,inner sep=0pt,text=pine,font=\sffamily\fontsize{11}{14}\selectfont] at (22,255) {线性代数专题汇编};
+        \node[anchor=west,inner sep=0pt,text=pine,font=\rmfamily\bfseries\fontsize{43}{52}\selectfont] at (22,228) {线性代数习题集};
+        \node[anchor=west,inner sep=0pt,text=pine,font=\rmfamily\bfseries\fontsize{35}{43}\selectfont] at (22,201) {中高难度\,1000\,例};
+        \draw[cedar,line width=.5pt] (22,180)--(186,180);
+        \node[anchor=west,inner sep=0pt,text=cedar,font=\sffamily\fontsize{13}{17}\selectfont] at (22,167) {质检修订版 · 200 个题族 · 200 道补充题};
+        \begin{scope}
+          \clip (23,26) rectangle (186,125);
+          \coordinate (O) at (104.5,75.5);
+          \draw[white!24!pine,line width=.28pt] (23,75.5)--(186,75.5) (104.5,26)--(104.5,125);
+          \foreach \a in {6,13,21,30,40,51,64,78}{
+            \foreach \s in {-1,1}{
+              \draw[covergold!73!pine,line width=.45pt] plot[domain=-62:62,samples=85]
+                ({104.5+\s*sqrt(\a*\a+\x*\x)},{75.5+\x});
+              \draw[white!46!pine,line width=.38pt] plot[domain=-83:83,samples=85]
+                ({104.5+\x},{75.5+\s*sqrt(\a*\a+\x*\x)});
+            }
+          }
+          \draw[covergold,line width=.6pt] (55,26)--(154,125) (55,125)--(154,26);
+        \end{scope}
+        \draw[white!28!pine,line width=.35pt] (23,26) rectangle (186,125);
+      \end{scope}
+    \end{tikzpicture}\null
+  \end{titlepage}
+}
+\newcommand{\frontheading}[1]{%
+  \thispagestyle{plain}%
+  {\par\noindent\color{pine}\sffamily\bfseries\fontsize{30}{38}\selectfont #1\par}%
+  \vspace{8pt}{\color{cedar}\hrule height .55pt}\vspace{13pt}%
+}
+\newcommand{\contentsgroup}[1]{%
+  \noindent\colorbox{softgreen}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \vspace{1pt}\small\sffamily\bfseries\color{pine}\strut\hspace{.3em}#1\vspace{1pt}}}\par\vspace{2pt}%
+}
+\newcommand{\contentsrow}[4]{%
+  \noindent\hbox to \linewidth{%
+    \makebox[3.15em][l]{\small\sffamily\color{cedar}\strut #1}%
+    \hyperref[#4]{\small\sffamily #2}\hfil
+    \makebox[7.15em][r]{\small\sffamily\color{sage}#3}\hspace{1.3em}%
+    \makebox[2.6em][r]{\small\sffamily\hyperref[#4]{\pageref*{#4}}}%
+  }\par\vspace{1.2pt}%
+}
+
+% Shared numbering for the two volumes and the topic index.
+\newcounter{guidechapter}
+\newcounter{guideslot}
+\ExplSyntaxOn
+\newcommand{\exercisechapter}[1]{\int_eval:n{1+\int_div_truncate:nn{#1-1}{50}}}
+\newcommand{\exerciseslot}[1]
+  {
+    \int_compare:nNnTF{\int_mod:nn{#1-1}{50}}<{40}
+      {\int_eval:n{1+\int_mod:nn{#1-1}{10}}}
+      {\int_eval:n{\int_mod:nn{#1-1}{50}-29}}
+  }
+\newcommand{\guideitemnumber}[1]
+  {
+    \int_eval:n
+      {50*(\value{guidechapter}-1)+\value{guideslot}+#1}
+  }
+\ExplSyntaxOff
+\newcommand{\guidenumber}[1]{%
+  \ifnum\value{guideslot}<11
+    \guideitemnumber{#1}%
+  \else
+    \guideitemnumber{30+#1}%
+  \fi
+}
+\newcommand{\guidenumbers}[1]{%
+  #1{\guidenumber{0}}%
+  \ifnum\value{guideslot}<11
+    \enspace #1{\guidenumber{10}}%
+    \enspace #1{\guidenumber{20}}%
+    \enspace #1{\guidenumber{30}}%
+  \fi
+}
+\newcommand{\guidestar}[1]{\ifcase#1\or $\star$\or $\star\star$\or $\star\star\star$\fi}
+\newcommand{\setguidechapter}[1]{%
+  \setcounter{guidechapter}{#1}\setcounter{guideslot}{0}%
+}
+\newcommand{\guidechapter}[3]{%
+  \setguidechapter{#1}%
+  \expandafter\gdef\csname guidepre:#1\endcsname{#3}%
+}
+\newcommand{\guideitem}[4]{%
+  \stepcounter{guideslot}%
+  \expandafter\gdef\csname guidetype:\arabic{guidechapter}:\arabic{guideslot}\endcsname{#2}%
+  \expandafter\gdef\csname guidegrade:\arabic{guidechapter}:\arabic{guideslot}\endcsname{#3}%
+}
+\newcommand{\exercisecategory}[1]{\csname guidetype:\exercisechapter{#1}:\exerciseslot{#1}\endcsname}
+\newcommand{\exercisegrade}[1]{\csname guidegrade:\exercisechapter{#1}:\exerciseslot{#1}\endcsname}

@@ -1,0 +1,3522 @@
+\documentclass[lang=cn,scheme=chinese]{elegantbook}
+\usepackage{amsmath,amssymb}
+
+\title{高等代数简明教程（第二版）下册}
+\subtitle{原书学习整理稿}
+\author{原著：蓝以中}
+\date{2026年11月27日}
+% 原件300页；学习整理PDF第9--116页（印刷第1--108页）；矩阵序列与级数、命题4.1、Jordan块函数引理、命题4.2开头及独立补证；下次117页回核证明；后续184页；前置8页另计。
+\begin{document}
+\maketitle
+\tableofcontents
+\chapter*{整理说明}
+依据本次上传的扫描原件，按原书章节与编号整理数学内容；为阶段性学习笔记而非完整逐字录入。页码推进不代表原文所有细节已经转录。实际 ElegantBook 编译及全文数学终审待验收。
+
+\setcounter{chapter}{5}
+\chapter{带度量的线性空间}
+\section{欧几里得空间的定义和基本性质}
+\subsection{欧几里得空间的定义（印刷第1--5页）}
+设 $V$ 是实线性空间。内积是满足以下条件的函数 $\langle\cdot,\cdot\rangle:V\times V\to\mathbb R$：
+\begin{align*}
+ \langle au+bv,w\rangle&=a\langle u,w\rangle+b\langle v,w\rangle,\\
+ \langle u,v\rangle&=\langle v,u\rangle,\\
+ \langle u,u\rangle&\ge0,\qquad
+ \langle u,u\rangle=0\iff u=0.
+\end{align*}
+由对称性可得第二变量也线性。定义模 $\|u\|=\sqrt{\langle u,u\rangle}$，于是 $\|au\|=|a|\|u\|$；非零向量单位化为 $u/\|u\|$。
+
+\paragraph{命题1.1（柯西--布尼柯夫斯基不等式）}
+\[
+ |\langle u,v\rangle|\le \|u\|\|v\|.
+\]
+若 $u=0$ 则等号成立。否则由
+\[
+ 0\le \|tu+v\|^2
+ =t^2\|u\|^2+2t\langle u,v\rangle+\|v\|^2
+\]
+对任意实数 $t$ 成立，判别式非正即得结论。等号成立恰当 $u,v$ 线性相关（包含零向量）。非零向量的夹角定义为
+\[
+ \theta=\arccos\frac{\langle u,v\rangle}{\|u\|\|v\|}.
+\]
+正交指内积为零；零向量与所有向量正交，但不定义夹角。
+
+\paragraph{例1.1}
+在 $\mathbb R^n$ 上取 $\langle x,y\rangle=\sum_{i=1}^n x_i y_i$。标准坐标向量满足 $\langle e_i,e_j\rangle=\delta_{ij}$。
+
+\paragraph{例1.2}
+当 $a<b$ 时，在实连续函数空间 $C[a,b]$ 上取
+\[
+ \langle f,g\rangle=\int_a^b f(t)g(t)\,\mathrm dt.
+\]
+若平方积分为零，由连续性得 $f\equiv0$，故为内积。
+
+\paragraph{例1.3}
+在次数小于 $n$ 的实多项式空间上，积分
+\[
+ \langle f,g\rangle_1=\int_0^1 f(t)g(t)\,\mathrm dt
+\]
+与离散求和
+\[
+ \langle f,g\rangle_2=\sum_{k=1}^n f(k)g(k)
+\]
+均定义内积。第二式的正定性利用非零次数小于 $n$ 的多项式不可能具有 $n$ 个互异根。
+
+\subsection{有限维的欧氏空间（印刷第5--12页）}
+设 $e_1,\ldots,e_n$ 为基，Gram矩阵 $G=(\langle e_i,e_j\rangle)$。对坐标列向量 $x,y$，
+\[
+ \langle u,v\rangle=x^{\mathsf T}Gy,\qquad
+ G=G^{\mathsf T},\quad G>0.
+\]
+换基 $e'=eT$ 时 $G'=T^{\mathsf T}GT$。实正定对称矩阵可以合同化为单位阵，因此有限维欧氏空间存在标准正交基。
+
+\paragraph{命题1.2}
+两两正交的非零向量组线性无关。若 $\sum_i a_i u_i=0$，两边与 $u_j$ 作内积得 $a_j\|u_j\|^2=0$，故各系数均为零。
+
+\paragraph{命题1.3及1.4}
+标准正交基之间的换基阵 $T$ 满足
+\[
+ T^{\mathsf T}T=I\iff T^{-1}=T^{\mathsf T}\iff TT^{\mathsf T}=I.
+\]
+上述条件也分别等价于矩阵的行向量、列向量构成 $\mathbb R^n$ 的标准正交基。
+
+\subsubsection*{施密特正交化}
+对线性无关组 $u_1,\ldots,u_s$ 递推定义
+\[
+ v_1=u_1,\qquad
+ v_k=u_k-\sum_{j=1}^{k-1}
+ \frac{\langle u_k,v_j\rangle}{\langle v_j,v_j\rangle}v_j.
+\]
+归纳可证 $v_1,\ldots,v_k$ 两两正交，且与 $u_1,\ldots,u_k$ 张成同一子空间；因原组线性无关，$v_k\ne0$，故分母非零。再令 $q_k=v_k/\|v_k\|$ 即得标准正交组。
+
+\paragraph{例1.4（原书四维向量组）}
+对 $(1,1,0,0),(1,0,1,0),(-1,0,0,1),(1,-1,-1,1)$，正交化及单位化结果为
+\[
+ q_1=\frac{(1,1,0,0)}{\sqrt2},\quad
+ q_2=\frac{(1,-1,2,0)}{\sqrt6},
+\]
+\[
+ q_3=\frac{(-1,1,1,3)}{\sqrt{12}},\quad
+ q_4=\frac{(1,-1,-1,1)}{2}.
+\]
+这四个向量两两内积为零且模为1。
+
+\paragraph{例1.5}
+在积分内积 $\langle f,g\rangle=\int_0^1 f(t)g(t)\,\mathrm dt$ 下，将 $1,x,x^2$ 正交化得
+\[
+ 1,\qquad x-\frac12,\qquad x^2-x+\frac16.
+\]
+例如 $\langle x^2,1\rangle=1/3$，
+$\langle x^2,x-1/2\rangle=1/12$，
+$\|x-1/2\|^2=1/12$，故最后一项如上。
+
+\subsection{正交补（印刷第12--14页）}
+给定有限维欧氏空间 $V$ 的子空间 $M$，定义
+\[
+ M^\perp=\{v\in V:\langle v,m\rangle=0\ \forall m\in M\}.
+\]
+该集合是线性子空间。
+\paragraph{命题1.5}
+$V=M\oplus M^\perp$。取 $M$ 的标准正交基并扩充为 $V$ 的标准正交基，则其余基向量张成 $M^\perp$；又 $M\cap M^\perp=\{0\}$，因为交中元素 $v$ 满足 $\langle v,v\rangle=0$。
+故任意向量唯一分解为 $m+m_\perp$，并有 $\dim M+\dim M^\perp=\dim V$。
+同维有限维欧氏空间通过标准正交基间的坐标对应得到保内积的线性同构。
+\subsection*{习题一（印刷第14页开始）}
+第1题考察实正定矩阵 $A$ 所定义的内积（用行坐标）
+$\langle x,y\rangle=xAy^{\mathsf T}$。对称性来自 $A=A^{\mathsf T}$，正定性来自 $A$ 的定义，线性由矩阵乘法给出，因而
+\[
+ |xAy^{\mathsf T}|^2\le(xAx^{\mathsf T})(yAy^{\mathsf T}).
+\]
+% 第2题开始跨页，下一轮回核PDF第22页并从23页续录。
+
+
+\subsection*{习题一续（PDF第22--26页，印刷第14--18页）}
+以下按原题编号给出独立解法。
+\paragraph{2. 对称矩阵空间的内积}
+对实对称矩阵定义 $\langle A,B\rangle=\operatorname{tr}(AB)$。迹的线性与循环性质给出双线性及对称性；$\operatorname{tr}(A^2)=\sum_{i,j}a_{ij}^2$，所以正定。
+\paragraph{3. 三组向量的夹角}
+由内积与模计算，三个余弦依次为
+\[
+ 0,\quad \frac1{\sqrt2},\quad \frac3{\sqrt{77}}.
+\]
+故角度依次为 $\pi/2,\pi/4,\arccos(3/\sqrt{77})$。
+\paragraph{4. 正交判据}
+对所有实数 $t$ 有 $\|u+tv\|\ge\|u\|$ 等价于
+$t^2\|v\|^2+2t\langle u,v\rangle\ge0$ 恒成立。若 $v=0$ 则结论显然；否则取 $t=-\langle u,v\rangle/\|v\|^2$ 即得内积为零。反向由平方展开立即成立。
+\paragraph{5. 三角不等式}
+柯西不等式推出 $\|u+v\|^2\le(\|u\|+\|v\|)^2$。对 $u-v$ 与 $v-w$ 应用它得 $d(u,w)\le d(u,v)+d(v,w)$。
+\paragraph{6. 公共正交单位向量}
+将三个原向量作为行进行消元，零空间由 $(-4,0,-1,3)$ 张成，故任选
+\[
+ \pm\frac{(-4,0,-1,3)}{\sqrt{26}}.
+\]
+\paragraph{7. 基与内积的唯一性}
+若 $v$ 与一组基中每个向量正交，则与其张成的整个空间正交，特别地 $\langle v,v\rangle=0$，故 $v=0$。若两向量与所有基向量的内积相等，则对差向量应用此结论。
+\paragraph{8. 三维标准正交基}
+三个新向量的坐标矩阵是
+\[
+ T=\frac13\begin{pmatrix}2&2&1\\2&-1&-2\\-1&2&-2\end{pmatrix}.
+\]
+直接点乘得 $T^{\mathsf T}T=I_3$。
+\paragraph{9. 五维子空间正交化}
+按题给三向量顺序正交化后可取
+\[
+ \frac{(1,0,0,0,1)}{\sqrt2},\
+ \frac{(1,-2,0,2,-1)}{\sqrt{10}},\
+ \frac{(1,1,1,0,-1)}{2}.
+\]
+\paragraph{10. 五元齐次方程组}
+系数矩阵为
+\[
+ A=\begin{pmatrix}2&1&-1&1&-3\\1&1&-1&0&1\end{pmatrix}.
+\]
+解空间的标准正交基可取
+\[
+ \frac{(0,1,1,0,0)}{\sqrt2},\
+ \frac{(-2,1,-1,2,0)}{\sqrt{10}},\
+ \frac{(7,-6,6,13,5)}{\sqrt{315}}.
+\]
+记三个未单位化的行向量组成矩阵 $W$。精确复算得到
+\[
+ AW^{\mathsf T}=0_{2\times3},\qquad
+ WW^{\mathsf T}=\operatorname{diag}(2,10,315).
+\]
+因此三向量均为解，彼此正交且单位化后模为1；又 $r(A)=2$，故解空间维数为3，三向量构成标准正交基。
+\paragraph{11. 三角函数组}
+在 $C[-\pi,\pi]$ 的积分内积下，积化和差及整周期积分说明不同频率的正弦余弦互相正交，常数与它们亦正交。模平方分别为 $2\pi$（常数）与 $\pi$（非零整数频率）。故标准正交基是
+\[
+ \frac1{\sqrt{2\pi}},\quad
+ \frac{\cos kx}{\sqrt\pi},\quad\frac{\sin kx}{\sqrt\pi}
+ \quad(1\le k\le n).
+\]
+\paragraph{12. 多项式空间}
+对 $1,x,x^2,x^3$ 作积分内积下的正交化，可取
+\[
+ \frac1{\sqrt2},\quad \sqrt{\frac32}x,\quad
+ \sqrt{\frac58}(3x^2-1),\quad
+ \sqrt{\frac78}(5x^3-3x).
+\]
+奇偶性与 $\int_{-1}^1x^{2j}\,\mathrm dx=2/(2j+1)$ 可核对正交性及范数。
+\paragraph{13. 两组四维向量}
+两组依次正交化，可分别取下列标准正交组：
+\[
+ \frac{(1,2,-1,0)}{\sqrt6},\
+ \frac{(4,-1,2,3)}{\sqrt{30}},\
+ \frac{(-12,13,14,11)}{\sqrt{630}},
+\]
+\[
+ \frac{(2,1,0,1)}{\sqrt6},\
+ \frac{(-2,1,4,3)}{\sqrt{30}},\
+ \frac{(-2,2,-3,2)}{\sqrt{21}}.
+\]
+\paragraph{14. 两种多项式内积}
+积分内积下可取
+\[
+ 1,\quad \sqrt{12}(x-\tfrac12),\quad
+ \sqrt{180}(x^2-x+\tfrac16).
+\]
+在节点 $1,2,3$ 的离散内积下可取
+\[
+ \frac1{\sqrt3},\quad \frac{x-2}{\sqrt2},\quad
+ \frac{3(x-2)^2-2}{\sqrt6}.
+\]
+\paragraph{15. Gram 行列式判据}
+设 $D=(\langle u_i,u_j\rangle)$，则
+$c^{\mathsf T}Dc=\|\sum_i c_i u_i\|^2$。若向量组无关，$D$ 正定因而可逆；若相关，存在非零 $c$ 使线性组合为零，从而 $Dc=0$。两者合起来即得结论。
+\paragraph{16. 扩充正交矩阵}
+题给两列分别为 $(1,-2,0,2)^{\mathsf T}/3$ 与 $(-2,0,1,1)^{\mathsf T}/\sqrt6$。可补入
+\[
+ \frac{(2,1,4,0)^{\mathsf T}}{\sqrt{21}},\qquad
+ \frac{(2,8,-3,7)^{\mathsf T}}{\sqrt{126}}.
+\]
+四列内积矩阵为单位阵，因而构成所需正交矩阵。
+\paragraph{17. 上三角正交阵}
+上三角可逆矩阵的逆仍为上三角，但正交阵的逆又是其转置（下三角），故逆与原阵都为对角阵。对角元平方为1。
+\paragraph{18. QR 分解及唯一性}
+对可逆矩阵 $A$ 的列向量施密特正交化，得到正交矩阵 $Q$ 与上三角 $T$，满足 $A=QT$；各对角元为正交化残量的长度，均为正。若 $Q_1T_1=Q_2T_2$，则 $Q_2^{\mathsf T}Q_1=T_2T_1^{-1}$ 是上三角正交阵且对角元为正。由第17题该阵为单位阵，两分解相同。
+\paragraph{19. 正定矩阵的分解}
+不依赖矩阵平方根的存在性，直接在 $\mathbb R^n$ 上定义 $\langle x,y\rangle_A=x^{\mathsf T}Ay$。对标准基作此内积下的施密特正交化，得到标准正交基的列矩阵 $S$，其为上三角矩阵且对角元为正，并满足 $S^{\mathsf T}AS=I$。故
+\[
+ A=T^{\mathsf T}T,\qquad T=S^{-1}.
+\]
+$T$ 上三角且对角元为正。若另有 $A=U^{\mathsf T}U$，其中 $U$ 也满足这些条件，则 $UT^{-1}$ 是上三角正交阵且对角元为正，由第17题必为单位阵，故 $U=T$。这一证明无需预先引用谱定理或矩阵平方根。
+\paragraph{20. 线性函数的内积表示}
+取标准正交基 $e_1,\ldots,e_n$，令 $\beta=\sum_i f(e_i)e_i$。将任意 $\alpha=\sum_i x_i e_i$ 代入，得 $f(\alpha)=\sum_i x_i f(e_i)=\langle\alpha,\beta\rangle$。唯一性由第7题。
+\paragraph{21. 点到线性流形的距离}
+若 $\beta-\alpha=\beta_1+\beta_2$，其中 $\beta_1\in M,\beta_2\in M^\perp$，则对任意 $m\in M$，
+\[
+ \|\beta-(\alpha+m)\|^2
+ =\|\beta_1-m\|^2+\|\beta_2\|^2.
+\]
+最小值在 $m=\beta_1$ 取得，距离为 $\|\beta_2\|$。
+\paragraph{22. 两线性流形的距离}
+两点差的集合为 $(\beta-\alpha)+(M+N)$，故应用上题于 $M+N$，最小距离等于 $\beta-\alpha$ 在 $(M+N)^\perp$ 上的分量长度。这里依本节有限维欧氏空间背景；一般无限维空间还需考虑闭性和最小值是否可达。
+\paragraph{23. Legendre 多项式的正交性}
+原题给出 Rodrigues 公式
+\[
+ P_k(x)=\frac1{2^k k!}\frac{\mathrm d^k}{\mathrm dx^k}(x^2-1)^k,\quad P_0=1.
+\]
+对次数小于 $k$ 的任意 $q$，积分 $\int_{-1}^1P_kq$ 分部积分 $k$ 次。由于 $(x^2-1)^k$ 及其低于 $k$ 阶导数在端点为零，边界项消失，而 $q^{(k)}=0$，故积分为零。$P_k$ 次数为 $k$，所以 $P_0,\ldots,P_n$ 为正交基。
+\paragraph{24. 次数与系数递推}
+展开 Rodrigues 公式得
+\[
+ P_k(x)=\sum_{j=0}^{\lfloor k/2\rfloor}
+ \frac{(-1)^j(2k-2j)!}{2^k j!(k-j)!(k-2j)!}x^{k-2j}.
+\]
+首项系数为 $(2k)!/(2^k(k!)^2)\ne0$。若记系数为 $a_\ell$（对应 $x^{k-\ell}$），则奇数下标系数为零，偶数系数满足
+\[
+ a_{2j+2}=-\frac{(k-2j)(k-2j-1)}
+ {2(j+1)(2k-2j-1)}a_{2j}.
+\]
+其中递推仅用于 $0\le j<\lfloor k/2\rfloor$，此范围分母非零。为核验，记 $c_j=a_{2j}$，由前式可得
+\[
+ \frac{c_{j+1}}{c_j}
+ =-\frac{(k-j)(k-2j)(k-2j-1)}
+ {(j+1)(2k-2j)(2k-2j-1)}
+ =-\frac{(k-2j)(k-2j-1)}
+ {2(j+1)(2k-2j-1)}.
+\]
+当 $k=0,1$ 时无需递推。
+\paragraph{25. 交错符号方程的解空间}
+设 $m=2n$，$D=\operatorname{diag}(1,-1,\ldots,1,-1)$。原方程等价于 $Dx$ 的坐标和为零。记 $e_i$ 为标准基，对 $1\le k\le m-1$，令
+\[
+ v_k=D\frac{e_1+\cdots+e_k-ke_{k+1}}{\sqrt{k(k+1)}}.
+\]
+对 $n\ge1$，记 $w_k=e_1+\cdots+e_k-ke_{k+1}$。其坐标和为0，$\|w_k\|^2=k+k^2$；当 $k<l$ 时，$w_l$ 的前 $k+1$ 个坐标均为1，故 $w_k^{\mathsf T}w_l=k-k=0$。又 $D^{\mathsf T}D=I_m$，所以各 $v_k$ 满足方程且两两正交、模为1。该非零线性方程的解空间维数为 $m-1$，故这些向量构成标准正交基。
+
+\section{欧几里得空间中的特殊线性变换}
+\subsection{正交变换（印刷第18页起）}
+$n$ 维欧氏空间上的线性变换 $A$ 称为正交变换，若
+$\langle Au,Av\rangle=\langle u,v\rangle$ 对任意 $u,v$ 成立。
+函数 $f(u,v)=\langle Au,Av\rangle$ 因 $A$ 线性与内积对称双线性而为对称双线性函数。
+% 第27页继续该双线性函数的矩阵表示。
+
+
+\subsubsection*{正交变换的判据（印刷第19--20页）}
+设任意基的度量矩阵为 $G$，变换 $A$ 在此基下的矩阵为 $T$。若 $u,v$ 的坐标列为 $x,y$，则
+\[
+ \langle Au,Av\rangle=x^{\mathsf T}T^{\mathsf T}GTy.
+\]
+因此保内积的充要条件是 $T^{\mathsf T}GT=G$（对标准坐标向量逐项比较）。当基为标准正交基时，$G=I$。
+
+\paragraph{命题2.1}
+有限维欧氏空间的线性变换满足下列条件之一即满足全部：保内积；在标准正交基下矩阵正交；将一组标准正交基映为标准正交基；保长度。前两项由矩阵等式等价，第三项由矩阵列向量两两正交且长度为1等价于 $T^{\mathsf T}T=I$。最后一项利用实内积的极化恒等式：
+\[
+ 2\langle u,v\rangle=\|u+v\|^2-\|u\|^2-\|v\|^2.
+\]
+线性与保长度使右端在变换下不变，因而保内积。
+
+\paragraph{命题2.2}
+全体正交变换构成 $O(n)$：恒等变换保内积，两个保内积的变换复合仍保内积；保长度推出单射，有限维时可逆，逆变换也保内积。正交矩阵 $T$ 满足 $(\det T)^2=1$，故行列式只能是 $\pm1$。行列式在相似变换下不变，因而原书把行列式为1的正交变换称为第一类正交变换（旋转），行列式为 $-1$ 的称为第二类正交变换。
+
+\subsubsection*{正交矩阵的特征值（印刷第20--21页）}
+对复矩阵逐元素取共轭记为 $\overline T$，有 $\overline{ST}=\overline S\,\overline T$（尺寸相容时）。
+
+\paragraph{命题2.3}
+实正交矩阵 $T$ 的复特征值 $\lambda$ 满足 $|\lambda|=1$。取非零复特征向量 $z$，则
+\[
+ \|Tz\|_{\mathbb C}^2=z^*T^{\mathsf T}Tz=z^*z
+ =|\lambda|^2z^*z.
+\]
+因 $z^*z>0$，得 $|\lambda|^2=1$。
+因此实特征值只能是 $\pm1$。奇数维第一类正交变换至少有一个特征值1：非实特征值成共轭对且每对乘积为1，所有特征值的乘积是行列式1。余下实特征值总数为奇数，且其中 $-1$ 的重数为偶数，故必有1。
+
+\paragraph{命题2.4（印刷第22--24页）}
+若正交矩阵 $T$ 有非实特征值 $\lambda=\cos\varphi+i\sin\varphi$（$\sin\varphi\ne0$），取复特征向量 $z=u+iv$，其中 $u,v$ 为实列向量。比较实部与虚部：
+\[
+ Tu=\cos\varphi\,u-\sin\varphi\,v,\qquad
+ Tv=\sin\varphi\,u+\cos\varphi\,v.
+\]
+用不带共轭的双线性积，
+\[
+ z^{\mathsf T}z=(Tz)^{\mathsf T}(Tz)=\lambda^2 z^{\mathsf T}z.
+\]
+由于 $\lambda^2\ne1$，得 $z^{\mathsf T}z=0$，即
+$u^{\mathsf T}u=v^{\mathsf T}v$ 且 $u^{\mathsf T}v=0$。两向量均非零（否则二者均零）；同除以公共长度，得到正交单位向量 $e_1,e_2$。它们张成二维不变子空间，限制矩阵为
+\[
+ \begin{pmatrix}
+ \cos\varphi&\sin\varphi\\
+ -\sin\varphi&\cos\varphi
+ \end{pmatrix}.
+\]
+将第二个基向量换为其相反向量，则得到原书定理2.1中相反的非对角符号约定，两种写法等价。
+
+\paragraph{命题2.5}
+若 $M$ 是正交变换 $A$ 的不变子空间，则 $M^\perp$ 也是不变子空间。有限维时 $A|_M$ 单射，故 $A(M)=M$。对 $v\in M^\perp,w\in M$，取 $w=Au$（$u\in M$），则
+$\langle Av,w\rangle=\langle Av,Au\rangle=\langle v,u\rangle=0$。
+故 $Av\in M^\perp$。
+
+\paragraph{定理2.1（印刷第24页，证明跨页）}
+每个有限维欧氏空间的正交变换存在标准正交基，使矩阵为
+\[
+ \operatorname{diag}(\lambda_1,\ldots,\lambda_k,S_1,\ldots,S_l),
+ \qquad \lambda_j\in\{1,-1\},\quad k+2l=n,
+\]
+其中
+\[
+ S_j=\begin{pmatrix}
+ \cos\varphi_j&-\sin\varphi_j\\
+ \sin\varphi_j&\cos\varphi_j
+ \end{pmatrix},\qquad \sin\varphi_j\ne0.
+\]
+独立证明：对维数归纳，零维为空块，1维结论显然。若有实特征值，选一个单位特征向量，得到一维不变子空间；否则选非实特征值，应用命题2.4得到二维不变子空间。由命题2.5，其正交补亦不变，限制仍保内积且维数严格降低。对正交补应用归纳假设，再合并正交基即得所需分块矩阵。
+% 原书定理2.1证明的续页为PDF第33页，下一轮回核后再推进。
+
+
+\subsubsection*{定理2.1续及三维几何意义（印刷第25--26页）}
+原书后续证明按有无实特征值分别构造一维或二维不变子空间，再对正交补归纳，和前述独立证明一致。
+三维欧氏空间内，第一类正交变换的行列式为1。它必有特征值1，且存在标准正交基使其矩阵属于如下三类：
+\[
+ I_3,\qquad \operatorname{diag}(1,-1,-1),\qquad
+ \begin{pmatrix}
+ 1&0&0\\
+ 0&\cos\varphi&-\sin\varphi\\
+ 0&\sin\varphi&\cos\varphi
+ \end{pmatrix},
+ \quad \varphi\notin\pi\mathbb Z.
+\]
+三类分别表示恒等变换、绕轴旋转 $\pi$、绕轴旋转非整数倍 $\pi$ 的角度。旋转轴由第一个基向量决定。旋转方向的描述依赖所选基的定向。
+
+\subsection{对称变换（印刷第26--29页）}
+实欧氏空间 $V$ 上的线性变换 $A$ 若对任意 $u,v\in V$ 满足
+\[
+ \langle Au,v\rangle=\langle u,Av\rangle,
+\]
+则称为对称变换。取一组基，令 $G$ 为该基的度量矩阵，$T$ 为 $A$ 的表示矩阵。若 $u,v$ 的坐标列为 $X,Y$，则
+\[
+ \langle Au,v\rangle=X^{\mathsf T}T^{\mathsf T}GY,\qquad
+ \langle u,Av\rangle=X^{\mathsf T}GTY.
+\]
+对所有 $X,Y$ 相等，等价于 $T^{\mathsf T}G=GT$。
+
+\paragraph{命题2.6}
+$A$ 为对称变换当且仅当它在标准正交基下的矩阵为实对称矩阵。事实上此时 $G=I$，上述等式即 $T^{\mathsf T}=T$。
+
+\paragraph{命题2.7}
+实对称矩阵 $T$ 的特征多项式的根都是实数。
+设 $\lambda\in\mathbb C$ 为特征值，$z\ne0$ 为相应复特征向量，则
+\[
+ Tz=\lambda z,\qquad z^*T=\bar\lambda z^*.
+\]
+第二式由第一式取共轭转置并使用 $T^*=T$ 得到。因此
+\[
+ \lambda z^*z=z^*Tz=\bar\lambda z^*z.
+\]
+因为 $z^*z=\sum_i|z_i|^2>0$，所以 $\lambda=\bar\lambda$。故在非零维实欧氏空间中，对称变换至少有一个实特征值。对应的实特征向量可由实系数齐次方程求得。
+
+\paragraph{命题2.8}
+对称变换对应于不同特征值的特征向量相互正交。若 $Au=\lambda u$，$Av=\mu v$，则
+\[
+ (\lambda-\mu)\langle u,v\rangle
+ =\langle Au,v\rangle-\langle u,Av\rangle=0.
+\]
+当 $\lambda\ne\mu$ 时内积必为零。
+
+\paragraph{命题2.9}
+若 $M$ 为对称变换 $A$ 的不变子空间，则 $M^\perp$ 也不变。对 $v\in M^\perp,w\in M$，
+\[
+ \langle Av,w\rangle=\langle v,Aw\rangle=0,
+\]
+因为 $Aw\in M$。故 $Av\in M^\perp$。
+
+\paragraph{定理2.2（实对称变换的谱定理）}
+$n$ 维实欧氏空间的任一对称变换存在由特征向量构成的标准正交基。证明：对维数归纳。零维结论为空基，一维显然。若 $n>1$，根据命题2.7 选单位特征向量 $e_1$，使 $Ae_1=\lambda_1e_1$。令 $M=\operatorname{span}\{e_1\}$，则由命题2.9 知 $M^\perp$ 不变，且 $A|_{M^\perp}$ 仍是对称变换。对维数 $n-1$ 的空间用归纳假设，得到标准正交特征基 $e_2,\ldots,e_n$。合并即得所需基。
+
+\paragraph{推论}
+任一 $n$ 阶实对称矩阵 $A$ 存在正交矩阵 $T$ 使
+\[
+ T^{-1}AT=T^{\mathsf T}AT
+ =\operatorname{diag}(\lambda_1,\ldots,\lambda_n).
+\]
+其中 $\lambda_i$ 是 $A$ 的全部特征值，按代数重数排列；$T$ 的列是相应的标准正交特征向量。
+
+\paragraph{定理2.3（实二次型的正交标准形）}
+设实二次型
+\[
+ f(X)=\sum_{i,j=1}^n a_{ij}x_ix_j=X^{\mathsf T}AX,\qquad A=A^{\mathsf T}.
+\]
+取上面所得正交矩阵 $T$，作正交线性变量替换 $X=TZ$，便有
+\[
+ f(TZ)=Z^{\mathsf T}(T^{\mathsf T}AT)Z
+ =\sum_{i=1}^n\lambda_i z_i^2.
+\]
+系数 $\lambda_i$ 的多重集合由 $A$ 的特征多项式唯一决定，故只允许排列次序不同。这一唯一性针对正交变量替换；一般可逆变量替换仅保持惯性指数等合同不变量。
+
+\subsection{用正交矩阵化实对称矩阵成对角形（印刷第30页起）}
+令 $\lambda_1,\ldots,\lambda_k$ 为实对称矩阵 $A$ 的互不相同的特征值。其特征空间
+\[
+ V_{\lambda_j}=\ker(\lambda_j I-A)
+\]
+构成正交直和 $\mathbb R^n=V_{\lambda_1}\oplus\cdots\oplus V_{\lambda_k}$。计算方法为：
+\begin{enumerate}
+ \item 求特征多项式 $\det(\lambda I-A)$ 的全部不同实根；
+ \item 对每个 $\lambda_j$ 解齐次方程 $(\lambda_j I-A)X=0$，求特征空间的一组基；
+ \item 在每个特征空间内施密特正交化并单位化，合并各空间所得正交基；
+ \item 把这些单位列向量依次组成矩阵 $T$，同次序排列特征值组成对角矩阵 $D$。
+\end{enumerate}
+由不同特征空间正交可知 $T^{\mathsf T}T=I$，由每列的特征方程知 $AT=TD$，两式合并即得 $T^{\mathsf T}AT=D$。重复特征值时不可只任取并分别单位化一组不正交的特征向量。因为特征空间是线性子空间，施密特过程中减去同一特征空间内向量的线性组合仍留在该空间，故不会破坏特征方程；这正是按不同特征空间分别进行正交化的依据。
+% 下一轮从PDF第39页核对原书实际计算及例题。
+
+
+\paragraph{正交化计算续（印刷第31页）}
+对第 $i$ 个特征值的基础解系 $X_{i1},\ldots,X_{it_i}$，在标准内积下递推
+\[
+ Y_{ij}=X_{ij}-\sum_{h<j}
+ \frac{X_{ij}^{\mathsf T}Y_{ih}}{Y_{ih}^{\mathsf T}Y_{ih}}Y_{ih},
+ \qquad Z_{ij}=\frac{Y_{ij}}{\sqrt{Y_{ij}^{\mathsf T}Y_{ij}}}.
+\]
+第一个求和为空和。基础解系线性无关保证各 $Y_{ij}\ne0$。原空间中的特征向量由标准正交基与坐标 $Z_{ij}$ 相乘得到。将全部 $Z_{ij}$ 顺次作为列排列，$D$ 中对应的 $\lambda_i$ 重复 $t_i$ 次。
+
+\paragraph{例2.1（印刷第32--34页）}
+设
+\[
+ A=\begin{pmatrix}
+ 0&1&1&-1\\1&0&-1&1\\1&-1&0&1\\-1&1&1&0
+ \end{pmatrix}.
+\]
+求正交矩阵 $T$ 使 $T^{\mathsf T}AT$ 为对角阵。
+令 $v=(1,-1,-1,1)^{\mathsf T}$，则 $A=I-vv^{\mathsf T}$，而 $v^{\mathsf T}v=4$。于是 $A$ 在 $v^\perp$ 上为恒等映射，在 $\operatorname{span}\{v\}$ 上为 $-3$ 倍恒等映射。特征多项式为 $(\lambda-1)^3(\lambda+3)$。
+原书对特征值1所取基础解系为
+\[
+ X_{11}=(1,1,0,0),\quad X_{12}=(1,0,1,0),
+ \quad X_{13}=(-1,0,0,1).
+\]
+这些向量满足 $x_1-x_2-x_3+x_4=0$，且线性无关。对特征值 $-3$，基础解系为 $X_{21}=v^{\mathsf T}$。
+对前三个向量作施密特正交化，得
+\[
+ Y_1=(1,1,0,0),\quad Y_2=(1/2,-1/2,1,0),\quad
+ Y_3=(-1/3,1/3,1/3,1).
+\]
+再单位化，按列排列为
+\[
+ T=\begin{pmatrix}
+ 1/\sqrt2&1/\sqrt6&-1/\sqrt{12}&1/2\\
+ 1/\sqrt2&-1/\sqrt6&1/\sqrt{12}&-1/2\\
+ 0&2/\sqrt6&1/\sqrt{12}&-1/2\\
+ 0&0&3/\sqrt{12}&1/2
+ \end{pmatrix}.
+\]
+记未单位化的整数列矩阵为
+\[
+ U=\begin{pmatrix}1&1&-1&1\\1&-1&1&-1\\0&2&1&-1\\0&0&3&1\end{pmatrix}.
+\]
+逐项精确计算得到
+\[
+ U^{\mathsf T}U=\operatorname{diag}(2,6,12,4),
+ \qquad AU=U\operatorname{diag}(1,1,1,-3).
+\]
+由 $T=U\operatorname{diag}(1/\sqrt2,1/\sqrt6,1/\sqrt{12},1/2)$ 得 $T^{\mathsf T}T=I$ 及 $AT=T\operatorname{diag}(1,1,1,-3)$，所以
+\[
+ T^{\mathsf T}AT=\operatorname{diag}(1,1,1,-3).
+\]
+这里的秩一矩阵识别是独立简化推导，原书采用行列式及齐次方程组计算。
+
+\paragraph{例2.2（印刷第34--35页）}
+将二次型
+\[
+ f=2x_1x_2+2x_1x_3-2x_1x_4-2x_2x_3
+ +2x_2x_4+2x_3x_4
+\]
+经正交变量替换化为标准形。其对称矩阵正是例2.1 的 $A$（非对角元素为对应交叉项系数的一半）。用该例的 $T$ 作 $X=TZ$，即
+\begin{align*}
+ x_1&=z_1/\sqrt2+z_2/\sqrt6-z_3/\sqrt{12}+z_4/2,\\
+ x_2&=z_1/\sqrt2-z_2/\sqrt6+z_3/\sqrt{12}-z_4/2,\\
+ x_3&=2z_2/\sqrt6+z_3/\sqrt{12}-z_4/2,\\
+ x_4&=3z_3/\sqrt{12}+z_4/2.
+\end{align*}
+于是 $f=z_1^2+z_2^2+z_3^2-3z_4^2$。
+
+\paragraph{例2.3（印刷第35--36页，原解跨页）}
+用正交变量替换化简
+\[
+ f(X)=n\sum_{i=1}^nx_i^2-\left(\sum_{i=1}^nx_i\right)^2,\qquad n\ge1.
+\]
+设 $F=(1,\ldots,1)^{\mathsf T}$。由极化公式，对称双线性函数为
+\[
+ B(X,Y)=\tfrac12(f(X+Y)-f(X)-f(Y))
+ =nX^{\mathsf T}Y-(X^{\mathsf T}F)(Y^{\mathsf T}F).
+\]
+矩阵 $nI-FF^{\mathsf T}$ 在 $F$ 方向的特征值为0，在 $F^\perp$ 上为 $n$。所以在与 $F/\sqrt n$ 相适应的标准正交基下，标准形为
+\[
+ n(z_1^2+\cdots+z_{n-1}^2).
+\]
+独立给出可计算的正交替换：令
+\[
+ u_j=\frac{e_1+\cdots+e_j-je_{j+1}}{\sqrt{j(j+1)}},
+ \quad 1\le j<n,\qquad u_n=F/\sqrt n.
+\]
+各 $u_j$ 的坐标和为0（$j<n$），模为1；对于 $j<k<n$，$u_k$ 在 $u_j$ 的支撑位置上坐标相同，故内积为0。令 $T=(u_1\ \cdots\ u_n)$ 即得所求。$n=1$ 时前组为空，二次型为零。原书具体正交基构造续页尚未核对，以上替换为独立补充，不声称与原书取法相同。
+% 下一轮回核PDF第45页例2.3续解。
+
+
+\paragraph{例2.3原解回核（印刷第37--38页）}
+原书以 $e_1-e_{j+1}$（$1\le j<n$）为 $F^\perp$ 的基，施密特正交化得到
+\[
+ b_j=\frac1j(e_1+\cdots+e_j)-e_{j+1}.
+\]
+单位化后正是上轮所给 $u_j$，故该构造与原书一致。末列为 $F/\sqrt n$，正交标准形为 $n\sum_{j=1}^{n-1}z_j^2$。
+
+\subsection*{习题二（印刷第38--42页）}
+以下为按原题编号整理的独立解法。
+
+\paragraph{1. 镜面反射}
+单位向量 $\eta$ 定义 $Ax=x-2\langle x,\eta\rangle\eta$。对 $x=x_\perp+t\eta$，$Ax=x_\perp-t\eta$；在适应此正交分解的标准正交基中矩阵为 $\operatorname{diag}(1,\ldots,1,-1)$。因此 $A$ 正交、行列式 $-1$、$A^2=I$。任意第二类正交变换 $B$ 可写 $B=AB_1$，其中 $B_1=AB$ 正交且行列式1。
+
+\paragraph{2. 固定超平面}
+若 $\dim\ker(A-I)=n-1$，其正交补是一维不变空间。该空间上 $A$ 只能为 $\pm I$，若取正号则固定空间维数为 $n$，矛盾。故 $A$ 在补空间上取负号，正是镜面反射。
+
+\paragraph{3. 两组向量的Gram矩阵}
+必要性由保内积立即得到。反之若 Gram 矩阵相同，则 $\|\sum c_i\alpha_i\|^2=\|\sum c_i\beta_i\|^2$，因而二者零组合的系数集合相同。令 $\sum c_i\alpha_i\mapsto\sum c_i\beta_i$，得到两张成空间之间良定义的线性等距同构。取适应的标准正交基并分别扩充为全空间的标准正交基，即可延拓为正交变换。
+
+\paragraph{4. 将单位向量互换}
+对不同单位向量 $\alpha,\beta$，令 $\eta=(\alpha-\beta)/\|\alpha-\beta\|$。因为 $\|\alpha-\beta\|^2=2(1-\langle\alpha,\beta\rangle)$，有 $2\langle\alpha,\eta\rangle\eta=\alpha-\beta$，故题1的反射将 $\alpha$ 映为 $\beta$。
+
+\paragraph{5. 正交变换分解}
+对维数归纳。若 $Ae_1\ne e_1$，由题4取反射 $R$ 使 $RAe_1=e_1$；否则无需这一步。所得正交变换固定 $e_1$，并保持 $e_1^\perp$ 不变。在补空间中归纳分解，各反射延拓为固定 $e_1$ 的全空间反射。再利用 $R^{-1}=R$ 即得原变换的反射乘积分解；恒等变换可用空乘积表示。
+
+\paragraph{6. 不预设线性的保内积变换}
+若对所有 $x,y$ 有 $\langle Ax,Ay\rangle=\langle x,y\rangle$，对任意标量 $a,b$ 展开
+$\|A(ax+by)-aAx-bAy\|^2$，由保内积得其值为0，故 $A(ax+by)=aAx+bAy$。因此 $A$ 线性并保内积。
+
+\paragraph{7. 共轭反射}
+若 $B$ 正交，
+\[
+ B^{-1}ABx=x-2\langle x,B^{-1}\eta\rangle B^{-1}\eta.
+\]
+$B^{-1}\eta$ 仍为单位向量，故为反射。
+
+\paragraph{8. 反射诱导的双线性函数}
+$f(x,y)=\langle Ax,y\rangle=\langle x,y\rangle-2\langle x,\eta\rangle\langle y,\eta\rangle$，显然双线性且对称。
+
+\paragraph{9. 正交矩阵的准对角形}
+对第(1)小题，取标准正交列
+\[
+ p=(1,1,1)^{\mathsf T}/\sqrt3,\quad
+ u=(1,-1,0)^{\mathsf T}/\sqrt2,\quad
+ w=(1,1,-2)^{\mathsf T}/\sqrt6.
+\]
+原矩阵满足 $Ap=p$、$Au=u/2+\sqrt3w/2$、$Aw=-\sqrt3u/2+w/2$，故 $T=(p,u,w)$ 给出
+\[
+ J=\operatorname{diag}\left(1,\begin{pmatrix}1/2&-\sqrt3/2\\\sqrt3/2&1/2\end{pmatrix}\right).
+\]
+第(2)小题取
+\[
+ \begin{aligned}
+ p&=(1,1,0,0)^{\mathsf T}/\sqrt2,&q&=(0,0,-1,1)^{\mathsf T}/\sqrt2,\\
+ u&=(1,-1,0,0)^{\mathsf T}/\sqrt2,&w&=(0,0,-1,-1)^{\mathsf T}/\sqrt2 .
+ \end{aligned}
+\]
+$Ap=p,Aq=-q,Au=w,Aw=-u$。取 $T=(p,q,u,w)$，得
+$J=\operatorname{diag}(1,-1,\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix})$。两组列均标准正交。
+
+\paragraph{10. 共轭变换的矩阵}
+标准正交基下若 $A,A^*$ 的矩阵分别为 $P,Q$，则 $x^{\mathsf T}P^{\mathsf T}y=x^{\mathsf T}Qy$ 对任意 $x,y$ 成立，故 $Q=P^{\mathsf T}$。
+
+\paragraph{11. 共轭变换的存在唯一性}
+在任意标准正交基下用 $P^{\mathsf T}$ 定义变换，便满足共轭恒等式。若另有一个满足，则由题10矩阵相同。转置两次还原，故 $(A^*)^*=A$。对称变换等价于 $A=A^*$。
+
+\paragraph{12. 对称部分}
+$(A+A^*)^*=A^*+A=A+A^*$，故为对称变换。
+
+\paragraph{13. 反对称变换}
+由题10，$A^*=-A$ 等价于标准正交基中的矩阵满足 $P^{\mathsf T}=-P$。若 $M$ 不变，则 $x\in M^\perp,y\in M$ 时 $\langle Ax,y\rangle=-\langle x,Ay\rangle=0$，所以 $M^\perp$ 不变。
+
+\paragraph{14. 五组实对称矩阵正交对角化}
+以下按原题顺序列出特征值及对应的两两正交整数列向量。将每列除以自身长度组成 $T$，即得到所求 $T^{\mathsf T}AT=D$；$D$ 按所列次序排列。
+\begin{enumerate}
+ \item $(-2,1,4)$：$(1,2,2),(-2,-1,2),(2,-2,1)$。
+ \item $(1,1,10)$：$(-2,1,0),(2,4,5),(-1,-2,2)$。
+ \item $(-5,-3,3,5)$：$(-1,-1,1,1),(1,-1,-1,1),(-1,1,-1,1),(1,1,1,1)$。
+ \item $(-4,-4,-4,8)$：$(1,1,0,0),(-1,1,2,0),(1,-1,1,3),(-1,1,-1,1)$。
+ \item $(0,0,0,4)$：$(-1,1,0,0),(-1,-1,2,0),(-1,-1,-1,3),(1,1,1,1)$。
+\end{enumerate}
+以上特征方程及两两正交性用整数精确运算独立核验。
+
+\paragraph{15. 五个实二次型}
+将各交叉项系数除以2作为对称矩阵非对角元素。下列特征值顺序与特征向量顺序相同，单位化后作 $X=TY$，标准形为 $\sum_i\lambda_i y_i^2$。
+\begin{enumerate}
+ \item 原矩阵 $\begin{psmallmatrix}1&-2&0\\-2&2&-2\\0&-2&3\end{psmallmatrix}$；谱 $(-1,2,5)$，列向量 $(2,2,1),(-2,1,2),(1,-2,2)$。
+ \item 谱 $(-7,2,2)$，列向量 $(-1,-2,2),(-2,1,0),(2,4,5)$。
+ \item 谱 $(-1,-1,1,1)$，列向量 $(-1,1,0,0),(0,0,-1,1),(1,1,0,0),(0,0,1,1)$。
+ \item 谱 $(-3,-1,1,7)$，列向量 $(1,-1,-1,1),(-1,-1,1,1),(1,1,1,1),(-1,1,-1,1)$。
+ \item $\sum_i(x_i-\bar x)^2=X^{\mathsf T}(I-FF^{\mathsf T}/n)X$，故使用例2.3的 $T$ 即得 $\sum_{i=1}^{n-1}y_i^2$（$n=1$ 时为零）。
+\end{enumerate}
+
+\paragraph{16. 正定的谱判据}
+正交对角化后 $X^{\mathsf T}AX=\sum_i\lambda_i y_i^2$，$X\ne0$ 当且仅当 $Y\ne0$。各 $\lambda_i>0$ 保证正定；反之取对应单位特征向量得到每个 $\lambda_i>0$。
+
+\paragraph{17. 正交相似判据}
+正交相似必有相同特征多项式。反之两个实对称矩阵若谱（含重数）相同，则可用正交矩阵 $P,Q$ 分别化为同一个对角矩阵 $D$。取 $T=PQ^{\mathsf T}$ 即有 $T^{-1}AT=B$。
+
+\paragraph{18. 同时合同对角化}
+因 $A$ 正定，取 $S=A^{-1/2}$（由谱分解定义），有 $S^{\mathsf T}AS=I$。再对实对称矩阵 $S^{\mathsf T}BS$ 作正交对角化 $Q^{\mathsf T}S^{\mathsf T}BSQ=D$。令 $T=SQ$，两合同变换结果分别为 $I,D$。
+
+\paragraph{19. 正定矩阵的幂与交换性}
+写 $A=PDP^{\mathsf T}$，$D=\operatorname{diag}(\lambda_i)$ 且 $\lambda_i>0$。$A^k$ 的谱为正数 $\lambda_i^k$，故正定。若 $A^rB=BA^r$，令 $C=P^{\mathsf T}BP$，则 $(\lambda_i^r-\lambda_j^r)c_{ij}=0$。当 $r>0$ 时，正半轴上 $t\mapsto t^r$ 严格递增；当 $r<0$ 时严格递减，二者均为单射。因此在非零实指数（实幂由正谱定义）下，$(\lambda_i-\lambda_j)c_{ij}=0$，推出 $AB=BA$。若允许 $r=0$，交换条件对任意 $B$ 自动成立，不能推出结论，例如 $A=\operatorname{diag}(1,2)$、$B=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$。
+
+\paragraph{20. 不预设线性的对称条件}
+若对任意 $x,y$ 有 $\langle Ax,y\rangle=\langle x,Ay\rangle$，则 $\langle A(ax+by)-aAx-bAy,z\rangle=0$ 对所有 $z$ 成立。取 $z$ 为差向量本身，得差为零。故 $A$ 线性且对称。
+
+\paragraph{21. 反对称的二次型判据}
+反对称性推出 $\langle Ax,x\rangle=-\langle x,Ax\rangle$，因此为零。反之，在 $A$ 为线性变换的前提下，若对所有 $x$ 此值为零，把 $x+y$ 代入并展开，得 $\langle Ax,y\rangle+\langle Ay,x\rangle=0$，即反对称性。
+
+\paragraph{22. 半正定平方根}
+若 $A=B^2$ 且 $B$ 实对称，则 $x^{\mathsf T}Ax=\|Bx\|^2\ge0$。反之半正定实对称矩阵可写 $A=PDP^{\mathsf T}$，各对角元非负，令 $B=P\sqrt D P^{\mathsf T}$ 即可。
+
+\paragraph{23. 一般矩阵的平方根相关结论}
+对任意实方阵 $A$，$A^{\mathsf T}A$ 实对称且半正定，应用题22即存在实对称 $B$ 使 $A^{\mathsf T}A=B^2$。
+
+\paragraph{24. 同时正交对角化}
+若同一标准正交基下二者均对角，则显然交换。反之 $AB=BA$ 意味着 $B$ 保持 $A$ 的每个特征空间。在各特征空间上 $B$ 仍对称，分别取其标准正交特征基。因 $A$ 不同特征空间彼此正交，合并即得共同标准正交特征基。
+
+\paragraph{25. 正规实矩阵的复特征向量}
+令 $N=A-\lambda_0 I$，则 $N$ 作为复矩阵仍正规，$N^*=A^{\mathsf T}-\overline{\lambda_0}I$。因 $N^*N=NN^*$，对任意复列 $X$ 有 $\|NX\|^2=\|N^*X\|^2$。所以 $AX=\lambda_0 X$ 推出 $A^{\mathsf T}X=\overline{\lambda_0}X$。
+
+\paragraph{26. 不变空间与共轭变换}
+若 $A(M)\subseteq M$，对 $x\in M^\perp,y\in M$ 有 $\langle A^*x,y\rangle=\langle x,Ay\rangle=0$。故 $M^\perp$ 为 $A^*$ 的不变空间。
+
+\paragraph{27. 正规实变换的准对角形}
+取非零复特征向量 $z=u+iv$。若特征值为实数，可取实单位特征向量，并由题25知其亦为 $A^*$ 的特征向量。若 $\lambda=a+ib$ 非实，题25及
+$z^{\mathsf T}Az=\lambda z^{\mathsf T}z=\overline\lambda z^{\mathsf T}z$
+推出 $z^{\mathsf T}z=0$，即 $u,v$ 等长且正交。比较实虚部得 $Au=au-bv,Av=bu+av$，$A^*u,A^*v$ 亦在同一实平面内。因此此一维或二维空间及其正交补均被 $A,A^*$ 保持，补空间的限制仍正规。按维数归纳，得到实特征值一阶块与
+$\begin{psmallmatrix}a&b\\-b&a\end{psmallmatrix}$ 二阶块。
+
+\paragraph{28. 正规变换的不变空间}
+在适应 $M\oplus M^\perp$ 的标准正交基下，$A=\begin{psmallmatrix}P&Q\\0&R\end{psmallmatrix}$。由 $AA^{\mathsf T}=A^{\mathsf T}A$ 的左上块得 $PP^{\mathsf T}+QQ^{\mathsf T}=P^{\mathsf T}P$。取迹得 $\sum_{ij}q_{ij}^2=0$，故 $Q=0$，$M^\perp$ 不变。
+
+\paragraph{29. 线性映射空间的内积及右复合}
+固定 $U$ 的标准正交基 $\varepsilon_i$，定义
+\[
+ \langle f,g\rangle=\sum_i\langle f(\varepsilon_i),g(\varepsilon_i)\rangle.
+\]
+对称双线性来自 $V$ 的内积；若自内积为零，则各 $f(\varepsilon_i)=0$，由线性得 $f=0$，故正定。
+取 $V$ 的标准正交基后，令 $F,G,P$ 分别为 $f,g,A$ 的矩阵，则内积为 $\operatorname{tr}(F^{\mathsf T}G)$，$T(A)f$ 的矩阵为 $FP$。若 $P$ 正交，迹循环性质立即给出保内积。反之若右复合保内积，选择 $F,G$ 仅第一行分别为任意行向量 $x^{\mathsf T},y^{\mathsf T}$，便得到 $x^{\mathsf T}PP^{\mathsf T}y=x^{\mathsf T}y$ 对所有 $x,y$ 成立，所以 $PP^{\mathsf T}=I$。$P$ 为方阵，故正交。原题假设 $m\ge3$，此独立证明实际只需 $m\ge1$。
+
+\section{酉空间（印刷第42页起）}
+原书接下来将实欧氏空间的度量概念推广至复线性空间。本轮仅整理本节引入，定义与性质留待后续原页核对。
+% 下一轮从PDF第51页开始。
+
+
+\subsection{酉空间的基本概念（印刷第43--47页）}
+设 $V$ 是复数域上的线性空间。原书约定内积对第一变量线性：
+\[
+ \begin{aligned}
+ (a\alpha+b\beta,\gamma)&=a(\alpha,\gamma)+b(\beta,\gamma),\\
+ (\alpha,\beta)&=\overline{(\beta,\alpha)},\\
+ (\alpha,\alpha)&\ge0,\qquad(\alpha,\alpha)=0\iff\alpha=0.
+ \end{aligned}
+\]
+由前两式可推出
+\[
+ (\alpha,a\beta+b\gamma)=\bar a(\alpha,\beta)+\bar b(\alpha,\gamma).
+\]
+因此第二变量共轭线性，不能当作复双线性函数。配备此内积的复线性空间称为酉空间。
+\paragraph{例3.1}
+在 $\mathbb C^n$ 上定义 $(x,y)=\sum_{i=1}^nx_i\bar y_i$。第一变量线性、共轭对称性均逐坐标成立，且 $(x,x)=\sum_i|x_i|^2$，故正定。
+定义长度 $\|\alpha\|=\sqrt{(\alpha,\alpha)}$。有 $\|a\alpha\|=|a|\|\alpha\|$，故非零向量可除以自身长度而单位化。若 $(\alpha,\beta)=0$ 则称两向量正交；共轭对称性保证正交关系对称。零向量与任意向量正交。
+有限维复线性空间总可定义内积：任取一组基，用其坐标按例3.1的公式定义即可，此时该基为标准正交基。
+
+\paragraph{命题3.1}
+两两正交的非零向量 $\alpha_1,\ldots,\alpha_s$ 线性无关。若 $\sum_jc_j\alpha_j=0$，与 $\alpha_i$ 作内积，得 $c_i(\alpha_i,\alpha_i)=0$，所以 $c_i=0$。
+$n$ 维酉空间中，$n$ 个两两正交的单位向量构成标准正交基；在这组基下，若两向量的坐标列为 $X,Y$，则
+\[
+ (\alpha,\beta)=X^{\mathsf T}\overline Y=\sum_ix_i\bar y_i.
+\]
+注意本书的变量线性约定，不能在此把 $X$ 改为共轭转置。
+
+\subsubsection*{施密特正交化}
+对线性无关组 $\alpha_1,\ldots,\alpha_s$，递推令
+\[
+ v_i=\alpha_i-\sum_{j<i}
+ \frac{(\alpha_i,v_j)}{(v_j,v_j)}v_j.
+\]
+对任意 $h<i$ 取与 $v_h$ 的内积，只有第 $h$ 个求和项可能非零，恰好消去 $(\alpha_i,v_h)$。又 $\operatorname{span}(v_1,\ldots,v_i)=\operatorname{span}(\alpha_1,\ldots,\alpha_i)$，故 $v_i\ne0$。将各 $v_i$ 单位化便得到标准正交组；对一组基应用此法即得到标准正交基。
+
+\paragraph{命题3.2}
+用 $U^*=\overline U^{\mathsf T}$ 表示矩阵的共轭转置。复方阵 $U$ 为酉矩阵当且仅当 $U^*U=I$，亦等价于 $UU^*=I$。
+设标准正交基 $e=(e_1,\ldots,e_n)$，令 $\eta=eU$。则
+\[
+ (\eta_i,\eta_j)=\sum_k u_{ki}\overline{u_{kj}},
+\]
+故新基标准正交等价于 $U^{\mathsf T}\bar U=I$。两边取共轭即 $U^*U=I$；反向亦成立。实正交矩阵是酉矩阵的特例。
+
+\paragraph{命题3.3}
+有限维酉空间内，对子空间 $M$ 定义
+$M^\perp=\{\alpha:(\alpha,m)=0\ \forall m\in M\}$。
+由第一变量线性，$M^\perp$ 是子空间。若 $\alpha\in M\cap M^\perp$，则 $(\alpha,\alpha)=0$，从而 $\alpha=0$。先取 $M$ 的标准正交基，扩充为全空间的基，再用施密特法（保持原有标准正交基）得到全空间的标准正交基。新增加的基向量张成 $M^\perp$，故 $V=M\oplus M^\perp$。任一子空间在限制内积下仍为酉空间。
+
+\subsection{酉变换（印刷第47--48页）}
+复线性变换 $U:V\to V$ 若保持内积，即 $(U\alpha,U\beta)=(\alpha,\beta)$，则称为酉变换。
+\paragraph{命题3.4}
+$n$ 维酉空间内的线性变换 $U$ 下列条件等价：保内积；保长度；将标准正交基变为标准正交基；在标准正交基下的矩阵为酉矩阵。
+保内积自然推出保长度。若保长度，对标准正交基中不同向量 $e_i,e_j$，用 $ke_i+e_j$ 比较变换前后的长度平方，得
+\[
+ k(Ue_i,Ue_j)+\bar k(Ue_j,Ue_i)=0.
+\]
+记 $z=(Ue_i,Ue_j)$。取 $k=1$ 得 $z+\bar z=0$，取 $k=i$ 得 $i(z-\bar z)=0$，故 $z=0$。各像向量长度为1；这 $n$ 个两两正交的非零向量构成标准正交基。由命题3.2，标准正交基的像仍为标准正交基等价于表示矩阵为酉矩阵。最后若矩阵为酉矩阵，则像基标准正交；对任意两向量在原基中的坐标，变换后在像基中的坐标不变，按标准正交基的内积公式即得保内积。此为独立完成的证明，原书末段在下一页，留待回核。
+% 下一轮从PDF第57页继续。
+
+
+\paragraph{命题3.4续（印刷第49页）}
+原书末段按标准正交基的坐标计算内积，证明酉矩阵所对应的变换保内积，与上一轮证明一致。
+\paragraph{命题3.5}
+全体酉变换 $U(n)$ 对复合及求逆封闭，并包含恒等变换。恒等变换保内积；两个保内积变换的复合仍保内积；酉变换保长度因而单射，有限维时可逆，对 $U^{-1}\alpha,U^{-1}\beta$ 应用保内积性质即可证明逆变换仍酉。
+
+\subsection{正规变换与厄米特变换（印刷第49--53页）}
+原书称满足
+\[
+ (A\alpha,\beta)=(\alpha,A^*\beta)
+\]
+的线性变换 $A^*$ 为 $A$ 的共轭变换（亦称伴随变换）。在标准正交基下，$A,A^*$ 的矩阵分别记为 $P,Q$。取 $\alpha=e_i,\beta=e_j$，便得到 $p_{ji}=\overline{q_{ij}}$，所以 $Q=P^*=\overline P^{\mathsf T}$。反过来，令 $Q=\overline P^{\mathsf T}$，则对任意坐标列 $x,y$，按第一变量线性的约定，
+\[
+ (Px)^{\mathsf T}\bar y=x^{\mathsf T}\overline{Qy}.
+\]
+故由 $Q$ 定义的线性变换确实满足伴随恒等式，且由逐个基向量比较可知唯一。
+特别地，酉变换满足 $U^*=U^{-1}$，故 $UU^*=U^*U=I$。
+\[
+ I^*=I,\quad (A^*)^*=A,\quad
+ (\lambda A)^*=\bar\lambda A^*,\quad
+ (A\pm B)^*=A^*\pm B^*,\quad (AB)^*=B^*A^*.
+\]
+例如 $(\lambda A\alpha,\beta)=\lambda(\alpha,A^*\beta)
+=(\alpha,\bar\lambda A^*\beta)$；又 $(AB\alpha,\beta)=(B\alpha,A^*\beta)=(\alpha,B^*A^*\beta)$，故由唯一性得到相应等式。
+满足 $AA^*=A^*A$ 的变换称为正规变换。酉变换显然正规。
+
+\paragraph{命题3.6}
+若 $M$ 是 $A$ 的不变子空间，则 $M^\perp$ 是 $A^*$ 的不变子空间。任取 $\alpha\in M,\beta\in M^\perp$，因为 $A\alpha\in M$，有 $(\alpha,A^*\beta)=(A\alpha,\beta)=0$；由共轭对称性即得 $A^*\beta\in M^\perp$。
+
+\paragraph{命题3.7}
+若 $A$ 正规且 $A\xi=\lambda\xi$，$\xi\ne0$，则 $A^*\xi=\bar\lambda\xi$。
+设 $N=A-\lambda I$，则 $N$ 也正规，$N^*=A^*-\bar\lambda I$。于是
+\[
+ \|N^*\xi\|^2=(\xi,NN^*\xi)
+ =(\xi,N^*N\xi)=\|N\xi\|^2=0.
+\]
+由内积正定性，$N^*\xi=0$，即得结论。
+
+\paragraph{命题3.8}
+正规变换的不同特征值对应的特征向量正交。设 $A\xi=\lambda\xi,A\eta=\mu\eta$，则
+\[
+ \lambda(\xi,\eta)=(A\xi,\eta)=(\xi,A^*\eta)
+ =(\xi,\bar\mu\eta)=\mu(\xi,\eta).
+\]
+若 $\lambda\ne\mu$，即有 $(\xi,\eta)=0$。
+
+\paragraph{定理3.1（正规变换的酉对角化）}
+有限维酉空间的正规变换存在由特征向量组成的标准正交基。
+证明：对维数归纳。非零维时复数域上的特征多项式有根，选单位特征向量 $\eta_1$，并令 $M=\operatorname{span}\{\eta_1\}$。命题3.7表明 $M$ 同时为 $A,A^*$ 的不变子空间，再由命题3.6知 $M^\perp$ 也同时不变。在 $M^\perp$ 上，两个限制仍互为共轭变换且交换，故 $A|_{M^\perp}$ 正规。按归纳假设选其标准正交特征基 $\eta_2,\ldots,\eta_n$，与 $\eta_1$ 合并即得全空间所求基。一维情形直接成立，零维可取空基。
+推论：酉变换也可在标准正交基下化为对角形。补充的逆向判据：若一个矩阵可酉相似于对角阵，则它正规，因为对角阵与其共轭转置交换。
+
+\paragraph{命题3.9}
+满足 $A^*=A$ 的线性变换称为厄米特变换，亦称 Hermite 变换。它必正规。对任一特征对 $A\xi=\lambda\xi$，由命题3.7知 $A^*\xi=\bar\lambda\xi$，但 $A^*=A$，故 $\lambda=\bar\lambda$，所有特征值均为实数。
+
+\paragraph{定理3.2}
+厄米特变换存在标准正交特征基，且其在该基下的矩阵为实对角阵。证明由定理3.1及命题3.9立即得到。
+在标准正交基下，厄米特变换的矩阵 $P$ 满足 $P^*=P$，这样的矩阵称为厄米特矩阵。反之该条件也推出所表示的变换为厄米特变换。
+因此任一厄米特矩阵 $P$ 存在酉矩阵 $U$ 使
+\[
+ U^{-1}PU=U^*PU=D,
+\]
+其中 $D$ 是实对角阵。
+
+\paragraph{定理3.3（厄米特二次型，印刷第53--54页）}
+原书考虑
+\[
+ f(X)=\sum_{i,j=1}^n a_{ij}\overline{x_i}x_j
+ =X^*AX,\qquad A^*=A.
+\]
+由定理3.2取酉矩阵 $U$ 使 $U^*AU=D=\operatorname{diag}(d_1,\ldots,d_n)$。作酉线性变量替换 $X=UY$，得到标准形
+\[
+ f(UY)=Y^*DY=\sum_{i=1}^nd_i|y_i|^2.
+\]
+各 $d_i$ 均为实数。任意酉替换若化得实对角阵，则该阵与 $A$ 相似，故对角元为 $A$ 的全部特征值（含重数），只允许次序不同。这里二次型使用 $X^*AX$ 的记法，不改变原书内积第一变量线性的约定。
+
+\subsection*{习题三（印刷第54页）}
+\paragraph{1. 离散内积}
+在 $\mathbb C[x]_n$（次数小于 $n$）上取 $(f,g)=\sum_{k=1}^nf(k)\overline{g(k)}$，第一变量线性、共轭对称性直接成立。若 $(f,f)=0$，则 $f(1)=\cdots=f(n)=0$，次数小于 $n$ 的非零多项式不可能有 $n$ 个互异零点，故 $f=0$。因此为内积。
+
+\paragraph{2. 酉矩阵的行列判据}
+列向量标准正交等价于 $U^{\mathsf T}\bar U=I$，取共轭即 $U^*U=I$。行向量标准正交等价于 $UU^*=I$。两矩阵等式对方阵等价，均为酉矩阵的定义条件。
+
+\paragraph{3. 度量矩阵}
+设 $G=((e_i,e_j))$。共轭对称性给出 $G^*=G$。对坐标列 $X,Y$，
+$(eX,eY)=X^{\mathsf T}G\bar Y$。若 $Gz=0$ 且 $z\ne0$，取 $X=\bar z$，便有 $(eX,eX)=0$，与基的无关性及内积正定性矛盾，故 $G$ 可逆。
+
+\paragraph{4. 三维多项式空间的标准正交基}
+对题1取 $n=3$。利用节点 $1,2,3$ 的 Lagrange 插值多项式（独立解法）
+\[
+ p_1=\tfrac12(x-2)(x-3),\quad p_2=-(x-1)(x-3),\quad
+ p_3=\tfrac12(x-1)(x-2).
+\]
+它们满足 $p_i(k)=\delta_{ik}$，故 $(p_i,p_j)=\delta_{ij}$。三者位于三维空间且无关，构成标准正交基。
+
+\paragraph{5. 酉变换的特征值}
+若 $U\xi=\lambda\xi$，$\xi\ne0$，则 $\|\xi\|=\|U\xi\|=|\lambda|\|\xi\|$，故 $|\lambda|=1$。
+
+\paragraph{6. 柯西--布尼柯夫斯基不等式}
+若 $\beta=0$ 则结论及等号条件显然。否则令 $v=\alpha-(\alpha,\beta)\beta/\|\beta\|^2$，则 $(v,\beta)=0$。由正交分解，
+\[
+ \|\alpha\|^2=\|v\|^2+\frac{|(\alpha,\beta)|^2}{\|\beta\|^2}.
+\]
+故 $|(\alpha,\beta)|\le\|\alpha\|\|\beta\|$，等号恰当 $v=0$，即 $\alpha,\beta$ 线性相关（包含零向量）。
+
+\paragraph{7. 三角不等式}
+展开并应用题6：
+\[
+ \|\alpha+\beta\|^2=\|\alpha\|^2+2\operatorname{Re}(\alpha,\beta)+\|\beta\|^2
+ \le(\|\alpha\|+\|\beta\|)^2.
+\]
+两边均非负，开平方即得。题8的题干跨页，留待下一轮。
+% 下次PDF第63页习题三第8题。
+
+
+\paragraph{8. 距离的三条性质}
+定义 $d(\alpha,\beta)=\|\alpha-\beta\|$。正定性保证 $d\ge0$ 且等于零当且仅当 $\alpha=\beta$；$|-1|=1$ 保证对称性；由 $\alpha-\gamma=(\alpha-\beta)+(\beta-\gamma)$ 及题7得三角不等式。
+
+\paragraph{9. 酉变换逆的特征值}
+取标准正交特征基，$U$ 的对角元为 $\lambda_i$。由于 $|\lambda_i|=1$，$U^{-1}$ 在同一基下的对角元为 $\lambda_i^{-1}=\bar\lambda_i$。因此结论含代数重数成立。
+
+\paragraph{10. 酉矩阵的实虚部分}
+设 $U=P+iQ$，$P,Q$ 为实方阵，则
+\[
+ U^*U=P^{\mathsf T}P+Q^{\mathsf T}Q
+ +i(P^{\mathsf T}Q-Q^{\mathsf T}P).
+\]
+故 $U$ 酉当且仅当 $P^{\mathsf T}P+Q^{\mathsf T}Q=I$ 且 $P^{\mathsf T}Q$ 对称。
+
+\paragraph{11. 单位根矩阵}
+令 $\omega=\exp(2\pi i/n)$，$U_{jk}=n^{-1/2}\omega^{(j-1)(k-1)}$。则
+\[
+ (U^*U)_{kl}=\frac1n\sum_{j=0}^{n-1}\omega^{j(l-k)}
+ =\delta_{kl}
+\]
+（$1\le k,l\le n$）。当 $k=l$ 每项为1，否则有限等比和为零。故 $U$ 酉。
+
+\paragraph{12. 二阶酉矩阵的分解}
+设 $U=\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$，由行列单位长度知 $|a|=|d|=r,\ |b|=|c|=s,\ r^2+s^2=1$。取 $\varphi\in[0,\pi/2]$ 使 $\cos\varphi=r,\sin\varphi=s$。
+若 $rs>0$，设 $a=r e^{i\alpha}, b=s e^{i\beta}, c=s e^{i\gamma}, d=r e^{i\delta}$。列正交给出 $\alpha+\delta\equiv\beta+\gamma+\pi\pmod{2\pi}$。令
+\[
+ D_1=\operatorname{diag}(e^{i\alpha},e^{i\gamma}),\quad
+ D_2=\operatorname{diag}(1,e^{i(\beta-\alpha-\pi)}).
+\]
+则
+\[
+ U=D_1\begin{pmatrix}\cos\varphi&-\sin\varphi\\
+ \sin\varphi&\cos\varphi\end{pmatrix}D_2.
+\]
+逐项比较即得四个矩阵元。若 $s=0$，$U$ 本身为对角相位矩阵，取 $\varphi=0$；若 $r=0$，取 $\varphi=\pi/2,D_2=I,D_1=\operatorname{diag}(-b,c)$。这补全零元素时无需定义辐角的边界情形。
+
+\paragraph{13. 共轭变换公式}
+取标准正交基并使用矩阵共轭转置，可直接得 $I^*=I,(A^*)^*=A,(A+B)^*=A^*+B^*$；由矩阵表示的唯一性，结论与基的选择无关。
+
+\paragraph{14. 正规变换的不变子空间}
+在适应 $M\oplus M^\perp$ 的标准正交基下，$A$ 写作 $\begin{psmallmatrix}P&Q\\0&R\end{psmallmatrix}$。比较 $AA^*=A^*A$ 的左上块：
+$PP^*+QQ^*=P^*P$。取迹得 $\operatorname{tr}(QQ^*)=\sum_{ij}|q_{ij}|^2=0$，故 $Q=0$，$M^\perp$ 也不变。
+
+\paragraph{15. 多项式表示与酉对角化}
+若 $A=f(A^*)$，则 $A$ 与 $A^*$ 交换，因为任意矩阵与自身多项式交换。所以 $A$ 正规，定理3.1给出标准正交特征基。
+
+\paragraph{16. 反厄米特变换的谱}
+若 $A^*=-A$，则 $A$ 正规。由 $A\xi=\lambda\xi$ 与命题3.7得到 $-\lambda\xi=\bar\lambda\xi$，故 $\lambda+\bar\lambda=0$。非零特征值为纯虚数，零特征值也满足实部为零。
+
+\paragraph{17. 厄米特变换的实二次值}
+由 $A=A^*$，
+$(A\alpha,\alpha)=(\alpha,A\alpha)=\overline{(A\alpha,\alpha)}$，因此该数为实数。
+
+\paragraph{18. 正定的谱判据}
+对厄米特变换取标准正交特征基，则 $(A\alpha,\alpha)=\sum_j\lambda_j|x_j|^2$。若全部 $\lambda_j>0$，非零向量的二次值严格为正；反之取各单位特征向量得到对应特征值严格为正。
+
+\paragraph{19. 正定平方根}
+可逆厄米特变换 $A$ 的特征值为非零实数，故 $A^2$ 的特征值为严格正的平方数。
+若 $A$ 正定，按谱分解在各特征空间令 $B=\sqrt{\lambda}\,I$，则 $B$ 正定且 $B^2=A$。若另一个正定厄米特 $C$ 满足 $C^2=A$，则 $C$ 与 $A$ 交换，保持 $A$ 的各特征空间。在对应 $\lambda$ 的空间中，$C$ 的正特征值只能为 $\sqrt\lambda$，由谱定理 $C=\sqrt\lambda\,I$，故 $C=B$。
+
+\paragraph{20. 可逆矩阵的正定乘积}
+$(AA^*)^*=AA^*$，且 $(AA^*\alpha,\alpha)=(A^*\alpha,A^*\alpha)>0$ 对非零 $\alpha$ 成立，因为 $A^*$ 可逆。故 $AA^*$ 正定。
+
+\paragraph{21. 厄米特乘积}
+若 $A^*=A,B^*=B$，则 $(AB)^*=BA$；所以 $AB$ 为厄米特变换当且仅当 $AB=BA$。
+
+\paragraph{22. 对称组合与交换子}
+$(AB+BA)^*=AB+BA$，而
+$[i(AB-BA)]^*=-i(BA-AB)=i(AB-BA)$。二者均为厄米特变换。
+
+\paragraph{23. 三个性质的任二推出第三}
+三个性质为 $A=A^*$、$A^*A=I$、$A^2=I$。前两个直接推出第三；第一和第三推出第二；若后两个成立，$A^*=A^{-1}=A$。这里由 $A^2=I$ 已知 $A$ 可逆。
+
+\paragraph{24. 正定变换与酉因子}
+若 $A=BU$，则 $A^2=AA^*=BUU^*B=B^2$；若 $B=UA$，则 $B^2=B^*B=AU^*UA=A^2$。由题19的正定平方根唯一性 $A=B$，再由可逆性得 $U=I$。
+
+\paragraph{25. 极分解}
+对可逆 $A$，定义
+\[
+ B_1=(AA^*)^{1/2},\quad B_2=(A^*A)^{1/2},
+ \quad U_1=B_1^{-1}A,\quad U_2=AB_2^{-1}.
+\]
+题19、20保证两个正定平方根存在。直接计算 $U_1U_1^*=I$、$U_2^*U_2=I$，故两者为酉变换，且 $A=B_1U_1=U_2B_2$。任意同类分解必满足 $B_1^2=AA^*,B_2^2=A^*A$，正定平方根唯一，从而酉因子也唯一。进一步，$U_2B_2U_2^*$ 是正定矩阵，其平方为 $AA^*$，故由正定平方根唯一性，$B_1=U_2B_2U_2^*$。于是 $A=B_1U_2$，由左极分解的唯一性得 $U_1=U_2$。
+
+\paragraph{26. 正定厄米特型的标准形}
+若 $A$ 正定厄米特，令 $T=A^{-1/2}$，则 $T^*AT=I$，作 $X=TZ$ 得
+\[
+ X^*AX=Z^*Z=\sum_i|z_i|^2.
+\]
+
+\paragraph{27. 同时化简两个厄米特型}
+设 $A>0,B=B^*$，先令 $S=A^{-1/2}$，使 $S^*AS=I$。矩阵 $S^*BS$ 厄米特，存在酉 $U$ 使 $U^*S^*BSU=\operatorname{diag}(d_i)$，其中 $d_i$ 实数。取 $T=SU$，两型分别变为 $\sum_i|z_i|^2$ 与 $\sum_i d_i|z_i|^2$。
+
+\paragraph{28. 正定与半正定矩阵的乘积}
+令 $S=A^{1/2}$，则 $S^{-1}ABS=SBS$。右端厄米特，且 $(SBSx,x)=(BSx,Sx)\ge0$，故可酉对角化且特征值非负。由相似关系知 $AB$ 可在某组基下对角化，所有对角元非负。此处不要求 $AB$ 本身厄米特。
+
+\paragraph{29. 商空间与酉三角化}
+(1) 由正交直和 $V=M\oplus M^\perp$，每个陪集有且仅有一个属于 $M^\perp$ 的代表。将陪集对应到该代表是线性同构。定义商空间内积为代表之间的内积，因代表唯一而良定义，且继承第一变量线性、共轭对称性及正定性，故为酉空间。
+(2) 对维数归纳。若非零维，取 $A$ 的单位特征向量 $e_1$，令 $M=\operatorname{span}\{e_1\}$。因 $M$ 不变，$A$ 在 $V/M$ 上诱导线性变换。按(1)给商空间酉结构，再按归纳假设取其标准正交基，使诱导变换为上三角矩阵。把这组基提升为 $M^\perp$ 的唯一代表，连同 $e_1$ 形成全空间标准正交基；原矩阵具有块形 $\begin{psmallmatrix}\lambda&*\\0&T\end{psmallmatrix}$，其中 $T$ 上三角。故原矩阵也上三角。
+
+\section{四维时空空间与辛空间（选读）}
+\subsection{四维时空空间的度量（印刷第58--60页）}
+原书称配有满秩不定实对称双线性函数的实线性空间为准欧几里得空间。根据实二次型惯性定理，可选基使度量矩阵为
+\[
+ G=\operatorname{diag}(I_r,-I_{n-r}),\quad 0<r<n.
+\]
+于是 $(\alpha,\beta)=\sum_{j\le r}a_jb_j-\sum_{j>r}a_jb_j$。与正定内积不同，非零向量的自配对也可能为零，不能直接定义通常的长度和夹角。
+四维时空坐标取 $X=(x_1,x_2,x_3,ct)^{\mathsf T}$，其中 $c$ 为光速，度量矩阵记作 $J=\operatorname{diag}(1,1,1,-1)$（原书记为 $I$，本稿区别于单位矩阵）。原书定义广义洛伦兹变换为保持配对 $(X,Y)=X^{\mathsf T}JY$ 的线性变换。由
+\[
+ (AX,AY)=X^{\mathsf T}A^{\mathsf T}JAY
+\]
+知其充要条件为 $A^{\mathsf T}JA=J$。保持二次值 $X^{\mathsf T}JX$ 亦等价于保持配对，这由实双线性形式的极化恒等式得到。命题4.1尚有续页，下一轮再完整核对。
+% 下一轮从PDF第69页命题4.1续文开始。
+
+
+\paragraph{命题4.1续（印刷第61页）}
+令 $J=\operatorname{diag}(1,1,1,-1)$，$J^2=I_4$。广义洛伦兹变换满足 $A^{\mathsf T}JA=J$。由此可得 $A^{\mathsf T}(JAJ)=I_4$，于是 $(JAJ)A^{\mathsf T}=I_4$，左乘 $J$ 得 $AJA^{\mathsf T}=J$。反向由相同的逆矩阵论证成立。比较 $A^{\mathsf T}JA$ 的第四对角元，
+\[
+ a_{44}^2=1+a_{14}^2+a_{24}^2+a_{34}^2\ge1.
+\]
+因此 $|a_{44}|\ge1$。
+
+\paragraph{类时向量与洛伦兹变换}
+四维向量 $X=(x_1,x_2,x_3,x_4)^{\mathsf T}$ 若满足 $X^{\mathsf T}JX<0$，称为类时向量；若另有 $x_4>0$，称为正类时向量。原书用 $x_4=ct$ 解释时间坐标。广义洛伦兹变换若满足 $a_{44}\ge1$，称为洛伦兹变换（按本书约定，不另外要求行列式为1）。
+\paragraph{命题4.2（印刷第61--62页）}
+广义洛伦兹变换为洛伦兹变换当且仅当它将正类时向量映为正类时向量。
+广义变换保持二次值，故映射后的向量仍类时。由 $AJA^{\mathsf T}=J$ 有 $\sum_{j=1}^3a_{4j}^2=a_{44}^2-1$。对正类时 $X$，有 $\sum_{j=1}^3x_j^2<x_4^2$。柯西不等式给出
+\[
+ \left|\sum_{j=1}^3 a_{4j}x_j\right|^2
+ \le (a_{44}^2-1)\sum_{j=1}^3x_j^2
+ \le (a_{44}^2-1)x_4^2
+ < a_{44}^2x_4^2.
+\]
+中间采用非严格不等号，以涵盖 $a_{44}^2=1$ 的情况。因此 $(AX)_4=\sum_{j=1}^3a_{4j}x_j+a_{44}x_4$ 的符号与 $a_{44}$ 相同。若 $a_{44}\ge1$，则像为正类时向量；反之若保正类时向量，必有 $a_{44}>0$，再依命题4.1即 $a_{44}\ge1$。
+由线性性，洛伦兹变换也保持第四坐标为负的类时向量的时间方向。
+
+\paragraph{命题4.3（印刷第62--63页）}
+记全体洛伦兹变换为 $L$，则 $I_4\in L$；若 $A,B\in L$，则 $AB\in L$；若 $A\in L$，则可逆且 $A^{-1}\in L$。
+恒等变换显然成立。复合保持双线性配对，并由命题4.2保持正类时向量。又 $A^{\mathsf T}JA=J$ 两边取行列式得到 $(\det A)^2=1$，故 $A$ 可逆，逆变换同样保持配对。对任一正类时 $X$，若 $A^{-1}X$ 为负类时，则应用 $A$ 后仍负类时，与 $X$ 正类时矛盾。故 $A^{-1}$ 也保持正类时向量，即属于 $L$。
+
+\subsection{辛空间（印刷第63--66页）}
+设 $f$ 是数域 $K$ 上线性空间的双线性函数。若 $f(u,v)=-f(v,u)$，则为反对称双线性函数。它在任意基下的矩阵 $G$ 满足 $G^{\mathsf T}=-G$。由于
+\[
+ \det G=\det G^{\mathsf T}=\det(-G)=(-1)^n\det G,
+\]
+当 $n$ 为奇数且 $K$ 为特征零数域时，$G$ 必奇异。因此满秩反对称双线性函数只能存在于偶数维空间。
+若 $G$ 满秩，则对任意非零 $u$ 必有 $v$ 使 $f(u,v)\ne0$；否则 $u$ 的坐标列 $X$ 满足 $X^{\mathsf T}G=0$，由可逆性推出 $X=0$，矛盾。
+原书在复线性空间 $V$（$\dim V=2m$）上以满秩反对称双线性函数定义辛空间的配对 $(u,v)=f(u,v)$。这里对两个变量均线性，不是酉空间的共轭线性内积。辛正交定义为 $(u,v)=0$；反对称性保证正交关系对称，且每个向量与自身正交。
+取基 $e_1,\ldots,e_n$，令 $g_{ij}=(e_i,e_j)$。坐标列 $X,Y$ 的配对为
+\[
+ (u,v)=X^{\mathsf T}GY,\qquad G=(g_{ij}).
+\]
+
+\paragraph{命题4.4（第一类辛基）}
+每个 $2m$ 维辛空间存在基 $\eta_1,\ldots,\eta_{2m}$，使度量矩阵为
+\[
+ G=\operatorname{diag}(H,\ldots,H),\qquad
+ H=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+证明：任取 $e_1\ne0$，由满秩性选 $e_2$ 使 $(e_1,e_2)\ne0$，适当倍乘 $e_2$ 后设 $(e_1,e_2)=1$（本稿采用单向量缩放的独立简化法）。则两向量无关，且 $W=\operatorname{span}\{e_1,e_2\}$ 上的配对矩阵为 $H$。
+设 $M=\{u:(u,e_1)=(u,e_2)=0\}$。若 $u=ae_1+be_2\in M$，则 $-b=0,a=0$。故 $W\cap M=\{0\}$。对任意 $u$，取
+\[
+ w=(u,e_2)e_1-(u,e_1)e_2,\qquad v=u-w.
+\]
+直接计算得 $v\in M$，故 $V=W\oplus M$。反对称性使两个子空间双向正交。取适应此直和的基，配对矩阵为 $\operatorname{diag}(H,G_2)$；原配对满秩且 $H$ 可逆，故 $G_2$ 满秩，$M$ 是 $2(m-1)$ 维辛空间。对 $m$ 归纳得结论，一维辛对（$m=1$）已由 $H$ 给出。
+
+\paragraph{推论（第二类辛基）}
+对第一类辛基作重排，令 $\xi_i=\eta_{2i-1},\ \xi_{m+i}=\eta_{2i}$（$1\le i\le m$）。此时
+\[
+ G=\begin{pmatrix}0&I_m\\-I_m&0\end{pmatrix}.
+\]
+因为每一对奇偶下标的配对为1，其余配对为0，交换顺序取负，故该重排满足所述矩阵形式。称这种基为第二类辛基。
+
+\paragraph{辛空间的共轭变换（印刷第66页末）}
+原书定义 $A^*$ 为满足 $(Au,v)=(u,A^*v)$ 的线性变换。注意此处星号由辛双线性配对决定，不是酉空间中的共轭转置。原书关于存在唯一性的论述从下一页继续，本轮仅记录定义。
+% 下一轮从PDF第75页继续。
+
+
+\subsection*{辛共轭与辛变换（印刷第67--69页）}
+若 $A,B$ 在固定基中的矩阵为 $P,Q$，度量矩阵为 $G$，则 $(Au,v)=(u,Bv)$ 对任意向量成立等价于 $P^{\mathsf T}G=GQ$。由 $G$ 可逆，$Q=G^{-1}P^{\mathsf T}G$ 唯一确定，故辛共轭变换存在且唯一。利用 $G^{\mathsf T}=-G$ 可验证 $(A^*)^*=A$。
+原书称 $A^*=A$ 的变换为对称变换，等价于 $P^{\mathsf T}G=GP$；称 $A^*=-A$ 的变换为反对称变换，等价于 $P^{\mathsf T}G=-GP$。
+\paragraph{命题4.5}
+线性变换 $R$ 称为辛变换，若 $(Ru,Rv)=(u,v)$。由共轭定义及非退化性，这等价于 $R^*R=I$，有限维时又等价于 $R$ 可逆且 $R^*=R^{-1}$。若其矩阵为 $P$，则等价于
+\[
+ P^{\mathsf T}GP=G.
+\]
+在第一类辛基中 $G=\operatorname{diag}(H,\ldots,H)$，满足上式的复方阵称为辛矩阵。
+
+\paragraph{辛平移}
+对 $\varepsilon\ne0,c\in\mathbb C$ 定义
+\[
+ T(c,\varepsilon)u=u+c(u,\varepsilon)\varepsilon.
+\]
+令 $N u=(u,\varepsilon)\varepsilon$，因 $(\varepsilon,\varepsilon)=0$，有 $N^2=0$。展开双线性配对，交叉项互相抵消，二次项含 $(\varepsilon,\varepsilon)$ 而为零，故 $T(c,\varepsilon)$ 为辛变换。
+\paragraph{命题4.6}
+(i) $T(c_1,\varepsilon)T(c_2,\varepsilon)=T(c_1+c_2,\varepsilon)$，由 $N^2=0$ 直接展开得证。
+(ii) 若 $R$ 为辛变换，则 $RT(c,\varepsilon)R^{-1}=T(c,R\varepsilon)$，因为 $(R^{-1}u,\varepsilon)=(u,R\varepsilon)$。
+(iii) 若 $a\ne0$，则 $T(c,a\varepsilon)=T(a^2c,\varepsilon)$，因为配对对第二变量亦线性。若 $(u,\varepsilon)=0$，则 $T(c,\varepsilon)u=u$，特别地它固定 $\varepsilon$。
+
+\subsection*{习题四（印刷第70--71页）}
+\paragraph{1. 空间反演}
+$S=\operatorname{diag}(-1,-1,-1,1)$ 满足 $S^{\mathsf T}JS=J$ 且 $s_{44}=1$，故按原书定义为洛伦兹变换。
+\paragraph{2. 非正常洛伦兹变换}
+洛伦兹矩阵行列式只能为 $\pm1$。若 $\det U=-1$，令 $A=SU$，由命题4.3仍为洛伦兹变换，且 $\det A=1$。因为 $S^2=I$，得 $U=SA$，其中 $A$ 为正常洛伦兹变换。
+\paragraph{3. 非退化性}
+在任意基中，若 $(\alpha,\beta)=0$ 对全部 $\beta$ 成立，则其坐标 $X$ 满足 $X^{\mathsf T}G=0$，由 $G$ 满秩推出 $X=0$。
+\paragraph{4. 准欧氏空间的正交变换}
+坐标计算给出 $(A\alpha,A\beta)=X^{\mathsf T}P^{\mathsf T}GPY$，因此保配对当且仅当 $P^{\mathsf T}GP=G$；必要性由分别取坐标单位列得到。
+\paragraph{5. 反序辛基}
+取第一类辛基 $\varepsilon_1,\eta_1,\ldots,\varepsilon_m,\eta_m$，重排为 $\varepsilon_1,\ldots,\varepsilon_m,\eta_m,\ldots,\eta_1$。此时上右块为反序单位阵 $J_m=(\delta_{i,m+1-j})$，下左块为 $-J_m$，另两块为零，正是所求。
+\paragraph{6. 互异特征值的辛变换}
+设 $R$ 有 $2m$ 个互异特征值，其特征向量构成一组基。对 $Ru=\lambda u,Rv=\mu v$，保配对给出 $(\lambda\mu-1)(u,v)=0$。每个非零特征向量必与至少一个基向量配对非零，故 $\lambda^{-1}$ 亦为特征值。若 $\lambda=\lambda^{-1}$，因特征空间一维且自身配对为零，将与全基正交，矛盾。于是特征值成互异倒数对。对每一对选向量 $u_i,v_i$ 并缩放使 $(u_i,v_i)=1$；不同对之间配对为零。依次排列 $u_i,v_i$ 即第一类辛基，$R$ 在该基下为对角矩阵。
+\paragraph{7. 辛基的过渡矩阵}
+两组第一类辛基具有相同的度量矩阵 $G$，若过渡矩阵为 $P$，由双线性配对的基变换公式得 $P^{\mathsf T}GP=G$，即为辛矩阵。
+\paragraph{8. 三个等价条件}
+辛变换保配对，因而将第一类辛基映为第一类辛基；若像基为第一类辛基，便有 $P^{\mathsf T}GP=G$；最后由命题4.5，此等式又推出辛变换。
+\paragraph{9. 辛正交补}
+设 $M$ 为子空间，$M^\perp=\{u:(u,v)=0,\ \forall v\in M\}$。它是子空间。若 $V=M\oplus M^\perp$，则 $M\cap M^\perp=0$，故限制配对非退化，$M$ 是辛空间（零维按空基约定）。
+反之若限制配对非退化，则对任意 $u\in V$，存在唯一 $w\in M$ 使 $(w,v)=(u,v)$ 对每个 $v\in M$ 成立，因为限制配对诱导 $M$ 到其对偶空间的同构。于是 $u-w\in M^\perp$，且交集为零，故为直和。
+反例：在二维辛空间取第一类辛基 $e,f$，令 $M=Ke$，则 $M^\perp=M$，不构成直和。
+
+\section*{本章小结（印刷第71--72页）}
+本章以度量简化线性空间的研究。欧氏、酉空间使用标准正交基，辛空间使用辛基，过渡矩阵分别保持相应度量。欧氏与酉空间可用正交补给出唯一的正交直和分解；辛空间须限制配对非退化才有相同结论。保度量变换分别包括正交、酉、广义洛伦兹及辛变换；欧氏对称变换和酉空间厄米特变换可在标准正交基下化为实对角矩阵。原书本章至此结束。
+% 下次PDF第81页。
+
+
+\chapter{线性变换的 Jordan 标准形}
+\section{幂零线性变换的 Jordan 标准形（印刷第73页起）}
+一般线性变换未必存在特征向量组成的基，故不能总是化为对角阵。本章以准对角矩阵的形式研究线性变换，先解决幂零变换，再处理复数域上的一般变换。
+若数域 $K$ 上有限维线性空间中的变换 $A$ 存在正整数 $m$ 使 $A^m=0$，则称为幂零线性变换；矩阵满足相同的幂零条件时称为幂零矩阵。由于在不同基下的矩阵彼此相似，而 $(P^{-1}AP)^m=P^{-1}A^mP$，故幂零性不依赖所取基。
+
+\paragraph{命题1.1}
+设 $\dim V=n>0$，$A$ 幂零，则特征多项式为 $\lambda^n$，唯一特征值为0。
+证明：取一组基，将 $A$ 的矩阵视为复矩阵。对特征多项式的任一复根 $\lambda_0$，存在非零列 $X$ 使 $AX=\lambda_0X$，故 $0=A^mX=\lambda_0^mX$，推出 $\lambda_0=0$。由代数基本定理，首一特征多项式的 $n$ 个复根（计重数）全为零，所以 $f(\lambda)=\lambda^n$。由于0属于数域 $K$，相应齐次系统在 $K$ 内亦有非零解。
+
+\subsection{循环不变子空间（印刷第74--76页）}
+取非零向量 $\alpha$，令 $k$ 为满足 $A^k\alpha=0$ 的最小正整数，则 $A^{k-1}\alpha\ne0$。向量组
+\[
+ \alpha,A\alpha,\ldots,A^{k-1}\alpha
+\]
+线性无关：若存在非平凡零组合，取最小的非零系数下标 $i$，对该关系施行 $A^{k-1-i}$，只余非零项 $c_iA^{k-1}\alpha=0$，矛盾。
+记 $I(\alpha)=L(\alpha,A\alpha,\ldots,A^{k-1}\alpha)$（$L$ 为线性张成），则 $\dim I(\alpha)=k$，且 $AI(\alpha)\subseteq I(\alpha)$。称之为由 $\alpha$ 生成的循环不变子空间。
+在按逆序排列的基 $A^{k-1}\alpha,\ldots,A\alpha,\alpha$ 下，限制变换矩阵为幂零 Jordan 块
+\[
+ J_k(0)=\begin{pmatrix}
+ 0&1&&0\\ &0&\ddots&\\ &&\ddots&1\\0&&&0
+ \end{pmatrix}_{k\times k},
+ \qquad J_1(0)=(0).
+\]
+反之若某不变子空间 $M$ 的一组基 $e_1,\ldots,e_k$ 使限制矩阵为 $J_k(0)$，则 $Ae_1=0,Ae_j=e_{j-1}$（$2\le j\le k$）。取 $\alpha=e_k$ 即得 $M=I(\alpha)$。
+原书在幂零情形定义 Jordan 形矩阵为上述小块组成的准对角阵 $\operatorname{diag}(J_{k_1}(0),\ldots,J_{k_s}(0))$。
+
+\paragraph{命题1.2}
+幂零变换 $A$ 可以在某组基下化为 Jordan 形矩阵，当且仅当
+\[
+ V=I(\alpha_1)\oplus\cdots\oplus I(\alpha_s).
+\]
+必要性：按各 Jordan 块的基向量把空间分成不变子空间，每块的末尾基向量生成相应循环空间。充分性：在各循环空间内取上面的逆序基并合并为全空间的基，由不变性，矩阵块间元素全为零，各对角块恰为幂零 Jordan 块。
+
+\paragraph{商空间与诱导变换}
+设 $M$ 是 $A$ 的不变子空间，记 $\bar V=V/M$，自然映射 $\varphi:V\to\bar V$ 为 $\varphi(\alpha)=\bar\alpha=\alpha+M$。这是满射线性映射，$\ker\varphi=M$，且 $\dim\bar V=\dim V-\dim M$。
+由于 $M$ 不变，定义 $\bar A(\alpha+M)=A\alpha+M$ 与代表元选择无关：若 $\alpha-\beta\in M$，则 $A\alpha-A\beta\in M$。因此 $\bar A$ 是商空间上的诱导变换，并有
+\[
+ \varphi A=\bar A\varphi,\qquad
+ \varphi A^j=\bar A^j\varphi\quad(j\ge0).
+\]
+若 $A^m=0$，由自然映射满射性可知 $\bar A^m=0$，即诱导变换也幂零。
+
+\subsection{幂零线性变换的 Jordan 标准形（印刷第76--78页）}
+以下设 $A\ne0$，取 $M=\ker A$。它是非零不变子空间。
+\paragraph{命题1.3}
+设 $\bar\alpha=\alpha+M\ne0$，且 $\bar A$ 的循环不变子空间 $I(\bar\alpha)$ 维数为 $k$。则 $I(\alpha)$ 维数为 $k+1$，且 $A^k\alpha\in M$。
+证明：$\bar A^k\bar\alpha=0$ 推出 $A^k\alpha\in M$，故 $A^{k+1}\alpha=0$。若 $A^k\alpha=0$，则 $A^{k-1}\alpha\in M$，从而 $\bar A^{k-1}\bar\alpha=0$，与循环空间维数为 $k$ 矛盾。故 $A^k\alpha\ne0$，由循环空间的无关性结论，$\dim I(\alpha)=k+1$。
+此外
+\[
+ \varphi(I(\alpha))=I(\bar\alpha),\qquad
+ I(\alpha)\cap M=L(A^k\alpha).
+\]
+因为对 $\beta=\sum_{j=0}^k b_j A^j\alpha$，其像为 $\sum_{j=0}^{k-1}b_j\bar A^j\bar\alpha$，而像中前 $k$ 个基向量无关，故 $\varphi(\beta)=0$ 当且仅当前 $k$ 个系数全为零。
+
+\paragraph{命题1.4（原证明跨页）}
+数域 $K$ 上有限维空间的任一幂零变换可在某组基下化为 Jordan 形矩阵。
+按命题1.2，只需证明空间可分解为循环不变子空间的直和。原书对空间维数归纳：一维时幂零变换为0；若 $A=0$，任取基即得全部一阶块。否则 $M=\ker A\ne0$，商空间维数下降；由归纳假设
+\[
+ \bar V=I(\bar\alpha_1)\oplus\cdots\oplus I(\bar\alpha_s),
+ \quad k_i=\dim I(\bar\alpha_i)\ge1.
+\]
+各 $\alpha_i$ 为代表元，由命题1.3，$I(\alpha_i)$ 维数为 $k_i+1$。先证 $A^{k_i}\alpha_i$（$1\le i\le s$）在 $M$ 内线性无关。若 $\sum_i c_iA^{k_i}\alpha_i=0$，则 $\sum_i c_iA^{k_i-1}\alpha_i\in M$。施以 $\varphi$ 后得
+\[
+ \sum_i c_i\bar A^{k_i-1}\bar\alpha_i=0.
+\]
+由于商空间的循环空间之和为直和，且各末端向量非零，故全部 $c_i=0$。
+将这些无关向量扩充为 $M$ 的一组基
+\[
+ A^{k_1}\alpha_1,\ldots,A^{k_s}\alpha_s,\beta_1,\ldots,\beta_t.
+\]
+令 $N=L(\beta_1,\ldots,\beta_t)$，则 $AN=0$。
+现证明 $I(\alpha_1)+\cdots+I(\alpha_s)+N$ 为直和。设 $\sum_i u_i+v=0$，$u_i\in I(\alpha_i),v\in N$。取商空间中的像，因 $\varphi(v)=0$ 及各 $I(\bar\alpha_i)$ 直和，故各 $\varphi(u_i)=0$，从而 $u_i=b_i A^{k_i}\alpha_i$。代回后利用上述 $M$ 的基的无关性，得各 $u_i=0,v=0$。
+整理者补充闭合：任意 $x\in V$，其像可分解于各 $I(\bar\alpha_i)$，可分别提升为 $u_i\in I(\alpha_i)$，因而 $x-\sum_i u_i\in M$。而 $M$ 由各 $A^{k_i}\alpha_i$ 与 $\beta_j$ 张成，所以 $x\in\sum_i I(\alpha_i)+N$。这与直和性结合给出 $V=\bigoplus_i I(\alpha_i)\oplus N$。再将 $N$ 按其基分为一维循环空间，即由命题1.2得 Jordan 形。原书关于张成性的续页尚待下一轮回核，本段补充不冒充原文。
+% 下一轮从PDF第87页回核命题1.4原证明尾部。
+
+
+\paragraph{命题1.4续（印刷第79页）}
+原书用维数闭合直和证明：
+\[
+ \dim\left(\bigoplus_{i=1}^s I(\alpha_i)\oplus N\right)
+ =\sum_i(k_i+1)+t
+ =\dim(V/M)+\dim M
+ =\dim V.
+\]
+因 $A\beta_j=0$，每个 $L(\beta_j)$ 为一维循环不变空间。于是原书证明与前轮的独立张成性论证一致。
+若 $\dim V=n\ge1$，且 $A^n=0,A^{n-1}\ne0$，称 $A$ 为循环幂零线性变换。取 $\alpha$ 使 $A^{n-1}\alpha\ne0$，则逆序链 $A^{n-1}\alpha,\ldots,A\alpha,\alpha$ 为循环基，矩阵为单个 $J_n(0)$。
+左乘 $J_n(0)$ 的效果是将矩阵各行向上移动一行，末行补零。由此
+\[
+ (J_n(0)^k)_{ij}=\begin{cases}1,&j-i=k,\\0,&\text{其他},\end{cases}
+ \qquad 0\le k<n,
+\]
+且 $J_n(0)^k=0$（$k\ge n$）。
+
+\subsection*{习题一（印刷第80--82页）}
+\paragraph{1. 特征多项式判据}
+若特征多项式为 $\lambda^n$，由 Cayley--Hamilton 定理 $A^n=0$，故 $A$ 幂零。
+\paragraph{2. 幂零指数上界}
+设 $\dim\ker A=k$。每个幂零 Jordan 块的核为一维，故块数为 $k$，各块长度为正整数且总和为 $n$。最大长度至多 $n-k+1$，因而 $A^{n-k+1}=0$。
+\paragraph{3. 判断幂零与循环幂零}
+原题两矩阵为
+\[
+ P=\begin{pmatrix}0&-3&3\\-2&-7&13\\-1&-4&7\end{pmatrix},\qquad
+ Q=\begin{pmatrix}3&6&-15\\1&2&-5\\1&2&-5\end{pmatrix}.
+\]
+精确乘法得到
+\[
+ P^2=\begin{pmatrix}3&9&-18\\1&3&-6\\1&3&-6\end{pmatrix},
+ \quad P^3=0,\quad Q^2=0.
+\]
+$P^2\ne0$，故 $P$ 为三维循环幂零变换；$Q\ne0$ 但 $Q^2=0$，故 $Q$ 幂零而非循环幂零。
+\paragraph{4. 交换子变换}
+在 $M_n(K)$ 上定义 $L(X)=AX,R(X)=XA$，二者交换。若 $A^m=0$，则 $L^m=R^m=0$。因此 $(L-R)^{2m-1}$ 的二项展开中每一项至少含 $L^m$ 或 $R^m$，故为零。所给变换 $X\mapsto AX-XA$ 幂零。
+\paragraph{5. 微分算子}
+在次数小于 $n$ 的多项式空间中，$D(x^k)=kx^{k-1},D1=0$，故 $D^n=0$ 而 $D^{n-1}(x^{n-1})=(n-1)!\ne0$。循环基可取
+\[
+ 1,\ x,\ x^2/2!,\ldots,x^{n-1}/(n-1)!,
+\]
+在此基下矩阵为 $J_n(0)$。数域特征为零保证阶乘可逆。
+\paragraph{6. 循环幂零变换的不变子空间}
+设循环基 $e_1,\ldots,e_n$ 满足 $Ae_1=0,Ae_j=e_{j-1}$。显然 $L(e_1,\ldots,e_k)$ 对每个 $0\le k\le n$ 不变。反之取非零不变子空间 $W$，令 $k$ 为 $W$ 各向量非零坐标的最大下标。存在 $w\in W$ 的第 $k$ 坐标非零；其逆序链 $A^{k-1}w,\ldots,w$ 的坐标矩阵在前 $k$ 行上为三角阵，对角元均等于该非零坐标，故张成 $L(e_1,\ldots,e_k)$。由 $W$ 的不变性及 $k$ 的定义，得 $W=L(e_1,\ldots,e_k)$。零子空间对应 $k=0$。
+\paragraph{7. 两个无关特征向量}
+幂零变换的特征值只能为0。若存在两个线性无关特征向量，则 $\dim\ker A\ge2$，而单个循环幂零块的核维数为1，故 $A$ 非循环幂零。
+\paragraph{8. 可交换幂零变换之和}
+若 $A^p=B^q=0,AB=BA$，则 $(A+B)^{p+q-1}$ 的二项展开每项含 $A^p$ 或 $B^q$，故 $A+B$ 幂零。
+\paragraph{9. 标量加幂零变换的逆}
+设 $A^m=0,k\ne0$，则
+\[
+ (kI+A)^{-1}=k^{-1}\sum_{j=0}^{m-1}(-A/k)^j.
+\]
+将两式相乘，有限几何级数消项，末项因 $A^m=0$ 消失，得单位变换。
+\paragraph{10. 特征空间的维数}
+单个 $J_d(0)$ 的核恰为首个基向量张成的一维空间。准对角矩阵的核为各块核的直和。因此零特征值的特征空间维数等于块数 $s$。
+\paragraph{11. 二阶交换子方程}
+由 $AB-BA=A$ 取迹得 $\operatorname{tr}A=0$。再左乘 $A$ 得 $A^2B-ABA=A^2$，取迹并利用迹循环性得 $\operatorname{tr}(A^2)=0$。对二阶矩阵，
+$2\det A=(\operatorname{tr}A)^2-\operatorname{tr}(A^2)=0$。
+于是特征多项式为 $\lambda^2$，由题1知 $A^2=0$。
+\paragraph{12. 两组 Jordan 基}
+对题3的 $P$，取 $v=(1,0,0)^{\mathsf T}$，则 $Pv=(0,-2,-1)^{\mathsf T}$、$P^2v=(3,1,1)^{\mathsf T}$。取
+\[
+ S_P=\begin{pmatrix}3&0&1\\1&-2&0\\1&-1&0\end{pmatrix}.
+\]
+对 $Q$，$Qv=(3,1,1)^{\mathsf T}$，另取核中向量 $w=(-2,1,0)^{\mathsf T}$，得
+\[
+ S_Q=\begin{pmatrix}3&1&-2\\1&0&1\\1&0&0\end{pmatrix}.
+\]
+两矩阵均可逆；按链关系核验 $PS_P=S_PJ_3(0)$ 与
+$QS_Q=S_Q\operatorname{diag}(J_2(0),0)$。其列坐标即原基下的所求基向量。
+\paragraph{13. 矩阵空间中的变换}
+为区分原题同名符号，记 $\mathcal T(X)=T^{\mathsf T}XT$。
+(1) 归纳得 $\mathcal T^k(X)=(T^k)^{\mathsf T}XT^k$。若 $T^k=0$，则 $\mathcal T^k=0$。
+(2) 当 $T=J_2(0)$，$\mathcal T(E_{11})=E_{22}$，且 $\mathcal T(E_{22})=\mathcal T(E_{12})=\mathcal T(E_{21})=0$，其中 $E_{ij}$ 为矩阵单位。取基 $E_{22},E_{11},E_{12},E_{21}$，矩阵为 $\operatorname{diag}(J_2(0),0,0)$。
+(3) 若 $\mathcal T^k=0$ 但 $T^k\ne0$，选 $v$ 使 $u=(T^k)^{\mathsf T}v\ne0$。取 $X=vv^{\mathsf T}$，便有 $\mathcal T^k(X)=uu^{\mathsf T}\ne0$，矛盾。因此 $T^k=0$。
+\paragraph{14. 幂零指数}
+设 Jordan 块大小为 $n_1,\ldots,n_s$，令 $d=\max_i n_i$。各块的 $d$ 次幂均为零，而某个 $d$ 阶块的 $(d-1)$ 次幂非零。因此使 $A^k=0$ 的最小正整数恰为 $d$。
+
+\section{一般线性变换的 Jordan 标准形（印刷第82--84页）}
+定义 Jordan 块 $J_d(\lambda)=\lambda I_d+J_d(0)$，由若干这样的块组成的准对角阵称为 Jordan 形矩阵。对角阵是所有块均为一阶的特例。一个块的特征多项式为 $(t-\lambda)^d$；若块的特征值、大小分别为 $\lambda_i,n_i$，则整个矩阵的特征多项式为 $\prod_i(t-\lambda_i)^{n_i}$，其中 $\lambda_i$ 可以重复。
+\paragraph{命题2.1}
+若存在 $\lambda_0\in K$ 使 $B=A-\lambda_0 I$ 幂零，则在 $B$ 的 Jordan 基下，$A=B+\lambda_0 I$ 的矩阵为各块 $J_{n_i}(\lambda_0)$ 的准对角阵。
+\subsection*{核与像的稳定序列}
+设 $\lambda_0\in K$ 为 $A$ 的特征值，令 $B=A-\lambda_0 I$，定义
+\[
+ M_i=\ker B^i,\qquad N_i=\operatorname{Im}B^i,\qquad
+ M_0=0,\ N_0=V.
+\]
+若 $x\in M_i$ 则 $B^{i+1}x=0$，故 $M_i\subseteq M_{i+1}$；若 $x=B^{i+1}y$，则 $x=B^i(By)\in N_i$，故 $N_{i+1}\subseteq N_i$。
+秩零度定理给出 $\dim M_i+\dim N_i=n$。因为 $\lambda_0$ 是特征值，$M_1\ne0$，且维数有上界，故存在最小正整数 $k$ 使 $M_k=M_{k+1}$。
+若 $x\in M_{k+2}$，则 $Bx\in M_{k+1}=M_k$，于是 $x\in M_{k+1}$，从而 $M_{k+2}=M_{k+1}$；归纳可知各后续核均相等。由维数等式及像空间的包含关系，$N_k=N_{k+1}=\cdots$。原书接下来断言 $V=M_k\oplus N_k$ 且两者均为 $A$ 的不变子空间；完整证明在下一页，本轮仅记录结论。
+% 下次PDF第93页核对直和及不变性证明。
+
+
+\paragraph{核像直和的证明（印刷第85页）}
+沿用 $B=A-\lambda_0I$，$M_i=\ker B^i,N_i=\operatorname{Im}B^i$。设 $k$ 为稳定下标，则 $M_{2k}=M_k$。若 $x\in M_k\cap N_k$，存在 $y$ 使 $x=B^ky$ 且 $B^kx=0$，故 $B^{2k}y=0$，从而 $y\in M_k$，即 $x=0$。再用 $\dim M_k+\dim N_k=n$ 得
+\[
+ V=M_k\oplus N_k.
+\]
+因 $A$ 与 $B^i$ 交换，若 $x\in M_i$，则 $B^iAx=AB^ix=0$；若 $x=B^iy\in N_i$，则 $Ax=B^iAy\in N_i$。因此两类子空间均为 $A$ 的不变子空间。
+在 $M_k$ 上 $B^k=0$，故命题2.1给出以 $\lambda_0$ 为特征值的 Jordan 块。又 $M_k\supseteq M_1\ne0$，因此 $\dim N_k<n$。
+
+\paragraph{命题2.2（Jordan 形的存在性）}
+设 $A$ 为数域 $K$ 上有限维空间 $V$ 的线性变换。若特征多项式在 $K$ 上完全分裂，则存在基使 $A$ 的矩阵为 Jordan 块组成的准对角阵。
+证明：对 $\dim V=n$ 归纳，$n=1$ 时显然，零维按空阵约定。对 $n>1$ 取特征值 $\lambda_1\in K$，按上述稳定分解写 $V=M_k\oplus N_k$。在 $M_k$ 上由幂零情形得到 Jordan 基。若 $N_k=0$ 即告完成；否则其维数小于 $n$。由于两个空间均不变，在适应直和的基下矩阵块对角，故 $A|_{N_k}$ 的特征多项式整除原特征多项式，仍在 $K$ 上完全分裂。归纳假设给出 $N_k$ 中的 Jordan 基，将两组基合并即得结论。
+特别地 $K=\mathbb C$ 时完全分裂条件由代数基本定理自动满足；一般数域则必须检验此条件。
+
+\subsection{Jordan 标准形的唯一性（印刷第86--89页）}
+固定特征值 $\lambda_0$，仍记 $B=A-\lambda_0I$。
+\paragraph{命题2.3}
+若 $B$ 的矩阵也记作 $B$，则 $d_i=\dim M_i=n-r(B^i)$。因为基坐标映射将 $\ker B^i$ 与矩阵齐次方程 $B^iX=0$ 的解空间同构，结论即秩零度关系。
+
+\paragraph{命题2.4}
+设 $\ell\ge1$。任一 Jordan 形中，以 $\lambda_0$ 为特征值的 $\ell$ 阶 Jordan 块个数等于
+\[
+ 2d_\ell-d_{\ell+1}-d_{\ell-1}.
+\]
+证明：考虑一个 $q$ 阶块 $J_q(\mu)$。若 $\mu\ne\lambda_0$，则 $J_q(\mu)-\lambda_0 I$ 可逆，其各次幂秩均为 $q$。若 $\mu=\lambda_0$，其为幂零块，$i$ 次幂的秩为 $\max(q-i,0)$。所以在全部块上，
+\[
+ r(B^i)-r(B^{i+1})
+ =\#\{\text{以 }\lambda_0\text{ 为特征值且阶数至少为 }i+1\text{ 的块}\}.
+\]
+这里相似保持秩，而块对角阵的秩为各块秩之和。令 $i=\ell-1$ 与 $i=\ell$，相减得到恰为 $\ell$ 阶的块数
+\[
+ b_\ell=r(B^{\ell-1})+r(B^{\ell+1})-2r(B^\ell)
+       =2d_\ell-d_{\ell-1}-d_{\ell+1}.
+\]
+因核维数完全由原变换决定，与选基无关，各特征值对应的各种大小块数均唯一。
+推论1：Jordan 标准形除块的排列次序外唯一。
+推论2：给定矩阵可直接用上面的秩公式计算各阶块数。
+
+\paragraph{定理2.1与定理2.2}
+定理2.1以线性变换语言综合存在性与唯一性；定理2.2以矩阵语言表述：若数域 $K$ 上方阵的特征多项式在 $K$ 上完全分裂，则该阵在 $K$ 上相似于一个 Jordan 形矩阵，且其块的多重集合唯一。证明由命题2.2、2.4及基变换的相似关系得到。
+每个 Jordan 块对应原空间的一个不变子空间，整体为这些子空间的直和；重排这些子空间的基仅改变块的排列次序，并不改变相似类型。
+
+\subsection{Jordan 标准形的计算方法（印刷第90页）}
+先求特征多项式及全部不同特征值，对每个特征值 $\lambda$ 计算 $B=A-\lambda I$ 的各次幂秩，并用命题2.4的公式得到各阶块数。当 $r(B^i)=r(B^{i+1})$ 时，此特征值不存在超过 $i$ 阶的块；亦可用各块大小之和等于该特征值的代数重数检验是否已求全。最后将全部块组成准对角阵。
+
+\paragraph{例2.1（印刷第90页，原解跨页）}
+原矩阵为
+\[
+ A=\begin{pmatrix}2&6&-15\\1&1&-5\\1&2&-6\end{pmatrix}.
+\]
+原书首先计算 $\det(\lambda I-A)=(\lambda+1)^3$，故唯一特征值为 $-1$，代数重数3。
+独立精确复算：
+\[
+ B=A+I=\begin{pmatrix}3&6&-15\\1&2&-5\\1&2&-5\end{pmatrix},
+ \qquad r(B)=1,\quad B^2=0.
+\]
+于是 $r(B^0)=3$、$r(B^1)=1$、$r(B^2)=r(B^3)=0$。块数公式给出一阶块数 $3+0-2=1$，二阶块数 $1+0-0=1$，故
+\[
+ J=\operatorname{diag}\left(
+ \begin{pmatrix}-1&1\\0&-1\end{pmatrix},-1\right).
+\]
+独立验证可取 $v=(1,0,0)^{\mathsf T}$，$Bv=(3,1,1)^{\mathsf T}$，$w=(-2,1,0)^{\mathsf T}\in\ker B$。矩阵 $S=(Bv,v,w)$ 的行列式为1，且 $AS=SJ$，故所列 $J$ 确为标准形。原书例解余部下轮回核。
+% 下次PDF第99页。
+
+
+\paragraph{例2.1续（印刷第91页）}
+原书将一阶块放在二阶块之前，即 $\operatorname{diag}(-1,J_2(-1))$；与前轮结果仅相差块排列。
+\subsection*{习题二（印刷第91--92页）}
+\paragraph{1. 核稳定的最小指数}
+对特征值 $\lambda_0$，令 $B=A-\lambda_0 I$。其他特征值对应的 Jordan 块上 $B$ 可逆；在 $\lambda_0$ 对应的 $d$ 阶块上，$\dim\ker B^i=\min(i,d)$。故核首次稳定的正整数为这些块的最大阶数。
+\paragraph{2. 像上的可逆性}
+$B$ 将 $N_k=\operatorname{Im}B^k$ 映满自身，因为 $N_k=N_{k+1}$。有限维满射为同构，故限制变换没有零特征值，$A|_{N_k}$ 没有特征值 $\lambda_0$。
+\paragraph{3. 重数}
+由 $V=M_k\oplus N_k$ 的不变分解，特征多项式为两个限制变换的特征多项式之积。$B|_{M_k}$ 幂零，故第一因子为 $(t-\lambda_0)^{\dim M_k}$；由题2第二因子在 $\lambda_0$ 非零，结论成立。
+\paragraph{4. 不同特征值的广义特征向量}
+设 $\lambda_1\ne\lambda_0$，将 $\alpha=u+v$ 分解于 $M_k,N_k$。若 $(A-\lambda_1 I)^l\alpha=0$，则由不变直和知 $(A-\lambda_1 I)^lu=0$。在 $M_k$ 上，$A-\lambda_1 I=(\lambda_0-\lambda_1)I+B$ 可逆（有限几何级数），故 $u=0$。
+\paragraph{5. 有限阶矩阵}
+若 $A^k=I$（$k$ 为正整数），在复数域取 Jordan 形。任一块 $J_d(\lambda)$ 满足 $J_d(\lambda)^k=I$，故 $\lambda^k=1$。若 $d\ge2$，其上方第一条对角线的元素为 $k\lambda^{k-1}\ne0$，与单位矩阵矛盾。因此所有块均为一阶。这一证明不预先使用后面才引入的最小多项式。
+\paragraph{6. Jordan 标准形}
+前六小题的矩阵依次为
+\[
+\begin{pmatrix}0&1&0\\-4&4&0\\-2&1&2\end{pmatrix},
+\quad\begin{pmatrix}4&6&-15\\1&3&-5\\1&2&-4\end{pmatrix},
+\quad\begin{pmatrix}1&-3&3\\-2&-6&13\\-1&-4&8\end{pmatrix},
+\]
+\[
+\begin{pmatrix}1&-3&0&3\\-2&-6&0&13\\0&-3&1&3\\-1&-4&0&8\end{pmatrix},
+\quad\begin{pmatrix}3&-1&0&0\\1&1&0&0\\3&0&5&-3\\4&-1&3&-1\end{pmatrix},
+\]
+\[
+\begin{pmatrix}3&-4&0&2\\4&-5&-2&4\\0&0&3&-2\\0&0&2&-1\end{pmatrix}.
+\]
+精确符号计算得到各标准形：
+\begin{align*}
+ (1)&\ \operatorname{diag}(J_2(2),2),&
+ (2)&\ \operatorname{diag}(J_2(1),1),\\
+ (3)&\ J_3(1),&
+ (4)&\ \operatorname{diag}(J_3(1),1),\\
+ (5)&\ \operatorname{diag}(J_2(2),J_2(2)),&
+ (6)&\ \operatorname{diag}(J_2(-1),J_2(1)).
+\end{align*}
+(7) 矩阵为 $I-J_n(0)$，其减去单位阵后的幂零指数为 $n$，故标准形为 $J_n(1)$。
+(8) 矩阵为 $\alpha$ 乘循环置换矩阵。若 $\alpha=0$，标准形为零阵；否则特征多项式为 $t^n-\alpha^n$（循环基直接验证），在复数域有 $n$ 个互异根，故标准形为以 $\alpha e^{2\pi i j/n}$（$0\le j<n$）为对角元的对角阵。
+\paragraph{7. 上三角矩阵}
+令 $B=A-aI$。严格上三角性给出 $B^n=0$，而 $(B^{n-1})_{1n}=\prod_{i=1}^{n-1}a_{i,i+1}\ne0$（$n=1$ 时空积为1），故标准形为 $J_n(a)$。
+\paragraph{8. 幂零块的幂}
+设 $k\ge1$，$Je_j=e_{j-1}$，$Je_1=0$。按下标模 $k$ 分链，得到 $J^k$ 的各块长度为 $1+\lfloor(n-j)/k\rfloor$，$1\le j\le\min(k,n)$。特别地，$k\ge n$ 时全为一阶零块；若考虑 $k=0$，则 $J^0=I$。
+\paragraph{9. 转置相似}
+每个 Jordan 块与其转置通过反序置换矩阵相似。若 $A=SJS^{-1}$，则 $A^{\mathsf T}=(S^{-1})^{\mathsf T}J^{\mathsf T}S^{\mathsf T}$，故二者相似。
+% 第10题跨页，下一轮从PDF第101页核对完整题意。
+
+
+\paragraph{10. 广义特征空间（印刷第93页）}
+设 $A$ 的互异特征值为 $\lambda_1,\ldots,\lambda_k$，令
+\[
+ M_i=\{x\in V:(A-\lambda_i I)^m x=0\text{ 对某个正整数 }m\}.
+\]
+(1) 核序列最终稳定，故 $M_i$ 等于 $\ker(A-\lambda_i I)^n$，其中 $n=\dim V$。这是子空间，且因 $A$ 与 $A-\lambda_i I$ 交换而为 $A$ 的不变子空间。
+(2) 在 Jordan 基下，$A-\lambda_i I$ 在特征值为 $\lambda_i$ 的块上为幂零，在其余块上可逆。因此 $M_i$ 恰为所有对应 $\lambda_i$ 的块空间之和，各块空间本身构成直和，故 $V=M_1\oplus\cdots\oplus M_k$。
+(3) $A|_{M_i}$ 的 Jordan 形由原 Jordan 形中属于 $\lambda_i$ 的全部块组成。其余块的直和与 $V/M_i$ 自然同构，且此同构与诱导变换相容；因此商空间上的 Jordan 形恰由其余各块组成。
+
+\paragraph{11. 不变子空间与商空间的谱}
+在 $M$ 的 Jordan 基后附加商空间 Jordan 基的代表元，得到全空间基。在该基下 $A$ 的矩阵为
+\[
+ \begin{pmatrix}J_1&C\\0&J_2\end{pmatrix}.
+\]
+所以特征多项式为 $\chi_{J_1}(t)\chi_{J_2}(t)$，在 $K$ 上完全分裂；定理2.1即保证全空间有 Jordan 基。
+若两块谱互不相交，则按题10分解全空间。对 $\lambda\in\operatorname{spec}(J_1)$，广义特征向量在商空间中的像必为零，因为 $J_2-\lambda I$ 可逆，故全空间的 $\lambda$ 广义特征空间包含于 $M$，也就等于限制变换的对应广义特征空间。对 $\mu\in\operatorname{spec}(J_2)$，全空间的 $\mu$ 广义特征空间与 $M$ 交为零，因为 $J_1-\mu I$ 可逆。自然映射在其上单射，并且由特征多项式的乘积分解，两边广义特征空间具有相同维数（题3），故映射为同构，且与变换相容。因此全空间的 Jordan 形为 $\operatorname{diag}(J_1,J_2)$（块顺序任意）。
+
+\paragraph{12. 厄米特变换的二维局部判据}
+必要性：若 $A$ 厄米特，则任一不变子空间 $M$ 上的限制仍满足 $(Ax,y)=(x,Ay)$，对该限制应用厄米特谱定理即可。
+充分性：若 $A$ 的 Jordan 形含至少二阶的块，取其中前两个链向量 $e_1,e_2$，其张成空间为二维不变子空间，限制具有二阶 Jordan 块，不能对角化，与题设矛盾。因此 $A$ 可对角化。
+取任意两个无关特征向量，其张成空间为二维不变子空间，由题设该限制具有实谱且在标准正交基下为实对角阵，因此其为厄米特变换。由此各特征值为实数（任一特征向量都可与另一无关特征向量配对），不同特征值的特征向量彼此正交。再在各特征空间内施密特正交化，合并所得标准正交基，便得到全空间的实对角表示，故 $A$ 厄米特。
+
+\paragraph{13. 两个分块幂零矩阵的相似性（印刷第93--94页）}
+设 $A^2=B^2=0$，$F=\begin{psmallmatrix}A&C\\0&B\end{psmallmatrix}$、$G=\begin{psmallmatrix}A&D\\0&B\end{psmallmatrix}$。由分块乘法
+\[
+ F^2=\begin{pmatrix}0&AC+CB\\0&0\end{pmatrix},\qquad
+ F^3=\begin{pmatrix}0&ACB\\0&0\end{pmatrix},\qquad F^4=0,
+\]
+$G$ 同理。考虑从 $\operatorname{Im}F$ 到 $\operatorname{Im}B$ 的第二坐标投影，它是满射，核为 $(\operatorname{Im}A+C\ker B)\oplus\{0\}$。故
+\[
+ r(F)=r(B)+\dim(\operatorname{Im}A+C\ker B).
+\]
+题设 $r(F)=r(A)+r(B)$ 推出 $C\ker B\subseteq\operatorname{Im}A$。因 $\operatorname{Im}B\subseteq\ker B$、$A(\operatorname{Im}A)=0$，得 $ACB=0$，故 $F^3=0$。同理由 $r(G)=r(A)+r(B)$ 得 $G^3=0$。
+两者零次幂的秩均为 $m+n$，一次幂秩相同，二次幂秩由题设 $r(AC+CB)=r(AD+DB)$ 相同，三次及更高次幂秩均为0。由 Jordan 块个数公式知两者具有相同幂零 Jordan 形，故在 $K$ 上相似。
+
+\section{最小多项式（印刷第94--96页）}
+\subsection{方阵的化零多项式}
+设 $A$ 为数域 $K$ 上的 $n$ 阶方阵。若 $g(t)\in K[t]$ 满足 $g(A)=0$，则称 $g$ 为 $A$ 的化零多项式。
+\paragraph{命题3.1}
+对 $n$ 阶 Jordan 块 $J=J_n(\lambda_0)$，非零多项式 $g$ 是其化零多项式的充要条件为 $(t-\lambda_0)^n\mid g(t)$。
+原书在复数域内将 $g$ 分解成一次因子的幂。若根 $\mu\ne\lambda_0$，则 $J-\mu I$ 可逆，其幂亦可逆。由于所有因子为同一矩阵的多项式，彼此交换，可将可逆因子消去。若 $g$ 不含根 $\lambda_0$，则 $g(J)$ 可逆，不能为零；若 $\lambda_0$ 的重数为 $e$，则 $g(J)=0$ 当且仅当 $(J-\lambda_0 I)^e=0$。由幂零 Jordan 块的指数恰为 $n$，条件等价于 $e\ge n$。零多项式也化零，但不需要定义其根的重数。
+
+\paragraph{Hamilton--Cayley 定理（印刷第95页）}
+设 $f(t)=\det(tI-A)$ 为 $A$ 的特征多项式，则 $f(A)=0$。
+在复数域中取 $T^{-1}AT=J=\operatorname{diag}(J_1,\ldots,J_s)$。由矩阵幂的相似关系，对任意多项式 $f$ 有 $f(J)=T^{-1}f(A)T$。设第 $i$ 块大小为 $n_i$、特征值为 $\lambda_i$，则
+\[
+ f(t)=\prod_{i=1}^s(t-\lambda_i)^{n_i}.
+\]
+即使若干块的特征值相同，$f$ 在每个 $\lambda_i$ 的重数也至少为 $n_i$。由命题3.1，$f(J_i)=0$ 对每个 $i$ 成立。故 $f(J)=0$，进而 $f(A)=0$。原矩阵和 $f$ 的系数均属于 $K$，所以该等式在 $K$ 上也成立。
+这一结论说明 $A^n$ 可以由 $I,A,\ldots,A^{n-1}$ 线性表示。
+
+\subsection{方阵的最小多项式}
+在所有非零化零多项式中，次数最小且首项系数为1的多项式称为 $A$ 的最小多项式。其存在性由 Hamilton--Cayley 定理与非负整数的良序性得到。原书随后研究其唯一性与计算方法。
+
+\paragraph{引理（印刷第96页）}
+数域 $K$ 上的齐次系统若在复数域有非零解，则在 $K$ 内也有非零解。因为对系数矩阵作初等变换化为标准形，只需 $K$ 中的四则运算，其秩在 $K$ 与 $\mathbb C$ 上相同；两域上的未知量数也相同，故非零解的存在性相同。
+
+\paragraph{命题3.2（原证明跨页）}
+若 $\varphi(t)$ 为 $A$ 在 $K$ 上的最小多项式，$\psi(t)$ 为把 $A$ 视为复矩阵时的最小多项式，则两者次数相同。因 $\varphi$ 也是复数域上的化零多项式，必有 $\deg\psi\le\deg\varphi$。原书反向不等式的证明续页待核，本轮不把该证明记为完整。
+% 下次PDF第105页回核命题3.2。
+
+
+\paragraph{命题3.2续（印刷第97页）}
+设复数域上的最小多项式次数为 $m$，则其系数给出齐次矩阵方程 $\sum_{j=0}^m a_j A^j=0$ 的非零解。把每个矩阵展开为 $n^2$ 个元素，得到数域 $K$ 上的 $n^2$ 个方程、$m+1$ 个未知量的齐次系统。根据前页引理，该系统在 $K$ 中也有非零解 $(b_0,\ldots,b_m)$。取其最高非零下标 $k$ 并除以 $b_k$，即得 $K$ 上次数 $k\le m$ 的首一化零多项式。因此 $K$ 上最小次数不超过 $m$，与前轮的反向不等式合并，证明两域的最小次数相同。
+
+\paragraph{命题3.3（印刷第97--98页）}
+设 $A$ 的不同复特征值为 $\lambda_1,\ldots,\lambda_s$，对应的最大 Jordan 块阶数为 $l_1,\ldots,l_s$。由命题3.1，非零多项式 $g$ 化零 $A$ 当且仅当它能被每一个 $(t-\lambda_i)^{l_i}$ 整除。因这些因子两两互素，条件等价于
+\[
+ \prod_{i=1}^s(t-\lambda_i)^{l_i}\mid g(t).
+\]
+所以复数域上的最小多项式唯一，恰为上述首一乘积。又命题3.2说明 $K$ 上的最小多项式在复数域仍为最小多项式，因而两者相同。即使某些 $\lambda_i$ 不属于 $K$，乘积的系数仍属于 $K$。
+推论1：相似矩阵的最小多项式相同，因为对任意 $g$，$g(P^{-1}AP)=P^{-1}g(A)P$。这也保证线性变换的最小多项式不依赖选基。
+推论2：在特征多项式于 $K$ 完全分裂的条件下，矩阵可在 $K$ 上对角化，当且仅当其最小多项式无重根。理由是无重根等价于每个 $l_i=1$，即所有 Jordan 块均为一阶。
+原书称最小多项式无重根的矩阵为半单矩阵；若线性变换的表示矩阵半单，则称半单线性变换。推论3为上述可对角化条件在线性变换语言下的表述。注意在 $K$ 上不分裂时，半单不能单独推出 $K$ 上对角化。
+
+\paragraph{例3.1（印刷第99页）}
+原题矩阵
+\[
+ A=\begin{pmatrix}4&-5&7\\1&-4&9\\-4&0&5\end{pmatrix},
+ \quad B=\begin{pmatrix}1&-3&0&3\\-2&-6&0&13\\0&-3&1&3\\-1&-4&0&8\end{pmatrix}.
+\]
+$A$ 的三个特征值为 $1,2+3i,2-3i$，互异，故
+$m_A(t)=(t-1)(t^2-4t+13)$。
+$B$ 的 Jordan 形为 $J_3(1)$ 与 $J_1(1)$ 的直和，故 $m_B(t)=(t-1)^3$。精确符号运算验证两个结论。
+
+\paragraph{不用 Jordan 形计算最小多项式（印刷第100页）}
+把 $I,A,A^2,\ldots$ 视为矩阵空间中的向量。若 $m$ 是使 $A^m$ 可由前面各幂线性表示的最小正整数，
+\[
+ A^m=c_1 A^{m-1}+\cdots+c_m I,
+\]
+则最小多项式为 $t^m-c_1t^{m-1}-\cdots-c_m$。这是因为该式化零，而任何更低次数的非零化零多项式都会给出此前的线性相关关系。由 Hamilton--Cayley 定理，$m\le n$。
+\paragraph{例3.2}
+\[
+ A=\begin{pmatrix}3&0&8\\3&-1&6\\-2&0&-5\end{pmatrix},\qquad
+ A^2=\begin{pmatrix}-7&0&-16\\-6&1&-12\\4&0&9\end{pmatrix}=-2A-I.
+\]
+$A$ 不为数量矩阵，故不存在一次化零多项式；所求为 $t^2+2t+1=(t+1)^2$。
+
+\subsection*{习题三（印刷第101--102页）}
+\paragraph{1. 特征多项式等于最小多项式}
+对每个特征值，特征多项式指数是其全部块的阶数之和，最小多项式指数为最大块阶数。两者相等恰当每个不同特征值对应且仅对应一个 Jordan 块。
+
+\paragraph{2. 零矩阵与单位矩阵}
+对正阶矩阵，分别为 $t$ 与 $t-1$；它们已经化零，非零常数不能化零正阶矩阵。
+
+\paragraph{3. 三组最小多项式}
+(1) 原题 $A=\begin{psmallmatrix}3&1&-1\\0&2&0\\1&1&1\end{psmallmatrix}$，$A-2I\ne0$ 且 $(A-2I)^2=0$，故 $m_A(t)=(t-2)^2$。
+(2) 原题 $B=\begin{psmallmatrix}4&-2&2\\-5&7&-5\\-6&7&-4\end{psmallmatrix}$。精确计算特征多项式为 $(t-2)(t^2-5t+11)$，在复数域有三个不同根，故该多项式即最小多项式。
+(3) 全1矩阵 $F=ee^{\mathsf T}$（$e=(1,\ldots,1)^{\mathsf T}$）满足 $F^2=nF$。当 $n\ge2$ 时它不是数量矩阵，故最小多项式为 $t(t-n)$；当 $n=1$ 时为 $t-1$。
+
+\paragraph{4. 一次最小多项式}
+若 $m_A(t)=t-a$，则 $A-aI=0$，即 $A=aI$。
+
+\paragraph{5. 矩阵空间上的左乘变换}
+对 $T(X)=JX$，有 $T^k(X)=J^kX$。因 $J^n=0$，$T^n=0$；取 $X=I$ 得 $T^{n-1}(I)=J^{n-1}\ne0$。故 $T$ 的最小多项式为 $t^n$。
+
+\paragraph{6. 准对角矩阵}
+对 $D=\operatorname{diag}(A,B)$，有 $g(D)=\operatorname{diag}(g(A),g(B))$。由命题3.3，$g$ 化零 $D$ 恰当同时为两最小多项式的倍式。因此 $m_D$ 是二者首一最小公倍式，即每个不同根的指数取两边指数的最大值（缺失根视为指数0）。
+
+\paragraph{7. 伴随矩阵}
+设 $p(t)=t^n+a_1t^{n-1}+\cdots+a_n$，原矩阵 $A$ 的前 $n-1$ 列依次为 $e_2,\ldots,e_n$，末列为 $(-a_n,\ldots,-a_1)^{\mathsf T}$。
+于是 $e_1,Ae_1,\ldots,A^{n-1}e_1$ 是坐标单位向量组，且 $p(A)e_1=0$。由于 $p(A)$ 与 $A$ 交换，$p(A)$ 还化零这组基的其余向量，故 $p(A)=0$。次数低于 $n$ 的非零多项式不能化零 $e_1$（单位向量无关）。所以最小多项式为 $p(t)$。
+
+\paragraph{8. 两个特殊块}
+令 $q=n-k$，原题 $B=\lambda_1 I_k-J_k(0)$，$C=\lambda_2 I_q+J_q(0)^2$。
+对 $B$ 的基按顺序取 $\varepsilon_1,-\varepsilon_2,\varepsilon_3,\ldots,(-1)^{k-1}\varepsilon_k$，则 $B$ 的矩阵变为 $J_k(\lambda_1)$。
+对 $C$ 将原来的 $q$ 个基向量按局部奇数下标及偶数下标分别排列，每链内部下标递增；因 $(C-\lambda_2 I)e_j=e_{j-2}$（$j>2$），得到块 $J_{\lceil q/2\rceil}(\lambda_2)$ 与 $J_{\lfloor q/2\rfloor}(\lambda_2)$（零尺寸块省略）。
+所以最小多项式为 $(t-\lambda_1)^k$ 与 $(t-\lambda_2)^{\lceil q/2\rceil}$ 的首一最小公倍式。若 $\lambda_1\ne\lambda_2$，即二者乘积；若相同，则指数取最大值。
+
+\paragraph{9. 四维正交变换}
+因 $A$ 无实特征值，实正交标准形由两个二维旋转块组成，各角 $\theta$ 均不为 $0,\pi$ 模 $2\pi$。$A^2$ 有实特征值要求其中一块的角满足 $2\theta\equiv0$ 或 $\pi$ 模 $2\pi$，从而 $\cos\theta=0$。此块的三次幂仍无实特征值，所以 $A^3$ 的实特征值来自另一块。其角满足 $3\phi\equiv0$ 或 $\pi$ 模 $2\pi$，且非 $0,\pi$，故 $\cos\phi=\pm1/2$。两旋转块的最小多项式分别为 $t^2+1$ 和 $t^2-2\cos\phi\,t+1$，互素。所求有两种可能：
+\[
+ (t^2+1)(t^2-t+1)\quad\text{或}\quad
+ (t^2+1)(t^2+t+1).
+\]
+
+\section{矩阵函数（选读，印刷第102页起）}
+原书把矩阵作为函数的自变量和函数值，从代数与分析的联系引入矩阵函数，具体定义及收敛理论下一轮继续。
+% 下次PDF第111页。
+
+
+\subsection{矩阵序列的极限（印刷第103--104页）}
+复数序列 $a_k$ 收敛于 $a$，是指对任意 $\varepsilon>0$，存在正整数 $N$，使 $k>N$ 时 $|a_k-a|<\varepsilon$。
+设 $A_k=(a_{ij}^{(k)})\in M_n(\mathbb C)$。若对全部 $i,j$ 有 $\lim_{k\to\infty}a_{ij}^{(k)}=a_{ij}$，则称矩阵序列收敛于 $A=(a_{ij})$，记作 $\lim_{k\to\infty}A_k=A$。
+原书示例：
+\[
+ A_k=\begin{pmatrix}\frac1{2k+1}&-2\\
+ \frac{k^2+1}{1+2k^2}&\frac{2k+3}{k+5}\end{pmatrix},
+ \qquad \lim_{k\to\infty}A_k=
+ \begin{pmatrix}0&-2\\1/2&2\end{pmatrix}.
+\]
+各元素分别取极限即可，最后一项分子分母同除以 $k$。
+
+\paragraph{命题4.1}
+若 $A_k\to A$，固定 $P,Q\in M_n(\mathbb C)$，则 $PA_kQ\to PAQ$。
+证明：其第 $(i,j)$ 元为
+\[
+ (PA_kQ)_{ij}=\sum_{s=1}^n\sum_{t=1}^n p_{is}a_{st}^{(k)}q_{tj}.
+\]
+因求和有限，每项可取极限，得到 $(PAQ)_{ij}$。由逐元素收敛定义即得结论。特别地，对固定可逆 $T$，
+\[
+ \lim_{k\to\infty}T^{-1}A_kT
+ =T^{-1}\left(\lim_{k\to\infty}A_k\right)T.
+\]
+反向可对相似后的序列应用 $T$ 与 $T^{-1}$，故相似变换既保持收敛性也反映收敛性。
+
+\paragraph{矩阵级数}
+定义 $S_k=\sum_{j=1}^k A_j$。若 $S_k\to S$，称级数 $\sum_{j=1}^\infty A_j$ 收敛且和为 $S$。等价地，各位置元素组成的复数级数均收敛。命题4.1应用于部分和给出
+\[
+ P\left(\sum_{j=1}^{\infty}A_j\right)Q
+ =\sum_{j=1}^{\infty}PA_jQ.
+\]
+此式针对固定矩阵 $P,Q$ 与已经收敛的级数，不要求重新排列无穷项。
+
+\subsection{矩阵函数（印刷第105--108页）}
+复幂级数 $\sum_{k=0}^\infty a_k x^k$ 有收敛半径 $R$，圆内绝对收敛、圆外发散，圆周须另行判断。圆内定义 $f(x)$ 为其和。原书列举
+\[
+ \begin{aligned}
+ e^x&=\sum_{k=0}^\infty\frac{x^k}{k!},&
+ \sin x&=\sum_{k=0}^\infty\frac{(-1)^k x^{2k+1}}{(2k+1)!},\\
+ \cos x&=\sum_{k=0}^\infty\frac{(-1)^k x^{2k}}{(2k)!},&
+ \ln(1+x)&=\sum_{k=1}^\infty\frac{(-1)^{k+1}x^k}{k}.
+ \end{aligned}
+\]
+前三个半径为无穷大；末式半径为1，在 $|x|<1$ 内给出满足 $\ln(1)=0$ 的解析分支。
+对 $A\in M_n(\mathbb C)$，令 $A^0=I_n$，若矩阵级数 $\sum_{k=0}^\infty a_k A^k$ 收敛，则定义其和为 $f(A)$。原书称所有使该级数收敛的矩阵组成的集合为矩阵幂级数的收敛区域；函数值仍为 $n$ 阶复矩阵。若只有有限个非零系数，则退化为矩阵多项式。
+设 $T^{-1}AT=J=\operatorname{diag}(J_1,\ldots,J_s)$ 为 Jordan 标准形。因 $T^{-1}A^kT=J^k$，由命题4.1，原级数收敛当且仅当每个 Jordan 块上的级数 $\sum_k a_kJ_i^k$ 收敛。这将一般矩阵问题化为单块问题。
+
+\paragraph{引理（Jordan 块的多项式函数，印刷第107页）}
+若 $J=J_d(\lambda)=\lambda I_d+N$，其中 $N^d=0$，则
+\[
+ g(J)=\sum_{h=0}^{d-1}\frac{g^{(h)}(\lambda)}{h!}N^h.
+\]
+原书对次数至少为块阶数的多项式陈述此式；实际上任意多项式均成立（低次数的高阶导数为零）。
+证明：写 $g(t)=\sum_{k=0}^{m}b_k t^k$，按可交换矩阵的二项式公式展开并交换有限求和，
+\[
+ \begin{aligned}
+ g(J)&=\sum_{k=0}^m b_k\sum_{h=0}^k\binom kh\lambda^{k-h}N^h\\
+ &=\sum_{h=0}^{\min(m,d-1)}
+ \left(\sum_{k=h}^m b_k\binom kh\lambda^{k-h}\right)N^h\\
+ &=\sum_{h=0}^{d-1}\frac{g^{(h)}(\lambda)}{h!}N^h.
+ \end{aligned}
+\]
+其中 $h>m$ 时相应导数为0。因 $N^h$ 只有第 $h$ 条上方对角线元素为1，故 $g(J)$ 的主对角元均为 $g(\lambda)$，第 $h$ 条上方对角线元素均为 $g^{(h)}(\lambda)/h!$，下三角元素为0。
+
+\paragraph{命题4.2（印刷第108页，原证明跨页）}
+若标量幂级数收敛半径为 $R$，且 $A$ 的全部特征值满足 $|\lambda_i|<R$，则矩阵幂级数 $\sum_{k=0}^{\infty}a_k A^k$ 收敛。
+原书先化为每个 Jordan 块上的问题，并介绍圆内逐项求导的性质。独立补全证明如下：令 $g_m(x)=\sum_{k=0}^m a_kx^k$。幂级数在圆内的各阶逐项求导级数收敛于对应导数，因此 $g_m^{(h)}(\lambda_i)\to f^{(h)}(\lambda_i)$。对固定大小 $d_i$ 的 Jordan 块，应用上面引理，
+\[
+ \lim_{m\to\infty}g_m(J_i)
+ =\sum_{h=0}^{d_i-1}\frac{f^{(h)}(\lambda_i)}{h!}
+ (J_i-\lambda_i I_{d_i})^h.
+\]
+右侧求和有限，故各块均收敛。再由命题4.1，$g_m(A)=Tg_m(J)T^{-1}$ 收敛。这完成独立证明，原书下一页的证明尾部仍待回核。此命题是充分条件，不将边界 $|\lambda_i|=R$ 一概判作发散。
+
+\paragraph{独立补证：收敛的精确判据（不计原书新增页）}
+设 $g_m(t)=\sum_{k=0}^m a_kt^k$，矩阵 $A$ 的 Jordan 块为 $J_{d_i}(\lambda_i)$。由前述引理，第 $h$ 条上方对角线元素恰为 $g_m^{(h)}(\lambda_i)/h!$，其中 $0\le h<d_i$。因此矩阵幂级数收敛的充要条件是：对每一块及上述每个 $h$，标量序列 $g_m^{(h)}(\lambda_i)$ 都收敛。证明只用固定相似变换保持收敛以及有限维逐元素收敛的定义，不需要假定边界处可以逐项求导。
+
+若某特征值满足 $|\lambda_i|>R$，主对角线对应的原标量幂级数发散，故矩阵级数发散。边界处即使标量级数收敛，高阶导数级数也可能发散。例如
+\[
+ \sum_{k=1}^{\infty}\frac{t^k}{k^2},\qquad
+ J=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+标量在 $t=1$ 处绝对收敛，但 $J^k=\begin{psmallmatrix}1&k\\0&1\end{psmallmatrix}$，故矩阵部分和的右上元为 $\sum_{k=1}^{m}1/k$，发散。若改为一阶块 $(1)$，则矩阵级数收敛。此例区分了谱半径严格小于收敛半径的充分条件与边界处的真正判据。
+% 下次PDF第117页回核命题4.2。
+
+
+% MD续录：合并401--600文件约5730--6040行；原PDF页码待核。
+\paragraph{命题4.2的原书续文与计算步骤}
+MD所载跨页证明与前面的独立补证一致。统一采用 $J=T^{-1}AT$ 的约定，则
+\[
+ f(A)=T\operatorname{diag}\bigl(f(J_1),\ldots,f(J_r)\bigr)T^{-1},
+ \qquad
+ f(J_i)=\sum_{h=0}^{d_i-1}\frac{f^{(h)}(\lambda_i)}{h!}N_i^h.
+\]
+实际计算先确定收敛半径及标量和函数，再求 Jordan 形并检查各特征值是否在收敛圆内，最后逐块求值并恢复相似变换。指数、正弦、余弦函数对任意复方阵均有定义；$\log(I+A)$ 的幂级数在谱半径小于1时收敛。
+\paragraph{例4.1}
+给定
+\[
+ A=\begin{pmatrix}9&-9&4\\7&-7&4\\3&-4&4\end{pmatrix},
+ \quad U=\begin{pmatrix}6&-1&-11\\2&-1&-2\\1&-1&0\end{pmatrix}.
+\]
+直接乘法核得
+\[
+ U^{-1}=\begin{pmatrix}-2&11&-9\\-2&11&-10\\-1&5&-4\end{pmatrix},
+ \quad UAU^{-1}=\begin{pmatrix}2&1&0\\0&2&1\\0&0&2\end{pmatrix}.
+\]
+注意原例采用 $UAU^{-1}=J$，与前述 $T^{-1}AT=J$ 的字母方向相反；这里特用 $U$ 区分。令 $N=A-2I$，有 $N^3=0$，于是
+\[
+ e^A=e^2(I+N+N^2/2)
+ =\frac{e^2}{2}\begin{pmatrix}14&-16&8\\12&-14&8\\5&-7&6\end{pmatrix}.
+\]
+逆矩阵、Jordan 形及最终整数系数矩阵均经精确运算复核。
+
+\paragraph{矩阵指数的五项性质}
+(1) 若 $A=T\operatorname{diag}(\lambda_1,\ldots,\lambda_n)T^{-1}$，则
+$e^A=T\operatorname{diag}(e^{\lambda_1},\ldots,e^{\lambda_n})T^{-1}$。
+
+(2) $\det(e^A)=e^{\operatorname{Tr}A}$。由 Jordan 块公式，$e^{J_i}$ 的对角元均为 $e^{\lambda_i}$，故行列式乘积为 $e^{\sum_i d_i\lambda_i}=e^{\operatorname{Tr}A}$。特别地 $e^A$ 可逆。
+
+(3) 若 $AB=BA$，则 $e^Ae^B=e^{A+B}$。补全原书的级数乘法论证：取任一从属矩阵范数，双重级数绝对收敛，因为
+\[
+ \sum_{p,q\ge0}\frac{\|A^p B^q\|}{p!q!}
+ \le e^{\|A\|+\|B\|}.
+\]
+故可按总次数 $k=p+q$ 重排，利用交换条件下的二项式公式，得到
+\[
+ e^Ae^B=\sum_{k=0}^\infty\frac1{k!}
+ \sum_{p=0}^k\binom kp A^p B^{k-p}=e^{A+B}.
+\]
+取 $B=-A$ 即得 $(e^A)^{-1}=e^{-A}$。交换性是上述证明的关键；不可交换时不能直接套用该公式。
+
+(4) 若 $T$ 可逆，则 $T^{-1}e^AT=e^{T^{-1}AT}$。对部分和利用 $(T^{-1}AT)^k=T^{-1}A^kT$，再取极限。
+
+(5) 若 $A$ 的特征值按代数重数为 $\lambda_1,\ldots,\lambda_n$，且均在 $f$ 的收敛圆内，则 $f(A)$ 的特征值按代数重数为 $f(\lambda_1),\ldots,f(\lambda_n)$。因为 $f(J)$ 为上三角阵，其对角元正是这些数。不同特征值的函数值可以相同，不能由此反推 Jordan 块大小不变。
+
+\paragraph{矩阵函数与转置、分块}
+在上述收敛条件下，
+\[
+ f(A)'=f(A'),\qquad
+ f(\operatorname{diag}(A_1,\ldots,A_r))
+ =\operatorname{diag}(f(A_1),\ldots,f(A_r)).
+\]
+证明：对每个多项式部分和成立，逐元素取极限即可。MD的转置推导中最高次项漏写转置，正确项为 $a_m(A')^m$。此处使用普通转置；若改为共轭转置，复系数还须取共轭。
+
+\subsection{欧氏空间中的旋转}
+\paragraph{命题4.3}
+实 $n$ 阶矩阵 $A$ 为行列式等于1的正交矩阵，当且仅当存在实反对称矩阵 $S$ 使 $A=e^S$。
+证明：若 $S'=-S$，则 $(e^S)'=e^{-S}=(e^S)^{-1}$，且 $\operatorname{Tr}S=0$，所以 $\det e^S=1$。
+反之，依据第六章第二节实正交矩阵标准形，存在正交矩阵 $Q$，使 $Q'AQ$ 由 $1$、$-1$ 和二维旋转块组成。行列式为1意味着 $-1$ 块数为偶数，成对组合成旋转角 $\pi$ 的二维块。设
+\[
+ H_\theta=\begin{pmatrix}0&-\theta\\\theta&0\end{pmatrix}.
+\]
+由 $H_\theta^2=-\theta^2 I_2$，分别求指数级数奇偶部分可得
+\[
+ e^{H_\theta}=\begin{pmatrix}\cos\theta&-\sin\theta\\
+ \sin\theta&\cos\theta\end{pmatrix}.
+\]
+将各旋转块替换为对应的 $H_\theta$，各一阶 $1$ 块替换为0，所得准对角阵 $H$ 反对称且 $e^H=Q'AQ$。故 $S=QHQ'$ 反对称且 $e^S=A$。此证明也覆盖 $\theta=0$，无需除以角度。MD中二维块特征向量矩阵的一处逆号缺失，不沿用该错误公式。
+% 内容断点：命题4.3证明；其后原书续文及习题须进一步核对。原PDF页数不新增。
+
+
+% 第二轮MD校勘：合并401--600文件6098--约6530行。
+\subsection*{习题四}
+\paragraph{1. 矩阵序列的极限}
+(1) 各元素分别收敛于 $0,0,1,-3$，故极限为
+$\begin{pmatrix}0&0\\1&-3\end{pmatrix}$。
+(2) $\sin\pi k=0$，但 $\cos\pi k=(-1)^k$ 不收敛，因此矩阵序列无极限。
+
+\paragraph{2. 矩阵指数}
+(1) 对角阵 $\operatorname{diag}(-1,1)$ 的指数为 $\operatorname{diag}(e^{-1},e)$。
+(2) $A=\begin{pmatrix}0&1&1\\0&0&1\\0&0&0\end{pmatrix}$ 满足 $A^3=0$，所以
+\[
+e^A=I+A+\tfrac12A^2=\begin{pmatrix}1&1&3/2\\0&1&1\\0&0&1\end{pmatrix}.
+\]
+(3) $A=\operatorname{diag}(2,B)$，其中 $B=\begin{pmatrix}-1&3\\1&1\end{pmatrix}$，$B^2=4I$。按奇偶项分组，
+\[
+e^A=\operatorname{diag}\left(e^2,\ \cosh 2\,I+\tfrac{\sinh 2}{2}B\right).
+\]
+以上有限幂及平方关系均可直接乘法验证。
+
+\paragraph{3. 带参数的矩阵指数}
+对 $A=\begin{pmatrix}3&4\\-2&-3\end{pmatrix}$ 有 $A^2=I$，故任意 $t\in\mathbb C$ 均有
+\[
+e^{tA}=\cosh t\,I+\sinh t\,A
+=\begin{pmatrix}\cosh t+3\sinh t&4\sinh t\\-2\sinh t&\cosh t-3\sinh t\end{pmatrix}.
+\]
+
+\paragraph{4. 矩阵 Euler 公式}
+由指数级数绝对收敛，按奇偶项拆分，得 $e^{iA}=\cos A+i\sin A$；无须假设 $A$ 可对角化。
+
+\paragraph{5. 对称矩阵的三角函数}
+对 $T^{-1}AT=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$，由多项式部分和的相似变换关系并取极限，
+\[
+f(A)=T\operatorname{diag}(f(\lambda_1),\ldots,f(\lambda_n))T^{-1},
+\qquad f=\cos,\sin.
+\]
+正交性还给出 $T^{-1}=T'$，故所得矩阵为实对称阵。
+
+\paragraph{6. 三阶矩阵的三角函数}
+\[
+A=\begin{pmatrix}2&-2&0\\-2&1&-2\\0&-2&0\end{pmatrix}.
+\]
+其三个特征值为 $-2,1,4$，对应的互相正交的特征向量可取
+$v_1=(1,2,2)',\ v_2=(-2,-1,2)',\ v_3=(2,-2,1)'$。
+各向量平方范数均为9；逐一验证 $Av_j=\lambda_jv_j$。令 $T=\frac13(v_1,v_2,v_3)$，则
+\[
+\cos A=\tfrac19\sum_{j=1}^3\cos(\lambda_j)v_jv_j',
+\qquad
+\sin A=\tfrac19\sum_{j=1}^3\sin(\lambda_j)v_jv_j'.
+\]
+该谱投影表达式为精确矩阵值，避免重复书写九个长三角表达式。
+
+\paragraph{7. 奇偶性}
+由幂级数直接得到 $\cos(-A)=\cos A$、$\sin(-A)=-\sin A$。
+
+\paragraph{8. 反对称矩阵的三角函数}
+若 $A'=-A$ 且 $A$ 为实阵，则 $\cos A,\sin A$ 为实阵。转置与实系数级数交换，结合题7得 $(\cos A)'=\cos A$、$(\sin A)'=-\sin A$。
+
+\paragraph{9. 指数的最小多项式}
+设 $A$ 的最小多项式为 $\prod_{j=1}^k(x-\lambda_j)^{e_j}$，其中 $e_j$ 为相应最大 Jordan 块大小。对块 $J=\lambda I+N$，
+\[
+e^J-e^\lambda I=e^\lambda N U,\qquad
+U=I+\frac{N}{2!}+\cdots+\frac{N^{d-1}}{d!}.
+\]
+$U$ 是可逆矩阵且与 $N$ 交换，因为 $U-I$ 幂零。故 $(e^J-e^\lambda I)^h=0$ 当且仅当 $N^h=0$，块的最大幂零指数不变。
+若 $\mu$ 遍历互不相同的 $e^{\lambda_j}$，则
+\[
+m_{e^A}(x)=\prod_\mu(x-\mu)^{\max\{e_j:e^{\lambda_j}=\mu\}}.
+\]
+特别注意指数函数并非单射，不能直接把原来的各因子指数相加。
+
+\paragraph{10. 二阶旋转}
+对 $R=\begin{pmatrix}0&-\theta\\\theta&0\end{pmatrix}$，$R^2=-\theta^2 I$。将指数的奇偶项分开即得
+$e^R=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$。
+当 $\theta=0$ 时同样成立。
+
+\paragraph{11. 三维旋转公式}
+设 $S=(w,v,u)'$，$S'S=1$，且
+\[
+H=\begin{pmatrix}0&-u&v\\u&0&-w\\-v&w&0\end{pmatrix},\quad R=\theta H.
+\]
+直接乘法给出 $HS=0,\ H^2=SS'-I$。记 $P=SS'$，则 $P^2=P,\ HP=PH=0$，从而
+\[
+R^{2k}=(-\theta^2)^k(I-P)\ (k\ge1),
+\quad H^{2k+1}=(-1)^kH\ (k\ge0).
+\]
+代入指数级数，
+\[
+e^R=P+\cos\theta(I-P)+\sin\theta H.
+\]
+这是原题公式的无除零写法，亦适用于 $\theta=0$。乘以 $S$ 得 $e^RS=S$；在正交补上，$H^2=-I$，所以变换为平面旋转，而轴向保持不动。
+
+\section*{本章小结}
+Jordan 标准形通过幂零变换的商空间构造及一般变换的广义特征空间分解建立；最小多项式和矩阵函数是其直接应用。复数域上的结论可在实数域矩阵复化后使用，但返回实数域时须检查所求对象的实性。
+
+\chapter{有理整数环}
+\section{有理整数环的基本概念}
+\subsection{整除性理论}
+整数 $a,b$ 中 $b\ne0$，若 $a=bq$ 对某个整数 $q$ 成立，记 $b\mid a$。整除关系对整数线性组合封闭。
+\paragraph{命题1.1（带余除法）}
+对 $a\in\mathbb Z$、$0\ne b\in\mathbb Z$，唯一存在 $q,r\in\mathbb Z$ 满足
+\[
+a=bq+r,\qquad0\le r<|b|.
+\]
+取 $q_0=\lfloor a/|b|\rfloor$，$r=a-|b|q_0$，再令 $q=\operatorname{sgn}(b)q_0$，即得存在性。若另有 $q',r'$，则 $|b||q-q'|=|r-r'|<|b|$，故 $q=q',r=r'$。
+对不全为零的整数定义最大公因数为最大正公因数。若 $a=bq+r$，则 $(a,b)=(b,r)$，因为两对整数的公因数集合完全相同。重复带余除法，非负余数严格递减直至为零，最后一个非零余数即最大公因数，这就是辗转相除法。MD末步商下标 $q_{n+q}$ 应为 $q_{n+1}$。对非零整数 $a,b$，记其最小正公倍数为 $[a,b]$。
+
+\subsection{有理整数环的理想}
+非空子集 $I\subseteq\mathbb Z$ 若对减法封闭，且 $a\in I,z\in\mathbb Z$ 蕴含 $za\in I$，称为理想。由此 $0\in I$，且任意有限整数线性组合仍属于 $I$。
+\paragraph{命题1.2}
+每个整数环理想都是主理想 $I=(d)=d\mathbb Z$，其中 $d$ 为唯一非负整数。若 $I=\{0\}$，取 $d=0$；否则取 $I$ 中最小正整数 $d$。对 $a\in I$ 作带余除法 $a=dq+r$，得 $r\in I$，故最小性迫使 $r=0$。反向包含由理想性质得出。非零主理想的正生成元唯一，因为相互整除的正数相等。
+\paragraph{命题1.3}
+设 $a,b$ 不全为零，令 $d=(a,b)$，则 $(a)+(b)=(d)$。左边为理想，设其正生成元为 $c$。因 $a,b$ 均在其中，$c$ 为公因数；任一公因数整除全部 $ua+vb$，从而整除 $c$。故 $c=d$。
+\paragraph{推论1--3}
+(1) 存在整数 $u,v$ 使 $ua+vb=d$，这就是 Bézout 等式。
+(2) $(a,b)=1$、$(a)+(b)=\mathbb Z$、存在整数 $u,v$ 使 $ua+vb=1$ 三条件等价。
+(3) 若 $a\ne0$，$a\mid bc$ 且 $(a,b)=1$，则 $a\mid c$。将 $ua+vb=1$ 乘以 $c$ 即得。
+\subsection{因子分解唯一定理}
+大于1且正因数只有1和自身的整数称为素数，其余大于1的整数称为合数。
+\paragraph{命题1.4}
+若素数 $p\mid ab$，则 $p\mid a$ 或 $p\mid b$。若 $p\nmid a$，则 $(p,a)=1$，应用推论3。对有限乘积归纳可知素数整除其中某一因子。
+\paragraph{定理1.1（算术基本定理）}
+每个整数 $n>1$ 均可分解为素数乘积，且除因子次序外唯一。存在性对 $n$ 强归纳：合数写作两个严格较小且大于1的因数，再分解。唯一性：若有两个素数乘积相等，第一边的一个素数整除第二边某个素数，二者必相等；约去该素数，有限次重复便得相同的素数多重集。
+\paragraph{命题1.5}
+素数有无限多个。否则令全部素数为 $p_1,\ldots,p_s$，整数 $p_1\cdots p_s+1>1$ 的任一素因数均不在列表中，矛盾。
+% 第二轮断点：第八章习题一；原PDF页码未核。
+
+
+% 第三轮：MD合并401--600第6548--7155行，第八章其余部分。
+\subsection*{习题一}
+\paragraph{1. 最大公因数与最小公倍数}
+设 $a=\prod p_i^{e_i}$、$b=\prod p_i^{f_i}$，未出现的指数取零。最大公因数及最小公倍数的指数分别为 $\min(e_i,f_i)$、$\max(e_i,f_i)$，两者相加等于 $e_i+f_i$，故 $(a,b)[a,b]=ab$。
+\paragraph{2. 理想的乘积}
+有限和 $\sum a_ib_i$（$a_i\in I_1,b_i\in I_2$）包含零。相减时合并有限项并将负号纳入 $I_1$，仍属此集合；乘任意整数 $z$ 时用 $za_i\in I_1$ 即可。因此该集合为理想 $I_1I_2$。
+\paragraph{3. 主理想的乘积}
+任意项 $ax_i by_i$ 均为 $ab$ 的倍数，故 $(a)(b)\subseteq(ab)$；而 $abz=a(bz)$ 属于左边，得到反向包含。
+\paragraph{4. 素理想}
+若 $a=p$ 为素数，$xy\in(p)$ 即 $p\mid xy$，由命题1.4得到 $p\mid x$ 或 $p\mid y$。若 $a>1$ 合数，写成 $a=xy$ 且 $1<x,y<a$，则 $xy\in(a)$ 而两因子均不属于 $(a)$，反例成立。
+\paragraph{5. 理想分解唯一性}
+由算术基本定理，$n=\prod_i p_i^{e_i}$。反复应用题3得 $(n)=\prod_i(p_i)^{e_i}$。反过来，理想相等意味着正生成元相等，故由整数分解唯一性得到该理想分解唯一。
+\paragraph{6. 极大理想是素理想}
+原题的极大性须理解为不存在严格介于 $I$ 与 $\mathbb Z$ 之间的理想，即 $I\subsetneq J$ 时 $J=\mathbb Z$。零理想不是极大理想，因为 $(0)\subsetneq(2)\subsetneq\mathbb Z$。故 $I=(a)$，$a>1$；若 $a=bc$ 为合数，则 $(a)\subsetneq(b)\subsetneq\mathbb Z$，矛盾。因此 $a$ 为素数。
+\paragraph{7. 理想升链}
+取各主理想的非负生成元。若全为零，结论显然；否则从首次非零生成元起，包含关系使后一生成元整除前一生成元，形成非增的正整数序列，必稳定。
+\paragraph{8. 理想的交与和}
+交集含零，且其元素之差和任意整数倍仍同时属于各 $I_j$，故为理想。和集由 $a_1+\cdots+a_k$ 组成，相减或乘整数可逐项进行，仍属于和集，故也为理想。
+\paragraph{9. 多整数最大公因数}
+设 $\sum_j(a_j)=(d)$，$d\ge0$。若某个 $a_j\ne0$，左边非零，故 $d>0$。由于每个 $a_j$ 属于 $(d)$，有 $d\mid a_j$；任何公共非零因数都整除全部整数线性组合，故整除 $d$。又因 $d\in\sum_j(a_j)$，存在 $u_j\in\mathbb Z$ 使 $d=\sum_j u_ja_j$。
+\paragraph{10. 递归求最大公因数}
+令 $d=(a_1,\ldots,a_{k-1})$，则 $(d)+(a_k)=\sum_{j=1}^k(a_j)$。比较正生成元得到 $(d,a_k)=(a_1,\ldots,a_k)$。
+\paragraph{11. 指数公式}
+\[
+ (a,b)=\prod_{i=1}^k p_i^{\min(e_i,f_i)},\qquad
+ [a,b]=\prod_{i=1}^k p_i^{\max(e_i,f_i)}.
+\]
+整除等价于逐素数比较指数，故所列数分别为最大正公因数及最小正公倍数。
+
+\section{同余式}
+对正整数 $m$，定义 $a\equiv b\pmod m$ 当且仅当 $m\mid(a-b)$。这是等价关系；每个整数唯一同余于 $0,\ldots,m-1$ 中一个整数。
+\paragraph{命题2.1}
+同余式允许相加、相减及相乘，因为
+$ac-bd=(a-b)c+b(c-d)$。若 $ka\equiv kb\pmod m$ 且 $(k,m)=1$，则由整除消去律得 $a\equiv b\pmod m$。一般情形只能推出 $a\equiv b\pmod{m/(k,m)}$。
+将 $a+(m)=\{a+mt:t\in\mathbb Z\}$ 称为剩余类。令
+\[
+ (a+(m))+(b+(m))=a+b+(m),\quad
+ (a+(m))(b+(m))=ab+(m).
+\]
+同余式的相加及相乘性质保证两运算与代表元的选择无关。加法满足交换律、结合律并有零元和逆元，乘法满足交换律、结合律并有单位元，且乘法对加法满足分配律；这些由整数运算逐项继承。
+
+\subsection{Euler函数}
+$\varphi(m)$ 表示模 $m$ 与 $m$ 互素的剩余类数，约定 $\varphi(1)=1$。
+\paragraph{命题2.2（Euler定理）}
+若 $(k,m)=1$，则 $k^{\varphi(m)}\equiv1\pmod m$。证明：取互素剩余类代表 $r_1,\ldots,r_s$，$s=\varphi(m)$。乘以 $k$ 将它们排列为同一组剩余类，因为仍与 $m$ 互素且两两不同。相乘得到 $k^s\prod_jr_j\equiv\prod_jr_j$。右边与 $m$ 互素，可以消去，得结论。$m=1$ 时同余式平凡成立。
+\paragraph{推论（Fermat小定理）}
+若 $p$ 为素数，则 $\varphi(p)=p-1$，故 $p\nmid k$ 时 $k^{p-1}\equiv1\pmod p$。对所有整数 $k$ 都有 $k^p\equiv k\pmod p$，包括 $p\mid k$。
+\paragraph{命题2.3}
+若 $(m_1,m_2)=1$，则 $r_1m_2+r_2m_1$（$0\le r_i<m_i$）恰给出模 $m_1m_2$ 的全部剩余类。若两个代表同余，分别模 $m_1,m_2$ 消去互素因数，得到 $r_i=r_i'$；共有 $m_1m_2$ 个，故无遗漏。
+\paragraph{命题2.4}
+互素 $m_1,m_2$ 下，
+\[
+ \varphi(m_1m_2)=\varphi(m_1)\varphi(m_2).
+\]
+命题2.3中的代表与 $m_1m_2$ 互素恰当其两个参数 $r_i$ 分别与 $m_i$ 互素，因模 $m_i$ 可消去另一模数。按参数个数计数即得。
+\paragraph{命题2.5}
+若 $n=\prod_i p_i^{e_i}$，则
+\[
+ \varphi(n)=n\prod_{p\mid n}(1-p^{-1}).
+\]
+素数幂 $p^e$ 的 $p^e$ 个剩余类中恰有 $p^{e-1}$ 个被 $p$ 整除，故 $\varphi(p^e)=p^e-p^{e-1}$，再应用命题2.4。空乘积约定兼容 $n=1$。
+\subsection{中国剩余定理}
+\paragraph{定理2.1}
+正整数 $m_1,\ldots,m_k$ 两两互素时，对任意整数 $a_i$，同余组 $x\equiv a_i\pmod{m_i}$ 有解且模 $M=\prod_i m_i$ 唯一。令 $M_i=M/m_i$，选 $u_i$ 使 $u_iM_i\equiv1\pmod{m_i}$（Bézout等式保证存在），则
+\[
+ x=\sum_{i=1}^k a_i u_i M_i
+\]
+满足全部同余式。若另有解 $y$，每个 $m_i$ 整除 $x-y$，由互素性得 $M\mid(x-y)$。模数为1的条件可直接略去。
+
+\subsection*{习题二}
+\paragraph{1. 模逆元}
+$ax\equiv1\pmod m$ 等价于 $ax+my=1$ 有整数解，故与 $(a,m)=1$ 等价。
+\paragraph{2. 素数模下的方幂}
+对 $1\le j<p$，$p\mid\binom pj$，故 $(a+b)^p\equiv a^p+b^p\pmod p$，对项数归纳即得一般公式。
+\paragraph{3. Euler函数的乘积修正}
+设 $u=\prod_{p\mid(m,n)}p$。用命题2.5逐素数约分：仅共同素因子留下因子 $(1-p^{-1})^{-1}$，故 $\varphi(mn)/(\varphi(m)\varphi(n))=u/\varphi(u)$。
+\paragraph{4. 合数模下的零因子}
+取 $m=ab$ 且 $1<a,b<m$，则两剩余类非零，但其积为零。
+\paragraph{5. 同余式求解}
+$5a\equiv6\pmod{12}$，因 $5^{-1}\equiv5$，得 $a\equiv6\pmod{12}$。$b^2\equiv1\pmod{12}$ 等价于 $b$ 为奇数且不被3整除，故 $b\equiv1,5,7,11\pmod{12}$。
+\paragraph{6. Euler函数计算}
+$\varphi(12)=4$，$\varphi(26)=12$，$\varphi(81)=54$，$\varphi(100)=40$。
+\paragraph{7. 三个同余式}
+$x\equiv1\pmod4,\ x\equiv-3\pmod7,\ x\equiv2\pmod{15}$。令 $x=2+15t$，前两条件化为 $t\equiv1\pmod4$、$t\equiv2\pmod7$，得 $t\equiv9\pmod{28}$，故 $x\equiv137\pmod{420}$。直接代入三式均成立。
+\paragraph{8. 中国剩余定理的唯一性}
+$x,y$ 满足同一同余组，故所有模数均整除 $x-y$。逐次使用互素乘积的整除性，得到 $\prod m_i\mid(x-y)$。
+\paragraph{9. 多项式根数的乘法性}
+令 $F(m)$ 为整系数多项式 $f$ 模 $m$ 的根的剩余类数。对互素 $m_1,m_2$，中国剩余定理给出双射，将模乘积的根映到两模数的根组成的有序对。反向成立是因为 $m_1,m_2$ 均整除 $f(a)$ 时其乘积也整除。故 $F(m_1m_2)=F(m_1)F(m_2)$。
+\paragraph{10. 模素数的多项式分解}
+在 $\mathbb F_p[x]$ 中，$g(x)=f(x)-\prod_{j=1}^n(x-b_j)$ 次数小于 $n$，且有 $n$ 个不同根。域上非零多项式的根数不超过次数（可用因式定理归纳证明），故 $g=0$，即原差式的全部整数系数被 $p$ 整除。
+\paragraph{11. Wilson定理}
+模素数 $p$ 的所有非零剩余类均可逆。自逆元满足 $(x-1)(x+1)=0$，只能是 $\pm1$。其余按互逆对配对，乘积均为1，故 $(p-1)!\equiv-1\pmod p$。$p=2$ 时 $1\equiv-1$，同样成立。
+
+\section{模m的剩余类环}
+将全部模 $m$ 的剩余类配以前述运算，得到商环 $\mathbb Z/(m)$，共 $m$ 个元素。记 $\bar a=a+(m)$，则
+$\bar a+\bar b=\overline{a+b}$，$\bar a\bar b=\overline{ab}$。零元为 $\bar0$，单位元为 $\bar1$；当 $m=1$ 两者相同。
+\paragraph{命题3.1}
+若 $p$ 为素数，非零 $\bar a\in\mathbb Z/(p)$ 满足 $(a,p)=1$，由 $ua+vp=1$ 得 $\bar u\bar a=\bar1$。因此该商环是域，记 $\mathbb F_p$。合数模数时习题二第4题给出非零零因子，故不是域。
+$\mathbb F_p$ 恰有 $p$ 个元素，特征为 $p$，并且 $\bar a^p=\bar a$、$(\bar a+\bar b)^p=\bar a+\bar b$。线性方程组、矩阵、行列式等不依赖特征零的线性代数结论可转用于有限域；涉及实数序、内积正定性及特征零的结论不能照搬。
+注意多项式与多项式函数的区别：$\mathbb F_2[x]$ 中 $x^2+x+1$ 与 $x^4+x^3+x^2+x+1$ 不相等，但在 $\mathbb F_2$ 两点上均取值1，故诱导同一函数。
+\subsection*{习题三}
+\paragraph{1. 非零零因子对}
+对 $a=1,\ldots,11$，令 $d=(a,12)$，则 $12\mid ab$ 当且仅当 $12/d\mid b$。故全部有序非零解对可表示为
+\[
+ (\bar a,\overline{12j/d}),\quad 1\le a\le11,\quad 1\le j<d.
+\]
+具体地，$a=2,10$ 时 $b=6$；$a=3,9$ 时 $b=4,8$；$a=4,8$ 时 $b=3,6,9$；$a=6$ 时 $b=2,4,6,8,10$。其余 $a$ 无非零搭配，共17个有序对。
+\paragraph{2. 有限域求逆}
+$5\cdot3=15\equiv1\pmod7$，故 $\bar5^{-1}=\bar3$。
+\paragraph{3. 标量计算}
+在 $\mathbb F_5$ 中，$\overline{3\cdot2+4\cdot3-3}=\bar0$，$\overline{(2-3)4}=\bar1$。
+\paragraph{4. 向量计算}
+逐分量计算并取模5，结果为 $(\bar3,\bar0,\bar3)$。
+\paragraph{5. 矩阵计算}
+\[
+ \begin{pmatrix}\bar1&\bar3&\bar1\\-\bar2&\bar0&\bar2\end{pmatrix}
+ \begin{pmatrix}\bar1&\bar3\\\bar1&\bar4\\\bar0&\bar1\end{pmatrix}
+ =
+ \begin{pmatrix}\bar4&\bar1\\\bar3&\bar1\end{pmatrix}.
+\]
+整数代表的乘积为 $\begin{pmatrix}4&16\\-2&-4\end{pmatrix}$，再逐项取模5。
+\paragraph{6. 行列式}
+对整数代表矩阵 $\begin{pmatrix}-1&2&0\\2&1&1\\1&3&0\end{pmatrix}$，沿第三列展开得 $-((-1)3-2)=5$，模3结果为 $\bar2$。
+\section*{本章小结}
+整数环的整除性质由主理想的包含关系刻画；素因数分解对应素理想分解。剩余类环用模数所确定的等价关系将整数运算传递到有限集合上，素数模数给出有限域。带余除法、理想及商结构将在一元多项式环中继续发挥作用。
+% 第三轮断点：MD合并401--600第7156行，第九章。原PDF页码未核。
+
+
+% 第四轮：合并401--600文件7156--8041行，第九章第一节。
+\chapter{一元多项式环}
+\section{一元多项式环的基本理论}
+给定数域 $K$ 和不定元 $x$，多项式是有限形式和 $f=\sum_{i=0}^n a_ix^i$（$a_i\in K$），相等指各次系数相同。非零多项式的次数为最高非零项指数，首项系数为该项系数；首项系数为1的称为首一多项式。零多项式不指定通常的非负次数。多项式加法按次相加，乘法按卷积，即
+\[
+ (fg)_k=\sum_{i+j=k}a_i b_j .
+\]
+这里右端指标遍历非负整数，缺失系数取零。由于有限求和可重新分组，乘法满足交换律、结合律，并对加法满足分配律；单位元为常数1。于是 $K[x]$ 是含单位元的交换环。非零 $f,g$ 的最高次项乘积非零，故 $\deg(fg)=\deg f+\deg g$，特别地没有零因子。原书关于整除及化零多项式的理论均在这一形式多项式意义下使用。
+
+\subsection{整除理论}
+非零 $f\in K[x]$ 整除 $g$，记 $f\mid g$，意为 $g=qf$。MD 否定情形也误写为同一符号，正确记为 $f\nmid g$。整除具有传递性及线性组合性质；若两个非零多项式相互整除，则相差非零常数倍。
+\paragraph{命题1.1（带余除法）}
+对 $g\in K[x]$、$0\ne f\in K[x]$，唯一存在 $q,r\in K[x]$ 使
+\[
+ g=qf+r,\qquad r=0\ \text{或}\ \deg r<\deg f.
+\]
+若 $g=0$ 或次数低于 $f$，取 $q=0,r=g$。否则设两者首项分别为 $bx^m,ax^n$，减去 $(b/a)x^{m-n}f$ 后次数严格下降；重复，直至余式为零或次数低于 $n$。若有另一个表示，则 $(q-q')f=r'-r$；当左边非零时次数不小于 $n$，而右边非零时次数低于 $n$，矛盾，故商和余式唯一。
+\paragraph{最大公因式}
+不全为零的 $f,g$ 的最大公因式取首一形式。带余除法保持公因式集合：$g=qf+r$ 时 $(g,f)=(f,r)$。因此欧几里得算法的非零余式次数递降，最后一个非零余式首一化即得最大公因式。最小公倍式同样取首一形式；对非零 $f,g$，若 $d=(f,g)$，则 $fg/d$ 的首一化给出最小公倍式。后一结论可在下文因式分解唯一性建立后逐素因式验证。
+\subsection{多项式环内的理想}
+非空集合 $I\subseteq K[x]$，若对减法封闭且 $h\in I,u\in K[x]$ 时 $uh\in I$，称为理想。理想包含零且对多项式系数的有限线性组合封闭。由 $f$ 的全部倍式组成的理想记为 $(f)$。
+\paragraph{命题1.2}
+每个非零理想 $I$ 有唯一的首一生成元 $f$。取 $I$ 中次数最小的非零多项式，并除以首项系数使其首一化。对任意 $g\in I$ 作带余除法 $g=qf+r$，有 $r\in I$。最小性迫使 $r=0$，故 $I\subseteq(f)$；另一包含由理想性质得到。两个首一生成元若产生同一理想，必相互整除且首项系数相同，因此相等。零理想由0生成。
+\paragraph{命题1.3}
+设 $f,g$ 不全为零，$(f)+(g)=(d)$ 且 $d$ 首一，则 $d=(f,g)$。因为 $d$ 整除 $f,g$，而任意公因式均整除左边所有元素，故整除 $d$。
+\paragraph{推论}
+存在 $u,v\in K[x]$ 使 $uf+vg=d$。特别地，互素、$(f)+(g)=K[x]$、存在 $uf+vg=1$ 三条件等价。若 $(f,g)=1$ 且 $f\mid gh$，将 Bézout 等式乘以 $h$ 即得 $f\mid h$。多于两个多项式的最大公因式可通过理想之和或逐次求最大公因式得到。
+\subsection{在线性代数中的应用}
+设 $A$ 为有限维 $K$ 线性空间 $V$ 上的线性变换。由于 $Af(A)=f(A)A$，$\ker f(A)$ 是 $A$ 的不变子空间。
+\begin{enumerate}
+\item 若 $g\mid f$，则 $f(A)=q(A)g(A)$，故 $\ker g(A)\subseteq\ker f(A)$。
+\item 若 $d=(f,g)$，则
+\[
+ \ker d(A)=\ker f(A)\cap\ker g(A).
+\]
+由 $d\mid f,g$ 得一向包含；由 $d(A)=u(A)f(A)+v(A)g(A)$ 得另一向包含。
+\item 若 $f=gh$ 且 $(g,h)=1$，则
+\[
+ \ker f(A)=\ker g(A)\oplus\ker h(A).
+\]
+前两核均含于 $\ker f(A)$，交为零。取 $ug+vh=1$，对 $\alpha\in\ker f(A)$ 写
+$\alpha=v(A)h(A)\alpha+u(A)g(A)\alpha$，两项依次属于 $\ker g(A)$、$\ker h(A)$。MD 最后一句将 $g$ 误作 $\sigma$，由分解式可确定应为 $g$。
+\item 当 $f=gh$ 是 $A$ 的化零多项式时，上式给出 $V=\ker g(A)\oplus\ker h(A)$。
+\item 若化零多项式 $f=\prod_i f_i$ 的各因子两两互素，则逐次应用第3项，得到 $V=\bigoplus_i\ker f_i(A)$。
+\end{enumerate}
+特征多项式及最小多项式均是化零多项式，因此这种分解直接用于 Jordan 理论。
+\subsection{因式分解唯一定理}
+次数至少为1的 $p\in K[x]$，若除非零常数及自身的非零常数倍外没有因式，则称为不可约多项式。一次多项式必不可约；次数大于1的多项式是否不可约取决于数域。
+\paragraph{命题1.4}
+不可约 $p$ 若整除 $\prod_{j=1}^k f_j$，则整除至少一个因子。因为若 $p\nmid f_1$，不可约性给出 $(p,f_1)=1$，由整除消去律得 $p\mid\prod_{j=2}^k f_j$。归纳即得。
+\paragraph{定理1.1}
+任意非零多项式有标准分解
+\[
+ f(x)=a\prod_{i=1}^r p_i(x)^{e_i},
+\]
+其中 $a\in K\setminus\{0\}$、$p_i$ 为互不相同的首一不可约多项式、$e_i$ 为正整数；除因子顺序外唯一。存在性对次数归纳：若非常数且可约，则分成两个次数严格较低的非常数多项式，继续分解。首一化后首项系数收集为 $a$。唯一性由命题1.4匹配两边首一不可约因子，再逐次约去；因 $K[x]$ 无零因子，约去合法。常数对应空乘积。
+每个首一因式形如 $\prod_i p_i^{d_i}$，$0\le d_i\le e_i$。将两个非零多项式的不可约因子统一列出、缺项指数取零，则最大公因式及最小公倍式分别取各指数的最小值和最大值。
+\subsection{重因式}
+若 $p^k\mid f$ 而 $p^{k+1}\nmid f$，称 $p$ 为 $f$ 的 $k$ 重因式。定义形式导数
+\[
+ \left(\sum_{j=0}^n a_jx^j\right)'=\sum_{j=1}^n ja_jx^{j-1}.
+\]
+逐项展开可验证线性及乘积法则。这里 $K$ 是数域，特征为0，因此非常数多项式的导数不为零且次数降低1。
+\paragraph{命题1.5}
+若不可约 $p$ 是 $f$ 的 $k$ 重因式（$k\ge1$），则它恰是 $f'$ 的 $k-1$ 重因式。
+写 $f=p^kq$，其中 $p\nmid q$，则
+\[
+ f'=p^{k-1}(kp'q+pq').
+\]
+由于 $p$ 不整除 $p'$（次数较低且 $p'\ne0$），且 $p\nmid q$、$k\ne0$，由命题1.4，$p\nmid kp'q$。所以括号内不被 $p$ 整除。这里不可省略特征零条件。
+\paragraph{推论1、2}
+迭代上述命题，$p$ 恰为 $f$ 的 $k$ 重因式当且仅当
+$p\mid f^{(j)}$（$0\le j<k$）且 $p\nmid f^{(k)}$。
+若 $f\ne0$ 的标准分解为 $a\prod_i p_i^{e_i}$，则
+\[
+ (f,f')=\prod_i p_i^{e_i-1}.
+\]
+因此 $f$ 没有重不可约因式当且仅当 $(f,f')=1$（常数情形也成立）。
+\paragraph{命题1.6}
+$a\in K$ 是 $f$ 的 $k$ 重零点当且仅当
+$f^{(j)}(a)=0$（$0\le j<k$）、$f^{(k)}(a)\ne0$。把命题1.5及推论用于不可约一次因式 $x-a$ 即得。
+\paragraph{命题1.7}
+设 $A$ 的特征多项式在 $K[x]$ 分解为 $\prod_i p_i^{e_i}$（取首一形式）。由 Cayley--Hamilton 定理及前述核分解，
+\[
+ V=\bigoplus_i V_i,\qquad V_i=\ker p_i(A)^{e_i}.
+\]
+各 $V_i$ 均为 $A$ 的不变子空间。
+推论：若特征多项式在 $K$ 上完全分裂，则 $p_i(x)=x-\lambda_i$。在 $V_i$ 上 $A-\lambda_i I$ 幂零，取其幂零 Jordan 基，合并各基即得 $A$ 的 Jordan 标准形。
+\subsection{中国剩余定理}
+定义 $f\equiv g\pmod q$ 为 $q\mid(f-g)$（$q\ne0$），可进行相加及相乘。若 $q_1,\ldots,q_r$ 两两互素且次数至少为1，记 $Q=\prod_iq_i$、$Q_i=Q/q_i$。因为 $(Q_i,q_i)=1$，存在 $u_i,v_i$ 使 $u_iQ_i+v_iq_i=1$，故 $h_i=u_iQ_i$ 满足
+\[
+ h_i\equiv1\pmod{q_i},\qquad h_i\equiv0\pmod{q_j}\quad(j\ne i).
+\]
+\paragraph{定理1.2}
+给定任意 $f_i\in K[x]$，取 $f=\sum_i f_i h_i$，则 $f\equiv f_i\pmod{q_i}$。若 $g$ 也满足，$f-g$ 被每个 $q_i$ 整除；因两两互素而被 $Q$ 整除。因而解模 $Q$ 唯一，且通过带余除法取唯一次数低于 $\deg Q$ 的代表元（或零多项式）。
+\paragraph{拉格朗日插值}
+取 $q_i=x-a_i$，$a_i$ 两两不同。指定 $f(a_i)=b_i$ 时，选
+\[
+ h_i(x)=\prod_{j\ne i}\frac{x-a_j}{a_i-a_j},\qquad
+ f(x)=\sum_i b_i h_i(x).
+\]
+各 $h_i(a_j)=\delta_{ij}$，且次数至多为 $r-1$，由中国剩余定理知该次数范围内解唯一。
+\paragraph{定理1.3（Jordan--Chevalley分解）}
+若 $A$ 的特征多项式在 $K$ 上完全分裂，则唯一存在半单变换 $S$ 与幂零变换 $N$ 使 $A=S+N$ 且 $SN=NS$。此外 $S=g(A),N=h(A)$，其中 $g,h\in K[x]$ 满足 $g(0)=h(0)=0$。
+证明：设 $V_i=\ker(A-\lambda_i I)^{e_i}$，由命题1.7有 $V=\bigoplus_i V_i$。令 $q_i=(x-\lambda_i)^{e_i}$，按中国剩余定理取
+$g\equiv\lambda_i\pmod{q_i}$。若全部 $\lambda_i\ne0$，另加互素模数 $x$ 与条件 $g\equiv0\pmod x$；否则对应 $\lambda_i=0$ 的条件已保证 $g(0)=0$。令 $h=x-g$、$S=g(A),N=h(A)$，显然 $SN=NS$，且在 $V_i$ 上
+\[
+ S|_{V_i}=\lambda_i I,\qquad N|_{V_i}=(A-\lambda_i I)|_{V_i}.
+\]
+故 $S$ 可对角化而半单，$N$ 幂零。
+为证唯一性，若另有 $A=S_1+N_1$ 且 $S_1N_1=N_1S_1$，则两者与 $A$ 交换，因此也与 $S,N$ 交换，并保持每个 $V_i$。因 $N,N_1$ 是可交换的幂零变换，其差 $L=N-N_1$ 亦幂零：若 $N^a=N_1^b=0$，二项展开 $(N-N_1)^{a+b-1}=0$。在 $V_i$ 上 $S_1=\lambda_i I+L$，故 $S_1$ 的特征多项式在 $K$ 上完全分裂，且其限制仅可能有特征值 $\lambda_i$。由于 $S_1$ 半单且特征多项式完全分裂，它可对角化；不变子空间上的限制仍可对角化（其最小多项式整除原变换的无重一次因子乘积）。所以在每个 $V_i$ 上 $S_1=\lambda_i I=S$。直和给出 $S_1=S$、$N_1=N$，证毕。
+% 第四轮断点：合并401--600文件8042行，习题一。原PDF页码未核。
+
+
+% 第五轮：合并401--600文件8042--8497行；第九章习题一与第二节。
+\subsection*{习题一}
+\paragraph{1. 带余除法}
+按原题两组 $f,g$ 计算商与余式：
+\[
+ (q,r)=\left(\frac{x}{3}-\frac79,-\frac{26x+2}{9}\right),
+ \quad (x^2+x-1,7-5x).
+\]
+两组均展开 $qg+r$ 复得原被除式，且余式次数小于除式。
+\paragraph{2. 整除的参数条件}
+(1) 余式为 $(m^2+p+1)x+q-m$，故 $p=-m^2-1,q=m$。
+(2) 余式为 $(-m^3-mp+2m)x-m^2-p+q+1$，故条件为
+$m(m^2+p-2)=0,\ q=m^2+p-1$。即 $m=0,q=p-1$，或 $p=2-m^2,q=1$（两类可重合）。
+\paragraph{3. 一次除式}
+\begin{align*}
+ (q,r)&=(2x^4-6x^3+13x^2-39x+109,-327),\\
+ (q,r)&=(x^2-2ix-5-2i,-9+8i).
+\end{align*}
+分别用 $x=-3$ 与 $x=1-2i$ 代入被除式核对余数。
+\paragraph{4. 平移后的幂展开}
+令 $y=x-x_0$。三小题依次为
+\begin{align*}
+ &y^5+5y^4+10y^3+10y^2+5y+1,\\
+ &y^4-8y^3+22y^2-24y+11,\\
+ &y^4-2iy^3-(1+i)y^2-5y+7+5i.
+\end{align*}
+直接代入 $x=y+x_0$ 展开，或由有限 Taylor 公式求系数。
+\paragraph{5. 最大公因式}
+三组首一最大公因式依次为
+$x+1,\ 1,\ x^2-2\sqrt2x-1$。对第三组在 $\mathbb Q(\sqrt2)$ 上作带余除法；所得恒等式仍在实数域成立，故扩域不改变这组最大公因式。
+\paragraph{6. Bézout 等式}
+按题面三组 $f,g$，可取
+\[
+ (u,v,d)=(-x-1,x+2,x^2-2),
+\]
+\[
+ u=\frac{94x^2-65x-124}{1544},\quad
+ v=\frac{-188x^3+130x^2+530x-665}{1544},\quad d=1,
+\]
+\[
+ (u,v,d)=(-x-1,x^3+x^2-3x-2,1).
+\]
+各组 $uf+vg=d$ 已精确展开验证；第一组再验证 $d\mid f,g$，故均为首一最大公因式。
+\paragraph{7. 参数与二次最大公因式}
+设 $f=x^3+(1+t)x^2+2x+2u,\ g=x^3+tx+u$。若 $t=-1$，则 $f-g=3x+u$ 为一次，不能有二次公因式。否则二次公因式须与
+$h=f-g=(1+t)x^2+(2-t)x+u$ 相差常数倍。将 $g$ 除以 $h$，余式乘以 $(t+1)^2$ 后为
+\[
+ [t^3+3t^2-3t+4-(t+1)u]x+(t^2+t+3)u.
+\]
+实数下 $t^2+t+3>0$，故 $u=0$，而
+$t^3+3t^2-3t+4=(t+4)(t^2-t+1)$，故 $t=-4$。代回得 $g=x(x-2)(x+2)$、$h=-3x(x-2)$，公因式恰为二次。
+\paragraph{8--14. 最大公因式恒等式}
+8. $d$ 是公因式且为 $f,g$ 的线性组合，任一公因式都整除 $d$；$d$ 首一化即为最大公因式。
+9. $(fh,gh)$ 所生成的主理想等于 $h((f)+(g))$，$h$ 首一时正好为 $(f,g)h$。须有 $f,g$ 不全为零且 $h$ 非零。
+10. 将 Bézout 等式除以 $d=(f,g)$，得 $u(f/d)+v(g/d)=1$，故两商互素。
+11. 同一等式表明 $u,v$ 的任一公因式整除1，所以 $(u,v)=1$。
+12. 若 $(f,g)=(f,h)=1$，分别取 Bézout 等式并相乘，得到 $f$ 的倍式与 $gh$ 的倍式之和为1。
+13. 若每对 $f_i,g_j$ 互素，则不存在不可约因式同时整除两组乘积，故两乘积互素。
+14. 若不可约 $p$ 同时整除 $fg$ 与 $f+g$，则它整除 $f$ 或 $g$，进而整除另一项，与互素矛盾。
+\paragraph{15. 重因式}
+精确因式分解得
+\[
+ x^5-5x^4+7x^3-2x^2+4x-8=(x-2)^3(x^2+x+1).
+\]
+最大公因式 $(f,f')=(x-2)^2$，因此 $x-2$ 是三重因式；二次因式无重。
+\paragraph{16. 三次多项式重根}
+判别式为 $-(t-3)^2(4t+15)$，故 $t=3$ 或 $-15/4$。前者为 $(x-1)^3$；后者有重根 $-1/2$，分解为 $(x+1/2)^2(x-4)$。
+\paragraph{17. 降次三次式}
+若 $x^3+px+q$ 有重根 $a$，则 $p=-3a^2,\ q=2a^3$，故 $4p^3+27q^2=0$。反之，若 $p=q=0$ 则零为三重根；否则 $p\ne0$，取 $a=-3q/(2p)$，由该条件可核得上述两式成立，故有重根。
+\paragraph{18. 指定二重根}
+条件 $A+B+1=0,4A+2B=0$ 给出 $A=1,B=-2$，即 $(x^2-1)^2$。
+\paragraph{19. 指数截断多项式}
+设 $f_n=\sum_{j=0}^n x^j/j!$，则 $f_n'=f_{n-1}$，$f_n-f_n'=x^n/n!$。共同根只能为零，但 $f_n(0)=1$，故无重根。
+\paragraph{20. 三阶导数与重数}
+以 $y=x-a$ 写 $f(x)=\sum c_jy^j$。题中
+\[
+ g(x)=\frac y2[f'(x)+f'(a)]-f(x)+f(a)
+      =\sum_{j\ge3}\frac{j-2}{2}c_jy^j .
+\]
+若 $f'''$ 在 $a$ 的重数为 $k$，则 $c_3=\cdots=c_{k+2}=0$、$c_{k+3}\ne0$，所以 $g$ 在 $a$ 的重数恰为 $k+3$。
+\paragraph{21. 复合式的因式}
+$(x-1)\mid f(x^n)$ 意味着 $f(1)=0$，所以 $f(t)=(t-1)q(t)$，代入 $t=x^n$ 即得结论。
+\paragraph{22. 三次根单位}
+模 $x^2+x+1$ 有 $x^3\equiv1$，故原组合余式为 $f_1(1)+xf_2(1)$。该余式次数低于2，若被二次式整除必为零，因此 $f_1(1)=f_2(1)=0$。
+\paragraph{23. 可逆常系数线性组合}
+由 $ad-bc\ne0$，$f,g$ 与 $f_1,g_1$ 可互相表示为常系数线性组合，故两者生成同一理想，最大公因式相同。
+\paragraph{24. 有次数限制的 Bézout 系数}
+设 $F=f/d,G=g/d$，取 $u_0F+v_0G=1$。将 $u_0=qG+u$（$\deg u<\deg G$ 或 $u=0$），置 $v=v_0+qF$，仍有 $uF+vG=1$。若 $v\ne0$，则 $\deg(vG)=\deg(1-uF)<\deg F+\deg G$，故 $\deg v<\deg F$。这里 $F,G$ 均非常数。
+\paragraph{25. 复合保持互素}
+将 Bézout 等式 $uf+vg=1$ 中的 $x$ 替换为 $x^m$ 即得新的 Bézout 等式。
+\paragraph{26. 素性与不可约性}
+若 $p=fg$ 且两因子次数均在0与 $\deg p$ 之间，则 $p\mid fg$ 而不能整除任一因子，与假设矛盾。
+\paragraph{27. 不可约幂的判据}
+若 $f=p^e$，则 $(f,g)\ne1$ 意味着 $p\mid g$，故 $f\mid g^e$。反之若 $f$ 含不同的不可约因子 $p,q$，取 $g=p$，则公因式非1但任意 $g^m$ 均不含 $q$，矛盾。
+\paragraph{28. 不可约幂的另一判据}
+若 $f=p^e\mid gh$ 而 $f\nmid g$，则 $p\mid h$，所以 $f\mid h^e$。反之，若 $f$ 含不同不可约因子，取 $g$ 为其中一个因子的全部方幂，$h=f/g$，则 $f\mid gh$，但 $f\nmid g$ 且 $f\nmid h^m$ 对任何 $m$ 成立，矛盾。
+\paragraph{29. 多项式中国剩余定理}
+三个二次模数的判别式为 $-3,-3,-8$，均不可约且互异，故两两互素。取
+\[
+ F(x)=\tfrac16(-2x^5+13x^4-5x^3+7x^2-2x+4).
+\]
+对三个模数作精确多项式除法，所得余式依次为 $x-1,-x,7$。全部解为
+$F(x)+q_1(x)q_2(x)q_3(x)H(x)$，$H\in\mathbb R[x]$。
+\paragraph{30. 稀疏多项式重根}
+对 $n>m>0$，若非零 $\alpha$ 是三重或更高重根，则
+\[
+ f'(\alpha)=\alpha^{n-m-1}[n\alpha^m+a(n-m)]=0.
+\]
+因括号中多项式的导数为 $nm\alpha^{m-1}\ne0$，且外部因子非零，故 $f'$ 在 $\alpha$ 恰为一重根，矛盾。因而非零根重数至多2。若 $m=n$，$f=x^n+a+b$ 的非零根甚至都是单根；题面需明确正整数指数范围。
+\paragraph{31. 复合整除与单位根}
+设 $f\ne0,n\ge2$。若 $f(\alpha)=0$，由 $f\mid f(x^n)$ 知 $f(\alpha^n)=0$，递推得全部 $\alpha^{n^j}$ 均为根。根集有限，故存在 $j>i\ge0$ 使二者相等；若 $\alpha\ne0$，则 $\alpha^{n^j-n^i}=1$。$n=1$ 时原条件对所有 $f$ 成立，结论不成立，故必须补充 $n\ge2$。
+\paragraph{32. 导数整除}
+设 $\deg f=n\ge1$。由 $f'\mid f$，有 $f=(x/n+c)f'$，因为两者次数相差1且首项系数比为 $1/n$。令 $a=-nc$、$y=x-a$，则 $nf=yf'$。按 $y$ 的各次幂比较系数，$(n-j)c_j=0$，故 $f=c_n(x-a)^n$。
+
+\section{复、实、有理数域上的多项式因式分解}
+\subsection{复数域与实数域}
+\paragraph{定理2.1（代数基本定理）}
+任意次数至少为1的复系数多项式至少有一个复根。原书引用此经典定理；此处也直接使用，不重复复分析证明。
+推论：$\mathbb C[x]$ 的首一不可约多项式恰为一次式。非零复系数多项式唯一分解为
+$f(x)=a\prod_j(x-\lambda_j)^{e_j}$，其中 $\lambda_j$ 互异且 $a\ne0$。
+\paragraph{命题2.1、2.2}
+实系数多项式满足 $f(\bar z)=\overline{f(z)}$，所以非实根与其共轭根具有相同重数（对各阶导数亦成立）。将共轭因子配对，
+\[
+ (x-z)(x-\bar z)=x^2-2\operatorname{Re}(z)x+|z|^2 .
+\]
+该实二次式判别式严格为负，故不可约；反之，实首一不可约式由复分解可知只能是一次式或判别式小于零的二次式。于是任意非零实多项式可唯一分解为实一次因子和上述实二次因子的方幂乘以非零实常数。
+
+\subsection{有理数域上的多项式}
+整系数多项式各系数的最大正公因数称为内容；内容为1者称为本原多项式。
+\paragraph{命题2.3}
+非零有理系数多项式可写为 $kf_0$，$k\in\mathbb Q^\times$，$f_0$ 为整系数本原多项式。先通分为整系数，再除以内容，得存在性。若两个本原多项式相差有理数 $a/b$（互素整数），比较各系数可知 $b$ 整除全部另一方系数，故 $|b|=1$；反向同理 $|a|=1$。取正首项系数的本原多项式，则表示唯一。
+\paragraph{定理2.2（Gauss引理）}
+两个本原多项式的乘积仍为本原多项式。否则有素数 $p$ 整除乘积全部系数。模 $p$ 后两因子均非零，而 $\mathbb F_p[x]$ 无零因子，矛盾。
+\paragraph{命题2.4}
+次数为正的有理系数多项式 $f=kf_0$ 在 $\mathbb Q[x]$ 可约，当且仅当本原整系数多项式 $f_0$ 可分为两个非常数整系数因子。若 $f=gh$，分别写 $g=ug_0,h=vh_0$，Gauss引理使 $g_0h_0$ 本原，利用命题2.3可吸收一个符号，得到整系数分解。反向立即成立。
+\paragraph{Eisenstein判别法}
+设本原 $f=a_nx^n+\cdots+a_0$，素数 $p$ 满足 $p\nmid a_n$、$p\mid a_j$（$0\le j<n$）、$p^2\nmid a_0$。若有非常数整系数分解 $f=gh$，模 $p$ 后 $g,h$ 的次数不降低，且乘积为非零单项式 $a_nx^n$。域上因子只能是单项式，因两者次数均正，故两者常数项均被 $p$ 整除，导致 $p^2\mid a_0$，矛盾。由命题2.4知在 $\mathbb Q[x]$ 不可约。
+\paragraph{例2.1}
+$x^n-2$ 取 $p=2$ 满足判别法（$n=1$ 亦成立），故有理数域存在每个正次数的不可约多项式。
+\paragraph{例2.2}
+对素数 $p$，令 $f(x)=1+x+\cdots+x^{p-1}$。平移 $x=y+1$ 得
+\[
+ f(y+1)=\frac{(y+1)^p-1}{y}
+       =\sum_{j=1}^p\binom pj y^{j-1}.
+\]
+当 $1\le j<p$ 时，$p\mid\binom pj$；但 $\binom pp=1$ 不被 $p$ 整除，常数项 $\binom p1=p$ 不被 $p^2$ 整除，故适用判别法。MD 此处两个否定整除符号误识别为整除，已按二项式系数修正。平移可逆，所以原式不可约。
+\subsection{整数系数多项式的标准分解}
+\paragraph{命题2.5}
+将整系数多项式的内容按算术基本定理分解，将其本原部分在 $\mathbb Q[x]$ 分解为不可约因子的乘积，并逐因子取本原、正首项系数的整数形式。由 Gauss 引理和命题2.3，剩余标量恰为原内容（另有整体符号）。因有理多项式因式分解唯一，且每一本原正首项形式唯一，故整系数标准分解也唯一。
+\paragraph{例2.3}
+设 $a_1,\ldots,a_n$ 为互异整数，$f=\prod_i(x-a_i)^2+1$。若 $f=gh$ 为非常数整系数分解，因 $f>0$ 对所有实数成立，$g,h$ 各自无实根且符号恒定；在各 $a_i$ 上 $g(a_i)h(a_i)=1$，故 $g(a_i)=h(a_i)=\varepsilon$，其中 $\varepsilon$ 为固定的 $1$ 或 $-1$。于是 $g-\varepsilon,h-\varepsilon$ 均被 $P(x)=\prod_i(x-a_i)$ 整除。又
+$gh-1=P^2$，将 $g=\varepsilon+Pu,h=\varepsilon+Pv$ 代入得 $\varepsilon(u+v)+Puv=P$。因两因子均非常数，$\deg g,\deg h\ge n$，且和为 $2n$，故 $u,v$ 都为非零常数。比较次数得 $uv=1,u+v=0$，这在实数中不可能。由 Gauss 引理知 $f$ 在 $\mathbb Q[x]$ 不可约。
+\paragraph{例2.4}
+令 $\alpha=2^{1/n}$。由例2.1，$x^n-2$ 在 $\mathbb Q[x]$ 不可约，因此不存在次数小于 $n$ 的非零有理多项式以 $\alpha$ 为根（否则两多项式互素的 Bézout 等式在 $\alpha$ 处产生矛盾）。所以 $1,\alpha,\ldots,\alpha^{n-1}$ 在 $\mathbb Q$ 上线性无关。$n$ 任意，故 $\mathbb R$ 在 $\mathbb Q$ 上无限维。
+% 第五轮断点：合并401--600文件8498行，第九章习题二。原PDF逐页定位仍待核。
+
+
+% 第六轮：合并401--600文件8498--8679行及601--800文件1--146行。
+\subsection*{习题二}
+\paragraph{1. 有理数域不可约性}
+五式均不可约：(1) $x^2+1$ 无有理根；(2) $x^4-8x^3+12x^2+2$ 适用素数2的 Eisenstein 判别法；(3) $x^6+x^3+1$ 作 $x=y+1$ 后模3为 $y^6$，常数项3，适用素数3；(4) $x^p+px+1$ 作 $x=y-1$，模 $p$ 为 $y^p$，常数项 $-p$，适用素数 $p$；(5) $x^4+4kx+1$ 作 $x=y+1$，非首项系数均为偶数，常数 $2+4k$ 不被4整除，适用素数2。
+\paragraph{2. 非负多项式的平方和}
+零多项式取 $g=h=0$。非零 $f$ 的实根重数均为偶数，否则过根变号；首项系数为正。复分解中每对非实共轭根产生正二次式 $(x-u)^2+v^2$。实一次因子的偶次幂为平方，正首项系数也是平方；使用
+$(a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ad+bc)^2$
+逐因子相乘，即得 $f=g^2+h^2$。
+\paragraph{3. 代数数张成的空间}
+$\mathbb Q[\alpha]=L_{\mathbb Q}(1,\alpha,\ldots,\alpha^{n-1})$，因此是子空间。若该生成组相关，则存在次数低于 $n$ 的非零有理多项式 $g$ 使 $g(\alpha)=0$，而 $f$ 不可约，故 $(f,g)=1$，Bézout 等式代入 $\alpha$ 得 $0=1$，矛盾。故这组生成元是基，维数 $n$。
+\paragraph{4. 非零元素的逆}
+设 $\beta=g(\alpha)\ne0$，$\deg g<n$。取 $u g+vf=1$，则 $u(\alpha)\beta=1$。将 $u$ 除以 $f$ 得余式 $r$，$\deg r<n$，取 $\gamma=r(\alpha)$ 即为所求。
+\paragraph{5. 整系数伪除法}
+若 $\deg g<\deg f$ 或 $g=0$，取 $l=0,q=0,r=g$。否则以 $b$ 表 $g$ 的首项系数，$m=\deg g$，构造 $g_1=a_0g-bx^{m-n}f$，其次数严格下降。对 $g_1$ 归纳应用命题并代回，即得 $a_0^lg=qf+r$，所有系数仍为整数。
+\paragraph{6. 不可约因子的次数下界}
+MD 首项条件写成 $p\mid a_0$，按原样命题为假：取 $p=2,k=0$、$f=2(x-1)(x-3)$，各系数被2整除，常数6不被4整除，但没有二次不可约因子。
+若修正为 $p\nmid a_0$，则结论成立。将 $f$ 在 $\mathbb Z[x]$ 中作不可约分解；恰有一个因子的常数项被 $p$ 整除（因 $p^2\nmid a_n$），记为 $\varphi$。所有因子首项系数均不被 $p$ 整除，模 $p$ 后次数保持；其余因子模 $p$ 后常数非零。另一方面 $\bar f$ 被 $x^{n-k}$ 整除，故 $\bar\varphi$ 也被 $x^{n-k}$ 整除，所以 $\deg\varphi\ge n-k$。修正条件的原印刷符号待核。
+\paragraph{7. 实数域标准分解}
+\begin{align*}
+ x^{2n}-1&=(x-1)(x+1)\prod_{j=1}^{n-1}(x^2-2x\cos(\pi j/n)+1),\\
+ x^{2n+1}-1&=(x-1)\prod_{j=1}^{n}(x^2-2x\cos(2\pi j/(2n+1))+1),\\
+ x^{2n+1}+1&=(x+1)\prod_{j=1}^{n}(x^2-2x\cos((2j-1)\pi/(2n+1))+1),\\
+ x^{2n}+1&=\prod_{j=1}^{n}(x^2-2x\cos((2j-1)\pi/(2n))+1).
+\end{align*}
+各二次因子来自非实共轭单位根，判别式严格为负，因而不可约。
+\paragraph{8. 三角乘积}
+设 $m=2n+1$、$\zeta=e^{2\pi i/m}$。由
+$\prod_{j=1}^{m-1}(1+\zeta^j)=1$，取共轭配对及绝对值得
+$\prod_{j=1}^n4\cos^2(\pi j/m)=1$；各余弦为正，故所求为 $2^{-n}$。
+同理取 $m=2n$，由 $\prod_{j=1}^{m-1}(1-\zeta^j)=m$，将 $j=n$ 的因子2单列，其余配对，得
+$2\prod_{j=1}^{n-1}4\sin^2(\pi j/(2n))=2n$，
+故正的平方根为 $\sqrt n/2^{n-1}$。
+\paragraph{9. 整系数标准分解}
+\begin{align*}
+ x^6-1&=(x-1)(x+1)(x^2+x+1)(x^2-x+1),\\
+ x^8-1&=(x-1)(x+1)(x^2+1)(x^4+1),\\
+ x^{12}-1&=(x^6-1)(x^2+1)(x^4-x^2+1),\\
+ x^{32}-1&=(x-1)(x+1)(x^2+1)(x^4+1)(x^8+1)(x^{16}+1).
+\end{align*}
+第三式中的 $x^6-1$ 按第一式继续展开。二次因子无有理根；$x^{2^j}+1$ 经平移 $x=y+1$ 适用素数2的 Eisenstein 判别法。对 $x^4-x^2+1$，无整数一次根；若分为两个首一整系数二次式，常数同为1或同为 $-1$，三次项为零使一次系数相反，二次项条件分别要求该整数系数平方为3或 $-1$，均不可能。
+\paragraph{10. 常数项为素数的不可约判据}
+题设 $a_0>\sum_{j\ge1}|a_j|$ 保证 $|z|\le1$ 时 $|f(z)|>0$。若有两个非常数整系数因子，因常数项乘积为素数，其中一个因子的常数项必为 $\pm1$。但该因子的所有复根模均大于1，且首项系数为非零整数，所以其常数项绝对值等于首项系数绝对值乘所有根模的乘积，严格大于1，矛盾。常数多项式情形为素数本身。
+
+\section{实系数多项式根的分布}
+\paragraph{命题3.1}
+对 $f(z)=a_0z^n+\cdots+a_n$（$a_0\ne0,n\ge1$），令 $A=\max_{j\ge1}|a_j|$。每个复根 $\alpha$ 满足 $|\alpha|<1+A/|a_0|$。若 $A=0$ 显然；否则假设相反，则 $t=|\alpha|>1$ 且
+\[
+ |a_0|t^n\le A(t^{n-1}+\cdots+1)
+ =A(t^n-1)/(t-1)<At^n/(t-1).
+\]
+约去 $t^n$ 即矛盾。
+\subsection*{斯图姆序列}
+实数序列删去零项后，相邻异号的次数称为变号数。例如 $0,-\sqrt2,1,\sqrt3,0,-2,-3,1$ 的变号数为3。对实多项式序列 $f_0,\ldots,f_s$，记在 $x=a$ 的取值序列变号数为 $W(a)$。
+原书定义 $f_0=f$ 的斯图姆序列须满足：相邻两式无公共实根；$f_s$ 无实根；中间式 $f_j$ 在实根 $\alpha$ 处两邻项异号；在 $f$ 的每个实根附近，$f_0f_1$ 由负变正（原书用局部增函数表述）。
+\paragraph{定理3.1（Sturm定理）}
+设 $f$ 无重实根，$a<b$ 均非 $f$ 的根，则 $(a,b)$ 中实根个数为 $W(a)-W(b)$。证明：除各多项式零点外，所有符号局部不变。中间式为零时，其相邻两项异号，三项所贡献的变号数恒为1，故经过该零点变号数不变；多个中间式同时为零时，由相邻式无公共实根，各相关相邻边互不重复计数。经过 $f_0$ 的实根时，首两项由异号转为同号，变号数恰减1，其余贡献不变。因此累加全部实根处的跳跃即得结论。在非 $f$ 根的端点若中间式为零，删零计数仍等于邻近的值。
+% 图9.1尚待原图核验；上述局部变号论证代替图示。
+\paragraph{序列的构造}
+取 $f_0=f,f_1=f'$，依次令 $f_{j+1}$ 为 $f_{j-1}$ 除以 $f_j$ 的余式的相反数，直至余式为零。非零末项与 $(f,f')$ 相差非零常数倍，故无实根；相邻项最大公因式也相同，所以无公共实根。递推
+$f_{j-1}=q_jf_j-f_{j+1}$ 表明中间项零点处两邻项异号。在 $f$ 的单根 $\alpha$ 处，
+$(ff')'(\alpha)=(f'(\alpha))^2>0$，故满足最后条件。
+若 $f$ 有重根，先改为 $f/(f,f')$，它有相同的不同根且无重根。
+\paragraph{例3.1}
+$f=x^3+3x^2-1$ 的一组序列（允许对各后续项乘正数）为
+$f,\ 3x^2+6x,\ 2x+1,\ 1$。
+在负无穷处符号为 $-,+,-,+$，变号3次；正无穷处均为正，变号0次，故恰有三个实根。代入 $-3,-2,-1,0,1$ 比较 $f$ 的符号，得到三个互不相交的有根区间 $(-3,-2),(-1,0),(0,1)$，各含一个根。
+\subsection*{习题三}
+\paragraph{1. 两个多项式的实根}
+$x^3+x^2-2x-1$ 在 $-2,-1,0,1,2$ 的符号依次为 $-,+,-,-,+$，所以三个单根分别在 $(-2,-1),(-1,0),(1,2)$。对 $x^4+x^2-1$，令 $y=x^2\ge0$，仅 $y=(\sqrt5-1)/2$ 为非负解，故两个实根为 $\pm\sqrt{(\sqrt5-1)/2}$。
+\paragraph{2. 参数多项式}
+(1) $f=nx^n-\sum_{j=0}^{n-1}x^j$，$n\ge1$。正根仅 $x=1$：当 $0<x<1$ 每项 $x^j>x^n$，当 $x>1$ 不等式反向。对负根令 $x=-t,t>0$，利用
+$(x-1)f=nx^{n+1}-(n+1)x^n+1$。
+$n$ 为奇数时右边恒正，无负根；$n$ 为偶数时右边为 $1-(n+1)t^n-nt^{n+1}$，严格下降且从1趋于负无穷，故恰有一个负根。
+(2) $f=x^n+px+q$，$n\ge2$，无重根。$n$ 偶时 $f'$ 恰有一个实零点 $c$，它是全局最小点；按 $f(c)$ 为正或负分别有0或2个实根。$n$ 奇且 $p\ge0$ 时严格递增，恰有一根；$n$ 奇且 $p<0$ 时令 $c=(-p/n)^{1/(n-1)}$，局部最大、最小值为 $f(-c),f(c)$，若前者为正而后者为负则三根，否则一根。零极值被无重根条件排除。
+\paragraph{3. 五次式的实根}
+对 $f=x^5-5ax^3+5a^2x+2b$，$a\le0$ 时 $f$ 严格递增，恰有一根。若 $a>0$，令 $x=\sqrt a\,y$，则
+$f=a^{5/2}(y^5-5y^3+5y)+2b$。
+令 $y=2\cos t$，括号等于 $2\cos5t$。四个临界点在 $(-2,2)$ 内，对应 $t=j\pi/5$（$j=1,\ldots,4$），临界值交替为 $\pm2a^{5/2}+2b$。故 $|b|<a^{5/2}$ 时有五根，$|b|>a^{5/2}$ 时有一根，等号因重根被排除。
+\paragraph{4. 不可能有五个不同实根}
+$f'=x^2(5x^2+4ax+3b)$ 至多有三个不同实根。若 $f$ 有五个不同实根，Rolle 定理要求 $f'$ 至少有四个不同实根，矛盾。
+\paragraph{5. 水平截线的根数}
+若 $f-a$ 与 $f-b$ 均有 $n$ 个不同实根，则 $f'$ 恰有 $n-1$ 个不同实根，并各自位于每一对相邻根之间。它们将数轴分成 $n$ 个严格单调区间；两个水平值 $a,b$ 均在每个区间的像内（端点不可能同时是单根）。每个像为区间，故其间任意 $\lambda$ 也在其中，恰给出 $n$ 个不同实根。
+\paragraph{6. Hermite 多项式}
+设 $P_0=1$，Rodrigues 公式求导得 $P_{n+1}=xP_n-P_n'$，所以 $P_n$ 为首一 $n$ 次多项式。归纳证明它有 $n$ 个不同实根：在 $P_n$ 的相邻根处，$P_{n+1}=-P_n'$ 的符号相反，给出 $n-1$ 个间隔根；结合两端无穷处的首项符号再各得一根。基例 $P_1=x$，故结论成立。
+\paragraph{7. 指数截断多项式}
+$E_n'=E_{n-1}$、$E_n=E_{n-1}+x^n/n!$。从 $E_0=1$ 归纳：若 $E_{2k}>0$，则 $E_{2k+1}$ 严格递增，恰有一个负根 $c$；$E_{2k+2}$ 在 $c$ 处达到全局最小值 $c^{2k+2}/(2k+2)!>0$，故无实根。于是偶阶无实根，奇阶恰有一根。
+\paragraph{8. 三次式的辅助多项式}
+设三次式首项系数为 $a\ne0$，则 $F=2ff''-(f')^2$ 的首项为 $3a^2x^4$，且 $F'=2ff'''=12af$。在每个实根 $\alpha$ 处 $F(\alpha)=-(f'(\alpha))^2<0$。这些根是 $F$ 的全部临界点，临界点之间严格单调，故仅左右两个无界区间各有一个零点，合计两个。
+\paragraph{9. 有理函数的高阶导数}
+利用 $(x^2+1)^{-1}=\frac1{2i}[(x-i)^{-1}-(x+i)^{-1}]$，求导得
+\[
+ P_n(x)=\frac{(x+i)^{n+1}-(x-i)^{n+1}}{2i}.
+\]
+取 $x=\cot t$，$0<t<\pi$，则 $x\pm i=e^{\pm it}/\sin t$，所以 $P_n(\cot t)=\sin((n+1)t)/\sin^{n+1}t$。根为 $\cot(k\pi/(n+1))$（$1\le k\le n$），互不相同；因次数为 $n$，恰有 $n$ 个实根。
+% 第六轮断点：合并601--800文件147行，第九章第四节。习题二6的原印刷条件待核。
+
+
+% 第七轮：MD 601--800文件147--442行。
+\section{单变量有理函数域}
+\subsection{单变量有理函数域的定义}
+设 $A(K)=\{(f,g):f,g\in K[x],g\ne0\}$。定义 $(f,g)\sim(f_1,g_1)$ 当且仅当 $fg_1=f_1g$。反身性、对称性直接成立；若 $fg_1=f_1g,\ f_1g_2=f_2g_1$，相乘并利用 $g_1\ne0$ 可约去 $g_1$，得 $fg_2=f_2g$，所以具有传递性。等价类全体记为 $K(x)$，$(f,g)$ 所属类写为 $f/g$。
+约去非零公因式不改变分式；通过最大公因式可取 $(f,g)=1$ 的既约形式。真分式满足分子为零或次数低于分母。映射 $K[x]\to K(x), f\mapsto f/1$ 为单射，因此可把多项式识别为相应等价类。
+定义
+\[
+ \frac fg+\frac uv=\frac{fv+ug}{gv},\qquad
+ \frac fg\frac uv=\frac{fu}{gv}.
+\]
+若 $f\bar g=\bar f g$、$u\bar v=\bar u v$，则将第一式乘 $v\bar v$、第二式乘 $g\bar g$ 后相加，得
+$(fv+ug)\bar g\bar v=(\bar f\bar v+\bar u\bar g)gv$；两等式相乘则得 $fu\bar g\bar v=\bar f\bar u gv$。所以两种运算均与代表元选择无关。
+由通分及多项式运算可验证加法、乘法各自的交换律和结合律、分配律；零元为 $0/1$，负元为 $-f/g$，单位元为 $1/1$。非零元素恰为 $f\ne0$ 的类，其逆为 $g/f$。故 $K(x)$ 为域，称为单变量有理函数域。这里的元素是形式分式的等价类，不要求把它们视为逐点定义的函数。
+
+\subsection{有理分式分解为准素分式}
+先作带余除法 $f=hg+r$，得到 $f/g=h+r/g$，其中 $r=0$ 或 $\deg r<\deg g$。将分母首一化，设 $g=\prod_{i=1}^s p_i^{k_i}$，各 $p_i$ 为互异首一不可约多项式。
+\paragraph{I. 分母不可约因子的分解}
+若 $g=p_1^{k_1}q$，则两因子互素，存在 $u_0,v_0$ 使 $u_0p_1^{k_1}+v_0q=1$。将 $ru_0$ 除以 $q$ 得余式 $u$，则 $r=up_1^{k_1}+v_1q$，其中 $\deg u<\deg q$（零余式亦可）。比较次数知 $v_1=0$ 或 $\deg v_1<\deg p_1^{k_1}$，所以
+\[
+ \frac rg=\frac uq+\frac{v_1}{p_1^{k_1}}.
+\]
+对 $q$ 归纳，得 $\frac rg=\sum_i v_i/p_i^{k_i}$，各分子次数均小于相应分母。
+\paragraph{II. 分母的进一步分解}
+对 $\deg v<k\deg p$，依次以 $p^{k-1},p^{k-2},\ldots,p$ 除所得余式，得到
+\[
+ v=q_1p^{k-1}+q_2p^{k-2}+\cdots+q_k,
+ \qquad \deg q_j<\deg p
+\]
+（允许零多项式）。故 $v/p^k=\sum_{j=1}^k q_j/p^j$。
+\paragraph{命题4.1}
+任一有理分式可分解为多项式与若干准素分式之和，准素分式定义为 $q/p^j$，其中 $p$ 首一不可约、分子为零或次数小于 $\deg p$。
+独立补证唯一性：多项式部分由带余除法唯一；将两个真分式分解之差通分并模 $p_i^{k_i}$，其他项均为零，而 $g/p_i^{k_i}$ 与该模数互素，故第 $i$ 组分子为零；逐次带余除法保证该组的 $q_j$ 唯一。
+复数域上准素分式为 $b/(x-a)^k$；实数域上还包括 $(ux+v)/(x^2+px+q)^j$，其中 $p^2-4q<0$。原MD把一处实有理函数域写作 $\mathbb R[x]$，此处按定义改为 $\mathbb R(x)$。
+\paragraph{例4.1}
+\[
+ \frac{2x^4-10x^3+7x^2+4x+3}{x^5-2x^3+2x^2-3x+2}
+ =\frac3{x+2}+\frac1{(x-1)^2}-\frac2{x-1}+\frac{x-3}{x^2+1}.
+\]
+分母为 $(x+2)(x-1)^2(x^2+1)$。设各分子系数依次为 $a,b,c,d,e$，通分后代入 $x=-2,1$ 得 $a=3,b=1$；代入 $0,-1,2$ 依次得到 $-2c+2e=-2$、$-4c-4d+4e=-8$、$20c+4e=-52$，解得 $c=-2,d=1,e=-3$。符号通分已核对原分子。
+\subsection*{习题四}
+\paragraph{1. 有理分式根的整除条件}
+非零既约 $f/g$ 满足 $\sum_{j=0}^n a_j(x)(f/g)^{n-j}=0$，乘以 $g^n$。模 $f$ 得 $f\mid a_n g^n$，模 $g$ 得 $g\mid a_0f^n$。由于 $(f,g)=1$，分别消去互素因子，得 $f\mid a_n,g\mid a_0$。
+\paragraph{2. 首一方程}
+由题1，$g\mid1$，故 $g$ 为非零常数，于是 $f/g\in K[x]$。
+\paragraph{3. 不存在有理分式根}
+若 $y^n+y+x^m+5=0$ 有 $\mathbb Q(x)$ 中的根，题2说明该根为有理系数多项式。代入 $x=0$，有理数 $t=y(0)$ 满足 $t^n+t+5=0$。由有理根判据，$t$ 只能为 $\pm1,\pm5$。其中正数不可能，$-1$ 时左端为 $4+(-1)^n>0$，$-5$ 时为 $(-5)^n\ne0$，矛盾（$n,m>1$）。
+\paragraph{4. 三次式不可约}
+三次多项式若在域上可约，必有一次因子，即有根 $f/g$。根须满足 $xf^3=-(x^2+1)g^3$。比较因式 $x$ 的重数，左端为 $1+3v_x(f)$，右端为 $3v_x(g)$，模3矛盾。因此 $y^3+(x^2+1)/x$ 在 $\mathbb C(x)[y]$ 不可约。
+\paragraph{5. 复数域及实数域分解}
+在 $\mathbb R(x)$ 中，
+\[
+ \frac{2x+1}{x^3-1}=\frac1{x-1}-\frac{x}{x^2+x+1}.
+\]
+令 $\omega=(-1+\sqrt3 i)/2$。在 $\mathbb C(x)$ 中，
+\[
+ \frac{2x+1}{x^3-1}
+ =\sum_{\lambda\in\{1,\omega,\omega^2\}}
+ \frac{2\lambda+1}{3\lambda^2(x-\lambda)}.
+\]
+分子系数由通分后代入三个不同根获得；两式均可通过通分核验。
+\paragraph{6. 有理数域分解}
+$x^4-4=(x^2-2)(x^2+2)$，两因子在 $\mathbb Q[x]$ 不可约。由待定系数法，
+\[
+ \frac{-x+1}{x^4-4}
+ =\frac{1-x}{4(x^2-2)}+\frac{x-1}{4(x^2+2)}.
+\]
+通分即为原式。
+% 第七轮断点：MD 601--800文件443行，第九章第五节。原PDF页码待核。
+
+
+% 第八轮：MD 601--800文件443--845行，第九章第五节及小结。
+\section{群、环和域的基本概念}
+集合 $A$ 上的二元代数运算是映射 $A\times A\to A$；两个代数系统之间保持相应运算的映射称为态射。不同运算可以定义在同一集合上，例如整数上的加法、乘法或 $a*b=a+b+ab$。
+\subsection{群的基本概念}
+非空集合 $G$ 配以乘法，若满足结合律、存在公共左单位元 $e$，且每个 $a$ 有左逆 $b$（$ba=e$），则称为群。以下推出通常的双侧公理。
+\paragraph{性质1}
+若 $ba=e$，取 $c$ 使 $cb=e$，则
+$ab=e(ab)=(cb)(ab)=c(ba)b=c(eb)=cb=e$。
+\paragraph{性质2}
+$a e=a(ba)=(ab)a=ea=a$，故左单位元也是右单位元。
+\paragraph{性质3、4}
+另一个左单位元 $e'$ 满足 $e'=e'e=e$，故单位元唯一。若 $ba=b'a=e$，则 $ab'=e$，从而 $b'= (ba)b'=b(ab')=b$。记唯一逆元为 $a^{-1}$。
+直接验证 $(a^{-1})^{-1}=a$、$(ab)^{-1}=b^{-1}a^{-1}$。
+若乘法交换，则称交换群或 Abel 群，常采用加法记号，此时单位元记0、逆元记 $-a$。
+有限群的元素个数称为群的阶。约定 $a^0=e,a^{-k}=(a^{-1})^k$，由结合律及逆元关系可得
+$a^ma^n=a^{m+n},(a^m)^n=a^{mn}$（$m,n\in\mathbb Z$）。
+交换群的加法记号下整数倍满足 $(ma)+(na)=(m+n)a$、$n(ma)=(nm)a$、$n(a+b)=na+nb$。
+\paragraph{例5.1}
+$\mathbb Z$ 关于加法是无限交换群，关于普通乘法不是群，因为2不存在整数逆元。
+\paragraph{例5.2}
+$n$ 次单位根 $U_n=\{e^{2k\pi i/n}:0\le k<n\}$ 关于复数乘法为 $n$ 阶交换群，指数指标按模 $n$ 相加。
+\paragraph{例5.3}
+令
+\[
+ E=I_2,\quad I=\begin{pmatrix}i&0\\0&-i\end{pmatrix},
+ \quad J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+ K=\begin{pmatrix}0&i\\i&0\end{pmatrix}.
+\]
+有 $I^2=J^2=K^2=-E$，$IJ=-JI=K,JK=-KJ=I,KI=-IK=J$。因此 $\{\pm E,\pm I,\pm J,\pm K\}$ 对乘法封闭，含单位元且每个元素有逆，构成8阶非交换群。
+\paragraph{例5.4、5.5}
+$GL_n(\mathbb R)$ 为全体可逆实方阵的群；$SL_n(\mathbb R)$ 为行列式等于1的实方阵群，封闭性及逆元性质由行列式乘积公式得到。$n\ge2$ 时两者均为无限非交换群：例如 $I+E_{12}$ 与 $I+E_{21}$ 不交换；$n=1$ 时 $SL_1(\mathbb R)=\{1\}$，是平凡群。正交变换、酉变换及保持相应非退化时空度量的 Lorentz 变换分别构成正交群、酉群及 Lorentz 群。
+\subsection{环和域的基本概念}
+非空集合 $R$ 配以加法与乘法，若加法构成交换群、乘法满足结合律，并满足左右分配律，则称为环。此处沿用原书约定，不要求环必有单位元或乘法交换。
+$\mathbb Z,K[x],\mathbb Z/(m)$、全矩阵环 $M_n(K)$ 均为实例。
+\paragraph{例5.6}
+$C[a,b]$ 关于逐点加法、乘法构成交换环，常函数1为单位元。
+\paragraph{例5.7}
+有理数 Cauchy 序列集合 $C(\mathbb Q)$ 采用逐项加法与乘法。Cauchy 序列有界，设 $|a_n|,|b_n|\le M$，则
+$|a_nb_n-a_mb_m|\le M(|b_n-b_m|+|a_n-a_m|)$，故乘积仍为 Cauchy 序列；加法封闭更直接。环的公理由逐项运算继承。
+例如序列 $u_{2k}=1/(2k),u_{2k-1}=0$ 与 $v_{2k}=0,v_{2k-1}=1/(2k-1)$ 均趋于零、均非零序列，但乘积为零序列，因此该环有零因子。
+\paragraph{性质1、2}
+$0a=a0=0$，由 $0a+ba=(0+b)a=ba$ 及加法消去律得证，另一侧同理。又 $(-a)b+ab=0b=0$，所以 $(-a)b=-ab=a(-b)$。
+正整数幂由重复乘法定义，满足同底幂指数律。若有单位元 $e$，原书对非零元素约定 $a^0=e$。
+左单位元满足 $ea=a$，右单位元满足 $ae'=a$；若二者同时存在，则 $e=e e'=e'$，于是得到唯一双侧单位元。若 $ba=e,ac=e$，则 $b=b(ac)=(ba)c=c$，故左右逆一致且唯一，此时 $a$ 可逆，记 $a^{-1}$。含单位元环的可逆元素在乘法下成群。
+乘法交换的环称为交换环。若非零 $a,b$ 满足 $ab=0$，则 $a$ 为左零因子、$b$ 为右零因子。含至少两个元素、乘法交换、有单位元且无零因子的环称为整环。$\mathbb Z,K[x]$ 是整环；$M_n(K)$（$n>1$）有零因子，例如 $E_{11}E_{22}=0$。整环中 $a\ne0,ab=ac$ 蕴含 $a(b-c)=0$，所以 $b=c$。
+\paragraph{例5.8}
+设 $R=\{ue_1':u\in\mathbb R^n\}$，即仅第一列可能非零的矩阵集合。因
+$(ue_1')(ve_1')=(e_1'v)ue_1'$，乘法封闭。所有满足 $e_1'v=1$ 的 $ve_1'$ 均为右单位元。若它是左单位元，则对所有 $u$ 有 $v(e_1'u)=u$，而 $n\ge2$ 时可取非零 $u$ 使 $e_1'u=0$，矛盾。因此有无穷多个右单位元而无双侧单位元。
+整环若每个非零元素均可逆，称为域。域的非零元素在乘法下组成交换群，除法由 $a/b=ab^{-1}$（$b\ne0$）定义。由交换律与分配律，
+\[
+ \frac{ac}{bc}=\frac ab\quad(c\ne0),\qquad
+ \frac ab+\frac cd=\frac{ad+bc}{bd},\qquad
+ \frac ab\frac cd=\frac{ac}{bd},
+\]
+其中各出现的分母非零。
+数域、$\mathbb F_p$ 及 $K(x)$ 均为域。原书将有关数域的代数结论推广到一般域；须注意，除依赖无限性的结论外，依赖特征零、序结构、正定内积或完备性的结论也需要另行审查。例如形式导数在正特征下不一定降低非零多项式的次数恰好1。
+\subsection*{习题五}
+\paragraph{1. 消去律}
+$ab=ac$ 两端左乘 $a^{-1}$ 得 $b=c$；右消去同理。
+\paragraph{2. 群方程}
+$ax=b$ 的唯一解为 $x=a^{-1}b$，$ya=b$ 的唯一解为 $y=ba^{-1}$，由结合律代回验证。特别地 $ax=e$ 时 $x=a^{-1}$。
+\paragraph{3. 有限消去半群}
+须假设 $G$ 非空。对固定 $a$，左右乘映射由消去律为单射，有限性保证满射。选 $e$ 使 $ea=a$，则利用 $(ea)x=ax$ 得 $e(ax)=ax$，由左乘 $a$ 的满射性知 $ey=y$ 对所有 $y$ 成立。再对任意 $b$ 取 $c$ 使 $cb=e$，可用本节群的左公理得群结构。
+\paragraph{4. 判定群}
+(1) $n\mathbb Z$ 关于加法成群，包括 $n=0$ 的平凡群。
+(2) 非负整数加法缺少1的逆元，不成群。
+(3) 全体有理数乘法中0无逆，不成群。
+(4) 行列式为1的整数方阵对乘法封闭，逆等于整系数伴随阵，故成群。
+(5) 正实数上 $a*b=a^b$ 不满足结合律，例如 $(2*2)*3=64$ 而 $2*(2*3)=256$，不成群。
+\paragraph{5. 所有元素平方为单位元}
+每个 $a^{-1}=a$，所以 $ab=(ab)^{-1}=b^{-1}a^{-1}=ba$，故交换。
+\paragraph{6. 有限复数乘法群}
+对 $h\in H$，乘以 $h$ 将 $H$ 的 $n$ 个元素排列为自身。令其全部元素乘积为 $P\ne0$，则 $h^nP=P$，故 $h^n=1$。于是 $H\subseteq U_n$，两者基数均为 $n$，故相等。
+\paragraph{7. 偶数阶群}
+将非自逆元素 $a,a^{-1}$ 成对配对，它们数目为偶数。因总数偶而单位元是自逆元素，自逆元素不可能只有单位元，故存在 $a\ne e$ 满足 $a^2=e$。
+\paragraph{8. 三个连续指数的乘积公式}
+由 $(ab)^{k+1}=(ab)^k ab$ 与题设，
+$a^{k+1}b^{k+1}=a^kb^kab$，消去左侧共同因子 $a^k$ 及右侧共同因子 $b$，得 $ab^k=b^ka$。同理用 $k+1,k+2$ 两式得 $ab^{k+1}=b^{k+1}a$。因 $a$ 与 $b^k,b^{k+1}$ 均交换，也与 $b^{k+1}(b^k)^{-1}=b$ 交换。故 $G$ 为交换群。
+\paragraph{9. 判定环}
+(1) $\mathbb Z[\sqrt2]$ 成环，因为乘积的系数为 $ac+2bd,ad+bc$，仍为整数。
+(2) $\mathbb Q+\mathbb Q\sqrt[3]2$ 不成环，因为 $(\sqrt[3]2)^2$ 不在此集合内。否则 $\sqrt[3]2$ 满足次数至多2的非零有理多项式，与 $x^3-2$ 在 $\mathbb Q[x]$ 不可约矛盾。
+(3) 整数方阵对加减乘封闭，成环。
+(4) 题给矩阵为 $aI+bT$，$T=\begin{pmatrix}0&1\\2&0\end{pmatrix}$，$T^2=2I$。乘积为 $(ac+2bd)I+(ad+bc)T$，故成环。
+\paragraph{10. 连续函数环中的零因子}
+当 $a<b$，取 $c=(a+b)/2$，令 $f(x)=\max(c-x,0)$、$g(x)=\max(x-c,0)$。两者非零且连续，逐点乘积为零，故均为零因子。若 $a=b$，该环同构于 $\mathbb R$，无此例，故须有非退化区间。
+\paragraph{11. 整数对环}
+逐坐标加法与乘法的各公理由 $\mathbb Z$ 继承。单位元为 $(1,1)$；若 $ab\ne0$，则 $(a,b)(c,d)=(0,0)$ 迫使 $c=d=0$，故 $(a,b)$ 非零因子当且仅当恰一个坐标为0。全部非零零因子为 $(a,0)$（$a\ne0$）及 $(0,b)$（$b\ne0$）。
+\paragraph{12. 只有左单位元的环}
+取例5.8的转置环，即仅首行可能非零的矩阵集合（$n\ge2$）。写作 $R=\{e_1u':u\in\mathbb R^n\}$，所有 $e_1v'$ 且 $v'e_1=1$ 的矩阵是左单位元；若存在右单位元，则对任意 $u$ 都须 $(u'e_1)v'=u'$，对非零且首坐标为0的 $u$ 不可能。故该环有无穷多个左单位元但没有双侧单位元。
+\section*{本章小结}
+$\mathbb Z$ 与 $K[x]$ 均为整环，有带余除法、最大公因子、唯一因式分解、理想及中国剩余定理；从它们可分别构造分式域 $\mathbb Q$ 与 $K(x)$。不可约多项式对应整数的素因子。实根的 Sturm 计数及有理分式的准素分解是本章的两项具体应用。
+% 第八轮断点：MD 601--800文件846行，第十章多元多项式环。
+
+
+% 第九轮：MD 601--800文件846--1221行，第十章第一节。
+\chapter{多元多项式环}
+\section{多元多项式环的基本概念}
+设 $K$ 为域，$x_1,\ldots,x_n$ 为不定元。用多重指标 $\alpha=(\alpha_1,\ldots,\alpha_n)\in\mathbb Z_{\ge0}^n$ 记 $x^\alpha=\prod_i x_i^{\alpha_i}$，则多元多项式是有限形式和 $f=\sum_\alpha a_\alpha x^\alpha$，其中 $a_\alpha\in K$，相等指对应系数全部相等。
+定义
+\[
+ f+g=\sum_\alpha(a_\alpha+b_\alpha)x^\alpha,\qquad
+ fg=\sum_\gamma\left(\sum_{\alpha+\beta=\gamma}a_\alpha b_\beta\right)x^\gamma.
+\]
+未出现的系数一律视为0。加法的交换、结合律逐系数成立，零元为所有系数为0的多项式，负元为逐系数取负。乘法交换性由交换 $\alpha,\beta$ 得到，结合性由将三重有限和按 $\alpha+\beta+\delta=\gamma$ 重新分组得到，分配律由域中分配律得到，常数1为单位元。因此 $K[x_1,\ldots,x_n]$ 是含单位元的交换环。
+非零单项式 $a_\alpha x^\alpha$ 的次数为 $|\alpha|=\sum_i\alpha_i$，非零多项式的次数为其各非零项次数的最大值。零多项式次数原书不定义；在比较次数的习题中可约定为 $-\infty$。
+按照字典顺序比较指数列：两个不同指标中，首次不同的位置指数较大者排在前面。排在最前的非零单项式称为首项，注意首项不一定具有最高总次数。
+\paragraph{命题1.1}
+非零多项式乘积的首项为两首项的乘积。
+设两首项分别为 $ax^\alpha,bx^\beta$。对其他任一乘积项 $cx^\mu dx^\nu$，有 $\alpha\ge_{\rm lex}\mu,\ \beta\ge_{\rm lex}\nu$，且至少一个严格。字典序对加同一指数列保持顺序，因此 $\alpha+\beta>_{\rm lex}\mu+\nu$。于是最高指数列仅由两首项产生，系数 $ab\ne0$。
+推论：非零多项式的乘积非零，因此 $K[x_1,\ldots,x_n]$ 为整环，并有消去律。
+每项次数均为 $d$ 的非零多项式称为 $d$ 次齐次多项式。令 $M_d$ 为全体 $d$ 次齐次多项式连同零多项式所成的集合，它是多项式线性空间的子空间。每个多项式唯一分解成有限个齐次分量之和。
+\paragraph{命题1.2}
+若 $f,g$ 非零，则 $\deg(fg)=\deg f+\deg g$。
+设 $f=\sum_{i=0}^N f_i,g=\sum_{j=0}^M g_j$ 为齐次分解，其中 $f_N,g_M$ 非零。乘积的 $k$ 次分量为 $\sum_{i+j=k}f_i g_j$，最高可能次数 $N+M$ 的分量为 $f_Ng_M\ne0$，由命题1.1得结论。
+把不定元 $x_i$ 替换为 $a_i\in K$，定义多项式在 $(a_i)$ 的值。形式多项式与其诱导的函数在有限域上可能不同。
+\paragraph{命题1.3}
+若 $K$ 无限且 $f\ne0$，则存在 $(a_1,\ldots,a_n)\in K^n$ 使 $f(a_1,\ldots,a_n)\ne0$。
+对不定元个数归纳。一元时非零多项式仅有有限个根。一般时写
+\[
+ f=\sum_{j=0}^m c_j(x_1,\ldots,x_{n-1})x_n^j,\quad c_m\ne0.
+\]
+按归纳假设，选 $a_1,\ldots,a_{n-1}$ 使 $c_m$ 的值非零。此时所得关于 $x_n$ 的多项式非零，再选 $a_n$ 避开其有限根集。有限域 $\mathbb F_q$ 中 $x^q-x$ 是反例，说明无限性不能省略。
+\paragraph{例1.1}
+若数域 $K$ 上的方阵 $A,B$ 在 $\mathbb C$ 上相似，则在 $K$ 上也相似。将 $AT=TB$ 视为 $n^2$ 元齐次线性方程组，系数在 $K$ 中。对其作 $K$ 上的消元，所得基础解系 $T_1,\ldots,T_s$ 同样是复数域上的基础解系（主元和自由变量不随扩域改变）。复数域上存在可逆解，故
+\[
+ F(t_1,\ldots,t_s)=\det\left(\sum_j t_j T_j\right)
+\]
+为非零的 $K$ 系数多项式。因数域 $K$ 无限，由命题1.3可选 $b_j\in K$ 使 $F(b_1,\ldots,b_s)\ne0$。于是 $T=\sum_j b_jT_j$ 可逆且 $AT=TB$，即 $T^{-1}AT=B$。MD末句误作 $AT=BT$，按原方程修正。
+\subsection{整除性与因式分解}
+对 $f\ne0$，若 $g=qf$ 则称 $f$ 整除 $g$，记 $f\mid g$；否定记 $f\nmid g$。MD两处符号相同，补回否定符号。
+非零常数整除所有多项式；整除对多项式线性组合封闭；若两个非零多项式互相整除，按总次数相加公式知它们相差非零常数倍。公因式 $d$ 若被任意公因式整除，则称最大公因式；最大公因式若存在，在相差非零常数倍的意义下唯一。选首项系数为1的代表即可固定它。最大公因式为1时称互素。
+正次数多项式不能分解为两个正次数多项式之积时称不可约，否则称可约。不可约式的非单位因子必与它相差非零常数倍，因此不可约 $p$ 若不整除 $g$，则二者互素。可约性依赖所采用的系数域。
+\paragraph{定理1.1（因式分解唯一定理）}
+对任意非零非常数 $f\in K[x_1,\ldots,x_n]$，有分解
+\[
+ f=a p_1^{e_1}\cdots p_k^{e_k},\qquad a\in K^\times,
+\]
+其中 $p_i$ 为两两不相伴的不可约式、$e_i>0$。除因子排列次序及非零常数倍外，分解唯一。
+原书在此只陈述定理并指向抽象代数。以下为独立补证：域 $K$ 是唯一分解整环。若 $R$ 为唯一分解整环、$F$ 为其分式域，则 $R[t]$ 亦为唯一分解整环。证明此引理时，将非零多项式写成系数公因子与本原多项式之积。两个本原多项式的乘积仍本原：若素元 $p$ 整除乘积全部系数，模 $p$ 后两个非零多项式在整环 $(R/(p))[t]$ 中的乘积为零，矛盾。每个 $F[t]$ 的非常数多项式均可清分母并约去系数公因子，取得一个 $R[t]$ 中的本原代表；两个相伴的本原代表仅相差 $R$ 的单位。这一点由将比例系数写成互素的分子、分母，再逐系数比较得到。因此 $F[t]$ 中的唯一分解可转移到本原多项式，剩余常数部分由 $R$ 的唯一分解确定。引理得证。逐次取 $R=K[x_1,\ldots,x_{j-1}],t=x_j$ 即得定理。
+该定理保证任意不全为零的一对多项式存在最大公因式：各共同不可约因子的指数取较小值。零与非零多项式的最大公因式为后一多项式的首一化。但多元环中的互素不保证可写成 Bézout 等式，见习题14。多元环一般没有一元意义下的带余除法；这不排除采用固定单项式序的多元除法算法。
+\subsection{多变量有理函数域}
+在所有 $(f,g)$（$f,g\in K[x_1,\ldots,x_n],g\ne0$）上定义
+$(f,g)\sim(u,v)\iff fv=ug$。反身、对称性直接成立；传递性由交叉乘积及整环消去律得到。等价类记 $f/g$，全体为 $K(x_1,\ldots,x_n)$。
+定义
+\[
+ \frac fg+\frac uv=\frac{fv+ug}{gv},\qquad
+ \frac fg\frac uv=\frac{fu}{gv}.
+\]
+与第九章分式域构造相同，利用交叉乘积可验证运算与代表元无关，域公理由多项式环的交换、结合、分配律继承。零元为 $0/1$，单位元为 $1/1$，非零 $f/g$ 的逆为 $g/f$。多项式由单射 $f\mapsto f/1$ 嵌入此域，任一分式可约去最大公因式成为既约分式。
+线性代数的纯域上结论以及一元多项式的带余除法、唯一分解等结论可应用于此分式域；涉及特征零的求导结论须另外满足特征条件。
+
+\subsection*{习题一}
+\paragraph{1. 字典排序}
+\begin{align*}
+ f_1={}&2x_1^3x_3^2-7x_1^2x_2^2x_4
+ +3x_1x_2x_3x_4-x_2^5,\\
+ f_2={}&x_1^3+x_1^2x_2^2x_3^2x_4^2
+ -6x_1x_2-7x_1x_3+x_2^3+x_3^3+x_4^3.
+\end{align*}
+逐项比较指数列首次不同的分量即可。
+\paragraph{2. 齐次分量维数}
+所有满足 $\alpha_1+\cdots+\alpha_n=i$ 的单项式 $x^\alpha$ 是 $M_i$ 的一组基。隔板法计数得 $\dim_K M_i=\binom{n+i-1}{i}$。
+\paragraph{3. 三次对称式的可约性}
+记 $\sigma_1=\sum_i x_i,\sigma_2=\sum_{i<j}x_ix_j$。展开得
+\[
+ \sum_i x_i^3-3\sigma_3=\sigma_1(\sigma_1^2-3\sigma_2).
+\]
+右边分别是一次及非零二次多项式（$x_1^2$ 系数为1），故可约。此处 $\sigma_3$ 为所有三元不同指标乘积的和。
+\paragraph{4. 非零值集合上的恒等式}
+对任意 $a\in K^n$，若 $g(a)=0$，则 $(fg)(a)=0$；若 $g(a)\ne0$，由题设仍有 $(fg)(a)=0$。因 $K$ 无限，命题1.3给出 $fg=0$。整环中 $g\ne0$，故 $f=0$。
+\paragraph{5. 齐次多项式的因子}
+设 $f=gh\ne0$ 齐次，$g,h$ 的最低、最高非零齐次分量次数分别为 $r,R$ 与 $s,S$。乘积最低、最高非零分量次数为 $r+s,R+S$（整环保证端点乘积非零）。齐次性使二者相等，故 $(R-r)+(S-s)=0$，从而 $R=r,S=s$，两因子均齐次。
+\paragraph{6. 增加不定元保持不可约性}
+若 $p(x_1,\ldots,x_r)=gh$ 在较大环分解，视为关于每个新增不定元 $x_j$ 的一元多项式，系数环是其余不定元的整环。于是 $0=\deg_{x_j}p=\deg_{x_j}g+\deg_{x_j}h$，故两因子均不含 $x_j$。依次去掉新增不定元后回到原环，不可约性迫使一因子为常数。
+\paragraph{7. 一次式}
+非零一次式若分解为两非常数因子，总次数至少2，与命题1.2矛盾。
+\paragraph{8. 不相交变量组}
+若 $f,g$ 均非零，任何公因式作为 $f$ 的因子只能含前 $r$ 个变量，作为 $g$ 的因子又只能含后面的变量，所以为非零常数，故互素。若允许某个多项式为零，原命题不一定成立，例如 $f=0,g=x_n$；因此需补非零条件，或在零情形另行要求另一项为非零常数。
+\paragraph{9. 系数次数}
+视 $f,g$ 为 $K[y][x]$ 内多项式。因系数环为整环，$\deg_x(fg)=\deg_x f+\deg_x g\ge\deg_x f$。其中 $\deg_x f=\max_i\deg a_i(x)$，$\deg_x(fg)=\max_k\deg c_k(x)$，故所求不等式成立。
+\paragraph{10. 变量置换}
+直接代入：
+\begin{align*}
+ g&=-3x_3^3+2x_3x_1+3x_2^2+7x_3^6,\\
+ h&=-3x_2^3+2x_2x_1+3x_3^2+7x_2^6.
+\end{align*}
+\paragraph{11. 可逆矩阵上的多项式}
+把 $n^2$ 个矩阵元素视作不定元，令 $g=\det(x_{ij})$。单位阵使 $g$ 的值为1，故 $g\ne0$。题设恰为 $g(a)\ne0$ 时 $f(a)=0$，由题4知 $f=0$。
+\paragraph{12. 伴随阵的乘积}
+在 $A,B$ 可逆时，由 $A^*=(\det A)A^{-1}$ 得
+$(AB)^*=B^*A^*$。将两边差的每个元素视为 $2n^2$ 个不定元的多项式，在 $\det A\det B\ne0$ 的全部点均为零；由题4（乘积行列式为非零多项式）知各差式为零多项式，所以奇异时也成立。
+\paragraph{13. 二次式可约判据}
+设题给二元多项式总次数恰为2，记
+\[
+ G=\begin{pmatrix}a&b&d\\b&c&e\\d&e&f\end{pmatrix},\qquad
+ F(x,y,z)=(x,y,z)G(x,y,z)'.
+\]
+$F$ 是原式的二次齐次化。若原式分解为两个一次式，$F$ 为两个齐次一次式的乘积，其对称矩阵形如 $(uv'+vu')/2$，秩至多2，故 $\det G=0$。
+反之若 $\det G=0$，复数域上的对称二次型可经可逆线性换元化为至多两个平方项之和（通过配方法逐次消去交叉项，非零对角主元可由选择非零二次型值的向量取得）。每个非零系数在复数域有平方根，因而二平方和分解为 $(u+iv)(u-iv)$，一平方也为两一次式之积。令 $z=1$ 得原式的分解。由于原式总次数恰为2，两个因子均非恒定，故可约。
+\paragraph{14. 互素不等于 Bézout}
+在 $K[x_1,\ldots,x_n]$（$n\ge2$）中，$x_1,x_2$ 互素，但若 $ux_1+vx_2=1$，令 $x_1=x_2=0$ 即得 $0=1$，矛盾。
+% 第九轮断点：MD 601--800文件1222行，第十章第二节对称多项式。
+
+
+% 第十轮：MD 601--800文件1222--1681行。
+\section{对称多项式}
+设 $S_n$ 为 $1,\ldots,n$ 的置换群，置换的乘法为映射复合。对 $\pi\in S_n$ 定义
+\[
+ (\pi f)(x_1,\ldots,x_n)=f(x_{\pi(1)},\ldots,x_{\pi(n)}).
+\]
+变量置换保持和、积，且 $\pi(\tau f)=(\pi\tau)f$。若任意置换均保持 $f$ 不变，则称 $f$ 为对称多项式。
+例如对 $\pi=(4,1,2,3)$（用像的列表表示），
+$-3x_1^2x_3+2x_2x_4^2+7x_1x_2^2x_4$
+变为 $-3x_2x_4^2+2x_1x_3^2+7x_1^2x_3x_4$。
+\subsection{初等对称多项式}
+令
+\[
+ \sigma_j=\sum_{1\le i_1<\cdots<i_j\le n}
+ x_{i_1}\cdots x_{i_j}\quad(1\le j\le n),\qquad \sigma_0=1.
+\]
+任一置换仅重新排列求和项，故 $\sigma_j$ 对称。展开
+\[
+ \prod_{i=1}^n(t-x_i)=\sum_{j=0}^n(-1)^j\sigma_jt^{n-j}.
+\]
+若首一多项式 $F(t)=t^n+a_1t^{n-1}+\cdots+a_n$ 的根为 $\alpha_1,\ldots,\alpha_n$（计重数），则
+$\sigma_j(\alpha_1,\ldots,\alpha_n)=(-1)^ja_j$。
+任意 $\varphi(\sigma_1,\ldots,\sigma_n)$ 都是对称多项式，代入 $F$ 的根后得到 $\varphi(-a_1,a_2,\ldots,(-1)^na_n)$，无需显式求根。
+\paragraph{引理1}
+若 $a\ne0$，则 $a\prod_j\sigma_j^{k_j}$ 的字典序首项为
+\[
+ a x_1^{k_1+\cdots+k_n}x_2^{k_2+\cdots+k_n}\cdots x_n^{k_n}.
+\]
+因为 $\sigma_j$ 的首项为 $x_1\cdots x_j$，且乘积首项等于首项的乘积。
+\paragraph{引理2}
+置换把不同单项式变为不同单项式：反向施加逆置换即恢复原项。因此不会因置换而合并抵消。
+\paragraph{引理3}
+满足 $0\le i_n\le\cdots\le i_1\le N$ 的整数指数列至多有 $(N+1)^n$ 个，故只有有限多个。
+\paragraph{引理4}
+对称多项式的首项指数满足 $i_1\ge i_2\ge\cdots\ge i_n$。否则存在相邻逆序 $i_j<i_{j+1}$；交换这两个变量后得到一个字典序更大的项。由引理2及对称性，此项也在原多项式中，矛盾。
+\paragraph{定理2.1（对称多项式基本定理）}
+任一对称多项式 $f\in K[x_1,\ldots,x_n]$ 唯一表示为
+$f=\varphi(\sigma_1,\ldots,\sigma_n)$，其中 $\varphi\in K[y_1,\ldots,y_n]$。
+存在性：若首项为 $ax_1^{i_1}\cdots x_n^{i_n}$，置 $i_{n+1}=0,k_j=i_j-i_{j+1}\ge0$。由引理1，减去 $a\prod_j\sigma_j^{k_j}$ 恰消去首项，余式仍对称且首项严格后移。每次的首项第一指数不增加，由引理3、4知候选指数列有限，因此有限步后余式为零。将各次减去的项相加即得 $\varphi$。原MD在首项消去式中重复写 $\sigma_n$，按引理1恢复为依次使用 $\sigma_j$。
+唯一性：不同 $y$ 单项式的指数列 $(k_j)$ 经代入后产生不同的首项指数列 $(\sum_{j\ge i}k_j)_i$，因为后者作相邻差即可恢复前者。故任一非零 $\varphi$ 代入后，最大的首项不可能被其他项抵消，即 $\varphi(\sigma_1,\ldots,\sigma_n)\ne0$。将两个表示相减，即得唯一性。
+\subsection{判别式与方幂和}
+令
+\[
+ \Delta(x_1,\ldots,x_n)=\prod_{i<j}(x_i-x_j)^2.
+\]
+置换仅改变未平方差积的符号，故 $\Delta$ 对称。它也是 Vandermonde 行列式的平方。由基本定理可用初等对称多项式表示。
+若 $F(t)=a_0\prod_i(t-\alpha_i)$、$a_0\ne0$，定义判别式
+\[
+ D(F)=a_0^{2n-2}\prod_{i<j}(\alpha_i-\alpha_j)^2.
+\]
+于是 $D(F)=0$ 当且仅当 $F$ 有重根。若 $\Delta=\varphi(\sigma_1,\ldots,\sigma_n)$，则 $D(F)=a_0^{2n-2}\varphi(-a_1/a_0,\ldots,(-1)^na_n/a_0)$。二次情形 $\Delta=\sigma_1^2-4\sigma_2$，故 $D(F)=a_1^2-4a_0a_2$。
+令 $s_m=\sum_i x_i^m$（$s_0=n$）。
+\paragraph{牛顿公式}
+\begin{align*}
+ s_m-\sigma_1s_{m-1}+\cdots+(-1)^{m-1}\sigma_{m-1}s_1
+ +(-1)^mm\sigma_m&=0 &&(1\le m\le n),\\
+ s_m-\sigma_1s_{m-1}+\cdots+(-1)^n\sigma_ns_{m-n}&=0 &&(m>n).
+\end{align*}
+独立简证：令 $E(t)=\prod_i(1-x_it)=\sum_{j=0}^n(-1)^j\sigma_jt^j$。在形式幂级数环中 $E(0)=1$，故
+\[
+ -tE'(t)=E(t)\sum_i\frac{x_it}{1-x_it}
+ =E(t)\sum_{m\ge1}s_mt^m.
+\]
+比较 $t^m$ 系数即得两个公式，无需收敛假设或除以整数，因此任意特征均成立。反向由方幂和求 $\sigma_m$ 时则须 $m$ 在域中可逆。
+\paragraph{例2.1}
+若数域上的 $C=\sum_i(A_iB_i-B_iA_i)$ 且 $CA_i=A_iC$，则 $C^n=0$。因为
+$C^m=\sum_i[A_i,C^{m-1}B_i]$，取迹得 $\operatorname{Tr}(C^m)=0$（$m\ge1$）。在复数域上将 $C$ 三角化，设其特征根为 $\lambda_i$，则 $\operatorname{Tr}(C^m)=\sum_i\lambda_i^m$。在特征零下，牛顿公式对 $m=1,\ldots,n$ 递推给出所有 $\sigma_m(\lambda)=0$，故特征多项式为 $t^n$。由 Cayley--Hamilton 定理得 $C^n=0$。原题多余的存在整数 $m$ 与结论中的 $n$ 不一致，此处直接证明明确的 $n$ 次化零结论。
+\subsection*{习题二}
+\paragraph{1. 初等对称式表示}
+按原题四式，分别有
+\begin{align*}
+ (1)\quad&\sigma_1\sigma_2-3\sigma_3,\\
+ (2)\quad&\sigma_1^2\sigma_2^2-4\sigma_2^3-4\sigma_1^3\sigma_3
+ +18\sigma_1\sigma_2\sigma_3-27\sigma_3^2,\\
+ (3)\quad&\sigma_1^2\sigma_3-2\sigma_1\sigma_3
+ +\sigma_2^2-2\sigma_2\sigma_3+\sigma_3^2+\sigma_3,\\
+ (4)\quad&\sigma_2^2-2\sigma_1\sigma_3+2\sigma_4 .
+\end{align*}
+第(1)式由乘积展开直接得到；其余三式依定理2.1消去首项，最后展开两边逐项复核。
+\paragraph{2. 三个根的对称乘积}
+题给乘积在三变量中等于
+$-\sigma_1^3\sigma_3+\sigma_1^2\sigma_2^2-\sigma_2^3$，可直接展开核对。代入 $\sigma_1=6/5,\sigma_2=7/5,\sigma_3=8/5$，得 $-1679/625$。
+\paragraph{3. 三根成等差级数}
+中间根必须为 $-a_1/3$。令 $x=y-a_1/3$，方程化为
+\[
+ y^3+(a_2-a_1^2/3)y+(2a_1^3/27-a_1a_2/3+a_3)=0.
+\]
+三根成等差级数当且仅当平移后的三根为 $-d,0,d$，即常数项为零，因此等价于 $2a_1^3-9a_1a_2+27a_3=0$。根在复数域内计重数，若要求实等差数列还须三根皆实。
+\paragraph{4. 去掉一个根}
+设 $\tau_j$ 为 $x_2,\ldots,x_n$ 的初等对称式，$\tau_0=1$。分离含 $x_1$ 与不含 $x_1$ 的项得 $\sigma_j=\tau_j+x_1\tau_{j-1}$，故递推 $\tau_j=\sigma_j-x_1\tau_{j-1}$。由基本定理，任一其余根的对称多项式是 $\tau_j$ 的多项式，而 $\sigma_j=(-1)^ja_j$，所以结论成立。
+\paragraph{5. 方幂和}
+为简明记 $e_j=\sigma_j$。逐次代入牛顿公式：
+\begin{align*}
+ s_2={}&e_1^2-2e_2,\\
+ s_3={}&e_1^3-3e_1e_2+3e_3,\\
+ s_4={}&e_1^4-4e_1^2e_2+4e_1e_3+2e_2^2-4e_4,\\
+ s_5={}&e_1^5-5e_1^3e_2+5e_1^2e_3+5e_1e_2^2\\
+ &-5e_1e_4-5e_2e_3+5e_5,\\
+ s_6={}&e_1^6-6e_1^4e_2+6e_1^3e_3+9e_1^2e_2^2
+ -6e_1^2e_4\\
+ &-12e_1e_2e_3+6e_1e_5-2e_2^3+6e_2e_4+3e_3^2-6e_6 .
+\end{align*}
+各式由符号递推复算。
+\paragraph{6. 六次方程的方幂和}
+$s_1=s_3=0$ 蕴含 $e_1=e_3=0$；$s_2=-2e_2,s_5=5e_5$。牛顿公式在 $m=7>6$ 时给出
+$s_7+e_2s_5-e_5s_2=0$，即 $s_7=-7e_2e_5$。因此 $s_7/7=(s_5/5)(s_2/2)$。
+\paragraph{7. 前若干方幂和为零}
+在数域上，由牛顿公式逐次得 $e_1=\cdots=e_{n-1}=0$。故全部首一方程恰为 $x^n+c=0$，$c$ 任意。例如 $x^n-1=0$ 满足要求。
+\paragraph{8. 降幂三次式的判别式}
+在题1(2)中代入 $\sigma_1=0,\sigma_2=p,\sigma_3=-q$，得到 $D(x^3+px+q)=-4p^3-27q^2$。
+\paragraph{9. 模素数的方幂和}
+原MD两分支均误写 $(p-1)\mid m$，第二支应为 $(p-1)\nmid m$。设 $m\ge1$。若 $p-1\mid m$，费马小定理给出每项同余1，和同余 $-1$。否则令 $r$ 为 $m$ 除以 $p-1$ 的余数，$1\le r<p-1$。多项式 $x^r-1$ 在 $\mathbb F_p$ 中至多有 $r$ 个根，故存在非零 $a$ 使 $a^m=a^r\ne1$。乘以 $a$ 排列全部非零剩余类，令和为 $S$，得 $a^mS=S$，故 $S=0$。
+\paragraph{10. 二项式的方幂和}
+若 $a\ne0$，取 $b^n=a$、$\zeta=e^{2\pi i/n}$，根为 $b\zeta^j$（$0\le j<n$）。对正整数 $m$，
+$s_m=b^m\sum_{j=0}^{n-1}\zeta^{jm}$；几何和在 $n\nmid m$ 时为零，否则为 $n$，即 $s_m=na^{m/n}$。若 $a=0$，所有根为0，公式仍成立（$m>0$）。
+\paragraph{11. 交换子方程与特征多项式}
+令 $C=A+aI$，则 $[C,B]=C$。由 $C^m=[C,C^{m-1}B]$ 得 $\operatorname{Tr}(C^m)=0$。若特征零或特征大于 $n$，牛顿递推给出 $\chi_C(t)=t^n$，故 $\chi_A(t)=(t+a)^n$。
+原题写一般域，不能无条件作此断言。补充一般情形：令 $Q(t)=\operatorname{adj}(tI-C)$，它与 $C$ 交换，故
+$\operatorname{Tr}(Q(t)[C,B])=0$。由 $[C,B]=C$ 及 $Q(t)(tI-C)=\chi_C(t)I$ 得
+\[
+ t\chi_C'(t)=n\chi_C(t).
+\]
+因此特征 $p>0$ 时，$\chi_C(t)=t^n+\sum_{1\le j\le n,\ p\mid j}c_jt^{n-j}$；仅能由题设普遍推出这种系数限制，不能确定唯一多项式。例如在 $\mathbb F_2$ 上取 $C=\begin{pmatrix}0&1\\1&0\end{pmatrix}$、$B=\operatorname{diag}(0,1)$，则 $[C,B]=C$，但 $\chi_C(t)=t^2+1$ 而非 $t^2$。取 $C=0$ 则又可得 $t^2$。因此原命题应补特征限制。
+\paragraph{12. 方幂和的行列式表示}
+记题给 $m$ 阶下 Hessenberg 行列式为 $D_m$：第一列为 $(e_1,2e_2,\ldots,me_m)'$，其余各列沿对角线为 $e_1$、上邻对角线为1、下方依次为 $e_2,e_3,\ldots$，更上方为0。沿第一列展开，第 $j$ 个余子式左上有一个对角元全为1的三角块，余下块为第一列未乘序号的 $(m-j)$ 阶同类行列式。记这类 $r$ 阶行列式为 $H_r$（$H_0=1$）。按首列展开有
+$H_r=\sum_{j=1}^r(-1)^{j-1}e_jH_{r-j}$，因此
+$\sum_{r\ge0}H_rt^r=1/E(t)$，其中 $E(t)=\sum_{j=0}^n(-1)^je_jt^j$。
+题给行列式
+$D_m=\sum_{j=1}^m(-1)^{j-1}je_jH_{m-j}$，
+所以 $\sum_{m\ge1}D_mt^m=-tE'(t)/E(t)=\sum_{m\ge1}s_mt^m$。比较系数即证，适用于任意域。
+\paragraph{13. 实根个数与符号差}
+设实根有 $r$ 个，非实共轭根有 $s$ 对，$n=r+2s$。对 $P(t)=\sum_{i=1}^n x_it^{i-1}$，题给实二次型恰为 $\sum_\alpha P(\alpha)^2$。由于全部根互异，Vandermonde 求值映射可逆；把实根处的值记 $u_j$、每对共轭根处的值记 $v_j\pm iw_j$，这给出实可逆线性坐标变换。二次型化为
+\[
+ \sum_{j=1}^r u_j^2+2\sum_{j=1}^s(v_j^2-w_j^2).
+\]
+正惯性指数 $r+s$，负惯性指数 $s$，故符号差为 $r$，即实根数。
+\paragraph{14. 迹与幂零}
+复数域三角化后，$\operatorname{Tr}(A^k)=\sum_i\lambda_i^k$。题设使前 $n$ 个方幂和为零，数域特征零保证牛顿递推得 $e_1=\cdots=e_n=0$，故 $\chi_A(t)=t^n$。由 Cayley--Hamilton 定理 $A^n=0$。
+% 第十轮断点：MD 601--800文件1682行，第十章第三节结式。
+
+
+% 第十一轮：MD 601--800文件1682--1959行，第十章第三节及章末小结。
+\section{结式}
+\subsection{结式的概念}
+给定域 $K$ 上的两个多项式
+\[
+ f(x)=\sum_{i=0}^n a_ix^{n-i},\qquad
+ g(x)=\sum_{j=0}^m b_jx^{m-j}\quad(n,m\ge1).
+\]
+允许首项系数为零，此时 $n,m$ 表示预定次数上界。用 $f$ 的降幂系数列作前 $m$ 行、$g$ 的降幂系数列作后 $n$ 行，每组逐行向右平移一格，空缺处补零，得到 $(n+m)$ 阶 Sylvester 矩阵
+\[
+ S(f,g)=
+ \begin{pmatrix}
+ a_0&a_1&\cdots&a_n&&\\
+ &a_0&a_1&\cdots&a_n&\\
+ &&\ddots&\ddots&&\ddots\\
+ b_0&b_1&\cdots&b_m&&\\
+ &b_0&b_1&\cdots&b_m&\\
+ &&\ddots&\ddots&&\ddots
+ \end{pmatrix}.
+\]
+其行列式称为结式 $R(f,g)$。上述尺寸由两组行数确定，不是任意的省略号排列。
+考虑线性映射 $(u,v)\mapsto fu+gv$，其中 $\deg u<m,\deg v<n$（允许零多项式），目标为次数低于 $m+n$ 的多项式空间。按降幂基取矩阵恰为 $S(f,g)'$。故 $R(f,g)=0$ 当且仅当存在不全为零的 $q_1,q_2$，满足 $\deg q_1<n,\deg q_2<m$ 及 $fq_2=gq_1$。
+\paragraph{命题3.1}
+$R(f,g)=0$ 当且仅当 $a_0=b_0=0$ 或 $f,g$ 不互素。
+证明：若首项系数同时为零，Sylvester 矩阵首列全零。否则不妨设 $a_0\ne0$。若 $f,g$ 有次数至少为1的公因式 $d$，令 $f=dq_1,g=dq_2$，便得到上述非零核向量；若 $g=0$，可令 $q_2=0$，仍成立。反之，若结式为零而 $(f,g)=1$，从 $f\mid gq_1$ 得 $f\mid q_1$，由 $\deg f=n>\deg q_1$ 知 $q_1=0$，再由整环消去律得 $q_2=0$，矛盾。故结论成立。特别地，取实际次数 $n,m$ 时，结式非零等价于两式互素。
+\subsection{结式的计算}
+在分裂域内令 $f(x)=a_0\prod_{i=1}^n(x-\alpha_i)$，$g(x)=b_0\prod_{j=1}^m(x-\beta_j)$，其中 $a_0b_0\ne0$，根按重数计。则
+\begin{align*}
+ R(f,g)&=a_0^m\prod_{i=1}^n g(\alpha_i)\\
+ &=(-1)^{mn}b_0^n\prod_{j=1}^m f(\beta_j)\\
+ &=a_0^mb_0^n\prod_{i=1}^n\prod_{j=1}^m(\alpha_i-\beta_j).
+\end{align*}
+证明：先将两组根及两个首项系数视为独立不定元，在相应有理函数域内计算。令 $v(z)=(z^{m+n-1},z^{m+n-2},\ldots,1)'$，以
+$v(\beta_1),\ldots,v(\beta_m),v(\alpha_1),\ldots,v(\alpha_n)$ 为列组成 $B$。
+前 $m$ 行乘 $v(z)$ 得 $z^{m-i}f(z)$（第 $i$ 行），后 $n$ 行乘 $v(z)$ 得 $z^{n-j}g(z)$（第 $j$ 行）。因此 $SB$ 为准对角阵，两个对角块分别为降幂 Vandermonde 矩阵乘 $\operatorname{diag}(f(\beta_j))$ 与 $\operatorname{diag}(g(\alpha_i))$。
+用降幂 Vandermonde 行列式公式，得
+\[
+ \det S=\frac{\prod_j f(\beta_j)\prod_i g(\alpha_i)}
+ {\prod_{i,j}(\beta_j-\alpha_i)}
+ =a_0^m\prod_i g(\alpha_i).
+\]
+另一表达式由根差乘积交换符号得到。两边是根及首项系数的多项式，故可对任意实际根代入，包括重根；不需要实际根互异。
+MD 中原 $SB$ 大矩阵出现大量无意义列及重复的 $0.5$，以上按逐行乘积重建两个块；后 $n$ 行的指数应为 $n-j$，不能误作 $m-j$。这一修复来自明确的矩阵乘法，而非猜测原图。
+\paragraph{与判别式的关系}
+数域上 $f$ 的次数为 $n\ge1$，$a_0\ne0$，则
+$f'(\alpha_i)=a_0\prod_{j\ne i}(\alpha_i-\alpha_j)$，所以
+\[
+ R(f,f')=(-1)^{n(n-1)/2}a_0D(f),\qquad
+ D(f)=a_0^{2n-2}\prod_{i<j}(\alpha_i-\alpha_j)^2 .
+\]
+这里用到 $\deg f'=n-1$，即 $na_0\ne0$；次数为1时将非零常数的结式按根乘积公式定义。判别式为零恰对应重根。
+\paragraph{二元多项式方程的消元}
+对 $f(x,y),g(x,y)\in K[x,y]$，将其视作 $K(x)[y]$ 内多项式并按 $y$ 构造 Sylvester 矩阵，令 $F(x)=R_y(f,g)\in K[x]$。若 $(x_0,y_0)$ 为共同零点，代入 $x_0$ 后两多项式有公共因式 $y-y_0$（包括零多项式），因此 $F(x_0)=0$。
+反过来，若 $F(x_0)=0$，须回到代入后的两式求公根。若两首项系数不同时为零，命题3.1保证公共非常数因式；若二者同时为零，结式可能仅因次数下降而消失，不能保证有有限的 $y$ 解。例如 $f=xy+1,g=xy+2$ 在 $x=0$ 时均为非零常数，结式却为零。若 $F$ 恒为零，则不能用有限根集枚举，须另行研究公共因子或退化分支。
+\subsection*{习题三}
+\paragraph{1. 交换结式}
+把 Sylvester 矩阵前 $m$ 行与后 $n$ 行交换，需 $mn$ 次相邻行交换，故 $R(f,g)=(-1)^{mn}R(g,f)$。亦可从根差乘积公式得到。
+\paragraph{2. 两个判别式}
+设 $n\ge2$。对 $f=x^n-a$，由 $f'=nx^{n-1}$ 及根乘积公式，
+\[
+ D(f)=(-1)^{n(n-1)/2+n-1}n^na^{n-1}.
+\]
+对 $g=x^n+ax+b$，先设 $a\ne0$。令 $\beta$ 遍历 $g'=nx^{n-1}+a$ 的根，则 $\beta^{n-1}=-a/n$，因而 $g(\beta)=b+(n-1)a\beta/n$。由
+$\prod_\beta(t-\beta)=t^{n-1}+a/n$ 计算
+\[
+ R(g,g')=n^nb^{n-1}+(-1)^{n-1}(n-1)^{n-1}a^n.
+\]
+故
+\[
+ D(g)=(-1)^{n(n-1)/2}
+ \bigl[n^nb^{n-1}+(-1)^{n-1}(n-1)^{n-1}a^n\bigr].
+\]
+由多项式恒等式，$a=0$ 亦成立。$n=1$ 时若实际为一次式则判别式为1，另行处理。
+\paragraph{3. 结式计算}
+(1) $f=(x^5-1)/(x-1)$，$g=(x^7-1)/(x-1)$。令 $\zeta=e^{2\pi i/5}$，则
+\[
+ R(f,g)=\prod_{k=1}^4\frac{\zeta^{7k}-1}{\zeta^k-1}=1,
+\]
+因为乘7在模5非零剩余类上为排列。
+(2) $g=(x-1)(x-2)$，$\deg g=2$，故 $R(f,g)=f(1)f(2)=3(2^n+3)$。
+(3) $g=(x-1)^n$，故 $R(x^n+1,g)=(-1)^{n^2}(1^n+1)^n=(-1)^n2^n$。
+\paragraph{4. 参数曲线的直角坐标方程}
+(1) $x=t^2-t+1,y=2t^2+t-3$。相减得 $3t=y-2x+5$，代入 $t^2-t+1=x$：
+\[
+ 4x^2-4xy+y^2-23x+7y+19=0.
+\]
+反代 $t=(y-2x+5)/3$ 可恢复两原式，因此该式与参数关系等价。
+(2) 消去 $x(t^2+1)-2t-1$、$y(t^2+1)-t^2-2t+1$ 中的 $t$，所得结式为
+\[
+ 8x^2-4xy+5y^2-8x+2y-7=0.
+\]
+实参数时 $t^2+1>0$。两消元多项式首项系数同时为零仅在 $(x,y)=(0,1)$，此点不对应有限 $t$，但为 $|t|\to\infty$ 的极限点。其余满足曲线方程的实点有共同复根；若公共根非实，则两实二次式必须成比例（或某式恒零）。比较系数可知比例只能为1（两一次项系数均为 $-2$），而 $x=y-1$ 与 $x-1=y+1$ 矛盾，故共同根为实根。上述隐式方程是参数曲线的闭包，精确参数像须去掉 $(0,1)$。
+\paragraph{5. 联立方程的整数解}
+分别计算对 $y$ 的 Sylvester 结式，并回代求共同因式。
+\begin{enumerate}
+ \item 原两式为 $y^2-7xy+4x^2+13x-2y-3$ 与 $y^2-14xy+9x^2+28x-4y-5$。结式为
+ $-24x(x-2)(x-1)(x+2)$。逐一代入四个整数根求共同 $y$，得
+ $(x,y)=(0,-1),(1,2),(2,3),(-2,1)$。
+ \item 原两式为 $5y^2-6xy+5x^2-16$ 与 $y^2-xy+2x^2-y-5x$。结式为
+ $16(x-1)(2x^3-18x^2+43x-11)$。
+ 三次因子的整数根只能为 $\pm1,\pm11$，代入均非零。因此唯一候选 $x=1$，两式的公共因子为 $y+1$，唯一整数解 $(1,-1)$。
+ \item 原两式为 $x^2+y^2+4x-2y+3$ 与 $x^2+4xy-y^2+10y-9$。结式为
+ $4(x+1)(x+3)(5x^2+20x+11)$。
+ 二次因子的判别式为180，非完全平方，故整数候选为 $-1,-3$。回代得 $(x,y)=(-1,2),(-3,0)$。
+\end{enumerate}
+上述结式用精确符号运算核验，列出的整数解均代入两个原多项式为零；三组关于 $y$ 的首项系数均为非零常数，无次数下降伪根。
+\paragraph{6. 结式的乘法性}
+对非零 $f,g,h$，$fg$ 的根按重数为 $f,g$ 根列表的合并，首项系数为二者首项系数之积。按根乘积公式立即得到 $R(fg,h)=R(f,h)R(g,h)$，常数情形按空乘积约定同样成立。
+\paragraph{7. 判别式乘法}
+设 $f,g$ 的首项系数分别为 $a,b$，次数 $n,m$。将 $D(fg)$ 中的平方根差分为两组内部根差及两组之间的根差：
+\[
+ D(fg)=D(f)D(g)
+ \left(a^mb^n\prod_{i,j}(\alpha_i-\beta_j)\right)^2
+ =D(f)D(g)R(f,g)^2 .
+\]
+比较首项系数指数可见均为 $2(n+m)-2$，故重根、公共根情形也成立。
+\paragraph{8. 一次多项式的结式}
+$R(f,x-a)=(-1)^n f(a)$，其中 $n=\deg f$；由交换公式或根差乘积公式直接得到。
+\paragraph{9. 几何级数多项式的判别式}
+设 $n\ge2$、$f=1+x+\cdots+x^{n-1}$，根为 $\zeta^k$（$\zeta=e^{2\pi i/n},1\le k<n$）。由 $(x-1)f=x^n-1$ 求导并在各根处取值，
+$f'(\zeta^k)=n\zeta^{k(n-1)}/(\zeta^k-1)$。
+又 $\prod_{k=1}^{n-1}\zeta^k=(-1)^{n-1}$、$\prod_k(\zeta^k-1)=(-1)^{n-1}f(1)=(-1)^{n-1}n$，故 $R(f,f')=n^{n-2}$。从判别式公式得
+\[
+ D(f)=(-1)^{(n-1)(n-2)/2}n^{n-2}.
+\]
+\section*{本章小结}
+整数环、一元与多元多项式环均是整环，整除性与唯一因式分解是它们的共同理论。多元环一般没有一元意义的带余除法，但对称多项式基本定理、牛顿公式及结式提供了不显式求根而研究高次代数方程的工具。利用结式进行消元时须检验次数下降及回代条件。
+% 第十一轮断点：MD 601--800文件1960行，第十一章仿射空间与射影空间。
+
+
+% 第十二轮：MD 601--800文件1960--2764行，第十一章第一节。
+\chapter{$n$维仿射空间与$n$维射影空间}
+\section{$n$维仿射空间}
+设 $K$ 为域，将 $K^n=\{(a_1,\ldots,a_n):a_i\in K\}$ 的元素视为点，而不是带固定原点的向量，称为 $K$ 上的 $n$ 维仿射空间。任意子集称为图形。给定 $f\in K[x_1,\ldots,x_n]$，定义
+\[
+ V(f)=\{a\in K^n:f(a)=0\}.
+\]
+原书称之为仿射代数曲面，$n=2$ 时称仿射代数曲线。
+\paragraph{例1.1}
+$f=x^2+y^2-1$。实数域上为单位圆。有理数域上，除四个坐标轴交点外，可将有理点写为 $(n/m,k/m)$，其中 $m>0$。约去公因子后，$n^2+k^2=m^2$ 给出本原勾股数组；两股一奇一偶，交换及变号后设 $n$ 偶、$k>0$。因 $(m+k)/2,(m-k)/2$ 为互素正整数，其积为 $(n/2)^2$，故分别为平方 $a^2,b^2$，得到
+\[
+ (x,y)=\left(\frac{2ab}{a^2+b^2},\frac{a^2-b^2}{a^2+b^2}\right),
+ \quad a>b>0,\ (a,b)=1,
+\]
+其中 $a,b$ 一奇一偶，再允许交换坐标及变号。补入轴上四点即为全部有理点。另一等价参数化为 $((1-t^2)/(1+t^2),2t/(1+t^2))$（$t\in\mathbb Q$），外加 $(-1,0)$。
+在 $\mathbb F_p$ 上枚举 $y=j$，求 $x^2\equiv1-j^2\pmod p$。当 $p=5$ 时平方剩余为 $0,1,4$，$j=0,1,2,3,4$ 给出 $1,0,2,2,0$，所以单位圆恰为 $(\pm1,0),(0,\pm1)$。这里的正负均在剩余类意义下理解。
+
+\subsection{仿射变换与正交变换}
+实仿射变换定义为 $Y=AX+B$，其中 $A$ 可逆、$B$ 为常列。用齐次列 $\bar X=(X',1)'$ 表示，则
+\[
+ \bar Y=\bar A\bar X,\quad
+ \bar A=\begin{pmatrix}A&B\\0&1\end{pmatrix},\quad
+ \bar A^{-1}=\begin{pmatrix}A^{-1}&-A^{-1}B\\0&1\end{pmatrix}.
+\]
+原书把 $A$ 为正交阵的仿射变换称为正交变换，此处沿用该术语（即欧氏等距变换，允许平移）。
+\paragraph{命题1.1}
+恒等映射对应 $(I,0)$；复合对应 $(A_1A,A_1B+B_1)$；逆对应 $(A^{-1},-A^{-1}B)$。三者均保持线性部分可逆，因此全部仿射变换在复合下组成群。若存在仿射变换把 $\Gamma_1$ 送到 $\Gamma_2$，称二者仿射等价；恒等、逆、复合分别给出反身、对称、传递性。
+\paragraph{命题1.2}
+正交阵的乘积及逆仍为正交阵，单位阵也正交；由上式知全部正交变换亦组成群。两图形可由正交变换互相得到时称度量等价。正交变换保持距离，因为两点之差变为 $A(X_1-X_2)$，其平方范数不变。任意仿射变换保持的图形性质称仿射性质，任意正交变换保持的图形性质称度量性质。度量等价必推出仿射等价，反向不一定成立。
+
+\subsection{实二次超曲面的分类}
+设 $A$ 为非零实对称 $n$ 阶阵、$b$ 为常列、$c\in\mathbb R$。二次超曲面由
+\[
+ f(X)=X'AX+2b'X+c=0
+\]
+定义。令 $G=\begin{pmatrix}A&b\\b'&c\end{pmatrix}$，则 $f=\bar X'G\bar X$。
+在仿射换元 $X=QY+h$ 下，$G$ 合同变为
+\[
+ \begin{pmatrix}
+ Q'AQ&Q'(Ah+b)\\
+ (Ah+b)'Q&h'Ah+2b'h+c
+ \end{pmatrix}.
+\]
+因 $Q$ 可逆且 $A\ne0$，新的二次项仍非零，故二次超曲面在仿射变换下仍为二次超曲面。
+\paragraph{引理1}
+非零 $u\in\mathbb R^m$ 可经正交变换化为 $(\|u\|,0,\ldots,0)'$。将 $u/\|u\|$ 扩充为标准正交基，取基列阵 $T$，则 $T'u$ 即为所求。
+\subsubsection{度量标准方程}
+利用实对称阵正交对角化，令 $T'AT=\operatorname{diag}(\lambda_1,\ldots,\lambda_r,0,\ldots,0)$，其中 $r\ge1$ 为秩，前 $p$ 个特征值正，余下 $r-p$ 个负。换元 $X=TY$ 后线性项系数为 $b^*=T'b$。对 $i\le r$ 配平方，取 $z_i=y_i+b_i^*/\lambda_i$，常数变为
+$c_*=c-\sum_{i=1}^r(b_i^*)^2/\lambda_i$。
+若零特征空间中的线性项全为零，则余下方程为
+\[
+ q(z)+c_*=0,\qquad
+ q(z)=\sum_{i=1}^p\mu_i z_i^2-\sum_{i=p+1}^r\mu_i z_i^2,\quad \mu_i>0.
+\]
+整体乘非零常数不改变零点集；必要时变号使 $p\ge r-p$。当 $c_*=0$ 得原书式(4)；当 $c_*\ne0$ 可除以 $|c_*|$ 归一化常数为 $\pm1$，得式(5)；当正负项数相等时可交换两组并变号，固定常数为 $+1$，得式(6)。
+若零特征空间线性项不全零，令 $d=(\sum_{i=r+1}^n(b_i^*)^2)^{1/2}>0$，用引理1将其旋转到第 $r+1$ 个方向，再平移该坐标吸收 $c_*$，所得方程为 $\sum_{i\le r}\lambda_i z_i^2+2dz_{r+1}=0$。整体除以 $d$，得到原书式(7)
+\[
+ q(z)+2z_{r+1}=0,\qquad r<n .
+\]
+这里除以 $d$ 只改变方程代表元，不是缩放欧氏空间坐标。其余不出现的坐标为自由坐标。
+\paragraph{平面与空间标准方程}
+下列均取所有 $\lambda_i,\mu_i>0$；用 $x,y,z$ 记标准坐标。原书平面九种、空间十七种列式全部保留，但它们是方程类型而非彼此不同的零点集等价类：各种无实轨迹方程均表示空集，平方为零表示一条直线或一个平面，并非两个不同几何对象。
+\begin{center}
+\begin{tabular}{ll}
+\hline
+平面标准方程 & 几何图形\\
+\hline
+$\lambda_1x^2+\lambda_2y^2=0$ & 点\\
+$\lambda_1x^2-\mu_2y^2=0$ & 两条相交直线\\
+$\lambda_1x^2+\lambda_2y^2=1$ & 椭圆\\
+$\lambda_1x^2+\lambda_2y^2=-1$ & 空集\\
+$\lambda_1x^2-\mu_2y^2=1$ & 双曲线\\
+$\lambda_1x^2+2y=0$ & 抛物线\\
+$\lambda_1x^2=1$ & 两条平行直线\\
+$\lambda_1x^2=-1$ & 空集\\
+$x^2=0$ & 一条直线\\
+\hline
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tabular}{ll}
+\hline
+空间标准方程 & 几何图形\\
+\hline
+$\lambda_1x^2+\lambda_2y^2+\lambda_3z^2=0$ & 点\\
+$\lambda_1x^2+\lambda_2y^2+\lambda_3z^2=-1$ & 空集\\
+$\lambda_1x^2+\lambda_2y^2+\lambda_3z^2=1$ & 椭球面\\
+$\lambda_1x^2+\lambda_2y^2-\mu_3z^2=0$ & 锥面\\
+$\lambda_1x^2+\lambda_2y^2-\mu_3z^2=-1$ & 双叶双曲面\\
+$\lambda_1x^2+\lambda_2y^2-\mu_3z^2=1$ & 单叶双曲面\\
+$\lambda_1x^2+\lambda_2y^2=0$ & 直线\\
+$\lambda_1x^2+\lambda_2y^2=-1$ & 空集\\
+$\lambda_1x^2+\lambda_2y^2=1$ & 椭圆柱面\\
+$\lambda_1x^2+\lambda_2y^2+2z=0$ & 椭圆抛物面\\
+$\lambda_1x^2-\mu_2y^2=0$ & 两相交平面\\
+$\lambda_1x^2-\mu_2y^2=-1$ & 双曲柱面\\
+$\lambda_1x^2-\mu_2y^2+2z=0$ & 双曲抛物面\\
+$x^2=0$ & 平面\\
+$\lambda_1x^2=-1$ & 空集\\
+$\lambda_1x^2=1$ & 两平行平面\\
+$\lambda_1x^2+2y=0$ & 抛物柱面\\
+\hline
+\end{tabular}
+\end{center}
+\subsubsection{仿射标准方程}
+进一步使用可逆坐标缩放 $u_i=\sqrt{\mu_i}z_i$（$1\le i\le r$），其余坐标不动；线性项情形再置 $u_{r+1}=2z_{r+1}$。于是得到四类原书标准方程
+\begin{align*}
+ Q(u)&=0 &&(p\ge r-p),\\
+ Q(u)&=\pm1 &&(p>r-p),\\
+ Q(u)&=-1 &&(p=r-p),\\
+ Q(u)+u_{r+1}&=0 &&(r<n,\ p\ge r-p),
+\end{align*}
+其中 $Q(u)=\sum_{i=1}^pu_i^2-\sum_{i=p+1}^ru_i^2$。不同正负惯性指数及零特征空间上的非零线性项区分二次多项式的仿射标准类型（允许整体乘非零标量）。原书称上述各类所定义的零点集均彼此不等价，这对退化实零点集不严谨，例如不同秩的正定型加1均无实零点。故本稿区分标准方程的分类与实际图形的分类；对空集及退化图形须合并重复表示。
+
+\subsection{多元函数的极值}
+记 $h=X-P$，$\rho=\|h\|$。原书引理2假设 $f$ 在内点 $P$ 的一个球形邻域内有连续三阶偏导数。正确的二阶 Taylor 公式为
+\[
+ f(P+h)=f(P)+\nabla f(P)'h+\tfrac12 h'H_f(P)h+o(\rho^2).
+\]
+其中 $H_f(P)=(\partial_i\partial_j f(P))$。原MD在 Hessian 二次项前漏掉 $1/2$，此处按一元函数 $g(t)=f(P+th)$ 的 Taylor 公式修正；这不改变正负定性判据。三阶连续偏导保证余项为 $O(\rho^3)=o(\rho^2)$，二阶连续偏导实际上也足够。
+\paragraph{引理3}
+实对称阵 $H$ 正定时，取其最小特征值 $c>0$，由正交对角化得 $h'Hh\ge c\|h\|^2$；负定时同理有 $h'Hh\le-c\|h\|^2$。不定时存在分别对应正、负特征值的非零向量 $u,v$，使 $u'Hu>0,v'Hv<0$。
+\paragraph{命题1.3}
+若 $P$ 是驻点（$\nabla f(P)=0$），且满足引理2条件，则 Hessian 正定时为严格局部极小点，负定时为严格局部极大点，不定时不是极值点。
+证明：正定时 $\Delta f/\rho^2\ge c/2+o(1)>0$（充分小的非零 $\rho$），负定同理。若不定，沿 $h=\varepsilon u$ 与 $h=\varepsilon v$，分别有 $\Delta f=\varepsilon^2(u'Hu/2+o(1))>0$ 和 $\Delta f=\varepsilon^2(v'Hv/2+o(1))<0$，故任意邻域均有较大及较小函数值。半定情形或零 Hessian 不可仅凭二阶项下结论；例如 $x^4$ 与 $-x^4$ 在原点 Hessian 均为0而极值类型相反。
+
+\subsection*{习题一}
+\paragraph{1. 有限域零点}
+模5的平方为 $0,1,4$。$x^2+y^2+1=0$ 要求两平方之和为4，仅有 $0+4,4+0$。全部点为 $(0,2),(0,3),(2,0),(3,0)$；逐点代入验证。
+\paragraph{2. 仿射等价标准图形}
+将前面的度量标准方程中全部正系数归一化为1（含负平方项的绝对值），线性项可归一为 $y$ 或 $z$。平面得到点、两相交直线、椭圆、空集、双曲线、抛物线、两平行直线、一条直线共八种标准图形。空间得到点、空集、椭球、锥面、双叶及单叶双曲面、直线、椭圆柱面、椭圆抛物面、两相交平面、双曲柱面、双曲抛物面、平面、两平行平面、抛物柱面共十五种标准图形。这里合并了重复空集；原书完整方程清单见前两表。各非退化标准式的惯性及线性项区别见上节，退化线性图形按实际点集辨认。
+\paragraph{3. 三种非退化二次曲线不等价}
+椭圆有界，而双曲线、抛物线无界；可逆仿射变换及逆均将有界集送到有界集，故椭圆不同于后二者。双曲线有两个连通分支，抛物线只有一个；仿射变换为同胚，保持连通分支数，故二者也不等价。
+\paragraph{4. 仿射超平面}
+非恒定一次式为 $f=a'X+b$，$a\ne0$。将非零线性泛函 $a'$ 扩充为可逆矩阵的第一行，再把第一坐标平移 $b$，超平面化为 $y_1=0$。故任意域上全部仿射超平面属于一个仿射等价类。
+\paragraph{5. 四维有限域超平面}
+在 $\mathbb F_3$ 中原式为 $x_1+x_2-x_3-x_4=0$，故全部点为
+\[
+ \{(-u+v+w,u,v,w):u,v,w\in\mathbb F_3\}.
+\]
+三个自由坐标给出 $3^3=27$ 个互异点。
+\paragraph{6. 平行超平面}
+在 $Y=AX+B$ 下，逆代 $X=A^{-1}(Y-B)$，原方程 $a'X+a_0=0$ 变为
+$a'A^{-1}Y+a_0-a'A^{-1}B=0$。因 $a'\ne0$ 且 $A$ 可逆，仍是超平面。若另一法向量 $b'=ka'$ 且 $b_0\ne ka_0$，则新法向量仍有同一比例，而新常数之差为
+$(b_0-b'A^{-1}B)-k(a_0-a'A^{-1}B)=b_0-ka_0\ne0$，故仍平行。
+\paragraph{7. 三次函数的极值}
+$f=y^3-x^3+3x^2+3y^2-9y$，梯度为 $(-3x^2+6x,3y^2+6y-9)'$，故驻点为 $(0,1),(0,-3),(2,1),(2,-3)$。Hessian 为 $\operatorname{diag}(6-6x,6y+6)$。在 $(0,1)$ 为正定，得严格局部极小值 $-5$；在 $(2,-3)$ 为负定，得严格局部极大值31；另两点 Hessian 不定，为鞍点。函数在整个平面无全局最大、最小值，因为沿固定 $y$ 的直线令 $x\to\pm\infty$，函数值分别趋向 $\mp\infty$。
+
+\section{$n$维射影空间}
+\subsection{齐次坐标与无穷远点}
+在 $K^{n+1}\setminus\{0\}$ 上定义 $a\sim b$ 当且仅当 $b=\lambda a$（$\lambda\in K^\times$）。反身性取 $\lambda=1$，对称性取倒数，传递性取乘积。因此它是等价关系，等价类的集合称为 $n$ 维射影空间，记为原书的 $P(K)^n$（亦记 $\mathbb P^n(K)$）。点的齐次坐标写作 $[a_1:\cdots:a_{n+1}]$，同时乘任意非零标量代表同一点，全零坐标不允许。
+在最后一个坐标非零的开片上有双射
+\[
+ [a_1:\cdots:a_{n+1}]
+ \longmapsto(a_1/a_{n+1},\ldots,a_n/a_{n+1}),
+\]
+其逆为 $(x_1,\ldots,x_n)\mapsto[x_1:\cdots:x_n:1]$。最后坐标为零的点构成无穷远超平面，与 $P(K)^{n-1}$ 对应（$n\ge1$）。实射影直线是实数轴添加一个无穷远点 $[1:0]$；实射影平面添加无穷远直线 $[a:b:0]$，每个点代表一类平行直线方向。实射影三维空间同理添加无穷远平面。
+\subsection{射影代数曲面及齐次化}
+若 $F$ 是 $n+1$ 元 $d$ 次齐次多项式，则 $F(\lambda a)=\lambda^dF(a)$，因此零点条件不依赖齐次坐标代表元。定义
+\[
+ \operatorname{PV}(F)=\{[a_1:\cdots:a_{n+1}]:F(a_1,\ldots,a_{n+1})=0\}.
+\]
+非零一次齐次多项式定义射影超平面。对实数域等特征不为2的域，二次齐次多项式可写为 $X'AX$，$A$ 对称；若推广到特征2的一般域，不应无条件采用对称矩阵乘积表示含交叉项的全部二次式。
+设非零仿射多项式 $f=\sum_\alpha c_\alpha x^\alpha$ 的总次数为 $m$，其齐次化为
+\[
+ \widetilde f(x,z)=\sum_\alpha c_\alpha x^\alpha z^{m-|\alpha|}
+ =z^mf(x_1/z,\ldots,x_n/z).
+\]
+右端是清除分母后的形式多项式，在 $z=0$ 处按左端定义。对 $z\ne0$，齐次化的零点与仿射零点一一对应；对 $z=0$，仅剩 $f$ 的最高次齐次分量。原书称 $\operatorname{PV}(\widetilde f)$ 为射影完备化；此处指由给定方程得到的代数扩充，并非断言其所有实无穷远点均为仿射实点的拓扑极限。例如 $x^2+1=0$ 在实仿射平面无点，而齐次化 $x^2+z^2=0$ 有射影点 $[0:1:0]$。
+对二次式 $f(x)=x'Ax+2b'x+c$，齐次化为
+$\widetilde f(x,z)=x'Ax+2zb'x+cz^2$，矩阵为 $\begin{pmatrix}A&b\\b'&c\end{pmatrix}$。
+
+\subsection{射影变换}
+任意可逆 $(n+1)$ 阶矩阵 $A$ 定义射影变换 $[X]\mapsto[AX]$。由于 $A$ 可逆，$AX$ 非零；更换代表元只使像同倍缩放，故良定义。
+\paragraph{命题2.1}
+两个可逆阵 $A,B$ 定义同一射影变换当且仅当 $B=\rho A$，其中 $\rho\ne0$。充分性由齐次坐标定义得到。必要性：对各 $e_i$ 有 $Be_i=\rho_iAe_i$；再对 $\sum_i e_i$ 使用同一射影变换，得到 $\sum_i\rho_iAe_i=\rho\sum_iAe_i$。因 $Ae_i$ 为基，故全部 $\rho_i=\rho$，即 $B=\rho A$。
+\paragraph{命题2.2}
+恒等、复合、逆分别由 $I,AB,A^{-1}$ 定义，故全体射影变换组成群。两个图形若可由某射影变换互相得到，称射影等价；由群性质知这是等价关系。实射影变换群亦可写为 $GL_{n+1}(\mathbb R)/(\mathbb R^\times I)$。
+\subsection{实射影二次曲面的分类}
+对二次齐次式 $F=X'AX$，由实二次型的惯性定理，存在可逆 $T$ 使
+$T'AT=\operatorname{diag}(I_p,-I_q,0)$。令 $X=TY$，得到
+\[
+ y_1^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_{p+q}^2=0.
+\]
+因整体变号不改变零点集，可取 $p\ge q$，$r=p+q$；原MD的 $p\ge p-r$ 按此前推导修正为 $p\ge r-p$。惯性定理保证 $(p,q)$ 在合同下不变（整体乘负标量时交换），从而得到标准方程类型。须与实际实点集的射影等价分类区分，不能仅由不同矩阵惯性无条件推导不同零点集。
+在实射影平面中，五种非零二次齐次标准方程为
+\begin{align*}
+ y_1^2+y_2^2+y_3^2&=0 &&\text{（空集）},\\
+ y_1^2+y_2^2-y_3^2&=0 &&\text{（非退化实二次曲线）},\\
+ y_1^2+y_2^2&=0 &&\text{（一个点）},\\
+ y_1^2-y_2^2&=0 &&\text{（两条相交射影直线）},\\
+ y_1^2&=0 &&\text{（一条射影直线）}.
+\end{align*}
+平面椭圆、双曲线、抛物线的齐次化分别为
+$x^2+y^2-z^2=0,\ x^2-y^2-z^2=0,\ x^2+yz=0$。
+第二式整体变号并重排变量即得第一式；第三式令 $y=u+v,z=u-v$ 后也得到 $x^2+u^2-v^2=0$。故三者的射影代数扩充彼此射影等价。
+
+\subsection*{习题二}
+\paragraph{1. 射影三维空间的仿射开片}
+$[a:b:c:d]$、$d\ne0$ 映为 $(a/d,b/d,c/d)$，逆为 $(x,y,z)\mapsto[x:y:z:1]$，两式复合为恒等。补集 $[a:b:c:0]$ 对应非零方向向量的标量等价类，即通过原点的全部直线的方向点，构成无穷远平面。
+\paragraph{2. 平面二次曲线的齐次化}
+按上一节原书九种标准方程类型，取系数归一化后的代表，齐次化及所得射影类型如下：
+\begin{center}
+\begin{tabular}{lll}
+\hline
+仿射方程 & 齐次化方程 & 射影类型\\
+\hline
+$x^2+y^2=0$ & $x^2+y^2=0$ & 点\\
+$x^2-y^2=0$ & $x^2-y^2=0$ & 两相交直线\\
+$x^2+y^2=1$ & $x^2+y^2-z^2=0$ & 非退化曲线\\
+$x^2+y^2=-1$ & $x^2+y^2+z^2=0$ & 空集\\
+$x^2-y^2=1$ & $x^2-y^2-z^2=0$ & 非退化曲线\\
+$x^2+y=0$ & $x^2+yz=0$ & 非退化曲线\\
+$x^2=1$ & $x^2-z^2=0$ & 两相交直线\\
+$x^2=-1$ & $x^2+z^2=0$ & 点\\
+$x^2=0$ & $x^2=0$ & 直线\\
+\hline
+\end{tabular}
+\end{center}
+非退化三式的显式变换见前文；其余只需重排变量。平行直线在射影平面中相交于无穷远点。两种原来均无实轨迹的方程齐次化后却分别为空集及一个点，说明齐次化是对指定多项式的操作，不能仅从其实零点集唯一确定射影扩充。
+\paragraph{3. 射影三维空间的二次曲面}
+按秩 $r=1,2,3,4$ 和非负惯性指数 $p\ge q$，所有非零二次齐次式的标准类型为：
+\begin{align*}
+ r=1:\quad &x_1^2=0;\\
+ r=2:\quad &x_1^2+x_2^2=0,\quad x_1^2-x_2^2=0;\\
+ r=3:\quad &x_1^2+x_2^2+x_3^2=0,\quad
+ x_1^2+x_2^2-x_3^2=0;\\
+ r=4:\quad &x_1^2+x_2^2+x_3^2+x_4^2=0,\\
+ &x_1^2+x_2^2+x_3^2-x_4^2=0,\\
+ &x_1^2+x_2^2-x_3^2-x_4^2=0.
+\end{align*}
+几何类型依次为平面、直线、两相交平面、点、二次锥面、空集、非退化椭圆型射影二次曲面、非退化双曲型射影二次曲面。
+最后两种非退化曲面可由是否含射影直线区分：$(3,1)$ 型的全迷向子空间维数至多1（投影到负平方坐标必须单射），而 $(2,2)$ 型存在二维全迷向子空间 $x_1=x_3,x_2=x_4$。锥面存在唯一奇点，非退化曲面无奇点；亦可用锥面顶点处包含多条生成直线而非退化含直线的曲面上任一点仅有两条生成直线来区别其点集。其余退化类型由空性、射影线性维数或是否为平面并集区分。
+\paragraph{4. 有限域射影超平面}
+模3原式化为 $x_1+x_2-x_4=0$。取第一个非零坐标为1，每个射影点恰有一个这种代表。完整点集为
+\[
+ \{[1:u:v:1+u]:u,v\in\mathbb F_3\}
+ \ \cup\ \{[0:1:v:1]:v\in\mathbb F_3\}
+ \ \cup\ \{[0:0:1:0]\}.
+\]
+三部分分别有9、3、1个点，互不重叠，共13个点。亦可由三维向量核的 $3^3-1$ 个非零向量除以每个点的两个非零代表得到13。
+% 第十二轮最终断点：MD 601--800文件3052行，第十二章张量与外代数。
+
+
+
+% 第十三轮：MD 601--800文件3052--4224行；第十二章四节独立整理与校勘。
+\chapter{张量积与外代数}
+\section{多重线性映射}
+\subsection{线性空间的对偶空间}
+设 $V$ 为域 $K$ 上的 $n$ 维线性空间，取基 $\varepsilon_i$。任一线性函数 $f:V\to K$ 由 $f(\varepsilon_i)$ 唯一确定；任意给定这些值，按基展开即可定义相应的唯一线性函数。全体线性函数构成对偶空间 $V^*$，其加法与数乘逐向量定义。
+令 $f^i(\varepsilon_j)=\delta_{ij}$，则 $f^i$ 为对偶基：若 $\sum_i a_if^i=0$，代入 $\varepsilon_j$ 得 $a_j=0$；任意 $f=\sum_i f(\varepsilon_i)f^i$，因为两边在各基向量上相等。因此 $\dim V^*=n$。
+对 $\alpha\in V$ 定义 $\alpha^*(f)=f(\alpha)$，则 $\alpha^*\in V^{**}$。映射 $\sigma:\alpha\mapsto\alpha^*$ 线性，因为对任一 $f$ 有
+\[
+ (k\alpha+l\beta)^*(f)=kf(\alpha)+lf(\beta).
+\]
+若 $\alpha^*=0$，代入所有对偶基函数知 $\alpha$ 的各坐标均为零，故 $\sigma$ 单射；有限维且两边维数相等，故为同构。此自然同构不依赖基的选择。
+\subsection{多重线性映射}
+映射 $f:V_1\times\cdots\times V_k\to W$ 若固定其余变元时对任一变元线性，则称为 $k$ 重线性映射；$W=K$ 时称多重线性函数。其全体记为 $\mathcal L(V_1,\ldots,V_k;W)$，在逐点加法、数乘下成为线性空间。
+在 $V_j$ 内取基 $\varepsilon_{j,i}$，若 $v_j=\sum_i x_{j,i}\varepsilon_{j,i}$，反复应用线性性得到
+\[
+ f(v_1,\ldots,v_k)=
+ \sum_{i_1,\ldots,i_k}
+ \left(\prod_{j=1}^k x_{j,i_j}\right)
+ f(\varepsilon_{1,i_1},\ldots,\varepsilon_{k,i_k}).
+\]
+故映射由基向量组上的取值唯一决定；反之任意指定这些值，按此式定义即得多线性映射。若各空间有限维且 $\dim V_j=n_j,\dim W=d$，其空间维数为 $d\prod_jn_j$。
+\paragraph{命题1.1}
+取 $U,V$ 的基 $\varepsilon_i,\eta_j$ 及对偶基 $f^i,g^j$，则
+\[
+ h_{ij}(u,v)=f^i(u)g^j(v)
+\]
+构成 $\mathcal L(U,V;K)$ 的基。因为在基向量对上 $h_{ij}(\varepsilon_a,\eta_b)=\delta_{ia}\delta_{jb}$，分别证明无关性与生成性，且维数为 $mn$。
+\paragraph{命题1.2}
+定义 $\varphi:U\times V\to\mathcal L(U^*,V^*;K)$，
+$\varphi(u,v)(f,g)=f(u)g(v)$。逐点检验可知其为双线性映射。由有限维自然同构及命题1.1，$\varphi(\varepsilon_i,\eta_j)$ 正是相应双线性函数空间的一组基。
+\subsection*{习题一}
+\paragraph{1--4. 多线性实例}
+1. 三维叉乘的各坐标为两个变量组的分量乘积之差，分别固定一组即线性。
+2. 矩阵乘法满足 $(aA+bC)B=aAB+bCB$ 与 $A(aB+bD)=aAB+bAD$，故双线性。
+3. 行列式按列的完全展开每项恰含各列一个元素，故对每列线性。
+4. 迹为线性函数，复合矩阵乘法得到 $\operatorname{Tr}(AB)$ 双线性；矩阵为 $m\times n,n\times m$ 时也成立。
+\paragraph{5. 矩阵空间的对偶基}
+$\ell^{ij}(A)=a_{ij}=\operatorname{Tr}(E_{ji}A)$。因 $\ell^{ij}(E_{kl})=\delta_{ik}\delta_{jl}$，这正是所求对偶基。
+\paragraph{6. 双线性函数基}
+对 $A\in M_{m,n}(K),B\in M_{n,m}(K)$，函数 $h_{ij,kl}(A,B)=a_{ij}b_{kl}$ 构成基，其中 $1\le i,l\le m,1\le j,k\le n$，维数 $m^2n^2$。
+\paragraph{7. 有限域}
+$(\mathbb F_3^4)^*$ 的基为四个坐标函数。原MD第二问写为 $\mathcal L(\mathbb F_2^3,\mathbb F_3^2)$，两空间没有共同的给定标量域，原定义下无意义。若第二个域应为 $\mathbb F_2$，则六个函数 $x_i y_j$（$1\le i\le3,1\le j\le2$）为 $\mathbb F_2$ 上的一组基；若均应为 $\mathbb F_3$，同式给出 $\mathbb F_3$ 上的基。原印刷域标记待核。
+
+\section{线性空间的张量积}
+\subsection{定义与存在唯一性}
+域 $K$ 上空间 $U,V$ 的张量积是空间 $W$ 与双线性映射 $\varphi:U\times V\to W$，满足：对任意双线性映射 $f:U\times V\to P$，存在唯一线性映射 $\tau:W\to P$ 使 $f=\tau\circ\varphi$。记 $\varphi(u,v)=u\otimes v$，$W=U\otimes V$。
+\paragraph{命题2.1}
+若 $(W,\varphi),(W',\varphi')$ 均为张量积，由泛性质分别取得唯一线性映射 $\tau:W\to W'$ 与 $\rho:W'\to W$，满足 $\tau\varphi=\varphi'$、$\rho\varphi'=\varphi$。于是 $\rho\tau\varphi=\varphi$、$\tau\rho\varphi'=\varphi'$；唯一性说明两复合为各自恒等映射，故 $\tau$ 为唯一相容同构。
+双线性给出
+\[
+ \begin{aligned}
+ (a u+b u')\otimes v&=a(u\otimes v)+b(u'\otimes v),\\
+ u\otimes(a v+b v')&=a(u\otimes v)+b(u\otimes v'),\\
+ (a u)\otimes v&=a(u\otimes v)=u\otimes(a v).
+ \end{aligned}
+\]
+\paragraph{命题2.2}
+若 $\{\varepsilon_i\},\{\eta_j\}$ 分别为 $U,V$ 的基，且双线性映射 $\varphi$ 的各 $\varphi(\varepsilon_i,\eta_j)$ 构成 $W$ 的基，则 $(W,\varphi)$ 为张量积。
+证明：按基指定 $\tau(\varphi(\varepsilon_i,\eta_j))=f(\varepsilon_i,\eta_j)$，唯一线性延拓后，$\tau\varphi,f$ 在每个基对上相同，因双线性而处处相等。
+存在性：取具有形式基 $e_{ij}$ 的 $mn$ 维空间，定义
+\[
+ \varphi\left(\sum_i a_i\varepsilon_i,\sum_j b_j\eta_j\right)
+ =\sum_{ij}a_ib_je_{ij}.
+\]
+它双线性且满足命题2.2，因而构成张量积。命题1.2中的双线性函数空间提供另一具体实现。于是 $\varepsilon_i\otimes\eta_j$ 是基，$\dim(U\otimes V)=mn$。每个张量可表示为纯张量的有限和，但这种和式一般不唯一。
+\paragraph{命题2.3}
+存在自然同构 $U\otimes V\to V\otimes U$，$u\otimes v\mapsto v\otimes u$；亦有自然同构 $U\otimes(V\otimes W)\to(U\otimes V)\otimes W$，$u\otimes(v\otimes w)\mapsto(u\otimes v)\otimes w$。
+证明：分别将对应的张量积基一一映射，得到线性同构；将任意向量按基展开验证所给纯张量公式。注意交换同构不意味着同一空间内 $u\otimes v=v\otimes u$；例如独立的 $e_1,e_2$ 给出不同基张量。
+据此省略结合括号，多重张量积 $V_1\otimes\cdots\otimes V_k$ 的基由各因子基向量的有序张量积组成。
+\subsection{线性变换的张量积}
+给定 $A\in\operatorname{End}(U),B\in\operatorname{End}(V)$，映射 $(u,v)\mapsto Au\otimes Bv$ 双线性，故存在唯一线性变换 $A\otimes B$ 满足
+$(A\otimes B)(u\otimes v)=Au\otimes Bv$。
+\paragraph{命题2.4}
+对纯张量逐项计算并利用它们张成全空间，得到
+\[
+ \begin{aligned}
+ (A+A')\otimes B&=A\otimes B+A'\otimes B,\\
+ A\otimes(B+B')&=A\otimes B+A\otimes B',\\
+ (aA)\otimes B&=A\otimes(aB)=a(A\otimes B),\\
+ (A\otimes B)(A'\otimes B')&=(AA')\otimes(BB').
+ \end{aligned}
+\]
+特别地 $I_U\otimes I_V=I$；当两因子均可逆时，逆为 $A^{-1}\otimes B^{-1}$。
+若 $A=(a_{ij}),B=(b_{kl})$ 为各自基下的矩阵，基按 $(i,k)$ 字典顺序排列，则张量积的矩阵为分块阵 $(a_{ij}B)$，称 Kronecker 积。这是因为
+$(A\otimes B)(\varepsilon_j\otimes\eta_l)=\sum_{i,k}a_{ij}b_{kl}\varepsilon_i\otimes\eta_k$。
+\subsection*{习题二}
+\paragraph{1. 纯张量为零}
+若 $u=\sum a_i e_i,v=\sum b_j f_j$ 均非零，存在 $a_i,b_j$ 均非零，故 $u\otimes v$ 在相应基张量上的系数 $a_ib_j\ne0$，矛盾。
+\paragraph{2. 不能化为纯张量}
+$u\otimes v$ 的系数矩阵 $(a_i b_j)$ 秩至多1；题给 $e_1\otimes f_1+e_2\otimes f_2$ 的系数矩阵含二阶单位子式，秩为2，故不能表示为纯张量。
+\paragraph{3. Kronecker 积计算}
+原题 $A=\begin{pmatrix}2&-1\\3&0\end{pmatrix}$、
+$B=\begin{pmatrix}1&-1&1\\0&3&2\\-5&1&2\end{pmatrix}$。
+按题给顺序所得矩阵为
+\[
+ \begin{pmatrix}
+ 2&-2&2&-1&1&-1\\
+ 0&6&4&0&-3&-2\\
+ -10&2&4&5&-1&-2\\
+ 3&-3&3&0&0&0\\
+ 0&9&6&0&0&0\\
+ -15&3&6&0&0&0
+ \end{pmatrix}.
+\]
+即 $\begin{pmatrix}2B&-B\\3B&0\end{pmatrix}$。
+\paragraph{4. 交换后的张量积变换}
+$(u,v)\mapsto Bu\otimes Av$ 双线性，故由泛性质得到唯一线性变换，满足题给等式；它正是 $B\otimes A$。原题的圆点符号只作该变换的专用记号，不是普通复合。
+\paragraph{5. 特征值}
+分别取 $A,B$ 的特征向量基 $u_i,v_j$。则 $u_i\otimes v_j$ 为张量积基，其对应特征值为 $\lambda_i\mu_j$。这些乘积可能重复，应按基向量计重数。
+\paragraph{6. 相似与行列式}
+交换同构 $S(u\otimes v)=v\otimes u$ 满足 $S(A\otimes B)=(B\otimes A)S$，故相似。
+在代数闭包内分别将 $A,B$ 上三角化，张量积也相似于其上三角矩阵的张量积，由对角元乘积得
+$\det(A\otimes B)=(\det A)^n(\det B)^m$。两边属于原域，故原域内也成立，包括奇异情形。
+
+\section{张量}
+\subsection{张量的基本概念}
+设 $V$ 为 $n$ 维线性空间，$V(p)=V^{\otimes p}$，$V^*(q)=(V^*)^{\otimes q}$，约定零次张量积为 $K$。$(p,q)$ 型张量是 $V(p)\otimes V^*(q)$ 的元素。取基 $\varepsilon_i$ 与对偶基 $f^j$，可唯一展开为
+\[
+ a=\sum_{I,J}a^{i_1\cdots i_p}_{j_1\cdots j_q}
+ \varepsilon_{i_1}\otimes\cdots\otimes\varepsilon_{i_p}
+ \otimes f^{j_1}\otimes\cdots\otimes f^{j_q}.
+\]
+上标称逆变指标，下标称协变指标。维数为 $n^{p+q}$（零次情形维数1）。
+设新基 $\eta_i=\sum_k\varepsilon_k T_{ki}$，记 $S=T^{-1}$。其对偶基为 $g^j=\sum_l S_{jl} f^l$，因为 $g^j(\eta_i)=(ST)_{ji}$。反向为 $\varepsilon_k=\sum_i\eta_iS_{ik}$、$f^l=\sum_j T_{lj}g^j$。
+因此同一张量的新坐标为
+\[
+ \bar a^{i_1\cdots i_p}_{j_1\cdots j_q}
+ =\sum_{K,L}
+ \left(\prod_{h=1}^p S_{i_h k_h}\right)
+ \left(\prod_{h=1}^q T_{l_h j_h}\right)
+ a^{k_1\cdots k_p}_{l_1\cdots l_q}.
+\]
+此式将原基展开中的各因子分别代入新基表达式，再比较新基系数即得。特别地向量坐标按 $S$ 变换，线性函数坐标按 $T'$ 变换。对于一般张量，每个上标乘一个逆矩阵因子，每个下标乘一个正向矩阵因子；这就是张量坐标变换规律。
+\subsection{张量的加法和乘法}
+同型张量相加或数乘，按对应分量相加或乘标量，仍为同型张量。若 $a$ 为 $(p,q)$ 型、$b$ 为 $(r,s)$ 型，将 $a\otimes b$ 中的各 $V$ 因子移到各 $V^*$ 因子之前（使用指定的交换同构），得到 $(p+r,q+s)$ 型张量，分量为
+\[
+ c^{i_1\cdots i_p k_1\cdots k_r}_{j_1\cdots j_q l_1\cdots l_s}
+ =a^{i_1\cdots i_p}_{j_1\cdots j_q}
+ b^{k_1\cdots k_r}_{l_1\cdots l_s}.
+\]
+由张量积的线性性及交换、结合的自然同构，乘法满足分配律与结合律；但一般不交换。
+\subsection*{习题三}
+\paragraph{1. 欧氏空间的对偶向量基}
+令 $G_{ij}=(\varepsilon_i,\varepsilon_j)$ 为 Gram 矩阵。对非零列 $x$，$x'Gx=\|\sum_i x_i\varepsilon_i\|^2>0$，故 $G$ 可逆。取 $\eta^j=\sum_k\varepsilon_k(G^{-1})_{kj}$，则 $(\varepsilon_i,\eta^j)=\delta_{ij}$；这些向量构成基，且由非退化性知唯一。
+\paragraph{2. 对偶向量的过渡矩阵}
+令新基列为 $\bar{\mathcal E}=\mathcal E T$、$\bar{\mathcal H}=\mathcal H S$。由两组配对均为单位阵，得 $T'IS=I$，所以 $S=(T^{-1})'$。
+\paragraph{3. 混合张量的换基}
+按题给两组有序张量积基，过渡矩阵为
+$P=T^{\otimes p}\otimes S^{\otimes q}$。故新坐标列为
+$\bar X=P^{-1}X=(T^{-1})^{\otimes p}\otimes(T')^{\otimes q}X$。这里矩阵的张量积为 Kronecker 积；各坐标的指标顺序与题给基一致。
+
+\section{外代数}
+\subsection{线性结合代数与交错映射}
+若线性空间 $A$ 上有双线性的乘法且满足结合律，则称为线性结合代数。矩阵空间是实例；三维叉乘不满足结合律，例如
+$(e_1\times e_1)\times e_2=0$，而 $e_1\times(e_1\times e_2)=-e_2$。
+多线性映射 $f:V^r\to W$ 若任意两个变元相等时值为零，称交错映射。把相同两变元取为 $u+v$ 并展开，得到交换任意两变元使函数变号。在特征不为2时，反过来变号性质也推出交错；特征2时必须保留重复变元为零的条件。原书本节主体以数域为标量域。
+\paragraph{命题4.1}
+取基 $\varepsilon_1,\ldots,\varepsilon_n$，令 $\alpha_j=\sum_i a_{ij}\varepsilon_i$。对交错映射 $f$，多线性展开后重复指标项为零；将其余项按指标集合 $I=\{i_1<\cdots<i_r\}$ 分组，交换变号给出
+\[
+ f(\alpha_1,\ldots,\alpha_r)
+ =\sum_{|I|=r}\det(a_{i_h j})_{h,j=1}^r
+ f(\varepsilon_{i_1},\ldots,\varepsilon_{i_r}).
+\]
+因此交错映射由所有递增基指标上的取值唯一确定；当 $r>n$ 时只能为零映射。
+\subsection{外积空间}
+对 $1\le r\le n$，取形式基 $e_I$（$I$ 遍历 $r$ 元递增指标集合）定义 $E_r(V)$。约定 $E_0(V)=K$，$r>n$ 时为零空间。定义
+\[
+ \alpha_1\wedge\cdots\wedge\alpha_r
+ =\sum_{|I|=r}\det(a_{i_h j})_{h,j=1}^r e_I .
+\]
+\paragraph{命题4.2}
+此映射为交错映射，因为每个系数是关于各列多线性、重复列时为零的行列式。取 $\alpha_j=\varepsilon_{i_j}$（递增指标），所得外积恰为 $e_I$，故 $e_I=\varepsilon_{i_1}\wedge\cdots\wedge\varepsilon_{i_r}$。
+\paragraph{命题4.3}
+任意另一组基 $\eta_i$ 的递增基外积亦构成 $E_r(V)$ 的基。将每个 $\varepsilon_i$ 按 $\eta_i$ 展开，由命题4.2可将原基外积表示为这些新外积的组合，故它们张成全空间；个数为 $\binom nr$，等于维数，故为基。特别地 $\dim E_r(V)=\binom nr$。
+\paragraph{命题4.4}
+对任意交错映射 $g:V^r\to W$，存在唯一线性映射 $\sigma:E_r(V)\to W$ 满足
+$\sigma(\alpha_1\wedge\cdots\wedge\alpha_r)=g(\alpha_1,\ldots,\alpha_r)$。
+证明：对每个基 $e_I$ 指定 $\sigma(e_I)=g(\varepsilon_{i_1},\ldots,\varepsilon_{i_r})$ 后线性延拓，再应用命题4.1验证等式。基上的值已被强制规定，故唯一。这一泛性质也保证外积空间不依赖具体基，至唯一相容同构。
+\subsection{外积的乘法}
+\paragraph{命题4.5}
+存在唯一双线性映射 $E_r(V)\times E_s(V)\to E_{r+s}(V)$，满足
+\[
+ (\alpha_1\wedge\cdots\wedge\alpha_r)\wedge
+ (\beta_1\wedge\cdots\wedge\beta_s)
+ =\alpha_1\wedge\cdots\wedge\alpha_r
+ \wedge\beta_1\wedge\cdots\wedge\beta_s.
+\]
+构造：对于递增指标基 $e_I,e_J$，若 $I\cap J\ne\varnothing$，令乘积为0；否则令
+$e_I\wedge e_J=(-1)^{N(I,J)}e_{I\cup J}$，其中 $N(I,J)=|\{(i,j)\in I\times J:i>j\}|$。
+由双线性延拓唯一确定乘法。为验证任意纯外积上的等式，分别将 $\alpha,\beta$ 按原基展开；两边均关于全部 $r+s$ 个向量多线性，故只需对基向量验证，正好是上述规则。
+结合律同样只需在三组基外积上验证。若任意两指标集合相交，两种结合顺序均为零；若两两不交，两边符号指数均为 $N(I,J)+N(I,H)+N(J,H)$，因此相等。
+对齐次元素 $x\in E_r(V),y\in E_s(V)$，
+$x\wedge y=(-1)^{rs}y\wedge x$，因无公共指标时 $N(I,J)+N(J,I)=rs$，有公共指标时两边均为零。
+\paragraph{外代数}
+令 $E(V)=\bigoplus_{r=0}^n E_r(V)$，对各齐次分量应用上述乘法并求和，零次分量按标量乘法处理。乘法双线性且结合，单位元为 $1\in K$，故为线性结合代数，称为 $V$ 的外代数（亦记 $\bigwedge V$）。
+由二项式定理，
+$\dim E(V)=\sum_{r=0}^n\binom nr=2^n$。
+一阶外积满足 $u\wedge u=0$；一般齐次外积满足分次交换律，并非普通交换代数。
+\subsection*{习题四}
+\paragraph{1. 反对称矩阵给出的交错函数}
+若 $A'=-A$ 且 $\operatorname{char}K\ne2$，则 $X'AX=-X'AX$，故 $X'AX=0$，于是 $(X,Y)\mapsto X'AY$ 双线性且交错。
+原题写一般域，特征2下单凭 $A'=-A$ 不够，例如 $A=(1)$。补条件 $a_{ii}=0$ 后，展开 $X'AX$ 并合并成对项即可证明任意特征下交错。
+\paragraph{2. 最高次交错函数}
+由命题4.1，$f_\lambda(\alpha_1,\ldots,\alpha_n)=\lambda\det(a_{ij})$ 为唯一在给定基上取值 $\lambda$ 的交错函数。于是任意这样的 $g$ 必为 $\lambda f_1$。
+\paragraph{3、4. 线性映射的拉回}
+$g(\alpha_1,\ldots,\alpha_n)=f(A\alpha_1,\ldots,A\alpha_n)$ 对每个变元线性，因为 $A$ 及 $f$ 在该变元均线性；若两输入相等，则其像相等，交错性给出零值。此证明同时适用于自变换与不同空间之间的线性映射、标量值与一般向量值。
+\paragraph{5. 行列式与交错映射}
+设 $A$ 在基 $\varepsilon_i$ 下的矩阵为 $(a_{ij})$。由命题4.1，
+$g(\varepsilon_1,\ldots,\varepsilon_n)=f(A\varepsilon_1,\ldots,A\varepsilon_n)=\det(A)f(\varepsilon_1,\ldots,\varepsilon_n)$。
+由上一题 $g$ 交错，且最高次交错映射由这一基取值唯一确定，所以
+\[
+ f(A\alpha_1,\ldots,A\alpha_n)
+ =\det(A)f(\alpha_1,\ldots,\alpha_n).
+\]
+% 第十三轮断点：MD 601--800文件4225行，下册习题答案与提示。正文理论及本章21题独立解析已整理，原图与原印刷答案待对照。
+
+
+% 第十四轮：MD 601--800文件4225--4733行，书末习题答案与提示对照整理。
+\chapter*{书末习题答案与提示校勘}
+\addcontentsline{toc}{chapter}{书末习题答案与提示校勘}
+以下按书末MD的章、习题组和题号登记。已在正文给出完整推导的题目，仅保留答案、关键提示或差异说明；不重复整段证明。存在题面与书末提示冲突时，以可辨认题面为计算依据，印刷原件待核。
+\section*{第六章}
+\subsection*{习题一}
+\paragraph{3、6. 角度与单位向量}
+第3题三组夹角依次为 $\pi/2,\pi/4,\arccos(3/\sqrt{77})$。第6题所求单位向量为 $\pm(-4,0,-1,3)/\sqrt{26}$。点积、长度及正交方程已精确复算。
+\paragraph{9、10、13. 标准正交基}
+下表每一行的整数向量除以相应分母，即为一组标准正交基的向量。坐标均按题设基排列。
+\[
+\begin{array}{c|c|c}
+ \text{题号}&\text{向量}&\text{分母}\\ \hline
+ 9&(1,0,0,0,1)&\sqrt2\\
+ & (1,-2,0,2,-1)&\sqrt{10}\\
+ & (1,1,1,0,-1)&2\\ \hline
+ 10&(0,1,1,0,0)&\sqrt2\\
+ &(-2,1,-1,2,0)&\sqrt{10}\\
+ &(7,-6,6,13,5)&\sqrt{315}\\ \hline
+ 13(1)&(1,2,-1,0)&\sqrt6\\
+ &(4,-1,2,3)&\sqrt{30}\\
+ &(-36,39,42,33)&\sqrt{5670}\\ \hline
+ 13(2)&(2,1,0,1)&\sqrt6\\
+ &(-2,1,4,3)&\sqrt{30}\\
+ &(-2,2,-3,2)&\sqrt{21}
+\end{array}
+\]
+已精确核验各组 Gram 矩阵为单位阵、生成空间相同；第10题逐向量代回两个齐次方程，均成立。
+\paragraph{16. 扩充为正交矩阵}
+\[
+ T=\begin{pmatrix}
+ 1/3&-2/\sqrt6&0&\sqrt2/3\\
+ -2/3&0&1/\sqrt3&\sqrt2/3\\
+ 0&1/\sqrt6&-1/\sqrt3&\sqrt2/2\\
+ 2/3&1/\sqrt6&1/\sqrt3&\sqrt2/6
+ \end{pmatrix},\qquad T'T=I_4 .
+\]
+前两列恰为原题指定向量。
+\paragraph{18、19. QR及Cholesky分解}
+第18题对可逆矩阵的列基作 Gram--Schmidt 正交化、单位化，得 $A=QT$，$T$ 上三角且对角元正。原提示把原列基直接称作标准正交基，不准确，应称线性无关基。若 $Q_1T_1=Q_2T_2$，则 $Q_2'Q_1=T_2T_1^{-1}$ 同时正交且上三角、对角元正，故为单位阵，分解唯一。
+第19题先由正定性写 $A=B'B$，再对 $B$ 作上述分解，得 $A=T'T$。
+\paragraph{23、24. Legendre多项式}
+Rodrigues 公式中 $(x^2-1)^k$ 的低于 $k$ 阶导数在 $\pm1$ 为零。对 $0\le l<k$ 分部积分 $k$ 次，因 $(x^l)^{(k)}=0$，得 $\int_{-1}^1P_k(x)x^l\,\mathrm dx=0$。第24题按正交基展开 $xP_n$；对 $j<n-1$ 有 $(xP_n,P_j)=(P_n,xP_j)=0$，且奇偶性给出 $(xP_n,P_n)=0$。比较最高次系数并代入 $x=1$（Rodrigues 公式给出 $P_n(1)=1$），得到
+\[
+ (n+1)P_{n+1}(x)-(2n+1)xP_n(x)+nP_{n-1}(x)=0 .
+\]
+原MD中间项漏掉 $x$；例如 $n=1$ 时正确递推给出 $P_2=(3x^2-1)/2$。展开 $xP_n$ 时应使用含 $P_{n+1}$ 的空间 $\mathbb R[x]_{n+2}$。
+\subsection*{习题二}
+\paragraph{5. 证明提示}
+按维数归纳，使用本组第4题与第1题；具体论证见正文对应题。
+\paragraph{14. 五组正交对角化}
+以下给出书末过渡阵的列向量（每一列以其长度归一化），以及按该列顺序的对角元。避免将多个四阶矩阵排在同一行。
+\begin{enumerate}
+ \item $(2,1,-2)',(1,2,2)',(-2,2,-1)'$，分母均为3；$D=\operatorname{diag}(1,-2,4)$。
+ \item $(-2,1,0)',(2,4,5)',(-1,-2,2)'$，分母依次为 $\sqrt5,3\sqrt5,3$；$D=\operatorname{diag}(1,1,10)$。
+ \item $(1,1,1,1)',(-1,-1,1,1)',(-1,1,-1,1)',(1,-1,-1,1)'$，分母均为2；$D=\operatorname{diag}(5,-5,3,-3)$。
+ \item $(1,1,0,0)',(-1,1,2,0)',(1,-1,1,3)',(1,-1,1,-1)'$，分母依次为 $\sqrt2,\sqrt6,2\sqrt3,2$；$D=\operatorname{diag}(-4,-4,-4,8)$。
+ \item $(1,-1,0,0)',(1,1,-2,0)',(1,1,1,-3)',(1,1,1,1)'$，分母依次为 $\sqrt2,\sqrt6,2\sqrt3,2$；$D=\operatorname{diag}(0,0,0,4)$。
+\end{enumerate}
+五组均已按原题矩阵精确验证 $T'T=I$ 及 $T'AT=D$，原MD错位的小题标签按原矩阵次序恢复。
+\paragraph{15. 正交变数替换}
+四组书末答案如下，仍以 $X=TY$ 表示替换。
+\begin{align*}
+ T_1&=\tfrac13\begin{pmatrix}2&-2&-1\\2&1&2\\1&2&-2\end{pmatrix},
+ &D_1&=\operatorname{diag}(-1,2,5),\\
+ T_2&=\begin{pmatrix}-2/\sqrt5&2/(3\sqrt5)&-1/3\\1/\sqrt5&4/(3\sqrt5)&-2/3\\0&5/(3\sqrt5)&2/3\end{pmatrix},
+ &D_2&=\operatorname{diag}(2,2,-7),\\
+ T_3&=\tfrac1{\sqrt2}\begin{pmatrix}0&1&0&1\\0&1&0&-1\\1&0&1&0\\1&0&-1&0\end{pmatrix},
+ &D_3&=\operatorname{diag}(1,1,-1,-1),\\
+ T_4&=\tfrac12\begin{pmatrix}1&1&-1&-1\\1&-1&-1&1\\1&-1&1&-1\\1&1&1&1\end{pmatrix},
+ &D_4&=\operatorname{diag}(1,-3,-1,7).
+\end{align*}
+四组 $T_j'T_j=I$ 和 $T_j'A_jT_j=D_j$ 均经精确复算。第5题书末未另列答案，正文已有一般维数的解法。
+\paragraph{19(2)、25、27、28. 交换与正规性}
+19(2) 将正定阵 $A$ 正交化为 $D=\operatorname{diag}(\lambda_i)$，$\lambda_i>0$。由 $D^rB_1=B_1D^r$ 得 $(\lambda_i^r-\lambda_j^r)b_{ij}=0$。正实数的 $r$ 次幂单射，故 $DB_1=B_1D$。
+25. 令 $Z=A'X-\bar\lambda X$，用 $AA'=A'A$ 及 $AX=\lambda X$ 展开 $Z^*Z$ 即得0，故 $Z=0$。
+27. 使用正规阵的复特征空间及共轭特征向量，取实、虚部构造实二维正交不变块，再用正交补归纳。
+28. 正规阵在正交分解 $V=M\oplus M^\perp$ 下有矩阵 $\begin{pmatrix}B&C\\0&D\end{pmatrix}$。正规等式左上块给出 $BB'+CC'=B'B$，取迹知 $\operatorname{Tr}(CC')=0$，故 $C=0$，正交补不变。
+\subsection*{习题三、四}
+习题三6：对 $\beta\ne0$ 取 $\gamma=\alpha-(\alpha,\beta)\beta/(\beta,\beta)$，利用 $(\gamma,\gamma)\ge0$ 得 Cauchy--Schwarz 不等式（此处内积对第一变量线性）。
+24、25：由极分解等式 $A=BU$ 得 $AA^*=B^2$，使用半正定平方根唯一性；若矩阵奇异，酉因子本身不一定唯一。
+28：写 $A=A_1^2,B=B_1^2$，取正定平方根，令 $C=A_1B_1$，则 $CC^*=A_1^{-1}(AB)A_1$。
+习题四6：若两个特征向量的双线性配对非零，且变换保持该配对，则 $(\lambda\mu-1)(\alpha,\beta)=0$，故 $\mu=1/\lambda$；这里沿用原题的双线性配对，而非含共轭的厄米特内积。
+\section*{第七章}
+\paragraph{习题一13(3)}
+若变换 $\mathcal T(X)=T'XT$ 幂零，则存在 $k$ 使 $(T^k)'XT^k=0$ 对所有 $X$ 成立。令 $S=T^k$，取 $X=E_{ii}$，其第 $j$ 个对角元为 $s_{ij}^2$，故 $S=0$。原MD提示开头误将待证的矩阵幂零写成假设，应由变换幂零出发。
+\paragraph{习题二6}
+按原题八个矩阵，Jordan标准形依次为
+\begin{align*}
+ &(1)\ \operatorname{diag}(J_2(2),2),\\
+ &(2)\ \operatorname{diag}(J_2(1),1),\\
+ &(3)\ J_3(1),\\
+ &(4)\ \operatorname{diag}(J_3(1),1),\\
+ &(5)\ \operatorname{diag}(J_2(2),J_2(2)),\\
+ &(6)\ \operatorname{diag}(J_2(1),J_2(-1)),\\
+ &(7)\ J_n(1),\\
+ &(8)\ \operatorname{diag}(\alpha\zeta,\alpha\zeta^2,\ldots,\alpha\zeta^n),
+ \qquad \zeta=e^{2\pi i/n}.
+\end{align*}
+前六组已用原题矩阵重新求 Jordan 形；第1项书末MD误写特征值 $-1$，但原矩阵迹为6，特征多项式为 $(t-2)^3$，正确特征值为2。第7项由交替正负的对角换基将上邻对角元 $-1$ 改为1；第8项由单位根 Vandermonde 基对角化，书末 $\alpha\zeta^{k(n-1)}$ 与上式仅为排列次序不同，$\alpha=0$ 亦成立。
+\paragraph{习题二11--13}
+11. 限制与诱导变换的特征多项式相乘，故整体特征多项式分裂。两者无公共特征值时，按广义特征空间分解得到不变补空间，整体Jordan形为 $J_1,J_2$ 的直和；不能在有公共特征值时直接断言存在不变补空间。
+12. 非平凡Jordan链会产生二维不可对角化限制；排除后，各特征向量可组成基。任意两无关特征向量张成二维不变空间，其限制为厄米特，故所有特征值实，异特征空间正交。各特征空间内部再取标准正交基。
+13. 对 $F=\begin{pmatrix}A&C\\0&B\end{pmatrix}$，秩条件推出 $C(\ker B)\subseteq\operatorname{im}A$：投影 $\operatorname{im}F$ 到下半坐标的像为 $\operatorname{im}B$，其核包含 $\operatorname{im}A$，维数恰等于 $r(A)$。因 $B^2=A^2=0$，得 $ACB=0$，故 $F^3=0$。同理 $G^3=0$；题设又保证两者一、二次幂秩相同，由幂零Jordan块计数知相似。
+\section*{第八章}
+\paragraph{习题二9--11}
+9. 对互素模数使用中国剩余定理合并两同余根；整数多项式保持同余，故合并值为模乘积的根。
+10. 将首一 $f(x)$ 减去 $\prod_i(x-b_i)$，余下次数低于 $n$；代入两两不同的模 $p$ 根 $b_i$，在 $\mathbb F_p$ 上得到可逆 Vandermonde 系统，故全部系数为0。
+11. 由费马小定理 $x^{p-1}-1$ 的全部非零剩余类均为根，因而它等于 $\prod_{j=1}^{p-1}(x-\bar j)$；再乘 $x$，处理零剩余类。$p=2$ 也直接成立。
+\section*{第九章}
+\subsection*{习题一}
+\paragraph{1、2、3. 多项式除法}
+第1题两组 $(q,r)$：
+\[
+ (x/3-7/9,-26x/9-2/9),\quad
+ (x^2+x-1,7-5x).
+\]
+第2题：(1) $p=-m^2-1,q=m$；(2) $p=2-m^2,q=1$ 或 $m=0,p=q+1$。
+第3题：
+\begin{align*}
+ (q,r)&=(2x^4-6x^3+13x^2-39x+109,-327),\\
+ (q,r)&=(x^2-2ix-5-2i,-9+8i).
+\end{align*}
+除法结果已精确复算。
+\paragraph{4. 平移展开}
+分别令 $y=x-1,x+2,x+i$，结果为
+\begin{align*}
+ &y^5+5y^4+10y^3+10y^2+5y+1,\\
+ &y^4-8y^3+22y^2-24y+11,\\
+ &y^4-2iy^3-(1+i)y^2-5y+7+5i.
+\end{align*}
+\paragraph{5、6. 最大公因式及Bézout系数}
+第5题依次为 $x+1,1,x^2-2\sqrt2x-1$。
+第6题的 $(u,v,d)$ 第一、三项分别为
+\[
+ (-x-1,x+2,x^2-2),\quad
+ (-x-1,x^3+x^2-3x-2,1).
+\]
+第二项书末MD所列 $u=(1-x)/3,v=2x^2/3-2x/3-1$ 代回原题得
+$uf+vg=-16x^2/3+19x/3+7$，不是最大公因式1。正确的一组为
+\[
+ u=\frac{94x^2-65x-124}{1544},\qquad
+ v=\frac{-188x^3+130x^2+530x-665}{1544},\quad d=1.
+\]
+三组均经精确展开核对；正文已采用正确系数，原PDF印刷数字待核。
+\paragraph{7、16--18、21、22. 其他答案与提示}
+7. $t=-4,u=0$。
+16. $t=3,-15/4$，判别式为 $-(t-3)^2(4t+15)$。
+17. $4p^3+27q^2=0$。
+18. $A=1,B=-2$。
+21. 由 $f(1)=0$ 可直接写 $f(y)=(y-1)g(y)$，代入 $y=x^n$。
+22. 在数域内，取两个不同的非平凡三次单位根 $\omega,\omega^2$，有 $f_1(1)+\omega f_2(1)=f_1(1)+\omega^2f_2(1)=0$，相减得到两值均为零。
+\subsection*{习题二}
+\paragraph{1、2. 不可约及平方和}
+1. 五个多项式均在 $\mathbb Q[x]$ 不可约。第3项平移 $x=y+1$ 后用素数3的Eisenstein判据，第4项平移 $x=y-1$ 后用素数 $p$，第5项平移 $x=y+1$ 后用素数2。第2项直接用2；第1项无有理根。
+2. 非负多项式的实根重数均偶，非实根成共轭对，每个不可约实二次因子可配为两个平方之和。使用 $(g_1^2+h_1^2)(g_2^2+h_2^2)=(g_1g_2-h_1h_2)^2+(g_1h_2+h_1g_2)^2$ 归纳。
+\paragraph{6. 整系数因子的次数下界}
+原题首项条件MD漏否定，应为 $p\nmid a_0$；否则该结论不成立。取常数项被 $p$ 整除的不可约因子 $\varphi$，其余因子乘积 $g$ 常数项不被 $p$ 整除（因 $p^2\nmid a_n$）。在 $\mathbb F_p[x]$ 中 $\bar f$ 含因子 $x^{n-k}$，而 $\bar g(0)\ne0$，故 $x^{n-k}\mid\bar\varphi$，得 $\deg\varphi\ge n-k$。书末提示中 $p\mid b_{m-l}$ 亦应为 $p\nmid b_{m-l}$。
+\paragraph{8、10. 乘积恒等式与不可约判据}
+8(1) 将 $(x^{4n+2}-1)/(x-1)$ 的非实根配成二次因子，按角 $\theta=k\pi/(2n+1)$ 与 $\pi-\theta$ 成对，在 $x=i$ 处代入得到 $4^n\prod_{k=1}^n\cos^2\theta=1$，取正平方根即得所求。
+8(2) 对 $(x^{4n}-1)/(x^4-1)$ 同样配对，在 $x=1$ 处代入得到 $4^{n-1}\prod_{k=1}^{n-1}\sin^2(k\pi/(2n))=n$，取正平方根。
+10. 题设严格系数界说明所有复根 $\beta$ 均满足 $|\beta|>1$，因为 $|\beta|\le1$ 会使 $a_0\le\sum_{j\ge1}|a_j|$。若有两个正次数整系数因子，其常数项绝对值均严格大于1（根模乘积乘首项系数绝对值），与 $a_0$ 为素数矛盾。书末提示的 $|\beta_i|>0$ 应改为 $>1$。
+\subsection*{习题三}
+\paragraph{2、3. 实根分布}
+2(1) 设 $F=(x-1)f=nx^{n+1}-(n+1)x^n+1$，$F'=n(n+1)(x-1)x^{n-1}$。奇数 $n$ 时 $F$ 在1处取唯一零值；偶数 $n$ 时另有唯一负根。除去因子 $x-1$ 后，$f$ 分别有1、2个不同实根。
+2(2) 对 $n\ge2$ 且无重根的 $f=x^n+px+q$，偶数 $n$ 时导数仅有一个零点 $c$，最小值 $q-(n-1)c^n$，其符号决定0或2根。奇数 $n$ 且 $p\ge0$ 时严格单调，1根；若 $p<0$，令 $c=(-p/n)^{1/(n-1)}>0$，在 $-c,c$ 处的极值为 $q\pm(n-1)c^n$，当 $|q|<(n-1)c^n$ 时3根，否则1根。无重根排除等号。此方法避开书末Sturm公式中 $p=0$ 时的除零及中间项符号问题。
+3. 令 $\Delta=a^5-b^2$。若 $a\le0$，$f$ 单调（导数为 $5(x^4-3ax^2+a^2)$），故1根。若 $a>0$，置 $x=2\sqrt a\cos\theta$，有 $f(x)=2a^{5/2}\cos5\theta+2b$。四个临界点对应 $\theta=k\pi/5$（$k=1,\ldots,4$），其极值交替为 $2b\pm2a^{5/2}$，故 $\Delta>0$ 时5根，$\Delta<0$ 时1根；无重根假设排除 $\Delta=0$。
+\paragraph{5、6. Rolle定理与Hermite多项式}
+5. 由 $f(x)-a$ 的 $n$ 个互异实根知 $f'$ 有 $n-1$ 个互异实根，分割为 $n$ 个严格单调区间。每个区间的值域都包含 $a,b$，故包含介于两者之间的 $\lambda$，每个区间恰有一个解。
+6. 由题给 Rodrigues 公式得 $P_n=xP_{n-1}-(n-1)P_{n-2}$，并有 $P_n'=nP_{n-1}=xP_n-P_{n+1}$。相邻多项式无公共根；在中间多项式零点处相邻两项乘积为负；在 $P_n$ 的根处 $(P_nP_{n-1})'=nP_{n-1}^2>0$。所以 $P_n,\ldots,P_0=1$ 为Sturm序列，在两端的变号数差为 $n$，有 $n$ 个互异实根。
+\paragraph{7--9. 三个Sturm序列提示}
+7. $E_n,E_{n-1},-x^n/n!,-1$ 为一组Sturm序列：利用 $E_n-E_{n-1}=x^n/n!$，且 $E_{n-1}(0)=1$。两端变号数差在 $n$ 偶时为0、奇时为1。
+8. $F=2ff''-(f')^2$，$F'=2ff'''=12a_0f$。在 $F'$ 的实根处 $F=-(f')^2<0$，故 $F,F',1$ 构成Sturm序列（$F$ 的实根必为单根），两端变号数差为2。
+9. 由部分分式直接得
+\[
+ P_n(x)=\frac{(x+i)^{n+1}-(x-i)^{n+1}}{2i}.
+\]
+因此 $P_n=2xP_{n-1}-(x^2+1)P_{n-2}$，且 $P_n'=(n+1)P_{n-1}$。相邻无公共根，递推的负号及正因子 $x^2+1$ 给出中间根变号条件，故 $P_n,\ldots,P_0$ 为Sturm序列，有 $n$ 个互异实根。
+\section*{第十章}
+\paragraph{习题一11、12}
+11. 若多项式 $f$ 非零，数域无限，存在 $A$ 使 $f(A)\ne0$。考察 $f(tI+A)$ 和 $\det(tI+A)$，二者均为非零一元多项式，选 $t$ 避开全部根得到可逆矩阵处非零，矛盾。原MD中 $A(t)=tI+A(t\in K)$ 的标量参数应独立标注。
+12. 对可逆 $A,B$ 已有 $(AB)^*=B^*A^*$；固定可逆 $A$，应用题11于每个矩阵元素，推广到任意 $B$；再固定任意 $B$，同样推广到任意 $A$。此处 $*$ 指伴随矩阵，不是共轭转置。
+\paragraph{习题二1、2、3、4}
+1. 四个对称式分别为
+\begin{align*}
+ &\sigma_1\sigma_2-3\sigma_3,\\
+ &\sigma_1^2\sigma_2^2-4\sigma_1^3\sigma_3-4\sigma_2^3+
+ 18\sigma_1\sigma_2\sigma_3-27\sigma_3^2,\\
+ &\sigma_3^2+\sigma_3+\sigma_1^2\sigma_3-
+ 2\sigma_2\sigma_3+\sigma_2^2-2\sigma_1\sigma_3,\\
+ &\sigma_2^2-2\sigma_1\sigma_3+2\sigma_4.
+\end{align*}
+2. $-1679/625$。3. 三根可排列为等差级数当且仅当 $(x_1+x_2-2x_3)(x_1+x_3-2x_2)(x_2+x_3-2x_1)=0$。
+4. 对首一多项式除以 $x-x_1$，所得 $q(x)=b_1x^{n-1}+\cdots+b_n$，$b_1=1,b_i=x_1b_{i-1}+a_{i-1}$。韦达公式给出 $b_i=(-1)^{i-1}\sigma_{i-1}(x_2,\ldots,x_n)$；原MD误写指数 $i$，在 $i=1$ 时即与 $b_1=1$ 矛盾。
+\paragraph{习题二7、9、11--13}
+7. 数域特征零下方程为 $x^n+a=0$，$a$ 任意。
+9. 用 $x^{p-1}-1$ 在 $\mathbb F_p$ 的根与系数关系，或直接以非零剩余类乘法排列求方幂和。
+11. 由交换子方程取迹得 $s_k=-as_{k-1}=(-1)^kna^k$（$s_0=n$），特征零时由牛顿公式推出 $\chi_A(t)=(t+a)^n$。正特征下不能无条件推出，正文已给出限制及反例。
+12. 利用牛顿公式与行列式展开，见正文的生成函数证明。
+13. 令 $V_{ij}=\alpha_j^{i-1}$，则方幂和阵 $S=VV'$，而非混用未定义的 $A$。于是 $X'SX=\sum_j y_j^2$，其中 $y_j=\sum_i x_i\alpha_j^{i-1}$。共轭根的两项之和为 $2(l_j^2-m_j^2)$，原MD漏掉因子2。根互异使Vandermonde矩阵可逆，实坐标变换由实根处取值及共轭根处实虚部组成；正、负惯性指数分别为实根数加共轭对数、共轭对数，故符号差为实根数。
+\paragraph{习题三2、9}
+2. 对 $f=x^n+ax+b$（$n\ge2$），正文已由根乘积法证明
+\[
+ R(f,f')=n^nb^{n-1}+(-1)^{n-1}(n-1)^{n-1}a^n,\qquad
+ D(f)=(-1)^{n(n-1)/2}R(f,f').
+\]
+书末分块Sylvester矩阵的消元给出同一恒等式。
+9. 由 $x^n-1=(x-1)(1+\cdots+x^{n-1})$ 及判别式乘法性，得
+$D(1+\cdots+x^{n-1})=(-1)^{(n-1)(n-2)/2}n^{n-2}$。
+% 第十四轮断点：MD 601--800文件4733行书末已至末尾。连续后续底稿为零；此前正文遗漏、图形、原PDF及印刷答案终审仍待核验。
+
+\end{document}
