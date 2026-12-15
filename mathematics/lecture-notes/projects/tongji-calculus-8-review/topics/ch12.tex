@@ -1,0 +1,43 @@
+\section*{专题精讲：审敛、幂级数运算与误差}
+\markright{专题精讲：审敛、幂级数运算与误差}
+\addcontentsline{toc}{section}{专题精讲：审敛、幂级数运算与误差}
+\begin{theorybox}{莱布尼茨判别法与截断误差}
+若 $a_n\ge0$，$a_{n+1}\le a_n$ 且 $a_n\to0$，则 $\sum_{n=1}^\infty(-1)^{n-1}a_n$ 收敛。设其和为 $S$、前 $n$ 项和为 $S_n$，则 $|S-S_n|\le a_{n+1}$，余项的符号（非零时）与首个未取项相同。
+\end{theorybox}
+\textbf{证明.} 偶数部分和满足 $S_{2m+2}-S_{2m}=a_{2m+1}-a_{2m+2}\ge0$；奇数部分和满足 $S_{2m+3}-S_{2m+1}=-a_{2m+2}+a_{2m+3}\le0$。又 $S_{2m}\le S_{2m+1}$，所以两子列分别单调有界，且相邻之差 $a_{2m+1}\to0$，故趋于同一极限 $S$。对任意 $n$，$S$ 夹在 $S_n$ 与 $S_{n+1}$ 之间，从而 $|S-S_n|\le|S_{n+1}-S_n|=a_{n+1}$，符号结论随之成立。\hfill$\square$
+
+\begin{theorybox}{魏尔斯特拉斯判别法与逐项积分}
+设 $u_n$ 在集合 $E$ 上满足 $|u_n(x)|\le M_n$（$M_n\ge0$），且 $\sum M_n$ 收敛，则 $\sum u_n(x)$ 在 $E$ 上一致收敛。若 $E=[a,b]$ 且各 $u_n$ 连续，则和函数连续，并可逐项积分。
+\end{theorybox}
+\textbf{证明.} 对任意 $m>n$，有 $|\sum_{k=n+1}^m u_k(x)|\le\sum_{k=n+1}^m M_k$，右边随 $n\to\infty$ 一致趋零。逐点柯西性保证和 $S(x)$ 存在；令 $m\to\infty$ 得 $\sup_{x\in E}|S(x)-S_n(x)|\le\sum_{k>n}M_k\to0$。连续性：给定 $\varepsilon>0$，先固定 $N$ 使 $\sup|S-S_N|<\varepsilon/3$，再利用有限和 $S_N$ 连续控制两点之差小于 $\varepsilon/3$，由三角不等式得 $S$ 连续。逐项积分：
+\[\left|\int_a^b S(x)dx-\int_a^b S_N(x)dx\right|\le(b-a)\sup_{x\in[a,b]}|S-S_N|\longrightarrow0.\]
+这就证明了积分与无限求和可以交换。逐项求导不由一致收敛单独保证，还要检查导数级数等附加条件。\hfill$\square$
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.63cm,y=4cm,>=Stealth]
+\draw[->] (0,0)--(11.5,0) node[right]{$n$};\draw[->] (0,0)--(0,1.13) node[above]{$S_n$};\draw[dashed,NoteGreen] (0,.6931)--(11.1,.6931) node[right]{$\ln2$};
+\foreach \x/\y in {1/1,3/.83333,5/.78333,7/.75952,9/.74563,11/.73654}{\fill[NoteOrange] (\x,\y) circle(2.2pt);}
+\foreach \x/\y in {2/.5,4/.58333,6/.61667,8/.63452,10/.64563}{\fill[NoteBlue] (\x,\y) circle(2.2pt);}
+\draw[NoteOrange,thick] (1,1)--(3,.83333)--(5,.78333)--(7,.75952)--(9,.74563)--(11,.73654);\draw[NoteBlue,thick] (2,.5)--(4,.58333)--(6,.61667)--(8,.63452)--(10,.64563);\foreach \x in {1,2,4,6,8,10}{\node[below] at (\x,0){\small\x};}\node[NoteOrange] at (6.5,.93){奇数部分和};\node[NoteBlue] at (6.5,.38){偶数部分和};
+\end{tikzpicture}\par\small 图：交错调和级数的奇、偶部分和从两侧趋近 $\ln2$。
+\end{minipage}
+\end{center}
+\begin{workedexample}
+\textbf{判别法失效时的比较.} 判断 $\sum_{n=2}^\infty\frac1{n(\ln n)^p}$ 的收敛性。通项为正，对于固定实数 $p$，相邻项比值趋于 $1$，比值判别无结论。函数 $f(x)=1/[x(\ln x)^p]$ 在充分大的 $x$ 处递减，因为 $f'(x)=-[1+p/\ln x]/[x^2(\ln x)^p]$，括号最终为正。由单调函数的矩形比较，级数与反常积分同敛散。令 $t=\ln x$，积分化为 $\int t^{-p}dt$，所以当且仅当 $p>1$ 时收敛。有限个初始项不改变敛散性。
+\end{workedexample}
+\begin{workedexample}
+\textbf{幂级数中心不在原点的端点判别.} 求 $\sum_{n=1}^\infty (x-2)^n/(n3^n)$ 的收敛域。比值判别给出 $|x-2|<3$ 时绝对收敛，即 $-1<x<5$。当 $x=-1$，级数为 $\sum(-1)^n/n$，由莱布尼茨判别条件收敛；当 $x=5$，级数为调和级数，发散。因此收敛域为 $[-1,5)$，绝对收敛域为 $(-1,5)$。在开区间内令 $t=(x-2)/3$，由对等比级数逐项积分，和函数为 $-\ln(1-t)$，即 $\ln[3/(5-x)]$。
+\end{workedexample}
+\begin{workedexample}
+\textbf{傅里叶展开的端点取值.} 设 $f(x)=x$（$-\pi<x<\pi$），按 $2\pi$ 周期延拓，端点可取任意有限值。函数在区间内部为奇函数，故 $a_0=a_n=0$，
+\[b_n=\frac2\pi\int_0^\pi x\sin nx\,dx=\frac{2(-1)^{n+1}}n.\]
+由傅里叶级数的收敛定理，在内部 $x$ 等于 $2\sum_{n\ge1}(-1)^{n+1}\sin(nx)/n$，在跳跃点 $\pi+2k\pi$ 处，级数和为左右极限的平均值 $0$，不依赖端点人为赋值。取 $x=\pi/2$，可得 $1-1/3+1/5-\cdots=\pi/4$。
+\end{workedexample}
+\subsection*{分层训练与详解}
+\begin{enumerate}
+\item \textbf{基础：} 判断 $\sum_{n=1}^\infty n!/n^n$。\\\textbf{解.} 相邻项之比为 $(n/(n+1))^n\to e^{-1}<1$，由比值判别收敛。
+\item \textbf{提高：} 用 $\sum_{n=0}^\infty(-1)^n/(2n+1)$ 近似 $\pi/4$，要求误差小于 $0.01$，取多少项可以保证？\\\textbf{解.} 前 $N$ 项之后首个未取项的绝对值为 $1/(2N+1)$，取 $N=50$ 即有 $1/101<0.01$。这是由余项上界保证的项数，并非证明了最小实际项数。
+\item \textbf{综合：} 求 $\sum_{n=1}^\infty n^2x^n$ 的和函数（$|x|<1$），并计算 $\sum n^2/2^n$。\\\textbf{解.} 由 $\sum nx^n=x/(1-x)^2$，逐项求导再乘 $x$，得 $\sum n^2x^n=x(1+x)/(1-x)^3$。代入 $x=1/2$ 得 $6$。
+\item \textbf{辨析：} 函数列 $x^n$ 在 $[0,1]$ 上逐点收敛，是否一致收敛？\\\textbf{解.} 极限函数在 $[0,1)$ 上为零，在 $1$ 处为 $1$，不连续，而各 $x^n$ 连续，故不一致收敛。也可取 $x_n=1-1/n$，则 $|x_n^n-0|\to e^{-1}$。在任意 $[0,r]$（$0<r<1$）上，由 $\sup x^n=r^n\to0$ 可知一致收敛。
+\end{enumerate}

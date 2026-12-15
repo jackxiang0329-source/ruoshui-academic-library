@@ -40,3 +40,7 @@
 ## 相关仓库
 
 [数学题库](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/problem-collections) · [数学 ZIP 成品](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/delivery-packs) · [数学翻译源码](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/translations)
+
+## 系统复习讲义
+
+- [《同济高等数学（第八版）系统复习讲义》](projects/tongji-calculus-8-review/README.md) · 上下册合编，V6.0（142页；XeLaTeX 实际编译通过；持续数学审校中）

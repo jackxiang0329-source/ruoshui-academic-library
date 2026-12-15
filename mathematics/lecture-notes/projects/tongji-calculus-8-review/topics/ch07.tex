@@ -1,0 +1,44 @@
+\section*{专题精讲：微分方程的结构、初值与模型}
+\markright{专题精讲：微分方程的结构、初值与模型}
+\addcontentsline{toc}{section}{专题精讲：微分方程的结构、初值与模型}
+\begin{theorybox}{一阶线性方程的初值解与唯一性}
+设 $P,Q$ 在区间 $I$ 上连续，$x_0\in I$，$y(x_0)=y_0$。方程 $y'+P(x)y=Q(x)$ 在 $I$ 上有唯一解
+\[y(x)=\frac{1}{\mu(x)}\left[y_0+\int_{x_0}^x\mu(t)Q(t)dt\right],\qquad \mu(x)=\exp\left(\int_{x_0}^xP(t)dt\right).\]
+\end{theorybox}
+\textbf{证明.} 连续性保证 $\mu$ 可导且严格为正，$\mu'=P\mu$，$\mu(x_0)=1$。将方程乘以 $\mu$ 得 $(\mu y)'=\mu Q$，两边从 $x_0$ 积至 $x$，得到所述公式。反向对公式求导可验证方程与初值，故解存在。任意两个解之差 $w$ 满足 $(\mu w)'=0$ 且 $w(x_0)=0$，所以 $w\equiv0$，唯一性成立。\hfill$\square$
+
+\begin{theorybox}{常系数线性方程中的共振机制}
+记 $D=d/dx$，$L(D)$ 为常系数微分算子。对充分光滑的 $v$，有 $L(D)(e^{\lambda x}v)=e^{\lambda x}L(D+\lambda)v$。若 $\lambda$ 是特征多项式的 $s$ 重根，则 $L(D+\lambda)=D^sM(D)$，其中 $M(0)\ne0$。
+\end{theorybox}
+\textbf{证明.} 由乘积求导，$D(e^{\lambda x}v)=e^{\lambda x}(D+\lambda)v$，反复运用即得每个幂次的恒等式，再利用线性性得到多项式形式。特征根重数意味着 $L(z)=(z-\lambda)^sM(z-\lambda)$，代入 $z=D+\lambda$ 即得分解。对右端 $e^{\lambda x}P_m(x)$，可在 $x^s$ 乘次数不超过 $m$ 的多项式空间内选取 $v$：$D^s$ 在该空间到次数不超过 $m$ 的多项式空间之间为双射，而 $M(D)$ 在后者上为对角元 $M(0)$ 非零的三角线性算子，故特解存在。这给出待定系数法乘以 $x^s$ 的原因。\hfill$\square$
+
+\begin{workedexample}
+\textbf{伯努利方程与遗漏解.} 解 $y'+y=xy^2$。首先 $y\equiv0$ 是解。对非零解令 $u=1/y$，两边除以 $y^2$，得到 $u'-u=-x$。乘积分因子 $e^{-x}$ 后，$(ue^{-x})'=-xe^{-x}$，积分得 $u=x+1+Ce^x$。因此非零解为
+\[y=\frac1{x+1+Ce^x},\]
+须限制在分母不为零的区间。若给定 $y(0)=1$，则 $C=0$，含初值点的最大存在区间为 $(-1,\infty)$。分离或取倒数前必须先检查被除因子为零的解。
+\end{workedexample}
+\begin{workedexample}
+\textbf{非齐次线性方程与三角共振.} 解 $y''+y=\sin x$。齐次通解 $C_1\cos x+C_2\sin x$，右端与齐次解同频。试取 $y_p=Ax\cos x$，有 $y_p''+y_p=-2A\sin x$，故 $A=-1/2$。因此
+\[y=C_1\cos x+C_2\sin x-\frac x2\cos x.\]
+若再给定 $y(0)=y'(0)=0$，则 $C_1=0,C_2=1/2$，得到 $y=(\sin x-x\cos x)/2$。
+\end{workedexample}
+\begin{workedexample}
+\textbf{变量可分离模型：带容量限制的增长.} 设 $K,r>0$，$y'=ry(1-y/K)$ 且 $0<y(0)=y_0<K$。分离变量后积分
+\[\ln\frac{y}{K-y}=rt+C,\qquad y(t)=\frac{K}{1+(K/y_0-1)e^{-rt}}.\]
+由表达式可知 $y(t)\to K$（$t\to\infty$），且导数为正。再求导得 $y''=r(1-2y/K)y'$；当轨道经过 $K/2$ 时二阶导数改变符号，增长速率达到最大 $rK/4$。平衡解 $y\equiv0,K$ 需单独考虑。
+\end{workedexample}
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.72cm,y=2.5cm,>=Stealth]
+\draw[->] (-.1,0)--(8.3,0) node[right]{$t$};\draw[->] (0,-.05)--(0,1.24) node[above]{$y/K$};\draw[dashed,gray] (0,1)--(8,1) node[right]{$1$};\draw[dashed,NoteGreen!70] (0,.5)--(8,.5) node[right]{$1/2$};
+\draw[NoteBlue,thick,domain=0:8,samples=100] plot(\x,{1/(1+7*exp(-.7*\x))});\draw[NoteOrange,thick,domain=0:8,samples=80] plot(\x,{1/(1+.5*exp(-.7*\x))});\node[NoteBlue,below right] at (0,.125){$y_0=K/8$};\node[NoteOrange,above right] at (0,.667){$y_0=2K/3$};\node[below] at (0,0){$0$};
+\end{tikzpicture}\par\small 图：逻辑斯蒂方程的两条解曲线（$r=0.7$），均趋近容量 $K$。
+\end{minipage}
+\end{center}
+\subsection*{分层训练与详解}
+\begin{enumerate}
+\item \textbf{基础：} 解 $y'+2y=e^{-x}$，$y(0)=3$。\\\textbf{解.} 乘 $e^{2x}$ 得 $(e^{2x}y)'=e^x$，积分得 $y=e^{-x}+Ce^{-2x}$，由初值得 $C=2$。
+\item \textbf{提高：} 解 $y''-3y'+2y=3e^{2x}$。\\\textbf{解.} 特征根 $1,2$，试取 $Ax e^{2x}$。由 $(D-1)(D-2)(Ax e^{2x})=Ae^{2x}$，得 $A=3$，通解为 $C_1e^x+C_2e^{2x}+3xe^{2x}$。
+\item \textbf{综合：} 某容器内有体积 $V$ 的溶液，盐量初为 $m_0$；纯水以速率 $q>0$ 流入，充分混合后以同速率流出。求盐量及降到一半的时间。\\\textbf{解.} 体积保持不变，流出盐速率为 $q m/V$，故 $m'=-qm/V$，$m=m_0e^{-qt/V}$。当 $m_0>0$ 时，半衰时间 $t=(V/q)\ln2$。
+\item \textbf{辨析：} 方程 $y'=\sqrt{|y|}$、$y(0)=0$ 是否只有零解？\\\textbf{解.} 不唯一。对任意 $c\ge0$，取 $y=0$（$x\le c$），$y=(x-c)^2/4$（$x>c$）。连接点左右导数均为零，且各处满足方程。右端虽连续，却在 $y=0$ 附近不满足关于 $y$ 的局部 Lipschitz 条件，不能套用唯一性结论。
+\end{enumerate}

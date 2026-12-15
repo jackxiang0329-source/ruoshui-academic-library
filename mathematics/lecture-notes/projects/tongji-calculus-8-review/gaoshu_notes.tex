@@ -1,0 +1,1693 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,color=blue,math=cm,11pt,scheme=chinese]{elegantbook-local}
+\usepackage{esint,mathtools,needspace}
+\definecolor{NoteBlue}{HTML}{3668A1}
+\definecolor{NoteGreen}{HTML}{16785B}
+\definecolor{NoteOrange}{HTML}{A85C20}
+\colorlet{coverlinecolor}{NoteBlue}
+\hypersetup{colorlinks=true,linkcolor=NoteBlue,urlcolor=NoteBlue,pdftitle={同济高等数学第八版系统复习讲义},pdfauthor={三千弱水杂谈}}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sourceref}[1]{\par{\small\color{gray}教材索引：合并页序 #1}\par\vspace{2pt}}
+\newcommand{\point}[2]{\par\noindent\textcolor{NoteGreen}{\bfseries #1}\enspace #2\par}
+\newtcolorbox{pitfall}{enhanced,breakable,colback=NoteOrange!5,colframe=NoteOrange!55,boxrule=0pt,leftrule=2pt,arc=1mm,left=2mm,right=2mm,top=1mm,bottom=1mm,before skip=3pt,after skip=3pt}
+\newtcolorbox{theorybox}[1]{enhanced,breakable,colback=NoteGreen!4,colframe=NoteGreen!65,boxrule=.5pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm,title={#1},fonttitle=\bfseries,colbacktitle=NoteGreen,coltitle=white}
+\newtcolorbox{chapterguide}{enhanced,colback=NoteBlue!5,colframe=NoteBlue!65,boxrule=.5pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm}
+
+\usepackage{eso-pic,booktabs}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\newtcolorbox{workedexample}{enhanced,breakable,colback=NoteBlue!3,colframe=NoteBlue!50,boxrule=.45pt,arc=1mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,before skip=5pt,after skip=5pt,title={典型例题与解析},fonttitle=\bfseries,coltitle=white,colbacktitle=NoteBlue}
+\newcommand{\knowledgeMap}[8]{%
+\begin{center}
+{\large\bfseries\color{NoteBlue} 本章知识框架}\par\medskip
+\begin{tikzpicture}[root/.style={rounded corners=2mm,fill=NoteBlue,text=white,font=\bfseries,minimum height=9mm,text width=10cm,align=center},branch/.style={rounded corners=1.5mm,draw=NoteBlue!65,fill=NoteBlue!8,minimum height=9mm,text width=3.85cm,align=center,font=\bfseries},leaf/.style={rounded corners=1.5mm,draw=NoteGreen!60,fill=NoteGreen!5,text width=3.85cm,minimum height=17mm,align=center,font=\small},line/.style={draw=NoteBlue!65,line width=.8pt,-{Stealth[length=2mm]}}]
+\node[root] (r) at (0,0) {#1};
+\node[branch] (a) at (-4.6,-1.6) {#2};
+\node[branch] (b) at (0,-1.6) {#4};
+\node[branch] (c) at (4.6,-1.6) {#6};
+\node[leaf] (aa) at (-4.6,-3.1) {#3};
+\node[leaf] (bb) at (0,-3.1) {#5};
+\node[leaf] (cc) at (4.6,-3.1) {#7};
+\draw[line] (r.south) -- ++(0,-.28) -| (a.north);
+\draw[line] (r.south) -- (b.north);
+\draw[line] (r.south) -- ++(0,-.28) -| (c.north);
+\draw[line] (a.south) -- (aa.north);\draw[line] (b.south) -- (bb.north);\draw[line] (c.south) -- (cc.north);
+\end{tikzpicture}\par\smallskip
+\end{center}
+\begin{chapterguide}\textbf{知识主线}\quad #8\end{chapterguide}\medskip}
+
+\title{同济高等数学（第八版）}
+\subtitle{系统复习讲义 · 上下册合编}
+\renewcommand{\authorname}{整理：}
+\author{三千弱水杂谈}
+\date{2026 年 12 月}
+\version{6.0}
+\bioinfo{覆盖范围}{12 章 · 82 节}
+\extrainfo{基于同济大学数学科学学院编《高等数学》（第八版）整理。\\知识框架 · 定理与证明 · 题型精讲 · 自测与解答}
+\cover{math-cover.png}
+\begin{document}
+\maketitle
+\clearpage
+\AddToShipoutPictureBG{\AtPageCenter{\makebox[0pt]{\rotatebox{38}{\textcolor{gray!12}{\fontsize{46}{54}\selectfont\sffamily 三千弱水杂谈}}}}}
+\frontmatter
+\chapter*{前言}
+\markboth{前言}{前言}
+本书依照同济大学数学科学学院编《高等数学》（第八版）上下册的章节体系组织内容，围绕一元微积分、常微分方程、空间解析几何、多元微积分与无穷级数建立复习体系。每章以知识框架统领各节，随后系统梳理基本概念、定理及其条件、计算公式、典型方法和例题解析。带星号的内容沿用教材的选学标记。\par
+在数学学习中，定义规定研究对象，定理刻画对象的性质，计算方法则建立理论与问题之间的联系。本书重视三者的统一，尤其强调必要条件与充分条件的区别、公式的适用范围及推理的完整性。各节附有教材对应页序，便于进一步研读。新增的专题推导、例题和章末自测均为依教材章节独立编写的复习材料。专题精讲与进阶精讲包含重要定理的证明、条件辨析、基础、提高及综合例题、分层训练及几何示意图；标为拓展的内容用于补充教材理论。深化专题聚焦定理的适用条件、完整推导和定量估计；书末跨章节综合精讲强调不同知识模块之间的联系。\par
+\begin{chapterguide}\textbf{编排体例}\quad 知识框架概括本章结构；核心知识阐明概念、性质与公式；原理与辨析说明条件及逻辑关系；典型例题与解析呈现实际推导；易错提醒辨析常见误用；专题讲解进一步展开证明和解题过程；分层训练与章末自测用于检验掌握程度；附录汇总常用公式及适用条件。\end{chapterguide}
+\tableofcontents
+\mainmatter
+\part{上册：一元微积分与微分方程}
+\chapter{函数与极限}
+\knowledgeMap{函数与极限}{函数结构}{映射、反函数\\复合、初等函数}{极限理论}{数列与函数极限\\无穷小、运算、存在准则}{连续理论}{连续与间断\\连续运算、闭区间性质}{函数是研究对象；极限提供局部分析工具；连续性把极限与函数值联系起来。}
+
+\Needspace{6\baselineskip}
+\section{映射与函数}
+\sourceref{18}
+\point{定义}{映射 $f:X\to Y$ 将 $X$ 中每个元素对应到 $Y$ 中唯一元素；函数是数集之间的映射。定义域、值域、对应法则是认识函数的基础。反函数存在的条件是函数为从定义域到值域的一一映射；复合函数须满足内层值域落在外层定义域内。}
+\point{性质}{有界性 $|f(x)|\le M$；单调性比较任意 $x_1<x_2$ 的函数值；奇偶性要求定义域关于原点对称；周期性 $f(x+T)=f(x)$。基本初等函数包括幂、指数、对数、三角、反三角函数；初等函数由有限次四则运算和复合构成。}
+\point{方法}{求定义域时同时检查分母非零、偶次根号非负、对数真数正以及反三角函数定义域；分段函数的连接点须单独判断。}
+\point{原理与辨析}{映射的单射性是不同原像具有不同像，满射性是每个陪域元素都有原像。求反函数时须确保单射性；若原函数并非单射，可在适当的单调区间上限制定义域；复合次序一般不可交换。对于分段函数，定义域是各分支有效定义域的并集。}
+\begin{workedexample}
+求 $f(x)=\ln(2-x^2)$ 的定义域与值域。由 $2-x^2>0$ 得 $-\sqrt2<x<\sqrt2$；真数取值为 $(0,2]$，故值域为 $(-\infty,\ln2]$。函数为偶函数，在 $[0,\sqrt2)$ 上严格递减，限制于此区间的反函数为 $x=\sqrt{2-e^y}$，$y\le\ln2$。
+\end{workedexample}
+
+\subsection*{定义域、值域及复合关系}
+\textbf{方法一：由代数限制确定函数。} 对 $f(x)=\sqrt{\ln(3-x)}$，需同时满足 $3-x>0$ 和 $\ln(3-x)\ge0$。后一条件等价于 $3-x\ge1$，故定义域为 $(-\infty,2]$。令 $y=\sqrt{\ln(3-x)}$，则 $x=3-e^{y^2}$。对每个 $y\ge0$ 都有唯一的 $x\le2$，故值域为 $[0,\infty)$，反函数为 $f^{-1}(y)=3-e^{y^2}$。
+
+\textbf{方法二：复合函数的定义域。} 设 $f(t)=\sqrt{1-t}$，$g(x)=1/x$。则 $f(g(x))$ 要求 $x\ne0$ 且 $(x-1)/x\ge0$，定义域为 $(-\infty,0)\cup[1,\infty)$。而 $g(f(x))$ 要求 $1-x>0$，定义域为 $(-\infty,1)$。复合的定义域不能只取两个原函数定义域的交集。
+
+\textbf{函数性质的判定。} 若 $f$ 为偶函数，$g$ 为奇函数且复合有意义，则 $f\circ g$ 为偶函数。若 $f$ 严格递增而 $g$ 严格递减，复合 $f\circ g$ 严格递减。严格单调是区间上反函数存在的充分条件；不要求连续时，严格单调并非单射的一般必要条件。
+\Needspace{6\baselineskip}
+\section{数列的极限}
+\sourceref{35}
+\point{定义}{$\lim_{n\to\infty}x_n=A$ 意味着 $\forall\varepsilon>0,\exists N,\forall n>N,\ |x_n-A|<\varepsilon$。收敛数列的极限唯一，且数列有界，具有保号性；其任意子数列收敛到同一极限。}
+\point{方法}{求极限先考察通项或递推式；递推型先证明有界单调或其他收敛条件，再对递推关系取极限。若两个子数列趋于不同值，则原数列发散。}
+\begin{pitfall}\textbf{易错：}有界不保证收敛，如 $(-1)^n$；由递推方程确定极限的候选值并不能证明数列收敛。\end{pitfall}
+\point{原理与辨析}{数列极限定义中的 $N$ 可依赖于 $\varepsilon$，但不可依赖于后续项的下标。用定义证明时，需由误差不等式反求 $N$，并保证所有充分大的下标同时满足条件。}
+\begin{workedexample}
+证明 $\lim_{n\to\infty}(3n+1)/(n+2)=3$。因为 $|(3n+1)/(n+2)-3|=5/(n+2)$，给定 $\varepsilon>0$，取整数 $N>5/\varepsilon$，则 $n>N$ 时误差小于 $\varepsilon$。又如递推 $x_1=1,x_{n+1}=\sqrt{2+x_n}$：归纳得 $1\le x_n<2$ 且单调递增，因此极限满足 $L^2=2+L$，取 $L=2$。
+\end{workedexample}
+
+\subsection*{数列极限的定义与递推分析}
+\textbf{唯一性证明。} 若 $x_n\to A$ 且 $x_n\to B$，假设 $A\ne B$。取 $\varepsilon=|A-B|/3$，充分大时 $|x_n-A|<\varepsilon$ 且 $|x_n-B|<\varepsilon$。三角不等式给出 $|A-B|<2\varepsilon$，矛盾。
+
+\begin{workedexample} 设 $a>0$，$x_1>a$，$x_{n+1}=\frac12(x_n+a^2/x_n)$。证明 $x_n\to a$，并讨论误差。由
+\[x_{n+1}-a=\frac{(x_n-a)^2}{2x_n}>0,\qquad x_{n+1}-x_n=\frac{a^2-x_n^2}{2x_n}<0\]
+知数列单调递减且下界为 $a$，故收敛至 $L\ge a$。代入递推式得 $L=a$。误差 $e_n=x_n-a$ 满足 $e_{n+1}=e_n^2/(2x_n)$，说明充分接近极限时误差平方级缩小。\end{workedexample}
+\textbf{反例。} $x_n=(-1)^n+1/n$ 有界，但偶数项趋于 $1$、奇数项趋于 $-1$。若递推式存在不动点，也未必收敛到该点，例如 $x_{n+1}=2x_n$ 的不动点为 $0$，而 $x_1=1$ 时发散。
+\Needspace{6\baselineskip}
+\section{函数的极限}
+\sourceref{43}
+\point{定义}{$\lim_{x\to x_0}f(x)=A$：对任意 $\varepsilon>0$，存在 $\delta>0$，使 $0<|x-x_0|<\delta$ 时 $|f(x)-A|<\varepsilon$。$x\to\infty$ 时用 $|x|>M$ 代替去心邻域条件；正、负无穷分别讨论。}
+\point{性质}{极限唯一、局部有界、局部保号；双侧极限存在当且仅当左右极限均存在且相等。若函数极限为 $A$，则趋向该点的任意允许的自变量数列的函数值也趋于 $A$。}
+\begin{pitfall}\textbf{易错：}极限与 $f(x_0)$ 是否定义或取何值无直接关系。\end{pitfall}
+\point{原理与辨析}{自变量的六种基本趋向为有限点的双侧及单侧趋向、正无穷、负无穷和绝对值趋于无穷。有限点的极限只考察去心邻域，函数在该点的值可以重新指定。}
+\begin{workedexample}
+讨论 $f(x)=x/|x|$ 在 $0$ 处的极限。$x>0$ 时 $f(x)=1$，$x<0$ 时 $f(x)=-1$，左右极限不同，故双侧极限不存在。对 $g(x)=(x^2-4)/(x-2)$，在 $x\ne2$ 时 $g(x)=x+2$；取 $\delta=\varepsilon$ 即证 $\lim_{x\to2}g(x)=4$。
+\end{workedexample}
+
+\subsection*{极限定义与单侧判别}
+\begin{workedexample} 用定义证明 $\lim_{x\to2}x^2=4$。当 $|x-2|<1$ 时，$|x+2|<5$。对给定 $\varepsilon>0$，取 $\delta=\min\{1,\varepsilon/5\}$，则 $0<|x-2|<\delta$ 时，$|x^2-4|=|x-2||x+2|<\varepsilon$。限制邻域的作用是先控制不能直接趋零的因子。\end{workedexample}
+\begin{workedexample} 证明 $\lim_{x\to\infty}(2x+1)/(x-3)=2$。取 $|x|>6$，有 $|x-3|>|x|/2$，于是
+\[\left|\frac{2x+1}{x-3}-2\right|=\frac7{|x-3|}<\frac{14}{|x|}.\]
+给定 $\varepsilon>0$，取 $M=\max\{6,14/\varepsilon\}$ 即可。\end{workedexample}
+\textbf{判定不存在。} 令 $x_n=(\pi/2+2n\pi)^{-1}$、$y_n=(3\pi/2+2n\pi)^{-1}$，两列均趋于 $0$，但 $\sin(1/x_n)=1$、$\sin(1/y_n)=-1$，故函数在 $0$ 的极限不存在。
+\Needspace{6\baselineskip}
+\section{无穷小与无穷大}
+\sourceref{50}
+\point{定义}{在给定变化过程中趋于零的函数为无穷小；$|f(x)|\to\infty$ 为无穷大。$f\to A$ 等价于 $f=A+\alpha$，其中 $\alpha\to0$。}
+\point{公式}{在非零条件下，无穷小的倒数为无穷大，无穷大的倒数为无穷小。有限个无穷小之和仍为无穷小；有界函数与无穷小的乘积为无穷小。}
+\begin{pitfall}\textbf{易错：}无穷大不是一个实数；无穷大乘无穷小没有固定极限。\end{pitfall}
+\point{原理与辨析}{无穷小和无穷大均与指定趋向过程有关。同一函数在不同过程中可具有不同性质；趋于无穷大意味着其绝对值最终超过任意给定正数，不仅仅是函数无界。}
+\begin{workedexample}
+在 $x\to0$ 时，$x\sin(1/x)$ 是无穷小，因为 $|x\sin(1/x)|\le |x|$；$\sin(1/x)$ 本身有界但无极限。$1/x$ 的绝对值趋于无穷，而两侧分别为正、负无穷。
+\end{workedexample}
+
+\subsection*{无穷大、有界与无穷小的区别}
+无穷小不一定始终为正或单调，如 $x\sin(1/x)$；无穷大一定无界于充分接近极限点的任意邻域，反之不成立。若 $f(x)=x\sin x$，取 $x_n=n\pi$ 则 $f(x_n)=0$，取 $y_n=\pi/2+2n\pi$ 则 $f(y_n)=y_n\to+\infty$，因此函数在正无穷处无界，却不是无穷大。
+
+\begin{workedexample} 讨论 $x\to0^+$ 时 $x^{-1}\cdot x^p$（$p>0$）。乘积为 $x^{p-1}$：$p>1$ 时趋零，$p=1$ 时恒为 $1$，$0<p<1$ 时趋于正无穷。这说明无穷大与无穷小相乘是待定形式，必须分析相对增长速度。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{极限运算法则}
+\sourceref{54}
+\point{公式}{若 $f\to A,g\to B$，则 $f\pm g\to A\pm B$、$fg\to AB$；当 $B\ne0$ 时 $f/g\to A/B$。复合极限须满足外层极限条件或外层连续性。}
+\point{方法}{有理式用因式分解、约去公因子；根式用有理化；无穷远处提取最高次幂。遇 $0/0,\infty/\infty,0\cdot\infty,\infty-\infty,1^\infty,0^0,\infty^0$ 先转化形式，不得直接使用四则运算法则。}
+\point{原理与辨析}{极限的四则运算法则是以各组成部分具有相应极限为前提的充分规则；若因子本身不收敛，整体仍可能收敛。复合极限中必须保证外函数的去心条件，或使用连续性消除这一限制。}
+\begin{workedexample}
+有理化得到 \[\lim_{x\to+\infty}(\sqrt{x^2+3x}-x)=\lim_{x\to+\infty}\frac{3}{\sqrt{1+3/x}+1}=\frac32.\] 若 $x\to-\infty$，则 $\sqrt{x^2}=|x|=-x$，不能沿用相同结果。
+\end{workedexample}
+
+\subsection*{极限运算中的结构转换}
+\begin{workedexample} 计算 $\lim_{x\to1}\frac{x^5-1}{x^3-1}$。直接代入为 $0/0$，将分子分母分别提出 $x-1$，得
+\[\lim_{x\to1}\frac{x^4+x^3+x^2+x+1}{x^2+x+1}=\frac53.\]
+一般对正整数 $m,n$，对应极限为 $m/n$。\end{workedexample}
+\begin{workedexample} 求 $\lim_{x\to+\infty}(\sqrt{x^2+x}-\sqrt{x^2-x})$。同乘共轭式得
+\[\frac{2x}{\sqrt{x^2+x}+\sqrt{x^2-x}}=\frac2{\sqrt{1+1/x}+\sqrt{1-1/x}}\to1.\]
+这里应先将无穷大之差变成商，再进行运算。\end{workedexample}
+\textbf{极限与运算的逆命题。} $f+g$ 有极限，不能推出 $f,g$ 各自有极限。取 $f=\sin(1/x)$、$g=-f$ 即为反例。
+\Needspace{6\baselineskip}
+\section{极限存在准则 两个重要极限}
+\sourceref{61}
+\point{定理}{夹逼准则：$g\le f\le h$ 且 $g,h\to A$，则 $f\to A$；单调有界数列必收敛。}
+\point{公式}{\[\lim_{x\to0}\frac{\sin x}{x}=1,\qquad \lim_{x\to\infty}(1+1/x)^x=e.\] 等价地 $\lim_{t\to0}(1+t)^{1/t}=e$。角度采用弧度制。}
+\point{方法}{构造夹逼界；指数型极限可取对数，如 $u\to0,\ uv\to L$，则 $(1+u)^v\to e^L$。}
+\point{原理与辨析}{夹逼准则将难以直接计算的量控制在两个同极限量之间。单调有界准则证明数列存在极限；递推关系只能在收敛性建立之后用于计算极限。}
+\begin{workedexample}
+计算 $\lim_{n\to\infty}(1+2/n)^{3n}$。令 $t=2/n$，则原式等于 $[(1+t)^{1/t}]^6$，故极限为 $e^6$。另由 $0\le n^{-1}\sin^2 n\le n^{-1}$，夹逼得极限为零。
+\end{workedexample}
+
+\subsection*{夹逼准则及重要极限的应用}
+\textbf{第一个重要极限的几何依据。} 对 $0<x<\pi/2$，由单位圆内接三角形、扇形及外切三角形面积比较得 $\sin x<x<\tan x$，故 $\cos x<\sin x/x<1$。由于 $\cos x\to1$，夹逼即得极限；利用 $\sin x/x$ 的偶性可得到双侧结论。
+
+\begin{workedexample} 求 $\lim_{n\to\infty}\sqrt[n]{2^n+3^n}$。因 $3^n\le2^n+3^n\le2\cdot3^n$，取 $n$ 次方根后得 $3\le\sqrt[n]{2^n+3^n}\le3\sqrt[n]2$，故极限为 $3$。更一般，有限个正数的 $n$ 次幂之和再取 $n$ 次根，极限为其中最大者。\end{workedexample}
+\begin{workedexample} 求 $\lim_{x\to0}(\cos x)^{1/x^2}$。在原点附近 $\cos x>0$，取对数并利用 $\ln(1+t)\sim t$：
+\[\frac{\ln\cos x}{x^2}\sim\frac{\cos x-1}{x^2}\to-\frac12.\]
+故原极限为 $e^{-1/2}$。此题将幂指型极限转化为乘除型极限。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{无穷小的比较}
+\sourceref{67}
+\point{定义}{$\alpha,\beta\to0$ 且 $\beta$ 在去心邻域非零。若 $\alpha/\beta\to0$，称 $\alpha=o(\beta)$；若比值趋于非零有限常数则同阶；趋于 $1$ 则等价，记 $\alpha\sim\beta$。}
+\point{公式}{$x\to0$ 时 \[\sin x\sim\tan x\sim\arcsin x\sim\arctan x\sim x,\]\[e^x-1\sim\ln(1+x)\sim x,\quad 1-\cos x\sim x^2/2,\quad (1+x)^a-1\sim ax\ (a\ne0).\]}
+\begin{pitfall}\textbf{易错：}等价替换在乘除因子中适用；在相减中直接替换可能消去主项，例如 $\sin x-x$。\end{pitfall}
+\point{原理与辨析}{高阶无穷小描述相对消失速度；若 $|\alpha/\beta|\to\infty$，则 $\beta=o(\alpha)$。等价无穷小的乘除替换应确保分母最终非零；对于相加减的表达式，应先识别是否发生主项抵消。}
+\begin{workedexample}
+计算 $\lim_{x\to0}\frac{\ln(1+2x)}{\sin3x}=2/3$。而 $\lim_{x\to0}(\sin x-x)/x^3=-1/6$，必须利用泰勒展开或其他高阶分析，不能把 $\sin x$ 直接换成 $x$。
+\end{workedexample}
+
+\subsection*{阶数比较与主项抵消}
+\textbf{等价替换的依据。} 若 $\alpha\sim\alpha_1$、$\beta\sim\beta_1$，各分母在去心邻域非零，则 $\frac{\alpha}{\beta}=\frac{\alpha}{\alpha_1}\frac{\beta_1}{\beta}\frac{\alpha_1}{\beta_1}$，前两因子趋于 $1$，故在后一商极限存在（含适当无穷极限）时可替换。相减时没有这一乘积结构。
+\begin{workedexample} 求 $\lim_{x\to0}\frac{1-\cos(2x)}{\ln(1+x^2)}$。由 $1-\cos(2x)=2\sin^2x\sim2x^2$、$\ln(1+x^2)\sim x^2$，极限为 $2$。\end{workedexample}
+\begin{workedexample} 求 $\lim_{x\to0}\frac{e^x-1-x}{x^2}$。分子的一阶项抵消，须保留二阶：$e^x=1+x+x^2/2+o(x^2)$，故极限为 $1/2$（泰勒公式见第三章）。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{函数的连续性与间断点}
+\sourceref{71}
+\point{定义}{$f$ 在 $x_0$ 连续当且仅当 $\lim_{x\to x_0}f(x)=f(x_0)$，亦即 $\Delta y\to0$（$\Delta x\to0$）。端点采用单侧连续。}
+\point{分类}{左右极限均有限为第一类间断点；相等时为可去间断，不相等时为跳跃间断。至少一个单侧极限不存在或无穷为第二类间断点。}
+\point{方法}{分段函数先求左右极限，再比较函数值；参数问题由连续条件列方程。}
+\point{原理与辨析}{连续性包含函数在该点有定义、极限存在、二者相等三个条件。判断间断点时，先列出定义域缺失点和分段连接点，再比较单侧极限。}
+\begin{workedexample}
+令 $f(x)=\begin{cases}(e^x-1)/x,&x\ne0,\\a,&x=0.\end{cases}$。两侧极限均为 $1$，因此 $a=1$ 时连续；$a\ne1$ 时为可去间断点。函数 $\sin(1/x)$ 在 $0$ 处为振荡型第二类间断。
+\end{workedexample}
+
+\subsection*{连续性与间断点的分类训练}
+\begin{workedexample} 讨论 $f(x)=\frac{x^2-1}{(x-1)(x+2)}$ 的间断点。定义域排除 $1,-2$；当 $x\ne1,-2$ 时 $f=(x+1)/(x+2)$。在 $1$ 处极限为 $2/3$，补定义即可连续；在 $-2$ 处分子趋于 $-1$，分母趋零，左右极限为不同符号的无穷，属第二类间断点。\end{workedexample}
+\begin{workedexample} 若 $f(x)=ax+b$（$x<0$），$f(x)=e^x$（$0\le x\le1$），$f(x)=2x+c$（$x>1$），求使函数处处连续的参数。连接点 $0$ 要求 $b=1$；连接点 $1$ 要求 $2+c=e$，故 $c=e-2$，$a$ 任意。若再要求在 $0$ 可导，则须 $a=1$；在 $1$ 则左右导数 $e$ 与 $2$ 不相等。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{连续函数的运算与初等函数的连续性}
+\sourceref{76}
+\point{定理}{连续函数的和、差、积、商（分母不为零）连续；连续函数的复合连续；连续严格单调函数在相应区间上的反函数连续。初等函数在其定义区间内连续。}
+\point{方法}{在连续点直接代入计算极限。若 $g(x)\to b$ 且 $f$ 在 $b$ 连续，则 $f(g(x))\to f(b)$，无需要求 $g(x)\ne b$。}
+\point{原理与辨析}{初等函数的连续性应结合其实际定义域；闭区间端点使用单侧连续。反函数连续性定理与反函数可导性定理不同：前者不要求导数非零。}
+\begin{workedexample}
+求 $\lim_{x\to0}\sqrt{1+\cos x}=\sqrt2$，因为余弦与平方根在相应点连续。反函数 $f^{-1}(y)=\sqrt[3]y$ 连续，但在 $0$ 处没有有限导数。
+\end{workedexample}
+
+\subsection*{连续函数的复合与反函数}
+\textbf{复合连续性的证明。} 设 $g$ 在 $x_0$ 连续、$f$ 在 $g(x_0)$ 连续。给定 $\varepsilon>0$，存在 $\eta>0$ 使 $|u-g(x_0)|<\eta$ 时 $|f(u)-f(g(x_0))|<\varepsilon$。再由 $g$ 的连续性取 $\delta$，使 $|x-x_0|<\delta$ 时 $|g(x)-g(x_0)|<\eta$。代入前式即得复合连续。两次选择邻域的先后次序不能颠倒。
+\begin{workedexample} 证明 $f(x)=x^3+x$ 的反函数在实轴上连续。$f$ 连续且严格递增，并有 $\lim_{x\to\pm\infty}f(x)=\pm\infty$，结合介值定理知值域为 $\mathbb R$，由连续严格单调函数的反函数定理得结论。无需显式求出三次方程的根。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{闭区间上连续函数的性质}
+\sourceref{81}
+\point{定理}{$f\in C[a,b]$ 则有界且取得最大值、最小值；介值定理保证介于任意两个函数值之间的值均被取得。若 $f(a)f(b)<0$，存在 $\xi\in(a,b)$ 使 $f(\xi)=0$。}
+\point{选学}{一致连续要求同一 $\delta$ 对区间内任意两点有效。闭区间连续函数一致连续。}
+\begin{pitfall}\textbf{易错：}零点定理只保证存在性，唯一性须另证（如严格单调）；开区间连续不保证有界或取得最值。\end{pitfall}
+\point{原理与辨析}{闭区间连续性的核心是紧致性：有界、取到最值、一致连续；介值性质还依赖区间的连通性。使用零点定理时应先验证连续性，再确定端点函数值异号。}
+\begin{workedexample}
+证明方程 $x^3+x-1=0$ 在 $(0,1)$ 内有唯一实根。设 $f=x^3+x-1$，则 $f(0)=-1,f(1)=1$，由零点定理存在根；$f'(x)=3x^2+1>0$，故全实轴严格递增，根唯一。
+\end{workedexample}
+
+\subsection*{闭区间连续性及一致连续}
+\textbf{一致连续的量词。} $f$ 在集合 $D$ 上一致连续是指，对每个 $\varepsilon>0$，存在 $\delta>0$，对所有 $x,y\in D$，只要 $|x-y|<\delta$，便有 $|f(x)-f(y)|<\varepsilon$。普通连续的邻域半径可依赖于所考察的点，一致连续则要求同一个半径适用于整个集合。
+\begin{workedexample} 证明 $f(x)=\sqrt x$ 在 $[0,\infty)$ 上一致连续。设 $x\ge y\ge0$，则 $(\sqrt x-\sqrt y)^2\le x-y$，故 $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$。取 $\delta=\varepsilon^2$ 即可。可见闭区间连续是保证一致连续的充分条件而非必要条件。\end{workedexample}
+\begin{workedexample} 证明 $f(x)=1/x$ 在 $(0,1)$ 上不一致连续。取 $x_n=1/(n+1)$、$y_n=1/(n+2)$，两点距离趋于零，而 $|f(x_n)-f(y_n)|=1$，违背一致连续的定义。\end{workedexample}
+\section*{本章核心推导与综合复习}
+\markright{本章核心推导与综合复习}
+\addcontentsline{toc}{section}{本章核心推导与综合复习}
+\subsection*{极限与连续性的核心论证}
+\textbf{收敛数列的有界性。} 设 $x_n\to A$。取 $\varepsilon=1$，存在 $N$，使 $n>N$ 时 $|x_n|\le |A|+1$。令 $M=\max\{|x_1|,\ldots,|x_N|,|A|+1\}$，则对一切 $n$，$|x_n|\le M$。因此，收敛性蕴含有界性，而逆命题不成立。
+
+\textbf{单调有界准则。} 设 $\{x_n\}$ 单调递增且有上界，令 $A=\sup\{x_n:n\ge1\}$。由上确界的定义，对于任意 $\varepsilon>0$，存在 $N$ 使 $x_N>A-\varepsilon$。当 $n\ge N$ 时，$A-\varepsilon<x_N\le x_n\le A$，故 $x_n\to A$。单调递减情形由下确界同理得到。
+
+\textbf{零点定理的二分论证。} 设 $f\in C[a,b]$ 且 $f(a)f(b)<0$。若中点不是零点，则取端点异号的半区间继续二分。由闭区间套定理得到公共点 $\xi$；两个端点序列均趋于 $\xi$，连续性与端点异号共同推出 $f(\xi)=0$。零点的唯一性须另行证明。
+\subsection*{常见极限与选法}
+\[\begin{aligned}\lim_{x\to0}\frac{a^x-1}{x}&=\ln a\quad(a>0),&\lim_{x\to0}\frac{\ln(1+x)}x&=1,\\\lim_{n\to\infty}q^n&=0\quad(|q|<1),&\lim_{n\to\infty}\sqrt[n]{a}&=1\quad(a>0),\\\lim_{n\to\infty}\frac{n^k}{a^n}&=0\quad(a>1,\ k>0).&&\end{aligned}\]
+有理式先约分或比较最高次项，根式差先有理化，三角式考虑重要极限与等价无穷小，幂指式先取对数，递推数列先证明收敛性。
+\subsection*{综合辨析}
+若 $f$ 在 $[0,1]$ 连续且 $0\le f(x)\le1$，证明存在 $\xi\in[0,1]$ 使 $f(\xi)=\xi$。令 $g(x)=f(x)-x$，则 $g(0)\ge0,g(1)\le0$；若任一端点为零即得结论，否则由零点定理得内点零点。此结论不要求 $f$ 单调。
+
+\input{topics/ch01.tex}
+\input{advanced/ch01.tex}
+\input{deep/ch01.tex}
+
+\section*{本章自测与参考解答}
+\markright{本章自测与参考解答}
+\addcontentsline{toc}{section}{本章自测与参考解答}
+\subsection*{自测题}
+\begin{enumerate}
+\item 求 $f(x)=\ln(4-x^2)/\sqrt{x+1}$ 的定义域。
+\item 设 $x_1=0,x_{n+1}=(x_n+2)/3$，证明收敛并求极限。
+\item 求 $\lim_{x\to0}(1+3x)^{2/x}$。
+\item 证明方程 $\cos x=x$ 在 $[0,1]$ 有且仅有一根。
+\end{enumerate}
+\subsection*{参考解答}
+\begin{enumerate}
+\item 需 $4-x^2>0$ 且 $x+1>0$，交集为 $(-1,2)$。
+\item 由 $x_{n+1}-1=(x_n-1)/3$，归纳得 $x_n=1-3^{1-n}$，故收敛至 $1$。
+\item 取对数，$2\ln(1+3x)/x\to6$，故为 $e^6$。
+\item 令 $F=\cos x-x$，$F(0)>0,F(1)<0$，连续故存在根。$F'=-\sin x-1<0$，严格递减故唯一。
+\end{enumerate}
+\chapter{导数与微分}
+\knowledgeMap{导数与微分}{概念}{差商、导数\\几何意义、可导性}{计算}{四则、链式、反函数\\高阶、隐式与参数求导}{微分}{线性主部\\近似计算、误差}{导数刻画变化率；微分表示增量的线性主部。计算规则均依赖相应的可导条件。}
+
+\Needspace{6\baselineskip}
+\section{导数概念}
+\sourceref{88}
+\point{定义}{\[f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}h.\] 左右导数存在且相等才可导。导数是瞬时变化率，也是切线斜率；切线 $y-f(x_0)=f'(x_0)(x-x_0)$，非水平切线的法线斜率为 $-1/f'(x_0)$。}
+\point{性质}{可导必连续，连续未必可导，如 $|x|$ 在原点连续但不可导。}
+\point{原理与辨析}{导数既是增量比的极限，又是函数局部线性近似的系数。判断分段函数在连接点是否可导，必须使用该点函数值构造差商，不能仅比较邻近点的导函数表达式。}
+\begin{workedexample}
+设 $f(x)=x|x|$。在 $0$ 处差商为 $|h|\to0$，故 $f'(0)=0$；对 $x\ne0$，$f'(x)=2|x|$，因此 $f'$ 连续，但 $f''(0)$ 不存在。
+\end{workedexample}
+
+\subsection*{导数存在性的判别}
+\textbf{可导蕴含连续。} 若 $f'(a)$ 存在，则 $f(a+h)-f(a)=h[f'(a)+o(1)]\to0$。反之不成立。甚至导函数存在也不保证导函数连续：取 $f(x)=x^2\sin(1/x)$（$x\ne0$），$f(0)=0$，原点差商趋零，而 $f'(x)=2x\sin(1/x)-\cos(1/x)$ 在原点无极限。
+\begin{workedexample} 设 $f(x)=|x|^\alpha$，$\alpha>0$。在 $0$ 处差商为 $\operatorname{sgn}(h)|h|^{\alpha-1}$。当 $\alpha>1$ 时趋零；$\alpha=1$ 时左右极限分别为 $-1,1$；$0<\alpha<1$ 时差商绝对值趋于无穷。因此在原点可导的充要条件为 $\alpha>1$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{函数的求导法则}
+\sourceref{99}
+\point{公式}{$(uv)'=u'v+uv'$，$(u/v)'=(u'v-uv')/v^2$，$(f\circ g)'=f'(g)g'$；反函数在相应点满足 $(f^{-1})'(y)=1/f'(x)$（原函数连续严格单调且导数非零）。}
+\point{基本表}{\[\begin{aligned}(x^a)'&=ax^{a-1}, &(a^x)'&=a^x\ln a,\\(e^x)'&=e^x,&(\ln|x|)'&=1/x,\\(\sin x)'&=\cos x,&(\cos x)'&=-\sin x,\\(\tan x)'&=\sec^2x,&(\cot x)'&=-\csc^2x,\\(\arcsin x)'&=(1-x^2)^{-1/2}, &(\arccos x)'&=-(1-x^2)^{-1/2},\\(\arctan x)'&=(1+x^2)^{-1}, &(\operatorname{arccot}x)'&=-(1+x^2)^{-1}.\end{aligned}\] 所有公式在相应可导区间使用；$a^x$ 取 $a>0$。}
+\point{原理与辨析}{链式法则反映复合函数的逐层变化率。求复杂函数导数可先辨明外层结构，再逐层乘以内层导数；对于正值的幂指函数，取对数可将乘方转化为乘积。}
+\begin{workedexample}
+设 $y=(1+x^2)^{\sin x}$，取对数得 $\ln y=\sin x\ln(1+x^2)$，从而 \[y'=y\left[\cos x\ln(1+x^2)+\frac{2x\sin x}{1+x^2}\right].\] 该函数底数恒正，公式在全实轴成立。
+\end{workedexample}
+
+\subsection*{复合函数与对数求导}
+\textbf{链式法则的证明要点。} 若 $u=g(x)$ 在 $a$ 可导、$f$ 在 $g(a)$ 可导，写成 $\Delta y=f'(g(a))\Delta u+o(\Delta u)$、$\Delta u=g'(a)\Delta x+o(\Delta x)$。由于 $\Delta u=O(\Delta x)$，余项为 $o(\Delta x)$，故 $(f\circ g)'(a)=f'(g(a))g'(a)$。这一写法也包括 $\Delta u=0$ 的情形。
+\begin{workedexample} 求 $y=(1+x^2)^{\sin x}$ 的导数。底数始终为正，取对数 $\ln y=\sin x\ln(1+x^2)$，于是
+\[y'=(1+x^2)^{\sin x}\left[\cos x\ln(1+x^2)+\frac{2x\sin x}{1+x^2}\right].\]
+幂指函数中底数和指数同时变化，不能直接套用单一幂函数的导数公式。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{高阶导数}
+\sourceref{111}
+\point{公式}{$f^{(n)}=(f^{(n-1)})'$；莱布尼茨公式 $(uv)^{(n)}=\sum_{k=0}^n\binom nk u^{(k)}v^{(n-k)}$。}
+\point{常见}{$(e^{ax})^{(n)}=a^ne^{ax}$；$(\sin ax)^{(n)}=a^n\sin(ax+n\pi/2)$；$(\ln x)^{(n)}=(-1)^{n-1}(n-1)!/x^n$（$x>0,n\ge1$）。}
+\point{原理与辨析}{高阶导数的计算可利用周期性、递推关系、乘积高阶求导公式以及部分分式分解。高阶可导不要求最高阶导函数连续，二者必须区分。}
+\begin{workedexample}
+求 $(x^2e^x)^{(n)}$。莱布尼茨公式中 $x^2$ 的三阶及以上导数为零，故对 $n\ge2$，\[(x^2e^x)^{(n)}=e^x[x^2+2nx+n(n-1)].\] 该表达式对 $n=0,1$ 也成立。
+\end{workedexample}
+
+\subsection*{高阶导数的结构}
+\textbf{莱布尼茨公式的归纳。} 对可进行 $n$ 次求导的函数，有 $(uv)^{(n)}=\sum_{k=0}^n\binom nk u^{(k)}v^{(n-k)}$。对等式两边求导，将相同阶数组合合并，利用 $\binom nk+\binom n{k-1}=\binom{n+1}k$，可从 $n$ 阶推得 $n+1$ 阶。
+\begin{workedexample} 求 $y=x^2e^{2x}$ 的 $n$ 阶导数（$n\ge2$）。多项式的三阶及以上导数为零，故
+\[y^{(n)}=e^{2x}\bigl(2^nx^2+n2^nx+n(n-1)2^{n-2}\bigr).\]
+此处只需保留莱布尼茨公式的前三项。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{隐函数及由参数方程所确定的函数的导数 相关变化率}
+\sourceref{115}
+\point{公式}{$F(x,y)=0$ 且 $F_y\ne0$，局部可微隐函数满足 $y'=-F_x/F_y$。参数方程 $x=\varphi(t),y=\psi(t)$，若 $\varphi'\ne0$，则 \[\frac{dy}{dx}=\frac{\psi'}{\varphi'},\qquad \frac{d^2y}{dx^2}=\frac{1}{\varphi'}\frac d{dt}\left(\frac{\psi'}{\varphi'}\right).\]}
+\point{方法}{隐函数逐项对 $x$ 求导，把 $y$ 看作 $y(x)$；对数求导适用于正值幂指数型函数。相关变化率先建变量关系，再对时间求导并代入瞬时数据。}
+\point{原理与辨析}{隐式求导的本质是对恒等关系沿解曲线求全导数；参数方程的二阶导数不是 $\psi''/\varphi''$。相关变化率应先对时间求导，再代入指定时刻的数值。}
+\begin{workedexample}
+圆 $x^2+y^2=25$ 的上半支满足 $y'=-x/y$。继续求导得 $y''=-1/y+xy'/y^2=-25/y^3$。在 $(3,4)$ 处，切线斜率为 $-3/4$，二阶导数为 $-25/64$。
+\end{workedexample}
+
+\subsection*{隐函数、参数曲线与相关变化率}
+\begin{workedexample} 设 $x^2+xy+y^2=3$，求曲线在 $(1,1)$ 处的切线与二阶导数。因 $F_y=x+2y=3\ne0$，局部可将 $y$ 视为 $x$ 的可微函数。求导得 $(2x+y)+(x+2y)y'=0$，故 $y'(1)=-1$。再求导：
+\[2+2y'+2(y')^2+(x+2y)y''=0.\]
+代入得 $y''(1)=-2/3$，切线为 $y-1=-(x-1)$。\end{workedexample}
+\begin{workedexample} 参数曲线 $x=t^2+1,y=t^3-t$ 在 $t=1$ 处，$dx/dt=2$ 非零，故 $dy/dx=(3t^2-1)/(2t)$。再对参数求导并除以 $dx/dt$，得 $d^2y/dx^2=(3+1/t^2)/(4t)$，在 $t=1$ 取值为 $1$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{函数的微分}
+\sourceref{124}
+\point{定义}{$\Delta y=A\Delta x+o(\Delta x)$ 时称可微，$dy=A\,dx$。一元函数可微等价于可导，$A=f'(x)$。}
+\point{公式}{$dy=f'(x)dx$；一阶微分形式不变。近似计算 $f(x+h)\approx f(x)+f'(x)h$；绝对误差可用微分估计，相对误差须除以非零参考值。}
+\point{原理与辨析}{可微定义中的线性主部须与增量误差的高阶性质同时成立。微分是线性近似，而不是实际增量；在非线性变量代换下，高阶微分通常不具有一阶微分的形式不变性。}
+\begin{workedexample}
+近似计算 $\sqrt{4.04}$。取 $f(x)=\sqrt x$，$f(4)=2$，$f'(4)=1/4$，故 $\sqrt{4.04}\approx2+0.04/4=2.01$。因 $f''(x)<0$，此线性近似略大于实际值。
+\end{workedexample}
+
+\subsection*{微分、线性近似与误差}
+\textbf{微分的一阶本质。} 在 $x=a$ 可微意味着存在常数 $A$，使 $f(a+h)-f(a)=Ah+o(h)$。两边除以 $h$，得 $A=f'(a)$；反过来由导数定义直接得到此展开。因此一元函数可导与可微等价。
+\begin{workedexample} 估计 $\sqrt{4.04}$。取 $f(x)=\sqrt x$，$a=4$，$h=0.04$，一阶近似 $f(4.04)\approx2+h/4=2.01$。若使用二阶泰勒余项，$f''(x)=-1/(4x^{3/2})$，在 $[4,4.04]$ 上绝对值不超过 $1/32$，误差不超过 $h^2/64=0.000025$。\end{workedexample}
+\section*{本章核心推导与综合复习}
+\markright{本章核心推导与综合复习}
+\addcontentsline{toc}{section}{本章核心推导与综合复习}
+\subsection*{求导法则与微分的理论联系}
+\textbf{可导必连续。} 设 $f'(x_0)$ 存在。对于 $h\ne0$，
+\[f(x_0+h)-f(x_0)=h\frac{f(x_0+h)-f(x_0)}h\longrightarrow0.\]
+因此 $f$ 在 $x_0$ 连续。但 $f(x)=|x|$ 在原点连续，左右导数分别为 $-1,1$，所以不可导。
+
+\textbf{乘积求导法则。} 对 $u,v$ 在 $x$ 可导的情形，将增量写成
+\[\Delta(uv)=u(x+h)\Delta v+v(x)\Delta u.\]
+除以 $h$ 后取极限，利用 $u$ 的连续性，即得 $(uv)'=uv'+u'v$。商法则由 $u=(u/v)v$ 及乘积法则得到，要求 $v(x)\ne0$。
+
+\textbf{微分与导数的等价性。} 若差商趋于 $A$，可写成 $\Delta y=A\Delta x+\alpha(\Delta x)\Delta x$，其中 $\alpha\to0$。反之，由可微定义两边除以 $\Delta x$ 即得导数 $A$。这说明 $dy=f'(x)dx$ 不是任意选取的近似式，而是唯一的线性主部。
+\subsection*{综合计算}
+设 $x=t^2+1,y=t^3$，$t>0$。则 $dy/dx=3t/2$，$d^2y/dx^2=(3/2)/(2t)=3/(4t)$。在 $t=1$ 处切点为 $(2,1)$，切线为 $y-1=\frac32(x-2)$。该例同时体现参数求导、二阶导数及切线方程之间的联系。
+
+\input{topics/ch02.tex}
+\input{advanced/ch02.tex}
+\input{deep/ch02.tex}
+
+\section*{本章自测与参考解答}
+\markright{本章自测与参考解答}
+\addcontentsline{toc}{section}{本章自测与参考解答}
+\subsection*{自测题}
+\begin{enumerate}
+\item 判断 $f(x)=x\sin(1/x)$（$x\ne0$），$f(0)=0$ 在原点连续、可导与否。
+\item 求 $y=\ln(1+e^{2x})$ 的一阶及二阶导数。
+\item 求 $x^2+4y^2=4$ 在 $(0,1)$ 的切线。
+\item 球体半径以每秒 $2$ 个长度单位增加，半径为 $3$ 时体积变化率是多少？
+\end{enumerate}
+\subsection*{参考解答}
+\begin{enumerate}
+\item 绝对值不超过 $|x|$，故连续；差商为 $\sin(1/h)$，无极限，故不可导。
+\item $y'=2e^{2x}/(1+e^{2x})$，$y''=4e^{2x}/(1+e^{2x})^2$。
+\item 隐式求导得 $y'=-x/(4y)$，在该点为零，切线 $y=1$。
+\item $V=4\pi r^3/3$，$dV/dt=4\pi r^2dr/dt=72\pi$，单位为体积单位每秒。
+\end{enumerate}
+\chapter{微分中值定理与导数的应用}
+\knowledgeMap{微分中值定理与导数的应用}{理论基础}{费马、罗尔\\拉格朗日、柯西}{局部分析}{洛必达法则\\泰勒公式与余项}{全局应用}{单调、极值、凹凸\\图形、曲率、近似根}{中值定理联系局部导数与区间变化；泰勒公式提供高阶近似；导数符号决定图形的局部性质。}
+
+\Needspace{6\baselineskip}
+\section{微分中值定理}
+\sourceref{139}
+\point{定理}{费马引理：内点可导且为局部极值点，则 $f'=0$。罗尔定理：闭区间连续、开区间可导且 $f(a)=f(b)$，则某内点 $f'(\xi)=0$。拉格朗日中值定理在前两条件下给出 \[f(b)-f(a)=f'(\xi)(b-a).\] 柯西中值定理：$f,g$ 满足相同连续可导条件，$g'\ne0$，则 $(f(b)-f(a))/(g(b)-g(a))=f'(\xi)/g'(\xi)$。}
+\point{方法}{证明不等式用导数上下界；证明存在点常构造辅助函数后应用罗尔定理。}
+\point{原理与辨析}{罗尔定理可由费马引理与闭区间最值定理推出；拉格朗日定理则对函数减去端点连线后使用罗尔定理。柯西定理通过构造两函数的线性组合得到。}
+\begin{workedexample}
+证明对 $x>0$，$\frac{x}{1+x}<\ln(1+x)<x$。对 $\ln t$ 在 $[1,1+x]$ 使用拉格朗日定理，存在 $\xi\in(1,1+x)$ 使 $\ln(1+x)=x/\xi$，于是所求不等式成立。
+\end{workedexample}
+
+\subsection*{中值定理的辅助函数构造}
+\textbf{拉格朗日定理的证明。} 在 $[a,b]$ 连续、$(a,b)$ 可导时，令 $H(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a)$。则 $H(a)=H(b)=0$，由罗尔定理得 $H'(\xi)=0$，即所需中值等式。柯西定理可取 $H(x)=[f(b)-f(a)]g(x)-[g(b)-g(a)]f(x)$，同样利用端点等值。
+\begin{workedexample} 证明 $\frac{x}{1+x}<\ln(1+x)<x$（$x>0$）。对 $f(t)=\ln(1+t)$ 在 $[0,x]$ 上用拉格朗日定理，得 $\ln(1+x)=x/(1+\xi)$，其中 $0<\xi<x$。比较分母立即得双边不等式。\end{workedexample}
+\textbf{罗尔定理的反向应用。} 若方程 $f(x)=0$ 有两个不同实根，则两根之间至少有一个 $f'$ 的零点（须核对连续可导条件）。若 $f'$ 恒正或恒负，则根至多一个。
+\Needspace{6\baselineskip}
+\section{洛必达法则}
+\sourceref{146}
+\point{定理}{对 $0/0$ 或 $\infty/\infty$ 型，若在相应去心区间可导、$g'\ne0$，且 $f'/g'$ 有有限或无穷极限，则 $f/g$ 有同一极限。}
+\point{方法}{$0\cdot\infty$ 转商；$\infty-\infty$ 通分或有理化；幂指型先取对数。每次重复使用都须重新确认未定式和条件。}
+\begin{pitfall}\textbf{易错：}导数之比无极限不能推出原商无极限；一般分式极限不一定满足洛必达法则的条件。\end{pitfall}
+\point{原理与辨析}{洛必达法则比较两个函数的局部变化率；原分式未必与导数之比逐点相等，只有满足定理条件时才具有相同极限。连续应用时，须在每一步验证未定式类型及定理条件。}
+\begin{workedexample}
+计算 $\lim_{x\to0}(e^x-1-x)/x^2$。连续两次应用洛必达法则，得到 $\lim_{x\to0}(e^x-1)/(2x)=\lim_{x\to0}e^x/2=1/2$。反例：$(x+\sin x)/x\to1$（$x\to\infty$），但导数之比 $1+\cos x$ 无极限。
+\end{workedexample}
+
+\subsection*{洛必达法则的条件与变形}
+\begin{workedexample} 求 $\lim_{x\to0^+}x\ln x$。先改写为 $\ln x/(1/x)$，是 $\infty/\infty$ 型。分母导数 $-1/x^2\ne0$，导数之比为 $-x\to0$，故原极限为 $0$。\end{workedexample}
+\begin{workedexample} 求 $\lim_{x\to0}\frac{\tan x-x}{x^3}$。一次求导后得 $\tan^2x/(3x^2)$，利用 $\tan x\sim x$，极限为 $1/3$。无须机械地连续三次求导。\end{workedexample}
+\textbf{反例。} $f(x)=x+\sin x$、$g(x)=x$，在 $x\to+\infty$ 时 $f/g\to1$，但 $f'/g'=1+\cos x$ 不收敛。洛必达法则的导数商存在是充分条件之一，并不是原极限存在的必要条件。
+\Needspace{6\baselineskip}
+\section{泰勒公式}
+\sourceref{151}
+\point{公式}{若具有所需阶数的导数，\[f(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+R_n(x),\]\[R_n=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}\] 为拉格朗日余项（闭区间至 $n$ 阶连续、内部 $n+1$ 阶可导）；在 $x_0$ 具有 $n$ 阶导数时可用佩亚诺余项 $o((x-x_0)^n)$。}
+\point{常用}{$e^x=1+x+x^2/2+\cdots$；$\sin x=x-x^3/6+\cdots$；$\cos x=1-x^2/2+\cdots$；$\ln(1+x)=x-x^2/2+\cdots$。}
+\point{方法}{极限中相消时展开至第一个非零项；误差估计用拉格朗日余项。}
+\point{原理与辨析}{泰勒多项式由函数在展开点的各阶导数确定。佩亚诺余项适用于局部渐近分析；拉格朗日余项提供可估计的误差上界。展开的阶数应由目标精度及分子抵消情况决定。}
+\begin{workedexample}
+利用 $\ln(1+x)=x-x^2/2+x^3/3+o(x^3)$，求 \[\lim_{x\to0}\frac{\ln(1+x)-x+x^2/2}{x^3}=\frac13.\] 对 $|x|\le0.1$，$e^x$ 的二阶泰勒近似误差满足 $|R_2|\le e^{0.1}|x|^3/6$。
+\end{workedexample}
+
+\subsection*{泰勒公式与误差控制}
+\textbf{拉格朗日余项的推导。} 设 $f$ 在包含 $a,x$ 的区间上具有连续的 $n$ 阶导数及内部的 $n+1$ 阶导数。令 $P_n$ 为在 $a$ 处的泰勒多项式，并构造 $H(t)=f(t)-P_n(t)-K(t-a)^{n+1}$，其中 $K$ 使 $H(x)=0$。由于 $H(a)=H'(a)=\cdots=H^{(n)}(a)=0$，反复应用罗尔定理得到 $H^{(n+1)}(\xi)=0$，故 $K=f^{(n+1)}(\xi)/(n+1)!$。
+\begin{workedexample} 计算 $\lim_{x\to0}\frac{\ln(1+x)-x+x^2/2}{x^3}$。由 $\ln(1+x)=x-x^2/2+x^3/3+o(x^3)$，极限为 $1/3$。应把泰勒展开截断在能够识别分子首个非零项的阶数。\end{workedexample}
+\begin{workedexample} 用 $1+x+x^2/2+x^3/6$ 近似 $e^x$。若 $|x|\le0.1$，拉格朗日余项绝对值不超过 $e^{0.1}(0.1)^4/24<4.7\times10^{-6}$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{函数的单调性与曲线的凹凸性}
+\sourceref{157}
+\point{定理}{区间内 $f'>0$ 则严格递增，$f'<0$ 则严格递减；$f'\ge0$ 则非减。若 $f''>0$，图形在切线上方（向上弯，教材称凹）；若 $f''<0$，图形在切线下方（凸）。}
+\point{方法}{按导数零点及不存在点分区间作符号表。拐点要求曲线连续并发生凹凸性改变，$f''=0$ 只提供候选点。}
+\point{原理与辨析}{单调性由一阶导数控制，凹凸性由二阶导数控制；两种性质互相独立。按教材约定，向上凹的曲线弦位于曲线上方，向上凸的曲线弦位于曲线下方。}
+\begin{workedexample}
+令 $f=x^3-3x$。$f'=3(x^2-1)$，在 $(-\infty,-1)$ 和 $(1,\infty)$ 递增，在 $(-1,1)$ 递减；$f''=6x$，在 $x<0$ 为凸，在 $x>0$ 为凹；原点为拐点。
+\end{workedexample}
+
+\subsection*{单调、凹凸与拐点}
+\begin{workedexample} 讨论 $f(x)=x^3-3x$ 的单调性和凹凸性。$f'=3(x-1)(x+1)$，在 $(-\infty,-1)$、$(1,\infty)$ 上递增，在 $(-1,1)$ 上递减；$f''=6x$，在负半轴为负，正半轴为正，$x=0$ 两侧凹凸改变，故 $(0,0)$ 为拐点。\end{workedexample}
+\textbf{退化点的判定。} $f''(a)=0$ 只是拐点的候选条件之一。$f(x)=x^4$ 在 $0$ 处二阶导为零，但两侧二阶导均为正，故不是拐点。$f(x)=\sqrt[3]x$ 在 $0$ 两侧凹凸改变，尽管该点无有限导数。
+\Needspace{6\baselineskip}
+\section{函数的极值与最大值最小值}
+\sourceref{166}
+\point{判别}{$f'$ 由正变负为极大，由负变正为极小；若 $f'(x_0)=0$ 且 $f''(x_0)>0$ 为极小，$<0$ 为极大（所需导数存在）。$f''=0$ 时须另判。}
+\point{方法}{闭区间最值比较端点、驻点及内部不可导点的函数值；实际优化先确定目标函数和可行域。}
+\point{原理与辨析}{局部极值与全局最值的区别在于比较范围。费马引理只是内点可导极值的必要条件；驻点未必为极值点。闭区间最值还需比较边界值。}
+\begin{workedexample}
+求 $f(x)=x^3-3x$ 在 $[-2,3]$ 的最值。驻点为 $\pm1$，候选值为 $f(-2)=-2,f(-1)=2,f(1)=-2,f(3)=18$。故最大值为 $18$，最小值为 $-2$，最小值在两个点取得。
+\end{workedexample}
+
+\subsection*{极值与最优化}
+\begin{workedexample} 求 $f(x)=x^3-3x^2+1$ 在 $[-1,3]$ 的最值。$f'=3x(x-2)$，候选点为 $-1,0,2,3$。对应函数值为 $-3,1,-3,1$。故最大值为 $1$（在 $0,3$ 取得），最小值为 $-3$（在 $-1,2$ 取得）。局部极值与全局最值不必重合。\end{workedexample}
+\begin{workedexample} 用周长为 $L>0$ 的围栏沿直墙围出矩形区域（只围三边）。设垂直墙的边长为 $x$，面积 $A=x(L-2x)$，$0\le x\le L/2$。$A'=L-4x$，唯一内部驻点为 $L/4$，且 $A''=-4<0$；端点面积为零。最大面积为 $L^2/8$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{函数图形的描绘}
+\sourceref{176}
+\point{方法}{依次分析定义域、奇偶性、周期性、截距、间断点、渐近线、单调区间、极值、凹凸性、拐点，再连成曲线。}
+\point{公式}{水平渐近线 $y=b$ 由 $f(x)\to b$ 决定；斜渐近线 $y=kx+b$，$k=\lim f(x)/x$、$b=\lim(f(x)-kx)$（有限且 $k\ne0$）；竖直渐近线 $x=a$ 要求至少一侧 $|f(x)|\to\infty$。}
+\point{原理与辨析}{渐近线用于描述无限延伸的曲线；竖直渐近线通常来自定义域边界，水平与斜渐近线需分正、负无穷分别讨论。描绘图形时同时标出关键点与变化趋势。}
+\begin{workedexample}
+分析 $f(x)=x+1/x$（$x\ne0$）。它为奇函数，$x=0$ 为竖直渐近线，$y=x$ 为斜渐近线。$f'=1-1/x^2$，在 $|x|>1$ 递增，在 $0<|x|<1$ 递减；$f(1)=2$ 为局部极小，$f(-1)=-2$ 为局部极大。
+\end{workedexample}
+
+\subsection*{曲线描绘的综合流程}
+\begin{workedexample} 描绘 $f(x)=x+1/x$。定义域为 $\mathbb R\setminus\{0\}$，函数为奇函数；$x=0$ 是铅直渐近线，$y=x$ 是斜渐近线。$f'=1-1/x^2$，在 $(-\infty,-1)$、$(1,\infty)$ 递增，在 $(-1,0)$、$(0,1)$ 递减。$f(-1)=-2$ 为局部最大值，$f(1)=2$ 为局部最小值。$f''=2/x^3$ 在负半轴为负、正半轴为正；因 $0$ 不在定义域内，不是拐点。值域为 $(-\infty,-2]\cup[2,\infty)$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{曲率}
+\sourceref{181}
+\point{公式}{弧微分 $ds=\sqrt{1+y'^2}\,|dx|$；曲率 $K=|d\alpha/ds|$，\[K=\frac{|y''|}{(1+y'^2)^{3/2}},\qquad K=\frac{|x'y''-y'x''|}{(x'^2+y'^2)^{3/2}}.\] 曲率半径 $\rho=1/K$（$K>0$）。曲率中心为 $(x-y'(1+y'^2)/y'',\ y+(1+y'^2)/y'')$（$y''\ne0$）；中心轨迹称渐屈线。}
+\point{原理与辨析}{曲率描述单位弧长内切线方向变化的快慢，与参数选取无关。曲率半径是密切圆半径，不能把二阶导数直接等同于曲率。}
+\begin{workedexample}
+圆 $x=R\cos t,y=R\sin t$（$R>0$）的速度模为 $R$，分子 $|x'y''-y'x''|=R^2$，因此曲率恒为 $1/R$。抛物线 $y=x^2$ 在顶点的曲率为 $2$，曲率半径为 $1/2$。
+\end{workedexample}
+
+\subsection*{曲率与参数表示}
+\begin{workedexample} 求椭圆 $x=a\cos t,y=b\sin t$（$a,b>0$）的曲率。速度平方为 $a^2\sin^2t+b^2\cos^2t$，行列式 $x'y''-y'x''=ab$，所以
+\[\kappa(t)=\frac{ab}{(a^2\sin^2t+b^2\cos^2t)^{3/2}}.\]
+在 $(a,0)$ 处曲率为 $a/b^2$，在 $(0,b)$ 处为 $b/a^2$。当 $a=b=R$ 时化为圆的常曲率 $1/R$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{方程的近似解}
+\sourceref{190}
+\point{方法}{二分法要求连续且区间端点异号，逐次保留异号半区间；牛顿切线法：\[x_{n+1}=x_n-f(x_n)/f'(x_n).\]割线法 \[x_{n+1}=x_n-\frac{f(x_n)(x_n-x_{n-1})}{f(x_n)-f(x_{n-1})}.\]}
+\begin{pitfall}\textbf{易错：}迭代公式不自动保证收敛，注意初值、分母和局部收敛条件；二分 $n$ 次后区间长度为原长的 $2^{-n}$。\end{pitfall}
+\point{原理与辨析}{二分法依赖连续与异号，误差可由区间长度控制。牛顿法利用切线交点近似零点，靠近简单根且满足相应光滑性条件时通常收敛较快。}
+\begin{workedexample}
+求 $\sqrt2$ 的牛顿迭代。令 $f=x^2-2$，得到 $x_{n+1}=\frac12(x_n+2/x_n)$。取 $x_0=2$，则 $x_1=1.5,x_2=17/12\approx1.416667,x_3\approx1.414216$。
+\end{workedexample}
+
+\subsection*{方程近似解及误差}
+\begin{workedexample} 用二分法与牛顿法求 $x^2-2=0$ 的正根。二分法从 $[1,2]$ 开始，中点 $1.5$ 的函数值为正，下一步保留 $[1,1.5]$；经过 $n$ 次二分，区间长为 $2^{-n}$，中点误差不超过 $2^{-n-1}$。牛顿迭代 $x_{k+1}=(x_k+2/x_k)/2$ 从 $x_0=1.5$ 开始，$x_1=17/12$，$x_2=577/408$。令 $a=\sqrt2$，则 $x_{k+1}-a=(x_k-a)^2/(2x_k)$，可知本例收敛且误差平方级减小。\end{workedexample}
+\textbf{条件限制。} 牛顿法一般需要适当初值与局部正则性，且迭代点的导数不可为零。二分法每次保留异号区间，速度较慢但在连续性条件下具有明确的误差界。
+\section*{本章核心推导与综合复习}
+\markright{本章核心推导与综合复习}
+\addcontentsline{toc}{section}{本章核心推导与综合复习}
+\subsection*{中值定理及泰勒公式的推导}
+\textbf{拉格朗日中值定理。} 设 $f\in C[a,b]$ 且在 $(a,b)$ 可导。构造
+\[F(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a).\]
+则 $F(a)=F(b)=0$，且满足罗尔定理条件，故存在 $\xi\in(a,b)$ 使 $F'(\xi)=0$，即 $f(b)-f(a)=f'(\xi)(b-a)$。
+
+\textbf{泰勒公式的常用展开（$x\to0$）。}
+\[\begin{aligned}\sin x&=x-\frac{x^3}{6}+\frac{x^5}{120}+o(x^5),\\\cos x&=1-\frac{x^2}2+\frac{x^4}{24}+o(x^4),\\e^x&=1+x+\frac{x^2}2+\frac{x^3}6+o(x^3),\\\ln(1+x)&=x-\frac{x^2}2+\frac{x^3}3+o(x^3),\\(1+x)^\alpha&=1+\alpha x+\frac{\alpha(\alpha-1)}2x^2+o(x^2).\end{aligned}\]
+使用这些展开时，必须统一趋近点与余项阶数。例如 $e^{x^2}=1+x^2+x^4/2+o(x^4)$，而不能把余项阶数仍写成 $o(x^2)$ 后用于四阶相消。
+\subsection*{综合应用：最值与不等式}
+证明 $e^x\ge1+x$，且仅当 $x=0$ 取等号。令 $g(x)=e^x-1-x$，有 $g'=e^x-1$，当 $x<0$ 时为负，当 $x>0$ 时为正，因此 $x=0$ 是唯一全局最小点，最小值为零。进一步由泰勒公式可得 $g(x)=x^2/2+o(x^2)$，它描述了等号点附近的误差阶数。
+
+\input{topics/ch03.tex}
+\input{advanced/ch03.tex}
+\input{deep/ch03.tex}
+
+\section*{本章自测与参考解答}
+\markright{本章自测与参考解答}
+\addcontentsline{toc}{section}{本章自测与参考解答}
+\subsection*{自测题}
+\begin{enumerate}
+\item 证明 $|\sin x-\sin y|\le|x-y|$。
+\item 求 $\lim_{x\to0}(\cos x-1+x^2/2)/x^4$。
+\item 求 $f=x^4-4x^2$ 的局部极值。
+\item 求曲线 $y=x^2$ 在原点的曲率及曲率半径。
+\end{enumerate}
+\subsection*{参考解答}
+\begin{enumerate}
+\item 若 $x=y$ 显然；否则由拉格朗日中值定理，$\sin x-\sin y=(x-y)\cos\xi$，取绝对值即得。
+\item 由四阶泰勒展开 $\cos x=1-x^2/2+x^4/24+o(x^4)$，极限为 $1/24$。
+\item $f'=4x(x^2-2)$，驻点为 $0,\pm\sqrt2$。$f''=12x^2-8$，故 $0$ 为局部极大点（值 $0$），$\pm\sqrt2$ 为极小点（值 $-4$）。
+\item $y'=2x,y''=2$，曲率 $2/(1+4x^2)^{3/2}$，在原点为 $2$，曲率半径为 $1/2$。
+\end{enumerate}
+\chapter{不定积分}
+\knowledgeMap{不定积分}{概念与公式}{原函数、积分常数\\基本积分表}{基本方法}{第一、第二类换元\\分部积分}{特殊积分}{有理函数、部分分式\\积分表与标准化}{从求导公式逆向识别原函数，必要时利用代换和分部积分降低被积式复杂度。}
+
+\Needspace{6\baselineskip}
+\section{不定积分的概念与性质}
+\sourceref{197}
+\point{定义}{$F'=f$ 时 $F$ 为 $f$ 的原函数；在区间上 $\int f(x)dx=F(x)+C$。连续函数在区间上有原函数；不定积分具有线性性质。}
+\point{公式}{\[\begin{aligned}\int x^a dx&=\frac{x^{a+1}}{a+1}+C\ (a\ne-1),&\int\frac{dx}{x}&=\ln|x|+C,\\\int e^x dx&=e^x+C,&\int a^x dx&=a^x/\ln a+C,\\\int\sin x dx&=-\cos x+C,&\int\cos x dx&=\sin x+C,\\\int\sec^2x dx&=\tan x+C,&\int\csc^2x dx&=-\cot x+C,\\\int\frac{dx}{1+x^2}&=\arctan x+C,&\int\frac{dx}{\sqrt{1-x^2}}&=\arcsin x+C.\end{aligned}\] 其中指数底 $a>0,a\ne1$；各式限于有定义的区间。}
+\point{原理与辨析}{原函数的任意两个代表在同一连通区间上仅差常数，这一结论来自拉格朗日中值定理。微分和不定积分互为逆运算，但积分后须保留任意常数。}
+\begin{workedexample}
+计算 $\int(3x^2-2/x+\sec^2 x)dx=x^3-2\ln|x|+\tan x+C$。补充常用形式：$\int\frac{dx}{a^2+x^2}=\frac1a\arctan(x/a)+C$（$a>0$），以及 $\int\frac{dx}{\sqrt{a^2-x^2}}=\arcsin(x/a)+C$。
+\end{workedexample}
+
+\subsection*{原函数的存在与基本性质}
+\textbf{原函数族的结构。} 若 $F'=G'=f$ 在区间 $I$ 上成立，则 $(F-G)'=0$。任取 $a,b\in I$，中值定理给出 $(F-G)(b)=(F-G)(a)$，故 $F-G$ 在 $I$ 上为常数。在不连通的定义域上，各连通分支的常数可以不同。
+\begin{workedexample} 求 $\int(3x^2-4/x+2\sec^2x)\,dx$。逐项积分得到 $x^3-4\ln|x|+2\tan x+C$，在不含 $0$ 与 $\pi/2+k\pi$ 的各区间上成立。对结果求导可以验证原函数。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{换元积分法}
+\sourceref{206}
+\point{公式}{第一类换元（凑微分）$\int f(\varphi(x))\varphi'(x)dx=F(\varphi(x))+C$；第二类换元令 $x=\varphi(t)$，则 $\int f(x)dx=\int f(\varphi(t))\varphi'(t)dt$，计算后回代（在可逆的适当区间）。}
+\point{方法}{根式 $\sqrt{a^2-x^2}$ 用 $x=a\sin t$；$\sqrt{a^2+x^2}$ 用 $x=a\tan t$；$\sqrt{x^2-a^2}$ 可用 $x=a\sec t$，注意根式符号和参数范围。}
+\point{原理与辨析}{第一类换元法来自链式法则的逆运算；第二类换元法通过改变自变量消除根式或复杂结构。代换应使积分结构简化，并在原变量有效区间内回代。}
+\begin{workedexample}
+求 $\int x\sqrt{1+x^2}\,dx$。令 $u=1+x^2$，$du=2x\,dx$，得 $\frac12\int u^{1/2}du=\frac13(1+x^2)^{3/2}+C$。另令 $x=a\sin t$ 可求 $\int dx/\sqrt{a^2-x^2}$，取 $t\in(-\pi/2,\pi/2)$。
+\end{workedexample}
+
+\subsection*{换元积分的识别策略}
+\begin{workedexample} 求 $\int x^3\sqrt{1+x^2}\,dx$。令 $u=1+x^2$，则 $x^3dx=(u-1)du/2$，因此
+\[\frac12\int(u^{3/2}-u^{1/2})\,du=\frac{u^{5/2}}5-\frac{u^{3/2}}3+C.\]
+代回 $u$ 得结果。凑微分后剩余因子必须能表示为新变量的函数。\end{workedexample}
+\begin{workedexample} 求 $\int\sqrt{a^2-x^2}\,dx$（$a>0,|x|<a$）。令 $x=a\sin t$，$-\pi/2<t<\pi/2$，故 $\sqrt{a^2-x^2}=a\cos t$。原式变成 $a^2\int\cos^2t\,dt$，得
+\[\frac x2\sqrt{a^2-x^2}+\frac{a^2}2\arcsin(x/a)+C.\]
+限定参数区间保证根式开方的符号正确。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{分部积分法}
+\sourceref{221}
+\point{公式}{$\int u\,dv=uv-\int v\,du$。常用于多项式乘指数或三角函数、对数、反三角函数；循环积分可移项求原积分。}
+\point{例}{$\int xe^x dx=xe^x-\int e^x dx=(x-1)e^x+C$。}
+\point{原理与辨析}{分部积分是乘积求导法则的逆运算。选择 $u$ 时通常使求导降低复杂度，选择 $dv$ 时须保证容易求出原函数。循环型积分可通过两次分部形成原积分的线性方程。}
+\begin{workedexample}
+设 $I=\int e^x\cos x\,dx$。分部两次得 $I=e^x\cos x+e^x\sin x-I$（常数统一吸收），故 $I=\frac12e^x(\sin x+\cos x)+C$。
+\end{workedexample}
+
+\subsection*{分部积分与循环积分}
+\begin{workedexample} 求 $I=\int e^{ax}\cos bx\,dx$，其中 $a^2+b^2>0$。利用
+\[\frac d{dx}\bigl[e^{ax}(a\cos bx+b\sin bx)\bigr]=(a^2+b^2)e^{ax}\cos bx,\]
+得到 $I=e^{ax}(a\cos bx+b\sin bx)/(a^2+b^2)+C$。此公式亦可由两次分部积分、将原积分移项得到。\end{workedexample}
+\begin{workedexample} 求 $\int x^2\ln x\,dx$（$x>0$）。取 $u=\ln x$，$dv=x^2dx$，则 $du=dx/x$，$v=x^3/3$，因此结果为 $x^3\ln x/3-x^3/9+C$。对数函数经求导简化，代数幂经积分仍易处理。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{有理函数的积分}
+\sourceref{225}
+\point{方法}{先做多项式除法，再分解真分式。实系数分母分解为一次因子和不可约二次因子；重因子需列出各次幂项。二次因子配方后转为对数、反正切及递推积分。}
+\point{公式}{三角有理式可令 $t=\tan(x/2)$：$\sin x=2t/(1+t^2)$，$\cos x=(1-t^2)/(1+t^2)$，$dx=2dt/(1+t^2)$；在代换有效的区间使用。}
+\point{原理与辨析}{有理函数积分的关键是将分母在实数范围内分解为一次和不可约二次因子，并按重数写出全部部分分式。二次因子的分子一般为一次式。}
+\begin{workedexample}
+求 $\int\frac{dx}{x(x+1)^2}$。分解为 $1/x-1/(x+1)-1/(x+1)^2$，积分得 $\ln|x|-\ln|x+1|+1/(x+1)+C$，定义区间不得跨越 $0,-1$。
+\end{workedexample}
+
+\subsection*{有理函数的部分分式分解}
+\begin{workedexample} 求 $\int\frac{2x+3}{(x-1)^2(x+1)}\,dx$。设被积函数为 $A/(x-1)+B/(x-1)^2+C/(x+1)$，两边乘公共分母并比较系数，得 $A=-1/4,B=5/2,C=1/4$。故积分为
+\[-\frac14\ln|x-1|-\frac{5}{2(x-1)}+\frac14\ln|x+1|+C_0.\]
+重线性因子须保留从一次到最高次的全部分式项。\end{workedexample}
+\begin{workedexample} 求 $\int\frac{x+1}{x^2+2x+5}\,dx$。分子恰为分母导数的一半，故为 $\tfrac12\ln(x^2+2x+5)+C$。若分子另有常数余项，先配方为 $(x+1)^2+4$，再用反正切积分。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{积分表的使用}
+\sourceref{230}
+\point{方法}{先将被积式化为标准形式（提常数、配方、换元），查找对应形式，再回代。对于查得的原函数，直接求导核对。}
+\begin{pitfall}\textbf{易错：}表中参数条件、绝对值和积分常数不能省略；分段定义域上的积分常数可以不同。\end{pitfall}
+\point{原理与辨析}{积分表按被积函数结构分类。查表前可作常数提取、配方和变量缩放，所得原函数可通过求导检验。递推积分公式也可由分部积分自行推导。}
+\begin{workedexample}
+计算 $\int dx/(x^2+4x+5)$。配方得 $(x+2)^2+1$，因此积分为 $\arctan(x+2)+C$。进一步，$\int dx/\sqrt{x^2+a^2}=\ln|x+\sqrt{x^2+a^2}|+C$（$a>0$）。
+\end{workedexample}
+
+\subsection*{积分表与递推积分}
+设 $I_n=\int\sin^nx\,dx$，$n\ge2$。分部积分得 $I_n=-\sin^{n-1}x\cos x+(n-1)(I_{n-2}-I_n)$，从而
+\[I_n=-\frac{\sin^{n-1}x\cos x}{n}+\frac{n-1}{n}I_{n-2}.\]
+\begin{workedexample} 取 $n=4$，由 $I_2=x/2-\sin2x/4$，得 $I_4=-\sin^3x\cos x/4+3x/8-3\sin2x/16+C$。递推式可减少高次三角幂的展开运算。\end{workedexample}
+\section*{本章核心推导与综合复习}
+\markright{本章核心推导与综合复习}
+\addcontentsline{toc}{section}{本章核心推导与综合复习}
+\subsection*{积分方法的结构及补充公式}
+\textbf{分部积分公式的来源。} 由 $d(uv)=u\,dv+v\,du$，对等式两边积分得 $\int u\,dv=uv-\int v\,du$，任意常数统一并入最终结果。
+
+\textbf{常用根式与二次式积分。} 以下设 $a>0$，在各被积函数有定义的区间内使用：
+\[\begin{aligned}\int\frac{dx}{x^2-a^2}&=\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|+C,\\\int\frac{dx}{\sqrt{x^2+a^2}}&=\ln|x+\sqrt{x^2+a^2}|+C,\\\int\frac{dx}{\sqrt{x^2-a^2}}&=\ln|x+\sqrt{x^2-a^2}|+C,\\\int\tan x\,dx&=-\ln|\cos x|+C,\\\int\cot x\,dx&=\ln|\sin x|+C.
+\end{aligned}\]
+\textbf{递推积分。} 设 $I_n=\int\sin^n x\,dx$，$n\ge2$。将 $\sin^{n-1}x$ 与 $\sin x\,dx$ 分部积分，可得
+\[I_n=-\frac1n\sin^{n-1}x\cos x+\frac{n-1}{n}I_{n-2},\]
+其中等式理解为原函数模常数的关系。偶数次幂最终归结为 $I_0=x$，奇数次幂归结为 $I_1=-\cos x$。
+\subsection*{综合计算}
+求 $\int x^3/(1+x^2)\,dx$。先进行多项式除法：$x^3/(1+x^2)=x-x/(1+x^2)$，再对第二项凑微分，因此原积分为 $x^2/2-\ln(1+x^2)/2+C$。积分方法不必彼此排斥；代数化简与换元往往联合使用。
+
+\input{topics/ch04.tex}
+\input{advanced/ch04.tex}
+\input{deep/ch04.tex}
+
+\section*{本章自测与参考解答}
+\markright{本章自测与参考解答}
+\addcontentsline{toc}{section}{本章自测与参考解答}
+\subsection*{自测题}
+\begin{enumerate}
+\item 求 $\int\frac{x}{1+x^4}dx$。
+\item 求 $\int x e^{-x}dx$。
+\item 求 $\int \frac{dx}{x(x+2)}$。
+\item 求 $\int\sin^3x\cos^2x\,dx$。
+\end{enumerate}
+\subsection*{参考解答}
+\begin{enumerate}
+\item 令 $u=x^2$，$du=2x\,dx$，得 $\frac12\arctan(x^2)+C$。
+\item 分部积分取 $u=x,dv=e^{-x}dx$，得 $-(x+1)e^{-x}+C$。
+\item 部分分式为 $\frac12(1/x-1/(x+2))$，得 $\frac12\ln|x/(x+2)|+C$，在各不含奇点区间成立。
+\item 写成 $(1-\cos^2x)\cos^2x\sin x$，令 $u=\cos x$，积分为 $-u^3/3+u^5/5+C$。
+\end{enumerate}
+\chapter{定积分}
+\knowledgeMap{定积分}{积分理论}{和式极限、可积性\\线性、保序、中值}{积分计算}{微积分基本公式\\换元、分部、对称}{反常积分}{无穷限、瑕积分\\审敛、Γ函数}{定积分是和式的极限；微积分基本公式把连续函数的积分转化为原函数端点差。反常积分先判收敛。}
+
+\Needspace{6\baselineskip}
+\section{定积分的概念与性质}
+\sourceref{236}
+\point{定义}{$\int_a^b f(x)dx=\lim_{\lambda\to0}\sum f(\xi_i)\Delta x_i$，其中 $\lambda$ 为分割最大长度。闭区间连续或仅有限个间断点且有界的函数可积。}
+\point{性质}{线性、区间可加、保序、$|\int f|\le\int |f|$；$m(b-a)\le\int_a^b f\le M(b-a)$；若连续，积分中值定理 $\int_a^b f=f(\xi)(b-a)$。反向积分变号。}
+\point{近似}{等距步长 $h=(b-a)/n$，梯形公式 $T_n=h[(f(a)+f(b))/2+\sum_{i=1}^{n-1}f(a+ih)]$；辛普森公式（$n$ 偶数）权重为 $1,4,2,\ldots,4,1$，乘 $h/3$。}
+\point{原理与辨析}{定积分由任意分割与任意取样点构成的和式极限定义，结果不依赖分割方式。它表示代数面积而非总几何面积；正负部分可能抵消。}
+\begin{workedexample}
+用定义求 $\int_0^1x^2dx$。等分区间，取右端点 $i/n$，得 \[\lim_{n\to\infty}\frac1{n^3}\sum_{i=1}^n i^2=\lim_{n\to\infty}\frac{n(n+1)(2n+1)}{6n^3}=\frac13.\] 对连续函数，这种特殊分割的和式极限等于定积分。
+\end{workedexample}
+
+\subsection*{定积分的定义及估计}
+\textbf{由和式识别定积分。} 将 $[0,1]$ 等分为 $n$ 段，右端点 $x_k=k/n$，则连续函数 $f$ 满足 $\int_0^1f(x)dx=\lim_{n\to\infty}n^{-1}\sum_{k=1}^nf(k/n)$。例如 $\lim_{n\to\infty}\sum_{k=1}^n k^2/n^3=\int_0^1x^2dx=1/3$。
+\begin{workedexample} 不计算原函数，估计 $I=\int_0^1(1+x^4)^{-1}dx$。因 $1/2\le(1+x^4)^{-1}\le1$，有 $1/2\le I\le1$；又因 $(1+t)^{-1}\ge1-t$（$t\ge0$），得到更精确的下界 $I\ge\int_0^1(1-x^4)dx=4/5$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{微积分基本公式}
+\sourceref{249}
+\point{定理}{若 $f$ 连续，$\Phi(x)=\int_a^x f(t)dt$ 可导，$\Phi'=f$；若 $F'=f$ 且 $f$ 在 $[a,b]$ 连续，则 \[\int_a^b f(x)dx=F(b)-F(a).\]}
+\point{公式}{$\frac d{dx}\int_{u(x)}^{v(x)}f(t)dt=f(v)v'-f(u)u'$（相应连续可导条件）。}
+\point{原理与辨析}{积分上限函数的导数定理建立了微分与积分的联系。变上限函数的求导应把积分变量与外部变量分开；原函数公式仅在相应区间满足条件时适用。}
+\begin{workedexample}
+设 $F(x)=\int_{x^2}^{\sin x} e^{t^2}dt$。即使被积函数没有初等原函数，仍可求导：\[F'(x)=e^{\sin^2x}\cos x-2xe^{x^4}.\]
+\end{workedexample}
+
+\subsection*{变上限积分与牛顿--莱布尼茨公式}
+\textbf{变上限积分定理。} 若 $f$ 在 $x$ 附近连续，令 $F(x)=\int_a^xf(t)dt$。对 $h\ne0$，有
+\[\frac{F(x+h)-F(x)}h-f(x)=\frac1h\int_x^{x+h}[f(t)-f(x)]dt.\]
+右端绝对值不超过 $x$ 与 $x+h$ 之间 $|f(t)-f(x)|$ 的上确界，由连续性趋于零，故 $F'(x)=f(x)$。若 $G'=f$，则 $F-G$ 为常数，取端点即得牛顿--莱布尼茨公式。
+\begin{workedexample} 求 $H(x)=\int_{x^2}^{\sin x}e^{t^2}dt$ 的导数。原函数虽不能用初等函数表达，但变限求导给出 $H'(x)=e^{\sin^2x}\cos x-2xe^{x^4}$。积分上、下限都随 $x$ 变化，须保留下限项的负号。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{定积分的换元法和分部积分法}
+\sourceref{257}
+\point{公式}{$\int_a^b f(x)dx=\int_\alpha^\beta f(\varphi(t))\varphi'(t)dt$，$\varphi(\alpha)=a,\varphi(\beta)=b$，满足适当连续可导条件；$\int_a^b uv'=[uv]_a^b-\int_a^b u'v$。}
+\point{技巧}{奇函数在对称区间积分为零，偶函数为半区间积分的两倍；周期函数在任一完整周期积分相同。$\int_0^a f(x)dx=\int_0^a f(a-x)dx$。}
+\begin{pitfall}\textbf{易错：}换元后上下限必须同步变换；定积分答案不加 $C$。\end{pitfall}
+\point{原理与辨析}{换元法应同步改变积分变量、微分和上下限；分部积分保留端点项。对称区间的奇偶性可以减少积分次数，周期性可以移动完整周期的起点。}
+\begin{workedexample}
+求 $I=\int_0^1 x\ln(1+x)dx$。分部得到 $I=\frac12\ln2-\frac12\int_0^1\frac{x^2}{1+x}dx$，而 $x^2/(1+x)=x-1+1/(1+x)$，故 $I=1/4$。
+\end{workedexample}
+
+\subsection*{定积分换元、分部与对称性}
+\begin{workedexample} 求 $\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}dx$。令 $x=\pi/2-t$，积分也等于 $\int_0^{\pi/2}\frac{\cos t}{\cos t+\sin t}dt$。两式相加得到 $2I=\pi/2$，故 $I=\pi/4$。对称换元可绕开复杂原函数。\end{workedexample}
+\begin{workedexample} 求 $\int_0^1x\arctan x\,dx$。分部得
+\[I=\frac\pi8-\frac12\int_0^1\frac{x^2}{1+x^2}dx=\frac\pi4-\frac12.\]
+定积分分部时应将边界项完整代入，不能添加积分常数。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{反常积分}
+\sourceref{266}
+\point{定义}{$\int_a^\infty f=\lim_{b\to\infty}\int_a^b f$；瑕点 $a$ 处 $\int_a^b f=\lim_{\varepsilon\to0^+}\int_{a+\varepsilon}^b f$。两端无穷或内部瑕点须拆开，每部分均收敛才收敛。}
+\point{公式}{$\int_1^\infty x^{-p}dx$ 当且仅当 $p>1$ 收敛；$\int_0^1 x^{-p}dx$ 当且仅当 $p<1$ 收敛。}
+\begin{pitfall}\textbf{易错：}对称截断极限不是通常反常积分的定义；不能把两个发散部分相消。\end{pitfall}
+\point{原理与辨析}{反常积分的敛散性是截断定积分的极限问题；若有多个瑕点或无穷端点，每一部分须分别收敛。有限区间的有界可积与瑕积分是不同概念。}
+\begin{workedexample}
+计算 $\int_1^\infty x^{-2}dx=\lim_{b\to\infty}(1-1/b)=1$；而 $\int_0^1x^{-1}dx=\lim_{\varepsilon\downarrow0}(-\ln\varepsilon)=+\infty$。所以 $\int_{-1}^1 dx/x$ 不收敛，尽管对称主值为零。
+\end{workedexample}
+
+\subsection*{反常积分与奇点分割}
+\begin{workedexample} 判断 $\int_{-1}^1x^{-1}dx$ 是否收敛。两侧须分别计算：$\int_{-1}^{-\varepsilon}dx/x=\ln\varepsilon\to-\infty$，$\int_\varepsilon^1dx/x=-\ln\varepsilon\to+\infty$。因此反常积分发散。对称截断的极限为零仅是柯西主值，并非反常积分收敛。\end{workedexample}
+\begin{workedexample} 求 $\int_0^1\ln x\,dx$。先取下限 $\varepsilon>0$，由分部积分得 $[x\ln x-x]_\varepsilon^1=-1-\varepsilon\ln\varepsilon+\varepsilon$。令 $\varepsilon\to0^+$，得到 $-1$，故虽被积函数在端点无界，积分仍收敛。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{＊反常积分的审敛法 Γ函数}
+\sourceref{273}
+\point{定理}{非负函数用比较审敛；若 $f/g\to c\in(0,\infty)$，则同敛散；绝对收敛推出收敛。选比较函数时注意是在无穷远还是瑕点附近。}
+\point{公式}{$\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}dt$（$s>0$），$\Gamma(s+1)=s\Gamma(s)$，$\Gamma(n+1)=n!$，$\Gamma(1/2)=\sqrt\pi$。}
+\point{原理与辨析}{非负反常积分的比较法可利用渐近等价；对于变号函数，绝对收敛是收敛的充分条件，不是必要条件。伽马函数的递推式由分部积分得到，边界项在 $s>0$ 时消失。}
+\begin{workedexample}
+判断 $\int_1^\infty dx/(1+x^3)$ 的敛散性。因 $0<1/(1+x^3)\le x^{-3}$，故收敛。计算 $\int_0^\infty x^3e^{-2x}dx$，令 $t=2x$，得 $\Gamma(4)/16=3/8$。
+\end{workedexample}
+
+\subsection*{比较审敛与 Gamma 函数}
+\begin{workedexample} 判断 $\int_1^\infty\frac{dx}{x^2+\sin^2x}$。对 $x\ge1$，有 $0\le (x^2+\sin^2x)^{-1}\le x^{-2}$，故由比较准则知收敛。另 $\int_0^1\frac{dx}{\sqrt{x}(1+x)}$ 的被积函数与 $x^{-1/2}$ 在 $0^+$ 等价，故也收敛。\end{workedexample}
+\textbf{Gamma 函数递推。} 对 $s>0$，$\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}dt$。对 $\Gamma(s+1)$ 分部积分，边界项 $t^se^{-t}$ 在两端均趋零，得 $\Gamma(s+1)=s\Gamma(s)$。由 $\Gamma(1)=1$，推出 $\Gamma(n+1)=n!$。例如 $\int_0^\infty x^3e^{-2x}dx=2^{-4}\Gamma(4)=3/8$。
+\section*{本章核心推导与综合复习}
+\markright{本章核心推导与综合复习}
+\addcontentsline{toc}{section}{本章核心推导与综合复习}
+\subsection*{微积分基本定理与定积分估值}
+\textbf{积分上限函数的求导证明。} 设 $f$ 在 $[a,b]$ 连续，$F(x)=\int_a^x f(t)dt$。由区间可加性及积分中值定理，
+\[\frac{F(x+h)-F(x)}h=\frac1h\int_x^{x+h}f(t)dt=f(\xi_h),\]
+其中 $\xi_h$ 位于 $x$ 与 $x+h$ 之间。令 $h\to0$，由连续性得 $F'(x)=f(x)$。若 $G$ 为另一个原函数，则 $F-G$ 为常数，代入端点得牛顿--莱布尼茨公式。
+
+\textbf{积分平均值与保序性。} 对连续函数，区间平均值为 $\frac1{b-a}\int_a^b f(x)dx$。它位于函数最小值与最大值之间，因此由介值定理等于某一点的函数值。
+
+\textbf{反常积分的幂函数判别。} 对 $p\ne1$，$\int_1^R x^{-p}dx=(R^{1-p}-1)/(1-p)$。令 $R\to\infty$ 可知仅 $p>1$ 时收敛，$p=1$ 时积分为 $\ln R$，发散。对于 $\int_0^1x^{-p}dx$，计算下限截断极限得到 $p<1$ 时收敛。两个结论的判别方向不同。
+\subsection*{综合计算}
+计算 $\int_0^{\pi/2}\ln(\sin x)dx$（瑕积分）。在 $0$ 附近与 $\ln x$ 的差趋于零，而 $\int_0^1|\ln x|dx$ 收敛，故积分存在。令该积分为 $I$，对称换元得 $I=\int_0^{\pi/2}\ln(\cos x)dx$，相加得到 $2I=\int_0^{\pi/2}\ln(\sin2x)dx-\frac\pi2\ln2=I-\frac\pi2\ln2$。因此 $I=-\frac\pi2\ln2$。
+
+\input{topics/ch05.tex}
+\input{advanced/ch05.tex}
+\input{deep/ch05.tex}
+
+\section*{本章自测与参考解答}
+\markright{本章自测与参考解答}
+\addcontentsline{toc}{section}{本章自测与参考解答}
+\subsection*{自测题}
+\begin{enumerate}
+\item 求 $\lim_{n\to\infty}\frac1n\sum_{k=1}^n e^{k/n}$。
+\item 求 $F(x)=\int_0^{x^3}\cos(t^2)dt$ 的导数。
+\item 计算 $\int_{-1}^1(x^3+x^2)dx$。
+\item 判断 $\int_1^\infty\frac{dx}{x\sqrt{\ln x}}$。
+\end{enumerate}
+\subsection*{参考解答}
+\begin{enumerate}
+\item 识别为 $[0,1]$ 上的黎曼和，等于 $\int_0^1 e^x dx=e-1$。
+\item 变上限积分与链式法则给出 $F'(x)=3x^2\cos(x^6)$。
+\item 奇函数 $x^3$ 积分为零，偶函数部分为 $2\int_0^1x^2dx=2/3$。
+\item 令 $u=\ln x$，变为 $\int_0^\infty u^{-1/2}du$；零端收敛、无穷远发散，故原积分发散。
+\end{enumerate}
+\chapter{定积分的应用}
+\knowledgeMap{定积分的应用}{建模基础}{划分、近似、求和\\元素法与积分限}{几何量}{面积、体积\\弧长、旋转曲面面积}{物理量}{变力做功\\静压力、引力}{各种应用的共同结构是确定局部元素、积分范围和权重，再计算整体量。}
+
+\Needspace{6\baselineskip}
+\section{定积分的元素法}
+\sourceref{284}
+\point{方法}{选取积分变量和范围；求局部元素 $dQ=q(x)dx$；求和取极限 $Q=\int_a^b q(x)dx$。基本思路是局部线性化后累加，要求元素误差在极限中消失。}
+\point{原理与辨析}{元素法要求积分元素是局部量的主要部分，并在划分尺度趋零时得到整体量。建立元素时需明确几何或物理意义、变量单位及变化区间。}
+\begin{workedexample}
+均匀薄杆位于 $[0,L]$，线密度为 $\lambda$。长度元素 $dx$ 的质量为 $dm=\lambda dx$，故 $M=\int_0^L\lambda dx=\lambda L$，关于原点的质量矩为 $\int_0^Lx\lambda dx=\lambda L^2/2$。
+\end{workedexample}
+
+\subsection*{元素法的建模步骤}
+元素法的关键是将整体量表示为许多局部量之和，再在网格直径趋零时取极限。例如厚度为 $dx$ 的截面薄片若面积为 $A(x)$，则体积微元为 $A(x)dx$。若求质量而密度随位置变化，微元必须同时包含密度。积分变量、边界、几何量与单位应在建模阶段确定，而非在积分结束后补充。
+\begin{workedexample} 一根长为 $L$ 的细杆，线密度 $\lambda(x)=k x$（$k>0$），从左端量取坐标 $x$。小段质量近似为 $kx\,dx$，总质量为 $\int_0^Lkx\,dx=kL^2/2$。关于左端的一阶矩为 $\int_0^Lkx^2dx=kL^3/3$，质心坐标为 $2L/3$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{定积分在几何学上的应用}
+\sourceref{286}
+\point{公式}{直角坐标面积 $A=\int_a^b |f-g|dx$；极坐标扇形面积 $A=\frac12\int_\alpha^\beta r^2d\theta$（不重复覆盖）。截面法 $V=\int_a^b A(x)dx$；垫片法 $V=\pi\int(R^2-r^2)dx$；圆柱壳法 $V=2\pi\int rh\,dx$（不重复计数）。}
+\point{弧长}{\[L=\int_a^b\sqrt{1+y'^2}dx=\int_\alpha^\beta\sqrt{x'^2+y'^2}dt,\quad L_{\rm polar}=\int_\alpha^\beta\sqrt{r^2+(r')^2}d\theta.\] 各等式分别适用于相应曲线表示。旋转曲面面积 $S=2\pi\int r\,ds$。}
+\point{原理与辨析}{几何积分的关键在于建立不重复覆盖的面积、体积或弧长元素。旋转体应根据截面形状和轴位置选择圆盘、圆环或柱壳公式。}
+\begin{workedexample}
+由 $y=x$、$y=x^2$ 围成的区域在 $0\le x\le1$。面积为 $\int_0^1(x-x^2)dx=1/6$；绕 $x$ 轴旋转的体积为 $\pi\int_0^1(x^2-x^4)dx=2\pi/15$；绕 $y$ 轴用柱壳法得 $2\pi\int_0^1x(x-x^2)dx=\pi/6$。
+\end{workedexample}
+
+\subsection*{面积、体积与弧长的统一计算}
+\begin{workedexample} 求 $y=x^2$ 与 $y=2x$ 围成图形的面积及绕 $x$ 轴旋转的体积。交点为 $x=0,2$，区间上 $2x\ge x^2\ge0$，故
+\[A=\int_0^2(2x-x^2)dx=\frac43,\quad V=\pi\int_0^2(4x^2-x^4)dx=\frac{64\pi}{15}.\]
+旋转截面为圆环，必须使用外半径平方减内半径平方。\end{workedexample}
+\begin{workedexample} 求极坐标曲线 $r=a(1+\cos\theta)$（$a>0$）围成的面积。$0\le\theta\le2\pi$ 完整描绘一次，故
+\[A=\frac{a^2}{2}\int_0^{2\pi}(1+2\cos\theta+\cos^2\theta)d\theta=\frac{3\pi a^2}2.\]
+极坐标面积微元为 $r^2d\theta/2$，而非 $r\,d\theta$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{定积分在物理学上的应用}
+\sourceref{299}
+\point{公式}{变力做功 $W=\int_a^b F(x)dx$；液体静压力 $F=\int \rho gh\,dA$（$h$ 为深度）；万有引力元素大小 $dF=Gm\,dm/r^2$，按方向投影后积分。}
+\point{方法}{统一单位，明确方向；压力分布随深度变化，不能一律用总面积乘底部压强。}
+\point{原理与辨析}{物理积分必须根据局部规律建立微元。例如弹性力与伸长量成正比，液体压强与深度成正比；引力还必须区分大小与矢量分量。}
+\begin{workedexample}
+弹簧劲度系数为 $k>0$，从自然长度拉伸至 $a$ 所作功为 $W=\int_0^a kx\,dx=ka^2/2$。宽 $b$、高 $h$ 的竖直矩形板上边缘在液面，所受静压力为 $\rho gb\int_0^h y\,dy=\rho gbh^2/2$。
+\end{workedexample}
+
+\subsection*{功、静水压力与物理量}
+\begin{workedexample} 一竖直矩形闸门宽 $b$、高 $h$，上边缘在水面处，液体密度为 $\rho$。取深度 $y$ 的水平薄条，面积 $b\,dy$、压强 $\rho gy$，故总压力为 $\int_0^h\rho gby\,dy=\rho gbh^2/2$。力矩为 $\rho gbh^3/3$，合力作用点距水面 $2h/3$。\end{workedexample}
+\begin{workedexample} 圆柱形水箱截面积 $A$、水深 $H$，将水全部抽到箱顶。取距底部 $y$ 处厚度 $dy$ 的薄层，其重力为 $\rho gA\,dy$，提升距离为 $H-y$，总功为 $\rho gA\int_0^H(H-y)dy=\rho gAH^2/2$。\end{workedexample}
+\section*{本章核心推导与综合复习}
+\markright{本章核心推导与综合复习}
+\addcontentsline{toc}{section}{本章核心推导与综合复习}
+\subsection*{几何与物理积分的统一建模}
+面积元素是平行于坐标轴的窄条面积；体积元素是截面积乘厚度；弧长元素来自曲线局部线性化；做功元素是沿位移方向的力分量与位移的乘积。不同元素所含权重不同，不能只记住积分号而忽略量纲与方向。
+
+\textbf{弧长公式的来源。} 对光滑曲线 $y=f(x)$，局部弦长近似为 $\sqrt{(\Delta x)^2+(\Delta y)^2}$，由拉格朗日中值定理 $\Delta y=f'(\xi)\Delta x$。取分割极限得到 $L=\int_a^b\sqrt{1+f'(x)^2}\,dx$。旋转曲面面积由局部圆台侧面积取极限得到 $dS=2\pi r\,ds$。
+\subsection*{综合计算：同一区域的多种几何量}
+设上半圆 $y=\sqrt{a^2-x^2}$，$-a\le x\le a$（$a>0$）。其下方区域面积为 $\pi a^2/2$，绕 $x$ 轴旋转所得球体体积为
+\[V=\pi\int_{-a}^a(a^2-x^2)dx=\frac43\pi a^3.\]
+上半圆弧长为 $\pi a$；绕 $x$ 轴形成的球面面积可按参数 $x=a\cos t,y=a\sin t$ 计算：$S=2\pi a^2\int_0^\pi\sin t\,dt=4\pi a^2$。
+
+\input{topics/ch06.tex}
+\input{advanced/ch06.tex}
+\input{deep/ch06.tex}
+
+\section*{本章自测与参考解答}
+\markright{本章自测与参考解答}
+\addcontentsline{toc}{section}{本章自测与参考解答}
+\subsection*{自测题}
+\begin{enumerate}
+\item 求 $y=\sqrt x,y=x$ 围成的面积。
+\item 求该区域绕 $x$ 轴旋转的体积。
+\item 求 $y=\tfrac23x^{3/2}$（$0\le x\le3$）的弧长。
+\item 弹簧从自然长度伸长 $a$，力为 $kx$（$k>0$），求所做功。
+\end{enumerate}
+\subsection*{参考解答}
+\begin{enumerate}
+\item 交于 $0,1$，面积 $\int_0^1(\sqrt x-x)dx=1/6$。
+\item 圆环法给出 $\pi\int_0^1(x-x^2)dx=\pi/6$。
+\item $y'=\sqrt x$，弧长 $\int_0^3\sqrt{1+x}dx=14/3$。
+\item 功微元 $kx\,dx$，故 $W=ka^2/2$。
+\end{enumerate}
+\chapter{微分方程}
+\knowledgeMap{微分方程}{一阶方程}{分离变量、齐次\\线性、伯努利}{高阶方程}{降阶、解的结构\\常系数齐次与非齐次}{扩展模型}{欧拉方程\\常系数方程组}{先辨认方程类型，再求通解、处理初值；非齐次线性方程由齐次通解与特解组成。}
+
+\Needspace{6\baselineskip}
+\section{微分方程的基本概念}
+\sourceref{306}
+\point{定义}{包含未知函数及其导数的方程；最高阶导数的阶数为方程阶。通解通常含有与阶数相同的独立任意常数；满足给定初始条件的解为特解。积分曲线是解的图形。}
+\point{原理与辨析}{微分方程以函数为未知对象。解必须在某个区间内具有所需阶数的导数，并使原方程恒成立。通解、特解与初值问题的概念应分别理解。}
+\begin{workedexample}
+验证 $y=C_1\cos x+C_2\sin x$ 是 $y''+y=0$ 的通解形式。由 $y(0)=2,y'(0)=-1$ 得 $C_1=2,C_2=-1$，特解为 $2\cos x-\sin x$，代回方程成立。
+\end{workedexample}
+
+\subsection*{微分方程解的含义}
+微分方程的阶由未知函数最高阶导数决定；线性要求未知函数及其各阶导数以一次形式出现，且系数只依赖自变量。例如 $y''+xy'+\sin x\,y=x^2$ 是二阶线性非齐次方程，$y''+yy'=0$ 是二阶非线性方程。
+\begin{workedexample} 验证 $y=C_1\cos x+C_2\sin x$ 为 $y''+y=0$ 的解。求得 $y''=-C_1\cos x-C_2\sin x$，代入即成立。给定 $y(0)=2,y'(0)=3$，分别得到 $C_1=2,C_2=3$，故特解为 $2\cos x+3\sin x$。在验证方程和初始条件后，方可确认所求特解。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{可分离变量的微分方程}
+\sourceref{311}
+\point{方法}{$y'=f(x)g(y)$，在 $g(y)\ne0$ 的区间分离变量：$\int dy/g(y)=\int f(x)dx+C$。先检查 $g(y)=0$ 导致的常值解，再应用初值确定常数。}
+\point{原理与辨析}{分离变量的前提是能够将含 $y$ 的因子移到一侧；除法运算可能遗漏平衡解。积分常数经初值确定后，还须说明解的有效区间。}
+\begin{workedexample}
+求 $y'=xy$ 且 $y(0)=2$。非零解满足 $dy/y=x\,dx$，积分得 $y=Ce^{x^2/2}$，初值给 $C=2$。零解也满足原方程，可由 $C=0$ 纳入通解。
+\end{workedexample}
+
+\subsection*{分离变量与遗漏解}
+\begin{workedexample} 解 $y'=y(1-y)$。常值解 $y\equiv0,1$ 应先记录。对 $y\ne0,1$，分离变量得
+\[\int\frac{dy}{y(1-y)}=\int dx,\qquad \ln\left|\frac y{1-y}\right|=x+C.\]
+故非零解可写为 $y=1/(1+Ke^{-x})$，其中 $K\ne0$；允许 $K=0$ 时还包含 $y=1$。$y=0$ 需另列。若 $K<0$，解的区间应避开分母的零点。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{齐次方程}
+\sourceref{318}
+\point{方法}{$y'=\phi(y/x)$ 令 $u=y/x$（$x\ne0$），$y'=u+xu'$，得到 $x u'=\phi(u)-u$ 后分离变量。可化为齐次型的线性分式右端，视系数情况作坐标平移或代换。}
+\begin{pitfall}\textbf{易错：}分离时除以 $\phi(u)-u$ 可能遗漏直线解 $y=ux$。\end{pitfall}
+\point{原理与辨析}{一阶齐次方程的右端只依赖比值 $y/x$，与线性齐次方程的“齐次”含义不同。代换后应注意 $x\ne0$ 以及被除因子的零点。}
+\begin{workedexample}
+求 $y'=y/x+1$（$x>0$）。设 $u=y/x$，则 $u+xu'=u+1$，故 $u'=1/x$，积分得 $y=x(\ln x+C)$。直接求导可验证方程。
+\end{workedexample}
+
+\subsection*{齐次方程及变量替换}
+\begin{workedexample} 解 $y'=(x+y)/x$（$x\ne0$）。令 $u=y/x$，则 $y'=u+xu'$，代入得 $xu'=1$。于是 $u=\ln|x|+C$，从而 $y=x(\ln|x|+C)$。\end{workedexample}
+\textbf{常见区别。} 一阶方程 $y'=F(y/x)$ 的齐次性指右端对 $x,y$ 的零次齐次结构，不同于线性齐次方程 $y'+P(x)y=0$ 中右端为零的含义。代换 $y=xu$ 后若得到 $xu'=F(u)-u$，应在分离变量之前保留 $F(u)=u$ 对应的直线解。
+\Needspace{6\baselineskip}
+\section{一阶线性微分方程}
+\sourceref{324}
+\point{公式}{$y'+P(x)y=Q(x)$，\[y=e^{-\int Pdx}\left(\int Qe^{\int Pdx}dx+C\right).\] 积分因子为 $e^{\int Pdx}$。齐次解与一个非齐次特解之和为通解。}
+\point{选学}{伯努利方程 $y'+Py=Qy^n$（$n\ne0,1$），令 $z=y^{1-n}$ 得 $z'+(1-n)Pz=(1-n)Q$；注意零解与定义域。}
+\point{原理与辨析}{积分因子使线性方程左端化为一个乘积的导数。若 $P,Q$ 在区间连续，任给初值都有唯一解；伯努利方程经幂代换后应另验可能遗漏的解。}
+\begin{workedexample}
+求 $y'+2y=e^{-x}$，$y(0)=0$。乘 $e^{2x}$ 得 $(e^{2x}y)'=e^x$，因此 $y=e^{-x}+Ce^{-2x}$，由初值得 $C=-1$。
+\end{workedexample}
+
+\subsection*{一阶线性方程与积分因子}
+\textbf{积分因子推导。} 对 $y'+P(x)y=Q(x)$，取 $\mu(x)=e^{\int P(x)dx}$，则 $\mu'=P\mu$，从而 $(\mu y)'=\mu Q$。积分后得 $y=\mu^{-1}(\int\mu Qdx+C)$。积分因子非零，因此乘法不会引入额外解。
+\begin{workedexample} 解 $y'+2y=e^{-x}$，$y(0)=0$。取 $\mu=e^{2x}$，得 $(e^{2x}y)'=e^x$，于是 $y=e^{-x}+Ce^{-2x}$。初值给出 $C=-1$，故 $y=e^{-x}-e^{-2x}$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{可降阶的高阶微分方程}
+\sourceref{330}
+\point{方法}{$y^{(n)}=f(x)$ 连续积分 $n$ 次；$y''=f(x,y')$ 令 $p=y'$，解 $p'=f(x,p)$；$y''=f(y,y')$ 令 $p=p(y)$，则 $y''=p\,dp/dy$（在适当局部区间），再解 $dy/dx=p(y)$。}
+\point{原理与辨析}{降阶法根据方程中缺少的变量选择代换。缺少 $y$ 时取 $p=y'$ 为 $x$ 的函数；缺少 $x$ 时可局部将 $p$ 看作 $y$ 的函数；应检查常值解及代换失效点。}
+\begin{workedexample}
+求 $y''=2y'$。令 $p=y'$，则 $p'=2p$，得 $p=C_1e^{2x}$，再次积分并重命名常数得 $y=C_2+C_3e^{2x}$。初始条件可以确定两个独立常数。
+\end{workedexample}
+
+\subsection*{高阶方程降阶}
+\begin{workedexample} 解 $y''=(y')^2$。令 $p=y'$，得 $p'=p^2$。若 $p=0$，$y=C$；若 $p\ne0$，积分得 $-1/p=x+C_1$，因此 $y=-\ln|x+C_1|+C_2$，定义区间不得跨越 $-C_1$。\end{workedexample}
+\begin{workedexample} 解不显含 $x$ 的方程 $yy''=(y')^2$，在 $y\ne0$ 区间上令 $p=p(y)$，则 $y''=p\,dp/dy$。若 $p\ne0$，化为 $y\,dp/dy=p$，故 $p=Cy$，于是 $y=Ae^{Cx}$。常值解由 $C=0$ 给出，零解亦直接满足原方程。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{高阶线性微分方程}
+\sourceref{338}
+\point{结构}{$L[y]=f$ 的通解为齐次通解加任一非齐次特解。二阶齐次方程 $y''+Py'+Qy=0$ 的两个线性无关解组成基本解系，$y=C_1y_1+C_2y_2$；连续系数保证初值问题局部（在系数连续区间内）唯一。}
+\point{选学}{常数变易法令 $y_p=u_1y_1+u_2y_2$，联立 $u_1'y_1+u_2'y_2=0$，$u_1'y_1'+u_2'y_2'=f$，要求朗斯基行列式非零。}
+\point{原理与辨析}{线性叠加仅适用于齐次方程或不同右端特解的叠加。齐次方程的基本解组必须线性无关；二阶情形可用朗斯基行列式判别。}
+\begin{workedexample}
+对 $y''-y=0$，$e^x,e^{-x}$ 的朗斯基行列式为 $-2\ne0$，所以构成基本解组。若方程为 $y''-y=1$，常值 $y_p=-1$ 为特解，通解为 $C_1e^x+C_2e^{-x}-1$。
+\end{workedexample}
+
+\subsection*{线性方程的解空间}
+设 $L[y]=y^{(n)}+a_{n-1}(x)y^{(n-1)}+\cdots+a_0(x)y$。线性意味着 $L[ay_1+by_2]=aL[y_1]+bL[y_2]$。若 $y_p$ 是 $L[y]=g$ 的一个特解，则任一解 $y$ 与其之差满足 $L[y-y_p]=0$；反之，任一齐次解加 $y_p$ 均为非齐次解。因此非齐次解集是齐次解空间的平移，不是一般意义下的线性空间。
+\begin{workedexample} 对 $y''+y=1$，常函数 $y_p=1$ 为特解，齐次解为 $C_1\cos x+C_2\sin x$，故通解为 $1+C_1\cos x+C_2\sin x$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{常系数齐次线性微分方程}
+\sourceref{347}
+\point{公式}{$y''+py'+qy=0$ 特征方程 $r^2+pr+q=0$。不同实根 $r_1,r_2$：$C_1e^{r_1x}+C_2e^{r_2x}$；重实根 $r$：$(C_1+C_2x)e^{rx}$；共轭根 $\alpha\pm i\beta$：$e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$。高阶重根依次乘 $1,x,\ldots,x^{m-1}$。}
+\point{原理与辨析}{常系数线性齐次方程以指数试探函数导出特征方程。重根提供附加的多项式因子，共轭复根可转化为实的正弦余弦组合。}
+\begin{workedexample}
+求 $y''-4y'+4y=0$。特征方程 $(r-2)^2=0$，故通解为 $(C_1+C_2x)e^{2x}$。对于 $y''+4y=0$，根为 $\pm2i$，通解为 $C_1\cos2x+C_2\sin2x$。
+\end{workedexample}
+
+\subsection*{特征根与重根}
+\begin{workedexample} 解 $y''-4y'+4y=0$。特征多项式为 $(r-2)^2$，双重根 $2$ 对应 $e^{2x}$ 与 $xe^{2x}$。通解为 $(C_1+C_2x)e^{2x}$。直接代入 $y=e^{2x}v$ 得 $e^{2x}v''=0$，这也解释了重根为什么需要附加因子 $x$。\end{workedexample}
+\begin{workedexample} 解 $y''+2y'+5y=0$。特征根为 $-1\pm2i$，实通解为 $e^{-x}(C_1\cos2x+C_2\sin2x)$。指数部分反映衰减，三角部分反映振荡。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{常系数非齐次线性微分方程}
+\sourceref{356}
+\point{方法}{右端为 $e^{\lambda x}P_m(x)$ 时设特解 $x^se^{\lambda x}Q_m(x)$，$s$ 为 $\lambda$ 作为特征根的重数（非根则 $s=0$）。对 $e^{\alpha x}[P(x)\cos\beta x+Q(x)\sin\beta x]$，设同型多项式乘 $x^s$，$s$ 为 $\alpha+i\beta$ 的重数；代入比较系数。不同右端可叠加特解。}
+\point{原理与辨析}{待定系数法依据右端函数的类型构造特解。若试探函数与齐次解重复，必须乘以适当次数的 $x$ 消除共振；右端不属于指定类型时可考虑常数变易法。}
+\begin{workedexample}
+求 $y''-y=e^x$。齐次根为 $\pm1$，右端指数与单根重复，设 $y_p=Axe^x$，代入得 $2Ae^x=e^x$，故 $A=1/2$；通解为 $C_1e^x+C_2e^{-x}+xe^x/2$。
+\end{workedexample}
+
+\subsection*{待定系数法及共振}
+\begin{workedexample} 解 $y''-y=e^x$。$e^x$ 已属于齐次解，故不能设特解为 $Ae^x$。改设 $y_p=Axe^x$，计算 $y_p''-y_p=2Ae^x$，得 $A=1/2$。通解为
+\[y=C_1e^x+C_2e^{-x}+\tfrac12xe^x.\]
+若右端指数对应特征多项式的 $s$ 重根，试探式须额外乘 $x^s$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{＊欧拉方程}
+\sourceref{363}
+\point{方法}{$x^2y''+axy'+by=f(x)$，在 $x>0$ 上令 $t=\ln x$，有 $xy'=Y'$、$x^2y''=Y''-Y'$，化为常系数方程；$x<0$ 可相应使用 $\ln|x|$。齐次型也可试 $y=x^r$。}
+\point{原理与辨析}{欧拉方程的各阶导数前具有相应次数的 $x$ 因子，因而对数变量变换可将其化为常系数方程。解的讨论须分 $x>0$ 与 $x<0$。}
+\begin{workedexample}
+求 $x^2y''-xy'+y=0$（$x>0$）。设 $t=\ln x$，得到 $Y''-2Y'+Y=0$，特征根 $1$ 为二重根，故 $Y=(C_1+C_2t)e^t$，即 $y=x(C_1+C_2\ln x)$。
+\end{workedexample}
+
+\subsection*{欧拉方程的常系数化}
+\begin{workedexample} 解 $x^2y''-xy'+y=0$（$x>0$）。令 $t=\ln x$，$Y(t)=y(e^t)$，则 $xy'=Y'$、$x^2y''=Y''-Y'$。方程变为 $Y''-2Y'+Y=0$，重根为 $1$，所以 $Y=(C_1+C_2t)e^t$，即 $y=x(C_1+C_2\ln x)$。在负半轴可另行使用 $t=\ln|x|$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{＊常系数线性微分方程组解法举例}
+\sourceref{365}
+\point{方法}{两个未知函数的常系数线性系统，可用消元法得到单个高阶常系数方程，再回代求其余未知函数。求得候选解后必须代回原方程组，检查任意常数的独立性以及初值条件。}
+\point{原理与辨析}{常系数线性方程组可通过求导和代入消去未知函数。消元后获得的高阶方程是必要关系，回代可恢复原系统中的约束与常数关系。}
+\begin{workedexample}
+求 $u'=v,v'=-u$。消去 $v$ 得 $u''+u=0$，所以 $u=A\cos t+B\sin t$，$v=u'=-A\sin t+B\cos t$。代回第二式成立，含两个独立任意常数。
+\end{workedexample}
+
+\subsection*{常系数线性方程组}
+\begin{workedexample} 解 $x'=x+y,\ y'=x-y$。对第一式求导得 $x''=x'+y'=2x$，故 $x=C_1e^{\sqrt2t}+C_2e^{-\sqrt2t}$。由 $y=x'-x$ 得
+\[y=(\sqrt2-1)C_1e^{\sqrt2t}-(\sqrt2+1)C_2e^{-\sqrt2t}.\]
+消元法求得一个分量后，必须代回原系统确定其余分量，避免把额外常数误作独立自由度。\end{workedexample}
+\section*{本章核心推导与综合复习}
+\markright{本章核心推导与综合复习}
+\addcontentsline{toc}{section}{本章核心推导与综合复习}
+\subsection*{线性方程的统一结构}
+\textbf{一阶积分因子。} 对 $y'+Py=Q$，令 $\mu=e^{\int Pdx}$，则 $\mu'=P\mu$。因此 $(\mu y)'=\mu Q$，积分后得到 $y=\mu^{-1}(\int\mu Qdx+C)$。这里任取一个 $P$ 的原函数即可。
+
+\textbf{线性非齐次解的结构。} 若 $L$ 为线性微分算子且 $L[y_p]=f$，则任何解 $y$ 满足 $L[y-y_p]=0$。反之，任意齐次解 $y_h$ 与 $y_p$ 相加均满足非齐次方程。因此全体解组成由齐次解空间平移得到的集合。
+
+\textbf{二阶常系数方程的特解选择。} 若右端为多项式 $P_m$，采用 $x^sQ_m$；若为 $e^{\lambda x}P_m$，采用 $x^se^{\lambda x}Q_m$；若为三角函数与指数、多项式的乘积，应同时包含正弦与余弦项。$s$ 由相应特征根的重数决定。
+\subsection*{综合初值问题}
+求 $y''+2y'+y=e^{-x}$，$y(0)=0,y'(0)=1$。特征根 $-1$ 二重，齐次解为 $(C_1+C_2x)e^{-x}$。设 $y=e^{-x}v$，代入原方程得 $v''=1$，故 $v=x^2/2+C_1+C_2x$。由初值确定 $C_1=0,C_2=1$，最终 $y=e^{-x}(x+x^2/2)$。这种代换直接显示共振时乘 $x^2$ 的原因。
+
+\input{topics/ch07.tex}
+\input{advanced/ch07.tex}
+\input{deep/ch07.tex}
+
+\section*{本章自测与参考解答}
+\markright{本章自测与参考解答}
+\addcontentsline{toc}{section}{本章自测与参考解答}
+\subsection*{自测题}
+\begin{enumerate}
+\item 解 $y'=xy$，$y(0)=2$。
+\item 解 $y'+y=1$。
+\item 解 $y''+4y=0$，$y(0)=1,y'(0)=2$。
+\item 解 $y''-2y'+y=e^x$。
+\end{enumerate}
+\subsection*{参考解答}
+\begin{enumerate}
+\item 非零解分离变量得 $\ln|y|=x^2/2+C$，初值得 $y=2e^{x^2/2}$。
+\item 积分因子 $e^x$，$(e^xy)'=e^x$，故 $y=1+Ce^{-x}$。
+\item 特征根 $\pm2i$，通解 $C_1\cos2x+C_2\sin2x$，初值得 $y=\cos2x+\sin2x$。
+\item 特征根 $1$ 为二重根，令 $y=e^xv$，得 $v''=1$，故 $y=e^x(C_1+C_2x+x^2/2)$。
+\end{enumerate}
+\part{下册：空间几何、多元微积分与级数}
+\chapter{向量代数与空间解析几何}
+\knowledgeMap{向量代数与空间解析几何}{向量工具}{坐标、方向余弦\\数量积、向量积、混合积}{线与面}{平面方程\\空间直线、位置关系}{曲面与曲线}{二次、旋转曲面\\参数式、投影}{向量运算将空间几何问题代数化；法向量、方向向量及约束方程决定几何对象。}
+
+\Needspace{6\baselineskip}
+\section{向量及其线性运算}
+\sourceref{450}
+\point{公式}{$\mathbf a=(a_x,a_y,a_z)$，$|\mathbf a|=\sqrt{a_x^2+a_y^2+a_z^2}$；向量加减、数乘按分量计算。方向余弦 $\cos\alpha=a_x/|\mathbf a|$ 等，满足 $\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1$。非零向量的单位向量为 $\mathbf a/|\mathbf a|$。}
+\point{方法}{点 $A,B$ 的位移向量为 $B-A$；在给定有向轴上的投影为 $|\mathbf a|\cos\theta$；非零向量平行等价于成比例。}
+\point{原理与辨析}{向量的线性运算遵循平行四边形法则和坐标分量规则。方向余弦由非零向量确定，零向量没有唯一方向；向量平行关系应单独处理零向量。}
+\begin{workedexample}
+设 $A=(1,2,0),B=(3,1,2)$，则 $\overrightarrow{AB}=(2,-1,2)$，模为 $3$，单位向量为 $(2/3,-1/3,2/3)$，方向余弦平方和为 $1$。
+\end{workedexample}
+
+\subsection*{向量坐标及投影}
+\begin{workedexample} 设 $A=(1,2,-1),B=(3,-1,2)$。$\overrightarrow{AB}=(2,-3,3)$，长度为 $\sqrt{22}$，方向余弦为 $2/\sqrt{22},-3/\sqrt{22},3/\sqrt{22}$。若向量 $\mathbf b=(1,1,0)$，$\overrightarrow{AB}$ 在其方向上的数量投影为 $(2-3)/\sqrt2=-1/\sqrt2$，向量投影为 $-\mathbf b/2$。注意数量投影可以为负数。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{数量积 向量积 ＊混合积}
+\sourceref{463}
+\point{公式}{$\mathbf a\cdot\mathbf b=\sum a_ib_i=|\mathbf a||\mathbf b|\cos\theta$；$\mathbf a\times\mathbf b=(a_yb_z-a_zb_y,a_zb_x-a_xb_z,a_xb_y-a_yb_x)$，模为 $|\mathbf a||\mathbf b|\sin\theta$，方向遵循右手法则。}
+\point{应用}{非零向量垂直当且仅当点积为零，平行当且仅当叉积为零；平行四边形面积为叉积的模；混合积 $\mathbf a\cdot(\mathbf b\times\mathbf c)$ 的绝对值为平行六面体体积，混合积为零等价于共面。}
+\point{原理与辨析}{数量积给出长度、夹角和投影；向量积产生垂直于两向量的有向面积向量；混合积给出有向体积。三种运算的结果类型和几何意义不同。}
+\begin{workedexample}
+取 $\mathbf a=(1,1,0),\mathbf b=(1,-1,0)$。点积为零，故垂直；叉积为 $(0,0,-2)$，平行四边形面积为 $2$；与 $\mathbf c=(0,0,3)$ 的混合积为 $-6$，平行六面体体积为 $6$。
+\end{workedexample}
+
+\subsection*{数量积、向量积与混合积}
+\begin{workedexample} 设 $\mathbf a=(1,2,0)$、$\mathbf b=(0,1,2)$。点积为 $2$，模均为 $\sqrt5$，夹角余弦为 $2/5$。叉积为 $(4,-2,1)$，模为 $\sqrt{21}$，故两向量张成的三角形面积为 $\sqrt{21}/2$。若第三向量为 $(1,0,1)$，混合积为 $5$，平行六面体体积为 $5$。\end{workedexample}
+\textbf{判别关系。} 两非零向量平行当且仅当叉积为零；垂直当且仅当点积为零。三个向量共面当且仅当混合积为零，包含其中某向量为零的退化情形。
+\Needspace{6\baselineskip}
+\section{平面及其方程}
+\sourceref{472}
+\point{公式}{过 $M_0$、法向量 $\mathbf n=(A,B,C)\ne0$ 的平面 $\mathbf n\cdot(\mathbf r-\mathbf r_0)=0$，一般式 $Ax+By+Cz+D=0$。点到平面距离 \[d=\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}.\]}
+\point{方法}{三点不共线时用两位移向量叉积求法向量。两平面夹角的余弦取 $|\mathbf n_1\cdot\mathbf n_2|/(|\mathbf n_1||\mathbf n_2|)$（锐角或直角约定）。}
+\point{原理与辨析}{平面由一点和非零法向量唯一确定。过三点的平面要求三点不共线；两平面平行或垂直的判定转化为法向量关系。}
+\begin{workedexample}
+过 $(1,0,0),(0,1,0),(0,0,1)$ 的平面为 $x+y+z=1$。法向量 $(1,1,1)$，原点到平面的距离为 $1/\sqrt3$。该平面与 $z=0$ 的锐夹角满足 $\cos\theta=1/\sqrt3$。
+\end{workedexample}
+
+\subsection*{平面方程的建立}
+\begin{workedexample} 求经过 $A=(1,0,0),B=(0,1,0),C=(0,0,1)$ 的平面。$\overrightarrow{AB}=(-1,1,0)$、$\overrightarrow{AC}=(-1,0,1)$，叉积为 $(1,1,1)$，故平面为 $x+y+z=1$。原点到该平面的距离为 $1/\sqrt3$。\end{workedexample}
+\textbf{平面束方法。} 若两不平行平面 $F_1=0,F_2=0$ 相交，则 $\lambda F_1+\mu F_2=0$（$\lambda,\mu$ 不全零）表示过交线的平面束。另有点条件时，将点代入即可求系数之比。
+\Needspace{6\baselineskip}
+\section{空间直线及其方程}
+\sourceref{478}
+\point{公式}{$\mathbf r=\mathbf r_0+t\mathbf s$；对称式 $(x-x_0)/l=(y-y_0)/m=(z-z_0)/n$，零分量改写成坐标固定。两平面相交的直线方向为两法向量的叉积。直线与平面的夹角 $\sin\theta=|\mathbf s\cdot\mathbf n|/(|\mathbf s||\mathbf n|)$。}
+\point{方法}{两直线夹角用方向向量点积。直线平行平面需 $\mathbf s\cdot\mathbf n=0$，再判是否在平面内；垂直平面需 $\mathbf s$ 与 $\mathbf n$ 平行。}
+\point{原理与辨析}{空间直线由一点及非零方向向量唯一确定，也可由两个相交平面描述。判断两直线位置关系除方向外还需检查是否共面及是否有公共点。}
+\begin{workedexample}
+求 $x+y=1,z=2$ 的交线。取 $x=t$，则 $y=1-t,z=2$，方向向量 $(1,-1,0)$。它与平面 $x-y=0$ 相交于 $(1/2,1/2,2)$，并垂直于该平面。
+\end{workedexample}
+
+\subsection*{直线关系与距离}
+\begin{workedexample} 求过点 $(1,0,1)$ 且垂直于平面 $2x-y+z=0$ 的直线。平面法向量为 $(2,-1,1)$，即直线方向向量，参数方程为 $(x,y,z)=(1,0,1)+t(2,-1,1)$。交点满足 $3+6t=0$，得 $t=-1/2$，交点为 $(0,1/2,1/2)$，即该点的垂足。\end{workedexample}
+\textbf{异面直线。} 设两直线分别经过 $A,B$，方向向量 $\mathbf u,\mathbf v$ 不平行。若 $(B-A)\cdot(\mathbf u\times\mathbf v)\ne0$，两直线异面，其距离为此混合积的绝对值除以 $|\mathbf u\times\mathbf v|$；若混合积为零，则两直线共面并相交。
+\Needspace{6\baselineskip}
+\section{曲面及其方程}
+\sourceref{485}
+\point{识别}{球面 $(x-a)^2+(y-b)^2+(z-c)^2=R^2$；椭球面 $x^2/a^2+y^2/b^2+z^2/c^2=1$；椭圆抛物面 $z=x^2/a^2+y^2/b^2$；双曲抛物面 $z=x^2/a^2-y^2/b^2$；双曲面以平方项符号与常数判别单叶、双叶；锥面如 $z^2=x^2+y^2$。缺少某坐标常表示平行该轴的柱面。}
+\point{方法}{旋转曲面绕 $z$ 轴时用 $\sqrt{x^2+y^2}$ 代替母线到轴的距离；结合截痕与定义域分析形状。}
+\point{原理与辨析}{二次曲面的判别可利用坐标轴截距与平行坐标面的截痕。缺少某个变量常产生柱面；旋转曲面由母线绕指定轴旋转生成。}
+\begin{workedexample}
+考察 $x^2+y^2=4z$。当 $z=c>0$ 时，水平截面为半径 $2\sqrt c$ 的圆；当 $z=0$ 时为原点，$z<0$ 无实点，故为开口向上的旋转抛物面。
+\end{workedexample}
+
+\subsection*{曲面与截痕}
+\begin{workedexample} 判别 $z=x^2+4y^2$。水平截面 $z=c>0$ 为椭圆，$z=0$ 为顶点，$z<0$ 无实点；两坐标平面截痕分别为 $z=x^2$、$z=4y^2$，故为沿正 $z$ 轴开口的椭圆抛物面。相比之下，$z=x^2-y^2$ 的两个竖直截痕开口方向相反，为双曲抛物面。\end{workedexample}
+\textbf{旋转曲面。} 在 $xz$ 平面中的曲线 $z=f(x)$（$x\ge0$）绕 $z$ 轴旋转时，横向距离 $x$ 替换为 $\sqrt{x^2+y^2}$，曲面方程为 $z=f(\sqrt{x^2+y^2})$。需同时保留原曲线的参数范围。
+\Needspace{6\baselineskip}
+\section{空间曲线及其方程}
+\sourceref{493}
+\point{表示}{两曲面交线 $F=0,G=0$；参数方程 $\mathbf r(t)=(x(t),y(t),z(t))$。例如圆柱螺线：\[\mathbf r(t)=(a\cos t,a\sin t,bt).\]}
+\point{方法}{求在坐标面投影可消去垂直坐标，但必须保留原方程导出的限制，避免引入多余点。}
+\point{原理与辨析}{空间曲线的参数方程直接描述运动轨迹，一般方程则由曲面交集确定。投影到坐标平面时需要消去另一坐标，同时保存原曲线参数约束。}
+\begin{workedexample}
+球面 $x^2+y^2+z^2=4$ 与平面 $z=1$ 的交线满足 $x^2+y^2=3,z=1$，可参数化为 $(\sqrt3\cos t,\sqrt3\sin t,1)$，$0\le t<2\pi$，投影为半径 $\sqrt3$ 的圆。
+\end{workedexample}
+
+\subsection*{空间曲线投影}
+\begin{workedexample} 求交线 $x^2+y^2=4,\ z=x+y$ 在 $xy$ 平面的投影和参数式。由第一式得投影为半径 $2$ 的圆；令 $x=2\cos t,y=2\sin t$，则 $z=2(\cos t+\sin t)$，$0\le t<2\pi$。向 $xz$ 面投影时消去 $y=z-x$，得 $x^2+(z-x)^2=4$。投影不是原空间曲线本身，应注明被消去坐标。\end{workedexample}
+\section*{本章核心推导与综合复习}
+\markright{本章核心推导与综合复习}
+\addcontentsline{toc}{section}{本章核心推导与综合复习}
+\subsection*{空间几何中的判定与距离}
+\textbf{向量运算的坐标恒等式。} 对任意三维向量 $\mathbf a,\mathbf b$，有
+\[|\mathbf a\times\mathbf b|^2=|\mathbf a|^2|\mathbf b|^2-(\mathbf a\cdot\mathbf b)^2.\]
+这与平行四边形面积公式一致，并给出柯西--施瓦茨不等式。混合积可表示为三行由三个向量坐标构成的行列式。
+
+\textbf{点到直线的距离。} 直线过 $A$，方向向量 $\mathbf s\ne0$。点 $P$ 到直线的距离为 $|\overrightarrow{AP}\times\mathbf s|/|\mathbf s|$，其几何依据是平行四边形的面积除以底边长度。
+
+\textbf{异面直线的距离。} 若两条直线分别过 $A,B$，方向向量 $\mathbf s_1,\mathbf s_2$ 不平行，则公共垂直方向为 $\mathbf s_1\times\mathbf s_2$，距离为
+\[d=\frac{|\overrightarrow{AB}\cdot(\mathbf s_1\times\mathbf s_2)|}{|\mathbf s_1\times\mathbf s_2|}.\]
+该式为零时两直线共面；平行直线须使用点到直线的距离公式。
+\subsection*{综合计算}
+设两直线 $L_1:(x,y,z)=(t,0,0)$，$L_2:(x,y,z)=(0,s,1)$。两方向分别为 $(1,0,0),(0,1,0)$，其叉积为 $(0,0,1)$。连接两条直线基点的向量为 $(0,0,1)$，故两直线异面，距离为 $1$，公共垂线平行于 $z$ 轴。
+
+\input{topics/ch08.tex}
+\input{advanced/ch08.tex}
+\input{deep/ch08.tex}
+
+\section*{本章自测与参考解答}
+\markright{本章自测与参考解答}
+\addcontentsline{toc}{section}{本章自测与参考解答}
+\subsection*{自测题}
+\begin{enumerate}
+\item 求 $(1,0,1)$ 与 $(1,1,0)$ 的夹角。
+\item 求过 $(1,2,3)$ 且法向量为 $(2,1,-1)$ 的平面。
+\item 求点 $(1,1,1)$ 到平面 $x+y+z=0$ 的距离。
+\item 识别曲面 $x^2+y^2=4z^2$。
+\end{enumerate}
+\subsection*{参考解答}
+\begin{enumerate}
+\item 点积 $1$、两模均为 $\sqrt2$，故夹角余弦 $1/2$，夹角 $\pi/3$。
+\item 点法式 $2(x-1)+(y-2)-(z-3)=0$，化为 $2x+y-z=1$。
+\item 点面距离公式给出 $3/\sqrt3=\sqrt3$。
+\item 水平截面半径为 $2|z|$，$z=0$ 仅原点，故为双叶圆锥面（圆锥的上下两部分）。
+\end{enumerate}
+\chapter{多元函数微分法及其应用}
+\knowledgeMap{多元函数微分法及其应用}{基本理论}{多元极限、连续\\偏导、全微分}{求导及几何}{复合、隐函数\\切线、切平面、梯度}{局部优化}{极值、条件极值\\泰勒、最小二乘}{全微分是多元微积分的核心；梯度与 Hessian 分别描述一阶、二阶局部变化。}
+
+\Needspace{6\baselineskip}
+\section{多元函数的基本概念}
+\sourceref{501}
+\point{定义}{$z=f(x,y)$ 的极限要求 $(x,y)$ 从定义域内任意方向趋向 $(x_0,y_0)$ 时均趋于同一值；连续要求极限等于函数值。邻域、内点、边界点、开集、闭集、区域是描述定义域的基础。}
+\point{方法}{证明极限存在常用估计 $|f-A|\le g(r)\to0$，$r=\sqrt{(x-x_0)^2+(y-y_0)^2}$；证明不存在找两条趋近路径使极限不同。}
+\begin{pitfall}\textbf{易错：}沿所有直线极限相同也不能保证二重极限存在。\end{pitfall}
+\point{原理与辨析}{多元极限要求对定义域内所有趋近方式统一成立；证明不存在只需两个不同极限，而证明存在须给出与路径无关的估计。}
+\begin{workedexample}
+令 $f(x,y)=x^2y/(x^4+y^2)$。沿 $y=0$ 得 $0$，沿 $y=x^2$ 得 $1/2$，故原点极限不存在；尽管沿每条过原点直线均趋于零。相反 $|xy|\le(x^2+y^2)/2$ 说明 $xy\to0$。
+\end{workedexample}
+
+\subsection*{多元极限的证明与反证}
+\textbf{判别原则。} 二元极限要求点 $(x,y)$ 以任意方式趋于目标点。沿所有直线取得同一极限仍不保证二元极限存在；沿两条路径取得不同极限则足以否定极限。证明存在时可用极坐标、距离估计或夹逼。
+\begin{workedexample} 设 $f(x,y)=x^2y/(x^4+y^2)$，$(x,y)\ne(0,0)$。沿 $y=kx$（$k\ne0$），函数值为 $kx/(x^2+k^2)\to0$，沿坐标轴也为零。但沿 $y=x^2$，函数值恒为 $1/2$，故原点极限不存在。\end{workedexample}
+\begin{workedexample} 求 $\lim_{(x,y)\to(0,0)}\frac{x^2y}{x^2+y^2}$。因 $x^2/(x^2+y^2)\le1$，绝对值不超过 $|y|$，故极限为 $0$。这是统一控制任意路径的估计。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{偏导数}
+\sourceref{512}
+\point{定义}{$f_x(x_0,y_0)=\lim_{h\to0}[f(x_0+h,y_0)-f(x_0,y_0)]/h$；$f_y$ 类似。求偏导时固定其他自变量。二阶偏导 $f_{xx},f_{xy},f_{yx},f_{yy}$；混合偏导在相应邻域连续时可交换顺序。}
+\begin{pitfall}\textbf{易错：}偏导数存在不保证函数连续或可微；混合偏导存在未必相等。\end{pitfall}
+\point{原理与辨析}{偏导数只反映沿坐标轴的局部变化；高阶混合偏导应注明求导次序。若相应混合偏导在邻域连续，则两种次序相同。}
+\begin{workedexample}
+设 $f=x^2y+e^{xy}$，有 $f_x=2xy+ye^{xy}$，$f_y=x^2+xe^{xy}$，进一步 $f_{xy}=2x+(1+xy)e^{xy}=f_{yx}$。
+\end{workedexample}
+
+\subsection*{偏导数与混合偏导}
+\begin{workedexample} 令 $f(x,y)=xy(x^2-y^2)/(x^2+y^2)$（非原点），$f(0,0)=0$。由差商可得 $f_x(0,y)=-y$、$f_y(x,0)=x$（含原点），因此 $(f_x)_y(0,0)=-1$，$(f_y)_x(0,0)=1$。这说明混合偏导均存在并不能保证它们相等。\end{workedexample}
+\textbf{计算与条件。} 在偏导计算中其余自变量保持不变；若一对混合二阶偏导在点的某邻域存在并连续，则交换求导次序所得结果相等。使用对称 Hessian 矩阵之前应核对相应的正则性。
+\Needspace{6\baselineskip}
+\section{全微分}
+\sourceref{518}
+\point{定义}{$\Delta z=A\Delta x+B\Delta y+o(\rho)$，$\rho=\sqrt{\Delta x^2+\Delta y^2}$，则可微，$dz=f_xdx+f_ydy$。可微推出连续且偏导存在；偏导在点邻域存在且在该点连续是可微充分条件。}
+\point{应用}{$\Delta z\approx f_x\Delta x+f_y\Delta y$；近似误差可由各偏导绝对值乘相应误差上界估计。}
+\point{原理与辨析}{全微分是增量关于各自变量增量的线性主部。可微的本质是剩余项与距离之比趋于零，单独考察坐标轴差商无法保证这一条件。}
+\begin{workedexample}
+设 $z=\sqrt{x^2+y^2}$，在 $(3,4)$ 处 $dz=\frac35dx+\frac45dy$。若 $dx=0.02,dy=-0.01$，则 $\Delta z\approx0.004$。原点处两坐标偏导均不存在，不能使用此公式。
+\end{workedexample}
+
+\subsection*{全微分的判定}
+\textbf{可微的定义。} 令 $r=\sqrt{h^2+k^2}$。若 $f(a+h,b+k)-f(a,b)=Ah+Bk+o(r)$，则称在该点可微。令 $k=0$ 或 $h=0$ 可知 $A=f_x(a,b)$、$B=f_y(a,b)$。线性部分趋零、余项也趋零，因此可微必连续。
+\begin{workedexample} 令 $f(x,y)=xy/\sqrt{x^2+y^2}$（非原点），$f(0,0)=0$。两坐标轴上函数值为零，故两偏导在原点均为零。由 $|xy|\le(x^2+y^2)/2$，函数在原点连续。然而沿 $x=y=t\ne0$，有 $|f|/\sqrt{x^2+y^2}=1/2$，不趋零，所以不可微。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{多元复合函数的求导法则}
+\sourceref{525}
+\point{公式}{若 $z=f(u,v)$，$u=u(x,y),v=v(x,y)$，在相应可微条件下 $z_x=f_u u_x+f_v v_x$，$z_y=f_u u_y+f_v v_y$；若 $u,v$ 都依赖 $t$，则 $dz/dt=f_u u'+f_v v'$。}
+\point{方法}{画依赖关系，沿每条路径乘导数再求和；求二阶导时继续对所有依赖变量应用链式法则。全微分形式不变 $dz=f_u du+f_v dv$。}
+\point{原理与辨析}{多元链式法则可理解为沿依赖关系的各条路径求导后累加。求二阶导数时还需对外函数的偏导继续使用链式法则。}
+\begin{workedexample}
+令 $z=f(x+y,x-y)$，记 $u=x+y,v=x-y$。则 $z_x=f_u+f_v,z_y=f_u-f_v$；若二阶偏导连续，$z_{xx}=f_{uu}+2f_{uv}+f_{vv}$，$z_{xy}=f_{uu}-f_{vv}$。
+\end{workedexample}
+
+\subsection*{多元复合函数的链式法则}
+\begin{workedexample} 设 $z=f(x+y,xy)$，$f\in C^2$。记 $u=x+y,v=xy$，则 $z_x=f_u+yf_v$、$z_y=f_u+xf_v$。再次求导得
+\[z_{xy}=f_{uu}+(x+y)f_{uv}+xyf_{vv}+f_v.\]
+最后的 $f_v$ 来自对系数 $y$ 求导，不能遗漏。所有 $f$ 的偏导均在 $(u,v)$ 处取值。\end{workedexample}
+\textbf{矩阵形式。} 对可微映射 $G:\mathbb R^n\to\mathbb R^m$、$F:\mathbb R^m\to\mathbb R^p$，链式法则为 $D(F\circ G)(x)=DF(G(x))DG(x)$，矩阵尺寸分别为 $p\times m$ 与 $m\times n$。这种形式便于处理多个中间变量。
+\Needspace{6\baselineskip}
+\section{隐函数的求导公式}
+\sourceref{532}
+\point{公式}{$F(x,y,z)=0$，$F$ 连续可微且 $F_z\ne0$，局部有 $z=z(x,y)$，$z_x=-F_x/F_z,z_y=-F_y/F_z$。方程组 $F=G=0$ 对未知量 $(u,v)$ 的雅可比行列式非零时，可由线性方程组求导。}
+\point{方法}{对约束等式逐项求偏导，把所有隐变量视为自变量的函数；求二阶时仍保留隐依赖。}
+\point{原理与辨析}{隐函数存在定理的非退化条件决定能否局部用某些变量表示其余变量。分母为零时，不能仅凭公式断言存在或不存在导数，而应重新选取变量或直接分析。}
+\begin{workedexample}
+设 $x^2+y^2+z^2=9,z>0$。由 $2z\ne0$ 可求 $z_x=-x/z,z_y=-y/z$。在 $(1,2,2)$ 处，$z_x=-1/2,z_y=-1$，全微分为 $dz=-dx/2-dy$。
+\end{workedexample}
+
+\subsection*{隐函数与隐函数组}
+\begin{workedexample} 由 $x^2+y^2+z^2=1$ 在点 $(0,0,1)$ 附近确定 $z=z(x,y)$。因 $F_z=2z\ne0$，可得 $z_x=-x/z$、$z_y=-y/z$。再求导：$z_{xx}=-1/z-x^2/z^3$，故在 $(0,0)$ 处 $z_{xx}=-1$。\end{workedexample}
+\begin{workedexample} 方程组 $u+v=x,\ uv=y$ 在 $(u,v)=(1,2)$ 附近确定 $u,v$。关于未知量的雅可比行列式为 $\left|\begin{smallmatrix}1&1\\v&u\end{smallmatrix}\right|=u-v=-1\ne0$。对 $y$ 求偏导：$u_y+v_y=0$、$vu_y+uv_y=1$，解得 $u_y=1,v_y=-1$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{多元函数微分学的几何应用}
+\sourceref{538}
+\point{公式}{正则曲线 $\mathbf r(t)$ 的切向量为 $\mathbf r'(t)$，法平面为 $\mathbf r'(t_0)\cdot(\mathbf r-\mathbf r_0)=0$。正则曲面 $F=0$ 的法向量为 $\nabla F$，切平面 $\nabla F(M_0)\cdot(\mathbf r-\mathbf r_0)=0$。}
+\point{应用}{$z=f(x,y)$ 的切平面 $z-z_0=f_x(x-x_0)+f_y(y-y_0)$；法线沿法向量。向量值函数求导逐分量进行。}
+\point{原理与辨析}{切线由曲线的一阶速度确定，切平面由曲面的法向量确定；若对应导数向量为零，则通常公式失去判别能力。}
+\begin{workedexample}
+求球面 $x^2+y^2+z^2=9$ 在 $(1,2,2)$ 处的切平面。梯度为 $(2,4,4)$，所以 $x+2y+2z=9$；法线可写为 $(x,y,z)=(1,2,2)+t(1,2,2)$。
+\end{workedexample}
+
+\subsection*{切线、法平面与切平面}
+\begin{workedexample} 曲线 $\mathbf r(t)=(\cos t,\sin t,t)$ 在 $t=0$ 的切向量为 $(0,1,1)$，切线为 $(1,0,0)+s(0,1,1)$，法平面为 $y+z=0$。对于曲面 $x^2+y^2+z^2=9$ 在 $(1,2,2)$ 处的切平面，法向量取 $(1,2,2)$，方程为 $x+2y+2z=9$。\end{workedexample}
+\textbf{正则性。} 参数曲线必须在所考察点有非零速度才能直接取其为切向量；隐式曲面必须有非零梯度才能直接使用梯度给出法向量。若梯度为零，不能由公式断定没有切平面，而应进一步分析局部几何形状。
+\Needspace{6\baselineskip}
+\section{方向导数与梯度}
+\sourceref{549}
+\point{公式}{单位方向 $\mathbf e=(\cos\alpha,\cos\beta)$，方向导数 $D_{\mathbf e}f=\lim_{t\to0^+}[f(M+t\mathbf e)-f(M)]/t$；若 $f$ 可微，则 $D_{\mathbf e}f=\nabla f\cdot\mathbf e$，$\nabla f=(f_x,f_y)$。}
+\point{性质}{最大方向导数为 $|\nabla f|$，非零梯度指向增长最快方向；梯度垂直于正则等值线（面）。}
+\point{原理与辨析}{方向导数的方向向量须单位化。梯度公式依赖可微性，并由柯西--施瓦茨不等式导出最大变化率；梯度为零时所有方向导数均为零。}
+\begin{workedexample}
+设 $f=x^2+3y^2$，在 $(1,2)$ 的梯度为 $(2,12)$。沿方向 $(3,4)$ 的单位向量为 $(3/5,4/5)$，方向导数为 $54/5$；最大方向导数为 $2\sqrt{37}$。
+\end{workedexample}
+
+\subsection*{方向导数与梯度的关系}
+\textbf{最大方向导数。} 若 $f$ 可微，沿单位向量 $\mathbf e$ 的方向导数为 $\nabla f\cdot\mathbf e$。由柯西--施瓦茨不等式，其最大值为 $|\nabla f|$，在梯度非零时由 $\mathbf e=\nabla f/|\nabla f|$ 取得；最小值为其相反数。若梯度为零，则所有方向导数都为零。
+\begin{workedexample} 对 $f=x^2+xy+2y^2$，在 $(1,-1)$ 的梯度为 $(1,-3)$。沿从该点指向 $(3,0)$ 的方向，其单位向量为 $(2,1)/\sqrt5$，方向导数为 $-1/\sqrt5$。最大方向导数为 $\sqrt{10}$，方向为 $(1,-3)/\sqrt{10}$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{多元函数的极值及其求法}
+\sourceref{557}
+\point{判别}{可微内点极值必须满足 $f_x=f_y=0$。令 $A=f_{xx},B=f_{xy},C=f_{yy}$，$D=AC-B^2$：$D>0,A>0$ 为极小；$D>0,A<0$ 为极大；$D<0$ 为鞍点；$D=0$ 需另判（假设二阶偏导连续）。}
+\point{方法}{闭有界区域连续函数求最值须比较内部候选点和边界候选点。条件极值 $g=0$，正则约束下解 $\nabla f=\lambda\nabla g$ 与 $g=0$；多约束用多个乘子，另检查非正则点及边界。}
+\point{原理与辨析}{二阶判别法只适用于满足连续二阶偏导条件的驻点；判别式为零时应使用定义或更高阶项。条件极值与无条件极值的候选点来源不同。}
+\begin{workedexample}
+在约束 $x^2+y^2=1$ 下求 $xy$ 的最值。由 $(x-y)^2\ge0$ 与 $(x+y)^2\ge0$，得 $-1/2\le xy\le1/2$；当 $x=\pm y$ 取等号。乘子法亦得到 $y=2\lambda x,x=2\lambda y$，结合约束得到同样的候选点。
+\end{workedexample}
+
+\subsection*{无条件极值与条件极值}
+\begin{workedexample} 求 $f=x^2+xy+y^2-3x$ 的驻点及极值。方程组 $2x+y-3=0,x+2y=0$ 得 $(2,-1)$。Hessian 为 $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$，正定，故为严格局部极小。令 $u=x-2,v=y+1$，则 $f=-3+u^2+uv+v^2$，且二次型正定，故也是唯一全局极小值，值为 $-3$。\end{workedexample}
+\begin{workedexample} 在 $x^2+y^2=1$ 下求 $xy$ 的最值。拉格朗日条件为 $y=2\lambda x,x=2\lambda y$，推出 $y=\pm x$。结合约束得到四个候选点，最大值为 $1/2$、最小值为 $-1/2$。约束为紧集且梯度 $(2x,2y)$ 非零，因此候选点覆盖全部最值点。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{＊二元函数的泰勒公式}
+\sourceref{567}
+\point{公式}{$f$ 在邻域二阶连续可微，$\mathbf h=(h,k)^T$，\[f(M+\mathbf h)=f(M)+\nabla f(M)\cdot\mathbf h+\tfrac12\mathbf h^T H_f(M)\mathbf h+o(|\mathbf h|^2).\] 二次项为 $(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2)/2$。}
+\point{应用}{驻点处利用 Hessian 二次型的正定、负定或不定判极值。}
+\point{原理与辨析}{二元泰勒公式将局部增量分解为常数项、线性项、二次型和高阶余项。Hessian 矩阵的非对角项来自混合偏导，交叉项系数需乘二。}
+\begin{workedexample}
+展开 $f(x,y)=e^{x+y}$ 在原点的二阶泰勒式：$f=1+x+y+\frac12x^2+xy+\frac12y^2+o(x^2+y^2)$。驻点附近的一阶项消失后，二次型的符号往往决定极值类型。
+\end{workedexample}
+
+\subsection*{二元泰勒公式与二次型判别}
+若 $f\in C^2$，令 $h=x-a,k=y-b$，则
+\[f(a+h,b+k)=f(a,b)+f_xh+f_yk+\tfrac12(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2)+o(h^2+k^2),\]
+其中偏导均在 $(a,b)$ 取值。在驻点，一阶项为零，二次型若正定则严格极小、负定则严格极大、不定则非极值；半正定或半负定时需考察高阶项。
+\begin{workedexample} 比较 $f=x^4+y^4$ 与 $g=x^4-y^4$ 在原点的极值。两者的一阶、二阶导数在原点均为零。前者非负且只有原点取零，故为严格极小；后者沿两坐标轴分别为正、负，故不是极值点。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{＊最小二乘法}
+\sourceref{572}
+\point{方法}{拟合 $y=a+bx$，最小化 $S(a,b)=\sum_{i=1}^n(y_i-a-bx_i)^2$，令两个偏导为零得正规方程。若 $x_i$ 不全相同，\[b=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\qquad a=\bar y-b\bar x.\]}
+\begin{pitfall}\textbf{易错：}最小化的是残差平方和而非残差和；模型设定与数据条件决定拟合意义。\end{pitfall}
+\point{原理与辨析}{最小二乘法以残差平方和作为目标函数。线性拟合的正规方程来自对截距和斜率分别求偏导，设计数据中的自变量须有足够变化。}
+\begin{workedexample}
+对数据 $(0,1),(1,2),(2,2)$ 拟合直线 $y=a+bx$。$\bar x=1,\bar y=5/3$，$b=1/2$，$a=7/6$；拟合直线为 $y=7/6+x/2$。
+\end{workedexample}
+
+\subsection*{最小二乘拟合}
+\begin{workedexample} 对数据 $(0,1),(1,2),(2,2)$ 拟合直线 $y=a+bx$。误差平方和为 $S=(a-1)^2+(a+b-2)^2+(a+2b-2)^2$。令两偏导为零，得到 $3a+3b=5,3a+5b=6$，解得 $b=1/2,a=7/6$。由于 Hessian 为 $2\left(\begin{smallmatrix}3&3\\3&5\end{smallmatrix}\right)$ 正定，该驻点为唯一全局最小点。拟合线为 $y=7/6+x/2$。\end{workedexample}
+\section*{本章核心推导与综合复习}
+\markright{本章核心推导与综合复习}
+\addcontentsline{toc}{section}{本章核心推导与综合复习}
+\subsection*{多元微分的条件体系}
+\textbf{可微性判定。} 若 $f$ 在邻域有偏导，且两偏导在 $M=(x,y)$ 连续，将增量分解为沿两坐标方向的增量，逐次使用一元中值定理，可得
+\[\Delta f=f_x(M)h+f_y(M)k+o(\sqrt{h^2+k^2}).\]
+因此偏导连续是可微的充分条件。反过来，可微蕴含连续且偏导存在，但偏导不一定连续。
+
+\textbf{偏导存在但不连续的反例。} 定义 $f(x,y)=xy/(x^2+y^2)$（非原点），$f(0,0)=0$。沿坐标轴函数恒为零，故两偏导在原点均存在且为零；沿 $y=x$ 函数恒为 $1/2$，所以不连续，更不可微。
+
+\textbf{Hessian 判别式。} 驻点附近二次项为 $\frac12(Ah^2+2Bhk+Ck^2)$。若 $A\ne0$，可配方为
+\[\frac A2(h+Bk/A)^2+\frac{AC-B^2}{2A}k^2.\]
+故当 $AC-B^2>0$ 时，二次型符号由 $A$ 决定；当 $AC-B^2<0$ 时，二次型取正负值，驻点不是极值点。退化情形必须考察更高阶项或直接分析。
+\subsection*{综合最值问题}
+求 $f=x^2+y^2$ 在三角形 $x\ge0,y\ge0,x+y\le1$ 上的最值。内部无驻点；沿两坐标轴函数分别为 $x^2,y^2$，最小值均为零，最大值为一；沿斜边 $y=1-x$，$f=2(x-1/2)^2+1/2$。比较全部候选值，得全局最小值为 $0$（原点），最大值为 $1$（$(1,0),(0,1)$）。
+
+\input{topics/ch09.tex}
+\input{advanced/ch09.tex}
+\input{deep/ch09.tex}
+
+\section*{本章自测与参考解答}
+\markright{本章自测与参考解答}
+\addcontentsline{toc}{section}{本章自测与参考解答}
+\subsection*{自测题}
+\begin{enumerate}
+\item 判断 $f(x,y)=xy/(x^2+y^2)$ 在原点是否有极限。
+\item 求 $z=e^{xy}$ 的 $z_x,z_y,z_{xy}$。
+\item 求 $z=x^2+y^2$ 在 $(1,1,2)$ 的切平面。
+\item 在 $x+y=1$ 下求 $x^2+y^2$ 的最小值。
+\end{enumerate}
+\subsection*{参考解答}
+\begin{enumerate}
+\item 沿 $y=0$ 为零，沿 $y=x$ 为 $1/2$，故不存在极限。
+\item $z_x=ye^{xy},z_y=xe^{xy},z_{xy}=(1+xy)e^{xy}$。
+\item $z-2=2(x-1)+2(y-1)$，即 $z=2x+2y-2$。
+\item 代入 $y=1-x$ 得 $2(x-1/2)^2+1/2$，最小值 $1/2$ 在 $(1/2,1/2)$ 取得；无最大值。
+\end{enumerate}
+\chapter{重积分}
+\knowledgeMap{重积分}{二重积分}{定义与性质\\直角、极坐标、换元}{三重积分}{投影、截面\\柱面、球面坐标}{应用与推广}{面积、质量、质心\\转动惯量、含参积分}{先确定积分区域及元素，再选择变量和积分顺序；坐标变换须包含雅可比因子。}
+
+\Needspace{6\baselineskip}
+\section{二重积分的概念与性质}
+\sourceref{579}
+\point{定义}{$\iint_D f\,dA$ 为分割区域、取样、求和 $\sum f(\xi_i,\eta_i)\Delta A_i$ 的极限。连续函数在通常有界闭区域上可积；几何上非负函数积分为曲顶柱体体积。}
+\point{性质}{线性、区域可加、保序、绝对值估计；若 $f$ 连续且区域连通，积分中值定理 $\iint_D f\,dA=f(\xi,\eta)|D|$（通常闭区域）。}
+\point{原理与辨析}{二重积分以面积元素为权重，结果不依赖区域划分方式。对恒为一的函数积分得到区域面积；正负函数的积分表示带符号的体积。}
+\begin{workedexample}
+在单位正方形 $D=[0,1]^2$ 上，利用对称性或累次积分，$\iint_D(x+y)dxdy=1/2+1/2=1$。若 $m\le f\le M$，则 $m|D|\le\iint_D f\le M|D|$。
+\end{workedexample}
+
+\subsection*{二重积分的定义与性质}
+\textbf{积分的几何含义。} 对有界闭区域 $D$ 上连续的 $f$，将区域划分为小块 $\Delta D_i$，取样点 $(\xi_i,\eta_i)$，和式 $\sum f(\xi_i,\eta_i)\Delta A_i$ 随最大直径趋零得到二重积分。若 $f\ge0$，积分表示曲顶柱体体积；若有正负，则为有向体积的代数和。
+\begin{workedexample} 不计算积分，估计 $I=\iint_D(1+x^2+y^2)dA$，其中 $D:x^2+y^2\le1$。被积函数在 $[1,2]$ 之间，区域面积为 $\pi$，故 $\pi\le I\le2\pi$。利用极坐标可得精确值 $3\pi/2$，确在上述范围内。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{二重积分的计算法}
+\sourceref{585}
+\point{公式}{$D=\{a\le x\le b,\,\varphi_1(x)\le y\le\varphi_2(x)\}$ 时 \[\iint_D f\,dA=\int_a^b dx\int_{\varphi_1(x)}^{\varphi_2(x)} f(x,y)dy.\] 极坐标 $x=r\cos\theta,y=r\sin\theta$，$dA=r\,dr\,d\theta$。}
+\point{选学}{一般换元 $dA=|\partial(x,y)/\partial(u,v)|du\,dv$，要求适当光滑、一一对应及非退化条件（可按分片处理）。}
+\point{方法}{画区域，决定积分顺序；换序重写边界；利用区域及被积函数共同的对称性。极坐标不得漏 $r$。}
+\point{原理与辨析}{累次积分的上下限由积分区域决定，而不是由被积函数决定。极坐标适用于圆、扇形和径向函数，雅可比因子 $r$ 表示面积伸缩。}
+\begin{workedexample}
+计算 $\iint_{x^2+y^2\le1}(x^2+y^2)dxdy$。极坐标给出 \[\int_0^{2\pi}d\theta\int_0^1r^3dr=\frac\pi2.\] 对三角形 $0\le y\le x\le1$，换序后边界为 $0\le y\le1,y\le x\le1$。
+\end{workedexample}
+
+\subsection*{积分次序与极坐标选择}
+\begin{workedexample} 改变积分次序并计算 $\int_0^1dx\int_x^1e^{y^2}dy$。区域为 $0\le x\le y\le1$，交换次序得到
+\[\int_0^1dy\int_0^ye^{y^2}dx=\int_0^1ye^{y^2}dy=\tfrac12(e-1).\]
+原次序的内层积分没有初等原函数，换序后立即可积。\end{workedexample}
+\begin{workedexample} 求 $\iint_D(x^2+y^2)dA$，$D:(x-1)^2+y^2\le1$。极坐标下 $0\le r\le2\cos\theta$，$-\pi/2\le\theta\le\pi/2$，故积分为
+\[\int_{-\pi/2}^{\pi/2}\int_0^{2\cos\theta}r^3dr\,d\theta=4\int_{-\pi/2}^{\pi/2}\cos^4\theta\,d\theta=\frac{3\pi}{2}.\]
+雅可比因子 $r$ 与被积函数 $r^2$ 相乘，不能遗漏。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{三重积分}
+\sourceref{603}
+\point{公式}{直角坐标 $dV=dx\,dy\,dz$；柱面坐标 $(r\cos\theta,r\sin\theta,z)$，$dV=r\,dr\,d\theta\,dz$；球面坐标：\[\begin{aligned}x&=\rho\sin\varphi\cos\theta,\quad y=\rho\sin\varphi\sin\theta,\\ z&=\rho\cos\varphi,\quad dV=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta.\end{aligned}\]}
+\point{方法}{投影法先定平面投影再写上下界；截面法先对截面作二重积分再对高度积分。球对称优先球坐标，轴对称优先柱坐标。}
+\point{原理与辨析}{三重积分可按空间区域投影或平行截面降为累次积分。坐标选择需兼顾区域边界及被积函数的对称性。球坐标的角度约定应始终与雅可比公式一致。}
+\begin{workedexample}
+求半径 $a$ 的球体体积。采用球坐标，$0\le\rho\le a,0\le\varphi\le\pi,0\le\theta\le2\pi$，得 \[V=\int_0^{2\pi}d\theta\int_0^\pi\sin\varphi\,d\varphi\int_0^a\rho^2d\rho=\frac43\pi a^3.\]
+\end{workedexample}
+
+\subsection*{三重积分的坐标变换}
+\begin{workedexample} 求球体 $x^2+y^2+z^2\le R^2$ 上 $\iiint (x^2+y^2+z^2)dV$。以 $\rho$ 为径向距离、$\varphi$ 为与正 $z$ 轴夹角、$\theta$ 为方位角，雅可比为 $\rho^2\sin\varphi$。积分为
+\[\int_0^{2\pi}d\theta\int_0^\pi\sin\varphi\,d\varphi\int_0^R\rho^4d\rho=\frac{4\pi R^5}{5}.\]
+球面边界在球坐标中变为常数径向上限，且角度完整覆盖一次。\end{workedexample}
+\begin{workedexample} 求抛物面 $z=4-x^2-y^2$ 与 $z=0$ 围成体积。柱坐标中 $0\le r\le2$，$0\le z\le4-r^2$，故 $V=2\pi\int_0^2(4-r^2)rdr=8\pi$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{重积分的应用}
+\sourceref{610}
+\point{公式}{曲面 $z=f(x,y)$ 面积 $S=\iint_D\sqrt{1+f_x^2+f_y^2}\,dxdy$。质量 $M=\iiint_\Omega\rho\,dV$，质心 $\bar x=M^{-1}\iiint_\Omega x\rho\,dV$（其余类似，$M>0$）。绕 $z$ 轴转动惯量 $I_z=\iiint_\Omega(x^2+y^2)\rho\,dV$。}
+\point{方法}{薄片使用二重积分；引力按距离平方反比及方向余弦构造各分量积分。质心的对称性须同时考虑区域和密度。}
+\point{原理与辨析}{重积分的应用统一由局部质量、面积或力元素累加得到。质心是质量加权平均；均匀密度时与几何形心相同。转动惯量的权重是点到转轴距离的平方。}
+\begin{workedexample}
+半径 $a$ 的均匀圆薄片，面密度 $\sigma$，质量为 $\pi a^2\sigma$，形心为圆心。绕垂直圆面的中心轴，$I=\sigma\int_0^{2\pi}d\theta\int_0^a r^3dr=\pi\sigma a^4/2=Ma^2/2$。
+\end{workedexample}
+
+\subsection*{重积分的质量、质心与转动惯量}
+\begin{workedexample} 半径 $R$ 的均匀薄圆盘面密度为 $\sigma$。质量为 $M=\sigma\pi R^2$；关于过圆心且垂直盘面的轴的转动惯量为
+\[J_z=\sigma\iint_D(x^2+y^2)dA=2\pi\sigma\int_0^Rr^3dr=\frac12MR^2.\]
+关于盘面内任一直径的转动惯量由对称性为 $J_z/2=MR^2/4$。\end{workedexample}
+\begin{workedexample} 三角形 $D:0\le x\le1,0\le y\le1-x$ 的面密度为 $\sigma=x$。质量为 $\int_0^1x(1-x)dx=1/6$；关于 $y$ 轴的一阶矩为 $\int_0^1x^2(1-x)dx=1/12$，关于 $x$ 轴的一阶矩为 $\int_0^1x(1-x)^2/2\,dx=1/24$，故质心为 $(1/2,1/4)$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{＊含参变量的积分}
+\sourceref{620}
+\point{定理}{若 $f(x,t)$ 在闭矩形连续，$F(t)=\int_a^b f(x,t)dx$ 连续；若 $f_t$ 也连续，则 $F'(t)=\int_a^b f_t(x,t)dx$。变限时另加端点项：\[\frac d{dt}\int_{a(t)}^{b(t)}f(x,t)dx=\int_{a(t)}^{b(t)} f_t dx+f(b(t),t)b'-f(a(t),t)a'.\]}
+\begin{pitfall}\textbf{易错：}换序或积分号下求导需要相应条件；反常积分不可仅凭逐点可导直接换序。\end{pitfall}
+\point{原理与辨析}{含参积分的连续性、可微性是将参数极限与积分交换的结果。闭矩形上的连续性提供统一控制；变限情形同时产生被积函数参数变化和积分区域变化两类贡献。}
+\begin{workedexample}
+设 $F(t)=\int_0^t e^{tx}dx$。由变限求导公式，$F'(t)=e^{t^2}+\int_0^t xe^{tx}dx$。在 $t=0$，$F'(0)=1$，无需对 $F(t)$ 的分式表达式单独取极限。
+\end{workedexample}
+
+\subsection*{含参变量积分的求导}
+\begin{workedexample} 对 $a>-1$，令 $F(a)=\int_0^1\frac{dx}{1+ax}$。$a\ne0$ 时 $F(a)=\ln(1+a)/a$，$F(0)=1$。在 $a=0$ 的一个闭邻域内，被积函数与关于 $a$ 的偏导连续，故可交换积分与求导：
+\[F'(0)=\int_0^1(-x)dx=-\frac12.\]
+这比直接处理 $\ln(1+a)/a$ 在零点的导数更直接。\end{workedexample}
+\textbf{变限情形。} 若 $F(t)=\int_{\alpha(t)}^{\beta(t)}f(x,t)dx$，在相应连续可导条件下，$F'(t)$ 等于区间内 $f_t$ 的积分，加上 $f(\beta(t),t)\beta'(t)$，减去 $f(\alpha(t),t)\alpha'(t)$。积分域固定时只保留内部偏导项。
+\section*{本章核心推导与综合复习}
+\markright{本章核心推导与综合复习}
+\addcontentsline{toc}{section}{本章核心推导与综合复习}
+\subsection*{坐标变换与积分区域}
+\textbf{面积伸缩。} 对光滑变换 $(x,y)=(x(u,v),y(u,v))$，小矩形的两条边在局部线性化下变成向量 $(x_u,y_u)du$ 与 $(x_v,y_v)dv$，相应面积为 $|x_uy_v-x_vy_u|du\,dv$。因此极坐标的雅可比因子为 $r$，而不是 $r^2$。
+
+\textbf{三重积分的两种降维。} 若 $\Omega=\{(x,y,z):(x,y)\in D,\ z_1(x,y)\le z\le z_2(x,y)\}$，则
+\[\iiint_\Omega f\,dV=\iint_D\left[\int_{z_1}^{z_2}f(x,y,z)dz\right]dxdy.\]
+若已知 $z$ 的范围及每一高度的截面 $D_z$，则可写成 $\int_a^b dz\iint_{D_z} f(x,y,z)dxdy$。
+\subsection*{综合计算：椭圆区域}
+设 $D:x^2/a^2+y^2/b^2\le1$，$a,b>0$。令 $x=ar\cos\theta,y=br\sin\theta$，雅可比因子为 $abr$，从而
+\[\begin{aligned}|D|&=ab\int_0^{2\pi}d\theta\int_0^1r\,dr=\pi ab,\\\iint_Dx^2\,dA&=a^3b\int_0^{2\pi}\cos^2\theta\,d\theta\int_0^1r^3dr=\frac{\pi a^3b}{4}.\end{aligned}\]
+由对称性，$\iint_D xy\,dA=0$。此例体现线性变换、极坐标与对称性的联合使用。
+
+\input{topics/ch10.tex}
+\input{advanced/ch10.tex}
+\input{deep/ch10.tex}
+
+\section*{本章自测与参考解答}
+\markright{本章自测与参考解答}
+\addcontentsline{toc}{section}{本章自测与参考解答}
+\subsection*{自测题}
+\begin{enumerate}
+\item 计算 $\int_0^1dx\int_0^{1-x}(x+y)dy$。
+\item 求单位圆盘上 $\iint_D(x^2-y^2)dA$。
+\item 求 $x,y,z\ge0,x+y+z\le1$ 围成体积。
+\item 求 $F(a)=\int_0^1e^{ax}dx$ 在 $a=0$ 的二阶导数。
+\end{enumerate}
+\subsection*{参考解答}
+\begin{enumerate}
+\item 区域为单位直角三角形；积分 $\int_0^1[x(1-x)+(1-x)^2/2]dx=1/3$。
+\item 区域关于交换 $x,y$ 对称，而被积函数变号，故积分为零。
+\item 积分 $\int_0^1dx\int_0^{1-x}(1-x-y)dy=1/6$。
+\item 被积函数的相应偏导连续，可交换微分积分；$F''(0)=\int_0^1x^2dx=1/3$。
+\end{enumerate}
+\chapter{曲线积分与曲面积分}
+\knowledgeMap{曲线积分与曲面积分}{曲线积分}{对弧长（标量）\\对坐标（有向）}{曲面积分}{对面积（标量）\\对坐标（通量）}{积分定理}{格林、路径无关\\高斯、斯托克斯}{标量积分不依赖定向；有向积分与定向密切相关。三大积分定理联系边界与内部。}
+
+\Needspace{6\baselineskip}
+\section{对弧长的曲线积分}
+\sourceref{629}
+\point{公式}{$\int_L f\,ds=\int_\alpha^\beta f(\mathbf r(t))|\mathbf r'(t)|dt$（$\alpha<\beta$）。平面显式曲线 $ds=\sqrt{1+y'^2}|dx|$。第一类曲线积分与方向无关，可用于长度、线质量和质心。}
+\point{原理与辨析}{对弧长的积分以非负弧长元素为权重，曲线参数正向或反向均得到相同值。连续线密度沿曲线积分得到质量。}
+\begin{workedexample}
+求上半圆 $x=a\cos t,y=a\sin t$（$0\le t\le\pi,a>0$）上 $\int_L y\,ds$。$ds=a\,dt$，故积分为 $a^2\int_0^\pi\sin t\,dt=2a^2$。
+\end{workedexample}
+
+\subsection*{第一类曲线积分的参数化}
+\begin{workedexample} 计算 $\int_L(x+y)ds$，其中 $L$ 为第一象限的单位圆弧。令 $x=\cos t,y=\sin t,0\le t\le\pi/2$，弧长微元 $ds=dt$，故积分为 $\int_0^{\pi/2}(\cos t+\sin t)dt=2$。交换起点终点不会改变第一类曲线积分。\end{workedexample}
+\textbf{空间曲线。} 对 $\mathbf r(t)=(x(t),y(t),z(t))$，若参数曲线分段光滑，则 $ds=|\mathbf r'(t)|dt$（参数从小到大）。若沿螺旋线 $(a\cos t,a\sin t,bt)$（$0\le t\le2\pi$）积分常数 $1$，结果为 $2\pi\sqrt{a^2+b^2}$，即一圈螺旋线的弧长。
+\Needspace{6\baselineskip}
+\section{对坐标的曲线积分}
+\sourceref{635}
+\point{公式}{$\int_L Pdx+Qdy+Rdz=\int_\alpha^\beta(Px'+Qy'+Rz')dt$，参数顺序沿指定方向。若 $\mathbf T$ 为单位切向量，则 $\int_L\mathbf F\cdot d\mathbf r=\int_L\mathbf F\cdot\mathbf T\,ds$。}
+\begin{pitfall}\textbf{易错：}第二类积分反向变号；第一类不变号。求功要保留方向。\end{pitfall}
+\point{原理与辨析}{对坐标的积分使用有向微分，表示力场沿路径做功。若曲线由分段光滑弧组成，可按方向逐段积分；反向则每段贡献均变号。}
+\begin{workedexample}
+求 $\int_L y\,dx+x\,dy$，其中 $L$ 从 $(0,0)$ 到 $(1,1)$。因被积式为 $d(xy)$，故积分为 $1$，与路径无关；若反向则为 $-1$。
+\end{workedexample}
+
+\subsection*{第二类曲线积分的方向与计算}
+\begin{workedexample} 计算 $\int_L y\,dx+x\,dy$，$L$ 从 $(0,0)$ 到 $(1,1)$，沿抛物线 $y=x^2$。令 $x=t,y=t^2$，$0\le t\le1$，得 $\int_0^1(t^2+2t^2)dt=1$。由于被积微分恰为 $d(xy)$，任何连接同一对端点的分段光滑曲线都给出相同结果。反向积分则为 $-1$。\end{workedexample}
+\begin{workedexample} 计算 $\oint_L -y\,dx+x\,dy$，$L$ 为逆时针单位圆。取 $(x,y)=(\cos t,\sin t)$，$0\le t\le2\pi$，被积式为 $(\sin^2t+\cos^2t)dt$，故结果为 $2\pi$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{格林公式及其应用}
+\sourceref{645}
+\point{定理}{$P,Q$ 在含有分片光滑边界的区域上连续可微，边界正向（区域在行进方向左侧），则 \[\oint_{\partial D}Pdx+Qdy=\iint_D(Q_x-P_y)dxdy.\]}
+\point{应用}{面积 $A=\frac12\oint_{\partial D}(xdy-ydx)$；在单连通区域且 $P_y=Q_x$ 时积分与路径无关，存在势函数 $du=Pdx+Qdy$，积分为 $u(B)-u(A)$。}
+\begin{pitfall}\textbf{易错：}有孔区域须检查奇点并正确处理内边界方向；仅凭 $P_y=Q_x$ 不能在任意区域推出全局路径无关。\end{pitfall}
+\point{原理与辨析}{格林公式将边界环流转化为区域上的二重积分。正向边界的外圈为逆时针方向、内圈为顺时针方向；适用条件包括场在区域及边界上的相应光滑性。}
+\begin{workedexample}
+设 $C$ 是单位圆逆时针方向，计算 $\oint_C(-y\,dx+x\,dy)$。格林公式给出 $\iint_D(1-(-1))dxdy=2\pi$。若场在圆内存在奇点，则不能未经处理直接应用公式。
+\end{workedexample}
+
+\subsection*{格林公式与势函数}
+\begin{workedexample} 对逆时针三角形边界 $L$，顶点为 $(0,0),(1,0),(0,1)$，求 $\oint_L(x^2-y)dx+(x+y^2)dy$。因为 $Q_x-P_y=1-(-1)=2$，由格林公式得 $2\operatorname{Area}(D)=1$。使用前应确认边界正向，且 $P,Q$ 在含闭区域的邻域具有连续一阶偏导。\end{workedexample}
+\begin{workedexample} 在去掉原点的平面上，令 $P=-y/(x^2+y^2)$、$Q=x/(x^2+y^2)$。直接求导可得 $P_y=Q_x$，但沿逆时针单位圆的积分为 $2\pi$，不为零。因此在有孔区域上，偏导相等不能单独推出积分与路径无关。\end{workedexample}
+\textbf{求势函数。} 对 $P=2xy+1,Q=x^2+2y$，有 $P_y=Q_x=2$。先对 $x$ 积分得 $U=x^2y+x+C(y)$，再由 $U_y=Q$ 得 $C'(y)=2y$，所以 $U=x^2y+x+y^2+C$。任一从 $A$ 到 $B$ 的曲线积分为 $U(B)-U(A)$。
+\Needspace{6\baselineskip}
+\section{对面积的曲面积分}
+\sourceref{658}
+\point{公式}{参数曲面 $\mathbf r(u,v)$，$dS=|\mathbf r_u\times\mathbf r_v|du\,dv$；显式曲面 $z=f(x,y)$，$dS=\sqrt{1+f_x^2+f_y^2}dxdy$。$\iint_\Sigma g\,dS$ 与曲面侧的选择无关。}
+\point{原理与辨析}{对面积的曲面积分与曲面定向无关，参数表示的面积伸缩系数为两切向量叉积的模。若采用投影法，投影区域须覆盖曲面且避免重复计数。}
+\begin{workedexample}
+平面 $z=x+y$ 位于 $0\le x,y\le1$ 的部分，面积元素为 $\sqrt3dxdy$，故曲面面积为 $\sqrt3$，并有 $\iint_\Sigma z\,dS=\sqrt3\int_0^1\int_0^1(x+y)dxdy=\sqrt3$。
+\end{workedexample}
+
+\subsection*{第一类曲面积分与面积元}
+\begin{workedexample} 求曲面 $z=x+y$ 在 $0\le x,y\le1$ 上的面积。参数化 $(x,y,x+y)$ 的两切向量分别为 $(1,0,1),(0,1,1)$，叉积模为 $\sqrt3$，故面积为 $\sqrt3\iint_{[0,1]^2}dxdy=\sqrt3$。\end{workedexample}
+\begin{workedexample} 求半径 $R$ 的球面上 $\iint_\Sigma z^2dS$。对称性给出 $\iint x^2dS=\iint y^2dS=\iint z^2dS$，三者之和为 $R^2\cdot4\pi R^2$，故所求为 $4\pi R^4/3$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{对坐标的曲面积分}
+\sourceref{662}
+\point{公式}{$\iint_\Sigma P\,dy\,dz+Q\,dz\,dx+R\,dx\,dy=\iint_\Sigma\mathbf F\cdot\mathbf n\,dS$，$\mathbf n$ 为指定单位法向量。对 $z=f(x,y)$ 上侧，\[\iint_\Sigma\mathbf F\cdot\mathbf n\,dS=\iint_D(-Pf_x-Qf_y+R)dxdy,\] 各场分量代入曲面方程；下侧取负。}
+\point{方法}{参数法用有向面积元 $\pm(\mathbf r_u\times\mathbf r_v)du\,dv$；注意投影退化时分片。反向改变通量符号。}
+\point{原理与辨析}{对坐标曲面积分表示有向通量，法向改变则符号改变。投影公式的各分量应与有向面积元的次序一致，不能将向量通量和标量面积积分混淆。}
+\begin{workedexample}
+设 $\Sigma$ 为 $z=x+y$ 在单位正方形上的部分，取上侧，$\mathbf F=(1,2,4)$。有向面积元为 $(-1,-1,1)dxdy$，所以通量为 $\iint_D(4-1-2)dxdy=1$。
+\end{workedexample}
+
+\subsection*{第二类曲面积分与定向}
+\begin{workedexample} 求向量场 $\mathbf F=(x,y,z)$ 穿过 $z=2-x-y$、$x,y\ge0,x+y\le2$ 的向上通量。图形曲面的向上有向面积元为 $(-z_x,-z_y,1)dxdy=(1,1,1)dxdy$，点积为 $x+y+z=2$，底面三角形面积为 $2$，所以通量为 $4$；若取向下，结果为 $-4$。\end{workedexample}
+\textbf{符号与投影。} 对图形曲面 $z=g(x,y)$，向上时 $dydz=-g_xdxdy$、$dzdx=-g_ydxdy$、$dxdy=dxdy$，这些是有向投影面积元。若只积分标量面积，应使用 $\sqrt{1+g_x^2+g_y^2}dxdy$，两类积分不可混用。
+\Needspace{6\baselineskip}
+\section{高斯公式 ＊通量与散度}
+\sourceref{672}
+\point{定理}{$\mathbf F=(P,Q,R)$ 在闭区域上连续可微，边界分片光滑且取外侧，则 \[\oiint_{\partial\Omega}\mathbf F\cdot\mathbf n\,dS=\iiint_\Omega(P_x+Q_y+R_z)dV.\] 散度 $\operatorname{div}\mathbf F=P_x+Q_y+R_z$。}
+\point{方法}{开曲面可补面闭合，应用高斯公式后减补面通量；内部奇点须另行处理。若散度处处为零，则相应区域内任意闭曲面的通量为零。}
+\point{原理与辨析}{高斯公式适用于封闭曲面，并采用外法向。若给定曲面不封闭，可选合适补面，但应保证合成的闭区域内场无未处理的奇点。}
+\begin{workedexample}
+求 $\mathbf F=(x,y,z)$ 通过半径 $a$ 球面的外向通量。散度为 $3$，高斯公式给出 $3\cdot4\pi a^3/3=4\pi a^3$。也可由球面上 $\mathbf F\cdot\mathbf n=a$ 直接验证。
+\end{workedexample}
+
+\subsection*{高斯公式、补面与通量}
+\begin{workedexample} 计算 $\mathbf F=(x^3,y^3,z^3)$ 通过半径 $R$ 球面的外向通量。散度为 $3(x^2+y^2+z^2)$，由高斯公式及球坐标得
+\[3\iiint_{B_R}(x^2+y^2+z^2)dV=\frac{12\pi R^5}{5}.\]
+球面为闭曲面，且向量场在整个球体上光滑。\end{workedexample}
+\begin{workedexample} 计算 $\mathbf F=(x,y,z)$ 穿过上半单位球面的外向通量。补上 $z=0$ 的单位圆盘，得到上半球体边界。圆盘外法向为 $(0,0,-1)$，其通量为零。散度为 $3$，半球体积为 $2\pi/3$，故曲面通量为 $2\pi$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{斯托克斯公式 ＊环流量与旋度}
+\sourceref{679}
+\point{定理}{曲面及边界满足光滑性，场连续可微，边界方向与法向满足右手规则，则 \[\oint_{\partial\Sigma}\mathbf F\cdot d\mathbf r=\iint_\Sigma(\nabla\times\mathbf F)\cdot\mathbf n\,dS.\] 旋度 $(R_y-Q_z,P_z-R_x,Q_x-P_y)$。}
+\point{应用}{在单连通区域内，适当光滑的无旋场具有势函数，积分与路径无关；可在满足条件时选更易积分的同边界曲面。}
+\point{原理与辨析}{斯托克斯公式将空间曲线的环流与跨越该曲线的有向曲面旋度通量相联系；边界与法向必须满足右手规则。格林公式可视为其平面情形。}
+\begin{workedexample}
+取 $\mathbf F=(-y,x,0)$，$C$ 为 $z=0$ 的单位圆，从上方看逆时针。旋度为 $(0,0,2)$，选圆盘且取向上法向，得环流 $\iint_D2dxdy=2\pi$。
+\end{workedexample}
+
+\subsection*{斯托克斯公式与边界方向}
+\begin{workedexample} 设 $L$ 为平面 $z=1$ 上的单位圆，俯视逆时针，求 $\oint_L(-y\,dx+x\,dy+z\,dz)$。向量场旋度为 $(0,0,2)$，取圆盘向上法向，与给定边界方向匹配。斯托克斯公式给出积分为 $2\pi$。若取同一边界的其他光滑跨接曲面，只要定向一致且场在相关区域正则，结果不变。\end{workedexample}
+\textbf{三大积分公式的关系。} 格林公式把平面闭曲线积分转化为区域积分；高斯公式把闭曲面通量转化为体积分；斯托克斯公式把有向曲面边界上的环流转化为旋度通量。三者分别要求相应的边界、方向及场的正则性。不能仅凭积分对象含有 $dx,dy,dz$ 就选用公式。
+\section*{本章核心推导与综合复习}
+\markright{本章核心推导与综合复习}
+\addcontentsline{toc}{section}{本章核心推导与综合复习}
+\subsection*{四类积分与三大积分定理的区别}
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+积分类型 & 参数或投影元素 & 反向或换侧\\\midrule
+第一类曲线积分 & $|\mathbf r'(t)|dt$ & 不变\\
+第二类曲线积分 & $\mathbf r'(t)dt$ & 变号\\
+第一类曲面积分 & $|\mathbf r_u\times\mathbf r_v|du\,dv$ & 不变\\
+第二类曲面积分 & $\pm(\mathbf r_u\times\mathbf r_v)du\,dv$ & 变号\\\bottomrule
+\end{tabular}
+\end{center}
+格林公式联系平面区域与边界环流；高斯公式联系空间闭区域与边界外向通量；斯托克斯公式联系有向曲面与边界环流。三者要求相应的区域、边界及向量场满足光滑性条件。路径无关的判定还必须关注定义域是否单连通。
+
+\textbf{路径无关的典型反例。} 在穿孔平面上，取 $P=-y/(x^2+y^2),Q=x/(x^2+y^2)$。直接求导可知 $P_y=Q_x$，但单位圆逆时针参数 $x=\cos t,y=\sin t$ 给出 $\oint_C Pdx+Qdy=\int_0^{2\pi}dt=2\pi$。因此局部无旋不一定蕴含全局存在势函数。
+\subsection*{综合计算：补面法}
+设上半球面 $x^2+y^2+z^2=a^2,z\ge0$，取外侧，向量场 $\mathbf F=(x,y,z+1)$。补上底圆盘 $z=0$，其外法向向下。散度为 $3$，闭合曲面通量为 $2\pi a^3$。底圆盘通量为 $-\pi a^2$，故上半球面通量为 $2\pi a^3+\pi a^2$。
+
+\input{topics/ch11.tex}
+\input{advanced/ch11.tex}
+\input{deep/ch11.tex}
+
+\section*{本章自测与参考解答}
+\markright{本章自测与参考解答}
+\addcontentsline{toc}{section}{本章自测与参考解答}
+\subsection*{自测题}
+\begin{enumerate}
+\item 求直线段 $(0,0)$ 至 $(1,1)$ 上 $\int_L x\,ds$。
+\item 求沿逆时针半径 $2$ 的圆 $\oint_L x\,dy-y\,dx$。
+\item 求 $\mathbf F=(1,0,0)$ 穿过单位球面外向通量。
+\item 求 $\mathbf F=(-y,x,0)$ 的旋度。
+\end{enumerate}
+\subsection*{参考解答}
+\begin{enumerate}
+\item 令 $(x,y)=(t,t)$，$ds=\sqrt2dt$，得 $\sqrt2/2$。
+\item 格林公式给出 $2\cdot4\pi=8\pi$。
+\item 散度为零，由高斯公式得零。
+\item 直接计算得 $(0,0,2)$，其在向上单位圆盘上的旋度通量为 $2\pi$。
+\end{enumerate}
+\chapter{无穷级数}
+\knowledgeMap{无穷级数}{数项级数}{部分和、敛散性\\正项、交错、绝对收敛}{函数项级数}{幂级数、收敛域\\泰勒展开、应用、一致收敛}{傅里叶级数}{正交性与系数\\一般周期、延拓}{先研究数项级数敛散，再研究函数项级数的收敛域和运算；傅里叶展开以三角函数系为基础。}
+
+\Needspace{6\baselineskip}
+\section{常数项级数的概念和性质}
+\sourceref{690}
+\point{定义}{$\sum_{n=1}^\infty u_n$ 收敛指部分和 $S_N=\sum_{n=1}^Nu_n$ 有有限极限。收敛级数可线性组合、增删有限项不改变敛散性；收敛必要条件 $u_n\to0$。}
+\point{公式}{等比级数 $\sum_{n=0}^\infty aq^n=a/(1-q)$（$|q|<1$）。柯西审敛原理：任意 $\varepsilon>0$，存在 $N$ 使所有 $m>n>N$ 时 $|\sum_{k=n+1}^m u_k|<\varepsilon$。}
+\point{原理与辨析}{级数的和定义为部分和数列的极限，而非简单的无穷次加法。通项趋于零只是必要条件；望远镜型级数通过部分和抵消可直接求和。}
+\begin{workedexample}
+求 $\sum_{n=1}^\infty1/[n(n+1)]$。由 $1/[n(n+1)]=1/n-1/(n+1)$，$S_N=1-1/(N+1)$，故和为 $1$。而调和级数通项趋零，却发散。
+\end{workedexample}
+
+\subsection*{常数项级数与部分和}
+\begin{workedexample} 求 $\sum_{n=1}^\infty1/[n(n+1)]$。分式分解 $1/[n(n+1)]=1/n-1/(n+1)$，部分和为 $S_N=1-1/(N+1)$，故级数收敛且和为 $1$。这是裂项相消法，必须先计算有限部分和再取极限。\end{workedexample}
+\textbf{柯西准则。} 数项级数收敛当且仅当对每个 $\varepsilon>0$，存在 $N$，使任意 $m>n\ge N$ 都有 $|u_{n+1}+\cdots+u_m|<\varepsilon$。该条件来自部分和数列的柯西收敛准则。仅有 $u_n\to0$ 不能控制任意长度的尾和。
+\Needspace{6\baselineskip}
+\section{常数项级数的审敛法}
+\sourceref{697}
+\point{定理}{正项级数部分和有界当且仅当收敛；比较法 $0\le u_n\le v_n$；极限比较 $u_n/v_n\to c\in(0,\infty)$ 时同敛散。比值法 $\lim u_{n+1}/u_n=L$，根值法 $\lim\sqrt[n]{u_n}=L$，$L<1$ 收敛、$L>1$ 发散、$L=1$ 失效。$p$ 级数 $\sum n^{-p}$ 当且仅当 $p>1$ 收敛。}
+\point{定理}{交错级数 $\sum(-1)^{n-1}a_n$，若 $a_n\ge0$ 单调趋零则收敛，余项绝对值不超过首个舍去项。$\sum|u_n|$ 收敛称绝对收敛，推出原级数收敛；原级数收敛而绝对值级数发散称条件收敛。绝对收敛允许重排。}
+\point{原理与辨析}{正项级数通常选择比较法、比值法或根值法；含阶乘或指数项适合比值法，含 $n$ 次幂适合根值法。变号级数先考察绝对收敛，再检查交错等条件。}
+\begin{workedexample}
+$\sum_{n\ge1}n/2^n$ 的比值极限为 $1/2$，故绝对收敛。$\sum_{n\ge1}(-1)^{n-1}/n$ 由莱布尼茨判别法收敛，但调和级数发散，所以条件收敛。截断至第 $N$ 项的误差不超过 $1/(N+1)$。
+\end{workedexample}
+
+\subsection*{审敛法的选择与边界}
+\begin{workedexample} 判断 $\sum_{n\ge1}\frac{n!}{n^n}$。通项为正，且 $u_{n+1}/u_n=(n/(n+1))^n\to e^{-1}<1$，故由比值法收敛。含阶乘和指数的通项宜先尝试比值法。\end{workedexample}
+\begin{workedexample} 判断 $\sum_{n\ge2}\frac1{n(\ln n)^p}$。对充分大的 $x$，函数 $1/[x(\ln x)^p]$ 正且单调递减。由积分判别法，令 $t=\ln x$，反常积分化为 $\int_{\ln2}^\infty t^{-p}dt$，所以级数当且仅当 $p>1$ 时收敛。\end{workedexample}
+\begin{workedexample} $\sum_{n\ge1}(-1)^{n-1}/\sqrt n$ 的正项因子单调趋零，故由莱布尼茨准则收敛；绝对值级数为 $p=1/2$ 的发散级数，所以条件收敛。截断到第 $N$ 项的误差绝对值不超过 $1/\sqrt{N+1}$。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{幂级数}
+\sourceref{711}
+\point{定义}{$\sum a_n(x-x_0)^n$ 在 $|x-x_0|<R$ 绝对收敛，在 $|x-x_0|>R$ 发散，端点逐个检验。若比值极限存在，$R=\lim|a_n/a_{n+1}|$；一般 $1/R=\limsup\sqrt[n]{|a_n|}$（允许 $0,\infty$）。}
+\point{性质}{收敛区间内部可逐项求导、积分，收敛半径不变；端点收敛性可能改变。和函数在内部任意阶可导。}
+\point{原理与辨析}{幂级数的收敛域由收敛半径及端点敛散性共同确定。逐项积分或求导只直接保证收敛半径不变，端点必须重新分析。}
+\begin{workedexample}
+求 $\sum_{n\ge1}(x-2)^n/n$ 的收敛域。比值极限为 $|x-2|$，故 $R=1$。当 $x=1$ 为交错调和级数，收敛；当 $x=3$ 为调和级数，发散。因此收敛域为 $[1,3)$。
+\end{workedexample}
+
+\subsection*{幂级数的收敛域}
+\begin{workedexample} 求 $\sum_{n\ge1}\frac{(x-2)^n}{n3^n}$ 的收敛域。比值极限为 $|x-2|/3$，故收敛半径为 $3$。在 $x=5$ 时为调和级数，发散；在 $x=-1$ 时为交错调和级数，收敛。故收敛域为 $[-1,5)$。收敛半径不能替代端点检验。\end{workedexample}
+\textbf{逐项求导与端点。} 对 $|x|<1$，$\sum_{n\ge1}x^n/n=-\ln(1-x)$，逐项求导得 $\sum_{n\ge1}x^{n-1}=1/(1-x)$。原级数在 $x=-1$ 收敛，而导数级数在该点的通项不趋零。因此在端点处逐项求导可能失效。
+\Needspace{6\baselineskip}
+\section{函数展开成幂级数}
+\sourceref{719}
+\point{公式}{若函数泰勒级数的余项趋零，则 $f(x)=\sum_{n=0}^\infty f^{(n)}(x_0)(x-x_0)^n/n!$。常用展开：\[\begin{aligned}e^x&=\sum_{n\ge0}\frac{x^n}{n!},&\sin x&=\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{(2n+1)!},\\\cos x&=\sum_{n\ge0}\frac{(-1)^nx^{2n}}{(2n)!},&\frac1{1-x}&=\sum_{n\ge0}x^n\quad(|x|<1),\\\ln(1+x)&=\sum_{n\ge1}\frac{(-1)^{n-1}x^n}{n}\quad(-1<x\le1),\\\arctan x&=\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{2n+1}\quad(|x|\le1).\end{aligned}\] 前三个对全体实数成立；广义二项式 $(1+x)^\alpha=\sum\binom\alpha n x^n$（$|x|<1$）。}
+\begin{pitfall}\textbf{易错：}无限可导不保证函数等于泰勒级数，须验证余项趋零或通过已知展开推导。\end{pitfall}
+\point{原理与辨析}{泰勒级数的系数由各阶导数唯一决定，但函数等于该级数需要余项趋零。间接展开可利用已知幂级数进行代换、求导和积分。}
+\begin{workedexample}
+由 $1/(1-t)=\sum_{n\ge0}t^n$（$|t|<1$），令 $t=-x^2$ 得 $1/(1+x^2)=\sum_{n\ge0}(-1)^nx^{2n}$。在 $|x|<1$ 内逐项积分，得 $\arctan x=\sum_{n\ge0}(-1)^nx^{2n+1}/(2n+1)$。
+\end{workedexample}
+
+\subsection*{函数的幂级数展开}
+\begin{workedexample} 展开 $f(x)=\ln(1+x^2)$。由 $\ln(1+t)=\sum_{n\ge1}(-1)^{n-1}t^n/n$，令 $t=x^2$，得
+\[\ln(1+x^2)=\sum_{n=1}^\infty\frac{(-1)^{n-1}}n x^{2n},\qquad |x|<1.\]
+在 $x=\pm1$ 时级数均为交错调和级数，由阿贝尔定理可知和为 $\ln2$，故展开式在 $[-1,1]$ 成立。\end{workedexample}
+\textbf{泰勒级数与函数相等的条件。} 函数在一点具有任意阶导数并不意味着它等于该点的泰勒级数。典型反例为 $f(x)=e^{-1/x^2}$（$x\ne0$）、$f(0)=0$：所有阶导数在原点均为零，泰勒级数恒为零，而函数在非零点为正。证明函数可展开须验证余项趋零或由已知展开式推导。
+\Needspace{6\baselineskip}
+\section{函数的幂级数展开式的应用}
+\sourceref{727}
+\point{方法}{用截断级数近似函数或积分，按余项性质控制误差；微分方程可设 $y=\sum a_nx^n$，代入逐幂比较系数，结合初值确定系数并验证收敛。}
+\point{公式}{欧拉公式 $e^{ix}=\cos x+i\sin x$，由指数级数的奇偶项分离得到。}
+\point{原理与辨析}{幂级数可用于初等函数的数值近似、非初等原函数的计算及微分方程的局部求解。使用截断近似时必须给出与指定区间相适应的误差控制。}
+\begin{workedexample}
+估计 $\int_0^{1/2}e^{-x^2}dx$。展开后逐项积分，取前三项得 $1/2-(1/2)^3/3+(1/2)^5/10$。交错级数误差不超过下一项 $(1/2)^7/42$。
+\end{workedexample}
+
+\subsection*{幂级数求和与数值近似}
+\begin{workedexample} 求 $\sum_{n\ge1}n^2/2^n$。从 $\sum_{n\ge1}nx^n=x/(1-x)^2$ 出发，逐项求导再乘 $x$，得到 $\sum_{n\ge1}n^2x^n=x(1+x)/(1-x)^3$。取 $x=1/2$ 得 $6$。\end{workedexample}
+\begin{workedexample} 利用 $\arctan x=\sum_{n\ge0}(-1)^nx^{2n+1}/(2n+1)$ 近似 $\arctan(1/2)$。保留 $n=0,1,2$ 三项得 $1/2-1/24+1/160=223/480$，误差不超过下一项 $1/(7\cdot2^7)=1/896$。误差界来自交错级数余项估计。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{＊函数项级数的一致收敛性及一致收敛级数的基本性质}
+\sourceref{735}
+\point{定义}{$\sum u_n(x)$ 在 $D$ 一致收敛到 $S$，即 $\sup_{x\in D}|S_N(x)-S(x)|\to0$。若 $|u_n(x)|\le M_n$ 对所有 $x\in D$ 成立且 $\sum M_n$ 收敛，则一致收敛且逐点绝对收敛（魏尔斯特拉斯判别法）。}
+\point{性质}{连续函数项级数一致收敛则和连续；闭区间连续函数项级数一致收敛可逐项积分。逐项求导需额外条件，例如各项连续可导、导数级数一致收敛且原级数在一点收敛。}
+\point{原理与辨析}{逐点收敛的下标阈值可以依赖自变量，一致收敛则要求同一阈值适用于整个定义域。连续性保持、逐项积分和逐项微分的条件不同。}
+\begin{workedexample}
+级数 $\sum_{n\ge1}x^n/n^2$ 在 $[-1,1]$ 上由 $|x^n/n^2|\le1/n^2$ 一致收敛。反例：$f_n(x)=x^n$ 在 $[0,1]$ 逐点趋于不连续函数，因此不一致收敛。
+\end{workedexample}
+
+\subsection*{一致收敛及逐项运算}
+\textbf{一致收敛与逐点收敛。} 函数列 $S_n$ 在集合 $E$ 上一致收敛于 $S$，等价于 $\sup_{x\in E}|S_n(x)-S(x)|\to0$。若 $|u_n(x)|\le M_n$ 对一切 $x\in E$ 成立且 $\sum M_n$ 收敛，则函数项级数 $\sum u_n$ 一致且绝对收敛。
+\begin{workedexample} $\sum_{n\ge1}\sin(nx)/n^2$ 在 $\mathbb R$ 上一致收敛，因为 $|\sin(nx)/n^2|\le1/n^2$。各项连续，故和函数连续；在任意有限闭区间上可逐项积分。若要逐项求导，还需验证导数级数的适当收敛条件，不能只凭原级数一致收敛。\end{workedexample}
+\textbf{反例。} $S_n(x)=x^n$ 在 $[0,1]$ 上逐点收敛至 $S(x)=0$（$x<1$）、$S(1)=1$，但不一致收敛，因为连续函数列的一致极限应连续。亦可直接观察 $\sup_{0\le x<1}x^n=1$。
+\Needspace{6\baselineskip}
+\section{傅里叶级数}
+\sourceref{743}
+\point{公式}{周期 $2\pi$ 函数的展开 $a_0/2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$，\[a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\,dx,\qquad b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\,dx.\] $a_0$ 用 $n=0$ 计算；三角函数系正交性给出系数公式。}
+\point{定理}{在狄利克雷条件（如分片光滑）下，级数在连续点收敛到函数值，在跳跃点收敛到左右极限平均值。奇函数仅正弦项，偶函数仅余弦项；半区间展开按奇延拓或偶延拓选取。}
+\point{原理与辨析}{傅里叶级数借助三角函数系正交性提取各频率的系数。对于分片光滑的周期函数，其间断点处级数的和等于两侧极限平均值，而非任意指定的函数值。}
+\begin{workedexample}
+设 $f(x)=x$（$-\pi<x<\pi$），作 $2\pi$ 周期延拓。奇性给出 $a_n=0$，分部积分得 $b_n=2(-1)^{n+1}/n$，故 $x=2\sum_{n\ge1}(-1)^{n+1}\sin(nx)/n$（$-\pi<x<\pi$），在端点级数和为零。
+\end{workedexample}
+
+\subsection*{傅里叶级数的系数计算}
+\begin{workedexample} 将 $f(x)=x$（$-\pi<x<\pi$）作 $2\pi$ 周期延拓。函数为奇函数，故 $a_0=a_n=0$，而
+\[b_n=\frac2\pi\int_0^\pi x\sin(nx)dx=\frac{2(-1)^{n+1}}n.\]
+由狄利克雷收敛定理，在 $-\pi<x<\pi$ 内有 $x=2\sum_{n\ge1}(-1)^{n+1}\sin(nx)/n$。在 $x=\pi$ 的跳跃间断处，级数收敛于左右极限平均值 $0$，而非任意指定的端点函数值。\end{workedexample}
+\Needspace{6\baselineskip}
+\section{一般周期函数的傅里叶级数}
+\sourceref{756}
+\point{公式}{周期 $2l$（$l>0$）时基函数为 $\cos(n\pi x/l),\sin(n\pi x/l)$；系数 $a_n=l^{-1}\int_{-l}^l f(x)\cos(n\pi x/l)dx$，$b_n$ 类似。}
+\point{选学}{复数形式 $\sum_{n\in\mathbb Z}c_ne^{in\pi x/l}$，$c_n=(2l)^{-1}\int_{-l}^l f(x)e^{-in\pi x/l}dx$，按对称部分和理解；实函数 $c_{-n}=\overline{c_n}$。}
+\point{原理与辨析}{任意周期 $2l$ 的傅里叶展开可通过变量缩放归结为周期 $2\pi$ 的情形。半区间展开依据边界条件选择奇延拓或偶延拓，所得基函数分别为正弦系与余弦系。}
+\begin{workedexample}
+设 $f(x)=x$（$-l<x<l$），作 $2l$ 周期延拓。奇性使余弦系数为零，分部积分得 $b_n=2l(-1)^{n+1}/(n\pi)$。于是 $f(x)=\sum_{n\ge1}\frac{2l(-1)^{n+1}}{n\pi}\sin(n\pi x/l)$（$|x|<l$）。
+\end{workedexample}
+
+\subsection*{一般周期与半区间展开}
+\begin{workedexample} 将 $f(x)=x$（$0<x<L$）作奇延拓并取 $2L$ 周期。正弦系数为
+\[b_n=\frac2L\int_0^L x\sin\frac{n\pi x}{L}dx=\frac{2L(-1)^{n+1}}{n\pi}.\]
+因此在 $0<x<L$ 上有 $x=\sum_{n\ge1}b_n\sin(n\pi x/L)$。在端点 $L$，奇周期延拓发生跳跃，级数和为零；若改作偶延拓，则得到余弦级数，端点行为不同。\end{workedexample}
+\section*{本章核心推导与综合复习}
+\markright{本章核心推导与综合复习}
+\addcontentsline{toc}{section}{本章核心推导与综合复习}
+\subsection*{收敛理论的基本推导}
+\textbf{收敛的必要条件。} 若部分和 $S_n\to S$，则 $u_n=S_n-S_{n-1}\to0$。逆命题不成立，例如调和级数。将调和级数按 $2^{k-1}+1$ 至 $2^k$ 分组，每组和至少为 $1/2$，部分和无界，因此发散。
+
+\textbf{比值判别法。} 若正项级数满足 $u_{n+1}/u_n\to L<1$，选 $q\in(L,1)$，充分大时 $u_{n+1}\le q u_n$，从而 $u_{N+k}\le u_Nq^k$。由等比级数的收敛性和比较法，原级数收敛。$L>1$ 时通项不趋零，故发散；$L=1$ 时不能作出结论。
+
+\textbf{幂级数的逐项积分。} 在任意严格位于收敛区间内部的闭区间上，幂级数一致收敛。由一致收敛级数的积分性质，积分与求和可交换；逐项求导另有相应收敛定理。端点处的结论不得直接由开区间结论推出。
+\subsection*{综合计算：由幂级数求和}
+对 $|x|<1$，由等比级数求导得 $\sum_{n\ge1}nx^{n-1}=1/(1-x)^2$，再乘 $x$ 得
+\[\sum_{n=1}^\infty nx^n=\frac{x}{(1-x)^2}.\]
+取 $x=1/2$，得到 $\sum_{n\ge1}n/2^n=2$。另一方面，由 $-\ln(1-x)=\sum_{n\ge1}x^n/n$，取 $x=1/2$ 得 $\sum_{n\ge1}1/(n2^n)=\ln2$。这两类数项级数的求和均来自幂级数的运算性质。
+
+\input{topics/ch12.tex}
+\input{advanced/ch12.tex}
+\input{deep/ch12.tex}
+
+\section*{本章自测与参考解答}
+\markright{本章自测与参考解答}
+\addcontentsline{toc}{section}{本章自测与参考解答}
+\subsection*{自测题}
+\begin{enumerate}
+\item 判断 $\sum_{n\ge1}1/(n^2+n)$ 并求和。
+\item 判断 $\sum_{n\ge1}(-1)^{n-1}/n^2$。
+\item 求 $\sum_{n\ge1}x^n/n^2$ 的收敛域。
+\item 展开 $\frac1{1+x^2}$ 并求收敛域。
+\end{enumerate}
+\subsection*{参考解答}
+\begin{enumerate}
+\item 裂项为 $1/n-1/(n+1)$，部分和 $1-1/(N+1)$，收敛到 $1$。
+\item 绝对值级数是 $p=2$ 的收敛级数，故绝对收敛。
+\item 半径 $1$，在 $x=\pm1$ 均绝对收敛，故为 $[-1,1]$。
+\item 等比级数给出 $\sum_{n\ge0}(-1)^nx^{2n}$，当 $|x|<1$ 收敛且和为原函数；两端通项不趋零，故端点发散。
+\end{enumerate}
+\backmatter
+\chapter*{综合复习提纲}
+\markboth{综合复习提纲}{综合复习提纲}
+\addcontentsline{toc}{chapter}{综合复习提纲}
+\begin{chapterguide}
+\textbf{一元微积分}\quad 极限先判断形式；求导核对定义域与可导性；积分区分不定、定积分、反常积分；极值同时检查端点和不可导点。
+\end{chapterguide}
+\begin{chapterguide}
+\textbf{微分方程}\quad 辨认方程类型、保留可能漏掉的常值解、核对任意常数与初始条件、将解代回原式。
+\end{chapterguide}
+\begin{chapterguide}
+\textbf{多元微积分}\quad 偏导存在不等于可微；条件极值检查约束正则性；重积分先画区域、写边界、确定雅可比因子；曲线曲面积分区分类型、方向和定理适用条件。
+\end{chapterguide}
+\begin{chapterguide}
+\textbf{级数}\quad 先检查通项趋零，再选择审敛法；幂级数单独检查端点；逐项积分与求导核对一致收敛等条件；傅里叶级数在间断点取左右极限均值。
+\end{chapterguide}
+\input{topics/formulas.tex}
+\input{advanced/comprehensive.tex}
+\section*{参考文献与资料说明}
+\markright{参考文献与资料说明}
+同济大学数学科学学院编：《高等数学》（第八版），上、下册，高等教育出版社。各节教材索引为合并电子资料的页序，并非印刷页码。原理辨析及例题为依据相应章节独立撰写的复习材料。\par
+编排：三千弱水杂谈。\par
+\end{document}

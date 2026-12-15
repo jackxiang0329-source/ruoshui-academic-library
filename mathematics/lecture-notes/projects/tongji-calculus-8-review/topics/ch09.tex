@@ -1,0 +1,42 @@
+\section*{专题精讲：可微性、梯度与约束最值}
+\markright{专题精讲：可微性、梯度与约束最值}
+\addcontentsline{toc}{section}{专题精讲：可微性、梯度与约束最值}
+\begin{theorybox}{连续偏导推出全微分}
+设 $f$ 在点 $M=(a,b)$ 的某邻域内具有两个偏导数，且 $f_x,f_y$ 在 $M$ 连续，则 $f$ 在 $M$ 可微，$df=f_x(M)dx+f_y(M)dy$。
+\end{theorybox}
+\textbf{证明.} 记 $\rho=\sqrt{h^2+k^2}$，将增量拆成
+\[f(a+h,b+k)-f(a,b+k)+f(a,b+k)-f(a,b).\]
+当 $h,k\ne0$ 时，两次应用一元中值定理，存在 $\theta_1,\theta_2\in(0,1)$ 使上式等于 $h f_x(a+\theta_1h,b+k)+k f_y(a,b+\theta_2k)$。当某一增量为零时对应项直接为零。连续性给出
+\[\Delta f=f_x(M)h+f_y(M)k+h\alpha(h,k)+k\beta(h,k),\]
+其中 $\alpha,\beta\to0$。由于 $|h|,|k|\le\rho$，余项除以 $\rho$ 的绝对值不超过 $|\alpha|+|\beta|\to0$，故余项为 $o(\rho)$，可微性成立。\hfill$\square$
+
+\begin{theorybox}{拉格朗日乘数必要条件}
+设 $f,g$ 在点 $M$ 的邻域内一阶连续可微，$g(M)=0$，$\nabla g(M)\ne0$。若 $M$ 是约束 $g=0$ 下的局部极值点，则存在实数 $\lambda$ 使 $\nabla f(M)=\lambda\nabla g(M)$。
+\end{theorybox}
+\textbf{证明.} 不妨设 $g_y(M)\ne0$。由隐函数定理，约束曲线在该点附近可写成 $y=\varphi(x)$，且 $\varphi'=-g_x/g_y$。函数 $F(x)=f(x,\varphi(x))$ 在相应内点取得局部极值，故
+\[0=F'(a)=f_x(M)-f_y(M)\frac{g_x(M)}{g_y(M)}.\]
+取 $\lambda=f_y(M)/g_y(M)$，便得到 $f_x=\lambda g_x,f_y=\lambda g_y$。若 $g_x\ne0$，交换变量同理。梯度非零保证约束在该点局部是一条规则曲线；若约束奇异，还需单独检查。\hfill$\square$
+
+\begin{workedexample}
+\textbf{所有直线路径仍不足以证明极限.} 设 $f(x,y)=x^2y/(x^4+y^2)$（非原点）。沿 $y=kx$（$k\ne0$），得 $kx/(x^2+k^2)\to0$；沿 $y=0$、$x=0$ 亦为零。但沿 $y=x^2$，函数恒等于 $1/2$。故二元极限不存在。直线只覆盖特殊趋近方式，不能代替对整个邻域的一致估计。
+\end{workedexample}
+\begin{workedexample}
+\textbf{偏导存在、连续与可微的严格区分.} 定义 $f(x,y)=x^2y/(x^2+y^2)$（非原点），$f(0,0)=0$。有 $|f(x,y)|\le |y|\to0$，故原点连续；沿两坐标轴均为零，所以两个偏导数为零。若可微，须有 $f=o(\rho)$。沿 $(t,t)$（$t>0$），$f=t/2$、$\rho=\sqrt2t$，比值为 $1/(2\sqrt2)$，不趋零，故不可微。这一反例比“偏导存在但不连续”更强，说明即使加上函数连续仍不够。
+\end{workedexample}
+\begin{workedexample}
+\textbf{约束极值与全局最值.} 求 $f(x,y)=xy$ 在椭圆 $x^2+4y^2=4$ 上的最大、最小值。梯度方程为 $y=2\lambda x,x=8\lambda y$，约束排除 $(0,0)$，且任何候选点的 $x,y$ 均非零。因此 $16\lambda^2=1$，$y=\pm x/2$。代入得 $x=\pm\sqrt2$，$y=\pm1/\sqrt2$，同号时 $f=1$，异号时 $f=-1$。椭圆是紧集且约束梯度处处非零，连续函数一定取得最值，所有候选值已列出，所以结论为全局最大 $1$、最小 $-1$。
+\end{workedexample}
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.6cm,y=1.6cm,>=Stealth]
+\draw[->] (-2.45,0)--(2.6,0) node[right]{$x$};\draw[->] (0,-1.45)--(0,1.65) node[above]{$y$};\draw[NoteBlue,thick] (0,0) ellipse (2 and 1);\draw[NoteGreen,thick,domain=1:2.35,samples=60] plot(\x,{1/\x});\draw[NoteGreen,thick,domain=-2.35:-1,samples=60] plot(\x,{1/\x});\coordinate(P) at (1.4142,.7071);\fill[NoteOrange] (P) circle(2.5pt) node[above left]{$M$};\draw[->,NoteOrange,thick] (P)--++(.27,.54) node[right]{$\nabla f$};\node[NoteBlue] at (-1.7,.91){$g=0$};\node[NoteGreen!80!black] at (2.1,.8){$xy=1$};
+\end{tikzpicture}\par\small 图：约束椭圆与极值处的等值曲线相切，梯度方向平行。
+\end{minipage}
+\end{center}
+\subsection*{分层训练与详解}
+\begin{enumerate}
+\item \textbf{基础：} 求 $f=\ln(x^2+y^2)$ 在 $(1,2)$ 沿向量 $(3,4)$ 的方向导数。\\\textbf{解.} 梯度为 $(2/5,4/5)$，单位方向为 $(3/5,4/5)$，点积为 $22/25$。
+\item \textbf{提高：} 判断 $f(x,y)=x^4+y^4-2x^2y^2$ 在原点的极值。\\\textbf{解.} $f=(x^2-y^2)^2\ge0$，原点为非严格局部（亦全局）极小点。沿 $y=\pm x$ 恒为零；Hessian 在原点为零，不能用二阶判别确定结论。
+\item \textbf{综合：} 求 $x+y+z$ 在 $x^2+y^2+z^2=3$ 上的最大、最小值。\\\textbf{解.} 乘数条件给出 $(1,1,1)=2\lambda(x,y,z)$，故 $x=y=z=\pm1$。球面紧且梯度非零，比较得最大 $3$、最小 $-3$。也可由柯西不等式 $|x+y+z|\le\sqrt3\sqrt3=3$ 验证。
+\item \textbf{辨析：} 约束 $g(x,y)=x^2+y^2=0$ 下，$f(x,y)=x$ 的极值点是否满足乘数条件？\\\textbf{解.} 约束集仅原点，故原点同时是最大、最小点；然而 $\nabla g(0,0)=0$ 而 $\nabla f=(1,0)$，不存在 $\lambda$ 使二者相等。约束梯度非零的假设不可省略。
+\end{enumerate}
