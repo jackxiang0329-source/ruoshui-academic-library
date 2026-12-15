@@ -1,5 +1,7 @@
 # 高等数学（上）期末考试精选500题
 
+[历史相似度筛查索引](audit/topic-similarity-history.md)：按轮次追溯原表及 SHA；现行构建继续使用第106轮表。
+
 **当前阶段：有限定稿第一轮终审（进行中）。** 冻结500题、300道竞赛级编者初审及200道较难综合；停止常规精修扩写。以 [有限定稿规范](FINAL_REVIEW.md)、[500题终审台账](audit/final-review.tsv) 和 [第一轮实测记录](audit/final-review-round1.md) 为当前状态唯一依据。下列历轮记录仅为历史快照。
 
 面向普通本科理工科第一学期高等数学，限定同济版上册七章。原创命题，试题与参考答案解析分离。
@@ -177,19 +179,19 @@
 
 实质改写30道并详细重写解析（填空7、选择3、判断3、计算4、证明13），难度标签0/103/209/188，原难题397道（79.4%）。竞赛级编者初审新增17道，累计61道，尚差189道达到至少250道的目标；127道旧压轴仍待复评。500个主考点名称互异，规范化题干完全重复0；唯一文字相似候选沿用上轮复核保留结论，全文数学语义去重仍待继续。十二套数学检查645项实际通过；147页兼容双次编译、七类日志零问题、1500条实际PDF导航、100道选择题同页完整性均通过。正式 ElegantBook 编译及逐页视觉终审仍未完成。
 
-[第二十轮记录](audit/round-20.md) · [修订明细](revision20.tsv) · [独立考点登记](topic-register.tsv) · [相似候选](audit/topic-similarity-20.tsv)。
+[第二十轮记录](audit/round-20.md) · [修订明细](revision20.tsv) · [独立考点登记](topic-register.tsv) · [相似候选](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/375e460575447e42581251c700194a15dd71883e/mathematics/lecture-notes/gaoshu-upper-final-500/audit/topic-similarity-20.tsv)。
 
 ## 第二十一轮：竞赛级精编与主考点去重
 
 实质改写27道（填空4、选择5、判断6、证明12），全部重新编写解析，长证明按关键步骤、反例和锐性分段。难度标签0/93/212/195，原难题407道（81.4%）；竞赛级编者初审新增12道，累计73道（尚差177道）。500个主考点标签互异，规范化题干重复0，唯一文字相似候选沿用旧人工复核结论；本轮定向清除指数方程、振荡光滑阶、子列极限和积分矩零点等重合。13套数学脚本687项实际通过；147页兼容双次编译、七类日志门禁、1500条PDF导航、100道选择题同页完整性全部通过。正式ElegantBook、远端CI、全文语义复核及视觉终审待完成。
 
-[第二十一轮审校](audit/round-21.md) · [27题修订明细](revision21.tsv) · [独立考点登记](topic-register.tsv) · [相似候选](audit/topic-similarity-21.tsv)。
+[第二十一轮审校](audit/round-21.md) · [27题修订明细](revision21.tsv) · [独立考点登记](topic-register.tsv) · [相似候选](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/375e460575447e42581251c700194a15dd71883e/mathematics/lecture-notes/gaoshu-upper-final-500/audit/topic-similarity-21.tsv)。
 
 ## 第二十二轮：竞赛级精编与考点去重
 
 实质改写21道（填空8、判断5、证明8）并重写全部对应解析，13道中等综合题升级，难度标签0/80/219/201，原评级难题420道（84%）。竞赛级编者初审新增6道、累计79道，仍差171道达到250道指标。500个主考点名称互异，规范化题干完全重复0；唯一文字相似候选沿用上轮人工复核。14套数学脚本实际通过717项关键式检查，149页兼容双次编译、七类日志零问题、1500条PDF导航和100道选择题同页完整性通过。尚未取得正式ElegantBook全书编译与远端CI全量验收，全文语义复核和视觉终审仍待完成。
 
-[第二十二轮审校记录](audit/round-22.md) · [修订明细](revision22.tsv) · [独立考点登记](topic-register.tsv) · [相似候选](audit/topic-similarity-22.tsv)。
+[第二十二轮审校记录](audit/round-22.md) · [修订明细](revision22.tsv) · [独立考点登记](topic-register.tsv) · [相似候选](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/375e460575447e42581251c700194a15dd71883e/mathematics/lecture-notes/gaoshu-upper-final-500/audit/topic-similarity-22.tsv)。
 
 ## 第二十三轮：竞赛级精编及全书回归
 
@@ -207,7 +209,7 @@
 
 实质改写16道（填空1、选择6、判断6、证明3），完整重写解析；11道原中等综合题升级。难度标签0/48/236/216，原难题452道（90.4%）。竞赛级编者初审净增7道，累计97道，距离250道目标尚差153道。替换 ZM081/ZM082、PD097/PD099、PD098/PD095 的实质重复；500个主考点名称唯一，规范化题干完全重复0组；不能将文字筛查等同于全书数学语义完全去重。17套数学脚本807项实际通过，157页兼容双次编译、七类日志零问题、1500条PDF导航及100道选择题同页完整性均通过；正式 ElegantBook 编译及视觉终审仍待完成。
 
-[第二十五轮记录](audit/round-25.md) · [修订明细](revision25.tsv) · [独立考点登记](topic-register.tsv) · [相似候选](audit/topic-similarity-25.tsv)。
+[第二十五轮记录](audit/round-25.md) · [修订明细](revision25.tsv) · [独立考点登记](topic-register.tsv) · [相似候选](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/375e460575447e42581251c700194a15dd71883e/mathematics/lecture-notes/gaoshu-upper-final-500/audit/topic-similarity-25.tsv)。
 
 
 ## 第二十六轮：竞赛级精编与难度提升
