@@ -37,6 +37,10 @@
 
 各套讲义的入口链接到主稿、可编辑 TikZ 图、编译说明和逐图质检，统一使用 [ElegantBook 4.7 模板](templates/elegantbook/)。
 
+## 构建入口
+
+- [扩展黎曼猜想整书构建](../../.github/workflows/extended-riemann-hypothesis.yml)：由仓库根工作流执行，原嵌套配置已移入[迁移审计](../../docs/migration-audit/workflows/lecture-notes-extended-riemann-hypothesis.yml)。[历史成功运行](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49544484492)仅证明其对应提交的构建结果。
+
 ## 相关仓库
 
 [数学题库](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/problem-collections) · [数学 ZIP 成品](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/delivery-packs) · [数学翻译源码](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/translations)
