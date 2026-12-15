@@ -1,5 +1,7 @@
 # 三千弱水 · 综合学术文库
 
+[统一目录与命名规范](docs/library-layout-standard.md)
+
 本仓库为合并后的正式研发入口。各项目保留独立源码、书目、质量记录和构建入口；迁入不代表数学终审或实际编译通过。
 
 ## 内容导航
@@ -11,7 +13,7 @@
 - [解析几何](mathematics/analytic-geometry/README.md) · [目录](mathematics/analytic-geometry/)
 - [复变函数](mathematics/complex-analysis/README.md) · [目录](mathematics/complex-analysis/)
 - [概率统计](mathematics/probability-statistics/README.md) · [目录](mathematics/probability-statistics/)
-- [物理译著](physics/translations/README.md) · [目录](physics/translations/)
+- [统一物理资源库 · 物理译著](https://github.com/jackxiang0329-source/ruoshui-physics-bank/tree/main/translations)（本库旧副本暂保留待验收）
 - [电工电子](engineering/electrical-electronics/README.md) · [目录](engineering/electrical-electronics/)
 
 ## 统一研发与容量规范
@@ -25,7 +27,7 @@
 
 ## 综合仓库导航
 
-- [数学升学考试资料库](https://github.com/jackxiang0329-source/ruoshui-math-exam-library)
+- [高考数学资料库](https://github.com/jackxiang0329-source/ruoshui-gaokao-math-library) · [考研数学资料库](https://github.com/jackxiang0329-source/ruoshui-postgraduate-math-library)
 - [数学竞赛资源库](https://github.com/jackxiang0329-source/ruoshui-math-competition-library)
 
 > 本轮重整不改变原始书稿或二进制内容；容量报告及链接修复以工作流实际结果为准。
