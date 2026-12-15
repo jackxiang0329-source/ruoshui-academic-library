@@ -1,8 +1,8 @@
 # 三千弱水 · 数学译著总目录 / Mathematics Translation Catalog
 
-> 最后核对：2026-11-22。本目录列出仍在此仓库维护的图书工程。数学分析译著见[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/translations)。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
+> 最后核对：2026-12-15。本目录列出仍在此仓库维护的图书工程。数学分析译著见[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/translations)。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。
 
-**当前收录：19 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
+**当前收录：20 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。
 
 ## 一、图书速查
 
@@ -27,6 +27,7 @@
 | [《差分方程：理论、应用与进阶专题》](books/mickens-difference-equations-zh/) | *Difference Equations: Theory, Applications and Advanced Topics* | Ronald E. Mickens | 差分方程、离散动力学与数学建模 | 第三版第 1–9 章正文、章末习题和文献说明已译完。第二十六批译入 §§9.5.3–9.7、43 道题和 33 条参考文献，累积 PDF 318 页。 |
 | [《差分方程及其应用》](books/raffoul-difference-equations-applications-zh/) | *Difference Equations and Applications* | Youssef N. Raffoul | 差分方程、有限差分、离散动力系统与稳定性 | Raffoul原书第1—7章、附录A、参考文献45条和原书索引243项已有连续中文初译TeX；用户要求的八份续译8/8已实际推送GitHub main，源PDF翻译推进至第544物理页。下一阶段是全书严格质检与PDF编译验收。 |
 | [《差分方程：导论与应用》](books/kelley-peterson-difference-equations-zh/) | *Difference Equations: An Introduction with Applications* | Walter G. Kelley、Allan C. Peterson | 差分方程、线性递推、离散动力学及应用 | 仅建成第二版独立ElegantBook项目；上传DjVu在本执行环境无法解码，尚无可追溯的正文译文。 |
+| [《数学不可思议的优雅》](books/steinerberger-unreasonable-elegance-zh/) | *The Unreasonable Elegance of Mathematics* | Stefan Steinerberger | 数学文化、数论趣题、数学思想史、数学方法 | 全19章、125题及书末材料文字初译已覆盖；私有主线源码收敛，尚未达到出版验收。 |
 
 ## 二、逐书介绍与资源
 
@@ -334,6 +335,22 @@
 **源文件：** [本书工程](books/kelley-peterson-difference-equations-zh/) · [进度台账](books/kelley-peterson-difference-equations-zh/progress.md) · [质检记录](books/kelley-peterson-difference-equations-zh/quality-check.md)
 **PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
 **说明：** 第二版，Academic Press，2001；作者依据公开书目确认，仍需与上传 DjVu 扉页交叉验证。
+
+### 20. 《数学不可思议的优雅》
+
+**英文原名：** *The Unreasonable Elegance of Mathematics*（2025）  
+**原著作者：** Stefan Steinerberger  
+**学科方向：** 数学文化、数论趣题、数学思想史、数学方法
+
+**内容简介：** 以数学的优美与形式结构为主线，介绍帕斯卡三角形、整数谜题、元胞自动机、公理与证明、无穷级数、不同的无穷、蒙特卡罗方法、混沌、概率与博弈、匹配及知识边界。原著19章，239页PDF，另有前言、文献和索引。
+
+**翻译进度：** 全19章、125题及书末材料文字初译已覆盖；私有主线源码收敛，尚未达到出版验收。
+
+**质检说明：** 全书文字初译已覆盖，开始第一轮源文对照出版级二校；已记录E001—E037原著/排印/原文OCR问题。第3章Collatz图已由精确大整数轨迹TikZ重绘，第59/114/115/288/289条书目数学标题已修；其他原图、逐页双语数学终校及XeLaTeX/PDF正式验收仍未完成。
+
+**源文件：** [本书工程](books/steinerberger-unreasonable-elegance-zh/) · [进度台账](books/steinerberger-unreasonable-elegance-zh/progress.md) · [质检记录](books/steinerberger-unreasonable-elegance-zh/quality-check.md)
+**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**说明：** 原PR #39固定提交 69dd10960f0d057be4b63a403bcc3fc01127b44c 的完整私有书稿；.migration-pending 阻止通用Release构建，独立预览仅供审校。保留英文原书索引页码，不代表中文索引或版权通过。
 
 ## 三、后续新增图书的维护方法
 
