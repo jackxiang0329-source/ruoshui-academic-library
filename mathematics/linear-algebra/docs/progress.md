@@ -158,9 +158,9 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 登记指对应数学内容经阅读并形成整理或校订记录，不是原书全文录入，也不是所有已登记页的每一题都已完成。两本高红铸资料的封面、目录等暂不计入本批登记。丘维声资料习题1.1第1–16题完成题号映射与独立解答；第17题待核，尤其区分题干与解法的线段标记。校订第7题三角形不等式等号条件、第8题线性关系零系数的误推、第10题仿射系数、第11题零系数情形。新增6道独立训练例（教材2道、辅导4道），与16道对应原题分开统计，不并入原综合讲义1094道。
 
-- [空间解析几何学习整理](../books/gao-hongzhu-space-analytic-geometry-3e/main.tex)
-- [空间解析几何习题精解学习整理](../books/gao-hongzhu-space-analytic-geometry-solutions-3e/main.tex)
-- [解析几何课后答案校订](../books/qiu-weisheng-analytic-geometry-answers/main.tex)
+- [空间解析几何学习整理](../../analytic-geometry/books/gao-hongzhu-space-analytic-geometry-3e/main.tex)
+- [空间解析几何习题精解学习整理](../../analytic-geometry/books/gao-hongzhu-space-analytic-geometry-solutions-3e/main.tex)
+- [解析几何课后答案校订](../../analytic-geometry/books/qiu-weisheng-analytic-geometry-answers/main.tex)
 
 本轮进行了 TeX 花括号及环境配对静态检查；本地有 XeLaTeX 但未安装官方 elegantbook.cls，未完成实际模板编译。后续在安装官方类的环境中分别进入三目录运行 `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex`。未提交扫描件或编译临时文件。
 
@@ -611,7 +611,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 ## 2026-11-27 第四版《解析几何全程导学及习题全解》第一批
 
-新增独立目录 [任明明、张世金辅导书](../books/ren-mingming-zhang-shijin-analytic-geometry-guide-4e/main.tex)，仅一个 main.tex，沿用官方 ElegantBook 中文模板。来源为本轮上传的 MinerU MD（20885行；目录列六章，参考文献起于印刷第279页；无可核验的原PDF页码映射）。原MD第1–64行为书目信息、前言及目录，第65–1483行数学内容已整理；从第1484行起尚待整理，共19402行（含空行及参考文献，不是页数或题数）。
+新增独立目录 [任明明、张世金辅导书](../../analytic-geometry/books/ren-mingming-zhang-shijin-analytic-geometry-guide-4e/main.tex)，仅一个 main.tex，沿用官方 ElegantBook 中文模板。来源为本轮上传的 MinerU MD（20885行；目录列六章，参考文献起于印刷第279页；无可核验的原PDF页码映射）。原MD第1–64行为书目信息、前言及目录，第65–1483行数学内容已整理；从第1484行起尚待整理，共19402行（含空行及参考文献，不是页数或题数）。
 
 本批对应第一章重点知识、典型例题1–5、习题1.1第1–5题、习题1.3第1–13题。其中第6题在MD漏编号，按次序暂定，故17道明确编号题、1道待核编号题，另5道例题。补全1.3第2题向量差、三角形不等式等号的零向量情形，纠正共面行列式第一行下标、向量积双线性笔误、柯西等号第三组下标、三中线公式和梯形中位线笔误；分点及共线判据避免零分母。未复制冗长重复解法。原MD重复节标题、98个外链图片及原PDF图文对照待核，当前无原图文件；证明不依赖原图。题号或图文存疑不作定稿。
 
@@ -1578,3 +1578,8 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ElegantBook CI方面，第5次工作流增加runner诊断与数学复算作业后，runner诊断、数学回归和9个编译矩阵任务仍全部在约4秒内失败；所有作业均无步骤数据、日志和工件，失败发生在任何工作步骤开始之前。对失败作业重跑一次仍相同。因此当前证据指向GitHub Actions runner/仓库执行环境未启动，而非已定位的TeX源文件错误；不能声称ElegantBook已编译通过。后续仍需取得GitHub Actions可运行的runner或日志权限，再进行九书正式编译。
 
 本轮新增48项精确断言；累计断言由790增至838（非去重题量）。无新题、无新目录、无零散文件。
+
+
+## 目录去重说明（2026-12-15）
+
+八套相同解析几何书稿的当前入口转至 [解析几何书目](../../analytic-geometry/README.md)。历史录入记录中的旧路径及历史计数保留原意，不代表当前文件仍在本目录。

@@ -9,6 +9,19 @@
 - [题号索引](books/linear-algebra-1000/docs/exercises.csv) · [题族表](books/linear-algebra-1000/docs/families.csv) · [千题册审读记录](books/linear-algebra-1000/docs/review.md)
 - [历史录入与审校台账](tools/history.md)（原 README 原样保存；旧路径、断点及编译命令仅供追溯）
 
+## 跨学科书目
+
+以下八套解析几何资料的整目录 Git tree SHA 已逐项核对一致，统一由解析几何学科维护；本目录不再保留重复源码。独立存在的 `analytic-geometry-notes` 版本尚未合并。
+
+- [gao-hongzhu-space-analytic-geometry-3e](../analytic-geometry/books/gao-hongzhu-space-analytic-geometry-3e/main.tex)
+- [gao-hongzhu-space-analytic-geometry-solutions-3e](../analytic-geometry/books/gao-hongzhu-space-analytic-geometry-solutions-3e/main.tex)
+- [li-yangcheng-space-analytic-geometry-2007](../analytic-geometry/books/li-yangcheng-space-analytic-geometry-2007/main.tex)
+- [qiu-weisheng-analytic-geometry-answers](../analytic-geometry/books/qiu-weisheng-analytic-geometry-answers/main.tex)
+- [ren-mingming-zhang-shijin-analytic-geometry-guide-4e](../analytic-geometry/books/ren-mingming-zhang-shijin-analytic-geometry-guide-4e/main.tex)
+- [shao-sen-li-bing-xiao-yongzhen-space-analytic-geometry-guide](../analytic-geometry/books/shao-sen-li-bing-xiao-yongzhen-space-analytic-geometry-guide/main.tex)
+- [xu-yang-yang-xingyun-space-analytic-geometry-applications](../analytic-geometry/books/xu-yang-yang-xingyun-space-analytic-geometry-applications/main.tex)
+- [yang-wenmao-space-analytic-geometry-exercises](../analytic-geometry/books/yang-wenmao-space-analytic-geometry-exercises/main.tex)
+
 ## 书目
 
 | 资料 | 目录 | 当前源码 |
