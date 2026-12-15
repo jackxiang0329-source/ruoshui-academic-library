@@ -1,0 +1,88 @@
+name: LaTeX build
+on:
+  push:
+    branches: [main]
+    paths:
+      - '01-textbooks/01-yu-jiarong/**'
+      - '01-textbooks/02-shi-liu/**'
+      - '01-textbooks/03-xian-jiaotong/**'
+      - '01-textbooks/04-brown-churchill/**'
+      - '01-textbooks/06-fang-qiqin/**'
+      - '01-textbooks/07-zhang-qiu/**'
+      - '01-textbooks/08-zhong-yuquan/**'
+      - '02-advanced-topics/09-lavrentiev-shabat/**'
+      - '02-advanced-topics/10-zhang-chen/**'
+      - '04-integral-transforms/11-hust-integral-transforms/**'
+      - '02-advanced-topics/12-yu-lu-topics/**'
+      - '01-textbooks/13-zheng-jianhua/**'
+      - '01-textbooks/15-gong-sheng/**'
+      - '03-exercises-review/21-complex-exercise-guide/**'
+      - '03-exercises-review/22-gai-yunying/**'
+      - '03-exercises-review/25-exercises-full-solutions/**'
+      - '03-exercises-review/26-series-residue-guide/**'
+      - '.github/workflows/latex.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XeLaTeX and Chinese fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-lang-chinese texlive-pictures texlive-fonts-recommended fonts-fandol
+      - name: Compile all ctexbook manuscripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          dirs=(
+            01-textbooks/01-yu-jiarong
+            01-textbooks/02-shi-liu
+            01-textbooks/03-xian-jiaotong
+            01-textbooks/04-brown-churchill
+            01-textbooks/06-fang-qiqin
+            01-textbooks/07-zhang-qiu
+            01-textbooks/08-zhong-yuquan
+            02-advanced-topics/09-lavrentiev-shabat
+            02-advanced-topics/10-zhang-chen
+            04-integral-transforms/11-hust-integral-transforms
+            02-advanced-topics/12-yu-lu-topics
+            01-textbooks/13-zheng-jianhua
+            01-textbooks/15-gong-sheng
+            03-exercises-review/21-complex-exercise-guide
+            03-exercises-review/22-gai-yunying
+            03-exercises-review/25-exercises-full-solutions
+            03-exercises-review/26-series-residue-guide
+          )
+          for dir in "${dirs[@]}"; do
+            echo "::group::Compile ${dir}/main.tex"
+            mkdir -p "${dir}/build"
+            (cd "${dir}" && latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build main.tex)
+            test -s "${dir}/build/main.pdf"
+            echo "::endgroup::"
+          done
+      - name: Upload compiled PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: complex-analysis-ctexbook-pdfs
+          path: |
+            01-textbooks/01-yu-jiarong/build/main.pdf
+            01-textbooks/02-shi-liu/build/main.pdf
+            01-textbooks/03-xian-jiaotong/build/main.pdf
+            01-textbooks/04-brown-churchill/build/main.pdf
+            01-textbooks/06-fang-qiqin/build/main.pdf
+            01-textbooks/07-zhang-qiu/build/main.pdf
+            01-textbooks/08-zhong-yuquan/build/main.pdf
+            02-advanced-topics/09-lavrentiev-shabat/build/main.pdf
+            02-advanced-topics/10-zhang-chen/build/main.pdf
+            04-integral-transforms/11-hust-integral-transforms/build/main.pdf
+            02-advanced-topics/12-yu-lu-topics/build/main.pdf
+            01-textbooks/13-zheng-jianhua/build/main.pdf
+            01-textbooks/15-gong-sheng/build/main.pdf
+            03-exercises-review/21-complex-exercise-guide/build/main.pdf
+            03-exercises-review/22-gai-yunying/build/main.pdf
+            03-exercises-review/25-exercises-full-solutions/build/main.pdf
+            03-exercises-review/26-series-residue-guide/build/main.pdf
+          if-no-files-found: error
+          retention-days: 14

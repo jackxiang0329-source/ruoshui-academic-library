@@ -1,0 +1,69 @@
+name: 复习讲义编译验收
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '03-exercises-review/05-review/main.tex'
+      - '03-exercises-review/05-review/elegantbook.cls'
+      - '03-exercises-review/30-complex-theory-examples/main.tex'
+      - '.github/workflows/review-build.yml'
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装中文 XeLaTeX 环境
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-extra texlive-bibtex-extra fonts-texgyre poppler-utils
+      - name: 编译 ElegantBook
+        working-directory: 03-exercises-review/05-review
+        run: |
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+          test -s main.pdf
+          pdfinfo main.pdf
+          pdffonts main.pdf
+          if grep -E 'Missing character:|LaTeX Error:|Undefined control sequence|There were undefined references' main.log; then exit 1; fi
+          grep -E 'Overfull|Underfull' main.log || true
+      - name: 保存编译结果与日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-build
+          path: |
+            03-exercises-review/05-review/main.pdf
+            03-exercises-review/05-review/main.log
+          if-no-files-found: warn
+
+
+  compile-complex-theory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装中文 XeLaTeX 环境
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-pictures texlive-fonts-recommended fonts-fandol poppler-utils
+      - name: 编译第30号复变函数论例题与习题
+        working-directory: 03-exercises-review/30-complex-theory-examples
+        run: |
+          mkdir -p build
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build main.tex
+          test -s build/main.pdf
+          pdfinfo build/main.pdf
+          pdffonts build/main.pdf
+          if grep -E 'Missing character:|LaTeX Error:|Undefined control sequence|There were undefined references' build/main.log; then exit 1; fi
+          grep -E 'Overfull|Underfull' build/main.log || true
+      - name: 保存第30号正文编译结果与日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: complex-theory-examples-build
+          path: |
+            03-exercises-review/30-complex-theory-examples/build/main.pdf
+            03-exercises-review/30-complex-theory-examples/build/main.log
+          if-no-files-found: warn

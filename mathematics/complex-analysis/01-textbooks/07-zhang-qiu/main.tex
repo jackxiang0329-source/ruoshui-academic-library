@@ -1,0 +1,6509 @@
+\documentclass[UTF8,11pt,openany,fontset=fandol]{ctexbook}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,tikz}
+\usepackage[colorlinks=true,linkcolor=black]{hyperref}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{定理}[chapter]
+\newcommand{\ii}{\mathrm i}
+\setlength{\parindent}{2em}
+\title{复变函数论\\\large 审校重构稿（未完）}
+\author{原教材：张锦豪、邱维元}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+\chapter{复数与复值函数}
+% 对应 source.md 115--177 行，§1.1 A、B 的开头。
+\section{复平面与扩充复平面（节选）}
+\subsection{复数}
+设 $z=x+\ii y,\ w=u+\ii v$，其中 $x,y,u,v\in\mathbb R$。
+复数的运算满足
+\begin{align*}
+z\pm w&=(x\pm u)+\ii(y\pm v),\\
+zw&=(xu-yv)+\ii(xv+yu),\\
+\frac zw&=\frac{xu+yv}{u^2+v^2}+
+\ii\frac{yu-xv}{u^2+v^2}\quad(w\ne0).
+\end{align*}
+例如取 $z=1+\ii,\ w=-3+4\ii$，则
+\[
+z+w=-2+5\ii,\quad z-w=4-3\ii,\quad
+zw=-7+\ii,\quad z/w=(1-7\ii)/25.
+\]
+记 $\bar z=x-\ii y$、$|z|=\sqrt{x^2+y^2}$。
+由 $z\bar z=|z|^2$，得 $|zw|=|z||w|$，并且
+\[
+\operatorname{Re}z=(z+\bar z)/2,\qquad
+\operatorname{Im}z=(z-\bar z)/(2\ii).
+\]
+\begin{theorem}[三角不等式]
+$|z+w|\le |z|+|w|$。
+\end{theorem}
+\begin{proof}
+展开 $|z+w|^2=|z|^2+2\operatorname{Re}(z\bar w)+|w|^2$，
+再利用 $\operatorname{Re}(z\bar w)\le |z||w|$。
+\end{proof}
+由坐标表达式还得到
+\[
+\max\{|x-u|,|y-v|\}\le|z-w|\le |x-u|+|y-v|.
+\]
+\subsection{复数的平面表示}
+映射 $x+\ii y\mapsto(x,y)$ 给出复数与平面点的一一对应。
+共轭对应关于实轴的反射，取负号对应关于原点的中心对称。
+
+% source.md 177--404：独立推导，原图暂不重绘。
+\subsection{极坐标、方向与内积}
+对于 $z\ne0$，令 $r=|z|$，取 $\theta$ 满足
+$z=r(\cos\theta+\ii\sin\theta)=r e^{\ii\theta}$。
+全部辐角为 $\theta+2k\pi$（$k\in\mathbb Z$）；零没有辐角。
+由三角加法公式，$e^{\ii\theta}e^{\ii\phi}=e^{\ii(\theta+\phi)}$。
+当 $z,w\ne0$ 时，
+\[
+ \arg(zw)\equiv\arg z+\arg w,\qquad
+ \arg(z/w)\equiv\arg z-\arg w\pmod{2\pi}.
+\]
+共轭使辐角变号。主值是选定的代表元，而非实数加法下的同态。
+例如采用 $[0,2\pi)$ 时，$-1+\ii$ 与 $-\ii$ 的辐角分别为
+$3\pi/4$ 与 $3\pi/2$，乘积 $1+\ii$ 的辐角却为 $\pi/4$。
+平面向量的内积为
+$\langle z,w\rangle=\operatorname{Re}(z\bar w)$，
+故两个非零向量垂直当且仅当此实部为零。
+三角不等式取等当且仅当至少一个向量为零，或两非零向量同向：
+这是因为 $\operatorname{Re}(z\bar w)=|z\bar w|$ 恰要求 $z\bar w$ 为非负实数。
+
+\subsection{直线、圆与反射}
+写 $\alpha=(a+\ii b)/2$，实直线 $ax+by+c=0$（$(a,b)\ne(0,0)$）
+等价于 $\bar\alpha z+\alpha\bar z+c=0$。
+方向向量可取 $\ii\alpha$；圆周 $C(a,r)$（$r>0$）则由 $|z-a|=r$ 描述。
+\begin{theorem}[距离比轨迹]
+设 $p\ne q$，$\lambda>0$。满足 $|z-p|=\lambda|z-q|$ 的点，
+在 $\lambda=1$ 时构成线段 $pq$ 的垂直平分线；
+在 $\lambda\ne1$ 时构成圆，其圆心及半径为
+\[
+ c=\frac{p-\lambda^2q}{1-\lambda^2},
+ \qquad R=\frac{\lambda|p-q|}{|1-\lambda^2|}.
+\]
+\end{theorem}
+\begin{proof}
+平方并展开可得
+\[
+ (1-\lambda^2)|z|^2-2\operatorname{Re}
+ [z(\bar p-\lambda^2\bar q)]+|p|^2-\lambda^2|q|^2=0.
+\]
+若 $\lambda=1$，二次项消失，且 $p\ne q$ 保证一次项不恒为零。
+若 $\lambda\ne1$，除以 $1-\lambda^2$ 后配方：
+$|z-c|^2=\lambda^2|p-q|^2/(1-\lambda^2)^2$。
+因为两边非负，平方没有引入额外解。
+\end{proof}
+反演关于圆周的公式为
+\[
+ I(z)=a+\frac{r^2}{\bar z-\bar a}\quad(z\ne a).
+\]
+它保持从圆心出发的射线方向，交换圆内外，且 $I(I(z))=z$。
+距离比圆的两定点满足 $(p-c)\overline{(q-c)}=R^2$，
+这可将上式中的 $c$ 直接代入验证。
+原点与无穷远点的互换仅在圆心为原点时成立；一般是 $a$ 与 $\infty$ 互换。
+
+\subsection{球极投影及无穷远点}
+在单位球面上取北极 $N=(0,0,1)$。过 $N$ 和 $(x,y,0)$ 的直线写成
+$(tx,ty,1-t)$。与球面相交时，
+$t^2(1+x^2+y^2)-2t=0$，非北极交点对应
+$t=2/(1+|z|^2)$。所以
+\[
+ P(z)=\left(\frac{2x}{1+|z|^2},
+ \frac{2y}{1+|z|^2},\frac{|z|^2-1}{1+|z|^2}\right).
+\]
+原识别稿第二坐标漏掉因子 $\ii$：以复数表示分子应为
+$(z-\bar z)/\ii$，从而确为实数。
+逆公式为 $z=(\xi_1+\ii\xi_2)/(1-\xi_3)$（$\xi_3\ne1$）。
+因 $|z|\to\infty$ 时 $P(z)\to N$，令 $P(\infty)=N$，
+得到扩充复平面与单位球面的一一对应。
+这里的 $\infty$ 不表示正、负或某个固定方向的无穷大。
+
+\section{本节习题复审（第1--10题）}
+% source.md 385--404；独立计算。
+\paragraph{第1题：实部和虚部。}
+令 $s=x^2+y^2$。在各分母非零的前提下，
+\begin{align*}
+ 1/z&=x/s-\ii y/s,\\
+ (z-\ii)/(z+\ii)
+ &=\frac{s-1}{x^2+(y+1)^2}
+ -\frac{2x\ii}{x^2+(y+1)^2},\\
+ z^2-\bar z^2&=4xy\ii,\\
+ z/\bar z&=(x^2-y^2)/s+2xy\ii/s,\\
+ (1-z)(1-\bar z)^2
+ &=((1-x)^2+y^2)(1-x+\ii y).
+\end{align*}
+第一、四式排除 $z=0$，第二式排除 $z=-\ii$。
+末式先合并共轭因子，避免三次多项式展开造成符号错误。
+\paragraph{第2题：极坐标表示。}
+依次可写为
+\[
+ \sqrt2 e^{3\pi\ii/4},\quad
+ a e^{\ii(\varphi+\pi)},\quad
+ 5^{-3}e^{-3\ii(-\pi+\arctan(3/4))},\quad
+ 2\sqrt2 e^{19\pi\ii/12}.
+\]
+最后一式由 $-1+\sqrt3\ii=2e^{2\pi\ii/3}$、
+$1-\ii=\sqrt2 e^{-\pi\ii/4}$ 相除得到；
+若要求主辐角，可将 $19\pi/12$ 减去 $2\pi$。
+\paragraph{第3题：关于直线反射。}
+设 $p\ne q$，$d=q-p$。变换 $u=(z-p)/d$ 将直线送至实轴，
+再作共轭并逆变换得
+$z^*=p+(d/\bar d)(\bar z-\bar p)$。
+验证：在变换后的坐标中，实部保持不变、虚部反号。
+\paragraph{第4题：关于圆周反演。}
+由同向及距离乘积为 $r^2$，得到
+$z^*=a+r^2/\overline{(z-a)}$（$z\ne a$）。
+在扩充平面补定义 $a^*=\infty$、$\infty^*=a$。
+\paragraph{第5题：模的比较。}
+直接展开恒等式
+\[
+ |1-\bar a z|^2-|z-a|^2=(1-|a|^2)(1-|z|^2).
+\]
+当 $|z|<1$ 且 $1-\bar a z\ne0$，左右相除即可按 $|a|<1$、
+$|a|=1$、$|a|>1$ 分别得到模小于、等于、大于 $1$。
+在第三种情形，$z=1/\bar a$ 位于单位圆内，但分式无定义；
+原命题必须明确排除此点，或在扩充平面解释为极点。
+
+
+\paragraph{第6题：复数形式的 Cauchy--Schwarz 不等式。}
+令 $A=\sum_{j=1}^n|a_j|^2$、$B=\sum_{j=1}^n|b_j|^2$、
+$S=\sum_{j=1}^n a_jb_j$。若 $B=0$，则 $S=0$。
+否则，对任意 $\lambda\in\mathbb C$，
+\[
+ 0\le\sum_{j=1}^n|a_j-\lambda\bar b_j|^2
+ = A-2\operatorname{Re}(\bar\lambda S)+|\lambda|^2 B.
+\]
+取 $\lambda=S/B$ 得 $|S|^2\le AB$。
+当 $B>0$ 时等号成立当且仅当 $a_j=\lambda\bar b_j$ 对每个 $j$ 成立。
+注意原式是双线性形式，等号条件中不可遗漏共轭。
+
+\paragraph{第7题：单位圆内的分式估计。}
+记 $r=|z_1|$、$s=|z_2|$、$t=\operatorname{Re}(\bar z_1z_2)$。
+则 $-rs\le t\le rs$，且 $rs<1$ 保证分母非零。
+\[
+ \left|\frac{z_1+z_2}{1+\bar z_1z_2}\right|^2
+ =F(t)=\frac{r^2+s^2+2t}{1+r^2s^2+2t}.
+\]
+计算得
+\[
+ F'(t)=\frac{2(1-r^2)(1-s^2)}{(1+r^2s^2+2t)^2}>0.
+\]
+因此取两个端点得到更强的双边估计
+\[
+ \frac{|r-s|}{1-rs}
+ \le\left|\frac{z_1+z_2}{1+\bar z_1z_2}\right|
+ \le\frac{r+s}{1+rs}.
+\]
+原题左端为 $(r-s)/(1-rs)$，由此立即推出。
+若 $rs>0$，上下界分别对应反向与同向；若 $rs=0$，两界均取等。
+
+\paragraph{第8题：六个点集的几何判定。}
+写 $z=x+\ii y$，逐项确定边界是否包含在集合内。
+\begin{enumerate}
+\item $0<\operatorname{Re}(\ii z)<1$ 等价于 $-1<y<0$，
+为两条水平直线之间的开条带。
+\item $\operatorname{Re}z^2\le2$ 等价于 $x^2-y^2\le2$，
+即 $-\sqrt{y^2+2}\le x\le\sqrt{y^2+2}$，含两支双曲线边界。
+\item $\arg(z-\ii)=\pi/4$ 给出 $z=\ii+t(1+\ii)$，$t>0$。
+端点 $\ii$ 不包含，因为零无辐角。
+\item $1<|z+1+\ii|<2$ 是以 $-1-\ii$ 为心、半径介于 $1,2$ 的开圆环。
+\item 将模不等式平方得
+$(x-1)^2+y^2\le4((x+1)^2+y^2)$，配方得到
+\[
+ (x+5/3)^2+y^2\ge16/9.
+\]
+故为闭圆外部（含圆周，不含圆内部）；原分母为零的 $z=-1$
+已位于被排除的内部。
+\item 令 $w=(z-\ii)/(z+\ii)$，$z\ne-\ii$。
+由第1题的计算，
+\[
+ \operatorname{Re}w=\frac{x^2+y^2-1}{x^2+(y+1)^2},
+ \quad\operatorname{Im}w=\frac{-2x}{x^2+(y+1)^2}.
+\]
+所给辐角范围等价于 $0<\operatorname{Im}w<\operatorname{Re}w$，
+故 $x<0$ 且 $(x+1)^2+y^2>2$。
+这是左半平面与圆心 $-1$、半径 $\sqrt2$ 的开圆外部的交。
+两边界均不包含，$\pm\ii$ 亦已排除。
+\end{enumerate}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.85cm,y=.85cm,>=stealth,font=\small]
+\tikzset{region/.style={fill=blue!18}, included/.style={blue!70!black,thick}, excluded/.style={blue!70!black,thick,dashed}}
+\foreach \x/\y/\lab in {0/0/{(1)},5.3/0/{(2)},10.6/0/{(3)},0/-5.4/{(4)},5.3/-5.4/{(5)},10.6/-5.4/{(6)}}{
+  \begin{scope}[shift={(\x,\y)}]
+    \draw[gray!50] (-2.5,-2.25) rectangle (2.5,2.25);
+    \node at (0,-2.6) {\lab};
+  \end{scope}}
+\begin{scope}
+\fill[region] (-2.5,-1) rectangle (2.5,0);
+\draw[excluded] (-2.5,-1)--(2.5,-1) (-2.5,0)--(2.5,0);
+\end{scope}
+\begin{scope}[shift={(5.3,0)}]
+\clip (-2.5,-2.25) rectangle (2.5,2.25);
+\fill[region] plot[domain=-2.25:2.25,samples=70,variable=\t] ({sqrt(\t*\t+2)},\t)
+ -- plot[domain=2.25:-2.25,samples=70,variable=\t] ({-sqrt(\t*\t+2)},\t) -- cycle;
+\draw[included] plot[domain=-2.25:2.25,samples=70,variable=\t] ({sqrt(\t*\t+2)},\t);
+\draw[included] plot[domain=-2.25:2.25,samples=70,variable=\t] ({-sqrt(\t*\t+2)},\t);
+\end{scope}
+\begin{scope}[shift={(10.6,0)}]
+\draw[included,->] (0,1)--(1.2,2.2);
+\draw[included,fill=white] (0,1) circle[radius=.065];
+\end{scope}
+\begin{scope}[shift={(0,-5.4)}]
+\clip (-2.5,-2.25) rectangle (2.5,2.25);
+\fill[region,even odd rule] (-1,-1) circle[radius=2] (-1,-1) circle[radius=1];
+\draw[excluded] (-1,-1) circle[radius=2] (-1,-1) circle[radius=1];
+\end{scope}
+\begin{scope}[shift={(5.3,-5.4)}]
+\clip (-2.5,-2.25) rectangle (2.5,2.25);
+\fill[region,even odd rule] (-2.5,-2.25) rectangle (2.5,2.25) (-5/3,0) circle[radius=4/3];
+\draw[included] (-5/3,0) circle[radius=4/3];
+\end{scope}
+\begin{scope}[shift={(10.6,-5.4)}]
+\clip (-2.5,-2.25) rectangle (0,2.25);
+\fill[region,even odd rule] (-2.5,-2.25) rectangle (0,2.25) (-1,0) circle[radius={sqrt(2)}];
+\draw[excluded] (-1,0) circle[radius={sqrt(2)}];
+\draw[excluded] (0,-2.25)--(0,-1) (0,1)--(0,2.25);
+\end{scope}
+\foreach \x/\y in {0/0,5.3/0,10.6/0,0/-5.4,5.3/-5.4,10.6/-5.4}{
+\begin{scope}[shift={(\x,\y)}]
+\draw[gray,->] (-2.5,0)--(2.5,0) node[above left] {$x$};
+\draw[gray,->] (0,-2.25)--(0,2.25) node[below right] {$y$};
+\end{scope}}
+\end{tikzpicture}
+\caption{第8题六个点集示意：实线表示包含的边界，虚线表示排除的边界；蓝色区域为二维点集。箭头表示第(3)问的射线。坐标框仅表示绘图窗口。}
+\end{figure}
+
+\paragraph{第9题：球面上的广义圆。}
+平面圆周或直线可以统一为
+$A|z|^2+B x+C y+D=0$，其中各系数为实数。
+对球极投影逆公式 $x=\xi_1/(1-\xi_3)$、
+$y=\xi_2/(1-\xi_3)$，有
+$|z|^2=(1+\xi_3)/(1-\xi_3)$。
+代入后得到平面方程
+\[
+ B\xi_1+C\xi_2+(A-D)\xi_3+A+D=0.
+\]
+一个非退化圆周或直线对应的平面与单位球面有多于一个交点，
+故截面为非退化圆。直线时 $A=0$，截面包含北极，
+其有限平面点的像须补上 $\infty$ 的像才得到整圆；
+圆周时 $A\ne0$，截面不含北极。
+
+\paragraph{第10题：弦距离。}
+令 $P(z)$ 为球面像。因为 $P(z')\to N$ 当 $|z'|\to\infty$，
+由欧氏距离的连续性，
+\[
+ \lim_{z'\to\infty}d(z,z')
+ =|P(z)-N|=\sqrt{2-2\xi_3}
+ =\frac{2}{\sqrt{1+|z|^2}}.
+\]
+更一般地，代入两个球面像并化简内积可得
+\[
+ d(z,w)=\frac{2|z-w|}
+ {\sqrt{1+|z|^2}\sqrt{1+|w|^2}}.
+\]
+弦距离有界且诱导扩充平面的球面拓扑，不应与平面欧氏距离混用。
+
+\section{邻域、开集与紧集}
+% source.md 434--610；补写紧致性证明的有限覆盖构造。
+\subsection{开闭集、边界}
+记 $U(a,r)=\{z\in\mathbb C:|z-a|<r\}$，其中 $r>0$。
+若集合 $G$ 的每个点都存在包含于 $G$ 的开圆盘邻域，则 $G$ 为开集。
+闭集定义为开集的补集。开圆盘、开半平面及去掉闭射线后的平面均为开集；
+闭圆盘与有限闭线段是闭集。
+有限个开集的交为开集，因为可取各邻域半径的最小值；
+任意族开集的并为开集，因为并集中的点至少属于其中一个开集。
+由 De Morgan 律，有限闭集的并、任意闭集的交仍闭。
+无限交不能照搬有限交的结论，例如
+\[
+ \bigcap_{n=1}^{\infty} U(0,1/n)=\{0\}.
+\]
+原识别稿下标从 $0$ 开始导致除零，此处改为 $1$。
+类似地 $\bigcup_{n\ge1}\{z:|z|\le1-1/n\}=U(0,1)$，不是闭集。
+
+定义 $\operatorname{Int}E$ 为内点的全体，
+$\overline E=\{z:\forall r>0,\ U(z,r)\cap E\ne\varnothing\}$，
+而边界为 $\partial E=\overline E\cap\overline{\mathbb C\setminus E}$。
+边界点的每个邻域同时遇到 $E$ 及其补集。
+因此 $\partial E=\overline E\setminus\operatorname{Int}E$；
+边界永远是闭集，但未必包含在 $E$ 内。
+闭圆盘的边界是对应圆周，单点集的边界是自身。
+
+\subsection{复数列、极限点与完备性}
+设 $z_n=x_n+\ii y_n$、$a=u+\ii v$。由
+\[
+ \max\{|x_n-u|,|y_n-v|\}
+ \le |z_n-a|\le |x_n-u|+|y_n-v|
+\]
+得到 $z_n\to a$ 当且仅当 $x_n\to u$ 且 $y_n\to v$。
+同一估计应用于 $z_n-z_m$，给出复数 Cauchy 列与两实分量
+Cauchy 列的等价性。由实数完备性，复平面亦完备。
+
+若 $a$ 的每个去心邻域均与 $E$ 相交，则 $a$ 是 $E$ 的聚点。
+可在半径逐渐缩小的圆盘内选取互异点趋向 $a$：
+每次缩小半径使其小于先前有限个已选点到 $a$ 的距离即可。
+反向由收敛定义立即得到。记聚点集为 $E'$，则 $\overline E=E\cup E'$；
+这也说明孤立点虽不一定是聚点，却仍属于闭包。
+
+\begin{theorem}[闭集与序列]
+集合 $E$ 为闭集当且仅当它包含所有属于 $E$ 的收敛点列的极限。
+\end{theorem}
+\begin{proof}
+若 $E$ 闭而某列的极限 $a\notin E$，则 $a$ 有与 $E$ 不交的邻域，
+与收敛矛盾。反之，若 $E$ 不闭，则存在
+$a\in\overline E\setminus E$；取 $z_n\in E\cap U(a,1/n)$，
+便有 $z_n\to a\notin E$，违反条件。
+\end{proof}
+对有界复数列，先对实部分量取收敛子列，再对该子列的虚部分量取
+收敛子列，所得复数子列收敛。这是复平面上的 Bolzano--Weierstrass 性质。
+
+\subsection{紧集的刻画}
+若 $K$ 的每个开覆盖有有限子覆盖，则称 $K$ 紧。
+\begin{theorem}[Heine--Borel]
+复平面中的集合紧当且仅当它有界且闭。
+\end{theorem}
+\begin{proof}
+紧集由 $U(0,n)$（$n\ge1$）覆盖，有限子覆盖立即给出有界性。
+若 $a\notin K$，开集 $\{z:|z-a|>1/n\}$（$n\ge1$）覆盖 $K$，
+故有限子覆盖保证某个 $a$ 的邻域与 $K$ 不交，因而 $K$ 闭。
+
+反向设非空 $K$ 有界且闭，$\mathcal U$ 是任一开覆盖。
+先证存在 $\delta>0$，使每个 $a\in K$ 的 $U(a,\delta)$
+包含于某个 $V\in\mathcal U$。
+若不存在，则可选 $a_n\in K$ 使 $U(a_n,1/n)$ 不含于任何一个
+覆盖成员。由有界性有收敛子列 $a_{n_j}\to a$，由闭性 $a\in K$。
+选 $V\in\mathcal U$ 包含 $a$ 及某个 $U(a,\varepsilon)$。
+当 $j$ 足够大时 $|a_{n_j}-a|<\varepsilon/2$ 且
+$1/n_j<\varepsilon/2$，于是 $U(a_{n_j},1/n_j)\subset V$，矛盾。
+
+再将包含 $K$ 的有界正方形划分为有限个直径小于 $\delta$ 的小方格。
+对每个与 $K$ 相交的小格选一点 $a$ 于交集中，便有
+该格与 $K$ 的交集包含于 $U(a,\delta)$，从而包含于某个覆盖成员。
+有限个小格给出有限子覆盖。空集的结论显然。
+\end{proof}
+
+
+% source.md 611--755：扩充平面、§1.2 习题、§1.3 连续性。
+\subsection{扩充复平面上的拓扑}
+记 $\widehat{\mathbb C}=\mathbb C\cup\{\infty\}$。
+有限点仍采用欧氏开圆盘作为邻域基；无穷远点采用
+\[
+ U(\infty,R)=\{\infty\}\cup\{z\in\mathbb C:|z|>R\},
+ \qquad R>0.
+\]
+若集合中的每个点都有包含于集合的这种基本邻域，则该集合开。
+由弦距离 $d(z,\infty)=2/\sqrt{1+|z|^2}$ 可知，
+这正是球面拓扑在无穷远点的邻域定义。
+对有限复数列，$z_n\to\infty$ 当且仅当 $|z_n|\to+\infty$；
+允许序列中含有 $\infty$ 时，直接用上述邻域定义即可，
+不必对无穷远点实施普通复数的四则运算。
+
+复平面在扩充平面中开而不闭。一个仅含有限复数的集合 $E\subset\mathbb C$
+在扩充平面中的闭包等于其欧氏闭包，当 $E$ 无界时还须加入 $\infty$。
+例如闭右半平面在复平面中闭，但在扩充平面中不闭，
+其扩充闭包包含 $\infty$。
+对任意扩充平面中的闭集 $B$，若 $\infty\notin B$，
+由补集包含 $U(\infty,R)$ 可知 $B$ 有界，且在复平面中闭，
+故为平面紧集。
+
+\begin{theorem}[扩充复平面的紧性]
+扩充复平面是紧空间，其子集紧当且仅当该子集在扩充平面中闭。
+\end{theorem}
+\begin{proof}
+设 $\mathcal U$ 是整个扩充平面的开覆盖。
+取其中包含 $\infty$ 的成员 $V$，则存在 $R>0$ 使
+$U(\infty,R)\subset V$。剩余集合包含在闭圆盘 $|z|\le R$ 中，
+由平面 Heine--Borel 定理，后者可被 $\mathcal U$ 的有限个成员覆盖。
+加上 $V$ 便得到整个扩充平面的有限子覆盖。
+闭子集的任一开覆盖加入该子集的补集后成为全空间的开覆盖，
+从有限子覆盖中删去补集即得其紧性。
+反之，在球面距离下，紧集 $K$ 对任一 $a\notin K$ 可用
+$\{z:d(z,a)>1/n\}$（$n\ge1$）覆盖。
+有限子覆盖说明 $a$ 的某个邻域与 $K$ 不交，故 $K$ 闭。
+\end{proof}
+此处必须说明球面拓扑与平面拓扑的区别，不能仅凭两个集合存在双射
+就推断它们具有相同的紧性。
+
+\section{邻域与开集习题复审（第1--9题）}
+\paragraph{第1题：收敛数列的商。}
+设 $z_n\to z\in\mathbb C$、$w_n\to w\in\mathbb C\setminus\{0\}$。
+当 $n$ 足够大时 $|w_n|\ge |w|/2$，所以
+\[
+ \left|\frac{z_n}{w_n}-\frac zw\right|
+ \le \frac{2|z_n-z|}{|w|}
+ +\frac{2|z|\,|w_n-w|}{|w|^2}\longrightarrow0.
+\]
+前面有限项若有零分母，可从足够大的下标开始定义商，不影响极限。
+若题目允许 $z_n\to\infty$，由 $|w_n|\le 2|w|$（最终成立）
+得到 $|z_n/w_n|\to\infty$，这时商的结论在扩充平面中理解。
+
+\paragraph{第2题：分式线性递推的极限。}
+设 $T(z)=(z+\ii)/(z+1)$、$z_1=1$、$z_{n+1}=T(z_n)$。
+取 $a=(1+\ii)/\sqrt2$，则 $a^2=\ii$，$T$ 的两个不动点为 $\pm a$。
+在扩充平面定义 $H(z)=(z-a)/(z+a)$，直接约去公共因子得
+\[
+ H(T(z))=qH(z),\qquad q=\frac{1-a}{1+a}.
+\]
+因为 $\operatorname{Re}a>0$，所以
+$|q|^2=(2-2\operatorname{Re}a)/(2+2\operatorname{Re}a)<1$。
+又 $H(1)=q$，故 $H(z_n)=q^n$，逆变换给出
+\[
+ z_n=a\,\frac{1+q^n}{1-q^n}.
+\]
+因 $|q^n|<1$，公式的分母非零，而且 $z_n\ne-1$：
+若 $z_n=-1$，则 $H(z_n)=1/q$，模大于 $1$，矛盾。
+所以普通复数递推在每一步都合法，且 $z_n\to a$。
+仅求出两个不动点并不能证明序列必定收敛，以上共轭变换补足了这一点。
+
+\paragraph{第3题：相邻差按等比数列衰减。}
+取初值 $z_1,z_2$，设递推从 $n\ge2$ 开始且 $0<|a|<1$。
+记 $\Delta=z_2-z_1$，则归纳可得
+$z_{k+1}-z_k=a^{k-1}\Delta$（$k\ge1$）。
+于是
+\[
+ z_n=z_1+\Delta\frac{1-a^{n-1}}{1-a},\qquad
+ \lim_{n\to\infty}z_n=z_1+\frac{z_2-z_1}{1-a}.
+\]
+若采用 $z_0,z_1$ 为初值，则极限为
+$z_0+(z_1-z_0)/(1-a)$，只是编号不同。
+
+\paragraph{第4题：开集判定。}
+\begin{enumerate}
+\item $\{\operatorname{Im}z\le0\}$ 不开；例如原点的任意邻域
+均含虚部为正的点。
+\item $\{\operatorname{Re}z<0\}\cup[0,1)$ 不开；
+原点的任意邻域均含实部正、虚部非零的点。
+\item $U(-1,1)\cup U(1,1)$ 是开集，因为它是两个开圆盘的并；
+但两圆盘不相交，所以该并集不是连通区域。
+\end{enumerate}
+
+\paragraph{第5题：开集中去掉相对无聚点的集合。}
+设 $U$ 开，$E\subset U$ 且 $E$ 在 $U$ 内没有聚点。
+取 $p\in U\setminus E$，先找 $r>0$ 使 $U(p,r)\subset U$。
+因为 $p$ 不是 $E$ 的聚点且 $p\notin E$，还可缩小 $r$ 使
+$U(p,r)\cap E=\varnothing$。故 $U(p,r)\subset U\setminus E$，
+证得 $U\setminus E$ 开。
+仅要求 $E$ 中每个点孤立并不够，例如 $E=\{1/n:n\ge1\}$、
+$U=\mathbb C$ 时，$0$ 是补集的非内点。
+
+\paragraph{第6题：闭包的内部。}
+\begin{enumerate}
+\item $E=U(a,r)\setminus\{a\}$（$r>0$）的闭包为闭圆盘，
+故其内部为 $U(a,r)\ne E$。
+\item $E=\{1<|z|<2\}$ 的闭包为 $\{1\le |z|\le2\}$，
+其内部恰为 $E$，等式成立。
+\item $E=U(0,1)\setminus[0,1)$ 中被删除的线段每一点均可沿
+非实方向由 $E$ 中点逼近，故 $\overline E=\{|z|\le1\}$，
+$\operatorname{Int}(\overline E)=U(0,1)\ne E$。
+\end{enumerate}
+
+\paragraph{第7题：边界是闭集。}
+对任意集合 $E$，由边界定义有
+$\partial E=\overline E\cap\overline{\mathbb C\setminus E}$，
+两个闭集的交仍闭，故不需要 $E$ 本身开这一额外条件。
+
+\paragraph{第8题：开集与其闭包的边界关系。}
+因为 $U$ 开，$\partial U=\overline U\setminus U$。
+又 $\overline U$ 闭，故
+\[
+ \partial\overline U=\overline U\setminus
+ \operatorname{Int}(\overline U)
+ \subset\overline U\setminus U=\partial U,
+\]
+其中用了 $U\subset\operatorname{Int}(\overline U)$。
+取 $U=U(0,1)\setminus\{0\}$，则
+$\partial U=\{|z|=1\}\cup\{0\}$，
+而 $\partial\overline U=\{|z|=1\}$，是严格包含。
+
+\paragraph{第9题：扩充平面闭集的有限部分。}
+若 $B$ 在 $\widehat{\mathbb C}$ 中闭，则
+$\mathbb C\setminus(B\cap\mathbb C)
+ =\mathbb C\cap(\widehat{\mathbb C}\setminus B)$
+在 $\mathbb C$ 的子空间拓扑下开。
+所以 $B\cap\mathbb C$ 在复平面中闭。
+反向并非无条件成立：无界闭集还须补上无穷远点。
+
+\section{连续复值函数}
+设 $G\subset\mathbb C$，映射 $f:G\to\mathbb C$ 可以唯一写为
+$f=u+\ii v$，其中 $u,v$ 为实值函数。
+若 $z_0$ 是 $G$ 的聚点，则 $\lim_{z\to z_0}f(z)=L$ 意味着
+对每个 $\varepsilon>0$，存在 $\delta>0$，只要
+$z\in G$ 且 $0<|z-z_0|<\delta$，便有 $|f(z)-L|<\varepsilon$。
+聚点条件保证极限唯一；在孤立点处去心邻域可能为空，
+不能由空条件确定唯一极限。
+分量估计
+\[
+ \max\{|u-\operatorname{Re}L|,|v-\operatorname{Im}L|\}
+ \le|f-L|\le|u-\operatorname{Re}L|+|v-\operatorname{Im}L|
+\]
+说明复极限等价于两个实分量的极限。
+它还等价于任意 $G\setminus\{z_0\}$ 中趋于 $z_0$ 的点列
+的像均趋于 $L$；反向若不成立，可依次在半径 $1/n$ 的
+去心邻域选取误差不小于某固定 $\varepsilon$ 的点，形成反例数列。
+
+对 $z_0\in G$，连续性定义为对每个 $\varepsilon>0$
+存在 $\delta>0$，当 $z\in G$ 且 $|z-z_0|<\delta$ 时
+$|f(z)-f(z_0)|<\varepsilon$。孤立点自动连续。
+连续函数的和、积、分母非零时的商及适当定义域上的复合连续。
+在无穷远点连续须先定义 $f(\infty)$；
+例如将 $|z|^{-2}$、$(1+z)/(1-z)$ 在足够大的外部区域
+分别补定义 $f(\infty)=0,-1$，即可得到连续延拓。
+第三个原例 $(\bar z+\bar z^2)/(1+z+2z^3)$ 亦趋零：
+分子模至多 $|z|+|z|^2$，分母模至少 $2|z|^3-|z|-1$。
+
+\begin{theorem}[紧集上的连续函数]
+若 $K\subset\mathbb C$ 紧且 $f:K\to\mathbb C$ 连续，
+则 $f$ 有界且一致连续；若 $K\ne\varnothing$，则 $|f|$ 取得最大与最小值。
+\end{theorem}
+\begin{proof}
+连续像保持紧性：值域的任意开覆盖取原像得到 $K$ 的相对开覆盖，
+有限子覆盖再映回即得 $f(K)$ 紧，因而有界。
+对实值连续函数 $|f|$ 同样成立，由实紧集性质可取最大最小值。
+若 $f$ 不一致连续，存在 $\varepsilon_0>0$ 及 $z_n,w_n\in K$
+满足 $|z_n-w_n|<1/n$ 而 $|f(z_n)-f(w_n)|\ge\varepsilon_0$。
+从 $z_n$ 取收敛子列，极限 $a$ 属于 $K$；
+相应 $w_n$ 的子列也趋于 $a$。连续性使二者函数值差趋零，矛盾。
+\end{proof}
+若连续函数列 $f_n$ 在开集 $V$ 的每个紧子集上一致收敛于 $f$，
+则 $f$ 连续。事实上任取 $a\in V$，选闭圆盘 $K\subset V$ 且 $a$ 在其内部。
+先固定 $n$ 使 $\sup_K|f_n-f|<\varepsilon/3$，再由 $f_n$ 在 $a$ 连续
+控制 $|f_n(z)-f_n(a)|<\varepsilon/3$，
+用三角不等式可得 $|f(z)-f(a)|<\varepsilon$。
+局部一致收敛不必是全域一致收敛，例如 $f_n(z)=z^n$ 在单位圆内。
+
+
+\subsection{等度连续与 Arzelà--Ascoli 定理}
+% source.md 756--845，补足紧集穷竭和量词。
+称函数族 $\mathcal F$ 在 $E$ 上一致等度连续，若对每个 $\varepsilon>0$
+存在同一个 $\delta>0$，使对所有 $f\in\mathcal F$ 以及 $z,w\in E$，
+$|z-w|<\delta$ 蕴含 $|f(z)-f(w)|<\varepsilon$。
+此处 $\delta$ 既不依赖于函数也不依赖于点。
+在紧集上，通常所说的逐点等度连续也可借助有限覆盖推出一致等度连续。
+若存在 $M$ 使 $|f(z)|\le M$ 对所有 $f,z$ 成立，则称一致有界。
+
+例如，$0<r<1$ 时，任意 $|z|,|w|\le r$ 满足
+\[
+ |z^n-w^n|\le n r^{n-1}|z-w|
+ \le\frac{|z-w|}{1-r},\qquad n\ge1.
+\]
+最后一步来自 $nr^{n-1}\le1+r+\cdots+r^{n-1}\le(1-r)^{-1}$。
+所以幂函数族在每个较小闭圆盘上一致等度连续。
+
+\begin{theorem}[紧集上的 Arzelà--Ascoli]
+设 $K\subset\mathbb C$ 紧，函数列 $f_n:K\to\mathbb C$ 一致有界且
+一致等度连续，则存在子列在 $K$ 上一致收敛于连续函数。
+\end{theorem}
+\begin{proof}
+空集情形显然。对非空 $K$，由紧性对每个正整数 $m$
+可取有限个半径 $1/m$ 的圆盘覆盖 $K$，圆心取自 $K$。
+所有圆心的并为至多可数的稠密集，记为 $\{p_j\}$；
+有限时可重复列举。由于 $f_n(p_1)$ 有界，取收敛子列；
+再从该子列中选在 $p_2$ 收敛的子列，依次进行。
+取第 $j$ 个嵌套子列的第 $j$ 项为 $g_j$，得到在所有 $p_k$ 上收敛的对角子列。
+
+给定 $\varepsilon>0$，由等度连续性选 $\delta>0$，
+使距离小于 $\delta$ 的点在任意 $g_j$ 下的像距离小于 $\varepsilon/3$。
+以稠密点为圆心的这些圆盘覆盖 $K$，取有限子覆盖，
+其圆心记为 $p_{k_1},\dots,p_{k_s}$。
+由于各圆心处 $g_j$ 收敛，可取统一的 $N$，
+使 $j,l\ge N$ 时每个圆心处的差小于 $\varepsilon/3$。
+任取 $z\in K$ 并选距离小于 $\delta$ 的一个圆心 $p$，则
+\[
+ |g_j(z)-g_l(z)|\le |g_j(z)-g_j(p)|
+ +|g_j(p)-g_l(p)|+|g_l(p)-g_l(z)|<\varepsilon .
+\]
+故子列一致 Cauchy。由 $\mathbb C$ 的完备性得到逐点极限，
+再令 $l\to\infty$ 即得一致收敛；极限连续由一致收敛定理保证。
+\end{proof}
+
+\begin{theorem}[开集上的紧收敛子列]
+若 $V$ 为开集，$f_n$ 在 $V$ 的每个紧子集上一致有界且
+一致等度连续，则存在子列在 $V$ 的每个紧子集上一致收敛。
+\end{theorem}
+\begin{proof}
+对非空真开集 $V$，令
+\[
+ K_m=\{z:|z|\le m,\ \operatorname{dist}(z,\mathbb C\setminus V)\ge1/m\}.
+\]
+距离函数是 $1$-Lipschitz 连续的，因为三角不等式给出
+$|\operatorname{dist}(z,A)-\operatorname{dist}(w,A)|\le|z-w|$。
+于是每个 $K_m$ 闭且有界，并且
+$K_m\subset\operatorname{Int}K_{m+1}\subset V$，$\bigcup_m K_m=V$。
+每个紧集 $K\subset V$ 均落在某个 $K_m$ 内：
+利用内部的开覆盖取有限子覆盖即可。
+当 $V=\mathbb C$ 时改用闭圆盘 $K_m=\{|z|\le m\}$，
+当 $V=\varnothing$ 时结论自动成立。
+依次对 $K_1,K_2,\dots$ 使用前一定理提取嵌套子列，
+再取对角子列。对每个固定 $K_m$，该对角子列除去有限项后
+是第 $m$ 次子列的子列，故一致收敛。各紧集上的极限在交集处一致，
+从而定义了整个 $V$ 上的连续极限函数。
+\end{proof}
+原识别稿将边界为空的开集只判为 $\mathbb C$，遗漏空集；
+使用上述穷竭同时覆盖两种情形。
+
+\section{连续函数习题复审（第1--8题）}
+\paragraph{第1题：原点处的连续延拓。}
+依次检查四个函数在 $z\ne0$ 时的表达式。
+\begin{enumerate}
+\item $\operatorname{Re}z/z$：沿非零实轴恒为 $1$，
+沿虚轴恒为 $0$，无极限，不能连续补值。
+\item $\operatorname{Re}(z^2)/|z|$：其模不超过 $|z|$，
+故极限为 $0$，补值 $0$ 即连续。
+\item $z/|z|$：沿正实轴为 $1$，沿负实轴为 $-1$，无法连续延拓。
+\item $z\operatorname{Re}z/|z|$：其模为 $|\operatorname{Re}z|\le|z|$，
+故补值 $0$ 即可。
+\end{enumerate}
+第二项若识别为 $(\operatorname{Re}z)^2/|z|$，结论也为 $0$；
+两种分子并不相等，但同一模估计均适用。
+
+\paragraph{第2题：连续性的保持。}
+若 $f$ 连续，则由
+$|\operatorname{Re}(f(z)-f(w))|\le|f(z)-f(w)|$、
+虚部的同类估计及 $|\overline{f(z)}-\overline{f(w)}|=|f(z)-f(w)|$，
+分别得到实部、虚部和共轭连续。
+反三角不等式给出
+$\bigl||f(z)|-|f(w)|\bigr|\le|f(z)-f(w)|$，故模也连续。
+
+\paragraph{第3题：紧集的连续像。}
+对 $f(K)$ 任取开覆盖 $\{U_\lambda\}$，由连续性，
+$\{f^{-1}(U_\lambda)\}$ 为 $K$ 的相对开覆盖。
+由紧性取有限子覆盖，将其映回即得到 $f(K)$ 的有限子覆盖。
+该论证不要求 $f$ 单射。
+
+\paragraph{第4题：一致连续函数的边界延拓。}
+设 $f:D\to\mathbb C$ 一致连续，$z_n\in D$ 且 $z_n\to a\in\overline D$。
+由于 $z_n$ 是 Cauchy 列，一致连续性使 $f(z_n)$ 也是 Cauchy 列，
+故在 $\mathbb C$ 中收敛。若 $w_n\to a$，则 $|z_n-w_n|\to0$，
+从而 $|f(z_n)-f(w_n)|\to0$，极限与选择无关。
+定义 $F(a)=\lim_n f(z_n)$，在 $D$ 内与 $f$ 一致。
+给定 $\varepsilon>0$，取原函数对应 $\varepsilon/2$ 的 $\delta>0$。
+若 $a,b\in\overline D$ 且 $|a-b|<\delta/2$，
+选 $z_n\to a,w_n\to b$ 于 $D$，最终 $|z_n-w_n|<\delta$。
+取极限得 $|F(a)-F(b)|\le\varepsilon/2<\varepsilon$。
+因此延拓甚至一致连续，并且由 $D$ 在闭包中稠密而唯一。
+
+\paragraph{第5题：扩充平面上的有界性。}
+若 $f:\widehat{\mathbb C}\to\mathbb C$ 连续，则定义域紧，
+故其像紧且有界。若允许值域也是扩充平面，结论需改为球面距离有界，
+普通模有界不成立，例如恒等映射。
+
+\paragraph{第6题：一致连续是否有界。}
+一般不成立，例如 $f(z)=z$ 在 $\mathbb C$ 上是 $1$-Lipschitz，
+但无界。若 $D$ 有界，则一致连续可按第4题延拓到紧集
+$\overline D$，故此时必有界。
+
+\paragraph{第7题：幂函数族的等度连续范围。}
+小圆盘情形已由前述统一估计证明。对整个单位圆，
+取实点 $z_n=1-1/n$、$w_n=1-2/n$（$n\ge3$），
+有 $|z_n-w_n|=1/n\to0$，但
+\[
+ |z_n^n-w_n^n|\to e^{-1}-e^{-2}>0.
+\]
+故不存在对全族及全圆盘有效的统一 $\delta$。
+这并不否定在每个内点处的逐点等度连续性。
+
+\paragraph{第8题：紧集与边界的正距离。}
+设 $K\ne\varnothing$ 紧、$K\subset V$，且 $\partial V\ne\varnothing$。
+函数 $z\mapsto\operatorname{dist}(z,\partial V)$ 连续并在 $K$ 上处处正，
+所以在 $K$ 上取得正最小值，即 $d(K,\partial V)>0$。
+若边界为空，采用 $\inf\varnothing=+\infty$ 的约定；
+若 $K$ 为空也作同样解释。
+
+
+% source.md 866--1165：平面曲线、连通性、连续辐角及绕数。
+\section{平面曲线与连通性}
+\subsection{参数曲线及拼接}
+曲线是连续映射 $\gamma:[a,b]\to\mathbb C$，其中 $a<b$。
+曲线的像集 $\gamma([a,b])$ 与带方向的参数曲线应当区分。
+例如 $e^{2\pi\ii t}$ 和 $e^{4\pi\ii t}$（$0\le t\le1$）
+的像都是单位圆，但前者绕行一次，后者绕行两次。
+若 $\phi:[c,d]\to[a,b]$ 是严格递增的连续双射，
+则 $\gamma\circ\phi$ 是保向重参数化；严格递减则反向。
+仿射替换 $t=a+(b-a)s$ 将参数区间化为 $[0,1]$。
+逆曲线定义为 $\gamma^{-}(t)=\gamma(a+b-t)$，
+其起终点互换，遍历顺序相反。
+
+设 $\gamma_1,\gamma_2$ 均已重参数化到 $[0,1]$，
+且 $\gamma_1(1)=\gamma_2(0)$。定义拼接
+\[
+ (\gamma_1*\gamma_2)(t)=
+ \begin{cases}
+ \gamma_1(2t),&0\le t\le1/2,\\
+ \gamma_2(2t-1),&1/2\le t\le1.
+ \end{cases}
+\]
+拼接处的两个定义一致，故为连续映射。
+线段 $[p,q]$ 的参数式为 $(1-t)p+tq$，$0\le t\le1$；
+有限线段依次拼接形成折线。
+单射的连续曲线称为简单弧；若 $\gamma(a)=\gamma(b)$，
+且在 $[a,b)$ 单射，则称为 Jordan 闭曲线。
+闭曲线不一定简单，更不一定只绕行一次。
+
+\subsection{相对拓扑与连通分支}
+对于 $E\subset\mathbb C$，若 $A=E\cap G$ 且 $G$ 在平面中开，
+则称 $A$ 在 $E$ 中相对开；相对闭集同样由平面闭集与 $E$ 相交得到。
+两类集合在 $E$ 内互为补集。例如 $(-1,1)$ 在实轴中相对开，
+在单位圆盘中相对闭，但在整个复平面中既非开也非闭。
+若 $E$ 不存在非空的、异于 $E$ 的相对既开又闭子集，
+则称 $E$ 连通；等价地，$E$ 不能分解为两个互不相交的非空相对开集。
+连续映射保持连通：若像集存在这样的分割，则取原像便得到
+定义域的分割，与其连通性矛盾。
+
+若任意两点可由 $E$ 内连续曲线连接，则称 $E$ 道路连通。
+道路连通必连通，因为参数区间连通，连续像也连通。
+一般连通集未必道路连通。原识别稿把二者直接等同，
+仅对开集等适当类别成立。
+例如取
+\[
+ E=\{x+\ii\sin(1/x):0<x\le1\}\cup\{\ii y:-1\le y\le1\}.
+\]
+第一部分是区间的连续像，故连通；其闭包正是 $E$，
+闭包保持连通（若闭包被相对开集分割，则由稠密性原集合也被分割）。
+然而不存在由竖直线段通向第一部分的道路：
+若有这样的道路 $\eta:[0,1]\to E$，取终点之前最后一次
+实部为零的时刻 $t_0$，其后实部 $x(t)>0$。
+在任何足够短的右邻域内，由介值性，$x(t)$ 取到
+任意充分小的正数。可分别选取趋零的实部使 $\sin(1/x)=1,-1$，
+使虚部在任意右邻域内取到 $1,-1$，与 $\eta$ 在 $t_0$ 的连续性矛盾。
+
+\begin{theorem}[开集的连通性]
+非空平面开集连通当且仅当它折线连通。
+\end{theorem}
+\begin{proof}
+固定 $p$ 在开集 $G$ 内，令 $A$ 为可由 $p$ 经 $G$ 中折线到达的点。
+若 $q\in A$，取包含于 $G$ 的小圆盘 $U(q,r)$，
+其中任一点可由追加一条线段到达，所以 $A$ 相对开。
+若 $q\notin A$，这样的圆盘不可能与 $A$ 相交，
+否则也能到达 $q$，故 $G\setminus A$ 相对开。
+由连通性及 $p\in A$ 得 $A=G$。
+反向由折线连通推出道路连通，再推出连通。
+\end{proof}
+上述证明同时说明开集的折线连通等价类都是开集，
+它们互不相交并覆盖 $G$，恰为其连通分支。
+每个分支含一个实部、虚部皆有理的点，故至多可数。
+非空连通开集称为区域。扩充平面上同样可用相对拓扑定义连通，
+并可定义取值于球面的道路，不必排除无穷远点。
+
+\subsection{裂纹平面上的连续辐角}
+对 $z\ne0$，辐角是满足 $z/|z|=e^{\ii\theta}$ 的实数 $\theta$。
+在去掉非正实轴的平面上，可取连续主辐角
+\[
+ A(z)=2\arctan\frac{\operatorname{Im}z}{|z|+\operatorname{Re}z}
+ \in(-\pi,\pi).
+\]
+分母严格为正，半角恒等式验证 $e^{\ii A(z)}=z/|z|$。
+负实轴两侧的极限分别为 $\pi$ 与 $-\pi$，所以不能把此主辐角
+连续延伸至整个去心平面。
+对以 $c$ 为起点、方向 $\alpha$ 的闭射线
+$\ell=\{c+re^{\ii\alpha}:r\ge0\}$，令
+\[
+ A_\alpha(z)=A(e^{\ii(\pi-\alpha)}(z-c))+\alpha-\pi.
+\]
+则 $A_\alpha$ 在 $\mathbb C\setminus\ell$ 连续，值域为
+$(\alpha-2\pi,\alpha)$，并且是 $z-c$ 的辐角。
+若 $c\notin U(p,r)$，从 $c$ 沿背离 $p$ 的方向发出的射线
+与该圆盘不交，故圆盘内存在连续辐角。
+
+\begin{theorem}[沿曲线的连续辐角]
+设 $\gamma:[a,b]\to\mathbb C\setminus\{c\}$ 连续。
+给定起点辐角 $\theta_a$，存在唯一连续实函数 $\theta(t)$ 满足
+\[
+ \gamma(t)-c=|\gamma(t)-c|e^{\ii\theta(t)},\qquad
+ \theta(a)=\theta_a.
+\]
+\end{theorem}
+\begin{proof}
+由紧性，$\rho=\min_{[a,b]}|\gamma(t)-c|>0$。
+由一致连续性取有限分割 $a=t_0<\cdots<t_m=b$，
+使每个小区间的像落在 $U(\gamma(t_j),\rho/2)$ 内。
+每个这样的圆盘不含 $c$，故可选局部连续辐角。
+先调节首段辐角使其在 $a$ 等于 $\theta_a$，
+再逐段加上适当的 $2\pi$ 整数倍，使相邻段在共同端点一致。
+得到定义于参数区间的连续函数 $\theta$。
+若 $\widetilde\theta$ 也是连续辐角，则
+$(\theta-\widetilde\theta)/(2\pi)$ 为连续整数值函数；
+由于区间连通，该函数恒定。起点值相同则恒为零。
+\end{proof}
+特别要强调，连续辐角沿参数定义，而不是一般地定义在曲线的像集上。
+例如 $\gamma(t)=e^{2\pi\ii t}$ 的连续辐角为 $2\pi t$；
+虽然 $\gamma(0)=\gamma(1)$，辐角的两个端点值却不同。
+因此原识别稿将逐段辐角直接拼为像集上的函数，在有自交或闭合时
+并不合法，正确对象是参数区间上的提升。
+
+例如 $\gamma(t)=\ii(2t-1)$、$c=1$，
+可取 $\theta(t)=\pi+\arctan(1-2t)$，
+且 $|\gamma(t)-1|=\sqrt{1+(2t-1)^2}$。
+起点辐角为 $5\pi/4$，终点为 $3\pi/4$，连续改变量为 $-\pi/2$。
+
+\subsection{辐角改变量与绕数}
+定义 $\Delta_\gamma\arg(z-c)=\theta(b)-\theta(a)$，
+由唯一性证明，此差不依赖初始辐角的整数倍选择。
+若曲线闭合，则 $e^{\ii(\theta(b)-\theta(a))}=1$，故
+\[
+ \operatorname{Ind}(\gamma,c)
+ =\frac{\theta(b)-\theta(a)}{2\pi}\in\mathbb Z .
+\]
+反向曲线的绕数变号，拼接闭曲线的绕数相加，
+这是将辐角提升在拼接点调为一致之后直接计算端点差的结果。
+对曲线 $\gamma(t)=c+re^{2\pi\ii kt}$，$0\le t\le1$，
+$r>0$、$k\in\mathbb Z$，绕数就是 $k$。
+若闭曲线完全位于从 $c$ 发出的裂纹平面中，
+则全局单值辐角在起终点相同，故绕数为零。
+反过来，绕数为零只保证沿闭曲线的辐角提升首尾相同，
+并不直接推出某条射线与曲线不交。
+对于开参数区间，可在包含固定基点的一系列紧子区间上
+分别构造提升，再以该基点的同一辐角统一各段，由唯一性拼合。
+
+
+\section{平面曲线习题复审（第1--9题）}
+% source.md 1166--1220；图1.10题依赖原图，未臆造绕数。
+\paragraph{第1题：折线参数。}
+设顶点为 $z_0,\dots,z_n$，$n\ge1$。令
+\[
+ \gamma(t)=(j+1-t)z_j+(t-j)z_{j+1},
+ \quad j\le t\le j+1,\quad j=0,\dots,n-1.
+\]
+相邻段在公共整数参数处取相同的顶点值，故整体连续。
+若需参数区间 $[0,1]$，可改用 $\gamma(ns)$。
+
+\paragraph{第2题：区域判定。}
+\begin{enumerate}
+\item 从上半平面删去 $\{x=0,0<y<1\}$ 后，点 $\ii$ 仍在集合中，
+但其每个邻域均与被删除线段相交，故集合不开，不是区域。
+\item 单位圆盘删去闭线段 $[0,1/2]$ 后为开集。
+任一点 $z\ne0$ 可沿射线径向移至 $|z|=3/4$；
+若射线恰为正实轴，则该点 $z$ 的模已大于 $1/2$，
+因此径向路段也不触及割线。再沿该圆周连接，故道路连通，是区域。
+\item 平面删去两条闭射线 $(-\infty,-1]$ 与 $[1,\infty)$ 后为开集。
+对非实点，先在其所在半平面水平移动至虚轴，再沿虚轴到原点；
+实轴上剩余点在 $(-1,1)$ 中，可直接连接原点。故是区域。
+\item $|z-1|>1$ 且 $|z+3|>1$ 是两闭圆盘的补集。
+按虚部正负先向上下移动至足够远处，两个距离均不减；
+再沿远离两圆盘的矩形边连接，故开且道路连通，是区域。
+\item 两个开圆盘 $|z-1|<1$ 与 $|z+1|<1$ 不交，
+因为若有公共点，三角不等式会给出 $2<2$。
+其并虽开，但不连通，故不是区域。
+\end{enumerate}
+
+\paragraph{第3题：连续映射不保持区域。}
+取 $D=\{|z|<1\}$、$f(z)=\operatorname{Re}z$，
+则 $f(D)=(-1,1)$ 在复平面中不开，故不是区域。
+反向取 $f(z)=z^2$、$G=\{|w-1|<1/2\}$。
+原像为开集，但不含任何纯虚点，因为纯虚点的平方为非正实数。
+它同时含有 $1,-1$，故被左右半平面分成两个非空相对开集，
+不是区域。连续性保持原像开性，但不保持原像连通性。
+
+\paragraph{第4题：正向割线上的辐角选择。}
+在 $\mathbb C\setminus[1,\infty)$ 上令
+$\theta(z)=A(1-z)+\pi$，其中 $A$ 是去掉非正实轴后的连续主辐角。
+则 $e^{\ii\theta(z)}=(z-1)/|z-1|$，取值在 $(0,2\pi)$，
+因此所求连续辐角存在。另一合法选择为 $\theta-2\pi$。
+
+\paragraph{第5题：三段折线的连续辐角。}
+写 $\zeta=a+\ii b$，$a,b>0$。令参数在 $[0,3]$ 内，
+\[
+ z(t)=
+ \begin{cases}
+ a(1-2t)+\ii b,&0\le t\le1,\\
+ -a+\ii b(3-2t),&1\le t\le2,\\
+ a(2t-5)-\ii b,&2\le t\le3.
+ \end{cases}
+\]
+由于每段均有 $\operatorname{Re}(z+2a)\ge a>0$，
+故统一选择
+$\theta(t)=\arctan(\operatorname{Im}z(t)/(\operatorname{Re}z(t)+2a))$，
+其连续性由分母严格为正保证。
+以 $-2a$ 为极点的极坐标式为
+$z(t)=-2a+|z(t)+2a|e^{\ii\theta(t)}$。
+三段交点处不需要额外增加 $2\pi$。
+
+\paragraph{第6题：曲线与极坐标式。}
+\begin{enumerate}
+\item 令 $A=a+b$、$B=a-b$，均为正数。
+$z=A\cos t+\ii B\sin t$ 为逆时针椭圆，
+其方程为 $x^2/A^2+y^2/B^2=1$。
+半径 $r(t)=\sqrt{A^2\cos^2t+B^2\sin^2t}$。
+因 $\operatorname{Re}(e^{-\ii t}z)=a+b\cos2t>0$，
+可取连续辐角
+\[
+ \theta(t)=t+\arctan\frac{-b\sin2t}{a+b\cos2t}.
+\]
+故 $z=r(t)e^{\ii\theta(t)}$，此式在整个参数区间有效。
+\item $z=t+\ii/t$（$t<0$）为第三象限双曲线 $xy=1$ 的一支。
+取 $r(t)=\sqrt{t^2+t^{-2}}$、
+$\theta(t)=\pi+\arctan(1/t^2)$，便有 $z=r(t)e^{\ii\theta(t)}$。
+\item $z=t+\ii\sqrt{1+t^2}$（$-1\le t\le1$）
+为双曲线 $y^2-x^2=1$ 上支的一段，且 $y>0$。
+取 $r(t)=\sqrt{1+2t^2}$、
+$\theta(t)=\pi/2-\arctan(t/\sqrt{1+t^2})$。
+上述三个极坐标表达式均通过实部、虚部直接检验。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\begin{scope}
+\draw[gray,->] (-2.2,0)--(2.25,0);
+\draw[gray,->] (0,-1.5)--(0,1.5);
+\draw[blue,thick] (0,0) ellipse (1.8 and 1.05);
+\draw[blue,->,thick] (1.8,0) arc[start angle=0,end angle=40,x radius=1.8,y radius=1.05];
+\node at (0,-1.8) {（1）椭圆};
+\end{scope}
+\begin{scope}[xshift=5cm]
+\draw[gray,->] (-2.3,0)--(0.7,0);
+\draw[gray,->] (0,-2.4)--(0,0.7);
+\draw[blue,thick,domain=-2.2:-0.45,samples=80] plot (\x,{1/\x});
+\node at (-0.8,-2.8) {（2）双曲线};
+\end{scope}
+\begin{scope}[xshift=8.6cm]
+\draw[gray,->] (-1.5,0)--(1.5,0);
+\draw[gray,->] (0,-0.3)--(0,2.0);
+\draw[blue,thick,domain=-1:1,samples=60] plot (\x,{sqrt(1+\x*\x)});
+\fill[blue] (-1,{sqrt(2)}) circle (1.6pt);
+\fill[blue] (1,{sqrt(2)}) circle (1.6pt);
+\node at (0,-0.8) {（3）上支弧段};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\paragraph{第7题：连续辐角跨越虚轴。}
+写 $z-\ii=X(t)+\ii Y(t)$，其中 $X=t-\sin t$、$Y=-\cos t$。
+由 $X(t)=\int_0^t(1-\cos s)\,ds$，其符号与非零 $t$ 相同，
+在 $t=0$ 时 $Y=-1$，故曲线从不经过极点 $\ii$。
+令
+\[
+ \theta(t)=
+ \begin{cases}
+ -\pi+\arctan(Y(t)/X(t)),&t<0,\\
+ -\pi/2,&t=0,\\
+ \arctan(Y(t)/X(t)),&t>0 .
+ \end{cases}
+\]
+左侧 $Y/X\to+\infty$、右侧 $Y/X\to-\infty$，
+两侧极限均为 $-\pi/2$，故在零点也连续。
+所求为 $z(t)=\ii+\sqrt{X(t)^2+Y(t)^2}e^{\ii\theta(t)}$。
+
+\paragraph{第8题：两段半圆。}
+原图方向未核，此处明确取从 $-2$ 经 $0$ 到 $2$ 的走向。
+第一段 $z=-1+e^{\ii t}$，$t$ 从 $\pi$ 减至零；
+相对于 $-1$ 的半径为一，辐角为 $t$。
+第二段 $z=1+e^{\ii s}$，$\pi\le s\le2\pi$，
+相对于 $-1$ 有 $z+1=2+\cos s+\ii\sin s$，
+实部恒正，故
+\[
+ z=-1+\sqrt{5+4\cos s}\,
+ \exp\left(\ii\arctan\frac{\sin s}{2+\cos s}\right).
+\]
+拼接点的两段辐角均为零。如原图标的是反向，则将参数反向遍历。
+未核图时不指定原图箭头。
+
+\paragraph{第9题：关于原点的辐角改变量。}
+第5题的折线从第一象限依次经过第二、第三、第四象限，
+若 $\phi=\arctan(b/a)$，连续辐角依次经过
+$\phi,\pi-\phi,\pi+\phi,2\pi-\phi$，
+故改变量为 $2\pi-2\phi$。
+第6题第一问的椭圆从正实轴出发逆时针一周，终点按极限理解，
+改变量为 $2\pi$；第二问在 $t\to-\infty$ 时辐角趋 $\pi$，
+在 $t\to0^-$ 时趋 $3\pi/2$，改变量 $\pi/2$；
+第三问的起终点辐角分别为
+$\pi/2+\arctan(1/\sqrt2)$、$\pi/2-\arctan(1/\sqrt2)$，
+故改变量 $-2\arctan(1/\sqrt2)$。
+
+\paragraph{第10题待核原图。}
+此题绕数依赖图1.10的实际走向、交点与绕行次数。
+当前识别文本只有图像链接，无可核对图形参数。
+因此保留题号，不虚构数值；可在取得原图后按
+$\operatorname{Ind}(\gamma,c)=\Delta_\gamma\arg(z-c)/(2\pi)$ 逐点复核。
+
+\chapter{可微函数}
+\section{实坐标微分与 Wirtinger 导数}
+% source.md 1221--1330：§2.1 A、B。
+设 $z(t)=x(t)+\ii y(t)$，若分量可微，则 $z'=x'+\ii y'$。
+正则 $C^1$ 曲线要求导数连续且非零；逐段光滑要求存在有限分割，
+使各段具备相应的光滑性，允许拐角及适当的端点退化。
+闭合只要求端点相同，若还要求在周期拼接处 $C^1$，
+则需端点导数相容。例 $z(t)=t^3+\ii t^2$ 在零点速度为零，
+其轨迹 $y=|x|^{2/3}$ 有尖点。
+虽不能用一阶速度给出正则切向量，但几何切线仍可存在：
+本例的割线趋向虚轴，所以不能把速度为零一概解释为无切线。
+
+若 $f=u+\ii v$ 在 $c=a+\ii b$ 实可微，则
+\[
+ f(c+h)=f(c)+f_x(c)\operatorname{Re}h+
+ f_y(c)\operatorname{Im}h+o(|h|).
+\]
+将 $\operatorname{Re}h=(h+\bar h)/2$、
+$\operatorname{Im}h=(h-\bar h)/(2\ii)$ 代入得
+\[
+ f(c+h)=f(c)+f_z(c)h+f_{\bar z}(c)\bar h+o(|h|),
+\]
+其中
+\[
+ f_z=\tfrac12(f_x-\ii f_y),\qquad
+ f_{\bar z}=\tfrac12(f_x+\ii f_y).
+\]
+这些是实偏导数的复线性组合，无需假定一般实可微函数
+可延拓成两个独立复变量的全纯函数。
+对于多项式可形式上把 $z,\bar z$ 当成独立变量求导，
+但一般情形应使用上述定义。
+实可微时，复导数存在当且仅当 $f_{\bar z}(c)=0$：
+差商为 $f_z+f_{\bar z}\bar h/h+o(1)$，沿实轴与虚轴分别得到
+$f_z+f_{\bar z}$、$f_z-f_{\bar z}$，二者相等恰要求后者系数为零。
+反向由余项定义直接成立。
+例 $f(z)=\log(1+|z|^2)$，计算得
+$f_z=\bar z/(1+|z|^2)$、$f_{\bar z}=z/(1+|z|^2)$。
+原识别稿第二个偏导的最后一个实坐标表达式符号误写为与第一个相同，
+应为 $(f_x+\ii f_y)/2$。本例只在原点复可微，导数为零。
+
+
+% source.md 1331--1600：微分习题及全纯函数、反函数与保角性。
+\subsection{微分形式与链式法则}
+实可微函数的全微分可写成
+\[
+ df=f_x\,dx+f_y\,dy=f_z\,dz+f_{\bar z}\,d\bar z,
+ \quad dx=\frac{dz+d\bar z}{2},\quad
+ dy=\frac{dz-d\bar z}{2\ii}.
+\]
+其中 $dy$ 的分母是 $2\ii$，而不是识别稿中的数字 $21$。
+若 $\gamma$ 为可微参数曲线 $z(t)$，则
+\[
+ \frac{d}{dt}f(z(t))=f_z(z(t))z'(t)
+       +f_{\bar z}(z(t))\overline{z'(t)} .
+\]
+对于复合 $F=f\circ g$，实可微链式法则给出
+\[
+ \begin{aligned}
+ F_z&=(f_w\circ g)g_z+(f_{\bar w}\circ g)\overline{g_{\bar z}},\\
+ F_{\bar z}&=(f_w\circ g)g_{\bar z}+(f_{\bar w}\circ g)\overline{g_z}.
+ \end{aligned}
+\]
+这里 $w$ 是外函数的复坐标，利用
+$(\bar g)_z=\overline{g_{\bar z}}$ 即可直接验证。
+
+\section{函数微分习题复审（第1--10题）}
+\paragraph{第1题：切向量与法向量。}
+若 $\gamma$ 正则，则 $z'(t)\ne0$ 表示有向切线方向，
+$\ii z'(t)$ 表示左侧法线方向，$-\ii z'(t)$ 表示右侧。
+单位切、法向量分别为 $z'/|z'|$ 与 $\pm\ii z'/|z'|$。
+这里方向是复数向量，不是斜率；竖直切线也适用。
+
+\paragraph{第2题：隐式曲线的法向量。}
+设实值 $\rho$ 在所考察的零水平集附近为 $C^1$，
+且 $\nabla\rho\ne0$。由实隐函数定理，零水平集局部为正则曲线。
+梯度的复数表示为 $\rho_x+\ii\rho_y=2\rho_{\bar z}$。
+沿曲线求导得到 $\rho_xx'+\rho_yy'=0$，
+故 $\rho_{\bar z}$ 是法向量，$-\ii\rho_{\bar z}$ 为切向量。
+若仅假设一点实可微且微分非零，只能推出已有可微曲线
+的切向量属于微分核；不能无条件调用 $C^1$ 隐函数定理。
+
+\paragraph{第3题：四组 Wirtinger 导数。}
+按 $(f_z,f_{\bar z})$ 的顺序列出结果：
+\begin{enumerate}
+\item $f=z+z^2+z^3+z^4$：
+$(1+2z+3z^2+4z^3,0)$。
+\item $f=1+\bar z-2\bar z^2$：
+$(0,1-4\bar z)$。
+\item $f=(z+\bar z^2)^3$：
+$(3(z+\bar z^2)^2,6\bar z(z+\bar z^2)^2)$。
+\item $f=z^2+2|z|^2+\bar z^2=(z+\bar z)^2$：
+$(2(z+\bar z),2(z+\bar z))$。
+\end{enumerate}
+多项式可按独立符号形式求导，其合法性来自
+$z_z=1,z_{\bar z}=0,(\bar z)_z=0,(\bar z)_{\bar z}=1$
+及实微分的乘积法则。
+
+\paragraph{第4题：分式求导。}
+对 $2/z-1/\bar z^2$，在 $z\ne0$ 有
+$f_z=-2/z^2$、$f_{\bar z}=2/\bar z^3$。
+令 $s=z\bar z$，对 $(1-s)/(1+s)$，
+外函数导数为 $-2/(1+s)^2$，而 $s_z=\bar z,s_{\bar z}=z$。
+故 $f_z=-2\bar z/(1+|z|^2)^2$、
+$f_{\bar z}=-2z/(1+|z|^2)^2$，在全平面成立。
+
+\paragraph{第5题：从实坐标求导。}
+对 $f=e^x+e^{-y}$，有 $f_x=e^x,f_y=-e^{-y}$，
+所以
+$f_z=(e^x+\ii e^{-y})/2$、
+$f_{\bar z}=(e^x-\ii e^{-y})/2$。
+两个结果互为共轭，与实值函数的一般性质一致。
+
+\paragraph{第6题：模函数在原点的例外。}
+设 $r=|z|>0$。由 $r^2=z\bar z$ 得
+$r_z=\bar z/(2r)$、$r_{\bar z}=z/(2r)$。
+故 $f=1+r+r^2+r^3$ 满足
+\[
+ f_z=\frac{\bar z}{2r}(1+2r+3r^2),\qquad
+ f_{\bar z}=\frac{z}{2r}(1+2r+3r^2).
+\]
+在原点沿实轴，$(f(h)-f(0))/h$ 的左右极限分别为 $1,-1$。
+所以原点连实偏导 $f_x$ 都不存在，不能代入上述公式或赋值为零。
+
+\paragraph{第7题：辐角函数的可微性。}
+在裂纹平面内选定 $z-c$ 的连续辐角 $\theta$。
+每点附近可选连续的反正切表示，其相互差为常数 $2k\pi$，
+所以 $\theta$ 局部为光滑实函数。
+写 $z-c=X+\ii Y$，则
+\[
+ d\theta=\frac{-Y\,dX+X\,dY}{X^2+Y^2},\qquad
+ \theta_z=\frac{1}{2\ii(z-c)},\quad
+ \theta_{\bar z}=-\frac{1}{2\ii(\bar z-\bar c)}.
+\]
+这些公式不依赖分支的整数常数。它是实可微函数，
+但其共轭偏导处处非零，故在定义域内无复可导点。
+
+\paragraph{第8题：乘积法则。}
+由 $(fg)_x=f_xg+fg_x$ 和 $(fg)_y=f_yg+fg_y$，
+分别取半和 $\tfrac12(\partial_x\mp\ii\partial_y)$，
+即得到 $(fg)_z=f_zg+fg_z$ 及
+$(fg)_{\bar z}=f_{\bar z}g+fg_{\bar z}$。
+要求相关实偏导存在即可应用对应的一阶求导法则。
+
+\paragraph{第9题：二阶 Taylor 展开。}
+若 $f$ 在原点附近为 $C^2$，则二阶 Taylor 展开为
+\[
+ f(z)=f(0)+f_z(0)z+f_{\bar z}(0)\bar z+
+ \tfrac12 f_{zz}(0)z^2+f_{z\bar z}(0)z\bar z+
+ \tfrac12 f_{\bar z\bar z}(0)\bar z^2+o(|z|^2).
+\]
+证明：将实二阶项
+$\tfrac12(f_{xx}x^2+2f_{xy}xy+f_{yy}y^2)$ 中的
+$x,y$ 换成 $(z+\bar z)/2,(z-\bar z)/(2\ii)$。
+由混合偏导相等，$f_{z\bar z}=(f_{xx}+f_{yy})/4$，
+从而得到式中各系数。若没有足以保证二阶 Taylor 公式的条件，
+不能单凭各二阶偏导存在就写出该余项。
+
+\paragraph{第10题：混合偏导与 Laplace 算子。}
+对于 $C^2$ 函数，$4f_{z\bar z}=\Delta f=f_{xx}+f_{yy}$。
+对 $f=z^2+\sin(z\bar z)$，先有
+$f_z=2z+\bar z\cos(z\bar z)$，再求共轭偏导得到
+\[
+ f_{z\bar z}=\cos|z|^2-|z|^2\sin|z|^2.
+\]
+对于 $f=\log|z|$，在 $z\ne0$ 有 $f_z=1/(2z)$，
+故 $f_{z\bar z}=0$；原点未定义，不能声称在原点也为零。
+
+\section{全纯函数与局部逆映射}
+\subsection{Cauchy--Riemann 条件}
+对实可微 $f=u+\ii v$，复可导的充要条件为
+$f_{\bar z}=0$，等价于
+\[
+ f_x=-\ii f_y,\qquad u_x=v_y,\quad u_y=-v_x .
+\]
+满足时 $f'=f_z=f_x=u_x+\ii v_x$。
+原识别稿将零条件中的共轭符号漏掉；若误用 $f_z=0$
+会得到反全纯函数而非全纯函数。
+必要性也可由复可导展开
+$f(z+h)-f(z)=\mu h+o(|h|)$ 直接推出实可微及
+实 Jacobian 矩阵 $\left(\begin{smallmatrix}\operatorname{Re}\mu&
+-\operatorname{Im}\mu\\\operatorname{Im}\mu&\operatorname{Re}\mu\end{smallmatrix}\right)$。
+反向由实可微展开消去 $\bar h$ 项后立即得到差商极限。
+在开集上逐点复可导称全纯；若从 $C^1$ 函数满足
+Cauchy--Riemann 条件出发，则显然全纯。
+一般全纯函数自动具有连续导数的结论需后续 Cauchy 积分理论，
+不能仅用这里的逐点一阶展开直接推出。
+一点满足方程而不实可微也未必复可导。
+
+\subsection{代数运算与常值判据}
+全纯函数在和、差、积及分母处处非零的商下封闭。
+若 $g(\Omega)$ 包含于 $f$ 的全纯定义域，则复合也全纯。
+多项式全纯，其导数按通常幂法则计算。
+若 $f'$ 在区域 $\Omega$ 恒零，则沿区域中任意折线路径，
+链式法则给出复合函数的实参数导数恒零，
+因此其端点函数值相等，故 $f$ 恒为常数。
+连通性不可省略，否则只在各连通分支上为常数。
+若实部或虚部恒定，Cauchy--Riemann 方程给出 $f'\equiv0$。
+若 $|f|\equiv M$，$M=0$ 时显然；$M>0$ 时，
+对 $f\bar f=M^2$ 求 Wirtinger 导数得
+$0=f'\bar f+f\overline{f_{\bar z}}=f'\bar f$。
+因为 $\bar f$ 不为零，故 $f'\equiv0$，仍得常值。
+注意平方模恒值应写 $M^2$，并区分 $M=0$ 情形。
+
+\subsection{反函数定理}
+\begin{theorem}[局部全纯反函数]
+设 $f$ 在 $a$ 的邻域全纯且 $f'(a)\ne0$。
+则存在 $a$ 的邻域 $U$ 与 $f(a)$ 的邻域 $V$，
+使 $f:U\to V$ 双射且逆函数 $g$ 全纯，
+并有 $g'(w)=1/f'(g(w))$。
+\end{theorem}
+\begin{proof}
+在当前章节先假设 $f$ 为 $C^1$；
+一般全纯情形在后文得到导数连续性之后即适用。
+设 $f=u+\ii v$，由 Cauchy--Riemann 方程，
+\[
+ \det Df=u_xv_y-u_yv_x=u_x^2+v_x^2=|f'|^2 .
+\]
+在 $a$ 处非零，实反函数定理给出局部 $C^1$ 逆函数 $g$。
+对 $f(g(w))=w$ 求共轭偏导，得
+$(f'\circ g)g_{\bar w}=0$。
+缩小邻域使 $f'\ne0$，即得 $g_{\bar w}=0$，
+故 $g$ 全纯。再对 $w$ 求导即得逆导数公式。
+原识别稿最后一步应为 $g_{\bar w}=0$ 而非 $g_w=0$。
+\end{proof}
+
+\subsection{局部保角性质}
+若 $f'(c)\ne0$，则对经过 $c$ 的正则曲线 $\gamma_j$，
+其像曲线的切向量为 $f'(c)\gamma_j'(t_j)$。
+所以
+\[
+ \arg\frac{(f\circ\gamma_2)'(t_2)}{(f\circ\gamma_1)'(t_1)}
+ \equiv\arg\frac{\gamma_2'(t_2)}{\gamma_1'(t_1)}\pmod{2\pi}.
+\]
+即有向夹角保持，局部长度按同一个比例 $|f'(c)|$ 缩放，
+方向旋转 $\arg f'(c)$。参数 $t_1,t_2$ 无需相同。
+导数非零只保证局部单叶；$f(z)=z^2$ 在去心平面导数处处非零，
+却有 $f(z)=f(-z)$。在上半平面，两互为相反数的非零点
+不会同时属于定义域，所以平方映射在该半平面单叶。
+
+
+% source.md 1601--1900：保角性逆命题、全纯习题、分式线性变换至例2.3.5。
+\paragraph{例2.2.5：幂映射与扇形。}
+设 $m\ge2$ 为整数，$S=\{re^{\ii\theta}:r>0,\alpha<\theta<\beta\}$，
+其中 $0<\beta-\alpha\le2\pi/m$。映射 $z^m$ 在 $S$ 内导数非零。
+若 $z^m=w^m$，比较模及辐角可知 $|z|=|w|$，
+且两辐角之差为 $2k\pi/m$；由于开区间的任意两辐角差
+严格小于 $2\pi/m$，只能 $k=0$，故单射。
+像域恰由半径 $r^m>0$ 和连续辐角
+$m\alpha<\phi<m\beta$ 描述，其逆为 $s^{1/m}e^{\ii\phi/m}$。
+等号情形也成立，像为沿一条射线割开的平面，而不是整个去心平面。
+张角超过 $2\pi/m$ 时则出现不同点同像。
+特别地，第一象限在平方映射下成为上半平面。
+
+\begin{theorem}[有向保角的逆命题]
+设 $f$ 在区域 $G$ 实可微，且在每一点的实微分
+将每个非零向量映为非零向量，并保持任意两向量的有向夹角。
+则 $f$ 全纯且 $f'$ 处处非零。
+\end{theorem}
+\begin{proof}
+固定 $a\in G$，记 $L=Df(a)$，写 $L(1)=A\ne0$。
+由于保有向直角，$L(\ii)=s\ii A$，其中 $s>0$。
+实线性给出 $L(1+\ii)=A(1+s\ii)$。
+它与 $A$ 的有向夹角应为 $\pi/4$，故 $s=1$。
+因此 $L(x+\ii y)=A(x+\ii y)$，
+实可微展开直接推出复导数 $A$。
+这也说明原稿在最后一步应得到 $f_{\bar z}=0$，而非 $f_z=0$。
+若仅保无向夹角，还允许反全纯映射（例如共轭）。
+\end{proof}
+本节采用局部保角与双全纯两个不同概念：导数非零保证局部保角，
+全局双全纯还需单射；教材中若将共形映射专用于双射，
+应按该约定区分术语。
+
+\section{全纯函数习题复审（第1--12题）}
+\paragraph{第1题：四类函数的可导点。}
+共轭的差商为 $\bar h/h$，沿实轴为一、沿虚轴为负一，故处处不可导。
+$|z|$ 在非零点实可微且 $f_{\bar z}=z/(2|z|)\ne0$；
+在原点沿实轴的差商左右极限不同，仍不可导。
+$|z|^2=z\bar z$ 的共轭偏导为 $z$，故仅原点可导，导数零。
+$z\operatorname{Re}z=(z^2+z\bar z)/2$ 的共轭偏导为 $z/2$，
+也仅在原点可导，且 $f_z(0)=0$。
+这四个函数都没有全纯的开邻域。
+
+\paragraph{第2题：必要条件不足。}
+$f=\sqrt{|xy|}$ 在原点四个偏导均为零，
+但沿正实轴差商为零，沿 $h=t(1+\ii)$（$t>0$）
+差商为 $1/(1+\ii)$。故不可导。
+此例不满足实可微条件，与前述充要条件并无矛盾。
+
+\paragraph{第3题：共轭反射。}
+定义 $F(z)=\overline{f(\bar z)}$，定义域为
+$G^*=\{z:\bar z\in G\}$。它是区域，因为共轭是平面同胚。
+对 $h\ne0$，
+\[
+ \frac{F(z+h)-F(z)}h
+ =\overline{\frac{f(\bar z+\bar h)-f(\bar z)}{\bar h}}
+ \longrightarrow \overline{f'(\bar z)}.
+\]
+所以 $F$ 全纯，且导数为上述共轭。注意仅对外函数取共轭则
+通常不全纯；此处两次共轭恰好抵消反向作用。
+
+\paragraph{第4题：三种坐标形式的 Cauchy--Riemann 方程。}
+假设 $f$ 实可微。对于输入极坐标 $z=re^{\ii\theta}$，$r>0$，
+链式法则给出
+\[
+ f_r=f_x\cos\theta+f_y\sin\theta,\qquad
+ f_\theta=-rf_x\sin\theta+rf_y\cos\theta.
+\]
+因此 $f_y=\ii f_x$ 当且仅当 $f_\theta=\ii r f_r$，
+因为坐标变换的 Jacobian 为 $r\ne0$。
+分离实虚部得到 $ru_r=v_\theta,\ u_\theta=-rv_r$。
+对于输出极坐标 $f=Re^{\ii\psi}$，要求 $R>0$，
+并在局部选光滑辐角 $\psi$。由
+$f_x=e^{\ii\psi}(R_x+\ii R\psi_x)$ 及相应 $y$ 式，
+$f_y=\ii f_x$ 等价于
+$R_x=R\psi_y,\ R_y=-R\psi_x$。
+同时使用输入、输出极坐标，则
+$f_\theta=\ii r f_r$ 等价于
+$rR_r=R\psi_\theta,\ R_\theta=-rR\psi_r$。
+原点或函数零点处极坐标退化，不能把这三组公式
+当作无需限制的逐点充要条件。
+
+\paragraph{第5题：调和共轭的微分。}
+由 $f_{\bar z}=0$ 得 $u_{\bar z}+\ii v_{\bar z}=0$，
+即 $v_{\bar z}=\ii u_{\bar z}$。
+因为 $u,v$ 实值，取共轭得 $v_z=-\ii u_z$。
+故
+\[
+ dv=\frac1\ii(u_z\,dz-u_{\bar z}\,d\bar z).
+\]
+亦可展开为 $dv=-u_y\,dx+u_x\,dy$，
+与直角坐标下的 Cauchy--Riemann 方程一致。
+
+\paragraph{第6题：恒定辐角。}
+若 $f$ 的辐角恒为 $\alpha$，则 $g=e^{-\ii\alpha}f$
+为实值全纯函数。由 Cauchy--Riemann 方程，
+实部的两个偏导皆为零；区域连通，故 $g$ 为常数，$f$ 亦然。
+若允许函数取零值，只需将题设理解为值域包含在固定射线，
+同样证明成立，避免在零值处定义辐角。
+
+\paragraph{第7题：值域落在抛物线上。}
+若 $v=u^2$，则 $v_x=2uu_x,\ v_y=2uu_y$。
+由 Cauchy--Riemann 方程，
+$u_x=2uu_y,\ u_y=-2uu_x$，于是
+$(1+4u^2)u_x=0$。因为 $u$ 实值，系数严格为正，
+所以 $u_x=u_y=0$，进而 $v$ 也恒定。
+结论不需要预先引用开映射定理。
+
+\paragraph{第8题：倒数映射的旋转角。}
+$f(z)=1/z$，$f'(z)=-1/z^2$。
+在 $z_0=1+\ii$，$(1+\ii)^2=2\ii$，
+故 $f'(z_0)=\ii/2$。转动角为 $\pi/2$（模 $2\pi$），
+伸缩率为 $1/2$。这个角与所选正则曲线的切向量无关。
+
+\paragraph{第9题：反全纯映射。}
+若 $f'(z_0)\ne0$，则 $F(z)=\overline{f(z)}$ 的实微分为
+$h\mapsto\overline{f'(z_0)}\,\bar h$。
+对两个非零切向量 $v_1,v_2$，其像向量之比为
+$\overline{v_2/v_1}$，故有向角取反，普通无向角大小保持。
+其 Jacobian 行列式为 $-|f'(z_0)|^2<0$，反向而不保向。
+若采用保有向角的共形定义，则它不是共形映射。
+
+\paragraph{第10题：扇形到上半平面。}
+给定 $-\pi/6<\arg z<\pi/6$，$z\ne0$。
+取 $w=\ii z^3$，则连续辐角满足
+$0<\arg w=\pi/2+3\arg z<\pi$，半径遍历所有正值。
+若 $w=\rho e^{\ii\phi}$、$0<\phi<\pi$，
+唯一逆像为 $\rho^{1/3}e^{\ii(\phi-\pi/2)/3}$。
+导数 $3\ii z^2$ 在原域非零，故为双全纯映射。
+
+\paragraph{第11题：像区域的开性与连通性。}
+设 $G$ 为区域且全纯 $f$ 满足 $f'\ne0$。
+局部反函数定理保证每个 $z\in G$ 有开邻域 $U\subset G$，
+其像 $f(U)$ 为开集，所以 $f(G)$ 是这些开像之并。
+又连续像保持连通，故 $f(G)$ 为非空连通开集，即区域。
+这里不要求 $f$ 在整个 $G$ 单射。
+
+\paragraph{第12题：双全纯映射的边界趋近。}
+在扩充复平面的球面度量下理解边界与趋近。
+若 $f:G\to H$ 双全纯，$z_n\in G$ 且
+$\operatorname{dist}(z_n,\partial G)\to0$，
+则 $\operatorname{dist}(f(z_n),\partial H)\to0$。
+否则存在子列，其像到边界的距离有统一正下界。
+由球面紧性再取像的收敛子列，极限在 $\overline H$ 中且不在边界，
+所以属于 $H$。由逆映射连续，原像子列收敛到 $G$ 内点，
+与距边界趋零矛盾。
+这里假设球面边界非空；对普通平面中的无界区域，
+仅用欧氏边界距离而忽略无穷远点可能不成立。
+例如单位圆盘到半平面的 Cayley 变换，沿趋近极点的径向序列，
+像可趋向无穷而非有限边界。
+这不意味着 $f$ 必能连续延拓到每一个边界点。
+
+\section{分式线性变换}
+\subsection{球面双射、矩阵及分解}
+设 $M(z)=(az+b)/(cz+d)$，$\delta=ad-bc\ne0$。
+在有限非极点有 $M'(z)=\delta/(cz+d)^2$。
+当 $c=0$ 时，$M$ 是非零复系数的仿射变换，固定无穷远点；
+当 $c\ne0$ 时，补充 $M(-d/c)=\infty,M(\infty)=a/c$。
+逆为 $M^{-1}(w)=(dw-b)/(a-cw)$。
+在极点采用目标坐标 $1/M$，其导数在极点非零；
+在无穷远点采用源坐标 $1/z$，也得到非零导数
+（若 $c=0$ 则目标同样取倒数）。因此球面上处处局部保角。
+矩阵 $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 的乘法对应变换复合，
+非零标量倍数给出同一变换。
+用 $\delta$ 的一个平方根归一化可令行列式为一，
+两种归一化恰相差负号，所以变换群同构于
+$\mathrm{PSL}(2,\mathbb C)=\mathrm{SL}(2,\mathbb C)/\{\pm I\}$。
+这里先只讨论分式线性变换群；它穷尽球面全纯自同构的结论
+尚需利用后文全纯函数理论另证。
+当 $c\ne0$ 时，
+\[
+ M(z)=\frac ac+\frac{bc-ad}{c^2}\frac1{z+d/c},
+\]
+故由平移、复数乘法（旋转与正伸缩）、倒数映射复合得到。
+
+\subsection{广义圆与对称性}
+广义圆在球面上包括普通圆周及补上无穷远点的直线。
+有限点的方程可统一写成
+$A|z|^2+Bz+\bar B\bar z+C=0$，
+其中 $A,C\in\mathbb R$，$|B|^2-AC>0$。
+在倒数代换 $z=1/w$ 后乘以 $|w|^2$，
+得到 $C|w|^2+\bar B w+B\bar w+A=0$，
+仍满足非退化条件。平移和非零复数乘法显然保持此类，
+所以任意分式线性变换保持广义圆。
+像为直线当且仅当原广义圆包含 $M^{-1}(\infty)$。
+对于圆 $|z-p|=r$，关于其反射为
+$J(z)=p+r^2/(\bar z-\bar p)$，并交换 $p,\infty$。
+直线反射也可写成仿射函数与共轭的复合。
+共轭 $MJM^{-1}$ 是反分式线性变换且逐点固定像广义圆；
+它就是关于该圆的反射。唯一性可由再复合标准反射后
+得到固定三个互异点的分式线性变换来证明。
+因此关于圆或直线的对称关系在分式线性映射下保持。
+
+\paragraph{例2.3.2：角域的倒数像。}
+令 $w=u+\ii v=1/z$。则
+$\operatorname{Re}z=u/(u^2+v^2)>1$ 等价于
+$(u-1/2)^2+v^2<1/4$；
+$\operatorname{Im}z=-v/(u^2+v^2)>0$ 等价于 $v<0$。
+故像恰为直径 $[0,1]$ 的下半开圆盘。
+反向每个这样的 $w$ 非零，倒数满足原来两个严格不等式，
+因而不是仅凭边界图形猜测所得。
+
+\paragraph{例2.3.3：上半平面到圆盘。}
+取 $b=p+\ii q$，$q>0$，则
+\[
+ M(z)=e^{\ii\theta}\frac{z-b}{z-\bar b},\qquad\theta\in\mathbb R,
+\]
+将上半平面双射到单位圆盘。因为
+$|z-\bar b|^2-|z-b|^2=4q\operatorname{Im}z$，
+上半平面恰对应模小于一，且球面双射保证满射。
+反向任意这类分式线性双射必有唯一圆内零点 $b$ 的原像，
+对称性迫使极点为 $\bar b$，实轴上的模为一迫使系数模为一。
+沿实轴 $x$ 的像辐角导数为
+\[
+ \operatorname{Im}\left(\frac1{x-b}-\frac1{x-\bar b}\right)
+ =\frac{2q}{(x-p)^2+q^2}>0.
+\]
+故正向实轴对应逆时针圆周，保持区域在左侧的边界方向。
+
+\subsection{交比及三点唯一性}
+对球面互异三点 $z_2,z_3,z_4$ 定义
+\[
+ S(z)=\frac{z-z_2}{z-z_4}\frac{z_3-z_4}{z_3-z_2}.
+\]
+含无穷远点时按极限化简；若 $z_2=\infty$，
+则为 $(z_3-z_4)/(z-z_4)$；若 $z_3=\infty$，
+则为 $(z-z_2)/(z-z_4)$；若 $z_4=\infty$，
+则为 $(z-z_2)/(z_3-z_2)$。
+它将三点依次送至 $0,1,\infty$。
+固定这三点的分式线性变换必为恒等：固定无穷要求 $c=0$，
+固定零要求 $b=0$，固定一要求 $a=d$。
+故任意两个有序互异三点组之间存在唯一分式线性变换，
+由目标标准化的逆复合源标准化得到。
+交比定义为 $(z,z_2,z_3,z_4)=S(z)$。
+对分式线性变换 $M$，若 $T$ 标准化像三点，
+则 $TMS^{-1}$ 固定 $0,1,\infty$，所以 $T(M(z))=S(z)$。
+这就是交比不变性，并自动覆盖无穷远点情形。
+四个互异点共广义圆当且仅当交比为实数：
+标准化后的广义圆经过 $0,1,\infty$，只能是扩充实轴。
+
+\paragraph{例2.3.5：单位圆盘的分式线性自同构。}
+取 $|a|<1$、$\theta\in\mathbb R$，
+\[
+ B(z)=e^{\ii\theta}\frac{z-a}{1-\bar a z}.
+\]
+由恒等式
+$|1-\bar a z|^2-|z-a|^2=(1-|a|^2)(1-|z|^2)$，
+得圆盘内外及边界对应关系。球面双射保证其在圆盘为双射。
+反向，若分式线性自同构将 $a$ 映为零，
+反射对应关系确定极点 $1/\bar a$（$a=0$ 时为无穷），
+边界模一确定系数模一，故必有上述形式。
+令 $z=e^{\ii t}$，连续像辐角 $\psi(t)$ 满足
+\[
+ \psi'(t)=\operatorname{Re}\frac{zB'(z)}{B(z)}
+ =\frac{1-|a|^2}{|1-\bar a e^{\ii t}|^2}>0.
+\]
+所以保持圆周方向。完整的圆盘全纯自同构分类
+可在 Schwarz 引理之后再证明，并非仅由三点唯一性直接推出。
+
+
+\section{分式线性变换习题复审（第1--10题）}
+% source.md 1889--1948。
+\paragraph{第1题：三点归一化。}
+\begin{enumerate}
+\item 令
+$S(z)=(z+1)/(z-\ii)\cdot 1/(2+\ii)$，
+则 $-1,\ii,1+\ii$ 分别对应 $0,\infty,1$。
+目标标准化为 $T(w)=w/(w-2\ii)\cdot(1-3\ii)/(1-\ii)$。
+所以 $T(w)=S(z)$，解得
+\[
+ w=\frac{2\ii(1-\ii)(z+1)}
+ {(1-\ii)(z+1)-(1-3\ii)(2+\ii)(z-\ii)}.
+\]
+三点互异，标准化变换均非退化，故这是唯一答案。
+\item 极点为 $-1$ 且无穷远点映为 $\ii$，故设
+$w=\ii+A/(z+1)$。代入 $z=\ii,w=1$，
+得 $A=(1-\ii)(1+\ii)=2$。
+所求 $w=\ii+2/(z+1)$，可直接核对三点。
+\end{enumerate}
+
+\paragraph{第2题：两次反射的复合。}
+令 $S$ 将所给互异三点映到 $0,1,\infty$。
+对称变换为 $J=S^{-1}\circ K\circ S$，其中 $K(z)=\bar z$。
+因此它为反分式线性变换，即 $J=M\circ K$，
+这里 $M$ 为分式线性变换，因为 $KSK$ 对应系数共轭。
+若 $J_j=M_jK$，则
+$J_2J_1=M_2(KM_1K)$ 是两个分式线性变换的复合。
+结论也适用于含无穷远点的对称圆。
+
+\paragraph{第3题：五个区域的精确像。}
+设 $w=u+\ii v=(z-1)/(z+1)$，逆为 $z=(1+w)/(1-w)$，
+并记 $Q=|1-w|^2$，有限逆像要求 $w\ne1$。
+有 $\operatorname{Re}z=(1-|w|^2)/Q$、
+$\operatorname{Im}z=2v/Q$。
+\begin{enumerate}
+\item $0<\arg z<\pi/4$ 等价于 $x>y>0$，
+故像为 $v>0,\ u^2+(v+1)^2<2$。
+\item $|z|<1,\operatorname{Im}z>0$ 等价于 $u<0,v>0$，
+即第二象限。
+\item $0<\operatorname{Re}z<1$ 等价于
+$|w|<1$ 且 $|w|^2>u$，即单位圆盘去掉
+闭圆盘 $(u-1/2)^2+v^2\le1/4$。
+\item $1<|z|<2$ 等价于 $u>0$ 且
+$(u-5/3)^2+v^2>16/9$。
+\item $|z+\ii|<\sqrt2,\ |z+\sqrt3\ii|>2$。
+逆代入并乘以正数 $Q$，分别得到
+\[
+ |(1+\ii)+(1-\ii)w|^2<2Q,\quad
+ |(1+\sqrt3\ii)+(1-\sqrt3\ii)w|^2>4Q .
+\]
+展开得到 $u+v<0$、$u+\sqrt3 v>0$，
+故像为 $v>0,-\sqrt3 v<u<-v$。
+\end{enumerate}
+每个结果均由等价不等式推出，反向代入也成立，
+且这些像域不含 $w=1$，故无需再删去额外点。
+
+\paragraph{第4题：圆盘自同构的归一化。}
+记 $B_a(z)=(z-a)/(1-\bar a z)$。
+\begin{enumerate}
+\item $f(1/2)=0$ 迫使 $f=e^{\ii\theta}B_{1/2}$。
+又 $B_{1/2}'(1/2)=4/3>0$，
+故 $\theta=\pi/2$（模 $2\pi$），答案为
+$f(z)=\ii(2z-1)/(2-z)$。
+\item 若 $f(a)=a$，令 $g=B_a f B_a^{-1}$，
+则 $g$ 是固定零的分式线性圆盘自同构，必为 $e^{\ii\theta}z$。
+链式法则给出 $g'(0)=f'(a)$，故 $\theta=\alpha$（模 $2\pi$）。
+所求唯一变换为
+\[
+ f(z)=\frac{a+e^{\ii\alpha}B_a(z)}
+ {1+\bar a e^{\ii\alpha}B_a(z)}.
+\]
+它确有 $f'(a)=e^{\ii\alpha}$，不仅确定辐角，也确定模为一。
+\end{enumerate}
+
+\paragraph{第5题：上半平面到单位圆盘。}
+\begin{enumerate}
+\item 令 $S(z)=(z+1)/(1-z)$，
+把 $-1,0,1$ 依次送至 $0,1,\infty$，
+且 $\operatorname{Im}S(z)=2\operatorname{Im}z/|1-z|^2>0$。
+目标标准化取
+$T(w)=\frac{w+\ii}{w+1}$，在 $w=1$ 时为 $(1+\ii)/2$。
+于是
+$T(w)=\frac{1+\ii}{2}S(z)$，
+解得
+\[
+ w=\frac{(1+\ii)(z+1)-2\ii(1-z)}
+ {2(1-z)-(1+\ii)(z+1)}.
+\]
+三点条件直接成立。广义圆性质给出实轴的像为单位圆周，
+并且取 $z=\ii$ 代入得 $w=-1/5-2\ii/5$，
+其模小于一，故上半平面对应圆盘内部而非外部。
+\item 由零点条件设 $w=e^{\ii\theta}(z-\ii)/(z+\ii)$，
+其在 $\ii$ 处导数为 $e^{\ii\theta}/(2\ii)$。
+所给辐角为 $-\pi/2$，故 $\theta=0$（模 $2\pi$），
+即 $w=(z-\ii)/(z+\ii)$。
+\end{enumerate}
+
+\paragraph{第6题：三角形的像。}
+分式线性变换为球面同胚，若将非退化三角形内部双射到
+另一个三角形内部，则把其边界映到目标边界。
+每条边的非空开弧属于某条目标边所在直线：
+一条广义圆若与直线有超过两个交点，必为该直线。
+因此三条原边所在的直线都映为直线。
+像无穷远点的原像必须在三条原直线的共同交集中；
+非退化三角形三条直线没有公共有限点，故该原像为无穷远点。
+于是 $c=0$，映射为整线性变换。
+对题给两三角形，原直角顶点为零，目标直角顶点为 $1+\ii$，
+取
+$w=1+\ii-(1+\ii)z$，
+则 $0,1,\ii$ 分别映为 $1+\ii,0,2$。
+该复仿射变换是相似变换，故将整个三角形映为目标三角形。
+
+\paragraph{第7题：对称线段。}
+设 $f(z)=(z-b)/(1-bz)$，$b\in(0,a)$。
+因 $f(0)=-b$，要求 $f(a)=b$，即
+$a-b=b(1-ab)$，整理为 $ab^2-2b+a=0$。
+符合区间条件的根为
+\[
+ b=\frac{1-\sqrt{1-a^2}}a=\frac a{1+\sqrt{1-a^2}} .
+\]
+在实线段上 $f'(x)=(1-b^2)/(1-bx)^2>0$，
+故像恰为 $[-b,b]$，长度 $2a/(1+\sqrt{1-a^2})$。
+另一种反向映射 $-f$ 给出同一像。
+若要求全部这样的自同构，实轴上两个不同点的实像
+及圆周对称性迫使映射保持实直径；它只能是上述两种。
+
+\paragraph{第8题：同心圆环与无穷远点。}
+\begin{enumerate}
+\item 两圆中心 $3\ii,4$ 的距离为 $5$，半径均为 $2$。
+先取 $t=5(z-3\ii)/(4-3\ii)$，两圆变为
+$|t|=2,|t-5|=2$。点 $1,4$ 满足
+$1\cdot4=4$ 及 $(1-5)(4-5)=4$，
+是关于两圆的同一对反演对称点。
+取
+\[
+ w=\frac{t-1}{2(t-4)}.
+\]
+由 $4|t-1|^2-|t-4|^2=3(|t|^2-4)$，
+第一圆外等价于 $|w|>1/4$；
+又 $4|t-4|^2-|t-1|^2=3(|t-5|^2-4)$，
+第二圆外等价于 $|w|<1$。
+故球面外域（包含 $\infty$）双射到 $1/4<|w|<1$。
+若题设只允许有限 $z$，像还必须删掉 $w=1/2$，
+因为它唯一对应 $\infty$。普通平面的双圆外域不可能由
+分式线性变换直接映为完整圆环：其球面边界还包含一个孤立点
+$\infty$，同胚必须保持该孤立边界点，而完整圆环边界没有孤立点。
+因此题意须按扩充平面理解，所求 $r=1/4$。
+\item 右半平面内去掉 $|z-h|\le1$，$h>1$。
+设 $s=\sqrt{h^2-1}$，则 $s,-s$ 关于虚轴对称，
+且 $(s-h)(-s-h)=1$，关于给定圆也对称。
+映射 $B(z)=(z-s)/(z+s)$ 将右半平面映为单位圆盘，
+并将内圆映为以零为心的圆周，半径
+$q=(h+1-s)/(h+1+s)=h-s$。
+内圆外部对应 $|B|>q$，所以取 $w=1/B$，
+像为 $1<|w|<1/q$。要求 $1/q=2$，得
+$h-s=1/2$、$h+s=2$，故 $h=5/4,s=3/4$。
+最终 $w=(z+3/4)/(z-3/4)$。
+该 $h$ 也唯一：两反演对称点必须是映射零点、极点，
+从虚轴与圆的反射关系解得正负 $s$，从而两像圆半径比固定。
+\end{enumerate}
+
+\paragraph{第9题：上半单位圆盘到圆盘。}
+$T(z)=(1+z)/(1-z)$ 的实部为
+$(1-|z|^2)/|1-z|^2$，虚部为 $2\operatorname{Im}z/|1-z|^2$。
+因此它将上半单位圆盘双射到第一象限。
+平方将第一象限双射到上半平面，
+再用 Cayley 变换得
+\[
+ f(z)=\frac{(1+z)^2-\ii(1-z)^2}{(1+z)^2+\ii(1-z)^2}.
+\]
+每一步都有全纯逆，故整体双全纯。
+这里不能直接平方后声称已得到完整单位圆盘。
+
+\paragraph{第10题：交比判定圆反射。}
+令 $S(z)=(z,z_1,z_2,z_3)$，三点互异，
+则 $S(C)$ 为扩充实轴。关于实轴的反射是共轭，
+且分式线性变换保持关于广义圆的对称关系。
+故 $z^*$ 关于 $C$ 与 $z$ 对称等价于
+$S(z^*)=\overline{S(z)}$。
+反向可用 $S^{-1}$ 将共轭反射拉回。
+无穷远点按球面意义取共轭 $\overline\infty=\infty$。
+
+\section{复数项级数与幂级数}
+% source.md 1949--2090。
+复数项级数 $\sum c_n$ 的收敛定义为部分和在复平面收敛。
+写 $c_n=a_n+\ii b_n$，由复数列分量收敛准则，
+$\sum c_n$ 收敛当且仅当两个实级数 $\sum a_n,\sum b_n$ 都收敛。
+若 $\sum|c_n|<\infty$，则部分和差的模受绝对值尾和控制，
+由完备性知原级数收敛；反向不成立，例如交错调和级数。
+收敛必有 $c_n\to0$，但此必要条件不是充分条件。
+
+函数项级数 $\sum f_n(z)$ 在集合 $E$ 上的一致收敛
+由统一的 Cauchy 尾和判据刻画。若
+$|f_n(z)|\le M_n$（$z\in E$）且 $\sum M_n<\infty$，
+则 $\sum|f_n|$ 一致收敛，因而 $\sum f_n$ 一致收敛。
+在区域上每个紧子集上一致收敛称局部一致收敛；
+连续函数的局部一致极限连续。
+绝对一致收敛指绝对值级数一致收敛，不应与
+更强的 $\sum\sup_E|f_n|<\infty$ 混为一谈。
+
+\paragraph{逐项微分的条件。}
+设各 $f_n\in C^1(G)$，级数 $\sum f_n$ 局部一致收敛，
+且两个偏导级数 $\sum (f_n)_x,\sum(f_n)_y$ 局部一致收敛。
+在任一小闭矩形内对部分和沿水平或竖直线段用微积分基本定理，
+再由一致收敛通过积分极限，得到和函数的相应偏导为导数级数的和。
+导数和连续，故和函数为 $C^1$。
+通过 Wirtinger 线性组合得到
+\[
+ \left(\sum f_n\right)_z=\sum(f_n)_z,\qquad
+ \left(\sum f_n\right)_{\bar z}=\sum(f_n)_{\bar z}.
+\]
+原稿若只要求导数级数收敛而遗漏原级数收敛，
+则常数项可能导致发散，例如 $f_n\equiv1$。
+也可改用每一连通区域内一个基点的级数收敛
+加导数局部一致收敛来建立原级数的局部一致收敛。
+
+\begin{theorem}[Cauchy--Hadamard 收敛半径]
+设 $L=\limsup_{n\to\infty}|a_n|^{1/n}$，约定 $1/0=\infty,1/\infty=0$。
+幂级数 $\sum_{n\ge0}a_n(z-c)^n$ 的收敛半径为 $R=1/L$。
+在 $|z-c|<R$ 绝对收敛且在紧子集上绝对一致收敛；
+在 $|z-c|>R$ 发散。
+\end{theorem}
+\begin{proof}
+固定 $0\le r<\rho<R$，其中 $\rho>0$。
+由 $\rho L<1$，存在 $M$ 使 $|a_n|\rho^n\le M$ 对所有 $n$ 成立。
+在 $|z-c|\le r$ 有 $|a_n(z-c)^n|\le M(r/\rho)^n$，
+由几何级数判据得绝对一致收敛。
+若 $|z-c|>R$，则 $\limsup |a_n(z-c)^n|^{1/n}>1$，
+故通项不趋零。$R=0$ 时除中心外皆发散；
+$R=\infty$ 时每个有限闭圆盘都适用前述估计。
+边界 $|z-c|=R$ 需另行讨论。
+\end{proof}
+例如几何级数 $\sum z^n$ 在 $|z|<1$ 和为 $(1-z)^{-1}$；
+在 $|z|\ge1$ 通项的模不趋零（原识别稿误写成趋零），故发散。
+\paragraph{幂级数逐项求导。}
+在 $0<r<\rho<R$，由同样的系数估计，
+$|na_n(z-c)^{n-1}|\le (M/\rho)n(r/\rho)^{n-1}$。
+右侧可求和，导数级数在闭圆盘上一致收敛。
+各项全纯，利用上一段逐项实微分定理，
+和函数全纯且 $f'=\sum_{n\ge1}na_n(z-c)^{n-1}$。
+因 $n^{1/n}\to1$，根值判据表明导数级数收敛半径仍为 $R$
+（包括零与无穷情形）。反复求导得
+\[
+ f^{(m)}(z)=\sum_{n\ge m}\frac{n!}{(n-m)!}a_n(z-c)^{n-m},
+ \qquad a_m=f^{(m)}(c)/m!.
+\]
+这证明了幂级数所定义的函数可任意阶求导，
+但尚未证明任意全纯函数都可展开为幂级数；
+后者需用后续 Cauchy 积分公式。
+
+
+% source.md 2091--2240：指数与三角函数、级数习题。
+\subsection{指数函数的幂级数构造}
+定义 $E(z)=\sum_{n=0}^{\infty}z^n/n!$。
+比值判据给出收敛半径为无穷，故 $E$ 整且 $E'=E$。
+因两个指数级数绝对收敛，Cauchy 乘积可合法重排：
+\[
+ E(z)E(w)=\sum_{n=0}^{\infty}\sum_{j=0}^n
+ \frac{z^jw^{n-j}}{j!(n-j)!}
+ =\sum_{n=0}^{\infty}\frac{(z+w)^n}{n!}=E(z+w).
+\]
+取 $w=-z$，由 $E(0)=1$ 得 $E(z)\ne0$。
+实轴上它满足 $E'=E,E(0)=1$，故等于实指数。
+取实数 $\theta$，分拆偶数与奇数项得到
+$E(\ii\theta)=\cos\theta+\ii\sin\theta$。
+于是 $E(x+\ii y)=e^x(\cos y+\ii\sin y)$，记为 $e^z$。
+比较模及辐角，
+$e^z=e^w$ 当且仅当 $z-w=2k\pi\ii$。
+因此全部非零周期为 $2\pi\ii$ 的非零整数倍。
+导数处处非零意味着局部保角，但不意味着在全平面单射。
+
+对于开水平带 $a<\operatorname{Im}z<b$，$0<b-a\le2\pi$，
+指数函数双射到辐角区间 $(a,b)$ 对应的开扇形；
+等号时为裂纹平面。逆映射为 $\ln r+\ii\theta$，
+其中 $\theta\in(a,b)$，故也是全纯的。
+一般区域单叶的充要条件是不同时包含相差非零 $2k\pi\ii$ 的两点，
+水平带只是特别常用的一类。
+
+\paragraph{例2.4.2：带裂纹条带的共形映射。}
+原识别稿把条带写为 $0<|\operatorname{Im}z|<\pi$，
+再去掉 $\operatorname{Im}z=\pi/2,\operatorname{Re}z\ge0$。
+若绝对值符号确为原题，则原域不连通，不可能双全纯映到
+连通的裂纹平面；且原解的指数像为上半平面也与之矛盾。
+依原解重建连通版本
+\[
+ G=\{0<\operatorname{Im}z<\pi\}
+ \setminus\{x+\pi\ii/2:x\ge0\}.
+\]
+这个版本尚待核对原图2.4。先以 $\xi=e^z$ 将完整水平带
+双射到上半平面，被去掉的半直线对应 $\xi=\ii r,r\ge1$。
+再令 $\eta=\xi^{-2}$，其在上半平面的连续辐角为
+$-2\pi<\arg\eta<0$，故完整像为
+$\mathbb C\setminus[0,\infty)$。
+被去掉的射线恰对应 $[-1,0)$。
+最后令 $w=1+\eta$，两段被去掉的实线合并为 $[0,\infty)$。
+因此重建题面的答案为
+\[
+ w=1+e^{-2z}.
+\]
+每一步都是对相应区域的双射；倒数、平方、指数均在这里
+按已指定的单叶区域使用。原识别题面不应无条件使用此答案。
+
+\subsection{正弦与余弦的整函数展开}
+由指数定义和绝对收敛级数的加减，得到
+\[
+ \begin{aligned}
+ \sin z&=\frac{e^{\ii z}-e^{-\ii z}}{2\ii}
+       =\sum_{n=0}^\infty\frac{(-1)^nz^{2n+1}}{(2n+1)!},\\
+ \cos z&=\frac{e^{\ii z}+e^{-\ii z}}2
+       =\sum_{n=0}^\infty\frac{(-1)^nz^{2n}}{(2n)!}.
+ \end{aligned}
+\]
+两级数收敛半径均为无穷。逐项求导得到
+$(\sin z)'=\cos z$、$(\cos z)'=-\sin z$。
+令 $A=e^{\ii z}$，则
+$\sin^2z+\cos^2z=(-(A-A^{-1})^2+(A+A^{-1})^2)/4=1$。
+全部周期为 $2k\pi$，例如正弦的周期 $\omega$ 必满足
+$2\sin(\omega/2)\cos(z+\omega/2)\equiv0$，
+令 $z=-\omega/2$ 得 $\omega=2k\pi$。
+余弦由类似差值公式得到同一结论。
+
+\section{复数级数与幂级数习题复审（第1--12题）}
+\paragraph{第1题：扇形条件下的绝对收敛。}
+若非零项满足 $|\arg c_n|\le\alpha<\pi/2$，
+则 $\operatorname{Re}c_n\ge|c_n|\cos\alpha$；
+零项也满足该不等式。由原级数收敛，实部级数收敛，
+且其项非负，故
+$\sum|c_n|\le(\cos\alpha)^{-1}\sum\operatorname{Re}c_n<\infty$。
+严格角度上界不可改为 $\pi/2$，例如 $c_n=\ii(-1)^n/n$。
+
+\paragraph{第2题：复平方级数的绝对平方和。}
+写 $c_n=x_n+\ii y_n$，$x_n\ge0$。
+$\sum c_n$ 收敛蕴含 $\sum x_n<\infty$，故 $\sum x_n^2<\infty$
+（$x_n\to0$，充分大时 $x_n^2\le x_n$）。
+又 $\operatorname{Re}(c_n^2)=x_n^2-y_n^2$，
+所以由 $\sum c_n^2$ 收敛得到 $\sum y_n^2<\infty$。
+因此 $\sum|c_n|^2=\sum(x_n^2+y_n^2)<\infty$。
+此处使用的是平方级数实部的收敛，不要求其绝对收敛。
+
+\paragraph{第3题：四个函数项级数的收敛集合。}
+\begin{enumerate}
+\item $\sum(z^n/n^2+1/(2^nz^n))$。
+当 $1/2<|z|\le1$ 时两部分都绝对收敛。
+当 $0<|z|\le1/2$ 时，第一部分通项趋零，
+第二部分的模至少为一，故和项不趋零。
+当 $|z|>1$ 时第一部分的模趋无穷，第二部分趋零。
+因此精确收敛集合为 $1/2<|z|\le1$。
+在 $r\le |z|\le1$、$r>1/2$ 上还绝对一致收敛。
+\item $\sum e^{-nz}$ 是公比 $e^{-z}$ 的几何级数，
+当且仅当 $\operatorname{Re}z>0$ 收敛，和为 $1/(e^z-1)$。
+边界上通项模为一，故发散。
+\item $\sum(-1)^n/(z+n)$，定义域排除 $z=-1,-2,\dots$。
+分解
+\[
+ \frac{(-1)^n}{z+n}=\frac{(-1)^n}n-
+             \frac{(-1)^nz}{n(z+n)}.
+\]
+第一项级数收敛，第二项在任一固定紧集上尾项由 $C/n^2$ 控制，
+故整个级数在定义域局部一致收敛。
+对固定 $z$，$|z+n|\le 2n$ 最终成立，
+绝对值级数支配半个调和级数，所以从不绝对收敛。
+\item $\sum z^n/(1+z^{2n})$。
+若 $|z|<1$，最终分母模至少 $1/2$，通项由 $2|z|^n$ 控制；
+若 $|z|>1$，改写为 $z^{-n}/(1+z^{-2n})$ 后同理。
+两域内均局部绝对一致收敛。
+若 $|z|=1$，有 $|z^n/(1+z^{2n})|\ge1/2$，
+或存在分母为零的项，所以无收敛点。
+收敛集合恰为 $|z|\ne1$。
+\end{enumerate}
+
+\paragraph{第4题：四个幂级数的收敛半径。}
+按 Cauchy--Hadamard 公式计算系数模的 $n$ 次根的上极限。
+\begin{enumerate}
+\item $a_n=n/2^n$，$n^{1/n}/2\to1/2$，故 $R=2$。
+\item $a_n=n^{\log n}$（对数底为固定大于一的实数），
+$\log(a_n^{1/n})=(\log n)(\ln n)/n\to0$，
+故 $R=1$。
+\item $a_n=[3+(-1)^n]^n$，根值为 $2$ 或 $4$，
+上极限为四，故 $R=1/4$。
+\item $a_n=n+a^n$。若 $|a|\le1$，
+由 $n-1\le |a_n|\le n+1$，根值趋一。
+若 $|a|>1$，有 $a_n=a^n(1+n/a^n)$，括号趋一，
+根值趋 $|a|$。故 $R=1/\max(1,|a|)$，适用于复常数 $a$。
+\end{enumerate}
+
+\paragraph{第5题：比值公式及退化情形。}
+若 $a_n\ne0$ 且 $|a_n/a_{n+1}|\to R$，
+对 $z\ne0$，相邻通项绝对值比的逆趋 $|z|/R$。
+当 $0<R<\infty$，比值判据直接给出圆内绝对收敛、
+圆外发散。当 $R=0$ 时，任意 $z\ne0$ 的相邻项模比趋无穷，
+通项不趋零；当 $R=\infty$ 时，相邻项模比趋零，
+任意有限 $z$ 绝对收敛。中心 $z=0$ 总收敛。
+边界仍不能由此比值极限确定。
+
+\paragraph{第6题：和、逐项积与逐项商的收敛半径。}
+设 $A=\limsup|a_n|^{1/n}=1/r_1$，
+$B=\limsup|b_n|^{1/n}=1/r_2$。
+\begin{enumerate}
+\item 和的半径 $R_+\ge\min(r_1,r_2)$，因为圆内两级数都收敛。
+若 $r_1<r_2$ 而 $R_+>r_1$，则在
+$r_1<|z|<\min(R_+,r_2)$ 两个收敛级数相减会使
+$\sum a_nz^n$ 收敛，矛盾。因此半径不同时取较小值。
+相等时可能因抵消变大，例如 $b_n=-a_n$ 时半径为无穷。
+\item 对逐项积，若 $0<r_1,r_2<\infty$，
+由 $\limsup|a_nb_n|^{1/n}\le AB$，
+得 $R_\times\ge r_1r_2$。不一定取等号：
+令 $a_n$ 在偶数项为一、奇数项为零，
+$b_n$ 反之，则两半径均为一，而乘积级数恒零。
+若系数根值有一项趋有限正数，则乘积上极限等于该极限乘另一上极限。
+退化情形只在乘积 $AB$ 有确定意义时使用相应扩展不等式，
+不能将 $0\cdot\infty$ 当作确定数。
+\item 对逐项商，设 $b_n\ne0$，且 $0<r_1,r_2<\infty$。
+因 $|b_n|^{1/n}\le B+\varepsilon$ 最终成立，
+商的根值上极限至少为 $A/(B+\varepsilon)$，
+令 $\varepsilon\downarrow0$ 得 $R_{\div}\le r_1/r_2$。
+没有一般的正下界：取 $a_n=1$，
+$b_n$ 在偶数项为一、奇数项为 $e^{-n^2}$，
+则两半径都是一，但商级数半径为零。
+若 $|b_n|^{1/n}$ 确实趋 $B\in(0,\infty)$，才有
+$R_{\div}=r_1/r_2$。一般包括退化半径时须直接使用
+$R_{\div}^{-1}=\limsup|a_n/b_n|^{1/n}$。
+\end{enumerate}
+以上区分逐项积与 Cauchy 乘积；二者是不同的运算。
+
+\paragraph{第7题：以一为中心的有理函数展开。}
+令 $h=z-1$，则
+\[
+ \frac{2z+3}{z+1}=2+\frac1{2+h}
+ =2+\frac12\sum_{n=0}^\infty(-h/2)^n,\qquad |h|<2.
+\]
+收敛半径为二，边界上几何级数通项模不趋零。
+最近的不可去极点 $z=-1$ 距中心正好二，与所得半径一致。
+
+\paragraph{第8题：指数不等式。}
+由幂级数的绝对收敛，
+$|e^z-1|\le\sum_{n\ge1}|z|^n/n!=e^{|z|}-1$。
+对 $t=|z|\ge0$，由实积分
+$e^t-1=\int_0^t e^s\,ds\le te^t$，得所求第二个不等式。
+当 $z=x>0$ 为实数，$e^x=1+x+\sum_{n\ge2}x^n/n!>1+x$。
+但一般 $|e^{x+\ii y}|=e^x$，可固定 $x=1$ 而取 $y=3$，
+此时 $e<1+\sqrt{10}=1+|z|$。
+故不能由实轴上的严格不等式推及整个右半平面。
+
+\paragraph{第9题：复三角函数无界。}
+沿虚轴 $z=\ii y$，由指数定义得
+$\sin(\ii y)=\ii(e^y-e^{-y})/2$，
+$\cos(\ii y)=(e^y+e^{-y})/2$。
+当 $y\to+\infty$ 两者模均趋无穷，所以都无界。
+这不否定它们在实轴上的模界或在任意固定水平带内有界。
+
+\paragraph{第10题：扇形中的一致连续性。}
+设 $0<R<\infty$，$f(z)=e^{-1/z^2}$。
+当 $|\arg z|\le\pi/6$ 时，
+$\operatorname{Re}(1/z^2)=|z|^{-2}\cos(2\arg z)
+\ge(2|z|^2)^{-1}$，故
+$|f(z)|\le e^{-1/(2|z|^2)}\to0$，且估计与角度无关。
+在闭扇形 $\{0\le |z|\le R,|\arg z|\le\pi/6\}$ 上
+将 $f(0)$ 定义为零，就得到连续函数。
+由紧集上的一致连续性，原开扇形上的限制一致连续。
+对更宽扇形 $|\arg z|<\pi/3$，固定 $\theta=5\pi/18$，
+则 $\cos2\theta<0$，沿 $z=re^{\ii\theta}$ 趋零，
+$|f(z)|=\exp(-r^{-2}\cos2\theta)\to\infty$。
+有界平面集合是全有界的，而一致连续映射保持全有界性，
+所以该无界像不可能来自一致连续函数。
+亦可比较 $re^{\ii\theta}$ 与正实点 $r$：
+距离趋零但两函数值之差的模趋无穷。
+
+\paragraph{第11题：宽为 $4\pi$ 的水平带到上半平面。}
+设 $-2\pi<\operatorname{Im}z<2\pi$。
+取 $w=\ii e^{z/4}$，其连续辐角为
+$\pi/2+\operatorname{Im}z/4\in(0,\pi)$，
+模遍历全部正数。反向若 $w=\rho e^{\ii\phi}$，
+$0<\phi<\pi$，则唯一逆像
+$z=4\ln\rho+4\ii(\phi-\pi/2)$ 属于原带。
+故所得映射为双全纯。
+
+\paragraph{第12题：垂直带到圆盘并归一化。}
+设 $|\operatorname{Re}z|<1$。
+$H(z)=e^{\pi\ii z/2}$ 将该带双射到右半平面，
+因为连续辐角 $\pi\operatorname{Re}z/2\in(-\pi/2,\pi/2)$，
+模为 $e^{-\pi\operatorname{Im}z/2}$。
+取右半平面到圆盘的变换并旋转，
+\[
+ f(z)=-\ii\frac{H(z)-1}{H(z)+1}
+       =\tan(\pi z/4).
+\]
+则 $f(0)=0$、$f'(0)=\pi/4>0$。
+右半平面内 $H+1\ne0$，各步双射，故符合要求。
+后续由 Schwarz 引理对两个归一化映射的复合及其逆
+即可证明此归一化映射唯一。
+
+\chapter{复积分}
+% source.md 2241--2280：实参数复积分。
+\section{复积分的定义与基本性质}
+对区间 $[a,b]$ 上实部、虚部 Riemann 可积的复值函数 $f$，
+定义 $\int_a^b f(t)\,dt=\int_a^b\operatorname{Re}f(t)\,dt+
+\ii\int_a^b\operatorname{Im}f(t)\,dt$。
+复线性、区间可加性及连续函数的微积分基本定理
+均由实分量的相应结论推出。
+若 $f$ 连续，则 $F(s)=\int_a^s f(t)\,dt$ 可微且 $F'=f$。
+若要使用 $\int_a^b F'(t)\,dt=F(b)-F(a)$，
+需保证 $F'$ 可积，例如 $F\in C^1$，不能仅凭可微断言。
+对积分 $I\ne0$，选择 $\theta$ 使 $I=e^{\ii\theta}|I|$，
+有
+$|I|=\int_a^b\operatorname{Re}(e^{-\ii\theta}f(t))\,dt
+\le\int_a^b|f(t)|\,dt$。若 $I=0$ 则不等式显然成立。
+对逐段 $C^1$ 路径 $\gamma:z(t)$ 及沿路径连续的 $f$，
+定义 $\int_\gamma f(z)\,dz=\int_a^b f(z(t))z'(t)\,dt$，
+因此
+\[
+ \left|\int_\gamma f(z)\,dz\right|
+ \le\int_a^b|f(z(t))|\,|z'(t)|\,dt
+ \le \max_{\gamma}|f|\,\ell(\gamma).
+\]
+末式即 ML 估计，其中 $\ell(\gamma)=\int_a^b|z'(t)|\,dt$。
+路径的正向重参数化不改变积分，反向则改变符号，
+证明均来自实参数积分的换元公式。
+
+
+% source.md 2281--2690：复积分、Green 公式、习题及绕数。
+\subsection{复微分形式与路径积分}
+对连续复值系数 $\phi,\psi$，令 $\omega=\phi\,dz+\psi\,d\bar z$。
+在逐段光滑路径 $\gamma:[a,b]\to G$ 上定义
+\[
+ \int_\gamma\omega
+ =\int_a^b\{\phi(\gamma(t))\gamma'(t)
+       +\psi(\gamma(t))\overline{\gamma'(t)}\}\,dt.
+\]
+它对被积形式及路径拼接均可加，对反向路径改变符号。
+若 $h\in C^1(G)$ 且 $\omega=dh$，
+由实参数链式法则，被积函数即 $(h\circ\gamma)'(t)$，
+故 $\int_\gamma\omega=h(\gamma(b))-h(\gamma(a))$。
+特别地全微分沿任意闭路径的积分为零。
+这里连续可微条件保证分段使用微积分基本定理是合法的。
+反向若连续一形式在区域内任意逐段光滑闭路径积分为零，
+则固定基点 $a$，定义 $h(z)=\int_a^z\omega$，
+积分与路径无关。沿坐标方向取短线段差商，
+得到 $h_x=\phi+\psi$、$h_y=\ii(\phi-\psi)$。
+二者连续，故 $h\in C^1$ 且 $dh=\omega$。
+
+\paragraph{积分与极限、级数及重复积分。}
+若 $f_n$ 在固定逐段光滑路径 $\gamma$ 上一致收敛到 $f$，
+且各项连续，则由 ML 估计
+\[
+ \left|\int_\gamma f_n\,dz-\int_\gamma f\,dz\right|
+ \le\ell(\gamma)\sup_\gamma|f_n-f|\longrightarrow0 .
+\]
+参数趋近的极限同理；对级数使用部分和即得逐项积分公式。
+若 $F(w,z)$ 在两条逐段光滑曲线像的乘积上连续，
+把曲线参数分别记为 $s,t$，则重复积分的被积函数为
+$F(w(s),z(t))w'(s)z'(t)$。
+在有限个分段矩形上由实二重积分的 Fubini 定理，
+两次积分次序可交换。仅有逐点收敛时不能直接应用前一结论。
+
+\paragraph{例3.1.5：折线路径上的非全纯被积函数。}
+$f(z)=|z|^2-1$，路径先沿实轴由零到一，
+再沿竖直线段由一到 $1+\ii$。
+第一段 $z=t$，$0\le t\le1$；
+第二段 $z=1+\ii s$，$0\le s\le1$。
+因此
+\[
+ \int_\gamma (|z|^2-1)\,dz
+ =\int_0^1(t^2-1)\,dt+\ii\int_0^1s^2\,ds
+ =-\frac23+\frac{\ii}3 .
+\]
+该计算不使用全纯原函数；一般而言此积分依赖路径。
+
+\paragraph{例3.1.6：圆周上的整数幂积分。}
+对避开 $c$ 的路径，可沿参数选取连续辐角 $\theta(t)$，
+写成 $z=c+r(t)e^{\ii\theta(t)}$，$r(t)>0$。
+在光滑分段上
+$dz=e^{\ii\theta}(r'+\ii r\theta')\,dt$，
+$d\bar z=e^{-\ii\theta}(r'-\ii r\theta')\,dt$。
+注意沿参数的辐角未必是曲线像集上单值的函数。
+在正向圆周 $|z-c|=r$，$r>0$，对任意整数 $n$，
+\[
+ \oint_{|z-c|=r}(z-c)^n\,dz
+ =\ii r^{n+1}\int_0^{2\pi}e^{\ii(n+1)t}\,dt
+ =\begin{cases}2\pi\ii,&n=-1,\\0,&n\ne-1.\end{cases}
+\]
+顺时针方向时结果反号，半径并不要求为一。
+
+\subsection{面积分与外积}
+对可积的复值函数 $f=u+\ii v$，定义
+$\int_G f\,dA=\int_Gu\,dA+\ii\int_Gv\,dA$，
+其中 $dA=dx\,dy$。复线性与
+$|\int_G f\,dA|\le\int_G|f|\,dA$ 由实积分性质得到。
+使用 Riemann 积分时，可先假设 $G$ 为有界 Jordan 可测集
+且被积函数在闭包连续；一般开域上的积分还须检查可积性。
+
+\paragraph{例3.1.7：单位圆盘上的混合幂。}
+对非负整数 $m,n$，极坐标给出
+\[
+ \int_{|z|\le1}z^m\bar z^n\,dA
+ =\int_0^1r^{m+n+1}\,dr\int_0^{2\pi}
+             e^{\ii(m-n)\theta}\,d\theta
+ =\begin{cases}0,&m\ne n,\\
+ \pi/(m+1),&m=n.\end{cases}
+\]
+原识别稿的对角项写为 $2\pi/(2m+1)$，
+遗漏了极坐标面积 Jacobian 中的因子 $r$。
+取 $m=n=0$ 时正确答案为单位圆盘面积 $\pi$，
+也是直接的量纲核对。
+
+外积满足 $dx\wedge dx=dy\wedge dy=0$，
+$dy\wedge dx=-dx\wedge dy$。故对
+$\omega_1=A\,dx+B\,dy$、$\omega_2=C\,dx+D\,dy$，
+有 $\omega_1\wedge\omega_2=(AD-BC)\,dx\wedge dy$。
+尤其
+\[
+ dz\wedge d\bar z=-2\ii\,dx\wedge dy,\qquad
+ d\bar z\wedge dz=2\ii\,dx\wedge dy .
+\]
+在标准正向坐标下 $\int_G h\,dz\wedge d\bar z=-2\ii\int_Gh\,dA$。
+外积不是普通乘积，不能交换两个微分而不改变符号。
+
+\subsection{Green 公式及 Cauchy--Pompeiu 公式}
+\begin{theorem}[Green 公式的复形式]
+设 $G$ 为有界区域，边界由有限条互不相交的逐段光滑
+简单闭曲线构成，取区域在左侧的正向。
+若 $f,g$ 在 $\overline G$ 的开邻域上为 $C^1$ 函数，则
+\[
+ \int_{\partial G}(f\,dz+g\,d\bar z)
+ =\int_G(g_z-f_{\bar z})\,dz\wedge d\bar z
+ =2\ii\int_G(f_{\bar z}-g_z)\,dA .
+\]
+\end{theorem}
+\begin{proof}
+将 $\omega=f\,dz+g\,d\bar z$ 写为
+$(f+g)\,dx+\ii(f-g)\,dy$。
+实 Green 公式分别作用于实部与虚部，
+得到积分密度 $\ii(f_x-g_x)-(f_y+g_y)$。
+利用 Wirtinger 导数定义，这正是 $2\ii(f_{\bar z}-g_z)$。
+另一方面 $d\omega=df\wedge dz+dg\wedge d\bar z
+=(g_z-f_{\bar z})\,dz\wedge d\bar z$，
+由面积元关系得到同一公式。
+原识别稿中末行误写了 $f_z$ 及 $dz\wedge dz$，
+后者恒为零，不能与 Green 公式相容。
+\end{proof}
+特别地若 $f$ 为 $C^1$ 全纯函数，则 $f_{\bar z}=0$，
+故 $\int_{\partial G}f\,dz=0$。
+对于有内孔的区域，外边界逆时针、内边界顺时针，
+不可把每条边界都取逆时针后仍使用上述公式。
+
+\begin{theorem}[Cauchy--Pompeiu 积分公式]
+在上述区域条件下，若 $f\in C^1$ 于 $\overline G$ 的邻域，
+则每个 $a\in G$ 满足
+\[
+ f(a)=\frac1{2\pi\ii}\int_{\partial G}
+              \frac{f(\zeta)}{\zeta-a}\,d\zeta
+       -\frac1\pi\int_G\frac{f_{\bar\zeta}(\zeta)}{\zeta-a}\,dA(\zeta).
+\]
+\end{theorem}
+\begin{proof}
+取 $\varepsilon>0$ 使闭圆盘 $\overline B(a,\varepsilon)\subset G$，
+在挖去圆盘的区域上应用 Green 公式于
+$f(\zeta)/(\zeta-a)\,d\zeta$。由于 $\zeta\ne a$ 时
+$\partial_{\bar\zeta}(1/(\zeta-a))=0$，得到
+\[
+ \int_{\partial G}\frac{f(\zeta)}{\zeta-a}\,d\zeta
+ -\int_{|\zeta-a|=\varepsilon}\frac{f(\zeta)}{\zeta-a}\,d\zeta
+ =2\ii\int_{G\setminus\overline B(a,\varepsilon)}
+                  \frac{f_{\bar\zeta}(\zeta)}{\zeta-a}\,dA.
+\]
+小圆按逆时针写出，故前面是减号。
+小圆积分除以 $2\pi\ii$ 后与 $f(a)$ 的差的模
+至多为 $\sup_{|\zeta-a|=\varepsilon}|f(\zeta)-f(a)|$，趋零。
+又 $f_{\bar\zeta}$ 有界，核 $|\zeta-a|^{-1}$ 局部可积，
+因为 $\int_{B(a,\varepsilon)}|\zeta-a|^{-1}dA=2\pi\varepsilon$。
+所以挖孔的面积分确实趋于整个区域上的积分。
+整理得到公式。若 $f$ 全纯，则第二项为零，
+退化为相应的 Cauchy 积分公式。
+\end{proof}
+
+\section{复积分习题复审（第1--10题）}
+\paragraph{第1题：三条路径比较。}
+从 $-\ii$ 到 $\ii$ 的直线段写为 $z=\ii t$，$-1\le t\le1$，
+有 $\int |z|\,dz=\ii\int_{-1}^1|t|dt=\ii$。
+右半或左半单位圆周上 $|z|=1$，故积分均为
+$\int dz=\ii-(-\ii)=2\ii$。
+这表明非全纯被积函数的积分不能仅由端点决定。
+
+\paragraph{第2题：实部函数的积分。}
+正向单位圆上，$z=e^{\ii t}$，$\operatorname{Re}z=\cos t$，
+故 $\int\operatorname{Re}z\,dz
+=\ii\int_0^{2\pi}\cos t\,e^{\ii t}dt=\pi\ii$。
+线段 $z=z_1+t(z_2-z_1)$、$0\le t\le1$ 上，
+实部为 $\operatorname{Re}z_1+t\operatorname{Re}(z_2-z_1)$，
+所以积分为
+$(z_2-z_1)(\operatorname{Re}z_1+\operatorname{Re}z_2)/2$。
+
+\paragraph{第3题：半圆环边界。}
+原图3.1的具体内外半径及方向尚未核验，先给出通用解。
+设半圆环为 $r<|z|<R,\alpha<\arg z<\alpha+\pi$，
+$0<r<R$，取正向边界。
+圆弧上 $z/\bar z=e^{2\ii\theta}$，
+外弧与反向内弧积分之和为
+$(R-r)(e^{3\ii(\alpha+\pi)}-e^{3\ii\alpha})/3$。
+两条径向边分别为 $e^{3\ii\alpha}(R-r)$
+及 $e^{3\ii(\alpha+\pi)}(r-R)$。
+相加得
+\[
+ \int_{\partial G}\frac{z}{\bar z}\,dz
+ =\frac43(R-r)e^{3\ii\alpha}.
+\]
+上半圆环对应 $\alpha=0$，反向边界则结果取负。
+待原图确认后再代入其参数，不猜测具体数值。
+
+\paragraph{第4题：面积的边界积分表示。}
+设 $C$ 为正向逐段光滑简单闭曲线，内部面积 $S$。
+由 Green 公式 $\oint_Cx\,dy=S$、$\oint_C y\,dx=-S$；
+而 $\oint_Cx\,dx=\oint_Cy\,dy=0$，因为为全微分。
+因此
+\[
+ \oint_C x\,dz=\ii S,\quad
+ \oint_C y\,dz=-S,\quad
+ \oint_C\bar z\,dz=2\ii S.
+\]
+若取负向，则所有结果反号。题面若不说明方向必须补充。
+
+\paragraph{第5题：路径积分估计。}
+在 $|z|=1$ 上，
+$|\sin z|\le\sum_{n\ge0}1/(2n+1)!=\sinh1<e$，
+故 ML 估计给出 $|\oint\sin z\,dz/z^2|\le2\pi\sinh1<2\pi e$。
+半径二的第一象限圆弧长度为 $\pi$，
+且 $|1+z^2|\ge |z|^2-1=3$，所以
+$|\int_\gamma dz/(1+z^2)|\le\pi/3$。
+两估计均不依赖积分方向。
+
+\paragraph{第6题：复积分分部积分。}
+若 $F'=f,G'=g$，则 $(FG)'=fG+Fg$。
+沿路径使用原函数积分公式，
+$\int_\gamma fG\,dz=F(\gamma(b))G(\gamma(b))
+-F(\gamma(a))G(\gamma(a))-\int_\gamma Fg\,dz$。
+路径可以分段光滑，无需整体光滑或单射。
+
+\paragraph{第7题：螺线上的全微分。}
+$\omega=\bar z\,dz+z\,d\bar z=d|z|^2$。
+路径 $z(t)=te^{\ii t}$，$0\le t\le4\pi$，
+故积分为 $|z(4\pi)|^2-|z(0)|^2=16\pi^2$。
+不需要直接展开螺线的复微分。
+
+\paragraph{第8题：全纯映射的重数面积公式。}
+设 $f(z)=\sum_{n\ge1}a_nz^n$ 在闭圆盘邻域全纯，
+且 $f$ 非恒定。其实 Jacobian 为 $|f'|^2$；
+由带重数的面积换元公式，像面积（按原像个数计重）为
+$\int_{|z|<r}|f'(z)|^2\,dA$。
+导数幂级数在闭圆盘一致绝对收敛，故可逐项积分乘积。
+由圆盘混合幂的正交性，
+\[
+ \int_{|z|<r}|f'(z)|^2\,dA
+ =\sum_{n\ge1}n^2|a_n|^2\frac{\pi r^{2n}}n
+ =\pi\sum_{n\ge1}n|a_n|^2r^{2n}.
+\]
+临界点及边界的像为零面积集，不影响积分。
+若 $f$ 恒定，像面积与右端均为零，单独处理即可。
+重数面积不能无条件等同于像集合的普通面积。
+
+\paragraph{第9题：单位圆盘上的二形式积分。}
+令 $z=\rho e^{\ii\theta}$，$dz\wedge d\bar z=-2\ii\rho\,d\rho\,d\theta$。
+于是
+\[
+ \int_D\frac{1+z}{1+|z|^2}\,dz\wedge d\bar z
+ =-2\ii\int_0^1\frac{\rho}{1+\rho^2}\,d\rho
+               \int_0^{2\pi}(1+\rho e^{\ii\theta})\,d\theta
+ =-2\pi\ii\ln2.
+\]
+这里按二维单位圆盘理解题中的 $D$，不是圆周。
+
+\paragraph{第10题：椭圆区域的一阶矩。}
+若椭圆以原点为中心，则由中心对称性，
+$\int_E\bar z\,dA=0$。
+更一般若中心为 $c$、长短全轴长为 $a,b$，
+令 $z=c+\zeta$，对称性使 $\int_{E-c}\bar\zeta\,dA=0$，
+故 $\int_E\bar z\,dA=\bar c\,\pi ab/4$。
+若 $a,b$ 指半轴长，则系数改为 $\pi ab$。
+原识别题面未说明中心，故仅给轴长不能唯一确定该积分。
+
+\section{绕数与同伦}
+对不经过 $c$ 的逐段光滑路径 $\gamma$，
+取连续极坐标 $\gamma(t)-c=\rho(t)e^{\ii\theta(t)}$。
+直接积分得到
+\[
+ \int_\gamma\frac{dz}{z-c}
+ =\ln\frac{\rho(b)}{\rho(a)}+\ii(\theta(b)-\theta(a)).
+\]
+若路径闭合，第一项为零，第二项为 $2\pi\ii$ 的整数倍，
+从而 $\operatorname{Ind}(\gamma,c)=(2\pi\ii)^{-1}\int_\gamma dz/(z-c)$。
+对于连续闭曲线可直接以辐角改变量定义绕数，
+无需假设其路径积分已存在。
+固定闭曲线时，绕数关于补集中的 $c$ 局部常值：
+逐段光滑时可由积分核的局部一致连续性与整数性得出。
+在无界分支绕数为零，因为 $c$ 充分远时积分模趋零。
+逆向闭曲线绕数取负，拼接绕数相加。
+
+平面区域若对任意内部闭曲线及外部有限点的绕数均为零，
+称满足绕数形式的单连通条件。
+若球面补集连通，则补集包含无穷远点且位于每条内部闭曲线
+补集的同一个连通分支中，故绕数为零。
+这一条件与通常的闭曲线可缩定义的等价性需要相应平面拓扑结论，
+不能直接把两个定义的等价作为已证明事实。
+
+\begin{theorem}[绕数的同伦不变性]
+若连续闭曲线 $\gamma_0,\gamma_1$ 在避开 $c$ 的区域中同伦，
+则关于 $c$ 的绕数相等。
+\end{theorem}
+\begin{proof}
+同伦是连续映射 $H:[0,1]^2\to G$，
+满足 $H(t,0)=\gamma_0(t)$、$H(t,1)=\gamma_1(t)$，
+并且对所有 $s$ 有 $H(0,s)=H(1,s)$。
+最后一个条件不可遗漏，否则中间路径未必闭合。
+若两闭曲线 $\gamma,\lambda$ 满足
+$\sup_t|\gamma(t)-\lambda(t)|<\min_t|\gamma(t)-c|$，
+则 $(\lambda-c)/(\gamma-c)$ 位于右半平面，
+故绕零数为零。由乘积辐角改变量相加，
+$\operatorname{Ind}(\lambda,c)=\operatorname{Ind}(\gamma,c)$。
+现在同伦像是避开 $c$ 的紧集，与 $c$ 的距离 $\delta>0$。
+由一致连续性，将 $s$ 区间充分细分，
+使相邻两条闭曲线的逐点距离统一小于 $\delta$。
+反复应用上述近邻引理，得到首尾两曲线绕数相同。
+\end{proof}
+
+
+% source.md 2691--3120：单连通、对数及幂的解析分支。
+\subsection{单连通与对数的积分构造}
+若区域 $G$ 内每条闭曲线都能在 $G$ 内收缩为一点，
+则由绕数的同伦不变性，它关于任意外点 $c$ 的绕数为零，
+即满足本书采用的绕数形式单连通条件。
+反之涉及平面区域的拓扑等价定理，这里只使用已证明的方向。
+
+更一般地固定 $c\notin G$，并假设所有内部闭路径关于 $c$ 的绕数为零。
+固定 $z_0\in G$ 和一个数 $L_0$，使 $e^{L_0}=z_0-c$。
+定义
+\[
+ L(z)=L_0+\int_{z_0}^z\frac{d\zeta}{\zeta-c}.
+\]
+区域可用折线连接任意两点；两个积分路径拼接成闭路径后，
+积分之差为 $2\pi\ii$ 乘绕数，因而为零。
+故 $L$ 定义明确。对充分小的 $h$，连接 $z,z+h$ 的线段在 $G$ 内，
+从而
+\[
+ \frac{L(z+h)-L(z)}h
+ =\int_0^1\frac{dt}{z+th-c}\longrightarrow\frac1{z-c}.
+\]
+因此 $L$ 全纯。由 $(e^{-L}(z-c))'=0$ 和基点初值，
+得 $e^{L(z)}=z-c$。
+沿任一路径的极坐标积分亦给出
+$L(z)=\ln|z-c|+\ii\Theta(z)$，
+其中 $\Theta$ 是由初始辐角连续延拓得到的实函数。
+特别地 $\Theta$ 可微，不只是逐点任选辐角值。
+
+反过来，若 $L$ 是解析对数，则 $L'=1/(z-c)$，
+故闭路径积分为零。若只有连续辐角 $\Theta$，
+局部与通常的光滑辐角只差 $2k\pi$，也自然是光滑的。
+于是对固定外点，解析对数存在、连续辐角存在、
+全部内部闭曲线关于该点绕数为零，三者等价。
+在连通域上两个对数分支之差属于 $2\pi\ii\mathbb Z$，
+由连续性为常数，故给定一点的对数值即唯一确定分支。
+这里单连通是充分条件，不是固定外点对数分支存在的必要条件。
+
+\paragraph{例3.2.6：两种割线上的边界值。}
+负实轴割线域上的归一化 $L(\ii)=\pi\ii/2$
+对应 $\Theta\in(-\pi,\pi)$。
+对 $x<0$，分别由上、下半平面趋近时，
+$L(x+\ii0)=\ln|x|+\pi\ii$，
+$L(x-\ii0)=\ln|x|-\pi\ii$。
+而正实轴割线域上同一初值对应 $\Theta\in(0,2\pi)$。
+此时负实轴在域内，两侧极限同为 $\ln|x|+\pi\ii$；
+对 $x>0$，上岸为 $\ln x$，下岸为 $\ln x+2\pi\ii$。
+故割线不是函数自身所有点都发生跳跃的位置，
+而是所选解析分支的定义域边界。
+
+\paragraph{例3.2.7：对数的条带像。}
+割去辐角为 $\alpha$ 的闭射线（含零点），
+对数的每个单值分支将其双全纯映到条带
+$\alpha+2k\pi<\operatorname{Im}w<\alpha+2(k+1)\pi$。
+沿射线改变模，$\operatorname{Re}w=\ln|z|$ 遍历整个实轴；
+旋转射线改变虚部。由指数函数的逆关系可证满射及单射。
+主对数将负实轴割线域映到 $|\operatorname{Im}w|<\pi$，
+将上半平面映到 $0<\operatorname{Im}w<\pi$。
+原识别稿将 $\arg\ii$ 写成 $\operatorname{Re}L(\ii)$，
+实际应为 $\operatorname{Im}L(\ii)$。
+
+\subsection{两个支点的对数与非单连通单值域}
+设 $p\ne q$，且 $G$ 不含两点。
+函数 $(z-p)/(z-q)$ 的解析对数存在当且仅当
+每条内部闭曲线关于 $p,q$ 的绕数相等。
+证明：其对数导数为
+$1/(z-p)-1/(z-q)$，沿闭曲线积分为两绕数之差乘 $2\pi\ii$。
+若周期积分为零，固定基点并积分此对数导数，
+再由求导及初值证明指数确为给定商。
+若有对数，则周期积分必为零。
+特别地，去掉连接 $p,q$ 的简单紧弧 $\lambda$ 后，
+任意不穿过弧的闭曲线关于弧上各点的绕数相等，
+所以商的对数在该补域存在，尽管该平面域通常不单连通。
+在无穷远局部坐标中该商趋一且解析无零，
+故无穷远不是这个对数的支点；有限支点为 $p,q$。
+
+\paragraph{例3.2.8：线段外的对数分支值。}
+设 $G=\mathbb C\setminus[-1,1]$，要求
+$L=\log((z+1)/(z-1))$ 且 $L(\ii)=-\pi\ii/2$。
+令 $T(z)=(z+1)/(z-1)$。
+对 $z=x+\ii y$，$\operatorname{Im}T=-2y/|z-1|^2$。
+实线段 $[-1,1]$ 的球面像为非正实轴（含无穷远）。
+因此 $T(G)$ 为负实轴割线平面去掉点一，
+该点对应原变量的无穷远。
+主对数 $\operatorname{Log}T(z)$ 符合初值，
+由唯一性即为所求分支。
+代入 $z=-\ii$，$T(-\ii)=\ii$，故 $L(-\ii)=\pi\ii/2$。
+这避免了原识别稿辐角增量中 $3\pi/4$ 与 $3\pi/2$ 的混写。
+当 $z\to\infty$，$T(z)\to1$，故 $L(z)\to0$。
+
+\subsection{一般幂函数的解析分支}
+在对数分支 $L$ 的定义域上，定义 $F=e^{\eta L}$，
+其中 $\eta\in\mathbb C$ 固定。则
+$F'=\eta F/(z-c)=\eta e^{(\eta-1)L}$，
+最后等式的两次幂必须采用同一对数分支。
+当 $\eta=m/n$ 为既约有理数、$n\ge1$ 时，
+改变 $L$ 为 $L+2k\pi\ii$ 使 $F$ 乘
+$e^{2\pi\ii km/n}$；由于互素，恰有 $n$ 个不同分支。
+若 $\eta$ 不为有理实数，则不同整数 $k$ 产生不同分支。
+在不一定存在对数的区域上，解析根式或有理幂仍可能存在：
+要求沿闭曲线的延拓乘子为一即可。
+整数幂的分支唯一，不应称零点为分支点。
+
+\paragraph{例3.2.9：两个平方根。}
+在负实轴割线域，选 $\Theta\in(-\pi,\pi)$，
+两个分支为 $\pm\sqrt{|z|}e^{\ii\Theta/2}$。
+它们分别满足 $W(1)=1$ 与 $W(1)=-1$。
+两分支之商恒为 $-1$，不能在域内连续切换。
+
+\paragraph{实指数幂映射的单叶区间。}
+设 $\eta\in\mathbb R\setminus\{0\}$，
+在扇形 $a<\arg(z-c)<b$ 选连续辐角。
+若两点同像，则模相等且 $\eta$ 倍辐角差为 $2k\pi$。
+当 $|\eta|(b-a)\le2\pi$ 时，开扇形内只能 $k=0$，
+故单叶；逆由模的 $1/\eta$ 次幂与辐角除以 $\eta$ 构造。
+像扇形张角为 $|\eta|(b-a)$（不是原识别稿的指数形式）。
+若 $\eta<0$，两边界方向顺序交换。
+等号时像为裂纹平面；$\eta=0$ 为常值函数，不能双全纯。
+
+\paragraph{例3.2.10：角域归一化到圆盘。}
+令 $a=e^{3\pi\ii/8}$，在 $0<\arg z<3\pi/4$ 选定连续辐角，
+令 $g=(z^{4/3}-\ii)/(z^{4/3}+\ii)$。
+幂映射先到上半平面，继而 Cayley 变换到圆盘，
+故 $g$ 双全纯，且 $g(a)=0$。
+由链式法则
+\[
+ g'(a)=\frac{2\ii(4/3)a^{1/3}}{(2\ii)^2}
+      =\frac23e^{-3\pi\ii/8}.
+\]
+原识别稿将模误写为 $4/3$。
+若要求常用的归一化 $f'(a)>0$，则唯一解为
+$f=e^{3\pi\ii/8}g$，导数为 $2/3$。
+若按识别文字严格要求 $\arg f'(a)>0$，
+则该答案的辐角为零，并不满足严格不等式；
+应取 $f=e^{\ii\beta}g$，使主辐角
+$\operatorname{Arg}(e^{\ii(\beta-3\pi/8)})>0$，
+例如 $\beta=7\pi/8$ 时导数为 $2\ii/3$。
+后一条件不唯一，原题文字仍待原页确认。
+
+\section{单值分支与共形映射习题复审（第1--10题）}
+\paragraph{第1题：四个区域的单连通性。}
+(1) 水平带 $|\operatorname{Im}z|<\pi$ 是凸域，闭曲线可直线收缩，故单连通。
+(2) 从该带删去非正实轴后仍为连通开域，可绕割线右端连接两侧；
+球面补集连通，因为割线和条带外部均在无穷远相接，故单连通。
+(3) 右半平面删去 $[1,5]$ 后非单连通，
+例如以三为心、半径 $5/2$ 的圆周关于三的绕数为一。
+(4) $0<|z|<2$ 非单连通，单位圆关于零的绕数为一。
+
+\paragraph{第2题：单连通的辐角判定。}
+若满足绕数定义的单连通条件，
+对任意外点 $c$ 由前述积分构造得到光滑辐角。
+反之若每个外点有可微辐角 $\Theta_c$，
+沿内部闭路径的辐角首尾相等，故所有外点绕数为零。
+这正是本书的单连通条件；不额外引用未证明的拓扑逆定理。
+
+\paragraph{第3题：例3.2.8的边界值。}
+$T(z)=(z+1)/(z-1)$ 在 $z\to0$ 时趋 $-1$，
+由上半平面趋近时 $\operatorname{Im}T<0$，
+故主对数趋 $-\pi\ii$；由下方趋近时趋 $\pi\ii$。
+在无穷远 $T\to1$，故对数趋零。
+注意分式线性变换交换了所对应的两岸。
+
+\paragraph{第4题：四个候选对数域。}
+$\log(z^2-1)$ 的分支存在要求每条闭曲线关于 $-1,1$
+的绕数之和为零，且定义域不含两零点。
+(1) 删去两条向外的实射线，两个零点均与无穷远连通，
+绕数分别为零，故存在。
+(2) 只删去非负实轴，仍含 $-1$，不可能存在。
+(3) 删去线段 $[-1,1]$ 后，半径二的正向圆周关于两点
+绕数均为一，和为二，故不存在。
+(4) 删去 $(-\infty,1]$，两零点均在与无穷远相连的割线上，
+故存在。第3种虽无对数，却可有平方根分支。
+
+\paragraph{第5题：割去正虚轴的对数。}
+在域 $\mathbb C\setminus\{\ii t:t\ge0\}$ 上要求 $L(1)=2\pi\ii$，
+应选 $\Theta\in(\pi/2,5\pi/2)$。
+于是 $L(e)=1+2\pi\ii$、$L(-2)=\ln2+\pi\ii$、
+$L(-\ii)=3\pi\ii/2$。各值的指数均为原数，
+且辐角严格落在指定区间。
+
+\paragraph{第6题：线段外的平方根。}
+$G=\mathbb C\setminus[-1,1]$ 上任意闭曲线关于两端点
+绕数相等，故 $z^2-1$ 的绕数为偶数。
+沿任一路径连续选取平方根，闭曲线延拓乘子为一，
+所以可构造两个全纯平方根。
+也可利用例3.2.8的 $L$ 写
+$W(z)=(z-1)e^{L(z)/2}$，直接核对 $W^2=z^2-1$。
+该分支在无穷远满足 $W(z)/z\to1$。
+
+\paragraph{第7题：正实轴割线上的平方根。}
+要求 $W(-1)=-\ii$，选择 $\Theta\in(0,2\pi)$ 后
+$W(z)=-\sqrt{|z|}e^{\ii\Theta/2}$。
+所以 $W(-4)=-2\ii$、$W(\ii)=-e^{\pi\ii/4}$、
+$W(-\ii)=-e^{3\pi\ii/4}=e^{-\pi\ii/4}$。
+逐个平方可核验，且三值采用同一分支。
+
+\paragraph{第8题：四组双全纯构造。}
+记 $C(\xi)=(\xi-\ii)/(\xi+\ii)$，
+它将上半平面双射到圆盘。
+\begin{enumerate}
+\item 两圆交叠域 $|z-1|<1,|z-\ii|<1$。
+令 $T=z/(1+\ii-z)$，两交点 $0,1+\ii$ 映为零和无穷。
+两圆弧分别映成辐角 $\pm\pi/4$ 的射线：
+代入逆式 $z=(1+\ii)T/(1+T)$ 并展开，
+两不等式等价于 $\operatorname{Re}T>|\operatorname{Im}T|$。
+故 $\xi=(e^{\pi\ii/4}T)^2$ 双射到上半平面，
+所求 $f=C(\xi)$。原题称月牙形，但文字条件确定的是两圆交集。
+\item $0<\arg z<\alpha,\ |z|<1$，$0<\alpha<2\pi$。
+令 $s=z^{\pi/\alpha}$，采用所给辐角分支，
+则 $s$ 双射到上半单位圆盘。
+$T=(1+s)/(1-s)$ 双射到第一象限，再平方得上半平面。
+故 $f=C(T^2)$，所有中间步骤均有唯一逆像。
+\item $-\pi/2<\operatorname{Re}z<\pi/2,\operatorname{Im}z>0$。
+取 $w=\sin z=\cosh(-\ii z+\pi\ii/2)$。
+中间变量 $u=-\ii z+\pi\ii/2$ 在右半水平带
+$\operatorname{Re}u>0,0<\operatorname{Im}u<\pi$。
+$X=e^u$ 在上半圆外域 $|X|>1,\operatorname{Im}X>0$。
+映射 $(X+X^{-1})/2$ 到上半平面；
+对任一上半平面点 $w$，方程 $X^2-2wX+1=0$
+恰有一个根模大于一（无单位圆根，两根积为一），
+且 $\operatorname{Im}w=(|X|-|X|^{-1})\sin(\arg X)/2>0$
+迫使该根在上半平面。故满射且单射。
+\item 第一象限到圆盘，使 $1+\ii\mapsto0$、$0\mapsto1$。
+先平方到上半平面，$1+\ii$ 的平方为 $2\ii$。
+所求 $f(z)=(2\ii-z^2)/(z^2+2\ii)$。
+在边界零点连续延拓为一，满足归一化。
+\end{enumerate}
+
+\paragraph{第9题：圆盘与半圆盘到水平带。}
+\begin{enumerate}
+\item 令 $T=(1+z)/(1-z)$，圆盘双射到右半平面。
+取该半平面上辐角 $(-\pi/2,\pi/2)$ 的对数，
+$w=(\operatorname{Log}T)/\pi+\ii/2$，
+像为 $0<\operatorname{Im}w<1$。
+$z\to-1$ 对应实部趋负无穷，$z\to1$ 对应正无穷；
+$z=\ii$ 的边界值为 $\ii$。两个无穷端在球面上同为无穷远，
+但在条带的端点意义下需分别注明。
+\item 直径 $[0,1]$ 的上半圆盘。
+$T=z/(1-z)$ 的实部为 $(x-|z|^2)/|1-z|^2>0$，
+虚部为 $y/|1-z|^2>0$，故双射到第一象限。
+取 $w=2\operatorname{Log}T$，其中 $0<\arg T<\pi/2$。
+像为 $0<\operatorname{Im}w<\pi$。
+边界点 $0,1$ 分别对应实部趋负、正无穷，
+$z=1/2$ 时 $T=1$，边界值为零。
+\end{enumerate}
+
+\paragraph{第10题：四个裂纹域。}
+\begin{enumerate}
+\item 单位圆盘删去 $[0,1)$。取辐角 $(0,2\pi)$ 的平方根
+$s=\sqrt z$，得上半单位圆盘，再令
+$w=((1+s)/(1-s))^2$，即上半平面。
+\item 上半平面去掉 $\{\ii y:y\ge h\}$，$h>0$。
+平方 $s=z^2$ 后像为
+$\mathbb C\setminus((-\infty,-h^2]\cup[0,\infty))$。
+令 $\xi=s/(s+h^2)$，两裂纹的像合为非负实轴，
+其中 $\xi=1$ 对应原无穷远，亦在割线上。
+因此 $\xi$ 双射到 $\mathbb C\setminus[0,\infty)$。
+选 $\arg\xi\in(0,2\pi)$ 的平方根，答案为
+$w=-\sqrt{z^2/(z^2+h^2)}$，双射到下半平面。
+\item $0<\operatorname{Re}z<1$ 删去
+$\{1/2+\ii y:y\ge h\}$。
+先令 $s=e^{\pi\ii z}$，像为上半平面去掉
+从零到 $\ii a$ 的虚轴线段，其中 $a=e^{-\pi h}>0$。
+平方并平移后 $s^2+a^2$ 双射到正实轴割线平面，
+取辐角 $(0,2\pi)$ 的平方根得到
+$w=\sqrt{e^{2\pi\ii z}+e^{-2\pi h}}$。
+\item $\mathbb C\setminus[-1,1]$ 到单位圆外。
+取第6题的平方根 $W$，使 $W(z)/z\to1$。
+则 $w=z+W(z)$，满足 $w+w^{-1}=2z$。
+它不为零，也不能模为一，否则 $z$ 将在 $[-1,1]$。
+因源域连通且在无穷远附近 $w\sim2z$，故始终 $|w|>1$。
+反向每个 $|w|>1$ 对应 $z=(w+w^{-1})/2$，
+该点不在割线，且方程的另一根为 $1/w$，模小于一。
+于是得到双全纯逆，普通平面下两域均不含无穷远。
+\end{enumerate}
+
+
+\chapter{全纯函数与亚纯函数}
+% source.md 3121--3740：Cauchy 积分理论及零极点。
+\section{Cauchy 积分理论}
+\subsection{不依赖导数连续性的积分定理}
+前章 Green 公式和 Cauchy--Pompeiu 公式要求 $C^1$ 正则性。
+按本书定义，全纯仅要求区域内每点复可导。
+为避免在证明高阶导数之前预设 $f'$ 连续，先补 Goursat 定理。
+\begin{theorem}[Goursat 三角形定理]
+若闭三角形 $T$ 包含于开域 $G$，$f$ 在 $G$ 全纯，
+则 $\int_{\partial T}f(z)\,dz=0$。
+\end{theorem}
+\begin{proof}
+记 $I(T)$ 为正向边界积分，周长为 $L$，直径为 $d$。
+连接三边中点，四个小三角形的公共边积分两两抵消。
+故至少一个子三角形 $T_1$ 满足 $|I(T_1)|\ge|I(T)|/4$。
+反复选取，得到套叠闭三角形 $T_n$，
+其直径为 $d/2^n$、周长为 $L/2^n$，
+且 $|I(T_n)|\ge4^{-n}|I(T)|$。
+闭集套交集为一点 $a\in T$。由在 $a$ 处的复可导性，
+$f(z)=f(a)+f'(a)(z-a)+R(z)$，当 $z$ 充分接近 $a$ 时
+$|R(z)|\le\varepsilon|z-a|$。
+常数项及一次项均有显式原函数，闭路积分为零。
+充分大的 $n$ 有
+\[
+ |I(T)|\le4^n|I(T_n)|
+ \le4^n\varepsilon(d/2^n)(L/2^n)=\varepsilon dL .
+\]
+由于 $\varepsilon>0$ 任意，故积分为零。
+全程没有使用 $f'$ 连续。
+\end{proof}
+在任一圆盘 $B\subset G$ 中取基点 $a$，
+定义 $P(z)=\int_{[a,z]} f(\zeta)\,d\zeta$。
+三角形定理给出
+$P(z+h)-P(z)=\int_{[z,z+h]} f(\zeta)\,d\zeta$。
+连续性使该差商趋于 $f(z)$，所以 $P'=f$。
+因此 $f$ 在圆盘内有原函数，其闭路积分为零。
+这一构造也适用于连续且所有三角形边界积分为零的函数。
+
+\paragraph{辅助结论：单点处连续。}
+若 $g$ 在圆盘内连续，且除一点 $a$ 外全纯，
+则每个闭三角形边界积分为零。
+若三角形含 $a$，连接 $a$ 与顶点分割，使 $a$ 成为
+各相关非退化子三角形的顶点。
+截去顶点附近的相似小三角形，余下四边形分成两个闭三角形。
+由 Goursat 定理，原积分等于截去的小三角形积分，
+其模受 $g$ 的局部上界与小周长乘积控制，趋于零。
+因而 $g$ 在圆盘内有原函数；这里尚未用 Morera 定理。
+
+\subsection{Cauchy 圆周公式与高阶导数}
+\begin{theorem}
+若 $f$ 在闭圆盘 $\overline B(c,r)$ 的邻域全纯，
+则 $|z-c|<r$ 时
+\[
+ f(z)=\frac1{2\pi\ii}\oint_{|\zeta-c|=r}
+                     \frac{f(\zeta)}{\zeta-z}\,d\zeta .
+\]
+\end{theorem}
+\begin{proof}
+固定 $z$，令 $g(\zeta)=(f(\zeta)-f(z))/(\zeta-z)$，
+在 $\zeta=z$ 处补定义为 $f'(z)$。
+导数定义保证 $g$ 连续，其余点全纯。
+上述辅助结论使 $g$ 在稍大的同心圆盘内有原函数，
+故其圆周积分为零。又正向圆周关于内部点 $z$ 的绕数为一，
+$\oint d\zeta/(\zeta-z)=2\pi\ii$，整理即得公式。
+\end{proof}
+若 $f$ 仅在开圆盘全纯、闭圆盘连续，
+先使用半径 $t$（$|z-c|<t<r$）的公式。
+在固定参数 $\theta\in[0,2\pi]$ 上，被积函数
+$f(c+te^{\ii\theta})te^{\ii\theta}/(c+te^{\ii\theta}-z)$
+随 $t\uparrow r$ 一致收敛，因为分母统一远离零，
+且 $f$ 在闭圆盘一致连续。故公式亦成立于半径 $r$。
+
+\paragraph{引理4.1.1：参数积分的全纯性。}
+设 $n\ge1$，$\gamma$ 为固定逐段光滑路径，$f$ 沿路径连续。
+令 $g(z)=\int_\gamma f(\zeta)(\zeta-z)^{-n}\,d\zeta$。
+固定不在路径像上的 $z$，令 $\rho=\operatorname{dist}(z,\gamma)>0$。
+若 $|h|<\rho/2$，则
+\[
+ \frac{(\zeta-z-h)^{-n}-(\zeta-z)^{-n}}h
+ =\sum_{k=1}^n\frac1{(\zeta-z-h)^k(\zeta-z)^{n-k+1}} .
+\]
+因分母模分别至少为 $\rho/2,\rho$，右端一致趋于
+$n(\zeta-z)^{-n-1}$。由 ML 估计可交换积分与差商极限，
+故 $g'(z)=n\int_\gamma f(\zeta)(\zeta-z)^{-n-1}\,d\zeta$。
+原识别稿中冗长估计的幂次数错误由上述统一估计代替。
+反复应用此引理得到
+\[
+ f^{(n)}(z)=\frac{n!}{2\pi\ii}\oint_{|\zeta-c|=r}
+                 \frac{f(\zeta)}{(\zeta-z)^{n+1}}\,d\zeta .
+\]
+从而全纯函数有任意阶全纯导数，特别是 $f'$ 连续。
+至此才可对全纯函数无附加假设地使用前章 Green 公式。
+对有界逐段光滑边界区域 $G$，若 $f$ 在闭包邻域全纯，
+Cauchy--Pompeiu 公式的面积项为零，得到一般边界积分公式。
+这补上了原稿的正则性论证缺口。
+
+\subsection{Taylor 展开与 Cauchy 估计}
+在 $|z-c|\le s<r$，积分核
+$1/(\zeta-z)=\sum_{n\ge0}(z-c)^n/(\zeta-c)^{n+1}$
+在 $|\zeta-c|=r$ 一致绝对收敛。
+逐项积分得到
+\[
+ f(z)=\sum_{n\ge0}a_n(z-c)^n,\qquad
+ a_n=\frac1{2\pi\ii}\oint_{|\zeta-c|=r}
+          \frac{f(\zeta)}{(\zeta-c)^{n+1}}\,d\zeta
+     =\frac{f^{(n)}(c)}{n!}.
+\]
+设 $M_r=\max_{|\zeta-c|=r}|f(\zeta)|$，由 ML 估计得
+$|a_n|\le M_r/r^n$ 及 $|f^{(n)}(c)|\le n!M_r/r^n$。
+若 $M_r=0$，积分公式给出圆盘内 $f=0$；
+否则 $M_r^{1/n}\to1$，故收敛半径至少为 $r$。
+让 $r$ 逼近中心到定义域补集的距离可得到相应下界；
+该距离未必等于实际半径，因为函数可穿过人为设置的边界延拓。
+
+\paragraph{例4.1.2：复对数的 Taylor 展开。}
+选分支 $L(1)=2k\pi\ii$，由各阶导数得
+\[
+ L(1+z)=2k\pi\ii+\sum_{n\ge1}\frac{(-1)^{n-1}}n z^n,\quad |z|<1 .
+\]
+根值上极限给出半径一。$z=-1$ 时为负调和级数而发散，
+其余单位圆周上的点由 Dirichlet 判别法收敛，
+但均不绝对收敛。分支选择只改变常数项。
+
+\begin{theorem}[Liouville 定理]
+有界整函数必为常数。
+\end{theorem}
+\begin{proof}
+若 $|f|\le M$，任取中心 $c$ 及半径 $r>0$，
+Cauchy 估计给出 $|f'(c)|\le M/r$。
+令 $r\to\infty$ 得 $f'(c)=0$。中心任意且复平面连通，
+故 $f$ 为常数。
+\end{proof}
+
+\subsection{Morera 定理与局部一致极限}
+\begin{theorem}[Morera 定理]
+若 $f$ 在开域 $G$ 连续，且每个包含于 $G$ 的闭三角形
+的边界积分为零，则 $f$ 全纯。
+\end{theorem}
+\begin{proof}
+在任意小圆盘内用三角形路径构造
+$P(z)=\int_{[a,z]} f(\zeta)\,d\zeta$。
+由题设三角形条件（不是待证明的 Cauchy 定理），
+短线段差商满足
+\[
+ \left|\frac{P(z+h)-P(z)}h-f(z)\right|
+ \le\sup_{0\le t\le1}|f(z+th)-f(z)|\to0 .
+\]
+故 $P'=f$，而全纯函数 $P$ 的导函数已证明全纯，
+所以 $f$ 在小圆盘全纯，进而在整个 $G$ 全纯。
+\end{proof}
+若去心圆盘内全纯的 $f$ 在中心有有限极限，
+补值后连续，由前述截角论证及 Morera 定理，
+中心为可去奇点。
+若 $f_j$ 全纯且在每个紧子集一致趋于 $f$，
+则 $f$ 连续，三角形边界积分可与极限交换，
+故由 Morera 定理 $f$ 全纯。
+进一步对 $K\Subset G$ 选统一半径 $r>0$，
+所有以 $z\in K$ 为心的闭圆盘包含于某紧集 $K'\Subset G$。
+Cauchy 导数估计给出
+\[
+ \sup_K|f_j^{(m)}-f^{(m)}|
+ \le m!r^{-m}\sup_{K'}|f_j-f|\to0 .
+\]
+所以各阶导数也局部一致收敛。逐点收敛不能直接代替该条件。
+
+\subsection{闭链的一般 Cauchy 公式}
+闭链 $L=\sum_{j=1}^m k_j\gamma_j$ 是有限条逐段光滑闭路径的整数形式和。
+积分和绕数均按整数系数线性定义。
+记 $|L|$ 为路径像之并，则 $\operatorname{Ind}(L,z)$
+在 $\mathbb C\setminus|L|$ 的各连通分支常值，无界分支为零。
+
+\begin{theorem}
+设 $L$ 位于 $G$，且对所有 $c\notin G$ 有
+$\operatorname{Ind}(L,c)=0$。若 $f$ 全纯于 $G$，
+则对 $z\in G\setminus|L|$ 有
+\[
+ \frac1{2\pi\ii}\int_L\frac{f(w)}{w-z}\,dw
+ =\operatorname{Ind}(L,z)f(z).
+\]
+若 $z\notin G$，左侧为零，但不写未定义的 $f(z)$。
+\end{theorem}
+\begin{proof}
+令 $g(w,z)=(f(w)-f(z))/(w-z)$，对角线上补为 $f'(z)$。
+在局部凸圆盘中 $g(w,z)=\int_0^1 f'(z+t(w-z))dt$，
+故联合连续；固定 $w$ 时关于 $z$ 全纯，
+因为对角线处连续可去。
+定义 $H(z)=(2\pi\ii)^{-1}\int_Lg(w,z)\,dw$ 于 $G$。
+它连续，对任意内部闭三角形交换两次积分，
+内层积分为零，由 Morera 定理知 $H$ 全纯。
+令 $J(z)=(2\pi\ii)^{-1}\int_L f(w)/(w-z)\,dw$，
+在 $\mathbb C\setminus|L|$ 全纯。
+在 $G\setminus|L|$ 有 $H=J-f\operatorname{Ind}(L,\cdot)$。
+每个 $G$ 的边界点有避开紧集 $|L|$ 的小圆盘，
+其绕数恒零，因此 $H=J$ 在边界内侧成立。
+用 $J$ 在 $G$ 外延拓 $H$ 得整函数。
+由于无界分支绕数为零，充分远处 $H=J=O(1/|z|)$。
+Liouville 定理给出 $H\equiv0$，所求结论成立。
+若 $G=\mathbb C$，无需边界延拓。
+\end{proof}
+取 $q\in G\setminus|L|$，对 $(w-q)f(w)$ 应用该公式，
+得 $\int_Lf(w)\,dw=0$。
+因此零伦闭曲线或单连通域内任意闭曲线的积分均为零。
+不需要假设一般逐段光滑自交路径能分解成有限条简单闭曲线。
+
+\section{Cauchy 积分理论习题复审（第1--9题）}
+\paragraph{第1题：四个正向圆周积分。}
+\begin{enumerate}
+\item $|z|=1$，$F=(3z-1)/(z(z-2))$。
+仅零在内，Cauchy 公式给出积分 $\pi\ii$。
+\item $|z-\ii|=3$，$F=\sin z/(z^2+9)$。
+$3\ii$ 到圆心距离二，$-3\ii$ 距离四，故仅前者在内。
+积分为 $2\pi\ii\sin(3\ii)/(6\ii)=\pi\ii\sinh3/3$。
+\item $|z-3|=2$，$F=e^z/((z-2)(z-3))$。
+两极点均在内，部分分式为 $1/(z-3)-1/(z-2)$，
+故积分 $2\pi\ii(e^3-e^2)$。
+\item $|z|=2$，$F=z^3/((z-3)(z^2-1))$。
+设 $g=z^3/(z-3)$，仅 $\pm1$ 在内，
+$1/(z^2-1)=(1/(z-1)-1/(z+1))/2$。
+故积分 $\pi\ii(g(1)-g(-1))=-3\pi\ii/4$。
+\end{enumerate}
+\paragraph{第2题：圆盘因子估计。}
+当 $|z|<1$，固定 $z$，对 $\zeta$ 的全纯函数
+$f(\zeta)(1-\bar z\zeta)$ 应用 Cauchy 公式得
+\[
+ (1-|z|^2)f(z)=\frac1{2\pi\ii}\oint_{|\zeta|=1}
+                  \frac{f(\zeta)(1-\bar z\zeta)}{\zeta-z}\,d\zeta .
+\]
+圆周上 $|1-\bar z\zeta|=|\zeta-z|$，
+故 $(1-|z|^2)|f(z)|\le(2\pi)^{-1}\int_0^{2\pi}|f(e^{\ii t})|dt$。
+第一式在边界须先说明核的可去解释；第二式可连续推广至边界。
+
+\paragraph{第3题：有正模下界的整函数。}
+若 $|f|\ge1$，则 $1/f$ 整且有界，由 Liouville 定理，
+$1/f$ 为非零常数，所以 $f$ 常值。
+
+\paragraph{第4题：次线性增长。}
+若 $f(z)/z\to0$，给定 $\varepsilon>0$，
+充分大 $r$ 时 $M_r\le\varepsilon r$。
+Cauchy 估计给出 $|a_1|\le\varepsilon$、
+$|a_m|\le\varepsilon r^{1-m}$（$m\ge2$）。
+先令 $r\to\infty$ 再令 $\varepsilon\to0$，
+得全部非常数系数为零。
+
+\paragraph{第5题：多项式增长。}
+若充分大 $|z|$ 时 $|f(z)|\le A|z|^n$，
+则 $m>n$ 时 $|a_m|\le Ar^{n-m}\to0$，
+故整函数为次数不超过 $n$ 的多项式（$n$ 为非负整数）。
+
+\paragraph{第6题：外部区域积分。}
+设 $C$ 逆时针，$f$ 在 $C$ 及外部有限点全纯，且 $zf(z)\to A$。
+取包围 $C$ 的大圆，由两边界间 Cauchy 定理，
+$\oint_C f\,dz=\oint_{|z|=R}f\,dz$。
+后者除以 $2\pi\ii$ 等于
+$(2\pi)^{-1}\int_0^{2\pi}Re^{\ii t}f(Re^{\ii t})dt$，
+由无穷远一致极限趋于 $A$，故所求为 $A$。
+
+\paragraph{第7题：外域 Cauchy 公式。}
+设 $f(\infty)=A$ 有限。取包围 $C$ 和 $z$ 的大圆，
+对两边界间区域应用 Cauchy 公式或定理，
+由上题知大圆上 $f(\zeta)/(\zeta-z)$ 的归一化积分趋于 $A$。
+因此
+\[
+ \frac1{2\pi\ii}\oint_C\frac{f(\zeta)}{\zeta-z}\,d\zeta
+ =\begin{cases}A,&z\text{ 在内部},\\
+ A-f(z),&z\text{ 在外部}.\end{cases}
+\]
+若零在 $C$ 内，利用
+$z/(\zeta z-\zeta^2)=1/\zeta-1/(\zeta-z)$，
+两次公式相减即得第二积分在内域为零、外域为 $f(z)$。
+外域负号来自内边界的反向定向。
+
+\paragraph{第8题：共轭边界数据。}
+单位圆上 $\bar\zeta=1/\zeta$。
+归一化积分 $\oint d\zeta/(\zeta(\zeta-z))/(2\pi\ii)$
+当 $|z|<1$ 为零（$z=0$ 时为二次幂积分），
+当 $|z|>1$ 为 $-1/z$。
+对一般 $f$，令 $F(\zeta)=\overline{f(1/\bar\zeta)}$ 于外域，
+由 Taylor 展开知其全纯，且 $F(\infty)=\overline{f(0)}$。
+圆周上 $F=\bar f$，故由第7题
+\[
+ \frac1{2\pi\ii}\oint_{|\zeta|=1}
+ \frac{\overline{f(\zeta)}}{\zeta-z}\,d\zeta
+ =\begin{cases}\overline{f(0)},&|z|<1,\\
+ \overline{f(0)}-\overline{f(1/\bar z)},&|z|>1.\end{cases}
+\]
+不可把 $\bar f$ 直接视作圆盘内全纯函数。
+
+\paragraph{第9题：无零全纯函数的解析对数。}
+若 $G$ 单连通且 $f$ 无零，则 $f'/f$ 全纯且闭路积分为零。
+选 $e^{L_0}=f(z_0)$，定义
+$L(z)=L_0+\int_{z_0}^z f'(\zeta)/f(\zeta)\,d\zeta$。
+路径无关且 $L'=f'/f$，故 $(e^{-L}f)'=0$，
+由初值知 $e^L=f$。并不要求像域 $f(G)$ 单连通。
+
+\section{零点与极点}
+若非常数多项式 $P$ 无零点，则 $1/P$ 整，
+且在无穷远趋零，由紧集上的有界性及 Liouville 定理
+得到矛盾。反复因式分解得到次数 $n$ 的多项式
+恰有 $n$ 个根（按重数计），不一定有 $n$ 个互异根。
+若全纯 $f$ 在 $a$ 为零且不局部恒零，
+由 Taylor 展开首个非零系数得
+$f(z)=(z-a)^m u(z)$，$u(a)\ne0$，故零点孤立。
+其导函数在 $m>1$ 时有 $m-1$ 阶零点，
+而 $m=1$ 时导数非零。
+
+\begin{theorem}[唯一性定理]
+若连通开域 $G$ 上全纯函数的零点集有属于 $G$ 的聚点，
+则函数恒零。
+\end{theorem}
+\begin{proof}
+聚点处 Taylor 系数全部为零，否则该零点孤立。
+令 $A$ 为 $G$ 中所有局部恒零点的集合，非空且开。
+若 $a_j\in A$ 趋于 $a\in G$，所有阶导数在 $a_j$ 为零，
+由连续性在 $a$ 也为零，故 Taylor 展开使 $a\in A$。
+因此 $A$ 相对闭，连通性给出 $A=G$。
+\end{proof}
+原识别稿的点列必须包含趋于内部点的互异点，
+常数点列不足以推出恒零；边界聚点亦不够。
+若 $f$ 在去心圆盘有界，$g=(z-a)f(z)$ 补零后连续，
+由连续可去奇点结论全纯。Taylor 展开可写 $g=(z-a)u$，
+其中 $u$ 全纯，包括 $g$ 恒零的情形，故 $f=u$ 可延拓。
+若 $|f(z)|\to\infty$，则 $1/f$ 延拓后有 $m$ 阶零点，
+从而 $f=(z-a)^{-m}v$，$v(a)\ne0$ 且全纯。
+反向也成立。无穷远用局部坐标 $1/z$ 处理；
+若有限奇点无界累积，则无穷远不是孤立奇点。
+例如 $1/(e^z-1)$ 在 $2k\pi\ii$ 均有简单极点，
+因此无穷远为非孤立奇点。
+
+
+% source.md 3741--3990：辐角原理、Rouché 定理及第4.2节习题。
+\subsection{辐角原理与对数导数}
+在区域内除孤立极点外全纯的函数称为亚纯函数（亦称半纯函数）。
+对不恒零的亚纯函数 $f$，在任一点 $a$ 可局部分解为
+$f(z)=(z-a)^m u(z)$，$u$ 全纯且 $u(a)\ne0$，
+其中 $m\in\mathbb Z$：正数为零点阶，负数为极点阶的相反数，
+零表示普通非零点。记 $m=\operatorname{ord}_a f$。
+在去心邻域，
+\[
+ \frac{f'(z)}{f(z)}=\frac{m}{z-a}+\frac{u'(z)}{u(z)} .
+\]
+第二项在充分小的圆盘全纯，故正向小圆上的归一化积分为 $m$。
+注意 $f'/f$ 在零点或极点处均只有简单极点，
+其系数分别为正的零点阶数与负的极点阶数。
+
+\begin{theorem}[辐角原理]
+设 $G$ 为有界区域，其边界为有限条互不相交的逐段光滑简单闭曲线，
+取区域在左侧的正向。若 $f$ 在闭包邻域亚纯、不恒零，
+在边界无零点或极点，则
+\[
+ N_f-P_f
+ =\frac1{2\pi\ii}\int_{\partial G}\frac{f'(z)}{f(z)}\,dz
+ =\frac1{2\pi}\Delta_{\partial G}\arg f .
+\]
+其中 $N_f,P_f$ 分别为内部零点与极点的总阶数。
+\end{theorem}
+\begin{proof}
+零点与极点在闭包内的个数有限：普通点处零点孤立，
+极点处去心邻域无零点，也没有其他极点；
+若有无限多个，则由紧性产生聚点，与局部分解或唯一性定理矛盾。
+挖去各零极点周围互不相交的充分小闭圆盘，
+对剩余区域应用 Cauchy 定理于 $f'/f$。
+外部边界积分等于各逆时针小圆积分之和。
+每个小圆的归一化积分为相应的整数阶数，
+相加得 $N_f-P_f$。
+沿任一边界分量参数化 $w=f(z)$，由链式法则
+$\int dw/w=\int f'(z)/f(z)\,dz$。
+绕数的积分表示说明该值除以 $2\pi\ii$
+即连续辐角改变量除以 $2\pi$，对各边界分量求和即得结论。
+\end{proof}
+对全纯函数，$P_f=0$，故正向总辐角改变量非负。
+如果边界像位于存在连续辐角的域（例如不含原点的某开半平面），
+则绕数为零，区域内部无零点。
+对于一般亚纯函数，绕数为零只意味着零点和极点总阶数相等，
+不能分别推出不存在零点和极点。
+
+\subsection{Rouché 定理}
+\begin{theorem}
+若 $f,g$ 在上述区域闭包邻域全纯，且边界上
+$|g(z)-f(z)|<|f(z)|$，则 $f,g$ 在区域内的零点总阶数相同。
+\end{theorem}
+\begin{proof}
+不等式保证 $f$ 和 $g$ 均在边界非零。
+边界上 $|g/f-1|<1$，所以 $g/f$ 的像位于右半平面，
+可选单值连续辐角，因而其总辐角改变量为零。
+由连续辐角的乘除法，
+$\Delta\arg(g/f)=\Delta\arg g-\Delta\arg f$。
+原识别稿此差的顺序颠倒；尽管等于零的结论未受影响，
+仍须修正符号。辐角原理遂给出 $N_g=N_f$。
+也可令 $f_t=f+t(g-f)$，$0\le t\le1$，
+边界上全程非零，绕数同伦不变，得同一结论。
+\end{proof}
+若 $f,g$ 为亚纯函数且无边界零极点，同一边界不等式
+仅保证 $N_g-P_g=N_f-P_f$；若极点总阶数另知相等，
+才推出零点总阶数相等。
+
+\paragraph{例4.2.8：单位圆内的根数。}
+设 $P(z)=z^5-5z^3+z-2$，取主项 $Q=-5z^3$。
+在 $|z|=1$ 上 $|P-Q|\le1+1+2=4<5=|Q|$，
+故 $P$ 在开单位圆内恰有三个根（按重数计），且圆周无根。
+不需要显式求五次方程的根。
+
+\subsection{局部重数、开映射与最大模原理}
+设 $f$ 在 $a$ 的邻域全纯且不局部恒常，$w_0=f(a)$，
+并设 $f-w_0$ 在 $a$ 的零点阶为 $k$。
+取充分小的 $r>0$，使闭圆盘内除 $a$ 外
+$f-w_0$ 与 $f'$ 都无零点，这由局部分解及零点孤立性得到。
+设 $\delta=\min_{|z-a|=r}|f(z)-w_0|>0$。
+若 $0<|w-w_0|<\delta$，则在圆周上
+$|(f-w)-(f-w_0)|<|f-w_0|$。
+Rouché 定理给出 $f(z)=w$ 在圆盘内有 $k$ 个根（按重数计）。
+因 $w\ne w_0$，这些根都不是 $a$，且各处 $f'\ne0$，
+故恰为 $k$ 个互异根。
+这就是局部 $k$ 对一结构；也可在小圆盘内取
+$u(z)$ 的解析 $k$ 次根，将 $f-w_0$ 写成 $h(z)^k$，
+其中 $h(a)=0,h'(a)\ne0$。
+
+因此连通域上的非常数全纯函数是开映射：
+任一像点的某个邻域包含于像内，任意开子集也可逐点应用同一论证。
+若函数定义在不连通开集上，须要求它在每个连通分量上非常数。
+全纯单叶函数的导数处处非零，否则上述 $k\ge2$ 的局部结构
+会产生不同原像，违反单射性。
+这个结论与局部逆定理合用，说明双射全纯映射的逆也全纯。
+
+\begin{theorem}[最大模原理]
+非常数全纯函数不能在连通域内的点取得局部最大模。
+\end{theorem}
+\begin{proof}
+若在 $a$ 取得局部最大模，则取相应小圆盘。
+开映射性使其像包含 $f(a)$ 的某个开邻域，
+必含模大于 $|f(a)|$ 的点，矛盾。
+\end{proof}
+若区域有界且函数连续到闭包，由紧性知最大模达到，
+最大模原理说明可在边界上取得。
+无界区域不能仅凭连续到边界断言最大模必达到。
+若函数无零点，对 $1/f$ 应用最大模原理即得最小模原理；
+若在某内点取得正的局部最小模，也可在无零小邻域内应用。
+若最小模为零，则可以在零点取得，不与原理矛盾。
+
+\section{零点与极点习题复审（第1--13题）}
+\paragraph{第1题：三组插值条件。}
+\begin{enumerate}
+\item 若 $f(1/(2n-1))=0$，这些互异零点趋于零。
+若 $f$ 在零的邻域全纯，由唯一性定理在该邻域恒零，
+与充分大 $n$ 的 $f(1/(2n))=1/(2n)\ne0$ 矛盾，故不存在。
+\item $f(1/n)=1/(n+1)$。可取 $f(z)=z/(1+z)$，
+在零的邻域全纯，代入即得所求。
+由唯一性定理，任何满足条件的函数芽都与此函数芽相同。
+不要求该有理函数在整个复平面全纯。
+\item 若 $f(1/(2n-1))=f(1/(2n))=2^{-n}$，
+则连续性给出 $f(0)=0$。若 $f$ 非零函数芽，
+存在最小 $m\ge1$，使 $f(z)/z^m\to c\ne0$。
+然而沿 $z_n=1/(2n)$，
+$f(z_n)/z_n^m=(2n)^m/2^n\to0$，矛盾。
+若函数芽恒零，也与给定非零值矛盾，故不存在。
+\end{enumerate}
+
+\paragraph{第2题：实值的解析延拓。}
+令 $g(z)=\overline{f(\bar z)}$，由复差商可知 $g$ 整。
+对所有正整数 $n$，$f(1/n)$ 为实数，故 $g(1/n)=f(1/n)$。
+这些点趋于域内零点，由唯一性定理 $f\equiv g$。
+于是任意实数 $x$ 有 $f(x)=\overline{f(x)}$，即取实值。
+不应直接对 $z\mapsto\overline{f(z)}$ 应用唯一性定理，
+因为它一般不全纯。
+
+\paragraph{第3题：六个函数的零极点与阶。}
+以下先讨论有限复平面，并单独说明无穷远的性质。
+\begin{enumerate}
+\item $z^2+9$ 在 $\pm3\ii$ 各有简单零点，无有限极点；
+无穷远为二阶极点。
+\item $z^2\sin z/(z^2-\pi^2)^2$。
+原点分子三阶零、分母非零，故三阶零点。
+在 $z=k\pi$、$k\in\mathbb Z\setminus\{0,1,-1\}$，
+分子简单零、分母非零，故简单零点。
+在 $\pm\pi$，分子简单零、分母二阶零，故简单极点。
+其余有限点非零且全纯。该函数有限极点只有两点，
+但无穷远为孤立本性奇点：若可去或极点，
+其外域局部分解将排除无界的零点序列。
+\item $(1-e^z)/z^2$。原点分子简单零，故简单极点；
+其余 $2k\pi\ii$（$k\ne0$）均为简单零点。
+无穷远为本性奇点，理由同上。
+\item $\sin^3z$ 表示 $(\sin z)^3$。
+所有 $k\pi$ 均为三阶零点，无有限极点；
+无穷远为本性奇点。
+\item $1/\sin z^3$ 按 $\sin(z^3)$ 理解。
+原点分母三阶零，故三阶极点；
+对非零 $k\in\mathbb Z$，每个满足 $z^3=k\pi$ 的点
+均为简单极点，因为分母导数 $3z^2\cos(z^3)\ne0$。
+无有限零点，且极点无界，故无穷远为非孤立奇点。
+若原页实际为 $1/(\sin z)^3$，则所有 $k\pi$ 为三阶极点；
+两种题面不混用。
+\item $z\cot z=z\cos z/\sin z$。
+原点可去，补值一；非零 $k\pi$ 为简单极点。
+$(k+1/2)\pi$ 为简单零点，其他有限点无零极点。
+无穷远为非孤立奇点。
+\end{enumerate}
+
+\paragraph{第4题：模支配的亚纯函数。}
+设 $f,g$ 在全平面亚纯，普通有限点处 $|f|\le|g|$。
+若 $g\equiv0$，则 $f\equiv0$，结论显然。
+若 $g$ 不恒零，在其零点或任一函数的极点附近，
+对非零函数的局部分解给出
+$f/g=(z-a)^{m_f-m_g}u_f/u_g$。
+由去心邻域 $|f/g|\le1$ 知其不可能有极点，
+故所有可能奇点均可去；$f\equiv0$ 的情形也显然。
+补值后的商为有界整函数，Liouville 定理给出 $f/g=c$，
+其中 $|c|\le1$。这包含 $c=0$，不应假设两个函数处处非零。
+
+\paragraph{第5题：单叶亚纯函数的极点。}
+将亚纯函数视为到 Riemann 球面的映射。
+若有两个不同极点，则它们均映为无穷远，违反单射性。
+若 $a$ 为 $m$ 阶极点，$1/f$ 在其小邻域补值为零，
+且局部单射。由全纯单叶函数导数非零，零点阶必为一。
+故 $f$ 至多有一个极点，若存在则为一阶；
+并不是每个单叶亚纯函数都必须存在极点。
+
+\paragraph{第6题：全纯函数的局部开根。}
+设 $n$ 为正整数，$f(0)=0,f'(0)\ne0$，
+写 $f(\zeta)=\zeta u(\zeta)$，$u(0)\ne0$。
+在小圆盘中 $u$ 无零，有解析对数 $L$。
+定义 $h(z)=z\exp(L(z^n)/n)$。
+则 $h(z)^n=z^n u(z^n)=f(z^n)$，
+且 $h'(0)=\exp(L(0)/n)\ne0$。
+由局部全纯逆定理，缩小圆盘后 $h$ 单叶。
+不同对数分支仅使 $h$ 乘以一个 $n$ 次单位根。
+
+\paragraph{第7题：两个多项式的根数。}
+\begin{enumerate}
+\item $z^8-4z^5+z^2-1$。在单位圆上，
+$|z^8+z^2-1|\le3<4=|-4z^5|$，
+故恰有五个内部根（按重数计），边界无根。
+\item $P(z)=z^4+z^3+1$。取第一象限半径 $R$ 的四分之一圆，
+按正向沿正实轴、圆弧、负向虚轴。
+正实轴上 $P(x)>0$，辐角增量为零。
+正虚轴上 $P(\ii y)=1+y^4-\ii y^3$，实部恒正，
+其连续辐角由 $y=R$ 时的
+$-\arctan(R^3/(1+R^4))$ 回到零。
+圆弧 $z=Re^{\ii t}$、$0\le t\le\pi/2$ 上，
+$P(z)=z^4(1+1/z+1/z^4)$。
+对充分大 $R$，括号位于以一为心、半径小于一的圆盘，
+故其连续辐角取右半平面的主值。
+圆弧辐角增量为
+$2\pi-\arctan(R^3/(1+R^4))$，
+加上虚轴段的相反小角，恰为 $2\pi$。
+两坐标正半轴无根；取 $R$ 大于全部根的模。
+由辐角原理，第一象限恰有一个根（按重数计）。
+\end{enumerate}
+
+\paragraph{第8题：两个恰好一次的取值结论。}
+\begin{enumerate}
+\item $f$ 在闭单位圆邻域全纯且圆周上 $|f(z)|<1$。
+在圆周有 $|f(z)|<|z|$，故 $z-f(z)$ 与 $z$
+由 Rouché 定理具有相同的内部零点数，即一。
+所以存在唯一不动点，且其作为 $z-f(z)$ 的零点为简单零。
+\item 对任意非实 $w$，$z+1/z=w$ 等价于 $z^2-wz+1=0$。
+两根积为一，均非零。若某根模为一，则
+$w=z+\bar z$ 为实数，矛盾。
+因此恰有一个根模小于一，另一个模大于一。
+两根也不可能重合，否则 $z^2=1$，$w=\pm2$ 为实数。
+故在去心单位圆内恰取该非实值一次。
+\end{enumerate}
+
+\paragraph{第9题：由边界单射推出内部双全纯。}
+设 $C$ 是简单闭曲线，$G$ 为其有界内部，
+$f$ 在闭包邻域全纯，且 $f|_C$ 单射、像为简单闭曲线 $\Gamma$。
+取 $C$ 正向。对 $w\notin\Gamma$，
+辐角原理给出方程 $f(z)=w$ 在 $G$ 内的根数为
+$\operatorname{Ind}(f(C),w)$。
+在 $\Gamma$ 外部绕数为零，故外部点没有内部原像。
+在其内部绕数为 $1$ 或 $-1$，因为 $f|_C$ 是单次遍历；
+根数非负排除负向，故等于一。
+若内部点映到 $\Gamma$ 上，开映射原理使其邻域像
+含有 $\Gamma$ 外部点，矛盾。
+所以内部像恰为 $\Gamma$ 的内部，每一点唯一原像，
+且导数非零。由局部逆定理即得双全纯。
+这里必须要求边界参数像确实为一次简单闭曲线，
+而不能只要求像集恰是一条圆周（例如 $z^2$ 的边界像集）。
+
+\paragraph{第10题：亚纯函数的大值与小值。}
+设 $f$ 在 $G$ 内亚纯、边界全纯。
+若 $|a|>\max_C|f|$，则 $f-a$ 在边界的像
+位于以 $-a$ 为心且不含零的圆盘，绕数为零。
+而减去常数不改变内部极点阶数，
+由辐角原理 $N_{f-a}=P_f$。
+若 $|a|<\min_C|f|$，则边界上
+$|(f-a)-f|<|f|$，由亚纯形式的 Rouché 定理
+$N_{f-a}-P_{f-a}=N_f-P_f$。
+极点阶数不变，故 $N_{f-a}=N_f$。
+以上均按重数计，并由严格不等式排除边界根。
+
+\paragraph{第11题：严格三角不等式与零极点差。}
+边界上若 $|f+g|<|f|+|g|$，则 $f,g$ 均非零，
+且不可能同向（否则三角不等式取等号）。
+题设有限模不等式要求边界无极点。
+故 $f/g$ 的边界像避开非负实轴，可选辐角 $(0,2\pi)$，
+绕数为零。由辐角原理和对数导数的线性性，
+$(N_f-P_f)-(N_g-P_g)=0$。
+整理即得 $N_f-N_g=P_f-P_g$，重数不能省略。
+
+\paragraph{第12题：圆弧上径向一致趋零。}
+给定 $f$ 在单位圆内全纯有界，且在 $0\le\theta\le\pi/3$
+有 $f(re^{\ii\theta})\to0$ 一致成立。
+在该弧任一内点附近，从圆内任意方向逼近，
+最终极角仍在该区间，故由一致性得完整的边界极限零。
+选一条不含两端点的短弧，局部以分式线性映射把圆周化为实轴，
+单位圆内侧化为上半平面。
+令变换后的函数在下半平面为零，在实轴也为零，
+得到跨过短实线段的连续函数。
+它在上下两侧分别全纯。对穿过实线的三角形，
+沿实线分割为有限个多边形，并将边界线段略向内移动，
+由连续性取极限；公共边反向抵消，故总积分为零。
+Morera 定理说明拼接函数全纯。
+因它在下半平面一个开集恒零，由唯一性定理在局部恒零，
+再由单位圆连通性得 $f\equiv0$。
+此证明实际只用短弧上的完整边界极限，不另需全局有界性；
+若仅逐点径向极限，则不能直接按此方法拼接。
+
+\paragraph{第13题：圆弧边界极限的唯一性。}
+若 $f(z)\to\xi$ 当 $z$ 从单位圆内趋向非退化边界圆弧，
+令 $g=f-\xi$，则在弧内点有完整边界极限零。
+用第12题的局部展平、零延拓及 Morera 拼接论证，
+得 $g$ 在内部一个开集恒零，故在整个单位圆恒零。
+因此 $f\equiv\xi$。若所谓圆弧退化为单点，命题不成立；
+例如 $f(z)=z$ 在 $z\to1$ 时趋一而不恒等于一。
+
+
+% source.md 3991--4555：第4.3节及全部十一题。
+\section{Laurent 级数与留数理论}
+\subsection{Laurent 展开定理}
+设 $f$ 在圆环 $r<|z-c|<R$ 全纯。取 $r<s<|z-c|<t<R$，
+两圆均逆时针。Cauchy 公式给出
+\[
+ f(z)=\frac1{2\pi\ii}\oint_{|\zeta-c|=t}\frac{f(\zeta)}{\zeta-z}d\zeta
+ -\frac1{2\pi\ii}\oint_{|\zeta-c|=s}\frac{f(\zeta)}{\zeta-z}d\zeta.
+\]
+外圆核为 $\sum_{n\ge0}(z-c)^n/(\zeta-c)^{n+1}$，
+内圆核为 $-\sum_{k\ge0}(\zeta-c)^k/(z-c)^{k+1}$。
+原稿内圆核漏负号；它应与内边界负向的符号抵消。
+几何级数一致绝对收敛，故可逐项积分。
+系数积分由 Cauchy 定理与所取半径无关，因而
+\[
+ f(z)=\sum_{n\in\mathbb Z}a_n(z-c)^n,\qquad
+ a_n=\frac1{2\pi\ii}\oint_{|\zeta-c|=\rho}
+      \frac{f(\zeta)}{(\zeta-c)^{n+1}}d\zeta,\quad r<\rho<R .
+\]
+令 $M_\rho=\max_{|\zeta-c|=\rho}|f(\zeta)|$，则
+$|a_n|\le M_\rho\rho^{-n}$ 对全部整数成立。
+对紧子圆环 $\alpha\le|z-c|\le\beta$，取
+$r<s<\alpha\le\beta<t<R$，正幂用 $M_t(\beta/t)^n$，
+负幂用 $M_s(s/\alpha)^k$ 控制。
+故两部分分别一致绝对收敛，且导数级数可用同样几何估计控制。
+唯一性由乘 $(z-c)^{-j-1}$ 后在中间圆周逐项积分证明。
+\paragraph{例4.3.1。}
+$1/(z(1-z))=z^{-1}+\sum_{k\ge0}z^k$，$0<|z|<1$。
+令 $u=z-1$，则在 $0<|u|<1$，
+$1/(z(1-z))=-u^{-1}+\sum_{k\ge0}(-1)^ku^k$。
+两中心的留数分别为一和负一，不可混用圆环。
+\subsection{孤立奇点的分类}
+仅在整个去心圆盘内全纯时，主部全零、有限非零、无限项
+分别对应可去奇点、极点、本性奇点。
+极点阶数是最低非零幂次的相反数，不是负幂非零项的数量。
+例如 $z^{-5}$ 只有一个负幂项，却是五阶极点。
+以 $u=1/z$ 处理无穷远点，外域 Laurent 正幂为其主部。
+$e^z+e^{1/z}=2+\sum_{n\ge1}(z^n+z^{-n})/n!$，
+故零与无穷远均为本性奇点。
+若有限奇点无界累积，则无穷远不是孤立奇点。
+\begin{theorem}[Casorati--Weierstrass 定理]
+若 $c$ 是本性奇点，则任意 $w\in\mathbb C\cup\{\infty\}$
+都是某个趋于 $c$ 的点列的函数值极限。
+\end{theorem}
+\begin{proof}
+$f$ 在每个去心邻域无界，否则可去，故可选择
+$z_n\to c$ 且 $|f(z_n)|>n$。
+对有限 $w$，若任意小邻域内都有 $f(z)=w$ 的点，结论直接成立。
+否则 $g=1/(f-w)$ 在某去心邻域全纯。
+若 $g$ 有界，则可去。补值非零时 $f=w+1/g$ 可去；
+补值为零时 $g$ 有有限阶零点（不恒零），$f$ 为极点。
+二者均矛盾。故 $g$ 无界，可选 $|g(z_n)|>n,z_n\to c$，
+于是 $f(z_n)\to w$。
+\end{proof}
+\paragraph{例4.3.6。}
+$e^{1/z}$ 沿正、负实轴分别趋无穷及零，沿虚轴模恒一而振荡。
+故零为本性奇点。非零值 $w$ 的原像为
+$(\ln|w|+\ii(\arg w+2k\pi))^{-1}$（排除分母为零的项）。
+零不取到但可作极限；稠密值域并不等同于 Picard 定理。
+\subsection{留数及围道定理}
+孤立点 $a$ 的留数为
+$\operatorname{Res}(f,a)=(2\pi\ii)^{-1}\oint_{|z-a|=\rho}f(z)dz=a_{-1}$。
+若 $H=(z-a)^mf$ 全纯补值且 $a$ 为 $m$ 阶极点，则
+\[
+ \operatorname{Res}(f,a)=H^{(m-1)}(a)/(m-1)! .
+\]
+若 $f=P/Q$，$Q(a)=0,Q'(a)\ne0$，留数为 $P(a)/Q'(a)$。
+留数为零不保证可去，如 $e^{1/z^2}$。
+\paragraph{例4.3.7--4.3.8。}
+$\cot z$ 在 $k\pi$ 的留数为一。由指数展开，
+\[
+ \frac1{e^z-1-z}
+ =\frac2{z^2}(1-z/3+z^2/36+O(z^3))
+ =\frac2{z^2}-\frac2{3z}+\frac1{18}+O(z).
+\]
+故零为二阶极点，留数为 $-2/3$。
+外域全纯时，无穷远留数为
+\[
+ \operatorname{Res}(f,\infty)=-a_{-1}
+ =-\operatorname{Res}(u^{-2}f(1/u),0).
+\]
+负号来自无穷远正向边界的顺时针方向，也来自 $dz=-u^{-2}du$。
+它是微分的留数，不是简单地取 $f(1/u)$ 的一次负幂系数。
+\begin{theorem}[留数定理]
+若 $G$ 为有界逐段光滑边界区域，
+$f$ 在闭包邻域除有限个内部孤立奇点 $a_j$ 外全纯，则
+$\int_{\partial G} f(z)dz=2\pi\ii\sum_j\operatorname{Res}(f,a_j)$。
+\end{theorem}
+\begin{proof}
+挖去每个奇点周围互不相交的充分小闭圆盘。
+剩余区域的边界积分为零，各内圆取顺时针方向。
+移项后各小圆均逆时针，由留数定义得结论。
+\end{proof}
+一般闭链的公式须乘各奇点绕数，且闭链对原域外点绕数为零；
+从闭链减去相应整数倍的小圆后应用闭链 Cauchy 定理即可。
+路径经过奇点时普通积分不一定存在，主值应另行定义。
+\subsection{实积分的围道计算}
+\paragraph{例4.3.10。}
+$a>1$ 时，令 $z=e^{\ii t}$，
+$\int_0^{2\pi}dt/(a+\cos t)=\ii^{-1}\oint 2dz/(z^2+2az+1)$。
+两极点为 $-a\pm\sqrt{a^2-1}$，乘积一，
+只有 $-a+\sqrt{a^2-1}$ 在单位圆内。
+留数为 $1/\sqrt{a^2-1}$，故结果 $2\pi/\sqrt{a^2-1}$。
+\paragraph{例4.3.11。}
+$\int_0^\infty x^2/(1+x^6)dx$ 绝对收敛。
+上半圆 $R>1$ 上的积分模至多 $\pi R^3/(R^6-1)\to0$。
+三个极点 $e^{\pi\ii/6},\ii,e^{5\pi\ii/6}$ 的留数依次为
+$-\ii/6,\ii/6,-\ii/6$（公式 $1/(6a^3)$）。
+由偶性及留数定理得 $\pi/6$。
+代换 $u=x^3$ 得 $\frac13\int_0^\infty du/(1+u^2)=\pi/6$，独立核验。
+\paragraph{例4.3.12。}
+对 $e^{\ii z}/z$ 取上半圆并在零点挖去顺时针小半圆。
+闭路内部无奇点。小圆积分趋 $-\pi\ii$，
+因为 $e^{\ii z}/z=1/z+O(1)$。
+大圆积分模由
+$2\int_0^{\pi/2}e^{-2R\theta/\pi}d\theta\le\pi/R$ 控制。
+两实轴段合为 $2\ii\int_\varepsilon^R\sin x/x\,dx$，
+故 $\int_0^\infty\sin x/x\,dx=\pi/2$。
+无穷远处由 Dirichlet 判别条件收敛；
+绝对值积分可在每个周期内取 $|\sin x|\ge1/2$ 的固定长度区间，
+比较调和级数证明发散。
+\paragraph{例4.3.13。}
+在正实轴割线域选辐角 $(0,2\pi)$，$0<\alpha<1$，
+令 $F(z)=z^{-\alpha}/(1+z)$。
+钥匙孔围道上岸向外、下岸向内，严格取两侧辐角
+$\delta,2\pi-\delta$ 后令 $\delta\downarrow0$。
+唯一极点 $-1$ 留数 $e^{-\pi\ii\alpha}$。
+小圆和大圆积分模分别不超过
+$2\pi\varepsilon^{1-\alpha}/(1-\varepsilon)$、
+$2\pi R^{1-\alpha}/(R-1)$，均趋零。
+两岸合为 $(1-e^{-2\pi\ii\alpha})I$，故
+\[
+ I=\int_0^\infty\frac{x^{-\alpha}}{1+x}dx
+   =\frac{\pi}{\sin(\pi\alpha)} .
+\]
+原稿末式分子多出 $x$，会改变问题并导致发散，须删去。
+\section{留数理论习题复审（第1--11题）}
+\paragraph{第1题：六个 Laurent 展开。}
+\begin{enumerate}
+\item $1/(z^4+1)=\sum_{k\ge0}(-1)^kz^{-4k-4}$，$|z|>1$。
+\item $z^2\sin(1/z)=\sum_{k\ge0}(-1)^kz^{1-2k}/(2k+1)!$，
+$0<|z|<\infty$。
+\item 令 $u=z-\ii$。由部分分式
+$z/(1+z^2)=1/(2u)+1/(2(u+2\ii))$，
+得到 $1/(2u)+(4\ii)^{-1}\sum_{k\ge0}(-u/(2\ii))^k$，
+$0<|u|<2$。
+\item 令 $u=z-1$，$z/(1-z)=-1-1/u$，故
+\[
+ \sin\frac{z}{1-z}
+ =-\sin1\sum_{k\ge0}\frac{(-1)^ku^{-2k}}{(2k)!}
+  -\cos1\sum_{k\ge0}\frac{(-1)^ku^{-2k-1}}{(2k+1)!}.
+\]
+域为 $0<|u|<\infty$。
+\item 在 $|z|>1$ 取 $W/z\to1$ 的分支，
+$W=z(1-z^{-2})^{1/2}
+=\sum_{k\ge0}\binom{1/2}{k}(-1)^k z^{1-2k}$。
+另一分支整体取负；归一化 $\sqrt1=1$ 指括号中的根值。
+\item $|z|>R>\max(|a|,|b|)$，
+$\log((z-a)/(z-b))=2\pi\ii+\sum_{k\ge1}(b^k-a^k)/(kz^k)$。
+由 $\operatorname{Log}(1-a/z)-\operatorname{Log}(1-b/z)$
+的 Taylor 级数及无穷远归一化验证。
+\end{enumerate}
+\paragraph{第2题：共形圆环面积。}
+$f=\sum c_nz^n$ 单叶，面积 Jacobian 为 $|f'|^2$。
+角向正交性给出
+$\int_0^{2\pi}|f'(\rho e^{\ii\theta})|^2d\theta
+=2\pi\sum_{n\ne0}n^2|c_n|^2\rho^{2n-2}$。
+对 $\rho\,d\rho$ 积分，非负项可交换求和积分，得到
+$S=\pi\sum_{n\ne0}n|c_n|^2(R^{2n}-r^{2n})$。
+常数项贡献零；非单叶时此式为按重数计的面积。
+\paragraph{第3题：内外分解。}
+两周线逆时针，在边界全纯时，
+$f_1=(2\pi\ii)^{-1}\oint_{C_1}f(\zeta)/(\zeta-z)d\zeta$，
+$f_2=-(2\pi\ii)^{-1}\oint_{C_2}f(\zeta)/(\zeta-z)d\zeta$。
+分别在外周线内部及内周线外部全纯，且 $f_2(\infty)=0$。
+Cauchy 公式给出 $f=f_1+f_2$。
+若只在开环形域全纯，先选两条内部嵌套光滑辅助周线，
+构造分解，再用 $f_1=f-f_2$ 向外延拓、
+$f_2=f-f_1$ 向内延拓到原域。
+两组分解的差可粘合成球面全纯函数，故为常数；
+规定 $f_2(\infty)=0$ 后唯一。
+\paragraph{第4题：复合奇点。}
+取局部坐标（无穷远用倒数），非恒常内函数写作
+$u(\varphi(z))=t^kh(t)$，$h(0)\ne0,k\ge1$。
+外函数可去时复合可去；外函数有 $n$ 阶极点时，
+复合有 $kn$ 阶极点。本性奇点时，由局部重数定理，
+趋向目标奇点的充分近的非零点均有趋向源点的原像；
+选外函数值分别趋零及无穷的点列再取原像，
+说明复合仍为本性奇点。
+若内函数恒等于奇点，未补值的复合可能根本无定义，须排除。
+\paragraph{第5题：八个原点留数。}
+由 Laurent 系数抽取，依次为
+\[
+ \begin{array}{c|c}
+ (z^3+1)/z&1\\
+ (z^2+4z-1)/z^3&1\\
+ z^3/((z-1)(z^4+2))&0\\
+ \sin z/z^2&1\\
+ \cos z/z^3&-1/2\\
+ \cos z/z^{2n}&0\\
+ e^z/\sin z&1\\
+ \log(1+z)/z^2&1
+ \end{array}
+\]
+第3式正则，第6式 $n$ 为正整数且余弦只有偶次幂，
+第7式用简单极点公式，第8式改变对数分支不改变一次系数。
+\paragraph{第6题：高阶留数。}
+将 $H=(z-b)^mf(z)$ 全纯补值。
+Taylor 的 $m-1$ 次系数正是 $f$ 的负一次系数，
+故留数为 $H^{(m-1)}(b)/(m-1)!$；
+导数连续，等价于在去心邻域取相应导数极限。
+不能先取函数极限再求导。
+\paragraph{第7题：无穷远留数。}
+前两式 $2/(z+2)$、$(z^2+1)/((z^2-1)(z-1))$
+外域负一次系数分别为二、一，故留数 $-2,-1$。
+$e^z/z^5$ 的负一次系数 $1/4!$，故 $-1/24$。
+$\sin z/(z^2-1)$ 在外域展开，两级数相乘的负一次系数
+为 $\sum_{k\ge0}(-1)^k/(2k+1)!=\sin1$，故留数 $-\sin1$。
+\paragraph{第8题：复合留数。}
+第一小题由 $\varphi(z)-\varphi(a)=\varphi'(a)(z-a)+O((z-a)^2)$，
+得留数 $A/\varphi'(a)$。
+第二小题 $\varphi=A/(z-a)+O(1)$，$f(\zeta)=B\zeta+O(1)$，
+故留数 $AB$。函数复合不同于微分的变量代换，后者另乘导数。
+\paragraph{第9题：留数总和。}
+取正向大圆包围全部有限奇点；其归一化积分既等于有限留数之和，
+又等于负的无穷远留数。故总和为零。
+即使函数在无穷远正则，微分仍可有留数，如 $f=1/z$。
+\paragraph{第10题：四个围道积分。}
+\begin{enumerate}
+\item $|z-1|=1$ 内的极点为 $e^{\pm\pi\ii/4}$，
+各留数 $-a/4$，故积分 $-\pi\ii/\sqrt2$。
+\item 对整数 $n$，$\frac1{2\pi}\oint z^ne^z dz$
+在 $n\ge0$ 时为零，在 $n\le-1$ 时为 $\ii/(-n-1)!$。
+注意归一化没有 $\ii$。
+\item $1/(z^2\sin z)=z^{-3}+z^{-1}/6+O(z)$，
+单位圆只有零点奇性，故归一化积分 $\ii/6$。
+\item $n$ 为正整数，$|z|=n$ 内极点 $\pm(k+1/2)$，
+$0\le k<n$。正负对应留数均为 $-(k+1/2)(-1)^k/\pi$。
+积分为 $-4\ii\sum_{k=0}^{n-1}(-1)^k(k+1/2)=2n(-1)^n\ii$。
+配对或归纳可验证末式；半整数半径会使路径经过极点。
+\end{enumerate}
+\paragraph{第11题：八个实积分。}
+\begin{enumerate}
+\item 由例4.3.10 缩放，
+$\int_0^{2\pi}(a+b\cos\theta)^{-1}d\theta=2\pi/\sqrt{a^2-b^2}$。
+在 $a>b>0$ 局部参数邻域内分母一致有正下界，故对 $a$ 求导，
+得平方分母积分 $2\pi a/(a^2-b^2)^{3/2}$。
+\item 对实参数 $|a|<1$，Poisson 核展开
+$(1-a^2)/(1-2a\cos\theta+a^2)=1+2\sum_{k\ge1}a^k\cos k\theta$。
+逐项与 $\cos2\theta$ 正交积分，得 $\pi a^2/(1-a^2)$。
+$|a|>1$ 时提出 $a^2$ 改用 $1/a$，得 $\pi/(a^2(a^2-1))$。
+$a=0$ 时为零；$a=\pm1$ 时端点分母二阶趋零、分子趋一，发散。
+原题仅排除零不足以保证积分存在。
+\item 部分分式
+$(b^2-a^2)^{-1}((x^2+a^2)^{-1}-(x^2+b^2)^{-1})$
+积分得 $\pi/(2ab(a+b))$。
+$a=b$ 时由支配收敛取参数极限，得 $\pi/(4a^3)$。
+\item 令 $J_n=\int_0^\infty(1+x^2)^{-n}dx$。
+对 $x(1+x^2)^{1-n}$ 的导数积分，$n\ge2$ 时边界项为零，
+得 $J_n=(2n-3)J_{n-1}/(2n-2)$。
+$J_1=\pi/2$，故 $J_n=\pi(2n-3)!!/[2(2n-2)!!]$。
+一般实 $n>1/2$ 的值为 $\sqrt\pi\,\Gamma(n-1/2)/(2\Gamma(n))$，
+可由 Beta 积分得出。
+\item 拆成 $-\sin(ax)/x+2x\sin(ax)/(x^2+b^2)$。
+对 $ze^{\ii az}/(z^2+b^2)$ 取上半圆，
+弧积分由 $R^2/(R^2-b^2)\int_0^\pi e^{-aR\sin\theta}d\theta\to0$ 控制，
+极点 $\ii b$ 留数 $e^{-ab}/2$。
+故第二个不带系数二的积分为 $\pi e^{-ab}/2$，
+合计 $\pi(e^{-ab}-1/2)$。两项条件收敛由 Dirichlet 判别保证。
+\item 令 $U=\cos2ax-\cos2bx$，$dV=x^{-2}dx$。
+$U=O(x^2)$ 于零且无穷远有界，分部积分边界项消失。
+积分化为 $\int_0^\infty(-2a\sin2ax+2b\sin2bx)dx/x=\pi(b-a)$。
+\item 令 $t=x^2$，用例4.3.13 及 $\alpha=(1-p)/2$，
+得 $\pi/(2\cos(\pi p/2))$，收敛条件 $-1<p<1$。
+\item 令 $t=e^{2x}$、$s=p/2\in(0,2)$，
+原积分为 $B_s/2$，$B_s=\int_0^\infty t^{s-1}/(1+t)^2dt$。
+$0<s<1$ 时积分 $[t^s/(1+t)]'$ 得
+$B_s=(1-s)\int_0^\infty t^{s-1}/(1+t)dt=(1-s)\pi/\sin\pi s$。
+$1<s<2$ 时倒数代换得 $B_s=B_{2-s}$，公式仍成立；
+$s=1$ 时直接积分为一。因此原积分为
+$\pi(1-p/2)/(2\sin(\pi p/2))$（$p\ne2$），
+$p=2$ 时为 $1/2$。条件 $0<p<4$ 保证两端收敛。
+\end{enumerate}
+
+
+% source.md 4525--5040：第4.4节分解理论及全部八道习题。
+\section{分解理论}
+\subsection{有理函数的部分分式及 Mittag--Leffler 定理}
+设有理函数 $f=P/Q$ 已约去公因子，有限极点为 $c_j$，
+阶数为 $m_j$。在每个极点处取其完整 Laurent 主部
+$A_j(z)=\sum_{k=1}^{m_j}b_{jk}(z-c_j)^{-k}$。
+则 $f-\sum_j A_j$ 是无有限极点的有理函数。
+将其分子分母约为互素，由代数学基本定理，分母只能为常数。
+因此存在多项式 $P_0$，使
+\[
+ f(z)=P_0(z)+\sum_j\sum_{k=1}^{m_j}\frac{b_{jk}}{(z-c_j)^k}.
+\]
+各主部由 Laurent 展开的唯一性确定，余下多项式亦唯一。
+若 $f(\infty)=0$，则 $P_0=0$；若仅在无穷远有限，
+则 $P_0$ 为常数。上述结论不能直接把有限和改为任意无穷和，
+因为无穷极点的主部之和可能不收敛。
+
+\begin{theorem}[Mittag--Leffler 定理]
+设 $c_n$ 两两不同，$|c_n|\to\infty$，且给定非零有限主部
+$A_n(z)=\sum_{k=1}^{q_n}b_{nk}(z-c_n)^{-k}$。
+存在整函数（事实上可取多项式）$H_n$，使
+\[
+ M(z)=\sum_{n\ge1}(A_n(z)-H_n(z))
+\]
+在 $\mathbb C\setminus\{c_n:n\ge1\}$ 局部一致绝对收敛，
+且 $M$ 恰以 $c_n$ 为极点，主部为 $A_n$。
+所有满足这些主部条件的亚纯函数恰为 $M+g$，
+其中 $g$ 为任意整函数。
+\end{theorem}
+\begin{proof}
+若有一个 $c_n=0$，先将该项单独保留，余下点仍趋无穷。
+对 $c_n\ne0$，在 $|z|<|c_n|$ 展开
+$A_n(z)=\sum_{j\ge0}a_{nj}z^j$。
+令 $L_n=\max_{|z|=|c_n|/2}|A_n(z)|$。
+Cauchy 估计给 $|a_{nj}|\le L_n(2/|c_n|)^j$。
+取 $H_n=\sum_{j=0}^{d_n}a_{nj}z^j$，
+令 $d_n$ 足够大使 $L_n2^{-d_n}\le2^{-n}$。
+则在 $|z|\le |c_n|/4$，
+\[
+ |A_n-H_n|\le L_n\sum_{j>d_n}2^{-j}
+             =L_n2^{-d_n}\le2^{-n}.
+\]
+任给紧集 $K$，取 $T=\max_{z\in K}|z|$，
+所有充分大的 $n$ 均有 $|c_n|/4>T$。
+故尾项在同一紧集上一致绝对收敛，不能仅用每个固定点的收敛
+替代局部一致收敛。避开给定点时，各项全纯，
+由 Weierstrass 定理其和全纯。
+在某个 $c_j$ 的小闭圆盘内，除去第 $j$ 项后，
+其余有限项全纯，充分远的尾项仍一致收敛；
+故其和全纯，第 $j$ 项留下恰好 $A_j$ 的主部。
+若两个解有相同主部，则差在所有 $c_j$ 可去，故延拓为整函数。
+反之加任意整函数不改变主部，结论成立。
+\end{proof}
+若指定主部为无限负幂级数且在整个去心平面收敛，
+同样的多项式减项构造可实现给定孤立本性奇点。
+但此时所得函数不再是通常意义的亚纯函数。
+一般区域版本需采用相应的全纯逼近定理，
+不把上述以原点为心的构造直接套到任意区域。
+
+\paragraph{例4.4.2：余割平方的部分分式。}
+由 $\sin(\pi(z-n))=(-1)^n\sin(\pi z)$，
+整数 $n$ 是 $\sin^2(\pi z)$ 的周期，而不是 $\sin(\pi z)$ 的周期。
+在零点有
+$\pi^2/\sin^2\pi z=z^{-2}+\pi^2/3+O(z^2)$；
+故各整数的主部均为 $(z-n)^{-2}$。
+设 $S(z)=\sum_{n\in\mathbb Z}(z-n)^{-2}$。
+若紧集避开整数且 $|z|\le T$，当 $|n|>2T$ 时，
+$|(z-n)^{-2}|\le4/n^2$，故级数局部一致绝对收敛。
+逐项去掉相应极点项可知
+$G=\pi^2/\sin^2\pi z-S(z)$ 延拓为整函数。
+由绝对收敛可换指标，$S$ 及 $G$ 都以一为周期。
+在闭带 $0\le x=\operatorname{Re}z\le1$ 上，
+$|\sin\pi z|^2=\sin^2\pi x+\sinh^2\pi y$，
+故第一项随 $|y|\to\infty$ 一致趋零。
+对 $|n|\ge2$，$|z-n|^{-2}\le (|n|-1)^{-2}$，
+且每个固定 $n$ 的项随 $|y|\to\infty$ 一致趋零。
+由一致控制尾项及有限项极限，$S$ 亦一致趋零。
+剩下的 $n=0,\pm1$ 三项直接估计即可。
+因此 $G$ 在闭带上有界（中间矩形上由整函数连续性），
+周期性使其全平面有界，Liouville 定理给 $G$ 恒常，
+无穷高处的极限说明常数为零。所以
+\[
+ \frac{\pi^2}{\sin^2\pi z}=\sum_{n\in\mathbb Z}\frac1{(z-n)^2},
+ \qquad z\notin\mathbb Z .
+\]
+
+\paragraph{例4.4.3：余切的部分分式。}
+$\pi\cot\pi z$ 在各整数有简单极点、留数一。
+取经校正的级数
+\[
+ T(z)=\frac1z+\sum_{n\in\mathbb Z\setminus\{0\}}
+        \left(\frac1{z-n}+\frac1n\right).
+\]
+因为括号等于 $z/[n(z-n)]$，
+在 $|z|\le T_0$ 且 $|n|>2T_0$ 时模不超过 $2T_0/n^2$，
+故在避开整数的紧集上一致绝对收敛。
+原识别稿的一处校正项误写为减 $1/n$，这样各项仍为
+$-2/n+O(n^{-2})$，不具有上述绝对收敛性。
+函数 $\pi\cot\pi z-T(z)$ 的奇点全部可去。
+逐项求导得
+$T'(z)=-\sum_{n\in\mathbb Z}(z-n)^{-2}$，
+由上一例，差的导数恒零，故差为常数。
+将正负指标配对后，
+\[
+ \pi\cot\pi z=\frac1z+\sum_{n=1}^\infty\frac{2z}{z^2-n^2}.
+\]
+两边均为奇函数，故常数为零。
+这里配对后的和从 $n=1$ 开始；原稿若保留全整数求和，
+会重复计算每一对，且 $n=0$ 项也错误地重复主部。
+
+\subsection{无穷乘积及局部一致收敛}
+定义部分乘积 $P_m=\prod_{n=1}^m a_n$。
+严格区分部分乘积趋于零和非零极限：
+通常称无零因子的乘积收敛，是指其极限存在且非零；
+讨论函数乘积时允许在指定零点处极限为零。
+若 $P_m\to P\ne0$，则无零因子且 $a_m=P_m/P_{m-1}\to1$。
+此必要条件不充分，例如 $\prod_{n\ge1}(1+1/n)$ 的部分积为 $m+1$。
+对任意有限复数列 $b_j$，展开乘积并取模得到
+\[
+ \left|\prod_j(1+b_j)-1\right|
+ \le \prod_j(1+|b_j|)-1
+ \le \exp\left(\sum_j|b_j|\right)-1.
+\]
+同时 $1+\sum_j|b_j|\le\prod_j(1+|b_j|)$。
+故正因子乘积 $\prod(1+|b_n|)$ 有有限极限
+当且仅当 $\sum|b_n|$ 收敛。
+
+\begin{theorem}[无穷乘积的一致收敛判据]
+若 $g_n$ 在紧集 $K$ 连续且 $\sum|g_n|$ 在 $K$ 一致收敛，
+则 $P_m=\prod_{n=1}^m(1+g_n)$ 在 $K$ 一致收敛。
+存在统一的 $N$，使极限在 $z\in K$ 为零，
+当且仅当前 $N$ 个因子中至少一个在 $z$ 为零。
+\end{theorem}
+\begin{proof}
+令 $M=\sup_K\sum|g_n|<\infty$，
+则 $|P_m|\le e^M$。对 $l>k$，
+\[
+ |P_l-P_k|
+ \le e^M\left(\exp\left(\sum_{n=k+1}^l|g_n|\right)-1\right).
+\]
+一致收敛的尾和趋零，故部分积满足一致 Cauchy 准则。
+原稿将 $2e^M\varepsilon$ 误写为 $2M\varepsilon$，须保留指数上界。
+再选择 $N$ 使 $\sup_K\sum_{n>N}|g_n|<\log(3/2)$。
+直接对尾乘积 $Q_{N,l}=\prod_{n=N+1}^l(1+g_n)$ 应用同一估计，
+得 $|Q_{N,l}-1|<1/2$，其极限 $Q_N$ 满足 $|Q_N|\ge1/2$。
+于是 $P=P_NQ_N$，从而零点完全由前 $N$ 项决定。
+这样无需约去可能为零的 $P_N$，避免原证明的除零问题。
+\end{proof}
+若 $f_n$ 在连通开域全纯且均不恒零，
+$\sum|f_n-1|$ 局部一致收敛，则 $P=\prod f_n$ 全纯，
+且其每个零点的阶数等于在该点为零的有限个因子的零点阶数之和。
+证明是在每个小闭圆盘应用上一定理，
+尾积是全纯且不为零，前面有限积的零点阶数可相加。
+乘积不恒零，因为在任何小开圆盘内，
+有限个不恒零全纯因子的零点不能填满该圆盘。
+
+\subsection{初等因子及 Weierstrass 分解}
+定义
+$E_0(w)=1-w$，以及
+$E_p(w)=(1-w)\exp(\sum_{j=1}^p w^j/j)$（$p\ge1$）。
+这些整函数恰在一处 $w=1$ 有简单零点。
+当 $|w|\le1$，有
+\[
+ |1-E_p(w)|\le |w|^{p+1}.
+\]
+证明：$p=0$ 显然。$p\ge1$ 时
+$E_p'=-w^p\exp(\sum_{j=1}^pw^j/j)$。
+因此 $1-E_p=\sum_{j\ge p+1}a_jw^j$ 的系数均非负
+（指数幂级数系数非负，不是每一项都严格正）。
+在 $w=1$ 取值，由整函数级数收敛得 $\sum a_j=1$。
+所以 $|1-E_p(w)|\le |w|^{p+1}\sum a_j=|w|^{p+1}$。
+
+设 $a_n\ne0$ 且 $|a_n|\to\infty$，
+允许同一点有限次重复以表示重数。
+若非负整数 $p_n$ 满足
+$\sum_n(r/|a_n|)^{p_n+1}<\infty$ 对每个 $r>0$ 成立，
+则
+\[
+ P(z)=\prod_{n\ge1} E_{p_n}(z/a_n)
+\]
+为整函数，恰以 $a_n$ 为零点，重数即出现次数。
+因为在 $|z|\le r$，除有限项外有 $|z/a_n|\le1$，
+初等因子估计给出可求和的统一上界；
+乘积定理遂给出局部一致收敛及重数。
+例如取 $p_n=n-1$ 总可行：充分大 $n$ 有 $r/|a_n|<1/2$，
+尾项被 $2^{-n}$ 控制。
+若某个固定 $p$ 已使 $\sum|a_n|^{-(p+1)}<\infty$，
+可取全部 $p_n=p$。最小可行常数称为对应典型乘积的亏格，
+也可能不存在有限的可行常数。
+
+\begin{theorem}[Weierstrass 因子分解]
+设非零整函数 $f$ 在零点的阶为 $m\ge0$，
+其所有非零零点按重数列为 $a_n$。
+则存在整函数 $g$ 和适当非负整数 $p_n$，使
+\[
+ f(z)=z^m e^{g(z)}\prod_n E_{p_n}(z/a_n).
+\]
+有限零点时乘积取有限项，无非零零点时空积取一。
+\end{theorem}
+\begin{proof}
+非零整函数的零点孤立，若无穷多个则其模趋无穷。
+按上面的构造使 $P$ 与 $f/z^m$ 有完全相同的零点及阶。
+商 $h=f/(z^mP)$ 在公共零点可去，补值后整且无零点。
+于是 $h'/h$ 为整函数，沿路径积分得到整原函数 $g_0$，
+由于平面单连通而路径无关。$(he^{-g_0})'=0$，
+所以 $he^{-g_0}=C\ne0$。取 $e^c=C$，令 $g=g_0+c$，
+即得公式。
+\end{proof}
+固定了归一化的乘积后，指数函数 $e^g$ 唯一，
+但 $g$ 本身仍可加任意 $2k\pi\ii$。
+改变初等因子选取则可改变乘积和相应的整指数项。
+因此原稿所谓典型乘积使整个分解唯一，需加上上述归一化限定。
+
+\paragraph{例4.4.10：正弦的乘积。}
+$\sin\pi z$ 的零点为所有整数，均简单。
+对非零整数取 $p_n=1$，因为 $\sum_{n\ne0}n^{-2}<\infty$。
+由分解定理及正负项配对，
+$\sin\pi z=z e^{g(z)}\prod_{n\ge1}(1-z^2/n^2)$。
+在避开整数的紧集上，部分积及其导数局部一致收敛，
+且极限在紧集上模有正下界，故可取对数导数极限。
+得到
+$\pi\cot\pi z=1/z+g'(z)+\sum_{n\ge1}2z/(z^2-n^2)$。
+与例4.4.3 比较，$g'=0$。由 $\sin\pi z/z\to\pi$，
+且乘积在零点值一，得
+\[
+ \sin\pi z=\pi z\prod_{n=1}^\infty(1-z^2/n^2).
+\]
+这是配对后的形式；未配对形式须保留
+$\exp(z/n)$ 校正因子。两种乘积的等价性由局部绝对控制保证。
+
+\section{分解理论习题复审（第1--8题）}
+\paragraph{第1题：球面上只有一个简单极点的函数。}
+若极点为有限点 $a$，扣去主部 $A/(z-a)$（$A\ne0$），
+余函数在球面全纯，故为常数 $B$。
+于是 $f=(Bz+A-Ba)/(z-a)$，分式行列式为 $-A\ne0$。
+若极点为无穷远，则 $f$ 为整函数且 $f(z)=Az+B+O(1/z)$，
+扣去 $Az+B$ 后整且在无穷远趋零，由 Liouville 定理为零。
+所以也是分式线性函数（$c=0,d=1,A\ne0$）。
+反之行列式非零的分式线性函数在球面恰有一个简单极点。
+
+\paragraph{第2题：给定有限极点及无穷远消失阶数。}
+设 $z_j$ 为互异的 $n$ 个简单极点，$n\ge1$。
+令 $P(z)=\prod_{j=1}^n(z-z_j)$，
+则 $G=Pf$ 在各极点可去，补值后整。
+由外域展开 $f(z)=a_nz^{-n}+O(z^{-n-1})$，
+得 $G(z)\to a_n$。Liouville 定理给 $G=a_n$，
+所以 $f(z)=a_n/\prod_j(z-z_j)$。
+若 $a_n=0$，则 $f$ 恒零，与存在极点矛盾，
+因此题设必蕴含 $a_n\ne0$。
+各极点留数可写为 $a_n/P'(z_j)$。
+
+\paragraph{第3题：球面亚纯函数。}
+球面紧，极点孤立且不能在球面内累积，故极点有限。
+扣除全部有限极点主部后得整函数 $G$，
+其无穷远至多为极点（或可去）。
+由无穷远 Laurent 展开的有限主部，扣除相应多项式，
+余整函数在无穷远有界，故恒常。
+因此原函数为多项式加有限个主部，必为有理函数。
+若恒等于无穷远的常值球面映射也纳入定义，
+需将该特殊映射单列，通常亚纯函数定义排除它。
+
+\paragraph{第4题：二进制指数乘积。}
+恒等式 $(1-z)\prod_{n=0}^N(1+z^{2^n})=1-z^{2^{N+1}}$
+由反复平方差分解得到。
+当 $|z|<1$，余项趋零，故乘积等于 $1/(1-z)$，
+且在每个闭小圆盘一致收敛。
+原题缺少收敛域：$z=1$ 时部分积为 $2^{N+1}$；
+$|z|>1$ 时由有限恒等式知部分积模趋无穷。
+在 $|z|=1,z\ne1$ 上，部分积有极限当且仅当
+$z^{2^{N+1}}$ 有极限；极限若存在满足 $L=L^2$ 且 $|L|=1$，
+故 $L=1$，从而部分积趋零，不等于 $1/(1-z)$。
+例如 $z=-1$ 时首因子零。因而原恒等式只在开单位圆成立。
+
+\paragraph{第5题：无穷乘积的对数导数。}
+设 $P_N=\prod_{n=1}^N f_n$ 局部一致趋于全纯 $f$，
+在 $f\ne0$ 的开集上各 $f_n$ 都非零：
+若某因子在一点为零，则以后部分积及其极限均为零。
+对任意紧集 $K\Subset\{f\ne0\}$，
+$\inf_K|f|=\delta>0$，充分大 $N$ 有 $|P_N|\ge\delta/2$。
+由 Cauchy 导数估计 $P_N'\to f'$ 在 $K$ 一致成立。
+故
+\[
+ \sum_{n=1}^N\frac{f_n'}{f_n}
+ =\frac{P_N'}{P_N}\longrightarrow\frac{f'}{f}
+\]
+在 $K$ 一致收敛。若 $f\equiv0$，无非空这样的紧集，
+命题在该情形是空结论。仅需部分积局部一致收敛，
+不另假定 $\sum|f_n-1|$ 收敛。
+
+\paragraph{第6题：Gamma 函数的乘积定义及极点。}
+原识别稿将指数写为 $e^{+\gamma z}$，但随后第7题把 $\gamma$
+规定为通常的 Euler 常数，二者符号不相容。
+采用标准正号 Euler 常数的约定，修正为
+\[
+ \Gamma(z)=\frac{e^{-\gamma z}}z
+       \prod_{n=1}^\infty(1+z/n)^{-1}e^{z/n}.
+\]
+其倒数为
+$G(z)=ze^{\gamma z}\prod_{n\ge1} E_1(-z/n)$。
+由初等因子估计及 $\sum n^{-2}<\infty$，乘积局部一致收敛，
+零点恰为 $0,-1,-2,\ldots$，均简单。
+指数因子无零点，故 $\Gamma=1/G$ 亚纯，全部极点均简单且无零点。
+若坚持原稿 $e^{+\gamma z}$ 的定义，归一化的 $\gamma$
+应为通常 Euler 常数的相反数（另允许 $2k\pi\ii$ 的差）。
+本题以下均取实的标准 Euler 常数。
+
+\paragraph{第7题：归一化常数。}
+记 $H_N=\sum_{n=1}^N1/n$。
+$H_N-\ln N$ 单调递减且下有界：
+由 $\ln(1+1/N)>1/(N+1)$ 得单调性，
+又积分比较 $H_N\ge\ln(N+1)$ 得下界零。
+因此极限 $\gamma_E$ 存在。
+在标准乘积中取 $z=1$，有限积望远镜消去，得到
+\[
+ \Gamma_N(1)=e^{-\gamma}\frac{e^{H_N}}{N+1}
+     \longrightarrow e^{\gamma_E-\gamma}.
+\]
+规定 $\Gamma(1)=1$ 且 $\gamma$ 为实数，唯一得 $\gamma=\gamma_E$。
+若允许复常数，归一化只能确定模 $2\pi\ii$ 的等价类。
+这也直接证明上一题指数前必须为负号。
+
+\paragraph{第8题：Gamma 反射公式。}
+先由有限乘积得到（避开分母零点）
+\[
+ \frac{\Gamma_N(z+1)}{\Gamma_N(z)}
+ =\frac{ze^{H_N-\gamma}}{N+1+z}.
+\]
+由第7题 $e^{H_N-\gamma}/N\to1$，在避开极点及零分母的开集
+取极限，得 $\Gamma(z+1)=z\Gamma(z)$；
+再按亚纯恒等式延拓。
+另一方面，乘积中将 $z$ 与 $-z$ 配对：
+\[
+ \Gamma(z)\Gamma(-z)
+ =-\frac1{z^2}\prod_{n\ge1}(1-z^2/n^2)^{-1}.
+\]
+利用 $\Gamma(1-z)=-z\Gamma(-z)$ 与正弦乘积，
+\[
+ \Gamma(z)\Gamma(1-z)=\frac1z
+       \prod_{n\ge1}(1-z^2/n^2)^{-1}
+       =\frac{\pi}{\sin\pi z}.
+\]
+等式在 $z\notin\mathbb Z$ 为普通函数等式，在整数点按亚纯恒等式理解。
+所有有限积取极限均在避开相应极点的紧集上合法，
+不能在整数点直接相乘未定义的函数值。
+
+
+% source.md 第5章开头--第5.1节习题（约5020--5740）。
+\chapter{调和函数}
+\section{调和函数、Poisson 公式与边值问题}
+\subsection{均值性质及极值原理}
+本章先采用均值性质定义调和函数：连续实函数 $u$ 在区域 $G$
+调和，是指对每个闭圆盘 $\overline{B(a,r)}\subset G$，
+\[
+ u(a)=\frac1{2\pi}\int_0^{2\pi}u(a+re^{\ii t})\,dt.
+\]
+全纯函数由 Cauchy 公式满足复值平均公式，故其实部、虚部均调和。
+实线性组合仍调和。稍后证明此定义与经典 Laplace 方程等价。
+
+\begin{theorem}[调和函数的强最大、最小值原理]
+连通域上的调和函数若在内部达到全域最大值或最小值，则恒常。
+\end{theorem}
+\begin{proof}
+设最大值为 $M$，在 $a$ 取得。对充分小的 $r$，圆周上 $u\le M$，
+而平均值为 $M$。若有一点严格小于 $M$，由连续性，
+一段正长度的圆弧也严格小于 $M$，导致平均值小于 $M$，矛盾。
+故每个这样的小圆周上 $u=M$，从而 $u$ 在小圆盘恒为 $M$。
+因此集合 $\{u=M\}$ 在区域内非空、开且相对闭，连通性给出结论。
+对 $-u$ 使用同一论证得到最小值情形。
+\end{proof}
+有界域上连续到闭包时，最大最小值均可在边界取得。
+如果只知边界极限上界 $M$，仍可推出 $u\le M$：
+反设上确界大于 $M$（允许无穷），取趋向上确界的点列。
+由有界性取收敛子列，边界极限上界排除边界聚点，
+内部连续性排除无穷上确界，且使有限上确界在内部达到，
+这与极值原理及边界条件矛盾。
+无界域不直接适用，除非补充无穷远的控制条件。
+局部极值情形在获得下文的局部全纯表示后，也可由唯一性推出恒常。
+
+\begin{theorem}[有限个例外边界点的唯一性]
+设 $u$ 在圆盘 $B(a,r)$ 调和且有界，除圆周上有限点 $\xi_j$ 外，
+从圆内趋向每个圆周点的完整极限均为零，则 $u\equiv0$。
+\end{theorem}
+\begin{proof}
+对 $\varepsilon>0$ 构造
+$V_\varepsilon(z)=\varepsilon\sum_j\ln(2r/|z-\xi_j|)$。
+每项在圆盘内是某解析对数实部的相反数加常数，因而调和且非负。
+在 $\xi_j$ 处从内部趋于正无穷。
+由于 $u$ 有界，在切去各 $\xi_j$ 的充分小邻域后，
+$u-V_\varepsilon$ 在新边界上极限上界不超过零，
+原圆周上亦成立。由上面的边界极值原理，
+$u\le V_\varepsilon$；对 $-u$ 同理。
+固定内部点，令切去半径趋零，再令 $\varepsilon\downarrow0$，
+得 $|u|\le0$。
+\end{proof}
+有界性不可省略。例如
+$u(z)=\operatorname{Re}((1+z)/(1-z))=(1-|z|^2)/|1-z|^2$
+在单位圆内正且调和，除边界点一外边界极限均为零，
+沿实轴趋一时无界。不能声称沿所有方向趋一时都趋于无穷，
+因为切向逼近可能使该比值趋零。
+
+\subsection{Poisson 核及圆盘 Dirichlet 问题}
+记 $\zeta=a+\rho e^{\ii t}$，$z=a+re^{\ii\theta}$，$r<\rho$。
+定义
+\[
+ K(z,t)=\frac{\rho^2-|z-a|^2}{|\rho e^{\ii t}-(z-a)|^2}
+ =\operatorname{Re}\frac{\rho e^{\ii t}+z-a}{\rho e^{\ii t}-z+a}
+ =\frac{\rho^2-r^2}{\rho^2+r^2-2\rho r\cos(t-\theta)}.
+\]
+这个核为正，且
+$(2\pi)^{-1}\int_0^{2\pi}K(z,t)dt=1$。
+事实上令 $q=(z-a)e^{-\ii t}/\rho$，
+由几何级数 $(1+q)/(1-q)=1+2\sum_{n\ge1}q^n$，
+在固定 $z$ 时一致收敛，逐项积分后只有常数项保留。
+若 $f$ 在闭圆盘邻域全纯，则其边界 Fourier 系数只含非负指标，
+与上式的实部展开相乘后积分即给
+\[
+ f(z)=\frac1{2\pi}\int_0^{2\pi}f(a+\rho e^{\ii t})K(z,t)\,dt .
+\]
+这也可从 Cauchy 公式得到，但原稿辅助函数的分子含 $\overline{w-a}$，
+在 $w=a$ 时不能直接约去；用上面的展开免去此退化问题。
+实部、虚部分别具有同一 Poisson 公式。
+
+对于有界分段连续实边值 $b(t)$，定义
+\[
+ P_b(z)=\frac1{2\pi}\int_0^{2\pi}b(t)K(z,t)\,dt.
+\]
+核是关于 $z$ 的全纯函数的实部。由于在每个紧子圆盘，
+分母统一远离零，复核及各阶导数均有统一上界，
+故其积分全纯（例如交换三角形积分并用 Morera 定理）。
+因此 $P_b$ 调和，且 $|P_b|\le\sup|b|$。
+
+\begin{theorem}[Poisson 积分的边界收敛]
+若 $b$ 在 $\xi=a+\rho e^{\ii t_0}$ 处连续，则从圆盘内
+以任意方式趋于 $\xi$ 时，$P_b(z)\to b(t_0)$。
+\end{theorem}
+\begin{proof}
+设 $M=\sup|b|$。由核的归一化，差值等于
+$(2\pi)^{-1}\int(b(t)-b(t_0))K(z,t)dt$。
+给定 $\varepsilon>0$，取 $\xi$ 附近一小段圆弧，
+使弧上 $|b(t)-b(t_0)|<\varepsilon$，
+该段积分模至多 $\varepsilon$。
+其余闭弧与 $\xi$ 的距离有正下界 $d$。
+当 $|z-\xi|<d/2$ 时，其上 $|\zeta-z|\ge d/2$，
+因此剩余积分模不超过
+$8M(\rho^2-|z-a|^2)/d^2\to0$。
+令 $\varepsilon\downarrow0$ 即得结论。
+原稿远弧估计中的 $\rho^2-|z|^2$ 应为
+$\rho^2-|z-a|^2$，且用弦长距离可避免角度跨越 $2\pi$ 的问题。
+\end{proof}
+若 $u$ 调和于圆盘且连续到边界，以其边值构造 $P_u$，
+则 $u-P_u$ 调和、边界为零，极值原理给出 $u=P_u$。
+这就是调和函数的 Poisson 公式。
+给定连续边值时，$P_b$ 是圆盘 Dirichlet 问题的唯一连续解；
+有有限个不连续点时，在有界调和函数类中要求其余连续点的
+完整边界极限，仍由有限例外点唯一性定理得到唯一解。
+不连续点本身的边界取值并不影响积分。
+
+\subsection{Laplace 方程与共轭微分}
+在任意闭小圆盘中，Poisson 公式把 $u$ 写成全纯函数
+\[
+ F(z)=\frac1{2\pi}\int_0^{2\pi}
+ u(a+\rho e^{\ii t})\frac{\rho e^{\ii t}+z-a}{\rho e^{\ii t}-z+a}\,dt
+\]
+的实部。因此均值定义的调和函数局部是全纯实部，
+特别地为 $C^\infty$ 且满足
+$\Delta u=u_{xx}+u_{yy}=4\partial_z\partial_{\bar z}u=0$。
+反之，设 $u\in C^2(G)$ 且 $\Delta u=0$。
+令 $H=2u_z=u_x-\ii u_y$，则 $\partial_{\bar z}H=0$，故 $H$ 全纯。
+在任意小圆盘内取原函数 $F$，令其实部在一个基点与 $u$ 相等。
+由于 $d\operatorname{Re}F=\operatorname{Re}(Hdz)=du$，
+有 $\operatorname{Re}F=u$。故 $u$ 局部满足均值性质。
+对任意包含于 $G$ 的闭圆盘，可在稍大的同心圆盘内同样构造原函数，
+所以它满足定义要求的全部圆周均值，而不只是充分小的圆周。
+至此得到两种定义的等价性。
+
+定义实一形式
+\[
+ d^*u=-\ii(u_z\,dz-u_{\bar z}\,d\bar z)
+      =-u_y\,dx+u_x\,dy,\qquad
+ 2u_z\,dz=du+\ii d^*u.
+\]
+它是局部共轭调和函数的微分，且
+$d(d^*u)=(\Delta u)\,dx\wedge dy$。
+在单连通域上可由路径积分得到全局共轭调和函数；
+一般域的充要条件为所有闭路径上 $\int d^*u=0$。
+例如 $u=\ln|z|$ 在去心平面调和，但其正向单位圆周期为 $2\pi$，
+故只有局部共轭 $\arg z$，没有全局单值共轭。
+原稿将 $\log|z|$ 称为全纯对数分支，实际全纯对象是 $\log z$ 的分支。
+
+\paragraph{例5.1.6：Poisson 核的共轭微分表示。}
+固定 $|z|<1$，令
+$B_z(\zeta)=(\zeta-z)/(1-\bar z\zeta)$，
+$h(\zeta)=\ln|B_z(\zeta)|$（避开 $\zeta=z$）。
+有
+$2h_\zeta=B_z'/B_z=(1-|z|^2)/((\zeta-z)(1-\bar z\zeta))$，
+$2h_{\bar\zeta}$ 为其共轭。
+在单位圆 $\zeta=e^{\ii t}$ 上，
+$d\zeta=\ii\zeta dt$ 且 $1-\bar z\zeta=\zeta\overline{\zeta-z}$，
+故
+\[
+ d^*h=\frac{1-|z|^2}{|\zeta-z|^2}\,dt.
+\]
+这说明 Poisson 公式可写成
+$u(z)=(2\pi)^{-1}\oint_{|\zeta|=1}u(\zeta)d^*h(\zeta)$。
+积分沿逆时针圆周，若方向反转则应相应变号。
+
+\paragraph{调和性的共形不变性。}
+设 $g:G'\to G$ 全纯，$u\in C^2(G)$ 实值。
+Wirtinger 链式法则给出
+$\Delta(u\circ g)=(\Delta u)\circ g\,|g'|^2$。
+故调和函数与任意全纯映射复合仍调和，不要求 $g'$ 非零。
+若 $g$ 为双全纯，应用于逆映射可得双向等价。
+
+\subsection{调和函数的孤立奇点}
+设 $u$ 在 $0<|z-a|<r$ 调和，$H=2u_z$ 在该去心圆盘全纯。
+在正向小圆上 $\oint Hdz=\ii\oint d^*u$，
+而左侧为 $2\pi\ii\operatorname{Res}(H,a)$，
+故 $A=\operatorname{Res}(H,a)$ 为实数，
+积分周期为 $P=2\pi A$。周期与圆半径无关。
+一般闭路的积分为 $2\pi\ii A$ 乘关于 $a$ 的绕数。
+扣除 $A/(z-a)$ 后，$H$ 的 Laurent 负一次项消失，
+所以它在去心圆盘有单值全纯原函数 $g$（逐项积分 Laurent 级数）。
+由实微分比较，调整实常数后，
+\[
+ u(z)=A\ln|z-a|+\operatorname{Re}g(z).
+\]
+这一定式适用于所有孤立调和奇点，不预设其极限存在。
+在更一般的单连通域删去一点时，用闭链 Cauchy 定理可得到同一
+全局周期判据：$P=0$ 当且仅当共轭调和函数可全局单值化。
+
+\begin{theorem}[孤立调和奇点的分类]
+若 $u$ 在去心圆盘调和，则下列三类互斥：
+可调和延拓；具有非零系数的对数奇性；
+或者存在趋向中心的点列，使函数值趋向任意指定实数及正负无穷。
+\end{theorem}
+\begin{proof}
+若 $A\ne0$，令 $F=(z-a)e^{g/A}$；
+若 $A=0$，令 $F=e^g$。两者在去心圆盘全纯且无零，
+分别满足 $u=A\ln|F|$ 或 $u=\ln|F|$。
+其对数导数的圆周积分除以 $2\pi\ii$ 分别为一或零，
+因为 $g'$ 有原函数 $g$。
+若 $F$ 在中心可去或为极点，则局部写作
+$F=(z-a)^k v(z)$，$v$ 全纯且中心非零，$k$ 为整数。
+由对数导数积分确定 $k=1$（$A\ne0$）或 $k=0$（$A=0$）。
+故前者 $u=A\ln|z-a|+A\ln|v|$，
+后者 $u=\ln|v|$ 调和延拓。
+若 $F$ 为本性奇点，Casorati--Weierstrass 定理说明，
+$F$ 可沿点列趋于任意正实值、零或无穷，
+由上述模的对数表示得到 $u$ 的全部扩充实值聚值。
+\end{proof}
+因此有界调和函数的孤立奇点必可去。
+事实上若仅在某侧有界（有上界或有下界），本性情形已排除，
+它至多为对数奇性。若趋于正无穷或负无穷，
+必为非零对数项加调和函数，且系数符号分别为负和正。
+原稿对非零周期取指数时，必须根据 $P$ 的符号判断
+零点与极点，不能不加说明地把 $u\to-\infty$ 固定对应于零点。
+
+\subsection{上半平面的 Dirichlet 与 Schwarz 问题}
+固定 $z=x+\ii y$，$y>0$，分式线性变换
+$S(t)=(t-z)/(t-\bar z)$ 把上半平面映到单位圆，
+把 $z$ 映为零。实轴映成单位圆去掉一点一。
+对实 $t$，
+\[
+ \frac{S'(t)}{S(t)}=\frac{z-\bar z}{(t-z)(t-\bar z)}
+ =\frac{2\ii y}{(t-x)^2+y^2}.
+\]
+因此随 $t$ 从负无穷到正无穷，圆周按正向遍历一周；
+从圆心平均值公式换元得到
+\[
+ U(x+\ii y)=\frac1\pi\int_{-\infty}^{\infty}
+                  b(t)\frac{y}{(t-x)^2+y^2}\,dt.
+\]
+若 $b$ 有界且只有有限个不连续点，积分绝对收敛，
+核为正且归一化（令 $s=(t-x)/y$ 即得）。
+通过分式线性变换及有限例外点唯一性，得到唯一有界调和解。
+无穷远在圆周上对应一个例外点，不需要 $b$ 在无穷远有共同极限。
+若取消有界条件，$U=y$ 的边界恒零，故唯一性一般不成立。
+
+圆盘 Schwarz 问题要求全纯函数的实部具有指定边值。
+由 Poisson 公式，其具有有界实部的解为
+\[
+ F(z)=\frac1{2\pi}\int_0^{2\pi}
+ b(t)\frac{\rho e^{\ii t}+z-a}{\rho e^{\ii t}-z+a}\,dt+\ii C ,
+ \qquad C\in\mathbb R.
+\]
+任意两解实部相同，差为纯虚常数；这里是实部有界，
+而不是要求整个全纯函数有界。
+若不限制实部的有界性，在有例外边界点时可出现其他解。
+
+上半平面若 $b(t)=O(|t|^{-\alpha})$，$\alpha>0$，
+则 $F(z)=(\pi\ii)^{-1}\int_{\mathbb R}b(t)/(t-z)\,dt+\ii C$
+绝对收敛，其实部就是 Poisson 积分。
+一般有界 $b$ 不足以保证该未校正积分收敛。
+固定 $z_0$ 在上半平面，改为
+\[
+ F(z)=U(z_0)+\ii C+\frac1{\pi\ii}
+ \int_{\mathbb R}b(t)\left(\frac1{t-z}-\frac1{t-z_0}\right)dt.
+\]
+尾部为 $O(|t|^{-2})$，在紧集上一致；有限区间的分母
+因到实轴距离为正而有界，故积分全纯。
+取实部验证恰为 $U(z)$，并在 $z_0$ 归一化。
+这也给出比幂次衰减假设更宽的边值数据适用范围。
+
+\paragraph{例5.1.12：有限区间的指示函数。}
+设 $a<b$ 为实数，$b_0(t)=1$ 于 $(a,b)$，其余为零。
+直接计算得
+\[
+ U(x+\ii y)=\frac1\pi\left(
+     \arctan\frac{b-x}{y}-\arctan\frac{a-x}{y}\right).
+\]
+在下半平面选择辐角 $(-\pi,0)$ 的对数 $L_-$，
+相应 Schwarz 解为
+$F(z)=(L_-(b-z)-L_-(a-z))/(\pi\ii)+\ii C$。
+两对数的辐角差为上式的反正切差。
+它在内部严格介于零和一之间；在非端点的实轴边界
+趋于给定指示值，在端点的垂直极限为 $1/2$，
+任意方向的极限未必相同。
+\paragraph{例5.1.13：半无限区间。}
+边值为 $1$ 于 $(-\infty,b)$ 时，
+$U=1/2+\pi^{-1}\arctan((b-x)/y)$。
+用同一 $L_-$，有 $F=1+L_-(b-z)/(\pi\ii)+\ii C$。
+这是原稿选择辐角 $(\pi,2\pi)$ 时
+$F=\log(b-z)/(\pi\ii)-1+\ii C$ 的等价形式。
+边值为 $1$ 于 $(a,\infty)$ 时，
+$U=1/2-\pi^{-1}\arctan((a-x)/y)$，
+$F=-L_-(a-z)/(\pi\ii)+\ii C$。
+各式由 Poisson 积分直接核验符号，不必使用可能发散的未校正积分。
+
+\section{调和函数习题复审（第1--12题）}
+\paragraph{第1题：求共轭调和函数。}
+(1) $u=x^2-y^2+xy$，$u_x=2x+y,u_y=-2y+x$。
+由 $v_y=2x+y$ 得 $v=2xy+y^2/2+\phi(x)$；
+再由 $v_x=2y-x$ 得 $\phi=-x^2/2+C$。
+故 $v=2xy+(y^2-x^2)/2+C$，
+即 $f=(1-\ii/2)z^2+\ii C$。
+(2) $u=x/(x^2+y^2)=\operatorname{Re}(1/z)$，
+故 $v=-y/(x^2+y^2)+C$。
+去心平面虽不单连通，该具体函数存在全局共轭。
+$C$ 为实常数，连通域上全部解只差此常数。
+
+\paragraph{第2题：调和函数的唯一性条件。}
+若 $u$ 在非空开子域恒零，则全纯函数 $2u_z$ 在该子域恒零，
+由全纯唯一性定理在整个连通域恒零。于是 $u$ 为常数，
+由原条件该常数为零。
+若只在收敛于域内点的互异点列上为零，结论不成立。
+例如 $u(x+\ii y)=y$ 在点列 $1/n\to0$ 上为零，
+但 $u$ 不恒零。实调和函数的零集可以包含曲线，
+不能直接套用全纯函数的孤立零点定理。
+
+\paragraph{第3题：对数积分。}
+固定 $0\le r<1$，函数 $h(z)=\ln|1-rz|$
+在闭单位圆邻域调和，因为 $1-rz$ 无零点。
+圆心值为零，故 $\int_0^{2\pi}\ln|1-re^{\ii t}|dt=0$。
+利用 $|1-re^{\ii t}|^2=1-2r\cos t+r^2$
+及关于 $2\pi-t$ 的对称性，得
+$\int_0^\pi\ln(1-2r\cos t+r^2)dt=0$。
+$r=0$ 时亦直接成立；本题不需要处理 $r=1$ 的对数奇性。
+
+\paragraph{第4题：正的全平面调和函数。}
+由全平面单连通，存在整函数 $F$ 使 $\operatorname{Re}F=u$。
+于是 $e^{-F}$ 为模小于一的整函数，Liouville 定理给出常数。
+其值非零，求导得 $F'=0$，故 $u$ 恒常。
+非负整平面调和函数也满足同一结论。
+
+\paragraph{第5题：三个调和性判定。}
+假定 $a,b,c$ 为实常数。
+(1) $ax+by$ 的 Laplace 算子为零，总调和。
+(2) $ax^2+bxy+cy^2$ 的 Laplace 算子为 $2(a+c)$，
+故当且仅当 $c=-a$ 时调和。
+(3) 对 $xe^x\cos y$、$ye^x\sin y$ 分别求二阶偏导，
+Laplace 算子均为 $2e^x\cos y$。
+故题设第三式的 Laplace 算子为 $2(a-b)e^x\cos y$，
+在非空开域上恒零当且仅当 $a=b$。
+此时它是 $az e^z$ 的实部。
+
+\paragraph{第6题：全纯函数的模也调和。}
+若 $f\equiv0$ 已成立。若有非零点，则在其无零小邻域，
+令 $q=|f|>0$，计算
+$\Delta(q^2)=2q\Delta q+2|\nabla q|^2=4|f'|^2$，
+而 $|\nabla q|^2=|f'|^2$（由 $q_x,q_y$ 的链式法则）。
+因 $\Delta q=0$ 得 $2|f'|^2=4|f'|^2$，
+故该邻域 $f'=0$，由唯一性在整个区域 $f'=0$。
+等价地，在非零处 $\Delta|f|=|f'|^2/|f|$。
+不在零点直接除以 $|f|$，避免非法计算。
+
+\paragraph{第7题：单位圆的三个 Dirichlet 问题。}
+令 $z=re^{\ii t}$。由全纯幂函数的实部与虚部可直接构造
+(1) $r\cos t=x$；(2) $r^3\sin3t=3x^2y-y^3$；
+(3) $(1+r^2\cos2t)/2=(1+x^2-y^2)/2$。
+三式在闭圆盘连续且边界分别为 $\cos t,\sin3t,\cos^2t$，
+由极值原理唯一。也可用 Poisson 核 Fourier 展开逐项核验。
+
+\paragraph{第8题：Harnack 不等式。}
+令 $r=|z-a|<\rho$。圆周距离满足
+$\rho-r\le|\zeta-z|\le\rho+r$，故
+\[
+ \frac{\rho-r}{\rho+r}\le K(z,t)\le\frac{\rho+r}{\rho-r}.
+\]
+边值 $u\ge0$，乘以上下界后积分，由圆心平均公式得
+$u(a)(\rho-r)/(\rho+r)\le u(z)\le u(a)(\rho+r)/(\rho-r)$。
+若 $u$ 只在开圆盘调和非负，先用小于 $\rho$ 的半径再趋于 $\rho$，
+仍得同一估计。若 $u(a)=0$，则不等式直接说明全盘为零。
+
+\paragraph{第9题：Schwarz 积分的另一表示。}
+在 $|\zeta|=R$ 取 $\zeta=Re^{\ii t}$，$dt=d\zeta/(\ii\zeta)$。
+核恒等式 $(\zeta+z)/(\zeta-z)=2\zeta/(\zeta-z)-1$
+把 Schwarz 公式改写为
+\[
+ F(z)=\frac1{\pi\ii}\oint_{|\zeta|=R}
+              \frac{b(\zeta)}{\zeta-z}\,d\zeta-\overline{F(0)}.
+\]
+因为 $F(0)=(2\pi)^{-1}\int b\,dt+\ii C$，
+常数项恰为 $-\overline{F(0)}$。
+逆时针方向及因子 $1/(\pi\ii)$ 不可遗漏。
+
+\paragraph{第10题：实部次线性增长。}
+设 $\operatorname{Re}f(z)=o(|z|)$。在外域写 Laurent 展开
+$f(z)=\sum_{k\in\mathbb Z}a_kz^k$。
+若 $f$ 为整函数，则令负指标系数为零。
+在大圆 $z=Re^{\ii t}$ 上取实部的第 $n$ 个 Fourier 系数，
+对 $n\ge1$ 有
+\[
+ \frac1\pi\int_0^{2\pi}\operatorname{Re}f(Re^{\ii t})
+       e^{-\ii nt}\,dt=a_nR^n+\overline{a_{-n}}R^{-n}.
+\]
+这里由 Laurent 两侧在圆周绝对一致收敛保证可交换积分；
+左侧模为 $o(R)$。除以 $R^n$ 并令 $R\to\infty$，
+得到所有 $a_n=0$（$n\ge1$）。
+(1) 整函数因只有非负幂，必为常数；
+(2) 外域全纯函数只剩非正幂，令 $w=1/z$ 得中心 Taylor 级数，
+故无穷远可去。原条件用 $(\operatorname{Re}f(z))/z\to0$
+等价于上述模的次线性增长，不能误换为 $f(z)/z\to0$。
+
+\paragraph{第11题：受虚部线性控制的全平面调和函数。}
+取整函数 $F$ 使其实部为 $u$，由 $|u|\le K|y|\le K|z|$，
+用上一题的 Fourier 估计（此处 $O(R)$）得
+Taylor 系数 $a_n=0$ 对 $n\ge2$，故 $F=a_0+a_1z$。
+所以 $u=A+Bx+Cy$。在实轴上 $u=0$，得 $A=B=0$，
+从而 $u=Cy$，且取 $y\ne0$ 知 $|C|\le K$。
+反之任何这样的函数都满足题设。
+
+\paragraph{第12题：局部一致极限。}
+设 $u_n$ 调和且局部一致收敛于 $u$。
+每个小闭圆盘上一致极限连续，故 $u$ 连续。
+对任意包含于区域的闭圆盘，均值等式中的中心值及圆周积分
+均可取极限（误差由圆周上的一致范数控制），
+得到 $u$ 满足均值性质，故调和。
+不要求导数级数事先收敛。
+
+
+% source.md 第5.2节（约5740--6350）：次调和函数、Perron 方法、Green 函数及十三题。
+\section{次调和函数与一般边值问题}
+\subsection{次均值性质及比较原理}
+本节采用连续实值次调和函数的定义：对每个闭圆盘
+$\overline{B(a,r)}\subset G$，有
+\[
+ u(a)\le \frac1{2\pi}\int_0^{2\pi}u(a+re^{\ii t})\,dt.
+\]
+全纯函数的模由 Cauchy 平均公式及三角不等式满足此条件。
+非负线性组合、与调和函数的和差仍次调和。
+有限个连续次调和函数的最大值仍次调和：
+在圆心选择达到最大值的一个函数，再利用该函数的次均值不等式，
+其圆周值不超过各函数的最大值。两函数的最小值一般不保持次调和性。
+$u$ 与 $-u$ 同时次调和当且仅当 $u$ 调和。
+\begin{theorem}[次调和最大值原理]
+若 $G$ 连通且 $u$ 在内部达到全域最大值，则 $u$ 恒常。
+若 $G$ 有界且对每个 $\xi\in\partial G$ 有
+$\limsup_{z\to\xi}u(z)\le M$，则 $u\le M$，并且
+或者 $u<M$ 在内部处处成立，或者 $u\equiv M$。
+\end{theorem}
+\begin{proof}
+设内部最大值为 $B$。对以最大点为心的充分小圆周，
+次均值给出 $B\le\operatorname{avg}u\le B$。
+由连续性，圆周每一点必须取值 $B$，否则平均值严格小于 $B$。
+改变半径知最大值点集相对开，又由连续性相对闭，
+故连通性给出恒常。
+对第二条，若上确界大于 $M$，取趋向上确界的点列，
+允许上确界为无穷。因区域有界，存在收敛子列；
+边界条件排除边界聚点，内部连续性排除无穷上确界，
+并使有限上确界在内部取得。由第一条得常值大于 $M$，矛盾。
+若内部有一点取值 $M$，再应用第一条即可。
+\end{proof}
+次调和函数也可能有非严格的局部最大值（例如
+$\max(0,|z|^2-1)$ 在单位圆内恒零），
+故不能将全域最大值原理擅自加强为任意局部最大值原理。
+
+\paragraph{调和比较判据及局部性。}
+连续函数 $u$ 次调和，当且仅当对每个闭圆盘包含于定义域、
+以及圆盘内调和且连续到圆周的 $H$，
+圆周上 $u\le H$ 蕴含圆盘内 $u\le H$。
+正向对 $u-H$ 用最大值原理；
+反向取 $H$ 为 $u$ 的圆周值的 Poisson 积分，
+在圆心用 $H$ 的均值公式即可得到次均值不等式。
+若每一点只对充分小的同心圆周满足次均值条件，
+也能推出全部圆周的条件：在任意测试圆盘上对 $u-H$
+使用上述最大值证明，此证明仅需最大点附近的小圆周。
+由比较判据还原全部次均值不等式。
+因此次调和性是局部性质。
+
+\paragraph{例5.2.2：调和提升。}
+取闭圆盘 $\overline B\subset G$，令 $H=P_{u|_{\partial B}}$，
+由比较原理 $H\ge u$ 于 $B$。
+把 $u$ 在 $B$ 内换为 $H$，在外部保持原值，记为 $\widetilde u$。
+圆周上两者连续拼接；非拼接点有局部次均值性质。
+在拼接点 $a$，$\widetilde u(a)=u(a)$ 且 $\widetilde u\ge u$，
+所以以 $a$ 为心的任何充分小圆周上，
+$\widetilde u(a)\le\operatorname{avg}u\le\operatorname{avg}\widetilde u$。
+由局部性，$\widetilde u$ 在全域次调和。
+例如 $\max(1,|z|)$ 即 $|z|$ 在单位圆中的调和提升。
+
+\begin{theorem}[$C^2$ 次调和判据]
+实函数 $u\in C^2(G)$ 次调和当且仅当 $\Delta u\ge0$。
+\end{theorem}
+\begin{proof}
+以 $a$ 为心，记 $m(r)=(2\pi)^{-1}\int_0^{2\pi}u(a+re^{\ii t})dt$。
+对 $r$ 求导并用散度定理得
+\[
+ m'(r)=\frac1{2\pi r}\int_{|z-a|<r}\Delta u(z)\,dA(z).
+\]
+若 $\Delta u\ge0$，则 $m(r)\ge m(0)=u(a)$。
+反向由二阶 Taylor 展开取圆周平均，
+$m(r)=u(a)+r^2\Delta u(a)/4+o(r^2)$。
+若 $\Delta u(a)<0$，充分小的 $r$ 将违反次均值条件。
+故 $\Delta u\ge0$。
+\end{proof}
+例如 $\Delta|f|^2=4|f'|^2$；
+当 $s>0$，$\Delta\ln(s+|z|^2)=4s/(s+|z|^2)^2>0$。
+原稿从小半径 Taylor 估计直接断言任意半径的次均值性质，
+中间需要局部性或上述积分恒等式来补足。
+
+\subsection{Perron 族与调和上包络}
+设 $G$ 有界，边界数据 $h$ 为有界实函数，$m\le h\le M$。
+定义 $\mathcal P(h,G)$ 为所有连续次调和函数 $v$，
+使每个边界点 $\xi$ 均满足 $\limsup_{z\to\xi}v(z)\le h(\xi)$。
+常数 $m$ 属于此族，且最大值原理保证每个 $v\le M$。
+因此
+\[
+ U(z)=\sup_{v\in\mathcal P(h,G)}v(z)
+\]
+为有限实值函数，且 $m\le U\le M$。
+原稿称把任意有界全纯函数的模乘适当正数便小于 $m$，
+当 $m<0$ 时不成立；可改用 $m-\sup|f|+|f(z)|$ 构造族中成员。
+Perron 族对有限取最大及闭圆盘内调和提升封闭：
+前者由次均值及边界上极限不等式，
+后者因为只在紧含于 $G$ 的圆盘内修改，不改变边界行为。
+
+\begin{theorem}[Perron 上包络定理]
+上述 $U$ 在 $G$ 内调和，但不自动保证在每个边界点达到 $h$。
+\end{theorem}
+\begin{proof}
+固定闭圆盘 $\overline{B(a,r)}\subset G$。
+取 $v_n\in\mathcal P$ 使 $v_n(a)\to U(a)$，
+令 $\phi_n=\max(m,v_1,\dots,v_n)$。
+将其在圆盘内调和提升为 $H_n$（圆盘外仍取 $\phi_n$）。
+由 Poisson 核为正，$H_n$ 在整个区域单调递增，
+且 $m\le H_n\le U\le M$，$H_n(a)\to U(a)$。
+对 $n>k$，差 $H_n-H_k$ 在圆盘内非负且调和。
+Harnack 不等式给出对每个 $s<r$，
+\[
+ \sup_{|z-a|\le s}(H_n-H_k)(z)
+ \le\frac{r+s}{r-s}\,[H_n(a)-H_k(a)] .
+\]
+故 $H_n$ 局部一致收敛于调和函数 $H$，
+满足 $H\le U$ 且 $H(a)=U(a)$。
+任取 $p\in B(a,r)$，另取 $w_n\in\mathcal P$ 使 $w_n(p)\to U(p)$。
+令 $\psi_n=\max(H_n,m,w_1,\ldots,w_n)$，
+再在同一圆盘调和提升为 $J_n$。
+同法得调和极限 $J$，满足 $H\le J\le U$，$J(p)=U(p)$。
+由于 $J(a)=H(a)=U(a)$，非负调和函数 $J-H$ 在内部取得零最小值，
+故恒零。因此 $H(p)=U(p)$。
+$p$ 任意，说明 $U=H$ 在圆盘内调和。
+任取这样的圆盘便得全域结论。
+\end{proof}
+若存在连续到闭包的 Dirichlet 解 $u$，则 $u\in\mathcal P$，
+且每个 $v-u$ 的边界上极限不超过零，比较原理给 $v\le u$。
+所以 $U=u$。然而穿孔圆盘上若外圆边值零、孤立边界点零处边值一，
+则任何满足这些完整边界极限的调和解在零点有界并可去，
+补值一后违反单位圆最大值原理。因此 Perron 包络的内部调和性
+与边界可解性是两个独立问题。
+
+\subsection{障碍函数与边界正则性}
+设 $\xi\in\partial G$，存在连续非负超调和函数 $b$，
+在 $G$ 中正，$b(z)\to0$ 当 $z\to\xi$，
+且对任意 $\delta>0$，在 $G\setminus B(\xi,\delta)$ 上有正下界。
+这里超调和指 $-b$ 次调和。这种 $b$ 称为障碍函数。
+若 $h$ 在 $\xi$ 连续，则对任意 $\varepsilon>0$，
+选 $\delta$ 使附近边界值与 $h(\xi)$ 相差小于 $\varepsilon$。
+再取足够大的 $C>0$，使
+$L=h(\xi)-\varepsilon-Cb$ 在远处的边界上极限不超过 $m$，
+$V=h(\xi)+\varepsilon+Cb$ 在远处的边界下极限不小于 $M$。
+近处因为 $b\ge0$，同样有 $L\le h\le V$ 的边界意义不等式。
+于是 $L\in\mathcal P$，且对每个 $v\in\mathcal P$，
+$v-V$ 次调和并满足非正边界上极限，故 $v\le V$。
+得到
+\[
+ h(\xi)-\varepsilon-Cb(z)\le U(z)
+ \le h(\xi)+\varepsilon+Cb(z).
+\]
+先令 $z\to\xi$ 再令 $\varepsilon\downarrow0$，
+得 $U(z)\to h(\xi)$。因此若每个边界点有障碍函数，
+任意连续边界数据的 Dirichlet 问题有唯一解。
+
+\paragraph{外圆障碍的显式构造。}
+若存在闭圆盘 $\overline B(c,R)$ 与 $\overline G$ 仅在 $\xi$ 接触，
+则 $b(z)=\ln(|z-c|/R)$ 在 $G$ 调和、正且在 $\xi$ 趋零。
+因 $\overline G$ 紧，在远离 $\xi$ 的闭子集上有正下界，
+故满足障碍条件。
+局部外圆条件也可先在小邻域中构造，再取足够小的常数 $d>0$，
+将障碍截为 $\min(b,d)$，在邻域外延为 $d$。
+超调和函数的有限最小仍超调和，故此拼接有效。
+
+\paragraph{外部简单弧条件的说明。}
+教材给出每个边界点都有一条外部简单弧时的可解性结论。
+其原稿试图用对数分支及长为 $2\pi$ 的辐角区间构造障碍，
+但任意弯曲简单弧可能与小圆有多次甚至无穷次交点，
+原文未证明其所有角区间能同时纳入同一长度 $2\pi$ 的区间。
+不能将该段论证当作一般外部弧情形的完整证明。
+外部弧的正则性可由平面势理论的容量判据证明；
+本节已独立证明外圆障碍这一充分条件。
+原稿进一步声称边界无孤立点便保证 Dirichlet 可解，
+一般情形不成立：平面中存在无孤立点的零对数容量紧集，
+其点可为 Dirichlet 不正则点。边界正则性不能仅靠孤立点判断。
+这里不把未展开的容量理论作为已证结论，
+而以明确可验证的障碍条件作为后续使用依据。
+
+\subsection{Green 恒等式与 Green 函数}
+设 $G$ 有分段光滑边界，取区域在左侧的正向，
+$\phi,\psi$ 在闭包邻域为 $C^2$ 实函数。
+由 $d^*\phi=-\phi_y dx+\phi_xdy$，
+有 $d(d^*\phi)=\Delta\phi\,dx\wedge dy$，
+且 $d\phi\wedge d^*\psi=d\psi\wedge d^*\phi$。
+故
+\[
+ d(\phi\,d^*\psi-\psi\,d^*\phi)
+ =(\phi\Delta\psi-\psi\Delta\phi)\,dx\wedge dy.
+\]
+积分并用 Stokes 公式得到 Green 第二恒等式：
+\[
+ \int_{\partial G}(\phi\,d^*\psi-\psi\,d^*\phi)
+ =\int_G(\phi\Delta\psi-\psi\Delta\phi)\,dA.
+\]
+原识别稿的微分恒等式右侧漏掉面积二形式。
+沿正向边界，$d^*\psi=\partial_n\psi\,ds$，
+其中 $n$ 为外法向，因此左侧亦为
+$\int_{\partial G}(\phi\partial_n\psi-\psi\partial_n\phi)\,ds$。
+两函数调和时此式为零；取一函数为一，则另一函数的总法向通量为零。
+若只假定内部二阶可微且边界一阶偏导连续，
+还须保证面积积分存在，或使用内域逼近的极限形式。
+
+对于有界域 $G$，固定 $z\in G$，本书采用正 Green 函数约定：
+$g_z(w)$ 在 $G\setminus\{z\}$ 调和，
+$g_z(w)+\ln|w-z|$ 在中心调和延拓，且每个边界点完整极限为零。
+若连续 Dirichlet 问题可解，设 $H_z$ 为边值 $\ln|\xi-z|$ 的解，
+则
+\[
+ g_z(w)=H_z(w)-\ln|w-z|.
+\]
+它满足上述条件。两个 Green 函数之差在中心可去，
+且边界极限均为零，故由有界域最大最小值原理恒零。
+原稿引用只针对圆盘的有限例外点引理来证明一般域唯一性，
+应改为这里的一般域边界比较原理。
+由于 $g_z(w)\to+\infty$ 当 $w\to z$，
+对挖去小圆的区域用最小值原理并令半径趋零，
+得 $g_z\ge0$，再由强最小值原理得 $g_z>0$。
+
+\paragraph{小圆积分恒等式。}
+设 $h$ 在包含 $\overline B(z,\varepsilon)$ 的邻域调和。
+记 $H_z=g_z+\ln|w-z|$。
+在正向小圆上，Green 恒等式给
+$\oint(H_zd^*h-hd^*H_z)=0$。
+$\ln|w-z|=\ln\varepsilon$ 在圆周恒定，而 $\oint d^*h=0$；
+并且 $d^*\ln|w-z|=dt$（$w=z+\varepsilon e^{\ii t}$）。
+所以
+\[
+ \oint_{|w-z|=\varepsilon}(g_zd^*h-hd^*g_z)
+ =\int_0^{2\pi}h(z+\varepsilon e^{\ii t})dt=2\pi h(z).
+\]
+对于边界充分光滑且所需一阶偏导连续到边界的情形，
+在挖去小圆的域中应用 Green 恒等式。
+内边界原为顺时针，移项改为逆时针，
+又外边界 $g_z=0$，得
+\[
+ h(z)=-\frac1{2\pi}\int_{\partial G}h(w)\partial_n g_z(w)\,ds .
+\]
+这是一般区域上的 Poisson 型表示。
+对只有分段光滑边界的情形，需另外验证角点处的法向导数
+可积及边界极限过程；不能无条件省略该正则性要求。
+
+\paragraph{单位圆及对称性。}
+在单位圆盘中
+$g_z(w)=-\ln|(w-z)/(1-\bar z w)|$，
+由分式线性变换在圆周的模为一直接验证全部定义条件。
+小圆恒等式在挖去 $z,w$ 两个小圆的区域中应用于 $g_z,g_w$，
+外边界两函数均零，故
+$2\pi g_w(z)-2\pi g_z(w)=0$，即 $g_z(w)=g_w(z)$。
+这里先在光滑边界及足够正则性的条件下证明；
+更一般的边界需使用适当耗尽及 Green 函数收敛定理。
+因此 $g$ 在非对角线上关于每个变量分别调和。
+
+\paragraph{双全纯不变性。}
+若 $f:G\to G'$ 双全纯且两有界域均有上述 Green 函数，
+则
+$g_z(w)=g'_{f(z)}(f(w))$。
+右侧在 $w\ne z$ 调和；当 $w$ 逼近边界，
+$f(w)$ 必离开 $G'$ 的每个紧子集，否则由逆映射连续性产生内部聚点。
+故右侧趋零（有界域的紧边界及逐点完整极限保证统一趋零）。
+又 $f(w)-f(z)=(w-z)\lambda(w)$，
+$\lambda(z)=f'(z)\ne0$，所以两种对数奇性只相差局部调和函数
+$\ln|\lambda(w)|$。由 Green 函数唯一性即得结论。
+
+\section{次调和函数习题复审（第1--13题）}
+\paragraph{第1题。}
+题设函数为 $\max(|z|,|z|^2)$。
+$|z|$ 与 $|z|^2$ 均次调和（全纯函数模及其平方），
+故有限最大值仍次调和，包括单位圆拼接处及原点。
+
+\paragraph{第2题。}
+题设函数 $\min(|z|^2,1)$ 在 $|z|<1$ 及 $|z|>1$ 分别次调和。
+在任何 $|a|=1$ 处，充分小的以 $a$ 为心圆周有一段落在单位圆内，
+该弧上函数严格小于一，其余不超过一。
+圆周平均严格小于 $u(a)=1$，故恰在单位圆周上的点不次调和。
+
+\paragraph{第3题：幂运算的缺失条件。}
+若 $u\ge0$ 且 $p\ge1$，函数 $t^p$ 在 $[0,\infty)$ 凸且单调增加。
+次均值不等式与 Jensen 不等式给
+$u(a)^p\le(\operatorname{avg}u)^p\le\operatorname{avg}(u^p)$。
+因此 $u^p$ 次调和。
+原题缺少 $u\ge0$：非整数幂对负数可能没有实值定义；
+即使 $p=2$，取 $u=|z|^2-1$，它次调和，
+但 $\Delta(u^2)=16|z|^2-8$ 在零点为负，
+所以原命题按一般实值次调和函数理解是错误的。
+
+\paragraph{第4题。}
+令 $q=|f|^2$，$\beta=\alpha/2>0$，
+$u_\varepsilon=(q+\varepsilon)^\beta$。
+由 $\Delta q=4|f'|^2$ 及 $|\nabla q|^2=4q|f'|^2$，
+\[
+ \Delta u_\varepsilon=
+ 4\beta(q+\varepsilon)^{\beta-2}(\varepsilon+\beta q)|f'|^2\ge0 .
+\]
+故每个 $u_\varepsilon$ 次调和。
+在紧集上 $q$ 有界，连续幂函数在有界闭区间上一致连续，
+故 $u_\varepsilon\to |f|^\alpha$ 局部一致。
+次均值等式取极限即得结论，不在 $f=0$ 处除以模。
+
+\paragraph{第5题。}
+若 $f:G'\to G$ 双全纯，$u$ 次调和，
+对 $G'$ 中闭圆盘及其中的调和比较函数 $H$，
+$H\circ f^{-1}$ 在像域中调和。
+在像域边界有 $u\le H\circ f^{-1}$ 时，
+对次调和函数之差用有界域比较原理得内部不等式。
+（像闭圆盘紧含于 $G$，边界连续由 $f$ 的同胚性保证。）
+拉回即得 $u\circ f$ 次调和，再对逆映射使用同理得等价。
+
+\paragraph{第6题。}
+令 $s=|z|^2$，$F(s)=(p+s)^{-p}$，
+则 $\Delta F(s)=4(F'(s)+sF''(s))$。
+计算得
+\[
+ \Delta(p+|z|^2)^{-p}
+ =4p^2(|z|^2-1)(p+|z|^2)^{-p-2}.
+\]
+当 $p\ge1$ 且 $|z|>1$ 为正，故次调和。
+在单位圆内部为负，不能推广到全平面。
+
+\paragraph{第7题。}
+设 $u=\sup_\alpha u_\alpha$ 为有限连续函数。
+对任意测试圆周，各 $u_\alpha(a)\le\operatorname{avg}u_\alpha
+\le\operatorname{avg}u$。
+左侧取上确界即得次均值条件。
+若上包络不连续，则不属于本节的连续次调和定义，
+一般理论需另行考虑上半连续正则化。
+
+\paragraph{第8题。}
+$|z|$ 次调和，$e^t$ 凸且单调增加。
+由 Jensen 不等式 $e^{|a|}\le e^{\operatorname{avg}|z|}
+\le\operatorname{avg}e^{|z|}$，故全平面次调和。
+此方法也处理了原点处不可直接使用二阶偏导的问题。
+
+\paragraph{第9题。}
+单调下降的连续 $u_n$ 在每个紧集上趋于连续 $u$，
+由 Dini 定理为一致收敛。
+对任意闭测试圆盘的中心与圆周积分取极限即得次均值不等式。
+事实上只要局部一致收敛且极限有限，便不要求单调。
+
+\paragraph{第10题。}
+对任意有限实值、凸且单调不减的 $\lambda$，
+$\lambda(u(a))\le\lambda(\operatorname{avg}u)
+\le\operatorname{avg}\lambda(u)$。
+凸函数在实轴上连续，故复合连续，次调和成立。
+这比题设 $u\in C^2$ 更强，不需假定 $\lambda$ 可微。
+
+\paragraph{第11题。}
+原识别稿只保留边界积分，漏失等式右端。
+完整公式为
+\[
+ \int_{\partial G}(u\partial_n v-v\partial_n u)\,ds
+ =\int_G(u\Delta v-v\Delta u)\,dA .
+\]
+在光滑边界及 $C^2(\overline G)$ 条件下，由前述 Green 恒等式直接得到。
+若仅具题设的内部二阶可微与边界一阶连续，
+可先在内域使用公式并取极限，面积积分须按存在的极限理解；
+不能默认任意二阶导数绝对可积。
+
+\paragraph{第12题：混合导数的全纯性。}
+在光滑有界域且 Dirichlet 问题可解的情形，
+$H_z(w)$ 是边值 $\ln|\xi-z|$ 的调和延拓。
+固定 $z$ 的紧邻域，边值及其任意阶 $z$ 实偏导对 $\xi$ 一致有界，
+并且差商一致收敛；Dirichlet 解算子由最大值原理
+在上确界范数下为压缩，故可在 $z$ 变量逐次求导。
+在 $w$ 的紧子域，再用局部 Poisson 公式估计各阶 $w$ 导数，
+可知 $H_z(w)$ 联合光滑且关于两变量分别调和：
+$w$ 调和由定义，$z$ 调和由边值 $\ln|\xi-z|$ 调和及交换导数得到。
+在 $w\ne z$，$\partial_z\partial_{\bar w}\ln|w-z|=0$，
+故
+\[
+ K(z,w)=\partial_z\partial_{\bar w}g_z(w)
+       =\partial_z\partial_{\bar w}H_z(w)
+\]
+可光滑延拓到对角线。
+由分别调和，$\partial_{\bar z}K=0$、$\partial_w K=0$，
+即关于 $z$ 全纯、关于 $w$ 反全纯。
+注意这是非对角线经典导数的延拓，不是对奇异对数
+直接作分布混合导数而忽略对角线质量。
+一般域版本若无上述解算子正则性，需另证联合光滑性。
+
+\paragraph{第13题：Green 核的再生公式。}
+在足够光滑的有界域，假设 Green 函数的正则部分及相关
+一阶参数导数连续到边界（标准光滑 Dirichlet 理论保证），
+令 $K$ 为第12题的光滑延拓。固定 $z$，挖去半径 $\varepsilon$ 小圆。
+对全纯且连续到边界的 $f$，先在内部光滑逼近区域应用
+$\oint F(w)dw=2\ii\int\partial_{\bar w}F\,dA$，
+其中 $F=f(w)\partial_z g_z(w)$。
+因 $\partial_z g_z=0$ 在外边界，外边界项为零；
+而中心附近
+$\partial_z g_z(w)=1/(2(w-z))+\partial_z H_z(w)$。
+正向小圆积分为 $\pi\ii f(z)+O(\varepsilon)$
+（正则项有界），但挖孔边界取负向。
+所以
+\[
+ 2\ii\int_{G\setminus\overline B(z,\varepsilon)}
+ f(w)K(z,w)dA(w)=-\pi\ii f(z)+O(\varepsilon).
+\]
+在对角线 $K$ 有界，小圆面积趋零，令 $\varepsilon\downarrow0$ 得
+$f(z)=-2\pi^{-1}\int_G f(w)K(z,w)dA(w)$。
+用单位圆检验：$K(z,w)=-1/(2(1-z\bar w)^2)$，
+故再生核为 $1/(\pi(1-z\bar w)^2)$，与标准 Bergman 核一致。
+此证明明确依赖边界正则性；不以未经验证的边界导数交换代替论证。
+
+
+% source.md 6300--6710：第六章自同构、十道习题及 Riemann 映射的极值性质。
+\chapter{双全纯映射}
+\section{典型区域的全纯自同构}
+记 $D=\{|z|<1\}$。区域到自身的双全纯映射称为全纯自同构。
+\begin{theorem}[Schwarz 引理]
+若 $f:D\to\overline D$ 全纯且 $f(0)=0$，则
+$|f(z)|\le |z|$，$|f'(0)|\le1$。
+若在某非零内点第一个不等式取等，或第二式取等，
+则 $f(z)=e^{\ii\theta}z$，反之亦然。
+\end{theorem}
+\begin{proof}
+$g=f/z$ 在原点补值 $f'(0)$ 后全纯。
+在半径 $r<1$ 的圆上 $|g|\le1/r$，最大模原理给出圆内同一估计。
+令 $r\uparrow1$ 得 $|g|\le1$。
+若在指定点取等，则 $g$ 在内部达到最大模一，故为模一常数。
+原稿漏掉非零内点这一条件；在零点 $|f(0)|=|0|$ 总成立。
+\end{proof}
+若 $f$ 为保持原点的自同构，对 $f$ 和 $f^{-1}$ 分别用引理，
+得 $|f(z)|=|z|$，所以 $f$ 是旋转。
+对 $a\in D$，记
+\[
+ B_a(z)=\frac{z-a}{1-\bar a z},\qquad
+ 1-|B_a(z)|^2=\frac{(1-|a|^2)(1-|z|^2)}{|1-\bar a z|^2}.
+\]
+直接求逆得 $B_a^{-1}(w)=(w+a)/(1+\bar a w)=B_{-a}(w)$。
+故 $B_a$ 为圆盘自同构，$B_a(a)=0$。
+若 $f$ 为任意自同构，取 $a=f^{-1}(0)$，
+则 $f\circ B_a^{-1}$ 保持原点，必为旋转。因此
+$f(z)=e^{\ii\theta}B_a(z)$，且 $a$ 唯一，$\theta$ 模 $2\pi$ 唯一。
+
+\begin{theorem}[Schwarz--Pick 不等式]
+若 $f:D\to D$ 全纯，则对 $a,z\in D$，
+\[
+ |B_{f(a)}(f(z))|\le |B_a(z)|,\qquad
+ \frac{|f'(a)|}{1-|f(a)|^2}\le\frac1{1-|a|^2}.
+\]
+若在两个互异点的第一式或某一点的第二式取等，则 $f$ 为自同构。
+\end{theorem}
+\begin{proof}
+$H=B_{f(a)}\circ f\circ B_a^{-1}$ 为保持零点的圆盘自映射，
+应用 Schwarz 引理并代入 $B_a(z)$ 即得第一式。
+由 $B_a'(a)=(1-|a|^2)^{-1}$ 及链式法则得第二式。
+等号使 $H$ 为旋转，故 $f$ 为自同构；反向由自同构公式验证。
+\end{proof}
+
+\paragraph{全平面的自同构。}
+若 $f:\mathbb C\to\mathbb C$ 双全纯，则为非常数整函数。
+无穷远若为本性奇点，稠密值域定理给 $z_n\to\infty$、
+$f(z_n)\to0$。连续逆映射却使 $z_n\to f^{-1}(0)$，矛盾。
+若无穷远可去则由 Liouville 定理恒常，也矛盾。
+故 $f$ 是多项式；次数大于一时其导数由代数学基本定理有零点，
+违反双全纯的导数非零条件。因此 $f=az+b$，$a\ne0$。
+反之一次仿射变换的逆亦为整函数，故为自同构。
+
+\section{自同构习题复审（第1--10题）}
+\paragraph{第1题：任意圆盘的 Schwarz 估计。}
+设 $R>0$，$|a|<R$，定义 $B_{a,R}(z)=R(z-a)/(R^2-\bar a z)$。
+这是半径 $R$ 的圆盘到 $D$ 的双全纯映射且把 $a$ 送到零。
+\begin{enumerate}
+\item $|f|\le1$、$f(0)=0$ 时，对 $h(\zeta)=f(R\zeta)$
+应用 Schwarz 引理，得到 $|f(z)|\le|z|/R$，
+$|f'(0)|\le1/R$。非零点或导数界取等时
+$f=e^{\ii\theta}z/R$。
+\item $|f|\le1$、$f(a)=0$ 时，应用于 $f\circ B_{a,R}^{-1}$，
+得到 $|f(z)|\le|B_{a,R}(z)|$，
+$|f'(a)|\le R/(R^2-|a|^2)$。等号条件为
+$f=e^{\ii\theta}B_{a,R}$（第一式须在 $z\ne a$ 处取等）。
+\item $|f|\le M$、$f(a)=w_0$。若 $M=0$ 则 $f=0$；
+若 $M>0$ 且 $|w_0|=M$，由最大模原理恒常。
+其余情形 $|w_0|<M$，使用 Schwarz--Pick 得
+\[
+ \left|\frac{M(f(z)-w_0)}{M^2-\bar w_0f(z)}\right|
+ \le |B_{a,R}(z)|,\qquad
+ |f'(a)|\le\frac{R(M^2-|w_0|^2)}{M(R^2-|a|^2)} .
+\]
+等号（非基点或导数界）恰对应
+$f=M B_{w_0/M}^{-1}(e^{\ii\theta}B_{a,R}(z))$。
+\end{enumerate}
+
+\paragraph{第2题：右半平面的 Schwarz--Pick 形式。}
+若 $\operatorname{Re} f>0$，令 $b=f(a)$。
+$T_b(w)=(w-b)/(w+\bar b)$ 将右半平面映到圆盘，
+因为 $|w+\bar b|^2-|w-b|^2=4\operatorname{Re}w\operatorname{Re}b>0$，
+且 $T_b(b)=0$。对 $T_b\circ f\circ B_a^{-1}$ 用 Schwarz 引理得
+$|(f(z)-b)/(f(z)+\bar b)|\le |B_a(z)|$。
+令 $z\to a$，由 $T_b'(b)=1/(2\operatorname{Re}b)$，
+得到 $|f'(a)|\le2\operatorname{Re}f(a)/(1-|a|^2)$。
+等号非退化时为圆盘到右半平面的双全纯映射。
+
+\paragraph{第3题：正实部函数的值域圆盘。}
+$f(0)=1$ 时令 $g=(f-1)/(f+1)$，则 $|g|\le r=|z|$。
+写 $f=u+\ii v$，平方并整理
+$(u-1)^2+v^2\le r^2((u+1)^2+v^2)$，
+即
+\[
+ \left(u-\frac{1+r^2}{1-r^2}\right)^2+v^2
+ \le\left(\frac{2r}{1-r^2}\right)^2 .
+\]
+故 $(1-r)/(1+r)\le u\le(1+r)/(1-r)$，
+$|v|\le2r/(1-r^2)$。由圆心在正实轴且半径小于圆心距，
+模的最小与最大值也是圆心距减、加半径，
+故 $(1-r)/(1+r)\le|f|\le(1+r)/(1-r)$。
+这些界均可由 $f=(1+e^{\ii\theta}z)/(1-e^{\ii\theta}z)$ 在适当点达到。
+
+\paragraph{第4题：竖直带形的导数界。}
+$|\operatorname{Re}f|<1$ 且 $f(0)=0$。
+$T(w)=\tan(\pi w/4)$ 将带形 $|\operatorname{Re}w|<1$ 映到圆盘：
+对 $w=x+\ii y$，正切模平方为
+$(\cosh(\pi y/2)-\cos(\pi x/2))/(\cosh(\pi y/2)+\cos(\pi x/2))<1$。
+因此 $T\circ f$ 保持零点，由 Schwarz 引理
+$|\pi f'(0)/4|\le1$，得 $|f'(0)|\le4/\pi$。
+该界最佳，例如 $f(z)=4\arctan z/\pi$，
+取在零点归一化的解析反正切分支。
+
+\paragraph{第5题：差商估计。}
+由 Schwarz--Pick 得 $|f'(z)|\le1/(1-|z|^2)$。
+当 $|z_1|,|z_2|\le r<1$，连线全在闭圆盘内，
+$|f(z_1)-f(z_2)|\le |z_1-z_2|/(1-r^2)$。
+故题设较弱的 $1/(1-r)^2$ 界成立。
+两点重合时差商按导数补值，同样成立。
+
+\paragraph{第6题：有限 Blaschke 因子。}
+将所列零点按不超过实际零点阶数的重数列出，令
+$B=\prod_{k=1}^n B_{z_k}$。商 $h=f/B$ 在公共零点可去。
+对 $\rho$ 大于全部零点模且 $\rho<1$，
+$|h(z)|\le M/\min_{|\zeta|=\rho}|B(\zeta)|$ 于 $|z|\le\rho$。
+每个因子连续到闭单位盘且圆周模为一，
+故当 $\rho\uparrow1$ 时分母最小值趋一。
+于是 $|f(z)|\le M\prod_{k=1}^n |(z-z_k)/(1-\bar z_kz)|$。
+若 $M>0$ 且在非零因子处取等，则 $h$ 为模 $M$ 的常数。
+
+\paragraph{第7题：从属映射。}
+令 $h=f^{-1}\circ g$，因 $f$ 单叶且 $g(D)\subset f(D)$，
+此复合全纯并为圆盘自映射，且 $h(0)=0$。
+所以 $|h(z)|\le|z|$。对 $|z|<r$ 有 $|h(z)|<r$，
+从而 $g(z)=f(h(z))\in f(B(0,r))$，得到所求包含关系。
+
+\paragraph{第8题：割线域的导数界。}
+严格三角不等式 $|1+f(z)|<1+|f(z)|$
+恰排除 $f(z)\in[0,\infty)$，包括零。
+在 $\mathbb C\setminus[0,\infty)$ 取辐角 $(0,2\pi)$ 的平方根 $s$，
+则 $\operatorname{Im}s>0$，且 $s(-1)=\ii$。
+令 $H=(s(f)-\ii)/(s(f)+\ii)$，它把 $D$ 映入 $D$ 并在零点为零。
+由于 $s'(-1)=1/(2\ii)$，Cayley 变换在 $\ii$ 处导数为 $1/(2\ii)$，
+故 $H'(0)=-f'(0)/4$。Schwarz 引理得 $|f'(0)|\le4$。
+例如 $f(z)=-((1+z)/(1-z))^2$ 满足题设且达到界。
+
+\paragraph{第9题：上半平面的自同构。}
+由 Cayley 变换 $C(z)=(z-\ii)/(z+\ii)$ 共轭圆盘自同构，
+知每个上半平面自同构为分式线性函数，延拓到球面并保持扩充实轴。
+若矩阵系数为复数，反射函数 $\overline{f(\bar z)}$ 与 $f$
+在实轴相等，故两矩阵成非零比例；乘适当公共复数后可取实系数。
+于是
+$f(z)=(az+b)/(cz+d)$，$a,b,c,d\in\mathbb R$，
+且 $ad-bc>0$，因为
+$\operatorname{Im} f(z)=(ad-bc)\operatorname{Im}z/|cz+d|^2$。
+反之正行列式的实系数分式及其逆均保持上半平面。
+可将行列式归一化为一，此时矩阵仍有整体正负号的重复。
+
+\paragraph{第10题：上半平面的双曲度量。}
+对 $a$ 位于上半平面，$C_a(z)=(z-a)/(z-\bar a)$
+把该半平面双全纯地映到 $D$ 且 $C_a(a)=0$。
+对 $C_{f(a)}\circ f\circ C_a^{-1}$ 应用 Schwarz 引理，
+得 $|(f(z)-f(a))/(f(z)-\overline{f(a)})|\le|C_a(z)|$。
+令 $z\to a$，利用 $|a-\bar a|=2\operatorname{Im}a$，
+得 $|f'(a)|/\operatorname{Im}f(a)\le1/\operatorname{Im}a$。
+写 $w=f(z)$ 即 $|dw|/\operatorname{Im}w\le|dz|/\operatorname{Im}z$。
+沿逐段光滑路径积分可得双曲长度不增，再取路径长度下确界
+可得相应距离不增。非退化等号对应半平面自同构。
+
+\section{Riemann 映射定理}
+\subsection{全纯函数族的紧性}
+若 $f_n$ 在区域 $G$ 局部一致收敛于 $f$，
+则由 Morera 定理 $f$ 全纯。
+对紧集 $K\Subset G$，选 $r>0$ 使其闭 $r$ 邻域 $K'\Subset G$。
+逐点使用半径 $r$ 的 Cauchy 高阶公式得
+$\sup_K |f_n^{(m)}-f^{(m)}|\le m!r^{-m}\sup_{K'}|f_n-f|$，
+故任意阶导数亦局部一致收敛。
+
+\begin{theorem}[Hurwitz 定理]
+若各 $f_n$ 全纯且在连通区域 $G$ 无零点，
+并局部一致趋于 $f$，则 $f\equiv0$ 或 $f$ 在 $G$ 无零点。
+更一般地，若非零极限函数在一个闭圆盘内只有一个 $m$ 阶零点，
+且圆周无零点，则充分大的 $n$ 的 $f_n$ 在该圆盘内
+恰有 $m$ 个零点（按重数计）。
+\end{theorem}
+\begin{proof}
+若 $f$ 非恒零且有零点，选择充分小闭圆盘隔离此零点。
+圆周上 $|f|$ 的最小值 $\delta$ 为正。
+局部一致收敛保证充分大的 $n$ 在该圆周
+$|f_n-f|<\delta\le|f|$。
+由 Rouché 定理根数相同，即得一般结论；
+若各 $f_n$ 无零点则矛盾。
+\end{proof}
+推论：单叶全纯函数序列的局部一致极限恒常或单叶。
+若极限非常数却 $f(a)=f(b)$、$a\ne b$，
+选包含 $b$ 而不含 $a$ 的小闭圆盘，
+$f_n(z)-f_n(a)$ 在该圆盘无零点，
+极限 $f(z)-f(a)$ 在 $b$ 为零但不恒零，与 Hurwitz 定理矛盾。
+
+\begin{theorem}[Montel 凝聚原理]
+若全纯函数族在 $G$ 的每个紧集上一致有界，
+则其中任意序列具有局部一致收敛的全纯子序列。
+\end{theorem}
+\begin{proof}
+在闭圆盘 $\overline{B(a,r)}\subset G$ 上，
+设全族共同模界为 $M$。对 $|z-a|\le r/2$ 的点
+应用半径 $r/2$ 的 Cauchy 估计，得 $|f'(z)|\le2M/r$。
+在该小圆盘内对两点连线积分，得统一 Lipschitz 界。
+原识别稿的 $f(z)-f(z')=\int_z^{z'} f'$ 符号颠倒，
+正确为 $f(z')-f(z)=\int_z^{z'}f'$。
+任一紧集可以有限个更小圆盘覆盖；
+Lebesgue 数引理保证充分近的两点处于同一个覆盖圆盘，
+故全族在紧集等度连续。
+取紧耗尽
+$K_j=\{z\in G:|z|\le j,\ \operatorname{dist}(z,\mathbb C\setminus G)\ge1/j\}$
+（$G=\mathbb C$ 时用闭圆盘），
+各紧集上依 Arzelà--Ascoli 定理依次提取子序列。
+对角子序列在每个 $K_j$ 一致收敛，
+从而在每个紧子集一致收敛。极限全纯由上文得到。
+\end{proof}
+
+\subsection{归一化映射的存在与唯一}
+\begin{theorem}[Riemann 映射定理]
+设 $G\subsetneq\mathbb C$ 为非空单连通区域，$a\in G$。
+则唯一存在双全纯映射 $f:G\to D$，
+满足 $f(a)=0$ 且 $f'(a)>0$（正实数）。
+\end{theorem}
+\begin{proof}
+先构造有界单叶函数。取 $c\notin G$，
+由单连通性，$z-c$ 有解析对数，故有解析平方根 $s$。
+$s$ 无零且由 $s(z)^2=z-c$ 知单叶。
+$s(G)$ 与 $-s(G)$ 不交，否则由平方相等推出两原像相等，
+又推出 $s=0$，矛盾。由开映射定理，
+$-s(G)$ 含以 $-s(a)$ 为心的某个闭小圆盘，半径 $\delta>0$。
+于是 $h(z)=\delta/(s(z)+s(a))$ 单叶且 $|h|<1$。
+复合 $B_{h(a)}$ 再乘适当模一常数，即得到
+$f_1:G\to D$ 单叶，$f_1(a)=0,f_1'(a)>0$。
+这直接处理无界域，不需要先建立边界正则性。
+
+令 $\mathcal F$ 为所有满足上述三项条件的单叶全纯函数，
+它非空。设 $v=\sup_{f\in\mathcal F} f'(a)$。
+取 $B(a,r)\subset G$，对 $f(a+r\zeta)$ 使用 Schwarz 引理，
+得 $0<v\le1/r$。选 $f_n\in\mathcal F$ 使 $f_n'(a)\to v$。
+由 Montel 原理有子序列局部一致趋于 $f$。
+导数收敛保证 $f'(a)=v>0$，且 $f(a)=0$。
+逐点极限满足 $|f|\le1$，由最大模原理及非常数性知 $|f|<1$。
+由 Hurwitz 推论 $f$ 单叶，故 $f\in\mathcal F$ 并达到上确界。
+
+下面证明满射。若有 $c\in D\setminus f(G)$，则 $c\ne0$。
+令 $u=B_c\circ f$，在 $G$ 上全纯、单叶且无零点。
+取全局解析平方根 $q=\sqrt u$，它也单叶且 $|q|<1$。
+记 $b=q(a)$，则 $b^2=-c$，$0<|b|<1$。
+定义 $F=e^{\ii\arg b}B_b(q)$，有 $F(a)=0$，仍单叶。
+由 $u'(a)=(1-|c|^2)f'(a)$ 及 $q'(a)=u'(a)/(2b)$，
+\[
+ F'(a)=\frac{1-|c|^2}{2|b|(1-|b|^2)}f'(a)
+       =\frac{1+|b|^2}{2|b|}f'(a)>v.
+\]
+其导数为正实数，且 $|F|<1$，故 $F\in\mathcal F$，
+与极值定义矛盾。严格不等式由 $(1-|b|)^2>0$ 得到。
+所以 $f(G)=D$。单叶全纯映射导数非零，局部逆粘合为全纯逆。
+
+若 $g$ 也是归一化双全纯映射，则 $g\circ f^{-1}$
+为保持零点的圆盘自同构，即旋转。
+由导数 $g'(a)/f'(a)$ 为正实数，旋转因子只能为一。
+故 $g=f$。
+\end{proof}
+
+\subsection{Green 函数及映射半径}
+设 $f_0:G\to D$ 为上述归一化 Riemann 映射。
+对有界正则域，正 Green 函数由共形不变性为
+$g_a(z)=-\ln|f_0(z)|$。若 $G$ 为任意真单连通域，
+同一表达式也给出具有对数奇性、且在离开每个紧子集时趋零的函数，
+因为 $f_0^{-1}$ 连续，$|f_0|$ 必趋一。
+在 $a$ 附近 $f_0(z)=(z-a)\lambda(z)$，
+$\lambda(a)=f_0'(a)>0$，因此正则部分
+$g_a+\ln|z-a|=-\ln|\lambda(z)|$。
+其共轭微分周期在正向小圆为 $-2\pi$。
+反过来若已有 Green 函数，令 $H=g_a+\ln|z-a|$，
+它在 $G$ 调和。单连通性保证 $H=\operatorname{Re}L$，
+$L$ 全纯，故 $(z-a)e^{-L(z)}$ 全纯，模为 $e^{-g_a}$，
+在 $a$ 有唯一简单零点。在有界域且边界条件满足时，
+将其与 $f_0$ 相除及取倒数，由边界最大模原理得到商模恒一，
+旋转归一化后恰为 $f_0$。
+对于无界域，须控制所有离开紧集的方式（含无穷远），
+不能只检查有限边界点的极限；也可在圆盘坐标应用最大模原理。
+
+令 $\mathcal A=\{F\in\mathcal O(G):F(a)=0,F'(a)=1\}$，
+定义 $R(F)=\sup_G|F|$（允许无穷），并记 $\phi=f_0^{-1}$。
+若 $R(F)<\infty$，则它必正；对 $F\circ\phi/R(F)$
+用 Schwarz 引理得 $R(F)\ge \phi'(0)=1/f_0'(a)$。
+无穷的情形不等式显然。取 $F_0=f_0/f_0'(a)$ 达到界；
+等号条件由 Schwarz 引理及导数归一化知 $F=F_0$。
+故 $G$ 关于 $a$ 的映射半径为 $r_G(a)=1/f_0'(a)$。
+
+\paragraph{例6.2.6。}
+上半平面关于 $\ii$ 的归一化映射为
+$f_0(z)=\ii(z-\ii)/(z+\ii)$，其在 $\ii$ 处导数 $1/2$，
+故映射半径为二。一般 $a=x+\ii y$、$y>0$，
+取 $\ii(z-a)/(z-\bar a)$，导数 $1/(2y)$，
+故半平面映射半径为 $2y$。
+
+\paragraph{Dirichlet 能量的极小性。}
+定义 $M(F)=\int_G|F'|^2dA$，允许取无穷。
+单叶时该值为像面积；一般非常数全纯映射由面积换元
+给出按原像重数计算的面积，不小于实际像面积。
+对 $F\in\mathcal A$，将积分经 $\phi$ 换元为
+$\int_D|(F\circ\phi)'(w)|^2dA(w)$。
+写 $(F\circ\phi)'=\sum_{n\ge0}a_nw^n$，
+其中 $a_0=\phi'(0)=r_G(a)$。
+先在半径 $r<1$ 的圆盘由 Parseval 公式积分，
+再令 $r\uparrow1$，对非负项用单调收敛，得
+\[
+ M(F)=\pi\sum_{n\ge0}\frac{|a_n|^2}{n+1}
+ \ge\pi r_G(a)^2.
+\]
+只有全部 $a_n=0$（$n\ge1$）时等号成立。
+由 $(F\circ\phi)(0)=0$，此时 $F\circ\phi=r_G(a)w$，
+即 $F=F_0$。因此归一化 Riemann 映射同时是该能量的唯一极小者。
+原稿直接在整个开单位圆交换双重级数与积分，
+可能在边界缺乏一致收敛；以上内圆积分及单调极限补全合法性。
+
+
+% source.md 6710--7210：边界对应、6.2节十题、反射原理和6.3节九题。
+\subsection{Jordan 区域的边界对应}
+设 $G$ 是有界 Jordan 区域，$f:D\to G$ 双全纯。
+若 $z$ 在 $D$ 中离开每个紧集，则 $f(z)$ 离开 $G$ 的每个紧集；
+否则由逆映射连续性得到矛盾。特别地，所有边界聚值均在 $\partial G$。
+固定 $\zeta\in\partial D$，令
+$D_\rho=D\cap B(\zeta,\rho)$，$S_\rho=D\cap\partial B(\zeta,\rho)$。
+设 $A(\rho)=\int_{D_\rho}|f'|^2dA$，
+$L(\rho)=\int_{S_\rho}|f'|\,ds$。
+面积换元给 $\int_D|f'|^2dA=|G|<\infty$，故 $A(\rho)\to0$。
+以 $\zeta$ 为极坐标中心用 Fubini 和 Cauchy--Schwarz 得
+\[
+ \int_0^\delta L(\rho)d\rho
+ =\int_{D_\delta}|f'|dA
+ \le \sqrt{\pi}\delta\sqrt{A(\delta)}.
+\]
+于是可选严格递减的 $\rho_j\downarrow0$ 使 $L(\rho_j)\to0$，
+且所有这些长度有限。原稿把闭弧的端点直接代入尚未延拓的 $f$，
+实际须先证明端点极限存在：沿弧两点的像距离不超过其间
+$\int|f'|ds$，由有限积分的绝对连续性知像曲线在两端满足
+Cauchy 准则，因此端点极限存在且属于 $\partial G$。
+像弧内部单叶，端点不同则为 Jordan 区域的横截弧，
+端点相同则与该端点合成简单闭曲线。
+
+\begin{theorem}[Carathéodory 边界对应定理]
+有界 Jordan 区域与单位圆盘之间的双全纯映射
+唯一地延拓为两个闭包之间的同胚。
+\end{theorem}
+下面给出上述短弧估计如何导出连续延拓的细节。
+横截弧两端点距离不超过 $L(\rho_j)$。
+由于 Jordan 边界是圆周的同胚像，原参数化及其逆均一致连续，
+两端点之间至少一条边界弧的直径趋零。
+这条小边界弧与像横截弧合成简单闭曲线。
+Jordan 分离定理的横截弧推论说明，它围成的是 $G$ 的两个分支之一；
+其直径趋零，因为有界 Jordan 内域包含于其边界的凸包
+（任意实线性函数的最大最小值在边界取得）。
+若两端点相同，则像弧合成的小闭曲线也围成一个直径趋零的内部分支：
+Jordan 边界去掉共同端点后连通，且不能进入该小闭曲线的内部；
+否则外部区域的连通性及 Jordan 分离性矛盾。
+取固定 $z_*\in D$，对充分小 $\rho_j$ 它不在 $D_{\rho_j}$。
+由于 $f(z_*)$ 到 $\partial G$ 有正距离，不能属于上述小分支。
+故小分支正是 $f(D_{\rho_j})$。这些集合嵌套且直径趋零，
+其闭包在紧集 $\overline G$ 中有唯一公共点。
+由此 $f(z)$ 在 $z\to\zeta$ 时有完整极限，而非仅径向极限。
+定义圆周值为该极限即可得到闭盘连续映射：
+对边界点列 $\zeta_j\to\zeta$，可选内点 $z_j$
+同时逼近 $\zeta_j$ 及其像值，再用 $\zeta$ 处的完整极限。
+满射性来自闭盘紧性及像包含 $G$。
+
+还需证明边界单叶性。若互异圆周点 $\zeta_1,\zeta_2$ 同映为 $\xi$，
+取一条连接两点的开圆盘横截弧，其像连同 $\xi$ 构成简单闭曲线。
+与上述 Jordan 分离论证相同，$G$ 中被这条曲线切出的有界内部分支
+的闭包只在 $\xi$ 与 $\partial G$ 相交。
+原圆盘的两分支之一对应这一分支，
+故连续延拓把该分支的整个圆周开弧映为 $\xi$。
+但 $f-\xi$ 在该圆弧连续取零，经局部圆弧拉直及 Schwarz 反射
+（下一节证明，只用局部均值性质），延拓为全纯且在弧上恒零。
+唯一性定理迫使 $f$ 恒常，矛盾。
+故边界单叶；又内部像与边界像不交，得到闭包双射。
+紧空间到 Hausdorff 空间的连续双射是同胚。
+这里使用了 Jordan 横截弧分离定理，不能仅从像面积趋零
+推出像域直径趋零。非 Jordan 边界不保证同胚延拓。
+
+若 $f,g:D\to G$ 是两个双全纯映射且三个不同圆周点像相同，
+应考虑 $g^{-1}\circ f$（原稿写成相反复合），这是圆盘自同构，
+固定三个不同球面点的分式线性变换必为恒等映射。
+故 $f=g$。存在性方面，圆盘自同构对保持循环次序的三个
+不同圆周点可作任意三点对应（由实轴三点分式线性变换得到）。
+因此两个 Jordan 区域之间保持正向循环次序的三个边界点
+对应唯一决定双全纯映射；若循环次序反向，则不能由全纯映射实现。
+
+\section{Riemann 映射习题复审（第1--10题）}
+\paragraph{第1题。}
+函数族 $\{z^n:n\ge1\}$ 在区域 $\Omega$ 局部一致有界且凝聚，
+当且仅当 $\Omega\subset D$。
+充分性由 $z^n\to0$ 在每个紧子圆盘一致成立；
+任意序列的指数或有常值子序列，或有趋无穷子序列。
+必要性：若 $\Omega$ 含模大于一的点，序列 $z^n$ 在此点模趋无穷，
+不可能有有限值的全纯极限。开域若包含单位圆周点，
+也必包含模大于一的点，因此同样排除。
+
+\paragraph{第2题。}
+若 $f=\sum_{n\ge1}a_nz^n$ 且 $|a_n|\le n$，
+在 $|z|\le r<1$ 上，$|f(z)|\le\sum_{n\ge1}nr^n=r/(1-r)^2$。
+于是全族在紧集上一致有界，由 Montel 原理具有凝聚性。
+
+\paragraph{第3题：原命题缺少条件。}
+若仅要求 $\operatorname{Re}f>0$，按本章有限全纯极限的凝聚定义，
+命题错误：常值函数 $f_n=n$ 就没有有限值收敛子序列。
+若再假设对固定 $a\in\Omega$ 有 $|f(a)|\le M$ 一致成立，
+则结论正确。令 $g=(f-1)/(f+1)$，有 $|g|<1$，
+由 Montel 原理任意序列有局部一致收敛子序列 $g_n\to g$。
+若 $g$ 在某点取一，由最大模原理恒等于一；
+但 $|1-g_n(a)|=2/|f_n(a)+1|\ge2/(M+1)$ 排除此情形。
+故 $g\ne1$ 处处成立，$f_n=(1+g_n)/(1-g_n)$
+局部一致趋于有限全纯函数。若采用球面值正规族的另一种定义，
+不加归一化时也可允许恒等于无穷的极限；须区分两个定义。
+
+\paragraph{第4题。}
+若单叶 $f_n$ 局部一致趋于非常数 $f$，
+反设 $f(a)=f(b)$，$a\ne b$。
+取含 $b$ 而不含 $a$ 的小闭圆盘，
+$f_n(z)-f_n(a)$ 无零而极限 $f(z)-f(a)$ 在 $b$ 为零，
+且不恒零，违反 Hurwitz 定理。因此极限单叶。
+
+\paragraph{第5题。}
+中心对称 $S(z)=2z_0-z$ 是 $\Omega$ 的自同构。
+$h=f\circ S\circ f^{-1}$ 是固定零点的圆盘自同构，
+故 $h(w)=e^{\ii\theta}w$。
+因 $h'(0)=f'(z_0)(-1)/f'(z_0)=-1$，
+得 $f(2z_0-z)=-f(z)$。
+
+\paragraph{第6题。}
+整函数 $f$ 不取正实数。若非常数，开映射定理也排除零点，
+故其像在 $\mathbb C\setminus[0,\infty)$。
+取辐角 $(0,2\pi)$ 的平方根，$s=\sqrt f$ 为整函数且值在上半平面。
+$(s-\ii)/(s+\ii)$ 为有界整函数，Liouville 定理给常数，
+而复合变换单叶，故 $f$ 常值，矛盾。
+
+\paragraph{第7题。}
+取 Riemann 映射 $\phi:\Omega\to D$，$\phi(z_0)=0$。
+对任意题设 $f$，$f\circ\phi^{-1}$ 保持零点，
+故 $|f(z_1)|\le|\phi(z_1)|$。
+$\phi$ 自身属于函数族，故上确界正好等于此值并达到。
+若 $z_1\ne z_0$，所有达到者由 Schwarz 引理等号条件
+均为 $\phi$ 的旋转；若两点相同则上确界为零，所有成员均达到。
+
+\paragraph{第8题。}
+假定两域均有题设映射半径（即真单连通域），
+取归一化逆映射 $\phi_j:D\to D_j$，$\phi_j(0)=z_0$，
+$\phi_j'(0)=\rho_j>0$。
+$H=\phi_2^{-1}\circ\phi_1:D\to D$ 保持原点，
+故 $\rho_1/\rho_2=H'(0)\le1$。
+等号使 $H$ 为自同构，因而 $D_1=D_2$，反向显然。
+
+\paragraph{第9题。}
+带形 $|\operatorname{Im}z|<\pi$ 由 $e^{z/2}$ 双全纯映到右半平面，
+再由 $(w-1)/(w+1)$ 映到圆盘。复合为 $f(z)=\tanh(z/4)$，
+满足 $f(0)=0,f'(0)=1/4>0$，故映射半径为四。
+
+\paragraph{第10题。}
+假定 $f$ 把去心单位圆双全纯映到 $r<|w|<R$，$0<r<R<\infty$。
+$f$ 有界，故在零点可去，补值 $c$ 满足 $r\le|c|\le R$。
+若 $|c|=R$，最大模原理使延拓为常数；若 $|c|=r$，
+对 $1/f$ 使用最大模原理同样矛盾。
+若 $r<|c|<R$，由逆映射连续性，
+当 $z\to0$ 时 $z=f^{-1}(f(z))\to f^{-1}(c)\ne0$，矛盾。
+故不存在此双全纯映射。若 $R=\infty$，改用 $1/f$ 映到有界去心圆盘；
+此时原命题不成立，例如 $f=r/z$，所以有限外半径条件不可省略。
+
+\section{上半平面到多边形的双全纯映射}
+\subsection{Schwarz 反射原理}
+设 $\Omega$ 在实轴上方，开线段 $\ell$ 的每点有一个小圆盘
+使其上半部分包含于 $\Omega$。调和函数 $v$ 趋向 $\ell$ 时趋零。
+定义奇反射 $\widetilde v=v$（上方），$0$（线上），
+$-v(\bar z)$（下方），得到连续函数。
+非轴点有局部均值性质，轴点的每个充分小同心圆周积分
+由上下半弧配对抵消，故也有局部均值性质。
+由调和比较原理的局部性（可对 $\widetilde v$ 与 $-\widetilde v$
+分别应用次调和局部判据），得反射后的函数调和。
+若 $f$ 全纯且 $\operatorname{Im}f$ 趋零，
+在轴上每点附近取 $\widetilde v$ 的局部共轭构造全纯函数，
+使其虚部为 $\widetilde v$。与原 $f$ 在上半圆盘仅差实常数，
+调整后即一致。延拓 $F$ 在线上取实值，故由唯一性
+$F(z)=\overline{F(\bar z)}$。各局部延拓在重叠的连通小邻域一致，
+于是可拼接到 $\Omega\cup\ell\cup\Omega^*$，
+其中 $\Omega^*=\{\bar z:z\in\Omega\}$。
+这还证明不必事先假设实部已有有限边界极限。
+
+若原 $f$ 单叶，则反射部分也单叶，但整个延拓未必单叶，
+如上半平面的 $z^2$。若再假定 $f(\Omega)$ 位于某一直线的
+同一开半平面，则归一化该直线为实轴后，上下两侧像不交。
+若线上两个点像相同，取不交小邻域，开映射定理使两像
+共同包含一小圆盘；选圆盘中非实点则得到同侧两个原像，
+违反单叶性。故整个延拓单叶，导数非零。
+若目标直线为 $w_0+e^{\ii\alpha}\mathbb R$，反射关系为
+$F(z)=w_0+e^{2\ii\alpha}\overline{F(\bar z)-w_0}$。
+不要求目标直线与实轴相交，平行直线同样适用。
+
+\subsection{解析弧的反射}
+正则实解析曲线 $\gamma(t)$ 在任一点的幂级数可复化为全纯 $g$，
+且 $g'(t_0)\ne0$。缩小以实点 $t_0$ 为心的圆盘后 $g$ 双全纯，
+故在其像邻域可定义反全纯对合
+\[
+ S_\gamma(w)=g(\overline{g^{-1}(w)}).
+\]
+它的平方为恒等，固定点恰为对应实参数弧。
+不同局部参数化所得反射在包含共同弧段的连通邻域一致，
+因为二者的共轭均全纯且在弧上相等，由唯一性定理即得。
+不能仅凭两个邻域相交就断言在任意不相连交集上均一致；
+拼接时应缩小到沿共同弧的邻域。
+圆 $|w-c|=R$ 的球面反射为
+$S(w)=c+R^2/(\bar w-\bar c)$，中心与无穷远互换。
+若全纯 $f$ 连续趋向目标正则解析弧，
+在每个相应有限边界点附近以解析坐标将源弧、目标弧拉直，
+对坐标表达式应用直线反射，再复合逆坐标。
+所得局部关系为 $F(S_{\rm source}(z))=S_{\rm target}(F(z))$。
+仅当反射像有限时为普通全纯延拓；若目标圆心导致反射极点，
+则应按亚纯延拓理解。对靠近相应边界弧的足够小邻域，
+像远离圆心，因而可保证全纯。
+
+\subsection{Schwarz--Christoffel 公式}
+设 $P$ 是有界简单多边形，顶点 $p_k$ 按逆时针顺序，
+内角 $\alpha_k\pi$，$0<\alpha_k<2$。
+记 $\beta_k=1-\alpha_k$，由转角和得 $\sum_k\beta_k=2$。
+取 $f:H\to P$ 双全纯，$H=\{\operatorname{Im}z>0\}$，
+由 Jordan 边界对应可选所有顶点原像为有限实数 $a_1<\cdots<a_n$
+（令无穷远对应一条边的内部点）。
+在开边段上用 Schwarz 反射得到非零边界导数。
+在顶点附近，旋转平移使多边形局部成为角域 $0<\arg(w-p_k)<\alpha_k\pi$。
+以相应分支取 $Q(z)=(e^{-\ii\theta_k}(f(z)-p_k))^{1/\alpha_k}$，
+它把邻近 $a_k$ 的上半圆盘映入上半平面并在实轴取实值，
+且连续到 $a_k$ 取零。反射后仍局部单叶（由上一节一侧条件），
+故 $Q'(a_k)\ne0$。于是
+$f(z)-p_k=C_k(z-a_k)^{\alpha_k}u_k(z)$，
+其中 $u_k$ 在 $a_k$ 邻域全纯且非零（取局部对数决定幂）。
+微分得到 $f'(z)=(z-a_k)^{-\beta_k}v_k(z)$，
+$v_k$ 在 $a_k$ 解析非零。
+因此定义
+\[
+ A(z)= f'(z)\prod_{k=1}^n(z-a_k)^{\beta_k},
+ \qquad 0<\arg(z-a_k)<\pi
+\]
+在 $H$ 全纯无零，且局部延拓越过每个顶点并非零。
+对实轴每一开边段，$\arg f'$ 等于有向边倾角，
+而乘积的辐角在跨过 $a_k$ 从左向右时减少 $\pi\beta_k$，
+恰抵消边倾角增加 $\pi\beta_k$，故 $A$ 在全实轴上
+具有同一固定辐角（模 $2\pi$）。乘适当模一常数后为实值，
+可反射成整函数。无穷远对应开边内部，倒数坐标下反射延拓
+且局部导数非零，所以 $f'(z)=O(z^{-2})$。
+由 $\sum\beta_k=2$，$A(z)=O(1)$ 在上半平面无穷远一致成立，
+反射给下半平面同一界。Liouville 定理使 $A$ 为非零常数。
+因此
+\[
+ f(z)=C_1+C_0\int_{z_0}^z
+           \prod_{k=1}^n(\xi-a_k)^{\alpha_k-1}d\xi,\qquad C_0\ne0 .
+\]
+积分在单连通 $H$ 路径无关；若基点为有限顶点，
+因 $\alpha_k>0$ 可取收敛的边界极限。
+上述证明避免原稿直接用 Dirichlet 唯一性于 $\arg f'$ 时
+未证明其有界性的问题。三个实原像可通过上半平面自同构归一化，
+剩余参数由边长比确定，通常需要数值求解。
+若某有限顶点的原像取为无穷远，则用实分式变换移过去；
+该因子消失，幂次和与无穷远局部角域行为相容。
+
+\paragraph{例6.3.7：矩形与椭圆积分。}
+对 $0<k<1$，取四个原像 $-1/k,-1,1,1/k$，
+内角均 $\pi/2$。归一化积分
+\[
+ F(z)=\int_0^z\frac{d\xi}{\sqrt{(1-\xi^2)(1-k^2\xi^2)}}
+\]
+中根号在 $(-1,1)$ 为正，并向上半平面解析延拓。
+第一条水平边长为
+$K=2\mathcal K(k)$，其中
+$\mathcal K(k)=\int_0^1dt/\sqrt{(1-t^2)(1-k^2t^2)}$。
+从 $1$ 沿上岸到 $1/k$，根号为负纯虚数，
+故导数为正纯虚数，竖边长
+\[
+ K'=\int_1^{1/k}\frac{dt}{\sqrt{(t^2-1)(1-k^2t^2)}}
+ =\mathcal K(\sqrt{1-k^2}).
+\]
+第二等号令 $t=(1-(1-k^2)\sin^2\theta)^{-1/2}$ 即得。
+原稿竖边的被开方数符号错误，且本书的全宽 $K$ 是
+标准完全椭圆积分的两倍。四个角处积分有限。
+由对称性及无穷远处 $F'=O(z^{-2})$，边界依次单调走过
+矩形的四条边；上半平面经圆盘坐标紧化后用辐角原理，
+对任一矩形内点像差有绕数一，外点绕数零，
+故映射确为双全纯。反函数是 Jacobi 椭圆正弦的归一化形式，
+不是标准 Weierstrass $\wp$（后者有二阶极点）。
+沿矩形边反射得到亚纯延拓，具有周期 $2K$ 与 $2\ii K'$；
+在 $w=\ii K'$ 对应原像无穷远，因
+$F(z)-F(\infty)$ 有非零 $1/z$ 首项，反函数在那里为简单极点。
+其极点还包括 $2mK+\ii(2n+1)K'$；
+以周期基本矩形内的另一简单极点（平移 $K$）计入全部极点：
+一般为 $mK+\ii(2n+1)K'$，$m,n\in\mathbb Z$。
+这里周期 $2K=4\mathcal K(k)$ 与 $2\ii K'$ 与标准 Jacobi 记号一致。
+
+\section{反射原理及多边形映射习题复审（第1--9题）}
+\paragraph{第1题。}
+源直线 $\ell=p+e^{\ii\theta}\mathbb R$ 的反射
+$S_\ell(z)=p+e^{2\ii\theta}\overline{z-p}$。
+以 $\zeta=e^{-\ii\theta}(z-p)$ 拉直源线，
+对 $f(p+e^{\ii\theta}\zeta)$ 应用实轴反射，
+得到 $F(z)=\overline{F(S_\ell(z))}$。
+在边段内部成立；端点若没有完整半圆邻域，须另行讨论。
+
+\paragraph{第2题。}
+反射侧 $F(z)=\overline{f(\bar z)}$。
+若 $F(z_1)=F(z_2)$，共轭后 $f(\bar z_1)=f(\bar z_2)$，
+由原单叶性得 $z_1=z_2$。
+但未要求两侧像不交，故不能断言整个延拓单叶。
+
+\paragraph{第3题。}
+源单位圆反射 $z^*=1/\bar z$；若目标圆心 $c$、半径 $R$，
+则在弧的外侧
+$F(z)=c+R^2/(\overline{f(1/\bar z)}-\bar c)$。
+在对应弧附近分母非零，由解析弧反射定理得到全纯延拓。
+若目标是直线则改用直线反射公式。
+
+\paragraph{第4题。}
+三角形 $-1,1,\ii$ 的内角依次为 $\pi/4,\pi/4,\pi/2$。
+取原像 $-1,1,\infty$，在 $H$ 取两因子的辐角 $(0,\pi)$。
+归一化
+\[
+ F(z)=-1+\frac{2e^{3\pi\ii/4}}{B}
+       \int_{-1}^z (\xi+1)^{-3/4}(\xi-1)^{-3/4}d\xi,\qquad
+ B=\int_{-1}^1(1-t^2)^{-3/4}dt .
+\]
+在 $(-1,1)$ 上两相位抵消，故像从 $-1$ 到 $1$。
+在 $(1,\infty)$ 上导数方向 $3\pi/4$，
+左侧边界方向由相位差确定；无穷远积分收敛，
+两斜边射线交于 $\ii$。由边界绕数得双全纯性。
+$B=B(1/2,1/4)$（此处右侧为 Beta 函数）。
+
+\paragraph{第5题。}
+正 $n$ 边形（$n\ge3$）可先由圆盘映射
+$P(w)=C\int_0^w(1-t^n)^{-2/n}dt$，
+取零点根值一的分支，$C\ne0$。
+各 $n$ 次单位根对应内角 $(1-2/n)\pi$，
+由 $P(e^{2\pi\ii/n}w)=e^{2\pi\ii/n}P(w)$ 得边长相等。
+在圆周相邻顶点间，切向量辐角恒定：
+$1-e^{\ii n\theta}$ 的辐角随 $\theta$ 以速率 $n/2$ 增加，
+抵消 $dw/d\theta$ 的速率一。
+角点可积，边界单调且按次序构成正多边形，由辐角原理得单叶满射。
+再复合 $w=(z-\ii)/(z+\ii)$，乘常数并平移可获得指定正多边形。
+
+\paragraph{第6题：无穷远原像与无穷远顶点的区别。}
+题面称 $p_n=\infty$，但所列公式省略 $a_n$ 的因子，
+必须另外规定该顶点的原像 $a_n=\infty$。
+在无穷远顶点的两条边为直线射线时，
+对有限顶点用角域拉直与反射得到相同局部幂次。
+若无穷远的角域在倒数坐标中内角为 $\alpha_n\pi$，
+则 $f(z)\sim c z^{\alpha_n}$，故 $f'(z)=O(z^{\alpha_n-1})$。
+对有限原像之乘积比值反射后有界性要求
+$\alpha_n-1+\sum_{k<n}\beta_k=0$；
+无穷远顶点的有符号角参数须按球面局部坐标计算。
+等价地，在无穷远为顶点的通常平面 SC 约定中，
+$\beta_n=1+\alpha_n$，总和仍为二。
+由同样的 Liouville 论证得
+$F=C_1+C_0\int_{z_0}^z\prod_{k<n}(\xi-a_k)^{-\beta_k}d\xi$。
+若无穷远顶点对应有限 $a_n$，不能直接删去该因子。
+这里假定无穷远确为非退化角点；平行边形成的条带端点
+需按退化角的对数行为单独处理。
+
+\paragraph{第7题：正方形参数。}
+矩形全宽为 $2\mathcal K(k)$，高为 $\mathcal K(\sqrt{1-k^2})$。
+前者严格递增、后者严格递减（由积分核逐点比较），
+故至多一个 $k$ 使两者相等。
+若为正方形，绕中心旋转 $\pi/2$ 经 $F$ 共轭为上半平面自同构，
+它循环置换四个实原像 $a=-1/k,b=-1,c=1,d=1/k$。
+实分式变换保持交比
+$\lambda=(b-a)(d-c)/((c-a)(d-b))$；
+循环置换将其变为 $1-\lambda$，故 $\lambda=1/2$。
+即 $((1-k)/(1+k))^2=1/2$，解得 $k=(\sqrt2-1)^2$。
+存在性来自正方形的 Riemann 映射，可按例6.3.7的对称性
+归一化到这四个原像；也可由两边长比在 $k\downarrow0$
+与 $k\uparrow1$ 时分别趋零及无穷，连续性给出。
+于是所求充要条件成立。
+
+\paragraph{第8题：角点拉直的正确复合。}
+原题 $g((w-p)^{1/\alpha})$ 的复合变量不正确。
+若 $g:P\to H$，顶点 $p$ 内角 $\alpha\pi$，先取目标自同构
+使 $g(p)$ 有限。令局部角坐标 $\zeta=(e^{-\ii\theta}(w-p))^{1/\alpha}$，
+则应证明 $h(\zeta)=g(p+e^{\ii\theta}\zeta^\alpha)$
+在 $\zeta=0$ 可全纯反射延拓。
+它在上半小圆盘全纯，实轴两侧对应多边形两条边，
+连续取实边界值。由反射原理，$h$ 延拓且单叶，$h'(0)\ne0$。
+所以 $g(w)=h((e^{-\ii\theta}(w-p))^{1/\alpha})$；
+$g$ 本身在 $p$ 未必能普通全纯延拓。
+若 $g(p)=\infty$，对适当分式线性归一化后的 $g$ 使用同一结论。
+
+\paragraph{第9题。}
+设多边形各顶点在圆盘上的原像 $\zeta_j\in\partial D$。
+由上半平面公式经 Cayley 变换及链式法则，
+利用 $\sum_j(\alpha_j-1)=-2$ 消去分式分母的二次因子，
+得
+\[
+ F(w)=C_1+C_0\int_0^w\prod_{j=1}^n
+              (1-\overline{\zeta_j}t)^{\alpha_j-1}dt .
+\]
+各因子在 $D$ 无零，取零点对数为零的分支，
+相位常数均吸收于 $C_0$。
+原像参数必须满足指定边长和对应次序；任取参数未必得到指定多边形。
+
+
+\section{全纯函数空间}
+\subsection{平方可积全纯函数空间}
+设 $\Omega\subset\mathbb C$ 为区域，定义
+\[
+ H^2(\Omega)=\left\{f\in\mathcal O(\Omega):
+       \int_\Omega |f(z)|^2\,dA(z)<\infty\right\},
+ \qquad
+ (f,g)_\Omega=\int_\Omega f(z)\overline{g(z)}\,dA(z).
+\]
+这里 $dA=dx\,dy$，内积对第一个变量线性。相应范数为
+$\|f\|_\Omega=(f,f)_\Omega^{1/2}$。显然
+\[
+ (f,g)=\overline{(g,f)},\quad
+ (cf,g)=c(f,g),\quad(f,cg)=\bar c(f,g).
+\]
+若 $(f,g)=0$，称 $f,g$ 正交。
+
+\begin{theorem}[点值估计]
+若 $a\in\Omega$ 且 $0<r<d(a,\partial\Omega)$，则
+\[
+ |f(a)|^2\le {\frac{1}{\pi r^2}}
+       \int_{|z-a|<r}|f(z)|^2\,dA(z)
+ \le {\frac{1}{\pi r^2}}\|f\|_\Omega^2.
+ \tag{6.6}
+\]
+\end{theorem}
+\begin{proof}
+由 $f^2$ 的 Cauchy 积分公式，
+\[
+ |f(a)|^2\le {\frac{1}{2\pi}}\int_0^{2\pi}
+                  |f(a+\rho e^{i\theta})|^2\,d\theta
+ \quad(0<\rho<r).
+\]
+两边乘以 $\rho$ 并对 $\rho\in(0,r)$ 积分，得
+\[
+ {\frac{r^2}{2}}|f(a)|^2
+ \le {\frac{1}{2\pi}}\int_0^r\int_0^{2\pi}
+ |f(a+\rho e^{i\theta})|^2\rho\,d\theta\,d\rho.
+\]
+右端是圆盘积分的 $1/(2\pi)$ 倍，整理即得。
+\end{proof}
+
+若 $K\Subset\Omega$，令 $d_K=\operatorname{dist}(K,\partial\Omega)>0$。
+在 (6.6) 中取统一半径 $r<d_K$，便有
+\[
+ \sup_{z\in K}|f(z)|\le {\frac{1}{\sqrt\pi r}}\|f\|_\Omega.
+ \tag{6.7}
+\]
+因此 $H^2(\Omega)$ 中任一按范数一致有界的函数族，在每个紧集上
+一致有界。由 Montel 定理，它是正规族；亦即任一序列都有
+内闭一致收敛的子序列。
+
+\begin{theorem}[完备性]
+$H^2(\Omega)$ 关于上述内积是 Hilbert 空间。
+\end{theorem}
+\begin{proof}
+设 $\{f_n\}$ 是 $H^2(\Omega)$ 中的范数 Cauchy 序列。
+由 (6.7)，对每个紧集 $K\Subset\Omega$，$\{f_n\}$ 在 $K$ 上
+一致 Cauchy，故局部一致收敛于某个函数 $f$。Weierstrass 定理
+说明 $f$ 全纯。固定 $n$，由 Fatou 引理，
+\[
+ \|f_n-f\|_\Omega^2
+ \le\liminf_{m\to\infty}\|f_n-f_m\|_\Omega^2.
+\]
+令 $n\to\infty$，右端趋于零，故 $f_n\to f$ 于 $L^2(\Omega)$，
+特别地 $f\in L^2(\Omega)$ 且 $f\in H^2(\Omega)$。所以空间完备。
+\end{proof}
+
+\subsection{极值函数与完备正规正交系}
+以下假设 $\Omega$ 是有界区域，固定 $p\in\Omega$。
+对整数 $n\ge0$，令
+\[
+ H_{p,n}=\{f\in H^2(\Omega):
+ f^{(\nu)}(p)=0\ (0\le\nu<n),\ f^{(n)}(p)=1\}.
+ \tag{6.8}
+\]
+该集合非空，因为 $(z-p)^n/n!\in H^2(\Omega)$。
+记 $J_{p,n}=\inf_{f\in H_{p,n}}\|f\|_\Omega^2$。
+
+\begin{theorem}[极值函数的存在唯一性]
+对每个 $n\ge0$，存在唯一 $h_n\in H_{p,n}$ 使
+$\|h_n\|_\Omega^2=J_{p,n}$。
+\end{theorem}
+\begin{proof}
+取极小化序列 $f_j\in H_{p,n}$，使
+$\|f_j\|_\Omega^2\to J_{p,n}$。它按范数有界，由 (6.7) 与
+Montel 定理可取子序列局部一致收敛于全纯函数 $h_n$。
+局部一致收敛蕴含各阶导数在 $p$ 收敛，故 $h_n\in H_{p,n}$。
+Fatou 引理给出
+$\|h_n\|_\Omega^2\le\liminf_j\|f_j\|_\Omega^2=J_{p,n}$，
+因此达到下确界。若 $h_n,\widetilde h_n$ 都是极值函数，则
+$(h_n+\widetilde h_n)/2\in H_{p,n}$，而平行四边形恒等式给出
+\[
+ \left\|{\frac{h_n+\widetilde h_n}{2}}\right\|^2
+ ={\frac{\|h_n\|^2+\|\widetilde h_n\|^2}{2}}
+   -{\frac{1}{4}}\|h_n-\widetilde h_n\|^2.
+\]
+极小性迫使 $\|h_n-\widetilde h_n\|=0$，唯一性得证。
+\end{proof}
+
+\paragraph{正交性引理。}
+若 $g\in H^2(\Omega)$ 且 $g^{(\nu)}(p)=0$（$0\le\nu\le j$），
+则
+\[
+ (g,h_j)_\Omega=0.
+ \tag{6.9}
+\]
+事实上，对任意 $c\in\mathbb C$，$h_j+cg\in H_{p,j}$。
+若 $(g,h_j)\ne0$，取
+$c=-(h_j,g)/\|g\|^2$，展开平方范数可得
+\[
+ \|h_j+cg\|^2
+ =\|h_j\|^2-{\frac{|(h_j,g)|^2}{\|g\|^2}}
+ <\|h_j\|^2,
+\]
+与极小性矛盾。若 $g=0$，结论显然。
+
+令
+\[
+ \phi_n={\frac{h_n}{\|h_n\|_\Omega}},\qquad n=0,1,\ldots.
+\]
+则 $\|\phi_n\|=1$，且
+\[
+ \phi_n^{(\nu)}(p)=0\ (0\le\nu<n),\qquad
+ \phi_n^{(n)}(p)={\frac{1}{\|h_n\|_\Omega}}\ne0.
+ \tag{6.10}
+\]
+若 $j<n$，将 $g=\phi_n$ 代入正交性引理，得到
+$(\phi_n,h_j)=0$，故 $\{\phi_n\}$ 是正规正交系。
+
+\begin{theorem}[完备性与 Fourier--Bergman 展开]
+上述正规正交系是 $H^2(\Omega)$ 的完备正规正交系。
+每个 $f\in H^2(\Omega)$ 均有
+\[
+ f(z)=\sum_{n=0}^{\infty}a_n\phi_n(z),\qquad
+ a_n=(f,\phi_n)_\Omega,\qquad
+ \|f\|_\Omega^2=\sum_{n=0}^{\infty}|a_n|^2.
+ \tag{6.11}
+\]
+级数在 $\Omega$ 的每个紧集上一致收敛。
+\end{theorem}
+\begin{proof}
+Bessel 不等式给 $\sum|a_n|^2\le\|f\|^2$，故部分和
+$s_N=\sum_{n=0}^N a_n\phi_n$ 按范数为 Cauchy 序列。
+由完备性，$s_N$ 在 $H^2$ 范数下收敛于 $s$；由 (6.7)，
+同时在紧集上一致收敛。令 $g=f-s$，则
+$(g,h_n)=0$ 对所有 $n$ 成立。
+
+下面归纳证明 $g^{(n)}(p)=0$。当 $n=0$ 时，
+$g-g(p)h_0$ 在 $p$ 为零，应用正交性引理得
+\[
+ 0=(g-g(p)h_0,h_0)=(g,h_0)-g(p)\|h_0\|^2,
+\]
+所以 $g(p)=0$。假设 $g^{(\nu)}(p)=0$ 对 $\nu<n$ 成立。
+函数 $g-g^{(n)}(p)h_n$ 的 $0,\ldots,n$ 阶导数在 $p$ 均为零，
+再次应用引理，得
+\[
+ 0=(g,h_n)-g^{(n)}(p)\|h_n\|^2,
+\]
+故 $g^{(n)}(p)=0$。于是 $g$ 在 $p$ 的所有导数均为零，
+由恒等定理 $g\equiv0$，即 $f=s$。Parseval 等式随之成立。
+\end{proof}
+
+\paragraph{单位圆的例子。}
+在单位圆盘 $D$ 上，极坐标积分给出
+\[
+ \int_D|z^n|^2\,dA={\frac{\pi}{n+1}},\qquad
+ \left\{\sqrt{{\frac{n+1}{\pi}}}\,z^n\right\}_{n\ge0}
+\]
+是 $H^2(D)$ 的完备正规正交系。完备性也可直接由全纯函数
+在原点的 Taylor 展开验证。
+
+\subsection{Bergman 核及其基本性质}
+取 $H^2(\Omega)$ 的任一完备正规正交系 $\{\phi_n\}$。
+对固定 $w\in\Omega$，选取 $r>0$ 使 $\overline{B(w,r)}\subset\Omega$，
+并令
+\[
+ F_N(z)=\sum_{n=0}^N\phi_n(z)\overline{\phi_n(w)}.
+\]
+由正交性，
+\[
+ F_N(w)=\|F_N\|_\Omega^2=\sum_{n=0}^N|\phi_n(w)|^2.
+\]
+将点值估计 (6.6) 用于 $F_N$，得到
+\[
+ \left(\sum_{n=0}^N|\phi_n(w)|^2\right)^2
+ \le {\frac{1}{\pi r^2}}\sum_{n=0}^N|\phi_n(w)|^2.
+\]
+所以递增部分和有界，级数 $\sum_{n=0}^\infty|\phi_n(w)|^2$ 收敛。
+又
+\[
+ \|F_N-F_M\|_\Omega^2
+ =\sum_{n=M+1}^N|\phi_n(w)|^2\longrightarrow0
+ \quad(M,N\to\infty),
+\]
+故由 $H^2(\Omega)$ 的完备性，$F_N$ 在范数下收敛；
+点值估计进一步给出其在 $z$ 的紧集上一致收敛。
+因此对固定 $w$，级数
+\[
+ K(z,\overline w)=\sum_{n=0}^{\infty}
+                  \phi_n(z)\overline{\phi_n(w)}
+ \tag{6.12}
+\]
+定义一个关于 $z$ 全纯的函数。交换 $z,w$ 并取共轭，
+得到其关于 $w$ 反全纯。对任意紧集 $K\Subset\Omega$，取统一的
+$r_K<\operatorname{dist}(K,\partial\Omega)$。将上面的估计
+逐点应用于 $z\in K$，得到
+\[
+ \sum_{n=0}^N|\phi_n(z)|^2\le {\frac{1}{\pi r_K^2}}
+ \quad(z\in K).
+\]
+再由 Cauchy--Schwarz 不等式，得到部分和在任意紧集
+$K\times L\Subset\Omega\times\Omega$ 上一致有界。
+把 $\overline w$ 视为独立复变量，Montel 定理与逐点收敛
+遂给出核级数在紧集上一致收敛。函数 $K$ 称为 $\Omega$ 的 Bergman 核。
+
+由单位圆上的正交基可直接算得
+\[
+ K_D(z,\overline w)
+ ={\frac{1}{\pi}}\sum_{n=0}^{\infty}(n+1)(z\overline w)^n
+ ={\frac{1}{\pi(1-z\overline w)^2}}.
+ \tag{6.13}
+\]
+
+\paragraph{再生性质。}
+若 $f\in H^2(\Omega)$，按 (6.11) 展开并利用内积线性约定，
+\[
+ \begin{aligned}
+ (f(\cdot),K(\cdot,\overline z))
+ &=\sum_{n=0}^{\infty}(f,\phi_n)\phi_n(z)\\
+ &=f(z).
+ \end{aligned}
+\]
+因此
+\[
+ f(z)=\int_\Omega f(w)K(z,\overline w)\,dA(w).
+ \tag{6.14}
+\]
+该性质唯一决定 $K$，故 Bergman 核与所选正规正交系无关。
+再生性质及 Cauchy--Schwarz 不等式给出
+\[
+ |f(z)|^2\le K(z,\overline z)\|f\|_\Omega^2,\qquad
+ \int_\Omega|K(z,\overline w)|^2\,dA(w)=K(z,\overline z).
+ \tag{6.15}
+\]
+若 $\Omega$ 面积有限，则取 $f\equiv1$ 得
+$K(z,\overline z)\ge1/A(\Omega)$。
+
+\paragraph{点值极值刻画。}
+对固定 $p\in\Omega$，若 $f(p)=1$，由 (6.15) 有
+$\|f\|^2\ge1/K(p,\overline p)$。取
+\[
+ f_0(w)={\frac{K(w,\overline p)}{K(p,\overline p)}}
+\]
+可达到等号。因此 $f_0$ 是满足 $f(p)=1$ 的函数中范数最小者。
+等价地，
+\[
+ K(p,\overline p)
+ =\sup\{|h(p)|^2:h\in H^2(\Omega),\ \|h\|_\Omega\le1\}.
+ \tag{6.16}
+\]
+
+\paragraph{双全纯变换下的核变换公式。}
+设 $\zeta:\Omega_1\to\Omega_2$ 双全纯。映射
+\[
+ (Ug)(z)=g(\zeta(z))\zeta'(z)
+\]
+由面积换元公式给出 $H^2(\Omega_2)$ 到 $H^2(\Omega_1)$ 的酉映射。
+把 $\Omega_2$ 的正规正交基逐项经 $U$ 拉回，得到
+\[
+ K_1(z,\overline w)
+ =K_2(\zeta(z),\overline{\zeta(w)})
+       \zeta'(z)\overline{\zeta'(w)}.
+ \tag{6.17}
+\]
+特别地，
+$K_1(z,\overline z)=K_2(\zeta(z),\overline{\zeta(z)})|\zeta'(z)|^2$。
+
+\subsection{Bergman 度量与 Schwarz--Pick 不等式}
+记 $K(z,\overline z)$ 为 Bergman 核函数。由特殊极值正交基的
+性质，在任意给定 $p\in\Omega$ 处，
+$\phi_0(p)\ne0$，$\phi_1'(p)\ne0$，且
+$\phi_n(p)=0$（$n\ge1$）、$\phi_n'(p)=0$（$n\ge2$）。
+故
+\[
+ \begin{aligned}
+ &K(p,\overline p)K_{z\overline z}(p,\overline p)
+       -|K_z(p,\overline p)|^2\\
+ &\qquad=|\phi_0(p)|^2|\phi_1'(p)|^2>0.
+ \end{aligned}
+\]
+从而
+\[
+ {\frac{\partial^2}{\partial z\,\partial\overline z}}
+       \log K(z,\overline z)>0.
+\]
+定义 Bergman 度量及相应距离为
+\[
+ ds^2=2\,{\frac{\partial^2\log K(z,\overline z)}{\partial z\,\partial\overline z}}|dz|^2,
+ \qquad
+ b_\Omega(z_1,z_2)=\inf_\gamma\int_\gamma ds,
+ \tag{6.18}
+\]
+其中下确界取遍连接两点且完全位于 $\Omega$ 内的分段光滑曲线。
+
+由 (6.17) 可知 $\log K_1=\log K_2\circ\zeta+\log|\zeta'|^2$。
+因 $\log|\zeta'|^2$ 局部调和，混合导数为零，故 Bergman 度量
+及其诱导距离在双全纯映射下不变。
+
+\paragraph{单位圆盘的 Bergman 度量。}
+由 (6.13)，
+\[
+ K_D(z,\overline z)={\frac{1}{\pi(1-|z|^2)^2}},\qquad
+ ds^2={\frac{4|dz|^2}{(1-|z|^2)^2}}.
+\]
+因此
+\[
+ b_D(0,p)=2\inf_\gamma\int_\gamma
+              {\frac{|dz|}{1-|z|^2}}
+ =\log{\frac{1+|p|}{1-|p|}}.
+ \tag{6.19}
+\]
+证明下界时令 $r(t)=|z(t)|$，利用
+$|z'(t)|\ge|r'(t)|$，得任意连接 $0,p$ 的曲线长度至少为
+$2\int_0^{|p|}(1-r^2)^{-1}dr$；径向线段达到该下界。
+这里的系数是 $1$，不是 $\sqrt2/2$；后者与 (6.18) 的度量定义
+不相容。
+
+利用圆盘自同构将 $z_1$ 映到原点，得到
+\[
+ b_D(z_1,z_2)=
+ \log{\frac{1+\rho}{1-\rho}},\qquad
+ \rho={\frac{|z_2-z_1|}{|1-\overline{z_1}z_2|}}.
+ \tag{6.20}
+\]
+
+\paragraph{Schwarz--Pick 引理。}
+设 $f:D\to D$ 全纯。对 $a\in D$ 记
+$B_a(z)=(z-a)/(1-\bar a z)$。复合
+$B_{f(a)}\circ f\circ B_a^{-1}$ 固定原点，
+由 Schwarz 引理得
+\[
+ \left|{\frac{f(z)-f(a)}{1-\overline{f(a)}f(z)}}\right|
+ \le\left|{\frac{z-a}{1-\bar a z}}\right|.
+ \tag{6.21}
+\]
+令 $z\to a$，得到微分形式
+\[
+ {\frac{|f'(a)|}{1-|f(a)|^2}}\le{\frac{1}{1-|a|^2}}.
+ \tag{6.22}
+\]
+乘以 $2|dz|$ 并沿曲线积分，便知
+\[
+ b_D(f(z_1),f(z_2))\le b_D(z_1,z_2).
+\]
+若 (6.21) 在一对不同点取等，或 (6.22) 在一点取等，
+则 Schwarz 引理的等号条件迫使 $f$ 为圆盘自同构。
+
+\subsection{第6.4节习题及解答}
+\paragraph{习题1：Bergman 核的 Cauchy--Schwarz 估计。}
+由核的级数表达式及 Cauchy--Schwarz 不等式，
+\[
+ \begin{aligned}
+ |K(z,\overline w)|^2
+ &=\left|\sum_{n=0}^\infty
+          \phi_n(z)\overline{\phi_n(w)}\right|^2\\
+ &\le\left(\sum_{n=0}^\infty|\phi_n(z)|^2\right)
+      \left(\sum_{n=0}^\infty|\phi_n(w)|^2\right)\\
+ &=K(z,\overline z)K(w,\overline w).
+ \end{aligned}
+\]
+原识别稿右端若写成两个对角核的乘积而左端没有平方，
+应改为上式；等价形式是
+$|K(z,\overline w)|\le
+\sqrt{K(z,\overline z)K(w,\overline w)}$。
+
+\paragraph{习题2：圆盘 $U(0,R)$ 的正规正交系与 Bergman 核。}
+极坐标积分给出
+\[
+ \|z^n\|^2_{U(0,R)}={\frac{\pi R^{2n+2}}{n+1}}.
+\]
+因此一组完备正规正交系为
+\[
+ \phi_n(z)=\sqrt{{\frac{n+1}{\pi R^{2n+2}}}}\,z^n,\qquad n\ge0.
+\]
+完备性由任意全纯函数在圆盘内的 Taylor 展开及 Parseval
+恒等式得到。于是
+\[
+ K_R(z,\overline w)
+ =\sum_{n=0}^\infty {\frac{n+1}{\pi R^{2n+2}}}
+                    (z\overline w)^n
+ ={\frac{1}{\pi R^2(1-z\overline w/R^2)^2}}.
+\]
+
+\paragraph{习题3：上半单位圆盘的正规正交系与 Bergman 核。}
+令 $\Omega=\{|z|<1,\operatorname{Im}z>0\}$，先取
+\[
+ T(z)={\frac{1+z}{1-z}},\qquad S(z)=T(z)^2,\qquad
+ \Phi(z)={\frac{S(z)-i}{S(z)+i}}.
+\]
+直接计算
+\[
+ \operatorname{Re}T(z)={\frac{1-|z|^2}{|1-z|^2}}>0,\qquad
+ \operatorname{Im}T(z)={\frac{2\operatorname{Im}z}{|1-z|^2}}>0.
+\]
+故 $T$ 将 $\Omega$ 双全纯映到第一象限，平方映射将第一象限
+双全纯映到上半平面，而 Cayley 变换将上半平面映到单位圆盘。
+所以 $\Phi:\Omega\to D$ 是双全纯映射。其导数为
+\[
+ \Phi'(z)={\frac{8i\,T(z)}{(1-z)^2(T(z)^2+i)^2}}.
+\]
+由面积换元，函数
+\[
+ \psi_n(z)=\sqrt{{\frac{n+1}{\pi}}}\,
+              \Phi(z)^n\Phi'(z),\qquad n=0,1,\ldots,
+\]
+构成 $H^2(\Omega)$ 的完备正规正交系。相应 Bergman 核为
+\[
+ K_\Omega(z,\overline w)
+ ={\frac{\Phi'(z)\overline{\Phi'(w)}}{\pi(1-\Phi(z)\overline{\Phi(w)})^2}}.
+\]
+这也由一般核变换公式 (6.17) 立即得到。
+
+
+
+% source.md 7806--8319：第七章解析延拓及两节全部习题。
+\chapter{解析延拓}
+\section{解析延拓}
+\subsection{直接延拓、函数芽与区域链}
+若 $D_0,D_1$ 为区域，$f_j\in\mathcal O(D_j)$，
+且 $D_0\cap D_1\ne\varnothing$，两函数在整个交集相同，
+便可拼成 $D_0\cup D_1$ 上的全纯函数。
+若交集连通，仅须在交集一个非空开子集验证相等；
+若交集不连通，则不能自动将相等关系推广到其他分支。
+在固定连通区域上的延拓一旦存在，即由恒等定理唯一确定。
+可去奇点补值、Schwarz 反射都是直接延拓的实例。
+
+函数芽是同一点邻域中全纯函数按局部相等取等价类所得的对象。
+在同一点具有相同函数值未必代表相同函数芽，例如 $z$ 与
+$2z$ 在原点取值同为零而导数不同。
+函数芽由该点全部 Taylor 系数唯一确定。
+
+\paragraph{例7.1.1。}
+在 $0<\theta<3\pi/2$ 的扇形取
+$f(re^{\ii\theta})=\sqrt r e^{\ii\theta/2}$。
+沿正实轴反射所得函数在反射域为
+$\overline{f(\bar z)}$，与原函数在正实轴附近可拼接。
+但左半平面是两域的另一重叠部分；
+这里 $\arg\bar z=2\pi-\arg z$，于是
+\[
+ \overline{f(\bar z)}
+ =\sqrt r e^{-\ii(2\pi-\theta)/2}=-f(z).
+\]
+故两份函数不能在整个并域拼成单值全纯函数。
+原识别稿的反射公式缺少共轭及分段符号，
+并须把沿局部弧的延拓与全域拼接区别开。
+
+\paragraph{例7.1.2。}
+两个幂级数
+\[
+ \sum_{n=0}^\infty z^n,\qquad
+ \frac1{1-\ii}\sum_{n=0}^\infty
+             \left(\frac{z-\ii}{1-\ii}\right)^n
+\]
+分别在 $|z|<1$、$|z-\ii|<\sqrt2$ 收敛。
+由几何级数求和，两者都等于 $1/(1-z)$，
+故在交集一致，并共同延拓至 $\mathbb C\setminus\{1\}$。
+
+若 $D_0,\ldots,D_N$ 为一列相邻有公共开集的区域，
+可沿相邻重叠分支逐次延拓函数芽。
+每一步在选定的连通区域上至多有一个延拓。
+非相邻区域的交集仍可能出现互不相容的函数芽，
+因此沿区域链延拓并不保证在其并集上单值。
+若两个相邻函数在公共开集满足解析恒等式，
+它们的各阶导数及由多项式表达的关系也一致；
+涉及商时须排除分母零点或单独判断可去性。
+同一初元经所有允许路径取得的函数芽构成完全解析函数。
+
+\subsection{对数、根式及 Riemann 面}
+在穿孔平面上，局部对数满足 $L'=1/z$、$e^L=z$。
+沿分段光滑路径 $\gamma$ 从 $a$ 到 $b$ 延拓时，
+\[
+ L_{\rm end}(b)=L_{\rm start}(a)+\int_\gamma\frac{d\zeta}{\zeta}.
+\]
+任意连续路径也可借局部对数的有限覆盖拼接。
+闭路绕原点 $k$ 周时，终值增加 $2\pi\ii k$。
+在相邻半平面
+$k\pi/2<\arg z<k\pi/2+\pi$ 上选择连续辐角，
+相邻分支一致，而第 $k+4m$ 个分支比第 $k$ 个多 $2m\pi\ii$。
+同理，根式 $z^{1/n}=\exp(L/n)$ 延拓一周乘
+$e^{2\pi\ii/n}$，经过 $n$ 周才回到初元。
+
+对数曲面可具体表示为
+\[
+ \mathcal L=\{(z,u)\in\mathbb C^*\times\mathbb C:e^u=z\}.
+\]
+映射 $u\mapsto(e^u,u)$ 给出 $\mathbb C$ 到 $\mathcal L$ 的
+全局复坐标；投影 $\pi(z,u)=z$ 局部双全纯，
+每个 $z\ne0$ 有可数无穷多个原像。
+沿正实轴切开的第 $m$ 叶对应
+$2m\pi<\operatorname{Im}u<2(m+1)\pi$，
+在相邻叶间按辐角连续性粘接。
+注意相邻编号的局部图册在同一叶上重合，
+同一底点并不一定代表曲面上的同一点。
+
+对 $n\ge2$，根式曲面为
+\[
+ \mathcal P_n=\{(z,w)\in(\mathbb C^*)^2:w^n=z\}.
+\]
+以 $w$ 为坐标，$\pi(w)=w^n$ 是 $n$ 叶覆盖，
+因为 $nw^{n-1}\ne0$ 在 $w\ne0$ 成立。
+补入 $w=0$（及球面上 $w=\infty$）后，
+投影在这些点有分歧，不再是局部双全纯。
+曲面本身仍有正常局部复坐标 $w$ 或 $1/w$。
+这一区分避免把分歧覆盖误说成处处局部同胚。
+
+一般 Riemann 面是连通、Hausdorff、第二可数的拓扑曲面，
+具有到平面开集的局部同胚图册，重叠图的坐标变换双全纯。
+球面两张坐标图可取
+\[
+ z=\frac{x_1+\ii x_2}{1-x_3},\qquad
+ w=\frac{x_1-\ii x_2}{1+x_3}.
+\]
+在重叠部分 $zw=1$，故过渡映射为 $w=1/z$，
+在 $\mathbb C^*$ 双全纯。
+
+\subsection{第7.1节习题复审（第1--9题）}
+\paragraph{第1题。}
+(1) 取 $\log(1+\ii)=\log\sqrt2+\ii\pi/4$。
+第一展开为 $\log(1+z)$ 在 $|z|<1$ 的分支；
+第二展开在 $|z-\ii|<\sqrt2$，其导数同为 $1/(1+z)$。
+两圆交集连通且含原点；第二展开沿从 $\ii$ 到零的线段
+积分导数给出在零点的值为零，故两式相等。
+若常数另加 $2k\pi\ii$，则不能直接拼接。
+
+(2) 原识别稿第二级数缺因子。字面两式分别求和为
+\[
+ \frac1{1+az},\qquad
+ \frac1{1+(1+a)z/(1-z)}=\frac{1-z}{1+az}.
+\]
+它们在零点附近导数分别为 $-a$、$-(1+a)$，
+故对任何有限 $a$ 都不是同一函数芽。
+若第二式整体补乘 $1/(1-z)$，则在共同收敛域
+$|az|<1$、$|(1+a)z/(1-z)|<1$（并且 $z\ne1$）成立恒等；
+这是一种可证明的修正，原页是否如此仍待核对。
+
+\paragraph{第2题。}
+设 Taylor 级数收敛半径 $0<R<\infty$。
+反设圆周每一点都存在穿过该点的全纯延拓，
+以圆周点为心取足够小的开圆盘，使延拓与原函数
+在原圆内的交集相等。任意两个这样的圆盘若相交，
+其交集含有原圆内点：两中心不同且交集非空时，
+中心连线内部有公共点，弦内点位于原圆内部；
+同心时直接取径向内点即可。圆盘交集连通，
+故各延拓由恒等定理相容。紧致性给出有限覆盖，
+拼接后的开集包含闭圆盘，因而包含某个半径 $R+\epsilon$
+的同心圆盘。Cauchy 公式使原 Taylor 级数至少在此圆内收敛，
+矛盾。故收敛圆周至少有一个不能直接全纯延拓的点。
+
+\paragraph{第3题。}
+(1) $F(z)=\sum_{n\ge0}z^{2^n}$ 的半径为一。
+若 $\omega^{2^k}=1$，则 $n\ge k$ 时 $\omega^{2^n}=1$。
+当 $r\uparrow1$ 时，尾部 $\sum_{n\ge k}r^{2^n}$ 由单调收敛
+趋于无穷，有限前项有界。因此 $F(r\omega)$ 无界，
+不能穿过 $\omega$ 全纯延拓。所有二幂次单位根在圆周稠密，
+所以整个圆周为自然边界。
+
+(2) 对 $G(z)=\sum_{n\ge0}z^{n!}$，
+任意单位根 $\omega$ 的阶 $q$ 均整除充分大的 $n!$，
+于是同样得到 $G(r\omega)$ 无界。
+单位根稠密，故圆周每一点均为奇点。
+$n=0,1$ 的重复幂次只影响有限项。
+
+(3) 设
+$H(z)=\sum_{n\ge0}z^{2^n+2}/((2^n+2)(2^n+1))$。
+半径仍为一，且 $H''(z)=F(z)$。
+若 $H$ 在圆周一点可全纯延拓，则 $H''$ 也可延拓，
+与 (1) 矛盾。虽然 $H$ 在闭单位圆绝对一致收敛，
+仍不能据此断言它能穿过圆周延拓。
+
+\paragraph{第4题。}
+$\sum_{n\ge1}z^n/n=-\log(1-z)$ 在原点取零值。
+从零沿绕过 $1$ 的上半平面路径延拓到 $2$，
+使 $1-z$ 的辐角从零连续变为 $-\pi$，
+则在 $2$ 的函数值为 $\ii\pi$。
+在 $|z-2|<1$ 内以 $\log(z-1)$ 在 $2$ 取零的分支写为
+\[
+ f(z)=\ii\pi-\log(1+(z-2))
+ =\ii\pi+\sum_{n=1}^\infty\frac{(-1)^n(z-2)^n}{n}.
+\]
+若改从下半平面绕行，常数变成 $-\ii\pi$。
+
+\paragraph{第5题。}
+记 $A_n(z)=1/(1+z^n)$。逐项有
+\[
+ \frac{z^n}{(1+z^n)(1+z^{n+1})}
+ =\frac{A_{n+1}(z)-A_n(z)}{1-z}.
+\]
+在 $|z|<1$ 的紧集上 $A_n\to1$，
+在 $|z|>1$ 的紧集上 $A_n\to0$，两者均局部一致。
+有限和望远镜消去中间项，故
+\[
+ F_{\rm in}(z)=\frac{z}{1-z^2},\qquad
+ F_{\rm out}(z)=-\frac1{1-z^2}.
+\]
+内、外两式各自均能延拓到 $\mathbb C\setminus\{-1,1\}$，
+但两解析延拓不是同一个函数：
+差为 $(z+1)/(1-z^2)=1/(1-z)$。
+由恒等定理及有理函数的全局单值性，
+不存在从前者的初元延拓成后者的路径。
+这里并非说两函数的单位圆都是自然边界。
+
+\paragraph{第6题。}
+对 $\operatorname{Re}z>0$，在任意紧集上有
+$|t^3e^{-zt}|\le t^3e^{-\delta t}$，其中 $\delta>0$；
+求导后的 $t^4e^{-\delta t}$ 亦可积。
+因而可在积分号下求导，函数全纯。
+三次分部积分（或 Gamma 积分）给出
+\[
+ f(z)=\int_0^\infty t^3e^{-zt}\,dt=\frac{6}{z^4}.
+\]
+边界项消失由指数衰减保证，右式给出穿孔平面上的延拓。
+
+\paragraph{第7题。}
+令 $u=e^t$，则
+$f(z)=\int_1^\infty u^{-z}\sin u\,du$。
+当 $\operatorname{Re}z>0$，对有限截断分部积分，
+\[
+ \int_1^R u^{-z}\sin u\,du
+ =\cos1-R^{-z}\cos R-z\int_1^R u^{-z-1}\cos u\,du.
+\]
+再分部积分，
+\[
+ f(z)=\cos1+z\sin1
+       -z(z+1)\int_1^\infty u^{-z-2}\sin u\,du .
+\]
+最后积分在 $\operatorname{Re}z>-1$ 的每个紧集上
+绝对一致收敛，乘 $\log u$ 后仍可积，故全纯。
+右式即所求延拓；在原半平面与原积分一致。
+不把原振荡积分在扩大后的区域直接当作普通收敛积分。
+
+\paragraph{第8题。}
+设 $(m,n)=1$。以 $u\in\mathbb C^*$ 为坐标，
+取 $\pi(u)=u^n$、$F(u)=u^m$。对于每个底点 $z$，
+有 $n$ 个不同的 $u$，其 $u^m$ 也互异，
+因为 $e^{2\pi\ii m/n}$ 的阶为 $n$。
+所以这是 $n$ 叶的 $z^{m/n}$ 曲面；
+沿逆时针一周，分支编号增加 $m$（模 $n$）。
+补入零点和无穷远点得到分歧投影，分别采用
+$u$ 与 $1/u$ 为局部坐标。
+
+\paragraph{第9题。}
+给定曲面参数 $(r\cos\theta,r\sin\theta,\theta)$，
+$r>0,\theta\in\mathbb R$。参数映射连续单射，
+逆映射为 $r=\sqrt{x_1^2+x_2^2}$、$\theta=x_3$，连续。
+取全局坐标 $\xi=\log r+\ii\theta$，得到与 $\mathbb C$
+的同胚，并赋予复结构。自然投影
+$x_1+\ii x_2=e^\xi$ 局部双全纯。
+故曲面是对数 Riemann 面的一个具体模型，
+不是将高度坐标按 $2\pi$ 取模后的普通穿孔平面。
+
+\section{单值性定理}
+\subsection{沿曲线的解析延拓}
+设 $\gamma:[0,1]\to\Omega$ 连续，
+从 $\gamma(0)$ 的函数芽 $f_0$ 出发。
+沿曲线延拓是连续地选择局部函数芽：对每个 $t_0$，
+存在一个定义在 $\gamma(t_0)$ 邻域的全纯代表元，
+使所有充分接近 $t_0$ 的芽均由该代表元产生。
+这一定义不要求曲线单射或分段光滑。
+若延拓存在，则唯一。事实上，两个延拓在相等芽的参数
+集合中包含零点，且由共同局部代表元及恒等定理，
+该集合既开又闭，故为整个 $[0,1]$。
+终元是末点的函数芽，不只是一个函数值。
+
+\paragraph{收敛半径的一致下界。}
+每个局部代表元可取在以 $\gamma(t_0)$ 为心的圆盘内；
+当 $\gamma(t)$ 与中心的距离小于该圆盘半径的一半时，
+对应 Taylor 半径至少为原圆盘半径的一半。
+参数区间的紧致性给出有限覆盖，因此所有 Taylor 半径
+有共同正下界。若某个芽可延拓为整函数，
+则沿该路径所有芽皆由这一整函数产生。
+否则，当两个足够近的参数点的芽来自同一代表元时，
+两个最大收敛圆相容，并有
+\[
+ |\rho(t)-\rho(t_0)|\le|\gamma(t)-\gamma(t_0)|.
+\]
+这是分别以两个中心展开、比较可容纳同心圆盘得到的
+双向不等式。因而有限半径沿路径连续。
+
+\begin{theorem}[单值性定理]
+若初元可沿区域 $\Omega$ 中从固定始点出发的每条路径延拓，
+则固定端点同伦的两条路径产生相同终元。
+若 $\Omega$ 单连通，则初元可唯一延拓为整个区域上的
+单值全纯函数。
+\end{theorem}
+\begin{proof}
+设 $\Gamma:[0,1]^2\to\Omega$ 是固定端点同伦，
+$\gamma_s(t)=\Gamma(t,s)$。固定 $s_0$。
+由沿 $\gamma_{s_0}$ 的延拓定义与紧致性，
+取有限个连续参数小区间及局部全纯代表元，
+使相邻代表元在包含公共分点的小圆盘上一致。
+进一步缩小参数区间或细分，使每段曲线像紧含于
+相应代表元的定义圆盘，且每个分点位于相邻代表元
+已知相等的公共开集内。
+由 $\Gamma$ 的一致连续性，当 $s$ 充分接近 $s_0$ 时，
+$\gamma_s$ 的各段及分点仍分别落在这些圆盘与公共开集中。
+所以同一组代表元也给出沿 $\gamma_s$ 的延拓，
+且终点固定，终元不变。沿路径延拓唯一性说明这就是
+实际终元。故终元关于 $s$ 局部恒定，
+由 $[0,1]$ 连通性得结论。
+
+若区域单连通，任意两条连接同一对端点的路径固定端点同伦。
+在每点定义函数值为任一延拓的终值，定义与路径无关；
+在点的一个小圆盘内，将路径接上圆盘内的短线段，
+得到同一个局部全纯代表元，故所得函数全纯。
+唯一性由恒等定理给出。
+\end{proof}
+
+\subsection{第7.2节习题复审（第1--3题）}
+\paragraph{第1题。}
+设 $c(t)=e^{2\pi\ii t}$，在 $|z-c(t)|<1$ 内取
+\[
+ f_t(z)=e^{\pi\ii t}
+     \sum_{k=0}^\infty {1/2\choose k}
+                       \left(\frac{z-c(t)}{c(t)}\right)^k.
+\]
+平方为 $z$，中心值连续，故相邻芽由唯一的局部平方根
+相接。终元为 $-f_0$。对 $c(t)=e^{4\pi\ii t}$，
+只须把前因子改为 $e^{2\pi\ii t}$，终元回到 $f_0$。
+
+\paragraph{第2题。}
+假设沿每条 $\gamma_s$ 的延拓存在。若初元为整函数芽，
+则所有半径均为无穷；反之若某个半径为无穷，
+沿该路径逆行可知初元为整函数芽。
+在其余情形，固定 $(t_0,s_0)$，
+采用单值性定理证明中有限代表元构造，
+可使充分邻近的 $(t,s)$ 对应芽均来自同一局部代表元。
+比较这两个芽的最大收敛圆，得到局部估计
+\[
+ |\rho(t,s)-\rho(t_0,s_0)|
+ \le|\Gamma(t,s)-\Gamma(t_0,s_0)|.
+\]
+因此 $\rho$ 在紧正方形上连续，从而一致连续，
+且达到严格正的最小值。此处不需要先假定终元同伦不变。
+
+\paragraph{第3题。}
+由第2题，取共同半径下界 $r>0$。
+均匀细分参数正方形，使每个小矩形的像直径小于 $r/4$。
+在一条水平路径上相邻分点的芽可由半径至少 $r$
+的 Taylor 圆互相延拓。对相邻水平路径，
+从共同始点出发，逐列利用小矩形的四个顶点与边均
+落在同一局部 Taylor 圆内这一事实，
+由恒等定理把相容芽传递到下一分点。
+归纳至共同终点，两路径的终芽相同。
+逐行传递即得到固定端点同伦的终元相等。
+若所有半径为无穷，直接使用共同的整函数即可。
+
+
+% source.md 8320--8855：附录 I、II；原稿后附参考文献与索引。
+\appendix
+\chapter{可求长曲线上的积分}
+\section{长度与全变差}
+设 $\gamma:[a,b]\to\mathbb C$ 连续，记 $z(t)=\gamma(t)$。
+对分割 $P:a=t_0<\cdots<t_N=b$，定义
+\[
+ |P|=\max_j(t_j-t_{j-1}),\quad
+ S(P)=\sum_{j=1}^N|z(t_j)-z(t_{j-1})|,\quad
+ L=\sup_P S(P).
+\]
+若 $L<\infty$，称曲线可求长。加细分割不会减小 $S(P)$，
+这是三角不等式的直接结果。记 $V(t)$ 为限制在 $[a,t]$
+上的全变差，则 $V(b)=L$，且
+$V(v)-V(u)=\operatorname{Var}_{[u,v]}z$。
+后一式通过在分割中插入 $u$、分别逼近两段上确界证明。
+$V$ 连续：例如在 $t$ 左边，任给 $\varepsilon>0$，
+取 $[a,t]$ 的一个折线和大于 $V(t)-\varepsilon$。
+将最后端点 $t$ 替换成 $s\uparrow t$，由 $z$ 连续知
+$\liminf_{s\uparrow t}V(s)\ge V(t)-\varepsilon$。
+右连续性对反向曲线应用同一论证，再利用变差可加性得到。
+故 $V$ 一致连续，可令分割足够细使每段弧长任意小。
+
+长度对保持次序的连续单调满射重参数化不变：
+原分割的像仍为分割（去掉重复点），反之每个原参数值可顺次取原像。
+反向参数化也保持长度；但重复走同一条曲线会增加长度，
+因此不能说长度仅由曲线的点集决定。
+
+\begin{theorem}[弧长公式]
+若 $z$ 在 $[a,b]$ 分段 $C^1$，则
+\[
+ L=\int_a^b|z'(t)|\,dt
+   =\int_a^b\sqrt{x'(t)^2+y'(t)^2}\,dt .
+\]
+\end{theorem}
+\begin{proof}
+先证明 $C^1$ 情形。对任一分割，
+$|\Delta z_j|\le\int_{t_{j-1}}^{t_j}|z'|$，
+故 $L$ 不超过右端。
+反向利用 $z'$ 的一致连续性，设 $\omega(\delta)$ 为其连续模。
+取任意 $\tau_j\in[t_{j-1},t_j]$，则
+\[
+ \left|\Delta z_j-z'(\tau_j)\Delta t_j\right|
+       \le\omega(|P|)\Delta t_j .
+\]
+因此
+$\sum_j |z'(\tau_j)|\Delta t_j
+\le S(P)+(b-a)\omega(|P|)$。
+令网格趋零，由 Riemann 积分的定义得到反向不等式。
+分段情形按有限段的长度可加性处理。
+原稿仅称可微曲线，但证明使用导数一致连续；
+此处明确分段 $C^1$ 条件。
+更一般的绝对连续参数曲线也有同一弧长公式，
+但单纯处处可微并不能直接使用上述 Riemann 积分论证。
+\end{proof}
+
+\section{Riemann--Stieltjes 曲线积分}
+对曲线像上连续的 $f$，令 $g(t)=f(z(t))$，取带标记分割
+\[
+ S_f(P,\tau)=\sum_j g(\tau_j)\bigl(z(t_j)-z(t_{j-1})\bigr).
+\]
+若 $|P|\to0$ 时对所有取样点有同一极限，定义
+$\int_\gamma f(z)\,dz=\int_a^b g\,dz$。
+设 $\omega_g(\delta)$ 为 $g$ 的连续模。
+对任一加细 $P'$，以子区间各自的标记点求和，
+由增量的望远镜相消，
+$|S_f(P,\tau)-S_f(P',\tau')|\le L\omega_g(|P|)$。
+两个分割取公共加细，从而
+\[
+ |S_f(P,\tau)-S_f(Q,\sigma)|
+ \le L\{\omega_g(|P|)+\omega_g(|Q|)\}.
+\]
+故所有带标记的和满足 Cauchy 准则，积分存在，
+并且与取样方式无关。常函数的积分为
+$c(z(b)-z(a))$。
+将积分变量 $z$ 换为 $\bar z$ 同理可定义，
+因为二者全变差相同。连续一形式
+$\eta=\phi\,dz+\psi\,d\bar z$ 的积分按两项线性定义。
+
+\paragraph{弧长测度与原定义的修正。}
+对连续非负函数 $g$，应定义
+\[
+ \int_\gamma g\,|dz|:=\int_a^b g(z(t))\,dV(t).
+\]
+$V$ 单调连续，故此 Stieltjes 积分存在。
+也等于网格趋零时
+$\sum_jg(z(\tau_j))|\Delta z_j|$ 的极限。
+证明：对任给 $\epsilon>0$ 选分割 $P_0$，
+使 $S(P_0)>L-\epsilon$。任一细分割 $P$ 加入
+$P_0$ 的有限个节点，折线长度增加量至多
+$2(\#P_0)\omega_z(|P|)$。
+因此 $0\le L-S(P)\le\epsilon+2(\#P_0)\omega_z(|P|)$，
+从而 $S(P)\to L$。而
+\[
+ \left|\sum_j g(z(\tau_j))\Delta V_j
+        -\sum_j g(z(\tau_j))|\Delta z_j|\right|
+ \le \max_\gamma g\,(L-S(P))\to0 .
+\]
+原识别稿把任意分割与任意取样点的加权弦长和直接取上确界，
+该定义一般不正确。例如 $\gamma(t)=t$（$0\le t\le1$），
+$g(t)=t$，真实弧长积分为 $1/2$，
+而单段分割取右端标记得到和为 $1$，
+故其上确界不是弧长积分。
+
+\paragraph{参数公式。}
+若 $z$ 分段 $C^1$，则由
+$\Delta z_j=\int_{t_{j-1}}^{t_j}z'(s)\,ds$，
+可估计
+\[
+ \left|S_f(P,\tau)-\int_a^b f(z(t))z'(t)\,dt\right|
+ \le L\omega_g(|P|)\to0 .
+\]
+故 $\int_\gamma f\,dz=\int_a^b f(z(t))z'(t)\,dt$。
+相应 $\int_\gamma |f|\,|dz|
+=\int_a^b|f(z(t))||z'(t)|\,dt$。
+分段情形可先在分割中加入有限个分段点。
+如果曲线仅可求长，参数积分不能未经条件检查就换成
+含 $z'$ 的普通积分，例如 Cantor 函数的连续单调参数化
+并非绝对连续。
+
+\section{积分性质、折线逼近与 Leibniz 公式}
+由带标记和直接得到线性、反向变号及拼接可加性。
+弧长积分反向不变；复积分则随方向改变符号。
+对连续 $f$，取极限得到
+\[
+ \left|\int_\gamma f\,dz\right|
+ \le\int_\gamma |f|\,|dz|\le L\max_\gamma |f|.
+\]
+单调连续满射重参数化下同一结论成立：
+把新参数分割及标记映回旧参数，重复区间的增量为零，
+且映射的一致连续性保证旧网格趋零。
+
+\begin{theorem}[折线逼近]
+设 $\gamma$ 是区域 $\Omega$ 中可求长曲线，$f$ 在 $\Omega$ 连续。
+存在端点相同的内接折线 $\gamma_n\subset\Omega$，
+使 $\int_{\gamma_n}f\,dz\to\int_\gamma f\,dz$。
+\end{theorem}
+\begin{proof}
+曲线像为紧集，可取 $\delta>0$ 使其闭 $\delta$ 邻域紧含
+于 $\Omega$。在该邻域 $f$ 一致连续。
+利用 $V$ 的连续性，将曲线分成弧长小于 $\delta/2$ 的有限段，
+再以弦代替每段，弦及曲线均位于相应端点的 $\delta/2$ 邻域。
+若每段长度还小于 $\epsilon$，
+由减去该段终点的常值 $f(z_j)$ 得
+\[
+ \left|\int_\gamma f\,dz-\int_{\gamma_n}f\,dz\right|
+ \le 2L\omega_f(\epsilon)\to0 .
+\]
+这里 $\omega_f$ 为所选紧邻域上的连续模。
+弦长不超过对应弧长，故折线总长不超过 $L$。
+\end{proof}
+
+\begin{theorem}[全微分积分公式]
+若 $H\in C^1(\Omega)$ 且
+$dH=\phi\,dz+\psi\,d\bar z$，则任一上述曲线上
+\[
+ \int_\gamma(\phi\,dz+\psi\,d\bar z)
+      =H(z(b))-H(z(a)).
+\]
+\end{theorem}
+\begin{proof}
+对充分细分割，弦均在 $\Omega$ 的固定紧邻域内，
+由实微分中值积分公式，
+$H(z_j)-H(z_{j-1})=\phi(z_j)\Delta z_j+
+\psi(z_j)\overline{\Delta z_j}+r_j$，
+且 $|r_j|\le\omega_{DH}(|\Delta z_j|)|\Delta z_j|$，
+其中连续模统一于所有小弦。
+所以 $\sum_j|r_j|\le L\omega_{DH}(\omega_z(|P|))\to0$。
+求和后端点值相消，再取极限得到结论。
+连续一形式为全微分时，其原函数确为 $C^1$，
+从而上述余项一致性有保证。
+\end{proof}
+
+\paragraph{极限、级数与二重积分。}
+由积分估计直接有
+\[
+ \left|\int_\gamma(f_n-f)\,dz\right|\le L\|f_n-f\|_\infty.
+\]
+因此一致收敛可交换积分与极限，逐项积分由部分和情形得到。
+若 $F(w,z)$ 在两条可求长曲线的像的乘积上连续，
+则两重参数带标记和
+\[
+ \sum_{i,j}F(w(\sigma_i),z(\tau_j))\Delta w_i\,\Delta z_j
+\]
+在两个网格分别趋零时一致趋于同一极限。
+理由是加细其中一个分割产生的误差不超过
+$L_\lambda L_\gamma$ 乘相应参数的连续模，
+故可交换两次取极限。这证明
+\[
+ \int_\lambda\int_\gamma F(w,z)\,dz\,dw
+ =\int_\gamma\int_\lambda F(w,z)\,dw\,dz .
+\]
+应保留紧乘积上的连续性或足够的可积控制条件，
+不能对任意条件收敛积分直接交换次序。
+
+\chapter{利用留数计算定积分}
+\section{三角有理积分与实轴反常积分}
+若 $Q$ 为有理函数且周期被积式连续，
+以 $z=e^{\ii\theta}$ 作代换，得到
+\[
+ \int_0^{2\pi}Q(\sin\theta,\cos\theta)\,d\theta
+ =\oint_{|z|=1}\!
+ Q\left(\frac{z-z^{-1}}{2\ii},
+        \frac{z+z^{-1}}2\right)\frac{dz}{\ii z}.
+\]
+先约去可去因子，再检查单位圆无极点，
+然后求内部全部留数。若有圆周极点，须单独讨论主值；
+不能直接使用普通留数定理。
+
+设 $f$ 在闭上半平面的邻域除有限个内部孤立奇点外全纯，
+实轴连续。取正向上半圆围道，
+\[
+ \int_{-R}^R f(x)\,dx+\int_{\Gamma_R}f(z)\,dz
+ =2\pi\ii\sum_{\operatorname{Im}a>0}\operatorname{Res}(f,a).
+\]
+若大弧积分趋零，得到的是对称截断的极限。
+若另已证明两端普通反常积分各自收敛，才可将其写为
+普通全轴积分。两者不可混淆。
+例如 $f(x)=x/(1+x^2)$ 的对称主值为零而普通积分不存在；
+这说明仅凭对称截断存在不能推出普通收敛。
+充分的绝对收敛条件为 $f(z)=O(|z|^{-1-\delta})$
+（$\delta>0$）在闭上半平面无穷远一致成立，
+此时弧积分为 $O(R^{-\delta})$。
+
+\section{实轴简单极点及 Cauchy 主值}
+在有限实点 $b$ 的主值定义为
+\[
+ \operatorname{PV}\int_{b-t}^{b+t}f(x)\,dx
+ =\lim_{\epsilon\downarrow0}
+ \left(\int_{b-t}^{b-\epsilon}f(x)\,dx
+       +\int_{b+\epsilon}^{b+t}f(x)\,dx\right).
+\]
+若 $f(x)=A/(x-b)+h(x)$，$h$ 连续，
+奇异项对称抵消，因此该局部主值存在。
+有限多个实极点分别取对称删除，随后讨论两端或对称无穷远极限。
+在每个实极点上方挖小半圆，沿实轴左到右时小弧顺时针，
+参数角由 $\pi$ 变到零，故
+$\int_{\gamma_\epsilon}f(z)\,dz\to-\pi\ii A$。
+其中常数项及解析余项贡献为 $O(\epsilon)$。
+若上半平面内部仅有限个孤立奇点，大弧积分趋零，
+则
+\[
+ \operatorname{PV}\int_{\mathbb R}f(x)\,dx
+ =2\pi\ii\sum_{\operatorname{Im}a>0}\operatorname{Res}(f,a)
+ +\pi\ii\sum_{b\in\mathbb R}\operatorname{Res}(f,b).
+\]
+若改从极点下方绕行，小弧积分变为 $+\pi\ii A$，
+同时该实极点被围入内部并贡献 $2\pi\ii A$，
+两种算法的最终主值一致。
+原稿小弧参数导数漏掉半径 $\epsilon$，且主值定义的
+被积函数位置错乱；此处恢复正确参数积分。
+高阶极点一般须采用有限部积分等其他概念，
+不能无条件套用半留数公式。
+
+\section{多值函数与钥匙孔围道}
+设 $Q$ 为在 $[0,\infty)$ 无极点的有理函数，
+且分母次数至少比分子高一阶。对 $0<\alpha<1$，
+取割线 $\mathbb C\setminus[0,\infty)$ 上
+$L(z)=\log|z|+\ii\arg z,\ 0<\arg z<2\pi$。
+在正向钥匙孔围道上，上岸从 $\epsilon$ 到 $R$，
+下岸反向。函数 $Q(z)e^{-\alpha L(z)}$ 在两岸相差
+$e^{-2\pi\ii\alpha}$，所以
+\[
+ (1-e^{-2\pi\ii\alpha})\int_0^\infty Q(x)x^{-\alpha}\,dx
+ =2\pi\ii\sum_a\operatorname{Res}
+                 (Q(z)e^{-\alpha L(z)},a).
+\]
+求和遍历所有有限极点，均不在割线上。
+小弧积分为 $O(\epsilon^{1-\alpha})$，
+大弧为 $O(R^{-\alpha})$，分别趋零。
+原稿的大弧参数中指数及半径识别有误；
+正确微分为 $dz=\ii Re^{\ii\theta}d\theta$。
+可先取辐角 $\delta$、$2\pi-\delta$ 的径向边，
+对固定 $R,\epsilon$ 令 $\delta\downarrow0$，
+再取大小圆极限，以保证围道始终处于分支定义域内。
+
+\paragraph{对数权积分。}
+若 $Q(z)=O(z^{-2})$ 且在 $[0,\infty)$ 无极点，
+考虑 $Q(z)L(z)^2$。大弧积分为
+$O((\log R+2\pi)^2/R)$，小弧为
+$O(\epsilon(|\log\epsilon|+2\pi)^2)$。
+记 $J=\int_0^\infty Q(x)\,dx$，
+$I=\int_0^\infty Q(x)\log x\,dx$，两者绝对收敛。
+由上下岸差
+$L_+^2-L_-^2=4\pi^2-4\pi\ii\log x$，
+得到
+\[
+ 2\pi\ii S=4\pi^2J-4\pi\ii I,\qquad
+ S=\sum_a\operatorname{Res}(QL^2,a).
+\]
+即 $I=\pi J/\ii-S/2$。
+若 $Q$ 在正实轴上实值，则 $J,I$ 均为实数，
+所以 $I=-\operatorname{Re}S/2$。
+原书的取实部公式必须补充这一实值条件；
+对于复系数有理函数不能直接舍掉虚部。
+此外由 $QL$ 的两岸差 $-2\pi\ii$ 可得
+$J=-\sum_a\operatorname{Res}(QL,a)$，因此一般复值情形
+也可用这两个留数和计算 $I$。
+
+\paragraph{例 II.1。}
+对 $a>b>0$，在 $-a,-b$ 的留数分别为
+\[
+ \frac{(\log a+\ii\pi)^2}{b-a},\qquad
+ \frac{(\log b+\ii\pi)^2}{a-b}.
+\]
+故
+\[
+ \boxed{\int_0^\infty\frac{\log x}{(x+a)(x+b)}\,dx
+       =\frac{\log^2a-\log^2b}{2(a-b)}}.
+\]
+当 $a\to b$ 时，由局部一致可积上界及 L'Hospital 法则，
+连续推广为
+$\int_0^\infty\log x/(x+b)^2\,dx=(\log b)/b$。
+也可令 $x=bt$，再以 $t\mapsto1/t$ 验证
+$\int_0^\infty\log t/(1+t)^2\,dt=0$。
+这提供独立的尺度和符号检验。
+
+\chapter*{参考文献}
+\addcontentsline{toc}{chapter}{参考文献}
+以下保留原识别稿的文献书目信息；版次及出版年份尚未逐条核对原书。
+\begin{enumerate}
+\item 范莉莉、何成奇：《复变函数论》，上海科学技术出版社，1987。
+\item 任福尧：《应用复分析》，复旦大学出版社，1993。
+\item 龚晟：《简明复分析》，北京大学出版社，1996。
+\item L. V. Ahlfors, \emph{Complex Analysis}, McGraw-Hill, 1979.
+\item A. F. Beardon, \emph{Complex Analysis}, Wiley-Interscience, 1979.
+\item J. B. Conway, \emph{Functions of One Complex Variable}, Springer-Verlag, 1973.
+\item M. A. Evgrafov, \emph{Analytic Functions}, Dover Publications, 1978.
+\item K. Kodaira, \emph{Introduction to Complex Analysis}, Cambridge University Press, 1984.
+\item G. A. Jones and D. Singerman, \emph{Complex Functions: An Algebraic and Geometric Viewpoint}, Cambridge University Press, 1987.
+\item S. Lang, \emph{Complex Analysis}, Addison-Wesley, 1977.
+\item J. Noguchi, \emph{Introduction to Complex Analysis}, AMS, 1998.
+\end{enumerate}
+\chapter*{主题索引（按本稿章次）}
+\addcontentsline{toc}{chapter}{主题索引（按本稿章次）}
+原书页码随正文重构已失效，暂按主题关联当前章节，
+不把原识别稿页码冒充本稿实际页码。
+\begin{description}
+\item[第1章] 复数、共轭、辐角、球极投影、紧集、连续性、
+等度连续、Arzelà--Ascoli 定理、Jordan 曲线、连通性。
+\item[第2章] Wirtinger 导数、Cauchy--Riemann 方程、反函数定理、
+共形映射、Möbius 变换、交比、幂级数、收敛半径、初等函数。
+\item[第3章] 复积分、一形式、Leibniz 公式、Green 公式、
+Cauchy--Pompeiu 公式、绕数、同伦、单值分支。
+\item[第4章] Cauchy 定理与公式、Morera 定理、Liouville 定理、
+辐角原理、Rouché 定理、Laurent 级数、孤立奇点、留数、
+Mittag-Leffler 定理、无穷乘积。
+\item[第5章] 调和函数、Poisson 核、Dirichlet 问题、
+Harnack 不等式、次调和函数、Perron 方法、Green 函数。
+\item[第6章] Schwarz 引理、Montel 凝聚原理、Hurwitz 定理、
+Riemann 映射、映射半径、边界对应、反射原理、
+Schwarz--Christoffel 公式、Hilbert 空间、Bergman 核与度量。
+\item[第7章] 函数芽、解析延拓、区域链、完全解析函数、
+Riemann 面、支点、自然边界、单值性定理、终元。
+\item[附录] 可求长曲线、Riemann--Stieltjes 积分、全变差、
+主值积分、钥匙孔围道、含对数积分。
+\end{description}
+
+\chapter*{已定位的后续勘误}
+% source.md 2078
+中心为 $c$ 的幂级数 $f(z)=\sum_{n=0}^\infty a_n(z-c)^n$，
+在收敛圆内部逐项求导的正确公式为
+\[
+f'(z)=\sum_{n=1}^\infty n a_n(z-c)^{n-1}.
+\]
+若原收敛半径为 $R>0$，导数级数与原级数具有相同的收敛半径。
+原识别稿漏写中心 $c$。
+\end{document}

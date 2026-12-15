@@ -1,0 +1,1148 @@
+\documentclass[UTF8,11pt,openany,fontset=fandol]{ctexbook}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{needspace}
+\newcommand{\CApanel}[5]{%
+  \begin{minipage}[t]{0.30\linewidth}\centering
+  \begin{tikzpicture}[scale=#1]
+  \path[use as bounding box] #2 rectangle #3;
+  \begin{scope}\clip #2 rectangle #3;
+  \draw[gray!75,thin] (-20,0)--(20,0) (0,-20)--(0,20);
+  #4
+  \end{scope}
+  \end{tikzpicture}\par\small #5\end{minipage}}
+\usepackage[colorlinks=true,linkcolor=black]{hyperref}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{proposition}[theorem]{命题}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{例}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+\title{工程数学·复变函数（第四版）\\\large 审校重构稿（未完）}\author{原教材：西安交通大学高等数学教研室}\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+\chapter{复数与复变函数}
+\section{复数及其代数运算}
+复数 $z=x+\ii y$ 的实部、虚部分别为 $x,y$。当 $y=0$ 时，$z$ 为实数；当 $x=0,y\ne0$ 时，$z$ 为纯虚数。复数相等当且仅当实部和虚部分别相等。复数域不存在与域运算相容的全序。
+设 $z_j=x_j+\ii y_j$（$j=1,2$），则
+\begin{align*}
+z_1\pm z_2&=(x_1\pm x_2)+\ii(y_1\pm y_2),\\
+z_1z_2&=(x_1x_2-y_1y_2)+\ii(x_1y_2+x_2y_1),\\
+\frac{z_1}{z_2}&=\frac{x_1x_2+y_1y_2+\ii(x_2y_1-x_1y_2)}{x_2^2+y_2^2},\quad z_2\ne0.
+\end{align*}
+共轭运算满足 $\overline{z_1\pm z_2}=\bar z_1\pm\bar z_2$，$\overline{z_1z_2}=\bar z_1\bar z_2$；当 $z_2\ne0$，亦有 $\overline{z_1/z_2}=\bar z_1/\bar z_2$。
+\begin{example}[原例1] 求 $(5-5\ii)/(-3+4\ii)$ 及其共轭。\end{example}
+\[
+\frac{5-5\ii}{-3+4\ii}=\frac{(5-5\ii)(-3-4\ii)}{25}=-\frac75-\frac15\ii.
+\]
+其共轭为 $-7/5+\ii/5$。
+\begin{example}[原例2] 设 $z=-1/\ii-3\ii/(1-\ii)$，求其实部、虚部及 $z\bar z$。\end{example}
+\[
+z=\ii-\frac{3\ii(1+\ii)}2=\frac32-\frac12\ii.
+\]
+故 $\operatorname{Re}z=3/2$，$\operatorname{Im}z=-1/2$，$z\bar z=5/2$。
+\begin{example}[原例3] 证明 $z_1\bar z_2+\bar z_1z_2=2\operatorname{Re}(z_1\bar z_2)$。\end{example}
+\begin{proof}令 $w=z_1\bar z_2$，则 $\bar w=\bar z_1z_2$，由 $w+\bar w=2\operatorname{Re}w$ 即得。\end{proof}
+
+
+\section{复数的几何表示}
+复数 $z=x+\ii y$ 与平面点 $(x,y)$ 对应，$|z|=\sqrt{x^2+y^2}$，$|z-w|$ 为两点距离。共轭对应关于实轴反射，$z\bar z=|z|^2$。当 $z\ne0$，令 $r=|z|$，其全部辐角为 $\theta+2k\pi$（$k\in\mathbb Z$）；本稿按原书负实轴取 $\pi$ 的约定，主辐角 $\arg z\in(-\pi,\pi]$，故
+\[
+ z=r(\cos\theta+\ii\sin\theta)=re^{\ii\theta}.
+\]
+零没有辐角。若 $x>0$，主辐角为 $\arctan(y/x)$；若 $x<0$ 且 $y\ge0$，加 $\pi$，若 $x<0,y<0$，减 $\pi$；若 $x=0,y\ne0$，取 $\operatorname{sgn}(y)\pi/2$。切勿把 $\arctan(y/x)$ 无条件当作主辐角。负实轴上的共轭主辐角仍为 $\pi$，而不为 $-\pi$。
+由 $|zw|^2=zw\bar z\bar w$ 得 $|zw|=|z||w|$；展开
+\[
+ |z+w|^2=|z|^2+|w|^2+2\operatorname{Re}(z\bar w)
+ \le (|z|+|w|)^2 .
+\]
+当 $w\ne0$ 时等号当且仅当 $z=tw$、$t\ge0$，$w=0$ 时恒成立。由 $z=(z-w)+w$ 及其交换式得反三角不等式 $||z|-|w||\le|z-w|$。
+\paragraph{原节例题复核。}
+$-2\sqrt3-2\ii=4e^{-5\pi\ii/6}$，$\sin(\pi/5)+\ii\cos(\pi/5)=e^{3\pi\ii/10}$。
+过互异两点 $z_1,z_2$ 的直线为 $z=z_1+t(z_2-z_1)$（$t\in\R$），线段对应 $0\le t\le1$。
+$|z+\ii|=2$ 为圆 $x^2+(y+1)^2=4$；$|z-2\ii|=|z+2|$ 平方相减得 $y=-x$；$\operatorname{Im}(\ii+\bar z)=4$ 等价于 $y=-3$。
+\paragraph{扩充复平面。}
+在切于原点、直径为1的球面上取南极 $(0,0,0)$、北极 $(0,0,1)$，连接北极与 $(x,y,0)$，另一交点为
+\[
+ (X,Y,T)=\frac{(x,y,|z|^2)}{1+|z|^2}.
+\]
+反解为 $z=(X+\ii Y)/(1-T)$，北极对应唯一的 $\infty$；当 $|z|\to\infty$ 时球面点趋北极。$\infty$ 不属于复数域，$|\infty|=\infty$ 为扩充约定；有限 $a$ 有 $a+\infty=\infty$、$a/\infty=0$，有限非零 $a$ 有 $\infty/a=a/0=\infty$。$0\cdot\infty$、$\infty-\infty$、$0/0$、$\infty/\infty$ 等不定义；不能对扩充平面任意套用域运算律。
+
+\section{复数的乘幂与方根}
+记 $\operatorname{cis}\theta=\cos\theta+\ii\sin\theta$。非零复数的乘法使模相乘、辐角相加（模 $2\pi$），除法使模相除、辐角相减。由三角加法公式得整数 $n$ 的棣莫弗公式
+\[
+ (r e^{\ii\theta})^n=r^n e^{\ii n\theta}.
+\]
+负整数幂要求 $r>0$；零的正整数幂为零，零的负幂不定义。复数 $a=Re^{\ii\phi}\ne0$ 的 $n$ 次根（$n\ge1$）恰为
+\[
+ z_k=R^{1/n}e^{\ii(\phi+2k\pi)/n},\qquad k=0,\ldots,n-1.
+\]
+代入验证，且任意根的模和辐角均满足此条件，故无漏根。它们均匀分布于半径 $R^{1/n}$ 的圆周；$a=0$ 只有根0（重数 $n$）。
+\paragraph{原节例题。}
+已知等边三角形两顶点 $1,2+\ii$，第三顶点为
+$1+(1+\ii)e^{\pm\ii\pi/3}=(3\mp\sqrt3)/2+\ii(1\pm\sqrt3)/2$。旋转角正负给两个解。
+$\sqrt[4]{1+\ii}$ 的四个值为 $2^{1/8}e^{\ii(\pi/16+k\pi/2)}$，$k=0,1,2,3$。
+
+\section{区域}
+$B(a,r)=\{z:|z-a|<r\}$，删去中心为去心邻域。每点有内含小圆盘的集合为开集。区域（域）是非空连通开集，等价于其中任意两点可由内含折线连接：固定一点，可达点集及其在开集中的补集均相对开，连通性给结论；反向由路径连通性显然。
+边界 $\partial D=\overline D\setminus D$（$D$ 开），闭域 $\overline D=D\cup\partial D$；一般边界未必由有限条曲线与孤立点构成。存在 $M$ 使所有 $|z|<M$ 为有界。闭且有界集合在平面紧。
+连续参数曲线为 $z(t)=x(t)+\ii y(t)$；闭曲线满足端点相同，简单闭曲线除首尾外无重合点。逐段光滑曲线可有限分段作 $C^1$ 参数化；通常正则弧还要求速度不为零。按 Jordan 曲线定理，简单闭曲线分出有界内部与无界外部。平面区域单连通当且仅当其每条简单闭曲线的内部亦在域中（等价于所有闭路可在域内缩成一点）。圆盘、条带、半平面及凸域单连通，圆环、去心圆盘、有限平面中的圆外域不是单连通。闭区域的连通性质按其内部说明，必要时另论闭集本身。球面圆外域若含 $\infty$，则与有限平面圆外域的拓扑不同。
+
+\section{复变函数与映射}
+单值复变函数 $f:D\to\C$ 每点唯一取值；多值关系须选择分支后才是通常函数。写 $f(x+\ii y)=u(x,y)+\ii v(x,y)$。像集 $f(E)=\{f(z):z\in E\}$，逆像 $f^{-1}(S)=\{z:f(z)\in S\}$；一一映射在其像上才有单值逆函数。
+共轭 $w=\bar z$ 为镜像。平方映射 $w=z^2$ 给
+\[
+ u=x^2-y^2,\qquad v=2xy.
+\]
+对于 $0<\alpha\le\pi$，角域 $0<\theta<\alpha$ 映为角域 $0<\arg_{\rm cont}w<2\alpha$，这里使用连续提升的角而非固定主值；当 $\alpha=\pi$ 时像为去掉非负实轴的平面。反过来每个像点有唯一处于该角域的平方根。若 $\alpha>\pi$ 则不再单射。
+曲线 $x^2-y^2=c_1$、$2xy=c_2$ 分别映为 $u=c_1$、$v=c_2$，由平方根存在性知这些整条直线均为像。对于 $x=\lambda\ne0$，消去 $y$ 得 $v^2=4\lambda^2(\lambda^2-u)$，为焦点0、开口向左的抛物线；$y=\mu\ne0$ 对应 $v^2=4\mu^2(\mu^2+u)$，开口向右。退化情形 $\lambda=0$ 的像仅为 $v=0,u\le0$，$\mu=0$ 的像仅为 $v=0,u\ge0$，不能将方程 $v^2=0$ 的整条实轴当作像。
+
+\section{复变函数的极限和连续性}
+设 $a$ 为定义集聚点，$f(z)\to A$ 意味着任给 $\epsilon>0$，存在 $\delta>0$，对定义集内 $0<|z-a|<\delta$ 有 $|f(z)-A|<\epsilon$。等价于任意趋于 $a$ 且不同于 $a$ 的序列其函数值趋于 $A$。若不满足定义，固定一 $\epsilon$ 并逐次取距离小于 $1/n$ 的反例即证明反向。
+若 $A=u_0+\ii v_0$，由
+\[
+ \max(|u-u_0|,|v-v_0|)\le |f-A|\le |u-u_0|+|v-v_0|
+\]
+知极限存在等价于实、虚部各趋于相应极限（原定理一）。所有路径极限须相同；有限条路径相同并不足以证明极限存在。例如 $\operatorname{Re}z/|z|=\cos\theta$ 在正实轴为1、正虚轴为0，故原点无极限。
+\paragraph{原定理二至四。}
+若 $f\to A,g\to B$，则 $f\pm g\to A\pm B$，$fg\to AB$，且 $B\ne0$ 时 $f/g\to A/B$。证明见下列第28题。连续性定义为 $f(a)$ 存在且 $f(z)\to f(a)$（孤立点自动连续）；等价于实虚部连续（原定理三）。上述极限运算及复合的 $\epsilon$--$\delta$ 传递给出连续函数和、差、积、商及复合的连续性（原定理四），商要求分母在该点不为零。多项式在全平面连续，有理函数在分母非零处连续。紧集上的连续函数一致连续且模取到最大最小值，这是实分析紧性定理的直接应用。
+
+\subsection*{第一章习题详解}
+以下按原书编号；源稿误合并的第6、29题据相邻文字及答案恢复编号。未能核对原始插图，作图题给出精确坐标、参数及边界条件，并在本章末按解析结果重绘示意图。
+\begin{enumerate}
+\item 先将四式化为 $x+\ii y$，得
+\[
+ \begin{aligned}
+ z_1&=(3-2\ii)/13,&z_2&=(3-5\ii)/2,\\
+ z_3&=-7/2-13\ii,&z_4&=1-3\ii .
+ \end{aligned}
+\]
+各实部、虚部分别为 $(3/13,-2/13),(3/2,-5/2),(-7/2,-13),(1,-3)$。共轭只改变虚部符号；模依次为 $1/\sqrt{13},\sqrt{34}/2,5\sqrt{29}/2,\sqrt{10}$；主辐角依次为 $-\arctan(2/3),-\arctan(5/3),\arctan(26/7)-\pi,-\arctan3$。第三式先乘分子得 $26-7\ii$，再除以 $2\ii$；原答案第一式虚部误写为根式。
+\item 分母非零，交叉相乘得 $x+1+\ii(y-3)=(5+3\ii)(1+\ii)=2+8\ii$，比较实虚部得 $x=1,y=11$。
+\item $\ii(-\ii)=1$，故 $\ii^{-1}=-\ii$；又共轭定义给 $\bar\ii=-\ii$。
+\item 设 $z=x+\ii y$，$z\bar z=x^2+y^2=|z|^2$；按实虚部分量加减，$\overline{z_1\pm z_2}=\bar z_1\pm\bar z_2$。展开乘积并共轭即得 $\overline{z_1z_2}=\bar z_1\bar z_2$；对 $z_2\ne0$ 将 $z_2(z_1/z_2)=z_1$ 共轭即得商公式。再共轭两次恢复原数。最后由 $z+\bar z=2x,z-\bar z=2\ii y$ 得实虚部公式。原题第2、4小问共轭符号已勘误。
+\item $z^2=|z|^2$ 等价于 $z(z-\bar z)=0$，故恰当 $z$ 为实数时成立（包括零）；$z=\ii$ 为反例。
+\item $|z|\le1$ 时 $|z^n+a|\le |z|^n+|a|\le1+|a|$。若 $a\ne0$，令 $z$ 为 $a/|a|$ 的任一 $n$ 次根，取到等号；若 $a=0$，任一 $|z|=1$ 取等。因此最大值为 $1+|a|$。
+\item 依序判定：实数等于共轭，真；非零纯虚数不等于共轭，真；$i<2i$ 无复数域相容的大小关系，不能成立；零辐角未定义，假；$1/z=-z$ 有 $\pm\ii$ 两解，假；三角等式一般不成立（取 $1,-1$），假；$(1/\ii)\bar z=-\ii\bar z=\overline{\ii z}$，真。源稿第6小问前另有无法辨认的 OCR 字符串，不据此补造命题。
+\item 令 $E(\theta)=e^{\ii\theta}=\cos\theta+\ii\sin\theta$。六式依次为
+\[
+ E(\pi/2),\quad E(\pi),\quad 2E(\pi/3),\quad
+ 2\sin(\varphi/2)E(\pi/2-\varphi/2),
+\]
+\[
+ \sqrt2 E(-\pi/4),\qquad E(19\varphi).
+\]
+第四式由 $1-\cos\varphi=2\sin^2(\varphi/2)$ 及 $\sin\varphi=2\sin(\varphi/2)\cos(\varphi/2)$ 得到；$\varphi=0$ 时为零，不能指定辐角。第五式化为 $1-\ii$；第六式分子角 $10\varphi$、分母角 $-9\varphi$，相减得 $19\varphi$。
+\item 令 $z_1=x_1+\ii y_1,A=a_1+\ii b_1$。平移为 $z=z_1+A$；将旋转两坐标式合并得 $z=e^{\ii\alpha}z_1$。
+\item 对非零 $z=re^{\ii\theta}$，$-\ii z=re^{\ii(\theta-\pi/2)}$，故模不变、全体辐角减 $\pi/2$；主辐角须再归约至 $(-\pi,\pi]$。零仍为零且无辐角。
+\item 分别展开 $|z_1\pm z_2|^2$ 后相加，交叉项抵消，得 $2(|z_1|^2+|z_2|^2)$。几何意义为平行四边形两对角线平方和等于四边平方和，包括退化情形。
+\item (1) 写 $P=P_1+\ii P_2,Q=Q_1+\ii Q_2$，其中各 $P_j,Q_j$ 为实系数的 $x,y$ 多项式。分母非零时
+\[
+ X=\frac{P_1Q_1+P_2Q_2}{Q_1^2+Q_2^2},\qquad
+ Y=\frac{P_2Q_1-P_1Q_2}{Q_1^2+Q_2^2}.
+\]
+(2) 实系数保证 $P(\bar z)=\overline{P(z)}$ 及 $Q$ 同理，故 $R(\bar z)=\overline{R(z)}=X-\ii Y$。(3) 若实系数多项式 $p(a+\ii b)=0$，则 $p(a-\ii b)=\overline{p(a+\ii b)}=0$；共轭根重数亦相同。
+\item $z=e^{\ii t}$ 时 $z^n=e^{\ii nt},z^{-n}=e^{-\ii nt}$（$n$ 为整数），相加相减即为 $2\cos nt,2\ii\sin nt$。
+\item (1) $(\sqrt3-\ii)^5=32e^{-5\pi\ii/6}=-16\sqrt3-16\ii$；
+(2) $(1+\ii)^6=8e^{3\pi\ii/2}=-8\ii$；
+(3) 六个根为 $e^{\ii(2k+1)\pi/6}$，$0\le k\le5$；
+(4) 三个根为 $2^{1/6}e^{\ii(-\pi/12+2k\pi/3)}$，$0\le k\le2$。均可直接乘方验证。
+\item 对整数 $n$，两边除以非零 $(1-\ii)^n$，得 $\ii^n=1$，故 $n=4k$、$k\in\mathbb Z$；若题设限定正整数，则 $k\ge1$。非整数复幂须另给分支，不在此结论内。
+\item (1) $z^3=-8$，三根 $2e^{\ii(\pi+2k\pi)/3}$，即 $1\pm\sqrt3\ii,-2$。
+(2) 按现存题面 $y''+8y=0$，特征根 $\pm2\sqrt2\ii$，实通解
+$y=C_1\cos(2\sqrt2 t)+C_2\sin(2\sqrt2 t)$。
+书后答案对应的是三阶方程 $y'''+8y=0$，其特征根为(1)，故通解 $C_1e^{-2t}+e^t(C_2\cos\sqrt3t+C_3\sin\sqrt3t)$。待原页核验阶数，不用答案擅自覆盖题面。
+\item 取 $z=x+\ii y=re^{\ii\theta}\ne0$。六点的坐标为 $(-x,-y),(x,-y),(-x,y),(x/r^2,-y/r^2),(x/r^2,y/r^2),(-x/r^2,-y/r^2)$。前三点分别为原点、实轴、虚轴反射；$1/\bar z$ 为沿同射线的单位圆反演，其余倒数点再作相应反射。作图先画单位圆和原射线，取径向距离 $1/r$，再反射；$z=0$ 时后三式在有限平面无定义。
+\item (1) 两点中点；(2) $z=z_2+\lambda(z_1-z_2)$，当两点互异，$\lambda\in\R$ 遍历整直线，$0\le\lambda\le1$ 才是线段。$\lambda=(z-z_2)/(z_1-z_2)$ 为有符号实比，绝对距离比仅给 $|\lambda|$；若两点重合，像为单点。(3) 三点重心，因它为各中线自顶点起的 $2/3$ 分点；共线时仍为平均点。
+\item 除以 $z_1$，令 $u=z_2/z_1,v=z_3/z_1$，则 $|u|=|v|=1,v=-1-u$。由 $|1+u|^2=1$ 得 $\operatorname{Re}u=-1/2$，故 $u=e^{\pm2\pi\ii/3}$，$v=e^{\mp2\pi\ii/3}$。三点辐角间隔 $2\pi/3$，边长均为 $\sqrt3$。
+\item 两分母非零。令 $t=(z_2-z_1)/(z_3-z_1)$，原式为 $t=-1/(t-1)$，即 $t^2-t+1=0$，$t=e^{\pm\ii\pi/3}$。所以 $|t|=|t-1|=1$，乘以 $|z_3-z_1|$ 得三边等长，且互异，为等边三角形。
+\item 各轨迹如下（取 $z=x+\ii y$），可据中心、半径、焦点、边界直接作图：
+\begin{align*}
+ (1)&\ (x-5)^2+y^2=36;&(2)&\ x^2+(y+2)^2\ge1;\\
+ (3)&\ x=-3;&(4)&\ y=3;\\
+ (5)&\ y=0;&(6)&\ (x+2)^2/4+y^2/3=1;\\
+ (7)&\ y\le2;&(8)&\ x\le5/2,\ z\ne2;\\
+ (9)&\ y>0;&(10)&\ y=x+1,\ x>0.
+\end{align*}
+第(4)用 $\operatorname{Re}(\ii\bar z)=y$；第(6)焦点为 $-3,-1$，半长轴2、半焦距1；第(8)平方比较 $|z-3|^2\ge|z-2|^2$ 得半平面，但分母要求挖去2；第(10)射线起点 $\ii$ 不含。
+\item 以下闭区域按内部的单连通性分类。
+(1) $y>0$，无界单连通；(2) $(x-1)^2+y^2>16$，无界多连通；(3) $0<x<1$，无界单连通；(4) $4\le x^2+y^2\le9$，有界多连通闭环；(5) 平方相减得 $x>-1$，无界单连通；(6) $y\cos1+x\sin1>0$，无界单连通，边界不含；(7) $|z-1|^2<16|z+1|^2$ 等价于
+\[
+ (x+17/15)^2+y^2>(8/15)^2,
+\]
+无界多连通；(8) 由焦距2、半长轴3得 $x^2/9+y^2/5\le1$，有界单连通闭域；(9) 到右焦点距离减左焦点距离大于1，故为左支外侧
+$x<-\tfrac12\sqrt{1+4y^2/15}$，无界单连通（双曲线边界不含）；(10) 配方得 $(x-2)^2+(y+1)^2\le9$，有界单连通闭域。第(9)的符号不可由平方丢失，可先设两距离 $d_\pm$，用 $d_+^2-d_-^2=-8x$ 确定 $x<0$，再求边界及选侧。
+\item 令 $\alpha=a+\ii b$，则 $\alpha\bar z+\bar\alpha z=2(ax+by)$。$\alpha\ne0$ 即 $(a,b)\ne(0,0)$，所以方程为直线；反之任一直线 $Ax+By=C$ 可取 $\alpha=(A+\ii B)/2,c=C$。
+\item $|z-z_0|^2=R^2$（$R>0$）展开为 $z\bar z+\alpha\bar z+\bar\alpha z+c=0$，其中 $\alpha=-z_0,c=|z_0|^2-R^2$。反向配方为 $|z+\alpha|^2=|\alpha|^2-c$；右端正才是圆周，零为单点，负则为空集。
+\item (1) $y=x$；(2) 若 $ab\ne0$，$x^2/a^2+y^2/b^2=1$，退化时为线段或点；(3) $xy=1$，两支且 $t\ne0$；(4) $xy=1,x>0,y>0$；(5) 若 $ab\ne0$，$x^2/a^2-y^2/b^2=1$ 且 $x/a\ge1$，仅一支。$a=0$ 时为虚轴（若 $b\ne0$），$b=0,a\ne0$ 时为实射线 $x/a\ge1$。
+(6) 若 $a,b$ 为实数，则 $x=(a+b)\cos t,y=(a-b)\sin t$，非退化时 $x^2/(a+b)^2+y^2/(a-b)^2=1$，零半轴为线段或点。若原参数允许复数，应改为由向量 $a+b,\ii(a-b)$ 张成的实线性圆像，不能直接套实半轴。
+(7) $z=e^{at}e^{\ii bt}$。若 $b\ne0$，用连续角 $\theta=bt$ 得 $r=e^{a\theta/b}$，而主辐角形式为 $r=\exp(a(\arg z+2k\pi)/b)$，$k\in\mathbb Z$。若 $a=0,b\ne0$ 为单位圆；若 $b=0,a\ne0$ 为正实轴；两者皆零为点1。
+\item $w=u+\ii v=1/z$，故 $z=(u-\ii v)/(u^2+v^2)$，且 $z,w\ne0$。
+(1) $|w|=1/2$；(2) $v=-u$ 且 $w\ne0$；(3) $u=u^2+v^2$，即 $(u-1/2)^2+v^2=1/4$，删去原点；(4) 原式等价于 $|z|^2=2x$，代入得 $u=1/2$，整条直线均取到。最后一种原圆经过0，其在有限平面无像，在球面上对应 $\infty$。
+\item 立方直接得 $-\ii,-2+2\ii,8\ii$。在 $0<\arg z<\pi/3$ 内，模从0至无穷，角乘3后在 $(0,\pi)$，故像为上半平面；每个像点选角为其主辐角的三分之一即有唯一原像。
+\item 证明原定理二：加减用三角不等式；乘积用
+$|fg-AB|\le |f||g-B|+|B||f-A|$，而 $f$ 在足够小去心邻域有界（取 $|f-A|<1$）。当 $B\ne0$，取小邻域使 $|g|\ge|B|/2$，则
+\[
+ |f/g-A/B|\le \frac{2}{|B|^2}
+ \bigl(|B||f-A|+|A||g-B|\bigr)\to0.
+\]
+原定理三由正文实虚部夹逼，分别令误差小于 $\epsilon/2$ 即得双向连续性。
+\item 取 $\epsilon=|f(z_0)|/2>0$。连续性给 $\delta>0$，当 $|z-z_0|<\delta$ 时 $|f(z)-f(z_0)|<\epsilon$，反三角不等式推出 $|f(z)|>|f(z_0)|/2>0$。原稿题末附加的破损推导以此替代。
+\item 由极限定义取 $\epsilon=1$，存在 $\delta>0$ 使 $0<|z-z_0|<\delta$ 时 $|f(z)-A|<1$。故 $|f(z)|<|A|+1$，可取 $M=|A|+1$。
+\item 令 $z=re^{\ii\theta}$，题式化为 $(e^{2\ii\theta}-e^{-2\ii\theta})/(2\ii)=\sin2\theta$。沿正实轴值为0，沿 $\theta=\pi/4$ 值为1，故原点无极限。
+\item 主辐角在0未定义，且沿正实轴恒0、正虚轴恒 $\pi/2$，所以不能连续延拓至0。负实轴任一点 $a<0$，沿 $a+\ii t$（$t\downarrow0$）主辐角趋 $\pi$，沿 $a-\ii t$ 趋 $-\pi$，两者不同，故在那里不连续。其余非零点可用局部连续的反正切分支，主辐角连续。
+\end{enumerate}
+
+\paragraph{第17题：对称与反演示意。}
+取 $z=3/2+\ii$ 作示例，蓝点为原点对称或轴反射所得点，红点为倒数相关点；单位圆用于确定反演距离。
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[->,gray] (-2.4,0)--(2.4,0) node[right]{$x$};
+\draw[->,gray] (0,-1.9)--(0,1.9) node[above]{$y$};
+\draw[gray,dashed] (0,0) circle (1);
+\draw[gray,dotted] (-1.5,-1)--(1.5,1) (-1.5,1)--(1.5,-1);
+\foreach \x/\y/\lab/\pos in {1.5/1/z/above right,-1.5/-1/-z/below left,1.5/-1/\bar z/below right,-1.5/1/-\bar z/above left}
+ {\fill[blue!70!black] (\x,\y) circle (1.5pt) node[\pos,black]{$\lab$};}
+\fill[red!75!black] ({6/13},{4/13}) circle (1.5pt) node[above right,black]{$1/\bar z$};
+\fill[red!75!black] ({6/13},{-4/13}) circle (1.5pt) node[below right,black]{$1/z$};
+\fill[red!75!black] ({-6/13},{-4/13}) circle (1.5pt) node[below left,black]{$-1/\bar z$};
+\end{tikzpicture}
+\end{center}
+
+\Needspace{5cm}
+\paragraph{第21题：轨迹和范围示意。}
+横轴为实轴、纵轴为虚轴；各小图独立缩放。蓝色为轨迹或所求区域，实线表示包含边界，虚线表示不包含边界，空心点表示删去的点。
+\begin{center}
+\CApanel{.23}{(-2,-7)}{(12,7)}{\draw[blue!70!black,thick] (5,0) circle (6);\fill (5,0) circle (3pt);}{(1) 圆心 $5$}
+\CApanel{.48}{(-3,-4)}{(3,2)}{\fill[blue!20,opacity=.6,even odd rule] (-3,-4) rectangle (3,2) (0,-2) circle (1);\draw[blue!70!black,thick] (0,-2) circle (1);}{(2) 闭圆外}
+\CApanel{.48}{(-5,-3)}{(1,3)}{\draw[blue!70!black,thick] (-3,-3)--(-3,3);}{(3) $x=-3$}
+\par\medskip
+\CApanel{.48}{(-3,-1)}{(3,5)}{\draw[blue!70!black,thick] (-3,3)--(3,3);}{(4) $y=3$}
+\CApanel{.48}{(-3,-3)}{(3,3)}{\draw[blue!70!black,thick] (-3,0)--(3,0);}{(5) 实轴}
+\CApanel{.48}{(-5,-3)}{(1,3)}{\draw[blue!70!black,thick] (-2,0) ellipse (2 and {sqrt(3)});\fill (-3,0) circle (2pt) (-1,0) circle (2pt);}{(6) 椭圆}
+\par\medskip
+\CApanel{.48}{(-3,-3)}{(3,3)}{\fill[blue!20,opacity=.6] (-3,-3) rectangle (3,2);\draw[blue!70!black,thick] (-3,2)--(3,2);}{(7) $y\le2$}
+\CApanel{.48}{(-2,-3)}{(4,3)}{\fill[blue!20,opacity=.6] (-2,-3) rectangle (2.5,3);\draw[blue!70!black,thick] (2.5,-3)--(2.5,3);\draw[blue!70!black,fill=white] (2,0) circle (3pt);}{(8) 删除 $2$}
+\CApanel{.48}{(-3,-3)}{(3,3)}{\fill[blue!20,opacity=.6] (-3,0) rectangle (3,3);\draw[blue!70!black,dashed,thick] (-3,0)--(3,0);}{(9) 开上半平面}
+\par\medskip
+\CApanel{.48}{(-2,-2)}{(4,4)}{\draw[blue!70!black,thick,->] (0,1)--(2.8,3.8);\draw[blue!70!black,fill=white] (0,1) circle (3pt);}{(10) 开端射线}
+\end{center}
+
+\Needspace{5cm}
+\paragraph{第22题：区域与边界示意。}
+\begin{center}
+\CApanel{.48}{(-3,-3)}{(3,3)}{\fill[blue!20,opacity=.6] (-3,0) rectangle (3,3);\draw[blue!70!black,dashed,thick] (-3,0)--(3,0);}{(1) 开上半平面}
+\CApanel{.30}{(-4,-5)}{(6,5)}{\fill[blue!20,opacity=.6,even odd rule] (-4,-5) rectangle (6,5) (1,0) circle (4);\draw[blue!70!black,dashed,thick] (1,0) circle (4);}{(2) 开圆外}
+\CApanel{.48}{(-2,-3)}{(4,3)}{\fill[blue!20,opacity=.6] (0,-3) rectangle (1,3);\draw[blue!70!black,dashed,thick] (0,-3)--(0,3) (1,-3)--(1,3);}{(3) 开条带}
+\par\medskip
+\CApanel{.44}{(-3.5,-3.5)}{(3.5,3.5)}{\fill[blue!20,opacity=.6,even odd rule] (0,0) circle (3) (0,0) circle (2);\draw[blue!70!black,thick] (0,0) circle (3) (0,0) circle (2);}{(4) 闭圆环}
+\CApanel{.48}{(-3,-3)}{(3,3)}{\fill[blue!20,opacity=.6] (-1,-3) rectangle (3,3);\draw[blue!70!black,dashed,thick] (-1,-3)--(-1,3);}{(5) 开右侧半平面}
+\CApanel{.48}{(-3,-3)}{(3,3)}{\begin{scope}[rotate=-57.2957795]\fill[blue!20,opacity=.6] (-6,0) rectangle (6,6);\draw[blue!70!black,dashed,thick] (-6,0)--(6,0);\end{scope}}{(6) 斜半平面}
+\par\medskip
+\CApanel{.55}{(-3,-2.5)}{(2.5,2.5)}{\fill[blue!20,opacity=.6,even odd rule] (-3,-2.5) rectangle (2.5,2.5) ({-17/15},0) circle ({8/15});\draw[blue!70!black,dashed,thick] ({-17/15},0) circle ({8/15});}{(7) 开圆外}
+\CApanel{.44}{(-3.5,-3.5)}{(3.5,3.5)}{\fill[blue!20,opacity=.6] (0,0) ellipse (3 and {sqrt(5)});\draw[blue!70!black,thick] (0,0) ellipse (3 and {sqrt(5)});}{(8) 闭椭圆域}
+\CApanel{.48}{(-3,-3)}{(3,3)}{\fill[blue!20,opacity=.6] (-3,-3)--plot[domain=-3:3,samples=60] ({-.5*sqrt(1+4*\x*\x/15)},\x)--(-3,3)--cycle;\draw[blue!70!black,dashed,thick] plot[domain=-3:3,samples=60] ({-.5*sqrt(1+4*\x*\x/15)},\x);}{(9) 双曲线左侧}
+\par\medskip
+\CApanel{.44}{(-2,-5)}{(6,3)}{\fill[blue!20,opacity=.6] (2,-1) circle (3);\draw[blue!70!black,thick] (2,-1) circle (3);}{(10) 闭圆盘}
+\end{center}
+
+
+\chapter{解析函数}
+\section{解析函数的概念}
+设 $f$ 定义在 $a$ 的邻域。若极限
+\[
+ f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h
+\]
+存在且有限（$h\ne0$ 可从任意复方向趋零），称 $f$ 在 $a$ 可导。等价地，$f(a+h)=f(a)+f'(a)h+o(|h|)$；由此立即推出连续性。微分 $df=f'(a)\,dz$ 是复线性的主部。在某点解析（全纯）指在该点的一个开邻域内处处可导，在域内解析指域内处处可导；单点可导不保证解析。
+例如 $z^2$ 的差商为 $2z+h$，导数为 $2z$；$x+2\ii y$ 沿实、虚增量所得差商分别为1、2，处处不可导。$|z|^2$ 在0的差商为 $\bar h\to0$；在其他点沿实轴和虚轴的差商分别趋于 $2x$、$-2\ii y$，不能相等，故仅在0可导而处处不解析。
+\paragraph{求导运算。}
+由差商的加减、乘积展开及连续性，得到 $(f\pm g)'=f'\pm g'$、$(fg)'=f'g+fg'$、$(f/g)'=(f'g-fg')/g^2$（$g\ne0$）。
+若 $g$ 在 $a$ 可导、$f$ 在 $g(a)$ 可导，将两者的线性主部代入，利用 $g(a+h)-g(a)=O(|h|)$，得到 $(f\circ g)'(a)=f'(g(a))g'(a)$，无需假设 $g(a+h)\ne g(a)$。若存在连续局部逆函数 $g=f^{-1}$ 且 $f'(a)\ne0$，对 $w\to f(a)$ 用反向差商得 $g'(f(a))=1/f'(a)$；仅有一个导数非零尚不在本处直接证明局部逆的存在。
+多项式整函数；有理式在分母非零处解析。分母为零处可能是可去奇点（若约分后可连续全纯延拓），不能一概断言为极点。非解析点统称奇点时要与第五章的孤立奇点区别。
+
+\section{函数解析的充要条件}
+设 $f=u+\ii v$，$z=x+\ii y$。复可导的充要条件是实函数 $u,v$ 在该点实全微分存在且满足 Cauchy--Riemann 方程
+\[
+ u_x=v_y,\qquad u_y=-v_x,\qquad
+ f'(z)=u_x+\ii v_x=v_y-\ii u_y .
+\]
+必要性：复线性主部 $A(h_x+\ii h_y)$ 的实矩阵为
+$\begin{pmatrix}\operatorname{Re}A&-\operatorname{Im}A\\\operatorname{Im}A&\operatorname{Re}A\end{pmatrix}$，故实可微且满足方程。充分性：将实全微分写出，CR 方程使其恰为 $(u_x+\ii v_x)(h_x+\ii h_y)$，余项为 $o(|h|)$，故复差商收敛。若一阶偏导连续，则实可微；但只在一点存在偏导并满足 CR 不足以推出复可导。例如定义 $f(0)=0$，其余处 $f(z)=x^3/(x^2+y^2)+\ii y^3/(x^2+y^2)$，原点偏导满足 CR，沿实轴差商为1，沿 $y=x$ 为 $1/2$。
+\paragraph{原节例题。}
+$\bar z$ 的 $u_x=1,v_y=-1$，处处不可导；$e^x(\cos y+\ii\sin y)$ 满足 CR 且偏导连续，导数等于自身；$z\operatorname{Re}z=x^2+\ii xy$ 的 CR 要求 $2x=x,0=-y$，故仅原点可导。对 $x^2+axy+by^2+\ii(cx^2+dxy+y^2)$ 比较 CR 两边的一次项系数，得 $d=a=2,c=b=-1$，函数等于 $(1-\ii)z^2$。
+若域内 $f'\equiv0$，所有实偏导为0，沿域内折线用一元中值定理得 $u,v$ 常数。若 $f'\ne0$，CR 给
+\[
+ \nabla u\cdot\nabla v=0,\qquad
+ |\nabla u|=|\nabla v|=|f'|>0 .
+\]
+由实隐函数定理（在光滑情形；全纯函数的光滑性将在第三章建立），两族正则等值线在交点正交。临界点不能直接声称存在唯一切线。
+
+\section{初等函数}
+\paragraph{指数函数。}
+定义 $\exp z=e^x(\cos y+\ii\sin y)$。CR 给 $\exp'=\exp$，三角加法公式给 $\exp(z+w)=\exp z\exp w$。模为 $e^x>0$，周期恰为 $2k\pi\ii$（$k\in\mathbb Z$，非零者为周期），且每个非零复数均有原像。
+\paragraph{对数及幂。}
+对 $z\ne0$，定义多值集合
+\[
+ \operatorname{Ln}z=\{\ln|z|+\ii(\arg z+2k\pi):k\in\mathbb Z\}.
+\]
+原书记 $\ln z$ 为主值；本稿为区分实对数与复对数，记主值为 $\operatorname{Log}z$，$\arg z\in(-\pi,\pi]$。负实轴虽有主值但不连续；在割平面 $\C\setminus(-\infty,0]$ 上，主值与各平移分支均解析，导数 $1/z$。证明可在局部用极坐标 CR 或将 $e^w=z$ 的连续逆差商取极限。绕0一周辐角改变 $2\pi$，故去心平面不存在全局连续对数分支。$\operatorname{Ln}2=\ln2+2k\pi\ii$，$\operatorname{Ln}(-1)=(2k+1)\pi\ii$。乘积及商的多值集合恒等式成立，主值通常只模 $2\pi\ii$ 成立。
+对 $a\ne0$，$a^b$ 表示所有 $\exp(bL)$（$L\in\operatorname{Ln}a$）。固定对数分支 $L(z)$ 时，$z^b=\exp(bL(z))$ 解析且导数 $b\exp((b-1)L(z))$。必须使用同一分支。若 $b=p/q$ 为既约实有理数（$q>0$），恰有 $q$ 个值；若 $b$ 为无理实数或非实复数，则有无穷多值，这是相邻值比 $e^{2\pi\ii b}$ 的阶数决定的。整数负幂在零点不解析，非负整数幂为整函数。$1^{\sqrt2}=e^{2k\pi\ii\sqrt2}$，$\ii^\ii=e^{-(\pi/2+2k\pi)}$。
+\paragraph{三角函数和双曲函数。}
+以指数定义
+\begin{align*}
+ \sin z&=(e^{\ii z}-e^{-\ii z})/(2\ii),&
+ \cos z&=(e^{\ii z}+e^{-\ii z})/2,\\
+ \sinh z&=(e^z-e^{-z})/2,&
+ \cosh z&=(e^z+e^{-z})/2 .
+\end{align*}
+四者均为整函数，导数依次为 $\cos z,-\sin z,\cosh z,\sinh z$。正切、余切及双曲正切是相应商，只在分母非零处定义，其求导按商法则进行。利用指数定义得
+\begin{align*}
+ \sin(x+\ii y)&=\sin x\cosh y+\ii\cos x\sinh y,\\
+ \cos(x+\ii y)&=\cos x\cosh y-\ii\sin x\sinh y,\\
+ \sinh(x+\ii y)&=\sinh x\cos y+\ii\cosh x\sin y,\\
+ \cosh(x+\ii y)&=\cosh x\cos y+\ii\sinh x\sin y .
+\end{align*}
+因此 $|\sin z|^2=\sin^2 x+\sinh^2 y$、$|\cos z|^2=\cos^2 x+\sinh^2 y$；复三角函数不再有实轴上的全局模界。
+\paragraph{反函数的全部值。}
+令 $t=e^{\ii w}$ 或 $e^w$，用二次方程求逆：
+\begin{align*}
+ \operatorname{Arccos}z&=-\ii\operatorname{Ln}(z+\sqrt{z^2-1}),\\
+ \operatorname{Arcsin}z&=-\ii\operatorname{Ln}(\ii z+\sqrt{1-z^2}),\\
+ \operatorname{Arctan}z&=\tfrac1{2\ii}\operatorname{Ln}\frac{1+\ii z}{1-\ii z},\\
+ \operatorname{Arsinh}z&=\operatorname{Ln}(z+\sqrt{z^2+1}),\\
+ \operatorname{Arcosh}z&=\operatorname{Ln}(z+\sqrt{z^2-1}),\\
+ \operatorname{Artanh}z&=\tfrac12\operatorname{Ln}\frac{1+z}{1-z}.
+\end{align*}
+根号均取全部根，对数均取全部值；平方根两候选在判别式为零时合并。前三式分别解 $\cos w=z,\sin w=z,\tan w=z$，后三式分别解双曲函数方程。前两式和双曲正弦、余弦的二次方程常数项非零，故所得指数值非零；反正切须排除 $z=\pm\ii$（对应无有限解），反双曲正切排除 $z=\pm1$。例如 $\cos w=z$ 等价于 $t^2-2zt+1=0$，再取全体对数即得第一式；其余同理。局部解析分支须避开相应分支点并选择一致的根号与对数，不能无条件把全体值当单值解析函数。
+
+\section{平面场的复势（选学）}
+记平面 $C^1$ 向量场为 $V=P+\ii Q$，散度 $\operatorname{div}V=P_x+Q_y$，标量旋度 $\operatorname{rot}V=Q_x-P_y$。无源、无旋意味着这两个量均为0。在单连通域内，闭一形式 $P\,dx+Q\,dy$ 及 $-Q\,dx+P\,dy$ 都为恰当形式（实平面 Green 定理及路径无关性），分别存在势函数 $\phi$ 和流函数 $\psi$。于是
+\[
+ \phi_x=P,\quad\phi_y=Q,\quad\psi_x=-Q,\quad\psi_y=P.
+\]
+它们满足 CR，复势 $F=\phi+\ii\psi$ 全纯，$V=\overline{F'}$。反之由全纯复势可构造无源无旋场（使用第三章的高阶可导性）；在非零速度点，$\psi=\text{常数}$ 为流线，$\phi=\text{常数}$ 为等势线，两者正交。单连通性是保证全局单值势函数的充分条件，而非必要条件；多连通域需额外检验周期积分。
+\paragraph{典型流场。}
+均匀流 $F=az$（$a>0$）给 $V=a$、$\phi=ax,\psi=ay$。对原点径向源，设 $V=g(r)z/r$，穿过半径 $r$ 圆的向外流量 $N=2\pi rg(r)$ 与半径无关，故
+\[
+ V=\frac{N}{2\pi\bar z},\quad
+ F=\frac{N}{2\pi}L(z),\quad
+ \phi=\frac{N}{2\pi}\ln r,\quad\psi=\frac{N}{2\pi}\theta.
+\]
+对纯切向点涡，环量 $\Gamma=2\pi rh(r)$，逆时针为正，故
+\[
+ V=\frac{\ii\Gamma}{2\pi\bar z},\quad
+ F=\frac{\Gamma}{2\pi\ii}L(z),\quad
+ \phi=\frac{\Gamma}{2\pi}\theta,\quad\psi=-\frac{\Gamma}{2\pi}\ln r .
+\]
+其中 $L(z)=\ln r+\ii\theta$ 在割域取连续分支，省去可任加的常数。原稿点涡速度分母误为 $z$，必须为 $\bar z$，才满足切向方向与复势导数的共轭关系。径向或纯切向是模型的对称性假定，非由无穷远速度趋零单独推出。
+\paragraph{静电场。}
+沿用原书复电位约定 $F=u+\ii v$，$v$ 是电位，$u$ 的等值线是电力线。若 $E=E_x+\ii E_y$ 无源无旋，在单连通域内取 $du=-E_y dx+E_xdy$、$dv=-E_xdx-E_ydy$，故 $F$ 全纯且 $E=-\ii\overline{F'}$。无限长直导线垂直平面且经过 $z_0$，线电荷密度 $\lambda$，在均匀介质中库仑常数为 $k_e$。取 $r=|z-z_0|>0$，径向有符号场强为
+\[
+ E_r=k_e\lambda\int_{-\infty}^{\infty}
+ \frac{r\,dh}{(r^2+h^2)^{3/2}}=\frac{2k_e\lambda}{r}.
+\]
+故 $E=2k_e\lambda/\overline{(z-z_0)}$，局部复势 $F=-2\ii k_e\lambda L(z-z_0)$。其实部 $2k_e\lambda\theta$、虚部 $-2k_e\lambda\ln r$；原书取 $k_e=1$ 的单位制。在 SI 真空中 $k_e=1/(4\pi\varepsilon_0)$，不能直接把原书系数当作 SI 结果。
+
+\subsection*{第二章习题详解}
+按原编号恢复第7、8、15题；第8题题干部分缺失，按现存多项式及书后答案推定为求全纯条件。第10题结语疑缺，按可见四项分别证明函数恒定，不冒充恢复缺图内容。
+\begin{enumerate}
+\item 对正整数 $n$，用二项式展开 $(z+h)^n-z^n=nz^{n-1}h+O(|h|^2)$（$n=1$ 余项为零），除以 $h$ 取极限。$z\ne0$ 时 $((z+h)^{-1}-z^{-1})/h=-1/[z(z+h)]\to-1/z^2$。
+\item 四式的实虚部光滑，可直接用 CR。(1) $2x=-1,0=0$，仅直线 $x=-1/2$ 可导，导数 $-1$；(2) $6x^2=9y^2,0=0$，两直线 $\sqrt2x=\pm\sqrt3y$ 可导，导数 $6x^2$；(3) $y^2=x^2,2xy=-2xy$，仅原点，导数0；(4) $u_x=\cos x\cosh y=v_y,u_y=\sin x\sinh y=-v_x$，处处解析，导数 $\cos z$。前三个可导集合无内点，处处不解析。
+\item (1) 整函数，导数 $5(z-1)^4$；(2) 整函数，$3z^2+2\ii$；(3) 在 $\C\setminus\{-1,1\}$ 解析，导数 $-2z/(z^2-1)^2$；(4) $c=0$ 时 $d\ne0$，整函数，导数 $a/d$；$c\ne0$ 时在 $z\ne-d/c$ 解析，导数 $(ad-bc)/(cz+d)^2$。若 $ad-bc=0$，函数在定义域恒为 $a/c$，缺点可去；否则缺点为一阶极点。
+\item 第一式的奇点 $0,\pm\ii$ 均为一阶极点；第二式在 $-1$ 为二阶极点、$\pm\ii$ 为一阶极点。各分子在分母零点均不为0，故无消去。此处讨论有限平面。
+\item 单点复可导只要求该点差商极限；解析要求邻域内处处可导。判别可用定义、实可微加 CR、已知全纯函数的四则运算及复合；不能以单点 CR 或单点可导替代解析。反例 $|z|^2$ 见正文。
+\item (1) 假，$\bar z$ 连续但处处不可导。(2) 假，$|z|^2$ 仅0可导。(3) 按本章奇点意为非解析点，仍假，同取 $|z|^2$ 的0；若限定孤立且非可去奇点，则该点无全纯延拓，不是同一命题。(4) 假，$f=1/z,g=-1/z$，和为0、商为$-1$ 在0均可去；若要求原定义在0也取值，令 $f=g=\bar z+1$ 在小盘内，两者处处非解析但商恒1，另取 $g=-f$ 得和恒0。(5) 假，$u=x,v=-y$ 偏导存在但 CR 失败；正文还有 CR 成立却不实可微的反例。(6) 真，一部分恒定使 CR 迫使另一部分所有偏导为0，沿折线得恒定。
+\item 原式须先假设 $f(z)\ne0$。记 $R=|f|=\sqrt{u^2+v^2}$，则
+\[
+ R_x=\frac{uu_x+vv_x}{R},\qquad
+ R_y=\frac{-uv_x+vu_x}{R}.
+\]
+平方相加，混合项抵消，得 $R_x^2+R_y^2=u_x^2+v_x^2=|f'|^2$。若 $f(a)=0,f'(a)\ne0$，沿实增量 $|f(a+h)|=|f'(a)||h|+o(|h|)$，偏导不存在（如 $f(z)=z$）；若 $f(a)=f'(a)=0$，则 $|f(a+h)|=o(|h|)$，两个偏导为0，等式仍成立。
+\item 按现存式 $u=my^3+nx^2y,v=x^3+lxy^2$，要求全平面解析。CR 给 $2nxy=2lxy$ 及 $3my^2+nx^2=-3x^2-ly^2$，比较系数得 $n=l=-3,m=1$。此时 $f(z)=\ii z^3$。这是对残存题面作的有根据重建，非原页逐字恢复。
+\item $r>0$ 时链式法则给 $u_r=u_x\cos\theta+u_y\sin\theta$、$v_\theta=-rv_x\sin\theta+rv_y\cos\theta$；代 CR 得 $u_r=v_\theta/r$。同理 $v_r=-u_\theta/r$。反向因极坐标 Jacobian $r\ne0$，两式可解回直角坐标 CR。原点须另行判断。
+\item (1) 虚部恒0，由第6题得常数；(2) $u+\ii v$ 与 $u-\ii v$ 同时满足 CR，故四个偏导均为0；(3) 若模为0即恒零，否则第7题给 $|f'|^2=0$，故恒定；(4) 若辐角恒 $\theta$ 且函数无零，$e^{-\ii\theta}f$ 恒取正实值，由(1)得恒定。若允许零点且像落在同一射线上，旋转后仍恒取实值，结论不变。
+\item 按现存三式均不恒真：$z=\ii\pi/2$ 时 $e^z=\ii$；$z=\pi/2+\ii$ 时 $\cos z=-\ii\sinh1$；$z=\ii$ 时 $\sin z=\ii\sinh1$，它们均不等于自身共轭。正确恒等式为 $\overline{e^z}=e^{\bar z}$、$\overline{\cos z}=\cos\bar z$、$\overline{\sin z}=\sin\bar z$，由指数定义直接推出。书后称全对，疑为题面共轭漏识，原页待核。
+\item (1) $\sin z=0$ 等价于 $e^{2\ii z}=1$，得 $z=k\pi$；(2) $\cos z=0$ 等价于 $e^{2\ii z}=-1$，得 $z=\pi/2+k\pi$；(3) $e^z=-1$，得 $z=(2k+1)\pi\ii$；(4) $\sin z+\cos z=\sqrt2\sin(z+\pi/4)$，故 $z=k\pi-\pi/4$。均取 $k\in\mathbb Z$；指数方程用模和辐角保证无漏解。
+\item 记 $A=e^{\ii z_1},B=e^{\ii z_2}$，将 $(AB\pm(AB)^{-1})$ 展开为 $A\pm A^{-1},B\pm B^{-1}$ 的组合，分别得余弦、正弦加法公式。(2) $(e^{\ii z}+e^{-\ii z})^2-(e^{\ii z}-e^{-\ii z})^2=4$，除4得 $\cos^2z+\sin^2z=1$。(3) 加法式取 $z_1=z_2=z$；(4) $\cos2z=\cos^2z-\sin^2z$，除以 $\cos^2z$ 得 $\tan2z=2\tan z/(1-\tan^2z)$，要求 $\cos z\cos2z\ne0$；更大范围可作亚纯恒等式理解。(5) 加法公式代入 $\pi/2$ 与 $\pi$；(6) 正弦模平方为 $\sin^2x\cosh^2y+\cos^2x\sinh^2y=\sin^2x+\sinh^2y$，余弦同理。
+\item 两模平方均不小于 $\sinh^2 y$，故 $|y|\to\infty$ 时趋于无穷，且与 $x$ 无关。取 $t=2\ii$，有 $|\sin t|=\sinh2>1,|\cos t|=\cosh2>1$，说明实变量的不等式不再普遍成立。
+\item $\operatorname{Ln}(-\ii)=(2k\pi-\pi/2)\ii$，主值 $-\pi\ii/2$；$-3+4\ii$ 的模为5，辐角在第二象限，故 $\operatorname{Ln}(-3+4\ii)=\ln5+\ii(\pi-\arctan(4/3)+2k\pi)$，主值取 $k=0$。
+\item 对非零 $z_j=r_je^{\ii\theta_j}$，乘积的模、辐角给 $\operatorname{Ln}(z_1z_2)=\{\ln r_1+\ln r_2+\ii(\theta_1+\theta_2+2k\pi)\}$。右端两个独立整数指标的和遍历所有整数，因此两边作为值集相等；商用差同理。主值等式可能差 $2k\pi\ii$。
+\item 对 $z=re^{\ii\theta}\ne0$，$\operatorname{Ln}(z^2)$ 的值为 $2\ln r+\ii(2\theta+2k\pi)$，而 $2\operatorname{Ln}z$ 的间隔为 $4\pi\ii$，只是前者真子集；如 $z=1$ 左端有 $2\pi\ii$ 而右端没有。第二式若根号和对数均取全部值，则恰成立：两个平方根为 $\sqrt r e^{\ii(\theta/2+j\pi)}$（$j=0,1$），再取对数得到 $\tfrac12\ln r+\ii(\theta/2+j\pi+2k\pi)$，$j+2k$ 遍历整数，正是 $\tfrac12\operatorname{Ln}z$。原正文将第二式也判为不成立不妥；若固定一个平方根再取全对数，仅得真子集，须区分约定。
+\item 依次为 $-\ii e$、$e^{1/4}(1+\ii)/\sqrt2$、
+$e^{-2k\pi}e^{\ii\ln3}$、$e^{-\pi/4-2k\pi}e^{\ii\ln2/2}$（$k\in\mathbb Z$）。前两式指数函数单值，后两式用 $\exp(\ii\operatorname{Ln}a)$；主值分别取 $k=0$。
+\item 在存在解析对数分支 $L$ 的域内（不含0），$z^a=e^{aL}$，链式法则得 $(z^a)'=ae^{aL}/z=ae^{(a-1)L}$，即 $az^{a-1}$，两幂必须取同一分支。非负整数幂在0可另外直接求导；$a=0$ 的常函数导数为0，不必写成 $0\cdot z^{-1}$ 于0。
+\item 令 $t=e^z$，$\cosh z=(t+t^{-1})/2,\sinh z=(t-t^{-1})/2$。平方相减得1，平方相加得 $(t^2+t^{-2})/2=\cosh2z$。对 $t_1=e^{z_1},t_2=e^{z_2}$，将两双曲函数的乘积展开，加法式分别化为 $(t_1t_2\mp(t_1t_2)^{-1})/2$（正弦取减、余弦取加）。
+\item (1) $e^{2z}=1$，得 $z=k\pi\ii$；(2) $e^{2z}=-1$，得 $z=(k+1/2)\pi\ii$；(3) 令 $t=e^z$，方程 $t^2-2\ii t-1=0$ 等价于 $(t-\ii)^2=0$，故 $z=(2k+1/2)\pi\ii$，无其他值。$k\in\mathbb Z$。
+\item 由指数定义 $\cosh(\ii y)=\cos y,\sinh(\ii y)=\ii\sin y$，得原(2.3.19)；对 $z=x+\ii y$ 使用第20题加法式代入上述关系，得正文四个展开式中的双曲函数两式，即原(2.3.20)。
+\item 设 $\sinh w=z$，令 $t=e^w\ne0$，则 $t^2-2zt-1=0$，所以 $t=z+\sqrt{z^2+1}$（根号取全体值）。两个候选的积为 $-1$，无零值；取全部对数得到全部 $w$。反向代入 $t-t^{-1}=2z$ 即验证，判别式为零时两候选合并。解析分支须在避开 $\pm\ii$ 的适当域内选择。
+\item 记 $V=\overline{F'}$，流线 $\operatorname{Im}F=c_1$，等势线 $\operatorname{Re}F=c_2$。
+(1) $F=(z+\ii)^2$，$V=2(\bar z-\ii)$，流线 $2x(y+1)=c_1$，等势线 $x^2-(y+1)^2=c_2$。
+(2) $F=z^3$，$V=3\bar z^2$，流线 $3x^2y-y^3=c_1$，等势线 $x^3-3xy^2=c_2$。
+(3) 在 $z\ne\pm\ii$，设 $A=x^2-y^2+1,B=2xy$，则
+\[
+ F=\frac{A-\ii B}{A^2+B^2},\qquad
+ V=-\frac{2\bar z}{(\bar z^2+1)^2}.
+\]
+流线 $-B/(A^2+B^2)=c_1$，等势线 $A/(A^2+B^2)=c_2$。常数可重标，但不能将有符号速度中的共轭省掉。各等值曲线的正交结论只在速度非零点成立。
+\end{enumerate}
+
+
+\chapter{复变函数的积分}
+\section{复变函数积分的概念}
+设有向曲线 $C$ 由分段 $C^1$ 参数 $z(t)$（$a\le t\le b$）给出，$f$ 在曲线上连续。定义
+\[
+ \int_C f(z)\,dz=\int_a^b f(z(t))z'(t)\,dt.
+\]
+按实虚部分别积分；若 $f=u+\ii v$，则右侧等于 $\int_C(u\,dx-v\,dy)+\ii\int_C(v\,dx+u\,dy)$。定义与保向正则重参数无关（由换元），反向积分变号，拼接可加，对被积函数线性。积分也等于弧段增量 Riemann 和极限：将每段 $z(t_k)-z(t_{k-1})$ 写成 $z'$ 的积分，用 $f\circ z$ 的一致连续性估计误差。若 $L$ 为曲线长度，$|f|\le M$，则
+\[
+ \left|\int_C f\,dz\right|\le\int_C|f|\,|dz|\le ML .
+\]
+第一不等式可乘单位复数使积分为非负实数，再将实部移入积分。
+\paragraph{基本例题。}
+$z=(3+4\ii)t$，$0\le t\le1$，有 $\int_Cz\,dz=(3+4\ii)^2/2$。正向圆 $z=a+re^{\ii t}$ 上，对于整数 $m$，
+\[
+ \oint_C(z-a)^m\,dz=
+ \begin{cases}2\pi\ii,&m=-1,\\0,&m\ne-1.\end{cases}
+\]
+因为积分化为 $\ii r^{m+1}\int_0^{2\pi}e^{\ii(m+1)t}\,dt$。共轭函数积分 $\int_C\bar z\,dz=\frac12[|z|^2]_{\rm endpoints}+\ii\int_C(x\,dy-y\,dx)$，故一般依赖路线。沿 $z=(3+4\ii)t$，$|z-\ii|^2=25t^2-8t+1=25(t-4/25)^2+9/25$，长度5，故 $\left|\int_Cdz/(z-\ii)\right|\le25/3$。
+
+\section{柯西--古萨基本定理}
+\begin{theorem}
+设 $D$ 为单连通域，$f$ 在 $D$ 全纯，则对 $D$ 内任意分段光滑闭路 $\gamma$，$\oint_\gamma f\,dz=0$。
+\end{theorem}
+\begin{proof}
+先证明闭三角形 $T\subset D$ 上结论。设边界积分为 $I$，连接三边中点分为四个小三角形，内部公共边积分抵消，故至少一个小三角形的积分模不小于 $|I|/4$。迭代得嵌套三角形 $T_n$，其直径及周长分别为 $d/2^n,L/2^n$，交集为一点 $a$，且 $|I_n|\ge |I|/4^n$。复可导给 $f(z)=f(a)+f'(a)(z-a)+\epsilon(z)(z-a)$，$\epsilon(z)\to0$。常数和一次项的闭积分为零（直接参数积分）。因此任意 $\eta>0$，充分大 $n$ 有 $|I_n|\le \eta d L/4^n$，推出 $|I|\le\eta dL$，故 $I=0$。不要求 $f'$ 连续。
+在任一内含圆盘中，以中心为基点沿线段积分定义 $F(z)$，三角形结论给 $F(z+h)-F(z)=\int_{[z,z+h]} f\,d\zeta$，连续性推出 $F'=f$。因而圆盘内任意闭路积分为零。现在取闭路至常值路的连续同伦 $H:[0,1]^2\to D$，左右端相同。像紧，有限个内含圆盘覆盖；用一致连续性与 Lebesgue 数选足够细的矩形网格，使每格像落入某一圆盘。将每格顶点像以直线连接，每格边界积分为零；相邻边抵消，左右边亦抵消。底边折线与原闭路的相应弧段在同一圆盘内，有相同积分（局部原函数）；顶边为常值。故原积分为零。
+\end{proof}
+这也说明闭路不必简单。若仅假设 $f'$ 连续，亦可用 Green 公式及 CR 直接证明正向简单闭路的积分为零；古萨证明排除了预先假设导数连续的循环。若 $f$ 在简单闭曲线及其内部的邻域解析，结论仍成立。仅在 Jordan 域内解析、闭包连续的边界版需相应的边界逼近定理（对可求长 Jordan 边界成立），本稿不以未证的任意曲线逼近代替证明。
+
+\section{复合闭路定理及闭路变形}
+若正向外边界 $C$ 与内部互不相交且互不包含的正向内边界 $C_j$ 围成的闭区域全在全纯域中，且曲线分段光滑，则
+\[
+ \oint_C f\,dz=\sum_{j=1}^m\oint_{C_j}f\,dz .
+\]
+可用有限条互不相交的割线将多连通区域切分为单连通片，切口两侧方向相反，积分相消；等价地，在域内对边界曲线作足够细的折线近似，三角剖分后公共边抵消。切分时要求包含边界的邻域均无奇点。更一般地，两闭路在全纯域内同伦，则积分相同，证明沿用上一节网格与局部原函数法，不要求两曲线不相交。
+例如 $(2z-1)/(z^2-z)=1/z+1/(z-1)$，正向简单闭曲线若包含0和1，积分为 $4\pi\ii$；若只包含一者则 $2\pi\ii$，均不包含则为0。曲线不得经过极点。
+
+\section{原函数与不定积分}
+对连通域中连续 $f$，下列三件事等价：任意闭路积分为0；连接相同端点的积分相同；存在原函数 $F'=f$。前两者由拼接与反向直接等价。若路径无关，固定 $a$ 定义 $F(z)=\int_a^z f(\zeta)\,d\zeta$；小增量 $h$ 对应直线段，故
+\[
+ \left|\frac{F(z+h)-F(z)}h-f(z)\right|
+ \le \sup_{0\le t\le1}|f(z+th)-f(z)|\longrightarrow0 .
+\]
+反之有原函数便由链式法则沿曲线逐段积分得 $\int_Cf\,dz=F(b)-F(a)$，不需要整个域单连通。任意两个原函数之差导数为0，连通性给相差常数。于是单连通域内全纯函数必有原函数；$1/z$ 在去心平面无全局原函数。
+例：$\int_0^\ii z\cos z\,dz=[z\sin z+\cos z]_0^\ii=\cosh1-\sinh1-1=e^{-1}-1$。
+沿第一象限单位圆弧由1至 $\ii$，主对数 $L(z+1)$ 在其邻域解析，故
+$\int_1^\ii L(z+1)\,dz/(z+1)=\frac12[(\frac12\ln2+\ii\pi/4)^2-(\ln2)^2]$。
+
+\section{柯西积分公式}
+\begin{theorem}
+若 $f$ 在正向分段光滑 Jordan 曲线 $C$ 及其内部的邻域全纯，$a$ 在内部，则
+\[
+ f(a)=\frac{1}{2\pi\ii}\oint_C\frac{f(\zeta)}{\zeta-a}\,d\zeta .
+\]
+\end{theorem}
+\begin{proof}
+取内含小圆 $|\zeta-a|=r$，复合闭路定理给外圈积分等于小圆积分。拆为常数 $f(a)$ 项及差值项，前者积分为 $2\pi\ii f(a)$，后者的模不超过 $2\pi\sup_{|\zeta-a|=r}|f(\zeta)-f(a)|$，随 $r\downarrow0$ 趋零。左端与 $r$ 无关，得结论。此证明不先使用可去奇点定理。
+\end{proof}
+若 $a$ 在 $C$ 外，且 $f$ 在闭内部邻域解析，被积函数在闭内部解析，积分为0。若在曲线上，通常积分无定义，不能直接代公式。圆周参数化给平均值公式
+\[
+ f(a)=\frac1{2\pi}\int_0^{2\pi} f(a+Re^{\ii\theta})\,d\theta .
+\]
+这是解析函数的边界确定性及最大模原理的基础。
+
+\section{高阶导数与 Morera 定理}
+固定 $C$ 并令 $a$ 在其内部变化，取 $d=\operatorname{dist}(a,C)>0$。当 $|h|<d/2$，积分核差商
+\[
+ \frac{(\zeta-a-h)^{-1}-(\zeta-a)^{-1}}h
+ =\frac1{(\zeta-a-h)(\zeta-a)}
+\]
+在 $C$ 上一致收敛到 $(\zeta-a)^{-2}$，因为分母远离0。对高阶核同理（有限差幂恒等式），逐次对积分求导得
+\[
+ f^{(n)}(a)=\frac{n!}{2\pi\ii}
+ \oint_C\frac{f(\zeta)}{(\zeta-a)^{n+1}}\,d\zeta,\qquad n\ge0 .
+\]
+故各阶导数仍全纯。对内含半径 $R$ 的圆，若边界 $|f|\le M$，则 $|f^{(n)}(a)|\le n!M/R^n$。这些估计并不要求先知道幂级数展开。
+例：正向 $|z|=r>1$ 上，先由四阶公式得 $\oint_C\cos(\pi z)/(z-1)^5\,dz=2\pi\ii\cdot(-\pi^4)/4!=-\pi^5\ii/12$。再求 $\oint_C e^z/(z^2+1)^2\,dz$ 由两个二阶极点分别用高阶公式计算。设 $G_+(z)=e^z/(z+\ii)^2$、$G_-(z)=e^z/(z-\ii)^2$，则 $G_+'(\ii)=e^\ii(-1/4-\ii/4)$、$G_-'(-\ii)=e^{-\ii}(-1/4+\ii/4)$，总积分为 $\pi\ii(\sin1-\cos1)$。
+Morera 定理：若 $f$ 在域内连续且对每个闭三角形积分为0，则在每个内含圆盘由三角形路径无关构造局部原函数 $F$；$F'=f$，$F$ 全纯，由高阶导数定理知 $f$ 全纯。故只需三角形条件，不必假设整个域单连通或全部闭路积分为零。
+
+\section{解析函数与调和函数}
+实值 $C^2$ 函数 $u$ 若 $\Delta u=u_{xx}+u_{yy}=0$，称调和。全纯 $f=u+\ii v$ 由高阶导数定理具有连续任意阶实偏导，CR 给 $\Delta u=v_{yx}-v_{xy}=0$、$\Delta v=0$。$v$ 称 $u$ 的共轭调和函数当且仅当 $u+\ii v$ 全纯；若互换次序，$-u$ 才是 $v$ 的共轭调和函数。
+给定调和 $u$，一形式 $-u_y dx+u_xdy$ 闭，在单连通域内由 Green 定理有原函数 $v$，CR 成立，且相差实常数。在任意域只能保证局部存在；全局存在还需全部闭路周期为零，例如去心平面 $\ln|z|$ 无全局共轭调和函数。
+也可直接用 $u_x-\ii u_y$ 全纯（CR 由调和及混合偏导相等），求其原函数并调实常数；给定 $v$ 则用 $v_y+\ii v_x$。例：$u=y^3-3x^2y=\operatorname{Re}(\ii z^3)$，故 $f=\ii z^3+\ii c$（$c\in\R$）。$v=e^x(y\cos y+x\sin y)+x+y=\operatorname{Im}[ze^z+(1+\ii)z]$，故 $f=ze^z+(1+\ii)z+c$。圆盘平均值及 Poisson 积分见习题32--35；这里只依赖柯西积分公式及局部共轭调和构造。
+
+\subsection*{第三章习题详解}
+依原编号列36题；第8题编号、题首及第9题第4小问有 OCR 残缺，按可见积分与答案恢复编号。所有曲线积分默认分段光滑、无奇点落在路径上。
+\begin{enumerate}
+\item $z^3/3$ 为全平面原函数，三条路线均给 $(3+\ii)^3/3=6+26\ii/3$。直接核算可在各段代 $z=t(3+\ii)$、$z=t$ 再 $3+\ii t$，或 $\ii t$ 再 $t+\ii$；每段的 $z^3/3$ 端值相减，中间端点抵消。
+\item $f=x^2+\ii y$，积分实部 $\int(x^2dx-y\,dy)=1/3-1/2=-1/6$，与路径无关；虚部 $\int(y\,dx+x^2dy)$。沿 $y=x$ 得 $\int_0^1(x+x^2)dx=5/6$；沿 $y=x^2$ 得 $\int_0^1(x^2+2x^3)dx=5/6$。均为 $-1/6+5\ii/6$，但一般路径虚部不同。
+\item 不一定。取 $f=z$、正向单位圆。$\operatorname{Re}z=(z+1/z)/2$，$\operatorname{Im}z=(z-1/z)/(2\ii)$ 在圆上，积分依次为 $\pi\ii,-\pi$，均非零。尽管全纯 $f$ 的积分为零，实部、虚部单独一般不全纯。
+\item 单位圆上 $\bar z=1/z$，故由常数函数的柯西公式 $\oint_C\bar z\,dz=2\pi\ii$。
+\item $|z|=R$ 上 $\bar z/|z|=R/z$，故正向积分 $2\pi\ii R$；$R=2,4$ 分别为 $4\pi\ii,8\pi\ii$。
+\item 单位圆内：(1) 极点2在外，积分0；(2) 两根 $-1\pm\sqrt3\ii$ 的模2，积分0；(3) $\cos z$ 的零点为 $\pi/2+k\pi$，均在外，积分0；(4) $1/2$ 在内，积分 $2\pi\ii$；(5) 按现存 $ze^2$（若为 $ze^z$ 亦同）为整函数，积分0；(6) 仅 $\ii/2$ 在内，取 $g(z)=1/(z+2)$，积分 $2\pi\ii/(2+\ii/2)=4\pi\ii/(4+\ii)$。前五题据柯西定理或积分公式。
+\item (1) $2\pi\ii e^2$；(2) 按圆半径 $a$ 假定 $a>0$，仅 $a$ 在内，积分 $2\pi\ii/(2a)=\pi\ii/a$；(3) 仅 $\ii$ 在圆内，积分 $2\pi\ii e^{-1}/(2\ii)=\pi/e$；(4) 3在外，0；(5) $0<r<1$，所有根均在单位圆上，积分0；(6) 整函数积分0；(7) 仅 $\pm\ii$ 在内，分别贡献 $2\pi\ii/(6\ii)$ 和 $2\pi\ii/(-6\ii)$，相消为0；(8) $\sin0=0$，柯西公式给0；(9) 高阶公式 $2\pi\ii\cos(\pi/2)=0$；(10) 四阶公式给 $2\pi\ii e^0/4!=\pi\ii/12$。
+\item 六个不定积分依次可取
+\[
+ \tfrac12e^{2z},\quad\tfrac13\sinh3z,\quad
+ z/2-\sin2z/4,\quad \sin z-z\cos z,
+\]
+\[
+ -(z+1-\ii)e^{-z},\qquad \tan z+\tfrac12\tan^2z .
+\]
+代入现存端点，依次得
+\begin{align*}
+ &0,\quad-\ii/3,\quad \ii(\pi-\tfrac12\sinh2\pi),\\
+ &\sin1-\cos1,\quad 1-\cos1+\ii(\sin1-1),\\
+ &-\tan1-\tfrac12\tan^21-\tfrac12\tanh^21+\ii\tanh1 .
+\end{align*}
+前五式全平面原函数，末式路径由1至 $\ii$ 的线段无 $\cos z=0$ 的点，且 $\tan\ii=\ii\tanh1$。
+\item (1) 两个极点均在内，积分 $2\pi\ii(4+3)=14\pi\ii$；(2) $2\ii/(z^2+1)=1/(z-\ii)-1/(z+\ii)$，两点在内，积分0；(3) 两圆方向相反，分别按二阶导数公式得 $-\pi\ii$ 与 $\pi\ii$，和为0；(4) 菱形内部满足 $2|x|+5|y|/6<1$，故 $\ii$ 在内，积分 $2\pi\ii$（源稿积分前有无意义 OCR 字符，按书后答案及现存式处理）；(5) 若 $|a|<1$，积分 $2\pi\ii e^a/2!=\pi\ii e^a$，若 $|a|>1$ 则0。
+\item $1/z^2$ 在去心平面有原函数 $-1/z$，所以任意不通过0的闭路积分为0；不要求其内部避开0。
+\item 正向 $|z|=R$ 上 $\bar z/z=R^2/z^2$，故两个积分均为0，反向亦为0。但被积函数在圆环上不全纯（$\partial_{\bar z}(\bar z/z)=1/z$），不能用全纯闭路变形原理推出相等；相等来自直接计算。
+\item 右半平面不含原点，题意须允许原点作为端点并路径其余点在右半平面。函数 $1/(1+\zeta^2)$ 在右半平面及原点邻域解析，可取并集 $D\cup B(0,\rho)$（$0<\rho<1$），该域关于正实轴上适当点星形，故有原函数。从0至1实段积分 $\pi/4$；沿单位圆 $\zeta=e^{\ii t}$，$0$ 至 $\theta=\arg z\in(-\pi/2,\pi/2)$，
+$\,d\zeta/(1+\zeta^2)=\ii\,dt/(2\cos t)$ 为纯虚。因此实部为 $\pi/4$，路径无关。
+\item 假定两曲线均正向（或均负向），且差区域的边界及其邻域解析。将 $C_1-C_2$ 按交点分段，成为差区域的有向边界：$B_1\setminus\overline B$ 正向，$B_2\setminus\overline B$ 负向。对各分量用柯西定理（必要时复合闭路定理），积分均0，故相等。方向不一致时不保证相等。
+\item $z/(z^2-\alpha^2)=\tfrac12[1/(z-\alpha)+1/(z+\alpha)]$，按两点在内部的个数 $m=0,1,2$，积分 $\pi\ii m$。
+\item 当 $z_0$ 在 $C_1$ 内时，第一项为 $2\pi\ii z_0^2$，第二项0；在 $C_2$ 内时相反，得 $\sin z_0$。若两者均在外，结果0；边界点不在题设范围。
+\item 不必。$f(z)=1/z^2$ 在去心圆盘全纯且有原函数 $-1/z$，所有闭路积分为零，但0为二阶极点，不能全纯延拓。积分为零仅排除 $1/z$ 型项，不能排除其他负幂（第四章）。
+\item $h=f-g$ 全纯，在 $C$ 上为0。对任意内点 $a$，柯西公式积分的分子在 $C$ 上恒0，故 $h(a)=0$。
+\item 两圆及其间闭圆环在 $D$ 内，取围绕 $z_0$ 的小正向圆 $S$ 内含于两圆之间。对 $f(\zeta)/(\zeta-z_0)$ 在挖去小圆的环域用复合闭路定理，得 $\oint_{K_2}-\oint_{K_1}=\oint_S=2\pi\ii f(z_0)$，即所求。
+\item 因 $f$ 无零且全纯，$f'$ 全纯，商 $f'/f$ 在单连通域全纯，故任何闭路积分为0。若域非单连通则不必（如 $f=z$ 于去心平面）。
+\item 古萨三角形证明先建立局部原函数，同伦网格法再处理任意闭路；单连通保证闭路缩为点。不依赖曲线仅有有限个自交点的假设。
+\item $z_0\notin C$，沿 $C$ 有 $d[f(z)/(z-z_0)]=[f'(z)/(z-z_0)-f(z)/(z-z_0)^2]\,dz$。原函数在 $D\setminus\{z_0\}$ 单值，闭路积分为零；即使曲线内部不全含于 $D$ 也成立。
+\item $s_x=\varphi_{yx}-\psi_{xx}=\varphi_{xy}+\psi_{yy}=t_y$，$s_y=\varphi_{yy}-\psi_{xy}=-\varphi_{xx}-\psi_{yx}=-t_x$。一阶偏导连续，故 CR 充分条件给全纯。
+\item $u$ 调和且 $C^2$。设 $p=u_x,q=-u_y$，则 $p_x=u_{xx}=-u_{yy}=q_y$，$p_y=u_{xy}=u_{yx}=-q_x$，故 $p+\ii q$ 全纯。
+\item 否，$u_x=1=v_y$ 但 $u_y=1\ne-v_x=-1$。$u=x+y$ 的共轭调和函数为 $v=y-x+c$。
+\item 否；若 $u+\ii v$ 全纯，则 $v-\ii u=-\ii(u+\ii v)$ 全纯，故 $-u$ 是 $v$ 的共轭调和函数。若 $v+\ii u$ 也全纯，CR 迫使两者恒定（连通域）。例 $u=x,v=y$。
+\item 若 $v$ 为 $u$ 的共轭，则
+$\Delta(uv)=u\Delta v+v\Delta u+2\nabla u\cdot\nabla v=0$，因为 CR 使梯度内积为0。亦可由 $uv=\tfrac12\operatorname{Im}(u+\ii v)^2$ 得证。
+\item (1) 按现存 $\,\ii\overline{f(z)}$ 一般不解析，如 $f=z$；仅当 $f$ 在域内恒定时才全纯。若原题为 $-\ii f=v-\ii u$ 则成立，且与(2)一致，原页待核。(2) 由 $-\ii f$ 全纯知 $-u$ 是 $v$ 的共轭。(3) $\Delta|f|^2=\Delta(u^2+v^2)=2(|\nabla u|^2+|\nabla v|^2)=4(u_x^2+v_x^2)=4|f'|^2$，零点也成立。
+\item $u=\operatorname{Re}z^2$ 在全平面调和，$v=\operatorname{Im}(-1/z)$ 在去心平面调和；在 $z=1$，$u_x=2,v_y=1$，CR 不成立。更进一步若在某开域解析，则同一实部给 $f=z^2+\ii c$，而 $v$ 不可能在开集上等于 $2xy+c$。
+\item (1) $t=ax+by$，$\Delta u=(a^2+b^2)f''(t)$；若 $(a,b)\ne(0,0)$，在相应连通参数区间上 $f(t)=C_1t+C_2$。若均为0，$u$ 恒为 $f(0)$，不限制其他 $f$ 值。(2) 在 $x\ne0$ 的连通域，$t=y/x$，有 $|\nabla t|^2=(1+t^2)/x^2$、$\Delta t=2t/x^2$，故 $(1+t^2)f''+2tf'=0$，即 $[(1+t^2)f']'=0$，得 $u=C_1\arctan(y/x)+C_2$。不同连通分量可取不同常数。
+\item (1) 展开 $u=x^3+3x^2y-3xy^2-y^3=\operatorname{Re}[(1-\ii)z^3]$，故 $f=(1-\ii)z^3+\ii c$，$c\in\R$；(2) $v=\operatorname{Im}(-1/z)$，$f=-1/z+c$，$f(2)=0$ 给 $c=1/2$（所在域避0并含2）；源稿另有残余字符，不作为题设。(3) $u=\operatorname{Re}[-\ii(z-1)^2]$，由 $f(2)=-\ii$ 得 $f=-\ii(z-1)^2$；(4) 右半平面中 $v=\arg z$，故 $f=L(z)+c$，$c$ 为实常数，$L$ 为主对数。
+\item 设 $p\in\R$，$\Delta v=(p^2-1)e^{px}\sin y$。开域内 $\sin y$ 不恒为0，故 $p=\pm1$。当 $p=1$，$v=\operatorname{Im}e^z$，$f=e^z+c$；当 $p=-1$，$v=\operatorname{Im}(-e^{-z})$，$f=-e^{-z}+c$，$c\in\R$。
+\item 圆盘及边界在域内，稍放大的圆盘仍在域内，可为 $u$ 构造共轭调和函数 $v$。对 $u+\ii v$ 用圆周平均值公式并取实部，即得 $u(z_0)=\frac1{2\pi}\int_0^{2\pi}u(z_0+re^{\ii\theta})d\theta$。再乘 $2\pi r$ 从0至 $r_0$ 积分，用极坐标面积元 $r\,dr\,d\theta$，得圆盘平均值 $u(z_0)=(\pi r_0^2)^{-1}\int_{B(z_0,r_0)}u\,dA$。
+\item 若 $0<|z|<R$，$\widetilde z=R^2/\bar z$ 的模 $R^2/|z|>R$，故两核相等且在闭盘邻域解析，积分0。若 $z=0$，第一核的有限 $\widetilde z$ 无定义，但第二核恒0，按极限解释亦为0。
+\item 柯西公式加上第33题的零积分（注意第二项符号相反），得
+\[
+ f(z)=\frac1{2\pi\ii}\oint_C
+ \frac{(R^2-|z|^2)f(\zeta)}
+ {(\zeta-z)(R^2-\zeta\bar z)}\,d\zeta .
+\]
+合分母时分子为 $R^2-\zeta\bar z+\bar z(\zeta-z)=R^2-|z|^2$，$z=0$ 同样成立。
+\item 圆周上 $R^2=\zeta\bar\zeta$，所以分母等于 $\zeta|\zeta-z|^2$，而 $d\zeta=\ii\zeta d\theta$。代入第34题得
+\[
+ f(re^{\ii\varphi})=\frac1{2\pi}\int_0^{2\pi}
+ \frac{R^2-r^2}{R^2-2Rr\cos(\theta-\varphi)+r^2}
+ f(Re^{\ii\theta})\,d\theta,\quad 0\le r<R .
+\]
+取实部即 Poisson 公式。核为正且积分为 $2\pi$（令 $f=1$）。对任意闭盘邻域的调和 $u$ 可在略大圆盘构造共轭调和函数，故公式不需预先给定全纯函数。
+\item (1) $f^n$ 全纯，对内点用柯西公式得题设等式。(2) 若 $d=\operatorname{dist}(z,C)>0$、$L$ 为周长、$M=\max_C|f|$，则 $|f(z)|^n\le LM^n/(2\pi d)$；取 $n$ 次根得所求。(3) 令 $n\to\infty$，得 $|f(z)|\le M$，包括 $M=0$。进一步证明严格性：若内点 $a$ 取最大模 $M>0$，旋转 $f$ 使 $f(a)=M$。小圆平均公式取实部，因每点 $\operatorname{Re}f\le|f|\le M$，连续性及平均等于 $M$ 迫使整圆上 $f=M$。对所有充分小半径均如此，故在邻域恒为 $M$；同理最大模点集在域内既开又闭，连通性得全域恒定。$M=0$ 时显然。因此非恒定函数不能在内部取全局最大模。流场应用的是速度模 $|F'|$ 而非 $|F|$；非恒定速度的全纯导数若在闭有界域邻域解析，其最大速度只能在边界取得。
+\end{enumerate}
+
+
+\chapter{级数}
+\section{复数项级数}
+设 $\alpha_n=a_n+\ii b_n$。由
+$\max(|a_n-a|,|b_n-b|)\le|\alpha_n-(a+\ii b)|\le |a_n-a|+|b_n-b|$
+知复数列收敛等价于实、虚部分别收敛。级数 $\sum\alpha_n$ 的收敛按部分和定义，等价于 $\sum a_n,\sum b_n$ 均收敛；必要条件为 $\alpha_n\to0$，但不充分。Cauchy 准则为任意 $\epsilon>0$，存在 $N$，使 $q\ge p\ge N$ 时 $|\sum_{n=p}^q\alpha_n|<\epsilon$。由复数域完备性成立。
+若 $\sum|\alpha_n|<\infty$，尾和模由绝对值尾和控制，故绝对收敛蕴含收敛，且 $|\sum\alpha_n|\le\sum|\alpha_n|$。由 $|a_n|,|b_n|\le|\alpha_n|\le |a_n|+|b_n|$ 知绝对收敛等价于两实级数都绝对收敛。比值、根值判别应用于非负数 $|\alpha_n|$；临界值1时不能据此判定。对条件收敛可用分部求和：若 $A_n=\sum_{j=1}^n d_j$ 有界且实数 $b_n\downarrow0$，则
+\[
+ \sum_{n=p}^q d_nb_n=A_qb_q-A_{p-1}b_p+
+ \sum_{n=p}^{q-1}A_n(b_n-b_{n+1}),
+\]
+右侧模至多 $2\sup|A_n|\,b_p$，故 $\sum d_nb_n$ 收敛。
+例：$(1+1/n)e^{\ii\pi/n}\to1$，$n\cos(\ii n)=n\cosh n$ 模趋无穷。$\sum(1+\ii/n)/n$ 实部发散；$\sum(8\ii)^n/n!$ 比值趋零故绝对收敛；$\sum[(-1)^n/n+\ii/2^n]$ 收敛但非绝对收敛。
+
+\section{幂级数}
+设 $P(z)=\sum_{n=0}^{\infty}c_n(z-a)^n$。若在 $z_1\ne a$ 收敛，项 $c_n(z_1-a)^n$ 有界，故对 $|z-a|\le r<|z_1-a|$，以 $M(r/|z_1-a|)^n$ 控制各项，得到绝对且一致收敛。反之若在某点发散，则更远处不能收敛。令
+\[
+ R=\frac1{\limsup_{n\to\infty}|c_n|^{1/n}},
+ \qquad 1/0=\infty,\quad1/\infty=0 .
+\]
+根值判别证明 $|z-a|<R$ 时绝对收敛、$|z-a|>R$ 时项不趋零；内部任意紧子集上一致绝对收敛。有限正半径的边界须单独判别。若 $c_n$ 最终非零且 $|c_{n+1}/c_n|\to\lambda$（含0、无穷），则比值判别给 $R=1/\lambda$。使用上极限的 Cauchy--Hadamard 公式不要求系数最终非零。
+\paragraph{运算及解析性。}
+同中心两幂级数在共同收敛圆内可逐项加减、按 Cauchy 乘积相乘；绝对收敛使双和重排合法，所得半径至少为两者较小值。设 $0<r<s<R$，由系数界 $|c_n|s^n\le M$ 知导数项在闭 $r$ 圆上由 $(M/s)n(r/s)^{n-1}$ 控制，故导数级数一致收敛。有限部分和沿小线段积分，其导数级数一致极限 $Q$ 连续，令部分和趋极限得到 $P(z+h)-P(z)=h\int_0^1Q(z+th)\,dt$，除以 $h$ 取极限即 $P'=Q$。同理逐阶求导；沿紧含收敛圆的分段光滑曲线可逐项积分：
+\[
+ P'=\sum_{n\ge1}nc_n(z-a)^{n-1},\qquad
+ \int_a^zP(\zeta)d\zeta=\sum_{n\ge0}\frac{c_n}{n+1}(z-a)^{n+1}.
+\]
+由根值公式及 $n^{1/n}\to1$，逐项导数、原函数与原级数半径相同（包括0和无穷；半径0时只作形式级数陈述）。不对边界无条件逐项操作。
+\paragraph{例题。}
+$\sum z^n=1/(1-z)$（$|z|<1$），边界项模为1故发散；$\sum z^n/n^3$ 半径1且整圆周绝对收敛；$\sum (z-1)^n/n$ 半径1，在0条件收敛、2发散；$\sum\cos(\ii n)z^n$ 半径 $e^{-1}$。两个半径1的级数 $\sum z^n$ 与 $\sum z^n/(1+b^n)$（$0<b<1$）之差系数 $b^n/(1+b^n)$，半径 $1/b>1$。
+若 $a\ne b$，
+\[
+ \frac1{z-b}=-\sum_{n=0}^{\infty}\frac{(z-a)^n}{(b-a)^{n+1}},
+ \quad |z-a|<|b-a|.
+\]
+
+\section{泰勒级数}
+\begin{theorem}
+设 $f$ 在域 $D$ 全纯，$a\in D$，$d=\operatorname{dist}(a,\C\setminus D)$（$D=\C$ 时 $d=\infty$）。则对 $|z-a|<d$，
+\[
+ f(z)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(z-a)^n .
+\]
+\end{theorem}
+\begin{proof}
+取 $|z-a|\le r<\rho<d$，在 $|\zeta-a|=\rho$ 上展开
+\[
+ \frac1{\zeta-z}=\sum_{n=0}^{\infty}
+ \frac{(z-a)^n}{(\zeta-a)^{n+1}} .
+\]
+由几何级数估计，核在所取 $z,\zeta$ 范围一致绝对收敛，乘有界 $f(\zeta)$ 后可逐项积分。柯西积分及高阶导数公式给出所述系数。逐项求导表明任何同中心幂展开的系数必为 $f^{(n)}(a)/n!$，故唯一。
+\end{proof}
+半径至少为 $d$，不一定等于人为选取的域的边界距离；例如整函数限制到单位圆仍有无限半径。若在距离 $\rho$ 处有不可解析延拓的奇点且内圆全纯，则半径恰为 $\rho$：否则级数在该点邻域全纯，且在内圆与原函数一致，产生延拓矛盾。此判据也适用于分支函数的指定局部解析芽。
+\paragraph{常用展开。}
+由导数或指数定义，
+\begin{align*}
+ e^z&=\sum_{n\ge0}z^n/n!,&
+ \sin z&=\sum_{n\ge0}(-1)^nz^{2n+1}/(2n+1)!,\\
+ \cos z&=\sum_{n\ge0}(-1)^nz^{2n}/(2n)!,&
+ \sinh z&=\sum_{n\ge0}z^{2n+1}/(2n+1)!,\\
+ \cosh z&=\sum_{n\ge0}z^{2n}/(2n)! .
+\end{align*}
+上述半径均无穷。在 $|z|<1$，
+\[
+ (1+z)^{-2}=\sum_{n\ge0}(-1)^n(n+1)z^n,\qquad
+ \operatorname{Log}(1+z)=\sum_{n\ge1}\frac{(-1)^{n-1}}n z^n.
+\]
+前式由几何级数求导，后式由积分且取零点值0，半径均为1。对主分支 $(1+z)^\alpha=e^{\alpha\operatorname{Log}(1+z)}$，令 $f=\sum a_nz^n$，由 $(1+z)f'=\alpha f$ 得 $a_0=1$、$(n+1)a_{n+1}=(\alpha-n)a_n$，故
+\[
+ (1+z)^\alpha=\sum_{n=0}^{\infty}\binom{\alpha}{n}z^n,\quad
+ \binom{\alpha}{n}=\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}.
+\]
+约定空积为1。$\alpha$ 为非负整数时多项式、半径无穷；其余情形系数比值模趋1，半径1。连续甚至实光滑不意味着有泰勒展开；例如实函数 $e^{-1/x^2}$ 在0补0后各阶导数均为0而不恒零。复可导于一点同样不足，必须在邻域全纯。
+
+\section{洛朗级数}
+双边级数 $\sum_{n\in\mathbb Z}c_n(z-a)^n$ 定义为非负幂级数与负幂级数分别收敛后的和，不以对称截断的偶然抵消作为收敛定义。负幂级数看作 $w=1/(z-a)$ 的幂级数，故在共同收敛圆环的任一紧子集上一致绝对收敛，可逐项微分、积分；边界另论。
+\begin{theorem}
+若 $f$ 在 $R_1<|z-a|<R_2$ 全纯（$0\le R_1<R_2\le\infty$），则在该圆环内唯一展开为
+\[
+ f(z)=\sum_{n=-\infty}^{\infty}c_n(z-a)^n,\qquad
+ c_n=\frac1{2\pi\ii}\oint_{|\zeta-a|=\rho}
+       \frac{f(\zeta)}{(\zeta-a)^{n+1}}\,d\zeta ,
+ \quad R_1<\rho<R_2 ,
+\]
+圆周逆时针。
+\end{theorem}
+\begin{proof}
+选 $R_1<r<|z-a|<s<R_2$。圆环柯西公式为外圆积分减内圆积分。外圆核按 $(z-a)/(\zeta-a)$ 展开；内圆负号后的核按 $(\zeta-a)/(z-a)$ 展开：
+\[
+ -\frac1{\zeta-z}=\sum_{m=0}^\infty
+       \frac{(\zeta-a)^m}{(z-a)^{m+1}} .
+\]
+两几何展开在任一夹在 $r,s$ 之间的闭子环一致绝对收敛，故可积分换序，得到非负幂与负幂。第 $-m-1$ 次系数的积分核分母指数为 $-m$，等价于乘 $(\zeta-a)^m$。任意两中间圆周之间无奇点，复合闭路定理表明各系数与半径无关。唯一性：任一收敛洛朗展开在中间圆上一致绝对收敛，乘 $(\zeta-a)^{-n-1}$ 逐项积分，仅指数 $-1$ 的项留下 $2\pi\ii c_n$。
+\end{proof}
+非负幂为解析部分，负幂为主要部分。若内半径为0，主要部分是否消失决定中心能否全纯延拓；若内半径正，主要部分非零并不意味着中心是原函数的奇点。对位于圆环内的任意分段光滑闭路 $\gamma$，
+\[
+ \oint_\gamma f(z)\,dz=2\pi\ii\,\operatorname{Ind}(\gamma,a)c_{-1},
+ \quad \operatorname{Ind}(\gamma,a)=\frac1{2\pi\ii}\oint_\gamma\frac{dz}{z-a}.
+\]
+这里其余整数幂均有单值原函数；指数为绕数，正向包围中心一次才等于1。
+\paragraph{例题。}
+$e^z/z^2=\sum_{n\ge0}z^{n-2}/n!$、$z^3e^{1/z}=\sum_{n\ge0}z^{3-n}/n!$，均在 $0<|z|<\infty$ 成立。对 $1/[(z-1)(z-2)]=-1/(z-1)+1/(z-2)$，按每个几何因子的内外区域分别得到
+\begin{align*}
+ |z|<1:\quad &\sum_{n\ge0}(1-2^{-n-1})z^n,\\
+ 1<|z|<2:\quad &-\sum_{n\ge0}z^{-n-1}-\sum_{n\ge0}2^{-n-1}z^n,\\
+ |z|>2:\quad &\sum_{n\ge0}(2^n-1)z^{-n-1}.
+\end{align*}
+积分例：$1/[z(z+1)(z+4)]=1/(4z)-1/[3(z+1)]+1/[12(z+4)]$，在 $1<|z|<4$ 的 $c_{-1}=-1/12$，故正向 $|z|=3$ 上积分 $-\pi\ii/6$。$ze^{1/z}/(1-z)=-e^{1/z}\sum_{n\ge0}z^{-n}$（$|z|>1$），其 $c_{-1}=-2$，故正向 $|z|=2$ 上积分 $-4\pi\ii$。
+
+\subsection*{第四章习题详解}
+原编号1--20。源稿中第1题分母指标、第3题额外根号、第6题复对数及第20题上限有识别歧义，以下说明采用的读法；不把推定视为原页复原。
+\begin{enumerate}
+\item (1) 按现存 $(1+n\ii)/(1-m\ii)$ 若 $m$ 固定，则模趋无穷，不收敛；若 $m=n$（书后答案为 $-1$，支持此读法），分子分母同除 $n$ 得极限 $-1$。若 $m$ 随 $n$ 变化，必须给出关系。(2) 模 $(\sqrt5/2)^{-n}\to0$，故趋0；(3) 偶、奇子列分别趋 $1,-1$；(4) 周期4，至少两个不同子列极限；(5) 模 $1/n\to0$。故后四题依次收敛到0、发散、发散、收敛到0。
+\item $|\alpha|<1$ 时 $|\alpha^n|=|\alpha|^n\to0$；$|\alpha|>1$ 时模趋无穷（扩充平面趋 $\infty$，非有限复极限）；$\alpha=1$ 时恒为1。若 $|\alpha|=1,\alpha\ne1$ 且 $\alpha^n\to L$，则 $|L|=1$ 而 $\alpha L=L$，矛盾。
+\item (1) $\sum \ii^n/n$ 的 $\ii^n$ 部分和有界，$1/n\downarrow0$，Dirichlet 判别给收敛；模级数为调和级数，非绝对收敛。(2) 同理 $1/\ln n\downarrow0$（$n\ge2$），模级数由 $1/\ln n\ge1/n$ 发散，故条件收敛。(3) 比值模 $\sqrt{61}/8<1$，绝对收敛。(4) $\cos(\ii n)/2^n=[(e/2)^n+(1/(2e))^n]/2$ 不趋零，发散。第2、4小问源稿根号包裹求和符号，按级数审敛题意和答案视为 OCR 残余。
+\item 三说法均假。(1) $\sum z^n$ 在单位圆周处处发散；(2) 收敛圆内幂级数和全纯，无奇点；(3) $\bar z$ 连续却处处不复可导，不可能在任一邻域等于收敛幂级数。
+\item 不能。$z=0$ 到中心2的距离为2；若收敛，则对距离严格小于2的点绝对收敛。$z=3$ 距离1，故必收敛。
+\item (1) $|c_n|^{1/n}=n^{-p/n}\to1$，$R=1$；(2) $(n!)^2/n^n$ 的相邻系数比为 $(n+1)(n/(n+1))^n\to\infty$，$R=0$；(3) $|1+\ii|=\sqrt2$，$R=1/\sqrt2$；(4) $|e^{\ii\pi/n}|=1$，$R=1$；(5) $\cosh(\ii/n)=\cos(1/n)\to1$，$R=1$（中心1）；(6) 若 $\ln(\ii n)$ 取主值或任意固定对数分支，实部 $\ln n$，模趋无穷，$|c_n|^{1/n}=1/|\ln(\ii n)|\to0$，$R=\infty$。即使各 $n$ 选不同对数值，$n\to\infty$ 的同一估计仍成立，且 $n=1$ 的对数非零。
+\item 对 $|z|<R$，$|\operatorname{Re}(c_n)z^n|\le|c_n||z|^n$，后者可和，故所求半径不小于 $R$；例如 $c_n=\ii$ 时原半径1而实部级数为零、半径无穷。
+\item 根值公式直接给结论，无需题设比值极限：乘或除以 $n$ 或 $n+1$ 不改变 $n$ 次根上极限，指数平移一个也不改变收敛半径（对任意固定非零 $z$，整体乘除 $z$ 不影响收敛）。更明确地，在 $0<r<s<R$ 用 $n(r/s)^n$ 保证导数收敛，在 $r>R$ 若导数或积分级数收敛，则对任意 $R<t<r$，其项的有界性连同多项式因子给原级数在 $t$ 绝对收敛，矛盾。$R=0,\infty$ 按同样判据处理。
+\item $z=1$ 收敛，故 $R\ge1$。若 $R>1$，则1为内点，原级数在1绝对收敛，与题设矛盾，所以 $R=1$。
+\item 设 $|z_0|=R$（$0<R<\infty$），则对 $|z|\le R$ 有 $|c_nz^n|\le|c_nz_0^n|$。由比较判别及 Weierstrass 判别，整个闭圆盘上一致绝对收敛；若 $R=0$，闭盘只含中心，结论显然；$R=\infty$ 无有限边界点。
+\item 前五式用几何级数和基本展开：
+\[
+ \frac1{1+z^3}=\sum_{n\ge0}(-1)^nz^{3n},\qquad
+ \frac1{(1+z^2)^2}=\sum_{n\ge0}(-1)^n(n+1)z^{2n},
+\]
+半径均1；
+\[
+ \cos z^2=\sum_{n\ge0}\frac{(-1)^nz^{4n}}{(2n)!},\
+ \sinh z=\sum_{n\ge0}\frac{z^{2n+1}}{(2n+1)!},\
+ \cosh z=\sum_{n\ge0}\frac{z^{2n}}{(2n)!},
+\]
+半径均无穷。(6) $e^{z^2}\sin z^2=[e^{(1+\ii)z^2}-e^{(1-\ii)z^2}]/(2\ii)$，故
+\[
+ \sum_{n\ge0}\frac{(1+\ii)^n-(1-\ii)^n}{2\ii\,n!}z^{2n}
+ =z^2+z^4+z^6/3+0z^8+\cdots,\quad R=\infty .
+\]
+(7) 令 $t=z/(1-z)$，$e^{z/(z-1)}=e^{-t}$。由 $t^k=z^k(1-z)^{-k}$，对 $k\ge1$ 展开负整数幂得
+\[
+ 1+\sum_{n\ge1}\left[\sum_{k=1}^n
+ \frac{(-1)^k}{k!}\binom{n-1}{k-1}\right]z^n
+ =1-z-z^2/2-z^3/6+\cdots .
+\]
+(8) $\sin[1/(1-z)]=\sin(1+t)$，同理
+\[
+ \sin1+\sum_{n\ge1}\left[\sum_{k=1}^n
+ \frac{\sin(1+k\pi/2)}{k!}\binom{n-1}{k-1}\right]z^n .
+\]
+前三个正次幂的系数为 $\cos1,\cos1-\tfrac12\sin1,\tfrac56\cos1-\sin1$。两个复合展开在 $|z|\le r<1$ 的双和绝对收敛，由 $\sum_{k\ge0}(r/(1-r))^k/k!<\infty$ 控制。两半径均1：内圆全纯。若在1有全纯延拓，由恒等性（局部泰勒展开唯一性及连通传播）须在1的整个小去心圆盘与原表达式一致。但第一式沿 $z=1+\epsilon$ 模趋无穷；第二式沿 $z=1+\ii\epsilon$ 有 $1/(1-z)=\ii/\epsilon$，模趋无穷，故均不能延拓。
+\item 令 $w=z-z_0$，逐题如下。
+(1) $w/(2+w)=\sum_{n\ge1}(-1)^{n-1}w^n/2^n$，$R=2$。
+(2) $z/[(z+1)(z+2)]=-1/(z+1)+2/(z+2)$，中心2，故
+$\sum_{n\ge0}(-1)^n(2/4^{n+1}-1/3^{n+1})w^n$，$R=3$。
+(3) $1/z^2=(1-w)^{-2}=\sum_{n\ge0}(n+1)w^n$，$R=1$。
+(4) $1/(4-3z)=(1-3\ii-3w)^{-1}=\sum_{n\ge0}3^nw^n/(1-3\ii)^{n+1}$，$R=\sqrt{10}/3$。
+(5) $T(w)=\tan(\pi/4+w)=\sum_{n\ge0}a_nw^n$，由 $T'=1+T^2$、$T(0)=1$ 得
+\[
+ a_0=1,\quad (n+1)a_{n+1}=\delta_{n0}+\sum_{j=0}^na_ja_{n-j}.
+\]
+故 $T=1+2w+2w^2+8w^3/3+10w^4/3+\cdots$；最近极点 $z=\pi/2$，$R=\pi/4$。递推给全部系数。
+(6) 取零点值0的反正切局部分支，由 $(\arctan z)'=1/(1+z^2)$，逐项积分得 $\sum_{n\ge0}(-1)^nz^{2n+1}/(2n+1)$，根值判别或导数半径给 $R=1$。
+\item $g(z)=\overline{f(\bar z)}$ 在圆盘全纯（由差商共轭），且在实区间 $g=f$。也可直接将泰勒展开在实数 $x$ 上取虚部，得到 $\sum\operatorname{Im}(c_n)x^n=0$，逐阶实微分于0得 $n!\operatorname{Im}c_n=0$，避免预用恒等定理。故全部系数实。
+\item $f$ 在 $0<|z|<\infty$ 全纯。取单位圆，$\zeta=e^{\ii\theta}$，$\zeta+\zeta^{-1}=2\cos\theta$，系数公式给
+\[
+ c_n=\frac1{2\pi}\int_0^{2\pi}\cos(2\cos\theta)e^{-\ii n\theta}\,d\theta.
+\]
+虚部积分在 $\theta\mapsto2\pi-\theta$ 下变号，故为零；实部正是题设。另有 $c_{-n}=c_n$，奇数 $n$ 的系数因 $\theta\mapsto\theta+\pi$ 变号而为零。
+\item 错。第一个几何展开只在 $|z|<1$ 成立，第二个只在 $|z|>1$ 成立，没有共同收敛点。边界两级数项模为1，亦发散。双边级数正负部分分别收敛才有通常意义，不能将代数恒等式与无共同收敛域的展开相加。
+\item 各圆环分别选用内外几何展开，不能跨越奇点。
+(1) $1/[(z^2+1)(z-2)]=\tfrac15[1/(z-2)-(z+2)/(z^2+1)]$。在 $1<|z|<2$，
+\[
+ -\frac15\sum_{n\ge0}\frac{z^n}{2^{n+1}}
+ -\frac15\sum_{n\ge0}(-1)^n(z^{-2n-1}+2z^{-2n-2}).
+\]
+(2) $0<|z|<1$ 时 $\sum_{n\ge0}(n+1)z^{n-1}$；$w=z-1$、$0<|w|<1$ 时 $1/[(1+w)w^2]=\sum_{n\ge0}(-1)^nw^{n-2}$。
+(3) $w=z-1$ 时 $1/[w(w-1)]=-\sum_{n\ge0}w^{n-1}$，$0<|w|<1$；$v=z-2$ 时 $1/[v(v+1)]=\sum_{n\ge0}(-1)^nv^{-n-2}$，$|v|>1$。
+(4) 令 $w=1/z$，$e^{1/(1-z)}=\exp[-w/(1-w)]$，由第11题(7)得
+\[
+ 1+\sum_{n\ge1}\left[\sum_{k=1}^n
+ \frac{(-1)^k}{k!}\binom{n-1}{k-1}\right]z^{-n},
+ \quad |z|>1 .
+\]
+(5) 令 $w=z-\ii$，原式 $1/[w(w+\ii)^2]$。
+\[
+ \begin{cases}
+ \displaystyle\sum_{n\ge0}\frac{(-1)^n(n+1)}{\ii^{n+2}}w^{n-1},
+       &0<|w|<1,\\[4pt]
+ \displaystyle\sum_{n\ge0}(-1)^n(n+1)\ii^nw^{-n-3},
+       &|w|>1.
+ \end{cases}
+\]
+分别将 $w/\ii$ 或 $\ii/w$ 代入 $(1+t)^{-2}$ 得到。
+(6) $w=z-1$，$\sin[1/(1-z)]=-\sin(1/w)=\sum_{n\ge0}(-1)^{n+1}w^{-2n-1}/(2n+1)!$，$0<|w|<\infty$。
+(7) 多项式除法给 $1-2/(z-3)+6/(z-4)$。在 $3<|z|<4$，
+\[
+ 1-2\sum_{n\ge0}3^nz^{-n-1}
+ -\frac32\sum_{n\ge0}(z/4)^n ;
+\]
+在 $|z|>4$，
+\[
+ 1+\sum_{n\ge1}(6\cdot4^{n-1}-2\cdot3^{n-1})z^{-n}.
+\]
+各项使用其共同圆环的绝对局部一致收敛保证等式；(4) 原答案前四项须按实际系数核算，尤其 $z^{-3}$ 系数 $-1/6$、$z^{-4}$ 系数 $1/24$。
+\item 不能。$\tan(1/z)$ 在 $z_k=1/(\pi/2+k\pi)$ 有极点，$z_k\to0$（$|k|\to\infty$），所以每个完整去心圆盘都有极点，不可能为收敛洛朗级数的全纯和。可在相邻极点模之间的适当圆环展开。
+\item $|k|<1$ 时几何级数给
+\[
+ \sum_{n\ge0}k^ne^{\ii(n+1)\theta}
+ =\frac{e^{\ii\theta}}{1-ke^{\ii\theta}}
+ =\frac{e^{\ii\theta}-k}{1-2k\cos\theta+k^2}.
+\]
+分母为 $|1-ke^{\ii\theta}|^2>0$，分别取虚、实部得题设两式。负 $k$ 亦适用。
+\item 正向 $|z|=3$ 外于所有有限极点，展开成 $1/z$ 的幂。(1) $z^{-2}(1+2/z)^{-1}$ 无 $z^{-1}$ 项，0；(2) $z^{-1}(1+2/z)/(1+1/z)$ 的 $c_{-1}=1$，$2\pi\ii$；(3) $z^{-3}(1+1/z)^{-2}$ 无该项，0；(4) $z^{-1}/[(1+1/z)(1+2/z)]$ 的 $c_{-1}=1$，$2\pi\ii$。均由洛朗积分公式。
+\item 将源稿自相冲突的求和上限按有限整数 $N\ge-1$ 理解（若原题为 $\infty$，在去心单位圆盘局部一致收敛，结论同）。除 $z^{-1}$ 外各整数幂均有单值原函数，故积分为
+\[
+ 2\pi\ii\,\operatorname{Ind}(C,0).
+\]
+正向包围0为 $2\pi\ii$，负向包围为 $-2\pi\ii$，不包围为0。题面仅称不经过0，不能唯一断为书后 $2\pi\ii$。若有限上限 $N<-1$，不存在 $z^{-1}$ 项，积分为0。
+\end{enumerate}
+
+
+\chapter{留数}
+\section{孤立奇点}
+若 $f$ 在 $0<|z-a|<r$ 全纯，则可用该去心圆盘内的洛朗展开分类中心 $a$ 的孤立奇点。负幂全部为零称可去奇点；仅有限个负幂且最低指数为 $-m$、系数非零，称 $m$ 阶极点；有无穷多个非零负幂系数称本性奇点。若奇点聚集于 $a$，则 $a$ 非孤立奇点，不能直接采用这三类。例：$1/\sin(1/z)$ 的极点 $1/(k\pi)$（$k\ne0$）聚集于0。
+\paragraph{等价判据。}
+可去奇点等价于 $f$ 在去心邻域有界，也等价于有有限极限。证明：若 $|f|\le M$，洛朗系数满足 $|c_{-n}|\le Mr^n$（$n\ge1$，任意足够小的半径 $r$），令 $r\downarrow0$ 得负幂全零；反向由延拓后的连续性即得。$m$ 阶极点等价于
+\[
+ f(z)=(z-a)^{-m}g(z),\qquad g\text{ 在 }a\text{ 附近全纯},\quad g(a)\ne0.
+\]
+因此 $|f(z)|\to\infty$。反之若模趋无穷，$1/f$ 在充分小的去心邻域全纯、有界且趋零，延拓后在 $a$ 有有限正阶零点，故 $f$ 有极点。本性奇点等价于既无有限极限也不趋于扩充平面的无穷（限于孤立奇点）；例如 $e^{1/z}$ 沿正实轴趋无穷、负实轴趋零。
+进一步，若 $a$ 为本性奇点，则任意去心邻域的像在 $\C$ 中稠密（Casorati--Weierstrass）。否则某圆盘 $|w-A|<\epsilon$ 被遗漏，$1/(f-A)$ 有界全纯且可延拓到 $a$。若延拓值非零，则 $f$ 可去；若为零，则 $f-A$ 有极点（倒数不恒为零）。两种情况都矛盾。因此对于任意 $A\in\C$，可选 $z_n\to a$ 且 $f(z_n)\to A$，但并不保证每个 $A$ 都能恰好取到。
+\paragraph{零点与极点。}
+全纯函数不恒为零，在连通域内每个零点 $a$ 有有限阶数 $m\ge1$，并可写为 $(z-a)^m h(z)$，$h(a)\ne0$。这是泰勒展开首个非零系数给出的；若所有系数为零则在邻域恒零，由局部展开的唯一性沿连通域传播。零点阶数也等于最小的 $m$ 使 $f^{(m)}(a)\ne0$。非恒零亚纯函数可局部统一写为 $(z-a)^k h(z)$（$k\in\mathbb Z$），$k>0$ 为零点，$k<0$ 为极点，$k=0$ 为非零正则延拓。乘积阶数相加，商相减，和的阶数至少为较小者，不同阶时等于较小者，同阶时可能因首项消去而升高，也可能恒零。倒数将阶数变号。
+例如 $\sin z$ 的零点 $k\pi$ 均简单，故 $1/\sin z$ 均为一阶极点；$(e^z-1)/z^2$ 在0为一阶极点，而非二阶。
+\paragraph{无穷远点。}
+只有 $f$ 在某个完整外域 $|z|>R$ 全纯时，才可用 $t=1/z$ 研究无穷远点的孤立性态。$f(1/t)$ 在0的分类决定 $f$ 在无穷远点的分类；若可全纯延拓，约定 $f(\infty)$ 为极限。外域洛朗展开中正幂项在倒数坐标变成负幂项。$z/(z+1)$ 在无穷远可延拓取值1；$z+1/z$ 在无穷远为一阶极点；$\sin z$ 在无穷远为本性奇点。注意仅有可去性或正则性不意味着留数为零，因为留数属于微分形式 $f(z)\,dz$。
+例：$(z^2-1)(z-2)^3/(\sin\pi z)^3$ 在整数处的分母均为三阶零点；$\pm1$ 为二阶极点，2可去且延拓值 $3/\pi^3$，其他整数为三阶极点。整数极点无界，故无穷远为非孤立奇点。
+
+\section{留数与留数定理}
+在孤立奇点 $a$ 处定义 $\operatorname{Res}(f,a)=c_{-1}$，系数取自以 $a$ 为中心的去心圆盘展开。对正则点及可去奇点该数为0。对 $m$ 阶极点，令 $g(z)=(z-a)^mf(z)$ 全纯延拓，则
+\[
+ \operatorname{Res}(f,a)=\frac{g^{(m-1)}(a)}{(m-1)!}.
+\]
+直接来自 $g$ 的泰勒系数；若使用比实际极点阶数更大的整数，公式仍成立（只要乘积全纯）。一阶极点时取极限 $(z-a)f(z)$；对 $P/Q$ 且 $Q(a)=0,Q'(a)\ne0$，留数为 $P(a)/Q'(a)$，若 $P(a)=0$ 则该点可去、留数为0。
+\begin{theorem}
+设 $C$ 为正向分段光滑简单闭曲线，$f$ 在其闭内部的邻域除有限个内部孤立奇点 $a_1,\ldots,a_N$ 外全纯，则
+\[
+ \oint_C f(z)\,dz=2\pi\ii\sum_{j=1}^N\operatorname{Res}(f,a_j).
+\]
+\end{theorem}
+\begin{proof}
+在各奇点周围取互不相交的内含小圆，复合闭路定理将外边界积分化为各正向小圆积分之和；逐项积分洛朗级数，唯负一次幂贡献 $2\pi\ii c_{-1}$。
+\end{proof}
+不得把落在路径上的奇点直接纳入公式，也不得忽略曲线内部未包含于全纯域的孔洞。
+\paragraph{计算示例。}
+正向 $|z|=2$：$ze^z/(z^2-1)$ 在 $\pm1$ 的留数为 $e^{\pm1}/2$，积分 $2\pi\ii\cosh1$。$z/(z^4-1)$ 在四个四次单位根 $a$ 的留数为 $1/(4a^2)$，总和0。$e^z/[z(z-1)^2]$ 在0留数1，在1留数 $(e^z/z)'|_{z=1}=0$，积分 $2\pi\ii$。$(z-\sin z)/z^6$ 在0的展开首两负幂为 $1/(6z^3)-1/(120z)$，留数 $-1/120$。
+\paragraph{无穷远点的留数。}
+若 $f$ 在完整外域全纯，取足够大的正向圆 $C$，定义
+\[
+ \operatorname{Res}(f,\infty)=-\frac1{2\pi\ii}\oint_C f(z)\,dz
+ =-c_{-1}=-\operatorname{Res}_{t=0}\frac{f(1/t)}{t^2}.
+\]
+最后一式来自 $dz=-dt/t^2$ 以及大圆顺时针对应小圆逆时针。这里 $c_{-1}$ 是外域展开系数。若除无穷远外仅有有限个孤立奇点，取包围全部奇点的大圆，得到 $\operatorname{Res}(f,\infty)+\sum_{a\in\C}\operatorname{Res}(f,a)=0$。若 $f=O(z^{-2})$，无穷远留数0；若 $f=A/z+O(z^{-2})$，无穷远留数 $-A$。即使 $f$ 在无穷远可去，亦可能有非零留数。
+例：$1/[(z+\ii)^{10}(z-1)(z-3)]$ 的无穷远留数为0；在正向 $|z|=2$ 上的积分为外部极点3的留数乘 $-2\pi\ii$，即 $-\pi\ii/(3+\ii)^{10}$。
+
+\section{留数在定积分计算上的应用}
+\paragraph{三角有理积分。}
+对于 $2\pi$ 周期积分 $\int_0^{2\pi}R(\cos\theta,\sin\theta)d\theta$，代
+$z=e^{\ii\theta}$，$\cos\theta=(z+z^{-1})/2$，$\sin\theta=(z-z^{-1})/(2\ii)$，$d\theta=dz/(\ii z)$，化为正向单位圆上的有理函数积分。必须先排除单位圆上的真实极点。
+例：$0<p<1$ 时，分母 $1-2p\cos\theta+p^2=(1-pz)(1-p/z)$。由几何级数
+\[
+ \frac{1-p^2}{1-2p\cos\theta+p^2}
+ =1+2\sum_{n\ge1}p^n\cos n\theta .
+\]
+一致绝对收敛允许逐项积分，故与 $\cos2\theta$ 相乘积分得 $2\pi p^2/(1-p^2)$；等价于对圆内极点计算留数。
+\paragraph{实轴上的有理函数积分。}
+若有理函数 $R(z)$ 无实轴极点，且约分后分母次数至少比分子高2，则 $R(z)=O(|z|^{-2})$，实轴广义积分绝对收敛。沿上半圆闭合，大弧积分模为 $O(1/R_0)$（$R_0$ 为弧半径），故
+\[
+ \int_{-\infty}^{\infty}R(x)\,dx
+ =2\pi\ii\sum_{\operatorname{Im}a>0}\operatorname{Res}(R,a).
+\]
+例如 $x^2/[(x^2+a^2)(x^2+b^2)]$（$a,b>0$），$a\ne b$ 时上半平面两留数分别为 $a/[2\ii(a^2-b^2)]$、$b/[2\ii(b^2-a^2)]$，总积分 $\pi/(a+b)$。若 $a=b$ 则为二阶极点，亦可令 $b\to a$，用邻近 $b$ 时的统一可积控制函数和支配收敛定理得 $\pi/(2a)$。
+\paragraph{带振荡因子的积分。}
+设 $R$ 无实轴极点且 $R(z)=O(1/|z|)$，$\lambda>0$。在上半圆 $z=R_0e^{\ii\theta}$ 上，
+\[
+ \left|\int_{\rm arc}R(z)e^{\ii\lambda z}dz\right|
+ \le C\int_0^\pi e^{-\lambda R_0\sin\theta}d\theta
+ \le \frac{C\pi}{\lambda R_0}\longrightarrow0.
+\]
+利用 $\sin\theta\ge2\theta/\pi$（$0\le\theta\le\pi/2$）及对称性。实轴两端的积分分别收敛：有理函数的 $R'=O(x^{-2})$，对尾积分分部积分即可。故 $\int_{\R}R(x)e^{\ii\lambda x}dx=2\pi\ii\sum_{\operatorname{Im}a>0}\operatorname{Res}(R(z)e^{\ii\lambda z},a)$；$\lambda<0$ 时改用下半平面且整体负号。若 $R$ 在实轴为实值，才可将所得实部、虚部分别识别为余弦、正弦积分。
+例：$R=x/(x^2+a^2)$，$\lambda=1$，在 $\ii a$ 的留数 $e^{-a}/2$，取虚部及偶性得 $\int_0^\infty x\sin x/(x^2+a^2)\,dx=\pi e^{-a}/2$，为条件收敛。
+\paragraph{实轴奇点与小圆避让。}
+若 $F(z)$ 在实点 $a$ 有一阶极点，写成 $A/(z-a)+H(z)$，$H$ 局部全纯，则半径 $\epsilon$ 的上方小半圆从左至右为顺时针，积分趋 $-\pi\ii A$；下方小半圆从左至右为逆时针，趋 $\pi\ii A$。余项由长度乘有界值估计为 $O(\epsilon)$。需区分 Cauchy 主值与两侧各自收敛的普通广义积分。
+对 $e^{\ii z}/z$，上半平面大圆弧趋0；挖去上方小半圆，区域无极点，小弧趋 $-\pi\ii$。因此对称实段积分趋 $\pi\ii$，取虚部并由偶性得
+\[
+ \int_0^\infty\frac{\sin x}{x}dx=\frac{\pi}{2}.
+\]
+此正弦积分在0有可去点，尾部由 Dirichlet 判别收敛，并非把发散的 $e^{\ii x}/x$ 普通积分当作收敛。
+\paragraph{Fresnel 积分。}
+对整函数 $e^{\ii z^2}$ 取角度 $\pi/4$ 的扇形边界。斜射线反向积分为 $-e^{\ii\pi/4}\int_0^{R_0}e^{-t^2}dt$；弧积分模不超过
+$R_0\int_0^{\pi/4}e^{-R_0^2\sin2\theta}d\theta\le\pi/(4R_0)$。
+由柯西定理及高斯积分得
+\[
+ \int_0^\infty e^{\ii x^2}dx=e^{\ii\pi/4}\frac{\sqrt\pi}{2},
+ \qquad \int_0^\infty\cos x^2dx
+ =\int_0^\infty\sin x^2dx=\sqrt{\frac{\pi}{8}}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.83,>=stealth]
+\draw[gray] (-3.3,0)--(3.3,0) (0,-.6)--(0,3.4);
+\draw[blue!70!black,thick,->] (-3,0)--(-.5,0);
+\draw[blue!70!black,thick,->] (-.5,0) arc (180:65:.5);
+\draw[blue!70!black,thick] ({.5*cos(65)},{.5*sin(65)}) arc (65:0:.5);
+\draw[blue!70!black,thick,->] (.5,0)--(3,0);
+\draw[blue!70!black,thick,->] (3,0) arc (0:110:3);
+\draw[blue!70!black,thick] ({3*cos(110)},{3*sin(110)}) arc (110:180:3);
+\node[below] at (-3,0) {$-R_0$};\node[below] at (3,0) {$R_0$};
+\node[below] at (0,0) {$0$};\node at (0,3.3) {大弧};\node at (0,.85) {小弧};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[scale=.83,>=stealth]
+\draw[gray] (-.4,0)--(3.4,0) (0,-.4)--(0,3);
+\draw[blue!70!black,thick,->] (0,0)--(3,0);
+\draw[blue!70!black,thick,->] (3,0) arc (0:45:3);
+\draw[blue!70!black,thick,->] ({3/sqrt(2)},{3/sqrt(2)})--(0,0);
+\draw (.65,0) arc (0:45:.65);\node at (1,.38) {$\pi/4$};
+\node[below] at (3,0) {$R_0$};\node[below left] at (0,0) {$0$};
+\node[above right] at ({3/sqrt(2)},{3/sqrt(2)}) {$R_0e^{\ii\pi/4}$};
+\end{tikzpicture}
+\par\small 留数实积分中的小圆避让与 Fresnel 扇形路线（示意重绘）
+\end{center}
+
+\section{对数留数、辐角原理与 Rouch\'e 定理（选学）}
+若不恒零的 $f$ 在正向分段光滑简单闭曲线及内部的邻域亚纯，且边界无零、无极点，则其对数导数 $f'/f$ 在各零点或极点附近由 $f=(z-a)^k h(z)$ 得 $k/(z-a)+h'/h$，留数为 $k$。内部零、极点有限（紧性及孤立性），故
+\[
+ \frac1{2\pi\ii}\oint_C\frac{f'}f\,dz=N-P ,
+\]
+其中 $N,P$ 按阶数计。沿 $C$ 参数化，连续非零像曲线可局部取连续辐角并沿参数拼接，$f'/f\,dz=d\ln|f|+\ii\,d\arg f$。实部闭合为0，虚部等于连续辐角总改变量，所以 $N-P$ 等于像曲线关于0的绕数。不要求全局存在对数分支。
+\begin{theorem}[Rouch\'e]
+若 $f,g$ 在正向分段光滑简单闭曲线及闭内部的邻域全纯，且 $|g|<|f|$ 在边界成立，则 $f$ 与 $f+g$ 在内部零点数（按重数计）相同。
+\end{theorem}
+\begin{proof}
+令 $F_t=f+tg$，$0\le t\le1$。边界有 $|F_t|\ge|f|-|g|>0$，紧性给统一正下界。对数导数积分随 $t$ 连续，而由辐角原理始终取整数值，故恒定。
+\end{proof}
+代数基本定理：对 $n$ 次多项式 $a_nz^n+\cdots+a_0$（$a_n\ne0,n\ge1$），充分大的圆上首项严格占优，Rouch\'e 定理给内部 $n$ 个根（计重数）；圆外同样首项占优，无其他根。例：$(1+z^2)/(1-\cos2\pi z)$ 在 $|z|<\pi$ 有 $\pm\ii$ 两个简单零点，$-3,\ldots,3$ 七个二阶极点，故对数留数为 $2-14=-12$。
+
+\subsection*{第五章习题详解}
+依原编号1--19。第1题第5、6小问及第8题第2、8小问现存题面与答案不符，分别给出字面结论及有依据的可能读法；不把推测当作扫描原文。
+\begin{enumerate}
+\item 讨论有限奇点。(1) $z(z^2+1)^2=z(z-\ii)^2(z+\ii)^2$，0一阶，$\pm\ii$ 二阶。(2) $\sin z=z+O(z^3)$，0二阶。(3) $z^3-z^2-z+1=(z-1)^2(z+1)$，1二阶，$-1$ 一阶。(4) 主对数 $\operatorname{Log}(1+z)=z+O(z^2)$，0可去，延拓值1；若所选对数局部分支在1的值为 $2k\pi\ii\ne0$，则0反为简单极点、留数 $2k\pi\ii$。$-1$ 是对数分支点而非孤立奇点，所选割线其余点为分支的定义域边界，不是一列孤立奇点。(5) 按 $z/[ (1+z^2)(1+e^{\pi x})]$，$x=\operatorname{Re}z$，函数在分母非零处也不是全纯：对 $\bar z$ 的偏导在 $z\ne0,\pm\ii$ 非零，故不能按亚纯函数给极点阶数。若指数应为 $\pi z$（书后答案支持），$1+e^{\pi z}=0$ 给 $z=(2k+1)\ii$、$k\in\mathbb Z$，零点简单；$\pm\ii$ 与另一因子重合为二阶极点，其余为一阶。(6) 字面 $1/e^{z-1}=e^{1-z}$ 整函数，无有限奇点；若原题为 $e^{1/(z-1)}$，则1为本性奇点，符合书后答案。待核扫描。(7) $e^z-1$ 的零点 $2k\pi\ii$ 均简单，0另有 $z^2$ 因子故三阶，其余一阶。(8) 分母根 $e^{(2k+1)\pi\ii/n}$（$0\le k<n$）均简单，分子不为零，故一阶极点。(9) $\sin z^2=0$ 等价于 $z^2=k\pi$，0为二阶零点，其余为简单零点（导数 $2z\cos z^2\ne0$）；故0二阶极点，$\pm\sqrt{k\pi},\pm\ii\sqrt{k\pi}$（$k\ge1$）一阶。
+\item $f=(z-a)^mh(z)$，$h(a)\ne0$，则 $f'=(z-a)^{m-1}[mh(z)+(z-a)h'(z)]$，括号在 $a$ 非零，故导数恰为 $m-1$ 阶零点。$m=1$ 时导数在 $a$ 非零。
+\item $\cosh(\pi\ii/2)=\cos(\pi/2)=0$，导数 $\sinh(\pi\ii/2)=\ii\ne0$，故为简单零点。
+\item $\sin z+\sinh z-2z=2z^5/5!+2z^9/9!+\cdots$（三次项相消），首项为 $z^5/60$，平方后为十阶零点，取倒数得0为十阶极点。
+\item 设 $f=(z-a)^mh(z)$、$g=(z-a)^nk(z)$，$h(a)k(a)\ne0$，$m,n\ge1$。比值为 $(z-a)^{m-n}h/k$；导数比值为
+\[
+ (z-a)^{m-n}\frac{mh+(z-a)h'}{nk+(z-a)k'} .
+\]
+若 $m>n$ 均趋0，若相等均趋 $h(a)/k(a)$，若 $m<n$ 均模趋无穷。故扩充平面意义下极限相等。
+\item 令 $\operatorname{ord}_a\varphi=p,\operatorname{ord}_a\psi=q$，极点取负阶，零点取正阶。(1) 乘积阶 $p+q$；(2) 商阶 $p-q$；(3) 若 $p\ne q$，和阶 $\min(p,q)$，若相等则阶不小于 $p$ 且可能恒零。因此两极点情形乘积为 $m+n$ 阶极点，商按 $m,n$ 比较，和在不同阶时为较高阶极点，同阶时可降低或可去。两零点情形乘积为 $m+n$ 阶零点、商按 $m-n$ 正负分类、和在不同阶时为较低阶零点，同阶时可升高。混合情形同一规则覆盖。阶0表示延拓后非零。
+\item 题给外环展开 $|z-1|>1$ 不能用于1的局部分类；令 $w=z-1$，在 $0<|w|<1$，
+\[
+ \frac1{z(z-1)^2}=\frac{1}{w^2(1+w)}
+ =w^{-2}-w^{-1}+1-w+\cdots .
+\]
+故1为二阶极点，留数 $-1$。外环的 $c_{-1}=0$ 是大圆同时包围0与1的总留数（0处为1），并非1的局部留数。
+\item (1) 简单极点0、2的留数为 $(z+1)/(2z-2)$ 在两点的值，即 $-1/2,3/2$。
+(2) 原式 $\sqrt{(1-e^{2x})/z^4}$ 含实变量 $x$ 且根号分支未指定，不能一般按全纯孤立奇点计算。若原题为 $(1-e^{2z})/z^4$（书后答案支持），则
+$-2z^{-3}-2z^{-2}-(4/3)z^{-1}+\cdots$，0留数 $-4/3$。
+(3) 令 $a=\pm\ii$、$G(z)=(1+z^4)/(z+a)^3$，三阶极点留数 $G''(a)/2$。用乘积法则，
+\[
+ \frac{G''(a)}2
+ =\frac{6a^2}{(2a)^3}-\frac{12a^3}{(2a)^4}
+   +\frac{6(1+a^4)}{(2a)^5}=\frac{3}{8a}.
+\]
+因 $a^2=-1$，三项分别为 $3/(4a)-3/(4a)+3/(8a)=3/(8a)$，即在 $\ii$ 为 $-3\ii/8$，在 $-\ii$ 为 $3\ii/8$。
+(4) $a=k\pi+\pi/2$，留数 $a/(-\sin a)=(-1)^{k+1}a$。
+(5) $\cos[1/(1-z)]$ 在1的局部展开仅有偶次负幂及常数，留数0（本性奇点）。
+(6) $z^2\sin(1/z)=z-1/(6z)+1/(120z^3)-\cdots$，0留数 $-1/6$。
+(7) $1/(z\sin z)=z^{-2}+1/6+O(z^2)$，0留数0；非零 $a=k\pi$ 处为 $1/(a\cos a)=(-1)^k/(k\pi)$。
+(8) 按 $\sin z/\sin z$，$k\pi$ 均可去、留数均0；若原题为 $\tanh z=\sinh z/\cosh z$（答案所列极点和留数吻合），在 $(k+1/2)\pi\ii$ 处留数均1。原页待核。
+\item (1) $\sin z/z$ 全纯延拓，积分0；(2) 二阶极点1留数 $2e^2$，积分 $4\pi\ii e^2$；(3) $1-\cos z=\sum_{j\ge1}(-1)^{j+1}z^{2j}/(2j)!$，若 $m=2j+1\ge3$ 为奇数，积分 $2\pi\ii(-1)^{(m-3)/2}/(m-1)!$，其余整数 $m$ 为0；(4) $\tanh z$ 的极点 $(k+1/2)\pi\ii$，只有 $\pi\ii/2$ 落在 $|z-2\ii|<1$，留数1，积分 $2\pi\ii$；(5) $\tan\pi z$ 在 $z=k+1/2$ 处留数 $-1/\pi$，$|z|<3$ 有6个极点，积分 $-12\ii$；(6) $|a|<|b|$，若均在圆外则0，若均在圆内，因外域函数 $O(z^{-2n})$ 总留数0；若 $|a|<1<|b|$，只含 $a$，留数为
+\[
+ \frac{1}{(n-1)!}\left[\frac{d^{n-1}}{dz^{n-1}}(z-b)^{-n}\right]_{z=a}
+ =\frac{(-1)^{n-1}(2n-2)!}{[(n-1)!]^2(a-b)^{2n-1}} .
+\]
+再乘 $2\pi\ii$ 得积分；两点不在边界。
+\item (1) $e^{1/z^2}=1+z^{-2}+\cdots$，无穷远可去，值1，留数0；(2) $\cos z-\sin z$ 有无穷多个正幂、无负幂，故无穷远本性奇点，留数0；(3) $2z/(3+z^2)=2/z-6/z^3+\cdots$，无穷远可去、值0、留数 $-2$。不能把函数可去与微分形式留数为零混同。
+\item (1) 有限简单极点 $\pm1$ 的留数分别 $e/2,-e^{-1}/2$，总和 $\sinh1$，故无穷远留数 $-\sinh1$（无穷远本性奇点）；(2) 外域为 $O(z^{-6})$，无 $z^{-1}$ 项，故无穷远留数0。
+\item 三题的圆周均在所有有限奇点外。(1) 分母总次数16，首项 $z^{-1}$，余项 $O(z^{-3})$，积分 $2\pi\ii$。(2) $z^3/(1+z)=z^2-z+1-1/(1+z)$，乘 $e^{1/z}=\sum_{k\ge0}z^{-k}/k!$，负一次项系数 $1/6-1/2+1-1=-1/3$，积分 $-2\pi\ii/3$。(3) 多项式除法 $z^{2n}/(1+z^n)=z^n-1+(1+z^n)^{-1}$，外域余项首幂 $z^{-n}$，仅 $n=1$ 时有 $z^{-1}$ 项且系数1；故 $n=1$ 积分 $2\pi\ii$，否则0。
+\item (1) 代 $z=e^{\ii\theta}$，得 $\oint 2\,dz/(3z^2+10\ii z-3)$；两根 $-\ii/3,-3\ii$，仅前者在内，留数 $2/(6(-\ii/3)+10\ii)=1/(4\ii)$，积分 $\pi/2$。
+(2) 设 $a>b>0$，用 $z=e^{\ii\theta}$ 将 $\int_0^{2\pi}d\theta/(a+b\cos\theta)$ 化为 $\oint 2\,dz/[\ii(bz^2+2az+b)]$。内根 $(-a+\sqrt{a^2-b^2})/b$，留数 $1/(\ii\sqrt{a^2-b^2})$，故基本积分为 $2\pi/\sqrt{a^2-b^2}$。令 $c=\cos\theta$，恒等式
+\[
+ \frac{1-c^2}{a+bc}=\frac{a}{b^2}-\frac cb+
+ \frac{1-a^2/b^2}{a+bc}
+\]
+积分后得 $2\pi(a-\sqrt{a^2-b^2})/b^2$。
+(3) $1/(1+z^2)^2$ 在上半平面仅 $\ii$ 二阶极点，留数 $[-2/(z+\ii)^3]_{z=\ii}=1/(4\ii)$，故 $\pi/2$。
+(4) $z^2/(1+z^4)$ 在上半平面有 $a=e^{\ii\pi/4},b=e^{3\ii\pi/4}$，留数分别 $1/(4a),1/(4b)$，和 $-\ii/(2\sqrt2)$。全实轴积分 $\pi/\sqrt2$，由偶性半轴积分 $\pi/(2\sqrt2)$。
+(5) 取 $e^{\ii z}/[(z+2)^2+1]$，上半平面简单极点 $-2+\ii$ 的留数 $e^{-1-2\ii}/(2\ii)$，实轴积分 $\pi e^{-1-2\ii}$，取实部 $\pi e^{-1}\cos2$。
+(6) $ze^{\ii z}/(1+z^2)$ 在 $\ii$ 的留数 $e^{-1}/2$，大弧由振荡估计趋0，实轴积分 $\pi\ii e^{-1}$，取虚部得 $\pi e^{-1}$；两端广义积分分别收敛而非绝对收敛。
+\item 图5.10 原图待核，给与上方避让互补的下方小半圆路线：从 $-R$ 沿实轴至 $-\epsilon$，沿下半小圆逆时针至 $\epsilon$，再至 $R$，最后沿上半大圆逆时针返回。此时0在闭区域内部，留数1，闭积分 $2\pi\ii$；小弧趋 $\pi\ii$，大弧趋0，故实轴对称积分趋 $\pi\ii$。取虚部及偶性得 $\int_0^\infty\sin x/x\,dx=\pi/2$。若原图为其他路线，需另核方向；本证明独立成立。
+\item 由对数留数公式识别各被积函数为对数导数或其线性组合。(1) $1/z=(\log z)'$（局部），取 $f=z$，一个简单零点，积分 $2\pi\ii$；(2) $z/(z^2-1)=\tfrac12 (z^2-1)'/(z^2-1)$，两个简单零点，积分 $2\pi\ii$；(3) $\tan z=-(\cos z)'/\cos z$，圆内 $\pm\pi/2$ 两简单零点，积分 $-4\pi\ii$；(4) $1/[z(z+1)]=(z/(z+1))'/(z/(z+1))$，一个零点和一个极点抵消，积分0。
+\item 题设须补 $C$ 的闭内部含于 $D$ 且边界无零点。写 $f=(z-z_0)h(z)$，$h$ 在闭内部邻域全纯且无零，则 $zf'/f=z/(z-z_0)+zh'/h$，后一项全纯；前一项唯一留数为 $z_0$（若 $z_0=0$ 则可去且留数0），故归一化积分等于 $z_0$。
+\item 在 $|z|=1$ 上 $|\varphi(z)|<|z|$，Rouch\'e 定理给 $z-\varphi(z)$ 与 $z$ 在圆内有相同零点数，即1（计重数）。故存在唯一不动点且为简单零点；边界无零。
+\item 设 $n$ 为正整数。在 $|z|=1$ 上 $|e^z|=e^{\operatorname{Re}z}\le e<|a|=|az^n|$，Rouch\'e 定理给 $e^z-az^n$ 与 $-az^n$ 在圆内均有 $n$ 个零点，按重数计，且无边界零点。
+\item 在 $|z|=1$ 上 $|z^7-z^3|\le2<12$，与常数12比较，单位圆内无根且边界无根。在 $|z|=2$ 上 $|-z^3+12|\le20<128=|z^7|$，与 $z^7$ 比较，圆内有7个根且边界无根。七次多项式总根数7（计重数），故全部在严格圆环 $1<|z|<2$，强于题设闭圆环结论。
+\end{enumerate}
+
+
+\chapter{共形映射}
+\section{共形映射的概念}
+设 $f$ 在 $z_0$ 的邻域全纯，$f'(z_0)\ne0$。由复导数定义，
+\[
+ f(z_0+h)-f(z_0)=f'(z_0)h+o(|h|).
+\]
+若正则曲线 $z(t)$ 经过 $z_0=z(t_0)$，其切向量 $z'(t_0)\ne0$，像曲线切向量为 $f'(z_0)z'(t_0)$。故局部伸缩率为 $|f'(z_0)|$，转角为 $\arg f'(z_0)$（模 $2\pi$），与原切线方向无关。两切线的有向夹角保持，且 Jacobian 行列式为 $|f'(z_0)|^2>0$。由逆函数定理局部有全纯反函数，其导数为 $1/f'(z_0)$。局部共形并不推出全域单射，如 $e^z$ 在全平面导数不为零却有周期 $2\pi\ii$。本章称域之间的共形映射为双全纯映射；涉及球面无穷远点时使用局部坐标 $1/z$。
+若 $f'(z_0)=0$ 且 $f$ 非局部常数，泰勒展开首个非零增量为 $c(z-z_0)^m$（$m\ge2$）；小位移的长度比趋0，方向主项变为 $m\arg h+\arg c$，不保一般夹角。反全纯共形映射如 $\bar z$ 保无向夹角但反转有向夹角，需与保向情形区分。
+
+\section{分式线性映射}
+M\"obius 映射由
+\[
+ M(z)=\frac{az+b}{cz+d},\qquad \Delta=ad-bc\ne0
+\]
+定义，四个系数同乘非零常数不改变映射。逆为 $z=(dw-b)/(a-cw)$；有限非极点的导数为 $\Delta/(cz+d)^2$。若 $c\ne0$，$-d/c$ 映为无穷远，无穷远映为 $a/c$；若 $c=0$，无穷远固定。在相应倒数坐标中导数仍不为0，例如在极点 $z_0=-d/c$，$1/M=(cz+d)/(az+b)$ 的导数非零。因此是扩充平面的双全纯自同构。$c=0$ 时为仿射映射；$c\ne0$ 时可分解为平移、倒数、伸缩旋转：
+\[
+ M(z)=\frac ac-\frac{\Delta}{c^2}\frac1{z+d/c}.
+\]
+广义圆是圆周或附加无穷远点的直线，可统一写成 $A|z|^2+Bz+\bar B\bar z+D=0$，$A,D\in\R$，$|B|^2-AD>0$。代入逆映射并乘 $|a-cw|^2$，仍是同型方程；也可由平移、伸缩及倒数逐步验证保圆性。分式线性映射保留边界的两个连通分支，但必须用内点或不等式确定哪一侧映到哪一侧，不能仅凭边界断言内部对应内部。
+\paragraph{保对称性。}
+关于中心 $p$、半径 $r$ 的圆反射为 $S(z)=p+r^2/(\bar z-\bar p)$（中心与无穷远互换）；关于直线的反射可由实轴共轭经仿射变换得到。$MSM^{-1}$ 是反分式线性映射，逐点固定像广义圆。与该像圆的标准反射复合得到一个固定三个不同点的分式线性映射，必为恒等（见下一节三点定理）。故反射点对映到反射点对。此结论包括位于球面上的中心、无穷远及边界点。
+
+\section{唯一决定分式线性映射的条件}
+对三个不同的球面点 $z_1,z_2,z_3$，取归一化
+\[
+ L_z(z)=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}
+\]
+（有无穷远点时取极限），它将三点映至 $0,1,\infty$。给定三个不同的像点 $w_1,w_2,w_3$，唯一解为 $M=L_w^{-1}\circ L_z$；唯一性源于固定 $0,1,\infty$ 的分式线性映射只能是恒等。实际解题可先列交比，再检验三个对应点及域内测试点。
+上半平面 $\mathbb H=\{z:\operatorname{Im}z>0\}$ 到单位盘 $\mathbb D$ 的全部分式线性双射为
+\[
+ w=e^{\ii\theta}\frac{z-\lambda}{z-\bar\lambda},\quad
+ \operatorname{Im}\lambda>0,\quad \theta\in\R .
+\]
+必要性：$\lambda$ 是0的原像，对称性给极点 $\bar\lambda$，边界模为1给常数的模为1。充分性由
+$|z-\bar\lambda|^2-|z-\lambda|^2=4\operatorname{Im}z\operatorname{Im}\lambda>0$
+及球面双射得出。特别地 $C(z)=(z-\ii)/(z+\ii)$；若指定 $2\ii$ 映到0且导数为正实数，则取 $\ii(z-2\ii)/(z+2\ii)$。
+单位盘全部分式线性自同构为
+\[
+ A_{\alpha,\theta}(z)=e^{\ii\theta}\frac{z-\alpha}{1-\bar\alpha z},
+ \qquad |\alpha|<1 .
+\]
+反射点 $1/\bar\alpha$ 是极点（$\alpha=0$ 时为无穷远）；等式
+$|1-\bar\alpha z|^2-|z-\alpha|^2=(1-|\alpha|^2)(1-|z|^2)$
+确定圆内对应，且 $A'(\alpha)=e^{\ii\theta}/(1-|\alpha|^2)$。
+例如两圆 $|z-1|=\sqrt2$ 与 $|z+1|=\sqrt2$ 相交于 $\pm\ii$ 并正交。若取两盘交集，$C$ 将两交点映为0、无穷远，两边界圆映为直线；交点0以外的边界点 $\sqrt2-1$ 与 $1-\sqrt2$ 的像分别位于第三、第二象限角平分线，域内测试点 $z=0$ 映为 $-1$，故像为围绕负实轴、张角 $\pi/2$ 的角域。其他由圆弧围成的分支不能混用。
+
+\section{几个初等函数所构成的映射}
+\paragraph{幂函数与根式。}
+在角域 $\alpha<\arg z<\beta$（$0<\beta-\alpha\le2\pi$，辐角取连续分支）上，$z^p=\exp(p\log z)$（$p>0$）将辐角乘 $p$、模变为 $r^p$。当 $p(\beta-\alpha)\le2\pi$ 时单射，等号时像为沿指定射线割开的平面；若超过 $2\pi$ 则一般不单射。映射 $z^4$ 把 $0<\arg z<\pi/4$ 映为上半平面，再复合 $C$ 得 $(z^4-\ii)/(z^4+\ii)$。上半圆盘先平方则成沿正实半径割开的圆盘。上半平面去掉从 $a$ 至 $a+\ii h$ 的竖直割痕（$h>0$）时，
+\[
+ w=a+\sqrt{(z-a)^2+h^2}
+\]
+是到上半平面的双射，根式取 $0<\arg((z-a)^2+h^2)<2\pi$ 的半角分支。证明：平移、平方依次得到 $\C\setminus[-h^2,\infty)$，再平移得到 $\C\setminus[0,\infty)$，最后平方根映为上半平面。
+\paragraph{指数与对数。}
+指数 $e^z=e^xe^{\ii y}$ 将水平带 $\alpha<y<\beta$（宽度 $\le2\pi$）一一映为相应角域或割线平面；垂直线变圆弧，水平线变射线。对数为逆，辐角分支由目标带决定。例如 $0<\operatorname{Im}z<\pi$ 经 $e^z$ 到上半平面，再经 $C$ 到盘；竖带 $a<\operatorname{Re}z<b$ 经 $\exp(\pi\ii(z-a)/(b-a))$ 到上半平面。带 $0<\operatorname{Im}z<2H$ 去掉 $y=H,x\le a$ 的横割痕，先令 $\zeta=e^{\pi z/(2H)}$，得到上半平面去掉 $0<\operatorname{Im}\zeta\le e^{\pi a/(2H)}$ 的虚轴线段，再用上述平方根及上半平面对数，得到
+\[
+ w=\frac{2H}{\pi}\log\sqrt{e^{\pi z/H}+e^{\pi a/H}},
+ \quad 0<\operatorname{Im}w<2H .
+\]
+根式像在上半平面，对数辐角取 $(0,\pi)$。
+\paragraph{儒可夫斯基函数。}
+$J(z)=\tfrac12(z+a^2/z)$（$a>0$）在 $z\ne0,\pm a$ 局部共形，满足
+\[
+ J(z_1)=J(z_2)\iff
+ (z_1-z_2)(1-a^2/(z_1z_2))=0 .
+\]
+因而在 $|z|>a$ 或 $0<|z|<a$ 分别单射；圆周 $|z|=a$ 映为线段 $[-a,a]$。对 $w\notin[-a,a]$，方程 $z^2-2wz+a^2=0$ 两根乘积 $a^2$ 且无根在 $|z|=a$，故恰有一根在外域，另一根在内去心盘。两个域各自双射到割线平面。$|z|=r\ne a$ 的像为半轴 $(r+a^2/r)/2$ 与 $|r-a^2/r|/2$ 的椭圆；径向角和曲线对应可由
+$(J-a)/(J+a)=((z-a)/(z+a))^2$ 分析。上半个单位盘可用 $T(z)=(1+z)/(1-z)$ 映到第一象限（$\operatorname{Re}T=(1-|z|^2)/|1-z|^2>0$、$\operatorname{Im}T=2\operatorname{Im}z/|1-z|^2>0$），平方后到上半平面，最后经 $C$ 到单位盘。
+\begin{center}
+\begin{tikzpicture}[scale=.83,>=stealth]
+\begin{scope}
+\fill[blue!12] (0,0)--(1.5,0) arc (0:180:1.5)--cycle;
+\draw[gray] (-1.8,0)--(1.8,0) (0,-.35)--(0,1.8);
+\draw[thick] (1.5,0) arc (0:180:1.5);
+\draw[thick] (-1.5,0)--(1.5,0);
+\node[below] at (-1.5,0) {$-1$};\node[below] at (1.5,0) {$1$};
+\node at (0,.75) {$z$};
+\end{scope}
+\draw[->,thick] (2,.75)--(3.1,.75) node[midway,above] {$T$};
+\begin{scope}[shift={(3.6,0)}]
+\fill[blue!12] (0,0) rectangle (1.65,1.65);
+\draw[->] (-.2,0)--(1.8,0);\draw[->] (0,-.2)--(0,1.8);
+\node at (.8,.8) {$\zeta$};
+\end{scope}
+\draw[->,thick] (5.6,.75)--(6.7,.75) node[midway,above] {$\zeta^2$};
+\begin{scope}[shift={(8.25,0)}]
+\fill[blue!12] (-1.3,0) rectangle (1.3,1.65);
+\draw[->] (-1.5,0)--(1.5,0);\draw[->] (0,-.2)--(0,1.8);
+\node at (.55,.8) {$w$};
+\end{scope}
+\end{tikzpicture}
+\par\small 上半圆盘到第一象限再到上半平面（阴影表示开域）
+\end{center}
+
+\section{关于共形映射的几个一般性定理（选学）}
+黎曼映射定理：每个非空单连通真子域 $D\subsetneq\C$ 均双全纯等价于单位盘；指定 $z_0\in D$ 映到0且导数为正实数时映射唯一。本稿引用该深层存在定理，不冒充初等证明。任意两个这样的域通过单位盘及其自同构复合得到双全纯映射。全平面、球面不属于该定理的真子域情形；局部共形条件不能单独保证存在全局反函数。
+边界对应原理：设有界 Jordan 域 $D$ 的边界分段光滑，$f$ 在闭包邻域全纯，且将边界一一、保向映到另一条 Jordan 曲线 $\Gamma'$。对不在 $\Gamma'$ 上的 $w$，辐角原理给 $f-w$ 在 $D$ 的零点数等于 $\Gamma'$ 关于 $w$ 的绕数：内部为1，外部为0。因此每个内部点恰有一个简单原像，外部无原像。内部原像不可能映到边界（否则非恒定全纯函数的开映射性质给外部原像；开映射性质可由局部泰勒首项与 Rouch\'e 定理证明）。故 $f$ 双全纯映到 $\Gamma'$ 所围域。若只掌握边界像的集合、未验证单射和方向，不能应用此原理；有割痕或无界域需用对应分支或其他适用定理。
+
+\section{Schwarz--Christoffel 映射（选学）}
+对简单有界多边形，内角 $\alpha_j\pi$，$0<\alpha_j<2$，预顶点 $x_j$ 按实轴顺序排列（可令一预顶点为无穷远）。上半平面到多边形的 Schwarz--Christoffel 公式为
+\[
+ w(z)=B+A\int_{z_*}^{z}\prod_{j}(t-x_j)^{\alpha_j-1}\,dt,\qquad A\ne0 .
+\]
+若无穷远为预顶点，乘积只列有限预顶点。各幂取上半平面 $\arg(t-x_j)\in(0,\pi)$ 的分支；积分路径在上半平面内，$A,B$ 一般为复常数。预顶点和常数须由边长、边界顺序、归一化条件确定，并非任取都得到指定多边形。公式的局部依据：近 $x_j$ 导数行为为 $(z-x_j)^{\alpha_j-1}$ 乘非零解析因子，积分首项为 $(z-x_j)^{\alpha_j}$，把角 $\pi$ 变为 $\alpha_j\pi$；实轴跨越 $x_j$ 时切线辐角改变 $\pi(1-\alpha_j)$。有界多边形 $\sum_j(\alpha_j-1)=-2$，全部预顶点有限时导数在无穷远衰减为 $z^{-2}$。全局表示定理为标准 Schwarz--Christoffel 定理，局部角度推导不足以单独证明其存在性；无界多边形及裂缝端点须按其边界端的角度极限处理。
+例：上半平面经 $\log z$（辐角 $(0,\pi)$）映到 $0<\operatorname{Im}w<\pi$；$w=\sqrt{z^2-a^2}$ 的分支和方向应由目标域反推，而不是默认主根。第19题(5)给竖直割痕的显式逆构造；第20题展示无界阶梯边界的候选积分。
+
+\section{拉普拉斯方程的边值问题（选学）}
+设 $w=f(z)=u+\ii v$ 双全纯，$U$ 为像域上的实 $C^2$ 函数。链式法则、CR 方程及 $u,v$ 调和性给
+\[
+ \Delta_z(U\circ f)
+ =|f'(z)|^2(\Delta_w U)\circ f .
+\]
+证明：二阶链式法则的混合项系数为 $2\nabla u\cdot\nabla v=0$，两个纯二阶项系数均为 $|\nabla u|^2=|\nabla v|^2=|f'|^2$，一阶项系数 $\Delta u,\Delta v$ 均为0。故调和性双向保持。Dirichlet 边值按边界对应传递；在无界域通常需有界性、增长条件或无穷远边值才可断言唯一。
+对上半平面边界阶跃温度，取实断点 $s_1>\cdots>s_m$，从右到左温度 $T_0,\ldots,T_m$，解的候选为
+\[
+ U(w)=T_0+\frac1\pi\sum_{j=1}^m(T_j-T_{j-1})\arg(w-s_j),
+ \quad 0<\arg(w-s_j)<\pi .
+\]
+它是解析对数线性组合的虚部，因而调和，在各开边界区间趋所给常值。跳点不强求连续取值。原例给第一象限经 $w=z^2$ 映到上半平面，断点4与$-1$，温度从右到左为 $100,0,100$，于是
+\[
+ T(z)=\frac{100}{\pi}\bigl[\pi+\arg(z^2+1)-\arg(z^2-4)\bigr],
+ \quad x>0,\ y>0 .
+\]
+两辐角取 $(0,\pi)$，无需反正切分象限；因此在切线公式分母为0处仍定义良好。边值可从源稿文字重构，原图未核。若要求物理唯一性，可补温度有界；有界解的唯一性由上半平面转盘、Poisson 公式及支配收敛得到（有限个边界跳点与无穷远点测度零）。
+
+\subsection*{第六章习题详解}
+原编号1--23；图形缺失项注明条件或待核，不把书后候选式冒充已验证的原图答案。
+\begin{enumerate}
+\item $f'(z)=2z$，在 $\ii$ 处为 $2\ii$，伸缩率2、转角 $\pi/2$；像点 $w=-1$，平行实轴正向的切向量1映为 $2\ii$，故为平行虚轴正向（不是必然位于虚轴上）。取 $z=t+\ii$ 得 $w=t^2-1+2\ii t$，$t=0$ 的切线竖直。
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=stealth]
+\draw[gray,->] (-1.5,0)--(1.5,0);\draw[gray,->] (0,-.25)--(0,1.6);
+\draw[blue!70!black,thick,->] (-1.25,1)--(1.25,1);
+\fill (0,1) circle (1.7pt) node[above] {$\ii$};
+\draw[->] (1.85,.7)--(3,.7) node[midway,above] {$z^2$};
+\begin{scope}[shift={(5,0)}]
+\draw[gray,->] (-1.6,0)--(1.2,0);\draw[gray,->] (0,-1.25)--(0,1.35);
+\draw[blue!70!black,thick,->] plot[domain=-.58:.58,samples=40] ({\x*\x-1},{2*\x});
+\fill (-1,0) circle (1.7pt) node[left] {$-1$};
+\draw[dashed,->] (-1,-.7)--(-1,.9);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item 全纯且 $f'(z_0)\ne0$ 时有非退化局部共形性；$z^2$ 在 $z\ne0$ 满足，0处首项为二次，长度比趋0、角加倍，不能说有非退化伸缩与转角不变性。
+\item 对任何正则参数曲线，链式法则得像切向量 $f'(z_0)z'(t_0)$；模比和有向角差分别为 $|f'|,\arg f'$，与曲线形状、方向无关。若原曲线切向量为零，需用几何切线或重新参数化，不直接除以0。
+\item 乘 $\ii$ 是逆时针转 $\pi/2$。(1) 三顶点依次变为 $-1,-\ii,\ii$，连线仍为线段。(2) $|z-1|\le1$ 等价于 $|\ii z-\ii|\le1$，得闭圆盘 $|w-\ii|\le1$。
+\item $z=ce^{\ii\theta}$，$c>0$，则 $w=(c+c^{-1})\cos\theta+\ii(c-c^{-1})\sin\theta$。若 $c\ne1$，消去参数得椭圆 $u^2/(c+c^{-1})^2+v^2/(c-c^{-1})^2=1$；$c=1$ 时退化为实线段 $[-2,2]$，并非非退化椭圆。
+\item $e^{\ii z}=e^{-y}(\cos x+\ii\sin x)$。$x=c_1$ 的像是辐角 $c_1$ 的开射线（不是整条直线），若 $\cos c_1\ne0$ 则位于 $v=u\tan c_1$，否则位于虚轴；$y=c_2$ 的像是半径 $e^{-c_2}$ 的整圆周（参数周期性）。径向射线与圆在交点正交；$f'=\ii e^{\ii z}\ne0$ 也给局部证明。
+\item 写 $z=re^{\ii\theta}$，$0<r<R,0<\theta<\pi$。平方映为 $0<|w|<R^2$ 且 $0<\arg w<2\pi$，即开圆盘去掉非负实半径（含0）；逆为取辐角 $(0,2\pi)$ 的平方根。
+\item (1) $w=iz+i$ 给 $\operatorname{Im}w=x+1>1$。(2) $u=x-y,v=x+y$，故 $v>u$。(3) $z=1/w=(u-\ii v)/(u^2+v^2)$，$0<y<1/2$ 等价于 $v<0,u^2+(v+1)^2>1$。(4) $x>1,y>0$ 等价于 $u/(u^2+v^2)>1,v<0$，即 $|w-1/2|<1/2,v<0$。(5) $z=\ii/w=(v+\ii u)/(u^2+v^2)$，$x>0,0<y<1$ 等价于 $v>0,u>0,|w-1/2|>1/2$。各不等式已排除 $w=0$，逆代入即得充分性。
+\item 若映上半平面到上或下半平面，实轴（含无穷远）映为实轴，故矩阵可同乘非零常数化为实系数：取三实点及其实像，实交比确定同一映射。实系数时
+$\operatorname{Im}M(z)=(ad-bc)\operatorname{Im}z/|cz+d|^2$，故分别要求实代表矩阵行列式正、负。任意复代表的 $ad-bc$ 不一定是实数，不能直接比较符号。
+\item 字面要求直线映到开圆盘不可能，广义圆只能映到广义圆。若意指直线映成单位圆周（书后答案支持），则直线含球面点 $\infty$，故 $M(\infty)=a/c$ 在单位圆周，要求 $c\ne0,|a|=|c|,\Delta\ne0$；反之单位圆的原像广义圆包含无穷远，必为直线，其方程由 $|az+b|^2=|cz+d|^2$ 给出。两个半平面中一侧映盘内，另一侧映盘外。
+\item 令 $k^2\Delta=1$，取复数 $k=\Delta^{-1/2}$ 的任一平方根，将四个系数同乘 $k$，映射不变且新行列式为1；两种根仅相差整体负号。
+\item 平移 $\eta=w-1$ 将目标圆盘变单位盘，故所有解为 $w=1+e^{\ii\theta}(z-\alpha)/(1-\bar\alpha z)$，$|\alpha|<1,\theta\in\R$。必要性、充分性由单位盘自同构分类。
+\item $A'(\alpha)=e^{\ii\varphi}/(1-|\alpha|^2)$，分母正实，故 $\arg A'(\alpha)=\varphi\pmod{2\pi}$；若使用主辐角则取相应代表。
+\item $z/R$（$R>0$）先变单位盘，再用自同构，得 $w=e^{\ii\theta}(z-R\alpha)/(R-\bar\alpha z)$，$|\alpha|<1$；全部解由逆向复合得到。
+\item 设 $C(z)=(z-\ii)/(z+\ii)$。(1) 题面 $f(-1)$ 上有 OCR 异符；按书后答案读为 $f(-1)=1$。$C(-1)=\ii$，故 $f=-\ii C$。(2) $C'(\ii)=-\ii/2$，乘 $\ii$ 导数为正实数，故 $f=\ii C$。(3) $r=1/\sqrt5$，先用 $C$ 把 $\ii$ 映为0，再用盘自同构 $f=(r+\ii C)/(1+r\ii C)$；因 $C(1)=-\ii$，得 $f(1)=1$，且 $f(\ii)=r$。化简为 $[3z+(\sqrt5-2\ii)]/[(\sqrt5-2\ii)z+3]$。若需要唯一性，任何两个满足同样条件的映射复合为固定一内点与一边界点的盘自同构，归一化后仅能是恒等。
+\item 令 $B(z)=(2z-1)/(2-z)$，它映 $1/2$ 为0且 $B'(1/2)>0$，$B(-1)=-1$。(1) $f=-B$；(2) $f=\ii B$；(3) $f=B$。依书后编号恢复源稿颠倒的第2、3小问。(4) 设 $|a|<1$，令 $B_a=(z-a)/(1-\bar a z)$，所有固定 $a$ 的盘自同构为 $f=B_a^{-1}\circ(e^{\ii\theta}B_a)$，链式法则在 $a$ 给 $f'(a)=e^{\ii\theta}$，故取 $\theta=\varphi$。
+\item 三点交比给
+\[
+ w=\frac{(1+\ii)(z-\ii)}{1+z+3\ii(1-z)}.
+\]
+代入 $1,\ii,-\ii$ 依次为 $1,0,-1$，故圆周映实轴；$z=0$ 的像 $(-1-2\ii)/5$ 在下半平面，故盘内映下半平面。三点不同，故映射唯一。
+\item 右半平面到单位盘的一例 $w=(z-1)/(z+1)$，由 $|z+1|^2-|z-1|^2=4\operatorname{Re}z>0$ 与球面双射得结论。全部此类映射可写为 $e^{\ii\theta}(z-\beta)/(z+\bar\beta)$、$\operatorname{Re}\beta>0$。
+\item 十个小问按现存文字条件与答案顺序匹配；图像未取回。每一步均取指定分支，验证像域而不只写最终式。
+\begin{enumerate}
+\item $y>1,|z|<2$。设 $T=(z+\sqrt3-\ii)/(z-\sqrt3-\ii)$，交点 $-\sqrt3+\ii,\sqrt3+\ii$ 分别映为0和无穷远；直线弦映负实射线，圆弧映辐角 $4\pi/3$ 射线（取顶点 $2\ii$ 验证）。测试 $3\ii/2$ 得 $\pi<\arg T<4\pi/3$，故 $-T^3$ 双射到上半平面。
+\item $|z|>2,|z-\sqrt2|<\sqrt2$。令 $T=(z-\sqrt2(1-\ii))/(z-\sqrt2(1+\ii))$。两交点映0和无穷远，取 $z=2\sqrt2$ 及 $z=2$ 得两边界射线辐角 $\pi/2,3\pi/4$，实点 $2<z<2\sqrt2$ 的像在其间。因此 $T^4$ 映上半平面；书后式缺失幂及括号，四次幂由张角 $\pi/4$ 确定。
+\item $|z|<2,0<\arg z<\pi/4$，$\zeta=z^4$ 变上半圆盘 $|\zeta|<16$；$(16+\zeta)/(16-\zeta)$ 变第一象限，平方得上半平面，即 $[(z^4+16)/(z^4-16)]^2$。
+\item $|z|>2,0<\arg z<3\pi/2$，取该连续辐角的 $z^{2/3}=\zeta$，变上半外圆域 $|\zeta|>b=2^{2/3}$。$T=(\zeta+b)/(\zeta-b)$ 的实部正、虚部负，双射到第四象限；$-T^2$ 映上半平面。
+\item 上半平面去掉从0至 $\ii a$ 的割痕（$a>0$）：$z^2$ 双射到 $\C\setminus[-a^2,\infty)$，平移 $a^2$ 后取辐角 $(0,2\pi)$ 的平方根，得 $w=\sqrt{z^2+a^2}$。
+\item $|z|>1$ 去掉虚轴从 $\ii$ 至 $\infty$ 的割痕。$\zeta=(z-\ii)/(z+\ii)$ 将外域映到右半平面，割痕及无穷远边界映为 $(0,1]$，故像为 $\operatorname{Re}\zeta>0$ 去掉 $(0,1]$。平方后像为 $\C\setminus(-\infty,1]$；$1-\zeta^2$ 变正实射线割开的平面，再取辐角 $(0,2\pi)$ 的根式 $w=\sqrt{1-\zeta^2}$。
+\item 单位盘去掉从0至1的半径，取辐角 $(0,2\pi)$ 的平方根 $\zeta=\sqrt z$ 得上半单位盘。$(1+\zeta)/(1-\zeta)$ 变第一象限，平方得 $w=[(\sqrt z+1)/(\sqrt z-1)]^2$。
+\item $|z|<2,|z-1|>1$，两边界相切于2。令 $\zeta=z/(z-2)$，逆 $z=2\zeta/(\zeta-1)$。前一不等式为 $|\zeta|<|\zeta-1|$ 即 $\operatorname{Re}\zeta<1/2$，后一为 $|\zeta+1|>|\zeta-1|$ 即 $\operatorname{Re}\zeta>0$。故 $w=e^{2\pi\ii\zeta}$ 双射到上半平面。
+\item $a<\operatorname{Re}z<b$，$w=\exp[\pi\ii(z-a)/(b-a)]$，模覆盖 $(0,\infty)$，连续辐角覆盖 $(0,\pi)$，故双射。
+\item $\operatorname{Re}z>0,0<\operatorname{Im}z<a$（$a>0$），$\zeta=e^{-\pi z/a}$ 映下半单位盘，$T=(1+\zeta)/(1-\zeta)$ 映第四象限，因此 $-T^2$ 映上半平面。也可取 $T$ 的倒数（在第一象限）再平方；两种可用式为
+\[
+ -\left(\frac{1+\zeta}{1-\zeta}\right)^2,\qquad
+ \left(\frac{\zeta-1}{\zeta+1}\right)^2 .
+\]
+书后指数与分母缺少变量，不能按字面使用。
+\end{enumerate}
+\item 原图未取得，不能确认 $A,B$ 的具体位置。书后候选 $w=2\sqrt{z+1}+\log[(\sqrt{z+1}-1)/(\sqrt{z+1}+1)]$ 可由 SC 导数 $w'=\sqrt{z+1}/z$ 积分：设 $s=\sqrt{z+1}$ 为上半平面中的第一象限根，则 $dw=2s^2/(s^2-1)\,ds$，积分给候选式。对数因比值在上半平面取辐角 $(0,\pi)$。边界 $x>0$ 对应实轴；$-1<x<0$ 对应 $\operatorname{Im}w=\pi,\operatorname{Re}w<0$；$x<-1$ 对应 $\operatorname{Re}w=0,\operatorname{Im}w>\pi$。在 $x=-1$ 的极限为 $\pi\ii$，$x=0$ 为向左无穷远端。该候选与此无界阶梯形边界相容，若原图及 $A,B$ 对应如此，可由无界多边形 SC 定理确认；尚不标记原图题验收。
+\item 原图缺失。若阴影域为半带 $u>0,0<v<\pi$，书后 $z=\cosh w$ 确为到上半平面的双射：$\operatorname{Im}\cosh(u+\ii v)=\sinh u\sin v>0$，且 $\cosh w_1=\cosh w_2$ 只可能 $w_1=\pm w_2+2k\pi\ii$，半带内仅相同点。满射可由 $t=e^w$ 映上半外单位圆域、再经 $(t+t^{-1})/2$ 得出：该映射的虚部为 $(r-r^{-1})\sin\theta/2$，由儒可夫斯基外域逆根唯一性得所求。$w=\pi\ii$ 对应 $-1$、$w=0$ 对应1。需原图确认是否正是该半带及点标记。
+\item 附录II第6、9、12项为图表型题，当前源稿仅有图链接、编号与一条不完整归属的对数式，无法确认三组起讫域和对应点，故保留题号并标待核。可复用本章三点交比、角域幂变换、指数与对数分支及组合映射；在恢复三组图像后逐一确定公式，不能用猜测替代题面。
+\item 取第一象限外部的连续极角 $\theta\in(-3\pi/2,0)$。调和温度仅依赖角度时 $\Delta T=r^{-2}T_{\theta\theta}=0$，边界 $T(0)=100,T(-3\pi/2)=0$，故
+\[
+ T(w)=100+\frac{200}{3\pi}\theta .
+\]
+等温线为从原点出发的射线 $\theta=\frac{3\pi}{200}(T-100)$，$0<T<100$。按提示，从上半 $z$ 平面取 $\arg z\in(0,\pi)$，$w=\ii z^{3/2}$ 双射到该角域，$-1,0,1$ 的边界像依次为 $1,0,\ii$；连续角 $\theta=\frac32\arg z-\frac{3\pi}2$，上半平面温度 $100\arg z/\pi$，复合后同式。原点为边值跳点，不能要求连续；若不限制解在无界域有界，边界条件本身不足以断言唯一。以上为有界调和解。
+\end{enumerate}
+
+\end{document}
