@@ -17,3 +17,6 @@
 - [yang-wenmao-space-analytic-geometry-exercises](../../../../analytic-geometry/books/yang-wenmao-space-analytic-geometry-exercises/main.tex)
 
 [原仓库固定快照](https://github.com/jackxiang0329-source/ruoshui-analytic-geometry/tree/1f60e9974d89f9494da01b16a2d89d96ea490915) · [路径与哈希清单](MIGRATION.json)
+
+
+2026-12-15：逐题验收总表的两个副本亦已按完整 Git blob SHA 核验一致；统一保留 [解析几何验收总表](../../../../analytic-geometry/docs/final-acceptance.tsv)。该表为既有基准记录，不等于当前两个讲义版本完全一致。原迁移映射及历史记录保持原样；整理前副本见[固定快照](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/f7c69b6dad4e30c89e03c3e76f3b1e4ab6b7fed8/mathematics/linear-algebra/docs/final-acceptance.tsv)。
