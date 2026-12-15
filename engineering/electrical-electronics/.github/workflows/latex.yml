@@ -1,0 +1,27 @@
+name: XeLaTeX 编译检查
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 04-exercises-review/01-state-grid-2024
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 TeX Live 和中文字体
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra fonts-noto-cjk latexmk
+      - name: 编译
+        run: latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+      - name: 检查缺字与越界
+        run: '! grep -E "Missing character:|Overfull" main.log'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: state-grid-2024
+          path: 04-exercises-review/01-state-grid-2024/main.pdf
