@@ -1,0 +1,26 @@
+name: MOOCULUS backmatter source integrity
+on:
+  pull_request:
+    paths:
+      - 'translations/mooculus-calculus-zh/**'
+      - '.github/workflows/mooculus-backmatter-qa.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'translations/mooculus-calculus-zh/**'
+      - '.github/workflows/mooculus-backmatter-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  provenance-and-structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify MOOCULUS original Git blob byte hashes
+        run: python3 translations/mooculus-calculus-zh/qa_reader_backmatter_archive.py
+      - name: Verify MOOCULUS editorial and final exercise/answer structure
+        run: |
+          python3 translations/mooculus-calculus-zh/qa_editorial.py
+          python3 translations/mooculus-calculus-zh/qa_remaining_archive.py --verify-only
+          python3 translations/mooculus-calculus-zh/qa_remaining_archive.py qa_remaining_6_final.py

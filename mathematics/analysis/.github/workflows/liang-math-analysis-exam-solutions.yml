@@ -1,0 +1,60 @@
+name: Liang mathematics analysis exam solutions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "exams/liang-math-analysis-exam-solutions/main.tex"
+      - "templates/elegantbook/**"
+      - ".github/workflows/liang-math-analysis-exam-solutions.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: liang-math-analysis-exam-solutions
+  cancel-in-progress: false
+
+jobs:
+  compile-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Compile the Chinese manuscript with XeLaTeX
+        uses: xu-cheng/latex-action@v4
+        env:
+          TEXINPUTS: ".:../books/:../templates/elegantbook//:"
+        with:
+          root_file: liang-math-analysis-exam-solutions/main.tex
+          working_directory: exams
+          latexmk_use_xelatex: true
+          extra_system_packages: "fonts-noto-cjk fonts-liberation fonts-dejavu-core"
+          os: debian
+
+      - name: Archive PDF and compiler log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liang-math-analysis-exam-solutions-xelatex
+          path: |
+            exams/liang-math-analysis-exam-solutions/main.pdf
+            exams/liang-math-analysis-exam-solutions/main.log
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Publish compiled PDF to the repository
+        if: success() && github.ref == 'refs/heads/main'
+        run: |
+          set -eu
+          pdf="exams/liang-math-analysis-exam-solutions/main.pdf"
+          test -s "$pdf"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$pdf"
+          if ! git diff --cached --quiet; then
+            git commit -m "build(math-analysis): publish verified upper-volume PDF [skip ci]"
+            git push origin HEAD:main
+          fi

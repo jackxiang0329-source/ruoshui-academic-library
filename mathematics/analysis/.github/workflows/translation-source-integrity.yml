@@ -1,0 +1,29 @@
+name: Pólya–Szegő and Biler source integrity
+
+on:
+  push:
+    paths:
+      - 'translations/polya-problems-and-theorems-analysis-zh/**'
+      - 'translations/biler-analysis-exercises-zh/**'
+      - 'scripts/verify_biler_bundles.py'
+      - '.github/workflows/translation-source-integrity.yml'
+  pull_request:
+    paths:
+      - 'translations/polya-problems-and-theorems-analysis-zh/**'
+      - 'translations/biler-analysis-exercises-zh/**'
+      - 'scripts/verify_biler_bundles.py'
+      - '.github/workflows/translation-source-integrity.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Pólya–Szegő consolidated sources and edition inputs
+        run: python3 translations/polya-problems-and-theorems-analysis-zh/qa_verify_consolidation.py
+      - name: Verify Biler’s SHA-archived TeX inputs
+        run: python3 scripts/verify_biler_bundles.py

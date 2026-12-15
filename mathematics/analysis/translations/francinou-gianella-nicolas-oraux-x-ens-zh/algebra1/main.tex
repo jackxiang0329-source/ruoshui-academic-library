@@ -1,0 +1,69 @@
+\documentclass[lang=cn,color=blue,openany,bibtex,math=cm]{elegantbook}
+\usepackage{amsmath,amssymb}
+\title{X--ENS 数学口试习题集}
+\subtitle{代数第一卷}
+\author{Serge Francinou \quad Hervé Gianella \quad Serge Nicolas}
+\newcommand{\XExercise}[1]{\subsection*{#1}}
+\newcommand{\XSolution}{\par\noindent\textbf{解答.}\quad}
+\allowdisplaybreaks[2]
+\begin{document}
+\maketitle
+\tableofcontents
+\chapter{组合数学}
+\XExercise{1.1 斐波那契数（综合理工学院）}
+设 $a_n$ 为用 $1\times2$ 多米诺骨牌铺满 $2\times n$ 棋盘的方法数。证明充分大的 $n$ 满足
+\[
+a_n=\left\lfloor\frac12+\frac1{\sqrt5}
+\left(\frac{1+\sqrt5}{2}\right)^{n+1}\right\rfloor.
+\]
+\XSolution 令 $a_0=1,a_1=1$。最右列或者由一块竖放骨牌覆盖，或者由两块横放骨牌覆盖；后一情形必须同时占用倒数第二列。两类互斥且穷尽，因此 $a_n=a_{n-1}+a_{n-2}$（$n\ge2$）。
+令 $\phi=(1+\sqrt5)/2,\ \psi=(1-\sqrt5)/2$。由特征方程及初值，
+\[
+a_n=\frac{\phi^{n+1}-\psi^{n+1}}{\sqrt5}.
+\]
+因为 $|\psi|<1$，对所有 $n\ge0$ 均有 $|\psi^{n+1}|/\sqrt5<1/2$。所以 $\phi^{n+1}/\sqrt5$ 与整数 $a_n$ 的距离严格小于 $1/2$，从而得到所求取整公式，事实上对所有 $n\ge0$ 均成立。
+\XExercise{1.2 错排数（1）（综合理工学院）}
+\begin{enumerate}
+\item 对 $0\le p\le n$，计算 $\sum_{k=0}^p(-1)^k\binom nk\binom{n-k}{p-k}$。
+\item 设 $D_n$ 为 $n$ 元集合的无不动点置换数，$D_0=1$。证明 $\sum_{k=0}^n\binom nkD_{n-k}=n!$。
+\item 证明 $D_n=n!\sum_{k=0}^n(-1)^k/k!$。
+\end{enumerate}
+\XSolution 第一问利用 $\binom nk\binom{n-k}{p-k}=\binom np\binom pk$，故和为 $\binom np(1-1)^p$，即 $p=0$ 时为 $1$，其余为 $0$。
+第二问按恰有 $k$ 个不动点划分全部置换：选出不动点有 $\binom nk$ 种，剩余元素必须错排，有 $D_{n-k}$ 种。
+第三问由第二问及有限求和换序，
+\[
+\begin{aligned}
+\sum_{k=0}^n(-1)^k\binom nk(n-k)!
+&=\sum_{p=0}^n D_{n-p}\sum_{k=0}^p
+(-1)^k\binom nk\binom{n-k}{p-k}\\
+&=D_n.
+\end{aligned}
+\]
+左侧即 $n!\sum_{k=0}^n(-1)^k/k!$。
+\XExercise{1.3 错排数（2）（综合理工学院）}
+计算 $\sum_{k=0}^n\binom nk D_k$；研究指数生成函数 $D(z)=\sum_{k\ge0}D_kz^k/k!$ 的收敛半径与和函数，并证明 $D_n=\lfloor n!/e+1/2\rfloor$。
+\XSolution 由上题，第一问等于 $n!$。由于 $0\le D_k/k!\le1$，收敛半径至少为 $1$。在 $|z|<1$ 内绝对收敛的柯西乘积给出
+\[
+e^zD(z)=\sum_{n\ge0}\frac{z^n}{n!}
+\sum_{k=0}^n\binom nkD_k=\frac1{1-z},
+\quad D(z)=\frac{e^{-z}}{1-z}.
+\]
+沿实轴 $z\uparrow1$ 时右端无界，所以收敛半径恰为 $1$。
+交错级数余项估计给出
+$|D_n-n!/e|<1/(n+1)$。当 $n\ge1$ 时严格小于或等于界 $1/2$，实际误差严格小于 $1/2$；$n=0$ 时 $D_0=1$，而 $\lfloor 1/e+1/2\rfloor=0$，故取整结论须限定 $n\ge1$。
+\XExercise{1.4 错排数（3）（综合理工学院）}
+证明 $D_{n+1}=n(D_n+D_{n-1})$（$n\ge2$），推出 $D_n=nD_{n-1}+(-1)^n$，并恢复显式公式。
+\XSolution 设 $\sigma(n+1)=k$，有 $n$ 种选择。若 $\sigma(k)=n+1$，删去这个二循环后余下 $n-1$ 个元素错排。否则设 $\sigma(j)=n+1$，删去 $n+1$ 并令 $j$ 的像改为 $k$，得到 $n$ 元错排；因为 $j\ne k$，不会制造不动点。反之在任一 $n$ 元错排中找到 $k$ 的原像，将 $n+1$ 插入该位置，即恢复原置换。于是得到递推式。
+设 $E_n=D_n-nD_{n-1}$，则 $E_{n+1}=-E_n$。由 $D_0=1,D_1=0,D_2=1$ 得 $E_1=-1,E_2=1$，因此 $E_n=(-1)^n$（$n\ge1$）。除以 $n!$ 并逐项累加，即得 $D_n/n!=\sum_{k=0}^n(-1)^k/k!$。
+\XExercise{1.5 卡特兰数（综合理工学院）}
+对 $n$ 个依次排列的元素，在不预设结合律时，求完全括号化的方式数。
+\XSolution 原题所问不同乘积值的数目依赖于具体运算；按原解，所求为可能的完全括号化数，亦为所有运算上的最大可能值。记该数为 $c_n$。末次运算将序列分成长度 $k$ 和 $n-k$ 的两段，故 $c_1=1$ 且
+\[
+c_n=\sum_{k=1}^{n-1}c_kc_{n-k}.
+\]
+形式幂级数 $C(t)=\sum_{n\ge1}c_nt^n$ 满足 $C=t+C^2$。取常数项为零的解 $C=(1-\sqrt{1-4t})/2$。用广义二项式定理取系数，
+\[
+c_n=\frac1n\binom{2n-2}{n-1}.
+\]
+在自由非结合代数的形式表达式集合上，不同括号化确实对应不同表达式；若具体运算满足额外恒等式，则实际不同值可能更少。
+\end{document}

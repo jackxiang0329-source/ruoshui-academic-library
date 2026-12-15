@@ -1,0 +1,96 @@
+name: Graduate mathematics — independent analysis & algebra PDFs
+
+on:
+  push:
+    branches: [main, "refactor/**"]
+    paths:
+      - "exams/graduate-entrance-problems/**"
+      - "scripts/check_graduate_entrance_project.py"
+      - "scripts/check_boshi_15pass_all.py"
+      - "docs/BOSHI_*.md"
+      - "books/common/**"
+      - "templates/elegantbook/**"
+      - ".github/workflows/graduate-entrance-problems.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: graduate-mathematics
+  cancel-in-progress: false
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check all 3,003 source IDs, two masters and independent chapters
+        run: python3 scripts/check_graduate_entrance_project.py
+
+      - name: Check all 15 Boshi source batches and school provenance
+        run: python3 scripts/check_boshi_15pass_all.py --all
+
+      - name: Compile mathematical analysis independently
+        uses: xu-cheng/latex-action@v4
+        env:
+          TEXINPUTS: '.:../books/:../templates/elegantbook//:'
+        with:
+          root_file: graduate-entrance-problems/analysis.tex
+          working_directory: exams
+          latexmk_use_xelatex: true
+          extra_system_packages: 'fonts-noto-cjk fonts-liberation fonts-dejavu-core'
+          os: debian
+
+      - name: Compile higher algebra independently
+        uses: xu-cheng/latex-action@v4
+        env:
+          TEXINPUTS: '.:../books/:../templates/elegantbook//:'
+        with:
+          root_file: graduate-entrance-problems/algebra.tex
+          working_directory: exams
+          latexmk_use_xelatex: true
+          extra_system_packages: 'fonts-noto-cjk fonts-liberation fonts-dejavu-core'
+          os: debian
+
+      - name: Archive both PDFs and build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: graduate-entrance-analysis-algebra
+          path: |
+            exams/graduate-entrance-problems/analysis.pdf
+            exams/graduate-entrance-problems/algebra.pdf
+            exams/graduate-entrance-problems/analysis.log
+            exams/graduate-entrance-problems/algebra.log
+            exams/analysis.pdf
+            exams/algebra.pdf
+            exams/analysis.log
+            exams/algebra.log
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Publish the two distinct reading PDFs on main only
+        if: success() && github.ref == 'refs/heads/main'
+        run: |
+          set -eu
+          for book in analysis algebra; do
+            if test -s "exams/graduate-entrance-problems/$book.pdf"; then
+              src="exams/graduate-entrance-problems/$book.pdf"
+            elif test -s "exams/$book.pdf"; then
+              src="exams/$book.pdf"
+            else
+              echo "Missing $book.pdf despite successful latex action" >&2
+              exit 1
+            fi
+            dest="exams/graduate-entrance-problems/$book.pdf"
+            if test "$src" != "$dest"; then cp "$src" "$dest"; fi
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f exams/graduate-entrance-problems/analysis.pdf exams/graduate-entrance-problems/algebra.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "build(exams): publish separately compiled analysis and algebra [skip ci]"
+            git push origin HEAD:main
+          fi

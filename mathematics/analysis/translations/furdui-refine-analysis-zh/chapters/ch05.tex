@@ -1,0 +1,865 @@
+% --- BEGIN ORIGINAL ch05.tex ---
+% ============================================================
+% 第 5 章 偏导数及其应用
+% 5.1 节 偏导数、Jacobi 与 Hessian 矩阵、微分算子：题 5.1–5.27
+% ============================================================
+\chapter{偏导数及其应用}
+
+\begin{quote}
+“如果我重新开始学习，我会遵从柏拉图的建议，从数学开始。”
+——伽利略·伽利雷（1564–1642）
+\end{quote}
+
+本章汇集了关于偏导数及其应用、Jacobi 矩阵与 Hessian 矩阵、微分算子、链式法则、齐次函数与 Euler 恒等式、二元函数的 Taylor 公式，以及多元函数极值的问题。
+
+\section{偏导数、Jacobi 矩阵与 Hessian 矩阵、微分算子}
+
+\problink{pr}{5.1}计算下列函数的一阶偏导数：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f(x,y)=\sin\!\left(\cos\!\left(xy^{2}+2x-y+10\right)\right)$;
+  \item $f(x,y)=\ln\!\left(\sin^{2}(xy)+1\right)$;
+  \item $f(x,y,z)=\ln\!\left(x^{y}y^{z}z^{x}\right)$，$x,y,z>0$;
+  \item $f(x,y,z)=\e^{xyz}\cos^{2}(x-yz)$;
+  \item $f(x,y,z)=(xy)^{z}$，$x,y>0$;
+  \item $f(x,y,z)=x^{yz}$，$x>0$;
+  \item $f(x,y,z)=x^{y^{z}}$，$x,y>0$.
+\end{enumerate}
+
+\problink{pr}{5.2}计算下列函数的一阶与二阶偏导数：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f(x,y)=\ln(xy+1)$，$xy+1>0$;
+  \item $f(x,y)=(x-y)\cos(xy)$;
+  \item $f(x,y)=\left(x^{2}+y^{2}\right)\arctan\dfrac{x}{y}$，$y\neq 0$;
+  \item $f(x,y,z)=\e^{x^{2}y}\sin(x-z)$;
+  \item $f(x,y,z)=\dfrac{y\e^{-z}}{xy-1}$，$xy-1\neq 0$;
+  \item $f(x,y,z)=\dfrac{x-y}{xz-1}$，$xz-1\neq 0$;
+  \item $f(x,y,z)=\dfrac{xz}{yz-1}$，$yz-1\neq 0$;
+  \item $f(x,y,z)=\dfrac{\sin(x-y)}{\cos(y-z)}$，$y-z\neq\dfrac{\pi}{2}+k\pi$，$k\in\Z$.
+\end{enumerate}
+
+\problink{pr}{5.3}\hyperlink{bib.3}{[3}，p.~225]，\hyperlink{bib.96}{[96}，p.~98，99]，\hyperlink{bib.143}{[143}，p.~72]设 $f\colon\R^{2}\to\R$ 为如下定义的函数：
+\[
+f(x,y)=
+\begin{cases}
+\dfrac{xy\left(x^{2}-y^{2}\right)}{x^{2}+y^{2}}, & \text{若 }(x,y)\neq(0,0),\\[6pt]
+0, & \text{若 }(x,y)=(0,0).
+\end{cases}
+\]
+证明：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f$ 属于 $C^{1}$ 类;
+  \item $\dfrac{\partial^{2}f}{\partial y\partial x}(0,0)=-1$，$\dfrac{\partial^{2}f}{\partial x\partial y}(0,0)=1$;
+  \item $f$ 不满足 Schwarz 定理的条件.
+\end{enumerate}
+
+\problink{pr}{5.4}\hyperlink{bib.143}{[143}，p.~73]设 $f\colon\R^{2}\to\R$ 为如下定义的函数：
+\[
+f(x,y)=
+\begin{cases}
+x^{2}\arctan\dfrac{y}{x}-y^{2}\arctan\dfrac{x}{y}, & \text{若 }xy\neq 0,\\[6pt]
+0, & \text{若 }xy=0.
+\end{cases}
+\]
+证明：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f$ 属于 $C^{1}$ 类;
+  \item $\dfrac{\partial^{2}f}{\partial y\partial x}(0,0)=-1$，$\dfrac{\partial^{2}f}{\partial x\partial y}(0,0)=1$;
+  \item $f$ 不满足 Schwarz 定理的条件.
+\end{enumerate}
+
+\problink{pr}{5.5}设 $A=\left\{(x,y)\in\R^{2}\mid y\neq 0\right\}$ 且 $f\colon A\to\R$，$f(x,y)=xy-x\e^{\frac{x}{y}}$。证明：对所有 $(x,y)\in A$，下列等式成立：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $x\dfrac{\partial f}{\partial x}(x,y)+y\dfrac{\partial f}{\partial y}(x,y)=xy+f(x,y)$;
+  \item $x^{2}\dfrac{\partial^{2}f}{\partial x^{2}}(x,y)+2xy\dfrac{\partial^{2}f}{\partial y\partial x}(x,y)+y^{2}\dfrac{\partial^{2}f}{\partial y^{2}}(x,y)=2xy$.
+\end{enumerate}
+
+\problink{pr}{5.6}设 $A=\left\{(x,y)\in\R^{2}\mid xy\neq 0\right\}$ 且 $f\colon A\to\R$，$f(x,y)=\dfrac{x}{y^{3}}\e^{-\frac{y}{x}}$。计算 $L(f)=x\dfrac{\partial f}{\partial x}+y\dfrac{\partial f}{\partial y}$ 与 $L\bigl(L(f)\bigr)$。
+
+\problink{pr}{5.7}设 $A=\left\{(x,y,z)\in\R^{3}\mid x-yz\neq 0\right\}$ 且 $f\colon A\to\R$，$f(x,y,z)=\dfrac{xy-z}{x-yz}$。证明：对所有 $(x,y,z)\in A$，下列等式成立：
+\[
+(x-yz)^{2}\frac{\partial^{2}f}{\partial z\partial y}(x,y,z)-2xf(x,y,z)=0.
+\]
+
+\problink{pr}{5.8}设 $A=\left\{(x,y,z)\in\R^{3}\mid x^{3}+y^{3}+z^{3}-3xyz>0\right\}$ 且 $f,g,h\colon A\to\R$ 为如下定义的函数：
+\[
+f(x,y,z)=\ln\!\left(x^{3}+y^{3}+z^{3}-3xyz\right),\qquad g(x,y,z)=f^{2}(x,y,z),\qquad h(x,y,z)=f^{3}(x,y,z).
+\]
+证明：对所有 $(x,y,z)\in A$，下列等式成立：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f'_{x}(x,y,z)+f'_{y}(x,y,z)+f'_{z}(x,y,z)=\dfrac{3}{x+y+z}$;
+  \item $\bigl(f'_{x}(x,y,z)\bigr)^{3}+\bigl(f'_{y}(x,y,z)\bigr)^{3}+\bigl(f'_{z}(x,y,z)\bigr)^{3}-3f'_{x}(x,y,z)f'_{y}(x,y,z)f'_{z}(x,y,z)=\dfrac{27}{x^{3}+y^{3}+z^{3}-3xyz}$;
+  \item $\dfrac{\partial^{3}f}{\partial x^{3}}(x,y,z)+\dfrac{\partial^{3}f}{\partial y^{3}}(x,y,z)+\dfrac{\partial^{3}f}{\partial z^{3}}(x,y,z)-3\dfrac{\partial^{3}f}{\partial z\partial y\partial x}(x,y,z)=0$;
+  \item $\dfrac{\partial^{3}g}{\partial x^{3}}(x,y,z)+\dfrac{\partial^{3}g}{\partial y^{3}}(x,y,z)+\dfrac{\partial^{3}g}{\partial z^{3}}(x,y,z)-3\dfrac{\partial^{3}g}{\partial z\partial y\partial x}(x,y,z)=0$;
+  \item $\dfrac{\partial^{3}h}{\partial x^{3}}(x,y,z)+\dfrac{\partial^{3}h}{\partial y^{3}}(x,y,z)+\dfrac{\partial^{3}h}{\partial z^{3}}(x,y,z)-3\dfrac{\partial^{3}h}{\partial z\partial y\partial x}(x,y,z)=\dfrac{162}{x^{3}+y^{3}+z^{3}-3xyz}$.
+\end{enumerate}
+
+\begin{note}[注记 5.1]\label{note:5.1}若 $n\in\N$ 且 $\phi\colon A\to\R$，$\phi(x,y,z)=f^{n}(x,y,z)$，则
+\[
+\frac{\partial^{3}\phi}{\partial x^{3}}(x,y,z)+\frac{\partial^{3}\phi}{\partial y^{3}}(x,y,z)+\frac{\partial^{3}\phi}{\partial z^{3}}(x,y,z)-3\frac{\partial^{3}\phi}{\partial z\partial y\partial x}(x,y,z)=\frac{27n(n-1)(n-2)f^{n-3}(x,y,z)}{x^{3}+y^{3}+z^{3}-3xyz}.
+\]
+\end{note}
+
+\problink{pr}{5.9}设 $n\geq 0$ 且 $f\colon\R^{2}\to\R$，$f(x,y)=\left(x^{n}+y^{n}\right)\e^{x+y}$。计算 $\dfrac{\partial^{2n}f}{\partial y^{n}\partial x^{n}}(x,y)$。
+
+\problink{pr}{5.10}设 $n\geq 0$ 且 $f\colon\R^{2}\to\R$，$f(x,y)=\dfrac{xy}{(1+x^{2})^{2}(1+y^{2})^{2}}$。计算 $\dfrac{\partial^{2n}f}{\partial y^{n}\partial x^{n}}(0,0)$。
+
+\problink{pr}{5.11}设 $A=\left\{(x,y)\in\R^{2}\mid xy+1\neq 0\right\}$ 且 $f\colon A\to\R$，$f(x,y)=\dfrac{1}{xy+1}$。
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 证明
+  \[
+  \frac{\partial^{2n}f}{\partial y^{n}\partial x^{n}}(0,0)=(-1)^{n}(n!)^{2},\qquad n\geq 0.
+  \]
+  \item 设 $A=\left\{(x,y,z)\in\R^{3}\mid xyz+1\neq 0\right\}$ 且 $f\colon A\to\R$，$f(x,y,z)=\dfrac{1}{xyz+1}$。证明
+  \[
+  \frac{\partial^{3n}f}{\partial z^{n}\partial y^{n}\partial x^{n}}(0,0,0)=(-1)^{n}(n!)^{3},\qquad n\geq 0.
+  \]
+\end{enumerate}
+
+\begin{note}[注记 5.2]\label{note:5.2}设 $k\in\N$，$k\geq 2$，$A=\left\{(x_{1},x_{2},\ldots,x_{k})\in\R^{k}\mid x_{1}x_{2}\cdots x_{k}+1\neq 0\right\}$，且
+\[
+f\colon A\to\R,\qquad f(x_{1},x_{2},\ldots,x_{k})=\frac{1}{x_{1}x_{2}\cdots x_{k}+1}.
+\]
+下列等式成立：
+\[
+\frac{\partial^{kn}f}{\partial x_{k}^{n}\partial x_{k-1}^{n}\cdots\partial x_{1}^{n}}(0,0,\ldots,0)=(-1)^{n}(n!)^{k},\qquad n\geq 0.
+\]
+\end{note}
+
+\problink{pr}{5.12}设 $f,g\colon\R^{2}\to\R$，$f(x,y)=\e^{x+y}\sin(x+y)$，$g(x,y)=\e^{x+y}\cos(x+y)$。证明：对所有 $n\geq 0$ 与 $(x,y)\in\R^{2}$，有：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $\left(\dfrac{\partial^{n}f}{\partial x^{n}}(x,y)\right)^{2}+\left(\dfrac{\partial^{n}f}{\partial y^{n}}(x,y)\right)^{2}+\left(\dfrac{\partial^{n}g}{\partial x^{n}}(x,y)\right)^{2}+\left(\dfrac{\partial^{n}g}{\partial y^{n}}(x,y)\right)^{2}=2^{n+1}\e^{2(x+y)}$;
+  \item $\left(\dfrac{\partial^{2n}f}{\partial y^{n}\partial x^{n}}(x,y)\right)^{2}+\left(\dfrac{\partial^{2n}g}{\partial y^{n}\partial x^{n}}(x,y)\right)^{2}=2^{2n}\e^{2(x+y)}$.
+\end{enumerate}
+
+设 $A\subseteq\R^{n}$，$a\in\operatorname{int}(A)$，$f\colon A\to\R^{m}$，$f=(f_{1},f_{2},\ldots,f_{m})$ 为在 $a$ 处具有一阶偏导数的函数。下述具有 $m$ 行 $n$ 列的矩阵
+\[
+J(f)(a)=
+\begin{pmatrix}
+\dfrac{\partial f_{1}}{\partial x_{1}}(a) & \dfrac{\partial f_{1}}{\partial x_{2}}(a) & \cdots & \dfrac{\partial f_{1}}{\partial x_{n}}(a)\\[6pt]
+\dfrac{\partial f_{2}}{\partial x_{1}}(a) & \dfrac{\partial f_{2}}{\partial x_{2}}(a) & \cdots & \dfrac{\partial f_{2}}{\partial x_{n}}(a)\\[6pt]
+\vdots & \vdots & \ddots & \vdots\\[4pt]
+\dfrac{\partial f_{m}}{\partial x_{1}}(a) & \dfrac{\partial f_{m}}{\partial x_{2}}(a) & \cdots & \dfrac{\partial f_{m}}{\partial x_{n}}(a)
+\end{pmatrix}
+\]
+称为 $f$ 在 $a$ 处的 \textbf{Jacobi 矩阵}。
+
+若 $m=n$，则 Jacobi 矩阵的行列式称为 \textbf{函数行列式}或\textbf{Jacobi 行列式}
+\[
+\frac{D(f_{1},f_{2},\ldots,f_{n})}{D(x_{1},x_{2},\ldots,x_{n})}(a)=
+\det
+\begin{pmatrix}
+\dfrac{\partial f_{1}}{\partial x_{1}}(a) & \dfrac{\partial f_{1}}{\partial x_{2}}(a) & \cdots & \dfrac{\partial f_{1}}{\partial x_{n}}(a)\\[6pt]
+\dfrac{\partial f_{2}}{\partial x_{1}}(a) & \dfrac{\partial f_{2}}{\partial x_{2}}(a) & \cdots & \dfrac{\partial f_{2}}{\partial x_{n}}(a)\\[6pt]
+\vdots & \vdots & \ddots & \vdots\\[4pt]
+\dfrac{\partial f_{n}}{\partial x_{1}}(a) & \dfrac{\partial f_{n}}{\partial x_{2}}(a) & \cdots & \dfrac{\partial f_{n}}{\partial x_{n}}(a)
+\end{pmatrix}.
+\]
+
+设 $A\subseteq\R^{n}$，$a\in\operatorname{int}(A)$，$f\colon A\to\R$ 为在 $a$ 处具有二阶偏导数的函数。下述 $n$ 阶方阵
+\[
+H(f)(a)=
+\begin{pmatrix}
+\dfrac{\partial^{2}f}{\partial x_{1}^{2}}(a) & \dfrac{\partial^{2}f}{\partial x_{2}\partial x_{1}}(a) & \cdots & \dfrac{\partial^{2}f}{\partial x_{n}\partial x_{1}}(a)\\[6pt]
+\dfrac{\partial^{2}f}{\partial x_{1}\partial x_{2}}(a) & \dfrac{\partial^{2}f}{\partial x_{2}^{2}}(a) & \cdots & \dfrac{\partial^{2}f}{\partial x_{n}\partial x_{2}}(a)\\[6pt]
+\vdots & \vdots & \ddots & \vdots\\[4pt]
+\dfrac{\partial^{2}f}{\partial x_{1}\partial x_{n}}(a) & \dfrac{\partial^{2}f}{\partial x_{2}\partial x_{n}}(a) & \cdots & \dfrac{\partial^{2}f}{\partial x_{n}^{2}}(a)
+\end{pmatrix}
+\]
+称为 $f$ 在 $a$ 处的 \textbf{Hessian 矩阵}。
+
+\problink{pr}{5.13}设 $f\colon\R^{2}\to\R^{3}$，$f(x,y)=\bigl(x-\cos y,\arctan(xy),\sin(\pi x-y)\bigr)$。求矩阵 $J(f)(1,0)$。
+
+\problink{pr}{5.14}设 $f\colon\R^{3}\to\R^{2}$，$f(x,y,z)=\bigl(\ln\!\bigl(\e^{xy-z}+1\bigr),(x^{2}+1)yz\bigr)$。求矩阵 $J(f)(-1,1,-1)$。
+
+\problink{pr}{5.15}\textbf{平面中的极坐标。}若 $x=\rho\cos\theta$，$y=\rho\sin\theta$，计算 $\dfrac{D(x,y)}{D(\rho,\theta)}$。
+
+\problink{pr}{5.16}\textbf{空间中的极坐标。}若
+\[
+x=\rho\sin\phi\cos\theta,\qquad y=\rho\sin\phi\sin\theta,\qquad z=\rho\cos\phi,
+\]
+计算 $\dfrac{D(x,y,z)}{D(\rho,\phi,\theta)}$。
+
+\problink{pr}{5.17}若 $x=\dfrac{u}{\sqrt{1-u^{2}-v^{2}}}$，$y=\dfrac{v}{\sqrt{1-u^{2}-v^{2}}}$，$u^{2}+v^{2}<1$，计算 $\dfrac{D(x,y)}{D(u,v)}$。
+
+\problink{pr}{5.18}若
+\[
+x=u^{2}+v^{2}+w^{2},\qquad y=u^{3}+v^{3}+w^{3},\qquad z=u^{4}+v^{4}+w^{4},
+\]
+计算 $\dfrac{D(x,y,z)}{D(u,v,w)}$。
+
+\problink{pr}{5.19}设 $f\colon(0,\infty)\times\R\to\R$，$f(x,y)=x^{y}$。计算 $H(f)(1,-1)$。
+
+\problink{pr}{5.20}设 $A=\left\{(x,y,z)\in\R^{3}\mid z-x\neq 0\right\}$ 且 $f\colon A\to\R$，$f(x,y,z)=\dfrac{y-z}{z-x}$。计算 $H(f)(1,-1,0)$。
+
+设 $\varnothing\neq A\subseteq\R^{3}$ 为开集。我们考虑如下函数集：
+\begin{align*}
+\mathcal{F} &=\{f\mid f\colon A\to\R\},\\
+\mathcal{F}_{1} &=\{f\mid f\colon A\to\R\text{ 在 }A\text{ 上具有一阶偏导数}\},\\
+\mathcal{F}_{2} &=\{f\mid f\colon A\to\R\text{ 在 }A\text{ 上具有二阶偏导数}\},\\
+\mathcal{V} &=\{F\mid F\colon A\to\R^{3}\},\\
+\mathcal{V}_{1} &=\{F\mid F=(P,Q,R)\colon A\to\R^{3}\text{，其中 }P,Q,R\text{ 在 }A\text{ 上具有一阶偏导数}\}.
+\end{align*}
+我们定义如下微分算子：
+\begin{itemize}[itemsep=2pt]
+  \item 梯度 $\nabla\colon\mathcal{F}_{1}\to\mathcal{V}$，
+  \[
+  \nabla f=\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y},\frac{\partial f}{\partial z}\right);
+  \]
+  \item 散度 $\operatorname{div}\colon\mathcal{V}_{1}\to\mathcal{F}$，
+  \[
+  \operatorname{div}F=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z},\qquad F=(P,Q,R);
+  \]
+  \item 旋度 $\operatorname{rot}\colon\mathcal{V}_{1}\to\mathcal{V}$，
+  \[
+  \operatorname{rot}F=\left(\frac{\partial R}{\partial y}-\frac{\partial Q}{\partial z},\frac{\partial P}{\partial z}-\frac{\partial R}{\partial x},\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right);
+  \]
+  \item Laplace 算子 $\Delta\colon\mathcal{F}_{2}\to\mathcal{F}$，
+  \[
+  \Delta f=\frac{\partial^{2}f}{\partial x^{2}}+\frac{\partial^{2}f}{\partial y^{2}}+\frac{\partial^{2}f}{\partial z^{2}}.
+  \]
+\end{itemize}
+旋度也称为 curl。
+
+\begin{note}[注记 5.3]\label{note:5.3}设 $A\subseteq\R^{n}$，$a\in\operatorname{int}(A)$，$f\colon A\to\R$ 在 $a$ 处具有一阶偏导数。函数 $f$ 在 $a$ 处的梯度定义为
+\[
+\nabla f(a)=\left(\frac{\partial f}{\partial x_{1}}(a),\frac{\partial f}{\partial x_{2}}(a),\ldots,\frac{\partial f}{\partial x_{n}}(a)\right).
+\]
+若 $f$ 在 $a$ 处具有二阶偏导数，则
+\[
+H(f)(a)=J(\nabla f)(a).
+\]
+此外，$f$ 在 $a$ 处的 Laplace 算子为
+\[
+\Delta f(a)=\frac{\partial^{2}f}{\partial x_{1}^{2}}(a)+\frac{\partial^{2}f}{\partial x_{2}^{2}}(a)+\cdots+\frac{\partial^{2}f}{\partial x_{n}^{2}}(a).
+\]
+\end{note}
+
+\problink{pr}{5.21}设 $f\colon\R^{3}\to\R$，$f(x,y,z)=\arctan(xyz)$。计算 $\nabla f$ 与 $\Delta f=\operatorname{div}(\nabla f)$。
+
+\problink{pr}{5.22}设 $f\colon\R^{3}\setminus\{(0,0,0)\}\to\R$，$f(x,y,z)=\ln\dfrac{1}{\sqrt{x^{2}+y^{2}+z^{2}}}$。计算 $\nabla f$ 与 $\Delta f=\operatorname{div}(\nabla f)$。
+
+\problink{pr}{5.23}设 $f\in C^{2}\!\left(\R^{3},\R\right)$。证明 $\operatorname{rot}(\nabla f)=0$。
+
+\problink{pr}{5.24}设 $f\colon\R^{3}\to\R$ 为如下定义的函数：
+\[
+f(x,y,z)=\frac{1}{3}\left(x^{3}+y^{3}+z^{3}\right)+\frac{3}{2}\left(x^{2}+y^{2}+z^{2}\right)+9(x+y+z).
+\]
+求所有使 $\nabla f(x,y,z)=\left(y^{3},z^{3},x^{3}\right)$ 的点 $(x,y,z)\in\R^{3}$。
+
+\problink{pr}{5.25}设 $f\colon\R^{3}\to\R$，$f(x,y,z)=\dfrac{1}{2}(x+y+z)^{2}+xyz$。求所有使 $\nabla f(x,y,z)=(x+3,y+8,z+15)$ 的点 $(x,y,z)\in(-1,\infty)^{3}$。
+
+\problink{pr}{5.26}设 $F\colon\R^{3}\to\R^{3}$，$F(x,y,z)=\bigl(x-y+z,xy-\e^{z},\arctan(x-yz)\bigr)$。计算 $\operatorname{div}F$ 与 $\operatorname{rot}F$。
+
+\problink{pr}{5.27}设 $F\colon\R^{3}\to\R^{3}$，$F(x,y,z)=\bigl(x\cos(yz),y\e^{xz},\sin(xyz)\bigr)$。计算 $\operatorname{div}F$ 与 $\operatorname{rot}F$。
+% --- END ORIGINAL ch05.tex ---
+
+% --- BEGIN ORIGINAL ch05b.tex ---
+% ============================================================
+% 第 5 章 偏导数及其应用（续）
+% 5.2 节 链式法则：题 5.28–5.37
+% 含链式法则理论框与 3 个计算示例
+% ============================================================
+\section{链式法则}
+
+\textbf{链式法则。}
+
+\textbf{I.} 设 $\varnothing\neq A\subseteq\R^{n}$ 为开集，$J\subseteq\R$ 为开区间，$f\in C^{1}(A,\R)$，且 $u_{i}\colon J\to\R$，$i\in\{1,\ldots,n\}$ 为在 $J$ 上可导的函数，满足 $\bigl(u_{1}(x),\ldots,u_{n}(x)\bigr)\in A$，对所有 $x\in J$ 成立。则函数 $F\colon J\to\R$，$F(x)=f\bigl(u_{1}(x),\ldots,u_{n}(x)\bigr)$ 在 $J$ 上可导，且
+\[
+F'(x)=\sum_{i=1}^{n}f'_{u_{i}}\bigl(u_{1}(x),\ldots,u_{n}(x)\bigr)\cdot u'_{i}(x),\qquad x\in J.
+\]
+\textbf{$n=2$ 的情形.}设 $\varnothing\neq A\subseteq\R^{2}$ 为开集，$J\subseteq\R$ 为开区间，$f\in C^{1}(A,\R)$，且 $u,v\colon J\to\R$ 为在 $J$ 上可导的函数，满足 $\bigl(u(x),v(x)\bigr)\in A$，对所有 $x\in J$ 成立。则函数 $F\colon J\to\R$，$F(x)=f\bigl(u(x),v(x)\bigr)$ 在 $J$ 上可导，且
+\[
+F'(x)=f'_{u}\bigl(u(x),v(x)\bigr)\cdot u'(x)+f'_{v}\bigl(u(x),v(x)\bigr)\cdot v'(x),\qquad x\in J.
+\]
+
+\textbf{II.} 设 $I\subseteq\R$ 为开区间，$\varnothing\neq B\subseteq\R^{m}$ 为开集，$f\colon I\to\R$ 为在 $I$ 上可导的函数，且 $u\colon B\to\R$ 为在 $B$ 上具有一阶偏导数的函数，满足 $u(x_{1},\ldots,x_{m})\in I$，对所有 $(x_{1},\ldots,x_{m})\in B$ 成立。则函数 $F\colon B\to\R$，$F(x_{1},\ldots,x_{m})=f\bigl(u(x_{1},\ldots,x_{m})\bigr)$ 在 $B$ 上具有一阶偏导数，且对 $j\in\{1,\ldots,m\}$，有
+\[
+F'_{x_{j}}(x_{1},\ldots,x_{m})=f'\bigl(u(x_{1},\ldots,x_{m})\bigr)\cdot u'_{x_{j}}(x_{1},\ldots,x_{m}),\qquad (x_{1},\ldots,x_{m})\in B.
+\]
+\textbf{$m=2$ 的情形.}设 $I\subseteq\R$ 为开区间，$\varnothing\neq B\subseteq\R^{2}$ 为开集，$f\colon I\to\R$ 为在 $I$ 上可导的函数，且 $u\colon B\to\R$ 为在 $B$ 上具有一阶偏导数的函数，满足 $u(x,y)\in I$，对所有 $(x,y)\in B$ 成立。则函数 $F\colon B\to\R$，$F(x,y)=f\bigl(u(x,y)\bigr)$ 在 $B$ 上具有一阶偏导数，且
+\[
+F'_{x}(x,y)=f'\bigl(u(x,y)\bigr)\cdot u'_{x}(x,y),\qquad F'_{y}(x,y)=f'\bigl(u(x,y)\bigr)\cdot u'_{y}(x,y),\qquad (x,y)\in B.
+\]
+
+\textbf{III.} 设 $\varnothing\neq A\subseteq\R^{n}$，$\varnothing\neq B\subseteq\R^{m}$ 为开集，$f\in C^{1}(A,\R)$，且 $u_{1},\ldots,u_{n}\colon B\to\R$ 为在 $B$ 上具有一阶偏导数的函数，满足 $\bigl(u_{1}(x),\ldots,u_{n}(x)\bigr)\in A$，对所有 $x=(x_{1},\ldots,x_{m})\in B$ 成立。则函数 $F\colon B\to\R$，$F(x)=f\bigl(u_{1}(x),\ldots,u_{n}(x)\bigr)$ 在 $B$ 上具有一阶偏导数，且对 $j\in\{1,\ldots,m\}$，有
+\[
+F'_{x_{j}}(x)=\sum_{i=1}^{n}f'_{u_{i}}\bigl(u_{1}(x),\ldots,u_{n}(x)\bigr)\cdot(u_{i})'_{x_{j}}(x),\qquad x=(x_{1},\ldots,x_{m})\in B.
+\]
+\textbf{$m=n=2$ 的情形.}设 $\varnothing\neq A,B\subseteq\R^{2}$ 为开集，$f\in C^{1}(A,\R)$，且 $u,v\colon B\to\R$ 为在 $B$ 上具有一阶偏导数的函数，满足 $\bigl(u(x,y),v(x,y)\bigr)\in A$，对所有 $(x,y)\in B$ 成立。则函数 $F\colon B\to\R$，$F(x,y)=f\bigl(u(x,y),v(x,y)\bigr)$ 在 $B$ 上具有一阶偏导数，且
+\[
+F'_{x}(x,y)=f'_{u}\bigl(u(x,y),v(x,y)\bigr)\cdot u'_{x}(x,y)+f'_{v}\bigl(u(x,y),v(x,y)\bigr)\cdot v'_{x}(x,y),
+\]
+\[
+F'_{y}(x,y)=f'_{u}\bigl(u(x,y),v(x,y)\bigr)\cdot u'_{y}(x,y)+f'_{v}\bigl(u(x,y),v(x,y)\bigr)\cdot v'_{y}(x,y),
+\]
+对所有 $(x,y)\in B$ 成立。
+
+\textbf{记号约定.}若 $u_{1},u_{2},\ldots,u_{k}\in\{x,y,z,t\}$，则
+\[
+F^{(k)}_{u_{1}u_{2}\cdots u_{k}}=\frac{\partial^{k}F}{\partial u_{k}\cdots\partial u_{2}\partial u_{1}},
+\]
+即依次对变量 $u_{1},u_{2},\ldots,u_{k}$ 求偏导数。例如 $F''_{xy}=\dfrac{\partial^{2}F}{\partial y\partial x}$，$F'''_{xyz}=\dfrac{\partial^{3}F}{\partial z\partial y\partial x}$。
+
+下面我们给出一些应用链式法则的示例。
+
+\textbf{例 1.}若 $F(x)=f(2x-1,-x)$，其中 $f=f(u,v)$ 为 $C^{3}$ 类函数，计算 $F'''$。
+
+设 $u(x)=2x-1$，$v(x)=-x$。则 $F(x)=f\bigl(u(x),v(x)\bigr)$。我们有
+\[
+F'(x)=2f'_{u}\bigl(u(x),v(x)\bigr)-f'_{v}\bigl(u(x),v(x)\bigr).
+\]
+我们计算
+\begin{align*}
+F''(x)&=2\bigl[f''_{u^{2}}\bigl(u(x),v(x)\bigr)\cdot 2+f''_{uv}\bigl(u(x),v(x)\bigr)\cdot(-1)\bigr]-\bigl[f''_{vu}\bigl(u(x),v(x)\bigr)\cdot 2+f''_{v^{2}}\bigl(u(x),v(x)\bigr)\cdot(-1)\bigr]\\
+&=4f''_{u^{2}}\bigl(u(x),v(x)\bigr)-4f''_{uv}\bigl(u(x),v(x)\bigr)+f''_{v^{2}}\bigl(u(x),v(x)\bigr).
+\end{align*}
+对 $F''$ 求导，得到
+\begin{align*}
+F'''(x)&=4\bigl[f'''_{u^{3}}\bigl(u(x),v(x)\bigr)\cdot 2+f'''_{u^{2}v}\bigl(u(x),v(x)\bigr)\cdot(-1)\bigr]\\
+&\qquad-4\bigl[f'''_{uvu}\bigl(u(x),v(x)\bigr)\cdot 2+f'''_{uv^{2}}\bigl(u(x),v(x)\bigr)\cdot(-1)\bigr]\\
+&\qquad+\bigl[f'''_{v^{2}u}\bigl(u(x),v(x)\bigr)\cdot 2+f'''_{v^{3}}\bigl(u(x),v(x)\bigr)\cdot(-1)\bigr]\\
+&=8f'''_{u^{3}}\bigl(u(x),v(x)\bigr)-12f'''_{u^{2}v}\bigl(u(x),v(x)\bigr)+6f'''_{uv^{2}}\bigl(u(x),v(x)\bigr)-f'''_{v^{3}}\bigl(u(x),v(x)\bigr).
+\end{align*}
+
+\textbf{例 2.}若 $F(x,y,z)=f(x-yz)$，其中 $f=f(u)$ 为三次可导函数，计算 $F'''_{x^{2}y}$、$F'''_{xyz}$、$F'''_{y^{2}z}$ 与 $F'''_{yz^{2}}$。
+
+记 $u(x,y,z)=x-yz$，有 $F(x,y,z)=f\bigl(u(x,y,z)\bigr)$。为求 $F'''_{x^{2}y}$，先计算 $F'_{x}(x,y,z)=f'\bigl(u(x,y,z)\bigr)$，于是 $F''_{x^{2}}(x,y,z)=f''\bigl(u(x,y,z)\bigr)$，再对 $F''_{x^{2}}$ 关于 $y$ 求导，得到
+\[
+F'''_{x^{2}y}(x,y,z)=-zf'''\bigl(u(x,y,z)\bigr).
+\]
+为计算 $F'''_{xyz}$，对 $F'_{x}$ 关于 $y$ 求导，有
+\[
+F''_{xy}(x,y,z)=-zf''\bigl(u(x,y,z)\bigr),
+\]
+再对前式关于 $z$ 求导，得到
+\[
+F'''_{xyz}(x,y,z)=-f''\bigl(u(x,y,z)\bigr)-zf'''\bigl(u(x,y,z)\bigr)\cdot(-y)=yzf'''\bigl(u(x,y,z)\bigr)-f''\bigl(u(x,y,z)\bigr).
+\]
+为求 $F'''_{y^{2}z}$，逐次计算：
+\[
+F'_{y}(x,y,z)=-zf'\bigl(u(x,y,z)\bigr),
+\]
+\[
+F''_{y^{2}}(x,y,z)=\bigl(F'_{y}\bigr)'_{y}(x,y,z)=-zf''\bigl(u(x,y,z)\bigr)\cdot(-z)=z^{2}f''\bigl(u(x,y,z)\bigr),
+\]
+\[
+F'''_{y^{2}z}(x,y,z)=\bigl(F''_{y^{2}}\bigr)'_{z}(x,y,z)=2zf''\bigl(u(x,y,z)\bigr)+z^{2}f'''\bigl(u(x,y,z)\bigr)\cdot(-y),
+\]
+即
+\[
+F'''_{y^{2}z}(x,y,z)=-yz^{2}f'''\bigl(u(x,y,z)\bigr)+2zf''\bigl(u(x,y,z)\bigr).
+\]
+最后计算 $F'''_{yz^{2}}$，我们有
+\[
+F''_{yz}(x,y,z)=\bigl(F'_{y}\bigr)'_{z}(x,y,z)=-f'\bigl(u(x,y,z)\bigr)-zf''\bigl(u(x,y,z)\bigr)\cdot(-y)=yzf''\bigl(u(x,y,z)\bigr)-f'\bigl(u(x,y,z)\bigr),
+\]
+\[
+F'''_{yz^{2}}(x,y,z)=\bigl(F''_{yz}\bigr)'_{z}(x,y,z)=yf''\bigl(u(x,y,z)\bigr)+yzf'''\bigl(u(x,y,z)\bigr)\cdot(-y)-f''\bigl(u(x,y,z)\bigr)\cdot(-y),
+\]
+即
+\[
+F'''_{yz^{2}}(x,y,z)=-y^{2}zf'''\bigl(u(x,y,z)\bigr)+2yf''\bigl(u(x,y,z)\bigr).
+\]
+
+\textbf{例 3.}若 $F(x,y,z,t)=f(x-t,yz,y-t)$，其中 $f=f(u,v,w)$ 为 $C^{4}$ 类函数，计算 $F^{IV}_{xyzt}$。
+
+设 $u(x,y,z,t)=x-t$，$v(x,y,z,t)=yz$，$w(x,y,z,t)=y-t$。则
+\[
+F(x,y,z,t)=f\bigl(u(x,y,z,t),v(x,y,z,t),w(x,y,z,t)\bigr).
+\]
+先计算
+\[
+F'_{x}(x,y,z,t)=f'_{u}\bigl(u(x,y,z,t),v(x,y,z,t),w(x,y,z,t)\bigr).
+\]
+为简化书写，以下省略函数的自变量，我们有
+\begin{align*}
+F'_{x}&=f'_{u},\\
+F''_{xy}&=\bigl(F'_{x}\bigr)'_{y}=f''_{uv}\cdot z+f''_{uw}=zf''_{uv}+f''_{uw},\\
+F'''_{xyz}&=\bigl(F''_{xy}\bigr)'_{z}=f''_{uv}+zf'''_{uv^{2}}\cdot y+f'''_{uwv}\cdot y=yzf'''_{uv^{2}}+yf'''_{uvw}+f''_{uv},\\
+F^{IV}_{xyzt}&=\bigl(F'''_{xyz}\bigr)'_{t}=yz\bigl[f^{IV}_{uv^{2}u}\cdot(-1)+f^{IV}_{uv^{2}w}\cdot(-1)\bigr]+y\bigl[f^{IV}_{uvwu}\cdot(-1)+f^{IV}_{uvw^{2}}\cdot(-1)\bigr]\\
+&\qquad+\bigl[f'''_{uvu}\cdot(-1)+f'''_{uvw}\cdot(-1)\bigr]\\
+&=-yzf^{IV}_{u^{2}v^{2}}-yf^{IV}_{u^{2}vw}-yzf^{IV}_{uv^{2}w}-yf^{IV}_{uvw^{2}}-f'''_{u^{2}v}-f'''_{uvw}.
+\end{align*}
+
+\problink{pr}{5.28}计算 $F'$ 与 $F''$，其中：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $F(x)=f(\sin x,\arctan x)$;
+  \item $F(x)=f\bigl(\ln(x^{2}+1),\cos x\bigr)$,
+\end{enumerate}
+其中 $f=f(u,v)$ 为 $C^{2}$ 类函数。
+
+\problink{pr}{5.29}计算 $F'''$，其中：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $F(x)=f(-x,3x)$;
+  \item $F(x)=f\bigl(x,x^{2}\bigr)$,
+\end{enumerate}
+其中 $f=f(u,v)$ 为 $C^{3}$ 类函数。
+
+\problink{pr}{5.30}计算 $F'$ 与 $F''$，其中：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $F(x)=f\bigl(\e^{x},\ln\bigl(x+\sqrt{x^{2}+1}\bigr),x^{2}\bigr)$;
+  \item $F(x)=f\bigl(2x,\operatorname{arccot}x,\e^{x^{2}}\bigr)$,
+\end{enumerate}
+其中 $f=f(u,v,w)$ 为 $C^{2}$ 类函数。
+
+\problink{pr}{5.31}计算 $F''_{x^{2}}$、$F''_{xy}$ 与 $F''_{y^{2}}$，其中：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $F(x,y)=f\bigl(x^{2}-2xy+3y\bigr)$;
+  \item $F(x,y)=f(x\sin y-y\cos x)$,
+\end{enumerate}
+其中 $f=f(u)$ 为二次可导函数。
+
+\problink{pr}{5.32}计算函数右侧所给出的导数：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $F(x,y,z)=f(x-y-z)$，$F'''_{xyz}$，$F'''_{yz^{2}}$;
+  \item $F(x,y,z)=f(xyz)$，$F'''_{x^{3}}$，$F'''_{x^{2}z}$;
+  \item $F(x,y,z)=f\bigl(x^{2}-xy+z\bigr)$，$F'''_{xy^{2}}$，$F'''_{xyz}$;
+  \item $F(x,y,z,t)=f(xyt-z+t)$，$F'''_{xyt}$，$F'''_{xzt}$，$F'''_{xt^{2}}$，$F'''_{yzt}$，$F^{IV}_{xyzt}$,
+\end{enumerate}
+其中 $f=f(u)$ 在第 (a)、(b)、(c) 问中为三次可导函数，在第 (d) 问中为四次可导函数。
+
+\problink{pr}{5.33}计算 $F''_{x^{2}}$、$F''_{xy}$ 与 $F''_{y^{2}}$，其中：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $F(x,y)=f(xy-x+y,x\arctan y)$;
+  \item $F(x,y)=f\bigl(\sin(x-y),xy-\ln(y^{2}+1)\bigr)$,
+\end{enumerate}
+其中 $f=f(u,v)$ 为 $C^{2}$ 类函数。
+
+\problink{pr}{5.34}计算函数右侧所给出的导数：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $F(x,y,z)=f(x-yz,x-y)$，$F''_{y^{2}}$，$F''_{yz}$，$F'''_{xyz}$;
+  \item $F(x,y,z)=f(x-z,y-z)$，$F''_{xz}$，$F''_{yz}$，$F'''_{xyz}$，$F'''_{xz^{2}}$;
+  \item $F(x,y,z)=f(xy-z,xz-y)$，$F''_{xy}$，$F''_{yz}$，$F'''_{xyz}$，$F'''_{y^{2}z}$;
+  \item $F(x,y,z,t)=f(x-t,yz-t)$，$F''_{yt}$，$F''_{zt}$，$F'''_{xyz}$，$F'''_{xyt}$，$F'''_{xzt}$，$F'''_{xt^{2}}$，$F^{IV}_{xyzt}$,
+\end{enumerate}
+其中 $f=f(u,v)$ 在第 (a)、(b)、(c) 问中为 $C^{3}$ 类函数，在第 (d) 问中为 $C^{4}$ 类函数。
+
+\problink{pr}{5.35}计算函数右侧所给出的导数：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $F(x,y,z)=f(x-y,y-z,xy-z)$，$F''_{xy}$，$F''_{xz}$，$F''_{yz}$，$F'''_{xyz}$，$F'''_{yz^{2}}$;
+  \item $F(x,y,z)=f(y,x-z,x-yz)$，$F''_{xy}$，$F''_{xz}$，$F''_{yz}$，$F''_{z^{2}}$，$F'''_{xy^{2}}$，$F'''_{xyz}$，$F'''_{y^{2}z}$;
+  \item $F(x,y,z)=f(z,x-y-z,x)$，$F''_{xy}$，$F''_{xz}$，$F''_{yz}$，$F''_{z^{2}}$，$F'''_{xyz}$，$F'''_{xz^{2}}$，$F^{IV}_{xy^{3}}$;
+  \item $F(x,y,z,t)=f(xt,y-z,x-t)$，$F''_{xy}$，$F''_{yt}$，$F''_{zt}$，$F''_{t^{2}}$，$F'''_{xyz}$，$F'''_{xyt}$，$F'''_{yzt}$，$F'''_{t^{3}}$，$F^{IV}_{xyzt}$,
+\end{enumerate}
+其中 $f=f(u,v,w)$ 在第 (a)、(b) 问中为 $C^{3}$ 类函数，在第 (c)、(d) 问中为 $C^{4}$ 类函数。
+
+\problink{pr}{5.36}设 $a,b\in\R$，$f\colon\R\to\R$ 为在 $\R$ 上非常数的二次可导函数，且 $g\colon\R^{2}\to\R$ 为如下定义的函数：$g(x,y)=\e^{f(ax+by)}$。求数 $a$ 与 $b$ 应满足的关系，使得对所有 $(x,y)\in\R^{2}$，有
+\[
+\frac{\partial^{2}g}{\partial x^{2}}(x,y)-2\frac{\partial^{2}g}{\partial y\partial x}(x,y)+\frac{\partial^{2}g}{\partial y^{2}}(x,y)=0.
+\]
+
+\problink{pr}{5.37}设 $a,b,x_{0}\in\R$，$f\colon\R^{2}\to\R$ 为 $C^{2}$ 类函数，且 $g\colon\R\to\R$ 为如下定义的函数：$g(x)=\e^{f(ax,bx)}$。已知 $f$ 在 $(ax_{0},bx_{0})$ 处的二阶偏导数彼此相等且等于一个非零实数，求数 $a$ 与 $b$ 应满足的关系，使得 $g''(x_{0})g(x_{0})=g'^{2}(x_{0})$。
+% --- END ORIGINAL ch05b.tex ---
+
+% --- BEGIN ORIGINAL ch05c.tex ---
+% ============================================================
+% 第 5 章 偏导数及其应用（续）
+% 5.3 节 齐次函数与 Euler 恒等式：题 5.38–5.39
+% 5.4 节 二元实函数的 Taylor 公式：题 5.40–5.49
+% ============================================================
+\section{齐次函数与 Euler 恒等式}
+
+\textbf{齐次函数。}设 $A\subseteq\R^{n}$ 为开集且关于正伸缩封闭，即对任意 $t>0$ 与 $(x_{1},\ldots,x_{n})\in A$，有 $t(x_{1},\ldots,x_{n})\in A$。若 $f\colon A\to\R$ 满足
+\[
+f\bigl(t(x_{1},\ldots,x_{n})\bigr)=t^{\alpha}f(x_{1},\ldots,x_{n}),\qquad \forall t>0,\ (x_{1},\ldots,x_{n})\in A,
+\]
+则称 $f$ 为 $\alpha$ 次齐次函数。
+
+\textbf{Euler 恒等式。}若 $f\colon A\to\R$ 为在 $A$ 上可导的 $\alpha$ 次齐次函数，则
+\[
+\sum_{i=1}^{n}x_{i}\frac{\partial f}{\partial x_{i}}(x_{1},\ldots,x_{n})=\alpha f(x_{1},\ldots,x_{n}),\qquad \forall (x_{1},\ldots,x_{n})\in A.
+\]
+
+\problink{pr}{5.38}用两种方法（利用定义与 Euler 恒等式）证明下列函数为齐次函数：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f(x,y,z)=\dfrac{1}{\sqrt{x+y+z}}$，$x+y+z>0$;
+  \item $f(x,y,z)=\dfrac{x+y+z}{xy+yz+zx}$，$xy+yz+zx\neq 0$;
+  \item $f(x,y,z)=x\e^{\frac{yz}{x^{2}}}+y\e^{\frac{xz}{y^{2}}}+z\e^{\frac{xy}{z^{2}}}$，$x,y,z\neq 0$;
+  \item $f(x,y,z)=\dfrac{1}{x^{2}}\sin\dfrac{y}{z}+\dfrac{1}{y^{2}}\sin\dfrac{z}{x}+\dfrac{1}{z^{2}}\sin\dfrac{x}{y}$，$x,y,z\neq 0$;
+  \item $f(x,y,z)=\dfrac{xy+z^{2}}{x-y}$，$x-y\neq 0$.
+\end{enumerate}
+
+\problink{pr}{5.39}设 $\alpha\in\R$，$A\subseteq\R^{2}$ 为开集且同时是一个锥，$f\in C^{3}(A,\R)$ 为 $\alpha$ 次齐次函数。证明：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $\dfrac{\partial f}{\partial x}$ 与 $\dfrac{\partial f}{\partial y}$ 是 $\alpha-1$ 次齐次函数。
+  \item 下列等式成立：
+  \[
+  x^{2}\frac{\partial^{2}f}{\partial x^{2}}(x,y)+2xy\frac{\partial^{2}f}{\partial y\partial x}(x,y)+y^{2}\frac{\partial^{2}f}{\partial y^{2}}(x,y)=\alpha(\alpha-1)f(x,y),
+  \]
+  对所有 $(x,y)\in A$ 成立。
+  \item 下列等式成立：
+  \[
+  x^{3}\frac{\partial^{3}f}{\partial x^{3}}(x,y)+3x^{2}y\frac{\partial^{3}f}{\partial y\partial x^{2}}(x,y)+3xy^{2}\frac{\partial^{3}f}{\partial y^{2}\partial x}(x,y)+y^{3}\frac{\partial^{3}f}{\partial y^{3}}(x,y)=\alpha(\alpha-1)(\alpha-2)f(x,y),
+  \]
+  对所有 $(x,y)\in A$ 成立。
+\end{enumerate}
+
+\begin{note}[注记 5.4]\label{note:5.4}更一般地，若 $n\in\N$，$f\in C^{n}(A,\R)$ 为 $\alpha$ 次齐次函数，则下列等式成立：
+\[
+\left(x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y}\right)^{(n)}f(x,y)=\alpha(\alpha-1)\cdots(\alpha-n+1)f(x,y),
+\]
+对所有 $(x,y)\in A$ 成立，其中记号 $(n)$ 表示"符号幂（符号求导阶数）"，即
+\[
+\sum_{k=0}^{n}\mathrm{C}_{n}^{k}x^{n-k}y^{k}\frac{\partial^{n}f}{\partial y^{k}\partial x^{n-k}}(x,y)=\alpha(\alpha-1)\cdots(\alpha-n+1)f(x,y),
+\]
+对所有 $(x,y)\in A$ 成立。
+\end{note}
+
+\section{二元实函数的 Taylor 公式}
+
+\textbf{二元实函数的 Taylor 公式。}设 $\varnothing\neq A\subseteq\R^{2}$ 为凸开集，$f\in C^{n+1}(A,\R)$。则对任意 $(x_{0},y_{0}),(x,y)\in A$，存在 $(\theta_{1},\theta_{2})\in(0,1)^{2}$，使得对应于函数 $f$ 与点 $(x_{0},y_{0})$ 的 $n$ 阶 Taylor 公式成立：
+\[
+f(x,y)=(T_{n}f)(x,y)+(R_{n}f)(x,y),
+\]
+其中
+\[
+(T_{n}f)(x,y)=f(x_{0},y_{0})+\sum_{k=1}^{n}\frac{1}{k!}\left((x-x_{0})\frac{\partial}{\partial x}+(y-y_{0})\frac{\partial}{\partial y}\right)^{(k)}f(x_{0},y_{0})
+\]
+是对应于函数 $f$ 与点 $(x_{0},y_{0})$ 的 $n$ 次 Taylor 多项式，而
+\[
+(R_{n}f)(x,y)=\frac{1}{(n+1)!}\left((x-x_{0})\frac{\partial}{\partial x}+(y-y_{0})\frac{\partial}{\partial y}\right)^{(n+1)}f(c_{1},c_{2}),
+\]
+其中 $(c_{1},c_{2})=\bigl(x_{0}+\theta_{1}(x-x_{0}),y_{0}+\theta_{2}(y-y_{0})\bigr)$，是对应于函数 $f$ 与点 $(x_{0},y_{0})$ 的 $n$ 阶余项（Lagrange 形式余项）。
+
+此处记号 $(k)$ 表示"符号幂（符号求导阶数）"，即
+\[
+\left((x-x_{0})\frac{\partial}{\partial x}+(y-y_{0})\frac{\partial}{\partial y}\right)^{(k)}f(x_{0},y_{0})
+=\sum_{i=0}^{k}\mathrm{C}_{k}^{i}\frac{\partial^{k}f}{\partial y^{i}\partial x^{k-i}}(x_{0},y_{0})(x-x_{0})^{k-i}(y-y_{0})^{i}.
+\]
+例如，对应于函数 $f$ 与点 $(x_{0},y_{0})$ 的 3 次 Taylor 多项式为
+\begin{align*}
+(T_{3}f)(x,y)&=f(x_{0},y_{0})+\frac{1}{1!}\left\{\frac{\partial f}{\partial x}(x_{0},y_{0})(x-x_{0})+\frac{\partial f}{\partial y}(x_{0},y_{0})(y-y_{0})\right\}\\
+&\quad+\frac{1}{2!}\left\{\frac{\partial^{2}f}{\partial x^{2}}(x_{0},y_{0})(x-x_{0})^{2}+2\frac{\partial^{2}f}{\partial y\partial x}(x_{0},y_{0})(x-x_{0})(y-y_{0})\right.\\
+&\qquad\left.+\frac{\partial^{2}f}{\partial y^{2}}(x_{0},y_{0})(y-y_{0})^{2}\right\}\\
+&\quad+\frac{1}{3!}\left\{\frac{\partial^{3}f}{\partial x^{3}}(x_{0},y_{0})(x-x_{0})^{3}+3\frac{\partial^{3}f}{\partial y\partial x^{2}}(x_{0},y_{0})(x-x_{0})^{2}(y-y_{0})\right.\\
+&\qquad+3\frac{\partial^{3}f}{\partial y^{2}\partial x}(x_{0},y_{0})(x-x_{0})(y-y_{0})^{2}\\
+&\qquad\left.+\frac{\partial^{3}f}{\partial y^{3}}(x_{0},y_{0})(y-y_{0})^{3}\right\}.
+\end{align*}
+
+我们提及 Taylor 公式的三个特殊情形。
+
+\textbf{I.} 若 $(x_{0},y_{0})=(0,0)\in A$，则得到对应于函数 $f$ 的 $n$ 阶 Maclaurin 公式：
+\[
+f(x,y)=(M_{n}f)(x,y)+(R_{n}f)(x,y),
+\]
+其中
+\[
+(M_{n}f)(x,y)=f(0,0)+\sum_{k=1}^{n}\frac{1}{k!}\left(x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y}\right)^{(k)}f(0,0)
+\]
+是对应于函数 $f$ 的 $n$ 次 Maclaurin 多项式，而
+\[
+(R_{n}f)(x,y)=\frac{1}{(n+1)!}\left(x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y}\right)^{(n+1)}f(\theta_{1}x,\theta_{2}y)
+\]
+是对应于函数 $f$ 的 $n$ 阶余项。
+
+\textbf{II.} 若 $f\colon\R^{2}\to\R$ 为 $n$ 次多项式函数且 $(x_{0},y_{0})\in\R^{2}$，则对所有 $(x,y)\in\R^{2}$，有 $f(x,y)=(T_{n}f)(x,y)$。
+
+\textbf{III.} 当 $n=0$ 时，得到二元实函数的 Lagrange 中值定理：
+\[
+f(x,y)=f(x_{0},y_{0})+\frac{\partial f}{\partial x}(c_{1},c_{2})(x-x_{0})+\frac{\partial f}{\partial y}(c_{1},c_{2})(y-y_{0}),
+\]
+其中 $(c_{1},c_{2})=\bigl(x_{0}+\theta_{1}(x-x_{0}),y_{0}+\theta_{2}(y-y_{0})\bigr)$。
+
+前述公式到多于两个变量函数的推广留给感兴趣的读者。
+
+\problink{pr}{5.40}不展开括号，将下列函数写成 $x$ 与 $y$ 的幂的形式：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f\colon\R^{2}\to\R$，$f(x,y)=(x+2)(y-1)^{2}$;
+  \item $f\colon\R^{2}\to\R$，$f(x,y)=(x-1)^{2}(y+1)$.
+\end{enumerate}
+
+\problink{pr}{5.41}将下列函数写成 $x-1$ 与 $y+1$ 的幂的形式：
+\[
+f\colon\R^{2}\to\R,\qquad f(x,y)=x^{3}+x^{2}y+x^{2}-3xy-3x+2y+8.
+\]
+
+\problink{pr}{5.42}将下列函数写成 $x+1$ 与 $y-2$ 的幂的形式：
+\[
+f\colon\R^{2}\to\R,\qquad f(x,y)=x^{2}y+4y^{3}-2x^{2}+4xy-20y^{2}-8x+35y-14.
+\]
+
+\problink{pr}{5.43}求下列情形中对应于函数 $f$ 的 $n$ 次 Maclaurin 多项式：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f\colon\R^{2}\to\R$，$f(x,y)=\sin(xy)$，$n=2$;
+  \item $f\colon\R^{2}\to\R$，$f(x,y)=\e^{x}\cos y$，$n=3$;
+  \item $f\colon\R^{2}\to\R$，$f(x,y)=\e^{xy}$，$n=4$.
+\end{enumerate}
+
+\problink{pr}{5.44}求下列情形中对应于函数 $f$ 与点 $(x_{0},y_{0})$ 的 2 次 Taylor 多项式：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f\colon\R^{2}\to\R$，$f(x,y)=\e^{x^{2}+xy}$，$(x_{0},y_{0})=(1,-1)$;
+  \item $f\colon\R^{2}\to\R$，$f(x,y)=\cos(xy-1)$，$(x_{0},y_{0})=(1,1)$.
+\end{enumerate}
+
+\problink{pr}{5.45}利用 2 次 Taylor 多项式近似计算 $\sqrt{1.01}\cdot\sqrt[3]{0.97}$。
+
+\problink{pr}{5.46}利用 2 次 Taylor 多项式近似计算 $0.98^{3.01}$。
+
+\problink{pr}{5.47}设 $n\geq 0$ 为整数。求对应于函数
+\[
+f(x,y)=\frac{3}{(3x+1)(5y+3)}
+\]
+的 $2n$ 次 Maclaurin 多项式中 $x^{n}y^{n}$ 的系数。
+
+\problink{pr}{5.48}设 $n\geq 0$ 为整数。求对应于函数
+\[
+f(x,y)=\frac{2^{2n+1}}{y^{n}(xy+1)}
+\]
+与点 $(1,1)$ 的 $2n$ 次 Taylor 多项式中 $(x-1)^{n}(y-1)^{n}$ 的系数。
+
+\problink{pr}{5.49}求函数
+\[
+f(x,y)=\frac{1}{(1-x)(1-x-y)}
+\]
+的 Maclaurin 级数展开中 $x^{n}y^{n}$ 的系数。
+% --- END ORIGINAL ch05c.tex ---
+
+% --- BEGIN ORIGINAL ch05d.tex ---
+% ============================================================
+% 第 5 章 偏导数及其应用（续）
+% 5.5 节 多元实函数的微分：题 5.50–5.56
+% 5.6 节 多元实函数的极值：题 5.57–5.80
+% 含局部极值理论框、Sylvester 准则、宝石框与挑战
+% ============================================================
+\section{多元实函数的微分}
+
+设 $A\subseteq\R^{n}$，$x_{0}\in\operatorname{int}(A)$，$f\colon A\to\R$ 为在 $x_{0}$ 处 $k$ 次可微的函数。
+
+函数 $f$ 在 $x_{0}$ 处的 $k$ 阶微分定义为
+\[
+d^{k}f(x_{0})\colon\R^{n}\to\R,\qquad
+d^{k}f(x_{0})(dx)=\left(dx_{1}\frac{\partial}{\partial x_{1}}+\cdots+dx_{n}\frac{\partial}{\partial x_{n}}\right)^{(k)}f(x_{0}),
+\]
+其中 $dx=(dx_{1},\ldots,dx_{n})\in\R^{n}$，记号 $(k)$ 表示"符号幂（符号求导阶数）"。
+
+我们给出二元与三元实函数的一阶与二阶微分表达式。
+
+设 $A\subseteq\R^{2}$，$(x_{0},y_{0})\in\operatorname{int}(A)$，$f\colon A\to\R$ 为在 $(x_{0},y_{0})$ 处二次可微的函数。
+
+函数 $f$ 在 $(x_{0},y_{0})$ 处的一阶微分
+\[
+df(x_{0},y_{0})\colon\R^{2}\to\R,\qquad
+df(x_{0},y_{0})(dx,dy)=\frac{\partial f}{\partial x}(x_{0},y_{0})dx+\frac{\partial f}{\partial y}(x_{0},y_{0})dy.
+\]
+函数 $f$ 在 $(x_{0},y_{0})$ 处的二阶微分
+\[
+d^{2}f(x_{0},y_{0})\colon\R^{2}\to\R,
+\]
+\[
+d^{2}f(x_{0},y_{0})(dx,dy)=\frac{\partial^{2}f}{\partial x^{2}}(x_{0},y_{0})dx^{2}+2\frac{\partial^{2}f}{\partial y\partial x}(x_{0},y_{0})dx\,dy+\frac{\partial^{2}f}{\partial y^{2}}(x_{0},y_{0})dy^{2}.
+\]
+
+设 $A\subseteq\R^{3}$，$(x_{0},y_{0},z_{0})\in\operatorname{int}(A)$，$f\colon A\to\R$ 为在 $(x_{0},y_{0},z_{0})$ 处二次可微的函数。
+
+函数 $f$ 在 $(x_{0},y_{0},z_{0})$ 处的一阶微分
+\[
+df(x_{0},y_{0},z_{0})\colon\R^{3}\to\R,
+\]
+\[
+df(x_{0},y_{0},z_{0})(dx,dy,dz)=\frac{\partial f}{\partial x}(x_{0},y_{0},z_{0})dx+\frac{\partial f}{\partial y}(x_{0},y_{0},z_{0})dy+\frac{\partial f}{\partial z}(x_{0},y_{0},z_{0})dz.
+\]
+函数 $f$ 在 $(x_{0},y_{0},z_{0})$ 处的二阶微分
+\[
+d^{2}f(x_{0},y_{0},z_{0})\colon\R^{3}\to\R,
+\]
+\[
+d^{2}f(x_{0},y_{0},z_{0})(dx,dy,dz)=\frac{\partial^{2}f}{\partial x^{2}}(x_{0},y_{0},z_{0})dx^{2}+\frac{\partial^{2}f}{\partial y^{2}}(x_{0},y_{0},z_{0})dy^{2}+\frac{\partial^{2}f}{\partial z^{2}}(x_{0},y_{0},z_{0})dz^{2}
+\]
+\[
++2\frac{\partial^{2}f}{\partial y\partial x}(x_{0},y_{0},z_{0})dx\,dy+2\frac{\partial^{2}f}{\partial z\partial y}(x_{0},y_{0},z_{0})dy\,dz+2\frac{\partial^{2}f}{\partial z\partial x}(x_{0},y_{0},z_{0})dx\,dz.
+\]
+
+\problink{pr}{5.50}设 $f\colon\R^{2}\to\R$，$f(x,y)=\e^{x^{2}+y}+\sin(xy^{2})$。计算 $df(0,1)(1,2)$ 与 $d^{2}f(0,1)(1,2)$。
+
+\problink{pr}{5.51}设 $f\colon\R^{2}\to\R$，$f(x,y)=\arctan(xy)+\e^{x^{2}-y^{2}}$。计算 $df(1,0)(2,1)$ 与 $d^{2}f(1,0)(2,1)$。
+
+\problink{pr}{5.52}设 $f\colon\R^{3}\to\R$，$f(x,y,z)=\sin(xyz)$。计算 $df(\pi,-1,1)(-1,2,1)$ 与 $d^{2}f(\pi,-1,1)(-1,2,1)$。
+
+\problink{pr}{5.53}设 $f\colon\R^{3}\to\R$，$f(x,y,z)=\cos(xy+yz+xz)$。计算 $df\!\left(\dfrac{\pi}{2},1,0\right)(1,-2,2)$ 与 $d^{2}f\!\left(\dfrac{\pi}{2},1,0\right)(1,-2,2)$。
+
+\problink{pr}{5.54}设 $f\colon(0,\infty)^{3}\to\R$，$f(x,y,z)=\ln(x^{x}y^{y}z^{z})$。计算 $d^{4}f(2,1,2)(-1,1,1)$。
+
+设 $A\subseteq\R^{n}$，$x_{0}\in\operatorname{int}(A)$，$f\colon A\to\R$ 为在 $x_{0}$ 处可微的函数。则 $f$ 在 $x_{0}$ 处沿方向 $v\in\R^{n}\setminus\{(0,\ldots,0)\}$ 可导，且该导数等于 $f$ 在 $x_{0}$ 处的微分在方向单位向量处的取值，即
+\[
+\frac{df}{dv}(x_{0})=df(x_{0})\left(\frac{v}{\lVert v\rVert}\right).
+\]
+
+\problink{pr}{5.55}设 $f\colon\R^{2}\to\R$ 为可微函数，$(x_{0},y_{0})\in\R^{2}$。已知 $f$ 在 $(x_{0},y_{0})$ 处沿平行于第一象限角平分线的方向的方向导数为 $-5$，沿平行于第二象限角平分线的方向的方向导数为 $9$，计算 $\dfrac{\partial f}{\partial x}(x_{0},y_{0})\cdot\dfrac{\partial f}{\partial y}(x_{0},y_{0})$。
+
+\problink{pr}{5.56}设 $f\colon\R^{3}\to\R$，$f(x,y,z)=\dfrac{x}{y^{2}+1}+\dfrac{y}{z^{2}+1}+\dfrac{z}{x^{2}+1}$。计算 $f$ 在 $(1,1,-1)$ 与 $(-1,1,-1)$ 处沿平行于平面 $x-2y+2z+3=0$ 的法向量的方向的方向导数。
+
+\section{多元实函数的极值}
+
+\textbf{多元实函数的局部极值点。}设 $A\subseteq\R^{n}$ 为开集，$f\in C^{2}(A,\R)$，$x_{0}\in A$ 为 $f$ 的临界点。
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 若 $d^{2}f(x_{0})$ 为正定二次型，则 $x_{0}$ 是 $f$ 的局部极小点；若 $d^{2}f(x_{0})$ 为负定二次型，则 $x_{0}$ 是 $f$ 的局部极大点。
+  \item 若 $d^{2}f(x_{0})$ 为不定二次型，则 $x_{0}$ 不是 $f$ 的局部极值点，它是鞍点。
+\end{enumerate}
+
+\begin{note}[注记 5.5]\label{note:5.5}二次型 $d^{2}f(x_{0})\colon\R^{n}\to\R$ 为：
+\begin{enumerate}[label=(\roman*),itemsep=2pt]
+  \item 正定，若 $d^{2}f(x_{0})(h)>0$，对所有 $h\in\R^{n}\setminus\{(0,\ldots,0)\}$;
+  \item 负定，若 $d^{2}f(x_{0})(h)<0$，对所有 $h\in\R^{n}\setminus\{(0,\ldots,0)\}$;
+  \item 不定，若存在 $h_{1},h_{2}\in\R^{n}$，使得
+  \[
+  d^{2}f(x_{0})(h_{1})\cdot d^{2}f(x_{0})(h_{2})<0.
+  \]
+\end{enumerate}
+设
+\[
+d_{1}=\frac{\partial^{2}f}{\partial x_{1}^{2}}(x_{0}),
+\]
+\[
+d_{2}=\begin{vmatrix}
+\dfrac{\partial^{2}f}{\partial x_{1}^{2}}(x_{0}) & \dfrac{\partial^{2}f}{\partial x_{2}\partial x_{1}}(x_{0})\\[6pt]
+\dfrac{\partial^{2}f}{\partial x_{2}\partial x_{1}}(x_{0}) & \dfrac{\partial^{2}f}{\partial x_{2}^{2}}(x_{0})
+\end{vmatrix},
+\]
+\[
+d_{3}=\begin{vmatrix}
+\dfrac{\partial^{2}f}{\partial x_{1}^{2}}(x_{0}) & \dfrac{\partial^{2}f}{\partial x_{2}\partial x_{1}}(x_{0}) & \dfrac{\partial^{2}f}{\partial x_{3}\partial x_{1}}(x_{0})\\[6pt]
+\dfrac{\partial^{2}f}{\partial x_{2}\partial x_{1}}(x_{0}) & \dfrac{\partial^{2}f}{\partial x_{2}^{2}}(x_{0}) & \dfrac{\partial^{2}f}{\partial x_{3}\partial x_{2}}(x_{0})\\[6pt]
+\dfrac{\partial^{2}f}{\partial x_{3}\partial x_{1}}(x_{0}) & \dfrac{\partial^{2}f}{\partial x_{3}\partial x_{2}}(x_{0}) & \dfrac{\partial^{2}f}{\partial x_{3}^{2}}(x_{0})
+\end{vmatrix},\qquad\cdots
+\]
+\[
+d_{n}=\det\bigl(H(f)(x_{0})\bigr).
+\]
+\end{note}
+
+\textbf{Sylvester 准则.}
+\begin{enumerate}[label=1.,itemsep=2pt]
+  \item $d^{2}f(x_{0})$ 为正定，当且仅当对所有 $k\in\{1,2,\ldots,n\}$，$d_{k}>0$;
+  \item $d^{2}f(x_{0})$ 为负定，当且仅当对所有 $k\in\{1,2,\ldots,n\}$，$(-1)^{k}d_{k}>0$.
+\end{enumerate}
+
+\problink{pr}{5.57}\textbf{Huygens 问题的一个特殊情形.}证明函数
+\[
+f\colon(0,\infty)^{2}\to\R,\qquad f(x,y)=\frac{xy}{(x+1)(y+1)(x+y)}
+\]
+有全局最大值，并求出该最大值。
+
+\problink{pr}{5.58}求下列函数的局部极值点与局部极值：
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $f\colon(0,\infty)^{2}\to\R$，$f(x,y)=\dfrac{x}{y}+\dfrac{y}{x}$;
+  \item $f\colon\R^{2}\to\R$，$f(x,y)=\left(x^{2}+1\right)\left(y^{2}+1\right)(xy+1)$;
+  \item $f\colon\R^{2}\to\R$，$f(x,y)=xy\e^{-2x-y}$;
+  \item $f\colon\left\{(x,y)\in\R^{2}\mid x\neq 0\right\}\to\R$，$f(x,y)=-\dfrac{y}{x}\e^{-y}+\dfrac{1}{ex}-x^{2}-4x$;
+  \item $f\colon(0,\pi)^{2}\to\R$，$f(x,y)=\cos x+\cos y+\cos(x+y)$;
+  \item $f\colon(0,\infty)^{3}\to\R$，$f(x,y,z)=\dfrac{x}{y}+\dfrac{y}{z}+\dfrac{z}{x}$;
+  \item $f\colon\R^{3}\to\R$，$f(x,y,z)=\arctan\left(x^{2}+2x\right)+y^{2}+yz+z^{2}$;
+  \item $f\colon(0,\infty)^{3}\to\R$，$f(x,y,z)=xyz+\dfrac{1}{x}+\dfrac{1}{y}+\dfrac{1}{z}$;
+  \item $f\colon\R^{3}\to\R$，$f(x,y,z)=(x-z)\e^{x-y^{2}-z}$;
+  \item $f\colon\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)^{3}\to\R$，$f(x,y,z)=\cos x+\cos y+\cos z-\cos(x+y+z)$.
+\end{enumerate}
+
+\problink{pr}{5.59}设 $k,l\in\R$。求函数 $f\colon(0,\infty)^{2}\to\R$，$f(x,y)=xy+\dfrac{k}{x}+\dfrac{l}{y}$ 的局部极值点与局部极值。
+
+\problink{pr}{5.60}\textbf{两个积分的最小值.}
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 计算 $\displaystyle\min_{a,b\in\R}\int_{0}^{1}\left(x^{2}-a-bx\right)^{2}dx$.
+  \item 计算 $\displaystyle\min_{a,b,c\in\R}\int_{-1}^{1}\left(x^{3}-a-bx-cx^{2}\right)^{2}dx$.
+\end{enumerate}
+
+\problink{pr}{5.61}求函数 $f\colon\R^{2}\to\R$，$f(x,y)=xy$ 在集合 $C=\left\{(x,y)\in(0,\infty)^{2}\mid 9x^{2}+23xy+16y^{2}=141\right\}$ 上的最大值。
+
+\problink{pr}{5.62}求函数 $f\colon\R^{2}\to\R$，$f(x,y)=x+y^{4}$ 在集合 $C=\left\{(x,y)\in(0,\infty)^{2}\mid xy=4\right\}$ 上的最小值。
+
+\problink{pr}{5.63}求函数 $f\colon\R^{2}\to\R$，$f(x,y)=x^{2}+2y^{2}$ 在集合 $C=\left\{(x,y)\in\R^{2}\mid 2x+4y=3\right\}$ 上的局部极值点。
+
+\problink{pr}{5.64}求函数 $f\colon\R^{2}\to\R$，$f(x,y)=x-y$ 在集合 $C=\left\{(x,y)\in\R^{2}\mid x^{2}+y^{2}=2\right\}$ 上的最小值与最大值。
+
+\problink{pr}{5.65}求函数 $f\colon\R^{2}\to\R$，$f(x,y)=xy$ 在集合 $C=\left\{(x,y)\in\R^{2}\mid x^{2}+y^{2}=1\right\}$ 上的最小值与最大值。
+
+\problink{pr}{5.66}求函数 $f\colon\R^{2}\to\R$，$f(x,y)=xy$ 在集合 $C=\left\{(x,y)\in\R^{2}\mid x+2y=4\right\}$ 上的局部极值点。
+
+\problink{pr}{5.67}证明：在所有周长固定的矩形中，正方形面积最大。
+
+\problink{pr}{5.68}
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 证明：在所有面积固定的直角梯形中，正方形周长最小。
+  \item 证明：在所有周长固定的直角梯形中，正方形面积最大。
+\end{enumerate}
+
+\problink{pr}{5.69}求函数 $f\colon[0,\infty)^{3}\to\R$，$f(x,y,z)=\sin x+\sin y+\sin z$ 在集合 $C=\left\{(x,y,z)\in[0,\infty)^{3}\mid x+y+z=\pi\right\}$ 上的最大值。
+
+\problink{pr}{5.70}求函数 $f\colon\R^{3}\to\R$，$f(x,y,z)=x+y^{2}+z^{3}$ 在集合 $C=\left\{(x,y,z)\in\R^{3}\mid x+2y+3z=a\right\}$（$a\in\R$）上的局部极值点。
+
+\problink{pr}{5.71}求函数 $f\colon(0,\infty)^{3}\to\R$，$f(x,y,z)=xyz^{2}$ 在集合 $C=\left\{(x,y,z)\in(0,\infty)^{3}\mid x+y+2z=a\right\}$（$a>0$）上的局部极值点。
+
+\problink{pr}{5.72}求函数 $f\colon\R^{3}\to\R$，$f(x,y,z)=x(y+z)+3yz$ 在集合 $C=\left\{(x,y,z)\in\R^{3}\mid xyz=3\right\}$ 上的局部极值点。
+
+\problink{pr}{5.73}求函数 $f\colon\R^{3}\to\R$，$f(x,y,z)=x+y+z$ 在集合
+\[
+C=\left\{(x,y,z)\in\R^{3}\mid x-2y+z=2,\ x^{2}+y^{2}+z^{2}=1\right\}
+\]
+上的最小值与最大值。
+
+\problink{pr}{5.74}求函数 $f\colon\R^{3}\to\R$，$f(x,y,z)=xyz$ 在集合
+\[
+C=\left\{(x,y,z)\in\R^{3}\mid x+y+z=4,\ xy+yz+xz=5\right\}
+\]
+上的局部极值点。
+
+\problink{pr}{5.75}求函数 $f\colon\R^{3}\to\R$，$f(x,y,z)=1-x-y-z$ 在集合 $C=\left\{(x,y,z)\in\R^{3}\mid x^{2}+y^{2}+z^{2}\leq 1\right\}$ 上的最小值与最大值。
+
+\problink{pr}{5.76}求函数 $f\colon\R^{3}\to\R$，$f(x,y,z)=2xy+yz+xz$ 在集合 $C=\left\{(x,y,z)\in\R^{3}\mid x^{2}+y^{2}\leq z\leq 1\right\}$ 上的最小值与最大值。
+
+\problink{pr}{5.77}\hyperlink{bib.93}{[93]}\textbf{一个离散极值.}正整数 $x,y,z$ 满足等式 $xy+z=160$。求表达式 $x+yz$ 的最小值。
+
+\problink{pr}{5.78}证明：对所有 $x,y\in\R$，有 $\left\lvert(x+y)\e^{-x^{2}-y^{2}}\right\rvert\leq\dfrac{1}{\sqrt{\e}}$。
+
+\problink{pr}{5.79}\textbf{一些线性函数在圆锥曲线上的极值.}
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item 求 $f(x,y)=x+y$ 在椭圆
+  \[
+  E=\left\{(x,y)\in\R^{2}\mid 3x^{2}-2xy+3y^{2}+4x+4y-4=0\right\}
+  \]
+  上的最小值与最大值。
+  \item 求 $f(x,y)=2x+y$ 在双曲线
+  \[
+  H=\left\{(x,y)\in\R^{2}\mid 3x^{2}+10xy+3y^{2}-16x-16y-16=0\right\}
+  \]
+  上的局部极值。
+  \item 求 $f(x,y)=2x-y$ 在抛物线
+  \[
+  P=\left\{(x,y)\in\R^{2}\mid 9x^{2}+24xy+16y^{2}-40x+30y=0\right\}
+  \]
+  上的局部极值。
+\end{enumerate}
+
+作为瑰宝，我们记录一个几何、分析与线性代数中的瑰宝。
+
+\begin{center}
+\textbf{几何、分析与线性代数中的一颗瑰宝}
+\end{center}
+我们求函数 $f(x,y)=x^{2}+y^{2}-16x-10y$ 在集合 $D=\left\{(x,y)\in\R^{2}\mid x^{2}+y^{2}+2y\leq 0\right\}$ 上的最小值与最大值。
+
+\textbf{解.}我们注意到集合 $D$ 是圆心为 $C(0,-1)$、半径为 $1$ 的圆盘。设 $M(x,y)\in D$，$A$ 为坐标为 $(8,5)$ 的点。我们有
+\[
+f(x,y)=(x-8)^{2}+(y-5)^{2}-89=AM^{2}-89.
+\]
+因此，$f$ 的最小值与最大值分别在 $AM$ 取最小值与最大值时取得。
+
+设 $C=\partial D$，$E$ 与 $F$ 为直线 $AC$ 与圆 $C$ 的交点。计算表明 $E\left(\dfrac{4}{5},-\dfrac{2}{5}\right)$ 且 $F\left(-\dfrac{4}{5},-\dfrac{8}{5}\right)$。由此得到
+\[
+\min f(x,y)=AE^{2}-89=-8,\qquad \max f(x,y)=AF^{2}-89=32.
+\]
+\hfill$\blacksquare$
+
+\textbf{一个挑战.}求函数 $f(x,y,z)=x^{2}+y^{2}+z^{2}-4x-6y-14z$ 在集合
+\[
+B=\left\{(x,y,z)\in\R^{3}\mid x^{2}+y^{2}+z^{2}-2z\leq 0\right\}
+\]
+上的最小值与最大值。
+
+\problink{pr}{5.80}设 $P_{2}$ 为次数至多为 $2$、实系数的多项式集合，且 $J\colon P_{2}\to\R$ 为如下定义的函数：
+\[
+J(f)=\int_{0}^{1}f^{2}(x)dx.
+\]
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item \hyperlink{bib.15}{[15}，Problem 2.2.19 (Sp80)，p.~35] 若 $Q=\left\{f\in P_{2}\mid f(1)=1\right\}$，则证明 $J$ 在 $Q$ 上取得最小值，并求出达到该最小值的 $f\in Q$。
+  \item 若 $Q=\left\{f\in P_{2}\mid f'(1)=1\right\}$，则证明 $J$ 在 $Q$ 上取得最小值，并求出达到该最小值的 $f\in Q$。
+  \item 若 $Q=\left\{f\in P_{2}\mid f''(1)=1\right\}$，则证明 $J$ 在 $Q$ 上取得最小值，并求出达到该最小值的 $f\in Q$。
+\end{enumerate}
+% --- END ORIGINAL ch05d.tex ---

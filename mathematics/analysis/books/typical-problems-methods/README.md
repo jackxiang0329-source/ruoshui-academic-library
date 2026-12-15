@@ -1,0 +1,24 @@
+# 数学分析中的典型问题与方法
+
+[最新逐题质检](qa/reviews/HISTORY.md#qa-qa-ch05-01-md-review)。§5.1 的 32 道编号练习、57 道正文例题与 23 道正文练习均已逐题复核，共 112 道，修订 14 道解析。续审从 §4.5 编号练习 4.5.1 开始。
+
+[当前推进与断点](../../docs/CONTINUE.md) · [2026-11-18 证明校读](qa/reviews/HISTORY.md#qa-review-2026-11-18)
+
+据裴礼文著《数学分析中的典型问题与方法》第 3 版（高等教育出版社，2021 年）整理。题面沿用原书编号，各小问保留在原大题内，题面后紧接完整解析。版式采用仓库的 ElegantBook 4.7、讲义的青色题框、解析样式及共用封面。
+
+- [LaTeX 主文件](main.tex) · [第 1 章](ch01.tex) · [第 2 章](ch02.tex) · [第 3 章](ch03.tex) · [第 4 章](ch04.tex) · [第 5 章](ch05.tex) · [第 6 章](ch06.tex) · [第 7 章](ch07.tex) · [题解 PDF](solutions.pdf)
+- [录入进度与 OCR 定位](PROGRESS.md) · [题面与解析勘误](ERRATA.md)
+- [历次质检与来源记录](qa/) · [覆盖检查脚本](check_structure.py)
+
+全书 7 章的单元练习均已录入，共 694 道编号题及 774 道正文练习、思考、类题、应用题与例题补证，均附解析。
+
+在仓库根目录运行以下命令。
+
+```sh
+python3 books/typical-problems-methods/check_structure.py
+make typical-problems-methods
+```
+
+源码更新后，[专用构建流程](../../.github/workflows/typical-problems-methods.yml)先检查全部 36 小节和全部题解的结构，再编译完整书稿。只有编译成功且源分支未推进，才自动更新 `solutions.pdf`。构建产物保留 PDF 和编译日志。数学证明、原书题面与逐页版式仍需人工复审，结构检查不代替这些工作。
+
+编译文件位于 `build/typical-problems-methods/main.pdf`。该目标会运行 BibTeX 生成 ElegantBook 所需的辅助文件。依赖见[仓库编译说明](../../docs/build.md)，正文的解析起行控制使用 `needspace`。题解以五份 MinerU Markdown 为底本。各组习题的印刷起始页取自书内目录，已逐题核对的起始印刷页及原 PDF 页序见补录记录。

@@ -1,0 +1,203 @@
+\documentclass[lang=cn,color=blue,openany,bibtex,math=cm]{elegantbook}
+\usepackage{amsmath,amssymb,booktabs}
+\title{代数与分析}
+\subtitle{大学一年级数学教程及习题详解（第2版）}
+\author{Stéphane Balac \quad Frédéric Sturm}
+\newcommand{\BSExercise}[1]{\subsection*{习题 #1}}
+\newcommand{\BSSolution}{\par\noindent\textbf{解答.}\quad}
+\allowdisplaybreaks[2]
+\begin{document}
+\maketitle
+\tableofcontents
+\part{预备知识}
+\chapter{数学逻辑导论}
+\section{命题与谓词}
+\textbf{定义 1.1（命题）}\quad 在经典二值逻辑中，命题具有真、假二者之一的确定真值，不能同时为真和假。前者是排中律的二值语境，后者对应不矛盾律。
+
+\textbf{定义 1.2（谓词）}\quad 设 $E$ 为集合。含有变量、在给每个变量赋予 $E$ 中适当的值后成为命题的陈述，称为 $E$ 上的谓词。记单变量谓词为 $P(x)$，多变量谓词为 $P(x,y)$ 等。例如 $P(n)$ 表示“$n$ 是偶数”，则 $P(10)$ 为真，$P(11)$ 为假；$P(x,A)$ 表示 $x\in A$，则 $P(1,\mathbb N)$ 为真，而 $P(1/2,\mathbb Z)$ 为假。
+\section{逻辑联结词}
+\subsection{否定、合取、析取}
+\textbf{定义 1.3--1.4}\quad $\neg P$ 在 $P$ 为假时为真；$P\land Q$ 当且仅当二者均真时为真；$P\lor Q$ 当且仅当至少一个为真时为真。逻辑析取采用相容的“或”，不是排他的“二者恰有其一”。
+\subsection{蕴含、等价}
+\textbf{定义 1.5}\quad 蕴含 $P\Rightarrow Q$ 仅在 $P$ 真且 $Q$ 假时为假；双条件 $P\Leftrightarrow Q$ 在两命题真值相同时为真。各联结词的真值表为
+\[
+\begin{array}{cc|ccccc}
+P&Q&\neg P&P\land Q&P\lor Q&P\Rightarrow Q&P\Leftrightarrow Q\\ \hline
+T&T&F&T&T&T&T\\
+T&F&F&F&T&F&F\\
+F&T&T&F&T&T&F\\
+F&F&T&F&F&T&T
+\end{array}
+\]
+在 $P\Rightarrow Q$ 中，$P$ 是 $Q$ 的充分条件，$Q$ 是 $P$ 的必要条件；$Q\Rightarrow P$ 是逆命题，不得与原蕴含混淆。
+\subsection{逻辑等价与基本性质}
+\textbf{定义 1.6}\quad 若两公式对所有变量的真值赋值均给出相同真值，则称其逻辑等价，记作 $R_1\equiv R_2$。逻辑等价不同于某一次赋值下的偶然同真。
+\par\textbf{命题 1.1（基本联结词的运算）}\quad 德摩根律及相互分配律为
+\[
+\neg(P\land Q)\equiv\neg P\lor\neg Q,\qquad
+\neg(P\lor Q)\equiv\neg P\land\neg Q.
+\]
+\[
+\begin{aligned}
+P\lor(Q\land R)&\equiv(P\lor Q)\land(P\lor R),\\
+P\land(Q\lor R)&\equiv(P\land Q)\lor(P\land R).
+\end{aligned}
+\]
+例如第一条德摩根律两边均当且仅当 $P,Q$ 不同时为真时成立；分配律可通过固定 $P$ 为真或假分别验证。合取与析取还分别满足交换律、结合律。
+\par\textbf{命题 1.2}\quad
+\begin{align*}
+(P\Rightarrow Q)&\equiv(\neg P\lor Q),\\
+\neg(P\Rightarrow Q)&\equiv(P\land\neg Q),\\
+(P\Rightarrow Q)&\equiv(\neg Q\Rightarrow\neg P),\\
+(P\Leftrightarrow Q)&\equiv((P\Rightarrow Q)\land(Q\Rightarrow P)).
+\end{align*}
+证明：第一式两边仅在 $P$ 真而 $Q$ 假时为假。第二式由第一式取否定及德摩根律得到。第三式右端等价于 $Q\lor\neg P$。第四式左右均恰在 $P,Q$ 真值相同时为真。
+\section{数学量词}
+\subsection{单量词}
+$\forall x\in E,\ P(x)$ 表示 $E$ 中每个元素均满足谓词；$\exists x\in E,\ P(x)$ 表示至少存在一个满足者。否定规则是
+\[
+\neg(\forall x\in E,\ P(x))\equiv\exists x\in E,\ \neg P(x),
+\quad
+\neg(\exists x\in E,\ P(x))\equiv\forall x\in E,\ \neg P(x).
+\]
+特别地，
+\[
+\neg\bigl(\forall x\in E,\ P(x)\Rightarrow Q(x)\bigr)
+\equiv\exists x\in E,\ P(x)\land\neg Q(x).
+\]
+空集合上的全称断言为真，存在断言为假。
+\subsection{多重量词}
+两个同类量词可以交换顺序；不同类量词一般不能交换。例如 $\forall x\in\mathbb R,\exists y\in\mathbb R,\ y>x$ 成立（取 $y=x+1$），而 $\exists y\in\mathbb R,\forall x\in\mathbb R,\ y>x$ 不成立（取 $x=y$）。否定嵌套量词时逐层交换全称与存在量词并否定最内层谓词。
+\section{数学证明的不同方式}
+\subsection{直接证明与辅助命题}
+依据 $(P\land(P\Rightarrow Q))\Rightarrow Q$，先建立足以推出目标的辅助命题。例如 $A=\{2,-3\}$，$B=\{x\in\mathbb R:x^2+x-6=0\}$。由于 $(x-2)(x+3)=0$ 恰有两个实根，$A\subseteq B$ 且两有限集合元素数相同，故 $A=B$。这里有限性不可删除。
+\subsection{逆否证明}
+证明 $P\Rightarrow Q$ 可转化为证明 $\neg Q\Rightarrow\neg P$。例如若整数 $n$ 为奇数，写作 $2k+1$，则 $n^2=2(2k^2+2k)+1$ 仍为奇数，故 $n^2$ 为偶数蕴含 $n$ 为偶数。
+
+若实数 $x$ 满足对每个 $\varepsilon>0$ 均有 $|x|<\varepsilon$，则 $x=0$。否则取 $\varepsilon=|x|/2>0$ 即矛盾。
+\subsection{反证法}
+若假设 $\neg P$ 导致某个断言及其否定同时成立，则 $P$ 成立。
+
+例如证明 $\sqrt2$ 无理。若 $\sqrt2=p/q$，其中正整数 $p,q$ 互素，则 $p^2=2q^2$，由前一例知 $p=2m$，进而 $q^2=2m^2$，于是 $q$ 也为偶数，矛盾。由此，对于 $x,y\in\mathbb Q$，
+\[
+x+y\sqrt2=1\iff (x=1\land y=0).
+\]
+因为若 $y\ne0$，则 $\sqrt2=(1-x)/y\in\mathbb Q$，不可能；故 $y=0,x=1$。反向直接代入。
+\subsection{反例法}
+否定全称断言只需找一个反例。指数函数既非偶函数也非奇函数，因此“所有实函数都为奇函数或偶函数”为假。
+
+应区分
+\[
+\forall x\in\mathbb R,\forall\varepsilon>0,\ 
+(|x|<\varepsilon\Rightarrow x=0)
+\]
+与
+\[
+\forall x\in\mathbb R,\ 
+((\forall\varepsilon>0,\ |x|<\varepsilon)\Rightarrow x=0).
+\]
+第一式取 $x=1,\varepsilon=2$ 即得反例，第二式已由逆否法证明。
+\subsection{数学归纳法}
+验证初始命题 $P(n_0)$，再证明对任意 $n\ge n_0$，$P(n)\Rightarrow P(n+1)$，即可推出所有 $n\ge n_0$ 的结论。
+
+例如证明 $\bigl(\sum_{k=1}^n k\bigr)^2=\sum_{k=1}^n k^3$。初值 $n=1$ 成立。若结论在 $n$ 成立，记 $S_n=n(n+1)/2$，则
+\[
+(S_n+n+1)^2-S_n^2=2(n+1)S_n+(n+1)^2=(n+1)^3,
+\]
+故归纳成立。
+
+多步归纳须检查全部初始值。设 $u_0=2,u_1=3$，且 $u_{n+2}=3u_{n+1}-2u_n$。前两项满足 $u_n=2^n+1$；假设第 $n,n+1$ 项满足该式，则
+\[
+u_{n+2}=3(2^{n+1}+1)-2(2^n+1)=2^{n+2}+1.
+\]
+由双重归纳得公式对全部 $n\ge0$ 成立。
+\chapter{基本结构}
+\section{集合与子集}
+\BSExercise{1}
+设 $A,B,C\subseteq E$，化简下列集合，记 $A^c=E\setminus A$：
+\begin{enumerate}
+\item $[A\cup(A\cap B)]\cap B$；
+\item $(A\cap B)\cup(A\cap B^c)$；
+\item $(A\cup B)^c\cap(C\cup A^c)$；
+\item $[(A\cup B)\cap(B\cap C)]\cup(A\cup C)$；
+\item $(A\cup B)\cap[(B\cap C)\cup(A\cup C)]$。
+\end{enumerate}
+\BSSolution (1) 因 $A\cap B\subseteq A$，吸收律给出 $A\cap B$。
+(2) 由分配律得 $A\cap(B\cup B^c)=A$。
+(3) $(A\cup B)^c\subseteq A^c\subseteq C\cup A^c$，故为 $(A\cup B)^c$。
+(4) $B\cap C\subseteq A\cup B$ 且 $B\cap C\subseteq A\cup C$，故为 $A\cup C$。
+(5) 先由吸收律化为 $(A\cup B)\cap(A\cup C)$，再用分配律得 $A\cup(B\cap C)$。
+\section{关系、函数与映射}
+\BSExercise{2}
+判断下表各对应关系在指定起始集合上是否为映射；若是，求像集并判断单射、满射及双射。令 $r(x)=1/(x-2)$，$h(2)=0$ 且 $h(x)=r(x)$（$x\ne2$），$v(t)=(\cos t,\sin t)$。
+\BSSolution 令 $D_f$ 为实际定义域，$S^1=\{(x,y):x^2+y^2=1\}$，$\mathbb R_+=[0,\infty)$。逐行结果如下。
+{\small
+\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{lllll}
+\toprule
+\text{函数及指定起始集、目标集}&D_f&\text{映射}&\text{像集}&\text{性质}\\\midrule
+r:\mathbb R\to\mathbb R&\mathbb R\setminus\{2\}&\text{否}&-&-\\
+r:\mathbb R\setminus\{2\}\to\mathbb R&\mathbb R\setminus\{2\}&\text{是}&\mathbb R^*&\text{单射}\\
+r:\mathbb R\setminus\{2\}\to\mathbb R^*&\mathbb R\setminus\{2\}&\text{是}&\mathbb R^*&\text{双射}\\
+h:\mathbb R\to\mathbb R&\mathbb R&\text{是}&\mathbb R&\text{双射}\\
+x^2:\mathbb R\to\mathbb R&\mathbb R&\text{是}&\mathbb R_+&\text{非单非满}\\
+x^2:\mathbb R_+\to\mathbb R&\mathbb R_+&\text{是}&\mathbb R_+&\text{单射}\\
+x^2:\mathbb R_+\to\mathbb R_+&\mathbb R_+&\text{是}&\mathbb R_+&\text{双射}\\
+\ln:\mathbb R\to\mathbb R&\mathbb R_+^*&\text{否}&-&-\\
+\ln:\mathbb R_+^*\to\mathbb R&\mathbb R_+^*&\text{是}&\mathbb R&\text{双射}\\
+\ln:(1,\infty)\to\mathbb R_+^*&(1,\infty)&\text{是}&\mathbb R_+^*&\text{双射}\\
+v:\mathbb R\to\mathbb R^2&\mathbb R&\text{是}&S^1&\text{非单非满}\\
+v:[0,2\pi)\to\mathbb R^2&[0,2\pi)&\text{是}&S^1&\text{单射}\\\bottomrule
+\end{array}
+\]
+}
+理由：$r$ 的每个非零值 $y$ 有唯一原像 $2+1/y$，补定义 $h(2)=0$ 后零也有唯一原像。平方函数在非负半轴严格递增且像为非负半轴；在全实轴有相反数原像重合。对数严格递增，其反函数为指数。$v$ 的像为单位圆，且 $v(t)=v(s)$ 当且仅当 $t-s\in2\pi\mathbb Z$。
+\BSExercise{3}
+设 $f:E\to F$、$g:F\to G$。证明：
+(1) 若 $g\circ f$ 单射且 $f$ 满射，则 $g$ 单射；
+(2) 若 $g\circ f$ 满射且 $g$ 单射，则 $f$ 满射。
+\BSSolution (1) 设 $g(y)=g(y')$。由满射性取 $x,x'$ 使 $f(x)=y,f(x')=y'$。复合单射性给出 $x=x'$，故 $y=y'$。
+(2) 任取 $y\in F$。由复合满射性，存在 $x\in E$ 使 $g(f(x))=g(y)$。由 $g$ 单射得 $f(x)=y$，即 $f$ 满射。
+\section{初等代数结构}
+\BSExercise{4}
+在 $\mathbb R$ 定义 $x\star y=xy+(x^2-1)(y^2-1)$。判断交换律、结合律及单位元，判定是否构成群；求 $2$ 关于 $\star$ 的逆元（对称元），并解 $2\star x=2$、$2\star x=5$。
+\BSSolution 公式关于 $x,y$ 对称，故交换律成立。$1\star x=x$，所以单位元为 $1$。但
+\[
+(0\star0)\star2=1\star2=2,\qquad
+0\star(0\star2)=0\star(-3)=-8.
+\]
+因此结合律不成立，不能构成群。由于 $2\star x=3x^2+2x-3$，对称元由 $3x^2+2x-4=0$ 给出，即 $(-1\pm\sqrt{13})/3$。
+对于 $2\star x=2$，方程为 $(x-1)(3x+5)=0$，故解为 $1,-5/3$；对于 $2\star x=5$，方程为 $(3x-4)(x+2)=0$，故解为 $4/3,-2$。
+\BSExercise{5}
+设 $A$ 为含单位元的环，不要求交换。证明对 $n\ge1$，
+\[
+1_A-x^n=(1_A-x)\sum_{k=0}^{n-1}x^k.
+\]
+若 $a$ 幂零，证明 $1_A-a$ 可逆。
+\BSSolution 分配律及幂的结合律给出
+\[
+(1_A-x)\sum_{k=0}^{n-1}x^k
+=\sum_{k=0}^{n-1}x^k-\sum_{k=1}^nx^k=1_A-x^n.
+\]
+同理右乘 $1_A-x$ 也得到同一结果，因为同一元素的各次幂彼此交换。若 $a^N=0$，则
+\[
+(1_A-a)\sum_{k=0}^{N-1}a^k
+=\left(\sum_{k=0}^{N-1}a^k\right)(1_A-a)=1_A,
+\]
+故逆元为 $\sum_{k=0}^{N-1}a^k$。仅证明单侧逆不足以在一般环中推出可逆，因此两个等式都必须核对。
+\section{综合练习}
+\BSExercise{6}
+对 $A,B\subseteq E$，定义对称差 $A\triangle B=(A\setminus B)\cup(B\setminus A)$。判断交换律；化简 $A\triangle\varnothing$、$A\triangle A$、$A\subseteq B$ 时的 $A\triangle B$，以及 $(A\triangle B)\cup(A\triangle B^c)$。
+\BSSolution 交换律由定义立即得到。前三个式子的结果分别为 $A,\varnothing,B\setminus A$。任取 $x\in E$：若 $x$ 对 $A,B$ 的隶属状态不同，则 $x\in A\triangle B$；若相同，则 $x$ 对 $A,B^c$ 的隶属状态不同，故 $x\in A\triangle B^c$。因此后二者互补，并集为 $E$。
+\BSExercise{7}
+证明群中的每个元素都满足左、右消去律。设 $f:G_1\to G_2$ 是群同态，$e_1,e_2$ 为各群单位元，证明
+\[
+f(e_1)f(x)=f(x)f(e_1)=f(x),\quad f(e_1)=e_2,\quad
+f(x^{-1})=f(x)^{-1}.
+\]
+\BSSolution 若 $ax=ay$，两边左乘 $a^{-1}$ 得 $x=y$；右消去同理。由同态性质，$f(e_1)f(x)=f(e_1x)=f(x)$，且右侧类似。将等式与 $e_2f(x)=f(x)$ 比较并右消去，得 $f(e_1)=e_2$，无须假设 $f$ 满射。再由 $f(x)f(x^{-1})=f(e_1)=e_2$，以及另一顺序的乘积亦为 $e_2$，得到逆元公式。
+\BSExercise{8}
+证明当 $n\ge2$ 时，集合 $\{1,\ldots,n\}$ 的每个置换都可以表示成有限个对换的复合。
+\BSSolution $n=2$ 时只有恒等置换与唯一的非平凡对换；恒等置换可以写成该对换的平方。假设结论对 $n$ 成立，考虑 $n+1$ 个元素的置换 $\sigma$。若 $\sigma(n+1)=n+1$，其限制是前 $n$ 个元素上的置换，按归纳假设分解，并将每个对换延拓为固定 $n+1$ 的置换。否则令 $j=\sigma(n+1)\le n$，取对换 $\tau=(j\ \ n+1)$，则 $\tau\circ\sigma$ 固定 $n+1$，由前一情形可分解。因 $\tau^2=\mathrm{id}$，有 $\sigma=\tau\circ(\tau\circ\sigma)$，亦可分解，归纳完成。
+\end{document}

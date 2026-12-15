@@ -1,0 +1,58 @@
+name: Aksoy TeX consolidation source integrity
+
+on:
+  pull_request:
+    paths:
+      - 'translations/aksoy-real-complex-analysis-zh/**'
+      - '.github/workflows/aksoy-tex-consolidation.yml'
+  push:
+    paths:
+      - 'translations/aksoy-real-complex-analysis-zh/**'
+      - '.github/workflows/aksoy-tex-consolidation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install symbolic and numerical mathematical QA dependencies
+        run: python3 -m pip install --disable-pip-version-check sympy mpmath
+      - name: Verify source-exact Aksoy mathematical QC archives
+        working-directory: translations/aksoy-real-complex-analysis-zh
+        run: |
+          python3 qa/scripts/qa_sixpass_01_05_archive.py --verify-only
+          python3 qa/scripts/qa_sixpass_05_followups.py --verify-only
+          python3 qa/scripts/qa_sixpass_06_archive.py --verify-only
+      - name: Execute original Aksoy mathematical QC passes 1 through 5
+        working-directory: translations/aksoy-real-complex-analysis-zh
+        run: python3 qa/scripts/qa_sixpass_01_05_archive.py
+      - name: Execute ten Aksoy pass-5 follow-up checks
+        working-directory: translations/aksoy-real-complex-analysis-zh
+        run: python3 qa/scripts/qa_sixpass_05_followups.py
+      - name: Execute three Aksoy pass-6 checks
+        working-directory: translations/aksoy-real-complex-analysis-zh
+        run: python3 qa/scripts/qa_sixpass_06_archive.py
+      - name: Verify all 59 source fragments, hash identities and nested TeX inputs
+        working-directory: translations/aksoy-real-complex-analysis-zh
+        run: node qa/scripts/qa_aksoy_consolidation.js
+      - name: Verify the reversible three-source Aksoy section 3.5 solutions bundle
+        working-directory: translations/aksoy-real-complex-analysis-zh
+        run: node qa/scripts/qa_aksoy_problem330_bundle.js
+      - name: Verify recursive TeX source dependencies
+        working-directory: translations/aksoy-real-complex-analysis-zh
+        run: node qa/scripts/qa_post8_build_gate12.js
+      - name: Sample historical page-oriented regression checks
+        working-directory: translations/aksoy-real-complex-analysis-zh
+        run: |
+          node qa/scripts/qa_eight_pass01.js
+          node qa/scripts/qa_eight_pass08_353_402.js

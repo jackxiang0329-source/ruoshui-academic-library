@@ -1,0 +1,211 @@
+\documentclass[lang=cn,color=blue,openany,bibtex,math=cm]{elegantbook}
+\usepackage{amsmath,amssymb}
+\title{分析与代数}
+\subtitle{大学二年级数学教程、习题详解及 Maple 示例}
+\author{Stéphane Balac \quad Laurent Chupin}
+\newcommand{\BCExercise}[1]{\subsection*{习题 #1}}
+\newcommand{\BCSolution}{\par\noindent\textbf{解答.}\quad}
+\allowdisplaybreaks[2]
+\begin{document}
+\maketitle
+\tableofcontents
+\chapter{数项级数}
+\section{定义与初步性质}
+\subsection{定义}
+设 $\mathbb K=\mathbb R$ 或 $\mathbb C$，$(u_n)_{n\ge0}$ 为数列，定义部分和 $U_n=\sum_{k=0}^nu_k$。数项级数 $\sum_nu_n$ 是原数列与其部分和数列所组成的对象（原书定义1.1）。反过来，任意数列 $(S_n)$ 均是某个级数的部分和数列：令 $u_0=S_0$，$u_n=S_n-S_{n-1}$（$n\ge1$）。级数可逐项相加、数乘，构成 $\mathbb K$ 上的向量空间。
+若 $U_n$ 在 $\mathbb K$ 中有有限极限 $U$，称级数收敛，记 $U=\sum_{n=0}^\infty u_n$；否则称发散（原书定义1.2）。改变有限项不改变敛散性，但一般改变和。
+\BCExercise{1.1（望远镜求和）}
+令 $v_n=u_{n+1}-u_n$。证明 $\sum_{n\ge0}v_n$ 收敛当且仅当 $(u_n)$ 收敛，并求和与极限的关系。
+\BCSolution
+\[
+\sum_{k=0}^nv_k=u_{n+1}-u_0.
+\]
+故两者收敛性等价；若 $u_n\to\ell$，则级数和为 $\ell-u_0$。识别稿原解末行写成 $\ell+u_0$，与前式矛盾，按恒等式修正，待原印页核对。
+\BCExercise{1.2}
+证明交错调和级数 $\sum_{n\ge1}(-1)^n/n$ 的奇、偶部分和构成相邻数列，继而用 Taylor--Lagrange 公式求和。
+\BCSolution 令 $S_n=\sum_{k=1}^n(-1)^k/k$，并取 $S_0=0$。由
+\[
+S_{2m+2}-S_{2m}=-\frac1{2m+1}+\frac1{2m+2}<0,
+\quad
+S_{2m+3}-S_{2m+1}=\frac1{2m+2}-\frac1{2m+3}>0,
+\]
+可知偶部分和递减、奇部分和递增，差 $S_{2m}-S_{2m+1}=1/(2m+1)\to0$，两者具有共同有限极限，因此级数收敛。
+设 $f(x)=\ln(1+x)$，在 $(-1,\infty)$ 上无穷可微。对 $k\ge1$，
+\[
+f^{(k)}(x)=(-1)^{k-1}\frac{(k-1)!}{(1+x)^k}.
+\]
+在 $0$ 处展开至 $n$ 阶并取 $x=1$，存在 $\xi_n\in(0,1)$，使
+\[
+\ln2=\sum_{k=1}^n\frac{(-1)^{k-1}}k+
+\frac{(-1)^n}{(n+1)(1+\xi_n)^{n+1}}.
+\]
+余项绝对值不超过 $1/(n+1)$，故所求和为 $-\ln2$。
+\BCExercise{1.3}
+判断以下级数的敛散性并在收敛时求和：
+\[
+\sum_{n=1}^\infty\frac1{n(n+1)},\quad
+\sum_{n=0}^\infty\frac{(-1)^n}{n!},\quad
+\sum_{n=1}^\infty\frac{e^{-n}}n.
+\]
+\BCSolution 第一式的部分和为 $1-1/(N+1)$，故和为 $1$。第二式对 $e^x$ 在零点作 Taylor--Lagrange 展开，取 $x=-1$，余项绝对值至多 $1/(N+1)!$，故和为 $e^{-1}$。
+第三式设 $r=e^{-1}\in(0,1)$。有限和逐项积分给出
+\[
+\sum_{n=1}^N\frac{r^n}n
+=\int_0^r\frac{1-t^N}{1-t}\,dt
+=-\ln(1-r)-\int_0^r\frac{t^N}{1-t}\,dt.
+\]
+末积分非负且不超过 $r^{N+1}/((N+1)(1-r))\to0$，所以和为 $-\ln(1-e^{-1})$。该推导无需提前引用幂级数定理，并修正识别稿中积分符号及余项符号的不一致。
+\subsection{Cauchy 收敛准则}
+实数域与复数域的完备性说明，级数收敛当且仅当
+\[
+\forall\varepsilon>0,\ \exists N,\ \forall n\ge m\ge N,\quad
+\left|\sum_{k=m}^nu_k\right|<\varepsilon.
+\]
+证明：有限和等于 $U_n-U_{m-1}$；两个条件由 Cauchy 数列准则等价（调整起始指标一位即可）。取 $m=n$ 得必要条件 $u_n\to0$，但该条件不充分，调和级数是反例。
+\subsection{初步性质}
+收敛级数的有限线性组合仍收敛，其和等于各和的相同线性组合。若 $\sum_nu_n$ 收敛，尾和 $R_n=\sum_{k=n+1}^\infty u_k=U-U_n\to0$；尾和与部分和误差是同一量。
+\section{非负项实级数}
+\subsection{一般性质与比较准则}
+若 $u_n\ge0$，则 $U_n$ 单调递增；级数收敛当且仅当部分和有上界。若最终 $0\le u_n\le Cv_n$，其中 $C>0$，$v_n\ge0$，则 $\sum v_n$ 收敛蕴含 $\sum u_n$ 收敛，$\sum u_n$ 发散蕴含 $\sum v_n$ 发散。若 $u_n\sim v_n$ 且最终严格为正，则由上下比较知同敛散。
+\BCExercise{1.4}
+设 $\sum u_n,\sum v_n$ 均为收敛的非负项级数。证明 $\sqrt{u_nv_n}\le(u_n+v_n)/2$，并证明 $\sum\sqrt{u_nv_n}$ 与 $\sum u_nv_n$ 收敛。
+\BCSolution 第一不等式等价于 $(\sqrt{u_n}-\sqrt{v_n})^2\ge0$，由比较准则得第一结论。又 $u_n\to0$，充分大的 $n$ 有 $u_n\le1$，故 $0\le u_nv_n\le v_n$，第二个级数亦收敛。
+\BCExercise{1.5}
+设 $(u_n),(v_n)$ 最终严格为正且 $u_n\sim v_n$，$\sum v_n$ 收敛。记尾和 $R_n=\sum_{k>n}u_k$，$R'_n=\sum_{k>n}v_k$，证明对任意 $\varepsilon>0$，充分大的 $n$ 有 $|u_n-v_n|\le\varepsilon v_n$ 与 $|R_n-R'_n|\le\varepsilon R'_n$，继而证明 $R_n\sim R'_n$。
+\BCSolution 等价关系给出 $|u_n/v_n-1|\to0$，乘以正数 $v_n$ 即得首式；同时 $u_n\le2v_n$ 最终成立，故尾和存在。对充分大的 $n$，
+\[
+|R_n-R'_n|\le\sum_{k>n}|u_k-v_k|\le\varepsilon R'_n.
+\]
+因为 $R'_n>0$，除以它得到 $R_n/R'_n\to1$。
+\BCExercise{1.6}
+设两数列从某个 $N$ 起严格为正，且 $u_{n+1}/u_n\le v_{n+1}/v_n$（$n\ge N$）。证明 $u_n\le (u_N/v_N)v_n$；证明 $\sum v_n$ 收敛蕴含 $\sum u_n$ 收敛，$\sum u_n$ 发散蕴含 $\sum v_n$ 发散。
+\BCSolution 交叉相乘得到 $u_{n+1}/v_{n+1}\le u_n/v_n$，迭代即得所求界。由非负项比较准则得收敛蕴含，取逆否命题即得发散蕴含。严格正性用于保证原式各分母非零；若较早项为零，仅从分式有定义的尾部讨论。
+\subsection{参考级数}
+几何级数 $\sum_{n\ge0}q^n$ 当且仅当 $|q|<1$ 时收敛，和为 $1/(1-q)$。实幂级数 $\sum_{n\ge1}n^{-\alpha}$ 当且仅当 $\alpha>1$ 时收敛：$\alpha\le0$ 时通项不趋零；$\alpha>0$ 时由单调函数 $x^{-\alpha}$ 的积分比较判定。对非负递减数列 $(u_n)$，整数 $p\ge2$，分组估计
+\[
+(p-1)p^j u_{p^{j+1}}\le
+\sum_{k=p^j}^{p^{j+1}-1}u_k\le(p-1)p^j u_{p^j}
+\]
+说明 $\sum_{n\ge1}u_n$ 与 $\sum_{j\ge0}p^ju_{p^j}$ 同敛散。
+\BCExercise{1.7（Euler 常数）}
+记 $\gamma_n=\sum_{k=1}^n1/k-\ln n$（$n\ge1$），$u_n=\gamma_{n+1}-\gamma_n$。证明 $x/(1+x)<\ln(1+x)<x$（$x>0$），据此证明 $\gamma_n$ 递减、$\sum u_n$ 收敛；证明 $\gamma_n-1/n$ 与 $\gamma_n$ 是相邻数列，求 $\gamma$ 的误差小于 $10^{-3}$ 的近似值，并证明 $H_n\sim\ln n$。
+\BCSolution 在 $[0,x]$ 上积分 $1/(1+t)$，其端点上下界严格给出题中不等式。取 $x=1/n$ 得
+\[
+-\frac1{n(n+1)}<u_n=\frac1{n+1}-\ln(1+1/n)<0.
+\]
+所以 $\sum|u_n|$ 由比较准则收敛，望远镜关系说明 $\gamma_n$ 有限收敛且递减。设 $v_n=\gamma_n-1/n$，则 $v_{n+1}-v_n=u_n+1/(n(n+1))>0$，且 $\gamma_n-v_n=1/n\to0$，两数列相邻。
+取 $n=500$，中点 $\gamma_{500}-1/1000\approx0.577215332$，与 $\gamma$ 的距离严格小于 $1/1000$。最后 $H_n/\ln n=1+\gamma_n/\ln n\to1$。
+\section{绝对收敛级数}
+\subsection{一般性质}
+$\sum u_n$ 绝对收敛是指 $\sum|u_n|$ 收敛。由三角不等式与 Cauchy 准则，绝对收敛必收敛；逆命题不成立，如交错调和级数。
+\BCExercise{1.8}
+给出三角级数 $\sum\alpha_ne^{int}$（$t\in\mathbb R$）及交错级数 $\sum(-1)^n\varepsilon_n$ 或 $\sum(-1)^{n+1}\varepsilon_n$（$\varepsilon_n\ge0$）绝对收敛的充要条件。
+\BCSolution 由于 $|e^{int}|=1$，前者当且仅当 $\sum|\alpha_n|$ 收敛。后两者的模均为 $\varepsilon_n$，故当且仅当 $\sum\varepsilon_n$ 收敛。须注意结论是绝对收敛，而不是一般收敛。
+\BCExercise{1.9}
+证明下列级数绝对收敛（从各通项有定义处开始）：
+\[
+\sum_n\sin\frac{(-1)^n}{n^2},\quad
+\sum_n\frac{(-1)^n}{n^2+(-1)^n},\quad
+\sum_n\frac{1+i}{n^2+1}.
+\]
+\BCSolution 第一式从 $n=1$ 开始，由 $|\sin x|\le|x|$ 得模不超过 $1/n^2$。第二式在 $n=1$ 无定义，取 $n\ge2$，有模不超过 $1/(n^2-1)\le 4/(3n^2)$；若计入 $n=0$，仅多一个有限项。第三式的模为 $\sqrt2/(n^2+1)$，在 $n\ge1$ 时不超过 $\sqrt2/n^2$。三者均由比较准则绝对收敛。识别稿第三式模长漏写 $\sqrt2$，在此更正。
+\subsection{Cauchy 根值判别法与 d'Alembert 比值判别法}
+若 $|u_n|^{1/n}\to\ell$，$\ell<1$ 时选 $\ell<r<1$，最终 $|u_n|\le r^n$，绝对收敛；$\ell>1$ 时最终 $|u_n|\ge1$，级数发散。若 $u_n$ 最终非零且 $|u_{n+1}/u_n|\to\ell$，$\ell<1$ 时最终 $|u_{n+1}|\le r|u_n|$，递推得到几何控制；$\ell>1$ 时最终 $|u_{n+1}|\ge r|u_n|$（$r>1$），故通项不趋零。两判别法在 $\ell=1$ 时均不作结论。根值法中最终 $|u_k|\le r^k$ 时，$|R_n|\le r^{n+1}/(1-r)$。
+\BCExercise{1.10}
+若 $|u_n|^{1/n}\to+\infty$，证明 $\sum u_n$ 发散且通项不趋零。
+\BCSolution 充分大的 $n$ 有 $|u_n|^{1/n}\ge2$，故 $|u_n|\ge2^n\to+\infty$，违反收敛必要条件。
+\BCExercise{1.11}
+用根值判别法判断以下通项的级数：
+\[
+\left(\frac n{2n+1}\right)^{n/2},\quad
+\frac{(n+i)^n}{n^{2n}},\quad
+\left(\sinh(1/n)\right)^{n^2}\quad(n\ge1).
+\]
+\BCSolution 三者的模的 $n$ 次方根依次为
+$\sqrt{n/(2n+1)}\to1/\sqrt2$，
+$\sqrt{n^2+1}/n^2\to0$，
+及 $(\sinh(1/n))^n\to0$（充分大的 $n$ 有 $\sinh(1/n)\le1/2$）。
+三个极限均小于 $1$，所以均绝对收敛。
+\BCExercise{1.12}
+若 $u_n$ 最终非零且 $|u_{n+1}/u_n|\to+\infty$，证明级数发散且通项不趋零。
+\BCSolution 存在 $N$ 使 $u_N\ne0$ 且 $n\ge N$ 时 $|u_{n+1}|\ge2|u_n|$。于是 $|u_n|\ge2^{n-N}|u_N|\to+\infty$，结论成立。
+\BCExercise{1.13}
+用比值判别法判断通项为 $n!/n^n$、$(n!)^2/n^2$、$2n/2^n$（$n\ge1$）的级数。
+\BCSolution 三个比值依次为
+\[
+\left(\frac n{n+1}\right)^n\to e^{-1},\qquad
+n^2\to+\infty,\qquad\frac{n+1}{2n}\to\frac12.
+\]
+第一、第三个级数绝对收敛，第二个发散且通项不趋零。
+\subsection{Cauchy 乘积}
+对两绝对收敛级数 $\sum a_n,\sum b_n$，令 $c_n=\sum_{k=0}^na_kb_{n-k}$，则
+\[
+\sum_{n\ge0}c_n=\left(\sum_{n\ge0}a_n\right)
+\left(\sum_{n\ge0}b_n\right).
+\]
+因为 $\sum_{n=0}^N|c_n|\le(\sum_{k\ge0}|a_k|)(\sum_{k\ge0}|b_k|)$，乘积级数绝对收敛。对三角形截断与矩形截断的差，任取 $m$ 且 $N\ge2m$，被遗漏的项必有 $k>m$ 或 $l>m$；其绝对值总和由 $\sum_{k>m}|a_k|\sum_l|b_l|+\sum_k|a_k|\sum_{l>m}|b_l|$ 控制，令 $m\to\infty$ 即得乘积等式。
+\section{条件收敛级数}
+收敛但不绝对收敛称条件收敛（原书 semi-convergente）。
+若 $\alpha_n\ge0$、单调递减且趋零，则 $\sum(-1)^n\alpha_n$ 收敛，并有 $|R_n|\le\alpha_{n+1}$。证明采用与习题1.2 相同的奇偶部分和夹逼；极限处于相邻两个部分和之间，故有余项界。余项中的求和指标必须为 $k$，即 $R_n=\sum_{k>n}(-1)^k\alpha_k$，而非 OCR 所写固定的 $(-1)^n\alpha_n$。
+\BCExercise{1.14}
+判断通项为 $(-1)^n\sin(1/n)$、$(-1)^n2^n/n!$、$(-1)^n/\ln n$ 的级数敛散性及绝对收敛性（第三式 $n\ge2$）。
+\BCSolution 第一式的正幅度单调趋零，故收敛，但 $\sin(1/n)\sim1/n$，不绝对收敛。第二式的绝对值比值 $2/(n+1)\to0$，绝对收敛。第三式的正幅度递减趋零，故收敛；因 $\ln n\le n$（$n\ge2$），有 $1/\ln n\ge1/n$，模级数发散，故条件收敛。
+\subsection{Abel 判别法}
+若 $(A_n)$ 为 $\sum a_n$ 的有界部分和，实数列 $(b_n)$ 非负递减且趋零，则 $\sum a_nb_n$ 收敛。这一常称 Dirichlet 判别的形式在原书 Abel 判别法框架中处理。设 $|A_n|\le M$，令 $A_{-1}=0$。分部求和给出
+\[
+\sum_{k=m}^na_kb_k=A_nb_n-A_{m-1}b_m+
+\sum_{k=m}^{n-1}A_k(b_k-b_{k+1}),
+\]
+故绝对值不超过 $2Mb_m\to0$，由 Cauchy 准则得结论。特别地，$t\notin2\pi\mathbb Z$ 时 $\sum_{k=0}^ne^{ikt}=(1-e^{i(n+1)t})/(1-e^{it})$ 有界；若 $b_n\downarrow0$，则 $\sum b_ne^{int}$ 收敛。若 $t\in2\pi\mathbb Z$，应另行研究 $\sum b_n$。
+\section{级数的分组与重排}
+收敛级数按原次序合并连续有限块所得级数收敛且和不变，因为新部分和为原部分和的子列；逆命题不成立，例如将 $1-1+1-1+\cdots$ 两项一组。绝对收敛级数任意重排仍收敛且和不变：选取原序中有限前缀，使其外的模和小于 $\varepsilon$，任意重排终将包含整个前缀，之后与原和的误差不超过该模和。条件收敛情形不可直接套用此论证。
+\section{综合练习}
+\BCExercise{1.15（计算 $\zeta(2)$）}
+设 $n\ge1$，
+\[
+P_n(X)=\sum_{k=0}^n(-1)^k\binom{2n+1}{2k+1}X^{n-k}.
+\]
+用 De Moivre 公式证明
+$\sin((2n+1)\theta)=P_n(\cot^2\theta)\sin^{2n+1}\theta$（$0<\theta<\pi/2$）。
+令 $\theta_k=k\pi/(2n+1)$，证明 $\cot^2\theta_k$ 为全部单根，分解多项式并计算 $\sum_{k=1}^n\cot^2\theta_k$ 与 $\sum_{k=1}^n\sin^{-2}\theta_k$。再证明
+$\cot^2x<1/x^2<1/\sin^2x$（$0<x<\pi/2$），夹逼求 $\sum_{k=1}^\infty k^{-2}$。
+\BCSolution 对 $(\cos\theta+i\sin\theta)^{2n+1}$ 取虚部得
+\[
+\sin((2n+1)\theta)=
+\sum_{k=0}^n(-1)^k\binom{2n+1}{2k+1}
+\sin^{2k+1}\theta\cos^{2n-2k}\theta.
+\]
+提出 $\sin^{2n+1}\theta$ 得恒等式。各 $\theta_k\in(0,\pi/2)$，且 $\sin((2n+1)\theta_k)=0$，故 $x_k=\cot^2\theta_k$ 均为根。$\cot^2$ 在此区间严格递减，根两两不同；次数恰为 $n$，首项系数 $2n+1$，所以
+$P_n(X)=(2n+1)\prod_{k=1}^n(X-x_k)$。
+比较 $X^{n-1}$ 系数，
+\[
+\sum_{k=1}^nx_k=\frac{\binom{2n+1}3}{2n+1}
+=\frac{n(2n-1)}3,\qquad
+\sum_{k=1}^n\sin^{-2}\theta_k=\frac{2n(n+1)}3.
+\]
+由 $\sin x<x<\tan x$（分别对 $x-\sin x$、$\tan x-x$ 求导）取平方倒数，代入 $\theta_k$ 并求和得到
+\[
+\frac{\pi^2 n(2n-1)}{3(2n+1)^2}
+<\sum_{k=1}^n\frac1{k^2}<
+\frac{2\pi^2n(n+1)}{3(2n+1)^2}.
+\]
+两端均趋 $\pi^2/6$，故 $\zeta(2)=\pi^2/6$。
+\BCExercise{1.16（级数 $\sum\sin(\pi e n!)$ 的性质）}
+设 $a\ne0$ 为实数，$(b_n)$ 有界。判断
+$\sum(-1)^n\sin(a/n+b_n/(n(n+1)))$。
+对 $n\ge2$，证明 $\sum_{k=0}^{n-2}n!/k!$ 为偶整数；利用 Taylor--Lagrange 公式证明存在 $c_n\in(0,1)$、$q_n\in\mathbb N$ 使
+\[
+en!=2q_n+n+1+\frac1{n+1}+
+\frac{e^{c_n}}{(n+1)(n+2)}.
+\]
+据此判断 $\sum\sin(\pi e n!)$。
+\BCSolution 令 $x_n=a/n+b_n/(n(n+1))$，则 $x_n=a/n+O(n^{-2})$，由 Taylor 公式 $\sin x_n=x_n+O(x_n^3)=a/n+O(n^{-2})$。所求级数是收敛的交错调和级数的 $a$ 倍与绝对收敛余项之和，因 $|\sin x_n|\sim|a|/n$，并不绝对收敛。
+对 $k\le n-2$，$n!/k!$ 是含相邻整数 $n-1,n$ 的乘积，故为偶整数。设这些偶数之和为 $2q_n$。将 $e^x$ 在零点展开至 $n+1$ 阶并取 $x=1$，乘以 $n!$，最后三项为 $n,1,1/(n+1)$，余项为 $e^{c_n}/((n+1)(n+2))$，得所求式。
+于是
+\[
+\sin(\pi en!)=(-1)^{n+1}
+\sin\left(\frac{\pi}{n+1}+
+\frac{\pi e^{c_n}}{(n+1)(n+2)}\right).
+\]
+令 $m=n+1$，$a=\pi$，$b_m=\pi e^{c_{m-1}}$ 有界，由第一问知该级数条件收敛。有限个初始项不影响结论。
+\end{document}

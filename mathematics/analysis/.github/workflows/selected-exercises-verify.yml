@@ -1,0 +1,68 @@
+name: Selected exercises - dual-volume verification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'books/selected-exercises-solutions/**'
+      - 'books/lecture-notes/layout.tex'
+      - 'books/common/cover.pdf'
+      - 'templates/elegantbook/**'
+      - 'Makefile'
+      - '.github/workflows/selected-exercises-verify.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: selected-exercises-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source structure and second-pass review ledger
+        id: static
+        run: python3 books/selected-exercises-solutions/qa/check_source.py --require-second-pass
+      - name: Install XeLaTeX and ElegantBook dependencies
+        id: tex
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-fonts-extra texlive-fonts-recommended texlive-lang-chinese texlive-science texlive-bibtex-extra fonts-liberation
+          xelatex --version
+          latexmk --version
+      - name: Compile upper volume
+        id: upper
+        run: |
+          make selected-exercises-upper
+          test -s build/selected-exercises-upper/main.pdf
+      - name: Compile lower volume
+        id: lower
+        if: ${{ always() && steps.static.outcome == 'success' && steps.tex.outcome == 'success' }}
+        run: |
+          make selected-exercises-lower
+          test -s build/selected-exercises-lower/main.pdf
+      - name: Preserve build logs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: selected-exercises-build-logs
+          path: |
+            build/selected-exercises-upper/*.log
+            build/selected-exercises-lower/*.log
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Preserve verified PDFs
+        if: ${{ steps.upper.outcome == 'success' && steps.lower.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: selected-exercises-two-volumes
+          path: |
+            build/selected-exercises-upper/main.pdf
+            build/selected-exercises-lower/main.pdf
+          if-no-files-found: error
+          retention-days: 7

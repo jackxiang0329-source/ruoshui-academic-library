@@ -1,0 +1,125 @@
+% !TeX program = xelatex
+% ============================================================
+% 《数学分析中的问题与定理》（第一卷）
+% Problems and Theorems in Analysis I
+% George Pólya, Gábor Szegő 著（英译本 Dorothee Aeppli 译）
+% 编译方式: xelatex（需编译两次以生成目录）
+%   xelatex 数学分析中的问题与定理（第一卷）.tex
+%   xelatex 数学分析中的问题与定理（第一卷）.tex
+% 模板: elegantbook 4.7 (lang=cn, scheme=chinese)
+% 内容: 由 content.tex 录入，content.tex \input{chapters/*.tex}
+% 题号: 沿用原书连续编号（每部分独立），命令带部分前缀作内部标签，
+%       如 \problink{I}{31.1} 显示 “31.1.”，标签为 prob:I.31.1。
+% ============================================================
+\documentclass[lang=cn,scheme=chinese,10pt,green]{elegantbook}
+
+% -------- 书籍信息 --------
+\title{数学分析中的问题与定理（第一卷）}
+\subtitle{Problems and Theorems in Analysis I\\ Series. Integral Calculus. Theory of Functions}
+\author{三千弱水}
+\institute{}
+\date{\today}
+\version{1.0}
+\bioinfo{原著作者}{George P\'olya, G\'abor Szeg\H{o}}
+\cover{../合订本/cover.jpg}
+\logo{../合订本/logo-blue.png}
+
+\extrainfo{本书翻译仅用于个人学习交流，不作任何商业用途。}
+
+% 调整封面色块
+\definecolor{customcolor}{RGB}{32,178,170}
+\colorlet{coverlinecolor}{customcolor}
+
+% -------- 高斯二项式系数 [n k] --------
+\providecommand{\gbc}[2]{{\left[\begin{smallmatrix}#1\\#2\end{smallmatrix}\right]}}
+
+% -------- 常用宏 --------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\card}{\operatorname{card}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\e}{\mathrm{e}}   % Euler 常数
+\renewcommand{\i}{\mathrm{i}} % 虚数单位
+\newcommand{\dd}[1]{\mathrm{d}#1}
+
+% -------- 额外宏包 --------
+\usepackage{extarrows}
+\usepackage{cancel}
+\usepackage{graphicx}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{eso-pic}    % 水印
+
+% -------- 超链接外观（电子版保留跳转功能，去除红绿边框） --------
+\usepackage{hyperref}
+\hypersetup{
+  hidelinks,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdfstartview=FitH,
+  pdftitle={数学分析中的问题与定理（第一卷）},
+  pdfauthor={George P\'olya, G\'abor Szeg\H{o}},
+  pdfsubject={Problems and Theorems in Analysis I},
+  pdfkeywords={数学分析, 问题, 定理, P\'olya, Szeg\H{o}}
+}
+
+% -------- 题号锚点命令（双向交叉引用） --------
+% 参数: 第一个为部分前缀(I/II/III)，第二个为原书题号(如 1、31.1、60.11)。
+% \prob{I}{1}    ：题目编号，显示 “1.”
+% \problink{I}{1}：题目编号，若在“解答”中有解，编号为可点击链接，跳至相应解答
+% \ansp{I}{1}    ：解答编号，始终可点击，跳回对应题目。
+% \hintp{I}{1}   ：提示编号（备用）。
+\newcommand{\prob}[2]{\hypertarget{prob:#1.#2}{\textbf{#2.}}}
+\newcommand{\problink}[2]{\hypertarget{prob:#1.#2}{\textbf{\hyperlink{ans:#1.#2}{#2.}}}}
+\newcommand{\ansp}[2]{\hypertarget{ans:#1.#2}{\textbf{\hyperlink{prob:#1.#2}{#2.}}}}
+\newcommand{\hintp}[2]{\hypertarget{hint:#1.#2}{\textbf{#2.}}}
+
+% -------- 全文水印 --------
+\newcommand{\wmtext}{公众号：学习资料杂货铺}
+\AddToShipoutPictureBG{%
+  \AtPageCenter{%
+    \makebox(0,0){%
+      \rotatebox{45}{\scalebox{2.4}{\color{gray!16}\kaishu \wmtext}}%
+    }%
+  }%
+}
+
+% -------- URL 用罗马字体（避免触发仿宋等宽字体加载） --------
+\urlstyle{rm}
+
+% -------- 页眉与章标题编号 --------
+\newcommand{\chapcn}{%
+  \ifcase\arabic{chapter}零\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\else 零\fi}
+\renewcommand{\chaptername}{第\chapcn 章}
+\renewcommand{\chaptermark}[1]{%
+  \markboth{第\chapcn 章\quad #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\fancyhead[OL]{\color{main}\nouppercase\leftmark}
+
+% -------- 目录设置 --------
+\setcounter{tocdepth}{2}
+\setlength{\cftchapnumwidth}{3.5em}
+
+% -------- part 编号为中文 --------
+\renewcommand{\thepart}{\zhnum{part}}
+
+\begin{document}
+
+\maketitle
+
+\pagenumbering{Roman}
+
+\tableofcontents
+
+% ============================================================
+% 正文内容（content.tex）
+% ============================================================
+\input{content.tex}
+
+\end{document}

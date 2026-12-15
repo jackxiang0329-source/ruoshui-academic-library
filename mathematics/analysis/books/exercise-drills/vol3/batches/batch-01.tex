@@ -1,0 +1,1779 @@
+\chapter{多元函数的极限与连续性}
+\section{集合与点集论}
+\sourcepage{1}
+由 \(n\) 个实数组成的有序数组 \(X=(x_1,\dots,x_n)\) 组成欧氏空间 \(\R^n\)。数组可视为点，也可视为向量，\(x_i\) 是其第 \(i\) 个坐标。
+
+\bookitem{定义}{1.1.1} 标量乘法与向量加法按坐标进行。若 \(X=(x_i)_{i=1}^n\)、\(Y=(y_i)_{i=1}^n\)，则
+\[
+\|X-Y\|=\left(\sum_{i=1}^n(x_i-y_i)^2\right)^{1/2},
+\qquad
+\langle X,Y\rangle=\sum_{i=1}^n x_i y_i.
+\]
+前者记为 \(d(X,Y)\)，\(\|X\|=d(X,0)\) 称为向量的长度。两个点集的笛卡尔积为 \(E_1\times E_2=\{(X,Y):X\in E_1,\ Y\in E_2\}\)。
+
+\bookitem{定义}{1.1.2} 对非空 \(E\subseteq\R^n\)，令
+\[
+d(X,E)=\inf_{Y\in E}d(X,Y),\qquad
+\diam E=\sup_{X,Y\in E}d(X,Y).
+\]
+无界集的直径为 \(+\infty\)。事实上，固定 \(Y_0\in E\)，有 \(d(X,Y_0)\ge\|X\|-\|Y_0\|\)。
+
+\bookitem{定义}{1.1.3} 对 \(\delta>0\)，以 \(X_0\) 为中心的开球为
+\(U(X_0,\delta)=\{X:\|X-X_0\|<\delta\}\)，亦称 \(X_0\) 的 \(\delta\) 邻域。
+\bookitem{定义}{1.1.4} 若存在 \(M>0\) 使所有 \(X\in E\) 均满足 \(\|X\|\le M\)，则称 \(E\) 有界。等价地，\(E\) 包含于某个以原点为中心的开球。两种条件的半径允许不同。
+
+\bookitem{定义}{1.1.5} 若对任意 \(\varepsilon>0\)，存在 \(N\in\N\) 使
+\(k\ge N\) 时 \(\|X_k-X_0\|<\varepsilon\)，则记 \(X_k\to X_0\)。
+由
+\[
+|x^{(k)}_i-x^{(0)}_i|\le\|X_k-X_0\|
+\le\sqrt n\max_i|x^{(k)}_i-x^{(0)}_i|
+\]
+知点列收敛等价于每个坐标收敛。
+
+\bookitem{定义}{1.1.6} 若有 \(E\) 中的互异点列趋于 \(X_0\)，则称 \(X_0\) 为 \(E\) 的聚点。所有聚点组成导集 \(E'\)。
+若 \(E'\subseteq E\)，则称 \(E\) 为闭集。闭包是 \(\overline E=E\cup E'\)，它是闭集：若 \(X\notin\overline E\)，则某个以 \(X\) 为中心的开球不交 \(E\)。把半径减半，所得球内的每个点也有不交 \(E\) 的邻域，故该球不交 \(\overline E\)。若 \(\overline E=\R^n\)，则称 \(E\) 在 \(\R^n\) 中稠密。
+
+\sourcepage{1--2}
+\bookitem{定义}{1.1.7} 若 \(X_0\in E\setminus E'\)，则称 \(X_0\) 为 \(E\) 的孤立点。若 \(X_0\in\overline E\) 且 \(X_0\) 不是 \(E\) 的内点，则称它为边界点。边界记作 \(\partial E=\overline E\setminus E^\circ\)。
+\bookitem{定义}{1.1.8} 若某个 \(U(X_0,\delta)\) 包含于 \(E\)，则 \(X_0\) 是内点。若 \(E\) 的每个点均为内点，则 \(E\) 是开集。开集的补集是闭集，闭集的补集是开集。
+\bookitem{定义}{1.1.9} 若 \(D\) 中任意两点可以用完全位于 \(D\) 内的连续路径连接，则 \(D\) 道路连通。在欧氏空间，道路连通的开集称为区域，其闭包称为闭区域。
+\bookitem{定义}{1.1.10} 若 \(E\) 中任意两点的连线段完全包含于 \(E\)，则 \(E\) 是凸集。
+
+\bookitem{定理}{1.1.1} 收敛点列有界。有界点列存在收敛子列。
+\bookitem{定理}{1.1.2} 点列 \((X_k)\) 收敛当且仅当它是 Cauchy 点列，即对任意
+\(\varepsilon>0\)，存在 \(N\) 使 \(i,j\ge N\) 时 \(\|X_i-X_j\|<\varepsilon\)。
+\bookitem{定理}{1.1.3} 若非空闭集 \(F_1\supseteq F_2\supseteq\cdots\) 满足
+\(\diam F_k\to0\)，则 \(\bigcap_{k\ge1}F_k\) 恰有一个点。任取 \(X_k\in F_k\)，则对 \(i,j\ge k\)，有 \(\|X_i-X_j\|\le\diam F_k\)。故 \((X_k)\) 收敛，其极限由闭性属于每个 \(F_k\)。若有两个公共点，其距离不超过任意一个 \(\diam F_k\)，所以必相同。
+\bookitem{定理}{1.1.4（有限覆盖）} 若 \(F\subseteq\R^n\) 非空、有界且闭，\(\mathcal A=\{G_\alpha\}\) 是覆盖 \(F\) 的开集族，则存在有限多个 \(G_{\alpha_i}\in\mathcal A\) 仍覆盖 \(F\)，即
+\[
+F\subseteq\bigcup_{i=1}^m G_{\alpha_i}.
+\]
+事实上，若没有有限子覆盖，可先把 \(F\) 放入一个闭立方体，再反复将当前立方体等分，保留一个与 \(F\) 的交无法有限覆盖的子立方体。所得闭交集递减非空，且直径趋零。由定理 1.1.3，其公共点属于某个 \(G_\alpha\)。因为 \(G_\alpha\) 是开集，充分靠后的闭交集整个落入 \(G_\alpha\)，矛盾。
+
+\bookitem{例}{1.1.1} 证明以下结论。
+\begin{enumerate}[label=(\arabic*)]
+\item 对 \(E\subseteq\R^2\)，\(\partial E\) 为闭集。
+\item 若 \(f\in C(\R)\)，则 \(E=\{(x,f(x)):x\in\R\}\) 是闭集。
+\item 设 \(F\subseteq\R^n\) 非空且闭，\(G\subseteq\R^n\) 有界且开，\(F\subseteq G\)。存在开集 \(D\) 使 \(F\subseteq D\subseteq\overline D\subseteq G\)。
+\end{enumerate}
+\begin{proof}
+（1）\(\partial E=\overline E\cap\overline{\R^2\setminus E}\) 是两个闭集的交。
+
+（2）若 \((x_k,f(x_k))\to(x,y)\)，则 \(x_k\to x\)。连续性给出
+\(f(x_k)\to f(x)\)，由极限唯一性得 \(y=f(x)\)，故极限仍在 \(E\)。
+
+（3）对 \(X\in F\)，由于 \(X\in G\) 且 \(G\) 开，
+\(d_X=d(X,\R^n\setminus G)>0\)。令 \(U_X=U(X,d_X/2)\)，有
+\(\overline{U_X}\subseteq G\)。因为 \(F\subseteq G\) 且 \(G\) 有界，\(F\) 有界。再用 \(F\) 的闭性和有限覆盖定理，可取有限子覆盖
+\(U_{X_1},\dots,U_{X_m}\)。令 \(D=\bigcup_i U_{X_i}\)，则
+\(\overline D=\bigcup_i\overline{U_{X_i}}\subseteq G\)。也可直接取 \(D=\{X:d(X,F)<\delta/2\}\)，其中 \(\delta=\min_{X\in F}d(X,\R^n\setminus G)>0\)。距离函数连续且 \(F\) 紧，故该正下界可取到。
+\end{proof}
+
+\sourcepage{2--3}
+\bookitem{例}{1.1.2} 证明以下结论。
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(E\subseteq\R^n\) 非空，则 \(X\mapsto d(X,E)\) 在 \(\R^n\) 上一致连续。
+\item 若 \(F\subseteq\R^n\) 非空且闭，对任意 \(X_0\in\R^n\)，存在 \(Y_0\in F\) 使 \(\|X_0-Y_0\|=d(X_0,F)\)。
+\item 若 \(E\subseteq\R^2\) 为凸集，则 \(\overline E\) 为凸集。
+\end{enumerate}
+
+\begin{proof}
+（1）对任意 \(Y,Z\in\R^n\) 和 \(X\in E\)，
+\(\|Y-X\|\le\|Y-Z\|+\|Z-X\|\)。对 \(X\) 取下确界，再交换 \(Y,Z\)，得到
+\(\lvert d(Y,E)-d(Z,E)\rvert\le\|Y-Z\|\)。
+
+（2）取 \(Y_k\in F\) 使
+\(\|X_0-Y_k\|<d(X_0,F)+1/k\)。该点列有界，有收敛子列，其极限 \(Y_0\) 仍属于 \(F\)。由范数连续性得结论。
+
+（3）设 \(X,Y\in\overline E\)。取 \(X_k,Y_k\in E\) 分别收敛于 \(X,Y\)。
+对任意 \(t\in[0,1]\)，由凸性有 \((1-t)X_k+tY_k\in E\)。取极限知
+\((1-t)X+tY\in\overline E\)，所以 \(\overline E\) 凸。
+\end{proof}
+
+\section{多元函数及其极限}
+\sourcepage{3}
+\bookitem{定义}{1.2.1} 对映射 \(f\colon E\to F\)，\(E\) 为定义域，\(F\) 为到达集，\(f(E)\) 为像集。
+若 \(X_1\ne X_2\) 时 \(f(X_1)\ne f(X_2)\)，称 \(f\) 为单射；若 \(f(E)=F\)，称为满射。单射且满射称为双射，此时反函数 \(f^{-1}\colon F\to E\) 满足 \(f^{-1}(f(X))=X\)。
+
+\bookitem{定义}{1.2.2} 设 \(E\subseteq\R^n\)，映射 \(f\colon E\to\R^m\) 称为多元向量函数。
+当 \(m=1\) 时它是定义在 \(E\) 上的多元实函数。
+一般地，\(f=(f_1,\dots,f_m)\)，各 \(f_i\) 是多元实函数。
+实函数的图像是 \(\{(X,f(X)):X\in E\}\subseteq\R^{n+1}\)。
+二元函数 \(z=f(x,y)\) 的等值线为 \(\{(x,y)\in E:f(x,y)=C\}\)，即图像与水平面 \(z=C\) 的交集投影到 \(xy\) 平面所得的曲线。三元函数可用等值面观察。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,x=1cm,y=1cm]
+\draw[->] (0,0)--(5.15,0) node[right]{$y$};
+\draw[->] (0,0)--(-1.1,-.75) node[below]{$x$};
+\draw[->] (0,0)--(0,3.7) node[above]{$z$};
+\draw[gray] (2.55,.06) ellipse (1.62 and .51);
+\draw[gray,dashed] (.93,.06)--(.93,2.39) (4.17,.06)--(4.17,2.39);
+\draw[structurecolor,thick] (.93,2.39) .. controls (1.28,3.41) and (3.51,3.62) .. (4.17,2.39)
+ .. controls (3.95,1.85) and (2.98,2.5) .. (2.13,2.01)
+ .. controls (1.47,1.66) and (1,1.95) .. cycle;
+\draw[structurecolor,dashed] (.93,2.39) .. controls (1.65,2.88) and (3.29,2.83) .. (4.17,2.39);
+\draw[dashed] (2.45,.13)--(2.45,2.72);
+\fill (2.45,.13) circle (1.45pt) node[below]{$P$};
+\fill (2.45,2.72) circle (1.45pt) node[above]{$M$};
+\node[structurecolor] at (4,3.16) {$z=f(x,y)$};
+\node at (4.24,-.37) {$E$};
+\end{tikzpicture}
+\caption{二元函数图像及向定义域的投影（原图 1.1）}
+\end{figure}
+
+\sourcepage{3--4}
+\bookitem{定义}{1.2.3} 若 \(D\subseteq\R^2\) 为凸集且
+\[
+ f(tX+(1-t)Y)\le t f(X)+(1-t)f(Y)
+ \quad(X,Y\in D,\ 0\le t\le1),
+\]
+则 \(f\) 在 \(D\) 上凸。
+\bookitem{定义}{1.2.4} 若对所有 \(X\in\R^n\)、\(t>0\)，有 \(f(tX)=t^k f(X)\)，则称 \(f\) 为 \(k\) 次齐次函数。
+
+\bookitem{定义}{1.2.5（重极限）} 设 \(f\colon E\to\R^m\)，\(X_0\) 是 \(E\) 的聚点。若对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使得 \(X\in E\) 且 \(0<\|X-X_0\|<\delta\) 时 \(\|f(X)-Y_0\|<\varepsilon\)，则记
+\(\lim_{X\to X_0,\ X\in E}f(X)=Y_0\)。
+
+\bookitem{定理}{1.2.1} 上述极限存在并等于 \(Y_0\)，当且仅当对每个 \(X_k\in E\setminus\{X_0\}\) 且 \(X_k\to X_0\) 的点列，均有 \(f(X_k)\to Y_0\)。
+必要性直接来自定义。若穿孔极限的定义不成立，则存在固定的 \(\varepsilon>0\)。对每个 \(k\) 选取 \(X_k\in E\) 满足 \(0<\|X_k-X_0\|<1/k\) 及 \(\|f(X_k)-Y_0\|\ge\varepsilon\)，便违反点列条件。
+唯一性、局部有界性及适用的运算规则同一元极限；保序性适用于实值函数。
+
+\bookitem{定义}{1.2.6（累次极限）} 若固定 \(y\ne y_0\) 且充分接近 \(y_0\) 时，\(\varphi(y)=\lim_{x\to x_0}f(x,y)\) 存在，且 \(\lim_{y\to y_0}\varphi(y)=A\)，则称
+\(A=\lim_{y\to y_0}\lim_{x\to x_0}f(x,y)\) 为先 \(x\) 后 \(y\) 的累次极限。交换 \(x,y\) 可定义另一种累次极限。
+
+若曲线 \((x,y)=(\varphi(t),\psi(t))\) 在 \(t\to t_0\) 时沿定义域的穿孔邻域趋于 \((x_0,y_0)\)，则复合函数的极限称为相应的路径极限。重极限存在时，所有这种路径极限均等于它。只检查 \(y=g(x)\) 的路径会漏掉竖直线等路径：令 \(f(0,y)=1,\ f(x,y)=0\)（\(x\ne0\)），在原点即可看到差异。
+
+\sourcepage{4--5}
+\bookitem{定理}{1.2.2} 若重极限为 \(A\)，且 \(y\ne y_0\) 充分接近 \(y_0\) 时，内层极限 \(\varphi(y)=\lim_{x\to x_0}f(x,y)\) 均存在，则
+\[\lim_{y\to y_0}\varphi(y)=A.\]
+当 \(A\) 有限时，取重极限对应 \(\varepsilon/2\) 的半径 \(\delta\)。先固定满足 \(0<|y-y_0|<\delta/2\) 的 \(y\)，再令 \(x\to x_0\)，点 \((x,y)\) 最终处于重极限所用的穿孔邻域。取内层极限则 \(|\varphi(y)-A|\le\varepsilon/2\)。这里无须内层收敛对 \(y\) 一致。当 \(A=\pm\infty\) 时，用比目标阈值更大的正数或更小的负数代替误差，论证相同。
+在同一重极限存在的前提下，若两个方向上的内层极限都存在，则两种累次极限也存在且同为 \(A\)。因此两个累次极限若不相等，重极限不存在。
+
+\bookitem{定义}{1.2.7} 若对每个 \(\varepsilon>0\)，存在 \(M>0\)，使 \(\|X\|\ge M\) 时 \(|f(X)-A|<\varepsilon\)，则记 \(\lim_{\|X\|\to\infty}f(X)=A\)。
+
+\bookitem{例}{1.2.1} 若 \(f\colon\R^2\to\R\) 关于每个变量分别连续，则 \(f\) 不能是单射。
+\begin{proof}
+假定单射，\(f(0,0)\ne f(1,0)\)。由介值定理，存在 \(x_0\in(0,1)\)，使 \(f(x_0,0)\) 为这两值的中点。固定 \(x_0\)，对充分小的非零 \(y\)，\(f(x_0,y)\) 仍严格介于这两值之间。再对 \(x\mapsto f(x,0)\) 用介值定理，得到 \(f(x_1,0)=f(x_0,y)\)，矛盾。
+\end{proof}
+
+\bookitem{例}{1.2.2} 若 \(D\) 为凸集且 \(f\) 在 \(D\) 上凸，则对任意 \(a\in\R\)，次水平集 \(E_a=\{X\in D:f(X)\le a\}\) 是凸集。
+两点的凸组合仍在 \(D\) 中，函数值不超过两端函数值的加权平均，故不超过 \(a\)。
+
+\bookitem{例}{1.2.3} 在 \((0,0)\) 讨论下列函数的重极限与累次极限。
+\begin{enumerate}[label=(\arabic*)]
+\item \(f=(x-y)/(x+y)\)。先 \(y\) 后 \(x\) 得 \(1\)，先 \(x\) 后 \(y\) 得 \(-1\)。重极限不存在，例如 \(y=x\) 与 \(y=x/2\) 分别给出 \(0,1/3\)。
+\item \(f=x^2y^2/(x^2y^2+(x-y)^2)\)。两个累次极限均为 \(0\)。沿 \(y=x\) 函数恒为 \(1\)，沿 \(y=-x\) 趋于 \(0\)，故重极限不存在。
+\item \(f=(x+y)\sin(1/x)\sin(1/y)\)。由 \(|f|\le |x|+|y|\) 得重极限为 \(0\)。
+\end{enumerate}
+
+\sourcepage{5--6}
+第（3）问若固定 \(y\ne0\) 且 \(\sin(1/y)\ne0\)，取 \(x=1/(n\pi)\) 和 \(x=2/((4n+1)\pi)\) 可分别得到不同的子列极限。这样的 \(y\) 在零点任意近处都有。交换 \(x,y\) 同理，因此两种累次极限都不存在。
+
+\bookitem{例}{1.2.4}
+（1）讨论 \(f=(x^2+4x-4y)/(y^2+6y-6x)\) 沿曲线 \(y^2+x^2y-x^2=0\) 在原点的路径极限。
+（2）讨论分段函数
+\[
+ f(x,y)=
+ \begin{cases}
+ 0,&0<|y|\le x^2,\\
+ 1,&y=0\ \text{或}\ |y|>x^2
+ \end{cases}
+\]
+在原点的射线极限与累次极限。
+（3）取 \(f(x,y)=x^2\mathrm e^{-x^2+y}\)，讨论沿 \((x,y)=(t\cos\theta,t\sin\theta)\) 在 \(t\to+\infty\) 时的极限。
+\begin{proof}
+（1）在原点附近除原点外 \(x\ne0\)。设 \(y=tx\)，则 \(x=(1-t^2)/t,\ y=1-t^2\)，因为 \(t^2=1-y\)，趋于原点时 \(t\) 在 \(1\) 或 \(-1\) 的邻域内。代入并约去公因子，得
+\[
+ f=\frac{(1-t^2)/t^2+4/t-4}{1-t^2+6-6/t}
+   =\frac{1+5t}{t(t+t^2-6)}.
+\]
+两支分别趋于 \(-3/2,-2/3\)，沿整条曲线的极限不存在。
+（2）原印两支的条件重叠，上式按原解所采用的两个累次极限恢复互斥分支。水平轴和竖直轴上恒为 \(1\)。任一斜率非零且有限的直线 \(y=kx\) 上，充分接近原点时 \(0<|x|<|k|\)，故 \(|y|>x^2\) 且函数值为 \(1\)。所以所有射线极限均为 \(1\)。
+固定 \(x\ne0\)，当 \(0<|y|\le x^2\) 时函数恒为 \(0\)，故先 \(y\) 后 \(x\) 的累次极限是 \(0\)。固定 \(y\ne0\)，则 \(x^2<|y|\) 对充分小的 \(x\) 成立，故反序的累次极限是 \(1\)。沿 \(y=x^2\) 的非原点函数值为零，沿任一坐标轴为一，重极限不存在。
+（3）当 \(\cos\theta=0\) 时函数恒为零；否则当 \(t\) 充分大时，
+\(-t^2\cos^2\theta+t\sin\theta\le -t^2\cos^2\theta/2\)，故沿该射线也趋于零。沿 \((x,y)=(n,n^2)\)，函数值为 \(n^2\)，所以这个结果不能推出无穷远处的极限。
+\end{proof}
+
+\bookitem{例}{1.2.5} 下列八个函数在 \((0,0)\) 都无重极限。
+\sourcepage{6--7}
+\begin{enumerate}[label=(\arabic*)]
+\item \((x^2+y^2)/(x^2+y^2+(x-y)^2)\)。沿 \(y=x\) 和 \(y=0\) 分别得 \(1,1/2\)。
+\item \(x^2y/(x^4+y^2)\)。沿 \(y=kx^2\) 得 \(k/(1+k^2)\)，随 \(k\) 变化。
+\item \(xy/(x+y)\)。沿 \(y=0\) 为 \(0\)，沿 \(y=-x+x^2\) 为 \(-1+x\)。
+\item \((x^2+y^4)/(x^4+y^2)\)。沿 \(y=0\) 为 \(1/x^2\)，沿 \(y=x\) 为 \(1\)。
+\item \((x^3+y^3)/(x^2+y)\)。沿 \(y=0\) 趋于 \(0\)；沿 \(y=x^3-x^2\) 化为 \(1+(x^2-x)^3\)，趋于 \(1\)。
+\item \(x^2y^2/(x^3+y^3)\)。沿 \(y=x\) 为 \(x/2\)，沿 \(y=x^2-x\) 化为 \((1-x)^2/(3-3x+x^2)\)，趋于 \(1/3\)。
+\item \(|y|^{|x|}\)。对任意 \(\lambda>0\)，沿 \(y=\exp(-\lambda/|x|)\) 恒为 \(\exp(-\lambda)\)，取不同 \(\lambda\) 即可。
+\item \(|y|\log|x|\)。沿 \(y=x\) 趋于 \(0\)。沿 \(y=a/\log|x|\)（固定 \(a\ne0\)）恒为 \(-|a|\)，其中 \(0<|x|<1\)。
+\end{enumerate}
+
+\bookitem{例}{1.2.6} 下列三个重极限均为 \(0\)，趋近点为 \((0,0)\)：
+\[
+ \frac{x^2|y|^{3/2}}{x^4+y^2},\qquad
+ \frac{x^4+y^4}{x^2+y^2},\qquad
+ \frac{xy}{\sqrt{x^2+y^2}}.
+\]
+第一式不超过 \(\sqrt{|y|}/2\)，因为 \(2x^2|y|\le x^4+y^2\)；第二式介于 \(0\) 与 \(x^2+y^2\) 之间；第三式的绝对值不超过 \(\sqrt{x^2+y^2}/2\)。
+
+\sourcepage{8}
+\bookitem{例}{1.2.7}
+（1）由下式得到 \(\sin(x^3+y^3)/(x^2+y^2)\) 在原点的极限为零：
+\[
+ \frac{|\sin(x^3+y^3)|}{x^2+y^2}
+ \le\frac{|x|^3+|y|^3}{x^2+y^2}\le\max(|x|,|y|).
+\]
+（2）\(\lim_{(x,y)\to(0,a)}\sin(xy)/x=a\)。把原式写成 \(y\,\operatorname{sinc}(xy)\)，其中 \(\operatorname{sinc}(0)=1\)，并用该函数在零点连续。
+
+\bookitem{例}{1.2.8} 讨论 \((0,0)\) 处的重极限。
+\begin{enumerate}[label=(\arabic*)]
+\item \((x+y)\log(x^2+y^2)\)。令 \(r=\sqrt{x^2+y^2}\)，绝对值不超过 \(2\sqrt2\,r|\log r|\to0\)。
+\item \(\log(1+xy)/(x+\tan y)\)。沿 \(y=0\) 为零；沿 \(y=-x\)，分子为 \(-x^2+O(x^4)\)，分母为 \(-x^3/3+O(x^5)\)，故
+\(\log(1-x^2)/(x-\tan x)\sim 3/x\)，故重极限不存在。
+\item \((x^2+y^2)^{x^2y^2}\)。对数的绝对值满足
+\(0\le-x^2y^2\log r^2\le-(r^4/4)\log r^2\to0\)（\(0<r<1\)），所以原式趋于 \(1\)。
+\end{enumerate}
+
+\sourcepage{8--9}
+\bookitem{例}{1.2.9} 记 \(I_1=\lim_{x\to a}\lim_{y\to b} f(x,y)\)，\(I_2=\lim_{y\to b}\lim_{x\to a} f(x,y)\)。各问的结果如下。
+\begin{enumerate}[label=(\arabic*)]
+\item \(f=(x^2+y^2)/(x^2+y^4)\)，\(a=b=+\infty\)。固定 \(x\) 让 \(y\to+\infty\) 得 \(0\)，反序得 \(1\)，故 \((I_1,I_2)=(0,1)\)。
+\item \(f=x^y/(1+x^y)\)，\(a=+\infty,b=0^+\)。固定 \(x>0\) 时 \(x^y\to1\)，固定 \(y>0\) 时 \(x^y\to+\infty\)，故结果为 \((1/2,1)\)。
+\item \(f=\sin(\pi x/(2x+y))\)，\(a=b=+\infty\)。先让 \(y\) 趋于无穷得 \(0\)，先让 \(x\) 趋于无穷得 \(1\)，故结果为 \((0,1)\)。
+\item \(f=\tan(xy/(1+xy))/(xy)\)，\(a=0,b=+\infty\)。固定非零 \(x\) 时，正切的自变量趋于 \(1\)，所以内层极限为零。固定非零 \(y\) 时令 \(x\to0\)，由 \(\tan t/t\to1\) 得内层极限为 \(1\)。靠近每个内层极限处，正切自变量分别靠近 \(1,0\)，均避开正切的极点。因此结果为 \((0,1)\)。
+\item \(f=\log_x(x+y)\)，\(a=1,b=0\)。固定 \(x>0,\ x\ne1\) 时，\(y\to0\) 得 \(1\)。固定充分小的非零 \(y\) 时，\(x\to1\) 有分子 \(\log(x+y)\to\log(1+y)\ne0\)，分母 \(\log x\) 两侧异号，故内层双侧极限不存在。于是 \(I_1=1\)，\(I_2\) 不存在。
+\end{enumerate}
+
+\bookitem{例}{1.2.10} 求以下重极限。
+\begin{enumerate}[label=(\arabic*)]
+\item 当 \(x,y\to+\infty\)，\((x+y)/(x^2-xy+y^2)\to0\)，因为在正象限分母至少为 \(xy\)，上界为 \(1/x+1/y\)。
+\item 当 \(|x|,|y|\to\infty\)，\((x^2+y^2)/(x^4+y^4)\to0\)，因为 \(xy\ne0\) 时上界为 \(1/x^2+1/y^2\)。
+\item 当 \(x,y\to+\infty\)，\((x^2+y^2)\mathrm e^{-(x+y)}\to0\)，可用 \(x^2\mathrm e^{-x}+y^2\mathrm e^{-y}\) 作上界。
+\item 当 \(x,y\to+\infty\)，\((xy/(x^2+y^2))^{x^2}\to0\)，因为底数不超过 \(1/2\)。
+\item 当 \(x\to+\infty,\ y\to a\in\R\)，\((1+1/x)^{x^2/(x+y)}\to\mathrm e\)。其对数为 \(x\log(1+1/x)/(1+y/x)\to1\)。
+\end{enumerate}
+
+\bookitem{例}{1.2.11}
+（1）\(f(x,y)=\exp(x/(x^2+y^2))\) 在原点没有重极限。沿 \(x=r\cos\theta,y=r\sin\theta\) 令 \(r\downarrow0\)，指数为 \(\cos\theta/r\)。射线极限在 \(\cos\theta<0\)、\(=0\)、\(>0\) 时依次为 \(0,1,+\infty\)。
+
+\sourcepage{9--10}
+（2）\(f(x,y)=\mathrm e^{x^2-y^2}\sin(2xy)\)。沿固定角度 \(\theta\) 令 \(r\to+\infty\)，表达式变为
+\[
+ \mathrm e^{r^2\cos(2\theta)}\sin(r^2\sin(2\theta)).
+\]
+当 \(\cos(2\theta)<0\) 时指数因子趋于零；当 \(\sin(2\theta)=0\) 时正弦因子恒为零。这两种情况下射线极限均为零。其余方向取 \(r^2=(2k\pi+\pi/2)/|\sin(2\theta)|\) 和 \((2k\pi+3\pi/2)/|\sin(2\theta)|\)，正弦值异号且绝对值为一，指数因子不小于一，因此没有极限。特别地，沿 \(x=-y\) 且 \(y\to+\infty\) 时，函数值为 \(-\sin(2y^2)\)，故 \(x\to-\infty,\ y\to+\infty\) 的重极限不存在。
+
+\bookitem{例}{1.2.12}
+（1）若重极限为 \(A\)，且邻近的每个 \(y\ne y_0\) 都有内层极限
+\[
+ \psi(y)=\lim_{x\to x_0} f(x,y),
+\]
+则 \(\lim_{y\to y_0}\psi(y)=A\)。由重极限先取共同的外层邻域，再对其中每个固定的 \(y\ne y_0\) 取内层极限即可，见定理 1.2.2。内层误差所需的 \(x\) 邻域可以随 \(y\) 改变。
+（2）若这些内层极限存在，且当 \(y\to y_0\) 时 \(f(x,y)\to\varphi(x)\) 对穿孔区间内的 \(x\) 一致，则两种累次极限存在且相等。
+\begin{proof}
+（2）给定 \(\varepsilon>0\)，当 \(y,y'\) 充分接近 \(y_0\) 时，一致收敛给出
+\(|f(x,y)-f(x,y')|<\varepsilon\) 对所有相应的 \(x\) 成立。令 \(x\to x_0\)，得 \(|\psi(y)-\psi(y')|\le\varepsilon\)。因此 \(\psi(y)\to A\)。
+固定足够接近 \(y_0\) 的 \(y\)，使 \(|\psi(y)-A|<\varepsilon\)，且 \(|f(x,y)-\varphi(x)|<\varepsilon\) 一致成立。再令 \(x\to x_0\)，可使 \(|f(x,y)-\psi(y)|<\varepsilon\)，故 \(\varphi(x)\to A\)。
+\end{proof}
+
+\sourcepage{10--11}
+\bookitem{例}{1.2.13}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(f\) 在 \(I\) 上一致连续，\(g(x,y),\varphi(y)\) 取值于 \(I\)，且 \(g(x,y)\to\varphi(y)\)（\(x\to x_0\)）对 \(y\) 一致，则 \(f(g(x,y))\to f(\varphi(y))\) 对 \(y\) 一致。
+\item 在紧区间 \([a,b]\) 上，设每个 \(f(\cdot,y)\) 连续，且 \(y\uparrow y_0\) 时 \(f(x,y)\) 单调不减并逐点趋于 \(\varphi(x)\)。若 \(\varphi\) 连续，则收敛关于 \(x\) 一致。连续性条件不能省略：例如 \(f(x,y)=\min\{1,x/(1-y)\}\)（\(0\le x\le1,\,0\le y<1\)）满足其余条件，极限为 \(\mathbf1_{(0,1]}(x)\)。取 \(x=(1-y)/2\) 时，误差为 \(1/2\)。
+\item 若每个 \(f(\cdot,y)\) 在 \([a,b]\) 连续，而 \(f(x,y)\to\varphi(x)\)（\(y\to y_0\)）关于 \(x\) 一致，则 \(\varphi\) 连续。
+\end{enumerate}
+\begin{proof}
+（1）用 \(f\) 的一致连续性选定统一的输入误差，再用 \(g\) 的一致收敛同时控制所有 \(y\)。
+（2）对固定 \(\varepsilon>0\) 及每个 \(x\)，取 \(y_x<y_0\) 使
+\(\varphi(x)-f(x,y_x)<\varepsilon\)。由两者连续，该不等式在 \(x\) 的一个相对邻域仍成立。有限个这类邻域覆盖 \([a,b]\)。取对应 \(y_x\) 的最大值 \(y_*\)，当 \(y\ge y_*\) 时，利用单调性得到 \(0\le\varphi(x)-f(x,y)<\varepsilon\) 对所有 \(x\) 成立。
+（3）取充分接近 \(y_0\) 的固定 \(y\)，使 \(\sup_x|f(x,y)-\varphi(x)|<\varepsilon/3\)。再用该 \(f(\cdot,y)\) 的连续性和三角不等式。
+\end{proof}
+
+\bookitem{例}{1.2.14}
+（1）若穿孔单位圆盘上的 \(f\) 满足 Lipschitz 条件，且沿每条从原点出发的射线趋于零，则重极限为零。
+
+\sourcepage{11--12}
+（2）若 \(f\in C^1([1,\infty))\) 有有限极限且 \(f'\) 一致连续，则 \(f'(x)\to0\)。
+（3）设 \(f\) 是正象限中的连续正值函数，关于每个变量单调不减。若存在 \(a>0\) 使 \(0<x<a\) 时 \(f(x,x)>x\)，而 \(x>a\) 时 \(f(x,x)<x\)，则任意正初值产生的递推 \(a_n=f(a_{n-1},a_{n-2})\) 都趋于 \(a\)。
+\begin{proof}
+（1）令 \(P=(x,y)\)，\(r=\sqrt{x^2+y^2}\)，并令 \(Q=(r,0)\)。若 Lipschitz 常数为 \(M\)（以坐标差绝对值之和计），则
+\(|f(P)|\le |f(Q)|+3Mr\to0\)。
+
+（2）给定 \(\varepsilon>0\)，一致连续性允许选取固定 \(h>0\)，使
+\(\left|[f(x+h)-f(x)]/h-f'(x)\right|<\varepsilon\) 对所有 \(x\ge1\) 成立。这由中值定理得到。固定该 \(h\) 后，差商随 \(x\to+\infty\) 趋于零，故所求成立。
+
+（3）连续性给出 \(f(a,a)=a\)。取
+\(L=\min(a_1,a_2,a)\)、\(U=\max(a_1,a_2,a)\)。以两项均等于 \(L\) 或均等于 \(U\) 开始同一递推，分别得到下界列与上界列。由变量的单调性，两列分别不减、不增，且前者不超过 \(a\)、后者不小于 \(a\)。同样用归纳法可知原列逐项夹在这两个序列之间。允许相邻项相等。它们的极限 \(s\) 均满足 \(s=f(s,s)\)，由题设唯一性只能为 \(a\)。夹逼即得 \(a_n\to a\)。例如 \(f(x,y)=\sqrt x+\sqrt y\) 时 \(a=4\)。
+\end{proof}
+
+\bookitem{例}{1.2.15}
+（1）若 \(f\) 是正次数 \(m>0\) 的齐次函数，并在单位圆周有界，则 \(f(x,y)\to0\)（\((x,y)\to(0,0)\)）。
+
+\sourcepage{12--13}
+（2）若 \(X_k\to X_0,\ Y_k\to Y_0\)，则 \(\langle X_k,Y_k\rangle\to\langle X_0,Y_0\rangle\)。
+\begin{proof}
+（1）写成 \(f(r\cos\theta,r\sin\theta)=r^m f(\cos\theta,\sin\theta)\)，由 \(m>0\) 及单位圆周上的一致界得结论。只在某一有界子区域有界时，未必能覆盖所有方向。例如 \(f(x,y)=x^2/|y|\)（\(y\ne0\)），在 \(y=0\) 时定义为零。它是一次齐次函数，在 \(0<x<1,\ x<y<2x\) 上有界，但沿 \(y=x^2\)、\(x\ne0\) 恒为 \(1\)，沿横轴恒为零。若 \(m=0\)，常函数 \(1\) 已是反例。
+（2）内积差为 \(\langle X_k-X_0,Y_k\rangle+\langle X_0,Y_k-Y_0\rangle\)。
+由 Cauchy--Schwarz 及 \((Y_k)\) 有界，两项均趋于零。
+\end{proof}
+
+\section{多元函数的连续性}
+\bookitem{定义}{1.3.1} 设 \(f\colon E\subseteq\R^n\to\R^m\)，\(X_0\in E\)。若每个 \(\varepsilon>0\) 都对应 \(\delta>0\)，使
+\(X\in E,\ \|X-X_0\|<\delta\) 时 \(\|f(X)-f(X_0)\|<\varepsilon\)，则 \(f\) 在 \(X_0\) 连续。孤立点处自动连续；聚点处等价于穿孔极限等于函数值。若 \(E\) 上处处连续，记 \(f\in C(E,\R^m)\)。
+它也等价于任意 \(X_k\in E\) 趋于 \(X_0\) 时 \(f(X_k)\to f(X_0)\)。连续性可逐分量判别；联合连续蕴含每个坐标截面上的连续性。
+
+\bookitem{定理}{1.3.1} 若 \(K\subseteq E\) 非空且紧，\(f\in C(E,\R^m)\)，则 \(f(K)\) 紧，且 \(f\) 在 \(K\) 一致连续；当 \(m=1\) 时，\(f\) 在 \(K\) 上取到最值。
+紧集的连续像紧。一致连续性可用反证：若存在两点列的相互距离趋于零但像距有正下界，则由紧性可取两列共同收敛到同一点的子列，矛盾。
+
+\sourcepage{13--14}
+\bookitem{定理}{1.3.2} 若 \(D\) 连通，\(f\in C(D)\)，则 \(f(D)\) 是实直线上的连通集。若 \(f\) 在 \(D\) 内分别取正值、负值，则也取到零。理由是连续像保持连通，而实直线上的连通集是区间。
+
+\bookitem{例}{1.3.1} 讨论下列函数的连续性。
+\begin{enumerate}[label=(\arabic*)]
+\item \(\sin(xy)/\sqrt{x^2+y^2}\) 在原点补值零后处处连续。令 \(r=\sqrt{x^2+y^2}>0\)，其绝对值不超过 \(|xy|/r\le r/2\)。
+\item \(2xy/(x^2+y^2)\) 在原点补值零后分别连续，但不在原点联合连续。沿 \(y=x\) 函数值为 \(1\)，在坐标轴上为 \(0\)。原点以外连续。
+\item \(x\sin(1/y)\) 在 \(y=0\) 上补值零。因 \(|f(x,y)|\le|x|\)，原点连续；在 \((x_0,0)\) 且 \(x_0\ne0\) 时沿 \(x=x_0,\ y=2/((4n+1)\pi)\) 不趋于零。其余点连续。
+\item 当 \(x\ne0\) 时取 \(\log(1+xy)/x\)，当 \(x=0\) 时取 \(y\)。定义域为 \(1+xy>0\)，在其中处处连续。令 \(H(t)=\log(1+t)/t\)（\(t\ne0\)）、\(H(0)=1\)。由对数在 \(1\) 处的导数，\(H(t)\to1\)（\(t\to0\)），故 \(H\) 在 \((-1,\infty)\) 连续。在整个定义域上（包括两条坐标轴），有 \(f(x,y)=yH(xy)\)。
+\end{enumerate}
+\sourcepage{14--15}
+\begin{enumerate}[label=(\arabic*),start=5]
+\item \(f(x,y)=y\,\mathbf 1_{\Q}(x)\)。当 \(y=0\)，由 \(|f(x,y)|\le|y|\) 得连续。固定 \(y_0\ne0\) 时，由有理点与无理点均稠密，函数在 \((x_0,y_0)\) 不连续。
+\item \((x^2+y^2-z^2)/(x^2+y^2+z^2)\) 在原点以外连续。沿 \(z\) 轴为 \(-1\)，在 \(z=0\) 的去心平面为 \(1\)，故原点没有连续延拓。
+\end{enumerate}
+
+\bookitem{例}{1.3.2}
+（1）若 \(f\colon\R^2\to\R\) 分别连续，且每个紧集的像仍紧，则 \(f\) 联合连续。
+（2）若 \(f\colon\R^2\to\R\) 保持紧集，且对任意递减紧集列 \(K_n\) 有 \(f(\bigcap_n K_n)=\bigcap_n f(K_n)\)，则 \(f\) 连续。
+（3）若 \(F_1,F_2\) 是 \(\R^n\) 中互不相交的非空闭集，则存在连续函数 \(f\colon\R^n\to[0,1]\)，使 \(f^{-1}(1)=F_1,\ f^{-1}(0)=F_2\)。
+
+\sourcepage{15--16}
+\begin{proof}
+（1）可设考察点为原点且 \(f(0,0)=0\)。若不连续，存在 \(\varepsilon_0>0\) 及 \((x_n,y_n)\to(0,0)\)，使 \(|f(x_n,y_n)|\ge\varepsilon_0\)。取同号子列，并在必要时将 \(f\) 换成 \(-f\)，可设 \(f(x_n,y_n)\ge\varepsilon_0\)。由于 \(f(x_n,0)\to0\)，可在 \(0\) 与 \(y_n\) 之间取 \(t_n\)，使 \(f(x_n,t_n)=\varepsilon_0 n/(n+1)\)（\(n\) 足够大）。这些点及原点组成紧集，而它的像不含极限点 \(\varepsilon_0\)，矛盾。
+
+（2）对固定 \(X_0\)，令 \(K_n=\overline B(X_0,1/n)\)。若对某个 \(\varepsilon>0\)，每个 \(f(K_n)\) 都有距 \(f(X_0)\) 至少 \(\varepsilon\) 的点，则将各 \(f(K_n)\) 与该闭条件相交，得到递减非空紧集列。其交非空，却与 \(\bigcap_n f(K_n)=\{f(X_0)\}\) 矛盾。
+
+（3）取 \(f(X)=d(X,F_2)/(d(X,F_1)+d(X,F_2))\)。距离函数连续且仅在相应闭集上为零，两闭集不交保证分母为正。
+\end{proof}
+
+\bookitem{例}{1.3.3}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(f\) 在 \(D=[0,1]^2\) 分别连续，且在稠密子集 \(E\subseteq D\) 上为零，则 \(f\equiv0\)。
+\item 若 \(f(\cdot,y)\) 在矩形的横向区间上连续，且对每个 \(y_0\)，\(f(\cdot,y)\to f(\cdot,y_0)\)（\(y\to y_0\)）关于 \(x\) 一致，则 \(f\) 联合连续。
+\item 若 \(f\) 关于 \(x\) 连续，且关于 \(y\) 满足统一 Lipschitz 估计，则联合连续。
+\item 若 \(f\) 在 \(\R^2\) 上分别连续，且对每个 \(x\)，\(f(x,\cdot)\) 单调，则 \(f\) 在 \(\R^2\) 上联合连续。
+\end{enumerate}
+\begin{proof}
+（1）固定 \(y_0\) 和任意非空开子区间 \(J\subset(0,1)\)。在 \(J\) 内取非退化闭区间 \(J_0\)。依次利用稠密性选取 \((x_n,y_n)\in E\)，使 \(x_n\) 位于 \(J_{n-1}\) 内部，且 \(|y_n-y_0|<1/n\)。横向连续性给出含 \(x_n\) 的非退化闭区间 \(J_n\subset\operatorname{int}J_{n-1}\)，且 \(x\in J_n\) 时 \(|f(x,y_n)|<1/n\)。取 \(x_*\in\bigcap_n J_n\)，纵向连续性给出 \(f(x_*,y_0)=0\)。因为 \(J\) 任意，横向连续性给出该截面恒为零。
+
+\sourcepage{16--17}
+（2）用
+\[
+ |f(x,y)-f(x_0,y_0)|\le |f(x,y)-f(x,y_0)|+|f(x,y_0)-f(x_0,y_0)|
+\]
+分别应用一致收敛与横向连续性。（3）统一 Lipschitz 条件直接给出（2）的第一项控制。
+
+（4）固定 \((x_0,y_0)\)。由 \(f(x_0,\cdot)\) 连续，取 \(y_-<y_0<y_+\)，使 \(f(x_0,y_\pm)\) 均与 \(f(x_0,y_0)\) 相差小于 \(\varepsilon/2\)。再用横向连续性，使 \(x\) 充分接近 \(x_0\) 时，\(f(x,y_\pm)\) 各自与 \(f(x_0,y_\pm)\) 相差小于 \(\varepsilon/2\)。单调性把中间任意 \(y\) 的函数值夹在两端的函数值之间，增减方向均可。
+\end{proof}
+
+\bookitem{例}{1.3.4}
+（1）若 \(f\) 在开矩形上连续，\(\varphi\) 连续且 \((x,\varphi(x))\) 始终在该矩形内，则 \(F(x)=f(x,\varphi(x))\) 连续。
+（2）若 \(f\) 在 \([0,1]^2\) 上连续，则 \(g(x)=\max_{0\le y\le1}f(x,y)\) 连续。
+（3）若 \(f\) 在 \([a,b]^3\) 上连续，则
+\[
+ \varphi(x)=\max_{a\le y\le x}\min_{a\le z\le b} f(x,y,z)
+\]
+在 \([a,b]\) 上连续。
+\sourcepage{17--18}
+\begin{proof}
+（1）由 \((x,\varphi(x))\) 的连续性及复合规则即得。
+（2）每个固定 \(x\) 的截面 \(f(x,\cdot)\) 在 \([0,1]\) 连续，最大值可取到。比较两截面在各自最大值点处的取值，有
+\[
+ |g(x)-g(x')|\le\sup_{0\le y\le1}|f(x,y)-f(x',y)|,
+\]
+用紧矩形上的一致连续性即可。
+（3）记 \(h(x,y)=\min_{a\le z\le b} f(x,y,z)\)。用与（2）相同的估计，\(h\) 在紧方形上连续。将可变区间参数化为 \(y=a+t(x-a)\)，\(t\in[0,1]\)，则 \(\varphi(x)=\max_{0\le t\le1}h(x,a+t(x-a))\)。应用（2）的同一论证即可，且包括 \(x=a\)。
+\end{proof}
+
+\sourcepage{18--19}
+\bookitem{例}{1.3.5}
+（1）若 \(f\) 在开矩形 \(D_1\) 上连续，而 \(\varphi,\psi\) 在开矩形 \(D_2\) 上连续且 \((\varphi,\psi)(D_2)\subset D_1\)，则 \(f(\varphi(u,v),\psi(u,v))\) 在 \(D_2\) 上连续。
+（2）若 \(f\) 在圆 \(x^2+y^2=a^2\)（\(a>0\)）上连续，则圆上有一对对径点的函数值相等。
+（3）设 \(f,g\) 在 \(\R^2\) 上连续，同为 \(m\) 次齐次，\(m>0\)，且 \(f\ge0\)。若对非零点有 \(f(X)=0\) 蕴含 \(g(X)>0\)，则存在 \(\alpha,\beta>0\)，使 \(\alpha f(X)+\beta g(X)\ge\|X\|^m\)。
+\begin{proof}
+（1）映射 \((\varphi,\psi)\) 连续，应用复合规则。
+（2）记 \(h(\theta)=f(a\cos\theta,a\sin\theta)\)。连续函数 \(h(\theta+\pi)-h(\theta)\) 在 \(0,\pi\) 的值互为相反数，由介值定理有零点。
+（3）在单位圆上，若 \(f\) 的零集非空，则由其紧性和 \(g>0\) 可取开邻域 \(U\)，使 \(g\ge c>0\) 于 \(U\)。令 \(\beta=1/c\)。若零集为空，取 \(U=\varnothing,\ \beta=1\)。单位圆在 \(U\) 外的部分若非空，则其上 \(f\ge d>0\)，并记 \(M=\max_{\|X\|=1}|g(X)|\)。取 \(\alpha=(1+\beta M)/d\)，可得 \(\alpha f+\beta g\ge1\)。若补集为空，任取 \(\alpha>0\) 即可。对非零点利用齐次性放缩；原点由连续性取等号。
+\end{proof}
+
+\bookitem{例}{1.3.6}
+（1）设 \(f\in C([a,b]\times[c,d])\)，且 \(\varphi_n\) 在 \([a,b]\) 上一致收敛、各值均落在 \([c,d]\)。则 \(F_n(x)=f(x,\varphi_n(x))\) 在 \([a,b]\) 上一致收敛。
+（2）设 \(f\in C([0,1]^2)\)，则其关于第一变量的 Bernstein 多项式
+\[
+ B_n(f;x,y)=\sum_{k=0}^n\binom nk x^k(1-x)^{n-k} f(k/n,y),\qquad n\ge1,
+\]
+在 \([0,1]^2\) 上一致趋于 \(f(x,y)\)。
+\sourcepage{19--20}
+\begin{proof}
+（1）记一致极限为 \(\varphi\)，闭性保证 \(\varphi(x)\in[c,d]\)。由 \(f\) 一致连续，对任意 \(\varepsilon>0\) 先取 \(\delta>0\) 控制第二变量的变化，再取 \(n\) 充分大，使 \(\sup_x|\varphi_n(x)-\varphi(x)|<\delta\)。极限为 \(f(x,\varphi(x))\)。
+（2）记 \(p_{n,k}(x)=\binom nk x^k(1-x)^{n-k}\)、\(M=\max|f|\)。权重之和为 \(1\)，且 \(\sum_k p_{n,k}(x)(k/n-x)^2=x(1-x)/n\)，由二项分布的前两阶矩得出。给定 \(\varepsilon>0\)，由一致连续性取 \(\delta>0\)，使 \(|k/n-x|\le\delta\) 时 \(|f(k/n,y)-f(x,y)|<\varepsilon/2\)。其余项的权重之和至多为 \(x(1-x)/(n\delta^2)\)，故误差至多 \(\varepsilon/2+M/(2n\delta^2)\)，与 \((x,y)\) 无关。
+\end{proof}
+
+\bookitem{例}{1.3.7}
+（1）\(f(x,y)=\sqrt{x^2+y^2}\) 在 \(\R^2\) 上一致连续。
+（2）\(f(x,y)=\sin(\pi/(1-x^2-y^2))\) 在开单位圆盘上不一致连续。
+（3）\(f(x,y)=\sin(xy)\) 在 \(\R^2\) 上不一致连续。
+\begin{proof}
+（1）反三角不等式给出 \(|\|X\|-\|Y\||\le\|X-Y\|\)。
+（2）在正横轴上取两点，横坐标分别为 \(\sqrt{1-1/(2n)}\) 与 \(\sqrt{1-2/(4n+1)}\)。两点的距离趋于零，函数值分别为 \(0,1\)。
+\sourcepage{20--21}
+（3）取 \((n,1/n)\) 和 \((n,0)\)，距离趋于零，函数值之差恒为 \(\sin 1\)。
+\end{proof}
+
+\bookitem{例}{1.3.8}
+（1）若 \(f\) 在右开半平面上一致连续，则它在每个边界点 \((0,y_0)\) 都有从该半平面取得的极限。
+（2）若 \(f\) 在 \((0,1)^2\) 上一致连续，则 \(f\) 有界。
+（3）若 \(g\in C(\R)\) 且 \(f(x,y)=g(xy)\) 在 \(\R^2\) 上一致连续，则 \(g\) 为常数。
+\begin{proof}
+（1）趋于边界点的任意点列都是 Cauchy 列，故其像为实 Cauchy 列。例如取 \((1/n,y_0)\) 得到一个像列极限。将任意另一列与此列交错，所得像列仍收敛，因此两列极限相同。由点列判据得到所求的边界极限。
+（2）上述点列论证对闭正方形的每个边界点均适用，包括四个角。以这些极限作边界值，一致连续性通过逼近保留到闭正方形：给定 \(\varepsilon>0\)，先用内部的一致连续性控制误差在 \(\varepsilon/2\) 以内，再分别让内部点趋于给定的两个闭方形点。连续延拓在闭正方形上有界。
+（3）给定 \(s,t\in\R\)，取 \((n,s/n)\)、\((n,t/n)\)。二者距离趋于零，而函数值差恒为 \(g(s)-g(t)\)，故 \(g(s)=g(t)\)。
+\end{proof}
+
+\bookitem{例}{1.3.9}
+（1）若 \(f\) 在右开半平面连续，且每个边界点 \((0,y_0)\) 处都存在从内部取得的极限 \(\varphi(y_0)\)，则 \(f\) 连续延拓到闭右半平面。
+（2）若 \(f\in C^1(\R)\)，定义 \(F(x,y)=(f(x)-f(y))/(x-y)\)（\(x\ne y\)）及 \(F(x,x)=f'(x)\)，则 \(F\) 在 \(\R^2\) 连续。在 \([0,1]^2\) 上取其限制即得该区间的结论。
+\sourcepage{21--22}
+\begin{proof}
+（1）置 \(f(0,y)=\varphi(y)\)。给定 \(y_0\) 和 \(\varepsilon>0\)，选 \(\delta>0\)，使 \(0<x<\delta\)、\(|y-y_0|<\delta\) 时 \(|f(x,y)-\varphi(y_0)|<\varepsilon/2\)。固定这样的 \(y\) 并令 \(x\downarrow0\)，得到 \(|\varphi(y)-\varphi(y_0)|\le\varepsilon/2\)，因而含边界的连续性成立。
+（2）先对 \(x\ne y\) 在连接 \(y\) 与 \(x\) 的线段上用微积分基本定理，若 \(x=y\)，被积函数恒为 \(f'(x)\)。于是对任意 \(x,y\)，有
+\[
+ F(x,y)=\int_0^1 f'\bigl(y+t(x-y)\bigr)\,\mathrm dt.
+\]
+设 \(r=\max\{|x-u|,|y-u|\}\)。由于整条线段落在 \([u-r,u+r]\) 内，
+\[
+ |F(x,y)-f'(u)|\le\max_{|s-u|\le r}|f'(s)-f'(u)|.
+\]
+当 \((x,y)\to(u,u)\) 时，右端由 \(f'\) 在 \(u\) 处的连续性趋于零。
+\end{proof}
+
+\chapter{多元函数微分学}
+\section{一阶偏导数与全微分}
+
+\sourcepage{23}
+\bookitem{定义}{2.1.1} 设 \(f\) 在 \(X_0\in\R^m\) 的邻域内有定义。若极限存在，则
+\[
+ \partial_i f(X_0)=\lim_{h\to0}\frac{f(X_0+h e_i)-f(X_0)}{h}
+\]
+称为 \(f\) 在 \(X_0\) 关于第 \(i\) 个变量的偏导数。二元函数常写为 \(f_x,f_y\)，三元函数另外写 \(f_z\)。若偏导在区域内每点存在，它本身就是该区域上的函数。
+对于曲面 \(z=f(x,y)\)，沿 \(y=y_0\)、\(x=x_0\) 截线的切向量分别为
+\((1,0,f_x(x_0,y_0))\)、\((0,1,f_y(x_0,y_0))\)。
+
+\begin{center}
+\begin{tikzpicture}[x={(1.0cm,-.25cm)},y={(.55cm,.42cm)},z={(0cm,.82cm)},>=stealth]
+ \draw[->] (0,0,0)--(4.5,0,0) node[right]{$x$};
+ \draw[->] (0,0,0)--(0,4,0) node[above right]{$y$};
+ \draw[->] (0,0,0)--(0,0,3.8) node[above]{$z$};
+ \node[below left] at (0,0,0) {$O$};
+ \draw[dashed] (2,0,0) node[below]{$x_0$}--(2,1.5,0)--(0,1.5,0) node[left]{$y_0$};
+ \draw[dashed] (2,1.5,0)--(2,1.5,2);
+ \draw[structurecolor,thick] (0.6,1.5,1.65) .. controls (1.35,1.5,1.71) and (1.65,1.5,1.79) .. (2,1.5,2)
+    .. controls (2.35,1.5,2.21) and (3.15,1.5,2.75) .. (3.8,1.5,3);
+ \draw[structurecolor,thick] (2,.25,1.55) .. controls (2,.8,1.65) and (2,1.15,1.85) .. (2,1.5,2)
+    .. controls (2,1.85,2.15) and (2,2.42,2.62) .. (2,3.05,2.85);
+ \draw[->,thick] (2,1.5,2)--(3.38,1.5,2.83) node[right]{$T_x$};
+ \draw[->,thick] (2,1.5,2)--(2,2.85,2.58) node[above left]{$T_y$};
+ \fill (2,1.5,2) circle (1.4pt) node[below right]{$M_0$};
+\end{tikzpicture}
+
+{\small 原图 2.1\quad 坐标截线及其切向量。}
+\end{center}
+
+\sourcepage{23--24}
+偏导数存在只能保证对应坐标截线连续。例如在 \(xy\ne0\) 时取 \(f=1\)，在两轴上取 \(f=0\)，则两偏导在原点都为零，函数却在原点不连续。
+
+\bookitem{定理}{2.1.1（分坐标中值公式）} 若 \(f_x,f_y\) 在 \(X_0=(x_0,y_0)\) 的开矩形邻域内存在，则对足够小的 \((h,k)\)，存在 \(\theta_1,\theta_2\in(0,1)\)，使
+\[
+ f(x_0+h,y_0+k)-f(x_0,y_0)
+ =h f_x(x_0+\theta_1h,y_0+k)+k f_y(x_0,y_0+\theta_2k).
+\]
+将增量拆为水平、竖直两段，分别应用一元中值定理。三个及更多变量同理，从新点逐个将坐标改回旧值。
+
+\bookitem{定义}{2.1.2} 若
+\(f(X_0+H)-f(X_0)=L(H)+o(\|H\|)\)，其中 \(L\) 为固定线性映射，则 \(f\) 在 \(X_0\) 可微，\(\dd f(X_0)=L\) 称为全微分。二元时写为 \(A\dd x+B\dd y\)，其中自变量的微分就是其增量。
+
+\bookitem{定理}{2.1.2} 可微蕴含连续，由线性映射的有界性得出。
+
+\bookitem{定理}{2.1.3} 若 \(f\) 在 \(X_0\) 可微，则各偏导数存在，且 \(L(H)=\sum_i\partial_i f(X_0)H_i\)。将增量限制在各坐标轴上即可求出线性项的各系数。因而 \(f(X_0)+L(H)\) 是 \(f(X_0+H)\) 的一阶近似。
+
+\bookitem{定理}{2.1.4} 若各偏导在邻域内存在且在 \(X_0\) 连续，则 \(f\) 在 \(X_0\) 可微。
+由分坐标中值公式，减去 \(\sum_i \partial_i f(X_0)H_i\) 后的余项是若干 \(H_i o(1)\) 之和，故为 \(o(\|H\|)\)。
+
+\sourcepage{24--25}
+偏导连续是充分条件。例取 \(f=r^2\sin(r^{-2})\)（\(r=\sqrt{x^2+y^2}>0\)），并置 \(f(0,0)=0\)。由 \(|f|\le r^2\) 可知它在原点可微，微分为零。
+例 2.1.9(3) 给出使偏导无界的点列。
+
+\bookitem{定理}{2.1.5（链式法则）} 设 \(f\) 在 \(X_0\) 可微，\(X_0=(\varphi(s_0,t_0),\psi(s_0,t_0))\)，内层映射在邻域内取值于 \(f\) 的定义域，且 \(\varphi,\psi\) 在 \((s_0,t_0)\) 存在所需偏导。则
+\[
+ (f\circ(\varphi,\psi))_s=f_x\varphi_s+f_y\psi_s,\qquad
+ (f\circ(\varphi,\psi))_t=f_x\varphi_t+f_y\psi_t .
+\]
+固定另一个参数，将内层的增量写成线性主项加高阶余项，再代入 \(f\) 的可微展开。
+只有外层偏导存在时，公式可能失败。例如 \(f(x,y)=xy/\sqrt{x^2+y^2}\) 在原点补零，两偏导为零，但 \(f(t,t)=|t|/\sqrt2\) 在 \(t=0\) 不可导。若改取原印反例的 \(x|y|/\sqrt{x^2+y^2}\)，则 \(f(t,t)=t/\sqrt2\)，导数存在却与链式公式的零值不符。
+
+\bookitem{定理}{2.1.6（线段中值公式）} 若 \(f\) 在包含线段 \(X_0+\tau H\)（\(0\le\tau\le1\)）的开集上可微，则存在 \(\theta\in(0,1)\) 使
+\[
+ f(X_0+H)-f(X_0)=\nabla f(X_0+\theta H)\cdot H.
+\]
+应用链式法则，再对 \(\tau\mapsto f(X_0+\tau H)\) 使用一元中值定理。
+在可微复合映射中仍可写 \(\dd f=f_x\dd x+f_y\dd y\)，其中 \(\dd x,\dd y\) 是内层函数的微分。
+
+\bookitem{定义}{2.1.3} 若 \(f:E\to\Omega\) 是连续双射，且 \(f^{-1}\) 也连续，则称 \(f\) 为同胚。
+
+\bookitem{定理}{2.1.6（Brouwer，原书同号）} 若 \(D\subset\R^2\) 是区域，\(f:D\to\R^2\) 连续且单射，则 \(f(D)\) 是区域，且 \(f:D\to f(D)\) 是同胚。
+
+\sourcepage{26}
+\bookitem{定义}{2.1.4} 对平面上的 \(C^1\) 变换 \((x,y)=(\varphi(u,v),\psi(u,v))\)，其 Jacobi 行列式为
+\[
+ \frac{\partial(x,y)}{\partial(u,v)}
+ =\det\begin{pmatrix}\varphi_u&\varphi_v\\\psi_u&\psi_v\end{pmatrix}.
+\]
+三元变换同样以各分量偏导构成 \(3\times3\) 矩阵。链式法则说明复合变换的导数矩阵相乘，故其 Jacobi 行列式是两行列式的乘积。
+
+\bookitem{例}{2.1.1}
+（1）若 \(f(x,y)=\arctan[(x+y)/(1-xy)]\)，则 \(f_x(0,0)=f_y(0,0)=1\)，因为坐标截线均为反正切函数。
+（2）若 \(f(x,y)=x+(y-1)\arcsin\sqrt{x/y}\)，则 \(f_x(x,1)=1\)（\(0<x<1\)），因为 \(f(x,1)=x\)。截线端点取相应单侧导数。
+（3）若 \(f(x,y)=xy\sin(1/r)\)，\(r=\sqrt{x^2+y^2}>0\)，则
+\[
+ f_x=y\sin(1/r)-\frac{x^2y}{r^3}\cos(1/r),\quad
+ f_y=x\sin(1/r)-\frac{xy^2}{r^3}\cos(1/r).
+\]
+若在原点补零，两偏导在该点均为零。
+
+\sourcepage{26--27}
+\bookitem{例}{2.1.2} 在各式有定义且可导的区域上证明以下恒等式。
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(z=\frac{x-y}{x+y}\log(y/x)\)，则 \(xz_x+yz_y=0\)。
+\item 若 \(u=(x/y)^{z/y}\)，则 \(xu_x+yu_y+zu_z=0\)。
+\item 若 \(z=\arctan[(x^3+y^3)/(x-y)]\)，则 \(xz_x+yz_y=\sin(2z)\)。
+\item 若 \(z=f(\log x+1/y)\)，则 \(xz_x+y^2z_y=0\)。
+\end{enumerate}
+前两式将各变量同时乘 \(t>0\) 后函数不变，在 \(t=1\) 求导。第（3）式中的反正切输入 \(w\) 同时缩放后变为 \(t^2w\)，故左侧为 \(2w/(1+w^2)=\sin(2z)\)。第（4）式由 \(z_x=f'/x,\ z_y=-f'/y^2\) 得出。
+
+\bookitem{例}{2.1.3} 对以下复合函数求导，均在表达式有定义处计算。
+\begin{enumerate}[label=(\arabic*)]
+\item \(z=(x+2y)/(2x-y),\ x=e^t,\ y=e^{-t}\)。将 \(z\) 写为 \((e^{2t}+2)/(2e^{2t}-1)\)，得到 \(z'=-10/(2e^t-e^{-t})^2\)。
+\item \(z=\arctan(x+y),\ x=2s-t^2,\ y=s^2t\)。两偏导分别为
+\((2+2st)/(1+(x+y)^2)\)、\((s^2-2t)/(1+(x+y)^2)\)。
+\end{enumerate}
+\sourcepage{27--28}
+\begin{enumerate}[label=(\arabic*),start=3]
+\item \(u=\arctan(xy/z),\ y=e^{ax},\ z=(ax+1)^2\)。先对 \(x e^{ax}/(ax+1)^2\) 求导，再乘反正切的导数，得
+\[
+ \frac{\mathrm du}{\mathrm dx}
+ =\frac{e^{ax}(ax+1)(a^2x^2+1)}
+ {x^2e^{2ax}+(ax+1)^4}.
+\]
+\end{enumerate}
+
+\bookitem{例}{2.1.4} 使用 \(x=r\cos\theta,\ y=r\sin\theta\) 换写下列方程。
+\begin{enumerate}[label=(\arabic*)]
+\item \((xy'-y)^2=2xy(1+(y')^2)\)，其中 \(y'=\mathrm dy/\mathrm dx\)。取 \(r=r(\theta)>0\) 并要求 \(x_\theta\ne0\)。有 \(xy_\theta-yx_\theta=r^2\)、\(x_\theta^2+y_\theta^2=r_\theta^2+r^2\)。两边乘 \(x_\theta^2\)，约去 \(r^2\)，得到
+\[
+ r^2=\sin(2\theta)\bigl(r_\theta^2+r^2\bigr).
+\]
+\item \(\dot x=y+kx(x^2+y^2),\ \dot y=-x+ky(x^2+y^2)\)。对 \(r>0\)，由
+\(r\dot r=x\dot x+y\dot y\)、\(r^2\dot\theta=x\dot y-y\dot x\)，得 \(\dot r=kr^3,\ \dot\theta=-1\)。原点是平衡点，角变量在那里无定义。
+\end{enumerate}
+
+\bookitem{例}{2.1.5}
+（1）若 \(a>b>1\)，则 \(a^{b^a}>b^{a^b}\)。
+（2）若 \(W=\det[x_j^{i-1}]_{i,j=1}^n\)，则 \(\sum_{j=1}^n\partial_j W=0\)。
+（3）若 \(F:(-1,1)\to\R^2\) 连续可微，\(F(0)=0\)、\(F'(0)\ne0\)，则 \(\|F(t)\|\) 在某个 \((0,\varepsilon)\) 上严格递增。
+\sourcepage{28--29}
+\begin{proof}
+（1）取两次对数，令 \(y=\log b>0,\ x=\log a/\log b>1\)，要证 \(\log x>y(xe^y-e^{xy})\)。函数 \(u(y)=xe^y-e^{xy}\) 对 \(y>0\) 严格递减，故 \(u(y)<x-1\)。若 \(u(y)\le0\) 则结论成立；若 \(u(y)>0\)，则 \(e^{(x-1)y}<x\)，所以 \(yu(y)<(x-1)y<\log x\)。
+
+（2）Vandermonde 乘积只依赖各差 \(x_j-x_i\)。给所有变量同时加 \(t\) 后 \(W\) 不变，对 \(t\) 在零点求导即得。这个多项式恒等式也适用于有重复坐标的情形。
+
+（3）有 \(F(t)/t\to F'(0)\)，且 \(F'(t)\to F'(0)\)。所以
+\[
+ \frac1{2t}\frac{\mathrm d}{\mathrm dt}\|F(t)\|^2
+ =\frac{F(t)}t\cdot F'(t)\longrightarrow\|F'(0)\|^2>0 .
+\]
+\end{proof}
+
+\bookitem{例}{2.1.6}
+（1）若 \(f(x,y_0)\) 在 \(x_0\) 连续，且 \(f_y\) 在 \((x_0,y_0)\) 的邻域内存在并有界，则 \(f\) 在该点连续。
+（2）在凸区域 \(D\subset\R^2\) 上，若 \(f_x,f_y\) 存在且绝对值均不超过 \(M\)，则 \(f\) 一致连续。
+（3）若 \(f:\R^2\to\R\) 为 Lipschitz 函数，且每个方向上的右侧差商
+\(\lim_{t\downarrow0}[f(tX)-f(0)]/t=g(X)\) 存在并且 \(g\) 线性，则 \(f\) 在原点可微，微分为 \(g\)。
+\sourcepage{29--30}
+\begin{proof}
+（1）分解增量，得 \(|f(x,y)-f(x_0,y_0)|\le M|y-y_0|+|f(x,y_0)-f(x_0,y_0)|\)。
+
+（2）若闭矩形包含在 \(D\) 中，分坐标中值公式给出
+\(|f(P)-f(Q)|\le M(|P_1-Q_1|+|P_2-Q_2|)\)。对任意 \(P,Q\in D\)，其线段紧且在开集 \(D\) 内，故可把线段等分得足够细，使相邻点张成的坐标矩形均包含在 \(D\) 中。各段坐标增量绝对值之和恰等于整段对应的绝对值，故同一界适用。这里无需假设 \(f\) 可微。
+
+若去掉凸性，取割线平面 \(D=\R^2\setminus\{(x,0):x\le0\}\)。令 \(u(x)=(\min(x,0))^2/(1+x^2)\)，在 \(y\ne0\) 时置 \(f(x,y)=u(x)\sgn y\)，在 \(D\) 内的 \(y=0\) 上置零。两偏导存在且有界，然而 \((-1,\pm1/n)\) 的距离趋零而函数值差恒为 \(1\)。
+
+\sourcepage{30--31}
+（3）记 \(M\) 为 \(f\) 的 Lipschitz 常数。对 \(t>0\)，单位圆上的 \(Q_t(U)=[f(tU)-f(0)]/t\) 也以 \(M\) 为 Lipschitz 常数，取逐点极限可见 \(g\) 满足同一界。给定 \(\varepsilon>0\)，取一个半径为 \(\varepsilon/[4(M+1)]\) 的有限网。由各网点的逐点收敛，存在共同的 \(\delta>0\)，使 \(0<t<\delta\) 时所有网点的误差均小于 \(\varepsilon/2\)。在任一单位向量处，用最近网点和两个 Lipschitz 界便得误差小于 \(\varepsilon\)。令 \(t=\|X\|,\ U=X/\|X\|\)，再用 \(g(tU)=t g(U)\)，即得可微展开。
+\end{proof}
+
+\bookitem{例}{2.1.7}
+（1）设 \(f\) 在开单位球内有偏导，且 \(|f_x|,|f_y|\le1\)，每个竖直截面上关于 \(z\) 连续，则 \(f\) 联合连续。固定内部一点，在其小盒子内先沿 \(x,y\) 移动，再用该点的竖直截面连续性，误差由 \(|\Delta x|+|\Delta y|+|f(x_0,y_0,z)-f(x_0,y_0,z_0)|\) 控制。
+（2）设 \(f\) 在闭单位圆盘连续，在其内部存在偏导，且 \(|f|\le1\)。则有内部点使 \(f_x^2+f_y^2\le16\)。
+\sourcepage{31--32}
+对第（2）问，令 \(G(X)=f(X)+2\|X\|^2\)。边界上 \(G\ge1\)，且 \(G(0)\le1\)，故最小值可在内部取到：若边界也取到全局最小且最小值为 \(1\)，原点同时为最小点。内部极小点的两偏导为零，故 \(\nabla f(X)=-4X\)。
+
+\bookitem{例}{2.1.8}
+（1）若区域 \(D\) 上 \(f_x=f_y=0\)，则 \(f\) 为常数。分坐标中值公式在每个小矩形内给出常值，连通性使局部常值成为全局常值。
+单个偏导为零只保证相应的局部结论。例取 \(D=\R^2\setminus\{(x,0):x\ge0\}\)，在 \(x>0,y>0\) 时取 \(f=x^3\)，其余取零。则 \(f_y=0\)，但同一正横坐标下的两侧函数值可以不同。交换坐标得到 \(f_x=0\) 的同类例子。若所有竖直截面均为区间，则 \(f_y=0\) 可推出 \(f\) 仅依赖 \(x\)。
+（2）若区域上两实函数 \(f,g\) 有偏导，满足 \(f_x=g_y,\ f_y=-g_x\) 及 \(f^2+g^2=1\)，则二者均为常数。
+\sourcepage{32--33}
+对单位模恒等式分别求偏导，代入前两个关系，得到 \(f g_y+g g_x=0\)、\(g g_y-f g_x=0\)。系数矩阵可逆，因为 \(f^2+g^2=1\)。故 \(g_x=g_y=0\)，再用（1）即得。
+
+\bookitem{例}{2.1.9} 判断下列函数的可微性。记 \(r=\sqrt{x^2+y^2}\)。
+\begin{enumerate}[label=(\arabic*)]
+\item \(f=e^{-1/r^2}\) 在原点补零后可微，且微分为零，因为 \(e^{-1/r^2}/r\to0\)。
+\item \(f=x^{4/3}\sin(y/x)\) 在 \(x=0\) 补零后处处可微。在 \(x\ne0\) 处由常用求导法则可微。对点 \((0,y_0)\) 和增量 \((h,k)\)，有
+\[
+ |f(h,y_0+k)-f(0,y_0)|\le |h|^{4/3}
+ \le \|(h,k)\|^{4/3}.
+\]
+所以在整条 \(y\) 轴上的微分为零。
+\end{enumerate}
+\sourcepage{33--34}
+\begin{enumerate}[label=(\arabic*),start=3]
+\item \(f=r^2\sin(1/r^2)\) 在原点补零后可微，微分为零，因为 \(|f|\le r^2\)。在非零点，
+\[
+ f_x=2x\sin(1/r^2)-\frac{2x}{r^2}\cos(1/r^2),
+\]
+\(f_y\) 同理。取 \(x=y=1/(2\sqrt{n\pi})\)，两偏导均为 \(-2\sqrt{n\pi}\)，故均在原点的任意邻域内无界。
+\end{enumerate}
+
+\bookitem{例}{2.1.10} 原点处的可微性。
+（1）\(f=xy/\sqrt{x^2+y^2}\) 在原点补零后连续，两偏导都为零，但沿 \(y=x\)，\(f/r=1/2\)，故不可微。连续性由 \(|xy|/r\le r/2\) 得出。两偏导在原点邻域内有界，例如非零点的 \(f_x=y^3/r^3\)，\(f_y=x^3/r^3\)。
+\sourcepage{34--35}
+（2）\(f=\sqrt[3]{xy}\) 的两偏导在原点都是零，但沿 \(x=y=t>0\) 有 \(f/r=1/(\sqrt2\,t^{1/3})\to+\infty\)，故不可微。
+
+\bookitem{例}{2.1.11}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(u=a^{xyz}\)（\(a>0\)），则 \(\dd u=u\log a(yz\dd x+xz\dd y+xy\dd z)\)。若 \(u=x^yy^zz^x\)（\(x,y,z>0\)），则
+\[
+ \frac{\dd u}{u}
+ =\left(\frac yx+\log z\right)\dd x+
+   \left(\frac zy+\log x\right)\dd y+
+   \left(\frac xz+\log y\right)\dd z.
+\]
+均可先取对数。
+\item 沿 \(x=t,\ y=t^2,\ z=t^3\)，可微函数 \(u=f(x,y,z)\) 满足
+\(\dd u=(f_x+2tf_y+3t^2f_z)\dd t\)。
+\item 若 \(x^2/a^2+y^2/b^2+z^2/c^2=1,\ lx+my+nz=0\)，其中 \(abc\ne0\)、\((l,m,n)\ne0\)，则
+\[
+ (\dd x,\dd y,\dd z)\ \parallel\
+ \left(\frac{ny}{b^2}-\frac{mz}{c^2},
+       \frac{lz}{c^2}-\frac{nx}{a^2},
+       \frac{mx}{a^2}-\frac{ly}{b^2}\right).
+\]
+这是两约束的法向量 \((x/a^2,y/b^2,z/c^2)\)、\((l,m,n)\) 的叉积方向。它们与位置向量的内积分别为 \(1,0\)，因此线性无关，交线处处正则。比例分式只适用于其分母均非零的点。
+\end{enumerate}
+\sourcepage{35--36}
+\begin{enumerate}[label=(\arabic*),start=4]
+\item 若同时满足 \(x^2/a^2+y^2/b^2+z^2/c^2=1\) 和
+\(x^2/(a^2+\lambda)+y^2/(b^2+\lambda)+z^2/(c^2+\lambda)=1\)，其中 \(\lambda\ne0\) 为固定参数，则在正则点且三个微分分量均非零时，
+\[
+ \frac{x(b^2-c^2)}{\dd x}+\frac{y(c^2-a^2)}{\dd y}
+ +\frac{z(a^2-b^2)}{\dd z}=0 .
+\]
+两约束的半梯度作叉积，第一分量为
+\(\lambda yz(c^2-b^2)/[b^2c^2(b^2+\lambda)(c^2+\lambda)]\)，其余循环换位。代入同一比例的切向量，式左边便是一个公共因子乘
+\(\sum_{\rm cyc}[x^2/a^2-x^2/(a^2+\lambda)]\)，故为零。此分式结论取 \(xyz\ne0\)；在正则点，若三个切向分量均非零，则叉积公式已蕴含此条件。
+\end{enumerate}
+
+\bookitem{例}{2.1.12}
+（1）若可微函数 \(f\) 使 \(f(y\dd x+x\dd y)=\dd g\)，且 \(g\) 有连续二阶偏导数，则 \(xf_x=yf_y\)。比较 \((yf)_y=(xf)_x\) 即得。
+（2）在曲线 \(x^2y^2+x^2+y^2=1\) 的 \(xy>0\) 部分，有
+\(\dd x/\sqrt{1-x^4}+\dd y/\sqrt{1-y^4}=0\)。
+（3）若 \(((x+ay)\dd x+y\dd y)/(x+y)^2\) 在 \(x+y\ne0\) 的一个非空开集上为全微分，则 \(a=2\)。
+\sourcepage{36--37}
+对（2），约束的微分为
+\[
+ x(1+y^2)\dd x+y(1+x^2)\dd y=0 .
+\]
+同号条件使两系数分别化为同一符号乘 \(\sqrt{1-y^4},\sqrt{1-x^4}\)，再除以两根式的乘积。
+对（3），比较两个系数的交叉偏导，得到 \((a-2)(x-y)=0\)，故 \(a=2\)；此时可取势函数 \(\log|x+y|+x/(x+y)\)。
+
+\bookitem{例}{2.1.13}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(f_y(X_0)\) 存在，而 \(f_x\) 在 \(X_0\) 的邻域存在并在 \(X_0\) 连续，则 \(f\) 在 \(X_0\) 可微。
+\item 若 \(f\) 在原点连续，在其穿孔邻域可微，且 \(f_x,f_y\) 都趋于零，则 \(f\) 在原点可微。
+\item 若 \(g\) 在原点连续且 \(g(0)=0\)，则 \(f(x,y)=|x-y|g(x,y)\) 在原点可微。
+\end{enumerate}
+\sourcepage{37--38}
+\begin{enumerate}[label=(\arabic*),start=4]
+\item 若 \(f\) 在原点可微、\(f(0)=0\)，且 \(g\) 在原点连续，则 \(fg\) 在原点可微，\(\dd(fg)(0)=g(0)\dd f(0)\)。
+\end{enumerate}
+\begin{proof}
+（1）先以 \(f_x\) 的中值公式处理 \(f(x_0+h,y_0+k)-f(x_0,y_0+k)\)，所得系数为 \(f_x(X_0)+o(1)\)。余下沿固定竖线的增量为 \(k f_y(X_0)+o(|k|)\)，两者相加即得可微展开。
+
+（2）对 \(t\mapsto f(tX)\) 在 \([0,1]\) 用一元中值定理。其在零点只需连续，故
+\(|f(X)-f(0)|\le\|X\|\,\|\nabla f(\theta X)\|=o(\|X\|)\)。
+
+（3）\(|x-y|\le\sqrt2\|X\|\)，且 \(g(X)=o(1)\)，故微分为零。
+
+（4）有 \(f(X)=\dd f(0)[X]+o(\|X\|)\)、\(g(X)=g(0)+o(1)\)，相乘后即得结论。
+\end{proof}
+
+\sourcepage{39}
+\bookitem{例}{2.1.14}
+（1）若 \(u,v\) 可微，且 \(u_x=v_y,\ u_y=-v_x\)，则在 \(x=r\cos\theta,\ y=r\sin\theta,\ r>0\) 下，
+\[
+ u_r=\frac1r v_\theta,\qquad \frac1r u_\theta=-v_r .
+\]
+（2）若 \(f\) 与 \(\Phi=(\varphi,\psi)\) 在相应区域上可微，且 \(\Phi\) 的像包含于 \(f\) 的定义域，则 \(f\circ\Phi\) 可微。
+\begin{proof}
+（1）由链式法则，
+\[
+ u_r=u_x\cos\theta+u_y\sin\theta
+     =v_y\cos\theta-v_x\sin\theta=v_\theta/r .
+\]
+同理 \(u_\theta/r=-u_x\sin\theta+u_y\cos\theta=-v_r\)。
+
+（2）在给定点写 \(\Delta X=D\Phi\,H+o(\|H\|)\)，故 \(\|\Delta X\|=O(\|H\|)\)。把它代入 \(\Delta f=Df\,\Delta X+o(\|\Delta X\|)\)，得线性主项 \(Df\,D\Phi\,H\) 和 \(o(\|H\|)\) 的余量。这也包括 \(\Delta X=0\) 的情形。
+\end{proof}
+
+\sourcepage{39--40}
+\bookitem{例}{2.1.15}
+\begin{enumerate}[label=(\arabic*)]
+\item 存在 \(0<\theta<1\) 使 \(\cos(\pi\theta/2)+\sin(\pi(1-\theta)/2)=4/\pi\)。对 \(F(x,y)=\sin(\pi x)+\cos(\pi y)\)，在线段 \((0,-1/2)\) 到 \((1/2,0)\) 上应用定理 2.1.6。函数值增加 \(2\)，于是 \(2=(\pi/2)[\cos(\pi\theta/2)+\sin(\pi(1-\theta)/2)]\)。
+\item 若 \(f\in C^1(\R^2)\) 且 \(f_x=f_y\)，则 \(f(x,y)=g(x+y)\)，可取 \(g(s)=f(s,0)\)。固定 \(s\)，函数 \(y\mapsto f(s-y,y)\) 的导数恒为零。
+\item 若再有 \(f(x,0)>0\) 对所有 \(x\) 成立，则 \(f(x,y)>0\)，由（2）得出。
+\item 对 \(x,y,z>0\)，若 \(F(x,y,z)=f(u,v,w)\)，其中 \(u=\sqrt{yz}, v=\sqrt{xz}, w=\sqrt{xy}\)，则 \(xF_x+yF_y+zF_z=uf_u+vf_v+wf_w\)。因为把 \(x,y,z\) 同时乘 \(t>0\) 时，三个内变量也同时乘 \(t\)，对恒等式关于 \(t\) 在 \(1\) 处求导即可。
+\end{enumerate}
+
+\sourcepage{41}
+\bookitem{例}{2.1.16}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(f(x,x^2)=1\) 且 \(f_y(x,y)=x^2+2y\)，则 \(f(x,y)=1+x^2y+y^2-2x^4\)。对固定 \(x\) 沿竖线积分得 \(f=x^2y+y^2+g(x)\)，再代入 \(y=x^2\)。
+\item 若 \(f\in C^1(\R^2)\)、\(f(x,x^2)=1\)、\(f_x(x,x^2)=x\)，则 \(f_y(x,x^2)=-1/2\)。对第一条恒等式求导可得 \(x+2x f_y(x,x^2)=0\)，当 \(x\ne0\) 可约去 \(x\)，在零点用连续性。
+\item 若 \(f\) 可微且 \(f(1,1)=1,\ f_x(1,1)=a,\ f_y(1,1)=b\)，设 \(F_1(x)=f(x,x),\ F_{n+1}(x)=f(x,F_n(x))\)。则 \(F_n(1)=1\)，\(d_n=F_n'(1)\) 满足 \(d_1=a+b,\ d_{n+1}=a+b d_n\)，从而 \(d_n=a\sum_{j=0}^{n-1}b^j+b^n\)。
+\end{enumerate}
+
+\sourcepage{41--42}
+\bookitem{例}{2.1.17}
+（1）设 \(D\) 为包含原点的凸区域，\(f\in C^1(D)\) 且 \(xf_x+yf_y=0\)。对任意 \(X\in D\)，\(\frac{\mathrm d}{\mathrm dt}f(tX)=0\)（\(0<t\le1\)），故 \(f(X)=f(0)\)。若去掉含原点条件，右半平面上的 \(\arctan(y/x)\) 是反例。
+（2）若 \(f\in C^1(\R^2)\) 且 \(f_x+f f_y=0\)，则 \(f\) 为常数。过 \(P=(x_0,y_0)\) 的特征线满足 \(y'=f(x,y)\)。沿线求导知 \(f(x,y(x))\equiv f(P)\)。因此局部特征线是直线 \(y=y_0+f(P)(x-x_0)\)；其上 \(f=f(P)\) 的点集既闭又局部开，故是整条直线。若两点的函数值不同，两条特征直线斜率不同，必在平面相交，与交点只有一个函数值矛盾。
+
+\bookitem{例}{2.1.18}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(F\) 在全平面可微，且 \(F(x,y)=f(x)+g(y)\) 又只依赖方向，则 \(F\) 为常数。沿每条射线向原点取极限，利用原点连续性即得。
+若改在任一开象限内求局部解，则在极坐标下对 \(r\) 求导得 \(xf'(x)+yg'(y)=0\)。两项分别依赖独立变量，故 \(xf'(x)=C,\ yg'(y)=-C\)，于是 \(F=C\log|x/y|+K\)。原解的对数形式须在这样的局部定义域上使用。
+\item 若改为 \(F\) 只依赖 \(r=\sqrt{x^2+y^2}\)，且 \(F\in C^1(\R^2)\)，则 \(F=\lambda(x^2+y^2)/2+K\)。对极角求导得 \(-yf'(x)+xg'(y)=0\)，所以非零时 \(f'(x)/x=g'(y)/y=\lambda\)，由连续性再处理坐标轴。
+\end{enumerate}
+\sourcepage{42--43}
+\begin{enumerate}[label=(\arabic*),start=3]
+\item 在三维球坐标中，若 \(xu_x+yu_y+zu_z=0\)，则 \(u_r=0\)，即在穿孔空间中只依赖方向。若 \(u\) 在原点也连续，则沿射线取极限可知 \(u\) 为常数。若 \(\nabla u\) 是 \((x,y,z)\) 的倍数，则沿连接同一球面上任意两点的分段光滑圆弧，链式法则给出 \(u\) 在每一段上导数为零，故 \(u\) 只依赖 \(r\)。若只在 \(xyz\ne0\) 处给出比例条件，则先在各球面象限内用相同的圆弧论证，再由 \(u\) 的连续性跨过坐标平面。
+\end{enumerate}
+
+\bookitem{例}{2.1.19}
+（1）若 \(a,b\ne0\)、\(f\) 在 \(\R^2\) 上可微且 \(bf_x=af_y\)，则 \(f(x,y)=g(ax+by)\)。取新坐标 \(s=ax+by,t=y\)，固定 \(s\) 后 \(t\mapsto f((s-bt)/a,t)\) 在整条实轴上导数为零。因此可取 \(g(s)=f(s/a,0)\)。
+
+（2）若 \(f\in C^\infty(\R^n)\)、\(f(X_0)=0\)，则
+\[
+ f(X)=\sum_{j=1}^n (X_j-X_{0,j})g_j(X),\qquad
+ g_j(X)=\int_0^1\partial_j f(X_0+t(X-X_0))\dd t .
+\]
+沿线段应用微积分基本定理，便得等式。对紧的参数区间逐次求导可知 \(g_j\in C^\infty\)，且 \(g_j(X_0)=\partial_j f(X_0)\)。
+\sourcepage{43--44}
+
+（3）设 \(D=\{(x,y):x^2+y^2=1\}\)，\(f,f_z\) 连续于 \(D\times\R\)，且 \(f^2+f_z^2>0\)。对每个 \(z_0\)，存在其开邻域 \(U\)，使任意固定 \(X\in D\) 时 \(f(X,z)=0\) 在 \(U\) 至多有一个根。否则可取 \(X_n\in D\) 及不同的根 \(z'_n,z''_n\to z_0\)。由紧性取子列 \(X_n\to X_*\in D\)，再由 Rolle 定理取介于两根之间的 \(z_n\) 使 \(f_z(X_n,z_n)=0\)。连续性给出 \(f(X_*,z_0)=f_z(X_*,z_0)=0\)，矛盾。
+
+\bookitem{例}{2.1.20}
+（1）设 \(f\) 在开集 \(G\) 连续，在 \(G\setminus\{X_0\}\) 有连续偏导，且两偏导在 \(X_0\) 的穿孔极限存在。对从 \(X_0\) 出发的坐标线段应用一元中值定理，差商等于内点偏导，故 \(X_0\) 的偏导存在且恰为对应极限。
+
+\sourcepage{44--45}
+（2）若 \(f\in C^1(\R^2\setminus\{0\})\)，且两偏导的绝对值均不超过 \(M\)，则 \(f\) 在原点可连续延拓。对非零点 \(P,Q\)，若线段 \([P,Q]\) 不过原点，沿线段积分得 \(|f(P)-f(Q)|\le M\sqrt2\|P-Q\|\)。若线段经过原点，取 \(0<\rho<\min(\|P\|,\|Q\|)\)，以半径为 \(\rho\) 的半圆替换线段在该圆内的一截，得到长度为 \(\|P-Q\|+(\pi-2)\rho\) 的折接路径。沿路径积分再令 \(\rho\downarrow0\)，得到相同的界。因此趋于原点的任意点列的函数值构成 Cauchy 列，将两列交错可知极限唯一。补入该极限后，延拓保留上述 Lipschitz 界。一元情形不成立，例如在零点两侧分别取常数 \(0,1\)。
+
+\bookitem{例}{2.1.21}
+（1）设 \(f\) 在对正倍数封闭的开集上可微。它关于正倍数为 \(m\) 次齐次，当且仅当 \(X\cdot\nabla f(X)=mf(X)\)。必要性对 \(f(tX)=t^m f(X)\) 在 \(t=1\) 求导；反之，\(t^{-m}f(tX)\) 的导数为零。特别地，\(x^m g(y/x,z/x)\) 在其可微定义域上满足 Euler 等式。
+\sourcepage{45--46}
+
+（2）若 \(f\) 是可微的 \(m\) 次齐次函数，则其偏导为 \(m-1\) 次齐次函数，对 \(f(tX)=t^m f(X)\) 关于 \(X_j\) 求导即可。
+
+（3）若 \(m\) 次齐次可微函数 \(f(x,y,z)\) 的零方程在某点附近给出可微隐函数 \(z=\varphi(x,y)\)，并且 \(f_z\ne0\)，则 \(x\varphi_x+y\varphi_y=\varphi\)，故 \(t^{-1}\varphi(tx,ty)\) 在分支所含的每段正射线上为常数，局部的齐次次数为 \(1\)，与 \(m\) 无关。对零方程分别求偏导，得到 \(f_x+f_z\varphi_x=f_y+f_z\varphi_y=0\)。与 \(xf_x+yf_y+\varphi f_z=0\) 比较并约去 \(f_z\) 即得。若已知零集在该点附近是唯一的图像，也可直接用齐次性得到局部缩放关系：让 \(t\) 充分接近 \(1\)，则 \((tx,ty,t\varphi(x,y))\) 仍在同一邻域且满足零方程，由唯一性得 \(\varphi(tx,ty)=t\varphi(x,y)\)。
+
+\bookitem{例}{2.1.22}
+（1）在非退化三角形中，角 \(A=\pi-B-C\)，边 \(a,b\) 分别与 \(A,B\) 相对。对正弦定理的 \(b=a\sin B/\sin A\) 取对数微分，得到
+\[
+ \frac{\dd b}{b}=\frac{\dd a}{a}+(\cot A+\cot B)\dd B+\cot A\,\dd C.
+\]
+以增量代替微分即得一阶近似。
+\sourcepage{46--47}
+
+（2）由 \(c=a\cos B+b\cos A\)、\(a\sin B=b\sin A\) 及 \(\dd A+\dd B+\dd C=0\) 得
+\(\dd c=\cos B\,\dd a+\cos A\,\dd b+a\sin B\,\dd C\)。
+若 \(S\) 为面积，由 Heron 恒等式
+\[
+ 16 S^2=2a^2b^2+2b^2c^2+2c^2a^2-a^4-b^4-c^4
+\]
+得 \(8S\,\dd S=\sum_{\mathrm{cyc}} a(b^2+c^2-a^2)\dd a\)，其中边及其微分同时轮换。
+
+\bookitem{例}{2.1.23} 以下用多元函数的一阶微分估算。
+\begin{enumerate}[label=(\arabic*)]
+\item \(1.002(2.003)^2(3.004)^3\approx108+108(0.002+0.003+0.004)=108.972\)。在 \((1,2,3)\) 线性化 \(xy^2z^3\)。
+\item \(\displaystyle\frac{1.03^2}{\sqrt[3]{0.98\sqrt[4]{1.05^3}}}\approx1+2(0.03)+(0.02)/3-(0.05)/4=1.05417\)。在 \((0,0,0)\) 线性化 \((1+x)^2(1-y)^{-1/3}(1+z)^{-1/4}\)。
+\item \(\sqrt{1.02^3+1.97^3}\approx3+(0.02)/2-2(0.03)=2.95\)。在 \((1,2)\) 线性化 \(\sqrt{x^3+y^3}\)。
+\item \(\sin29^\circ\tan46^\circ\approx1/2+(1-\sqrt3/2)\pi/180\approx0.50234\)。在 \(h=0\) 线性化 \(\sin(\pi/6-h)\tan(\pi/4+h)\)。
+\end{enumerate}
+\sourcepage{47--48}
+\begin{enumerate}[label=(\arabic*),start=5]
+\item \(0.97^{1.05}\approx0.97\)。在 \((0,0)\) 线性化 \((1-x)^{1+y}\)，其一阶增量为 \(-x\)。
+\end{enumerate}
+
+\bookitem{例}{2.1.24}
+（1）若 \(u=\varphi(x,y),v=\psi(x,y)\) 可微，且 \(F(u,v)=0\) 沿该映射恒成立，并且在像上 \(\nabla F\ne0\)，则 \(\partial(u,v)/\partial(x,y)=0\)。链式法则给出 \(\nabla F\) 同时垂直于导数矩阵的两列，故这两列线性相关。
+
+（2）设可微坐标变换在考察点的导数 \(L\) 可逆。它保持每一对正则曲线切向量的有向夹角，当且仅当
+\(u_x=v_y,\ u_y=-v_x\)。若保持所有有向夹角，则 \(Le_1,Le_2\) 正交、定向为正，再用 \(e_1\) 与 \(e_1+e_2\) 的夹角为 \(\pi/4\)，推出两列等长。因此 \(L\) 是正比例与旋转的复合，恰给出这两个偏导条件。反向由矩阵形式即得。只保持某一对曲线的夹角不能推出这两个条件，例如 \((x,y)\mapsto(2x,y)\) 保持两坐标轴的有向直角。
+
+\section{高阶偏导数与高阶全微分}
+\sourcepage{49}
+对二元函数，用 \(f_{xy}=(f_x)_y,\ f_{yx}=(f_y)_x\) 表示两种混合偏导。\(C^m(D)\) 表示到 \(m\) 阶为止的偏导均连续。Laplace 算子为 \(\Delta=\partial_x^2+\partial_y^2\)，三元时再加 \(\partial_z^2\)。
+
+\bookitem{定理}{2.2.1} 若 \(f_x,f_y\) 在一点邻域内存在，且两种混合偏导在邻域内存在并在该点连续，则该点的混合偏导相等。将矩形增量
+\[
+ f(x+h,y+k)-f(x+h,y)-f(x,y+k)+f(x,y)
+\]
+分别按两种顺序使用一元中值定理，除以 \(hk\)，再令 \((h,k)\to(0,0)\)，即得结论。
+
+当 \(x,y\) 为独立变量，\(\dd x,\dd y\) 作固定增量。若 \(f\in C^2\)，则
+\[
+ \dd^2 f=f_{xx}(\dd x)^2+2f_{xy}\dd x\dd y+f_{yy}(\dd y)^2 .
+\]
+一般地，对 \(f\in C^m\)，将 \(\dd x\,\partial_x+\dd y\,\partial_y\) 重复作用 \(m\) 次，由混合偏导可换序，得到
+\[
+ \dd^m f=\sum_{j=0}^m\binom mj
+ \partial_x^{m-j}\partial_y^j f\,(\dd x)^{m-j}(\dd y)^j .
+\]
+
+\sourcepage{49--50}
+\bookitem{例}{2.2.1}
+\begin{enumerate}[label=(\arabic*)]
+\item 对 \(z=\arccos\sqrt{x/y}\)，在 \(y>0,\ 0<x<y\) 上，
+\(z_x=-1/[2\sqrt{xy-x^2}]\)，故 \(z_{xy}=z_{yx}=x/[4(xy-x^2)^{3/2}]\)。在另一实可微区 \(y<0,\ y<x<0\) 上，所得式还须乘 \(-1\)。两区内函数均光滑，故可交换次序。
+\item 设 \(f=(x^5y-x^3y^2)/(x^4+x^2y+y^2)\)，原点补零。对 \(y\ne0\)，有 \(f_x(0,y)=0\)；对 \(x\ne0\)，有 \(f_y(x,0)=x\)。两一阶偏导在原点均为零，由差商得 \(f_{xy}(0,0)=0,\ f_{yx}(0,0)=1\)。
+\item 若 \(f(x,y)=\varphi(x+y)+\varphi(x-y)+\int_{x-y}^{x+y}\psi(t)\dd t\)，其中 \(\varphi\) 二次可导、\(\psi\) 可导，则
+\[
+ \begin{aligned}
+ f_{xx}&=\varphi''(x+y)+\varphi''(x-y)+\psi'(x+y)-\psi'(x-y),\\
+ f_{xy}&=\varphi''(x+y)-\varphi''(x-y)+\psi'(x+y)+\psi'(x-y).
+ \end{aligned}
+\]
+先用变限积分法则求 \(f_x\)，再求偏导。
+\end{enumerate}
+
+\bookitem{例}{2.2.2}
+（1）若 \(f=(x^2+y^2+z^2)^{-1/2}=r^{-1}\)，则 \(f_x^2+f_y^2+f_z^2=r^{-4}\)，因为 \(\nabla f=-X/r^3\)。
+（2）置 \(D=x\partial_x+y\partial_y\)。对 \(f=x/(x^2+y^2)\)，齐次性给出 \(Df=-f\)，故 \(D^2f=f\)。
+\sourcepage{50--51}
+对 \(f=\log\sqrt{x^2+y^2}\)，由 \(f(tx,ty)=\log t+f(x,y)\) 得 \(Df=1\)，故 \(D^2 f=0\)。
+
+\bookitem{例}{2.2.3} 比较函数、偏导数和混合偏导数的连续性与存在性。
+\begin{enumerate}[label=(\arabic*)]
+\item 若在 \(x=y\ne0\) 取 \(f=1\)，其余取零，则 \(f\) 在原点不连续。然而 \(f_x(0,y)=f_y(x,0)=0\)，包括零点，故两种混合偏导在原点均存在并为零。
+\item 令 \(f(x,y)=h(x+y)\)，其中 \(h(t)=t^3\sin(1/t)\)（\(t\ne0\)）、\(h(0)=0\)。\(h'\) 连续，但 \(h'(t)/t=3t\sin(1/t)-\cos(1/t)\) 在零点无极限，故在 \(x+y=0\) 的点处两种混合偏导均不存在。
+\item 若 \(f=yh(x)\)，其中 \(h(x)=x^2\sin(1/x)\)（\(x\ne0\)）、\(h(0)=0\)，则两种混合偏导均为 \(h'(x)\)。它们在原点为零，但 \(h'(x)=2x\sin(1/x)-\cos(1/x)\) 在零点不连续。
+\item 对 \(f=xy(x^2-y^2)/(x^2+y^2)\) 在原点补零，有 \(f_x(0,y)=-y,\ f_y(x,0)=x\)，故 \(f_{xy}(0,0)=-1,\ f_{yx}(0,0)=1\)。
+\end{enumerate}
+
+\bookitem{例}{2.2.4} 设外函数具有连续二阶偏导。
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(u=f(x,y)\)、\(x=\varphi(t),y=\psi(t)\) 二次可导，则
+\[
+ u''=f_{xx}(x')^2+2f_{xy}x'y'+f_{yy}(y')^2+f_x x''+f_y y'' .
+\]
+\end{enumerate}
+\sourcepage{51--52}
+\begin{enumerate}[label=(\arabic*),start=2]
+\item 若 \(U(x,y)=f(x,y,xe^y)\)，置 \(z=xe^y\)，则
+\[
+ U_{xy}=f_{xy}+z f_{xz}+e^y f_z+e^y f_{zy}+ze^y f_{zz}.
+\]
+先算 \(U_x=f_x+e^y f_z\)，再对 \(y\) 求导。
+\item 若 \(f_{xx}-f_{yy}=0,\ f(x,2x)=x,\ f_x(x,2x)=x^2\)，则 \(f_{xx}(x,2x)=-4x/3,\ f_{xy}(x,2x)=5x/3\)。沿该直线求导得 \(f_y(x,2x)=(1-x^2)/2\)。再沿线对 \(f_x,f_y\) 求导，得 \(f_{xx}+2f_{xy}=2x,\ f_{xy}+2f_{yy}=-x\)，联立即得。
+\item 设 \(F(x,y)=f(xy,(x^2-y^2)/2)\) 且 \(f_{uu}+f_{vv}=1\)。两个内函数的梯度正交、平方范数都为 \(x^2+y^2\)，且 Laplace 算子作用于二者均为零，故 \(\Delta F=x^2+y^2\)。
+\end{enumerate}
+
+\bookitem{例}{2.2.5}
+\begin{enumerate}[label=(\arabic*)]
+\item 对 \(y>0\)，\(z=y^{-1/2}e^{-x^2/(4y)}\) 满足 \(z_{xx}=z_y\)，两边都等于 \(z(x^2/(4y^2)-1/(2y))\)。
+\item 对 \(x>0\)，\(z=e^{ay}\cos(a\log x)\) 满足 \(z_{xx}+x^{-2}z_{yy}+x^{-1}z_x=0\)。令 \(s=\log x\)，则 \(x^2z_{xx}+xz_x=z_{ss}\)，而 \(z_{ss}=-a^2z,\ z_{yy}=a^2z\)。
+\end{enumerate}
+\sourcepage{52--53}
+\begin{enumerate}[label=(\arabic*),start=3]
+\item 设 \(z=x^2 f(y/x)+y^{-2}g(y/x)\)（\(xy\ne0\)），且 \(f,g\) 二次可导。令 \(D=x\partial_x+y\partial_y\)，前后两项分别为 \(2\) 次与 \(-2\) 次齐次，所以 \(D^2z=4z\)。展开 \(D^2\) 即得
+\(x^2z_{xx}+2xyz_{xy}+y^2z_{yy}+xz_x+yz_y=4z\)。
+\item 若 \(u_s=a^2u_{\xi\xi}\)，\(a>0\)，定义
+\[
+ \xi=\frac{x}{a^2t},\quad s=-\frac1{a^4t},\quad
+ K(x,t)=\frac{e^{-x^2/(4a^2t)}}{a\sqrt t},\qquad
+ v(x,t)=K(x,t)u(\xi,s)
+\]
+（\(t>0\)，且变换后的点属于 \(u\) 的定义域）。则 \(v_t=a^2v_{xx}\)。
+因为 \(K_t=a^2K_{xx}\)、\(\xi_t=2a^2(K_x/K)\xi_x\)、\(\xi_{xx}=0\)，故交叉项相消，剩下
+\[
+ v_t-a^2v_{xx}=\frac{K}{a^4t^2}(u_s-a^2u_{\xi\xi})=0 .
+\]
+\end{enumerate}
+
+\bookitem{例}{2.2.6} 下列函数在其光滑定义域上满足 Laplace 方程。
+\begin{enumerate}[label=(\arabic*)]
+\item \(\log\sqrt{x^2+y^2}\)。对平面径向函数 \(h(r)\)，有 \(\Delta h=h''+h'/r\)，代入 \(h=\log r\) 即得。
+\item \(\arctan(y/x)\)。在 \(x\ne0\) 上，两一阶偏导为 \(-y/r^2,x/r^2\)，再求偏导相加为零。
+\item \(3x^2y-y^3\)。两二阶偏导分别为 \(6y,-6y\)。
+\item \(y/(x^2+y^2)\)。它是第（1）问的 \(y\) 偏导，且远离原点时求导与 Laplace 算子可交换。
+\item \(\sqrt{x+\sqrt{x^2+y^2}}\)。在去掉非正横轴的平面上，取极角 \(-\pi<\theta<\pi\)，它等于 \(\sqrt{2r}\cos(\theta/2)\)。径向项 \(u_{rr}+r^{-1}u_r\) 为 \(u/(4r^2)\)，角向项 \(r^{-2}u_{\theta\theta}\) 为 \(-u/(4r^2)\)，故相消。在负横轴上，固定 \(x<0\) 时，\(\sqrt{x+\sqrt{x^2+y^2}}=|y|/\sqrt{\sqrt{x^2+y^2}-x}\)，故在那里没有 \(y\) 偏导。
+\item 在 \(\R^n\setminus\{0\}\) 上，\((x_1^2+\cdots+x_n^2)^{-(n-2)/2}=r^{2-n}\)。使用 \(\Delta h=h''+(n-1)h'/r\) 即得；\(n=2\) 时此式是常数。
+\end{enumerate}
+
+\sourcepage{53--54}
+\bookitem{例}{2.2.7} 记 \(r=\sqrt{x^2+y^2+z^2}\)。下列函数在各自的光滑定义域上调和。
+\begin{enumerate}[label=(\arabic*)]
+\item \(u=\det\begin{pmatrix}1&1&1\\x&y&z\\x^2&y^2&z^2\end{pmatrix}\)。其三个纯二阶偏导分别为 \(2(z-y),2(x-z),2(y-x)\)，相加为零。
+\item \(u=xz/(x^2+y^2)\)。平面函数 \(x/(x^2+y^2)=\partial_x\log\sqrt{x^2+y^2}\) 在原点以外调和，再乘一次函数 \(z\) 仍调和。
+\item \(u=r^{-1}\log[(r+z)/(r-z)]\)，在 \(x^2+y^2>0\) 上。用球坐标写为 \(r^{-1}h(\theta)\)，其中
+\(h=\log[(1+\cos\theta)/(1-\cos\theta)]\)。径向部分对 \(r^{-1}\) 为零，且 \(h'=-2/\sin\theta\)，故 \((\sin\theta\,h')'=0\)，角向部分也为零。球坐标公式见例 2.2.10。
+\end{enumerate}
+
+\bookitem{例}{2.2.8}
+（1）若 \(u\) 为平面调和函数，则 \(v(x,y)=u(x/(x^2+y^2),y/(x^2+y^2))\) 在变换有定义且其像落入 \(u\) 定义域处调和。记两个内函数为 \(\varphi,\psi\)。它们各自调和、梯度正交，平方范数同为 \((x^2+y^2)^{-2}\)，故 \(\Delta v=(x^2+y^2)^{-2}(\Delta u)(\varphi,\psi)=0\)。
+（2）若 \(u\in C^3\) 且 \(\Delta u=0\)，则 \(X\cdot\nabla u\) 调和。
+\sourcepage{54--55}
+逐项用乘积法则给出
+\(\Delta(X\cdot\nabla u)=2\Delta u+X\cdot\nabla\Delta u=0\)。
+
+（3）若三维函数 \(u,v\in C^3\) 调和，则 \(w=u+r^2v\) 满足 \(\Delta^2w=0\)。因为 \(\Delta w=6v+4X\cdot\nabla v\)，由（2）知右侧调和。该论证也说明 \(C^3\) 条件已足够使 \(\Delta w\) 有二阶偏导。
+
+\bookitem{例}{2.2.9}
+（1）设 \(z=f(x,y)\) 调和，坐标变换 \(x=\varphi(u,v),y=\psi(u,v)\) 属于 \(C^2\)，且 \(\varphi_u=\psi_v,\ \varphi_v=-\psi_u\)。则复合函数 \(F(u,v)=f(\varphi,\psi)\) 调和。由偏导关系得 \(\Delta\varphi=\Delta\psi=0\)，两梯度正交且等长，故链式法则给出 \(\Delta F=|\nabla\varphi|^2(\Delta f)\circ(\varphi,\psi)=0\)。
+\sourcepage{55--56}
+
+（2）若 \(v\) 为三维 \(n\) 次齐次调和函数，则 \(u=v/r^{2n+1}\) 在 \(r>0\) 时调和。令 \(k=2n+1\)，由 \(\nabla r^{-k}=-k r^{-k-2}X\)、\(\Delta r^{-k}=k(k-1)r^{-k-2}\) 及 Euler 等式得
+\[
+ \Delta(vr^{-k})=r^{-k}\Delta v+k(k-1-2n)r^{-k-2}v=0.
+\]
+
+（3）若 \(u,v\) 调和，则 \(\Delta(uv)=2\nabla u\cdot\nabla v\)，逐坐标应用乘积法则即可。
+
+\bookitem{例}{2.2.10}
+（1）在平面极坐标 \(x=r\cos\theta,y=r\sin\theta\) 中（\(r>0\)），
+\[
+ \Delta u=u_{rr}+\frac1r u_r+\frac1{r^2}u_{\theta\theta}.
+\]
+记 \(e_r=(\cos\theta,\sin\theta)\)、\(e_\theta=(-\sin\theta,\cos\theta)\)，\(H\) 为直角坐标下的 Hessian。两次求导给出 \(u_{rr}=e_r^{\mathsf T}He_r\) 和 \(u_{\theta\theta}=r^2 e_\theta^{\mathsf T}He_\theta-r u_r\)。两单位向量组成正交基，代入后两项 Hessian 二次型之和就是 \(\operatorname{tr}H\)。
+\sourcepage{56--57}
+
+（2）在三维球坐标 \(x=r\sin\theta\cos\phi,\ y=r\sin\theta\sin\phi,\ z=r\cos\theta\) 中（\(r>0,\ 0<\theta<\pi\)），
+\[
+ \begin{aligned}
+ |\nabla u|^2&=u_r^2+r^{-2}u_\theta^2+(r\sin\theta)^{-2}u_\phi^2,\\
+ \Delta u&=\frac1{r^2}\partial_r(r^2u_r)
+ +\frac1{r^2\sin\theta}\partial_\theta(\sin\theta\,u_\theta)
+ +\frac1{r^2\sin^2\theta}u_{\phi\phi}.
+ \end{aligned}
+\]
+先对 \(x,y\) 用柱坐标 \(R,\phi\)，得到
+\(|\nabla u|^2=u_R^2+u_z^2+R^{-2}u_\phi^2\)、
+\(\Delta u=u_{RR}+u_{zz}+R^{-1}u_R+R^{-2}u_{\phi\phi}\)。
+再在 \((z,R)\) 平面取极坐标 \(z=r\cos\theta,R=r\sin\theta\)。两变量的梯度平方和变为 \(u_r^2+r^{-2}u_\theta^2\)，两变量 Laplace 算子由（1）变换。最后用
+\(u_R=\sin\theta\,u_r+(\cos\theta/r)u_\theta\)，合并即得。
+
+\sourcepage{57--58}
+\bookitem{例}{2.2.11}
+（1）对 \(u\in C^2\)，Laplace 算子在正交坐标变换 \(X=A Y+c\) 下形式不变。新 Hessian 为 \(A^{\mathsf T}(\nabla^2u)A\)，其迹等于原 Hessian 的迹。
+（2）设 \(z=f(x,y)\in C^2\)，且 \(f_x\ne0\)，从而局部有 \(x=g(y,z)\)。则
+\[
+ \det\nabla^2 f=f_x^4\,\det\nabla^2 g .
+\]
+将 \(f(g(y,z),y)=z\) 微分两次。若 \(J\) 是 \((y,z)\mapsto(g(y,z),y)\) 的导数矩阵，则 \(J^{\mathsf T}(\nabla^2 f)J+f_x\nabla^2g=0\)。由 \(\det J=-g_z=-1/f_x\) 取行列式即得，故 Hessian 行列式为零的方程形式保持不变。
+例如 \(f(x,y)=x+x^2+y^2\) 在原点附近可反解。取解图上的 \(x=1/2,y=0,z=3/4\)，则 \(f_x=2\)、\(\det\nabla^2 f=4\)、\(\det\nabla^2g=1/4\)，可直接检验比例因子为 \(f_x^4=16\)。
+
+\bookitem{例}{2.2.12}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(z_{xx}-z_{yy}+\lambda z_x+\lambda z_y=0\)，令 \(u=z e^{\alpha x+\beta y}\)，则一阶导数项的系数变为 \(\lambda-2\alpha,\lambda+2\beta\)。取 \(\alpha=\lambda/2,\beta=-\lambda/2\)，常数项也相消，方程化为 \(u_{xx}-u_{yy}=0\)。
+\end{enumerate}
+\sourcepage{58--59}
+\begin{enumerate}[label=(\arabic*),start=2]
+\item 对 \(6z_{xx}+z_{xy}-z_{yy}=0\)，取 \(u=x-2y,\ v=x+ay\)。在新坐标中 \(z_{uu}\) 的系数为 \(6-2-4=0\)，\(z_{vv}\) 的系数为 \(6+a-a^2\)。由 \(a\ne-2\) 得 \(a=3\)，此时 \(z_{uv}\) 的系数为 \(25\)，故方程化为 \(z_{uv}=0\)。
+\item 对 \(Au_{xx}+2Bu_{xy}+Cu_{yy}=0\)，其中 \(B^2>AC,\ C\ne0\)，取 \(\xi=x+\lambda_1 y,\ \eta=x+\lambda_2 y\)。纯二阶导数的系数分别为 \(A+2B\lambda_j+C\lambda_j^2\)。因此两系数同时消失，当且仅当 \(\lambda_1,\lambda_2\) 是该二次方程的两异根。
+\end{enumerate}
+\sourcepage{59--60}
+第（3）问中混合项系数为 \(2A+2B(\lambda_1+\lambda_2)+2C\lambda_1\lambda_2=-C(\lambda_1-\lambda_2)^2\ne0\)，故得到 \(u_{\xi\eta}=0\)。
+
+\bookitem{例}{2.2.13}
+（1）求径向函数 \(u=u(r)\)，\(r=\sqrt{x^2+y^2}\)，满足 \(\Delta u=r^2\)（\(r>0\)）。由 \((ru')'=r^3\)，得到
+\(u(r)=r^4/16+C_1\log r+C_2\)。若还要求在原点连续，则 \(C_1=0\)。
+
+（2）若 \(v_{xy}=0\)，在矩形内 \(v_x\) 与 \(y\) 无关，积分得 \(v=f(x)+g(y)\)。因而二维波动方程 \(u_{xx}=u_{yy}\) 经 \(\xi=x-y,\eta=x+y\) 化为 \(u_{\xi\eta}=0\)，局部通解为 \(f(x-y)+g(x+y)\)。
+
+\sourcepage{60--61}
+对三维径向波动方程 \(c^2\Delta u=u_{tt}\)（\(c>0\)），令 \(V(r,t)=ru(r,t)\)，则 \(\Delta u=V_{rr}/r\)。由 \(V_{tt}=c^2V_{rr}\) 得
+\(u(r,t)=[\varphi(r-ct)+\psi(r+ct)]/r\)（\(r>0\)）。若 \(\varphi,\psi\) 为 \(C^1\)，要在一段时间区间上连续延拓到 \(r=0\)，须有 \(\varphi(-ct)+\psi(ct)=0\)。此条件也充分：分子除以 \(r\) 等于 \(\int_0^1[\varphi'(-ct+sr)+\psi'(ct+sr)]\dd s\)，在 \(r=0\) 连续，并给出延拓值。
+
+（3）若 \(u(X)=f(r)\) 是三维径向函数，则在 \(r>0\) 有
+\(\Delta u=f''(r)+2f'(r)/r\)。由 \(\nabla r=X/r,\ |\nabla r|=1,\ \Delta r=2/r\) 即得。
+
+\bookitem{例}{2.2.14}
+\begin{enumerate}[label=(\arabic*)]
+\item 解 \(f_{xy}=x+y,\ f(x,0)=x,\ f(0,y)=y^2\)。矩形积分给出
+\[
+ f(x,y)=x+y^2+\frac{x^2y+xy^2}{2}.
+\]
+\end{enumerate}
+\sourcepage{61--62}
+\begin{enumerate}[label=(\arabic*),start=2]
+\item \(u_{xx}+2u_{xy}+u_{yy}=0\) 经 \(\xi=x+y,\eta=x-y\) 化为 \(4u_{\xi\xi}=0\)，故 \(u=(x+y)\varphi(x-y)+\psi(x-y)\)。
+\item 若 \(r^{-2}\partial_r(r^2u_r)=u_{tt}\)（\(r>0\)），令 \(V=ru\)，得到 \(V_{rr}=V_{tt}\)，所以 \(u=[f(r+t)+g(r-t)]/r\)。
+\item 设 \(f\in C^2(\R^2)\) 对称，且
+\[
+ f(x,y)+f(y,z)+f(z,x)=3f((x+y+z)/3,(x+y+z)/3).
+\]
+令 \(h(t)=f(t,t)\)。对 \(x,y\) 求混合偏导，得 \(f_{xy}(x,y)=h''((x+y+z)/3)/3\)。因 \(z\) 任意，\(h''\) 是常数。于是 \(f_{xy}=C\)，对称性给出 \(f=Cxy+g(x)+g(y)\)，而 \(h''=3C\) 又给出 \(g''=C/2\)。整理得
+\[
+ f(x,y)=a(x^2+4xy+y^2)+b(x+y)+c .
+\]
+反过来，令 \(s=x+y+z\)，三项之和的二次部分为 \(2as^2\)，线性部分为 \(2bs\)，常数项为 \(3c\)，恰等于 \(3f(s/3,s/3)\)。
+\end{enumerate}
+
+\bookitem{例}{2.2.15}
+（1）若 \(f\in C^2(\R^2)\) 处处非零，则可分解为 \(f(x,y)=g(x)h(y)\) 当且仅当 \(ff_{xy}=f_xf_y\)。必要性由求导；反之，\(f\) 符号固定，且 \((\log|f|)_{xy}=0\)。
+\sourcepage{62--63}
+矩形积分给出 \(\log|f(x,y)|=\log|f(x,0)|+\log|f(0,y)|-\log|f(0,0)|\)，恢复固定符号即得。
+
+（2）若实函数 \(f\) 二次可导，并且 \(f\circ u\) 对每个平面调和函数 \(u\) 都调和，则取 \(u(x,y)=x\) 得 \(f''=0\)，故 \(f(t)=at+b\)。反向由 Laplace 算子的线性性得到。
+
+（3）若调和函数 \(u,v\) 在连通区域内满足 \(u^2+v^2=C^2\)，对该式施加 \(\Delta\) 得 \(2(|\nabla u|^2+|\nabla v|^2)=0\)，故两函数均为常数。
+
+\bookitem{例}{2.2.16} 混合偏导相等的若干判据。
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(f_x,f_y\) 在原点的邻域存在，且两者在原点都可微，则 \(f_{xy}(0,0)=f_{yx}(0,0)\)。
+\end{enumerate}
+\sourcepage{63--64}
+取正方形增量 \(S(h)=f(h,h)-f(h,0)-f(0,h)+f(0,0)\)。先按 \(x\) 用中值定理，得 \(S(h)=h[f_x(\xi,h)-f_x(\xi,0)]\)。由 \(f_x\) 在原点可微且 \(|\xi|\le |h|\)，括号内为 \(h f_{xy}(0,0)+o(|h|)\)。先按 \(y\) 作同样处理，得另一个主项 \(h^2f_{yx}(0,0)\)。
+
+\begin{enumerate}[label=(\arabic*),start=2]
+\item 若 \(f_x,f_y,f_{yx}\) 在某点的邻域存在，且 \(f_{yx}\) 在该点连续，则 \(f_{xy}\) 在该点存在且与 \(f_{yx}\) 相等。对矩形增量 \(S(h,k)\) 先在 \(y\) 再在 \(x\) 用中值定理，得 \(S(h,k)/(hk)=f_{yx}\) 在某个内点的值。先令 \(h\to0\)，再令 \(k\to0\)。由连续性，对所有充分小的非零 \(h,k\)，商都与 \(f_{yx}\) 在该点的值任意接近，因而上述累次极限相同。
+\end{enumerate}
+\sourcepage{64--65}
+\begin{enumerate}[label=(\arabic*),start=3]
+\item 原题假设 \(f_x,f_y,f_{xy},f_{yx}\) 在原点邻域内存在，且 \(f_{xy}(x,0)\to f_{xy}(0,0)\)、\(f_{yx}(0,y)\to f_{yx}(0,0)\)。这两个轴向连续条件下，原点的两种混合偏导仍可能不相等。
+
+先构造在开区间 \(I\) 上处处可导的非减函数 \(H\)，使 \(0\in I,\ H'(0)=1\)，且 \(H\) 在稠密开集 \(G\subset I\) 上局部常值。取正测度的紧致无处稠密集 \(P\subset\R\)。由密度定理与 Lebesgue 测度的内正则性，\(P\) 的密度点中有一个与 \(P\) 等测度的 \(F_\sigma\) 子集 \(E\subset P\)。于是 \(E\) 的每个点都是 \(E\) 的密度点。Zahorski 引理给出有界非负的近似连续函数 \(w\)，其正值集合恰为 \(E\)。由近似连续性及有界性，\(w\) 在每点 \(a\) 的邻域平均绝对误差趋零：先在 \(|w(t)-w(a)|<\varepsilon\) 的部分用 \(\varepsilon\) 控制，余下部分的相对测度趋零。故 \(H_0(x)=\int_0^x w(t)\dd t\) 处处可导且 \(H_0'=w\)。取 \(E\) 中一点作新原点，并将函数除以该点的正导数，得到 \(H\)。取含新原点的有界开区间 \(I\)，\(G\) 取平移后的 \(P\) 的补集与 \(I\) 的交。这里使用了 Zahorski, \textit{Sur la première dérivée}, Trans. Amer. Math. Soc. 69 (1950), §3, 引理 11。
+
+存在 \(H_n\in C^\infty(I)\)，一致趋于 \(H\)，并且对每个 \(x\in I\)，\(H_n'(x)\) 从某项起恒为零。具体地，枚举 \(G\) 的分支区间。第 \(n\) 步在 \(H\) 的值域中取一组有限分割，包含两端极限，网格宽度小于 \(1/n\)。各内部分点均取为 \(H\) 在 \(G\) 上所取的常值，且避开前 \(n\) 个分支上的常值。这类分点在值域内部稠密，因为任意开值区间内先避开有限多个禁用值，非空开原像必与 \(G\) 相交。将每个内部分点对应的跳升平滑地安排在 \(H\) 取该值的分支内，跳升幅度取该分点与前一个分点之差，初值取值域左端。这样 \(H_n\) 与 \(H\) 的差至多为一个网格宽度，且导数只支撑在本次选中的分支内。于是 \(H_n'\) 在 \(I\setminus G\) 上恒为零，在 \(G\) 的每个分支上最终为零。
+
+在 \(2^{-n-1}\le |y|\le 2^{-n}\) 上，用取值于 \([0,1]\)、两端分别取 \(0,1\) 且各阶正阶导数均在端点为零的光滑权重，将 \(H_{n+1}(x)\) 和 \(H_n(x)\) 插值。记所得函数为 \(A(x,y)\)。由于相邻条带在接缝上取同一个 \(H_n\)，且正阶纵向导数在接缝两侧均为零，\(A\) 在 \(y\ne0\) 时光滑。令 \(U(x,y)=yA(x,y)\)（\(y\ne0\)）、\(U(x,0)=0\)。一致逼近保证 \(A(x,y)\to H(x)\)，故 \(U_y(x,0)=H(x)\)，从而 \(U_{yx}(x,0)=H'(x)\)。而 \(U_x(x,0)=0\)，并且对每个固定 \(x\)，当 \(|y|>0\) 足够小时 \(A_x(x,y)=0\)，因此沿该竖线作差商可得 \(U_{xy}(x,0)=0\)。由于 \(0\notin G\)，所有 \(H_n'(0)=0\)，故 \(U_x(0,y)=0\) 对所有 \(y\) 成立，进而 \(U_{xy}(0,y)=0\)。在 \(y\ne0\) 处用光滑性换序，亦得 \(U_{yx}(0,y)=0\)。
+
+最后在原点补零，取
+\[
+ f(x,y)=U(x,y)-U(y,x)+\frac{xy^3}{x^2+y^2}.
+\]
+记末项为 \(B\)。沿轴有 \(B_x(0,y)=y,\ B_y(x,0)=0\)，故 \(B_{xy}(0,0)=1,\ B_{yx}(0,0)=0\)。对 \(x\ne0\)，\(B_x(x,y)=O(|y|^3)\)（\(y\to0\)），所以 \(B_{xy}(x,0)=0\)。对 \(y\ne0\)，利用 \(B\) 的光滑性，\(B_{yx}(0,y)=B_{xy}(0,y)=1\)。合并得到
+\[
+ f_{xy}(x,0)=0,\qquad f_{yx}(0,y)=1
+\]
+在各自整条局部坐标轴上成立。特别地，原点的值分别为 \(0,1\)，因为 \(H'(0)=1\)。两种混合偏导在轴外由光滑性存在，在轴上由上述差商存在，故该反例满足原题的存在性和两条轴向连续条件。
+
+若希望保留原书的矩形增量证明，可在轴向连续条件之外要求下列展开分别对充分小的 \(x,y\) 一致：
+\[
+ \begin{aligned}
+ f_x(x,k)-f_x(x,0)&=k f_{xy}(x,0)+o(|k|),\\
+ f_y(h,y)-f_y(0,y)&=h f_{yx}(0,y)+o(|h|),
+ \end{aligned}
+\]
+分别沿 \(x,y\) 对矩形增量 \(S(h,k)\) 用一元中值定理，得到
+\(S(h,k)/(hk)=f_{xy}(\xi,0)+o(1)=f_{yx}(0,\eta)+o(1)\)，
+其中 \(|\xi|\le |h|\)、\(|\eta|\le |k|\)。令 \((h,k)\to(0,0)\)，轴向连续性给出所需等式。原印证明的余项只是在另一个变量固定时得到，缺少上述一致性。
+\end{enumerate}
+
+\bookitem{例}{2.2.17}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(f\in C^2\) 为 \(n\) 次齐次函数，则
+\(X^{\mathsf T}(\nabla^2 f(X))X=n(n-1)f(X)\)。
+对 \(f(tX)=t^n f(X)\) 关于 \(t\) 求两次导数，在 \(t=1\) 取值。若把原式记作 Euler 算子 \(D=X\cdot\nabla\) 的平方，则 \(D^2f=n^2f\)，此时应写成 \((D^2-D)f=n(n-1)f\)。
+\end{enumerate}
+\sourcepage{65--66}
+\begin{enumerate}[label=(\arabic*),start=2]
+\item 若 \(v\) 为三维 \(n\) 次齐次调和函数，则 \(v/r^{2n+1}\) 在 \(r>0\) 调和。由例 2.2.9(2)，也可直接将 Euler 等式代入 \(\Delta(vr^{-2n-1})\)。
+\item 记 \(H=\nabla^2 f,\ p=\nabla f\)。若 \(f\in C^2\) 为 \(n\) 次齐次，则
+\[
+ (n-1)\det\begin{pmatrix}H&p\\p^{\mathsf T}&0\end{pmatrix}
+ =-nf\,\det H .
+\]
+对 Euler 等式求梯度，得 \(HX=(n-1)p\)，同时 \(p^{\mathsf T}X=nf\)。故分块矩阵
+\(\begin{pmatrix}H&(n-1)p\\p^{\mathsf T}&nf\end{pmatrix}\)
+的末列是前三列的线性组合。展开末列即得。若写成原题的行列式商，还需要 \(n\ne1,\ \det H\ne0\)。
+\end{enumerate}
+\sourcepage{66--67}
+\begin{enumerate}[label=(\arabic*),start=4]
+\item 若 \(f\) 是非零平面调和函数，且为实数 \(k\) 次齐次，则在穿孔平面上写 \(f(r,\theta)=r^k g(\theta)\)，极坐标公式给出 \(g''+k^2g=0\)。非零解要求 \(k=0\) 或 \(k\) 为非零整数，因为 \(g\) 以 \(2\pi\) 为周期。若 \(f\) 在原点连续，则负次数不可能。因此在全平面上只能取 \(k\in\{0,1,2,\ldots\}\)。常数函数说明 \(k=0\) 不能排除；若原题的 \(f(x,y)\ne0\) 理解为处处非零，则正次数的角向正弦余弦组合有零点，只剩常数。
+\item 若 \(P_n\) 为三元 \(n\) 次齐次多项式，则
+\(\dd^nP_n=n!P_n(\dd x,\dd y,\dd z)\)。
+\end{enumerate}
+\sourcepage{67--68}
+对第（5）问，\(P_n(X+tH)\) 关于 \(t\) 的最高次项为 \(t^nP_n(H)\)，所以沿固定增量 \(H\) 的 \(n\) 阶导数为 \(n!P_n(H)\)。
+
+\bookitem{例}{2.2.18}
+（1）若 \(u=f(\xi,\eta)\)、\(\xi=xy,\eta=x/y\)（\(y\ne0\)），且 \(f\in C^2\)，则
+\[
+ \begin{aligned}
+ \dd\xi&=y\dd x+x\dd y,&
+ \dd^2\xi&=2\dd x\dd y,\\
+ \dd\eta&=(y\dd x-x\dd y)/y^2,&
+ \dd^2\eta&=-2(y\dd x-x\dd y)\dd y/y^3.
+ \end{aligned}
+\]
+故 \(\dd u=f_\xi\dd\xi+f_\eta\dd\eta\)，而
+\[
+ \dd^2u=f_{\xi\xi}(\dd\xi)^2+2f_{\xi\eta}\dd\xi\dd\eta+
+ f_{\eta\eta}(\dd\eta)^2+f_\xi\dd^2\xi+f_\eta\dd^2\eta .
+\]
+（2）若 \(f\in C^1\)，且存在 \(g\) 使 \(\dd g=f(y\dd x+x\dd y)\)，则 \(g_x=yf,\ g_y=xf\) 都是 \(C^1\) 函数。由混合偏导相等得到 \(yf_y=xf_x\)。
+
+\section{隐函数的求导法}
+若连续可微方程 \(F(x,y)=0\) 在考察点满足 \(F_y\ne0\)，则由隐函数定理得到局部 \(y=\varphi(x)\)，并有 \(y'=-F_x/F_y\)。对 \(F(x,y,z)=0\)、\(F_z\ne0\)，有 \(z_x=-F_x/F_z,\ z_y=-F_y/F_z\)。这些等式均在解的图像上取值。
+
+\sourcepage{68--69}
+一般地，若 \(F(X,Y)=0\) 是 \(C^1\) 方程组，方程个数等于 \(Y\) 的维数，且 \(D_YF\) 可逆，则局部 \(Y=\Phi(X)\)，并有
+\[
+ D\Phi=-(D_YF)^{-1}D_XF .
+\]
+这由对恒等式求导并解线性方程组得到。二元和三元方程组中的各分量公式均可由 Cramer 法则写出。具体地，对两个方程 \(f(x,y,u,v)=g(x,y,u,v)=0\)，若 \(J=\partial(f,g)/\partial(u,v)\ne0\)，则
+\[
+ u_x=-\frac{\partial(f,g)/\partial(x,v)}{J},\quad
+ v_x=-\frac{\partial(f,g)/\partial(u,x)}{J},\quad
+ u_y=-\frac{\partial(f,g)/\partial(y,v)}{J},\quad
+ v_y=-\frac{\partial(f,g)/\partial(u,y)}{J}.
+\]
+
+\bookitem{例}{2.3.1}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(z^3-3xyz=a^3\)、\(z^2\ne xy\)，则
+\[
+ z_{xy}=\frac{z(z^4-2xyz^2-x^2y^2)}{(z^2-xy)^3}.
+\]
+令 \(D=z^2-xy\)。由 \(z_x=yz/D,\ z_y=xz/D\)，对 \(z_x\) 求 \(y\) 偏导并通分即得。
+\item 若 \(z^x=y^z\)，取 \(y,z>0\)、\(x(\log z-1)\ne0\)。对 \(x\log z=z\log y\) 求偏导，得 \(z_x=z\log z/[x(\log z-1)]\)。再求一次得
+\[
+ z_{xx}=\frac{z\log z\,(\log z-2)}{x^2(\log z-1)^3}.
+\]
+具体地，令 \(q(z)=z\log z/(\log z-1)\)，则 \(z_x=q(z)/x\)，且 \(q'(z)=1+(\log z-2)/(\log z-1)^2\)，故 \(z_{xx}=q(z)(q'(z)-1)/x^2\)。展开即得上式。
+\item 若 \(z=\sqrt{x^2-y^2}\tan(z/\sqrt{x^2-y^2})\)，令 \(u=\sqrt{x^2-y^2}>0\)。在连通的连续分支上，\(z/u\) 是方程 \(\tan s=s\) 的固定根 \(s_0\)。事实上，每个正切的连续区间上 \(\tan s-s\) 的导数为 \(\tan^2 s\)，积分在任意非退化子区间上严格为正，故每段至多有一根，根集离散。因此 \(z=s_0u\)。
+\end{enumerate}
+\sourcepage{69--70}
+第（3）问由 \(z=s_0u\) 得 \(z_x=s_0x/u\)，再求导得 \(z_{xy}=s_0xy/u^3=xyz/(x^2-y^2)^2\)，也包括 \(s_0=0\)。
+
+\bookitem{例}{2.3.2}
+（1）对 \(x^2-xy+2y^2+x-y-1=0\)，求在 \((0,1)\) 的 \(y',y'',y'''\)。
+依次对方程求导并代入该点，可得
+\[
+ 3y'=0,\qquad 2-2y'+4(y')^2+3y''=0,\qquad
+ -3y''+12y'y''+3y'''=0.
+\]
+因此 \(y'=0,\ y''=-2/3,\ y'''=-2/3\)。
+
+（2）曲线 \((x^2+y^2)^2=3x^2y-y^3\) 在原点的分支斜率为 \(0,\sqrt3,-\sqrt3\)，没有唯一的 \(y'\)。非原点的曲线点必有 \(x\ne0\)。令 \(t=y/x\)，得到
+\(x=(3t-t^3)/(1+t^2)^2,\ y=tx\)。
+趋于原点时，可通过 \(t=0,\pm\sqrt3\) 得到三条光滑分支，\(x'(t)\) 在这三点均非零，故各斜率就是对应的 \(t\) 值。当 \(t\to\pm\infty\) 时，参数点趋于 \((0,-1)\)，故原点没有额外的竖直切线方向。
+
+\bookitem{例}{2.3.3}
+（1）若 \(F(x+y+z,x^2+y^2+z^2)=0\)，且 \(F_1+2zF_2\ne0\)，则
+\(z_x=-(F_1+2xF_2)/(F_1+2zF_2)\)，直接对恒等式求偏导。
+（2）若 \(y=f(x^2+y^2)+f(x+y)\)，且 \(y(0)=2,\ f'(2)=1/2,\ f'(4)=1\)，则
+\(y'(0)=(1/2)/(1-4-1/2)=-1/7\)。
+\sourcepage{70--71}
+（3）若 \(z=x+y\varphi(z)\)，\(u=f(z)\)，且 \(1-y\varphi'(z)\ne0\)，对充分光滑的 \(f,\varphi\)，有
+\[
+ \partial_y^n u=\partial_x^{n-1}\bigl(\varphi(z)^n\partial_x u\bigr)
+ \quad(n\ge1).
+\]
+由隐式求导 \(z_y=\varphi(z)z_x\)，从而 \(u_y=\varphi(z)u_x\)。若已证第 \(n\) 阶公式，交换混合偏导，并用
+\[
+ \partial_y(\varphi^n u_x)
+ =n\varphi^{n-1}\varphi' z_yu_x+\varphi^n\partial_x(\varphi u_x)
+ =\partial_x(\varphi^{n+1}u_x),
+\]
+即得下一阶。
+
+\bookitem{例}{2.3.4}
+（1）若 \(x/z=1+\log(z/y)\)，且 \(z,y\ne0,\ z/y>0,\ x+z\ne0\)，则
+\[
+ \dd^2z=-\frac{z^2(y\dd x-x\dd y)^2}{y^2(x+z)^3}.
+\]
+\sourcepage{71--72}
+将方程写为 \(x=z[1+\log(z/y)]\)，微分得
+\(\dd x=(1+x/z)\dd z-(z/y)\dd y\)。
+再按原式对 \(z,y\) 求二阶微分，得
+\(0=(1+x/z)\dd^2z+z^{-1}(\dd z-z\dd y/y)^2\)。
+代入一阶关系即得。
+
+（2）若 \(F(x/z,y/z)=0\)、\(z\ne0\)，且 \(A=xF_1+yF_2\ne0\)，则
+\[
+ \dd^2z=\frac{F_{11}F_2^2-2F_{12}F_1F_2+F_{22}F_1^2}{A^3}
+ (y\dd x-x\dd y)^2 .
+\]
+令 \(u=x/z,\ v=y/z\)。一阶微分给出
+\(\dd z=z(F_1\dd x+F_2\dd y)/A\)，故
+\[
+ (\dd u,\dd v)=\frac{y\dd x-x\dd y}{zA}(F_2,-F_1).
+\]
+二阶式中 \(F_1\dd^2u+F_2\dd^2v=-A\dd^2z/z^2\)，其余项是 \((\dd u,\dd v)\) 对 Hessian 的二次型，代回即得。
+
+\bookitem{例}{2.3.5}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(u\) 由 \(F(u^2-x^2,u^2-y^2,u^2-z^2)=0\) 确定，且 \(F\) 可微，在 \(xyz\,u(F_1+F_2+F_3)\ne0\) 处，
+\[
+ \frac{u_x}{x}+\frac{u_y}{y}+\frac{u_z}{z}=\frac1u .
+\]
+分别求偏导得 \(u u_x\sum_iF_i=xF_1\)，并有另外两个循环等式。分别除以坐标后相加。
+\end{enumerate}
+\sourcepage{72--73}
+\begin{enumerate}[label=(\arabic*),start=2]
+\item 若 \(x^2/(a^2+u)+y^2/(b^2+u)+z^2/(c^2+u)=1\)，令 \(A=\sum_{\rm cyc}x^2/(a^2+u)^2>0\)，其中分母均非零。则
+\(u_x=2x/[(a^2+u)A]\)，其余循环类推。故
+\[
+ u_x^2+u_y^2+u_z^2=4/A=2(xu_x+yu_y+zu_z).
+\]
+\item 若 \(z=f(u)\)、\(u=\varphi(u)+\int_y^x\psi(t)\dd t\) 且 \(1-\varphi'(u)\ne0\)，则
+\(\psi(y)z_x+\psi(x)z_y=0\)。因为 \(u_x=\psi(x)/(1-\varphi'(u))\)、\(u_y=-\psi(y)/(1-\varphi'(u))\)，分别乘 \(f'(u)\) 后代入即可。
+\end{enumerate}
+
+\bookitem{例}{2.3.6}
+（1）在正则点，若 \(f(x,y,z)=0\) 中每个变量都可由另外两个局部确定，且 \(f_x f_y f_z\ne0\)，则
+\[
+ \left(\frac{\partial x}{\partial y}\right)_z
+ \left(\frac{\partial y}{\partial z}\right)_x
+ \left(\frac{\partial z}{\partial x}\right)_y=-1.
+\]
+三因子分别为 \(-f_y/f_x,-f_z/f_y,-f_x/f_z\)。
+若三个换坐标后的局部图均可微，结论也可由它们的导数矩阵直接得到，此时无需指定定义函数 \(f\) 的梯度。令 \(z=Z(x,y)\)，将另外两个图代回 \(z=Z(x,y)\) 后求导，得
+\((\partial x/\partial y)_z=-Z_y/Z_x\) 与
+\((\partial y/\partial z)_x=1/Z_y\)。相应的互逆关系保证 \(Z_x,Z_y\ne0\)，再乘 \(Z_x\) 即得。
+
+（2）若 \(F(xy,z-2x)=0,\ F_2\ne0\)，则 \(xz_x-yz_y=2x\)。对 \(x,y\) 求导得到
+\(yF_1+(z_x-2)F_2=0,\ xF_1+z_y F_2=0\)，分别乘 \(x,y\) 后相减。
+\sourcepage{73--74}
+
+（3）若 \(f\) 为 \(n\) 次齐次函数，且 \(f(x,y,z)=0\) 在 \(f_z\ne0\) 处确定 \(z=\varphi(x,y)\)，则 Euler 等式与隐式求导给出 \(x\varphi_x+y\varphi_y=\varphi\)。因此在局部分支中沿正射线缩放时，\(\varphi\) 一次齐次，见例 2.1.21(3)。
+
+\sourcepage{74--75}
+\bookitem{例}{2.3.7}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(u=yz+zx+xy\)，且 \(x^2+y^2+z^2=1\)，在 \(z\ne0\) 的分支上有 \(z_x=-x/z,\ z_y=-y/z\)。先求 \(u_x=y+z-x(x+y)/z\)。对 \(y\) 求导时，分子 \(x(x+y)\) 的导数为 \(x\)，而 \((1/z)_y=y/z^3\)，故
+\[
+ u_{xy}=1-\frac{x+y}{z}-\frac{xy(x+y)}{z^3}.
+\]
+\item 若 \(lx+my+nz=p,\ x^2+y^2+z^2=a^2\) 确定 \(y(x),z(x)\)，令 \(D=ny-mz\ne0\)。求导并解线性方程，得 \(y'=(lz-nx)/D,\ z'=(mx-ly)/D\)。再求导得
+\[
+ my''+nz''=0,\qquad yy''+zz''=-[1+(y')^2+(z')^2].
+\]
+因此 \(y''=-n[1+(y')^2+(z')^2]/D\)，\(z''=m[1+(y')^2+(z')^2]/D\)。
+\item 设 \(u+v+w=x,\ uv+vw+wu=y,\ uvw=z\)。则 \(u,v,w\) 是 \(P(t)=t^3-xt^2+yt-z\) 的根。在三个根互异的区域，逐个对 \(P(r)=0\) 作全微分，得到
+\[
+ \dd r=\frac{r^2\dd x-r\dd y+\dd z}{(r-s)(r-t)},
+ \qquad \{r,s,t\}=\{u,v,w\}.
+\]
+取 \(\dd x,\dd y,\dd z\) 的系数即为九个一阶偏导数。
+\end{enumerate}
+
+\sourcepage{75--76}
+\bookitem{例}{2.3.8}
+\begin{enumerate}[label=(\arabic*)]
+\item 设 \(x=f(u,v,w),\ y=g(u,v,w),\ z=h(u,v,w)\)，三函数为 \(C^1\)，且 \(J=\partial(f,g,h)/\partial(u,v,w)\ne0\)。将全微分的线性系统用 Cramer 法则求解，得
+\[
+ u_x=\frac1J\frac{\partial(g,h)}{\partial(v,w)},\qquad
+ u_y=\frac1J\frac{\partial(h,f)}{\partial(v,w)},\qquad
+ u_z=\frac1J\frac{\partial(f,g)}{\partial(v,w)}.
+\]
+\item 设 \(u=f(x,y,z,t),\ g(y,z,t)=h(z,t)=0\)，且 \(J=\partial(g,h)/\partial(z,t)\ne0\)。固定 \(x\)，对约束求导得到
+\[
+ \begin{pmatrix}g_z&g_t\\h_z&h_t\end{pmatrix}
+ \binom{z_y}{t_y}=\binom{-g_y}{0}.
+\]
+用 Cramer 法则得 \(z_y=-g_y h_t/J,\ t_y=g_y h_z/J\)。所以
+\[
+ u_y=f_y-g_y\frac{\partial(f,h)/\partial(z,t)}
+                         {\partial(g,h)/\partial(z,t)}.
+\]
+例如 \(g=y+t,\ h=z,\ f=t\) 时 \(h_t=0,\ J=-1\)。方程给出 \(z=0,\ t=-y,\ u=-y\)，与公式的 \(u_y=-1\) 一致。
+\end{enumerate}
+
+\sourcepage{76--77}
+\bookitem{例}{2.3.9}
+\begin{enumerate}[label=(\arabic*)]
+\item 在可微局部逆 \(u=\varphi(x,y),v=\psi(x,y)\) 存在的区域，条件 \(f_u\varphi_x=1\) 蕴含 \(f_v\psi_x=0\)。这来自对 \(x=f(u,v)\) 求导。由逆矩阵公式 \(\psi_x=-g_u/\det D(f,g)\)，可知 \(f_vg_u=0\)。因此在 \(f_v\ne0\) 的邻域上 \(g\) 局部只依赖 \(v\)，在 \(g_u\ne0\) 的邻域上 \(f\) 局部只依赖 \(u\)。
+
+原题若理解为在整个区域上必须统一选择其中一个结论，则不成立。取两个非零光滑紧支撑函数 \(a,b\)，支撑分别在 \((1,2),(3,4)\)，且 \(\|a'\|_\infty<1/2\)。令
+\[
+ x=u+a(u)\tanh v,\qquad y=v+b(u).
+\]
+由于 \(a(u)b'(u)=0\)，Jacobi 行列式等于 \(f_u=1+a'(u)\tanh v>0\)，故 \(f_u\varphi_x=1\)。给定 \(y\) 后 \(v=y-b(u)\)，而所得的 \(x\) 是 \(u\) 的严格递增满射，故全局逆存在。但 \(x\) 依赖 \(v\)，\(y\) 也依赖 \(u\)。
+\item 若 \(x=\varphi(u,v),y=\psi(u,v)\) 且 \(\varphi_u\psi_v-\varphi_v\psi_u=1\)，在可用 \((x,v)\) 作坐标的邻域上 \(\varphi_u\ne0\)。由 \(u_x=1/\varphi_u,\ u_v=-\varphi_v/\varphi_u\) 得
+\[
+ \left.\frac{\partial y}{\partial v}\right|_x
+ =\psi_v-\frac{\psi_u\varphi_v}{\varphi_u}
+ =\left.\frac{\partial u}{\partial x}\right|_v .
+\]
+\item 设 \(s=z-f(u)\)，约束为 \(s^2=x^2(y^2-u^2)\)、\(s f'(u)=ux^2\)。对第一式求全微分，利用第二式消去 \(\dd u\)，得到 \(s\dd z=x(y^2-u^2)\dd x+x^2y\dd y\)。当 \(s\ne0\) 时必有 \(x\ne0\)，故 \(z_x=s/x,\ z_y=x^2y/s\)，从而 \(z_xz_y=xy\)。原题应补非退化条件；例如 \(u=y,\ z=f(y)\) 恒满足两个约束，但 \(z_xz_y=0\)。
+\end{enumerate}
+
+\section{三维空间几何形态的描述}
+\sourcepage{77--78}
+设参数曲线 \(\mathbf r(t)=(x(t),y(t),z(t))\)，且 \(\mathbf T=\mathbf r'(t_0)\ne0\)。记 \(P=\mathbf r(t_0)\)，则切线为 \(P+s\mathbf T\)，法平面为 \(\mathbf T\cdot(X-P)=0\)。
+
+设参数曲面 \(\mathbf r(u,v)\) 在参数点的微分秩为 \(2\)。其法向量为
+\[
+ \mathbf N=\mathbf r_u\times\mathbf r_v
+ =\left(\frac{\partial(y,z)}{\partial(u,v)},
+         \frac{\partial(z,x)}{\partial(u,v)},
+         \frac{\partial(x,y)}{\partial(u,v)}\right).
+\]
+切平面为 \(\mathbf N\cdot(X-P)=0\)，法线为 \(P+s\mathbf N\)。单位法向量 \(\pm\mathbf N/\|\mathbf N\|\) 的分量是法线的方向余弦，三个分量共用同一符号。若曲面由 \(C^1\) 方程 \(F(X)=0\) 给出，且 \(\nabla F(P)\ne0\)，则可取 \(\mathbf N=\nabla F(P)\)。对于图像 \(z=f(x,y)\)，可取 \((f_x,f_y,-1)\)，切平面即
+\(z-z_0=f_x(P)(x-x_0)+f_y(P)(y-y_0)\)。
+
+若曲线为 \(C^1\) 曲面 \(F=G=0\) 的正则交线，则可取切向量
+\(\mathbf T=\nabla F(P)\times\nabla G(P)\ne0\)，各分量依次是对 \((y,z),(z,x),(x,y)\) 的二阶 Jacobi 行列式。使用向量参数式可涵盖某个分量为零的情形。
+
+\sourcepage{78--79}
+\bookitem{例}{2.4.1}
+\begin{enumerate}[label=(\arabic*)]
+\item 曲线 \((a\sin^2t,b\sin t\cos t,c\cos^2t)\) 在 \(t=\pi/4\) 的点为 \(P=(a/2,b/2,c/2)\)，切向量为 \((a,0,-c)\)。若 \((a,c)\ne(0,0)\)，切线为 \(P+s(a,0,-c)\)，法平面为 \(ax-cz=(a^2-c^2)/2\)。
+\item 曲线 \(x^2+y^2+z^2=4a^2,\ x^2+y^2=2ax\) 在 \(P=(a,a,\sqrt2 a)\)（\(a\ne0\)）处，两曲面的梯度叉积与 \((-\sqrt2,0,1)\) 平行，故切线为 \(y=a,\ x+\sqrt2 z=3a\)，法平面为 \(\sqrt2 x-z=0\)。
+\item 曲线 \(a e^t(\cos t,\sin t,1)\)（\(a\ne0\)）在锥面 \(x^2+y^2=z^2\) 上，切向量为 \((x-y,x+y,z)\)，所交母线方向为 \((x,y,z)\)。二者内积为 \(2z^2\)，范数乘积为 \(\sqrt6\,z^2\)，故夹角恒为 \(\arccos(2/\sqrt6)\)。
+\end{enumerate}
+
+\sourcepage{79--80}
+\bookitem{例}{2.4.2}
+\begin{enumerate}[label=(\arabic*)]
+\item 螺旋线 \((a\cos t,a\sin t,bt)\) 的切向量为 \((-a\sin t,a\cos t,b)\)，与正 \(z\) 轴的方向余弦为 \(b/\sqrt{a^2+b^2}\)，其中 \(a^2+b^2>0\)。若取无向直线的夹角，则分子取 \(|b|\)。
+\item 曲线为图像 \(z=f(x,y)\) 与竖直平面 \((x-x_0)\sin\theta=(y-y_0)\cos\theta\) 的交线。其切向量为 \((\cos\theta,\sin\theta,d)\)，其中 \(d=f_x\cos\theta+f_y\sin\theta\)。与 \(xy\) 平面的夹角 \(\alpha\in[0,\pi/2)\) 满足
+\[
+ \sin\alpha=\frac{|d|}{\sqrt{1+d^2}},\qquad
+ \cos\alpha=\frac1{\sqrt{1+d^2}} .
+\]
+原式 \(d/\sqrt{1+d^2}\) 是该定向切向量与正 \(z\) 轴的方向余弦。
+\item 图像与 \(xy\) 平面的交线为 \(y=2x^2-3x+4\)。由 \(f(x,2x^2-3x+4)=0\) 得 \(f_x+(4x-3)f_y=0\)，故若 \(f_x(1,3)=2\)，则 \(f_y(1,3)=-2\)。
+\item 正则曲线到原点的距离在参数区间上恒定，当且仅当位置向量与切向量处处垂直。因为 \((\|\mathbf r\|^2)'=2\mathbf r\cdot\mathbf r'\)。
+\end{enumerate}
+
+\sourcepage{80--81}
+\bookitem{例}{2.4.3}
+\begin{enumerate}[label=(\arabic*)]
+\item 取直线 \(L\) 为 \(x\) 轴，\(P=(0,a)\)，其中 \(a\ne0\)。过 \(Q=(b,0)\) 且垂直 \(PQ\) 的直线为 \(ay-bx+b^2=0\)。包络条件是 \(2b-x=0\)，故包络为 \(4ay=x^2\)。反过来，该抛物线在 \((2b,b^2/a)\) 处的切线正是这条直线。
+\item 若正则曲线每一点的法平面均过定点 \(C\)，则 \((\mathbf r-C)\cdot\mathbf r'=0\)，故 \(\|\mathbf r-C\|^2\) 在每个连通参数区间恒定，曲线位于以 \(C\) 为球心的球面上。
+\item 从定点 \(P=(p,q)\) 向 \(F(x,y)=0\) 的正则点作切线、法线。候选切点、垂足分别满足
+\[
+ (p-x)F_x+(q-y)F_y=0,\qquad
+ (p-x)F_y-(q-y)F_x=0 .
+\]
+设 \(F=\sum_{k=0}^n F_k\)，其中 \(F_k\) 为 \(k\) 次齐次项。第一式加上 \(nF\) 后变为次数至多 \(n-1\) 的多项式，第二式次数至多 \(n\)。若对应的辅助多项式恒为非零常数，则无候选点。若它与 \(F\) 的齐次化没有公共分量，则 Bézout 定理给出 \(n(n-1)\) 和 \(n^2\) 的候选点数上界，故直线条数也不超过该上界。原题未排除公共分量：当 \(F=y\) 且 \(P\) 在 \(x\) 轴上时，已经有一条切线，超过 \(n(n-1)=0\)；圆以 \(P\) 为圆心时，每条过 \(P\) 的直线都是某点的法线。
+\end{enumerate}
+
+\sourcepage{81--82}
+\bookitem{例}{2.4.4}
+\begin{enumerate}[label=(\arabic*)]
+\item 设 \(F\in C^2\) 且 \(F_y\ne0\)。在连通图像分支 \(F(x,y(x))=C\) 上，由 \(y'=-F_x/F_y\) 得
+\[
+ y''=-\frac{F_y^2 F_{xx}-2F_xF_y F_{xy}+F_x^2 F_{yy}}{F_y^3}.
+\]
+因此分支是一段直线的充要条件是分子在分支上恒为零。
+\item 若 \(y=x\varphi(z)+\psi(z)\) 局部确定二阶连续可微的 \(z=z(x,y)\)，且 \(x\varphi'(z)+\psi'(z)\ne0\)，则每条等值线都是直线。因为 \(z_y\ne0\)，将上一问应用于这些等值线，得 \(z_y^2z_{xx}-2z_xz_yz_{xy}+z_x^2z_{yy}=0\)。
+\end{enumerate}
+
+\sourcepage{82}
+\bookitem{例}{2.4.5}
+\begin{enumerate}[label=(\arabic*)]
+\item 曲面 \((u\cos v,u\sin v,v)\) 在 \(P=(\sqrt2,\sqrt2,\pi/4)\) 处，参数切向量分别为 \((1/\sqrt2,1/\sqrt2,0)\)、\((-\sqrt2,\sqrt2,1)\)。其叉积与 \((1,-1,2\sqrt2)\) 平行，故切平面为 \(x-y+2\sqrt2(z-\pi/4)=0\)。
+\item 曲面 \(x^2+2y^2+3z^2=21\) 在 \(P=(1,-2,2)\) 处的法线为 \(P+s(1,-4,6)\)。
+\item 椭球 \(x^2/a^2+y^2/b^2+z^2/c^2=1\) 在 \(P=(x_0,y_0,z_0)\) 处的切平面为 \(xx_0/a^2+yy_0/b^2+zz_0/c^2=1\)。
+\item 在 \(x^2+2y^2+3z^2=21\) 上，若切平面与 \(x+4y+6z=0\) 平行，则 \((x,2y,3z)=s(1,4,6)\)，得 \(s=\pm1\)。切点为 \(\pm(1,2,2)\)，切平面为 \(x+4y+6z=\pm21\)。
+\end{enumerate}
+
+\sourcepage{82--84}
+\bookitem{例}{2.4.6}
+\begin{enumerate}[label=(\arabic*)]
+\item 设 \(P=(a,b,c)\)。在 \(z\ne c\) 上，函数 \(F((x-a)/(z-c),(y-b)/(z-c))\) 沿从 \(P\) 出发的射线恒定，故其梯度与 \(X-P\) 垂直。在每个正则点，切平面都经过 \(P\)。
+\item 对原题 \(F(nx-ly,ny-mz)=0\)，两个线性函数的公共核在三维空间中至少为一维。沿公共核中的任一非零方向平移不改变两个自变量，故曲面每个正则切平面均包含该方向。例如 \(n\ne0\) 时可取 \((lm,nm,n^2)\)。原解将第一项改为 \(nx-lz\)，此时可直接取 \((l,m,n)\ne0\) 为公共核中的方向。
+\item 写二次曲面为 \(Q(X)=X^\mathsf{T}AX+B^\mathsf{T}X+c=0\)，其中 \(A\) 对称。若在 \(X\) 处的切平面通过 \(P\)，则 \(\nabla Q(X)\cdot(P-X)=0\)。利用 \(Q(X)=0\) 消去二次项，得
+\[
+ (2AP+B)^\mathsf{T}X+B^\mathsf{T}P+2c=0.
+\]
+若 \(2AP+B\ne0\)，所有这类切点都在此平面内。若 \(2AP+B=0\) 而常数项非零，则没有这类切点。两者同为零时，该式对切点不施加约束：例如 \(x^2+y^2=z^2\) 的正则切平面都过原点，而切点遍布锥面。
+\item 若 \(F\) 为 \(n\) 次齐次可微函数，且 \(F(P)=1,\ \nabla F(P)\ne0\)，由 Euler 公式有 \(\nabla F(P)\cdot P=n\)，故切平面为 \(\nabla F(P)\cdot X=n\)。
+\end{enumerate}
+
+\sourcepage{84}
+\bookitem{例}{2.4.7}
+\begin{enumerate}[label=(\arabic*)]
+\item 在 \(\sqrt x+\sqrt y+\sqrt z=\sqrt a\)（\(a>0\)）的正坐标点处，切平面为 \(x/\sqrt{x_0}+y/\sqrt{y_0}+z/\sqrt{z_0}=\sqrt a\)。三个正截距之和是 \(\sqrt a(\sqrt{x_0}+\sqrt{y_0}+\sqrt{z_0})=a\)。
+\item 在 \(x^{2/3}+y^{2/3}+z^{2/3}=a^{2/3}\)（\(a\ne0\)）的三个坐标皆非零处，三个轴上的有向截距分别为
+\[
+ a^{2/3}x_0^{1/3},\qquad a^{2/3}y_0^{1/3},\qquad a^{2/3}z_0^{1/3}.
+\]
+平方和为 \(a^2\)。这些是原解所用切平面公式的适用点。
+\item 曲面 \(xyz=a^3\)（\(a>0\)）的切平面为 \(x/x_0+y/y_0+z/z_0=3\)。截距为 \(3x_0,3y_0,3z_0\)，故与三个坐标平面围成的四面体体积为 \(|27x_0y_0z_0|/6=9a^3/2\)。
+\end{enumerate}
+
+\sourcepage{84--85}
+\bookitem{例}{2.4.8}
+\begin{enumerate}[label=(\arabic*)]
+\item 曲面 \(ax+by+cz=f(x^2+y^2+z^2)\) 在正则点 \(P\) 的法向量 \((a,b,c)-2f'(\|P\|^2)P\) 在 \((a,b,c)\) 和 \(P\) 的线性张成内，三个向量共面。
+\item 两个正则隐式曲面 \(F=0,G=0\) 在交点处正交的充要条件是 \(\nabla F\cdot\nabla G=0\)。
+\item 在 \(z\ne0\) 处，设 \(U=xy/z,\ A=\sqrt{x^2+z^2},\ B=\sqrt{y^2+z^2}\)。直接计算得
+\[
+ \nabla U\cdot\nabla A=\nabla U\cdot\nabla B=0,\qquad
+ \|\nabla A\|=\|\nabla B\|=1 .
+\]
+所以 \(\nabla(A+B)\cdot\nabla(A-B)=0\)。因此三个等值面 \(U=u,A+B=v,A-B=w\) 在三者均正则的公共点处两两正交。\(x=y=0\) 时 \(\nabla U=\nabla(A-B)=0\)，原梯度判据不适用。
+\end{enumerate}
+
+\sourcepage{85--86}
+\bookitem{例}{2.4.9}
+\begin{enumerate}[label=(\arabic*)]
+\item 取 \(a,b,c>0,\ \lambda>0\)。若 \(xyz=\lambda\) 与椭球 \(x^2/a^2+y^2/b^2+z^2/c^2=1\) 相切，切点三坐标非零，由两梯度平行得 \(x^2/a^2=y^2/b^2=z^2/c^2=1/3\)。故 \(\lambda=abc/(3\sqrt3)\)。反之，在 \((a,b,c)/\sqrt3\) 处两个曲面相交且梯度平行，故该值确实可取。
+\item 设 \(a>b>c\)，且 \(\lambda,\mu\) 是互异的参数，均不等于 \(a,b,c\)。将交点处两条方程
+\(x^2/(a-\lambda)+y^2/(b-\lambda)+z^2/(c-\lambda)=1\)
+及参数换成 \(\mu\) 的方程相减，再除以 \(\lambda-\mu\)，可得
+\[
+ \frac{x^2}{(a-\lambda)(a-\mu)}
+ +\frac{y^2}{(b-\lambda)(b-\mu)}
+ +\frac{z^2}{(c-\lambda)(c-\mu)}=0 .
+\]
+左端是两个法向量内积的四分之一。方程右端为 \(1\)，故交点至少一个坐标非零，两个法向量也都非零，于是共焦二次曲面在公共点处正交。若 \(xyz\ne0\)，则参数方程左端的有理函数在各极点之间严格递增。它在 \((-\infty,c)\) 的两端依次趋于 \(0,+\infty\)，在 \((c,b),(b,a)\) 的两端依次趋于 \(-\infty,+\infty\)，故三个区间各有一个参数根。坐标为零时，相关的极点可能消失，三根定位未必成立。
+\end{enumerate}
+
+\sourcepage{86--87}
+\bookitem{例}{2.4.10}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(f_x+ff_y=0\)，则在等值线 \(f=C\) 的正则点有 \(f_y\ne0\)，故局部可写为 \(y(x)\)，且 \(y'=-f_x/f_y=C\)。若 \(f\in C^1\)，也可以从临界点出发。沿过 \(P=(x_0,y_0)\) 的直线 \(y=y_0+C(x-x_0)\)，取 \(C=f(P)\)、\(h(x)=f(x,y)-C\)，有 \(h'=-f_y(x,y)h,\ h(x_0)=0\)。乘积分因子可知 \(h=0\) 在定义域内包含 \(P\) 的整个连通直线段上成立。于是该点所在等值集包含这一段。梯度在一点为零仍可能有非恒定解：方程 \(f=(y-xf)^3\) 在原点附近唯一确定光滑解，隐式求导得 \(f_x+ff_y=0\)。其梯度在原点为零，但 \(f(0,y)=y^3\)。
+\item 若图像 \(z=f(x,y)\) 的每条法线都与 \(z\) 轴相交，则法线上某点满足 \((x,y)+s(f_x,f_y)=(0,0)\)，故 \(xf_y-yf_x=0\)。在极坐标中即 \(\partial_\theta f(r\cos\theta,r\sin\theta)=0\)。如果定义域包含每条相关的整圆，则图像是旋转曲面 \(z=H(r)\)。在一般定义域上，\(f\) 沿每条圆周在定义域中的连通部分恒定。原解把不同点的法线参数当成同一个常数。取 \(f=(x^2+y^2)^2\)，在 \(r>0\) 处取 \(s=-1/(4r^2)\) 即得到法线与轴的交点，在原点法线就是轴，而该图像并非抛物面。
+\item 设顶点 \(P=(a,b,c)\)，准线在 \(z=0\) 平面中由 \(f(X,Y)=0\) 给出，且 \(c\ne0\)。连结 \(P\) 与 \((x,y,z)\) 的直线在 \(z=0\) 上的交点坐标是
+\[
+ X=a-\frac{c(x-a)}{z-c},\qquad Y=b-\frac{c(y-b)}{z-c}.
+\]
+故在 \(z\ne c\) 处可用 \(f(X,Y)=0\) 表示锥面。若可表示成可微图像 \(z=z(x,y)\)，母线方向 \((x-a,y-b,z-c)\) 与法向量 \((z_x,z_y,-1)\) 垂直，故 \((x-a)z_x+(y-b)z_y=z-c\)。这一微分方程也可直接由原题写出的两比值沿母线不变得到，但原两比值须先作坐标变换才能代表所指定的准线。
+\item 以 \((l,m,n)\) 为母线方向、平面 \(z=0\) 内的 \(f(x,y)=0\) 为准线，若 \(n\ne0\)，则柱面方程为 \(f(x-lz/n,y-mz/n)=0\)。这是沿母线反投影到 \(z=0\) 的结果。原式 \(f(lz-nx,mz-ny)=0\) 对一般 \(f\) 不等价。若 \(n=0\)，全部母线留在 \(z=0\)，所得集合可直接用准线的平移参数描述。
+\end{enumerate}
+
+\sourcepage{87--88}
+\bookitem{例}{2.4.11}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(f\) 在连通开域上为 \(C^1\)，且图像的法线方向处处相同，则 \(f\) 为仿射函数。任意法向量可取 \((f_x,f_y,-1)\)，其末分量固定，故前两分量也固定。于是 \(f-Ax-By\) 的梯度为零，在连通域上为常数。
+\item 若图像的每个切平面均过 \(P=(a,b,c)\)，则
+\((x-a)f_x+(y-b)f_y=f-c\)。令 \(H(t)=f(a+t(x-a),b+t(y-b))-c\)。沿定义域内含 \(t=1\) 的正参数区间，恒有 \(tH'(t)=H(t)\)，故 \((H(t)/t)'=0\)，即
+\[
+ f(a+t(x-a),b+t(y-b))-c=t(f(x,y)-c).
+\]
+原印等式漏去左端的 \(-c\)，并且直接对 \(H\) 取对数会遗漏其零值和负值。若射线段包含 \(t=0\)，由连续性等式可延拓至该端。
+\item 设 \(f\) 在 \(X_0=(x_0,y_0)\) 可微，\(X_i=X_0+\rho_i\mathbf e_i\)（\(i=1,2\)，\(\rho_i>0\)），且 \(\rho_i\to0\) 时两单位方向的行列式绝对值有正下界，例如两方向固定且不共线。三图像点决定的平面可写为 \(z-z_0=\mathbf a\cdot(X-X_0)\)。其系数满足
+\(\mathbf a\cdot\mathbf e_i=(f(X_i)-f(X_0))/\rho_i\)。
+可微性使右端等于 \(\nabla f(X_0)\cdot\mathbf e_i+o(1)\)，而这个二阶系统的逆矩阵一致有界。因此 \(\mathbf a\to\nabla f(X_0)\)，平面趋于切平面。若夹角只在每一步非零却趋于零，结论未必成立。例如 \(f(x,y)=x^2,\ X_0=(0,0),\ X_1=(t,0),\ X_2=(2t,t^2)\)，三点所定平面是 \(z=tx+2y\)。
+\end{enumerate}
+
+\section{方向导数、梯度（以二、三元函数为例）}
+\sourcepage{88--89}
+\bookitem{定义}{2.5.1} 对单位向量 \(\mathbf l\)，若极限存在，则沿 \(\mathbf l\) 的方向导数定义为
+\[
+ D_{\mathbf l}f(P)=\lim_{t\to0}\frac{f(P+t\mathbf l)-f(P)}{t}.
+\]
+在三维，\(\mathbf l=(\cos\alpha,\cos\beta,\cos\gamma)\) 的分量是与三个正坐标轴的方向余弦；在二维亦可写为 \((\cos\alpha,\sin\alpha)\)。
+
+\bookitem{定理}{2.5.1} 若 \(f\) 在 \(P\) 可微，则 \(D_{\mathbf l} f(P)=Df(P)[\mathbf l]\)。把增量 \(t\mathbf l\) 代入一阶线性近似，除以 \(t\)，余项趋零。对光滑边界上的点，若 \(f\) 具有到闭域的一阶可微延拓，则外法向导数可由内法方向的单侧导数取负得到。
+
+\bookitem{定义}{2.5.2} \(\nabla f=(f_x,f_y,f_z)\) 为梯度，因而 \(D_{\mathbf l}f=\nabla f\cdot\mathbf l\)。当梯度非零时，沿梯度单位方向取得最大方向导数 \(\|\nabla f\|\)，沿反向取得最小值 \(-\|\nabla f\|\)。在正则等值面上梯度是法向量，因沿曲面上的可微曲线对常值求导得到与切向量的内积为零。
+
+\sourcepage{89--90}
+\bookitem{例}{2.5.1} 下列函数在原点均取 \(0\)，用 \(t(a,b)\) 表示沿单位向量 \((a,b)\) 的取样。
+\begin{enumerate}[label=(\arabic*)]
+\item 令 \(f=x+y\) 在坐标轴上成立，其余点取 \(1\)。两偏导均为 \(1\)，但当 \(ab\ne0\) 时，差商为 \(1/t\)，方向导数不存在。
+\item 令 \(f(x,y)=xy^2/(x^2+y^4)\)（\(x\ne0\)），并在 \(x=0\) 时取 \(0\)。若 \(a\ne0\)，差商为 \(ab^2/(a^2+t^2b^4)\to b^2/a\)，若 \(a=0\) 则恒为零。沿 \(x=y^2\ne0\)，函数恒为 \(1/2\)，故原点不连续。
+\item 令 \(f(x,0)=0\)，且 \(f(x,y)=(1-\cos(x^2/y))\sqrt{x^2+y^2}\)（\(y\ne0\)）。有 \(|f|\le2\sqrt{x^2+y^2}\)，故连续。沿任一直线，余弦内的角趋零（或函数沿 \(y=0\) 恒零），故方向导数均为零。然而沿 \(y=x^2/\pi\) 有 \(f(x,y)/\sqrt{x^2+y^2}=2\)，故不可微。
+\item 令 \(f(x,y)=x^3/(x^2+y^2)\)（\((x,y)\ne(0,0)\)）。沿单位方向的值为 \(ta^3\)，方向导数为 \(a^3\)。另一方面 \(f_x(0,0)=1,\ f_y(0,0)=0\)，故用这两个偏导作线性组合会得到 \(a\)，二者一般不同。
+\item 原印 \(f(x,y)=2xy^2/(x^2+y^4)\) 沿单位方向的导数为 \(2b^2/a\)（\(a\ne0\)），而两偏导均为零。因此原式不能验证方向导数公式成立。若用
+\(F(x,y)=[2xy^2/(x^2+y^4)]^2\)（非原点），\(F(0,0)=0\)，则沿 \(a\ne0\) 的每条直线有 \(F(ta,tb)=O(t^2)\)，沿 \(a=0\) 恒为零。因此各方向导数及两偏导均为零，方向导数公式确实成立。但沿 \(x=y^2\ne0\) 有 \(F=1\)，故原点不连续，也不可微。
+\end{enumerate}
+
+\sourcepage{90--91}
+\bookitem{例}{2.5.2}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(f(x,y)=\sqrt{x^2+y^2}\) 且 \(P=(x,y)\ne(0,0)\)，则沿 \(\mathbf l=(\cos\alpha,\sin\alpha)\) 的方向导数是 \((x\cos\alpha+y\sin\alpha)/\|P\|\)，即径向与 \(\mathbf l\) 的夹角余弦。
+\item 若 \(f(X)=1/\|X\|\)（\(X\in\mathbb R^3\setminus\{0\}\)），则 \(D_{\mathbf l}f=-X\cdot\mathbf l/\|X\|^3\)，恰在 \(\mathbf l\perp X\) 时为零。
+\item 对 \(f(x,y)=x^2-xy+y^2\)，\(\nabla f(1,1)=(1,1)\)。给定方向 \((\cos(\pi/3),\cos(\pi/6))=(1/2,\sqrt3/2)\) 时，方向导数为 \((1+\sqrt3)/2\)。最大值与最小值为 \(\pm\sqrt2\)，在方向 \(\pm(1,1)/\sqrt2\) 取得。零值方向为 \(\pm(1,-1)/\sqrt2\)。
+\end{enumerate}
+
+\sourcepage{91--92}
+\bookitem{例}{2.5.3}
+\begin{enumerate}[label=(\arabic*)]
+\item 设 \(a,b>0\)，在椭圆 \(x^2/a^2+y^2/b^2=1\) 的点 \(P=(a,b)/\sqrt2\) 处，求 \(z=1-(x^2/a^2+y^2/b^2)\) 沿椭圆内法向的方向导数。内法向单位向量为 \(-(b,a)/\sqrt{a^2+b^2}\)，梯度为 \(-\sqrt2(1/a,1/b)\)，故结果是 \(\sqrt{2(a^2+b^2)}/(ab)\)。
+\item 求 \(w=e^{-2y}\log(x+z^2)\) 在 \(P=(e^2,1,e)\) 处沿参数曲面 \((e^{u+v},e^{u-v},e^{uv})\) 法向的方向导数。参数点为 \((1,1)\)。两个切向量 \((e^2,1,e),(e^2,-1,e)\) 的叉积与 \((1,0,-e)\) 同向。又 \(w_x(P)=1/(2e^4),\ w_z(P)=1/e^3\)，故沿此单位法向的导数为
+\[
+ \frac{1/(2e^4)-1/e^2}{\sqrt{1+e^2}} .
+\]
+取反向法向时，结果相反。
+\end{enumerate}
+
+\sourcepage{92--93}
+\bookitem{例}{2.5.4}
+（1）若 \(f(x,\varphi(x))=0\)，则由链式法则，\(\nabla f\cdot(1,\varphi')=0\)，故沿曲线两种单位切向的方向导数均为零，即使 \(f_y=0\) 也成立。
+
+（2）设 \(\mathbf l_1,\mathbf l_2\) 为不共线单位向量，令 \(C=\det(\mathbf l_1,\mathbf l_2)\)。由 Cramer 法则，
+\[
+ \mathbf l=A\mathbf l_1+B\mathbf l_2,\qquad
+ A=\frac{\det(\mathbf l,\mathbf l_2)}{C},\qquad
+ B=\frac{\det(\mathbf l_1,\mathbf l)}{C}.
+\]
+因此对可微 \(f\)，有 \(D_{\mathbf l}f=A D_{\mathbf l_1}f+B D_{\mathbf l_2}f\)。若写成 \(\det(\mathbf l,\mathbf l_1)\)，则 \(B\) 的分母须取 \(-C\)。
+
+\sourcepage{93--95}
+\bookitem{例}{2.5.5}
+\begin{enumerate}[label=(\arabic*)]
+\item 对二维可微函数，取夹角为 \(\varphi\in(0,\pi)\) 的两个单位方向 \(\mathbf l_i=(\cos\alpha_i,\sin\alpha_i)\)。由 \(|\sin(\alpha_2-\alpha_1)|=\sin\varphi\)，联立 \(D_{\mathbf l_i}f=f_x\cos\alpha_i+f_y\sin\alpha_i\) 并用 Cauchy–Schwarz 不等式，得
+\[
+ \max(|f_x|,|f_y|)
+ \le\frac{\sqrt2}{\sin\varphi}
+     \sqrt{(D_{\mathbf l_1}f)^2+(D_{\mathbf l_2}f)^2}.
+\]
+若在连通开域的每点均有两个不共线方向的导数为零，则梯度处处为零，故 \(f\) 为常数。
+\item 若 \(f\) 为 \(C^2\)，\(\mathbf l_1,\mathbf l_2,\mathbf l_3\) 是任意三维标准正交基，则
+\[
+ \sum_i (D_{\mathbf l_i}f)^2=\|\nabla f\|^2,\qquad
+ \sum_i D_{\mathbf l_i}^2 f=f_{xx}+f_{yy}+f_{zz}.
+\]
+第一个等式是正交坐标下的平方和不变。第二个等式来自 \(D_{\mathbf l_i}^2 f=\mathbf l_i^{\mathsf T}(\operatorname{Hess} f)\mathbf l_i\)，三项之和是 Hessian 的迹。
+\item 任意单位向量 \(\mathbf l\) 可展开为 \(\sum_i(\mathbf l\cdot\mathbf l_i)\mathbf l_i\)，故 \(D_{\mathbf l}f=\sum_i D_{\mathbf l_i}f\cos(\mathbf l,\mathbf l_i)\)。
+\end{enumerate}
+
+\sourcepage{95}
+\bookitem{例}{2.5.6} 对可微实值函数，逐坐标应用乘积法则和链式法则，得到
+\[
+ \nabla(fg)=f\nabla g+g\nabla f,\qquad
+ \nabla(1/f)=-\nabla f/f^2\quad(f\ne0),\qquad
+ \nabla(g\circ f)=g'(f)\nabla f
+\]
+其中末式中的 \(g\) 为一元函数。
+
+\sourcepage{95--97}
+\bookitem{例}{2.5.7}
+\begin{enumerate}[label=(\arabic*)]
+\item 对 \(u=x^2/a^2+y^2/b^2+z^2/c^2\)（\(a,b,c>0\)），沿点 \(P=(x,y,z)\ne0\) 的单位径向的导数为 \(2u/\|P\|\)。由 Cauchy–Schwarz，等号 \(2u/\|P\|=\|\nabla u\|\) 成立当且仅当 \(\nabla u=2(x/a^2,y/b^2,z/c^2)\) 是 \(P\) 的正倍数。因此只要求 \(P\) 的非零坐标所对应的轴长相同。特别地，在每条坐标轴上恒有等号。若要求对所有 \(P\ne0\) 都相等，取 \(P=(1,1,1)\) 即知必须 \(a=b=c\)，反向也成立。
+\item 对 \(u=x/(x^2+y^2+z^2)\)，在 \(P_1=(1,2,2)\)、\(P_2=(-3,1,0)\) 的梯度依次是 \((7,-4,-4)/81\)、\((-4,3,0)/50\)。内积除以两范数的积为 \(-8/9\)，故夹角为 \(\arccos(-8/9)\)。
+\item 对 \(u=x^3+y^3+z^3-3xyz\)，梯度为 \(3(x^2-yz,y^2-xz,z^2-xy)\)。其 \(z\) 分量为零当且仅当 \(z^2=xy\)。若要求垂直的是非零向量，还应排除 \(x=y=z\)。梯度为非零竖直向量的点恰为 \(x=y=0,\ z\ne0\)：前两分量为零时，若 \(x,y\) 都非零，则 \(x^3=y^3\)，继而 \(x=y=z\)；若一者为零，则另一者也为零。梯度为零恰在 \(x=y=z\) 上。
+\item 设 \(u=ax^2+by^2+cz^2\)，\(v=u+2mx+2ny+2pz\)，其中 \(a^2+b^2+c^2>0\)。令 \(A=(ax,by,cz),\ B=(m,n,p)\)。两梯度非零时，夹角满足 \(\cos\varphi=A\cdot(A+B)/(\|A\|\|A+B\|)\)。只要 \(\|A\|\to\infty\)，这两个向量的单位方向之差趋零，故 \(\varphi\to0\)。因此 \(abc\ne0\) 时整体极限为零，\(B=0\) 时夹角也恒为零。
+
+若 \(abc=0\) 且 \(B\ne0\)，整体极限不存在。令 \(S\) 为线性映射 \(X\mapsto A\) 的像空间。若 \(B\in S\)，可固定 \(A=-B/2\)，对应夹角为 \(\pi\)。若 \(B\notin S\)，任选非零 \(A\in S\)，此时夹角非零。沿该 \(A\) 的一个原像加上任意大的核向量，夹角保持不变。沿某个像非零的方向趋于无穷，夹角则趋零。
+\end{enumerate}
+
+\sourcepage{97--98}
+\bookitem{例}{2.5.8}
+\begin{enumerate}[label=(\arabic*)]
+\item 在极坐标 \(x=r\cos\theta,y=r\sin\theta\) 下，两个坐标切向量分别为 \(\mathbf e_r=(\cos\theta,\sin\theta)\) 与 \(r\mathbf e_\theta=r(-\sin\theta,\cos\theta)\)。故
+\(\nabla f=f_r\mathbf e_r+(f_\theta/r)\mathbf e_\theta\)（\(r>0\)）。若梯度平行于径向，则 \(f_\theta=0\)，故 \(f\) 在每条圆与定义域的连通交弧上恒定。
+\item 在球坐标 \(X=(r\sin\varphi\cos\theta,r\sin\varphi\sin\theta,r\cos\varphi)\) 下，\(\partial_r X,\partial_\theta X,\partial_\varphi X\) 两两垂直，长度依次为 \(1,r\sin\varphi,r\)（\(r>0,\ 0<\varphi<\pi\)）。将它们归一化为 \(\mathbf e_r,\mathbf e_\theta,\mathbf e_\varphi\)，链式法则给出
+\[
+ \nabla u=u_r\mathbf e_r+
+ \frac{u_\theta}{r\sin\varphi}\mathbf e_\theta+
+ \frac{u_\varphi}{r}\mathbf e_\varphi .
+\]
+其中 \(\mathbf e_\theta=(-\sin\theta,\cos\theta,0)\)，
+\(\mathbf e_\varphi=(\cos\varphi\cos\theta,\cos\varphi\sin\theta,-\sin\varphi)\)。
+\item 对 \(f(x,y)=\log(x^2+y^2)\) 及 \(P\ne0\)，有 \(\nabla f(P)=2P/\|P\|^2\)。垂直于等值线的单位向量可取 \(\pm P/\|P\|\)，其方向导数为 \(\pm2/\|P\|\)。原题所列正值对应外法方向。
+\end{enumerate}
+
+\section{Taylor 公式（以二元函数为例）}
+\sourcepage{98--99}
+记 \(P=(x_0,y_0),\,H=(h,k)\)，并把 \(D_H=h\partial_x+k\partial_y\) 视作系数固定的微分算子。沿线段令 \(G(t)=f(P+tH)\)，则 \(G^{(j)}(t)=D_H^j f(P+tH)\)。
+
+\bookitem{定理}{2.6.1} 若 \(f\in C^{n+1}(D)\)，且凸开域 \(D\) 包含 \(P,P+H\)，则一元 Taylor 公式给出
+\[
+ f(P+H)=\sum_{j=0}^n\frac{D_H^j f(P)}{j!}
+ +\frac{D_H^{n+1}f(P+\theta H)}{(n+1)!},
+ \qquad 0<\theta<1.
+\]
+其中 \(D_H^j f=\sum_{i=0}^j\binom ji h^i k^{j-i}\partial_x^i\partial_y^{j-i}f\)。
+
+\bookitem{定理}{2.6.2} 若 \(f\in C^n\) 于 \(P\) 的邻域，则
+\(f(P+H)=\sum_{j=0}^n D_H^j f(P)/j!+o(\|H\|^n)\)。
+对 \(n\ge1\)，将一元积分余项中的 \(D_H^n f(P+tH)\) 替换为 \(D_H^n f(P)\)，积分后得到第 \(n\) 次项。余下部分的绝对值至多为
+\[
+ \frac{(|h|+|k|)^n}{n!}
+ \max_{\substack{i+j=n\\0\le t\le1}}
+ \bigl|\partial_x^i\partial_y^j f(P+tH)-\partial_x^i\partial_y^j f(P)\bigr|,
+\]
+由 \(n\) 阶偏导的连续性得所求余项。
+
+\bookitem{定义}{2.6.1} Hessian 矩阵 \(H_f(P)\) 由二阶偏导 \(f_{ij}(P)\) 组成。二阶 Taylor 公式可写成
+\[
+ f(P+H)=f(P)+\nabla f(P)\cdot H+\tfrac12 H^{\mathsf T}H_f(P)H+o(\|H\|^2).
+\]
+
+\bookitem{定理}{2.6.3} 若 \(f\in C^2(D)\) 且 \(D\) 为凸开域，则下列条件等价：\(f\) 凸；每个点处的切平面给出全域下界；\(H_f\) 处处半正定。限制到任一线段，第三项等价于该限制函数的二阶导数非负，由一元凸性得到第一项与切线下界。反过来，对切线下界作二阶展开，即得任意方向的 Hessian 二次型非负。
+
+\sourcepage{99--100}
+\bookitem{例}{2.6.1} 由 \(e^x\) 与 \(\sin y\) 的绝对收敛幂级数相乘，得到原点处的 Taylor 展式
+\[
+ e^x\sin y=\sum_{m,n\ge0}\frac{(-1)^n x^m y^{2n+1}}{m!(2n+1)!}.
+\]
+对任意实数 \(x,y\)，双重级数绝对收敛；逐次按总次数排列也得到同一函数。
+
+\sourcepage{100--101}
+\bookitem{例}{2.6.2} 以下给出各函数在原点至总次数四的 Taylor 多项式，余项均为 \(O(\rho^5)\)，其中 \(\rho=\sqrt{x^2+y^2}\)。
+\begin{enumerate}[label=(\arabic*)]
+\item 对 \(\sqrt{1-x^2-y^2}\)，令 \(s=x^2+y^2\)，应用二项展开，得 \(1-s/2-s^2/8\)。
+\item 对 \((1-x^2-y^2)^{-1/2}\)，仍用二项展开，得 \(1+s/2+3s^2/8\)。特别地，\(x^4,x^2y^2,y^4\) 的系数分别为 \(3/8,3/4,3/8\)。
+\item 对 \(\arctan((1+x+y)/(1-x+y))\)，在原点附近用反正切加法公式写成 \(\pi/4+\arctan(x/(1+y))\)。先展开 \(1/(1+y)\)，再展开反正切，得
+\[
+ \frac\pi4+x-xy+xy^2-\frac{x^3}{3}-xy^3+x^3y.
+\]
+\item 将 \(\log(1-x)=-x-x^2/2-x^3/3-\cdots\) 与相应的 \(y\) 展开相乘，得
+\[
+ xy+\frac{x^2y+xy^2}{2}+\frac{x^3y+xy^3}{3}+\frac{x^2y^2}{4}.
+\]
+\item 对 \(\cos x/\cos y\)，在零附近先求 \((\cos y)^{-1}=1+y^2/2+5y^4/24+O(y^6)\)，再乘 \(\cos x\)，得
+\[
+ 1+\frac{y^2-x^2}{2}+\frac{x^4+5y^4}{24}-\frac{x^2y^2}{4}.
+\]
+\end{enumerate}
+
+\sourcepage{101}
+\bookitem{例}{2.6.3}
+\begin{enumerate}[label=(\arabic*)]
+\item 令 \(h=x-1,\ k=y-1,\ l=z-1\)，直接展开得到精确恒等式
+\[
+ x^3+y^3+z^3-3xyz
+ =3(h^2+k^2+l^2-hk-hl-kl)+h^3+k^3+l^3-3hkl.
+\]
+\item 对 \(x^y\) 在 \((1,1)\) 的展开，令 \(h=x-1,\ k=y-1,\ \rho=\sqrt{h^2+k^2}\)。由 \((1+h)^{1+k}=(1+h)\exp(k\log(1+h))\) 可得
+\[
+ x^y=1+h+hk+\tfrac12 h^2k+O(\rho^4).
+\]
+\end{enumerate}
+
+\sourcepage{102--103}
+\bookitem{例}{2.6.4}
+\begin{enumerate}[label=(\arabic*)]
+\item 对固定 \(a\)，方程 \(u=a+\varepsilon\sin u\) 在 \((\varepsilon,u)=(0,a)\) 附近给出唯一解析分支。将 \(u=a+A\varepsilon+B\varepsilon^2+C\varepsilon^3+O(\varepsilon^4)\) 代入并比较系数，得
+\[
+ u=a+\varepsilon\sin a+\varepsilon^2\sin a\cos a+
+ \frac{\varepsilon^3}{2}\sin a(2\cos^2a-\sin^2a)+O(\varepsilon^4).
+\]
+\item 对 \(x^m+ax+b=0\)（\(m\) 为正整数，\(a\ne0\)），令 \(p=-b/a,\ q=1/a\)，得 \(x=p-qx^m\)。固定 \(p\)，在 \(q=0\) 附近由解析隐函数定理得到过 \(x=p\) 的解析分支。把 \(x=p+Aq+Bq^2+Cq^3+O(q^4)\) 代入，依次得
+\[
+ x=p-qp^m+mq^2p^{2m-1}
+   -\frac{m(3m-1)}2 q^3p^{3m-2}+O(q^4).
+\]
+原题的首项 \(b/a\) 对应常数项取 \(-b\) 的方程。以上是指定局部分支的展开。
+\end{enumerate}
+
+\sourcepage{103--105}
+\bookitem{例}{2.6.5}
+\begin{enumerate}[label=(\arabic*)]
+\item 固定 \(P=(x,y)\)，把增量 \((h,k)\) 的原点作为展开中心。令
+\(F(h,k)=f(x+h,y+k)-f(x+h,y)-f(x,y+k)+f(x,y)\)。Taylor 展开时纯 \(h\) 项、纯 \(k\) 项和常数项全部抵消。对任意阶 \(N\ge2\)，
+\[
+ F(h,k)=\sum_{\substack{i,j\ge1\\i+j\le N}}
+ \frac{h^i k^j}{i!j!}\partial_x^i\partial_y^j f(P)
+ +o((h^2+k^2)^{N/2}),
+\]
+假定 \(f\in C^N\) 于 \(P\) 的邻域。若 \(f\) 在 \(P\) 解析，可写成相应的收敛双重级数。另对四点平均
+\[
+ A_h=\tfrac14[f(x+h,y)+f(x-h,y)+f(x,y+h)+f(x,y-h)]-f(x,y),
+\]
+同样展开并消去奇次项，得
+\(A_h=\tfrac14h^2(f_{xx}+f_{yy})+\tfrac1{48}h^4(f_{xxxx}+f_{yyyy})+o(h^4)\)，偏导均在 \(P\) 取值。
+\item 对 \(f\) 在 \(P\) 解析的情形，令
+\(M(\rho)=(2\pi)^{-1}\int_0^{2\pi} f(x+\rho\cos\theta,y+\rho\sin\theta)\dd\theta\)。
+充分小的圆上，多元 Taylor 级数绝对且一致收敛，故可逐项积分。余弦或正弦的奇次幂项因反射对称而消失。其偶次矩为
+\[
+ \frac1{2\pi}\int_0^{2\pi}\cos^{2i}\theta\sin^{2j}\theta\,\dd\theta
+ =\frac{(2i)!(2j)!}{4^{i+j}i!j!(i+j)!},
+\]
+由分部积分递推及 Wallis 积分得出。合并同次项并应用二项公式，有
+\[
+ M(\rho)=\sum_{n=0}^\infty
+ \frac{(\rho/2)^{2n}}{(n!)^2}(\partial_x^2+\partial_y^2)^n f(P).
+\]
+若仅假定 \(f\) 光滑，则在每个固定阶数 \(2N\) 上，Taylor 的 Peano 余项在圆上关于角度一致为 \(o(\rho^{2N})\)，积分后得到截断至 \(n=N\) 的渐近展开。
+
+原题若只要求对每个固定的角，沿射线在 \(\rho=0\) 附近有幂级数，则允许收敛邻域随角度变化，不能直接逐项积分。以 \(P=(0,0)\) 为例，取非负光滑函数 \(\chi\)，支撑包含在 \((-1,1)\) 内且 \(\chi(0)>0\)，置
+\[
+ f(x,y)=
+ \begin{cases}
+ e^{-1/x^2}\chi((y-x^2)/x^3),&x>0,\\
+ 0,&x\le0.
+ \end{cases}
+\]
+在可能非零处 \(|y-x^2|<x^3\)。对 \(x>0\) 作任意有限次求导，每一项都可用 \(e^{-1/x^2}\) 乘 \(1/x\) 的某个幂来控制，因而各阶导数在 \(x=0\) 连续接零。对任意固定的非竖直直线 \(y=sx\)，当 \(x>0\) 充分小时，有 \(|sx-x^2|\ge x^3\)。竖直线上的函数也恒为零，因此每条固定射线在原点附近的级数都是零级数。但经过 \((x,x^2)\) 的圆上，\(f\) 在一小段弧上为正，故有任意小的正半径使 \(M(\rho)>0\)。圆周平均的各阶导数在零点为零，它的 Taylor 级数无法表示实际的圆周平均。
+\end{enumerate}
+
+\sourcepage{105--106}
+\bookitem{例}{2.6.6}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(|f_x|,|f_y|\le M\) 在 \(\mathbb R^2\) 上成立，令 \(P=(x,y)\)、\(Q=(x',y')\)。分别在 \(P\) 到 \((x',y)\)、\((x',y)\) 到 \(Q\) 的线段上应用一元中值定理，得到
+\[
+ |f(P)-f(Q)|\le M(|x-x'|+|y-y'|)\le\sqrt2 M\|P-Q\|.
+\]
+\item 若 \(f(x,y,z)\) 对固定 \(x,y\) 是 \(z\) 的连续函数，且 \(f_x,f_y\) 在 \(\mathbb R^3\) 连续，则 \(f\) 联合连续。在任一中心 \(P_0=(x_0,y_0,z_0)\) 的闭立方邻域中，\(f_x,f_y\) 有统一上界 \(M\)。对固定 \(z\) 沿坐标线比较，得
+\[
+ |f(x,y,z)-f(P_0)|
+ \le M(|x-x_0|+|y-y_0|)
+   +|f(x_0,y_0,z)-f(P_0)|,
+\]
+故右端趋零。
+\item 若 \(f\in C^2\) 于原点附近，则
+\[
+ \lim_{h\downarrow0}\frac{f(2h,e^{-1/(2h)})-2f(h,e^{-1/h})+f(0,0)}{h^2}
+ = f_{xx}(0,0).
+\]
+由 \(f_y\) 局部有界，两个指数增量产生的总误差为 \(O(e^{-1/(2h)})=o(h^2)\)。其余是沿 \(y=0\) 的二阶前向差商，由一元 Taylor 公式得出。原印双侧极限一般没有定义，因为 \(h<0\) 时两个指数增量不趋零。
+即使 \(f\) 在全平面光滑，双侧结论也可能失败。取 \(f(x,y)=y\)，正侧极限为零，负侧差商 \([e^{-1/(2h)}-2e^{-1/h}]/h^2\) 趋于 \(-\infty\)。
+\end{enumerate}
+
+\sourcepage{106--108}
+\bookitem{例}{2.6.7}
+\begin{enumerate}[label=(\arabic*)]
+\item 设 \(T=(f,g)\) 可微，且 \(T(P)=P\)。若在 \(P\) 的某个凸邻域内，\(DT\) 的每一列的绝对值之和均不超过 \(M\)，则
+\(\|T(X)-P\|_1\le M\|X-P\|_1\)。为避免对两个分量使用不同中值点，取符号向量 \(\sigma\in\{-1,1\}^2\) 使 \(\sigma\cdot(T(X)-P)=\|T(X)-P\|_1\)，沿线段对标量函数 \(\sigma\cdot T\) 应用中值定理。故迭代 \(X_{n+1}=T(X_n)\) 在留于该邻域的各步均满足 \(\|X_n-P\|_1\le M^n\|X_0-P\|_1\)。若 \(M<1\)，从足够小的 \(\ell^1\) 球出发即保证一直留在邻域，并收敛到 \(P\)。
+\item 若 \(f:\mathbb R^2\to\mathbb R\) 满足 \(|f(X)-f(Y)|\le M\|X-Y\|\)，且对每个 \(X\) 的右方向差商趋于线性映射 \(g(X)\)，则 \(f(X)=f(0)+g(X)+o(\|X\|)\)。对 \(t>0\)，函数 \((f(te)-f(0))/t-g(e)\) 在单位圆上有共同 Lipschitz 常数 \(M+\|g\|\)。由单位圆的有限网和每个网点处的收敛，这些函数一致趋零。令 \(e=X/\|X\|\)，即得结论。
+\end{enumerate}
+
+\sourcepage{108--110}
+\bookitem{例}{2.6.8}
+\begin{enumerate}[label=(\arabic*)]
+\item 设 \(F=(\varphi,\psi)\) 在 \(A\) 可微，且 \(J=\det DF(A)\ne0\)。令 \(u=B-A,\ v=C-A\)。像三角形的有向双倍面积满足
+\[
+ \det(F(B)-F(A),F(C)-F(A))
+ =J\det(u,v)+o(\|u\|\|v\|).
+\]
+因此，当 \(B,C\to A\) 且夹角的正弦绝对值有正下界时，\(J>0\) 保持取向，\(J<0\) 反转取向。仅凭三角形充分小不足以判断：取 \(F(x,y)=(x,y+x^2)\)，\(A=(0,0), B=(t,0), C=(2t,-t^2)\)，有 \(J=1\)，但两个有向双倍面积分别为 \(-t^3,t^3\)。
+\item 对方程组 \(F(X)=(f(X),g(X))=0\)，在 \(X_k=(x_k,y_k)\) 处将 \(F\) 线性化。若 \(J_k=\det DF(X_k)\ne0\)，下一 Newton 迭代点为 \(X_{k+1}=X_k-DF(X_k)^{-1}F(X_k)\)，即
+\[
+ x_{k+1}=x_k-\frac{fg_y-gf_y}{J_k},\qquad
+ y_{k+1}=y_k-\frac{f_xg-g_xf}{J_k},
+\]
+右端函数和偏导均在 \(X_k\) 取值。对原书示例
+\(f=4x^3-27xy^2+25,\ g=4x^2y-3y^3-1\)，从 \((1,1)\) 出发有 \(J_0=507\)，两个分子分别为 \(-10,-16\)。保留足够位数继续计算，
+\[
+ X_1\approx(1.01972387,1.03155819),\qquad
+ X_2\approx(1.01943284,1.03064972).
+\]
+第一步应将 \(10/507,16/507\) 加到初值，第二步用未提前截断的第一步数值计算。也可独立核验第一象限根的存在与唯一性：由 \(g=0\) 和 \(x,y>0\) 得 \(x=\frac12\sqrt{3y^2+1/y}\)，代入 \(f=0\) 得
+\[
+ \sqrt{3y^2+1/y}\,(24y^2-1/y)=50 .
+\]
+当 \(y\le24^{-1/3}\) 时左边非正；当 \(y>24^{-1/3}\) 时，左边导数为
+\[
+ \frac{216y^3+36+3/(2y^3)}{\sqrt{3y^2+1/y}}>0 .
+\]
+左边在 \(y=1\) 时为 \(46\)，在 \(y=2\) 时大于 \(50\)，故有唯一正根，且 \(1<y<2\)。该根处由 \(24y^2-1/y>23\) 及原标量方程得 \(x<25/23<2\)，由 \(3y^2+1/y\) 在 \(y\ge1\) 严格递增得 \(x>1\)。
+\end{enumerate}

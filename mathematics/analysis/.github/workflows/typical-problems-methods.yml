@@ -1,0 +1,70 @@
+name: Typical problems methods audit and PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'books/typical-problems-methods/*.tex'
+      - 'books/typical-problems-methods/check_structure.py'
+      - 'books/typical-problems-methods/qa/EVIDENCE.json'
+      - 'books/typical-problems-methods/PROGRESS.md'
+      - 'books/lecture-notes/layout.tex'
+      - 'books/common/**'
+      - 'templates/elegantbook/**'
+      - '.github/workflows/typical-problems-methods.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: typical-problems-methods-main
+  cancel-in-progress: false
+
+jobs:
+  audit-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check all sections and problem-solution pairs
+        run: python3 books/typical-problems-methods/check_structure.py structure-report.json
+      - name: Compile with repository ElegantBook and BibTeX
+        uses: xu-cheng/latex-action@v4
+        env:
+          TEXINPUTS: '.:../templates/elegantbook//:'
+        with:
+          root_file: typical-problems-methods/main.tex
+          working_directory: books
+          latexmk_use_xelatex: true
+          args: '-xelatex -bibtex -file-line-error -halt-on-error -interaction=nonstopmode'
+          extra_system_packages: 'fonts-noto-cjk fonts-liberation fonts-dejavu-core'
+          os: debian
+      - name: Save revised PDF to repository
+        run: |
+          test -s books/main.pdf
+          cp books/main.pdf books/typical-problems-methods/solutions.pdf
+          git fetch origin main
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            echo 'Source branch advanced; keep this PDF as an artifact and let the newer run publish.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add books/typical-problems-methods/solutions.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m 'build: refresh typical problems methods PDF'
+            git push origin HEAD:main
+          fi
+      - name: Archive PDF, structural report, and compilation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: typical-problems-methods-proof
+          path: |
+            structure-report.json
+            books/main.pdf
+            books/main.log
+            books/main.toc
+            books/main.fls
+          if-no-files-found: warn
+          retention-days: 30

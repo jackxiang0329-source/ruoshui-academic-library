@@ -1,0 +1,941 @@
+\chapter{场论初步}
+
+\lecturesection{26.1 散度与旋度例题}
+
+\begin{lectureproblem}{例题 26.1.1}{372}{383}
+设 $\Omega\subset\mathbb R^3$ 为有界区域，边界分片光滑，单位外法向为 $\mathbf n$。对 $u,v\in C^1(\overline\Omega)$ 证明三重积分的分部积分公式
+\[
+ \iiint_\Omega u v_x\dd V
+ =\iint_{\partial\Omega}uv n_x\dd S-\iiint_\Omega v u_x\dd V .
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+取向量场 $(uv,0,0)$。散度为 $(uv)_x=u v_x+v u_x$，在边界上的法向分量为 $uv n_x$。应用散度定理并移项即得。式中的 $n_x\dd S$ 是取外侧的有向面积元 $\dd y\dd z$；循环置换三个坐标可得另两式。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 26.1.3}{374--375}{385--386}
+设 $A,B$ 为三维区域上的 $C^1$ 向量场。证明 $\nabla\cdot(A\times B)=B\cdot(\nabla\times A)-A\cdot(\nabla\times B)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $\varepsilon_{ijk}$ 为 Levi--Civita 符号，其中完全反对称且 $\varepsilon_{123}=1$，并对重复指标求和。由乘积法则，
+\[
+ \partial_i(\varepsilon_{ijk}A_j B_k)
+ = B_k\varepsilon_{kij}\partial_i A_j
+   -A_j\varepsilon_{jik}\partial_i B_k .
+\]
+第一项用了循环置换保持符号，第二项用了交换前两指标改变符号。右侧两项正是题给两个旋度与向量场的点积。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 26.1.4}{375--376}{386--387}
+设 $u\in C^1(\overline B_R(M_0))$。若对每个 $0<r\le R$ 都有 $\int_{\partial B_r(M_0)}\partial_{\mathbf n}u\dd S=0$，证明 $u(M_0)$ 等于 $u$ 在 $\partial B_R(M_0)$ 上的球面平均值。
+\end{lectureproblem}
+\begin{lecturesolution}
+写 $m(r)=\frac1{4\pi}\int_{S^2}u(M_0+r\omega)\dd S_\omega$。单位球面紧致且梯度连续，可对 $0<r<R$ 在积分号内求导，得
+\[
+ m'(r)=\frac1{4\pi}\int_{S^2}\nabla u(M_0+r\omega)\cdot\omega\,\dd S_\omega
+ =\frac1{4\pi r^2}\int_{\partial B_r(M_0)}\partial_{\mathbf n}u\dd S=0.
+\]
+由连续性，$m(r)\to u(M_0)$ 当 $r\downarrow0$，$m(r)\to m(R)$ 当 $r\uparrow R$，因此 $m(R)=u(M_0)$。
+\end{lecturesolution}
+
+原书例题 26.1.2（印刷第 373--374 页）的向量势公式及其证明见本章第一组参考题第 2 题。
+
+\lecturesection{26.1 星形域向量势的坐标证明}
+
+\begin{lectureproblem}{例题 26.1.2 的分量构造}{373--374}{384--385}
+设 $F=(P,Q,R)$ 是关于原点星形的开集上的 $C^1$ 无源场。直接用分量计算构造 $A$，使 $\operatorname{curl}A=F$。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $U(X)=\int_0^1 tF(tX)\dd t$，并取 $A=U\times X$，即
+\[
+ A=(zU_2-yU_3, xU_3-zU_1, yU_1-xU_2).
+\]
+对固定 $X$，其径向线段紧含在开域内，因此附近的线段也可放在开域内同一个紧集上，允许积分内求导。由于 $\operatorname{div}U=\int_0^1 t^2\operatorname{div}F(tX)\dd t=0$，直接计算旋度的第一分量为
+\[
+ \partial_y A_3-\partial_z A_2
+ =2U_1+X\cdot\nabla U_1-x\operatorname{div}U
+ =\int_0^1\frac{\mathrm d}{\mathrm dt}[t^2P(tX)]\dd t=P(X).
+\]
+其余两个分量由循环置换得到。在 $t=0$ 的边界项为零，因为 $F$ 在原点连续。若星形中心是 $p$，平移后以 $tX$ 换作 $p+t(X-p)$，叉积的第二项也用 $X-p$。
+\end{lecturesolution}
+
+\lecturesection{26.1 局部平均通量与向量场的唯一性}
+
+\begin{lectureproblem}{26.1.5 第 3 题的统一误差界（延伸）}{377}{388}
+设有界分片光滑区域 $V$ 包含 $p$，$A$ 为其邻域上的 $C^1$ 场。以 $\operatorname{diam}V$ 控制平均外通量与 $\operatorname{div}A(p)$ 的差，并给出平均旋度通量的对应界。
+\end{lectureproblem}
+\begin{lecturesolution}
+散度定理给 $|V|^{-1}\int_{\partial V}A\cdot n\dd S$ 等于 $\operatorname{div}A$ 在 $V$ 上的体积平均。若用 $\omega_g(\delta)=\sup_{\|x-p\|\le\delta}|g(x)-g(p)|$ 表示在定义域内取值的局部模，则误差至多 $\omega_{\operatorname{div}A}(\operatorname{diam}V)$。对旋度，逐分量用散度定理得到 $\int_{\partial V}n\times A\dd S=\int_V\operatorname{curl}A\dd V$，故对应的向量范数误差至多 $\omega_{\operatorname{curl}A}(\operatorname{diam}V)$。这两个界随直径趋零而趋零，无需约束区域的长宽比。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 26.1.1 的边界唯一性附问（延伸）}{376--377}{387--388}
+设 $D$ 是有界连通星形区域、边界分片光滑。若 $C^1$ 向量场 $A$ 在包含 $\overline D$ 的邻域内有定义，且在 $D$ 中散度与旋度均为零，在边界外法向分量也为零，证明 $A=0$。
+\end{lectureproblem}
+\begin{lecturesolution}
+星形域上，旋度为零的场存在标量势，可用从星心沿直线的积分定义 $\phi$，使 $\nabla\phi=A$。该公式在闭包也有连续延拓，且一阶导数从内侧连续延拓为 $A$。于是 $\Delta\phi=\operatorname{div}A=0$，$\partial_n\phi=A\cdot n=0$。对 $\phi A$ 用散度定理（或用 Green 第一恒等式）得
+$\int_D\|A\|^2=\int_{\partial D}\phi A\cdot n-\int_D\phi\operatorname{div}A=0$。
+连续非负的被积函数只能处处为零。由此 $A$ 在 $D$ 中为零，并由连续性在闭包为零。
+\end{lecturesolution}
+
+\lecturesection{26.1.5 练习题}
+
+\begin{lectureproblem}{26.1.5 第 1 题}{377}{388}
+证明梯度、散度、旋度的线性与乘积法则，以及 $\operatorname{div}\operatorname{curl}A=0$、$\operatorname{curl}\nabla f=0$。
+\end{lectureproblem}
+\begin{lecturesolution}
+三个算子都由偏导数组成，常系数线性性逐分量成立。对乘积用一维 Leibniz 法则，得到
+\[
+\begin{aligned}
+ \nabla(fg)&=g\nabla f+f\nabla g,\\
+ \operatorname{div}(fA)&=f\operatorname{div}A+\nabla f\cdot A,\\
+ \operatorname{curl}(fA)&=f\operatorname{curl}A+\nabla f\times A .
+\end{aligned}
+\]
+例如旋度的第一分量为 $\partial_y(fA_3)-\partial_z(fA_2)$，展开后含 $f(\partial_y A_3-\partial_z A_2)$ 与 $f_yA_3-f_zA_2$。其余两分量循环置换。对后两式取 $A,f$ 二阶连续可微，展开后每项都与交换混合偏导所得项成对相消。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.1.5 第 2 题}{377}{388}
+证明命题 26.1.1 中各种场的关系，并说明全局等价所需的区域条件。
+\end{lectureproblem}
+\begin{lecturesolution}
+对光滑场，在连通开域上梯度场等价于路径无关，也等价于任意分段光滑闭路的环流为零。一个方向由势的端点差公式；反向固定基点，沿任意路径积分定义势，再沿小坐标线段求导。只检验简单闭路时，可先检验有限折线路径：闭合多边线分割成有限个简单多边形回路，反向重边抵消；光滑曲线可用区域内折线逼近，积分收敛。梯度场必无旋；在单连通区域，闭路同伦收缩，局部势或 Stokes 公式给无旋场的闭路积分为零。
+ 
+旋度场必无源，且由闭曲面上的 Stokes 公式知任一取向闭曲面通量为零。对于连同内部都在域中的闭曲面，无源也直接由 Gauss 公式推出通量为零。反过来，对每个足够小的球通量为零，由散度连续性，除以体积并缩球便得无源。在星形区域，无源场有向量势，具体公式见 26.3.2 第一组第 2 题。因此在全空间或星形区域，原命题的两组等价都成立。
+ 
+若将命题理解为任意区域上的全局等价，则须补充条件。去掉 $z$ 轴后，场 $(-y,x,0)/(x^2+y^2)$ 无旋，但绕轴一周的环流为 $2\pi$。去掉原点后，场 $r/|r|^3$ 无源，但单位球的通量为 $4\pi$，因而无法在整个去心空间写成旋度。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.1.5 第 3 题}{377}{388}
+设 $V$ 包含 $p_0$，其闭包在定义域内，体积正且有分片光滑边界。证明散度、旋度和梯度分别等于三个相应的面积通量除以体积在 $\operatorname{diam}V\to0$ 时的极限。
+\end{lectureproblem}
+\begin{lecturesolution}
+对外法向 $n$，Gauss 公式直接给 $\int_{\partial V}A\cdot n=\int_V\operatorname{div}A$。对任意常向量 $e$，有
+\[
+ \begin{aligned}
+ e\cdot\int_{\partial V}(n\times A)
+ &=\int_{\partial V}n\cdot(A\times e)
+ =\int_V e\cdot\operatorname{curl}A,\\
+ e\cdot\int_{\partial V}\varphi n
+ &=\int_V\operatorname{div}(\varphi e)
+ =\int_V e\cdot\nabla\varphi .
+ \end{aligned}
+\]
+第二行与第一行都用 Gauss 公式，且 $e$ 为常量。任取 $e$ 即得到向量积分恒等式。三个体积平均都趋于被平均连续函数在 $p_0$ 的值，因为偏差至多是其在 $\{|p-p_0|\le\operatorname{diam}V\}$ 上的最大偏差。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.1.5 第 4 题}{377}{388}
+令向量 $X=(x,y,z)$、$\rho=|X|$，$f$ 为实变量可微函数。求 $\nabla f(\rho)$、$\operatorname{div}(f(\rho)X)$ 和 $\operatorname{curl}(f(\rho)X)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+当 $\rho>0$，有 $\nabla\rho=X/\rho$。因此梯度为 $f'(\rho)X/\rho$，散度为 $\rho f'(\rho)+3f(\rho)$，旋度为零，因为 $\nabla f(\rho)$ 平行于 $X$ 且 $\operatorname{curl}X=0$。
+ 
+在原点，$f(|X|)X=f(0)X+o(|X|)$，因此其散度为 $3f(0)$，旋度仍为零。标量场 $f(|X|)$ 在原点可微当且仅当 $f'(0)=0$：沿任一过原点直线比较左右差商，两侧分别为 $\pm f'(0)$；若 $f'(0)=0$，直接由 $f(\rho)-f(0)=o(\rho)$ 得梯度为零。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.1.5 第 5 题}{377}{388}
+若 $X=(x,y,z)$、$c$ 为常向量，证明 $\operatorname{curl}X=0$ 与 $\operatorname{curl}(c\times X)=2c$。
+\end{lectureproblem}
+\begin{lecturesolution}
+第一式由 $X=\nabla(|X|^2/2)$ 得出。第二式可直接代入 $c\times X=(c_2z-c_3y,c_3x-c_1z,c_1y-c_2x)$，其旋度的第一分量是 $c_1-(-c_1)=2c_1$，其余由循环置换可得。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.1.5 第 6 题}{377}{388}
+求满足 $\operatorname{div}(f(r)X)=0$ 的径向系数 $f(r)$，其中 $r=|X|$。
+\end{lectureproblem}
+\begin{lecturesolution}
+在 $r>0$ 上，方程为 $r f'(r)+3f(r)=0$，等价于 $(r^3f(r))'=0$。所以每个连通的正半径区间上 $f(r)=C/r^3$。若还要求包含原点并在原点可微或连续，则有 $C=0$，原点处也只能取连续延拓。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.1.5 第 7 题}{377}{388}
+若 $A,B$ 都是无旋场，证明 $A\times B$ 是无源场。
+\end{lectureproblem}
+\begin{lecturesolution}
+用乘积法则得到 $\operatorname{div}(A\times B)=B\cdot\operatorname{curl}A-A\cdot\operatorname{curl}B$。两项均为零。该恒等式也可将叉乘各分量展开并按偏导作用于哪个因子分成两组验证。
+\end{lecturesolution}
+
+\lecturesection{26.2 Green 恒等式与球面平均例题}
+
+\begin{lectureproblem}{例题 26.2.1}{378}{389}
+设 $\Omega$ 有界且边界分片光滑，$u,v\in C^2(\overline\Omega)$。证明第一 Green 恒等式
+\[
+ \iiint_\Omega \left(v\Delta u+\nabla v\cdot\nabla u\right)\dd V
+ =\iint_{\partial\Omega} v\,\partial_{\mathbf n}u\dd S .
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+向量场 $v\nabla u$ 的散度为 $\nabla v\cdot\nabla u+v\Delta u$，其边界法向分量为 $v\nabla u\cdot\mathbf n$。由散度定理得到恒等式。特别地，令 $v=1$ 可把 $\Delta u$ 的体积分化为边界上法向导数的积分。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 26.2.2}{378--379}{389--390}
+设 $h\in C^2(\mathbb R^3)$，记 $M_h(X,r)$ 为 $h$ 在以 $X$ 为球心、$r>0$ 为半径的球面上的平均值。证明 $M_h$ 对 $(X,r)$ 二阶连续可微，且
+\[
+ \Delta_X M_h=\partial_r^2 M_h+\frac2r\,\partial_r M_h,
+ \qquad \lim_{r\downarrow0}\partial_r M_h=0 .
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+用单位球面表示为 $M_h(X,r)=\frac1{4\pi}\int_{S^2}h(X+r\omega)\dd S_\omega$。各阶不超过二阶的导数在每个局部紧的参数集上连续且有界，故可逐次对参数求导，得到 $C^2$ 正则性和 $\Delta_X M_h=M_{\Delta h}(X,r)$。半径导数是法向导数的球面平均，由散度定理，
+\[
+ r^2\partial_r M_h=\frac1{4\pi}\iiint_{B_r(X)}\Delta h\dd V .
+\]
+用球坐标对右侧的半径变量积分，再用微积分基本定理求导，得到 $(r^2\partial_r M_h)'=r^2 M_{\Delta h}$，即所求微分方程。又 $\Delta h$ 近球心有界，球体积为 $4\pi r^3/3$，所以 $\partial_r M_h=O(r)\to0$。
+\end{lecturesolution}
+
+\lecturesection{26.2.1 Green 公式与球面平均的局部展开}
+
+\begin{lectureproblem}{例题 26.2.1 注 1 的体积 Laplace 公式}{378}{389}
+设 $u$ 在点 $p$ 的邻域为 $C^2$。证明在以 $p$ 为球心的球面上，外法向通量除以球体积趋于 $\Delta u(p)$，并给出一个误差上界。
+\end{lectureproblem}
+\begin{lecturesolution}
+取 $r$ 足够小，使闭球包含于定义域内。将第一 Green 恒等式里的另一个函数取为 $1$，得到
+\[
+ \frac1{|B_r|}\int_{\partial B_r(p)}\partial_\nu u\,\dd S
+       =\frac1{|B_r|}\int_{B_r(p)}\Delta u(x)\dd x .
+\]
+该平均值与 $\Delta u(p)$ 的差的绝对值至多是
+$\sup_{\|x-p\|\le r}|\Delta u(x)-\Delta u(p)|$，由连续性趋零。若 $\Delta u$ 在小球上具有 Lipschitz 常数 $L$，该误差还至多为 $Lr$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{例题 26.2.2 的球面平均二阶系数（延伸）}{378--379}{389--390}
+用点 $p$ 处的 Taylor 展开，求球面平均 $M_u(p,r)$ 相对于 $u(p)$ 的二阶项。说明余项为何可统一积分。
+\end{lectureproblem}
+\begin{lecturesolution}
+对单位向量 $\omega$ 有
+\[
+ u(p+r\omega)
+  =u(p)+r\nabla u(p)\cdot\omega
+     +\tfrac12r^2\omega^{\mathsf T}D^2u(p)\omega+o(r^2).
+\]
+由多元二阶 Peano 余项定义，最后一项除以 $r^2$ 在所有 $\|\omega\|=1$ 的方向上一致趋零。球面坐标反射使一次项与二次混合项的平均值为零。三个平方坐标的平均值相同且和为 $1$，于是各为 $1/3$。所以
+\[
+ M_u(p,r)=u(p)+\frac{r^2}{6}\Delta u(p)+o(r^2).
+\]
+若一个 $C^2$ 函数在每一点和所有充分小半径下都具有球面平均值性质，此展开反向推出它调和。
+\end{lecturesolution}
+
+\lecturesection{26.2.2 调和函数的平均值与极值}
+
+\begin{lectureproblem}{26.2.2 性质 1 球面平均值}{379--380}{390--391}
+设 $u\in C^2(\Omega)$ 且 $\Delta u=0$，证明每个闭包包含于 $\Omega$ 的球，其球面上的 $u$ 的平均值等于球心处的值。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $M(r)=|S^2|^{-1}\int_{S^2}u(p+r\omega)\dd S_\omega$。在正半径内对 $r$ 求导并改写为半径 $r$ 的球面通量，有
+\[
+ M'(r)=\frac1{4\pi r^2}\int_{\partial B_r(p)}\partial_{\mathbf n}u\,\dd S
+      =\frac1{4\pi r^2}\int_{B_r(p)}\Delta u\,\dd V=0.
+\]
+第一步由偏导在局部紧参数集上连续有界，第二步使用散度定理。由连续性 $M(r)\to u(p)$ 当 $r\downarrow0$，故平均恒等于球心值。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.2 性质 2 强极值原理}{380}{391}
+证明连通开区域上的非常值调和函数不能在内点取得全区域的最大值或最小值。
+\end{lectureproblem}
+\begin{lecturesolution}
+设 $M=\sup_\Omega u$ 在内点 $p$ 取到。则对以 $p$ 为心的所有足够小的球，由球面平均值性质，非负连续函数 $M-u$ 在每个这样的球面上积分为零。若球面上某点严格为正，连续性将在一块正面积的邻域给出正下界，矛盾。因此这些球面上均有 $u=M$，连同球心即有整个邻域 $u=M$。任何取到 $M$ 的点都可作同一论证，故等值集在 $\Omega$ 内非空、既开又闭。由连通性得 $u\equiv M$。对 $-u$ 应用即得到最小值结论。
+\end{lecturesolution}
+
+\lecturesection{26.2.2 任意维数的调和平均}
+
+\begin{lectureproblem}{26.2.2 注的高维球面与球体平均}{381}{392}
+证明球面平均值性质对 $\mathbb R^d$（$d\ge2$）的调和函数同样成立，并推出球体平均值性质。
+\end{lectureproblem}
+\begin{lecturesolution}
+设 $\overline B_r(p)$ 都包含在所考察的开域内，$\sigma_{d-1}$ 为单位球面的面积。设
+\[
+ A(r)=\frac1{\sigma_{d-1}}\int_{S^{d-1}} u(p+r\omega)\dd S_\omega.
+\]
+在任一紧半径区间上，由梯度连续可在积分下求导。用 $\dd S_{p+r\omega}=r^{d-1}\dd S_\omega$ 和散度定理得
+\[
+ A'(r)=\frac1{\sigma_{d-1}r^{d-1}}
+       \int_{\partial B_r(p)}\partial_{\mathbf n}u\dd S
+      =\frac1{\sigma_{d-1}r^{d-1}}\int_{B_r(p)}\Delta u\dd x=0.
+\]
+又 $A(r)\to u(p)$ 当 $r\downarrow0$，故 $A(r)=u(p)$。沿半径对球面积分求积，得 $\int_{B_r(p)}u=\int_0^r \sigma_{d-1}s^{d-1} u(p)\dd s=|B_r|u(p)$。
+\end{lecturesolution}
+
+
+\begin{lectureproblem}{26.2.2 注的高维强极值原理}{381}{392}
+用高维平均值性质证明：连通开域上的调和函数若在一个内点达到区域上的上确界或下确界，便为常数，并说明对有界区域的闭包有何结论。
+\end{lectureproblem}
+\begin{lecturesolution}
+设上确界 $M$ 在 $p$ 处取得。函数 $M-u$ 非负且连续。任何以 $p$ 为心、闭包含于开域的球上，它的积分都为零。若球中一点处为正，在一小球上会有正下界，积分将为正。故在这样的整个球中 $u=M$，等值集在区域中既开又闭，连通性给出 $u\equiv M$。将 $u$ 换成 $-u$ 即得下确界情形。若区域有界且 $u$ 连续至闭包，紧性给出最大值、最小值；非常数时都只能在边界取得。即使 $u$ 为常数，边界上也取得这两个值。
+\end{lecturesolution}
+
+\lecturesection{26.2.3 圆盘 Dirichlet 问题的实变量推导}
+
+\begin{lectureproblem}{26.2.3 Poisson 公式的调和项与唯一性}{381}{392}
+用极坐标 Laplace 算子说明 $r^n\cos(n\theta)$ 与 $r^n\sin(n\theta)$ 在单位圆盘内调和。由边值的 Fourier 系数推导 Poisson 公式，并解释唯一性。
+\end{lectureproblem}
+\begin{lecturesolution}
+当 $r>0$ 时，$\partial_r^2+r^{-1}\partial_r$ 作用于 $r^n$ 给 $n^2r^{n-2}$，而 $r^{-2}\partial_\theta^2$ 贡献相反项。两函数是 $(x+iy)^n$ 的实、虚部，因而在原点也为多项式，Laplace 算子的值由连续性在原点仍为零。
+
+设 $f$ 是连续圆周数据，$a_n,b_n$ 是 Fourier 系数。它们一致有界，所以
+\[
+ U(r,\theta)=\frac{a_0}{2}
+   +\sum_{n\ge1}r^n(a_n\cos n\theta+b_n\sin n\theta)
+\]
+在每个半径 $\rho<1$ 的闭盘上一致收敛。空间二阶导数也可逐项取，因为次数 $n\ge2$ 的对应多项式二阶导数由常数倍 $n(n-1)\rho^{n-2}$ 控制；一阶导数同理。因此 $U$ 调和。把系数的积分式代入，再用固定 $r<1$ 时几何级数的一致收敛交换求和与积分，得卷积核为
+\[
+ 1+2\sum_{n\ge1}r^n\cos(nt)=\frac{1-r^2}{1-2r\cos t+r^2}.
+\]
+由下一条的核估计，$U$ 连续延伸到单位圆并等于 $f$，这里不需要假定 $f$ 的 Fourier 级数在边界点态收敛。两个解之差调和、在闭盘连续且边界为零；若差非零，其正最大值或负最小值必在内部取得，与强极值原理矛盾，故解唯一。
+\end{lecturesolution}
+
+\lecturesection{26.2.3 Poisson 核与圆周边值}
+
+\begin{lectureproblem}{命题 26.2.1}{382}{393}
+设 $f$ 为连续 $2\pi$ 周期函数。证明单位圆盘的 Poisson 积分在盘内调和，且当 $(r,\theta)\to(1,\theta_0)$ 时趋于 $f(\theta_0)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $P_r(t)=(1-r^2)/(1-2r\cos t+r^2)$。因为
+\[
+ P_r(\theta-\varphi)=\operatorname{Re}
+ \frac{1+ze^{-i\varphi}}{1-ze^{-i\varphi}},
+ \qquad z=re^{i\theta},
+\]
+对固定 $\varphi$，核是盘内的调和函数。在任一内缩闭圆盘上，分母一致离零，核的二阶空间导数对 $\varphi$ 一致有界，因此积分可求两次导数，所得函数调和。
+
+几何级数给出 $P_r(t)=1+2\sum_{n\ge1}r^n\cos nt$，故归一化积分为 $1$，且 $P_r\ge0$。对 $0<\delta<\pi$，$\delta\le |t|\le\pi$ 上有
+\[
+ P_r(t)\le \frac{1-r^2}{2r(1-\cos\delta)}\longrightarrow0
+ \qquad(r\uparrow1).
+\]
+对 $u(r,\theta)-f(\theta)$ 的卷积积分，近段 $|t|<\delta$ 由 $f$ 的一致连续性控制，远段由该上界控制。这证明 $u(r,\theta)\to f(\theta)$ 关于 $\theta$ 一致，结合 $f(\theta)\to f(\theta_0)$ 即得联合边界极限。
+\end{lecturesolution}
+
+\lecturesection{26.2.3 Poisson 公式的缩放与定量收敛}
+
+\begin{lectureproblem}{26.2.3 推论的相似变换}{382}{393}
+设 $u$ 在以 $p$ 为圆心、$R>0$ 为半径的闭圆盘上连续，且在开盘内调和。从单位圆盘公式推出任意半径的 Poisson 积分公式。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $e_\theta=(\cos\theta,\sin\theta)$，令 $v(z)=u(p+Rz)$。链式法则给 $\Delta_zv=R^2(\Delta u)(p+Rz)=0$，而单位圆的边值是 $v(e_\varphi)=u(p+Re_\varphi)$。由单位圆盘的 Poisson 表示和唯一性，取 $z=(r/R)e_\theta$ 得
+\[
+ u(p+re_\theta)=\frac{1}{2\pi}\int_0^{2\pi}
+ u(p+Re_\varphi)\,
+ \frac{R^2-r^2}{R^2-2Rr\cos(\theta-\varphi)+r^2}\dd\varphi
+ \quad(0\le r<R).
+\]
+其中 $r=0$ 时核为 $1$，得到圆周平均值。若改用物理圆周上的弧长元 $\dd s$，须用 $\dd\varphi=\dd s/R$。
+\end{lecturesolution}
+
+
+\begin{lectureproblem}{命题 26.2.1 的 Hölder 边值误差}{382}{393}
+设单位圆的边值 $f$ 满足 $|f(\theta+t)-f(\theta)|\le L|t|^\alpha$（$|t|\le\pi,\ 0<\alpha\le1$）。设 $u$ 为其 Poisson 延拓，估计 $\sup_\theta |u(re_\theta)-f(\theta)|$ 的收敛速度。
+\end{lectureproblem}
+\begin{lecturesolution}
+置 $\delta=1-r$，只需考虑 $r\ge1/2$。由 $\sin(|t|/2)\ge |t|/\pi$，对 $|t|\le\pi$ 有
+\[
+ P_r(t)=\frac{\delta(1+r)}{\delta^2+4r\sin^2(t/2)}
+ \le C\,\frac{\delta}{\delta^2+t^2}
+\]
+其中 $C$ 为绝对常数。核非负且归一化。将差写成核对 $f(\theta-t)-f(\theta)$ 的平均，按 $t=\delta$ 切分，可把上界控制为常数乘以
+\[
+ L\left(\frac1\delta\int_0^\delta t^\alpha\dd t+
+       \delta\int_\delta^\pi t^{\alpha-2}\dd t\right).
+\]
+第一项为 $L\delta^\alpha/(1+\alpha)$。第二项在 $\alpha<1$ 时不超过 $L\delta^\alpha/(1-\alpha)$，在 $\alpha=1$ 时为 $L\delta\ln(\pi/\delta)$。由此得到 $O((1-r)^\alpha)$ 与 $O((1-r)\ln(e/(1-r)))$，常数均与 $\theta$ 无关。
+\end{lecturesolution}
+
+
+\begin{lectureproblem}{命题 26.2.1 的 Hölder 误差下界}{382}{393}
+对上一题的每个 $\alpha$，构造一个边值函数，使该一致误差阶达到上界。
+\end{lectureproblem}
+\begin{lecturesolution}
+取 $f(t)=|t|^\alpha$（$|t|\le\pi$）再作周期延拓。因 $f$ 是到 $2\pi\mathbb Z$ 的距离的 $\alpha$ 次幂，距离为 $1$-Lipschitz，而 $s^\alpha$ 在非负轴上次可加，故它满足所需 Hölder 条件。在 $\theta=0$，$f(0)=0$，且
+\[
+ u(r,0)=\frac1\pi\int_0^\pi t^\alpha P_r(t)\dd t,\qquad
+ P_r(t)\ge\frac{\delta}{\delta^2+t^2},
+\]
+后一式由 $1+r\ge1$ 和 $4r\sin^2(t/2)\le t^2$ 得到。若 $0<\alpha<1$，只在 $[\delta,2\delta]$ 上积分，得到下界 $\delta^\alpha/(5\pi)$。若 $\alpha=1$，在 $[\delta,1]$ 上有 $t P_r(t)\ge\delta/(2t)$，积分给出下界 $\delta\ln(1/\delta)/(2\pi)$。结合上界，两个量级都不能在相应的 Hölder 类上普遍改进。
+\end{lecturesolution}
+
+\lecturesection{26.2 Poisson 表示的系数、梯度与内部估计}
+
+\begin{lectureproblem}{命题 26.2.1 的中心梯度公式（延伸）}{381--382}{392--393}
+设 $u$ 在单位圆盘调和并连续到边界，边值为 $f(\theta)$。以边值的积分表示 $\nabla u(0)$，并证明 $\|\nabla u(0)\|\le4\|f\|_\infty/\pi$。
+\end{lectureproblem}
+\begin{lecturesolution}
+Poisson 核在中心的 Taylor 展开为 $1+2(x\cos\theta+y\sin\theta)+O(x^2+y^2)$，余项对 $\theta$ 一致。它给出
+\[
+ \nabla u(0)=\pi^{-1}\int_0^{2\pi}f(\theta)(\cos\theta,\sin\theta)\dd\theta .
+\]
+取任意单位向量 $e_\alpha$ 与其点乘，右边的绝对值至多为
+$\pi^{-1}\|f\|_\infty\int_0^{2\pi}|\cos(\theta-\alpha)|\dd\theta=4\|f\|_\infty/\pi$。取所有方向的上确界即得。以连续边值 $f_N(\theta)=\tanh(N\cos\theta)$ 逼近 $\operatorname{sgn}(\cos\theta)$，相应第一分量趋于 $4/\pi$，因为积分可由有界控制，故常数不能再小。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 26.2.1 的圆周算子合成律（延伸）}{381--382}{392--393}
+对连续 $2\pi$ 周期函数 $f$，令 $T_rf$ 为其 Poisson 延拓在半径 $r$ 的圆周上的值，$0\le r<1$。证明 $T_r T_s=T_{rs}$，并验证 $T_r$ 对一致范数的算子范数恰为 $1$。
+\end{lectureproblem}
+\begin{lecturesolution}
+设 $U$ 是 $f$ 的调和延拓。$V(z)=U(sz)$ 在单位盘调和并连续到边界，边界值为 $T_sf$。由最大值原理得到的边值问题唯一性，$V$ 是 $T_sf$ 的 Poisson 延拓，于是 $T_r(T_sf)(\theta)=V(re^{i\theta})=U(rse^{i\theta})$。这也覆盖 $r=0$ 或 $s=0$。核非负且归一化，故 $\|T_rf\|_\infty\le\|f\|_\infty$；对非零常数函数取等，算子范数即为 $1$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 26.2.1 的零低频边值估计（延伸）}{381--382}{392--393}
+设 $f$ 为连续 $2\pi$ 周期函数，且其 Fourier 系数在 $|k|<m$ 时全为零，$m\ge1$。证明 Poisson 延拓 $u$ 满足
+$\sup_\theta|u(re^{i\theta})|\le 2\|f\|_\infty r^m/(1-r)$（$0\le r<1$），并说明小 $r$ 时幂次 $m$ 不能提高。
+\end{lectureproblem}
+\begin{lecturesolution}
+按 $c_k=(2\pi)^{-1}\int_0^{2\pi}f(\varphi)e^{-ik\varphi}\dd\varphi$ 归一化，有 $|c_k|\le\|f\|_\infty$。当 $r<1$，Poisson 核的 Fourier 展开绝对且一致收敛，逐项积分给
+$u(re^{i\theta})=\sum_{k\in\mathbb Z}c_k r^{|k|}e^{ik\theta}$。低频系数消失后，其绝对值由 $2\|f\|_\infty\sum_{k\ge m}r^k$ 控制，即所需不等式。取 $f(\theta)=\cos(m\theta)$，就有 $u(re^{i\theta})=r^m\cos(m\theta)$，因此不存在对所有此类边值统一的更高幂次。
+\end{lecturesolution}
+
+\lecturesection{26.2 Poisson 延拓的平方积分与能量}
+
+\begin{lectureproblem}{命题 26.2.1 的圆周平方平均（延伸）}{381--382}{392--393}
+设边值 $f$ 连续，$u$ 为单位圆盘的 Poisson 延拓。证明圆周平方平均 $M(r)=(2\pi)^{-1}\int_0^{2\pi}|u(re^{it})|^2\dd t$ 非降，且除 $f$ 为常数外严格递增。求 $M(0)$ 与 $M(1^-)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+边值的复 Fourier 系数记为 $c_k$。在半径 $r<1$ 的圆周，延拓值的系数为 $r^{|k|}c_k$，故 Parseval 公式给
+$M(r)=|c_0|^2+2\sum_{k\ge1}r^{2k}|c_k|^2$（实边值；复边值时按所有指标求和）。每一项非降，且若至少一个非零频率的系数非零，其项严格递增。若没有这样的系数，Parseval 给 $f=c_0$ 几乎处处，再由连续性知处处相等。最后 $M(0)=|c_0|^2$，由 Poisson 延拓的一致边界收敛，$M(1^-)$ 等于边值的圆周平方平均。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 26.2.1 的圆盘能量恒等式（延伸）}{381--382}{392--393}
+对于实连续边值 $f$ 及其 Poisson 延拓 $u$，以复 Fourier 系数 $c_k$ 表示 $\int_{|z|<r}|\nabla u|^2\dd x\dd y$，并判断全单位盘的积分何时有限。
+\end{lectureproblem}
+\begin{lecturesolution}
+当 $0<r<1$，在稍大的闭圆盘内 $u$ 光滑且调和。Green 第一恒等式给
+\[
+ \int_{|z|<r}|\nabla u|^2\dd x\dd y
+ =r\int_0^{2\pi}u(re^{it})\,\partial_ru(re^{it})\dd t
+ =2\pi\sum_{k\ne0}|k|r^{2|k|}|c_k|^2 .
+\]
+第二式由圆周的 Fourier 展开和正交性得到。导数的系数为 $|k|r^{|k|-1}c_k$，对固定 $r$ 绝对可和。$f$ 为实值保证 $c_{-k}=\overline{c_k}$。当 $r\uparrow1$，左右两边都可用非负量的单调极限，故全盘能量有限恰当 $\sum_{k\ne0}|k||c_k|^2<\infty$，其值为此和的 $2\pi$ 倍。
+\end{lecturesolution}
+
+\lecturesection{26.2 Poisson 延拓的不等式与共轭函数}
+
+\begin{lectureproblem}{命题 26.2.1 的边值符号传播（延伸）}{381--382}{392--393}
+设 $f\ge0$ 为连续边值，$u$ 为单位圆盘内的 Poisson 延拓。证明
+\[
+ \frac{1-r}{1+r}u(0)\le u(re^{it})
+ \le \frac{1+r}{1-r}u(0),\qquad 0\le r<1.
+\]
+对任意固定 $r\in(0,1)$，说明两个系数均不可统一改进。
+\end{lectureproblem}
+\begin{lecturesolution}
+由于 $1-2r\cos t+r^2$ 介于 $(1-r)^2$ 与 $(1+r)^2$，Poisson 核恰在题设两系数之间。乘非负边值积分，利用 $u(0)$ 是边值的平均即得。为验证最优性，固定辐角 $t$，取非负连续函数集中在 $t$ 的任意小圆弧上，并将平均归一为 $1$。由核的连续性，$u(re^{it})$ 趋于 $P_r(0)=(1+r)/(1-r)$。将边值集中在对径点附近则趋于 $P_r(\pi)=(1-r)/(1+r)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{命题 26.2.1 的调和共轭构造（延伸）}{381--382}{392--393}
+对实连续边值 $f$，用其 Fourier 系数构造 Poisson 延拓 $u$ 的调和共轭 $v$，使 $v(0)=0$。证明每个内圆周上 $v$ 的平方平均等于 $u-u(0)$ 的平方平均。
+\end{lectureproblem}
+\begin{lecturesolution}
+记实 Fourier 系数为 $a_n,b_n$。在单位盘内令
+$F(z)=a_0/2+\sum_{n\ge1}(a_n-ib_n)z^n$，系数有界，故在每个内部闭盘绝对一致收敛，并定义全纯函数。其实部即 Poisson 积分的 Fourier 展开 $u$，令 $v=\operatorname{Im}F$，有
+\[
+ v(re^{it})=\sum_{n\ge1}r^n(a_n\sin nt-b_n\cos nt).
+\]
+它是 $u$ 的调和共轭且 $v(0)=0$。逐项用三角正交关系计算两平方平均，均为 $\tfrac12\sum_{n\ge1}r^{2n}(a_n^2+b_n^2)$，其中 $r=0$ 也成立。
+\end{lecturesolution}
+
+\lecturesection{26.2 Neumann 问题的唯一性}
+
+\begin{lectureproblem}{26.2.4 第 9 题的常数自由度（延伸）}{383}{394}
+设 $D\subset\mathbb R^n$ 是有界连通区域、边界分片光滑。给定 $f,g$，证明满足 $\Delta u=f$ 于 $D$、$\partial_n u=g$ 于 $\partial D$ 的两个 $C^2(\overline D)$ 解之差必为常数。说明加上何种积分条件可消除这个不唯一性。
+\end{lectureproblem}
+\begin{lecturesolution}
+设 $w$ 是两解之差，则 $\Delta w=0$ 且 $\partial_n w=0$。对向量场 $w\nabla w$ 使用散度定理，
+\[
+ \int_D\|\nabla w\|^2\dd V
+ =\int_{\partial D}w\partial_n w\dd S-\int_Dw\Delta w\dd V=0.
+\]
+被积函数连续非负，若在任一点为正就会在一小球上有正积分，故 $\nabla w=0$。于是 $w$ 在每个内小球上常值，连通性使这些常值一致。给两个解都加上条件 $\int_Du\dd V=0$ 后，常数差的积分为零，而 $D$ 有正体积，所以该差只能为零。若已有解，减去它在 $D$ 上的平均值，就得到满足此条件的解。
+\end{lecturesolution}
+
+\lecturesection{26.2 球面平均的逆定理与调和函数界}
+
+\begin{lectureproblem}{26.2.2 性质 1 的逆定理（延伸）}{379--381}{390--392}
+设 $u\in C^2(D)$，$D\subset\mathbb R^d$ 开。若在每一点，所有充分小球面的平均都等于该点函数值，证明 $u$ 调和。
+\end{lectureproblem}
+\begin{lecturesolution}
+在 $a\in D$ 处对 $u(a+r\omega)$ 写二阶 Taylor 式，余项是关于单位向量 $\omega$ 一致的 $o(r^2)$。球面反射对称使一次项与异坐标项平均为零。同坐标二次矩相等且其和为 $1$，故各为 $1/d$。球面平均为 $u(a)+r^2\Delta u(a)/(2d)+o(r^2)$。减去 $u(a)$ 再除以 $r^2$，令 $r\downarrow0$ 便得 $\Delta u(a)=0$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.2 性质 1 的超调和比较（延伸）}{379--381}{390--392}
+设 $u\in C^2(D)$，$D\subset\mathbb R^d$ 开。证明若 $\Delta u\le0$，以 $a$ 为心的球面平均随半径非增。若在每一点的任意充分小的球面平均不超过中心值，证明 $\Delta u\le0$。
+\end{lectureproblem}
+\begin{lecturesolution}
+以 $M(r)$ 记球面平均。令 $\sigma_{d-1}$ 为单位球面的面积。对固定的角积分求导并用 Gauss 公式，得到
+\[
+ M'(r)=\frac{1}{\sigma_{d-1}r^{d-1}}\int_{B(a,r)}\Delta u\,\dd V .
+\]
+所以 $\Delta u\le0$ 时导数非正，且 $M(r)\le M(0)=u(a)$。逆向使用前一条的 Taylor 平均展开，$M(r)-u(a)\le0$ 令 $r\downarrow0$ 即推出点态 $\Delta u(a)\le0$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.2 性质 1 的径向调和分类（延伸）}{379--381}{390--392}
+设 $d\ge2$，在 $0<|x|<R$ 上令 $u(x)=F(|x|)$，且 $u$ 调和。求 $F$ 的一般形式，并说明何时可连续补到原点。
+\end{lectureproblem}
+\begin{lecturesolution}
+对 $r>0$ 逐坐标求导可得 $\Delta u=F''(r)+(d-1)F'(r)/r$，故 $(r^{d-1}F')'=0$。当 $d=2$，积分得 $F(r)=A+B\ln r$。当 $d\ge3$，得 $F(r)=A+Br^{2-d}$。两种非常数项在原点都无有限极限，所以能连续补到原点当且仅当 $B=0$，该情形补成常函数自然调和。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.3 连续边值的保序与无穷范数（延伸）}{381--382}{392--393}
+给定单位圆的实连续边值 $f,g$，令 $u,v$ 分别为其 Poisson 延拓。证明若 $f\le g$ 且至少一点严格，则 $u<v$ 在盘内处处成立。再求 $\sup_{|z|<1}|u(z)-v(z)|$。
+\end{lectureproblem}
+\begin{lecturesolution}
+对固定内点，Poisson 核严格正且归一化。由 $g-f$ 连续且某点严格正，它在一个小圆弧上有正下界，故积分差严格正。一般地核的正性给 $|u-v|\le\|f-g\|_\infty$。沿一条半径趋向使 $|f-g|$ 达最大值的边界点，由 Poisson 延拓的连续边界收敛，内点的差的绝对值趋向该最大值。故开盘内绝对差的上确界恰为 $\|f-g\|_\infty$。
+\end{lecturesolution}
+
+\lecturesection{26.2 绝对值平均与闭圆盘上的稳定性}
+
+\begin{lectureproblem}{26.2.2 调和函数正部的平均不等式（延伸）}{379--381}{390--392}
+若 $u$ 实值调和，证明 $u_+(x)=\max(u(x),0)$ 在任意内含球面上的平均至少为球心处的值。给出严格不等的充要条件。
+\end{lectureproblem}
+\begin{lecturesolution}
+记球面归一化平均为 $E$。因 $u_+\ge u$ 且 $u_+\ge0$，有 $Eu_+\ge\max(Eu,0)=u_+(a)$。若球面上既取正值又取负值，连续性使正部与负部的平均都严格正，此时 $Eu_+>0$ 且 $Eu_+>Eu$，故严格。若球面上 $u$ 不变号，则正部或者恒零，或者等于 $u$，恰在原式取等。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.3 Poisson 卷积的边值稳定性（延伸）}{381--382}{392--393}
+若实连续边值 $f,g$ 满足 $\|f-g\|_\infty\le\varepsilon$，证明其 Poisson 延拓的差在内部二阶导数亦有界。给出半径 $0<\rho<1$ 的闭圆盘上一个显式界。
+\end{lectureproblem}
+\begin{lecturesolution}
+设 $c_k$ 为 $f-g$ 的复 Fourier 系数，故 $|c_k|\le\varepsilon$。调和差由 $c_0+2\operatorname{Re}\sum_{k\ge1}c_k z^k$ 表示。幂级数及其任意固定阶导数在内闭盘一致收敛。对 $x,y$ 的任意二阶混合偏导，每个 $z^k$ 的系数绝对值至多为 $k(k-1)\rho^{k-2}$，因此差的任一二阶偏导绝对值至多
+\[
+ 2\varepsilon\sum_{k\ge2}k(k-1)\rho^{k-2}
+ =\frac{4\varepsilon}{(1-\rho)^3}.
+\]
+最后一个等式由几何级数求两次导数。
+\end{lecturesolution}
+
+\lecturesection{26.2 球面平均的高维公式与定量余项}
+
+\begin{lectureproblem}{例题 26.2.2 的高维径向方程（延伸）}{378--379}{389--390}
+设 $u\in C^2(U)$、$U\subseteq\R^d$ 为开集、$d\ge2$。若 $\overline B_r(p)\subset U$，令 $M(p,r)$ 为球面平均，证明 $\partial_r^2M+(d-1)\partial_rM/r=\Delta_p M$。
+\end{lectureproblem}
+\begin{lecturesolution}
+闭球紧含于 $U$，故在 $(p,r)$ 附近可用连续的导数逐阶在单位球面积分内求导。散度定理给
+\[
+ \sigma_{d-1}r^{d-1}\partial_r M(p,r)
+   =\int_{B_r(p)}\Delta u(x)\dd x .
+\]
+右侧写成从 $0$ 到 $r$ 的球壳积分后对 $r$ 求导，结果是 $\sigma_{d-1}r^{d-1}$ 乘以 $\Delta u$ 在球面上的平均。该平均也等于 $\Delta_p M$。展开左侧导数、约去公共正因子，即得公式。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.2 球体平均的二阶误差（延伸）}{379--381}{390--392}
+设 $u\in C^2$ 于 $p$ 的邻域，求 $u$ 在 $B_r(p)$ 上的体平均相对于 $u(p)$ 的二阶项。
+\end{lectureproblem}
+\begin{lecturesolution}
+把 $u(p+y)$ 在 $p$ 作二阶 Taylor 展开。一次项与二次混合项的球体平均因反射而为零。各纯平方项的平均相等，其和是 $|B_r|^{-1}\int_{B_r}|y|^2\dd y=d r^2/(d+2)$，故每项为 $r^2/(d+2)$。Peano 余项在球内由 $\eta(r)|y|^2$ 控制，其中 $\eta(r)\to0$，所以平均余项为 $o(r^2)$。因此体平均等于 $u(p)+r^2\Delta u(p)/[2(d+2)]+o(r^2)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.2 球面平均值的 Laplace 上下界（延伸）}{379--381}{390--392}
+若 $m\le\Delta u\le M$ 在含 $\overline B_r(p)$ 的开集上成立，量化球面平均及球体平均相对 $u(p)$ 的差值，并验证常数可取到。
+\end{lectureproblem}
+\begin{lecturesolution}
+写 $A(s)$ 为以 $p$ 为中心的球面平均。由散度定理，
+\[
+ A'(s)=\frac{1}{\sigma_{d-1}s^{d-1}}\int_{B_s(p)}\Delta u\,\dd x .
+\]
+球体体积为 $\sigma_{d-1}s^d/d$，故 $ms/d\le A'(s)\le Ms/d$。从 $0$ 积至 $r$，并用 $A(0+)=u(p)$，得到球面平均差值的上下界 $mr^2/(2d)$ 与 $Mr^2/(2d)$。球体平均是沿半径用权重 $d s^{d-1}/r^d$ 对球面平均再作平均，得到相应界 $mr^2/[2(d+2)]$ 与 $Mr^2/[2(d+2)]$。令 $u(x)=c\|x-p\|^2/(2d)$，其 Laplacian 恒为 $c$，取 $c=m$ 或 $c=M$ 分别达到界。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.2 单一球面的平均条件（延伸）}{379--381}{390--392}
+说明仅在一点和一个半径上满足球面平均值等式，无法推出该点的 Laplacian 为零。对任意给定半径构造多项式。
+\end{lectureproblem}
+\begin{lecturesolution}
+给定 $r_0>0$，令 $u(x)=\|x-p\|^2(\|x-p\|^2-r_0^2)$。它在 $p$ 与整张半径 $r_0$ 的球面上均为零，所以该球面的平均值等于 $u(p)$。但四次项在 $p$ 的所有二阶导数都为零，二次项的 Laplacian 为 $-2dr_0^2$。若等式沿一列正半径趋于零，则可除以 $r^2$ 并在二阶展开中取极限，由此得到 $\Delta u(p)=0$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.2 两种平均的四阶系数（延伸）}{379--381}{390--392}
+设 $u\in C^4$ 于 $p\in\R^d$ 的邻域，$d\ge2$。求球面平均与球体平均相对于 $u(p)$ 的四阶项。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $\omega$ 为在单位球面上按面积归一化取样的方向，令 $a$、$b$ 分别为 $\omega_1^4$、$\omega_1^2\omega_2^2$ 的平均。旋转不变性使 $(\omega_1+\omega_2)/\sqrt2$ 与 $\omega_1$ 的四阶矩相同。展开并用反射消去奇次项，有 $a=(2a+6b)/4$，即 $a=3b$。由 $(\sum_i\omega_i^2)^2=1$ 又得 $da+d(d-1)b=1$，故 $b=1/[d(d+2)]$。Taylor 展开中所有含奇次坐标的项平均为零，四阶纯项系数为 $a/24$，两个不同坐标平方的系数为 $b/4$。因此球面平均的四阶项是 $r^4\Delta^2u(p)/[8d(d+2)]$。四阶 Peano 余项对各方向一致为 $o(r^4)$。球体平均用权重 $d s^{d-1}/r^d$ 叠加球面平均，$s^4$ 的加权平均为 $d r^4/(d+4)$，故球体的四阶项为 $r^4\Delta^2u(p)/[8(d+2)(d+4)]$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.2 调和函数的加权径向平均（延伸）}{379--381}{390--392}
+设 $u\in C^2(U)$ 调和，$\overline B_r(p)\subset U$。若径向权 $w:[0,r]\to\R$ 满足 $\int_0^r|w(s)|s^{d-1}\dd s<\infty$，写出带权积分，并说明无需权为非负。
+\end{lectureproblem}
+\begin{lecturesolution}
+因 $u$ 在闭球上有界且权的径向绝对积分有限，乘积绝对可积。极坐标给
+\[
+ \int_{B_r(p)} u(x)w(\|x-p\|)\dd x
+ =\sigma_{d-1}\int_0^r M_u(p,s)w(s)s^{d-1}\dd s
+ =u(p)\int_{B_r(p)}w(\|x-p\|)\dd x .
+\]
+第二步在每个 $s>0$ 使用球面平均值性质。这个等式只用绝对可积性，允许有符号权。若右端的权积分为零，左端也为零；若它非零，则除以它便恢复 $u(p)$。
+\end{lecturesolution}
+
+\lecturesection{26.2 Poisson 表示的定量界与调和唯一性}
+
+\begin{lectureproblem}{正调和函数在圆盘任意两点间的最优比值（延伸）}{381--382}{392--393}
+固定单位圆盘中的 $z,w$。对所有在闭盘连续且在开盘正调和的实函数 $u$，求比值 $u(z)/u(w)$ 的上、下确界。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $\phi(\zeta)=(w+\zeta)/(1+\bar w\zeta)$。它把单位盘双射到自身，将 $0$ 映到 $w$，并延拓为闭盘的同胚。由链式法则
+$\Delta(u\circ\phi)=|\phi'|^2(\Delta u)\circ\phi=0$。
+令 $\rho=|\phi^{-1}(z)|=|z-w|/|1-\bar w z|$。对 $v=u\circ\phi$ 在 $0,\phi^{-1}(z)$ 用圆心 Poisson 双边估计，得
+\[
+ \frac{1-\rho}{1+\rho}\le\frac{u(z)}{u(w)}
+      \le\frac{1+\rho}{1-\rho}.
+\]
+为验证上下确界，取 $v$ 为非负连续边值的 Poisson 延拓，令边值平均为 $1$ 并分别集中到 Poisson 核最大与最小的圆周点附近。核的连续性给出两个极限；这样的 $v$ 在盘内正，且 $u=v\circ\phi^{-1}$ 满足题设。$z=w$ 时比值恒为 $1$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{由正调和估计推出整平面常值（延伸）}{379--382}{390--393}
+证明全平面上有下界的调和函数为常数。
+\end{lectureproblem}
+\begin{lecturesolution}
+减去一个全局下界，可设 $u\ge0$。任给固定点 $z$，对任意 $R>|z|$ 在以原点为心的半径 $R$ 圆盘上使用 Poisson 双边估计。此时比率是 $r=|z|/R$，两乘子在 $R\to\infty$ 时都趋 $1$。由夹逼得 $u(z)=u(0)$。无需让同一边界函数在不同半径间收敛。
+\end{lecturesolution}
+
+\begin{lectureproblem}{圆心高阶方向导数的最优一致范数界（延伸）}{381--382}{392--393}
+设实调和函数 $u$ 连续到单位闭圆盘、圆周值为 $f$。固定整数 $m\ge2$ 及单位方向 $e=(\cos\phi,\sin\phi)$，求 $|\partial_e^m u(0)|\le C_m\|f\|_\infty$ 的最优常数。
+\end{lectureproblem}
+\begin{lecturesolution}
+沿 $te$ 对 Poisson 展开在零点取 $m$ 阶导数，只有 $m$ 次系数留下，故
+\[
+ \partial_e^m u(0)=\frac{m!}{\pi}\int_0^{2\pi}f(t)\cos(m(t-\phi))\dd t .
+\]
+逐项求导可由任意闭内圆盘上的导数级数一致收敛保证。因余弦绝对值在 $m$ 个整周期内的积分为 $4$，常数 $4m!/\pi$ 可用。取连续边值 $f_j(t)=\tanh(j\cos(m(t-\phi)))$，其无穷范数不超过 $1$，积分由支配收敛趋于 $4$，故常数不可降低。
+\end{lecturesolution}
+
+\begin{lectureproblem}{位移球平均的局部定量界（延伸）}{379--381}{390--392}
+设 $u$ 在域内调和。若闭球 $\overline B(p,R)$ 与 $\overline B(q,R)$ 均包含于域内，用两个球的重叠体积及 $u$ 的局部绝对值上界控制 $|u(p)-u(q)|$。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $M=\sup_{B(p,R)\cup B(q,R)}|u|$。由球体平均值性质，相减时公共部分正好抵消，故
+\[
+ |u(p)-u(q)|\le
+ M\frac{|B(p,R)\,\triangle\,B(q,R)|}{|B(p,R)|}.
+\]
+若 $\delta=|p-q|<R$，两球均位于 $B(p,R+\delta)$，且都包含 $B(p,R-\delta)$。对称差体积至多为这两同心球之差，故右边至多 $M[(1+\delta/R)^d-(1-\delta/R)^d]$，其中 $d$ 为空间维数。特别在 $\delta/R$ 小时，差值是 $O_d(M\delta/R)$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{圆盘上零边值的非齐次比较屏障（延伸）}{379--382}{390--393}
+设 $u\in C^2(B(0,R))\cap C(\overline B(0,R))$，边界上 $u=0$，且 $|\Delta u|\le M$。证明 $|u(x)|\le M(R^2-|x|^2)/(2d)$，其中 $d$ 为空间维数。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $v(x)=M(R^2-|x|^2)/(2d)$，则 $\Delta v=-M$，且 $v=0$ 于边界。所以 $\Delta(\pm u-v)\ge0$。对任意 $C^2$ 的 $w$ 满足 $\Delta w\ge0$，加 $\varepsilon|x|^2$ 后 Laplace 算子严格为正，不能在内部取最大值，因为内部局部极大点的 Hessian 半负定。故最大值由边界控制，再令 $\varepsilon\downarrow0$。应用于 $\pm u-v$ 得所求，取 $u=v$ 可取等。
+\end{lecturesolution}
+
+\begin{lectureproblem}{零均值边值的最优内部收缩系数（延伸）}{381--382}{392--393}
+设 $f$ 为单位圆周上的实连续函数且平均为零，$u$ 为其 Poisson 延拓。固定 $0<r<1$，求 $\max_{|z|=r}|u(z)|\le C(r)\|f\|_\infty$ 的最优系数。
+\end{lectureproblem}
+\begin{lecturesolution}
+可经旋转只考虑 $z=r$。记 $c=P_r(\pi/2)$。由于 $f$ 的平均为零，卷积核可改为 $P_r-c$，其符号与 $\cos t$ 一致。因此上界为
+$C(r)=(2\pi)^{-1}\int_{-\pi}^\pi |P_r(t)-c|\dd t$。
+正负两段同长，积分中的常数部分抵消；其余为 $2$ 倍正半圆的核质量减 $1$。作代换 $s=\tan(t/2)$，
+\[
+ \frac1{2\pi}\int_{-\pi/2}^{\pi/2}P_r(t)\dd t
+ =\frac2\pi\arctan\frac{1+r}{1-r}.
+\]
+故 $C(r)=(4/\pi)\arctan r$。函数 $\tanh(j\cos t)$ 满足 $f_j(t+\pi)=-f_j(t)$，从而平均为零，且绝对值不超过 $1$。由支配收敛，它们在 $r$ 的延拓值趋于上界，最优性得证。
+\end{lecturesolution}
+
+\begin{lectureproblem}{调和函数的局部唯一性与同心圆数据（延伸）}{381--382}{392--393}
+设 $u$ 在单位圆盘调和。若它在某个半径 $r_0\in(0,1)$ 的同心圆上恒零，证明它在整盘恒零。
+\end{lectureproblem}
+\begin{lecturesolution}
+设该圆半径为 $r_0>0$。任取 $r_0<R<1$。在半径 $R$ 的闭圆盘上，$u$ 连续且在其内部调和，故其半径 $r_0$ 的 Fourier 系数等于半径 $R$ 的对应系数乘 $(r_0/R)^{|k|}$。这些乘子均非零。由内圆系数全零，知外圆系数全零，Fourier 唯一性使外圆值恒零。再由最大最小值原理，$u$ 在半径 $R$ 的圆盘内恒零。令 $R\uparrow1$ 便覆盖整盘。
+\end{lecturesolution}
+
+\begin{lectureproblem}{半径零数据与反射对称下的唯一性（延伸）}{381--382}{392--393}
+若圆盘内调和函数仅在一条穿过圆心的半径上为零，能否推出它恒为零？若函数还关于这条半径所在直线对称，结论如何？
+\end{lectureproblem}
+\begin{lecturesolution}
+旋转使这条半径位于正实轴。函数 $u(x,y)=y$ 在该半径上为零，却不恒为零。若再有 $u(x,-y)=u(x,y)$，则每个同心圆的边值是偶函数，没有正弦系数。在任意半径 $R<1$ 的圆盘内用 Poisson 展开，并沿正实轴代入，得 $u(r,0)=a_0/2+\sum_{k\ge1}a_k(r/R)^k$（$0\le r<R$）。幂级数的唯一性给所有 $a_k=0$，边值因 Fourier 唯一性也为零。故整个半径 $R$ 的圆盘内恒零，任取 $R$ 得结论。
+\end{lecturesolution}
+
+\begin{lectureproblem}{调和扩张的精确二次径向积分（延伸）}{381--382}{392--393}
+设 $u$ 是圆周连续边值 $f$ 的 Poisson 延拓，$c_k$ 为边值的复 Fourier 系数。用 $c_k$ 表示 $\int_{|z|<1}|u(z)|^2\dd A$，并判定它何时等于 $\pi$ 乘边值平方平均。
+\end{lectureproblem}
+\begin{lecturesolution}
+对固定半径 $r<1$，内圆周 Parseval 恒等式给周向平方平均 $\sum_k r^{2|k|}|c_k|^2$。对极坐标体积元 $2\pi r\dd r$ 积分，因各项非负，允许逐项积分，故结果为
+$\pi\sum_{k\in\mathbb Z}|c_k|^2/(|k|+1)$。
+与 $\pi\sum_k|c_k|^2$ 比较可知，只有所有非零频率系数为零才取等，即边值是常数。$u$ 可复值。
+\end{lecturesolution}
+
+\begin{lectureproblem}{圆心低阶项消失时的最优点值界（延伸）}{381--382}{392--393}
+设 $u$ 是单位圆盘上实连续边值 $f$ 的 Poisson 延拓。固定整数 $m\ge1$，假设 $u$ 在圆心的所有总阶数小于 $m$ 的偏导数均为零（包括 $u(0)$）。固定 $z=re^{i\theta}$，$0<r<1$，求 $|u(z)|\le C\|f\|_2$ 的最优常数，其中 $\|f\|_2$ 是按圆周长度归一化的均方根。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $c_k$ 为边值的复 Fourier 系数。Poisson 展开的第 $k$ 次齐次项为 $c_k z^k+c_{-k}\bar z^k$（$k\ge1$），常数项为 $c_0$。由于 $c_k$ 有界，在任何闭内圆盘上可以逐项求导。圆心各阶导数的条件正好等价于 $c_k=0$（$|k|<m$），因为该次数的两个角频率线性独立。由 Cauchy--Schwarz 不等式和 Parseval 恒等式，
+\[
+ |u(re^{i\theta})|
+ \le\|f\|_2\left(\sum_{|k|\ge m}r^{2|k|}\right)^{1/2}
+ =\|f\|_2\frac{\sqrt2\,r^m}{\sqrt{1-r^2}}.
+\]
+给定 $r,\theta$，取 $f(t)=2\sum_{k=m}^\infty r^k\cos(k(t-\theta))$。级数一致收敛，定义实连续边值，且 $c_k=r^{|k|}e^{-ik\theta}$（$|k|\ge m$），其余系数为零。此时上式取等，故常数最优。
+\end{lecturesolution}
+
+\lecturesection{26.2.4 练习题}
+
+\begin{lectureproblem}{26.2.4 第 1 题}{382}{393}
+证明 $\nabla\times\nabla f=0$ 与 $\nabla(\nabla\cdot A)-\nabla\times(\nabla\times A)=\Delta A$。
+\end{lectureproblem}
+\begin{lecturesolution}
+取二阶连续可微的函数与向量场。第一式的各分量是混合二阶偏导之差，均为零。第二式中，
+\[
+ [\nabla\times(\nabla\times A)]_i
+ =\sum_j\partial_i\partial_j A_j-\sum_j\partial_j^2 A_i .
+\]
+这由叉乘分量展开或 Levi-Civita 符号缩并得到。把首项移到左侧，剩余恰是逐分量 Laplace 算子。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.4 第 2 题}{382}{393}
+若 $u,v\in C^2(\overline\Omega)$，证明第二 Green 恒等式
+$\int_\Omega(v\Delta u-u\Delta v)=\int_{\partial\Omega}(v\partial_nu-u\partial_nv)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+取 $F=v\nabla u-u\nabla v$。应用乘积法则，$\operatorname{div}F=v\Delta u-u\Delta v$，因为两个内积项互相抵消。用 Gauss 公式，并将 $F\cdot n$ 写为所给表达式。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.4 第 3 题}{382}{393}
+若 $u\in C^2(\overline\Omega)$ 在 $\Omega$ 调和，证明 $\int_\Omega |\nabla u|^2=\int_{\partial\Omega}u\partial_nu$，并由此推出 Dirichlet 问题解的唯一性。
+\end{lectureproblem}
+\begin{lecturesolution}
+$\operatorname{div}(u\nabla u)=|\nabla u|^2+u\Delta u=|\nabla u|^2$。用 Gauss 公式得能量恒等式。若两个调和函数边界值相同，其差 $w$ 在边界为零且调和，故 $\int_\Omega|\nabla w|^2=0$。梯度连续，所以在区域内恒零；在每个连通分支上 $w$ 是常值，边界值为零使该常值为零。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.4 第 4 题}{383}{394}
+若调和函数 $u$ 定义在含闭球 $\overline B_R(p)$ 的开域，证明其球体平均等于 $u(p)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+对每个 $0<r\le R$，球面平均值性质给 $\int_{\partial B_r(p)}u\,\mathrm dS=4\pi r^2u(p)$。将它关于 $r$ 从 $0$ 积到 $R$，由球坐标积分得 $\int_{B_R(p)}u=(4\pi R^3/3)u(p)$，除以体积即得。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.4 第 5 题}{383}{394}
+设 $u$ 在半径 $R>0$ 的开圆盘内调和并连续到闭圆盘。从单位圆盘情形推出半径 $R$ 的 Poisson 积分公式。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $v(\xi)=u(R\xi)$。链式法则给 $\Delta_\xi v=R^2(\Delta u)(R\xi)=0$。对 $v$ 用单位盘公式，再令径向变量 $\rho=r/R$，即得核
+\[
+ P_{R,r}(\theta-\varphi)=
+ \frac{R^2-r^2}{R^2-2Rr\cos(\theta-\varphi)+r^2}.
+\]
+因此 $u(r,\theta)=(2\pi)^{-1}\int_0^{2\pi}P_{R,r}(\theta-\varphi)u(R,\varphi)\,\mathrm d\varphi$。圆心不在原点时先平移。这里边界值可由闭盘上的连续延拓给出。
+
+同一缩放细节也是原书第 382 页（PDF 第 393 页）的留问。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.4 第 6 题}{383}{394}
+设圆周上的边值连续。证明 Poisson 积分定义的函数在开圆盘内调和。
+\end{lectureproblem}
+\begin{lecturesolution}
+将盘缩到单位盘，记 $z=x+iy$。对固定边界点 $\zeta=e^{i\varphi}$，核是 $\Re[(\zeta+z)/(\zeta-z)]$，故在 $|z|<1$ 调和。对任意内缩闭盘，$|\zeta-z|$ 有与 $\varphi$ 无关的正下界，所以核的任意给定阶导数都一致有界。可在积分号下作两次微分，拉普拉斯作用于核为零，故积分也调和。
+
+核的调和性也是原书第 381 页（PDF 第 392 页）命题 26.2.1 前的留问。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.4 第 7 题}{383}{394}
+证明调和函数无限次可微。
+\end{lectureproblem}
+\begin{lecturesolution}
+任选一点，取以该点为中心且闭包在定义域内的小球。在平面上，Poisson 表示的核在任意内缩闭盘上对每一阶空间导数都一致有界，逐阶对积分求导即得。
+ 
+也可用适用于任意维数的方法：取光滑非负、积分为 $1$ 的径向卷积核，支撑半径小于所选小球半径的一半。球面平均值性质说明 $u$ 在中心附近等于它与该核的卷积（把卷积按半径分层）。在稍大球上先截断 $u$，再把各阶导数作用于核，便得到各阶连续偏导。由于中心任意，结论在全域成立。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.4 第 8 题}{383}{394}
+若非恒定的 $f$ 与 $g\circ f$ 在连通开域 $D$ 调和，且 $g$ 二阶连续可微，证明 $g$ 在 $f(D)$ 上为仿射函数。
+\end{lectureproblem}
+\begin{lecturesolution}
+链式法则给 $0=\Delta(g\circ f)=g''(f)|\nabla f|^2$。若某个 $y\in f(D)$ 有 $g''(y)\ne0$，就可取含 $y$ 的开区间 $I$，其上 $g''$ 非零。于是 $\nabla f=0$ 在 $f^{-1}(I)$ 中成立，所以 $f$ 在 $f^{-1}(I)$ 局部常值，特别是水平集 $f^{-1}(\{y\})$ 在 $D$ 中为开集。该水平集也由连续性在 $D$ 中为闭集，且非空。由连通性它等于 $D$，与 $f$ 非恒定矛盾。因此 $g''=0$ 在 $f(D)$ 上成立。该值域是区间，故 $g$ 在其上为仿射函数。题设只约束这个值域。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.2.4 第 9 题}{383}{394}
+证明 Neumann 问题 $\Delta u=f$ 于 $D$、$\partial_nu=g$ 于 $\partial D$ 的必要相容条件为 $\int_D f=\int_{\partial D}g$。
+\end{lectureproblem}
+\begin{lecturesolution}
+对经典解 $u$ 将 $\Delta u$ 写成 $\operatorname{div}(\nabla u)$。利用 Gauss 公式，
+$\int_D f=\int_D\Delta u=\int_{\partial D}\nabla u\cdot n=\int_{\partial D}g$。
+\end{lecturesolution}
+
+\lecturesection{26.3.2 第一组参考题}
+
+\begin{lectureproblem}{26.3.2 第一组第 1 题}{384}{395}
+证明两个向量恒等式：
+\[
+\begin{aligned}
+ \nabla(A\cdot B)
+ &=A\times(\nabla\times B)+B\times(\nabla\times A)
+   +(B\cdot\nabla)A+(A\cdot\nabla)B,\\
+ \nabla\times(A\times B)
+ &=(B\cdot\nabla)A-(A\cdot\nabla)B
+   +A(\nabla\cdot B)-B(\nabla\cdot A).
+\end{aligned}
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+对第一式，$[A\times(\nabla\times B)]_i=\sum_j A_j\partial_i B_j-\sum_j A_j\partial_j B_i$，由交错符号展开可验。与交换 $A,B$ 后的同式相加，方向导数项抵消，只剩 $\partial_i\sum_j A_jB_j$。
+ 
+对第二式，令 $\varepsilon_{ijk}$ 为 Levi-Civita 符号，则第 $i$ 分量等于
+\[
+ \sum_{j,k,\ell,m}\varepsilon_{ijk}\varepsilon_{k\ell m}
+                    \partial_j(A_\ell B_m)
+ =\sum_j[\partial_j(A_iB_j)-\partial_j(A_jB_i)].
+\]
+逐项应用乘积法则便得到所求。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.3.2 第一组第 2 题}{384}{395}
+若 $G$ 关于原点星形，$F$ 是其上的光滑无源场，令 $A(X)=\int_0^1t[F(tX)\times X]\,\mathrm dt$。证明 $\nabla\times A=F$。
+\end{lectureproblem}
+\begin{lecturesolution}
+由星形性，积分线段在 $G$ 内；局部可在紧邻域内对 $A$ 求导。令 $F_t(X)=F(tX)$。对 $F_t\times X$ 用上一题的恒等式，其中 $\operatorname{div}X=3$、$(F_t\cdot\nabla)X=F_t$、$\operatorname{div}F_t=0$，得到
+\[
+ \operatorname{curl}_X(F_t\times X)
+ =2F(tX)+t(X\cdot\nabla)F(tX).
+\]
+乘 $t$ 后等于 $\mathrm d[t^2F(tX)]/\mathrm dt$。从 $0$ 积到 $1$，零端为零，结果正是 $F(X)$。
+
+题设中的无源条件在这个结论里是必要的。即使不先假定无源，保留交叉乘积旋度公式中的散度项，仍能得到
+\[
+ \nabla\times A(X)
+ = F(X)- X\int_0^1t^2(\operatorname{div}F)(tX)\,\dd t .
+\]
+另一方面，若 $F=\nabla\times A$ 且场光滑，则必有 $\operatorname{div}F=0$。所对照的公开转录题面写的是“无旋”。若只按无旋理解，取 $F(x,y,z)=(x,0,0)$，它的旋度为零而散度为 $1$，因而结论不能成立。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.3.2 第一组第 3 题}{384}{395}
+若光滑场 $A,B$ 满足 $\nabla\times B=r^{-1}(\nabla r\times A)$（$r=|X|>0$），证明沿任意以原点为球心的球面上的简单闭曲线 $L$，$\oint_LA\cdot\mathrm dr=0$。
+\end{lectureproblem}
+\begin{lecturesolution}
+假设向量场在所用球面及其邻域内光滑，闭曲线 $L$ 分段光滑。设 $r=|X|$。在 $r>0$ 的区域，对题设恒等式取散度。因为 $\nabla(r^{-1})=-r^{-2}\nabla r$，它与 $\nabla r\times A$ 的点积为零。又因 $\operatorname{curl}\nabla r=0$，有
+\[
+ \begin{aligned}
+ 0=\operatorname{div}(\operatorname{curl} B)
+ &=r^{-1}\operatorname{div}(\nabla r\times A)\\
+ &=-r^{-1}\nabla r\cdot\operatorname{curl} A .
+ \end{aligned}
+\]
+因此在球面上，$\operatorname{curl}A$ 与球面单位法向 $\nabla r$ 正交。简单闭曲线 $L$ 将球面分成两侧，取任意一侧作 Stokes 曲面，并按边界方向选择球面法向。面通量恒为零，故 $\oint_L A\cdot\mathrm dr=0$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.3.2 第一组第 4 题}{384}{395}
+设简单闭曲线 $C$ 是 $F=0$ 的正则水平曲线，长度为 $\ell$。其有界内部为 $D=\{F>0\}$。求 $\int_D\operatorname{div}(\nabla F/|\nabla F|)\,\mathrm dA$，并讨论 $\nabla F$ 的零点。
+\end{lectureproblem}
+\begin{lecturesolution}
+在 $C$ 上，$F$ 的切向导数为零，而正则性和内部 $F>0$ 说明沿内法向的导数为正。因此若 $n$ 表示外单位法向，则 $\nabla F/|\nabla F|=-n$，外边界通量为 $-\ell$。另一方面，$F$ 在 $\overline D$ 上的最大值为正，并在某个内点取到，故内部必有 $\nabla F=0$。若把题设的非零条件理解为全闭域上的条件，就与边界和正性条件矛盾。
+
+现仅要求边界正则，并假设 $F\in C^2(\overline D)$、内部临界点为有限多个 $p_j$。取两两不交且闭包在 $D$ 内的圆盘 $B(p_j,\varepsilon_j)$，把它们挖去后应用 Gauss 公式。在挖孔后的区域，归一化场为 $C^1$，各内圆通量的绝对值至多为 $2\pi\varepsilon_j$，故
+\[
+ \left|\int_{D\setminus\bigcup_j\overline{B(p_j,\varepsilon_j)}}
+       \operatorname{div}\!\left(\frac{\nabla F}{|\nabla F|}\right)\,\dd A+\ell\right|
+ \le 2\pi\sum_j\varepsilon_j.
+\]
+因此在各半径独立趋零时，按这种截断定义的积分为 $-\ell$。若散度还绝对可积，同一个值也是通常的面积积分。
+
+例如在单位圆盘上取 $F=1-x^2-y^2$。除原点外，归一化场为 $-(x,y)/\sqrt{x^2+y^2}$，散度为 $-1/\sqrt{x^2+y^2}$，确实绝对可积，积分值为 $-2\pi$。若只要求边界正则，临界集可能含有开集，例如可令径向的 $F$ 在半径 $1/2$ 内为正常数，并在靠近单位圆处取 $1-x^2-y^2$，在中间作光滑正值过渡。此时归一化场在内盘上无定义，题面所写的面积积分还需明确解释。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.3.2 第一组第 5 题}{384}{395}
+若 $u$ 在 $p$ 附近二阶连续可微，令 $M(R)$ 为半径 $R$ 的球面上的平均。证明 $M(R)\to u(p)$，并求 $\Delta u(p)\ne0$ 时 $M(R)-u(p)$ 的主部。
+\end{lectureproblem}
+\begin{lecturesolution}
+将球面写作 $p+R\omega$。由连续性，$u(p+R\omega)\to u(p)$ 对单位向量 $\omega$ 一致。二阶 Taylor 公式的余项在球面上一致为 $o(R^2)$。单位球面平均下，$\omega_i$ 的平均为零，$\omega_i\omega_j$（$i\ne j$）平均为零，各 $\omega_i^2$ 的平均均为 $1/3$。因此
+\[
+ M(R)=u(p)+\frac{R^2}{6}\Delta u(p)+o(R^2).
+\]
+当系数非零时，二次项就是所求主部。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.3.2 第一组第 6 题}{385}{396}
+若 $u,v$ 在 $\overline\Omega$ 二阶连续可微，在边界相等，且 $u$ 调和，证明 $\int_\Omega|\nabla u|^2\le\int_\Omega|\nabla v|^2$。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $w=v-u$。它在 $\partial\Omega$ 上为零，而 $\Delta u=0$。若有界区域的边界分片光滑，则 Gauss 公式给出
+\[
+ \int_\Omega\nabla w\cdot\nabla u\,\dd V
+ =\int_{\partial\Omega}w\partial_n u\,\dd S-\int_\Omega w\Delta u\,\dd V=0 .
+\]
+有界开集的边界即使不具备上述光滑性，也可在题设的闭域正则性下证明这一等式。固定除第 $i$ 坐标以外的坐标。该直线与 $\Omega$ 的交集是至多可数个有界开区间，每个区间的端点都在 $\partial\Omega$。因此 $\int\partial_i(w\,\partial_i u)\,\dd x_i$ 在每个区间上等于两端的边界值之差，为零。该偏导在有界区域内有界，其绝对值可积，故可对所有区间求和并用 Fubini 积分，再对 $i$ 求和，得到 $\int_\Omega(\nabla w\cdot\nabla u+w\Delta u)\,\dd V=0$。这里可将各偏导在 $\Omega$ 外置零后使用 Lebesgue 积分。在通常的分片光滑区域，两种积分解释一致。
+
+展开平方，得到
+\[
+ \int_\Omega|\nabla v|^2\,\dd V
+ =\int_\Omega|\nabla u|^2\,\dd V+\int_\Omega|\nabla w|^2\,\dd V .
+\]
+取等时，$\nabla w$ 连续，且其平方积分为零，所以 $\nabla w$ 在每个连通分支上恒为零。每个有界分支都有边界点，且其边界包含于 $\partial\Omega$。由 $w$ 连续且边界值为零，各分支上的常数都为零。因此取等恰在 $v=u$ 时成立。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.3.2 第一组第 7 题}{385}{396}
+设 $u\in C^2(\{x^2+y^2<1\})$ 且 $\Delta u=e^{-(x^2+y^2)}$。证明对同心圆盘截断，$\int_{x^2+y^2<1}(xu_x+yu_y)\mathrm dx\,\mathrm dy=\pi/(2e)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+对 $0<r<1$，Gauss 公式给出
+\[
+ r\int_0^{2\pi}\partial_r u(r\cos\theta,r\sin\theta)\,\dd\theta
+ =2\pi\int_0^r e^{-s^2}s\,\dd s=\pi(1-e^{-r^2}).
+\]
+记 $B_\rho$ 为半径 $\rho<1$ 的圆盘。由于 $xu_x+yu_y=r\partial_r u$，用极坐标及上式得
+\[
+ \int_{B_\rho}(xu_x+yu_y)\,\dd A
+ =\pi\int_0^\rho r(1-e^{-r^2})\,\dd r
+ =\frac{\pi}{2}(\rho^2-1+e^{-\rho^2}) .
+\]
+令 $\rho\uparrow1$ 得 $\pi/(2e)$。当 $u$ 一阶连续延拓到闭盘时，被积函数有界，故通常的面积积分也是这个值。
+
+仅有开盘内的正则性时，正部和负部的面积积分都可能发散。先取一个径向特解 $U(r)=\int_0^r(1-e^{-s^2})/(2s)\,\dd s$，零端被积式按极限补值。由 Taylor 展开，$U$ 是 $r^2$ 的光滑函数，且 $\Delta U=e^{-r^2}$，$rU'(r)$ 在闭盘上有界。令 $z=x+iy$，在 $U$ 上加调和函数 $\Re(1/(1-z))$。新增项对 $xu_x+yu_y$ 的贡献为
+\[
+ \Re\frac{z}{(1-z)^2}=\Re(w^{-2}-w^{-1}),\qquad w=1-z .
+\]
+以 $w=\tau e^{i\phi}$ 表示。在 $|\phi|<\pi/8$ 上，$\cos(2\phi)\ge1/\sqrt2$，故当 $\tau$ 充分小时整被积函数至少为正的常数倍 $\tau^{-2}$。在 $\pi/3<\phi<3\pi/8$ 上，$\cos(2\phi)\le-1/2$，同样得到负的上界 $-c\tau^{-2}$。两个扇形在充分小的 $\tau$ 处都满足 $|1-w|<1$，因为这等价于 $\tau<2\cos\phi$。各扇形上 $\int_0^\delta\tau^{-2}\tau\,\dd\tau$ 发散，因此这个解的正部和负部积分都无穷，但同心圆盘截断极限仍为 $\pi/(2e)$。
+\end{lecturesolution}
+
+\lecturesection{26.3.2 第二组参考题}
+
+\begin{lectureproblem}{26.3.2 第二组第 1 题}{385}{396}
+证明在每个内含球上具有平均值性质的连续函数是调和函数。
+\end{lectureproblem}
+\begin{lecturesolution}
+设 $D$ 为函数的开定义域，维数为 $d$。若题设给的是球体平均值，对各内含闭球有 $\int_{B_s(q)} u=u(q)|B_s|$。将左侧写成球面面积积分对半径的积分，再对 $s>0$ 求导，得 $\int_{\partial B_s(q)}u=u(q)|\partial B_s|$。此求导由 $u$ 的连续性保证。因此只需在球面平均值条件下证明。
+
+固定 $p\in D$，取 $r>0$ 使 $\overline{B_{3r}(p)}\subset D$。取支撑在 $B_r(0)$ 内的非负径向 $C^\infty$ 函数 $\eta$，令 $\int_{\mathbb R^d}\eta=1$。对 $q\in B_r(p)$，以极坐标计算 $\int_{\mathbb R^d}\eta(y)u(q-y)\,\dd y$。每个半径上的球面平均都是 $u(q)$，故该积分等于 $u(q)$。为使卷积在全空间有定义，可先用光滑截断把 $u$ 延拓为具有紧支撑的连续函数，使它在 $\overline{B_{2r}(p)}$ 内仍等于 $u$。此时卷积可令所有导数落在光滑核 $\eta$ 上，因此 $u$ 在 $B_r(p)$ 内光滑。
+
+对 $u$ 在 $p$ 处作二阶 Taylor 展开。球面上单位方向的平均为零，二次矩为 $\delta_{ij}/d$，故球面平均 $M_p(s)$ 满足
+\[
+ M_p(s)-u(p)=\frac{s^2}{2d}\Delta u(p)+o(s^2).
+\]
+余项对单位方向一致。左侧恒为零，除以 $s^2$ 再令 $s\downarrow0$，得 $\Delta u(p)=0$。由于 $p$ 任意，结论成立。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.3.2 第二组第 2 题}{385}{396}
+设 $u_n$ 在圆盘 $B_R$ 内调和且在闭盘上连续。如果在边界上一致收敛，证明它们在闭盘上一致收敛，且极限在开盘内调和。
+\end{lectureproblem}
+\begin{lecturesolution}
+对 $u_n-u_m$ 用最大值原理（分别对其本身与相反数），得 $\sup_{\overline B_R}|u_n-u_m|\le\sup_{\partial B_R}|u_n-u_m|$。因此在闭盘上一致 Cauchy，有连续极限 $u$。每个内含圆周的平均值等式在一致收敛下可取极限，故 $u$ 也满足圆周平均值性质。由上一题，$u$ 调和。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.3.2 第二组第 3 题}{385}{396}
+设 $u\in C^2(D)$，证明 $\Delta u\ge0$ 等价于 $u(p)$ 不超过每个内含球面上的平均值。
+\end{lectureproblem}
+\begin{lecturesolution}
+记 $M(r)=(4\pi)^{-1}\int_{S^2}u(p+r\omega)\,\mathrm dS_\omega$。对 $r$ 求导并用 Gauss 公式，得到
+\[
+ M'(r)=\frac{1}{4\pi r^2}\int_{B_r(p)}\Delta u\,\mathrm dV .
+\]
+若 $\Delta u\ge0$，则 $M$ 非减，且 $M(0+)=u(p)$，故满足平均不等式。反之，由小球面平均的二阶展开，有 $M(r)-u(p)=r^2\Delta u(p)/6+o(r^2)$。除以 $r^2$ 并令 $r\downarrow0$，即得 $\Delta u(p)\ge0$。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.3.2 第二组第 4 题}{385}{396}
+设调和函数 $u$ 在光滑有界区域 $\Omega$ 上定义且具有足够的边界正则性。对 $p\in\Omega$，用边界值和外法向导数表示 $u(p)$。
+\end{lectureproblem}
+\begin{lecturesolution}
+令 $G(q)=1/|q-p|$。从 $\Omega$ 挖去以 $p$ 为中心、半径 $\varepsilon$ 的小球。在余域上 $u,G$ 都调和。因此第二 Green 恒等式给两个边界上的 $\int(G\partial_nu-u\partial_nG)$ 之和为零。在小球边界，对余域的外法向指向 $p$，故 $\partial_nG=\varepsilon^{-2}$。因为 $\partial_nu$ 在 $p$ 附近有界，第一项的积分为 $O(\varepsilon)$，第二项趋于 $-4\pi u(p)$。在原边界上，若 $r=q-p$，则 $\partial_nG=-n\cdot r/|r|^3$。令 $\varepsilon\downarrow0$ 得
+\[
+ u(p)=\frac1{4\pi}\int_{\partial\Omega}
+ \left(\frac{\partial_nu(q)}{|r|}+\frac{u(q)(n\cdot r)}{|r|^3}\right)\mathrm dS_q .
+\]
+例如 $u\in C^1(\overline\Omega)\cap C^2(\Omega)$ 可通过光滑内逼近边界得到该公式；$u\in C^2(\overline\Omega)$ 时可直接应用上述恒等式。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.3.2 第二组第 5 题}{385}{396}
+设 $u\ge0$ 在半径 $R$ 的开圆盘调和。证明对于距圆心 $p$ 为 $r<R$ 的 $x$，
+\[
+ \frac{R-r}{R+r}u(p)\le u(x)\le\frac{R+r}{R-r}u(p).
+\]
+\end{lectureproblem}
+\begin{lecturesolution}
+先取内半径 $s$ 满足 $r<s<R$。在半径 $s$ 的闭盘用 Poisson 公式。核介于 $(s-r)/(s+r)$ 与 $(s+r)/(s-r)$ 之间（分母介于 $(s-r)^2$ 与 $(s+r)^2$ 之间）。边界值非负，其周平均由平均值性质等于 $u(p)$。乘上核的两界并进行积分即得对应于 $s$ 的估计。令 $s\uparrow R$ 得所求，无需在原盘边界先赋值。
+\end{lecturesolution}
+
+\begin{lectureproblem}{26.3.2 第二组第 6 题}{385}{396}
+证明全平面上的有界调和函数是常数。
+\end{lectureproblem}
+\begin{lecturesolution}
+给函数加上一个常数使其非负，记为 $v$。固定任意两点 $p,x$、$r=|x-p|$。对以 $p$ 为中心且半径 $R>r$ 的圆盘应用上一题，得
+$(R-r)v(p)/(R+r)\le v(x)\le(R+r)v(p)/(R-r)$。令 $R\to\infty$，两界同时趋于 $v(p)$，故 $v$ 及原函数均为常数。
+\end{lecturesolution}

@@ -1,0 +1,684 @@
+\chapter{微分的逆运算——不定积分}
+\section{原函数与不定积分的概念}
+\sourcepage{302--303}
+\bookitem{定义}{6.1.1} 若 \(F'(x)=f(x)\) 在区间 \(I\) 上成立，则称 \(F\) 为 \(f\) 在 \(I\) 上的原函数。由中值定理，任意两个原函数在同一区间上相差常数。反过来，加上任意常数仍为原函数。
+\bookitem{定义}{6.1.2} 用 \(\int f(x)\dd x=F(x)+C\) 表示所有原函数。若定义域分成若干区间，积分常数可分别选取。连续函数有原函数。导数具有介值性，所以符号函数在包含零的区间上无原函数；另一方面，\(F(x)=x^2\sin(1/x)\)（\(x\ne0\)）补 \(F(0)=0\) 后，它的导数在零点不连续。若原函数可写成初等函数，则称被积函数初等可积。
+
+\paragraph{表 6.1\quad 部分初等函数积分}
+下列各原函数均须加上常数，并限制在对应的实数定义区间内。
+\[
+\begin{array}{c|c@{\qquad}c|c}
+ f(x)& F(x)& f(x)& F(x)\\ \hline
+ x^\alpha\ (\alpha\ne-1)&x^{\alpha+1}/(\alpha+1)&1/x&\log|x|\\
+ e^x&e^x&a^x\ (a>0,\ a\ne1)&a^x/\log a\\
+ \cos x&\sin x&\sin x&-\cos x\\
+ \tan x&-\log|\cos x|&\cot x&\log|\sin x|\\
+ \sec^2x&\tan x&\csc^2x&-\cot x\\
+ (a^2-x^2)^{-1/2}&\arcsin(x/a)&(a^2+x^2)^{-1}&a^{-1}\arctan(x/a)\\
+ (x^2-a^2)^{-1}&\frac1{2a}\log\left|\frac{x-a}{x+a}\right|
+ &(x^2\pm a^2)^{-1/2}&\log\left|x+\sqrt{x^2\pm a^2}\right|
+\end{array}
+\]
+根式及二次式各行取 \(a>0\)。另有
+\[
+\begin{aligned}
+ \int\sqrt{a^2-x^2}\dd x
+ &=\tfrac12[x\sqrt{a^2-x^2}+a^2\arcsin(x/a)]+C,\\
+ \int\sqrt{x^2+a^2}\dd x
+ &=\tfrac12[x\sqrt{x^2+a^2}+a^2\log(x+\sqrt{x^2+a^2})]+C .
+\end{aligned}
+\]
+双曲函数一行由 \(e^{ax}\cosh bx=(e^{(a+b)x}+e^{(a-b)x})/2\) 及相应的差得到。若 \(a^2\ne b^2\)，两个原函数依次是
+\[
+ \frac{e^{ax}(a\cosh bx-b\sinh bx)}{a^2-b^2},
+ \qquad
+ \frac{e^{ax}(a\sinh bx-b\cosh bx)}{a^2-b^2}.
+\]
+全部参数也可直接用 \(E_c(x)=e^{cx}/c\)（\(c\ne0\)）、\(E_0(x)=x\) 统一表达：两式的原函数分别为 \([E_{a+b}(x)+E_{a-b}(x)]/2\) 和 \([E_{a+b}(x)-E_{a-b}(x)]/2\)，各加任意常数。原表将双曲函数公式与三角函数公式的符号混用。
+
+\sourcepage{303}
+\bookitem{例}{6.1.1}
+\begin{enumerate}[label=(\arabic*)]
+\item \(\int |x|\dd x=x|x|/2+C\)，零点直接核对导数。
+\item \(\int \cos x/\sqrt{\sin x}\dd x=2\sqrt{\sin x}+C\)，适用于 \(\sin x>0\)。
+\item \(\int (e^x-1)^{-1}\dd x=\log|1-e^{-x}|+C\)（\(x\ne0\)），用对数求导。原印省略绝对值，只覆盖 \(x>0\)。
+\item \(\int(\sin x+\cos x)e^x\dd x=e^x\sin x+C\)，用乘积求导。
+\end{enumerate}
+
+\sourcepage{303--304}
+\bookitem{例}{6.1.2}
+\begin{enumerate}[label=(\arabic*)]
+\item \(|1+x|-|1-x|\) 的原函数是 \(\big[(1+x)|1+x|+(1-x)|1-x|\big]/2+C\)。
+\item \((2x-3)|x-2|=[2(x-2)+1]|x-2|\)，故原函数为 \(2|x-2|^3/3+(x-2)|x-2|/2+C\)。
+\item \(e^{|x|}\) 的原函数为 \(C+\sgn(x)(e^{|x|}-1)\)。零点左右导数均为 \(1\)，故拼接成立。
+\item \(\max(1,x^2)\) 在 \(|x|\le1\) 的原函数为 \(x+C\)，在 \(|x|>1\) 为 \(x^3/3+(2/3)\sgn(x)+C\)。在 \(x=\pm1\) 处函数值和一阶导数都相合。
+\end{enumerate}
+
+\sourcepage{304--305}
+\bookitem{例}{6.1.3}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(f'(x^2)=1/x\)（\(x>0\)），则 \(f'(t)=1/\sqrt t\)，故 \(f(t)=2\sqrt t+C\)（\(t>0\)）。
+\item 若 \(f'(\log x)=1\)（\(0<x\le1\)），且 \(f'(\log x)=x\)（\(x>1\)），则 \(f(t)=t+1+C\)（\(t\le0\)），\(f(t)=e^t+C\)（\(t>0\)），由连续拼接确定常数，且在 \(0\) 处左右差商都趋于 \(1\)，符合原条件。
+\item 若 \(f'(\sin^2 x)=\cos2x+\tan^2x\)（\(\cos x\ne0\)），令 \(t=\sin^2x\)，则 \(f'(t)=1-2t+t/(1-t)=-2t+1/(1-t)\)，故 \(f(t)=-t^2-\log(1-t)+C\)（\(0\le t<1\)）。
+\item \(f(e^x)=1+x\)（\(x\ge0\)）确定 \(f(t)=1+\log t\)（\(t\ge1\)）。因此若 \(\varphi(1)\ge1\)，由 \(1+\log\varphi(1)=2\) 知 \(\varphi(1)=e\)。
+若不添加值域限制，则任何 \(c<1\) 都可以是 \(\varphi(1)\)：令
+\[
+ f(t)=\begin{cases}2+t-c,&t<1,\\ 1+\log t,&t\ge1,\end{cases}
+ \qquad
+ \varphi(x)=\begin{cases}c+x+\log x-1,&0<x\le1,\\ xe^x,&x>1.\end{cases}
+\]
+在第一段 \(\varphi(x)\le c<1\)，在第二段 \(\varphi(x)>1\)。代入可核对
+\(f(\varphi(x))=1+x+\log x\) 对所有 \(x>0\) 成立。另取 \(f(t)=1+\log t\)（\(t>0\)）、
+\(\varphi(x)=xe^x\) 即可实现 \(\varphi(1)=e\)。因而原两式只将 \(\varphi(1)\) 限在 \((-\infty,1)\cup\{e\}\)。
+\end{enumerate}
+
+\sourcepage{305}
+\bookitem{例}{6.1.4}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(xf'(x^2)+g'(x)=\cos x-3x^3\)，且 \(f(x^2)+g(x)=\sin x-x^4\)（\(x\ne0\)），对第二式求导并相减，得 \(f'(x^2)=-x^2\)。于是 \(f(t)=C-t^2/2\)（\(t>0\)），\(g(x)=\sin x-x^4/2-C\)（\(x\ne0\)）。由于 \(g\) 在实轴上可导，连续性强制 \(g(0)=-C\)。代回可验证这两个函数满足两式。
+\item 若 \(x>0\) 时 \(f(x)+g(x)=x+1,\ f'(x)=g'(x)\) 且 \(f'(2x)+g'(-2x)=1-12x^2\)，则 \(f(x)=x/2+C\)（\(x>0\)）。正半轴 \(g(x)=x/2+1-C\)，负半轴有 \(g'(x)=1/2-3x^2\)，故由 \(g\) 在零点连续，负半轴的积分常数同样是 \(1-C\)，得到 \(g(x)=x/2-x^3+1-C\)（\(x\le0\)）。两侧差商在零点均趋于 \(1/2\)，所得 \(g\) 在全实轴可微。代入三条约束逐一成立。
+\end{enumerate}
+
+\sourcepage{305--306}
+\bookitem{例}{6.1.5}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(F'=f>0\) 且 \(2xF(x)=f(x)\)（\(x>0\)），则 \(F>0,\ (\log F)'=2x\)。故 \(F=Ce^{x^2}\) 且 \(f=2Cxe^{x^2}\)，\(C>0\)。
+\item 若 \(G'=g\)、\(f>0\) 且 \(\int gf\,\dd x=2x+C\)，则 \(gf=2\)，所以 \(\int f^{-1}\dd x=G/2+C\)，其中 \(f^{-1}\) 在此表示倒数。
+\item 若 \(f''=af,\ g''=bg,\ a\ne b\)，则 \((f'g-fg')'=(a-b)fg\)，故 \(\int fg\,\dd x=(f'g-fg')/(a-b)+C\)。
+\item 若 \(f\) 有可微反函数 \(h\)，且 \(F'=f\)，则 \((xh(x)-F(h(x)))'=h(x)\)。故 \(\int h(x)\dd x=xh(x)-F(h(x))+C\)。
+\end{enumerate}
+
+\sourcepage{306}
+\bookitem{例}{6.1.6}
+\begin{enumerate}[label=(\arabic*)]
+\item 单调函数的间断只能是跳跃，导数的介值性排除这种间断；若在端点取单侧导数，同样可由单侧中值定理排除端点跳跃。因此单调且有原函数的 \(f\) 连续。
+\item 周期函数的原函数未必周期，例如 \(f=1+\cos x,\ F=x+\sin x\)。若 \(f\) 为奇函数且 \(F'=f\)，则 \(F(x)-F(-x)\) 导数为零，并在原点取零，故 \(F\) 为偶函数。
+\item 若 \(f\) 在 \(c\) 连续，且两侧原函数 \(F_1,F_2\) 在 \(c\) 的单侧极限为 \(A,B\)，则取 \(F=F_1\)（\(x<c\)）、\(F(c)=A\)、\(F=F_2-B+A\)（\(x>c\)）。左右差商由中值定理趋于 \(f(c)\)，故 \(F'=f\)。
+\end{enumerate}
+
+\sourcepage{307}
+\bookitem{例}{6.1.7}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(f(x+y)=f(x)+f(y)+2xy\)，则 \(f(0)=0\)，对 \(y\) 在零点求导得 \(f'(x)=f'(0)+2x\)。因此 \(f(x)=x^2+f'(0)x\)，直接代入可验证。
+\item 若 \(f(a)=f(b)=0\)，且 \(f\) 在 \([a,b]\) 连续、内部可导，则对任一连续 \(\varphi\)，令 \(\Phi'=\varphi\)。由 Rolle 定理，\(e^{\Phi}f\) 的导数在某内点 \(\xi\) 为零，故 \(f'(\xi)+\varphi(\xi)f(\xi)=0\)。
+\end{enumerate}
+
+\sourcepage{307--308}
+\bookitem{例}{6.1.8}
+\begin{enumerate}[label=(\arabic*)]
+\item 若多项式 \(P\) 与所有多项式 \(Q\) 交换复合，取 \(Q\equiv t\)（任意常数）即得 \(P(t)=t\)。若先照原解取平移多项式，只能得到 \(P(x)=x+C\)，还可取 \(Q\equiv0\) 得 \(P(0)=0\)。
+\item 若 \(f'((x+y)/2)=[f(y)-f(x)]/(y-x)\)，则 \(f(t+h)-f(t-h)=2h f'(t)\)（\(h\ne0\)）。固定任一 \(h\ne0\)，右侧解出的 \(f'(t)\) 是两个可导函数的差除以常数，因此 \(f'\) 也可导。这一步补足了原解两次对 \(h\) 求导所需的正则性。先对 \(h\) 求导得 \(f'(t+h)+f'(t-h)=2f'(t)\)，再求导得 \(f''(t+h)=f''(t-h)\)。任意两个不同实数都可写成 \(t+h,t-h\)，故 \(f''\) 为常数。积分得 \(f(x)=ax^2+bx+c\)，代入恒等式验证充分性。
+\item 若 \(f\not\equiv0,\ f(x)f(y)=f(\sqrt{x^2+y^2})\)，且 \(f\) 光滑、\(\lim_{|x|\to\infty}f(x)=0\)，则取一个非零函数值可得 \(f(0)=1\) 且 \(f\) 为偶函数。令 \(g(t)=f(\sqrt t)\)（\(t\ge0\)），则 \(g(s+t)=g(s)g(t)\)。\(g(t)=g(t/2)^2\) 且 \(g\) 无零点，否则反复折半与 \(g(0)=1\) 矛盾。由于 \(g\) 连续且为正，\(\log g\) 是 \([0,\infty)\) 上的连续加性函数：它在非负有理数 \(t\) 上等于 \(t\log g(1)\)，从而在整个半轴上也有此式。故 \(f(x)=e^{x^2\log g(1)}\)，衰减条件要求 \(\log g(1)<0\)。反过来每个 \(f(x)=e^{-\alpha x^2}\)（\(\alpha>0\)）由指数加法直接满足两条条件。
+\end{enumerate}
+
+\sourcepage{308--309}
+\bookitem{例}{6.1.9}
+\begin{enumerate}[label=(\arabic*)]
+\item 若二次可导的实函数满足 \(f(x)^2-f(y)^2=f(x+y)f(x-y)\)，则 \(f(0)=0\)。先对 \(x\) 再对 \(y\) 求导得 \(f''(u)f(v)=f(u)f''(v)\)（\(u=x+y,\ v=x-y\)）。若 \(f\not\equiv0\)，则 \(f''=\lambda f\)。由 \(f(0)=0\)，当 \(\lambda>0\) 时 \(f(x)=C\sinh(\sqrt\lambda\,x)\)，当 \(\lambda=0\) 时 \(f(x)=Cx\)，当 \(\lambda<0\) 时 \(f(x)=C\sin(\sqrt{-\lambda}\,x)\)。各解及零解均由相应加法公式验证。原印在 \(\lambda>0\) 时误写为正弦。
+\item 设 \(f,g\) 在零点可导，且对任意实数 \(x,y\)，分母 \(1-f(x)f(y)\ne0\)，满足
+\[
+ f(x+y)=f(x)+\frac{f(y)g(x)}{1-f(x)f(y)},\qquad
+ g(x+y)=\frac{g(x)g(y)}{1-f(x)f(y)} .
+\]
+若 \(g\equiv0\)，则 \(f\equiv C\)，并须 \(C^2\ne1\)。否则取 \(g(x)\ne0\) 再置 \(y=0\)，得 \(f(0)=0,\ g(0)=1\)。置 \(y=-x\) 可知 \(g\) 无零点。对 \(y\) 在零点求导得 \(f'=cg,\ g'=(d+cf)g\)，其中 \(c=f'(0),d=g'(0)\)。因分母非零，取 \(x=y\) 得 \(f(x)\ne\pm1\)，故由连续性有 \(|f|<1\)。由 \(g(0)=1\)、连续性及无零点，知 \(g>0\)。若 \(c\ne0\)，则 \([g-(d/c)f-f^2/2]'=0\)，在零点取值得 \(g=1+(d/c)f+f^2/2\)。令 \(q=\sgn(d/c)\)（若 \(d=0\) 则取 \(q=1\)），沿 \(x=q\sgn(c)t\)（\(t\ge0\)）观察 \(F(t)=qf(x)\)。有 \(F(0)=0\) 且 \(F'=|c|g(x)>0\)，因而 \(F(t)\ge0\)。代回 \(g\) 得 \(F'\ge|c|\)，从而 \(F(t)\ge |c|t\)，与 \(|f|<1\) 矛盾。故 \(c=0\)，得到 \(f\equiv0,\ g(x)=e^{dx}\)。这些解均满足两式。
+\end{enumerate}
+
+\section{积分法法则}
+\subsection{不定积分运算的初等性质}
+\sourcepage{309--310}
+\bookitem{性质}{6.2.1--6.2.3} 原函数可逐项相加、乘常数及平移，均由相应的求导公式得到。被积函数乘零时，原函数仍是任意常数。
+\bookitem{性质}{6.2.4} 当 \(f\) 可微且 \(f\ne0\) 时，\(\int f'/f=\log|f|+C\)。当 \(f>0\) 时，\(\int f'/\sqrt f=2\sqrt f+C\)，且 \(\int f'\sqrt f=2f^{3/2}/3+C\)。原印最后一式的被积函数漏印 \(f'\)。
+
+\bookitem{例}{6.2.1}
+记 \(u=x+1/2,\ c=\sqrt{7/12}\)。配方后 \(3x^2+3x-1=3(u^2-c^2)\)，\(x^2-5x+7=(x-5/2)^2+3/4\)。第一问须排除 \(u=\pm c\)，第二问要求 \(|u|>c\)，第三问在全实轴成立。积分常数可在定义域的各连通区间上独立选择。故
+\[
+\begin{aligned}
+ \int \frac{\dd x}{3x^2+3x-1}
+ &=\frac{1}{\sqrt{21}}\log\left|\frac{u-c}{u+c}\right|+C,\\
+ \int \frac{\dd x}{\sqrt{3x^2+3x-1}}
+ &=\frac1{\sqrt3}\log\left|u+\sqrt{u^2-c^2}\right|+C,\\
+ \int \frac{\dd x}{x^2-5x+7}
+ &=\frac2{\sqrt3}\arctan\frac{2x-5}{\sqrt3}+C .
+\end{aligned}
+\]
+
+\sourcepage{310--311}
+\bookitem{例}{6.2.2}
+\begin{enumerate}[label=(\arabic*)]
+\item \(\int(a^x-a^{-x})/(a^x+a^{-x})\dd x=\log(a^x+a^{-x})/\log a+C\)（\(a>0,\ a\ne1\)）。\(a=1\) 时被积函数恒为零，其原函数为任意常数。
+\item \(\int(\log x+1)/(1+x\log x)\dd x=\log|1+x\log x|+C\)（\(x>0\)）。实际上 \(x\log x\) 在 \(x=e^{-1}\) 处取得最小值 \(-1/e\)，故分母始终为正，对数中的绝对值可省略。
+\item 原解对应 \(\sin2x/(a^2\sin^2x+b^2\cos^2x)\)，其原函数为 \(\log(a^2\sin^2x+b^2\cos^2x)/(a^2-b^2)+C\)。若按原印分母末项 \(b^2\cos x\)，置 \(t=\cos x\)，则积分为 \(\int -2t/Q(t)\dd t\)，其中 \(Q(t)=a^2(1-t^2)+b^2t\)，且以下各式在原被积函数有定义的区间上使用。若 \(a=0\)，原题的 \(a^2\ne b^2\) 保证 \(b\ne0\)，结果为 \(-2\cos x/b^2+C\)。若 \(a\ne0\)，设 \(r_\pm=(b^2\pm\sqrt{b^4+4a^4})/(2a^2)\)。利用 \(Q(t)=-a^2(t-r_+)(t-r_-)\)，把 \(t/[(t-r_+)(t-r_-)]\) 拆成 \([r_+/(t-r_+)-r_-/(t-r_-)]/(r_+-r_-)\)，得到
+\[
+ \frac{2}{a^2(r_+-r_-)}
+ \left[r_+\log|t-r_+|-r_-\log|t-r_-|\right]+C .
+\]
+\item 令 \(u=x+1\)，则 \(\int(x-1)/\sqrt{2-2x-x^2}\dd x=-\sqrt{3-u^2}-2\arcsin(u/\sqrt3)+C\)。
+\item \(\int(3x-1)\sqrt{3x^2-2x+7}\dd x=(3x^2-2x+7)^{3/2}/3+C\)，由链式法则。
+\end{enumerate}
+
+\sourcepage{311--312}
+\bookitem{例}{6.2.3}
+\begin{enumerate}[label=(\arabic*)]
+\item \((\tan x-\sec x)^2=2\sec^2x-1-2\sec x\tan x\)，故原函数为 \(2\tan x-x-2\sec x+C\)。
+\item \(\sin^4x=(3-4\cos2x+\cos4x)/8\)，积分得 \(3x/8-\sin2x/4+\sin4x/32+C\)。
+\item \(\sin^4x/\cos^2x=\sec^2x-2+\cos^2x\)，积分得 \(\tan x-3x/2+\sin2x/4+C\)。
+\item 将 \((e^x+e^{-2x})^3\) 展开，得原函数 \(e^{3x}/3+3x-e^{-3x}-e^{-6x}/6+C\)。
+\item 对 \(\sin(mx)\cos(nx)\) 使用积化和差。当 \(m\ne\pm n\) 时原函数为 \(-\tfrac12[\cos((m+n)x)/(m+n)+\cos((m-n)x)/(m-n)]+C\)。若 \(n=\pm m,\ m\ne0\)，为 \(-\cos(2mx)/(4m)+C\)；\(m=n=0\) 时为常数。
+\item \((e^x-e^{-x})\sin x\) 的原函数为 \([e^x(\sin x-\cos x)+e^{-x}(\sin x+\cos x)]/2+C\)，直接求导验证。
+\end{enumerate}
+
+\sourcepage{312}
+\bookitem{例}{6.2.4}
+\begin{enumerate}[label=(\arabic*)]
+\item \(\sqrt{x(x+1)}/(\sqrt x+\sqrt{x+1})\) 有理化为 \((x+1)\sqrt x-x\sqrt{x+1}\)。故原函数为 \(2x^{5/2}/5+2x^{3/2}/3-2(x+1)^{5/2}/5+2(x+1)^{3/2}/3+C\)。
+\item 对 \(n\ge1\)，\(1/[x(x^n+1)]=1/x-x^{n-1}/(x^n+1)\)。故原函数为 \(\log|x|-n^{-1}\log|x^n+1|+C\)。
+\end{enumerate}
+
+\sourcepage{313}
+\bookitem{例}{6.2.5}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(f(x^2-1)=\log(x^2/(x^2-2))\)，则在 \(u=x^2-1>1\) 上确定 \(f(u)=\log((u+1)/(u-1))\)。若 \(f\) 的定义域取为 \((1,\infty)\)，或明确要求 \(\varphi(t)>1\)，则在 \(t>1\) 上由 \(f(\varphi(t))=\log t\) 唯一得到 \(\varphi(t)=(t+1)/(t-1)\)，所以 \(\int\varphi(t)\dd t=t+2\log(t-1)+C\)。若容许 \(f\) 在 \(u\le1\) 上另行定义，原等式也容许别的答案。例如令 \(f(u)=1-u\)（\(u\le1\)），同时在 \(u>1\) 上保留上述公式。取 \(\varphi(t)=1-\log t\)（\(t>1\)），则 \(\varphi(t)<1\) 且 \(f(\varphi(t))=\log t\)，其原函数为 \(2t-t\log t+C\)。
+\item 由 \(\tan t=\cot t-2\cot(2t)\)，直接裂项得 \(\sum_{k=1}^n 2^{-k}\tan(x/2^k)=2^{-n}\cot(x/2^n)-\cot x\)。当 \(x\notin\pi\mathbb Z\) 时上述余切式直接成立。若 \(x=m\pi\) 且 \(m\) 是 \(2^n\) 的倍数，则每个正切项都为零，\(S_n(x)=0\)，这也给出右式的连续延拓。若 \(m\) 不是 \(2^n\) 的倍数，写 \(m=2^j q\)（\(q\) 为奇数，\(0\le j<n\)），则第 \(j+1\) 项无定义。
+\end{enumerate}
+
+\subsection{换元积分法}
+\sourcepage{313--314}
+\bookitem{定理}{6.2.1} 设 \(F'=f\) 于区间 \(J\)，\(\varphi:I\to J\) 可微。由链式法则，\(\int f(\varphi(x))\varphi'(x)\dd x=F(\varphi(x))+C\)。此公式不要求 \(\varphi\) 单射或 \(\varphi'\) 处处非零。
+\bookitem{定理}{6.2.2} 设 \(\varphi:I\to J\) 连续、满射，在 \(I\) 的内部可微，且内部各点 \(\varphi'\ne0\)。由中值定理，\(\varphi\) 单射。写 \(\psi=\varphi^{-1}\)，由反函数求导公式，\(J\) 的内部有 \(\psi'(x)=1/\varphi'(\psi(x))\)。若 \(G'(t)=f(\varphi(t))\varphi'(t)\)，则 \((G\circ\psi)'=f\) 于 \(J\) 的内部，故 \(\int f(x)\dd x=G(\psi(x))+C\)。若要把此结论延至包含的端点，并在那里解释原函数导数，则对 \(\varphi\) 采用相应的非零单侧导数，反函数求导与链式法则也采用同侧极限。
+
+\sourcepage{314--315}
+\bookitem{例}{6.2.6}
+\begin{enumerate}[label=(\arabic*)]
+\item 对 \((x^4+x)^{-1}\)，置 \(t=x^3\)，得原函数 \(\tfrac13\log|x^3/(1+x^3)|+C\)。
+\item 对 \(x/\sqrt{1-4x^4}\)，置 \(t=2x^2\)，得 \(\tfrac14\arcsin(2x^2)+C\)。直接求导可知该式在整个 \((-1/\sqrt2,1/\sqrt2)\) 上成立，包括换元导数为零的 \(x=0\)。
+\item 对 \(1/(x^4\sqrt{1+x^2})\)，置 \(u=x/\sqrt{1+x^2}\)，积分化为 \(\int(u^{-4}-u^{-2})\dd u\)，故原函数为 \((2x^2-1)\sqrt{1+x^2}/(3x^3)+C\)。
+\item 对 \(1/(e^x+e^{x/2})\)，置 \(t=e^{-x/2}\)，得到 \(-2\int t/(1+t)\dd t=-2t+2\log(1+t)+C\)。原印中间式漏了对数前的 \(2\)。由 \(1+t=t(1+e^{x/2})\)，也可把结果写成 \(-2e^{-x/2}-x+2\log(1+e^{x/2})+C\)。
+\item 对 \((x^2+1)/\sqrt{x^6-7x^4+x^2}\)，令 \(t=x-1/x\)。由根式等于 \(x^2\sqrt{t^2-5}\)，得 \(\log|t+\sqrt{t^2-5}|+C\)。条件是 \(x\ne0\)、\(|x-1/x|>\sqrt5\)，各连通分支的积分常数独立。
+\item 对 \(1/(x\sqrt{x^2-1})\)（\(|x|>1\)），可取 \(\arccos(1/|x|)+C\)。因为 \((1/|x|)'=-\sgn(x)/x^2\) 且 \(\sqrt{1-1/x^2}=\sqrt{x^2-1}/|x|\)，求导得到
+\[
+ \frac{\sgn(x)}{|x|\sqrt{x^2-1}}=\frac{1}{x\sqrt{x^2-1}}.
+\]
+两段的积分常数可独立选取。原式 \(\arccos(1/x)\) 的导数在负半轴符号相反。
+\item 对 \(x(1-x)^n\)（\(n\ge0\) 为整数），置 \(t=1-x\)，得 \(-t^{n+1}/(n+1)+t^{n+2}/(n+2)+C\)。
+\item 对 \((1+x)/[x(1+xe^x)]\)，置 \(t=1+xe^x\)，得 \(\int\dd t/[t(t-1)]=\log|(t-1)/t|+C\)。因 \(xe^x\ge-1/e\)，原定义域只排除 \(0\)。换元的导数在 \(-1\) 为零，但回代后的式子在此仍可求导，故负半轴只需一个积分常数。
+\end{enumerate}
+
+\sourcepage{315--316}
+\bookitem{例}{6.2.7}
+\begin{enumerate}[label=(\arabic*)]
+\item \(\int\dd x/(x\log x)=\log|\log x|+C\)，由 \(t=\log x\)。
+\item \(\int \sec x\csc x/\log(\tan x)\,\dd x=\log|\log(\tan x)|+C\)，因 \((\log(\tan x))'=\sec x\csc x\)。在 \(\tan x>0,\ \tan x\ne1\) 的区间使用。
+\item \(\int\dd x/(x\log x\,\log\log x)=\log|\log\log x|+C\)（\(x>1,\ x\ne e\)）。
+\item 对 \(1/[x^8(1+x^2)]\)（\(x\ne0\)），置 \(t=1/x\)，故 \(\dd x=-t^{-2}\dd t\)，得到 \(-\int t^8/(1+t^2)\dd t\)。利用 \(t^8/(1+t^2)=t^6-t^4+t^2-1+1/(1+t^2)\)，得原函数 \(-t^7/7+t^5/5-t^3/3+t-\arctan t+C\)。
+\end{enumerate}
+
+\sourcepage{316--318}
+\bookitem{例}{6.2.8}
+\begin{enumerate}[label=(\arabic*)]
+\item \(\int\csc x\,\dd x=\log|\tan(x/2)|+C\)，由半角换元。
+\item \(\int\sec x\,\dd x=\log|\tan(x/2+\pi/4)|+C\)，亦可对上一式平移。
+\item \(\int\cos x/\sqrt{\cos2x}\,\dd x=\arcsin(\sqrt2\sin x)/\sqrt2+C\)，由 \(t=\sqrt2\sin x\)。
+\item \(\int(\tan x)^{1/4}/\sin^2x\,\dd x=-4(\cot x)^{3/4}/3+C\)，在 \(\tan x>0\) 的定义区间用 \(t=\cot x\)。
+\item \(\int\dd x/(3\cos^2x+4\sin^2x)=\arctan(2\tan x/\sqrt3)/(2\sqrt3)+C\)，在 \(\tan x\) 有定义的区间用 \(t=\tan x\)。要在整个实轴得到一个原函数，若 \(k\pi-\pi/2<x<k\pi+\pi/2\)，把主值反正切替换为 \(\arctan(2\tan x/\sqrt3)+k\pi\)。在分界点取共同极限。由于两侧导数都等于连续的被积函数，中值定理给出分界点的导数也是该函数值。
+\item 对 \(\sqrt{1+\cos x}/\sin x\)，在每个定义区间置 \(\sigma=\sgn(\cos(x/2))\)，则被积函数等于 \(\sigma/(\sqrt2\sin(x/2))\)，原函数为 \(\sigma\sqrt2\log|\tan(x/4)|+C\)。原解开平方时漏了绝对值。
+\item \(\int \sin x/(1+\sin x)\dd x=x+\cos x/(1+\sin x)+C\)，由 \((\cos x/(1+\sin x))'=-1/(1+\sin x)\) 直接核验，且公式覆盖 \(\sin x=1\) 的点。在 \(\cos x\ne0\) 时，原书的 \(-\tan x+1/\cos x\) 等于 \((1-\sin x)/\cos x=\cos x/(1+\sin x)\)，所以改写只填补了可去点。
+\item \(\int\dd x/(\sin2x+2\sin x)=\tfrac14\log|\tan(x/2)|+\tfrac18\tan^2(x/2)+C\)，令 \(t=\tan(x/2)\)，利用 \(\sin2x+2\sin x=4\sin x\cos^2(x/2)\)，被积式化为 \((1+t^2)\dd t/(4t)\)。
+\end{enumerate}
+
+\sourcepage{318--319}
+\bookitem{例}{6.2.9}
+\begin{enumerate}[label=(\arabic*)]
+\item \(\int\dd x/(2+\cos^2x)=\arctan(\sqrt{2/3}\tan x)/\sqrt6+C\)，在每个 \(\tan x\) 的定义区间计算后，按例 6.2.8(5) 的办法给反正切加上 \(k\pi\) 并连续拼接，覆盖整个实轴。
+\item \(\int\dd x/(\sin(2x)\cos x)=1/(2\cos x)+\tfrac12\log|\tan(x/2)|+C\)，由 \(1/(2\sin x\cos^2x)=(\sin x/\cos^2x+1/\sin x)/2\)。
+\item 令 \(u=x/2+\pi/4\)、\(\sigma=\sgn(\sin u)\)。对 \(\sin x/\sqrt{1+\sin x}\)，其原函数为
+\[
+ \sigma\left[2\sin(x/2)-2\cos(x/2)-\sqrt2\log|\tan(u/2)|\right]+C.
+\]
+这是将被积函数拆成 \(\sqrt{1+\sin x}-(1+\sin x)^{-1/2}\)，并用 \(\sqrt{1+\sin x}=\sqrt2|\sin u|\) 得出的。
+\item 对 \((\sin x-\cos x)/\sqrt{\sin2x}\)，令 \(t=\sin x+\cos x\)，则原函数为 \(-\log|t+\sqrt{t^2-1}|+C\)，绝对值使公式也适用于 \(t<-1\)。
+\item 对 \(1/(\sin^3x+3\sin x)\)，置 \(t=\cos x\)，得到 \(-\int\dd t/[(1-t^2)(4-t^2)]\)。部分分式积分得
+\[
+ \tfrac16\log\left|\frac{1-t}{1+t}\right|-\tfrac1{12}\log\frac{2-t}{2+t}+C.
+\]
+\item 对 \(\sin2x/(1+e^{\sin^2x})\)，令 \(t=\sin^2x\)，则原函数为 \(-\log(1+e^{-t})+C\)。
+\end{enumerate}
+
+\sourcepage{319--320}
+\bookitem{例}{6.2.10}
+\begin{enumerate}[label=(\arabic*)]
+\item \(\int\sin x\sin2x\sin3x\,\dd x=3\sin^4x/2-4\sin^6x/3+C\)，由 \(t=\sin x\)。
+\item 对 \(\cos2x/[(1-\sin x)(1-\cos x)]\)，令 \(u=\sin x+\cos x\)，有 \(\cos2x=u u'\) 且 \((1-\sin x)(1-\cos x)=(u-1)^2/2\)。故原函数为 \(2\log|u-1|-2/(u-1)+C\)。它直接覆盖 \(\sin x=0\) 或 \(\cos x=0\) 而 \(u\ne1\) 的点；原书拆分后出现的额外零分母可由此消去。
+\item 对 \(1/[\sin(x+a)\sin(x+b)]\)，当 \(\sin(a-b)\ne0\) 时原函数为 \([\log|\sin(x+b)|-\log|\sin(x+a)|]/\sin(a-b)+C\)，由余切之差得出。若 \(a-b=k\pi\)，原函数为 \(-(-1)^k\cot(x+b)+C\)。
+\item 令 \(D=\sqrt2+\sin x+\cos x\)。由 \(\sin x=(D-D'-\sqrt2)/2\)，并以 \(u=x/2-\pi/8\) 写 \(D=2\sqrt2\cos^2u\)，得
+\[
+ \int\frac{\sin x}{D}\dd x
+ =x/2-\tfrac12\log D-\tfrac12\tan(x/2-\pi/8)+C .
+\]
+\end{enumerate}
+
+\sourcepage{320--321}
+\bookitem{例}{6.2.11}
+\begin{enumerate}[label=(\arabic*)]
+\item \(F'=f\)、\(F(1)=\sqrt2\pi/4\)，且 \(fF=\arctan\sqrt x/[\sqrt x(1+x)]\)（\(x>0\)）。积分得 \(F^2/2=(\arctan\sqrt x)^2+C\)，由初值 \(C=0\)，\(\arctan\sqrt x>0\) 使 \(F\) 在 \((0,\infty)\) 无零点；由 \(F(1)>0\) 和连续性知应取正支 \(F(x)=\sqrt2\arctan\sqrt x\)，故 \(f(x)=1/[\sqrt{2x}(1+x)]\)。
+\item 若正的连续函数 \(f\) 在 \(\mathbb R\) 上有原函数 \(F\)，且 \(F^3\) 是 \(f^3\) 的原函数，对该等式求导得 \(3F^2 f=f^3\)。因为 \(f>0\)，所以 \(f^2=3F^2\) 且 \(F'\!=f>0\)。\(F\) 无零点，故符号固定。若 \(F>0\)，有 \(F=Ce^{\sqrt3x}\)（\(C>0\)）；若 \(F<0\)，有 \(F=-Ce^{-\sqrt3x}\)（\(C>0\)）。因此 \(f(x)=A e^{\pm\sqrt3 x}\)，\(A>0\)，两个分支都可直接验证。
+\item 若可微的 \(f\) 在全实轴满足 \(f(x+y)=(f(x)+f(y))/(1-f(x)f(y))\)，令 \(y=0\) 得 \(f(0)=0\)，再对 \(y\) 求导得 \(f'=f'(0)(1+f^2)\)。故 \(\arctan f(x)=f'(0)x\)。因为左侧有界，必有 \(f'(0)=0\)，故全实轴上的唯一解为零。原印的非零正切分支只能局部使用。
+\end{enumerate}
+
+\sourcepage{321--322}
+\bookitem{例}{6.2.12}
+\begin{enumerate}[label=(\arabic*)]
+\item 设 \(y(x-y)^2=x\)，取 \(t=x-y\)，得 \(y=t/(t^2-1),\ x=t^3/(t^2-1)\)。方程排除 \(t=\pm1\)。对 \(x(t)\) 求导得 \(x'(t)=t^2(t^2-3)/(t^2-1)^2\)，而 \(x-3y=t(t^2-3)/(t^2-1)\)。在原分母非零的分支上求商，得 \(\int\dd x/(x-3y)=\int t\,\dd t/(t^2-1)=\tfrac12\log|t^2-1|+C\)。
+\item 设 \((x^2+y^2)^2=2a^2(x^2-y^2)\)，且 \(a\ne0\)。在被积函数有定义的分支上 \(y\ne0\)，而 \(x=0\) 会迫使 \(y=0\)。取 \(t=y/x\)，则 \(0<|t|<1\) 且 \(x^2=2a^2(1-t^2)/(1+t^2)^2\)。对这个等式取对数微分，得 \(\dd x/x=[-t/(1-t^2)-2t/(1+t^2)]\dd t\)，该式同时适用于 \(x>0\) 与 \(x<0\)。再用 \(x^2+y^2+a^2=a^2(3-t^2)/(1+t^2)\)，原积分 \(\int\dd x/[y(x^2+y^2+a^2)]\) 化为 \(a^{-2}\int \dd t/(t^2-1)\)，故为 \((2a^2)^{-1}\log|(x-y)/(x+y)|+C\)。
+\item 设 \(y^2(x-y)=x^2\)，在原分母非零处有 \(x\ne0\)。取 \(t=y/x\)，得 \(x=1/[t^2(1-t)]\)、\(y=1/[t(1-t)]\)。求导得 \(\dd x=(3t-2)\dd t/[t^3(1-t)^2]\)，故 \(\dd x/y^2=(3-2/t)\dd t\)，原函数为 \(3y/x-2\log|y/x|+C\)。在 \(t=2/3\) 处 \(x'(t)=0\)，对应 \((x,y)=(27/4,9/2)\)。若所取实分支含此端点，原函数和被积函数的值均有连续延拓，原函数在该端点的单侧导数由中值定理给出，仍等于 \(1/y^2\)。
+\end{enumerate}
+
+\sourcepage{322}
+\bookitem{例}{6.2.13}
+记 \(R_0(x)=x,\ R_{n+1}(x)=\sqrt{2+R_n(x)}\)，求 \(\int R_n(x)\dd x\)（\(n\ge1\)）。实定义域为 \(x\ge-2\)。在 \(-2\le x\le2\) 令 \(t=\arccos(x/2)\in[0,\pi]\)，半角余弦取非负支，反复使用半角公式得 \(R_n(x)=2\cos(t/2^n)\)。写 \(q=2^{-n}\)，积分为
+\[
+ \frac{2\cos((1+q)t)}{1+q}+\frac{2\cos((1-q)t)}{1-q}+C ,
+\]
+因为 \(-4\sin t\cos(qt)=-2[\sin((1+q)t)+\sin((1-q)t)]\)。原解误写为两项相减。对 \(x>2\)，取 \(t=\operatorname{arcosh}(x/2)\)，则 \(R_n(x)=2\cosh(qt)\)，原函数为 \(2\cosh((1+q)t)/(1+q)+2\cosh((1-q)t)/(1-q)+C\)。取同一个 \(C\)，两式在 \(x=2\) 的极限值相同。两侧导数都是 \(R_n(x)\)，且 \(R_n\) 连续，所以由中值定理，拼接后的函数在 \(2\) 处也可导，导数为 \(R_n(2)=2\)。在左端点 \(-2\) 可同样核对右导数。
+
+\sourcepage{322--323}
+\subsection{分部积分法}
+由 \((uv)'=u'v+uv'\)，若 \(vu'\) 在相应区间上有原函数，则
+\[
+ \int uv'\,\dd x=uv-\int vu'\,\dd x.
+\]
+选择 \(u\) 时，常优先考虑求导后会简化的因子，如对数、反三角函数和多项式。
+
+\sourcepage{323--324}
+\bookitem{例}{6.2.14}
+求下列不定积分。每个结果都在被积函数的定义区间上取积分常数。
+\begin{enumerate}[label=(\arabic*)]
+\item \(\int\log x\,\dd x=x\log x-x+C\)，以 \(u=\log x,\ \dd v=\dd x\) 分部积分。
+\item \(\int xe^x\,\dd x=(x-1)e^x+C\)，以 \(u=x,\ \dd v=e^x\dd x\) 分部积分。
+\item 对 \(\int\log(1+\sqrt x)\,\dd x\)，分部后余项为 \(-\tfrac12\int[1-(1+\sqrt x)^{-1}]\dd x\)。令 \(t=\sqrt x\)，得 \(\int\dd x/(1+\sqrt x)=2[t-\log(1+t)]+C\)，故结果为 \((x-1)\log(1+\sqrt x)-x/2+\sqrt x+C\)。
+\item 对 \(\int(\log x/x)^2\,\dd x\)，两次以 \(x^{-2}\dd x=-\dd(1/x)\) 分部，得 \(-[(\log x)^2+2\log x+2]/x+C\)。
+\item 记 \(s=\sqrt{1+x^2}\)。\(\int x\log x\,\dd x/s=s\log x-\int s\,\dd x/x\)，而 \([s+\log((s-1)/x)]'=s/x\)（\(x>0\)），故结果为 \(s(\log x-1)-\log((s-1)/x)+C\)。
+\item 对 \(\int\log(x^2-1)\,\dd x/\sqrt{x+1}\)，令 \(t=\sqrt{x+1}>\sqrt2\)，得 \(2\int[2\log t+\log(t-\sqrt2)+\log(t+\sqrt2)]\dd t\)。用 \(\int\log u\,\dd u=u\log u-u+C\) 对三项积分并整理，得
+\[
+ 2t[\log(x^2-1)-4]+2\sqrt2\log\frac{t+\sqrt2}{t-\sqrt2}+C .
+\]
+\item 对 \(\int e^{\sqrt x}\,\dd x\)，置 \(t=\sqrt x\)，再对 \(2\int te^t\,\dd t\) 分部，得 \(2(\sqrt x-1)e^{\sqrt x}+C\)。
+\end{enumerate}
+
+\sourcepage{324--325}
+\bookitem{例}{6.2.15}
+\begin{enumerate}[label=(\arabic*)]
+\item \(\int x\cos x\,\dd x=x\sin x+\cos x+C\)。
+\item 对 \(\int(2x+3x^2)\arctan x\,\dd x\)，以 \(\dd v=\dd(x^2+x^3)\) 分部，余下的有理函数为 \(x+1-(x+1)/(1+x^2)\)。结果为
+\[
+ (x^2+x^3+1)\arctan x+\tfrac12\log(1+x^2)-x^2/2-x+C .
+\]
+\item 以 \(-\dd\sqrt{1-x^2}=x\,\dd x/\sqrt{1-x^2}\) 分部，得
+\(\int x\arcsin x\,\dd x/\sqrt{1-x^2}=x-\sqrt{1-x^2}\arcsin x+C\)。
+\item 对 \(\int x^{-3}\arctan x\,\dd x\)，以 \(\dd v=x^{-3}\dd x\) 分部。余项为 \(\tfrac12\int(x^{-2}-(1+x^2)^{-1})\dd x\)，故结果为 \(-\frac{1+x^2}{2x^2}\arctan x-\frac1{2x}+C\)。
+\item 对 \(\int x\arctan x\,\dd x/(1-x^2)^{3/2}\)，以 \(v=(1-x^2)^{-1/2}\) 分部。余项为 \(\int \dd x/[(1+x^2)\sqrt{1-x^2}]\)。先令 \(x=\sin\theta\)、\(-\pi/2<\theta<\pi/2\)，再令 \(t=\tan\theta\)，则 \(\sqrt{1-x^2}=\cos\theta>0\)，余项化成 \(\int\dd t/(1+2t^2)\)。故在整个 \((-1,1)\) 上可取
+\[
+ \frac{\arctan x}{\sqrt{1-x^2}}
+ -\frac1{\sqrt2}\arctan\frac{\sqrt2x}{\sqrt{1-x^2}}+C.
+\]
+\item 置 \(t=\arccos x\)，则 \(\int e^{\arccos x}\,\dd x=-\int e^t\sin t\,\dd t\)，故结果为 \(\frac12(x-\sqrt{1-x^2})e^{\arccos x}+C\)。
+\item 令 \(t=\arccos x\)，以 \(\dd v=\dd x\) 分部，再利用 \(\dd\sqrt{1-x^2}=-x\,\dd x/\sqrt{1-x^2}\)，得
+\(\int(\arccos x)^2\dd x=xt^2-2t\sqrt{1-x^2}-2x+C\)。
+\end{enumerate}
+
+\sourcepage{325--326}
+\bookitem{例}{6.2.16}
+\begin{enumerate}[label=(\arabic*)]
+\item 对 \(\int\log(\sin x)\csc^2x\,\dd x\)，以 \(v=-\cot x\) 分部，余项为 \(\int(\csc^2x-1)\dd x\)。故结果为 \(-\cot x[1+\log(\sin x)]-x+C\)，其中 \(\sin x>0\)。
+\item 对 \(\int\sin(\log x)\,\dd x\)，令 \(t=\log x\)，两次分部求得 \(\int e^t\sin t\,\dd t=e^t(\sin t-\cos t)/2+C\)。换回即 \(x[\sin(\log x)-\cos(\log x)]/2+C\)。
+\end{enumerate}
+
+\sourcepage{326--327}
+\bookitem{例}{6.2.17}
+\begin{enumerate}[label=(\arabic*)]
+\item \(e^x[(1-x)/(1+x^2)]^2\) 是 \(e^x/(1+x^2)\) 的导数，因 \((1-x)^2=1+x^2-2x\)。
+\item \((1+\sin x)e^x/(1+\cos x)\) 是 \(e^x\tan(x/2)\) 的导数，因其三角因子等于 \(\tan(x/2)+\tfrac12\sec^2(x/2)\)。
+\item 对 \(\int e^{-x}\arctan(e^x)\,\dd x\)，令 \(t=e^x\)，以 \(v=-1/t\) 分部，余项为 \(\int[t^{-1}-t/(1+t^2)]\dd t\)。结果为 \(-e^{-x}\arctan(e^x)+x-\tfrac12\log(1+e^{2x})+C\)。
+\item \((x+\sin x)/(1+\cos x)\) 是 \(x\tan(x/2)\) 的导数。
+\item 对 \(\int x^2\,\dd x/(x\sin x+\cos x)^2\)，令 \(A=x\sin x+\cos x,\ B=\sin x-x\cos x\)。由 \(A'=x\cos x,\ B'=x\sin x\)，有 \(B'A-BA'=x^2\)，故结果为 \(B/A+C\)。当 \(A\cos x\ne0\) 时，该式与原书的 \(\tan x-x\sec x/A\) 完全相同。写成 \(B/A\) 后，在 \(A\ne0\) 的区间上也覆盖 \(\cos x=0\) 的点。
+\end{enumerate}
+
+\sourcepage{328--329}
+\bookitem{例}{6.2.18}
+\begin{enumerate}[label=(\arabic*)]
+\item \(\int e^x\sin x\,\dd x=e^x(\sin x-\cos x)/2+C\)，由两次分部积分。
+\item 用 \(\sin^2x=(1-\cos2x)/2\)。对 \(\lambda\ne0\)，两次分部给出
+\(\int x^2e^{\lambda x}\dd x=e^{\lambda x}(x^2/\lambda-2x/\lambda^2+2/\lambda^3)+C\)。
+分别取 \(\lambda=2,2+2i\)，对后式取实部，得到
+\[
+ \int x^2e^{2x}\sin^2x\,\dd x
+ =\frac{e^{2x}}8(2x^2-2x+1)
+  -\frac{e^{2x}}{32}\big[(4x^2-1)\cos2x+(4x^2-4x+1)\sin2x\big]+C.
+\]
+\item 要求 \(I=\int xe^{ax}\cos(bx)\dd x,\ J=\int xe^{ax}\sin(bx)\dd x\)（\(a\ne0\)）。取 \(\lambda=a+ib\)，对复指数分部得
+\[
+ I+iJ=e^{(a+ib)x}\left(\frac{x}{a+ib}-\frac1{(a+ib)^2}\right)+C.
+\]
+写 \(D=a^2+b^2,\ c=\cos(bx),\ s=\sin(bx)\)，则
+\[
+ \begin{aligned}
+ I&=e^{ax}\left[\frac{x(ac+bs)}D-\frac{(a^2-b^2)c+2abs}{D^2}\right]+C_1,\\
+ J&=e^{ax}\left[\frac{x(as-bc)}D-\frac{(a^2-b^2)s-2abc}{D^2}\right]+C_2.
+ \end{aligned}
+\]
+\end{enumerate}
+
+\sourcepage{329}
+\bookitem{例}{6.2.19}
+求 \(\int(1-2x^3)\dd x/(x^2-x+1)^3\)。令 \(D=x^2-x+1\)，有 \(2xD-(2x^2+1)D'=1-2x^3\)。于是原函数为 \((2x^2+1)/(2D^2)+C\)。
+
+\sourcepage{330}
+\bookitem{例}{6.2.20}
+设 \(f\) 在 \(\mathbb R\) 上可微、严格递增，\(F'=f\)，\(g=f^{-1}\)。求 \(g\) 在 \(f(\mathbb R)\) 上的原函数。令 \(H(x)=xg(x)-F(g(x))\)，则对 \(h\ne0\) 且 \(x+h\in f(\mathbb R)\)，
+\[
+ H(x+h)-H(x)-h g(x)=\int_{g(x)}^{g(x+h)}[x+h-f(t)]\,\dd t .
+\]
+由单调性，右侧的绝对值至多是 \(|h|\,|g(x+h)-g(x)|=o(|h|)\)。故 \(H'=g\)，所求为 \(xg(x)-F(g(x))+C\)。严格递增连续的 \(f\) 保证反函数 \(g\) 连续。上述证明允许 \(f'\) 有零点，例如 \(f(x)=x^3\) 时 \(g(x)=\sqrt[3]{x}\) 在零点不可导，但 \(xg(x)-F(g(x))=\tfrac34|x|^{4/3}\) 仍处处可导，导数为 \(g\)。
+
+\sourcepage{330}
+\bookitem{例}{6.2.21}
+求 \(\int (3x-2)\dd x/[3\sqrt[3]{x^3-2x^2}]\)。令 \(t=\sqrt[3]{(x-2)/x}\)，则 \(x=2/(1-t^3)\)、\(\dd x=6t^2\dd t/(1-t^3)^2\)。积分化为 \(\int 2t(t^3+2)\dd t/(1-t^3)^2\)，恰为 \(2t^2/(1-t^3)\) 的微分。故在 \(x\ne0,2\) 的各段，积分为 \(\sqrt[3]{x(x-2)^2}+C\)。此处取实立方根：由 \([x(x-2)^2]'= (x-2)(3x-2)\)，对答案求导得
+\[
+ \frac{(x-2)(3x-2)}{3\bigl(\sqrt[3]{x(x-2)^2}\bigr)^2}
+ =\frac{3x-2}{3\sqrt[3]{x^2(x-2)}}.
+\]
+
+\sourcepage{330--331}
+\subsection{不定积分的递推公式}
+以下递推式按相差一个加法常数理解。也可在各定义区间内固定基点，将所有原函数取为从基点出发的定积分，并将显式项减去其在基点的值。
+\bookitem{例}{6.2.22}
+\begin{enumerate}[label=(\arabic*)]
+\item 对 \(I_n=\int\tan^n x\,\dd x\)，由 \(\tan^2x=\sec^2x-1\) 得 \(I_n=\tan^{n-1}x/(n-1)-I_{n-2}\)（\(n\ge2\)）。
+\item 对 \(I_n=\int\sec^n x\,\dd x\)，对 \(\int\sec^{n-2}x\,\dd(\tan x)\) 分部，得 \((n-1)I_n=\sec^{n-2}x\tan x+(n-2)I_{n-2}\)（\(n\ge2\)）。
+\item 对 \(I_n=\int(\arcsin x)^n\,\dd x\)，先以 \(\dd v=\dd x\) 分部，再用 \(\dd\sqrt{1-x^2}=-x\,\dd x/\sqrt{1-x^2}\) 分部，得到
+\[
+ I_n=x(\arcsin x)^n+n\sqrt{1-x^2}(\arcsin x)^{n-1}-n(n-1)I_{n-2}
+ \quad(n\ge2).
+\]
+\item 对 \(I_n=\int(\log x)^n\,\dd x\)，以 \(\dd v=\dd x\) 分部，得 \(I_n=x(\log x)^n-nI_{n-1}\)（\(n\ge1\)）。
+各问的零阶原函数均可取 \(x\)。按顺序，各问的一阶原函数可分别取 \(-\log|\cos x|\)、\(\log|\sec x+\tan x|\)、\(x\arcsin x+\sqrt{1-x^2}\) 和 \(x\log x-x\)。
+\end{enumerate}
+
+\sourcepage{331--333}
+\bookitem{例}{6.2.23}
+\begin{enumerate}[label=(\arabic*)]
+\item 对 \(I_n=\int\sin(nx)\,\dd x/\sin x\)，利用相邻两项的正弦之差，得 \(I_n=I_{n-2}+2\sin((n-1)x)/(n-1)\)（\(n\ge2\)），基项为 \(I_0=0, I_1=x\)（模常数）。在 \(x=k\pi\) 时原商可连续补成 \(n(-1)^{(n-1)k}\)，由分子分母的一阶展开可见。
+\item 对 \(I_n=\int(1+k\cos x)^{-n}\dd x\)，令 \(D=1+k\cos x\)。对 \(k\sin x/D^{n-1}\) 求导，再用 \(k^2\sin^2x=k^2-(D-1)^2\)，得
+\[
+ (n-1)(1-k^2)I_n=(2n-3)I_{n-1}-(n-2)I_{n-2}-k\sin x/D^{n-1}.
+\]
+此式当 \(n\ge2\) 时成立，作降阶递推需 \(k^2\ne1\)。若 \(k=1\)，令 \(t=\tan(x/2)\)，得 \(1+\cos x=2/(1+t^2)\) 和 \(\dd x=2\dd t/(1+t^2)\)，故积分为 \(2^{1-n}\int(1+t^2)^{n-1}\dd t\)。若 \(k=-1\)，用 \(t=\cot(x/2)\)，由 \(1-\cos x=2/(1+t^2)\) 和 \(\dd x=-2\dd t/(1+t^2)\)，得相反的系数。两种情形均可按多项式逐项积分。
+\item 对 \(I_n=\int e^{ax}\cos^n(bx)\,\dd x\)，令 \(u=\cos^n(bx)\)，则 \(u''=n(n-1)b^2\cos^{n-2}(bx)-n^2b^2u\)。积分恒等式 \([e^{ax}(au-u')]'=e^{ax}(a^2u-u'')\) 给出
+\[
+ \begin{aligned}
+ (a^2+n^2b^2)I_n={}&e^{ax}\cos^{n-1}(bx)[a\cos(bx)+nb\sin(bx)]\\
+ &+n(n-1)b^2 I_{n-2}\qquad(n\ge2).
+ \end{aligned}
+\]
+该恒等式包含 \(a=0,\ b\ne0\) 的情形。若 \(a=b=0\)，则原被积函数恒为 \(1\)，直接取 \(I_n=x\)。
+\item 对 \(I_n=\int(x^3+a^3)^{-n}\dd x\)，对 \(x(x^3+a^3)^{1-n}\) 求导并用 \(x^3=(x^3+a^3)-a^3\)，得 \(3(n-1)a^3 I_n=x(x^3+a^3)^{1-n}+(3n-4)I_{n-1}\)（\(n\ge2\)）。若 \(a=0\)，直接积分得 \(I_n=x^{1-3n}/(1-3n)+C\)。
+\item 对 \(I_n=\int x^n\,\dd x/\sqrt{Q(x)}\)，\(Q(x)=ax^2+bx+c,\ a\ne0\)，对 \(x^{n-1}\sqrt Q\) 求导并合并同幂项，得
+\[
+ an I_n=x^{n-1}\sqrt Q-\tfrac12(2n-1)b I_{n-1}-(n-1)c I_{n-2}
+ \quad(n\ge2).
+\]
+\end{enumerate}
+
+\sourcepage{333--336}
+\bookitem{例}{6.2.24}
+\begin{enumerate}[label=(\arabic*)]
+\item 记 \(Z_{m,n}=\int\sin^m x\,e^{inx}\dd x\)，其实部、虚部即题中的 \(I_{m,n},J_{m,n}\)。令 \(u=\sin^m x\)，由 \(u''=m(m-1)\sin^{m-2}x-m^2u\) 及 \([e^{inx}(u'-inu)]'=e^{inx}(u''+n^2u)\)，得
+\[
+ (n^2-m^2)Z_{m,n}=e^{inx}(u'-inu)-m(m-1)Z_{m-2,n}.
+\]
+二阶式用于 \(m\ge2\)。又因 \(u'-imu=m\sin^{m-1}x\,e^{-ix}\)，对 \(-iu e^{inx}\) 求导再积分，得
+\[
+ (m+n)Z_{m,n}=-iu e^{inx}+imZ_{m-1,n-1}\qquad(m,n\ge1).
+\]
+取虚部即 \((m+n)J_{m,n}=-u\cos(nx)+mI_{m-1,n-1}\)。在 \(m=n\) 时仍是 \(I_{n-1,n-1}\)。
+\item 此小题的 \(I_{m,n},J_{m,n}\) 分别为 \(\cos^m x\sin(nx)\)、\(\cos^m x\cos(nx)\) 的原函数。置 \(Z_{m,n}=J_{m,n}+iI_{m,n}\)、\(u=\cos^m x\)，则二阶式与上式同形，且
+\[
+ (m+n)Z_{m,n}=-iu e^{inx}+mZ_{m-1,n-1}.
+\]
+后一式来自 \(u'-imu=-im\cos^{m-1}x\,e^{-ix}\)，适用于 \(m,n\ge1\)。二阶式取实部得到
+\[
+ \begin{aligned}
+ (m^2-n^2)J_{m,n}={}&
+ \cos^{m-1}x\,[m\sin x\cos(nx)-n\cos x\sin(nx)]\\
+ &+m(m-1)J_{m-2,n}\qquad(m\ge2).
+ \end{aligned}
+\]
+两个小题的二阶式取 \(m=n\ge2\)，直接给出 \(Z_{n-2,n}=e^{inx}(u'-inu)/[n(n-1)]\)，而同时降阶式仍可求 \(Z_{n,n}\)。递推到 \(m=0\) 时积分 \(e^{inx}\)，递推到 \(n=0\) 时积分 \(u\)；此时 \(m\ge2\) 可继续用二阶式，基项 \(m=0,1\) 直接积分。
+\item 对 \(I_{m,n}=\int x^m(\log x)^n\,\dd x\)，以 \(\dd v=x^m\dd x\) 分部，得 \(I_{m,n}=x^{m+1}(\log x)^n/(m+1)-nI_{m,n-1}/(m+1)\)（\(m\ne-1,\ n\ge1\)）。当 \(m=-1\)，直接用 \(t=\log x\) 积分。
+\item 对 \(I_{n,m}=\int x^m\,\dd x/(x^3+A)^n\)，求导 \(x^{m+1}(x^3+A)^{-n}\)，再写 \(x^3=x^3+A-A\)，得
+\[
+ 3nA I_{n+1,m}=\frac{x^{m+1}}{(x^3+A)^n}+(3n-m-1)I_{n,m}.
+\]
+当 \(A=0\)，被积函数为幂函数 \(x^{m-3n}\)，按指数是否等于 \(-1\) 积分。
+\end{enumerate}
+
+
+\sourcepage{336--337}
+\section{原函数是初等函数的几类函数积分法}
+\subsection{有理分式}
+先作多项式除法，再分解真分式。实一次因子产生 \((x-a)^{-k}\) 型项，实不可约二次因子产生 \((Ax+B)/(x^2+px+q)^k\) 型项。后一类令 \(Q=x^2+px+q\)，将分子拆为 \(AQ'/2+B-Ap/2\)。第一项直接作 \(u=Q\) 的换元，第二项配方并取 \(t=x+p/2,\ l=\sqrt{q-p^2/4}>0\)。记 \(J_k=\int(t^2+l^2)^{-k}\dd t\)，则
+\[
+ J_1=\frac1l\arctan(t/l)+C,\qquad
+ 2l^2(k-1)J_k=\frac{t}{(t^2+l^2)^{k-1}}+(2k-3)J_{k-1}\quad(k\ge2).
+\]
+递推式由 \(t(t^2+l^2)^{1-k}\) 求导得出。因此有理函数在其每个定义区间上的原函数由有理函数、对数和反正切组成。
+
+\sourcepage{338--340}
+\bookitem{例}{6.3.1}
+求下列不定积分。
+\begin{enumerate}[label=(\arabic*)]
+\item \(\int\dd x/[x(1+x^3)^2]\)。置 \(t=x^3\)，则被积式为 \(\tfrac13[t^{-1}-(1+t)^{-1}-(1+t)^{-2}]\dd t\)，故结果为 \(\tfrac13\log|x^3/(1+x^3)|+1/[3(1+x^3)]+C\)。
+\item \(\int x(x^2+3)\dd x/[(x^2-1)(x^2+1)^2]\)。令 \(t=x^2\)，将 \((t+3)/[(t-1)(t+1)^2]\) 拆为 \(1/(t-1)-1/(t+1)-1/(t+1)^2\)。故结果为
+\[
+ \tfrac12\log\left|\frac{x^2-1}{x^2+1}\right|+\frac1{2(x^2+1)}+C .
+\]
+\item \(\int(2x^4+5x^2-2)\dd x/(2x^3-x-1)\)。多项式除法并分解分母得被积函数为 \(x+1/(x-1)+(4x+3)/(2x^2+2x+1)\)。最后一项拆出对数导数后余 \(1/(2x^2+2x+1)\)，故结果为
+\[
+ x^2/2+\log|x-1|+\log(2x^2+2x+1)+\arctan(2x+1)+C.
+\]
+\item \(\int(x+2)\dd x/(x^2+2x+2)^2\)。令 \(t=x+1\)，用 \(J_2\) 递推式与 \(\int t\,\dd t/(1+t^2)^2=-1/[2(1+t^2)]+C\)，得 \(x/[2(x^2+2x+2)]+\arctan(x+1)/2+C\)。
+\item \(\int(5x^3+3x-1)\dd x/(x^3+3x+1)^3\)。令 \(D=x^3+3x+1\)，因 \(2xD'-D=5x^3+3x-1\)，故原函数为 \(-x/D^2+C\)。
+\item \(\int\sec^7x\,\dd x\)。用例 6.2.22(2) 依次降到五次、三次和一次，得
+\[
+ \frac{\sec^5x\tan x}6+\frac{5\sec^3x\tan x}{24}
+ +\frac{5\sec x\tan x}{16}+\frac5{16}\log|\sec x+\tan x|+C.
+\]
+\item \(\int(x^4+1)\dd x/(x^5+x^4-x^3-x^2)\)。分母为 \(x^2(x+1)^2(x-1)\)，被积函数分解为
+\[
+ \frac1x-\frac1{x^2}+\frac1{2(x-1)}-\frac1{2(x+1)}-\frac1{(x+1)^2}.
+\]
+积分得 \(\log|x|+1/x+\tfrac12\log|(x-1)/(x+1)|+1/(x+1)+C\)。
+\end{enumerate}
+
+
+\sourcepage{340--343}
+\subsection{无理函数}
+\begin{enumerate}[label=(\arabic*)]
+\item 对含有限个 \(x\) 的有理次幂的有理式，可取指数分母的公倍数 \(k\)，作 \(x=t^k\)。若根式作用于分式 \((ax+b)/(cx+d)\)，则在所选实分支上令该分式等于 \(t^k\)。当 \(ad-bc\ne0\) 时解得 \(x=(dt^k-b)/(a-ct^k)\)；若该分式为常数，则相关根式亦为常数。
+\item 设 \(Q=ax^2+bx+c\)。对 \(\sqrt Q\)，当 \(a>0\) 时可令 \(\sqrt Q=\sqrt a\,x+t\)，得 \(x=(t^2-c)/(b-2\sqrt a\,t)\)。当 \(c>0\) 时可令 \(\sqrt Q=xt+\sqrt c\)，得 \(x=(2\sqrt c\,t-b)/(a-t^2)\)。若 \(Q=a(x-\alpha)(x-\beta)\) 有两个不同实根，可令 \(\sqrt Q=(x-\alpha)t\)，得 \(x=(a\beta-\alpha t^2)/(a-t^2)\)。各式都在原等式规定的符号分支上使用，完全平方的退化情形直接按绝对值分段。对配方后出现的 \(\sqrt{p^2-t^2},\sqrt{t^2-p^2},\sqrt{t^2+p^2}\)（\(p>0\)），分别用 \(t=p\sin u,\ t=\pm p\cosh u,\ t=p\sinh u\)。第二式取 \(u>0\) 并按 \(t\) 的符号选正负号，使根号成为 \(p\sinh u\)。
+\item 对 \(\int x^m(ax^n+b)^p\,\dd x\)，\(m,n,p\) 为有理数且 \(abnp\ne0\)。令 \(t=x^n\)，得到 \(n^{-1}\int t^{(m+1)/n-1}(at+b)^p\dd t\)。记 \(r=(m+1)/n\)。若 \(p\in\mathbb Z\)，以 \(t\) 的有理幂清除 \(t^{r-1}\) 的分数指数；若 \(r\in\mathbb Z\)，对 \(at+b\) 作相应的幂代换。若 \(r+p\in\mathbb Z\)，先写成
+\[
+ \frac1n\int t^{r+p-1}\left(\frac{at+b}{t}\right)^p\dd t,
+\]
+再取 \((at+b)/t\) 的分母次根。三个换元均在相应实分支上进行；在负底数的实值分支上，先固定符号，将对应的有理幂写成绝对值的同次幂乘固定符号，再作幂代换。Chebyshev 的二项微分定理给出这三种条件也是初等可积的必要条件。更高次根式的一般情形则可能出现椭圆或超椭圆积分。
+\end{enumerate}
+
+\sourcepage{343--345}
+\bookitem{例}{6.3.2}
+\begin{enumerate}[label=(\arabic*)]
+\item 对 \(\int[x+\sqrt[3]{x^2}+\sqrt[6]x]\dd x/[x(1+\sqrt[3]x)]\)，令 \(t=x^{1/6}\)，得 \(6\int[t^3+1/(1+t^2)]\dd t=\tfrac32 x^{2/3}+6\arctan(x^{1/6})+C\)。
+\item 对 \(\int\dd x/(\sqrt{x+1}+\sqrt[3]{x+1})\)，令 \(t=(x+1)^{1/6}\)，得 \(6\int t^3/(t+1)\dd t=6[t^3/3-t^2/2+t-\log(1+t)]+C\)。
+\item 对 \(\int\sqrt[3]{(2-x)/(2+x)}\,\dd x/(2-x)^2\)，以该立方根为 \(t\)，由 \(x=2(1-t^3)/(1+t^3)\) 得积分为 \(-\tfrac34\int t^{-3}\dd t=3/(8t^2)+C\)。
+\item 对 \(\int\dd x/[2(1-x)\sqrt{x^2+2x-3}]\)，写 \(Q=x^2+2x-3\)。由 \([\sqrt Q/(x-1)]'=-2/[(x-1)\sqrt Q]\)，得原函数 \(\sqrt Q/[4(x-1)]+C\)。原书的平方根形式与此等价：在 \(x>1\) 取 \(+\tfrac14\sqrt{(x+3)/(x-1)}\)，在 \(x<-3\) 取负号。两段积分常数独立。
+\item 对 \(\int(x^2+1)\dd x/[(x-1)^{5/2}\sqrt{x^3+1}]\)（\(x>1\)），直接求导得原函数 \(-2\sqrt{x^3+1}/[3(x-1)^{3/2}]+C\)。也可令 \(t=(x+1)/(x-1)\)，化为 \(-\tfrac12\int(t^2+1)\dd t/\sqrt{t^3+3t}\)。
+\item 对 \(\int\sqrt{(a^2-x^2)/(x^2-b^2)}\,\dd x/x\)，取 \(a,b>0\)，令 \(t=\sqrt{(a^2-x^2)/(x^2-b^2)}\)。从 \(x^2=(a^2+b^2t^2)/(1+t^2)\) 得积分为 \(\int[(1+t^2)^{-1}-a^2/(a^2+b^2t^2)]\dd t\)，故结果为 \(\arctan t-(a/b)\arctan(bt/a)+C\)。若 \(b=0<a\)，第二项取极限 \(t\)，由换元后的被积式也直接得到 \(\arctan t-t+C\)。若 \(a=0<b\)，换元后的第二项恒为零，得 \(\arctan t+C\)。原被积函数只含 \(a^2,b^2\)，参数为负时用其绝对值即可。若 \(a^2=b^2\)，在分母非零处根号内恒为 \(-1\)，无实定义区间。
+\item 对 \(\int\sqrt{2+x-x^2}\,\dd x/x\)，置 \(t=\sqrt{(2-x)/(x+1)}\)，则 \(x=(2-t^2)/(1+t^2)\)。积分分解为
+\[
+ \int\left[\frac{-4}{2-t^2}-\frac4{1+t^2}+\frac6{(1+t^2)^2}\right]\dd t
+ =\sqrt2\log\left|\frac{t-\sqrt2}{t+\sqrt2}\right|-\arctan t+\frac{3t}{1+t^2}+C .
+\]
+\item 对 \(\int x^2\dd x/(1-x^2)^{3/2}\)，将被积函数拆为 \((1-x^2)^{-3/2}-(1-x^2)^{-1/2}\)，得 \(x/\sqrt{1-x^2}-\arcsin x+C\)。
+\end{enumerate}
+
+\sourcepage{345--347}
+\bookitem{例}{6.3.3}
+\begin{enumerate}[label=(\arabic*)]
+\item 对 \(\int\sqrt{x^2+2x+3}\,\dd x/x\)，令 \(t=x+\sqrt{x^2+2x+3}\)，得 \(x=(t^2-3)/(2(t+1))\)。代入分解为
+\[
+ \int\left[\tfrac12+\frac1{t+1}-\frac1{(t+1)^2}+\frac6{t^2-3}\right]\dd t
+ =\tfrac t2+\log(t+1)+\frac1{t+1}+\sqrt3\log\left|\frac{t-\sqrt3}{t+\sqrt3}\right|+C .
+\]
+\item 对 \(\int\dd x/[x^2\sqrt{4x^2-3x-1}]\)，令 \(Q=4x^2-3x-1\)、\(t=\sqrt Q/(4x+1)\)。定义域为 \(x<-1/4\) 或 \(x>1\)。由 \(t^2=(x-1)/(4x+1)\) 求导，再代回带符号的 \(t\)，得 \(t'=5/[2\sqrt Q(4x+1)]\)。所以在两条定义区间上都有 \(t'/(1+t^2)=1/(2x\sqrt Q)\)。又 \((\sqrt Q/x)'=(3x/2+1)/(x^2\sqrt Q)\)，故原函数为 \(\sqrt Q/x-3\arctan t+C\)。此处 \(t\) 在 \(x<-1/4\) 时为负。
+\item 对 \(\int(1-\sqrt{1+x+x^2})\dd x/[x\sqrt{1+x+x^2}]\)，令 \(t=(\sqrt{1+x+x^2}-1)/x\)，即 \(x=(2t-1)/(1-t^2)\)。代入后为 \(\int(-2t)/(1-t^2)\dd t=\log|1-t^2|+C\)。有理化后 \(t=(x+1)/(\sqrt{1+x+x^2}+1)\)，也适用于 \(x=0\)。原商在 \(0\) 可补值为 \(-1/2\)，这一写法给出补值后的原函数。
+\item 对 \(\int\dd x/\sqrt{x^2+3x-4}\)，配方 \(Q=(x+3/2)^2-25/4\)，得 \(\log|x+3/2+\sqrt Q|+C\)，适用于 \(x>1\) 和 \(x<-4\)。
+\item 对 \(\int(1+x^2)\dd x/[(1-x^2)\sqrt{1+x+x^2}]\)，先用 \((1+x^2)/(1-x^2)=2/(1-x^2)-1\)。令 \(t=x+\sqrt{1+x+x^2}\)，含 \(1/(1-x^2)\) 的积分化为 \(-2\int(2t+1)\dd t/[t(t+2)(t^2-2t-2)]\)。作部分分式并积分，两项合并得
+\[
+ \log\left|\frac{t}{t+2}\right|-\frac1{\sqrt3}
+ \log\left|\frac{t-1-\sqrt3}{t-1+\sqrt3}\right|-\log(t+\tfrac12)+C .
+\]
+\item 对 \(\int(12x^3+16x^2+9x+2)\dd x/\sqrt{4x^2+4x+2}\)，记 \(Q=4x^2+4x+2\)。令候选原函数为 \((Ax^2+Bx+C_0)\sqrt Q+\lambda\int\dd x/\sqrt Q\)，求导并比较系数得 \(A=1,B=3/4,C_0=1/8,\lambda=1/4\)。故结果为 \((x^2+3x/4+1/8)\sqrt Q+\tfrac18\log(2x+1+\sqrt Q)+C\)。
+\end{enumerate}
+
+
+\sourcepage{347--348}
+\bookitem{例}{6.3.4}
+\begin{enumerate}[label=(\arabic*)]
+\item 对 \(\int\dd x/[(x^2+2)\sqrt{2x^2-2x+5}]\)，令 \(t=(2-x)/(1+x)\)，则 \(x^2+2=3(t^2+2)/(1+t)^2\)，根号为 \(3\sqrt{1+t^2}/|1+t|\)。记 \(Q=2x^2-2x+5\)。在 \(x\ne-1\) 时，依次用 \(u=\sqrt{1+t^2}\) 和 \(v=t/\sqrt{1+t^2}\) 积分，得
+\[
+ -\frac13\arctan\frac{\sqrt Q}{1+x}
+ -\frac{1}{6\sqrt2}\log\frac{\sqrt{2Q}+2-x}{\sqrt{2Q}-2+x}+C.
+\]
+原书明确在 \(x>-1\) 推导。若 \(x<-1\)，则 \(1+t<0\)，从根号带来的 \(|1+t|\) 应保留这一符号；两段的反正切可统一为
+\[
+ \frac13\arctan\frac{1+x}{\sqrt Q}
+ -\frac{1}{6\sqrt2}\log\frac{\sqrt{2Q}+2-x}{\sqrt{2Q}-2+x}+C.
+\]
+因为 \(2Q-(2-x)^2=3(x^2+2)>0\)，对数真数在整条实轴为正。对此式求导，第一项的导数为 \((2-x)/[3(x^2+2)\sqrt Q]\)，第二项的导数为 \((1+x)/[3(x^2+2)\sqrt Q]\)。二者相加即为原被积函数，故该式也覆盖 \(x=-1\)。
+\item 对 \(\int\dd x/[(2x+1)^2\sqrt{4x^2+4x+5}]\)，置 \(t=2x+1\)，由
+\[
+ \left(\frac{\sqrt{t^2+4}}t\right)'=-\frac4{t^2\sqrt{t^2+4}}
+\]
+得 \(-\sqrt{4x^2+4x+5}/[8(2x+1)]+C\)。
+\end{enumerate}
+
+\sourcepage{348--349}
+\bookitem{例}{6.3.5}
+\begin{enumerate}[label=(\arabic*)]
+\item 记 \(Q=(x-a)(x-b),\ a\ne b\)。直接求导得到
+\[
+ \int\frac{\dd x}{(x-a)\sqrt Q}
+ =-\frac{2\sqrt Q}{(a-b)(x-a)}+C .
+\]
+该式同时适用于 \(x>\max(a,b)\) 与 \(x<\min(a,b)\)。因为 \(\sqrt Q/(x-a)=\operatorname{sgn}(x-a)\sqrt{(x-b)/(x-a)}\)，用原书的平方根形式时，在左支须改变符号。一般含 \((\alpha x+\beta)^{-n}/\sqrt{Q(x)}\) 的积分可试用 \(t=1/(\alpha x+\beta)\)，并按各分支保留根号的绝对值。
+\item 对 \(\int(x^2+2x-2)\dd x/[(x+1)^{3/2}\sqrt{x^2-x+1}]\)，令 \(t=\sqrt{x+1}\)，再令 \(u=t-\sqrt3/t\)，得到
+\[
+ 2\int\frac{u\,\dd u}{\sqrt{u^2+2\sqrt3-3}} .
+\]
+换回得 \(2\sqrt{(x^2-x+1)/(x+1)}+C\)。
+\item 对 \(\int (x^2-1)\dd x/[(x^2+1)\sqrt{1+x^2+x^4}]\)，令 \(u=x/(1+x^2)\)，由 \(1-u^2=(1+x^2+x^4)/(1+x^2)^2\)，得 \(-\arcsin u+C\)。
+\item 对 \(\int\sqrt{1+x^4}\,\dd x/(1-x^4)\)，令 \(W=\sqrt{1+x^4}\)。在 \(x\ne0\) 时用带符号的变量 \(u=W/x\)，积分化为 \(\int u^2\,\dd u/(4-u^4)\)。将变换后的有理式拆为
+\[
+ \frac{u^2}{4-u^4}=\frac12\left(\frac1{2-u^2}-\frac1{2+u^2}\right).
+\]
+积分后，可把分支上的 \(-\arctan(u/\sqrt2)\) 改用 \(\arctan(\sqrt2/u)\)，两者在各侧只差常数。与对数项一并写回 \(x\)，得到
+\[
+ \frac{1}{2\sqrt2}\left[\log\left|\frac{W+\sqrt2 x}{1-x^2}\right|
+        +\arctan\frac{\sqrt2 x}{W}\right]+C .
+\]
+右式在 \(x=0\) 有定义，连续拼接后求导仍为原被积函数。原式在 \(x\ne0\) 的各支经调整常数后与此式等价。用原书的平方根换元时需区分 \(x\) 的正负。
+\item 对 \(\int(x+1)^3(x-1)\dd x/[(x^2+x+1)^2\sqrt{x^4+1}]\)，候选式 \(\sqrt{x^4+1}/(x^2+x+1)\) 求导后，分子为 \(2x^3(x^2+x+1)-(2x+1)(x^4+1)=(x+1)^3(x-1)\)，故为所求原函数。
+\end{enumerate}
+
+\sourcepage{349--350}
+\bookitem{例}{6.3.6}
+\begin{enumerate}[label=(\arabic*)]
+\item 记 \(W=(1+x^4)^{1/4}\)，对 \(\int\dd x/W\) 令 \(t=x/W\)，得到 \(\int\dd t/(1-t^4)\)。故原函数可写作
+\[
+ F(x)=\tfrac14\log\frac{W+x}{W-x}+\tfrac12\arctan(x/W)+C.
+\]
+\item 对 \(\int x^5(a^3+x^3)^{1/3}\dd x\)，用实立方根 \(t=(a^3+x^3)^{1/3}\)。由 \(x^5\dd x=(t^3-a^3)t^2\dd t\)，得 \(t^7/7-a^3t^4/4+C\)，即
+\[
+ \frac{(a^3+x^3)^{4/3}(4x^3-3a^3)}{28}+C .
+\]
+这里 \(4/3\) 次幂取实立方根的四次方。当 \(a^3+x^3=0\) 时，原函数的非恒定部分是 \(O(|x+a|^{4/3})\)，其导数为零，与被积函数相符。
+\item 题面为 \(\int (x^6+a^6)^3\,\dd x/x^{11}\)。按整数幂展开，积分为
+\[
+ \frac{x^8}{8}+\frac{3a^6x^2}{2}-\frac{3a^{12}}{4x^4}-\frac{a^{18}}{10x^{10}}+C .
+\]
+原解的代换实际对应指数 \(2/3\)。因 \((x^6+a^6)^{2/3}/x^{11}=(1+a^6/x^6)^{2/3}x^{-7}\)，当 \(a\ne0\) 时，令 \(t=1+a^6/x^6\) 得 \(-\tfrac{1}{6a^6}\int t^{2/3}\dd t\)，即 \(-(1+a^6/x^6)^{5/3}/(10a^6)+C\)。若 \(a=0\)，这一版本的原函数为 \(-1/(6x^6)+C\)。两个版本均在 \(x\ne0\) 上分段取常数。
+\item 对 \(\int x^4\,\dd x/W\)，利用 \((xW^3)'=(1+4x^4)/W\)，得 \([xW^3-F(x)]/4+C\)，其中 \(F\) 取第 (1) 问的一支原函数。
+\end{enumerate}
+
+\sourcepage{350--351}
+\bookitem{例}{6.3.7}
+\begin{enumerate}[label=(\arabic*)]
+\item 记 \(I_{m,p}=\int x^m(ax^n+b)^p\dd x\)（\(an\ne0,\ p\ne-1\)）。对 \(x^{m+1-n}(ax^n+b)^{p+1}\) 求导并按 \(x^m,x^{m-n}\) 合并，得到
+\[
+ a(m+1+np)I_{m,p}
+ =x^{m+1-n}(ax^n+b)^{p+1}-b(m+1-n)I_{m-n,p},
+\]
+模加法常数成立。
+\item 若 \(p,q,(p+q)/n\) 均为整数，则 \(\int R(x,\sqrt[n]{(x-a)^p(x-b)^q})\dd x\) 初等可积。若 \(a\ne b\)，在分式符号固定的区间令 \((x-a)/(x-b)=\sigma t^n\)，其中 \(\sigma=\pm1,\ t>0\)。则 \(x=(a-b\sigma t^n)/(1-\sigma t^n)\)，记 \(r=(p+q)/n\in\mathbb Z\)，则根式下的量等于 \(\sigma^p[t^p(x-b)^r]^n\)。若 \(n\) 为奇数，可直接开实根；若 \(n\) 为偶数，在实值区间须有 \(\sigma^p=1\)，且开根得到的绝对值在每个分支上只贡献固定符号。因此根式是 \(t\) 的有理函数。再代入 \(x\) 和 \(\dd x\) 即可积分。若 \(a=b\)，根式已在各定义分支上为有理函数。
+\item 设 \(Q=ax^2+bx+c\)，\(a\ne0\)。对 \(\int(a_1x^2+b_1x+c_1)\dd x/\sqrt Q\)，写原函数为 \((Ax+B)\sqrt Q+\lambda\int\dd x/\sqrt Q\)。求导比较系数得
+\[
+ A=\frac{a_1}{2a},\quad B=\frac{b_1-\tfrac32bA}{a},\quad
+ \lambda=c_1-cA-\tfrac b2 B.
+\]
+在存在非空实定义区间时，原函数为代数函数当且仅当 \(\lambda=0\)，即
+\(4a(ca_1+bb_1)=8a^2c_1+3b^2a_1\)。
+必要性可由复变量延拓看出：在无穷远处的一支 \(\dd x/\sqrt Q\) 的 Laurent 展开有非零的 \(\dd x/x\) 项，绕无穷远反复延拓其原函数会反复增加同一非零常数，这与代数函数只有有限多支矛盾。重根时在实区间上直接出现对数。
+\end{enumerate}
+
+\sourcepage{351--352}
+\subsection{三角函数的有理式}
+在 \(\tan(x/2)\) 有定义的区间，取 \(t=\tan(x/2)\)，则
+\[
+ \sin x=\frac{2t}{1+t^2},\qquad
+ \cos x=\frac{1-t^2}{1+t^2},\qquad
+ \dd x=\frac{2\dd t}{1+t^2}.
+\]
+因此 \(R(\cos x,\sin x)\) 的原函数可化为有理分式积分。若 \(R\) 关于第二或第一坐标为奇函数，可分别直接取 \(\cos x\) 或 \(\sin x\)；若 \(R(-u,-v)=R(u,v)\)，可在 \(\cos x\ne0\) 处取 \(\tan x\)。例如在 \(\cos x\ne0\) 的区间令 \(t=\tan x\)，可写 \((\cos x,\sin x)=\pm(1,t)/\sqrt{1+t^2}\)。同时反号不变时，有理式可化为根式偶次幂的有理函数；再用 \(\dd x=\dd t/(1+t^2)\) 即得。对 \(\sin^p x\cos^q x\)（有理 \(p,q\)），也可在实值分支上用 \(\sin x\) 或 \(\cos x\) 化为二项微分型积分。
+
+\sourcepage{352--353}
+\bookitem{例}{6.3.8}
+\begin{enumerate}[label=(\arabic*)]
+\item 对 \(\int\dd x/(a+b\tan x)\)，记 \(D=a\cos x+b\sin x\) 且 \(a^2+b^2>0\)。因 \(aD+bD'=(a^2+b^2)\cos x\)，得 \([ax+b\log|D|]/(a^2+b^2)+C\)。
+\item 对 \(\int\dd x/(1-\sin x)\)，令 \(t=\tan(x/2)\)，积分为 \(2/(1-t)+C\)。等价地可取 \(\tan(x/2+\pi/4)+C\)，后式在原函数的全部定义区间有效。
+\item \(\sin x/(1+\sin x)=1-1/(1+\sin x)\)。由上一问作 \(x\mapsto-x\)，得原函数 \(x+\tan(\pi/4-x/2)+C\)。
+\item 对 \(\int\dd x/(5+3\sin x+4\cos x)\)，半角换元给 \(2\int\dd t/(t+3)^2\)。故原函数可写为 \(-2\cos(x/2)/[3\cos(x/2)+\sin(x/2)]+C\)。记 \(c=\cos(x/2), s=\sin(x/2)\)，则被积函数的分母恰为 \((3c+s)^2\)，且 \([-2c/(3c+s)]'=1/(3c+s)^2\)，所以这个式子也覆盖 \(c=0\) 的点。
+\item 对 \(\int(1+\sin x)\dd x/[\sin x(1+\cos x)]\)，半角换元给 \(\tfrac12\int(1+t)^2\dd t/t\)，结果为 \(\tfrac12\log|t|+t+t^2/4+C\)。
+\item 对 \(\int\sin x\,\dd x/(1+\sin x+\cos x)\)，半角换元并分解得到 \(-\int\dd t/(1+t)+\int (t+1)\dd t/(1+t^2)\)。故原函数为 \(x/2-\log|\sin(x/2)+\cos(x/2)|+C\)，其中 \(x=(2k+1)\pi\) 仍须从原题定义域排除。
+\end{enumerate}
+
+\sourcepage{353--354}
+\bookitem{例}{6.3.9}
+\begin{enumerate}[label=(\arabic*)]
+\item 设 \(D=a\cos x+b\sin x\)、\(K=a^2+b^2>0\)，记 \(I_n=\int D^{-n}\dd x\)。由 \(D''=-D,\ (D')^2=K-D^2\)，对 \(-D'D^{1-n}\) 求导并积分得
+\[
+ (n-1)K I_n=-\frac{D'}{D^{n-1}}+(n-2)I_{n-2}\qquad(n\ge2).
+\]
+积分常数可在每个 \(D\ne0\) 的区间上独立选取。写 \(D=\sqrt K\cos(x-\phi)\)，其中 \((\cos\phi,\sin\phi)=(a,b)/\sqrt K\)，则 \(I_0=x\)，且
+\(I_1=K^{-1/2}\log|\sec(x-\phi)+\tan(x-\phi)|+C\)。其中 \((-D'D^{1-n})'=(n-1)K D^{-n}-(n-2)D^{2-n}\)，原书的递推系数经此核验成立。
+\item 分解 \(a_1\cos x+b_1\sin x+c_1=A(D+c)+BD'+C\)，比较系数得
+\[
+ A=\frac{aa_1+bb_1}{K},\qquad B=\frac{ba_1-ab_1}{K},\qquad C=c_1-cA .
+\]
+所以所求积分为 \(Ax+B\log|D+c|+C\int\dd x/(D+c)\)，模加法常数成立。
+\end{enumerate}
+\paragraph{非初等原函数}
+例如 \(e^{-x^2}\)、\(\sin x/x\) 和 \(\sin(x^2)\) 都有原函数，但不能用初等函数表示。椭圆积分等特殊函数可由相应的积分定义。原书附注引用 Ritt 的有限项积分专著。Richardson 的不可判定性结论适用于其论文所设的实表达式类，其中可表达绝对值，并包含一个在任何开区间内都没有该类原函数的处处有定义的函数。
+
+\sourcepage{355（含封底说明）}
+\chapter*{补记}
+\addcontentsline{toc}{chapter}{补记}
+作者在 2010 年的补记中说明，第二版增补了范例，调整了个别章节的次序，并修正了若干笔误。扫描件末页为原书封底，ISBN 为 978-7-03-028183-8。
+

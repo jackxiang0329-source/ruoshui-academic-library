@@ -1,0 +1,96 @@
+% !TeX encoding = UTF-8
+% 书籍封面：纯 TikZ 矢量绘制，可随 XeLaTeX 印刷输出缩放，无外部图片。
+% 裁切尺寸随主文件 paperwidth / paperheight；本版为 170 mm × 240 mm。
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[coverdeep] (current page.south west) rectangle (current page.north east);
+  \begin{scope}[shift={(current page.south west)},x=1cm,y=1cm]
+    \clip (0,0) rectangle (17,24);
+    % 深海蓝底色与柔和渐变层：全部使用矢量路径。
+    \fill[covernavy] (0,7.5) rectangle (17,24);
+    \path[fill=coverblue,opacity=.23]
+      (0,0) -- (17,0) -- (17,11)
+      .. controls (13,9.8) and (7,4.8) .. (0,8.6) -- cycle;
+    \path[fill=coverblue,opacity=.15]
+      (0,0) -- (17,0) -- (17,4.8)
+      .. controls (12,7.9) and (5,1.7) .. (0,5.2) -- cycle;
+    % 完整裁切范围内的精细框线；线条矢量化且留足裁切安全边距。
+    \draw[covergold,opacity=.40,line width=.4pt] (0.85,0.85) rectangle (16.15,23.15);
+    \draw[covergold,opacity=.16,line width=.25pt] (1.02,1.02) rectangle (15.98,22.98);
+    % 上部装帧细线，克制的烫金式视觉语言。
+    \draw[covergold,line width=.55pt,opacity=.82] (2.0,21.4)--(5.25,21.4);
+    \draw[covergold,line width=.55pt,opacity=.82] (11.75,21.4)--(15.0,21.4);
+    % 小型几何徽记将标题留白与封面主图呼应。
+    \draw[covergold,opacity=.86,line width=.55pt]
+      (8.50,22.36)--(8.67,22.18)--(8.50,22.00)--(8.33,22.18)--cycle;
+    \fill[covergold,opacity=.72] (8.50,22.18) circle[radius=.035cm];
+    \draw[covergold,line width=.45pt,opacity=.6] (2.0,12.3)--(15.0,12.3);
+    % 右侧复平面网格：圆周族、辐射线与复螺旋。
+    \begin{scope}
+      \clip (8.4,1.7) rectangle (17,12.05);
+      \foreach \rad in {0.7,1.15,1.7,2.4,3.2,4.1,5.3,6.7} {
+        \draw[coverpale,opacity=.17,line width=.27pt]
+          (12.7,6.7) circle[radius=\rad cm];
+      }
+      \foreach \angle in {0,15,...,345} {
+        \draw[coverpale,opacity=.14,line width=.3pt]
+          (12.7,6.7)--++(\angle:7.2cm);
+      }
+      \draw[covergold,opacity=.9,line width=.95pt,smooth]
+        plot[domain=0:640,samples=260,variable=\t]
+        ({12.7+0.0069*\t*cos(\t)},{6.7+0.0069*\t*sin(\t)});
+      \draw[coverpale,opacity=.37,line width=.42pt,-{Stealth[length=1.7mm]}]
+         (9.3,6.7)--(16.8,6.7);
+      \draw[coverpale,opacity=.37,line width=.42pt,-{Stealth[length=1.7mm]}]
+         (12.7,2.0)--(12.7,11.6);
+    \end{scope}
+    % 左侧实函数与积分几何。
+    \draw[coverpale,opacity=.47,line width=.45pt,-{Stealth[length=1.7mm]}]
+      (1.0,5.8)--(9.25,5.8);
+    \draw[coverpale,opacity=.47,line width=.45pt,-{Stealth[length=1.7mm]}]
+      (1.7,2.6)--(1.7,10.2);
+    \path[fill=coverpale,opacity=.08]
+      (2.0,5.8) -- plot[domain=2.0:8.9,samples=105,variable=\x]
+      (\x,{7.7+.95*sin((\x-2)*64)+.18*cos((\x-2)*123)})
+      --(8.9,5.8)--cycle;
+    \draw[covergold,opacity=.9,line width=.9pt,smooth]
+      plot[domain=2.0:8.9,samples=150,variable=\x]
+      (\x,{7.7+.95*sin((\x-2)*64)+.18*cos((\x-2)*123)});
+    \foreach \x in {2.5,3.45,4.4,5.35,6.3,7.25,8.2} {
+      \draw[coverpale,opacity=.2,densely dashed,line width=.3pt]
+        (\x,5.8)--(\x,{7.7+.95*sin((\x-2)*64)+.18*cos((\x-2)*123)});
+    }
+    \node[text=coverpale,opacity=.80,font=\footnotesize,anchor=west]
+      at (2.0,10.75) {$\displaystyle\int_a^b f(x)\,\mathrm dx$};
+    \node[text=coverpale,opacity=.68,font=\scriptsize,anchor=west]
+      at (2.0,3.0) {$\mathbb R\quad y=f(x)$};
+    \node[text=coverpale,opacity=.70,font=\scriptsize,anchor=east]
+      at (16.2,3.0) {$\mathbb C\quad z=x+iy$};
+    \node[text=coverpale,opacity=.72,font=\scriptsize,anchor=north]
+      at (12.7,11.45) {$\operatorname{Im}z$};
+    \node[text=coverpale,opacity=.72,font=\scriptsize,anchor=east]
+      at (15.7,6.52) {$\operatorname{Re}z$};
+    % 底部简洁学科标识。
+    \node[font=\scriptsize,text=covergold,opacity=.8,anchor=west]
+      at (1.65,1.15) {REAL ANALYSIS};
+    \node[font=\scriptsize,text=covergold,opacity=.8,anchor=east]
+      at (15.35,1.15) {COMPLEX ANALYSIS};
+  \end{scope}
+  % 所有标题均为可搜索、可选取的 XeLaTeX 矢量文字。
+  \node[font=\fontsize{10}{14}\selectfont\addfontfeatures{LetterSpace=2},text=covergold]
+    at ($(current page.north)+(0,-2.6cm)$) {实分析\quad\textperiodcentered\quad 复分析};
+  \node[font=\fontsize{27}{36}\selectfont\bfseries,text=coverpale]
+    at ($(current page.north)+(0,-4.7cm)$) {实分析与复分析};
+  \node[font=\fontsize{32}{40}\selectfont\bfseries,text=coverpale]
+    at ($(current page.north)+(0,-6.2cm)$) {基础};
+  \node[font=\fontsize{11.8}{17}\selectfont,text=covergold,align=center]
+    at ($(current page.north)+(0,-8.15cm)$)
+    {Fundamentals of Real\\and Complex Analysis};
+  \node[font=\fontsize{15}{21}\selectfont,text=coverpale]
+    at ($(current page.north)+(0,-10.05cm)$) {Asuman Güven Aksoy};
+  \node[font=\fontsize{9.5}{15}\selectfont,text=covergold]
+    at ($(current page.north)+(0,-11.0cm)$) {简体中文译本};
+\end{tikzpicture}
+\null\vfill
+\end{titlepage}

@@ -1,0 +1,97 @@
+name: Build MOOCULUS Chinese A4
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'translations/mooculus-calculus-zh/**'
+      - '!translations/mooculus-calculus-zh/**/*.md'  # Documentation and QA notes do not require a XeLaTeX rebuild
+      - '.github/workflows/mooculus-zh-latex.yml'
+  pull_request:
+    paths:
+      - 'translations/mooculus-calculus-zh/**'
+      - '!translations/mooculus-calculus-zh/**/*.md'  # Documentation and QA notes do not require a XeLaTeX rebuild
+      - '.github/workflows/mooculus-zh-latex.yml'
+permissions:
+  contents: write
+# Keep only the newest run for each branch or pull request; all six QA rounds remain intact.
+concurrency:
+  group: mooculus-zh-latex-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  xelatex:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: translations/mooculus-calculus-zh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Python mathematics QA dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-sympy
+      - name: Verify merged answer fragments against original Git blobs
+        run: python3 qa_verify_answer_consolidation.py
+      - name: Run strict six-round mathematics, answers and asset regression checks
+        run: |
+          python3 qa_math_rounds.py --verify-only
+          python3 qa_math_rounds.py
+      - name: Verify byte-exact original post-six-round mathematics QA
+        run: python3 qa_math_post6_archive.py --verify-only
+      - name: Run post-six-round targeted math regression
+        run: python3 qa_math_post6_archive.py qa_math_post6.py
+      - name: Verify all 49 application-of-derivative limits
+        run: python3 qa_math_post6_archive.py qa_math_post6_round2.py
+      - name: Verify Chapter 10 Newton Euler and mean value theorem answers
+        run: python3 qa_math_post6_archive.py qa_math_post6_round3.py
+      - name: Run six remaining chapter-by-chapter and final publication audits
+        run: |
+          python3 qa_remaining_archive.py --verify-only
+          for entry in qa_remaining_1_ch11.py qa_remaining_2_ch12.py qa_remaining_3_ch13.py qa_remaining_4_ch14.py qa_remaining_5_ch15.py qa_remaining_6_final.py; do
+            echo "===== Remaining audit: $entry ====="
+            python3 qa_remaining_archive.py "$entry"
+          done
+      - name: Verify published Chinese style, cover and terminology
+        run: python3 qa_editorial.py
+      - name: Install TeX Live and fonts
+        run: |
+          sudo apt-get install -y --no-install-recommends \
+            texlive-xetex texlive-lang-chinese texlive-latex-extra \
+            texlive-fonts-recommended texlive-fonts-extra texlive-pictures texlive-bibtex-extra \
+            fonts-noto-cjk fonts-liberation poppler-utils
+      - name: Build three times
+        run: |
+          for i in 1 2 3; do xelatex -interaction=nonstopmode -halt-on-error main.tex; done
+      - name: Verify A4 and save output
+        run: |
+          test -s main.pdf
+          pdfinfo main.pdf | grep -E '^Pages:|^Page size:'
+          # The original 144-page PDF remains the fixed QA reference; reviewed layout may reflow.
+          pages="$(pdfinfo main.pdf | awk '/^Pages:/{print $2}')"
+          test "$pages" -ge 130 && test "$pages" -le 170
+          pdfinfo main.pdf | grep -q 'A4'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mooculus-calculus-zh-a4-${{ github.run_number }}
+          path: translations/mooculus-calculus-zh/main.pdf
+          retention-days: 14
+      # The repository is private. This release is accessible to people
+      # with repository access, and its fixed PDF URL does not expire.
+      - name: Publish checked PDF to permanent GitHub Release
+        if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="book-mooculus-calculus-zh-latest"
+          pdf="mooculus-calculus-zh.pdf"
+          cp main.pdf "$pdf"
+          notes="《通俗易懂的高等数学》（MOOCULUS: Calculus）中文 A4 校订版。基于 ElegantBook，经全部自动质检与三轮 XeLaTeX 编译。对应提交：${GITHUB_SHA}。原著及译本遵循 CC BY-NC-SA 3.0。"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$pdf" --clobber
+            gh release edit "$tag" --notes "$notes"
+          else
+            gh release create "$tag" "$pdf" --target "$GITHUB_SHA" --title "通俗易懂的高等数学（最新编译版）" --notes "$notes" --latest=false
+          fi
+          gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fx "$pdf"

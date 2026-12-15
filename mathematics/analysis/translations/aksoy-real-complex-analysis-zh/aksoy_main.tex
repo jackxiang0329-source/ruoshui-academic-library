@@ -1,0 +1,745 @@
+% !TeX program = xelatex
+% Aksoy Fundamentals of Real and Complex Analysis -- Chinese translation, continuous mainline manuscript
+\documentclass[UTF8,11pt,twoside,openright]{ctexbook}
+% 固定文类保证封面、正文与印刷版式不随环境中是否安装 elegantbook.cls 而改变。
+\usepackage[paperwidth=170mm,paperheight=240mm,
+  top=19mm,bottom=21mm,inner=23mm,outer=18mm,
+  headheight=15pt,includeheadfoot]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{tikz,pgfplots,xcolor,graphicx,booktabs,longtable,array,fancyhdr}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning,decorations.pathreplacing}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\usepackage{hyperref}
+\usepackage{emptypage} % 印刷书籍：章节间留白页不印页眉、页码。
+\pgfplotsset{compat=1.18}
+\hypersetup{hidelinks,pdfauthor={Asuman Güven Aksoy},
+  pdftitle={实分析与复分析基础},
+  pdfsubject={Fundamentals of Real and Complex Analysis — 简体中文译本}}
+\setmainfont{Liberation Serif}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{chapter}
+\definecolor{chapnavy}{HTML}{193B57}
+\definecolor{softgold}{HTML}{D1A258}
+\definecolor{quietgray}{HTML}{65717C}
+% 由 aksoy_cover.tex 使用的矢量封面色板（不依赖位图）。
+\definecolor{covernavy}{HTML}{11263D}
+\definecolor{coverdeep}{HTML}{071D32}
+\definecolor{coverblue}{HTML}{1B7285}
+\definecolor{coverpale}{HTML}{EDF2EC}
+\definecolor{covergold}{HTML}{DDBF81}
+% 面向读者的正文不输出原书物理页标记与内部审校过程文字。
+% 源文件仍保存这些元数据和完整的审校记录，便于后续准确校对。
+\newcommand{\sourcepage}[1]{}
+% 审校记录留在源文件，但出版模式永不排印；正式译者注须单独编审并写入正文。
+\long\def\transnote#1{}
+% 出版期先关闭未经逐条语言清理的历史审校注记；
+% 必要数学订正须整合到正文，或逐条校订后再开启正式译者注。
+\newcommand{\sourcetitle}[1]{\noindent\textcolor{quietgray}{\footnotesize #1}\par}
+\newcommand{\figlabel}[1]{\par\centering\small\textbf{图 #1}\quad}
+\newenvironment{translationfigure}[1]{\begin{figure}[htbp]\centering}{\end{figure}}
+\newcommand{\setof}[2]{\left\{#1\mid #2\right\}}
+\newcommand{\im}{\operatorname{Im}}
+\input{aksoy_publication_style.tex}
+\begin{document}
+\input{aksoy_cover.tex}
+\clearpage\pagenumbering{roman}
+\chapter*{丛书信息}
+\sourcepage{ii--iii}
+\textbf{Springer 本科数学丛书（Springer Undergraduate Mathematics Series）}
+
+\noindent\textbf{总主编}\quad Endre Süli（英国牛津）
+
+\noindent\textbf{丛书编委}\quad Mark A. J. Chaplain（英国圣安德鲁斯）；Angus Macintyre（英国爱丁堡）；Shahn Majid（英国伦敦）；Nicole Snashall（英国莱斯特）；Michael R. Tehranchi（英国剑桥）。
+
+Springer 本科数学丛书（SUMS）面向世界各地数学及科学专业的本科生。从核心基础知识到高年级专题，本丛书均以新颖、现代的方式展开论述。书中的文字讲解辅以大量例题、习题和完整的解答，尤其关注普遍存在的学习难点。这些实用、简明的教材可供一个或两个学期的课程使用，同时注重自主学习，因此也非常适合自学。
+
+\chapter*{原著出版信息}
+\sourcepage{iv--v}
+\begin{center}
+{\Large\bfseries 实分析与复分析基础}\par\medskip
+\emph{Fundamentals of Real and Complex Analysis}\par\bigskip
+Asuman Güven Aksoy
+\end{center}
+作者单位：美国加利福尼亚州克莱蒙特，克莱蒙特麦肯纳学院数学科学系。
+
+丛书 ISSN：1615-2085；电子版 ISSN：2197-4144。
+
+英文原著纸质版 ISBN：\mbox{978-3-031-54830-7}。\par\noindent 英文原著电子版 ISBN：\mbox{978-3-031-54831-4}。
+
+DOI：\url{https://doi.org/10.1007/978-3-031-54831-4}。
+
+\noindent\textbf{版权声明}\quad © 编者（如适用）及作者，2024 年由 Springer Nature Switzerland AG 独家授权出版。作品受版权保护。无论全部或部分内容，翻译、重印、插图再利用、朗诵、广播、缩微复制、其他实体形式的复制、信息传输与存储、电子改编、计算机软件改编，以及利用现有或未来可能出现的相同或不同技术进行使用等权利，均由出版者独家获得许可。
+
+本出版物使用一般描述性名称、注册名称、商标和服务标志等，并不意味着这些名称或标志即使未作特别声明也不受相关保护性法律法规约束，或可以自由使用。
+
+出版者、作者和编者相信，本书所载建议及信息在出版时真实、准确；但对于书中材料或可能存在的错误、遗漏，出版者、作者和编者均不作任何明示或默示的保证。对于已出版地图中的司法管辖主张及机构隶属关系，出版者保持中立。
+
+英文原著由 Springer Nature Switzerland AG 出版，其注册地址为 Gewerbestrasse 11, 6330 Cham, Switzerland。
+
+英文原著纸质版使用可回收纸张。
+
+\chapter*{题献}
+\sourcepage{vi}
+\begin{center}\vspace{15mm}谨以此书献给我的孙辈\par\bigskip Nora、Aydın\end{center}
+
+\chapter*{前言}
+\phantomsection\addcontentsline{toc}{chapter}{前言}
+\sourcepage{vii}
+实分析与复分析是高等数学知识体系的重要基础。传统上，实分析与复分析通常分开讲授；本书则在建立理解这两个领域所需的基本方法之后，将二者融为一体。将实分析与复分析统一论述的著作并不多见，鲁丁的优秀著作《实分析与复分析》便是其中之一，但这类书往往假定读者在开始学习时已经具备较高的数学素养。相比之下，本书希望适合更广泛的读者群体，尤其是高年级本科生，并着重强调分析学各分支之间的紧密联系。
+
+本书力求呈现分析学各分支之间的内在联系，使读者在统一的视角下理解相关概念与方法。本书也适合希望进一步研习数学的读者：无论是高年级数学专业学生、从事定量研究的科研工作者，还是希望系统掌握高等数学知识的爱好者，都可以从中找到适合深入学习的内容。本书提供了大量例子、习题及丰富的参考文献，为有意深入钻研某些专题的读者指引方向。
+
+实数域 $\mathbb R$ 的许多性质同样适用于复数域 $\mathbb C$，但二者也有一些非常显著的差异。例如，实分析的许多结论依赖 $\mathbb R$ 的全序性；$\mathbb C$ 不具有与域运算相容的全序，却使复函数的可微性呈现出更加严格的性质：一个实函数即使处处一阶可微，也未必二阶可微；相较之下，在开集上处处复可微的函数必然可以任意次求导。实指数函数 $e^x$ 是单射，而复指数函数 $e^z$ 不是单射，事实上它是周期函数。实对数函数 $\log_e x$ 是单值的，而复对数 $\ln z$ 是多值的。方程 $\sin x=5$ 在实数范围内无解，却存在复数解 $z$ 满足 $\sin z=5$。
+
+全书内容安排如下。第 1 章从基本概念入手，为后续讨论奠定基础。我们先讨论集合论，比较有限集与无限集，并为分析学及拓扑学奠定基础；随后介绍等价关系、商集和同余关系，并由此讨论域公理。在研究有限域与无限域之后，转而考察实数域的性质，包括完备性与拓扑。我们还复习无穷数列和无穷级数的一些重要事实，在读者已有的微积分知识基础上逐步进入分析学。
+
+\sourcepage{viii}
+利用前面建立的拓扑概念，我们研究实值函数的连续性、可微性和可积性。本章还涵盖紧集与连通集上连续函数的性质、中值定理、微积分基本定理和反函数定理，并简要涉及零测集和勒贝格的可积性思想。这些内容将在下一章进一步展开。因此，第 1 章可视为贯穿全书的基础工具箱：叙述力求循序渐进，内容却并不止于初等数学。
+
+第 2 章集中讨论实分析。首先介绍度量空间、内积空间和赋范空间。鉴于 $p$ 进分析在分析学、数论和数学物理中的重要地位，我们考察相对于素数 $p$ 的有理数域的 $p$ 进完备化。随后讨论泛函分析中的重要工具——贝尔纲定理，并先在实数范围内证明这一结论，以完成第 1 章关于实数集大小的讨论。
+
+本章第二节介绍巴拿赫不动点定理，并借助实例说明它在线性方程组、微分方程和积分方程中的应用。这些主题既具有理论价值，也是应用数学中常用的基本工具。接着，我们讨论不同的收敛方式和多项式逼近，强调一致收敛与逐点收敛的区别，以及它们对函数列或函数项级数的连续性、可微性与可积性的影响。随后，我们提出这样一个问题：在闭有界区间上的连续函数空间中，是否存在“有用的”稠密子空间？这引出了魏尔斯特拉斯逼近定理，我们将利用伯恩斯坦多项式证明该定理。之后，在讨论傅里叶级数时，我们还会提及针对三角多项式的魏尔斯特拉斯逼近定理的另一种证明。
+
+第 2 章的一个特色是介绍多数分析学教材往往忽略的函数方程。在傅里叶级数一节中，我们先回顾历史背景，随即介绍正交关系，重点讨论收敛问题。最后，我们转向其连续情形——傅里叶变换及其反演，并介绍卷积、傅里叶变换与拉普拉斯算子之间的关系。我们还会介绍勒贝格可测集和可测函数，并陈述利特尔伍德的三条原则。在这里，读者还将遇到康托集和康托—勒贝格函数等令人惊叹、富于想象力的例子。
+
+勒贝格测度使我们能够定义一种更恰当的积分概念：不仅可以对更多函数积分，还可以证明在适当条件下函数极限的积分等于积分的极限（勒贝格控制收敛定理）。本章最后介绍巴拿赫—塔斯基悖论。粗略地说，在选择公理下，一个三维实心球可以分解为有限个两两不交的部分，再经过刚体运动重组为两个与原球全等的实心球。
+
+\sourcepage{ix}
+第 3 章涵盖复分析中最重要的主题。我们从复平面的几何介绍开始，依次研究全纯函数、复幂级数、共形映射以及黎曼映射定理。我们将着重阐明柯西定理的威力与重要性，它是复分析的核心。通过柯西积分公式和留数定理，我们将重点展示这一结果的应用。尽管这些概念可以追溯至 19 世纪，但通过简要考察比伯巴赫猜想，我们仍能看到它们的强大作用。比伯巴赫猜想长期悬而未决的数十年间，数学家发现了单叶函数的许多性质。事实上，单叶函数理论与几何函数论的大部分内容都源于这些努力。比伯巴赫猜想的重要性不仅在于它最终得到解决，也在于为解决它而发展起来的理论。
+
+我希望本书能对所有对高年级数学感兴趣的读者有所帮助。除作为教材外，本书还试图以连贯、直接的方式回答一位渴望真正理解分析学的学生提出的问题：“能不能请您直奔主题？”
+
+\begin{flushright}Asuman Güven Aksoy\\美国加利福尼亚州克莱蒙特\end{flushright}
+
+\chapter*{致谢}
+\phantomsection\addcontentsline{toc}{chapter}{致谢}
+\sourcepage{xi}
+本书所讨论的成果属于全体数学家的共同遗产。不言而喻，我在学术上深深受惠于许多为实分析与复分析的建立作出贡献的数学家。虽然一些定理沿用通常以人名命名的方式，但除此之外，我没有专门逐一考证定理及证明的归属。
+
+我要特别感谢克莱蒙特麦肯纳学院的同事兼挚友 Sam Nelson。他从本项目伊始便参与其中，并绘制了本书几乎全部插图。对此我万分感谢！我还要感谢两位研究生：俄亥俄州立大学的 Chris Donnay，以及克莱蒙特研究生大学的 Daniel Akech。他们通读了全书并作出了许多宝贵的订正。最后，感谢 Elizabeth Loew 出色的编辑工作。我也衷心感谢挚友 Ercüment G. Aksoy 始终如一的支持。
+
+\begin{flushright}Asuman G. Aksoy\\加利福尼亚州克莱蒙特\\2023 年 12 月\end{flushright}
+
+% 出版版目录由编译器根据中文章节自动生成，不复制原书印刷页码。
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\mainmatter
+\chapter{分析初步}
+\begin{quote}
+如果现在每一个 $x$ 都唯一地对应一个有限的 $y$……那么，在这一范围内，$y$ 就称为 $x$ 的函数……这一定义并不要求曲线的不同部分遵循同一规则；我们完全可以设想，曲线由极其不同的部分组成，或者完全不遵循任何规律地绘制出来。
+\begin{flushright}狄利克雷，1837 年\end{flushright}
+\end{quote}
+\section{集合论}
+\sourcepage{正文 1}
+一些古代数学家并不把零看作一个数。这不是因为他们从未想到零，而是因为他们把数理解为线段的长度，即空间中的几何延展；长度为零的线段似乎根本称不上线段。由于缺少零的概念，古代数学也就缺少空集（即不含任何元素的集合）的概念。这又对古代逻辑产生了影响，使一些无效论证被误认为有效。集合论是现代数学的重要基础语言，也与数理逻辑的发展密切相关。关于本章所讨论主题的进一步阅读材料，参见文献 [3, 9, 17, 28, 29, 42, 43, 46, 52]。
+
+\subsection*{集合}
+集合是由称为\textbf{元素}的对象组成的无序汇集，可以记作 $X$。我们可以直接列出元素来定义一个集合，例如
+\[
+ X=\{1,2,3,\pi\},
+\]
+也可以通过指定性质来定义，例如
+\[
+ X=\{x\mid x\text{ 是偶整数}\}.
+\]
+\sourcepage{正文 2}
+集合中的元素与列举顺序无关，因此
+\[
+ \{1,2,3\}=\{1,3,2\}=\{2,3,1\}.
+\]
+在集合中，重复出现的元素只计一次，故集合 $\{1,2,3,1\}$ 就是 $\{1,2,3\}$。我们还可以定义\textbf{多重集}：其中每个元素都带有重数，即出现的次数，例如 $\{1,1,1,2,2,3\}$。通常用 $X,Y$ 等大写字母表示集合，用 $x,y$ 等小写字母表示集合中的元素。符号 $\in$ 表示“属于”，因此 $x\in X$ 表示 $x$ 是集合 $X$ 的元素。
+
+讨论集合时，必须区分一个对象是否属于某个集合这一具有确定真值的数学命题，与能否通过有限步骤\textbf{算法判定}其成员资格这两个不同的问题。并非每个由性质描述的对象汇集都能构成集合；这一限制可由数学家兼哲学家伯特兰·罗素提出的悖论加以说明。
+\transnote{原书这一条件并不是公理化集合论的定义。一个集合可以具有\textbf{算法上不可判定}的成员问题；避免罗素悖论靠的是\textbf{限制集合构造原则}，而非要求存在判定任意成员关系的算法。例如，公理化集合论允许从已知集合 $U$ 中按性质选出 $\{x\in U:P(x)\}$，却不允许不加限制地认为 $\{x:P(x)\}$ 对所有性质 $P$ 都是集合。}
+
+为理解其中缘由，暂时假设任何对象的汇集都是集合（这种做法称为\textbf{朴素集合论}）。若集合以自身为元素，即 $X\in X$，就称 $X$ \textbf{包含自身}。例如，“所有集合的集合”会包含自身，而 $\{1,2,3\}$ 不包含自身，因为它的元素是数而不是集合。罗素于是提出一个问题：“所有不包含自身的集合构成的集合
+\[
+ Y=\{X\mid X\notin X\}
+\]
+会怎样？”特别地，$Y$ 是否包含自身？如果 $Y\in Y$，那么 $Y$ 包含自身；但按定义，$Y$ 只包含那些不包含自身的集合，因此应当有 $Y\notin Y$。然而这又意味着 $Y$ 应当属于 $Y$，因为 $Y$ 恰好由所有不包含自身的集合构成，于是 $Y\in Y$。换言之，
+\[
+ Y\in Y\quad\Longleftrightarrow\quad Y\notin Y,
+\]
+产生矛盾。
+
+上述矛盾表明，不能无条件地把由任意性质刻画的所有对象汇集视为集合。在适当的类理论框架中，\textbf{真类}指不能成为集合的类；真类与集合的区别不在于成员资格是否可由算法判定。例如，考虑由性质描述的类
+\[
+\mathcal R=\{x:x\notin x\}
+\]
+可以通过性质 $x\notin x$ 描述，但它不能是一个集合。否则一旦令 $x=\mathcal R$，就会得到
+\[
+\mathcal R\in\mathcal R
+\quad\Longleftrightarrow\quad
+\mathcal R\notin\mathcal R,
+\]
+产生矛盾。因此不能把所有不包含自身的集合作为一个集合，而不能把结论误说成“真类没有明确的成员规则”。
+\transnote{前述类的写法只表示用公式描述的对象汇集，并不主张在 ZFC 中它也是一个集合。更严格的罗素论证是：假设存在包含所有集合的集合 $U$，分离出 $R=\{x\in U:x\notin x\}$；由 $R\in U$ 得 $R\in R\iff R\notin R$，矛盾。这说明必须限制集合构造，并不要求成员资格具有可计算性。}
+
+若集合 $S$ 的每个元素都属于 $X$，就称 $S$ 是 $X$ 的\textbf{子集}，记为 $S\subseteq X$。也就是说，
+\[
+ S\subseteq X\iff (\forall x)(x\in S\Rightarrow x\in X).
+\]
+一个集合总是它自身的子集。若 $S\subseteq X$ 且 $S\ne X$，就称 $S$ 是 $X$ 的\textbf{真子集}，记为 $S\subsetneq X$。这时至少存在 $x\in X$ 使 $x\notin S$。例如，
+\[
+ \{1,2,3\}\subsetneq\{0,1,2,3,4,5\}.
+\]
+特别地，“$X\subseteq Y$”表示：任取 $x$，若 $x\in X$，则 $x\in Y$。
+\transnote{原书正文第2页对 $\subset$ 与 $\subseteq$ 的用法不符合本书其余位置的约定。为避免歧义，这里统一使用 $\subseteq$ 表示允许相等的子集关系，使用 $\subsetneq$ 表示真子集关系；后文亦遵循此约定。}
+
+唯一不含任何元素的集合称为\textbf{空集}，记为 $\varnothing=\{\}$。对任意集合 $X$，都有 $\varnothing\subseteq X$；否则就必须存在 $x\in\varnothing$ 满足 $x\notin X$，这显然不可能。
+
+\sourcepage{正文 3}
+集合 $A$ 的\textbf{幂集}是 $A$ 的全部子集构成的集合，即
+\[
+ \mathcal P(A)=\{S\mid S\subseteq A\}.
+\]
+例如，当 $A=\{1,2,3\}$ 时，
+\[
+ \mathcal P(A)=\bigl\{\{1,2,3\},\{1,2\},\{1,3\},\{2,3\},\{1\},\{2\},\{3\},\varnothing\bigr\}.
+\]
+处理真类时，为避免可能出现的问题，一种有用的方法是选取一个足够大的集合充当“全集”，然后只考虑它的子集，即这一全集的幂集中的元素。例如，我们可能只关心某个问题的整数解，此时就可以把整数集指定为全集。
+
+\subsection*{集合运算}
+给定两个集合 $A$ 和 $B$，可以用以下几种方式构成新集合。
+
+\noindent\textbf{并集}。$A$ 与 $B$ 的并集记为 $A\cup B$，如图 \ref{fig:1-1} 所示。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.83]
+ \fill[chapnavy!20] (-0.7,0) circle (1.2);\fill[chapnavy!20] (.7,0) circle (1.2);
+ \draw[thick] (-.7,0) circle (1.2);\draw[thick] (.7,0) circle (1.2);
+ \node at (-1.4,.1) {$A$};\node at (1.4,.1) {$B$};
+\end{tikzpicture}
+\caption{$A\cup B=\{x\mid x\in A\text{ 或 }x\in B\}$}\label{fig:1-1}
+\end{figure}
+例如，
+\[\{1,2,3,4\}\cup\{3,4,5\}=\{1,2,3,4,5\}.\]
+
+\noindent\textbf{交集}。$A$ 与 $B$ 的交集记为 $A\cap B$，如图 \ref{fig:1-2} 所示。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.83]
+ \begin{scope}\clip (-.7,0) circle (1.2);\fill[chapnavy!28] (.7,0) circle (1.2);\end{scope}
+ \draw[thick] (-.7,0) circle (1.2);\draw[thick] (.7,0) circle (1.2);
+ \node at (-1.4,.1) {$A$};\node at (1.4,.1) {$B$};
+\end{tikzpicture}
+\caption{$A\cap B=\{x\mid x\in A\text{ 且 }x\in B\}$}\label{fig:1-2}
+\end{figure}
+例如，
+\[\{1,2,3,4\}\cap\{3,4,5\}=\{3,4\}.\]
+
+\sourcepage{正文 4}
+若 $A\cap B=\varnothing$，就称 $A$ 与 $B$ \textbf{不相交}。例如，$\{1,2,3\}$ 与 $\{4,5,6\}$ 不相交。
+
+\noindent\textbf{差集}。$A$ 与 $B$ 的差集记为 $A\setminus B$，读作“$A$ 减去 $B$”，如图 \ref{fig:1-3} 所示。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.83]
+ \fill[chapnavy!24] (-.7,0) circle (1.2);
+ \begin{scope}\clip (-.7,0) circle (1.2);\fill[white] (.7,0) circle (1.2);\end{scope}
+ \draw[thick] (-.7,0) circle (1.2);\draw[thick] (.7,0) circle (1.2);
+ \node at (-1.4,.1) {$A$};\node at (1.4,.1) {$B$};
+\end{tikzpicture}
+\caption{$A\setminus B=\{x\mid x\in A\text{ 且 }x\notin B\}$}\label{fig:1-3}
+\end{figure}
+例如，
+\[\{1,2,3,4,5\}\setminus\{2,5,6,7\}=\{1,3,4\}.\]
+
+\noindent\textbf{补集}。如果 $B\subseteq A$，则差集 $A\setminus B$ 称为 $B$ 在 $A$ 中的补集。例如，$\{1,2,3\}$ 在 $\{1,2,3,4,5\}$ 中的补集为 $\{4,5\}$。特别地，如果我们在全集 $X$ 内工作，那么 $S\subseteq X$ 的补集就是 $X$ 中所有不属于 $S$ 的元素所构成的集合。
+
+\noindent\textbf{笛卡儿积}。集合 $A$ 与 $B$ 的笛卡儿积记为 $A\times B$，它由所有第一分量来自 $A$、第二分量来自 $B$ 的有序对构成，即
+\[
+ A\times B=\{(a,b)\mid a\in A\text{ 且 } b\in B\}.
+\]
+例如，如果 $A=\{1,2,3\}$ 且 $B=\{a,b\}$，那么
+\[
+ A\times B=\{(1,a),(2,a),(3,a),(1,b),(2,b),(3,b)\}.
+\]
+集合 $X$ 与自身的笛卡儿积 $X\times X$ 常简记为 $X^2$。还可以定义重复的笛卡儿积。例如，$X\times X\times X=X^3$ 是所有由 $X$ 中元素组成的有序三元组的集合，而 $X^n$ 是由 $X$ 中元素组成的有序 $n$ 元组（长度为 $n$ 的有序列表）的集合。例如，实数集 $\mathbb R$ 构成一条直线，而 $\mathbb R\times\mathbb R=\mathbb R^2$ 构成一个平面，依此类推。
+
+集合论是数学活动的核心。例如，乘法就体现于笛卡儿积：前面例子中，一个具有两个元素的集合与一个具有三个元素的集合的笛卡儿积，具有 $2\times3=6$ 个元素。下一节我们将看到逻辑本身是怎样从集合论中产生的。在本节余下部分，我们将讨论整个数学中最重要的概念之一——函数。
+
+\subsection*{函数}
+\sourcepage{正文 5}
+设 $X,Y$ 为集合。从 $X$ 到 $Y$ 的\textbf{函数}或\textbf{映射} $f:X\to Y$，是一条规则：它以 $X$ 中的 $x$ 为输入，并为每个 $x$ 唯一确定 $Y$ 中的一个输出值 $f(x)$，如图 \ref{fig:1-4} 所示。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth,scale=.85]
+\fill[chapnavy!8] (0,0) ellipse (.54 and 1.72);\fill[chapnavy!8] (4,0) ellipse (.54 and 1.72);
+\draw (0,0) ellipse (.54 and 1.72); \draw (4,0) ellipse (.54 and 1.72);
+\foreach \i/\y in {1/1,2/0,3/-1}{\node (x\i) at (0,\y) {$\i$};\fill (.23,\y) circle (1.4pt);}
+\foreach \n/\y in {a/1.2,b/.4,c/-.4,d/-1.2}{\node at (4.3,\y) {$\n$};\fill (3.82,\y) circle (1.4pt);}
+\draw[->] (.28,1) -- (3.75,.4); \draw[->] (.28,0) -- (3.75,-1.2);\draw[->] (.28,-1) -- (3.75,-1.2);
+\node[below] at (0,-1.8) {$X$};\node[below] at (4,-1.8) {$Y$};\node at (2,1.05) {$f$};
+\end{tikzpicture}
+\caption{一个函数 $f$}\label{fig:1-4}
+\end{figure}
+可以把函数想象成一台机器，它将 $X$ 中的元素转换为 $Y$ 中的元素。严格地说，函数 $f$ 是笛卡儿积 $X\times Y$ 的一个子集，其中 $X$ 的每个元素 $x$ 都恰好作为某个有序对的第一分量出现一次，从而使 $f(x)$ 有唯一确定的值。例如，设 $X=\{1,2,3\}$ 且 $Y=\{a,b,c,d\}$。那么笛卡儿积为
+\begin{align*}
+X\times Y=\{&(1,a),(1,b),(1,c),(1,d),\\
+&(2,a),(2,b),(2,c),(2,d),\\
+&(3,a),(3,b),(3,c),(3,d)\}.
+\end{align*}
+另一方面，由 $f(1)=b,\ f(2)=d,\ f(3)=d$ 定义的函数 $f:X\to Y$，可与下列子集等同：
+\begin{equation}\label{eq:1.1}
+f=\{(1,b),(2,d),(3,d)\}\subseteq X\times Y.
+\end{equation}
+
+数学中几乎所有内容都涉及函数。微积分在很大程度上研究函数 $f:\mathbb R\to\mathbb R$，其中 $\mathbb R$ 表示实数集；多元微积分研究形如 $f:\mathbb R^n\to\mathbb R^m$ 的函数。线性代数、抽象代数、拓扑学、几何学和分析学，或多或少都可归结为对满足一定性质的函数的研究。
+
+定义函数的一种方法是给出公式。例如，函数 $f:\mathbb R\to\mathbb R$ 可以由
+\[
+ f(x)=x^3-\sin x
+ \quad\text{或}\quad
+ f(x)=\begin{cases}x^2-1,&x\le0,\\\sqrt{x+1},&x>0\end{cases}
+\]
+给出。
+
+还可以用图像定义函数 $f:\mathbb R\to\mathbb R$，即一条与每条竖直直线至多相交一次的曲线。这时曲线上的每个点都具有坐标 $(x,f(x))$。从图像可以清楚看出，函数是笛卡儿积空间 $\mathbb R\times\mathbb R$（即 $xy$ 平面）的一个子集。
+\transnote{\textbf{原书第5页遗漏全定义条件。}“每条竖直线至多相交一次”仅保证一个横坐标不能对应两个函数值，允许有的横坐标完全没有像点。若声明定义域恰为 $\mathbb R$，还需对\textbf{每个} $x\in\mathbb R$ 要求\textbf{恰好相交一次}；如果只满足“至多一次”，其自然定义域应改为图形在横轴上的投影。两种说法不可混淆。}
+
+设 $f:X\to Y$ 为函数。输入值构成的集合 $X$ 称为函数 $f$ 的\textbf{定义域}，可能的输出值所在的集合 $Y$ 称为 $f$ 的\textbf{陪域}。$f$ 的\textbf{像}是集合
+\[
+\im(f)=f(X)=\{y\in Y\mid \text{存在 }x\in X\text{ 使得 }y=f(x)\}.
+\]
+
+\sourcepage{正文 6}
+函数的像总是陪域的子集，但未必是真子集。请注意，有些作者用英文 \emph{range} 表示函数 $f$ 的像，有些作者则用它表示 $f$ 的陪域。为避免混淆，本书尽量不用这一术语。
+
+对任意子集 $S\subseteq Y$，集合 $S$ 在 $f$ 下的\textbf{原像}定义为
+\[
+f^{-1}(S)=\{x\in X\mid f(x)\in S\},
+\]
+即 $X$ 中所有被 $f$ 映入 $S$ 的元素构成的集合。在上面的例 \eqref{eq:1.1} 中，$f(X)=\{b,d\}\subseteq Y$，但 $f(X)\ne Y$；并且
+\[
+f^{-1}(\{b\})=\{1\},\qquad f^{-1}(\{d\})=\{2,3\},\qquad f^{-1}(\{a\})=\varnothing.
+\]
+尽管用了 $f^{-1}$ 这一记号，它与 $f$ 是否可逆无关。
+
+若函数 $f:X\to Y$ 的不同输入值不会产生相同输出值，就称 $f$ 是\textbf{单射}（或\textbf{一一映射}）。更严格地说，$f$ 是单射当且仅当
+\[
+f(x_1)=f(x_2)\ \Longrightarrow\ x_1=x_2.
+\]
+参见图 \ref{fig:1-5}。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth,scale=.77]
+\foreach \dx/\kind in {0/单射,5.9/非单射}{
+ \begin{scope}[shift={(\dx,0)}]
+ \fill[chapnavy!8] (0,0) ellipse (.45 and 1.4);\fill[chapnavy!8] (2.7,0) ellipse (.45 and 1.4);
+ \draw (0,0) ellipse (.45 and 1.4);\draw (2.7,0) ellipse (.45 and 1.4);
+ \foreach \j/\y in {1/.8,2/0,3/-.8}{\node at (-.13,\y){$\j$};\fill (.17,\y) circle (1.2pt);}
+ \foreach \j/\y in {a/.8,b/0,c/-.8}{\node at (2.95,\y){$\j$};\fill (2.48,\y) circle (1.2pt);}
+ \node[below] at (0,-1.5){$X$};\node[below] at (2.7,-1.5){$Y$};\node[below] at (1.35,-1.95){\kind};
+ \end{scope}
+}
+\draw[->] (.18,.8)--(2.43,-.8);\draw[->] (.18,0)--(2.43,.8);\draw[->] (.18,-.8)--(2.43,0);
+\begin{scope}[shift={(5.9,0)}]\draw[->] (.18,.8)--(2.43,-.8);\draw[->] (.18,0)--(2.43,-.8);\draw[->] (.18,-.8)--(2.43,.8);\end{scope}
+\end{tikzpicture}
+\caption{单射性}\label{fig:1-5}
+\end{figure}
+
+\noindent\textbf{例 1.} 可以用“$f(x_1)=f(x_2)\Rightarrow x_1=x_2$”来证明给定函数是单射：假定 $f(x_1)=f(x_2)$，再证明 $x_1=x_2$。例如，我们断言由 $f(x)=x^3-1$ 定义的函数 $f:\mathbb R\to\mathbb R$ 是单射。为证明这一点，设 $f(x_1)=f(x_2)$，即 $x_1^3-1=x_2^3-1$。于是
+\[
+x_1^3-1=x_2^3-1\iff x_1^3=x_2^3\iff x_1=x_2,
+\]
+因此 $f(x_1)=f(x_2)\Rightarrow x_1=x_2$。
+
+\noindent\textbf{观察 1.} 单射还有一个等价的定义：$f$ 是单射，当且仅当每个单元素集 $\{y\}$ 的原像 $f^{-1}(\{y\})$ 至多含有一个元素。
+
+若函数 $f:X\to Y$ 的每个可能输出值 $y\in Y$ 都能由 $f$ 取到，就称 $f$ 是\textbf{满射}。严格地说，$f$ 是满射当且仅当
+\[
+\forall y\in Y,\quad \exists x\in X,\quad y=f(x).
+\]
+特别地，$f$ 是满射当且仅当 $f(X)=Y$，即像等于陪域。参见图 \ref{fig:1-6}。
+
+\sourcepage{正文 7}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth,scale=.75]
+\foreach \dx/\kind in {0/满射,5.8/非满射}{
+ \begin{scope}[shift={(\dx,0)}]
+ \fill[chapnavy!8] (0,0) ellipse (.45 and 1.4);\fill[chapnavy!8] (2.7,0) ellipse (.45 and 1.4);
+ \draw (0,0) ellipse (.45 and 1.4);\draw (2.7,0) ellipse (.45 and 1.4);
+ \foreach \j/\y in {1/1.05,2/.35,3/-.35,4/-1.05}{\node at (-.13,\y){$\j$};\fill (.17,\y) circle (1.2pt);}
+ \foreach \j/\y in {a/.8,b/0,c/-.8}{\node at (2.95,\y){$\j$};\fill (2.48,\y) circle (1.2pt);}
+ \node[below] at (0,-1.5){$X$};\node[below] at (2.7,-1.5){$Y$};\node[below] at (1.35,-1.93){\kind};
+ \end{scope}
+}
+\draw[->] (.18,1.05)--(2.43,0);\draw[->] (.18,.35)--(2.43,-.8);\draw[->] (.18,-.35)--(2.43,.8);\draw[->] (.18,-1.05)--(2.43,0);
+\begin{scope}[shift={(5.8,0)}]\draw[->] (.18,1.05)--(2.43,0);\draw[->] (.18,.35)--(2.43,0);\draw[->] (.18,-.35)--(2.43,0);\draw[->] (.18,-1.05)--(2.43,-.8);\end{scope}
+\end{tikzpicture}
+\caption{满射性}\label{fig:1-6}
+\end{figure}
+
+\noindent\textbf{观察 2.} 函数 $f:X\to Y$ 是满射，当且仅当对每个 $y\in Y$，原像 $f^{-1}(\{y\})$ 都非空；等价地，$f^{-1}(S)=\varnothing$ 蕴涵 $S=\varnothing$。
+
+既是单射又是满射的函数称为\textbf{双射}。双射本质上是利用 $X$ 中的元素为 $Y$ 的元素重新标记。一般而言，一个函数可以是单射、满射、双射，也可以两者都不是。
+
+\noindent\textbf{例 2.} 对任意集合 $X$，其上的\textbf{恒等映射} $\mathrm{Id}_X:X\to X$ 定义为
+\[
+\mathrm{Id}_X(x)=x\qquad (x\in X).
+\]
+也就是说，恒等映射把输入值原封不动地作为输出值返回。恒等映射是双射。
+
+如果 $f:X\to Y$ 是双射，那么对每个 $y\in Y$，原像集 $f^{-1}(\{y\})$ 非空且恰好包含一个元素 $x$。这时可定义\textbf{反函数} $f^{-1}:Y\to X$，令 $f^{-1}(y)=x$，其中 $f^{-1}(\{y\})=\{x\}$。
+
+如果 $f:X\to Y$ 且 $g:Y\to Z$，则可定义一个函数 $g\circ f:X\to Z$，称为 $f$ 与 $g$ 的\textbf{复合映射}：
+\[
+ (g\circ f)(x)=g(f(x)).
+\]
+参见图 \ref{fig:1-7}。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth,scale=.80]
+\foreach \dx/\w in {0/0,2.5/1,5/2}{\fill[chapnavy!8] (\dx,0) ellipse (.38 and 1.18);\draw (\dx,0) ellipse (.38 and 1.18);}
+\foreach \x/\y in {0/0.7,0/0,0/-0.7,2.5/.7,2.5/0,2.5/-.7,5/.45,5/-.45}{\fill (\x,\y) circle (1.4pt);}
+\draw[->] (.1,.7)--(2.4,.7);\draw[->] (.1,0)--(2.4,0);\draw[->] (.1,-.7)--(2.4,-.7);
+\draw[->] (2.6,.7)--(4.9,-.45);\draw[->] (2.6,0)--(4.9,.45);\draw[->] (2.6,-.7)--(4.9,.45);
+\foreach \x/\name in {0/X,2.5/Y,5/Z}{\node[below] at (\x,-1.28){$\name$};}
+\node at (1.25,1.15){$f$};\node at (3.75,1.15){$g$};
+\begin{scope}[shift={(7.4,0)}]
+\fill[chapnavy!8] (0,0) ellipse (.38 and 1.18);\draw (0,0) ellipse (.38 and 1.18);
+\fill[chapnavy!8] (2.5,0) ellipse (.38 and 1.18);\draw (2.5,0) ellipse (.38 and 1.18);
+\foreach \x/\y in {0/.7,0/0,0/-.7,2.5/.45,2.5/-.45}{\fill (\x,\y) circle (1.4pt);}
+\draw[->] (.1,.7)--(2.4,-.45);\draw[->] (.1,0)--(2.4,.45);\draw[->] (.1,-.7)--(2.4,.45);
+\node[below] at (0,-1.28){$X$};\node[below] at (2.5,-1.28){$Z$};\node at (1.25,1.15){$g\circ f$};
+\end{scope}
+\end{tikzpicture}
+\caption{$g$ 与 $f$ 的复合映射}\label{fig:1-7}
+\end{figure}
+
+\noindent\textbf{例 3.} 对于由公式给出的函数，将 $f$ 与 $g$ 复合，就是在 $f(x)$ 处计算 $g$ 的值，即把 $f(x)$ 代入 $g$，得到 $(g\circ f)(x)=g(f(x))$。例如，若 $g(x)=x^2+3x-1$，$f(x)=x+1$，则
+\begin{align*}
+g(f(x))&=f(x)^2+3f(x)-1=(x+1)^2+3(x+1)-1\\
+&=x^2+2x+1+3x+3-1=x^2+5x+3.
+\end{align*}
+
+\sourcepage{正文 8}
+\noindent\textbf{例 4.} 设 $f:X\to Y$ 与 $g:Y\to X$ 满足
+\[
+(g\circ f)(x)=x,\qquad(f\circ g)(y)=y
+\]
+对所有 $x\in X$ 与 $y\in Y$ 都成立。此时称 $g$ 是 $f$ 的\textbf{反函数}，并记 $g=f^{-1}$。请注意，$f:X\to Y$ 存在反函数，当且仅当 $f$ 是双射；换句话说，当且仅当每个 $y\in Y$ 的原像集 $f^{-1}(\{y\})$ 都恰好含有一个元素 $x$。这时，反函数把每个 $y$ 送回其原像元素 $x$。
+
+设 $f:X\to Y$、$g:Y\to Z$ 且 $h=g\circ f:X\to Z$。称 $h$ \textbf{通过} $g$（或 $f$、$Y$）\textbf{分解}。通常用交换图表示，例如图 \ref{fig:1-8}。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+\node (x) at (0,1.4) {$X$};\node (y) at (3,1.4) {$Y$};\node (z) at (3,-.5) {$Z$};
+\draw[->] (x)--node[above]{$f$}(y);
+\draw[->] (y)--node[right]{$g$}(z);
+\draw[->] (x)--node[below left]{$g\circ f$}(z);
+\end{tikzpicture}
+\caption{$g\circ f$ 通过 $f$ 或 $g$ 分解}\label{fig:1-8}
+\end{figure}
+特别地，若有映射 $g:Y\to X$ 满足 $g\circ f=I_X$，则 $f$ 必为单射，$g$ 称为 $f$ 的\textbf{左逆}（图 \ref{fig:1-9}）。只有同时满足 $f\circ g=I_Y$ 时，$f$ 与 $g$ 才是互为反函数的双射。
+\transnote{此处原书的“当且仅当”有误。仅存在 $g:Y\to X$ 满足 $g\circ f=I_X$，只能推出 $f$ 为单射（并在相应条件下有左逆），不能推出 $f$ 为满射。要有双侧反函数，还须 $f\circ g=I_Y$。例如 $f:\mathbb R\to\mathbb R,\ f(x)=e^x$ 可有左逆的延拓，却不是满射，因此没有 $\mathbb R\to\mathbb R$ 的双侧反函数。}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth]
+\node (x) at (0,1.4) {$X$};\node (y) at (3,1.4) {$Y$};\node (z) at (3,-.5) {$X$};
+\draw[->] (x)--node[above]{$f$}(y);
+\draw[->] (y)--node[right]{$g$}(z);
+\draw[->] (x)--node[below left]{$I_X$}(z);
+\end{tikzpicture}
+\caption{左逆关系 $g\circ f=I_X$}\label{fig:1-9}
+\end{figure}
+
+\subsection*{数学归纳法}
+数学证明中常用的一种重要工具是\textbf{归纳法}。归纳法用于自然数集 $\mathbb N$，有时也用于 $\{0\}\cup\mathbb N$。归纳法的一般原理如下：设 $P(n)$ 是关于 $n$ 的命题。若满足
+\begin{enumerate}
+\item[(a)] $P(1)$ 成立；
+\item[(b)] 对每个 $k\in\mathbb N$，如果 $P(k)$ 成立，那么 $P(k+1)$ 成立，
+\end{enumerate}
+则对所有 $n\in\mathbb N$，命题 $P(n)$ 都成立。
+
+条件 (a) 的验证称为\textbf{归纳基础}，条件 (b) 称为\textbf{归纳步骤}；假设 $P(k)$ 成立，称为\textbf{归纳假设}。下面给出一个简单的数学归纳法证明例子。
+
+
+\sourcepage{正文 9}
+\noindent\textbf{例 5.} 证明：对任意自然数 $n$，
+\[
+1+2+3+\cdots+n=\frac12 n(n+1).
+\]
+\textbf{证明.} 设命题 $P(n)$ 为
+\[
+1+2+3+\cdots+n=\frac12 n(n+1).
+\]
+显然，$P(1)$ 成立，因为
+\[
+1=\frac12\cdot1\cdot(1+1).
+\]
+这就验证了归纳基础。
+
+现在假设对某个 $k\in\mathbb N$，命题 $P(k)$ 成立（归纳假设），即
+\[
+1+2+3+\cdots+k=\frac12k(k+1).
+\]
+为证明 $P(k+1)$ 成立，在等式两边加上 $k+1$，得到
+\begin{align*}
+1+2+3+\cdots+k+(k+1)
+ &=\frac12k(k+1)+(k+1)\\
+ &=\frac12\bigl[k(k+1)+2(k+1)\bigr]\\
+ &=\frac12(k+1)(k+2)\\
+ &=\frac12(k+1)\bigl[(k+1)+1\bigr].
+\end{align*}
+因此，若 $P(k)$ 成立，则 $P(k+1)$ 也成立。由数学归纳法可知，对一切自然数 $n$，$P(n)$ 都成立。\hfill$\square$
+
+\noindent\textbf{注 1.} 数学归纳法有一个推广形式，可以据此证明某个命题对所有充分大的自然数成立。设 $P(n)$ 是关于 $n$ 的命题，$a\in\mathbb N$。假设：
+\begin{enumerate}
+\item[(a)] $P(a)$ 成立；
+\item[(b)] 对任意 $k\ge a$，若 $P(k)$ 成立，则 $P(k+1)$ 成立。
+\end{enumerate}
+那么，对所有 $n\ge a$，命题 $P(n)$ 均成立。
+
+\noindent\textbf{例 6.} 我们要证明，对所有 $n\ge5$，都有 $4n<2^n$。仍采用数学归纳法。这时归纳基础取 $n=5$，因为 $4\cdot5=20<32=2^5$。
+
+假设对某个 $k\ge5$，有 $4k<2^k$。为证明 $P(k+1)$，注意到 $k\ge5$ 意味着 $4<2^k$，故
+\[
+4(k+1)=4k+4<2^k+4<2^k+2^k=2^{k+1}.
+\]
+所以，由数学归纳法可知，对所有 $n\ge5$，均有 $4n<2^n$。
+\transnote{原书例6将 $2^k+4$ 与 $2^{k+1}$ 写成相等，但当 $k\ge5$ 时二者不等。正确的归纳步骤需用 $4<2^k$ 得到 $4k+4<2^k+2^k=2^{k+1}$，而不是把非等值的两式直接相等。}
+
+
+% === 续译（首批增补）：原书正文 pp. 10--15 / PDF pp. 22--27 ===
+\providecommand{\term}[1]{\textbf{#1}}
+\providecommand{\ednote}[1]{\transnote{#1}}
+\providecommand{\observation}[1]{\par\medskip\noindent\textbf{观察 #1．}}
+\providecommand{\example}[1]{\par\medskip\noindent\textbf{例 #1．}}
+\providecommand{\definitionx}[1]{\par\medskip\noindent\textbf{定义 #1．}}
+\providecommand{\theoremx}[1]{\par\medskip\noindent\textbf{定理 #1．}}
+\providecommand{\remarkx}[1]{\par\medskip\noindent\textbf{注 #1．}}
+\providecommand{\proofx}{\par\medskip\noindent\textbf{证明．}}
+\providecommand{\Pow}{\mathcal P}
+\providecommand{\card}{\operatorname{card}}
+
+\subsection*{基数}
+我们首先定义有限集。如果集合 $X$ 为空集，或者存在 $n\in\mathbb N$，使得 $X$ 与 $\{1,2,\ldots,n\}$ 之间有一个双射 $f$，则称 $X$ 为\term{有限集}。如果 $X$ 有限，那么 $X$ 的\term{基数}记作 $|X|$ 或 $\card(X)$，等于它的元素个数。例如
+\[
+|\{a,b,c,d\}|=4.
+\]
+严格说来，有限集的基数是\textbf{非负整数}；因为本书始终采用 $\mathbb N=\{1,2,3,\ldots\}$，所以全体有限集的基数构成
+\[
+\mathbb N_0=\{0\}\cup\mathbb N=\{0,1,2,\ldots\},
+\qquad |\varnothing|=0.
+\]
+因此不能同时说“有限集的基数全是正自然数”而又将空集称作有限集。下面给出几个有用的观察。
+
+\observation{3} 存在单射 $f:X\to Y$，当且仅当 $|X|\le |Y|$。
+\transnote{有限集情形可由抽屉原理验证。一般集合的基数比较中，$\lvert X\rvert\le\lvert Y\rvert$ 通常\textbf{直接定义}为存在单射 $X\hookrightarrow Y$；不能把有限集的元素逐个分配论证当作一切无限集合的证明。若 $X=Y=\varnothing$，空映射同时是单射与满射；若 $X\ne\varnothing$、$Y=\varnothing$，则函数 $X\to Y$ 根本不存在。}
+
+为什么？设法为 $X$ 中每个元素分配一个 $Y$ 中的元素作为像。为了保持单射性，不能重复使用已经选过的元素。如果 $|Y|<|X|$，就会在分配完 $X$ 中全部元素之前耗尽 $Y$；反之，如果 $|Y|\ge|X|$，便可避免重复，甚至可能还剩下一些 $Y$ 中的元素。由此得到该观察。（此段推理是有限集情形的直观说明。）
+
+\observation{4} 设 $Y\ne\varnothing$，并接受选择公理。则存在满射 $f:X\to Y$，当且仅当 $|X|\ge |Y|$。
+
+对有限集来说，这一结论相当于让 $Y$ 的每个元素至少成为某个 $X$ 中元素的像；但对于一般无限集，不能将逐个分配的直觉当作证明。
+\transnote{原书忽略空集特例：当 $X\ne\varnothing$ 而 $Y=\varnothing$ 时，虽有 $|X|\ge|Y|$，却根本不存在函数 $X\to Y$。对于无限集合，从满射到基数比较的逆向推理一般需要\textbf{选择公理}，不宜仅以有限集的分配直觉代替证明。}
+\par\noindent\textbf{证明．}
+在接受选择公理、并且 $Y\ne\varnothing$ 的前提下，
+\[
+\exists\text{满射 }p:X\to Y
+\quad\Longleftrightarrow\quad
+\lvert Y\rvert\le\lvert X\rvert.
+\]
+若右侧成立，取单射 $i:Y\hookrightarrow X$，
+再固定 $y_0\in Y$，定义
+\[
+p(x)=
+\begin{cases}
+i^{-1}(x),&x\in i(Y),\\
+y_0,&x\in X\setminus i(Y).
+\end{cases}
+\]
+则每个 $y\in Y$ 都是 $p(i(y))$，故 $p$ 满射。
+反过来，若 $p:X\to Y$ 满射，则每个纤维
+$p^{-1}(\{y\})$ 非空；由选择公理同时选取
+$x_y\in p^{-1}(\{y\})$，得到单射
+$i:Y\to X$，$i(y)=x_y$。
+若 $Y=\varnothing$，只有 $X=\varnothing$
+时存在到 $Y$ 的满射（即空映射）。
+
+综合前面两个观察，可定义基数相等。
+
+\definitionx{1} 两个集合 $X,Y$ 具有\term{相同的基数}，当且仅当存在双射 $f:X\to Y$。
+
+这一定义提示我们直觉可能失效。人们容易认为，如果 $X$ 是 $Y$ 的真子集，那么 $|X|<|Y|$。这对有限集确实成立，但对无限集却未必如此：一个无限集可以与其真子集建立双射，换言之，真子集有可能与整个集合一样大。
+
+\definitionx{2} 如果 $X$ 有一个真子集 $S$，且存在双射 $f:X\to S$，则称 $X$ 为无限集。
+\transnote{严格地说，这是\textbf{戴德金无限}的定义；在包含选择公理的常用集合论中，它与非有限性等价。在没有选择公理的一般 ZF 理论中，两者不能无条件等同。}
+
+\example{7} 自然数集
+\[
+\mathbb N=\{1,2,3,4,\ldots,n,\ldots\}
+\]
+是无限的：令 $2\mathbb N$ 为正偶数集，映射 $f:\mathbb N\to 2\mathbb N$，$f(n)=2n$ 是双射。事实上，$2n=2n'$ 推出 $n=n'$，故为单射；每个正偶数均可写成 $2n$，故为满射。对应关系为
+\[
+\begin{array}{c|cccccc c}
+\mathbb N&1&2&3&4&5&6&\cdots\\
+2\mathbb N&2&4&6&8&10&12&\cdots
+\end{array}
+\]
+自然数也与所有整数一样多。例如，考虑对应
+\[
+\begin{array}{c|ccccccccc c}
+\mathbb N&1&2&3&4&5&6&7&8&9&\cdots\\
+\mathbb Z&0&-1&1&-2&2&-3&3&-4&4&\cdots .
+\end{array}
+\]
+也可以用公式
+\[
+f(n)=
+\begin{cases}
+-\dfrac n2,&n\text{ 为偶数},\\[4pt]
+\dfrac{n-1}{2},&n\text{ 为奇数}
+\end{cases}
+\]
+来表示。这种现象虽然有违直觉，但我们本来就不应期待对无穷具有直接经验；严密的数学推理却能揭示其丰富的性质。
+
+下面的定理让我们无需直接构造双射就能判断基数相同。E. Schröder 与 F. Bernstein 分别独立证明了它。
+
+\theoremx{1（施罗德—伯恩斯坦定理）} 设 $X,Y$ 为非空集合。如果分别有单射 $f:X\to Y$ 和 $g:Y\to X$，则存在双射 $h:X\to Y$。
+
+\proofx 先回顾像集
+\[
+f(X)=\{y\in Y:\text{存在 }x\in X\text{ 使 }y=f(x)\}.
+\]
+因为 $f$ 未必满射，$f(X)$ 可能不是整个 $Y$。任意给定 $x\in X$，从它逆向追溯可得到（在相应反向值存在时）
+\[
+C_x=\{x,g^{-1}(x),f^{-1}g^{-1}(x),g^{-1}f^{-1}g^{-1}(x),\ldots\}.
+\]
+这里将出现的元素称为 $x$ 的\term{前驱}。若 $x\in g(Y)$，则 $g^{-1}(x)\in Y$ 存在。按照前驱链条的情形，将 $X$ 中的元素分为三类：
+\begin{enumerate}
+\item 前驱无穷延伸，记相应集合为 $X_1$；
+\item 前驱链条最终止于 $X$，记相应集合为 $X_2$；
+\item 前驱链条最终止于 $Y$，记相应集合为 $X_3$。
+\end{enumerate}
+第二类终项可能就是 $x$，也可能是依次应用 $g^{-1},f^{-1}$ 得到的某个元素 $u\in X$，使 $g^{-1}(u)$ 不存在。第三类终项则是一个不属于 $f(X)$ 的 $Y$ 中元素。对 $Y$ 中的元素也可作类似分类。为避免直接对这些分类上的限制映射作不充分的双射断言，下面给出一个能显式构造双射的集合划分。
+
+\transnote{原书最后一句不正确：链条终止于 $X$ 的分支上，$g$ 未必满射到相应的 $X$ 部分；终止于 $Y$ 的分支上，$f$ 未必满射到相应的 $Y$ 部分。原文也没有给出所需的双射 $h$。以下为独立补充的\textbf{修正证明}，不属于原著。}
+
+\noindent\textbf{具体构造．} 定义
+\[
+X_0=X\setminus g(Y),\qquad X_{n+1}=g(f(X_n))\quad(n\ge0),
+\qquad A=\bigcup_{n=0}^{\infty}X_n.
+\]
+对 $x\in X$，令
+\[
+h(x)=
+\begin{cases}
+f(x),&x\in A,\\
+g^{-1}(x),&x\in X\setminus A.
+\end{cases}
+\]
+若 $x\notin A$，则 $x\notin X_0$，所以 $x\in g(Y)$，反函数 $g^{-1}$ 在该点有定义。分段函数在各自分支上均为单射。如果 $x\in A,x'\notin A$ 而 $h(x)=h(x')$，则 $f(x)=g^{-1}(x')$，从而 $x'=g(f(x))\in g(f(A))\subseteq A$，矛盾。因此 $h$ 为单射。
+
+任取 $y\in Y$。若 $g(y)\notin A$，则 $h(g(y))=y$。若 $g(y)\in A$，因为 $g(y)\notin X_0$，必有 $g(y)\in X_{n+1}$ 对某个 $n\ge0$ 成立；于是 $g(y)=g(f(x))$ 对某个 $x\in X_n$ 成立。由 $g$ 的单射性得 $y=f(x)=h(x)$。故 $h$ 也是满射，定理得证。$\square$
+
+\definitionx{3} 如果集合 $X$ 与 $\mathbb N$ 之间有双射，则称 $X$ 的基数为 $\aleph_0$，读作“阿列夫零”。自然数集自身的基数就是 $\aleph_0$。
+
+\definitionx{4} 与 $\mathbb N$ 一一对应的集合称为\term{可数无限集}。一些作者使用“可数”（countable）或“可枚举”（denumerable）专指这种无限集；另一些作者则把有限集也算作可数集。本书采用后一个约定，即可数集指有限集或可数无限集。
+
+令 $\mathbb Q^+$ 为正有理数集。可以通过对角线枚举法表明 $|\mathbb Q^+|=\aleph_0$。将全部正分数写成矩形阵列：第 $1$ 行分母为 $1$，第 $2$ 行分母为 $2$，依此类推。舍去非最简分数，然后沿斜向的对角线逐层编号。为清楚展示结构，示意阵列如下：
+\[
+\begin{array}{c|cccccc}
+ &1&2&3&4&5&\cdots\\\hline
+1&1/1&2/1&3/1&4/1&5/1&\cdots\\
+2&1/2&\text{舍去}&3/2&\text{舍去}&5/2&\cdots\\
+3&1/3&2/3&\text{舍去}&4/3&5/3&\cdots\\
+4&1/4&\text{舍去}&3/4&\text{舍去}&5/4&\cdots\\
+\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\ddots
+\end{array}
+\]
+沿选定路径逐个计数，例如 $1/1\mapsto1$, $1/2\mapsto2$, $2/1\mapsto3$, $3/1\mapsto4$ 等，便得到所需的双射。
+\transnote{原书图中沿一条指定路径编号（例如将 $3/1$ 列为第 $4$ 项）。这是可以使用的枚举路径，但\textbf{不能与下述另一种对角线顺序混为同一套编号}。一种完全明确的枚举法是：对每个 $s=2,3,\ldots$，依次遍历
+\[
+(p,q)=(1,s-1),(2,s-2),\ldots,(s-1,1),
+\]
+只保留 $\gcd(p,q)=1$ 的项 $p/q$。按此\textbf{另一定序}，开头依次是
+\[
+1/1,\quad1/2,\quad2/1,\quad1/3,\quad3/1,\quad
+1/4,\quad2/3,\quad3/2,\quad4/1,\ldots
+\]
+因此在此排序中 $3/1$ 是第 $5$ 项，而非原书所画路径中的第 $4$ 项。任意正有理数都有唯一最简表示 $p/q$，对应唯一的和 $s=p+q$；各层只含有限多个整数对，因此每个正有理数恰好出现一次。这一方法无需依赖路径图的箭头，便可直接构造从正整数到 $\mathbb Q^+$ 的双射；两种枚举顺序都证明了正有理数集合可数无限，但各自的项序号不同。}
+
+\remarkx{2} 存在从 $\mathbb N$ 到 $\mathbb Q^+$ 的明显单射 $n\mapsto n$。如果能够构造从 $\mathbb Q^+$ 到 $\mathbb N$ 的单射（请读者尝试），就可由施罗德—伯恩斯坦定理得到双射。令 $\mathbb Q^-$ 为负有理数集，则 $\mathbb Q=\mathbb Q^+\cup\{0\}\cup\mathbb Q^-$；由于三个可数集的并仍可数（见本节末习题 13），$\mathbb Q$ 是可数集。
+
+\remarkx{3} 给定非空集合 $X$，它的\term{幂集}为
+\[
+\Pow(X)=\{S:S\subseteq X\}.
+\]
+幂集与所有函数 $f:X\to\{0,1\}$ 构成的集合一一对应：$f(x)=1$ 代表把 $x$ 选入子集，$f(x)=0$ 代表不选入。例如，$X=\{1,2,3\}$ 且 $f(1)=0,f(2)=f(3)=1$，就对应子集 $\{2,3\}$。每个 $x\in X$ 都有选或不选两种可能，故
+\[
+|\Pow(X)|=2^{|X|}.
+\]
+有限集显然满足 $|X|<2^{|X|}$。对于无限集也不存在从 $X$ 到 $\Pow(X)$ 的双射（证明参见 [43] 第 35 页），所以 $|X|<|\Pow(X)|$。
+\transnote{原书的幂集定义式含有不必要且不清楚的量词。这里以标准集合构造式排印。基数的严格不等式是康托尔定理的结论。}
+
+“无穷”并不是单一的数：就像有无穷多个不同的有限数，也存在无穷多个不同的无限基数。与 $\mathbb N$（或 $\mathbb Z,\mathbb Q$）一一对应的集合称为可数无限集；比它大的集合称为不可数集。
+
+实数集 $\mathbb R$ 是数学中最重要的集合之一，后文将进一步研究它的性质。此处特别强调两点：$\mathbb R$ 是不可数集，其基数是 $\mathfrak c=2^{\aleph_0}$。一些实数有两种十进制表示，例如 $0.125=0.1249999\ldots$。为了使表示唯一，以下一律排除从某位起全为 $9$ 的小数展开。
+
+\theoremx{2} 区间 $(0,1)$ 中的实数集不可数。
+
+\proofx 反证。设存在双射 $f:\mathbb N\to(0,1)$。将每个 $f(n)$ 写成十进制小数
+\[
+f(n)=0.a_{n1}a_{n2}a_{n3}\ldots.
+\]
+于是有如下列表：
+\[
+\begin{aligned}
+1&\longleftrightarrow f(1)=0.a_{11}a_{12}a_{13}\ldots,\\
+2&\longleftrightarrow f(2)=0.a_{21}a_{22}a_{23}\ldots,\\
+3&\longleftrightarrow f(3)=0.a_{31}a_{32}a_{33}\ldots,\\
+&\hspace{3.2cm}\vdots
+\end{aligned}
+\]
+按照假设，这应列出 $(0,1)$ 内全部实数。现在构造 $x=0.b_1b_2b_3\ldots$：对每个 $n$，令 $b_n$ 与 $a_{nn}$ 不同。例如，若 $a_{nn}=2$，就取 $b_n=3$；否则取 $b_n=2$。这样 $x\ne f(n)$ 对所有 $n$ 都成立，且 $x\in(0,1)$，十进制展开也不会以全 $9$ 结尾。于是 $x$ 不在原列表中，矛盾。因此 $(0,1)$ 不可数。$\square$
+
+\remarkx{4} 因为 $(0,1)$ 不可数等价于 $\mathbb R$ 不可数（参见本节末习题 14），上一定理也证明实数集不可数。
+\transnote{这一等价性可以直接建立双射来核实。令
+\[
+h(x)=\frac12\left(1+\frac{x}{1+|x|}\right)
+\qquad (x\in\mathbb R).
+\]
+由于 $-1<x/(1+|x|)<1$，故 $h(x)\in(0,1)$；
+且 $x\mapsto x/(1+|x|)$ 在负实轴和非负实轴
+上均严格递增，并在 $0$ 处连续拼接，因此 $h$ 为单射。
+反过来，任取 $y\in(0,1)$，令 $t=2y-1\in(-1,1)$，
+取 $x=t/(1-|t|)$，就有 $h(x)=y$，故它也是满射。
+这一显式双射也给出了该处交叉引用的直接数学依据。}康托尔后来以这种简洁精妙的\term{对角线法}给出了不可数性的证明。记
+\[
+|\mathbb N|=\aleph_0,\qquad \mathfrak c=|(0,1)|=|\mathbb R|.
+\]
+由 $\aleph_0<\mathfrak c$，康托尔提出：是否存在 $A\subseteq\mathbb R$，使 $\aleph_0<|A|<\mathfrak c$？他猜想 $\mathfrak c$ 就是 $\aleph_0$ 的紧后继基数，这称为\term{连续统假设}。1940 年，哥德尔证明了相应的不可否证性结果；1963 年，科恩证明了相应的不可证明性结果。结合两者可得，连续统假设不能由通常采用的集合论公理决定；更多信息参见 [16]。
+\transnote{严格表述应包含相对一致性：若 ZFC 一致，则 ZFC 既不能证明连续统假设，也不能证明其否定。}
+
+
+% === 首批增补结束 ===
+
+
+% 后续正文：等价关系至选择公理，印刷 pp. 15--20
+\input{aksoy_body_pp015_027.tex}
+
+% 八批收尾计划的第 1/8 批：原书正文第 27--72 页
+\input{aksoy_body_pp027_072.tex}
+
+% 八批收尾计划的第 2/8 批：原书印刷第 73--118 页
+\input{aksoy_body_pp073_118.tex}
+
+% 第3/8批：原书正文 pp119-164
+\input{aksoy_body_pp119_164.tex}
+
+% 第4/8批：原书印刷正文 pp165--210（Bernstein lemma于p211续）
+\input{aksoy_body_pp165_210.tex}
+
+% 第5/8批：原书印刷 pp211--256（接第4批引理10；第6批从p257续）
+\input{aksoy_body_pp211_256.tex}
+
+% 第6/8批：原书印刷pp257--302（第2章结尾至第3章3.3节）
+\input{aksoy_body_pp257_302.tex}
+
+% 第7/8批：原书印刷正文pp303--348（3.3节习题至3.7节习题5）
+\input{aksoy_body_pp303_348.tex}
+
+% 第8/8批：正文349--382；书末作者简介、参考文献与索引至394
+\input{aksoy_body_pp349_382.tex}
+\input{aksoy_endmatter_author_bibliography_index.tex}
+\end{document}

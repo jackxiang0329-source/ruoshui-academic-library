@@ -1,0 +1,45 @@
+name: Problem solving essence build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'books/problem-solving-essence/**'
+      - 'books/lecture-notes/layout.tex'
+      - 'books/common/**'
+      - 'templates/elegantbook/**'
+      - '.github/workflows/problem-solving-essence.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify numbered coverage and scan crosswalk
+        run: python3 books/problem-solving-essence/check_source.py
+      - name: Build full book with repository ElegantBook
+        uses: xu-cheng/latex-action@v4
+        env:
+          TEXINPUTS: '.:../templates/elegantbook//:'
+        with:
+          root_file: problem-solving-essence/main.tex
+          working_directory: books
+          latexmk_use_xelatex: true
+          extra_system_packages: 'fonts-noto-cjk fonts-liberation fonts-dejavu-core'
+          os: debian
+      - name: Upload revised PDF and build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: problem-solving-essence-proof
+          path: |
+            books/main.pdf
+            books/main.log
+            books/main.fls
+            books/main.toc
+          if-no-files-found: warn
+          retention-days: 30
