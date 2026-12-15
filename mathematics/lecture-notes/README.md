@@ -49,4 +49,4 @@
 
 ## 系统复习讲义
 
-- [《同济高等数学（第八版）系统复习讲义》](projects/tongji-calculus-8-review/README.md) · 上下册合编，V8.0（162页；XeLaTeX 实际编译通过；本轮20项与既有41项符号计算校验通过；持续数学审校中）
+- [《同济高等数学（第八版）系统复习讲义》](projects/tongji-calculus-8-review/README.md) · 上下册合编，V11.0 源码（67节专项深化；22项新增符号计算及独立 XeLaTeX 校样通过；正式 PDF V10.0，169页；整书复编待验收）

@@ -1,0 +1,151 @@
+name: Tongji calculus whole-book build
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mathematics/lecture-notes/projects/tongji-calculus-8-review/gaoshu_notes.tex'
+      - 'mathematics/lecture-notes/projects/tongji-calculus-8-review/sections/**'
+      - 'mathematics/lecture-notes/projects/tongji-calculus-8-review/advanced/**'
+      - 'mathematics/lecture-notes/projects/tongji-calculus-8-review/deep/**'
+      - 'mathematics/lecture-notes/projects/tongji-calculus-8-review/topics/**'
+      - 'mathematics/lecture-notes/projects/tongji-calculus-8-review/verify*.py'
+      - 'mathematics/lecture-notes/projects/tongji-calculus-8-review/build.sh'
+      - '.github/workflows/tongji-calculus-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tongji-calculus-main
+  cancel-in-progress: false
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: mathematics/lecture-notes/projects/tongji-calculus-8-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install TeX Live, fonts and SymPy
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-pictures texlive-science biber fonts-noto-cjk fonts-liberation fonts-arphic-gkai00mp poppler-utils python3-sympy
+          fc-cache -f
+      - name: Run all mathematical regression scripts
+        run: |
+          set -euo pipefail
+          for script in verify*.py; do
+            printf '\n=== %s ===\n' "$script"
+            /usr/bin/python3 "$script"
+          done | tee "$RUNNER_TEMP/tongji-math-regression.log"
+      - name: Compile and validate whole-book PDF
+        run: |
+          set -euo pipefail
+          bash build.sh
+          pdfinfo gaoshu_notes.pdf
+          pdftotext gaoshu_notes.pdf "$RUNNER_TEMP/tongji-book.txt"
+          test -s "$RUNNER_TEMP/tongji-book.txt"
+          if grep -nE '^!|Overfull|Missing character' BUILD.log; then
+            echo 'Fatal TeX diagnostic, overflow or missing glyph; do not publish.'
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tongji-calculus-whole-book
+          path: |
+            mathematics/lecture-notes/projects/tongji-calculus-8-review/gaoshu_notes.pdf
+            mathematics/lecture-notes/projects/tongji-calculus-8-review/BUILD.log
+            ${{ runner.temp }}/tongji-math-regression.log
+          if-no-files-found: error
+      - name: Publish V11 only from unchanged main after successful checks
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            echo 'main has advanced; verified artifact retained, no stale PDF committed.'
+            exit 0
+          fi
+          /usr/bin/python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          def read(name):
+              return Path(name).read_text(encoding='utf-8')
+
+          def write(name, content):
+              Path(name).write_text(content, encoding='utf-8')
+
+          def sha256(name):
+              return hashlib.sha256(Path(name).read_bytes()).hexdigest()
+
+          def blob(name):
+              return subprocess.check_output(['git', 'hash-object', name], text=True).strip()
+
+          def replace_once(text, old, new):
+              if text.count(old) != 1:
+                  raise RuntimeError(f'Expected exactly one occurrence: {old}')
+              return text.replace(old, new, 1)
+
+          progress = json.loads(read('progress.json'))
+          if progress.get('version') != '11.0' or progress['build'].get('status') != 'pending_whole_book':
+              print('No V11 pending release; build artifact only.')
+              raise SystemExit(0)
+          info = subprocess.check_output(['pdfinfo', 'gaoshu_notes.pdf'], text=True)
+          pages = int(re.search(r'^Pages:\s+(\d+)$', info, re.MULTILINE).group(1))
+          assert pages > 0
+          run_url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+          progress['published_version'] = '11.0'
+          progress['pages'] = pages
+          progress['build'].update({
+              'status': 'passed',
+              'environment': 'GitHub Actions Ubuntu; XeLaTeX/Biber/xdvipdfmx',
+              'pdf_pages': pages,
+              'pdf_sha256': sha256('gaoshu_notes.pdf'),
+              'pdf_git_blob_sha': blob('gaoshu_notes.pdf'),
+              'github_actions': run_url,
+              'source_commit': os.environ['GITHUB_SHA'],
+              'directory_and_bookmarks_stable': True,
+              'pdf_text_extraction': 'passed',
+          })
+          progress['review']['prior_checks_rerun'] = True
+          write('progress.json', json.dumps(progress, ensure_ascii=False, indent=2) + '\n')
+          readme = read('README.md')
+          for old, new in [
+              ('V11.0 源码（正式 PDF V10.0）', 'V11.0'),
+              ('编译成品 PDF（V10.0，169页）', f'编译成品 PDF（V11.0，{pages}页）'),
+              ('正式 PDF 仍为 V10.0 的169页，目标约300页。', f'当前正式 PDF V11.0 共{pages}页，目标约300页。'),
+              ('## V11.0 待整书编译', '## V11.0 整书编译'),
+              ('旧108项本轮未重跑。', '既有108项及新增22项在本次 GitHub Actions 重新运行并通过。'),
+              ('全书 XeLaTeX 编译及发布待完成，不将校样页数计入整书。', f'整书 XeLaTeX 编译通过：{pages}页。[构建记录]({run_url})；未逐页视觉终审，不将校样页数计入整书。'),
+          ]:
+              readme = replace_once(readme, old, new)
+          readme = readme.replace('本轮整体命令超时，分轮执行相同流程成功。', 'V10.0 阶段整体命令超时，分轮执行相同流程成功。').replace('当前成品来自本地实际成功编译；GitHub Actions 尚未运行。', 'V10.0 历史成品来自本地实际成功编译；其 GitHub Actions 未运行。')
+          write('README.md', readme)
+          quality = read('QUALITY.md')
+          quality = replace_once(quality, '## V11.0（源码；整书未复编）', '## V11.0')
+          quality = quality.replace('既有108项未重新执行。', '本地独立校验阶段未重新执行既有108项；本次 GitHub Actions 已全部重新执行。')
+          quality = replace_once(quality, '正式 PDF 与 BUILD.log 保持 V10.0；169页仍为最近一次已记录的整书页数，本轮整书页数未知。GitHub Actions 整书验收及新 PDF 发布未完成。', f'整书 XeLaTeX/Biber/xdvipdfmx 实际编译通过，{pages}页；目录、书签稳定，全文解析通过，日志未发现 Overfull、缺字或编译错误。构建：{run_url}。PDF SHA-256：{progress["build"]["pdf_sha256"]}。尚未逐页视觉终审或独立数学终审。')
+          write('QUALITY.md', quality)
+          nav = Path('../../README.md')
+          nav.write_text(replace_once(nav.read_text(encoding='utf-8'), 'V11.0 源码（67节专项深化；22项新增符号计算及独立 XeLaTeX 校样通过；正式 PDF V10.0，169页；整书复编待验收）', f'V11.0（{pages}页；67节专项深化；130项符号计算及整书 XeLaTeX 编译通过；持续数学审校中）'), encoding='utf-8')
+          index = json.loads(read('source-index.json'))
+          paths = sorted({item['path'] for item in index['files']})
+          assert 'SHA256SUMS' in paths and 'source-index.json' not in paths
+          write('SHA256SUMS', ''.join(f'{sha256(name)}  {name}\n' for name in paths if name != 'SHA256SUMS'))
+          index['files'] = [{'path': name, 'git_blob_sha': blob(name), 'bytes': Path(name).stat().st_size} for name in paths]
+          write('source-index.json', json.dumps(index, ensure_ascii=False, indent=2) + '\n')
+          PY
+          if ! git diff --quiet -- progress.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- gaoshu_notes.pdf BUILD.log README.md QUALITY.md progress.json SHA256SUMS source-index.json ../../README.md
+            git commit -m "build(tongji-calculus): publish verified V11 whole-book PDF"
+            git push origin HEAD:refs/heads/main
+          fi
