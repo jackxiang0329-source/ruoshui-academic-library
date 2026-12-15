@@ -1,0 +1,110 @@
+name: ElegantBook 全仓正式编译
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'books/**/*.tex'
+      - 'scripts/**/*.py'
+      - 'vendor/**'
+      - '.github/workflows/elegantbook-check.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'books/**/*.tex'
+      - 'scripts/**/*.py'
+      - '.github/workflows/elegantbook-check.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: elegantbook-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  runner-diagnostic:
+    name: Runner 环境诊断
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: 记录 runner 基础环境
+        run: |
+          set -euxo pipefail
+          {
+            date -u
+            uname -a
+            df -h
+            id
+            python3 --version
+          } 2>&1 | tee runner-diagnostic.log
+      - name: 上传 runner 诊断日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: runner-diagnostic
+          path: runner-diagnostic.log
+          if-no-files-found: warn
+          retention-days: 7
+
+  math-check:
+    name: 数学精确复算回归
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 安装符号计算依赖
+        run: python -m pip install --disable-pip-version-check sympy
+      - name: 执行数学复算脚本
+        run: |
+          set -euo pipefail
+          python scripts/verify_math.py 2>&1 | tee math-check.log
+      - name: 上传数学回归日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: math-check
+          path: math-check.log
+          if-no-files-found: warn
+          retention-days: 7
+
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        book:
+          - analytic-geometry-notes
+          - gao-hongzhu-space-analytic-geometry-3e
+          - gao-hongzhu-space-analytic-geometry-solutions-3e
+          - qiu-weisheng-analytic-geometry-answers
+          - ren-mingming-zhang-shijin-analytic-geometry-guide-4e
+          - xu-yang-yang-xingyun-space-analytic-geometry-applications
+          - li-yangcheng-space-analytic-geometry-2007
+          - shao-sen-li-bing-xiao-yongzhen-space-analytic-geometry-guide
+          - yang-wenmao-space-analytic-geometry-exercises
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 XeLaTeX 和中文依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-extra texlive-science fonts-noto-cjk biber
+      - name: 构建入口回归测试
+        run: python3 -m unittest discover -s scripts -p test_build_pinned_book.py
+      - name: 使用仓库内固定 ElegantBook 4.7 编译
+        run: python3 scripts/build_pinned_book.py "${{ matrix.book }}"
+      - name: 上传编译日志与 PDF（不提交生成文件）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: elegantbook-${{ matrix.book }}
+          path: |
+            books/${{ matrix.book }}/main.log
+            books/${{ matrix.book }}/main.fls
+            books/${{ matrix.book }}/main.pdf
+          if-no-files-found: warn
+          retention-days: 7
