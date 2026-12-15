@@ -18,7 +18,7 @@
 
 ## 正式逐题验收（第91轮）
 
-[逐题最终验收总表（TSV）](docs/final-acceptance.tsv) · [可复现数学复算入口](scripts/verify_math.py) · [九书正式编译工作流](.github/workflows/elegantbook-check.yml)
+[逐题最终验收总表（TSV）](docs/final-acceptance.tsv) · [可复现数学复算入口](scripts/verify_math.py) · [九书历史编译配置（待恢复根工作流）](../../docs/migration-audit/workflows/mathematics/analytic-geometry/elegantbook-check.yml)
 
 历史4552条阶段性审读（含33道辅导例题）已覆盖；从实际源文件重新清点后，正式验收分母为4566条，包含此前未计入的高红铸两书各7个缺项编号。两本书各一题的三个曲面自绘图已独立编译及视觉检查；已知14个缺项编号中剩12个明确缺项，其他待核缺文不止于此。首批59条现存题面数学复核通过，4507条尚未在新表登记数学通过，全部4566条尚未完成正式验收（并非全部数学错误）。第88轮59项、第89轮33项、第90轮51项、第91轮新增48项，累计838项精确断言（累计断言数不等于去重题量）。
 

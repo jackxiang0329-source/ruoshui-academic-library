@@ -40,4 +40,4 @@
 
 ## 编译
 
-对于已有TeX编译入口的书籍，在书籍目录运行 `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex`。需 TeX Live 和 Noto CJK 字体。GitHub Actions 配置见 `.github/workflows/latex.yml`。
+对于已有TeX编译入口的书籍，在书籍目录运行 `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex`。需 TeX Live 和 Noto CJK 字体。原 GitHub Actions 配置见[迁移审计](../../docs/migration-audit/workflows/engineering/electrical-electronics/latex.yml)；该历史配置当前不是执行入口，恢复后须实际验收。
