@@ -21,7 +21,7 @@
 
 ### 物理与工程
 
-- [统一物理资源库 · 物理译著](https://github.com/jackxiang0329-source/ruoshui-physics-bank/tree/main/translations)（本库旧副本暂保留待验收）
+- [统一物理资源库 · 物理译著](https://github.com/jackxiang0329-source/ruoshui-physics-bank/tree/main/translations)（唯一维护入口；[旧路径迁移说明](physics/translations/README.md)）
 - [电工电子](engineering/electrical-electronics/README.md)
 
 ## 维护与审计
