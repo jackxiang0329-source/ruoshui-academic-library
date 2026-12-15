@@ -14,9 +14,25 @@
 #1
 \draw[line width=.95pt] (0,0) rectangle (8,8);
 \end{tikzpicture}}
+% Original PDF p.5 uses uniformly shaded 2x1 dominoes, not checker
+% coloring INSIDE each domino; alternate both column and domino row.
 \newcommand{\verticaldominoes}{%
 \foreach \x in {0,...,7}{\foreach \y in {0,2,4,6}{%
-\draw[line width=1.0pt,elegantdeep] (\x,\y) rectangle ++(1,2);}}}
+\pgfmathtruncatemacro{\dominoshade}{mod(\x+\y/2,2)}
+\ifnum\dominoshade=0
+\fill[black!30] (\x,\y) rectangle ++(1,2);
+\else
+\fill[white] (\x,\y) rectangle ++(1,2);
+\fi
+\draw[line width=1.0pt,elegantdeep] (\x,\y) rectangle ++(1,2);
+}}}
+% In the initial p.5 diagram the author places TWO sample pieces:
+% one vertical piece c3–c4 and one horizontal piece f7–g7.
+\newcommand{\firsttwodominoes}{%
+\fill[black!40] (2,2) rectangle ++(1,2);
+\draw[elegantdeep,line width=1.05pt] (2,2) rectangle ++(1,2);
+\fill[black!40] (5,6) rectangle ++(2,1);
+\draw[elegantdeep,line width=1.05pt] (5,6) rectangle ++(2,1);}
 \newcommand{\horizontaldominoes}{%
 \foreach \y in {0,...,7}{\foreach \x in {0,2,4,6}{%
 \draw[line width=1.0pt,elegantdeep] (\x,\y) rectangle ++(2,1);}}}
@@ -25,10 +41,18 @@
 \draw[elegantblue,line width=1.2pt] (#1+.16,#2+.16)--(#1+.84,#2+.84) (#1+.16,#2+.84)--(#1+.84,#2+.16);}
 \newcommand{\showchess}[2]{%
 \begin{figure}[htbp]\centering\chessboard{#1}\caption{#2}\end{figure}}
+% Original PDF p.10: checkerboard 4x4 with opposite corner squares crossed,
+% specifically (a,4) and (d,1). Labels count upward from the bottom.
 \newcommand{\fourboard}{\begin{tikzpicture}[scale=.58]
+\foreach \x in {0,...,3}{\foreach \y in {0,...,3}{
+\pgfmathtruncatemacro{\shadeflag}{mod(\x+\y,2)}
+\ifnum\shadeflag=0\fill[black!26] (\x,\y) rectangle ++(1,1);\fi}}
 \draw[step=1,line width=.4pt] (0,0) grid (4,4);
 \foreach \i/\letter in {0/a,1/b,2/c,3/d}{\node[font=\scriptsize] at (\i+.5,-.34){\letter};}
 \foreach \i in {1,...,4}{\node[font=\scriptsize] at (-.33,\i-.5){\i};}
+\foreach \x/\y in {0/3,3/0}{
+\draw[black,line width=.9pt] (\x+.16,\y+.16)--(\x+.84,\y+.84)
+(\x+.16,\y+.84)--(\x+.84,\y+.16);}
 \end{tikzpicture}}
 \newcommand{\numberboxes}[1]{%
 \begin{tikzpicture}[baseline=-.4ex]
@@ -41,6 +65,10 @@
 \newcommand{\pointsquare}[1]{\begin{tikzpicture}[scale=.65]
 \draw[fill=white] (0,0) rectangle (3,3);
 \draw[step=1,thin,elegantblue!75] (0,0) grid (3,3);
+% Source PDF physical p.21: unit-length markers on the left and below.
+\foreach \i in {0,1,2}{
+\node[font=\scriptsize,below=1.4pt] at (\i+.5,0) {$1$};
+\node[font=\scriptsize,left=2.2pt] at (0,\i+.5) {$1$};}
 #1
 \end{tikzpicture}}
 \newcommand{\graphfig}{\begin{tikzpicture}[scale=.93]
@@ -61,3 +89,173 @@
 \draw[elegantdeep] (1.22,0) arc[start angle=0,end angle=180,x radius=1.22,y radius=.43];
 \fill[black] (-.8,.45) circle (.045) (.4,.66) circle (.045);
 \end{tikzpicture}}
+
+
+% Original PDF p.26: two different embeddings of the SAME 9-vertex graph.
+% Components: sizes 1 (isolated), 5 (degree 2,2,3,1,2),
+% and 3 (degree 1,2,1). Black intersections lacking a dot are NOT vertices.
+\newcommand{\graphfirstembedding}{%
+\begin{tikzpicture}[scale=.73,line cap=round]
+\coordinate (a) at (1.3,2.0); \coordinate (b) at (1.3,0);
+\coordinate (c) at (2.55,1); \coordinate (d) at (3.8,2); \coordinate (e) at (3.8,0);
+\coordinate (f) at (5.55,0); \coordinate (g) at (6.45,1.65);
+\coordinate (h) at (7.4,.35);
+\draw[elegantdeep,thick] (a)--(b) (a)--(c) (b)--(e) (c)--(d) (c)--(e)
+(f)--(g)--(h);
+\foreach \u in {a,b,c,d,e,f,g,h}{\fill[elegantdeep] (\u) circle (2.4pt);}
+\fill[elegantdeep] (0,.35) circle (2.4pt);
+\end{tikzpicture}}
+\newcommand{\graphsecondembedding}{%
+\begin{tikzpicture}[scale=.73,line cap=round]
+% Three-vertex path drawn first (different from the first embedding).
+\coordinate (f) at (0,0); \coordinate (g) at (.3,1.25);
+\coordinate (h) at (1.6,-.3);
+\draw[elegantdeep,thick] (f)--(g)--(h);
+% The drawing deliberately has one edge crossing WITHOUT a new vertex.
+\coordinate (a) at (3.0,2); \coordinate (b) at (3,0);
+\coordinate (c) at (5,-.62); \coordinate (d) at (6,2);
+\coordinate (e) at (6,0);
+\draw[elegantdeep,thick] (a)--(b) (a)--(c) (b)--(e) (c)--(d) (c)--(e);
+\foreach \u in {a,b,c,d,e,f,g,h}{\fill[elegantdeep] (\u) circle (2.4pt);}
+\fill[elegantdeep] (7,.7) circle (2.4pt);
+\end{tikzpicture}}
+% Original PDF p.29: three possible great circles, then the construction
+% of a great circle through two selected marked points on a sphere.
+\newcommand{\chonegreatcircles}{%
+\begin{tikzpicture}[scale=.85]
+\foreach \xx/\tilt in {0/0,2.45/55,4.9/-40}{
+\begin{scope}[shift={(\xx,0)}]
+\shade[ball color=orange!48] (0,0) circle (.94);
+\draw[elegantdeep,thin] (0,0) circle (.94);
+\begin{scope}[rotate=\tilt]
+\draw[elegantdeep,densely dashed] (-.94,0) arc[start angle=180,end angle=0,x radius=.94,y radius=.33];
+\draw[elegantdeep,semithick] (-.94,0) arc[start angle=180,end angle=360,x radius=.94,y radius=.33];
+\end{scope}
+\end{scope}}
+\end{tikzpicture}}
+\newcommand{\chonegreatcirclethroughpoints}{%
+\begin{tikzpicture}[scale=.85,>=Stealth]
+\foreach \xx in {0,4.2}{
+\begin{scope}[shift={(\xx,0)}]
+\shade[ball color=orange!48] (0,0) circle (.94);
+\draw[elegantdeep,thin] (0,0) circle (.94);
+\foreach \sx in {-.58,.58}{\fill[elegantdeep] (\sx,-.26) circle (2.8pt);}
+\end{scope}}
+\draw[elegantblue,->,thick] (1.4,0)--(2.8,0);
+\begin{scope}[shift={(4.2,0)}]
+\draw[elegantdeep,densely dashed] (-.94,0) arc[start angle=180,end angle=0,x radius=.94,y radius=.33];
+\draw[elegantdeep,semithick] (-.94,0) arc[start angle=180,end angle=360,x radius=.94,y radius=.33];
+\foreach \sx in {-.58,.58}{\fill[elegantdeep] (\sx,-.26) circle (2.8pt);}
+\end{scope}
+\end{tikzpicture}}
+
+
+% Original PDF pp.27-28: graph-vertex degree pigeonholes, including the
+% mutually incompatible extreme degrees 0 and n-1, and the two proof cases.
+\newcommand{\chonedegreeboxes}{%
+\begin{tikzpicture}[scale=.78]
+\newcommand{\onebox}[3]{\draw[elegantdeep] (##1,##2) rectangle ++(.74,.58);
+\node[font=\scriptsize] at (##1+.37,##2+.29) {##3};}
+
+\foreach \yy in {2.5,1.22,0}{
+\onebox{0}{\yy}{$0$}
+\onebox{1.00}{\yy}{$1$}
+\onebox{2.00}{\yy}{$2$}
+\node at (3.20,\yy+.27) {$\cdots$};
+\onebox{4.20}{\yy}{$n-2$}
+\onebox{5.32}{\yy}{$n-1$}
+}
+\node[font=\scriptsize,anchor=east] at (-.25,2.79) {全部可能度数};
+\node[font=\scriptsize,anchor=east] at (-.25,1.51) {没有孤立顶点};
+\node[font=\scriptsize,anchor=east] at (-.25,.29) {存在孤立顶点};
+% The two forbidden boxes have visible diagonal crosses.
+\draw[elegantblue,line width=1.25pt] (.08,1.3)--(.65,1.72)
+(.08,1.72)--(.65,1.3)
+(5.40,.08)--(5.98,.50)
+(5.40,.50)--(5.98,.08);
+\draw[decorate,decoration={brace,amplitude=3pt},elegantblue]
+(0,3.22)--(6.08,3.22)
+node[midway,above=4pt,font=\scriptsize] {$n$ 种候选度，不能同时用到 $0$ 与 $n-1$};
+\end{tikzpicture}}
+
+
+% Original PDF pp.20-22: concrete pigeonholes, ten points distributed
+% across a 3-by-3 grid, and the sqrt(2) diameter of a unit square.
+\newcommand{\chonepairboxes}{%
+\begin{tikzpicture}[scale=.76]
+\foreach \x/\lab in {0/{1\text{ 与 }8},2.72/{2\text{ 与 }7},5.44/{3\text{ 与 }6},8.16/{4\text{ 与 }5}}{
+\draw[elegantdeep,thick] (\x,0) rectangle ++(2,1);
+\draw[elegantdeep,thin] (\x,1)--(\x+.25,1.20)--(\x+2.25,1.20)--(\x+2,1);
+\draw[elegantdeep,thin] (\x+2,0)--(\x+2.25,.20)--(\x+2.25,1.20);
+\node at (\x+1,.5) {$\lab$};}
+\end{tikzpicture}}
+\newcommand{\chonepointdistribution}{%
+\begin{tikzpicture}[scale=.71,>=Stealth]
+\begin{scope}
+\draw[elegantdeep,thick] (0,0) rectangle (3,3);
+\end{scope}
+\begin{scope}[shift={(5.1,0)}]
+\draw[elegantdeep,thick] (0,0) rectangle (3,3);
+\draw[step=1,elegantblue!75] (0,0) grid (3,3);
+\end{scope}
+\draw[->,elegantblue,line width=1pt] (3.55,1.5)--(4.6,1.5);
+% Ten original-style interior points; two pairs fall into the same cells.
+\foreach \x/\y in {
+.82/2.43,1.60/2.60,2.79/2.70,1.20/1.72,2.40/1.72,
+1.51/1.23,.42/.75,1.82/.53,2.67/.82,1.21/.22}{
+\fill[elegantdeep] (\x,\y) circle (2.4pt);
+\fill[elegantdeep] (\x+5.1,\y) circle (2.4pt);}
+\end{tikzpicture}}
+\newcommand{\chonesquaremaxdistance}{%
+\begin{tikzpicture}[scale=1.07]
+\draw[elegantdeep,thick] (0,0) rectangle (1.45,1.45);
+\draw[elegantblue,thick] (0,0)--(1.45,1.45);
+\draw[elegantdeep,thin] (1.25,0)--(1.25,.20)--(1.45,.20);
+\node[below,font=\small] at (.73,0) {$1$};
+\node[right,font=\small] at (1.45,.73) {$1$};
+\node[above left,font=\small] at (.72,.74) {$\sqrt{2}$};
+\end{tikzpicture}}
+
+
+% Original PDF physical p.6, printed p.2: the author's EXACT alternating
+% spiral tiling of the 8x8 chessboard, read tile-by-tile from the printed image.
+% Format: x/y/width/height/gray percentage.  Each of 32 dominoes covers two
+% square cells; across all rows 64 cells are covered exactly once.
+\newcommand{\spiraldominoes}{%
+\foreach \x/\y/\ww/\hh/\shade in {
+0/7/2/1/10,
+2/7/2/1/40,
+4/7/2/1/10,
+6/7/2/1/40,
+1/6/2/1/25,
+3/6/2/1/55,
+5/6/2/1/25,
+2/5/2/1/10,
+4/5/2/1/40,
+3/4/2/1/25,
+3/3/2/1/55,
+2/2/2/1/10,
+4/2/2/1/40,
+1/1/2/1/55,
+3/1/2/1/25,
+5/1/2/1/55,
+0/0/2/1/10,
+2/0/2/1/40,
+4/0/2/1/10,
+6/0/2/1/40,
+0/5/1/2/40,
+7/5/1/2/10,
+1/4/1/2/55,
+6/4/1/2/55,
+0/3/1/2/10,
+2/3/1/2/40,
+5/3/1/2/10,
+7/3/1/2/40,
+1/2/1/2/25,
+6/2/1/2/25,
+0/1/1/2/40,
+7/1/1/2/10
+}{
+\fill[black!\shade] (\x,\y) rectangle ++(\ww,\hh);
+\draw[elegantdeep,line width=.85pt] (\x,\y) rectangle ++(\ww,\hh);
+}}

@@ -43,17 +43,20 @@
 \end{principle}
 
 \begin{figure}[htbp]\centering
-\begin{tikzpicture}[>=Stealth,node distance=12mm]
-\foreach \i in {1,...,4}{
- \node[draw=elegantblue,rounded corners=1pt,minimum width=8mm,minimum height=7mm] (s\i) at (1.25*\i,0) {$S_{\i}$};
+% 原著物理第112—113页用直立骨牌而非横向箭头框表示每个归纳命题。
+\begin{tikzpicture}[scale=.83]
+\foreach \x/\formula in {
+0/{1=1^2},.9/{1+3=2^2},1.8/{1+3+5=3^2},
+2.7/{1+3+5+7=4^2},5.2/{S_k},
+6.1/{S_{k+1}},7.0/{S_{k+2}},7.9/{S_{k+3}}}{
+ \draw[elegantdeep,thick] (\x,0) rectangle ++(.67,2.35);
+ \node[font=\scriptsize,rotate=90] at (\x+.34,1.17) {$\formula$};
 }
-\node at (6.55,0) {$\cdots$};
-\node[draw=elegantblue,rounded corners=1pt,minimum width=9mm,minimum height=7mm] (sk) at (8.1,0) {$S_k$};
-\node[draw=elegantblue,rounded corners=1pt,minimum width=10mm,minimum height=7mm] (skp) at (9.9,0) {$S_{k+1}$};
-\foreach \i in {1,...,3}{\pgfmathtruncatemacro{\j}{\i+1}\draw[->,elegantdeep] (s\i)--(s\j);}
-\draw[->,elegantdeep] (sk)--(skp);
+\node at (4.25,1.10) {$\cdots$};
+\node at (8.95,1.10) {$\cdots$};
+\draw[elegantdeep] (-.25,0)--(9.4,0);
 \end{tikzpicture}
-\caption{“已知 $S_k$ 为真，推出 $S_{k+1}$ 为真”的归纳链。}
+\caption{按原书第 108—109 页的竖立骨牌逐项书写陈述，再以归纳步骤连接所有后继命题。}
 \end{figure}
 
 归纳证明通常遵循四个步骤：
@@ -63,7 +66,32 @@
 \item \textbf{归纳步骤（induction step）}：利用归纳假设证明 $S_{k+1}$ 成立；
 \item \textbf{结论}：根据数学归纳法，所有 $S_n$ 都成立。
 \end{enumerate}
-本书把归纳原理视为基础原则，不在这里另行证明。\footnote{类似地，第一章把抽屉原理作为已知原则。原著另用小方格图说明 $5^2=1+3+5+7+9$，它可看成正方形逐次增加一个 L 形边框；本译稿保留该数学含义。}
+本书把归纳原理视为基础原则，不在这里另行证明。
+
+\begin{figure}[htbp]\centering
+% 原书PDF第112页脚注：5×5点阵划成1、3、5、7、9个点的逐层L形角框。
+\begin{tikzpicture}[scale=.83]
+\foreach \x in {0,...,4}{
+ \foreach \y in {0,...,4}{
+  \fill[elegantdeep] ({.42*\x},{.42*\y}) circle (1.85pt);
+  \pgfmathtruncatemacro{\layer}{max(\x,\y)}
+  \pgfmathtruncatemacro{\tone}{15+15*\layer}
+  \fill[elegantblue!\tone]
+     ({3.05+.42*\x},{.42*\y}) circle (2.05pt);
+ }}
+\foreach \k in {0,...,4}{
+ \pgfmathsetmacro{\a}{3.05-.16+.42*\k}
+ \draw[elegantdeep,thin]
+   ({3.05-.16},{-.16+.42*\k})--({3.05+.16+.42*\k},{-.16+.42*\k})--
+   ({3.05+.16+.42*\k},{.16+.42*\k});
+}
+\node[font=\large] at (2.43,.85) {$=$};
+\node[font=\large] at (5.83,.85) {$=1+3+5+7+9$};
+\node[font=\scriptsize,below] at (.84,-.20) {$5^2=25$};
+\end{tikzpicture}
+\caption{原书第 108 页脚注的图形说明：25个点按新增的L形边框依次分成$1,3,5,7,9$个点，和为$5^2$。}
+\end{figure}
+\footnote{类似地，第一章把抽屉原理作为已知原则。原著第 108 页脚注的 $5^2=1+3+5+7+9$ 点阵图已在下方补作可编辑的 TikZ 分层图。}
 
 为何本节标题还提到\emph{梯子}和\emph{薯片}？梯子的比喻是：设想一架没有尽头的梯子，你能踏上第一阶，并且从任何一阶都能再上升一阶，那么便能不断往上爬。薯片的比喻则是作者自己的玩笑：你有一袋无限多的薯片，只要吃了第一片，而且每吃完一片都想接着吃下一片，那么你就会一直想吃下去。两种比喻的逻辑结构都与多米诺骨牌相同。
 
@@ -253,6 +281,203 @@ n!=n(n-1)\cdots 3\cdot2\cdot1.
 
 原先删去的方格必在其中一块子棋盘内。剩余三块子棋盘都没有缺口，但可以\emph{人为地把它们靠近大棋盘中心的一个方格暂时留出来}。这三个中心方格恰好组成一块 L 形三连方；每块子棋盘则都有且仅有一个“缺口”，可以使用归纳假设。
 
+
+% 英文原著物理第122页列出三种4x4棋盘“缺口→五块L形三连方”的例子。
+% 此图不是把“一种具体排法”误宣称为覆盖全体情形。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.64]
+\begin{scope}[shift={(0,0)}]
+\fill[elegantblue!16] (1,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(2,1);
+\draw[elegantdeep,line width=.8pt] (1,2)--(2,2);
+\draw[elegantdeep,line width=.8pt] (1,1)--(1,2);
+\fill[elegantblue!16] (2,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,1)--(3,1);
+\draw[elegantdeep,line width=.8pt] (3,1)--(3,2);
+\fill[elegantblue!16] (2,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (3,2)--(3,3);
+\draw[elegantdeep,line width=.8pt] (2,3)--(3,3);
+\draw[elegantdeep,line width=.8pt] (2,2)--(2,3);
+\fill[elegantgold!32] (0,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (0,0)--(1,0);
+\draw[elegantdeep,line width=.8pt] (0,0)--(0,1);
+\fill[elegantgold!32] (0,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(1,2);
+\draw[elegantdeep,line width=.8pt] (0,2)--(1,2);
+\draw[elegantdeep,line width=.8pt] (0,1)--(0,2);
+\fill[elegantgold!32] (1,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,0)--(2,0);
+\draw[elegantdeep,line width=.8pt] (2,0)--(2,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(2,1);
+\fill[elegantblue!35] (2,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,0)--(3,0);
+\draw[elegantdeep,line width=.8pt] (2,1)--(3,1);
+\draw[elegantdeep,line width=.8pt] (2,0)--(2,1);
+\fill[elegantblue!35] (3,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (3,0)--(4,0);
+\draw[elegantdeep,line width=.8pt] (4,0)--(4,1);
+\fill[elegantblue!35] (3,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (4,1)--(4,2);
+\draw[elegantdeep,line width=.8pt] (3,2)--(4,2);
+\draw[elegantdeep,line width=.8pt] (3,1)--(3,2);
+\fill[black!14] (0,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (0,2)--(1,2);
+\draw[elegantdeep,line width=.8pt] (0,3)--(1,3);
+\draw[elegantdeep,line width=.8pt] (0,2)--(0,3);
+\fill[black!14] (1,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,2)--(2,2);
+\draw[elegantdeep,line width=.8pt] (2,2)--(2,3);
+\fill[black!14] (1,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,3)--(2,4);
+\draw[elegantdeep,line width=.8pt] (1,4)--(2,4);
+\draw[elegantdeep,line width=.8pt] (1,3)--(1,4);
+\fill[elegantblue!50] (2,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,3)--(3,3);
+\draw[elegantdeep,line width=.8pt] (2,4)--(3,4);
+\draw[elegantdeep,line width=.8pt] (2,3)--(2,4);
+\fill[elegantblue!50] (3,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (3,2)--(4,2);
+\draw[elegantdeep,line width=.8pt] (4,2)--(4,3);
+\draw[elegantdeep,line width=.8pt] (3,2)--(3,3);
+\fill[elegantblue!50] (3,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (4,3)--(4,4);
+\draw[elegantdeep,line width=.8pt] (3,4)--(4,4);
+\fill[white] (0,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.75pt] (0,3) rectangle ++(1,1);
+\draw[black,semithick] (0.18,3.18)--(0.82,3.82) (0.18,3.82)--(0.82,3.18);
+\draw[elegantdeep,thick] (0,0) rectangle (4,4);
+\node[font=\scriptsize,below=4pt] at (2,0) {(a) 左上角缺口};
+\end{scope}
+
+\begin{scope}[shift={(5.1,0)}]
+\fill[elegantblue!16] (1,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(2,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(1,2);
+\fill[elegantblue!16] (2,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,1)--(3,1);
+\draw[elegantdeep,line width=.8pt] (3,1)--(3,2);
+\draw[elegantdeep,line width=.8pt] (2,2)--(3,2);
+\fill[elegantblue!16] (1,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,2)--(2,3);
+\draw[elegantdeep,line width=.8pt] (1,3)--(2,3);
+\draw[elegantdeep,line width=.8pt] (1,2)--(1,3);
+\fill[elegantgold!32] (0,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (0,0)--(1,0);
+\draw[elegantdeep,line width=.8pt] (0,0)--(0,1);
+\fill[elegantgold!32] (0,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(1,2);
+\draw[elegantdeep,line width=.8pt] (0,2)--(1,2);
+\draw[elegantdeep,line width=.8pt] (0,1)--(0,2);
+\fill[elegantgold!32] (1,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,0)--(2,0);
+\draw[elegantdeep,line width=.8pt] (2,0)--(2,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(2,1);
+\fill[elegantblue!35] (2,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,0)--(3,0);
+\draw[elegantdeep,line width=.8pt] (2,1)--(3,1);
+\draw[elegantdeep,line width=.8pt] (2,0)--(2,1);
+\fill[elegantblue!35] (3,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (3,0)--(4,0);
+\draw[elegantdeep,line width=.8pt] (4,0)--(4,1);
+\fill[elegantblue!35] (3,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (4,1)--(4,2);
+\draw[elegantdeep,line width=.8pt] (3,2)--(4,2);
+\draw[elegantdeep,line width=.8pt] (3,1)--(3,2);
+\fill[black!14] (0,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (0,2)--(1,2);
+\draw[elegantdeep,line width=.8pt] (1,2)--(1,3);
+\draw[elegantdeep,line width=.8pt] (0,2)--(0,3);
+\fill[black!14] (0,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (0,4)--(1,4);
+\draw[elegantdeep,line width=.8pt] (0,3)--(0,4);
+\fill[black!14] (1,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,3)--(2,3);
+\draw[elegantdeep,line width=.8pt] (2,3)--(2,4);
+\draw[elegantdeep,line width=.8pt] (1,4)--(2,4);
+\fill[elegantblue!50] (2,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,2)--(3,2);
+\draw[elegantdeep,line width=.8pt] (2,2)--(2,3);
+\fill[elegantblue!50] (2,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (3,3)--(3,4);
+\draw[elegantdeep,line width=.8pt] (2,4)--(3,4);
+\draw[elegantdeep,line width=.8pt] (2,3)--(2,4);
+\fill[elegantblue!50] (3,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (3,2)--(4,2);
+\draw[elegantdeep,line width=.8pt] (4,2)--(4,3);
+\draw[elegantdeep,line width=.8pt] (3,3)--(4,3);
+\fill[white] (3,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.75pt] (3,3) rectangle ++(1,1);
+\draw[black,semithick] (3.18,3.18)--(3.82,3.82) (3.18,3.82)--(3.82,3.18);
+\draw[elegantdeep,thick] (0,0) rectangle (4,4);
+\node[font=\scriptsize,below=4pt] at (2,0) {(b) 右上角缺口};
+\end{scope}
+
+\begin{scope}[shift={(10.2,0)}]
+\fill[elegantblue!16] (1,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(2,1);
+\draw[elegantdeep,line width=.8pt] (2,1)--(2,2);
+\draw[elegantdeep,line width=.8pt] (1,1)--(1,2);
+\fill[elegantblue!16] (1,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,3)--(2,3);
+\draw[elegantdeep,line width=.8pt] (1,2)--(1,3);
+\fill[elegantblue!16] (2,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,2)--(3,2);
+\draw[elegantdeep,line width=.8pt] (3,2)--(3,3);
+\draw[elegantdeep,line width=.8pt] (2,3)--(3,3);
+\fill[elegantgold!32] (0,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (0,0)--(1,0);
+\draw[elegantdeep,line width=.8pt] (0,0)--(0,1);
+\fill[elegantgold!32] (0,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(1,2);
+\draw[elegantdeep,line width=.8pt] (0,2)--(1,2);
+\draw[elegantdeep,line width=.8pt] (0,1)--(0,2);
+\fill[elegantgold!32] (1,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,0)--(2,0);
+\draw[elegantdeep,line width=.8pt] (2,0)--(2,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(2,1);
+\fill[elegantblue!35] (2,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,1)--(3,1);
+\draw[elegantdeep,line width=.8pt] (2,2)--(3,2);
+\draw[elegantdeep,line width=.8pt] (2,1)--(2,2);
+\fill[elegantblue!35] (3,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (3,0)--(4,0);
+\draw[elegantdeep,line width=.8pt] (4,0)--(4,1);
+\draw[elegantdeep,line width=.8pt] (3,0)--(3,1);
+\fill[elegantblue!35] (3,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (4,1)--(4,2);
+\draw[elegantdeep,line width=.8pt] (3,2)--(4,2);
+\fill[black!14] (0,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (0,2)--(1,2);
+\draw[elegantdeep,line width=.8pt] (1,2)--(1,3);
+\draw[elegantdeep,line width=.8pt] (0,2)--(0,3);
+\fill[black!14] (0,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (0,4)--(1,4);
+\draw[elegantdeep,line width=.8pt] (0,3)--(0,4);
+\fill[black!14] (1,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,3)--(2,3);
+\draw[elegantdeep,line width=.8pt] (2,3)--(2,4);
+\draw[elegantdeep,line width=.8pt] (1,4)--(2,4);
+\fill[elegantblue!50] (2,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,3)--(3,3);
+\draw[elegantdeep,line width=.8pt] (2,4)--(3,4);
+\draw[elegantdeep,line width=.8pt] (2,3)--(2,4);
+\fill[elegantblue!50] (3,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (3,2)--(4,2);
+\draw[elegantdeep,line width=.8pt] (4,2)--(4,3);
+\draw[elegantdeep,line width=.8pt] (3,2)--(3,3);
+\fill[elegantblue!50] (3,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (4,3)--(4,4);
+\draw[elegantdeep,line width=.8pt] (3,4)--(4,4);
+\fill[white] (2,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.75pt] (2,0) rectangle ++(1,1);
+\draw[black,semithick] (2.18,0.18)--(2.82,0.82) (2.18,0.82)--(2.82,0.18);
+\draw[elegantdeep,thick] (0,0) rectangle (4,4);
+\node[font=\scriptsize,below=4pt] at (2,0) {(c) 下边缺口};
+\end{scope}
+\end{tikzpicture}
+\caption{还原原著三种 $4\times4$ 缺一格的铺法示例。每幅各用五块 L 形三连方，黑色交叉记号表示删去的方格。}
+\end{figure}
+
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[scale=.56]
 \draw[step=1,thin,black!50] (0,0) grid (8,8);
@@ -353,13 +578,124 @@ k+1=st,\qquad 1<s<k+1,\qquad1<t<k+1.
 问题是：需要掰多少次？是否取决于先从哪里掰？例如，$2\times3$ 巧克力有 $6$ 小块，实际试验需要 $5$ 次；无论选择怎样的掰开顺序，总次数似乎一样。
 
 \begin{figure}[htbp]\centering
-\begin{tikzpicture}[scale=.7]
-\draw[step=1,black!45] (0,0) grid (6,3);
-\draw[elegantdeep,very thick] (0,0) rectangle (6,3);
-\draw[elegantgold,very thick,dashed] (2,0)--(2,3);
-\node[font=\small] at (3,-.7) {例如：把 $3\times6$ 巧克力先竖直掰开};
+\begin{tikzpicture}[scale=.59]
+% 原书物理PDF第131页先比较 2x3 与 3x6 板。
+\foreach \x in {0,1,2}{
+ \foreach \y in {0,1}{
+  \fill[brown!43] (\x,\y) rectangle ++(1,1);
+  \draw[elegantdeep,line width=.45pt] (\x,\y) rectangle ++(1,1);
+ }}
+\draw[elegantdeep,thick] (0,0) rectangle (3,2);
+\node[font=\scriptsize,below] at (1.5,0) {$2\times3$，共 $6$ 小块};
+\begin{scope}[shift={(5,0)}]
+ \foreach \x in {0,...,5}{
+  \foreach \y in {0,...,2}{
+   \fill[brown!43] (\x,\y) rectangle ++(1,1);
+   \draw[elegantdeep,line width=.45pt] (\x,\y) rectangle ++(1,1);
+  }}
+ \draw[elegantdeep,thick] (0,0) rectangle (6,3);
+ \node[font=\scriptsize,below] at (3,0) {$3\times6$，共 $18$ 小块};
+\end{scope}
 \end{tikzpicture}
-\caption{每次掰开都把一块长方形变成两块更小的长方形。}
+\caption{原书第 127 页的两块巧克力示例：$2\times3$ 与 $3\times6$。}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+% 原著物理PDF第131—132页：2×3巧克力经过五次掰断变为六块。
+% 每组相同颜色的连通单位格是尚未掰开的同一块。
+\begin{tikzpicture}[scale=.62]
+\begin{scope}[shift={(0,0)}]
+\fill[brown!40] (0.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (0.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,1.00) rectangle ++(1,1);
+\fill[brown!40] (1.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (1.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.00,1.00) rectangle ++(1,1);
+\fill[brown!40] (2.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (2.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.00,1.00) rectangle ++(1,1);
+\node[font=\scriptsize,below=6pt] at (1.5,0) {第 0 次：1 块};
+\end{scope}
+\begin{scope}[shift={(4.75,0)}]
+\fill[brown!40] (0.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (0.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,1.00) rectangle ++(1,1);
+\fill[brown!40] (1.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (1.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.00,1.00) rectangle ++(1,1);
+\fill[brown!57] (2.14,-0.10) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.14,-0.10) rectangle ++(1,1);
+\fill[brown!57] (2.14,0.90) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.14,0.90) rectangle ++(1,1);
+\node[font=\scriptsize,below=6pt] at (1.5,0) {第 1 次：2 块};
+\end{scope}
+\begin{scope}[shift={(9.5,0)}]
+\fill[brown!40] (0.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (0.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,1.00) rectangle ++(1,1);
+\fill[brown!40] (1.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (1.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.00,1.00) rectangle ++(1,1);
+\fill[brown!57] (2.14,-0.10) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.14,-0.10) rectangle ++(1,1);
+\fill[orange!35] (2.28,1.12) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.28,1.12) rectangle ++(1,1);
+\node[font=\scriptsize,below=6pt] at (1.5,0) {第 2 次：3 块};
+\end{scope}
+\begin{scope}[shift={(0,-3.65)}]
+\fill[brown!40] (0.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (0.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,1.00) rectangle ++(1,1);
+\fill[brown!57] (1.14,-0.10) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.14,-0.10) rectangle ++(1,1);
+\fill[brown!57] (1.14,0.90) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.14,0.90) rectangle ++(1,1);
+\fill[orange!35] (2.28,0.12) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.28,0.12) rectangle ++(1,1);
+\fill[orange!55] (2.42,0.90) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.42,0.90) rectangle ++(1,1);
+\node[font=\scriptsize,below=6pt] at (1.5,0) {第 3 次：4 块};
+\end{scope}
+\begin{scope}[shift={(4.75,-3.65)}]
+\fill[brown!40] (0.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (0.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,1.00) rectangle ++(1,1);
+\fill[brown!57] (1.14,-0.10) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.14,-0.10) rectangle ++(1,1);
+\fill[orange!35] (1.28,1.12) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.28,1.12) rectangle ++(1,1);
+\fill[orange!55] (2.42,-0.10) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.42,-0.10) rectangle ++(1,1);
+\fill[brown!25] (2.56,1.12) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.56,1.12) rectangle ++(1,1);
+\node[font=\scriptsize,below=6pt] at (1.5,0) {第 4 次：5 块};
+\end{scope}
+\begin{scope}[shift={(9.5,-3.65)}]
+\fill[brown!40] (0.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,0.00) rectangle ++(1,1);
+\fill[brown!57] (0.14,0.90) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.14,0.90) rectangle ++(1,1);
+\fill[orange!35] (1.28,0.12) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.28,0.12) rectangle ++(1,1);
+\fill[orange!55] (1.42,0.90) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.42,0.90) rectangle ++(1,1);
+\fill[brown!25] (2.56,0.12) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.56,0.12) rectangle ++(1,1);
+\fill[orange!75] (2.70,0.90) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.70,0.90) rectangle ++(1,1);
+\node[font=\scriptsize,below=6pt] at (1.5,0) {第 5 次：6 块};
+\end{scope}
+\end{tikzpicture}
+\caption{原书第 127—128 页六幅过程状态：将 $2\times3$ 巧克力掰成 $6$ 个单块，前后恰为 $5$ 次掰断。}
 \end{figure}
 
 \begin{proposition}\label{prop:chocolate}
@@ -623,16 +959,57 @@ r=k+1-2^m>0.
 \quad(1\le r\le n-1),
 \]
 而 $\binom n0=\binom nn=1$。将各行二项式系数排在一起，就是著名的\textbf{帕斯卡三角形}：
-\[
-\begin{array}{ccccccccccc}
-&&&&&1\\[3pt]
-&&&&1&&1\\[3pt]
-&&&1&&2&&1\\[3pt]
-&&1&&3&&3&&1\\[3pt]
-&1&&4&&6&&4&&1\\[3pt]
-1&&5&&10&&10&&5&&1
-\end{array}
-\]
+\begin{figure}[htbp]\centering
+% 英文PDF物理第142页两列帕斯卡三角：左边组合数记法，右边数值。
+\begin{tikzpicture}[scale=.81]
+\node[font=\small] at (2.80,4.18) {组合数};
+\node[font=\small] at (9.55,4.18) {各行的数值};
+\node[font=\scriptsize] at (2.800,3.490) {$\binom{0}{0}$};
+\node[font=\small] at (9.550,3.490) {$1$};
+\node[font=\scriptsize] at (2.270,2.790) {$\binom{1}{0}$};
+\node[font=\small] at (9.020,2.790) {$1$};
+\node[font=\scriptsize] at (3.330,2.790) {$\binom{1}{1}$};
+\node[font=\small] at (10.080,2.790) {$1$};
+\node[font=\scriptsize] at (1.740,2.090) {$\binom{2}{0}$};
+\node[font=\small] at (8.490,2.090) {$1$};
+\node[font=\scriptsize] at (2.800,2.090) {$\binom{2}{1}$};
+\node[font=\small] at (9.550,2.090) {$2$};
+\node[font=\scriptsize] at (3.860,2.090) {$\binom{2}{2}$};
+\node[font=\small] at (10.610,2.090) {$1$};
+\node[font=\scriptsize] at (1.210,1.390) {$\binom{3}{0}$};
+\node[font=\small] at (7.960,1.390) {$1$};
+\node[font=\scriptsize] at (2.270,1.390) {$\binom{3}{1}$};
+\node[font=\small] at (9.020,1.390) {$3$};
+\node[font=\scriptsize] at (3.330,1.390) {$\binom{3}{2}$};
+\node[font=\small] at (10.080,1.390) {$3$};
+\node[font=\scriptsize] at (4.390,1.390) {$\binom{3}{3}$};
+\node[font=\small] at (11.140,1.390) {$1$};
+\node[font=\scriptsize] at (0.680,0.690) {$\binom{4}{0}$};
+\node[font=\small] at (7.430,0.690) {$1$};
+\node[font=\scriptsize] at (1.740,0.690) {$\binom{4}{1}$};
+\node[font=\small] at (8.490,0.690) {$4$};
+\node[font=\scriptsize] at (2.800,0.690) {$\binom{4}{2}$};
+\node[font=\small] at (9.550,0.690) {$6$};
+\node[font=\scriptsize] at (3.860,0.690) {$\binom{4}{3}$};
+\node[font=\small] at (10.610,0.690) {$4$};
+\node[font=\scriptsize] at (4.920,0.690) {$\binom{4}{4}$};
+\node[font=\small] at (11.670,0.690) {$1$};
+\node[font=\scriptsize] at (0.150,-0.010) {$\binom{5}{0}$};
+\node[font=\small] at (6.900,-0.010) {$1$};
+\node[font=\scriptsize] at (1.210,-0.010) {$\binom{5}{1}$};
+\node[font=\small] at (7.960,-0.010) {$5$};
+\node[font=\scriptsize] at (2.270,-0.010) {$\binom{5}{2}$};
+\node[font=\small] at (9.020,-0.010) {$10$};
+\node[font=\scriptsize] at (3.330,-0.010) {$\binom{5}{3}$};
+\node[font=\small] at (10.080,-0.010) {$10$};
+\node[font=\scriptsize] at (4.390,-0.010) {$\binom{5}{4}$};
+\node[font=\small] at (11.140,-0.010) {$5$};
+\node[font=\scriptsize] at (5.450,-0.010) {$\binom{5}{5}$};
+\node[font=\small] at (12.200,-0.010) {$1$};
+\draw[elegantblue,thick,->] (5.88,1.85)--(6.73,1.85);
+\end{tikzpicture}
+\caption{按原著第 138 页两列帕斯卡三角形的对照关系：左边是 $\binom nk$，右边是相应数值，每个内部数是上方两数之和。}
+\end{figure}
 每个内部数字都是它上方两个数字之和。
 
 \proofidea 二项式定理也可以用数学归纳法证明。$n=0$ 时，两边都是 $1$。假设 $n=k$ 时成立，则
@@ -709,11 +1086,31 @@ a^p\equiv a\pmod p.
 
 零也显然满足这条同余式。若 $a$ 是负整数，可以对正整数 $-a$ 使用已证结果：当 $p$ 为奇素数时，$(-a)^p=-a^p$；当 $p=2$ 时，$a^2=(-a)^2$ 且 $a\equiv-a\pmod2$。因此结论对所有整数也成立。
 
-注意这里的证明比“仅对 $p\nmid a$”的费马小定理还要强。若 $p\nmid a$，再用第二章的模同余消去律约去 $a$，就会恢复原来形式的费马小定理。原著在本节回顾定理时混用了这两种等价条件下的陈述，本译稿区分了它们的适用范围。
+注意这里的证明比“仅对 $p\nmid a$”的费马小定理还要强。若 $p\nmid a$，再用第二章的模同余消去律约去 $a$，就会恢复原来形式的费马小定理。原著在本节回顾定理时混用了这两种等价条件下的陈述，因此必须明确区分这两种表述的适用条件。
 
 \subsection*{曼特尔定理}
 
 最后用归纳法证明一个重要的图论结果。\textbf{三角形}是三个顶点之间的三条边都存在的简单图子图。我们关心的是：一张图若有 $2n$ 个顶点，至少有多少条边才能保证它含有三角形？
+
+原书还专门对照了四个顶点的两幅图：四条边时不一定有三角形，但只需再添一条合适的边，便能构成三角形。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.85]
+ \foreach \x/\extra in {0/0,4.4/1}{
+  \begin{scope}[xshift=\x cm]
+   \draw[elegantdeep,thick] (0,0)--(2,0)--(2,2)--(0,2)--cycle;
+   \ifnum\extra=1
+    \draw[elegantblue,thick] (0,0)--(2,2);
+   \fi
+   \foreach \px/\py in {0/0,2/0,2/2,0/2}{
+    \fill[elegantdeep] (\px,\py) circle (2.5pt);}
+  \end{scope}
+ }
+ \node[font=\scriptsize] at (1,-.4) {四顶点、四边：无三角形};
+ \node[font=\scriptsize] at (5.4,-.4) {四顶点、五边：含三角形};
+\end{tikzpicture}
+\caption{原著第141—142页的两幅四顶点实例：四边方环不含三角形，添加对角线后出现两组三角形。}
+\end{figure}
 
 观察具有 $2n$ 个顶点的\textbf{完全二部图} $K_{n,n}$：把顶点分为左右两组，各有 $n$ 个，左右组之间任意两点均连边，同一组内部则没有边。该图有 $n^2$ 条边，却完全没有三角形。因此，单凭 $n^2$ 条边不能保证存在三角形。下面证明只要再多一条就足够。
 
@@ -868,7 +1265,7 @@ $n=1$ 时，两边都是 $1$。假设 $n=k$ 成立，便有
 \begin{enumerate}[label=(\alph*)]
 \item $n+2<4n^2$；
 \item $\displaystyle\frac1{\sqrt1}+\frac1{\sqrt2}+\cdots+\frac1{\sqrt n}\le2\sqrt n-1$；
-\item $\displaystyle1+\frac12+\cdots+\frac1{2^n}\ge1+\frac n2$；
+\item $\displaystyle\frac11+\frac12+\frac13+\cdots+\frac1{2^n-1}+\frac1{2^n}\ge1+\frac n2$；
 \item $2^n\le2^{n+1}-2^{n-1}-1$；
 \item $3^n\ge1+2^n$；
 \item $4^{n+4}\ge(n+4)^4$。
@@ -906,7 +1303,7 @@ $n=1$ 时，两边都是 $1$。假设 $n=k$ 成立，便有
 \widetilde F_0\widetilde F_1\cdots\widetilde F_n
 =\widetilde F_{n+1}-2;
 \]
-二者的差异是乘积应从下标 $0$ 而不是 $1$ 开始。质检台账保留原书错误的位置。
+二者的差异是乘积应从下标 $0$ 而不是 $1$ 开始。上式已按数学运算核正。
 \end{qexercise}
 
 \begin{qexercise}
@@ -1161,7 +1558,7 @@ a_n=a_{n-1}+2a_{n-2}.
 \end{qexercise}
 
 \begin{qexercise}
-回顾第一章第 22 页对图论的介绍。若一个图能画成从下向上分枝且各条枝不相交的形式，就称为\textbf{树}。证明：若一棵树有 $n$ 个顶点，则恰有 $n-1$ 条边。
+回顾第一章第 22 页对图论的介绍。原书把\textbf{树}形象地描述为可以从下向上分枝、各条枝不相交的图。严格地说，这里所用的树是\textbf{连通且无圈的简单无向图}；仅仅要求画出的线条不交叉，并不能排除由数棵树组成的森林，因此不足以推出以下结论。证明：若一棵树有 $n$ 个顶点，则恰有 $n-1$ 条边。
 
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[scale=.83]

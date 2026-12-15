@@ -276,7 +276,7 @@ a=mq+r,\qquad 0\le r<m.
 \gcd(12,8)=4,&\gcd(7,15)=1,&\gcd(9,9)=9.
 \end{array}
 \]
-有一个特殊例外：当 $a=b=0$ 时，\emph{每个正整数}都是两者的公因数，因而不存在\emph{最大的}一个。按照本书的定义，$\gcd(0,0)$ 不存在。\footnote{有些现代教材约定 $\gcd(0,0)=0$，但这与本书“最大的正公因数”这一约定不同。本译稿遵循原著，在需要时明确排除 $(0,0)$。}
+有一个特殊例外：当 $a=b=0$ 时，\emph{每个正整数}都是两者的公因数，因而不存在\emph{最大的}一个。按照本书的定义，$\gcd(0,0)$ 不存在。\footnote{有些现代教材约定 $\gcd(0,0)=0$，但这与本书“最大的正公因数”这一约定不同。这里采用原著的约定，在需要时明确排除 $(0,0)$。}
 
 现在来证明一个颇为巧妙的定理。它的证明比较困难，却非常值得学习。
 
@@ -445,24 +445,39 @@ a\equiv r\pmod m.
 \[
 9=4\cdot2+1,\qquad13=4\cdot3+1,
 \]
-所以 $9\equiv13\pmod4$。
+所以 $9\equiv13\pmod4$。换用盒子来理解，就是从 $13$ 个球开始，每次拿走 $4$ 个，依次余下 $9$、$5$、$1$ 个；而从 $9$ 个球开始取，最终也余下 $1$ 个。
 
 \begin{figure}[htbp]\centering
-\begin{tikzpicture}[scale=.68,>=Stealth]
-\foreach \x/\cnt/\lab in {0/14/14,3.4/8/8,6.8/2/2}{
-\begin{scope}[xshift=\x cm]
-\draw[elegantdeep,thick,rounded corners=2pt] (0,0) rectangle (2.4,1.15);
-\foreach \i in {1,...,\cnt}{
-\pgfmathtruncatemacro{\col}{mod(\i-1,7)}
-\pgfmathtruncatemacro{\line}{floor((\i-1)/7)}
-\fill[elegantblue!75] (.25+.31*\col,.29+.50*\line) circle (.085);
-}
-\node[below,font=\scriptsize] at (1.2,0) {\lab\ 个};
-\end{scope}}
-\draw[->,thick] (2.48,.65)--(3.25,.65) node[midway,above,font=\tiny] {$-6$};
-\draw[->,thick] (5.88,.65)--(6.65,.65) node[midway,above,font=\tiny] {$-6$};
+\begin{tikzpicture}[scale=.70,>=Stealth]
+% 英文原著物理第55页：上排 14→8→2 (mod 6)，
+% 下排 13→9→5→1 (mod 4)。每个点独立代表一个球。
+\newcommand{\chtwobox}[3]{%
+ \begin{scope}[shift={(#1,#2)}]
+  \draw[elegantdeep,thick,line join=round] (0,1.25)--(0,0)--(1.75,0)--(1.75,1.25);
+  \foreach \k in {1,...,#3}{
+   \pgfmathtruncatemacro{\cc}{mod(\k-1,7)}
+   \pgfmathtruncatemacro{\rr}{floor((\k-1)/7)}
+   \fill[elegantdeep] (.24+.205*\cc,.25+.27*\rr) circle (.072);
+  }
+  \node[font=\scriptsize,below=2pt] at (.87,0) {#3 个};
+ \end{scope}}
+% p.55 第一排，逐次减去六个
+\chtwobox{0}{2.25}{14}
+\chtwobox{3.00}{2.25}{8}
+\chtwobox{6.00}{2.25}{2}
+\draw[->,thick] (1.90,2.86)--(2.85,2.86) node[midway,above,font=\scriptsize] {$-6$};
+\draw[->,thick] (4.90,2.86)--(5.85,2.86) node[midway,above,font=\scriptsize] {$-6$};
+\node[font=\small,anchor=west] at (8.0,2.90) {模 $6$};
+% p.55 第二排，原中文版遗漏了整个 13→9→5→1 过程
+\chtwobox{0}{0}{13}
+\chtwobox{2.35}{0}{9}
+\chtwobox{4.70}{0}{5}
+\chtwobox{7.05}{0}{1}
+\foreach \a/\bb in {1.83/2.23,4.18/4.58,6.53/6.93}{
+\draw[->,thick] (\a,.61)--(\bb,.61) node[midway,above,font=\scriptsize] {$-4$};}
+\node[font=\small,anchor=west] at (9.05,.66) {模 $4$};
 \end{tikzpicture}
-\caption{模 $6$ 的盒子比喻：每次取走六个球。}
+\caption{按原著第 51 页两排取球图恢复：$14\to8\to2$（每次取走 $6$ 个）及 $13\to9\to5\to1$（每次取走 $4$ 个）。}
 \end{figure}
 
 \subsection*{时钟的比喻}
@@ -495,7 +510,7 @@ a\equiv r\pmod m.
 \fill[elegantblue] (0,0) circle (1.8pt);
 \node[below=1.42cm,font=\small] at (0,0) {五刻度模数时钟};
 \end{tikzpicture}
-\caption{以时钟位置理解模 $5$ 运算。}
+\caption{模 $5$ 的五刻度钟：依原著第 51 页保留指向 $5$ 与 $1$ 的钟针作为钟面示意；钟针位置并非上文 $2\to3\to2$ 的运算轨迹。}
 \end{figure}
 
 如果愿意想象盒子里有“负数个球”，或者在时钟上向过去倒数，也能理解负数的同余关系，例如 $-2\equiv3\pmod5$。\footnote{这里的时钟比喻可在任何正模数下使用；模数为零时，形式定义仍可给出 $a\equiv b\pmod0\iff a=b$，但不能再用通常的余数时钟解释。}
