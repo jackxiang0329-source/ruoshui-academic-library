@@ -474,43 +474,59 @@ g(f(x))=\frac{(2x+5)-5}2=x.
 \item $A=\{x,y,z\}$，$B=\{1,2,3\}$：箭头 $z\mapsto1$、$y\mapsto3$、$x\mapsto2$。
 \item $A=\{w,x,y,z\}$，$B=\{1,2,3,4\}$：箭头 $z\mapsto3$、$y\mapsto3$、$x\mapsto2$、$w\mapsto2$。
 \end{enumerate}
-\begin{figure}[htbp]\centering
-\begin{tikzpicture}[>=Stealth,scale=.72]
-\foreach \shift/\figlabel in {0/a,5.0/b,10.0/c,15.0/d}{
- \begin{scope}[xshift=\shift cm]
- \draw[elegantdeep] (.45,0) ellipse (.40 and 1.60);
- \draw[elegantdeep] (2.7,0) ellipse (.40 and 1.60);
- \node at (.45,1.83) {$A$};\node at (2.7,1.83) {$B$};
- \node[below] at (1.6,-1.8) {(\figlabel)};
- \end{scope}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.83,>=Stealth]
+% 原书 PDF 第 280 页：恢复上下两排、左右两列的 (a)(c)/(b)(d) 布局。
+% 各组箭头的源与目标均对照原著，而不是仅画通用“函数”示意图。
+\newcommand{\pairsets}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+  \draw[elegantdeep] (.45,0) ellipse (.44 and 1.50);
+  \draw[elegantdeep] (2.90,0) ellipse (.44 and 1.50);
+  \node[above] at (.45,1.5) {$A$};
+  \node[above] at (2.90,1.5) {$B$};
+  \node[above left,font=\small] at (-.24,1.65) {(#3)};
+  \end{scope}%
 }
-% a: z->4, y->2, x->3
-\foreach \lab/\y in {z/1,y/0,x/-1}{\node at (.45,\y) {\lab};}
-\foreach \lab/\y in {4/1.2,3/.4,2/-.4,1/-1.2}{\node at (2.7,\y) {\lab};}
-\draw[->,elegantblue] (.7,1)--(2.45,1.2);
-\draw[->,elegantblue] (.7,0)--(2.45,-.4);
-\draw[->,elegantblue] (.7,-1)--(2.45,.4);
-% b: x has no outgoing edge
-\foreach \lab/\y in {z/1.2,y/.4,x/-.4,w/-1.2}{\node at (5.45,\y) {\lab};}
-\foreach \lab/\y in {3/1,2/0,1/-1}{\node at (7.7,\y) {\lab};}
-\draw[->,elegantblue] (5.7,1.2)--(7.45,1);
-\draw[->,elegantblue] (5.7,.4)--(7.45,0);
-\draw[->,elegantblue] (5.7,-1.2)--(7.45,-1);
-% c: bijection
-\foreach \lab/\y in {z/1,y/0,x/-1}{\node at (10.45,\y) {\lab};}
-\foreach \lab/\y in {3/1,2/0,1/-1}{\node at (12.7,\y) {\lab};}
-\draw[->,elegantblue] (10.7,1)--(12.45,-1);
-\draw[->,elegantblue] (10.7,0)--(12.45,1);
-\draw[->,elegantblue] (10.7,-1)--(12.45,0);
-% d: two collisions, two misses
-\foreach \lab/\y in {z/1.2,y/.4,x/-.4,w/-1.2}{\node at (15.45,\y) {\lab};}
-\foreach \lab/\y in {4/1.2,3/.4,2/-.4,1/-1.2}{\node at (17.7,\y) {\lab};}
-\draw[->,elegantblue] (15.7,1.2)--(17.45,.4);
-\draw[->,elegantblue] (15.7,.4)--(17.45,.4);
-\draw[->,elegantblue] (15.7,-.4)--(17.45,-.4);
-\draw[->,elegantblue] (15.7,-1.2)--(17.45,-.4);
+% (a) z -> 4, y -> 2, x -> 3; 1 is not hit.
+\pairsets{0}{4.45}{a}
+\begin{scope}[shift={(0,4.45)}]
+\foreach \lab/\y in {z/1.0,y/0,x/-1.0}{\node at (.45,\y) {$\lab$};}
+\foreach \lab/\y in {4/1.15,3/.40,2/-.38,1/-1.16}{\node at (2.90,\y) {$\lab$};}
+\draw[->,elegantblue] (.72,1)--(2.63,1.15);
+\draw[->,elegantblue] (.72,0)--(2.63,-.38);
+\draw[->,elegantblue] (.72,-1)--(2.63,.40);
+\end{scope}
+% (c) a bijection: z -> 1, y -> 3, x -> 2.
+\pairsets{6.25}{4.45}{c}
+\begin{scope}[shift={(6.25,4.45)}]
+\foreach \lab/\y in {z/1.0,y/0,x/-1.0}{\node at (.45,\y) {$\lab$};}
+\foreach \lab/\y in {3/1.0,2/0,1/-1.0}{\node at (2.90,\y) {$\lab$};}
+\draw[->,elegantblue] (.72,1)--(2.63,-1);
+\draw[->,elegantblue] (.72,0)--(2.63,1);
+\draw[->,elegantblue] (.72,-1)--(2.63,0);
+\end{scope}
+% (b) x has no outgoing arrow: NOT a function.
+\pairsets{0}{0}{b}
+\begin{scope}
+\foreach \lab/\y in {z/1.14,y/.38,x/-.38,w/-1.14}{\node at (.45,\y) {$\lab$};}
+\foreach \lab/\y in {3/1.0,2/0,1/-1.0}{\node at (2.90,\y) {$\lab$};}
+\draw[->,elegantblue] (.72,1.14)--(2.63,1);
+\draw[->,elegantblue] (.72,.38)--(2.63,0);
+\draw[->,elegantblue] (.72,-1.14)--(2.63,-1);
+\end{scope}
+% (d) z,y -> 3 and x,w -> 2; 4,1 are never hit.
+\pairsets{6.25}{0}{d}
+\begin{scope}[shift={(6.25,0)}]
+\foreach \lab/\y in {z/1.14,y/.38,x/-.38,w/-1.14}{\node at (.45,\y) {$\lab$};}
+\foreach \lab/\y in {4/1.15,3/.38,2/-.38,1/-1.15}{\node at (2.90,\y) {$\lab$};}
+\draw[->,elegantblue] (.72,1.14)--(2.63,.38);
+\draw[->,elegantblue] (.72,.38)--(2.63,.38);
+\draw[->,elegantblue] (.72,-.38)--(2.63,-.38);
+\draw[->,elegantblue] (.72,-1.14)--(2.63,-.38);
+\end{scope}
 \end{tikzpicture}
-\caption{习题 8.1 的四幅箭头图，沿用原著四组集合和映射关系。}
+\caption{习题 8.1 原著四幅箭头图，恢复其 $(a),(c)$ 上排、$(b),(d)$ 下排的位置关系及所有出入箭头。}
 \end{figure}
 \end{qexercise}
 
@@ -680,7 +696,7 @@ f:\mathbb R\setminus\{1\}\to\mathbb R\setminus\{3\},\qquad f(x)=\frac{3x}{x-1}.
 \begin{qexercise}
 从 $\{1,2,3\}$ 到自身，共有多少个不同函数？一般地，从 $\{1,2,\ldots,n\}$ 到自身共有多少个函数？又有多少个双射？
 
-\noindent\textbf{原书随后给出定义：}“设 $A$ 为集合，$A$ 的一个置换（permutation）是一个函数 $f:A\to A$。”\textbf{校勘说明：} 这是不完整的置换定义。常值自映射并不对应元素的重新排列；数学中的置换必须是 $A$ 到自身的\textbf{双射}。译稿保留原书引文并指出所缺条件。
+\noindent\textbf{原书随后给出定义：}“设 $A$ 为集合，$A$ 的一个置换（permutation）是一个函数 $f:A\to A$。”\textbf{校勘说明：} 这是不完整的置换定义。常值自映射并不对应元素的重新排列；数学中的置换必须是 $A$ 到自身的\textbf{双射}。例如在 $A=\{1,2\}$ 上，常值函数 $f(1)=f(2)=1$ 符合原书 $f:A\to A$ 的文字定义，却丢失了元素 $2$，显然不是任何重新排列。译稿保留原书引文并指出所缺条件。
 \end{qexercise}
 
 \begin{qexercise}
@@ -738,7 +754,7 @@ B&=\{0,1,4,6,9,12,16,25\},
 \item $\displaystyle f^{-1}(E\cup F)=f^{-1}(F)\cup f^{-1}(F)$。
 \item 另证：若 $f$ 为单射，则 $f(C)\cap f(D)=f(C\cap D)$。
 \end{enumerate}
-\textbf{注意：原书 (c)、(d) 为错误公式。} (c) 最后一项错误地把 $F$ 写成 $E$；(d) 第一项错误地把 $E$ 写成 $F$。正确的逆像德摩根式相关恒等式为
+\textbf{注意：原书 (c)、(d) 为错误公式。} (c) 最后一项错误地把 $F$ 写成 $E$；(d) 第一项错误地把 $E$ 写成 $F$。例如取 $A=B=\{0,1\}$、$f$ 为恒等映射，$E=\{0\}$、$F=\{1\}$：原式 (c) 左侧为空集、右侧为 $\{0\}$；原式 (d) 左侧为 $\{0,1\}$、右侧为 $\{1\}$。因此二式按原样都\textbf{不能证明}。正确的逆像恒等式为
 \[
 f^{-1}(E\cap F)=f^{-1}(E)\cap f^{-1}(F),\qquad
 f^{-1}(E\cup F)=f^{-1}(E)\cup f^{-1}(F).
