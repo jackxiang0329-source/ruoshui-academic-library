@@ -38,7 +38,7 @@ git -C 贝尔科维奇 log --oneline
 - 原 `_history/*.bundle` 为 Git 历史归档，应完整保留，不能误当作普通图书 ZIP。
 - **本地镜像必须先按照 [目录迁移记录](MIGRATION_2026-10-24.md) 更新**，不要用旧目录覆盖 GitHub 上的新分类。
 
-相关：[数学成品 ZIP](https://github.com/jackxiang0329-source/math-delivery-packs) · [长期翻译源码](https://github.com/jackxiang0329-source/math_tran) · [题库](https://github.com/jackxiang0329-source/math-problem-bank)
+相关：[数学成品 ZIP](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/delivery-packs) · [长期翻译源码](https://github.com/jackxiang0329-source/math_tran) · [题库](https://github.com/jackxiang0329-source/math-problem-bank)
 
 ## 与本地源目录的关系
 

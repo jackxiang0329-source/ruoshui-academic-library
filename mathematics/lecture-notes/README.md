@@ -1,6 +1,6 @@
 # 三千弱水 · 数学讲义与笔记
 
-**主要入口** · [百图合订本](projects/collected-atlases/README.md) · [专题笔记](notes/README.md) · [讲义项目](projects/) · [全部仓库索引](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md)
+**主要入口** · [百图合订本](projects/collected-atlases/README.md) · [专题笔记](notes/README.md) · [讲义项目](projects/) · [全部仓库索引](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/blob/main/delivery-packs/MATH_REPOSITORIES.md)
 
 - [《数学千图：从数与形到模型》](projects/collected-atlases/README.md) · 11 套百图讲义的总合订本
 - [百图讲义](#百图讲义) · 11 套 ElegantBook 4.7 + TikZ 讲义
@@ -24,11 +24,11 @@
 | 讲义 | 源码 |
 | --- | --- |
 | 初等数学 | [001–100](projects/elementary-mathematics-tikz/README.md) |
-| 同济版高等数学 | [001–100](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/topics/tongji-calculus-tikz) |
+| 同济版高等数学 | [001–100](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis/topics/tongji-calculus-tikz) |
 | 同济版线性代数 | [001–100](projects/tongji-linear-algebra-tikz/README.md) |
 | 概率论与数理统计 | [001–100](projects/probability-statistics-tikz/README.md) |
 | 解析几何 | [001–100](projects/analytic-geometry-tikz/README.md) |
-| 复变函数 | [001–100](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/topics/complex-analysis-tikz) |
+| 复变函数 | [001–100](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis/topics/complex-analysis-tikz) |
 | 数理方程 | [001–100](projects/math-physics-equations-tikz/README.md) |
 | 数值分析 | [001–100](projects/numerical-analysis-tikz/README.md) |
 | 常微分方程 | [001–100](projects/ordinary-differential-equations-tikz/README.md) |
@@ -39,4 +39,4 @@
 
 ## 相关仓库
 
-[数学题库](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive) · [数学 ZIP 成品](https://github.com/jackxiang0329-source/math-delivery-packs) · [数学翻译源码](https://github.com/jackxiang0329-source/ruoshui_math_tran)
+[数学题库](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/problem-collections) · [数学 ZIP 成品](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/delivery-packs) · [数学翻译源码](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/translations)

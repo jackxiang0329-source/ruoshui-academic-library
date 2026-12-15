@@ -1,10 +1,10 @@
 # 高数上册500题：迁移入口
 
-唯一正式工程：[数学讲义仓库](https://github.com/jackxiang0329-source/ruoshui-math-notes/tree/main/gaoshu-upper-final-500)。本目录不再维护候选稿副本。
+唯一正式工程：[数学讲义仓库](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/lecture-notes/gaoshu-upper-final-500)。本目录不再维护候选稿副本。
 
 2026-12-14：第63—67轮五份历史候选稿已核验原路径、目标固定提交和 Git blob SHA 完全一致；移除本目录的重复正文，保留以下固定历史链接、现行归档入口及原 Git 历史。30道候选题不重复计入正式500题。旧 main 文件级链接应改用下表，不重写历史。
 
-[现行候选稿归档](https://github.com/jackxiang0329-source/ruoshui-math-notes/tree/main/gaoshu-upper-final-500/audit/imported-math-analysis) · [原归并提交](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/8e830ee5bb3e0b25c2e65fc17cb9a94e5d251a40)
+[现行候选稿归档](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/lecture-notes/gaoshu-upper-final-500/audit/imported-math-analysis) · [原归并提交](https://github.com/jackxiang0329-source/ruoshui-math-notes/commit/8e830ee5bb3e0b25c2e65fc17cb9a94e5d251a40)
 
 | 批次 | 正式归档快照 | 原路径历史快照 | Git blob SHA |
 | --- | --- | --- | --- |

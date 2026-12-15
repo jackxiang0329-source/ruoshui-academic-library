@@ -45,7 +45,7 @@
 - [《未解决的数论及几何问题》](books/unsolved-number-theory-geometry-zh/)
 - [《大学生数学奥林匹克竞赛题集》](books/berkovich-math-olympiad-zh/)
 
-**项目归属说明：** 数学分析方向的已迁移译著统一在 [ruoshui-math-analysis / translations](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/translations) 维护；本仓库保留相关跳转入口，不应把迁移占位目录当作仍在这里维护的完整译稿。历史迁入、缺件和核验状态详见 [迁移记录](docs/legacy-books-branch-status.md)。
+**项目归属说明：** 数学分析方向的已迁移译著统一在 [ruoshui-math-analysis / translations](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis/translations) 维护；本仓库保留相关跳转入口，不应把迁移占位目录当作仍在这里维护的完整译稿。历史迁入、缺件和核验状态详见 [迁移记录](docs/legacy-books-branch-status.md)。
 
 ## 二、仓库结构
 

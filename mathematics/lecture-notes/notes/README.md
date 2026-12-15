@@ -3,9 +3,9 @@
 | 专题 | 内容 |
 | --- | --- |
 | [中学数学整理](中学数学整理/) | 中学数学总结、试题与术语表 |
-| [数列上下极限](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/topics/sequence-limsup-liminf) | 讲义、XeLaTeX 源码与正式 PDF（数学分析仓库） |
+| [数列上下极限](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis/topics/sequence-limsup-liminf) | 讲义、XeLaTeX 源码与正式 PDF（数学分析仓库） |
 | [数学四大顶刊20年分析](数学四大顶刊20年分析/) | 分析报告、数据脚本与 PDF |
-| [未解决的数学分析和数论问题](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/topics/open-analysis-and-number-theory) | 译稿、附录与质检规范 |
+| [未解决的数学分析和数论问题](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis/topics/open-analysis-and-number-theory) | 译稿、附录与质检规范 |
 | [菲尔兹奖获得者](菲尔兹奖获得者/) | 人物资料、排版稿与 PDF |
 | [彩礼婚姻稳定性模型](彩礼婚姻稳定性模型/) | 建模案例、源码与 PDF |
 | [三个最美的数学公式](三个最美的数学公式/) | 科普讲义源码与 PDF |
@@ -22,9 +22,9 @@
 | 整理前 | 当前目录 |
 | --- | --- |
 | `专题资料/中学数学整理/` | [中学数学整理](中学数学整理/) |
-| `专题资料/数学分析/数列上下极限/` | [数列上下极限](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/topics/sequence-limsup-liminf) |
+| `专题资料/数学分析/数列上下极限/` | [数列上下极限](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis/topics/sequence-limsup-liminf) |
 | `总结分析/数学四大顶刊20年分析/` | [数学四大顶刊20年分析](数学四大顶刊20年分析/) |
-| `总结分析/未解决的数学分析和数论问题/` | [未解决的数学分析和数论问题](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/topics/open-analysis-and-number-theory) |
+| `总结分析/未解决的数学分析和数论问题/` | [未解决的数学分析和数论问题](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis/topics/open-analysis-and-number-theory) |
 | `数学史与人物/菲尔兹奖获得者/` | [菲尔兹奖获得者](菲尔兹奖获得者/) |
 | `数学建模/彩礼婚姻稳定性模型/` | [彩礼婚姻稳定性模型](彩礼婚姻稳定性模型/) |
 | `数学科普/3个最美数学公式/` | [三个最美的数学公式](三个最美的数学公式/) |
