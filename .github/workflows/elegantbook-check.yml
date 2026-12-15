@@ -2,6 +2,12 @@ name: ElegantBook 全仓正式编译
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'books/**/*.tex'
+      - 'scripts/**/*.py'
+      - 'vendor/**'
+      - '.github/workflows/elegantbook-check.yml'
   push:
     branches: [main]
     paths:
@@ -87,25 +93,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-extra texlive-science fonts-noto-cjk biber
-      - name: 固定官方 ElegantBook 版本
-        run: |
-          git clone --depth 1 --branch v4.5 https://github.com/ElegantLaTeX/ElegantBook.git "$RUNNER_TEMP/elegantbook"
-          test "$(git -C "$RUNNER_TEMP/elegantbook" rev-parse --short=7 HEAD)" = f9f002a
-          mkdir -p "$HOME/texmf/tex/latex/elegantbook"
-          cp "$RUNNER_TEMP/elegantbook/elegantbook.cls" "$HOME/texmf/tex/latex/elegantbook/"
-          mktexlsr "$HOME/texmf"
-          kpsewhich elegantbook.cls
-      - name: 编译书籍并核实实际模板
-        working-directory: books/${{ matrix.book }}
-        run: |
-          set -euo pipefail
-          latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error -recorder main.tex
-          test -s main.pdf
-          grep -F 'elegantbook.cls' main.fls
-          if grep -E 'There were undefined references|There were undefined citations|Reference .+ undefined|Citation .+ undefined' main.log; then
-            echo '存在未解析引用或引文，暂不通过正式编译验收'
-            exit 1
-          fi
+      - name: 构建入口回归测试
+        run: python3 -m unittest discover -s scripts -p test_build_pinned_book.py
+      - name: 使用仓库内固定 ElegantBook 4.7 编译
+        run: python3 scripts/build_pinned_book.py "${{ matrix.book }}"
       - name: 上传编译日志与 PDF（不提交生成文件）
         if: always()
         uses: actions/upload-artifact@v4
