@@ -39,6 +39,8 @@
 
 ## 构建入口
 
+- [历史构建配置归档](../../docs/migration-audit/workflows/mathematics/lecture-notes/)：原有 12 份嵌套配置均保留原始内容；它们不是当前仓库自动执行的工作流。恢复时须适配合并后的路径并实际验收。
+
 - [扩展黎曼猜想整书构建](../../.github/workflows/extended-riemann-hypothesis.yml)：由仓库根工作流执行，原嵌套配置已移入[迁移审计](../../docs/migration-audit/workflows/lecture-notes-extended-riemann-hypothesis.yml)。[历史成功运行](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49544484492)仅证明其对应提交的构建结果。
 
 ## 相关仓库

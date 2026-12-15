@@ -741,7 +741,7 @@
 - audit-clausen-kronecker-fredholm.mjs：第二十四批超几何精确系数、格点平方系数、Beta与Gamma积分、eta模不变性、Fredholm矩阵外推、正弦核方差及四维球壳检查；已接入 CI。
 - audit-hua-robin.mjs：第二十五批超几何求和、Hua常数与径向积分、Haar配对计数、q乘积及Robin谱微分的可复跑审校；已接入 CI。
 - dedup-index.json：465个专题的初步同源关系索引，211条关系，尚未终审。
-- 仓库 .github/workflows/beautiful-integrals.yml：构建及中文文本检测、上传 PDF 和诊断日志。
+- [历史构建配置](../../../../docs/migration-audit/workflows/mathematics/lecture-notes/beautiful-integrals.yml)：原设计包含中文文本检测、PDF 与诊断日志上传，当前尚未恢复为根工作流。
 
 ## 去重与终审说明
 

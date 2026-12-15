@@ -11,7 +11,7 @@
 - [第十八批 Deuring–Heilbronn B=3 终端量化审计](grh-500p/LEAN-SOURCE-AUDIT-06.md)
 - [第十九批 ExcBound、ZFRDirichlet 与 ZeroSum 完整分层数学审计](grh-500p/LEAN-SOURCE-AUDIT-07.md)
 - [第二十批 PNT 近远范围、Abel、SharpenS 与相对素数计数审计](grh-500p/LEAN-SOURCE-AUDIT-08.md)
-- [云端 XeLaTeX 编译流程](../../.github/workflows/grh-500p.yml)
+- [历史云端 XeLaTeX 编译配置（待恢复）](../../../../docs/migration-audit/workflows/mathematics/lecture-notes/grh-500p.yml)
 
 该工程与以下 QC17 译注、compact 100 页历史稿分开保存；尚未把之前对话的 74 页准确源码合订入库。第四至二十批包含严格条件式推导，不等于独立证明已闭合。
 

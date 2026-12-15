@@ -24,7 +24,7 @@
     python3 scripts/check_atlas.py
     TEXINPUTS=".:../../templates/elegantbook//:" latexmk -xelatex -bibtex- -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 
-需要 XeLaTeX、TikZ、PGFPlots、ElegantBook 4.7，以及 Noto CJK 字体或 Fandol 字体。此讲义无文献引用，构建命令跳过 BibTeX 和 Biber。GitHub Actions 工作流文件为 .github/workflows/tongji-linear-algebra-tikz.yml，构建成功时上传 PDF 作为 CI 产物。
+需要 XeLaTeX、TikZ、PGFPlots、ElegantBook 4.7，以及 Noto CJK 字体或 Fandol 字体。此讲义无文献引用，构建命令跳过 BibTeX 和 Biber。[历史 GitHub Actions 配置](../../../../docs/migration-audit/workflows/mathematics/lecture-notes/tongji-linear-algebra-tikz.yml)原设计为构建成功后上传 PDF；当前不是根工作流。
 
 ## 质量标准
 
