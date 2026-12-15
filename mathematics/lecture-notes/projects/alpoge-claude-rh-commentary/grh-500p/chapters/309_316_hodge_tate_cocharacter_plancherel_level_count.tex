@@ -1,0 +1,262 @@
+% Batch 58: Hodge--Tate cocharacter, spherical Plancherel and level counting.
+\chapter{Tate 分级稳定子空间的严格分裂}
+\label{ch:tate-graded-309}
+固定源 VanishAtHodgeTateCocharacter.lean 的核心输入为域 $C$ 上群 $\Gamma$ 的半线性作用，
+字符 $\chi:\Gamma\to C^\times$，以及
+\[
+ m\ne0,\quad \sigma_g(a)=\chi(g)^m a\quad(\forall g)
+ \ \Longrightarrow\ a=0.
+\]
+这不是一般半线性表示自动满足的条件；在实际 $C=\mathbb C_\ell$ 的局部 Galois 情形
+采用经典 Tate 非零扭曲不变量消失定理。
+设有限坐标空间 $C^I$ 上的作用为
+$T_g(v)_i=\chi(g)^{w_i}\sigma_g(v_i)$，$w_i\in\mathbb Z$，
+$W$ 为在所有 $T_g$ 下稳定的 $C$ 线性子空间。
+取一组有固定主元列 $j_1,\ldots,j_r$ 的行最简阶梯基 $v_a$，
+$v_a(j_b)=\delta_{ab}$。对 $T_g(v_a)$ 除以其主元
+$\chi(g)^{w_{j_a}}$，仍在 $W$ 且在主元列的坐标与 $v_a$ 完全相同。
+这些主元坐标在 $W$ 上给同构 $W\simeq C^r$，故
+\[
+ \chi(g)^{w_i-w_{j_a}}\sigma_g(v_a(i))=v_a(i).
+\]
+若 $w_i\ne w_{j_a}$，由 Tate 输入得 $v_a(i)=0$。
+因此每个基向量支撑在单一权重块，$W$ 为其权重分量的直和。
+特别将任意 $v\in W$ 限制到任一权重仍属于 $W$。
+对于有限支撑的无限坐标空间，固定待处理向量的有限支撑 $I_0$，
+$W\cap C^{I_0}$ 仍稳定（半线性对角作用不改变支撑），适用上述证明。
+零子空间及空支撑直接处理。
+这给源 filter_weight_mem_of_tate_graded_stable 的独立线性代数证明，
+不依赖实际系数作用连续、群紧性或所有权重不同。
+未将 Tate 非零扭曲不变量消失本身重证；它是本章明确采用的经典定理。
+
+\chapter{Hodge--Tate 余特征标进入全局 Zariski 闭包}
+\label{ch:ht-cochar-310}
+固定源 MemClosureOfJumps.lean 调用
+GlobalTheory.T.vanish_at_hodgeTate_cocharacter。
+其精确机制如下。假设 $\rho:\Gamma\to GL_N(C)$ 的所有矩阵项被 $\Gamma$ 的标量作用固定，
+$P\in GL_N(C)$、整数权重 $k_j$ 满足
+\[
+ \rho(g)\sigma_g(P)=P\operatorname{diag}(\chi(g)^{k_j}).
+\]
+令 $J$ 为所有在 $\rho(\gamma)P$ 上消失的矩阵多项式空间。
+对单项式指数 $m=(m_{ij})$，赋权 $w(m)=\sum_{ij}k_jm_{ij}$。
+若 $p=\sum a_m X^m\in J$，定义
+$p_g=\sum \chi(g)^{w(m)}\sigma_g(a_m) X^m$。
+利用 $\rho(\gamma)P\operatorname{diag}(\chi(g)^{k_j})
+=\sigma_g(\rho(\gamma g)P)$，得到
+$p_g(\rho(\gamma)P)=\sigma_g(p(\rho(\gamma g)P))=0$。
+故 $J$ 满足第309章的分级稳定条件，各权重分量 $p_d$ 仍在 $J$。
+令 $\gamma=1$ 得 $p_d(P)=0$。于是任意 $t\in C^\times$，
+\[
+ p(P\operatorname{diag}(t^{k_j}))=\sum_d t^dp_d(P)=0.
+\]
+若 $f$ 在原群像上消失，取 $p(X)=f(XP^{-1})$，即得
+$f(P\operatorname{diag}(t^{k_j})P^{-1})=0$。
+因此余特征标的整个像处于矩阵 Zariski 闭包。
+注意该证明允许 $f$ 的系数是 $C$ 中任意元素，而非仅固定域。
+实际局部模型先有限扩域使全部表示系数被局部 Galois 群固定，
+并通过指定嵌入的共轭及 de Rham 到 Hodge--Tate 比较获得上述 $P$。
+源取 $\chi$ 为 cyclotomic 字符的逆，矩阵关系因此按该规范写成；
+若采用另一 Hodge--Tate 权重符号需同时反转字符，不可混用。
+本章依赖真实 deRham_exists_hodgeTate_eigenbasis 与 Tate 不变量定理，
+未将其底层 period ring 构造作为已证。
+局部群是全局分解群的像，限制全局消失多项式后仍消失；
+故该余特征标也进入全局群像的扩标 Zariski 闭包。
+
+\chapter{LacBridge、余特征标微分及 SenWLac 的闭合条件}
+\label{ch:sen-lac-311}
+固定 PLacBridge.lean 的实际 HTRichEx 数据包括同一个地方、LocBridge、
+嵌入 $\tau$、完整跳跃多重集 $J$ 与其中的稀疏集合 $J_0$，
+$|J_0|=a$。以递增枚举 $k:\mathrm{Fin}(a)\to J_0$，
+单射保持不交、非空、基数及整数和。
+故若两个不交非空指标集的平均值相同，则其像为 $J_0$ 中
+两个不交非空子集，违反 Lacunary；有理数到特征零域的嵌入保持不等。
+此证明准确恢复 LacBridge，不需要另选地方或把不同 $\tau$ 的跳跃混合。
+HtCocharOf.lean 先由 JumpCard 证明 $|J|=N$，
+再由 MemClosureOfJumps 获得 $P$ 与 $N$ 个整数 $k_j$（计重数）。
+采用 de Rham 比较的通常线性代数解释：有限维滤过空间 $D$ 的滤过穷尽且分离，
+取有限跳跃范围，两端分别为 $D$ 与0，逐项维数差望远镜相消，
+$\sum_h\dim\operatorname{gr}^h D=\dim D$。
+分裂系数域后取对应 $\tau$ 分量，de Rham 条件保证该分量维数 $N$；
+后一事实依赖真实 period 比较，不能由跳跃集合定义单独推出。
+固定 PCocharToLie.lean：对在群像消失的多项式 $f$，
+代入 $P\operatorname{diag}(t^{k_j})P^{-1}$ 得 Laurent 多项式，
+在无限域的所有非零 $t$ 上为0，乘适当 $t$ 幂化为普通多项式，
+故 Laurent 多项式恒零。
+在双数环 $C[\epsilon]/(\epsilon^2)$ 中代 $t=1+\epsilon$；
+对所有整数 $k$ 有 $(1+\epsilon)^k=1+k\epsilon$
+（负幂用逆 $1-\epsilon$），所以
+\[
+ X=P\operatorname{diag}(k_j)P^{-1},\qquad
+ df_I(X)=0 .
+\]
+故 $X$ 属于源 InLieZar。其特征多项式为 $\prod_j(T-k_j)$，
+含全部选定的稀疏跳跃 $e_i$。
+这恢复 SenWLac 的余特征标微分路线；无需声称从任意 Sen 算子直接得到 Lie 成员。
+与第293--305章 DivWCoreLac 合并，
+在经典 Tate、de Rham/Hodge--Tate 比较以及实际 JumpCard/HTRichEx 模型成立的条件下，
+几何因子提取的数学桥已贯通。
+仍待验证真实 GeoOne/PhiSeed 如何提供 HTRichEx 和同一大表示的度数上界、
+determinant 字符及稠密 Frobenius 数据；本章不宣称所有这些已构造。
+
+\chapter{球面密度的连续性、半密度常数项及 Hall--Littlewood 平均}
+\label{ch:planch-density-312}
+源 GammaConjAt.lean 的 half 与 dens 为
+\[
+ H_t(z)=\prod_{i<j}\frac{1-z_i/z_j}{1-tz_i/z_j},\qquad
+ D_t(z)=H_t(z)H_t(z^{-1}),\quad 0\le t<1.
+\]
+在单位环面上 $D_t=|H_t|^2$，分母模$\ge1-t$，
+故连续且 $0\le D_t\le (2/(1-t))^{n(n-1)}$。
+环面 Haar 取概率归一。对支配整数向量 $l_1\ge\cdots\ge l_n$，
+令 $z^l=\prod z_i^{l_i}$。每个半密度因子展开为
+$1+(t-1)\sum_{k\ge1}t^{k-1}(z_i/z_j)^k$
+（$t=0$ 时直接取 $1-z_i/z_j$）。
+绝对一致收敛给有限因子乘积可逐项积分。
+所得指数为 $l+\sum_{i<j}m_{ij}(\mathbf e_i-\mathbf e_j)$，
+$m_{ij}\ge0$。若 $\sum l_i\ne0$，总和非零。
+若 $\sum l_i=0$，非增性给前缀和均非负；
+$l\ne0$ 时至少一前缀严格正（否则各坐标皆0）。
+所有正根的前缀和非负，所以不可能出现零指数。
+若 $l=0$，只有全 $m_{ij}=0$ 时零指数（每个非零正根有正前缀）。
+环面字符积分遂给
+\[
+ \int z^l H_t(z)\,dz=\mathbf1_{l=0}.
+\]
+这是实际 HalfInt 的直接 Fourier 证明；源采用 MeanVal 与一参数移位。
+由不同坐标相等的集合 Haar 零测，可在几乎处处不同的坐标上使用
+Hall--Littlewood 有理表达式。固定 GammaConjAt.lean 的 RFormula 确切给出
+$R_l(z)=\sum_{\sigma\in S_n}\sigma(z^l/H_t(z^{-1}))$，
+因为每项比值为 $(z_i-tz_j)/(z_i-z_j)$。
+由 $D_t$ 对称及 HalfCancel.lean 的实际消去恒等式，
+$R_lD_t=\sum_\sigma\sigma(z^lH_t(z))$。
+若误将 $H_t(z^{-1})$ 换成 $H_t(z)$，便会反转支配方向，不能直接套用 HalfInt。
+由 Haar 置换不变性得到 $\int R_lD_t=n!\mathbf1_{l=0}$。
+实际 RFormula/RDens 的相应方向与 Laurent 多项式延拓由源给出，
+本章只重构匹配方向下的积分，不重新证明 Macdonald 球函数公式。
+
+\chapter{实际 Planch 的有限支撑等式与 Haar 常数}
+\label{ch:planch-finite-313}
+固定 Planch.lean 使用球函数 $\varphi_\theta$、密度 $D$、
+$K=GL_n(\mathcal O_F)$，$m=\mu(K)>0$，$N=n!$，
+$c=vPoly(n,q^{-1})\ne0$。实际 GammaInt 给
+$c\int\varphi_\theta(x)D(\theta)d\theta=N\mathbf1_K(x)$，
+GammaConj 给几乎处处 $\varphi_\theta(x^{-1})=\overline{\varphi_\theta(x)}$。
+GammaInt 的来源是 Cartan 分解及 Macdonald 公式
+$\varphi_\theta(k_1a_lk_2)=c^{-1}\delta^{1/2}(a_l)R_l(z)$
+（源 halfModulus 的具体规范），再用第312章平均及 $l=0$ 当且仅当 $a_l\in K$。
+Macdonald 公式和球面 Satake 同构为明确经典输入；
+本章不宣称已逐项核验这些源证明的内核依赖。
+设 $T$ 为有限个互异右 $K$ 陪集代表，$f$ 为球面 Hecke 元，
+在 $T$ 外的右陪集为0。球函数特征关系
+$m\sum_{g'\in T} f(g')\varphi_\theta(xg')=S(\theta)\varphi_\theta(x)$，
+其中 $S$ 为 Satake 变换。
+取 $x=g^{-1}$，乘 $D$ 积分，由 GammaInt 得
+\[
+ c\int S(\theta)\varphi_\theta(g^{-1})D(\theta)d\theta
+ =mN f(g).
+\]
+乘 $m\overline{f(g)}$ 后对 $g$ 求和，利用 $x=1$ 的特征关系
+及 $\varphi_\theta(1)=1$、GammaConj，
+\[
+ m^2N\sum_{g\in T}|f(g)|^2
+ =c\int |S(\theta)|^2D(\theta)d\theta.
+\]
+若 $|D|\le B$，取绝对值即得
+$\sum_T|f|^2\le |c|B/(m^2N)\int|S|^2$。
+这是实际 Planch 的常数，不应把 $m$ 默认为1；
+若 Haar 归一 $m=1$ 才可省略。
+实际 LocOp 从 Satake 满射取 $f$ 使 $S=p$，离散有限算子系数取 $h(g)=mf(g)$，
+于是 $\sum|h|^2\le |c|B/N\int|p|^2$。
+对 $K$ 固定向量的矩阵系数用真实球面特征律，
+有限支撑和恰是 Haar 积分，故算子作用为 $p(z)$。
+由 LocOp 到 GlobOp 使用分裂处的局部群嵌入与全局分量作用，
+保持支撑单射及同一系数，故平方范数不增加；
+这一步保留真实 localOperator_acts_by_localComponentScalar 与局部整体张量模型作为输入。
+本章已恢复 Planch 的有限和积分机制，未将一般非球面 Plancherel 理论作为必要假设。
+
+\chapter{Small 的精确零集、全局截取及范数传递}
+\label{ch:small-exact-314}
+固定 SmallPf.lean：SymEx 取各置换的多项式乘积 $P$，
+StarEx 给对称 Laurent 多项式 $Q$，在酉环面上 $Q=\overline P$。
+非零 $\Phi$ 的置换乘积非零（Laurent 环为整域），
+且任一 $\Phi(z)=0$ 的复环面点都有 $P(z)=0$，无须酉性。
+取 $M\ge\max|P|$，$c=1/(M^2+1)$，
+$p_k=(1-cPQ)^k$。则其在坏谱上恰为1，
+在单位环面上 $0\le 1-c|P|^2\le1$，
+除 $P=0$ 的 Haar 零集外严格小于1。
+第307章已给 Laurent 零集零测的逐变量 Fubini 证明；
+支配收敛给 $\int|p_k|^2\to0$。
+故本轮读取的实际 Small 与第307章独立构造一致，所有要求的复非酉坏点亦覆盖。
+源 NeglAt 的 $C$ 由 GlobOp 独立于 $p$ 给出；
+取 $\int|p|^2\le\delta/(|C|+1)$，由第313章和全局有限支撑范数传递
+得 $\sum|h(g)|^2\le\delta$，并且坏谱上 $h$ 恒等作用。
+真实 GlobOp 的 split 和 apart 条件保证支撑远离水平变化处，
+且不同支撑元相差不属于基础水平 $K$。
+这些条件是下一章 Sep 所必需，不是平方范数自动蕴含。
+对于同一谱分量的不同 Satake 参数排序，$p$ 对称；
+若有多种实际参数数据，源以非零 $K$ 固定向量上标量作用唯一性保证一致。
+本章恢复 Small/NeglAt 的数学链，仍需真实局部 Satake 参数与全局局部算子实现。
+
+\chapter{有限水平覆盖与支撑分离的统一阈值}
+\label{ch:cover-sep-315}
+固定 CoverPf.lean：在基础水平 $C_0=KJ_0$（通过真实局部嵌入）下，
+由正定酉群有限类集定理取有限代表 $S$，使每个全局元素
+$g=\gamma s x c_0$，$\gamma$ 有理，$x$ 无穷处，$c_0\in C_0$。
+LevFacts 将 $c_0=k j$，$k\in K,j$ 在水平变化处。
+它们及无穷处作用彼此交换；选择 $J_0/J_n$ 的代表 $r(q)$ 并局部提升，
+$j=r(q)j_n$，故
+$g=\gamma(s r(q))x(j_n k)$。
+由此 $X_n=S\times J_0/J_n$ 为覆盖，不要求是无重复的完整类集。
+$J_n$ 开、$J_0$ 紧给商有限，$|X_n|=|S|[J_0:J_n]$。
+固定 EqOneOfFinInf.lean 的 sep_pf：设 $T$ 为有限 Hecke 支撑，
+各 $g\in T$ 在水平变化处局部分量为1，且 $g^{-1}g'\in K\Rightarrow g=g'$。
+若
+$sj g'=\gamma sj g x c$，其中 $j$ 局部分量在 $J_0$、$c\in C_n$、
+$x$ 无穷处、$\gamma$ 有理，则由局部交换关系
+\[
+ \gamma=s g'(j c^{-1}j^{-1})g^{-1}x^{-1}s^{-1}.
+\]
+右侧落在由有限 $S,T$、紧 $C_0$ 和紧无穷处群构成的一个紧集，
+独立于 $n,j$。有理群离散且闭（源 RatFin 的紧交有限）
+使候选 $\gamma$ 仅有限个。
+对每个非单位候选及 $s\in S$，$cLoc(s^{-1}\gamma s)\ne1$，
+由有理群到指定局部群的单射。由于 $J_n$ 递减且形成单位邻域基，
+所有这些有限非单位值在统一 $n_0$ 后均不属于 $J_n$。
+但上述等式及 $J_n\triangleleft J_0$ 给
+$cLoc(s^{-1}\gamma s)=cLoc(j)cLoc(c)^{-1}cLoc(j)^{-1}\in J_n$，
+故 $\gamma=1$。消去 $sj$ 得 $g'=gxc$。
+两边有限处支持及 $c$ 有限处使 $x$ 同时属于有限处和无穷处子群，故 $x=1$。
+于是 $g^{-1}g'=c\in C_n$ 且水平处局部分量1，
+LevFacts 给 $c\in K$，故 $g=g'$。
+这证明真实 Sep 的统一阈值，而非仅逐代表选择依赖 $j$ 的阈值。
+保留实际类集有限性、RatFin、LevFacts 和 LocComm 作为经典/模型输入；
+未从抽象紧性推出正定酉群类集有限。
+
+\chapter{Count 的完整条件式拼合与剩余真实几何义务}
+\label{ch:count-accept-316}
+固定 OpOfFinsetSum.lean 的 count_pf：
+第306章的 CountCore 给常数 $M\ge0$（只依赖无穷处型），
+第315章 Cover 给 $s=|S|$，均在选择 Hecke 截取之前固定。
+给 $\varepsilon>0$，由 NeglAt 取 $h$ 在坏谱上恒等，
+$\sum|h|^2\le\varepsilon/(Ms+1)$。
+Sep 再选足够高水平 $n_0$，对所有 $n\ge n_0$ 支撑分离。
+真实 PartFacts 将坏谱任意向量写成有限个坏分量向量之和，
+各向量被 $h$ 固定，故和也被固定。
+CountCore 应用于整个坏谱（评价单射保证有限维），
+\[
+ \dim V_{\rm bad}\le M s[J_0:J_n]\frac{\varepsilon}{Ms+1}
+ \le \varepsilon[J_0:J_n].
+\]
+结合 CountGen 的有限处并集、第296--297章的有限群行列式与近常数逼近，
+及第287--288章的 Hecke frame/PolyApprox，构成实际 DenseGen 的主要数学链。
+但仍须真实 PartFacts 离散谱分解、局部水平塔、Ell、FrameOps、
+有限类集定理及 Satake/Macdonald、GlobOp 模型输入；
+不将上述条件式证明记为整个自守谱存在性已关闭。
+本批进一步缩小前批遗留：DivWCoreLac 的上游 SenWLac/LacBridge 已在
+Tate、de Rham 到 Hodge--Tate 比较、JumpCard 和 HTRichEx 输入下贯通；
+Planch/Small/Cover/Sep/Count 的纸面推导已建立。
+尚未重构 FamEx/FamWt 实际代数权重族、CoverExists 格塔和 Breuil--Kisin 晶体闭性、
+权一几何与 HTRichEx 的实际产生、严格 Siegel--Weil 局部首项、VWin 和最终公理依赖。
+第211章反例仍保留，未证明其最终传递依赖。
+未执行独立 Lean kernel replay，未确认 XeLaTeX 编译。GRH 尚未独立闭合。

@@ -1,0 +1,428 @@
+% 第十七批第69章：从已独立证明的 DHLocal/DHPos/DHDom 完整合成 DHIneqF。
+\chapter{四族局部零点的严格合并：带重数地闭合 \texorpdfstring{\texttt{DHIneqF}}{DHIneqF}}
+\label{ch:DH-inequality-complete}
+
+\begin{auditnote}
+本章以第 \ref{thm:DHLocal-source-full} 章
+的局部展开（已明确引用经典 $\Re s\ge1$
+无零线）及第
+\ref{thm:dh-positive-sum}、
+\ref{thm:dh-dominant-sum} 章的两个
+高阶级数结论为输入，
+完全展开固定 Lean
+\texttt{PNTDHIneqF.lean} 第12--226行
+所需的有限多重集归并。
+证明逐项保留零点重数、只删除一份例外零、
+高阶极点的匹配/不匹配分支、
+$\eta\in(0,2/25]$ 与统一
+$C=8C_L+1$；得到与
+\texttt{DHIneqF} 相同的数学量词和预算。
+这仍不是对 Lean tactic 的机器重放。
+\end{auditnote}
+
+\section{统一声明，防止两种位移参数混淆}
+设 $M\ge3$、$T\ge2$，
+$\chi_1\bmod M$ 为非主二次实字符，
+$\chi$ 为任意模 $M$ 字符，
+\[
+ L(\beta,\chi_1)=0,\quad
+ 19/20\le\beta<1,\quad
+ L(\rho,\chi)=0,\quad
+ 22/25\le\Re\rho<1,
+\]
+\[
+ |\Im\rho|\le T,\quad
+ (\chi,\rho)\ne(\chi_1,\beta),\quad
+ 0<\eta\le2/25.
+\]
+令
+\[
+ \delta=1-\beta,\quad
+ \gamma=\Im\rho,\quad
+ \ell=\log(MT)>1,\quad
+ s_0=1+\eta,\quad
+ s_1=1+\eta+i\gamma.
+\]
+这里 $\eta$ 是局部分析的
+\emph{自由正位移}，
+而不是零权归并中的例外零因子。
+令 $C_L$ 是第
+\ref{thm:DHLocal-source-full} 章所得常数，
+取 $C_I=8C_L+1$。
+
+\section{四个真正的有限多重集}
+按顺序取四套 $(\psi_a,t_a)$：
+\[
+ (\chi_0,0),\quad
+ (\chi_1,0),\quad
+ (\chi,\gamma),\quad
+ (\chi\chi_1,\gamma),
+ \qquad a=1,2,3,4,
+\]
+并记相应评估点为 $s_a=s_0$（$a=1,2$）
+或 $s_a=s_1$（$a=3,4$）。
+从 \texttt{DHLocal} 得到有限
+$Z_a$ 与\emph{真实零点阶数}
+$m_a(\zeta)\in\mathbb N_{\ge1}$。
+写
+\[
+ \mathcal F_a=
+ \biguplus_{\zeta\in Z_a}
+ \underbrace{\{s_a-\zeta,\ldots,
+ s_a-\zeta\}}_{m_a(\zeta)\ \text{份}},
+\]
+即多重集，不可简化为普通集合。
+对任意 $w\in\mathcal F_a$，
+由 $\Re\zeta<1$ 得
+$\Re w=\eta+1-\Re\zeta\ge\eta$。
+因为 $\beta$ 与 $\rho$ 分别在第二、
+第三族的圆盘内，
+\begin{equation}\label{eq:DH-ineq-membership}
+ s_0-\beta\in\mathcal F_2,\qquad
+ s_1-\rho\in\mathcal F_3.
+\end{equation}
+第一项因
+$|26/25-\beta|\le9/100<4/25$；
+第二项因
+$22/25\le\Re\rho<1$
+且两点虚部同为 $\gamma$，
+故 $|\rho-(26/25+i\gamma)|\le4/25$。
+
+\section{一次删项必须满足实际特征条件}
+定义
+\[
+ c_3:\ \chi=\chi_1
+  \ \text{且}\ \beta\in Z_3,\qquad
+ c_4:\ \chi=\chi_0
+  \ \text{且}\ \beta\in Z_4.
+\]
+$\chi_1\ne\chi_0$ 使 $c_3,c_4$
+不可能同时为真。令
+\[
+ \begin{aligned}
+ \mathcal G_1&=\mathcal F_1,\\
+ \mathcal G_2&=\mathcal F_2
+      \smallsetminus\{s_0-\beta\},\\
+ \mathcal G_3&=
+ \begin{cases}
+ \mathcal F_3\smallsetminus\{s_1-\beta\},
+     &c_3,\\
+ \mathcal F_3,&\neg c_3,
+ \end{cases}\\
+ \mathcal G_4&=
+ \begin{cases}
+ \mathcal F_4\smallsetminus\{s_1-\beta\},
+     &c_4,\\
+ \mathcal F_4,&\neg c_4.
+ \end{cases}
+ \end{aligned}
+\]
+每个 $\smallsetminus\{w\}$
+只从多重集中删掉\emph{一份}；
+若零点重数为 $q\ge2$，
+还剩 $q-1$ 份。
+
+\begin{lemma}[待检零点不会被删项抹去]
+\label{lem:DH-ineq-witness}
+$s_1-\rho\in\mathcal G_3$。
+因而
+$\mathcal W=\mathcal G_3\uplus\mathcal G_4$
+可枚举为有限向量
+$w:\operatorname{Fin}(N)\to\mathbb C$，
+满足
+\begin{equation}\label{eq:DH-ineq-witness}
+ \Re w_i\ge\eta,\qquad
+ \exists i:\ w_i=
+ \eta+(1-\Re\rho)\in\mathbb R.
+\end{equation}
+\end{lemma}
+\begin{proof}
+若 $c_3$ 不成立，无删除，结论直接由
+\eqref{eq:DH-ineq-membership} 得。
+若 $c_3$ 成立，则 $\chi=\chi_1$，
+但原前提
+$(\chi,\rho)\ne(\chi_1,\beta)$
+强制 $\rho\ne\beta$。
+所以 $s_1-\rho\ne s_1-\beta$，
+删除后一份 $\beta$ 不改变该成员。
+将有限多重集列出每份元素，
+得到有限枚举；
+每份元素的实部都至少为 $\eta$。
+又由 $\gamma=\Im\rho$，
+有
+$s_1-\rho=\eta+(1-\Re\rho)$，
+其虚部严格为零。
+\end{proof}
+
+\section{主极点与移走的例外零只有一种匹配分支}
+设 $j\ge1$，
+\[
+ \mathcal P_j=
+ \frac{\mathbf1_{\chi=\chi_0}
+      +\mathbf1_{\chi\chi_1=\chi_0}}
+      {(s_1-1)^j}
+ -\frac{\mathbf1_{c_3}+\mathbf1_{c_4}}
+      {(s_1-\beta)^j}.
+\]
+由于 $\chi_1^2=\chi_0$，
+$\chi\chi_1=\chi_0\iff\chi=\chi_1$。
+且 $\chi_0\ne\chi_1$，
+所以两个主极点指标绝不同时为真。
+
+\begin{lemma}[单个移位主极点的全部逻辑分支]
+\label{lem:DH-ineq-shift-pole}
+对每个 $j\ge1$，
+\begin{equation}\label{eq:DH-ineq-shift-pole}
+ |\mathcal P_j|
+ \le\frac{j\delta}{\eta^{j+1}}+8^j.
+\end{equation}
+\end{lemma}
+\begin{proof}
+若 $\chi$ 既非主特征又不等于 $\chi_1$，
+所有指标均为零，
+$\mathcal P_j=0$。
+
+若 $\chi=\chi_1$，则
+$\chi\chi_1=\chi_0$，出现
+一份 $(s_1-1)^{-j}$。
+若 $c_3$ 为真，
+有一份 $(s_1-\beta)^{-j}$
+与它配对，由
+\eqref{eq:DH-pole-pair}
+得差值的模不超过
+$j\delta/\eta^{j+1}$。
+若 $c_3$ 为假，
+$\beta$ 不在半径 $4/25$
+的第三族零点圆盘中。
+利用
+$19/20\le\beta<1$，
+反设 $|\gamma|<1/8$，
+便有
+\[
+ |\beta-(26/25+i\gamma)|^2
+ =(26/25-\beta)^2+\gamma^2
+ \le(9/100)^2+(1/8)^2
+ <(4/25)^2,
+\]
+这与 $c_3$ 不成立矛盾。
+故 $|\gamma|\ge1/8$，
+于是
+$|s_1-1|\ge|\gamma|\ge1/8$，
+未配对的极点模至多 $8^j$。
+
+若 $\chi=\chi_0$，
+情况完全类似：主极点来自第三族，
+例外零的删项来自第四族 $c_4$；
+同样得到配对的
+$j\delta/\eta^{j+1}$
+或无配对的 $8^j$。
+三种情况穷尽所有可能。
+\end{proof}
+
+\section{四族高阶对数导数的逐式记账}
+令 $j=k+1$，$k\ge0$，记
+\[
+ A_a^{(j)}
+ =\frac{(-1)^k}{k!}
+ D_{\psi_a}^{(k)}(s_a),
+ \qquad
+ S_a^{(j)}=
+ \sum_{v\in\mathcal F_a}v^{-j}.
+\]
+各族局部展开 \eqref{eq:DHLocal-final-bound}
+可严格重写为
+\[
+ S_a^{(j)}=-A_a^{(j)}+
+ P_a^{(j)}+E_a^{(j)},\qquad
+ |E_a^{(j)}|
+ \le C_L\log(M(|t_a|+2))25^k,
+\]
+其中
+$P_a^{(j)}=\mathbf1_{\psi_a=\chi_0}
+(s_a-1)^{-j}$。
+
+由 $|t_a|\le T$、$T\ge2$、
+$M\ge3$，有
+\[
+ \log(M(|t_a|+2))
+ \le\log(2MT)
+ \le2\ell,\qquad \ell=\log(MT)>1.
+\]
+因此对四族统一记
+\begin{equation}\label{eq:DH-ineq-error}
+ |E_a^{(j)}|\le
+ 2C_L\ell\,25^{j-1}.
+\end{equation}
+
+\begin{lemma}[四族高阶实部合并]
+\label{lem:DH-ineq-four-real}
+令 $\mathcal G=\biguplus_{a=1}^4
+\mathcal G_a$。则对 $j\ge1$，
+\begin{equation}\label{eq:DH-ineq-four-real}
+ \Re\sum_{v\in\mathcal G}v^{-j}
+ \le\frac{2j\delta}{\eta^{j+1}}
+   +(8C_L+1)\ell\,25^j.
+\end{equation}
+\end{lemma}
+\begin{proof}
+从四个局部等式求和，并分别
+减去被删除的一份
+$(s_0-\beta)^{-j}$ 及可能的
+一份 $(s_1-\beta)^{-j}$。
+精确得到
+\[
+ \sum_{v\in\mathcal G}v^{-j}
+ =-\sum_{a=1}^4 A_a^{(j)}
+ +\left[
+ \frac1{(s_0-1)^j}
+ -\frac1{(s_0-\beta)^j}\right]
+ +\mathcal P_j+\sum_{a=1}^4E_a^{(j)}.
+\]
+源 \texttt{DHPos} 的数学结论
+\eqref{eq:dh-positive-four}
+给
+$\Re\sum_a A_a^{(j)}\ge0$。
+由引理 \ref{lem:DH-pole-pair}，
+方括号的模至多
+$j\delta/\eta^{j+1}$。
+再由引理
+\ref{lem:DH-ineq-shift-pole}
+控制 $\mathcal P_j$。
+最后四个误差由
+\eqref{eq:DH-ineq-error}
+合计至多
+$8C_L\ell25^{j-1}$。
+因为 $8^j\le\ell25^j$，
+得到
+\[
+ \Re\sum_{v\in\mathcal G}v^{-j}
+ \le\frac{2j\delta}{\eta^{j+1}}
+   +8C_L\ell25^{j-1}+\ell25^j,
+\]
+再用
+$25^{j-1}\le25^j$
+即得所列略宽上界。
+\end{proof}
+
+\section{一阶界与高阶范数界不能互相替代}
+\begin{theorem}[完整 \texorpdfstring{\texttt{DHIneqF}}{DHIneqF} 数学形式]
+\label{thm:DH-ineq-completed}
+在本章前提下，
+存在有限整数 $N$ 与向量
+$w:\operatorname{Fin}(N)\to\mathbb C$，
+使
+\eqref{eq:DH-ineq-witness} 成立，
+并有
+\begin{equation}\label{eq:DH-ineq-first}
+ \Re\sum_{i=1}^{N}\frac1{w_i}
+ \le\frac{2\delta}{\eta^2}
+      +C_I\ell\,25,
+ \qquad C_I=8C_L+1,
+\end{equation}
+且对每个整数 $j\ge1$，
+\begin{align}
+ \left|\sum_{i=1}^{N}w_i^{-j}\right|
+ &\le
+ \Re\left[
+ \frac{(-1)^{j-1}}{(j-1)!}
+ \bigl(D_{\chi_0}^{(j-1)}(s_0)
+     +D_{\chi_1}^{(j-1)}(s_0)\bigr)
+ \right]\notag\\
+ &\quad+
+ \frac{2j\delta}{\eta^{j+1}}
+ +C_I\ell25^j .
+ \label{eq:DH-ineq-norm}
+\end{align}
+这与原始 Lean
+\texttt{DHIneqF} 数学接口的
+所有量词、零点见证和常数形式对应。
+\end{theorem}
+\begin{proof}
+先取引理 \ref{lem:DH-ineq-witness}
+的多重集枚举。
+当 $j=1$ 时，
+由于 $\Re v\ge\eta>0$，
+有 $\Re(v^{-1})>0$，
+所以第一、二族贡献非负，
+\[
+ \Re\sum_{i=1}^N\frac1{w_i}
+ \le\Re\sum_{v\in\mathcal G}\frac1v.
+\]
+引理
+\ref{lem:DH-ineq-four-real} 在 $j=1$
+的结论直接给
+\eqref{eq:DH-ineq-first}。
+
+对任意 $j\ge1$，
+只从第三、四族的局部等式相加，
+并减去条件性删项，得到
+\[
+ \sum_{i=1}^N w_i^{-j}
+ =-\bigl(A_3^{(j)}+A_4^{(j)}\bigr)
+   +\mathcal P_j
+   +E_3^{(j)}+E_4^{(j)}.
+\]
+\texttt{DHDom} 对应的定理
+\ref{thm:dh-dominant-sum}
+给出
+\[
+ |A_3^{(j)}+A_4^{(j)}|
+ \le\Re\bigl(A_1^{(j)}+A_2^{(j)}\bigr).
+\]
+用三角不等式、
+\ref{lem:DH-ineq-shift-pole}
+及 \eqref{eq:DH-ineq-error} 得
+\[
+ \left|\sum_iw_i^{-j}\right|
+ \le\Re(A_1^{(j)}+A_2^{(j)})
+ +\frac{j\delta}{\eta^{j+1}}
+ +8^j+4C_L\ell25^{j-1}.
+\]
+右边由
+$\delta>0$、$\ell>1$、
+$8^j\le\ell25^j$ 与
+$4C_L\ell25^{j-1}
+\le8C_L\ell25^j$
+控制，最终至多为
+\eqref{eq:DH-ineq-norm} 右侧。
+两个不等式均保持统一常数 $C_I$，
+证明完成。
+\end{proof}
+
+\section{真实依赖闭合与尚未完成的更高层}
+本章使用的三个数学输入
+\texttt{DHPos}、\texttt{DHLocal}、
+\texttt{DHDom}
+分别已有第61、第68章的
+完整纸面推导（其中
+\texttt{DHLocal} 依赖明确注明的
+经典无零线）。
+因此本章关闭了
+\[
+ \texttt{DHIneqFOf}:\
+ \texttt{DHPos}\to\texttt{DHLocal}\to
+ \texttt{DHDom}\to\texttt{DHIneqF}
+\]
+的\emph{数学接口层}。
+原始源码的 \texttt{dhAssemble}、
+\texttt{dhfPoles}、\texttt{dhFlat}
+等有限多重集操作的数学作用
+已在本章逐式说明；
+Lean 具体 tactic 与隐式实例
+的逐语义 S2 核验仍需继续。
+
+与之不同，本章只处理
+\texttt{DHIneqF} 中间数学接口。
+随后第 \ref{ch:dh-finish-type-b3}--
+\ref{ch:DH-finish-B3-final} 章
+已按原始 Lean 源码将本章、
+有限 Tur\'an 幂和及
+\texttt{DHPrime} 合成三次
+对数强化零点推斥的\emph{条件式}
+完整数学归约，
+其中明确引用
+\texttt{excBound} 和
+\texttt{region\_gap}
+所需的既有经典解析定理。
+此处并不意味着整份 Dirichlet
+GRH 的人类可读证明已完成。

@@ -1,0 +1,276 @@
+% 第二十批第83章：PNTPiB.lean 212--330；精确 Abel 核、低段高段和显式40√X误差。
+\chapter{从 Chebyshev 函数到素数加权计数：带统一常数的 Abel 反演}
+\label{ch:pnt-abel-core-lean}
+
+\begin{auditnote}
+原始形式化源
+\texttt{PNTPiB.lean}，Git blob
+\texttt{3f24fc150b92e14b5652485035ed10ac6709ac40}，
+第13--34及212--330行，
+定理 \texttt{abel\_log}、
+\texttt{abel\_core}。
+本章严格展开
+$\sqrt X$ 低端与 $X$ 高端的全部预算，
+得原 Lean 的 $5DX/\log X+40\sqrt X$
+误差而不是仅用 $\ll$ 符号代替。
+输入是经典 Chebyshev 粗界及
+$[\sqrt X,X]$ 的近似；
+不将已知的 $\psi$ 近似
+伪装成本章从零证明。
+\end{auditnote}
+
+\section{真实系数、主项和区间}
+设 $c_n\in\mathbb R$ 满足
+\[
+ 0\le c_n\le\Lambda(n)
+ \quad(n\ge0),\qquad
+ \Psi_c(t)=\sum_{0\le n\le\lfloor t\rfloor}c_n.
+\]
+按 $\Lambda(0)=\Lambda(1)=0$
+的约定，$c_0=c_1=0$。
+设
+\[
+ X\ge16,\quad D\ge0,\quad
+ 0\le K\le1,\quad |\theta|\le1,\quad
+ \frac12\le\beta\le1,
+\]
+并定义
+\[
+ F(t)=K\left(t-\theta\frac{t^\beta}{\beta}\right).
+\]
+假设只有在高段
+$\sqrt X\le t\le X$ 上知道
+\begin{equation}\label{eq:abelcore-input}
+ |\Psi_c(t)-F(t)|\le Dt.
+\end{equation}
+写
+\[
+ \operatorname{Li}_2(x)=\int_2^x
+  \frac{dt}{\log t}\quad(x>1),
+ \qquad
+ \mathcal M(X)=K\bigl(
+  \operatorname{Li}_2(X)
+  -\theta\operatorname{Li}_2(X^\beta)\bigr).
+\]
+本章的 $\operatorname{Li}_2$
+对应源 \texttt{liX} 的
+积分下限 $2$ 归一化。
+由于 $X\ge16$、
+$\beta\ge1/2$，
+$X^\beta\ge4>2$，
+积分均合法。
+
+\section{Abel 恒等式与边界补偿}
+\begin{lemma}[分步函数的对数 Abel 反演]
+\label{lem:abel-log-identity-lean}
+在 $X\ge2$ 时，
+\begin{equation}\label{eq:abel-log-identity-lean}
+ \sum_{2\le n\le X}\frac{c_n}{\log n}
+ =\frac{\Psi_c(X)}{\log X}
+ +\int_2^X
+ \frac{\Psi_c(t)}{t(\log t)^2}\,dt.
+\end{equation}
+\end{lemma}
+\begin{proof}
+对每个 $n\ge2$，
+由
+\[
+ \frac1{\log n}
+ =\frac1{\log X}
+  +\int_n^X\frac{dt}{t(\log t)^2}
+\]
+得 \eqref{eq:abel-log-identity-lean}：
+把有限个 $c_n$ 的积分求和
+与积分交换，
+$\sum_{n\le t}c_n$ 便是
+右边的 $\Psi_c(t)$。
+由于 $c_0=c_1=0$，
+端点 $t=2$ 不出现奇异项。
+\end{proof}
+
+\begin{lemma}[主项的精确端点修正]
+\label{lem:abel-main-boundary}
+对 $X\ge16$，
+\begin{align}
+ \frac{F(X)}{\log X}
+ +\int_2^X\frac{F(t)}{t(\log t)^2}\,dt
+ &=\mathcal M(X)
+ +\frac{F(2)}{\log2}
+ +K\theta\operatorname{Li}_2(2^\beta).
+ \label{eq:abel-main-boundary}
+\end{align}
+这里 $\operatorname{Li}_2(2^\beta)$
+如果以积分下限 $2$ 定义，
+可为非正数（当 $\beta<1$ 时）。
+\end{lemma}
+\begin{proof}
+对 $t>2$，分部积分：
+\[
+ \frac{d}{dt}\frac{F(t)}{\log t}
+ =\frac{F'(t)}{\log t}
+  -\frac{F(t)}{t(\log t)^2}.
+\]
+故左边等于
+$F(2)/\log2+
+\int_2^XF'(t)/\log t\,dt$。
+由于
+$F'(t)=K(1-\theta t^{\beta-1})$，
+第二项为
+\[
+ K\left[
+ \operatorname{Li}_2(X)
+ -\theta\int_2^X
+  \frac{t^{\beta-1}}{\log t}\,dt
+ \right].
+\]
+变量代换 $u=t^\beta$
+得
+\[
+ \int_2^X\frac{t^{\beta-1}}{\log t}\,dt
+ =\operatorname{Li}_2(X^\beta)
+  -\operatorname{Li}_2(2^\beta),
+\]
+从而得结论。
+\end{proof}
+
+\section{所需经典粗界和低段误差}
+使用 Chebyshev 上界
+\begin{equation}\label{eq:abel-cheb-classic}
+ \Psi_c(t)\le\psi(t)\le6t
+ \qquad(t\ge0),
+\end{equation}
+后一个不等式在原 Lean 中
+来自
+\texttt{Chebyshev.psi\_le\_const\_mul\_self}。
+又因 $0\le K\le1$、
+$|\theta|\le1$、
+$1/2\le\beta\le1$、
+$t\ge2$，
+\[
+ |F(t)|\le K\left(t+\frac{t^\beta}{\beta}\right)
+ \le3t.
+\]
+所以
+$|\Psi_c(t)-F(t)|\le9t$。
+记
+\[
+ g(t)=\frac{\Psi_c(t)-F(t)}
+ {t(\log t)^2}.
+\]
+对 $2\le t\le\sqrt X$，
+由 $\log2>1/2$ 得
+\[
+ |g(t)|\le\frac9{(\log t)^2}\le36,
+\]
+进而
+\begin{equation}\label{eq:abel-low-36}
+ \left|\int_2^{\sqrt X}g(t)\,dt\right|
+ \le36(\sqrt X-2).
+\end{equation}
+这里不能简单把高段误差
+\eqref{eq:abelcore-input}
+延伸到 $t<\sqrt X$；
+低段必须单独使用粗 Chebyshev 界。
+
+\section{高段、两端补偿及整合}
+\begin{theorem}[精确的 Abel 核误差]
+\label{thm:abel-core-lean}
+在上述全部条件下，
+\begin{equation}\label{eq:abel-core-lean}
+ \left|
+ \sum_{2\le n\le X}\frac{c_n}{\log n}
+ -\mathcal M(X)\right|
+ \le\frac{5DX}{\log X}+40\sqrt X.
+\end{equation}
+\end{theorem}
+\begin{proof}
+从 $X\ge16$ 得
+$\sqrt X\ge4$、$\log X\ge1$。
+在高段 $\sqrt X\le t\le X$，
+$\log t\ge(\log X)/2$，
+因此
+\[
+ |g(t)|\le
+ \frac{D}{(\log t)^2}
+ \le\frac{4D}{(\log X)^2}.
+\]
+故
+\begin{equation}\label{eq:abel-high-4}
+ \left|\int_{\sqrt X}^Xg(t)\,dt\right|
+ \le\frac{4D(X-\sqrt X)}
+          {(\log X)^2}
+ \le\frac{4DX}{\log X}.
+\end{equation}
+终点部分
+\eqref{eq:abelcore-input}
+给
+\begin{equation}\label{eq:abel-endpoint-D}
+ \frac{|\Psi_c(X)-F(X)|}{\log X}
+ \le\frac{DX}{\log X}.
+\end{equation}
+另一方面源文件的两个初等端点界为
+\[
+ \frac{|F(2)|}{\log2}\le12,\qquad
+ |K\theta\operatorname{Li}_2(2^\beta)|
+ \le4.
+\]
+前者由 $|F(2)|\le6$、
+$\log2>1/2$；
+后者还可作完全显式的估计：
+$2^\beta\in[\sqrt2,2]$，
+当 $t\ge\sqrt2$ 时
+$\log t\ge\tfrac12\log2$，
+所以
+\[
+ |\operatorname{Li}_2(2^\beta)|
+ =\int_{2^\beta}^{2}\frac{dt}{\log t}
+ \le\frac{2-\sqrt2}{(\log2)/2}
+ <4.
+\]
+（对 $u<2$ 的积分按
+$\int_2^u=-\int_u^2$
+的有向积分定义处理。）
+将
+\eqref{eq:abel-log-identity-lean}、
+\eqref{eq:abel-main-boundary}、
+\eqref{eq:abel-low-36}、
+\eqref{eq:abel-high-4}、
+\eqref{eq:abel-endpoint-D}
+合并，得
+\[
+ \begin{aligned}
+ \left|S(X)-\mathcal M(X)\right|
+ &\le\frac{5DX}{\log X}
+   +36(\sqrt X-2)+12+4\\
+ &=\frac{5DX}{\log X}
+   +36\sqrt X-56\\
+ &\le\frac{5DX}{\log X}
+   +40\sqrt X,
+ \end{aligned}
+\]
+与 \eqref{eq:abel-core-lean} 同形。
+\end{proof}
+
+\section{从对数加权和到真正素数个数}
+上式的左边首先是
+$\sum c_n/\log n$；
+若取
+$c_n=\mathbf1_{n\equiv b\pmod M}
+\Lambda(n)$，此和还包含
+$p^k$（$k\ge2$）的贡献。
+原 Lean
+\texttt{PNTPiA.lean}
+的
+\texttt{abs\_piAP\_sub\_le}
+另给
+\[
+ \left|\pi(X;M,b)
+ -\sum_{2\le n\le X}
+ \frac{\mathbf1_{n\equiv b\bmod M}\Lambda(n)}
+ {\log n}\right|
+ \le4\sqrt X\log X.
+\]
+因此两项不可混作一个错误；
+只有在加上此素数幂余项之后，
+才能推导下一章的
+$\pi(X;M,b)$ 相对误差。

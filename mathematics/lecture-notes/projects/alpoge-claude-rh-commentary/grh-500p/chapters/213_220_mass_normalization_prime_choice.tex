@@ -1,0 +1,284 @@
+% Batch 46. Mathematical reconstruction; classical inputs explicitly retained.
+\chapter{实际 IsVolMeas、CDHaar 与局部格归一}
+\label{ch:isvolmeas-213}
+固定镜像 StandardLattice.lean 的 IsVolMeas：要求 Haar，并对所有满足嵌入条件的
+$\theta_\rho$、所有满足 $A_\rho^*J_{P,Q}A_\rho=W.gram_\rho$ 的框架及可测盒
+$B_\rho\subset U(P,Q)$，有
+\[
+ \mu\{h:h_f\widehat L_0=\widehat L_0,\ A_\rho h_\rho A_\rho^{-1}\in B_\rho\ \forall\rho\}
+ =\prod_\rho cd(P,Q)(B_\rho).
+\]
+这里采用所有无穷处的一组代表与方阵可逆框架；若源索引 Tau 的全覆盖尚未识别，不能仅凭定义假定。
+DataSpaces.lean 的 HSpace 实际含 baseLattice_isUnimodular 与 standardTuple_isLattice，
+故 $L_0$ 为满格且 Hermitian 自对偶，但不保证存在全局整正交基。
+有限处紧开稳定子 $K_v$，选 Haar $dg_v$ 使 $dg_v(K_v)=1$；
+无穷处取框架输运的 $cd(P,Q)$。
+乘积 Haar 在上述盒上满足等式；任意 Haar 唯一相差正常数，
+取所有无穷处正有限测度的紧盒即确定常数，故归一唯一。
+改变 $A_\rho$ 相差 $U(P,Q)$ 内共轭，幺模保证不改 Haar。
+DataCD.lean 的 CDHaar 包含 compact 概率及 OmegaDensity trick：
+在 Lie 代数上取 $\lambda$ 使 $(X,Y)\mapsto X+iY$ 的积测度像为全复矩阵 Lebesgue，
+并要求同秩各签名的指数图密度常数等于紧酉群概率的密度常数。
+不能把任意无穷处 Haar 或紧子群概率代替该定义。
+以下计算这一个规范的相对顶形式。经典局部群 Haar、Witt 与 Tamagawa 仍作为输入，
+尚须将源 Tau 的枚举、嵌入选择与 IsVolMeas 的 Lean 实例逐一接通。
+
+\chapter{无穷处 OmegaDensity 的精确阶乘因子}
+\label{ch:omega-factor-214}
+设 $m=P+Q$，$J=\operatorname{diag}(I_P,-I_Q)$，Lie 代数
+$\mathfrak u_J=\{X:X^*J+JX=0\}$。映射 $X\mapsto JX$ 是 Frobenius 实欧氏等距，
+送至反 Hermitian 矩阵。该实子空间与其 $i$ 倍（Hermitian 矩阵）正交，
+故 $\mathfrak u_J\oplus i\mathfrak u_J$ 为全复矩阵的正交直和。
+因此源 IsOmegaLeb 的 $\lambda$ 恰为 Frobenius Lebesgue（标准复体积 $dx\,dy$），
+唯一性由任何另一正 Haar 为倍数、积像倍率为其平方得出。
+取左不变 Frobenius 体积 $\omega_J$；指数映射在0微分为恒等，
+所以源 OmegaDensity 对 $cd(P,Q)=c_m\omega_J$ 的常数恰为 $c_m$。
+紧群 $U(m)$ 的 Frobenius 体积记 $V_m$，$V_0=1$。
+投影 $g\mapsto ge_1$ 的纤维为 $U(m-1)$。
+在单位点反 Hermitian 矩阵可分为对角 $ia$、交叉 $z\in\mathbb C^{m-1}$ 与右下块；
+垂直部分正交补的平方范数为 $a^2+2\|z\|^2$，
+而球面切向量 $X e_1$ 的欧氏平方范数为 $a^2+\|z\|^2$。
+故商体积是标准球面体积的 $2^{m-1}$ 倍（$2m-2$ 个实交叉方向各乘 $\sqrt2$）。
+由紧群商积分与球面积 $2\pi^m/(m-1)!$（实高斯极坐标积分），
+\[
+ V_m/V_{m-1}=2^{m-1}\frac{2\pi^m}{(m-1)!}
+             =\frac{(2\pi)^m}{(m-1)!}.
+\]
+于是 $V_m=(2\pi)^{m(m+1)/2}/\prod_{j=0}^{m-1}j!$，$c_m=1/V_m$。
+源 trick 给所有同秩签名同一个 $c_m$，故
+\[
+ \boxed{c_m/c_{m-1}=(m-1)!/(2\pi)^m.}
+\]
+对 $Q(x)=x^*Jx=s=\pm1$，选 $x_0$ 为对应正或负坐标向量，
+稳定子为 $U(J')$。Lie 代数的 Frobenius 正交补同样有平方范数
+$a^2+2\|z\|^2$（交叉块符号不影响模），商体积在 $x_0$ 为 $2^{m-1}$ 倍欧氏切面。
+在标准实角色 $e^{2\pi it}$ 下，源迹极化自对偶测度为 $2^m dx$，
+目标标量 Haar 为 $dt$；$Q$ 在 $x_0$ 的梯度长度为2。
+相对纤维测度在 $x_0$ 因而也是 $2^{m-1}$ 倍欧氏切面。
+两者都是等距群不变密度，在齐性轨道上由一点决定，故
+\[
+ d\lambda_{\rm vol,\infty}=(c_m/c_{m-1})d\mu_s.
+\]
+这同时处理不定签名，无需把不定群当作有限体积紧群；
+若用标准角色的有理尺度，局部自对偶变化须在全局乘积中一致消除。
+
+\chapter{CM 非分歧条件与有限处范数一密度（含二进处）}
+\label{ch:unram-finite-mass-215}
+源 StatementMass.lean 的 IsCMUnram 要求全虚、每个复嵌入下 star 为共轭，
+且每个极大理想 $P$ 存在整数 $\theta$ 使 $\theta-\bar\theta\notin P$。
+由复嵌入的单射性，star 非平凡且阶2；固定域 $F$ 为全实、$[E:F]=2$。
+若有限处相对分歧，共轭在该唯一残域上恒等，故任何整数 $\theta-\bar\theta\in P$，矛盾。
+反之若分裂，CRT 可取两个残域分量不同；若非分歧二次域，残域共轭为非平凡 Frobenius，
+取非固定元素并提升为整数即可。含残余特征2。
+因此该条件正是所有有限处相对非分歧。
+设 $D=[F:\mathbb Q]$，$d_F=|\operatorname{disc}F|$。
+经典相对判别式公式给 $|\operatorname{disc}E|=d_F^2$，
+且全虚 $E$ 的无穷处数为 $D$。这正是 MassRatio.lean 的 DegEq 与 DiscSq 的数学输入。
+在各有限处，自对偶 Hermitian 格有整正交归一基：
+分裂处取完美配对的两组对偶基；非分歧处模 $\pi$ 非退化 Hermitian 型中存在非零范数向量。
+即使特征2，若所有范数为0，改变 $x+\lambda y$ 的 $\lambda$ 得
+$\operatorname{Tr}(\lambda h(x,y))=0$ 对所有 $\lambda$，非退化迹配对矛盾。
+单位范数映射满射：残域范数满射，主单位逐级提升由残域迹满射及完备性。
+分裂单位范数显然满射。选范数1后整正交分裂，归纳至全秩。
+设 $\eta_v=1$ 分裂、$-1$ 非分歧二次域，$q_v=|\mathcal O_F/v|$。
+分裂处 $Q(u,w)=u\cdot w$，对非零目标，残域解数
+$(q^m-1)q^{m-1}$。
+非分歧处设 $N_m(t)$ 为 $m$ 个范数之和等于 $t$ 的解数；
+单个范数的零纤维1、非零纤维 $q+1$，所以
+$N_m(t)=(q+1)q^{2m-2}-qN_{m-1}(t)$。
+对非零 $t$ 归纳得 $N_m(t)=q^{2m-1}-(-1)^m q^{m-1}$。
+非零目标的所有解均非奇异（极化迹配对非退化），每级提升 $q^{2m-1}$ 个，
+因此在源/目标格体积1的测度下
+\[
+ D_v^{\rm prob}(\pm1)=1-\eta_v^m q_v^{-m}.
+\]
+这里没有使用奇特征 Gauss 和，故包括二进好处。
+若采用标准全局迹角色 $\psi_v^0$，其导子为 $\mathfrak d_{F,v}^{-1}$；
+记 $a_v=N(\mathfrak d_{F,v})^{-1/2}$，即标量自对偶整数环体积。
+相对非分歧和 Hermitian 自对偶意味着 $B=\operatorname{Tr}_{E_v/F_v}h$ 在整格上完美，
+故源 $2m$ 维格体积 $a_v^{2m}$（对偶格为 $\mathfrak d_{F,v}^{-1}$ 倍）。
+于是规范纤维的整区域质量
+\[
+ \boxed{D_v(\pm1)=a_v^{2m-1}(1-\eta_v^m q_v^{-m}).}
+\]
+整范数 $\pm1$ 向量的轨道是整个整纤维：正交补自对偶且同秩，整分类给整等距。
+源 $W'$ 的基础格即使不是由给定有理 $x$ 的整正交补，
+其局部自对偶格也等距于上述补格，故所定义的稳定子紧开子群彼此共轭，
+Haar 质量1 的条件相同。
+本章证明局部有限处归一，仍须由源 IsCMUnram/CMData 的 Lean 实例识别固定域和相对不同理想。
+
+\chapter{实际 massRatioRightSide 与全局体积递推}
+\label{ch:mass-ratio-216}
+在 MassRatio.lean 中 $v_F=d_F^{1/D}/2$，
+$\ell_{\rm Text}(M)=\prod_v(1-\eta_v^M q_v^{-M})^{-1}$。
+在 StatementMass.lean 的 $E$ 素理想版本中，
+非分歧惰性处唯一共轭固定素理想的绝对范数为 $q_v^2$；
+分裂处两个共轭互换素理想的绝对范数均 $q_v$，
+每个因子的 $-1/2$ 幂相乘恰恢复一次逆因子。
+当 $M>1$，$\sum_v q_v^{-M}<\infty$，所以绝对收敛允许按有限纤维重新分组。
+由第215章 $vInv(E)=v_F$，$fDeg(E)=D$，$(2v_F)^D=d_F$，因此
+\[
+ \boxed{r_{\rm Text}(M)=
+ \left((M-1)!(v_F/\pi)^M\right)^D d_F^{-1/2}
+ \prod_v(1-\eta_v^M q_v^{-M})^{-1}
+ =massRatioRightSide(E,M).}
+\]
+这是源 formsEq_of 的三个实际数学前提的推导。
+现在 $G=U(W)$，$H$ 为范数 $\pm1$ 有理向量稳定子，$H\simeq U(W')$。
+取第213章归一的 $dg,dh$；商测度 $\lambda_{\rm vol}$ 由 Weil 商积分确定。
+在每个有限处，$K_v$ 的轨道正是整单位纤维（可先把 $x$ 共轭至整范数向量），
+$K_v$ 与相应稳定子紧开群质量均1，所以 $\lambda_{\rm vol,v}$ 的该轨道质量为1。
+规范纤维 $\mu_{s,v}$ 的质量为第215章 $D_v(s)$；两者均不变，故比例 $D_v(s)^{-1}$。
+无穷处比例为第214章 $c_M/c_{M-1}$。
+将局部比例相乘，使用 $\prod_v a_v=d_F^{-1/2}$，得到
+\[
+ R=\left(\frac{(M-1)!}{(2\pi)^M}\right)^D
+    d_F^{M-1/2}\prod_v(1-\eta_v^M q_v^{-M})^{-1}
+   =massRatioRightSide(E,M).
+\]
+绝对收敛由 $M\ge3$；有限不同理想因子只在有限处不为1。
+逐处商积分与柱集唯一性给 $\lambda_{\rm vol}=R\mu_s$。
+因此若源 Carries 使用同一个 $dg$ 与规范纤维 $\mu_s$，其稳定子 Haar 必为
+$dh''=R\,dh$，这给
+$\operatorname{vol}_{dh''}[H]=R\,\operatorname{vol}_{dh}[H]$，
+正是 VolumeTheoremTwoOfC3Stable.lean 的 StabVol 形状。
+结合第203章 SW1c3（经典 Tamagawa 数作为输入），
+$\operatorname{vol}_{dg}[G]=\operatorname{vol}_{dh''}[H]$，所以
+\[
+ \boxed{\operatorname{vol}_{dg}[G]/\operatorname{vol}_{dh}[H]=R.}
+\]
+这一区分非常关键：Tamagawa 规范比值1不等于源 IsVolMeas 比值1。
+对全正定标准格，$G(F)\backslash G(\mathbb A_F)/(\prod K_v\,G_\infty)$
+与格 genus 的等距类一一对应：有限 adelic 格与有理空间交得到全局格，
+局部化恢复原格（CRT）；反向由局部格同构给 adelic 元素，等价恰为双陪集。
+采用经典 genus 有限性或有限商体积加正的紧双陪集体积；
+稳定子为有限自同构群（离散与紧），每个双陪集的商质量为 $1/|\mathrm{Aut}L|$。
+因此紧无穷处概率与有限紧开质量1下，商体积正是源 mass（当源 IsClassReps 为该 genus 时）。
+对两个标准秩，存在范数1标准向量，补格标准，故质量比等于 $R$。
+对不定空间，范数 $\pm1$ 的有理表示需要全局存在性：
+各有限处由整分类、各实处由签名得到局部表示，再使用第201章 Landherr。
+补空间可选全局自对偶格：所有有限处都有自对偶格，几乎处处选有理基标准格，
+有限 adelic 格与有理点交即给满格，局部自对偶性蕴含整体自对偶。
+故得到源 projection_sandwich_lattice / projection_lemma_base_level 的数学路线。
+尚保留源 IsClassReps 与 VolTie 的完整 Lean 类型匹配、Tau 枚举和经典全局定理输入；
+不声称已逐行重放源 GL5 定理。
+
+\chapter{实际 GL3 prime-choice 的两阶段排除与 CRT}
+\label{ch:actual-prime-pair-217}
+固定源 SecondEstimateOfIntervalHypothesis.lean 定义
+$y=x^{\varepsilon/5}$，$X_1=e^y$，$X_2=e^{y\log^2x}$，$0<\varepsilon\le1$。
+PPset $(m,a,X)$ 为 $\sqrt X<q\le X$ 且 $q\equiv a\bmod m$ 的素数集。
+BoxCountHyp 给对固定 primitive 二次角色 $\theta$ 的坏 twist 集大小 $\le C_2Q^{1/4}$；
+MeanSquareHyp 给候选数至少 $X^{9/10}$，及
+$\sum_{q\in P}|S_\theta(q)|^2\le C_4x\log x|P|$，
+其中 $S_\theta(q)=\sum_{n\le x^{400}}\Lambda(n)\min(1,x/n)\theta(n)(n/q)$。
+这些均为真实假设，不是本章无条件素数分布定理。
+设阈值 $t=x^{1/2+\varepsilon}/2$。Markov 给每个角色的坏均方比例
+$\le4C_4x^{-2\varepsilon}\log x=o(1)$。
+第一阶段取 $P_1=PPset(8,3,X_1)$、$Q_1=8X_1$，
+固定角色 $1,\chi_8$。均方只需要 $1$ 一项，Box 排除两项。
+Box 坏比例 $\le2C_2(8X_1)^{1/4}/X_1^{9/10}=o(1)$。
+故可选 $q_1\in P_1$，两个 twist 都有 ZeroFreeBox，且 $|S_1(q_1)|\le t$。
+第一阶段 MeanSquare 的模数条件成立：$8\mid8$，唯一素因子2小于 $y$，
+$\log X_1=y$ 超过 $x^{\varepsilon/6}$ 与 $\frac14\log^2x\log8$。
+第二阶段设 $B=q_1\prod_{3\le p\le y}p$（素数乘积），
+对充分大 $x$，$q_1>\sqrt{X_1}>x^{400}>y$。
+用 CRT 选 $a\bmod 16B$ 满足 $a\equiv7\bmod16,\ a\equiv-1\bmod B$；
+因 $B$ 奇且与16互素，$a$ 与模数互素。
+采用经典 Chebyshev 初等界 $\sum_{p\le y}\log p\le2y$（充分大 $y$），
+故 $\log(16B)\le\log16+3y\le4y$，实际 MeanSquare 要求
+$\frac14\log^2x\log(16B)\le\log X_2$ 成立；
+所有模数素因子均 $\le y$ 或 $>x^{400}$，另一对数下界也成立。
+取 $P_2=PPset(16B,a,X_2)$，$Q_2=8X_1X_2$。
+Box 固定四角色 $1,\chi_8,\chi_{q_1},\chi_8\chi_{q_1}$，均方只需 $1,\chi_{q_1}$ 两项。
+Box 坏比例至多
+$4C_2(8X_1X_2)^{1/4}/X_2^{9/10}\to0$，
+因为 $\log X_1/\log X_2\to0$。两项 Markov 坏比例亦趋零。
+于是存在 $d\in P_2$，四个 twist 均无盒零点且两个有限和受阈值控制。
+$B\mid d+1$ 保证 $d$ 不整除 $B$，故 $d\ne q_1$。
+primitive 性：互素导子的 primitive 角色的乘积导子为乘积（CRT 分量独立），
+$\chi_8$ 导子8，奇素数 Legendre 角色导子该素数；
+故六个 twist 全 primitive、二次且非平凡。
+其导子分别不超过 $Q_1,Q_2$，GoodFor 的全部四项成立。
+分裂条件：$d\equiv7\bmod16$ 给 $d\equiv3\bmod4$、$-d\equiv1\bmod8$；
+对奇 $p\mid B$，$-d\equiv1\bmod p$，
+故 $T^2-T+(d+1)/4$ 的判别式 $-d$ 模 $p$ 为非零平方，有两个不同根；
+模2常数项为偶数，根为0、1。故 $q_1$ 和所有 $p\le y$ 都在 $\mathbb Q(\sqrt{-d})$ 分裂。
+这与固定源 PrimePairOfBoxAndWeakMeanSquareHypotheses.lean 的实际两阶段构造一致，
+没有把 BoxCountHyp 或 MeanSquareHyp 当作无条件已证。
+
+\chapter{尾部拼合、六个 GoodFor 与无例外零点}
+\label{ch:prime-tail-218}
+固定源 BoxTailHyp 要求 $x^{\varepsilon/6}\le\log Q\le x^{\varepsilon/4}$。
+对 $Q_1=8e^y$、$Q_2=8e^{y+y\log^2x}$，当 $x$ 充分大两式均成立：
+下界来自 $y=x^{\varepsilon/5}$；上界来自 $\log^2x=o(x^{\varepsilon/20})$。
+取第217章六个 GoodFor，三个有限和受阈值 $t$ 控制的角色
+$\chi_{q_1},\chi_d,\chi_{q_1}\chi_d$。
+源 finite_splitting_of_group 恒等式为
+$G_\chi(x)=-S_\chi(x,x^{400})-x\,tailL(\chi,x^{400})$。
+使用 BoxTailHyp，得到
+\[
+ |G_\chi(x)|\le \tfrac12x^{1/2+\varepsilon}+x^\varepsilon
+ \le x^{1/2+\varepsilon}\quad(x\ge4),
+ \qquad |L'/L(1,\chi)|\le C'_2\log x .
+\]
+从而在三个显式解析假设下完成 ExistsSplitGoodPrimePair 的全部数学结论。
+无例外零点的排除（NoExcOfBox）使用额外前提：标准零点区域内所有零点均为实数。
+若 $c_1/\log(2q)<1/400$ 且盒高度 $Q\ge0$，则该区域任何实零点
+满足 $\Re s>1-1/400$ 且 $|\Im s|=0\le Q$，与 ZeroFreeBox 矛盾。
+故在该前提下例外集合为空；不能单独由有限盒无零点断言整个临界带无零点，
+也不能把 BoxCountHyp、BoxTailHyp 或 MeanSquareHyp 的使用解释为已证明 GRH。
+源 $G_\chi$ 的符号及 tailL 与 logDerivLAtOne 的定义采用固定源，
+本章只使用前批已重构的有限分裂恒等式和本章明确列出的假设。
+
+\chapter{几何排除之后的素数选择：精确组合不等式}
+\label{ch:exclusion-219}
+固定源 ChoiceOfTwoPrimes 的实际假设为 $r\le x^A$，
+$Y\ge\exp(8x^\varepsilon)$，候选集合 $GG$ 满足 $|GG|\ge Y^{9/10}$，
+每个 $g$ 的排除集合大小至多
+\[
+ E=(3r+1)(4r^2Y^{3/4}+1).
+\]
+当 $x\ge1$、$Y\ge1$，有 $3r+1\le4x^A$，
+$4r^2Y^{3/4}+1\le5x^{2A}Y^{3/4}$，故 $E\le20x^{3A}Y^{3/4}$。
+对充分大 $x$，$\log20+3A\log x\le(2/5)x^\varepsilon\le (1/20)\log Y$，
+于是 $E\le Y^{4/5}$。
+又 $Y^{9/10}>Y^{4/5}+1$ 对充分大 $Y$ 成立
+（例如 $Y^{1/10}\ge2$ 且 $Y^{4/5}>1$）。
+任取 $g_1\in GG$，则 $GG\setminus(\{g_1\}\cup excl(g_1))$ 非空，
+可选 $g_2$，同时 $g_2\ne g_1$ 且 $g_2\notin excl(g_1)$。
+这给源 ExclusionInequalities 与 ChoiceOfTwoPrimes 的纸面证明；
+真正的几何排除集合必须另外证明其大小不超过 $E$，不能由组合选择反推。
+若还需双向避开且每个出度不超过 $E$，无向坏边至多 $|GG|E$，
+当 $|GG|-1>2E$ 时存在双向好对；这是附加通用推论，不声称源要求双向。
+本章没有构造实际 GL3 几何对象、三素数相互排除关系或证明相应几何计数，
+它们仍是下一阶段独立数学义务。
+
+\chapter{等秩反例影响范围及本批真实依赖结论}
+\label{ch:dependency-220}
+第211章指出 SchwartzBruhatConvergence 在 $n=M=1$ 的无条件 Euler 乘积不成立。
+本批重新搜索固定镜像的精确声明名称：
+命中 LocalInductionFinitePlace.lean 定义与 SiegelWeilFiniteVolumeCase.lean 的
+SiegelWeilPureFormCase 蕴含前件。未找到同名已证明 theorem 的直接搜索结果。
+这是有限代码搜索结果，不是 Lean 依赖图；不能断言反例命题已被证明、也不能断言未被使用。
+建议收窄该辅助命题到 $n<M$，或另建仅适用 $n+2\le M$ 的版本；
+第205、210章的稳定范围证明不需该过强声明。
+本批真实 GL5 接口新增：IsVolMeas 的 Haar 归一、CDHaar 无穷处阶乘密度、
+MassRatio.lean 的 DegEq/DiscSq/EulerEq、StabVol 的精确比例以及紧 genus 质量与商体积比较。
+真实 GL3 接口新增：在 BoxCountHyp/BoxTailHyp/MeanSquareHyp 明确假设下的
+两阶段 prime-choice、CRT 分裂、尾部拼合与 ChoiceOfTwoPrimes 的组合排除证明。
+仍需核验原工程全部调用链、实际几何排除基数、具体 Theta kernel、上同调谱正性；
+本批未独立重证 Landherr/Tamagawa、约化叶引理，未独立 Lean kernel replay，
+未确认 XeLaTeX 编译，也未宣布 GRH 已证。
+
+\section{Tau 枚举与 VolTie 的补充核验}
+固定源 RealPl.lean（blob 2c747634c0220e2d0a75ab06cd8406dd1765e927）
+确实定义 $\mathrm{tauPl}:D.what_2.Tau\simeq InfinitePlace(D.host.F)$，
+使用 realPlBij（由满射及有限基数比较证明）；故第213章所需的全部无穷处枚举在源中有明确声明。
+ThetaLiftIndependence/Statement.lean（blob 0cbe89264b4f4920f2c0d4beab1af5bc3a915547）
+的 IsClassReps 确实为 genus 中每个格存在唯一等距代表，故第216章的有限双陪集解释与源量词相符，
+尚需核对 genus 的具体局部化定义。
+StandardLattice.lean 的 VolTie 确实把同一签名下任意 IsVolMeas Haar 及其基本域体积
+与 $D.vol(W)$ 联系起来。因此若 VolTie 成立，且前述 IsVolMeas 与规范纤维的实例匹配，
+第216章的体积递推即给 $D.vol(W)/D.vol(W')=massRatioRightSide(E,M)$。
+不从 VolTie 的定义推断其存在性；源实际 D 的 tie 条件仍须提供。

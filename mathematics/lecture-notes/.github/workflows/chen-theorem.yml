@@ -1,0 +1,89 @@
+name: 陈景润讲义编译与数学审计
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/chen-theorem/**'
+      - 'templates/elegantbook/**'
+      - '.github/workflows/chen-theorem.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 出版产物审计单元测试
+        run: python3 -m unittest discover -s projects/chen-theorem -p 'test_audit_release.py' -v
+      - name: 源码结构与书目检查
+        run: |
+          set -o pipefail
+          python3 -u projects/chen-theorem/audit.py --structure-only | tee projects/chen-theorem/structure-evidence.txt
+      - name: Python 全量有限数学回归
+        run: |
+          set -o pipefail
+          python3 -u projects/chen-theorem/audit_math.py | tee projects/chen-theorem/math-evidence.txt
+      - name: 保存结构与数学回归证据
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chen-finite-audit-evidence
+          if-no-files-found: warn
+          path: |
+            projects/chen-theorem/structure-evidence.txt
+            projects/chen-theorem/math-evidence.txt
+  numeric-certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 四份数值证书及正文端点联检
+        run: |
+          set -o pipefail
+          node projects/chen-theorem/cert_verify.js | tee projects/chen-theorem/cert-evidence.json
+      - name: 保存数值证书联检证据
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chen-numeric-evidence
+          if-no-files-found: warn
+          path: projects/chen-theorem/cert-evidence.json
+  typeset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 XeLaTeX、Biber 和中文字体
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-science texlive-fonts-recommended texlive-fonts-extra latexmk biber fonts-liberation poppler-utils
+      - name: 字体及工具预检
+        run: |
+          xelatex --version
+          biber --version
+          kpsewhich FandolSong-Regular.otf
+          kpsewhich FandolHei-Regular.otf
+          kpsewhich FandolKai-Regular.otf
+          kpsewhich FandolFang-Regular.otf
+      - name: 编译与日志检查
+        env:
+          CHEN_SKIP_AUDIT: '1'
+        run: bash projects/chen-theorem/build.sh
+      - name: 保存编译证据
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chen-theorem-build
+          if-no-files-found: warn
+          path: |
+            projects/chen-theorem/main.pdf
+            projects/chen-theorem/main.log
+            projects/chen-theorem/main.blg
+            projects/chen-theorem/main.bbl
+            projects/chen-theorem/build-evidence.txt
+            projects/chen-theorem/release-evidence.json

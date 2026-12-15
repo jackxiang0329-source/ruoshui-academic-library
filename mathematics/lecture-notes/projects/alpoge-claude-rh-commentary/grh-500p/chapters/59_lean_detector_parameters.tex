@@ -1,0 +1,171 @@
+% 第十四批，第59章：以固定的 Lean 类型和源参数为准。
+\chapter{Lean 原始零点检测的量词、双截断与统一门槛}
+\label{ch:lean-detector-exact}
+
+\begin{auditnote}
+本章直接核对 	exttt{CountZDefs.lean} 及社区原始固定提交
+\texttt{40e56bab026552e089d7afcfeff08d2defb9c005}
+中的 \texttt{PNTDensSt.lean}、
+\texttt{OneSubTwoCpowLower.lean}、
+\texttt{ZeroDetectionSecond.lean}、
+\texttt{ZeroCountFirst.lean} 与
+\texttt{SecondBlockCount.lean}。
+其中有限参数和代数比较已完整写出纸面证明；
+整个 Lean proof term 及隐式实例尚未逐行审核。
+\end{auditnote}
+
+\section{以源代码为准的四个整数参数}
+源文件 \texttt{PNTDensSt.lean} 第12--18行定义
+\[
+ q=\bigl\lceil MT\bigr\rceil_{\mathbb N},\quad
+ Y=q^3,\quad
+ J=8\bigl(\operatorname{Nat.log}_2(q)+1\bigr),
+ \quad N=2^J.
+\]
+$M\ge3$ 为整数，$T\ge2$ 为实数。
+$\operatorname{Nat.log}_2(q)$ 是非负整数底数
+为 $2$ 的自然数对数，在 $q\ge1$ 时等于
+$\lfloor\log_2q\rfloor$。
+因此不能把向上取整的 $q$ 直接改成 $MT$。
+
+\begin{lemma}[检测尺度的全部初等比较]\label{lem:lean-detector-parameters}
+若 $M\ge3$、$T\ge2$，则
+\begin{equation}\label{eq:lean-q-bounds}
+ MT\le q\le MT+1\le2MT,\quad
+ q^8\le N\le256q^8,\quad Y\le N.
+\end{equation}
+若进一步 $q\ge512$，则对于
+$0\le j\le J$、$U=Y2^j$，
+\begin{equation}\label{eq:lean-block-end}
+ Y\le U\le YN,\qquad 2U\le2YN\le q^{12}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+由向上取整定义，
+$MT\le q<MT+1$；因为 $MT\ge6$，
+上式也给出 $q\le2MT$。
+记 $h=\lfloor\log_2q\rfloor$，
+$2^h\le q<2^{h+1}$。因此
+\[
+ N=2^{8(h+1)}
+ =256(2^h)^8\le256q^8,\qquad
+ N\ge q^8.
+\]
+$q\ge6$ 给出 $Y=q^3\le N$。
+$j\le J$ 使
+$U=q^3 2^j\le q^3N$，
+而
+$2YN\le512q^{11}\le q^{12}$
+只用到了 $q\ge512$。
+\end{proof}
+
+\section{两种源码检测类型的准确量词}
+在 \texttt{PNTDensSt.lean} 中，
+\[
+ \operatorname{blkD}(Y,N,U,f,s)
+ =\sum_{U<n\le2U}
+   \operatorname{mco}(Y,N,n)\,f(n)n^{-s}.
+\]
+在原始 \texttt{CountZDefs.lean} 中，它还
+具有完全明确的有限形式
+\begin{equation}\label{eq:lean-mco-pairs}
+ \operatorname{mco}(Y,N,n)=
+ \sum_{\substack{1\le d\le Y,\ 1\le h\le N\\dh=n}}\mu(d).
+\end{equation}
+若 $n\ge1$，映射 $(d,h)\mapsto d$
+给出从有限因子对到
+$\{d:d\mid n,\ d\le Y,\ n/d\le N\}$
+的双射，因此
+\eqref{eq:lean-mco-pairs} 与第
+\ref{lem:mobius-truncation} 号引理
+的 $a(n)$ 定义\emph{完全相同}。
+这是本批从真实 Lean 源码完成的
+一个明确的数学定义级等价；
+它不依赖任何零点定理。
+
+系数 $\operatorname{mco}$ 依赖 $Y,N$，
+从而不同 $N$ 的样本不能直接用同一个
+Gram 系数向量。
+
+\begin{proposition}[固定 Lean 声明中的 Detect0 与 Detect1]
+\label{prop:lean-detection-type}
+源文件中两种类型的可读数学形式如下。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \texttt{Detect1}（非主特征）：
+对 $\chi\ne1$、$M\ge3$、$T\ge2$、
+$\Re\rho\ge3/4$、$|\Im\rho|\le T$
+及 $L(\rho,\chi)=0$，有某个
+$0\le j<J$ 满足
+\begin{equation}\label{eq:lean-detect1}
+ |\operatorname{blkD}(Y,N,Y2^j,\chi,\rho)|
+ \ge\frac1{2J}.
+\end{equation}
+\item \texttt{Detect0}（主特征）：
+先存在对所有 $M,T,\rho$ 统一的
+$c>0$ 和自然数 $q_0$，
+在 $q\ge q_0$ 及主特征
+\texttt{IsLZero} 的其余源前件下，
+存在 $i\in\{0,1\}$、$0\le j\le J$
+满足
+\begin{equation}\label{eq:lean-detect0}
+ |\operatorname{blkD}(Y,2^iN,Y2^j,1,\rho)|
+ \ge\frac{c}{(J+1)\log q}.
+\end{equation}
+这里最后的 $1$ 特别表示模 $1$
+常值工作字符。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+两项陈述分别直接转写自
+\texttt{PNTDensSt.lean} 第76--86行。
+实际非主证明 \texttt{zero\_detection\_second}
+位于 \texttt{ZeroDetectionSecond.lean}；
+实际主证明 \texttt{zero\_detection\_first}
+位于 \texttt{OneSubTwoCpowLower.lean} 第59行，
+而不是凭名字猜测出的
+\texttt{ZeroDetectionFirst.lean}。
+主支证明从 \texttt{zFRDirichlet} 取
+$c_0>0$，构造 $c=c_0/24$
+和 $q_0=\lceil96/c_0\rceil_{\mathbb N}$，
+再调用 \texttt{principal\_zeta\_bound}、
+\texttt{eta\_partial\_sums} 等真实证明项。
+这只记录类型与直接调用，
+不冒称已审完其全部 proof term。
+\end{proof}
+
+\section{双分支的实数吸收门槛并不相同}
+\texttt{ZeroCountFirst.lean} 的
+\texttt{zero\_count\_first : Count0}
+调用
+\texttt{zero\_detection\_first}
+以及
+\texttt{log\_pow\_seven\_le\_sqrt}，
+其一个具体前件是
+\begin{equation}\label{eq:lean-count0-threshold}
+ \frac{87880000}{c^2}(\log q)^7\le\sqrt q,
+ \qquad q\ge512.
+\end{equation}
+最终的自然数阈值还包含检测 $q_0$；
+并不是简单断言 $q\ge512$
+足以保证 \eqref{eq:lean-count0-threshold}。
+\texttt{SecondBlockCount.lean} 的
+\texttt{zero\_count\_second : Count1}
+则调用 \texttt{log\_pow\_five\_le\_sqrt}，
+条件是
+\begin{equation}\label{eq:lean-count1-threshold}
+ 971882496(\log q)^5\le\sqrt q,\qquad q\ge256.
+\end{equation}
+第55章的 $X_0$ 写法只表示有
+统一阈值，并非以上源码数值的逐式翻译。
+
+\section{三种共同检测系数家族}
+非主支只有截断 $N$；
+主支可能是 $N$ 或 $2N$，并有
+$j\in\{0,\ldots,J\}$，
+而非主支是 $j<J$。
+严格合并时须先划分
+非主 $N$、主 $N$、主 $2N$
+三族，再按 $j$ 划分。
+这解释了第54--55章分组与真实
+Lean 索引结构的联系，
+但后续具体计数常数仍需独立核验。

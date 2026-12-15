@@ -1,0 +1,304 @@
+% Batch 43: paper reconstruction, explicitly conditional on reduction theorem where stated.
+\chapter{Hermitian Witt 分解与真实 Siegel 约化接口}
+\label{ch:siegel-real-interface-189}
+固定 CM 扩张 $E/F$，$D=[F:\mathbb Q]$，非退化 Hermitian 空间 $V=E^M$。
+令 $H=U(V)$；采用第181章的迹极化及有理基坐标。
+由 Witt 分解，取最大全迷向子空间基 $X_1,\ldots,X_r$，
+选择与其完美配对的 $Y'_1,\ldots,Y'_r$（非退化性），令 $C=(h(Y'_i,Y'_j))$。
+用 $Y'_j-\frac12\sum_i X_i C_{ij}$（约定第一变量半线性、第二变量线性）替换，得到
+$h(X_i,Y_j)=\delta_{ij}$、$h(Y_i,Y_j)=0$。于是
+$V=X\oplus Z\oplus Y$，$Z=(X+Y)^\perp$，$2r\le M$；最大性使 $Z$ 在 $E$ 上各向异性。
+任一复嵌入的 Hermitian 签名 $(p,q)$ 满足 $r\le\min(p,q)$：
+正、负坐标投影在全迷向子空间上均为单射（若一者为零，另一者的范数亦为零）。
+对有理 Witt 基，源 IsTorusElt 的无穷处作用为
+$a(t)X_i=t_i X_i,\ a(t)Y_i=t_i^{-1}Y_i,\ a(t)|_Z=1$，有限处恒等。
+源 cone 为
+\[
+ \mathcal C_r(c)=\{t_i>0:t_i\ge c t_{i+1}\ (i<r),\ t_r\ge c\},\quad c>0.
+\]
+$r=0$ 时为单点。源 SiegelSetUnitary 的真实输出：紧集 $\Omega$、紧子群 $K_0$，
+$S=\Omega A^+(c)K_0$ 闭且每个有理左轨道相交；
+存在固定紧集 $C_0$ 含所有 $a^{-1}p a$（$p\in\Omega$）；
+对任意 Haar $\mu$，存在常数 $C_\mu$ 使非负可测上界 $f(pak)\le h(t)$ 蕴含
+\[
+ \int_S f(g)d\mu(g)\le C_\mu\int_{\mathcal C_r(c)}
+         h(t)\delta(t)^{-1}\prod_i dt_i/t_i,\qquad
+ \delta(t)=\prod_{i=1}^r t_i^{2D(M-2i+1)}.
+\]
+这是固定源 IsSmoothModerateOfIsAutFunSm.lean 的原始公式（源使用从0开始的索引）。
+固定源 SiegelSetUnitary.lean 的装配通过 exists_kInf、unitary_adelic_iwasawa_compact、
+exists_compact_iwasawa、unitary_siegel_domain_exists、conj_compact 等输入。
+本批把该实际约化定理的覆盖、紧共轭及积分支配作为明确输入；
+没有独立证明上述各约化叶引理，不把输入误报为已重证。
+后续各章在这组输入下证明原 SW1a1/a2 与 IsotropicLatticeCount 的数学估计。
+有理群在 adelic 群中闭且离散：矩阵嵌入及逆矩阵坐标落在离散的 $E$ 中；
+离散性来自有限整数格与无穷 Minkowski 格。群局部紧、第二可数（有限维局部群及可数限制积），故可选可测基本域。
+具体构造：取可数个开集 $U_j$ 覆盖群，令每个 $U_j$ 与不同有理左平移不相交
+（闭离散子群的自由左作用有局部单射邻域）。
+从 $U_j$ 中去掉前面 $U_i$ 的所有有理左平移，余下集合并给每轨道唯一代表的 Borel 基本域。
+任意基本域的非负不变函数积分相同；若 $S$ 测度可测且覆盖轨道，则
+$\int_{\mathcal F} f\le\int_S f$，因为将 $\mathcal F$ 与 $\gamma^{-1}S$ 按可数顺序互斥分拆，
+左平移到 $S$ 的各部分不重叠，Haar 不变及 $f$ 不变给结论。
+若基本域仅几乎处处成立，则去掉可数个平移的零测例外后同理。
+这解释源 lintegral_fundamentalDomain_le_of_meets_all_orbits 的数学机制。
+
+\chapter{Siegel 模量的根空间指数及精确锥积分}
+\label{ch:siegel-cone-190}
+在最大 Witt 基的分块旗标下，最小抛物的幺幂根空间有
+$e_i-e_j,e_i+e_j$（$i<j$，各在 $E$ 中取一个自由坐标，$F$ 维数2），
+$e_i$（与 $Z$ 配对，$F$ 维数 $2(M-2r)$），及 $2e_i$（反 Hermitian 对角，$F$ 维数1）。
+可由 Lie 代数条件 $L^*J+JL=0$ 看出：上三角 $X$ 块给第一类，
+$X$ 至 $Y$ 的反 Hermitian 块给第二、第四类，$Z$ 至 $X$ 的自由块给第三类，
+其对偶块由方程唯一确定。取 $\mathbb Q$ 限制标量，所有维数再乘 $D$。
+每个 $t_i$ 的指数为
+\[
+  D\{4(r-i)+2(M-2r)+2\}=2D(M-2i+1).
+\]
+其中前 $i-1$ 个根对的 $t_i$ 指数相消；后 $r-i$ 个根对每对贡献4。
+这直接解释源 modulus；Haar 对参数积分支配仍采用第189章的约化输入。
+一般实数 $a_i$，定义 $A_j=\sum_{i\le j}a_i$。
+令 $t_i=c^{r-i+1}\exp(\sum_{j=i}^r s_j)$，$s_j\ge0$；
+它与锥内部一一对应，边界零测，$d\log t$ 的三角 Jacobian 为1。
+Tonelli 给精确积分
+\[
+ \int_{\mathcal C_r(c)}\prod_i t_i^{a_i}\frac{dt_i}{t_i}
+ =c^{\sum_i(r-i+1)a_i}\prod_{j=1}^r\int_0^\infty e^{A_js}ds.
+\]
+故有限当且仅当全部 $A_j<0$，此时等于
+\[
+ \boxed{c^{\sum_j A_j}\prod_{j=1}^r(-A_j)^{-1}.}
+\]
+$r=0$ 的空积为1。若某前缀非负，在其他变量限制为 $[0,1]$ 时仍发散。
+对源增长 $\prod_i t_i^{Dd}$，$a_i=D(d-2M+4i-2)$，
+\[
+ A_j=Dj(d-2M+2j).
+\]
+故 $d<2(M-r)$ 当且仅当 $r>0$ 时该积分有限。
+源 LintegralSiegelConeInvModulusLtTopWeil.lean 使用逐变量积分与负前缀充分性；
+本章进一步给精确常数及必要性。
+若 $\log(t_1/c^r)=\sum_j s_j>L$，取 $0<\lambda<\min_j(-A_j)$，
+以 $e^{-\lambda L}\exp(\lambda\sum_j s_j)$ 支配指示，尾积分不超过
+$c^{\sum A_j}e^{-\lambda L}\prod_j(-A_j-\lambda)^{-1}$。
+若某 $a_i=0$ 仍可收敛，不应误用每坐标严格负的过强条件。
+例如 $M=4,r=2,d=2$ 时最后单坐标指数零，但两前缀均严格负。
+
+\chapter{实际有限 adelic 分母与各向异性格点和}
+\label{ch:siegel-count-191}
+令 $\mathcal L_f$ 为有限 adelic 紧集，$\xi\in E^M$ 的对角有限分量在 $\mathcal L_f$。
+存在固定整数 $N>0$ 使 $N\xi\in\mathcal O_E^M$：紧集在有限多个标准限制积开集的并中，
+各有限例外坐标有界；$E\otimes_F\mathbb A_{F,f}\cong\mathbb A_{E,f}$，
+故统一清除分母。对固定 $E$ 线性坐标变换再乘公共整数，结论仍成立。
+设 $e=[E:\mathbb Q]=2D$。在整数环的固定 $\mathbb Z$ 基下，每个整数系数的绝对值
+被 $C$ 乘最大复嵌入模长控制，因 Minkowski 实线性同构逆有界。
+选 Witt 基及 $Z$ 基，将 $\xi$ 写成坐标 $x_i,y_i,z_j$。
+若 $U(\xi)=\|a(t)^{-1}\xi\|_\infty$，则所有嵌入下
+$|x_i|\le C t_i U,\ |y_i|\le C t_i^{-1}U,\ |z_j|\le C U$，
+因为 $a^{-1}$ 在各固定基的嵌入下对角，所有基变换常数统一。
+更一般，若 $g=p a k=a(a^{-1}pa)k=a h_0$，第189章给 $h_0$ 在固定紧集，
+$g^{-1}\xi=h_0^{-1}a^{-1}\xi$，无穷处矩阵及逆一致有界，有限处支撑被固定紧集控制。
+因此以上坐标估计对 $U=\|g^{-1}\xi\|_\infty$ 仍成立，常数独立 $t,p,k$。
+源 sizeTup 的有限维坐标范数与这里所用无穷范数等价。
+给 $b>0$，单整数和有
+\[
+ \sum_{m\in\mathbb Z}(1+|m|/b)^{-2}\le1+2b,
+\]
+由单调积分比较 $\sum_{m\ge1}(1+m/b)^{-2}\le\int_0^\infty(1+x/b)^{-2}dx$。
+若 $N_1\ge 2eM$，将衰减 $(1+U)^{-N_1}$ 分配给全部整数坐标，
+用注入的整数坐标映射和 Tonelli，得到
+\[
+ \sum_{\xi} (1+U(\xi))^{-N_1}\mathbf1_{\mathcal L_f}(g^{-1}\xi)
+ \le C\prod_{i=1}^r(1+t_i)^e(1+t_i^{-1})^e.
+\]
+每个坐标的 $b$ 为相应尺度乘固定正常数。未使用坐标之间独立性来断言等号，只把注入像扩大到全部整数格。
+由于锥中 $t_i\ge c^{r-i+1}>0$，上界 $\ll\prod_i t_i^{2D}$。
+这给源 ThetaRapidDecaySiegelSet.lean 的 lattice_sum/count_main 的一向量纸面证明；
+源采用带左逆的冗余 Witt 投影坐标，取基得到同一估计。
+对 $\ell$ 个向量，若输入衰减阶数为 $N_1\ell$，则可支配为各列的 $(1+U_j)^{-N_1}$ 之积：
+因 $1+\sum U_j\ge1+U_j$ 对每列成立。有限支撑投影包含于固定逐列紧集；
+Tonelli 得 $\ell$ 向量增长 $\ll\prod_i t_i^{2D\ell}$。
+连续性或光滑性不是此绝对估计的必要条件；可测且满足源 RapidDecay 即可。
+
+\chapter{SW1a1、SW1a2 的非紧绝对积分与多向量适用范围}
+\label{ch:sw-absolute-192}
+源 SW1a1 要求 Haar 存在、基本域存在、任意 Haar 和基本域有有限体积；
+第189章的 Haar 及基本域论证、约化覆盖和第190章 $d=0$ 的锥积分给该结论
+（仍以实际 SiegelSetUnitary 的覆盖和积分支配为前提）。
+对 $M\ge3$，取源 SW1a2 的一个向量的 $\Phi=\Phi_i\Phi_f$，
+$\Phi_i$ 可测且 RapidDecay，$\Phi_f$ 局部常值紧支撑，故有限部分有界。
+第191章直接给绝对格和在 Siegel 集上 $\ll\prod_i t_i^{2D}$。
+格和为可测非负函数（可数和）且有理左不变（重新编号），从而
+\[
+ \int_{\mathcal F}\sum_{\xi\in E^M}|\Phi(h^{-1}\xi)|d\mu(h)
+ \le C_\Phi\int_{\mathcal C_r(c)}\prod_i t_i^{2D}\delta(t)^{-1}\prod_i dt_i/t_i.
+\]
+若 $r=0$ 已有紧 Siegel 集；若 $r>0$，$2r\le M$ 且 $M\ge3$ 给
+$M-r\ge2$，所以 $2<2(M-r)$。第190章保证积分有限。
+这在已声明约化输入下完成 SW1a2 真实量词中的非紧一向量绝对积分，而非仅紧参数估计。
+对 $\ell$ 个向量同样得到充分范围 $\ell<M-r$；
+特别是 $M\ge2\ell+1$ 时由 $r\le\lfloor M/2\rfloor$ 自动满足。
+这与源 SW1c2 的稳定范围相容，但不证明其 Gram 纤维恒等式。
+对 WeilConvergenceOfSiegelSet.lean，源 thetaKernel_siegelSet_le_torusPower_height 给增长
+$C\,\mathrm{height}(h)^N\prod t_i^{D X.rank}$，不应误写成 $2D X.rank$；
+仅在该真实 kernel 上界前提下，取第190章 $d=X.rank$，
+及源要求 $X.rank<2(M-r)$，得到绝对积分和
+$C_\mu C\,\mathrm{height}(h)^N$ 乘精确锥积分的上界。
+这一最后 kernel 上界的具体表示识别尚未重构；与本章普通格点和分开记录。
+
+\chapter{IsotropicLatticeCount 的小半径平均与完整指数}
+\label{ch:isotropic-small-193}
+源 LocalInductionFinitePlace.lean 的 IsotropicLatticeCount 实际计数所有非零向量，
+并非只计各向同性向量。设 $L'_v$ 为源允许的紧开加法子群，几乎处处标准格，
+令 $\mathcal N_h(R)$ 计数 $h^{-1}\xi$ 有限分量在这些格、无穷 sizeTup 不超过 $R$ 的非零 $\xi$。
+记 $N(R)=\int_\mathcal F\mathcal N_h(R)d\mu(h)$。
+第192章选取大于球指示的可测快速衰减函数给每个有限 $R$ 的 $N(R)<\infty$。
+对 $0<r_0\le R$，无穷格的实维数 $n_0=2MD$。
+在球半径 $R$ 的有限格点集合内取极大两两距离 $>r_0$ 的中心，
+$r_0/2$ 球内部互斥且包含于半径 $R+r_0/2$ 球。
+比较体积，中心数不超过 $(1+2R/r_0)^{n_0}$。
+每个格点与某中心距离不超过 $r_0$，差属于同一个加法格；
+每簇至多 $1+\mathcal N_h(r_0)$ 个点。因此积分给源要求的较弱常数
+\[
+ N(R)\le(5R/r_0)^{2MD}(\mu(\mathcal F)+N(r_0)).
+\]
+这里使用 sizeTup 为实向量空间上的范数（由嵌入模长和及基坐标定义），不必用欧氏球；
+边界不影响体积比较。有限条件为加法子群是差仍在格内的关键。
+以下证明源最后的 $N(R)\ll R^{(2M-2)D}$，不是从大球界反推。
+在 Siegel 集写 $t_i=c^{r-i+1}T_i$，$T_1\ge\cdots\ge T_r\ge1$。
+固定紧因子和分母后，所有 $y_i,z_j$ 的整数坐标受 $\ll R$ 控制，
+故 $R$ 足够小时全部为零。
+$x_i$ 的整数坐标受 $\ll RT_i$ 控制；存在固定 $b>0$，
+若 $T_i<b/R$ 则该坐标全零。缩小 $R$ 使 $b/R\ge1$。
+设恰有 $k$ 个 $T_i\ge b/R$，必为前 $k$ 个；$k=0$ 时没有非零点。
+对于 $k\ge1$，格点数 $\ll\prod_{i\le k}(RT_i)^{2D}$，
+因为 $RT_i\ge b$，计数 $(1+C RT_i)^{2D}$ 可吸收为该界。
+记 $m_i=2D(M-2i+1)>0$。经 Haar 积分支配，固定 $k$ 的贡献至多常数乘
+\[
+ \int_{T_1\ge\cdots\ge T_k\ge b/R}
+    \prod_{i\le k}(RT_i)^{2D}T_i^{-m_i}\prod_{i\le k}dT_i/T_i
+ \ \prod_{i>k}\int_1^\infty T_i^{-m_i}dT_i/T_i.
+\]
+扩大后 $r-k$ 个变量的域只增加非负积分。
+活跃变量换元 $T_i=(b/R)u_i$ 得因子 $R^{\sum_{i\le k}m_i}$；
+剩余 $u_1\ge\cdots\ge u_k\ge1$ 上积分以第190章负前缀条件有限，因为 $2<2(M-r)$。
+而
+$\sum_{i\le k}m_i=2Dk(M-k)\ge2D(M-1)$，$1\le k\le r\le M/2$。
+对 $R\le1$，所有有限 $k$ 的贡献均 $\ll R^{2D(M-1)}$。
+$r=0$ 时固定紧参数中非零格点有统一正下界，小球计数为零。
+所以
+\[
+ \boxed{N(R)\le C R^{(2M-2)D}\quad (0<R\le R_*) .}
+\]
+这在第189章实际约化输入及标准范数识别下给出 IsotropicLatticeCount 三项纸面推导。
+与源声明一致，常数依赖群、有限格、Haar、基，但与 $R$ 无关。
+不以此证明全局纤维测度或精确 Siegel--Weil 平均值。
+
+\chapter{局部二次型推前密度的 Fourier 反演}
+\label{ch:local-pushforward-194}
+设 $k$ 非阿基米德局部域，$Q$ 非退化二次型，$n=\dim_kV=2M$，$\mu$ 为极化自对偶测度，
+$\nu$ 为标量角色自对偶测度，$\phi\in\mathcal S(V)$。
+令复有限测度 $\lambda=Q_*(\phi\mu)$，其正号 Fourier 为
+$Z_\phi(\beta)=\int\phi(x)\psi(\beta Q(x))d\mu(x)$。
+第177、181章给 $|Z_\phi(\beta)|\le C\min(1,|\beta|^{-M})$。
+在 $M>1$ 时，按 $|\beta|=q^j$ 的壳层积分，尾部几何比 $q^{1-M}<1$，故 $Z_\phi\in L^1(\nu)$。
+定义
+\[
+ D_\phi(t)=\int_k Z_\phi(\beta)\psi(-\beta t)d\nu(\beta).
+\]
+由支配收敛连续有界。对任意 $\eta\in\mathcal S(k)$，Fubini 与标量 Fourier 反演给
+$\int D_\phi(t)\eta(t)d\nu(t)=\int\phi(x)\eta(Q(x))d\mu(x)$。
+格陪集指示生成 Borel，且两边局部有限测度；故 $\lambda=D_\phi\nu$。
+连续密度唯一，因为非空开集的 Haar 测度正；包括 $t=0$ 的连续延拓值。
+若 $\phi\ge0$，则密度处处非负。
+实或复无穷处的基域为 $F_w=\mathbb R$（CM 基域全实），
+对 Schwartz $\phi$，第169章的极化 Fourier 同样给 $|Z_\phi(\beta)|\le C\min(1,|\beta|^{-M})$，
+其余证明照搬实 Fourier 测试函数，故有连续密度。
+对源仅连续 RapidDecay 的实测试函数，可先用固定正 Schwartz majorant 逼近：
+取 $g(x)=(1+\|x\|^2)^{-N}$ 并非 Schwartz，不能直接这样称呼。
+正确做法是选有限多项式衰减阶足够大的 $g$，其自身及 Fourier 均可积
+（足够阶导数可积，由分部积分），故同一高斯配方上界可经 Schwartz 截断逼近成立；
+也可选随输入变化的正 Schwartz majorant（需另证构造）。
+具体取 $N$ 大，$g$ 及其所有导数可积，$\widehat g$ 快速衰减且有界。
+令 $g_R=g\,\chi_0(x/R)$，$\chi_0$ 为光滑紧支撑、值在 $[0,1]$ 且在单位球为1。
+导数 $L^1$ 范数统一有界，故 $\|\widehat g_R\|_1$ 统一有界；
+$g_R\to g$ 于 $L^1$，从而 $Z_{g_R}\to Z_g$ 逐点并有统一 $\min$ 界，得到连续有界 $D_g\ge0$。
+连续 RapidDecay 的 $\phi$ 可在加权一致范数 $\sup|\phi-\phi_j|/g$ 下由光滑紧支撑 $\phi_j$ 逼近：
+先截断远处（RapidDecay 取更高阶），再在紧集一致光滑逼近。
+若该误差 $\le\epsilon_j$，推前测度绝对值受 $\epsilon_j Q_*(g\mu)$ 支配。
+两个光滑逼近的连续密度差逐点受 $(\epsilon_j+\epsilon_k)D_g$ 支配（先几乎处处，后用连续性）。
+故 $D_{\phi_j}$ 一致收敛至连续密度，测试函数积分传极限。
+多个实处用逐处乘积的可积正 majorant $\prod_w(1+\|x_w\|^2)^{-N}$；
+光滑紧支撑可用有限和可分张量在加权一致范数中逼近，
+各可分项均有连续密度，按相同支配论证取极限。
+这给 SW1b1 的局部连续密度部分（包含零值），但未证明全球平均等于局部密度乘积。
+
+\chapter{好处二次密度的精确计数和 Euler 乘积}
+\label{ch:good-local-density-195}
+设奇残余特征好处，$\Lambda$ 自对偶，$Q(\Lambda)\subset\mathcal O$，
+$B$ 在整数基下模 $\pi$ 非退化，$\psi$ 导子整数环，$\mu(\Lambda)=\nu(\mathcal O)=1$。
+$\dim V=2M$。在残域 $\mathbb F_q$，记 $S(b)=\sum_{x}\bar\psi(bQ(x))$。
+由第168章的二次 Gauss 和计算及对角化，对 $b\ne0$，
+$S(b)=\epsilon q^M$，$\epsilon=\eta((-1)^M\det A)\in\{\pm1\}$，
+因为维数偶数使 $\eta(b)^{2M}=1$，而 $\tau^{2M}=\eta(-1)^Mq^M$。
+故模 $\pi$ 纤维大小为
+\[
+ N(t)=q^{2M-1}+
+ \begin{cases}
+ \epsilon(q-1)q^{M-1}&t=0,\\
+ -\epsilon q^{M-1}&t\ne0.
+ \end{cases}
+\]
+对单位目标 $t$，所有模 $\pi$ 解非奇异；
+从 $\pi^j$ 到 $\pi^{j+1}$ 的每次提升是一个非零线性方程（极化导数），
+因此有 $q^{2M-1}$ 个提升。归一化局部密度为
+\[
+ D_{\mathbf1_\Lambda}(t)=1-\epsilon q^{-M}\quad (t\in\mathcal O^\times).
+\]
+此密度由第194章连续性，等于对 $t+\pi^j\mathcal O$ 的平均极限
+$q^j\mu\{x\in\Lambda:Q(x)\equiv t\bmod\pi^j\}$。
+对 $t=0$，非零模 $\pi$ 解贡献 $(N(0)-1)q^{1-2M}$；
+奇异零解的 $x=\pi y$ 区域，变量代换 $Q(\pi y)=\pi^2Q(y)$，
+测度乘 $q^{-2M}$，标量密度乘 $q^2$。
+连续密度唯一性给递推
+\[
+ D(0)=(N(0)-1)q^{1-2M}+q^{2-2M}D(0).
+\]
+于是
+\[
+ D(0)=\frac{1+\epsilon(q-1)q^{-M}-q^{1-2M}}{1-q^{2-2M}} .
+\]
+单位处 $D(t)-1=O(q^{-M})$，零处 $D(0)-1=O(q^{1-M})$。
+对任意固定非零有理目标 $\beta$，几乎处处单位；
+对 $\beta=0$，当 $M\ge3$ 时上述两种误差均可对素理想求和，
+因为 $\sum_v (Nv)^{-s}<\infty$ 对 $s>1$（每个有理素数上至多 $D$ 个素理想且 $Nv\ge p$）。
+故几乎处处标准有限格的局部连续密度乘积绝对收敛到正有限值；
+有限多个例外因子可为零，整体乘积仍存在。
+该论证给 SW1b1 的 Multipliable 数学义务在源 IsPureFin 的标准好处测试函数前提下；
+必须另核查具体角色、自对偶局部测度及好格条件（前批已说明它们几乎处处成立）。
+不将 Euler 乘积存在性等同于 Siegel--Weil 平均公式。
+
+\chapter{非退化 Gram 纤维微分、轨道与全局剩余义务}
+\label{ch:gram-fibre-interface-196}
+源 StandardLattice.lean 的 SW1b1 要求一向量局部连续密度及全局平均乘积，含 $\beta=0$ 但排除零向量；
+SW1b2 是非零目标的正测度纤维族；SW1c1 为非退化 Hermitian Gram 矩阵、$n+2\le M$；
+SW1c2 为独立框架、$2p+1\le M$；SW1c3 为在指定测度归一和轨道满射条件下的稳定子体积等式。
+这些目标不能互相替代。
+在任一特征0完备基域 $k$ 及二次可分代数 $L$ 上，
+设 $X:L^p\to L^M$ 是列满秩框架（分裂情形要求每个分量满秩），
+$G(X)=X^*JX$ 为 Hermitian Gram 映射。
+其基域微分为 $dG_X(Y)=X^*JY+Y^*JX$。
+因为 $X^*J:L^M\to L^p$ 满射，对任意 Hermitian $S$ 可取 $Y$ 使 $X^*JY=S/2$，
+从而 $dG_X(Y)=S$。这证明自由框架处 Gram 映射为次浸没，
+目标 Hermitian 空间基域维数 $p^2$、源维数 $2Mp$、纤维维数 $2Mp-p^2$。
+非退化 Gram 自动给满秩；退化目标亦可有自由框架，不能把所有零 Gram 点当作奇点。
+局部逆函数/隐函数定理在实及非阿基米德域给自由框架处的纤维坐标、Haar Jacobian 及局部解积分。
+具体选 $p^2$ 个实或 $k$ 坐标形成可逆微分子块，以 $(G(X),\text{其余坐标})$ 为坐标；
+变量代换并 Fubini 给局部纤维测度。重叠图由变量代换一致；纤维族全局连续性、
+无穷处非紧尾控制和奇异自由框架补集的处理需额外论证。
+对非退化 Gram $T$，两个框架间的对应是子空间等距，经典 Hermitian Witt 延拓定理给局部等距群传递性。
+全局 orbit unfolding 需要 adelic 轨道满射（几乎处处整同构）、稳定子 Haar 归一和 Tamagawa/体积比；
+单独局部传递性不足以证明这些全局测度结论。
+本批已经在明确约化输入下推导 SW1a1/a2、IsotropicLatticeCount，
+并给 SW1b1 局部密度及 Euler 收敛部分；SW1b1 全局平均、SW1b2/c1/c2 纤维族完整性、
+SW1c3 体积和实际 GL3 三素数几何排除集、上同调谱匹配仍未闭合。
+源 SiegelWeilFiniteVolumeCase.lean 的 FinVolAll、RationalPointsLattice、IsotropicLatticeCount 与
+SiegelWeilDensityCase 的额外前提须分别核验，不因标题中的 Siegel--Weil 字样就视为全公式已证。

@@ -1,0 +1,483 @@
+% !TEX program = xelatex
+\documentclass[UTF8,11pt,oneside]{ctexbook}
+\usepackage[a4paper,left=24mm,right=23mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,tabularx,enumitem,array,hyperref,fancyhdr,tcolorbox,xcolor,microtype}
+\tcbuselibrary{skins,breakable}
+\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{DejaVu Serif}\setsansfont{DejaVu Sans}
+\definecolor{navy}{HTML}{19364B}\definecolor{teal}{HTML}{0F6473}\definecolor{muted}{HTML}{596E78}\definecolor{light}{HTML}{F1F7F7}\definecolor{warn}{HTML}{835019}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,pdftitle={Alpoge Claude 黎曼猜想证明中文译注 第九辑},pdfauthor={中文数学译注与文献整理}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}Alpöge--Claude 证明解读｜中文译注}\fancyhead[R]{\small\color{teal}第九辑 · III.9}\fancyfoot[C]{}\renewcommand{\headrulewidth}{.35pt}
+\ctexset{chapter={format=\huge\sffamily\bfseries\color{navy},name={第,章}},section={format=\Large\sffamily\bfseries\color{navy}},subsection={format=\large\sffamily\bfseries\color{teal}}}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}\emergencystretch=3em
+\setlist[itemize]{itemsep=3pt,topsep=4pt,leftmargin=2.1em}
+\newtcolorbox{note}[1]{enhanced,breakable,colback=white,colbacktitle=navy,colframe=navy!65!black,coltitle=white,boxrule=.72pt,arc=1.0mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newtcolorbox{caution}[1]{enhanced,breakable,colback=white,colbacktitle=warn!92!black,colframe=warn!82!black,coltitle=white,boxrule=.8pt,arc=.8mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newcommand{\src}[1]{\hfill\textcolor{muted}{\small 原稿第 #1 页}}
+\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}\newcommand{\RR}{\mathbb R}\newcommand{\CC}{\mathbb C}\newcommand{\FF}{\mathbb F}
+\newcommand{\Sha}{\operatorname{Sha}}\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\length}{\operatorname{length}}\newcommand{\ord}{\operatorname{ord}}\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\et}{\mathrm{\acute et}}\newcommand{\VVal}{\operatorname{VVle}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\emergencystretch=4em
+\hypersetup{pdftitle={Alpoge--Claude 中文数学译注 · 编校阅读版},pdfauthor={中文数学译注与审校}}
+\begin{document}
+\mainmatter
+
+\chapter{源代码中的上同调群与定理 G}\src{144--146}
+\section{定义：局部条件切出的 \(\Sha_\ell(E,e)\)}
+令 \(E\) 为数域，\(\ell\) 为素数，\(e\in\ZZ\)。记 \(S_\ell\) 为 \(E\) 中位于 \(\ell\) 上方的素理想集合，\(G_{E,\ell}\) 为 \(E\) 的极大扩张（在 \(S_\ell\) 之外的所有有限素位点无分歧）的伽罗瓦群。以 \(\chi_\ell\) 表示 \(\ell\)-进圆分特征，令
+\[
+W_e=(\QQ_\ell/\ZZ_\ell)(-e),\qquad
+\sigma\cdot z=\chi_\ell(\sigma)^{-e}z.
+\]
+对 \(v\in S_\ell\) 取分解群 \(G_v\)。原稿定义
+\begin{equation}\tag{III.251}
+\begin{split}
+\Sha_\ell(E,e)&=\ker\!\left(H^1(G_{E,\ell},W_e)\longrightarrow
+\prod_{v\in S_\ell}H^1(G_v,W_e)\right),\\
+h_{\ell,e}&=\length_{\ZZ_\ell}\Sha_\ell(E,e)\in\{0,1,2,\ldots\}\cup\{\infty\}.
+\end{split}
+\end{equation}
+这里 \(H^1\) 指连续上同调；连续 \(1\)-余循环 \(\xi\) 满足 \(\xi(\sigma\sigma')=\xi(\sigma)+\sigma\cdot\xi(\sigma')\)，并按余边界 \(\sigma\mapsto\sigma w-w\) 取商。于是 \(\Sha_\ell(E,e)\) 收集\emph{在 \(\ell\) 之外无分歧、且在每个 \(\ell\) 上方素位点局部平凡}的上同调类。
+
+有限 \(\ZZ_\ell\) 模长为 \(h\) 时，其元素数为 \(\ell^h\)。源代码中无限长记作 \(\top\)，选择数据不影响长度；原稿将后一独立性归于 \texttt{shaLen\_eq\_shaInv}。
+
+\section{全局窗条件 \(\VVal(E,t,V_0)\)}
+令 \(t\ge1\)，\(V_0\in\RR\)。记 \(\VVal(E,t,V_0)\) 为以下\textbf{两个条件同时成立}：
+\begin{equation}\tag{III.252}
+\begin{gathered}
+h_{\ell,e}<\infty\quad\text{对每个素数 }\ell\text{ 和 }1\le e<t;\\
+\sum_{\ell\in S}(\log\ell)\sum_{1\le e<t}h_{\ell,e}\le V_0
+\quad\text{对任意有限的素数集合 }S.
+\end{gathered}
+\end{equation}
+这里不能删去第一条：原文特别提醒，Lean 的有限求和规则可能使无限长度的项以0进入某些定义，从而丢失真正的有限性要求。该谓词对 \(t\) 缩小、\(V_0\) 增大保持单调（\texttt{VVle.mono}）。
+
+\section{定理 G：满足辅助素数条件的长区间}
+考虑与前面章节一致的 CM 域
+\[
+E=\QQ\bigl(\zeta_{4n}+\zeta_{4n}^{-1},\sqrt{-q},\sqrt{-d}\bigr),
+\qquad \Gal(E/\QQ)\cong\ZZ/n\ZZ\times(\ZZ/2\ZZ)^2,
+\]
+其中 \(n\) 是2的幂，\(q\equiv3\pmod8\)、\(d\equiv7\pmod{16}\)，\([E:\QQ]=4n\)。
+
+\textbf{定理 G（引用；Lean：\texttt{VWinAt}）。} 取 \(0<\varepsilon<1/52\)，并对 \(x\ge1\) 取2的幂 \(n(x)\) 满足
+\(x^{2+8\varepsilon}\le n(x)\le2x^{2+8\varepsilon}\)。存在 \(J\ge1\)、\(X_0\)，使当 \(X\ge X_0\)、\(Y_0=X^{1/J}\) 且辅助素数满足
+\begin{equation}\tag{III.253}
+\begin{gathered}
+\frac12Y_0^{\varepsilon/5}<\log q\le Y_0^{\varepsilon/5},\\
+\frac12Y_0^{\varepsilon/5}(\log Y_0)^2<\log d
+\le Y_0^{\varepsilon/5}(\log Y_0)^2,\qquad q\mid(d+1),
+\end{gathered}
+\end{equation}
+并且每个奇素数 \(p\le Y_0^{\varepsilon/5}\) 都整除 \(d+1\)，则存在 \(Y_0\le Y\)、\(Y^2\le X\)，使所有 \(x\in[Y,Y^2]\) 均有
+\begin{equation}\tag{III.254}
+\boxed{\VVal\left(E,\lfloor x^{401}\rfloor,\sqrt b\right)},
+\qquad b=\exp(x^\varepsilon).
+\end{equation}
+注意 \(E\) 随 \(x\) 的 \(n(x)\) 而取值，不应误译为一个固定域在所有 \(x\) 上统一适用。这个 \([Y,Y^2]\) 是原文所谓的\emph{窗口（window）}。
+
+\section{为何正文另一处只使用 \(x^{400}\)}
+第二部分的分母估计采用 \(\lfloor x^{400}\rfloor\)，而定理 G 用 \(\lfloor x^{401}\rfloor\)。原文解释：设结构常数 \(c_\psi\ge1\)，取 \(\kappa\ge1\) 使 \(\kappa^{2+8\varepsilon}=c_\psi\)。定理 G 在 \(x'\) 处应用，具体构造在 \(x=\kappa x'\) 处运行。当 \(x'\) 充分大，\(\kappa^{400}\le x'\)，于是
+\begin{equation}\tag{III.255}
+\lfloor x^{400}\rfloor=\lfloor\kappa^{400}(x')^{400}\rfloor
+\le\lfloor(x')^{401}\rfloor,
+\qquad \exp((x')^\varepsilon)\le\exp(x^\varepsilon).
+\end{equation}
+由于 \(\VVal\) 的单调性，便获得需要的扭曲次数与误差界。再选择 \(\kappa^3\le Y\) 可把原窗口换成构造尺度的 \([Z,Z^{3/2}]\)。源代码还通过 \texttt{RankVal} 和 \texttt{eventually\_rank\_le\_rpow\_of\_lt\_one\_div\_fiftytwo} 证明实际扭曲次数 \(t\le x^{400}\)，最后交付给 \texttt{HypV}。
+
+\begin{caution}{本节没重证的事实}
+\texttt{winPairs} 的换尺度推导在原稿被研读过；但定理 G 的核心证明本身不在这164页中展开。这里的 \(401\to400\) 是\textbf{量词和参数对齐}，不是定理 G 的证明。
+\end{caution}
+
+\chapter{从上同调长度到格的分母损失}\src{147--148}
+\section{引理 G1：三个长度--指数恒等式}
+\textbf{引理 G1(i)。} 若 \(T\) 为有限交换群，\(h_\ell\) 是其 \(\ell\)-初等部分的 \(\ZZ_\ell\)-长度，则
+\[
+\log|T|=\sum_\ell h_\ell\log\ell.
+\]
+因为有限 \(\ZZ_\ell\)-模的每个长度为1的组成因子有 \(\ell\) 个元素，分解为各初等部分后取对数即得。
+
+\textbf{引理 G1(ii)。} 令 \(\mathcal O\) 为 \(\QQ_\ell\) 有限扩张的整数环，绝对分歧指数 \(e_{\mathcal O}\)，剩余次数 \(f_{\mathcal O}\)。有限长 \(\mathcal O\)-模 \(T\) 与有限 \(\ZZ_\ell\)-模 \(T_0\) 满足
+\[
+\length_{\ZZ_\ell}T=f_{\mathcal O}\length_{\mathcal O}T,\qquad
+|T|=\ell^{f_{\mathcal O}\length_{\mathcal O}T},\qquad
+\length_{\mathcal O}(\mathcal O\otimes_{\ZZ_\ell}T_0)=e_{\mathcal O}\length_{\ZZ_\ell}T_0.
+\]
+证明先在 \(T_0=\ZZ/\ell^s\ZZ\) 上由 \(\ell\mathcal O=\mathfrak p^{e_{\mathcal O}}\) 得到，再用结构定理扩展到任意有限 \(\ZZ_\ell\)-模。源代码 \texttt{Chr.nrm} 的归一化，正是将 \(\mathcal O\)-长度除以 \(e_{\mathcal O}\)。
+
+\textbf{引理 G1(iii)。} 数域 \(K\) 上同秩格 \(M'\subset M\) 满足
+\[
+\log[M:M']=\sum_{w}\length_{\mathcal O_{K,w}}(M/M')_w\,\log\Norm(w),
+\]
+其中遍历 \(K\) 的素理想 \(w\)。证明把有限商分解为各局部模，使用每个剩余域大小为 \(\Norm(w)\) 即得。\textbf{此引理描述了怎样将局部长度求和为全球指数；它本身不识别本构造中的 \(\eta_j(w)\)。}
+
+\section{分母参数 \(H_j\) 及尚未完成的识别}
+源代码对第 \(j\) 个映射和系数域 \(K\) 的每个有限素位点 \(w\)，提供一个非负有理数 \(\eta_j(w)\)。若 \(w\) 处选择的扭曲不同于基准扭曲，称为\emph{twisted}。定义
+\begin{equation}\tag{III.256}
+H_j=\sum_{\substack{w\\w\ \mathrm{twisted}}}
+\frac{\log\Norm(w)}{[K:\QQ]}\,e(w)\eta_j(w).
+\end{equation}
+其中 \(e(w)\) 为 \(w\) 在 \(\QQ\) 上的分歧指数。该和只在扭曲位点上求，切勿不加说明地扩展为所有素位点。
+
+原稿逐项比较了两套同名数据：最终定理记录中的 \texttt{DataRows.etaJ} 与格族中的 \texttt{DefFam.etaJ}。对\emph{格族}，\(e(w)\) 乘以相应数值确实等于局部格商 \(A/(A\cap A')\) 的长度（\texttt{locLen}、\texttt{etaW}、\texttt{eta\_units}）。但是，文本\textbf{尚未确认最终定理所用记录的 \(\eta_j(w)\) 与之相同}。
+
+早期文稿曾以 \texttt{TieEta} 与 \texttt{etaN\_eq\_etaJ} 为识别依据；依赖计算发现，最终定理根本不依赖这两个声明。尚须检查 \texttt{NumTie}、\texttt{etaJ\_join} 或 \texttt{LinkN} 的实际证明。于是 \([K:\QQ]H_j\) 是否正是某个格指数在扭曲素位点上的贡献，在本英文原稿中仍属\textbf{期望而未证}，不能写成定理 G 的推论。
+
+\section{引用的 \texttt{LinkN\_at} 与命题 G2}
+原文从 Lean 引用的分母不等式是
+\begin{equation}\tag{III.257}
+H_j\le d_j\left(Cfm b\,x^{2\varepsilon}+(\log x)^2N_c
++\sum_\ell(\log\ell)\sum_{1\le e<t}h_{\ell,e}\right).
+\end{equation}
+这里 \(C\) 为常数，\(f,m\ge1\)，\(N_c\ge0\)，\(d_j\) 为维数。该引用陈述先假设有关长度有限且求和收敛；\texttt{SmallLevelRankEq} 另说明 \(d_j=D_0\) 不依赖 \(j\)。原稿明确指出：\texttt{LinkN\_at} 的证明在 Lean 中，但这份中文底稿所译的英文论文\textbf{没有展开}。
+
+\textbf{命题 G2（在上述引用前提下，正文证明）。} 设 \(x>1\)、\(y=x^\varepsilon\)、\(b=e^y\)，\(B_0=fmby\)，并假设 \((\log x)^2\le y\)、\(d_j=D_0\) 及
+\(V=\sum_\ell(\log\ell)\sum_{1\le e<t}h_{\ell,e}\le b\)。则
+\begin{equation}\tag{III.258}
+\boxed{H_j\le D_0(|C|+1)x^\varepsilon(B_0+N_c).}
+\end{equation}
+\emph{证明。} 因为 \(fmby^2=yB_0\) 且 \((\log x)^2N_c\le yN_c\)，(III.257) 的前两项不超过 \(|C|y(B_0+N_c)\)；同时 \(f,m,y\ge1\) 及 \(V\le b\le B_0\le y(B_0+N_c)\)。相加即得 (III.258)。\(\square\)
+
+\begin{note}{精度审计：\(\sqrt b\) 并非在此处必不可少}
+定理 G 得到 \(V\le\sqrt b\)，而命题 G2 只要求 \(V\le b\)。原稿说明 \texttt{HypV} 被 \texttt{divinN\_of\_hypV} 使用时立即弱化为 \(b\)，没有在其他环节额外使用 \(\sqrt b\) 的节省。这种强弱关系应保持原样。
+\end{note}
+\chapter{为何称为 Vandiver 型界}\src{148--149}
+\section{复共轭分解与特征分量}
+对奇素数 \(\ell\)，复共轭 \(\jmath\) 在 \(\Sha_\ell(E,e)\) 上给出对合。原文按其特征值 \((-1)^e\) 与 \((-1)^{e+1}\) 分成正、负两部分，长度分别记 \(h^+_{\ell,e}\)、\(h^-_{\ell,e}\)，于是 \(h_{\ell,e}=h^+_{\ell,e}+h^-_{\ell,e}\)。
+
+若 \(E/\QQ\) 为交换扩张且 \(\ell\nmid[E:\QQ]\)，把系数扩到适当的 \(\ell\)-进整数环 \(\mathcal O\) 后，可按 \(\Gal(E/\QQ)\) 的 Dirichlet 特征 \(\psi\) 分块。在本译注引用的 Lean 不等式中
+\begin{equation}\tag{III.259}
+e_{\mathcal O}\,h^+_{\ell,e}\le
+\sum_{\psi(-1)=(-1)^e}\length_{\mathcal O}\left(\text{与 }\psi\text{ 对应的群}\right).
+\end{equation}
+原稿强调这是\textbf{不等式} \texttt{HV.redPrime}，不是给出了一个完整的直接和同构。对 \(\ell=2\) 或 \(\ell\mid[E:\QQ]\) 有带附加损失项的版本 \texttt{HV.redAll}。本节的 \(E\) 满足 \([E:\QQ]=4n\)，故奇素数 \(\ell\) 不整除其次数。
+
+\section{Poitou--Tate 对偶与代数 \(K\)-群}
+原文将 \(\Sha_\ell(E,e)\) 的长度与
+\[
+\ker\!\left(
+H^2(G_{E,\ell},\ZZ_\ell(e+1))\longrightarrow
+\prod_{v\mid\ell}H^2(G_v,\ZZ_\ell(e+1))\right)
+\]
+联系起来，依据是 Poitou--Tate 对偶（参考 \texttt{[NSW00, §8.6]}）。其中特别区分有限系数、有限生成系数和由 \(\QQ_\ell/\ZZ_\ell\) 取得的极限；原稿说\textbf{从书中定理到此处系数的取极限细节未写出}。Lean 中相应长度等式称 \texttt{PTShaAt}，并有 \(\ell\ne2\) 或域无实位点等限定。
+
+对于 \(e\ge1\)，Soulé 的结果给出相应二次上同调群的有限性；当 \(\ell\) 为奇数时，与 \(K_{2e}(\mathcal O_E)\otimes\ZZ_\ell\) 相关的对比牵涉 Quillen--Lichtenbaum 理论。对于 \(E=\QQ\) 的某些奇扭曲，可以通过 Bernoulli 数的分子计算群的阶数。原稿在这一段对 Soulé、Voevodsky--Rost、Mazur--Wiles 以及 Kurihara 的若干对应关系标记为\emph{凭记忆引用或由外部审稿人对照}；本译注不把它们改写成逐条已经独立核验的引用。
+
+\section{Vandiver 猜想的充分作用}
+Vandiver 猜想断言：对奇素数 \(\ell\)，\(\ell\) 不整除实圆分子域 \(\QQ(\zeta_\ell+\zeta_\ell^{-1})\) 的类数。原稿第5节证明一个用于这里的\textbf{充分方向}：若对应实子域的 \(\ell\)-类群消失，则对偶数 \(e\ge2\) 有 \(\Sha_\ell(\QQ,e)=0\)。它\textbf{没有}将各种积分 \(K\)-群形式、2-初等成分及所需比较定理合并成未经限定的完全等价。
+
+本证明中实际要使用的定理 G，在某种意义上\emph{弱于}上同调群的消失：它只给出 \(\log\ell\) 加权的总长度上界，而且 \(\sqrt b=\exp(x^\varepsilon/2)\) 仍然很大；但它又\emph{强于}直接针对 \(\QQ\) 的固定扭曲陈述，因为这里数域次数约为 \(4x^{2+8\varepsilon}\)，并同时控制高至 \(x^{401}\) 的扭曲。因此绝不可以简单套用“Vandiver 已解决”或“群恒为零”的措辞。
+
+\chapter{Lean 中定理 G 的证明架构}\src{149--153}
+\section{依赖审计：哪些内容真正进入最终定理}
+英文原稿采用两个依赖检查组 \texttt{G12}、\texttt{G19}。两者得到相同的最终定理声明依赖数 \(1\,478\,198\)，并报告只依赖 Lean 的标准三个公理：\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}。本译注\textbf{仅报告原稿的检查结果}，未对原始1,478,198条声明重新运行依赖分析。
+
+原文发现，同名但不同版本的定理会导致错误引用。\texttt{OneChar}、\texttt{Adm3}、\texttt{Adm2}、\texttt{Sp4In}、\texttt{KatoUse} 等存档声明并未被最终定理使用，实际使用的是 \texttt{OneCharU\_s}、\texttt{Adm3U\_s}、\texttt{Adm2A}、\texttt{SymplecticFourImageDense} 等版本。\texttt{TieEta}、\texttt{etaN\_eq\_etaJ} 也未进入最终依赖，这正是上章不把 \(\eta_j(w)\) 识别为格长的原因之一。
+
+\section{顶层输入 \texttt{Row0b} 与 Galois 表示}
+\texttt{vwin\_of\_row} 的顶层输入是 \texttt{Row0b}：对任意 CM 域 \(E\)、正整数 \(s\)、正则代数的尖点自守表示 \(\pi\)（在 \(\mathrm{GL}_s\) 上、共轭自对偶至某个扭曲）、任意 \(\ell\) 及 \(\overline{\QQ}_\ell\simeq\CC\) 的同构，构造一个\textbf{连续半单}的 \(s\) 维 \(\ell\)-进 Galois 表示，满足预期权重与相应局部比较条件。
+
+原稿对权重语句的量词作了精细限定：从 \(\pi\) 的无穷小特征算出的整数多重集是给定的，但这些整数是否确为 Galois 表示的跳跃，只在原文的 \texttt{AboveB} 指定局部情形下断言；其中包括非 \(\ell\) 素位点的弱比较、球形局部分量下晶体与 de Rham 条件，以及另一类带多种前提的局部情形。不能把它改写成“所有局部分量上的无条件完全兼容”。
+
+原文将此与 Chenevier--Harris、Caraiani、Harris--Taylor、Shin 等工作的相关结论作了比较，但未给出正规化与条件逐项对应表。\texttt{Row0b} 在 Lean 存档中也是已证明的定理，名称 \texttt{galoisLocalGlobalStrong\_recParameter}；作者报告 \texttt{vwin\_of\_row} 对该定理的依赖最终落在上述三个标准公理上。
+
+\section{八套结构与“引用文献”一词的精确含义}
+原稿沿着实际代码结构，列出把分散结论组成顶层输入的八种记录：
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{49mm}p{17mm}X@{}}\toprule
+结构 & 字段数 & 原稿所记录的构造与注意事项\\\midrule
+\texttt{OpenImageCondition} & 1 & \texttt{Row0b} 填入，但该字段在某个子路线并未被读取\\
+\texttt{LiteratureRankNHypothesis} & 4 & 局部、自守、上同调、CM 四类输入\\
+\texttt{LitLocAlt} & 18 & \texttt{local\_inputs\_from\_literature} 供给，实际读取11项\\
+\shortstack[l]{\texttt{LiteratureAutomorphy}\\\texttt{Hypothesis}} & 15 & 13项由存档定理、另有 base change 与 Row0b\\
+\texttt{LitCoh} & 12 & 上同调论的12项全部读取\\
+\texttt{LiteratureCMHypothesis} & 11 & 存档给出，但这一条路线读取0项\\
+\texttt{HypothesesH'} & 15 & 来自 patching 的打包结构\\
+\texttt{U3.CohInp} & 5 & \texttt{Core0.cohInp\_alt} 提供\\\bottomrule
+\end{tabularx}
+\end{center}
+\texttt{OpenLiteratureStatements} 则处于最终定理的\textbf{另一条分支}，即 \texttt{LinkN} 的证明路线，不应误放进定理 G 的直接依赖列表。原文对此还有一个方法论提醒：称为“literature”的结构字段，在 Lean 中由内部已经证明的定理填入，\textbf{不代表英文英文原稿已经复写了这些定理的完整证明}。
+
+\section{分解为2、奇素数负部和正部}
+\texttt{vvle\_of\_parts}、\texttt{vwin\_of\_counts} 将 (III.252) 的求和拆为：素数2、奇素数负部、奇素数正部。设 \(B\) 为随特征而定的有限异常集合；在 \(\zeta\) 情形，原稿写 \(B=\{3,7\}\)。与原稿第151页表格对应的主要分支如下：
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{34mm}p{38mm}X@{}}\toprule
+分支 & Lean 名称 & 形式与重要限制\\\midrule
+\(\ell=2\)、\(\ell\in B\) & \texttt{ThmBab}、\texttt{SumIn} & 在特定窗口及圆分层上给出异常素数上界\\
+奇素数负部 & \texttt{ThmBcFree}、\texttt{PsiBound} & 由广义 Bernoulli 数赋值控制上同调\emph{长度}\\
+正部，\((\ell-1)\nmid2e\) & \texttt{CountI}、\texttt{OneCharU\_s} & 经 \(U(3)\) 型自守与 Galois 表示的合同数控制\\
+正部，\((\ell-1)\mid2e\)，平凡特征 & \texttt{PropZ} & 与类数的特例零消失关联；需确认群的识别\\
+其余正部 II/III 类 & \texttt{CountII}、\texttt{CountIII} & 涉及 \(\mathrm{GSp}_4\) 上的自守形式；\(\zeta\) 情形 III 类为空\\
+异常集合的其余正部 & \texttt{CountV}、\texttt{SumIn} & 借助窗口与有限层处理\\\bottomrule
+\end{tabularx}
+\end{center}
+原稿表格右栏给出相关已发表工作（Ferrero--Washington、Mazur--Wiles、Rubin、Bellaïche--Chenevier、Kato 等），但\textbf{不表示所列 Lean 声明逐条都是直接出自这些文献的定理}。
+
+\section{负部的 \texttt{PsiBound}：长度受 Bernoulli 数控制}
+若 \(E\) 为交换 CM 域，\(\ell\) 是不整除 \([E:\QQ]\) 的奇素数，\(\psi\) 为取值于 \(\mathcal O^\times\) 的特征且 \(\psi(-1)=(-1)^{e+1}\)，那么被引用的 \texttt{PsiBound} 在适当圆分作用条件下给出
+\begin{equation}\tag{III.260}
+\length_{\mathcal O}(\psi\text{ 对应的上同调群})
+\le v_{\mathcal O}\!\left(N\prod_{p\le e+2}p\; B_{e+1,\psi}\right).
+\end{equation}
+其中 \(B_{e+1,\psi}\) 是原始特征的广义 Bernoulli 数，\(N\) 是层级，\(v_{\mathcal O}\) 以局部整环的极大理想生成元为1正规化。\textbf{右侧是数的赋值，左侧是上同调长度}；该式\emph{不是}对 Bernoulli 数赋值本身给出的界。若 \(\psi=1\)，源域仍假设为 CM 域，不能直接把式子搬到 \(E=\QQ\)，除非另有下降步骤。
+
+\section{正部 I 类的三维表示与合同数}
+对虚二次域 \(K\)、素数 \(\ell\)、扭曲整数 \(e\) 和 Dirichlet 特征 \(\psi\)，原稿列明 \texttt{GD} 的12项限制中的一部分：\(\ell\ne2\)、\(e\ge1\)、\(N\) 偶数、\(\ell\) 不整除相关特征阶数、\(\ell\nmid\operatorname{disc}(K)h_K\)、判别式与 \(N\) 互素、\(\psi(-1)=(-1)^e\)、\((\ell-1)\nmid2e\)。并指定同一个复化同构 \(\iota\)。
+\begin{equation}\tag{III.261}
+\mathrm{Adm3U\_s}(\iota,e,N,\rho)
+\quad\text{或}\quad
+\mathrm{Adm2A}(\iota,e,N|\operatorname{disc}K|,\rho).
+\end{equation}
+若 \(\sigma\) 对每个满足上述可容许条件的三维表示 \(\rho\) 均有
+\(\tr\rho(\sigma)\ne\Psi(\sigma)+1+\Psi(\sigma)^{-1}\)（\(\Psi=\psi\chi_\ell^e\)），则对应上同调长度有限，并由一个有限的、两两不同构的容许表示集合 \(\mathcal R\) 的合同数总和控制：
+\[
+\text{归一化长度}\le2\sum_{\rho\in\mathcal R}
+ v_\ell\!\left(\tr\rho(\sigma)-\Psi(\sigma)-1-\Psi(\sigma)^{-1}\right).
+\]
+原文未逐一转写 \texttt{GD} 的全部12项，也未比较 \texttt{Adm3U\_s}、\texttt{Adm2A} 与存档旧版本的精确差异，故这里只能整理已说明的条件，不应补写一套猜测的假设。
+
+\section{其余算术输入：\texttt{LemmaK}、\texttt{KatoTwoW} 等}
+\texttt{LemmaK} 对包含适当 \(\ell\) 次单位根的全复数域以及任意 \(\ell\)（包括2）给出 \(H^2\) 的有限性与阶数上界。它不同于仅避开小素数的已发表定量结果；英文原稿\textbf{未找到}在完整小素数范围内与此完全匹配的公开文献估计。\texttt{FerreroWashington} 给出圆分 \(\ZZ_\ell\)-塔上的类群秩有界（\(\mu=0\) 型）；\texttt{LitCoh} 收集局部对偶、Euler 示性数、Greenberg--Wiles 公式等输入。
+
+\texttt{KatoTwoW} 的结论是某些二维 Galois 表示在两套局部条件下的\textbf{有理 Selmer 空间消失}，而原文比较的 Kato 定理是离散 Selmer 群在若干临界扭曲处有限；\textbf{有限维向量空间消失、离散群有限及积分长度受上界控制是三种不同结论}。
+
+\section{“窗口”来自有限个 \(\ell\)-进例外中心}
+对异常素数 \(\ell=2\) 或 \(\ell\in B\)，令 \(L_0\) 为固定底域，\(R\ge0\) 为整数，并置
+\begin{equation}\tag{III.262}
+j_0=3+\left\lfloor\log_\ell\max(1,R)\right\rfloor.
+\end{equation}
+\texttt{ABound} 给出至多 \(R\) 个所谓\emph{例外中心} \(s_1,\dots,s_{R'}\)（\(0\le R'\le R\)），一个常数 \(c_0\)，以及圆分层 \(L_1/L_0\) 的长度控制：若 \(\vartheta\) 是层的 \(\ell\)-幂次数指数，且 \(|s_i-e|_\ell\ge\ell^{-\varrho}\)，则
+\begin{equation}\tag{III.263}
+h_{\ell,e}\le R'\max(\vartheta,j_0)+c_0+\varrho.
+\end{equation}
+原文特别提醒，\texttt{IsLayer} 是 \(L_1=L_0(\zeta_{\ell^k})\)、\([L_1:L_0]=\ell^\vartheta\) 的定义；除非底域包含相应单位根，不能自动称它为标准圆分 \(\ZZ_\ell\)-扩张的一层。\(\ell=2\)、\(L_0=\QQ\) 时 \(\QQ(i)\) 即可说明区别。
+
+(III.263) 意味着除非 \(e\) 在 \(\ell\)-进度量中靠近少数例外中心，否则长度小。原文解释：选择长区间，使有用的扭曲范围避开这些例外中心所导致的不良尺度，这是定理 G 中窗口指数 \(J\) 的一个来源。\textbf{源代码并未在此明确把例外中心等同于 Iwasawa 特征幂级数的零点}，故不能将这一启发式解释写成已经被该英文原稿证明的精确定义。
+
+\section{原稿对三条流传解读的校正}
+\begin{itemize}
+\item \textbf{“负部只是 Stickelberger 指数估计”}：不够准确。实际使用 \texttt{PsiBound}，原文将其证明归因于 Poitou--Tate、Jacobi 和、Kolyvagin 导数与互反律等一条更细的链；粗的 \texttt{StickBound} 只在特定素数分支出现。
+\item \textbf{“正部使用 Ribet 式 \(U(3)\) 合同”}：可作方法类比，但由构造扩张类进一步得到\emph{上界}，通常还需变形环与 Hecke 代数的比较；不能把上界归于 Ribet 的原始构造本身。
+\item \textbf{“需要棱柱 \(F\)-晶体因为2处局部域次数无界”}：原文认为与代码吻合，但只阅读声明不能证明这是唯一技术需求。相关 \texttt{BhattScholzeIntegral} 属于 \texttt{LinkN} 分支，不是定理 G 直接证明的那一半。
+\end{itemize}
+\chapter{可计算的特例：\(\QQ\) 与 \(\QQ(i)\)}\src{154--159}
+\section{命题 G3：从圆分域的类群推出消失}
+设 \(\ell\) 为奇素数，\(A\) 为圆分域 \(\QQ(\zeta_\ell)\) 的理想类群的 \(\ell\)-初等部分，\(\Pi=\Gal(\QQ(\zeta_\ell)/\QQ)\)；\(\omega\) 是模 \(\ell\) 的 Teichmüller 特征，\(A^{(i)}\) 是 \(\Pi\) 按 \(\omega^i\) 作用的分量。\textbf{命题 G3}：若 \(e\ne0\)，且 \(i\equiv-e\pmod{\ell-1}\) 对应的 \(A^{(i)}=0\)，则
+\[\boxed{\Sha_\ell(\QQ,e)=0}.\]
+
+\emph{证明路线。} 令 \(F_\infty\) 是 \(\QQ\) 的所有 \(\ell\)-幂次单位根生成的扩张，\(H_\infty\) 为 \(G_{\QQ,\ell}\) 中固定 \(F_\infty\) 的子群。它在 \(W_e\) 上作用平凡。膨胀--限制序列给出
+\begin{equation}\tag{III.264}
+0\longrightarrow H^1(\ZZ_\ell^\times,W_e)
+\longrightarrow H^1(G_{\QQ,\ell},W_e)
+\longrightarrow\Hom(H_\infty,W_e).
+\end{equation}
+这里对 \(e\ne0\)，原稿用 \(\ZZ_\ell^\times\) 的连续上同调计算得到最左侧 \(H^1=0\)；因 \(\QQ_\ell/\ZZ_\ell\) 可除、相关乘法系数非零，商模为零。故每个目标上同调类由其限制 \(\varphi:H_\infty\to W_e\) 确定。
+
+若该类在 \(\ell\) 处局部平凡，\(\varphi\) 对 \(F_\infty\) 上的相应惯性群为零；在其他地方本来无分歧。因此它经由 \(F_\infty\) 的最大无分歧交换 \(\ell\)-扩张群 \(X_\infty\) 分解。由圆分特征的共轭关系，\(\varphi\) 只看到 \(\omega^{i}\) 分量（\(i\equiv-e\)）。令 \(\Gamma=\Gal(F_\infty/\QQ(\zeta_\ell))\)。[Was82, Prop. 13.22] 给出底层降阶
+\[
+X_\infty/(\gamma-1)X_\infty\cong A.
+\]
+原稿又\textbf{额外证明}这一同构与 \(\Pi\) 的作用相容：它通过最大无分歧扩张的限制及 Artin 映射实现，两边的共轭作用彼此交换。故 \(A^{(i)}=0\) 使 \(X_\infty^{(i)}/(\gamma-1)X_\infty^{(i)}=0\)；对紧的 Iwasawa 模使用 Nakayama 引理得 \(X_\infty^{(i)}=0\)，进而 \(\varphi=0\)。这完成 G3。
+
+\begin{note}{本证明真正用到的已知定理}
+这里不是单凭“类数为1”直接断言所有扭曲上同调消失：需要膨胀--限制、局部平凡导致无分歧、圆分塔的类群降阶、\(\Pi\)-等变性和 Iwasawa 模的 Nakayama 引理。原稿引用 [Was82] 并在英文原稿中补写等变性的理由。
+\end{note}
+
+\section{引理 G4：\(\QQ(\sqrt\ell)\) 的类数小于 \(\ell\)}
+\textbf{引理 G4。} 每个素数 \(\ell\) 都满足
+\[
+h\bigl(\QQ(\sqrt\ell)\bigr)<\ell.
+\]
+原稿给出一个使用 Minkowski 格点定理的初等证明。令 \(F=\QQ(\sqrt\ell)\)，其判别式 \(d\) 为
+\[
+d=\begin{cases}\ell,&\ell\equiv1\pmod4,\\4\ell,&\ell\equiv3\pmod4,\\8,&\ell=2.\end{cases}
+\qquad \frac12\sqrt d\le\ell.
+\]
+在两个实嵌入下，非零整理想 \(\mathfrak a\) 对应 \(\RR^2\) 中格，余体积为 \(\sqrt d\,\Norm(\mathfrak a)\)。取菱形 \(|x|+|y|\le T\)，其面积为 \(2T^2\)。应用 Minkowski 定理，并以 \(T\) 从上方趋近临界值，得到某个 \(0\ne\alpha\in\mathfrak a\) 满足
+\begin{equation}\tag{III.265}
+|\alpha\alpha'|\le\frac14(|\alpha|+|\alpha'|)^2
+\le\frac12\sqrt d\,\Norm(\mathfrak a).
+\end{equation}
+其中 \(\alpha'\) 是共轭元。由 \(\mathfrak a\) 位于目标理想类的逆类，可构造目标类中的整理想 \((\alpha)\mathfrak a^{-1}\)，其范数至多 \(\tfrac12\sqrt d\le\ell\)。
+
+对任意 \(j\ge1\)，范数为 \(j\) 的整理想数目不超过 \(j\) 的正约数个数，从而不超过 \(j\)；这一点可对分裂、惰性和分歧三类有理素数逐一核查。因此类数满足
+\begin{equation}\tag{III.266}
+h\le\sum_{1\le j\le\sqrt\ell}j
+\le\frac{\sqrt\ell(\sqrt\ell+1)}2
+=\frac{\ell+\sqrt\ell}{2}<\ell.
+\end{equation}
+\textbf{这里 (III.266) 的首个求和上界是原稿的宽松记账，实际计数使用的是整数 \(j\le \tfrac12\sqrt d\)，并根据 \(d\) 的三种情形控制上界。} 原文对全部 \(17\,984\) 个 \(\ell<2\cdot10^5\) 的素数进行了有限数值检查；数值检查支持而不替代上述普遍证明。
+
+\section{G3 的三个推论与 Vandiver 的充分方向}
+原稿得到以下三个推论，对 \(\ell\) 为奇素数：
+\begin{itemize}
+\item \textbf{推论 (a)。} 若 \(e\ge1\) 为奇数，且 \(\ell\) 不整除 \(B_{e+1}/(e+1)\) 的分子，则 \(\Sha_\ell(\QQ,e)=0\)。证明引用 Herbrand 定理与 Kummer 同余；特殊分量 \(A^{(1)}=0\) 单独处理。
+\item \textbf{推论 (b)。} 若 \(e\ge2\) 为偶数且 \((\ell-1)\mid2e\)，则 \(\Sha_\ell(\QQ,e)=0\)。若 \((\ell-1)\mid e\) 对应 \(A^{(0)}=0\)；否则出现 \(A^{((\ell-1)/2)}\)，借助 G4 证明其为零。
+\item \textbf{推论 (c)。} 若 \(e\ge2\) 为偶数，且 \(\ell\) 不整除实圆分子域 \(\QQ(\zeta_\ell+\zeta_\ell^{-1})\) 的类数，则 \(\Sha_\ell(\QQ,e)=0\)。这是本节采用的 Vandiver 方向。
+\end{itemize}
+关键类群关系是：若 \(F\subset L=\QQ(\zeta_\ell)\)，延拓理想类 \(j:\Cl(F)\to\Cl(L)\) 与范数 \(N:\Cl(L)\to\Cl(F)\) 满足
+\begin{equation}\tag{III.267}
+N\circ j=[L:F],\qquad
+j\circ N=\sum_{\sigma\in\Gal(L/F)}\sigma.
+\end{equation}
+由于 \([L:F]\) 与 \(\ell\) 互素，\(\Cl(F)\) 的 \(\ell\)-部分可与 \(\Cl(L)\) 的固定子群对应。原稿把这一点单独证明，之后才能分别处理 \(A^{(0)}\)、实二次子域及最大实子域。
+
+\section{有限实验：Bernoulli 数不能直接替代上同调长度}
+英文原稿在 \(\QQ\) 与 \(\QQ(i)\) 上做了若干精确有理数计算。对前若干个奇数 \(e\)，\(B_{e+1}/(e+1)\) 的分子出现如下因子：
+\begin{center}\small
+\begin{tabular}{@{}ccl@{}}\toprule
+\(e\)&特征&分子中的相关奇素因子\\\midrule
+1&\(1\)&无\\
+3&\(1\)&无\\
+5&\(1\)&无\\
+7&\(1\)&无\\
+9&\(1\)&无\\
+11&\(1\)&691\\
+13&\(1\)&无\\
+4&\(\chi_4\)&5\\
+6&\(\chi_4\)&61\\
+8&\(\chi_4\)&\(5\cdot277\)\\\bottomrule
+\end{tabular}
+\end{center}
+所以由推论 (a) 可知，\(e\in\{1,3,5,7,9,13\}\) 时，奇素数 \(\ell\) 对应的 \(\Sha_\ell(\QQ,e)\) 均消失；\(e=11\) 时除可能的 \(\ell=691\) 外同样如此。这里保留原稿的\textbf{上界或充分条件}表述：一枚素数整除 Bernoulli 数分子，并\emph{不自动}意味着实际 \(\Sha\) 非零。
+
+\section{特例 \(\Sha_5(\QQ(i),4)=0\)：类域论的六步证明}
+原稿给出一件特别有解释力的现象：\(5\) 整除 \(B_{5,\chi_4}/5=-5/2\) 的分子，但
+\[\boxed{\Sha_5(\QQ(i),4)=0}.\]
+Bernoulli 数中的 \(5\) 可能来自 \(5\)-进 \(L\) 函数的 Euler 因子；它不是上同调非零的充分条件。以下按原文的六步次序整理实际的类域论证明。记 \(E=\QQ(i)\)、\(G=G_{E,5}\)、\(W=(\QQ_5/\ZZ_5)(-4)\)、\(\chi=\chi_5\)。
+
+\subsection{第一步：全局及局部不变量}
+素数5在 \(E\) 分裂为 \(v,v'\)，完成域均为 \(\QQ_5\)。圆分特征在全局 \(G\) 及两个局部分解群上的像都是 \(\ZZ_5^\times\)。因任意 \(u\in\ZZ_5^\times\) 均有 \(u^4\equiv1\pmod5\)，且 \(2^4-1=15\) 不整除25，所以
+\begin{equation}\tag{III.268}
+H^0(H,W)=W[5]\cong\FF_5,
+\qquad H=G,G_v,G_{v'}.
+\end{equation}
+这一步说明同一个5阶不变元在全局及两个局部环境中都可以统一选择。
+
+\subsection{第二步：连接同态的核}
+从 \(0\to W[5]\to W\xrightarrow{5}W\to0\) 取上同调，得
+\begin{equation}\tag{III.269}
+H^0(H,W)\xrightarrow{5}H^0(H,W)
+\xrightarrow{\delta}\Hom(H,\FF_5)\longrightarrow H^1(H,W).
+\end{equation}
+第一个箭头是零，故 \(\Hom(H,\FF_5)\to H^1(H,W)\) 的核由 \(c=\delta(1/5)\) 生成，是一个5阶群。通过提升 \(1/5\) 到 \(1/25\)，原稿计算
+\begin{equation}\tag{III.270}
+c(g)=\frac{\chi(g)^{-4}-1}{5}\pmod5.
+\end{equation}
+同一个公式对 \(G\)、\(G_v\)、\(G_{v'}\) 都成立。定义 \(\lambda(u)=(u^4-1)/5\pmod5\)，则 \(c(g)=-\lambda(\chi(g))\)。此处 \(\lambda\) 是 \(\ZZ_5^\times\to\FF_5\) 的群同态，因为模25下二项乘法使商模5可加。
+
+\subsection{第三步：任何5-挠类有两个局部系数}
+取 \(z\in\Sha_5(E,4)\) 且 \(5z=0\)。由上一长正合序列，\(z\) 来自某个 \(\varphi\in\Hom(G,\FF_5)\)。它在 \(v,v'\) 局部平凡，故存在 \(a_1,a_2\in\FF_5\) 使
+\begin{equation}\tag{III.271}
+\varphi|_{G_v}=a_1c|_{G_v},\qquad
+\varphi|_{G_{v'}}=a_2c|_{G_{v'}}.
+\end{equation}
+目标转化为证明 \(a_1=a_2\)，然后用处处无分歧的阿贝尔扩张平凡性消去 \(\varphi\)。
+
+\subsection{第四步：取 \(2+i\) 作全局互反律比较}
+对 \(\QQ_5\) 的局部互反映射 \(\operatorname{rec}\)，记正规化符号为 \(\epsilon_0=\pm1\)（原文记 \(\epsilon\)）。则
+\begin{equation}\tag{III.272}
+c(\operatorname{rec}(5^ku))=-\epsilon_0\lambda(u),
+\qquad u\in\ZZ_5^\times.
+\end{equation}
+取 \(\beta=2+i\in E^\times\)，其范数为5。全局类域论的互反关系使 \(\varphi\) 在 \(\beta\) 的各局部互反像上的值之和为0：非5有限位点的贡献为零，无穷复位点亦为零，仅 \(v,v'\) 两处保留。
+
+选 \(v\) 满足 \(i\equiv7\pmod{25}\)，于是 \(\beta\equiv9\pmod{25}\) 且
+\begin{equation}\tag{III.273}
+9^4=6561\equiv11\pmod{25},\qquad\lambda(9)=2.
+\end{equation}
+在另一素位点 \(v'\)，\(i\equiv-7\)，\(\beta\equiv-5\pmod{25}\)，写作 \(\beta=5/\bar\beta\)，而 \(\bar\beta=2-i\equiv9\pmod{25}\)，因此其单位部分的 \(\lambda\) 为 \(-2\)。代入局部公式与全局互反律，得到
+\begin{equation}\tag{III.274}
+0=a_1(-\epsilon_0)\cdot2+a_2(-\epsilon_0)\cdot(-2)
+=-2\epsilon_0(a_1-a_2)\qquad\text{在 }\FF_5.
+\end{equation}
+故 \(a_1=a_2\)。这里采用 \(\lambda(u)=(u^4-1)/5\pmod5\)，不能误写为 \((u-1)/5\)，后者对全部 \(\ZZ_5^\times\) 并无整数定义。
+
+\subsection{第五步：减去全局连接类，得到零类}
+既然 \(a_1=a_2\)，则 \(\varphi-a_1c\) 在 \(G_v\) 和 \(G_{v'}\) 上都为零；在5之外则按 \(G\) 的定义无分歧。它因此切出 \(E\) 的处处无分歧有限阿贝尔扩张。由于 \(\QQ(i)\) 的类数是1，此扩张必平凡，故 \(\varphi=a_1c\)。而 \(c\) 的像在 \(H^1(G,W)\) 中为零，所以 \(z=0\)。
+
+\subsection{第六步：从5-挠消失推出整个群消失}
+\(W\) 是离散 \(5\)-初等模，而 \(G\) 是紧群。连续余循环的像有限，因此其上同调类必被某个 \(5^k\) 杀掉。若 \(\Sha_5(E,4)\) 中有非零类，乘以适当的 \(5^{k-1}\) 可得到非零的5-挠类，与第五步矛盾。因此整个群消失。
+
+\begin{caution}{这是严格的单个特例，不是定理 G 的证明}
+以上类域论证明只针对 \(E=\QQ(i),\ell=5,e=4\)。定理 G 要同时处理\textbf{随尺度变化的高次数 CM 域、所有素数和多达 \(x^{401}\) 的扭曲}。有限特例说明一个局部--整体抵消机制，不构成通用估计。
+\end{caution}
+
+\section{有限检验与规模估算}
+原文还做了三种数值测试：广义 Bernoulli 数的奇偶消失规律、引入 \(N\prod_{p\le r+1}p\) 后的整性，以及 \(16N^{r+1}r!\) 型绝对值上界。对 \(r\le42\)、特征导子1、4、8的实例核对，并检查小范围 \(\ell\)-进赋值和。这些是\textbf{精确的有限计算}；不能外推为全体参数上的数学定理。
+
+对定理 G 的域，原文称负部量级可由 \(3\cdot4n\,t^2\log(tN)\) 控制，\(n\lesssim2x^{2+8\varepsilon}\)、\(t\le x^{401}\)，因而其增长至多是某个很大的 \(x\) 的幂。与 \(\sqrt b=\exp(x^\varepsilon/2)\) 相比，只有极大的尺度才会从这一\emph{粗上界}看见指数项占优。原文给出 \(\varepsilon=1/53\) 时约 \(\log x=742\) 的一个上界阈值示例。它不意味着实际上同调群的最早满足尺度就是这个数，也不构成可行数值计算的时间预测。
+\chapter{定理依赖与证明范围}\src{159--161}
+\section{原稿第6小节的五组直接依赖}
+原稿最后把\textbf{从源代码引用、在本文不予证明}的内容分为五组。对应如下：
+\begin{enumerate}[label=\textbf{(\roman*)}]
+\item \textbf{定理 G 本身。} \texttt{VWin}（\texttt{ExistsPageN.lean}）；由 \texttt{vwin\_of\_row} 从 \texttt{Row0b} 得出，后者在源代码中为 \texttt{galoisLocalGlobalStrong\_recParameter}。
+\item \textbf{分母不等式 (III.257)。} 即 \texttt{LinkN}；其证明含 \texttt{final\_alt\_alt}、\nolinkurl{linkN_of_twGood_galoisPreconditions}，并引用 \(2,3\) 处的界及若干 Galois 前置条件。英文原稿仅检查声明，没有把证明展开。
+\item \textbf{\(d_j=D_0\) 的秩识别。} 即 \texttt{SmallLevelRankEq}。这里\emph{不包括}对最终记录 \(\eta_j(w)\) 的格长意义的识别，后者尚属未完成事项。
+\item \textbf{数据映射。} 包括 \texttt{nd.sha\_eq} 将记录 \texttt{shaLen} 与本节 \(h_{\ell,e}\) 联系起来，以及 \texttt{winPairs}、\texttt{RankVal}、\texttt{supplyOfAdmOf} 将定理 G 输出为 \texttt{HypV}。其中换尺度证明被阅读，其他多数深层证明只被引用。
+\item \textbf{第4节各分支的全部结果。} 包括异常素数、负部、正部和两类表示理论结果，以及它们的参数条件。
+\end{enumerate}
+\begin{note}{自包含的范围到底在哪里}
+本章内部给出了 G1 和 G2 的证明；以原文指定的书籍定理为基础，给出 G3、G4 和三个推论；以标准类域论为基础，重述 \(\Sha_5(\QQ(i),4)=0\) 的六步证明。\textbf{不能将这些局部证明的完成程度外推到定理 G、\texttt{LinkN} 或主不等式 (M)。}
+\end{note}
+
+\section{文献覆盖的三种层次}
+英文英文原稿将所需数学材料按文献可核实程度列成三层，译文沿用该区分：
+
+\textbf{A. 已有发表版本并指出出处。} 如 Ferrero--Washington 的 \(\mu=0\) 型结果、Poitou--Tate 对偶、Bhatt--Scholze 棱柱晶体等。即使有发表定理，原稿也并未逐字逐条验证 Lean 陈述与该定理的所有正规化及假设完全相同。
+
+\textbf{B. 有部分相似或较弱的发表对应。} \texttt{PsiBound} 的 Bernoulli 数赋值界、\texttt{Row0b} 的精确局部--整体兼容、\texttt{KatoTwoW} 的两组 Selmer 空间消失、\texttt{LemmaK} 的全部小素数范围，都没有在此英文原稿中获得完全对齐的公开对应。此类不能简单写成“直接使用文献定理即可”。
+
+\textbf{C. 作者尚未辨认发表对应或可能较新。} 包括定理 G、\texttt{LinkN}、\texttt{ABound} 的窗口统一性、\texttt{CountI}、\texttt{OneCharU\_s}、\texttt{CountII}、\texttt{CountIII}、\texttt{CountV}、\texttt{SumIn}、\texttt{SumOut}、\texttt{PropGK}、\texttt{ThmBab}、\texttt{SymplecticFourImageDense} 及 \texttt{LemmaK} 的部分范围。原稿特别说明“是否新颖”的判断只是\textbf{未经系统文献检索的暂定意见}，不能引用为新定理的正式优先权结论。
+
+\section{尚待开展的七项证明核验}
+原稿第161页仍属于 III.9 的\textbf{What remains} 部分，七项义务结束后才在同一页转入 \textbf{Computations}（计算脚本）。因此本节的准确覆盖范围是英文第144--161页，而非此前封面的144--160页。\par
+原稿自己列出后续需完成的工作，本译稿保留优先顺序：
+\begin{enumerate}
+\item 完整阅读第4节表格中至少一行的 Lean 证明；最自然的起点是交换域和 Bernoulli 数对应的 \texttt{PsiBound}。
+\item 以传统术语完整陈述 \texttt{OneCharU\_s} 中 \texttt{Adm3U\_s}、\texttt{Adm2A} 的条件，并查明 \texttt{PropGK} 的非零整数如何构造。
+\item 确认 \(\mathrm{GSp}_4\) 分支与已发表文献中的哪个定理真正对应。
+\item 在 \texttt{LinkN} 的实际证明中寻找将最终记录的 \texttt{etaJ} 与扭曲素位点格商长度 \texttt{etaW} 联系起来的语句，并检查它是否\emph{确实}进入最终依赖。
+\item 复核三类素数分支合并为 \(\sqrt b\) 界的常数，以及 \(\zeta\) 情形的 \(c_\psi\) 常数。
+\item 给出 \(\Sha_\ell(\QQ(i),e)\) 按特征分块的完整证明，并比较示例后的 \(H^2\) 备注与 Mazur--Wiles 的精确情形。
+\item 将 \texttt{PsiBound} 经由下降写为 \(\QQ\) 上的命题，并逐项核对 \texttt{Row0b} 与 Chenevier--Harris、Caraiani 等文献的正规化。
+\end{enumerate}
+
+\section{原文符号对照与避免误译的地方}
+\begin{center}\small
+\begin{longtable}{@{}p{34mm}p{55mm}p{54mm}@{}}\toprule
+记号/英文术语&中文约定&易混淆处\\\midrule\endhead
+\(\Sha_\ell(E,e)\)&带局部平凡条件的伽罗瓦 \(H^1\) 核&不是普通类群，也不是无条件的全部 \(H^1\)\\
+length / order&模长 / 元素阶数&有限 \(\ZZ_\ell\)-模满足 \(|T|=\ell^{\length T}\)\\
+window&长区间窗口&定理 G 是 \([Y,Y^2]\)，换尺度后才成为构造使用的 \([Z,Z^{3/2}]\)\\
+\(\sqrt b\)&\(e^{x^\varepsilon/2}\)&不等同于 \(b=e^{x^\varepsilon}\)\\
+plus / minus part&正部 / 负部&根据 \((-1)^e\) 与 \((-1)^{e+1}\) 的复共轭特征值\\
+\(H_j\)&第 \(j\) 个映射的扭曲分母损失&对\emph{扭曲素位点}求和，不是全部素位点\\
+\(\eta_j(w)\)&记录中的局部非负数&最终记录与格族局部长的相等尚未核实\\
+\texttt{VVle}&有限性与加权总长上界的联合谓词&必须保留无限长度的排除条件\\
+\texttt{Row0b}&Galois 表示的局部--整体比较输入&实际跳跃只在 \texttt{AboveB} 指定局部场景断言\\
+\texttt{OneCharU\_s}&三维表示及合同数的特例控制&与旧版 \texttt{OneChar} 不能混淆\\
+\(\ell, e\)&素数 / Tate 扭曲参数&其他章节的 \(e\) 有时是分歧指数\\
+\texttt{Lean quoted}&从形式化开发引用&不等于英文 PDF 自身已有逐行展开的证明\\\bottomrule
+\end{longtable}
+\end{center}
+
+\section{第九辑结论与下阶段定位}
+在原稿所给的前提下，定理 G 为全部相关 \(\ell\)-进上同调群的加权总长度提供 \(\sqrt b\) 级上界。通过\emph{另一个被引用的} \texttt{LinkN\_at}，命题 G2 便把此上界转换为 \(H_j\) 的显式可控估计 (III.258)。这解释了为什么证明黎曼猜想的这条路线会用到 Galois 上同调、Iwasawa 理论、自守形式合同和高维表示。
+
+\textbf{但在这164页英文原稿内，定理 G 与 \texttt{LinkN} 的证明并没有被完整转写，\(\eta_j(w)\) 的实际格论解释也仍尚未核实验。} 若要继续评价主不等式 (M) 是否能拥有独立的人类可读完整证明，不能越过这些未完成的连接处。
+
+\begin{note}{后续编辑与全书整理建议}
+第九辑结束于原稿 III.9 第160页。原稿第161页起还有\textbf{Computations（计算脚本说明）和 References（参考文献）}。之后还需统一前九辑：原文公式编号、中文术语、交叉引用、证明完成度表、参考文献引用准确性，以及合订本目录。这将是下一步全书质检的适当入口。
+\end{note}
+\backmatter
+\chapter*{引用底本与翻译状态}\addcontentsline{toc}{chapter}{引用底本与翻译状态}
+\begin{itemize}
+\item 主底本：用户上传之 \emph{The Alpöge--Claude proof of the Riemann hypothesis explained for the Riemann zeta function}，2026-11-21，164页英文原稿，第144--160页，第III.9节。
+\item 内部文献标记 [Was82]、[Neu99]、[NSW00]、[Sou03]、[MW84]、[Kat04]、[BS23] 等保留英文底本的简称，不在本章单独声称已核验这些原始著作的全文。
+\item 本章为中文译注整理：保留关键公式与证明、附证明状态说明；不等同原稿第144--160页逐句无删节译本。某些长段、研究性备注与各个 Lean 声明的完整输入条件作了压缩，请以原文页码和公式编号交叉核查。
+\item 本译稿不是新的黎曼猜想证明、也不对新闻层面的“已经解决”另作独立确认。
+\end{itemize}
+\end{document}

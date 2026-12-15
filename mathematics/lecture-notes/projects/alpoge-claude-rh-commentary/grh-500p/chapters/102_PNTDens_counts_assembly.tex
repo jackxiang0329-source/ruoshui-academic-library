@@ -1,0 +1,70 @@
+% 第二十九批；ZeroCountFirst, SecondBlockCount, PNTDens 最终集合装配。
+\chapter{两类零密度计数与 \texorpdfstring{$(24,10)$}{(24,10)} 的统一装配}
+\label{ch:dens-assemble-102}
+\begin{auditnote}
+本章依赖第100章明确列出的经典主特征近一零域，除此之外，
+第99--101章给出了检测、块估计和门槛的纸面证明。
+这里计数的是同一字符内高度相隔至少一的见证集合，不是全零点重数。
+\end{auditnote}
+\section{块长度的闭端点核验}
+$q=\lceil MT\rceil\ge6$，$Y=q^3,J=8(\lfloor\log_2q\rfloor+1)$，
+$N=2^J\le256q^8$。
+非主族 $j<J$，$2U=2Y2^j\le YN\le256q^{11}\le q^{12}$
+当 $q\ge256$。主族统一取 $j<J+1$，
+$2U\le2YN\le512q^{11}\le q^{12}$ 当 $q\ge512$。
+因此第101章的所有块前提对每族同时满足。
+
+\section{Count0 与 Count1}
+先选择 $q_0$ 至少为 $512$、第100章检测门槛和
+第101章主族吸收门槛。记 $c=c_0/24$、$L=\log(MT)\ge1$。
+主族所有见证的字符相同，可注入模1工作字符与原零点的有序对，
+保持高度分隔。按第100章的两种截断与 $J+1$ 个块过滤：
+即使一个见证属于多个过滤集合，有限并的基数仍至多基数之和。
+单块界为
+\[
+ 4\cdot64 x^{24(1-\sigma)}(26L)^3(17L)
+ \frac{(50L\cdot2L)^2}{c^2}.
+\]
+至多 $2(J+1)\le100L$ 块，故
+\[
+ |S_0|\le C_0x^{24(1-\sigma)}L^9,\qquad
+ C_0=100\cdot4\cdot64\cdot26^3\cdot17\cdot100^2/c^2.
+\]
+对于非主族，选 $q_1\ge256$ 且满足非主吸收门槛。
+每块使用相同 $m_{Y,N}$，但工作字符保留原模 $M$；
+单块界
+$4\cdot64x^{24(1-\sigma)}(26L)^3(17L)\cdot4(48L)^2$。
+至多 $J\le48L$ 块，故
+\[
+ |S_1|\le C_1x^{24(1-\sigma)}L^7,\qquad
+ C_1=48\cdot4\cdot64\cdot26^3\cdot17\cdot4\cdot48^2.
+\]
+这恢复了 \texttt{zero\_count\_first} 和 \texttt{zero\_count\_second}
+的真实数值常数；将 $L^9,L^7$ 放宽为 $L^{10}$ 即得源 Count0/Count1。
+若集合非空，则真实零点实部小于1意味着 $\sigma<1$。
+空集合直接满足所需估计，不能从空集合推断 $\sigma<1$。
+
+\section{LogDensityM 的低端补全}
+对于任意有限见证集合 $S$，固定字符的高度集合在 $[-T,T]$ 内
+相隔至少一，排序后其基数至多 $2T+1$。
+字符数为 $\varphi(M)\le M$，故
+$|S|\le M(2T+1)\le3MT=3x$。
+设 $Q=\max(q_0,q_1)$，$P=x^{24(1-\sigma)}L^{10}$。
+若 $S$ 非空，则 $\sigma<1$、$P\ge1$。
+若 $q\ge Q$ 且 $\sigma\ge3/4$，拆成主、非主见证并
+使用前节，得 $|S|\le(C_0+C_1)P$。
+若 $\sigma<3/4$，则 $24(1-\sigma)>6$，$P\ge x$，
+故 $|S|\le3P$。
+若 $q<Q$，由于 $x\le q<Q$，有 $|S|\le3QP$。
+综合为
+\[
+ \boxed{|S|\le(C_0+C_1+3+3Q)
+          (MT)^{24(1-\sigma)}\log^{10}(MT).}
+\]
+这与源 \texttt{Dens.log\_density\_bound} 的参数
+$24,10,|C_0|+|C_1|+3+3Q$ 一致（本稿两常数正）。
+此证明使用第100章的经典近一零域，不要求 GRH。
+带真实重数的单位窗转换仍需第77章的独立乘数，
+不能把本定理直接改写成无分隔重数总计数。
+下一轮应优先处理 \texttt{zFRDirichlet} 的各叶与
+\texttt{SiegelLower}，并审计全局算术--谱主链。

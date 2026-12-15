@@ -1,0 +1,327 @@
+% Batch 66: Witt Gauss norms and semistable period data.
+\chapter{Witt Gauss 范数的加法进位及次乘性}
+\label{ch:witt-gauss-373}
+固定 WittVectorGaussNormUltrametric.lean。设 $R$ 是 perfect 特征 $p$ 环，
+$a:R\to[0,1]$ 乘法、超度量，$a(0)=0,a(1)=1$，取 $0<r<1$。
+对 Witt 向量 $x$ 定义
+\[
+ T_n(x)=a(x_n)^{1/p^n}r^n,\qquad N(x)=\sup_{n\ge0}T_n(x).
+\]
+注意 $x_n$ 为 Witt 坐标，不是 Teichmuller 展开的第 $n$ 个系数。
+后者为 $\varphi_R^{-n}(x_n)$，其 $a$ 值为 $a(x_n)^{1/p^n}$。
+设 $C=\max(N(x),N(y))$。对固定 $n$ 及 $i\le n$，
+$a(x_i),a(y_i)\le (C/r^n)^{p^i}$，因为 $r^n\le r^i$。
+标准 Witt 加法多项式 $S_n$ 是权齐次 $p^n$ 的整数多项式，
+其中第 $i$ 个坐标权为 $p^i$。可由 ghost 恒等式归纳证明：
+在有理多项式环中，$p^nS_n$ 等于
+$\sum_{i\le n}p^i(x_i^{p^{n-i}}+y_i^{p^{n-i}})
+-\sum_{i<n}p^iS_i^{p^{n-i}}$；
+每项同权，故 $S_n$ 同权，再用标准 Witt 整系数性质。
+所有整数系数在 $R$ 中的 $a$ 值不超过1，由有限和超度量性，
+每个单项式及其和的 $a$ 值均不超过 $(C/r^n)^{p^n}$。
+当 $C=0$ 同理，每个正权单项式消失于半范数。
+取根并乘 $r^n$，得到 $N(x+y)\le C$。
+这里显式控制了进位项，不把 Witt 加法等同逐坐标加法。
+对于乘法，使用 perfect Witt 展开
+$x\equiv\sum_{i=0}^n p^i[\varphi^{-i}(x_i)]\bmod p^{n+1}W(R)$，
+$y$ 同理。模 $p^{n+1}$ 同余给第 $n$ 坐标相等；
+乘积可用两个有限截断计算第 $n$ 坐标。
+单项 $p^i[u]$ 的唯一非零坐标在 $i$，为 $u^{p^i}$，
+所以 $N(p^i[u])=r^i a(u)$。
+有限截断乘积展开为 $p^{i+j}[u_iv_j]$，
+由加法界，每项的范数不超过 $N(x)N(y)$，
+遂有 $T_n(xy)\le N(x)N(y)$。对全部 $n$ 取上确界得次乘性。
+由 $N(-1)\le1$，$N(-x)\le N(x)$，再对 $-x$ 应用，得到相等。
+这是实际 gaussNorm_ultrametric_submul 的纸面证明，
+采用 Witt 整系数多项式、perfect 展开及模幂坐标反映为标准输入。
+
+\chapter{Witt Gauss 乘法性、gauge 比较及 Acris 延拓}
+\label{ch:witt-mul-374}
+固定 WittVectorGaussNormMul.lean 与 ExistsGaussNormAinfDisc.lean。
+因 $T_n(x)\le r^n\to0$，若 $N(x)>0$，最大值实际达到。
+取最小达到指标 $i$。由 Witt 的 init/tail 分解，
+$x=x_0+p^iu$，$x_0$ 保留 $i$ 以下坐标，tail 其余坐标，
+$N(x_0)<N(x)$、$N(p^iu)\le N(x)$，
+且 $a(u_0)r^i=N(x)$。对 $y=y_0+p^jv$ 同理。
+主项 $p^{i+j}uv$ 的第 $i+j$ 坐标给范数至少 $N(x)N(y)$，
+而余项 $x_0y+p^iu y_0$ 的范数严格小于该乘积（第373章次乘性）。
+由超度量逆向估计 $N(xy)\ge N(x)N(y)$，从而等号。
+若任一范数为0，次乘性即得等号。用最小达到指标而非任意指标
+是保证 init 严格小的关键。
+取 $R=\mathcal O_{\mathbb C_p^\flat}$，$f=bk.flat$ 非零非单位，
+令 $a(z)=|z|_\flat^\alpha$，$\alpha=\log\rho/\log|f|_\flat>0$，
+故 $a(f)=\rho$，取 $r=p^{-1}$。记 $u=[f]$。
+于是 $N(p)=p^{-1}$、$N(u)=\rho$、$N(A_{\inf})\le1$。
+在 $A_{\inf}[1/p]$ 上按 $N(x/p^k)=p^kN(x)$ 延拓。
+真实 PreDisc gauge 球由 $p^{i-k}u^b z$ 生成，$z\in A_{\inf}$，
+且 $p^{k-i}\rho^b\le s$。由乘法性及超度量性，$N\le\|\cdot\|_\rho$。
+反向给 $x\in A_{\inf}$ 和 $s>N(x)/\rho$。
+取有限 Teichmuller 截断，尾项被 $p^{n+1}$ 整除，选 $n$ 使
+$p^{-(n+1)}\le s$。对截断中的 $p^i[y_i]$，
+$a(y_i)\le N(x)p^i<\rho s p^i$。
+若 $s p^i\ge1$，取 $b=0$；否则取最小 $b$ 使 $\rho^b\le s p^i$，
+则 $\rho^b>\rho s p^i>a(y_i)$。
+由 valuation ring 整除性 $f^b\mid y_i$，故该项在 gauge 球内。
+零项直接。有限和加尾项仍在球内，令 $s$ 向下趋近 $N(x)/\rho$，
+得到
+\[
+ \rho\|x\|_\rho\le N(x)\le\|x\|_\rho .
+\]
+对 $p$ 局部化同样成立，完成后两个范数等价，乘法性由连续性延拓。
+因 $a$ 对非零元素为正，且完成范数分离，实际圆盘为整域，
+乘积的 gauge 下界为
+$\|xy\|_\rho\ge\rho^2\|x\|_\rho\|y\|_\rho$。
+这补齐第365章等价乘法范数的来源。
+另固定 ExistsGaussNormExtensionAcris.lean：取未缩放的 $a$，
+任意 $p^{-1}\le r<1$。若 $\theta(x)=0$，则 $a(x_0)\le p^{-1}$，
+而其余 $T_n(x)\le r^n\le r$，所以 $N(x)\le r$。
+因 $N(p)=r$、$v_p(n!)\le n$，$N(x^n/n!)\le r^{n-v_p(n!)}\le1$。
+于是未完成除幂子环范数有界。若 $z_m$ 为 $p$ 进近似，
+$N(z_m-z_n)\le r^{\min(m,n)}$，故实数 $N(z_m)$ 为 Cauchy，
+极限与近似无关，且继承乘法及超度量性。
+该延拓可能是半范数，不由此断言整个 $A_{\rm cris}$ 的范数严格正。
+保留真实 Fontaine theta 模 $p$ 公式、tilt 赋值及除幂完成模型。
+
+\chapter{Semistable 不变 period 矩阵的秩与正则环}
+\label{ch:sst-period-375}
+固定 ExistsPeriodMatrixOfFinrank.lean、ExistsSemistablePeriodMatrixOfIsSemistable.lean。
+设 $F\subset E\subset B$，$F,E$ 为域且 $E/F$ 有限，
+$B$ 为整域。群作用 $\sigma_g$ 固定 $E$；
+真实 regular 条件要求当 $b\ne0$ 且
+$b\sigma_g(b')=\sigma_g(b)b'$ 对所有 $g$ 成立，
+则 $b'=cb$，$c\in E$。另要求非零 $F$ 特征半不变量是 $B$ 单位。
+设 $\rho(g)$ 为 $GL_d(F)$ 矩阵，不变空间
+$W=\{v\in B^d:\rho(g)\sigma_g(v)=v\}$，
+其 $F$ 维数为 $d[E:F]$，则 $E$ 维数为 $d$。
+选 $E$ 基 $v_1,\ldots,v_d$。
+证明它们在 $\operatorname{Frac}(B)$ 上独立：
+若有关系，取非零项数最小的关系并除以最后非零系数归一。
+半线性作用保持 $v_i$，作用于归一关系后与原式相减，
+所得关系缺最后一项，由最小性每个系数均被固定。
+对分式 $b'/b$，上述 regular 条件给它属于 $E$，矛盾。
+因此列矩阵 $Q$ 的行列式非零。由 $\rho(g)\sigma_g Q=Q$，
+\[
+ \sigma_g(\det Q)=\det(\rho(g))^{-1}\det Q.
+\]
+真实单位条件使 $\det Q$ 在 $B$ 为单位，故 $Q\in GL_d(B)$。
+这是实际 exists_periodMatrix_of_finrank 的完整证明。
+对 $B=B_{\rm st}$、$E=K_0$，semistable 的定义提供维数，
+实际 stRegular 提供 regular 及单位条件。二者缺一不可；
+不能只凭维数就把分式域上的基认作原环可逆基。
+$B_{\rm st}=B_{\rm cris}[L]$ 及其 Galois/Frobenius 结构、
+Kummer 非 coboundary 和 period 环的正则性仍为需验收的真实输入。
+
+\chapter{Log 零点评价、幂零单值矩阵与 Witt 系数}
+\label{ch:sst-zero-376}
+固定 SemistablePeriodMatrixAtLogZero.lean。
+给第375章的 $Q\in GL_d(B[L])$，$B=B_{\rm cris}$，
+记 $Q^{-1}=Q_i$，$\partial=\partial_L$。
+真实群作用平移 $L$，故 $\partial$ 与 Galois 交换；
+$\varphi$ 亦与 Galois 交换，并固定 $\rho(g)$ 的系数。
+由 $\sigma_g(Q_i)=Q_i\rho(g)$，
+$M=Q_i\partial Q$、$F_0=Q_i\varphi(Q)$、
+$F_0'=\varphi(Q_i)Q$ 都是 Galois 固定矩阵。
+真实 const_of_fixed 结合 Kummer 非 coboundary
+将这些矩阵降到未分歧系数域，且 $F_0F_0'=I$。
+该下降并非由单纯求导得出：若固定多项式有正次数 $n$，
+最高次系数被固定，次高项在除以最高项后给
+Kummer 平移量的 coboundary（特征0可除以 $n$），
+与非 coboundary 矛盾；常数项再用真实 $B^{G_K}=K_0$。
+故 $M$ 与 $L$ 无关。由 $\partial Q=QM$，
+归纳 $\partial^jQ=QM^j$；取 $j$ 超过全部多项式次数，
+$M^j=0$。在 $d$ 维系数域上幂零矩阵满足 $M^d=0$
+（严格递减的非零像链，或 Cayley--Hamilton）。
+设调整后 log $L+b$ 满足
+$\sigma_g(L+b)=L+b+c(g)t$、$\varphi(L+b)=p(L+b)$。
+置 $U=Q(-b)$、$U'=Q_i(-b)$，有 $UU'=I$。
+在 $-b-c(g)t$ 对不变式求值，并用有限 Taylor 展开，得
+\[
+ \rho(g)\sigma_g(U)=U\sum_{j<d}
+ \frac{(-c(g)t)^jM^j}{j!}.
+\]
+Frobenius 在 $-b$ 求值交换，给 $\varphi(U)=UF_0$。
+源用未分歧域与 Witt 系数的真实比较，为有限矩阵取指数
+使 $F=p^{c_1}F_0$、$F'=p^{c'_1}F_0'$、$M_n=-p^kM$
+在 $W(\mathbb F_q)$；于是 $FF'=p^{c_1+c'_1}I$、$M_n^d=0$。
+实际系数域须与指定 BK 的未分歧部分匹配，
+不能仅从任意有限未分歧扩张的系数清分母就认作指定 $W(\mathbb F_q)$。
+保留该源 exists_pow_mul_unramified_eq_wittBcris 与不变环比较。
+
+\chapter{统一 log 平移量与截断 log 的模 filtration 构造}
+\label{ch:sst-log-377}
+固定 ExistsLogTeichmullerPowSemistablePeriods.lean 与
+ExistsTruncLogGalModFil.lean。记 $e=\deg E$，
+兼容根序列 $\pi^\flat=bk.flat$ 与 $p^\flat$，
+真实 tilt_uniformizer_pow_eq_mul_unit 给 $(\pi^\flat)^e=p^\flat x$，
+$x$ 是 tilt 单位；$c_\pi(g)$ 是相对于兼容单位根的 Kummer 指数。
+逐级取 $p^n$ 次根并比较 Galois 比值，
+$x$ 的指数为 $e c_\pi(g)-c_p(g)$。
+若真实 unit log $b=\log[x]$ 满足
+$\varphi(b)=pb$、$\sigma_g(b)-b=(e c_\pi(g)-c_p(g))t$，
+则原 $L$ 的平移 $c_p(g)t$ 与之相加，
+得到第376章 $c(g)=e c_\pi(g)$。
+FixFlat 上 $\pi^\flat$ 的兼容根均固定，故 $c_\pi(g)=0$，
+使用兼容单位根的精确阶数。保留真实 unit log 存在性。
+为构造模 $\operatorname{Fil}^m$ 的 $S$ 元，取第355章近似根
+$q\equiv p^M X\bmod E$，$q$ 在 quotient 中 Galois 固定。
+$q$ 在 $S[1/p]/(E^m)$ 为单位：模 $E$ 对应非零域元，
+再用幂零理想提升可逆性。清分母取 $r\in S,N$ 使
+$qr\equiv p^N\bmod E^m$。令 $w=(p^MX-q)r\in(E)$。
+在 $B_{\rm dR}^+/(e_{\rm dR}^m)$ 中（$e_{\rm dR}$ 为 $E$ 的像），
+$A=p^{-N}w$ 的像为 $p^M X/q-1$。
+因 $q$ 固定，且 $\sigma(X)=X\eta_g$，有
+$1+\sigma(A)=(1+A)\eta_g$；$\eta_g-1$ 在幂零理想中。
+在任意 $\mathbb Q$ 代数及 $I^m=0$ 的理想上，
+截断 log $\log(1+a)=\sum_{j=1}^{m}(-1)^{j-1}a^j/j$
+满足乘法转加法。证明可在 $\mathbb Q[[x,y]]$ 对
+$\log((1+x)(1+y))-\log(1+x)-\log(1+y)$ 分别求形式偏导，
+均为0，常数项为0，再模总次数 $m$ 取值。
+故 $\sigma\log(1+A)-\log(1+A)=\log\eta_g=c_\pi(g)t$
+在该商中成立（最后等号是实际 galois_factor_tilt_log_bdRPlus 输入）。
+取 $d_m=p^m/m!\in\mathbb Z_p$，定义
+\[
+ s=e d_m\sum_{j=1}^{m}(-1)^{j-1}
+ (m!/j)\,w^j p^{N(m-j)} .
+\]
+则 $s\in ES$，且在 quotient 中为 $e p^{m+Nm}\log(1+A)$；
+故 $\sigma(s)-s\equiv p^{m+Nm}c(g)t\bmod\operatorname{Fil}^m$。
+$m=0$ 平凡。此恢复源的统一指数与真实多项式。
+固定 ExistsLogUniformizerTiltBdRPlusCocycle.lean：
+用 $B_{\rm st}\to B_{\rm dR}$ 送 $L+b$ 得 $y$，
+其 Galois 差在 $\operatorname{Fil}^1$。
+实际 const_of_invariant_mod 给 $k_0\in K$ 使 $\lambda=y-k_0\in\operatorname{Fil}^1$，
+并保持 $\sigma\lambda-\lambda=c(g)t$。
+上述 $s-p^k\lambda$ 属于 $\operatorname{Fil}^1$，模 $\operatorname{Fil}^m$ 固定；
+再次用该定理，常数修正属于 $K\cap\operatorname{Fil}^1=0$，
+故 $s\equiv p^k\lambda\bmod\operatorname{Fil}^m$。
+这给源 log 的精确逼近机制，仍以真实过滤不变量定理、
+$B_{\rm st}$ 嵌入和 unit log 为输入。
+
+\chapter{幂零指数、统一分母及带 cocycle 的 coboundary}
+\label{ch:sst-exp-378}
+固定 EcoefQNormLe.lean、SemistableInvariantBdRPlusBasisApprox.lean、
+SemistableExpCocycleCoboundaryModFil.lean。
+对 $\mathbb Q$ 代数中 $M_n^d=0$，定义
+$\mathcal E(x)=\sum_{j<d}x^jM_n^j/j!$。
+二项式定理及 $M_n^j=0$ ($j\ge d$) 给
+$\mathcal E(x+y)=\mathcal E(x)\mathcal E(y)$，
+特别逆矩阵为 $\mathcal E(-x)$，$d=0$ 时为空矩阵。
+令 $a=v_p(d!)$、$k_0=a+kd$。
+$i<d$ 时 $v_p(i!)\le a$，故
+$p^{k_0}/(i!p^{ki})$ 属于 $\mathbb Z_p$。
+实际 $\operatorname{ecoef}$ 的截断分支于是取真值。
+从而 $\kappa_g^{(0)}=p^{k_0}\mathcal E(p^{-k}c(g)t)$
+在 $A_{\rm cris}$ 中有整数多项式表达，
+FixFlat 上为 $p^{k_0}I$。这里不要求 $d!$ 为 $p$ 进单位。
+在 $B_{\rm dR}^+$ 取 $\Lambda_0=\mathcal E(-p^{-k}\lambda)$，
+用第376章 Galois 律及 $\sigma\lambda=\lambda+c(g)t$，
+直接得 $\rho(g)\sigma_g(U\Lambda_0)=U\Lambda_0$，
+且 $\Lambda_0^{-1}=\mathcal E(p^{-k}\lambda)$。
+给定 $m$，取第377章 $s\in ES$ 及 $b$ 使
+$s\equiv p^b\lambda\bmod\operatorname{Fil}^m$，
+令 $h=a+(b+k)d$。定义
+\[
+ \Lambda=p^h\mathcal E(-p^{-(b+k)}s),\qquad
+ \Lambda'=p^h\mathcal E(p^{-(b+k)}s).
+\]
+由相同估计系数在 $S$，且 $\Lambda\Lambda'=p^{2h}I$、
+$\Lambda\equiv p^h I\bmod E$。
+评价后 $\Lambda\equiv p^h\Lambda_0\bmod\operatorname{Fil}^m$，
+因为两个指数变量之差在该理想，有限多项式差亦然。
+再用 Galois 同余 $\sigma(s)-s\equiv p^bc(g)t$，
+在 quotient 中指数相加给
+$\kappa_g^{(0)}\sigma_g(\Lambda)=p^{k_0}\Lambda$。
+这恰是第369章原始 log 条件，不是普通不变提升。
+真实 $\kappa_g^{(0)}$ 先在 Acris 定义，再通过 period 环同态运输到 quotient；
+以上等式不声称在 Acris 中不经 filtration 就精确成立。
+
+\chapter{Hodge 适配格及 twisted modification 的稳定估计}
+\label{ch:sst-modification-379}
+固定 ExistsHodgeBasisDeRhamLattice.lean。
+在 de Rham 不变空间 $D$ 上取有限维递减、穷尽、分离的整数过滤。
+有限维性使过滤在两端稳定为全空间和零：否则各级维数稳定
+但交非零或并不满。逐级选相邻子空间补基，得适配基 $v_i$，
+其跳跃 $h_i$，且 $\operatorname{Fil}^a D$ 由 $h_i\ge a$ 的基向量张成。
+在真实 filtered comparison 为严格同构的条件下，
+$B_{\rm dR}^+$ 格由列 $e_{\rm dR}^{-h_i}v_i$ 生成。
+因为真实 filtered comparison 给任意整向量为有限和
+$\sum b_r z_r$，$z_r$ 不变且在 $\operatorname{Fil}^{k_r}$，
+$b_r\in\operatorname{Fil}^{-k_r}$；展开 $z_r$ 的适配基，
+非零系数要求 $h_i\ge k_r$，故对应系数在
+$\operatorname{Fil}^{-h_i}$。反向由乘法 filtration。
+这说明适配列构成整格基（线性独立由 period 比较）。
+真实源 Hodge 数据的存在还需要 invariants、filtered comparison
+及其坐标同构，不能由过滤维数直接假设。
+固定 ExistsTwistedModificationAtE.lean 与 ExistsModificationOfFiltration.lean。
+用第378章 $\Lambda_0$，$Q_0=U\Lambda_0$ 为不变可逆基。
+与 Hodge 不变基 $Q_H$ 的比 $c=Q_0^{-1}Q_H$ 在 $GL_d(K)$。
+取足够大 $N$，包括 $U,U^{-1}$ 的 pole 界 $M$、
+Hodge 跳跃界及第380章 Acris 提升阈值。
+源对 $Q_0$ 应用 modification，构造 $X_0,X'_0\in S$，
+$X_0X'_0=p^{c_2}E^{2N}I$，
+$Q_0 X_0,X'_0Q_0^{-1}\in\operatorname{Fil}^N$。
+实际 modification 用 $K$ 整数坐标矩阵的 prism 兼容近似、
+$E^{N-h_i}$ 列缩放和 Eisenstein 格基（尚需完整审其存在）。
+代数估计为：若 $U_0C$ 第 $i$ 列在 $\operatorname{Fil}^{h_i}$，
+且 $s-p^a C$ 项在 $\operatorname{Fil}^{2N}$、
+$U_0$ 项在 $\operatorname{Fil}^{-N}$，
+则 $U_0s\operatorname{diag}(E^{N-h_i})$ 项在 $\operatorname{Fil}^N$；
+误差阶至少 $-N+2N+N-h_i\ge N$。
+源的格基关系
+$X_0=s\operatorname{diag}(E^{N-h_i})Q+E^{2N}R$
+使正向估计成立。
+反向用真实 $s\operatorname{diag}(E^{N-h_i})=p^{-c_2}X_0 Q'$ 的
+相应格关系（仅在 $S[1/p]$ 中读），结合 $X'_0X_0=p^{c_2}E^{2N}I$，
+得到每列 $X'_0s$ 阶数至少 $N+h_i$，
+再乘适配逆矩阵的第 $i$ 行阶数 $-h_i$，即得所需反向阶数。
+在此未断言所有 prism 之间的 no-pole 条件已证明，
+实际该条件由 breuilKisin_changeOfBasis_no_pole_at_E 提供。
+现在以第378章取 $\Lambda,\Lambda'$ 逼近 $p^h\Lambda_0$，
+精度 $N+M$，令 $D=\Lambda-p^h\Lambda_0$，
+$X=\Lambda X_0$、$X'=X'_0\Lambda'$。
+则 $XX'=p^{2h+c_2}E^{2N}I$。
+$UX=p^hQ_0X_0+UDX_0$，两项均在 $\operatorname{Fil}^N$。
+反向利用
+$p^h\Lambda'=p^{2h}\Lambda_0^{-1}-\Lambda'D\Lambda_0^{-1}$，
+右乘 $U^{-1}$、左乘 $X'_0$，得到
+$p^h X'U^{-1}=p^{2h}X'_0Q_0^{-1}
+-X'_0\Lambda'DQ_0^{-1}$。
+若 $Q_0^{-1}$ pole 不超过 $M$（$\Lambda_0^{-1}$ 整，故由 $U^{-1}$ 保证），
+误差阶至少 $N$。$p$ 在 $B_{\rm dR}^+$ 为单位，消去得到反向结论。
+这是实际 twisted modification 的稳定性证明；
+保留基本 Eisenstein 格基、prism 兼容提升和真实比较输入。
+
+\chapter{Acris 原始矩阵拼合与晶体闭性剩余义务}
+\label{ch:sst-assembly-380}
+固定 SemistablePeriodsOverAcris.lean、BcrisPeriodMatrixOverAcris.lean、
+ExistsSemistableLatticePeriodsAcris.lean。
+在真实 $B_{\rm cris}=A_{\rm cris}[1/t]$ 及单射模型下，
+有限矩阵 $U,U'$ 的各项可由同一个 $t^{N_0}$ 清分母。
+对 $N\ge N_0$ 取 $Z=t^NU,Z'=t^NU'$ 的 Acris 提升。
+由单射，$ZZ'=t^{2N}I$。
+第376章 $p^{c_1}\varphi(U)=UF$ 给
+$t^Np^{c_1}\varphi(Z)=\varphi(t)^NZF$；
+第378章 $\kappa_g^{(0)}$ 的表达给
+$t^Np^{k_0}\rho(g)\sigma_g(Z)=\sigma_g(t)^NZ\kappa_g^{(0)}$。
+第379章 $UX,X'U'$ 在 $\operatorname{Fil}^N$，
+乘 $t^N$ 得 $ZX,X'Z'$ 在 $\operatorname{Fil}^{2N}$。
+由第378章 $\kappa_g^{(0)}$ 在 FixFlat 上的值及 log 同余，
+实际 ExistsSemistableLatticePeriodsAcris 的九个条件获得
+明确的条件式证明机制，接第369章 WSeed 组装。
+源先选择 $U,U'$ 及 $N_0$，后选择足够大 $N$ 的修改格，
+并非先选 $N$ 再要求它足以清除未知矩阵的分母。
+晶体分支实际 ExistsTrivialCocycleCrystallinePeriodData.lean
+由 Seed 取 $\kappa=I,\Lambda=I$（$k=0$），
+原 prism no-pole 条件评价到圆盘后消去 $p^k$（单位），
+给 WSeed，无须把非晶体的 log 数据强行设零。
+本轮真实 semistable 原始矩阵的代数组装与 Gauss 范数机制已贯通，
+但整个 closedness 仍须独立验证：
+stRegular、Kummer 非 coboundary、真实 $B_{\rm st}$ 不变量及 $B_{\rm dR}$
+filtered comparison、unit log 与常数修正定理、
+未分歧系数匹配、Eisenstein 格基和 prism no-pole、
+Acris/Bcris/BdR 基础模型及非齐次 OE 下降。
+后续应针对这些具体叶作核验，避免重复撰写已恢复的代数后段。
+权一几何、HTRichEx、严格 Siegel--Weil 局部首项、VWin 和最终公理依赖
+仍未闭合。第211章等秩反例保留，未确认最终传递依赖。
+未执行独立 Lean kernel replay，未确认 XeLaTeX 全量编译，
+最终 GRH 尚未独立证明。

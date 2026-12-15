@@ -1,0 +1,93 @@
+% 第二十八批；PNTExplLF.lean 固定 blob 18e0d2bf01a9ab9b4a8da299cdda850d09a0d7e4。
+\chapter{去极点函数的增长、逆界与右侧对数导数}
+\label{ch:expl-lf-analytic-95}
+\begin{auditnote}
+本章对固定 Lean 的 \texttt{exLF\_growth}、\texttt{exLF\_lower} 和
+\texttt{PNTExplNeg} 中使用的 \texttt{l\_log\_deriv\_right}
+给出直接数学证明。引用通常的 Dirichlet $L$ 函数解析延拓、Euler 乘积、
+绝对收敛级数微分与 Abel 求和；不声称重放 Lean。
+\end{auditnote}
+\section{非主特征与周期和}
+令 $M\ge1$，$\chi$ 为模 $M$ 特征，$\sigma=\Re s$。
+定义 $f_\chi=\mathrm{exLF}_\chi$：非主时为 $L(s,\chi)$，
+主时为 $(s-1)L(s,\chi)$ 的可去延拓。
+非主特征在一个完整周期上的和为零：选择单位 $b$ 使
+$\chi(b)\ne1$，乘 $b$ 置换剩余类，因此周期和乘 $\chi(b)$
+不变，只能为零。于是 $A_\chi(x)=\sum_{n\le x}\chi(n)$ 满足
+$|A_\chi(x)|\le M$。对 $\sigma>1$，Abel 求和后令上端趋于无穷，
+\[
+ L(s,\chi)=s\int_1^\infty A_\chi(u)u^{-s-1}\,du.
+\]
+右侧在 $\sigma>0$ 局部一致收敛且全纯，故由恒等定理仍等于
+解析延拓。对 $\sigma\ge1/2$，
+\[
+ |L(s,\chi)|\le M|s|/\sigma\le2M|s|.
+\]
+局部一致收敛可在任意紧集上用 $u^{-1-\sigma_*}$ 控制，
+其中 $\sigma_*>0$ 为紧集的最小实部。
+
+\section{主特征有限坏素因子及统一常数}
+在 $\sigma>1$，Euler 乘积给出
+$L(s,\chi_0)=\zeta(s)P_M(s)$，其中
+$P_M(s)=\prod_{p\mid M}(1-p^{-s})$；恒等式按亚纯延拓成立。
+对 $\sigma\ge1/2$，
+\[
+ |P_M(s)|\le\prod_{p\mid M}(1+p^{-\sigma})
+ \le\prod_{p\mid M}p\le M.
+\]
+空乘积为一，故 $M=1$ 也无例外。
+从 $\sum_{n\le u}1=\lfloor u\rfloor$ 的 Abel 公式得
+\[
+ \zeta(s)=\frac{s}{s-1}-s\int_1^\infty\{u\}u^{-s-1}\,du.
+\]
+等式先在 $\sigma>1$ 成立，再延拓至 $\sigma>0$、$s\ne1$；
+乘 $s-1$ 后在 $1$ 处补值一。故对 $\sigma\ge1/2$，
+\[
+ |(s-1)\zeta(s)|\le |s|+2|s||s-1|
+ \le3(1+|s|)^2.
+\]
+主字符 $f_{\chi_0}(1)=P_M(1)=\prod_{p\mid M}(1-1/p)>0$。
+两种字符统一得到
+\[
+ \boxed{|f_\chi(s)|\le 6M(1+|s|)^2\qquad(\Re s\ge1/2).}
+\]
+即第92章 (92.1) 可取明确的 $C_g=6$；无任何零域猜想作为输入。
+
+\section{Euler 逆级数与下界}
+在 $\sigma>1$，Euler 乘积绝对收敛且非零；其倒数有绝对收敛展开
+$1/L(s,\chi)=\sum_{n\ge1}\mu(n)\chi(n)n^{-s}$。
+用单调积分比较，
+\[
+ |1/L(s,\chi)|\le \zeta(\sigma)
+ \le 1+\int_1^\infty u^{-\sigma}du
+ =\frac{\sigma}{\sigma-1}.
+\]
+两侧严格正，取倒数得 $|L(s,\chi)|\ge(\sigma-1)/\sigma$。
+主特征再乘 $|s-1|$，非主乘一，统一为
+\[
+ \boxed{|f_\chi(s)|\ge
+ \min(1,|s-1|)\frac{\sigma-1}{\sigma}.}
+\]
+尤其 $|f_\chi(101/100+it)|\ge1/10100$，补齐第92章 (92.2)。
+
+\section{右半平面的负对数导数}
+Euler 乘积在 $\sigma>1$ 局部一致绝对收敛，逐项对数微分给出
+$-L'/L(s,\chi)=\sum_{n\ge1}\Lambda(n)\chi(n)n^{-s}$。
+绝对值至多 $-\zeta'(\sigma)/\zeta(\sigma)$。
+对每个整数 $n\ge2$ 及 $u\in[n-1,n]$，
+$n^{-\sigma}\le u^{-\sigma}$，且 $\log n\le\log u+\log2$，
+故
+\[
+ -\zeta'(\sigma)=\sum_{n\ge2}\log n\,n^{-\sigma}
+ \le\int_1^\infty (\log u+\log2)u^{-\sigma}du
+ =\frac1{(\sigma-1)^2}+\frac{\log2}{\sigma-1}.
+\]
+另一方面 $\zeta(\sigma)\ge\int_1^\infty u^{-\sigma}du
+=1/(\sigma-1)$。相除得到对全部模数及全部 $\sigma>1$ 的统一界
+\[
+ \boxed{\left|-\frac{L'}L(s,\chi)\right|
+ \le\frac1{\sigma-1}+\log2.}
+\]
+因此第93、94章的 $C_R,C_3$ 均可取 $\log2$。这里不能
+仅凭 $|\Lambda(n)|\le\log n$ 就宣布一阶极点界；
+关键是利用 $\zeta$ 的对数导数及其分母。

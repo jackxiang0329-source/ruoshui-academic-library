@@ -1,0 +1,98 @@
+name: 高等数学上册500题编译
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gaoshu-upper-final-500/**'
+      - '.github/workflows/gaoshu-upper-final-500.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gaoshu-upper-final-500-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  runner-health:
+    name: 最小运行器诊断（不检出源码）
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: 运行器启动与基础工具检查
+        run: |
+          echo "runner started"
+          uname -s
+          python3 --version
+  structure:
+    name: 500题结构与索引一致性
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: gaoshu-upper-final-500
+    steps:
+      - uses: actions/checkout@v4
+      - name: 原始源码与生成正文逐字核对
+        run: |
+          python3 assemble.py --check
+          python3 verify_topics.py --check
+  mathematics:
+    name: 重点数学答案符号抽检
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: gaoshu-upper-final-500
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 安装 SymPy
+        run: python -m pip install 'sympy==1.14.0'
+      - name: 全量历史数学回归
+        run: python verify_all_math.py
+  build:
+    name: 全书 XeLaTeX 中文编译
+    needs: [structure, mathematics]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: gaoshu-upper-final-500
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装中文 LaTeX 环境
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-publishers fonts-noto-cjk fonts-texgyre fonts-arphic-gkai00mp poppler-utils python3-venv
+      - name: 环境诊断
+        run: |
+          mkdir -p "$HOME/texmf/fonts/opentype/tex-gyre"
+          find /usr/share/fonts -type f -name 'texgyre*.otf' -exec cp {} "$HOME/texmf/fonts/opentype/tex-gyre/" \;
+          kpsewhich texgyreheros-regular.otf
+          xelatex --version
+          kpsewhich ctexbook.cls
+          kpsewhich draftwatermark.sty
+          kpsewhich elegantbook.cls
+          fc-list :lang=zh | head -10 || true
+      - name: 正式 ElegantBook 构建及日志检查
+        run: |
+          python3 build_book.py
+          pdfinfo build/elegantbook/main.pdf
+      - name: 检查实际 PDF 题号导航
+        run: |
+          python3 -m venv build/pdf-check-env
+          build/pdf-check-env/bin/python -m pip install 'PyMuPDF==1.26.7'
+          build/pdf-check-env/bin/python verify_pdf.py build/elegantbook/main.pdf > build/elegantbook/navigation.txt
+          cat build/elegantbook/navigation.txt
+      - name: 保存 PDF 与日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaoshu-upper-final-500
+          path: |
+            gaoshu-upper-final-500/build/elegantbook/main.pdf
+            gaoshu-upper-final-500/build/elegantbook/main.log
+            gaoshu-upper-final-500/build/elegantbook/build-result.json
+            gaoshu-upper-final-500/build/elegantbook/navigation.txt
+          if-no-files-found: warn

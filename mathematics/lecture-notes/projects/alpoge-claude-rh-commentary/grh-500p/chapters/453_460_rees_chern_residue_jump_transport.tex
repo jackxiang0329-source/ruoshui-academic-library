@@ -1,0 +1,279 @@
+% Batch 76: Rees descent, top Chern residue and jump transport.
+\chapter{UpTo 比较的复合、消去与统一指数}
+\label{ch:rees-upto-453}
+固定 ZariskiEtaleLifting/FRiCalc.lean、FChart.lean、FGlob.lean、SubsingletonH.lean。
+对交换环 $R$ 上线性映射 $f:M\to N$，记
+$U_s(f)$ 为 $s\ker f=0$ 且 $sN\subset\operatorname{im}f$。
+若 $U_s(f),U_t(g)$，则 $U_{st}(gf)$：
+$gf(x)=0$ 给 $tf(x)=0$，再给 $stx=0$；
+对任意 $z$ 取 $y$ 使 $g(y)=tz$，取 $x$ 使 $f(x)=sy$，
+则 $gf(x)=stz$。
+若 $U_s(f),U_t(gf)$，则 $U_{st}(g)$：
+$g(y)=0$ 时取 $f(x)=sy$，得 $gf(x)=0$，
+故 $tx=0$，从而 $sty=0$；
+$t z$ 已在 $\operatorname{im}(gf)$，所以 $stz$ 在 $\operatorname{im}g$。
+若 $U_s(g),U_t(gf)$，则 $U_{st}(f)$：
+$f(x)=0$ 给 $tx=0$；
+任意 $y$ 取 $x$ 使 $gf(x)=tg(y)$，
+则 $g(f(x)-ty)=0$，故 $sf(x)=sty$。
+并且 $U_s(f)$ 蕴含 $U_{st}(f)$ 对任意 $t$。
+这些是 FRiCalc.ri\_calc 所用的 UpTo 代数规律，
+不要求 $s,t$ 正则、非零或可逆。
+若 $s=1$，$U_1(f)$ 等价于双射。
+令 RI(s,n) 表示每个 $j\le n$ 上的 $U_s$。
+局部 RI 可按上述规律扩大指数，源 ri\_pow 使用 $a\le b$、
+$s^b=s^a s^{b-a}$。
+FChart 将覆盖图对象送入非空指标子集偏序，
+用 Onto 的全忠实与本质满射建立结构箭头范畴等价；
+P.rel 提供指数 $2j+3$ 的上同调下降，
+再用 $s^{2n+3}=s^{2j+3}s^{2(n-j)}$。
+FGlob 先限制到覆盖对象子范畴，两个全局限制 RI(1,n)
+与上述结果复合并消去，仍为 RI($s^{2n+3}$,n)。
+SubsingletonH.global\_of 对所有 $d'\le d$ 取局部次数 $j+1$
+的界 $N_{d'}$，设 $A=\max_{0\le d'\le d}N_{d'}$，
+所有非空交的局部维数至多 $d$，故可统一扩大至 RI($X^A,j+1$)。
+由 FGlob 得 RI($X^{A(2j+3)},j$)。
+因此界 $N=A(2j+3)$ 不依赖约化层 $n$、具体模型或局部交。
+但 Local 的真实证明需 P.glue、etale lift、平坦除幂扩张、
+tower/thick actions、theta、local\_ni 及 descent；
+$2j+3$ 本身来自 P.rel，而非本章的复合公式。
+
+\chapter{Rees 降阶的核消灭与滤过满射}
+\label{ch:rees-down-454}
+固定 BlockDecomposition/CmpPutSucc.lean、FReesDown.lean、
+SubsingletonH.lean。设 $\Phi$ 为复形的滤过，
+$F^0A=A$，$\mu F^rA\subset F^{r+1}A$。
+源 Rees 使用逐层坐标，$X$ 的作用满足
+$\operatorname{cmp}_{r+1}(Xz)=\mu\operatorname{cmp}_r(z)$。
+不要求每个 Rees 元仅有限个非零坐标。
+$\operatorname{put}$ 将普通复形元素置于第0坐标，其余为0；
+$\operatorname{cmp}_r$ 取第 $r$ 坐标在普通复形中的像。
+二者均与微分及限制交换。
+归纳得 $\operatorname{cmp}_N(X^Nz)=\mu^N\operatorname{cmp}_0(z)$。
+设 $f$ 为限制链映射，$U_{X^N}(H^j(f_{\rm Rees}))$。
+若 $[z]\in\ker H^j(f)$，则 $fz$ 为边界，
+故 $f_{\rm Rees}\operatorname{put}z$ 是边界。
+于是 $X^N\operatorname{put}z$ 是 Rees 边界，
+取第 $N$ 坐标得 $\mu^Nz$ 是普通边界，
+故 $\mu^N[z]=0$。
+反之对任意目标闭元 $w$，其 $\operatorname{put}w$ 为闭元；
+Rees 的余核消灭给闭元 $Z$，使
+$f_{\rm Rees}Z-X^N\operatorname{put}w=dB$。
+取第 $N$ 坐标，得
+$f\operatorname{cmp}_N Z-\mu^N w=d\operatorname{cmp}_N B$。
+且 $\operatorname{cmp}_N Z$ 来自 $F^NA$ 的闭元，
+因其微分在 $A$ 中为零且 $F^NA\hookrightarrow A$ 单射。
+故
+\[
+ \mu^N\ker H^j(f)=0,\qquad
+ \mu^NH^j(A')\subset
+ H^j(f)(\operatorname{im}(H^j(F^NA)\to H^j(A))).
+\]
+次数0的边界为零，应将上述边界见证解释成零而非负次原像。
+无需假设滤过完备、分裂或逆极限正合。
+这恢复 ReesDown.main 与 rees\_down 的两部分。
+SubsingletonH.level\_pos 再以 transfer 的自然同构运输结论；
+零约化层的复形为零，level\_zero 单独处理。
+从 RI 到 shifted pd 比较的 CmpPutrNe 尚须进一步核实，
+不能把本章第0层公式直接视为所有滤过起点的证明。
+
+\chapter{除幂首阶的 Chern cocycle 与选择无关性}
+\label{ch:chern-cocycle-455}
+固定 HodgeTateResidues/DlogClassExistsUnique.lean、
+ClsZeroOfRep.lean。设 $J$ 有除幂，$F^1=J$，
+$F^2$ 包含 $J^2$。对 $u\in1+J$ 的单位，
+$\lambda(u)=[u-1]\in F^1/F^2$。
+由 $uv-1=(u-1)+(v-1)+(u-1)(v-1)$，
+$\lambda(uv)=\lambda(u)+\lambda(v)$，
+$\lambda(u^{-1})=-\lambda(u)$。
+若 $ab=cd$，则 $\lambda(c)-\lambda(b)+\lambda(d)-\lambda(a)=0$。
+若 $r'c=rab$，则
+$\lambda(b)-\lambda(c)+\lambda(a)=\lambda(r')-\lambda(r)$。
+分别恢复源 four、five；不依赖特征0或对数收敛。
+对 cone lift $\Lambda$ 的乘法障碍 $r_\sigma$，
+按四面相容式 $r_3r_1=r_0r_2$
+（在同一目标环中经结构映射运输），
+取 $\lambda$ 后得
+$\lambda(r_0)-\lambda(r_1)+\lambda(r_2)-\lambda(r_3)=0$。
+故 $fz(\Lambda)$ 是2-闭元。
+两个 lift 的障碍关系
+$r'c=rab$ 给出1-上链 $\epsilon$ 的余边界等于
+$fz(\Lambda')-fz(\Lambda)$，于是同调类相等。
+真实 $r_i$ 与 $\epsilon$ 的单位提升、闭性和关系
+来自 ConeZcoc/ConeZcls，不能只由此首阶计算保证。
+源 lift\_ex 在每个对象上选择局部线丛截面，
+再沿每个箭头选择单位提升；需要覆盖及单位可提升。
+restriction\_open\_cover\_bijective 给双射
+$H^{1,2}(X)\to H^{1,2}(\text{覆盖子范畴})$，
+取任一 lift 的 $cz$ 的唯一逆像，得到 dlog 类；
+其他局部 lift 经因子分解、限制函子性及 cz\_eq
+给相同代表。唯一性由该限制单射及 rep\_uniq。
+这不是假定 Chern 类存在后证明其唯一，
+而是以真实覆盖双射及单位提升为输入同时构造存在和唯一。
+
+\chapter{顶次滤过消失与 de Rham 非消失的传递}
+\label{ch:chern-ktop-456}
+固定 DlogClassExistsUnique.lean 的 kTop、pow\_rep，
+ClsZeroOfRep.lean、PowKPull.lean、
+IsFirstChernDeRhamUnique.lean。
+抽象设 $C^\bullet$ 有乘法滤过 $F^aC^\bullet$，
+$F^aF^b\subset F^{a+b}$ 且 $F^{d+1}C^\bullet=0$。
+若 $z\in F^1C^2$ 为闭元，$[z]$ 在普通同调中表示 $c'$，
+其首阶类 $\bar z$ 表示 Hodge 类 $c$，
+则 $z^{\cup d}$ 在 $F^dC^{2d}$ 中闭，
+且代表 $c'^d$ 的限制与 $c^d$ 的限制；
+对 $d=0$ 为单位闭元。归纳只用 cup 自然性、
+微分 Leibniz 律及滤过乘法相容。
+若 $c^d=0$，则在 $F^d/F^{d+1}$ 的代表是边界。
+由于 $F^{d+1}=0$，该商到 $C$ 的包含为链映射，
+故 $z^{\cup d}$ 在普通同调中也为零。
+一般若 $F^{d+1}\ne0$，由 graded 类为零
+仅得同调类落在更深滤过像，不能直接断言普通类为零。
+实际 kTop 先取 de Rham Chern 类 $c'$，
+powK\_ne\_zero 给 $c'^d\ne0$。
+选择 KS $q(d+1)$ 覆盖子范畴及其 nilpotence，
+取同一 cone lift 的截断对数 $z$；
+plog\_sub 保证它与 $r-1$ 的首阶类一致。
+pow\_rep 给 Hodge 幂代表，powK\_pull 给普通幂代表。
+cls\_zero\_of\_rep 在分母理想为零时推出普通类为零；
+最后 k\_iso\_pf 的限制单射将此运回全局，
+与 powK\_ne\_zero 矛盾。
+明确此处只需限制的单射，不需由 graded 分解假设 Hodge--de Rham 退化。
+真实 k\_iso\_pf、KS 的覆盖及 nilpotence 仍需独立检查。
+
+\chapter{de Rham 顶次非消失的对数 Jacobian}
+\label{ch:chern-jacobian-457}
+固定 ConeSectionRestriction/PowTop.lean、PowKNeZeroOf.lean。
+powK\_ne\_zero\_main 调用 powK\_ne\_zero\_of，
+输入 geo\_setup、resid\_alg、firstChern\_local\_exact。
+$d=0$ 调用 oneK\_ne\_zero；$d=n+1>0$ 的分支反设顶次幂为零。
+几何输入给 $d+1$ 个同次齐次截面、仿射交、
+代数独立的单位坐标 $t_1,\ldots,t_d$、对偶导数 $D_i$，
+及各交上的有限生成整子代数。
+取相邻比值 $g_1=t_1^{-1}$、
+$g_i=t_{i-1}/t_i$ ($2\le i\le d$)。
+因 $D_k(t_i)=\delta_{ki}$ 且 $D_k(t_i^{-1})=-t_i^{-2}\delta_{ki}$，
+矩阵 $M_{ki}=g_i^{-1}D_k(g_i)$ 只有对角及上邻对角非零：
+$M_{ii}=-t_i^{-1}$，
+$M_{i-1,i}=t_{i-1}^{-1}$ ($i>1$)。
+因此
+\[
+ (\prod_i g_i)^{-1}\det(D_k(g_i))_{ki}
+   =\det M=(-1)^d\prod_i t_i^{-1}.
+\]
+不要求微分算子在整个扩域上先验交换；此计算只用给定坐标导数。
+源 dlog\_ratios 允许整体符号；符号可吸收到加法子空间。
+真实 powK\_ne\_zero\_of 用 local exactness 得各片1-上链，
+其相邻差为闭元并由 dlog 表示；
+cech\_top\_rel 用所有非空交的 graded 消失条件
+（次数与权不同及权超维数消失）取得相对表示，
+cone\_transfer 与 jacSpan\_le 将其运输为
+\[
+ \prod_i t_i^{-1}=\sum_{j=0}^d x_j+
+     \sum_{i=1}^d(-1)^{i-1}D_i(\eta_i).
+\]
+其中 $x_j$ 和 $\eta_i$ 分别属于实际 Jacobian 张成子空间。
+本章严格计算 determinant 及定位从零类到此式的证明义务；
+未从普通 Cech 覆盖直接假定 cech\_top\_rel 或 cone\_transfer。
+
+\chapter{有限扩域迹与留数矛盾}
+\label{ch:chern-residue-458}
+固定 ConeSectionRestriction/ResidStmt.lean 的 resid\_alg。
+设 $R$ 为特征0域 $K$ 上整环，
+$t_i$ 为代数独立单位，$F=K(t_1,\ldots,t_d)$，
+$L=\operatorname{Frac}R$。源 fldF\_findim 由有限生成整扩张
+及分式域覆盖得到 $[L:F]=m<\infty$。
+其代数机制：有限生成整代数作为底环模有限，
+局部化到分式域后是有限维整环，因非零元素乘法单射即满射，
+故为域；分式覆盖使该域等于 $L$。
+对 Laurent 多项式定义 $\operatorname{Res}$ 为
+$t_1^{-1}\cdots t_d^{-1}$ 的系数。
+它在目标单项式上为1，在任何 $\partial_i f$ 上为0：
+只有 $t_i$ 的原指数为0时微分后指数才为 $-1$，
+但系数乘原指数0，故该项为0。
+这个初等事实不自动给任意分式环的全局留数泛函；
+源 res\_R 提供更强的实际映射及消失条件。
+有限扩张迹满足 $\operatorname{Tr}_{L/F}(a)=ma$ ($a\in F$)，
+因为乘 $a$ 的算子在任意 $F$ 基上为 $aI_m$。
+源 trace\_chart 对每个缺一指标交建立扩大的 chart 代数、
+整性与分式域覆盖，运输 $x_j$ 的迹至留数为零的子空间；
+$j=0$ 使用无穷远坐标和 Jacobian 因子
+$-t_1^{-(d+1)}$，其余片用 torusS\_loc。
+对 $D_i(\eta_i)$，trace\_deriv 使迹与导数交换，
+再用 res\_R 的导数消失。
+因此对第457章等式先取迹，后取留数，得
+$m\operatorname{Res}(\prod_i t_i^{-1})=0$，即 $m=0$ 于 $K$。
+然而 $m\ge1$ 且 $\operatorname{char}K=0$，矛盾。
+注意不能省略迹传递的 Jacobian 子空间条件；
+仅知 $x_j\in R$ 不能保证其迹的留数为零。
+此处完成 resid\_alg 的条件式矛盾机制，
+未独立重证 chart\_ext、trace\_chart、res\_R 及无穷远坐标消失。
+
+\chapter{Hodge 出现向局部 Galois 特征权的传递}
+\label{ch:jump-occ-459}
+固定 GoodCoverEigenspaces/JumpStepOf.lean、JumpOf.lean。
+源 LowData 同时含对应的两个映射、有限 etale 次数 $d_g$、
+归一因子 $m_g$、交换及 Lies 条件。
+LowHodge 从 HOcc(H,$\theta$,b) 经良好满覆盖
+送到 HOcc(low,$\theta/m$,b)，不是反方向。
+源 LowPiece 给矩阵 $A$，从 low 表示 $V_1$ 注入原表示 $V_0$，
+满足 $\rho_0(\sigma)A=A\rho_1(\sigma)$。
+对于固定 $C$ 上半线性作用和 cyclotomic 权，
+若 $v\ne0$ 满足
+$\sigma_C(v)=\chi(\sigma)^b\rho_1(\sigma)v$
+（列向量约定），且 $A$ 的系数在 $\sigma_C$ 下不变，
+则
+$\sigma_C(Av)=A\sigma_C(v)=\chi(\sigma)^b\rho_0(\sigma)Av$。
+但实际 $A$ 可取 $\overline{\mathbb Q}_\ell$ 系数，
+并不必逐个被整个 Galois 群固定；
+这里的公式只能在系数兼容的模型中使用。
+源 HTOcc 有自身系数域和子群见证，须用 OccMove.holds，
+不能以一般半线性向量计算替代实际定理。
+类似地对有限稳定旗 $0=V_0\subset V_1\subset\cdots\subset V_m$，
+非零纯权向量取最小含它的层，
+其在相邻商中非零且满足相同特征权，
+从而在 associated graded 中出现（需作用及滤过相容）。
+这是 BlockTriangular 到块对角的抽象机制，
+并不意味着任意扩张自动分裂或纯权向量能从 graded 提升。
+源 occ\_low 通过 LocalMat、BCTower、LocE、CoverLow(HTSpecGood)
+得到局部 HTOcc，并用 fixingSubgroupEquiv 的互逆
+搬运到指定 LocBridge；所有对应的特征值、基变换与整性仍是实质输入。
+
+\chapter{JumpCore 的固定多重集、桥接与验收}
+\label{ch:jump-core-460}
+固定 GoodCoverEigenspaces/JumpOf.lean、
+JumpStepOf.lean 及 PAdicWittLattices/TraceSplitHolds.lean。
+源 jumpCore\_of 先由 JumpsEx 对 crystalline 表示取 $J$，
+随后对任意 Hodge 出现的 $b$ 证明 $(b:\mathbb Z)\in J$。
+这个量词顺序强于 $\forall b\ \exists J$；
+不可逐个权重新选择不同的跳跃多重集。
+ConjBridge 提供 $\gamma,Bw'$ 与嵌入相容；
+从 GoodAt 取 cover 与 LowData；
+LowNice、MatEx 构造低塔表示 $\rho_1$；
+LowHodge 与 occ\_low 得 HTOcc($\rho_1$,b)；
+LowPiece 注入原表示 $\rho_0$，
+OccMove 的第一部分运输到 $\rho_0$，第二部分通过 IsGr
+运输到关联分次表示 $\rho$；
+JumpOfHT2 将局部 HTOcc 送入原固定 $J$，
+使用共轭桥及诱导嵌入等式。
+源 G8.jumpStep\_of 首先由 IsMat/IsGr 及 CrysStep 得 crystalline 输入，
+再调用 JumpCore；末尾仅将整数权见证 $j=b$ 替换为 $b$。
+实际 G3.jumpStep\_of 在 TraceSplitHolds.lean
+装配 HTSpecGood 与 13 个接口：
+LowNice/LowHodge/LowPiece/MatEx/LocalMat/CoverLow/
+BridgeInt/BCTower/LocE/OccMove/JumpsEx/ConjBridge/JumpOfHT2，
+再以 CrysStep 汇合。
+不能把 JumpsEx 的存在视为自动 Hodge 权包含，
+也不能把多重集的逐元素包含升级为重数不等式；
+例如 $J=\{1\}$ 已满足两次同为1的成员断言，
+却不能容纳重数2的多重集包含。
+本批完成 Rees 下降、Chern 首阶 cocycle、
+顶次滤过传递、Jacobian 与迹留数的条件式非消失机制，
+定位 JumpCore 的量词和实际接口。
+真实 P.rel/local\_ni、CmpPutrNe、geo\_setup、cone\_transfer、
+res\_R、trace\_chart、EtSide.dual/comp、DiagEt3/HodgeKill、
+OccMove/JumpOfHT2 的内部证明仍待审计。
+第211章反例保留，终端传递依赖未证实；
+FixK/GeoStep、Harris--Taylor、Siegel--Weil/VWin 未闭合。
+未重读原 PDF，未独立 Lean kernel replay 或确认 XeLaTeX 编译。
+本中文重构尚未独立证明 GRH。

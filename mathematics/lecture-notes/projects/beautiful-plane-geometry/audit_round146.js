@@ -1,0 +1,20 @@
+"use strict";
+// 第146轮：数字坐标直接解析，动态圆链、极坐标与显式公式独立重算。
+const fs=require("node:fs"),path=require("node:path");
+function audit(src){
+ let counts={},name="",max=0;
+ const ck=(x,y=0)=>{const e=Math.abs(x-y)/Math.max(1,Math.abs(x),Math.abs(y));if(!Number.isFinite(e)||e>2e-7)throw Error(name+": "+x+" != "+y);max=Math.max(max,e);counts[name]=(counts[name]||0)+1};
+ const ok=x=>ck(Number(x),1),add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,t)=>a.map(x=>x*t),dot=(a,b)=>a[0]*b[0]+a[1]*b[1],d=(a,b)=>Math.hypot(...sub(a,b)),mid=(a,b)=>mul(add(a,b),.5),pt=(a,b)=>{ck(a[0],b[0]);ck(a[1],b[1])},polar=(t,r)=>[r*Math.cos(t*Math.PI/180),r*Math.sin(t*Math.PI/180)],perp=(a,b,c,e)=>ck(dot(sub(b,a),sub(e,c)));
+ const parse=s=>Object.fromEntries([...s.matchAll(/\\coordinate \((\w+)\) at \(([-\d.]+),([-\d.]+)\);/g)].map(m=>[m[1],[+m[2],+m[3]]]));
+ const pts=()=>parse(src[name]),inv=(a)=>mul(a,1/dot(a,a)),tan=(a,b)=>ck(d(a.c,b.c),Math.abs(a.r+b.r));
+ name="invcircle";{const {O,U,T,Tp,X,Xp}=pts();for(const a of [O,T,X])ck(d(a,U),1);for(const [a,b] of [[T,Tp],[X,Xp]]){pt(inv(a),b);ck(b[0],.5)}perp(O,X,T,X);perp(T,Tp,Tp,Xp);ck(d(O,T)*d(O,Tp),1);}
+ name="descartes";{ok(src[name].includes("(0,{4/15}) circle ({1/15})")&&src[name].includes("(0,{2/3}) circle ({1/3})"));for(const fourth of [{c:[0,0],r:-1},{c:[0,4/15],r:1/15}]){const c=[{c:[-.5,0],r:.5},{c:[.5,0],r:.5},{c:[0,2/3],r:1/3},fourth];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)tan(c[i],c[j]);const b=c.map(a=>1/a.r);ck(b.reduce((s,x)=>s+x,0)**2,2*b.reduce((s,x)=>s+x*x,0));}}
+ name="tangentorthocircle";{const {A,B,C,U,V,W,I}=pts(),c=[{c:A,r:1},{c:B,r:2},{c:C,r:3}];for(const [i,j,t] of [[0,1,U],[1,2,V],[2,0,W]]){tan(c[i],c[j]);ck(d(c[i].c,t),c[i].r);ck(d(c[j].c,t),c[j].r);ck(d(t,I),1);perp(c[i].c,t,I,t);perp(c[j].c,t,I,t)}for(const a of c)ck(d(a.c,I)**2,a.r**2+1);ck(1,1*2*3/(1+2+3));for(const s of ["A--U--I","B--V--I","C--W--I"])ok(src[name].includes("right angle="+s));}
+ name="steinerporism";{ok(src[name].includes("({60*\\i}:2)")&&src[name].includes("2*cos(60*\\i)-.5")&&src[name].includes("\\xx*\\xx+\\yy*\\yy-1"));const K=[.5,0],O=[0,0],orig=Array.from({length:6},(_,i)=>({c:polar(60*i,2),r:1}));const transform=({c,r})=>{const u=sub(c,K),k=dot(u,u)-r*r;return {c:mul(u,1/k),r:Math.abs(r/k)}};const o=transform({c:O,r:1}),i=transform({c:O,r:3});pt(o.c,[2/3,0]);pt(i.c,[2/35,0]);ck(o.r,4/3);ck(i.r,12/35);const out=orig.map(transform);for(let j=0;j<6;j++){const a=orig[j],b=out[j];ck(d(a.c,O)+a.r,3);ck(d(a.c,O),1+a.r);tan(a,orig[(j+1)%6]);ck(d(b.c,o.c)+b.r,o.r);ck(d(b.c,i.c),i.r+b.r);tan(b,out[(j+1)%6]);for(let l=j+1;l<6;l++){ok(d(a.c,orig[l].c)>=a.r+orig[l].r-1e-12);ok(d(b.c,out[l].c)>=b.r+out[l].r-1e-12)}}const D=d(i.c,o.c);ck(((o.r-i.r)**2-D**2)/((o.r+i.r)**2-D**2),.25);ok((src[name].match(/accent,dash dot/g)||[]).length===2);}
+ name="brokenchord";{ok(["(160:2)","(50:2)","(20:2)","(90:2)","sin(15)/sin(55)"].every(x=>src[name].includes(x)));const [A,B,C,M]=[160,50,20,90].map(t=>polar(t,2)),E=add(B,mul(sub(B,A),Math.sin(Math.PI/12)/Math.sin(55*Math.PI/180))),F=mid(A,E);for(const a of [A,B,C,M])ck(d(a,[0,0]),2);ck(d(M,A),d(M,C));ck(d(B,E),d(B,C));perp(A,F,M,F);ck(d(A,F),d(F,B)+d(B,C));ck(d(A,F),(d(A,B)+d(B,C))/2);ok(d(A,F)+d(F,B)-d(A,B)<1e-12);}
+ name="pappuschain";{ok(["3+4*\\n*\\n","12/\\den","12*\\n/\\den","6/\\den"].every(x=>src[name].includes(x)));const circles=Array.from({length:6},(_,n)=>({c:[12/(3+4*n*n),12*n/(3+4*n*n)],r:6/(3+4*n*n)}));pt(circles[0].c,[4,0]);ck(circles[0].r,2);for(let n=0;n<6;n++){const a=circles[n];ck(a.c[1],2*n*a.r);ck(d(a.c,[3,0])+a.r,3);ck(d(a.c,[1,0]),1+a.r);if(n>0)tan(a,circles[n-1]);for(let j=n+1;j<6;j++)ok(d(a.c,circles[j].c)>=a.r+circles[j].r-1e-12)}ck(circles[1].c[1],12/7);ck(circles[1].r,6/7);ok(src[name].includes("({12/7},0)")&&src[name].includes("++(0,{6/7})"));}
+ return {counts,total:Object.values(counts).reduce((a,b)=>a+b,0),maxNormalizedResidual:max};
+}
+const names=["invcircle","descartes","tangentorthocircle","steinerporism","brokenchord","pappuschain"];
+const src=Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(__dirname,"figures",n+".tex"),"utf8")]));
+console.log(JSON.stringify(audit(src)));

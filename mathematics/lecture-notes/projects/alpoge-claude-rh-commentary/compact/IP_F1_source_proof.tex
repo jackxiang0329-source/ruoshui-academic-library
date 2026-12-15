@@ -1,0 +1,129 @@
+\Page{Frobenius 积分条件的精确定义}{III.5；LetterShift、OddLogRelation}
+设 $p\ge5$ 为素数，$\mathcal O$ 是完备无分歧离散赋值环，以 $p$ 为一致化元，$K$ 为其分式域。设 $\sigma:\mathcal O\to\mathcal O$ 为 Frobenius 提升，即
+\[
+ \sigma(a)\equiv a^p\pmod{p\mathcal O}\qquad(a\in\mathcal O).
+\]
+令 $q=p^2$，对有限个变量的级数 $G=\sum_\alpha g_\alpha\mathbf X^\alpha$ 定义
+\[
+ \Phi(G)=\sum_\alpha\sigma^2(g_\alpha)\mathbf X^{q\alpha},\qquad
+ \mathcal I(G)=G-\frac1p\Phi(G).
+\]
+在原始 Lean 定义中，$\operatorname{IP}(G)$ 就是 $G(0)=0$ 且 $\mathcal I(G)$ 系数全整。高度二形式对数为
+\begin{equation}\tag{I1}
+ \lambda_p(T)=\sum_{j\ge0}\frac{T^{q^j}}{p^j}
+ =T+\frac{T^{p^2}}p+\frac{T^{p^4}}{p^2}+\cdots.
+\end{equation}
+\textbf{定理 9（积分坐标提升）。} 对 $G\in(\mathbf X)K[[\mathbf X]]$，下述两条件等价：
+\begin{align}\tag{I2}
+ &\mathcal I(G)\in(\mathbf X)\mathcal O[[\mathbf X]],\\[-2pt]
+ \tag{I3}
+ &\exists!\,g\in(\mathbf X)\mathcal O[[\mathbf X]]:
+ \quad G=\lambda_p(g).
+\end{align}
+唯一性来自 $\lambda_p(T)=T+O(T^q)$；它的复合逆级数在 $K[[T]]$ 中唯一存在。充分性和必要性均可由系数归纳直接证明，不需要预设 $g$ 的整性。
+
+\textbf{引理 9.1（幂次提高 $p$-进赋值）。} 若 $A,B\in\mathcal O[[\mathbf X]]$ 且 $A\equiv B\pmod p$，则对每个 $r\ge0$，
+\begin{equation}\tag{I4}
+ A^{p^r}-B^{p^r}\in p^{r+1}\mathcal O[[\mathbf X]].
+\end{equation}
+\textbf{证明。} $r=0$ 是假设。若 $A^{p^r}=B^{p^r}+p^{r+1}C$，按二项式定理取 $p$ 次幂，线性项可被 $p^{r+2}$ 整除，所有其余项亦然。归纳得证。\hfill$\square$
+
+\Page{积分坐标提升的必要性}{III.5；对数级数的 Frobenius 同余}
+\textbf{引理 9.2。} 若 $g\in(\mathbf X)\mathcal O[[\mathbf X]]$，则 $G=\lambda_p(g)$ 满足 (I2)。
+
+\textbf{证明。} 因 $\sigma(a)\equiv a^p\pmod p$，对 $a\in\mathcal O$ 再用一次 $\sigma$，有 $\sigma^2(a)\equiv a^{p^2}\pmod p$。设
+\[
+ A=g^{p^2},\qquad B=\Phi(g).
+\]
+由特征 $p$ 的多项式 Frobenius 恒等式，$A-B\in p\mathcal O[[\mathbf X]]$。将 (I1) 逐项代入 $\mathcal I$，得到精确等式
+\begin{equation}\tag{I5}
+ \mathcal I(\lambda_p(g))
+ =g+\sum_{j\ge1}\frac{A^{p^{2(j-1)}}-B^{p^{2(j-1)}}}{p^j}.
+\end{equation}
+对 $j\ge1$，由引理 9.1，分子的系数均可被 $p^{2j-1}$ 整除；因 $2j-1\ge j$，每一项都在 $\mathcal O[[\mathbf X]]$ 中。更进一步，该和式在 $\mathbf X$-进拓扑下有意义：第 $j$ 项的最低总次数随 $p^{2(j-1)}$ 趋向无穷，故每个固定次数只涉及有限多项。因为 $g(0)=0$，整个表达式常数项为零，遂得
+\[
+ \mathcal I(\lambda_p(g))\in(\mathbf X)\mathcal O[[\mathbf X]].
+\]
+\hfill$\square$
+
+\textbf{注。} 式 (I5) 说明，$\lambda_p(g)$ 自身未必系数整；它的 Frobenius 差分却必定整。不能将 $\operatorname{IP}(G)$ 误读为 $G\in\mathcal O[[\mathbf X]]$：例如取 $g=X$ 时，$\lambda_p(X)$ 的 $X^{p^2}$ 系数为 $1/p$，但 $\mathcal I(\lambda_p(X))=X$。
+
+\Page{积分坐标提升的充分性}{III.5；全次数系数归纳}
+\textbf{引理 9.3。} 若 $G(0)=0$ 且 $\mathcal I(G)$ 系数全整，则存在 $g\in(\mathbf X)\mathcal O[[\mathbf X]]$ 满足 $G=\lambda_p(g)$。
+
+\textbf{证明。} 按总次数 $n$ 递归构造多项式 $g_{<n}$，使
+\[
+ g_{<n}\in\mathcal O[\mathbf X],\quad g_{<n}(0)=0,
+ \quad R_n:=G-\lambda_p(g_{<n})\in(\mathbf X)^nK[[\mathbf X]].
+\]
+取 $g_{<1}=0$。若 $g_{<n}$ 已构造，则由引理 9.2 和假设，
+\[
+ \mathcal I(R_n)=\mathcal I(G)-\mathcal I(\lambda_p(g_{<n}))
+ \in\mathcal O[[\mathbf X]].
+\]
+由于 $R_n$ 的最低总次数至少为 $n$，而 $\Phi(R_n)$ 的最低总次数至少为 $p^2n>n$，故对所有 $|\alpha|=n$，
+\begin{equation}\tag{I6}
+ [\mathbf X^\alpha]R_n
+ =[\mathbf X^\alpha]\mathcal I(R_n)\in\mathcal O.
+\end{equation}
+置 $c_n=\sum_{|\alpha|=n}([\mathbf X^\alpha]R_n)\mathbf X^\alpha$，并令 $g_{<n+1}=g_{<n}+c_n$。由 $\lambda_p(T)=T+\sum_{j\ge1}p^{-j}T^{p^{2j}}$，在总次数不超过 $n$ 的截断上，
+\[
+ \lambda_p(g_{<n}+c_n)\equiv
+ \lambda_p(g_{<n})+c_n\pmod{(\mathbf X)^{n+1}}.
+\]
+因此 $R_{n+1}\in(\mathbf X)^{n+1}K[[\mathbf X]]$。归纳定义 $g=\lim_n g_{<n}\in(\mathbf X)\mathcal O[[\mathbf X]]$，形式幂级数的逐次系数相容保证 $\lambda_p(g)=G$。又因为 $\lambda_p$ 的线性项为 $T$，同一方程不可能有两个不同的解。\hfill$\square$
+
+由引理 9.2 和 9.3，定理 9 得证。原始 Lean 使用一般的函数方程提升定理实现 $\texttt{integral\_part\_lemma}$；以上给出了对高度二对数 (I1) 的直接系数证明。其严格前提是：$\sigma$ 在 $\mathcal O$ 上给出 Frobenius 提升且保持整环；这正对应源码中的 $\texttt{UnrOK}$。
+
+\Page{一阶双扩张条件的运输定理}{III.5；CoboundaryCommutesHomomorphism}
+设 $F$ 与 $F_E$ 是 $\mathcal O$ 上的交换形式群律，$\theta(T)\in T\mathcal O[[T]]$ 满足
+\begin{equation}\tag{F1a}
+ \theta(F(U,V))=F_E(\theta(U),\theta(V)).
+\end{equation}
+对 $\psi\in TK[[T]]$ 记
+$\operatorname{cob}_F\psi(U,V)=\psi(F(U,V))-\psi(U)-\psi(V)$。
+令 $\mathscr J_r=\{H\in(\mathbf X)K[[\mathbf X]]:\exp(H)\in1+(\mathbf X)\mathcal O[[\mathbf X]]\}$。
+
+\textbf{引理 10.1。} $\mathscr J_r$ 对加减法封闭，且若各代入级数的常数项为零、系数全整，则 $H\in\mathscr J_r$ 的代入式仍属于 $\mathscr J$。
+\textbf{证明。} 由 $\exp(H+H')=\exp(H)\exp(H')$ 及 $\exp(-H)=\exp(H)^{-1}$，前者显然；后者由整系数形式幂级数代入保持整性以及指数与代入交换得出。\hfill$\square$
+
+\textbf{定理 10（$F1$ 沿整坐标同态传递）。} 设 $\psi_E,\psi\in TK[[T]]$，并假定
+\begin{equation}\tag{F1b}
+ \psi-\psi_E\circ\theta\in\mathscr J_1.
+\end{equation}
+若 $H_E=\operatorname{cob}_{F_E}\psi_E$ 的两个三变量缺口
+\[
+ \mathscr C_{F_E}H_E(U,V;W),\quad
+ \mathscr C_{F_E}H_E^{\rm op}(U,V;W)
+\]
+均属于 $\mathscr J_3$，则 $H=\operatorname{cob}_F\psi$ 的两个对应缺口也属于 $\mathscr J_3$；此外 $H(U,0)=H(0,V)=0$。
+
+\textbf{证明。} 写 $E=\psi-\psi_E\circ\theta$。由 (F1a)，有
+\[
+ H(U,V)=H_E(\theta(U),\theta(V))+\operatorname{cob}_F E(U,V).
+\]
+第二项属于 $\mathscr J_2$，因为它是 $E(F(U,V))-E(U)-E(V)$，三个代入均为整坐标代入。对上式施加三变量的两种差分算子；第一项严格等于 $H_E$ 的相应缺口在 $\theta(U),\theta(V),\theta(W)$ 处的代入，故属于 $\mathscr J_3$。第二项经过差分后仍是 $\mathscr J_2$ 中元素的有限整坐标代入和差，故亦在 $\mathscr J_3$ 中。两种缺口的结论随之成立。最后由 $F(U,0)=U$、$F(0,V)=V$、$\psi(0)=0$ 得到消失条件。\hfill$\square$
+
+\Page{真实椭圆曲线的 $F1$：定理依赖}{III.5；FinalB、LubinTateLogIsArtinHasse}
+椭圆曲线局部参数记为 $g_2,g_3,s_2,\varepsilon$，假设
+\[
+ |g_2|_p,|g_3|_p\le1,\qquad |\varepsilon|_p=1,
+ \qquad\theta\in X\mathcal O[[X]].
+\]
+令 $F_E$ 为相应 Weierstrass 模型的形式群律，$F$ 为具有高度二对数 $\lambda_p$ 的标准形式群；$\theta$ 是二者间的整系数同态。原始源码以 $\texttt{theta\_homomorphism}$ 证明 (F1a)，并以 $\texttt{phi\_comparison}$ 给出
+\begin{equation}\tag{F1c}
+ \phi_{\rm FF}-\phi_E\circ\theta\in\mathscr J_1,
+\end{equation}
+其中 $\phi_{\rm FF}$ 含 theta/sigma 对数的正式校正，$\phi_E$ 是 Weierstrass 曲线上的对应局部函数。
+
+另一关键输入是曲线层面的双扩张积分定理 $\texttt{f1O}$：在指定的整模型、对称性及立方恒等式条件下，$\operatorname{cob}_{F_E}\phi_E$ 满足两个三变量指数整性条件。由定理 10、(F1a) 与 (F1c) 可推出
+\begin{equation}\tag{F1d}
+ F1\bigl(F,\operatorname{cob}_{F}\phi_{\rm FF}\bigr).
+\end{equation}
+这与源码 $\texttt{first\_level\_curve\_holds}$ 的证明结构相同：先用 $\texttt{f1O}$ 获取曲线层面的 $F1$，再应用 $\texttt{transport\_first\_level}$，最后送入 $\texttt{biextension\_hypotheses\_curve}$。
+
+\textbf{下一层精确证明责任。} 引理 9 与定理 10 在本文中已完成独立证明；(F1d) 对实际椭圆曲线的应用，还需要建立 $\texttt{f1O}$ 所用的立方积分公式，尤其是 $\texttt{cube}$ 与 $\texttt{parO}$ 的全系数整性。该内容是局部几何输入，而不是形式群定义本身能够推出的恒等式。
+
+\noindent{\footnotesize\color{muted}Lean 核对：\texttt{LetterShift}、
+\texttt{IpNormPowSubPowLe}、\texttt{CoboundaryCommutesHomomorphism}、
+\texttt{FinalB}、\texttt{LubinTateLogIsArtinHasse}。}

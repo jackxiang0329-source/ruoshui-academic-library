@@ -1,0 +1,186 @@
+\Page{第一类局部结论的精确定义}{III.6；AuxBlock8.Conclusion1}
+设 $p$ 为满足 Lean 中剩余类条件且 $p\le X''$ 的素数；记
+\[
+ J=\operatorname{lifts}(D),\quad m=|J|,\quad
+ \mathcal V_p=\operatorname{TTP}(X,K;p),\quad T=|D.\mathrm{host}.\mathrm{TT}|.
+\]
+以 $A_{j,s}=\operatorname{askG}(X;p,j,s)$、$g_j=\operatorname{gainP}(X,K;p,j)$ 和
+$\tau_p=\operatorname{tauP}(X,K;p)$ 表示实际局部和、增益与扣除项。
+\texttt{AuxBlock8.Conclusion1} 的两个断言分别是
+\begin{align}\tag{A1}
+ 0\le g_j\le \frac{4Ta}{p}\qquad (j\in J),
+\end{align}
+和
+\begin{equation}\tag{A2}
+ \sum_{j\in J}\sum_{s\in\mathcal V_p}
+ (A_{j,s}-\operatorname{lo}(K,L,C,b_o;p))
+ -m\operatorname{fl}(D,L,C;p)
+ \le\sum_{j\in J}g_j-\tau_p.
+\end{equation}
+两个断言须分别证明。(A1) 对 $g_j$ 给出幅度上界，不能推出 (A2)；例如固定 $g_j=0$，任意增大 $A_{j,s}$ 即可使 (A2) 失效。
+
+\textbf{引理 29（损失包络的单调性）。} 令 $u_p\le u'_p$，$f_p\le f'_p$；若 $m=|J|$，则
+\begin{equation}\tag{A3}
+ \sum_{j\in J}\sum_{s\in\mathcal V_p}(A_{j,s}-u'_p)-mf'_p
+ \le \sum_{j\in J}\sum_{s\in\mathcal V_p}(A_{j,s}-u_p)-mf_p.
+\end{equation}
+\textbf{证明。} 左端减右端等于
+$-m|\mathcal V_p|(u'_p-u_p)-m(f'_p-f_p)\le0$，因为 $m,|\mathcal V_p|$ 均非负。$\square$
+
+这条单调性直接决定局部损失从原始包络提升到统一包络时的不等号方向。注意 (A1)、(A2) 对所有符合条件的 $p$ 同时成立才构成 Lean 的完整 \texttt{Conclusion1}。
+
+\Page{两种局部包络与常数放大}{III.6；lo_le_loG、fl_le_flG}
+令 $C'=4|C|+1$。源码中的
+\texttt{lo_le_loG}、\texttt{fl_le_flG}
+在 $p$ 为素数、$K.\mathrm{Nonneg}$ 和
+$L.\mathrm{LaG}=\operatorname{La}(K,L.\mathrm{sc})$ 等条件下给出
+\begin{equation}\tag{A4}
+ \operatorname{lo}(K,L,C,b_o;p)\le\operatorname{loG}(L,C',b_o;p),
+ \qquad \operatorname{fl}(D,L,C;p)\le\operatorname{flG}(L,C';p).
+\end{equation}
+\textbf{引理 30（幂次惩罚项）。} 若 $p>1$，$B\ge0$，
+$e\ge e_*$，$C\le C'$，且 $C'\ge0$，则
+\[
+ CBp^{-e}\le C'Bp^{-e_*}.
+\]
+\textbf{证明。} $p^{-e}\le p^{-e_*}$。若 $C<0$，左端非正而右端非负；否则先乘非负的 $CB$，再利用 $C\le C'$。$\square$
+
+在低素数段 $p<p_0$，原始上包络中的指数是
+$L_1(D,L.\mathrm{sc};p)$，统一上包络中的指数是
+$\operatorname{leastPowerExponent}(L;p)$。Lean 的
+\texttt{exponent_ge_least_exponent} 恰给出
+\[
+ L_1(D,L.\mathrm{sc};p)\ge\operatorname{leastPowerExponent}(L;p),
+\]
+故可应用引理30。对其余组成部分，依原式区分低、中、高素数区间：
+基项使用 $c_G(L)=4L.\mathrm{Sc}+L.\mathrm{etaSz}$；
+中区间的新包络还含非负的
+$L.\mathrm{Sc}$、$t\log x/\delta_1$；
+高区间的剩余类项两侧均为零。
+由 $C'\ge4|C|+1$ 及相关尺寸量非负，逐项得到第一个比较。
+$\operatorname{fl}$ 只涉及非负因子与常数的乘积，
+因此 $C\le C'$ 给出第二个比较。
+
+上述三段比较的精确计算在
+\texttt{PlaneCountTheoremWithConstants.lean}
+的 \texttt{lo_le_loG} 和 \texttt{fl_le_flG} 中实施；
+这里只将决定方向的指数单调性独立证明，并列明其余公式的适用条件。
+
+\Page{由原始局部和到抽象格损失}{III.6；linkG_at_core}
+\textbf{定理 31（第一类局部结论的传递）。}
+固定素数 $p$ 与其上方地方 $w$。假设标签映射
+$\jmath:L.\mathrm{TTw}(w)\to\mathcal V_p$ 是双射，
+记 $B_{j,t,p}=L.\mathrm{vonMangoldtClassSum}(j,t,p)$，
+并假设由 \texttt{ParametersFill} 得到
+\begin{equation}\tag{A5}
+ \begin{gathered}
+ B_{j,t,p}=A_{j,\jmath(t)},\\
+ L.\mathrm{gain}(j,w)=g_j,\qquad L.\mathrm{tau}(w)=\tau_p.
+ \end{gathered}
+\end{equation}
+令
+$\ell'_p=\operatorname{loG}(L,C',b_o;p)$、
+$f'_p=\operatorname{flG}(L,C';p)$。
+若 (A1)、(A2)、(A4) 成立，则
+\begin{equation}\tag{A6}
+ \begin{aligned}
+ &\sum_{j\in J}\sum_{t\in L.\mathrm{TTw}(w)}
+ (B_{j,t,p}-\ell'_p)-mf'_p\\
+ &\qquad\le\sum_{j\in J}L.\mathrm{gain}(j,w)-L.\mathrm{tau}(w),
+ \end{aligned}
+\end{equation}
+且 $0\le L.\mathrm{gain}(j,w)\le4Ta/p$。
+
+\textbf{证明。} 对每个 $j$，用 $\jmath$ 进行有限集合换元，
+由 (A5) 得到
+$\sum_{t\in L.\mathrm{TTw}(w)}B_{j,t,p}
+=\sum_{s\in\mathcal V_p}A_{j,s}$。
+将每个求和项减去 $\ell'_p$，再减去 $mf'_p$，
+由 (A4) 和引理29可将左侧放大到
+$\sum_{j,s}(A_{j,s}-\operatorname{lo})-m\operatorname{fl}$；
+随后由 (A2) 估计，最后以 (A5) 识别增益与 $\tau$。
+(A1) 经逐项等式直接变成实际增益幅度界。$\square$
+
+在源码中，$A_{j,s}$ 与实际素数幂求和的一致性另由
+\texttt{AuxBlock8.Conclusion0} 及填充公式核验。
+定理31并不将该同一性作为从 (A1) 推出的结论。
+
+\Page{行列式赋值与格指数}{III.6；离散赋值环的整格长度}
+设 $R$ 是离散赋值环，统一元 $\pi$，分式域 $F$，
+赋值取 $v(\pi)=1$。令 $\Lambda$ 是自由 $R$-格，秩为 $n$，
+并设 $A\in\operatorname{Mat}_n(R)$ 满足 $\det A\ne0$。
+
+\textbf{定理 32（行列式--格指数恒等式）。}
+若 $\Lambda'=A\Lambda\subseteq\Lambda$，则
+\begin{equation}\tag{A7}
+ \boxed{\operatorname{length}_R(\Lambda/\Lambda')=v(\det A).}
+\end{equation}
+\textbf{证明。} 离散赋值环是主理想整环，
+Smith 标准形给出 $P,Q\in\operatorname{GL}_n(R)$
+及非负整数 $e_1,\ldots,e_n$，使
+\[
+ PAQ=\operatorname{diag}(\pi^{e_1},\ldots,\pi^{e_n}).
+\]
+因此
+$\Lambda/\Lambda'\cong\bigoplus_i R/\pi^{e_i}R$，
+左端长度为 $\sum_i e_i$；
+而 $\det P,\det Q$ 是单位，
+所以 $v(\det A)=\sum_i e_i$。更换基只会左右乘可逆整矩阵，
+故结论与基无关。$\square$
+
+\textbf{推论 32.1（长度可加性）。} 对自由同秩格
+$\Lambda_2\subseteq\Lambda_1\subseteq\Lambda_0$，
+若两个商模长度有限，则
+\begin{equation}\tag{A8}
+ \operatorname{length}(\Lambda_0/\Lambda_2)
+ =\operatorname{length}(\Lambda_0/\Lambda_1)
+ +\operatorname{length}(\Lambda_1/\Lambda_2).
+\end{equation}
+\textbf{证明。} 对短正合列
+$0\to\Lambda_1/\Lambda_2\to\Lambda_0/\Lambda_2
+\to\Lambda_0/\Lambda_1\to0$ 应用有限长度可加性。$\square$
+
+将 (A7) 用于原始算术记录时，还须给出实际映射矩阵、
+源格与目标格的基、格包含方向和赋值正规化。
+(A7) 自身不含素数幂计数项，不能代替 (A2)。
+
+\Page{两类局部格与家族依赖}{III.6；linkG_at_of、KudlaFamilyStatement}
+\textbf{引理 33（空服务轨道）。} 若
+$\operatorname{VV}(p)=\varnothing$，
+并满足 \texttt{ParametersFill} 和格长度零延拓条件，则
+\[
+ \tau_w=0,\qquad \mathrm{io}_w=0,\qquad
+ \operatorname{lenMN}(u,w)=0.
+\]
+\textbf{证明。} 前两式由 $\operatorname{tauP}$、
+$\operatorname{ioP}$ 的空集合定义及填充一致性得到；
+第三式使用独立的格长度零延拓条件。
+这时 $\mathrm{ur}(w,0)=0$，
+所需格包含归约到 \texttt{NuDef} 的零级情形。$\square$
+
+\textbf{引理 34（正权重消去）。} 若 $v_u>0$，
+且由局部格指数比较得到
+\[
+ \operatorname{lenMN}(u,w)v_u
+ \le d_u(\tau_w+\mathrm{io}_w)v_u,
+\]
+则 $\operatorname{lenMN}(u,w)\le d_u(\tau_w+\mathrm{io}_w)$。
+\textbf{证明。} 同除以 $v_u>0$ 保持不等号方向。$\square$
+
+当服务轨道非空时，\texttt{NuServed} 供应格包含，
+\texttt{AuxBlock8.admG1} 和 \texttt{LenServed} 给出
+引理34前提中的加权长度比较；
+\texttt{ServedGIdx}、\texttt{SvBound} 分别控制服务集合与规模，
+\texttt{Conclusion2} 负责平均 $\kappa$ 界。
+因此源文件中的实际装配形式是
+\[
+ \operatorname{AuxBlock8.KudlaFamilyStatement}
+ +\operatorname{LinkHyps}\Longrightarrow\operatorname{LinkG},
+\]
+进而与 \texttt{ChosenTT}、\texttt{ChosenBadp}
+及 \texttt{ChW_at} 合并，得到相应的家族损失界。
+此处 \texttt{KudlaFamilyStatement} 的前提
+$\operatorname{AdmF}$ 包含多个局部计数、格比较与权重条件。
+当前独立证明的是 (A3)、(A7)、(A8)、
+(A2)$\Rightarrow$(A6) 的代数部分；
+实际局部矩阵满足相关定量假设仍需查证上游算术构造。

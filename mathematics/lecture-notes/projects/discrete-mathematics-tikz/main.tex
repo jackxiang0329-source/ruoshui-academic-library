@@ -1,0 +1,205 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=twocol,10pt]{elegantbook}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont[AutoFakeBold=2.2]{Noto Serif CJK SC}
+  \setCJKsansfont{Noto Sans CJK SC}
+  \setCJKmonofont{Noto Sans Mono CJK SC}
+}{%
+  \setCJKmainfont[AutoFakeBold=2.2]{FandolSong-Regular}
+  \setCJKsansfont{FandolHei-Regular}
+}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings,positioning}
+\definecolor{cxInk}{HTML}{26354B}
+\definecolor{cxTeal}{HTML}{13787F}
+\definecolor{cxCoral}{HTML}{B45342}
+\definecolor{cxMuted}{HTML}{66778A}
+\tikzset{
+  cxOutline/.style={draw=cxInk,line width=.65pt},
+  cxGrid/.style={draw=cxMuted!70,line width=.48pt},
+  cxAxis/.style={draw=cxInk,-{Stealth[length=2.1mm]},line width=.65pt},
+  cxMain/.style={draw=cxTeal,line width=1.08pt,line cap=round},
+  cxGuide/.style={cxGrid,dashed},
+  cxVector/.style={cxMain,-{Stealth[length=2.1mm]}},
+  cxAlt/.style={cxMain,draw=cxCoral}
+}
+\tikzset{dcbox/.style={draw=cxInk,rounded corners=2pt,inner sep=2.5pt,fill=white}}
+\newcommand{\BookTitle}{离散数学·百幅图形讲义}
+\newcommand{\BookSubtitle}{原创 TikZ 图谱 · 完整合订本（001—100）}
+\newcommand{\BookEnglishTitle}{A TikZ Atlas of Discrete Mathematics}
+\newcommand{\BookAuthor}{三千弱水}
+\newcommand{\CoverSeed}{20261113}
+\newcommand{\CoverStyle}{2}
+\newcommand{\CoverKicker}{离散数学 · 可视化图谱}
+\title{\BookTitle}
+\subtitle{\BookSubtitle}
+\author{\BookAuthor}
+\date{2026 年 11 月}
+\version{4.7}
+\hypersetup{pdftitle={离散数学·百幅图形讲义},pdfauthor={三千弱水},
+  pdfsubject={离散数学原创 TikZ 讲义图谱}}
+\counterwithout{figure}{chapter}
+\renewcommand{\thefigure}{\ifnum\value{figure}<100 0\fi\ifnum\value{figure}<10 0\fi\arabic{figure}}
+\renewcommand{\theHfigure}{\arabic{figure}}
+\newcommand{\AtlasFigure}[3]{%
+  \begin{figure}[H]
+    \centering
+    \input{figures/#1.tex}
+    \caption{#2}
+    \label{fig:#3}
+  \end{figure}
+}
+\begin{document}
+\hypersetup{pageanchor=false}
+\input{../../templates/elegantbook/cover-design.tex}
+\hypersetup{pageanchor=true}
+\frontmatter
+\begingroup
+\small
+\setlength{\cftbeforechapskip}{1pt}
+\tableofcontents
+\endgroup
+\mainmatter
+\chapter{命题逻辑}
+\section{真值联结词与等值}
+\AtlasFigure{001-and-or-xor}{\textbf{合取、析取与异或}\enspace 两命题同真时，合取与析取都为真，异或为假。两命题恰有一个为真时，异或为真。}{001-and-or-xor}
+\AtlasFigure{002-material-implication}{\textbf{蕴涵的唯一反例}\enspace $p\to q$ 只在 $p=1,q=0$ 时为假。逐行比较可得 $p\to q\equiv\neg p\lor q$。}{002-material-implication}
+\AtlasFigure{003-converse-contrapositive}{\textbf{原命题、逆命题与逆否命题}\enspace 逐行比较 $p\to q$ 与 $\neg q\to\neg p$。赋值 $(p,q)=(0,1)$ 可使原命题为真而逆命题为假。}{003-converse-contrapositive}
+\AtlasFigure{004-logic-demorgan}{\textbf{命题逻辑的 De Morgan 律}\enspace 否定合取等价于至少一个分命题为假。末两列把等值式写成逐行相同的输出。}{004-logic-demorgan}
+\AtlasFigure{005-tautology-contradiction}{\textbf{永真式与矛盾式}\enspace 排中式 $p\lor\neg p$ 对所有赋值为真，矛盾式 $p\land\neg p$ 对所有赋值为假。}{005-tautology-contradiction}
+\clearpage
+\section{范式、语法树与推理}
+\AtlasFigure{006-formula-parse-tree}{\textbf{公式的语法树}\enspace $\neg(p\land q)\lor r$ 的根结点是 $\lor$。左支先计算 $p\land q$ 再取否定，右支是原子命题 $r$。}{006-formula-parse-tree}
+\AtlasFigure{007-canonical-dnf}{\textbf{按真行写出主析取范式}\enspace 异或的两个真行分别给出 $\neg p\land q$ 和 $p\land\neg q$。取二者的析取，正好覆盖全部真赋值。}{007-canonical-dnf}
+\AtlasFigure{008-canonical-cnf}{\textbf{按假行写出主合取范式}\enspace 异或在 $00$、$11$ 上为假。相应极大项是 $p\lor q$ 和 $\neg p\lor\neg q$，取二者的合取。}{008-canonical-cnf}
+\AtlasFigure{009-modus-ponens}{\textbf{肯定前件的有效性}\enspace 前提 $p$ 和 $p\to q$ 同时为真只发生在最后一行，该行 $q=1$，故推理有效。}{009-modus-ponens}
+\AtlasFigure{010-affirming-consequent}{\textbf{肯定后件的反例}\enspace 在 $(p,q)=(0,1)$ 时，前提 $q$ 与 $p\to q$ 都真，结论 $p$ 为假。一个这样的赋值足以否定该推理形式。}{010-affirming-consequent}
+\chapter{谓词、量词与集合}
+\section{有限论域上的量词}
+\AtlasFigure{011-universal-rows}{\textbf{全称量词检查每一行}\enspace 令 $P(x,y)$ 表示 $x\le y$。固定 $y=2$ 时，第 $3$ 行为假，所以 $\forall x\,P(x,2)$ 为假。}{011-universal-rows}
+\AtlasFigure{012-existential-witness}{\textbf{存在量词只需要一个见证}\enspace 令 $P(x,y)$ 表示 $x+y=4$，论域为 $\{1,2,3\}$。高亮的三格都是满足谓词的见证。}{012-existential-witness}
+\AtlasFigure{013-quantifier-order}{\textbf{量词顺序改变见证是否共用}\enspace 取 $P(x,y)$ 为 $x=y$。每一行都有一个 $1$，所以 $\forall x\exists y\,P(x,y)$ 为真。每一列都含有 $0$，所以 $\exists y\forall x\,P(x,y)$ 为假。}{013-quantifier-order}
+\AtlasFigure{014-quantifier-negation}{\textbf{否定全称命题得到反例存在}\enspace 在论域 $\{1,2,3,4\}$ 上，谓词 $P(x)$ 表示 $x<4$。$x=4$ 同时使 $\forall x\,P(x)$ 失败并见证 $\exists x\,\neg P(x)$。}{014-quantifier-negation}
+\AtlasFigure{015-vacuous-universal}{\textbf{空集上的受限全称量词与存在量词}\enspace 在经典一阶逻辑的通常非空论域内，可把量词限制到空子集 $A=\varnothing$。$\forall x\in A\,P(x)$ 为真，$\exists x\in A\,P(x)$ 为假。}{015-vacuous-universal}
+\clearpage
+\section{集合的四种区域与笛卡尔积}
+\AtlasFigure{016-set-intersection}{\textbf{集合交集}\enspace 阴影为 $A\cap B$，元素必须同时属于两个集合。}{016-set-intersection}
+\AtlasFigure{017-set-union}{\textbf{集合并集}\enspace 阴影为 $A\cup B$，包含只属于 $A$、只属于 $B$ 及同时属于二者的元素。}{017-set-union}
+\AtlasFigure{018-set-difference}{\textbf{集合差具有方向性}\enspace 阴影为 $A\setminus B$，即 $A\cap B^c$。互换集合会将阴影移到 $B$ 的独占区域。}{018-set-difference}
+\AtlasFigure{019-set-symmetric-difference}{\textbf{对称差对应异或}\enspace 阴影为 $A\triangle B=(A\setminus B)\cup(B\setminus A)$。中间重叠区域被排除。}{019-set-symmetric-difference}
+\AtlasFigure{020-cartesian-product}{\textbf{笛卡尔积中的有序对}\enspace 取 $A=\{a,b\}$、$B=\{1,2,3\}$。表中每格是一个 $(x,y)\in A\times B$，总数为 $2\cdot3=6$。}{020-cartesian-product}
+\chapter{关系、等价类与偏序}
+\section{关系的表示与闭包}
+\AtlasFigure{021-relation-matrix}{\textbf{有向关系的邻接矩阵}\enspace $R=\{(a,b),(b,c)\}$。矩阵的行给出起点，列给出终点，$M_{ij}=1$ 表示有向边 $i\to j$。}{021-relation-matrix}
+\AtlasFigure{022-relation-inverse}{\textbf{逆关系反转箭头}\enspace 在 $R=\{(a,b),(b,c)\}$ 的逆关系中，边成为 $b\to a$ 和 $c\to b$。对应矩阵为 $M_R^{\mathsf T}$。}{022-relation-inverse}
+\AtlasFigure{023-relation-composition}{\textbf{关系复合记录两步可达}\enspace 定义 $(x,z)\in R^2$ 当且仅当存在 $y$ 满足 $xRy$ 且 $yRz$。唯一两步路径是 $a\to b\to c$，所以 $R^2=\{(a,c)\}$。}{023-relation-composition}
+\AtlasFigure{024-relation-transitive-closure}{\textbf{传递闭包补上间接可达边}\enspace 原关系为有向链 $a\to b\to c\to d$。矩阵记录长度至少为 $1$ 的可达性，每个结点能到达其右侧所有结点。}{024-relation-transitive-closure}
+\AtlasFigure{025-relation-counterexample}{\textbf{自反、对称与传递各有独立条件}\enspace 图示 $R=\{(a,a),(a,b),(b,a)\}$。缺少 $(b,b)$ 使它不自反。所有边的反向都在 $R$ 中，所以对称。$bRa$ 且 $aRb$ 但 $bRb$ 不成立，所以不传递。}{025-relation-counterexample}
+\clearpage
+\section{等价类、Hasse 图与格}
+\AtlasFigure{026-mod-three-classes}{\textbf{同余关系划分有限集合}\enspace 在 $\{0,1,\ldots,8\}$ 上按模 $3$ 同余，三个等价类两两不交，其并为原集合。}{026-mod-three-classes}
+\AtlasFigure{027-divisibility-hasse}{\textbf{整除偏序的覆盖关系}\enspace 在 $12$ 的正因子上按整除排序。边从较小者连向覆盖它的较大者。$1\mid12$ 由向上的路径给出，因此省略直接连线。}{027-divisibility-hasse}
+\AtlasFigure{028-boolean-lattice-meet-join}{\textbf{幂集格中的交与并}\enspace $\{a\}$ 与 $\{b\}$ 不可比。二者的最大下界是 $\varnothing$，最小上界是 $\{a,b\}$。在整个幂集格中，交与并分别给出这两类界。}{028-boolean-lattice-meet-join}
+\AtlasFigure{029-poset-not-lattice}{\textbf{偏序中最小上界可能不存在}\enspace 设 $a,b$ 都小于 $c,d$，且除此以外只有自反关系。$c,d$ 都是 $\{a,b\}$ 的极小上界，二者不可比，因此没有最小上界。}{029-poset-not-lattice}
+\AtlasFigure{030-linear-extension}{\textbf{把偏序延伸成全序}\enspace 沿用图 027 的整除偏序，序列 $1,2,3,4,6,12$ 保留全部偏序约束。$3$ 与 $4$ 原先不可比，交换二者仍可得到线性扩张。}{030-linear-extension}
+\chapter{函数与有限集计数}
+\section{单射、满射与双射}
+\AtlasFigure{031-injective-not-surjective}{\textbf{单射保留不同输入的区别}\enspace 三个输入分别对应 $a,b,c$，任意两个输入的像不同。$d$ 无原像，所以这个单射没有覆盖整个陪域。}{031-injective-not-surjective}
+\AtlasFigure{032-surjective-not-injective}{\textbf{满射允许多个输入共享输出}\enspace 将 $1,2$ 映到 $a$，将 $3$ 映到 $b$。陪域 $\{a,b\}$ 的每个元素都有原像，但 $a$ 有两个原像。}{032-surjective-not-injective}
+\AtlasFigure{033-bijection-and-inverse}{\textbf{双射的每条箭头可以反向}\enspace 映射 $1\mapsto b,2\mapsto c,3\mapsto a$ 使每个输出恰有一个原像。因此可将图中每条箭头反向，得到逆函数。}{033-bijection-and-inverse}
+\AtlasFigure{034-pigeonhole-three-boxes}{\textbf{鸽巢原理强迫某个盒子至少有两个元素}\enspace 四个对象分到三个盒子。若每盒至多一个，只能放三个对象。图示一种分配，其中 $B$ 恰有两个原像。}{034-pigeonhole-three-boxes}
+\AtlasFigure{035-count-functions-product}{\textbf{函数总数来自各个输入的独立选择}\enspace 从 $\{1,2,3\}$ 到 $\{0,1\}$ 的函数可由 $(f(1),f(2),f(3))$ 编码。三个位置独立取值，恰有 $2^3=8$ 个函数。}{035-count-functions-product}
+\clearpage
+\section{排列、组合与 Pascal 递推}
+\AtlasFigure{036-permutation-factorial-tree}{\textbf{三个元素的六种排列}\enspace 树中每一步从尚未使用的字母中选一个。第一步有三种选择，第二步有两种，第三步只剩一种，所以共有 $3!=6$ 个叶子。}{036-permutation-factorial-tree}
+\AtlasFigure{037-combination-unordered-pairs}{\textbf{选两个元素时忽略选取顺序}\enspace 从四个不同元素选两个，六个无序对正好对应完全图 $K_4$ 的六条边。无序对 $\{a,b\}$ 只画一条边。}{037-combination-unordered-pairs}
+\AtlasFigure{038-pascal-addition}{\textbf{Pascal 恒等式按是否选指定元素分类}\enspace 从五个元素选两个。包含指定元素时从剩余四个再选一个，有 $4$ 种。排除指定元素时从四个选两个，有 $6$ 种，合计 $10$。}{038-pascal-addition}
+\AtlasFigure{039-pascal-triangle-rows}{\textbf{Pascal 三角的相邻两项相加}\enspace 第 $n$ 行第 $k$ 项是 $\binom nk$。高亮项为 $\binom52=10$，箭头从上一行的 $\binom41=4$ 和 $\binom42=6$ 指向它。}{039-pascal-triangle-rows}
+\AtlasFigure{040-binomial-coefficients-distribution}{\textbf{二项式系数关于中点对称}\enspace 展开 $(1+x)^6$，$x^k$ 的系数为 $\binom6k$。柱高两侧对称，因为选 $k$ 个元素与指定其补集的 $6-k$ 个元素一一对应。}{040-binomial-coefficients-distribution}
+\chapter{容斥、递推与生成函数}
+\section{容斥与计数模型}
+\AtlasFigure{041-two-set-inclusion-exclusion}{\textbf{容斥消去重叠区域的重复计数}\enspace 图中三块区域的大小为 $3,2,4$。故 $|A|=5$、$|B|=6$、$|A\cap B|=2$，由容斥得 $|A\cup B|=5+6-2=9$。}{041-two-set-inclusion-exclusion}
+\AtlasFigure{042-three-set-inclusion-exclusion}{\textbf{三个集合的交替加减}\enspace 将 $A,B,C$ 的大小相加，再减两两交集，最后加三重交集。元素恰落在 $j$ 个集合时，表中净计数总为 $1$。}{042-three-set-inclusion-exclusion}
+\AtlasFigure{043-derangements-three}{\textbf{错排要求每个位置都换掉}\enspace 三个元素的六种排列中，只有 $231$ 与 $312$ 没有不动点。每一列给出相应位置仍保持原值的次数指示。}{043-derangements-three}
+\AtlasFigure{044-stars-and-bars}{\textbf{隔板位置唯一编码非负整数解}\enspace 用五个星号与两个隔板表示 $x_1+x_2+x_3=5$ 的非负整数解。图示解 $(2,0,3)$。在七个位置选两个放隔板，得到 $\binom72=21$ 种解。}{044-stars-and-bars}
+\AtlasFigure{045-multinomial-word-count}{\textbf{重复字母的排列除去组内交换}\enspace 由 $A,A,B,B,C$ 构成的长度五单词共有 $5!/(2!2!)=30$ 个。先选两个 $A$ 位，再从其余三位选两个 $B$ 位，最后填 $C$。}{045-multinomial-word-count}
+\clearpage
+\section{递推、卷积与 Catalan 路径}
+\AtlasFigure{046-fibonacci-tiling}{\textbf{从最后一块砖得到 Fibonacci 递推}\enspace 用长度 $1$、$2$ 的砖铺一条长 $4$ 的带。按末块长度分类，前者可从长 $3$ 的三种铺法扩展，后者从长 $2$ 的两种铺法扩展。}{046-fibonacci-tiling}
+\AtlasFigure{047-fibonacci-linear-recurrence}{\textbf{Fibonacci 数列由相邻两项迭代生成}\enspace $F_0=0$、$F_1=1$，且 $F_n=F_{n-1}+F_{n-2}$。柱图画出 $n=0,\ldots,8$，例如 $F_8=8+13=21$。}{047-fibonacci-linear-recurrence}
+\AtlasFigure{048-generating-function-convolution}{\textbf{生成函数乘法按总次数分组}\enspace 在 $(1+x+x^2)(1+2x+3x^2)$ 中，$x^2$ 的系数来自次数对 $(0,2),(1,1),(2,0)$，对应乘积 $3,2,1$，合计 $6$。}{048-generating-function-convolution}
+\AtlasFigure{049-bounded-choices-generating-function}{\textbf{每个因子编码一种可选数量}\enspace 若 $a\in\{0,1,2\}$、$b\in\{0,1,2,3\}$，则 $a+b=n$ 的解数是 $(1+x+x^2)(1+x+x^2+x^3)$ 的 $x^n$ 系数。柱高来自所有同和的有序对。}{049-bounded-choices-generating-function}
+\AtlasFigure{050-catalan-lattice-path}{\textbf{Catalan 路径保持在对角线一侧}\enspace 从 $(0,0)$ 到 $(3,3)$，每步向北或向东，并始终满足 $y\ge x$。实线路径合法，虚线路径从原点先向东，因此越界。合法路径共有 $C_3=\binom63-\binom62=5$ 条。}{050-catalan-lattice-path}
+\chapter{图的表示、连通性与路径}
+\section{度数、邻接与同构}
+\AtlasFigure{051-degree-and-incident-edges}{\textbf{度数等于与顶点关联的边数}\enspace 图中 $a$ 关联 $ab,ad,ac$，故 $\deg(a)=3$。高亮线段在 $a$ 汇合。}{051-degree-and-incident-edges}
+\AtlasFigure{052-handshaking-degree-sum}{\textbf{握手引理给出两倍边数}\enspace 沿用图 051。度数总和为 $3+2+3+2=10$，恰是五条边的两倍。因为每条无向边有两个端点。}{052-handshaking-degree-sum}
+\AtlasFigure{053-undirected-adjacency-matrix}{\textbf{无向邻接矩阵关于主对角线对称}\enspace 沿用图 051。无向边 $ac$ 同时在 $(a,c)$ 与 $(c,a)$ 两格留下 $1$。无自环使对角线全为 $0$。}{053-undirected-adjacency-matrix}
+\AtlasFigure{054-graph-isomorphism-relabeling}{\textbf{同构保留邻接而允许重新摆放}\enspace 左边的四边形与右边的菱形代表同一抽象结构。按 $a,b,c,d\mapsto 1,2,3,4$ 对应后，两图的边一一对应。}{054-graph-isomorphism-relabeling}
+\AtlasFigure{055-degree-sequence-not-enough}{\textbf{相同度序列仍可能属于不同的图}\enspace 左图是六环 $C_6$，右图是两个互不相连的三环。两图每个顶点的度数都是 $2$，但连通分量数不同，所以不同构。}{055-degree-sequence-not-enough}
+\clearpage
+\section{游走、割点、桥与 BFS}
+\AtlasFigure{056-path-and-repeated-vertex}{\textbf{简单路径只访问不同的顶点}\enspace 高亮边构成 $a,b,c,e$，这是一条长为 $3$ 的简单路径。沿 $a,b,c,d,a$ 可返回起点，形成四环。}{056-path-and-repeated-vertex}
+\AtlasFigure{057-connected-components}{\textbf{连通分量划分全部顶点}\enspace 从 $a$ 可到达 $b,c$，从 $d$ 可到达 $e$，$f$ 是孤立点。三个分量是 $\{a,b,c\}$、$\{d,e\}$ 与 $\{f\}$。}{057-connected-components}
+\AtlasFigure{058-bridges-and-articulation}{\textbf{桥和割点分别由删边与删点识别}\enspace 沿用图 056。删边 $ce$ 后 $e$ 与其余顶点分离，因此 $ce$ 是桥。删顶点 $c$ 后 $e$ 同样孤立，所以 $c$ 是割点。}{058-bridges-and-articulation}
+\AtlasFigure{059-breadth-first-layers}{\textbf{广度优先搜索按最短距离分层}\enspace 以 $a$ 为根，距根 $0,1,2,3$ 的顶点层依次为 $\{a\},\{b,d\},\{c\},\{e\}$。层号给出无权图的最短路长度。}{059-breadth-first-layers}
+\AtlasFigure{060-weighted-shortest-path}{\textbf{少边的路线可能具有更大总权重}\enspace $a\to d$ 的单边代价为 $9$。经 $b,c$ 的三边路线代价为 $2+2+1=5$，经 $b$ 后直达 $d$ 则为 $8$。最短路以总权重判定。}{060-weighted-shortest-path}
+\chapter{树、生成树与搜索编码}
+\section{树结构及其编码}
+\AtlasFigure{061-tree-unique-simple-path}{\textbf{树中两点间有唯一简单路径}\enspace 在图示树中，$c$ 到 $e$ 的唯一简单路径为 $c,a,r,b,e$。若有两条不同的简单路径，从首次分叉到再汇合便会形成环。}{061-tree-unique-simple-path}
+\AtlasFigure{062-rooted-tree-levels}{\textbf{指定根后得到父子关系和深度}\enspace 以 $r$ 为根，$a,b$ 深度为 $1$，$c,d,e,f$ 深度为 $2$。根没有父结点，其余顶点的父结点位于到根的唯一路径上。}{062-rooted-tree-levels}
+\AtlasFigure{063-binary-tree-traversals}{\textbf{同一棵二叉树的三种深度优先遍历}\enspace 规定先左后右。先序为 $racdbef$，中序为 $cadrebf$，后序为 $cdaefbr$。三种顺序的区别在于何时访问根。}{063-binary-tree-traversals}
+\AtlasFigure{064-tree-leaf-removal}{\textbf{删去叶子和它的唯一边仍得到树}\enspace 删去叶子 $f$ 与边 $bf$ 后，其余顶点之间原有的简单路径都仍存在。顶点数和边数各减一，且仍无环。}{064-tree-leaf-removal}
+\AtlasFigure{065-prufer-leaf-stripping}{\textbf{Prüfer 编码每次删去编号最小的叶子}\enspace 边为 $12,23,24,45$。依次删叶 $1,3,2$，记录它们当时的邻点 $2,2,4$，留下 $4,5$。所以编码为 $(2,2,4)$。}{065-prufer-leaf-stripping}
+\clearpage
+\section{生成树、Kruskal 与前缀码}
+\AtlasFigure{066-spanning-tree-from-connected-graph}{\textbf{生成树覆盖所有顶点并避开环}\enspace 图中原图共有五条边。高亮的 $ab,bc,cd$ 覆盖四个顶点且无环，所以构成一棵生成树。}{066-spanning-tree-from-connected-graph}
+\AtlasFigure{067-kruskal-cycle-rejection}{\textbf{Kruskal 算法跳过会闭合成环的边}\enspace 按权重 $1,2,3,4,5$ 扫描。先选 $ab,ad$，跳过会闭合三环的 $bd$，再选 $bc$。得到最小生成树，权重为 $7$。}{067-kruskal-cycle-rejection}
+\AtlasFigure{068-mst-cut-property-example}{\textbf{割上的唯一最轻边必须出现在最小生成树中}\enspace 沿用图 067。令割的一侧为 $\{c\}$。仅 $bc$ 与 $cd$ 跨割，权重分别为 $4,5$。任何最小生成树必须含 $bc$，否则可用 $bc$ 替换路径上的较重跨割边。}{068-mst-cut-property-example}
+\AtlasFigure{069-prefix-free-code-tree}{\textbf{叶结点上的码字天然无前缀冲突}\enspace 从根出发，左边记 $0$、右边记 $1$。三个符号的码字为 $A=0,B=10,C=11$。码字都止于叶子，任何一个都不是另一个的真前缀。}{069-prefix-free-code-tree}
+\AtlasFigure{070-huffman-greedy-merge}{\textbf{Huffman 合并频率最小的两项}\enspace 四个频率为 $2,3,7,9$。先合并 $2+3=5$，再合并 $5+7=12$，最后 $9+12=21$。四个叶子的加权码长总和为 $5+12+21=38$。}{070-huffman-greedy-merge}
+\chapter{Euler 路、平面图与匹配}
+\section{Euler 回路、Hamilton 圈与平面性}
+\AtlasFigure{071-euler-circuit-two-triangles}{\textbf{Euler 回路恰好使用每条边一次}\enspace 两个三角形在 $a$ 相接。所有顶点度数为偶数。沿 $a,b,c,a,d,e,a$ 走遍六条边，起点和终点相同。}{071-euler-circuit-two-triangles}
+\AtlasFigure{072-euler-trail-two-odd-vertices}{\textbf{两个奇度顶点决定开 Euler 路的端点}\enspace 删去图 071 的边 $de$，只剩 $d,e$ 为奇度顶点。序列 $d,a,b,c,a,e$ 从一个奇度点到另一个，且每条剩余边恰走一次。}{072-euler-trail-two-odd-vertices}
+\AtlasFigure{073-hamiltonian-cycle}{\textbf{Hamilton 圈恰好访问每个顶点一次}\enspace 高亮外圈 $a,b,c,d,a$ 访问全部四个顶点，内部边 $ac$ 可不经过。这个图的 $a,c$ 是奇度顶点，因此没有 Euler 回路。}{073-hamiltonian-cycle}
+\AtlasFigure{074-planar-euler-formula}{\textbf{数外部面时也要计一次}\enspace 把图 051 按图中的方式嵌入平面，两个有界三角形加外部面，共 $f=3$。检验 Euler 公式 $v-e+f=4-5+3=2$。}{074-planar-euler-formula}
+\AtlasFigure{075-k33-nonplanar-bipartite-bound}{\textbf{二分平面图的面长限制}\enspace $K_{3,3}$ 的九条边均非桥。若可平面嵌入，每个面边界长度至少为 $4$，于是 $2e\ge4f$，由 Euler 公式得到 $e\le2v-4=8$，与 $e=9$ 矛盾。}{075-k33-nonplanar-bipartite-bound}
+\clearpage
+\section{着色、Hall 条件与二分匹配}
+\AtlasFigure{076-odd-cycle-three-colors}{\textbf{奇环至少需要三种颜色}\enspace 沿五环交替使用两种颜色会使最后一条边两端同色。图中以 $1,2,1,2,3$ 给顶点依序着色，因此 $\chi(C_5)=3$。}{076-odd-cycle-three-colors}
+\AtlasFigure{077-bipartite-two-color}{\textbf{二分划分等价于可二着色}\enspace 四环可分成 $\{a,c\}$ 与 $\{b,d\}$ 两组，每条边都跨组。将两组分别赋色 $1,2$，即得到合法二着色。}{077-bipartite-two-color}
+\AtlasFigure{078-perfect-matching-bipartite}{\textbf{完美匹配恰好覆盖每个顶点一次}\enspace 高亮三边 $ax,by,cz$ 两两不共享端点，并覆盖左右两侧的六个顶点。因此它们构成完美匹配。}{078-perfect-matching-bipartite}
+\AtlasFigure{079-hall-obstruction}{\textbf{邻居不足阻止覆盖左侧的匹配}\enspace 左侧子集 $S=\{a,b\}$ 只有一个邻居 $x$。因 $|N(S)|=1<2=|S|$，两点无法同时配对，违背 Hall 条件。}{079-hall-obstruction}
+\AtlasFigure{080-augmenting-path-matching}{\textbf{翻转增广路上的边可扩大匹配}\enspace 初始匹配为 $\{bx\}$。沿 $a,x,b,y$ 前进，依次经过未匹配边、匹配边、未匹配边。翻转后得到 $\{ax,by\}$，匹配大小由 $1$ 增至 $2$。}{080-augmenting-path-matching}
+\chapter{布尔代数、格与编码}
+\section{逻辑函数与化简}
+\AtlasFigure{081-logic-gates-de-morgan}{\textbf{两种电路实现同一个逻辑函数}\enspace 上路先计算 $p\land q$ 再否定，下路先分别取反再析取。两个输出都等于 $\neg(p\land q)$。}{081-logic-gates-de-morgan}
+\AtlasFigure{082-nand-functional-completeness}{\textbf{仅用 NAND 门构造否定与合取}\enspace 将 $p$ 同时送入 NAND 的两个输入，得到 $\neg p$。再将 $p\uparrow q$ 同时送入第二个 NAND 门，得到 $p\land q$。}{082-nand-functional-completeness}
+\AtlasFigure{083-karnaugh-adjacent-group}{\textbf{卡诺图合并相邻的四个最小项}\enspace 令 $f(a,b,c)=\Sigma m(1,3,5,7)$，按 $abc$ 的二进制编码编号。中间两列相邻的四个 $1$ 覆盖全部 $c=1$ 的格子，故 $f=c$。}{083-karnaugh-adjacent-group}
+\AtlasFigure{084-karnaugh-wraparound-group}{\textbf{卡诺图的首尾两列也相邻}\enspace 列标 $00$ 与 $10$ 只在 $b$ 位不同。图中四个 $1$ 可跨左右边缘合为一组，消去 $a,b$，得 $f=\neg c$。}{084-karnaugh-wraparound-group}
+\AtlasFigure{085-boolean-lattice-rank-three}{\textbf{三元幂集格按集合大小分层}\enspace 用三位串表示成员关系。覆盖边每次将一个 $0$ 改为 $1$。从底到顶各层有 $1,3,3,1$ 个元素，分别对应集合大小 $0,1,2,3$。}{085-boolean-lattice-rank-three}
+\clearpage
+\section{模运算、码距与代数结构}
+\AtlasFigure{086-cyclic-group-addition}{\textbf{模六加法的平移形成一个循环}\enspace 从 $0$ 出发反复加 $1$，按 $0,1,\ldots,5,0$ 顺序走遍 $\mathbb Z/6\mathbb Z$。因此 $1$ 生成整个加法群。}{086-cyclic-group-addition}
+\AtlasFigure{087-modular-subgroup-cosets}{\textbf{陪集把模六加法群分成不交的两类}\enspace $H=\{0,2,4\}$ 是加法子群。将每个元素加 $1$ 得陪集 $1+H=\{1,3,5\}$，两类合起来覆盖整个群。}{087-modular-subgroup-cosets}
+\AtlasFigure{088-gray-code-hamming-cube}{\textbf{Gray 顺序使相邻码字只改一位}\enspace 环中八个三位码字依次为 $000,001,011,010,110,111,101,100$。末项回到首项时也只改变一位。}{088-gray-code-hamming-cube}
+\AtlasFigure{089-hamming-distance-by-column}{\textbf{Hamming 距离数对应位置的不同}\enspace 两码字 $10110$ 与 $11100$ 在第 $2$、$4$ 位不同，因此 Hamming 距离为 $2$。最下面一行是逐位异或。}{089-hamming-distance-by-column}
+\AtlasFigure{090-repetition-code-radius-one}{\textbf{三重重复码可纠正一次翻转}\enspace 码字为 $000,111$，距离为 $3$。图中两列分别列出距离各码字至多 $1$ 的接收串。两列不交，所以一次翻转后可唯一恢复。}{090-repetition-code-radius-one}
+\chapter{有限状态机与形式语言}
+\section{确定自动机、识别与最小化}
+\AtlasFigure{091-dfa-even-parity}{\textbf{用两个状态记录读到的 1 的奇偶性}\enspace $e$ 表示偶数个 $1$，$o$ 表示奇数个 $1$。读 $0$ 保持原状态，读 $1$ 切换状态。起始和接受状态均为 $e$。}{091-dfa-even-parity}
+\AtlasFigure{092-dfa-run-on-word}{\textbf{输入串沿转移逐步推进}\enspace 将 $1011$ 输入图 091 的自动机，轨迹依次为 $e,o,o,e,o$。最后到达非接受状态 $o$，因此拒绝。}{092-dfa-run-on-word}
+\AtlasFigure{093-dfa-suffix-ten}{\textbf{状态保存与目标后缀匹配的长度}\enspace 识别以 $10$ 结尾的二进制串。$a,b,c$ 分别记录当前串与 $10$ 的前缀匹配的最长后缀为 $\varepsilon,1,10$。仅 $c$ 接受。}{093-dfa-suffix-ten}
+\AtlasFigure{094-dfa-equivalent-state-merge}{\textbf{未来行为相同的状态可以合并}\enspace $p,q$ 都接受，且它们在每个输入上的转移目标相同。合并二者后，开始状态 $s$ 与合并态交替切换（读 $1$）或保持所属类别（读 $0$），识别奇数个 $1$ 的串。}{094-dfa-equivalent-state-merge}
+\AtlasFigure{095-dfa-product-construction}{\textbf{积自动机同时跟踪两个性质}\enspace 状态 $(p,q)$ 分别记录 $1$ 的奇偶性和最后一位是否为 $1$。读 $0$ 转到 $(p,0)$，读 $1$ 转到 $(1-p,1)$。从 $(0,0)$ 出发，仅 $(0,1)$ 接受。}{095-dfa-product-construction}
+\clearpage
+\section{正则表达式、语法树与判别}
+\AtlasFigure{096-regex-concatenation-and-union}{\textbf{正则表达式用选择与串接构造语言}\enspace 表达式 $(0\mid1)0$ 先选择 $0$ 或 $1$，再串接 $0$。接受串恰为 $00,10$，图中两条路径分别拼出这两个串。}{096-regex-concatenation-and-union}
+\AtlasFigure{097-kleene-star-regular-cycle}{\textbf{Kleene 星允许零次或多次重复}\enspace $L=(01)^*$ 含空串及 $01$ 的任意次重复。每次从 $s$ 沿两条有标边转一圈便读入 $01$。图省略无效输入通向的拒绝陷阱。}{097-kleene-star-regular-cycle}
+\AtlasFigure{098-context-free-parse-balanced}{\textbf{递归产生式生成嵌套括号}\enspace 文法 $S\to(S)S\mid\varepsilon$ 可以生成平衡括号串。图画最左侧非空递归的推导树，叶子从左到右读作 $(())$，空串叶不输出字符。}{098-context-free-parse-balanced}
+\AtlasFigure{099-prefix-balance-test}{\textbf{括号串的前缀余额必须非负}\enspace 左括号记 $+1$，右括号记 $-1$。合法串的所有前缀和非负且终值为零。$(())$ 满足条件，$())($ 在第三步余额为 $-1$。}{099-prefix-balance-test}
+\AtlasFigure{100-regular-pumping-contradiction}{\textbf{有限状态无法记住无界的配对数量}\enspace 若语言 $\{0^n1^n:n\ge0\}$ 由 $p$ 个状态的 DFA 识别，读入 $0^p$ 时在前 $p+1$ 个状态中必有重复。多走该段零环一遍后，仍可接上 $1^p$ 到接受状态，但零的数量已超过 $p$。}{100-regular-pumping-contradiction}
+\end{document}

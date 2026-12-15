@@ -1,0 +1,62 @@
+
+\Page{局部配对证书的实质内容}{III.6；UnramifiedQuadraticSetting、GoodRankK}
+固定局部格 $\mathcal L$，Lean 的 $\texttt{LPprimeAt}$ 要求一族边 $e_i$、相应的源向量 $F_i$，以及 $\operatorname{GoodRankK}$ 的一个证书。数值条件为
+\begin{equation}\tag{R1}
+(1-\kappa)\dim_{K_f}V\le n,\qquad n\in\mathbb N.
+\end{equation}
+$\operatorname{GoodRankK}$ 进一步要求存在 $O$--线性映射 $u:O^n\to\operatorname{Ntgt}$ 和整系数矩阵 $M_0\in M_{n\times M}(O)$，使所有 $x\in O^n$、所有 $j$ 都满足
+\begin{equation}\tag{R2}
+\boxed{\sum_{i=1}^{M}(M_0)_{ji}\,
+\operatorname{be}(F_i,u(x))=p^D x_j.}
+\end{equation}
+所有恒等式均在目标分式域中理解，边向量还须满足源格包含与其他边的误差格整除性。$\texttt{LPprime}$ 要求对\emph{每个}目标整格给出这种证书，且 $4(D+1)\le c_*$；$\texttt{LPprimeOne}$ 只要求存在一个目标整格。两者量词不同，不能直接互换。
+
+\Page{零秩边界的完全判定}{III.6；DataLoc.lpprime\_one、DataLP.lpprime\_zero}
+\textbf{定理 42。} 对所有 $\kappa\ge1$，在 $\texttt{LPprime}$ 的原始定义中，
+\begin{equation}\tag{R3}
+\boxed{\operatorname{LPprime}(\kappa,D,c_*)
+\iff 4(D+1)\le c_*.}
+\end{equation}
+\textbf{证明。} 必要性直接来自定义。反过来，固定任一目标整格，取边数 $M=0$、有效秩 $n=0$。此时所有逐边要求均为空集上的全称命题；因为 $\kappa\ge1$，有 $(1-\kappa)\dim V\le0=n$。$\operatorname{GoodRankK}$ 的线性映射与矩阵取零维唯一对象，其坐标恒等式同样没有需要核查的坐标。因此每个目标格都满足 $\texttt{LPprimeAt}$，并得到 $\texttt{LPprime}$。\hfill$\square$
+
+\textbf{推论 42.1。} $\texttt{AuxBlock8.adm7}$ 中使用的是 $\kappa=1$、$c_*=8(D_{\rm I}+1)$，故其这一项 $\texttt{LPprime}$ 要求可用空边族满足，并不提供正的局部配对秩。这与 $\texttt{DataLoc.lpprime\_one}$ 的源码一致。另一方面，$\texttt{DataLP.lpprime\_zero}$ 在 $m=0$ 的一维例子中取 $\kappa=0,n=1$，属于真正的非零证书，不能由前一个空族论证取代。
+
+\Page{正秩条件与配对矩阵}{III.6；LPprimeAt、GoodRankK}
+\textbf{定理 43。} 若 $0\le\kappa<1$ 且 $d:=\dim V\ge1$，则任何 $\texttt{LPprimeAt}$ 证书都满足
+\begin{equation}\tag{R4}
+\boxed{n\ge\lceil(1-\kappa)d\rceil\ge1.}
+\end{equation}
+若 $p^D\ne0$ 在目标域内成立，则边数 $M\ge1$。
+
+\textbf{证明。} (R4) 来自 (R1) 及 $n\in\mathbb N$。若 $M=0$，则 (R2) 左边恒为零；但可在 $n\ge1$ 时取 $x$ 为任一坐标基向量，使右边等于 $p^D\ne0$，矛盾。\hfill$\square$
+
+若各局部配对对目标变量线性，在 $u$ 所选向量上记评价矩阵为 $B$，则 (R2) 等价于
+\begin{equation}\tag{R5}
+M_0B=p^D I_n.
+\end{equation}
+于是 $B$ 在分式域上的列秩为 $n$，至少须有 $M\ge n$。正秩证书的数学内容是\emph{真实非退化的配对及其整系数逆向投影}；仅计算边数，或只给出赋值上界，都不足以建立 (R5)。
+
+\Page{第二类估计的参数门槛}{III.6；IsResidueClassZero、SmallOrderPrimes}
+原始 $\texttt{kapIIf}$ 定义为
+\begin{equation}\tag{R6}
+\boxed{\kappa_{\rm II}=
+\min\{1,\ K_{\rm kII}|TT|\,r_G^2\,k\,x^{-A}\}.}
+\end{equation}
+设 $z=K_{\rm kII}|TT|r_G^2kx^{-A}$。当 $0\le z<1$ 时，$\kappa_{\rm II}=z<1$；在此窗口上，$\texttt{AuxBlock8.adm6}$ 的局部条件必须构造
+\begin{equation}\tag{R7}
+n\ge\lceil(1-z)\dim V\rceil
+\end{equation}
+个有效坐标，并对每个目标整格完成 (R2) 及源、误差格条件。单凭 $\min(1,z)$ 的定义，不能保证 $z<1$；必须另证 $K_{\rm kII}|TT|r_G^2k<x^A$。
+
+在 Lean 中，$\texttt{adm6}$ 的这一输入经 $\texttt{tableLineDegreeFive.aux\_3}$ 和 $\texttt{Joints.type\_two\_hypothesis\_of\_counts}$ 传递。它不可能仅凭 $\texttt{lpprime\_one}$ 的空族论证完成。故此前将 $\texttt{adm6}$、$\texttt{adm7}$ 都称为“正秩赋值下界”的说法需要修正：前者在 $z<1$ 时有实质秩要求，后者的这一子项则为零秩版本。
+
+\Page{地方系统的剩余构造责任}{III.6；LocalDataSystem、Fam、linkG\_of}
+Lean 的 $\texttt{LocalDataSystem}$ 逐地方要求形式群系统 $Y_5$、表示类的局部下界 $\mathrm{Fn}(v,j)$，以及
+\begin{equation}\tag{R8}
+\operatorname{low}(u,w)\le
+\sum_{j=1}^{m}\sum_{v\notin\mathrm{served}}\mathrm{Fn}(v,j)
+-\sum_{j=0}^{m-1}d_G(j).
+\end{equation}
+$\texttt{system\_of\_local\_data}$ 将这些数据同形式群正性、上--下伴随性结合，得到 $\texttt{LocalSystemCompletion}$。它是一项保留输入量词的装配定理，不会自行产生 $Y_5$、$\mathrm{Fn}$ 或 (R8)。
+
+实际家族的 $\texttt{Fam}$ 同时具有 $\texttt{localSystemLowTerm}$ 与 $\texttt{localSystemSizeLowTerm}$ 两个字段，各自针对不同的局部下界函数；还要求 $\texttt{gatE}$、$\texttt{stdSub}$。据此，真正的后续证明责任是：在第二类窗口中建立 $z<1$ 和非空的 $\texttt{LPprimeAt}$ 证书；在实际地方构造 $Y_5$ 与 $\mathrm{Fn}$ 并证明 (R8)；最后以同一实际家族将这些数据接入 $\texttt{AdmF}$ 与 $\texttt{LinkG}$。其后方可继续核查周期抵消及主不等式。

@@ -1,0 +1,203 @@
+% 第十三批，第58章：直接核对 Lean 版强化零点排斥与零权链。
+\chapter{Lean 源码核对之二：强化 Deuring--Heilbronn 的三重接口与零权链}
+\label{ch:lean-dh-source-audit}
+
+\begin{auditnote}
+本章只按已经实际打开的固定版
+\texttt{PNTDHBSt.lean}、
+\texttt{DHFinish2Of.lean}、
+\texttt{DeuringHeilbronnFinishTuran.lean}、
+\texttt{PNTDHB.lean}、
+\texttt{PNTZSumL.lean}
+及 \texttt{PNTFinal.lean}
+记录真实声明与直接调用关系。
+数学上的强化 Tur\'an 幂和及局部对数导数估计
+尚未逐叶重证。当前源码核验等级 S1，
+其证据限制见同批源代码审计清单。
+\end{auditnote}
+
+\section{强排斥类型并不是无前提的叶引理}
+固定源文件 \texttt{PNTDHBSt.lean}
+第11行定义
+\texttt{DeuringHeilbronnMB : Prop}。
+它要求存在
+\[
+ c_0,c_1,c_2>0,\qquad B\in\mathbb N,
+\]
+使对所有 $M\ge3$、$T\ge2$，
+二次非主字符 $\chi_1$ 的近一实零
+$\beta_1$ 和另一条字符 $\chi$
+的零点 $\rho$，在该类型给出的所有
+具体前提下满足
+\begin{equation}\label{eq:lean-dh-type}
+ \frac{c_2}{\log(MT)}
+ \log\left(
+ \frac{c_1}
+ {(1-\beta_1)(\log(MT))^B}
+ \right)
+ \le1-\Re\rho .
+\end{equation}
+其中另一零点必须满足
+\[
+ 1-c_0\le\Re\rho,\quad
+ |\Im\rho|\le T,\quad
+ (\chi,\rho)\ne(\chi_1,\beta_1),
+\]
+并要求 $\chi_1^2=1$、
+$\chi_1\ne1$、
+$L(\beta_1,\chi_1)=0$ 和
+$1-c_1/\log(MT)<\beta_1<1$。
+这些是\emph{真实 Lean 类型的前件}，
+不能仅用“存在一个例外零”替代。
+
+\begin{proposition}[真实构造的损失次数为三]
+\label{prop:lean-dh-B3}
+在固定源文件
+\texttt{DeuringHeilbronnFinishTuran.lean}
+中，声明
+\[
+ \texttt{deuring\_heilbronn\_finish\_turan}
+ :
+ \texttt{DHFinish2Of}
+\]
+的证明显式返回 $B=3$，
+即该证明产生的实例把
+\eqref{eq:lean-dh-type} 的对数幂定为三次。
+\end{proposition}
+\begin{proof}
+源文件 \texttt{DHFinish2Of.lean} 第58行
+定义
+\[
+ \texttt{DHFinish2Of}
+ =
+ \texttt{DHTuran2}\to
+ \texttt{DHIneqF}\to
+ \texttt{DHPrime}\to
+ \texttt{DeuringHeilbronnMB}.
+\]
+\texttt{DeuringHeilbronnFinishTuran.lean}
+第14行的证明先引入
+\texttt{hTur,hIneq,hPrime}，
+取得三个估计常数，另取
+\texttt{excBound (1/2)}
+和 \texttt{DHF.region\_gap}，
+随后在对上述类型的构造
+\[
+ \langle
+ \texttt{TuranPowerSumBounds.c0}\ a,
+ c_1,c_2,\mathbf 3,\ldots
+ \rangle
+\]
+里直接选定自然数 $3$。
+因此命题的结论是对真实已给的
+三种接口推得一个 $B=3$ 的实例，
+而非全无前提的单行公式。
+这里对源文件所作的只是结构性核对，
+没有代替该 153 行 proof term 中
+所有不等式的逐语义纸面重证。
+\end{proof}
+
+\section{实际组合证明项：无需猜测调用关系}
+原始 \texttt{PNTDHB.lean}
+第13行的证明项确为
+\[
+\begin{aligned}
+&\texttt{deuring\_heilbronn\_finish\_turan}\\
+&\quad\texttt{turan\_power\_sum\_bound}\\
+&\quad\bigl(
+ \texttt{deuring\_heilbronn\_inequality}\ 
+ \texttt{deuring\_heilbronn\_positivity}\ 
+ (\texttt{deuring\_heilbronn\_local}\
+  \texttt{deuring\_heilbronn\_cauchy})\
+ \texttt{deuring\_heilbronn\_dominant}
+ \bigr)\\
+&\quad
+ \bigl(\texttt{deuring\_heilbronn\_prime\_sum}\
+ \texttt{deuring\_heilbronn\_hypergeometric}\bigr).
+\end{aligned}
+\]
+上述显示仅是源码的\emph{依赖树}，
+不是说这些名字已完成外部数学审核。
+接下来逐叶审查的最关键三条
+类型为 \texttt{DHTuran2}、
+\texttt{DHIneqF}、\texttt{DHPrime}。
+
+\section{零权归并不是推斥命题的简单改名}
+固定 \texttt{PNTDHBSt.lean}
+第19行给出
+\[
+ \texttt{ZeroSumOfB}
+ :=
+ \texttt{LogDensityM}\to
+ \texttt{DeuringHeilbronnMB}\to
+ \texttt{ZeroSum}.
+\]
+在 \texttt{PNTZSumL.lean} 第30行，
+\texttt{zero\_sum\_bound\_lossy}
+先接受 \texttt{hLD,hDH}；
+前者通过 \texttt{density\_norm}
+正则化为计数常数，
+后者解构成
+$\langle c_0,c_1,c_2,N,\ldots\rangle$。
+因此第48--50章所给的
+\[
+ (\mathrm D)+(\mathrm M)+(\mathrm{Z1})+(\mathrm{Z2})
+ \Longrightarrow
+ \sum_\chi W_\chi(y)
+ \ll\eta e^{-c\log y/\log m}
+\]
+目前只是纸面的\emph{条件式归约}；
+要升级成 Lean 同义重构，
+还必须核对
+\texttt{density\_norm}、
+\texttt{zeroSum\_core}、
+\texttt{eOf}、\texttt{excW}
+与其全部参数的定义及选择顺序。
+
+\section{最终素数计数接口的真实调用}
+\texttt{PNTFinal.lean} 第16--23行
+具有一个简短但重要的组合：
+\[
+\begin{gathered}
+ \texttt{explicitS\_proof'}:=
+ \texttt{smoothed\_explicit\_formula},
+ \\
+ \texttt{logDensityM\_proof'}:=
+ \texttt{Dens.log\_density\_bound},
+ \\
+ \texttt{deuringHeilbronnMB\_proof'}:=
+ \texttt{deuring\_heilbronn\_lossy},\\
+ \texttt{pnt\_progressions\_relative\_weak\_holds}:
+ \texttt{PNTAPRelW}.
+\end{gathered}
+\]
+最后一条的 Lean proof term
+由 \texttt{prime\_count\_of\_psi}
+作用在 \texttt{glue\_ranges} 的
+近、远两个分支上构成；
+远分支使用
+\texttt{psi\_relative\_far\_range}、
+\texttt{differenced\_explicit\_formula}
+以及
+\texttt{zero\_sum\_bound\_lossy}
+对密度、推斥两个证明的组合。
+其依赖图现在来自真实源码，
+不再只是 2178 页 PDF 中的描述。
+
+\section{本章留下的正式责任}
+本章本身不证明
+\texttt{turan\_power\_sum\_bound}；
+第 \ref{ch:turan-finite-proof} 章
+已经独立纸面证明其
+\texttt{DHTuran2} 所需的有限 Tur\'an 数学不等式。
+第 \ref{ch:dh-positivity-dominance} 章
+另行证明了 \texttt{DHPos} 与
+\texttt{DHDom} 的绝对收敛级数不等式；
+但是 \texttt{deuring\_heilbronn\_inequality}、
+\texttt{deuring\_heilbronn\_prime\_sum}
+等深层组合命题仍未完整纸面重构，
+也不等于核验了它们的
+所有隐式实例或 Lean kernel 构建。
+原稿对 RH/GRH 的主声明与
+素数计数之间还有复杂算术谱桥梁，
+此处的源码对应关系不能把那条主链省去。

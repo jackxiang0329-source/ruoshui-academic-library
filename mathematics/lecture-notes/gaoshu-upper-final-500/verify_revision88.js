@@ -1,0 +1,20 @@
+"use strict";
+function runTests(){
+let count=0;const ok=(v,l)=>{if(!v)throw Error(l);count++};const near=(a,b,t,l)=>ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),l+" "+a+" != "+b);
+function bin(n,k){let v=1;for(let i=1;i<=k;i++)v*= (n-i+1)/i;return v}
+function simp(fn,l,r,N=6000){let h=(r-l)/N,s=fn(l)+fn(r);for(let i=1;i<N;i++)s+=(i%2?4:2)*fn(l+i*h);return s*h/3}
+for(let x of [-.99,-.8,-.2,.2,1,4,20]){let s=Math.sqrt(1+x),q=(1-s)/(1+s),prev=null;for(let m=1;m<=6;m++){let A=0,B=0;for(let j=0;j<=m;j++){A+=bin(2*m+1,2*j)*(1+x)**j;B+=bin(2*m+1,2*j+1)*(1+x)**j}let v=A/B;near(v,s*(1+q**(2*m+1))/(1-q**(2*m+1)),1e-12,"TK001 exact");ok(x<0?v>=s-1e-12:v<=s+1e-12,"TK001 sign");if(prev!==null)ok(x<0?v<=prev+1e-12:v>=prev-1e-12,"TK001 monotone");prev=v}}
+for(let n of [10,20,50,100]){let T=n=>2*Math.sqrt(n)+1/(2*Math.sqrt(n))-1/(24*n**1.5);ok(Math.abs(1/Math.sqrt(n+1)-(T(n+1)-T(n)))<n**(-4.5),"TK002 summable difference");let d=1/Math.sqrt(n+1)-(2*Math.sqrt(n+1)-2*Math.sqrt(n));ok(d<0&&-d<=.5*n**(-1.5),"TK002 existence")}
+for(let a of [[-2,0,3],[-3,-1,2,4],[0,1,2,3,4]]){let m=a.length-1,c=a.map((v,j)=>1/a.reduce((s,u,i)=>i===j?s:s*(v-u),1));let M=k=>c.reduce((s,v,j)=>s+v*a[j]**k,0),S=a.reduce((s,v)=>s+v,0);for(let k=0;k<m;k++)near(M(k),0,1e-10,"TK003 moments");near(M(m),1,1e-10,"TK003 normalization");near(M(m+1),S,1e-10,"TK003 linear");near(M(m+2),(S*S+a.reduce((s,v)=>s+v*v,0))/2,1e-10,"TK003 quadratic");let fac=1;for(let i=1;i<=m;i++)fac*=i;for(let x of [-2,-1,-.5,.5,1,2]){let z=fac*c.reduce((s,v,j)=>s+v*Math.exp(a[j]*x),0)/x**m;let endpoints=[Math.exp(a[0]*x),Math.exp(a[m]*x)];ok(z>Math.min(...endpoints)&&z<Math.max(...endpoints),"TK003 bounds")}}
+for(let n of [100,500,2000]){let S=0;for(let j=0;j<n;j++)S+=Math.exp(n*Math.log1p(-j/n));let e=Math.E,L=e/(e-1),C=-e*(e+1)/(2*(e-1)**3);ok(S<L,"TK004 sign");near(n*(S-L),C,.02,"TK004 correction")}
+for(let n=2;n<=20;n++){let L=0,U=0;for(let k=1;k<=n;k++){L+=1/(1+(k/n)**2);U+=1/(1+k*(n+1-k)/n**2)}ok(L<U,"TK005 ordering")}
+near(-.5*simp(t=>1/(1+t*(1-t))**2,0,1),-.2-4/(5*Math.sqrt(5))*Math.atanh(1/Math.sqrt(5)),1e-12,"TK005 closed");
+for(let m=1;m<=5;m++)for(let n of [20,80,320]){let scaled=0;for(let k=1;k<=n;k++){let z=k/n**2,t=k/n;let correction=0;for(let r=m;r<m+12;r++)correction+=2*z**(2*(r-m))/(2*r+1);scaled+=t**(2*m+2)*correction/n}let L=2/((2*m+1)*(2*m+3));near(scaled,L,.03,"TK006 leading");near(n*(scaled-L),1/(2*m+1),.015,"TK006 next")}
+for(let m of [10,30,80])for(let x of [.2,.4,.7]){let J=simp(t=>(1-t*t)**m,x,1);let low=(1-x*x)**(m+1)/(2*(m+1)),high=low/x;ok(J>=low-1e-14&&J<=high+1e-14,"TK007 tail bounds")}
+let A=[1];for(let k=0;k<8;k++)A.push(A.reduce((s,v,j)=>s+bin(k,j)*v,0));ok(A.join(",")==="1,1,2,5,15,52,203,877,4140","TK008 recurrence");for(let x of [.002,.01,.03])near((Math.log1p(x)-x)/x**2,-.5,.01,"TK008 right second order");
+for(let n of [1000,10000,100000]){let C=0;for(let k=1;k<=n;k++){let d=1/(Math.sqrt(k+1)+Math.sqrt(k));C+=d*d}C-=.25*Math.log(n);for(let lam of [-1,0,1]){let p=2+2*lam/Math.log(n),S=0;for(let k=1;k<=n;k++){let d=1/(Math.sqrt(k+1)+Math.sqrt(k));S+=d**p}let phi=lam===0?1:-Math.expm1(-lam)/lam;near(S-.25*Math.log(n)*phi,C-.5*Math.log(2)*(1-Math.exp(-lam)),.16,"TK009 finite-scale");}}
+for(let n of [10,100,1000,10000]){let m=Math.floor(Math.sqrt(n)),D=0,E=0,H=0;for(let k=1;k<=n;k++)D+=Math.floor(n/k);for(let k=1;k<=m;k++){E+=Math.floor(n/k);H+=1/k}ok(D===2*E-m*m,"TK010 exact count");let gam=0;for(let k=1;k<=100000;k++)gam+=1/k;gam-=Math.log(100000);ok(Math.abs(D-n*Math.log(n)-(2*gam-1)*n)<=4*Math.sqrt(n),"TK010 rate")}
+for(let c of [2*Math.log(2),2,3])for(let n of [100,1000,10000]){let s=1-c/(2*n),lo=0,hi=c/2;for(let j=0;j<60;j++){let w=(lo+hi)/2,hh=Math.exp(n*Math.log1p((-c/2+w)/n))+Math.exp(n*Math.log1p((-c/2-w)/n));if(hh>1)hi=w;else lo=w}let w=(lo+hi)/2;ok(w>0&&w<c/2,"TK012 root");if(c===2*Math.log(2))near(2*Math.sqrt(n)*w,2*Math.log(2),.015,"TK012 critical");else near(2*w,2*Math.acosh(Math.exp(c/2)/2),.02,"TK012 regular")}
+return count;
+}
+console.log(runTests()+" finite checks passed; not a formal proof.");

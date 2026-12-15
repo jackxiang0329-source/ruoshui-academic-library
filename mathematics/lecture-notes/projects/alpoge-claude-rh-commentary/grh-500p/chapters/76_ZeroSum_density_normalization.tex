@@ -1,0 +1,209 @@
+% 第十九批第76章：LogDensityM 归一化、对数吸收及零点高度基本刻画。
+\chapter{零密度的指数归一化与对数幂吸收：通向 \texorpdfstring{\texttt{ZeroSum}}{ZeroSum} 的三项独立引理}
+\label{ch:zero-sum-normalization}
+
+\begin{auditnote}
+直接对照原始 Lean
+\texttt{PNTZSumB.lean} 的
+\texttt{density\_norm}、\texttt{ell\_bounds}
+及 \texttt{PNTZSumL.lean}
+第12--28行 \texttt{pow\_absorb}。
+本章完整证明这些可独立审核的
+代数与实分析叶引理，
+不把 \texttt{LogDensityM}
+自身的深层零密度估计
+误称为已从头证明。
+\end{auditnote}
+
+\section{从零点矩形计数到指数密度}
+设 $M\ge3$、$T\ge2$，
+\[
+ L=\log(MT)\ge1.
+\]
+给定有限的字符--零点对集合
+$\mathcal S$，假设各点满足
+\[
+ \frac12\le\Re\rho\le1,\quad
+ |\Im\rho|\le T,\quad
+ L(1-\Re\rho)\le v,
+\]
+并在同一字符下不同点
+虚部距离至少为 $1$。
+
+原 \texttt{LogDensityM} 的数学输入是：
+存在\emph{事先统一}的
+$A,B,C\in\mathbb R$，使对
+$\sigma\ge1/2$、
+上述满足 $\Re\rho\ge\sigma$
+的有限分隔集合，
+有
+\begin{equation}\label{eq:ZSum-logdensity-raw}
+ |\mathcal S|
+ \le C(MT)^{A(1-\sigma)}L^B.
+\end{equation}
+这里 $C$ 可在形式声明中
+未事先归一化为正，
+所以不能随便将其与
+某个正数比较。
+
+\begin{theorem}[完全归一化的指数密度]
+\label{thm:ZSum-density-normalized}
+假设 \eqref{eq:ZSum-logdensity-raw}
+对所有模数、高度、$\sigma$
+及有限分隔零点集合成立。
+令
+\[
+ a=\max(A,1),\quad
+ b=\max(B,0),\quad
+ C_0=\max(C,1).
+\]
+则 $a\ge1,b\ge0,C_0\ge1$，
+并且对任意 $v\in\mathbb R$
+及上述有限集合 $\mathcal S$，
+都有
+\begin{equation}\label{eq:ZSum-density-normalized}
+ |\mathcal S|\le C_0e^{av}L^b.
+\end{equation}
+\end{theorem}
+\begin{proof}
+若 $\mathcal S=\varnothing$，
+由于右端严格正，结论成立。
+若非空，
+择取一个点。
+该集合的基准零密度不等式
+\eqref{eq:ZSum-logdensity-raw}
+在 $\sigma=1/2$ 时左边至少为 $1$，
+而右边的幂次与 $L^B$ 都严格正，
+故统一系数 $C>0$。
+此外，$\Re\rho\le1$ 与
+$L(1-\Re\rho)\le v$
+说明 $v\ge0$。
+这一步确保随后扩大指数因子时
+不会错误地用负数系数乘不等式。
+令
+\[
+ \sigma=\max\left(\frac12,1-\frac vL\right).
+\]
+则
+$\frac12\le\sigma\le1$，
+且对全部点
+$\Re\rho\ge\sigma$：
+一方面原条件给
+$\Re\rho\ge1/2$；
+另一方面
+$1-\Re\rho\le v/L$
+即 $\Re\rho\ge1-v/L$。
+因此
+\eqref{eq:ZSum-logdensity-raw}
+适用。由 $a\ge A$、
+$1-\sigma\ge0$ 和
+$1-\sigma\le v/L$，有
+\[
+ A(1-\sigma)L
+ \le a(1-\sigma)L\le av.
+\]
+又因为 $L\ge1$ 且 $b\ge B$，
+$L^B\le L^b$。
+指数及幂次均正，
+先以 $C\le C_0$ 替代系数，
+得到
+\[
+ |\mathcal S|
+ \le C\,e^{A(1-\sigma)L}L^B
+ \le C_0e^{av}L^b.
+\]
+最后一步即所需公式。
+\end{proof}
+
+\section{固定零点高度的两个对数比较}
+\begin{lemma}[两端高度对数预算]
+\label{lem:ZSum-ell-bounds}
+对 $M\ge8$、$A_1\ge1$，
+记
+\[
+ \ell_M=\log M,\quad
+ T_M=M^{A_1}+3,\quad
+ \ell=\log(MT_M).
+\]
+则
+\begin{equation}\label{eq:ZSum-ell-bounds}
+ 2\le\ell_M\le\ell
+ \le(A_1+2)\ell_M.
+\end{equation}
+\end{lemma}
+\begin{proof}
+由 $M\ge8>e^2$
+有 $\log M>2$。
+由于 $T_M\ge1$，
+$\ell\ge\log M$。
+对上界，由 $A_1\ge1$，
+$M^{A_1}\ge M\ge8$。
+又 $M-1\ge7$，
+\[
+ 3\le M^{A_1}(M-1),
+ \qquad
+ M^{A_1}+3\le M^{A_1+1}.
+\]
+所以
+$MT_M\le M^{A_1+2}$。
+两边取对数，得到
+$\ell\le(A_1+2)\log M$。
+\end{proof}
+
+\section{对数多项式由指数衰减吸收}
+\begin{theorem}[精确的对数幂吸收条件]
+\label{thm:ZSum-power-absorb}
+取整数 $N\ge0$、
+$c>0$、$\ell\ge2$、
+$Y>0$，若
+\begin{equation}\label{eq:ZSum-power-premise}
+ \log Y\ge
+ \frac{2N}{c}\,\ell\log(\ell+2),
+\end{equation}
+则
+\begin{equation}\label{eq:ZSum-power-absorb}
+ \ell^N
+ \exp\!\left(-\frac c2
+                  \frac{\log Y}{\ell}\right)
+ \le1.
+\end{equation}
+\end{theorem}
+\begin{proof}
+因为 $\ell\ge2$，
+$\log\ell\le\log(\ell+2)$，
+而 \eqref{eq:ZSum-power-premise}
+推出
+\[
+ N\log\ell
+ \le\frac c2\frac{\log Y}{\ell}.
+\]
+令两边移项指数化，严格得到
+\[
+ \ell^N\exp\left(
+ -\frac c2\frac{\log Y}{\ell}\right)
+ =\exp\left(
+ N\log\ell-\frac c2
+  \frac{\log Y}{\ell}\right)
+ \le1.
+\]
+\end{proof}
+
+\section{大小域必须保留为两个不同尺度}
+在 \texttt{ZeroSum} 证明中，
+零点高度 $T_M$ 的对数
+$\ell=\log(M(M^{A_1}+3))$
+用于零密度与零点推斥；
+最终指数衰减的分母却是
+$\log M$，而不是 $\ell$。
+引理 \ref{lem:ZSum-ell-bounds}
+只允许在付出因子
+$A_1+2$ 的条件下替换。
+定理
+\ref{thm:ZSum-power-absorb}
+正是随后从 $\ell^N$ 与
+$\log^N M$ 中吸收一个指数
+半份所需的严格条件。
+在尚未独立证明带重数的零点
+分层总界之前，不能仅凭
+\eqref{eq:ZSum-density-normalized}
+宣布 \texttt{ZeroSum} 已完成。

@@ -1,0 +1,131 @@
+\Page{实际记录的素数损失数据}{III.6；SuppSat}
+设 $D,L,X,K,C,b_o$ 为固定的实际算术记录。原始 Lean 用 $\texttt{ldAt}(X,K,C,b_o)$ 生成损失数据，其有限素数集、候选集及标签集分别为
+\begin{equation}\tag{R1}
+\begin{aligned}
+\mathcal P&=\{p<\texttt{bndP}(L):p\text{ 素且 }\operatorname{InertK}(D,p)\},\\
+\mathcal S&=\{p<\lceil X'\rceil:\operatorname{Cand}(D,L,K,p)\},\\
+\mathcal T&=\operatorname{val}(D.\mathrm{host}.TT),\qquad
+\mathcal T_p=\operatorname{val}(\operatorname{TTP}(X,K,a,b,p)).
+\end{aligned}
+\end{equation}
+这里 $a=\operatorname{aL}(L)$，$b=\operatorname{bL}(L)$。权重 $w_{j,t,p,r}$ 来自实际的 $\operatorname{fill}$ 与 $\operatorname{partner}$，局部指数集合是
+\[
+I_{j,t,p}=\{r\in\mathbb N:r<\operatorname{Nat.log}_p((a_t)_{\mathbb N})+2,\ r\text{ 为奇数}\}.
+\]
+增益和损失项不是任意给定，而是
+\begin{equation}\tag{R2}
+g(j,p)=\begin{cases}0,&p\in L.\mathrm{drop},\\
+\operatorname{gainP}(X,K,a,b,p,j),&p\notin L.\mathrm{drop},\end{cases}
+\quad\tau(p)=\operatorname{tauP}(X,K,a,b,p).
+\end{equation}
+$\operatorname{lo}(p)=\operatorname{loG}(L,C,b_o)$，$\operatorname{fl}(p)=\operatorname{flG}(L,C)$。辅助素数 $d$ 的幂次项在字段 $\texttt{Id}$ 单独定义，不应归入普通惰性素数和。由 $\texttt{card\_lifts}$、$\texttt{card\_TTv}$ 和 $\texttt{ParTie}$，
+\begin{equation}\tag{R3}
+|J|=m,\quad|\mathcal T|=|TT|,\quad
+\operatorname{unitU}(P,|J|,|\mathcal T|)=|TT|mb.
+\end{equation}
+其中标签经 $\operatorname{val}$ 进入自然数的嵌入必须保持单射，这由原标签的定义和相应基数等式保证。
+
+\Page{四类素数的真实判别顺序}{III.6；clAt、served\_le}
+记 $\mathcal D=L.\mathrm{drop}$、$X''=L.\mathrm{sc}.X''$、$\theta=x^{-\varepsilon}$。原始 Lean 定义的精确判别式是
+\begin{equation}\tag{R4}
+\operatorname{cl}(p)=\begin{cases}
+\mathrm{served},&p\notin\mathcal D,\\
+\mathrm{high},&p\in\mathcal D,\ p>X'',\\
+\mathrm{second},&p\in\mathcal D,\ p\le X'',\
+\operatorname{Cand}(p),\ \operatorname{Sig}(p)>\theta,\\
+\mathrm{first},&\text{其余 }p\in\mathcal D .
+\end{cases}
+\end{equation}
+\textbf{引理。} 对 $p\in\mathcal P$，
+\begin{equation}\tag{R5}
+\begin{gathered}
+\operatorname{cl}(p)=\mathrm{served}\iff p\notin\mathcal D,\\
+\operatorname{cl}(p)=\mathrm{second}\Rightarrow
+ p\in\mathcal S,\quad \operatorname{Sig}(p)>\theta,\\
+\operatorname{cl}(p)\ne\mathrm{served}\Rightarrow p\in\mathcal D.
+\end{gathered}
+\end{equation}
+\textbf{证明。} 按定义中四个互斥的分支直接讨论。候选条件包含 $p<X'$，故由 $\texttt{mem\_sAt}$ 得 $p\in\mathcal S$。\hfill$\square$
+
+此处若 $p\notin\mathcal D$，分类立即返回 $\mathrm{served}$；在这些条件下还需要另外调用 $\texttt{served\_le}$ 才能证明 $p\le X''$。若 $p\in\mathcal D$，则定义给出 $g(j,p)=0$；更强的 $\tau(p)=0$ 则需 $\texttt{nonserved\_zero}$，它依赖 $\texttt{PtH.drop\_iff}$ 与 $\texttt{NoGain}$。因此不能把分类顺序当作对全部区间条件或零增益条件的证明。
+
+\Page{真实家族的十项输入}{III.6；loss\_setting\_family}
+对 $\mathcal R=\texttt{largeOrderResiduePrimes}(L)$，$\texttt{PrimeClassLossHypotheses}$ 的全部字段为：
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.3em,itemsep=3pt,topsep=3pt]
+\item $\mathcal T\ne\varnothing$，来自 $\texttt{ChosenTT}$；
+\item $p\in\mathcal P$ 为奇素数，来自 $\texttt{mem\_PsAt}$、$\texttt{two\_not\_inert}$；
+\item $\operatorname{Sig}(p)\ge0$，来自 $\texttt{Sig\_nonneg}$；
+\item $\operatorname{lhsW}(\mathcal S,\theta,\operatorname{Sig})\le x^{-9}$，来自 $\texttt{ChW\_at}$；
+\item $\sum_{p\in\mathcal R}(\log p/p)\#\{t:\operatorname{BAD}(p,t)\}\le|\mathcal T|x^{-2+\varepsilon}$，来自 $\texttt{ChBadp\_at}$；
+\item $\operatorname{io}(p)\le4|J||\mathcal T|a\operatorname{Sig}(p)/p$，来自 $\texttt{ioP\_le}$；
+\item $\texttt{ParametersHyp}$，由 $\texttt{lossHyp\_at}$ 提供实际级数与局部赋值、增益界；
+\item $\texttt{FirstHyp}$，由 $\texttt{firstHyp\_at}$ 提供第一类素数界；
+\item 第二类素数的候选与阈值条件，来自 $\texttt{second\_spec}$；
+\item 被服务素数有未服务标签时，该标签属于坏轨道，来自 $\texttt{unserved\_bad}$。
+\end{enumerate}
+这十项是源码中 $\texttt{loss\_setting\_family}$ 的构造目标。其上游输入还含 $\operatorname{PtH}$、$\operatorname{LinkG\_at}$、$\operatorname{ParTie}$ 以及正性、端点条件。其中 $\texttt{lossHyp\_at}$ 需要 $\texttt{loss\_bound\_at}$，而后者借助实际的 $\texttt{LinkG\_at}$ 给出服务地方上的增益与赋值数据；仅有组合数论预算不能替代此项。
+
+\Page{未服务标签的有限求和}{III.6；out\_discriminant\_bound}
+设 $\mathcal B_p=\{t\in\mathcal T:\operatorname{BAD}(p,t)\}$。若每个被服务素数满足
+\begin{equation}\tag{R6}
+\mathcal T\setminus\mathcal T_p\subseteq\mathcal B_p,\qquad
+\mathcal T\setminus\mathcal T_p\ne\varnothing\Rightarrow p\in\mathcal R,
+\end{equation}
+并有 $\sum_{p\in\mathcal R}(\log p/p)|\mathcal B_p|\le R$，则
+\begin{equation}\tag{R7}
+\boxed{\sum_{\substack{p\in\mathcal P\\\operatorname{cl}(p)=\mathrm{served}}}
+ 4ma\frac{\log p}{p}|\mathcal T\setminus\mathcal T_p|\le4maR.}
+\end{equation}
+\textbf{证明。} 如果差集为空，相应项为零。否则由 (R6) 有 $p\in\mathcal R$ 及 $|\mathcal T\setminus\mathcal T_p|\le|\mathcal B_p|$。由于 $\log p/p\ge0$，先在 $p$ 上求和，再乘以 $4ma\ge0$，即得。\hfill$\square$
+
+在实际数据中，$\texttt{unserved\_bad}$ 证明 (R6)，$\texttt{ChBadp\_at}$ 提供 $R=|\mathcal T|x^{-2+\varepsilon}$，故
+\begin{equation}\tag{R8}
+\mathcal D_{\mathrm{out}}\le4am|\mathcal T|x^{-2+\varepsilon}.
+\end{equation}
+被服务的素数分类与该素数处被服务的标签集合是两个不同对象，求和不得混淆。
+
+\Page{第二类与分母指标共享同一预算}{III.6；second\_discriminant\_bound、io\_discriminant\_bound}
+对 $\theta>0$，$\operatorname{Sig}(p)\ge0$，定义
+\begin{equation}\tag{R9}
+W(p)=2\mathbf1_{\{\operatorname{Sig}(p)>\theta\}}+4\operatorname{Sig}(p),\quad
+\Lambda=\sum_{p\in\mathcal S}\frac{\log p}{p}W(p).
+\end{equation}
+\textbf{引理一。} 若第二类素数都在候选集 $\mathcal S$ 内且 $\operatorname{Sig}(p)>\theta$，那么
+\begin{equation}\tag{R10}
+4amT\sum_{\operatorname{cl}(p)=\mathrm{second}}\frac{\log p}{p}
+\le2amT\Lambda.
+\end{equation}
+\textbf{证明。} 每个第二类素数均有 $W(p)\ge2$。乘以非负的 $\log p/p$，再在包含它们的集合 $\mathcal S$ 上求和。\hfill$\square$
+
+\textbf{引理二。} 若 $\operatorname{io}(p)\le4amT\operatorname{Sig}(p)/p$，则
+\begin{equation}\tag{R11}
+\sum_{p\in\mathcal S}(\log p)\operatorname{io}(p)\le amT\Lambda.
+\end{equation}
+\textbf{证明。} 由 $W(p)\ge4\operatorname{Sig}(p)$ 逐项比较即可。左侧按 $\log p$ 而不是 $\log p/p$ 加权。\hfill$\square$
+
+若 $\texttt{ChW\_at}$ 保证 $\Lambda\le x^{-9}$，两项误差分别不超过 $2amTx^{-9}$、$amTx^{-9}$。这正对应 $\texttt{tSecondD}$ 和 $\texttt{tIoD}$，无需对两项分别重新选权重。
+
+\Page{从算术记录到家族的统一估计}{III.6；joint\_discriminant\_eventually、stLoss7}
+依源码，先通过 $\texttt{first\_kind\_bound}$ 选择在家族中固定的阶数常数 $C_{\rm ord}$。对具体算术记录，得到
+\[
+\begin{gathered}
+\operatorname{PtH}+\operatorname{LinkG\_at}+\operatorname{ParTie}
++\operatorname{ChBadp\_at}+\operatorname{ChW\_at}\\
+\Downarrow\quad\texttt{loss\_setting\_family}\\
+\operatorname{PrimeClassLossHypotheses}\\
+\Downarrow\quad\texttt{joint\_discriminant\_eventually}\\
+\operatorname{ASK}-\operatorname{Ga}\le(3P.C+13)U,\quad
+\operatorname{IO}\le U.
+\end{gathered}
+\]
+其中 $U=|\mathcal T|mb$。$P.C\le K\le|K|$，故可以将右端的常数统一为 $3|K|+13$。
+
+\textbf{定理（条件性家族输送）。} 假设家族满足 $\texttt{ChosenTT}$、$\texttt{ChosenBadp}$、$\texttt{LinkG}$，并对目标成员满足 $\texttt{ChW\_at}$。则存在随固定 $\varepsilon,e,K$ 等窗口参数而定的起点 $x_0$，使 $x\ge x_0$ 时
+\begin{equation}\tag{R12}
+\boxed{\operatorname{ASK}(x,i)-\operatorname{Ga}(x,i)\le
+(3|K|+13)|T|mb,\qquad
+\operatorname{IO}(x,i)\le|T|mb.}
+\end{equation}
+\textbf{证明。} $\texttt{windows\_ev}$、$\texttt{ChosenTT}$、$\texttt{ChosenBadp}$、$\texttt{LinkG}$、$\texttt{askIsF}$ 与 $\texttt{joint\_discriminant\_eventually}$ 各自给出起点，取有限个起点的最大值。使用 (R3) 及非负性即可合并常数。$\texttt{ASK\_at}$、$\texttt{Ga\_at}$、$\texttt{IO\_at}$ 负责将抽象函数识别为同一实际记录的和式。\hfill$\square$
+
+\textbf{量词要点。} $\texttt{losses\_of\_small\_share\_weight}$ 的结果仍是带前提的 $\texttt{ChW\_at}\Rightarrow\texttt{Loss\_at}$；适当权重的存在性另由 $\texttt{chosenW\_of}$ 从 $\texttt{LinkG}$ 推出，再经 $\texttt{lossF\_of\_7W}$ 合并。此处对实际接口的核验不等于对上游 $\operatorname{PtH}$、$\operatorname{LinkG\_at}$ 或全局主不等式 (M) 作了独立纸面证明。

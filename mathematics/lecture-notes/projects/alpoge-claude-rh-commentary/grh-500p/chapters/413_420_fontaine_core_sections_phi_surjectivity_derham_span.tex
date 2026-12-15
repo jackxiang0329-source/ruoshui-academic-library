@@ -1,0 +1,322 @@
+% Batch 71: coefficient sections, period datum and the missing surjective half.
+\chapter{代数系数截面的简单根提升}
+\label{ch:section-413}
+固定 IwasawaDecomposition/ExistsIsBdRPlusSectionOfTheta.lean
+及 BdRPlusSimpleRootsSectionUniqueEquivariant.lean。
+记 $T=B_{\rm dR}^+$，$\pi=\xi$ 的像，$k=\mathbb Q_p$，
+$\Omega=\overline{\mathbb Q}_p\subset\mathbb C_p$。
+采用第405--406章的标准模型，$T$ 是完备 DVR、剩余域 $\mathbb C_p$。
+$W(\mathbb F_p)=\mathbb Z_p$ 的自然映射经 $A_{\inf}[1/p]$
+给 $q:k\to T$，其 theta 等于原系数嵌入：
+对 $z\in\mathbb Z_p$ 写 $z=a_n+p^n z_n$，$a_n$ 为整数，
+两个整数环值映射之差范数至多 $p^{-n}$，令 $n\to\infty$。
+再清除 $p$ 分母。注意不能在 $T$ 中用 $p$ 进分离性
+证明两个映射相同，因为 $p$ 在 $T$ 中是单位。
+对有限扩张 $L/k$，由特征0本原元定理写 $L=k(\alpha)$，
+其 monic 最小多项式 $f$ 可分。取 $a_1\in T$
+使 $\theta(a_1)=\alpha$，则 $f(a_1)\in\pi T$、
+$f'(a_1)$ 为单位。递推
+$a_{n+1}=a_n-f(a_n)/f'(a_n)$；
+Taylor 多项式余项给 $f(a_{n+1})\in\pi^{2n}T$
+若 $f(a_n)\in\pi^nT$，且 $a_{n+1}-a_n\in\pi^nT$，
+导数残值不变。由完备性得根 $a$，$\theta(a)=\alpha$。
+因此 $k[X]/(f)\to T$ 定义 $k$ 代数嵌入，theta 为给定嵌入。
+唯一性：若 $a,b$ 是同一残值的根，
+$0=f(b)-f(a)=(b-a)(f'(a)+(b-a)h)$；
+后因子残值非零，是单位，故 $a=b$。
+这也证明任何给定简单根的唯一提升。
+有限扩张之间的嵌入因唯一性相容，取有向并得到
+\[
+ o:\Omega\hookrightarrow B_{\rm dR}^+,\qquad
+ \theta\circ o=\operatorname{incl}_{\Omega,\mathbb C_p}.
+\]
+实际 exists_lift 使用可分代数的形式 etale 性，
+经 AdicCompletion 的 formally smooth 提升定理构造；
+上述有限扩张逐根提升给相同数学结论，不声称重放该 Mathlib 调用。
+若 $g$ 为绝对 Galois 元，$\sigma_T(g)o g^{-1}$ 是另一
+保持 $k$ 的截面，故等于 $o$。
+这里 $k$ 的固定性在 Witt 环先由 $p$ 进整数近似证明，
+再经局部化和完成运输。因此截面 Galois 相容。
+它仅是代数闭包 $\Omega$ 的截面，不是声称存在
+连续且 Galois 相容的整个 $\mathbb C_p$ 截面。
+
+\chapter{Prime-to-p 根提升及最大未分歧域嵌入}
+\label{ch:unramified-414}
+固定 RootOfUnityPrimeToTeichmullerLift.lean、
+ExistsMaxUnramifiedEmbeddingIntoBcris.lean、
+LocalPeriodRingsDataUnramifiedLaws.lean（IwasawaDecomposition）。
+设 $c\in\Omega$、$c^m=1$、$m>0$、$p\nmid m$。
+取整数 $a$ 满足 $ap\equiv1\bmod m$，
+令 $c_n=c^{a^n}$，则 $c_{n+1}^p=c_n$、$c_n^m=1$。
+它们均为整数单位，给 tilt 元 $\bar c$，
+$\bar c^\sharp=c$、$\bar c^m=1$。
+故 $[\bar c]^m=1$、$\theta([\bar c])=c$。
+在 $T$ 中它与 $o(c)$ 为同一简单根的提升：
+$X^m-1$ 导数在 $c$ 非零，故第413章唯一性给
+$j([\bar c])=o(c)$。
+令 $U=\mathbb Q_p^{\rm ur}$ 为最大未分歧域。
+标准有限未分歧扩张由 prime-to-$p$ 单位根生成：
+对剩余域 $\mathbb F_{p^f}$，取本原乘法生成元的
+唯一 Teichmuller 根，模 $p$ 生成整个剩余域；
+其在有限未分歧整数环中的幂张成模 $p$，
+Nakayama 给整数环的生成。反向这些根的有限扩张未分歧，
+由有限域简单根提升及唯一未分歧扩张分类。
+采用第410章 $B=C[1/t]$ 的标准 Bcris 模型及 $\iota:B\hookrightarrow B_{\rm dR}$。
+$\iota(B)$ 包含 $o(\mathbb Q_p)$（$p$ 可逆）及每个 $o(c)$。
+对有限个根生成的扩张，代数生成环已是域：
+非零代数元的逆由其非零常数项的最小多项式表达。
+故 $o(U)\subset\iota(B)$，定义唯一环嵌入
+$u:U\to B$ 满足 $\iota u=o|_U$。
+这就是 exists_factor_of_range 的反像构造。
+$\iota$ 的单射由 $C\hookrightarrow T$ 及非零分母
+的局部化得到；实际 ExistsInjectiveBcrisToBdR.lean
+用相同泛性质，但依赖 CrisLoc.bcris_away 桥接。
+Galois 相容由 $\iota$ 单射与 $o$ 相容立即反映。
+算术 Frobenius $\sigma$ 在 $U$ 的根上为 $c\mapsto c^p$；
+Witt Frobenius 在 $[\bar c]$ 上亦为 $p$ 次幂。
+两者固定 $\mathbb Q_p$，在代数生成元上相同，
+故 $\varphi u=u\sigma$。
+任意有限 $K/k$，$K_0=K\cap U$ 为有限未分歧扩张，
+由标准未分歧扩张分类被 $\sigma$ 保持，
+限制是 $k$ 代数自同构。
+保留真实 $U$ 的定义及标准未分歧分类，不能以任意
+有限扩张的整数环都由 prime-to-$p$ 根生成代替。
+
+\chapter{Period 环的作用运输、Core 与固定域}
+\label{ch:core-415}
+固定 NonemptyLocalPeriodRingsData.lean、
+ExistsCyclotomicChar.lean、PeriodRingsGaloisActionLawsFrobeniusComm.lean、
+BdRFiltrationLaws.lean、BdRGaloisInvariantsEqFinExt.lean。
+对标准模型，Galois 在 tilt 上的环自同构与 Frobenius 交换，
+逐 Witt 坐标延拓至 $A$；Galois 保持 theta 核 $I$，
+故保持除幂环 $D$。Frobenius 在 $D$ 上保持整数性：
+$\varphi(a)=a^p+pb\in pD$ 对 $a\in I$，
+因此 $\varphi(a^n/n!)\in D$。
+两种映射均保持 $p$ 进同余，从稠密的 $D$ 延拓至 $C$，
+群作用律与交换律在稠密子环成立，故在完成中成立。
+第409章 $\varphi(t)=pt$、$\sigma_g(t)=\chi(g)t$，
+由第410章 $p,t$ 在 $B$ 为单位，故两作用延拓至 $B$；
+Galois 的逆为 $g^{-1}$。在 $T$ 上 Galois 保持 $\xi$ 理想，
+延拓至 $B_{\rm dR}$，其对 uniformizer 的像为单位倍数
+（由逆作用及正则消去）。因此整数过滤
+$F^a=\xi^a T$ ($a\in\mathbb Z$) 递减、乘法、
+穷尽、分离、Galois 稳定，且正阶过滤与 $T$ 的核幂一致。
+$\chi$ 的构造为每个有限本原 $p^n$ 根上的 automorphism 指数，
+它们模 $p^n$ 相容且是单位；乘法作用给群同态到 $\mathbb Z_p^\times$。
+每个有限层的指数由有限扩张的作用决定，故连续。
+Core 的实际 nonempty_core 顺序为兼容根 $\zeta,\varepsilon$，
+截面 $o$，canonical $j$，单射 $\iota$，
+强除幂整性给 $p$ 单位，再取未分歧嵌入 $u$、log $t$、
+未分歧 Frobenius $\sigma$ 及 $\chi$。
+第405--414章已在标准模型中给出这些构造。
+实际 IsCrisDR、RingIface 以及 CrisLoc 的桥接接口
+并非由此完成 Lean 核验。
+对 $b\in B_{\rm dR}^{G_K}$ 非零，取唯一整数阶 $a$，
+写 $b=t^a v$、$v\in T^\times$。
+固定性给 $\chi(g)^a\sigma_g(v)=v$，
+取 theta 为非零的 Tate 扭曲固定元。
+第391章得 $a=0$，第389章给 $\theta(v)\in K$。
+$o(\theta(v))$ 固定且同残值；差若非零有正阶，
+同理违反 Tate 扭曲消失，故 $b=o(\theta(v))$。
+结合第402章的周期与插值，得到 $B^G=u(K_0)$，
+其中 $G=G_K$。此处 $\varphi$ 在 $B^G$ 上的单射
+已可由代数最小多项式证明，不需要先假定全 Bcris 的 Frobenius 单射。
+
+\chapter{Frobenius 单射与 Artin--Schreier--Witt 提升}
+\label{ch:phi-inj-416}
+固定 FrobeniusPeriodRingInjective.lean（读取末段）
+及 InertiaEigenvalues/FrobSubMulSurjective.lean。
+先给与实际源的有界逼近证明不同的标准模型范数证明。
+沿用第374章在 $A_{\inf}[1/p]$ 的 Witt Gauss 范数
+$N_r(\sum_i p^i[x_i])=\max_i |x_i|_\flat r^i$，
+其中 $p^{-1}\le r<1$。
+Witt Frobenius 固定 $p$、将 $[x_i]$ 送到 $[x_i^p]$，
+故
+\[
+ N_r(\varphi(x))=N_{r^{1/p}}(x)^p .
+\]
+对 $D$ 同样成立（清 $p$ 分母）；对 $C$，
+取 $D$ 的 $p$ 进近似，因第374章这些范数在 $D$ 上
+不超过1且误差受 $r^n$ 控制，等式延拓。
+在 $r=p^{-1}$ 时，第393、397章给 $N_r$ 正定；
+但不能直接断言 $N_s$ 对 $s>p^{-1}$ 正定，
+因为清分母后的 Witt 展开含负指数，半径单调性不再自动成立。
+本章实际只需 Frobenius 单射，可利用第394章的局部斜率：
+若 $b\ne0$，则 $N_{p^{-1}}(b)>0$，
+第394章证明存在右邻域 $r\in(p^{-1},r_1)$，
+$N_r(b)=c r^k>0$。若 $\varphi(b)=0$，
+由上式得 $N_s(b)=0$ 对 $s\in[p^{-1/p},1)$；
+该区间不一定与右邻域相交。
+为跨越区间，证明每个 $N_r(b)$ 的非零性：
+对 $D$，$N_r$ 为最大单项式，$\log N_{\exp(v)}(d)$
+在 $v\in[\log(p^{-1}),0)$ 为凸函数（$d\ne0$）。
+对 $C$ 的近似取极限，得到乘法形式的对数凸不等式，
+包括零端点：$N_{r_0^{1-\lambda}r_2^\lambda}(b)
+\le N_{r_0}(b)^{1-\lambda}N_{r_2}(b)^\lambda$。
+若 $N_s(b)=0$ 在任意 $s>p^{-1}$，则此式使
+$p^{-1}$ 与 $s$ 之间所有范数为0，违反右邻域正性。
+因此 $N_s(b)>0$。这完成标准模型的 Frobenius 单射；
+实际源末段用 approx_mem、bounded_mod 与 canonical 注入，
+本章未声称审完那一不同的 23400 字符证明。
+对 $B$ 写 $b=t^{-r}x$，若 $\varphi b=0$，
+则 $\varphi x=0$，故 $x=0$、$b=0$。
+另证源 ArtinSchreierWitt.main 的提升：
+在 perfect tilt 赋值环 $O^\flat$ 中，对 $c,y$，
+方程 $X^p-cX-y=0$ 在代数闭分式域有根。
+若根范数大于1，首项严格支配其他项，矛盾；
+故根在整数环。对 Witt 环的方程 $\varphi(\beta)-c\beta=y$，
+先解模 $p$，若已解到模 $p^n$，
+写误差为 $p^n e$，加 $p^n[z]$ 修正，
+模 $p$ 的新误差为 $\bar e+z^p-\bar c z$，
+再次解根。完备取极限。对 tilt 分式域的 Witt 环同理。
+特别 $\varphi-p^r$ 在 $A_{\inf}$ 上满射。
+固定元逐 Witt 坐标满足 $z^p=z$，故为 $W(\mathbb F_p)$。
+这里依赖真实 tilt 分式域代数闭及 valuation ring 性，
+实际 isAlgClosed_tiltField_and_valuationRing 仍待形式依赖核查。
+
+\chapter{Bcris 上 $1-\varphi$ 的满射：极点下降}
+\label{ch:one-sub-417}
+固定 InertiaEigenvalues/BcrisOneSubFrobeniusSurjective.lean。
+第399、407、408章给 $\varphi(C)\subset A+wC$、
+$pw=\mu^{p-1}$、$t=\mu u$、$u\in C^\times$，
+故对 $x\in C$ 有 $a\in A,z\in C$ 使
+$p\varphi(x)=pa+tz$。
+由第416章 Artin--Schreier--Witt 提升，对任意整数 $r\ge0$，
+取 $\beta\in A$ 满足 $\varphi(\beta)-p^r\beta=a$。
+于是
+\[
+ p\varphi(x)=p(\varphi(\beta)-p^r\beta)+tz .
+\]
+先对 $b=tx$ 证明可解：令
+$y_0=\sum_{n\ge0}p^n\varphi^n(x)\in C$，
+收敛因各项在 $p^n C$；有 $y_0-p\varphi(y_0)=x$，
+故 $(1-\varphi)(ty_0)=tx$。
+一般 $b=t^{-r}x$，$r\ge0$，用上式直接计算
+\[
+ (1-\varphi)(b-t^{-r}\beta)
+ = b-p^{-(r+1)}t^{1-r}z .
+\]
+余项的 $t$ 分母指数降低1（外部 $p$ 幂在 $B$ 可逆且被
+Frobenius 固定）。若 $r=0$，余项为 $p^{-1}tz$，
+用第一步再乘 $p^{-1}$ 即可；若 $r>0$，归纳应用到
+$t^{-(r-1)}z$，再乘 $p^{-(r+1)}$。
+由第410章每个 Bcris 元可写成 $t^{-r}x$，
+故 $1-\varphi:B\to B$ 满射。
+此处源 onto_of_denom 以 $bt^r=xt$ 作归纳参数，
+上述式子采用等价的极点指数形式，且无需假设 $\varphi$ 满射。
+与第400--401章基本序列合并，任给 $a\in B$、
+$\bar b\in B_{\rm dR}/T$，先取 $y$ 使 $(1-\varphi)y=a$；
+再取 $z\in B^{\varphi=1}$ 使 $\iota z\bmod T=\bar b-\iota y\bmod T$，
+则 $y+z$ 同时满足两条件。核恰为 $\mathbb Q_p$。
+因此联合映射
+$B\to B\oplus(B_{\rm dR}/T)$，
+$x\mapsto((1-\varphi)x,\iota x\bmod T)$
+在标准模型下满射，且核为 $\mathbb Q_p$。
+实际 FoundationProofs/SurjectiveHalf.lean 用两个满射定理
+经 ontoAt_of_core、surjective_half_of_onto 得 adm1；
+本章只恢复联合映射数学机制，未审后两个接口全部定义。
+
+\chapter{真实 PeriodData 及 LocTied 的组装检查}
+\label{ch:period-data-418}
+固定 IwasawaDecomposition/ExistsConcretePeriodDatumPadicFiniteExtension.lean
+与 ExistsLocalPrimeAinf.lean。
+对每个有限 $K/k$，取 $K_0=K\cap U$。
+第414章给 $K_0$ 的 Frobenius 自同构，
+$[K_0:k]$ 及 $[K:k]$ 有限。
+$B$ 取 $K_0$ 代数结构，$B_{\rm dR}$ 取 $K$ 代数结构，
+均从前面嵌入限制。由 $G_K$ 固定 $K$，
+作用分别为 $K_0$ 与 $K$ 线性环自同构；
+每个作用的逆为 $g^{-1}$。固定域正是第415章的两个固定域。
+$\varphi$ 是 $k$ 线性环自映射、在 $K_0$ 上为 $\sigma$，
+与群作用交换并为单射（第416章）。
+$\iota$ 单射且相容两个嵌入及 Galois。
+$F^a=t^aT$ 为 $K$ 线性子空间，因为 $o(K)\subset T$，
+且 $o(K^\times)\subset T^\times$。其余过滤公理由第415章。
+$t$ 在 Bcris 为单位、$\iota(t)$ 的阶恰1、
+$\varphi(t)=pt$、$g(t)=\chi(g)t$；
+fund 字段是第400章的核结论。
+因此实际 exists_abstract 的字段均有相应数学证明来源；
+exists_realPD 正是把这些字段装入 PeriodData，并记录
+IsRealPD 中的 $p$、作用、Frobenius、嵌入、$t$、$\chi$、
+过滤及 $\sigma$ 与真实模型的相等式。
+实际 ExistsLocalPrimeAinf.lean 再经 ringsOf 的环等价
+$e_B,e_D$ 共轭运输：例如 $\widetilde\varphi=e_B^{-1}\varphi e_B$、
+$\widetilde\iota=e_D^{-1}\iota e_B$；
+所有环等式可在施 $e_B,e_D$ 后由原等式及单射反映。
+$A$ 的映射为 $e_B^{-1}i_A$，其单射、
+Witt/Galois/Frobenius 相容、theta 核与 Fil$^1$ 等价
+皆由已证真实标准模型条件运输。
+这里源 prime/ainf/tied 三个结构同时用
+exists_addValuation_normalised（有限系数域的归一化离散赋值）
+以及真实 IsCrisDR/环等价桥接。
+归一化赋值可在标准有限局部域上取 $v_L(p)=e(L/k)$ 的整数赋值，
+其具体形式类型及 LocTied 字段尚需逐一匹配。
+本章不把标准模型构造称为已完成所有 Lean 结构字段的编译。
+
+\chapter{de Rham 不变向量独立与无过滤比较}
+\label{ch:dr-span-419}
+固定 InertiaEigenvalues/LinearIndependentOfInvariant.lean、
+DeRhamDieudonneSpansTensorDeRhamPeriods.lean。
+设 $E$ 为域，$G$ 半线性作用于 $M$，固定域 $K=E^G$。
+若 $v_1,\ldots,v_n$ 为不变向量且在 $K$ 上独立，
+则它们在 $E$ 上独立：
+取非零关系中非零系数最少的一个，除以某非零系数
+使该项为1；施 $g$ 后减去原关系，支撑严格缩小，
+故所得系数全部为0。原关系各系数固定，属于 $K$，
+违反 $K$ 独立性。这证明不需 $G$ 有限、拓扑或平均。
+取 $F=\mathbb Q_p$、$L/F$ 有限、$V$ 为有限维 $L$ 表示，
+$d=\dim_L V$、$s=[L:F]$、$k=[K:F]$。
+$M=B_{\rm dR}\otimes_F V$ 的 $B_{\rm dR}$ 维数为 $sd$。
+$D=M^{G_K}$ 是 $K$ 向量空间，同时具有 $L$ 标量作用。
+真实 IsDR 的维数条件是 $\dim_L D=kd$，
+不应误读为在 $K$ 上维数等于 $\dim_L V$。
+限制标量得 $\dim_F D=skd$；
+因为 $K$ 与 $L$ 作用分别在张量两个因子上，互相交换，
+无需两域在线性意义上无交。故 $\dim_K D=sd$。
+取 $D$ 的 $K$ 基，由上段独立性，
+在 $B_{\rm dR}$ 中仍独立，且基数恰为 $\dim_{B_{\rm dR}}M$，
+故张成。于是自然比较
+\[
+ B_{\rm dR}\otimes_K D\xrightarrow{\;\sim\;}
+ B_{\rm dR}\otimes_F V
+\]
+为同构。源 DdRK 是交换张量因子后的固定空间；
+交换同构保持 $F$ 维数，故上述维数计算匹配 finrank_DdRK。
+由第392章有限过滤升阶，把无过滤表示改成过滤表示，
+再取第379章的过滤适配基，给严格比较及 Hodge 格基。
+详细地，适配基 $d_i$ 的阶 $h_i$ 定义过滤上的
+$\operatorname{Fil}^a D=\operatorname{span}_K\{d_i:h_i\ge a\}$。
+在严格比较中，每个 $y\in\operatorname{Fil}^a M$
+表示为 $\sum_r b_r z_r$，$z_r\in D\cap\operatorname{Fil}^{k_r}M$、
+$b_r\in F^{a-k_r}$。展开 $z_r$ 于适配基，
+非零项要求 $h_i\ge k_r$，且系数来自 $K\subset T$；
+故每个 $d_i$ 的合成系数在 $F^{a-h_i}$。
+反向由过滤乘法。因此 Fil$^a M$ 的格基为 $t^{a-h_i}d_i$。
+这补齐第392、379章无过滤张成的上游输入；
+它以 IsDR 条件为前提，不能证明任意表示均为 de Rham。
+
+\chapter{局部证明链验收与转向几何的边界}
+\label{ch:period-core-audit-420}
+本轮完成标准模型中的代数系数截面、未分歧嵌入、
+Core 组装、作用和固定域、Frobenius 单射与
+Artin--Schreier--Witt 提升、$1-\varphi$ 满射、
+PeriodData 数学字段、de Rham 不变基及严格比较接口。
+第416章的范数证明是独立纸面路线，不是实际
+FrobeniusPeriodRingInjective.lean 的逐行重构。
+尤其必须使用对数凸性和第394章的右邻域正性；
+不能将局部化后的 Gauss 范数假设为随半径单调，
+也不能把 $r^{1/p}$ 的范围误作全部半径。
+源 NonemptyLocalPeriodRingsData、ExistsConcretePeriodDatum、
+ExistsLocalPrimeAinf 的组装真实调用已经定位。
+但实际 RingIface/CrisLoc、IsCrisDR、tilt 分式域代数闭、
+未分歧分类、normalized valuation、底层桥接与传递公理
+仍需验收；本轮仅审阅 FrobeniusPeriodRingInjective 的末段，
+未独立完成 Lean replay。SurjectiveHalf 的调用也不代表
+整个 adm1 的传递依赖已经验证。
+局部晶体闭性的主要 period 环数学输入已有连续纸面推导，
+后续优先回到权一几何、HTRichEx、Galois realization
+及 Siegel--Weil/VWin 全局瓶颈，不能把局部比较
+直接当作 automorphic Galois 赋值的存在定理。
+第211章等秩反例保留，仍未确认对终端的传递依赖。
+未执行独立 Lean kernel replay 或确认 XeLaTeX 全量编译，
+最终 GRH 尚未独立证明。

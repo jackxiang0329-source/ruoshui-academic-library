@@ -1,0 +1,321 @@
+% 第十九批第80章：彻底完成原始 PNTZSum.zeroSum_core 的带重数分层求和。
+\chapter{按零点实部亏损分层并完成几何级数：完整重证 \texorpdfstring{\texttt{zeroSum\_core}}{zeroSumcore}}
+\label{ch:zero-sum-core-full}
+
+\begin{auditnote}
+本章直接重构原始
+\texttt{PNTZSum.lean} 第240--574行
+的主定理 \texttt{zeroSum\_core}，
+引用第
+\ref{thm:ZSum-multiplicity-2RK} 章
+已独立证明的奇偶分色重数界及
+第 \ref{thm:ZSum-pointwise-layer} 章
+的精确点态指数预算。
+\emph{零密度本身、窄区域唯一性及
+局部带重数估计仍作为明示输入，}
+但在这些输入下，核心的零点加权
+层和不再是一个未展开的黑盒。
+\end{auditnote}
+
+\section{输入不允许丢掉高度、重数或简单零条件}
+设 $M\ge8$ 且 $8\mid M$，
+$A_1\ge1$、
+$y\ge2$、
+$Y=\log y$。
+固定
+\[
+ T_M=M^{A_1}+3,\qquad
+ L=\log(MT_M),\quad
+ \ell=\log M,\quad
+ c=\frac{c_Z}{4(A_1+2)},
+\]
+并有统一 $a\ge1,b\ge0,C\ge1$、
+$0<\kappa\le1/20$、
+$c_2>0$、$0<\theta\le1$。
+对每个模 $M$ 字符 $\chi$，
+给定有限零点集合 $Z_\chi$、
+真实重数 $m_\chi(\rho)\ge1$，
+满足
+\begin{align}
+ &L(\rho,\chi)=0\text{（排除主字符极点）},
+ \quad 1-\kappa<\Re\rho<1,
+ \quad |\Im\rho|\le M^{A_1}+1,
+ \label{eq:ZSum-core-data}\\
+ &L'(\rho,\chi)\ne0
+ \ \Longrightarrow\ m_\chi(\rho)=1,
+ \label{eq:ZSum-core-simple}\\
+ &\sum_{\substack{\rho\in Z_\chi\\
+    |\Im\rho-t|\le1}}m_\chi(\rho)
+ \le C_1\log(M(|t|+2))
+ \quad(t\in\mathbb R).
+ \label{eq:ZSum-core-window}
+\end{align}
+非主 L 函数在 $\Re s\ge1$
+无零性及主特征极点特殊处理，
+保证 \eqref{eq:ZSum-core-data}
+的严格上界；原源码以
+\texttt{IsLZero} 和基本已证引理获取。
+另假设第
+\ref{thm:ZSum-density-normalized} 章的
+分隔零点密度预算，
+及第 \ref{thm:zfr-unique-paper} 章
+的统一窄零域唯一性，
+并假设对全部
+$\rho\in Z_\chi\setminus\mathcal R(c_Z,M)$
+有
+\begin{equation}\label{eq:ZSum-core-theta}
+ c_2\log(1/\theta)
+ \le L(1-\Re\rho).
+\end{equation}
+最后要求
+\begin{equation}\label{eq:ZSum-core-Y}
+ Y\ge
+ \left[
+ (A_1+2)\left(a+1+\frac2{c_2}\right)
+ +\frac{4(A_1+2)(b+1)}{c_Z}
+ \right]\ell\log(\ell+2).
+\end{equation}
+
+\begin{theorem}[带唯一例外零删项的完整层和估计]
+\label{thm:ZSum-core-completed}
+以上全部条件下，
+\begin{align}
+ &\sum_{\chi}\sum_{\rho\in Z_\chi}
+ \bigl(m_\chi(\rho)-e_{\chi,\rho}\bigr)
+ y^{\Re\rho-1}\notag\\
+ &\quad\le
+ 4|C_1|C
+ e^{a+a c_Z/2}(A_1+2)^{b+1}\,
+ \theta
+ \exp\!\left(-c\frac Y{\ell}\right).
+ \label{eq:ZSum-core-conclusion}
+\end{align}
+\end{theorem}
+
+\section{第一步：窄域中的零点必须被精确扣除}
+\begin{proof}
+把每个 $Z_\chi$ 分成
+$\mathcal R(c_Z,M)$ 内外两部。
+对窄域内的 $(\chi,\rho)$，
+第 \ref{thm:zfr-unique-paper} 章
+的零域唯一性说明它是
+一个非主实二次字符的简单实零，
+即
+$L'(\rho,\chi)\ne0$。
+由 \eqref{eq:ZSum-core-simple}
+有 $m_\chi(\rho)=1$。
+还需核对原始
+\texttt{IsExcPair} 的\emph{额外门槛}
+$\Re\rho>1-1/(8\log M)$。
+因为 $c_Z\le1/20$、$\Im\rho=0$，
+\[
+ 1-\Re\rho\le\frac{c_Z}{\log(2M)}
+ \le\frac1{20\log(2M)}
+ <\frac1{8\log M}.
+\]
+该点因此确实满足
+\texttt{IsExcPair} 的
+二次、非主、真零、足够靠近 $1$
+的所有资格条件。
+原始 \texttt{eOf M}
+优先选择
+\emph{处于这个窄域内的例外零对}，
+且全模数中至多有一个。
+故 $e_{\chi,\rho}=1$，
+内域各项
+$(m_\chi(\rho)-e_{\chi,\rho})
+ y^{\Re\rho-1}$ 恰等于零。
+这是纯粹的零域唯一性
+加上例外权重的定义；
+没有以正负相消代替重数论证。
+
+对窄域外的零点，
+因为 $e_{\chi,\rho}\ge0$、
+$y^{\Re\rho-1}>0$，
+有
+\[
+ (m_\chi(\rho)-e_{\chi,\rho})
+ y^{\Re\rho-1}
+ \le m_\chi(\rho)y^{\Re\rho-1}.
+\]
+令 $W_\chi$ 为窄域外零点，
+只需控制
+\begin{equation}\label{eq:ZSum-W-weight}
+ \sum_{\chi}\sum_{\rho\in W_\chi}
+ m_\chi(\rho)
+ \exp\left(-L(1-\Re\rho)\frac YL\right).
+\end{equation}
+
+\par\medskip\noindent\textbf{第二步：格层号取下取整附近而非任意整数。}\par\smallskip
+对 $\rho\in W_\chi$，
+定义
+\[
+ w_\rho=L(1-\Re\rho)>0,\qquad
+ k(\rho)=\lceil w_\rho\rceil-1.
+\]
+由于 $1-\kappa<\Re\rho<1$
+及 $\kappa\le1/20$，
+有 $0<w_\rho<L$。
+因此
+\[
+ k(\rho)\in\mathbb N,\qquad
+ k(\rho)<\lceil L\rceil,\qquad
+ k(\rho)<w_\rho\le k(\rho)+1.
+\]
+对任意窄域外点，
+$\neg\mathcal R(c_Z,M)$
+表示
+\[
+ 1-\Re\rho>
+ \frac{c_Z}{\log(M(|\Im\rho|+2))}.
+\]
+而 $|\Im\rho|\le M^{A_1}+1$
+给
+\[
+ \log(M(|\Im\rho|+2))
+ \le L,
+ \qquad
+ w_\rho=L(1-\Re\rho)\ge c_Z.
+\]
+所以第
+\ref{thm:ZSum-pointwise-layer} 章
+点态预算的 $w\ge c_Z$、
+$k(\rho)\le w_\rho$
+以及由
+\eqref{eq:ZSum-core-theta}
+得的 $\theta$ 前件全部成立。
+
+\par\medskip\noindent\textbf{第三步：每一层先计零点，再计真实重数。}\par\smallskip
+固定 $k\ge0$，令
+\[
+ V_{\chi,k}=
+ \{\rho\in W_\chi:k(\rho)=k\}.
+\]
+任意满足同字符高度间隔
+至少 $1$ 的
+$\{(\chi,\rho):\rho\in V_{\chi,k}\}$
+子集，因
+$L(1-\Re\rho)\le k+1$
+及
+$|\Im\rho|\le T_M$，
+可在第
+\ref{thm:ZSum-density-normalized} 章
+取 $v=k+1$，得到
+\begin{equation}\label{eq:ZSum-level-density}
+ R_k=C e^{a(k+1)}L^b
+\end{equation}
+这一统一分隔零点数上界。
+同一层中取代表元中心
+$t=\Im\rho$，
+由 \eqref{eq:ZSum-core-window}
+及
+$\log(M(|\Im\rho|+2))\le L$，
+其单位窗口总重数至多
+\[
+ K_k=|C_1|L.
+\]
+将第
+\ref{thm:ZSum-multiplicity-2RK} 章
+用于当前层，严格得到
+\begin{equation}\label{eq:ZSum-level-multiplicity}
+ \sum_{\chi}\sum_{\rho\in V_{\chi,k}}
+ m_\chi(\rho)
+ \le2R_kK_k
+ =2|C_1|C e^{a(k+1)}L^{b+1}.
+\end{equation}
+这里的指数参数是
+$k+1$，不是 $k$；
+少一个单位会影响最后的
+$e^a$ 系数。
+
+\par\medskip\noindent\textbf{第四步：逐层点态衰减与重数界相乘。}\par\smallskip
+第
+\ref{thm:ZSum-pointwise-layer} 章
+以
+\[
+ n=k+1,\quad w=w_\rho,\quad
+ Y=\log y
+\]
+给每个 $\rho\in V_{\chi,k}$：
+\[
+ e^{-w_\rho Y/L}
+ \le\frac{(A_1+2)^{b+1}}{L^{b+1}}
+ e^{-(a+\log2)k}\,
+ \theta\,e^{-cY/\ell}.
+\]
+乘以非负整数重数后求和，
+再用 \eqref{eq:ZSum-level-multiplicity}，
+得到
+\begin{align}
+ &\sum_{\chi}\sum_{\rho\in V_{\chi,k}}
+ m_\chi(\rho)e^{-w_\rho Y/L}\notag\\
+ &\quad\le
+ 2|C_1|C(A_1+2)^{b+1}
+ \theta e^{-cY/\ell}
+ e^{a(k+1)}e^{-(a+\log2)k}\notag\\
+ &\quad=
+ 2|C_1|C(A_1+2)^{b+1}
+ \theta e^{-cY/\ell}\,e^a\,2^{-k}.
+ \label{eq:ZSum-level-final}
+\end{align}
+$L^{b+1}$ 在这一步
+\emph{恰好抵消}；
+不能以“吸收进某个大常数”
+掩盖其量化作用。
+
+\par\medskip\noindent\textbf{第五步：有限几何级数与精确输出。}\par\smallskip
+由于每个 $k(\rho)$ 都在
+$0,\ldots,\lceil L\rceil-1$
+范围内，按层重排有限和，
+用
+\[
+ \sum_{k=0}^{\lceil L\rceil-1}
+ 2^{-k}\le\sum_{k=0}^\infty2^{-k}=2,
+\]
+并合计
+\eqref{eq:ZSum-level-final}，
+得
+\[
+ \eqref{eq:ZSum-W-weight}
+ \le4|C_1|C
+ e^a(A_1+2)^{b+1}
+ \theta e^{-cY/\ell}.
+\]
+由于 $a\ge1$、$c_Z>0$，
+$e^a\le e^{a+a c_Z/2}$，
+得到
+\eqref{eq:ZSum-core-conclusion}。
+\end{proof}
+
+\section{本章完成之后的真实状态}
+本章结合第
+\ref{thm:ZSum-multiplicity-2RK}、
+\ref{thm:ZSum-pointwise-layer}
+两项此前已独立证明的引理，
+给出了原始
+\texttt{PNTZSum.zeroSum\_core}
+的\emph{完整条件式数学证明}。
+第
+\ref{thm:zeroSum-outer-complete} 章
+的例外零 $\theta$ 外层归约
+因此也不再依赖一个
+未展开的算术黑盒；
+在明确引用
+\texttt{LogDensityM}、
+\texttt{DeuringHeilbronnMB}、
+\texttt{zFRDirichlet}
+及单位窗口局部重数定理
+的前提下，可以闭合
+\texttt{ZeroSumOfB}
+的数学推导。
+
+但这些\emph{上游深层定理自身}
+尚未全部按原 Lean proof term
+逐数学义务中文展开。
+与全文 RH/Dirichlet GRH 关联的
+\texttt{ExplicitS}、\texttt{PsiRelB}、
+\texttt{PNTFinal}、
+全局局部匹配和 Theta/上同调
+主链也未全量重新证明。
+不能以本章完成误称整份猜想
+已由本项目独立解决。

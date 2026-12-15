@@ -1,0 +1,129 @@
+% 第二十七批：固定 Lean PNTExplRect / PNTExplRectF / PNTExplNeg；原稿 PDF 第117--118页。
+\chapter{矩形留数的解析消极点与局部对数导数}
+\label{ch:lean-rect-residue}
+\begin{auditnote}
+本章在第38章基础上补齐固定源码的全闭矩形假设、解析余项的构造和
+\texttt{ex\_negLD\_bound} 的两段常数。使用经典复分析的局部零点分解、Cauchy
+积分定理与公式，不声称重新形式化这些基础定理。
+\texttt{exLF\_differentiable}、\texttt{exLF\_one\_ne\_zero}、
+\texttt{exLF\_re\_lt\_one}、右半平面对数导数界和第92章局部解析接口仍明确作为输入。
+\end{auditnote}
+\section{有限矩形上的解析余项}
+取 $0<a<1<b$、$u<0<v$、$y>0$，闭矩形
+$Q=[a,b]+i[u,v]$，边界按逆时针方向。设 $f$ 整函数，$f(1)\ne0$，
+$Z$ 是恰好全部矩形内部不同零点，且闭矩形内零点全部在内部。
+令 $m_\rho=\operatorname{ord}_\rho f$，$\phi(w)=y^w/w$，
+$k(w)=\phi(w)/(w-1)$。由 $f(1)\ne0$ 得 $f$ 非恒零；零点孤立，
+紧集内只有有限多个。取包含 $Q$ 的有界开邻域 $U$，
+使 $0\notin U$ 且其中的零点恰为 $Z$：例如在稍大的紧矩形内删除
+所有 $Q$ 外零点及 $0$，再取内点。无边界零点保证该邻域存在。
+对每个 $\rho$ 的 Taylor 首个非零系数分解
+$f(w)=(w-\rho)^{m_\rho}g_\rho(w)$，$g_\rho(\rho)\ne0$，
+故
+\[
+ H(w)=\frac{f'(w)}{f(w)}-\sum_{\rho\in Z}\frac{m_\rho}{w-\rho}
+\]
+在 $U$ 去掉 $Z$ 上全纯，并在每个 $\rho$ 可去，因而全纯延拓到 $U$。
+此构造是原 Lean \texttt{ex\_rect\_logDeriv} 所用大圆盘因式分解
+及删去盒外零点的等价纸面归约。
+
+令 $D_p h(w)=(h(w)-h(p))/(w-p)$，在 $p$ 补值 $h'(p)$。
+对全纯 $h$，Taylor 展开表明 $D_p h$ 在 $U$ 全纯。
+因为 $\rho\ne0,1$，逐项通分得到
+\[
+ \frac{\phi(w)}{(w-\rho)(w-1)}
+ =\frac{\phi(\rho)}{(\rho-1)(w-\rho)}
+ +\frac{\phi(1)}{(1-\rho)(w-1)}
+ +\frac{D_\rho\phi(w)-D_1\phi(w)}{\rho-1}.
+\]
+又 $f'(1)/f(1)=H(1)+\sum_{\rho\in Z}m_\rho/(1-\rho)$。
+代入后获得
+\[
+ -\frac{f'}f(w)k(w)=\frac{-yf'(1)/f(1)}{w-1}
+ -\sum_{\rho\in Z}\frac{m_\rho k(\rho)}{w-\rho}+G(w),
+\]
+其中
+\[
+ G(w)=-D_1(H\phi)(w)
+ -\sum_{\rho\in Z}\frac{m_\rho}{\rho-1}
+       (D_\rho\phi(w)-D_1\phi(w)).
+\]
+$G$ 在包含整个闭矩形的开集上全纯。这不是仅在边界猜测 Laurent 展开，
+而是显式消掉所有极点的解析余项。Cauchy 定理给
+$\oint_{\partial Q}G(w)\,dw=0$；对每个内点 $p$，
+$\oint_{\partial Q}(w-p)^{-1}dw=2\pi i$。
+因此
+\[
+ \oint_{\partial Q}-\frac{f'(w)}{f(w)}k(w)\,dw
+ =2\pi i\left(-y\frac{f'(1)}{f(1)}
+ -\sum_{\rho\in Z}m_\rho k(\rho)\right).
+\]
+这里 $Z$ 是位置集合而非多重集，重数恰来自首个非零 Taylor 项。
+
+\section{主特征二重极点与四边方向}
+在右半平面 $\phi$ 全纯，$\phi(1)=y$，
+$\phi'(1)=y(\log y-1)$。二次差商 $D_1(D_1\phi)$ 全纯，因此
+\[
+ \frac{k(w)}{w-1}=\frac{y}{(w-1)^2}
+ +\frac{y(\log y-1)}{w-1}+D_1(D_1\phi)(w).
+\]
+二阶极项积分为零（它有原函数 $-y/(w-1)$），
+故该项积分为 $2\pi i\,y(\log y-1)$，即 \texttt{ex\_rect\_double}。
+取 $f=f_\chi=\mathrm{exLF}(\chi)$，令 $\epsilon_\chi=1$ 对主特征，
+否则为零。保留原源码上述整性、$f_\chi(1)\ne0$ 与所有零点实部小于 $1$ 的输入。
+在边界上 $f_\chi$ 非零、$w\ne0,1$；由乘积求导
+$-\!L'/L=-f_\chi'/f_\chi+\epsilon_\chi/(w-1)$。
+故对 $\sigma_1<1<\sigma_0$ 且 $\sigma_1>0,T'>0$，
+若 $Z=\{\rho:f_\chi(\rho)=0,\ \Re\rho>\sigma_1,\ |\Im\rho|<T'\}$，
+且闭矩形无边界零点，就有
+\[
+ \oint_{\partial Q} F_\chi(y,w)\,dw
+ =2\pi i\left(yK_\chi+\epsilon_\chi y(\log y-1)
+ -\sum_{\rho\in Z}m_\rho k(\rho)\right),
+ \quad K_\chi=-f_\chi'(1)/f_\chi(1),
+\]
+其中 $F_\chi=(-L'/L)k$。源 \texttt{ex\_rect\_Fchi} 的集合等价式
+未显式写 $\Re\rho<\sigma_0$，这是由 $\Re\rho<1$ 自动补齐的，
+不是额外遗漏的零点。四条边参数积分均连续；
+按下、右、上、左的逆时针方向，若四个积分统一采用
+实参数从小到大，轮廓积分为 $B-P+iR-iL$，其中 $B,P$ 分别下、上，
+$R,L$ 分别右、左。后续不得把左右边符号交换。
+
+\section{从局部零点重数到避零后的对数导数}
+精确追踪 \texttt{PNTExplNeg.ex\_negLD\_bound}。
+设 $M\ge3$，$0<\delta\le1/20$，$19/20\le\Re s\le3$，$s\ne1$，
+$t=\Im s$，$\ell_t=\log(M(|t|+2))\ge1$。
+假设对所有 $f_\chi(\rho)=0$、$\Re\rho\ge9/10$、
+$|\rho-s|\le1/5$ 的 $\rho$，有 $|\rho-s|\ge\delta$。
+沿用第92章的统一局部常数 $C_{\rm loc}>0$，在中心
+$z_t=101/100+it$、半径 $1/15$ 的盘上，局部零点集取半径 $2/15$
+（以源 \texttt{ex\_local} 的集合定义为准），其带重数和至多
+$C_{\rm loc}\ell_t$，对数导数扣除局部极点的范数至多
+$C_{\rm loc}\ell_t$。下述推导只使用局部零点与盘内点的距离至多 $1/5$。
+此外明确假定右侧粗界
+$|-L'(s,\chi)/L(s,\chi)|\le1/(\Re s-1)+C_R$，
+其中 $C_R\ge0$，在 $\Re s>1$ 一致成立。
+
+若 $\Re s\ge107/100$，直接有 $|-L'/L|\le100/7+C_R$，
+因 $\ell_t/\delta\ge1$ 可吸收。
+否则 $|s-z_t|\le 6/100<1/15$；此时若 $s$ 是零点，
+假设取 $\rho=s$ 给矛盾，故 $f_\chi(s)\ne0$。
+对局部零点 $\rho$，若 $\Re\rho\ge9/10$，
+盘半径之和至多 $1/5$，由避零条件得距离至少 $\delta$；
+若 $\Re\rho<9/10$，则 $|s-\rho|\ge\Re s-\Re\rho>1/20\ge\delta$。
+因此
+\[
+ \left|\sum_\rho\frac{m_\rho}{s-\rho}\right|
+ \le\frac{\sum_\rho m_\rho}{\delta}
+ \le C_{\rm loc}\ell_t/\delta.
+\]
+叠加正则余项，利用 $\delta\le1$ 得
+$|f_\chi'/f_\chi|\le2 C_{\rm loc}\ell_t/\delta$。
+还原主特征极项，两个范围统一为
+\[
+ \left|-\frac{L'}L(s,\chi)\right|
+ \le C_2\frac{\ell_t}{\delta}
+       +\frac{\epsilon_\chi}{|s-1|},
+ \qquad C_2=2C_{\rm loc}+100/7+C_R>0.
+\]
+这完成了局部解析接口之后的源级数学归约，不独立建立局部增长和右侧粗界。

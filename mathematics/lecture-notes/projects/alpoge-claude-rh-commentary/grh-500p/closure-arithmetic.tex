@@ -1,0 +1,291 @@
+\section{算术窗口的误差闭合与统一阈值}\label{core:arithmetic}
+本节沿固定源 \texttt{LevelGmLeOnFamilyScales}、
+\texttt{WindowInequalityOfArtinInputs}、\texttt{CoreGm}
+逆向重构算术估计的有限群与尺度部分。用 $A$ 表示有限交换群，
+以免和第\ref{core:halfplane}节的核心命题 H 混淆。
+本节不假定 H，不将宿主、算术间隙及几何族的存在性当作结论。
+
+\subsection{有限群特征、陪集份额与正权识别}
+设 $A_0\le A$，$o=[A:A_0]$，$E_0=(\mathbb Z/2\mathbb Z)^2$。
+记 $\Psi(A_0)=\{\xi\in\widehat{E_0\times A}:
+\xi(0,a)=1\ (a\in A_0)\}$。
+\begin{lemma}\label{core:arith-card}
+有 $|\Psi(A_0)|=4o$。设 $T\subset A$，$c=(3o+1)^{-1}$，
+$\Delta\ge0$，并假定对每个 $g\in A$ 有
+\[
+ \bigl|\#(T\cap(g+A_0))-(3+\mathbf1_{A_0}(g))c|T|\bigr|
+ \le\Delta |T|.
+\]
+若 $\xi\in\Psi(A_0)$ 且 $a\mapsto\xi(0,a)$ 非平凡，
+则
+\[
+ \left|\sum_{t\in T}\xi(0,t)-c|T|\right|
+ \le o\Delta |T|.
+\]
+\end{lemma}
+\begin{proof}
+商映射 $E_0\times A\to E_0\times(A/A_0)$ 的核为
+$\{0\}\times A_0$；每个在核上平凡的特征唯一因子分解，
+因为同一陪集的任意两元素之差在核内。
+有限交换群分解为循环群，各阶为 $d$ 的循环群恰有
+$d$ 个特征（生成元可任取 $d$ 次单位根），故其对偶
+与原群等势。这给出 $4o$。
+令 $\vartheta(a)=\xi(0,a)$，它下降为商群的非平凡特征。
+有限群特征模为1；非平凡特征在群上的和为0，
+因为平移求和乘上某个不等于1的特征值。
+记 $q$ 遍历 $A/A_0$，令 $n_q$ 为 $T$ 在陪集 $q$ 的点数。
+则 $n_q=3c|T|+c|T|\mathbf1_{\{0\}}(q)+r_q$，
+且 $|r_q|\le\Delta|T|$。
+于是 $\sum_{t\in T}\vartheta(t)=c|T|+\sum_qr_q\vartheta(q)$，
+三角不等式给所求界。
+\end{proof}
+这对应 \texttt{card\_PsiA} 与 \texttt{tops\_sum}，
+且比把误差逐点乘 $|A|$ 更精确；$\Delta=x^{-1+\varepsilon}$
+时误差为 $o x^{-1+\varepsilon}|T|$，而 $o$ 是固定 Level
+的整数，不随宿主群的阶变化。
+
+\begin{lemma}\label{core:arith-reading}
+固定 Level $\Lambda$。令 $K$ 为宿主中保留的加法特征集合，
+假设源 \texttt{EAtH}、\texttt{HostAx} 及
+\texttt{HostAddCharCompatible} 的实际条件成立。
+通过宿主的本原读取，$K$ 与 $\mathrm{KEPT}(\Lambda)$ 一一对应；
+在 $x>0$ 时有
+\[
+ G_A(x)=G_\Lambda(x),\qquad
+ \Sigma_A(x)\le 4o\,x^{1/2+\varepsilon},
+ \quad o=\Lambda.o .
+\]
+这里 $G_A=\sum_{\xi\in K}w(\xi)\Re G_\xi$，
+$\Sigma_A=\sum_{\xi\in\Psi(A_0)\setminus K}|G_\xi|$，
+$w(\xi)=1$ 若 $\xi(0,a)=1$ 对全部 $a$ 成立，否则为 $c$。
+\end{lemma}
+\begin{proof}
+以下明确使用源 \texttt{prim\_read}、
+\texttt{prim\_inj} 与 \texttt{chr\_bij} 的宿主识别结论，
+不是任意宿主的假设自动成立。写
+$p(\xi)=H_{\rm host}.\mathrm{prim}(\mathrm{chr}(\xi))$。
+由保留条件，$K=p^{-1}(\mathrm{KEPT}(\Lambda))$；
+\texttt{EAtH.kept} 给每个保留本原特征一个宿主原像。
+Artin 映射满射确保两宿主特征若具有同一本原 Dirichlet
+特征，则在每个宿主群元素上相等：先从单位群取原像，
+再比较两特征的 Dirichlet 值。因此 $p$ 在 $K$ 上单射，
+也满射到保留集。
+源 \texttt{prim\_read} 用非零整数处本原值相等及
+$\max(y/n-1,0)=y/n-1$（$1\le n\le y$），
+逐项识别 $G_\xi(y)=G_{p(\xi)}(y)$，主特征另用 $Gz$ 识别。
+若宿主特征在 $A$ 与源 \texttt{iod} 上均平凡，
+则只余一个阶2的符号坐标，故仅有主特征及指定
+$\mathrm{psC}$ 两种可能。保留特征都在 \texttt{Xp} 内，
+故满足 \texttt{iod} 条件；\texttt{EAtH.ps}
+准确识别 $\mathrm{psC}$ 的本原像为指定例外特征
+（若无指定例外，该非主特征不保留）。
+于是权 $1$ 对应主特征或指定例外，其余权均为 $c$；
+按双射换元并析出主特征即 $G_A=G_\Lambda$。
+对补集中每个 $\xi$，其在 $A_0$ 上平凡，而
+\texttt{iod} 值平方为1，只能为 $1$ 或 $-1$；
+前者未保留、后者由符号分类，均落在源
+\texttt{HostRaw.Bounded} 集合。由 \texttt{EAtH.bdG}
+及本原读取，每项模至多 $x^{1/2+\varepsilon}$。
+引理\ref{core:arith-card}给至多 $4o$ 项，结论成立。
+\end{proof}
+本引理对应 \texttt{gmA\_eq}、\texttt{sigA\_le}；
+\texttt{prim\_read} 内的实际 Artin 本原值定理仍须核查其上游。
+特别地，补集界 \texttt{bdG} 是待构造的算术输入，
+不是任意 Dirichlet 特征的无条件平方根估计。
+
+\subsection{尺寸括号的四项显式吸收}
+\begin{theorem}\label{core:arith-size}
+设 $x\ge3$，$\varepsilon>0$，$C\ge0$，$n,b>0$，
+$n_T,n_2,m$ 为非负整数，并满足
+\begin{align*}
+0\le a_E&\le2xb,&
+ n_T&\ge n x^{-\varepsilon/8}/2,\\
+x^{-\varepsilon}&\le n_2/n\le1,&
+x^{1/2-\varepsilon}&\le m\le x^{1/2+\varepsilon/2},\\
+xm&\le k\le n^2 x^{1/2-\varepsilon},&
+26&\le x^{3\varepsilon/8}.
+\end{align*}
+令 $Q=n_Tmb>0$，$\delta=n_2/n$，
+\[
+ B=n_Ta_E(1+m^2/k)+m
+ \left(2nmb x^\varepsilon+
+ \frac{n_2kb x^\varepsilon}{n^2x^{-\varepsilon}}\right).
+\]
+若 $E\le x^{C\varepsilon}B$，且实数 $Z$ 满足
+\[
+ Q\frac{\delta}{2}(Z-4x^{1/2+\varepsilon})
+ \le E+2Q/x,
+\]
+则 $Z\le x^{1/2+(C+3)\varepsilon}$。
+\end{theorem}
+\begin{proof}
+所有分母均正：$n_T,m>0$ 来自下界，
+$k\ge xm>0$。逐项除以 $Q$，得到
+\begin{align*}
+ \frac{n_Ta_E}{Q}&\le 2x/m
+ \le2x^{1/2+\varepsilon},\\
+ \frac{n_Ta_Em^2}{kQ}&\le2xm/k\le2,\\
+ \frac{2nm^2b x^\varepsilon}{Q}&=
+ \frac{2nm x^\varepsilon}{n_T}
+ \le4x^{1/2+13\varepsilon/8},\\
+ \frac{mn_2kb x^{2\varepsilon}}{n^2 Q}&=
+ \frac{n_2k x^{2\varepsilon}}{n^2n_T}
+ \le2x^{1/2+9\varepsilon/8}.
+\end{align*}
+令 $P=x^{C\varepsilon}$，
+$Y=x^{1/2+13\varepsilon/8}$，$X=x^{1/2+\varepsilon}$。
+因 $x\ge3$，$P,Y\ge1$ 且 $X\le Y$，故
+$B/Q\le10Y$。原不等式给
+$\delta(Z-4X)\le20PY+4/x\le22PY$。
+若 $Z-4X\le0$，所需上界显然；
+否则使用 $\delta\ge x^{-\varepsilon}$ 得
+$Z-4X\le22PYx^\varepsilon$。两情形合并为
+\[
+ Z\le4X+22x^{1/2+(C+21/8)\varepsilon}
+ \le26x^{1/2+(C+21/8)\varepsilon}.
+\]
+最后由 $26\le x^{3\varepsilon/8}$ 得结论。
+整个估计是单侧的，没有把 $Z$ 换成 $|Z|$。
+\end{proof}
+该定理完全重构源 \texttt{proposition\_size\_bound}
+的数值部分及 \texttt{SizeWindows} 的实际假设。
+尤其 $a_E\le2xb$ 的因子2不得遗漏；
+$n_T$ 的下界含 $1/2$，$m$ 的下界为
+$x^{1/2-\varepsilon}$，不能换成其他历史章节的更强假设。
+阈值 $x\ge26^{8/(3\varepsilon)}$ 只依赖固定 $\varepsilon$。
+
+\subsection{字符搬移误差与统一的指数损失}
+\begin{lemma}\label{core:arith-move}
+采用源 \texttt{CharsA} 的条件，记
+$M=4o$、$K_o=\sum_{p\in\mathrm{KEPT}(\Lambda)}
+|L'(1,p)/L(1,p)|$，其中主特征项按源的总定义取有限值；
+纸面计算可另取所有非主特征的模之和作为搬移常数。
+设 $C_d\ge0$ 是源 \texttt{derivative\_integral\_all}
+的统一常数，$C_E$ 为补集对数导数界系数。
+令
+\[
+ A_1=5+C_d+|K_o|+|M|(4+C_d+|K_o|)+4|C_E|.
+\]
+若 $x\ge3$，$x^{1/4}\ge |M|A_1$，则
+\[
+ \sum_{t\in T}\sum_{\xi\in\Psi(A_0)}
+ \Re\{\xi(e_1(t))G_\xi(a(t)/b)\}
+ \ge |T|\{G_A(x)-\Sigma_A(x)-4x^{1/2+\varepsilon}\},
+\]
+其中 $e_1(t)=(e_1,t)$ 使用源固定的符号坐标，
+并假设 \texttt{SizesA} 的 $|a(t)/b-x|\le1$。
+\end{lemma}
+\begin{proof}
+本证明使用 \texttt{DerivInt} 的实际输入：
+非平凡特征在 $y,x\ge1$ 的差模至多
+$|y-x|(\log\max(y,x)+C_d+|\ell(\xi)|)$，
+且 $G_\xi(1)=\ell(\xi)$；平凡特征在此区间
+的差模至多 $C_d|y-x|$。
+故在 $|y-x|\le1$ 时非平凡项的搬移代价至多
+$\log(x+1)+C_d+|\ell(\xi)|$，并有
+$|G_\xi(x)|\le x(\log x+C_d+|\ell(\xi)|)$。
+对保留非平凡特征，源 \texttt{CharsA} 保证
+$\xi(e_1(t))=\xi(0,t)$，$|\ell(\xi)|\le K_o$；
+由引理\ref{core:arith-card}（或源较宽的 $M$ 界），
+$\left|\sum_{t\in T}\xi(0,t)-w(\xi)|T|\right|
+\le |T|\,|M|x^{-1+\varepsilon}$，
+在 $A$ 上平凡时该误差为0。
+先把每个 $G_\xi(a(t)/b)$ 搬到 $G_\xi(x)$，
+再乘份额误差，两次三角不等式给每个保留项的
+总误差至多 $|T|$ 乘
+\[
+ R_2=\log(x+1)+C_d+|K_o|
+       +|M|x^\varepsilon(\log x+C_d+|K_o|).
+\]
+对补集不需要估计特征和，直接用
+$\Re z\ge-|z|$ 及搬移代价；每项下界为
+$-|T|(|G_\xi(x)|+R_3)$，
+$R_3=\log(x+1)+C_d+|C_E|\log x$。
+平凡项误差至多 $|T|C_d$。
+由 $\log x\le4x^{1/4}$（积分或指数切线不等式）
+与 $\log(x+1)\le5x^{1/4}$，三种误差均
+不超过 $A_1x^{1/4+\varepsilon}$。
+最多 $M$ 项，且 $MA_1\le x^{1/4}$，故总误差
+至多 $|T|x^{1/2+\varepsilon}$，从而也不超过
+源采用的 $4|T|x^{1/2+\varepsilon}$。
+\end{proof}
+这里没有把 $\ell(\xi)$ 的上界当作零点排除结论；
+其在1处的定义、宿主补集控制以及统一
+\texttt{DerivInt} 是本引理明确的前件。
+第\ref{core:balance}节重构 \texttt{CharacterBalanceMoves.core}：
+由 \texttt{ch\_balance}、厚薄尺度与 \texttt{CostWindows}
+把该下界转化为定理\ref{core:arith-size}的单侧不等式。
+\texttt{ChCore.lean} 的实际调用为
+\texttt{one\_char}、\texttt{CharacterBalanceMoves.core}、
+\texttt{size\_windows\_split} 与 \texttt{proposition\_size\_bound}。
+精确平衡见定理\ref{core:balance-exact}，平移平均见定理\ref{core:balance-average}。
+
+\begin{lemma}\label{core:arith-absorb}
+固定 $e_D,e_L\in\mathbb R$ 且 $e_D+e_L\ge0$，
+$\varepsilon>0$，$o=\Lambda.o$。若
+\[
+ G_A(x)-\Sigma_A(x)\le x^{1/2+(e_D+e_L+6)\varepsilon}
+\]
+且满足引理\ref{core:arith-reading}的假设，则
+在 $x\ge\max(1,(1+4o)^{1/\varepsilon})$ 时有
+\[
+ G_\Lambda(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}.
+\]
+\end{lemma}
+\begin{proof}
+记 $D=e_D+e_L$。因 $D\ge0$、$x\ge1$，
+$x^{1/2+\varepsilon}\le x^{1/2+(D+6)\varepsilon}$。
+由引理\ref{core:arith-reading}，
+$G_\Lambda(x)\le(1+4o)x^{1/2+(D+6)\varepsilon}$。
+阈值保证 $1+4o\le x^\varepsilon$，结论成立。
+\end{proof}
+
+\subsection{统一性与尚待闭合的真实输入}
+源 \texttt{core\_gm} 取 $C=\max(e_D+e_L,0)+3$，
+使用 $C_{\rm Err}=C_{\rm data}.eDiv+C_{\rm data}.eLoss+3$
+以及两个指数的上界。实际 \texttt{CoreAtH} 的尺寸条件
+保证非负性，故可将 $\max(e_D+e_L,0)$ 化为 $e_D+e_L$。
+\texttt{ch\_top} 先以同一 $e_T,e_P$ 识别主项和加权和，
+得 $\mathrm{gapA}\le x^{C_{\rm Err}\varepsilon}B$；
+再利用 \texttt{CoreAtH} 中对所有 $u\in A_0$ 的满射覆盖，
+该估计适用于每个平移，不能仅在一个代表上成立。
+当 \texttt{ch\_core} 的有限群间隙不等式成立时，
+定理\ref{core:arith-size} 给 $G_A-\Sigma_A$ 的指数
+$e_D+e_L+6$，引理\ref{core:arith-absorb} 完成最后一步。
+
+\begin{lemma}\label{core:arith-window-uniform}
+固定 $\Lambda,e_D,e_L,\varepsilon$，其中 $\varepsilon>0$，
+$e_D,e_L$ 为固定实数。
+若同一个族 $F$ 的 \texttt{EFamC} 供给
+$\exists C_E,x_E\,\forall x\ge x_E\,\forall i\in I_x$ 的
+\texttt{EAtH} 条件，且 \texttt{ChainTied} 供给
+固定 $K,c_{\rm HH},e_K,C_L,x_0$ 及对每个窗口点 $x\ge x_0$
+的 \texttt{FamCoreConstantBounds}，则只需一个统一阈值
+便可将已证的条件式 \texttt{core\_gm} 应用于所有窗口点。
+\end{lemma}
+\begin{proof}
+固定上述常数后，源 \texttt{core\_gm} 的阈值
+$x_c$ 由 \texttt{ch\_core}、\texttt{large\_x\_eventually}
+及 $x^\varepsilon\ge1+4o$ 三个阈值取最大获得，
+均先于宿主与点 $x$ 的选择。
+取 $X_0=\max(x_c,x_0,x_E,1)$。
+任一窗口点 $x\ge X_0$，先由 \texttt{ChainTied} 得一个
+索引 $i_0\in I_x$ 及同一宿主的 \texttt{CoreAtH}。
+源 \texttt{tiedCore\_of\_chainTied} 通过
+\texttt{TT\_eq} 识别同一 $TT$，并由
+\texttt{Frame.digit\_mem\_cyclic\_subgroup} 得 $T_2\subset A_0$；
+这里保留这些源识别输入。
+再对这个 $i_0$ 使用 \texttt{EFamC} 的全称条件。
+两个前件由此同时施加在同一宿主及同一 $TT$ 上。
+于是 \texttt{core\_gm} 的结论对每个 $x$ 成立。
+取窗口起点至少 $X_0$ 即保留完整幂宽区间。
+\end{proof}
+对应 \texttt{windowInequality\_of\_artinInputs}；
+并非先为每个 $x$ 另选误差常数。尚待独立闭合的
+核心是 \texttt{ch\_top} 的加权斜率与误差供给、
+\texttt{lipschitz\_weight\_all} 与薄尺度供给、本原读取的 Artin 输入、
+\texttt{large\_x\_eventually} 的实际参数定义，以及
+\texttt{EFamC}、\texttt{ChainTied}、\texttt{TopG} 与
+\texttt{HostExW} 的真实构造。特别是 \texttt{bdG} 必须由
+非循环的上游证明给出；不可从目标 GRH 反向取得。
+固定源码路径、blob 与剩余义务见台账。

@@ -1,0 +1,321 @@
+% 第十四批，第60章：Turán 幂和的完整独立有限维证明。
+\chapter{Turán 幂和定理：乘积避点、有限对称式与单位圆平均的完整证明}
+\label{ch:turan-finite-proof}
+
+\begin{auditnote}
+本章直接依据固定 Lean 原始文件
+\texttt{Turan2Main.lean} 第29行
+的真实定理类型
+\texttt{turan2Main}，
+独立给出每个有限维步骤的纸面证明；
+所需三个构件分别是对数平均避点、
+有限对称式的有界展开和 Laurent 常数项平均。
+结论所用常数为原文件中的 $1600$，
+并与 \texttt{TuranPowerSumBound.lean}
+的 \texttt{DHTuran2} 构造匹配。
+这是一条确实可以独立证明的有限复分析定理；
+尚不意味着整个 Deuring--Heilbronn 证明已经闭合。
+\end{auditnote}
+
+\section{实际 Lean 命题的量化内容}
+对 $n\ge1$、$m\ge0$ 和
+$z_1,\ldots,z_n\in\mathbb C$，
+满足
+\[
+ |z_i|\le1\quad(1\le i\le n),
+ \qquad \max_i|z_i|=1,
+\]
+原始 \texttt{Turan2Main.lean} 的断言为：
+存在整数 $k\in\{m+1,\ldots,m+n\}$，使
+\begin{equation}\label{eq:turan-source-target}
+ \left|\sum_{i=1}^n z_i^k\right|
+ \ge\left(\frac{n}{1600(m+n)}\right)^n.
+\end{equation}
+以下不以这条定理为前提，而是从有限分析重证。
+
+\section{可独立证明的乘积避点引理}
+\begin{lemma}[区间内积的统一下界]\label{lem:turan-dist-product}
+对实数 $r>0$、$c\in\mathbb R$
+和有限实数 $a_1,\dots,a_n$，
+存在
+$\rho\in[c-r,c+r]$，
+使 $\rho\ne a_i$ 对全部 $i$ 成立，且
+\begin{equation}\label{eq:turan-dist-product}
+ \prod_{i=1}^n|\rho-a_i|
+ \ge(r/e)^n\ge(r/25)^n.
+\end{equation}
+\end{lemma}
+\begin{proof}
+对任意 $b\in\mathbb R$，令
+\[
+ F(b)=\frac12\int_{-1}^{1}\log|t-b|\,dt.
+\]
+对数奇点可积，$F$ 为连续偶函数，
+且 $F(0)=\int_0^1\log t\,dt=-1$。
+在 $b>0$ 且 $b\ne1$ 时，
+直接计算积分可得
+\[
+ F'(b)=\frac12\log
+ \left|\frac{b+1}{b-1}\right|\ge0.
+\]
+由连续性，$F(b)\ge-1$
+对所有实 $b$ 成立。
+令 $\rho=c+rt$，逐项积分得到
+\[
+ \frac1{2r}\int_{c-r}^{c+r}
+ \log|\rho-a_i|\,d\rho
+ =\log r+F((a_i-c)/r)
+ \ge\log r-1.
+\]
+对 $i$ 求和后，其平均至少为
+$n(\log r-1)$。故除去有限个使
+乘积为零的点后，存在某个 $\rho$
+使对数乘积不小于该平均下界。
+指数化即得第一不等式。
+因为 $e<25$，第二不等式成立。
+\end{proof}
+
+\begin{lemma}[乘积的反三角下界]\label{lem:turan-prod-lower}
+给定 $\rho>0$、$|\xi|=\rho^{-1}$，
+则
+\begin{equation}\label{eq:turan-prod-lower}
+ \left|\prod_{i=1}^n(1-z_i\xi)\right|
+ \ge\rho^{-n}
+ \prod_{i=1}^n\bigl|\rho-|z_i|\bigr|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+反三角不等式给
+$|1-z_i\xi|\ge|1-|z_i|/\rho|
+=\rho^{-1}|\rho-|z_i||$。
+所有因子非负，逐项相乘即可。
+\end{proof}
+
+\section{有限对称式展开：只需长度为 $n$ 的幂和区间}
+记 $P_k=\sum_{i=1}^n z_i^k$，
+$e_j$ 为 $z_1,\ldots,z_n$ 的第 $j$
+个基本对称式，令 $e_0=1$。
+
+\begin{lemma}[分母相乘消去与二项式预算]
+\label{lem:turan-rational-sum}
+假设 $0<\rho<1$，且
+$|z_i|\ne\rho$ 对每个 $i$ 成立。
+如果
+$|P_k|\le B$ 对全部
+$m+1\le k\le m+n$ 成立，
+那么对任何 $|\zeta|=1$，
+有
+\begin{equation}\label{eq:turan-rational-bound}
+ \left|\sum_{i=1}^n
+  \frac{((z_i/\rho)\zeta)^{m+1}}
+       {1-(z_i/\rho)\zeta}\right|
+ \le\frac{n2^{n-1}B}{\rho^m
+             \prod_{i=1}^n|\rho-|z_i||}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+记 $y_i=z_i/\rho$，
+$D(\zeta)=\prod_i(1-y_i\zeta)$，
+$S(\zeta)=\sum_i(y_i\zeta)^{m+1}/(1-y_i\zeta)$。
+所有分母因 $|y_i|\ne1$ 而非零。
+分母相乘后得有限恒等式
+\[
+ D(\zeta)S(\zeta)
+ =\zeta^{m+1}\sum_i y_i^{m+1}
+       \prod_{j\ne i}(1-y_j\zeta).
+\]
+令 $e_j(y)$ 为 $y_i$ 的基本对称式。
+对任意 $k\le n-1$ 和任一 $i$，
+从生成函数
+$\prod_{j\ne i}(1+y_jt)
+ =\prod_j(1+y_jt)/(1+y_it)$
+比较 $t^k$ 系数，得到
+\[
+ e_k(y_1,\ldots,\widehat y_i,\ldots,y_n)
+ =\sum_{\ell=0}^k(-y_i)^\ell e_{k-\ell}(y).
+\]
+因此
+\[
+ D(\zeta)S(\zeta)
+ =\zeta^{m+1}\sum_{k=0}^{n-1}
+ (-\zeta)^k\sum_{\ell=0}^k
+ (-1)^\ell e_{k-\ell}(y)
+ \sum_i y_i^{m+1+\ell}.
+\]
+由 $|z_i|\le1$，
+\[
+ |e_j(y)|\le\binom nj\rho^{-j},
+ \qquad
+ \left|\sum_i y_i^{m+1+\ell}\right|
+ \le \rho^{-(m+1+\ell)}B.
+\]
+$0<\rho<1$ 使
+$\rho^{-k}\le\rho^{-(n-1)}$。
+利用
+\[
+ \sum_{k=0}^{n-1}\sum_{\ell=0}^k
+   \binom n{k-\ell}
+ =\sum_{j=0}^{n-1}(n-j)\binom nj
+ =n2^{n-1},
+\]
+便有
+\[
+ |D(\zeta)S(\zeta)|
+ \le n2^{n-1}\rho^{-(m+n)}B.
+\]
+另一方面，引理
+\ref{lem:turan-prod-lower} 给出
+$|D(\zeta)|\ge\rho^{-n}
+\prod_i|\rho-|z_i||$。
+相除即得 \eqref{eq:turan-rational-bound}。
+\end{proof}
+
+\section{单位圆 Laurent 平均的整数障碍}
+\begin{lemma}[有理函数的单位圆平均]\label{lem:turan-circle-average}
+令 $m\ge0$，
+$y_1,\ldots,y_n\in\mathbb C$
+满足 $|y_i|\ne1$。
+则
+\begin{equation}\label{eq:turan-circle-average}
+ \frac1{2\pi}\int_0^{2\pi}
+ \sum_{i=1}^n
+ \frac{(y_i e^{it})^{m+1}}{1-y_ie^{it}}
+ \,dt
+ =-\#\{i:|y_i|>1\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+对 $|y_i|<1$，几何级数在单位圆
+上一致收敛，展开为
+$\sum_{h\ge0}(y_ie^{it})^{m+1+h}$，
+其每项频率均为正，积分为零。
+对 $|y_i|>1$，用
+\[
+ \frac{(y_ie^{it})^{m+1}}{1-y_ie^{it}}
+ =-\sum_{h\ge0}(y_ie^{it})^{m-h},
+\]
+该级数也一致收敛；
+仅 $h=m$ 项频率为零，贡献 $-1$。
+求和有限，故可逐项积分并得结论。
+\end{proof}
+
+\section{以原始常数 $1600$ 完成 Turán 定理}
+\begin{theorem}[有限 Turán 幂和下界：完整纸面证明]
+\label{thm:turan-1600-proved}
+在本章开头的条件下，
+\eqref{eq:turan-source-target} 成立。
+\end{theorem}
+\begin{proof}
+反设 $m+1\le k\le m+n$ 的所有幂和
+均满足
+\[
+ |P_k|<
+ B,\qquad
+ B=\left(\frac{n}{1600(m+n)}\right)^n.
+\]
+实际上使用不严格的 $|P_k|\le B$
+也足以推出矛盾。
+
+记 $H=m+n$，$r=n/(6H)$，
+则 $0<r\le1/6$。
+把引理 \ref{lem:turan-dist-product}
+应用在
+$a_i=|z_i|$、$c=1-2r$，
+可选取
+\[
+ 1-3r\le\rho\le1-r<1,\qquad
+ P:=\prod_i|\rho-|z_i||
+ \ge(r/25)^n>0.
+\]
+令 $q=\lfloor H/n\rfloor$。
+因为 $H\ge n$，
+$q\ge1$，且
+$qn\le H$、$qn\ge m+1$。
+又 $\rho\ge1-3r$，由 Bernoulli
+不等式及 $q\le H/n$ 得
+\[
+ \rho^q\ge(1-3r)^q
+ \ge1-3rq
+ \ge\frac12.
+\]
+因此
+\[
+ \rho^{m+1}\ge\rho^{qn}
+ =(\rho^q)^n\ge2^{-n},
+ \qquad
+ \rho^{m+1}P
+ \ge\left(\frac{n}{300H}\right)^n.
+\]
+但
+\[
+ n2^n B
+ =n(3/8)^n
+ \left(\frac{n}{300H}\right)^n
+ <\left(\frac{n}{300H}\right)^n,
+\]
+因为 $n(3/8)^n<1$ 对所有 $n\ge1$
+成立：初值为 $3/8$，相邻两项之比
+$(n+1)3/(8n)\le3/4<1$。
+故
+\begin{equation}\label{eq:turan-contradict-budget}
+ \frac{n2^nB}{\rho^{m+1}P}<1.
+\end{equation}
+
+现在设 $y_i=z_i/\rho$。
+引理 \ref{lem:turan-rational-sum} 对
+每个 $|\zeta|=1$ 给出
+\[
+ \left|\sum_i\frac{(y_i\zeta)^{m+1}}
+                           {1-y_i\zeta}\right|
+ \le\frac{n2^{n-1}B}{\rho^mP}
+ <1
+\]
+（最后严格不等式由
+\eqref{eq:turan-contradict-budget}
+和 $0<\rho<1$ 得到）。
+另一方面，由某个 $|z_{i_0}|=1$
+和 $\rho<1$，有
+$|y_{i_0}|>1$。
+根据引理 \ref{lem:turan-circle-average}，
+上述单位圆函数的平均恰好是
+一个绝对值至少为 $1$ 的负整数。
+这与其在每个圆周点的模严格小于
+$1$ 矛盾。于是必有某个
+$m+1\le k\le m+n$ 满足所需下界。
+\end{proof}
+
+\begin{corollary}[直接取得原 Lean 的 DHTuran2 接口]
+\label{cor:turan-type-witness}
+若 \texttt{DHTuran2} 的类型采用原始
+\texttt{DHFinish2Of.lean} 第12行定义，
+即允许存在 $C>0$、整数 $A\ge1$
+并要求 $m<k\le m+An$ 以及
+\[
+ \left(\frac n{C(m+n)}\right)^{An}
+ \le\left|\sum_i z_i^k\right|,
+\]
+则定理 \ref{thm:turan-1600-proved}
+给出见证 $C=1600$、$A=1$。
+\end{corollary}
+\begin{proof}
+直接取定理得到的同一个 $k$；
+其上界正是 $m+n=m+1\cdot n$，
+下界与上述类型在 $C=1600,A=1$
+时一致，且 $1600>0$、$1\ge1$。
+\end{proof}
+
+\section{源代码核验的精确地位}
+原始 \texttt{Turan2Main.lean}
+还通过 \texttt{prodDist}、
+\texttt{Tbound}、\texttt{avgLimit}
+等已命名引理组合取得此结论。
+本章给出了可独立逐式检查的另一条
+完整纸面证明，并且与其\emph{数学声明}
+及 $1600$ 常数相合；
+这不等于本证明与 Lean 每行
+proof term 具有逐命令同义关系。
+强推斥定理的其它三层分析接口
+\texttt{DHIneqF}、\texttt{DHPrime}
+仍没有由本章证明，
+因此不得据此宣称
+Deuring--Heilbronn 或 GRH 已独立闭合。

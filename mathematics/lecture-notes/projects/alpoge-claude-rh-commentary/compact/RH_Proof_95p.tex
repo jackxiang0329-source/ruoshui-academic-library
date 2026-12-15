@@ -1,0 +1,2451 @@
+% !TeX program = xelatex
+% 数学讲义；依据 Alpöge--Claude 研究稿及项目原有中文译注整理。算术输入 (U) 与归一化证明参照英文原文 II.4 (II.15)--(II.16)。
+\documentclass[UTF8,12pt,a4paper,oneside]{ctexart}
+\usepackage[a4paper,top=25mm,bottom=22mm,left=25mm,right=25mm,headheight=16pt,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,mathtools,booktabs,tabularx,longtable,microtype,enumitem,array,xcolor,fancyhdr,hyperref,graphicx,tikz}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\definecolor{ink}{HTML}{203343}
+\definecolor{deep}{HTML}{172D3B}
+\definecolor{bronze}{HTML}{9D7549}
+\definecolor{muted}{HTML}{586573}
+\definecolor{paper}{HTML}{F8F7F3}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,
+  pdftitle={黎曼猜想：证明思路——解析归约与算术构造},
+  pdfauthor={数学讲义}}
+\ctexset{section={format=\LARGE\bfseries\color{deep},beforeskip=0pt,afterskip=10pt},
+  subsection={format=\normalsize\bfseries\color{ink},beforeskip=12pt,afterskip=5pt}}
+\linespread{1.28}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt}
+\emergencystretch=3em
+\setlist[itemize]{leftmargin=2.1em,itemsep=4pt,topsep=5pt}
+\setlist[enumerate]{leftmargin=2.3em,itemsep=5pt,topsep=5pt}
+\setlist[description]{itemsep=7pt,topsep=6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{deep}黎曼猜想：证明思路}
+\fancyhead[R]{\small\color{muted}解析归约与算术构造}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\RH}{\mathrm{RH}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\chq}{\chi_q}
+\newcommand{\chd}{\chi_d}
+\newcommand{\src}[1]{\hfill{\footnotesize\color{muted}原文 #1}}
+\newcommand{\Page}[2]{\clearpage\section*{#1}\addcontentsline{toc}{section}{#1}\noindent{\color{bronze}\rule{10mm}{.8pt}}\src{#2}\par\vspace{6mm}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+ \fill[paper] (current page.south west) rectangle (current page.north east);
+ \draw[bronze,line width=1.15pt]
+  ([xshift=29mm,yshift=-28mm]current page.north west)--
+  ([xshift=29mm,yshift=28mm]current page.south west);
+ \draw[bronze,line width=.55pt]
+  ([xshift=29mm,yshift=-34mm]current page.north west)--
+  ([xshift=163mm,yshift=-34mm]current page.north west);
+ \draw[deep!18,line width=.45pt]
+  ([xshift=-46mm,yshift=-69mm]current page.north east)--
+  ([xshift=-46mm,yshift=-195mm]current page.north east);
+ \draw[bronze!55,line width=.85pt]
+  ([xshift=-46mm,yshift=-102mm]current page.north east)--
+  ([xshift=-46mm,yshift=-160mm]current page.north east);
+ \draw[bronze,line width=.55pt]
+  ([xshift=29mm,yshift=31mm]current page.south west)--
+  ([xshift=163mm,yshift=31mm]current page.south west);
+\end{tikzpicture}
+\vspace*{43mm}
+\hspace*{22mm}\begin{minipage}{.77\textwidth}
+ {\large\color{bronze}数\quad 学\quad 讲\quad 义}\par
+ \vspace{23mm}
+ {\fontsize{35}{47}\selectfont\bfseries\color{deep}黎曼猜想}\par
+ \vspace{4mm}
+ {\fontsize{30}{41}\selectfont\bfseries\color{deep}证明思路}\par
+ \vspace{19mm}
+ {\color{bronze}\rule{33mm}{1.0pt}}\par
+ \vspace{10mm}
+ {\Large\color{ink}解析归约与算术构造}\par
+ \vspace{12mm}
+ {\normalsize\color{muted}Alpöge--Claude 论证释义}\par
+\end{minipage}
+\vfill
+\hspace*{22mm}\begin{minipage}{.75\textwidth}
+ {\Large\color{ink}\(\displaystyle\Rea(\rho)=\frac12\)}\par
+ \vspace{18mm}
+ {\small\color{muted}二〇二六年十一月}
+\end{minipage}
+\vspace*{20mm}
+\end{titlepage}
+\Page{证明路线概观}{I.0、I.12；II.1--II.5}
+论证从黎曼 $\zeta$ 函数的零点出发，但不直接处理零点的实部，而是把问题交给一个经过平滑的素数幂和。需要建立的蕴涵关系为
+\[
+\boxed{\text{主不等式 }(M)}\ \xRightarrow[\text{估计 B、C}]{\text{特征筛选与平移平均}}\
+\boxed{G(x)\le x^{1/2+\varepsilon}}\ \xRightarrow{\text{单侧零点判据}}\ \boxed{\RH}.
+\]
+主不等式 (M) 的算术来源是整条证明路线的核心。整篇论证因此分为两部分：解析数论负责从 (M) 推出所需的素数余项估计；算术几何负责构造足以证明 (M) 的高维映射。
+
+\subsection*{解析归约}
+首先求出 $G(x)$ 的梅林变换，并证明一个长区间上的单侧上界足以排除临界线右方的零点。再以两个二次特征筛选素数，借助平移平均从整除性表格中恢复 $G(x)$。这一阶段归结为估计 A、B、C 和参数的一致选择。
+
+\subsection*{算术构造}
+以迭代 theta 提升产生可整除的映射，在有限处计算 $p$-进赋值，在无限处比较范数和格斜率；用相对迹公式保证足够的秩，再由伽罗瓦上同调控制分母。各项损失合并后，目标便是 (M) 中平方根量级的误差。
+
+\Page{零点问题及其解析目标}{I.1；II.1}
+在 $\Rea(s)>1$ 时，黎曼 $\zeta$ 函数由下式表示：
+\[
+\zeta(s)=\sum_{n=1}^{\infty}n^{-s}=\prod_{p}(1-p^{-s})^{-1}.
+\]
+它可亚纯延拓到复平面，仅在 $s=1$ 具有一个简单极点。非平凡零点位于临界带 $0<\Rea(s)<1$。\textbf{黎曼猜想}断言
+\[
+\boxed{\zeta(\rho)=0,\quad 0<\Rea(\rho)<1\quad\Longrightarrow\quad \Rea(\rho)=\tfrac12.}
+\]
+函数方程将零点关于直线 $\Rea(s)=1/2$ 对称。故只需排除\emph{右半临界带} $\Rea(s)>1/2$ 的零点即可。
+\subsection*{从零点转向实变量估计}
+取一个由素数幂组成的实变量函数 $G(x)$，建立它的单侧增长估计。核心事实是：\textbf{若 $G(x)$ 的正向增长被严格压到平方根附近，离开临界线的零点会产生解析矛盾。}
+\Page{平滑素数和}{I.1；II.1}
+定义冯·曼戈尔特函数
+\[
+\Lambda(n)=\begin{cases}\log p,&n=p^h,\quad h\ge1,\\ 0,&\text{其他情况}.\end{cases}
+\]
+以及正部函数 $(u)_+=\max(u,0)$。考虑加权素数幂和
+\begin{align}
+S(x)&=\sum_{n\le x}\Lambda(n)\left(\frac{x}{n}-1\right),\\
+G(x)&=S(x)-x\log x+(1+\gamma)x.\tag{G}
+\end{align}
+这里 $\gamma$ 是欧拉常数。该核使较小素数权重较大、接近 $x$ 时逐渐减为零；与未经平滑的 $\psi(x)=\sum_{n\le x}\Lambda(n)$ 相比，它的梅林变换更直接。
+\[
+S(x)=x\int_1^x\frac{\psi(t)}{t^2}\,dt.
+\]
+\subsection*{主项的选择}
+减去平滑和的主项后，$G(x)$ 保留了零点引起的振荡。目标是在任意小 $\varepsilon>0$ 下获得 $G(x)\le x^{1/2+\varepsilon}$（长区间量词见第05节）。
+\Page{梅林变换与零点}{I.1；II.1}
+在 $\Rea(s)>1$ 区域计算
+\[
+\int_1^{\infty}\pos{\frac{x}{n}-1}x^{-s-1}\,dx=\frac{n^{-s}}{s(s-1)}.
+\]
+使用恒等式 $-\zeta'/\zeta(s)=\sum_n\Lambda(n)n^{-s}$，得到
+\begin{equation}\tag{F}
+F(s):=\int_1^\infty G(x)x^{-s-1}\,dx=
+-\frac{\zeta'(s)}{\zeta(s)}\frac{1}{s(s-1)}
+-\frac{1}{(s-1)^2}+\frac{1+\gamma}{s-1}.
+\end{equation}
+$s=1$ 的主极点相抵；反之，$\zeta$ 的一个非平凡零点 $\rho$ 将使 $F$ 在 $s=\rho$ 出现极点。
+\subsection*{梅林变换的作用}
+对 $G$ 的梅林变换建立适当的解析延拓与无极点性质，便可排除对应半平面内 $\zeta$ 的非平凡零点。于是\textbf{可由实轴上的单侧估计推出复平面上的零点自由区域}。
+\Page{长区间单侧判据}{I.1；II.1}
+传统的 RH 型素数余项常写成\emph{双侧}估计；这里采取更弱而更灵活的目标：
+\[
+\boxed{G(x)\le x^{1/2+\varepsilon},\qquad Y\le x\le Y^{3/2}.}\tag{L}
+\]
+其量词重要：对任意足够小的 $\varepsilon>0$，存在\emph{任意大的} $Y$，使同一整个区间内对每个 $x$ 都成立。辅助模数 $q,d$ 随 $Y$ 选择，但\textbf{对这个区间固定不变}。
+\subsection*{长区间判据的证明思路}
+先考虑全局版本：若 $G(x)\le x^\theta$ 对所有充分大 $x$ 成立，则利用正函数梅林变换的 Landau 定理排除 $\Rea(\rho)>\theta$。长区间版本更微妙：通过高阶导数构造在指定对数尺度上高度集中的测试核，在某个候选零点处产生不可能的增长比较。
+取任意小 $\varepsilon$，排除 $\Rea(\rho)>1/2+\varepsilon$，再令 $\varepsilon\downarrow0$ 并利用零点对称性，便得到 RH。
+
+\Page{显式公式与平方根尺度}{I.1；II.1}
+平滑素数和有零点显式公式：
+\[
+G(x)=\log(2\pi)-\sum_{\rho}\frac{x^\rho}{\rho(\rho-1)}+O(x^{-2}).
+\]
+若 RH 成立，所有 $x^\rho$ 的绝对值都为 $x^{1/2}$，且 $|\rho(\rho-1)|^{-1}$ 的零点和绝对收敛。因此 $G$ 有平方根规模的双侧控制。在逆向推导中，需要利用集中核控制不同零点项之间的振荡抵消。
+\subsection*{整除不等式与单侧界}
+整除性与正性通常直接给出单侧上界。单侧判据恰将问题适配为可由算术对象提供的不等式：
+\[
+\underbrace{\text{代数整除下界}}_{\text{素数总和}}
+\le\underbrace{\text{解析大小上界}}_{\text{精确线性项}}.
+\]
+\Page{整除性与切比雪夫方法}{I.0；I.2；II.2}
+最简单的模型是中央二项式系数 $\binom{2n}{n}$。每个 $n<p\le2n$ 的素数都整除它，而 $\binom{2n}{n}\le4^n$，故
+\[
+\sum_{n<p\le2n}\log p\le 2n\log2.
+\]
+其一般原理为：若 $\Delta\in\mathbb Z\setminus\{0\}$ 且 $p^{e_p}\mid\Delta$，那么
+\[
+\boxed{\sum_p e_p\log p\le\log|\Delta|.}\tag{C}
+\]
+这就给出了整除性与大小比较的基本原则。困难在于寻找合适的算术对象，使局部整除指数与整体大小都具有所需的精确形式。
+\subsection*{阶乘的取整损失}
+勒让德公式给出 $v_p(n!)=\sum_{h\ge1}\lfloor n/p^h\rfloor$，这看似接近加权核 $(x/p^h-1)_+$，却因取整产生累计误差，规模可能达到 $x$，远大于希望保留的 $\sqrt{x}$。\textbf{因此需要构造更精细的算术对象。}
+
+\Page{高度二形式群与局部赋值}{I.3；II.2；III.5}
+在复乘椭圆曲线的惰性素数处，形式群高度为二，其形式对数有模型
+\[
+\ell(X)=X+\frac{X^{p^2}}p+\frac{X^{p^4}}{p^2}+\cdots.
+\]
+把它逆转得到 $U(z)=\ell^{-1}(z)$，对相关函数取高阶导数并计入 $v_p(a!)$ 后，典型赋值主项具有
+\[
+v_p\bigl((f\circ U)^{(a)}(0)\bigr)
+\gtrsim a\left(\frac1p+\frac1{p^3}+\cdots\right)-O(\log_pa).
+\]
+这使\emph{奇数次素数幂}进入局部整除指数。通过权重 $w$ 截断得到
+\[
+\pos{\frac{a}{p^h}-w}=w\pos{\frac{x}{p^h}-1},\qquad x=\frac aw.
+\]
+形状恰与 $G(x)$ 的平滑核一致。
+\Page{theta 提升的引入}{I.4；I.7；II.6}
+普通整数或单一导数虽能携带高 $p$-进赋值，却往往无法同时控制所有素数、全部相关方向和常数级别的范数损失。因此，所用算术对象是\textbf{两个高维整格之间的线性映射}。其解析模型由 theta 核构造：
+\[
+(Tf)(h)=\int\Theta(g,h)\overline{f(g)}\,dg.
+\]
+在适当的全定酉群商上，这类积分可成为有限加权求和，最终可以用矩阵与格的语言研究。
+\subsection*{有限处与无穷处}
+\begin{itemize}
+\item \textbf{有限处：}theta 系数及其导数的赋值给出整除性，类似 (C) 左端。
+\item \textbf{无限处：}Gaussian 范数、Petersson 内积与格斜率给出算子的精确大小，类似 (C) 右端。
+\end{itemize}
+有限处与无穷处的比较采用\emph{相同的归一化、周期与坐标体系}。这正是取得平方根级精度的基础。
+
+\Page{二次特征与素数筛选}{I.6；II.3}
+选择合适的奇素数 $q,d$，令 $\chi_q,\chi_d$ 为对应勒让德符号；考虑带筛选系数的平滑和
+\[
+S_{q,d}(x)=\sum_{r\le x}\Lambda(r)
+(1+\chi_q(r))(1-\chi_d(r))\pos{\frac xr-1}.
+\]
+展开权重得到
+\[
+(1+\chi_q)(1-\chi_d)=1+\chi_q-\chi_d-\chi_q\chi_d.
+\]
+精确减去各自的主项后，形成
+\begin{equation}\tag{R}
+\boxed{R_{q,d}(x)=G(x)+G_{\chi_q}(x)-G_{\chi_d}(x)-G_{\chi_q\chi_d}(x)}.
+\end{equation}
+其中非主特征 $\chi$ 的平滑余项为
+\[
+G_\chi(x)=\sum_{r\le x}\Lambda(r)\chi(r)\pos{\frac xr-1}
++x\frac{L'}{L}(1,\chi).
+\]
+这一特征展开使主函数 $G$ 以系数 $+1$ 出现，其余三个扭曲项由估计 B 控制。
+
+\Page{辅助素数与估计 B}{II.3；III.1}
+对每个足够大的 $Y$，选出\emph{一对} $q,d$，满足
+\[
+q\equiv3\pmod8,\quad d\equiv7\pmod{16},\quad q\mid(d+1).
+\]
+还要求 $\log q,\log d$ 位于给定的大尺度区间，并对三个扭曲特征（及推广中的其他特征）同时取得\emph{整个区间}上的控制。对 RH 的基本情形，估计 B 的效果可写为
+\begin{equation}\tag{B}
+|G_\chi(x)|\le x^{1/2+\varepsilon}
+\quad (Y\le x\le Y^{3/2}),\qquad
+\chi\in\{\chi_q,\chi_d,\chi_q\chi_d\}.
+\end{equation}
+\subsection*{估计 B 的来源}
+这些特定大模数通过 Landau--Page 例外零点、等差数列素数定理、零点密度及均方估计筛选得到，排除少数异常模数。
+\Page{尺度分离与估计 C}{I.6；II.5；III.2}
+主不等式来自一个带许多格子的表格。少量\textbf{特殊格}携带较大权重，实际探测的尺度是 $a/b\approx x$；其余\textbf{普通格}权重极小，探测尺度 $a/w_i$ 可远大于 $x$。
+\subsection*{两种尺度的作用}
+在目标尺度 $x$，由算术构造提取待估计的素数余项；在极大的尺度 $y$，利用特征的零点自由区域得到\emph{相对误差界}：
+\begin{equation}\tag{C'}
+|G_\chi(y)|\le y\exp(-\kappa x^{\varepsilon/8})
+\qquad\bigl(y\ge13\exp(x^{\varepsilon/3})\bigr).
+\end{equation}
+估计 C 使普通格的余项在平移平均与归一化之后成为可忽略的小量。
+\Page{剩余类表格与三重平均}{I.5；II.4}
+固定检验尺度 $x$ 和小 $\varepsilon>0$，取一个大的二次幂 $n$，定义 $N=4n$；模 $N$ 奇剩余类按 $r\sim-r$ 商掉后得到大小为 $n$ 的群 $H$。有两行、共 $2n$ 个带权格。
+对素数幂 $r$，行由 $\chi_q(r)$ 决定，列由 $[r]\in H$ 决定。选特殊列集 $T_2\subset H$，密度 $\delta=|T_2|/n$；大权重接近 $b=\exp(x^\varepsilon)$，其他权重远小于 $b$。
+\subsection*{三重平均}
+\begin{itemize}
+\item $u\in H$：平移整张表，把格的剩余类误差变成可平均的总和。
+\item $t\in T\subset H$：选择有利的标记列，使各类局部损失可控。
+\item $j=1,\ldots,m$：重复 theta 链，积累整除增益并稀释端点成本。
+\end{itemize}
+\Page{主不等式 (M)}{I.5；II.4}
+对一个给定表格，令 $P_{u,t,j}$ 表示由局部整除性所迫使的带权素数幂和，$M_{u,t,j}$ 表示经周期、范数与斜率计算后应扣除的主项。基本形式为
+\[
+P=\sum_{\substack{p\ne2,q\\h\ge1}}
+(1-\chi_d(p^h))\log p\cdot
+\pos{\frac{a}{p^h}-w_{\mathrm{cell}(p^h)}}.
+\]
+主项的代表性形式为
+\[
+M=a\left(\log a-1-\gamma+\frac{L'}{L}(1,\chi_d)
+-\langle\log w\rangle\right).
+\]
+归一化因子 $B=|T|mb\delta/2$。核心估计是
+\begin{equation}\tag{M}
+\boxed{\begin{gathered}
+\frac1n\sum_{u\in H}\sum_{t\in T}\sum_{j=1}^{m}
+(P_{u,t,j}-M_{u,t,j})\le\mathcal E,\\[-2pt]
+\frac{\mathcal E}{B}\le x^{C\varepsilon}
+\left(\frac{x}{m}+\frac{xm}{k}+m+\frac{k}{n^2}\right).
+\end{gathered}}
+\end{equation}
+\Page{由主不等式得到估计 A}{I.6；II.5}
+记每个格的解析余项为 $R_i(y)$，原文给出恒等式
+\[
+P-M=\sum_i w_i R_i(a/w_i).
+\]
+对 $u$ 作平均后，特殊格的贡献重组为带二次特征的单一素数和 $R_{q,d}(x)$；普通格则由估计 C 抑制。结合 (M) 的上界和归一化因子 $B$，得到估计 A 的结构：
+\begin{equation}\tag{A}
+R_{q,d}(x)\le C_\varepsilon x^{C\varepsilon}
+\left(\frac{x}{m}+\frac{xm}{k}+m+\frac{k}{n^2}\right).
+\end{equation}
+另一方面，由第10节的恒等式 (R)，
+\[
+G(x)=R_{q,d}(x)-G_{\chi_q}(x)+G_{\chi_d}(x)
++G_{\chi_q\chi_d}(x).
+\]
+使用估计 B，三个扭曲项均受 $x^{1/2+\varepsilon}$ 控制；因此如果 (A) 的四项误差都是平方根级，就得到 $G(x)\le x^{1/2+O(\varepsilon)}$。
+\Page{临界指数的来源}{I.8；II.4}
+将第15节的误差视为参数优化问题，暂忽略 $x^{C\varepsilon}$：
+\[
+E_*(x;m,k,n)=\frac{x}{m}+\frac{xm}{k}+m+\frac{k}{n^2}.
+\]
+最重要的两项是 $x/m$ 与 $m$，取 $m\asymp\sqrt{x}$ 可使它们平衡为 $\sqrt{x}$。为了同时控制剩余两项，取文献允许的量级
+\[
+m=x^{1/2+O(\varepsilon)},\quad k=x^{9/2+O(\varepsilon)},
+\quad n=x^{2+O(\varepsilon)}.
+\]
+于是
+\[
+\frac{xm}{k}=x^{-3+O(\varepsilon)},\qquad
+\frac{k}{n^2}=x^{1/2+O(\varepsilon)}.
+\]
+于是 $E_*=x^{1/2+O(\varepsilon)}$；再把 $\varepsilon$ 选得足够小，便能达到目标的任意微小指数裕度。
+\subsection*{误差平衡的意义}
+在重复 $m$ 次过程中，若成本由 $m$ 恶化为 $m^2$，则平衡 $x/m+m^2$ 只能得到 $x^{2/3}$。因此整篇证明的\textbf{真正精度要求}是：用 $m$ 次迭代积累足够多的整除性，却只支付线性的累积成本。
+
+\Page{主不等式的算术构造}{I.7；II.6；III.4--III.9}
+主不等式由同一算子、同一套权重和相容的局部归一化下的四组估计组成：
+\begin{enumerate}
+\item \textbf{整除性：}在相关惰性素数处，theta 核导数的赋值给出足够大的 $P$。
+\item \textbf{大小：}复嵌入处的范数、周期和格斜率，产生精确的 $M$ 与小误差。
+\item \textbf{秩：}构造的映射难以只落到极小子空间，须覆盖足够多的目标方向。
+\item \textbf{分母：}在各有限地方拼接整格时出现的有理分母须统一控制。
+\end{enumerate}
+这一比较可视为如下整除估计的高维推广：
+\[
+\underbrace{\sum_p e_p\log p}_{\text{有限处整除贡献}}
+\quad\le\quad
+\underbrace{\log\|T\|+\text{格斜率修正}}_{\text{无穷处大小贡献}}.
+\]
+\Page{局部整性与形式群坐标}{III.5，原文第80--85页}
+固定奇素数 $\ell$ 与偶数 $d\ge2$，取满足 $v(\ell)=1$ 的赋值，记
+\[
+\rho=\frac1{\ell^2-1},\qquad
+\Gamma=\frac\ell{\ell^2-1}=\sum_{h\ge1\atop h\text{ 奇}}\ell^{-h},
+\qquad \rho+\Gamma=\frac1{\ell-1}.
+\]
+高度二形式对数及其逆分别记为 $L$ 与 $g$。theta 核的局部展开具有 $U(g(Z))\exp(\pm\beta(Z))$ 的形式，其中 $\beta$ 为多变量幂级数，变量按 $s\in\mathbb Z/d\mathbb Z$ 分成奇、偶位置。
+\subsection*{整性条件 (B)}
+设 $K_0$ 的赋值群为 $\mathbb Z$，$\zeta$ 为原始 $(\ell^d-1)$ 次单位根。所需条件为：
+\begin{enumerate}[label=\textup{(B\arabic*)},leftmargin=2.3em,itemsep=3pt]
+\item $\beta$ 的系数在 $K_0$ 中；
+\item $X_s\mapsto\zeta^{(-1)^s\ell^s}X_s$ 保持 $\beta$ 不变；
+\item $\beta$ 的每一非零单项式同时含有奇、偶变量，且总次数至少为 $3$；
+\item 对奇、偶变量分别作二阶差分 $\Delta_i\beta$，级数 $\exp(\Delta_i\beta)\circ L$ 的全部系数赋值非负。
+\end{enumerate}
+二阶差分例如为
+\[
+\Delta_1\beta=\beta(X_{\rm ev}+Y_{\rm ev},X_{\rm od})
+-\beta(X_{\rm ev},X_{\rm od})-\beta(Y_{\rm ev},X_{\rm od}).
+\]
+条件 (B4) 使差分指数在形式群坐标下保持整数性；(B2) 则给出后续系数赋值提升所需的整除同余。局部估计须作用在\emph{实际构造的同一个 theta 核}上。
+
+\Page{差分系数的赋值提升}{III.5，原文第83--85页}
+对多重指标 $n$，记 $|n|$ 为总次数。定义加权赋值类
+\[
+ f\in\mathcal W(r,w)\quad\Longleftrightarrow\quad
+ v([X^n]f)\ge w-n\cdot r\quad(\forall n).
+\]
+\textbf{引理（整数值群的提升）。} 若 $N$ 是 $\ell+1$ 的倍数、$c\in K_0$，且
+\[
+ v(c)\ge \rho-N\rho,
+\]
+则
+\[
+ v(c)\ge\frac1{\ell-1}-N\rho.
+\]
+\textbf{证明。} 令 $v(c)=k\in\mathbb Z$、$N=(\ell+1)t$。前一不等式等价于
+\[
+ (\ell+1)\bigl(k(\ell-1)+t\bigr)\ge1.
+\]
+括号中为整数，因而至少为 $1$，整理即得结论。\hfill$\square$
+\subsection*{应用于差分}
+由 (B4) 和形式群逆级数的加权估计，先有
+\[
+ \exp(\Delta_i\beta)-1\in\mathcal W(\rho,\rho).
+\]
+若 $[X^n]\exp(\Delta_i\beta)\ne0$，环面不变性给出
+\[
+ \sum_s n_s(-1)^s\ell^s\equiv0\pmod{\ell^d-1}.
+\]
+由于 $d$ 为偶数，$\ell+1\mid\ell^d-1$，而 $(-1)^s\ell^s\equiv1\pmod{\ell+1}$，故 $\ell+1\mid|n|$。逐系数使用引理，再用 $\ell$-进对数的加权估计，得到
+\[
+ \boxed{\Delta_i\beta\in\mathcal W\left(\rho,\frac1{\ell-1}\right)}.
+\]
+这里的提升量 $\frac1{\ell-1}-\rho=\Gamma$ 是局部正部核的来源。
+
+\Page{例外单项式与子式赋值}{III.5，原文第84--89页}
+差分赋值控制大多数系数；需要另行处理的项来自奇偶位置间的 Frobenius 幂链接。记 $c_n=[X^n]\beta$，则在 (B) 下
+\[
+ v(c_n)\ge\frac1{\ell-1}-|n|\rho-\operatorname{ex}(n),
+\qquad\operatorname{ex}(n)\in\{0,1\}.
+\]
+$\operatorname{ex}(n)=1$ 的候选单项式具有形式
+\[
+ X_s^{\ell^\alpha}X_{s'}^{\ell^{\alpha'}},
+\quad s\text{ 偶},\ s'\text{ 奇},\quad
+s+\alpha\equiv s'+\alpha'\pmod d.
+\]
+这一分类来自 Lucas 同余：除单个素数幂外，总可找到适当的中间二项式系数，其 $\ell$-进赋值为零；单个 $\ell$ 的幂恰可能多损失一个赋值单位。
+\subsection*{半径补偿}
+将核写成 $\Theta=\sum_\kappa\Theta_\kappa X^\kappa$，并设 $r_i\ge0$。若某个有损失的二次链接涉及变量 $i,j$，要求
+\[
+ \ell^\alpha r_i+\ell^{\alpha'}r_j\ge1.
+\]
+在上述全部链接约束满足时，局部 Taylor 系数估计给出
+\begin{equation}\tag{J}
+\boxed{
+ v(\kappa!\Theta_\kappa)\ge
+ \sum_i\kappa_i(\Gamma-r_i)
+ -\sum_i\lambda(\kappa_i),}
+\end{equation}
+其中 $\lambda(k)=\lfloor\log_\ell k\rfloor+1$（$k\ge1$），$\lambda(0)=0$。最后的损失由 Legendre 公式
+\[
+ v_\ell(k!)\ge\frac{k}{\ell-1}-\lambda(k)
+\]
+得到。将 $r_i$ 作线性规划优化，便产生 $\sum_{h\text{ 奇}}(a/\ell^h-w_h)_+$ 型的子式下界。更长的 Frobenius 轨道需要相应强对偶与标签构造。
+
+\Page{由赋值到格与素数损失}{III.6，原文第91--108页}
+设 $\Lambda'\subset\Lambda$ 是同秩整格，则
+\[
+ \log\operatorname{covol}(\Lambda')-
+ \log\operatorname{covol}(\Lambda)
+ =\log[\Lambda:\Lambda'].
+\]
+在数域中将右端按素理想分解，再按对应有理素数合并，可把 (J) 转成胶合格的斜率收益。固定平移 $u$，记 $V(j,t,p)$ 为其局部素数幂贡献，$G_{\rm top}$ 为格的局部增益总量，并设
+\[
+ \operatorname{def}(p)=\sum_{j,t}V(j,t,p)
+ -\left(\sum_j\operatorname{gain}(j,p)-\tau(p)\right).
+\]
+在不相关地方增益与 $\tau$ 为零的条件下，有精确拆分
+\begin{equation}\tag{S}
+\begin{aligned}
+\sum_{t,j}P_{u,t,j}-G_{\rm top}
+={}&\sum_{p\in\Xi}2\log p\,\operatorname{def}(p)\\
+&+\sum_{t,j}\log d\sum_{i\ge1}
+ \pos{\frac{a_t}{d^i}-w_j(\operatorname{cell}(d,t,i))}.
+\end{aligned}
+\end{equation}
+其中第二行专门处理辅助素数 $d$。素数须按 high、second、first、served 的先后次序分类；对 served 类只能在相应标签集 $T_p$ 上使用局部增益界。
+\subsection*{求和的尺度}
+对任意 $p\ge2$，奇数幂贡献满足
+\[
+ V(j,t,p)\le a_t\sum_{h\text{ 奇}}p^{-h}
+ =\frac{a_tp}{p^2-1}\le\frac{4a_t}{3p}.
+\]
+这提供普遍粗界；未服务轨道与第二类素数还分别需要组合稀疏性和平均估计，方可在所有 $p$ 上求和。
+
+\Page{十一类损失的合计}{III.6，第105--109页}
+令 $T_p$ 为素数 $p$ 实际被服务的标签集合。对 served 类，局部比较产生
+\[
+ \operatorname{def}(p)\le
+ \sum_j\sum_{t\in T\setminus T_p}V(j,t,p)
+ +m|T_p|\operatorname{loG}(p)+m\operatorname{flG}(p).
+\]
+未服务标签由轨道稀疏性控制。例如原稿的组合估计为
+\[
+ \sum_{p\in\Xi_1}\frac{\log p}{p}
+ \#\{t\in T:\text{$t$ 所在轨道不良}\}
+ \le |T|x^{-2+\varepsilon}.
+\]
+对 second 类，令 $\operatorname{Sig}(p)\ge0$，阈值 $\theta>0$；逐项有
+\[
+ 2\mathbf1_{\{\operatorname{Sig}(p)>\theta\}}
+ +4\operatorname{Sig}(p)
+ \le\left(\frac2\theta+4\right)\operatorname{Sig}(p).
+\]
+这使第二类素数的代价转成 $\operatorname{Sig}$ 的加权均值。其余成本包括 served 类的 $\operatorname{loG},\operatorname{flG}$，first/high 类及辅助素数 $d$ 的额外项。
+\subsection*{统一算术界}
+所有类别完成计数后，需要得到原稿的合计式
+\begin{equation}\tag{III.138}
+\begin{aligned}
+ \sum_{t\in T}\sum_{j=1}^m P_{u,t,j}-G_{\rm top}
+ &\le(3C+13)|T|mb,\\
+ \sum_w\lambda_we_w\operatorname{io}(w)
+ &\le |T|mb.
+\end{aligned}
+\end{equation}
+此处 $\operatorname{loG}$、$\operatorname{flG}$、$\operatorname{io}$ 均按原构造的局部损失定义理解。该合计式同时使用权重的选择、所有类别的相容性与参数规模条件；单独的局部赋值引理并不蕴涵它。
+
+\Page{周期、范数与余体积}{III.4、III.7，原文第114--126页}
+设 $\Omega_E$ 为实际提升使用的归一化周期。原稿所需的周期条件及低层格的两项界为
+\begin{align}
+\operatorname{mean}_v\log\Omega_\tau(v)&=\log\Omega_E,\tag{S4}\\
+\mu_0-\operatorname{mean}_v\log\kappa_v
+&\le\sum_jl_{3,j}+2F+E_{\rm loc},\tag{S5}\\
+\sum_jl_{3,j}&\le
+\sum_{j,\tau}p_jw_{j\tau}\log\Omega_E+E_3.\tag{S6}
+\end{align}
+由 (S5)、(S6) 相加，立即得到
+\[
+ \mu_0-\operatorname{mean}\log\kappa
+ \le\sum_{j,\tau}p_jw_{j\tau}\log\Omega_E
+ +2F+E_{\rm loc}+E_3.
+\]
+无穷处范数中同时出现
+$\sum_i h(\nu_{j\tau i})-n_{j\tau}\log\Omega_E-\log H_{j\tau}$。
+若 hook 比较与次数恒等式分别给出
+\[
+ \sum_i h(\nu_i)-\log H\le
+ \mathbf1_{\tau\in\mathcal T}h(a_\tau)+e_{j\tau},
+\quad n_{j\tau}=\mathbf1_{\tau\in\mathcal T}a_\tau+kw_{j\tau}+d_{j\tau},
+\]
+那么两侧周期项合并为
+\begin{equation}\tag{P*}
+\begin{aligned}
+ &p_jw_{j\tau}\log\Omega_E+
+ \sum_ih(\nu_i)-n_{j\tau}\log\Omega_E-\log H\\
+ &\le\mathbf1_{\tau\in\mathcal T}
+ \bigl(h(a_\tau)-a_\tau\log\Omega_E\bigr)
+ +\bigl((p_j-k)w_{j\tau}-d_{j\tau}\bigr)
+ \log\Omega_E+e_{j\tau}.
+\end{aligned}
+\end{equation}
+故线性主项的精确抵消取决于 (S6) 中的 $\Omega_E$ 与提升范数的 $\Omega_E$\emph{确为同一归一化}，以及余下误差可以一致控制。
+
+\Page{迹的二阶矩与像空间}{III.8，原文第132--137页}
+设 $B_w:C_w\to H$ 为有限维内积空间之间的线性映射，$d_w=\dim C_w$，$D_*>0$ 为参考维数参数。令
+\[
+ Q=\sum_wB_wB_w^*,\qquad K_{ww'}=B_w^*B_{w'}.
+\]
+$Q$ 是半正定自伴算子。迹的循环性及 Hilbert--Schmidt 范数恒等式给出
+\begin{equation}\tag{T}
+ \operatorname{tr}Q=\sum_w\operatorname{tr}K_{ww},
+ \qquad
+ \operatorname{tr}(Q^2)=\sum_{w,w'}\|K_{ww'}\|_{\rm HS}^2.
+\end{equation}
+\textbf{引理。} 若 $Q\ne0$，则
+\[
+\boxed{\operatorname{rank}Q\ge
+ \frac{(\operatorname{tr}Q)^2}{\operatorname{tr}(Q^2)}.}
+\]
+\textbf{证明。} 设 $Q$ 的正特征值为 $\lambda_1,\dots,\lambda_r$。
+由 Cauchy--Schwarz 不等式，
+\[
+ (\lambda_1+\cdots+\lambda_r)^2
+ \le r(\lambda_1^2+\cdots+\lambda_r^2),
+\]
+直接整理即得。\hfill$\square$
+\subsection*{Gram 块的估计}
+若对角块满足 $\|K_{ww}-I\|_{\rm HS}^2\le e_0d_w$，非对角块满足
+\[
+ \|K_{ww'}\|_{\rm HS}^2
+ \le(1+\eta_0)\frac{d_wd_{w'}}{D_*}
+ \quad(w\ne w'),
+\]
+则 (T) 控制 $\operatorname{tr}Q$ 与 $\operatorname{tr}(Q^2)$。把这些界代入引理即可获得像的维数下界。这一环节的算术输入是相对迹公式、可用目标空间维数和配对识别；线性代数结论本身由上式严格推出。
+
+\Page{上同调与分母的加权计数}{III.9，原文第144--160页}
+从有理映射到整格映射，必须处理各有限地方的分母。设 $A$ 为有限交换群，记 $A[\ell^\infty]$ 为它的 $\ell$-初等部分，$h_\ell(A)$ 为该有限 $\mathbb Z_\ell$-模的长度。则
+\begin{equation}\tag{H}
+ \log|A|=\sum_{\ell}h_\ell(A)\log\ell.
+\end{equation}
+\textbf{证明。} 有限 $\ell$-初等群分解为
+$\bigoplus_i\mathbb Z/\ell^{e_i}\mathbb Z$；其长度为 $\sum_i e_i$，阶为 $\ell^{\sum_i e_i}$。再对不同素数的初等部分求和，即得 (H)。\hfill$\square$
+\subsection*{在格中的作用}
+对局部修正用到的有限上同调群 $A_v$，其指数成本可记入
+\[
+ E_{\rm den}=\sum_v\log|A_v|
+ =\sum_v\sum_\ell h_\ell(A_v)\log\ell,
+\]
+其中求和只针对实际构造所指定的有限群与地方。如此便把整数结构的分母问题化为可与斜率误差合并的实数数量。
+\subsection*{窗口估计}
+原稿的定理 G 为一类带局部条件的 Galois 上同调群提供长区间规模的统一上界；结合 $\mathrm{LinkN}$ 及换层估计，把 (H) 中的成本吸收到 (M) 的 $\mathcal E$。这里所需的是\emph{相同的数域、扭曲次数和全部相应素数上的统一控制}，而不是单个类群的有限计算。
+
+\Page{并行误差式的归一化}{II.4，原文第32页}
+设 $h=|T|$、$h_2=|T_2|$、$\delta=h_2/n$，并记
+\[
+ B=\frac{hmb\delta}{2},\qquad
+ \delta\ge x^{-\varepsilon},\qquad
+ \frac hn\ge\frac12x^{-\varepsilon/8}.
+\]
+原稿另给出一个用于分析误差尺度的并行算术版本，其中 $0\le a_E\le2xb$。设该版本的误差为 $\mathcal E_\parallel$，其未归一化估计为
+\begin{equation}\tag{U}
+\begin{aligned}
+ \frac1n\sum_{u\in H}\sum_{t\in T}\sum_{j=1}^m
+ (P_{u,t,j}-M_{u,t,j})&\le\mathcal E_\parallel,\\
+ \mathcal E_\parallel&\le x^{C\varepsilon}\!\left[
+ h a_E\left(1+\frac{m^2}{k}\right)
+ +m\left(2nmbx^{\varepsilon}
+ +\frac{h_2kbx^{\varepsilon}}{n(nx^{-\varepsilon})}\right)\right].
+\end{aligned}
+\end{equation}
+这一形式显示端点成本、重复提升和秩参数如何进入误差。下述归一化不需要调用其他数学定理。
+\subsection*{除以归一化因子}
+利用 $a_E\le2xb$ 以及 $B=hmb\delta/2$，四项分别满足
+\[
+\begin{aligned}
+\frac{h a_E}{B}&\le\frac{4x}{m\delta},&
+\frac{h a_E m^2/k}{B}&\le\frac{4xm}{k\delta},\\
+\frac{2nm^2bx^{\varepsilon}}B
+ &=\frac{4n}{h\delta}mx^{\varepsilon},&
+\frac{m h_2 k b x^{\varepsilon}}{B n(nx^{-\varepsilon})}
+ &=\frac{2k}{hn}x^{2\varepsilon}.
+\end{aligned}
+\]
+由 $\delta^{-1}\le x^{\varepsilon}$ 和 $n/h\le2x^{\varepsilon/8}$，即得
+\[
+\frac{\mathcal E_\parallel}{B}
+\le 8x^{(C+17/8)\varepsilon}
+\left(\frac{x}{m}+\frac{xm}{k}+m+\frac{k}{n^2}\right).
+\]
+因此并行版本产生与 (M) 相同的四项误差形状；最终主不等式还使用其对应的映射构造和精确参数量词。
+
+\Page{算术估计的最终拼接}{II.6；III.5--III.9}
+用 $\mathcal P$ 和 $\mathcal M$ 表示算术构造两端经平移平均后的量：
+\[
+\mathcal P=\frac1n\sum_{u,t,j}P_{u,t,j},\qquad
+\mathcal M=\frac1n\sum_{u,t,j}M_{u,t,j}.
+\]
+记 $\mathcal G$ 为由胶合格的局部整除增益在平移 $u$ 上平均后得到的总斜率收益。其比较关系可按有限处、无穷处分为两条：
+\begin{equation}\tag{D1}
+ \mathcal P-\mathcal G\le E_{\mathrm{loc}},
+\end{equation}
+\begin{equation}\tag{D2}
+ \mathcal G-\mathcal M\le
+ E_{\mathrm{arch}}+E_{\mathrm{rank}}+E_{\mathrm{den}}.
+\end{equation}
+此处 $E_{\mathrm{loc}}$ 来自惰性素数赋值及十一类损失之和；$E_{\mathrm{arch}}$ 记录 theta 提升范数、周期和余体积的比较；$E_{\mathrm{rank}}$ 与 $E_{\mathrm{den}}$ 分别记录像的秩亏和清除分母的成本。把 (D1)、(D2) 相加，$\mathcal G$ 消去，得到
+\[
+ \mathcal P-\mathcal M\le
+ E_{\mathrm{loc}}+E_{\mathrm{arch}}+
+ E_{\mathrm{rank}}+E_{\mathrm{den}}.
+\]
+若对实际映射链建立与最终 (M) 同量词的统一上界，便完成其算术证明。
+\subsection*{算术定理的确切依赖}
+实际证明所需的命题彼此相接，不能只在抽象模型上分别成立：
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{局部赋值。}同一 theta 核满足坐标整性 (B)，并在每个相关有限处满足所需子式赋值界。
+\item \textbf{胶合与损失。}各局部格由共同的映射链产生；所有素数类别的损失按 $u,t,j$ 正确求和，取得 (D1)。
+\item \textbf{大小与周期。}提升范数、内积公式、积分线及格余体积以同一 $\Omega_E$ 归一化，取得 (D2) 的无限处部分。
+\item \textbf{秩与分母。}迹公式给出足够大的像；Galois 上同调和换层估计控制整数结构与分母，取得其余部分。
+\end{enumerate}
+上述四组算术定理与同一映射链的参数选择共同支撑 (M)；前页的计算仅说明误差量级怎样在归一化后出现。
+
+
+\Page{第一关口：真实 theta 核的局部整性}{III.5，第80--91页}
+在高度二形式群的局部坐标下，设 $\ell$ 为惰性奇素数，$d$ 为偶数，
+$\rho_\ell=(\ell^2-1)^{-1}$、$\gamma_\ell=\ell/(\ell^2-1)$。
+将 theta 核写成含有 $U(g(Z))$ 及 $\exp(\pm\beta)$ 的表达式。
+整性论证使用如下四个精确性质：
+\begin{enumerate}[label=\textbf{(B\arabic*)},leftmargin=2.4em,itemsep=2pt,topsep=3pt]
+\item $\beta$ 的系数属于赋值群为 $\mathbb Z$ 的无分歧子域 $K_0$；
+\item 对 $X_s\mapsto\zeta^{(-1)^s\ell^s}X_s$，$\beta$ 在环面作用下不变；
+\item $\beta$ 的各单项式同时含偶、奇位置变量，且总次数至少为三；
+\item 偶、奇位置上的二阶差分 $\Delta_i\beta$ 满足 $\exp(\Delta_i\beta)\circ L$ 的系数整性。
+\end{enumerate}
+这里 $L$ 是指定的高度二形式对数，$g=L^{-1}$。由 (B2) 和 $\ell+1\mid\ell^d-1$，非零差分单项式的总次数均被 $\ell+1$ 整除。
+结合 (B4) 与整数赋值群的离散性，对这些系数可将初步的
+$v(c_n)\ge\rho_\ell-|n|\rho_\ell$ 提升为
+$v(c_n)\ge (\ell-1)^{-1}-|n|\rho_\ell$。
+对例外二项式幂链接须另行计入一次赋值亏损：
+\[
+ v(c_n)\ge\frac1{\ell-1}-|n|\rho_\ell-\operatorname{ex}(n),
+ \qquad\operatorname{ex}(n)\in\{0,1\}.
+\]
+若每一例外项 $X_i^{\ell^a}X_j^{\ell^b}$ 所对应的半径满足
+$\ell^a r_i+\ell^b r_j\ge1$，则阶乘公式与高斯赋值估计给出
+\begin{equation}\tag{J}
+ v\!\left(\kappa!\,[X^\kappa]\Theta\right)
+ \ge\sum_i\kappa_i(\gamma_\ell-r_i)
+ -\sum_i\bigl(\lfloor\log_\ell\max\{1,\kappa_i\}\rfloor
+ +\mathbf1_{\kappa_i>0}\bigr).
+\end{equation}
+\textbf{要证的算术命题}是：实际构造采用的 theta 核、框架与整系数线性算子确实满足上述四项性质，并且式 (J) 对全部指定行列式、局部地方和选择的标签统一成立。仅证明形式群模型的系数界，不足以替代真实映射上的结论。
+
+
+\Page{局部整性的驯性范数判据}{III.5，原文第82--90页}
+下述命题将 (B4) 化为一个能够从代数曲线的局部函数出发验证的范数整性问题。设 $R$ 是含有原始 $N$ 次单位根 $\zeta$ 的离散赋值环，$K=\operatorname{Frac}(R)$，其剩余特征为奇素数 $\ell$，且 $N=\ell^d-1$（$d$ 为偶数）。令 $\mathfrak m=(X_s,Y_s)$ 为形式变量生成的理想。
+
+\textbf{引理（驯性开根）。} 若 $N\in R^\times$，则对每个 $A\in1+\mathfrak m R[[\boldsymbol X]]$，存在唯一的 $B\in1+\mathfrak m R[[\boldsymbol X]]$ 满足 $B^N=A$。
+
+\textbf{证明。} 按总次数递推确定 $B$ 的系数。若次数小于 $r$ 的系数已经确定，则 $B^N$ 的任一 $r$ 次系数等于 $N$ 乘以 $B$ 对应系数，再加只依赖低次系数的整系数多项式。由于 $N$ 在 $R$ 中可逆，递推有唯一解。\hfill$\square$
+
+设 $T$ 为环面作用 $Z_s\mapsto\zeta^{(-1)^s\ell^s}Z_s$，$L$ 为高度二形式对数，$b$ 为不变部分抽取之前的幂级数。定义
+\[
+ \mathcal P b=\frac1N\sum_{a=0}^{N-1}T^ab=:\beta,\qquad
+ C_i(b)=\exp\bigl((\Delta_i b)\circ L\bigr)\quad (i=1,2).
+\]
+这里 $\Delta_i$ 对同一奇偶类的两份变量作加法差分，$T_i$ 在被复制的变量上同时作用。假设 $L$ 与 $T$ 可交换，则 $\Delta_i$、$L$ 的代入以及环面平均满足相应的交换关系。
+
+\textbf{命题（(B4) 的范数判据）。} 对 $i=1,2$，置
+\begin{equation}\tag{N}
+ \mathcal N_i(b)=\prod_{a=0}^{N-1}T_i^a C_i(b).
+\end{equation}
+则以下两项等价：
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt,topsep=2pt]
+\item $\exp((\Delta_i\beta)\circ L)$ 的系数均在 $R$ 中，即 (B4) 对该 $i$ 成立；
+\item $\mathcal N_i(b)\in1+\mathfrak mR[[\boldsymbol X,\boldsymbol Y]]$。
+\end{enumerate}
+\textbf{证明。} 形式幂级数的指数、对数与代入在特征零的完备幂级数环中可逐次计算。由上述交换关系，
+\[
+ \mathcal N_i(b)
+ =\exp\!\left(\sum_{a=0}^{N-1}T_i^a((\Delta_i b)\circ L)\right)
+ =\bigl\{\exp((\Delta_i\beta)\circ L)\bigr\}^{N}.
+\]
+(i) 蕴含 (ii) 显然；由引理，若 (ii) 成立，上式右边在 $1+\mathfrak m$ 中的唯一 $N$ 次根具有整系数，故 (i) 成立。\hfill$\square$
+
+\Page{范数判据的适用边界}{III.5；形式群与 theta 核}
+\textbf{形式对数的等变性。} 本文所用的局部模型为
+\[
+ L_s(Z)=\sum_{h\ge0}\frac{Z_{s-2h}^{\ell^{2h}}}{\ell^h}
+ \quad(s\in\mathbb Z/d\mathbb Z).
+\]
+由于 $d$ 为偶数，且 $\ell^d\equiv1\pmod N$，各项的环面权重满足
+\[
+ (-1)^{s-2h}\ell^{s-2h}\ell^{2h}
+ \equiv(-1)^s\ell^s\pmod N.
+\]
+所以 $L(TZ)=T L(Z)$，范数命题所用的等变性确实成立。
+
+\textbf{反例（(B1)--(B3) 并不推出 (B4)）。} 取 $d=2$，$\ell\ge3$，令
+\[
+ \beta(Z_0,Z_1)=\ell^{-2}Z_0^{\ell}Z_1.
+\]
+其系数位于赋值群为 $\mathbb Z$ 的 $K_0$；环面权重为 $\ell\cdot1-\ell=0$，因而满足 (B1)、(B2)；非零单项式同时含奇偶变量，且次数 $\ell+1\ge4$，故也满足 (B3)。然而
+\[
+ \Delta_1\beta
+ =\ell^{-2}\bigl((X+Y)^\ell-X^\ell-Y^\ell\bigr)Z_1.
+\]
+$X^{\ell-1}YZ_1$ 的系数恰为 $\ell^{-1}$。由于 $L(Z)=Z+O(\deg\ell^2)$，代入 $L$ 不改变 $\ell+1$ 次系数；而指数的二次及更高项次数至少 $2(\ell+1)$。故
+\[
+ [X^{\ell-1}YZ_1]\,\exp((\Delta_1\beta)\circ L)=\ell^{-1}\notin R.
+\]
+于是 (B4) 失败。这说明实际 theta 核的整性不能仅由不变性和单项式次数推出。
+
+\textbf{真实核的算术输入。} 对原始构造，须先从复乘椭圆曲线上的 theta（或 sigma）函数、局部参数及正规化单位 $e$ 得到未投影级数 $b$，再证明式 (N) 的两个范数在相应 Witt 整环的形式完成中均为单位。可通过展示每个 $C_i(b)$ 的整性来充分证明，也可直接证明范数乘积的整性；后者允许不同共轭因子间先发生抵消。证明还应核对 $U(g(Z))$ 的整性、框架转移、标签与真实映射使用的是同一套坐标。
+
+\textbf{形式化接口的对应。} 源文件 \texttt{ProductZerothFirstParts.lean} 将 (B4) 定义为两个差分指数经 \texttt{jetLogG} 代入后的 \texttt{OverWOne} 条件；\texttt{Loc.AdmB} 把它与核展开 (B0) 及 (B1)--(B3) 一同列入。\texttt{OrbitPlaces.lean} 的 \texttt{BeOK} 又要求各轨道代表分别满足 (B4)，并由 \texttt{ThetaExpansionAllPlaces} 处理整体展开。因此，需要从实际 theta 核构造证明 \texttt{BeOK}，而不只是使用它的定义。
+
+\Page{实际 theta 核的标准局部数据}{III.5；形式化对应的局部定理}
+设 $p\ge5$ 为相关惰性素数，$d\ge2$ 为偶数，$K_0$ 为 $p$-进无分歧扩张的完备域，$\sigma$ 为其 Frobenius 提升。实际核的局部标准形由七组数据指定：高度二形式群律 $F$、双变量级数 $\beta_0$、轨道长度 $d$、偶奇对偶基 $\omega,\omega^*$、原始 $(p^d-1)$ 次单位根 $\zeta$，以及单位正规化常数 $e$。原始形式化代码把前六组数据记录为 $\operatorname{BeData}$，并令
+\[
+\beta=\operatorname{beOf}(p,d,\sigma,\beta_0,\omega,\omega^*,\zeta).
+\]
+其中 $\operatorname{beOf}$ 是先在无分歧域内形成 Frobenius 轨道平均 $\operatorname{beMean}$，再映入 $\mathbb C_p$ 的结果；它并非单纯对一个任意级数进行环面投影。
+
+\textbf{标准局部数据的条件。} \emph{(i)} $\sigma$ 保持赋值并满足 $\sigma(a)\equiv a^p\pmod p$；\emph{(ii)} $F$ 是与高度二对数相应的形式群律；\emph{(iii)} $\beta_0$ 满足一阶双扩张条件 $F1$；\emph{(iv)} $\beta_0$ 还满足形式乘法的 Frobenius 相容条件 $F2$；\emph{(v)} $\omega,\omega^*$ 满足整性、周期性及迹对偶条件；\emph{(vi)} $\zeta$ 具有指定阶。这些条件合称 $\operatorname{BeData}$；若存在上述数据表示 $\beta$，则记 $\operatorname{BeStd}(p,d,\beta)$。
+
+\textbf{定理（标准级数的局部整性）。} 若 $p\ge5$、$d\ge2$ 为偶数，且 $\operatorname{BeStd}(p,d,\beta)$ 成立，则
+\begin{equation}\tag{B*}
+ (B1)(\beta)\;\land\;(B2)(\beta)\;\land\;(B3)(\beta)\;\land\;(B4)(\beta).
+\end{equation}
+这里 (B4) 指两个复制变量差分指数在形式对数代入以后\emph{全部次数}的整性，不是任何有限截断结论。对应的形式化定理为 \texttt{bHyps\_of\_beStd}。
+
+\textbf{依赖的收缩。} 在证明 (B*) 的实现中，实际送入双扩张整性定理的条件为 $\sigma$ 的无分歧性、$F$ 的形式群律性质、$\beta_0$ 的 $F1$、偶奇基的周期整性，以及 $\zeta$ 的原始性。代码在此步没有调用 $F2$ 和迹对偶条件；它们仍可用于建立实际 theta 展开与其它局部事实。因此可把“证明 (B4)”与“构造满足全部 $\operatorname{BeData}$ 的真实局部数据”区分开来。
+
+\Page{双扩张同余与差分指数整性}{III.5；由局部双扩张输入推出 (B4)}
+取无分歧整环 $\mathcal O_0\subset K_0$，令 $\widetilde\beta=\operatorname{beMean}(p,d,\sigma,\beta_0,\omega,\omega^*,\zeta)$。记 $\Delta_1,\Delta_2$ 为偶、奇两族变量的加法差分，并置
+\[
+ D_i=(\Delta_i\widetilde\beta)\circ\operatorname{letterLog},\qquad i=1,2.
+\]
+定义形式同余 $f\sim g$ 为 $f-g$ 的常数项为零，且 $\exp(f-g)$ 系数全在 $\mathcal O_0$ 中。双扩张局部定理在适当的形式群及轨道数据下给出
+\begin{equation}\tag{Q1}
+ D_1\sim0,\qquad D_2\sim0.
+\end{equation}
+因此有
+\[
+ \exp D_i\in1+(\mathbf X)\mathcal O_0[[\mathbf X]],\qquad i=1,2.
+\]
+沿无分歧域的嵌入 $\iota:K_0\hookrightarrow\mathbb C_p$ 逐项映射，并运用复制变量与形式对数的代入恒等式，得到
+\begin{equation}\tag{Q2}
+ \iota_*(\exp D_i)=
+ \exp\bigl((\Delta_i\beta)\circ\operatorname{jetLogG}\bigr),
+ \qquad i=1,2.
+\end{equation}
+右端的常数项均为 $1$，系数均属于 $p$-进整数环。于是 (B4) 成立。此处从 (Q1) 到 (Q2) 及整性结论的步骤只涉及系数映射、指数级数与形式代入的交换；真正的算术输入是双扩张同余 (Q1)。
+
+\textbf{命题（形式对数代入并不自动保整）。} 设
+\[
+ L_s(X)=X_s+\frac{X_{s-2}^{p^2}}p+\sum_{h\ge2}\frac{X_{s-2h}^{p^{2h}}}{p^h}.
+\]
+尽管 $1+Z_s$ 具有整数系数，$1+L_s(X)$ 中 $X_{s-2}^{p^2}$ 的系数为 $p^{-1}$，故未必具有整数系数。\emph{证明。} 上述单项式不可能由 $h=0$ 或 $h\ge2$ 项贡献，系数恰为 $p^{-1}$。\hfill$\square$
+
+这一反例说明，证明未经形式对数代入的因子具有整数系数并不足够。式 (Q1) 的内容正是在\emph{指定的对数坐标代入以后}证明指数整性，它不能用形式群的一般整系数性质代替。
+
+\Page{从局部核到 Frobenius 轨道与实际映射}{III.5--III.6；标准基的整数性}
+实际 theta 核首先由复乘椭圆曲线的局部参数构造。原始形式化定理在局部几何条件 $\operatorname{HostAt}$、轨道条件 $\operatorname{OrbOK}$ 与指定的惰性或信号素数条件下，给出一个单位 $e\in\mathbb C_p$ 及一个 $\beta$，使
+\begin{equation}\tag{T1}
+ |e|_p=1,\qquad\operatorname{BeStd}(p,d,\beta),
+\end{equation}
+并使按实际整格的标准基计算的 theta 级数 $\Theta$ 满足
+\begin{equation}\tag{T2}
+ \Theta(eL)=U\cdot
+ \exp\!\left(-\sum_{r\in\mathcal R}\sum_{a,b}
+ \beta\bigl(L(X_{r,a,b})\bigr)\right),
+ \qquad U\in\mathcal O_{\mathbb C_p}[[\mathbf X]].
+\end{equation}
+式 (T2) 是局部展开的结构写法；各位置的变量需依轨道映射放入。原始代码用 \texttt{ThetaExpansionAllPlaces} 固定该等式，并用 \texttt{BeOK} 要求轨道代表 $r$ 都满足 (B1)--(B4)。由 (T1)、(B*) 可为每个轨道代表建立这些条件。构造标准基的对应引理进一步把局部结果放回真实映射链，而非抽象 jet 模型。
+
+形式化证明中有如下可定位的传递路径：
+\[
+\begin{gathered}
+ \text{复乘椭圆曲线局部数据}
+ \Longrightarrow \operatorname{BeStd}(p,d,\beta)
+ \Longrightarrow (B1)\text{--}(B4),\\
+ \text{标准基整数性}
+ \Longrightarrow\operatorname{ThetaExpansionAllPlaces}
+ \Longrightarrow\operatorname{BeOK},\\
+ \operatorname{BeOK}+\text{形状、半径及轨道条件}
+ \Longrightarrow\text{局部子式赋值下界}.
+\end{gathered}
+\]
+源代码依次使用标准基整数性、标准级数的 B 条件、惰性素数处核的容许性三项定理。其声明名称为\par\smallskip\noindent{\footnotesize\ttfamily normalisedFamily\_standardBases\_integrality; bHyps\_of\_beStd;}\par\noindent{\footnotesize\ttfamily admissibleKernelSeries\_inertPrimeNonConjugateFrob.}\par\smallskip 完整推导中须保持标准基、核单位、轨道代表及局部嵌入的一致性。
+
+\textbf{独立纸面证明所需的几何输入。} 以上将 (B4) 的核验压缩为：先从真实椭圆曲线证明 $F$、$\beta_0$、Frobenius 提升与偶奇基满足标准数据条件；再逐项证明 (Q1)，特别是双扩张同余对全部系数成立；最后通过标准基展开 (T2) 传到真实 theta 核。依赖链在形式化源码中有明确定理接口，而当前短篇讲义对这些深层几何定理采取引用方式。
+
+\Page{双扩张同余的代数结构}{III.5；GaussSumParity：PairRules 与 Simeq}
+设 $p\ge5$ 为奇素数，$K$ 为完备非阿基米德特征零域，$\mathcal O=\{a\in K:|a|_p\le1\}$。对有限指标集 $I$，记
+\[
+ \mathscr A_K=K[[X_i:i\in I]],\qquad\mathfrak m=(X_i:i\in I),
+\]\[
+ \mathscr J=\bigl\{H\in\mathfrak m\mathscr A_K:\exp H\in1+\mathfrak m\mathcal O[[\mathbf X]]\bigr\}.
+\]
+以下使用的形式同余 $H\sim0$，其精确定义就是 $H\in\mathscr J$；它同时包含零常数项和指数级数整性两项条件。
+
+\textbf{引理 1（指数整性与驯性平均）。} $\mathscr J$ 是加法群。若正整数 $N$ 在 $\mathcal O$ 中可逆，则
+\begin{equation}\tag{E1}
+ H_1,\ldots,H_N\in\mathscr J
+ \quad\Longrightarrow\quad
+ \frac1N\sum_{a=1}^{N}H_a\in\mathscr J.
+\end{equation}
+\textbf{证明。} $\exp(H+H')=\exp H\exp H'$，而 $\exp(-H)=(\exp H)^{-1}$，所以 $\mathscr J$ 对加法及取负封闭。写 $H=\sum_aH_a$、$A=\exp H$，则 $A\in1+\mathfrak m\mathcal O[[\mathbf X]]$。在形式幂级数环中，常数项为 $1$ 的 $N$ 次方根唯一：设
+\(
+ B=1+\sum_{r\ge1}B_r
+\)
+按总次数分解，则 $B^N=A$ 的次数 $r$ 部分为
+\[
+ N B_r+[\text{仅含 }B_1,\ldots,B_{r-1}\text{ 的整系数式}]=A_r.
+\]
+因 $N\in\mathcal O^\times$，递推得到 $B_r\in\mathcal O[\mathbf X]$。另一方面 $\exp(H/N)^N=A$ 且常数项为 $1$，由唯一性即 $\exp(H/N)=B$，所以 $H/N\in\mathscr J$。\hfill$\square$
+
+\textbf{说明。} $N\in\mathcal O^\times$ 不可省略。例如 $\exp\log(1+X)=1+X$ 整，但 $\exp\bigl(p^{-1}\log(1+X)\bigr)=(1+X)^{1/p}$ 的一次项为 $X/p$。
+
+\textbf{引理 2（代入与差分）。} 对 $F\in K[[U,V]]$，设 $E,E',O,O'\in\mathfrak m\mathscr A_K$。令
+\begin{align*}
+ \mathscr D_EF(E,E';O)&=F(E+E',O)-F(E,O)-F(E',O),\\
+ \mathscr D_OF(E;O,O')&=F(E,O+O')-F(E,O)-F(E,O').
+\end{align*}
+当上述差分的常数项为零且由双扩张配对规则保证其指数整性时，它们属于 $\mathscr J$；对有限个轨道分量求和后，差分仍属于 $\mathscr J$。
+
+\textbf{证明。} $E,E',O,O'$ 均无常数项，使所有形式代入有定义。差分与有限求和可交换，逐项应用配对规则，再用引理 1 的加法封闭性。\hfill$\square$
+
+\Page{由配对规则推出两种差分同余}{III.5；BiextensionHypothesesOfConditions}
+记 $F$ 为高度二形式群律，$\beta_0(U,V)$ 为其双扩张级数。写
+\[
+ \Phi(U,V)=\operatorname{addC}_{p}(\beta_0)(U,V),
+\]
+其中 $\operatorname{addC}_{p}$ 表示先在两个变量中分别施行相应的形式指数坐标变换。局部双扩张的\emph{配对规则}要求：对满足 $\operatorname{IP}$（Frobenius--Artin--Hasse 积分条件）的 $G,G',H$，有
+\begin{equation}\tag{E2}
+ \mathscr D_E\Phi(G,G';H)\sim0,
+\end{equation}
+对满足相同条件的 $G,H,H'$，有
+\begin{equation}\tag{E3}
+ \mathscr D_O\Phi(G;H,H')\sim0.
+\end{equation}
+这里的 $\operatorname{IP}$ 不是普通的系数整性；它要求输入与 Frobenius 和相应的指数坐标相容。原稿中的 $\operatorname{ShiftIP}$ 与 $\operatorname{LetterShift}$ 正是用来验证下列具体输入的这一性质。
+
+固定偶数 $d\ge2$、无分歧 Frobenius $\sigma$、有限轨道代表集 $\mathcal R$，并取 $\omega_r,\omega_r^*\in\mathcal O$。对两套变量 $\mathbf X,\mathbf Y$，把高度二形式对数记作
+\[
+ L_s^{(a)}=\sum_{h\ge0}p^{-h}(X_{s-2h}^{(a)})^{p^{2h}},
+ \qquad a\in\{0,1\}.
+\]
+定义两族线性组合
+\[
+ E_r^{(a)}=\sum_{\substack{s\bmod d\\s\,\mathrm{even}}}
+ \sigma^s(\omega_r^*)L_s^{(a)},\qquad
+ O_r^{(a)}=\sum_{\substack{s\bmod d\\s\,\mathrm{odd}}}
+ \sigma^s(\omega_r)L_s^{(a)}.
+\]
+这两族线性形式均无常数项。若 $\sigma$、$\omega_r,\omega_r^*$ 满足无分歧及周期整性条件，则 $\operatorname{ShiftIP}$ 给出
+\(
+ \operatorname{IP}(E_r^{(a)}),\ \operatorname{IP}(O_r^{(a)})
+\)
+（$a=0,1$）。
+
+\textbf{命题 3（未投影双扩张同余）。} 在 (E2)、(E3) 及上述 $\operatorname{IP}$ 条件下，令
+\[
+ \widetilde\beta=\sum_{r\in\mathcal R}
+ \Phi\bigl(\operatorname{linE}_{\sigma}(\omega_r^*),
+             \operatorname{linO}_{\sigma}(\omega_r)\bigr).
+\]
+则分别复制偶位置或奇位置变量的两种差分，在代入形式对数后满足
+\begin{equation}\tag{E4}
+ (\Delta_1\widetilde\beta)\circ L\sim0,
+ \qquad(\Delta_2\widetilde\beta)\circ L\sim0.
+\end{equation}
+\textbf{证明。} 形式代入和偶、奇线性组合都与加法交换，故第一个差分等于
+\[
+ \sum_{r\in\mathcal R}\!
+ \Bigl(\Phi(E_r^{(0)}+E_r^{(1)},O_r^{(0)})-
+       \Phi(E_r^{(0)},O_r^{(0)})-
+       \Phi(E_r^{(1)},O_r^{(0)})\Bigr).
+\]
+各括号内分别由 (E2) 属于 $\mathscr J$；有限求和后仍属于 $\mathscr J$。第二个差分同理，把 $E_r^{(0)}$ 固定、将 $O_r^{(0)}$ 换为 $O_r^{(0)}+O_r^{(1)}$，再用 (E3)。\hfill$\square$
+
+\Page{从轨道分量到驯性投影}{III.5；TorusTil 与 MeanBiextensionHypothesesOfCocycle}
+令 $N=p^d-1$，取 $\zeta\in K$ 为原始 $N$ 次单位根。其环面作用为
+\[
+ T_u(X_s)=u^{(-1)^sp^s}X_s,\qquad u^N=1.
+\]
+在奇位置的负幂按 $K^\times$ 中的逆元理解。$N$ 与 $p$ 互素，所以 $N\in\mathcal O^\times$。
+
+\textbf{引理 4（驯性根的 Frobenius 等变性）。} 若 $\sigma$ 在剩余域上诱导 $p$ 次 Frobenius，且 $u^N=1$，则
+\begin{equation}\tag{E5}
+ \sigma(u)=u^p,\qquad \sigma^d(u)=u.
+\end{equation}
+\textbf{证明。} $\sigma(u)$ 与 $u^p$ 都是 $T^N-1$ 的根，且在剩余域中的像相同。因为该多项式的导数为 $NT^{N-1}$，在任一单位根处为单位，故两根若同余则相等。迭代得到 $\sigma^d(u)=u^{p^d}=u^{N+1}=u$。\hfill$\square$
+
+原始的环面--轨道恒等式在上述条件下给出
+\begin{equation}\tag{E6}
+ T_u\widetilde\beta(\omega,\omega^*)=
+ \widetilde\beta(u^{-1}\omega,u\omega^*).
+\end{equation}
+这可逐项验证：偶位置的 $u^{p^s}$ 恰好由 $\sigma^s(u\omega_r^*)$ 提供；奇位置的 $u^{-p^s}$ 由 $\sigma^s(u^{-1}\omega_r)$ 提供。由 $|u|_p=1$ 及 (E5)，改变后的两组参数仍满足周期和整性条件。
+
+\textbf{定理 5（双扩张整性传递到轨道平均）。} 假设对每一组满足局部周期整性条件的 $(\omega,\omega^*)$，配对规则 (E2)、(E3) 及输入的 $\operatorname{IP}$ 条件成立。定义
+\[
+ \beta=\frac1N\sum_{a=0}^{N-1}T_{\zeta^a}\widetilde\beta.
+\]
+则
+\begin{equation}\tag{E7}
+ (\Delta_1\beta)\circ L\sim0,
+ \qquad(\Delta_2\beta)\circ L\sim0.
+\end{equation}
+\textbf{证明。} 对每个 $a$，式 (E6) 将被扭曲的级数写成同样形式的未投影双扩张级数，只是把参数换成
+\(
+ (\zeta^{-a}\omega,\zeta^a\omega^*)
+\)。这些参数由引理 4 仍满足周期整性。因此命题 3 表明
+\[
+ \bigl(\Delta_iT_{\zeta^a}\widetilde\beta\bigr)\circ L\in\mathscr J
+ \qquad(i=1,2).
+\]
+差分和形式代入均与有限求和相容，故
+\[
+ (\Delta_i\beta)\circ L
+ =\frac1N\sum_{a=0}^{N-1}
+ \bigl(\Delta_iT_{\zeta^a}\widetilde\beta\bigr)\circ L.
+\]
+应用引理 1 中的驯性平均，即得 (E7)。\hfill$\square$
+
+\textbf{推论。} 将系数由无分歧整环嵌入 $\mathbb C_p$，再用 $\operatorname{letterLog}$ 与 $\operatorname{jetLogG}$ 的坐标对应恒等式，便得到实际局部级数所需的 (B4)。本定理中的非初等输入仅为 (E2)、(E3) 及相应 $\operatorname{IP}$ 性质；从单轨道同余到平均同余的步骤已经闭合。原始形式化证明在 \texttt{fourth\_condition\_of\_pairing\_rules} 与 \texttt{biextension\_hypotheses\_of\_conditions} 中实施这一过程。
+
+\Page{指数整性的 Frobenius 判据}{III.5；Dieudonn\'e--Dwork 引理}
+设 $p\ge5$，$\mathcal O$ 是完备无分歧离散赋值环，以 $p$ 为一致化元，$K$ 是其分式域。令 $\sigma:\mathcal O\to\mathcal O$ 为 Frobenius 提升，即 $\sigma(a)\equiv a^p\pmod{p\mathcal O}$。在有限个变量的形式幂级数环中，记
+\[
+ \varphi\!\left(\sum_{\alpha}c_{\alpha}\mathbf X^{\alpha}\right)
+   =\sum_{\alpha}\sigma(c_{\alpha})\mathbf X^{p\alpha},\qquad
+ \mathfrak m=(X_1,\ldots,X_r).
+\]
+\textbf{定理 6（多变量 Dwork 判据）。} 设 $H\in\mathfrak mK[[\mathbf X]]$，则
+\begin{equation}\tag{D1}
+ \exp(H)\in1+\mathfrak m\mathcal O[[\mathbf X]]
+ \quad\Longleftrightarrow\quad
+ H-\frac1p\varphi(H)\in\mathfrak m\mathcal O[[\mathbf X]].
+\end{equation}
+\textbf{证明。} 写 $A=\exp(H)$。若 $A$ 的系数全整，则由模 $p$ 的 Frobenius 同余，
+\[
+ A(\mathbf X)^p\equiv \varphi(A)(\mathbf X)\pmod{p\mathcal O[[\mathbf X]]}.
+\]
+$\varphi(A)$ 的常数项为 $1$，因而可逆，故 $A^p/\varphi(A)\in1+p\mathfrak m\mathcal O[[\mathbf X]]$。对两边取形式对数，利用 $\log(1+pZ)\in p\mathcal O[[\mathbf X]]$（$p\ge3$），得到
+$\,pH-\varphi(H)\in p\mathfrak m\mathcal O[[\mathbf X]]$。
+
+反之，设右侧成立，令 $C=H-p^{-1}\varphi(H)\in\mathfrak m\mathcal O[[\mathbf X]]$。形式恒等式
+\begin{equation}\tag{D2}
+ A^p=\varphi(A)\exp(pC),\qquad
+ \exp(pC)\in1+p\mathfrak m\mathcal O[[\mathbf X]]
+\end{equation}
+成立。按总次数对 $A=1+\sum_{|\alpha|\ge1}a_\alpha\mathbf X^\alpha$ 的系数归纳。假设次数小于 $n$ 的系数全整。比较 (D2) 中次数为 $n$ 的系数：左端等于 $pa_\alpha$ 加上已知低次项的整系数多项式；右端仅涉及已知低次项及 $p\mathcal O$ 中的余项。当 $\alpha\notin p\mathbb N^r$ 时，低次多项式模 $p$ 为零；当 $\alpha=p\beta$ 时，其模 $p$ 等于 $a_\beta^p$，恰与 $\sigma(a_\beta)$ 同余。因此 $pa_\alpha\in p\mathcal O$，得 $a_\alpha\in\mathcal O$。归纳完成。\hfill$\square$
+
+\textbf{逐系数形式。} 若 $H=\sum_{\alpha\ne0}h_\alpha\mathbf X^\alpha$，则 (D1) 等价于
+\begin{equation}\tag{D3}
+ \begin{cases}
+ h_\alpha\in\mathcal O,&\alpha\notin p\mathbb N^r,\\[2pt]
+ h_{p\beta}-p^{-1}\sigma(h_\beta)\in\mathcal O,
+   &\alpha=p\beta,\ \beta\ne0.
+ \end{cases}
+\end{equation}
+这是对全部次数的相容同余，而非有限阶系数检验。
+
+\Page{双扩张配对规则的形式群推导}{III.5；F1、IPLem、PairRules}
+设 $F(U,V)$ 为交换的一维形式群律，其形式对数 $\ell$ 与形式指数 $e$ 满足
+\[
+ \ell(F(U,V))=\ell(U)+\ell(V),\qquad e(\ell(U))=U.
+\]
+对双变量级数 $\beta_0$，定义
+\[
+ \Phi(G,H)=\beta_0(e(G),e(H)),\qquad
+ \mathscr C_F\beta_0(U,V;W)
+ =\beta_0(F(U,V),W)-\beta_0(U,W)-\beta_0(V,W).
+\]
+记 $\beta_0^{\rm op}(U,V)=\beta_0(V,U)$。条件 $F1$ 的指数整性部分是
+\begin{equation}\tag{D4}
+ \exp\bigl(\mathscr C_F\beta_0\bigr),\quad
+ \exp\bigl(\mathscr C_F\beta_0^{\rm op}\bigr)
+ \in1+(U,V,W)\mathcal O[[U,V,W]].
+\end{equation}
+\textbf{命题 7（由 $F1$ 到配对规则）。} 若 (D4) 成立，且 $G,G',H$ 可分别写成
+\[
+ G=\ell(g),\quad G'=\ell(g'),\quad H=\ell(h),
+ \qquad g,g',h\in\mathfrak m\mathcal O[[\mathbf X]],
+\]
+则 $\mathscr D_E\Phi(G,G';H)\sim0$。若 $H'=\ell(h')$ 且 $h'\in\mathfrak m\mathcal O[[\mathbf X]]$，则 $\mathscr D_O\Phi(G;H,H')\sim0$。
+
+\textbf{证明。} 利用形式群对数与指数互逆，严格有
+\[
+ e(G+G')=F(g,g'),\qquad e(H+H')=F(h,h').
+\]
+故
+\begin{align*}
+ \mathscr D_E\Phi(G,G';H)
+ &=\beta_0(F(g,g'),h)-\beta_0(g,h)-\beta_0(g',h)\\
+ &=\mathscr C_F\beta_0(g,g';h),\\
+ \mathscr D_O\Phi(G;H,H')
+ &=\mathscr C_F\beta_0^{\rm op}(h,h';g).
+\end{align*}
+$g,g',h,h'$ 的常数项为零、系数全整，因而可在 (D4) 的整系数指数级数中代入。代入结果仍为常数项为 $1$ 的整系数级数，两个差分也都无常数项，故同属 $\mathscr J$。\hfill$\square$
+
+\textbf{积分坐标提升。} 原始形式化开发中的 $\operatorname{IP}(G)$ 是 Frobenius 型积分条件，不直接断言 $G$ 本身系数整。\texttt{integral\_part\_lemma} 建立了
+\begin{equation}\tag{D5}
+ \operatorname{IP}(G)\Longrightarrow
+ \exists g\in\mathfrak m\mathcal O[[\mathbf X]]:\ G=\ell(g).
+\end{equation}
+对 $G,G',H,H'$ 分别应用 (D5)，命题 7 即得原始 \texttt{PairRules} 的前两个同余。这里已经把所需的深层输入收束为 (D4) 与 (D5)；二者的成立分别来自一阶双扩张条件与 Frobenius 积分提升定理。
+
+\Page{三重差分与整性条件的精确形式}{III.5；椭圆曲线局部函数的系数计算}
+在实际椭圆曲线构造中，双变量级数采用形式上界的余边形式
+\[
+ \beta_0(U,V)=\phi(F(U,V))-\phi(U)-\phi(V),\qquad \phi(0)=0.
+\]
+记 $\psi(T)=\phi(e(T))$。由 $e(S+T)=F(e(S),e(T))$，立即得到
+\begin{equation}\tag{D6}
+ \Phi(S,T)=\psi(S+T)-\psi(S)-\psi(T).
+\end{equation}
+\textbf{命题 8（三重差分恒等式）。} 定义
+\[
+ \delta^3\psi(U,V,W)=
+ \psi(U+V+W)-\psi(U+V)-\psi(U+W)-\psi(V+W)
+ +\psi(U)+\psi(V)+\psi(W).
+\]
+则在独立变量下，两种配对缺口都等于同一三重差分：
+\begin{equation}\tag{D7}
+ \mathscr D_E\Phi(U,V;W)=\delta^3\psi(U,V,W),
+ \quad\mathscr D_O\Phi(U;V,W)=\delta^3\psi(U,V,W).
+\end{equation}
+若 $\psi(T)=\sum_{n\ge1}c_nT^n$，则对 $a,b,c\ge1$，
+\begin{equation}\tag{D8}
+ [U^aV^bW^c]\,\delta^3\psi
+ =\frac{(a+b+c)!}{a!b!c!}\,c_{a+b+c},
+\end{equation}
+而至少有一个指数为零的系数全部消失。
+
+\textbf{证明。} 把 (D6) 分别代入 $\mathscr D_E,\mathscr D_O$，各个二元与一元项抵消，得到相同的七项表达式。将 $\psi$ 展开并应用多项式定理，只有三个指数都为正的单项式仍然存在，系数即 (D8)。\hfill$\square$
+
+\textbf{指数整性的实质。} (D8) 给出三重差分的普通系数，但不能据此直接推出其指数整性。例如取 $p\ge5$、$\psi(T)=T^3/6$，则 $\delta^3\psi=UVW$ 虽然系数整，$\exp(UVW)$ 的 $(UVW)^p$ 项系数却是 $1/p!\notin\mathcal O$。所以真正需要检查的是 (D1) 对 $H=\delta^3\psi$ 的条件，即
+\begin{equation}\tag{D9}
+ h_\alpha-\frac1p\,[\mathbf X^\alpha]\varphi(H)\in\mathcal O
+ \qquad(\alpha\ne0).
+\end{equation}
+再将满足 $\operatorname{IP}$ 的形式坐标代入上述三重差分，就得到配对规则所需的两种具体同余。这将指数整性的研究从形式差分公式推进到了明确的 Frobenius 系数同余。
+
+\Page{Frobenius 积分条件的精确定义}{III.5；LetterShift、OddLogRelation}
+设 $p\ge5$ 为素数，$\mathcal O$ 是完备无分歧离散赋值环，以 $p$ 为一致化元，$K$ 为其分式域。设 $\sigma:\mathcal O\to\mathcal O$ 为 Frobenius 提升，即
+\[
+ \sigma(a)\equiv a^p\pmod{p\mathcal O}\qquad(a\in\mathcal O).
+\]
+令 $q=p^2$，对有限个变量的级数 $G=\sum_\alpha g_\alpha\mathbf X^\alpha$ 定义
+\[
+ \Phi(G)=\sum_\alpha\sigma^2(g_\alpha)\mathbf X^{q\alpha},\qquad
+ \mathcal I(G)=G-\frac1p\Phi(G).
+\]
+在原始 Lean 定义中，$\operatorname{IP}(G)$ 就是 $G(0)=0$ 且 $\mathcal I(G)$ 系数全整。高度二形式对数为
+\begin{equation}\tag{I1}
+ \lambda_p(T)=\sum_{j\ge0}\frac{T^{q^j}}{p^j}
+ =T+\frac{T^{p^2}}p+\frac{T^{p^4}}{p^2}+\cdots.
+\end{equation}
+\textbf{定理 9（积分坐标提升）。} 对 $G\in(\mathbf X)K[[\mathbf X]]$，下述两条件等价：
+\begin{align}\tag{I2}
+ &\mathcal I(G)\in(\mathbf X)\mathcal O[[\mathbf X]],\\[-2pt]
+ \tag{I3}
+ &\exists!\,g\in(\mathbf X)\mathcal O[[\mathbf X]]:
+ \quad G=\lambda_p(g).
+\end{align}
+唯一性来自 $\lambda_p(T)=T+O(T^q)$；它的复合逆级数在 $K[[T]]$ 中唯一存在。充分性和必要性均可由系数归纳直接证明，不需要预设 $g$ 的整性。
+
+\textbf{引理 9.1（幂次提高 $p$-进赋值）。} 若 $A,B\in\mathcal O[[\mathbf X]]$ 且 $A\equiv B\pmod p$，则对每个 $r\ge0$，
+\begin{equation}\tag{I4}
+ A^{p^r}-B^{p^r}\in p^{r+1}\mathcal O[[\mathbf X]].
+\end{equation}
+\textbf{证明。} $r=0$ 是假设。若 $A^{p^r}=B^{p^r}+p^{r+1}C$，按二项式定理取 $p$ 次幂，线性项可被 $p^{r+2}$ 整除，所有其余项亦然。归纳得证。\hfill$\square$
+
+\Page{积分坐标提升的必要性}{III.5；对数级数的 Frobenius 同余}
+\textbf{引理 9.2。} 若 $g\in(\mathbf X)\mathcal O[[\mathbf X]]$，则 $G=\lambda_p(g)$ 满足 (I2)。
+
+\textbf{证明。} 因 $\sigma(a)\equiv a^p\pmod p$，对 $a\in\mathcal O$ 再用一次 $\sigma$，有 $\sigma^2(a)\equiv a^{p^2}\pmod p$。设
+\[
+ A=g^{p^2},\qquad B=\Phi(g).
+\]
+由特征 $p$ 的多项式 Frobenius 恒等式，$A-B\in p\mathcal O[[\mathbf X]]$。将 (I1) 逐项代入 $\mathcal I$，得到精确等式
+\begin{equation}\tag{I5}
+ \mathcal I(\lambda_p(g))
+ =g+\sum_{j\ge1}\frac{A^{p^{2(j-1)}}-B^{p^{2(j-1)}}}{p^j}.
+\end{equation}
+对 $j\ge1$，由引理 9.1，分子的系数均可被 $p^{2j-1}$ 整除；因 $2j-1\ge j$，每一项都在 $\mathcal O[[\mathbf X]]$ 中。更进一步，该和式在 $\mathbf X$-进拓扑下有意义：第 $j$ 项的最低总次数随 $p^{2(j-1)}$ 趋向无穷，故每个固定次数只涉及有限多项。因为 $g(0)=0$，整个表达式常数项为零，遂得
+\[
+ \mathcal I(\lambda_p(g))\in(\mathbf X)\mathcal O[[\mathbf X]].
+\]
+\hfill$\square$
+
+\textbf{注。} 式 (I5) 说明，$\lambda_p(g)$ 自身未必系数整；它的 Frobenius 差分却必定整。不能将 $\operatorname{IP}(G)$ 误读为 $G\in\mathcal O[[\mathbf X]]$：例如取 $g=X$ 时，$\lambda_p(X)$ 的 $X^{p^2}$ 系数为 $1/p$，但 $\mathcal I(\lambda_p(X))=X$。
+
+\Page{积分坐标提升的充分性}{III.5；全次数系数归纳}
+\textbf{引理 9.3。} 若 $G(0)=0$ 且 $\mathcal I(G)$ 系数全整，则存在 $g\in(\mathbf X)\mathcal O[[\mathbf X]]$ 满足 $G=\lambda_p(g)$。
+
+\textbf{证明。} 按总次数 $n$ 递归构造多项式 $g_{<n}$，使
+\[
+ g_{<n}\in\mathcal O[\mathbf X],\quad g_{<n}(0)=0,
+ \quad R_n:=G-\lambda_p(g_{<n})\in(\mathbf X)^nK[[\mathbf X]].
+\]
+取 $g_{<1}=0$。若 $g_{<n}$ 已构造，则由引理 9.2 和假设，
+\[
+ \mathcal I(R_n)=\mathcal I(G)-\mathcal I(\lambda_p(g_{<n}))
+ \in\mathcal O[[\mathbf X]].
+\]
+由于 $R_n$ 的最低总次数至少为 $n$，而 $\Phi(R_n)$ 的最低总次数至少为 $p^2n>n$，故对所有 $|\alpha|=n$，
+\begin{equation}\tag{I6}
+ [\mathbf X^\alpha]R_n
+ =[\mathbf X^\alpha]\mathcal I(R_n)\in\mathcal O.
+\end{equation}
+置 $c_n=\sum_{|\alpha|=n}([\mathbf X^\alpha]R_n)\mathbf X^\alpha$，并令 $g_{<n+1}=g_{<n}+c_n$。由 $\lambda_p(T)=T+\sum_{j\ge1}p^{-j}T^{p^{2j}}$，在总次数不超过 $n$ 的截断上，
+\[
+ \lambda_p(g_{<n}+c_n)\equiv
+ \lambda_p(g_{<n})+c_n\pmod{(\mathbf X)^{n+1}}.
+\]
+因此 $R_{n+1}\in(\mathbf X)^{n+1}K[[\mathbf X]]$。归纳定义 $g=\lim_n g_{<n}\in(\mathbf X)\mathcal O[[\mathbf X]]$，形式幂级数的逐次系数相容保证 $\lambda_p(g)=G$。又因为 $\lambda_p$ 的线性项为 $T$，同一方程不可能有两个不同的解。\hfill$\square$
+
+由引理 9.2 和 9.3，定理 9 得证。原始 Lean 使用一般的函数方程提升定理实现 $\texttt{integral\_part\_lemma}$；以上给出了对高度二对数 (I1) 的直接系数证明。其严格前提是：$\sigma$ 在 $\mathcal O$ 上给出 Frobenius 提升且保持整环；这正对应源码中的 $\texttt{UnrOK}$。
+
+\Page{一阶双扩张条件的运输定理}{III.5；CoboundaryCommutesHomomorphism}
+设 $F$ 与 $F_E$ 是 $\mathcal O$ 上的交换形式群律，$\theta(T)\in T\mathcal O[[T]]$ 满足
+\begin{equation}\tag{F1a}
+ \theta(F(U,V))=F_E(\theta(U),\theta(V)).
+\end{equation}
+对 $\psi\in TK[[T]]$ 记
+$\operatorname{cob}_F\psi(U,V)=\psi(F(U,V))-\psi(U)-\psi(V)$。
+令 $\mathscr J_r=\{H\in(\mathbf X)K[[\mathbf X]]:\exp(H)\in1+(\mathbf X)\mathcal O[[\mathbf X]]\}$。
+
+\textbf{引理 10.1。} $\mathscr J_r$ 对加减法封闭，且若各代入级数的常数项为零、系数全整，则 $H\in\mathscr J_r$ 的代入式仍属于 $\mathscr J$。
+\textbf{证明。} 由 $\exp(H+H')=\exp(H)\exp(H')$ 及 $\exp(-H)=\exp(H)^{-1}$，前者显然；后者由整系数形式幂级数代入保持整性以及指数与代入交换得出。\hfill$\square$
+
+\textbf{定理 10（$F1$ 沿整坐标同态传递）。} 设 $\psi_E,\psi\in TK[[T]]$，并假定
+\begin{equation}\tag{F1b}
+ \psi-\psi_E\circ\theta\in\mathscr J_1.
+\end{equation}
+若 $H_E=\operatorname{cob}_{F_E}\psi_E$ 的两个三变量缺口
+\[
+ \mathscr C_{F_E}H_E(U,V;W),\quad
+ \mathscr C_{F_E}H_E^{\rm op}(U,V;W)
+\]
+均属于 $\mathscr J_3$，则 $H=\operatorname{cob}_F\psi$ 的两个对应缺口也属于 $\mathscr J_3$；此外 $H(U,0)=H(0,V)=0$。
+
+\textbf{证明。} 写 $E=\psi-\psi_E\circ\theta$。由 (F1a)，有
+\[
+ H(U,V)=H_E(\theta(U),\theta(V))+\operatorname{cob}_F E(U,V).
+\]
+第二项属于 $\mathscr J_2$，因为它是 $E(F(U,V))-E(U)-E(V)$，三个代入均为整坐标代入。对上式施加三变量的两种差分算子；第一项严格等于 $H_E$ 的相应缺口在 $\theta(U),\theta(V),\theta(W)$ 处的代入，故属于 $\mathscr J_3$。第二项经过差分后仍是 $\mathscr J_2$ 中元素的有限整坐标代入和差，故亦在 $\mathscr J_3$ 中。两种缺口的结论随之成立。最后由 $F(U,0)=U$、$F(0,V)=V$、$\psi(0)=0$ 得到消失条件。\hfill$\square$
+
+\Page{真实椭圆曲线的 $F1$：定理依赖}{III.5；FinalB、LubinTateLogIsArtinHasse}
+椭圆曲线局部参数记为 $g_2,g_3,s_2,\varepsilon$，假设
+\[
+ |g_2|_p,|g_3|_p\le1,\qquad |\varepsilon|_p=1,
+ \qquad\theta\in X\mathcal O[[X]].
+\]
+令 $F_E$ 为相应 Weierstrass 模型的形式群律，$F$ 为具有高度二对数 $\lambda_p$ 的标准形式群；$\theta$ 是二者间的整系数同态。原始源码以 $\texttt{theta\_homomorphism}$ 证明 (F1a)，并以 $\texttt{phi\_comparison}$ 给出
+\begin{equation}\tag{F1c}
+ \phi_{\rm FF}-\phi_E\circ\theta\in\mathscr J_1,
+\end{equation}
+其中 $\phi_{\rm FF}$ 含 theta/sigma 对数的正式校正，$\phi_E$ 是 Weierstrass 曲线上的对应局部函数。
+
+另一关键输入是曲线层面的双扩张积分定理 $\texttt{f1O}$：在指定的整模型、对称性及立方恒等式条件下，$\operatorname{cob}_{F_E}\phi_E$ 满足两个三变量指数整性条件。由定理 10、(F1a) 与 (F1c) 可推出
+\begin{equation}\tag{F1d}
+ F1\bigl(F,\operatorname{cob}_{F}\phi_{\rm FF}\bigr).
+\end{equation}
+这与源码 $\texttt{first\_level\_curve\_holds}$ 的证明结构相同：先用 $\texttt{f1O}$ 获取曲线层面的 $F1$，再应用 $\texttt{transport\_first\_level}$，最后送入 $\texttt{biextension\_hypotheses\_curve}$。
+
+\textbf{下一层精确证明责任。} 引理 9 与定理 10 在本文中已完成独立证明；(F1d) 对实际椭圆曲线的应用，还需要建立 $\texttt{f1O}$ 所用的立方积分公式，尤其是 $\texttt{cube}$ 与 $\texttt{parO}$ 的全系数整性。该内容是局部几何输入，而不是形式群定义本身能够推出的恒等式。
+
+\noindent{\footnotesize\color{muted}Lean 核对：\texttt{LetterShift}、
+\texttt{IpNormPowSubPowLe}、\texttt{CoboundaryCommutesHomomorphism}、
+\texttt{FinalB}、\texttt{LubinTateLogIsArtinHasse}。}
+
+\Page{Weierstrass 曲线的标准数据与整性恒等式}{III.5；CurveHyp、PhODef}
+取完备离散赋值环 $\mathcal O$，其分式域 $K$ 的特征为零，残余特征 $p\ge5$。设 $F(X,Y)\in\mathcal O[[X,Y]]$ 是交换的一维形式群律，$\ell\in XK[[X]]$ 是其正规化对数，$\iota=[-1]_F$ 为逆元，记
+\[
+ D(X,Y)=F(X,\iota(Y)),\qquad
+ \ell(F(X,Y))=\ell(X)+\ell(Y).
+\]
+令 $P$ 为 Weierstrass 函数去极点的正则部分，$\mathsf S$ 为允许乘以二次指数因子的正规化 $\sigma$ 函数。局部函数 $\phi$ 由下式唯一确定：
+\begin{equation}\tag{W1}
+ \mathsf S(\ell(T))=T\exp(-\phi(T)),\qquad \phi\in TK[[T]].
+\end{equation}
+二次指数因子不改变 $\sigma$ 的平行四边形加法公式，因为 $(u+v)^2+(u-v)^2=2u^2+2v^2$。
+
+\textbf{曲线整模型输入。} 设存在 $c_0\in K$、$\epsilon(T)\in1+T\mathcal O[[T]]$、$c(X,Y)\in\mathcal O[[X,Y]]$，且 $c(0,0)=-1$，使
+\begin{align}\tag{W2}
+ T^2\bigl(1+\ell(T)^2P(\ell(T))\bigr)
+ &=\ell(T)^2\bigl(\epsilon(T)+c_0T^2\bigr),\\[-3pt]
+ \tag{W3}
+ Y^2\epsilon(X)-X^2\epsilon(Y)
+ &=c(X,Y)F(X,Y)D(X,Y).
+\end{align}
+这是原始 Lean \texttt{CurveHyp} 的两个核心等式及整性条件。式 (W2) 在 Laurent 级数域中等价于
+\begin{equation}\tag{W4}
+ \wp(\ell(T))=\frac{\epsilon(T)}{T^2}+c_0,
+ \qquad \wp(u)=u^{-2}+P(u).
+\end{equation}
+\textbf{检验。} (W3) 的最低齐次部分是 $Y^2-X^2$，而 $F(X,Y)D(X,Y)$ 的最低齐次部分为 $X^2-Y^2$，故 $c(0,0)=-1$ 与正规化一致。此处还不能由最低次数计算推断 $c$ 的\emph{全部系数}整性；这一结论必须由真实整 Weierstrass 模型的坐标公式建立。
+
+\Page{局部 $\sigma$ 加法公式推出平行四边形整性}{III.5；AddSgStar、ParO\_of}
+设 $u=\ell(X)$，$v=\ell(Y)$，并使用 Weierstrass 加法公式
+\begin{equation}\tag{W5}
+ \frac{\mathsf S(u+v)\mathsf S(u-v)}{\mathsf S(u)^2\mathsf S(v)^2}
+ =-\bigl(\wp(u)-\wp(v)\bigr).
+\end{equation}
+令 $\Pi_\phi$ 为形式群的平行四边形差分：
+\begin{equation}\tag{W6}
+ \Pi_\phi(X,Y)=\phi(F(X,Y))+\phi(D(X,Y))-2\phi(X)-2\phi(Y).
+\end{equation}
+\textbf{命题 11（平行四边形整性）。} 在 (W1)--(W5) 的前提下，
+\begin{equation}\tag{W7}
+ \boxed{\Pi_\phi=-\log(-c),\qquad
+ \exp(\Pi_\phi)=(-c)^{-1}\in1+(X,Y)\mathcal O[[X,Y]].}
+\end{equation}
+\textbf{证明。} 将 (W1) 代入 (W5)，在 $K((X,Y))$ 的相应分式域中化简，得
+\[
+ \frac{F(X,Y)D(X,Y)}{X^2Y^2}\exp(-\Pi_\phi)
+ =-\left(\wp(\ell(X))-\wp(\ell(Y))\right).
+\]
+由 (W4) 与 (W3)，右端正好等于
+$-c(X,Y)F(X,Y)D(X,Y)/(X^2Y^2)$。由于 $K[[X,Y]]$ 是整环，且 $FD\ne0$（其最低齐次项为 $X^2-Y^2$），可以约去公共因子，得到 $\exp(-\Pi_\phi)=-c$。由 $c(0,0)=-1$，形式对数有定义，于是得到 (W7)。最后，$-c$ 是常数项为 $1$ 的整系数单位，其形式逆元也具有整系数。\hfill$\square$
+
+这一步不涉及截断：乘法、取逆及形式对数均在完备形式级数环中进行。它表明\emph{具体的几何整性证据是 $c\in\mathcal O[[X,Y]]$}，而不是仅由 $\wp$ 加法公式推断整性。
+
+\Page{四个平行四边形恒等式的立方分解}{III.5；Cube\_of、cube\_identity}
+由 $2\in\mathcal O^\times$，形式倍乘 $[2]_F(T)=F(T,T)=2T+O(T^2)$ 在 $T\mathcal O[[T]]$ 中存在唯一的整系数复合逆，记为 $[\tfrac12]_F$。取
+\begin{equation}\tag{W8}
+ B=[\tfrac12]_F(F(Y,Z)),\quad
+ C=[\tfrac12]_F(F(Y,\iota(Z))),\quad A=F(X,B).
+\end{equation}
+因此 $A,B,C$ 均为无常数项的整系数级数。
+
+\textbf{命题 12（精确立方分解）。} 若 $\phi(0)=0$，则
+\begin{equation}\tag{W9}
+ \boxed{\begin{aligned}
+ \Delta_F^3\phi(X,Y,Z)&=\Pi_\phi(A,B)-\Pi_\phi(A,C)\\[-2pt]
+ &\quad+\Pi_\phi(B,C)-\Pi_\phi(B,B),
+ \end{aligned}}
+\end{equation}
+其中
+\[
+\begin{aligned}
+ \Delta_F^3\phi={}&\phi(F(F(X,Y),Z))-\phi(F(X,Y))\\[-2pt]
+ &-\phi(F(X,Z))-\phi(F(Y,Z))\\[-2pt]
+ &+\phi(X)+\phi(Y)+\phi(Z).
+\end{aligned}
+\]
+\textbf{证明。} 在对数坐标中写 $u=\ell(X),v=\ell(Y),w=\ell(Z)$，$f=\phi\circ\ell^{-1}$，且
+$a=u+(v+w)/2$，$b=(v+w)/2$，$c=(v-w)/2$。按 (W6) 展开：
+\[
+\begin{aligned}
+ \Pi_f(a,b)&=f(u+v+w)+f(u)-2f(a)-2f(b),\\
+ \Pi_f(a,c)&=f(u+v)+f(u+w)-2f(a)-2f(c),\\
+ \Pi_f(b,c)&=f(v)+f(w)-2f(b)-2f(c),\\
+ \Pi_f(b,b)&=f(v+w)+f(0)-4f(b).
+\end{aligned}
+\]
+按照 (W9) 的符号相加，$f(a),f(b),f(c)$ 的系数均为零，剩余项恰好为 $\Delta_F^3\phi-f(0)$。由 $f(0)=0$ 得证。\hfill$\square$
+
+\Page{立方整性与真实曲线 $F1$ 的闭合位置}{III.5；f1O、first\_level\_curve\_holds}
+\textbf{定理 13（由实际曲线整性数据推出 $F1$）。} 假设 $F$ 是 $\mathcal O$ 上的交换形式群律，$2$ 可逆，$\phi$ 满足 (W1)--(W5) 及 $c\in\mathcal O[[X,Y]],\ c(0,0)=-1$。则
+\begin{equation}\tag{W10}
+ \exp(\Delta_F^3\phi)\in1+(X,Y,Z)\mathcal O[[X,Y,Z]].
+\end{equation}
+并且 $H(U,V)=\operatorname{cob}_F\phi(U,V)$ 满足
+\begin{equation}\tag{W11}
+ H(U,0)=H(0,V)=0,\quad H(U,V)=H(V,U),\quad
+ \Delta_F^{(1)}H\sim0,\quad\Delta_F^{(2)}H\sim0.
+\end{equation}
+\textbf{证明。} (W7) 给出 $\exp(\Pi_\phi)=(-c)^{-1}$ 的整系数性。对任意无常数项的整系数代入 $A,B,C$，整性仍成立。由 (W9)，
+\[
+ \exp(\Delta_F^3\phi)=
+ \frac{\exp\Pi_\phi(A,B)\,\exp\Pi_\phi(B,C)}
+ {\exp\Pi_\phi(A,C)\,\exp\Pi_\phi(B,B)}
+\]
+是整系数单位，故 (W10) 成立。由于 $F$ 可交换且 $\phi(0)=0$，余边 $H$ 在坐标轴上消失并对称。直接按定义展开其两种三变量缺口，均等于 $\Delta_F^3\phi$；由 (W10) 得到 (W11)。\hfill$\square$
+
+\textbf{在真实核中的应用。} 原始 Lean 以 $\texttt{ParO\_of}$ 证明曲线的 (W7)，再以 $\texttt{Cube\_of}$ 推出 (W10)，最后由 $\texttt{f1O}$ 合并 (W11)。本段已将从\emph{整性因子 $c$ 与 $\sigma$ 加法公式}到 $F1$ 的推导写成完整纸面证明。下文进一步在整 Weierstrass 模型上构造 $\epsilon,c$，闭合 (W2)、(W3) 的整性证明；$\wp$ 坐标匹配与 $\sigma$ 加法公式则分别追溯至源码中的 $\texttt{WpInU}$ 与 $\texttt{AddSgStar}$。
+
+\noindent{\footnotesize\color{muted}Lean 对应定理：\texttt{CurveHyp}、\texttt{ParO\_of}、\texttt{Cube\_of}、\texttt{f1O}。}
+
+\Page{整 Weierstrass 模型的形式参数}{III.5；CompInv、CurveSer、CoeffMem}
+设 $\mathcal O$ 为特征零的完整离散赋值环，其分式域为 $K$，残余特征 $p\ge5$。取 Weierstrass 方程
+\begin{equation}\tag{C1}
+ W:\quad y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6,
+ \qquad a_i\in\mathcal O.
+\end{equation}
+在无穷远点附近采用参数 $t=-x/y$ 与 $w=-1/y$，则 $x=t/w,\ y=-1/w$。代入 (C1) 并乘以 $w^3$，得到
+\begin{equation}\tag{C2}
+ w=t^3+a_1tw+a_2t^2w+a_3w^2+a_4tw^2+a_6w^3.
+\end{equation}
+\textbf{引理 14（形式曲线级数的全次数整性）。} 方程 (C2) 在 $t\mathcal O[[t]]$ 中有唯一满足 $w\in t^3\mathcal O[[t]]$ 的解。写 $w=t^3U$，则
+\begin{equation}\tag{C3}
+ U=1+a_1tU+a_2t^2U+a_3t^3U^2+a_4t^4U^2+a_6t^6U^3,
+ \quad U\in1+t\mathcal O[[t]].
+\end{equation}
+于是
+\begin{equation}\tag{C4}
+ \epsilon(t):=U(t)^{-1}=\frac{t^3}{w(t)}\in1+t\mathcal O[[t]],
+ \qquad x(t)=t^{-2}\epsilon(t).
+\end{equation}
+\textbf{证明。} (C3) 的右端除常数 $1$ 外，每一项都含 $t$。因此写 $U=1+\sum_{n\ge1}u_nt^n$ 后，比较 $t^n$ 系数，$u_n$ 只依赖 $a_i$ 及 $u_1,\ldots,u_{n-1}$，且是它们的整系数多项式。递推给出唯一 $U\in1+t\mathcal O[[t]]$。其常数项为 $1$，故有唯一整系数乘法逆，得 (C4)。例如
+\[
+ \epsilon(t)=1-a_1t-a_2t^2-a_3t^3-(a_1a_3+a_4)t^4+O(t^5).
+\]
+上述递推不需要任何级数收敛半径估计。\hfill$\square$
+
+\textbf{形式逆元。} 椭圆曲线的负元公式
+$-(x,y)=(x,-y-a_1x-a_3)$ 给出
+\begin{equation}\tag{C5}
+ \iota(t)=\frac{-t}{1-a_1t-a_3w(t)}
+ \in-t+t^2\mathcal O[[t]],\qquad x(\iota(t))=x(t).
+\end{equation}
+原始 Lean 中分别以 \texttt{wSer}、\texttt{wU}、\texttt{xS}、\texttt{iSer} 表示 $w,U,\epsilon,\iota$；(C2)--(C5) 与这些定义逐项相符。
+
+\Page{二变量整性因子的构造}{III.5；CubeTwoR、BridgeCurve}
+记 $F(T,S)\in\mathcal O[[T,S]]$ 为 (C1) 的形式加法律，满足
+$F(T,S)=T+S+O((T,S)^2)$、$F(T,\iota(T))=0$。形式群律及其逆元的整系数性可由 Weierstrass 弦切线公式在原整环上逐次构造；以下论证仅使用这些性质与 (C4)--(C5)。
+
+\textbf{引理 15（形式代入的因子定理）。} 若 $g(S)\in S\mathcal O[[S]]$，则任何 $H(T,S)\in\mathcal O[[T,S]]$ 均满足
+\[
+ H(T,S)-H(g(S),S)=(T-g(S))Q(T,S)
+\]
+且 $Q\in\mathcal O[[T,S]]$。特别地，若 $H(g(S),S)=0$，则 $T-g(S)$ 整除 $H$。
+\textbf{证明。} 对单项式应用
+$T^n-g(S)^n=(T-g(S))\sum_{j=0}^{n-1}T^{n-1-j}g(S)^j$，再按总次数逐项求和；因 $g(0)=0$，每一系数只受有限多项影响。\hfill$\square$
+
+\textbf{定理 16（整系数双变量因子）。} 设 $\mathcal O$ 为特征零整环且 $2\ne0$。在上述形式群条件下，存在唯一 $c(T,S)\in\mathcal O[[T,S]]$，满足
+\begin{equation}\tag{C6}
+ S^2\epsilon(T)-T^2\epsilon(S)
+ =c(T,S)F(T,S)F(T,\iota(S)),
+ \qquad c(0,0)=-1.
+\end{equation}
+\textbf{证明。} 记 $D(T,S)=S^2\epsilon(T)-T^2\epsilon(S)$。显然 $D(S,S)=0$，由引理15得
+\begin{equation}\tag{C7}
+ D(T,S)=(T-S)Q_1(T,S),\qquad Q_1\in\mathcal O[[T,S]].
+\end{equation}
+另一方面，由 $x(\iota(S))=x(S)$ 及 $x(t)=t^{-2}\epsilon(t)$，在 $K((S))$ 中有
+\[
+ S^2\epsilon(\iota(S))=\iota(S)^2\epsilon(S),
+ \quad\text{从而}\quad D(\iota(S),S)=0.
+\]
+将 $T=\iota(S)$ 代入 (C7)，可得
+$\bigl(\iota(S)-S\bigr)Q_1(\iota(S),S)=0$。因 $\iota(S)-S=-2S+O(S^2)$ 在整环 $\mathcal O[[S]]$ 中非零，故 $Q_1(\iota(S),S)=0$。再用引理15，得到
+\begin{equation}\tag{C8}
+ D(T,S)=(T-S)(T-\iota(S))Q_2(T,S),
+ \qquad Q_2\in\mathcal O[[T,S]].
+\end{equation}
+
+\Page{整性因子的归一化与全次数结论}{III.5；CubeTwoR 的纸面推导}
+利用 $F(\iota(S),S)=0$ 与 $F(S,\iota(S))=0$，两次应用引理15，得到
+\begin{equation}\tag{C9}
+ \begin{aligned}
+ F(T,S)&=(T-\iota(S))V_+(T,S),\\
+ F(T,\iota(S))&=(T-S)V_-(T,S),
+ \end{aligned}
+ \quad V_\pm\in1+(T,S)\mathcal O[[T,S]].
+\end{equation}
+这里 $V_\pm(0,0)=1$ 来自 $F(T,S)=T+S+O(2)$ 和 $\iota(S)=-S+O(S^2)$。故 $V_\pm$ 均为整系数单位。
+
+将 (C8)、(C9) 相除，定义
+\begin{equation}\tag{C10}
+ \boxed{\quad c(T,S):=Q_2(T,S)\bigl(V_+(T,S)V_-(T,S)\bigr)^{-1}.\quad}
+\end{equation}
+则 $c\in\mathcal O[[T,S]]$ 且满足 (C6)。由 $\epsilon(0)=1$，$D$ 的次数二齐次部分为 $S^2-T^2$；而 (C9) 的乘积最低次部分为 $(T+S)(T-S)=T^2-S^2$，所以 $c(0,0)=-1$。由于 $F(T,S)F(T,\iota(S))$ 在 $K[[T,S]]$ 中非零，(C6) 的 $c$ 也唯一。定理16得证。\hfill$\square$
+
+\textbf{推论 16.1。} $-c\in1+(T,S)\mathcal O[[T,S]]$，因而
+\begin{equation}\tag{C11}
+ (-c)^{-1}\in1+(T,S)\mathcal O[[T,S]],\qquad
+ -\log(-c)\sim0.
+\end{equation}
+\textbf{证明。} 整系数单位的乘法逆仍在原形式级数环中。由于 $\exp(-\log(-c))=(-c)^{-1}$，(C11) 恰是指数整性同余的定义。\hfill$\square$
+
+本证明针对整系数 Weierstrass 模型完成了二变量因子 $c$ 的所有次数整性，而不需要逐项计算其高次系数。Lean 中 \texttt{CubeTwoR} 的实现采用整数上的通用 Weierstrass 模型、通用二变量整除，再经系数专门化进入实际曲线；(C7)--(C10) 给出了特征零整环上的另一种直接因子分解。
+
+\Page{Weierstrass 参数与 $\wp$ 坐标的匹配}{III.5；WpInU、BridgeCurve}
+对 $p\ge5$ 的局部域，$12\in\mathcal O^\times$。设 $b_2=a_1^2+4a_2$，并取正规化 Weierstrass 对数 $\ell(t)\in tK[[t]]$、解析 Laurent 级数 $\wp(u)=u^{-2}+P(u)$。实际坐标匹配为
+\begin{equation}\tag{C12}
+ x(t)=\wp(\ell(t))-\frac{b_2}{12}.
+\end{equation}
+原始 Lean 中 \texttt{WpInU} 从 \texttt{WpShape} 推出该形式恒等式；它与 (C4) 结合给出
+\begin{align}\tag{C13}
+ \wp(\ell(t))&=\frac{\epsilon(t)}{t^2}+\frac{b_2}{12},\\[-2pt]
+ \tag{C14}
+ t^2\bigl(1+\ell(t)^2P(\ell(t))\bigr)
+ &=\ell(t)^2\Bigl(\epsilon(t)+\frac{b_2}{12}t^2\Bigr).
+\end{align}
+\textbf{证明。} (C13) 直接来自 (C4) 与 (C12)。将 $\wp(u)=u^{-2}+P(u)$ 代入 (C13)，乘以 $t^2\ell(t)^2$，逐项移项即得 (C14)。\hfill$\square$
+
+\textbf{定理 17（真实整模型满足 $\operatorname{CurveHyp}$）。} 在 (C1) 的整系数模型、形式加法律以及坐标匹配 (C12) 的条件下，取
+\[
+ \boxed{\quad ep=\epsilon=xS(W),\qquad
+ c_0=\frac{b_2}{12},\qquad
+ c\text{ 由 (C10) 确定}.\quad}
+\]
+则 $ep\in1+t\mathcal O[[t]]$，$c\in\mathcal O[[T,S]]$ 且 $c(0,0)=-1$，并且 (C14)、(C6) 同时成立；这些正是 \texttt{CurveHyp} 的四个组成条件。
+
+这项结论把 $\operatorname{CurveHyp}$ 的整性部分归约到整 Weierstrass 系数、形式群的整系数加法与取逆，以及 $\wp$ 坐标匹配。Lean 对应路径为
+\[
+ \texttt{CoeffMem}+\texttt{WpInU}+\texttt{CubeTwoR}
+ \Longrightarrow\texttt{bridgeCurve\_of}
+ \Longrightarrow\texttt{BridgeCurve}.
+\]
+其中 (C2)--(C11) 已给出独立纸面证明；下文进一步从不变微分、Laurent 方程和曲线加法律直接证明 (C12) 与 σ 加法公式，再与 (W7)--(W11) 衔接至一阶双扩张结论。
+
+\noindent{\footnotesize\color{muted}源码：CompInv.lean；CurveSer.lean；FormalGroupConstCoeffZero.lean；BridgeJ.lean；TwoTorsionU.lean。}
+
+\Page{不变微分与 Weierstrass 规范化}{III.5；WpODE、WpShape、WpInU}
+在前述整 Weierstrass 模型 (C1) 上，置
+\[
+\begin{gathered}
+ b_2=a_1^2+4a_2,\quad b_4=a_1a_3+2a_4,\quad b_6=a_3^2+4a_6,\\
+ g_2=\frac{b_2^2-24b_4}{12},\qquad
+ g_3=\frac{-b_2^3+36b_2b_4-216b_6}{216}.
+\end{gathered}
+\]
+令 $Y=2y+a_1x+a_3$，$z=x+b_2/12$。直接将曲线方程乘以 $4$ 并配方，得到
+\begin{equation}\tag{C15}
+ Y^2=4x^3+b_2x^2+2b_4x+b_6=4z^3-g_2z-g_3.
+\end{equation}
+形式参数 $t=-x/y$、$w(t)=-1/y=t^3U(t)$ 仍采用 (C2)--(C4) 的记号。曲线的不变微分为
+\begin{equation}\tag{C16}
+ \omega=\frac{dx}{2y+a_1x+a_3}=q(t)\,dt,\qquad
+ q(t)=\frac{2+tU'(t)/U(t)}{2-a_1t-a_3t^3U(t)}.
+\end{equation}
+\textbf{证明。} 由 $x=t^{-2}U^{-1}$，有
+$dx/dt=t^{-3}U^{-1}(-2-tU'/U)$，同时
+$Y=t^{-3}U^{-1}(-2+a_1t+a_3t^3U)$；两式相除即为 (C16)。
+因 $U(0)=1$ 且 $2\in\mathcal O^\times$，故 $q(t)\in1+t\mathcal O[[t]]$。\hfill$\square$
+
+\textbf{定义。} 在 $K=\operatorname{Frac}(\mathcal O)$ 内取唯一形式原函数
+\begin{equation}\tag{C17}
+ \ell(t)=\int_0^tq(v)\,dv=t+O(t^2),\qquad
+ \operatorname{Exp}(\ell(t))=t.
+\end{equation}
+这里 $\ell$ 的系数允许分母；其线性系数为 $1$，所以复合逆
+$\operatorname{Exp}(u)\in uK[[u]]$ 存在且唯一。定义
+\[
+ Z(u)=x(\operatorname{Exp}(u))+\frac{b_2}{12}\in u^{-2}+u^{-1}K[[u]].
+\]
+因 $d\ell/dt=(dx/dt)/Y$，在 Laurent 级数域中应用链式法则，得到
+\begin{equation}\tag{C18}
+ Z'(u)=Y(\operatorname{Exp}(u)),\qquad
+ Z'(u)^2=4Z(u)^3-g_2Z(u)-g_3.
+\end{equation}
+这一步将实际椭圆曲线转换为完全确定的微分方程，而不预设 $\wp$ 坐标恒等式。
+
+\Page{Laurent 微分方程的全次数唯一性}{III.5；WpShape、WpUnique 的直接证明}
+\textbf{定理 18（正规化 Laurent 解的唯一性）。} 特征零域 $K$ 上，若
+\[
+ Z(u)\in u^{-2}+u^{-1}K[[u]],\qquad
+ Z'(u)^2=4Z(u)^3-g_2Z(u)-g_3,
+\]
+则 $Z$ 唯一，且必有
+\begin{equation}\tag{C19}
+ Z(u)=u^{-2}+P(u),\quad
+ P(u)\in u^2K[[u^2]],\quad
+ [u^2]P=\frac{g_2}{20},\quad [u^4]P=\frac{g_3}{28}.
+\end{equation}
+\textbf{证明。} 先写 $Z=u^{-2}+\alpha u^{-1}+\cdots$。比较微分方程 $u^{-5}$ 的系数，左端为 $4\alpha$、右端为 $12\alpha$，故 $\alpha=0$。于是 $Z=u^{-2}+R(u)$，其中 $R\in K[[u]]$。代入方程并约去 $u^{-6}$ 主项，可逐项化为
+\begin{equation}\tag{C20}
+\begin{aligned}
+ 4uR'+12R=u^2\bigl(&g_2+g_3u^2+g_2u^2R-12R^2\\
+ &-4u^2R^3+u^2(R')^2\bigr).
+\end{aligned}
+\end{equation}
+设 $R=\sum_{n\ge0}r_nu^n$。比较 $u^n$，左端为
+$(4n+12)r_n$，右端只涉及 $r_0,\ldots,r_{n-1}$；这是因为右端各项至少有 $u^2$，含导数的平方项还有 $u^4$。由于 $\operatorname{char}K=0$，$4n+12\ne0$，故各个 $r_n$ 唯一确定。取 $n=0,1,2,4$，得 $r_0=r_1=0$、$r_2=g_2/20$、$r_4=g_3/28$。
+
+若 $Z(u)$ 满足同一方程，则 $Z(-u)$ 也满足并有相同主项；由唯一性 $Z(-u)=Z(u)$。从而 $R$ 的奇次系数全为零，(C19) 成立。\hfill$\square$
+
+\textbf{推论 18.1（\texttt{WpInU} 的直接证明）。} 用 $\wp(u)=u^{-2}+P(u)$ 表示定理18的唯一解。由 (C18)，实际曲线给出的 $Z$ 正是该解，故
+\begin{equation}\tag{C21}
+ \boxed{x(t)=\wp(\ell(t))-\frac{b_2}{12}}.
+\end{equation}
+再由 $x=t^{-2}\epsilon(t)$，得到
+\[
+ t^2\bigl(1+\ell(t)^2P(\ell(t))\bigr)
+ =\ell(t)^2\Bigl(\epsilon(t)+\frac{b_2}{12}t^2\Bigr).
+\]
+这与前述 (C12)--(C14) 完全一致。相应的 Lean 实现先证明
+\texttt{WpODE}、\texttt{WpShape}，再在 \texttt{wpInU\_of} 中将
+$\operatorname{Exp}(\ell(t))=t$ 代入 Laurent 恒等式；上面给出了不依赖该后一步的纸面证明。
+
+\Page{群加法与 $\wp$ 的两变量公式}{III.5；Weierstrass 弦切法的形式版本}
+在短 Weierstrass 坐标 $(z,Y/2)$ 下，曲线写为
+\[
+ \left(\frac Y2\right)^2=z^3-\frac{g_2}{4}z-\frac{g_3}{4}.
+\]
+设 $a=\wp(u)$、$b=\wp(v)$、$A=\wp'(u)$、$B=\wp'(v)$。取形式参数 $\ell$ 为不变微分的原函数，则形式群法则在 $u$ 坐标中成为普通加法。
+
+\textbf{引理 19（弦切加法公式）。} 在迭代 Laurent 级数域
+$K((u))((v))$ 内，有
+\begin{equation}\tag{C22}
+\begin{aligned}
+ \wp(u+v)&=-a-b+\frac{(A-B)^2}{4(a-b)^2},\\
+ \wp(u-v)&=-a-b+\frac{(A+B)^2}{4(a-b)^2}.
+\end{aligned}
+\end{equation}
+\textbf{证明。} 短 Weierstrass 曲线上的两点
+$(a,A/2)$、$(b,B/2)$ 所连直线斜率为
+$(A-B)/(2(a-b))$。把直线方程代入三次曲线，第三交点的横坐标由韦达定理等于斜率平方减去 $a+b$，即第一式。第二式将第二点替换为其逆点 $(b,-B/2)$。形式群的正规化对数将群运算送为 $u\pm v$，故这两个横坐标分别为 $\wp(u\pm v)$。分母 $a-b$ 的 $v$-主项为 $-v^{-2}$，在 $K((u))((v))$ 中可逆。\hfill$\square$
+
+由 (C22) 直接相加得
+\begin{equation}\tag{C23}
+ \wp(u+v)+\wp(u-v)
+ =-2(a+b)+\frac{A^2+B^2}{2(a-b)^2}.
+\end{equation}
+另由 (C18) 及其形式导数，
+\begin{equation}\tag{C24}
+ A^2=4a^3-g_2a-g_3,\quad
+ B^2=4b^3-g_2b-g_3,\quad
+ b''=6b^2-\frac{g_2}{2}.
+\end{equation}
+(C23)、(C24) 是下页证明规范化 $\sigma$ 加法公式所需的全部曲线数据。它们只使用三次曲线的群加法律及其形式对数，不涉及解析周期或复变量收敛性。
+
+\Page{由微分恒等式重建 $\sigma$ 加法公式}{III.5；AddSigma 的全次数证明}
+由 (C19) 的 $P\in u^2K[[u^2]]$ 定义
+\begin{equation}\tag{C25}
+ \phi(u)=-\int_0^u\!\int_0^z P(w)\,dw\,dz,\qquad
+ \Sigma(u)=u\exp\phi(u).
+\end{equation}
+因此 $\phi(0)=\phi'(0)=0$，并且
+$(\log\Sigma)''=-\wp$。该定义与 Lean 的
+\texttt{sigS $=-$prim(prim $P$)}、\texttt{sigma $=X\exp(\mathrm{sigS})$} 一致。
+
+\textbf{定理 20（形式 $\sigma$ 加法公式）。} 在 $K[[u,v]]$ 中成立
+\begin{equation}\tag{C26}
+\boxed{\begin{aligned}
+ u^2v^2\Sigma(u+v)\Sigma(u-v)
+  =\Sigma(u)^2\Sigma(v)^2\bigl(&u^2-v^2\\
+  &+u^2v^2(P(v)-P(u))\bigr).
+\end{aligned}}
+\end{equation}
+\textbf{证明。} 在 $K((u))((v))$ 内置
+\[
+ H(u,v)=\frac{\Sigma(u+v)\Sigma(u-v)}{\Sigma(u)^2\Sigma(v)^2},
+ \qquad J(u,v)=\wp(v)-\wp(u)=b-a.
+\]
+利用 $(\log\Sigma)''=-\wp$ 与 (C23)，可得
+\begin{equation}\tag{C27}
+ \frac{\partial^2}{\partial v^2}\log H
+ =2a+4b-\frac{A^2+B^2}{2(a-b)^2}.
+\end{equation}
+另一方面，利用 (C24) 计算
+\[
+ \frac{\partial^2}{\partial v^2}\log J
+ =\frac{6b^2-g_2/2}{b-a}-\frac{B^2}{(b-a)^2}.
+\]
+将 $A^2=4a^3-g_2a-g_3$、$B^2=4b^3-g_2b-g_3$ 代入，展开同分母多项式，即与 (C27) 相等。故
+$\partial_v^2\log(H/J)=0$。
+
+当 $v\to0$ 时，因 $\Sigma(v)=v+O(v^5)$、$\Sigma(u+v)\Sigma(u-v)=\Sigma(u)^2+O(v^2)$，以及 $\wp(v)=v^{-2}+O(v^2)$，有
+$H/J\in1+v^2K((u))[[v]]$。其形式对数的常数项和一次项均为零；由二阶导数为零，遂有 $H/J=1$。
+最后将 $H=J$ 乘以 $u^2v^2\Sigma(u)^2\Sigma(v)^2$，展开 $\wp(t)=t^{-2}+P(t)$，即得 (C26)。\hfill$\square$
+
+\Page{二次规范化与 $\operatorname{AddSgStar}$}{III.5；AddSgStar\_of、ParO\_of}
+令 $s_2\in K$，设
+\begin{equation}\tag{C28}
+ \Sigma_*(u)=\Sigma(u)\exp(-s_2u^2/2).
+\end{equation}
+\textbf{引理 21（二次因子严格抵消）。} 将 (C26) 中的 $\Sigma$ 全部换成 $\Sigma_*$，恒等式保持不变。
+\textbf{证明。} 左边新添的指数因子为
+\[
+ \exp\!\left[-\frac{s_2}{2}\bigl((u+v)^2+(u-v)^2\bigr)\right]
+ =\exp[-s_2(u^2+v^2)].
+\]
+右边由 $\Sigma_*(u)^2\Sigma_*(v)^2$ 添入的因子也是
+$\exp[-s_2(u^2+v^2)]$；故两侧相同。\hfill$\square$
+
+若 $P(u)=\sum_{r\ge1}p_{2r}u^{2r}$，定义
+\begin{equation}\tag{C29}
+ D_P(u,v)=\sum_{r\ge1}p_{2r}
+ \sum_{j=0}^{r-1}u^{2(r-1-j)}v^{2j}.
+\end{equation}
+则逐项运用 $u^{2r}-v^{2r}$ 的因子分解，有
+\begin{equation}\tag{C30}
+ P(u)-P(v)=(u^2-v^2)D_P(u,v).
+\end{equation}
+写 $\Sigma_*(u)=u\exp\psi_*(u)$，消去 (C26) 的公共因子 $u^2-v^2$，再使用 (C30) 得
+\begin{equation}\tag{C31}
+\boxed{\begin{aligned}
+ &\exp\bigl(\psi_*(u+v)+\psi_*(u-v)
+ -2\psi_*(u)-2\psi_*(v)\bigr)\\
+ &\qquad\qquad=1-u^2v^2D_P(u,v).
+\end{aligned}}
+\end{equation}
+因为二次项在平行四边形差分中恰好消失，(C31) 亦可由 $\phi$ 直接写出。这是 Lean 中
+\texttt{AddSigmaLog} 及 \texttt{AddSgStar} 的精确形式内容；其右端虽然是形式单位，但若 $P$ 的系数不整，并\emph{不能}由 (C31) 单独断言它在 $\mathcal O[[u,v]]$ 中整。这种整性仍需结合前述 $\operatorname{CurveHyp}$ 的因子 $c$ 作坐标转换。
+
+至此，(C18)--(C31) 将真实 Weierstrass 曲线的两项局部输入
+$\texttt{WpInU}$、$\texttt{AddSgStar}$ 补为特征零形式级数的纸面推导。与前述 $c\in\mathcal O[[T,S]]$、$\texttt{ParO\_of}$、$\texttt{Cube\_of}$ 合用，可建立曲线层面的 $F1$。全局的十一类损失 (III.138)、余体积周期 (S6) 和主不等式 (M) 并不由这些局部恒等式自动推出。
+
+\Page{第二关口：十一类局部损失的总界}{III.6，第105--109页}
+固定一个算术平移 $u$，令 $T_p\subseteq T$ 为素数 $p$ 处实际得到局部赋值下界的标签集合。写
+\[
+ \operatorname{def}(p)=
+ \sum_{j=1}^{m}\sum_{t\in T}V(j,t,p)
+ -\left(\sum_{j=1}^{m}\operatorname{gain}(j,p)-\tau(p)\right).
+\]
+局部赋值引理应用于 $T_p$，因而对被服务的地方有
+\begin{equation}\tag{E1}
+ \operatorname{def}(p)\le
+ \sum_{j=1}^{m}\sum_{t\notin T_p}V(j,t,p)
+ +m|T_p|\operatorname{loG}(p)+m\operatorname{flG}(p).
+\end{equation}
+对不提供整除收益的素数，缺口由全部 $V(j,t,p)$ 计入。
+据素数幂展开及特殊素数 $d$ 的校正，可写成
+\begin{equation}\tag{E2}
+ \sum_{t\in T}\sum_{j=1}^{m}P_{u,t,j}-G_{\rm top}
+ =2\sum_{p\in\Xi}(\log p)\operatorname{def}(p)+R_d,
+\end{equation}
+其中 $R_d$ 是原稿 (III.132) 明确规定的奇数次 $d$-幂贡献。
+
+为估计右端，须以 $\texttt{clAt}$ 的真实分支顺序分类：若 $p\notin\mathrm{drop}$，先判为 $\mathrm{served}$；否则依次判 $\mathrm{high}$、$\mathrm{second}$，余下为 $\mathrm{first}$。对 $\mathrm{served}$ 的区间限制另用 $\texttt{served\_le}$。
+被服务类用 (E1)；其余类别须分别利用轨道计数、阈值求和、素数的粗界与端点带估计。
+原稿的局部粗估计为
+\[
+ V(j,t,p)\le \frac{4a_t}{3p},
+\]
+未服务轨道的加权总量则由 III.3 的组合定理控制。除此之外，$\operatorname{loG}$、$\operatorname{flG}$、辅助素数、层级边界和胶合格取整的损失必须同时计入。
+\textbf{所需的统一结论}是
+\begin{equation}\tag{E3}
+ \begin{aligned}
+ \sum_{t\in T}\sum_{j=1}^{m}P_{u,t,j}-G_{\rm top}
+ &\le(3C+13)|T|mb,\\
+ \sum_w\lambda_we_w\operatorname{io}(w)&\le|T|mb.
+ \end{aligned}
+\end{equation}
+这里两项须在同一参数体系下成立，并与 (M) 中对所有平移 $u$ 的平均兼容。
+式 (E3) 的证明责任是对十一组局部损失逐项建立上下界，写明求和区间及常数，然后完成统一求和；局部定理 (J) 只提供这一过程的起点。
+
+\Page{十一项损失的精确结构}{III.6；WindowSettingSatisfiable}
+固定一个平移 $u$，把所有估计写在同一组参数上。为区别局部误差与总和，置
+\[
+  U=|T|mb,\qquad
+  s(x)=100K\frac{x^{4\varepsilon}}x,\qquad
+  \mathscr{D}=\sum_{\nu=1}^{11}\mathscr{D}_\nu.
+\]
+这里 $m$ 是提升数，$T$ 是标签集，$b>0$ 是单位预算，$K$ 是参数上界常数。Lean 中对应的名称依次为
+\[
+ \texttt{unitU},\quad\texttt{sg},\quad\texttt{tDetD}.
+\]
+这十一项与素数的四分类并非一一对应：分类用来控制局部缺口，而预算列表还包括取整、阶数、窄带和辅助素数的专门修正。
+\vspace{2mm}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}c p{31mm} X@{}}
+\toprule
+编号&Lean 中的预算&数学来源\\\midrule
+$1$&\texttt{tFloors}&阶乘赋值和局部整除指数的取整误差\\
+$2$&\texttt{tCp}&受控的素数 $C_p$ 局部损失\\
+$3$&\texttt{tPrLow}&低素数段的一般误差\\
+$4$&\texttt{tPrHigh}&高素数段的线性主系数及余误差\\
+$5$&\texttt{tOr}&非标准轨道及轨道长度误差\\
+$6$&\texttt{tOutD}&被服务素数上的未服务标签\\
+$7$&\texttt{tOrders}&阶数与轨道分母的统一估计\\
+$8$&\texttt{tBand}&临界窄带中的素数幂\\
+$9$&\texttt{tHigh}&高区间截断损失\\
+$10$&\texttt{tD}&特别素数 $d$ 的奇幂项\\
+$11$&\texttt{tSecondD}&被整体丢弃的第二类候选素数\\\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{精确分组。} 按照 \texttt{tDetD} 定义，第 $6$ 项取自 \texttt{tOutD}，第 $11$ 项取自 \texttt{tSecondD}，不是较旧的 \texttt{tBad} 或 \texttt{tSecondIo}。与此同时，分母指标另由 \texttt{tIoD} 计算，\emph{不在上述十一项之内}。
+
+\Page{预算的逐项表达式}{III.6；WindowSettingSatisfiable}
+沿 Lean 参数 $P$ 的记号，以下略去 $P$ 的显式参数，写 $X'=P.Xp$, $X''=P.Xpp$, $a=P.a$, $C=P.C$，并令 $T=|T|$。各项首先是精确定义，而非估计：
+\begin{align*}
+ \mathscr D_1&=2Cm fX''\bigl(N^2\log a+2(\log a)^2\bigr),\\
+ \mathscr D_2&=2CS_k\log(2a)\,mTX'',\\
+ \mathscr D_3&=2(\log4)\,mTp_0Q_1,\\
+ \mathscr D_4&=2(\log4)\,mTX'Q_2,\\
+ \mathscr D_5&=2CmT\,\ell_x a\biggl[
+  \Bigl(\frac{L_a}{k}+\frac1{K_0}\Bigr)(\log X'+\log4)
+  +\frac{2(\log(p_0-1)+1)}{p_0-1}\biggr],\\
+ \mathscr D_6&=4amT\,x^{-2+\varepsilon},\\
+ \mathscr D_7&=\frac{4amTC_{\rm ord}J_{\rm ord}}{2^{e_2}}
+  \Bigl[\log\bigl(2^{e_2}\max(Y,X'')\bigr)\Bigr]^2,\\
+ \mathscr D_8&=4amT I_b\Bigl(4\rho+\frac1{p_0}\Bigr)\log(2X'),\\
+ \mathscr D_9&=2mT\log(2X'')\bigl(a\theta^2+w''\theta\bigr),\\
+ \mathscr D_{10}&=2amT\,\frac{\log d}{d},\\
+ \mathscr D_{11}&=2amT\,x^{-9}.
+\end{align*}
+$C_{\rm ord}=P.Cord$ 是阶数平均界的常数，避免与 $C=P.C$ 混淆。其余符号是 \texttt{Par} 的参数；本页仅固定预算的准确结构，不额外宣称这些量已经满足大小条件。实际应用须以同一组 \texttt{WindowsD}、\texttt{LargeX} 约束验证全部十一项。
+
+\Page{未服务标签的加权损失}{III.3、III.6；out\_discriminant\_bound}
+对素数 $p\ge2$，若各指数系数满足 $a_t\le a$，则奇指数几何级数直接给出
+\begin{equation}\tag{L1}
+ 0\le V(j,t,p)\le a_t\sum_{r\ge0}p^{-(2r+1)}
+ =a_t\frac{p}{p^2-1}\le\frac{4a}{3p}.
+\end{equation}
+因此未服务标签在素数 $p$ 处的代价至多
+\begin{equation}\tag{L2}
+ 2\log p\sum_{j=1}^m\sum_{t\in T\setminus T_p}V(j,t,p)
+ \le\frac{8am}{3}\frac{\log p}{p}|T\setminus T_p|
+ \le4am\frac{\log p}{p}|T\setminus T_p|.
+\end{equation}
+第二个上界采取与 Lean 的 \texttt{out\_discriminant\_bound} 相同的宽松常数 $4$，用于统一后续预算。
+
+\textbf{命题 18。} 设 $\mathcal P$ 是被服务的素数集，$\mathcal R$ 是有坏轨道计数的素数集；并设
+\[
+  p\in\mathcal P,\ T\setminus T_p\ne\varnothing
+   \ \Longrightarrow\ p\in\mathcal R,
+  \quad T\setminus T_p\subseteq\{t\in T:\operatorname{Bad}(p,t)\}.
+\]
+若
+\begin{equation}\tag{L3}
+ \sum_{p\in\mathcal R}\frac{\log p}{p}
+     \#\{t\in T:\operatorname{Bad}(p,t)\}
+ \le |T|x^{-2+\varepsilon},
+\end{equation}
+则
+\begin{equation}\tag{L4}
+ 2\sum_{p\in\mathcal P}\log p
+       \sum_{j,t\notin T_p}V(j,t,p)
+ \le 4am|T|x^{-2+\varepsilon}=\mathscr D_6.
+\end{equation}
+\textbf{证明。} 按 (L2)，左边至多 $4am$ 乘以
+$\sum_{p\in\mathcal P}(\log p/p)|T\setminus T_p|$。每个 $p\in\mathcal P$ 的被遗漏集合包含于坏轨道集合；若遗漏非空，$p$ 还属于 $\mathcal R$。因 $\log p/p\ge0$，可将求和扩大到 $\mathcal R$。最后应用 (L3)。\hfill$\square$
+
+这里的 (L3) 是 III.3 的轨道组合估计；本命题已把从轨道计数到 \texttt{tOutD} 的传递完整证明，但尚需在当前实际权重及轨道数据上核实 (L3) 的输入。
+
+\Page{第二类候选与分母指标}{III.6；second\_discriminant\_bound、io\_discriminant\_bound}
+设 $\mathcal C$ 为候选素数集，$\Sigma(p)\ge0$，阈值 $\theta>0$，并定义
+\begin{equation}\tag{L5}
+ W(\theta)=\sum_{p\in\mathcal C}\frac{\log p}{p}
+ \left(2\mathbf1_{\{\Sigma(p)>\theta\}}+4\Sigma(p)\right).
+\end{equation}
+\textbf{引理 19（阈值与非负权重）。} 有
+\begin{equation}\tag{L6}
+ W(\theta)\le\left(\frac2\theta+4\right)
+   \sum_{p\in\mathcal C}\frac{\log p}{p}\Sigma(p).
+\end{equation}
+\textbf{证明。} 若 $\Sigma(p)>\theta$，则 $2\le(2/\theta)\Sigma(p)$；若没有超过阈值，则指示函数为零。故对每个素数
+$2\mathbf1_{\{\Sigma(p)>\theta\}}+4\Sigma(p)\le(2/\theta+4)\Sigma(p)$，乘以非负 $\log p/p$ 求和即得。\hfill$\square$
+
+\textbf{命题 20（两种成本共用同一平均）。} 假设第二类素数恰为 $\mathcal C$ 中满足 $\Sigma(p)>\theta$ 的被丢弃成员，并令 $m, a, T\ge0$。它们的代价满足
+\begin{equation}\tag{L7}
+  \sum_{\substack{p\in\mathcal C\\\Sigma(p)>\theta}}
+  4amT\frac{\log p}{p}\ \le 2amT\,W(\theta).
+\end{equation}
+如此外有逐素数的指标控制
+\[
+  \operatorname{io}(p)\le \frac{4amT}{p}\Sigma(p),
+\]
+则
+\begin{equation}\tag{L8}
+  \sum_{p\in\mathcal C}(\log p)\operatorname{io}(p)
+  \le amT\,W(\theta).
+\end{equation}
+\textbf{证明。} (L7) 的每个被丢弃素数在 $W$ 中贡献至少 $2\log p/p$，乘以 $2amT$ 即得。(L8) 则将指标不等式逐项乘以 $\log p\ge0$ 并求和；(L5) 中另有非负指示函数项。\hfill$\square$
+
+因此，若实际参数满足 $W(\theta)\le x^{-9}$，可同时得到
+\begin{equation}\tag{L9}
+  \text{第二类成本}\le2amTx^{-9}=\mathscr D_{11},
+  \quad\sum_p(\log p)\operatorname{io}(p)\le amTx^{-9}.
+\end{equation}
+后一个预算称 \texttt{tIoD}，\textbf{它独立于前面的十一项预算}。该阈值输入的验证依赖所选权重的均值估计、候选自由参数和 $m,|T|$ 的大小约束；(L6)--(L9) 本身已独立闭合。
+
+\Page{十一项合计及 $3C+13$ 的常数}{III.6；size\_core、joint\_discriminant\_eventually}
+固定同一组参数窗口，记 $s=s(x)$、$U=|T|mb$。在 \texttt{WindowsD} 与 \texttt{LargeX} 的条件下，Lean 对第 $1,2,3,5,6,7,8,9,10,11$ 项分别给出
+\begin{equation}\tag{L10}
+ 0\le\mathscr D_\nu\le sU
+ \qquad(\nu\in\{1,2,3,5,6,7,8,9,10,11\}),
+\end{equation}
+而第 $4$ 项保留主系数
+\begin{equation}\tag{L11}
+ \mathscr D_4\le\bigl(2(\log4)C+3s\bigr)U.
+\end{equation}
+后一式不是把高区间损失估成一个小项。实际上，由定义
+$\mathscr D_4=2(\log4)mTX'Q_2$，且参数窗口给出
+\begin{equation}\tag{L12}
+ X'Q_2\le(C+s)b,
+\end{equation}
+可得
+\[
+ \mathscr D_4\le2(\log4)(C+s)U
+ \le\bigl(2(\log4)C+3s\bigr)U,
+\]
+最后一步使用 $2\log4<3$ 及 $s\ge0$。
+
+\textbf{定理 21（十一项精确合计）。} 若 (L10)、(L11) 同时成立，且 $s\in[0,1]$、$C\ge0$，则
+\begin{equation}\tag{L13}
+ \boxed{\quad\mathscr D=\sum_{\nu=1}^{11}\mathscr D_\nu
+ \le\bigl(2(\log4)C+13s\bigr)U
+ \le(3C+13)U.\quad}
+\end{equation}
+\textbf{证明。} (L10) 恰有十个指标，求和为 $10sU$。加入 (L11)，得第一条；再由 $2\log4<3$、$0\le s\le1$、$C,U\ge0$ 得第二条。\hfill$\square$
+
+两个容易忽略的常数来源由此明确：$13=10+3$；$3C$ 来自 $2\log4<3$，\emph{不是}每项粗界的累加。(L10) 中十项的具体证明依次调用以下 Lean 引理：
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+\texttt{size\_floors\_bound}&\texttt{size\_cp\_bucket\_bound}\\
+\texttt{size\_prime\_low\_bound}&\texttt{size\_or\_bucket\_bound}\\
+\texttt{sizeOut\_core}&\texttt{size\_orders\_bucket\_bound}\\
+\texttt{size\_band\_bound}&\texttt{size\_high\_bucket\_bound}\\
+\texttt{size\_discriminant\_bound}&\texttt{sizeSecond\_core}
+\end{tabular}
+\end{center}
+第 $4$ 项使用 \texttt{size\_prime\_high\_bound}。本节独立证明了总预算组合和其中若干具体损失，不能用 (L13) 代替未逐项写出的十个参数窗口推导。
+
+\Page{从抽象预算进入算术映射}{III.6；loss\_bound、stLoss7}
+局部缺口的全局公式为
+\[
+ \sum_{t,j}P_{u,t,j}-G_{\rm top}
+ =2\sum_{p\in\Xi}(\log p)\operatorname{def}(p)+R_d.
+\]
+\texttt{loss\_bound} 所使用的原始命题并非只要求 (L13)，而是还要求实际映射的十一项局部条件与素数四分类兼容，包括各素数上的标签集 $T_p$、增益 $\operatorname{gain}$、修正 $\tau$、局部误差 $\operatorname{lo},\operatorname{fl}$、边界 $X',X''$ 以及阶数与排除标签的约束。
+
+\textbf{定理 22（损失从预算传递到主不等式）。} 假定：
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2.2em]
+\item 实际算术数据满足 \texttt{loss\_bound} 所列的局部输入及 \texttt{PrimeClassLossHypotheses}；
+\item 同一组参数满足 \texttt{WindowsD} 与 \texttt{LargeX}，并且 $0\le s\le1$；
+\item 对候选素数的 $W(\theta)$ 有 $W(\theta)\le x^{-9}$，且指标符合 (L8) 的逐素数控制。
+\end{enumerate}
+则按原始 Lean 的成本等式及 (L13)，
+\begin{equation}\tag{L14}
+ \sum_{t,j}P_{u,t,j}-G_{\rm top}
+ \le(3C+13)|T|mb.
+\end{equation}
+若进一步满足 $ax^{-9}\le b$，则
+\begin{equation}\tag{L15}
+ \sum_{p\in\mathcal C}(\log p)\operatorname{io}(p)
+ \le |T|mb.
+\end{equation}
+\textbf{证明。} 第一条通过 \texttt{loss\_bound} 将实际成本归约至 $\mathscr D$，再用 (L13)；第二条用 (L9)，得 $am|T|x^{-9}\le bm|T|$。在 Lean 的窗口中甚至有更强的 $am|T|x^{-9}\le sU$，并以 $s\le1$ 得出 (L15)。\hfill$\square$
+
+\textbf{依赖的终端。} 对应的形式化衔接为
+\[
+\begin{gathered}
+ \texttt{PrimeClassLossHypotheses}+\texttt{loss\_bound}
+ \Longrightarrow\mathscr D\text{ 控制实际素数和},\\
+ \texttt{size\_core}\Longrightarrow
+ (2\log4\,C+13s)U,\\
+ \texttt{joint\_discriminant\_eventually}
+ \Longrightarrow\text{所有充分大参数窗口上的估计},\\
+ \texttt{stLoss7}\Longrightarrow\text{实际家族的损失输入}.
+\end{gathered}
+\]
+本节的可独立核算部分是 (L1)--(L9)、(L12)--(L13) 以及由这些陈述到 (L14)--(L15) 的算术推理。十个 \texttt{size\_*} 引理的参数界、实际 \texttt{PrimeClassLossHypotheses} 的构造以及 \texttt{loss\_bound} 对映射的可应用性，在目前的短篇讲义中仍以对应的 Lean 定理为输入。
+
+\Page{三项参数窗口的共同证书}{III.6；OneLeThresholdMulPowers}
+令 $x>1$、$b>0$、$m\ge0$、$T\ge1$、$K\ge1$，且 $0<\varepsilon<1/4$。为与 Lean 的 \texttt{Par}、\texttt{Facts} 对照，置
+\begin{equation}\tag{H1}
+ U=mTb,\qquad s=100K\frac{x^{4\varepsilon}}x,
+ \qquad a=xb,\qquad X'=P.Xp,\quad X''=P.Xpp.
+\end{equation}
+所有参数与指数均取原始窗口中的同一组值。所需三项预算分别为
+\begin{align}\tag{H2}
+ \mathscr D_4&=2(\log4)mT X'Q_2,\\
+ \mathscr D_7&=\frac{4mTa C_{\rm ord}J_{\rm ord}}q\bigl[\log(qM)\bigr]^2,
+ &q&=2^{e_2},\quad M=\max(Y,X''),\nonumber\\
+ \mathscr D_8&=4mTa I_b\left(4\rho+\frac1{p_0}\right)\log(2X').\nonumber
+\end{align}
+目标是在具体窗口证书成立时逐项证明
+\begin{equation}\tag{H3}
+ \mathscr D_4\le(2C\log4+3s)U,
+ \qquad\mathscr D_7\le sU,\qquad\mathscr D_8\le sU.
+\end{equation}
+其中 $C=P.C$，且 $0\le C\le K$；$C_{\rm ord}=P.Cord$ 是另一常数，不能与 $C$ 混淆。由 $4\varepsilon<1$ 可知，对固定 $K,\varepsilon$ 而言 $s(x)\to0$，故足够大的 $x$ 满足 $s\le1$。
+
+\textbf{缩放引理。} 对 $m\ge0,T\ge1,b>0$，若 $A\le s b$，则 $mTA\le sU$；若 $A\le(C+s)b$，则
+\[
+ 2(\log4)mTA\le(2C\log4+3s)U.
+\]
+\textbf{证明。} 第一式逐项乘以 $mT\ge0$。第二式同理，并利用 $2\log4<3$ 及 $s\ge0$。\hfill$\square$
+
+以下将 \texttt{Facts} 中的正性、比较和幂次界压缩为可核对的\emph{窗口证书}。这只是把长参数表中确实用到的字段抽出，并不改变它们在原始定理中的量词顺序。
+
+\Page{高区间预算：四项剩余的精确分解}{III.6；size\_prime\_high\_bound}
+在 \texttt{OneLeThresholdMulPowers.lean} 中，展开 $Q_2$ 后的关键恒等式是
+\begin{equation}\tag{H4}
+ X'Q_2=Cb+A_1+A_2+A_3+A_4,
+\end{equation}
+其中
+\begin{equation}\tag{H5}
+ \begin{aligned}
+ A_1&=CX(\eta+S_c),&
+ A_2&=C\frac bn\ell_xw_8,\\
+ A_3&=CXt\ell_xw_8,&
+ A_4&=Xb_o.
+ \end{aligned}
+\end{equation}
+这里 $X,S,z,E$ 是 \texttt{Facts} 所引入的正参数，$S_c$ 对应 $P.Sc$，$b_o$ 对应 $P.bo$。要求以下从窗口中提取的证书：
+\begin{equation}\tag{H6}
+\begin{gathered}
+ 0\le\eta,S_c\le S,\quad 8KXS\le sb,\\
+ n\ge x^2,\quad 0\le\ell_x,w_8\le z,\quad z^2\le x^{4\varepsilon},\\
+ 0\le t\le E,\quad z^2\le x,\quad 4KExX\le sb,\\
+ 0\le b_o\le b_{\rm aux},\quad4Xb_{\rm aux}\le sb.
+\end{gathered}
+\end{equation}
+\textbf{定理 23（高区间主项及四项剩余）。} 在 (H1)、(H4)--(H6) 下，$X'Q_2\le(C+s)b$，从而第一条 (H3) 成立。
+
+\textbf{证明。} 因 $0\le C\le K$，逐项计算得
+\begin{align*}
+ 4A_1&\le 8KXS\le sb;\\
+ 4A_2&\le4Kb\frac{z^2}{x^2}
+ \le4Kb\frac{x^{4\varepsilon}}{x^2}\le sb;\\
+ 4A_3&\le4KXEz^2\le4KExX\le sb;\\
+ 4A_4&\le4Xb_{\rm aux}\le sb.
+\end{align*}
+第二行最后一步只用 $x>1$ 及 $4\le100x$。于是 $\sum_{i=1}^4A_i\le sb$，将其代入 (H4) 得 $X'Q_2\le(C+s)b$。再用缩放引理即得
+\[
+\boxed{\mathscr D_4\le\bigl(2C\log4+3s\bigr)mTb.}
+\]
+这保留了主项 $2C\log4$，没有把高区间预算错误地计入十个普通小项。\hfill$\square$
+
+\Page{阶数项：轨道分母的统一控制}{III.6；size\_orders\_bucket\_bound}
+置 $q=2^{e_2}>0$、$M=\max(Y,X'')$。此处需要的窗口证书是
+\begin{equation}\tag{H7}
+ 0\le C_{\rm ord}\le K,\quad
+ 0\le J_{\rm ord}\le z,\quad
+ q\ge x^2,\quad
+ 0\le\log(qM)\le4z,\quad
+ z^3\le x^{4\varepsilon}.
+\end{equation}
+对于实际 \texttt{Par}，$C_{\rm ord}$ 由 \texttt{first\_kind\_bound} 选择；$J_{\rm ord}$ 是低阶轨道数量参数。要特别注意 $q=2^{e_2}$ 在预算式中位于分母：若只有 $q\ge1$，下述平方根尺度的节省不能成立。
+
+\textbf{定理 24（阶数预算）。} 在 (H1)、(H2)、(H7) 下，
+\begin{equation}\tag{H8}
+ \boxed{\ \mathscr D_7\le\frac{64}{100}sU\le sU.\ }
+\end{equation}
+\textbf{证明。} 利用所有因子非负，依次估计
+\begin{align*}
+ \mathscr D_7
+ &\le4mT(xb)\frac{Kz(4z)^2}{x^2}\\
+ &=64mTb\,K\frac{z^3}{x}\\
+ &\le64mTb\,K\frac{x^{4\varepsilon}}x
+ =\frac{64}{100}sU.
+\end{align*}
+最后一步恰好使用 $s=100Kx^{4\varepsilon-1}$。无须对不同 $p$ 的阶数重新求和：所有这类贡献已归并在 $C_{\rm ord}J_{\rm ord}/q$ 的窗口预算中。\hfill$\square$
+
+\textbf{量词要求。} 在应用时须对\emph{同一}组 $m,T,a,q,M$ 证明 (H7)，而不是分别为每个素数选取不同的 $q$。Lean 在 \texttt{size\_orders\_bucket\_bound} 中通过 $\texttt{F.n2x}$、$\texttt{F.n2n}$、$\texttt{F.Joz}$ 和对 $\log(qM)$ 的拆分得到这些比较；其中 $z^3\le x^{4\varepsilon}$ 是充分大的 $x$ 的幂对数控制。
+
+\Page{窄带项：参数长度和端点控制}{III.6；size\_band\_bound}
+与阶数项不同，窄带项的损失来自同时靠近 $X'$ 的素数幂所需的窗口宽度 $\rho$ 与带数 $I_b$。这里单独采用如下证书：
+\begin{equation}\tag{H9}
+\begin{gathered}
+ 0\le I_b\le z,\qquad 0\le\rho\le x^{-2},
+ \qquad p_0\ge x^2,\\
+ 0\le\log(2X')\le2z,\qquad z^2\le x^{4\varepsilon}.
+\end{gathered}
+\end{equation}
+\textbf{定理 25（窄带预算）。} 在 (H1)、(H2)、(H9) 下，
+\begin{equation}\tag{H10}
+ \boxed{\ \mathscr D_8\le\frac{40}{100K}sU\le sU.\ }
+\end{equation}
+\textbf{证明。} $1/p_0\le x^{-2}$，故
+\begin{align*}
+\mathscr D_8
+&=4mTa I_b\left(4\rho+\frac1{p_0}\right)\log(2X')\\
+&\le4mT(xb)\cdot z\cdot5x^{-2}\cdot2z\\
+&=40mTb\frac{z^2}{x}
+\le40mTb\frac{x^{4\varepsilon}}x
+=\frac{40}{100K}sU.
+\end{align*}
+因 $K\ge1$，末项不大于 $sU$。\hfill$\square$
+
+原始形式化证明由 $\texttt{F.Ibu}$、$\rho$ 的二次幂上界、$\texttt{F.px}$、$\texttt{F.hXp}$ 及 $\texttt{F.logX}$ 获得这些比较；其中最后一项表示 $\log(2X')$ 的统一上界。上式只使用宽度和带数的乘积，不需要假设不同窄带互不重叠。窄带的\emph{实际}计数结果则已作为前置组合定理进入 $I_b$。
+
+\Page{从素数分类进入 \texttt{loss\_bound}}{III.6；SecondKindBucket、AdmissibleSchurLemma}
+为使三项预算与实际 $\operatorname{gain}$、$\tau$ 对应，须先建立 \texttt{SecondKindLoss} 的输入。它不只要求 $\mathscr D_4,\mathscr D_7,\mathscr D_8$ 的大小，还精确涉及以下数据：
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{30mm}X@{}}\toprule
+输入&实际须验证的条件\\\midrule
+素数集合与分区&$\mathcal P$ 中各 $p$ 为素数；$\mathrm{served}$ 类满足 $p\le X''$，$\mathrm{high}$ 类满足 $p>X''$\\
+系数与支持&$0\le a_t\le a(1+\theta)$，$0\le\theta\le1/2$；所有被计入的 $I_{j,t,p}$ 为奇指数，$w_{j,t,p,i}\ge w''$\\
+层级素数&特殊素数 $d\ge4$；低素数 $p<p_0$ 满足 $K_0\le p^{L_1(p)-1}$\\
+服务与丢弃&服务类具有 $T_p\subseteq T$ 及局部 $\operatorname{SizeData}_2$；非服务类所有 $j$ 的 $\operatorname{gain}(j,p)=0$ 且 $\tau(p)=0$\\
+局部误差&服务类 $\operatorname{fl}(p)\le\operatorname{flF}(p)$、$\operatorname{lo}(p)\le\operatorname{loF}(p)$\\
+全局身份&\texttt{UnitRule} 保证地方增益、素数增益、特殊素数修正和总成本是同一组数据\\\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{引理 26（奇指数局部粗界）。} 若 $p\ge2$ 且 $0\le a_t\le\frac32a$，则
+\begin{equation}\tag{H11}
+ \sum_{i\ge1,\ i\,\mathrm{odd}}\frac{a_t}{p^i}
+ =\frac{a_t p}{p^2-1}\le\frac{2a}{p}.
+\end{equation}
+\textbf{证明。} 对 $p\ge2$，$p^2/(p^2-1)\le4/3$，于是右端至多 $(3a/2)(4/(3p))=2a/p$。\hfill$\square$
+由此，对非负的实际局部系数损失 $\operatorname{askAt}$，只要其逐项不超过上式的奇素数幂总和，就有
+\begin{equation}\tag{H12}
+ 2\log p\,\operatorname{askAt}(j,t,p)
+ \le4a\frac{\log p}{p}.
+\end{equation}
+这正是 \texttt{loss\_bound} 中 $\texttt{hTop}$ 的数值来源。再结合 \texttt{UnitRule} 对全部素数分区求和，可将原始成本归并为阶乘、$C_p$、低/高素数、轨道、未服务标签、阶数、窄带、截断、特殊素数和第二类素数的十一项。
+
+\Page{窗口预算与实际算术家族的接合}{III.6；joint\_core、stLoss7}
+令 $\mathcal C$ 是候选素数，$\mathcal R$ 是坏轨道计数集合。对每个实际家族成员 $\upsilon$，除了上一页的 \texttt{SecondKindLoss} 条件，还须验证
+\begin{equation}\tag{H13}
+\begin{aligned}
+ &\sum_{p\in\mathcal C}\frac{\log p}{p}
+ (2\mathbf1_{\{\Sigma(p)>\theta\}}+4\Sigma(p))\le x^{-9},\\
+ &\sum_{p\in\mathcal R}\frac{\log p}{p}
+  \#\{t\in T:\operatorname{Bad}(p,t)\}
+ \le |T|x^{-2+\varepsilon},\\
+ &\operatorname{io}_{\upsilon}(p)
+ \le\frac{4am|T|}{p}\Sigma(p)
+ \quad(p\in\mathcal C),
+\end{aligned}
+\end{equation}
+并要求 $p$ 为第二类时属于 $\mathcal C$ 且 $\Sigma(p)>\theta$，服务类中未服务的标签只可能出现于 $\mathcal R$ 的坏轨道。这些条件连同局部十一项输入，在 Lean 中合并为 \texttt{PrimeClassLossHypotheses}。
+
+\textbf{定理 27（统一预算与实际映射）。} 对于固定的参数 $P$，若 \texttt{PrimeClassLossHypotheses}、\texttt{WindowsD} 和 \texttt{LargeX} 成立，且 $P.Cord$ 选为 \texttt{first\_kind\_bound} 所给通用常数与零的较大者，在同一参数上有 $0\le s\le1$，则每个家族成员 $\upsilon$ 满足
+\begin{equation}\tag{H14}
+\begin{aligned}
+ \operatorname{ASK}_{\upsilon}-\operatorname{Ga}_{\upsilon}
+ &\le(2C\log4+13s)U\le(3C+13)U,\\
+ \sum_{p\in\mathcal C}(\log p)\operatorname{io}_{\upsilon}(p)
+ &\le sU\le U.
+\end{aligned}
+\end{equation}
+\textbf{证明。} 在相同的参数窗口上调用 \texttt{loss\_bound}，再由坏轨道估计、第一类的阶数界与第二类阈值估计，得到
+\[
+ \operatorname{ASK}_{\upsilon}-\operatorname{Ga}_{\upsilon}
+ \le\sum_{\nu=1}^{11}\mathscr D_\nu.
+\]
+上一轮已核算其中十项小损失及合计常数；本轮定理23--25把第4、7、8项的参数比较逐项写出，故上式不超过 $(2C\log4+13s)U$。分母指标由 (H13) 和 \texttt{io\_discriminant\_bound} 进入 $\mathscr D_{\mathrm{io}}=amT x^{-9}\le sU$。最后利用 $2\log4<3$、$s\le1$。\hfill$\square$
+
+\textbf{构造层面的剩余输入。} 上述定理在明示前提下闭合。下文根据 $\texttt{loss\_setting\_family}$ 与 $\texttt{losses\_of\_small\_share\_weight}$，逐项核对所选权重、标签、轨道及 $\texttt{LinkG}$ 数据如何满足 $\texttt{PrimeClassLossHypotheses}$。\texttt{joint\_discriminant\_eventually} 保证在固定 $\varepsilon,e,K$ 后存在足够大的起点 $x_0$；这并不表示 $x_0$ 可对所有 $\varepsilon$ 统一选择。全局主不等式 (M) 还需要周期、余体积和秩等独立的算术输入。
+
+\Page{实际记录的素数损失数据}{III.6；SuppSat}
+设 $D,L,X,K,C,b_o$ 为固定的实际算术记录。原始 Lean 用 $\texttt{ldAt}(X,K,C,b_o)$ 生成损失数据，其有限素数集、候选集及标签集分别为
+\begin{equation}\tag{R1}
+\begin{aligned}
+\mathcal P&=\{p<\texttt{bndP}(L):p\text{ 素且 }\operatorname{InertK}(D,p)\},\\
+\mathcal S&=\{p<\lceil X'\rceil:\operatorname{Cand}(D,L,K,p)\},\\
+\mathcal T&=\operatorname{val}(D.\mathrm{host}.TT),\qquad
+\mathcal T_p=\operatorname{val}(\operatorname{TTP}(X,K,a,b,p)).
+\end{aligned}
+\end{equation}
+这里 $a=\operatorname{aL}(L)$，$b=\operatorname{bL}(L)$。权重 $w_{j,t,p,r}$ 来自实际的 $\operatorname{fill}$ 与 $\operatorname{partner}$，局部指数集合是
+\[
+I_{j,t,p}=\{r\in\mathbb N:r<\operatorname{Nat.log}_p((a_t)_{\mathbb N})+2,\ r\text{ 为奇数}\}.
+\]
+增益和损失项不是任意给定，而是
+\begin{equation}\tag{R2}
+g(j,p)=\begin{cases}0,&p\in L.\mathrm{drop},\\
+\operatorname{gainP}(X,K,a,b,p,j),&p\notin L.\mathrm{drop},\end{cases}
+\quad\tau(p)=\operatorname{tauP}(X,K,a,b,p).
+\end{equation}
+$\operatorname{lo}(p)=\operatorname{loG}(L,C,b_o)$，$\operatorname{fl}(p)=\operatorname{flG}(L,C)$。辅助素数 $d$ 的幂次项在字段 $\texttt{Id}$ 单独定义，不应归入普通惰性素数和。由 $\texttt{card\_lifts}$、$\texttt{card\_TTv}$ 和 $\texttt{ParTie}$，
+\begin{equation}\tag{R3}
+|J|=m,\quad|\mathcal T|=|TT|,\quad
+\operatorname{unitU}(P,|J|,|\mathcal T|)=|TT|mb.
+\end{equation}
+其中标签经 $\operatorname{val}$ 进入自然数的嵌入必须保持单射，这由原标签的定义和相应基数等式保证。
+
+\Page{四类素数的真实判别顺序}{III.6；clAt、served\_le}
+记 $\mathcal D=L.\mathrm{drop}$、$X''=L.\mathrm{sc}.X''$、$\theta=x^{-\varepsilon}$。原始 Lean 定义的精确判别式是
+\begin{equation}\tag{R4}
+\operatorname{cl}(p)=\begin{cases}
+\mathrm{served},&p\notin\mathcal D,\\
+\mathrm{high},&p\in\mathcal D,\ p>X'',\\
+\mathrm{second},&p\in\mathcal D,\ p\le X'',\
+\operatorname{Cand}(p),\ \operatorname{Sig}(p)>\theta,\\
+\mathrm{first},&\text{其余 }p\in\mathcal D .
+\end{cases}
+\end{equation}
+\textbf{引理。} 对 $p\in\mathcal P$，
+\begin{equation}\tag{R5}
+\begin{gathered}
+\operatorname{cl}(p)=\mathrm{served}\iff p\notin\mathcal D,\\
+\operatorname{cl}(p)=\mathrm{second}\Rightarrow
+ p\in\mathcal S,\quad \operatorname{Sig}(p)>\theta,\\
+\operatorname{cl}(p)\ne\mathrm{served}\Rightarrow p\in\mathcal D.
+\end{gathered}
+\end{equation}
+\textbf{证明。} 按定义中四个互斥的分支直接讨论。候选条件包含 $p<X'$，故由 $\texttt{mem\_sAt}$ 得 $p\in\mathcal S$。\hfill$\square$
+
+此处若 $p\notin\mathcal D$，分类立即返回 $\mathrm{served}$；在这些条件下还需要另外调用 $\texttt{served\_le}$ 才能证明 $p\le X''$。若 $p\in\mathcal D$，则定义给出 $g(j,p)=0$；更强的 $\tau(p)=0$ 则需 $\texttt{nonserved\_zero}$，它依赖 $\texttt{PtH.drop\_iff}$ 与 $\texttt{NoGain}$。因此不能把分类顺序当作对全部区间条件或零增益条件的证明。
+
+\Page{真实家族的十项输入}{III.6；loss\_setting\_family}
+对 $\mathcal R=\texttt{largeOrderResiduePrimes}(L)$，$\texttt{PrimeClassLossHypotheses}$ 的全部字段为：
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.3em,itemsep=3pt,topsep=3pt]
+\item $\mathcal T\ne\varnothing$，来自 $\texttt{ChosenTT}$；
+\item $p\in\mathcal P$ 为奇素数，来自 $\texttt{mem\_PsAt}$、$\texttt{two\_not\_inert}$；
+\item $\operatorname{Sig}(p)\ge0$，来自 $\texttt{Sig\_nonneg}$；
+\item $\operatorname{lhsW}(\mathcal S,\theta,\operatorname{Sig})\le x^{-9}$，来自 $\texttt{ChW\_at}$；
+\item $\sum_{p\in\mathcal R}(\log p/p)\#\{t:\operatorname{BAD}(p,t)\}\le|\mathcal T|x^{-2+\varepsilon}$，来自 $\texttt{ChBadp\_at}$；
+\item $\operatorname{io}(p)\le4|J||\mathcal T|a\operatorname{Sig}(p)/p$，来自 $\texttt{ioP\_le}$；
+\item $\texttt{ParametersHyp}$，由 $\texttt{lossHyp\_at}$ 提供实际级数与局部赋值、增益界；
+\item $\texttt{FirstHyp}$，由 $\texttt{firstHyp\_at}$ 提供第一类素数界；
+\item 第二类素数的候选与阈值条件，来自 $\texttt{second\_spec}$；
+\item 被服务素数有未服务标签时，该标签属于坏轨道，来自 $\texttt{unserved\_bad}$。
+\end{enumerate}
+这十项是源码中 $\texttt{loss\_setting\_family}$ 的构造目标。其上游输入还含 $\operatorname{PtH}$、$\operatorname{LinkG\_at}$、$\operatorname{ParTie}$ 以及正性、端点条件。其中 $\texttt{lossHyp\_at}$ 需要 $\texttt{loss\_bound\_at}$，而后者借助实际的 $\texttt{LinkG\_at}$ 给出服务地方上的增益与赋值数据；仅有组合数论预算不能替代此项。
+
+\Page{未服务标签的有限求和}{III.6；out\_discriminant\_bound}
+设 $\mathcal B_p=\{t\in\mathcal T:\operatorname{BAD}(p,t)\}$。若每个被服务素数满足
+\begin{equation}\tag{R6}
+\mathcal T\setminus\mathcal T_p\subseteq\mathcal B_p,\qquad
+\mathcal T\setminus\mathcal T_p\ne\varnothing\Rightarrow p\in\mathcal R,
+\end{equation}
+并有 $\sum_{p\in\mathcal R}(\log p/p)|\mathcal B_p|\le R$，则
+\begin{equation}\tag{R7}
+\boxed{\sum_{\substack{p\in\mathcal P\\\operatorname{cl}(p)=\mathrm{served}}}
+ 4ma\frac{\log p}{p}|\mathcal T\setminus\mathcal T_p|\le4maR.}
+\end{equation}
+\textbf{证明。} 如果差集为空，相应项为零。否则由 (R6) 有 $p\in\mathcal R$ 及 $|\mathcal T\setminus\mathcal T_p|\le|\mathcal B_p|$。由于 $\log p/p\ge0$，先在 $p$ 上求和，再乘以 $4ma\ge0$，即得。\hfill$\square$
+
+在实际数据中，$\texttt{unserved\_bad}$ 证明 (R6)，$\texttt{ChBadp\_at}$ 提供 $R=|\mathcal T|x^{-2+\varepsilon}$，故
+\begin{equation}\tag{R8}
+\mathcal D_{\mathrm{out}}\le4am|\mathcal T|x^{-2+\varepsilon}.
+\end{equation}
+被服务的素数分类与该素数处被服务的标签集合是两个不同对象，求和不得混淆。
+
+\Page{第二类与分母指标共享同一预算}{III.6；second\_discriminant\_bound、io\_discriminant\_bound}
+对 $\theta>0$，$\operatorname{Sig}(p)\ge0$，定义
+\begin{equation}\tag{R9}
+W(p)=2\mathbf1_{\{\operatorname{Sig}(p)>\theta\}}+4\operatorname{Sig}(p),\quad
+\Lambda=\sum_{p\in\mathcal S}\frac{\log p}{p}W(p).
+\end{equation}
+\textbf{引理一。} 若第二类素数都在候选集 $\mathcal S$ 内且 $\operatorname{Sig}(p)>\theta$，那么
+\begin{equation}\tag{R10}
+4amT\sum_{\operatorname{cl}(p)=\mathrm{second}}\frac{\log p}{p}
+\le2amT\Lambda.
+\end{equation}
+\textbf{证明。} 每个第二类素数均有 $W(p)\ge2$。乘以非负的 $\log p/p$，再在包含它们的集合 $\mathcal S$ 上求和。\hfill$\square$
+
+\textbf{引理二。} 若 $\operatorname{io}(p)\le4amT\operatorname{Sig}(p)/p$，则
+\begin{equation}\tag{R11}
+\sum_{p\in\mathcal S}(\log p)\operatorname{io}(p)\le amT\Lambda.
+\end{equation}
+\textbf{证明。} 由 $W(p)\ge4\operatorname{Sig}(p)$ 逐项比较即可。左侧按 $\log p$ 而不是 $\log p/p$ 加权。\hfill$\square$
+
+若 $\texttt{ChW\_at}$ 保证 $\Lambda\le x^{-9}$，两项误差分别不超过 $2amTx^{-9}$、$amTx^{-9}$。这正对应 $\texttt{tSecondD}$ 和 $\texttt{tIoD}$，无需对两项分别重新选权重。
+
+\Page{从算术记录到家族的统一估计}{III.6；joint\_discriminant\_eventually、stLoss7}
+依源码，先通过 $\texttt{first\_kind\_bound}$ 选择在家族中固定的阶数常数 $C_{\rm ord}$。对具体算术记录，得到
+\[
+\begin{gathered}
+\operatorname{PtH}+\operatorname{LinkG\_at}+\operatorname{ParTie}
++\operatorname{ChBadp\_at}+\operatorname{ChW\_at}\\
+\Downarrow\quad\texttt{loss\_setting\_family}\\
+\operatorname{PrimeClassLossHypotheses}\\
+\Downarrow\quad\texttt{joint\_discriminant\_eventually}\\
+\operatorname{ASK}-\operatorname{Ga}\le(3P.C+13)U,\quad
+\operatorname{IO}\le U.
+\end{gathered}
+\]
+其中 $U=|\mathcal T|mb$。$P.C\le K\le|K|$，故可以将右端的常数统一为 $3|K|+13$。
+
+\textbf{定理（条件性家族输送）。} 假设家族满足 $\texttt{ChosenTT}$、$\texttt{ChosenBadp}$、$\texttt{LinkG}$，并对目标成员满足 $\texttt{ChW\_at}$。则存在随固定 $\varepsilon,e,K$ 等窗口参数而定的起点 $x_0$，使 $x\ge x_0$ 时
+\begin{equation}\tag{R12}
+\boxed{\operatorname{ASK}(x,i)-\operatorname{Ga}(x,i)\le
+(3|K|+13)|T|mb,\qquad
+\operatorname{IO}(x,i)\le|T|mb.}
+\end{equation}
+\textbf{证明。} $\texttt{windows\_ev}$、$\texttt{ChosenTT}$、$\texttt{ChosenBadp}$、$\texttt{LinkG}$、$\texttt{askIsF}$ 与 $\texttt{joint\_discriminant\_eventually}$ 各自给出起点，取有限个起点的最大值。使用 (R3) 及非负性即可合并常数。$\texttt{ASK\_at}$、$\texttt{Ga\_at}$、$\texttt{IO\_at}$ 负责将抽象函数识别为同一实际记录的和式。\hfill$\square$
+
+\textbf{量词要点。} $\texttt{losses\_of\_small\_share\_weight}$ 的结果仍是带前提的 $\texttt{ChW\_at}\Rightarrow\texttt{Loss\_at}$；适当权重的存在性另由 $\texttt{chosenW\_of}$ 从 $\texttt{LinkG}$ 推出，再经 $\texttt{lossF\_of\_7W}$ 合并。此处对实际接口的核验不等于对上游 $\operatorname{PtH}$、$\operatorname{LinkG\_at}$ 或全局主不等式 (M) 作了独立纸面证明。
+
+\Page{局部格不等式的真实输入}{III.6；LinkG\_at、loss\_bound\_at}
+取同一实际算术记录 $D,L,X$，并置
+\[
+\mathcal P=\operatorname{PsAt}(L),\quad J=\operatorname{lifts}(D),
+\quad \mathcal T=\operatorname{TTv}(D),\quad m=|J|.
+\]
+令 $p\in\mathcal P$ 为服务素数，$w$ 是 $p$ 上方地方。写
+$A_{j,t,p}=L.\mathrm{vonMangoldtClassSum}(j,t,p)$，
+$\ell_p=\mathrm{loG}(L,C,b_o;p)$，
+$f_p=\mathrm{flG}(L,C;p)$。
+\textbf{命题 22（真实局部比较）。}
+若 $\mathrm{PtH}(X,K,C_r)$ 和 $\mathrm{LinkG\_at}(X,K,C,b_o)$ 成立，则
+\begin{equation}\tag{L1}
+\sum_{j\in J}\sum_{t\in L.\mathrm{TTw}(w)}
+   (A_{j,t,p}-\ell_p)-m f_p
+\le \sum_{j\in J}L.\mathrm{gain}(j,w)-L.\mathrm{tau}(w).
+\end{equation}
+\textbf{证明。} $p\in\mathcal P$ 保证惰性，$\mathrm{served}$ 的判定与
+$\mathrm{PtH}$ 的支撑条件给出 $p\le X''$ 以及 $w\in\operatorname{supp}(L)$。
+因此 $\mathrm{LinkG\_at}$ 的第三项恰适用于这一 $w$，其局部比较不等式即 (L1)。\hfill$\square$
+
+该项还要求 $0\le L.\mathrm{gain}(j,w)\le 4|\mathcal T|a/p$；
+这一增益大小界与 (L1) 是两个不同的假设。
+$\mathrm{lossHyp\_at}$ 只负责传递它们，并不重新证明真实局部格估计。
+
+\Page{奇次幂求和与标签重编号}{III.6；ask\_at、card\_TTv}
+在真实定义中
+\[
+ I_{j,t,p}=\{e:0\le e<\operatorname{Nat.log}(p,a_t)+2,\quad e\ {\rm odd}\}.
+\]
+对应 $L.\mathrm{vonMangoldtClassSum}$ 的截断奇次幂求和。
+\textbf{引理 23（奇数筛选）。}
+任给有限指标集 $I$ 与函数 $F$，有
+\[
+ \sum_{e\in I,\ e\ {\rm odd}}F(e)
+ =\sum_{e\in I}\mathbf1_{\{e\ {\rm odd}\}}F(e).
+\]
+\textbf{证明。} 按奇偶二分 $I$，偶数项在右边为零，其余项逐项相等。\hfill$\square$
+
+若 $\mathrm{PtH.fills}$ 证明真实权重与填充权重一致，
+\[
+ \omega_{j,t,p,e}
+ =\operatorname{fill}_X(j,\operatorname{partner}(p,t,e)),
+\]
+则通过相同的奇数集合及上式，逐项得到
+\begin{equation}\tag{L2}
+ \operatorname{askAt}(I_{j,t,p},a_t,p,\omega)
+ =L.\mathrm{vonMangoldtClassSum}(j,t,p).
+\end{equation}
+\textbf{引理 24（单射重编号）。} 若 $\jmath:S\hookrightarrow T$ 是有限集单射，则
+\begin{equation}\tag{L3}
+ \sum_{y\in\jmath(S)}F(y)=\sum_{x\in S}F(\jmath(x)).
+\end{equation}
+\textbf{证明。} 单射在其像上是双射，换元即得。\hfill$\square$
+源码的 $t\mapsto t.\mathrm{val}$ 正是该单射。
+$\mathrm{PtH.fills}$ 还保证服务标签集 $L.\mathrm{TTw}(w)$
+映为 $\mathrm{ldAt.TTp}(p)$；只有集合的基数相等不足以推出这一识别。
+
+\Page{局部亏量传到实际损失数据}{III.6；loss\_bound\_at、lossHyp\_at}
+定义
+\[
+ A^*_{j,n,p}=\operatorname{askAt}(I_{j,n,p},a_n,p,\omega),
+ \quad g^*_{j,p}=\operatorname{gainQ}(X,K;j,p),\quad
+ \tau^*_p=\operatorname{tauP}(X,K;p).
+\]
+\textbf{定理 25（服务素数的抽象亏量）。}
+在 (L1)、(L2)、(L3) 和 $\mathrm{PtH.fills}$ 的同一性前提下，
+$\mathrm{served}$ 类素数满足
+\begin{equation}\tag{L4}
+ \sum_{j\in J}\sum_{n\in\mathrm{ldAt.TTp}(p)}
+ (A^*_{j,n,p}-\ell_p)-m f_p
+ \le\sum_{j\in J}g^*_{j,p}-\tau^*_p .
+\end{equation}
+\textbf{证明。} $\mathrm{served}$ 意味着 $p\notin L.\mathrm{drop}$，
+故 $g^*_{j,p}=L.\mathrm{gain}(j,w)$；
+填充条件同时给出 $\tau^*_p=L.\mathrm{tau}(w)$。
+利用 (L3) 换元，再按 (L2) 逐项替换 $A^*$，
+(L4) 两端分别化为 (L1) 两端。\hfill$\square$
+
+对于非服务素数，$p\in L.\mathrm{drop}$ 使
+$g^*_{j,p}=0$；但 $\tau^*_p=0$ 还依赖
+$\mathrm{NoGain}\Rightarrow\mathrm{VV}=\varnothing$，
+对应源码中的 $\texttt{pc\_VV\_empty}$ 和
+$\texttt{nonserved\_zero}$。
+因此这一步不是仅靠素数分类定义便能完成。
+$\mathrm{ParametersHyp}$ 的其他分量还要求
+$\mathrm{UnitRule}$、指数权重、区间、损失上包络及小素数幂次条件。
+Lean 的 $\texttt{lossHyp\_at}$ 按这些分量调用
+$\texttt{side\_at}$、$\texttt{served\_le}$、$\texttt{high\_gt}$、
+$\texttt{nonserved\_zero}$ 和 $\texttt{loss\_bound\_at}$。
+
+\Page{有限地方与素数的两次换元}{III.6；Ga\_at、IO\_at、ASK\_at}
+\textbf{引理 26（纤维求和）。}
+设有限地方集 $\mathcal W$ 按残余特征 $p_w$ 分组，
+函数 $h(p)$ 在选定的 $\mathcal P$ 外为零，并设
+$\lambda_p=\sum_{w\in\mathcal W,\ p_w=p}e_w$。则
+\begin{equation}\tag{L5}
+ \sum_{w\in\mathcal W}e_wh(p_w)
+ =\sum_{p\in\mathcal P}\lambda_ph(p).
+\end{equation}
+\textbf{证明。} 有限和按 $p_w$ 的纤维划分，
+每一纤维内 $h(p_w)$ 不变，可提出内层求和，得到 (L5)。\hfill$\square$
+
+在当前算术家族中，地方权重的精确正规化取自
+$\texttt{sum\_places}$。不能将普通惯性度、分歧指数或
+$\log p$ 不加说明地互换。
+\textbf{定理 27（两个实际量的一致识别）。}
+在 $\mathrm{PtH}$ 的填充、支撑和零延拓条件下，有
+\begin{equation}\tag{L6}
+\begin{gathered}
+ \mathrm{Ga}(\mathrm{ldAt}(X,K,C,b_o);J)=L.\mathrm{Ga},\\
+ \sum_{p\in\mathrm{sAt}(L,K)}\log p\cdot \mathrm{ioP}(p)
+ =\mathrm{IOsum}(L).
+\end{gathered}
+\end{equation}
+\textbf{证明。} 第一式先以 $\mathrm{PtH.fills}$
+逐处识别真实增益与 $\mathrm{gainQ},\mathrm{tauP}$，
+再利用高区间两者为零，将地方和收缩到有限素数集，
+最终用 $\texttt{sum\_places}$ 重编号为 $\mathrm{Ga}$。
+第二式从 $\mathrm{IOsum}$ 定义出发，
+用 $\mathrm{ioP}$ 在非候选素数处为零的性质收缩支撑，
+再以同一地方-素数求和恒等式重排。
+两式对应源码中的 $\texttt{Ga\_at}$ 与 $\texttt{IO\_at}$。\hfill$\square$
+
+此处闭合的是索引、支撑与赋权保持，并不是
+$\mathrm{IO}$ 的算术上界；后者仍由局部估计及统一预算提供。
+
+\Page{局部增长估计的上游依赖}{III.6；linkG\_at\_of、LinkHyps}
+$\mathrm{LinkG\_at}$ 包含四组条件：
+(a) 局部格含入、格指数长度和空服务轨道时零损失；
+(b) 服务轨道的 $\mathrm{Sv}$ 上界；
+(c) (L1) 以及局部增益的非负性和大小界；
+(d) 服务轨道集合含入和平均 $\kappa$ 控制。
+\textbf{定理接口。}
+原始 Lean 定理 $\texttt{linkG\_at\_of}$ 在
+\[
+\begin{gathered}
+\mathrm{ParametersFill},\quad\mathrm{LatTied},\\
+\mathrm{NuDef},\quad\mathrm{LatticeLengthsAtPlace},\\
+\mathrm{AuxBlock8.Conclusion0},\\
+\mathrm{AuxBlock8.Conclusion1},\\
+\mathrm{AuxBlock8.Conclusion2},\\
+\mathrm{AuxBlock8.admG1},\\
+\mathrm{ServedGIdx},\quad\mathrm{SvBound},\quad\mathrm{NuServed}
+\end{gathered}
+\]
+及相应的非负性、格相容性条件下证明
+\[
+ \boxed{\mathrm{LinkG\_at}(X,K,4|C_0|+1,b_o).}
+\]
+其中 $\mathrm{AuxBlock8.Conclusion1}$ 提供真实局部比较，
+常数 $4|C_0|+1$ 用于将原始局部误差上包络
+$\mathrm{lo},\mathrm{fl}$ 放大到 $\mathrm{loG},\mathrm{flG}$。
+
+\textbf{命题 28（家族的条件性结论）。}
+在 $\mathrm{ChosenTT}$、$\mathrm{ChosenBadp}$、
+$\mathrm{LinkG}$ 成立，且足够大的 $x$ 处选定成员 $i$
+满足 $\mathrm{ChW\_at}$ 时，统一预算定理给出
+\begin{equation}\tag{L7}
+ \begin{aligned}
+ \mathrm{ASK}(x,i)-\mathrm{Ga}(x,i)
+ &\le(3|K|+13)|T|mb,\\
+ \mathrm{IO}(x,i)&\le |T|mb.
+ \end{aligned}
+\end{equation}
+\textbf{证明。} 合并
+$\mathrm{ChosenTT}$、$\mathrm{ChosenBadp}$、
+$\mathrm{LinkG}$、$\mathrm{askIsF}$、
+窗口与联合损失定理的有限多个起始尺度，
+并利用定理25建立服务素数的局部条件。
+经 $\texttt{loss\_setting\_family}$、
+$\texttt{joint\_discriminant\_eventually}$ 与 (L6)
+将抽象损失返回真实数据；
+最后用 $P.C\le K\le|K|$ 与预算单位非负性统一常数。\hfill$\square$
+
+该结论仍以 $\mathrm{LinkG}$ 为条件，
+而原始形式化代码的 $\texttt{linkG\_of}$ 还需要
+$\mathrm{FamilyStatementAtOwnConstants}$ 和 $\mathrm{LinkHyps}$。
+尤其 $\mathrm{AuxBlock8.Conclusion1}$ 对实际局部映射的证明，
+并未由命题22--28自动完成。这是后续独立证明应继续追溯的上游输入。
+\input{AuxBlock8_Conclusion1_proof.tex}
+
+\input{AuxBlock8_Upstream_Counts.tex}
+\Page{第三关口：余体积、周期与线性主项}{III.4、III.7，第114--128页}
+令 $\Omega_E$ 为构造中选定的统一周期。无限处 theta 核的范数和低层整格的斜率分别给出带周期的项。
+对每个位置 $\tau$，首先需要证明真实周期的嵌入平均满足
+\begin{equation}\tag{P1}
+ \operatorname{mean}_v\log\Omega_\tau(v)=\log\Omega_E.
+\end{equation}
+其次，低层整格的余体积估计须具有同一个 $\Omega_E$：
+\begin{equation}\tag{P2}
+ \sum_jl_{3,j}\le
+ \sum_{j,\tau}p_jw_{j\tau}\log\Omega_E+E_3.
+\end{equation}
+映射范数则产生
+$\sum_i h(\nu_{j\tau i})-n_{j\tau}\log\Omega_E-\log H_{j\tau}$。
+使用逐行的 hook 估计和次数恒等式
+\[
+ \sum_i h(\nu_{j\tau i})-\log H_{j\tau}
+ \le\mathbf1_{\tau\in\mathcal T}h(a_\tau)+e_{j\tau},
+ \quad n_{j\tau}=\mathbf1_{\tau\in\mathcal T}a_\tau+kw_{j\tau}+d_{j\tau},
+\]
+两侧逐项合并，得到
+\begin{equation}\tag{P3}
+\begin{aligned}
+ &p_jw_{j\tau}\log\Omega_E+
+ \sum_i h(\nu_{j\tau i})-n_{j\tau}\log\Omega_E-\log H_{j\tau}\\
+ &\ \le\mathbf1_{\tau\in\mathcal T}
+ \bigl(h(a_\tau)-a_\tau\log\Omega_E\bigr)
+ +\bigl((p_j-k)w_{j\tau}-d_{j\tau}\bigr)\log\Omega_E+e_{j\tau}.
+\end{aligned}
+\end{equation}
+这一步的代数消去是直接的；决定其精度的是 (P1)、(P2) 中周期归一化的准确性，特别是余体积所用的积分线结构、局部测度和整格指数必须与范数计算相容。
+\textbf{还需建立的两类输入}是：theta 提升的内积及特征值下界（S3），和不同层级间的斜率传递（S7）。结合逐步范数界（S1）、末端配对（S2）、局部误差（S8）及量级条件（G），才能将 (P3) 汇总为最终的无限处大小界。
+
+\Page{解析归约的终点}{II.1--II.5}
+\textbf{定理。} 固定 $\eta>0$。设对所有足够小的 $\varepsilon>0$，都存在任意大的 $Y$，并能选出在整个 $[Y,Y^{3/2}]$ 上固定的辅助素数 $q,d$；对其中每个 $x$，存在满足主不等式 (M) 的参数与格，估计 B、C 对这些参数一致成立。则 $\zeta(s)$ 在 $\Rea(s)>1/2+\eta$ 无零点。若上述性质对任意 $\eta>0$ 均成立，则黎曼猜想成立。
+
+\textbf{证明。} 取 $0<\varepsilon<\eta/C_0$，其中 $C_0$ 大于前述归一化、平移平均和特征估计所用的全部固定指数常数。由 (M) 与第16节的参数选择，得到
+\[
+ \mathcal E/B\ll_{\varepsilon}x^{1/2+C_0\varepsilon}.
+\]
+第15节的表格恒等式与估计 C 随即导出
+\[
+ R_{q,d}(x)\le C_{\varepsilon}x^{1/2+C_0\varepsilon}
+ \qquad(Y\le x\le Y^{3/2}).
+\]
+另一方面，由二次特征的恒等分解
+\[
+ G=R_{q,d}-G_{\chi_q}+G_{\chi_d}+G_{\chi_q\chi_d},
+\]
+估计 B 控制右边后三项，故对充分大的 $Y$，
+\[
+ G(x)\le C_{\varepsilon}x^{1/2+C_0\varepsilon}
+ \le x^{1/2+\eta}
+ \qquad(Y\le x\le Y^{3/2}),
+\]
+最后一步可增大 $Y$ 以吸收固定常数。由长区间单侧零点判据，$\zeta$ 在 $\Rea(s)>1/2+\eta$ 没有零点。令 $\eta\downarrow0$，结合函数方程的对称性，即得 $\RH$。\hfill$\square$
+
+\subsection*{证明链的分界}
+解析部分所使用的是 (M)、B、C 的陈述及其统一量词。算术部分所使用的是 (D1)、(D2) 对实际映射的实现，以及与 (M) 对应的完整定量界。这两组结论在主不等式处准确衔接。
+
+
+\Page{证明责任与章节对应}{II.1--II.6；III.1--III.9}
+从主不等式的构造到解析归约，全部论证须由同一套参数与同一映射链连接。下表列出十个决定性的证明环节；其中前两项及最后的解析归约在原稿中有较完整的纸面推导，其余算术输入需要与实际构造的定理逐一匹配。
+\vspace{3mm}
+\renewcommand{\arraystretch}{1.31}
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}p{7mm}p{36mm}X@{}}
+\toprule
+项&证明环节&需要建立的精确事实\\\midrule
+1&单侧零点判据&带正确量词的长区间上界 $G(x)\le x^{1/2+\varepsilon}$ 排除 $\Rea(\rho)>1/2$。\\
+2&辅助素数及 B、C&同一对 $q,d$ 适用于整个长区间；扭曲和及普通格的误差一致受控。\\
+3&真实 theta 核整性&实际核满足 (B1)--(B4)；例外单项式、标签与半径满足定理 J 的条件。\\
+4&局部赋值进入整格&子式导数的 $p$-进下界在全部相关地方正确转化为胶合格的整除指数。\\
+5&十一类损失&素数分类、未服务轨道和取整等误差共同满足 (III.138) 两项不等式。\\
+6&无穷处范数&theta 核的范数、提升内积、质量因子与特征值下界均满足 (S1)--(S3)。\\
+7&余体积与周期&真实整格满足 (S6)；积分线周期满足 (S4)，并与范数侧完全一致。\\
+8&迹公式与秩&Gram 块取得二阶矩界 (S)；可用子空间与 Bessel 配对满足 (I)、(P)。\\
+9&分母及换层&上同调长度的统一界控制分母损失；斜率换层 (S7) 与局部误差 (S8) 相容。\\
+10&主不等式装配&同一构造的权重、平均、秩和量级条件 (G) 共同推出 (M)，再由 A、B、C 推出 RH。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{3mm}
+从依赖次序看，首先是\emph{真实 theta 核的驯性范数整性与子式赋值}；其次是\emph{十一类局部损失的合计}；再次是\emph{余体积与周期归一化}。这些结论与迹公式、上同调及统一参数选择汇合，才能证明 (D1)、(D2)，并将两端精确拼接为 (M)。
+\[
+\boxed{\quad
+ \text{实际整性与局部计数}
+ \;\Longrightarrow\;(D1)
+ \qquad
+ \text{范数、周期、秩与分母}
+ \;\Longrightarrow\;(D2)
+ \quad}
+\]
+\[
+ \boxed{(D1)+(D2)\Longrightarrow(M)
+ \Longrightarrow G(x)\ll_\varepsilon x^{1/2+\varepsilon}
+ \Longrightarrow\RH.}
+\]
+\vfill
+\noindent{\color{bronze}\rule{12mm}{.7pt}}\par
+{\small\color{muted}参阅：Alpöge--Claude 证明的数学译注，第 I--III 部分及对应的形式化构造。}
+
+\end{document}

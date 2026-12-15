@@ -1,0 +1,317 @@
+% Batch 62: actual common submodule, coefficient descent and finite-height frame.
+\chapter{TopBasis 的逐级提升、唯一性及系数回缩}
+\label{ch:bk-topbasis-341}
+固定 ExistsAdicTopologicalBasisOfSpanOfStrict.lean。令 $s:S\to A$ 为环同态，
+$I\subset S$ 有限生成，$S,A$ 分别关于 $I,IA$ 完备且分离。
+设 $(b_i)_{i\in J}$ 在 $A/IA$ 上生成，$b_{i_0}=1$，且满足 strict 条件：
+对每个 $n$ 有 $m$，任意有限支撑 $a_i$ 若
+$\sum s(a_i)b_i\in I^mA$，则各 $a_i\in I^n$。
+对 $x\in A$，递归从余项 $r_n\in I^n A$ 中减去有限和
+$\sum_i s(a_{n,i})b_i$，其中 $a_{n,i}\in I^n$，令新余项属于 $I^{n+1}A$。
+存在性：把 $r_n$ 写成有限个 $I^n$ 元的像与 $A$ 元乘积之和，
+将各 $A$ 元模 $IA$ 展开即可。
+取 $c_i(x)=\sum_{n\ge0}a_{n,i}$，由 $S$ 完备性存在。
+每个精度下除有限个指标外系数均在 $I^n$；因
+$r_n=x-\sum_{k<n,i}s(a_{k,i})b_i$，得到拓扑展开
+\[
+ x=\sum_{i\in J}s(c_i(x))b_i.
+\]
+若两族均给此展开且满足上述有限支撑模幂条件，取差。
+对给定 $n$ 选 strict 所需的 $m$，用有限集包含所有模 $I^m$ 的非零系数，
+其有限和在 $I^m A$，故每个选中系数在 $I^n$；可扩大有限集包含任意指定指标。
+分离性给差为0。唯一性推出 $c_i$ 可加、$S$ 线性及 $c_i(b_j)=\delta_{ij}$。
+特别 $c=c_{i_0}$ 满足 $c(1)=1,c(s(a)x)=ac(x)$，
+给 ExistsAinfLinearRetractionBreuilKisin.lean 的真实回缩。
+实际 AinfAdicTopologicalBasisOverBreuilKisin.lean 先在 $(p,X)$
+下取剩余基及 regular pair 的 strict 性，再改用 $J=(p,E)$。
+Eisenstein 给 $X^{e}\in(p,E)$，而 $E\in(p,X)$，故两理想拓扑等价。
+保留实际 ideal_span_prime_variable_basis、strict_indep_pow_of_regular_pair、
+Ainf 完备性和剩余基的构造；本章证明的是这些条件到 TopBasis 的完整机制，
+不是对任意 $A_{\inf}$ 模型无条件断言自由性。
+
+\chapter{Period 分母清除与 OE 系数的模幂下降}
+\label{ch:bk-descent-342}
+固定 AinfUnitBoundedTeichmullerFlatDenominators.lean，记
+$A=W(\mathcal O_{\mathbb C_p^\flat})\subset W=W(\mathbb C_p^\flat)$，
+$u=\operatorname{ev}(X)=[x]$，其中 $0<|x|<1$。
+若 $a\in A$ 在 $W$ 为单位，则其第零坐标 $a_0\ne0$。
+由 valuation ring 的 Archimedean 赋值，取 $m$ 使
+$x^m=c a_0$，$c$ 整。Teichmuller 提升给
+$[c]a=u^m+pb$，$b\in A$（第零坐标之差为0）。
+令 $v=u^m$。对任意 $n\ge1$，
+\[
+ (v+pb)\sum_{j=0}^{n-1}v^{n-1-j}(-pb)^j=v^n-(-pb)^n .
+\]
+故存在 $y\in A$ 使 $u^{mn}\equiv ay\bmod p^n A$；
+$n=0$ 无条件。取 $a=\tau^{2N}$ 即真实 FlatPowDvdPerPowMod，
+所得指数仅依赖 $N,n,\tau$，不依赖格层维数。
+固定 BreuilKisinDescentCoefficientsAinfModPow.lean。
+OE 的定义给任意 $w\in OE$ 及精度 $n$，存在 $m,s$ 使
+$u^m w\equiv\operatorname{evW}(s)\bmod p^nW$。
+有限个 $w$ 可统一取最大的 $m$，乘相应 $X$ 次幂即可。
+若 $R\in M_{d,d'}(OE),z\in OE^d,a\in A^{d'}$ 且
+$z\equiv R\iota(a)\bmod p^nW$，选共同 $m$，
+$u^mR\equiv\operatorname{evW}(B)$、$u^mz\equiv\operatorname{evW}(b)$。
+由 $A\cap p^nW=p^n A$，
+$\operatorname{ev}(b)-\operatorname{ev}(B)a\in p^n A^d$。
+对各项施第341章的 $S$ 线性回缩 $c$，得
+$b-Bc(a)\in p^n S^d$。
+再评价到 $W$，消去单位 $u^m$，得到
+\[
+ z\equiv R\operatorname{evW}(c(a))\pmod{p^nW}.
+\]
+注意 $u$ 仅需在 $W$ 为单位，不需在 $A$ 为单位。
+这是实际 descentCoefficients 的完整代数证明；明确采用第341章回缩输入。
+
+\chapter{Mittag--Leffler 公共子模与极限整性}
+\label{ch:bk-common-343}
+固定 LatticeApproximationMittagLeffler.lean，采用第335章符号：
+$\Pi_nT_n\equiv T_0R_n\bmod p^nW$，其中 $T_n=F_n.T$，
+$T_0$ 可逆，$R_n$ 在 OE。对 $m\ge n$，有模 $p^m$ 右逆 $S_m$，
+即 $\Pi_m S_m\equiv I$。第326章给 $Y_n=\tau^NT_n$ 和
+$Y'_m=\tau^NT_m^{-1}$ 的整提升。省略 $\iota$ 及评价。
+对固定 $n$，第342章取 $u^c\equiv\tau^{2N}y\bmod p^nA$。
+给任意 $s\in\mathfrak S^{d'_n}$，构造整向量
+\[
+ a=yY'_m S_m\Pi_n Y_n\operatorname{ev}(s)\in A^{d'_m}.
+\]
+在 $W/p^nW$ 中，
+$T_0R_m a=\Pi_mT_m a
+=y\tau^{2N}\Pi_nT_n\operatorname{ev}(s)
+=u^cT_0R_n\operatorname{ev}(s)$。
+消去 $T_0$ 得 $R_m a\equiv R_n\operatorname{ev}(X^c s)$。
+右端在 OE，应用第342章系数下降，存在 $s'\in\mathfrak S^{d'_m}$
+使 $R_m\operatorname{ev}(s')$ 与其同余。
+这完整复原源统一公共子模条件：
+\[
+ X^c I_{n,n}\subset I_{n,m}\qquad(m\ge n),
+\]
+其中 $I_{n,m}$ 是 $R_m\operatorname{ev}(\mathfrak S^{d'_m})$
+在 $W^d/p^n$ 的像，标量 $X$ 按评价作用。
+结合第335章的过渡矩阵和第329章有限商递减稳定性，
+构造所有精度上兼容的稳定向量。
+固定 LimitVectorMemOEAndAinf.lean：若 $v\in W^d$
+对每个 $n$ 可由 $R_n\operatorname{ev}(s_n)$ 模 $p^n$ 逼近，
+则 OE 的 $p$-进闭性给 $v\in OE^d$；
+又 $\tau^NT_0v\equiv\Pi_nY_n\operatorname{ev}(s_n)\bmod p^n$。
+右边整，故第327章 $A$ 的闭性给 $\tau^NT_0v\in\iota(A^d)$。
+与第336章结合，即得到实际稳定像的整基输入；
+无需增加新的 uniform height 或随层增长的分母。
+
+\chapter{有界 period 幂推出 Kisin 系数及完整 Pre 构造}
+\label{ch:bk-kisinff-344}
+固定 ExistsPowerSeriesLiftOfPeriodPowSmulIntegralMatr.lean。
+给 $w\in OE,a\in A$ 满足 $\iota(a)=\tau^M w$。
+第337章的系数理想提供有限 $S$ 线性组合 $\lambda$，
+$\lambda(\tau^M)=p^r$。对每个 $n$ 取
+$u^m w=\operatorname{evW}(s)+p^n b$。
+乘 $\tau^M$ 后利用 $A$ 的饱和性，得
+$\operatorname{ev}(X^m)a-\tau^M\operatorname{ev}(s)\in p^n A$。
+施 $\lambda$ 得
+$X^m\lambda(a)-sp^r\in p^n S$。
+评价后消去 $u^m$，即 $\operatorname{evW}(\lambda(a))\equiv p^rw\bmod p^nW$。
+对所有 $n$，分离性得精确等式。
+由 $A$ 的 $p$ 饱和，$w$ 是 $A$ 中元素的像。
+真实 integral_witt_element_of_evaluation 给 $OE\cap\iota(A)=\operatorname{evW}(S)$；
+于是 $w$ 具有 $S$ 提升。该交集等式可在标准模型中通过剩余 Laurent 域与
+整数 tilt 的交等于 $\mathbb F_q[[X]]$、逐次除 $p$ 及 $S$ 完备性证明：
+每级选 $S$ 元匹配剩余值，余项在 $pW$ 且属于 OE 与 $A$，
+二者的 $p$ 饱和性允许除法，系数级数收敛。
+这使用第336章所列 OE 结构与剩余嵌入，不假定一般环的交集性质。
+固定 BreuilKisinBasisOfEtaleInvariantBoundedPoles.lean：
+第335--337章得到可逆 $T$，$\varphi(T)=TA_0$、$A_0A_0'=I$，
+$A_0,A_0'$ 在 OE，$\rho(g)\sigma_g T=T$ 对 FixFlat 成立，
+且 $Y=\tau^NT,Y'=\tau^NT^{-1}$ 具有整提升。
+令 $e=\operatorname{evW}(E)$，则
+\[
+ Y'\varphi(Y)=\tau^{2N}e^NA_0,\qquad
+ \varphi(Y')Y=\tau^{2N}e^NA_0'.
+\]
+左边均来自 $A$；应用刚证的标量下降逐项给
+$A,A'\in M_d(S)$，其评价分别为 $e^NA_0,e^NA_0'$。
+由评价单射，$AA'=E^{2N}I$，且 $e^N\varphi(T)=T\operatorname{evW}(A)$。
+故真实 Pre 的全部字段成立。此步骤无需重新证明实际 $\rho$ 的连续性。
+固定 ExistsEquivariantMapBreuilKisinMatrix.lean：
+对严格交织 $f$，设 $Z=T'^{-1}fT$，FixFlat 不变；
+Frobenius 方程及两侧 comatrix 给
+$Z=e^{-(N+N')}\operatorname{evW}(A_{\rm target})\varphi(Z)
+\operatorname{evW}(A_{\rm source}')$。
+源 invariant_phi_solution_mem_OE 给 $Z\in M(OE)$，
+而 $\tau^{N+N'}Z=Y'_{\rm target} fY_{\rm source}$ 整。
+故同一标量下降给 $S$ 中交织矩阵。
+源实际取更大的 $2N'+N$，上述较小指数亦由直接乘积成立。
+保留 invariant_phi_solution_mem_OE 的真实下降输入；
+不能用 FixFlat 不变单独替代它。
+
+\chapter{单层饱和 étale 格、Smith 列选择与剩余核}
+\label{ch:bk-etale-345}
+固定 ExistsIntegralWittLatticeBasis.lean。令 $O=OE$ 为以 $p$ 为素元的 DVR，
+$W$ 为完备 DVR，$O\subset W$ 且 $p$ 饱和。若
+$Y\in M_d(W)$、$\det Y=p^m v$，$v\in W^\times$，
+则 $L=\{z\in O^d:Yz\in p^m W^d\}$ 包含 $p^mO^d$。
+由 PID 理论取基矩阵 $P$，$\det P\ne0$，$Y'=p^{-m}YP$ 整。
+若 $z\in O^d$ 且 $Yz\in p^nW^d$，写
+$p^m z=p^n v^{-1}\operatorname{adj}(Y)b$，$Yz=p^nb$。
+令 $t=v^{-1}\operatorname{adj}(Y)b$，则 $p^nt\in O^d$，
+饱和性给 $t\in O^d$，且 $Yt=p^m b$，所以 $t=Pw$。
+于是 $p^mz=p^nPw$。
+若 $Y'w\in pW^d$，取 $z=Pw,n=m+1$，
+消去 $p^m P$（在分式域可逆），得 $w\in pO^d$。
+这正是实际 saturated basis 的模 $p$ 核条件，不是 $Y'$ 已在 $W$ 可逆。
+固定 IsUnitOfSaturated.lean：若 $\varphi(Y')=Y'B$ 且 $B$ 在 OE，
+行列式等式与 $\varphi(p)=p$ 给 $\det B$ 在 $W$ 为单位。
+若 $\overline{Y'}$ 奇异，需由 Frobenius 与 FixFlat 关系
+找到非零剩余核向量，其坐标在 $\overline{OE}$。
+此为 ExistsKernelVectorMemOEOfFrobeniusStable 的真实内容；
+一旦有该向量，提升到 $O^d$ 后违反上段饱和条件，故 $Y'$ 可逆。
+下一章给出核下降的代数机制，保留关键 perfect points 输入。
+固定 ExistsSmithFactorizationEtaleOEModPrimePow.lean：
+若 $Q:W^{d'}\to W^d$ 模 $p^n$ 满射，且模幂核等于 $PW^{d'}$，
+$P$ 在 $O$ 中，则对 $P$ 作 DVR Smith 分解。
+因核含 $p^nW^{d'}$，$P$ 满秩；取变基 $U\in GL_{d'}(O)$，
+使 $P W^{d'}=U\operatorname{diag}(p^{a_j})W^{d'}$。
+记 $J=\{j:a_j>0\}$。对 $j\notin J$，$(QU)_j=0\bmod p^n$。
+模 $p$ 时剩余列张成 $k^d$，故 $|J|\ge d$。
+反向若这些列有模 $p$ 关系，提升为 $v$ 支撑于 $J$，
+$QUv\in pW^d$。用模 $p^n$ 右逆 $S$，取
+$w=v-U^{-1}SQUv$，则 $QUw=0\bmod p^n$，
+且 $w\equiv v\bmod p$，所以所有 $J$ 坐标为0模 $p$。
+因此 $v=0\bmod p$，剩余列线性独立，$|J|=d$。
+取 $T_n=(QU)_J$ 可逆，$R_n=(U^{-1})_{J,*}$、$R_n'=U_{*,J}$，
+得 $Q\equiv T_nR_n\bmod p^n$，$QR_n'=T_n$。
+这完整恢复单层 Smith 选择，而不假设原 $Q$ 项在 OE。
+
+\chapter{Frobenius 核投影与双拷贝下降的真实边界}
+\label{ch:bk-kernel-346}
+固定 ExistsKernelVectorMemOEOfFrobeniusStable.lean。
+设 $C$ 为 perfect 特征 $p$ 域，$\varphi(Y)=YB$，$B$ 可逆。
+令 $L=\ker Y$。选坐标集合 $J$ 使 $L\to C^J$ 为同构，
+构造唯一投影 $Q$，其像 $L$，$J$ 行取单位坐标且非 $J$ 列为0。
+于是 $YQ=0$，$Q|_L=1$。
+由 $YB\varphi(Q)=0$ 且 $B$ 可逆、$\varphi$ 为自同构，
+$B\varphi(L)=L$。故 $B\varphi(Q)$ 张成 $L$，可选 $\Lambda$ 使
+$Q=B\varphi(Q)\Lambda$，且 $QB\varphi(Q)=B\varphi(Q)$。
+若 $\sigma$ 为 FixFlat 自同构且 $R\sigma(Y)=Y$、$R$ 可逆，
+$\sigma(Q)$ 具有相同像与标准坐标形状，故 $\sigma(Q)=Q$。
+对任意两环映射 $i_1,i_2:C\to D$，在 $\overline{OE}$ 上一致，
+且 $B$ 项在该子域，记 $Q_j=i_j(Q)$，$B_D$ 为公共像。
+标准坐标形状直接给 $Q_2Q_1=Q_2$，于是
+\[
+ Q_1-Q_2=(I-Q_2)B_D
+   \bigl(i_1(\varphi Q)-i_2(\varphi Q)\bigr)i_1(\Lambda).
+\]
+每项差 $D_j$ 因特征 $p$ 满足
+$D_j=\sum_i D_i^p c_{ij}$。
+若非平凡 $D$ 接受域映射，则目标环特征亦为 $p$；
+零环情形自动成立。这正是源 two_copies 的条件。
+固定 TiltInvariantMemReductionOfFrobeniusEquation.lean，
+以 $X^a$ 清除有限族坐标的 tilt 分母，将上述等式运输到
+$R_0=\mathbb F_q[[X]]\subset A_0=\mathcal O_{\mathbb C_p^\flat}$ 的两拷贝。
+源还需要 exists_fixFlat_of_tilt_maps_agree，保证相应完备 perfect
+valuation ring 上两点的限制差由 FixFlat 元解释。
+固定 DescentOfPointsKilled.lean：在 $B=A_0\otimes_{R_0} A_0$ 中
+令 $U=X$ 的公共像，$D_i=x_i\otimes1-1\otimes x_i$。
+平坦性（DVR 上无扭）使 $U$ 正则；
+在 $B[1/U]$ 应用两拷贝等式、有限清分母，得
+$U^hD_j=\sum_iD_i^p c'_{ij}$。
+实际 dvd_all_pow_of_frobenius_eq_killed_by_perfect_points 使用
+perfect valuation points 上的消失，推出 $U^n\mid D_j$ 对任意 $n$。
+这一关键点检测定理本批未独立证明。
+若已取得该结论，施线性回缩
+$A_0\otimes A_0\to A_0,\ a\otimes b\mapsto\operatorname{pr}(a)b$，
+得到 $x_j-\operatorname{pr}(x_j)\in X^n A_0$ 对任意 $n$；
+分离性给 $x_j\in R_0$，从而原 $Q$ 项属于 $\overline{OE}$。
+非零核取 $Q$ 非零列，完成第345章的条件式核下降。
+固定 InvariantPhiSolutionMemOE.lean 的逐次提升：
+若 $x=C\varphi(x)+b$，$C,b$ 在 OE、$x$ FixFlat 不变，
+且剩余下降给 $\bar x\in\overline{OE}$，选 OE 提升 $v$，
+令 $x'=(x-v)/p$，则
+$x'=C\varphi(x')+b'$，$b'=(C\varphi(v)+b-v)/p\in OE$（饱和性）。
+$x'$ 仍 FixFlat 不变；迭代并用 OE 闭性得 $x\in OE$。
+这恢复上章交织矩阵所需的 $p$-进提升，保留真实剩余下降
+（含非齐次项）及 perfect points 的关键输入，不以此取代它。
+
+\chapter{Semistable seed 的闭模、行列式与有限高度}
+\label{ch:bk-seed-347}
+固定 SemistableSeedModuleLAdicClosed.lean。实际 seed 在解析圆盘环
+$D_A,D_S$ 给矩阵 $W_s,W_s'$，$W_sW_s'=\tau^{2n}I$（经嵌入），
+以及相容圆盘映射 $j:D_S\to D_A$。
+定义 $M=\{y\in A^d:\exists x\in D_S^d,\ W_sj(x)=i_A(y)\}$。
+真实 IsDiscMap.unique 使一个这样的 $j$ 即等价于源的全称要求。
+加法和 $S$ 数乘封闭；$p$ 在圆盘环中为单位，故 $py\in M\Rightarrow y\in M$。
+置 $V=\det(W_s')\operatorname{adj}(W_s)$，则 $VW_s=\tau^{2nd}I$。
+第337章对 $\tau^{2nd}$ 的系数理想，配合真实圆盘系数扩张 $c_D$，
+给线性映射 $\Lambda_D$，满足
+$\Lambda_D(\tau^{2nd}j(x))=p^r x$。
+故在像上有连续左逆 $x=p^{-r}\Lambda_D(VW_sj(x))$，
+其连续性来自圆盘系数有界、有限线性组合与矩阵乘法。
+映射 $G(z)=W_sj(p^{-r}\Lambda_D(Vz))$ 在像上为恒等。
+若 $y_k\in M$ 与 $y$ 模 $p^k A$ 同余，
+真实 norm_toDisc_natPow_mul_le 给 $i_A(y_k)\to i_A(y)$，
+连续性给 $G(i_A(y))=i_A(y)$，于是 $y\in M$。
+此为真实闭模证明，非将 $D_A$ 中任意闭像假定为紧集。
+固定 ExistsBoundedSemistablePeriodsNullFamily.lean：真实递推构造
+$v_i=p^k W_s j(c_D(i,W_s'))$ 的整提升，满足
+$\sum_i v_i b_i=p^k\tau^{2n}I$。
+给定这个收敛展开，所有列的 $W$ 分式域张成必须为全空间：
+否则存在非零行泛函消去全部列，在真实圆盘展开中同样消去其和，
+与非零标量单位阵矛盾（可先在 $A$ 分式域清分母；
+$A\hookrightarrow W$ 与圆盘嵌入均单射）。
+故选 $d$ 列给 $Y_1$ 非零行列式。源还用
+semistablePeriod_frobenius_rational_over_kisinRing 与
+semistable_periods_rational_in_columns 给 OE 有界容纳；
+第345章饱和格与第346章剩余核下降给可逆基；
+第336章自由基提升给 $Y\in M_d(A)$，在 $W$ 可逆。
+源 semistablePeriod_span_frobenius_stable 给 $\varphi(Y)=Y\operatorname{ev}(A_1)$，
+并有 $YS'=p^k\tau^M I$（实际 semistablePeriod_pow_dvd_by_basis_ainf）。
+固定 ExistsFrobeniusMatrixMulEqEPowOfPeriod.lean：
+取行列式及 Frobenius，
+\[
+ \operatorname{ev}(\det A_1)\det(Y)\varphi(\det S')
+ =\operatorname{ev}(p^{kd}E^{Md})\tau^{Md}.
+\]
+施第337章选出的线性系数组合，$\lambda(\tau^{Md})=p^r$，
+得到 $\det A_1\mid p^{kd+r}E^{Md}$ 在 $S$ 成立。
+由 $\varphi(Y)$ 与 $Y$ 均在 $W$ 可逆，$\operatorname{evW}(\det A_1)$
+为单位，故 $p\nmid\det A_1$。$p$ 是 $S$ 素元，逐次消去
+$p^{kd+r}$ 得 $\det A_1\mid E^{Md}$。
+取 $A_1'=(E^{Md}/\det A_1)\operatorname{adj}(A_1)$，
+则 $A_1A_1'=E^{Md}I$，精确高度指数 $b=Md$。
+固定 ExistsBreuilKisinBasisOfSemistablePeriods.lean：
+设 $T=\tau^{-n}Y$，由 period 方程
+$e^n\varphi(T)=T\operatorname{evW}(A_1)$。
+源取 $N=n+b$、$A=E^b A_1,A'=E^{2n}A_1'$，
+得到 $AA'=E^{2N}I$ 和 $e^N\varphi(T)=T\operatorname{evW}(A)$。
+对 FixFlat，真实 seed 的 Galois 律
+$\tau^n\rho(g)\sigma(Y)=\sigma(\tau)^nY$ 给 $\rho(g)\sigma(T)=T$。
+故 Pre 构造成立；实际 $Z$ 的圆盘可逆性由
+semistable_disc_period_basis_isUnit 提供。
+SemistablePeriodsBreuilKisinGaloisStable.lean 又用解析 cocycle 的
+Frobenius 方程、bounded 及饱和性将 $p^k$ 整 cocycle 除回整 $A$，
+最后给 Frame。仍需真实圆盘 bounded theorem、seed 的 period 产生、
+rational-in-columns、Frobenius 稳定和初始 IsDR/IsCr 比较。
+本章的结论是明确输入下闭模、有限高度和 Pre 的纸面机制，
+而不是整个初始 frame 已独立构造。
+
+\chapter{闭性代数链验收与真正的几何下降义务}
+\label{ch:bk-audit-348}
+本批实质补齐：
+TopBasis 的一般提升及回缩、period 分母清除、系数下降、
+ML 公共子模、limitVector 整性、period 幂推出 Kisin 系数、
+目标 Pre 构造、单层饱和格与 Smith 列选择、剩余核投影及双拷贝恒等式、
+seed 闭模与 determinant 有限高度。
+与第325--340章拼合，格塔后段的共轭、IsBeta、晶体 defect 与
+Frobenius section 已具有明确的代数证明链。
+仍不能将 ClosedOfCover 全部视为独立重构完成：
+真实 TopBasis 的 regular pair/剩余基、OE 结构、perfect points
+的 all-powers 检测、FixFlat 点匹配、初始 semistable seed 的解析 recurrence
+及有界性、实际 invariant lift 和 period ring 比较仍须审计。
+本轮已定位 DescentOfPointsKilled.lean 的真实转引
+dvd_all_pow_of_frobenius_eq_killed_by_perfect_points，
+下一批应追查其精确数学证明，尤其不能由 $D\subset D^{[p]}$ 的形式关系
+直接推出 $D=0$（域中的非零单位即反例）。
+还需追查权一几何、HTRichEx 的实际构造、严格 Siegel--Weil 局部首项、VWin。
+未找到的 KisinFullFaithful.lean 路径未计入已读；
+真实路径为 ExistsPowerSeriesLiftOfPeriodPowSmulIntegralMatr.lean。
+第211章等秩反例保留，不确认其最终传递依赖。
+未执行独立 Lean kernel replay 或 XeLaTeX 全量编译，GRH 尚未独立闭合。

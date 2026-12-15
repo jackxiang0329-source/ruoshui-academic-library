@@ -1,0 +1,283 @@
+% Batch 53: nonvacuous triples, local guards, actual theta nonvanishing and geometric entry.
+\chapter{受限局部对应的实际 Good 守卫}
+\label{ch:guard-269}
+固定源 CharPolOfInert.lean（blob f94dfe5b29e18a478babc1c575faa4c008db9470）
+的 dz_of_cusp 并未假设全 LLC 满射。它使用有限标签集合 Lab 与固定 Frobenius
+行列式的 TameSet 之间的计数，以及目标 Good 时的单射。
+数学机制如下。设 $K\simeq\mathbb Q_g$、$n>0$，固定非零 Frobenius 行列式 $b$。
+每个 tame 不可约 $n$ 维 Weil 表示的惯性作用因有限循环商而半单，
+Frobenius 传递作用于其不同特征空间；各空间维数相同。
+若其中一个空间维数 $m>1$，Frobenius 的一圈作用在该空间有特征线，
+该线及其 Frobenius 平移构成真不变空间，矛盾。
+故 $m=1$，轨道恰长 $n$，惯性字符的阶整除 $g^n-1$。
+因此这样的参数由 $\mathbb F_{g^n}^\times$ 正则字符轨道及固定 $b$ 唯一决定
+（第262章循环矩阵及 determinant）。
+有限群尖点由同一正则字符轨道分类；其中心字符在单位群已确定，
+可自由指定中心均匀化元的值，从而构造深度零尖点使其参数的 Frobenius
+行列式为 $b$。不同轨道给不同深度零尖点。使用经典 Green、深度零分类及局部类域论。
+所以即使只知道弱 IsRecT 的单射及 TypeLaw，所有 tame 不可约参数也被
+这些 Good 尖点占据：若任意尖点 $x$ 的 $rc(x)$ tame，则选深度零 $y$ 有
+$rc(y)=rc(x)$，目标 $y$ 为 Good，故 $x=y$。这是源有限集合自注入为双射的数学解释。
+对 generic $x$，若 $rc(x)$ 的 monodromy 为0，按多重段分类及不可分解 WD
+块唯一性，所有段长度均为1。其尖点支撑为不相链接的长度1段
+（使用经典 generic Langlands 分类，源 split）。若整个参数 tame，则各因子 tame，
+上段给每个尖点深度零。抛物诱导的 $K_1$ 固定空间及其正合性见第258章；
+在不相链接条件下相应诱导不可约，故 $x$ 有非零固定向量。
+若两个维数至少2的尖点相差非分歧扭曲，则其 tame 惯性多项式相同，
+因每个因子非零次数，乘积必有重根。因此若总惯性多项式平方自由，
+不允许重复这种类型；这也排除秩1因子间同惯性字符的重复。
+源 mixed_of_tame 的 Sqf 条件实际测试 tame 生成元，
+其证明用重复因子整除及 tor_of_fix，推出高秩因子 pairwise 非 Inert。
+于是 guard_tame 在 IsQp、TmW、Sqf、mono0 和 generic 条件下得到 DZ 及 Apart。
+这说明本分支的实际 Good 保护不是凭空假定，亦不意味着任意局部条件均满足 Good。
+源 Cmp 只保证维数、Tor 且 mono0 时完整 WD 等式，
+以及指定处 tame 平方自由且 mono0 时惯性特征多项式和 monodromy；
+不可扩大到任意参数的完整局部整体兼容。
+
+\chapter{真实非空 Triple 构造与空模型的逻辑区分}
+\label{ch:triple-nonvacuous-270}
+固定源 CharpolySmulOfProd.lean 中 IsTripleWith 由九个字段构成：
+good、occurs、param、gal、shift、rho、hecke、induces、residual。即同一 signature 的真实谱行、局部参数、Galois 表示、
+字符扭曲、整模型矩阵等式、全部 Hecke 系数、系数处对应及残余相容。
+IsTripleFor 对每个非零指标处 $i$ 和两个 side $b$，存在同一个 Reading，
+对该 side 所有 signature 给 IsTripleAt；另有 goodE 与 sig_all。
+不能仅从每个 signature 单独存在 Reading 推出同一 side 的共同 Reading。
+源 IsCharsOfReading.lean 的 exists_isTripleOf 有显式 [IsEmpty D.nd.Loc]，
+其 tw 将 Sig 设为 Empty，其 ex 将 Dat 设为 Empty；
+isTripleFor_ex 的谱行证明由 s.elim 完成。这只是空模型存在性，
+不提供任何非零谱行，也不据此断言实际最终主链采用空模型。
+真实非空候选路线 IsTripleOfSideB.lean 的 isTriple_of_sideB_alt 直接读取如下：
+先取全局 Artin，再由 ResTiedAlt.exists_reading 选共同 $\rho,w,red$，
+由 firstTwistCharacters_eq_ladic_characters_allReadings 给 IsChars；
+对每个 signature，由 Bs.rhoS 取 occurs、good、hspec，
+RowParam 取同一个 $\pi$，GaloisRepsAlt 取 $r$，exists_shift 取 $\nu$。
+然后以 FitRho.conj_of_isRepOf 得共轭矩阵 $A$，以 hEig_eq_heckeVal 给全部 Hecke 系数，
+以 residual tie 给约化相容，最终 isTripleAt_of_conj_alt 拼成实际新接口
+IsGaloisTriple（不是旧的仅 IsTripleOf）。
+还显式要求 SideB、EigTrue、EigOcc、ChiTOk、GrpSide、CharSide、ValLL0、
+根单位包含、共轭封闭、sig_all 等。
+本章不是这些对象的存在性证明，而是排除从空量词错误获得非空结论的审计。
+下一步必须实际追踪上述输入的提供者，尤其非零谱与整模型，而非重复展开存在量词。
+
+\chapter{稠密 Frobenius、半单共轭及特征多项式缩放}
+\label{ch:triple-conj-271}
+设 $\rho_1,\rho_2:\Gamma\to GL_n(k)$ 连续半单，$k$ 为特征0代数闭拓扑域。
+若在稠密子集 $S$ 上特征多项式相等，则各系数连续，等式闭，
+故在全 $\Gamma$ 相等。对数域绝对 Galois 群，使用经典 Chebotarev：
+排除有限处后所有相关 Frobenius 共轭类的并在每个有限 Galois 商上覆盖。
+若仅允许分裂处，还必须验证该限制不删除目标共轭类；
+源 FitRho 使用实际 ChebSplit，而非任意分裂条件。
+设 $V_1,V_2$ 为半单表示，$A$ 为群代数在 $V_1\oplus V_2$ 的像，
+为有限维结合代数。其 Jacobson 根基杀去所有简单模，
+因 $V_1\oplus V_2$ 为忠实半单模，根基为0。
+由 Artin--Wedderburn 定理，$A\simeq\prod_j M_{d_j}(k)$。
+相同迹在线性张成 $A$ 的群像上相等，故在每个块的矩阵单位 $E_{11}$ 上也相等，
+这正是两个表示中相应简单模的重数。特征0确保整数重数由迹唯一确定。
+所以 $V_1\simeq V_2$，存在 $P$ 使 $\rho_1(g)=P\rho_2(g)P^{-1}$。
+这给 CharpolyFinOne.lean 的 conj_of_isRepOf 所需 Brauer--Nesbitt 证明。
+非半单情形不成立，例如非平凡单幂扩张与平凡直和同特征多项式。
+对 $c\ne0$ 及矩阵 $M$，逐项行列式给
+\[
+ \det(XI-cM)=c^n\det((X/c)I-M).
+\]
+若 $\det(XI-M)=\prod_j(X-a_j)$，则右式为 $\prod_j(X-ca_j)$。
+因此在真实 $\rho_S\otimes\kappa=\nu\cdot P r P^{-1}$ 下，
+Hecke 与 Frobenius 的缩放可以精确读取。注意源 shiftChar 的 Frobenius 值
+是 $\mathrm{val}(\mathrm{shiftChar})^{-1}$（由实际 IsGal 规范），
+源 charpoly_frob 的根为
+$a_j q^{(1-r)/2}\mathrm{val}(\mathrm{shiftChar})^{-1}$。
+非分歧扭曲在惯性平凡，但在 Frobenius 不可忽略。
+对约化模型，共轭只在分式域成立时不能直接约化 $P$；
+源 isTripleAt_of_conj_alt 用特征多项式不变性保留残余 tie，不要求 $P$ 为整矩阵。
+这补齐非空 Triple 的线性代数拼合，而未构造输入的 Galois 表示或 Hecke 同谱。
+
+\chapter{共同系数读取、整格与残余模型的边界}
+\label{ch:reading-integral-272}
+设 $O$ 为有限整于 $\mathbb Z_\ell$ 的无挠整域，$L=\operatorname{Frac}O$。
+则 $L/\mathbb Q_\ell$ 有限，选 $\mathbb Q_\ell$-嵌入 $\kappa:L\to\overline{\mathbb Q}_\ell$。
+对实际两 side 的数域嵌入 $\alpha:K_0\to L$、$\beta:K_0\to\mathbb C$，
+需要一个抽象域同构 $\iota:\overline{\mathbb Q}_\ell\simeq\mathbb C$
+满足 $\iota\kappa\alpha=\beta$。
+两代数闭域均特征0、基数连续统；$K_0$ 可数，
+其代数闭包仍可数。两边在对应 $K_0$ 上的超越基基数均为连续统：
+若超越基无限，代数闭域基数为该基数与 $\aleph_0$ 的最大值，
+若基有限则域可数，矛盾。先延拓至代数闭包，再任选两超越基双射，
+由代数闭包唯一性延拓为域同构。
+该同构不要求连续，不能用它把 $\ell$-进极限直接转为复数极限。
+源 Reading.nonempty 的实际证明用 IsAlgClosed.lift 和 countable 域延拓；
+以上为有限数域/有限系数环的数学机制。实际系数环如超出有限整域条件，须另审。
+若给连续 $\rho:\Gamma\to GL_n(L)$，其中 $\Gamma$ 紧、$L$ 为有限局部域，
+则存在稳定格：固定标准格 $\Lambda_0$，紧群像使矩阵坐标一致有界，
+故所有 $\rho(g)\Lambda_0$ 包含在 $\varpi^{-m}\Lambda_0$。
+其 $\mathcal O_L$-和 $\Lambda$ 位于 $\Lambda_0$ 与 $\varpi^{-m}\Lambda_0$ 之间，
+在 DVR 上有限生成且自由秩 $n$，并由群乘法稳定。
+因此可选基使 $\rho$ 整化，且约化 kernel 开。
+但此论证不从任意 $\overline{\mathbb Q}_\ell$-值连续表示自动推出有限系数域定义；
+也不保证指定的 $O_0$ 格或指定剩余行与 $\Lambda$ 一致。
+对于两稳定格，其剩余特征多项式由同一特征零多项式约化，因此半单化相同
+（采用 Brauer--Nesbitt 的特征多项式版本，不能只用正特征迹比较重数）。
+第267章更强的满矩阵代数论证在一个残余行绝对不可约时给实际张成。
+源 IsTripleWith 的 Reading.Induces、IsResidual、residual.teich 为独立匹配条件；
+存在稳定格与存在 Reading 不自动给这些条件。
+本章也不声称已构造 ResTiedAlt.exists_reading 的实际共同 $w,red$。
+
+\chapter{Galois 核心的迹极限与 Hodge 权重检查}
+\label{ch:trace-core-273}
+固定源 IntegralStructures/Development.lean 的实际主链为
+coreAll_of(seed,cong,up) = coreAll_of_core(toCoreK(up,congPhi_holds,descOffT,limFinOdd_of(seed,cong)))；
+rest(CoreAll) 还依赖 spherical unlinked 与 Iwahori local-global compatibility。
+LimFinOddOf.lean 先从真实 seed/congruence 数据建立 exists_trace_limit，
+再用 exists_limit_rep 构造连续半单表示，再以 LinApprox 及闭性传递局部条件。
+不能从有限个 Hecke 特征值匹配直接断言全 Galois 表示存在。
+以下给迹极限的可验收代数部分。若在特征0域上矩阵特征值为 $\lambda_1,\dots,\lambda_n$，
+令 $p_j=\sum\lambda_i^j$，$e_0=1$、$e_j$ 为基本对称函数。
+由形式恒等式
+\[
+ \frac{d}{dT}\prod_i(1+\lambda_iT)
+ =\prod_i(1+\lambda_iT)\sum_i\frac{\lambda_i}{1+\lambda_iT}
+\]
+比较 $T^{j-1}$ 得 Newton 递推
+$j e_j=\sum_{a=1}^j(-1)^{a-1}e_{j-a}p_a$。
+故 $\operatorname{tr}(\rho(g^j))$ 的 $1\le j\le n$ 项确定特征多项式。
+在 $\ell$-进域中，除以固定非零整数 $j$ 连续（即使 $\ell\mid j$）。
+若实际迹极限及表示 $r$ 已存在，且近似迹在 $g,\ldots,g^n$ 一致收敛，
+则特征多项式系数收敛。反之只收敛迹值不构造 $r$。
+若所有近似表示在某 $g$ 为1，且它们的迹函数在 $h$ 与 $gh$ 上均收敛到 $r$，
+则 $\operatorname{tr}((r(g)-1)r(h))=0$ 对所有 $h$。
+若 $r$ 半单，群代数像为半单代数；在特征0上，
+迹配对在各矩阵块为正整数重数乘标准迹，非退化。
+故 $r(g)=1$。这给 source ker_of_linApprox 的一个充分条件，
+而非未检查其 PolyApprox/LinApprox 实际定义的形式重放。
+Hodge 权重的实际 exists_weights 用
+$HT(\tau)=\{(a-1)/2-z:z\in infChar(\iota\tau)\}$，前提为每个差为整数。
+若极化给两共轭嵌入的多重集互补，则整数嵌入单射给
+$HT(\bar\tau)=\{wt-h:h\in HT(\tau)\}$。
+这一步不证明 crystalline 或 de Rham 性；它们需 CoreAll 的相应 ClauseAt 与闭性定理。
+本章将全局 Galois 存在的关键负担定位在真实几何 seed、congruence、trace limit
+存在及 $\ell$-进 Hodge 闭性，而非最后权重算术。
+
+\chapter{Theta 非零性：实际 Schur 积分与有限处尾控制}
+\label{ch:theta-nonvan-274}
+固定源 GalTPDefs.lean 的 NonVan_k 要求 $2n\le d$，存在 $t_0<d/2$，
+且 $\forall t\ge t_0$ 高度函数 $a(\varepsilon(g,1))^t$ 可积。
+源 TPGNonVan.lean 从真正 SameType、bump、datum、tail、Rallis 及 SchurStep 得非零提升。
+先给 SchurStep 的紧群线性代数：紧群 $A$ 不可约酉表示 $V$，
+维数 $m>0$，Haar 总量 $M_A$，内积取第一变量线性。
+对秩一算子 $v\mapsto\langle v,u\rangle w$ 作共轭平均，
+由 Schur 引理是标量，取迹给 $M_A\langle w,u\rangle/m$。
+因此矩阵系数正交关系的常数为 $M_A/m>0$。
+两个不变 Hermitian 形式相差标量（通过 Riesz 及 Schur），
+在实际 SameType 的嵌入、紧商基本域及不变测度输入下，
+源 SchurStep 给
+\[
+ \int_A \operatorname{coef}(x)\overline{mc(xc)}\,dx
+ =\kappa\operatorname{coef}(1)\overline{mc(c)},\qquad
+ \kappa=M_A/m.
+\]
+源 TPGSchurStep.lean 确实取该常数。此处没有把任意无穷维自守表示
+本身当成有限维不可约紧群表示；只用指定同一无穷处型 $V$。
+令 $B=gAt(S),C=gOff(S)$，真实群直积分解给 $G=A\times B\times C$。
+有限处 bump 的支撑为 $H\subset B$，$0<\mu_B(H)<\infty$；
+$K_C=\{c:IntAll(c)\}$ 有有限 Haar 量。
+由 Datum_k，系数在 $b\notin H$ 时为0；在 $b\in H$ 时
+$\operatorname{coef}(xbc)=s(c)\operatorname{coef}(x)$，
+其中 $s|_{K_C}=1$、$|s(c)|=a(\varepsilon(c,1))^{d/2}$。
+矩阵系数在 $H$ 上不变，由自守有限水平及 Haar 平移相容；
+$r=mc(1)=\|\phi\|^2>0$，Cauchy--Schwarz 给 $|mc(c)|\le r$，
+选 $S$ 使 $mc(c)=r$ 对 $c\in K_C$。
+设 Rallis 提供的积分核绝对可积。Fubini 及上式给
+\[
+ I=\mu_B(H)\kappa\operatorname{coef}(1)
+      \int_C s(c)\overline{mc(c)}\,dc .
+\]
+其中 $s(c)\overline{mc(c)}$ 可积由 Fubini：
+对几乎所有 $b\in H$，积分后的函数可积；因 $H$ 正测度可取一个这样的 $b$，
+消去非零常数即得。此步对应 AbsNe 的实际证明。
+尾条件严格为
+\[
+ \int_{C\setminus K_C} a(\varepsilon(c,1))^{d/2}\,dc<\mu_C(K_C).
+\]
+因而
+\[
+ \left|\int_C s(c)\overline{mc(c)}\,dc\right|
+ \ge r\left(\mu_C(K_C)-\int_{C\setminus K_C}|s(c)|\,dc\right)>0.
+\]
+这完整恢复 AbsNe 的数学不等式，不要求所有局部系数为正或所有尾项同相。
+若 Theta lift 为0，真实 Rallis_k 给 $I=0$，矛盾。
+关于 Tail_k：在全群上取有限测度 $d\nu=a^t d\mu$，
+固定一个非空开紧整邻域 $U$，$\mu(U)>0$；
+坏集合 $A_S$ 为所选有限处均整但至少有一处不整。
+$S$ 随有限集合耗尽全部有限处时，$A_S$ 递减且交空，
+故 $\nu(A_S)\to0$。取 $\nu(A_S)<\mu(U)$。
+在实际直积分解、整子群乘积相容、$a^t$ 在整方向不变的条件下，
+两边同时按 $A\times B$ 的整邻域测度因子分解，
+约去同一个正有限因子即得上述 $C$ 尾界。
+实际 TPGTail.lean 使用 abs_tail_pk 且对任意 Haar 归一成立；
+上述消因子需真实分解及邻域包含，不是单靠全群可积直接推断离散尾。
+本章关闭 NonVan_k 的抽象非零机制，在真实 Rallis、Datum、SchurStep、
+bump、height 及群分解输入下。尚未独立证明所有这些输入。
+
+\chapter{实际 TLift_k 的非零谱投影和权重传递}
+\label{ch:theta-lift-275}
+固定源 TPGHolds.lean 的 Tools_k 由 Siegel--Weil 完整公式、boxSec、doubling、
+稳定子紧、有限体积与 cusp 控制、thetaBasic、polSch、unfold0、
+pairEx、splitFree、vacFix、acts、LieFirst、LieSecond 组成。
+TPGTop.lean 的 tLift_of_tools_k 逐次调用 brEx、hgtFst_k、realPair_k、
+nonVan_k（依赖 rallis_k,decomp_k,bumpAny_k,datum_k,tail_k,absNe,schurStep_k），
+再 liftAut_k、projEx 与 readLift_k（含 absIso）。
+实际 GalTPDefs.lean 的 tLift_of_k 先取得 $t_0$，取整数 $N>2t_0$，
+目标秩 $d\ge\max(N,2n)$，故第274章的两个稳定范围条件同时成立。
+realPair_k 还要求所有无穷处的 dominance 不等式
+$d+m_W(w)\le2\lambda_w(k)$；不是仅靠秩大就有提升。
+给 $f_0,\phi$ 同型且非零，由 NonVan 得有限处纯张量 $\phi_f$ 使 lift 非零。
+liftAut 将其送到真实自守形式。若实际自守空间已具有可投影的离散直和分解，
+非零向量至少在一个简单分量投影非零（正交完备分解亦成立），
+且投影与群作用交换。源 projEx 正是该输入；
+仅有 Hilbert 空间不变子空间并不自动有离散不可约谱分量。
+在实际 readLift 条件下，该非零投影的无穷处权重由 $f_0$ 型决定，
+每个分裂处局部表示满足 LocPair；不可仅从一个全局非零积分推出局部对应。
+所以 tLift_of_k 的逻辑拼装可以严格复原，
+但 readLift 的局部 intertwining、realPair 的权重构造、
+Rallis 的 unfolding 及全体 Tools_k（特别前批等秩反例关联）仍需独立核验。
+本章不将条件式非零机制记成完整 TLiftK 已证。
+
+\chapter{权一几何入口与有限 etale Lefschetz 的分块拼合}
+\label{ch:geo-lefschetz-276}
+固定源 WeightOneGeometricRealization.lean 把 HolomorphicLefschetzFormula
+直接交给 GlobalTheory.T.lefschetz_fixedPoint_finite_etale_correspondence。
+数学目标：$Z/\mathbb C$ 光滑射影维数 $d$，$c_1,c_2:Y\to Z$ 有限 etale，
+固定点集 $F=\{y:c_1(y)=c_2(y)\}$ 有限且非退化。
+若 $A_y=dc_2(dc_1)^{-1}$（以 $T_{c_1(y)}Z$ 为坐标；
+须与实际 IsTan 的矩阵约定相容），则经典 holomorphic Lefschetz
+correspondence 公式为
+\[
+ \sum_{b=0}^d(-1)^b\operatorname{tr}(c_{1*}c_2^*|H^b(Z,\Omega_Z^a))
+ =\sum_{y\in F}\frac{\operatorname{tr}(\wedge^a A_y)}{\det(I-A_y)}.
+\]
+这里用经典相应版本的 Lefschetz 定理作为数学输入，未独立证明其解析/代数局部化。
+其分子恒等式 $\operatorname{tr}(\wedge^a A)=[T^a]\det(I+TA)$
+可直接证明：复矩阵三角化后，对角为 $\lambda_j$；
+外幂的对角为所有 $a$ 元乘积，恰为 determinant 的系数；$a>d$ 两边0。
+基变换不影响分子和分母。
+对非连通 $Z=\coprod Z_j$，光滑有限型给有限不交的连通分支，
+各分支正则连通因而整（正则局部环为域或整域，互异不可约分支不能相交）。
+将 $Y$ 分成 $Y_{jk}=c_1^{-1}Z_j\cap c_2^{-1}Z_k$，
+这些为开闭，限制映射仍有限 etale。Hodge 上同调为有限直和，
+pull/trace 通过各 $Y_{jk}$ 给矩阵块 $T_{jk}$。
+全迹仅为对角块迹之和；非对角块无固定点，
+每个固定点恰落在某个 $Y_{jj}$。进一步将每个 $Y_{jj}$ 分解为整分支，
+trace 为各分支之和，固定点贡献亦按不交并相加。
+故整情形的公式严格传递至一般情形；即使某分支为空亦为空和。
+这对应源 EtaleClopenDescent/LefschetzFixedPointFiniteEtaleCorrespondence.lean
+及 HolomorphicLefschetzFiniteEtaleCorrespondence.lean 的真实分块步骤。
+其整情形源 HolomorphicLefschetzFiniteEtaleIntegral.lean 调用
+exists_hodge_cohomology_equiv_cech_differentials、exists_chart_lift_of_finite_cover
+及多个局部参数、有限覆盖和微分接口。本轮未独立证明 chart_lift 核心或核验 IsTan 的全部运输，
+不可将分块拼合当成整情形的证明。
+GeoOne 实际由 Steps、KSAll、PlanEx 拼合：steps 依赖 crysStep、jumpStep、phiStep，
+KSAll 含 stdEx、kSEx、kSNice、ksGood、ksCong 及 ksHodge_of_geo(hW,FixK)，
+PlanEx 来自 planEx_holds。故 holomorphic Lefschetz 即使成立，
+也不单独推出权一几何实现；真实 Shimura/模型构造及晶体比较仍须审计。
+本批没有执行独立 Lean kernel replay，没有确认 XeLaTeX 全量编译。
+最终 GRH 尚未独立闭合。优先下一步读取实际 TPGDatum/Rallis、GeoOneOfParts 的模型字段、
+trace-limit 的存在性及真实 SideB 生成链。

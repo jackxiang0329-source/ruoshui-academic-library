@@ -1,0 +1,78 @@
+% 第二十九批；PerronChi.lean cc156e3db7cb610e125cd79750bdc5db3c6ecf96。
+\chapter{平滑 Perron 公式：核反演、Mellin 变换与绝对交换}
+\label{ch:perron-98}
+\begin{auditnote}
+精确对应 \texttt{PerronChi.perron\_formula\_character} 所调用的数学接口
+（实际命名空间 \texttt{Formalism.ZeroFreeDirichlet}）。
+这里使用经典 Fourier 反演，直接对复系数处理，不必分实部虚部。
+此处不是 Lean tactic 重放。
+\end{auditnote}
+\section{连续核的反演}
+固定 $c>1$，定义 $g(u)=e^{-cu}(e^u-1)_+$，其中 $x_+=\max(x,0)$。
+$g$ 连续、绝对可积。采用
+$\widehat g(t)=\int_{\mathbb R}g(u)e^{-itu}\,du$，直接计算
+\[
+ \widehat g(t)=\frac1{c-1+it}-\frac1{c+it}
+ =\frac1{(c+it)(c-1+it)}.
+\]
+令 $d=\min(1,(c-1)^2)>0$。由于
+$|c+it|\ge |c-1+it|$，分母模长不小于
+$(c-1)^2+t^2\ge d(1+t^2)$。
+故 $\widehat g$ 绝对可积；Fourier 反演在每点成立。
+对于 $x>0$，取 $u=\log x$ 并乘 $x^c$，得
+\[
+ \frac1{2\pi}\int_{\mathbb R}
+ \frac{x^{c+it}}{(c+it)(c-1+it)}\,dt=(x-1)_+.
+\]
+特别地 $x=1$ 时为零，不能误套不连续阶跃核的半权约定。
+
+\section{全实轴绝对可积及求和交换}
+取 $a_n=\Lambda(n)\chi(n)$，$y>0$，
+定义源平滑和
+\[
+ S_\chi(y)=\sum_{1\le n\le y}a_n(y/n-1)
+          =\sum_{n\ge1}a_n(y/n-1)_+.
+\]
+此处权重不是 $y-n$，而是 $(y-n)/n$。$n=0$ 不参与。
+固定任意 $c>1$，$A_c=\sum_{n\ge1}|a_n|n^{-c}<\infty$，
+因为 $|a_n|\le\log n$，可用积分比较或级数收敛。
+第95章的 Euler 对数导数给出 $-L'/L(c+it,\chi)=\sum a_n n^{-c-it}$。
+由上述 $d$，
+\[
+ \int_{\mathbb R}\sum_{n\ge1}
+ \left|\frac{a_n(y/n)^{c+it}}{(c+it)(c-1+it)}\right|dt
+ \le \frac{\pi y^c A_c}{d}<\infty .
+\]
+因此 Fubini 定理适用于复值级数；逐项使用连续核恒等式即得
+\[
+ \boxed{S_\chi(y)=\frac1{2\pi}\int_{\mathbb R}
+ -\frac{L'}{L}(c+it,\chi)
+ \frac{y^{c+it}}{(c+it)(c-1+it)}\,dt.}
+\]
+右侧绝对可积，且与第94章的实参数竖边规范一致；
+若写作 $ds$ 的向上竖边积分，系数才是 $1/(2\pi i)$。
+
+\section{与原 Mellin 路线的逐式对应}
+$S_\chi$ 在任意有限正实区间上是有限个连续折线函数之和，
+在 $0<y\le1$ 时为零。对 $\Re w>1$，逐项积分：
+\[
+ \int_n^\infty(y/n-1)y^{-w-1}dy
+ =\frac{n^{-w}}{w-1}-\frac{n^{-w}}w
+ =\frac{n^{-w}}{w(w-1)} .
+\]
+若 $\Re w=c$，各项绝对积分总和不超过
+$A_c/[c(c-1)]$。故
+\[
+ \mathcal M S_\chi(-w)=\int_0^\infty S_\chi(y)y^{-w-1}dy
+ =\frac{-L'(w,\chi)/L(w,\chi)}{w(w-1)}.
+\]
+原 \texttt{mellin\_chebyshev\_character} 正是此式。
+原 Mellin 反演直线取 $-c$；替换 $t\mapsto-t$ 后成为
+本章 $c+it$ 的积分，绝不要求字符为实值或函数为偶函数。
+\section{回填 ExplicitS}
+第90--94章的有限盒、避零、留数及边界估计，第95--97章的解析叶，
+现在接上本章无条件于 GRH 的右侧 Perron 公式。
+在明确引用经典 Dirichlet $L$ 函数解析延拓、复分析及 Fourier 反演的
+意义下，原 \texttt{ExplicitS} 的这条纸面数学证明链已接通。
+这不等于本项目对原全部隐式量词作 Lean 重放，也不推出 GRH；
+后续仍须核对零密度和强排斥等独立输入及全局主链。

@@ -1,0 +1,260 @@
+% Batch 102: measurable quotient representatives and paper-level Bessel unfolding.
+\chapter{真实有理点子群与可数性}
+\label{ch:rr-rational-countable-661}
+固定 RrgCountableField.lean、RightRegularIsometricMultiplicative.lean。
+实际 $\Gamma=rr\_GF(I)$ 的底层集合是 I.GFset，元素由
+同一有理酉矩阵 $\gamma$ 在全部无限位及有限 adele 的像给出。
+无限位坐标是 $P_v^{-1}\sigma_v(\gamma)P_v$，
+有限位为相应基变换矩阵。由 $P_vP_v^{-1}=1$、
+域映射保乘积，两个见证的乘积给群乘积见证；
+单位元与逆元同理，故该集合为子群。
+K 数域作为有限维有理向量空间可数，
+有限阶 K 矩阵集合可数，GL 的单位矩阵型嵌入其中，
+故 GL 亦可数。为每个 $\Gamma$ 元素选择一个有理矩阵见证。
+若两个选择相等，则全部无限位、有限位坐标相等，
+故原元素相等。这给 $\Gamma$ 到可数 GL 的单射；
+无需先证明见证的唯一性。
+真实 rr_GF_coe 为定义等式，不能把任意有理矩阵群
+与实际嵌入的酉群直接等同。
+真实 rr_FD_of 从 I.IsFundDom 的三个字段得到
+可测、逐点覆盖与不同平移零测交的 rr_FD。
+由 rr_muA_left 及 rr_GF_countable，
+rr_isFD 给同一测度上的 IsFundamentalDomain。
+这里只用左不变性；右不变性在后面的右正则作用
+才需要。实际 EvalTOntoExt.instances 利用
+Pf.muf_right 提供右不变性。
+保留真实 adelic 拓扑、Haar 实例以及数域表示的输入。
+
+\chapter{异常集合的可测性、零测性及严格不变性}
+\label{ch:rr-exception-null-662}
+固定 RrExistsMeasRep.lean 的 rr_N_eq_iUnion_preimage_inter、
+rr_N_null、rr_N_smul。
+令 D 为上述真实基本域，设
+\[
+ N=\{y:\exists a,b\in\Gamma,\ a\ne b,\ ay,by\in D\}.
+\]
+由于 $\Gamma$ 可数且 D 可测，
+N 是可数个可测集合 $(L_a^{-1}D)\cap(L_b^{-1}D)$
+的并，因而可测。对 a≠b，
+左平移 a 将此交集送到
+$D\cap ab^{-1}D$；这是零测集，因为 $ab^{-1}\ne1$。
+左 Haar 不变性给原交集零测，再取可数并得 $\mu(N)=0$。
+若 c∈Γ 且 cy∈N，则将 cy 的两个见证 a,b
+右乘 c，得到 y 的两个不同见证 ac,bc，
+所以 y∈N。反向用 c 的逆元，因此
+\[
+ cy\in N\iff y\in N .
+\]
+这比逐个 c 的几乎处处不变更强，是严格集合不变性。
+D 的逐点覆盖保证 N 外每个点恰有一个
+将其送入 D 的群元素。N 可能非空，
+不能宣称整个群都有唯一代表。
+该论证在非交换群上成立，不交换 a,b,c 的乘法顺序。
+
+\chapter{可测代表选择及原选择函数的全局识别}
+\label{ch:rr-measurable-selection-663}
+固定同文件 rr_rep_spec、rr_rep_eq、
+rr_rep_smul、rr_exists_meas_rep、rr_rep_ae_eq。
+记真实任意选择函数为 R(y)，由 rr_FD 的逐点覆盖，
+$R(y)=a_y y\in D$，$a_y\in\Gamma$。
+若 y∉N，则任意这样的 a_y 唯一。
+对 c∈Γ，$a_yc^{-1}(cy)=a_yy$，
+且 cy∉N，故 $R(cy)=R(y)$。
+当 y∈D 且 y∉N 时，单位元本身是唯一见证，
+故 R(y)=y。
+选可数非空群的满射枚举 $e:\mathbb N\to\Gamma$，
+允许有限群的重复枚举。设
+$n(y)=\min\{n:e(n)y\in D\}$。
+定义 $r(y)=e(n(y))y$。最小指标的层集合为
+\[
+ C_n=e(n)^{-1}D\setminus\bigcup_{j<n}e(j)^{-1}D.
+\]
+它们可测、两两不交且覆盖 G。
+对任何可测 A，$r^{-1}(A)=
+\bigcup_n(C_n\cap e(n)^{-1}A)$，故 r 可测。
+由唯一性，r=R 在 N 外逐点成立。
+因此 R 是几乎处处可测的选择函数；
+不要求任意选择在异常集 N 上也可测。
+若右 Haar 不变，固定 g 后右平移的 N 原像零测，
+故 $R(xg)=r(xg)$ 对几乎所有 x 成立。
+本章恢复 rr_exists_meas_rep 的 Nat.find 机制，
+并明确区分只需左 Haar 的代表构造与需右 Haar
+的平移后零集结论。
+
+\chapter{真实 AutInst.ext 与严格不变的可测修改}
+\label{ch:rr-ext0-identification-664}
+固定 GlobAut.lean、RightRegularIsometricMultiplicative.lean、
+EvalTOntoExt.lean、CuspidalRangeOfReducedFacts.lean。
+实际 AutInst.rep 与 rr_rep 的等式为
+rr_rep_eq_rep（rfl），并非仅相似命名。
+真实 L2 是 $L^2(\mu|D)$，取其源中的选定函数
+代表 f（Lp.stronglyMeasurable 给可测性）。
+实际 AutInst.ext(f)(y)=f(R(y))。
+令
+\[
+ f_0(y)=1_{G\setminus N}(y)f(r(y)).
+\]
+由于 N 可测且 r 可测，f0 可测；在 N 外 r=R，
+故 f0 恰等于 EvalTOntoExt.ext0。
+由 N 严格不变、N 外 R(cy)=R(y)，
+$f_0(cy)=f_0(y)$ 对全部 c∈Γ,y∈G 成立。
+由 $\mu(N)=0$，$f_0=AutInst.ext(f)$ 在全局几乎处处成立。
+在 D\N 上 R(y)=y，故 $f_0=f$ 在限制测度下
+几乎处处成立。上述全局 a.e. 等式限制到任意
+可测集或零可测集仍成立，包括 Fs。
+这与 cu_extInv、cu_extMeas 的同一构造一致，
+但此处直接使用 X.B.fund 的 rr_FD，
+不需要额外引入 CData 的 RegData。
+若 f,g 为同一 L2 元的两个可测代表，
+在 D 中的差异零集 Z 的 Γ 饱和
+$\bigcup_{\gamma\in\Gamma}\gamma^{-1}(D\cap Z)$
+全局零测，因此修改后的延拓亦全局 a.e. 相等。
+这排除了对任意 L2 代表直接点值求值的歧义。
+本批核对的是纸面类型与测度识别，不声称
+新 Lean 声明已经编译。
+
+\chapter{右平移的商测度保持与正则表示}
+\label{ch:rr-right-reg-measure-665}
+固定 RrExistsMeasRep.lean 的 rr_FD_right、
+rr_meas_pre、rr_map、rr_rep_comp、rr_norm、rr_mul。
+本章额外假设右 Haar 不变。
+对固定 g∈G，$D_g=Dg^{-1}$ 仍为 Γ 基本域：
+右乘 g 与左 Γ 作用交换，保持可测性、覆盖，
+并由右不变性保持零测交。
+对可测集 A，定义严格 Γ 不变可测集
+$E=\{x:xg\notin N,\ r(xg)\in A\}$。
+对任意严格 Γ 不变可测集 E，其在两个 Γ 基本域
+上的测度相同：应用第654章的基本域积分
+（取同一群作 S 与 Γ，横截面为单位元），
+或直接按两基本域的可数平移分割。
+因此 $\mu(E\cap D)=\mu(E\cap D_g)$。
+在 D_g 且 xg∉N 时，r(xg)=xg，
+故后一项等于 $\mu(A\cap D)$（去除零测集并右移）。
+前一项等于 $\mu(\{x\in D:R(xg)\in A\})$，
+因为右移 N 的原像零测。因此
+\[
+ (x\mapsto R(xg))_*(\mu|D)=\mu|D .
+\]
+此为 rr_map 的测度保持，不要求整个 G 的 Haar
+测度经 R 变为限制测度。
+若真实右正则算子满足 $(T_g f)(x)=f(R(xg))$ a.e.，
+上述推前测度保证复合不受代表零集影响，
+并给 $\|T_g f\|_2=\|f\|_2$。
+对 xgk∉N，写 $R(xg)=a xg$，
+则 $R(R(xg)k)=R(axgk)=R(xgk)$。
+右不变性给上述等式 a.e.，配合推前测度保持
+可合法复合原 a.e. 代表式，故 $T_gT_k=T_{gk}$。
+$T_1=1$ 来自 R 在 D\N 上为恒等，
+$T_{g^{-1}}$ 是逆，因此这些算子酉。
+不由左 Haar 单独推断右正则作用保范。
+
+\chapter{复共轭的 L2 代表、反线性等距及行空间}
+\label{ch:rr-l2-star-row-666}
+固定 FlagStabilizerTensors/RowDict.lean 的
+conjL、conjHH、conjHH_apply、mem_EEC。
+在复 L2 空间上定义 $C[f]=[\bar f]$。
+共轭连续且 $|\bar f|=|f|$，故保持可测性、平方可积及范数；
+若 f=g a.e. 则 $\bar f=\bar g$ a.e.，定义与代表无关。
+$C(f+g)=Cf+Cg$，$C(cf)=\bar c Cf$，$C^2=1$。
+因此 C 是共轭线性等距同构，而不是复线性算子。
+实际源 conjL 的 toFun 为 star，使用 Lp.coeFn_star
+识别 star 的选定函数与逐点共轭 a.e. 相等；
+norm_map 用 eLpNorm_star。
+对任意 f,P∈L2，内积第一变量共轭线性，
+Cauchy--Schwarz 保证乘积 L1，
+\[
+ \langle Cf,P\rangle=\int_D f(x)P(x)d\mu(x).
+\]
+这里左边是 L2 内积，右边用选定函数的 a.e. 类；
+不能省掉 C 或把右边多加一次共轭。
+真实 EEC 定义为 goodSub 的共轭逆像，
+因此 F∈EEC 等价于 star F∈goodSub。
+goodSub 包含 HHX 的条件给
+$conjHH(F)=\langle star F,\text{membership}\rangle$，
+实际 conjHH_apply 是底层 L2 的定义等式。
+若有真实行等距同构 j:EE→EEC，则
+$F\mapsto conjHH(jF)$ 是共轭线性等距映射。
+其值域为 goodSub 需要 j 满射及 star 的对合；
+这些是 row dictionary 的额外供给，
+并非 Bessel 积分展开本身的推论。
+
+\chapter{真实单 Poincare 展开的可积性与定量控制}
+\label{ch:bessel-absolute-l2-667}
+沿用第651--654、659章，结合实际
+PoincareInHH.lean、InHHCut.lean、KerJoinS.lean
+（后二者源定义分别见本轮及第83份审计）。
+令 Γ=rr_GF，S=Srat，D=真实 fund，
+F=Fs 为 S 的基本域，T 为实际 Cu 元。
+PhProps 给 $\phi=\mathrm{Ph}(T)$ 可测且左 S 不变，
+IsReps 给 Dt 为 S 在 Γ 的横截面。
+FoldOK 取共同紧集 Ω0 含单位元及有限非负 a，
+对当前 T 得折叠支配；IFinite 对同一 Ω0、Fs
+给 $I=\int_F m|\phi|<\infty$。
+令 $J=\int_F|\phi|≤I$，$A(x)=\sum_{\delta\in Dt}|\phi(\delta x)|$。
+在实际 FoldBound 的局部紧、第二可数及离散子群
+等拓扑条件成立时，第650章给乘数可测、逐点有限，
+第651章得 $A≤amJ$，逐点有限。
+利用第654章展开 $m|\phi|$ 得
+$\int_Dm A=I$，所以
+\[
+ \int_D A^2\le aJI.
+\]
+取真实任意 L2 元 f，使用第664章的 f0，
+其严格左 Γ 不变、全局可测，且在 D 上代表 f。
+因此 $|f_0|A$ 在 D 上可积，且
+\[
+ \int_F|f_0(y)\phi(y)|d\mu(y)
+ =\int_D|f_0(x)|A(x)d\mu(x)
+ \le\|f\|_2\sqrt{aJI}.
+\]
+首等式来自第654章应用于非负 S 不变函数，
+利用 $\delta\in\Gamma$；不是先假设 Fs 上可积。
+由 f0 与真实 ext(f) 全局 a.e. 等价，
+Fs 上原乘积也可积并满足同一界。
+若 a,J 或 I 为零，上界零仍成立，无需除以它们。
+这补上上一批真实 BesselUnfold 的可积性目标。
+本章仍明确保留 FoldReadyX 的局部紧、第二可数、
+Borel、离散拓扑及 Haar 实例的供给；
+InHH 本身提供绝对可和和 MemLp，
+但不能仅凭 InHH 推出上述绝对主和的 L2 界。
+
+\chapter{BesselUnfold 的纸面接口闭合及 KerSide 边界}
+\label{ch:bessel-paper-interface-668}
+固定真实 KerJoinS.lean、PoincareInHH.lean、
+RowDict.lean，并结合前七章。
+假设真实 BesselUnfold 的七个前提，另显式保留
+第667章的 FoldReadyX 与相同 Haar 实例。
+实际 Pser 定义为 $\sum_{\delta\in Dt}\phi(\delta x)$。
+由 InHH 的 MemLp 字段，PuFun 的定义取
+MemLp.toLp 分支而非总定义的零分支。
+其选定 L2 代表在 D 上 a.e. 等于 Pser。
+第667章已证明 $\int_F|f_0\phi|<\infty$，
+故四个非负部分都具有有限积分。
+分别应用第654章并线性重组，
+\[
+ \int_F f_0(y)\phi(y)d\mu(y)
+ =\int_D\sum_{\delta\in Dt}f_0(\delta x)\phi(\delta x)d\mu(x)
+ =\int_D f_0(x)Pser(x)d\mu(x).
+\]
+可交换的依据是 $\int_D|f_0|A<\infty$；
+严格 Γ 不变性来自第664章，不是任意 ext 逐点不变。
+左侧由全局 a.e. 等式为真实 perU(Fs,f,T)，
+右侧由 f0 在 D 上的代表式、Lp.coeFn_star、
+L2.inner_def 和 PuFun 的 toLp 识别，
+恰为 $\langle star f,PuFun(T)\rangle_\mathbb C$。
+结合第667章的可积性得到 BesselUnfold 两项结论
+在上述明确拓扑及测度条件下的完整纸面推导。
+其中 PhWellDef 在此推导未单独调用，因为
+PhProps 已给所需可测与左不变；
+不因此删改真实源接口的参数。
+本批尚未验证 FoldReadyX 对任意真实 X 的无条件供给，
+也未构造或编译 Lean 的 BesselUnfold 实现；
+应将状态标记为条件式纸面闭合，而非机器验证完成。
+真实 kerJoinS_of_parts 可再利用上述恒等式替换 perU，
+但仍需独立 KerSide 的算术核恒等式、
+同一全局 V、每个 u 的非零 a 及 U、
+列字典 hpin 与行空间识别。这些条件不能从
+抽象积分展开推导。真实分歧秩、CutUp/adm2、
+第211章等秩反例的完整依赖隔离仍未完成。
+未重读原 PDF，未独立 Lean kernel replay、
+公理审计或 XeLaTeX 编译；GRH 尚未独立证明。

@@ -1,0 +1,210 @@
+% 第十九批，第74章。原始 Lean ExcBoundOf.lean 的完全条件式数学证明。
+\chapter{Siegel 函数值下界与近一导数估计推出例外零距离：严格重证 \texorpdfstring{\texttt{ExcBoundOf}}{ExcBoundOf}}
+\label{ch:exc-bound-construction}
+
+\begin{auditnote}
+固定原始 Lean \texttt{original} 基线的
+\texttt{ExceptionalZeroBounds/ExcBoundOf.lean}
+第9--103行，所证接口是
+\[
+ \texttt{SiegelLower}\ \land\
+ \texttt{LDerivNearOne}
+ \Longrightarrow \texttt{ExcBound}.
+\]
+本章证明的是这条\emph{带前提的蕴涵}，
+不是重新独立证明不可有效的 Siegel 函数值下界。
+所有常数均先于模数、字符及零点固定。
+\end{auditnote}
+
+\section{真实量词与三项明确输入}
+设对每个 $\varepsilon>0$，
+存在 $a_\varepsilon>0$，
+使对全部模数 $q\ge1$ 的非主二次
+Dirichlet 字符 $\chi\bmod q$，
+有
+\begin{equation}\label{eq:exc-siegel-input}
+ |L(1,\chi)|\ge a_\varepsilon q^{-\varepsilon}.
+\end{equation}
+此为原 Lean 的 \texttt{SiegelLower}；
+一般是\emph{不可有效}下界。
+另设存在与 $q,\chi,\sigma$ 无关
+的 $C_D\ge0$，当
+$1-1/\log(3q)\le\sigma\le1$ 时，
+\begin{equation}\label{eq:exc-derivative-input}
+ |L'(\sigma,\chi)|
+ \le C_D\log^2(3q).
+\end{equation}
+这是原 Lean 的 \texttt{LDerivNearOne}。
+同时使用经典事实：非主
+Dirichlet $L(s,\chi)$
+在实数 $\sigma\ge1$ 无零。
+这保证下面实零 $\beta$ 必有 $\beta<1$；
+它不是 GRH 断言。
+
+\begin{lemma}[对数与任意正幂的精确比较]
+\label{lem:exc-logpower}
+对任意 $\delta>0$、$q\ge1$，
+令 $K_\delta=\log3+1/\delta$，
+则
+\[
+ \log(3q)\le K_\delta q^\delta,
+ \qquad K_\delta>0.
+\]
+\end{lemma}
+\begin{proof}
+由 $q\ge1$ 得 $q^\delta\ge1$，
+并利用
+$\log q\le q^\delta/\delta$，
+后一式由 $e^{\delta\log q}
+ \ge \delta\log q+1$
+立即得到。于是
+\[
+ \log(3q)=\log3+\log q
+ \le(\log3)q^\delta
+       +q^\delta/\delta
+ =K_\delta q^\delta.
+\]
+\end{proof}
+
+\begin{theorem}[零点距离的幂次下界]
+\label{thm:exc-bound-paper}
+假设 \eqref{eq:exc-siegel-input}、
+\eqref{eq:exc-derivative-input} 及
+上述经典 $\Re s\ge1$ 无零性。
+则对任意 $\varepsilon>0$，
+存在 $c_\varepsilon>0$，
+对所有 $q\ge1$、
+所有非主二次 $\chi\bmod q$、
+及所有实零 $L(\beta,\chi)=0$，
+成立
+\begin{equation}\label{eq:exc-bound-paper}
+ 1-\beta\ge c_\varepsilon q^{-\varepsilon}.
+\end{equation}
+更精确地，给定 $\varepsilon$，
+令
+\[
+ \delta=\varepsilon/3,\qquad
+ K=\log3+\frac{3}{\varepsilon},\qquad
+ C=\max(C_D,1),
+\]
+并令 $a=a_{\varepsilon/3}$。
+可取
+\begin{equation}\label{eq:exc-explicit-c}
+ c_\varepsilon
+ =\min\left\{\frac1K,\,
+              \frac{a}{CK^2}\right\}>0.
+\end{equation}
+\end{theorem}
+\begin{proof}
+固定 $\varepsilon>0$，
+先在\emph{选模数以前}确定
+$a,C,K,c_\varepsilon$。
+给定 $q,\chi,\beta$，
+记
+\[
+ H=\log(3q)>0,\quad
+ u=q^{\varepsilon/3}\ge1,\quad
+ \lambda=1-\beta>0.
+\]
+引理 \ref{lem:exc-logpower}
+保证 $H\le Ku$。
+由 $q^{-\varepsilon}=u^{-3}$，
+只需证 $\lambda\ge c_\varepsilon/u^3$。
+
+\emph{第一种情况：}
+$\beta\le1-1/H$，
+即 $\lambda\ge1/H$。
+由 $c_\varepsilon\le1/K$ 和
+$H\le Ku$ 得
+$c_\varepsilon H\le u\le u^3$。
+因此
+\[
+ c_\varepsilon u^{-3}
+ \le H^{-1}\le\lambda.
+\]
+这里明确用到 $u\ge1$；
+不能直接把对数界替换成 $q^\varepsilon$
+而漏掉三次幂。
+
+\emph{第二种情况：}
+$\beta>1-1/H$。
+由 $\beta<1$，
+闭区间 $[\beta,1]$
+包含于导数估计
+\eqref{eq:exc-derivative-input}
+的适用范围。
+沿实轴积分，
+\[
+ \begin{aligned}
+ |L(1,\chi)|
+ &=|L(1,\chi)-L(\beta,\chi)|\\
+ &=\left|\int_\beta^1L'(t,\chi)\,dt\right|\\
+ &\le C_DH^2(1-\beta)
+ \le CK^2u^2\lambda.
+ \end{aligned}
+\]
+另一方面，Siegel 下界
+\eqref{eq:exc-siegel-input}
+以指数 $\varepsilon/3$
+给
+$|L(1,\chi)|\ge a/u$。
+所以
+\[
+ \frac a u\le CK^2u^2\lambda,
+ \qquad
+ \lambda\ge\frac{a}{CK^2u^3}
+ \ge c_\varepsilon u^{-3}.
+\]
+两种情况穷尽实零位置，故
+\eqref{eq:exc-bound-paper} 成立。
+\end{proof}
+
+\section{特殊指数 $1/2$ 和不可有效性}
+将上面的 $\varepsilon$ 取为 $1/2$，
+得到某个\emph{统一} $c_S>0$，
+\[
+ \beta\le1-\frac{c_S}{\sqrt q}.
+\]
+这正是第
+\ref{ch:DH-finish-B3-final} 章
+使用的 \texttt{excBound(1/2)}
+数学输入。新的内容是已将
+\texttt{ExcBoundOf} 从两项已知
+标准输入严格推导完毕，而
+非将根号模数下界当作无来源的假设。
+
+还必须严格区别：
+若 \texttt{SiegelLower}
+的 $a_{\varepsilon/3}$
+不可有效，则
+\eqref{eq:exc-explicit-c}
+虽然写出了公式，
+并不使 $c_\varepsilon$
+成为可算法计算的数。
+不得以“显式 min 公式”
+声称已经解决 Siegel 常数
+不可有效性问题。
+
+\section{经典 Siegel 定理的文献闭合}
+\begin{theorem}\label{thm:exc-cited-74}
+对任意 $\alpha>0$，存在 $c_\alpha\in(0,1]$，使所有模数
+$q\ge1$ 的非主实 Dirichlet 字符的任意实零 $\beta$ 满足
+\[
+ 1-\beta\ge c_\alpha q^{-\alpha}.
+\]
+\end{theorem}
+\begin{proof}
+Montgomery--Vaughan, \emph{Multiplicative Number Theory I: Classical Theory},
+第11.2节定理11.14（Siegel）及余论11.15，给出了函数值下界及实零距离。
+亦见 Tao 2014 年12月9日讲义
+\href{https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/}{254A, Notes 2} 定理62(ii) 的全体字符非有效版本。
+为明确与源的非本原量词相容，取诱导本原实字符 $\chi^*$，导子 $f\mid q$。
+它非主，否则原字符亦主。若 $\beta>0$，有限 Euler 因子在正实部非零，
+故 $L(\beta,\chi^*)=0$。由 Siegel 实零距离定理，
+$1-\beta\ge c_\alpha^* f^{-\alpha}\ge c_\alpha^* q^{-\alpha}$。
+若 $\beta\le0$，直接用 $1-\beta\ge1\ge q^{-\alpha}$。
+取 $c_\alpha=\min(1,c_\alpha^*)$ 即得，模1无非主字符。
+\end{proof}
+该定理精确供应 \texttt{ExcBound} 的全称量词。第74章前文从函数值及导数推导的证明仍保留，
+指数1用于第557章候选素数计数，指数 $1/2$ 用于推斥链。
+常数一般非有效，只是存在统一正数；未声称可数值计算，亦未排除所有例外零。

@@ -1,0 +1,180 @@
+% !TEX program = xelatex
+\documentclass[UTF8,11pt,oneside]{ctexbook}
+\usepackage[a4paper,left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,tabularx,array,colortbl,tikz,xcolor,hyperref,fancyhdr,enumitem,microtype}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\definecolor{navy}{HTML}{19364B}
+\definecolor{teal}{HTML}{0F6473}
+\definecolor{sand}{HTML}{E9D9B7}
+\definecolor{cream}{HTML}{F6F4EE}
+\definecolor{soft}{HTML}{E8EFF1}
+\definecolor{warm}{HTML}{835019}
+\definecolor{charcoal}{HTML}{1C2932}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,pdftitle={黎曼 zeta 函数与 Alpoge-Claude 证明解读｜中文数学译注},pdfauthor={中文数学译注与审校}}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}
+\emergencystretch=3em
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}Alpöge--Claude｜黎曼 $\zeta$ 函数}\fancyhead[R]{\small\color{teal}中文数学译注·排版修订版}\renewcommand{\headrulewidth}{.35pt}\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\begin{document}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+ \fill[navy] (current page.south west) rectangle (current page.north east);
+ \fill[cream] (current page.south west) rectangle ([yshift=67mm]current page.south east |- current page.south west);
+ \fill[cream] ([yshift=0mm]current page.south west) rectangle ([yshift=68mm]current page.south east);
+ \draw[sand,opacity=.26,line width=.8pt] ([xshift=148mm,yshift=-130mm]current page.north west) circle[radius=66mm];
+ \draw[sand,opacity=.17,line width=.6pt] ([xshift=148mm,yshift=-130mm]current page.north west) circle[radius=84mm];
+ \draw[sand,opacity=.12,line width=.45pt] ([xshift=148mm,yshift=-130mm]current page.north west) circle[radius=108mm];
+ \foreach \n in {0,...,10}{
+  \draw[white,opacity=.045,line width=.4pt] ([xshift=15mm,yshift={-25mm-16mm*\n}]current page.north west) -- ([xshift=-15mm,yshift={-25mm-16mm*\n}]current page.north east);
+ }
+ \draw[teal!65!white,line width=3pt] ([xshift=0mm,yshift=68mm]current page.south west) -- ([xshift=0mm,yshift=68mm]current page.south east);
+ \node[anchor=north west,text=white,inner sep=0pt] at ([xshift=24mm,yshift=-27mm]current page.north west) {\sffamily\fontsize{10}{14}\selectfont MATHEMATICAL READING EDITION\quad /\quad 中文数学译注};
+ \node[anchor=west,text=white,inner sep=0pt,text width=164mm,align=left] at ([xshift=24mm,yshift=-95mm]current page.north west) {\sffamily\bfseries\fontsize{29}{44}\selectfont 黎曼 $\zeta$ 函数\\与 Alpöge--Claude\\证明解读};
+ \node[anchor=west,text=sand,inner sep=0pt,text width=162mm,align=left] at ([xshift=24mm,yshift=-149mm]current page.north west) {\fontsize{15}{25}\selectfont 中文译注・数学核验・结构整理};
+ \node[anchor=west,text=white,opacity=.17,inner sep=0pt] at ([xshift=101mm,yshift=-195mm]current page.north west) {\fontsize{78}{95}\selectfont $\zeta(s)$};
+ \node[anchor=north west,text=navy,inner sep=0pt,text width=160mm] at ([xshift=24mm,yshift=53mm]current page.south west) {\sffamily\bfseries\fontsize{14}{22}\selectfont 编校阅读版\quad 2026};
+ \node[anchor=north west,text=charcoal,inner sep=0pt,text width=164mm,align=left] at ([xshift=24mm,yshift=41mm]current page.south west) {\fontsize{10.5}{17}\selectfont 以164页英文原稿为底本，整理证明结构、术语与公式。\\正文与历史质检记录分别编排；引用性证明输入按其实际证据状态表述。};
+ \node[anchor=south east,text=teal,inner sep=0pt] at ([xshift=-24mm,yshift=15mm]current page.south east) {\sffamily\fontsize{9.5}{13}\selectfont 精装风格排印 · XeLaTeX / TikZ};
+\end{tikzpicture}
+\null\clearpage
+\thispagestyle{empty}
+\begin{center}
+\vspace*{23mm}
+{\sffamily\bfseries\color{navy}\fontsize{24}{34}\selectfont 黎曼 $\zeta$ 函数与\\Alpöge--Claude 证明解读}\par\vspace{9mm}
+{\color{teal}\fontsize{15}{23}\selectfont 中文数学译注 · 编校阅读版}\par
+\end{center}
+\vspace{18mm}
+\noindent\color{teal}\rule{\linewidth}{.9pt}\color{black}
+\vspace{6mm}
+\noindent\textbf{文献依据}\quad\textit{The Alpöge--Claude proof of the Riemann hypothesis explained for the Riemann zeta function}，2026年11月21日，英文164页。
+\par\medskip
+\noindent\textbf{整理方式}\quad{}对原稿重要论证进行中文译注、结构归纳与数学审校。保留原公式编号；与英文原稿不存在逐句覆盖关系，不应作为无删节译本使用。
+\par\medskip
+\noindent\textbf{证明状态}\quad{}“原稿内推导”表示底本提供所述推导；“条件性推导”表示必须引入明确假设；“引用输入”表示结果依赖文献或形式化证明。任何一个状态均不表示本书独立完成了整个黎曼猜想的证明认证。
+\par\medskip
+\noindent\textbf{编排说明}\quad{}十辑数学正文经过术语与提示框统一修订。历次QC1--QC16质检材料作为独立审校档案保存，以免过程性记录打断正文阅读。
+\vfill
+{\small\color{navy}Alpöge--Claude 证明解读 · 数学译注与审校\hfill 2026 / 编校阅读版}
+\clearpage
+\chapter*{总目录}
+\noindent\color{teal}\rule{\linewidth}{.7pt}\color{black}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{@{}p{12mm}p{135mm}r@{}}
+\toprule 编号 & 章节 & 页码 \\ \midrule\endfirsthead
+\toprule 编号 & 章节 & 页码 \\ \midrule\endhead
+\rowcolor{soft}\multicolumn{3}{@{}l}{\color{navy}\bfseries 第一辑 · I 部分（证明策略）\hfill 原稿 1--25 页}\\
+1 & 原稿目录的中文索引 & 8\\
+2 & 证明策略：把零点问题变成整除与大小的 & 9\\
+3 & 从零点到平滑素数和 & 11\\
+4 & 切比雪夫的障碍与复乘模型 & 13\\
+5 & 用theta 级数、权重与特征修复缺陷 & 15\\
+6 & 主不等式(M) 与参数的准确结构 & 18\\
+7 & 从(M) 回到G(x)：两个尺度与三个扭曲 & 20\\
+8 & 主不等式算术证明的结构：theta 提升、 & 22\\
+9 & 临界指数、广义情形与文献定位 & 24\\
+10 & 后续章节的原文结构索引 & 27\\
+11 & 统一数学术语表 & 28\\
+\rowcolor{soft}\multicolumn{3}{@{}l}{\color{navy}\bfseries 第二辑 · II 部分（解析归约）\hfill 原稿 26--53 页}\\
+1 & 零点迫使何种现象？（II.1） & 29\\
+2 & 用整除性计数素数（II.2） & 31\\
+3 & 归约到一个素数和（II.3） & 33\\
+4 & 主不等式M 的陈述（II.4） & 35\\
+5 & 从表格回到单一素数和（II.5） & 38\\
+6 & 主不等式的算术来源（II.6） & 41\\
+7 & 第II 部分的公式与证明依赖索引 & 49\\
+\rowcolor{soft}\multicolumn{3}{@{}l}{\color{navy}\bfseries 第三辑 · III.1–III.3\hfill 原稿 54--65 页}\\
+1 & 辅助素数的选择与估计B（III.1） & 51\\
+2 & 远大尺度上的估计C（III.2） & 57\\
+3 & 列集合T2 与T 的构造（III.3） & 60\\
+\rowcolor{soft}\multicolumn{3}{@{}l}{\color{navy}\bfseries 第四辑 · III.4\hfill 原稿 66--79 页}\\
+1 & 一元模型与多变量系数估计 & 65\\
+2 & 矩阵代换、多项式与映射链 & 67\\
+3 & theta 核的均方范数与周期平均 & 69\\
+4 & theta 提升的谱下界与核次数比较 & 73\\
+5 & 映射链末端配对与最终大小不等式 & 76\\
+\rowcolor{soft}\multicolumn{3}{@{}l}{\color{navy}\bfseries 第五辑 · III.5\hfill 原稿 80--91 页}\\
+1 & 源代码中的目标不等式与theta 核模型 & 80\\
+2 & 高度二对数的逆级数与加权赋值 & 83\\
+3 & 积分性假设(B) 与例外单项式 & 85\\
+4 & 一个Taylor 系数的赋值：半径如何抵消 & 88\\
+5 & 顶行优化、线性规划及强弱对偶 & 90\\
+6 & 定理J：子式微分的统一赋值下界 & 92\\
+7 & 仍从原始Lean 证明引用的关键输入 & 95\\
+\rowcolor{soft}\multicolumn{3}{@{}l}{\color{navy}\bfseries 第六辑 · III.6\hfill 原稿 92--111 页}\\
+1 & 数域上的格：三项基础引理 & 98\\
+2 & 胶合格与斜率：定理L4 & 100\\
+3 & 两条证明分支：记账与真实整除性 & 103\\
+4 & 单个素数的权重、增益与损失 & 105\\
+5 & 全部素数求和：拆分类别与十一项损失 & 108\\
+6 & 模型计算：哪些主项相互抵消 & 111\\
+7 & 形式化来源与适用前提 & 113\\
+\rowcolor{soft}\multicolumn{3}{@{}l}{\color{navy}\bfseries 第七辑 · III.7\hfill 原稿 112--128 页}\\
+1 & 记号、尺度与链的设定 & 116\\
+2 & 十一组输入：精确条件与数学意义 & 118\\
+3 & 定理III.7.1：从输入到大小不等式 & 121\\
+4 & 积分线的周期平均：指数校正的作用 & 125\\
+5 & 剩余算术输入的来源与尚未重证的步骤 & 128\\
+6 & Lean 依赖与核验结论 & 131\\
+\rowcolor{soft}\multicolumn{3}{@{}l}{\color{navy}\bfseries 第八辑 · III.8\hfill 原稿 129--143 页}\\
+1 & 本节对象与三条引用陈述 & 137\\
+2 & 引理T1：从Gram 块到迹的二阶矩 & 140\\
+3 & 推论T2：配对映射的像覆盖 & 143\\
+4 & 引理T3：有限模型中的相对迹公式 & 146\\
+5 & 深层数论输入(R1)–(R5) 与量级 & 148\\
+6 & 权重交错与词族的构造 & 151\\
+7 & Lean 依赖审计与质量检查 & 152\\
+\rowcolor{soft}\multicolumn{3}{@{}l}{\color{navy}\bfseries 第九辑 · III.9\hfill 原稿 144--161 页}\\
+1 & 源代码中的上同调群与定理G & 155\\
+2 & 从上同调长度到格的分母损失 & 157\\
+3 & 为何称为Vandiver 型界 & 159\\
+4 & Lean 中定理G 的证明架构 & 161\\
+5 & 可计算的特例：Q 与Q(i) & 165\\
+6 & 定理依赖与证明范围 & 170\\
+\rowcolor{soft}\multicolumn{3}{@{}l}{\color{navy}\bfseries 第十辑 · 计算与参考资料\hfill 原稿 162--164 页}\\
+1 & 计算说明（Computations） & 174\\
+2 & 文献目录（References） & 175\\
+\bottomrule
+\end{longtable}
+\clearpage
+\chapter*{统一术语表}
+\noindent\color{teal}\rule{\linewidth}{.7pt}\color{black}
+\normalsize\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}p{.48\linewidth}p{.46\linewidth}@{}}
+\toprule 英文原词或通行称谓 & 本书中文用语 \\ \midrule\endfirsthead
+\toprule 英文原词或通行称谓 & 本书中文用语 \\ \midrule\endhead
+one-sided criterion & 单侧判据\\
+smoothed prime-power sum & 平滑化素数幂和\\
+Mellin transform & 梅林变换\\
+Dirichlet character & 狄利克雷特征\\
+inert prime & 惰性素数\\
+split prime & 分裂素数\\
+complex multiplication & 复乘\\
+formal group & 形式群\\
+theta series & theta 级数\\
+theta kernel & theta 核\\
+theta lift & theta 提升\\
+root discriminant & 根判别式\\
+mean slope & 平均斜率\\
+maximal slope & 最大斜率\\
+covolume & 余体积\\
+Gram matrix & Gram 矩阵\\
+trace formula & 迹公式\\
+Bessel pairing & Bessel 配对\\
+complex conjugation & 复共轭\\
+antilinear & 共轭线性\\
+valuation & 赋值\\
+local integrality & 局部整性\\
+cohomology & 上同调\\
+Lean formalization & Lean 形式化证明\\
+conditional proof & 条件性推导\\
+\bottomrule
+\end{longtable}
+\vspace{4mm}
+\noindent\textbf{符号约定与证据标签。} 符号 $(M)$、$(B)$、$(C)$，以及编号 $(\mathrm{II}.n)$、$(\mathrm{III}.n)$ 依原稿。文中三种证据标签统一为“原稿内推导”“条件性推导”“引用输入”。所有局部模型、有限数值验算仅说明对应的有限命题。
+\par\medskip
+\noindent\textbf{引文提示。} “引用输入”所指 Lean 声明须进一步审查其完整假设与最终实例化；译注中出现完整推导链的图示时，亦应结合这一定义阅读。
+\clearpage
+\end{document}

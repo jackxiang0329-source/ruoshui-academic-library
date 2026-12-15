@@ -1,0 +1,260 @@
+% Batch 48: finite-field mass and actual terminal dependency checkpoints.
+\chapter{平方自由标签的总质量及固定因子质量}
+\label{ch:torus-mass-229}
+设 $g$ 为素数，$\mathcal S_N$ 为 $\mathbb F_g[X]$ 中首一、次数 $N$、平方自由且常数非零的多项式集合。
+按固定源 SamePartIffOfNeZero.lean 定义，
+若 $f=\prod P$ 为不同首一不可约因子之积，
+\[
+ t(f)=\prod_{P\mid f}(g^{\deg P}-1),\qquad
+ \mu_N(A)=\sum_{f\in\mathcal S_N,\ A(f)}t(f)^{-1}.
+\]
+空多项式乘积为 $f=1$，权重1。该测度是次概率而非默认概率。
+记 $I_j$ 为次数 $j$ 的非零常数首一不可约多项式数。
+每个贡献 $j$ 个不同非零 $\mathbb F_{g^j}$ 根，故 $I_j\le(g^j-1)/j$。
+指定因子次数型 $m_j$ 且 $\sum jm_j=N$ 的权重为
+\[
+ \prod_j {I_j\choose m_j}(g^j-1)^{-m_j}
+ \le \prod_j \frac1{j^{m_j}m_j!}.
+\]
+右侧正是均匀随机 $S_N$ 置换具有该循环型的概率：
+排列 $N$ 个标签，按指定循环长度分块，除去各循环旋转及同长度循环重排。
+求和得 $\mu_N(\mathrm{true})\le1$，且任意因子型性质的质量不超过相应置换概率。
+另一方面形式幂级数唯一分解给全部首一多项式生成函数
+$\prod_P(1-z^{\deg P})^{-1}=(1-gz)^{-1}$，
+故平方自由生成函数为 $(1-gz^2)/(1-gz)$。
+$N\ge2$ 时有 $g^N-g^{N-1}$ 个平方自由首一多项式；排除常数零者至多再减 $g^{N-1}$。
+$N=1$ 直接为 $g-1$，$N=0$ 直接为1。
+因 $t(f)\le g^N$，得到
+\[
+ \boxed{1-2/g\le\mu_N(\mathrm{true})\le1.}
+\]
+若 $h\in\mathcal S_a$，$h\mid f$ 时 $f=hu$，$u\in\mathcal S_{N-a}$ 且与 $h$ 互素。
+若 $a>N$ 无此 $f$。否则商映射单射，$t(f)=t(h)t(u)$，
+故 $\mu_N(h\mid f)\le t(h)^{-1}\mu_{N-a}(\mathrm{true})\le t(h)^{-1}$。
+这同时恢复固定源 SquarefreeLabelTorusMassDivisorBound、OneSubTwoDivLeSquarefreeLabelMass
+及 MassDegTypeLeCycleType 的数学结论。
+
+\chapter{跨不可约因子的根碰撞及统一质量常数}
+\label{ch:cross-mass-230}
+记 $L_{\ell,d}=\ell^{v_\ell(g^d-1)}$，$u=g^{-1/4}$，假定 $g\ge4096$，故 $u\le1/8$。
+若 $x\in\mathbb F_{g^d}^\times,y\in\mathbb F_{g^e}^\times$ 的去 $\ell$ 主分量相等，
+其公共投影在两个有限域交 $\mathbb F_{g^{(d,e)}}^\times$ 中。
+投影各纤维大小为 $L_{\ell,d}$ 与 $L_{\ell,e}$（有限域乘法群循环）。
+故根对数至多
+$(g^{(d,e)}-1)L_{\ell,d}L_{\ell,e}$。
+如果 $x,y$ 的最小多项式不同，二者乘积为平方自由的固定因子，
+第229章给含该因子事件的质量至多 $1/((g^d-1)(g^e-1))$。
+对所有根对求和即得固定 $d,e,\ell$ 跨因子碰撞质量上界
+\[
+ \frac{(g^{(d,e)}-1)L_{\ell,d}L_{\ell,e}}{(g^d-1)(g^e-1)}
+ \le (4096/4095)^2 u^{d+e}
+\]
+其中 $\ell\notin BB(N,g)$，$d,e\le N$，使用 $(d,e)\le(d+e)/2$ 和第221章。
+若 $x\ne y$ 且投影相等，$x/y$ 非平凡 $\ell$ 幂阶，
+故 $\ell$ 必整除 $(g^d-1)(g^e-1)$，其可能数目 $\le(d+e)\log_2g$。
+几何级数给
+$\sum_{d,e\ge1}(d+e)u^{d+e}=2u^2/(1-u)^3$，
+且 $(4096/4095)^2\,2/(1-1/8)^3<7/2$。
+所以跨因子碰撞质量 $\le(7/2)\log_2 g/\sqrt g$。
+同因子碰撞：第226章对固定 $d\ge2,\ell$ 给至多 $g^{3d/4}$ 个坏因子；
+每个固定因子质量至多 $(g^d-1)^{-1}$，
+可能素数至多 $d\log_2g$，故总质量
+$\le 2\log_2g\sum_{d\ge2} d u^d$。
+由 $\sum_{d\ge2}d u^d=u^2(2-u)/(1-u)^2\le6u^2$，
+得 $\le12\log_2g/\sqrt g$。
+合并两类覆盖所有不同根，使用 $\log2>31/46$（例如 $\log2=2(1/3+1/(3^3\cdot3)+\cdots)>2(1/3+1/81)$），
+严格恢复
+\[
+ \boxed{\mu_N(\neg RootsApart)\le23\log g/\sqrt g.}
+\]
+源 SquarefreeLabelTorusMassRootsNotDistinctLe.lean 的两项常数分别为12与7/2；
+这里并未把跨因子碰撞当成单因子的特殊情况。
+
+\chapter{指定根去主分量避开：一次与高次的不同估计}
+\label{ch:avoid-mass-231}
+给定 $c\in\mathbb F_g^\times$。对 $x\in\mathbb F_{g^j}^\times$，
+若投影与 $c$ 相等，则 $x/c$ 为 $\ell$ 幂阶，故 $x$ 落在 $c$ 乘 $\ell$-Sylow 子群中。
+若 $x=c$，在本章 $16\mid g-1$ 下可选 $\ell=2$；否则 $\ell$ 必整除 $g^j-1$。
+所以所有可能坏根数至多 $S(g^j-1)$，其中
+$S(n)=\sum_{\ell\mid n,\ell\ {\rm prime}}\ell^{v_\ell(n)}$。
+每个坏首一不可约因子 $P$ 的 $j$ 个 Frobenius 共轭根均坏
+（$c$ 固定、投影与 Frobenius 相容），故坏因子数至多 $S(g^j-1)/j$。
+第229章固定因子界给
+\[
+ \mu_N(\neg RootsAvoid(c))\le\sum_{j=1}^N
+ \frac{S(g^j-1)}{j(g^j-1)}.
+\]
+源 PrimeOK 的相关条件为两个不同奇素数 $q,d$，$\max(q,d)\ge16$，$16qd\mid g-1$。
+令 $b=\min(q,d),B=\max(q,d)$。
+在 $g-1$ 的素数幂分解中，三个不同因子 $a_2\ge16,a_b\ge b,a_B\ge B$。
+其和/积乘 $b$ 不超过
+$b/(a_2a_b)+b/(a_2a_B)+b/(a_ba_B)\le2/16+1/B<1/4$。
+加入任何其余素数幂 $z\ge2$ 不增加和/积（若原和 $s\ge2$、积 $P$，$(s+z)/(Pz)\le s/P$）。
+故 $S(g-1)/(g-1)\le1/(4b)$。
+对 $j\ge2$，按 $\ell\mid g-1$ 与否分组。
+LTE（奇素数及 $g\equiv1\bmod4$ 的二进情形）给
+$v_\ell(g^j-1)=v_\ell(g-1)+v_\ell(j)$ 当 $\ell\mid g-1$。
+第一组素数幂乘积整除 $j(g-1)$，第二组整除 $(g^j-1)/(g-1)$。
+每组各因子 $\ge2$，其和不超过积（空组和0），因此
+\[
+ S(g^j-1)\le j(g-1)+(g^j-1)/(g-1).
+\]
+LTE 可由二项式展开：对奇 $\ell$，指数乘 $\ell$ 使赋值加1，指数素于 $\ell$ 保持赋值；
+对 $\ell=2$，$g\equiv1\bmod4$ 使平方时 $v_2(g+1)=1$，迭代同理。
+于是高次项 $\le (g-1)/(g^j-1)+1/(j(g-1))$。
+第一部分 $\le g^{-(j-1)}$，求和至多 $1/(g-1)$；第二部分由
+$\sum_{j=2}^N1/j\le\log N$。
+对 $N\ge1$ 得
+\[
+ \boxed{\mu_N(\neg RootsAvoid(c))\le
+ 1/(4\min(q,d))+(1+\log N)/(g-1).}
+\]
+$N=0$ 直接为空坏事件。此推导也说明为何源一次因子不能只用高次几何级数界。
+
+\chapter{置换不变子集的统一七八界}
+\label{ch:stable-subsets-232}
+源 HasDiv(a) 对 $0<a<N$ 等价于因子次数型中有子多重集和为 $a$。
+第229章将其质量上界化为均匀置换存在大小 $a$ 的不变子集的概率。
+对固定 $a$ 元子集 $A$，稳定它的置换有 $a!(N-a)!$ 个。
+稳定后两侧置换独立均匀。任意 $k\ge1$ 的置换有固定点概率至少 $1/2$：
+无固定点概率由容斥为 $\sum_{j=0}^k(-1)^j/j!$，$k=1$ 为0，
+$k\ge2$ 交错和不超过第2项截断 $1-1+1/2$。
+故稳定 $A$ 的置换中，至少四分之一两侧均有固定点。
+对 $(A,\sigma)$ 定权 $w=0$ 若不稳定，若稳定且两侧均有固定点则4，否则8。
+固定 $A$ 的总权重 $\le7a!(N-a)!$。
+另一方面若 $\sigma$ 有至少一个稳定 $A$，要么其权重8，
+要么可交换 $A$ 内外各一个固定点，得到不同的同样大小稳定 $A'$，
+二者权重均至少4。因此对任意该类 $\sigma$，全子集总权至少8。
+交换双重求和得到
+\[
+ 8\,\#\{\sigma:\exists A,\ |A|=a,\ \sigma A=A\}
+ \le {N\choose a}7a!(N-a)!=7N!.
+\]
+于是
+\[
+ \boxed{\mu_N(HasDiv(a))\le7/8.}
+\]
+不假定因子独立，也没有误用期望等于1推导严格概率界。
+该论证与源 CardPermExistsStableSubsetLe.lean 的权4/8 构造一致。
+
+\chapter{大素数次数因子与显式初等素数下界}
+\label{ch:long-prime-factor-233}
+令 $N\ge100000$，$S=\{p\ {\rm prime}:N/2<p\le N-3\}$。
+随机 $S_N$ 中出现长度 $p>N/2$ 的循环概率 $1/p$：
+选 $p$ 个元素、排列为循环 $(p-1)!$，其余任意排列，除以 $N!$。
+不同 $p$ 事件互斥。第229章的因子型支配因此给
+$\mu_N(\neg HasPrimeFactor)\le1-\sum_{p\in S}1/p$。
+下面给源显式范围的初等数值下界。
+记 $m=\lfloor N/2\rfloor$，$s=\lfloor\sqrt{2m}\rfloor$，$k=|S|$。
+经典 primorial 界 $\prod_{p\le n}p\le4^n$ 可归纳：
+奇数 $2a+1$ 的 $a+1<p\le2a+1$ 素数都整除 $\binom{2a+1}{a}$，
+后者不超过 $2^{2a}$（两中央项相等），并乘归纳的 $4^{a+1}$；
+偶数 $2a\ge4$ 非素数，由前一奇数界，$n=1,2$ 直接。
+中央二项式 $\binom{2m}{m}\ge4^m/(2m+1)$。
+其素因子赋值为 $\sum_{j\ge1}(\lfloor2m/p^j\rfloor-2\lfloor m/p^j\rfloor)$，每项为0或1。
+$p\le\sqrt{2m}$ 的每个素数幂因子至多 $2m$；
+$p>\sqrt{2m}$ 指数至多1，且 $2m/3<p\le m$ 时指数0。
+由此
+\[
+ {2m\choose m}\le (2m)^{s+1}4^{\lfloor2m/3\rfloor}
+ \prod_{m<p\le2m}p.
+\]
+最后乘积仅有至多3个素数不在 $S$（均在 $N-2,N-1,N$），故至多 $N^{k+3}$。
+因 $2m+1\le 2N$ 且 $2\le N$，可保守取
+\[
+ (m-\lfloor2m/3\rfloor)\log4\le (s+6+k)\log N .
+\]
+对 $N\ge10^5$，$\log N/\sqrt N$ 递减且在 $10^5$ 小于 $0.04$
+（$\log10<2.4,\sqrt{10^5}>300$ 即可严格用稍强 $\sqrt{10^5}>310$）。
+故 $(s+6)\log N\le0.04N+0.24\sqrt N<0.041N$。
+又 $(m-\lfloor2m/3\rfloor)\log4\ge(N-1)\log4/6>0.22N$，
+其中 $\log4>4/3$ 可由 $\log2$ 的正项级数得出。
+所以 $k\log N>0.179N>N/10$。
+最后 $\sum_{p\in S}1/p\ge k/N>1/(10\log N)$。
+由此恢复源 CentralBinomLePowCardPrimesBetween 与 NoLargePrimeFactor 的数学结论：
+\[
+ \boxed{\mu_N(\neg HasPrimeFactor)\le1-1/(10\log N).}
+\]
+不需要假设素数定理或 GRH。
+
+\chapter{真实 Good 标签族的完整质量下界}
+\label{ch:good-mass-234}
+设 $f=|\iota|$ 为标签行数（此处 $f$ 是整数，非多项式），每行有 $m$ 个指定单位 $c_{vj}$。
+在 $\mathcal S_N^\iota$ 上取权 $\prod_v t(F_v)^{-1}$ 的乘积次概率测度。
+总质量至少 $(1-2/g)^f\ge1-2f/g$，至多1。
+源 Good 要求 IsGood 对 $c$ 与 $c^{-1}$ 都成立；两者共享平方自由、根互异、因子次数及大素数因子项。
+坏事件可由五类覆盖：任一行根碰撞；任一指定 $c$ 根碰撞；任一指定 $c^{-1}$ 根碰撞；
+存在 $1\le a\le N/2$ 使每行都有次数 $a$ 因子；所有行均无所需大素数次数因子。
+各单行事件的乘积质量不超过其单行质量（其他行总质量 $\le1$）。
+由229–233章、有限并上界及乘积恒等式，五类质量上界之和为
+\[
+ E=23 f\frac{\log g}{\sqrt g}
+ +2fm\left(\frac1{4\min(q,d)}+\frac{1+\log N}{g-1}\right)
+ +\frac N2(7/8)^f+e^{-f/(10\log N)}.
+\]
+最后项使用 $(1-t)^f\le e^{-ft}$；即使 $f=0$ 上界仍合法。
+令源 $badBound=3f/g+E$，则
+\[
+ \boxed{\sum_{F\in goodSet}\prod_v t(F_v)^{-1}
+ \ge 1-2f/g-E=1-(badBound-f/g).}
+\]
+这精确恢复固定源 GoodSquarefreeLabelTuplesWeightGe.lean 的常数、量词和两套指定值。
+条件是 $N\ge100000,g\ge4096$ 为素数，两个不同奇素数 $q,d$，
+$\max(q,d)\ge16,16qd\mid g-1$；不额外要求 $c_{vj}$ 非平凡。
+若右边严格正，则存在 Good 标签族。
+但存在标签族不自动给出真实自守表示：仍需谱投影及局部系列实现。
+
+\chapter{从标签质量到局部系列权重：真实坏权桥}
+\label{ch:bad-weight-235}
+源 BadLabelTupleWeightLeBound.lean 明确使用 SeriesRepresentationWeightLowerBound。
+设局部系列归一权 $w_v(P)$ 满足 $w_v(P)\ge(1-1/g)t(P)^{-1}$，
+且对应卷积在单位点的比例等于 $w_v(P)$。
+将该性质作为已明确定位但未在本章独立重证的表示论输入。
+对 Good 族，乘积权求和 $W=\sum_{F\in goodSet}\prod_v w_v(F_v)$。
+令 $S$ 为第234章的 Good 标签质量，$0\le S\le1$。
+非负乘积给 $W\ge(1-1/g)^f S\ge(1-f/g)S\ge S-f/g$。
+所以
+\[
+ \boxed{1-W\le1-S+f/g\le badBound.}
+\]
+在有限群归一卷积 $\operatorname{conv}(a,b)(x)=\sum_y a(y)b(y^{-1}x)$
+（或同一归一使单位 Dirac 成为卷积单位）下，
+$\operatorname{conv}(\delta-eGood,b)(1)=b(1)-\sum_{F\in goodSet}\operatorname{conv}(e_F,b)(1)$。
+外张量卷积逐分量分解，故若各系列比例为上述 $w_v$，
+坏投影单位点为 $(1-W)b(1)$，精确解释源 badWeight_le。
+本章只证明标量及有限卷积桥，未从任意 $IsSeries$ 直接断言局部权下界或投影的正性。
+进一步的实际 $\operatorname{rk}\rho$ 比例需要 CountAt、卷积幂等性及 trace 比较，下一批检查。
+
+\chapter{最终真实定理依赖、工作量与验证边界}
+\label{ch:terminal-deps-236}
+固定镜像 Supplements/Kernels/MainTheorems.lean（blob 6a542d7ce969a791fd12ce575f587e6bc29044bf）
+实际定义 allChi 为 UpperTheory.FinalTheorems.everyCharacter，
+rhOfAll 调用 Formalism.VW.rh_of_every allChi，
+critAll 调用 Formalism.VW.critLine allChi，后者明确 primitive 角色及 $0<\Re s<1$。
+CharacterBoxes/MainConclusion.lean（blob ee340012ab19713a8acfecf8adc6a331cbc2f1a4）
+给
+\[
+ \texttt{everyCharacter} \leftarrow
+ \texttt{everyCharacter\_of\_row}(\texttt{galoisLocalGlobalStrong\_recParameter}).
+\]
+RowSrc.lean 的实际右侧为
+galoisRepresentations_of_thetaLift UpperTheory.TP.K.tLiftK。
+GaloisRepresentationsOfThetaLift.lean（blob 869a5e68fcff90c1ee29a6dae75594ed8a59ada9）
+进一步给 galoisLocalGlobalStrong_of_geometry_lift UpperTheory.Gal.Int.Geo.geoOne_holds up。
+VwinOfRow.lean（blob 4cba179acd45ac08d3cad21f51c9b9d62715a9a4）使用
+automorphic_window_of_inputs (OpenImageCondition.mk h) (baseChangeN h)。
+MainConclusion 同时调用 every_character_of_literature_of_vWin，传入行条件、recTExists、VWin。
+该文件 EveryCharacterOfLiteratureOfVWin.lean（blob a13ba1f8c38d4dbf2ddd809fbf9610a007936c24）
+长度97369字符并含大量数学模块 imports；本次只读入口及导入片段，不把全部导入视为已审。
+因此已定位真实主链的三个紧邻障碍：几何实现 geoOne_holds、Theta lift tLiftK、窗口 VWin 及其最终解析拼合。
+本批推进标签质量，不声称这些障碍已经消失。
+后续任务按可验收模块划分：
+(1) 局部系列权重与秩比较、实际 IsGood 标签实现；
+(2) 局部 Langlands 与惯性参数、全局 Galois 行；
+(3) Theta lift 构造、非零与 Hecke 谱；
+(4) 几何实现、上同调、纯性及比较；
+(5) VWin 与 base change/open image、最终解析窗口拼合；
+(6) 所有剩余经典输入与实际源码调用图，特别是第211章等秩边界；
+(7) 主稿第1–18章合订、XeLaTeX 全量编译、固定源码 Lean 内核 replay 与公理清单。
+这七组是工作清单而非七个单一未证引理，更非完成百分比。
+本批未执行独立 Lean 内核 replay，未确认 XeLaTeX；任何最终证明有效性仍待完整审计。

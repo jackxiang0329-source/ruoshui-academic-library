@@ -1,0 +1,212 @@
+% 第十八批，第70章：精确终端命题、见证和消去的量词。
+\chapter{强化 Deuring--Heilbronn 终端定理的真实 Lean 类型与全部固定常数}
+\label{ch:dh-finish-type-b3}
+
+\begin{auditnote}
+固定 Lean 原始提交
+\texttt{40e56bab026552e089d7afcfeff08d2defb9c005}
+的
+\texttt{PNTDHBSt.lean}、
+\texttt{DHFinish2Of.lean}、
+\texttt{DeuringHeilbronnFinishTuran.lean}、
+\texttt{TwentyFiveMulSmallConstant.lean}、
+\texttt{NormUSum.lean}
+已逐文件读取。
+本章转写真正的
+\texttt{DeuringHeilbronnMB} 类型，
+明确 \emph{损失幂次 $B=3$}、
+三个常数的量词以及后续有限矛盾
+所用的全部辅助量。
+这是终端证明的严格索引，
+尚须由接下来三章逐步闭合。
+\end{auditnote}
+
+\section{所证明的是 Dirichlet 字符版而非任意自守 $L$ 函数版}
+固定 $M\ge3$、$T\ge2$，
+$\chi_1\bmod M$ 为非主实二次
+Dirichlet 字符，取
+\[
+ L(\beta,\chi_1)=0,\qquad \beta<1,
+\]
+并取 $\chi\bmod M$ 的零点
+$\rho$，满足
+\[
+ |\Im\rho|\le T,\qquad
+ (\chi,\rho)\ne(\chi_1,\beta).
+\]
+原始 \texttt{DeuringHeilbronnMB}
+要求\emph{先存在}统一的
+$c_0,c_1,c_2>0$ 及整数 $B$，
+然后对所有这样的
+$M,T,\chi_1,\chi,\beta,\rho$
+断言
+\[
+ \beta>1-\frac{c_1}{\log(MT)},\quad
+ \Re\rho\ge1-c_0
+ \ \Longrightarrow\
+ 1-\Re\rho\ge
+ \frac{c_2}{\log(MT)}
+ \log\frac{c_1}
+ {(1-\beta)(\log(MT))^B}.
+\]
+特别，$\beta$ 的前件严格是
+$\beta>1-c_1/\log(MT)$，
+不是“$\beta$ 已经满足 RH”；
+$1-\Re\rho$ 是正的零点横向距离，
+不可更改为 $|\rho-\frac12|$。
+
+\section{来源中的两项外部经典输入}
+在原始
+\texttt{DeuringHeilbronnFinishTuran.lean}
+第19--20行，首先取得
+\[
+ c_S>0,\qquad c_Z>0.
+\]
+$c_S$ 来自
+\texttt{excBound} 取指数 $1/2$，
+其所需数学形式为
+\begin{equation}\label{eq:DH-finish-Siegel-half}
+ 1-\beta\ge \frac{c_S}{\sqrt M}.
+\end{equation}
+这里常数可以不可有效计算，
+但必须对模数和 $\beta$ 统一；
+不可用符号 $\gg$ 隐去。
+$c_Z$ 来自
+\texttt{DHF.region\_gap}：
+当另一零点与 $(\chi_1,\beta)$
+不完全相同时，
+\begin{equation}\label{eq:DH-finish-region}
+ 1-\Re\rho\ge
+ \frac{c_Z}{2\log(MT)}.
+\end{equation}
+这两个输入已在原始形式化
+依赖链出现；本章不把它们
+冒充由有限 Tur\'an 不等式推出。
+
+\section{原版 Lean 的显式常数构造}
+从第 \ref{thm:turan-1600-proved} 章
+的有限 Tur\'an 命题，取
+\[
+ C_T=1600,\qquad a=1.
+\]
+记 \texttt{DHIneqF} 的统一常数
+为 $C_F>0$，
+\texttt{DHPrime} 的为 $C_P>0$。
+原始形式化允许更一般
+$C_T>0$、$a\in\mathbb N_{\ge1}$；
+下面沿此一般性证明，再在最终
+结论取 $C_T=1600,a=1$。
+定义
+\begin{align}
+ R&=16e^{a+1},&
+ \varepsilon&=R^{-1},&
+ \theta&=(2\log R)^{-1},&
+ D&=\log\max(C_T,1),\label{eq:DH-finish-small1}\\
+ \kappa&=\frac{\theta\varepsilon^2}{a(D+1)},&
+ c_0&=\frac1{25R},&
+ E_0&=\exp\!\left(\frac{aD}{\varepsilon^2}\right),&
+ j_0&=1+\frac{a}{\varepsilon^2}.
+ \label{eq:DH-finish-small2}
+\end{align}
+这些量满足
+\[
+ R>16,\ \varepsilon>0,\ 
+ 0<\theta<1,\ 
+ 0<\kappa\le\theta,\ 
+ c_0\le1/25,\quad
+ 25c_0=\varepsilon.
+\]
+取
+\begin{equation}\label{eq:DH-finish-c1}
+ c_1=\min\left(\frac{c_Z}{4},\frac1{20}\right)>0.
+\end{equation}
+再记
+\begin{align}
+ A_*&=\frac{8C_P}{c_Z}+\frac4{c_Z}
+       +\frac{32C_P}{c_S},\notag\\
+ G&=A_*c_1\exp(j_0\log R)+1+R+R^2,\notag\\
+ K_*&=\frac{E_0G}{\theta}.
+ \label{eq:DH-finish-GK}
+\end{align}
+由于所有分子分母均严格正，
+$G,K_*>0$。
+按真实
+\texttt{DeuringHeilbronnFinishTuran.lean}
+第25--38行，取
+\begin{equation}\label{eq:DH-finish-c2}
+ c_2=\min\left\{
+ \frac{\kappa}{25C_F},\
+ \frac{\theta}{2e C_PR},\
+ \frac{c_Z}{2(|K_*|+1)}
+ \right\}>0.
+\end{equation}
+于是
+\[
+ 25C_Fc_2\le\kappa,\qquad
+ 2e C_Pc_2 R\le\theta,\qquad
+ 2c_2(|K_*|+1)\le c_Z.
+\]
+
+\begin{lemma}[三个常数均严格为正且具有正确量词]
+\label{lem:DH-finish-constants}
+按上面的构造，
+$c_0,c_1,c_2>0$，
+并且它们只依赖
+有限 Tur\'an、\texttt{DHIneqF}、
+\texttt{DHPrime} 以及
+\texttt{excBound}、\texttt{region\_gap}
+\emph{事先固定的统一常数}，
+与 $M,T,\chi_1,\chi,\beta,\rho$
+无关。
+\end{lemma}
+\begin{proof}
+$R>16$ 给 $\varepsilon,\theta,c_0>0$；
+$a\ge1$、$D\ge0$ 给
+$\kappa>0$，并因
+$a(D+1)\ge1$、$\varepsilon<1$
+有 $\kappa\le\theta$。
+$c_1$ 是两个正数的最小值，
+故为正。
+$C_F,C_P,c_Z,c_S>0$，
+所以 \eqref{eq:DH-finish-c2}
+的三个候选量均严格为正。
+以上定义的右侧没有
+$M,T,\chi_1,\chi,\beta,\rho$，
+因而三个见证满足
+原 Lean 定理“先存在常数、后全称参数”
+的量词要求。
+\end{proof}
+
+\section{真实关键归约和本批后续章节}
+记
+\begin{equation}\label{eq:DH-finish-variables}
+ L=\log(MT),\quad
+ \ell=\log(3M),\quad
+ \lambda=1-\beta,\quad
+ \eta=1-\Re\rho,\quad
+ K=\log\frac{c_1}{\lambda L^3}.
+\end{equation}
+下面三章将分别证明：
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\Re w_i\ge\eta>0$ 的复零点倒数
+归一化 $u_i=\eta/w_i$
+落入圆盘
+$|u_i|^2\le\Re u_i$，
+且由例外零不同的见证得到一项 $u_i=1/2$；
+\item 对近项 $|u_i|\ge\varepsilon$
+使用有限 Tur\'an，
+远项用 $\Re u_i$ 控制，
+从而获得一个指数幂和下界；
+\item 在 $K>K_*$ 及反设
+$\eta L<c_2 K$ 下，
+利用有限幂和上界构造
+$8^j\le E_0G(j+1)^2$，
+而 $j>\theta K>E_0G$、
+$8^j\ge(j+1)^3$，
+产生严格矛盾。
+\end{enumerate}
+第三项中的指数不是假设，
+须经 \texttt{NormUSum.lean}
+的全部中间预算推得。
+因此本章尚不单独宣称
+最终 \texttt{DeuringHeilbronnMB} 已闭合。

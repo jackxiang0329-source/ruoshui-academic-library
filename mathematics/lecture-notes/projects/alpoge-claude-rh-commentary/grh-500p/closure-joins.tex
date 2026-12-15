@@ -1,0 +1,126 @@
+\section{从全窗口估计到共同核心}\label{core:window}
+以下给出源 TopWin.lean 的条件式归约，并补全非本原化
+在 $s=1$ 时的合法例外。记 $\Lambda$ 为源 Level，
+$G_\Lambda$ 为其实际 Gm，$\mathrm{KEPT}(\Lambda)$
+为保留的本原特征集合。
+\begin{lemma}\label{core:window-exp}
+设 $\ell>1$。假定对每个充分小的 $\varepsilon>0$，
+存在任意靠后的完整区间 $[Y,Y^\ell]$，
+其上 $G_\Lambda(x)\le x^{1/2+C\varepsilon}$，
+其中 $C$ 是在选择 $\varepsilon$ 前固定的实数。
+若该 Level 满足源 FormBAt($\ell$)，则其保留的
+本原特征在右半临界平面无零点（在通常解析意义下排除极点）。
+\end{lemma}
+\begin{proof}
+给定 $\sigma=\Re s>1/2$，取
+\[
+ d=\min(\sigma-1/2,1/2),\quad
+ \theta=1/2+d/2,\quad
+ \varepsilon=\min(\varepsilon_1/2,d/(2(|C|+1))).
+\]
+其中 $\varepsilon_1>0$ 是窗口供给的共同上界。
+则 $0<\varepsilon<\varepsilon_1$，
+$C\varepsilon\le |C|\varepsilon\le d/2$，且
+$0<\theta<1$、$\theta<\sigma$。
+在 $x\ge1$ 时实幂对指数单调，
+故 $G_\Lambda(x)\le x^\theta$。若估计另外要求
+$x\ge x_1$，只需从 $\max(1,x_1,Y_0)$ 开始选择
+窗口，仍保留完整区间。FormBAt 正是由此窗口条件
+推出 $\mathrm{ZeroFreeAbove}(\theta)$；代入 $s$ 即得。
+FormBAt 的数学判据在定理\ref{core:formb-closed}证明，
+此处仅作接口归约；不允许用无穷多个孤立点替代整段区间。源 $C=e_D+e_L+7$。
+\end{proof}
+\begin{theorem}\label{core:primitive-half}
+若所有本原特征在 $\Re s>1/2$ 无零点
+（仅主特征在 $s=1$ 除外），则 H 成立。
+\end{theorem}
+\begin{proof}
+设 $\chi$ 的本原诱导特征为 $\psi$。
+若 $\chi\ne1$，则 $\psi\ne1$，否则主特征升模仍为主特征。
+所以 $\chi\ne1$ 或 $s\ne1$ 蕴含 $\psi\ne1$ 或 $s\ne1$。
+由假设 $L(s,\psi)\ne0$，且式
+\[
+ L(s,\chi)=L(s,\psi)\prod_{p\mid N}(1-\psi(p)p^{-s})
+\]
+在上述非极点条件下成立。因 $\Re s>0$，
+每个 Euler 因子非零（同引理\ref{core:primitive}）。
+故 $L(s,\chi)\ne0$，包括非主特征在 $s=1$ 的情形。
+\end{proof}
+源 Level.cyc 取本原特征所生成循环子群的本原化像，
+因 $\psi$ 本身在子群中，且本原化不改变本原特征，
+故 $\psi\in\mathrm{KEPT}(\mathrm{cyc}(\psi))$。
+所以逐个循环 Level 的引理\ref{core:window-exp}
+结论足以应用定理\ref{core:primitive-half}，并进而得到
+定理\ref{core:strip}、\ref{core:rh}。
+源 ZeroFreeAll 对 Lean 的总定义还包含 $s=1$；
+本稿只使用有意义的非极点部分，不把极点称作复数值。
+剩余关键是实际 Level 定义识别、算术全窗口估计与族供给，
+不是本原化或已重构的 Landau 判据。
+
+\section{同一行见证的有限合并}\label{core:same-row}
+源 RowL.and 与 Row.and 的作用不是独立选择后求交，
+而是在加强的同一 slot 上选择同一个族和同一个 bundle。
+写 $Q'\wedge R$ 为逐点 slot 合取。
+若两条 RowL 分别由 $R_1,R_2$ 见证，
+LargeBaseCondition.and 给 $R=R_1\wedge R_2$。
+新的 slot $Q'\wedge R$ 蕴含原先两条 slot，
+由 Row.strengthen 将两条 Row 运到同一 slot。
+在该 slot 上，若 Row 的逐 bundle 条件分别为
+$E_1,E_2$，取 $E=E_1\wedge E_2$。
+RowE 的全称条件对每个合法 bundle 均成立，
+因此合并后的 RowE 成立。
+对任意同一选择 $\sigma$，其满足 $E$
+便由 IsSel.mono 同时满足 $E_1,E_2$，
+两条 Row 的结论都施加于该 $\sigma$，不是两种选择。
+\begin{lemma}\label{core:row-finite}
+固定源 RowL 所用的 $KP,Q,Q',Lk$。
+任意非空有限个已给出的 RowL 条件可合并为
+同一 RowL 见证，满足全部行条件。
+\end{lemma}
+\begin{proof}
+两项合并如上。有限归纳，每次保持同一
+$KP,Q,Q',Lk$；对有限合取反复使用 RowL.and。
+底层 Ev 的并行阈值选 $\min(a,b)>0$、
+$K\sup K'$、及逐层 $\max(a_j,b_j)$；
+较后的阈值依赖相同的已选上层参数。
+因此不能在尚未选定参数时把后层见证任意固定。
+\end{proof}
+若再给 ExBL，以其 slot 和合并后的 slot 取合取，
+RowL.elim 同时保留 ExB 和 Row。
+ExB 对每个合法点及实参数 $c$ 给一个 linked bundle，
+RowE 对每个这样的 bundle 都成立，故选择任意一个
+ExB 见证便满足 $E$，不需要两个存在量词的见证相等。
+Row.elim 据此构造 QOf、cls、pick，
+从而在同一个族 $\mathcal A$、同一个 $\sigma$ 上
+实现全部行性质。ClassSel 额外用质量比和
+memberTop 的真实构造供给族存在性、七项 duties 和稳定格子；
+仅靠以上逻辑不能推出族非空或窗口覆盖。
+
+\section{三个尚待闭合的实际汇合点}\label{core:joins}
+\paragraph{HypsAlt.}
+实际 HypothesesNonemptyOfUnramifiedExponents.lean
+调用 large unramified exponent bundles、几何 Galois
+第三层供给、GalC.final 及更强 extension 的运输，
+随后通过 allRows 与 nonempty Hyps of allRows 组装。
+后者确实使用 WuDecayOfGap、RowsFinDim、TypeP、
+RowNGP、RowMainEqP、质量比和 genus mass；
+这证明它们是实际调用参数，而不是只有 import。
+第\ref{core:same-row}节解决行条件合并的逻辑机制，
+不宣称这些输入已独立证明。
+\paragraph{Row0b.}
+实际 Development.lean 的 coreAll 由 SeedFinOdd、
+CongFinOdd、TLiftK 加上 congPhi、descOffT 及
+limFinOdd 构成。几何权一实现供给 seed，wtLacEx
+供给 cong；rest 再用同一个 CoreAll 的 spherical、
+unlinked 和 Iwahori 相容，最后 Row0.row0b 加强。
+其中 Lefschetz 对应、Theta lift、整性与局部相容
+各自保留真实定理义务。
+\paragraph{VWin.}
+实际 WindowBoundOfLiteratureLevel.lean 先给
+LemmaK、ends0 与四类计数 I、II、III、V，
+HVCore.of four alt 使用同一 LemmaK 的见证、
+Ferrero--Washington 输入、$B=401$ 的窗口定理、
+odd-free 输入及 CountZ，最后构造 VWin。
+这些名称对应源接口，不能用任意计数定理代替。
+历史第541--548章的阈值和窗口论证继续作为支撑资料。
+三处汇合的源证据和精确剩余义务见台账。

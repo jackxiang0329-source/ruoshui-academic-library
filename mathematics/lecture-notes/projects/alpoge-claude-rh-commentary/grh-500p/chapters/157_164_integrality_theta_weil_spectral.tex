@@ -1,0 +1,180 @@
+% v0.39 candidate. Independent mathematical reconstruction; no kernel replay.
+\chapter{全嵌入单位圆、可除群与形式幂级数整性}
+\label{ch:all-emb-unit-157}
+对照 CharacterExistsAllEmbeddings.lean（blob 710faf89296c22441ea27d05d83be3f660795fed）。
+令 $U=\{w\in\mathbb C^\times:|\sigma(w)|=1\ \forall\sigma:\mathbb C\to\mathbb C\text{ 为域同态}\}$。
+任意域同态保乘法、逆及1，故 $U$ 为乘法子群。注意此处不要求域同态连续，也不能只检查通常复共轭。
+对 $w\in U,n\ge1$，代数闭性给 $b^n=w$；$b\ne0$，且
+$|\sigma(b)|^n=|\sigma(w)|=1$。非负实数的 $n$ 次幂严格单调，故 $b\in U$。
+因此 $U$ 为可除阿贝尔群（负指数通过求逆处理）。
+若 $H\le G$ 为阿贝尔群且已有同态 $H\to U$，则可延拓至 $G$：
+用 Zorn 引理取极大延拓 $(H',f)$。若 $g\notin H'$，且不存在正整数 $n$ 使 $ng\in H'$，令 $f(h+kg)=f(h)$；
+否则取最小正整数 $n$，以可除性选 $b^n=f(ng)$，令 $f(h+kg)=f(h)b^k$。
+两个表达式相等时，指数差是 $n$ 的倍数，故定义无歧义。两种均严格扩大定义域，矛盾。
+这证明抽象延拓，不自动识别源几何角色的定义域。
+若 $R\subset K$ 为子环，多元形式幂级数所有系数均在 $R$ 的集合是子环：乘积第 $m$ 项只含有限分解 $u+v=m$，逐项乘加仍在 $R$。变量集可无限，$m$ 的支撑有限。常数项为1时递推逆系数
+$b_m=-\sum_{0<u\le m}a_u b_{m-u}$（$m\ne0$），按总次数归纳，逆亦整。
+此为形式整性，不需要解析收敛；并不声称 Dwork 判据已证。
+
+\chapter{二次偏差的有限展开和 Gram 系数}
+\label{ch:gram-polar-158}
+对照 SignsFromTrianglesSquares.lean 中 SumExpansion、GramExpansion，及 TraceDiagonalBis.lean 中 gram\_formula。
+设 $M,Q$ 为阿贝尔群，$\phi:M\to Q$，
+$B(a,b)=\phi(a+b)-\phi(a)-\phi(b)$。假设 $B$ 对第一变量可加。
+由交换律 $B$ 对称，因而双可加；$B(0,b)=0$ 又给 $\phi(0)=0$。
+逐个加入 $u_j$，用双可加性和归纳，
+\[
+ \phi(\textstyle\sum_j u_j)=\sum_j\phi(u_j)+\sum_{j<k}B(u_j,u_k).
+\]
+另设 $M$ 为带对合的交换环 $O$ 上模，$Q$ 为 $Z$ 上模。
+明确假设 $B(\alpha a,b)=B(a,\alpha^*b)$ 及
+$\phi(\alpha u)=\operatorname{nm}(\alpha)\phi(u)$（右侧为 $Z$ 标量作用）。
+令 $A=(A_{ij})$，把展开式用于每行并交换有限和：
+\[
+\begin{split}
+ \sum_i\phi(\sum_j A_{ij}u_j)
+ ={}&\sum_j(\sum_i\operatorname{nm}(A_{ij}))\phi(u_j)\\
+ &+\sum_{j<k} B((\sum_i A_{ik}^*A_{ij})u_j,u_k).
+\end{split}
+\]
+其中 $B(A_{ij}u_j,A_{ik}u_k)=B(A_{ik}^*A_{ij}u_j,u_k)$，
+不要求除以2，故也适用于存在2挠元的目标群。源的实际商模映射
+$\phi$、cob\_phi、pt\_smul、cls\_eq 的识别仍须逐项审计，不把抽象恒等式直接当作完整 GramFormula。
+
+\chapter{有限二次 Gauss 和、根基及角色消去}
+\label{ch:gauss-radical-159}
+对照 SignsFromTrianglesSquares.lean 中 GaussSumModulus、GaussSumRadical、OddOrderDetermined。
+设有限阿贝尔群 $G$，$\Phi:G\to\mathbb C$ 满足 $|\Phi(x)|=1$，
+$\Phi(x+y)=\Phi(x)\Phi(y)B(x,y)$；$B$ 对第一变量乘性。
+因 $\Phi$ 不为零及加法交换，$B$ 对称，故对第二变量也乘性；由 $B(0,y)=1$ 得 $\Phi(0)=1$。
+若某角色 $\lambda$ 非平凡，取 $t$ 使 $\lambda(t)\ne1$；平移求和给
+$\sum_y\lambda(y)=\lambda(t)\sum_y\lambda(y)$，所以和为0。
+置 $S=\sum_x\Phi(x)$，换元 $x=y+r$：
+\[
+ |S|^2=\sum_{r\in G}\Phi(r)\sum_{y\in G}B(r,y)
+      =|G|\sum_{r\in\operatorname{rad} B}\Phi(r).
+\]
+若根基平凡，$|S|^2=|G|$，无须知道相位。
+在根基上 $\Phi$ 为角色，故若 $S\ne0$，必在根基恒为1；此后
+$|S|^2=|G|\,|\operatorname{rad}B|$。
+更一般地，若 $\Phi$ 不要求单位模长，只要仍满足二次恒等式且 $S\ne0$，根基上的 $r$ 有 $S=\Phi(r)S$，同样得 $\Phi(r)=1$。
+若 $\Phi,\Phi'$ 是同一双角色对应的取值于任意阿贝尔群的偶二次角色，则其商为偶角色 $\xi$；$\xi(-x)=\xi(x)^{-1}=\xi(x)$，故 $\xi(x)^2=1$。若 $|G|$ 为奇数，又有 $\xi(x)^{|G|}=1$，从 Bezout 恒等式得 $\xi=1$。
+模长不决定相位，不能由平方模长推出精确 Gauss 和符号。
+
+\chapter{Heisenberg 余循环与加权范数恒等式}
+\label{ch:heisenberg-cocycle-160}
+对照 SignsFromTrianglesSquares.lean 的 HeisenbergCocycle、HeisenbergNorm、HeisenbergUnitary。
+设 $V$ 为阿贝尔群，$H$ 为双可加复值 Hermitian 型（第一变量可加与共轭对称已推出第二变量可加）。
+设
+\[
+ (T_x F)(z)=F(z+x)\exp[-\pi H(z,x)-\pi H(x,x)/2].
+\]
+两次作用与 $T_{x+y}$ 比较，指数差为
+$-\pi H(x,y)+\pi(H(x,y)+H(y,x))/2=-\pi i\operatorname{Im}H(x,y)$，因此
+\[
+ T_xT_y=e^{-\pi i\operatorname{Im}H(x,y)}T_{x+y}.
+\]
+另一方面 $H(x,x)$ 实，$|e^w|^2=e^{2\Re w}$，
+故
+\[
+ |T_x F(z)|^2e^{-\pi H(z,z)}
+ =|F(z+x)|^2e^{-\pi H(z+x,z+x)}.
+\]
+在有限维实向量空间有平移不变 Haar 测度时，对上式积分得加权 $L^2$ 等距；$T_{-x}$ 为逆（$\Im H(x,-x)=0$）。
+若 $\delta$ 为保 $H$ 的可加自同构，直接代入得
+$(T_xF)(\delta^{-1}z)=T_{\delta x}(F\circ\delta^{-1})(z)$。
+等距定义在全部加权 $L^2$ 上；若另要求全纯 Fock 子空间不变，必须检查 $H(z,x)$ 对 $z$ 的复线性和 $F$ 的全纯性。
+不把局部等距与全局自伴谱等式混淆。
+
+\chapter{Theta 范数的正交与高斯区间展开}
+\label{ch:theta-gaussian-161}
+对应源 ThetaNormGaussian、ThetaNorm。采用显式整数指标约定
+\[
+ \vartheta(z;\tau)=\sum_{n\in\mathbb Z}e^{\pi i n^2\tau+2\pi i n z},
+ \qquad \tau=u+iy,\ y>0 .
+\]
+在 $x\in[0,1],t\in[0,y],z=x+it$ 上，项绝对值
+$e^{-\pi y n^2-2\pi nt}\le e^{-\pi y n^2+2\pi y|n|}$，可求和且一致，故平方后亦可逐项积分。
+利用整数 Fourier 正交消除 $n\ne m$ 项：
+\[
+ \int_0^1|\vartheta(x+it;\tau)|^2dx
+ =\sum_n e^{-2\pi y n^2-4\pi nt}.
+\]
+乘 $e^{-2\pi t^2/y}$ 后配方，右边成为 $\sum_n e^{-2\pi(t+ny)^2/y}$。
+Tonelli 与区间 $[ny,(n+1)y]$ 平铺（端点测度零）给
+\[
+ \frac1y\int_0^y\int_0^1|\vartheta(x+it;\tau)|^2
+ e^{-2\pi t^2/y}dx\,dt
+ =\frac1y\int_{\mathbb R}e^{-2\pi v^2/y}dv=(2y)^{-1/2}.
+\]
+最后一步用标准实高斯积分及变量代换。与 Lean 的 jacobiTheta₂ 逐定义匹配须固定 Mathlib 版本；不与半整数指标的经典另一种 theta 命名混用。
+该范数恒等式说明特定 Theta 核的非负积分，不推出任意 Dirichlet 零点的 Weil 正性。
+
+\chapter{非阿基米德 Schwartz--Bruhat 空间与 Fourier 支撑}
+\label{ch:local-fourier-162}
+对照 WeilBox.lean、WeilNonarch.lean、WeilNonarchProps.lean。
+令 $F$ 为非阿基米德局部域，$V=F^d$，$\psi:F\to S^1$ 为连续非平凡加法角色，取自对偶 Haar 测度。
+局部常值紧支撑函数组成复向量空间：局部常值对线性组合封闭，支撑包含于两个紧集之并。乘连续角色后仍连续且紧支撑，因而可积。
+每个这样的 $f$ 可取同一个紧开子群 $H=(\mathfrak p^r)^d$ 使 $f(x+h)=f(x)$：在紧支撑上取有限常值开球覆盖，再取各球半径的最小尺度；支撑遂为 $H$ 陪集之并，补集也稳定。
+令 $H^\perp=\{y:\psi(h\cdot y)=1,\ \forall h\in H\}$。
+以 $x\mapsto x+h$ 平移积分，
+$\widehat f(y)=\psi(-h\cdot y)\widehat f(y)$，故支撑包含于 $H^\perp$。
+连续非平凡局部角色有导子分式理想，故 $H^\perp$ 也是紧开格。
+若支撑包含于紧开格 $J=(\mathfrak p^{-s})^d$，则 $\widehat f(y+k)=\widehat f(y)$ 对 $k\in J^\perp$ 成立。
+于是 Fourier 保持 Schwartz--Bruhat 空间。对可逆矩阵 $P$，
+经典 Haar 变量代换给
+\[
+ \int_V g(Px)dx=|\det P|_F^{-1}\int_Vg(x)dx .
+\]
+这与源的 integral\_comp\_mulVec 尺度一致；必须用域归一化模量而非复数模长。
+源 IsWeilIndex 是对所有测试函数的振荡积分等式，weilIndex 以存在时选择、否则0定义；单凭这个定义并不能证明存在、唯一、单位模长或乘法公式。后续需要可逆对称型、$2\ne0$ 及实际局部 Gauss 积分证明。
+
+\chapter{Weil 正性的平移检验与偏线零点极点检测}
+\label{ch:weil-translation-163}
+此章为独立对照路线，不是 Alpöge--Claude 主链中的已验证接口。
+固定本原 Dirichlet 字符，令 $Z$ 为多重集 $z=\rho-1/2$（非平凡零点），按重数计。
+由函数方程及共轭关系，$z\mapsto-\overline z$ 保持 $Z$ 和重数；$|\Re z|\le1/2$。
+标准零点计数 $N(T)=O_\chi((T+2)\log(T+2))$ 保证任何充分高次的高度衰减可求和。
+对 $f,g\in C_c^\infty(\mathbb R;\mathbb C)$，令
+$F(z)=\int f(u)e^{zu}du,\ G(z)=\int g(u)e^{zu}du$，定义
+\[
+ B(f,g)=\sum_{z\in Z}F(z)\overline{G(-\overline z)}.
+\]
+在有限宽竖条上，分部积分任意多次给 $F(z)=O_{f,N}((1+|\Im z|)^{-N})$，同理 $G$，故绝对收敛。反射对称使 $B$ Hermitian。
+若全部零点在临界线，则 $B(f,f)=\sum_z|F(z)|^2\ge0$。
+反之假定对所有 $f$ 均有 $B(f,f)\ge0$。半正定 Hermitian 型的 Cauchy--Schwarz（对 $f+\lambda g$ 展开；零范数分支令 $\lambda$ 任意）成立。
+取 $f_t(u)=f(u-t)$，则 $F_t(z)=e^{tz}F(z)$，
+$B(f_t,f_t)=B(f,f)$，故
+\[
+ |K(t)|=|B(f_t,f)|\le B(f,f),\qquad
+ K(t)=\sum_z a_z e^{tz},\quad a_z=F(z)\overline{F(-\overline z)}.
+\]
+若有偏右零点 $z_0$，选积分为1、支撑缩至0的非负光滑 bump $f$，使 $F(z_0)$ 和 $F(-\overline{z_0})$ 都接近1，因而 $a_{z_0}\ne0$。
+有界的 $K$ 使 Laplace 积分
+$J(w)=\int_0^\infty e^{-wt}K(t)dt$ 在 $\Re w>0$ 全纯（紧子域上各阶导数有统一可积控制）。
+在 $\Re w>1/2$，绝对 Fubini 合法，得到
+\[
+ J(w)=\sum_{z\in Z}\frac{a_z}{w-z}.
+\]
+右边在复平面去掉离散零点集后的紧集上一致收敛：有限低位项逐一处理，高位项分母至少为高度的一半，且 $\sum|a_z|<\infty$。
+故右边亚纯，在 $z_0$ 有留数 $m(z_0)a_{z_0}\ne0$。
+右半平面去掉离散点仍连通（折线可绕开有限个障碍），恒等定理把等式延拓到 $\Re w>0$ 的非极点，矛盾于 $J$ 在 $z_0$ 全纯。
+因此没有偏右零点，反射排除偏左零点。
+综上全测试函数的 Weil 零点二次型半正定与该字符的 RH 等价。此处证明的是判据，未从算术侧证明其正性；实际显式公式配对还须逐项核对 Gamma 项、主极点、素数项及归一化。
+
+\chapter{正性商空间、平移酉群与自伴实现的逻辑方向}
+\label{ch:weil-spectral-164}
+延续第163章的 $B$。若已无条件证明 $B\ge0$，则零范数子空间
+$\mathcal N=\{f:B(f,f)=0\}$ 由 Cauchy--Schwarz 等于根基；
+$C_c^\infty/\mathcal N$ 具有良定义正定内积，完备化为 Hilbert 空间 $\mathcal H$。
+平移 $T_tf=f_t$ 保持 $B$，且 $T_{-t}$ 为逆，故诱导 $\mathcal H$ 上酉群。
+对每个固定测试函数，$K(t)$ 在有界 $t$ 区间由绝对一致收敛连续，
+$\|[f_t]-[f]\|^2=2B(f,f)-2\Re K(t)\to0$。
+由稠密性与酉性，对任意 Hilbert 向量强连续。引用 Stone 定理得自伴生成元 $A$，$T_t=e^{itA}$。
+然而正性是构造 Hilbert 空间的前提，不能由此条件式构造倒推无条件 GRH。
+作为模型检查，若已知 GRH，置 $z=i\gamma$，在带重数的 $\ell^2(Z)$ 上定义
+$(Av)_\gamma=\gamma v_\gamma$，定义域为 $\sum_\gamma\gamma^2|v_\gamma|^2<\infty$。
+有限支撑向量稠密；算子对称。若 $v$ 属于伴随定义域，逐坐标测试有限支撑向量得伴随值必为 $\gamma v_\gamma$，因而 $\gamma v_\gamma\in\ell^2$，即伴随定义域恰为原域。故 $A$ 自伴。
+有限支撑截断在图范数中收敛，故有限支撑限制本质自伴。
+这是已知零点为实高度时的谱模型，并非从算术独立构造的算子。
+若要完成另一条独立谱证明，须无条件给出正定空间、真实算术算子、稠密域、自伴性及零点和谱的完整双向匹配（含重数）。本章不替代主线的 GL3 几何排除集合、Theta 全局识别及上同调构造。

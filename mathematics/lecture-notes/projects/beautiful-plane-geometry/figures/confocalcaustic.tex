@@ -1,0 +1,30 @@
+\begin{tikzpicture}[font=\small]
+\foreach \shift/\kind in {0/0,6.0/1}{
+\begin{scope}[xshift=\shift cm,scale=.66]
+\draw[edge] (0,0) ellipse (4 and 3);
+\draw[aux] (-3.85,0)--(3.85,0);
+\ifnum\kind=0
+ \draw[key] (0,0) ellipse (3.2 and 1.8);
+ \draw[accent,line width=1pt,->] (-3.2,1.8)--(3.2,1.8);
+ \foreach \x in {-3.2,3.2}{\fill[ink] (\x,1.8) circle (1.2pt);}
+ \node[dot,label=above:$T$] at (0,1.8) {};
+ \node[dot,label=below:$F_-$] at ({-sqrt(7)},0) {};
+ \node[dot,label=below:$F_+$] at ({sqrt(7)},0) {};
+ \node at (0,-3.65) {$(a)\quad \eta=144/25$};
+ \node at (0,-4.3) {$d_-d_+=81/25>0$};
+\else
+ \begin{scope}
+ \clip (0,0) ellipse (4 and 3);
+ \foreach \s in {-1,1}{\draw[key,domain=-2:2,samples=90] plot ({\s*2.4*sqrt(1+25*\x*\x/31)},\x);}
+ \end{scope}
+ \draw[accent,line width=1pt,->] (2.4,-2.4)--(2.4,2.4);
+ \foreach \y in {-2.4,2.4}{\fill[ink] (2.4,\y) circle (1.2pt);}
+ \node[dot,label=below:$F_-$] at ({-sqrt(7)},0) {};
+ \fill[accent] ({sqrt(7)},0) circle (1.2pt);
+ \draw[ink!55,thin] ({sqrt(7)},0)--(3.05,-.65) node[right,text=ink,fill=white,inner sep=.5pt] {$F_+$};
+ \node[circle,fill=teal,inner sep=1.2pt,label=above left:$T$] at (2.4,0) {};
+ \node at (0,-3.65) {$(b)\quad \eta=256/25$};
+ \node at (0,-4.3) {$d_-d_+=-31/25<0$};
+\fi
+\end{scope}}
+\end{tikzpicture}

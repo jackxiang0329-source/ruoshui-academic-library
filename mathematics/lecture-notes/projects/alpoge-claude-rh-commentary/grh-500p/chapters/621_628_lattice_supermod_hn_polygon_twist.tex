@@ -1,0 +1,305 @@
+% Batch 97: foundations of lattice degree, saturation, extrema, HN polygon and metric twists.
+\chapter{实饱和、整数倍消去与商格子度数}
+\label{ch:saturation-quotient-degree-621}
+固定 ExistsSmulMemOfFinrankEq.lean、SatBasic.lean、
+LatticeSlopesProofs/DegQuot.lean。
+设 L 是有限维欧氏空间内的离散整数格子，
+$N\subset L$，$N^s=L\cap\operatorname{span}_{\mathbb R}N$。
+由于离散格子的整数基在实数上线性无关，
+$N$ 的实张成空间由 L 的整数坐标中的有理子空间给出。
+对 $x\in N^s$，以 N 的整数基展开 x；
+在 L 的整数基下求一个非零最大阶子式的线性方程，
+Cramer 法则给有理系数。清分母得到
+$\exists a\in\mathbb Z\setminus\{0\},ax\in N$。
+反向显然。因此 $N^s$ 与 N 同秩、包含 N，
+且是 L 中饱和的子格子。
+若原对象为 R 模、$\rho$ 为加法 realization，
+其在 L 上单射且像离散，饱和的原像为
+$\{x\in L:\exists a\in\mathbb Z\setminus\{0\},ax\in N\}$。
+若 $ax,by\in N$，则 $ab(x+y)\in N$；
+整数倍与 R 标量交换，故该集合为 R 子模。
+这补足 SatR，不能假设 $\rho$ 本身 R 线性。
+同秩包含 A⊂B 有有限指数且
+$\operatorname{covol}A=[B:A]\operatorname{covol}B$，
+故 $\deg A\le\deg B$（度数为负对数余体积）。
+若 A 饱和且同秩，则 A=B。零格子余体积取1，
+秩与度数均为0。非零离散格子秩正。
+若 N 饱和，$L/N$ 无挠且有限生成，故自由。
+取 N 的整数基和商基的提升，组成 L 的整数基。
+正交投影 $\pi$ 到 $(\operatorname{span}_{\mathbb R}N)^\perp$，
+在商上单射；投影后的提升实线性无关：
+任何实关系都给原联合基的实线性关系。
+因此 $\pi L$ 离散，秩为 $rk L-rk N$。
+将提升替换为正交投影后的向量，是块上三角
+对角为1的实变基，Gram 行列式不变；
+新 Gram 为两块对角矩阵。遂
+\[
+ \operatorname{covol} L=\operatorname{covol}N\,
+ \operatorname{covol}(\pi L),\quad
+ \deg L=\deg N+\deg(\pi L).
+\]
+此为 DegQuot 及 SatBasic 的商公式，零秩块用空行列式1。
+非饱和商可能有挠，不可直接应用此公式。
+
+\chapter{度数超模性的饱和指数修正与正交收缩}
+\label{ch:degree-supermodular-622}
+固定 DegSupermodZ.lean、DegSupermod.lean。
+设 $A,B\subset L$，$S=A+B,C=A\cap B$。
+在 L 的整数基坐标下，对有理张成空间使用维数公式，
+且 $\mathbb Q C=\mathbb Q A\cap\mathbb Q B$：
+交中的向量清除两边的分母后属于 C。
+域扩张至实数保持有限矩阵秩，故实交也相等。
+于是 $rk A+rk B=rk S+rk C$。
+令 $A'=S\cap\mathbb R A$，$C'=B\cap\mathbb R C$，
+两者为各自母格子的饱和。$C'\subset A'$，
+且 $C'\cap A=C$，所以
+$C'/C\to A'/A$ 为单射，得到
+$[C':C]\le[A':A]$。利用同秩余体积公式，
+\[
+ \operatorname{covol}A'\operatorname{covol}C
+ \le\operatorname{covol}A\operatorname{covol}C'.
+\]
+设 $\pi_A,\pi_C$ 分别为到 $\mathbb R A,\mathbb R C$
+正交补的投影。由于 $\mathbb R C\subset\mathbb R A$，
+$\pi_A\pi_C=\pi_A$。限制映射
+$g:\pi_C B\to\pi_A S$ 满射（S=A+B）。
+若 $g(\pi_C b)=0$，则 $b\in\mathbb R A\cap\mathbb R B
+=\mathbb R C$，故 $\pi_C b=0$。因此 g 是整数格子同构，
+且为范数收缩，余体积满足
+$\operatorname{covol}(\pi_A S)\le\operatorname{covol}(\pi_C B)$。
+这里可用第619章的有界映射体积引理，
+不需假设 A 或 C 原来饱和。
+第621章的商公式给
+\[
+ \operatorname{covol}S\operatorname{covol}C
+ \le\operatorname{covol}A\operatorname{covol}B .
+\]
+各因子严格正，取负对数得
+$\deg A+\deg B\le\deg S+\deg C$。
+对一般 R 模，$\rho(A+B)=\rho A+\rho B$；
+交的等式使用 $\rho$ 在母格子 L 上单射：
+若 $\rho a=\rho b$ 则 a=b。故秩与度数公式传回。
+无共同离散母格子的任意两个子群不能直接使用本证明。
+这展开第617章 DegSupermod 的实质数学依据。
+
+\chapter{短向量界与有界余体积饱和子格子的有限性}
+\label{ch:finite-saturated-short-vector-623}
+固定 LatticeSlopesProofs/ShortVector.lean、
+FiniteSaturated.lean。对非零秩 r 欧氏格子 N，
+在其实张成空间取正交坐标立方体
+$[-t,t]^r$，$t=(\operatorname{covol}N)^{1/r}>0$。
+其体积 $(2t)^r=2^r\operatorname{covol}N$，
+为紧凸中心对称集。源调用 Minkowski 凸体定理
+的闭体等号版本，得非零 $v\in N$，
+$\|v\|\le\sqrt r\,(\operatorname{covol}N)^{1/r}$。
+亦可从严格体积版本用 $t(1+1/j)$ 逼近，
+离散格子在固定闭球中只有有限个点，
+故有同一非零点在无限子列出现，得到等号版本。
+这里 Minkowski 定理为经典输入，不声称本批证明其 Lean 底层。
+给定母格子 L、实数 X 与自然数 k，
+证明饱和 $N\subset L$、$rk N\le k$、
+$\operatorname{covol}N\le X$ 的集合有限。
+k=0 时只可能零格子。归纳 k→k+1：
+非零 N 有短向量
+$\|v\|\le\sqrt{k+1}\max(1,X)$，
+因为正余体积的 $1/r$ 次幂不超过 $\max(1,X)$。
+母格子在此闭球的非零点有限（离散加法群闭且
+有统一原点隔离半径，紧集不能含无穷分离点）。
+固定 v，令 $J=L\cap\mathbb Rv$，秩1且饱和。
+N 饱和且含 v，故含 J。投影 $\pi$ 到
+$(\mathbb Rv)^\perp$，$\pi L$ 离散。
+$\pi N$ 在 $\pi L$ 中饱和：若 $\pi x$ 在
+$\mathbb R\pi N$ 且 x∈L，则 $x$ 与 N 的实线性组合
+相差 $\mathbb Rv\subset\mathbb R N$ 中的向量，
+故 x∈N。投影格子秩≤k，且
+$\operatorname{covol}(\pi N)\le X/\operatorname{covol}J$。
+归纳假设给有限多 $\pi N$，而 N 是 $\pi N$
+在 L 中的全原像（J⊂N），因此投影不丢失身份。
+对有限个 v 作并，再加入零格子，完成归纳。
+若 X≤0 则集合为空；不对负余体积取实幂。
+另一独立有限性证法是饱和 N 的原始外积向量
+在 $\bigwedge^r L$ 中，范数恰等于 covol N，
+固定秩时有界向量有限，外积决定实张成空间，
+饱和性恢复 N。源采用短向量归纳而非此替代证法。
+
+\chapter{最大增量斜率的存在及有限上确界}
+\label{ch:ratio-max-finite-sup-624}
+固定 RatioMax.lean、FinSup.lean。
+设 S 为 L 的饱和真子格子。任何 $S<N\subseteq L$
+均有正整数秩差 $\Delta_N=rk N-rk S$。
+定义 $f(N)=(\deg N-\deg S)/\Delta_N$。
+若 $f(N)\ge f(L)$，则
+\[
+ \deg N\ge \deg S+f(L)\Delta_N
+ \ge\deg S-|f(L)|rk L .
+\]
+因此这类饱和 N 的余体积被
+$\exp(-\deg S+|f(L)|rk L)$ 统一控制。
+第623章给有限性；L 属该集合，故非空，
+可选实际最大值 $f(N_0)$。
+任意非饱和候选 N 的饱和 N' 同秩且度数不减，
+故 $f(N')\ge f(N)$。若 $f(N)<f(L)$
+也不可能超过最大值。因此 N0 是全体候选的最大元之一
+（指斜率达到最大，不保证包含序最大或唯一）。
+这恢复 RatioMax 的交叉相乘形式，
+两个秩差均正，不能把同秩非饱和 S 当作基底。
+FinSup 的独立机制：对一族 $N_\alpha\subset L$，
+其和的像为所有像的有限加法组合。
+该像是自由有限秩整数格子 L 的子群，
+故有限生成。对每个整数生成元选择有限多个
+原族成员的表达，合并这些有限指标得子族 T，
+其和的像等于原全族之和的像。
+母格子 realization 单射使像的包含反映原模包含，
+于是全族上确界等于 T 的有限和。
+空族的和为零；并不声称原族本身有限。
+实际 FinSup 源用有限生成整数模的 Noetherian 性，
+经严格单调映射到像的子模格获得有限紧上确界，
+上述生成元证法等价于其机制。
+
+\chapter{最大最小斜率的序刻画与零秩分支}
+\label{ch:mu-char-foundation-625}
+固定 MuChar.lean。
+设 L 非零，秩 n>0。定义
+$\mu_{\max}(L)=\sup_{0\ne N\subset L}\deg N/rk N$，
+$\mu_{\min}(L)=\inf_{S\subsetneq L,\ S\ {\rm saturated}}
+(\deg L-\deg S)/(n-rk S)$。
+第一集合含 L；第二集合含 S=0，均非空。
+第624章以 S=0 给第一集合的最大值，
+故有有限上界 c。所有 N 的度数满足
+$\deg N\le\max(c,0)n$，包括零格子。
+对饱和真子格子 S，分母 $n-rk S\ge1$。
+设 $d_0=\min(\deg L-\max(c,0)n,0)$，则
+$d_0(n-rk S)\le d_0\le\deg L-\deg S$，
+故第二集合有下界 d0。
+由上确界刻画，得到
+\[
+ \mu_{\max}(L)\le\theta
+ \iff \forall N\subset L,\ \deg N\le\theta rk N.
+\]
+零 N 时两边为0，不作除零。
+由下确界刻画，先对饱和真子格子得到
+$\theta(n-rk N)\le\deg L-\deg N$。
+对任意 N 取饱和 N'，秩相同且度数不减，
+故该式仍成立；若 N'=L 则左侧0，右侧非负。
+反向只需取所有饱和真 N，除以正秩差，得到
+\[
+ \theta\le\mu_{\min}(L)
+ \iff\forall N\subset L,\
+ \theta(n-rk N)\le\deg L-\deg N .
+\]
+因 L 本身与零商核分别给平均斜率，
+$\mu_{\min}(L)\le\mu(L)\le\mu_{\max}(L)$。
+实际 MuChar 还用 slopesBdd 作第一集合有界性，
+本章利用已展开的 RatioMax 得相同结论。
+这些刻画仅用于 L 非零；不能把总定义的零格子
+极端斜率当作非空极值集合的实际值。
+
+\chapter{HN 临界阈值的达到及有限斜率列表}
+\label{ch:hn-critical-attainment-626}
+固定 HNSlopes.lean 的 hnSlopes\_of。
+令 $F_\theta$ 为第617--618章的 HN 截断。
+若 $\theta\le t$，则 $F_t\subseteq F_\theta$，
+由定义中的合格子模集合包含。
+所有 $F_\theta$ 饱和；同秩且包含则相等，
+故截断族至多有 $n+1$ 个不同成员。
+若 L 非零，$F_{\mu_{\min}L}=L$，
+且 $F_\theta\ne0$ 时
+$\theta\le\mu_{\min}F_\theta\le\mu(F_\theta)
+\le\mu_{\max}F_\theta\le\mu_{\max}L$。
+对于 $0\le j<n$，定义
+$\lambda_j=\sup\{\theta:j<rk F_\theta\}$。
+集合非空且有界。对 $\theta<\lambda_j$，
+由上确界与单调性得 $j<rk F_\theta$。
+取 $\theta_0<\lambda_j$ 使该区间内的秩最小，
+存在性来自非空自然数集合的最小元。
+若 $\theta_0\le\theta<\lambda_j$，秩单调与最小性
+给秩相等，饱和性给 $F_\theta=F_{\theta_0}$。
+因此 $\mu_{\min}(F_{\theta_0})\ge\theta$
+对全部此区间成立，取上确界得到
+$\mu_{\min}(F_{\theta_0})\ge\lambda_j$。
+该格子非零，故包含于 $F_{\lambda_j}$，
+从而 $j<rk F_{\lambda_j}$。临界值确实达到。
+于是
+\[
+ j<rk F_\theta\iff\theta\le\lambda_j .
+\]
+又 $j\le k$ 时右边的定义集合嵌套，
+故 $\lambda_j\ge\lambda_k$。得到精确阈值计数
+$rk F_\theta=\#\{j:\lambda_j\ge\theta\}$。
+n=0 时列表为空，所有截断为零，另行处理。
+这一结论不是假设秩函数连续，而由有限秩、
+饱和性和最小斜率闭条件推出。
+
+\chapter{HN 多边形度数相等及所有子格子的支撑线}
+\label{ch:hn-polygon-envelope-627}
+固定 HNSlopes.lean 的 hpoly、hmax、hpolyle。
+令 $P(k)=\sum_{0\le j<k}\lambda_j$（$0\le k\le n$）。
+对截断 Fθ 的秩 c 作归纳证明 $\deg F_\theta=P(c)$。
+c=0 平凡。若 c>0，取 $t=\lambda_{c-1}\ge\theta$，
+则 $rk F_t=c$，且 $F_t\subset F_\theta$，
+同秩饱和性给 $F_t=F_\theta$。任意 $\epsilon>0$，
+令 $G=F_{t+\epsilon}$，秩 $r<c$，且 $G\subset F_\theta$。
+由第618章严格最大增量斜率与第625章最小斜率刻画，
+\[
+ t(c-r)\le\deg F_\theta-\deg G<(t+\epsilon)(c-r).
+\]
+归纳假设 $\deg G=P(r)$。阈值计数与斜率单调
+给 $t\le\lambda_j<t+\epsilon$ 对 r≤j<c，
+故 $P(c)-P(r)$ 同样在这两个端点之间。
+两式相减得到 $|\deg F_\theta-P(c)|\le\epsilon n$。
+任意 $\epsilon>0$，令其趋于0即取等。
+取 Fθ=L，得到 $\sum_j\lambda_j=\deg L$。
+又对任意 N⊂L，记 $g_\theta(N)=\deg N-\theta rk N$。
+由 Fθ 最小斜率，$g_\theta(N\cap F_\theta)\le g_\theta(F_\theta)$；
+由严格上层斜率，$g_\theta(N+F_\theta)\le g_\theta(F_\theta)$。
+结合超模性得 $g_\theta(N)\le g_\theta(F_\theta)$。
+若 $k=rk N>0$，令 $\theta=\lambda_{k-1}$，
+$c=rk F_\theta\ge k$；由斜率单调，
+$P(c)-\theta c\le P(k)-\theta k$。
+故 $\deg N\le P(k)$，零秩时等号。
+这证明 HN 多边形凹性、端点及对全部子格子度数的上界；
+只声称在截断秩处达到，不声称每个整数秩都有
+子格子实现 P(k)。第611章的层蛋糕计数
+和第618章的斜率和公式现在有明确纸面依据。
+
+\chapter{无穷位块余体积与 HN 整体平移}
+\label{ch:metric-twist-hn-628}
+固定 RescaleCovol.lean、TwistFinrankEq.lean、
+ShiftInvariance.lean。
+设 K 全复数域，$p=nPl(K)>0$，$[K:\mathbb Q]=2p$，
+N 为有限生成整数环子模，$r=rk_K N$。
+在可逆框架 $X_v$ 下，真实 realization 的实线性包
+按无穷位正交直和分解，每块实维数 $2r$。
+这是实际 PlaceSplit 的输入（第615章只证明单个复秩，
+不能单凭每块投影秩推出整个直和）。
+令 $c_v>0$，新框架 $X'_v=c_v X_v$。
+由 $(c_vX_v)^{-1}=c_v^{-1}X_v^{-1}$，
+新 realization 是旧 realization 逐位乘 $c_v^{-1}$。
+此变换可逆，保持秩和格子同构。
+在上述正交实包上行列式为 $\prod_v c_v^{-2r}$，
+由体积变化或 Gram 行列式的块因子，
+\[
+ \operatorname{covol}_{X'}N=
+ (\prod_v c_v)^{-2r}\operatorname{covol}_{X}N .
+\]
+所有因子正，取负对数得到
+$\deg_{X'}N=\deg_XN+2r\sum_v\log c_v$。
+由于整数秩为 $2pr$，令
+$a=p^{-1}\sum_v\log c_v$，有
+$\deg_{X'}N=\deg_XN+a\,rk N$。
+包括零格子，且此式对母格子 L 的全部子模同时成立：
+整数环 Noetherian 保证有限生成。
+由第625章，两极斜率均平移 a；
+由定义 $F'_{\theta+a}=F_\theta$，故斜率列表
+$\lambda'_j=\lambda_j+a$，多边形
+$P'(k)=P(k)+a\min(k,n)$（对 k>n 取常值延拓）。
+饱和性亦保持：可逆实变换保持实包及与母格子之交。
+归一化 $\mu^{def}=2\mu+c_K$ 后平移量为 2a。
+特别是 $\sum_v\log c_v=0$ 时，斜率与 HN 截断不变，
+支持第619章几何平均的高度传递。
+保留 PlaceSplit 的全局实包、PlLat、GramBlock、
+Minkowski 凸体定理及真实算术框架 BesselId、
+分歧秩、CutUp/adm2 等证明义务。
+本批未完成第211章等秩反例完整传递隔离；
+未重读原 PDF、未独立 Lean kernel replay、公理审计
+或 XeLaTeX 编译。GRH 尚未独立证明。

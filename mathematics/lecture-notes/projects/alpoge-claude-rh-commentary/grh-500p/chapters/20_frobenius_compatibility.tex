@@ -1,0 +1,148 @@
+% 第四批，第20章。全局迹的来源与相容性。
+\chapter{同一个全局表示的 Frobenius 迹与幂和}
+\label{ch:global-frob}
+
+\begin{auditnote}
+原稿第 260--277 节（约第 627--655 页）反复强调「同一表示、同一枚 Frobenius」。本章把可以独立证明的线性代数、Čebotarev 密度与 Brauer--Nesbitt 归约写成定理，并区分「唯一性」与更难的「存在性」。这些唯一性定理本身不会构造自守 Galois 表示。
+\end{auditnote}
+
+\section{特征多项式和幂迹是两种等价数据}
+设 $K$ 为特征零域，$A\in M_n(K)$。定义
+\[
+ D_A(T)=\det(1-TA)=\sum_{j=0}^n(-1)^je_j(A)T^j,\quad
+ e_0(A)=1,\quad p_m(A)=\operatorname{tr}(A^m).
+\]
+
+\begin{lemma}[Newton 恒等式及有限截断]\label{lem:newton}
+对 $1\leq k\leq n$ 有
+\begin{equation}\label{eq:newton}
+ k e_k(A)=\sum_{i=1}^k(-1)^{i-1}e_{k-i}(A)p_i(A).
+\end{equation}
+因此 $p_1,\ldots,p_n$ 唯一决定 $D_A(T)$；反过来 $D_A$ 唯一决定每个 $p_m$（包括 $m>n$）。
+\end{lemma}
+\begin{proof}
+扩域后将 $A$ 的特征值记为 $\alpha_1,\ldots,\alpha_n$（重数计入），不必假设 $A$ 可对角化；迹的幂次仍为特征值幂和。形式幂级数恒等式
+\[
+ -\frac{D_A'(T)}{D_A(T)}
+ =\sum_{j=1}^n\frac{\alpha_j}{1-\alpha_jT}
+ =\sum_{m\geq1}p_m(A)T^{m-1}
+\]
+由几何级数和特征值分解得到。将两侧乘 $D_A(T)$ 并比较 $T^{k-1}$ 的系数，整理即为 \eqref{eq:newton}。由于 $K$ 特征为零，$k$ 可逆，故可逐次求得 $e_k$。反方向先得分母多项式，再由相同恒等式递推全部 $p_m$。
+\end{proof}
+
+\begin{corollary}[一枚 Frobenius 的可检验性]\label{cor:one-frob}
+设两个 $n$ 维表示在某个未分歧素点 $v$ 给出 Frobenius 矩阵 $A_v,B_v$。只要
+$\operatorname{tr}(A_v^m)=\operatorname{tr}(B_v^m)$ 对 $1\le m\le n$ 成立，便有
+$\det(1-TA_v)=\det(1-TB_v)$。
+\end{corollary}
+\begin{proof}
+对 $A_v$ 和 $B_v$ 同时使用引理 \ref{lem:newton} 即得。
+\end{proof}
+这只说明\emph{同一个素点}上的两组数据相合。不能将某族在素点 $v$ 的迹与另一族在 $w\neq v$ 的迹混合，再声称得到一个全局参数。
+
+\section{半单表示的唯一性而非存在性}
+设 $E$ 为数域，$\ell$ 为有理素数，$L/\mathbb Q_\ell$ 为有限扩张。取两条连续表示
+\[
+ \rho_1,\rho_2:G_E\longrightarrow \mathrm{GL}_n(L).
+\]
+令 $S$ 包含两者所有分歧素点及 $\ell$ 上方素点，在 $v\notin S$ 定义几何或算术 Frobenius 的共轭类；本节固定一种约定，不在同一公式内更换。
+
+\begin{theorem}[Čebotarev--Brauer--Nesbitt 唯一性]\label{thm:chebo-bn}
+若 $\rho_1,\rho_2$ 半单，而且
+\[
+ \det(1-T\rho_1(\mathrm{Frob}_v))
+ =\det(1-T\rho_2(\mathrm{Frob}_v))
+\]
+对除有限多个外的全部有限素点 $v$ 成立，则
+$\rho_1\simeq\rho_2$。若不假设半单，则同样数据至多确定其半单化的同构类。
+\end{theorem}
+\begin{proof}
+由特征多项式相等可知，在所有上述素点上两条迹函数相等。Čebotarev 密度定理保证这些 Frobenius 共轭类在 $G_E$ 的每一个有限连续商中稠密；等价地，它们的并在适当共轭不变意义下稠密。两条迹函数连续且共轭不变，因此
+$\operatorname{tr}\rho_1(g)=\operatorname{tr}\rho_2(g)$ 对全部 $g\in G_E$ 成立。特征零上的 Brauer--Nesbitt 定理说，具有相同迹函数的半单有限维表示同构。一般表示的迹函数等于其半单化的迹函数，所以只能推出后一结论。
+\end{proof}
+
+\begin{remark}[本定理没有证明的事]
+定理 \ref{thm:chebo-bn} 不是「某组局部参数必然存在全局 $\rho$」的定理。尤其不能从每个 $v$ 都有某一局部矩阵 $A_v$ 就推断存在连续的 $G_E$ 表示令所有 $\rho(\mathrm{Frob}_v)=A_v$。所需的是全局连续性、兼容的分歧条件与独立的几何或自守构造。
+\end{remark}
+
+\section{扩域时如何运输 Frobenius 幂}
+设 $E'/E$ 为有限数域扩张；取 $w\mid v$，假设 $v$ 对表示和扩张都未分歧，且残余度为 $f=f(w/v)$。相容选取几何 Frobenius 后，其在商群中满足
+\[
+ \mathrm{Frob}_w=\mathrm{Frob}_v^{\,f},
+ \qquad
+ \rho|_{G_{E'}}(\mathrm{Frob}_w)
+ \sim \rho(\mathrm{Frob}_v)^f .
+\]
+这里 $\sim$ 表示在目标群中的共轭。
+
+\begin{lemma}[幂迹运输]\label{lem:basechange-traces}
+在上述假设下，
+\[
+ p_m\!\left(\rho|_{G_{E'}}(\mathrm{Frob}_w)\right)
+ =p_{fm}\!\left(\rho(\mathrm{Frob}_v)\right)
+ \qquad(m\ge1).
+\]
+若旧处的特征值是 $\{\alpha_1,\ldots,\alpha_n\}$，新处的特征值为
+$\{\alpha_1^f,\ldots,\alpha_n^f\}$。
+\end{lemma}
+\begin{proof}
+未分歧局部扩张的 Frobenius 商满足所列幂次关系。矩阵取幂、共轭不变的迹及谱映射公式直接给出两个等式。
+\end{proof}
+
+\begin{remark}[分歧处的限制]
+在分歧扩张处，上述简单 Frobenius 幂公式不能代替惯性限制和单值算子比较。在 $\ell$ 上方，也不能由幂迹读取 Hodge--Tate 权。原稿所谓「联合迹逼近」需要同一 $\rho$ 的局部处处相容；引理 \ref{lem:basechange-traces} 只是其中未分歧部分。
+\end{remark}
+
+\section{由 Hecke 数据认定的一个表示：量词审计}
+设 $\Pi$ 为已构成的全局尖表示，且有一个依赖所用经典定理而存在的 $\ell$-进 Galois 表示 $r_{\ell,\iota}(\Pi)$。要证明同一全局表示支持多个局部读数，正确的量词格式应是
+\begin{equation}\label{eq:one-global}
+ \exists\,\rho:G_E\longrightarrow\mathrm{GL}_n(L)\quad
+ \forall v\notin S\quad
+ \det(1-T\rho(\mathrm{Frob}_v))=P_{\Pi,v}(T),
+\end{equation}
+其中 $P_{\Pi,v}$ 是以\emph{固定}归一化从同一个 $\Pi_v$ 得出的多项式。
+
+不充分的格式则是
+\[
+ \forall v\notin S\quad \exists\rho_v\quad
+ \det(1-T\rho_v(\mathrm{Frob}_v))=P_{\Pi,v}(T).
+\]
+即使所有局部 $\rho_v$ 半单，交换存在量词与全称量词仍没有逻辑依据。
+
+\begin{proposition}[先构造、后识别的正确次序]\label{prop:identify-rep}
+假设几何构造给出一个连续半单 $\rho$，自守定理又给出一个连续半单
+$r_{\ell,\iota}(\Pi)$，两者在几乎所有有限处的规范化 Hecke 多项式相同。则它们同构，因此从这两种构造读取的每个未分歧 Frobenius 幂迹相同。
+\end{proposition}
+\begin{proof}
+对两条真实存在的全局表示应用定理 \ref{thm:chebo-bn}；随后对其未分歧处应用引理 \ref{lem:newton}。原构造的存在性在此作为明示前提，没有从结论倒推。
+\end{proof}
+
+\section{分离多个候选：有限检测与统一选择}
+设 $\rho_1,\ldots,\rho_r$ 是两两不同的连续半单表示。对每对不同者，由定理 \ref{thm:chebo-bn} 的逆否命题，存在一个非分歧素点使两条迹不同。取有限多对，便得到一个有限素点集合 $T$，使每对候选至少在一处的迹不同。这是\emph{有限检测}，不是声称存在单独一枚素点能同时区分全部候选。
+
+\begin{lemma}[有限检测器]\label{lem:finite-detector}
+给定有限个两两不同的连续半单表示，存在有限个非分歧素点的集合 $T$，使映射
+\[
+ \rho_j\longmapsto\bigl(\operatorname{tr}\rho_j(\mathrm{Frob}_v)\bigr)_{v\in T}
+\]
+在这组候选上单射。
+\end{lemma}
+\begin{proof}
+对每一无序对 $(i,j)$ 选择由迹函数不同性和密度给出的一个素点 $v_{ij}$，再取全部所选素点的并集。所选集合有限，且任意两组坐标在其对应的 $v_{ij}$ 处分离。
+\end{proof}
+原稿有更强的「一枚 Frobenius 检验有限多个候选」的输入。那需要结合系数选择、残余像及另一项分离论证；不能把本引理的有限集合 $T$ 改写成一枚素点。若实际证明只需要有限检测器，应明确重排依赖；若需要一枚统一素点，必须补充证据。
+
+\section{本章审计结果}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}p{.37\textwidth}X@{}}
+\toprule
+命题 & 证明状态\\\midrule
+Newton 幂迹与特征多项式 & 本章独立证明\\
+Čebotarev--Brauer--Nesbitt 唯一性 & 精确引用两项经典定理并给出归约\\
+未分歧扩域幂迹运输 & 本章在显式假设下证明\\
+由任意局部数据构造全局表示 & \textbf{未证明，不能使用}\\
+一枚 Frobenius 同时分离全部候选 & \textbf{尚未独立证明}\\
+所有分歧处及 $\ell$ 处的参数比较 & \textbf{尚需外部定理与原模型核验}\\\bottomrule
+\end{tabularx}
+\end{center}

@@ -1,0 +1,218 @@
+% Batch 74: comparison rank, diagonal cup product and retract descent.
+\chapter{HTBij 的量词、构造输入与非循环秩证明}
+\label{ch:htbij-parts-437}
+固定 HodgeSurjectivity/HtBijOf.lean、HtBijOfParts.lean、
+OntoAllOf.lean、HodgeTateSurjectivePositiveDim.lean。
+HTBij 对每个素数 $\ell$ 与有限局部扩张 $K$ 先存在同一个 HTPre $P$，
+再对每个光滑模型 $M$ 要求所有次数的 Inj、连通模型的 Top，
+以及给定光滑相对维数时所有次数的 Surj 和秩等式。
+不能对每个 $M,n$ 重新选择一个互不相容的 $P$。
+htBij\_of\_parts 先取 HodgeTateMapExists 的 $P$，
+沿用其 Inj 和 Top；通过 ontoAll\_of 证明 Surj，
+最后用 rank\_equality 得秩等式。没有以秩等式证明 Surj 的循环。
+Parts 实有31个字段，按 OntoAllOf.lean 分组：
+mv/surj/cov/site/on/zar/aff/nat；
+laws/dw/dl/kun/fc/c1/div/chart/bij/iso/cup；
+zarRel/affRel/lift/inj/cone/kill/kunAff/slant/killOf/onto/low/retr。
+Parts.hodgeKill 用相对提升、相对单射、锥与相对消灭；
+Parts.slant' 用覆盖下降、仿射微分形式与 Kunneth；
+ontoAll\_of 以 low/cup/retr 和 onto/cup/slant'/hodgeKill/SqEx3/DiagEt3/EtFin 汇合。
+源 ht\_of（HodgeTateResidues/HtOf.lean）先以 etP、
+half1、half2、KFin、DlogClassExistsUnique 构造 pre，
+再调用 inj\_of P (hE l K) hT kForm he.one\_ex；
+half2 依赖 crisSurj、LvEx、rhoEx、coEx、homRho、homMu、
+mulRho、firstChern\_hodgeTate\_rho、kForm、KFin。
+真实 Inj 的内部 period 几何证明尚未重构，本章只定位至 inj\_of。
+这与上一批 Core 的条件接口一致。
+
+\chapter{两侧独立性推出比较秩等式}
+\label{ch:ht-rank-438}
+固定 CupSurjectivity/HodgeTateDimensionEquality.lean 与
+HodgeTateSurjectivePositiveDim.lean 的 Surj 定义。
+设 $C=\mathbb C_\ell$，$V$ 为有限维 $\mathbb Q_\ell$ 空间，
+$H_a$ 为有限维 $K$ 空间，且 $H_a=0$ 若 $a>n$。
+固定 $v_i$、$b_{a,s}$ 及其对偶基，
+$H_{(a,s),i}=P_a(v_i,b_{a,s}^*)$，
+令 $d=\dim V$，$m=\sum_{a=0}^n\dim H_a$。
+若 $Hz=0$，则对任意 $\varphi\in H_a^*$，
+以对偶基展开给 $\sum_i z_i P_a(v_i,\varphi)=0$；
+当 $a>n$ 由消失给同式。P.Inj 因此推出 $z=0$，
+$d$ 个列向量在 $C^m$ 独立，故 $d\le m$。
+反之设行系数 $w=(w_{a,s})$ 满足 $w^{\mathsf t}H=0$。
+按 $V$ 的基展开，配对在 $V$ 变量的标量线性给
+$\sum_{a,s} w_{a,s}P_a(v,b_{a,s}^*)=0$ 对每个 $v\in V$。
+实际 Surj 定义正是该消失推出所有 $w_{a,s}=0$，
+所以 $m$ 行在 $C^d$ 独立，$m\le d$。
+故 $m=d$，$H$ 可逆。
+注意源 Surj 是对所有基及消失系数的命题，
+不是未经证明的满射断言；其与满射的等价来自有限维对偶。
+零维情况包含在不等式内。仅在 $\mathbb Q_\ell$ 系数下单射
+不足以推出标量扩张的单射：例如 $K=\mathbb Q_\ell(\alpha)$、
+$\alpha\notin\mathbb Q_\ell$，映射 $(x,y)\mapsto x+\alpha y$
+在原域上单射，但扩张后有非零核 $(-\alpha,1)$。
+故源码 Inj 中 $C$ 系数不可删减。
+
+\chapter{目标向量张成与 Surj 的对偶判据}
+\label{ch:ht-target-439}
+固定 CupSurjectivity/SurjOfCore.lean。
+将 $GF(M,n)$ 中各配对函数的有限坐标限制写为
+$E=\bigoplus_{a=0}^n(C\otimes_K H_a)$。
+定义 $f_v$ 的 $(a,s)$ 坐标为 $P_a(v,b_{a,s}^*)$，
+令 $S=\operatorname{span}_C\{f_v:v\in V\}$（这里使用源 Sp 的坐标像）。
+源 tgt hC x N 经 Gx 与 oneH 求值得到：
+对 $x\in H_{a'}$，其在 $a\ne a'$ 的坐标为0，
+在 $a=a'$ 的坐标为 $q_C(N)k_C(b_{a',s}^*(x))$。
+这是 Gx 的分支条件及 cup 单位律，不是任意的投影。
+若每个 $x$ 存在 $N\in\mathbb Q_\ell^\times$ 使 tgt 属于 Sp，
+则对 $x=b_{a',s_0}$ 得非零标量乘坐标单位向量。
+除以 $q_C(N)$，全部坐标单位向量属于 $S$，故 $S=E$。
+若 $\sum_{a,s}z_{a,s}P_a(v,b_{a,s}^*)=0$ 对所有 $v$，
+该线性泛函在 $S$ 上为零，再作用于每个单位向量，
+得 $z_{a,s}=0$。这恢复 surj\_of\_core。
+无需同一个 $N$ 对所有 $x$ 有效，但每次 $N$ 必须非零。
+若 $N=0$，目标向量属于 Sp 的命题完全空泛。
+真实 tgt 的杯积及 oneH 条件保留为输入。
+
+\chapter{顶次数独立性与对角类系数消去}
+\label{ch:ht-diagonal-span-440}
+固定 CupSurjectivity/Tgt.lean、MkDat.lean、
+HodgeTateSurjectivePositiveDim.lean。
+源 DiagEt3 经过 mkDat 构成 Dat；设顶次数 $D=2+2d$。
+其零度右因子项 $a_s\otimes b_s$ 具有
+$a_s$ 在 $\mathbb Q_\ell$ 上线性独立，
+$\sum_s b_s=N1$ 且 $N\ne0$；
+其余项右次数非零。
+此处不能仅从 Kunneth 分解任取零度项而假定这些性质。
+固定独立的 $a_s\in V^D$，定义
+$v(a,\varphi)=(P_a(a_s,\varphi))_s\in C^r$。
+证明这些向量张成 $C^r$：若不张成，取非零线性泛函
+$L$ 消灭其张成空间。取坐标 $z_s=L(e_s)$，
+则 $\sum_s z_sP_a(a_s,\varphi)=0$ 对所有 $a,\varphi$。
+将 $a_s$ 延拓为 $V^D$ 的 $\mathbb Q_\ell$ 基，
+在其余基向量处以零扩张 $z$。
+由顶次数 P.Inj，扩张系数全零，故 $L=0$ 矛盾。
+这比源证明所需的常数向量 $\mathbf1$ 属于张成空间更强。
+若 $r=0$，空间为零且张成结论仍成立。
+对固定 $x\in H_{a'}$，定义线性映射
+$\Psi:C^r\to GF(M,n)$，
+$\Psi(c)(\beta,\psi)=\sum_s c_sP_0(b_s,G_x\psi)$。
+源 eid（RhsF.lean）给每个生成向量 $v(a,\varphi)$ 的像
+等于 lhsF，即有限个 $f_v$ 的标量组合，故属于 Sp。
+因 Sp 是线性子空间，$\Psi(\mathbf1)\in Sp$。
+利用 $\sum_s b_s=N1$、P.one 与 P.lin，
+$\Psi(\mathbf1)(\beta,\psi)=q_C(N)k_C((G_x\psi)(1_H))$，
+恰为 tgt hC x N。故 core 定理的形式张成机制成立。
+对角类实际构造、eid 的几何相容与 P.one 仍需分别验收。
+
+\chapter{相对消灭、对偶延拓与第一 Chern 类}
+\label{ch:ht-chern-kill-441}
+固定 CupSurjectivity/StepA.lean。
+先证明源 la\_kill 所需的抽象线性引理。
+设 $L:U\to W$ 线性，$B\subset W$ 子空间，
+$\Theta\in U^*$ 在 $L^{-1}B$ 上为零。
+令 $\pi:W\to W/B$ 为商映射，则
+$\ker(\pi L)=L^{-1}B\subset\ker\Theta$。
+故在 $\operatorname{im}(\pi L)$ 上定义
+$\bar\varphi(\pi Lu)=\Theta(u)$ 良定义且线性。
+通过基延拓将其延至 $W/B$，取 $\varphi=\bar\varphi\pi$，
+有 $\varphi L=\Theta$ 及 $\varphi|_B=0$。
+这不需 $L$ 单射或满射。逆命题立即成立。
+在 stepA 中 $L$ 是 Hodge 拉回 $\pi^*$，
+$B$ 是与第一 Chern 类 $e$ 的 cup 乘积像；
+权 $A=0$ 时不存在 $1+a_0=A$，取 $B=0$。
+若 $A>0$，只能 $a_0=A-1$，次数 $n_0=2d$。
+因此源码 hTheta 给出延拓引理的准确前提。
+再由 P.c1，$v=c_1^{et}$ 的比较配对只在权1有非零分量，
+在权1为 $k_C(\varphi(e))$（作用于相应对偶泛函）。
+利用 P.nat、$\pi^*c=v\cup w$ 和 P.cup，
+将 $P(c,\Theta)$ 变为有限双基和。
+权不为1的项由 P.c1 消失；权1时用 $e$ 的基展开，
+内和合并为 $\varphi(e\cup u)$，由延拓构造为0。
+故 $P(c,\Theta)=0$。
+此论证不把第一 Chern 类的 Hodge 纯权当作线性代数结论；
+它是已明确标出的 P.c1 输入，实际 dlog 兼容仍待审。
+
+\chapter{对角差、杯积收缩及实际 eid 接口}
+\label{ch:ht-eid-442}
+固定 CupSurjectivity/RhsF.lean、MkDat.lean、OntoOf3Pf.lean。
+设两投影 $p_1,p_2:M\times M\to M$ 与对角 $\Delta$，
+由 $p_i\Delta=\mathrm{id}$ 及上同调拉回函子性，
+$\Delta^*(p_1^*x-p_2^*x)=x-x=0$。
+源 mkDat 利用 DiagEt3、第一 Chern 类、
+rootsEx、stepA 和 HodgeKill 将这个相对消失
+转换为 Dat.kill 所需的配对消失。
+源 eid 对给定 $\alpha,\beta,a'$ 分两类：
+若 $\alpha+\beta<a'$，Fx 与 Gx 的指数条件失败，
+两侧为零；否则 $A=\alpha+\beta-a'$，
+由 Slant 给收缩映射，再以 Dat.kill 应用于上式。
+展开 $c$ 的 Kunneth 分解：
+左侧按右因子次数等于 $n$ 筛选，零度组仅在 $n=0$ 出现；
+右侧零度组给
+$\sum_sP_\alpha(a_s,\varphi)P_0(b_s,G_x\psi)$，
+右次数非零组由 t2a 消失。
+这是 t1/t2z/t2a 在实际 eid 的分支职责。
+注意只靠 $\Delta^*p_1^*=\Delta^*p_2^*$ 不足以证明 eid；
+仍需要真实 Slant、Dat.kill、cup 与全部级数索引相容。
+本章不宣称独立证明这些几何输入。
+ontoOf3\_pf 的输入为 CupLaws、Slant、HodgeKill、SqEx3、
+DiagEt3、EtFin，并要求 $1\le d$（相对维数 $d+1\ge2$）。
+从 SqEx3 得 $S$ 与 etale 见证，mkDat 得 Dt，
+再以顶次数 Inj 和有限性调用 core，最后 surj\_of\_core。
+不把相对维数1直接纳入此入口。
+
+\chapter{射影平面增维与截面下降}
+\label{ch:ht-retract-443}
+固定 CupSurjectivity/Retract.lean、OntoLow.lean。
+对光滑射影 $M$（相对维数 $d$）取
+$N=M\times_{\mathcal O_K}\mathbb P^2_{\mathcal O_K}$。
+投影 $p:N\to M$ 与由 $[1:1:1]$ 给的截面 $s:M\to N$
+满足 $p\circ s=\mathrm{id}_M$。
+该点的齐次坐标生成单位理想，故在底环上定义。
+相对光滑维数在基变换下保持、在复合下相加，
+故 $N$ 相对维数 $d+2\ge2$；
+真实源还要求射影性及 strictly semistable chart，
+分别由 isProjOver pullback 和 smooth chart theorem 提供。
+在一般比较自然性下写 $E_X$ 为比较目标，
+$F_X:C\otimes V_X\to E_X$ 为比较映射。
+若 $F_N$ 满射，任意 $y\in E_M$，
+取 $v\in C\otimes V_N$ 使 $F_Nv=p_H^*y$。
+则 $F_M(s_V^*v)=s_H^*p_H^*y=y$，故 $F_M$ 满射。
+这就是 ontoLow\_pf 的抽象机制。
+源证明以行独立形式表述：若 $\lambda\in E_M^*$ 消灭
+比较像，则 $\lambda s_H^*$ 消灭 $N$ 的比较像，
+由 Surj $N$ 得 $\lambda s_H^*=0$。
+因 $s_H^*p_H^*=I$，再得 $\lambda=0$。
+这里高维 Surj 依赖 $N$ 的顶次数 Inj，
+所以必须具有对全部模型的统一 Inj；仅对原模型 $M$ 成立不足。
+此步无需 $p$ 与 $s$ 互为同构，也无需比较的逆自然性。
+
+\chapter{相对局部到整体的单射与 HTBij 验收}
+\label{ch:htbij-audit-444}
+固定 EtaleChartBaseChange/RelInjOf.lean。
+对相对复形 $RC$，闭元类为零等价于该元属于边界子模；
+次数0无负次边界，故零类意味着元本身为零；
+次数 $n+1$ 则意味着存在次数 $n$ 原像。
+ri\_glob 先在覆盖的所有非空有限交上取得 mapH 双射；
+用 CovDesc 产生两个覆盖系统的 Desc，
+MVBij 从局部双射推出空指标整体系统的 mapH 单射。
+由拉回相对零类及上述边界判据，推出空指标源类为零。
+然后 ZarRel 将空指标的覆盖子范畴与全空间相对复形比较，
+TopRes 将其边界见证运输回原始相对复形；
+在次数0使用 TopRes 单射，在正次数使用满射取原像，
+再以微分自然性和单射校验其微分等于原闭元。
+抽象地，若 $r:A\to B$、$r':A'\to B'$ 为链映射，
+$g:A\to A'$、$h:B\to B'$ 使 $r'g=hr$，
+且 $H(r)$、$H(h)$ 单射，则 $H(g)$ 单射：
+$H(g)x=0$ 推出 $H(h)H(r)x=0$，逐次应用单射。
+这说明局部下降的最后一步不需要猜测全局原像；
+但真正 MVBij、CovDesc、ZarRel、TopRes 和 chart 局部双射
+仍是实质输入，不能以这个交换方块证明它们本身。
+本批完成 HTBij 的秩、目标张成、顶次数分离、
+对偶延拓、Chern 消灭的条件式数学机制和截面下降，
+并定位比较存在与 Inj 的真实入口。
+下一批应展开 inj\_of、half1/half2 的实际构造，
+DiagEt3 与 HodgeKill 的几何证明、G3.jumpStep\_of，
+再进入 FixK/GeoStep、Harris--Taylor、Siegel--Weil/VWin。
+第211章反例保留，尚未证实终端传递依赖。
+未重读原 PDF，未独立 Lean replay 或确认 XeLaTeX 编译，
+本中文重构尚未独立证明 GRH。

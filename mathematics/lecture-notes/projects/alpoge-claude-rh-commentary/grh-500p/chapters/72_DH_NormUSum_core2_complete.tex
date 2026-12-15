@@ -1,0 +1,341 @@
+% 第十八批，第72章：原 NormUSum.core2 的全五项上界与最终指数矛盾。
+\chapter{高阶幂和的全常数合成：严格重证 \texorpdfstring{\texttt{NormUSum.core2}}{NormUSum.core2}}
+\label{ch:dh-finish-core2-full}
+
+\begin{auditnote}
+本章直接重构原始
+\texttt{NormUSum.lean} 第20--160行、
+\texttt{UbTerms.lean} 第84--184行及
+\texttt{TwentyFiveMulSmallConstant.lean}
+第9--154行的数学证明。
+不把其数十项数值预算藏在
+“常数可适当缩小”后面。
+在本章明确列出的抽象前提下，
+完全证明原 \texttt{core2}
+所需的 \emph{False} 结论；
+这些前提将在下一章从
+Dirichlet 零点数据逐项获得。
+\end{auditnote}
+
+\section{输入数据与所有不可省略的前件}
+固定 $C_T,C_F,C_P,c_Z,c_S,c_1,c_2>0$、
+整数 $a\ge1$，
+按
+\eqref{eq:DH-finish-small1}、
+\eqref{eq:DH-finish-small2}、
+\eqref{eq:DH-finish-GK}
+定义 $R,\varepsilon,\theta,D,\kappa,
+E_0,j_0,G,K_*$。
+假设
+\begin{equation}\label{eq:core2-constant-conditions}
+ c_1\le c_Z/4,\quad
+ 25C_Fc_2\le\kappa,\quad
+ 2eC_Pc_2R\le\theta .
+\end{equation}
+给定实数
+$L,\ell,\lambda,\eta,M_r,K$，
+要求
+\begin{align}
+ &L\ge1,\quad0\le\ell\le2L,
+ \quad\lambda>0,\quad\eta>0,\quad M_r>0,
+ \label{eq:core2-data1}\\
+ &\frac{c_Z}{2L}\le\eta\le
+   \frac1{25R},\quad
+ \eta L<c_2 K,\quad
+ \frac{\ell^2}{M_r}\le
+   \frac{32\lambda}{c_S},
+ \label{eq:core2-data2}\\
+ &\lambda L^3=c_1 e^{-K},
+ \qquad K>K_*.
+ \label{eq:core2-data3}
+\end{align}
+另给有限向量
+$w=(w_1,\ldots,w_N)\in\mathbb C^N$，
+满足
+\begin{align}
+ &\Re w_i\ge\eta,\quad
+  \exists i:\ w_i=2\eta,
+ \label{eq:core2-witness}\\
+ &\Re\sum_iw_i^{-1}
+  \le\frac{2\lambda}{\eta^2}
+     +25C_F L,
+ \label{eq:core2-first}\\
+ &\left|\sum_i w_i^{-j}\right|
+ \le\frac{C_P\lambda\ell^2(j+1)^2}
+          {\eta^{j+1}}
+   +\frac{(C_P\ell)^j}{(j-1)!}\notag\\
+ &\hspace{5em}
+   +\frac{C_P(j+1)\ell^2}{M_r\eta^j}
+   +\frac{2j\lambda}{\eta^{j+1}}
+   +C_F L25^j\quad(j\ge1).
+ \label{eq:core2-high}
+\end{align}
+最后假设第
+\ref{thm:dh-finish-nearfar-norm} 章
+的有限 Tur\'an 定理对
+$C_T,a$ 成立。
+
+\begin{theorem}[完整终端幂和不相容定理]
+\label{thm:dh-finish-core2}
+条件 \eqref{eq:core2-constant-conditions}
+至 \eqref{eq:core2-high}
+不可能同时成立。
+\end{theorem}
+\begin{proof}
+\textbf{第一步：控制归一化长度及近项规模。}
+由第 \ref{lem:dh-finish-disc} 号引理，
+定义 $u_i=\eta/w_i$，
+则
+$|u_i|^2\le\Re u_i$，
+且某个 $u_i=1/2$。
+写 $S=\sum_i\Re u_i\ge0$。
+按
+\eqref{eq:core2-first}，
+\begin{equation}\label{eq:core2-S1}
+ S=\eta\Re\sum_iw_i^{-1}
+ \le\frac{2\lambda}{\eta}
+       +25C_F\eta L.
+\end{equation}
+又由 $\eta\ge c_Z/(2L)$、
+$L\ge1$、
+\eqref{eq:core2-data3}、
+$c_1\le c_Z/4$ 和 $K>K_*>0$，
+\[
+ \frac{\lambda}{\eta}
+ \le\frac{2\lambda L}{c_Z}
+ \le\frac{2\lambda L^3}{c_Z}
+ =\frac{2c_1e^{-K}}{c_Z}
+ \le\frac12.
+\]
+利用 $25C_Fc_2\le\kappa$ 与
+$\eta L<c_2K$，
+\begin{equation}\label{eq:core2-SK}
+ 0\le S\le1+\kappa K.
+\end{equation}
+
+取整数
+$m=\lceil\theta K\rceil$。
+因 $\theta K>0$，
+$m\ge1$，且
+$\theta K\le m<\theta K+1$。
+第 \ref{thm:dh-finish-nearfar-norm} 号定理
+对 $\varepsilon=1/R<1/2$
+给出整数 $n\ge1$ 和 $j$：
+\[
+ m+1\le j\le m+an,\qquad
+ n\varepsilon^2\le S,
+\]
+以及
+\begin{equation}\label{eq:core2-near-far}
+ 2^{-j}
+ \left(\frac n{C_T(m+n)}\right)^{an}
+ \le\left|\sum_i u_i^j\right|
+  +\varepsilon^{j-2}S.
+\end{equation}
+因为 $\kappa\le\theta$、
+$a\kappa/\varepsilon^2
+=\theta/(D+1)\le\theta$，
+并由 \eqref{eq:core2-SK} 有
+$n\le(1+\kappa K)/\varepsilon^2$，
+所以
+\begin{align}
+ \theta K&<j,\qquad j\ge2,
+ \label{eq:core2-j-lower}\\
+ j&\le m+an
+ <\theta K+1+
+   \frac{a(1+\kappa K)}{\varepsilon^2}
+ \le2\theta K+j_0 .
+ \label{eq:core2-j-upper}
+\end{align}
+
+\par\medskip\noindent\textbf{第二步：Tur\'an 的指数下界保留常数 $E_0$。}\par\smallskip
+由引理
+\ref{lem:dh-finish-turan-exp}，
+\[
+ \left(\frac n{C_T(m+n)}\right)^{an}
+ \ge e^{-am-anD}.
+\]
+另一方面
+\[
+ anD\le\frac{aD}{\varepsilon^2}
+  +\frac{aD\kappa}{\varepsilon^2}K
+ \le\frac{aD}{\varepsilon^2}
+  +\theta K
+ <\frac{aD}{\varepsilon^2}+j,
+\]
+且 $m\le j$，
+因此
+\[
+ am+anD\le
+ \frac{aD}{\varepsilon^2}+(a+1)j.
+\]
+从而 \eqref{eq:core2-near-far} 左边
+满足
+\begin{align}
+ 2^{-j}
+ \left(\frac n{C_T(m+n)}\right)^{an}
+ &\ge2^{-j}
+     e^{-aD/\varepsilon^2-(a+1)j}\notag\\
+ &=\frac1{E_0(2e^{a+1})^j}
+  =\frac1{E_0(R/8)^j}.
+ \label{eq:core2-lower}
+\end{align}
+
+\par\medskip\noindent\textbf{第三步：五个高阶误差项逐个归并。}\par\smallskip
+由 \eqref{eq:core2-high}
+乘以 $\eta^j>0$，
+以及
+$\left|\sum_i u_i^j\right|
+=\eta^j\left|\sum_i w_i^{-j}\right|$，
+需要分别控制五项。
+记
+\[
+ A_*=\frac{8C_P}{c_Z}
+ +\frac4{c_Z}
+ +\frac{32C_P}{c_S}.
+\]
+第一项（$L(1,\chi)$ 贡献）：
+\[
+ \frac{C_P\lambda\ell^2(j+1)^2}{\eta}
+ \le\frac{8C_P}{c_Z}
+       (j+1)^2\lambda L^3,
+\]
+其中先用 $\ell^2\le4L^2$，
+再用
+$\lambda/\eta\le2\lambda L/c_Z$。
+
+第二项（阶乘和）：
+对 $x=C_P\ell\eta$，
+由引理
+\ref{lem:dh-finish-factorial}，
+\[
+ \eta^j\frac{(C_P\ell)^j}{(j-1)!}
+ \le j\left(\frac{eC_P\ell\eta}{j}\right)^j.
+\]
+由 $\ell\le2L$、
+$\eta L<c_2K$、$j>\theta K$，
+以及 $2eC_Pc_2R\le\theta$，
+\[
+ \frac{eC_P\ell\eta}{j}
+ \le\frac{2eC_Pc_2K}{j}
+ <\frac{2eC_Pc_2}{\theta}
+ \le\frac1R.
+\]
+故第二项至多
+$(j+1)^2/R^j$。
+
+第三项（有限模数残差）：
+\[
+ \frac{C_P(j+1)\ell^2}{M_r}
+ \le\frac{32C_P}{c_S}
+        (j+1)^2\lambda L^3,
+\]
+只用到了
+$\ell^2/M_r\le32\lambda/c_S$、
+$L\ge1$。
+
+第四项（例外零距离）：
+\[
+ \frac{2j\lambda}{\eta}
+ \le\frac4{c_Z}(j+1)^2\lambda L^3.
+\]
+第五项（局部正则部分）：
+\[
+ C_F L(25\eta)^j
+ =[25C_F\eta L]\,(25\eta)^{j-1}.
+\]
+因 $25C_F\eta L
+ \le25C_Fc_2K
+ \le\kappa K
+ \le\theta K<j$
+以及 $25\eta\le1/R$，
+该项至多
+$R(j+1)^2/R^j$。
+将五项合并为
+\begin{equation}\label{eq:core2-U}
+ \left|\sum_i u_i^j\right|
+ \le A_*(j+1)^2\lambda L^3
+      +(1+R)\frac{(j+1)^2}{R^j}.
+\end{equation}
+
+\par\medskip\noindent\textbf{第四步：远项预算与 $\lambda L^3$ 的指数替换。}\par\smallskip
+由 \eqref{eq:core2-SK}、
+$\kappa K\le\theta K<j$，
+$S\le1+j$，
+且 $\varepsilon=1/R$，
+\begin{equation}\label{eq:core2-far}
+ \varepsilon^{j-2}S
+ \le R^2\frac{j+1}{R^j}
+ \le R^2\frac{(j+1)^2}{R^j}.
+\end{equation}
+由 $2\theta\log R=1$
+和 \eqref{eq:core2-j-upper}，
+\[
+ j\log R
+ \le K+j_0\log R.
+\]
+因此
+\begin{equation}\label{eq:core2-lam-switch}
+ \lambda L^3=c_1e^{-K}
+ \le\frac{c_1e^{j_0\log R}}{R^j}.
+\end{equation}
+以 \eqref{eq:core2-lam-switch}
+代入 \eqref{eq:core2-U}，
+再加 \eqref{eq:core2-far}，
+得到
+\begin{equation}\label{eq:core2-upper}
+ \left|\sum_i u_i^j\right|
+  +\varepsilon^{j-2}S
+ \le G\,\frac{(j+1)^2}{R^j}.
+\end{equation}
+将 \eqref{eq:core2-lower}
+和 \eqref{eq:core2-upper} 比较，
+便有
+\begin{equation}\label{eq:core2-8power}
+ 8^j\le E_0G(j+1)^2.
+\end{equation}
+
+\par\medskip\noindent\textbf{第五步：指数 $8^j$ 严格击败三次多项式。}\par\smallskip
+对一切整数 $j\ge0$，
+\begin{equation}\label{eq:core2-power-cube}
+ (j+1)^3\le8^j.
+\end{equation}
+这一不等式可以直接归纳：
+$j=0$ 两侧均为 $1$；
+若对 $j$ 成立，则
+$j+2\le2(j+1)$，因而
+$(j+2)^3\le8(j+1)^3\le8^{j+1}$。
+
+因为 $j>\theta K$ 且 $K>K_*$
+及
+$\theta K_*=E_0G$，
+有
+\[
+ E_0G<j<j+1.
+\]
+故
+\[
+ E_0G(j+1)^2
+ <(j+1)^3\le8^j,
+\]
+与 \eqref{eq:core2-8power}
+矛盾。定理
+\ref{thm:dh-finish-core2} 证毕。
+\end{proof}
+
+\section{证明质量与原始 Lean 的差异}
+本章沿原
+\texttt{NormUSum.core2}
+的全部关键常数逐式展开，
+而非仅把其名字列在依赖表里。
+所证明的是\emph{由所列前件推出
+不相容}的数学命题。
+下章还必须把
+\texttt{excBound}、\texttt{region\_gap}、
+\texttt{DHIneqF}、\texttt{DHPrime}
+接入上述各前件，
+才能得真正的
+\texttt{DeuringHeilbronnMB}。
+本章没有执行 Lean kernel
+复核，不应把纸面证明与
+逐 tactic 的形式化证明混为一谈。

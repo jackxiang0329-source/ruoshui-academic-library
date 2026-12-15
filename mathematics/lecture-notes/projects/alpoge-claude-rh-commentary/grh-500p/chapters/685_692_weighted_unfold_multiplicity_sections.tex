@@ -1,0 +1,316 @@
+% Batch 105: growth control, compact stabilizer covering, measurable sections and weighted unfolding.
+\chapter{酉不定矩阵范数的下界及高度传递}
+\label{ch:unitary-norm-tau-685}
+固定 IUnfold.lean 的 opn\_ge\_one、opn\_eq\_one\_of\_definite、
+normPow\_holds、size\_subOfEq\_le\_pl、tauTrans\_holds。
+设 $J=J^*=J^{-1}$ 为非零维符号矩阵，$T^*JT=J$。
+欧氏算子范数满足 $\|J\|=1$、$\|T^*\|=\|T\|$，
+由 $JT^*JT=1$ 及次乘性得 $1\le\|T\|^2$，
+故 $\|T\|\ge1$。若所有符号为正，$J=1$，
+$T^*T=1$，则 $\|T\|=1$。
+写 $N(g)=\prod_v\|g_v\|$，$n\ge1$ 为矩阵阶，
+$f>0$ 为实际 I.f，$q=\max_v qAt(v)$。
+真实指数 $N_1=4n^2\sqrt{2q}\ge0$。
+若 q≥1，则 $4n^2\le N_1$ 且 $N(g)\ge1$，
+所以 $N(g)^{4n^2}\le N(g)^{N_1}$。
+若 q=0，各位均正定，N(g)=1，两边均为1；
+不能在此分支比较指数大小。
+对 $x'=x(g,1)$，有限格子不变，实际 coordV
+满足 $coordV(x,v,l)=g_v coordV(x',v,l)$。
+对秩 j>0 的子格子，取对应坐标列矩阵 B\_v；
+$B_v^*g_v^*g_vB_v\le\|g_v\|^2 B_v^*B_v$
+为半正定序。Gram 正定时共轭以 Gram 的逆平方根
+得到行列式界；奇异时两边秩均不足 j，
+两行列式为0。故
+$\det G_v(x)\le\|g_v\|^{2j}\det G_v(x')$。
+共同指数分母不变，代入真实 size 的幂 $1/(2fj)$，
+得 $size_x(s)\le N(g)^{1/f}size_{x'}(s')$。
+对应子格子集合由有限格子等式识别。
+令 $a'=\inf_{s'}size_{x'}(s')$，源 ReductionTau
+保证非空与正性（空集的实 iInf 为0），
+$P=N(g)^{1/f}\ge1$，则 $\inf_s size_x(s)\le Pa'$。
+再用 $\min(1/2,Pa')\le P\min(1/2,a')$：
+a'≤1/2 与 a'≥1/2 分开直接成立。
+于是实际 $\tau_1(x)\le N(g)^{1/f}\tau_1(x')$。
+保留真实 ReductionTau、coordV\_mul' 及格子识别输入。
+
+\chapter{从有限格子计数到乘数的统一多项式增长}
+\label{ch:multiplicity-polynomial-686}
+固定 ExplicitFormulaBoundHolds.lean 的
+multBound\_of\_latCount 及 IUnfold.lean 的 multPoly\_of。
+设 $\Gamma=rr\_GF$，$m_\Omega(x)=
+\sup_y\#\{\gamma:x^{-1}\gamma y\in\Omega\}$。
+若 $\Omega=\operatorname{Om}(r,K')$，
+对任意有限非空命中集合 A 选 $\gamma_0\in A$，
+右乘 $\gamma_0^{-1}$ 是单射。
+由
+$x^{-1}\gamma\gamma_0^{-1}x=
+(x^{-1}\gamma y)(x^{-1}\gamma_0 y)^{-1}$
+及真实距离逆元不变与三角不等式，
+各无限位距离≤$2r_v$，有限位属于 $K'\subseteq Kset$。
+实际 LatCount 给
+\[
+ |A|\le (3\sqrt n/\tau_1(x)^2)^{2n^2f}
+             \exp(4n^2\sum_vr_v)
+ = C_{\rm Om}(r)/\tau_1(x)^{4n^2f}.
+\]
+空集合也满足，右侧非负。
+若命中集合基数超过有限实上界，则可选超过上界的
+有限子集，矛盾；因此取 y 的上确界仍有此界。
+对一般紧 Ω，OmCover 给有限右平移覆盖，指标集合 A0。
+乘数对 Ω 单调、对有限并次可加，
+对 Ω 的右平移不变（令 y 右乘同一元素重编号），
+故 $m_\Omega(x)\le |A_0| C_{\rm Om}(r)/\tau_1(x)^k$，
+$k=4n^2f$。注意这里是 Ω 的平移，不是 x 的任意平移。
+若紧集 CC 非空，真实 tau1 连续且正，达到
+$m=\min_{c\in CC}\tau_1(c)>0$；空集取 C=0。
+令 $x=c(g,1)$，第685章给
+$m\le \tau_1(x)N(g)^{1/f}$。
+由于分母严格正，取 k 次幂并整理得
+$\tau_1(x)^{-k}\le N(g)^{4n^2}/m^k$。
+应用 NormPow，包括全正定分支，
+\[
+ m_\Omega(c(g,1))\le
+ (|A_0| C_{\rm Om}(r)/m^k)N(g)^{N_1}.
+\]
+常数只依赖 Ω、CC 及原对象，不依赖 c,g。
+实际 WuDefiniteHolds.MultPoly\_holds 调用
+multPoly\_holds\_of''、OmCover\_holds；
+保留 LatCount、DistTri、ReductionTau 的底层供给，
+不以本章重复定义当作这些定理的证明。
+
+\chapter{有限双陪集列函数的统一算子范数估计}
+\label{ch:colbound-finite-class-687}
+固定 SCompact.lean 的 colBound\_of 及
+WuDefiniteHolds.lean 的 ColBound\_holds。
+在实际 ClassFin、水平字符单位模、酉表示及
+列 T 的左有理点、右水平与无穷位等变性下，
+选有限双陪集代表 $s_c\in H_f$。
+定义线性泛函 $L_c(\xi)=T(\xi)(1,s_c)$。
+有限维复表示空间保证每个 L\_c 连续，
+令 $M=\sum_c\|L_c\|_{\rm op}\ge0$。
+任意 h∈Hf 可分解为 $\iota_f(\gamma)s_c\kappa$。
+真实列等变性给
+\[
+ T(\xi)(1,h)=\psi_K(\kappa)L_c(\pi(\iota_i(\gamma)^{-1})\xi).
+\]
+其群计算是
+$(1,h)=(\iota_i\gamma,\iota_f\gamma)
+((\iota_i\gamma)^{-1},s_c)(1,\kappa)$。
+把无限位的逆元移到右侧并按 T 的右作用律运输到 ξ。
+由 $|\psi_K|=1$ 及 $\pi$ 酉性，
+$|T(\xi)(1,h)|\le\|L_c\|_{\rm op}\|\xi\|\le M\|\xi\|$。
+M 可依赖 T，但不依赖 h、ξ。若表示空间为零，
+M=0 同样成立。非有限类时不能直接求上述有限和。
+源 ClassFin\_holds 使用 WuDefinite\_holds、
+stabClassFinite 及 level\_subgroup\_properties，
+本章只展开实际 ColBound 的有限类归约。
+对 Ph 的有限位支持外，由 ph\_eq\_zero 得零。
+支持内真实 IsDec 给 $y_f=nhx_uk$，
+ph\_eq 及 PsiUnit、水平字符单位模给
+$|\mathrm{Ph}_T(y)|\le\max(M,0)\|W_u(y_\infty)\|$。
+不能仅用 T 连续性而省略 h 的全局一致性。
+
+\chapter{有理幂零逼近与稳定子紧覆盖的真实构造}
+\label{ch:scompact-levi-density-688}
+固定 RightInvOfLattice.lean 的 sCompact\_of。
+保留 FinLevi、NOCocompact、NDenseAt 三项实际输入。
+设 $K_K=x_u K_2x_u^{-1}$ 为紧开子群，
+$C_H=\bigcup_c s_cK_K$ 为有限类代表的紧并，
+$C_N$ 为 NOCocompact 提供的紧集。
+实际候选
+$C_S=(C_N H_\infty)\times(K_K C_H)$ 紧，
+因为 Hinf 紧，乘法连续。
+对 $y\in S_\infty\times S_f$，分别用无限位及
+有限位 Levi 分解，写 $y_i=h_in_i,y_f=h_fn_f$。
+有限类代表给 $h_f=g_{0,f}s_c\kappa$，
+其中 $g_0$ 为真实有理 Levi 元，$\kappa\in K_K$。
+置 $a_i=g_{0,i}^{-1}h_i\in H_\infty$，
+$a_f=s_c\kappa$，$m_i=a_in_ia_i^{-1}$，
+$m_f=a_fn_fa_f^{-1}$，后两者在各自 N 中。
+由 NDenseAt，在含 m\_f 的开邻域
+$\{w:x_u^{-1}w^{-1}m_fx_u\in K_2\}$ 内
+选真实有理幂零元 ν。因此 $\nu_f^{-1}m_f\in K_K$。
+对 $\nu_i^{-1}m_i$ 应用 NOCocompact，
+写为 $\gamma_{s,i}c_N$，其中 $\gamma_s$ 为同一
+有理幂零元，且 $\gamma_{s,f}\in K_K$（NOinf 的水平字段）。
+令 $\sigma=g_0\nu\gamma_s$，真实有理及稳定子
+各字段在乘法下封闭，故 $\sigma\in Srat$。
+逐位消去得到
+\[
+ \sigma^{-1}y=
+ (c_N a_i,\,\gamma_{s,f}^{-1}\nu_f^{-1}m_f a_f)\in C_S .
+\]
+无限位利用 $\nu_i\gamma_{s,i}c_N=m_i$；
+有限位利用前两个 K\_K 成员的积及 a\_f∈CH。
+这证明给定三项实际输入下 SCompact。
+NDenseAt 不是任意 Gf 的有理点稠密性，
+只要求指定幂零群及指定开邻域；NOCocompact
+也不是从第671章离散性自动推得。
+
+\chapter{连续稳定子的可测截面与纤维一致积分界}
+\label{ch:sinf-section-integral-689}
+固定 RightInvOfLattice.lean 的 sinfSection\_of、
+muN\_right、rightInv\_of\_lattice。
+设 C 为给定紧集，$C'=C\cap S_\infty$ 紧
+（Sinf 闭）；取紧单位邻域 V。
+由第二可数性，取可数右平移开覆盖
+$W_j=(\operatorname{int}V)g_j$。
+置 $O_j=S_\infty W_j$、$P_j=C'W_j$，
+均为开集，定义
+$A=\bigcup_j(P_j\setminus\bigcup_{i<j}O_i)$，
+$a=1_A$，则 a 可测且 0≤a≤1。
+每个 x 取最小 i 使 x∈O\_i，再取 t∈Sinf
+使 tx∈Wi；因 O\_j 左 Sinf 不变，
+对所有 c∈C' 有 ctx∈Pi 且不在任意早层 O\_j，
+故 $a(ctx)=1$。
+实际 t 可写成 $h_t n_t$ 的 Levi 分解。
+若 n∈Ninf,h∈Hinf 且 $nhx\in A$，
+则所属层必须为 i：较早层违背 x 的最小性，
+较晚层违背 nhx 不在较早 O\_i。
+取 c∈C' 使 $u_1=c^{-1}nhxg_i^{-1}\in\operatorname{int}V$，
+另 $u_2=h_tn_txg_i^{-1}\in\operatorname{int}V$。
+直接相乘得到
+$n(hn_t^{-1}h^{-1})=c u_1u_2^{-1}h_th^{-1}$。
+因 Hinf 正规化 Ninf，左边还在 Ninf，
+故属于紧集
+$K_N=(C'VV^{-1}H_\infty)\cap N_\infty$。
+因此
+$a(nhx)\le1_{K_N}(n(hn_t^{-1}h^{-1}))$。
+源 muN\_right 在 NOCocompact 下由
+rightInv\_of\_lattice 得右平移不变性：
+把支持在闭 N 上的 HaarOnSet 测度拉回 N，
+真实离散子群的紧覆盖给 N 的格子条件，
+调用 haar\_map\_mul\_right\_of\_lattice 后推回原测度。
+本轮未读取该格子 Haar 定理的底层证明。
+Tonelli 及 Ninf 上右平移保测，结合两测度
+几乎处处分别支持在 Ninf、Hinf 上，得到
+\[
+ \int a(nhx)d(\mu_N\times\mu_H)\le
+ B:=\mu_N(K_N)\mu_H(H_\infty)<\infty .
+\]
+紧集 Haar 有限与 Hinf 紧给最终有限性；
+常数 B 与 x 无关。不可用任意左 Haar
+代替此右平移保测。a 不必有全局紧支撑，
+也没有宣称 Sinf 是离散群。
+
+\chapter{无穷位不变权重、可测性及 Weil 积分控制}
+\label{ch:weil-weight-bound-690}
+固定 IUnfold.lean 的 nuInf\_left、psiR\_norm、
+wuNormInv\_holds、weightMeas\_holds、weil\_bound。
+定义 $\nu(x)=\inf_{s\in S_\infty}N(sx)$。
+Sinf 包含单位，$N\ge1$，故 $\nu$ 为有限实数且≥1。
+对 s0∈Sinf，$s\mapsto ss_0$ 为双射，
+故 $\nu(s_0x)=\nu(x)$。
+N 为有限个连续算子范数之积，连续；
+$\{\nu<r\}=\bigcup_s\{x:N(sx)<r\}$ 为开集，
+故 ν 上半连续且 Borel 可测。
+真实 psiR 为 $\exp(2\pi i R)$，其中 R 为
+rootCoord 与其复共轭之和再除以实数 gg，
+故 R 实，模长为1；gg=0 时源除法总定义
+取零，指数同样为1（不据此改变实际 gg 条件）。
+psiInf 为有限乘积，模长1。Wu\_spec 的等变式、
+酉表示及字符单位模给 $\|W_u(sx)\|=\|W_u(x)\|$。
+源 Wu\_spec 还给连续性所需范数可测。
+所以 $w(x)=\nu(x)^{N_1}\|W_u(x)\|$
+为有限、非负、可测、左 Sinf 不变的函数。
+WuWeighted 正是 $Q=\int w\,d\nu_Q<\infty$，
+不是本章从等变性推出的结论。
+对第689章的 a，真实 nuQ\_weil 作用于 w a。
+内部乘积测度几乎处处落在 Ninf×Hinf，
+故 $w(nhx)=w(x)$，并用乘积映射的
+lintegral\_map\_le（可测时为等式），得到
+\[
+ \int w(x)a(x)d\mu_\infty(x)
+ \le\int w(x)\left(\int a(nhx)d(\mu_N\times\mu_H)\right)d\nu_Q(x)
+ \le BQ.
+\]
+这里保留真实 Weil 测度公式作为 X 的字段，
+未由任意归一化的 Haar 自行推导。
+B 有限且 w 逐点有限使常数提出积分合法。
+WuDecay 还含 WuReprod，不等同于 WuWeighted；
+前者为复现核，后者为衰减，分别用于 FoldOK 和 IFinite。
+
+\chapter{IUnfold 的逐点支配与两个独立的平移选择}
+\label{ch:iunfold-pointwise-cover-691}
+固定 IUnfold.lean 的 iUnfold\_of 前半与 hA。
+设真实 SCompact 提供 CS，K2 紧开，
+定义 $CC=\{c(1,x_uk):c\in CS,k\in K_2\}$，
+$C_f=\{c_f x_uk:c\in CS,k\in K_2\}$。
+二者连续像紧，Cf 又为开陪集之并，故可测，
+$\mu_f(C_f)<\infty$。
+由 MultPoly 在 Ω、CC 上取 C，ColBound 取 M；
+令 $K_0=\max(C,0)2^{N_1}\max(M,0)$。
+若 y\_f 无 IsDec，则 Ph=0，乘数乘积为0
+（ENNReal 的 0 乘 ∞ 为0）。
+否则 $y_f=nhx_uk$，其中 nh∈Sfin。
+首先取 $t\in S_\infty$ 使 $N(ty_i)<\nu(y_i)+1
+\le2\nu(y_i)$，这是下确界的近似达到，
+不假设精确极小值存在。
+由 SCompact 写 $(t^{-1},nh)=\sigma c$。
+逐位计算 $y=\sigma c(1,x_uk)(ty_i,1)$。
+由于乘数对左有理点不变，MultPoly 得
+$m_\Omega(y)\le\max(C,0)2^{N_1}\nu(y_i)^{N_1}$。
+再用第687章的 Ph 界，得
+$m_\Omega(y)|\mathrm{Ph}(y)|\le K_0 w(y_i)$。
+其次另取第689章截面给的 $t'\in S_\infty$，
+使对 CS 的无限位投影与 Sinf 的交中的每个 c\_i，
+$a(c_it'y_i)=1$。
+再一次 SCompact 写 $(t'^{-1},nh)=\sigma'c'$。
+此时 $c'_i=\sigma_i'^{-1}t'^{-1}\in S_\infty$，
+而 $z=\sigma'^{-1}y$ 满足
+$z_i=c'_it'y_i,z_f=c'_fx_uk\in C_f$。
+因 w 左不变、a(z\_i)=1，得到
+$K_0 w(z_i)a(z_i)1_{C_f}(z_f)=K_0w(y_i)$。
+定义可测非负 $\Psi(z)=K_0w(z_i)a(z_i)1_{C_f}(z_f)$。
+由于 $\sigma'^{-1}\in Srat$，
+\[
+ m_\Omega(y)|\mathrm{Ph}(y)|\le
+       \sum_{\gamma\in Srat}\Psi(\gamma y).
+\]
+两个 t 的选择作用不同：前者近似最小范数，
+后者实现截面支配；不能要求同一 t 同时满足两者。
+这也是实际 hA 中分别选择 t 与 t' 的原因。
+
+\chapter{乘数加权积分有限性及真实 IUnfold 依赖更新}
+\label{ch:iunfold-finite-interface-692}
+固定 IUnfold.lean 的 setLIntegral\_le\_of\_cover、
+prod\_bound、iUnfold\_of、iUnfold\_holds\_of'，
+RightInvOfLattice.lean 的 iUnfold\_of\_NO 与 iUnfoldAll\_of。
+第691章给非负逐点支配。对任意实际 Srat 基本域 Fs，
+利用可数 Srat、左 Haar 及非负 Tonelli，
+\[
+ I_{\Omega,T}:=\int_{Fs}m_\Omega(y)|\mathrm{Ph}_T(y)|d\mu_A(y)
+ \le\int_{Fs}\sum_{\gamma\in Srat}\Psi(\gamma y)d\mu_A(y)
+ =\int_{G_A}\Psi(y)d\mu_A(y).
+\]
+这一步不要求 Fs 本身有限体积。
+实际 $\mu_A=\mu_\infty\times\mu_f$；
+由非负乘积积分、Cf 可测及有限测度，
+再由第690章 Weil 界，
+\[
+ I_{\Omega,T}\le K_0\mu_f(C_f)
+ \int w(x)a(x)d\mu_\infty(x)
+ \le K_0\mu_f(C_f) B Q<\infty .
+\]
+各因子非负有限；任意因子零亦成立。
+这是实际 IUnfold 对给定 MultPoly、WuDecay、
+PhWellDef 的加权积分结论。常数允许依赖 T、Ω，
+不依赖 Fs，因所用支配函数由前者构造。
+源 iUnfold\_of\_NO 使用 FinLevi、NOCocompact、
+NDenseAt 供给 SCompact，NOCocompact 供给
+SinfSection，再使用 psiUnit\_holds、ColBound\_holds
+及 iUnfold\_holds\_of' 组装。
+iUnfoldAll\_of 进一步要求全局 FinLeviC、
+NOCocompactC、SlabCoverPf.NDense。
+实际 MultPoly\_holds 已有源码供给入口，
+但其 LatCount、ReductionTau 等传递证明未全部复核。
+WuDecay 仍需 WuReprod 及 WuWeighted 的实际解析来源，
+本轮没有独立证明真实衰减定理。
+因此 IFinite、FoldOK、InHH、BesselUnfold 的
+条件式链条更清楚，但不能把这些输入默认为成立。
+本轮未展开 Cset 的紧性底层，也未完成真实 KerSide、
+hpin、GoodOp、分歧秩及 CutUp/adm2、
+第211章等秩反例完整传递依赖隔离。
+未重读原 PDF，未独立 Lean kernel replay、
+公理审计或 XeLaTeX 编译；GRH 尚未独立证明。

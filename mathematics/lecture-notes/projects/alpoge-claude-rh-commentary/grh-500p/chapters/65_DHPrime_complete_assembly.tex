@@ -1,0 +1,368 @@
+% 第十六批第65章。固定 Lean original 40e56bab...，并独立推导 DHPrime 的数学类型。
+\chapter{由异常零函数值和双曲线估计合成 \texorpdfstring{\texttt{DHPrime}}{DHPrime}：完整加权级数预算}
+\label{ch:dh-prime-assembly}
+
+\begin{auditnote}
+真实源码 \texttt{DHFinish2Of.lean} 的
+\texttt{DHPrime} 包含全部 $k\in\mathbb N$、
+$1<\sigma\le2$、近一实零 $\beta$ 的
+统一量词；源 \texttt{PNTDHPrime.lean}
+的 \texttt{deuring\_heilbronn\_prime\_sum}
+使用 \texttt{lfunction\_one\_le\_of\_siegel\_zero}、
+\texttt{BoxTail.tail\_mertens} 和
+\texttt{DHHyper}。
+本章从这三项精确数学输入出发，
+给出独立、可核算的级数分层证明，
+包括阶乘、截断及全部三类误差。
+这属于与原 Lean \emph{同命题、不同证明过程}
+的纸面重构；没有运行原 Lean kernel。
+\end{auditnote}
+
+\section{例外零使 $L(1,\chi)$ 变小而非变大}
+固定 $M\ge3$ 与非主实二次 Dirichlet
+字符 $\chi\bmod M$。记
+\[
+ \ell=\log(3M)>1,\quad
+ \delta=1-\beta,\quad
+ L_1=L(1,\chi).
+\]
+若 $L(\beta,\chi)=0$、
+$1-\ell^{-1}\le\beta<1$，
+则第 \ref{lem:siegel-derivative} 号引理
+的实线导数界给出
+\begin{equation}\label{eq:DHPrime-L1}
+ |L_1|
+ =\left|\int_\beta^1 L'(t,\chi)\,dt\right|
+ \le C_D\,\delta\,\ell^2.
+\end{equation}
+这里 $C_D$ 可取为该引理的绝对导数常数。
+\emph{注意与第51章的方向相反：}
+第51章先假设 Siegel 型
+$|L_1|$ 下界以推出零点距离\emph{下界}；
+这里由零点与导数界推出
+$|L_1|$ \emph{上界}。
+二者都可成立，却不能互相偷换。
+
+\section{一个完全初等的 Mertens 型上界}
+记 $\vartheta(x)=\sum_{p\le x}\log p$，
+$\psi(x)=\sum_{n\le x}\Lambda(n)$。
+
+\begin{lemma}[初等统一素数权重常数]
+\label{lem:DHPrime-Mertens}
+对所有 $x\ge2$ 有
+\begin{equation}\label{eq:DHPrime-Mertens}
+ \sum_{n\le x}\frac{\Lambda(n)}n
+ \le20\log x.
+\end{equation}
+\end{lemma}
+\begin{proof}
+先按正整数 $N$ 归纳证明
+$\vartheta(N)\le N\log4$。
+$N=1$ 平凡。
+若 $N=2r$，
+任何 $r<p\le2r$ 的素数
+都整除 $\binom{2r}{r}$，
+故
+\[
+ \vartheta(2r)-\vartheta(r)
+ \le\log\binom{2r}{r}
+ \le2r\log2.
+\]
+由 $\vartheta(r)\le r\log4$
+得 $\vartheta(2r)\le2r\log4$。
+若 $N=2r+1$，
+每个 $r+1<p\le2r+1$ 的素数
+都整除 $\binom{2r+1}{r}$。
+两个中央二项式系数相等，
+故单个至多 $2^{2r}$，从而
+\[
+ \vartheta(2r+1)
+ \le\vartheta(r+1)+2r\log2
+ \le(2r+1)\log4.
+\]
+因此对实 $x\ge1$
+也有 $\vartheta(x)\le x\log4$。
+
+把每个素数幂在 $\psi$ 中分组，
+得
+\[
+ \psi(x)=\sum_{j\ge1}\vartheta(x^{1/j})
+ \le x\log4+\log4\!
+ \sum_{2\le j\le\log_2x}x^{1/j}.
+\]
+后面的项数至多 $\log_2x$，
+且每项不超过 $\sqrt{x}$。
+对 $x\ge2$，
+$\log_2x/\sqrt x\le2$
+（令 $u=\log x$，
+函数 $u e^{-u/2}/\log2$
+的最大值为 $2/(e\log2)<2$）。
+故 $\psi(x)\le3x\log4\le5x$。
+由有限 Abel 求和，
+\[
+ \sum_{n\le x}\frac{\Lambda(n)}n
+ =\frac{\psi(x)}x+
+ \int_1^x\frac{\psi(t)}{t^2}\,dt
+ \le5+5\log x\le20\log x
+\]
+（末步只用 $\log x\ge\log2$）。
+\end{proof}
+
+\section{卷积系数与精确对数导数}
+设 $a(n)=(\boldsymbol1*\chi)(n)$、
+$c(n)=\chi_0(n)+\chi(n)$，
+并记
+\[
+ D_\psi(s)=-\frac{L'(s,\psi)}{L(s,\psi)}.
+\]
+由第 \ref{lem:DH-prime-coefficients} 号引理，
+对全部 $n$，
+\[
+ a(n)\ge0,\qquad
+ 0\le c(n)\le2,\qquad
+ \Lambda(n)c(n)\le2(\log n)a(n).
+\]
+令 $\lambda=\sigma-1\in(0,1]$，
+$k\in\mathbb N$。
+因 $\sigma>1$，Euler 乘积的对数导数
+可逐项求导 $k$ 次，于是
+\begin{align}
+ S_k(\sigma)
+ &:=\frac1{k!}\Re\Bigl[
+  (-1)^k\bigl(D_{\chi_0}^{(k)}(\sigma)
+  +D_{\chi}^{(k)}(\sigma)\bigr)\Bigr]\notag\\
+ &=\frac1{k!}\sum_{n\ge2}
+   \frac{\Lambda(n)c(n)(\log n)^k}{n^\sigma}
+ \ \ge0.
+ \label{eq:DHPrime-logder-sum}
+\end{align}
+右边的数值非负是逐项性质，不依赖
+$\chi$ 的零点是否存在。
+
+\section{以单位长度对数块切分权重}
+设 $v_0=\lceil8\log M\rceil\in\mathbb N_{>0}$。
+因为 $v_0\ge8\log3>1$，
+$\exp v_0\ge2$。
+把 \eqref{eq:DHPrime-logder-sum}
+的未除以 $k!$ 的级数
+按 $n\le e^{v_0}$ 与
+$e^v<n\le e^{v+1}$、$v\ge v_0$
+分开（每个整数 $n$ 仅出现一次）。
+
+\begin{lemma}[低块预算]\label{lem:DHPrime-low-bin}
+低块贡献至多
+\begin{equation}\label{eq:DHPrime-low-bin}
+ 40\,v_0^{k+1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+在 $n\le e^{v_0}$ 上，
+$(\log n)^k\le v_0^k$、
+$n^{-\sigma}\le1/n$、
+$c(n)\le2$。
+引理 \ref{lem:DHPrime-Mertens}
+对 $x=e^{v_0}$ 给
+$2v_0^k\cdot20v_0=40v_0^{k+1}$。
+\end{proof}
+
+\begin{lemma}[单个大对数块]\label{lem:DHPrime-bin}
+假设所有 $1\le y\le x$
+满足第 \ref{thm:DH-hyper-400} 号定理
+的 \texttt{DHHyper} 预算：
+\[
+ \sum_{y<n\le x}\frac{a(n)}n
+ \le A\log(x/y)
+   +C_HM\frac{\log y+1}{\sqrt y},
+ \qquad A=|L_1|,\ C_H=400.
+\]
+则对所有整数 $v\ge v_0$，
+\begin{align}
+ &\sum_{e^v<n\le e^{v+1}}
+  \frac{\Lambda(n)c(n)(\log n)^k}{n^\sigma}
+ \notag\\[-3pt]
+ &\quad\le
+ 2(v+1)^{k+1}e^{-\lambda v}
+ \left[A+C_HM(v+1)e^{-v/2}\right].
+ \label{eq:DHPrime-one-bin}
+\end{align}
+\end{lemma}
+\begin{proof}
+每项均非负。由
+$\Lambda(n)c(n)\le2(\log n)a(n)$
+以及 $n^{-(\sigma-1)}\le e^{-\lambda v}$
+和 $\log n\le v+1$，
+左边不超过
+\[
+ 2(v+1)^{k+1}e^{-\lambda v}
+ \sum_{e^v<n\le e^{v+1}}\frac{a(n)}n.
+\]
+令 $y=e^v,x=e^{v+1}$，
+便有 $\log(x/y)=1$，
+$\sqrt y=e^{v/2}$。
+代入假设即得。
+\end{proof}
+
+\section{两条离散 Gamma 预算}
+\begin{lemma}[离散矩的统一常数]
+\label{lem:DHPrime-gamma-discrete}
+对 $k\in\mathbb N$、$0<\lambda\le1$，
+成立
+\begin{align}
+ \sum_{v\ge0}(v+1)^{k+1}e^{-\lambda v}
+ &\le e^2\frac{(k+1)!}{\lambda^{k+2}},
+ \label{eq:DHPrime-gamma-a}\\
+ \sum_{v\ge v_0}(v+1)^{k+2}
+  e^{-(\lambda+1/2)v}
+ &\le64e^{9/4}e^{-v_0/4}
+     \frac{(k+1)!}{\lambda^{k+1}}.
+ \label{eq:DHPrime-gamma-b}
+\end{align}
+\end{lemma}
+\begin{proof}
+对 $t\in[v,v+1]$，
+$(t+1)^{k+1}\ge(v+1)^{k+1}$，
+且 $e^{-\lambda t}\ge e^{-\lambda(v+1)}$。
+因此每个离散项不超过
+$e^\lambda$ 倍相应的积分。
+把 $u=t+1$，得到
+\[
+ \sum_{v\ge0}(v+1)^{k+1}e^{-\lambda v}
+ \le e^{2\lambda}\int_1^\infty
+  u^{k+1}e^{-\lambda u}\,du
+ \le e^2\frac{(k+1)!}{\lambda^{k+2}}.
+\]
+这证明第一式。
+
+对 $v\ge v_0$，
+$e^{-v/2}\le e^{-v_0/4}e^{-v/4}$。
+又由 $e^{v/8}\ge1+v/8$，
+$(v+1)e^{-v/8}\le8$。
+因此第二式左边至多
+\[
+ 8e^{-v_0/4}
+ \sum_{v\ge0}(v+1)^{k+1}
+    e^{-(\lambda+1/8)v}.
+\]
+将上面的积分估计用于
+$\alpha=\lambda+1/8\le9/8$，
+上式至多
+\[
+ 8e^{-v_0/4}e^{2\alpha}
+ \frac{(k+1)!}{\alpha^{k+2}}.
+\]
+由于 $\alpha\ge1/8$、
+$\alpha\ge\lambda$，
+$\alpha^{-(k+2)}
+ \le8\lambda^{-(k+1)}$，
+且 $e^{2\alpha}\le e^{9/4}$，
+故得到第二式。
+\end{proof}
+
+\section{精确合成真实 \texorpdfstring{\texttt{DHPrime}}{DHPrime} 形式}
+\begin{theorem}[从三项输入推出高阶素数和预算]
+\label{thm:DHPrime-completed}
+存在绝对常数 $C_*>0$，
+对全部模 $M\ge3$、非主实二次
+Dirichlet 字符 $\chi\bmod M$、
+$L(\beta,\chi)=0$、
+$1-\ell^{-1}\le\beta<1$、
+$1<\sigma\le2$、$k\ge0$，
+有
+\begin{align}
+ S_k(\sigma)
+ &\le
+ C_*\delta\ell^2
+   \frac{(k+2)^2}{(\sigma-1)^{k+2}}
+ +\frac{(C_*\ell)^{k+1}}{k!}
+ \notag\\
+ &\quad+
+ C_*\frac{(k+2)\ell^2}
+  {M(\sigma-1)^{k+1}},
+ \quad
+ \ell=\log(3M),\ \delta=1-\beta.
+ \label{eq:DHPrime-final}
+\end{align}
+证明只使用上面的
+$L(1,\chi)$ 导数界、
+初等 Mertens 上界与
+第64章独立证明的
+\texttt{DHHyper} 数学不等式；
+不使用 RH 或 GRH。
+\end{theorem}
+\begin{proof}
+引理 \ref{lem:DHPrime-low-bin}、
+\ref{lem:DHPrime-bin} 和
+\ref{lem:DHPrime-gamma-discrete}
+对未除以 $k!$ 的级数给出
+\begin{align*}
+ k!S_k(\sigma)
+ &\le40v_0^{k+1}
+ +2e^2 A\frac{(k+1)!}{\lambda^{k+2}}\\
+ &\quad+
+ 128e^{9/4}C_HM e^{-v_0/4}
+ \frac{(k+1)!}{\lambda^{k+1}}.
+\end{align*}
+因 $v_0=\lceil8\log M\rceil$，
+$e^{-v_0/4}\le M^{-2}$，
+且
+\[
+ v_0\le8\log M+1
+ \le9\ell,\qquad A=|L_1|
+ \le C_D\delta\ell^2.
+\]
+除以 $k!$ 得
+\[
+ S_k(\sigma)\le
+ \frac{40(9\ell)^{k+1}}{k!}
+ +2e^2C_D\delta\ell^2
+       \frac{k+1}{\lambda^{k+2}}
+ +128e^{9/4}C_H
+       \frac{k+1}{M\lambda^{k+1}}.
+\]
+由于 $\ell>1$、$k+1\le k+2$，
+任取统一
+\[
+ C_* \ge \max\left\{
+ 360,\ 2e^2C_D,\
+ 128e^{9/4}C_H,\ 1
+ \right\}
+\]
+都保证三项分别被
+\eqref{eq:DHPrime-final} 的对应项控制：
+第一项由
+$40\cdot9^{k+1}\le C_*^{k+1}$
+（$C_*\ge360$）吸收；
+第二项利用 $k+1\le(k+2)^2$；
+第三项利用 $\ell^2\ge1$。
+因此所需 $C_*$ 不依赖
+$M,\chi,\beta,\sigma,k$。
+\end{proof}
+
+\section{与原始 Lean 的证明依赖关系}
+固定版本
+\texttt{PNTDHPrime.lean} 中
+\texttt{deuring\_heilbronn\_prime\_sum : DHPrimeOf}
+首先展开三个输入：
+\texttt{lfunction\_one\_le\_of\_siegel\_zero}、
+\texttt{BoxTail.tail\_mertens}、
+\texttt{DHHyper}，再以
+\texttt{dhpr\_partial} 和
+\texttt{dhpr\_arith} 吸收小块、
+大块和尾项。
+本章沿相同数学分解思路但改用
+更宽松的 $C_*$，不宣称每个
+Lean 常数与本章 $C_*$ 完全相同。
+定理 \ref{thm:DHPrime-completed} 提供了
+原始 \texttt{DHPrime} 所要求的
+数学上界形状、全参数范围和常数统一性。
+
+然而由
+\texttt{DHTuran2}、
+\texttt{DHIneqF}、
+\texttt{DHPrime}
+推出完整强化 Deuring--Heilbronn
+还需要尚未完全独立重构的
+\texttt{DHIneqF} 与其局部零点
+输入。完成 \texttt{DHPrime}
+不等于完成这些输入，更不等于
+本项目已经独立证明 Dirichlet GRH。

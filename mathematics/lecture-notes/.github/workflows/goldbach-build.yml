@@ -1,0 +1,57 @@
+name: Goldbach lecture audit and XeLaTeX
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/goldbach-conjecture/**'
+      - 'templates/elegantbook/**'
+      - '.github/workflows/goldbach-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact finite regressions and source audit
+        run: |
+          set -o pipefail
+          cd projects/goldbach-conjecture
+          mkdir -p build-diagnostics
+          bash audit.sh 2>&1 | tee build-diagnostics/audit.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goldbach-audit
+          path: projects/goldbach-conjecture/build-diagnostics/
+          if-no-files-found: warn
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XeLaTeX, Biber, fonts and PDF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-pictures texlive-bibtex-extra biber latexmk poppler-utils python3-venv
+      - name: Compile actual book and audit PDF
+        run: |
+          set -o pipefail
+          cd projects/goldbach-conjecture
+          mkdir -p build-diagnostics
+          python3 -m venv "$RUNNER_TEMP/goldbach-pdf"
+          "$RUNNER_TEMP/goldbach-pdf/bin/python" -m pip install PyMuPDF==1.26.7
+          PDF_PYTHON="$RUNNER_TEMP/goldbach-pdf/bin/python" bash build.sh 2>&1 | tee build-diagnostics/build.log
+          sha256sum main.tex references.bib main.pdf ../../templates/elegantbook/elegantbook.cls > build-diagnostics/sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goldbach-pdf-and-diagnostics
+          path: |
+            projects/goldbach-conjecture/main.pdf
+            projects/goldbach-conjecture/main.log
+            projects/goldbach-conjecture/main.blg
+            projects/goldbach-conjecture/build-diagnostics/
+          if-no-files-found: warn

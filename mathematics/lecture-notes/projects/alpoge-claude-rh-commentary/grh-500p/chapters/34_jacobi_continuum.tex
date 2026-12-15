@@ -1,0 +1,191 @@
+% 第八批，第34章；来源：2178 页重构稿第 95--96 页，第 14.2 节。
+\chapter{由固定高度均方到整个连续高度的 Jacobi 筛选}
+\label{ch:jacobi-continuum}
+
+\begin{auditnote}
+本章把原稿第 96 页式 (49) 所使用的\emph{连续高度}
+损失证明完全展开。真正的均方估计（针对每个
+$|\kappa(n)|\le1$、同一批候选素数）仍保留为外部解析输入；
+在此前提下，由分段线性、导数均方、积分和二进区间求和得到
+整段例外比例。不能把固定高度结论直接对未经离散化的全部
+实数 $y$ 求并。
+\end{auditnote}
+
+\section{有限加权 Jacobi 和与统一均方输入}
+固定 $Y\ge2$、$K\ge1$，并取
+$Z\ge Y^K$ 为有限正整数。令 $\mathcal P$
+为一组有限且非空的奇素数；对 $\ell\in\mathcal P$，
+$J_\ell(n)$ 表示源模型使用的二次 Jacobi 记号
+（当 $\ell\mid n$ 时它等于 $0$）。
+对所有 $|\kappa(n)|\le1$ 的复数序列定义
+\[
+ S_{\ell,\kappa}(v)=
+ \sum_{1\le n\le Z}
+ \Lambda(n)\min\!\left(1,\frac vn\right)
+ \kappa(n)J_\ell(n),\qquad v\in[Y,Y^K].
+\]
+其中 $\Lambda(n)$ 是 von Mangoldt 函数。固定
+$|\xi(n)|\le1$ 后记 $S_\ell(v)=S_{\ell,\xi}(v)$。
+
+本章的\emph{唯一非初等解析输入}是以下对所有
+$v\in[Y,Y^K]$、所有单一且不依赖 $\ell$ 的
+系数序列 $\kappa$ 同时成立的估计：
+\begin{equation}\label{eq:jacobi-mean-input}
+ \sum_{\ell\in\mathcal P}|S_{\ell,\kappa}(v)|^2
+ \le C_{\rm MS}\,v\log v\,|\mathcal P|,
+ \qquad C_{\rm MS}>0.
+\end{equation}
+常数必须独立于 $v,\kappa$ 和 $\mathcal P$
+的被筛子集；否则将无法在下一步对右导数应用同一常数。
+
+\section{右导数仍属于同一个均方家族}
+\begin{lemma}[有限平滑核的连续性与导数]\label{lem:jacobi-derivative}
+每个 $S_\ell(v)$ 是 $[Y,Y^K]$ 上的连续、
+分段线性且绝对连续函数。除有限个整数
+切换点外，其导数为
+\begin{equation}\label{eq:jacobi-derivative}
+ D_\ell(v)=
+ \sum_{v<n\le Z}\frac{\Lambda(n)\xi(n)J_\ell(n)}n.
+\end{equation}
+在 \eqref{eq:jacobi-mean-input} 下，几乎处处有
+\begin{equation}\label{eq:derivative-ms}
+ \sum_{\ell\in\mathcal P}|D_\ell(v)|^2
+ \le C_{\rm MS}\frac{\log v}{v}\,|\mathcal P|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+对固定 $n$，函数
+$\min(1,v/n)$ 在 $v=n$ 两侧分别是线性的
+与常数，且连续；只取有限和，故总函数
+连续、分段线性、绝对连续。
+在非切换点逐项求导得到
+\eqref{eq:jacobi-derivative}。
+固定 $v$，令
+$\kappa_v(n)=\xi(n)\mathbf 1_{\{n>v\}}$；
+它与 $\ell$ 无关且模长至多 $1$。于是
+\[
+ S_{\ell,\kappa_v}(v)
+ =\sum_{v<n\le Z}\Lambda(n)\frac vn
+   \xi(n)J_\ell(n)=vD_\ell(v).
+\]
+将同一 $v,\kappa_v$ 代入
+\eqref{eq:jacobi-mean-input} 后除以 $v^2$
+即得 \eqref{eq:derivative-ms}。
+整数切换点可忽略，因为其集合测度为零。
+\end{proof}
+
+\section{每个二倍区间的统一坏素数比例}
+\begin{lemma}[在一个二倍区间内取不同的见证高度]\label{lem:dyadic-jacobi-max}
+设 $B\ge Y\ge2$，$B\le W\le\min(2B,Y^K)$。
+假设 \eqref{eq:jacobi-mean-input}
+覆盖 $[B,W]$。则对任意\emph{各自独立（允许重复）}的
+高度选择 $y_\ell\in[B,W]$，有
+\begin{equation}\label{eq:dyadic-jacobi-L2}
+ \sum_{\ell\in\mathcal P}|S_\ell(y_\ell)|^2
+ \le4C_{\rm MS}B\log(2B)|\mathcal P|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+绝对连续性与 Cauchy--Schwarz 给
+\[
+ \begin{split}
+ |S_\ell(y_\ell)|^2
+ &\le2|S_\ell(B)|^2
+   +2\left|\int_B^{y_\ell}D_\ell(v)\,dv\right|^2\\
+ &\le2|S_\ell(B)|^2
+   +2B\int_B^W|D_\ell(v)|^2\,dv.
+ \end{split}
+\]
+对 $\ell$ 求和，先在 $B$ 使用
+\eqref{eq:jacobi-mean-input}，再将
+\eqref{eq:derivative-ms} 积分，得到
+\[
+ \sum_\ell|S_\ell(y_\ell)|^2
+ \le2C_{\rm MS}B\log B\,|\mathcal P|
+ +2BC_{\rm MS}|\mathcal P|
+   \int_B^W\frac{\log v}{v}\,dv.
+\]
+因 $W\le2B$，
+$\int_B^W\frac{\log v}{v}\,dv
+\le(\log(2B))\log2\le\log(2B)$。
+又 $\log B\le\log(2B)$，得所求的系数 $4$。
+\end{proof}
+
+\begin{proposition}[单个二倍区间的最大值筛选]\label{prop:dyadic-bad-fraction}
+取 $0<\tau\le1$。令 $\mathcal B_B$ 为存在
+$y_\ell\in[B,W]$ 使
+\[
+ |S_\ell(y_\ell)|>
+ \frac12\,y_\ell^{1/2+\tau}
+\]
+的候选素数集合。则
+\begin{equation}\label{eq:dyadic-bad}
+ \frac{|\mathcal B_B|}{|\mathcal P|}
+ \le\frac{32C_{\rm MS}}{\tau}B^{-\tau},
+ \qquad |\mathcal P|>0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+对每个坏素数各选一个见证 $y_\ell$；
+其平方绝对值严格大于
+$\frac14 B^{1+2\tau}$。即使
+对其余素数任意选择高度，
+引理 \ref{lem:dyadic-jacobi-max} 仍给
+\[
+ \tfrac14 B^{1+2\tau}|\mathcal B_B|
+ \le4C_{\rm MS}B\log(2B)|\mathcal P|.
+\]
+于是坏比例至多
+$16C_{\rm MS}B^{-2\tau}\log(2B)$。
+对 $B\ge2$、$0<\tau\le1$，
+初等不等式 $\log(2B)\le
+(2B)^\tau/\tau\le2B^\tau/\tau$
+（后半项用 $2^\tau\le2$）
+立即得 \eqref{eq:dyadic-bad}。
+\end{proof}
+
+\section{不按高度个数增加损失的全段结论}
+\begin{theorem}[连续高度一致的坏素数比例]\label{thm:continuous-jacobi-bad}
+设 $Y\ge2$、$K\ge1$、$0<\tau\le1$，
+且 \eqref{eq:jacobi-mean-input}
+在整个 $[Y,Y^K]$ 成立。则
+\begin{equation}\label{eq:jacobi-continuum-count}
+ \frac{\#\{\ell\in\mathcal P:
+   \exists y\in[Y,Y^K],\
+   |S_\ell(y)|>\tfrac12 y^{1/2+\tau}\}}
+ {|\mathcal P|}
+ \le
+ \frac{32C_{\rm MS}}
+ {\tau(1-2^{-\tau})}\,Y^{-\tau}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+以 $B_r=2^rY$，只取那些
+$B_r\le Y^K$ 的有限指标，并令
+$W_r=\min(2B_r,Y^K)$。
+这些闭区间覆盖整个目标区间。
+在每块使用
+命题 \ref{prop:dyadic-bad-fraction}；
+有限次并集的基数不超过逐块基数之和。
+再把有限几何和放宽成无穷等比级数：
+\[
+ \sum_{r\ge0}
+ \frac{32C_{\rm MS}}{\tau}(2^rY)^{-\tau}
+ =
+ \frac{32C_{\rm MS}}
+ {\tau(1-2^{-\tau})}Y^{-\tau}.
+\]
+这个结果只损失一个与 $Y^K$
+的巨大长度\emph{无关}的因子；
+不能按高度的整数个数额外乘上 $Y^K$。
+\end{proof}
+
+\section{已证明和仍需证明的边界}
+本章已经独立证明从\emph{真实一致均方输入}
+\eqref{eq:jacobi-mean-input}
+到源稿第96页式 (49) 的所有解析不等式；
+并没有从初等三角不等式中构造
+$C_{\rm MS}$ 或证明原始 Jacobi 均方本身。
+它还没有把这些有限和与
+$G_\chi(y)$ 联系起来；该代数恒等式及
+截尾误差将放在后续独立章节。

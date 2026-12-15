@@ -1,0 +1,261 @@
+% Batch 82: geometric components, relative null homotopy and equal-rank obstruction.
+\chapter{整模型的泛纤维非空及连通分解}
+\label{ch:model-components-501}
+固定 SmoothGaloisGeometry/ConnectedSpacePullbackOfIsIntegral.lean、
+CompSm.lean、CompGood.lean。
+设 $O$ 为整环，$p:X\to\operatorname{Spec}O$ 为 generalizing map，
+$X$ 为非空整概形；$j:T\to\operatorname{Spec}O$ 为非空开嵌入。
+任选 $x\in X$，底空间泛点 $\eta$ 泛化 $p(x)$，
+由 generalizing 性取 $x'$ 泛化 $x$ 且 $p(x')=\eta$。
+任意非空开集含整底空间的泛点，故 $\eta\in j(T)$。
+纤维积在这对同像点上非空（概形纤维积点的存在定理）。
+而 $X\times T$ 到 $X$ 为开嵌入，此处纤维积均在底空间上取。
+其像为非空开子集，故不可约，因而连通。
+这是 connectedSpace\_pullback\_of\_isIntegral。
+不允许仅从 $X$ 连通推泛纤维连通，也不能删除非空泛纤维条件。
+实际 compM\_of 取有限连通开分支 $U_a$；
+其补为其余分支的并，故同时闭。
+正规局部 Noetherian 且连通的分支为整概形。
+由上述泛化论证，各分支泛纤维连通且非空。
+光滑相对维数函数局部常值，在连通非空泛纤维上为某固定 $d_a$。
+对每个分支取 $M_a=M|_{U_a}$，其结构映射为 $p\circ j_a$。
+Good 的射影嵌入限制至开闭分支仍为闭嵌入；
+同一严格半稳定条件由开限制保持；
+Sm 的光滑条件亦由开限制保持。
+CompSm 用 DVR 上光滑的正规性、局部 Noetherian 性与平坦泛化；
+CompGood 用 good\_flat、good\_isNormalScheme、
+good\_isLocallyNoetherian 及半稳定局部化给泛纤维光滑。
+这些几何输入并非从拓扑连通性自动得出。
+最终得到第500章 CompM 所需的有限模型分支与相对维数。
+
+\chapter{无限 Galois 扩张的张量不变量与开稳定子}
+\label{ch:gal-tensor-502}
+固定 SmoothGaloisGeometry/IsOpenStabilizer.lean。
+设 $\Omega/k$ 为可能无限的 Galois 扩张，$R$ 为交换 $k$ 代数，
+$B=\Omega\otimes_k R$，$G=\operatorname{Gal}(\Omega/k)$。
+定义 $\alpha_\sigma(a\otimes r)=\sigma(a)\otimes r$。
+由纯张量上的乘法、单位及加法验证它是代数自同构，
+逆为 $\alpha_{\sigma^{-1}}$；它固定 $1\otimes R$。
+取 $R$ 的任意 $k$ 向量空间基 $(e_i)$，
+不要求 $R$ 有限维。任意 $b\in B$ 有唯一有限坐标展开
+$b=\sum_i a_i\otimes e_i$。
+若 $b$ 被 $G$ 固定，则对所有 $i,\sigma$ 有 $\sigma(a_i)=a_i$；
+由 Galois 固定域 $\Omega^G=k$，所有非零坐标来自 $k$，
+故 $b=1\otimes r$。反向显然。因此 $B^G=1\otimes R$。
+此外每个 $b$ 的稳定子包含有限多个系数的共同稳定子；
+这些系数生成有限代数扩张，其固定子群在 Krull 拓扑中开。
+故 $B$ 的每个元素稳定子开，给 $B$ 离散拓扑时作用连续。
+真实 exists\_comap\_eq 以此、不变量、与 $R$ 标量交换，
+调用 profinite invariant algebra 的同收缩素理想传递定理，
+得到 $P,Q$ 同收缩时 $Q=\alpha_\sigma^{-1}(P)$。
+这里 $Q$ 是 comap，不是无条件写成 $\alpha_\sigma(P)$；
+两种形式须替换 $\sigma$ 为逆元。
+本章重证张量不变量和稳定子开性，下一章给传递的独立代数机制。
+
+\chapter{同收缩素理想的 Galois 传递}
+\label{ch:gal-prime-503}
+固定 IsOpenStabilizer.lean、ExistsGalMapApply.lean。
+给 $\Omega/k$ 有限 Galois 子扩张 $L/k$，
+令 $B_L=L\otimes_k R$。它有限整于 $R$，
+且由第502章 $B_L^{\operatorname{Gal}(L/k)}=R$（自然嵌入）。
+若两素理想 $P,Q$ 收缩同为 $\mathfrak p$，
+设 $Q$ 不在 $P$ 的有限轨道。
+整扩张的不可比性使 $Q$ 不含于任何 $\sigma(P)$：
+否则同收缩的包含必为相等。
+有限素理想避让给 $b\in Q$ 不属于任何 $\sigma(P)$。
+取 $N=\prod_{\sigma}\alpha_\sigma(b)$，它为不变量故来自 $R$，
+且因恒等因子 $b\in Q$ 有 $N\in Q$，即其底环原像在 $\mathfrak p$。
+但每个因子不在 $P$，素性给 $N\notin P$，矛盾。
+因此有限层传递。
+对无限 Galois $\Omega/k$，它是有限 Galois 子扩张的有向并，
+$B=\varinjlim B_L$，包含由域扩张平坦性单射。
+设 $P_L,Q_L$ 为收缩；每层传递且有限层 Galois 元可延拓至 $\Omega$。
+令 $C_L$ 为使 $\alpha_\sigma^{-1}(P_L)=Q_L$ 的全群元素集合
+（此处 $\alpha_\sigma$ 在 $B_L$ 上限制良定义）。
+它是非空闭开集，且任意有限多个层有共同有限 Galois 上层，
+所以有有限交性质。绝对 Galois 群的 profinite 紧性给
+$\sigma\in\bigcap_L C_L$。任意张量元素在某有限层，故
+$Q=\alpha_\sigma^{-1}(P)$。这解释实际调用的 profinite 传递定理
+在本张量情形的证明，不要求整个 $R$ 有限生成。
+实际 ExistsGalMapApply 将几何泛纤维同像点移到同一仿射图，
+用 $\operatorname{Spec}(\Omega\otimes_k R)$ 表示，
+开嵌入单射给素理想收缩相等。
+$\alpha_\sigma$ 固定 $1\otimes R$，在 $\Omega\otimes1$ 上作用为 $\sigma$，
+纤维积的两个投影决定其 Spec 映射就是 galMap 的限制。
+故同一基点上方任意两点由某 galMap 相连。
+仍使用标准 Galois 延拓、紧性、整扩张不可比性及素理想避让。
+
+\chapter{几何连通分支的传递与置换方向}
+\label{ch:geo-transitive-504}
+固定 IsOpenConnectedComponent.lean、
+CompactSpaceOfIsProjOver.lean、Geo.lean。
+Noetherian 空间的不可约分支有限且闭。
+对任一点 $x$，其连通分支的补是所有不包含于该连通分支的
+不可约分支之并：若一个不可约分支相交该连通分支，
+由连通性必全含于其中。故补闭，连通分支开。
+在紧空间中，开连通分支构成开覆盖，有限子覆盖加不交性
+给有限个分支。光滑域上每个连通分支为整概形，
+此处用实际 isIntegral\_of\_smooth\_field。
+任意同胚将连通分支送到连通分支：
+连续性给一个包含，应用逆同胚得反包含。
+取 $X/k$ 连通、光滑、拟紧，
+$Y=X_\Omega$，$f:Y\to X$。
+代数扩张整且忠实平坦，故 $f$ 闭且满。
+设 $Z$ 是 $Y$ 中一个连通分支的 Galois 轨道之并。
+$Z$ 及补均为开闭，且 $Z$ 被群稳定。
+由第503章同纤维点传递，若 $a\in Z$，则所有
+与 $a$ 同像的点亦在 $Z$，所以
+$f(Z)\cap f(Y\setminus Z)=\varnothing$。
+满射给二者之并为 $X$；闭性给 $f(Z)$ 开闭。
+它非空，底空间连通故 $f(Z)=X$，
+而饱和性给 $Z=Y$。故分支作用传递。
+无需错误地假设基变换仍连通。
+实际 geoMain 用射影性得到紧性，选有限分支 $U_s$。
+给定 $\sigma$，galMap 将 $U_s$ 送到唯一 $U_{\pi(s)}$；
+双射性及分支非空不交给 $\pi$ 为置换。
+开嵌入同像给概形同构 $U_s\simeq U_{\pi(s)}$，
+与两嵌入的交换图成立。
+源码 galMap\_mul\_apply 为
+$g_{\sigma\tau}(y)=g_\tau(g_\sigma(y))$；
+须遵守反变顺序。上同调拉回则为
+$g_\sigma^*g_{\pi(s)}=c_sg_s$ 的第499章方向。
+此章补足 EtSide 的传递输入而不依赖目标 Hodge 比较结论。
+
+\chapter{相对上链理想与杯积边界}
+\label{ch:rel-cup-505}
+固定 HodgeSurjectivity/NullClassVanishing/ClsZeroOfNull.lean。
+在源 Cech 型复形中，对 cosieve $Q$，
+relS 为限制至 $Q$ 为零的上链子模。
+cupC 的 Alexander--Whitney 型公式取前段与后段。
+若首对象属于 $Q$，cosieve 条件保证后段首对象亦属于 $Q$，
+故右相对因子在该后段为零，杯积为零。
+于是 $C^\bullet\cup C^\bullet_{\rm rel}\subset C^\bullet_{\rm rel}$。
+抽象记 $d(f\cup z)=df\cup z+(-1)^{\deg f}f\cup dz$。
+若 $f=d\beta$，$dz=0$ 且 $z$ 相对，则
+$f\cup z=d(\beta\cup z)$，$\beta\cup z$ 仍相对。
+这给 null\_of\_B，次数0的边界子模为0，
+此时直接取零，不虚构负次原像。
+在商系数 $a.S/b.S$ 上，乘法相容给良定义；
+选原像再用环乘法结合律得到 mul\_assoc'。
+cupC 的结合律还需前后段切分一致：
+三段长度 $p,q,r$ 的索引分别为 $0,\ldots,p$、
+$p,\ldots,p+q$、$p+q,\ldots,p+q+r$，
+两种括号给相同三段，故 cupC\_assoc。
+拉回在商代表上由环同态保持乘法，
+并保持切分索引，给 pullC\_cupC'。
+相对条件的拉回由 SiteLaws 的 On 反像条件保证；
+不能从任意链映射自然推出相对性。
+若闭元相对零（次数0为0、正次数为相对边界），
+必为普通零类，反向需额外 RelLift。
+本章严格区分普通边界与相对边界。
+
+\chapter{映射锥的提升障碍与修正截面}
+\label{ch:cone-kill-506}
+固定 BlockDecomposition/MemBOfSub.lean。
+对非负上链复形 $K,L$，设次数1映射 $r$ 满足
+$d_Lr+rd_K=0$。定义锥式扩张
+$C^j=L^j\oplus K^j$，
+$D(b,x)=(d_Lb+r x,d_Kx)$，
+直接计算 $D^2=0$。
+若 $r=d_Lh-hd_K$，$h$ 次数0，
+则 $s(x)=(-hx,x)$ 为链映射且 $\mathrm{pr}s=1$。
+若 $H^j(L)=H^j(K)=0$，对闭元 $(b,x)$，
+$d_Kx=0$，$d_L(b+hx)=0$，
+取 $x=d_Kv$、$b+hx=d_Lc$，
+即 $(b,x)=D(c-hv,v)$；$j=0$ 直接闭元为0。
+这给 cone\_one。
+若全局 $H^j(C)\to H^j(K)$ 满射，
+对闭元 $x$ 选闭提升 $(b,y)$ 使 $[y]=[x]$。
+若 $j>0$，写 $y-x=d_Kv$，则
+$r x=r y-rd_Kv=-d_Lb+d_Lrv=d_L(rv-b)$。
+$j=0$ 则 $y=x$，$r x=-d_Lb$。
+故 $r$ 作用于同调为零。这是 kill 的直接障碍计算。
+对局部不同同伦 $h_\alpha,h_\beta$，
+令 $\lambda_\alpha:H^j(K)\to H^j(L)$，
+定义修正截面 $s_\alpha^H+\mathrm{inc}^H\lambda_\alpha$。
+若 $[(h_\alpha-h_\beta)x]=(\lambda_\alpha-\lambda_\beta)[x]$，
+则两修正截面之差为零，且投影仍为恒等。
+限制自然性由同伦、$\lambda$ 的限制相容性给出。
+源 sh 将 $A$ 上移一度、微分取 $-d_A$，
+使次数2链映射 $\rho$ 变成上述次数1反链映射。
+同伦关系 $d\eta+\eta d=\rho$ 变成 $r=d h-hd_{\rm sh}$。
+覆盖上各非空交的 One 消失、逐项增强 Cech 正合、
+修正截面的自然性使 OneSurj 可用，
+给全局锥投影满射，再由 kill 得 $\rho x$ 为边界。
+保留 OneSurj 的实际覆盖下降定理；局部同伦存在本身
+不能推出全局同伦或全局杯积为零。
+
+\chapter{局部除子同伦到 HodgeKill 的组合证明}
+\label{ch:hodge-kill-507}
+固定 DCupZero.lean、RelNullCast.lean、ClsZeroOfNull.lean、
+OntoAllOf.lean、ProperGenMap.lean。
+实际 kill\_over 取有限仿射覆盖 $U_\alpha$、
+局部线丛截面及除子方程 $f_\alpha$；
+交上 $f_\alpha=u_{\alpha\beta}f_\beta$，$u$ 为单位。
+hcov 给各仿射交的坐标见证、限制核由 $f_\alpha$ 生成，
+且 $f_\alpha$ 乘微分形式无核。
+FirstChernCoboundary 给局部上链 $\beta_\alpha$，
+其差在同调中对应带符号的 $d\log u_{\alpha\beta}$。
+AffRel、AffOm 给非空交相对复形的指定次数集中、
+形式比较与限制核范围；cov\_kill 构造第506章所需局部同伦
+和修正截面，使用 DWedge、DLog、FormCup。
+其全部局部构造尚未在本章逐项重证。
+经过 CovDesc、ZarRel 的相对比较同构，
+relNull\_top 把覆盖上的相对边界运输为全局相对边界。
+RelNullCast.relKillOf 用 DivCover、Blow 的真实方程条件调用它。
+最后设 $\pi:Y\to Z$、$i:W\to Z$，
+$c,y$ 为 Hodge 类，$i^*y=0$，
+且 $\pi^*c=0$ 或 $\pi^*c=e\cup w$，
+其中 $e$ 是例外线丛的 Chern 类。
+RelLift 给 $y$ 的相对闭代表 $z$，取 $c$ 的普通闭代表 $c_0$。
+则 $c_0\cup z$ 为相对闭元。拉回后记 $f=\pi^*c_0,v=\pi^*z$。
+若 $[f]=0$，第505章给 $f\cup v$ 为相对边界。
+若 $[f]=[r\cup w_0]$，取 $e,w$ 的闭代表 $r,w_0$，
+则 $f-r\cup w_0$ 为普通边界，
+其与 $v$ 的杯积为相对边界 $db_1$。
+又 $w_0\cup v$ 相对闭，由 RelKill 得
+$r\cup(w_0\cup v)=db_2$ 且 $b_2$ 相对。
+结合律给 $f\cup v=d(b_1+b_2)$。
+RelInj 将拉回相对零传回，得到 $c_0\cup z$ 相对零，
+从而 $c\cup y=0$。次数0时只可能第一种分支，
+边界就是零。实际 killOf3\_pf 由上述 main 得 HodgeKill；
+Parts.hodgeKill 明列 SiteLaws、RelLift、RelInj、RelKill 的组装。
+本章恢复末端相对杯积机制，不声称已独立证明
+DivCover、cov\_kill、RelLift、RelInj 的所有几何输入。
+
+\chapter{等秩 Euler 反例的再审与终端依赖隔离}
+\label{ch:boundary-recheck-508}
+重读本仓库第211--212章（固定基线 7367033b8a43e51342c33227eb0136e4a49dbf2c，
+文件 chapters/205\_212\_null\_gram\_density\_boundary\_audit.tex）。
+固定镜像检索 SchwartzBruhatConvergence 与 SiegelWeilPureFormCase，
+只定位到 LocalInductionFinitePlace.lean 的过强定义和
+SiegelWeilFiniteVolumeCase.lean 的蕴含接口。
+等秩 $M=n=1$ 的反例取 $\mathbb Q(i)/\mathbb Q$，
+好处因子 $a_p=1-\chi_4(p)/p$。
+对 $p\equiv3\bmod4$，$\log(1+1/p)\ge1/(2p)$；
+其倒数和发散，故任意有限起始集合之后，
+仅加入该类素数即可使有限子集乘积任意大。
+因此不存在有限无条件乘积极限（不能由按素数排序收敛替代）。
+对稳定范围可给精确充分判据：
+若有限坏处外 $a_p>0$ 且 $|a_p-1|\le C p^{-s}$、$s>1$，
+则有限删去小素数后 $|a_p-1|\le1/2$，
+$|\log a_p|\le2|a_p-1|$，故对数绝对可和。
+有限子集网的对数收敛至有限实数，指数给非零乘积，
+再乘有限坏处因子。一般数域用素理想范数的
+$\sum_{\mathfrak p}N\mathfrak p^{-s}<\infty$。
+这只是条件充分判据，真实 $n<M$ 的局部因子指数
+须由第200章公式核实；不能对任意局部测试族无条件套用。
+逻辑隔离：设 $A$ 是过强收敛声明、$B$ 是稳定范围结论、
+$T$ 是终端目标。已知 $A\Rightarrow B$ 与 $\neg A$
+不能推出 $\neg B$，也不能推出 $B$；
+即使独立证明 $B$，仍须检查真实终端证明只依赖 $B$。
+此批源码搜索的命中不是完整依赖图，
+未执行传递常量分析或 Lean 内核检查。
+不将第211章反例宣称为 GRH 反例，也不宣称其已被绕开。
+下一步优先读取真实 Siegel--Weil 到 VWin 的定理常量依赖，
+核查 HodgeKill 的 cov\_kill/OneSurj/RelLift，
+以及 Gysin、Kunneth、权重迹、torsion PBT 的底层构造。
+本批第501--507章为几何与上链条件式证明，
+第508章为反例复核与依赖边界。
+未重读原 PDF、未独立 Lean kernel replay，
+未确认 XeLaTeX 编译。GRH 尚未独立证明。

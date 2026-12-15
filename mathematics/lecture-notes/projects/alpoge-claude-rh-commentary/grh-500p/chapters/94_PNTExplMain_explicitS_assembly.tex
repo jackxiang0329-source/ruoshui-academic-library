@@ -1,0 +1,134 @@
+% 第二十七批：PNTExplEdge, PNTExplMainA/B, PNTExplMain；原稿第117--119页。
+\chapter{四边误差的精确装配与平滑显式公式}
+\label{ch:lean-explicitS-assembly}
+\begin{auditnote}
+本章从第90--93章接口与右侧绝对收敛 Perron 公式出发，
+按固定 Lean \texttt{exm\_core} 和 \texttt{smoothed\_explicit\_formula}
+给出纸面合成，保留所有上游解析假设。这里的完成指条件式数学组合，
+不代表本项目重新编译 Lean，亦非 GRH 的独立证明。
+\end{auditnote}
+\section{三类边界与双尾的原始常数}
+记 $F_\chi(y,s)=(-L'/L)(s,\chi)y^s/[s(s-1)]$。
+对 $y\ge1$、$1/2\le a<1$、$V\ge0$，若左边
+$|L'/L(a+it,\chi)|\le B$ 对 $|t|\le V$ 成立，则
+\[
+ \left|\int_{-V}^{V}F_\chi(y,a+it)\,dt\right|
+ \le\frac{2VB y^a}{a(1-a)}.
+\]
+确实 $|a+it|\ge a$，$|a-1+it|\ge1-a$，
+$|y^{a+it}|=y^a$，积分区间长 $2V$。
+对 $a\le b$、$|v|\ge1$，若横边对数导数上界为 $B$，
+则 $|x+iv|,|x-1+iv|\ge |v|$，$y^x\le y^b$，故
+\[
+ \left|\int_a^b F_\chi(y,x+iv)\,dx\right|
+ \le(b-a)B y^b/v^2 .
+\]
+两式是源 \texttt{ex\_left\_bound} 与 \texttt{ex\_horiz\_bound}。
+再对绝对可积 $g:\mathbb R\to\mathbb C$，
+若 $|g(t)|\le K/t^2$ 于 $|t|>V>0$，则
+\[
+ \left|\int_{\mathbb R}g(t)\,dt-\int_{-V}^{V}g(t)\,dt\right|
+ \le \int_V^\infty K/t^2\,dt+\int_V^\infty K/t^2\,dt=2K/V .
+\]
+负尾使用 $t\mapsto-t$，不需假定 $g$ 为偶函数或字符为实字符。
+右侧 $\sigma_0>1$ 采用统一粗界 $1/(\sigma_0-1)+C_3$，
+其中 $C_3\ge0$，故尾部上界为
+$2(1/(\sigma_0-1)+C_3)y^{\sigma_0}/V$。
+
+\section{统一高度与左右边常数}
+固定 $0<\kappa\le1/20$、$M\ge3$、$T\ge2$；
+第90章选取 $\sigma_1,T',\delta$，满足
+\[
+ 1-\kappa\le\sigma_1\le1-3\kappa/4,\quad
+ T\le T'\le T+1,\quad0<\delta\le1/20.
+\]
+避零前件是所有 $\Re\rho\ge9/10$ 的真实零点在
+$|\Im\rho|\le T+3$ 内满足 $|\Re\rho-\sigma_1|\ge\delta$，
+且所有该实部范围的零点满足 $||\Im\rho|-T'|\ge\delta$。
+对任意 $y\ge2$，设 $\sigma_0=1+1/\log y$，$\ell=\log(MT)$，
+$N=2C_2\ell/\delta$。有 $1<\sigma_0\le3$（因 $\log y\ge1/2$）
+且 $y^{\sigma_0}=ey$，$\ell\ge1$。
+对 $0\le u\le T+1$，$M(u+2)\le M(T+3)\le(MT)^2$，
+故 $\log(M(u+2))\le2\ell$。
+
+在左边 $s=\sigma_1+it$、$|t|\le T'$，若局部零点
+$|\rho-s|\le1/5$，则 $|\Im\rho|\le T+1+1/5\le T+3$，
+故由实部避让可调用第93章对数导数界。
+又 $|s-1|\ge1-\sigma_1\ge3\kappa/4$，得到
+$B_L=N+4/(3\kappa)$。在横边 $s=x\pm iT'$，
+$|\rho-s|\ge|\Im\rho\mp T'|\ge||\Im\rho|-T'|\ge\delta$，
+而 $|s-1|\ge T'\ge2$，故 $B_H=N+1$。
+右边由右半平面非零直接保证；其余边界无零由正距离推出。
+左右边范围及横边跨度 $\sigma_0-\sigma_1\le3$ 都满足上一节。
+令 $R,L,B,P$ 是第93章四边参数积分，$I_\infty$ 是右侧全实轴参数积分，
+$D=\epsilon_\chi y(\log y-1)$，$W=\sum_{\rho\in Z}m_\rho k(\rho)$。
+Perron 公式是 $S_\chi=I_\infty/(2\pi)$，不是 $I_\infty/(2\pi i)$，
+因为竖边 $ds=i\,dt$ 已消去 $i$。
+矩形恒等式 $B-P+iR-iL=2\pi i(yK_\chi+D-W)$
+乘以 $-i$ 后重新排列，严格得到
+\[
+ \frac{S_\chi}{y}-K_\chi-\frac{D}{y}+\frac Wy
+ =\frac{(I_\infty-R)+L+i(B-P)}{2\pi y}.
+\]
+因此 $\mathcal E$（左侧的范数）不超过
+\[
+ \frac1{2\pi y}\left[
+ \frac{2(\log y+C_3)ey}{T'}
+ +\frac{2T'(N+4/(3\kappa))y^{\sigma_1}}{\sigma_1(1-\sigma_1)}
+ +\frac{6(N+1)ey}{T'^2}\right].
+\]
+最后一项由两条横边各付 $3(N+1)ey/T'^2$ 得到。
+这就是 \texttt{exm\_core} 的逐项数学装配，零点项
+$W/y=\sum_\rho m_\rho y^{\rho-1}/[\rho(\rho-1)]$。
+
+\section{化为 ExplicitS 的两项标准误差}
+令 $C_1>0$ 为 \texttt{ex\_choose} 常数，故
+$\delta\ge\kappa/[C_1(T+1)\log(M(T+2))]$。
+由 $T+1\le3T/2$ 及上述对数界，
+\[
+ N\le G T\ell^2,\qquad G=6C_1C_2/\kappa .
+\]
+因 $e<\pi$、$\log y\ge1/2$、$\ell\ge1$，尾部归一后
+不超过 $(1+2C_3)\log y\,\ell^2/T$。
+单条横边归一后不超过
+$3(G+1)\log y\,\ell^2/T$，因为
+$N+1\le(G+1)T\ell^2$ 且 $e/(2\pi)\le\log y$。
+左边有 $\sigma_1(1-\sigma_1)\ge (19/20)(3\kappa/4)\ge\kappa/2$，
+$y^{\sigma_1-1}\le y^{-\kappa/2}$，$T'\le3T/2$。
+所以左边归一后不超过
+\[
+ A_L(MT)^4 y^{-\kappa/2},\qquad
+ A_L=3(G+4/(3\kappa))\,2/\kappa .
+\]
+这里先用 $1/\pi\le1$，放宽 $T'\le3T$，
+再用 $T^2\ell^2\le(MT)^4$（$\log(MT)\le MT$）。
+令 $A_W=1+2C_3+6(G+1)$，
+$C_4$ 为第91章单位窗重数常数，取
+\[
+ C=\max\{4,C_4,A_L,A_W\}.
+\]
+因为 $MT\ge6$ 且 $C\ge4$，上界合并为
+\[
+ \mathcal E\le C\left((MT)^C y^{-\kappa/2}
+               +\frac{\log y\,\log^2(MT)}{T}\right).
+\]
+这与原稿第118页式(76)及源 \texttt{smoothed\_explicit\_formula} 的常数选择一致。
+
+\section{量词、覆盖与重数的最后核验}
+先固定 $\kappa$ 后选择统一 $C$；给定 $M,\chi,T$ 后选
+$\sigma_1,T',\delta,Z,K_\chi$，最后才对全部 $y\ge2$ 取右边 $\sigma_0$。
+具体以 $T+1$ 的零点盒 $Z_0$ 过滤
+$Z=\{\rho\in Z_0:\Re\rho>\sigma_1,\ |\Im\rho|<T'\}$。
+每个成员真实且 $\Re\rho>1-\kappa$（从严格过滤得出），
+$|\Im\rho|\le T+1$。任意真实零点若
+$\Re\rho\ge1-\kappa/2$ 且 $|\Im\rho|\le T$，则
+$\Re\rho>\sigma_1$，由 $T\le T'$ 及高度避让排除等号，
+故必属于 $Z$。重数取真实解析阶，严格正；原 $L$ 导数非零
+蕴含 $f_\chi$ 导数非零（主字符零点不在 $1$，
+$f_\chi'(\rho)=(\rho-1)L'(\rho)$），从而重数恰为一。
+非负重数使每个单位高度窗的过滤和不超过 $Z_0$ 的窗界
+$C_4\log(M(|t|+2))\le C\log(M(|t|+2))$。
+这些结论共同给出源 \texttt{ExplicitS} 的条件式数学装配；
+不能把仅有数值误差的一条不等式当作完整接口。
+尚须独立核验 \texttt{exLF} 的解析性质、右侧粗界、局部增长和
+中心下界，以及其与深层零点密度、Siegel 常数和 RH/GRH 主链的依赖。

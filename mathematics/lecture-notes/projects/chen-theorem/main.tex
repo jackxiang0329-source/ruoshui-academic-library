@@ -1,0 +1,4025 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=onecol,11pt,openany,oneside]{elegantbook}
+\setCJKmainfont[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+\setCJKsansfont[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolHei-Regular.otf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=FandolHei-Bold.otf,BoldItalicFeatures={FakeSlant=0.18}]{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\addbibresource{references.bib}
+\definecolor{ChenInk}{HTML}{20394B}
+\definecolor{ChenAccent}{HTML}{376779}
+\definecolor{ChenPaper}{HTML}{F7F6F1}
+\colorlet{structurecolor}{ChenInk}
+\geometry{a4paper,left=25mm,right=25mm,top=28mm,bottom=28mm,headheight=15pt}
+% ElegantBook 的 plain 页式默认清空页脚；章首页保留连续页码。
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\color{structurecolor}\small\thepage}%
+  \renewcommand{\headrule}{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\setstretch{1.30}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title{陈景润与哥德巴赫猜想}
+\author{三千弱水杂谈（编校）}
+\date{2026年}
+\hypersetup{pdftitle={陈景润与哥德巴赫猜想——原始论文校勘及证明详解},pdfauthor={三千弱水杂谈（编校）},colorlinks=true,linkcolor=ChenAccent,citecolor=ChenAccent,urlcolor=ChenAccent}
+\newtheorem{cllemma}{辅助引理}[chapter]
+\newtheorem{clprop}[cllemma]{命题}
+\newcommand{\ChenPrimes}{\mathcal P}
+\newcommand{\ChenA}{\mathcal A}
+\newcommand{\ChenInd}{\mathbf 1}
+\DeclareMathOperator{\ChenLcm}{lcm}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[ChenPaper] (current page.south west) rectangle (current page.north east);
+\fill[ChenInk] (current page.south west) rectangle ([xshift=5mm]current page.north west);
+\draw[ChenAccent,line width=.6pt] ([xshift=28mm,yshift=-31mm]current page.north west) -- ([xshift=-28mm,yshift=-31mm]current page.north east);
+\node[anchor=west,align=left,font=\bfseries\fontsize{32}{44}\selectfont,text=ChenInk] at ([xshift=28mm,yshift=-88mm]current page.north west) {陈景润与\\哥德巴赫猜想};
+\node[anchor=west,font=\large,text=ChenAccent] at ([xshift=28mm,yshift=-130mm]current page.north west) {原始论文校勘及证明详解};
+\node[anchor=west,font=\large,text=ChenInk] at ([xshift=28mm,yshift=-158mm]current page.north west) {三千弱水杂谈（编校）};
+\node[anchor=south east,font=\fontsize{38}{48}\selectfont,text=ChenAccent!25!ChenPaper] at ([xshift=-26mm,yshift=30mm]current page.south east) {$1+2$};
+\end{tikzpicture}
+\null\vfill
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\AddToHook{shipout/background}[chen-watermark]{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[rotate=35,text=black!4!white,font=\sffamily\bfseries\fontsize{42}{52}\selectfont] at (current page.center) {三千弱水杂谈};
+\end{tikzpicture}}
+\chapter*{前言}
+\phantomsection\addcontentsline{toc}{chapter}{前言}
+哥德巴赫问题以加法为表述，却必须面对素数的乘法结构。素数定理描述了单个素数集合的平均规模，而两个加数同时为素数的要求涉及相关性；仅有平均密度，不能断言任意一个指定偶数必有相应表示。陈景润的贡献在于以精细筛法处理这个困难，证明充分大的偶数可以写成一个素数与一个至多含两个素因子的整数之和。这是独立成立的无条件定理，不是二元哥德巴赫猜想的完整证明。
+ 
+本书以1966年的简报、1973年的完整论证和1978年的定量改进为历史主线。原论文的文字、公式和编号属于原著；本书的辅助引理、推导及现代符号说明属于编校者。二者分开编号，以免现代解释被误认成作者原话。简报提供了能够看见全局结构的入口：先取得筛后候选数的下界，再扣除具有过多素因子的候选数。技术难点不是最后相减的代数，而是如何在主项和扣除项之间赢得足够的余量。
+ 
+读者需要区分三个层次：有限集合的恒等式可以逐项验证；解析估计需要满足其所引用定理的全部条件；最终从充分大参数的估计推出存在性时，还必须控制误差与常数的统一性。本文先证明若干有限层面的基础结论，明确指出哪些分析估计仍作为外引输入。原文异文、文献证据及形式化验证的范围集中见第\ref{ch:verification}章。
+ 
+本书属于独立讲解，而非原刊逐字影印或校定本。原始文献的版本、页码和证据范围见第\ref{ch:verification}章。有限算例用于检验具体公式与端点；全称命题的成立仍以数学证明为依据。
+
+\section*{阅读路径与证据层次}
+本书分为四个相互衔接的层次。第一层从素因子计数与精确同余出发，建立有限筛法的恒等式，解释1966年简报中加权扣除为何能产生正的下界。第二层展开1973年论文的九条引理：先处理平滑函数、大筛与原特征，再分别估计转换计数的主项和余项，最终回到加权线性筛。第三层考察固定偶数移位与1978年改进所发展的正补偿权，继而说明吴杰2004年的十五项组合及半水平、混合水平和强水平的不同证明路线。第四层说明文献核验、数值证书与形式化验证之间的区别。
+
+阅读解析证明时，可将每条辅助引理看成一项具有明确输入和输出的数学陈述，而不是原论文的逐句转写。有限恒等式依赖整数唯一分解、容斥与正交性；主项分析依赖局部因子的归一化；对数节省依赖素数分布定理及其参数范围。常数证书只证明相应实数积分的单侧界，不能替代这些解析定理的适用条件。书中使用的经典分布定理、标准线性筛与粗糙数渐近式均作为已知无条件输入，具体出处在相应章节标明。
+
+历史常数与独立讲解的常数须分开理解。1973年的 $0.67$ 与1978年的 $0.7544$、$0.81$ 属于原著的历史成果；吴杰2004年的 $0.836$ 是后续已发表结果。本书的半水平、混合水平与引用版证明旨在说明不同技术输入怎样改变扣除项，并不主张新的研究纪录。原刊尚未取得的部分不作原文校定；能够独立推导的部分给出完整推导，需引用外部定理的部分保留引用，仍有待补充的独立接口则明确限制结论。读者可据此选择历史概览、基础推导、解析细节或数值复核的阅读顺序。
+
+\tableofcontents
+\mainmatter
+\chapter{陈氏定理与问题的边界}\label{ch:scope}
+\section{三个不同的命题}
+令 $\ChenPrimes$ 为正素数集合，$\Omega(m)$ 为整数 $m\ge1$ 的素因子个数（计重数），并规定 $\Omega(1)=0$。记
+\[
+ P_2=\{m\ge2:\Omega(m)\le2\}.
+\]
+二元哥德巴赫猜想断言每个偶数 $N\ge4$ 都可写为 $N=p+q$，其中 $p,q\in\ChenPrimes$。陈氏定理断言存在 $N_0$，使每个偶数 $N\ge N_0$ 都可写为 $N=p+m$，其中 $p\in\ChenPrimes$、$m\in P_2$。后者由陈景润在1966年宣布，并在1973年完整发表；1978年继续改进定量结果 \cite{chen1966,chen1973cn,chen1973en,chen1978}。
+ 
+\begin{cllemma}[素因子计数与殆素数]\label{lem:p2}
+对 $m\ge2$，$m\in P_2$ 当且仅当 $m$ 是素数或两个素数的乘积（允许相等）。
+\end{cllemma}
+\begin{proof}
+由算术基本定理，$m=\prod_{j=1}^r q_j$，各 $q_j$ 为素数且允许重复，$r=\Omega(m)\ge1$。条件 $r\le2$ 只有 $r=1,2$ 两种可能。反向直接由乘法分解得出。
+\end{proof}
+定义表示数
+\[
+ R_2(N)=\sum_{\substack{p<N\\p\in\ChenPrimes}}\ChenInd_{N-p\in P_2},
+ \qquad R_1(N)=\sum_{\substack{p<N\\p\in\ChenPrimes}}\ChenInd_{N-p\in\ChenPrimes}.
+\]
+则 $0\le R_1(N)\le R_2(N)$。$R_2(N)>0$ 不蕴含同一 $N$ 的 $R_1(N)>0$：逻辑上非空的大集合不能保证其指定子集非空。若 $R_2(N)>0$ 对所有充分大偶数成立，只能得到陈氏定理所述结论。对有限区间的穷举不能自动填补未知阈值之间的区间。
+\section{候选序列与同余条件}
+取偶数 $N>4$，只考虑奇素数 $3\le p<N-1$，记 $\ChenA_N=\{N-p\}$。这是无重数集合，其元素均为大于等于3的奇数。对 $d$ 为奇正整数，设 $\ChenA_d=\{a\in\ChenA_N:d\mid a\}$。
+\begin{cllemma}[精确同余归约]\label{lem:progression}
+$\#\ChenA_d=\#\{3\le p<N-1:p\in\ChenPrimes,\ p\equiv N\pmod d\}$。若 $(d,N)=1$，则此为既约剩余类素数计数；若 $(d,N)>1$，计数至多为1。
+\end{cllemma}
+\begin{proof}
+映射 $p\mapsto N-p$ 为双射，且 $d\mid N-p$ 等价于所述同余。若 $(d,N)>1$，选一个共同素因子 $r$，同余推出 $r\mid p$，而 $p$ 为素数故 $p=r$，至多一个候选。
+\end{proof}
+这个区分保证后续使用算术级数中的素数估计时不会把非既约类错误地赋予 $\varphi(d)^{-1}$ 主项。对许多模数求和时，这些例外仍必须整体控制。
+\chapter{有限筛法的基本恒等式}\label{ch:finite}
+\section{筛函数、容斥与 Buchstab 分解}
+令 $P(z)=\prod_{q<z,\ q\in\ChenPrimes}q$，对有限正整数集合 $\mathcal B$ 记
+\[
+ S(\mathcal B,z)=\sum_{b\in\mathcal B}\ChenInd_{(b,P(z))=1},
+ \qquad \mathcal B_d=\{b\in\mathcal B:d\mid b\}.
+\]
+\begin{cllemma}[精确 Möbius 容斥]\label{lem:mobius}
+\[
+ S(\mathcal B,z)=\sum_{d\mid P(z)}\mu(d)\#\mathcal B_d.
+\]
+\end{cllemma}
+\begin{proof}
+对固定 $b$，右侧内部和为 $\sum_{d\mid(b,P(z))}\mu(d)$，在最大公因数为1时取1，其余为0。交换两有限和即得。
+\end{proof}
+\begin{cllemma}[最小素因子分解]\label{lem:buchstab}
+若 $2\le z<y$，则
+\[
+ S(\mathcal B,y)=S(\mathcal B,z)-
+ \sum_{\substack{z\le q<y\\q\in\ChenPrimes}} S(\mathcal B_q,q).
+\]
+\end{cllemma}
+\begin{proof}
+被第一层保留、却被第二层删除的数，其最小素因子唯一，且属于 $[z,y)$。按此最小素因子分类，每类恰是 $\mathcal B_q$ 中没有小于 $q$ 的素因子的元素。各类互不相交，遂得恒等式。整数1若出现，在两侧均被保留。
+\end{proof}
+容斥的完全展开涉及大量模数，解析数论通常不能逐一控制所有模数上的误差。因此需要上、下界筛权重，把符号恒等式替换为能配合分布估计的有限支持不等式。
+\section{上界筛的平方权重}
+\begin{cllemma}[Selberg 型有限上界]\label{lem:selberg}
+令实数 $\lambda_d$ 仅在 $d\mid P(z)$ 上有有限支持，且 $\lambda_1=1$，则
+\[
+ S(\mathcal B,z)\le
+ \sum_{d,e}\lambda_d\lambda_e\#\mathcal B_{\ChenLcm(d,e)}.
+\]
+\end{cllemma}
+\begin{proof}
+若 $b$ 与 $P(z)$ 互素，则 $\sum_{d\mid b}\lambda_d=1$。否则其平方仍非负，因此筛指示函数逐点不超过该平方。求和并展开平方，利用 $d,e$ 同时整除 $b$ 等价于 $\ChenLcm(d,e)\mid b$。
+\end{proof}
+该结论不假设任何素数分布。真正的筛法优化还要确定权重、控制余项以及计算主项；不能将这个有限上界直接当作完整线性筛定理。
+\chapter{1966年简报的证明结构}\label{ch:1966}
+\section{原刊定位与符号转换}
+1966年5月15日英文简报第385--386页分三部分，给出问题背景、三条定量估计与最终组合不等式 \cite{chen1966}。本章以现代符号独立解释组合机制，以下记号与原文不完全相同，辅助引理编号不属于原刊。原刊文本提取中第一层同余符号存在疑点，必须回到影像核对，不能据此擅自改写原文。
+\section{三素因子候选的逐点扣除}
+令 $z=N^{1/10}$、$y=N^{1/3}$，取奇素数候选 $a=N-p\in\ChenA_N$。定义
+\[
+ T=\{a\in\ChenA_N:q\mid a\Rightarrow q>z\ (q\in\ChenPrimes)\},
+ \qquad k(a)=\#\{q\in\ChenPrimes:z<q\le y,\ q\mid a\}.
+\]
+明确区分两个异常集合：
+\[
+ \begin{aligned}
+ \mathcal Q&=\{a\in T:\mu^2(a)=1,\ \Omega(a)=3,\ k(a)=1\},\\
+ \mathcal E&=\{a\in T:\exists q\in\ChenPrimes,\ q^2\mid a\},\\
+ Q&=\#\mathcal Q,\qquad E=\#\mathcal E.
+ \end{aligned}
+\]
+因此 $\mathcal Q\cap\mathcal E=\varnothing$。
+仅要求恰有三个不同素因子是不够的：它还允许 $q_1^2q_2q_3$，
+而后文引理 \ref{lem:omegaQ} 需要三个不同素数的精确乘积。
+这里的平方自由条件与逐点扣除及转换计数一致。
+\begin{clprop}[加权扣除的组合下界]\label{prop:weight}
+\[
+ R_2(N)\ge \#T-\tfrac12\sum_{a\in T}k(a)-\tfrac12 Q-E .
+\]
+\end{clprop}
+\begin{proof}
+逐点考虑 $a\in T$。若 $a$ 含平方素因子，则 $a\in\mathcal E$ 而 $a\notin\mathcal Q$，相应权重为 $-k(a)/2\le0$。否则 $a$ 无平方因子。若 $\Omega(a)\le2$，权重至多1，与表示数指示函数相容。若 $\Omega(a)\ge3$ 且 $k(a)\ge2$，权重非正。若 $\Omega(a)\ge3$ 且 $k(a)=0$，则至少三个素因子都大于 $y$，乘积大于 $y^3=N$，与 $a<N$ 矛盾。剩下 $k(a)=1$ 的情况：其余素因子均大于 $y$；若共有四个或更多，则至少三个大于 $y$，仍矛盾。因此正好有三个素因子且属于 $Q$，扣去另一半后权重为零。对所有候选求和，所需下界成立。
+\end{proof}
+注意 $T$ 中可能存在 $a$ 为两个相同素数乘积的合法表示。为了简化组合判别，本下界将这类元素一并扣除，只会使下界减小。
+\begin{cllemma}[平方因子余项]\label{lem:squares}
+当 $z>1$ 时，有
+\[
+ E\le \sum_{\substack{q>z\\q\in\ChenPrimes}}\left\lfloor\frac N{q^2}\right\rfloor
+ \le \frac{N}{\lfloor z\rfloor}.
+\]
+\end{cllemma}
+\begin{proof}
+每个异常元素是某个 $q^2$ 的倍数，故用并集上界得到第一式。再以所有整数 $n>\lfloor z\rfloor$ 的倒平方和替换素数和，利用 $\sum_{n>m}n^{-2}\le\int_m^\infty t^{-2}\,dt=1/m$。
+\end{proof}
+所以 $E=O(N^{9/10})=o(N/(\log N)^2)$。原刊所用端点及余项记法须另行逐式对应；命题 \ref{prop:weight} 是自足的现代组合引理，不冒充原文公式。
+\section{局部因子与一致正性}
+为解释简报中的数值余量，定义
+\[
+ C_N=2e^{-\gamma}
+ \prod_{\substack{q\mid N\\q>2}}\frac{q-1}{q-2}
+ \prod_{q>2}\left(1-\frac1{(q-1)^2}\right),
+\]
+其中乘积均遍历素数，$\gamma$ 为欧拉常数。
+\begin{cllemma}[正的统一下界]\label{lem:constant}
+存在与 $N$ 无关的常数 $c_*>0$，使每个正偶数均满足 $C_N\ge c_*$。
+\end{cllemma}
+\begin{proof}
+每个有限修正因子至少为1。对 $u_q=(q-1)^{-2}$，有 $0<u_q\le1/4$ 且 $\sum_{q>2}u_q<\infty$。由于 $-\log(1-u)\le u/(1-u)\le4u/3$，无限乘积收敛到正数。乘上 $2e^{-\gamma}>0$ 即给出统一下界。
+\end{proof}
+\section{三项估计的数值余量}
+据1966年简报文本提取，第386页三条引理中的主项系数为 $9.976$、$15.355$、$4.4$；后两项在最终组合式中的权重均为 $1/2$。于是
+\begin{equation}\label{eq:margin}
+ 9.976-\tfrac12(15.355+4.4)=0.0985.
+\end{equation}
+三条解析估计在此仅作为原刊报告的输入，尚未重建证明。若已经证明与这些输入相容的组合不等式
+\[
+ R_2(N)\ge 0.0985\,\frac{C_N N}{(\log N)^2}-O(N^{0.91}),
+\]
+则由引理 \ref{lem:constant}，
+\[
+ \frac{N^{0.91}}{C_N N/(\log N)^2}
+ \le c_*^{-1} N^{-0.09}(\log N)^2\longrightarrow0.
+\]
+故充分大时可以保留系数 $0.098$，从而得到正性。这里明确写出尺度 $N/(\log N)^2$：原刊文本抽取显示主项中可能遗漏 $N$，影像未取得，不能确定是扫描识别、转录还是排版问题。上述推导仅陈述在正确尺度与一致误差成立时的逻辑结论，不将未核原式当作已校定文本。
+\chapter{1973年论文：解析基础与引理1--4}\label{ch:1973base}
+\section{刊本对照与分析输入}
+中文刊本为第2期111--128页，英文刊本为第16卷157--176页 \cite{chen1973cn,chen1973en}。二者页码体系不同。本章的公式编号对照采用第三方转录 \cite{transcription}，其证据限制见第\ref{ch:verification}章。
+ 
+分析输入可按以下依赖关系组织：Dirichlet 特征与大筛估计；$L$ 函数及零点区域；算术级数的平均分布；加权筛；转换原理和数值积分。下文按各项输入的参数范围、常数依赖及误差项展开推导，辅助引理采用本书独立编号。
+\section{从精确计数到筛余项}
+由引理 \ref{lem:progression}，对 $(d,N)=1$ 的模数，可用形式分解
+\[
+ \#\ChenA_d=\frac{X}{\varphi(d)}+r_d,
+\]
+其中 $X$ 是选定的共同主项尺度；这一等式定义 $r_d$，并非其大小的证明。若筛权重 $w_d$ 支持于 $d\le D$，则
+\[
+ \left|\sum_{d\le D}w_dr_d\right|
+ \le \sum_{d\le D}|w_d|\,|r_d|.
+\]
+要把误差估成 $o(N/(\log N)^2)$，必须调用适用于该权重及模数范围的分布定理，不能只凭单个固定模数的素数定理。非既约类还需从主项模型单独剥离。
+\section{转换原理的有限双计数}
+取三个互异素数 $q_1<q_2<q_3$，令 $\mathcal D$ 为满足选定区间约束且 $q_1q_2q_3<N$ 的三元组集合。相应三素因子补数的计数可以改写为
+\[
+ \sum_{(q_1,q_2,q_3)\in\mathcal D}
+   \ChenInd_{N-q_1q_2q_3\in\ChenPrimes}.
+\]
+其依据是唯一分解与有序约束；若允许重复素因子，则需要独立处理重数。转换把原先筛选补数的困难改写成对乘积产生的线性表达式之素性的上界估计。这个有限恒等式本身无解析假设；其高效上界才需要深层筛法及分布信息。
+\section{1973年定量结论与1966年归一化}
+依第三方转录的引言，定理1给出充分大偶数的定量下界 $P_x(1,2)\ge 0.67xD_x/(\log x)^2$。本书特意改用 $D_x$ 代表该转录中的常数，以区别第\ref{ch:1966}章的 $C_x$：
+\[
+ D_x=\prod_{\substack{q\mid x\\q>2}}\frac{q-1}{q-2}
+ \prod_{q>2}\left(1-\frac{1}{(q-1)^2}\right),
+ \qquad C_x=2e^{-\gamma}D_x.
+\]
+因此第\ref{ch:1966}章的数值系数不能直接与1973年的 $0.67$ 比较。引理 \ref{lem:constant} 的证明也给出 $D_x$ 的一致正下界。转录中的定理2讨论固定偶数移位的殆素数问题；该版本的常数下标和移位的符号范围尚待原刊核对，暂不把它改写为已校定的定理。
+\begin{clprop}[引理8、9的组合余量]\label{prop:1973margin}
+设 $T$、$k(a)$、$Q$、$E$ 如命题 \ref{prop:weight}，并设充分大偶数 $x$ 上已建立
+\[
+ \#T-\tfrac12\sum_{a\in T}k(a)\ge
+ 2.6408\,\frac{xD_x}{(\log x)^2},
+ \qquad Q\le 3.9404\,\frac{xD_x}{(\log x)^2}.
+\]
+则存在 $x_0$，对每个偶数 $x\ge x_0$ 有
+\[
+ R_2(x)\ge0.67\,\frac{xD_x}{(\log x)^2}.
+\]
+\end{clprop}
+\begin{proof}
+由命题 \ref{prop:weight} 得主项系数
+\[
+ 2.6408-\tfrac12\cdot3.9404=0.6706.
+\]
+引理 \ref{lem:squares} 保证 $E=O(x^{9/10})$，而由引理 \ref{lem:constant} 与 $C_x=2e^{-\gamma}D_x$，$D_x$ 一致远离零。因此
+\[
+ E\big/(xD_x/(\log x)^2)\longrightarrow0
+\]
+且可统一取到不超过 $0.0006$。相减即得结论。
+\end{proof}
+这里的两个输入数值来自第三方1973年转录中的引理8、9，结尾公式(28)使用类似组合扣除。原文的 $\Omega$ 是否精确等同于本书 $Q$、原文筛端点及额外余项须逐式核定。故命题 \ref{prop:1973margin} 是独立的条件归约，不宣称完成了引理8、9或原式(28)的校勘。
+
+\section{引理1：平滑函数的独立重构}
+取 $x>1$，记 $L=\log x$、$m=\lfloor L\rfloor+1$、$a=L^{11/10}$。考虑非负函数
+\[
+ g(t)=\frac{a^m}{(m-1)!}t^{m-1}e^{-at}
+ \quad(t>0),\qquad g(t)=0\quad(t\le0).
+\]
+令 $H(u)=\int_{-\infty}^u g(t)\,dt$，对 $y>0$ 定义
+$\Phi_x(y)=H(\log y)$，并置 $\Phi_x(0)=0$。
+\begin{cllemma}[平滑函数的积分表示]\label{lem:gamma}
+对 $y>0$ 和任意 $c>0$，有绝对收敛的反演式
+\[
+ \Phi_x(y)=\frac{1}{2\pi i}
+ \int_{c-i\infty}^{c+i\infty}
+ \frac{y^s}{s(1+s/a)^m}\,ds.
+\]
+\end{cllemma}
+\begin{proof}
+首先利用分部积分，从 $\int_0^\infty e^{-at}\,dt=1/a$ 归纳得
+$\int_0^\infty t^{m-1}e^{-at}\,dt=(m-1)!/a^m$，故 $g$ 的积分为1。
+对 $\Re s=c>0$，Fubini 定理适用，因为绝对值积分至多为
+$\int_0^\infty g(t)e^{-ct}\,dt/c\le1/c$。计算
+\[
+ \int_{\mathbb R}e^{-su}H(u)\,du
+ =\frac1s\int_0^\infty e^{-st}g(t)\,dt
+ =\frac1{s(1+s/a)^m}.
+\]
+最后一式可对复参数 $a+s$ 用同一分部积分归纳，因为其实部为正。
+函数 $u\mapsto e^{-cu}H(u)$ 连续且绝对可积，取 Fourier 变换约定
+$\widehat f(v)=\int_{\mathbb R} f(u)e^{-ivu}\,du$，
+其变换是上述表达式在 $s=c+iv$ 处的值。
+该变换在无穷远按 $O(|v|^{-m-1})$ 衰减，因 $m\ge1$ 而可积。
+Fourier 反演在每点成立，令 $u=\log y$，即得所求。
+\end{proof}
+\begin{cllemma}[平滑尾部的一致估计]\label{lem:gammatail}
+$\Phi_x$ 在 $[0,\infty)$ 单调不减，取值于 $[0,1]$，
+且在 $[0,1]$ 恒为零。当 $L\ge10^4$ 及
+$y\ge \exp(2L^{-1/10})$ 时，
+\[
+ 1-x^{-1/10}\le \Phi_x(y)\le1.
+\]
+\end{cllemma}
+\begin{proof}
+前述单调性及上下界由 $g\ge0$ 且积分为1直接得出。令 $v=a\log y$，
+则 $v\ge2L$。变量替换给出
+\[
+ 1-\Phi_x(y)=\int_v^\infty
+   \frac{t^{m-1}e^{-t}}{(m-1)!}\,dt.
+\]
+对 $t\ge v$，有 $1\le e^{(t-v)/2}$，从而尾部不超过
+\[
+ e^{-v/2}\int_0^\infty
+ \frac{t^{m-1}e^{-t/2}}{(m-1)!}\,dt
+ =e^{-v/2}2^m.
+\]
+由于 $m\le L+1$ 且 $\log2<7/10$（由指数级数前四项得
+$e^{7/10}>2$），尾部至多
+$\exp(-3L/10+7/10)\le\exp(-L/10)=x^{-1/10}$。
+\end{proof}
+这给出第三方转录所列引理1的独立证明，包括原复积分的绝对收敛与概率型尾估计。它不复刻原作者的求导步骤，也不宣称已与原刊逐行核定。积分端点 $y=0$ 用连续延拓定义，不在复幂中直接代入零。
+
+
+\section{引理2：从加性大筛到乘性大筛}
+以下独立推导第三方转录中公式(2)、(3)的常数与范围。记 $e(t)=e^{2\pi it}$，令 $M\ge0$、$N\ge1$ 为整数，$a_n$ 为任意复数，并写
+\[
+ S(t)=\sum_{M<n\le M+N}a_ne(nt),\qquad
+ Z=\sum_{M<n\le M+N}|a_n|^2.
+\]
+\begin{cllemma}[圆周上的中心采样不等式]\label{lem:sampling}
+若 $\theta_1,\ldots,\theta_R$ 在 $\mathbb R/\mathbb Z$ 上两两圆周距离至少为 $\delta\in(0,1]$，则
+\[
+ \sum_{j=1}^R |S(\theta_j)|^2
+ \le (\delta^{-1}+\pi(N-1))Z.
+\]
+\end{cllemma}
+\begin{proof}
+消去中心频率，令 $F(t)=e(-(M+(N+1)/2)t)S(t)$，$h(t)=|F(t)|^2=|S(t)|^2$。尽管 $F$ 未必以1为周期，$h$ 及 $|F'|$ 均以1为周期。取圆周上以 $\theta_j$ 为中心、长度 $\delta$ 的区间 $I_j$，其内部两两不交。
+由微积分基本定理，对 $u\in[-\delta/2,\delta/2]$，$h(\theta_j)-h(\theta_j+u)$ 至多为连接两点的区间上 $|h'|$ 的积分。对 $u$ 平均；任一点被覆盖的长度不超过 $\delta/2$，故
+\[
+ h(\theta_j)\le \delta^{-1}\int_{I_j}h(t)\,dt+
+ \tfrac12\int_{I_j}|h'(t)|\,dt.
+\]
+求和，再用 $|h'|\le2|F||F'|$ 及 Cauchy--Schwarz 不等式，
+\[
+ \sum_jh(\theta_j)\le\delta^{-1}\|F\|_2^2+
+ \|F\|_2\|F'\|_2,
+\]
+其中范数积分均取一整周期。频率差为整数，故指数正交性给出
+\[
+ \begin{aligned}
+ \|F\|_2^2&=Z,\\
+ \|F'\|_2^2&=4\pi^2\sum_{M<n\le M+N}
+ (n-M-(N+1)/2)^2|a_n|^2\\
+ &\le\pi^2(N-1)^2Z.
+ \end{aligned}
+\]
+代入得证。中心化消除了对起点 $M$ 的无关依赖。
+\end{proof}
+
+\begin{cllemma}[Farey 点的圆周分离]\label{lem:farey}
+对整数 $X\ge1$，取所有 $1\le q\le X$、$1\le b\le q$、$(b,q)=1$ 的 $b/q$ 在圆周上的像。互异点的距离至少为 $X^{-2}$。
+\end{cllemma}
+\begin{proof}
+不同既约分数 $b/q,c/r$ 的差不是整数，故对任意整数 $\ell$，
+$|b/q-c/r-\ell|=|br-cq-\ell qr|/(qr)\ge1/(qr)\ge X^{-2}$。
+模数1的代表点为0（模1），只出现一次。取对 $\ell$ 的最小值即得圆周距离界。
+\end{proof}
+
+\begin{cllemma}[原特征的 Gauss 和与转移]\label{lem:gauss}
+设 $q\ge1$ 为整数、$n$ 为任意整数，$\chi$ 是模 $q$ 的原 Dirichlet 特征，定义
+$\tau(\chi)=\sum_{b\bmod q}\chi(b)e(b/q)$。则
+\[
+ \sum_{b\bmod q}\overline{\chi(b)}e(nb/q)
+ =\chi(n)\tau(\bar\chi),\qquad |\tau(\chi)|^2=q.
+\]
+\end{cllemma}
+\begin{proof}
+当 $(n,q)=1$，令 $c\equiv nb\pmod q$。因 $\overline{\chi(n^{-1})}=\chi(n)$，将 $b\equiv n^{-1}c$ 代入即得第一式。
+当 $(n,q)=d>1$，令 $q'=q/d$。单位群的约化映射
+$(\mathbb Z/q\mathbb Z)^\times\to(\mathbb Z/q'\mathbb Z)^\times$ 满射：
+可对每个素数幂分量分别提升单位元，再用中国剩余定理合并。
+若 $\chi$ 在其核上恒等于1，则由满射可降到模 $q'$ 的特征，
+与原性矛盾。因此存在单位元 $u\equiv1\pmod{q'}$，满足 $\chi(u)\ne1$。
+此时 $nu\equiv n\pmod q$；在和式中以 $ub$ 代替 $b$，得到该和等于自身乘以 $\overline{\chi(u)}$，故为零，与 $\chi(n)=0$ 一致。
+第二式由离散 Fourier 正交性：
+\[
+ \sum_{n\bmod q}\left|\sum_{b\bmod q}
+ \overline{\chi(b)}e(nb/q)\right|^2
+ =q\sum_{b\bmod q}|\chi(b)|^2=q\varphi(q).
+\]
+左侧依第一式为 $\varphi(q)|\tau(\bar\chi)|^2$。将 $\chi$ 换为共轭特征即得结论。模数1的唯一特征单独直接验证。
+\end{proof}
+
+\begin{clprop}[公式(2)的独立重构]\label{prop:largesieve}
+对 $X\ge1$ 为整数，有
+\[
+ \sum_{q\le X}\frac q{\varphi(q)}
+ \sum_{\chi\bmod q}^{*}\left|
+ \sum_{M<n\le M+N}a_n\chi(n)\right|^2
+ \le (X^2+\pi N)Z.
+\]
+\end{clprop}
+\begin{proof}
+依引理 \ref{lem:gauss}，对每个原特征有
+\[
+ \tau(\bar\chi)\sum_n a_n\chi(n)
+ =\sum_{\substack{b\bmod q\\(b,q)=1}}
+ \overline{\chi(b)}S(b/q).
+\]
+对原特征求模平方和，再扩展到所有特征；有限单位群的特征正交性给出
+\[
+ \frac q{\varphi(q)}\sum_\chi^*
+ \left|\sum_n a_n\chi(n)\right|^2
+ \le \sum_{\substack{b\bmod q\\(b,q)=1}}|S(b/q)|^2.
+\]
+对 $q\le X$ 求和，由引理 \ref{lem:farey} 和 \ref{lem:sampling}
+以 $\delta=X^{-2}$ 应用中心采样界，得更强的 $X^2+\pi(N-1)$，
+从而得出所述式子。
+\end{proof}
+
+\begin{clprop}[公式(3)的二进分块]\label{prop:dyadic}
+对整数 $1\le D\le Q$，有
+\[
+ \sum_{D<q\le Q}\frac1{\varphi(q)}
+ \sum_{\chi\bmod q}^{*}|\sum_n a_n\chi(n)|^2
+ \le(8Q+2\pi N/D)Z.
+\]
+\end{clprop}
+\begin{proof}
+当 $D=Q$ 无项。否则取整数 $J\ge0$ 使 $2^JD<Q\le2^{J+1}D$，
+并按区间 $(B,\min(2B,Q)]$ 分块，其中 $B=2^jD$，$0\le j\le J$。
+每块先利用 $q^{-1}\le B^{-1}$，再用命题 \ref{prop:largesieve}
+以 $X=2B$ 估计，得到 $(4B+\pi N/B)Z$。
+注意 $\sum_{j=0}^JB<2Q$、$\sum_{j=0}^JB^{-1}<2/D$，
+故有结论。第三方转录原式只要求绝对隐常数，本证明给出显式版本。
+\end{proof}
+
+\section{引理3：四次矩的有限多项式核心}
+第三方转录给出的四次矩式涉及 $q\le Q$ 与 $\Re s\ge1/2$。
+模数1的原特征对应 $\zeta(s)$，在 $s=1$ 有极点，故不能不加限制地纳入此范围。并且有限 Dirichlet 多项式的估计含截断长度的对数，不能未经论证直接删除高度依赖。以下先证明有限版本。
+\begin{cllemma}[除数平方的对数四次界]\label{lem:divisor4}
+记 $d(n)$ 为正因子数，$d_4(n)$ 为有序四元正整数乘积等于 $n$ 的个数。对 $T\ge1$，
+\[
+ \sum_{n\le T}\frac{d(n)^2}{n}\le (1+\log T)^4.
+\]
+\end{cllemma}
+\begin{proof}
+两个函数均为乘性函数。在素数幂 $p^a$ 上有
+$d(p^a)^2=(a+1)^2\le\binom{a+3}{3}=d_4(p^a)$，
+因为差为 $(a+1)a(a-1)/6\ge0$。逐素数相乘得到 $d^2\le d_4$。
+因此
+\[
+ \sum_{n\le T}\frac{d(n)^2}{n}
+ \le\sum_{abcd\le T}\frac1{abcd}
+ \le\left(\sum_{j\le T}\frac1j\right)^4
+ \le(1+\log T)^4.
+\]
+最后一步为调和和的积分比较。
+\end{proof}
+
+\begin{clprop}[截断 Dirichlet 多项式的四次矩]\label{prop:polymoment}
+设 $H\ge1$、$Q\ge2$ 为整数、$\Re s\ge1/2$，则
+\[
+ \sum_{q\le Q}\frac q{\varphi(q)}\sum_{\chi\bmod q}^{*}
+ \left|\sum_{n\le H}\frac{\chi(n)}{n^s}\right|^4
+ \le(Q^2+\pi H^2)(1+2\log H)^4 .
+\]
+\end{clprop}
+\begin{proof}
+平方展开为 $\sum_{m\le H^2}b_m\chi(m)$，
+其中 $b_m=m^{-s}\#\{(u,v):u,v\le H,\ uv=m\}$。
+于是 $|b_m|^2\le d(m)^2/m$。
+对该平方多项式应用命题 \ref{prop:largesieve}，再用引理 \ref{lem:divisor4}，
+得出结论。
+\end{proof}
+例如取 $H=\lceil Q(1+|s|)\rceil$，右侧的量级是
+$Q^2(1+|s|)^2(\log(2Q(1+|s|)))^4$。
+这只控制有限多项式，并不是完整 $L$ 函数的四次矩：必须另行建立带导体、高度和截断误差的近似公式，或引用有确切出处且覆盖所需参数的混合大筛定理。下一节通过截断余项建立完整四次矩估计；有限多项式估计本身并不蕴含该结论。
+
+
+\section{引理3的截断桥梁与修正四次矩}
+\begin{cllemma}[原特征的部分和界]\label{lem:pv}
+对模 $q\ge2$ 的原特征 $\chi$ 与实数 $u\ge0$，有
+\[
+ \left|\sum_{1\le n\le u}\chi(n)\right|
+ \le \sqrt q(1+\log q).
+\]
+\end{cllemma}
+\begin{proof}
+原特征在 $q>1$ 时非主，故一整周期和为零。令 $h=\lfloor u\rfloor-q\lfloor\lfloor u\rfloor/q\rfloor$，只需考虑余下的 $h$ 项，其中 $0\le h<q$。由引理 \ref{lem:gauss}，
+\[
+ \sum_{n=1}^h\chi(n)=\frac1{\tau(\bar\chi)}
+ \sum_{b=1}^{q-1}\overline{\chi(b)}
+ \sum_{n=1}^h e(nb/q).
+\]
+几何级数给出内和绝对值不超过
+$1/|\sin(\pi b/q)|\le q/(2\min(b,q-b))$，
+其中使用 $\sin(\pi v)\ge2v$（$0\le v\le1/2$）。
+对于每个 $1\le j\le\lfloor q/2\rfloor$，至多有两个 $b$ 满足
+$\min(b,q-b)=j$。因此内和绝对值的总和不超过
+$q\sum_{1\le j\le\lfloor q/2\rfloor}1/j\le q(1+\log q)$。
+再除以 $|\tau(\bar\chi)|=\sqrt q$，得到所述显式常数。
+\end{proof}
+
+\begin{cllemma}[半平面截断余项]\label{lem:ltruncate}
+对上述原特征，$\sigma=\Re s>0$，整数 $H\ge1$，有
+\[
+ \begin{aligned}
+ L(s,\chi)&=\sum_{n\le H}\frac{\chi(n)}{n^s}+R_\chi,\\
+ |R_\chi|&\le\sqrt q(1+\log q)
+ H^{-\sigma}(1+|s|/\sigma).
+ \end{aligned}
+\]
+\end{cllemma}
+\begin{proof}
+记 $A(t)=\sum_{n\le t}\chi(n)$。有限分部求和给出
+\[
+ \sum_{H<n\le T}\chi(n)n^{-s}
+ = A(T)T^{-s}-A(H)H^{-s}
+ +s\int_H^T A(t)t^{-s-1}\,dt.
+\]
+由引理 \ref{lem:pv}，首项随 $T\to\infty$ 消失，积分绝对收敛；
+将引理 \ref{lem:pv} 的显式上界用于边界项和积分，分别得到 $\sqrt q(1+\log q)H^{-\sigma}$ 及其乘以 $|s|/\sigma$ 的上界，相加即得所述余项。
+同一估计在 $\Re s>0$ 的任意紧集上一致成立，故级数在此半平面全纯；
+它在 $\Re s>1$ 与通常 Dirichlet $L$ 函数一致，由解析延拓唯一性得出所述等式。
+\end{proof}
+
+\begin{clprop}[修正后的完整混合四次矩]\label{prop:fullmoment}
+可取绝对常数 $B=110000$，对整数 $Q\ge2$ 及 $\Re s\ge1/2$ 有
+\[
+ \sum_{2\le q\le Q}\sum_\chi^*|L(s,\chi)|^4
+ \le BQ^2|s|^2\log^4(2Q(1+|s|)).
+\]
+\end{clprop}
+\begin{proof}
+记 $U=1+|s|$、$\ell_0=\log(2QU)$，取整数 $H=\lceil QU\rceil$。
+由 $Q\ge2$、$\sigma\ge1/2$，有 $QU\ge3$、
+$QU\le H\le2QU$，以及 $\ell_0\ge1+\log Q$。
+引理 \ref{lem:ltruncate} 的显式余项界给出
+\[
+ |R_\chi|\le 2\sqrt q(1+\log q)\,U/\sqrt H.
+\]
+每个模数的原特征数不超过 $q$，故
+\[
+ \begin{aligned}
+ \sum_{2\le q\le Q}\sum_\chi^*|R_\chi|^4
+ &\le 16U^4 H^{-2}\sum_{2\le q\le Q}q^3(1+\log q)^4\\
+ &\le16Q^2U^2\ell_0^4 .
+ \end{aligned}
+\]
+其中使用 $\sum_{q\le Q}q^3\le Q^4$ 和 $H\ge QU$。
+对截断多项式用命题 \ref{prop:polymoment}，
+其权 $q/\varphi(q)\ge1$，且 $1+2\log H\le3\ell_0$、
+$Q^2+\pi H^2\le17Q^2U^2$（用 $\pi<4$）。
+于是截断四次矩不超过 $81\cdot17Q^2U^2\ell_0^4$。
+最后用 $|A+B|^4\le8(|A|^4+|B|^4)$ 及
+$U\le3|s|$，得到
+\[
+ \sum_{2\le q\le Q}\sum_\chi^*|L(s,\chi)|^4
+ \le100296Q^2|s|^2\ell_0^4
+ \le110000Q^2|s|^2\ell_0^4 .
+\]
+这给出明确的统一绝对常数，并保留所有高度对数。
+\end{proof}
+该论证补全了引理3的有限多项式到完整 $L$ 函数的解析桥梁。
+第三方转录末行未保留的高度对数在本证明中明确出现。
+模数1不在求和内；若额外限制 $|s|\le Q^A$，其中 $A$ 固定，则
+$\log(2Q(1+|s|))\ll_A\log Q$，此时才可恢复仅含 $\log Q$ 的同类界。
+这不证明无限制的原强式，也不判定该强式在排除模1后为假。
+
+\section{引理6的 Cauchy 圆接口与加权四次矩}
+由命题 \ref{prop:fullmoment} 得如下较宽的界，$B>0$ 为绝对常数，对 $Q\ge2$、$\Re s\ge1/2$，
+\begin{equation}\label{eq:heightinput}
+ \sum_{2\le q\le Q}\sum_\chi^*|L(s,\chi)|^4
+ \le BQ^2(1+|s|)^2
+       \log^4(2Q(1+|s|)).
+\end{equation}
+此式现在由本书独立证明，不再作为未证输入。这里使用略宽的正则化谱因子 $1+|s|$，与第三方修正接口的 $|s|$ 在此半平面相差至多绝对常数。
+\begin{cllemma}[Cauchy 四次矩传递]\label{lem:cauchymoment}
+令 $x\ge e$，$\ell=\log x$，$s_0=1/2+1/\ell+i\nu$，$r=1/\ell$。
+若各原特征的 $L$ 函数在闭圆盘 $|s-s_0|\le r$ 的邻域全纯，且式 \ref{eq:heightinput} 成立，则
+\[
+ \sum_{2\le q\le Q}\sum_\chi^*|L'(s_0,\chi)|^4
+ \ll BQ^2\ell^4(1+|\nu|)^2
+ \log^4(2Q(1+|\nu|)).
+\]
+\end{cllemma}
+\begin{proof}
+圆盘最左点实部恰为 $1/2$，故式 \ref{eq:heightinput} 覆盖整个边界。
+Cauchy 积分公式给出
+\[
+ L'(s_0,\chi)=\frac1{2\pi r}
+ \int_0^{2\pi}L(s_0+re^{i\theta},\chi)e^{-i\theta}\,d\theta.
+\]
+用概率测度 $d\theta/(2\pi)$ 下的 Jensen 不等式，得
+\[
+ |L'(s_0,\chi)|^4\le r^{-4}
+ \int_0^{2\pi}|L(s_0+re^{i\theta},\chi)|^4
+ \frac{d\theta}{2\pi}.
+\]
+交换有限和与积分，注意 $1+|s|\le 4(1+|\nu|)$，
+以及 $\log(8Q(1+|\nu|))\ll\log(2Q(1+|\nu|))$，即得所述。
+\end{proof}
+\begin{cllemma}[欧拉函数权重的初等上界]\label{lem:totient}
+对整数 $q\ge1$，有
+\[
+ q/\varphi(q)\le2(1+\log q).
+\]
+\end{cllemma}
+\begin{proof}
+恒等式
+\[
+ \frac q{\varphi(q)}
+ =\prod_{p\mid q}(1+1/p)
+ \prod_{p\mid q}(1-1/p^2)^{-1}
+\]
+中第一积等于 $\sum_{d\mid q}\mu^2(d)/d$，不超过 $1+\log q$。
+第二积不超过 $\prod_{j=2}^\infty(1-1/j^2)^{-1}=2$，
+后者由有限乘积的望远镜消去得到。
+\end{proof}
+\begin{clprop}[二进模数块上的导数四次矩]\label{prop:weightedmoment}
+在引理 \ref{lem:cauchymoment} 的条件下，对整数 $D\ge2$，
+\[
+ \begin{aligned}
+ &\sum_{D<q\le2D}\frac1{\varphi(q)}
+ \sum_\chi^*|L'(s_0,\chi)|^4\\
+ &\qquad\ll BD(1+\log(2D))\ell^4(1+|\nu|)^2
+      \log^4(4D(1+|\nu|)).
+ \end{aligned}
+\]
+\end{clprop}
+\begin{proof}
+引理 \ref{lem:totient} 给出块内 $1/\varphi(q)\le
+2(1+\log(2D))/D$。将求和扩大至 $2\le q\le2D$，
+再应用引理 \ref{lem:cauchymoment}。
+\end{proof}
+这一步展示公式(15)之后高度对数与导数损失如何进入误差估计。
+对 $\nu$ 的全实轴积分必须保留 $\log(1+|\nu|)$ 的增长并检验核的衰减；
+不能只在 $|\nu|$ 有界时证明而套用到整个积分。命题 \ref{prop:fullmoment} 已建立所需四次矩输入；原特征的全纯性也由引理 \ref{lem:ltruncate} 保证于该圆盘邻域成立。因此上述导数估计可无条件使用，但不等于已经证明引理6的 $M_2$ 整体余项。
+
+\section{引理4：原特征和的局部分解}
+\begin{cllemma}[无平方因子模数的原特征和]\label{lem:primitive}
+设 $k$ 是奇的无平方因子正整数。对任意整数 $n$，有
+\[
+ \left|\sum_{\chi\bmod k}^{*}\chi(n)\right|
+ \le \gcd(n-1,k),
+\]
+星号表示仅对原特征求和。
+\end{cllemma}
+\begin{proof}
+当 $k=1$ 时，唯一特征为常值1，等式成立。若 $(n,k)>1$，每个特征在非单位元上均延拓为零，结论显然。
+下设 $(n,k)=1$。由中国剩余定理，模 $k$ 的单位群是各模 $q$ 单位群的直积，其中 $q\mid k$ 为素数。
+一个特征是原特征当且仅当每个局部特征均非主特征：若某个分量是主特征，则它可由删去该素因子的模数诱导；反之若由真因子诱导，则至少一个分量为主特征。
+故由有限 Abel 群特征正交性，
+\[
+ \sum_{\chi\bmod k}^{*}\chi(n)
+ =\prod_{q\mid k}
+ \big((q-1)\ChenInd_{n\equiv1\pmod q}-1\big).
+\]
+局部因子绝对值在 $n\equiv1\pmod q$ 时为 $q-2\le q$，
+其余为1。乘积即不超过 $\prod_{q\mid(n-1,k)}q=\gcd(n-1,k)$。
+\end{proof}
+上述局部乘积式使用了无平方因子假设；但不等式本身不需要该假设。
+为区分两者，补充如下推广。
+
+\begin{cllemma}[任意模数的原特征和]\label{lem:primitivegeneral}
+对正整数 $k$ 和整数 $n$，
+\[
+ \left|\sum_{\chi\bmod k}^{*}\chi(n)\right|\le (n-1,k).
+\]
+同样的不等式对全部特征求和也成立。
+\end{cllemma}
+\begin{proof}
+模数1与非单位元情形如引理 \ref{lem:primitive}。
+对单位元 $n$，由中国剩余定理，模 $k$ 的每个特征唯一分解为各素数幂单位群上的局部特征；其导体等于各局部导体之积（因约化到因子模数的映射逐分量作用）。因此原特征和分解为各素数幂上的原特征和之积，只需处理素数幂 $q^j$。
+模 $q^j$ 的非原特征恰是由模 $q^{j-1}$ 的全部特征诱导者；
+约化映射在单位群上满射，所以诱导不重复。
+由两次特征正交性，
+\[
+ \sum_{\chi\bmod q^j}^{*}\chi(n)=
+ \varphi(q^j)\ChenInd_{n\equiv1\pmod{q^j}}-
+ \varphi(q^{j-1})\ChenInd_{n\equiv1\pmod{q^{j-1}}}.
+\]
+这里 $j=1$ 时 $\varphi(1)=1$，模1的同余条件恒真。
+若 $q^j\mid n-1$，绝对值不超过 $q^j$；
+若 $q^{j-1}\mid n-1$ 而 $q^j\nmid n-1$，
+绝对值为 $\varphi(q^{j-1})\le q^{j-1}$；
+其他情形为零。各素数幂因子相乘即得结论。
+全部特征的和在 $n\equiv1\pmod k$ 时为 $\varphi(k)$，
+其余为零，故也满足所述界。
+\end{proof}
+这一推广不改变引理5中仅需奇无平方因子模数的原有应用。
+
+
+\chapter{转换原理与引理5}\label{ch:conversion}
+\section{引理5：三因子计数与平方筛展开}
+固定 $0<\epsilon<1/10$，令 $x$ 为充分大偶数，
+$R=x^{1/4-\epsilon/2}$、$D=R^2$、$z=x^{1/10}$。
+设 $\mathcal T$ 是素数对 $(p_1,p_2)$ 的集合，满足
+\[
+ z<p_1\le x^{1/3}<p_2\le\sqrt{x/p_1},
+ \qquad Y=Y(p_1,p_2)=x/(p_1p_2).
+\]
+对每对素数，有 $Y\ge x^{1/3}$，因为 $p_1p_2\le\sqrt{xp_1}\le x^{2/3}$。
+定义平滑权
+\[
+ w_{p_1,p_2}(n)=\frac{\Lambda(n)}{\log Y}\Phi_x(Y/n).
+\]
+它非负，在 $n\ge Y$ 为零，并且对所有正整数 $n$ 至多为1。
+\begin{cllemma}[素数对的初等规模]\label{lem:pairs}
+有 $\#\mathcal T\ll x^{2/3}$，
+$\sum_{\mathcal T}Y\ll x(1+\log x)^2$。
+对固定 $0<\epsilon<1$，另有
+\[
+ \sum_{\mathcal T}Y^{1-\epsilon}
+ \ll_\epsilon x^{1-\epsilon/3}.
+\]
+\end{cllemma}
+\begin{proof}
+忽略素性，将 $p_1,p_2$ 扩大至正整数。
+第一式由 $\sqrt x\sum_{j\le x^{1/3}}j^{-1/2}\ll x^{2/3}$，
+第二式由两重调和和。
+第三式先对 $p_2\le\sqrt{x/p_1}$ 求和，利用
+$\sum_{n\le T}n^{-1+\epsilon}\ll_\epsilon T^\epsilon$，
+再对 $p_1$ 求和，得到
+$x^{1-\epsilon/2}\sum_{j\le x^{1/3}}j^{-1+\epsilon/2}
+\ll_\epsilon x^{1-\epsilon/3}$。
+\end{proof}
+
+\begin{cllemma}[Selberg 权重的单位界]\label{lem:lambdaunit}
+对与偶数 $x$ 互素的无平方因子正整数 $d$，令
+$f(d)=\prod_{p\mid d}(p-2)$，$g(d)=1/\varphi(d)$，
+并定义
+\[
+ A(U;b)=\sum_{\substack{k\le U\\(k,b)=1}}\frac{\mu^2(k)}{f(k)},
+ \qquad
+ \lambda_d=\frac{\mu(d)}{f(d)g(d)}
+ \frac{A(R/d;xd)}{A(R;x)}
+ \quad(d\le R).
+\]
+本节只在 $b$ 为 $x$ 或 $xd$ 时使用 $A(U;b)$。
+因此和式中的 $k$ 必为奇数；约定 $k$ 非平方自由时该项为零，
+$U<1$ 时和为空，且 $f(1)=g(1)=1$。
+由于 $x$ 偶且 $(d,x)=1$，所有实际出现的 $f(d)$ 均为正。
+其他 $d$ 令 $\lambda_d=0$。则 $\lambda_1=1$，
+且 $|\lambda_d|\le1$。
+\end{cllemma}
+\begin{proof}
+对与 $x$ 互素的平方自由 $d\le R$，只对平方自由的 $k$ 按 $t=(k,d)$ 分解，
+$k=tj$ 且 $(j,xd)=1$。于是
+\[
+ A(R;x)=\sum_{t\mid d}\frac1{f(t)}A(R/t;xd)
+ \ge A(R/d;xd)\prod_{p\mid d}\left(1+\frac1{p-2}\right).
+\]
+右端乘积为 $1/(f(d)g(d))$，分母 $A(R;x)\ge1$。
+代入即得权重界。
+\end{proof}
+
+\begin{cllemma}[最小公倍数的有序重数]\label{lem:lcmweight}
+令 $d$ 无平方因子，$\omega(d)$ 为互异素因子数。
+满足 $\ChenLcm(d_1,d_2)=d$ 的正整数有序对恰有 $3^{\omega(d)}$ 个。
+故
+\[
+ c_d=\sum_{\ChenLcm(d_1,d_2)=d}\lambda_{d_1}\lambda_{d_2}
+ \quad\Longrightarrow\quad |c_d|\le 3^{\omega(d)}.
+\]
+非零 $c_d$ 仅在无平方因子、$(d,x)=1$、$d\le D$ 的情形出现。
+\end{cllemma}
+\begin{proof}
+每个素因子在 $(d_1,d_2)$ 中的出现模式仅有
+$(1,0),(0,1),(1,1)$ 三种，且独立。
+最后由 $\ChenLcm(d_1,d_2)\le d_1d_2\le R^2$ 及权重单位界得出。
+\end{proof}
+
+设 $P=\prod_{p\le x^{1/4}}p$，定义
+\[
+ M_\Phi=\sum_{\mathcal T}\sum_{(x-p_1p_2n,P)=1}w_{p_1,p_2}(n),
+\quad
+ N_d=\sum_{\mathcal T}\sum_{p_1p_2n\equiv x\pmod d}w_{p_1,p_2}(n).
+\]
+\begin{clprop}[公式(5)的有限平方筛]\label{prop:chen5}
+有 $M_\Phi\le\sum_{d\le D}c_d N_d$。
+\end{clprop}
+\begin{proof}
+所有非零权重支持在 $d\mid P$，且 $\lambda_1=1$。
+对满足 $(x-p_1p_2n,P)=1$ 的项，筛权重除 $d=1$ 外均消失，平方为1；
+其余项的平方非负。逐项乘以非负 $w$ 并求和，展开平方，按最小公倍数合并即得。
+\end{proof}
+记 $W=\sum_{\mathcal T,n}w_{p_1,p_2}(n)$，并令
+\[
+ E_d=\sum_{\mathcal T,n:(p_1p_2n,d)>1}w_{p_1,p_2}(n).
+\]
+\begin{cllemma}[公式(6)的精确正交分解]\label{lem:chen6}
+当 $(d,x)=1$ 时，
+\[
+ N_d=\frac{W-E_d}{\varphi(d)}+
+ \frac1{\varphi(d)}
+ \sum_{\substack{\chi\bmod d\\\chi\ne\chi_0}}\bar\chi(x)
+ \sum_{\mathcal T,n}w_{p_1,p_2}(n)\chi(p_1p_2n).
+\]
+\end{cllemma}
+\begin{proof}
+同余成立的项必为单位元；非单位元在所有特征下取零。
+在单位群上用有限特征正交性展开同余指示函数，主特征贡献即
+$W-E_d$。故所有特征项均带相同的 $1/\varphi(d)$ 因子。
+\end{proof}
+第三方转录的公式(6)中间一行非主特征和似乎缺少该因子，下一行积分式又出现此因子。
+本书采用由正交性严格推出的归一化，原刊影像待校。
+\begin{cllemma}[轮廓积分的绝对收敛接口]\label{lem:perron}
+令 $a=(\log x)^{11/10}$，$m=\lfloor\log x\rfloor+1$，
+$K(s)=1/(s(1+s/a)^m)$。对任意模 $d$ 的特征 $\chi$，
+\[
+ \sum_n\Lambda(n)\chi(n)\Phi_x(Y/n)
+ =-\frac1{2\pi i}\int_{2-i\infty}^{2+i\infty}
+ Y^s K(s)\frac{L'}{L}(s,\chi)\,ds .
+\]
+\end{cllemma}
+\begin{proof}
+在 $\Re s=2$ 上，绝对收敛的 Euler 乘积及逐项求导给出
+$-L'/L(s,\chi)=\sum_n\Lambda(n)\chi(n)n^{-s}$。
+具体地，$\sum_n\Lambda(n)n^{-2}\le\sum_{n\ge2}\log(n)n^{-2}<\infty$，
+而 $\int_{\mathbb R}|K(2+it)|dt<\infty$，
+所以绝对可积性允许交换和与积分。
+对每个 $n$ 用引理 \ref{lem:gamma} 即得等式。
+\end{proof}
+由此已获得平滑权重下公式(5)、(6)的独立严格版本。
+原文从未平滑权到平滑权的窄边界误差将在后文以二维筛独立控制，不能仅凭
+$\Phi_x(y)\to1$ 将其记为 $O(x/\log^{2.01}x)$。
+ 
+\section{引理5：非既约类与非本原特征的误差}
+\begin{cllemma}[除数权重的幂次吸收]\label{lem:weightgrowth}
+对任意 $\eta>0$，有
+\[
+ \frac{3^{\omega(d)}}{\varphi(d)}\ll_\eta d^{-1+\eta},
+ \qquad \tau(h)\ll_\eta h^\eta\quad(h\ge1),
+\]
+其中 $\tau(h)$ 为正因子个数。
+\end{cllemma}
+\begin{proof}
+第一式由 $d/\varphi(d)=\prod_{p\mid d}p/(p-1)$，
+每个局部乘子 $3p/(p-1)\le6$。
+对充分大的素数，$6\le p^\eta$；其余有限素数贡献常数。
+第二式利用 $\tau(h)=\prod_{p^j\Vert h}(j+1)$，
+对 $p^\eta\ge2$ 有 $j+1\le 2^j\le p^{\eta j}$。
+对其余有限素数，$\sup_{j\ge0}(j+1)p^{-\eta j}<\infty$。
+相乘即得。
+\end{proof}
+\begin{clprop}[主特征非既约项的幂次节省]\label{prop:m3}
+对于上文的权重，有
+\[
+ \sum_{d\le D}\frac{|c_d|}{\varphi(d)}E_d
+ \ll_\eta x^{9/10+\eta}(1+\log x)^3+
+ x^{2/3+\eta}(1+\log x)^2 .
+\]
+\end{clprop}
+\begin{proof}
+由引理 \ref{lem:weightgrowth}，可将权重上界为
+$C_\eta x^\eta/d$。若 $p_1\mid d$ 或 $p_2\mid d$，
+则该对全部 $n$ 的权重和至多 $Y$，而
+$\sum_{d\le D,p\mid d}1/d\le(1+\log D)/p$。
+利用 $p_1,p_2>z$ 及引理 \ref{lem:pairs}，得第一项。
+剩余情形须有 $n=p^j$、$p\mid d$，因为 $\Lambda$ 仅支持素数幂。
+对固定 $p\mid d$，由于 $j\log p<\log Y$，
+$\sum_{p^j<Y}\log p/\log Y\le1$，
+故每对素数的剩余损失至多 $\omega(d)$。
+交换有限和，有
+\[
+ \sum_{d\le D}\frac{\omega(d)}d
+ =\sum_{p\le D}\frac1p\sum_{k\le D/p}\frac1k
+ \le(1+\log D)^2.
+\]
+再用引理 \ref{lem:pairs} 的素数对数量界，得到第二项。
+这里已保留素数幂权重，且并集上界即使重复计入也只会增大非负误差。
+\end{proof}
+
+\begin{cllemma}[非本原特征的 Euler 修正]\label{lem:eulerrepair}
+设 $\chi\bmod d$ 由模 $l\mid d$ 的原特征 $\chi^*$ 诱导，
+$d$ 无平方因子。则在 $\Re s>1$，
+\[
+ \frac{L'}{L}(s,\chi)=\frac{L'}{L}(s,\chi^*)
+ +\sum_{p\mid d/l}\log p
+   \sum_{j\ge1}\frac{\chi^*(p)^j}{p^{js}}.
+\]
+\end{cllemma}
+\begin{proof}
+Euler 乘积给出
+$L(s,\chi)=L(s,\chi^*)\prod_{p\mid d/l}(1-\chi^*(p)p^{-s})$。
+因子不为零且绝对收敛，取对数导数；对每个局部因子以几何级数展开即得。
+\end{proof}
+\begin{cllemma}[最大公因数的调和和]\label{lem:gcdharm}
+对整数 $h\ge1$ 及 $D\ge1$，
+\[
+ \sum_{l\le D}\frac{(h,l)}l\le\tau(h)(1+\log D).
+\]
+\end{cllemma}
+\begin{proof}
+由 $(h,l)\le\sum_{b\mid(h,l)}b$，交换有限和，得上界
+$\sum_{b\mid h,b\le D}\sum_{j\le D/b}1/j$，即得结论。
+\end{proof}
+
+\begin{clprop}[诱导特征的 Euler 修正总误差]\label{prop:m5}
+在上述平方筛和轮廓归约中，将非主特征的 $L'/L$ 替换为其原特征的 $L'/L$ 时，所产生的总误差绝对值
+\[
+ \ll_\eta x^{2/3+2\eta}(1+\log x)^3
+ \qquad(\eta>0).
+\]
+\end{clprop}
+\begin{proof}
+写 $d=lk$，其中 $l>1$ 是导体，$(l,k)=1$。
+非主特征恰对应这些真或非真导体上的原特征；
+模 $d$ 的特征值在 $(p_1p_2,d)>1$ 时为零，保留该限制。
+利用引理 \ref{lem:eulerrepair}、\ref{lem:perron} 的绝对收敛交换及平滑反演，
+Euler 修正的绝对值至多
+\[
+ \sum_{lk\le D}\frac{|c_{lk}|}{\varphi(lk)}
+ \sum_{\mathcal T}
+ \sum_{\substack{p\mid k\\j\ge1,\ p^j<Y}}
+ \frac{\log p}{\log Y}
+ \left|\sum_{\chi^*\bmod l}^{*}
+ \bar\chi^*(x)\chi^*(p_1p_2p^j)\right|,
+\]
+其中仅取原来的无平方因子、与 $x$ 互素、单位元条件。
+因 $\Phi_x(Y/p^j)\le1$ 且在 $p^j\ge Y$ 时为零，已省去其因子。
+由引理 \ref{lem:primitive}，内层特征和不超过
+$(x-p_1p_2p^j,l)$（取 $x$ 在模 $l$ 下逆元并用最大公因数不变性）。
+注意 $h=x-p_1p_2p^j$ 严格为正，且不超过 $x$；
+这一点使除数界可用。
+由引理 \ref{lem:weightgrowth}，权重可上界为
+$C_\eta x^\eta/(lk)$，保留比值 $\log p/\log Y$，不以1替代。
+对 $l$ 用引理 \ref{lem:gcdharm} 及 $\tau(h)\ll_\eta x^\eta$；
+对 $k$ 用 $\sum_{k\le D,p\mid k}k^{-1}\le(1+\log D)/p$。
+至此可放宽已不再需要的限制，得到
+\[
+ \ll_\eta x^{2\eta}(1+\log D)^2
+ \sum_{\mathcal T}\sum_{p<Y}\frac1p
+ \sum_{\substack{j\ge1\\p^j<Y}}\frac{\log p}{\log Y}.
+\]
+最内层和不超过1；因此只需调和和
+$\sum_{p<Y}p^{-1}\le1+\log Y\le1+\log x$。
+由引理 \ref{lem:pairs}，所得界为
+$O_\eta(x^{2/3+2\eta}(1+\log x)^3)$。
+这一步无需再用一个 $x^\eta$ 吸收对数，也不依赖额外的素数分布定理。
+\end{proof}
+上述两个误差均有固定幂次节省（取充分小的 $\eta$），因而是
+$o(x/\log^{2.01}x)$。这独立完成了第三方转录中公式(8)、(9)至(11)
+所涉及的两类修正的相应数学接口，未声称与原刊的每个隐常数相同。
+下一节补齐窄边界误差；原特征主余项 $M_2$ 仍须进一步证明。
+
+
+\section{引理5：窄边界的二维上界筛}
+本节使用经典 Mertens 乘积定理作为外引输入，补齐从未平滑权到平滑权的误差。先证明适用于任意实区间的有限筛优化，再证明其主项下界；这与第三方转录的原始论证路线未必逐行相同。
+
+\begin{cllemma}[二维筛的有限优化]\label{lem:dimtwo}
+令 $\mathcal P_0$ 为有限奇素数集合，每个 $p\in\mathcal P_0$ 禁止两个不同的剩余类。记 $g(p)=2/p$，$f(p)=(1-g(p))/g(p)$，将二者乘性延拓至无平方因子整数。设
+\[
+ G(R)=\sum_{\substack{d\le R\\d\mid\prod_{p\in\mathcal P_0}p}}
+             \frac1{f(d)} .
+\]
+对长度 $h$ 的任意实区间 $I$，其中避开全部禁止类的整数数目不超过
+\[
+ h/G(R)+O(R^4) \qquad(R\ge1).
+\]
+隐常数绝对，与剩余类及区间位置无关。
+\end{cllemma}
+\begin{proof}
+设 $\rho(d)=2^{\omega(d)}$，由中国剩余定理，同时落入 $d$ 的每个禁止类集合的整数数目为 $h g(d)+O(\rho(d))$。
+记 $\mathcal D$ 为 $G(R)$ 的支集，选实权重 $\lambda_d$ 支持在 $\mathcal D$ 上，$\lambda_1=1$。
+平方上界筛给出主项 $h\mathcal Q$ 与误差
+$O(\sum_{d,e\in\mathcal D}|\lambda_d\lambda_e|\rho([d,e]))$，
+其中 $\mathcal Q=\sum_{d,e}\lambda_d\lambda_e g([d,e])$。
+由 $g([d,e])=g(d)g(e)/g((d,e))$ 及
+$1/g(k)=\sum_{r\mid k}f(r)$，得精确对角化
+\[
+ \mathcal Q=\sum_{r\in\mathcal D} f(r)y_r^2,
+ \qquad y_r=\sum_{\substack{d\in\mathcal D\\r\mid d}}\lambda_dg(d).
+\]
+因 $\mathcal D$ 对因子封闭，Möbius 反演成立，$\lambda_1=\sum_r\mu(r)y_r$。
+Cauchy--Schwarz 给出 $\mathcal Q\ge1/G(R)$，
+且选 $y_r=\mu(r)/(f(r)G(R))$ 恰达到等号。
+反演得
+\[
+ \lambda_d=\frac{\mu(d)}{g(d)f(d)G(R)}
+ \sum_{\substack{k\le R/d\\(k,d)=1\\k\mid\prod_{p\in\mathcal P_0}p}}\frac1{f(k)}.
+\]
+按与 $d$ 的最大公因数分解 $G(R)$，与引理 \ref{lem:lambdaunit} 相同地得到
+$|\lambda_d|\le1$，因为 $\prod_{p\mid d}(1+1/f(p))=1/(g(d)f(d))$。
+误差至多 $O(R^4)$：有至多 $R^2$ 个有序对，且
+$\rho([d,e])\le[d,e]\le R^2$。代入得证。
+\end{proof}
+
+\begin{cllemma}[坏素因子下的筛质量下界]\label{lem:dimmass}
+固定 $c>0$，令 $R=x^c$。存在绝对常数 $\kappa\in(0,1)$，
+使 $w=R^\kappa$ 时，对任意整数 $1\le b\le x^3$，
+取 $\mathcal P_0=\{p:3\le p\le w,\ p\nmid b\}$，
+有
+\[
+ G(R)\gg_c \frac{(\log x)^2}{(1+\log\log x)^2}.
+\]
+此处依赖 Mertens 乘积定理。
+\end{cllemma}
+\begin{proof}
+令 $J=\prod_{p\in\mathcal P_0}(1+1/f(p))$。
+在所有 $\mathcal P_0$ 素因子生成的无平方因子整数上，
+以 $(J f(d))^{-1}$ 为概率质量。每个 $p$ 独立被选中的概率为
+$1/(1+f(p))=2/p$，故 $\mathbb E\log d=2\sum_{p\in\mathcal P_0}\log p/p$。
+Mertens 乘积定理与 $\sum_p p^{-2}<\infty$ 蕴含
+$\sum_{p\le u}p^{-1}=\log\log u+O(1)$（$u\ge3$）。
+将区间按 $w,w^{1/2},w^{1/4},\ldots$ 分层，每层素数倒数和一致有界，
+得到 $\sum_{p\le w}\log p/p\ll\log w$。
+取绝对小的 $\kappa$，使 $\mathbb E\log d\le\tfrac12\log R$。
+Markov 不等式给出 $G(R)\ge J/2$。
+
+对所有奇素数，$1-2/p=(1-1/p)^2(1-1/(p-1)^2)$，
+第二因子之积收敛至正数，所以
+$\prod_{3\le p\le w}(1-2/p)^{-1}\gg(\log w)^2$。
+删去整除 $b$ 的素数后，损失因子至多
+$\prod_{p\mid b,\ p>2}(1-2/p)^{-1}$。
+令 $L=\log x$，对 $p\le L^2$ 的部分再用同一乘积估计，
+至多 $O((1+\log L)^2)$。
+对 $p>L^2$ 的部分，因 $\omega(b)\le3L/\log2$，
+其对数至多 $O(L/L^2)$，故一致有界。
+由 $\log w=c\kappa\log x$ 即得结论。
+\end{proof}
+
+\begin{clprop}[平滑窄边界的对数节省]\label{prop:boundary}
+取 $L=\log x$、$\delta=2L^{-1/10}$，
+并保持引理 \ref{lem:pairs} 的素数对及 $Y$。
+定义未平滑量（以下 $n$ 均为正整数；若 $n=Y$ 恰为整数，则补数为零，因 $(0,P)=P>1$ 而不计入）
+\[
+ M=\sum_{\mathcal T}\frac1{\log Y}
+ \sum_{\substack{n\le Y\\(x-p_1p_2n,P)=1}}\Lambda(n).
+\]
+则在 Mertens 乘积定理下，
+\[
+ 0\le M-M_\Phi=o(x/L^{2.01}).
+\]
+\end{clprop}
+\begin{proof}
+在 $n\le Ye^{-\delta}$ 时，引理 \ref{lem:gammatail} 给出
+$1-\Phi_x(Y/n)\le x^{-1/10}$；
+权重 $\Lambda(n)/\log Y\le1$，由引理 \ref{lem:pairs}，
+总损失 $O(x^{9/10}(1+L)^2)$。
+
+其余只需考察长度 $h=Y(1-e^{-\delta})\le\delta Y$ 的区间
+$(Ye^{-\delta},Y]$。先排除高次素数幂 $p^j$（$j\ge2$）。
+每对素数的高次幂个数至多
+$\sum_{2\le j\le L/\log2}Y^{1/j}\ll L\sqrt Y$。
+忽略素性并以积分比较求和，有
+\[
+ \sum_{\mathcal T}\sqrt Y\le
+ \sqrt x\sum_{u\le x^{1/3}}u^{-1/2}
+ \sum_{v\le\sqrt{x/u}}v^{-1/2}\ll x^{5/6},
+\]
+故此部分为 $O(Lx^{5/6})$。
+
+对剩余素数 $n$，另取二维辅助筛水平 $R_0=x^{1/100}$、$w=R_0^\kappa$，与本章原平方筛水平 $R$ 区分。
+因 $Y\ge x^{1/3}$ 且 $Ye^{-\delta}>w$（充分大时），
+$n$ 不被任何 $p\le w$ 整除。
+令 $b=2xp_1p_2$，则 $b\le x^3$（充分大时）。
+对每个 $p\in\mathcal P_0$，
+$n\equiv0$ 和 $n\equiv x(p_1p_2)^{-1}\pmod p$
+是两个不同的禁止类；后者由 $(x-p_1p_2n,P)=1$ 排除。
+引理 \ref{lem:dimtwo}、\ref{lem:dimmass} 给出每对素数的边界计数
+\[
+ \ll \delta Y\frac{(1+\log L)^2}{L^2}+R_0^4 .
+\]
+这里需要较引理 \ref{lem:pairs} 更强的求和：
+由 Mertens 素数倒数和，在固定幂区间
+$(x^{1/10},x^{1/3}]$、$(x^{1/3},x^{1/2}]$ 上的倒数和均为 $O(1)$，
+故 $\sum_{\mathcal T}Y=O(x)$。
+再用 $\#\mathcal T\ll x^{2/3}$，全边界贡献至多
+\[
+ O\big(xL^{-2.1}(1+\log L)^2+x^{2/3+1/25}\big).
+\]
+由于 $L^{-0.09}(1+\log L)^2\to0$，该界及之前两个损失
+皆为 $o(x/L^{2.01})$。证毕。
+\end{proof}
+
+\begin{clprop}[引理5的平滑归约闭合]\label{prop:lemma5close}
+令 $\Omega_3=\Omega_3(x)$ 为参照第三方转录定义的三素数计数（区别于第一章按重数计素因子的函数 $\Omega(a)$），即
+对 $(p_1,p_2)\in\mathcal T$、素数 $p_3\le Y$，
+计入满足 $(x-p_1p_2p_3,P)=1$ 的三元组（不要求 $p_3\ge p_2$）。
+令 $M_1=W\sum_{d\le D}c_d/\varphi(d)$。
+记
+\[
+ \begin{aligned}
+ J_\xi(Y)&=-\frac1{2\pi i}\int_{(2)}Y^sK(s)
+                         \frac{L'}{L}(s,\xi)\,ds,\\
+ \mathcal R&=\left|
+ \sum_{\substack{d\le D\\(d,x)=1}}\frac{c_d}{\varphi(d)}
+ \sum_{\substack{l\mid d\\l>1}}
+ \sum_{\xi\bmod l}^{*}\overline{\xi(x)}
+ \sum_{\substack{(p_1,p_2)\in\mathcal T\\(p_1p_2,d)=1}}
+ \frac{\xi(p_1p_2)J_\xi(Y)}{\log Y}
+ \right|.
+ \end{aligned}
+\]
+这里 $J_\xi$ 按引理 \ref{lem:perron} 定义为绝对收敛的积分；
+$\mathcal R$ 是去掉诱导 Euler 修正后整个有符号和的绝对值，
+不是逐个特征绝对值之和。由于 $c_d$ 的支集平方自由，
+导体 $l$ 与 $d/l$ 互素；$l>1$ 恰对应非主特征。
+则在 Mertens 乘积定理下，
+\[
+ \Omega_3\le (M_1+\mathcal R)/(1-\epsilon)
+          +o(x/L^{2.01}).
+\]
+\end{clprop}
+\begin{proof}
+每个 $p_3>Y^{1-\epsilon}$ 的计数项在 $M$ 中的权重至少 $1-\epsilon$。
+小素数 $p_3\le Y^{1-\epsilon}$ 的总数由引理 \ref{lem:pairs}
+控制为 $O_\epsilon(x^{1-\epsilon/3})$。
+于是 $\Omega_3\le M/(1-\epsilon)+O_\epsilon(x^{1-\epsilon/3})$。
+依命题 \ref{prop:boundary}、\ref{prop:chen5} 及引理 \ref{lem:chen6}，
+$M$ 不超过 $M_1+\mathcal R$ 加上非既约和诱导 Euler 修正的绝对误差，
+以及平滑损失。命题 \ref{prop:m3}、\ref{prop:m5} 给出幂次节省，
+取固定充分小 $\eta>0$ 即得。
+\end{proof}
+这一闭合是引理5的独立归约版本；$\mathcal R$ 与原文 $M_2$ 的界
+须通过下节导体分组给出。原刊公式编号及影像校勘仍未完成。
+
+\chapter{导体分组与引理6的误差估计}\label{ch:remainder}
+\section{引理6：右半平面的初始移线}
+\begin{cllemma}[从实部2移至 $1+1/\log x$]\label{lem:rightshift}
+设 $x>e$、$Y>0$，令 $b=1+1/\log x$。
+引理 \ref{lem:perron} 的积分可以从实部2移至实部 $b$。
+\end{cllemma}
+\begin{proof}
+在闭条带 $b\le\Re s\le2$ 内，绝对收敛的 Euler 乘积无零点，
+且 $-L'/L(s,\chi)$ 的绝对值至多
+$\sum_{n\ge2}\log(n)n^{-b}<\infty$。
+核 $K(s)$ 的极点 $0,-a$ 不在条带中。对于固定 $x,Y$，
+$|Y^s|$ 在条带有界，而 $K(\sigma+iT)=O_x(|T|^{-m-1})$
+对 $\sigma\in[b,2]$ 一致成立。
+在矩形边界上用 Cauchy 定理，令 $T\to\infty$，
+两横边积分趋零；两竖线绝对收敛，得到等式。
+\end{proof}
+这里没有跨过 $\Re s=1$，不需要零点自由区域。
+后续若将轮廓移入 $\Re s<1$，则必须独立处理零点、极点以及
+对导体和高度一致的积分估计，不能沿用此右半平面证明。
+
+
+\section{引理6：导体分组与公式(12)、(13)}
+为避免原文轮廓积分中 $2\pi i$ 的归一化混淆，记
+\[
+ F_\chi(Y)=-\frac1{2\pi i}\int_{(b)}Y^s K(s)
+                  \frac{L'}{L}(s,\chi)\,ds,
+ \qquad b=1+1/L,\quad L=\log x .
+\]
+由引理 \ref{lem:perron}、\ref{lem:rightshift}，它等于相应平滑 von Mangoldt 和，也等于命题 \ref{prop:lemma5close} 中的 $J_\chi(Y)$。对 $m\ge1$ 定义
+\[
+ U_{\chi,m}=\sum_{\substack{(p_1,p_2)\in\mathcal T\\(p_1p_2,m)=1}}
+          \frac{\chi(p_1p_2)F_\chi(Y)}{\log Y},
+ \qquad
+ N_m=\sum_{\substack{1<l\le D\\(l,x)=1}}\frac{\mu^2(l)3^{\omega(l)}}l
+        \left|\sum_{\chi\bmod l}^*\bar\chi(x)U_{\chi,m}\right|.
+\]
+与转录中 $N_m$ 的常数归一化可能有固定差异；这里全部量按本书定义。
+
+\begin{cllemma}[筛权重的对数平均]\label{lem:weightavg}
+对 $D\ge2$，
+\[
+ \sum_{d\le D}\frac{\mu^2(d)3^{\omega(d)}}{\varphi(d)}
+ \ll (1+\log D)^4 .
+\]
+\end{cllemma}
+\begin{proof}
+对无平方因子 $d$，$3^{\omega(d)}=d_3(d)$，其中 $d_3$ 为三元有序因子数。
+由引理 \ref{lem:totient}，$d/\varphi(d)\le2(1+\log D)$；
+而 $\sum_{d\le D}d_3(d)/d\le(\sum_{j\le D}1/j)^3$。
+舍去无平方因子限制即得。
+\end{proof}
+
+\begin{clprop}[导体外层归约]\label{prop:conductor}
+命题 \ref{prop:lemma5close} 中的 $\mathcal R$ 满足
+\[
+ \mathcal R\ll (1+\log x)^5\max_{1\le m\le D}N_m.
+\]
+\end{clprop}
+\begin{proof}
+依最小公倍数重数界及非主特征的导体唯一性，写 $d=lm$，
+$l>1$，$(l,m)=1$。原特征在非单位元取零，故原条件
+$(p_1p_2,d)=1$ 可在 $U_{\chi,m}$ 中只保留 $(p_1p_2,m)=1$。
+对每个 $d$，先按导体分组，再对导体使用三角不等式。
+由于 $d$ 无平方因子，$\varphi(lm)=\varphi(l)\varphi(m)$，
+$3^{\omega(lm)}=3^{\omega(l)}3^{\omega(m)}$，
+故
+\[
+ \mathcal R\le\sum_{m\le D}\frac{\mu^2(m)3^{\omega(m)}}{\varphi(m)}
+ \sum_{\substack{1<l\le D/m\\(l,xm)=1}}
+ \frac{\mu^2(l)3^{\omega(l)}}{\varphi(l)}
+ \left|\sum_{\chi\bmod l}^*\bar\chi(x)U_{\chi,m}\right|.
+\]
+用引理 \ref{lem:totient} 将内层分母 $\varphi(l)$ 改为 $l$，
+损失 $O(1+\log x)$；放宽 $l$ 的限制后以内层 $N_m$ 控制。
+再用引理 \ref{lem:weightavg} 即得。
+\end{proof}
+这给出与原式(12)的 $\log^6 x$ 同样足够且略强的归约。
+这里必须保留 $m=1$ 的可能性，否则会漏掉本身已是原特征的模数。
+
+\begin{cllemma}[双层分块的精确覆盖]\label{lem:blockcover}
+令 $V=L^{100}$，$T_0=x^{13/30}$。对充分大 $x$，按导体
+$l\le V$ 与 $2^{j-1}V<l\le2^jV$（$j\ge1$），
+按乘积 $2^kT_0<p_1p_2\le2^{k+1}T_0$（$k\ge0$）分块，
+同时保留原约束 $l\le D$ 与 $(p_1,p_2)\in\mathcal T$。
+若 $N_m^{(j,k)}$ 由上述限制定义，则
+\[
+ N_m\le\sum_{j,k} N_m^{(j,k)},
+ \qquad \#\{(j,k):\text{可能非空}\}=O(L^2).
+\]
+\end{cllemma}
+\begin{proof}
+由本章采用的固定 $0<\epsilon<1/10$，$D=x^{1/2-\epsilon}>L^{100}$ 对充分大的 $x$ 成立。由 $p_1>x^{1/10}$、$p_2>x^{1/3}$ 及 $p_1p_2\le x^{2/3}$，
+乘积严格大于 $T_0$ 且不超过 $x^{2/3}$。
+半开区间唯一覆盖全部乘积，至多 $1+7L/(30\log2)$ 个（取上整也可）。
+导体块同样唯一覆盖且有 $O(L)$ 个。仅对内层素数对之和使用三角不等式，
+外层权重非负，得结论。末块必须截断至 $D$，避免改变原集合。
+\end{proof}
+因此只要每个非空块有一致的 $O(x/L^{20})$ 界，
+就可推出 $\mathcal R=O(x/L^{13})$，足以满足引理6。
+后续各节将给出满足该目标的块估计。
+
+\section{引理6：截断逆级数与公式(14)、(15)、(16)}
+设 $H$ 为整数且 $1\le H\le x$，记
+\[
+ S_H(s,\chi)=\sum_{n\le H}\frac{\mu(n)\chi(n)}{n^s},
+ \qquad A_H(s,\chi)=\sum_{n\le H}\frac{\chi(n)}{n^s}.
+\]
+本节的 $D_0,Q_0$ 是导体块的边界，取整数
+$1\le D_0<Q_0\le x$，并排除模数1。
+\begin{cllemma}[截断逆级数的消去]\label{lem:mobcut}
+有
+\[
+ 1-A_H(s,\chi)S_H(s,\chi)=\sum_{H<n\le H^2}c_H(n)\chi(n)n^{-s},
+ \quad |c_H(n)|\le\tau(n).
+\]
+\end{cllemma}
+\begin{proof}
+有限乘积的系数为 $\sum_{d\mid n,\ d\le H,\ n/d\le H}\mu(d)$。
+当 $n\le H$ 时，限制自动成立；该系数在 $n=1$ 为1，
+在其他 $n\le H$ 时为0。$n>H^2$ 没有任何项。
+其余系数绝对值不超过因子数。由此得证。
+\end{proof}
+
+\begin{cllemma}[除数平方的未加权估计]\label{lem:tauunweighted}
+对 $T\ge1$，
+$\sum_{n\le T}\tau(n)^2\le T(1+\log T)^3$。
+\end{cllemma}
+\begin{proof}
+由引理 \ref{lem:divisor4} 的逐点不等式 $\tau(n)^2\le d_4(n)$，
+右侧可用 $\sum_{abc\le T}\lfloor T/(abc)\rfloor$ 控制，
+再放宽 $a,b,c\le T$ 即得。
+\end{proof}
+
+\begin{clprop}[公式(14)的独立均方估计]\label{prop:inversemean}
+对 $s=b+i\nu$，$b=1+1/L$，有
+\[
+ \begin{split}
+ &\sum_{D_0<q\le Q_0}\frac1{\varphi(q)}
+       \sum_\chi^*|1-L(s,\chi)S_H(s,\chi)|^2\\
+ &\qquad\ll (1+L)^5
+ \left(\frac{Q_0}{H}+\frac1{D_0}+
+                         \frac{|s|^2Q_0^2}{H^2}\right).
+ \end{split}
+\]
+\end{clprop}
+\begin{proof}
+由引理 \ref{lem:ltruncate}，$|L-A_H|\ll |s|\sqrt q(1+\log q)/H$，
+且 $|S_H|\le1+\log H$。
+对 $q$ 的原特征数用 $\varphi(q)$ 控制，余项均方和
+$O(|s|^2 Q_0^2(1+L)^4/H^2)$。
+另一部分用引理 \ref{lem:mobcut} 按 $(B,2B]$ 分块，
+$B=2^jH$，保留 $n\le H^2$；块数 $O(1+\log H)$。
+对每块应用命题 \ref{prop:dyadic}，由引理 \ref{lem:tauunweighted}，
+得到 $(Q_0/B+1/D_0)O((1+L)^3)$。
+设非空块数为 $J\ll1+\log H$。
+对每个特征先用 $|\sum_j V_j|^2\le J\sum_j|V_j|^2$，
+然后对正测度求和；由 $\sum_j B^{-1}\le2/H$，
+得到 $O(J(1+L)^3(Q_0/H+J/D_0))$。
+由于 $J\ll1+L$，该项不超过
+$O((1+L)^5(Q_0/H+1/D_0))$。
+最后与截断误差用 $|A+B|^2\le2(|A|^2+|B|^2)$ 合并，
+即得所述界。
+$H=1$ 时有限系数部分为空，仍由余项估计覆盖。
+\end{proof}
+
+\begin{clprop}[公式(15)的截断逆级数四次矩]\label{prop:inversefourth}
+对 $\Re s\ge1/2$，
+\[
+ \sum_{D_0<q\le Q_0}\frac1{\varphi(q)}
+       \sum_\chi^*|S_H(s,\chi)|^4
+ \ll (Q_0+H^2/D_0)(1+\log H)^4.
+\]
+\end{clprop}
+\begin{proof}
+将 $S_H$ 平方展开，系数为
+$\sum_{uv=n,\ u,v\le H}\mu(u)\mu(v)$ 乘 $n^{-s}$，
+其模平方至多 $\tau(n)^2/n$。
+应用命题 \ref{prop:dyadic} 及引理 \ref{lem:divisor4}。
+\end{proof}
+在 $\Re s>1$，Euler 乘积无零点；直接相乘有
+\begin{equation}\label{eq:split16}
+ L'/L=(L'/L)(1-LS_H)+L'S_H.
+\end{equation}
+第二项 $L'S_H$ 全纯于 $\Re s>0$（对模数大于1的原特征）。
+因此它可以单独向左移线而不要求原特征零点自由；
+第一项仍留在绝对收敛区。这是公式(16)在轮廓分析中的逻辑分工。
+
+\section{引理6：公式(17)的核估计与安全移线}
+\begin{cllemma}[平滑核的统一多项式矩]\label{lem:kernelmoment}
+令 $a=L^{11/10}$、$m_0=\lfloor L\rfloor+1$、
+$K(s)=1/[s(1+s/a)^{m_0}]$。对固定非负实数 $v,u$，
+当 $L$ 充分大时，
+\[
+ \begin{aligned}
+ &\int_{\mathbb R}|K(\sigma+it)|(1+|t|)^v
+         (1+\log(2+|t|))^u\,dt\\
+ &\qquad\ll_{v,u} L^{(11/10)(v+u+1)}
+ \quad(1/2\le\sigma\le2).
+ \end{aligned}
+\]
+\end{cllemma}
+\begin{proof}
+有 $|s|\ge1/2$ 且
+$|1+s/a|^2=(1+\sigma/a)^2+(t/a)^2\ge1+(t/a)^2$。
+故 $|K(s)|\le2(1+(t/a)^2)^{-m_0/2}$。
+令 $t=az$，用
+$1+a|z|\le(1+a)(1+|z|)$ 及
+$1+\log(2+|t|)\ll1+|t|$。
+取固定整数 $J$ 使 $2J>v+u+1$，
+当 $m_0\ge2J$ 时核由 $2(1+z^2)^{-J}$ 控制，
+变换后所得积分为有限的绝对常数乘 $a(1+a)^{v+u}$。
+\end{proof}
+特别注意：$|1+s/a|\ge1+|s|/a$ 一般不成立，不能把模长的平方和擅自换成线性和。
+此处的矩界虽较粗，但对固定阶数足够，并保留了高度对数。
+ 
+\begin{clprop}[分裂轮廓的无条件移线]\label{prop:splitshift}
+对模 $q>1$ 的原特征与固定 $x,H,Y$，
+式 \ref{eq:split16} 的第一项留在 $\Re s=b$，
+第二项的积分可移至 $\beta=1/2+1/L$。
+\end{clprop}
+\begin{proof}
+当 $L>2$ 时 $1/2<\beta<b<2$。
+由引理 \ref{lem:ltruncate}，取 $H=1$ 可知 $L(s,\chi)$
+在任意固定正实部下界的垂直条带内至多按 $O_{q}(1+|s|)$ 增长。
+对 $L'$ 在条带邻域取固定小半径使用 Cauchy 公式，
+同样得到 $O_q(1+|s|)$ 增长。
+$S_H$ 为有限多项式，在此条带绝对值一致有界。
+第二项 $Y^s K(s)L'S_H$ 在闭条带邻域全纯，
+核以 $O_x(|t|^{-m_0-1})$ 衰减，故两横边积分趋零，
+两竖线绝对收敛。矩形 Cauchy 定理即给出移线。
+第一项只需在 $b>1$ 上用绝对收敛，不跨过零点。
+\end{proof}
+公式(17)的转录出现 $x^{3/2}$，而将 $x^s$ 移至 $\beta$ 后，
+其模应为 $x^\beta=e\sqrt x$；具体前因子须核对是否有其他尺度被移出。
+本书先使用精确 $Y^s$ 与上述核，不照抄未经核验的幂次。
+至此公式(12)至(16)与分裂移线的主要接口已建立，
+下面继续给出 Hölder 估计、截断长度及小导体的替代路线。
+
+
+\section{引理6：公式(18)及大导体块的矩界}
+\begin{cllemma}[筛权重的次幂增长]\label{lem:subpow}
+当 $d$ 充分大时，
+\[
+ 3^{\omega(d)}\le\exp\left(\frac{3\log d}{\log\log d}\right).
+\]
+\end{cllemma}
+\begin{proof}
+令 $k=\omega(d)$。将不同素因子递增排列，第 $j$ 个至少为 $j+1$，
+故 $d\ge k!$，从积分比较得 $\log d\ge k\log k-k$。
+写 $u=\log d$。若 $k>2u/\log u$，则充分大 $u$ 时，
+$k(\log k-1)>u$，矛盾。因此 $k\le2u/\log u$，
+而 $2\log3<3$，得结论。
+\end{proof}
+在导体块 $B<q\le2B$（$B\ge L^{100}$）中，
+设 $W_B=\max_{1\le q\le2B}3^{\omega(q)}$。
+则 $W_B=B^{o(1)}$，特别地充分大时 $W_B\le B^{1/8}$。
+以下所有 $o(1)$ 关于 $L^{100}\le B\le x^{1/2-\epsilon}$ 一致：
+因为 $B$ 的下界趋于无穷。末块仍截断至 $D=x^{1/2-\epsilon}$。
+
+固定乘积块 $T<p_1p_2\le2T$，其中 $x^{13/30}\le T\le x^{2/3}$。
+定义
+\[
+ P_\chi(s)=\sum_{\substack{(p_1,p_2)\in\mathcal T\\
+       T<p_1p_2\le2T,\ (p_1p_2,m)=1}}
+ \frac{\chi(p_1p_2)}{(p_1p_2)^s\log(x/(p_1p_2))}.
+\]
+每个乘积最多对应一个素数对，因为 $p_1<p_2$ 且唯一分解成立；
+因 $\log Y\ge L/3$，其 Dirichlet 系数绝对值不超过 $3/L$。
+记 $\langle F\rangle_B=\sum_{B<q\le\min(2B,D)}
+\varphi(q)^{-1}\sum_\chi^*F(q,\chi)$，这是对有限正测度的积分。
+非整数块边界可取整，$B\ge2$ 时相关大筛常数只改变绝对倍数。
+
+\begin{cllemma}[素数对多项式的二次与四次矩]\label{lem:pairmom}
+令 $b=1+1/L$、$\beta=1/2+1/L$。对任意实数 $t$，
+\[
+ \begin{aligned}
+ \langle |P(b+it)|^2\rangle_B
+ &\ll L^{-2}(B/T+1/B),\\
+ \langle |P(\beta+it)|^2\rangle_B
+ &\ll L^{-2}(B+T/B),\\
+ \langle |P(\beta+it)|^4\rangle_B
+ &\ll B+T^2/B.
+ \end{aligned}
+\]
+\end{cllemma}
+\begin{proof}
+前两式用命题 \ref{prop:dyadic}，系数平方和分别为
+$O(L^{-2}/T)$、$O(L^{-2})$，区间长度 $O(T)$。
+第三式将 $P$ 平方展开，所得系数绝对值至多
+$9L^{-2}\tau(n)n^{-\beta}$；支集在 $n\le4T^2$。
+由引理 \ref{lem:divisor4}，平方和 $O(L^{-4}(1+\log(4T^2))^4)=O(1)$。
+再用二进大筛，即得所述上界。
+\end{proof}
+
+\begin{cllemma}[截断长度的统一选择]\label{lem:hchoice}
+设
+\[
+ H=\left\lceil L^{64} W_B^2\max(B,B^2/T)\right\rceil.
+\]
+则充分大 $x$ 时 $1\le H\le x$，且
+\[
+ W_B^2(B/T+1/B)(B/H+1/B+B^2/H^2)
+ \ll L^{-64}+L^{-75}.
+\]
+\end{cllemma}
+\begin{proof}
+由于 $B\le x^{1/2-\epsilon}$、$T\ge x^{13/30}$，
+$\max(B,B^2/T)\le x^{17/30}$，而 $L^{64}W_B^2=x^{o(1)}$，
+故 $H\le x$。显然 $H\ge B$，
+从而 $B^2/H^2\le B/H$。
+$W_B^2(B/T+1/B)B/H\le2L^{-64}$，分别用
+$H\ge L^{64}W_B^2B$ 和 $H\ge L^{64}W_B^2B^2/T$。
+余下项为 $W_B^2(1/T+1/B^2)$。
+由于 $W_B\le B^{1/8}$、$B\ge L^{100}$、
+$B\le x^{1/2}$、$T\ge x^{13/30}$，
+第一项 $O(x^{-37/120})$，第二项 $\le B^{-7/4}$。
+二者均为 $O(L^{-75})$。
+\end{proof}
+
+\begin{clprop}[大导体块第一项的统一界]\label{prop:blockA}
+在公式 \ref{eq:split16} 中，含 $(L'/L)(1-LS_H)$ 的块积分
+绝对值（先对特征和取绝对值的上界）为 $O_\epsilon(x/L^{20})$。
+\end{clprop}
+\begin{proof}
+在实部 $b$ 上，绝对收敛给出
+$|L'/L|\le\sum_{n\ge2}\log(n)n^{-b}=O(L^2)$，
+后者由积分比较（或按 $e^j<n\le e^{j+1}$ 分块）得到。
+将 $1/q$ 放宽为 $1/\varphi(q)$，再将权重 $3^{\omega(q)}$
+以 $W_B$ 控制。对有限测度用 Cauchy--Schwarz，
+引理 \ref{lem:pairmom} 与命题 \ref{prop:inversemean} 给出
+\[
+ \langle |P(1-LS_H)|\rangle_B
+ \ll L^{3/2}(1+|t|)
+ \sqrt{(B/T+1/B)(B/H+1/B+B^2/H^2)} .
+\]
+这里 $|b+it|\ll1+|t|$。
+外部 $x^b=ex$，用引理 \ref{lem:kernelmoment} 的 $v=1,u=0$
+估计积分，得到不超过
+\[
+ C xL^6 W_B
+ \sqrt{(B/T+1/B)(B/H+1/B+B^2/H^2)}.
+\]
+引理 \ref{lem:hchoice} 使根号与 $W_B$ 的乘积为 $O(L^{-32})$，故该式为 $O(xL^{-26})$，
+强于目标界。所有估计与 $m$ 无关。
+\end{proof}
+
+\begin{clprop}[大导体块第二项的两种 Hölder 估计]\label{prop:blockB}
+在公式 \ref{eq:split16} 中，含 $L'S_H$ 的块积分同样为
+$O_\epsilon(x/L^{20})$。
+\end{clprop}
+\begin{proof}
+由命题 \ref{prop:splitshift}，移至实部 $\beta$，
+外部因子为 $x^\beta=e\sqrt x$。
+由前文已证导数四次矩（引理 \ref{lem:cauchymoment} 与命题
+\ref{prop:weightedmoment}），
+\[
+ \langle |L'(\beta+it)|^4\rangle_B
+ \ll B L^9(1+|t|)^2(1+\log(2+|t|))^4.
+\]
+取四次方根后，用引理 \ref{lem:kernelmoment} 的
+$v=1/2,u=1$ 积分。以下把全部固定次对数损失统一放宽到 $L^{20}$。
+
+若 $B\le T$，对 $P,S_H,L'$ 依次使用 $2,4,4$ 次矩。
+由引理 \ref{lem:pairmom}、命题 \ref{prop:inversefourth}，
+所得上界至多
+\[
+ C\sqrt x L^{20}W_B
+       (B+T/B)^{1/2}(B^2+H^2)^{1/4}.
+\]
+因 $B\le T$，有 $H\le2L^{64}W_B^2B$。
+于是
+$(B^2+H^2)^{1/4}\ll L^{32}W_B\sqrt B$，
+且 $\sqrt B(B+T/B)^{1/2}=\sqrt{B^2+T}\le B+\sqrt T$。
+故所得上界不超过
+\[
+ C\sqrt x L^{52}W_B^2(B+\sqrt T).
+\]
+若 $B>T$，则交换 $P,S_H$ 的矩次数，取 $4,2,4$。
+大筛给出
+$\langle|S_H(\beta+it)|^2\rangle_B
+ \ll(B+H/B)(1+\log H)$。
+于是该情形的上界至多
+\[
+ C\sqrt x L^{20}W_B
+ (B^2+T^2)^{1/4}(B+H/B)^{1/2}.
+\]
+这里 $B>T$，故 $H=\lceil L^{64}W_B^2 B^2/T\rceil$，
+\[
+ H/B^2\le L^{64}W_B^2/T+1/B^2
+ \ll L^{64}x^{-37/120}+L^{-200}=o(1).
+\]
+上式用 $W_B\le B^{1/8}$、$B\le x^{1/2}$、$T\ge x^{13/30}$。
+因此 $(B^2+T^2)^{1/4}\ll B^{1/2}$ 且
+$(B+H/B)^{1/2}\ll B^{1/2}$，得到
+$O(\sqrt x L^{20}W_B B)$。
+最后令 $\delta_*=\min(\epsilon,1/6)>0$。
+由 $B\le x^{1/2-\epsilon}$、$\sqrt T\le x^{1/3}$，
+有 $\sqrt x(B+\sqrt T)\le2x^{1-\delta_*}$。
+引理 \ref{lem:subpow} 给出一致的 $W_B=x^{o(1)}$；
+固定 $\epsilon$ 后，对充分大 $x$ 有
+$L^{72}W_B^2\ll_\epsilon x^{\delta_*/2}$。
+两个情形都不超过 $O_\epsilon(x^{1-\delta_*/2}L^{-20})$，
+特别得到所需 $O_\epsilon(x/L^{20})$。
+这里的幂次节省依赖固定 $\epsilon$，不宣称对 $\epsilon\downarrow0$ 一致。
+\end{proof}
+以上以统一的 $H$ 及真实积分核替代转录中(19)、(20)的逐项参数，
+给出了满足相同目标的独立大导体证明，而非逐字校勘。
+
+\section{引理6：小导体的 Siegel--Walfisz 路线}
+为避免在整个无限高度条带中误用零点自由区域，
+本书对公式(21)采用经典 Siegel--Walfisz 定理的特征和形式。
+准确外引为 Vaughan 的 \emph{The Bombieri--Vinogradov Theorem}
+第1节第2页式(7)之后明确列出的特征形式\cite{vaughansw}。
+仅使用下述较弱结论：对固定 $A,C>0$，
+当 $q\le(\log u)^A$、$\chi$ 为非主特征时，
+\[
+ \psi(u,\chi)=\sum_{n\le u}\Lambda(n)\chi(n)
+          \ll_{A,C}u(\log u)^{-C}.
+\]
+该定理无条件，但常数及阈值不要求有效；本书未从头重证 Siegel 定理。
+
+\begin{cllemma}[平滑特征和的小导体估计]\label{lem:swsmoothed}
+对任意固定 $C>0$，当 $2\le q\le L^{100}$、
+$\chi$ 为原特征，$x^{1/3}\le Y\le x$ 时，
+\[
+ |F_\chi(Y)|\ll_C Y L^{-C}.
+\]
+\end{cllemma}
+\begin{proof}
+对 $u\le\sqrt Y$，用平凡估计
+$|\psi(u,\chi)|\le u\log(2u)\ll\sqrt Y L$。
+对 $\sqrt Y\le u\le Y$，有 $\log u\ge L/6$，
+充分大时 $L^{100}\le(\log u)^{101}$。
+故上述 Siegel--Walfisz 界给出 $|\psi(u,\chi)|\ll_C Y L^{-C}$。
+前一段也被此界吸收。函数 $u\mapsto\Phi_x(Y/u)$
+在 $[1,Y]$ 单调不增，值在 $[0,1]$，总变差不超过1，
+且在 $Y$ 为零。由离散分部求和（或 Stieltjes 积分），
+$F_\chi(Y)$ 的绝对值不超过 $2\sup_{u\le Y}|\psi(u,\chi)|$。
+这就得到所述一致界。
+\end{proof}
+
+\begin{clprop}[小导体块与总余项闭合]\label{prop:m2close}
+在经典 Mertens 乘积定理和上述 Siegel--Walfisz 定理下，
+对固定 $0<\epsilon<1/10$，
+\[
+ \mathcal R=O_\epsilon(x/L^{13}),
+ \qquad
+ \Omega_3\le\frac{M_1}{1-\epsilon}+o(x/L^{2.01}).
+\]
+\end{clprop}
+\begin{proof}
+对 $q\le L^{100}$，由引理 \ref{lem:swsmoothed}，
+$|U_{\chi,m}|\ll_C L^{-C}\sum_{\mathcal T}Y/\log Y
+\ll_C xL^{-C+1}$，其中甚至使用初等的
+$\sum_{\mathcal T}Y\ll x(1+L)^2$ 即可。
+取 $C=400$，对原特征数用 $\varphi(q)\le q$ 控制，抵消 $N_m$ 的分母 $q$。因 $3^{\omega(q)}\le q^2$（每个素因子至少2），且 $\sum_{q\le L^{100}}q^2\le L^{300}$，小导体块的总损失至多 $O(xL^{-399}L^{300})=O(xL^{-99})$，
+强于 $xL^{-20}$。对大导体块，命题 \ref{prop:blockA}、
+\ref{prop:blockB} 给出一致 $O_\epsilon(xL^{-20})$。
+引理 \ref{lem:blockcover} 的 $O(L^2)$ 块数及命题
+\ref{prop:conductor} 的 $O(L^5)$ 损失，给出第一式。
+再代入命题 \ref{prop:lemma5close} 得第二式。
+\end{proof}
+这里闭合的是本书明确归一化的 $\mathcal R$ 上界以及与原引理6
+同样足够的绝对余项；并未复刻原式(21)的全高度移线，
+也未将第三方转录中的每个符号认定为原刊原式。
+后续主项计算仍依赖引理7、8、9及最终组合接口。
+
+
+\chapter{主项与异常三因子计数：引理7--8}\label{ch:mainterm}
+\section{引理7：公式(22)的精确二次型}
+沿用引理 \ref{lem:lambdaunit} 的 $R=x^{1/4-\epsilon/2}$、$f(d)$、
+$g(d)$、$\lambda_d$，并记 $S=A(R;x)$、$L=\log x$。
+令 $\mathcal D=\{d\le R:\mu^2(d)=1,\ (d,x)=1\}$。
+
+\begin{cllemma}[上三角变换及主项恒等式]\label{lem:chen22}
+对 $r\in\mathcal D$ 有
+\[
+ \sum_{\substack{d\in\mathcal D\\r\mid d}}\lambda_dg(d)
+ =\frac{\mu(r)}{Sf(r)},\qquad
+ \sum_{d,e\in\mathcal D}\frac{\lambda_d\lambda_e}{\varphi(\ChenLcm(d,e))}
+ =\frac1S.
+\]
+\end{cllemma}
+\begin{proof}
+由权重定义及互素时的乘性，
+$\lambda_dg(d)=S^{-1}\sum_{k:dk\in\mathcal D}
+ \mu(dk)\mu(k)/f(dk)$。
+令 $v=dk$，对 $d$ 求和后内和为
+$\sum_{r\mid d\mid v}\mu(v/d)$，除 $v=r$ 外均为零。
+得第一式。对无平方因子 $d,e$，
+\[
+ g([d,e])=g(d)g(e)\sum_{r\mid(d,e)}f(r),
+\]
+因为 $1/g(p)=p-1=1+f(p)$。
+交换有限和，再用第一式，得
+$\sum_{r\in\mathcal D}f(r)(\mu(r)/(Sf(r)))^2=1/S$。
+该等式也说明这些权重实现了有限二次型的极小值：
+对任意支持于 $\mathcal D$ 且 $\lambda_1=1$ 的实权重，
+若 $y_r=\sum_{r\mid d}\lambda_dg(d)$，则
+$\sum_r\mu(r)y_r=1$，Cauchy--Schwarz 给出
+$\sum_rf(r)y_r^2\ge1/S$。
+\end{proof}
+
+\begin{cllemma}[平方自由欧拉和的下界]\label{lem:totientsum}
+对整数 $k\ge1$、实数 $U\ge1$，
+\[
+ V_k(U)=\sum_{\substack{n\le U\\(n,k)=1}}\frac{\mu^2(n)}{\varphi(n)}
+ \ge\frac{\varphi(k)}k\log U.
+\]
+\end{cllemma}
+\begin{proof}
+将所有 $n\le U$ 按其根基 $\operatorname{rad}(n)$ 分组。
+对平方自由 $d$，所有根基为 $d$ 的正整数的倒数和为
+$\prod_{p\mid d}\sum_{j\ge1}p^{-j}=1/\varphi(d)$
+（$d=1$ 时含整数1）。
+故 $V_1(U)\ge\sum_{n\le U}1/n\ge\log U$。
+另一方面，按 $d=(n,k)$ 分组并利用平方自由性，
+\[
+ V_1(U)=\sum_{\substack{d\mid k\\d\le U}}
+ \frac{\mu^2(d)}{\varphi(d)}V_k(U/d)
+ \le V_k(U)\prod_{p\mid k}(1+1/(p-1))
+ =V_k(U)k/\varphi(k).
+\]
+两式合并得结论。
+\end{proof}
+
+\begin{clprop}[筛质量的统一主项下界]\label{prop:mainmass}
+可取绝对常数 $C=12$，使对正偶数 $x$、$R\ge2$，
+\[
+ S\ge\frac{\log R}{2D_x}\left(1-\frac{C}{\log R}\right),
+\]
+其中 $D_x$ 是本书1973年归一化常数。
+\end{clprop}
+\begin{proof}
+对与 $x$ 互素的平方自由 $d$，
+$1/f(d)=\varphi(d)^{-1}\prod_{p\mid d}(1+1/(p-2))$。
+展开有限乘积并令 $d=qr$，得到
+\[
+ S=\sum_{\substack{q\le R\\(q,x)=1}}
+   \frac{\mu^2(q)}{f(q)\varphi(q)} V_{qx}(R/q).
+\]
+由引理 \ref{lem:totientsum}，右侧至少为
+\[
+ \frac{\varphi(x)}x
+ \sum_{\substack{q\le R\\(q,x)=1}}
+ \frac{\mu^2(q)}{qf(q)}\log(R/q).
+\]
+记 $a(q)=1/(qf(q))$（奇平方自由整数 $q$），其余 $q$ 令 $a(q)=0$，
+$J_x=\prod_{p>2,\ p\nmid x}(1+1/(p(p-2)))$。
+由于 $\sum_{p>2}\log p/[p(p-2)]<\infty$，
+乘积展开及非负项求和给出绝对常数
+$\sum_{q\ {\rm odd}}a(q)\log q<\infty$：
+确切地，此和等于
+$J_1^*\sum_{p>2}\log p/[p(p-2)+1]$，
+其中 $J_1^*=\prod_{p>2}(1+1/[p(p-2)])<\infty$。
+为明确绝对常数，由 $\log(1+t)\le t$ 和望远镜求和，
+\[
+ J_1^*\le\exp\left(\sum_{n\ge3}\frac1{n(n-2)}\right)
+ =e^{3/4}<3.
+\]
+又 $\log n\le\sqrt n\le2\sqrt{n-1}$（$n\ge3$），所以
+\[
+ \sum_{p>2}\frac{\log p}{p(p-2)+1}
+ \le2\sum_{m\ge2}m^{-3/2}\le4.
+\]
+故 $\sum_q a(q)\log q<12$。
+省去 $q>R$ 的损失为 $\log R\sum_{q>R,(q,x)=1}a(q)$，
+扣除 $q\le R$ 项中 $\log q$ 的损失为
+$\sum_{q\le R,(q,x)=1}a(q)\log q$。
+由于 $\log R\le\log q$（$q>R$），两个不交区间的损失之和
+至多为 $\sum_q a(q)\log q<12$，而不是两倍该常数。
+于是 $S\ge(\varphi(x)/x)(J_x\log R-12)$。
+由于 $J_x\ge1$，可直接写成相对下界 $1-12/\log R$，对 $x$ 一致；若此因子为负，仍是合法但不提供正信息的下界。最后逐素数化简
+\[
+ \frac{\varphi(x)}xJ_x=\frac1{2D_x}.
+\]
+确实 $1+1/[p(p-2)]=(1-(p-1)^{-2})^{-1}$；
+对整除 $x$ 的奇素数，局部比值化为 $(p-2)/(p-1)$，
+而素数2给出 $1/2$。证毕。
+\end{proof}
+
+\begin{clprop}[引理7的主项估计]\label{prop:lemma7}
+对固定 $0<\epsilon<1/10$ 及充分大偶数 $x$，
+使用经典素数定理 $\psi(Y)\sim Y$，有
+\[
+ M_1\le\frac{(8+24\epsilon)xD_x}{L}
+ \sum_{\mathcal T}\frac1{p_1p_2\log(x/(p_1p_2))}.
+\]
+\end{clprop}
+\begin{proof}
+由引理 \ref{lem:chen22}，$M_1=W/S$。
+平滑权至多为1，故
+$W\le\sum_{\mathcal T}\psi(Y)/\log Y
+ \le(1+o(1))x\sum_{\mathcal T}(p_1p_2\log Y)^{-1}$。
+误差一致，因为 $Y\ge x^{1/3}$。
+命题 \ref{prop:mainmass} 给出
+\[
+ 1/S\le\frac{8D_x}{(1-2\epsilon)L}(1+o(1)).
+\]
+对固定 $0<\epsilon<1/10$，
+$8/(1-2\epsilon)<8+24\epsilon$，
+由此吸收两个一致的 $o(1)$ 即得。
+这里素数定理为外引已知无条件结果，并未从头重证。
+\end{proof}
+
+\section{引理8：公式(23)、(24)的积分极限}
+\begin{cllemma}[对数尺度上的素数倒数测度]\label{lem:primemeasure}
+固定 $0<a<b$。在区间 $[a,b]$ 上，定义有限测度
+\[
+ \nu_x=\sum_{x^a<p\le x^b}\frac1p\,\delta_{\log p/L}.
+\]
+由经典素数定理（或 Mertens 第二定理），$\nu_x$ 弱收敛到
+$\mathrm dt/t$ 在该区间上的限制。
+\end{cllemma}
+\begin{proof}
+对任意固定 $a\le u<v\le b$，分部求和和
+$\pi(y)=(1+o(1))y/\log y$ 给出
+\[
+ \sum_{x^u<p\le x^v}\frac1p
+ =\frac{\pi(x^v)}{x^v}-\frac{\pi(x^u)}{x^u}
+ +\int_{x^u}^{x^v}\frac{\pi(t)}{t^2}\,dt
+ =\log(v/u)+o(1).
+\]
+积分误差一致受 $t\ge x^a$ 的素数定理相对误差控制。
+端点原子质量至多 $x^{-a}$，趋于零。总质量有界；
+对连续函数作阶梯逼近即得弱收敛。
+\end{proof}
+
+\begin{clprop}[素数对积分的精确极限]\label{prop:pairintegral}
+有
+\[
+ L\sum_{\mathcal T}\frac1{p_1p_2\log(x/(p_1p_2))}
+ \longrightarrow I,
+ \qquad
+ I=\int_{1/10}^{1/3}\frac{\log(2-3u)}{u(1-u)}\,du.
+\]
+\end{clprop}
+\begin{proof}
+令 $u=\log p_1/L$、$v=\log p_2/L$。
+素数对定义等价于 $1/10<u\le1/3$、
+$1/3<v\le(1-u)/2$。在这个区域，
+$u+v\le2/3$，因而 $1/(1-u-v)$ 有界且连续。
+利用引理 \ref{lem:primemeasure} 在 $u,v$ 两区间上的测度，
+对矩形上的阶梯函数先得积测度的收敛；
+斜边 $v=(1-u)/2$ 及各直边在极限积测度下均为零测集。
+以有限矩形覆盖边界任意小邻域，再用一致连续性，
+得到带区域指示函数的积分收敛。
+所以极限为
+\[
+ \int_{1/10}^{1/3}\frac{du}{u}
+ \int_{1/3}^{(1-u)/2}\frac{dv}{v(1-u-v)}.
+\]
+利用 $1/[v(1-u-v)]=(1/v+1/(1-u-v))/(1-u)$，
+计算内积分得到 $\log(2-3u)/(1-u)$，即得结论。
+\end{proof}
+该证明避免了把素数求和直接替换为积分却不控制移动端点的误差。
+第三方转录中一次内积分下限写成 $S^{1/3}$，而原素数范围为
+$x^{1/3}$；本书从区域定义严格推出下限 $v=1/3$，
+原刊影像待核。
+
+\begin{cllemma}[公式(24)的有理数积分证书]\label{lem:integral24}
+有严格区间
+\[
+ 0.490827284343\le I\le0.491163149320.
+\]
+\end{cllemma}
+\begin{proof}
+被积函数 $F(u)=\log(2-3u)/[u(1-u)]$ 非负且单调不增：随 $u$ 增大，分子递减而分母递增，且分母严格为正。
+令 $N=4096$，$u_j=(3N+7j)/(30N)$，
+步长 $h=7/(30N)$。于是右端和为下界，左端和为上界。
+对每个节点，写 $a_j=3N+7j$、$d=30N$、
+$v_j=d-3a_j$、$w_j=3d-3a_j$。
+令 $z_j=v_j/w_j\in[0,7/27]$，则
+\[
+ \log(2-3u_j)
+ =2\sum_{k=0}^9\frac{z_j^{2k+1}}{2k+1}+E_j,\qquad
+ 0\le E_j\le\frac{2z_j^{21}}{21(1-z_j^2)}.
+\]
+这是对 $\log((1+z)/(1-z))$ 的幂级数及几何尾界。
+取整数尺度 $J=10^{12}$。下端整数 $\ell_j$ 为每个
+$2Jz_j^{2k+1}/(2k+1)$ 向下取整后之和；
+上端整数 $r_j$ 为每项向上取整后之和，再加
+$2Jz_j^{21}/[21(1-z_j^2)]$ 向上取整。
+于是 $\ell_j/J\le\log(2-3u_j)\le r_j/J$。
+再置
+\[
+ b_j=\left\lfloor\frac{\ell_jd^2}{a_j(d-a_j)}\right\rfloor,\qquad
+ c_j=\left\lceil\frac{r_jd^2}{a_j(d-a_j)}\right\rceil.
+\]
+因此
+\[
+ \frac1J\left\lfloor h\sum_{j=1}^N b_j\right\rfloor
+ \le I\le
+ \frac1J\left\lceil h\sum_{j=0}^{N-1}c_j\right\rceil.
+\]
+所有量均由整数乘、幂、除和取整构成，不涉及浮点舍入。
+独立整数计算得到左右端整数分别为
+$490827284343$、$491163149320$；
+可运行配套审计脚本复算。该上界强于第三方转录的 $0.49254$。
+\end{proof}
+
+\begin{clprop}[引理8的异常计数上界]\label{prop:lemma8}
+使用前述经典无条件输入 Mertens、Siegel--Walfisz 及素数定理，
+对所有充分大偶数 $x$ 有
+\[
+ \Omega_3\le3.9404\,xD_x/L^2 .
+\]
+\end{clprop}
+\begin{proof}
+由命题 \ref{prop:m2close}、\ref{prop:lemma7}、
+\ref{prop:pairintegral}，
+\[
+ \frac{\Omega_3 L^2}{xD_x}
+ \le\frac{8+24\epsilon}{1-\epsilon}(I+o(1))+o(1).
+\]
+最后余项可相除，因为引理 \ref{lem:constant} 及 $C_x=2e^{-\gamma}D_x$ 给出 $D_x$ 的绝对正下界。
+固定 $\epsilon=1/10000$，引理 \ref{lem:integral24} 给出严格有理数比较
+\[
+ \frac{8+24/10000}{1-1/10000}
+ \frac{491163149320}{10^{12}}<3.9404.
+\]
+因此可吸收随 $x$ 趋零的误差。这里先固定参数再令 $x\to\infty$，
+不需要对任意变化的 $\epsilon$ 取得一致阈值。
+\end{proof}
+
+\section{公式(28)的异常集合接口}
+\begin{cllemma}[有序三素数与筛后异常集合]\label{lem:omegaQ}
+沿用命题 \ref{prop:weight} 的 $Q$，以及引理5定义的 $\Omega_3$，
+对充分大偶数 $x$ 有 $Q\le\Omega_3+x^{1/4}$。
+\end{cllemma}
+\begin{proof}
+由 $\mathcal Q$ 的平方自由定义，每个 $a\in\mathcal Q$ 有唯一递增分解 $a=p_1p_2p_3$，
+其中 $x^{1/10}<p_1\le x^{1/3}<p_2<p_3$。
+因为乘积小于 $x$，有 $p_2^2<x/p_1$，且 $p_3<Y$。
+若对应的补数素数 $p=x-p_1p_2p_3>x^{1/4}$，
+则 $(p,P)=1$，故该唯一三元组被 $\Omega_3$ 计入。
+其余补数素数至多 $x^{1/4}$ 个，映射 $p\mapsto x-p$ 单射。
+于是所述界成立。
+\end{proof}
+因此引理8确可输入最终组合下界，额外的 $x^{1/4}$ 可与平方因子损失一起吸收。
+下文将补齐引理9的加权线性筛下界，并汇合最终组合式。
+第三方转录的引理9引用 Richert 的加权筛论文 \cite{richert1969}，其出版题录已核验；定理A及原文公式(2.11)、(2.18)、(2.19)、(3.24)、(4.18)仍需取得全文逐项核对，故仍不将它们视为原刊已校定的公式。
+
+\chapter{加权线性筛与1973年定理1}\label{ch:theoremone}
+\section{公式(25)的局部乘积归一化}
+对偶数 $x$ 及 $z>3$，定义
+\[
+ V_x(z)=\prod_{\substack{2<q<z\\q\nmid x}}
+ \left(1-\frac1{q-1}\right).
+\]
+\begin{cllemma}[局部因子的精确分离]\label{lem:product}
+有
+\[
+ V_x(z)=
+ \prod_{2<q<z}(1-1/q)
+ \prod_{2<q<z}\left(1-\frac1{(q-1)^2}\right)
+ \prod_{\substack{2<q<z\\q\mid x}}\frac{q-1}{q-2}.
+\]
+\end{cllemma}
+\begin{proof}
+每个奇素数均满足
+$(1-1/q)(1-(q-1)^{-2})=(q-2)/(q-1)$。
+对所有小于 $z$ 的奇素数相乘，再对整除 $x$ 的素数除去该因子，得到结论。
+\end{proof}
+\begin{clprop}[固定幂截断的归一化]\label{prop:normalization}
+若采用经典 Mertens 乘积定理
+$\prod_{q<z}(1-1/q)\sim e^{-\gamma}/\log z$，
+则对偶数 $x\to\infty$ 和固定 $\alpha>0$，有（且误差在 $\alpha$ 的任意固定正紧区间上一致）
+\[
+ V_x(x^\alpha)=
+ \frac{2e^{-\gamma}D_x}{\alpha\log x}(1+o(1)).
+\]
+\end{clprop}
+\begin{proof}
+无穷乘积中 $q\ge z$ 的尾部对数由
+$\sum_{n\ge\lceil z\rceil}(n-1)^{-2}=O(1/z)$ 控制。
+对于 $q\mid x$ 且 $q\ge z=x^\alpha$ 的素数，其个数至多 $1/\alpha$，
+因为这些不同素数的乘积整除 $x$。各修正因子的对数
+$\log(1+1/(q-2))\le1/(q-2)$，故其遗漏总量为 $O_\alpha(1/z)$。
+由引理 \ref{lem:product}，两项相对误差均趋于零；第一项由
+Mertens 定理（除去素数2后多一个因子2）给出所需主项。
+若 $\alpha\in[\alpha_-,\alpha_+]$ 且 $\alpha_->0$，
+则 $z\ge x^{\alpha_-}$、遗漏修正因子数至多 $1/\alpha_-$，
+故尾部及 Mertens 相对误差在该区间一致趋零。
+\end{proof}
+取 $\alpha=1/10$ 即得到 $20e^{-\gamma}D_x/\log x$ 的尺度。
+这里仅证明相对误差趋零，未建立原刊可能要求的具体误差阶；
+第三方形式化工程也明确区分渐近强度与原印刷估计。Mertens 定理在本节是外引经典输入，并未从头证明。
+
+
+\section{引理9：经典线性筛与素数分布的输入}
+本节不以未经取得的 Richert 定理A全文为依据，而采用已经核对页面的现代线性筛定理：
+Bordignon、Johnston、Starichkova 的论文 \cite{bjslinear}，arXiv:2207.09452v6
+第4--5页，定理6，公式(3)--(11)。它允许排除任意有限素数集合，
+并给出统一的绝对余项和；这里仅提取其渐近形式，不需要该论文的显式阈值。
+另引用 Vaughan \cite{vaughansw} 第1、3页的 Bombieri--Vinogradov 定理及素数计数版本。
+二者均为经典无条件输入，不是 RH、GRH 或 Elliott--Halberstam 猜想。
+
+取偶数 $x$，$z=x^{1/10}$、$y=x^{1/3}$、$L=\log x$。
+固定 $0<\eta<1/100$，写 $D=x^{1/2-\eta}$。
+筛素数集合为 $\mathcal P_x=\{p:p>2,\ p\nmid x\}$，
+$P_x(z)=\prod_{p<z,\ p\in\mathcal P_x}p$，
+局部密度 $g(d)=1/\varphi(d)$（对 $d\mid P_x(z)$）。
+候选集合 $\mathcal A=\{x-r:3\le r<x-1,\ r\text{ 为素数},\ (r,x)=1\}$。
+这是第\ref{ch:1966}章候选集合删除至多 $O(L)$ 个元素后的子集。
+对每个 $a\in\mathcal A$，$(a,x)=1$，且 $a$ 为奇数。
+故用 $\mathcal P_x$ 筛与筛掉所有不超过 $z$ 的素因子等价；
+若偶数 $x$ 的 $x^{1/10}$ 恰为素数，则该素数必须为2，从而 $x=1024$；故充分大偶数不存在这一筛端点。
+定义
+\[
+ S_0=\#\{a\in\mathcal A:(a,P_x(z))=1\},\qquad
+ S_q=\#\{a\in\mathcal A:q\mid a,\ (a,P_x(z))=1\}.
+\]
+其中 $z<q\le y$ 为素数，若 $q\mid x$ 则 $S_q=0$。
+
+\begin{cllemma}[线性筛外引条件的统一核查]\label{lem:linearhyp}
+对任意固定 $\delta>0$，存在仅依赖 $\delta$ 的正整数 $Q_\delta$，
+使得对所有 $x$，在删去 $Q_\delta$ 中的素数之后，
+\[
+ \prod_{\substack{u\le p<v\\p\in\mathcal P_x,\ p\nmid Q_\delta}}
+ (1-g(p))^{-1}
+ <(1+\delta)\frac{\log v}{\log u}\quad(1<u<v).
+\]
+\end{cllemma}
+\begin{proof}
+对全部奇素数的乘积，利用
+$1-1/(p-1)=(1-1/p)(1-(p-1)^{-2})$。
+由 Mertens 乘积定理和绝对收敛的第二因子，
+当 $v\ge u\to\infty$ 时，逆乘积为
+$(1+o(1))\log v/\log u$，且相对误差对 $v\ge u$ 一致。
+取充分大的固定 $w$ 使误差小于 $\delta/2$；
+令 $Q_\delta=\prod_{p\le w}p$。
+删去任意素数只会减小逆乘积。
+若 $u<w<v$，则以 $w$ 替代 $u$ 后的上界更小；
+若 $v\le w$，空乘积为1，结论也成立。
+\end{proof}
+定理6允许将例外素数取为 $Q_\delta$ 中属于 $\mathcal P_x$ 的那些，
+其乘积不超过固定 $Q_\delta$。原文式(5)、(6)要求内部筛水平
+$D_0\ge z$（上界）及 $D_0\ge z^2$（下界）；
+式(10)的余项只对 $d\mid P_x(z)$ 且 $d<Q_\delta D_0$ 求和。
+密度函数取与候选无关的 $g(d)$，因此原文式(11)的主项为候选总数乘 $V_x(z)$。取 $\delta\le1/100000$，
+由该文表1及随后的单调性说明，误差系数可用 $107\delta$
+控制（$s\ge1$ 时 $e^2h(s)\le1$）。
+故固定任意小的 $\delta$，再令 $x$ 充分大，即可取得
+$f(s)-107\delta$ 及 $F(s)+107\delta$ 的上下界，
+余项为上述支持范围内的绝对值和。这里不声称复现了定理6的证明。
+
+\begin{cllemma}[Bombieri--Vinogradov 余项及重数]\label{lem:bvinterface}
+令 $X=\#\mathcal A$、$X_q=\#\{a\in\mathcal A:q\mid a\}$，
+$A_h=\#\{a\in\mathcal A:h\mid a\}$。
+对 $(h,x)=1$ 写 $e_h=A_h-\operatorname{Li}(x)/\varphi(h)$，
+其中 $\operatorname{Li}(x)=\int_2^x dt/\log t$。
+对任意固定 $C>0$，
+\[
+ \sum_{\substack{h\le D\\(h,x)=1}}|e_h|
+ \ll_{\eta,C}xL^{-C}.
+\]
+此外，对 $q$ 为中间素数且 $q\nmid x$，有
+\[
+ \begin{split}
+ &\sum_{d\mid P_x(z),\,d\le D}|A_d-Xg(d)|\\
+ &+\sum_{\substack{z<q\le y\\q\nmid x}}
+   \sum_{\substack{d\mid P_x(z)\\qd\le D}}
+   |A_{qd}-X_qg(d)|\ll_{\eta,C}xL^{-C}.
+ \end{split}
+\]
+\end{cllemma}
+\begin{proof}
+素数计数版 Bombieri--Vinogradov 给出第一个估计，
+因为 $D=x^{1/2-\eta}$ 小于任意固定对数损失的平方根水平。
+原同余计数与 $\pi(x;h,x)$ 之差仅来自删去的 $O(L)$ 个素数及端点；
+所有 $h\le D$ 上合计 $O(DL)$，可吸收。
+又 $X=A_1$、$X_q=A_q$，故
+$A_d-Xg(d)=e_d-e_1g(d)$，
+$A_{qd}-X_qg(d)=e_{qd}-e_qg(d)$。
+第二式使用 $(q,d)=1$。
+由引理 \ref{lem:totient}，$\sum_{d\mid P_x(z),\,d\le D}g(d)\le\sum_{d\le D}1/\varphi(d)\ll L^2$，
+从而各 $e_1,e_q$ 仅损失固定对数幂。
+最重要的是，$qd$ 有唯一一个大于 $z$ 的素因子 $q$，
+因此 $(q,d)\mapsto qd$ 单射；第一类误差不产生额外重数。
+对第一估计预先多取若干对数幂即可得第二估计。
+\end{proof}
+
+\section{引理9：公式(26)的线性筛函数及积分}
+\begin{cllemma}[线性筛函数的逐段解析式]\label{lem:profiles}
+令 $\gamma$ 为 Euler 常数。经典线性筛函数满足
+$sF(s)=2e^\gamma$（$0<s\le3$）、$f(s)=0$（$0<s\le2$），
+以及 $(sf(s))'=F(s-1)$（$s>2$）、
+$(sF(s))'=f(s-1)$（$s>3$）。
+记
+\[
+ J(v)=\int_2^{v-1}\frac{\log(t-1)}t\,dt\quad(3\le v\le4).
+\]
+则
+\[
+ \begin{aligned}
+ f(s)&=2e^\gamma\log(s-1)/s &&(2\le s\le4),\\
+ F(s)&=2e^\gamma(1+J(s))/s &&(3\le s\le4),\\
+ 5f(5)&=2e^\gamma\left(\log4+\int_3^4 J(v)\frac{dv}{v}\right).
+ \end{aligned}
+\]
+\end{cllemma}
+\begin{proof}
+在 $2<s\le4$，积分 $(sf(s))'=2e^\gamma/(s-1)$，
+初值 $2f(2)=0$ 得第一式。
+在 $3<s\le4$，积分 $(sF(s))'=2e^\gamma\log(s-2)/(s-1)$，
+初值 $3F(3)=2e^\gamma$，令 $t=s-1$ 得第二式。
+最后从4至5积分 $(sf(s))'$ 并代入第二式；
+$4f(4)=2e^\gamma\log3$，加上 $2e^\gamma\log(4/3)$ 即得第三式。
+\end{proof}
+本节 $J$ 的定义仅用于 $3\le v\le4$，当其下标小于3时不作反向积分。
+
+\begin{clprop}[加权筛的渐近剖面]\label{prop:weightedprofile}
+有如下下极限（$x$ 遍历偶数）：
+\[
+ \liminf_{x\to\infty}\frac{L^2}{xD_x}
+ \left(S_0-\tfrac12\sum_{z<q\le y}S_q\right)
+ \ge 20e^{-\gamma}
+ \left(f(5)-\tfrac12\int_{1/10}^{1/3}
+               F(5-10u)\frac{du}{u}\right).
+\]
+\end{clprop}
+\begin{proof}
+固定 $\eta,\delta$，先让 $x$ 增大。在线性筛定理6中，
+对基集合取 $D_0=D/Q_\delta$，
+对含中间素数 $q$ 的子集合取 $D_0=D/(qQ_\delta)$。
+两个实际余项水平分别不超过 $D$、$D/q$，
+对固定 $0<\eta<1/100$，
+$s_0=5-10\eta-o(1)>2$，而 $q\le x^{1/3}$ 给出
+$s_q\ge5/3-10\eta-o(1)>1$，故分别满足下界、上界所需水平条件。
+此处对 $q$ 的不等式一致成立。
+由引理 \ref{lem:linearhyp}、\ref{lem:bvinterface}，
+误差合计 $O_{\eta,\delta,C}(xL^{-C})$。主项分别为
+$XV_x(z)(f(s_0)-107\delta)$ 以及
+$X_qV_x(z)(F(s_q)+107\delta)$，其中
+\[
+ s_0=5-10\eta-\frac{10\log Q_\delta}{L},\qquad
+ s_q=s_0-10\frac{\log q}{L}.
+\]
+引理 \ref{lem:bvinterface} 及素数定理给出
+$X\sim x/L$，$X_q=\operatorname{Li}(x)/(q-1)+e_q$；
+$F(s_q)$ 在固定紧区间上有界且一致连续，
+故可将 $s_q$ 中固定 $\log Q_\delta/L$ 的偏移并入 $o(1)$。
+将 $1/(q-1)$ 替换为 $1/q$ 的总误差为 $O(1/z)$；
+整除 $x$ 的中间素数至多10个，补回相应主项的误差也为 $O(1/z)$。
+由引理 \ref{lem:primemeasure}，中间素数的倒数和
+以及乘 $F(5-10\eta-10u)$ 的加权和分别收敛到
+$\int_{1/10}^{1/3}du/u$ 及相应积分。
+命题 \ref{prop:normalization} 给出 $V_x(z)\sim20e^{-\gamma}D_x/L$，
+对偶数 $x$ 一致。$D_x$ 一致远离零，故绝对余项可忽略。
+因此对每个固定 $\eta,\delta$，下极限至少为
+\[
+ 20e^{-\gamma}\left(f(5-10\eta)-
+ \tfrac12\int_{1/10}^{1/3}F(5-10\eta-10u)\frac{du}{u}
+ -107\delta(1+\tfrac12\log(10/3))\right).
+\]
+先取 $\delta\to0$、再取 $\eta\to0$，利用连续性得结论。
+这只是对已成立的下极限界取上确界，不要求随 $x$ 变化的参数阈值一致。
+\end{proof}
+
+\begin{cllemma}[剖面化简与公式(27)的解析下界]\label{lem:chen27}
+命题 \ref{prop:weightedprofile} 右侧等于
+\[
+ 8\left(\tfrac12\log2+
+ \int_3^4\left(\frac1v-\frac{5}{2v(5-v)}\right)
+                  J(v)\,dv\right).
+\]
+其中积分 $K$ 满足
+\[
+ K\ge \tfrac12-\tfrac94\log(4/3)-\tfrac14\log2
+                 +\tfrac34\log(3/2).
+\]
+\end{cllemma}
+\begin{proof}
+由引理 \ref{lem:profiles}，在 $u\in[1/10,1/5]$ 上
+$F(5-10u)=2e^\gamma(1+J(5-10u))/(5-10u)$，
+其余区间为 $2e^\gamma/(5-10u)$。
+基础积分
+$\int_{1/10}^{1/3}du/[u(1/2-u)]=2\log8$。
+代入 $f(5)$ 并在额外积分中令 $v=5-10u$，
+即得第一式。注意系数 $1/v-5/[2v(5-v)]$ 在 $[3,4]$ 为负。
+对 $r\in[1,2]$，有
+\[
+ \log r\le (r-1)/2+(r-1)/(1+r).
+\]
+右侧减左侧在1为零，其导数为
+$(r-1)(r^2+r+2)/(2r(r+1)^2)\ge0$。
+令 $r=t-1$，积分得
+$J(v)\le(v-5)/2+2/(v-1)$。
+乘以负系数后不等号反向；所得有理函数恒等于
+\[
+ \tfrac12-\frac{9}{4v}-\frac{1}{4(5-v)}+\frac{3}{4(v-1)}.
+\]
+从3至4直接积分，得到所述下界。
+\end{proof}
+
+\begin{cllemma}[公式(27)的整数定点证书]\label{lem:cert27}
+上一个引理给出的剖面下界严格超过 $2.6408$。
+\end{cllemma}
+\begin{proof}
+设 $J_0=10^{15}$。对 $r=p/q$ 分别取 $2,4/3,3/2$，
+令 $z=(p-q)/(p+q)$，使用20项奇次对数级数，
+余项不超过 $2z^{41}/[41(1-z^2)]$。
+与引理 \ref{lem:integral24} 同样对每项作整数定向取整，
+得到下表，表中两端均应除以 $J_0$：
+\[
+\begin{array}{c|r|r}
+ r&\text{下端整数}&\text{上端整数}\\\hline
+ 2&693147180559937&693147180559958\\
+ 4/3&287682072451776&287682072451797\\
+ 3/2&405465108108161&405465108108180
+\end{array}
+\]
+因此 $4J_0 K\ge-65890508301648$，
+而整个剖面右侧至少为
+\[
+ \frac{10563230822545808}{4000000000000000}
+ =2.640807705636452>2.6408.
+\]
+所有取整与比较均为整数运算，配套审计脚本给出复算过程。
+特别地，所需严格余量不依赖于浮点舍入。
+\end{proof}
+
+\begin{clprop}[引理9的加权下界]\label{prop:lemma9}
+对所有充分大偶数 $x$，
+\[
+ S_0-\tfrac12\sum_{z<q\le y}S_q
+ \ge 2.6408\,xD_x/L^2.
+\]
+同样的结论适用于第\ref{ch:1966}章原候选集合 $T$ 的加权计数
+$\#T-\tfrac12\sum_{a\in T}k(a)$。
+\end{clprop}
+\begin{proof}
+命题 \ref{prop:weightedprofile} 的下极限严格超过目标常数，
+由引理 \ref{lem:cert27} 可保留正余量。
+在第\ref{ch:1966}章候选集合中补回因 $(r,x)>1$ 而删去的素数 $r$，
+至多 $O(L)$ 个，每个对应 $k(a)\le10$，
+因为这些素因子均大于 $x^{1/10}$ 且 $a<x$。
+故加权和的变化为 $O(L)$，归一化后趋零。
+原来的严格余量足以同时吸收该误差，得到两式。
+\end{proof}
+
+\section{公式(28)：1973年定理1的定量证明闭合}
+\begin{clprop}[陈氏定理的定量下界]\label{prop:chenfinal}
+采用前述已知的无条件经典输入，对所有充分大偶数 $x$，
+\[
+ R_2(x)\ge 0.67\frac{xD_x}{(\log x)^2}.
+\]
+\end{clprop}
+\begin{proof}
+由命题 \ref{prop:weight} 及引理 \ref{lem:omegaQ}，
+\[
+ R_2(x)\ge\#T-\tfrac12\sum_{a\in T}k(a)
+               -\tfrac12\Omega_3-\tfrac12 x^{1/4}-E .
+\]
+使用命题 \ref{prop:lemma8}、\ref{prop:lemma9} 及引理 \ref{lem:squares}，
+得到
+\[
+ R_2(x)\ge
+ \left(2.6408-\tfrac12\cdot3.9404\right)\frac{xD_x}{L^2}
+       -O(x^{9/10}+x^{1/4}).
+\]
+括号等于 $0.6706$，且 $D_x$ 一致远离零。
+固定余量 $0.0006$ 可吸收上述幂次误差，
+即得 $0.67$ 的定量结论。因右侧严格为正，
+充分大偶数可写为一个素数与一个素数或两个素数乘积之和。
+\end{proof}
+这是本书采用经典素数定理、Mertens 定理、Siegel--Walfisz、
+Bombieri--Vinogradov 和线性筛定理的独立重构版本。
+其中最后两个定理作为外部已知定理引用，未重证其全文。
+它不蕴含每个偶数都可写成两个素数之和，也不提供有效的统一阈值。
+目前尚未经独立专家通读、完整原刊影像校勘、实际 TeX 编译或 Lean 内核复验；
+本证明不代替原刊逐式校勘。固定移位版本见第\ref{ch:theoremtwo}章；1978年改进及后续发展见第\ref{ch:1978}章。
+
+
+\section{1973年路线的严格数值余量再利用}
+\begin{clprop}[已有证明稿的保守常数提升]\label{prop:1973extra}
+使用命题 \ref{prop:chenfinal} 相同的无条件经典输入，对充分大偶数 $x$ 有
+\[
+ R_2(x)\ge0.676\,xD_x/(\log x)^2 .
+\]
+\end{clprop}
+\begin{proof}
+命题 \ref{prop:m2close}、\ref{prop:lemma7}、
+\ref{prop:pairintegral} 对每个固定充分小 $\epsilon>0$ 给出
+$\limsup \Omega_3 L^2/(xD_x)\le(8+24\epsilon)I/(1-\epsilon)$。
+对这些已经成立的上界取下确界，即得上极限不超过 $8I$。
+这不要求任何随 $x$ 变化的 $\epsilon$ 的一致性。
+命题 \ref{prop:weightedprofile}、引理 \ref{lem:cert27} 给出
+加权下极限至少 $2.640807705636452$。
+代入命题 \ref{prop:weight} 与引理 \ref{lem:omegaQ}，
+利用引理 \ref{lem:integral24} 的上端，
+\[
+ \begin{aligned}
+ \liminf\frac{R_2(x)L^2}{xD_x}
+ &\ge 2.640807705636452-4(0.491163149320)\\
+ &=0.676155108356452>0.676.
+ \end{aligned}
+\]
+平方因子及小补数的幂次损失在此归一化下消失。
+严格正余量给出所述充分大结论。
+\end{proof}
+此结论仅为本书现有数值证书的再利用，低于已知的1975年 $0.689$，
+不是新的研究纪录，也不是1978年 $0.7544$ 或 $0.81$ 的证明。
+
+\chapter{固定偶数移位与1973年定理2}\label{ch:theoremtwo}
+\section{1973年定理2：固定偶数移位的独立重构}
+第三方转录将任意固定偶数 $h$ 的下界常数写成 $C_x$。
+本节从局部密度重新推导正确的固定移位归一化，不以转录为原刊定本。
+对非零偶数 $h$ 定义
+\[
+ \begin{aligned}
+ D_h&=\prod_{\substack{q\mid |h|\\q>2}}\frac{q-1}{q-2}
+     \prod_{q>2}\left(1-\frac1{(q-1)^2}\right),\\
+ B_h(X)&=\#\{p\le X:\ p\text{ 为素数},\ p+h\in P_2\}.
+ \end{aligned}
+\]
+这里 $X$ 为趋于无穷的实数；负移位时只计 $p+h\ge2$。
+当 $h=0$ 时，$B_0(X)=\pi(X)$，但上述局部乘积不适用，
+故另行处理，不把 $D_0$ 定义为有限常数。
+
+\begin{cllemma}[固定移位的有限组合与同余]\label{lem:shiftcomb}
+固定非零偶数 $h$，令 $U=X+h$、$L=\log U$，
+$z=U^{1/10}$、$y=U^{1/3}$。对充分大 $X$，取候选集合
+\[
+ \mathcal A_h=\{p+h:3\le p\le X,\ p\text{ 为素数},
+                         \ p+h\ge3,\ (p,h)=1\}.
+\]
+令 $T_h$、$k(a)$、$Q_h$、$E_h$ 分别由命题 \ref{prop:weight}
+的定义以 $\mathcal A_h,U$ 替换 $\ChenA_N,N$。
+则
+\[
+ B_h(X)\ge\#T_h-\tfrac12\sum_{a\in T_h}k(a)-Q_h/2-E_h,
+ \qquad E_h\ll U^{9/10}.
+\]
+且对 $(d,h)=1$，
+\[
+ \#\{a\in\mathcal A_h:d\mid a\}=\pi(X;d,-h)+O_h(1).
+\]
+\end{cllemma}
+\begin{proof}
+候选元素为奇数、与 $h$ 互素，且 $3\le a\le U$；
+每个元素对应唯一素数 $p$。命题 \ref{prop:weight} 的逐点论证
+仅用 $a\le U$、$q>z$、$y^3=U$ 和唯一分解，
+对等号端点也成立，因为三个严格大于 $y$ 的因子乘积严格大于 $U$。
+平方因子上界仍由整数倍数的并集估计得到。
+最后 $d\mid p+h$ 等价于 $p\equiv-h\pmod d$，
+仅删除有限多个 $p=2$、$p\mid h$ 及 $p+h<3$ 的例外。
+\end{proof}
+
+\begin{clprop}[固定移位的加权筛下界]\label{prop:shiftlower}
+对每个固定非零偶数 $h$，有
+\[
+ \#T_h-\tfrac12\sum_{a\in T_h}k(a)
+ \ge 2.6408\,\frac{UD_h}{L^2}
+\]
+（充分大 $X$）。
+\end{clprop}
+\begin{proof}
+筛素数取 $q>2,\ q\nmid h$；因候选均与 $h$ 互素，
+遗漏的素数不影响筛选。
+对所有充分大 $U$，$z>|h|+2$；即使 $z$ 恰为素数，
+可在采用 $q<z$ 的线性筛中先筛至 $z$，再删除 $z\mid a$ 的候选。
+所删除的个数至多 $U/z+1=O(U^{9/10})$，
+每个元素的加权贡献绝对值至多6（至多10个大于 $z$ 的因子）。
+故端点差为 $o(U/L^2)$。
+线性筛局部密度仍为 $g(d)=1/\varphi(d)$；
+引理 \ref{lem:linearhyp} 的证明只用删去素数会减小乘积，故原样成立。
+以固定 $\eta>0$ 取水平 $U^{1/2-\eta}$。
+由引理 \ref{lem:shiftcomb} 及 Bombieri--Vinogradov 素数计数版本，
+对 $(d,h)=1$ 的同余误差和为 $O_{h,\eta,C}(UL^{-C})$：
+$X=U-h$，该水平小于 $X^{1/2}$ 除以任意固定对数幂，
+而每个模数 $O_h(1)$ 的例外合计仍是幂次节省。
+用 $\operatorname{Li}(U)$ 替代 $\operatorname{Li}(X)$，
+仅增加每模 $O_h(1)$ 的误差。
+中间素数与小筛模数乘积仍具有唯一大素因子，
+因此引理 \ref{lem:bvinterface} 的重数及主项归一化论证完全适用。
+固定 $h$ 的局部乘积满足
+$V_h(z)\sim20e^{-\gamma}D_h/L$，由 Mertens 乘积及绝对收敛乘积直接推出。
+故命题 \ref{prop:weightedprofile} 的逐项极限以 $U,h$ 分别替换
+尺度 $x$ 与同余剩余类参数 $x$ 后成立。
+引理 \ref{lem:cert27} 的严格余量不变；
+吸收端点误差即得。
+\end{proof}
+
+\begin{clprop}[固定移位的异常三因子计数]\label{prop:shiftupper}
+设 $\mathcal T_U$ 为满足
+$z<p_1\le y<p_2\le\sqrt{U/p_1}$ 的素数对，
+$Y=U/(p_1p_2)$，$P=\prod_{p\le U^{1/4}}p$。
+定义
+\[
+ \Omega_h=\#\{(p_1,p_2,p_3): (p_1,p_2)\in\mathcal T_U,\
+ p_3\le Y\text{ 为素数},\ (p_1p_2p_3-h,P)=1\}.
+\]
+则对固定非零偶数 $h$，充分大 $X$ 时
+\[
+ Q_h\le\Omega_h+U^{1/4},\qquad
+ \Omega_h\le3.9404\,UD_h/L^2.
+\]
+\end{clprop}
+\begin{proof}
+第一个不等式由引理 \ref{lem:omegaQ} 的唯一排序论证：
+每个异常元素是 $p_1p_2p_3$，对应补数素数
+$p=p_1p_2p_3-h$；若 $p>U^{1/4}$，则被 $\Omega_h$ 计入，
+其余至多 $U^{1/4}$ 个。
+
+为证明第二式，逐一核查第\ref{ch:conversion}--\ref{ch:mainterm}章的转换证明中尺度和同余参数的分离。
+取 $R=U^{1/4-\epsilon/2}$、$D=R^2$，其中 $\epsilon=1/10000$。
+筛权重只在 $(d,h)=1$ 时非零，以 $A(R;|h|)$ 替代 $A(R;x)$。
+引理 \ref{lem:lambdaunit}、\ref{lem:lcmweight}、
+\ref{lem:chen22} 的有限代数仅涉及该互素条件，
+从而仍成立，二次型等于 $1/A(R;|h|)$。
+平滑函数、$Y$、权重和 $\mathcal T_U$ 的计数使用尺度 $U$；
+引理 \ref{lem:pairs} 的所有界与剩余类参数无关。
+命题 \ref{prop:boundary} 的窄边界筛禁止类变为
+$0,h(p_1p_2)^{-1}$，坏素因子积取 $2|h|p_1p_2$，
+其不超过 $U^3$（充分大时）。
+引理 \ref{lem:dimtwo}、\ref{lem:dimmass} 因而给出相同误差。
+小第三素数的损失仍为 $O_\epsilon(U^{1-\epsilon/3})$。
+须特别区分上端点：若 $n=Y$ 恰为整数，则 $p_1p_2n-h=X$，
+不一定是零或合数，不能沿用偶数和情形的零补数排除。
+本节未平滑计数保留 $n\le Y$ 的闭端点；
+$\Phi_U(1)=0$ 所致的该端点差已经包含于窄边界
+$(Ye^{-\delta},Y]$ 的二维筛估计。
+另一方面 $p_1p_2>|h|$（充分大时），所以所有实际转换补数
+$p_1p_2n-h$ 对 $n\ge1$ 均为正，且不为零。
+
+展开平方筛时，要求 $p_1p_2n\equiv h\pmod d$，
+引理 \ref{lem:chen6} 的主特征项不变，
+非主特征项只将 $\bar\chi(x)$ 改为 $\bar\chi(h)$。
+主特征非既约误差命题 \ref{prop:m3} 不用剩余类的具体值。
+诱导特征的 Euler 修正中，
+引理 \ref{lem:primitive} 给出内层特征和的上界
+$(h-p_1p_2p^j,l)$。
+这里 $p_1p_2>U^{13/30}>|h|$（充分大时），
+故 $h-p_1p_2p^j\ne0$，且在平滑支集上
+$|h-p_1p_2p^j|\le U+|h|\le2U$。
+引理 \ref{lem:gcdharm}、\ref{lem:weightgrowth} 可用于该绝对值，
+故命题 \ref{prop:m5} 的幂次节省仍成立。
+这是转换证明中必须额外核查的非零条件。
+
+余下原特征余项按导体分组。命题 \ref{prop:conductor}
+先将第5章有符号总余项中的 $\overline{\chi(x)}$ 换为
+$\overline{\chi(h)}$，再按导体唯一性分组；$|\chi(h)|\le1$，
+且 $(d,h)=1$ 保证在各有关模数下为单位元。
+导体乘性及权重平均不变，故外层对数损失仍为 $O(L^5)$；
+引理 \ref{lem:blockcover} 的分块用尺度 $U$。
+截断逆级数、矩估计、分裂移线、积分核和参数选择
+（命题 \ref{prop:inversemean}、\ref{prop:inversefourth}、
+\ref{prop:splitshift}、\ref{prop:blockA}、\ref{prop:blockB}）
+不使用剩余类参数的大小。
+小导体的引理 \ref{lem:swsmoothed} 也只依赖 $U,Y,q$。
+因此同样得到原特征余项 $O_\epsilon(U/L^{13})$，
+并得到 $\Omega_h\le M_{1,h}/(1-\epsilon)+o_h(U/L^{2.01})$。
+
+最后命题 \ref{prop:mainmass} 的证明适用于任何偶数互素参数 $|h|$、
+独立实截断 $R\ge2$，故
+$A(R;|h|)\ge(\log R)/(2D_h)(1-O(1/\log R))$。
+由素数定理及命题 \ref{prop:pairintegral} 的积分极限，
+$M_{1,h}\le(8+24\epsilon+o(1))UD_h I/L^2$；
+也可直接重复命题 \ref{prop:lemma7}。
+用引理 \ref{lem:integral24} 的精确证书及固定 $\epsilon$，
+得到严格小于 $3.9404$ 的上极限，遂得所述上界。
+\end{proof}
+
+\begin{clprop}[固定非零偶数移位的定量陈氏定理]\label{prop:shiftfinal}
+对每个固定非零偶数 $h$，存在 $X_0(h)$，使 $X\ge X_0(h)$ 时
+\[
+ B_h(X)\ge0.67\,\frac{XD_h}{(\log X)^2}.
+\]
+尤其存在无限多个素数 $p$，使 $p+h\in P_2$。
+\end{clprop}
+\begin{proof}
+结合引理 \ref{lem:shiftcomb} 与命题 \ref{prop:shiftlower}、
+\ref{prop:shiftupper}，得
+\[
+ B_h(X)\ge 0.6706\,UD_h/L^2-O(U^{9/10}+U^{1/4}).
+\]
+对固定 $h$，$U/X\to1$ 且 $\log U/\log X\to1$。
+又 $D_h>0$，故误差在 $XD_h/(\log X)^2$ 尺度下趋零，
+保留 $0.0006$ 的严格余量便得结论。
+右侧随 $X\to\infty$ 发散，故素数 $p$ 无限多。
+若 $h=0$，素数定理直接给出 $B_0(X)\sim X/\log X$；
+这一平凡情形不使用 $D_h$。
+\end{proof}
+本节是固定移位的独立传统证明稿，引用的经典定理与定理1相同。
+原刊定理2中 $h$ 的量词、符号及常数下标仍须取得影像核定；
+本节不声称校正了陈景润原刊文字。
+
+\chapter{1978年权重及后续十五项组合}\label{ch:1978}
+\section{定量改进的比较规范}
+1978年改进论文的正式题录为《中国科学》第5期477--494页 \cite{chen1978}。在比较下界常数前，必须核对表示数的计数约定、局部因子归一化、是否计入重复素因子以及误差项的量词。不同归一化下的系数不能直接比较。本书以 Wu 2004 年的正式刊本 \cite{wu2004double} 第217页及第272--273页文献[8]、[9]为可追溯的二手证据：1978年21卷421--430页论文 \cite{chen1978first} 给出 $0.7544$；第477--494页中文论文 \cite{chen1978} 给出 $0.81$。两者是不同成果，不是同一篇的中英文刊本。上述系数使用与本书 $D_x$ 相同的奇异级数归一化。该年另有第701--739页的论文 \cite{chen1978sieve}，研究双素数表示数的上界，不能把其中的上界系数 $7.8342$ 与殆素数表示的下界系数混为一谈。
+
+\section{1978年公式(11)的有限加权机制}
+Wu 的正式刊本第254--256页引理9.1明确追溯至1978年中文论文第479页公式(11)，并给出一般参数的证明。据其引文，原文两组参数为 $(1/12,1/3.047)$、$(1/9.2,1/3.41)$；本文尚未核对原刊参数的印刷细节。以下为独立的排序论证；原刊影像尚未取得，故编号对应依据是 Wu 的文献定位，而非原件逐字校勘。
+
+固定 $0<\kappa<\sigma<1/3$，取 $z=x^\kappa$、$w=x^\sigma$。
+沿用第\ref{ch:theoremone}章剔除非既约素数后的候选集 $\mathcal A$，
+写 $P_z=\prod_{q<z,\ q>2,\ q\nmid x}q$，
+$\mathcal B=\{a\in\mathcal A:(a,P_z)=1\}$。
+对 $a\in\mathcal B$，定义 $s_1(a)$ 为 $[z,w)$ 内互异素因子的个数。
+对 $s_2(a)$、$s_3(a)$，分别计满足
+\[
+ w\le p_1<p_2<\sqrt{x/p_1},
+ \qquad z\le p_1<w\le p_2<\sqrt{x/p_1}
+\]
+的素数对 $(p_1,p_2)$，并要求 $p_1p_2\mid a$，
+且 $a/(p_1p_2)$ 的所有素因子均不小于 $p_2$。
+对 $s_4(a)$，计满足 $z\le p_1<p_2<p_3<w$ 的素数三元组，
+并要求 $p_1p_2p_3\mid a$，
+且 $a/(p_1p_2p_3)$ 的所有素因子均不小于 $p_2$。
+整数1的素因子限制按空条件处理。置 $S_j=\sum_{a\in\mathcal B}s_j(a)$。
+
+\begin{cllemma}[平方自由候选的精确排序判别]\label{lem:1978sort}
+设 $a\in\mathcal B$ 无平方因子，且 $a$ 有 $r\ge3$ 个互异素因子，
+按递增顺序为 $q_1<\cdots<q_r$。记 $k=s_1(a)$。
+则
+\[
+ s_2(a)=\ChenInd_{k=0},\qquad
+ s_3(a)=\ChenInd_{k=1},\qquad
+ s_4(a)=\max(k-2,0).
+\]
+\end{cllemma}
+\begin{proof}
+对满足前两种计数限制的素数对，任何未选的因子都不小于 $p_2$。
+因 $a$ 无平方因子，故必选 $(q_1,q_2)$，且此对满足
+$q_1q_2^2<q_1q_2q_3\le a<x$，
+所以乘积范围自动成立。
+当 $k=0$ 时两者均在 $[w,\infty)$，当 $k=1$ 时仅第一者在 $[z,w)$，
+而当 $k\ge2$ 时两者都在 $[z,w)$，得前两式。
+在三元组计数中同样必须选 $q_1,q_2$；
+第三者可为 $q_3,\dots,q_k$ 中任一，且无其他限制。
+故得第三式。
+\end{proof}
+
+\begin{clprop}[带正补偿项的组合下界]\label{prop:1978weight}
+对固定 $0<\kappa<\sigma<1/3$，有
+\[
+ R_2(x)\ge \#\mathcal B-\tfrac12 S_1-S_2-\tfrac12 S_3+
+                         \tfrac12 S_4-O_\kappa(x^{1-\kappa}).
+\]
+\end{clprop}
+\begin{proof}
+令逐点权重 $W(a)=1-s_1(a)/2-s_2(a)-s_3(a)/2+s_4(a)/2$。
+当 $a$ 无平方因子且 $r\ge3$ 时，引理 \ref{lem:1978sort} 给出
+$W(a)=0$：分别将 $k=0,1$ 或 $k\ge2$ 代入。
+当 $r\le2$ 时，$s_4=0$，且其他计数非负，因此 $W(a)\le1$。
+每个平方自由候选的权重均不超过其合法表示指示函数。
+对含平方因子的候选，不再使用该排序等式。
+因每个素因子至少为 $z$，素因子总数（含重数）不超过 $1/\kappa$，
+故 $|W(a)|\ll_\kappa1$，而此类候选数
+不超过 $x\sum_{n\ge\lceil z\rceil}n^{-2}=O(x^{1-\kappa})$。
+求和即得结论。
+\end{proof}
+区别于1966年简报及1973年简单加权扣除，这里保留正项 $S_4$：
+如果有三个及以上小素因子，负的单素因子权重本会造成过量扣除，
+而 $S_4$ 恰好将平方自由异常数的权重补回至零。
+这是一条有限组合恒等机制，尚不构成 $0.81$ 的解析证明。
+
+\begin{cllemma}[双参数平均与三阶补偿的精确表达]\label{lem:1978average}
+记命题 \ref{prop:1978weight} 的右侧（不含误差）为 $B(\kappa,\sigma)$。
+取两对参数 $0<\kappa_i<\sigma_i<1/3$，$i=1,2$，
+则
+\[
+ R_2(x)\ge\tfrac12 B(\kappa_1,\sigma_1)
+       +\tfrac12 B(\kappa_2,\sigma_2)
+       -O_{\kappa_1,\kappa_2}(x^{1-\min(\kappa_1,\kappa_2)}).
+\]
+对同一筛后平方自由子集合中的元素 $a$，令 $k$ 为其中
+落在 $[z,w)$ 的素因子数，则 $s_4(a)=(k-2)_+$。其有限二项式展开为
+\[
+ (k-2)_+=\sum_{j=3}^k(-1)^{j-3}(j-2)\binom{k}{j}.
+\]
+\end{cllemma}
+\begin{proof}
+两个已成立下界取平均即得第一式。
+当 $k\le2$，和为空。对 $k\ge3$，由
+$\sum_{j=0}^k(-1)^j\binom{k}{j}=0$ 和
+$\sum_{j=0}^k(-1)^jj\binom{k}{j}=0$，
+有 $\sum_{j=0}^k(-1)^j(j-2)\binom{k}{j}=0$。
+前三项之和为 $-2+k+0=k-2$；
+移项即得正确展开。
+\end{proof}
+正补偿项虽然非负，但若所用筛下界在相应水平为零，就不能仅凭其非负性取得严格数值收益。
+Wu 第256页说明了两组参数、Buchstab 分解和转换原理共同回收该项的必要性；
+进一步的十五项组合及解析估计是其引理9.2及后续章节的内容，
+下节重构其十五项有限组合，不将 Wu 后续的 $0.836$ 证明误记为陈氏1978年原证。
+
+
+\section{双参数的十五项组合：有限计数重构}
+本节依据 Wu \cite{wu2004double} 正式刊本第256--260页引理9.2及式(9.4)--(9.9)，
+独立解释其对1978年权重的后续发展。不得把该引理归为1978年原论文的原式。
+取
+\[
+ 0<\kappa_1<\kappa_2<\rho<\sigma_2<\sigma_1<1/3,
+ \qquad 3\kappa_1+\rho\ge1/2.
+\]
+简记 $A=x^{\kappa_1}, B=x^{\kappa_2}, C=x^\rho,
+ E=x^{\sigma_2}, F=x^{\sigma_1}, H=x^{1/2-2\kappa_1}$，
+以及 $b(p)=\sqrt{x/p}$。
+所有下述字母 $p,q,r,s$ 均为与 $x$ 互素的素数。
+暂只计候选集中无平方因子的元素，定义
+\[
+ T(d,t)=\#\{a\in\mathcal A:\mu^2(a)=1,\ d\mid a,\
+                   \text{每个素因子 }v\mid a/d\text{ 满足 }v\ge t\}.
+\]
+以下 $d$ 是不同素数的乘积，$T(1,t)$ 也按同一定义。
+当所列因子已不小于 $t$ 或被除去时，该记号等价于相应筛计数；
+特别地已经选定的素因子不会再次出现在余因子中。
+表中每行在指定域内对对应的 $T(d,t)$ 求和，所得为 $U_i$。
+\[
+\begin{array}{c|l|c|c}
+ i&\text{求和域}&d&t\\\hline
+1&A\le p<B&p&p\\
+2&A\le p<F&p&A\\
+3&A\le p<E&p&A\\
+4&A\le p<q<B&pq&A\\
+5&A\le p<B,\ B\le q<H/p&pq&A\\
+6&A\le p<B,\ C\le q<E&pq&p\\
+7&F\le p<q<b(p)&pq&q\\
+8&E\le p<q<b(p)&pq&q\\
+9&A\le p<F\le q<b(p)&pq&q\\
+10&B\le p<E\le q<b(p)&pq&F\\
+11&B\le p<q<r<E&pqr&q\\
+12&B\le p<E,\ F\le q<r<b(p)&pqr&q\\
+13&A\le p<q<r<s<B&pqrs&q\\
+14&A\le p<q<r<B\le s<H/r&pqrs&q\\
+15&B\le p<E\le q<r<s<F&pqrs&r
+\end{array}
+\]
+空域约定为零。该表是对原文各筛项的统一记号改写，使用半开区间防止端点重计。
+
+\begin{cllemma}[带已选因子的 Buchstab 差分]\label{lem:1978buch}
+对 $1<u\le v$，
+\[
+ T(d,u)-T(d,v)=
+ \sum_{\substack{u\le q<v\\q\nmid d}}T(dq,q).
+\]
+\end{cllemma}
+\begin{proof}
+左侧计余因子最小素因子位于 $[u,v)$ 的元素。
+其最小素因子唯一，且因平方自由性不能整除 $d$。
+除去该因子 $q$ 后，余因子全不小于 $q$，
+故右侧恰好分成互不相交的类。
+\end{proof}
+
+\begin{cllemma}[低阈值的三次差分]\label{lem:1978low}
+定义
+$V=\sum_{A\le p<B}T(p,A)$，
+$J=\sum_{A\le p<q<r<B}T(pqr,p)$。
+则
+\[
+ 2T(1,B)=2T(1,A)-U_1-V+U_4-J .
+\]
+\end{cllemma}
+\begin{proof}
+首次差分给出 $T(1,B)=T(1,A)-U_1$。
+对 $U_1$ 中的 $T(p,p)$，将下端改为 $A$，
+由引理 \ref{lem:1978buch} 得
+$U_1=V-\sum_{A\le q<p<B}T(pq,q)$。
+再把后一个双和的筛阈值 $q$ 改为 $A$，
+得到 $U_4-J$，因为所扣除的新增最小因子严格小于 $q$。
+代入两式即得。
+\end{proof}
+
+\begin{cllemma}[第二组权重的中间素数分解]\label{lem:1978middle}
+记 $S_1',S_3'$ 为 $(\kappa_2,\sigma_2)$ 的权重计数，令
+\[
+ \begin{aligned}
+ G&=\sum_{A\le p<B,\ B\le q<C}T(pq,p),\\
+ K&=\sum_{B\le p<E\le q<r<F}T(pqr,r).
+ \end{aligned}
+\]
+则
+\[
+ S_1'=U_3-V-G-U_6,\qquad
+ S_3'=U_{10}-U_{12}+K.
+\]
+\end{cllemma}
+\begin{proof}
+对 $S_1'$，把 $T(q,B)$ 改为 $T(q,A)$，
+所扣除的最小余素因子 $p$ 在 $[A,B)$；
+再按 $q<C$ 或 $q\ge C$ 分割，得到 $G+U_6$。
+而原单和扩大至 $[A,E)$ 后须减去 $V$。
+对 $S_3'$，固定 $B\le p<E$，
+由 $E<F<x^{1/3}$ 得 $F<b(p)$。
+将 $T(pq,q)$ 的阈值统一改成 $F$：
+当 $E\le q<F$ 时加回差 $T(pq,q)-T(pq,F)$，
+按最小余素因子 $r$ 分类即为 $K$；
+当 $F\le q<b(p)$ 时扣除差 $T(pq,F)-T(pq,q)$，
+对其最小余素因子排序，得到 $U_{12}$。
+统一阈值的全部双和恰为 $U_{10}$。
+\end{proof}
+
+\begin{cllemma}[可回收的低阈值三元组]\label{lem:1978recovery}
+令
+$J'=\sum_{A\le p<q<B\le r<H/q}T(pqr,p)$。
+则 $G\ge U_5-J'$。
+\end{cllemma}
+\begin{proof}
+由于 $3\kappa_1+\rho\ge1/2$，
+对 $p\ge A$ 有 $H/p\le C$。
+故 $G$ 可先限制其第二个素数 $q<H/p$。
+将该限制下的阈值 $p$ 改为 $A$，
+新增量由最小余因子 $r$ 满足 $A\le r<p$ 的三元组精确给出。
+重命名这三个已选素数，按两个低阈值因子递增排列，
+得到的扣除量正是 $J'$。若某个内区间为空，等式仍按零解释。
+\end{proof}
+
+\begin{cllemma}[正补偿项的区域配对]\label{lem:1978match}
+记 $S_4^{(1)}$ 为 $(\kappa_1,\sigma_1)$ 的正补偿计数。
+则
+\[
+ S_4^{(1)}-J-J'-K\ge -U_{13}-U_{14}+U_{15}.
+\]
+\end{cllemma}
+\begin{proof}
+$J$ 的三个因子全在 $[A,B)$；
+$J'$ 的前两个在 $[A,B)$、第三个在 $[B,H/q)$；
+$K$ 的第一个在 $[B,E)$、后二者在 $[E,F)$。
+这三个域两两不交，且均属于 $S_4^{(1)}$ 的域：
+$H/q\le C<E<F$。所以可以从 $S_4^{(1)}$
+只保留这三个域上的项，每个三元组的阈值均为第二个因子。
+在 $J$ 域，阈值由第一个提高到第二个的差，
+经引理 \ref{lem:1978buch} 给出负的四元组和 $-U_{13}$。
+新增最小余因子在原第一、第二因子之间，
+因而按四元组递增排列后，筛阈值为新第二个因子。
+在 $J'$ 域同样处理，原第二因子成为新第三个，
+所以其上限 $H/q$ 正变为表中 $H/r$，所得为 $-U_{14}$。
+在 $K$ 域，保留项阈值为第二因子，
+而被扣除项阈值为第三因子；差为非负。
+新增最小余因子介于这两者之间，按递增排列得到 $+U_{15}$。
+每一次都是双射，不需要对素数分布作任何假设。
+\end{proof}
+
+\begin{clprop}[十五项组合不等式的闭合]\label{prop:1978fifteen}
+在上述参数条件下，令 $R_2(x)$ 为本书表示数，则
+\[
+ \begin{aligned}
+ 4R_2(x)\ge{}&4T(1,A)-U_1-U_2-U_3+U_4+U_5+U_6\\
+ &-2U_7-2U_8-U_9-U_{10}+U_{11}+U_{12}\\
+ &-U_{13}-U_{14}+U_{15}-O_{\kappa_1}(x^{1-\kappa_1}).
+ \end{aligned}
+\]
+\end{clprop}
+\begin{proof}
+对平方自由候选，命题 \ref{prop:1978weight} 的逐点论证无需平方因子误差。
+将第二组 $(\kappa_2,\sigma_2)$ 的下界乘2，
+得到 $2T(1,B)-S_1'-2U_8-S_3'+U_{11}$。
+依引理 \ref{lem:1978low}、\ref{lem:1978middle}
+将其改写为
+\[
+ 2T(1,A)-U_1-U_3+U_4+U_6-2U_8-U_{10}
+            +U_{11}+U_{12}+G-J-K.
+\]
+由引理 \ref{lem:1978recovery} 以 $U_5-J'$ 替代 $G$ 的下界。
+第一组 $(\kappa_1,\sigma_1)$ 的两倍权重是
+$2T(1,A)-U_2-2U_7-U_9+S_4^{(1)}$。
+相加，再用引理 \ref{lem:1978match} 即得十五项式（此时不需要误差）。
+若将每个 $T$ 恢复为含重复因子的原筛计数，
+可能受影响的候选都有某个素数 $q\ge A$ 的平方因子，
+其个数为 $O(x^{1-\kappa_1})$。每个候选的已选因子组数
+至多为仅依赖 $\kappa_1$ 的常数，因为其素因子总数不超过 $1/\kappa_1$。
+故恢复原筛计数的总误差仍为所述幂次界。
+\end{proof}
+
+\section{十五项的直接线性筛接口}
+以下只完成 $U_1$ 至 $U_6$ 的直接筛接口；后续转换项不由此自动控制。
+在 Wu 第261页式(10.1)的参数区间内取
+$\kappa_1=1/12,\ \kappa_1<\kappa_2\le1/8,\ \rho=1/4,\
+1/4<\sigma_2<\sigma_1<1/3$，
+并保留 $3\sigma_1+\kappa_1>1,\ 2\sigma_1+\sigma_2+\kappa_2>1$。
+记 $\Theta(x)=xD_x/(\log x)^2$。
+定义 $\mathfrak f(t)=2e^{-\gamma}f(t)$、
+$\mathfrak F(t)=2e^{-\gamma}F(t)$，仅为本节消去 Euler 常数的记号。
+
+\begin{cllemma}[固定有序素因子积的余项重数]\label{lem:1978multiBV}
+对表中 $i=1,\ldots,6$ 的每个素因子组 $d$，记其筛阈值为 $x^\alpha$；
+采用水平 $x^{1/2-\eta}/d$（$\eta>0$ 固定）。
+则线性筛中余项的绝对值和，在每个 $i$ 内均为
+$O_{\eta,C_0}(x(\log x)^{-C_0})$（任意固定 $C_0$），
+其中不计平方自由限制的恢复误差。
+\end{cllemma}
+\begin{proof}
+先对原候选集而非平方自由子集使用筛。
+已选 $d$ 与小筛素数积 $m$ 可能共享一个素数；
+故应分两种情况。若 $(d,m)=1$，同余计数为
+$A_{dm}$，其标准主项为 $\operatorname{Li}(x)/\varphi(dm)$。
+若 $m$ 含已选素数，余因子的筛涉及该素数的更高次幂。
+仍有 $dm\le x^{1/2-\eta}$，且 Bombieri--Vinogradov
+对任意模数成立，不要求平方自由。
+主项局部密度应取
+$g_d(p)=\varphi(d)/\varphi(dp)$，
+即 $p\mid d$ 时为 $1/p$，否则为 $1/(p-1)$。
+在 $i=1,\ldots,6$ 的实际区域，已选素数均不小于筛阈值，
+所以后一情况事实上不会发生。
+所有已选因子至少为 $A$，任一模数 $n\le x^{1/2}$ 
+最多含 $1/(2\kappa_1)$ 个这样的互异素因子。
+因此 $n=dm$ 的表示数至多为一个仅依赖 $\kappa_1$ 的常数
+（选择一或两个素因子），即使 $m$ 包含其他大素因子也成立。
+余项和由此归约到 Bombieri--Vinogradov 的绝对误差和；
+以实际 $A_d$ 为主项时的归一化误差按引理 \ref{lem:bvinterface}
+同样只损失固定对数幂。固定例外素数积的水平调整
+按引理 \ref{lem:linearhyp} 进行。
+最后，恢复平方自由限制的误差为 $O(x^{1-\kappa_1})$，
+因每个异常候选的已选因子组数有统一上界。
+\end{proof}
+
+\begin{clprop}[直接筛六项的积分剖面]\label{prop:1978firstsix}
+记 $a=\kappa_1,b=\kappa_2,c=\rho,e=\sigma_2,f_1=\sigma_1$，
+并令 $M_i$ 为如下积分：
+\[
+\begin{aligned}
+ M_1&=\int_a^b\mathfrak F((1/2-t)/t)\,\frac{dt}{t^2},\\
+ M_2&=\frac1a\int_a^{f_1}\mathfrak F((1/2-t)/a)\,\frac{dt}{t},\\
+ M_3&=\frac1a\int_a^e\mathfrak F((1/2-t)/a)\,\frac{dt}{t},\\
+ M_4&=\frac1a\int_a^b\frac{dt}{t}\int_t^b
+             \mathfrak f((1/2-t-u)/a)\,\frac{du}{u},\\
+ M_5&=\frac1a\int_a^b\frac{dt}{t}\int_b^{1/2-2a-t}
+             \mathfrak f((1/2-t-u)/a)\,\frac{du}{u},\\
+ M_6&=\int_a^b\frac{dt}{t^2}\int_c^e
+             \mathfrak f((1/2-t-u)/t)\,\frac{du}{u}.
+\end{aligned}
+\]
+则 $\limsup U_i/\Theta(x)\le M_i$（$i=1,2,3$），
+$\liminf U_i/\Theta(x)\ge M_i$（$i=4,5,6$）。
+基项满足
+$\liminf T(1,A)/\Theta(x)\ge \mathfrak f(1/(2a))/a$。
+\end{clprop}
+\begin{proof}
+对每项按引理 \ref{lem:1978multiBV} 取水平，并应用第\ref{ch:theoremone}章
+已核对的线性筛定理。令 $t=\log p/\log x$、$u=\log q/\log x$。
+固定因子积的局部主项为 $\operatorname{Li}(x)/\varphi(d)$；
+筛乘积由命题 \ref{prop:normalization} 的证明对紧的正指数区间
+一致给出 $2e^{-\gamma}D_x/(\alpha\log x)$。
+参数 $s$ 为 $(1/2-\eta-\log d/\log x)/\alpha+o(1)$。
+对上界项 $i=1,2,3$，$s$ 统一大于1；
+对下界项若 $s\le2$，直接用非负性（$f(s)=0$），无需在该处
+调用有正主项的下界筛。对于 $s>2$ 使用下界筛。
+由于 $f$ 在2连续，分界不会产生额外积分误差。
+将 $1/(p-1)$ 替为 $1/p$，由固定正指数下界得总误差趋零。
+用引理 \ref{lem:primemeasure} 的弱收敛及
+命题 \ref{prop:pairintegral} 的移动边界论证，逐项得到积分。
+各区域边界为有限条线段，极限测度为零；
+函数在所需紧区间有界，若下界参数小于2则定义贡献为0。
+最后对固定的筛误差参数和 $\eta$ 依次取趋零极限，
+得到所述单侧界。基项不含已选因子，以 $\alpha=a$ 即得。
+\end{proof}
+本节给出六项与基项的解析接口，未对积分作最终严格数值组合；
+下一节处理六个转换扣除项，并给出可复算的保守常数。
+特别是不能把直接筛的零下界当成对正补偿项的有效正估计。
+
+
+\chapter{半水平转换筛及数值证书}\label{ch:half}
+\section{Buchstab 函数上界的独立证书}
+后文使用的粗糙数渐近公式为外引经典定理，其所需数值上界可由延迟方程独立证明。
+记 $B(u)=u\omega(u)$，由 Buchstab 函数定义，
+$B(u)=1$（$1\le u\le2$），且 $B'(u)=B(u-1)/(u-1)$（$u>2$）。
+以下仅依赖此延迟方程，不使用粗糙数渐近式。
+
+\begin{cllemma}[有限区间的整数上界]\label{lem:buchstabgrid}
+对 $7/2\le u\le9/2$，有
+\[
+ \omega(u)\le 56152196161473/10^{14}<0.561522.
+\]
+\end{cllemma}
+\begin{proof}
+取 $H=1048576$、$J=10^{14}$、$u_i=i/H$。
+由单位区间递推，$B$ 非负且单调不减。
+以 $C_i/J$ 作为 $B(u_i)$ 的上界，令
+$C_i=J$（$H\le i\le2H$），其余 $2H<i\le9H/2$ 令
+\[
+ C_i=C_{i-1}+\left\lceil \frac{C_{i-H}}{i-H-1}\right\rceil .
+\]
+事实上，在 $[u_{i-1},u_i]$ 上，
+$B(u-1)\le B(u_{i-H})$ 且 $u-1\ge(i-H-1)/H$。
+积分长度为 $1/H$，乘以 $J$ 并向上取整，即得递推。
+对每个 $7H/2<i\le9H/2$ 和整个小区间，
+\[
+ J\omega(u)=JB(u)/u\le
+ \left\lceil \frac{HC_i}{i-1}\right\rceil .
+\]
+配套整数程序 \texttt{cert\_buchstab.js} 逐项计算，
+在 $1048576$ 个小区间上的最大上端与对应右端下标分别为
+\[
+ 56152196161473,\qquad 4422410.
+\]
+递推仅用整数加、乘、除及向上取整；
+程序检查数值存储范围，故无浮点舍入或定宽整数溢出问题。
+所有端点均被闭区间覆盖，得所述严格比较。
+\end{proof}
+
+\begin{clprop}[半轴的统一 Buchstab 上界]\label{prop:buchstaball}
+对所有实数 $u\ge3.5$，有 $\omega(u)\le0.561522$。
+\end{clprop}
+\begin{proof}
+取 $c=0.561522$。引理 \ref{lem:buchstabgrid} 已覆盖 $[3.5,4.5]$。
+若已覆盖 $[3.5,v]$，其中 $v\ge4.5$，
+则对 $v\le t\le v+1$，有 $t-1\in[3.5,v]$，
+故 $B'(t)=\omega(t-1)\le c$。
+由 $B(v)\le cv$，积分得到
+$B(t)\le cv+c(t-v)=ct$。对整数长度区间归纳即得。
+\end{proof}
+因此命题 \ref{prop:1978four} 使用的 $\omega_0$ 数值输入已经解除；
+仍须引用粗糙数渐近公式本身。本证书并不声称证明了 Fouvry 定理，
+也不把对函数上界的有限计算等同于原始筛法论文的形式化验证。
+
+\section{六个转换扣除项：统一的半水平路线}
+本节依据 Wu \cite{wu2004double} 第220--223页引理2.3、2.6、2.10，
+及第263--266页式(10.6)--(10.12)和定理2的末段计算。
+这里不用 Fouvry 的强分布水平（引理2.6），而以 Pan--Ding 平均分布定理
+（引理2.3）统一处理六项。另以引理2.10的 Buchstab 粗糙数估计及其
+数值上界为已知无条件输入。本书不重证这些经典定理；
+这是现代替代路线，不是1978年原刊逐式校勘。
+
+\begin{cllemma}[转换余项的绝对和接口]\label{lem:1978pd}
+固定 $0<a<1/4$。考虑有限多类二元组 $(m,p)$，
+其中 $m\le x^{1-a}$，$m$ 的所有素因子至少为 $x^a$，
+$m$ 带非负有界权 $c(m)$，$p$ 为素数，
+给定固定 $0<\lambda\le1$，要求 $x^a\le r(m)<p\le\lambda x/m$。
+允许 $r(m)$ 依赖 $m,x$；空区间的权置零。
+假设所有类总权 $W=O(x/L)$（$L=\log x$），
+且整数 $mp$ 的表示重数有固定上界。则满足 $x-mp$ 为素数的总权满足
+\[
+ \limsup_{x\to\infty}
+ \left(\frac{\#_{\rm weighted}\{(m,p):x-mp\in\mathbb P\}}{\Theta(x)}
+       -8\frac{WL}{x}\right)\le0 .
+\]
+\end{cllemma}
+\begin{proof}
+对单类及 $(d,x)=1$，令 $B_d$ 为满足 $mp\equiv x\bmod d$ 的加权计数，
+$X_0=\sum_m c(m)(\operatorname{Li}(\lambda x/m)-\operatorname{Li}(r(m)))$。
+Pan--Ding 定理给出对固定 $C_0,\eta>0$，$D=x^{1/2-\eta}$，
+\[
+ \sum_{d\le D,\,(d,x)=1}\mu^2(d)
+ \left|B_d-\frac{1}{\varphi(d)}
+ \sum_{(m,d)=1}c(m)(\operatorname{Li}(\lambda x/m)-\operatorname{Li}(r(m)))\right|
+ \ll xL^{-C_0}.
+\]
+具体应用 Wu 第220--221页引理2.3的第一、第三个平均式：
+第一式的共同上限取 $y=\lambda x\le x$，第三式取
+$r_2(m)=r(m)$，仍以 $x$ 为定理的全局参数、$\alpha=a/2$。
+两式相减恰是 $r(m)<p\le\lambda x/m$ 的计数误差，
+并非把剩余类参数 $x$ 改成 $\lambda x$。
+同余类仍为 $mp\equiv x\bmod d$，故 $(d,x)=1$ 时
+实际同余计数自动满足 $(m,d)=1$。
+支集 $m\le x^{1-a}\le x^{1-\alpha}$，且仅保留 $r(m)<\lambda x/m$ 的非空区间。
+在零权支集之外定义 $r_2(m)=\lambda x/m$，于是对全部正整数 $m$
+均有 $mr_2(m)\le x$，尤其满足原刊第221页所列
+$m\le x^\alpha$ 的函数条件，而其求和支集为 $m\le x^{1-\alpha}$。
+所有类的个数和权函数上界均固定，不随 $x$ 增长；
+原定理的权 $\mu^2(d)3^{\omega(d)}$ 更强。
+$D$ 小于任意固定对数损失的平方根水平。$d=1$ 给出
+$X_0=W+O(xL^{-C_0})$（对该类）。
+
+补回 $(m,d)>1$ 的主项的损失至多
+\[
+ \ll x\sum_{d\le D}\frac{\mu^2(d)}{\varphi(d)}
+       \sum_{\substack{p\mid d\\p\ge x^a}}
+       \sum_{\substack{m\le x\\p\mid m}}\frac1m
+ \ll x L^3\sum_{p\ge x^a}\frac1{p(p-1)}
+ \ll x^{1-a}L^3 .
+\]
+第二步用 $\sum_{m\le x,p\mid m}1/m\ll L/p$ 及
+$\sum_{d\le D,p\mid d}\mu^2(d)/\varphi(d)\ll L^2/(p-1)$
+（引理 \ref{lem:totient}）。
+换为实际总权 $W$ 的主项，余项仍可取任意固定对数节省。
+有限多类相加后亦然。
+对补数筛去小奇素数，排除整除 $x$ 的素数，
+局部密度为 $1/\varphi(d)$，引理 \ref{lem:linearhyp} 的条件成立。
+固定充分小 $\eta$，取阈值 $x^{1/4-\eta}$，内部水平 $D/Q_\delta$，
+筛参数趋于 $(1/2-\eta)/(1/4-\eta)\in(2,3)$。
+由命题 \ref{prop:normalization} 和 $F(s)=2e^\gamma/s$，
+主项系数为 $4D_x/[(1/2-\eta)L]$；
+固定 $\delta$ 的筛误差在 $\delta\to0$ 时消失。
+小补数素数的例外由有界重数给出 $O(x^{1/4})$。
+先对固定参数取上极限，再令 $\delta,\eta\to0$，即得结论，
+不需要参数随 $x$ 变化的一致阈值。
+\end{proof}
+
+\begin{cllemma}[四个三素数扣除项的转换域]\label{lem:1978triples}
+沿用上一节的参数 $a,b,c,e,f_1$。
+设 $\mathcal D_7,\mathcal D_8$ 分别为
+$f_1\le t<u\le(1-t)/2$ 和 $e\le t<u\le(1-t)/2$；
+$\mathcal D_9,\mathcal D_{10}$ 分别为
+$a\le t<f_1\le u\le(1-t)/2$ 和
+$b\le t<e\le u\le(1-t)/2$。
+则
+\[
+ \limsup U_i/\Theta(x)\le
+ 8\iint_{\mathcal D_i}\frac{dt\,du}{tu(1-t-u)}
+ \qquad(i=7,8,9,10).
+\]
+\end{cllemma}
+\begin{proof}
+在平方自由候选上，$U_7,U_8$ 的余因子若含两个素因子，
+总乘积至少为 $x^{4e}>x$。
+在 $U_9,U_{10}$ 中，相应下界为 $x^{a+3f_1}$、$x^{b+e+2f_1}$，
+均大于 $x$。因此余因子只能为1或一个素数。
+余因子为1的已选积至多 $x^{2/3}$，
+因为 $p<q<\sqrt{x/p}$ 蕴含 $p<x^{1/3}$。
+每个积唯一确定有序素数对，故例外为 $O(x^{2/3})$。
+否则取 $m=pq$，原下端阈值为 $q$ 或 $x^{f_1}$，
+均至少为 $x^a$。在 $q$ 处的等号被平方自由性排除；
+$U_{10}$ 固定阈值恰为素数的端点仅增加 $O(x^{1-f_1})$。
+$m\le x^{2/3}$，权为指示函数，表示重数有界。
+总权上界为 $\sum_{p,q}\pi(x/(pq))=O(x/L)$，
+因为 $x/(pq)\ge x^{1/3}$ 且固定幂区间的素数倒数和有界。
+引理 \ref{lem:1978pd} 遂适用。
+舍去下端限制只增加上界，素数定理和引理 \ref{lem:primemeasure}
+给出总权归一化至 $x/L$ 的上极限为所列双积分。
+\end{proof}
+
+\begin{cllemma}[四个转换积分的一维化]\label{lem:1978oneD}
+上述常数分别为
+\[
+ \begin{aligned}
+ M_7&=8\int_2^{1/f_1-1}\frac{\log(v-1)}v\,dv,&
+ M_8&=8\int_2^{1/e-1}\frac{\log(v-1)}v\,dv,\\
+ M_9&=8\int_a^{f_1}\frac{\log((1-t-f_1)/f_1)}{t(1-t)}\,dt,&
+ M_{10}&=8\int_b^e\frac{\log((1-t-e)/e)}{t(1-t)}\,dt .
+ \end{aligned}
+\]
+\end{cllemma}
+\begin{proof}
+对下端 $l(t)$，部分分式给出
+$\int_{l(t)}^{(1-t)/2}du/[u(1-t-u)]
+=\log((1-t-l(t))/l(t))/(1-t)$。
+前两项取 $l(t)=t$ 后令 $v=1/t-1$；
+后两项分别取 $l(t)=f_1,e$。
+\end{proof}
+Wu 原文在 $M_9$ 的小指数部分使用更强分布水平，
+系数为 $36/[5(1-t)]$；本书统一取8，
+故此处的 $M_9$ 不是原文 $F_9$ 的复算。
+
+\begin{clprop}[四阶补偿扣除项的统一转换]\label{prop:1978four}
+固定
+\[
+ a=1/12,\quad b=29/250,\quad c=1/4,\quad e=141/500,\quad f_1=41/125.
+\]
+令 $h_0=1/2-2a=1/3$，$\omega_0=0.561522$。则
+\[
+ \begin{aligned}
+ \limsup U_{13}/\Theta(x)&\le M_{13}
+ =8\omega_0\int_a^b\frac{\log(t/a)\log^2(b/t)}{2t^2}\,dt,\\
+ \limsup U_{14}/\Theta(x)&\le M_{14}
+ =8\omega_0\int_a^b
+       \left(\frac1a-\frac{1+\log(t/a)}t\right)
+       \frac{\log((h_0-t)/b)}t\,dt .
+ \end{aligned}
+\]
+\end{clprop}
+\begin{proof}
+两项的已选积 $d=p_1p_2p_3p_4$ 分别不超过 $x^{4b}$、
+$x^{2b+h_0}$，指数均小于1。
+余因子为1的项至多 $O(x^{\max(4b,2b+h_0)})$，
+每个积只有一个递增四元组。
+对余因子大于1的平方自由项，从其素因子选取最大者 $r$。
+令 $m$ 为已选积乘其余所有因子，则 $m\le x^{1-a}$，
+所有素因子至少为 $x^a$。
+按已选四个素因子在 $m$ 的递增素因子表中的位置分成有限多类：
+素因子总数至多 $1/a$。对每类，$m$ 唯一决定已选因子及余因子，
+权函数为指示函数；$r$ 的下端为第二个已选因子与其他余因子的最大值，
+没有其他余因子时只取前者。
+$r$ 严格大于下端且 $r\le x/m$。
+放宽 $r\nmid m$ 等限制得到非负二元组上界；
+新增重复因子项至多 $O(x^{1-a})$，因每个乘积的因子选择数有界。
+该分组确保 Pan--Ding 的可变下端只依赖 $m$。
+总权 $W$ 不超过对原四元组求和的粗糙数个数加幂次误差。
+
+给定四元组，设 $t_i=\log p_i/L$，$Y=x/d$。
+Buchstab 变量 $u=(1-\sum_i t_i)/t_2$。
+第13项 $u\ge(1-4b)/b>3.5$；
+第14项 $u\ge(1-2b-h_0)/b>3.5$；
+且二者 $u\le1/a$。Wu 引理2.10在这一紧区间给出
+粗糙数个数 $\le\omega_0 Y/\log p_2+O(Y/(\log p_2)^2)$。
+这里的数值界 $\omega(u)\le\omega_0$ 由本章前文命题 \ref{prop:buchstaball} 独立证明，粗糙数渐近式仍作为外引。
+由四重素数倒数和有界，$W=O(x/L)$，可用引理 \ref{lem:1978pd}。
+弱收敛及区域边界零测性质给出常数：
+在四元组指数区域积分 $8\omega_0\,dt_1dt_2dt_3dt_4/(t_1t_2^2t_3t_4)$。
+第13项区域 $a\le t_1\le t_2\le t_3\le t_4\le b$，
+对 $t_1,t_3,t_4$ 积分得第一式。
+第14项区域 $a\le t_1\le t_2\le t_3\le b\le t_4\le h_0-t_3$；
+因 $h_0>2b$，末积分始终非空。
+先积分 $t_1,t_4$，交换 $t_2,t_3$，使用
+$\int_a^t\log(v/a)dv/v^2=1/a-(1+\log(t/a))/t$ 得第二式。
+\end{proof}
+
+
+\section{半水平路线的严格常数证书}
+配套文件 \texttt{cert\_double\_sieve.js} 使用整数定点尺度 $J=10^{14}$，
+全部上下界分别定向取整，不依赖浮点积分。
+Wu 第266页最终组合对 $U_6,U_{11},U_{12},U_{15}$ 只取非负性；
+本书亦如此，不宣称已得到这些项的严格正下界。
+
+\begin{cllemma}[延迟微分剖面的定向网格]\label{lem:1978grid}
+写 $A_*(s)=sF(s)/(2e^\gamma)$、$a_*(s)=sf(s)/(2e^\gamma)$。
+对 $s_i=i/H$，$H=16384$，以 $J$ 为尺度的整数上下界
+$A_i^-,A_i^+,a_i^-,a_i^+$ 可如下构造：
+$i\le3H$ 时 $A_i^\pm=J$；$i\le2H$ 时 $a_i^\pm=0$；
+其余分别递推
+\[
+\begin{aligned}
+ A_i^-&=A_{i-1}^-+\left\lfloor a_{i-H-1}^-/(i-H)\right\rfloor,&
+ A_i^+&=A_{i-1}^++\left\lceil a_{i-H}^+/(i-H-1)\right\rceil,\\
+ a_i^-&=a_{i-1}^-+\left\lfloor A_{i-H-1}^-/(i-H)\right\rfloor,&
+ a_i^+&=a_{i-1}^++\left\lceil A_{i-H}^+/(i-H-1)\right\rceil .
+\end{aligned}
+\]
+\end{cllemma}
+\begin{proof}
+经典线性筛延迟微分方程给出
+$A_*'(s)=a_*(s-1)/(s-1)$（$s>3$）及
+$a_*'(s)=A_*(s-1)/(s-1)$（$s>2$）。
+逐单位区间归纳知两函数非负且不减。
+网格小区间内，分子分别取左右端的下、上界，
+分母分别取右、左端；积分长度为 $1/H$。
+乘以 $J$ 后取整即为递推式。
+依赖下标均严格小于 $i$，故归纳成立；
+非网格点取相邻左、右网格点的界。
+\end{proof}
+
+\begin{cllemma}[积分单侧证书及整数结果]\label{lem:1978cert}
+记 $M_0=\mathfrak f(1/(2a))/a$。各项有如下以 $J=10^{14}$ 为尺度的单侧界：
+\[
+\begin{array}{c|r|c}
+ i&\text{端点整数}&\text{方向}\\\hline
+0&1347333891240080&\text{下}\\
+1&389260319383114&\text{上}\\
+2&2043926295379162&\text{上}\\
+3&1733247390463598&\text{上}\\
+4&69628195036902&\text{下}\\
+5&211328429675248&\text{下}\\
+7&461001566280&\text{上}\\
+8&43448362919296&\text{上}\\
+9&517240282787688&\text{上}\\
+10&546922689239224&\text{上}\\
+13&2362430991251&\text{上}\\
+14&18494620342302&\text{上}
+\end{array}
+\]
+\end{cllemma}
+\begin{proof}
+$M_0=8a_*(6)$，用引理 \ref{lem:1978grid} 的下端。
+$M_1,M_2,M_3$ 各区间均分4096段。
+在 $[l,r]$，参数 $s$ 递减，取 $A_*(s(l))$ 网格上界及 $s(r)$ 作分母，
+将 $1/t$ 或 $1/t^2$ 以 $1/l$ 或 $1/l^2$ 作上界。
+$M_4,M_5$ 作代换 $u=t+(b-t)v$、$u=b+(h_0-t-b)v$，$0\le v\le1$。
+矩形各方向均分1024段；在 $[l,r]\times[v_-,v_+]$，
+第一种代换的 $u$ 下上端为 $l+(b-l)v_-$、$r+(b-r)v_+$，
+第二种为 $b+(h_0-r-b)v_-$、$b+(h_0-l-b)v_+$。
+记为 $u_-,u_+$，Jacobian 下端分别为 $b-r$、$h_0-r-b$。
+令 $s_-=(1/2-r-u_+)/a$、$s_+=(1/2-l-u_-)/a$，
+取 $a_*(s_-)$ 网格下界（若 $s_-\le2$ 则取0），
+以 $s_+$ 作分母及 $1/r,1/u_+$ 作其他因子的下界。
+所得非负下界乘面积，按整数向下取整。
+
+其余积分各均分4096段。对正有理数 $R\ge1$，
+用 $z=(R-1)/(R+1)$ 的20项奇次对数级数，
+尾项不超过 $2z^{41}/[41(1-z^2)]$；
+各项及尾项乘 $J$ 定向取整，见引理 \ref{lem:cert27}。
+$M_7,M_8$ 取 $\log(r-1)/l$；$M_9,M_{10}$ 分子递减、$t(1-t)$ 递增，
+取左端上界。
+$M_{13}$ 分别取 $\log(r/a)$、$\log(b/l)^2$、$1/l^2$ 的上界。
+$M_{14}$ 的括号为非负递增函数（导数 $\log(t/a)/t^2$），
+在右端以内部对数下界求上界；其他正因子取左端上界。
+乘 $8\omega_0$ 时仍向上取整。
+配套程序按端点整数计算所有小格，最后对积分尺度定向取整，得表中结果。
+\end{proof}
+
+\begin{clprop}[保守半水平路线的定量下界]\label{prop:1978half827}
+在经典无条件输入（含本节 Pan--Ding 定理及 Buchstab 上界）下，
+对所有充分大偶数 $x$，
+\[
+ R_2(x)\ge0.827\,\Theta(x).
+\]
+\end{clprop}
+\begin{proof}
+所取参数满足命题 \ref{prop:1978fifteen} 的阈值次序、
+$3a+c=1/2$、$3f_1+a>1$、$2f_1+e+b>1$。
+舍去非负项 $U_6,U_{11},U_{12},U_{15}$；
+用命题 \ref{prop:1978firstsix}、引理 \ref{lem:1978triples}、
+\ref{lem:1978oneD} 及命题 \ref{prop:1978four} 的单侧极限，
+归一化下极限至少为
+\[
+ \tfrac14(4M_0-M_1-M_2-M_3+M_4+M_5
+                   -2M_7-2M_8-M_9-M_{10}-M_{13}-M_{14}).
+\]
+引理 \ref{lem:1978cert} 代入给出严格下界
+$331019432114979/(4\cdot10^{14})=0.8275485802874475>0.827$。
+因 $D_x$ 一致远离零，固定幂次误差消失，故可保留 $0.827$。
+\end{proof}
+该路线使用1978年权重的后续十五项组合及已知 Pan--Ding、Buchstab 定理，
+系数超过1978年两项历史结果，但低于 Wu 2004年的 $0.836$，并非新研究纪录。
+下一章讨论 Wu 强水平路线的积分及其解析应用条件。1978年原刊的证据范围见第\ref{ch:verification}章。
+
+
+\chapter{强分布水平与积分精化}\label{ch:strong}
+\section{Fouvry 强分布水平：原文核验与适用边界}
+本节以 Fouvry 1987 年原论文 \cite{fouvry1987} 第618--620页为依据，
+同时核对 Wu \cite{wu2004double} 第219--222页引理2.2、2.6及第265--266页。
+下面将强水平定理本身、转换所需的截断接口和纯数值计算分开。
+原论文的推论2(i)已经是无条件定理；这里未重证它。
+
+\begin{cllemma}[良好可分解权的限制]\label{lem:wellfactorrestrict}
+称算术函数 $\lambda$ 为水平 $Q$、阶1的良好可分解函数，
+若其支集在 $[1,Q]$，$|\lambda|\le1$，且对任意实数分解
+$Q=Q_1Q_2$、$Q_i\ge1$，存在支集分别在 $[1,Q_i]$、
+绝对值不超过1的函数 $\lambda_i$ 使 $\lambda=\lambda_1*\lambda_2$。
+若 $\lambda$ 本身支持于平方自由整数，且 $P$ 是固定平方自由整数，则
+$\lambda(d)\ChenInd_{d\mid P}$ 仍是良好可分解函数。
+更一般地，可用完全乘性、绝对值不超过1的函数乘以 $\lambda$。
+\end{cllemma}
+\begin{proof}
+完全乘性掩码 $g$ 满足
+$g(\lambda_1*\lambda_2)=(g\lambda_1)*(g\lambda_2)$，
+所需支集和绝对值界不变。
+对于平方自由除数掩码，$d\mid P$ 并非完全乘性。
+但在线性筛应用中先限制素因子全属于 $P$ 的完全乘性掩码；
+剩余的平方自由限制不能由这一论证自动加入。
+在本引理所列平方自由支集条件下，两掩码作用于 $\lambda$ 的结果相同，
+即得所需结论。
+\end{proof}
+
+\begin{cllemma}[强水平的指数代数]\label{lem:fouvryexponent}
+令 $\nu=\log N/\log X$，$0<\nu<1/10$。
+Fouvry 原论文第620页推论2(i)的分布指数为
+$\vartheta(\nu)=5(1-\nu)/9$。在 $1/10-\nu$ 有固定正下界时，
+可取
+\[
+ R=X^{(4+5\nu)/9-\varepsilon/2},\qquad
+ S=X^{(1-10\nu)/9-\varepsilon/2},
+\]
+其中 $\varepsilon>0$ 充分小，则 $RS=X^{\vartheta(\nu)-\varepsilon}$，
+并满足原论文第619页条件(C.2)所需的幂次节省。
+\end{cllemma}
+\begin{proof}
+令 $r=\log R/\log X$、$s=\log S/\log X$，直接计算
+$r+s=\vartheta(\nu)-\varepsilon$、
+$2r+s=1-3\varepsilon/2$，
+以及 $5\nu/4+7r/4+2s=1-15\varepsilon/8$。
+故 $R^2S$ 与 $N^{5/4}R^{7/4}S^2$ 均不超过 $X^{1-\varepsilon}$。
+固定间隙保证 $R,S\ge1$。在 $\nu=1/10$ 处
+$\vartheta(\nu)=1/2$，本书用半水平路线处理端点附近，
+不使用负的分解水平。
+\end{proof}
+
+原定理的卷积块支集分别为 $[M,2M]$、$[N,2N]$，
+尺度明确为 $X=4MN$；同余剩余类参数满足 $|a_0|\le X$。
+短因子序列须满足原文式(1.3)的 Siegel--Walfisz 型条件
+（含与任意整数互素的限制）。Wu 引理2.6使用同类条件(i)、(ii)，
+并要求阶1良好可分解的筛权；这是有符号加权误差，
+不是对所有模数取绝对值的 Bombieri--Vinogradov 型界。
+
+\begin{cllemma}[素数短因子的互素分布条件]\label{lem:fouvryprimeSW}
+对 $N\ge2$，$\beta_n$ 为固定子区间 $I\subset[N,2N]$ 内的素数指示函数。
+则对任意 $B>0$、整数 $d,k\ge1$、$(k,a_0)=1$，
+\[
+ \sum_{\substack{n\equiv a_0\bmod k\\(n,d)=1}}\beta_n
+ -\frac1{\varphi(k)}\sum_{(n,dk)=1}\beta_n
+ \ll_B N\tau(d)^2(\log(2N))^{-B}.
+\]
+并且其支集的素因子满足 Wu 第221页条件(ii)（充分大 $N$）。
+\end{cllemma}
+\begin{proof}
+若 $k\le(\log(2N))^{B+3}$，由经典 Siegel--Walfisz
+的素数计数版本，对区间两端相减，
+不含 $d$ 的分布误差有任意固定对数节省。
+剔除整除 $d$ 的素数最多 $\omega(d)$ 个，合计损失不超过
+$2\omega(d)\le2\tau(d)^2$，可吸收。
+若 $k>(\log(2N))^{B+3}$，直接用区间整数计数 $N/k+1$
+及 $N/\varphi(k)$；当 $k\le N^2$ 时
+$k/\varphi(k)\ll1+\log k\ll\log(2N)$，
+当 $k>N^2$ 时 $\varphi(k)\ge\sqrt{k/2}$（由素数幂乘积直接验证），
+均给出所需界。最后 $\beta_n\ne0$ 时 $n$ 本身为素数，
+故其唯一素因子为 $n>\exp((\log\log n)^2)$，充分大时成立。
+\end{proof}
+
+\paragraph{全局截断的适用条件。}
+Wu 的式(10.12)对 $U_9,U_{13},U_{14}$ 中最小选定素数
+$p_1\le x^{1/10}$ 的区域使用引理2.6。
+本书已经核查短因子、分布指数及有符号筛权的区别，
+但未证明从上述双线性块定理到全体带乘积上限的转换集合的统一截断引理。
+特别是原文 $|a_0|\le X=4MN$，而在转换计数中 $a_0=x$；
+对于 $4MN<x$ 的块，不能直接以原文的统一性断言余项成立。
+还须控制各乘积截断、筛权掩码及固定指数小区间的误差汇总。
+不能因 Wu 已发表的定理2成立，就将本书这一独立推导的缺口省略。
+故以下强水平组合为明确的条件性重构，而非未加条件的独立证明。
+
+\section{强水平系数与一维积分证书}
+设 $a=1/12,b=29/250,e=141/500,f_1=41/125,h_0=1/3,c_0=1/10$。
+定义
+\[
+ w(t)=
+ \begin{cases}36/[5(1-t)],&a\le t\le c_0,\\8,&c_0<t\le b,\end{cases}
+ \quad
+ G(t)=\int_a^t\frac{w(v)}v\,dv,\quad
+ H(t)=\int_a^t\frac{G(v)}{v^2}\,dv.
+\]
+在 $U_9$ 的指数区间 $[a,f_1]$ 上将 $w$ 的第二段继续定义为8。
+数值上 $w(c_0)=8$，故该分段函数连续。
+
+\begin{cllemma}[强水平系数的筛函数归一化]\label{lem:fouvryprofile}
+假设前述统一截断接口成立，并可在
+$p_1$ 的固定小指数区间内应用 Rosser--Iwaniec 上界筛
+（Wu 引理2.2）的阶1良好可分解权及 Fouvry 强水平。
+先定义如下三个纯数学积分（其定义不依赖上述假设）：
+\[
+\begin{aligned}
+ F_9&=\int_a^{f_1}\frac{w(t)\log((1-t-f_1)/f_1)}{t(1-t)}\,dt,\\
+ F_{13}^{+}&=\omega_0\int_a^b\frac{G(t)\log^2(b/t)}{2t^2}\,dt,\\
+ F_{14}^{+}&=\omega_0\int_a^b\frac{H(t)\log((h_0-t)/b)}t\,dt,
+ \qquad \omega_0=0.561522 .
+\end{aligned}
+\]
+无条件的积分关系是：$F_9$ 等于 Wu 第265页式(10.12)中同名积分，
+$F_{13}^{+},F_{14}^{+}$ 分别为该页 $F_{13},F_{14}$ 的上界，
+而非与原四重积分恒等。
+只有当本引理开头的统一截断假设成立时，才能通过本书自己的
+强水平应用得到 $\limsup U_9/\Theta(x)\le F_9$、
+$\limsup U_{13}/\Theta(x)\le F_{13}^+$、
+$\limsup U_{14}/\Theta(x)\le F_{14}^+$。
+\end{cllemma}
+\begin{proof}
+先证明无条件的积分关系。Wu 第265页的三个积分均按
+$t_1=1/10$ 分段，恰对应 $w(t_1)$。第9项对第二个变量作
+引理 \ref{lem:1978oneD} 的部分分式积分即得到 $F_9$。
+第13、14项中 Buchstab 变量均大于3.5（命题 \ref{prop:1978four}），
+用命题 \ref{prop:buchstaball} 后，所有积分因子非负，
+以 $\omega_0$ 替代 $\omega$ 只会增加积分。
+交换紧区域上的积分顺序，先对最小素数指数积分得到 $G(t_2)$，
+再按命题 \ref{prop:1978four} 的次序计算，即为两项上界。
+这一步完全不需要统一截断假设。
+
+现在证明带假设的计数关系。
+在最小选定素数的指数为 $t\le c_0$ 时，若能以
+$x^{\vartheta(t)-\eta}$ 为有效水平，且用 $s$ 介于2与3的筛参数，
+局部乘积归一化给出主项乘数 $4/\vartheta(t)=36/[5(1-t)]$。
+先在固定窄指数区间内取最小水平，再令分割宽度与 $\eta$ 趋零；
+在 $t$ 靠近 $c_0$ 时用半水平，上下界系数连续衔接。
+$t>c_0$ 的乘数仍为8。非既约主项与小素数例外沿用半水平处理。
+若统一截断接口成立，即可在原二重、四重区域
+以 $w(t_1)$ 代替常数8。
+$F_9$ 对第二因子积分如引理 \ref{lem:1978oneD}；
+$F_{13}^{+}$、$F_{14}^{+}$ 用命题 \ref{prop:buchstaball} 的
+Buchstab 上界并先对第一个指数积分，得到 $G(t_2)$，
+再按命题 \ref{prop:1978four} 的顺序交换积分，得到所列式。
+\end{proof}
+
+\begin{cllemma}[两个直接筛积分的降维]\label{lem:fouvryreduce}
+记 $s(v)=(1/2-v)/a$。
+令
+\[
+ K_4(v)=
+ \begin{cases}
+ \log((v-a)/a),&2a\le v\le a+b,\\
+ \log(b/(v-b)),&a+b\le v\le2b,
+ \end{cases}
+\]
+\[
+ K_5(v)=
+ \begin{cases}
+ \log((v-a)(v-b)/(ab)),&a+b\le v\le2b,\\
+ \log(b(v-a)/(a(v-b))),&2b\le v\le h_0 .
+ \end{cases}
+\]
+则命题 \ref{prop:1978firstsix} 的积分满足
+\[
+ M_4=\frac1a\int_{2a}^{2b}\frac{\mathfrak f(s(v))K_4(v)}v\,dv,\qquad
+ M_5=\frac1a\int_{a+b}^{h_0}\frac{\mathfrak f(s(v))K_5(v)}v\,dv.
+\]
+\end{cllemma}
+\begin{proof}
+令 $v=t+u$，Jacobian 为1。第4项的 $t$ 范围
+为 $\max(a,v-b)\le t\le v/2$；
+第5项为 $a\le t\le\min(b,v-b)$。
+原双积分中的 $1/(tu)$ 变为 $1/[t(v-t)]$，
+其原函数为 $v^{-1}\log(t/(v-t))$。
+逐区间代入端点即得两个公式。
+\end{proof}
+
+\begin{cllemma}[积分包络的精确原函数]\label{lem:fouvryprimitive}
+有
+\[
+ G(t)=
+ \begin{cases}
+ (36/5)\log(11t/(1-t)),&a\le t\le c_0,\\
+ G(c_0)+8\log(10t),&c_0\le t\le b,
+ \end{cases}
+\]
+且
+\[
+ H(t)=
+ \begin{cases}
+ (36/5)(12-1/t)+G(t)(1-1/t),&a\le t\le c_0,\\
+ G(c_0)+72/5+80-(G(t)+8)/t,&c_0\le t\le b.
+ \end{cases}
+\]
+两函数均非负、不减。
+\end{cllemma}
+\begin{proof}
+第一式由 $1/[t(1-t)]=1/t+1/(1-t)$。
+分部积分 $H(t)=-G(t)/t+\int_a^t w(v)dv/v^2$，
+利用
+$1/[v^2(1-v)]=1/v^2+1/v+1/(1-v)$
+分别计算两段，得第二式。
+非负性及单调性直接来自积分定义。
+\end{proof}
+
+\begin{clprop}[强水平组合的严格数值证书]\label{prop:fouvrycert}
+将 $M_9,M_{13},M_{14}$ 分别替换为
+引理 \ref{lem:fouvryprofile} 中的 $F_9,F_{13}^{+},F_{14}^{+}$，
+其余项保持半水平的积分定义，
+则最终组合常数的严格下界为
+\[
+ \frac{3344156871878262}{4000000000000000}
+ =0.8360392179695655>0.836 .
+\]
+此为纯数值结论，不依赖上一节尚待补齐的统一截断接口。
+\end{clprop}
+\begin{proof}
+用引理 \ref{lem:1978grid} 的递推，改取 $H=1048576$、
+整数尺度 $J=10^{15}$。每个积分分段均分 $524288$ 小区间。
+对数用20项奇次级数及几何尾界；
+$z^{2j+1}$ 以定点下、上端分别递推乘 $z^2$ 并定向取整，
+故每项及尾项的舍入方向严格。对所有正分母取相反方向的端点；
+负号项先取上界，正号项先取下界。
+$K_4$ 两段分别递增、递减；$K_5$ 两段分别递增、递减，
+由显式对数比值直接可见。因此用相应左或右端取得下界。
+$G,H$ 递增，取右端上界；在 $H$ 的显式式子中，
+被减去的 $G(t)/t$ 使用 $G$ 的下界及向下取整。
+$F_9$ 在 $c_0$ 分段，分别控制 $(1-t)^{-2}$、$(1-t)^{-1}$。
+对 $F_7,F_8$ 采用未换元的 $t$ 积分形式
+$8\int_\sigma^{1/3}\log((1-2t)/t)dt/[t(1-t)]$。
+所得端点整数（均除以 $J$）为
+\[
+\begin{array}{c|r|c}
+i&\text{端点整数}&\text{方向}\\\hline
+0&13473609226226944&\text{下}\\
+1&3891860388041530&\text{上}\\
+2&20432155407981906&\text{上}\\
+3&17327283332284220&\text{上}\\
+4&697373640990636&\text{下}\\
+5&2118112078681956&\text{下}\\
+7&4608890092102&\text{上}\\
+8&434368536720094&\text{上}\\
+9&5161956935944999&\text{上}\\
+10&5468385604048281&\text{上}\\
+13&23309818845844&\text{上}\\
+14&182859411930934&\text{上}
+\end{array}
+\]
+配套文件 \texttt{cert\_fouvry.js} 已实际执行，
+检查整数储存范围和每个区间的非负性；共8388608个一维小区间。
+以系数 $(4,-1,-1,-1,1,1,-2,-2,-1,-1,-1,-1)$ 合成，
+再除以4，即得所述严格下界。
+\end{proof}
+由命题 \ref{prop:1978fifteen} 及此前已建立的直接筛界，
+若统一截断接口获得证明，则该数值证书足以保留 $0.836$。
+吴杰2004年正式论文定理2已发表这一无条件结论；
+本书目前完成其数值部分的独立严格复算，尚不能将上述条件性推导
+称为本书对其全部解析证明的独立复现。
+
+
+\chapter{混合水平：尺度、筛权与矩形应用}\label{ch:mixed}
+\section{尺度障碍的分区修复与保守常数再精化}
+为避免将 Fouvry 原定理擅自延伸到 $|a_0|>4MN$，
+本节先给出不使用强水平的更精细常数，再分离可安全应用强水平的乘积区域。
+最后明确指出剩余的筛权接口。以下证明不将数值证书当作解析分布定理。
+
+\begin{clprop}[半水平常数的精化]\label{prop:half832}
+在命题 \ref{prop:1978half827} 相同的经典无条件输入下，
+对所有充分大偶数 $x$，
+\[
+ R_2(x)\ge 0.832\,\Theta(x).
+\]
+\end{clprop}
+\begin{proof}
+保留命题 \ref{prop:1978half827} 的所有解析估计，
+仅将 $M_0,\ldots,M_5,M_7,M_8,M_{10}$ 的端点
+换为命题 \ref{prop:fouvrycert} 中已独立复算的精细端点。
+这些九项积分完全不涉及强分布水平。
+$M_9,M_{13},M_{14}$ 仍取引理 \ref{lem:1978cert} 的半水平上端，
+换算至尺度 $J=10^{15}$ 分别为
+$5172402827876880$、$23624309912510$、$184946203423020$。
+与强水平数值组合的三个对应上端之差的和为
+\[
+ \Delta=12847174490633/J.
+\]
+故半水平组合严格下界为
+\[
+ \frac{3344156871878262-12847174490633}{4J}
+ =0.83282742434690725>0.832.
+\]
+这里没有使用引理 \ref{lem:fouvryprofile} 的条件性解析结论，
+仅使用两个数值证书中与强水平无关的积分端点。
+\end{proof}
+
+\begin{cllemma}[局部尺度合规的矩形覆盖]\label{lem:fouvryrect}
+固定 $1/4<\xi<1$，选固定 $\delta>0$ 使
+$(1+\delta)^2<4\xi$ 且 $1+\delta<2$。
+将 $p_1,m$ 分别按公比 $1+\delta$ 的半开区间分割。
+只保留与 $\xi x<p_1m\le x$ 相交的矩形。
+若矩形的左端为 $N,M$，则
+\[
+ x<4MN\le4x,\qquad
+ \frac{\xi x}{(1+\delta)^2}<p_1m\le(1+\delta)^2x
+\]
+对该矩形内所有点成立（第二个上界可取非严格）。
+若另有固定 $p_1$ 指数区间 $a\le\log p_1/L\le b_0<1/10$，
+则充分大时 $\log N/\log(4MN)<1/10$，并与 $1/10$ 保持固定间隙。
+矩形总数为 $O_\delta(L^2)$。
+\end{cllemma}
+\begin{proof}
+任一保留矩形含一点 $(p_*,m_*)$，
+$\xi x<p_*m_*\le x$，故
+$MN>\xi x/(1+\delta)^2>x/4$ 且 $MN\le x$。
+整个矩形内乘积在 $[MN,(1+\delta)^2 MN]$ 中，
+立即得到范围。又 $\log(4MN)=L+O(1)$，
+$\log N=\log p_1+O_\delta(1)$，故指数变化 $O_\delta(1/L)$。
+两个坐标均在 $[1,2x]$ 内，各仅有 $O_\delta(L)$ 个区间。
+半开区间保证每点只属于一个矩形。
+\end{proof}
+
+\begin{cllemma}[固定比例截断的主项质量]\label{lem:fouvrymassslice}
+在命题 \ref{prop:1978four}、引理 \ref{lem:1978triples}
+的参数下，对 $U_9,U_{13},U_{14}$ 转换后的非负候选，
+将乘积上限 $x$ 改为 $\lambda x$（固定 $\lambda>0$），
+而保持已选四因子或两因子的指数域不变。
+则忽略补数素性后：
+三素数项的归一化总权（尺度 $x/L$）至多为原双积分的 $\lambda$ 倍；
+四阶项在 $\lambda_-x<mp_1\le\lambda_+x$ 的归一化总权
+至多为原四重积分（以 $\omega_0$ 代替 $\omega$）
+的 $(\lambda_+-\lambda_-)$ 倍。
+上述结论可限制 $p_1$ 的任意固定指数子区间。
+\end{cllemma}
+\begin{proof}
+三素数项可舍去第三素数的原下端限制，
+用 $\pi(\lambda x/(p_1p_2))$ 的素数定理，
+因 $p_1p_2\le x^{2/3}$，渐近误差一致。
+在比例带上取两端差，主项为
+$(\lambda_+-\lambda_-)x/[p_1p_2\log(x/(p_1p_2))]$，
+再用素数倒数测度得相同的比例带公式。
+四阶项记 $d=p_1p_2p_3p_4$、$Y=x/d$、$z=p_2$。
+Wu 引理2.10的粗糙数渐近式在固定紧指数区间一致，
+当 $0<\lambda_-<\lambda_+$ 固定时，在两端 $\lambda_\pm Y$ 相减。
+Buchstab 参数分别为 $u+\log\lambda_\pm/\log z$，
+与 $u$ 相差 $O(1/L)$。
+由延迟方程，$\omega$ 在该紧区间连续且一致连续，
+故差的主项为
+$(\lambda_+-\lambda_-)\omega(u)Y/\log z+o(Y/\log z)$。
+再用命题 \ref{prop:buchstaball} 的上界，
+并对已选素数作倒数测度积分，得到所述界。
+当下端为零时只用上端公式。
+平方因子和余因子1的误差仍为幂次节省。
+若因矩形放宽而将 $p_1$ 与其他已选因子的大小关系
+改为矩形端点关系，则指数边界偏移 $O_\delta(1/L)$，
+由引理 \ref{lem:primemeasure} 的弱收敛和边界零测性质可吸收。
+\end{proof}
+
+\begin{clprop}[合规区域的强水平替代接口]\label{prop:fouvrysliced}
+额外假设 Wu 引理2.2的上界筛余项在本书所用维数1局部密度下，
+可以写成固定有限个阶1良好可分解权之和，
+且每个权本身支持于平方自由整数（或其 $d\mid P(z)$ 的限制仍满足
+同阶良好可分解条件）。
+则对三个转换项，可在上述积分中使用有效乘数
+\[
+ w_{\rm mix}(t)=2+\tfrac34 w(t).
+\]
+这不是假设 Fouvry 原定理对所有乘积块均匀成立。
+\end{clprop}
+\begin{proof}
+固定 $\xi,\delta$ 如引理 \ref{lem:fouvryrect}，
+先限制 $p_1$ 的指数在 $[a,1/10-\epsilon]$，按固定窄指数段分割。
+在 $\xi x<mp_1\le x$ 的部分，用引理 \ref{lem:fouvryrect}
+的矩形外覆盖。短序列为矩形内的素数指示函数。
+第9项的长序列按 $m=p_2p_3$ 计有界重数，
+将 $p_2<\sqrt{x/p_1}$ 放宽为矩形左端的条件；
+其余两项的长序列由 $p_2,p_3,p_4$ 与粗糙余因子组成，
+将 $p_1<p_2$ 放宽至矩形左端。长序列只依赖 $m$，
+且已选因子组数有固定上界，因为所有因子至少为 $x^a$。
+第9项若第三素数低于 $x^a$，可以先舍弃其
+$O(x^{2/3+a})$ 个例外；原筛阈值实际上已排除该情形。
+第13、14项的余因子为1以及重复因子亦按前文处理。
+各矩形的支集满足 $[M,2M]\times[N,2N]$，
+短序列满足引理 \ref{lem:fouvryprimeSW}，
+而 $|a_0|=x<4MN$，正落入 Fouvry 推论2(i)的统一范围。
+取水平 $Q=(4MN)^{5(1-\nu)/9-\eta}$，
+$\nu=\log N/\log(4MN)$，固定 $\eta>0$ 足够小。
+在窄指数段内可用其最小水平，较小水平的良好可分解权
+也具有较大水平的良好可分解性：
+任一较大水平分解可缩减两因子的容量使乘积等于原水平。
+取筛阈值 $z=x^{1/4}$，则 $s=\log Q/\log z$ 落在 $(2,3)$。
+量化 Mertens 乘积估计给出 Wu 式(2.3) 的统一常数，
+删去整除 $x$ 的素数只降低该逆乘积。
+在额外的筛权假设下，引理 \ref{lem:wellfactorrestrict}
+允许以完全乘性掩码限制筛素数集合，
+Fouvry 的有符号加权余项为 $O(xL^{-C})$。
+主项中 $(mp_1,d)=1$ 的限制可补回：
+所有候选因子至少为 $x^a$，表示重数有界，故含指定大素数
+$q\ge x^a$ 的乘积权至多 $O(x/q)$；
+再对 $d$ 的素因子求和，使用引理 \ref{lem:totient}，
+总损失 $O(x^{1-a}L^2)$ 每矩形亦足够。
+小补数素数与外覆盖中的非正补数可按筛上界处理：
+只需要原来的正素数候选包含在筛后集合，
+外覆盖的额外元素并不会减小上界。
+固定筛参数、指数分段和矩形宽度后，
+对 $O_\delta(L^2)$ 个矩形汇总，余项仍可任意对数节省。
+主项乘数趋于 $w(t)=4/\vartheta(t)$。
+
+对 $mp_1\le\xi x$ 的部分，使用引理 \ref{lem:1978pd}
+（取其中的固定比例参数 $\lambda=\xi$，保留全局尺度及剩余类 $x$），
+主项乘数为8。引理 \ref{lem:fouvrymassslice} 表明
+两部分的质量分别至多为
+$\xi$ 和 $(1+\delta)^2-\xi/(1+\delta)^2$
+乘对应的未截断积分质量。
+先取 $x\to\infty$，再令矩形宽度 $\delta\to0$，
+窄指数段宽度、$\eta$ 和筛误差参数趋零。
+因此有效乘数为 $8\xi+(1-\xi)w(t)$。
+最后令 $\epsilon\to0$（端点处以半水平处理），
+再令 $\xi\downarrow1/4$，得到所列乘数。
+全部极限均取自已经成立的单侧估计，
+不要求随 $x$ 变化的阈值一致。
+\end{proof}
+本命题解除的是强水平的局部尺度与乘积截断障碍，
+而不是良好可分解权的平方自由限制障碍。
+Wu 第220页引理2.2写的是受 $d\mid P(z)$ 限制的余项；
+下节依据 Lichtman 所记录的具体 Iwaniec 构造给出平方因子延拓修复；
+本节的混合命题仍保留接口复审标记。
+该接口也影响前节全强水平的独立重构。
+
+\begin{clprop}[混合水平的数值证书]\label{prop:fouvrymix835}
+在命题 \ref{prop:fouvrysliced} 明列的额外筛权接口成立时，
+本书可保留 $0.835$ 的定量下界。
+\end{clprop}
+\begin{proof}
+因为三个扣除积分对乘数 $w$ 线性，
+混合上界是四分之一半水平上端与四分之三强水平上端之和。
+其余九项沿用命题 \ref{prop:half832} 的精细端点。
+记 $n=3344156871878262$、$d_0=12847174490633$、
+$J=10^{15}$，则最终组合严格下界为
+\[
+ \frac{4n-d_0}{16J}
+ =\frac{13363780313022415}{16000000000000000}
+ =0.8352362695639009375>0.835 .
+\]
+配套 \texttt{cert\_merge.js} 以整数运算复核两次合并。
+这只解除尺度障碍；额外筛权接口未核定前，
+不能把本命题记为无条件独立重构。
+\end{proof}
+
+\paragraph{引用已发表中间估计的版本。}
+如接受 Wu 2004 正式刊本第265页式(10.12)作为单独的已发表无条件输入，
+则不必在本书内重新推导其 Fouvry 应用。
+将该式与本书的十五项有限组合、直接筛、半水平转换、
+Buchstab 数值证书和命题 \ref{prop:fouvrycert} 合并，
+即可得到 $0.836$ 的引用版证明。
+这里引用的是三个异常计数的中间估计，而不是最终定理2本身；
+仍不称为对 Fouvry 截断全过程的独立复现。
+
+
+\section{筛权支集接口：分块卷积的平方因子修复}
+本节核查 Lichtman \cite{lichtman2024} 的 arXiv:2109.02851v2，
+第8页定理2.10及注2.9、20--23页式(5.6)--(5.7)、(5.14)--(5.18)。
+第23页式(5.17)明确给出原 Iwaniec 型线性筛权的区间分块形式，
+而不是仅给出一个抽象的良好可分解函数。
+以下以该已发表的筛权构造为外引，独立处理平方自由限制与余项。
+Iwaniec 原始误差项论文见文献 \cite{iwaniec1980error}；本节采用上述后续文献明确记载的分块构造。
+
+\begin{cllemma}[矩形候选的任意模数误差粗界]\label{lem:boxroughrem}
+设非负序列 $c(n)$ 支持在 $n\le Cx$ 上，$c(n)\le C$，
+$W=\sum_n c(n)$，定义
+\[
+ r_d=\sum_{n\equiv x\bmod d}c(n)
+       -\frac{1}{\varphi(d)}\sum_{(n,d)=1}c(n).
+\]
+则对任意正整数 $d$，
+$|r_d|\ll_C x/d+1+x/\varphi(d)$。
+若 $1\le Q\le x^{1-\epsilon}$、$u\ge x^\rho$，
+其中 $\epsilon,\rho>0$ 固定，则
+\[
+ \sum_{\substack{d\le Q\\\exists\,p>u,\ p^2\mid d}} |r_d|
+ \ll_C x(1+\log x)^2/u+Q(1+\log x)/u
+ =o(x/(\log x)^A)
+\]
+对任意固定 $A$ 成立。
+\end{cllemma}
+\begin{proof}
+由同余类整数计数及 $W\ll_C x$ 得逐点粗界。
+引理 \ref{lem:totient} 给出 $1/\varphi(d)\ll(1+\log x)/d$。
+对每个 $p>u$ 写 $d=p^2k$，则
+$\sum_{d\le Q,p^2\mid d}1/d\le(1+\log Q)/p^2$，
+个数至多 $Q/p^2$。
+对素数放宽至所有整数 $>u$ 并使用平方倒数尾和，
+即得结论。即使同一模数重复出现也只会增大绝对值上界。
+\end{proof}
+
+\begin{cllemma}[两容量的贪心分解]\label{lem:greedycaps}
+设 $v_1,\ldots,v_r\ge1$，$B\ge1$，且对每个 $j$
+有 $(\prod_{i<j}v_i)v_j^2\le D_*$，
+又 $(\prod_i v_i)B^2\le D_*$。
+则对任何 $R,S\ge1$、$RS=D_*$，
+可以把 $v_1,\ldots,v_r,B$ 分成两组，
+使各组乘积分别不超过 $R,S$。
+\end{cllemma}
+\begin{proof}
+初始剩余容量为 $R,S$。依次处理 $v_j$，
+只需把它放入某个剩余容量不小于 $v_j$ 的组。
+若两者均小于 $v_j$，剩余容量之积小于 $v_j^2$；
+但该积恰为 $D_*/\prod_{i<j}v_i$，由假设不小于 $v_j^2$，
+矛盾。最后以同样论证放入 $B$。
+容量的更新是除以刚放入的因子，因此每组最终乘积满足要求。
+\end{proof}
+
+\begin{cllemma}[平方自由分块权的可分解延拓]\label{lem:boxextend}
+给定有限个素数区间 $I_j\subset(u,v_j]$，任意两区间或者互不相交，或者完全相同。给定 $b$ 的权 $\mu_0(b)$，
+满足 $|\mu_0(b)|\le1$、$b\le B$、$b$ 平方自由且所有素因子不超过 $u$。
+若各容量满足引理 \ref{lem:greedycaps}，
+则在平方自由 $d$ 上的分块权
+（由 $b$ 及每个指定区间内各取一个素数的乘积定义）
+可延拓为水平 $D_*$ 的阶1良好可分解权乘一个固定常数。
+其延拓的非平方自由支集只含有某个 $p>u$ 的平方因子。
+\end{cllemma}
+\begin{proof}
+对每个指定区间取素数指示序列，和 $\mu_0$ 作 Dirichlet 卷积，
+记为 $\Lambda$。可在每个因子上同时加上允许筛素数的完全乘性掩码。
+设各相同区间的重复次数为 $k_j$，
+则在平方自由整数上，卷积的有序排列重数恰为
+$C_*=\prod_j k_j!$。
+故 $\Lambda/C_*$ 与分块权在平方自由支集完全一致
+（符号或外部固定系数单独保留）。
+在任意整数上，排列数不超过 $C_*$，因 $b$ 与大素数的素因子范围不交；
+并且只要有重复素因子，必来自大素数区间。
+给定水平分解 $D_*=RS$，按引理 \ref{lem:greedycaps}
+把卷积因子分为两组，每组卷积系数绝对值至多 $r!$，
+支集分别在 $[1,R]$ 和 $[1,S]$。
+将每组系数除以 $r!$ 得到阶1分解；
+$\Lambda/(r!)^2$ 本身的绝对值也不超过1。
+这对每个水平分解均成立，故 $\Lambda/(r!)^2$
+是良好可分解权，而 $\Lambda/C_*$ 只相差固定倍数。
+\end{proof}
+
+\begin{clprop}[Iwaniec 分块余项的平方自由限制修复]\label{prop:iwabox}
+在 Wu 引理2.2的维数1条件下，采用
+Lichtman \cite{lichtman2024} 第23页式(5.17)所记录的
+Iwaniec 型上界筛分块构造作为外引。
+设余项 $r_d$ 如引理 \ref{lem:boxroughrem}，
+且在水平 $Q$ 上所有阶1良好可分解权的有符号和
+（仅对 $(d,x)=1$ 求和）均有任意固定对数节省，
+并且 $Q$ 为固定正指数且 $Q\le x^{1-\epsilon}$。
+则原线性筛中带 $d\mid P(z)$ 限制的余项也可取得任意固定对数节省，
+允许在筛水平指数上损失任意固定的正小量。
+\end{clprop}
+\begin{proof}
+明确外引的构造数据如下：固定小参数 $\zeta>0$，
+取内部水平 $D$，$u=D^{\zeta^2}$，小因子权支持于
+$b\mid P(u), b\le D^\zeta$；
+大素数区间为 $(D_j,D_j^{1+\tau}]$，相同或不交，
+$\tau=\zeta^9$，个数 $r\le\zeta^{-2}$。
+式(5.17)将筛余项写成固定有限个这种分块权的线性组合，
+其中原上界筛的向量满足式(5.18)的前缀容量条件
+$(\prod_{i<j}D_i)D_j^2\le D$。
+本书仅引用这一构造及其线性筛主项，不重证筛权逼近主项的误差。
+筛素数集合的限制保留在各区间中，
+小因子权为绝对值不超过1的标准筛权。
+上界筛只要求维数1的单侧条件，见该文注2.9；
+本书不借用其新型改进筛函数 $F^*$。
+
+令 $v_j=D_j^{1+\tau}$、$B=D^\zeta$。
+前缀条件给出 $(\prod_{i<j}v_i)v_j^2\le D^{1+\tau}$，
+并且 $\prod_i v_i\le D^{1+\tau}$（$r=0$ 时为空积）。
+故只需取 $D_*=D^{1+\tau+2\zeta}\le Q$，
+便可应用引理 \ref{lem:boxextend}。
+固定 $\zeta$ 时，区间端点在对数尺度上由公比 $1+\tau$ 划分，
+其指数范围为 $[\zeta^2,1]$，因此区间个数有仅依赖 $\zeta$ 的上界；
+结合 $r\le\zeta^{-2}$，分块总数及排列系数亦仅依赖 $\zeta$。
+这里的固定常数不要求在 $\zeta\downarrow0$ 时保持有界。
+将平方自由的分块余项替换为延拓权的余项，
+只增加引理 \ref{lem:boxroughrem} 的幂次节省，
+因为 $u=D^{\zeta^2}\ge x^{\rho(\zeta)}$（固定正指数）。
+允许的素数集合由完全乘性掩码逐因子限制，
+$(d,x)=1$ 则直接保留在分布定理的求和范围中。
+对延拓权使用假设的有符号分布定理并汇总固定有限项，
+即得任意对数节省。最后令 $\zeta\to0$，
+内部水平的损失指数 $1+\tau+2\zeta$ 趋于1。
+这一论证不需要断言任意良好可分解权在乘以 $\mu^2$ 后仍良好可分解。
+\end{proof}
+
+\paragraph{混合水平的复审结论与保留事项。}
+命题 \ref{prop:iwabox} 提供了上一节所需筛权支集修复的具体路线，
+依赖明确列出的已发表构造而非任意平方自由投影的闭包性质。
+尚须逐条核对该构造在本书矩形候选（包括多重集、允许排除素数、
+筛阈值与内部水平同时变化）上的主项及剩余类条件，
+以及原第 \ref{prop:fouvrysliced} 命题的矩形边界余项。
+下一节逐项核查多重集、矩形质量及标准筛条件，并给出外引构造版证明稿。
+全强水平 $0.836$ 的小乘积块尺度问题也未由此消除。
+使用 Wu 式(10.12)作已发表中间输入的引用版与上述独立应用路线
+仍是两个不同的证据等级。
+
+
+\section{混合水平矩形应用的逐项复核}
+本节以 Fouvry 第619--620页定理及推论2(i)、Lichtman 第8页定理2.10及注2.9、
+第20--24页式(5.6)--(5.18)记载的标准上界线性筛构造为外引。
+不使用改进的 $F^*$，也不把带任意权的绝对余项和作为输入。
+
+\begin{cllemma}[有界多重集与正整数筛的接口]\label{lem:multisieve}
+设 $c(n)$ 为支持于 $1\le n\le Cx$ 的非负整数权，
+且 $c(n)\le C$，其非零项的所有素因子均至少为 $x^a$。
+令 $W=\sum_n c(n)$，对 $(d,x)=1$ 定义引理 \ref{lem:boxroughrem} 的 $r_d$。
+把每个 $n\ne x$ 替换为 $|x-n|$，保留其重数，得到正整数多重集。
+则其总质量 $W'=W-c(x)$，标准筛余项
+$R_d=\#\{b:d\mid b\}-W'/\varphi(d)$ 满足
+\[
+ \sum_{\substack{d\le Q\\(d,x)=1}}|R_d-r_d|
+ \ll_C Q+x^{1-a}(1+\log x)^2
+ \qquad(Q\le x).
+\]
+\end{cllemma}
+\begin{proof}
+多重集可分为至多 $\lceil C\rceil$ 个有限序列；
+亦可按每个正整数出现次数分层为普通集合。
+筛不等式对非负重数逐项线性，故相同的筛权与主项适用。
+因 $d\mid |x-n|$ 等价于 $n\equiv x\bmod d$，
+\[
+ R_d-r_d=-c(x)+c(x)/\varphi(d)
+          -\varphi(d)^{-1}\sum_{(n,d)>1}c(n).
+\]
+首两项合计绝对值不超过 $CQ$。
+对最后一项，任一共同素因子 $p$ 至少为 $x^a$，
+而 $\sum_{p\mid n}c(n)\ll_C x/p$。
+利用平方自由与非平方自由模数均适用的界
+$\sum_{d\le Q,p\mid d}1/\varphi(d)\ll (1+\log Q)^2/(p-1)$：
+写 $d=pk$，有 $\varphi(pk)\ge(p-1)\varphi(k)$，
+再用引理 \ref{lem:totient} 求和。
+最后对 $p\ge x^a$ 求和，得所述估计。
+当 $Q\le x^{1-\eta}$ 时，该误差具有幂次节省。
+原正素数补数若大于筛阈值，必属于此多重集的筛后计数；
+小补数素数总权为 $O_C(z)$，无需把零或负整数直接送入筛定理。
+\end{proof}
+
+\begin{cllemma}[短素数序列的非既约例外]\label{lem:shortdelete}
+在引理 \ref{lem:fouvryrect} 的保留矩形上，
+把短素数序列限制为与 $x$ 互素的素数，
+仍满足 Fouvry 第619页式(1.3)，且常数对矩形一致。
+\end{cllemma}
+\begin{proof}
+短因子支集位于 $[N,2N]$，$N\gg x^a$，
+由引理 \ref{lem:fouvryprimeSW}，未删除的短序列满足该式。
+剔除整除 $x$ 的素数最多 $\log x/\log2$ 个，
+同余和及其主项各至多改变此数量。
+因 $N\gg x^a$，任意固定对数幂节省仍可吸收 $O(\log x)$。
+长序列若有固定有界重数，可除以其统一上界后应用原分布定理，
+再乘回固定常数；故满足原定理的除数函数阶数条件。
+短序列在矩形内是素数指示函数的区间截断，
+并满足所需素因子下界；所有常数与具体矩形端点无关。
+\end{proof}
+
+\begin{cllemma}[三个转换项的矩形外覆盖质量]\label{lem:rectmasscheck}
+采用命题 \ref{prop:fouvrysliced} 的固定比例与矩形参数。
+在保留矩形中，短因子取 $p_1$，
+长因子取第9项的 $m=p_2p_3$，或第13、14项的
+$m=p_2p_3p_4v$（$v$ 的素因子均至少为 $p_2$）。
+只将涉及 $p_1$ 的大小条件放宽至矩形左端 $N$，
+其余已选因子的区域条件保留。
+则全部矩形的总权按 $x/\log x$ 归一化后的上极限，
+不超过对应未截断积分质量乘
+\[
+ B_{\xi,\delta}=(1+\delta)^2-\xi/(1+\delta)^2.
+\]
+该结论也适用于固定的 $p_1$ 指数子区间。
+\end{cllemma}
+\begin{proof}
+第9项长权数满足 $p_2\ge x^{f_1}$、$p_3\ge p_2$、
+$p_2^2<x/N$ 的分解；舍去 $p_3\ge p_2$ 只增加主项上界。
+第13项长权保留 $p_2<p_3<p_4<x^b$；
+第14项保留 $p_2<p_3<x^b\le p_4<x^{h_0}/p_3$；
+两项都要求 $p_2\ge\max(N,x^a)$，其余因子 $v$ 为粗糙数，
+允许 $v=1$。每个 $m$ 的重数由其素因子总数上界控制。
+矩形的两个坐标均为半开区间，每个已选因子组只落入一个矩形；
+不能在汇总时把同一比例带的全部质量重复乘以矩形数。
+由引理 \ref{lem:fouvryrect}，所有外覆盖乘积均位于
+$(\xi/(1+\delta)^2)x<n\le(1+\delta)^2x$。
+相较原指数域，第9项仅多出
+$t_1+2t_2\le1+\log(1+\delta)/L$ 的狭带；
+第13、14项仅多出 $t_2\ge t_1-\log(1+\delta)/L$ 的狭带。
+在包含这些狭带的固定紧区域中，素数定理和粗糙数渐近式的
+误差一致，Buchstab 变量仍在大于3.5的紧区间内（四阶两项有固定余量）。
+先用任意固定宽度的边界邻域覆盖狭带，
+由引理 \ref{lem:primemeasure} 的积测度收敛，
+令该宽度趋零，所得额外主项归一化上界为零。
+在原指数域上用引理 \ref{lem:fouvrymassslice} 的两端差公式。
+即使外覆盖允许重复因子，其表示重数有界；
+含大素数平方的整数总数为 $O(x^{1-a})$。
+故可在归一化前单独吸收，不会改变比例带主项。
+\end{proof}
+
+\begin{clprop}[混合水平的外引构造版证明]\label{prop:mix835review}
+使用前文的经典无条件分布定理和命题 \ref{prop:iwabox}
+明确外引的标准 Iwaniec 型分块上界筛构造，
+可以在混合比例分区中保留 $0.835$ 的下界。
+此处并不假定一般良好可分解权经平方自由投影后仍良好可分解。
+\end{clprop}
+\begin{proof}
+固定 $p_1$ 指数离 $1/10$ 的正间隙，
+固定窄指数段、$\xi>1/4$、$\delta>0$ 如引理 \ref{lem:fouvryrect}。
+对每个大乘积矩形，取
+$Q=(4MN)^{5(1-\nu)/9-\eta}$，
+$\nu=\log N/\log(4MN)$。
+引理 \ref{lem:shortdelete} 核查短序列条件，
+长短序列均满足原分布定理的支集及阶数条件。
+因 $N\gg x^a$、$x<4MN\le4x$，
+Fouvry 推论2(i)对剩余类 $a_0=x$ 的均匀性确实适用。
+所以任意阶1良好可分解权的有符号余项和有任意对数节省。
+将矩形卷积候选的多重集化为正整数筛序列，
+引理 \ref{lem:multisieve} 给出标准筛余项与卷积分布余项之差。
+取内部筛水平 $D$ 使 $D^{1+\zeta^9+2\zeta}\le Q$，
+依命题 \ref{prop:iwabox} 处理分块筛权的平方自由限制。
+式(5.17)的系数总量对固定 $\zeta$ 有界，
+故上述余项差乘各权后仍有幂次节省。
+筛素数选奇素数且不整除 $x$，局部密度为 $1/(p-1)$；
+全部奇素数的逆乘积满足维数1单侧条件，
+删去整除 $x$ 的素数只会减小它。
+这里采用 Lichtman 注2.9所指的标准上界筛单侧条件，
+而非改进筛要求的双侧条件。
+取 $z=x^{1/4}$，先固定指数间隙再取 $\eta,\zeta$ 足够小，
+保证 $2<\log D/\log z<3$。
+标准筛的主项为 $W'V_x(z)(F(\log D/\log z)+O(\zeta))$，
+其系数随筛损失趋零而趋于 $4/\vartheta(t)$。
+矩形数仅为 $O_\delta(L^2)$，余项取任意额外对数节省即可汇总。
+小补数素数及零补数的总误差也可吸收。
+
+对小乘积区域仍用 Pan--Ding 半水平；
+大乘积区域应用引理 \ref{lem:rectmasscheck} 的质量上界。
+依命题 \ref{prop:fouvrysliced} 的固定参数取极限顺序，
+先令 $x$ 趋于无穷，再缩小矩形宽度及指数段，
+最后令 $\xi\downarrow1/4$、指数间隙趋零，
+得有效乘数 $2+3w(t)/4$。
+命题 \ref{prop:fouvrymix835} 的整数合并证书即给出
+严格大于 $0.835$ 的归一化下极限。
+\end{proof}
+该混合路线以标准筛构造及其主项逼近为外引输入，其结论不包括全强水平的小乘积尺度问题。
+
+\begin{clprop}[直接引用三个已发表中间估计的版本]\label{prop:wu836cited}
+若以 Wu \cite{wu2004double} 正式刊本第265页式(10.12)
+作为三个转换项的已知无条件中间定理，
+则本书的其余证明和独立数值证书推出 $R_2(x)\ge0.836\Theta(x)$
+（充分大偶数 $x$）。
+\end{clprop}
+\begin{proof}
+核对第257页的第9项与第258页的第13、14项定义：
+本书 $U_9,U_{13},U_{14}$ 仅计平方自由且与 $x$ 互素的候选，
+已选素因子范围、余因子筛阈值均与对应 $\Upsilon_i$ 一致。
+原文第9项从筛素数中排除 $p_1$；
+本书平方自由性已经保证余因子不含 $p_1$，故无需额外筛除。
+第13、14项的余因子阈值同为第二个已选素数。
+本书的额外限制只会减少计数，因而 $U_i\le\Upsilon_i$。
+式(10.12)给出 $U_i/\Theta(x)\le F_i+O(\varepsilon)$（固定参数下），
+其中只采用引理 \ref{lem:fouvryprofile} 的无条件积分关系：
+原文 $F_9$ 等于本书同名一维积分，而 $F_{13},F_{14}$
+分别不超过 $F_{13}^+,F_{14}^+$。
+本引用版并未调用该引理中依赖统一截断假设的计数推论。
+原文 $O(\varepsilon)$ 在固定 $\varepsilon$ 下先取 $x\to\infty$，
+再令 $\varepsilon\to0$，得到所需上极限。
+这一步仅外引三个中间估计，并不以吴杰定理2作为证明前提。
+其余项采用命题 \ref{prop:1978firstsix}、引理 \ref{lem:1978triples}
+和命题 \ref{prop:1978fifteen}，舍去四个非负补偿项。
+由命题 \ref{prop:fouvrycert} 的严格数值证书，
+下极限至少为 $0.8360392179695655$，故可保留 $0.836$。
+\end{proof}
+这个引用版不等于独立复现 Wu 对 Fouvry 的全局应用；
+半水平路线、混合路线与中间估计引用路线的输入区别汇总于第\ref{ch:verification}章。
+
+\chapter{形式化验证与文献边界}\label{ch:verification}
+\section{原始刊本与文献证据}
+1966年简报见《科学通报》第17卷第9期385--386页 \cite{chen1966}；
+1973年中文刊本见《中国科学》第2期111--128页，
+其数字出版 DOI 为 \texttt{10.1360/za1973-3-2-111} \cite{chen1973cn}；
+英文刊本见 \textit{Scientia Sinica} 第16卷157--176页 \cite{chen1973en}。
+1978年两篇定量下界论文分别载于421--430页和477--494页
+\cite{chen1978first,chen1978}，同年701--739页的论文
+\cite{chen1978sieve} 则研究双素数表示的上界。
+中文论文的题录可由中国科学院数学与系统科学研究院的陈景润论文目录核对。
+
+Wu 的正式刊本第217页给出下界常数的历史序列，
+第272--273页文献[7]--[10]列明对应篇目 \cite{wu2004double}。
+这些是可靠的后续文献证据，但并非陈氏原刊全文的逐式校勘。
+1966年简报的文字提取存在公式识别疑点；1973年中文原刊的数字出版封面
+可以定位，但完整页面尚未逐页核验；1978年两篇原刊全文也尚未取得。
+本书因此不提供原刊逐字校定本。涉及原文公式的对应关系
+以可核实的转录和后续文献定位为限。
+
+\section{定量下界的输入区别}
+表中系数均使用 $D_x x/(\log x)^2$ 的归一化。
+\begin{center}
+\begin{tabular}{@{}p{.23\textwidth}p{.62\textwidth}@{}}
+\toprule
+系数与路线&所用主要输入\\
+\midrule
+$0.676$（第\ref{ch:theoremone}章）&经典大筛、素数分布、线性筛与独立数值证书\\
+$0.832$（半水平）&上述经典工具、Pan--Ding 平均分布定理及粗糙数渐近公式\\
+$0.835$（混合）&半水平输入及 Fouvry 定理、外引标准 Iwaniec 型筛权构造\\
+$0.836$（引用）&明确引用 Wu 式(10.12)的三个中间估计及独立数值证书\\
+\bottomrule
+\end{tabular}
+\end{center}
+Pan--Ding 原论文的题录见文献 \cite{panding1979}，
+本书实际应用的陈述来自 Wu 引理2.3。Iwaniec 的误差项原论文
+见文献 \cite{iwaniec1980error}，其标准筛权构造在本书所用的后续文献
+\cite{lichtman2024} 中有具体说明。
+对全强水平的小乘积块，统一截断接口尚未独立建立；
+因此不能把引用版解释成完全独立的 Fouvry 应用。
+上述各路线均不是新的研究纪录，且数值证书只检验积分界，
+不单独证明解析分布定理及其适用性。
+
+\section{形式化证明的证据等级}
+第三方项目提供 Lean 4 源码及审计说明 \cite{transcription}。
+原文命题、讲义命题和 Lean 声明需要在量词、参数范围、归一化和公理依赖上逐项对应。
+外部工程的自述与本书在固定版本上的独立内核运行是不同证据。
+本书尚未独立完成该运行；外部工程对转录公式的调整也不能自动认定为原刊错误。
+完整编译和专家独立复审同样未完成。
+
+\subsection*{定义、量词与结论的对应范围}
+就已经定位的外部声明而言，\texttt{IsP2} 与本书的殆素数定义相容：
+两个素因子可以相等；\texttt{chenCount} 的自然数有限计数
+允许 $p=x$，但此时差为零，并不计入殆素数表示。
+外部 \texttt{chenConst} 对应本书的 $D_x$，
+而非第\ref{ch:1966}章使用的 $C_x=2e^{-\gamma}D_x$。
+据此，外部最终定理的系数 $0.67$ 与命题
+\ref{prop:chenfinal} 的归一化相同。
+该声明不能直接推出命题 \ref{prop:1973extra} 的 $0.676$。
+
+四次矩的实际声明采用保留高度对数的估计，形式与命题
+\ref{prop:fullmoment} 相同，但只断言存在绝对常数，
+不直接核验本书的显式常数 $110000$。
+外部原特征和声明仅限奇平方自由模数及相应的自然数自变量，
+不能据此认证引理 \ref{lem:primitivegeneral} 的一般模数扩展。
+固定移位声明要求 $h$ 是正偶自然数；
+命题 \ref{prop:shiftfinal} 的负移位范围另由本书论证。
+积分(24)、(27)的外部界亦不同于本书的精细整数端点。
+1978年以后各定量路线的形式化对应尚未定位。
+
+\subsection*{两个可直接建立的陈述桥梁}
+外部大筛声明 \texttt{large\_sieve} 对实系数成立。
+复系数情形可以在不增大常数的条件下从实系数情形推出。
+写 $a_n=b_n+ic_n$，其中 $b_n,c_n$ 均为实数。
+对每个模数 $q$ 的原特征 $\chi$，记
+$B_\chi=\sum_n b_n\chi(n)$、$C_\chi=\sum_n c_n\chi(n)$，
+求和区间与命题 \ref{prop:largesieve} 相同。
+复共轭在原特征集合上是对合，且
+$B_{\overline\chi}=\overline{B_\chi}$、
+$C_{\overline\chi}=\overline{C_\chi}$。
+因此
+\[
+ \begin{aligned}
+ \sum_\chi^*|B_\chi+iC_\chi|^2
+ &=\frac12\sum_\chi^*
+   \bigl(|B_\chi+iC_\chi|^2+|B_\chi-iC_\chi|^2\bigr)\\
+ &=\sum_\chi^*|B_\chi|^2+\sum_\chi^*|C_\chi|^2 .
+ \end{aligned}
+\]
+分别应用实系数大筛，再用
+$\sum_n(b_n^2+c_n^2)=\sum_n|a_n|^2$，即得原常数的复系数界。
+这里没有将单个特征的交叉项直接舍去，而是利用整个原特征集合
+在共轭下封闭。该论证同样适用于只依赖模数的非负权，
+但不会把一个仅断言存在的绝对常数变成某个指定数值。
+
+外部奇平方自由模数原特征和声明
+\texttt{primitive\_char\_sum\_bound} 的自变量为自然数且不等于1。
+设 $k\ge1$ 为奇平方自由整数，$n\in\mathbb Z$。
+取 $r\in\{0,\ldots,k-1\}$ 满足 $r\equiv n\bmod k$，
+再令 $m=r+2k$，则 $m\ge2$，$m\equiv n\bmod k$。
+Dirichlet 特征按模 $k$ 取值，故
+$\chi(m)=\chi(n)$，且
+$\gcd(m-1,k)=\gcd(n-1,k)$（最大公因数取非负值）。
+外部自然数中的减法在 $m\ge2$ 时与整数减法一致。
+于是其自然数结论给出
+\[
+ \left|\sum_{\chi\bmod k}^*\chi(n)\right|
+ \le \gcd(n-1,k).
+\]
+此桥梁也包含 $n=1$、负整数以及 $k=1$，
+但不删除奇平方自由模数的限制。
+任意模数的结论仍须使用引理 \ref{lem:primitivegeneral}。
+
+固定正偶数移位的外部下界以自然数截断为变量。
+若仅从该下界推广到实数 $X$，取 $N=\lfloor X\rfloor$，
+则计数相同，而
+$N/(\log N)^2\sim X/(\log X)^2$。
+由此可以保留任意固定的小于 $0.67$ 的正系数；
+不能仅凭这一渐近等价保证实数截断上仍保持完全相同的 $0.67$。
+命题 \ref{prop:shiftfinal} 的实数截断和负移位范围
+依赖本书自身的估计及正余量。
+
+这些关系是源代码陈述级对照，而不是两套证明项的等价证明。
+项目附带的声明对照表记录具体文件、行号和内容指纹；
+独立内核复验仍须固定完整外部提交和依赖后执行。
+\backmatter
+\printbibliography[heading=bibintoc,title={参考文献}]
+\end{document}

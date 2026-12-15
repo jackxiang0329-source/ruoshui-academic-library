@@ -1,0 +1,108 @@
+\Page{Weierstrass 曲线的标准数据与整性恒等式}{III.5；CurveHyp、PhODef}
+取完备离散赋值环 $\mathcal O$，其分式域 $K$ 的特征为零，残余特征 $p\ge5$。设 $F(X,Y)\in\mathcal O[[X,Y]]$ 是交换的一维形式群律，$\ell\in XK[[X]]$ 是其正规化对数，$\iota=[-1]_F$ 为逆元，记
+\[
+ D(X,Y)=F(X,\iota(Y)),\qquad
+ \ell(F(X,Y))=\ell(X)+\ell(Y).
+\]
+令 $P$ 为 Weierstrass 函数去极点的正则部分，$\mathsf S$ 为允许乘以二次指数因子的正规化 $\sigma$ 函数。局部函数 $\phi$ 由下式唯一确定：
+\begin{equation}\tag{W1}
+ \mathsf S(\ell(T))=T\exp(-\phi(T)),\qquad \phi\in TK[[T]].
+\end{equation}
+二次指数因子不改变 $\sigma$ 的平行四边形加法公式，因为 $(u+v)^2+(u-v)^2=2u^2+2v^2$。
+
+\textbf{曲线整模型输入。} 设存在 $c_0\in K$、$\epsilon(T)\in1+T\mathcal O[[T]]$、$c(X,Y)\in\mathcal O[[X,Y]]$，且 $c(0,0)=-1$，使
+\begin{align}\tag{W2}
+ T^2\bigl(1+\ell(T)^2P(\ell(T))\bigr)
+ &=\ell(T)^2\bigl(\epsilon(T)+c_0T^2\bigr),\\[-3pt]
+ \tag{W3}
+ Y^2\epsilon(X)-X^2\epsilon(Y)
+ &=c(X,Y)F(X,Y)D(X,Y).
+\end{align}
+这是原始 Lean \texttt{CurveHyp} 的两个核心等式及整性条件。式 (W2) 在 Laurent 级数域中等价于
+\begin{equation}\tag{W4}
+ \wp(\ell(T))=\frac{\epsilon(T)}{T^2}+c_0,
+ \qquad \wp(u)=u^{-2}+P(u).
+\end{equation}
+\textbf{检验。} (W3) 的最低齐次部分是 $Y^2-X^2$，而 $F(X,Y)D(X,Y)$ 的最低齐次部分为 $X^2-Y^2$，故 $c(0,0)=-1$ 与正规化一致。此处还不能由最低次数计算推断 $c$ 的\emph{全部系数}整性；这一结论必须由真实整 Weierstrass 模型的坐标公式建立。
+
+\Page{局部 $\sigma$ 加法公式推出平行四边形整性}{III.5；AddSgStar、ParO\_of}
+设 $u=\ell(X)$，$v=\ell(Y)$，并使用 Weierstrass 加法公式
+\begin{equation}\tag{W5}
+ \frac{\mathsf S(u+v)\mathsf S(u-v)}{\mathsf S(u)^2\mathsf S(v)^2}
+ =-\bigl(\wp(u)-\wp(v)\bigr).
+\end{equation}
+令 $\Pi_\phi$ 为形式群的平行四边形差分：
+\begin{equation}\tag{W6}
+ \Pi_\phi(X,Y)=\phi(F(X,Y))+\phi(D(X,Y))-2\phi(X)-2\phi(Y).
+\end{equation}
+\textbf{命题 11（平行四边形整性）。} 在 (W1)--(W5) 的前提下，
+\begin{equation}\tag{W7}
+ \boxed{\Pi_\phi=-\log(-c),\qquad
+ \exp(\Pi_\phi)=(-c)^{-1}\in1+(X,Y)\mathcal O[[X,Y]].}
+\end{equation}
+\textbf{证明。} 将 (W1) 代入 (W5)，在 $K((X,Y))$ 的相应分式域中化简，得
+\[
+ \frac{F(X,Y)D(X,Y)}{X^2Y^2}\exp(-\Pi_\phi)
+ =-\left(\wp(\ell(X))-\wp(\ell(Y))\right).
+\]
+由 (W4) 与 (W3)，右端正好等于
+$-c(X,Y)F(X,Y)D(X,Y)/(X^2Y^2)$。由于 $K[[X,Y]]$ 是整环，且 $FD\ne0$（其最低齐次项为 $X^2-Y^2$），可以约去公共因子，得到 $\exp(-\Pi_\phi)=-c$。由 $c(0,0)=-1$，形式对数有定义，于是得到 (W7)。最后，$-c$ 是常数项为 $1$ 的整系数单位，其形式逆元也具有整系数。\hfill$\square$
+
+这一步不涉及截断：乘法、取逆及形式对数均在完备形式级数环中进行。它表明\emph{具体的几何整性证据是 $c\in\mathcal O[[X,Y]]$}，而不是仅由 $\wp$ 加法公式推断整性。
+
+\Page{四个平行四边形恒等式的立方分解}{III.5；Cube\_of、cube\_identity}
+由 $2\in\mathcal O^\times$，形式倍乘 $[2]_F(T)=F(T,T)=2T+O(T^2)$ 在 $T\mathcal O[[T]]$ 中存在唯一的整系数复合逆，记为 $[\tfrac12]_F$。取
+\begin{equation}\tag{W8}
+ B=[\tfrac12]_F(F(Y,Z)),\quad
+ C=[\tfrac12]_F(F(Y,\iota(Z))),\quad A=F(X,B).
+\end{equation}
+因此 $A,B,C$ 均为无常数项的整系数级数。
+
+\textbf{命题 12（精确立方分解）。} 若 $\phi(0)=0$，则
+\begin{equation}\tag{W9}
+ \boxed{\begin{aligned}
+ \Delta_F^3\phi(X,Y,Z)&=\Pi_\phi(A,B)-\Pi_\phi(A,C)\\[-2pt]
+ &\quad+\Pi_\phi(B,C)-\Pi_\phi(B,B),
+ \end{aligned}}
+\end{equation}
+其中
+\[
+\begin{aligned}
+ \Delta_F^3\phi={}&\phi(F(F(X,Y),Z))-\phi(F(X,Y))\\[-2pt]
+ &-\phi(F(X,Z))-\phi(F(Y,Z))\\[-2pt]
+ &+\phi(X)+\phi(Y)+\phi(Z).
+\end{aligned}
+\]
+\textbf{证明。} 在对数坐标中写 $u=\ell(X),v=\ell(Y),w=\ell(Z)$，$f=\phi\circ\ell^{-1}$，且
+$a=u+(v+w)/2$，$b=(v+w)/2$，$c=(v-w)/2$。按 (W6) 展开：
+\[
+\begin{aligned}
+ \Pi_f(a,b)&=f(u+v+w)+f(u)-2f(a)-2f(b),\\
+ \Pi_f(a,c)&=f(u+v)+f(u+w)-2f(a)-2f(c),\\
+ \Pi_f(b,c)&=f(v)+f(w)-2f(b)-2f(c),\\
+ \Pi_f(b,b)&=f(v+w)+f(0)-4f(b).
+\end{aligned}
+\]
+按照 (W9) 的符号相加，$f(a),f(b),f(c)$ 的系数均为零，剩余项恰好为 $\Delta_F^3\phi-f(0)$。由 $f(0)=0$ 得证。\hfill$\square$
+
+\Page{立方整性与真实曲线 $F1$ 的闭合位置}{III.5；f1O、first\_level\_curve\_holds}
+\textbf{定理 13（由实际曲线整性数据推出 $F1$）。} 假设 $F$ 是 $\mathcal O$ 上的交换形式群律，$2$ 可逆，$\phi$ 满足 (W1)--(W5) 及 $c\in\mathcal O[[X,Y]],\ c(0,0)=-1$。则
+\begin{equation}\tag{W10}
+ \exp(\Delta_F^3\phi)\in1+(X,Y,Z)\mathcal O[[X,Y,Z]].
+\end{equation}
+并且 $H(U,V)=\operatorname{cob}_F\phi(U,V)$ 满足
+\begin{equation}\tag{W11}
+ H(U,0)=H(0,V)=0,\quad H(U,V)=H(V,U),\quad
+ \Delta_F^{(1)}H\sim0,\quad\Delta_F^{(2)}H\sim0.
+\end{equation}
+\textbf{证明。} (W7) 给出 $\exp(\Pi_\phi)=(-c)^{-1}$ 的整系数性。对任意无常数项的整系数代入 $A,B,C$，整性仍成立。由 (W9)，
+\[
+ \exp(\Delta_F^3\phi)=
+ \frac{\exp\Pi_\phi(A,B)\,\exp\Pi_\phi(B,C)}
+ {\exp\Pi_\phi(A,C)\,\exp\Pi_\phi(B,B)}
+\]
+是整系数单位，故 (W10) 成立。由于 $F$ 可交换且 $\phi(0)=0$，余边 $H$ 在坐标轴上消失并对称。直接按定义展开其两种三变量缺口，均等于 $\Delta_F^3\phi$；由 (W10) 得到 (W11)。\hfill$\square$
+
+\textbf{在真实核中的应用。} 原始 Lean 以 $\texttt{ParO\_of}$ 证明曲线的 (W7)，再以 $\texttt{Cube\_of}$ 推出 (W10)，最后由 $\texttt{f1O}$ 合并 (W11)。本段已将从\emph{整性因子 $c$ 与 $\sigma$ 加法公式}到 $F1$ 的推导写成完整纸面证明。对于实际 Weierstrass 曲线，仍须从其整模型构造 $\epsilon,c$，严格核对 (W2)、(W3) 及 (W5)；这正是几何输入 $\texttt{CurveHyp}$ 和 $\texttt{AddSgStar}$ 的内容。不能把对一般 $c$ 的条件性证明误作这些数据已经无条件存在。
+
+\noindent{\footnotesize\color{muted}Lean 对应定理：\texttt{CurveHyp}、\texttt{ParO\_of}、\texttt{Cube\_of}、\texttt{f1O}。}

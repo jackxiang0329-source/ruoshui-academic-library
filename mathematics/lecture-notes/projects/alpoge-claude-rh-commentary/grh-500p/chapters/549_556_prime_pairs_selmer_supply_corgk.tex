@@ -1,0 +1,446 @@
+% Batch 88: prime pairs, scale transfer, Selmer base change, arithmetic trace counts.
+\chapter{两阶段好素数集合及素数对存在性的量词}
+\label{ch:pair-share-549}
+固定 MeanSquareBounds/PairShare.lean、PairExists.lean、
+Stage1Succ.lean、CharOf.lean、RowsOfMem.lean。
+若有限非空集合 $P$ 的任意坏子集 $B$ 满足
+$|B|\le\eta |P|$，取全部坏元素组成的子集，
+其补集 $G$ 满足 $|G|=|P|-|B|\ge(1-\eta)|P|$。
+当 $0<\eta<1$ 时 $G$ 非空。若 $\eta\ge1$，
+仅该不等式不能保证非空。
+实际 pair_share 使用 stage1 与 stage2，
+先选第一阶段 $G_1$，再对每个 $q\in G_1$
+选择第二阶段 $G_2(q)$；不是两个独立的好集合。
+两阶段常数取 $\max(C_1,C_2)$，阈值取最大值。
+BoxAll 在 $C$ 增大、$X$ 缩小时保持，
+因为 $\log Y\ge0$ 且测试区间缩小。
+pair_exists 取 $\eta=1/2$，先从 $G_1$ 取 $q$，
+再从对应 $G_2(q)$ 取 $d$。
+记 $z=Y^{\epsilon/5}$、$z'=z(\log Y)^2$。
+更一般 $z'\ge z(\log Y)^2$，当 $Y\ge e^2$ 有
+$z'\ge2z$。实际有限集成员关系给
+\[
+ e^{z/2}<q\le e^z,\qquad e^{z'/2}<d\le e^{z'}.
+\]
+故 $q<d$，取对数得 Rows 的严格下界。
+第一阶段附加 $z\ge2N_0$；因 $\log q\le q-1$
+且 $\log q>z/2$，得 $q>N_0$。
+第二阶段模数为 $16\,oddM(z,q)$，
+oddM 含 $q$ 及所有 $3\le p\le\lfloor z\rfloor$ 的素数乘积。
+实际同余条件保证 $d\equiv7\pmod {16}$、
+$q\mid d+1$ 及每个上述 $p\mid d+1$。
+不能将该集合的非空性由中国剩余定理直接推出：
+CRT 只给相容剩余类，不给指定指数区间内的素数。
+stage1 将有限个模 $N_0$ 字符换成本原字符，
+其导子至多 $N_0$；stage2 使用字符与第一素数的
+两种扭曲，候选本原字符数至多 $2\varphi(N_0)$，
+导子至多 $N_0q$。源 stage 给定有限族的坏集上界，
+并要求模数分布及参数 admitted；这些是实质解析输入。
+未重证 stage、stage2 的基础平均平方及零点区域估计。
+
+\chapter{二次扭曲、本原化与 PairGood 的构造}
+\label{ch:pair-good-twist-550}
+固定 MeanSquareBounds/IndDrop.lean、pairEx.lean、
+CharacterBoxes/PairHyp.lean、TwistForm.lean。
+设 $\xi$ 模 $N_0$，$q$ 为奇素数且 $q\nmid N_0$。
+$\xi$ 的本原字符 $\xi_*$ 模导子 $f\mid N_0$，
+在与 $N_0$ 互素的整数上与 $\xi$ 相同。
+Legendre 字符 $J_q$ 为模 $q$ 的非平凡本原字符。
+因为 $(f,q)=1$，CRT 给单位群直积；
+$\xi_*J_q$ 模 $fq$ 为本原字符：
+若它通过某真因子 $a\mid fq$，则将 $a$ 分为
+$f$ 的因子与 $q$ 的因子，限制在各直积因子，
+与各自本原性矛盾。
+实际 ind_drop 用 twist_prim 及 ind_unique：
+若本原 $\chi$ 在与某非零 $M$ 互素的整数上等于
+$\xi J_q$，则在同时与 $MN_0q$ 互素的整数上
+等于上述本原乘积。由本原诱导唯一性，
+$\chi$ 与该乘积具有相同导子及值，故原等式在
+所有与 $N_0q$ 互素的整数上成立。
+唯一性来自共同模数的提升及本原导子唯一，
+不能从有限个抽样值相同推出。
+pairEx_box 分 $j=0$、$j=1$：
+$(i,j)\ne(0,0)$ 时若 $j=0$ 必有 $i=1$，
+ind_drop 将扭曲导子控制至 $8Mq$；
+若 $j=1$，直接 GoodD 控制至 $8Mqd$。
+源使用 $Q_j=8M\exp z\,(\exp z')^j$ 的 Box 参数，
+$z=Y^{\epsilon/5},z'=z(\log Y)^2$。
+当 $Y\ge\exp(1+\log(8M))$，$M\ge1$、$j=0,1$，
+有 $z\ge1,\log Y\ge1$，从而
+\[
+ Y^{\epsilon/6}\le\log Q_j
+ =\log(8M)+z+jz(\log Y)^2
+ \le3z(\log Y)^2.
+\]
+kappa4 用此范围给额外解析控制；Box 给非平凡性及
+加权 von Mangoldt 和的界。pairEx_g 的求和在
+$1\le n\le\lfloor y\rfloor$ 上，$y/n-1\ge0$，
+故截断 $\max(0,y/n-1)$ 可去掉。
+另 $p\mid d+1$ 给 $-d\equiv1\pmod p$，
+故 Jacobi 符号 $(-d/p)=1$。
+若 $n\equiv3\pmod4$，对任意正奇 $a$，
+二次互反律及 $(-1/a)=(-1)^{(a-1)/2}$
+给 $(-n/a)=(a/n)$；不互素时两边同为0。
+这恢复 PairHyp；PairGood 的解析内容仍依赖实际 Box、
+GoodQ、GoodD、kappa4，不由互反律推出。
+
+\chapter{VWin 的尺度运输与 401 至 400 的指数余量}
+\label{ch:winpairs-rescale-551}
+固定 CharacterBoxes/WinPairs.lean、TwistForm.lean。
+设固定 $c\ge1$，$\alpha=2+8\epsilon>0$，
+$k=c^{1/\alpha}\ge1$。由 VWinAt 取 $J\ge1$、
+阈值 $X_0$、PageN 函数 $e$。
+对任意下界 $y$，选
+$M\ge\max(1,y,Y_1,k^3,k^{400})$，
+其中 $Y_1$ 为 PairEx 阈值，再取
+$X\ge\max(X_0,M^J)$。
+于是 $Y=X^{1/J}\ge M$，PairEx 给 $q,d$ 的 PairGood，
+VWinAt 给 $W\ge Y,\ W^2\le X$，
+对每个 $x'\in[W,W^2]$ 有 VAt。
+令 $Z=kW\ge y$。由于 $W\ge k^3$，
+\[
+ Z^{3/2}=k^{3/2}W^{3/2}\le W^2 .
+\]
+对任意 $x\in[Z,Z^{3/2}]$，令 $x'=x/k$。
+则 $W\le x'\le x\le W^2\le X$。
+PairGood 的上限单调性从 $X=Y^J$ 传给 $x$，
+且 $x^{1/J}\le Y\le x$。
+PageN 对 $x'$ 的界乘 $c=k^\alpha$，得到
+$x^\alpha\le c2^{e(x')}\le2x^\alpha$。
+关键在于 $x'\ge k^{400}$：
+\[
+ x^{400}=k^{400}(x')^{400}\le(x')^{401}.
+\]
+向下取整仍保持不等式。又 $x'\le x$、
+$\epsilon>0$ 给 $\sqrt{\exp((x')^\epsilon)}
+\le\sqrt{\exp(x^\epsilon)}$。
+VVle.mono 保持长度有限及非负加权和上界，
+故对每个 IsChiField 的 $E$ 得
+$VVle(E,\lfloor x^{400}\rfloor,\sqrt{\exp(x^\epsilon)})$。
+这完整恢复 WinDatum 的数学尺度机制。
+量词为任意下界 $y$ 存在 $Z\ge y$，
+区间内所有 $x$ 共享由上述构造选出的 $q,d,Y$，
+但 $e(x')$ 可随 $x$ 改变。
+不声称所有充分大 $x$ 都存在这样的窗口；
+也不把 PairEx 当成 VWin 自带结论。
+
+\section{窗口的非真空性及实际深层来源}
+\begin{lemma}\label{lem:vwin-quantifier-551}
+固定 $\psi,\epsilon$，令 $\alpha=2+8\epsilon$。
+对 $x\ge1$ 可取 $e(x)=\lceil\alpha\log x/\log2\rceil$，
+在 $x<1$ 时取0；则 $x^\alpha\le2^{e(x)}\le2x^\alpha$ 对 $x\ge1$ 成立。
+若源 \texttt{VWinAt} 与第138章的 PairEx 成立，
+其对该函数选择的常数 $J$ 必满足 $J\ge2$。
+\end{lemma}
+\begin{proof}
+取整性质给 $\alpha\log x/\log2\le e(x)<\alpha\log x/\log2+1$，
+取指数即证第一断言。固定源的 $J\ge1,X_0$。
+由 PairEx 取窗口参数 $A=J$，对所有足够大的 $X$，
+$Y=X^{1/J}$ 超过其阈值，故存在满足 WinPair 的 $q,d$。
+因而 VWinAt 的全称量词并非空真，给出某 $W\ge X^{1/J}$ 且 $W^2\le X$。
+取 $X>1$，有 $X^{2/J}\le X$，所以 $2/J\le1$，即 $J\ge2$。
+这里并未从素数存在性推出 VAt；只验证窗口长度的必要条件。
+\end{proof}
+VVle 对每个代数闭包及每套局部数据分别全称量化。
+若 $t'\le t,B\le B'$，则 $1\le a<t'$ 蕴含 $1\le a<t$，
+有限性逐项继承；对每个有限素数集，内层非负长度和缩小，
+再乘非负 $\log l$ 即得 $\mathrm{VVle}(E,t',B')$。
+因此本章的401至400尺度运输不需要在不同局部数据间交换选择，
+也不能仅验证一个特定代数闭包来替代源全称量词。
+
+固定源 \texttt{ExistsPageN.lean}、\texttt{WinPairs.lean} 的上述接口。
+真正的 VWin 来源在 \texttt{VwinOfRow.lean}，
+它把 Row0b 输入分别送入 OpenImageCondition、baseChangeN 和 RowT。
+\texttt{TopMainZj.lean} 再组合局部表示论、整体自守性、
+Galois 上同调及 CM 四组文献接口，形成 LiteratureRankNHypothesis。
+\texttt{WindowBoundOfLiteratureLevel.lean} 的实际终端使用
+lemmaK、ends0、四类计数（I、II、III、V）与 HV.Core.of\_four\_alt。
+其中计数 II、III 通过 sp4In0，计数 I 通过 Kato 球面记录及
+不分歧自守性，计数 V 通过 reduced unitary lift。
+这些是实际调用树，不是本章新证明的命题。
+故 VWin 仍是深层未闭合责任；即使 PairEx 及本章尺度运输均成立，
+也不能据此断言 VWin 或最终 GRH。
+
+\chapter{主机秩的显式四百次幂控制}
+\label{ch:rank-four-hundred-552}
+固定 CharacterBoxes/EventuallyRankLeRpowOfLtOneDivFiftytwo.lean。
+取 $x\ge2^{100}$，$Y=x^{1/100}\ge2$。
+由真实 RankVal、$0<\epsilon<1/52$ 及 $f=2n$，
+\[
+ n\le2Y^{216},\quad f\le4Y^{216},\quad
+ k\le2Y^{470},\quad m\ge Y^{49},\quad L^2\le Y^4.
+\]
+其中 $2+8\epsilon+\epsilon/100<2.16$、
+$4.5+10\epsilon<4.70$、
+$1-\epsilon/8>0.98$、$2\epsilon<0.04$。
+源 $r\le2k$，故 $r\le4Y^{470}$。
+利用 $m>0$，
+\[
+ \frac{f^2(k-1)^3L^2}{m}
+ \le128Y^{432+1410+4-49}=128Y^{1797}.
+\]
+加 $f$ 得至多 $132Y^{1797}$。
+nWv 的向上取整形式为
+$8\lceil10r(f+f^2(k-1)^3L^2/m)/8\rceil$，
+由 $\lceil z\rceil<z+1$ 得
+$nWv\le5288Y^{2267}$。
+TOv 为 $\lceil x^{377}\rceil\le2Y^{37700}$。
+RankVal 的等式
+$r+t=8fr+4+TOv\,nWv$
+因此给
+\[
+ t\le128Y^{686}+4+10576Y^{39967}
+ \le10708Y^{39967}\le Y^{40000}=x^{400}.
+\]
+最后因 $Y\ge2$，$Y^{33}\ge2^{33}>10708$。
+各项非负、$m$ 正、整数向实数转换均已保留。
+这说明阈值 $2^{100}$ 可统一于整个允许的
+$\epsilon$ 范围；$400$ 是主机秩的粗上界，
+不是任何 L 函数零点高度估计。
+
+\chapter{主机供给的常数选取及终端三项输入}
+\label{ch:supply-chi-553}
+固定 ShortNorms/supplyOfAdmOf.lean、CharacterBoxes/HostOfField.lean、
+SupplyChi.lean、ThetaPairLifts/ThirdPlaceSeries/TopPlug.lean。
+实际 supplyOfAdmOf 接收三项：具有统一常数的 hSup
+（HostGood 与 Shares 的供给），VWinAt，hAdm（可容许秩）。
+fieldChi 给固定 $c,e_0$ 及具有 KerChi、TwistForm 的框架构造。
+第551章给 $J$，选
+$C_0=J+o+8N_\psi$，使 $C_0\ge1,J,o,8N_\psi$。
+hSup 给 $CT2,C8,c6,Cb,x_{0A}$，其中 $C8\ge C_0$、
+$c6,Cb>0$；hAdm、秩界分别给 $x_{0B},x_{0T}$。
+取 $K=5+4N_\psi$、$A=K^{5/\epsilon}$，
+阈值 $x_1$ 大于 $c2^{e_0}$ 并不小于
+$x_{0A},x_{0B},x_{0T},A^J$。
+对于所选窗口中 $x\ge x_1$，由 $Y\ge x^{1/J}$
+得 $Y^{\epsilon/5}\ge K$。
+因此 $q\ne3$（否则 $\log3\le2< K/2$ 与 q_lo 矛盾），
+且 $\lfloor Y^{\epsilon/5}\rfloor\ge4N_\psi$。
+若 $e<e_0$，则 $x\le x^\alpha\le c2^e\le c2^{e_0}<x$，
+矛盾。故 fieldChi 的全部这些数值前提可满足。
+其真实框架数据给 $QS\le4N_\psi\,ord$，
+$ord=c2^e\le2x^\alpha$，RankVal 给 $n\ge x^\alpha$，
+因此 $QS\le8N_\psi n\le C_0 n$。
+另外 $QS\mid\operatorname{lcm}(2^{e+2},N_\psi)$
+推出其每个素因子整除 $2N_\psi$。
+hSup 此时可调用，给相同 HostAx 的 $H$、$q_0$。
+boundedTw 使用实际 TwistForm 与 PairGood，
+生成 EAtH；isChiField 把 KerChi 识别为真实数域条件。
+第551章 VVle 和第552章秩界由单调性降至 $R.t$，
+得到 $VVle(H.E,R.t,\sqrt{s.b})$。
+HostOfField.hostOfField 由 hostOfFieldOf shortNorm smallOne；
+SupplyChi 以 admissibleClassesTwistedChar 提供 hAdm。
+实际 TopPlug 的 zero_free_all_of_green_v_win
+同时需要 GLq.Green、VWin、Nonempty HypsAlt，
+再用 forall_goal_of_shape_of_hyps、zeroFreeAll_of_topG、
+supplyChi，最后 imprimitive 得 EveryCharacter。
+这明确 supplyChi 不是无零定理本身；
+fieldChi、shortNorm、smallOne、boundedTw、hAdm、
+Green、HypsAlt 与 zeroFreeAll_of_topG 仍是实质义务。
+
+\section{有限群的导子、稳定阶数与固定域接口}
+记 $M=\psi.N$，$\psi$ 为本原字符，$U_n=(\mathbb Z/n\mathbb Z)^\times$。
+设 $T_e=2^{e+2}$、$L_e=\operatorname{lcm}(T_e,M)$。
+令 $B=U_M/\ker\psi$，$H_e=U_{T_e}/\{1,-1\}$。
+对 $e\ge0$，$|H_e|=2^e$，因为 $\varphi(2^{e+2})=2^{e+1}$ 且两个符号不同。
+以下只处理有限群部分；不从抽象群构造推出全部 HostAx 条件。
+\begin{lemma}\label{lem:field-conductor-553}
+设 $Q\mid L_e$、$T_e\mid Q$，且 $\psi$ 提升至 $U_{L_e}$ 后
+在降模 $U_{L_e}\to U_Q$ 的核上恒为1，则 $Q=L_e$。
+\end{lemma}
+\begin{proof}
+写 $g=\gcd(Q,M)$。取任意 $v\in U_M$ 且 $v\equiv1\pmod g$。
+广义中国剩余定理给整数 $a\equiv1\pmod Q,a\equiv v\pmod M$。
+因 $T_e\mid Q\mid L_e$，$\operatorname{lcm}(Q,M)=L_e$；
+故 $a$ 与 $L_e$ 互素，且 $\psi(v)=\psi(a)=1$。
+于是 $\psi$ 在降模 $U_M\to U_g$ 的核上恒为1。
+此映射满射（逐素数幂降模），所以 $\psi$ 下降至模 $g$。
+由本原性 $g=M$，即 $M\mid Q$，从而 $L_e\mid Q$，证毕。
+\end{proof}
+源 EvenGrp.good\_QS 给上述三项条件；引理对应
+\texttt{KerChiAny.dvd\_QS} 及 \texttt{TwistAny.dvd\_lemma\_3} 的共同数学内容。
+特别在本原字符的这条分支，QS 等于 $L_e$；
+不将这个等式推广至任意非本原字符族。
+
+\begin{lemma}\label{lem:field-order-553}
+设 $R_e$ 为 $U_{L_e}\to H_e\times B$ 的像，映射的两个分量为自然降模再商去相应核。
+写 $M=2^a M_o$，$M_o$ 奇数。若 $e+2\ge a$，则
+\[
+ |R_e|=c\,2^e,\qquad
+ c=|\psi(S)|,\quad
+ S=\{v\in U_M:v\equiv1\text{ 或 }-1\pmod {2^a}\}.
+\]
+当 $a=0$ 时模1条件无约束，且 $1\le c\le|\langle\psi\rangle|$。
+\end{lemma}
+\begin{proof}
+第一投影 $R_e\to H_e$ 满射，因为 $U_{L_e}\to U_{T_e}$ 满射。
+其核的第二坐标恰为 $\psi$ 在满足 $u\equiv\pm1\pmod{T_e}$ 的单位上的值，
+这里用 $B\simeq\psi(U_M)$。
+降模至 $M$ 将这些单位送入 $S$。反过来，对 $v\in S$，
+选与其模 $2^a$ 坐标相容的符号 $s\in\{1,-1\}$；
+CRT 解 $u\equiv s\pmod{T_e},u\equiv v\pmod{M_o}$，
+所得 $u$ 与 $L_e$ 互素且降模至 $M$ 为 $v$。
+故核的大小恰为 $c$，与 $e$ 无关。由有限群满射的等势纤维即得阶数。
+最后 $\psi(U_M)$ 为有限复单位子群，循环且阶数等于字符 $\psi$ 的阶，
+故 $c$ 的上界为 $|\langle\psi\rangle|$，下界显然。
+\end{proof}
+在源 \texttt{OrdAny.lean} 中，frame.ord 等于相应像群 $R_e$ 的阶；
+该等式是 ModData.ord\_eq 的结构接口。
+上述引理给循环字符族一个直接 CRT 稳定机制，
+而原 ordAny 对一般有限字符子群用下降核像的正整数阶稳定性。
+后者不应仅从某一相邻两项相等就推出永久稳定；
+须选整个非空阶数值集的最小元并使用单调性。
+
+\begin{proposition}\label{prop:field-fixed-553}
+取不同奇素数 $q,d$，$(M,qd)=1$。
+令 $N=L_e qd$，$K=\mathbb Q(\zeta_N)$，其中 $\zeta_N$ 是本原 $N$ 次单位根。
+设 $D\le U_N$ 为同时满足
+\[
+ u\equiv\pm1\pmod {T_e},\qquad
+ \psi(u)=1,\qquad (u/q)=(u/d)=1
+\]
+的单位子群。则 $E=K^D$ 满足源 IsChiField 的固定域条件，且
+$[E:\mathbb Q]=4|R_e|$。
+若源 HostRaw 的 cyclotomic embedding 和 Artin 同构满足 KerChi 与 art\_spec，
+其实际数域也满足 IsChiField。
+\end{proposition}
+\begin{proof}
+经典圆分扩张的 Galois 同构把 $u\in U_N$ 对应至
+$\zeta_N\mapsto\zeta_N^u$。四个条件均为群同态的核条件，故定义子群。
+有限 Galois 基本定理给固定 $E$ 的自同构群恰为 $D$。
+由 CRT，$U_N\simeq U_{L_e}\times U_q\times U_d$；
+两个 Legendre 字符均满射到两元素群，独立于第一因子。
+因此 $U_N/D\simeq R_e\times\{\pm1\}^2$，得次数公式。
+这也证明 IsChiField 量词所涉及的数域并非不存在。
+\par
+对于实际 HostRaw，取 $N=H.QS\,q d$，用源给出的嵌入与本原单位根。
+$T_e,M,q,d$ 均整除 $N$。若自同构将根送至 $\zeta_N^u$，
+本原性给 $(u,N)=1$；art\_spec 将其在嵌入数域上的限制
+识别为 $\mathrm{gal}^{-1}(\mathrm{art}(u))$。
+嵌入单射且 gal 是同构，故逐点固定等价于 $\mathrm{art}(u)=1$。
+KerChi 恰将此条件化为上述四条件，即源 IsChiField。
+\end{proof}
+最后，任何在第一因子上平凡的源字符，若其余分量按
+\texttt{TwistAny.exA} 的结构接口下降至 $B$，则该下降字符拉回至 $U_M$
+是 $\psi$ 的某个整数幂：有限循环群 $\psi(U_M)$ 的任一复字符
+由其生成元的同阶单位根值确定。两个符号群的字符分别为 $s\mapsto s^i$、
+$s\mapsto s^j$（$i,j\in\{0,1\}$）。结合源 art 的三因子分解即得
+$\xi(u)(u/q)^i(u/d)^j$，且第二符号值为 $(-1)^j$。
+这是 TwistForm 的有限字符机制；仍需源 exA 所用的 toA、xiA、A0 结构相容及
+HostAx 的几何供给，不能从固定域条件自动推出 FieldRows、KeptInXp 或非空 HypsAlt。
+
+\chapter{有限自由系数扩张下连续一阶上同调与 Selmer 条件}
+\label{ch:selmer-coordinate-change-554}
+固定 SelmerTransport/ContinuousCocycleMapApply.lean、SelBase.lean。
+设 $O/R$ 有限自由，选有限基 $b_i$。
+$M'=O\otimes_R M$，$M,M'$ 取离散拓扑，
+表示 $\rho'$ 由 $\rho$ 基变换。
+每个 $m'$ 唯一写为 $\sum_i b_i\otimes m_i$。
+连续余循环 $z':U\to M'$ 的每个坐标 $z_i$
+连续（离散模块的坐标映射连续），且
+$z'(gh)=z'(g)+\rho'(g)z'(h)$
+由坐标唯一性等价于各 $z_i(gh)=z_i(g)+\rho(g)z_i(h)$。
+反向有限坐标和连续，故 $Z^1$ 逐坐标同构。
+若 $z'$ 在任意指定子集 $P\subset U$ 上满足
+$z'(u)=\rho'(u)m'-m'$，则展开 $m'$ 得各 $z_i$
+在 $P$ 上为余边界；反向可逐坐标选 $m_i$ 并合成。
+取 $P=U$，得 $B^1$ 逐坐标同构，
+商映射因此给 $O\otimes_R H^1(U,M)\simeq H^1(U,M')$。
+取每个局部子群 $D$ 对应 $P=U\cap D$，
+并交换 $\forall i,\forall D$，即得源 LocSel 条件
+在坐标和中成立当且仅当每个坐标成立。
+此处即使局部子群集合无限也合法：
+并非声称任意平坦张量与无限交交换，
+而是使用固定有限自由基的逐坐标等价。
+故 $O\otimes_R LocSel_R\simeq LocSel_O$。
+这恢复 isBaseChange_selMap 及 selBase 的前提机制。
+若另需 eigenspace 的基变换，必须检查群作用及
+字符标量相容、局部集合共轭稳定；本章只展开普通 LocSel，
+源 SelBaseEig 未在本批读取，不宣称已核验。
+
+\chapter{DVR 分歧指数与正规化长度的独立性}
+\label{ch:coef-ramification-length-555}
+固定 SelmerTransport/QoExt.lean、HeightAndVanishing/CoefIndep.lean。
+设 $O\to O'$ 为有限 $\mathbb Z_l$ 模的 DVR 系数塔，
+实际 dvrFacts 给底环注入及局部性。
+取 $O$ 一致化元 $\varpi$，因 $l$ 非零非单位，
+$l=u\varpi^e$，$e>0$。若 $\varpi$ 映为0，
+$l$ 在 $O'$ 为0，矛盾；每个非零元为单位乘
+$\varpi$ 幂，故映射单射。于是 $O'$ 为有限无挠
+$O$ 模，DVR 上有限无挠模自由。
+令 $r=v_{O'}(\varpi)>0$，则
+$e'=v_{O'}(l)=er$。
+且 $O'/\varpi O'$ 的长度为 $r$，
+因 $\varpi O'=(\varpi'^r)$，逐次商为剩余域。
+若 $A$ 有有限长度 $a$，其组成列张量后仍正合，
+每个剩余域商变为 $O'/\varpi O'$，故长度 $a'=ra$。
+若长度无限，则存在任意长严格子模链；
+忠实平坦扩张保持每个非零商非零，故长度仍无限。
+这里有限自由正秩给忠实平坦，而非任意平坦。
+结合第554章基变换，源 qoExt 给
+$a'e=ae'$，普通 Selmer 及另有条件的 eigenspace。
+若 $e,e'$ 均正有限，扩展自然数的此等式
+首先推出 $a=\infty\Leftrightarrow a'=\infty$；
+有限时交叉相乘给 $a/e=a'/e'$。
+若两者均无限，源 toNat 约定给两个正规化值均为0，
+但必须同时保留无限性标记，不能视为零长度。
+实际 coef_le 的扭曲
+$\theta=(dirG\,\psi)^{-1}chiO^{-e_{\rm wt}}$
+在系数映射下保持，由字符值在共同代数闭包相等
+及底环标量塔相容得到。
+对不嵌套的 $O,O'$，coefSup 提供共同 $O''$，
+分别应用上述结论并传递，得到 Vlen 的无限性等价
+与 Vn 正规化值相等。
+这补足第545章 coefIndep；SelBaseEig 的完整证明、
+coefSup 构造及源所有 dvrFacts 仍待细审。
+
+\chapter{CorGK 的整数赋值汇总及 deformation 计数入口}
+\label{ch:corgk-abstract-count-556}
+固定 UnitaryThreeGroups/CorGSumLog.lean、OrbEquiv.lean、
+WeightInfinitesimalCharacters/PropGKU.lean、
+UnitaryThreeDeformations/AbstractCount.lean。
+对于非零整数 $n$ 和有限素数集 $S$，
+$\prod_{l\in S}l^{v_l(n)}\mid |n|$，故
+\[
+ \sum_{l\in S}(\log l)v_l(n)\le\log|n|.
+\]
+这来自唯一分解，不能取 $n=0$。
+PropGK 对每个辅助素数 $p$ 给非零整数 $n_p$，
+控制所有 $l\ne p$ 的同核轨道长度。
+取不同 $p,p'$，对 $l=p$ 用 $n_{p'}$，
+其余用 $n_p$；两种情况都给有限性及
+$\sum_\psi V_n\le2v_l(n_p)+2v_l(n_{p'})$。
+乘 $\log l$ 后有限求和，得
+$2\log|n_p|+2\log|n_{p'}|$ 的界。
+再代入 PropGK 的大小控制即 CorGK；
+空素数集单列，$e\ge1$ 由非空集的 GD 见证取得。
+PropGKU 在非虚二次域分支 GD 不可能，
+故真空成立。虚二次域分支用 CongruenceNumberUnitaryThree
+给上述非零整数与 Frobenius 迹乘积界。
+同核轨道非空时，取 $\psi_0$，任意复值同核字符
+为其像的互素幂（第541章），故系数嵌入后的
+orbit map 不仅单射而且满射；无需假设系数环包含
+所有阶数的根。实际 OneCharU 给有限性及代表计数，
+迹差非零；若非零积满足
+$|n|_l\le\prod_i|a_i|_l$，则
+$v_l(n)\ge\sum_i(-\log|a_i|_l/\log l)$，
+不等号方向由 $l>1$ 明确。
+这是 vl_bound 的核心，不把复绝对值与 $l$ 进绝对值混用；
+$\iota:Qbar_l\simeq\mathbb C$ 只作抽象环同构。
+AbstractCount 实际以 exists_adapted、hasOrigin、exists_relations
+构造加权变形坐标；矩阵条目权重介于 $-2,2$，
+对角条目权重0，故迹差 $a$ 权重0且在原点为0。
+双符号非零点借 typeI_of_twoSigned 与 rigidity 给
+$D(x)=c\,j\,\xi(x)$（权 $j$）及 $\xi(a)\ne0$。
+仅单符号同时消失的情形由 eq_rz_of_diag 识别原点。
+Abs.coord_count 以这些条件、缺陷维数不等式、
+有限性和实际 LemmaM/M' 给轨道代表及长度界；
+再用 conj_of_matIso 和 isPtHom_act 把轨道不重复
+传至表示同构不重复。它不是简单的复点个数计数；
+Abs.coord_count、exists_relations、tangent_eq_orbit、
+mprime_coord、OneCharU 及 CongruenceNumber 的
+实质证明仍需核查。
+本轮仅展开 CorGK 的汇总、局部系数与终端供给机制；
+第211章反例的完整传递常量隔离未完成。
+未重读原 PDF，未独立 Lean kernel replay、公理审计
+或 XeLaTeX 编译；本重构尚未独立证明 GRH。

@@ -1,0 +1,277 @@
+% Batch 65: coefficient descent, period seed and Hodge--Tate operator.
+\chapter{圆盘分式域交集的系数证明}
+\label{ch:bk-ratio-365}
+固定 AinfClosedDiscLinearDisjointOverPowerSeries.lean 的 linDisjoint_disc。
+采用第361章的 $S$ 线性系数 $c_i:A\to S$ 及圆盘延拓 $c_i^D$。
+设 $i:A\to D_A$、$j:D_S\to D_A$ 为真实嵌入，
+$D_S$ 为整域，$x,y\in A$、$f,g\in D_S$，
+$y\ne0,g\ne0$，且 $i(x)j(g)=i(y)j(f)$。
+施每个圆盘系数得
+\[
+ g\,t(c_i(x))=f\,t(c_i(y)),
+\]
+其中 $t:S\hookrightarrow D_S$。由系数分离性选 $i_0$ 使
+$\delta=c_{i_0}(y)\ne0$，令 $a=c_{i_0}(x)$。
+分别乘 $t(\delta)$ 和 $t(c_i(y))$ 后相减，
+$g\,t(\delta c_i(x)-a c_i(y))=0$。
+消去非零 $g$ 并用 $t$ 单射，得到全部系数为0，
+故 $s(\delta)x=s(a)y$。这正是源定理的结论。
+在两个环均嵌入共同整域的情况下，遂得
+$\operatorname{Frac}(A)\cap\operatorname{Frac}(D_S)=\operatorname{Frac}(S)$。
+不将这个两元素比值性质扩大成任意有限集合的域线性无交性。
+真实 ClosedDiscToDiscInjectiveOfAdicBasis.lean 用小范数反映及
+分离性给 $A$ 的单射；也可由 $c_i^D(i(x))=t(c_i(x))$ 和系数分离得到，
+前提是标量 $t$ 单射。
+限制映射的单射由系数交换及标量级数系数不变得到。
+真实 BreuilKisinAinfDiscIsDomainNormBounds.lean 使用等价乘法范数
+$N$ 与 gauge 的比较 $r\|x\|\le N(x)\le\|x\|$；
+由此 $\|xy\|\ge N(xy)=N(x)N(y)\ge r^2\|x\|\|y\|$。
+因此完成环是整域，且固定非零 $a$ 的乘法有下界，
+其像闭：若 $ax_n$ Cauchy，则 $x_n$ Cauchy，取极限。
+此处仍需实际 ExistsGaussNormAinfDisc 的范数构造，不从 TopBasis
+的 Banach 模直和自动推出乘法性。
+
+\chapter{Frobenius 系数理想的精确正向运输}
+\label{ch:bk-coeff-366}
+固定 TopologicalBasisBasicFacts.lean 与 ExistsPowMemSpanCoeffPeriodPow.lean。
+对任意理想 $L\subset S$，若 $x\in s(L)A$，则有限表示
+$x=\sum s(a_j)z_j$ 给 $c_i(x)=\sum a_jc_i(z_j)\in L$。
+这不需 $L$ 开；反向若 $L$ 包含 $J^n$，由有限近似及余项在
+$s(J^n)A$ 可得 $x\in s(L)A$。任意 $L$ 的反向本批不使用。
+设 $\varphi_S(J)\subset J$、$\Phi\circ s=s\circ\varphi_S$，
+且 $\varphi_S(c_i(x))\in L$ 对所有 $i$ 成立。
+对有限截断 $x_F$，$\Phi(x-x_F)\in s(J^n)A$，
+故 $c_j(\Phi x)-c_j(\Phi x_F)\in J^n$。
+而 $c_j(\Phi x_F)=\sum_{i\in F}\varphi_S(c_i(x))c_j(\Phi b_i)\in L$。
+因此 $c_j(\Phi x)\in\bigcap_n(L+J^n)=L$；
+最后等式由 Noether 环、$J$ 位于 Jacobson 根基及 Krull 交定理
+应用于 $S/L$。这就是实际 c_frob_mem。
+纠正第358章过强的额外义务：不需要 Frobenius 后的基生成性。
+具体取 $x=\tau^M$，$I=(c_i(x))$，
+$P=(I:p^\infty)=(g)$；后一个等式由 $P/pP$ 的生成元
+（$P\cap pS=pP$）及 Nakayama 得到，见第337章。
+$g\ne0,p\nmid g$，因此 $\varphi_S(g)\mid\varphi_S(c_i(x))$。
+将上段用于 $L=(\varphi_S(g))$，并利用 $\Phi(\tau^M)=s(E)^M\tau^M$，
+得
+\[
+ \varphi_S(g)\mid E^M c_j(\tau^M)\qquad(\forall j).
+\]
+故 $\varphi_S(g)\mid E^M I$。因某 $p^rg\in I$ 且
+$p\nmid\varphi_S(g)$，消去 $p^r$ 得 $\varphi_S(g)\mid E^M g$。
+第337章的 BK.not_expand 根论证遂推出 $g$ 为单位，
+得到 $p^r\in I$。至此该系数理想论证的正向运输已补齐，
+保留第337章的 Weierstrass、真实 BK.not_expand 与标准环结构。
+这一结论同时支撑第337章的统一 Link 指数及第344章的 Kisin 系数下降。
+
+\chapter{Frobenius rational columns 的实际矩阵清分母}
+\label{ch:bk-rational-367}
+固定 CrystallineLatticeFrobeniusRationalColumns.lean 的 core。
+记 $S,A,D_S,D_A$ 同上，$Y\in M_d(A)$、$\det Y\ne0$，
+$Z\in M_d(D_S)$，$i(Y)=Wj(Z)$。
+设 $\lambda\ne0$ 在 $S$，$B\in M_d(S)$，
+$i(s\lambda)\Phi(W)=W i(sB)$，且 Frobenius 与两嵌入交换。
+令 $P=s(\lambda)\varphi(Y)$、$X=t(B)\Psi(Z)$。
+施 Frobenius 并代入前式得 $i(P)=Wj(X)$。
+行列式关系给 $\det W\,j(\det Z)=i(\det Y)\ne0$，
+所以 $\det Z\ne0$。用伴随矩阵的乘积公式（反序），
+\[
+ i(\operatorname{adj}(Y)P)=\det W\,j(\operatorname{adj}(Z)X).
+\]
+对每个矩阵项乘 $j(\det Z)$，右侧化为
+$i(\det Y)j((\operatorname{adj}(Z)X)_{ab})$。
+应用第365章，取 $\delta_{ab}\ne0,a_{ab}\in S$，
+$s(\delta_{ab})(\operatorname{adj}(Y)P)_{ab}=s(a_{ab})\det Y$。
+令 $D=\prod_{ab}\delta_{ab}$、$A_1$ 的各项为
+$a_{ab}\prod_{(i,j)\ne(a,b)}\delta_{ij}$。
+故 $s(D)\operatorname{adj}(Y)P=(\det Y)s(A_1)$。
+左乘 $Y$、消去 $\det Y$，得到
+\[
+ s(D\lambda)\varphi(Y)=Y s(A_1),\qquad D\lambda\ne0.
+\]
+这完整恢复真实 core；不要求先有 $W,Z$ 的逆矩阵属于整数环。
+实际源取 $\lambda=p^{c_1+c_2}\varphi_S(E)^N$，
+其非零性由第362章单位性质和嵌入单射得到。
+尚须真实 discPeriods_map_frobenius_eq_mul 的 seed 输入；
+下一章给其标准解析来源的代数推导。
+
+\chapter{从除幂环到临界圆盘的有界映射与 filtration}
+\label{ch:bk-acris-368}
+固定 ExistsAcrisRingHomBounded.lean、AcrisDiscRingHomExtOfAinf.lean、
+AcrisFilDvdEisensteinPowOnDisc.lean。
+令 $D=D_{A,r_0}$，假设真实 gauge 中 $\|p z\|=p^{-1}\|z\|$，
+且 $\|i(a)\|\le1$ 对 $a\in A$。由 $\ker\theta=(s(E))$ 与
+$\|i(s(E))\|=p^{-1}$ 得 $\|i(a)\|\le p^{-1}$ 对 $a\in\ker\theta$。
+在 $A[1/p]$ 的映射中，所有除幂生成元
+$a^n/n!$ 的范数$\le p^{v_p(n!)-n}\le1$：
+$v_p(n!)=\sum_{j\ge1}\lfloor n/p^j\rfloor\le n$，
+$p$-进单位整数在 $D$ 中的像及逆范数均不超过1。
+故未完成的 $A_{\rm cris,0}$ 映入单位球 $D^\circ$。
+该单位球的 $p^nD^\circ$ 恰为范数$\le p^{-n}$ 的球
+（乘 $p^{-n}$ 可逆且范数精确缩放），因 $D$ 完备，
+它 $p$-进完备分离，故映射唯一延拓至 $A_{\rm cris}$，记 $\gamma$。
+若两个有界环映射在 $A$ 上一致，它们在 $A_{\rm cris,0}$ 上一致
+（清除 $p$ 分母并消去单位），再用 $p$-进稠密及一致范数界得到相等。
+因而 Frobenius/Galois 圆盘延拓与 $\gamma$ 交换，
+前提是对应两个复合均保持有界及在 $A$ 上相容。
+对 filtration 反映，实际源采用固定精度 $m$ 的
+canonicalAcrisToBdRPlus 的有界逼近条件：
+存在 $N$，对任意 $z\in A_{\rm cris}$ 可选 $a\in A$，
+使 $p^N j_{\rm dR}(z)\equiv a\bmod\operatorname{Fil}^m$。
+若 $j_{\rm dR}(y)\in\operatorname{Fil}^m$，对每个 $r$
+写 $y=s_r+p^rz_r$，$s_r\in A_{\rm cris,0}$，并取对应 $a_r$。
+于是 $p^Ns_r+p^ra_r$ 在 $A[1/p]$ 的 theta 核 $m$ 次幂内，
+这一步需要真实 filtration 反映。将其写为 $s(E)^m w_r$。
+在 $D$ 中有
+\[
+ \|p^N\gamma(y)-i(s(E))^m i(w_r)\|\le 2p^{-r}
+\]
+（$w_r$ 的像经局部化扩展）。第360章乘 $E^m$ 的精确范数
+给闭像，故 $p^N\gamma(y)$ 被 $E^m$ 整除；
+$p$ 在 $D$ 可逆，得 $\gamma(y)$ 亦可除。
+这是源 filtration 到圆盘整除的关键估计。
+保留 canonicalAcrisToBdRPlus 的有界逼近、真实 filtration 反映、
+除幂环模型及 period 圆盘范数输入。
+
+\chapter{Semistable seed 的双侧无极点与实际组装}
+\label{ch:bk-wseed-369}
+固定 SemistableSeedOfAcrisPeriods.lean 的 fil_nopole、wseed_of_periods。
+在 $B_{\rm dR}^+$ 中记 $t$ 为 uniformizer 乘单位，
+$\sigma_g(t)$ 亦然，$p$ 为单位。
+给定原始矩阵 $Z,Z',X,X'$ 和 $\kappa_g^{(0)}$，
+满足 $ZZ'=t^{2N}I$、$XX'=p^{c_2}E^{2N}I$，
+$t^Np^{k_0}\rho(g)\sigma_g Z=\sigma_g(t)^N Z\kappa_g^{(0)}$。
+且 $ZX,X'Z'$ 均在 $\operatorname{Fil}^{2N}$。
+由标量 $t^{2N}$ 正则，伴随矩阵消去得 $Z'Z=t^{2N}I$。
+左乘 $X'Z'$、右乘 $\sigma_g X$，
+\[
+ t^Np^{k_0} X'Z'\rho(g)\sigma_g(ZX)
+ =\sigma_g(t)^N t^{2N} X'\kappa_g^{(0)}\sigma_g X .
+\]
+左侧 filtration 至少 $5N$；右侧标量阶数 $3N$，
+在离散赋值环消去后得
+$X'\kappa_g^{(0)}\sigma_g X\in\operatorname{Fil}^{2N}$。
+这恢复 fil_nopole，不能只由 $\kappa_g^{(0)}$ 整直接推出该结论。
+在真实 $\gamma$ 下设 $e=i(s(E)),a=e\,i(\tau)$，
+$\gamma(t)=\mu a$，$\mu$ 单位。令 $G=\gamma(Z),G'=\gamma(Z')$，
+省略 $X,X'$ 的嵌入符号。由第368章，
+$GX=e^{2N}w$、$X'G'=e^{2N}w'$。
+消去 $e^{2N}$ 得 $wX'=p^{c_2}G$；
+再由 $GG'=(\mu a)^{2N}I$，
+$ww'=p^{c_2}\mu^{2N}i(\tau)^{2N}I$。
+因此定义
+\[
+ W=\mu^{-N}w,\quad W'=p^{-c_2}\mu^{-N}w',\quad
+ \kappa_g=p^{-k_0}\gamma(\kappa_g^{(0)})
+\]
+便有 $WW'=i(\tau)^{2N}I$ 及
+$P=WX'=p^{c_2}\mu^{-N}G$。
+原始 Frobenius 关系
+$t^Np^{c_1}\varphi(Z)=\varphi(t)^NZF$
+给 $p^{c_1}\Phi(P)=\varphi_S(E)^N PF$，
+因为 $\Phi(a)=\varphi_S(E)a$ 且 $p,\mu$ 因子如上消去。
+原始 Galois 关系给
+$a^N\rho(g)\sigma_g(P)=\sigma_g(a)^N P\kappa_g$。
+FixFlat 上原始 $\kappa_g^{(0)}=p^{k_0}I$，故 $\kappa_g=I$。
+由 fil_nopole 与第368章，
+$e^{2N}\mid X'\kappa_g\sigma_g(X)$。
+原始 log 条件给 $\Lambda\equiv p^kI\bmod E$ 且
+$\kappa_g\sigma_g(\Lambda)-\Lambda\in(e^m)$，
+同样由 $\gamma$、除法及 $p$ 单位性运输。
+这补齐实际 WSeed 组装，前提是原始 Acris period 数据及 log 已给定。
+尤其原始 $Z,X,\kappa^{(0)},\Lambda$ 的存在性未在本章证明，
+不可用组装本身代替 semistable period 存在定理。
+
+\chapter{Cocycle--Frobenius 交换及初始 IsDR 的前段}
+\label{ch:bk-twist-370}
+固定 SemistablePeriodCocycleFrobeniusRelationOnDisc.lean。
+在真实圆盘整域的分式域中，$P=WX'$ 可逆：
+$WW'$ 与 $XX'$ 为非零标量阵，故 $\det P\ne0$。
+设 $b=\sigma_g(a)$、$u=\varphi_S(E)$，$L=p^{c_1}$。
+第369章给
+$L\Phi(P)=u^NPF$、$a^N\rho(g)\sigma_g(P)=b^NP\kappa_g$。
+$\Phi$ 与 $\sigma_g$ 交换，固定 $\rho(g)$，$\sigma_g(F)=F$，
+且 $\Phi(a)=ua,\Phi(b)=\sigma_g(u)b$。
+对第二式施 $\Phi$，乘 $L$ 并代入第一式及其 Galois 共轭，
+得到
+$(ua)^N\sigma_g(u)^N\rho(g)\sigma_g(P)F
+=(\sigma_g(u)b)^Nu^NPF\Phi(\kappa_g)$。
+消去非零标量，再用原 Galois 式，得
+$P\kappa_g F=PF\Phi(\kappa_g)$。
+消去 $P$，即
+\[
+ \kappa_g F=F\Phi(\kappa_g).
+\]
+源在整域中用伴随矩阵消去，本证明在分式域完成再由单射反映。
+固定 SemistablePeriodFrameCocycleFrobeniusTwistOnDisc.lean：
+若 frame 提供
+$\sigma_g(e)^N V\varepsilon_g=e^N\kappa_g\sigma_g(V)$，
+施 $\Phi$，再左乘 $F$ 并使用刚证交换关系，
+以 $H=F\Psi(V)$ 得
+$\sigma_g(u)^NH\Phi(\varepsilon_g)=u^N\kappa_g\sigma_g(H)$。
+实际 $V=XZ_0$，$Z_0$ 是 seed 到格基的圆盘可逆转换。
+固定 SemistablePeriodFrameFrobeniusIsUnitDisc.lean：
+$FF'=p^{c_3}I$、$XX'=p^{c_2}E^{2N}I$，
+故 $F$ 在圆盘可逆，$\Psi(X)$ 在圆盘可逆
+（$p$ 与 $\varphi_S(E)$ 为单位），$\Psi(Z_0)$ 亦可逆。
+于是 $H$ 可逆。与第363章组合，
+实际 SemistablePeriodFrameIsDeRham.lean 的后段条件式链已重构：
+源 frame 的原始 Galois twist、WSeed 的 log、
+圆盘延拓及真实 seed 到格基转换仍是必要前提。
+
+\chapter{Hodge 适配基的 theta 固定与算子共轭}
+\label{ch:bk-ht-371}
+固定 AdaptedBasisThetaGaloisFixedPoles.lean。
+第334章给 $e^q A Bc=e^N V_0\operatorname{diag}(e^{p_j})$
+于 $B_{\rm dR}^+$。对固定 $j$，
+源用 approx_bdRPlus_fil_matrix_mul 和 exists_wittPowerSeries_approx_matrix_bdRPlus
+取非负整数 $k$ 及矩阵 $s\in M_d(S)$，
+$p^k ABc-s\in\operatorname{Fil}^{N+p_j+1}$。
+乘 $e^q$ 得
+$p^k e^{N+p_j}(V_0)_{ij}-e^qs_{ij}\in(e^{N+p_j+1})$。
+由真实 Eisenstein 幂整除反映（第355章及其 filtration 版本），
+$E^{N+p_j}\mid E^qs_{ij}$ 在 $S$ 中成立。
+写 $E^qs_{ij}=E^{N+p_j}t_{ij}$；消去正则 $e^{N+p_j}$，
+取 theta 得 $p^k\theta(V_{0,ij})=\theta(s(t_{ij}))\in K$。
+由于 $p$ 非零且被固定，$\theta(V_0)$ Galois 固定。
+这给实际 h4 的数学机制；保留真实适配基与近似定理输入。
+固定 HodgeTateOperatorOfGaloisRelations.lean：
+在系数域中记 $y=\theta(Y),y'=\theta(Y')$，
+$a=\theta(\tau)\ne0,b=\theta(\sigma_g\tau)\ne0$，
+$v=\theta(H.V),v_0=\theta(V_0)$，$z w=1$，
+$r=\rho(g),s_y=\theta(\sigma_gY),s_v=\theta(\sigma_g H.V)$，
+$\epsilon=\theta(F.\varepsilon_g)$。
+真实五个矩阵关系为
+$yy'=a^{2N}I,\ yv_0=a^Nv,\ 
+a^Nrs_y=b^Ny\epsilon,\
+rs_v\operatorname{diag}(w^{p_j})=w^q v,\
+s_yv_0=b^Ns_v$。
+取 $U=a^{-2N}y\epsilon y'$。
+则 $U y=y\epsilon$，且由最后三关系得
+$y\epsilon v_0=a^Nrs_v$；
+由第二关系得 $y'v=a^Nv_0$。
+所以
+\[
+ Uv=rs_v=v\operatorname{diag}(z^{p_j-q}).
+\]
+权重指数允许负整数，不能把 $z$ 与 $w=z^{-1}$ 的方向反转。
+由 $v$ 可逆，$U$ 的幂迹为 $\sum_j z^{h(p_j-q)}$（任意非负整数 $h$）。
+这与第323章的格塔幂迹传递衔接，
+但实际 $z$ 的选择、跳跃识别及 Hodge 适配基存在仍需真实定理。
+
+\chapter{依赖验收与真实 seed 存在性的剩余边界}
+\label{ch:bk-audit-372}
+本批补齐前批标记的 c_frob_mem 正向理想运输、圆盘比值交集、
+rational columns 的有限清分母、Acris 有界延拓及 filtration 闭像估计、
+fil_nopole 与 WSeed 组装、cocycle--Frobenius 交换、
+初始 IsDR 前段及 theta 固定/HT 算子的矩阵推导。
+与第322--364章拼接，晶体闭性大量中间代数机制已重构。
+仍需真实 period 环模型（特别 ExistsGaussNormAinfDisc、Acris/BdR 比较及
+有界 filtration 近似）、原始 semistable Acris period 矩阵及 log 的存在、
+Hodge 适配基和非齐次 OE 下降，以及真实 frame 的局部条件验收。
+本轮未独立证明这些输入。第371章的 theta_galois_fixed_of_congr
+猜测文件名返回404；以上基于实际 AdaptedBasisThetaGaloisFixedPoles 调用
+及第355章的整除反映，而非声称已读取该猜测文件。
+尚未闭合权一几何及 HTRichEx、严格 Siegel--Weil 局部首项、VWin、
+最终公理依赖；第211章等秩反例保留。
+未运行独立 Lean kernel replay 或 XeLaTeX 全量编译，
+最终 GRH 尚未独立证明。

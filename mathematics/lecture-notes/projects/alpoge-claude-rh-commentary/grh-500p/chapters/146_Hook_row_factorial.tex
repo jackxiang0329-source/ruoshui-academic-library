@@ -1,0 +1,33 @@
+\chapter{Hook 行乘积恒等式与阶乘商的完整证明}
+\label{ch:hook-row-146}
+对照 MultinomialPowerBound.lean 的 hookF 及 HookRowProductEqFactorial.lean 的 hook_length_formula。设 $\nu_0\ge\cdots\ge\nu_{N-1}\ge0$ 为整数分拆。第 $i$ 行第 $j$ 格（$0\le j<\nu_i$）的钩长为
+$h_{ij}=\nu_i-j+\#\{i'>i:\nu_{i'}>j\}$。
+\section{行乘积的整数补集}
+固定一行，设 $a=\nu_i,M=N-1-i,\mu_k=\nu_{i+1+k}$（$0\le k<M$），$0\le\mu_k\le a$ 且递减。记
+$h_j=a-j+\#\{k:\mu_k>j\}$，
+$d_k=a-\mu_k+k+1$。
+$h_j$ 随 $j$ 严格递减，$d_k$ 随 $k$ 严格递增，两类值均在 $[1,a+M]$。
+若 $j<\mu_k$，前 $k+1$ 个 $\mu$ 都大于 $j$，故 $h_j\ge a-j+k+1>d_k$。
+若 $j\ge\mu_k$，后 $M-k$ 个 $\mu$ 都不大于 $j$，故 $h_j\le a-j+k<d_k$。
+两类互不相交，且总数 $a+M$，所以恰为整数 $1,\ldots,a+M$ 的划分。因而
+\[
+ \left(\prod_{j=0}^{a-1}h_j\right)
+ \left(\prod_{k=0}^{M-1}d_k\right)=(a+M)!.
+\]
+当 $a=0$ 或 $M=0$，仍由同样补集或空积成立。
+代回各行并相乘，
+\[
+ H(\nu):=\prod_{i,j}h_{ij}
+ =\frac{\prod_{i=0}^{N-1}(\nu_i+N-1-i)!}
+ {\prod_{0\le i<j<N}(\nu_i-\nu_j+j-i)}
+ =\mathrm{hookF}(\nu).
+\]
+每个分母为正整数，故除法合法。这是 HookLengthFormula，而非另一命题（标准 Young 表数 $|\nu|!/H(\nu)$）的证明。
+\section{源 HookProductBounds}
+写 $N=R+1$，$B=\nu_0+R+1\ge1$。
+分母各因子在 $[1,B]$，因子数至多 $(R+1)^2$，故
+$\log H\ge\sum_i\log((\nu_i+R-i)!)-(R+1)^2\log B$，
+以及 $H\le\prod_i(\nu_i+R-i)!$。
+另外每个阶乘商 $(\nu_i+R-i)!/\nu_i!$ 是 $R-i$ 个不超过 $B$ 的正整数之积，因此
+$H/\prod_i\nu_i!\le B^{(R+1)^2}$。
+$N=0$ 的 HookLengthFormula 两边为1；HookProductBounds 源用 $R+1$ 行，不涉及空分拆的首坐标。

@@ -1,0 +1,201 @@
+% 第二十批第86章：PNTPiA.lean 素数幂误差与字符正交主项独立数学证明。
+\chapter{去除素数幂与异常二次字符的正交主项：重证 \texorpdfstring{\texttt{PNTPiA}}{PNTPiA} 的算术叶引理}
+\label{ch:pi-character-orthogonal-prime-powers}
+
+\begin{auditnote}
+对照原始 Lean
+\texttt{PNTPiA.lean}（固定 Git blob
+\texttt{d3e687208d938c05f6374a308ea2c6e308278eb1}）
+第14--167行。
+独立证明带模数条件的素数幂扣除、
+$\psi$ 的有限字符正交以及
+异常实二次字符主项。
+这是
+第 \ref{thm:pi-core-relative} 章
+仍需的真实算术输入，
+不涉及复杂零点定理。
+\end{auditnote}
+
+\section{等差数列的 Chebyshev 函数和对数加权和}
+设 $M\ge1$、$b$ 为整数代表，
+对 $n\ge0$ 定义
+\[
+ c_{M,b}(n)=
+ \begin{cases}
+ \Lambda(n),&n\equiv b\pmod M,\\
+ 0,&\text{否则}.
+ \end{cases}
+\]
+有
+$0\le c_{M,b}(n)\le\Lambda(n)$，
+且 $\Lambda(0)=\Lambda(1)=0$。
+对 $X\ge1$ 记
+\[
+ P^*(X;M,b)=\sum_{2\le n\le X}
+ \frac{c_{M,b}(n)}{\log n}.
+\]
+等差数列素数计数
+$\pi(X;M,b)$ 仅计每个素数一次。
+若 $n=p^k$ 为素数幂，
+则
+\[
+ \frac{\Lambda(n)}{\log n}
+ =\frac{\log p}{k\log p}=\frac1k.
+\]
+若 $n$ 不是素数幂，
+$\Lambda(n)=0$。
+
+\begin{theorem}[素数幂的显式余项]
+\label{thm:pi-primepowers-4}
+任意 $M,b$、$X\ge1$ 有
+\begin{equation}\label{eq:pi-primepowers-4}
+ 0\le P^*(X;M,b)-\pi(X;M,b)
+ \le4\sqrt X\log X.
+\end{equation}
+\end{theorem}
+\begin{proof}
+$X<4$ 时不存在 $k\ge2$
+的素数幂，故差为零，
+右边非负。设 $X\ge4$。
+按素数幂分解，
+\[
+ P^*(X;M,b)-\pi(X;M,b)
+ =\sum_{\substack{p^k\le X\\k\ge2\\
+                  p^k\equiv b\pmod M}}\frac1k.
+\]
+删去余类限制只会增大非负和。
+对每个有贡献的素数
+$p\le\sqrt X$，
+其指数数目至多
+$\log X/\log p$，
+且每项 $1/k\le1/2$，
+因此
+\[
+ \sum_{\substack{k\ge2\\p^k\le X}}\frac1k
+ \le\frac{\log X}{2\log p}
+ \le\frac{\log X}{2\log2}.
+\]
+有贡献的素数总数
+至多 $\lfloor\sqrt X\rfloor\le\sqrt X$，
+于是
+\[
+ 0\le P^*-\pi
+ \le\frac{\sqrt X\log X}{2\log2}
+ \le4\sqrt X\log X,
+\]
+最后一步只用 $\log2>1/2$。
+这还给出了比原 Lean
+所用 $4\sqrt X\log X$
+更紧的可读上界。
+\end{proof}
+
+\section{任意模数上的有限字符正交}
+假设 $\gcd(b,M)=1$，
+令 $\mathcal X_M$ 为模 $M$
+所有 Dirichlet 字符，
+$\phi=\varphi(M)>0$。
+有限群 $(\mathbb Z/M\mathbb Z)^\times$
+的角色正交为：
+\begin{equation}\label{eq:pi-orthogonality-basic}
+ \sum_{\chi\in\mathcal X_M}
+ \chi(b^{-1})\chi(n)
+ =
+ \begin{cases}
+ \phi,&n\equiv b\pmod M,\\
+ 0,&\text{否则}.
+ \end{cases}
+\end{equation}
+右边若 $n$ 与 $M$ 不互素
+也应为零：
+此时所有角色在非单位上取零，
+且 $b$ 为单位不可能
+与 $n$ 同余。
+如果 $n$ 是单位，
+将其视为有限交换群 $G$ 的元素，
+标准正交
+$\sum_{\chi\in\widehat G}\chi(g)
+=\phi\,\mathbf1_{g=1}$
+对 $g=b^{-1}n$ 适用，
+得到 \eqref{eq:pi-orthogonality-basic}。
+故
+\begin{equation}\label{eq:pi-psi-orthogonality}
+ \phi\,\psi(X;M,b)=
+ \sum_{\chi\bmod M}
+ \chi(b^{-1})\psi_\chi(X)
+\end{equation}
+对任意 $X\ge0$ 都严格成立，
+无需任何素数定理或零点假设。
+
+\section{异常二次字符主项的真实符号}
+令
+\[
+ \Psi_\chi^{\mathrm{main}}(t)=
+ \mathbf1_{\chi=1}t
+ -\mathbf1_{e_M=(\chi_1,\beta),\,\chi=\chi_1}
+ \frac{t^\beta}{\beta},
+\qquad t\ge0.
+\]
+若没有选中例外对，
+取 $\theta=0$、$\beta=1$。
+由
+\eqref{eq:pi-orthogonality-basic}
+的主角色项，
+\begin{equation}\label{eq:pi-main-none}
+ \sum_{\chi\bmod M}
+ \chi(b^{-1})\Psi_\chi^{\mathrm{main}}(t)
+ =t.
+\end{equation}
+若选中非主二次
+$(\chi_1,\beta)$，
+因为 $\chi_1^2=1$，
+对单位 $b$ 必有
+$\chi_1(b)\in\{1,-1\}$。
+同样
+\[
+ \chi_1(b^{-1})=\chi_1(b)^{-1}
+ =\chi_1(b)\in\{1,-1\}.
+\]
+因此
+\begin{equation}\label{eq:pi-main-some}
+ \sum_{\chi\bmod M}
+ \chi(b^{-1})\Psi_\chi^{\mathrm{main}}(t)
+ =t-\theta\,\frac{t^\beta}{\beta},
+ \qquad
+ \theta=\chi_1(b)\in\{-1,1\}.
+\end{equation}
+在 $t=0$ 且 $\beta>0$
+时右边由连续延拓
+（$0^\beta=0$）解释。
+这正是源
+\texttt{mainPsi\_sum\_none/some}
+的数学陈述，不可错误地用
+任意复字符值替代实数 $\theta$。
+
+\section{字符 $\psi$ 误差直接给余类 $\psi$ 误差}
+从 \eqref{eq:pi-psi-orthogonality}
+减去 \eqref{eq:pi-main-none} 或
+\eqref{eq:pi-main-some}，
+用每个
+$|\chi(b^{-1})|\le1$ 和
+有限和三角不等式，
+\begin{equation}\label{eq:pi-psi-error-from-chars}
+ \left|\psi(X;M,b)-
+ \frac{X-\theta X^\beta/\beta}{\phi}\right|
+ \le\frac1\phi
+ \sum_{\chi\bmod M}
+ |\psi_\chi(X)-\Psi_\chi^{\mathrm{main}}(X)|.
+\end{equation}
+这也完整证明了源
+\texttt{abs\_psiAP\_sub\_le}
+的条件式数学内容。
+
+因此第
+\ref{thm:pi-core-relative} 章
+中的两项原先独立调用的
+算术输入（素数幂去除及
+主项角色正交）现已有本章纸面证明；
+\emph{仍保留}近远范围
+\texttt{PsiRel}、异常零
+\texttt{etaOf} 下界和深层
+零密度/显式公式等真正
+解析数论前提。

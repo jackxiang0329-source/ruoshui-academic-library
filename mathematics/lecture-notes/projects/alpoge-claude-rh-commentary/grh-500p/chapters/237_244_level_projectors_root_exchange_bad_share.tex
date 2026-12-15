@@ -1,0 +1,270 @@
+% Batch 49. Fixed-source finite group reconstruction, conditional global interfaces.
+\chapter{实际 Lev 子群、字符与幂等算子}
+\label{ch:lev-idem-237}
+固定源 StandardFiveNontrivial.lean（blob 32f1aef404ae8b5c5c153c4209bb2da6780c5b67）。
+记 $G=GL_N(\mathbb F_g)$，$U$ 为上单位三角群，索引从0起。
+水平 $L=(sharp,s,k,\psi,c)$ 满足 $s+k<N$，$\psi$ 非平凡加性字符，$c_a\ne0$。
+若 sharp 为假，则 $J_L=U$，字符 $\chi_L(u)=\psi(\sum_a c_a u_{a,a+1})$。
+若 sharp 为真，$j=s+k$，$J_L$ 为 $U$ 中 $u_{aj}=0$ 对 $s\le a<j$ 的子群；
+边集为相邻边去掉终点 $s$ 及（$k>0$ 时）$j$ 的两条边，再加入 $(s-1,j)$（$s>0$ 时）。
+$k=0$ 时这一删加抵消，$J_L=U$、边为全部相邻边。
+在乘积矩阵中，受限制的 $(a,j)$ 项为 $u_{aj}+v_{aj}+\sum_{a<b<j}u_{ab}v_{bj}=0$，
+故闭乘，有限且含单位，取正幂给逆封闭。
+对任意边 $(a,b)$，若相邻没有中间项；若是跳边 $(s-1,j)$，
+中间项的 $v_{ij}$ 全为0。故每个边坐标对乘法相加，$\chi_L$ 为单位模群字符。
+$J_L$ 全为 unipotent，$|J_L|=g^{N(N-1)/2-\kappa}$，
+其中 $\kappa=k$ 若 sharp，否则0；因为恰有 $\kappa$ 个不同上三角坐标强制为0，其他自由。
+对于任意有限群 $G$、子群 $J$ 与单位模字符 $\chi$，取未归一卷积
+$(a*b)(x)=\sum_y a(y)b(y^{-1}x)$，
+\[
+ e_{J,\chi}(x)=|J|^{-1}\mathbf1_J(x)\chi(x)^{-1}.
+\]
+逐项代入有 $e*e=e$、$e(x^{-1})=\overline{e(x)}$，$e(1)=1/|J|$。
+对表示 $\rho$，$\operatorname{op}(a)=\sum a(g)\rho(g)$ 满足
+$\operatorname{op}(a*b)=\operatorname{op}(a)\operatorname{op}(b)$（令 $x=yz$）。
+$P=\operatorname{op}(e)$ 像正是 $\chi$-等变子空间：左乘 $j$ 重排求和给等变，等变向量被 $P$ 固定。
+故秩为该空间维数；其迹等于秩（幂等分解像和核），不要求先选内积。
+平均任意 Hermitian 内积得到不变内积后，$P$ 又是正交投影。
+这恢复 LevelDatumSubgroupCharacterProperties、CardLevelDatumGroupMulPow 及 subgroupCharacterIdempotent 的数学内容。
+
+\chapter{水平字符归一与 Whittaker 角块 Fourier 分离}
+\label{ch:whittaker-separation-238}
+同一 shape $(sharp,s,k)$ 的 $J$、边集相同。
+非平凡 $\mathbb F_g$ 加性字符相差单位尺度（$g$ 为素数，取值在 $g$ 次单位根，1 的像决定）。
+每个边 $a<b$ 且每个终点最多一条入边，故可递增定义对角单位 $t_b$：
+无入边取1，有入边由方程 $c'_a c\,t_a/t_b=c_a$ 唯一确定。
+共轭 $\operatorname{diag}(t)$ 保持 $J$ 且使两个字符匹配，
+因此幂等算子相似，秩相等。这给 RankLevelDatumIdempotentEqOfSameShape。
+特别可把 generic 表示的普通 Whittaker 字符归一为
+$\chi_U(u)=\psi(\sum u_{a,a+1})$，保留非零向量 $v$。
+以下证明 WhittakerTranslatesCornerLinearIndependent 的核心。
+令 $R_j$ 为所有可逆矩阵中第 $j$ 行及其后各行具有上单位三角形状者，
+即 $h_{aa}=1,h_{ab}=0$ 若 $a\ge j,b<a$。
+块上三角形式说明 $R_j$ 是群，$R_0=U$。
+给 $n=j+1<N$，$h\in R_n$，令 $A(z)=I+ze_n^t$，$z$ 支持在 $0,\dots,j$。
+因 $h^{-1}z$ 也支持在 $0,\dots,j$，且 $e_n^th$ 的首 $n$ 个坐标为0、第 $n$ 个为1，
+$h^{-1}A(z)h=I+(h^{-1}z)e_n^th\in U$，其唯一可能非零相邻坐标为 $(j,n)$。
+故
+\[
+ \rho(A(z))\rho(h)v=\psi((h^{-1}z)_j)\rho(h)v.
+\]
+如果 $\sum_{h\in R_n}a_h\rho(h)v=0$，施加
+$g^{-n}\sum_z\psi(-z_j)\rho(A(z))$，
+加性字符正交性保留恰有 $(h^{-1})_{jc}=\delta_{jc}$ 对所有 $c\le j$ 的项，
+即 $h^{-1}\in R_j$，等价 $h\in R_j$。得到截断关系。
+依次从 $R_k$ 降到 $R_0$，对 $k<N$，
+任何在 $R_k$ 支撑的零关系都满足 $\sum_{u\in U}a_u\chi_U(u)=0$，因为 $v\ne0$。
+令 $C_k=\operatorname{diag}(GL_k,I_{N-k})$，$U_k=U\cap C_k$。
+若关系支撑在 $C_k\subset R_k$，对任意 $h_0\in C_k$ 先左乘 $\rho(h_0^{-1})$，
+再应用上述结论，得
+\[
+ \boxed{\sum_{u\in U_k}a_{h_0u}\chi_U(u)=0.}
+\]
+若 $h_0\notin C_k$，每一项本来为0。故角块平移向量按右 $U_k$ 陪集独立：
+若 $\sum_{h}a_h\rho(h)v=0$，每个陪集的字符加权系数均为0。
+证明使用真实的 $k<N$，因为 Fourier 分离需要额外一列 $n$；不能扩张到 $k=N$。
+
+\chapter{相关 Bruhat 双陪集与初始水平秩下界}
+\label{ch:bruhat-base-239}
+设 $0<k<N$，在 $C_k$ 内构造单项矩阵 $w$。
+将有序列 $0,\ldots,k-1$ 切为若干连续非空块（composition of $k$），
+将各块的像区间倒序排列，而块内保持递增，得到置换 $\sigma$。
+每块任选非零标量 $a$，令 $we_b=a_{\mathrm{block}(b)}e_{\sigma(b)}$，角块外为恒等。
+不同块切法可由 $\sigma$ 的相邻下降恢复，每块标量可从矩阵恢复；
+总数
+\[
+ \sum_{r=1}^k {k-1\choose r-1}(g-1)^r=(g-1)g^{k-1}.
+\]
+若 $u w=w u'$，$u,u'\in U_k$，
+矩阵关系 $u_{\sigma(c),\sigma(b)}a_b=a_cu'_{cb}$。
+对于 $c<b$ 属于不同块，$\sigma(c)>\sigma(b)$，两项均0；
+同块则 $\sigma(b)-\sigma(c)=b-c$ 且 $a_c=a_b$。
+对角线以外其他项亦由三角性归零。因此相邻坐标和相等，$\chi_U(u)=\chi_U(u')$。
+不同上述单项矩阵不在同一个 $U_k$ 双陪集：经典 Bruhat 分解的置换唯一性
+（也可由每个西南角子矩阵的秩确定）给同置换；
+若 $w'=uwu'$ 同置换，则 $w'^{-1}uw=u'^{-1}$，
+左边对角线为对应单项标量的比值，右边对角线1，故 $w=w'$。
+这里 Bruhat 置换唯一性只用有限维矩阵消元。
+取
+\[
+ v_w=\sum_{u\in U_k}\chi_U(u)^{-1}\rho(uw)v.
+\]
+如有 $\sum c_wv_w=0$，按第238章在 $wU_k$ 陪集测试，
+其他 $w'$ 双陪集不贡献。本陪集内满足 $w u'=u w$ 的每对 $(u,u')$，
+权重乘 $\chi_U(u')$ 为 $c_w$；至少单位对存在，故系数是正整数乘 $c_w$，必为0。
+从而 $v_w$ 线性独立。
+在 sharp 且 $s=0$ 的水平，$J$ 是上单位三角且第 $k$ 列在首 $k$ 行为0。
+任意 $j\in J$ 可写 $j=u n$，$u\in U_k$，$n$ 的首 $k+1$ 列为单位矩阵列，
+因为取 $j$ 的左上 $k$ 阶角块为 $u$ 后消去之。
+左乘 $u$ 在平均中重排给 $\chi_U(u)$；对 $h\in C_k$，
+$h^{-1}nh$ 仍上单位三角（左上角恒等），相邻坐标不变：
+首 $k+1$ 列仍为单位列，第 $k$ 行及以后各行在右侧不变。
+故 $\rho(n)\rho(h)v=\chi_U(n)\rho(h)v$。
+于是 $v_w$ 在 $J$ 上的字符为 $\chi_U$ 的限制，恰是 $L$ 的字符（被删除边本来为0）。
+归一相似性把结论传递给任意非平凡 $\psi$、系数 $c_a$。
+\[
+ \boxed{\operatorname{rk}\rho e_{(true,0,k)}\ge(g-1)g^{k-1}=(1-1/g)g^k.}
+\]
+$k=0$ 直接由 Whittaker 向量给秩至少1。
+恢复 ExistsRelevantBruhatCellsLevelDatum 及 LevelDatumIdempotentRankGeOfGenericFreeRowsFirst 的纸面证明。
+
+\chapter{根子群交换与相邻水平秩单调性}
+\label{ch:root-exchange-240}
+先证抽象交换：子群 $B,X,Y$ 满足 $X\cap B=1$，
+对 $b\in B,x\in X$ 有 $bx=x'b'$ 且 $\chi(b')=\chi(b)$；
+$[y,x]=y^{-1}x^{-1}yx\in B$，且 $x\mapsto(\chi([y,x]))_{y\in Y}$ 单射。
+在 $B$ 上 $\chi$-等变且 $Y$ 固定的子空间上，$S=\sum_{x\in X}\rho(x)$ 单射：
+对 $v$ 属于该空间，$\rho(x)v$ 是所有 $\rho(y)$ 的共同特征向量，
+特征值为 $\chi([y,x])$（使用 $yx=xy[y,x]$）。
+不同 $x$ 的特征值族可分离；对有限个向量的零关系，
+固定一个 $x$，对每个其他 $x'$ 选一个分离算子，并乘以相应一次谱投影，
+便只保留该向量。算子不必在全空间交换，只需在这些共同特征向量上对角作用。
+故 $Sv=0$ 推出 $v=0$。左乘 $X$ 重排求和给 $X$ 固定，左乘 $B$ 由唯一分解重排给 $\chi$-等变。
+因而 $S$ 将原空间单射至 $B$ 等变、$X$ 固定空间。
+现令新水平 $s=i+1$，$j=s+k<N$，$W=\{s,\dots,j-1\}$。
+令 $J$ 为列 $j$ 在 $W$ 上清零的上单位三角群，
+$J'$ 为行 $i$ 在 $W$ 上清零的上单位三角群。
+$B=J\cap J'$，
+\[
+ X=\{I+e_i\xi^t:\operatorname{supp}\xi\subset W\},\qquad
+ Y=\{I+\eta e_j^t:\operatorname{supp}\eta\subset W\}.
+\]
+$X\subset J$、$Y\subset J'$，两者的 $L$ 字符均为1：
+唯一跳边为 $(i,j)$，两子群在该坐标及其余保留相邻边均为0。
+$X\cap B=1$，右乘 $I+e_i\xi^t$ 可把 $u\in J$ 行 $i$ 在 $W$ 上的坐标清零，
+取 $\xi_b=-u_{ib}$。所以 $J=BX=XB$，$BX$ 分解唯一，
+且 $\chi_L$ 在 $X$ 平凡，因而符合交换假设。
+直接矩阵乘法给
+\[
+ y^{-1}x^{-1}yx=I-(\xi^t\eta)e_i e_j^t\in B,\qquad
+ \chi_L([y,x])=\psi(-c_i\xi^t\eta).
+\]
+非零差 $\xi-\xi'$ 可选 $\eta$ 使字符不同（$c_i\ne0$、$\psi$ 非平凡）。
+因此 $J'$ 上 $\chi_L$-等变空间单射至 $J$ 的等变空间。
+最后将旧水平 $s-1=i$ 的坐标置换为
+$\sigma(a)=a+1$ 当 $i\le a<i+k$，$\sigma(i+k)=i$，其他不变。
+旧水平被删的列坐标恰变成逆序坐标，旧下三角条件变为 $J'$ 的行清零；
+除此区间外顺序不变。具体旧边为删终点 $i,i+k$ 并加 $(i-1,i+k)$（若 $i>0$），
+置换后变成新边删终点 $i+1,i+k+1$ 并加 $(i,i+k+1)$：
+区间内部相邻边移一位，区间前的跳边变为 $(i-1,i)$，区间后的相邻边变为新跳边。
+$k=0$ 两水平都为普通群，单独直接成立。
+将系数随置换输运并用第238章相似性，可将旧水平投影识别为 $J'$ 的字符空间。
+所以
+\[
+ \boxed{\operatorname{rk}\rho e_{(true,s-1,k)}
+ \le\operatorname{rk}\rho e_{(true,s,k)}.}
+\]
+归纳 $s$，并结合第239章及普通水平 generic 向量，得到所有实际 Lev 的秩界
+$\operatorname{rk}\rho e_L\ge(1-1/g)g^\kappa$。
+这补齐 RankLevelIdempotentLowerBoundGeneric 所需的两条数学叶证明。
+
+\chapter{中心字符幂等元与局部系列精确权重}
+\label{ch:series-weight-241}
+有限群复不可约表示 $V$ 维数 $d_V$、字符 $\theta_V$。
+定义 $z_V(x)=d_V\theta_V(x^{-1})/|G|$。
+有限群 Maschke 分解与 Schur 正交性给 $z_V$ 为互相正交的中心幂等元，
+在 $V$ 上作用恒等，在不等价简单表示上为0。
+可由平均 $\sum_g\rho_W(g)A\rho_V(g)^{-1}$ 为交织算子、Schur 引理及取迹证明矩阵系数正交；
+因此无须借助未知谱正性。
+对任何卷积幂等元 $e$，
+\[
+ (z_V*e)(1)=\frac{d_V}{|G|}\sum_x\theta_V(x)e(x)
+ =\frac{d_V}{|G|}\operatorname{rk}_V(e).
+\]
+这里使用迹等于幂等元秩，未假定 $e$ 中心。
+源 IsSeries 要求标签 $f\mapsto\tau(f)$ 在 $\mathcal S_N$ 上单射，
+每标签有不可约 generic 表示，维数满足
+$d_V\,t(f)=\prod_{i=1}^N(g^i-1)$。
+这是实际 IsSeries 的输入，不在有限群抽象证明中凭空构造。
+有限域逐列选基计数
+$|GL_N(\mathbb F_g)|=\prod_{i=0}^{N-1}(g^N-g^i)=g^{N(N-1)/2}\prod_{i=1}^N(g^i-1)$。
+第237章 $|J_L|g^\kappa=g^{N(N-1)/2}$，
+故归一权精确为
+\[
+ \frac{(z_V*e_L)(1)}{e_L(1)}
+ =\frac{d_V\operatorname{rk}_V(e_L)|J_L|}{|G|}
+ =\frac{\operatorname{rk}_V(e_L)}{g^\kappa t(f)}
+ \ge\frac{1-1/g}{t(f)}.
+\]
+这就是 SeriesRepresentationWeightLowerBound 的全部数学结论，在 IsSeries 输入下，
+上一批第235章所保留的抽象权重义务已补齐。
+真实有限域 Green/Deligne--Lusztig 系列的构造、与惯性参数识别仍须另外证明或核验经典定理适用性。
+外张量卷积逐坐标相乘，不同 Good 标签族至少一坐标不同，中心幂等元在该处卷积为0；
+所以 $eGood$ 为中心自伴幂等元。这恢复 GoodTupleProjectorIsProjCentral。
+
+\chapter{两类型素数的投影秩损失与真实 CountAt}
+\label{ch:bad-share-242}
+源 BadRowsShareBoundTwoPrimes 的 CountAt 量词要求：存在 $c>0$，
+对所有自伴卷积幂等元 $e$，若其支撑在第一或第二因子的 unipotent 集中，
+\[
+ |\operatorname{rk}\rho(e)-c\Re e(1)|\le\epsilon c\Re e(1).
+\]
+注意是两个支撑条件的析取，不要求两个同时满足。
+令 $E_i$ 为水平张量投影，$A_i=eGood_i$ 中心投影，
+$E=E_1\otimes E_2$。在表示上三个算子为
+$P=\rho(E)$，$Q_1=\rho(A_1\otimes\delta)$，$Q_2=\rho(\delta\otimes A_2)$。
+均为相互交换的正交投影（平均不变内积）。
+$D=\operatorname{rk}P$，$D_0=\operatorname{rk}Q_1Q_2P$，
+$D_i=\operatorname{rk}(1-Q_i)P$。同时对角化或分解像空间得到 $D\le D_0+D_1+D_2$。
+$P$ 两因子均有 unipotent 支撑；$(1-Q_1)P$ 的第二因子仍为 $E_2$，
+$(1-Q_2)P$ 第一因子仍为 $E_1$，故 CountAt 确实适用这三个算子，
+不必对 good 交投影使用 CountAt。
+记 $x=cE(1)\ge0$，$w_i$ 为坏投影单位点比例，第235、241章给 $w_i\le B_i=badBound_i$。
+由 CountAt，
+$D\ge(1-\epsilon)x$，$D_i\le(1+\epsilon)w_i x$。
+若 $0\le\epsilon<1$，结合秩不等式，
+\[
+ \boxed{D_0\ge \left(1-\frac{1+\epsilon}{1-\epsilon}
+       (\max(0,B_1)+\max(0,B_2))\right)D.}
+\]
+当右边严格正，存在非零同时满足两组 Good 的水平向量。
+这是源 bad_share 的实际抽象数学推导。若 $D=0$，不能从系数正推出存在向量。
+对任意自伴卷积幂等元 $e$，$e(1)=\sum_x|e(x)|^2\ge0$，
+Cauchy--Schwarz 给 $|e(g)|=|(e*e)(g)|\le e(1)$。
+若 $V\ne0$ 且对允许支撑中的所有非单位 $\gamma$，$\operatorname{tr}\rho(\gamma)=0$，
+则取 $c=\dim V$ 给 CountAt $\epsilon=0$，因为秩等于迹。
+更一般若这些 $\gamma$ 的绝对迹之和 $\le\epsilon\dim V$，同一估计给 CountAt；
+只逐点界 $|\operatorname{tr}|\le\epsilon\dim V$ 而不计总数则不足。
+源 StandardFiveNontrivial 的 countAt_of_trace_eq_zero 采用精确消失。
+实际几何/自守表示上的非单位迹消失是下一层待证明义务，不能从有限群投影本身推出。
+
+\chapter{从非零 Good 投影到真实系列标签及剩余判据}
+\label{ch:good-to-label-243}
+复有限群表示完全可约，中心幂等元 $z_V$ 切出 $V$ 的同型分量。
+直积有限群的不可约表示为各因子不可约表示的外张量：
+用 Maschke 分解一个因子，另一因子作用于重数空间，反复分解，
+不可约时只有一个同型类型且重数空间不可约。因而 $eGood$ 精确选出
+其局部标签族在 goodSet 的同型分量。
+若第242章 $D_0>0$，可选 Good 两组标签并获得非零在对应同型分量的水平向量：
+按正交中心投影分解，至少一项非零，且与水平投影交换。
+这不是从总质量正直接断言真实表示出现；需 $D>0$ 与 CountAt。
+在同一剩余特征 $\ell$，由两类型素数的 $BB(N,g_1)\cap BB(N,g_2)=\varnothing$，
+至少有一组 $k$ 满足 $\ell\notin BB(N,g_k)$。
+如果真实 Galois 剩余表示在该组的惯性生成元谱恰为 Good 根的 primeToPart 像，
+且 Frobenius 共轭及素于 $\ell$ 阶的单射满足第227章的前提，
+该组就足以证明剩余不可约及指定特征值排除；再由第228章得到对有限可解商的限制不可约。
+不可把两组各自存在的局部标签当作同一全局表示；第242章作用在同一个表示空间，
+真实全局谱分解尚须提供标签归属。
+特别不宣称已证明 local-global compatibility。
+
+\chapter{真实惯性谱与几何迹接口的下一层审计}
+\label{ch:real-next-244}
+本批实际定位到 ThirdPlaceSeries/IsRc.lean 的 IsSeriesCorrespondence，
+SuppIne.lean 的 ine_pol_rc_eq_char_pol_loc_rec 与 ine_pol_rc_eq_prod_of_has_support，
+MDzLabLP.lean 的 labLP_isLabel_and_actK_fix；
+后者显式依赖 Green、WDTie、Ident、IsSeriesCorrespondence、LabTrue、LabTie、LabParamLe。
+这些是从 $K_1$ 不变量到真实标签及惯性多项式的桥，不能直接以本批有限群 IsSeries 代替。
+定位 TwistedOperators/IsNilpotentSubOneOfFullBlockUnipotent.lean 中
+Basic.countAt_of_trace_eq_zero 的实际调用，须继续重构该处的非平凡元素迹零证明、
+群同构 $\Phi$、非零上同调空间及真实 unipotent 条件。
+最终 Galois 入口的进一步路径定位：
+ThetaParseval/ThetaKernels/TLiftK.lean 的 tLiftK 调用 tLift_holds_k；
+IntegralStructures/GeometricFlagBases/WeightOneGeometricRealization.lean 的 geoOne_holds
+通过 geometric_realization_of_weight_one weight_one_geometric_realization，
+后者转引 lefschetz_fixedPoint_finite_etale_correspondence。
+IntegralStructures/Development.lean 的 coreAll_of 使用
+toCoreK、congPhi_holds、descOffT、limFinOdd_of。
+本章这些定位来自本轮代码搜索片段，未逐文件完整审计，不据此声称这些叶定理已独立证明。
+本批纸面关闭有限群的水平投影、初始秩、根交换、局部系列权与两素数秩损失；
+保留 IsSeries/CountAt 的实际构造及局部惯性谱、几何实现、Theta、上同调和 VWin 的深层义务。
+原镜像未修改，未执行 Lean 内核 replay，未确认 XeLaTeX 全量编译；最终 GRH 仍未独立闭合。

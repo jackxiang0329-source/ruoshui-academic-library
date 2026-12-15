@@ -1,0 +1,180 @@
+% 第二十批，第81章：直接核对原始 PNTRangeA.lean，条件式完整 near range 数学归约。
+\chapter{近模数区间：异常零域外项与全部字符和的平方根指数衰减}
+\label{ch:pnt-near-range-lean}
+
+\begin{auditnote}
+本章逐式对照原 Lean 固定提交
+\texttt{40e56bab026552e089d7afcfeff08d2defb9c005} 的
+\texttt{PNTRangeA.lean}（blob
+\texttt{91acb9e608ae0b94882fe181ddb0917d86335d99}）。
+重证 \texttt{rangeA\_far\_term} 的例外零衰减和
+\texttt{psi\_relative\_near\_range : PsiRelA} 的统一
+常数归并。深层 \texttt{PsiChiBound} 与
+\texttt{etaOf\_lower} 是明确输入，不把它们冒充本章新证。
+\end{auditnote}
+
+\section{保持源代码的特定模数约束}
+固定 $M\ge8$、$8\mid M$，定义
+\[
+ \ell=\log M,\quad
+ u=\log y,\quad s=\sqrt u,\quad
+ \eta_M=\texttt{etaOf}(M).
+\]
+已知 $y\ge2$、$\ell>0$，
+且经典窄零域常数 $0<c_Z\le1/20$。
+假设 \texttt{PsiChiBound} 提供一对常数
+$c>0,C\in\mathbb R$，使对
+$M\le e^{c\sqrt{\log y}}$，
+以及按源定义的例外集合 $B_\chi$，
+有
+\begin{equation}\label{eq:pntnear-psichi}
+ \left|\psi_\chi(y)-\mathbf1_{\chi=1}y+
+   \sum_{\beta\in B_\chi}\frac{y^\beta}{\beta}\right|
+ \le C y e^{-cs}.
+\end{equation}
+同时 \texttt{etaOf\_lower} 在指数 $1$ 给
+\begin{equation}\label{eq:pntnear-eta-lower}
+ \eta_M\ge\frac{c_\eta}{M},\qquad c_\eta>0,
+\end{equation}
+$c_\eta$ 独立于模数、字符及 $y$。
+它一般继承 Siegel 常数的不可有效性。
+
+\section{原始 \texttt{rangeA\_far\_term} 的完整证明}
+\begin{lemma}[零域之外的实零平滑项衰减]
+\label{lem:pntnear-far-beta}
+若 $\beta\ge1/2$，$\beta\notin
+\mathcal R(c_Z,M)$，
+且 $0<c_A\le c_Z$、
+$\ell\le c_A s$，则
+\begin{equation}\label{eq:pntnear-far-beta}
+ \frac{y^\beta}{\beta}
+ \le2y\exp\!\left(-\frac12s\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+区域外的实零满足
+\[
+ 1-\beta>
+ \frac{c_Z}{\log(2M)}.
+\]
+又 $\log(2M)\le2\log M\le2c_A s
+\le2c_Zs$；这些不等式
+给出 $s>0$，故
+\[
+ 1-\beta>\frac1{2s},\qquad
+ (1-\beta)\log y
+ =(1-\beta)s^2\ge\frac s2.
+\]
+由 $y^\beta=y e^{-(1-\beta)\log y}$
+及 $1/\beta\le2$，
+即得 \eqref{eq:pntnear-far-beta}。
+\end{proof}
+
+\section{是否保留被选中的唯一例外零}
+令 $e_M$ 为原 Lean \texttt{eOf M}：
+若存在落在窄域内的真实例外零，
+优先选择这一对；
+否则才选择窄域外的例外对或 \texttt{none}。
+其对应主项是
+\[
+ \Psi_\chi^{\mathrm{main}}(y)
+ =\mathbf1_{\chi=1}y
+ -\mathbf1_{e_M=(\chi,\beta)}\frac{y^\beta}{\beta}.
+\]
+若 $e_M=\texttt{none}$，
+对所有字符可取 $B_\chi=\varnothing$，
+\eqref{eq:pntnear-psichi} 直接给
+$|\psi_\chi-\Psi_\chi^{\mathrm{main}}|
+ \le Cye^{-cs}$。
+若选中 $(\chi_1,\beta_1)$，分三种情形：
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\chi\ne\chi_1$：
+由窄域内零点的全模数唯一性，
+对当前字符仍用 $B_\chi=\varnothing$；
+\item $\chi=\chi_1$ 且
+$\beta_1\in\mathcal R(c_Z,M)$：
+用 $B_\chi=\{\beta_1\}$，误差完全
+由 \eqref{eq:pntnear-psichi} 控制；
+\item $\chi=\chi_1$ 且
+$\beta_1\notin\mathcal R(c_Z,M)$：
+用 $B_\chi=\varnothing$，
+将额外 $y^{\beta_1}/\beta_1$
+按引理 \ref{lem:pntnear-far-beta}
+单独控制。
+\end{enumerate}
+在三个情况中，只要
+$\ell\le c_A s$ 且
+$c_A\le\min(c,c_Z)$，
+统一得到
+\begin{equation}\label{eq:pntnear-one-char}
+ |\psi_\chi(y)-\Psi_\chi^{\mathrm{main}}(y)|
+ \le |C|ye^{-cs}+2ye^{-s/2}.
+\end{equation}
+注意这里的第二项不能在
+近域外的情况中直接抹去。
+
+\section{对全部字符求和并保持 $\eta_M$ 的相对规模}
+\begin{theorem}[源 \texttt{PsiRelA} 的条件式完整证明]
+\label{thm:pntnear-PsiRelA}
+在 \eqref{eq:pntnear-psichi}、
+\eqref{eq:pntnear-eta-lower} 和上述
+零域唯一性前提下，定义
+\[
+ c_A=\min(c/4,c_Z)>0,\quad
+ d=\min(c/2,2/5)>0,\quad
+ A=\frac{|C|+2}{c_\eta}>0.
+\]
+则 $M\ge8$、$8\mid M$、
+$y\ge2$、$\log M\le c_A\sqrt{\log y}$
+时，
+\begin{equation}\label{eq:pntnear-PsiRelA}
+ \sum_{\chi\bmod M}
+ |\psi_\chi(y)-\Psi_\chi^{\mathrm{main}}(y)|
+ \le A y\eta_M e^{-d\sqrt{\log y}}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+字符的总数为 $\varphi(M)\le M$，
+由 \eqref{eq:pntnear-one-char}
+可得
+\[
+ S\le M y(|C|e^{-cs}+2e^{-s/2}).
+\]
+从 $\log M\le c_A s$，
+$M^2\le e^{2c_As}$。
+又
+$2c_A+d\le c$，
+因为 $2c_A\le c/2$、$d\le c/2$；
+并有
+\[
+ 2c_A+d\le2c_Z+2/5\le1/10+2/5=1/2.
+\]
+故
+\[
+ M^2e^{-cs}\le e^{-ds},\qquad
+ M^2e^{-s/2}\le e^{-ds}.
+\]
+于是
+\[
+ S\le\frac{|C|+2}{M}\,ye^{-ds}.
+\]
+由 \eqref{eq:pntnear-eta-lower}
+有 $1/M\le\eta_M/c_\eta$，
+代入得 \eqref{eq:pntnear-PsiRelA}。
+整个归并中 $c_\eta$ 必须保留在
+$A$ 的分母中；若忘记它，
+就无法从绝对误差转成相对
+$\eta_M$ 误差。
+\end{proof}
+
+\section{证明边界}
+本章的两项算术输入是
+\texttt{PsiChiBound} 与
+\texttt{etaOf\_lower}，
+而不是从 $\log M\le c_A s$
+单独推出素数定理。此项
+条件式归约衔接第
+\ref{thm:zeroSum-outer-complete} 章
+的远模数链，但不能替代该链
+的 \texttt{ExplicitS}/\texttt{SharpenS}
+上游分析证明。

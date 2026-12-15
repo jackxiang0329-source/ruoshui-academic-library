@@ -1,0 +1,326 @@
+% Batch 70: foundational Fontaine kernel, crystalline logarithms and localization.
+\chapter{Fontaine theta 的核生成元与 cyclotomic 比较}
+\label{ch:theta-kernel-405}
+固定 ReciprocityTheory/DualLattices/DvdOfCoeffZero.lean、
+ValUntiltESubOne.lean、Imports.lean 及
+IwasawaDecomposition/FontaineThetaEqZeroIffFontaineXiElementDvd.lean。
+采用标准 $\mathbb C_p$ 及其 perfect tilt 赋值环 $O^\flat$，
+$A=W(O^\flat)$，$\theta([x])=x^\sharp$，
+$A$ 关于 $p$ 完备分离，$\theta$ 环同态。
+取 $p^\flat$ 为 $p$ 的兼容根（从代数闭性逐次选根）。
+它的 tilt 范数为 $|p|$。
+令 $\xi_0=p-[p^\flat]$，则 $\theta(\xi_0)=0$。
+对 $a\in\ker\theta$，写 $a=[a_0]+pz$，
+其中 $a_0$ 为第0 Witt 坐标。故 $a_0^\sharp=-p\theta(z)$，
+$|a_0|_\flat\le|p|$，由赋值环整除性 $a_0=p^\flat d$。
+于是
+$a=-\xi_0[d]+p([d]+z)$，
+施 $\theta$ 消去非零 $p$，得 $[d]+z$ 仍在核。
+重复得 $a=\xi_0 b_n+p^n a_n$，$b_n$ 为相容部分和，
+取 $p$ 进极限得 $a=\xi_0 b$。
+反向直接，故 $\ker\theta=(\xi_0)$。
+该证明与实际 kerTheta 的逐次除法一致；源中 tilt 除法
+用第 $n$ 兼容根的商构造：若 $|a_0^\sharp|\le|p|$，
+则 $a_0^{\sharp,n}/(p^\flat)^{\sharp,n}$ 全部为整数，
+并满足下一层的 $p$ 次幂等于上一层。
+这避免把 untilt 当作加法同态。
+取 $\varepsilon$ 为兼容本原 $p$ 幂单位根，
+$e=\varepsilon^{1/p}$，$x=[e]$，
+$\xi=\sum_{i=0}^{p-1}x^i$，$\mu=[\varepsilon]-1=\xi(x-1)$。
+$\theta(x)=\zeta_p$ 为本原 $p$ 次根，故 $\theta(\xi)=0$，
+写 $\xi=\xi_0 b$。其模 $p$ 等式为
+$(e-1)^{p-1}=-p^\flat\bar b$。
+证明 $|e-1|_\flat^{p-1}=|p|$：在 tilt 的第 $n$ 层，
+$e$ 对应 $\zeta_{p^{n+1}}$。标准 cyclotomic Eisenstein
+（第390章）给
+$|\zeta_{p^{n+1}}-1|^{p^n(p-1)}=|p|$。
+tilt 差的范数由兼容根差的 $p^n$ 次幂极限定义，
+得到所需等式，亦包括 $p=2$。
+故 $|\bar b|_\flat=1$，$\bar b$ 为单位。
+Witt 单位判据给 $b\in A^\times$（可由模 $p$ 逆元和几何级数证明）。
+因此 $\ker\theta=(\xi)$。
+$\theta$ 满射：每个整数有一组兼容 $p$ 次根，
+其 Teichmuller 提升的 theta 即该整数。
+真实 Imports.a0 另给 tilt 结构与 regular pair；
+本章的证明使用标准 perfect tilt 赋值及兼容根等价，
+未独立从 perfection 的定义重建全部加法、范数与完备性。
+
+\chapter{局部化核、分离性与 de Rham 离散赋值域}
+\label{ch:bdr-dvr-406}
+固定 EqZeroOfForallXiPowDvd.lean、AinfIsDomainAndAinfInvPInjective.lean、
+KerThetaLocalizedEqSpanFontaineXiElement.lean、
+BdRPlusFiltrationEqFontaineXiPow.lean、
+ThetaBdRPlusSurjectiveKerUnitsEquivariant.lean、
+BdRPlusIsDomainBdRIsField.lean（均 IwasawaDecomposition）。
+$A$ 是整域：perfect tilt 整域上非零 Witt 元可取首个非零
+Teichmuller 系数，经 $p$ 幂清除后乘积模 $p$ 非零。
+$p$ 非零且正则，故 $R=A[1/p]$ 整域且嵌入。
+由第405章及清分母，
+$\ker(\theta_R:R\to\mathbb C_p)=(\xi)$；$\theta_R$ 满射
+因为每个 $\mathbb C_p$ 元乘足够大 $p$ 幂为整数。
+若 $a\in\bigcap_n \xi^n A$，模 $p$ 得
+$\bar a\in\bigcap_n\bar\xi^n O^\flat=0$，
+因 $0<|\bar\xi|_\flat<1$。写 $a=pa_1$，
+由第397章 $p$ 饱和性 $a_1$ 仍在所有核幂内。
+迭代及 $p$ 进分离得 $a=0$。
+同理清分母及饱和性给 $\bigcap_n \xi^n R=0$。
+令 $T=\varprojlim R/\xi^n R$。对 $y$ 的第 $n$ 坐标为0，
+在第 $n+k$ 坐标取代表 $r_{n+k}\in\xi^n R$，
+写 $r_{n+k}=\xi^n s_k$。消去正则 $\xi^n$ 知
+$s_k\bmod\xi^k$ 相容且不依赖代表，故 $y=\xi^n s$。
+反向明显，故 $\ker(\mathrm{ev}_n)=\xi^n T$，评价满射。
+若 $\xi y=0$，第 $k+1$ 坐标的代表 $r$ 满足
+$\xi r\in\xi^{k+1}R$，消去得 $r\in\xi^kR$，
+故第 $k$ 坐标为0，$y=0$。
+由逆极限定义，$T$ 关于 $\xi$ 完备分离，
+$T/\xi T=\mathbb C_p$。若 $y\bmod\xi\ne0$，
+取逆残值提升 $z$，则 $1-yz\in\xi T$，
+几何级数给 $yz$ 单位，故 $y$ 单位。
+每个非零 $y$ 有最大 $\xi$ 整除指数 $n$，
+写 $y=\xi^n v$，$v$ 单位；由正则性知 $T$ 整域且
+为离散赋值环。$T[1/\xi]$ 为域，任何元可清有限极点。
+这给真实 $B_{\rm dR}^+$ 与 $B_{\rm dR}$ 的代数模型及其过滤。
+Galois 保持 $\ker\theta_R$，故作用延拓到各商及逆极限，
+与 theta 相容；$R\hookrightarrow T$ 由上述分离性。
+因此 $A$ 也嵌入第397章的 $C=A_{\rm cris}$，
+因为 $A\to C\to T$ 是上述单射。
+仍须识别实际 RingIface/CrisLoc 的模型桥接（源有 Bridge 调用），
+本章不声称已验收其所有传递声明。
+
+\chapter{Cyclotomic 除幂整性及 $\mu$ 的强可除性}
+\label{ch:mu-pd-407}
+固定 IwasawaDecomposition/ExistsTeichmullerTiltMinusOnePowDivEnvelope.lean。
+令 $D$ 为 $A$ 的 theta 核的除幂包络像。
+对 $x=[\varepsilon^{1/p}]$，$\xi=\sum_{i<p}x^i$、$\mu=x^p-1$。
+在 $\mathbb F_p[X]$ 中
+$(X^p-1)^{p-1}=(X-1)^{p(p-1)}
+=(\sum_{i<p}X^i)^p$。
+故在 $\mathbb Z[X]$ 中其差被 $p$ 整除，
+评价得 $\mu^{p-1}=\xi^p+pz$，$z\in A$。
+因 $\theta(\mu)=\theta(\xi)=0$，$\theta(z)=0$。
+设 $w=\xi^p/p+z$，则 $\xi^p/p=(p-1)!\gamma_p(\xi)\in D$，
+故 $pw=\mu^{p-1}$。
+更强 $w^p\in pD$：$z^p=p(p-1)!\gamma_p(z)$；
+而 $(\xi^p/p)^p=(p^2)!/p^p\cdot\gamma_{p^2}(\xi)$，
+其整数系数被 $p$ 整除（Legendre 给 $v_p((p^2)!)=p+1$）。
+中间二项系数也被 $p$ 整除。因此
+\[
+ pw=\mu^{p-1},\qquad w^p\in pD .
+\]
+对任意 $e^\sharp=1$，若 $e\ne1$，其某个兼容根的 untilt 非1，
+否则所有兼容根均为1，$e=1$。
+取最小 $m\ge1$ 使 $(e^{1/p^m})^\sharp\ne1$。
+令 $e_0=e^{1/p^{m-1}}$，满足本原根情形。
+几何和 $\mu(e)=\mu(e_0) h$，$h\in A$
+（因为 $e=e_0^{p^{m-1}}$）。
+取 $w(e)=h^{p-1}w(e_0)$，两项整除关系均保留。
+$e=1$ 时 $w=0$。
+这完整补齐第399--400章 $\mu^{p-1}/p$ 的存在，
+以及下一章 log 单位所需的更强条件。
+注意普通 $\mu\in\ker\theta$ 只能直接给 $\mu^p/p$ 整，
+不能替代本章 $p-1$ 次幂的结论。
+
+\chapter{对数商的统一尾项界与单位分解}
+\label{ch:log-unit-408}
+固定 IwasawaDecomposition/ExistsLogTeichmullerAcrisEqMuMulUnit.lean。
+给第407章的 $m=\mu(e)$ 及 $w$，$pw=m^{p-1}$、$w^p\in pD$。
+对 $k\ge0$，写 $k=q(p-1)+r$、$0\le r<p-1$；
+$k+1=p^v a$，$p\nmid a$。
+由 $p^v\ge1+v(p-1)$、$p^v\le k+1$，得 $v\le q$。
+因 $a$ 在 $\mathbb Z_p$ 为单位，定义
+$c_k=a^{-1}p^{q-v}m^r w^q\in D$。
+直接得 $(k+1)c_k=m^k$。
+且 $c_k\in p^{\lfloor q/p\rfloor}D$，因 $w^p\in pD$；
+对 $k>0$，$r$ 或 $q$ 正，$m,w\in\sqrt{pD}$，
+所以 $c_k\in\sqrt{pD}$。
+在 $C=\widehat D^{\,p}$，级数
+$u=\sum_{k\ge0}(-1)^k c_k$ 收敛，
+精度 $p^s$ 的统一截断可取 $k\ge sp(p-1)$。
+$c_0=1$，其余有限和在 $\sqrt{pC}$，
+尾项在 $pC$，故 $u-1\in\sqrt{pC}$。
+$pC$ 位于 Jacobson 根基（$1-pc$ 的几何级数），
+根基理想为根理想，故 $u$ 为单位。
+也可直接取 $M$ 使 $(u-1)^M\in pC$，
+由几何和恒等式构造 $u$ 的逆。
+定义
+\[
+ t_e=m u=\sum_{n\ge1}(-1)^{n-1}m^n/n .
+\]
+这里分母项指 $m c_{n-1}$ 的整数提升，而非在 $C$ 中假设
+每个自然数都可逆。由于 $C$ 无 $p$ 扭且 prime-to-$p$ 整数为单位，
+这些整数项唯一。对前 $N$ 项乘 $N!$，
+得到源 IsLogA 的清分母多项式，
+因此它满足实际 log 的近似定义。
+唯一性由相同清分母的有限和唯一且 $C$ 分离。
+这是第400章所用 $t/\mu$ 单位性的来源，
+也适用于所有 untilt 为1的 $e$，包括 $e=1$ 的零对数。
+
+\chapter{Canonical log 比较、Galois 与 Frobenius}
+\label{ch:log-actions-409}
+固定 IwasawaDecomposition/CanonicalAcrisToBdRPlusUniqueEquivariantApprox.lean、
+AcrisLogTeichmullerUniqueGaloisFrobeniusBdR.lean、
+AcrisFrobeniusFontaineTEqMul.lean、
+AcrisGaloisActionFontaineTEqCyclotomic.lean。
+第393及397章给 canonical $j:C\hookrightarrow T$，
+对每个 $n$，在 $Q_n=R/\xi^n$ 中，
+$p^n j(z)$ 属 $A_n=A/\xi^n$ 的像，且 $A_n$ 完备分离。
+若 $j'$ 是另一满足同样有界条件并在 $D$ 上相等的映射，
+给定 $r$，写 $x=s+p^{r+N}z$，$N$ 同时控制 $j,j'$ 的该商分母，
+则 $j(x)-j'(x)\in p^r A_n$ 于 $Q_n$ 中。
+由分离性对所有 $r$ 得商中相等，再对所有 $n$ 得映射相等。
+Galois 与 $j$ 交换同理由两复合的有限商有界及在 $D$ 上相同得到；
+$\sigma_g$ 保持 $A_n$（theta 核稳定）。不将 $p$ 进收敛
+直接认作 $\xi$ 进收敛。
+对第408章的 $t_e$，固定 $n$，其截断和长度 $M\ge n$
+在 $Q_n$ 中等于普通 de Rham 的截断 log（$m\in(\xi)$）。
+又对任意 $r$ 取足够大 $M$ 使 $t_e$ 与截断差在 $p^{r+n}C$，
+故其 $j$ 像与该固定商值相差 $p^r A_n$。
+由分离性得 $j(t_e)=\log(1+j(m))$（$\xi$ 进 log）。
+在 $\mathbb Q$ 代数的形式幂级数环，
+$\log((1+X)(1+Y))-\log(1+X)-\log(1+Y)=0$
+由两个形式偏导为0且常数项为0证明。
+代入 $\xi$ 进小元后逐商成立。
+由 $j$ 单射反映得 $t_{ef}=t_e+t_f$，$t_{e^n}=nt_e$。
+$\varphi$ 保持 $p$ 进同余、与 Teichmuller 相容，
+对清分母截断作用，故 $\varphi(t_e)=t_{e^p}=pt_e$。
+Galois 类似给 $\sigma_g(t_e)=t_{\sigma_g e}$。
+给 $e^\sharp=1$ 且其兼容根满足
+$(e^{1/p^n})^\sharp=\zeta_{p^n}^{a_n}$，
+其中 $a_n$ 是 $a\in\mathbb Z_p$ 的模 $p^n$ 代表。
+$h_n=(e\varepsilon^{-a_n})^{1/p^n}$ 的 untilt 为1，
+故 $t_e-a_n t_\varepsilon=p^n t_{h_n}$。
+由 $t_{h_n}\in C$ 及 $a_n\to a$，分离性给
+$t_e=a t_\varepsilon$。特别 $e=\sigma_g\varepsilon$、
+$a=\chi(g)$，得 $\sigma_g(t)=\chi(g)t$。
+这也恢复第377、396章的 Kummer log_eq 在兼容根模型中的核心证明。
+保留实际 cyclotomic character 与兼容根的识别及 Galois/Frobenius 环映射。
+
+\chapter{Fontaine period 的 uniformizer 及 Bcris 局部化}
+\label{ch:t-localization-410}
+固定 IwasawaDecomposition/FontaineTIsUnitBcrisAndUniformizerBdRPlus.lean、
+BcrisEqAcrisLocalizationPeriodT.lean，
+及 CrystallinePeriods/CrisLoc.lean 的真实接口。
+$t=t_\varepsilon=\mu u$，由第405章
+$\mu=\xi([\varepsilon^{1/p}]-1)$。
+后一个因子的 theta 为 $\zeta_p-1\ne0$，
+故其 $T$ 像为单位；$u$ 的像也是单位。
+因此 $j(t)$ 生成 $\xi T$，过滤阶精确为1，
+且第407章给 $p\mid t^{p-1}$ 于 $C$。
+源 CrisLoc.bcris_away 的接口：对任意 $e^\sharp=1,e\ne1$，
+Bcris 是 $C$ 在 $\mu(e)$ 处的局部化。
+真实文件委托 CrisAway.Bridge.CrisLoc.bcris_away，
+本轮未审其桥接证明，须显式保留这一模型识别。
+在抽象标准模型中可先选 $B=C[1/\mu]$，
+不使用任意 $e$ 的局部化性质。
+因 $\mu$ 非零（第406章 $A$ 单射），$C$ 整域，
+且 $u$ 单位，$B=C[1/t]$，$p$ 也在 $B$ 可逆，
+并通过 $j$ 嵌入 $T[1/\xi]$。
+于是第400章基本正合性可在这一固定模型下应用。
+对其他 $e^\sharp=1,e\ne1$，第408章 $t_e=\mu(e)u_e\ne0$，
+第409章 $\varphi(t_e)=pt_e$、$j(t_e)$ 在 Fil$^1$。
+由第400章的 $r=1$ 结论，存在 $k\in\mathbb Z_{\ge0}$、$z\in\mathbb Z_p$
+使 $p^k t_e=zt$，且 $z\ne0$，否则与整域性矛盾。
+写 $z=p^d z_0$、$z_0$ 单位，则
+$\mu(e)\mid p^d t$；由 $p\mid t^{p-1}$ 得
+$\mu(e)\mid t^{(p-1)d+1}$。
+因此 $\mu(e)$ 在 $B$ 可逆。反向，在 $C[1/\mu(e)]$ 中，
+$\mu(e)^{p-1}=p w(e)$ 为单位，故 $p$ 为单位；
+$p^k\mu(e)u_e=zt$ 使 $t$ 为单位。
+由局部化泛性质，两种局部化规范同构。
+这一独立推导避免用所有 $\mu(e)$ 可逆来证明所有 $\mu(e)$ 可逆，
+与实际 away_pt 的方向相容。
+源 Bcris 的真实定义到标准模型的桥接仍待核验。
+第400--402章与第394章关于局部化、$t$ 和 theta 核的数学前提
+在标准模型中已补齐；不能据此声称所有 Lean 实现桥接已审完。
+
+\chapter{Principal unit 分解与 $J$ 上 log 的加法性}
+\label{ch:principal-log-411}
+固定 InertiaEigenvalues/TiltUnitTeichmullerPrincipalUnitSplit.lean、
+ExistsAcrisLogOneAdd.lean、IsAcrisLogOneAddAddOfMul.lean、
+FactorialTruncatedLogAdditivityDefectCoeffDvd.lean。
+令 $J=\theta^{-1}(p\mathcal O_{\mathbb C_p})$。
+对 $x\in (O^\flat)^\times$，在其剩余域中取唯一的 prime-to-$p$
+单位根提升 $\omega$。存在性使用剩余域 $\overline{\mathbb F}_p$
+及其 Teichmuller 根嵌入：任意非零剩余元属于有限域，
+阶整除 $p^f-1$；不同同阶根不会同余模极大理想，
+因为 $m$ prime-to-$p$ 时 $T^m-1$ 的根简单。
+于是 $x=\omega x_1$、$|x_1-1|_\flat<1$。
+取 $N$ 使 $|x_1-1|_\flat^{p^N}\le|p|$，
+由特征 $p$ 得 $|x_1^{p^N}-1|_\flat\le|p|$，
+untilt 模 $p$ 的第0坐标是环同态，
+所以 $[x_1^{p^N}]-1\in J$。
+若 $\sigma_g x=xe$、$e^\sharp=1$，则 $|e-1|_\flat<1$
+（其第0模 $p$ 坐标为0），故 $\sigma_g x$ 与 $x$ 同剩余值，
+唯一性给 $\sigma_g\omega=\omega$。
+源用代数近似、prime-to-$p$ 根提升及 tilt 范数估计，
+本证明保留同一真实剩余模型。
+对 $a\in J$，取 $b\in A$ 使 $\theta(a)=p\theta(b)$，
+则 $a=pb+c$，$c\in I$。
+二项式展开给
+$a^n/n!=\sum_{i=0}^n(p^i/i!)b^i\,c^{n-i}/(n-i)!\in D$。
+因此 $\log(1+a)=\sum_{n\ge1}(-1)^{n-1}(n-1)!\,(a^n/n!)$
+在 $C$ 收敛，因 $v_p((n-1)!)\to\infty$；
+源可取截断阈值 $p^r$ 控制 $p^r$ 精度。
+不能将 $a\in J$ 自动视为 de Rham 的 Fil$^1$ 元，
+故加法性必须在 $p$ 进除幂模型中证明。
+设 $L_n(T)=\sum_{k=1}^n(-1)^{k-1}T^k/k$，
+$\Delta_n=L_n(X+Y+XY)-L_n(X)-L_n(Y)$。
+形式 log 恒等式给所有总次数 $<n+1$ 的系数消失；
+源用较弱 $<n$ 即足够。
+对来自 $(X+Y+XY)^k/k$ 的项，
+设分别选 $X,Y,XY$ 的次数 $r,s,h$，$r+s+h=k$，
+则 $X^iY^j$ 中 $i=r+h,j=s+h$。
+将其系数乘 $i!j!$，得到带符号整数
+\[
+ \frac{(k-1)!\,(r+h)!\,(s+h)!}{r!\,s!\,h!}
+ =(k-1)!\binom{r+h}{h}\binom{s+h}{h}h!.
+\]
+若 $i+j\ge n$，因 $i+j=k+h\le2k$，
+$k-1\ge\lfloor(n-1)/2\rfloor$。
+因此每个此类系数乘 $i!j!$ 被
+$\lfloor(n-1)/2\rfloor !$ 整除。
+单变量项亦同理（$h=0$ 或直接 $i!/i$）。
+用 $a^i/i!,b^j/j!\in D$ 评价，
+$\Delta_n(a,b)\in \lfloor(n-1)/2\rfloor !\,D$。
+取极限得
+$\log((1+a)(1+b))=\log(1+a)+\log(1+b)$，
+其中 $a+b+ab\in J$ 由 theta 理想性质。
+这恢复真实 IsLogJ.add 的因子阶乘界，
+而非错误使用 de Rham 过滤代替 $p$ 进控制。
+对 $a\in I$，此 log 与第408章相同（整数截断唯一）。
+由 Galois/Frobenius 保持 $p$ 进截断并在相应 Teichmuller 元上相容，
+对 $y=\log([x_1^{p^N}])$ 得 $\varphi(y)=py$。
+若 $\sigma_g x=xe$ 且 $e$ 为第409章的 Kummer 因子，
+则 $\sigma_g y-y=p^N t_e$。
+取 $b=p^{-N}y\in B_{\rm cris}$，得
+$\varphi(b)=pb$、$\sigma_g b-b=t_e$。
+由此补齐第396章 unit log 的数学构造，保留实际 tilt 剩余域与
+Witt 环、Galois 作用的模型识别。
+
+\chapter{局部 period 基础的依赖验收与全局边界}
+\label{ch:period-audit-412}
+本轮将第397--404章使用的主要 period 基础条件
+具体化并给出纸面证明：Fontaine theta 核、cyclotomic 核生成元、
+Ainf 局部化分离、de Rham DVR、mu 强除幂整性、log 商单位、
+canonical log 比较、cyclotomic/Frobenius 作用、
+Bcris 统一局部化及 principal unit log。
+本轮的标准模型由 $\mathbb C_p$ 的代数闭完备性质、
+perfect tilt 赋值结构、兼容根对应及 Witt/除幂环标准恒等式出发。
+它不是从 Lean 内核公理重建全部 Mathlib，
+更不是对真实源码每个 Bridge 的形式验证。
+具体未验收项：tilt 完整模型的构造与 Galois 识别、
+RingIface/CrisLoc 的桥接（包括 CrisAway、DeRhamAway）、
+真实代数系数域在 de Rham 的截面及未分歧嵌入、
+真实 Fontaine core 的组装与 de Rham 无过滤张成。
+本轮避免两处循环：第407章直接构造强除幂整性而不引用 log 单位；
+第410章在固定 mu 局部化后再推出任意 mu(e) 可逆。
+第411章的加法性由阶乘缺陷估计证明，避免把 J 误作 Fil$^1$。
+第382章强 Kummer 非 coboundary 还依赖实际 log ratio
+及 $B_{\rm dR}$ 系数截面；第399--402章的模型输入在标准模型中已恢复，
+但传递源码审计尚未完成。
+下一批应集中核对真实 Core/截面构造及 period 比较入口，
+再回到尚未闭合的权一几何、HTRichEx、严格 Siegel--Weil 局部首项、
+VWin 与最终公理依赖，而非无止境重复局部代数后段。
+第211章等秩反例保留，尚未确认终端传递依赖。
+本批未执行独立 Lean kernel replay 或 XeLaTeX 全量编译，
+最终 GRH 尚未独立证明。

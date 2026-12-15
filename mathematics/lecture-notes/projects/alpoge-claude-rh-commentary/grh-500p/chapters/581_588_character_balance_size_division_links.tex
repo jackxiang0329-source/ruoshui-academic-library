@@ -1,0 +1,353 @@
+% Batch 92: character balance, thick/thin replacement, size bound and division links.
+\chapter{商群字符的下降与余类分布误差}
+\label{ch:quotient-char-shares-581}
+固定 PrimitiveCosets/CardPsiA.lean、TopsSum.lean。
+设 $H$ 为有限 Abel 群，$A_0\le H$，$o=[H:A_0]$，
+$E_0=(\mathbb Z/2)^2$。定义 $\Psi_A$ 为
+$E_0\times H$ 上在 $\{0\}\times A_0$ 平凡的复字符。
+投影 $\pi:E_0\times H\to E_0\times(H/A_0)$ 满射。
+若 $\psi$ 在核上平凡，$\pi(x)=\pi(y)$ 给
+$\psi(x)=\psi(y)\psi(x-y)=\psi(y)$。
+故 $\bar\psi(\pi(x))=\psi(x)$ 良定义，且为字符；
+反向拉回，满射保证唯一。有限 Abel 群分解为循环群，
+每个阶 $m$ 的因子有 $m$ 个复单位根可选，
+故复字符总数等于群阶。于是 $|\Psi_A|=4o$。
+源 CardPsiA 使用 AddChar.card_eq 及 index_A0_eq_o。
+设 $T\subset H$，$N_g=|T\cap(g+A_0)|$，
+且 $|N_g-(b+c\,1_{A_0}(g))|\le\eta$。
+对在 $A_0$ 平凡而在 $H$ 非平凡的字符 $\theta$，
+每个余类内 $\theta$ 常值，$\sum_H\theta=0$，
+$\sum_{A_0}\theta=|A_0|$，$|\theta(g)|=1$。
+换有限求和次序，
+\[
+ \sum_{g\in H}\theta(g)N_g=|A_0|\sum_{t\in T}\theta(t).
+\]
+减去基准分布并取模：
+$|A_0||\sum_T\theta-c|\le|H|\eta$。
+因 $|A_0|\ge1$，得 $|\sum_T\theta-c|\le o\eta$。
+实际 Shares 取 $b=3|T|/(3o+1)$、$c=|T|/(3o+1)$、
+$\eta=\delta |T|$，因此
+\[
+ \left|\sum_{t\in T}\theta(t)-\frac{|T|}{3o+1}\right|
+ \le o\delta|T|.
+\]
+对平凡字符不能使用 $\sum_H\theta=0$；
+它的总和精确为 $|T|$，在权重定义中另列。
+
+\chapter{主机字符本原化的单射及保留字符权重}
+\label{ch:primitive-host-weight-582}
+固定 PrimitiveCosets/PrimInj.lean、PrimRead.lean、
+charsA.lean、GmAEq.lean、SigALe.lean。
+实际 HostDer.art_surj 给从模 condN 的单位群到
+主机群 $\phi.GG$ 的满射。主机字符 $\theta,\theta'$
+若有相同本原字符，则它们诱导的 Dirichlet 字符
+在该模数的单位上相同；对任意 $g$ 取 Artin 原像，
+由 dir_unit 得 $\theta(g)=\theta'(g)$，故 prim 单射。
+这并非任意不同模数的 Dirichlet 字符本原化皆单射；
+固定主机与 Artin 满射是关键。
+源 chr_bij 给加法字符和主机字符的双射，
+prim_read_dir 与 primitive_value_primitive
+识别 $n\ne0$ 时的原始值 primVal。
+若本原字符平凡，其提升也平凡，
+再用 art_surj 与 toE 满射给 $\psi=0$；
+反向显然。故 GPsi 的零字符分支与主字符 Gz 一致，
+非零字符分支用实际 HostAddCharCompatible 识别
+$\ell(\psi)$ 为 $L'(1)/L(1)$，并逐项识别有限和。
+令 $K_p=keptA$，映射 $p(\psi)=H.prim(chr(\psi))$。
+EAtH.kept 与 chr_bij 给 $p:K_p\to KEPT$ 满射，
+prim 单射给单射。因 one_mem，$0\in K_p$。
+EAtH.kept 还给 $\psi\in K_p\Rightarrow chr(\psi)\in Xp$，
+故在 $A_0$ 平凡且在 iod 取1。
+对于在全 $H$ 平凡且在 iod 取1的字符，
+主机群的剩余两个符号因素中仅一个可非平凡，
+其值平方为1，故仅可能为1或 psC。
+GmAEq 用 EAtH.ps 识别这两类权重为1，
+其余保留字符权重为 $(3o+1)^{-1}$；
+若 psK 不存在，psC 的保留见证会矛盾。
+按有限双射换指标及分离平凡字符项，得到
+$GmA=Level.Gm$。不能因两边字符数量相同
+便断言权重及函数值相同。
+对 $\psi\in\Psi_A\setminus K_p$，
+iod 的值平方为1，故为 $\pm1$；
+源 Bounded 对负号分支或未保留正号分支适用。
+由 EAtH.bdG 与 prim_read，
+$|GPsi(\psi,x)|\le x^{1/2+\epsilon}$，求和得
+\[
+ SigA\le4o x^{1/2+\epsilon}.
+\]
+EAtH.bdL 同样给未保留字符的对数导数界；
+保留非零字符的界取 $Ko=\sum_{p\in KEPT}|L'_p(1)/L_p(1)|$。
+保留 art_surj、chr_bij、primVal 及 EAtH 的实质输入。
+
+\chapter{权重 Lipschitz 估计及主字符的符号抵消}
+\label{ch:weighted-ramp-lip-583}
+固定 ChainSlopeWindows/LipschitzWeightAndMinimum.lean。
+设 $A,w,w'>0$，$\mu=\min(w,w')$。
+非主字符的加权 ramp 由有限展开
+\[
+ wG_\psi(A/w)=\sum_{1\le n\le A/\mu}
+ \Lambda(n)\operatorname{primVal}(\psi,n)
+ \max(A/n-w,0)+A\ell(\psi).
+\]
+超出实际支撑项为0；共同截止合法。
+线性修正 $A\ell(\psi)$ 在两权重相减时抵消。
+函数 $r\mapsto\max(r,0)$ 是1-Lipschitz，
+且 $|\operatorname{primVal}|\le1$，所以差的模
+不超过 $|w-w'|\sum_{n\le A/\mu}\Lambda(n)$。
+由引理\ref{lem:ms-cheb-557} 得 $\sum_{n\le Y}\Lambda(n)\le3Y$，
+故差 $\le3A|w-w'|/\mu$。
+主字符须另处理 $-A\log(A/w)$。
+不妨 $w\le w'$；ramp 和之差 $S$ 满足
+$0\le S\le3A(w'-w)/w$，
+而对数修正之差为 $-L$，其中
+$L=A\log(w'/w)$ 满足
+$0\le L\le A(w'-w)/w$（$\log z\le z-1$）。
+因此 $|S-L|\le\max(S,L)$，不是把两上界相加。
+同样得到
+\[
+ |wG_\psi(A/w)-w'G_\psi(A/w')|
+ \le\frac{3A}{\min(w,w')}|w-w'|.
+\]
+这恢复 lipschitz_weight_all 的常数3。
+\section{统一搬移常数的闭合}
+设 $|v(n)|\le1$，$\ell\in\mathbb C$，并明确两种归一化：
+\begin{align*}
+ G_v(y)&=\sum_{n\ge1}\Lambda(n)v(n)(y/n-1)_++y\ell,\\
+ G_1(y)&=\sum_{n\ge1}\Lambda(n)(y/n-1)_+-y\log y+(1+\gamma)y,
+\end{align*}
+其中 $r_+=\max(r,0)$。形式本原值在每个素数幂处为有限陪集平均，
+其模不超过1；平凡字符时平均为1。这里只使用该定义层性质，
+不以之代替真实 Artin 识别。
+\begin{theorem}\label{thm:deriv-583}
+对 $y,z\ge1$，有
+\begin{align*}
+ |G_v(y)-G_v(z)|&\le |y-z|(\log\max(y,z)+4+|\ell|),\\
+ |G_1(y)-G_1(z)|&\le4|y-z|.
+\end{align*}
+故在实际搬移定义域 $y,z\ge1$ 中可统一取 $C_d=4$。
+\end{theorem}
+\begin{proof}
+交换变量后设 $1\le z\le y$。有限截断项连续且分段线性，
+故两函数在 $[z,y]$ 上绝对连续。对非整数 $t$，
+\begin{align*}
+ G_v'(t)&=\sum_{n\le t}\Lambda(n)v(n)/n+\ell,\\
+ G_1'(t)&=\sum_{n\le t}\Lambda(n)/n-\log t+\gamma.
+\end{align*}
+引理\ref{lem:ms-cheb-557} 给第一式的模至多 $\log y+3+|\ell|$。
+积分比较给 $0\le\sum_{j=1}^m1/j-\log m\le1$，取极限得
+$0\le\gamma\le1$，故第二式位于 $[-1-\log2,4]$。
+其模至多4，积分即得结论，整数端点无须单独求导。
+\end{proof}
+与前述加权 Lipschitz 常数3不同，此处是未加权变量的搬移界。
+对应 \texttt{derivative\_integral\_all} 在实际使用域内的证明；
+不宣称覆盖源 \texttt{GzLipschitz} 的全部定义域及结论。
+
+\chapter{有限傅里叶平衡与 ch\_top 的误差入口}
+\label{ch:character-balance-top-584}
+固定 LandauTheorems/ChBalance.lean、ChTop.lean。
+实际 askExp 把 ASK 写成对 $g\notin\Phi$、
+所有字符及 $1\le n\le N$ 的有限傅里叶和。
+其证明先交换有限和，再按 $n=p^i$ 重排 von Mangoldt
+支撑（$\Lambda(p^i)=\log p$）；由 HostFactsS
+分类特殊素数、非分歧惯性素数及完全分裂情形。
+$p=d$ 分支权重为 $\log d$，惯性分支为 $2\log p$；
+分裂分支贡献为0，$d>N$ 时其项亦为0。
+这里保留 askExp 所调用的 ld、lsplit、lunram、
+ramifiedPrimeTerm_eq_zero_of_lt_ramifiedPrime，
+不从一般字符正交直接推出这些局部算术分类。
+对 $a>0,w(\rho)>0,a/w(\rho)\le N$，
+$\sum_{n\le N}\Lambda(n)\operatorname{primVal}(\psi,n)
+\max(a/n-w,0)$ 可由第583章的加权 ramp 表达。
+非零字符修正为 $-a\ell(\psi)$；
+零字符修正为 $a\log a-a\log w-(1+\gamma)a$。
+源 colour_sum 在非零字符中仅保留 chC，
+partner 对 $\Phi$ 与其补集的索引相容。
+因此将修正项合并后除以 $|\Phi|>0$，
+\[
+ MAIN=a\log a-(1+\gamma)a-
+ \frac{a}{|\Phi|}\sum_{\rho\in\Phi}\log w(\rho)+a\ell(chC).
+\]
+真实 ch_balance 给 $ASK-MAIN=De$（复数等式）。
+取实部合法，不要求 MAIN 本身为实数。
+ch_top_main_eq 借双射 $e_T:Top\simeq TT$、
+$e_P:Fin(f)\simeq\PhiSet$ 给 $f=|\PhiSet|$、
+$n_T=|TT|$ 及有限和指标转换。
+IdentU 的 ASK、MAIN 识别遂给
+$gapA(D,\operatorname{tr}(u))=Dd.ASK(u)-Dd.Main(u)$。
+each_unit_bound_statement、errX5at_le、BNBoundsU
+分别给误差比较、窗口误差及 ErrText 的大小界。
+合并得到 $gapA\le x^{CErr\,\epsilon}E_{\rm bracket}$。
+这恢复 ch_top 真实组装；each_unit_bound_statement
+及 errX5at_le 仍为实质输入，不能视作已独立证明。
+
+\chapter{厚薄权重切换与子群平均}
+\label{ch:thick-thin-average-585}
+固定 ChCore.lean 的 sum_Th、th_le、core。
+设 $x\ge3,b,b',X'>0,\eta,\vartheta\ge0$，
+$|a/b-x|\le1$，$b'X'\le xb$。
+故 $0<(x-1)b\le a\le(x+1)b$。
+厚处 $b\le w\le b+\eta+1$，第583章给
+$|wG_\psi(a/w)-bG_\psi(a/b)|
+\le3(x+1)(\eta+1)$。
+薄处 $0<w\le2b'$，于是
+$X'w/3\le2X'b'/3\le2xb/3\le(x-1)b\le a$。
+所以 $a/w\ge X'/3$，可调用实际 ThinScales：
+$|G_\psi(a/w)|\le(a/w)\vartheta$。
+于是 $|wG_\psi(a/w)|\le(x+1)b\vartheta$。
+th_le 通过 thick_filter 的实际双射及 norm_avg_le
+将两类逐项界合并为
+\[
+ \Re Th\le\Re De+
+ 2 fPl(H)\{3(x+1)(\eta+1)+(x+1)b\vartheta\}.
+\]
+CostWindows 给右侧附加项 $\le2b/x$。
+源 sum_Th 对 $u\in A_0$ 平均：
+若 $\psi$ 在 $A_0$ 非平凡，其限制字符和为0
+（平移乘非1的字符值）；若平凡则和为 $|A_0|$。
+因 $T_2\subset A_0$，$s+u$ 平移不改变限制；
+$e_1(s+u-t)$ 的负号在符号二阶部分保持，
+故留下 $\psi(e_1(t))$。
+再用 $|\PhiSet|=2|H|$ 与 $\delta_2=|T_2|/|H|$，
+\[
+ \sum_{u\in A_0}Th=
+ |A_0|b(\delta_2/2)
+ \sum_{\psi\in\Psi_A}\psi(e_1(t))G_\psi(a/b).
+\]
+由 ch_balance 及所有 $u\in A_0$ 的 gapA 界，
+逐 $t,j$ 求和再对 $u$ 求和，
+正数 $|A_0|$ 可消去，得到
+\[
+ |TT|mb(\delta_2/2)Y\le Err+2|TT|mb/x
+\]
+若 $|TT|Y$ 不超过上述对 $t,\psi$ 的实部和。
+未要求 $Y\ge0$；只乘非负因子，不反转方向。
+保留 SizesA、ThinScales、CostWindows 和 thick_filter
+等条件；薄处估计本身不是无条件零点结论。
+
+\chapter{逐字符移动与 ChCore 的四倍误差}
+\label{ch:character-move-cost-586}
+固定 ChCore.lean 的 one_char、sum_vv、ch_core。
+设 $x\ge3,y_t=a(t)/b$、$|y_t-x|\le1$。
+定义 $vv(\psi)$ 为保留字符的 $wtA(\psi)\Re G_\psi(x)$，
+未保留字符为 $-|G_\psi(x)|$。
+由 $K_p\subset\Psi_A$，
+$\sum_{\Psi_A}vv=GmA-SigA$。
+由定理\ref{thm:deriv-583}，在本章使用域内取 $C_d=4$，
+平凡字符移动误差 $\le C_d$。
+保留非平凡字符满足 $\psi(e_1(t))=\psi(0,t)$；
+写 $c_\psi=wtA(\psi)$，令 $n_T=|TT|$，
+则精确恒等式
+\[
+ \sum_t\psi(0,t)G_\psi(y_t)-c_\psi n_TG_\psi(x)
+ =\sum_t\psi(0,t)(G_\psi(y_t)-G_\psi(x))
+  +(\sum_t\psi(0,t)-c_\psi n_T)G_\psi(x).
+\]
+由 DerivInt、$|\ell|\le|Ko|$ 与 Shares，
+该差的模至多 $n_T$ 乘
+$\log(x+1)+C_d+|Ko|+\rho x(\log x+C_d+|Ko|)$，
+其中 $\rho=|M|x^{-1+\epsilon}$。
+未保留字符用 $\Re z\ge-|z|$，
+移动误差 $\le\log(x+1)+C_d+|CE|\log x$。
+令 $s=x^{1/4},e=x^\epsilon$，
+$\log x\le4s,\log(x+1)\le5s$，$s,e\ge1$，
+\[
+ A_1=5+C_d+|Ko|+|M|(4+C_d+|Ko|)+4|CE|.
+\]
+逐项估计上述三类误差均 $\le R=A_1se$。
+实际 CharsA 给 $|\Psi_A|\le M$，故取
+$x^{1/4}\ge |M|A_1$ 后，总误差
+$\le |M|A_1se\le s^2e=x^{1/2+\epsilon}$。
+源使用较松 $4x^{1/2+\epsilon}$。
+因此以 $G=GmA-SigA$、$Y=G-4x^{1/2+\epsilon}$
+应用第585章，得到实际 hT。
+所有阈值只依赖 $C,\epsilon,CE,Ko,c,M,C_d$，
+在后来量化有限群、主机及权重之前选定。
+统一搬移界已由第583章证明；仍保留 CharsA、
+真实本原值识别与 size_windows_split 的实际前提。
+
+\chapter{SizeWindows 的误差归一化与指数余量}
+\label{ch:size-bound-587}
+固定 ChainSlopeWindows/LipschitzWeightAndMinimum.lean
+中的 proposition_size_bound。
+设 $x\ge3,\epsilon>0,C\ge0$，
+$Q=n_Tmb>0,\delta=n_{T2}/n\ge x^{-\epsilon}>0$。
+令 $P=x^{C\epsilon},Y=x^{1/2+13\epsilon/8}$、
+$X=x^{1/2+\epsilon}$，故 $P,Y\ge1$。
+源 SizeWindows 的四项估计 SZ.T1--T4
+合并给 $Err\le10PYQ$；实际 bracket 为
+\[
+ n_Ta_E(1+m^2/k)+
+ m(2nmbx^\epsilon+n_{T2}kbx^\epsilon/[n^2x^{-\epsilon}]).
+\]
+该四项估计使用实际 m、k、n_T、a_E 的界，
+本章保留这些输入，不把 10 当作任意参数的上界。
+第585--586章给
+$Q(\delta/2)(G-4X)\le Err+2Q/x$。
+因为 $Q>0$ 可消去，且 $2/x\le1\le PY$，
+\[
+ \delta(G-4X)\le20PY+4/x\le22PY.
+\]
+若 $G-4X\le0$，所需上界显然；
+否则用 $\delta x^\epsilon\ge1$ 得
+$G-4X\le22PYx^\epsilon$。亦可直接除以正 $\delta$。
+指数计算
+$PYx^\epsilon=x^{1/2+(C+21/8)\epsilon}$，
+且 $X$ 不超过该量，于是
+\[
+ G\le26x^{1/2+(C+21/8)\epsilon}.
+\]
+取 $x\ge26^{8/(3\epsilon)}$，则
+$x^{3\epsilon/8}\ge26$，严格得到
+$G\le x^{1/2+(C+3)\epsilon}$。
+结合 $G=GmA-SigA$ 即 ch_core 结论。
+源 proposition_size_bound 先由实际下界
+$n_T\ge x^{-\epsilon/8},m\ge x^{1/2-\epsilon}$、$b>0$
+保证 $Q>0$，不能省略非空与正性。
+第579章再加 $SigA$ 并吸收额外 $x^\epsilon$。
+本章补足最后误差归一化，而非闭合整个算术几何估计。
+
+\chapter{除性核的行列投影及 LinkMu 的统一尺度}
+\label{ch:division-kernel-linkmu-588}
+固定 ThirdPlaceSeries/DIVRecBridgeSel.lean、
+AdmissibleParameterJoins/SumLogPrimeFactorsLe.lean。
+DivisionKernelData.toT 用实际 split_model_to_place_model
+将同一 P,hr,X,e,c,Sp,Zsc 的分解模型转为 place 模型，
+保留 $s=1$ 与 ok1。DivisionPackageKernel' 扩展
+DivisionPackageColumns，附带 tupTie、evTie、wuTie。
+toT 的 pkg 分支不是构造新的 kernel 包：
+对 DIVinN 下已有 Nonempty 包，投影到基础包，
+保留同一 $C,x_0$ 及所有 $x,i$ 的见证。
+其余 adm2,cut,c3,hh,c2,c5,bu,rr,la 原样传递。
+因此 linkDIVt_of_bridge_kernel 调用 linkDIVt_of_rowsT；
+closed_linkDIVt_of_closed_bridge_kernel 保留原
+$\epsilon_1,K$、族成员及设计见证 hL，
+再将同一 hc,hT,hG 送入原 hK。
+这只是类型及量词传递，未证明 DivisionKernelConstantBounds。
+实际 pkg_of_rowsK_alt 需 ColTie3.transport、
+divTied3_congr 与 divTieDat3_heq，
+在 hZs 识别基底后用异质等式运输 row、col、
+兼容 I，再由 hOpen 获得 DivInputs0R、ChainTie 与 FirstCols。
+不能把类型不同的行矩阵直接相等；
+hOpen、NprimeDef、FTie、数值输入等仍为证明义务。
+另一方面 SumLogPrimeFactorsLe 的 fN_le：
+设 $x>1,n,N\ge1,N\le X'$, $\log n\le3\log x$、
+$\log N\le x$、$f=2n$。
+则 $\log(2nN)\le\log2+3\log x+x\le4x$
+（$\log x\le x-1,\log2<1$）。
+故 $fN\log(fN)\le8nX'x\le10nX'x$，
+乘 $|C|$ 给 $\log DGam\le10|C|X''$，
+这里 $X''=nX'x$，源还依赖 SizeN/Eta/Nodes
+给 $N\le X'$。若 $\log DGam\le C fN\log(fN)$，
+用非负乘积将 $C$ 放大为 $|C|$ 合法。
+若格子 rank 正，则格子非零：零格子生成零空间，
+维数为0，与 rank 正矛盾。
+实际 LinkMu 从 MuZero、MuFG、MuRank、MuTu、MuDGam
+分别取阈值，连同 $Fm.x_1+1$ 取最大，
+由 nprimeMuR_at 得统一常数
+$2(\log4+3+C_T+C_G)$。
+muZero_of_linkDIV 从 LinkDIV_at 的字段取 ZeroAbove，
+NuFullF 给有限生成，故 linkMu_of_linkDIV 适用。
+保留 nprimeMu_at、log_T_le、linkDIVt_of_rowsT、
+pkg 及底层几何定理。未完成第211章反例的传递隔离；
+未重读原 PDF，未独立 Lean kernel replay、公理审计
+或 XeLaTeX 编译。GRH 尚未独立证明。

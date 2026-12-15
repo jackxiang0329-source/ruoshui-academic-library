@@ -1,0 +1,233 @@
+% 第十五批第63章：DHIneqF 的真实量词及例外零与主极点配对。
+\chapter{四个局部零点族与例外零校正：\texorpdfstring{\texttt{DHIneqF}}{DHIneqF} 的实际输入}
+\label{ch:lean-dh-ineq-interface}
+
+\begin{auditnote}
+本章直接读取固定原始 Lean
+\texttt{DHFinish2Of.lean}、
+\texttt{PNTDHIneqF.lean} 与
+\texttt{PNTDHIneqFA.lean}。
+不把 \texttt{DHIneqF} 偷换为一条
+没有零点重数和排除条件的简单幂和不等式。
+对复数倒数的正性、例外零配对、
+多重数保留以及指数记号的初等部分
+给出独立证明；四族局部零点的
+归并绝对界仍依赖 \texttt{DHLocal}。
+\end{auditnote}
+
+\section{真实类型中的四个不同角色}
+令 $M\ge3$、$T\ge2$，
+$\chi_1^2=1$、$\chi_1\ne1$，
+$L(\beta_1,\chi_1)=0$，
+\[
+ \frac{19}{20}\le\beta_1<1,\qquad
+ \delta=1-\beta_1>0.
+\]
+另取字符 $\chi$ 的零点 $\rho$，
+满足
+\[
+ \Re\rho\ge\frac{22}{25},\qquad
+ |\Im\rho|\le T,\qquad
+ (\chi,\rho)\ne(\chi_1,\beta_1).
+\]
+最后取 $0<\eta\le2/25$。
+注意 $\eta$ 是\emph{自由的位移参数}，
+不等于第49章的
+$\min(1,\delta\log M)$。
+若混同两者，将改变真实 Lean 定理的量词。
+
+真实 Lean 在两处中心展开：
+\[
+ s_0=1+\eta,\qquad
+ s_1=1+\eta+i\gamma,\quad\gamma=\Im\rho.
+\]
+四套局部对象依次是
+\[
+ (\chi_0,0),\quad(\chi_1,0),\quad
+ (\chi,\gamma),\quad(\chi\chi_1,\gamma).
+\]
+它们各自有从 \texttt{DHLocal}
+返回的有限零点集 $Z_j$
+与真实重数 $m_j$。
+源文件不是只使用
+$Z_3$ 的一个简单零点。
+
+\section{明确保留的选定零点及其重数}
+\texttt{PNTDHIneqF.lean}
+先从第二族 $Z_2$ 中移走
+一份例外零 $\beta_1$。
+若第三族满足 $\chi=\chi_1$ 且
+$\beta_1\in Z_3$，则从其重数多重集中
+再移走\emph{一份}相应的
+$s_1-\beta_1$；
+第四族若 $\chi=1$ 且
+$\beta_1\in Z_4$，同样移走一份。
+两个条件都不能不加证明地判为永真。
+即使某零点具有重数大于一，
+\texttt{Multiset.erase} 也只减少一个
+出现次数，不能删除全部重数。
+这一点直接影响导数幂和中的
+$\delta/\eta^{j+1}$ 系数。
+
+\begin{lemma}[正半平面位移与倒数实部]
+\label{lem:DH-inequality-right-half}
+若 $\Re\zeta<1$、$\eta>0$、
+$w=(1+\eta+i\gamma)-\zeta$，则
+\[
+ \Re w=\eta+1-\Re\zeta>\eta>0,
+ \qquad
+ \Re\frac1w=\frac{\Re w}{|w|^2}>0.
+\]
+尤其任何按真实重数重复计入的
+这种 $w$ 都保持倒数实部非负。
+\end{lemma}
+\begin{proof}
+第一式由复数实部加减直接计算；
+第二式来自
+$1/w=\overline w/|w|^2$。
+分母为正，故严格正。
+\end{proof}
+
+\begin{lemma}[主极点与例外零的高阶配对界]
+\label{lem:DH-pole-pair}
+设 $s=1+\eta+i\gamma$、
+$\eta>0$、$\beta\in[0,1)$，
+$\delta=1-\beta$，$j\ge1$ 为整数。
+则
+\begin{equation}\label{eq:DH-pole-pair}
+ \left|\frac1{(s-1)^j}
+       -\frac1{(s-\beta)^j}\right|
+ \le\frac{j\delta}{\eta^{j+1}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+沿实数变量 $v\in[\beta,1]$，
+有
+\[
+ \frac1{(s-1)^j}-\frac1{(s-\beta)^j}
+ =j\int_\beta^1(s-v)^{-j-1}\,dv.
+\]
+因为
+$|s-v|\ge\Re(s-v)=1+\eta-v\ge\eta$，
+积分绝对值至多
+$j(1-\beta)\eta^{-j-1}$。
+\end{proof}
+
+\begin{corollary}[两次匹配校正的统一预算]
+\label{cor:DH-double-pair}
+如果在一个表达式中最多有两份
+主极点 $1/(s-1)^j$，
+且每份分别与一份
+$1/(s-\beta)^j$ 配对，
+则这两对的总绝对值至多
+$2j\delta/\eta^{j+1}$。
+\end{corollary}
+\begin{proof}
+对每一对使用
+\eqref{eq:DH-pole-pair}，
+再由三角不等式相加。
+\end{proof}
+
+\section{真实目标不仅是一个高阶幂和界}
+\texttt{DHIneqF} 真正要求存在
+统一常数 $C>0$ 和有限向量
+$w:\mathrm{Fin}(N)\to\mathbb C$，
+使
+\begin{equation}\label{eq:DHIneqF-real-half}
+ \Re w_i\ge\eta,\qquad
+ \exists i:\quad
+ w_i=\eta+(1-\Re\rho)\in\mathbb R.
+\end{equation}
+此外有一阶实部界
+\begin{equation}\label{eq:DHIneqF-first}
+ \Re\sum_i\frac1{w_i}
+ \le\frac{2\delta}{\eta^2}
+    +25C\log(MT),
+\end{equation}
+以及对每个整数 $j\ge1$
+\begin{align}
+ \biggl|\sum_iw_i^{-j}\biggr|
+ &\le\Re\biggl[
+ \frac{(-1)^{j-1}}{(j-1)!}
+ \Bigl(D_{\chi_0}^{(j-1)}(1+\eta)
+  +D_{\chi_1}^{(j-1)}(1+\eta)\Bigr)
+ \biggr]\notag\\
+ &\quad+\frac{2j\delta}{\eta^{j+1}}
+ +C\log(MT)\,25^j.
+ \label{eq:DHIneqF-powers}
+\end{align}
+这是固定原始
+\texttt{DHFinish2Of.lean}
+第23--36行的数学转写。
+此处在主支出现的常数
+$25$ 来自
+\texttt{DHLocal} 的展开几何，
+不是可随意删去的多余因子。
+
+\section{源文件如何真正得到 \texorpdfstring{$w$}{w}}
+\texttt{PNTDHIneqF.lean}
+从四次 \texttt{hLoc} 调用取得
+$(Z_j,m_j)$，
+并使用
+\texttt{dhFam} 转为带重数
+多重集
+\[
+ \{s_0-\zeta:\zeta\in Z_1,Z_2\},
+ \qquad
+ \{s_1-\zeta:\zeta\in Z_3,Z_4\}.
+\]
+源证明先以 \texttt{dhAssemble}
+组合四套倒数幂和，调用
+\texttt{hPos} 消去不利实部项，
+用 \texttt{dhPair} 及
+\texttt{dhfPoles} 对可能的
+主极点/例外零作校正。
+之后 \texttt{dhFlat} 将
+\emph{第三、四族的保留零点}
+（按条件各删去一份 $\beta_1$）
+展平为 $w_i$，且
+由 $\rho\in Z_3$、
+$(\chi,\rho)\ne(\chi_1,\beta_1)$
+可保证
+$w_i=s_1-\rho=
+\eta+(1-\Re\rho)$
+仍然出现。
+引理
+\ref{lem:DH-inequality-right-half}
+直接解释了为什么
+\eqref{eq:DHIneqF-first} 可丢弃
+第一、二族的正倒数实部。
+
+源证明所用
+$\eta\le2/25$ 还保证
+\[
+ |(1+\eta+it)-(26/25+it)|
+ =|\eta-1/25|\le1/25,
+\]
+因此四次调用 \texttt{DHLocal}
+确实落在同一小圆盘内。
+本章已独立检查这一步几何条件；
+但上述 \texttt{dhAssemble}、
+\texttt{dhfPoles} 与
+\texttt{dhfNormArith} 的所有
+复杂分支常数，还没有全部按源
+proof term 完成 S2 对照。
+
+\section{证明状态与下游逻辑}
+本章逐一定义了局部位移、
+例外零校正及源声明的所有量词。
+随后第 \ref{ch:DH-inequality-complete} 章
+从第 \ref{ch:dh-local-full-assembly} 章
+的 \texttt{DHLocal}、第61章
+\texttt{DHPos}/\texttt{DHDom}
+出发，完成真实多重数归并与
+\eqref{eq:DHIneqF-first}、
+\eqref{eq:DHIneqF-powers}
+的完整数学推导。
+这仍不是整条 Deuring--Heilbronn
+推斥：下一步须把有限
+Tur\'an 幂和、
+\texttt{DHIneqF}、
+\texttt{DHPrime} 组合到
+\texttt{deuring\_heilbronn\_finish\_turan}
+的全部定量结论。

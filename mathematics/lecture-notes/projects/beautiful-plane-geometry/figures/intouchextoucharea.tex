@@ -1,0 +1,32 @@
+\begin{tikzpicture}[scale=1,font=\small]
+\coordinate (A) at (.8,3.2);
+\coordinate (B) at (-2,0);
+\coordinate (C) at (2.8,0);
+\pgfmathsetmacro{\aa}{4.8}
+\pgfmathsetmacro{\bb}{veclen(2,3.2)}
+\pgfmathsetmacro{\cc}{veclen(2.8,3.2)}
+\pgfmathsetmacro{\ss}{(\aa+\bb+\cc)/2}
+\coordinate (I) at ({(\aa*.8-2*\bb+2.8*\cc)/(2*\ss)},{\aa*3.2/(2*\ss)});
+\coordinate (D) at ($(B)!(I)!(C)$);
+\coordinate (E) at ($(C)!(I)!(A)$);
+\coordinate (F) at ($(A)!(I)!(B)$);
+\coordinate (Dp) at ($(B)+(C)-(D)$);
+\coordinate (Ep) at ($(C)+(A)-(E)$);
+\coordinate (Fp) at ($(A)+(B)-(F)$);
+\pgfmathsetmacro{\rr}{\aa*3.2/(2*\ss)}
+\draw[ink!65,densely dotted,line width=.7pt] (I) circle[radius=\rr cm];
+\draw[edge] (A)--(B)--(C)--cycle;
+\draw[teal,line width=1.15pt] (D)--(E)--(F)--cycle;
+\draw[accent,densely dashed,line width=1.05pt] (Dp)--(Ep)--(Fp)--cycle;
+\foreach \pt/\pos in {A/above,B/below left,C/below right,I/below left}{
+ \fill[ink] (\pt) circle (1pt) node[\pos] {$\pt$};
+}
+\foreach \pt/\pos in {D/below,E/right,F/left}{
+ \fill[teal] (\pt) circle (1.1pt) node[\pos] {$\pt$};
+}
+\foreach \pt/\pos/\lab in {Dp/above/D',Ep/above right/E',Fp/above left/F'}{
+ \draw[accent,fill=white,line width=.7pt] (\pt) circle (1.5pt) node[\pos] {$\lab$};
+}
+\node[ink,below,font=\scriptsize] at (.4,-.5) {实心：内切点；空心：旁切点};
+\node[ink,below] at (.4,-.9) {$[DEF]=[D'E'F']=\dfrac{r\Delta}{2R}$};
+\end{tikzpicture}

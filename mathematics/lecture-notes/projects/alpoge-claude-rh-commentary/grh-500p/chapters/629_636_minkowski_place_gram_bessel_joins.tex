@@ -1,0 +1,311 @@
+% Batch 98: Minkowski embedding, global lattice and block decomposition, Bessel joins.
+\chapter{全复数域的 Minkowski 实基与精确坐标插值}
+\label{ch:minkowski-exact-interpolation-629}
+固定 PlaceSplit.lean 的 dense_comb 与
+DiscreteSpanOfLinIndep.lean 的 sum_embedding_eq_zero。
+设 K 为全复数域，$d=[K:\mathbb Q]=2p$，
+选每对共轭嵌入的一个代表 $\sigma_v$，
+以及整数环的整数基 $\omega_1,\ldots,\omega_d$。
+定义实线性映射
+\[
+ M:\mathbb R^d\longrightarrow\mathbb C^p,\qquad
+ M(t)_v=\sum_j t_j\sigma_v(\omega_j).
+\]
+若 M(t)=0，由 $t_j\in\mathbb R$ 取共轭可知
+同一组合对全部 d 个复嵌入为0。
+设 A 为所有嵌入作用于 $\omega_j$ 的矩阵。
+由迹公式 $A^{\mathsf T}A=(\operatorname{Tr}_{K/\mathbb Q}
+(\omega_i\omega_j))_{ij}$，故
+$(\det A)^2=\operatorname{disc}(K)\ne0$。
+这是普通转置而非 Hermitian 转置，
+非零性来自数域可分性下迹配对非退化。
+因此 t=0，M 为实线性单射。两边实维数均 d，
+故 M 为同构。于是对任意 $z=(z_v)\in\mathbb C^p$
+存在唯一实系数 $t_j$，使
+$\sum_j t_j\sigma_v(\omega_j)=z_v$ 同时对所有 v 成立。
+实际 dense_comb 直接取 mixedEmbedding.latticeBasis
+的实坐标，sum_embedding_eq_zero 使用 canonicalEmbedding
+的复基；上述迹判别式为独立纸面证明。
+名称 dense_comb 并非仅给稠密性或极限逼近，
+而是精确有限实线性组合。
+若 K 有实位，mixedSpace 应为
+$\mathbb R^{r_1}\times\mathbb C^{r_2}$，
+实位目标必须为实数，不能在实位任取复数。
+实际 PlaceSplit 假设全复数域，PlLat 则不要求。
+本章保留整数基存在与迹配对非退化的经典输入。
+
+\chapter{离散整数格子与实线性无关的双向机制}
+\label{ch:discrete-real-independence-630}
+固定 DiscreteSpanOfLinIndep.lean 的 discrete_span_of_linIndep、
+CovolPos.lean 的 linearIndependent_coe_basis，
+及 SlopesBdd.lean 的 linearIndependent_coe_basis'。
+若 $u_1,\ldots,u_r$ 实线性无关，令
+$T:\mathbb R^r\to E,\ T(a)=\sum_i a_i u_i$。
+$r=0$ 时整数张成空间为零，离散。r>0 时，
+单位球面紧且 T 单射，存在 $\delta>0$，
+使 $\|Ta\|\ge\delta\|a\|$。
+非零整数向量的欧氏范数至少1，
+故 $T\mathbb Z^r$ 的非零向量与0距离至少 δ。
+平移给离散性。实际源将基坐标映射延伸至 E，
+以整数坐标的离散性证明，二者等价。
+反向，设 $u_i$ 为离散整数格子 L 的有限整数基。
+若存在非零实关系 $Ta=0$，对正整数 N 取
+$b_N\in\mathbb Z^r$ 为逐坐标最近整数于 Na，
+则 $b_N-Na$ 各坐标绝对值≤1/2，故
+$\|Tb_N\|\le\frac12\sum_i\|u_i\|$。
+因为 a 非零，$b_N$ 有无穷多个不同值；
+整数基独立保证 $Tb_N$ 亦有无穷个不同值。
+但离散加法群有正的统一点间隔，固定紧球内
+仅有有限点，矛盾。因此整数基实线性无关。
+这给出源中 ZLattice.rank 的独立纸面机制。
+Gram 矩阵 $G=(\langle u_i,u_j\rangle)$ 正定，
+因 $a^{\mathsf T}Ga=\|Ta\|^2>0$ 对非零 a，
+故 $\operatorname{covol}L=\sqrt{\det G}>0$。
+换整数基的矩阵在 GL_r(Z)，行列式 ±1，
+因此 Gram 行列式与余体积与基选择无关。
+空格子取空行列式1。不能从一般整数线性无关
+直接推出实线性无关，离散性是反向证明的核心。
+例如 $1,\sqrt2$ 在实直线上整数无关却不实无关，
+其整数张成群不离散。
+
+\chapter{真实 realization 的单射及整数秩夹逼}
+\label{ch:place-lattice-rank-sandwich-631}
+固定 DiscreteSpanOfLinIndep.lean 的 realize_injective、
+linIndep_real、exists_denom、rk_span_eq、
+place_lattice_structure。
+令 $V$ 有有限 K 基 $(b_i)$，各 $X_v$ 可逆。
+设 $\rho(x)$ 为 $X_v^{-1}\sigma_v([x]_b)$
+在全部无穷位的实部与虚部拼接。
+若 $\rho(x)=0$，任取无穷位 v，乘 Xv，
+再用域嵌入单射得到所有 K 坐标为0。
+故 $\rho$ 为单射加法映射，而不是一般 K 线性映射。
+对 $c\in K^\times$，族 $\rho(\omega_j c b_i)$
+实线性无关：若以实系数 $t_{ji}$ 得零，
+逐位复原实虚部并乘 Xv，再除去非零 $\sigma_v(c)$，
+对每个 i 得 $\sum_j t_{ji}\sigma_v(\omega_j)=0$
+对全部 v。即使有实位，取共轭也覆盖全部复嵌入，
+由第629章嵌入矩阵非退化可知所有系数为0。
+这给出母格子 $\rho(\sum_i\mathcal O_K c b_i)$
+的离散性及其整数基。
+设 N 为有限生成整数环模，选择有限生成元，
+每个生成元在 b 中有有限 K 坐标。存在非零整数 y
+使所有坐标乘 y 后为代数整数：
+对每个代数数清其首一有理最小多项式的分母，
+再乘有限个所需整数即可。
+于是 $N\subseteq\sum_i\mathcal O_K y^{-1}b_i$，
+其像是离散母格子的子群，亦离散。
+进一步选 $e_1,\ldots,e_r\in N$ 为 KN 的 K 基，
+对 N 的有限生成元在 e 中再次清分母得 $z\ne0$，
+\[
+ \sum_i\mathcal O_K e_i\subseteq N
+ \subseteq\sum_i\mathcal O_K z^{-1}e_i.
+\]
+两侧均为自由整数模秩 dr，因为 $\omega_j e_i$
+是整数基，域上线性无关保证唯一展开。
+右侧有限生成的整数子群亦有限生成，
+中间整数秩由包含的两侧夹逼为 dr。
+$\rho$ 单射保持该秩，故
+$rk_{\mathbb Z}\rho(N)=[K:\mathbb Q]rk_K N$。
+r=0 时 N=0。由第630章 covol 正，
+判别式非零与正数实幂得实际 ht>0。
+整个证明不假设 N 本身有整数环基；
+非主理想类等非自由情形已由夹逼覆盖。
+
+\chapter{无穷位投影的精确实现与全局正交分解}
+\label{ch:place-projection-exact-632}
+固定 PlaceSplit.lean 的 prj_realize_comb、prj_mem_span、
+split_eq。令全复数域 K 的无穷位集合 P，
+$E=\bigoplus_{v\in P}\mathbb C^\iota$ 作为实欧氏空间。
+写 $f_v(x)=X_v^{-1}\sigma_v([x]_b)$，
+$W=\operatorname{span}_{\mathbb R}\rho(N)$。
+坐标投影 $P_v:E\to E_v$ 保留 v 位而令其余位为0。
+单凭 W 在每个位的投影维数，不能推出 W
+被各坐标投影保持；例如对角直线不被单坐标投影保持。
+应用第629章，对目标元组 $(\delta_{uv})_u$
+取实系数 $r_j$，满足
+$\sum_j r_j\sigma_u(\omega_j)=\delta_{uv}$。
+对于 $x\in N$，有 $\omega_jx\in N$，
+且 $f_u(\omega_jx)=\sigma_u(\omega_j)f_u(x)$，
+故在全部坐标逐项验证
+\[
+ P_v\rho(x)=\sum_j r_j\rho(\omega_jx)\in W.
+\]
+利用线性性将结论延伸到 W 的全部实线性组合。
+因此对任意 $w\in W$，
+$w=\sum_vP_vw$ 且每项属于 $W\cap E_v$。
+反向包含显然，不同块的支持不交，互相正交，
+故
+\[
+ W=\bigoplus_{v\in P}^{\perp}(W\cap E_v).
+\]
+源 split_eq 写为子模的上确界，正交性由
+placePart 的零坐标定义直接得到。
+特别注意投影只需保持实张成空间 W，
+不要求 $P_v\rho(x)$ 仍属于整数格子 $\rho(N)$；
+这一区别决定余体积公式中使用的是实包分解，
+而非声称整数格子能按无穷位直接分裂。
+
+\chapter{单一位实包的复线性闭合及块维数}
+\label{ch:place-piece-real-complex-633}
+固定 PlaceSplit.lean 的 span_real_eq_complex、
+finrank_span_complex、piece_eq_map、finrank_piece。
+记 $U_v=\operatorname{span}_{\mathbb R}f_v(N)$。
+对任意 $\alpha\in\mathcal O_K$，
+乘 $\sigma_v(\alpha)$ 保持 Uv，
+因为在生成元上 $f_v(\alpha x)=\sigma_v(\alpha)f_v(x)$。
+由第629章对固定 v 的目标 z 选择系数，
+任意 $z\in\mathbb C$ 是 $\sigma_v(\omega_j)$ 的
+实线性组合，故乘 z 亦保持 Uv。
+从而 $U_v$ 实际是复线性空间，且
+$U_v=\operatorname{span}_{\mathbb C}f_v(N)$
+作为集合相等。第615章已证明，取 KN 的 K 基，
+经域嵌入非零子式不消失，再经 Xv 的可逆变换，
+得 $\dim_\mathbb C U_v=r$。
+所以 $\dim_\mathbb R U_v=2r$。
+定义 $\psi_v:\mathbb C^\iota\to E$ 为只在 v 位
+插入相应实虚坐标的实线性单射。
+对于 w∈W∩Ev，$w=P_vw$；把 w 展为 $\rho(N)$
+的有限实组合，投影后即在 $\psi_v(U_v)$ 中。
+反向，对于任意 $f_v(x)$，有
+$\psi_v(f_v(x))=P_v\rho(x)\in W\cap E_v$，
+再延伸至实包。故
+$W\cap E_v=\psi_v(U_v)$。
+因此
+\[
+ \dim_\mathbb R(W\cap E_v)=2r,\qquad
+ \dim_\mathbb R W=2pr.
+\]
+这完整补足 PlaceSplit 及第628章需要的分块维数，
+并与第631章整数秩一致。
+不需要每个 f_v 的整数像离散，
+单一位的整数像可能稠密。
+
+\chapter{一般分块线性算子的 Gram 行列式界}
+\label{ch:gram-block-determinant-634}
+固定 DefsPl.lean 的 GramBlock 与 GramBlock.lean
+的 gram_block_determinant。
+设 $E,E'$ 为有限维实内积空间，
+$E_v,E'_v$ 分别为两两正交子空间；
+$W=\bigoplus_v(W\cap E_v)$。
+设 T 线性，$T(E_v)\subset E'_v$，
+且 $\|Tx\|\le c_v\|x\|$ 对所有 x∈Ev，
+$c_v\ge0$。记 $k_v=\dim(W\cap E_v)$。
+选择每块的正交归一基 $f_{vi}$，合并为 W 的正交归一基 f。
+任意 W 的基 u 可写成 $u=fM$，M 可逆，
+双线性展开得
+$G(u)=M^{\mathsf T}G(f)M=M^{\mathsf T}M$，
+$G(Tu)=M^{\mathsf T}G(Tf)M$。
+因此只需控制 $\det G(Tf)$。
+该 Gram 按块对角，因为不同块的像正交。
+若某个 $k_v>0$ 且 $c_v=0$，该块所有像为0，
+故总 Gram 行列式为0，右侧乘积亦为0。
+若 $k_v=0$，该块贡献空积1，包括 $c_v=0$，
+无须计算 $c_v^{-1}$。
+其余有正 c 的块，归一化 $g_{vi}=c_v^{-1}Tf_{vi}$，
+对任意实系数 a，
+$\|\sum_i a_i g_{vi}\|^2\le\sum_i a_i^2$。
+Gram 为半正定，全部特征值落在 [0,1]，
+故行列式≤1。还原因子，得
+\[
+ \det G(Tu)\le
+ \left(\prod_v c_v^{2k_v}\right)\det G(u).
+\]
+若每个位内有精确内积缩放
+$\langle Tx,Ty\rangle=c_v^2\langle x,y\rangle$，
+则正交基的像 Gram 对角元素为 $c_v^2$，
+上式取等；即使 c=0 也成立。
+源采用全体归一化基与正交平方和，等价于逐块证法。
+这补足第628章 GramBlock；不要将逐基向量的
+长度上界误当作任意线性组合的算子范数界。
+
+\chapter{Minkowski 余体积、归一化高度与统一斜率上界}
+\label{ch:minkowski-height-slope-635}
+固定 StatementPl.lean 的 ht、size、muDef、
+以及 SlopesBdd.lean 的 slopesBdd_of。
+对全复数域 K 的整数基嵌入矩阵 A，
+将每对共轭复行替换为实部和虚部行：
+变换矩阵每块为
+$\frac12\begin{pmatrix}1&1\\-i&i\end{pmatrix}$，
+其行列式模为1/2。因此未乘 $\sqrt2$ 的
+Minkowski 实坐标矩阵行列式模为
+$2^{-p}\sqrt{|\operatorname{disc}K|}$。
+这给 $\operatorname{covol}\rho(\mathcal O_K)$ 的标准值
+（K 为一维 K 空间且框架为恒等时）。
+对自由整数环模 $\sum_i\mathcal O_K e_i$，
+若 e 在 K 上独立，每个复位向量矩阵 Fv 的
+Hermitian Gram 为 $G_v=F_v^*F_v$，正定。
+复映射到像的实 Jacobian 为 $\det G_v$：
+在复正交基中奇异值 $s_i>0$ 各在实化后出现两次，
+故体积乘 $\prod_i s_i^2$。
+由全局正交块分解及整数基映射，得到
+\[
+ \operatorname{covol}\rho(\sum_i\mathcal O_K e_i)
+ =2^{-pr}|\operatorname{disc}K|^{r/2}\prod_v\det G_v .
+\]
+此处为标准 Hermitian Gram 的纸面公式，
+实际 gramPl 与 majAt 的识别及 HtGram 源证明另审。
+实际 ht 定义乘 $2^{pr}|\operatorname{disc}K|^{-r/2}$，
+恰消去数域因子。对一般有限生成 N，r>0 时，
+$\mu= -\log(\operatorname{covol}\rho N)/(2pr)$。
+直接取对数得到
+$\mu^{def}=2\mu-\log2+\log|\operatorname{disc}K|/(2p)
+=-\log(ht)/(pr)$。
+r=0 时 ht=1，不将该商公式作非零秩运算。
+另补 slopesBdd：母格子整数基映射
+$S:\mathbb R^n\to W$ 可逆，取 $C>0$ 使
+$\|a\|\le C\|Sa\|$。非零子格子 N 的整数坐标
+列矩阵 M 有满列秩 k，$\det(M^{\mathsf T}M)$
+是正整数，故坐标余体积至少1。
+由有界映射体积引理应用 S 的逆，
+$1\le\operatorname{covol}_{coord}N\le C^k\operatorname{covol}N$，
+所以 $\deg N/k\le\log C$。
+这给 MuChar 源所需的直接统一斜率上界，
+不依赖 RatioMax 已经取到最大值。
+
+\chapter{Bessel 恒等式的真实行列字典与核代表}
+\label{ch:bessel-kernel-join-636}
+固定 LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/
+KerJoinS.lean 及 GlobalSchurBounds/MainSup.lean。
+实际 exists_Q_iota 假定 $\iota(V_0)=EE$，
+令 $U=V_0\cap\ker\iota$、$Q=V_0\cap U^\perp$。
+任取 x∈EE，选 $p\in V_0$ 且 $\iota p=x$，
+令 $q=p-P_Up$。投影在 U 中，故 q∈V0；
+正交投影性质给 q∈U^\perp，且 $\iota q=x$。
+因此可以用 Q 中真实代表；若再有 $q_1,q_2\in Q$
+且像相同，则差在 U∩U^\perp=0，故代表唯一。
+源 besselId_of_joins 使用存在见证与 sec_iota，
+而非自行选择任意与 sec 无关的代表。
+KerSide 给同一全局等距自同构 V，
+每个 u 的非零标量 $a_u$、等距 $U_u$，
+对 $F\in V_0$ 及满足列字典的 T 有
+$perCol(u,\phi,F)=a_u\,perU(u,rowL(V\iota F),T)$。
+实际 kerJoinS_of_parts 还需七个 PoincareSeriesHypotheses：
+IsReps、InHH、IFinite、PhWellDef、PhProps、
+FoldOK、以及真实基本域条件。
+BesselUnfold 在这七项下提供可积性及
+$\langle star f,PuFun(T)\rangle=perU(f,T)$。
+代回 KerSide 即得 KerJoinS；不能由形式内积相等
+反向推出积分绝对可积、折叠或真实基本域存在。
+列字典方面 colJoinS_of_pin 需 ColDictInto、ColDictBij
+及 hpin：$I.eCu$ 与列字典逆及真实 $s_Cu$ 相容。
+取 W 为恒等，利用逆映射复合恒等与 subtype.val
+得到 ColJoinS。一般 ColJoinS 则允许等距 W_u，
+并给 $colDictL(colS(W_u\psi))=eMu(\psi)$。
+因此在 KerJoinS 中取 $\psi=U_u\phi$，
+$T=colS(W_uU_u\phi)$，满足同一列条件。
+行字典 hRow 把 $I.eHH(sEE F)$ 识别为
+$conjHH(jF)$；besS_conc 由等距保内积及 I.Pu_eq
+给实际 besS 的表达。再用 BuDefQ、sec_iota，
+得到
+$Bu_u(\phi,x)=a_u\,besS_u(W_uU_u\phi,Vx)$。
+实际输出 adm13，复合顺序为 U.trans W，
+即先 U 后 W；非零 a 与全局 V 保持不变。
+MainSup 中 BesselId D 定义等价于 BuRational 与 TR_at；
+TRF、SBF 由 LinkDIV 的真实字段投影，共用原阈值。
+所以不能把 adm13 的核恒等式单独当作全部 BesselId。
+另需 BuRational 及实际 TR_at 的字段核对。
+本批未证明 KerSide、BesselUnfold、真实行列字典、
+GoodOp、分歧秩公式、CutUp/adm2 等算术几何供给。
+第211章等秩反例完整传递依赖隔离未完成。
+未重读原 PDF，未独立 Lean kernel replay、公理审计
+或 XeLaTeX 编译；GRH 尚未独立证明。

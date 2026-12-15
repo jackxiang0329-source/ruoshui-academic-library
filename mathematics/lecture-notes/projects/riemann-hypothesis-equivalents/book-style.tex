@@ -1,0 +1,65 @@
+% Preserve ElegantBook's original blue chapter, text, heading and page styles.
+\definecolor{RHCoverBlue}{HTML}{193A62}
+\definecolor{RHCoverIvory}{HTML}{F8F6F0}
+\definecolor{RHCoverGold}{HTML}{B99A62}
+\definecolor{RHCoverLine}{HTML}{A7B6C7}
+\setlength{\headheight}{22pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\color{structurecolor}\small\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\setcounter{secnumdepth}{1}
+\renewcommand{\thesection}{}
+\renewcommand{\theHsection}{\theHchapter.\arabic{section}}
+\setcounter{tocdepth}{1}
+\titleformat{\section}[hang]{\Large\bfseries\color{structurecolor}}{}{0pt}{\filright}
+\setlength{\cftchapnumwidth}{5em}
+\setlength{\cftsecnumwidth}{0pt}
+\setlength{\cftsecindent}{1.5em}
+% A plain statement, without a coloured background or frame.
+\newenvironment{rhstatement}{\par\medskip\noindent\ignorespaces}{\par\medskip}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=structurecolor,
+  citecolor=structurecolor,urlcolor=structurecolor,
+  pdftitle={黎曼猜想的100个等价形式},
+  pdfauthor={三千弱水杂谈},pdfsubject={解析数论与黎曼猜想}}
+% Typographic monograph cover, drawn entirely in TikZ; no external artwork.
+\newcommand{\rhcover}{%
+  \hypersetup{pageanchor=false}%
+  \begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[RHCoverIvory] (current page.south west) rectangle (current page.north east);
+    \fill[RHCoverBlue] (current page.south west) rectangle ([xshift=7mm]current page.north west);
+    \fill[RHCoverBlue] (current page.south west) rectangle ([yshift=90mm]current page.south east);
+    \draw[RHCoverGold,line width=.8pt] ([yshift=90mm]current page.south west) -- ([yshift=90mm]current page.south east);
+    \draw[RHCoverGold,line width=.8pt] ([xshift=-15mm,yshift=-40mm]current page.north) -- ++(30mm,0);
+    \node[anchor=north,text=RHCoverBlue,font=\rmfamily\bfseries\fontsize{35}{46}\selectfont,inner sep=0pt]
+       at ([yshift=-65mm]current page.north) {黎曼猜想的};
+    \node[anchor=north,text=RHCoverBlue,font=\rmfamily\bfseries\fontsize{39}{50}\selectfont,inner sep=0pt]
+       at ([yshift=-88mm]current page.north) {100个等价形式};
+    % Restrained symmetric geometric ornament, not a plot of zeta zeros.
+    \begin{scope}[shift={([yshift=45mm]current page.south)},x=1cm,y=1cm]
+      \clip (-10.5,-4.5) rectangle (10.5,4.5);
+      \draw[RHCoverLine,opacity=.28,line width=.35pt] (-8.5,0)--(8.5,0);
+      \draw[RHCoverGold,opacity=.9,line width=.65pt] (0,-3.2)--(0,3.2);
+      \foreach \r in {1.4,2.3,3.2}{
+        \draw[RHCoverLine,opacity=.30,line width=.45pt] (0,0) ellipse ({2.25*\r} and {\r});
+      }
+      \fill[RHCoverGold] (0,0) circle[radius=1.15pt];
+    \end{scope}
+    \node[anchor=south,text=RHCoverBlue,font=\rmfamily\fontsize{17}{24}\selectfont,inner sep=0pt]
+       at ([yshift=119mm]current page.south) {三千弱水杂谈};
+  \end{tikzpicture}
+  \null\vfill
+  \end{titlepage}
+}
+\newcommand{\rhunchapter}[1]{%
+  \chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+% Light neutral-grey watermark under content, enabled after the cover.
+\newcommand{\rhenablewatermark}{%
+  \AddToHook{shipout/background}[rh-watermark]{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[rotate=35,text=black!4!white,font=\sffamily\bfseries\fontsize{47}{56}\selectfont]
+        at (current page.center) {三千弱水杂谈};
+    \end{tikzpicture}%
+  }%
+}

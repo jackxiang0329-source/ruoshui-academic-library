@@ -1,0 +1,385 @@
+% Batch 86: sharp counts, corrected equal-rank assembly and analytic limit.
+\chapter{偶维二次型非零目标的精确点数误差}
+\label{ch:sharp-count-533}
+固定 LowRankSiegelDensities/SharpCount.lean。
+沿用第525章 $Q(x)=x^tBx/2$，$k$ 为奇特征有限域，
+$B$ 对称非退化，维数 $2M$，$M\ge1$。
+以 $\eta$ 为二次特征，约定 $\eta(0)=0$。
+方程 $y^2=u$ 的解数为 $1+\eta(u)$，包括 $u=0$。
+对 $a\ne0$，非平凡加性特征 $\psi$ 满足
+\[
+ S(a)=\sum_y\psi(ay^2)=\sum_u\eta(u)\psi(au).
+\]
+右侧省略的 $\sum_u\psi(au)$ 为0。
+令 $v=tu$，$t\ne0$，则 $S(ta)=\eta(t)S(a)$。
+非退化对称双线性型在奇特征可正交对角化：
+若全部自配对为0，极化给形式为0；选择非零自配对向量，
+取正交补并归纳。所有对角系数 $a_i$ 非零。
+于是 $G(t)=\prod_{i=1}^{2M}S(ta_i)
+=\eta(t)^{2M}G(1)=G(1)$。
+对 $s\ne0$，$\sum_{t\ne0}\psi(-ts)=-1$，
+第525章的正交公式精确给
+\[
+ qN_s=q^{2M}-G(1),\qquad
+ |N_s-q^{2M-1}|=q^{M-1}.
+\]
+源码 sharp 仅取不等式；上述等式在相同条件下成立。
+由左侧实数可知 $G(1)$ 实，且其模 $q^M$，
+故 $N_s=q^{2M-1}\pm q^{M-1}$，符号只依赖形式。
+$s=0$ 时和为 $q-1$，误差为 $(q-1)q^{M-1}$，
+不可把非零目标的强估计直接用于零目标。
+此章独立完成 SC.sum_sq_scale、gauss_const、sharp 的纸面机制。
+
+\chapter{单位目标精确密度与二元 Hermitian 边缘秩}
+\label{ch:binary-unit-density-534}
+固定 MassOneCounts/DensExact.lean、
+LowRankSiegelDensities/OneVecBinaryMassOf.lean、
+SiegelDensitiesLowAOf.lean。
+在第527章的局部域条件下，若目标 $s$ 为单位，
+$A\subset s+\mathfrak m$，则 $Q(x)\in A$ 强制 $x$ 原始：
+非原始 $x=\pi y$ 时 $Q(x)\in\pi^2\mathcal O$。
+每个残余解 $\bar x$ 非零，因此切片公式适用且无须删零点。
+将各残余类不交求和，得到
+\[
+ \lambda^{2M}\{x\in\mathcal O^{2M}:Q(x)\in A\}
+ =N_{\bar s}q^{-(2M-1)}\lambda(A).
+\]
+由第533章，密度 $D=N_{\bar s}q^{-(2M-1)}$
+满足精确误差 $|D-1|=q^{-M}$。
+实际 dens_unit 使用较松的 $2q^{-M}$，
+以 coreSharp、原始向量证明和非原始部分为空完成。
+经第528章 trace_form_coords、local_mass 的条件转换，
+环境秩 $M=2$ 的秩一 Hermitian 单位目标有
+$|m(s)(L)-1|\le2q^{-2}$。
+oneVecBinaryMass_of 以 SharpCount 为输入，取 $C=2$。
+one_vec_bound 对 $M\ge3$ 用第527章普通非零目标估计，
+对 $M=2$ 用上述单位目标估计。
+不能把 $M=2$ 的结论扩至所有非零整目标：
+当 $\operatorname{ord}s\ge1$ 时残余目标为零，
+第533章的强计数不再适用。
+mass_good_lt 对任意 $n<M$ 作第519章类型的块归纳，
+每次保持 $M-n$，每个分裂标量 $t\in F^\times$
+在几乎所有处为单位，故允许边缘秩 $M=n+1$。
+这是局部可和性，不代表整体 SWMeas 无条件成立；
+实际 swMeas_lt 还需 $n+2\le M$ 或全局 anisotropic，
+其中边缘秩使用 OneVecBinary 的整体公式。
+
+\chapter{秩一范数计数与残余商的精确识别}
+\label{ch:rank-one-norm-count-535}
+固定 MassOneCounts/CountGood.lean、SolCountOneOne.lean。
+设 $k$ 有 $q$ 元，$S_1$ 为好处残余二次代数。
+分裂情形 $S_1=k\times k$，共轭交换分量。
+对 $u\in k^\times$，方程 $xy=u$ 有 $q-1$ 解，
+因为 $x$ 可任选非零，$y=u/x$ 唯一。
+非分裂情形 $S_1=\mathbb F_{q^2}$，
+范数 $z^{q+1}$ 从循环群 $\mathbb F_{q^2}^\times$
+到 $k^\times$，像大小 $(q^2-1)/(q+1)=q-1$，
+核大小 $q+1$；每个非零目标恰有 $q+1$ 解。
+若 $j,t$ 为固定单位，$\bar j N(z)=\bar t$
+等价于非零范数目标 $\bar t/\bar j$。
+所以 $N=q-\varepsilon_v$，$\varepsilon_v=1$ 分裂、
+$-1$ 非分裂。
+源码 count_good 并非直接把坐标残余域视为二次代数：
+它用 residue_ring_structure、fixed_field_structure、
+trace_dual_at_place、五项 unramified_quadratic_condition、
+quadAt_of 及 card_unimodular_hermitian_reps_level_one。
+其中 hker 明确坐标模 $\pi$ 相等当且仅当
+$\phi(w)-\phi(w')\in(\varpi)$。
+一般地，设 $a:W\to A$、$\phi:W\to R$ 满射，
+$a(w)=a(w')\Leftrightarrow\phi(w)-\phi(w')\in I$。
+选 $a$ 的右逆 $s$，定义 $e(y)=[\phi(s(y))]$。
+上述等价给选择无关及单射，$\phi$ 满射给满射。
+若 $P_A(a(w))\Leftrightarrow P_R(\phi(w))$，
+则 $e$ 将 $P_A$ 的解集双射至 $P_R$ 解集在商中的像。
+这是 card_bridge。solCount_one_one 用矩阵唯一条目识别。
+真实 form_res 保证半迹二次型残余条件与 Hermitian
+范数条件一致；本章不假设任意基自动与整数环一致。
+由第534章精确密度 $D=N/q$，故 $c_vD=1$。
+尚未逐项重证五项非分歧条件及 form_res 的局部整数模型。
+
+\chapter{解析参数 Euler 极限的经典独立论证}
+\label{ch:lambda-limit-536}
+固定 SWMeasCAll.lean、SiegelWeilRankOneBaseCase.lean、
+PsiSide.lean 的定义与条件式结论。
+设 $E/F$ 为 CM 二次扩张，$q_v=Nv$，
+源码 $e_v=-1$ 若局部张量是域，否则 $+1$。
+在非分歧有限处，$e_v=\chi(v)$ 为二次 Artin 特征；
+在分歧处 $\chi(v)=0$，而源码 $e_v=-1$。
+故必须保留有限分歧修正。
+对实 $s>1$，因 $\sum_v q_v^{-s}<\infty$，
+$\prod_v(1-e_vq_v^{-s})$ 为正且无条件收敛。
+这里素理想范数级数由每个有理素数上方至多 $[F:\mathbb Q]$
+个素理想及 $q_v\ge p$ 得出。
+由经典 Dedekind zeta 的 Euler 因子分解（逐处核对），
+$\zeta_E(s)=\zeta_F(s)L(s,\chi)$：
+分裂处为 $(1-q^{-s})^{-2}$，惯性处为
+$(1-q^{-2s})^{-1}$，分歧处为 $(1-q^{-s})^{-1}$。
+因此
+\[
+ P(s)=\prod_v(1-e_vq_v^{-s})
+ =\frac{\zeta_F(s)}{\zeta_E(s)}
+ \prod_{v\ {\rm ram}}(1+q_v^{-s}).
+\]
+更一般若 $e_v$ 仅在有限集合与 $\chi(v)$ 不同，
+修正为 $\prod(1-e_vq_v^{-s})/(1-\chi(v)q_v^{-s})$。
+使用经典解析类数公式/简单极点定理：
+$\lim_{s\downarrow1}(s-1)\zeta_K(s)=\rho_K>0$
+对任意数域 $K$ 成立。
+这是独立标准定理输入，不依赖 RH 或 GRH，
+本章未重证该标准定理，也未声称已定位源 Lean 中的实现。
+于是
+\[
+ \Lambda=\lim_{s\downarrow1}P(s)
+ =\frac{\rho_F}{\rho_E}\prod_{v\ {\rm ram}}(1+q_v^{-1})>0.
+\]
+此式只在正确识别源码 $eSp$ 的局部域/分裂条件后适用；
+有限分歧因子不可遗漏。$s>1$ 的极限不是 $s=1$
+处有限子集网的乘积极限，第211章反例不矛盾。
+源 lamLim_nonneg 与 unique 仅给存在条件下的性质，
+exists_half_lamLim 在不存在时选择0；
+Cnt 的量词同样不保证存在。
+上述经典论证补足一个纸面存在性途径，
+不等于已经将该途径接入源 Lean 的真实常量依赖。
+
+\chapter{Euler 测度为零的精确判据与不表示分支}
+\label{ch:euler-zero-537}
+固定 AdelicAnalysis/EulerProductMeasureZero.lean、
+SiegelDensities/NotRep.lean。
+设 $I$ 具有 IsEulerProd 数据 $(c,m_\infty,m_v)$，
+$a_v=m_v(L_v)<\infty$ 且 $\sum|a_v-1|<\infty$。
+对足够大的有限 $S$，取纯函数恒1，
+\[
+ I(\operatorname{intOff} S)=
+ c\,m_\infty(X_\infty)\prod_{v\in S}m_v(X_v)
+ \prod_{v\notin S}a_v .
+\]
+若 $I=0$ 且所有局部测度非零、$c>0$，
+扩大 $S$ 含所有 $|a_v-1|\ge1/2$ 的坏处，
+尾部乘积严格正且有限（第520章）。
+非零测度的全空间质量严格正，有限乘积亦非零；
+扩展非负实数中即使部分为无穷也不会为0，
+矛盾。故 $I=0$ 推出 $c=0$ 或某局部测度为零。
+反过来若某局部测度为零，扩大 $S$ 含该处，
+所有足够大的 intOff 集测度为0。
+数域可数，其整数环 Noetherian，理想均有限生成，
+故有限处集合可数，其有限子集亦可数。
+每个 adele 仅有限处不整，故这些 intOff 构成可数覆盖，
+$I(X)=0$，即 $I=0$。同理 $c=0$ 也给零。
+此外若给定局部有限质量及绝对可和性，存在零局部测度，
+则任意 $c$ 均给零测度的 Euler 数据：
+选择坏处集合含该处，所有纯函数公式两边均零。
+源 notRepC_of 先由全局不表示 $t$ 得 rank-one 球面空，
+one_vec_sw 给该球面的 Euler 常数1。
+由零判据必有局部秩一测度为零。
+fibre_zero_of_one 将零传至整块目标；
+这是实质局部支持定理，不从一般测度投影自动推出。
+全秩球面也因首向量不表示 $t$ 为空。
+MassCAll 给修正质量有限及可和，故可用上述零构造
+选择 $c=\operatorname{halfLam}$，满足条件式极限等式。
+未重证 one_vec_sw 和 fibre_zero_of_one。
+
+\chapter{等秩全局因子的半值及极限消去}
+\label{ch:base-one-limit-cancel-538}
+固定 SiegelWeilRankOneBaseCase.lean、
+CountingFormulaOfComponents.lean、PsiSide.lean。
+实际 baseOne_of_parts 接受 Prop1、Simil、Hasse、Cnt。
+Prop1 给每个非零标量 $\beta$ 的 Euler 常数 $c_\beta$。
+若有局部零测度，第537章允许替换为 halfLam。
+否则 Hasse 给全局球面非空。
+对任意非零 $\beta'$，若其球面非空，
+Simil 将相同常数 $c$ 运输过去；
+若球面空，Hasse 的逆否命题给局部零，
+零测度构造也可用同一常数。
+故 $c$ 同时适用于所有非零目标，才可调用 Cnt。
+实际 cnt_of 以 Tate、PsiSide、Ratio、HEx、TestEx、
+Dens、LSide、ThetaId 八个输入构造。
+HEx 给范数与主 idele 生成的开子群指数2。
+选择测试函数体积 $V_0$ 严格正有限，
+Tate 给正有限常数 $V$。
+Ratio 给 $P_S(s)a(s)=b(s)$，
+其中 $P_S$ 为有限坏处外 Euler 乘积。
+若 $P(s)\to\Lambda$，因有限集因子连续且在1非零，
+$P_S(s)\to\Lambda\,p_c$，$p_c=\prod_{v\in S}c_v>0$。
+真实两支渐近给
+\[
+ (s-1)\kappa a(s)\to V_0V/2,\quad
+ (s-1)b(s)\to p_cV_0V.
+\]
+以第一式乘 $P_S(s)$，第二式乘 $\kappa$，
+利用 Ratio 与极限唯一性，得
+$(\Lambda p_c)(V_0V/2)=\kappa p_cV_0V$。
+在扩展非负实数中，所有被消去因子正且有限，
+$\Lambda$ 有限，故不存在 $0\cdot\infty$ 的连续性问题。
+于是 $\kappa=\Lambda/2$。这恢复 limit_cancel；
+并不需要先假定 $\Lambda\ne0$。
+指数2来自 HEx 及 Tate 的实际输入，
+不能仅凭二次扩张自动推出该渐近式。
+第536章可独立提供 $\Lambda>0$，
+但 Tate/PsiSide/Ratio/LSide/ThetaId 的实质渐近尚待核验。
+
+\chapter{等秩块测度组装及 DensEq 的归一化}
+\label{ch:corrected-global-bridge-539}
+固定 SiegelDensities/SmulIndicatorMass.lean、Bridge.lean。
+stepC_of 在环境 $\operatorname{diag}(t,J)$、目标
+$\operatorname{diag}(t,T)$ 上使用 OneVecBinary 和 MassCAll。
+低秩等秩数据已有常数 $\kappa$ 与修正测度 $c_vm'_v$；
+秩一球面有未修正常数1。
+实际 local_density_block_one_product 取非负纯函数，
+构造 $\Psi_\infty,\Psi_v$；
+有限处输入为 $c_v\phi_v$，使秩一内层积分识别为
+对 $c_vm'_v$ 的积分，而非对 $c_vm_{1v}$ 再修正一次。
+设标量乘法 Haar 因子为 $r_\infty,r_v$，
+其有限坏处外为1，$r_\infty\prod_{v\in S}r_v=1$。
+局部公式给整体有限部分比例
+$(r_\infty\prod_{v\in S}r_v)^M=1$。
+尾部质量为修正低秩质量与未修正秩一质量之积。
+两族绝对偏离1可和，有限乘积连续性给尾积拆分。
+theta_hypothesis_c 与
+lintegral_thetaMeas_block_one_eq_rank_one 将全局非负积分
+化为低秩常数乘秩一积分，故组装得到相同 $\kappa$。
+这里保留实际 theta 分解及局部密度 product 公式，
+不能从尾积等式反推整体积分。
+Bridge.densEq_of_C 再选择标准与自对偶 Haar，
+其环境/目标比例为 $a_\infty,a_v$，
+满足 $a_\infty\prod_v a_v=1$。
+局部密度 $g_v(S)=a_v\int\Phi_v\,dm_v$，
+无穷处同样。修正密度
+$g_v(S)/(1-e_v/q_v)=c_vg_v(S)$ 可乘。
+将全局 $\kappa$ 吸收进无穷处测度，
+使用 euler_int_integrable、mean_value_integrable
+和第520章重标度等式，得
+\[
+ {\rm mean}(\Theta)=\frac{\Lambda}{2}g_\infty(T)
+ \prod_v\frac{g_v(T)}{1-e_v/q_v}.
+\]
+等式在实际 DensEq 量词中仍以 IsLamLim $\Lambda$ 为前提。
+第536章为该前提提供独立经典路径；未完成正式连接。
+注意此处仍限制非退化等秩目标及全局 anisotropic，
+并保留无穷处 Schwartz 密度与可积性。
+不将该公式误用于任意奇异目标或一般未经修正 Euler 乘积。
+
+\chapter{VWin 计数的定量拼合与未闭合依赖}
+\label{ch:vwin-count-assembly-540}
+本章统一源 \texttt{Counts.lean}、\texttt{SumBack.lean}、
+\texttt{SumOut.lean}、\texttt{FinalLe.lean}、\texttt{PointArith.lean}
+的组合步骤，明确区分算术计数前件与有限求和结论。
+固定本原字符 $\chi$，主机层 $N$，整数 $t\ge2$，记 $W=Nt$。
+每个素数 $l$ 的系数环选有足够单位根的有限 DVR 扩张，
+记分歧指数 $E_l>0$，字符长度 $f_{l,e,\psi}=Vlen(\psi,e)$，
+其有限时正规化值 $v_{l,e,\psi}=f_{l,e,\psi}/E_l$。
+层指标为 $1\le e<t$；$B_\chi$ 是固定字符的有限坏素数集合。
+源 \texttt{CountShape} 的 \texttt{VLe} 同时要求长度有限及
+$\log l\,v_{l,e,\psi}\le(lNe)^C$，并非无权重的计数。
+\section{正规化与无穷长度的排除}
+\begin{lemma}\label{lem:hv-sumback-540}
+设 $E\in\mathbb N_{>0}$，有限集 $T_e\subset T_0$，
+$f_{e,i},a_e\in\mathbb N\cup\{\infty\}$，$b_e\in\mathbb N$。
+若每个 $f_{e,i}$（$i\in T_e$）有限，且
+\[
+ E a_e\le\sum_{i\in T_e}(f_{e,i}+E b_e),
+\]
+则所有 $a_e$ 有限，而且
+\[
+ \sum_{1\le e<t}a_e\le
+ \sum_{1\le e<t}\sum_{i\in T_e} f_{e,i}/E
+ +|T_0|\sum_{1\le e<t}b_e.
+\]
+\end{lemma}
+\begin{proof}
+右侧的逐层和是有限自然数。因 $E>0$，若 $a_e=\infty$，
+则左侧为无穷，矛盾。此后才将长度视为自然数并嵌入实数。
+逐层除以 $E$，得到 $a_e\le\sum_{i\in T_e} f_{e,i}/E+|T_e|b_e$。
+再用 $b_e\ge0$、$|T_e|\le|T_0|$，对有限层求和即得。
+\end{proof}
+这是源 \texttt{Chr.sumBack} 的纸面形式；$E_l$ 有限且正来自 DVR 性质。
+不能用 $\infty$ 的 toNat 约定代替有限性证明。
+\section{外部素数：零损失的层总量}
+取有限素数集 $S$，每个 $l\in S$ 为奇素数且 $l\notin B_\chi$。
+假设源分类定理、\texttt{bchiFacts}、\texttt{redPrime} 以及
+CountI、CountZ、CountII、CountIII 的原始前件成立。
+非 CaseI 的每个素数满足 $l\le2t$，其每个字符属 Z、II、III 之一。
+记 $K=\max(C_Z,C_2,C_3)$，$W\ge2$，则
+$1\le lNe\le2Nt^2\le W^3$，故每个字符的加权值至多 $W^{3K}$。
+先由各计数前件（CaseI 使用单元素素数集）保证所有长度有限。
+逐层 CaseI 的总权由 CountI 控制为 $W^{C_1}$；其余素数至多 $2t$ 个，
+每层字符至多 $N$ 个，因此总权至多 $2W W^{3K}$。
+由 \texttt{redPrime} 的逐层不等式（需要 $l\nmid H.index$）及
+引理\ref{lem:hv-sumback-540} 取 $b_e=0$，再交换两个有限求和，得
+\[
+ \sum_{l\in S}\log l\sum_{1\le e<t}plusLen_l(e)
+ \le t(W^{C_1}+2W^{3K+1})\le W^{C_1+3K+4}.
+\]
+最后利用 $t\le W$，两项合计至多 $3W^{C_1+3K+2}$，以及 $3\le W^2$。
+这给 SumOut 的指数，不额外乘一次 $\log l$，亦不将逐层字符有限性
+误作整个任意素数集的统一界。
+\section{内部素数：跨层去重与降系数损失}
+固定 $l\in B_\chi$ 和塔层参数 $j$。设 $W=Nt\ge3$，$l\le N$，
+$q_0=\chi.N\le N$（不是辅助素数 $q_1$），$B\ge0$ 为 LayerLe 的界。
+令 $T_e$ 为源 $h.X(c,e)$，$O$ 为所有层出现的奇阶 $\chi_P$ 字符的并集。
+源 \texttt{hostOdd} 及 \texttt{xCard} 给 $|O|\le q_0$，
+$|T_e|\le N$ 以及 $|T_0\cup T_1|\le N$，此处 $T_0,T_1$ 指偶、奇两层。
+奇偶条件 $\psi(-1)=(-1)^e$ 使每层包含于该二层并集。
+假设 CountII、CountV、CountVs、CountIV、分类、\texttt{redAll}、\texttt{lossLe}
+及其全部前件成立。CountV 与 CountVs 分别对应
+$R_1(l,\psi)\le2^{c_2(\psi)}$ 与严格反向不等式，不能遗漏后者。
+CountIV 给 $O$ 中每个字符全层的正规化总和 $\le B+W^{C_4}$，且有限性。
+其余各项由 CountII、V 或 Vs 给有限性及加权界
+$\log l\,v_{l,e,\psi}\le W^{2K}$，$K=\max(C_2,C_5,C_6)$，
+因为 $1\le lNe\le W^2$。因此所有实际出现项有限。
+\begin{lemma}\label{lem:hv-inside-540}
+在上述条件下，对该内部素数的所有层，
+\[
+ \log l\sum_{1\le e<t}plusLen_l(e)\le W^C+CB,
+ \qquad C=C_4+2K+9+lq_0.
+\]
+并且所有 $plusLen_l(e)$ 有限。
+\end{lemma}
+\begin{proof}
+记 $L=\log l\ge0$。先分 $T_e\cap O$ 与 $T_e\setminus O$。
+因正规化值非负，对第一支扩大到整个 $O$，再交换层与字符和；
+第二支至多 $tN$ 项，各加权值至多 $W^{2K}$。
+所以
+\[
+ L\sum_e\sum_{\psi\in T_e}v_{l,e,\psi}
+ \le Lq_0(B+W^{C_4})+W^{2K+1}.
+\]
+这是源 \texttt{sum\_split}；奇阶字符只使用一次全层预算，
+不重复乘 $t$，且不必对 $O$ 之外的字符假定全层统一有限集。
+源 \texttt{redAll} 的逐层损失是 $b_e=lossAll(l,N,H.index,e)$，
+由 lossLe 得 $b_e\le(Ne)^6\le W^6$。
+引理\ref{lem:hv-sumback-540} 取共同集为偶、奇层并集，
+其大小至多 $N$，遂给所有 $plusLen$ 有限，且附加总权至多
+$LN t W^6=LW^7\le W^8$（$L\le l\le W$）。
+合并三项：$Lq_0 B\le CB$，$Lq_0W^{C_4}\le W^{C_4+2}$。
+由于 $C-1\ge\max(C_4+2,2K+1,8)$ 且 $W\ge3$，
+三项多项式和至多 $3W^{C-1}\le W^C$，即证。
+\end{proof}
+这里 $C$ 只依赖固定 $\chi,l,j$ 及前置计数常数，不依赖后选主机、
+系数数据、$t$ 或 $B$。这精确恢复 \texttt{FinalLe.sumIn} 的指数；
+特别没有将坏处的乘法系数误写为随辅助素数增长的量。
+\section{有限坏处拼合及深层依赖}
+对固定层函数 $j(l)$ 及固定 $\chi$，令 $D=\sum_{l\in B_\chi}C_l$，
+$k_0=|B_\chi|$。好处界为 $W^{C_0}$，坏处每项至多 $W^D+DB$。
+对任意有限素数集，若其中坏处数为 $k\le k_0$，则
+\[
+ k(W^D+DB)+W^{C_0}\le W^A+AB,
+ \quad A=C_0+D+k_0+k_0D,
+\]
+因为 $k_0+1\le2^{k_0}\le W^{k_0}$、$kD\le k_0D$。
+有限性可对单元素素数集分别应用上述两支获得。
+这正是 \texttt{point\_arith} 的组合；全称量词覆盖任意代数闭包、
+局部数据和有限奇素数集，不是只针对一个选定系数域。
+
+实际 \texttt{HV.Core.of\_four\_alt} 除 I、II、III、V 四计数外，
+还使用 Poitou--Tate 对偶、局部有限性与局部对偶、LemmaK、
+Ferrero--Washington、CountZ（来自 PropZ）及 ThmBcFree。
+\texttt{pointHV\_of\_counts} 内部另外调用 CountVs 和 CountIV；
+\texttt{thmHV\_of\_counts} 由 PointHV 得 ThmHV，
+再与 ThmBab 组合为 JointWin 401，最后加 ThmBcFree 才得 VWin。
+CountI 的实际来源为 \texttt{U3.countI (U3.corGK ...)}，
+依赖 KatoTwoW、刚性、模形式与非分歧系数等接口（第542章）。
+CountV 的实际来源包含 \texttt{abstract\_count}、\texttt{vlen\_le}、
+局部及全局 Euler 特征、归一化 Poitou--Tate、HostRigid 和 HostNumber。
+这些尚未由本章证明；\texttt{redPrime}、\texttt{redAll} 的上游下降定理，
+以及各分类、塔界、系数域存在性的证明也仍须独立核验。
+本章只闭合明示前提下的有限层求和及误差拼合，不证明 VWin 或 GRH。

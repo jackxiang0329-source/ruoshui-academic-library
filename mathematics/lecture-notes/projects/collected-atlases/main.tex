@@ -1,0 +1,158 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4,fontset=none,oneside,openany]{ctexbook}
+\usepackage[left=24mm,right=24mm,top=22mm,bottom=21mm,headsep=4mm,footskip=10mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,tikz,pgfplots,graphicx,adjustbox,needspace,booktabs,tabularx,fancyhdr,tocloft,multicol}
+\usetikzlibrary{calc,arrows.meta,positioning,decorations.markings}
+\pgfplotsset{compat=1.18}
+\IfFontExistsTF{TeX Gyre Pagella}{\setmainfont{TeX Gyre Pagella}}{\setmainfont{Latin Modern Roman}}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont[AutoFakeBold=2]{Noto Serif CJK SC}
+  \setCJKsansfont[AutoFakeBold=2]{Noto Sans CJK SC}
+  \setCJKmonofont{Noto Sans Mono CJK SC}
+}{%
+  \setCJKmainfont[AutoFakeBold=2]{FandolSong-Regular}
+  \setCJKsansfont[AutoFakeBold=2]{FandolHei-Regular}
+  \setCJKmonofont{FandolFang-Regular}
+}
+\definecolor{bookInk}{HTML}{142825}
+\definecolor{bookPine}{HTML}{125956}
+\definecolor{bookMuted}{HTML}{456462}
+\definecolor{bookLight}{HTML}{A9BEB8}
+\definecolor{bookGold}{HTML}{E6B477}
+\definecolor{bookPaper}{HTML}{F6F0E3}
+\definecolor{bookNavy}{HTML}{102825}
+\definecolor{bookSea}{HTML}{74B8AF}
+\usepackage[unicode,colorlinks,linkcolor=bookPine,urlcolor=bookPine,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={数学千图：从数与形到模型},pdfauthor={三千弱水},pdfsubject={百图系列总合订本，十一专题与一千一百幅 TikZ 图}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{0}
+\hypersetup{bookmarksdepth=1}
+\makeatletter
+\def\theHchapter{\arabic{part}.\arabic{chapter}}
+\def\theHsection{\theHchapter.\arabic{section}}
+\makeatother
+\ctexset{
+  chapter={name={第,章},number=\chinese{chapter},format=\raggedright\sffamily\bfseries\color{bookPine}\zihao{3},
+    beforeskip=5pt,afterskip=17pt,aftername=\quad,pagestyle=atlas},
+  section={format=\raggedright\sffamily\bfseries\color{bookInk}\zihao{-4},
+    beforeskip=13pt,afterskip=4pt,aftername=\quad}
+}
+\newcommand{\AtlasTitle}{数学千图}
+\newcommand{\AtlasSubtitle}{从数与形到模型}
+\newcommand{\AtlasCurrent}{}
+\newcommand{\AtlasRunning}{三千弱水 \quad 数学千图}
+\newcommand{\AtlasWatermark}{公众号：三千弱水杂谈}
+\fancypagestyle{atlas}{
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\sffamily\color{bookMuted}\AtlasRunning}
+  \fancyhead[R]{\footnotesize\sffamily\color{bookMuted}\AtlasCurrent}
+  \fancyfoot[L]{\footnotesize\sffamily\color{bookMuted!78}\AtlasWatermark}
+  \fancyfoot[R]{\small\color{bookPine}\thepage}
+  \renewcommand{\headrulewidth}{0.25pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[L]{\footnotesize\sffamily\color{bookMuted!78}\AtlasWatermark}
+  \fancyfoot[R]{\small\color{bookPine}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+\pagestyle{atlas}
+\renewcommand{\contentsname}{总目录}
+\renewcommand{\cfttoctitlefont}{\sffamily\bfseries\zihao{2}\color{bookInk}}
+\renewcommand{\cftpartfont}{\sffamily\bfseries\color{bookPine}}
+\renewcommand{\cftpartpagefont}{\bfseries\color{bookPine}}
+\renewcommand{\cftchapfont}{\sffamily\color{bookInk}}
+\renewcommand{\cftchappagefont}{\normalfont\color{bookPine}}
+\renewcommand{\cftchapleader}{\cftdotfill{4}}
+\setlength{\cftbeforepartskip}{1.05em}
+\setlength{\cftbeforechapskip}{2pt}
+\setlength{\cftchapindent}{1em}
+\setlength{\cftchapnumwidth}{2.1em}
+\setlength{\cftpartnumwidth}{2.5em}
+
+\newcommand{\AtlasFrontHeading}[2]{%
+  \clearpage\renewcommand{\AtlasCurrent}{#1}%
+  \pdfbookmark[0]{#1}{#2}%
+  \noindent{\sffamily\bfseries\zihao{2}\color{bookInk}#1}\par
+  \vspace{14pt}%
+}
+\newcommand{\AtlasVolume}[3]{%
+  \clearpage\stepcounter{part}\setcounter{chapter}{0}\setcounter{section}{0}%
+  \gdef\AtlasCurrent{第\chinese{part}专题 \quad #1}%
+  \phantomsection%
+  \addcontentsline{toc}{part}{\protect\numberline{\arabic{part}}#1}%
+  \thispagestyle{plain}%
+  \vspace*{28pt}%
+  \noindent{\large\sffamily\color{bookPine}第\chinese{part}专题}\par
+  \vspace{7pt}%
+  \noindent{\sffamily\bfseries\zihao{1}\color{bookInk}#1}\par
+  \vspace{7pt}%
+  \noindent{\color{bookLight}\rule{\linewidth}{0.55pt}}\par
+  \vspace{5pt}%
+  \noindent{\small\color{bookMuted}#2}\par
+  \vspace{29pt}%
+  \noindent{\sffamily\bfseries\color{bookPine}本专题各章}\par
+  \vspace{5pt}%
+  {\small\noindent\begin{tabularx}{\linewidth}{@{}X@{\hspace{8mm}}X@{}}
+    \addlinespace[2pt]#3
+  \end{tabularx}\par}%
+  \vfill
+  \noindent{\small\sffamily\color{bookMuted}图号 \quad 001 至 100}\par
+  \vspace{22pt}%
+  \clearpage
+}
+\newcommand{\AtlasChapter}[1]{%
+  \par\Needspace{.28\textheight}%
+  \let\AtlasPageBreak\clearpage
+  \let\clearpage\relax
+  \chapter{#1}%
+  \let\clearpage\AtlasPageBreak
+}
+\newcommand{\AtlasChapterLink}[2]{%
+  {\color{bookMuted}\makebox[2.2em][l]{#1}}%
+  \hyperref[atlas:\arabic{part}-#1]{#2}%
+  \dotfill\ \pageref*{atlas:\arabic{part}-#1}%
+}
+\newcommand{\AtlasFigure}[3]{%
+  \par\addvspace{8pt}%
+  \vbox{%
+    \hsize=\linewidth
+    \hbox{\hypertarget{fig:\arabic{part}-#1}{}}%
+    \nointerlineskip
+    {\centering
+      \adjustbox{max totalsize={0.99\linewidth}{0.58\textheight}}{\input{#2}}\par}%
+    \vskip3pt
+    {\small\color{bookInk}\raggedright\noindent
+      {\sffamily\bfseries\color{bookPine}图~#1}\quad
+      #3\par}%
+  }%
+  \par\addvspace{7pt}%
+}
+\newcommand{\AtlasReadLink}[3]{\hyperlink{fig:#1-#2}{#3}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\input{cover.tex}
+\clearpage
+\frontmatter
+\hypersetup{pageanchor=true}
+\input{preface.tex}
+\clearpage
+\renewcommand{\AtlasCurrent}{总目录}
+\pdfbookmark[0]{总目录}{contents}
+\begingroup
+\setlength{\columnsep}{19mm}
+\noindent{\sffamily\bfseries\zihao{2}\color{bookInk}总目录}\par
+\vspace{4pt}\noindent{\small\color{bookMuted}专题与章均可点击。PDF 书签可继续展开至节。}\par\vspace{11pt}
+\begin{multicols}{2}
+\makeatletter\@starttoc{toc}\makeatother
+\end{multicols}
+\endgroup
+\mainmatter
+\input{_generated/volumes.tex}
+\end{document}

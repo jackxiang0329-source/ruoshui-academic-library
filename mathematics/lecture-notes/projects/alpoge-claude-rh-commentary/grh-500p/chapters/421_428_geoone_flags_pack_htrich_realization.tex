@@ -1,0 +1,253 @@
+% Batch 72: geometric realization, semisimplification, and rich Hodge jumps.
+\chapter{GeoOne 的真实量词与三组几何输入}
+\label{ch:geo-one-421}
+固定 GeometricFlagBases/WeightOneGeometricRealization.lean、
+GeometricRealizationOfWeightOne.lean、GeoOneOfParts.lean、HodgeTrAt.lean。
+实际入口是
+\texttt{geoOne\_of\_parts steps\_holds (kodaira\_spencer\_of\_weight\_one hW) Pl.planEx\_holds}。
+这里 $hW$ 是 finite etale correspondence 的 holomorphic Lefschetz
+公式，并不是整个几何实现的唯一输入。
+Steps 的17项包括 RepEx、ESStep、CrysStep、JumpStep、PhiStep、
+CutStep、TwES、TwCrys、TwJ、TwPhi、PhiOf、SatCard、JumpsOf、
+RichOf、CharEx、SSLeft、ContLeft。
+KSAll 的六项为 StdEx、KSEx、KSNice、KSGood、KSCong、KSHodge。
+PlanEx 负责在指定辅助素位及目标素位上选择带权及 Hecke 同余的 Plan。
+精确的输出逻辑是固定 $U,v'$ 等全部假设后：
+存在一个 VBase；每个满足条件的非 $\ell$ 素位 $w$
+存在一个 VBase 且在该 $w$ 满足全部 SatU 的 ESAt；
+每个满足条件的 $\ell$ 素位 $w$ 分别存在一个 VBase 带 CrysAt/JumpsOcc，
+和一个（可能不同的）VBase 带 PhiKilled。
+这里每次存在量词的维数 $dd$ 也可能改变，
+不能将 $\forall w\,\exists\rho_w$ 变成 $\exists\rho\,\forall w$。
+VBase 本身还要求连续、半单、除有限异常外的 ESAt 与 HTRichEx。
+后续全局表示需另由分割、唯一性及拼合机制产生。
+实际权一入口的名称并不意味着所有对象的 Hodge 权都为1。
+本批转向上述真实链，不重复局部 period 后段。
+
+\chapter{稳定特征块、合成旗与适配基}
+\label{ch:geo-flag-422}
+固定 RepMain.lean、RepAsm.lean、PFlagEx.lean、PFlagBasis.lean、
+PFlagMove.lean。设 $k$ 为域，有限维空间 $V$ 上群作用 $\rho$，
+另有族算子 $T_j$ 与 $\rho(g)$ 交换。
+对任意指定标量 $\theta_j$，共同特征空间
+$W=\bigcap_j\ker(T_j-\theta_j)$ 稳定：
+$(T_j-\theta_j)\rho(g)v=\rho(g)(T_j-\theta_j)v=0$。
+若实际 piece 使用共同广义特征条件，则同一证明适用于各算子幂，
+不需要算子之间可同时对角化。真实 piece 的定义及 hopGal 的交换
+由 RepMain 的 hopSpec、opConj、opUniq 导出，本章只展开交换后的机制。
+在 $W$ 中构造有限稳定旗：从 $W_0=0$ 开始，
+若 $W_i\ne W$，在所有严格包含 $W_i$ 的稳定子空间中
+取维数最小者 $W_{i+1}$。非空（$W$ 可选），
+任何中间稳定子空间若严格包含 $W_i$ 又严格小于 $W_{i+1}$，
+其维数更小，矛盾。故 $W_{i+1}/W_i$ 不可约。
+每次严格增长维数至少1，至多 $\dim W$ 次结束，
+以后可令 $W_i=W$。零维情形自动成立。
+从 $W_i$ 的基逐次延拓至 $W_{i+1}$ 的基，
+给各新基向量层号 $c(j)=i$，从而
+$W_i=\operatorname{span}\{e_j:c(j)<i\}$。
+以 $P$ 为这些基列矩阵，$P^{-1}\rho(g)P$ 保持对应坐标旗；
+稳定子空间之间的包含和极小性通过 $P$ 的双射运输，
+故合成因子不可约性保持。此恢复 flagEx、flagBasis、flagMove。
+对实际 etale cohomology，$W$ 的有限维性与稳定性仍须
+由 Nice、KunnethLefschetz.Core、PieceStab 的真实定理提供。
+
+\chapter{块三角投影与半单化的连续性}
+\label{ch:geo-graded-423}
+固定 PGrHom.lean、PSSOfSum.lean、RepAsm.lean。
+设 $M_g=P^{-1}\rho(g)P$。因坐标向量 $e_j\in W_{c(j)+1}$，
+稳定性给 $(M_g)_{ij}=0$ 若 $c(i)>c(j)$。
+定义 $D(M)_{ij}=M_{ij}$ 若 $c(i)=c(j)$，否则为0。
+对保持坐标旗的 $M,N$，若 $c(i)=c(j)$，则
+$(MN)_{ij}=\sum_k M_{ik}N_{kj}$ 中非零项要求
+$c(i)\le c(k)\le c(j)$，即三层相同；
+若层不同，$D(M)D(N)$ 对应项为0。
+故 $D(MN)=D(M)D(N)$、$D(I)=I$。
+特别 $D(M_g)D(M_{g^{-1}})=I$，因此
+$\rho^{ss}(g)=D(M_g)$ 是群表示，不仅是一族矩阵。
+其各非空层块同构于 $W_{i+1}/W_i$，故不可约。
+为恢复实际 SSOfSum 的补空间定义：若 $V$ 是有限个
+简单稳定子空间 $B_i$ 的和，对任意稳定 $L$，
+取维数最大的稳定 $L'$ 与 $L$ 交为0。
+若某 $B_i$ 不包含于 $L+L'$，则
+$B_i\cap(L+L')$ 为真稳定子空间，故为0。
+于是 $L'+B_i$ 仍与 $L$ 交为0且维数严格大，
+矛盾。因此 $V=L+L'$ 且交为0，半单性成立。
+若 $\rho$ 连续，则固定 $P$ 的矩阵共轭连续，
+块投影是有限个坐标保留与置零，连续；
+$GL_d(k)$ 的拓扑为矩阵空间的子空间拓扑，
+所以 $\rho^{ss}$ 连续。块三角行列式乘积给
+$\det(XI-\rho^{ss}(g))=\det(XI-\rho(g))$；
+但半单化不保持所有扩张数据，不能仅由该等式
+推出每个局部限制的晶体性。
+实际 RepAsm 先把原始 piece 选基得到 $\rho_0$，
+再取共轭和 graded，得到 IsPiece 的两个见证。
+这一步与 CrysStep 的独立必要性相容。
+
+\chapter{几何上同调表示的矩阵化与标量扩张}
+\label{ch:geo-rep-424}
+固定 RepAsm.lean、RepMain.lean 与 KunnethLefschetz/EtSideGoodHolds.lean。
+真实 RepEx 依赖 HtotFin、TotCont、PieceStab、MatEx、MatConj、
+ExtCont、ContGL、GrEx 和 ProjBC。
+设 $H$ 为有限维 $\mathbb Q_\ell$ 上的全上同调空间，
+$k=\overline{\mathbb Q}_\ell$，$H_k=k\otimes H$，
+连续 Galois 作用 $A_g$ 在 $H$ 上满足
+$A_1=I,A_{gh}=A_gA_h$。
+取 $\mathbb Q_\ell$ 基后，$A_g$ 的每项连续，
+经连续标量嵌入、有限和积，$k$ 上基变换也连续。
+设 $U\subset H_k$ 为稳定 piece，选基 $b_j$ 并延拓为 $H_k$ 基。
+取坐标泛函 $\mu_i:H_k\to k$，满足 $\mu_i(b_j)=\delta_{ij}$。
+则矩阵 $R_g=(\mu_i(A_g b_j))$ 给限制表示，
+因为 $A_g$ 保持 $U$，且 $A_{g^{-1}}$ 给逆。
+每一项是连续矩阵系数的有限线性组合，故连续；
+即使 $k$ 不完备也只涉及有限维坐标运算，不要求完备性。
+用第422--423章半单化，得到同维数连续半单 $\rho$，
+且存在原始矩阵表示及旗的 IsPiece 见证。
+这是 repEx_of 的完整线性代数后段，不是 etale cohomology
+存在、有限性或 Hecke correspondence 相容性的证明。
+实际 RepMain 调用 KunnethLefschetz.core_holds，
+并由其 qDual、inputs.a9、projBC、sumCl、sumHl、piBC 等
+推出 degFin、htotFin、totCont；Core 的传递输入未审尽。
+hopSpec 调用 etGood、bcSplits、galClos、pOpEx、pOpTr、
+pOpEt 等来建立作用及唯一性，不能以普通群表示理论代替。
+这明确分离了表示存在的形式矩阵部分与真正几何负担。
+
+\chapter{Plan 到 Pack 的统一选择与 Hodge 传递}
+\label{ch:geo-pack-425}
+固定 PackExOf.lean、CovLink.lean、PrimeLevelLocalization/SpecTopHolds.lean、
+LefschetzSigmaSums/KsHodgeOfGeo.lean。
+Plan 包含 unitary datum $D,G,L$、同构 $e:D.F\cong E$、
+级 $N$、Hecke 元族 $g_j$、谱值 $\theta_j$、
+代数特征 $\kappa$、整数权移 $m(\tau)$、反单调权 $\lambda$、
+以及谱向量 $f$。其有限异常集 $X$ 与目标位条件
+在选择几何对象之前已经给定。
+KSAll 给 StdEx 的基域模型 $gb$；KSHodge 对固定
+$D,G,L,\lambda$ 先取一个 $k$，其量词位于
+全部 $R,gb,T,N,J,g,\theta,f,\tau,\sigma$ 之前。
+然后 KSEx 为该 $gb,k$ 构造 $T$。
+因此同一个 $T$ 的 tower 可处理 Plan 的所有 HTFor 与 CongAll，
+无需对每个 Hodge 指数重选 $k$ 或 $T$。
+若 CongP 给素理想 $\mathfrak w$、CongGrp 及 HasRoots，
+用 KSCong 与 $D.n=a$ 将 CongGrp 运输为 CongAtW；
+$\kappa$ 的未分歧性及 HasRoots 多项式不变。
+原异常集 $X$ 可直接沿用。
+若 HTFor 给 GoodGrp，则 KSGood 得 GoodAtW。
+ExpAt 对固定 $\tau$ 先选择 $\sigma$，
+再对每个权 $\lambda_0$ 与跳跃 $j$ 选择 $(i_0,h,i)$，
+满足 $h_i=j+m(\tau)$，$h_i\in\mathbb N$。
+由 $gb$ 的嵌入相容和 $\sigma\tau e=D.\tau_i$，
+KSHodge 给对应 HOcc，于是
+$HodgeAt(\iota\circledast\sigma,H,\theta,\sigma\tau,j+m(\tau))$。
+这里 $\iota\circledast\sigma$ 表示先 $\iota$ 后 $\sigma$，
+对应 Lean 的 \texttt{iota.trans sigma}。
+同一个 $\sigma$ 对该 $\tau$ 的所有权和跳跃有效。
+故 Plan.pack 保持所有 HTFor 和 CongAll，
+逐个应用于 PlanEx 中的不同见证即 PackEx。
+实际 KSHodge 由 ksHodge_of_inputs 以 Lefschetz、FixK、
+weighted_count_definite_unitary、trace_definite_forms_identity 构造；
+KSEx、KSNice、KSGood、KSCong 的几何输入
+并未由此量词传递证明消除。
+
+\chapter{代数特征扭曲：Satake 根与 Hodge 权的逆移}
+\label{ch:geo-twist-426}
+固定 MapInvMul.lean、TwCrys.lean、TwJ.lean、JumpsOf.lean。
+对 $\chi:G\to k^\times$ 定义 $\rho'(g)=\chi(g)\rho(g)$。
+连续性由乘法，且 $\rho$ 与 $\rho'$ 的稳定子空间完全相同
+（$\chi(g)$ 可逆），故半单性保持。
+若 $\rho(g)$ 特征根多重集为 $R$，则 $\rho'(g)$ 的为
+$R\cdot\chi(g)$，因
+$\det(XI-cM)=c^d\det(c^{-1}XI-M)$，$c\ne0$。
+若源 congruence 根为 $R\cdot c^{-1}$，
+再乘 $c=\kappa(w)$ 恢复 $R$，包括重数。
+对于晶体或 de Rham 局部表示，
+假设实际比较同构给满秩不变基 $v_i$ 及 rank-one 基 $u$。
+则 $v_i\otimes u$ 仍不变且构成满秩 period 基。
+在严格过滤比较中，若 $u$ 的唯一跳跃为 $h$，
+其格由 $t^{-h}u$ 生成；第419章适配格的张量基
+$t^{-j_i}v_i\otimes t^{-h}u$ 等于
+$t^{-(j_i+h)}(v_i\otimes u)$。
+故跳跃多重集逐项加 $h$。这要求真实对应的系数分量
+及 rank-one 比较，不能对任意非 de Rham 特征应用。
+在 Pack.rep 中实际 CharEx 给 $c=\kappa(w)$ 及
+$h=-m(\tau)$。Plan/Pack 的 HodgeAt 指数为 $j+m(\tau)$，
+扭曲后恢复 $j$，不是再加 $m$。
+若 $Q(\tau,j)$ 只表示某跳跃出现，则其扭曲条件为
+$Q(\tau,j-h)$，实际 TwJ 正为此形式。
+若 $J$ 通过整数嵌入映到复权多重集并等于 wtJumps 的像，
+由嵌入单射得到原整数多重集相等。
+由 JOcc 的逐元素包含得到 JumpsOcc，
+但不推出每个跳跃的重数下界；本章只使用出现关系。
+真实 CharEx、twLoc_holds、twJumps_holds、ESStep、
+PhiStep 以及 Weil–Deligne 扭曲相容仍是待审输入；
+源 TwCrys/TwJ 调用这些，而非仅从特征多项式得结论。
+
+\chapter{HTRichEx 的素位构造与互异跳跃提取}
+\label{ch:geo-rich-427}
+固定 RichOf.lean、HodgeTrAt.lean、SatCard.lean。
+LacWtAt 提供复嵌入 $\tau_c$、位上小范数条件、
+权 $\lambda$ 及其 lacunary 条件。用给定抽象域同构
+$\iota:\overline{\mathbb Q}_\ell\cong\mathbb C$
+取 $\tau_0=\iota^{-1}\tau_c$。这不涉及该同构的连续性。
+令 $v$ 为 $O_E$ 的非零素理想，假设 $x\in v$ 蕴含
+$|\tau_0(x)|_\ell<1$。对每个整数 $x$，其像范数 $\le1$：
+若范数大于1，则整性 monic 方程的首项严格支配余项，矛盾。
+若 $x\notin v$，由 $v$ 极大，存在 $y\in O_E,i\in v$
+使 $yx+i=1$。若 $|\tau_0(x)|<1$，
+则右侧两项范数均小于1，由超度量不等式矛盾。
+故 $x\in v$ 当且仅当 $|\tau_0(x)|<1$。
+延拓 $\tau_0$ 到 $\Omega$ 的嵌入 $j$，
+由代数闭域的代数嵌入延拓定理（可用 Zorn 引理逐根扩展）。
+定义 $A=\{x:|j(x)|\le1\}$。和积封闭，且非零 $x$
+至少 $x,x^{-1}$ 之一属于 $A$，故为赋值子环。
+其极大理想是范数严格小于1的元素，
+在 $O_E$ 的收缩恰为 $v$。
+实际 exists_bridge 给 $Bw$，其嵌入等于 $j$，
+故 Induces 与 IsPlaceOver 由上述等价反映；
+选择 $LL'=Bw.Kw$、$\tau'=\mathrm{id}$，
+IsInduced 由 $j|_E=\tau_0$ 得到。
+此处需要 exists_locPrime_tied（第418章）和真实
+PhtCompare.exists_bridge；后者尚未完整审其完成域比较。
+JumpsOcc 对该局部数据给 $J'$，每个 $j\in wtJumps(\lambda)$
+均出现于 $J'$。真实 wtJumps 是长度 $a$ 的整数多重集，
+LacWtAt 的条件转移到它；若其成员两两不同，
+出现关系即给重数至少1，因而该多重集 $\le J'$。
+但没有互异性时逐元素包含不能推出多重集包含：
+例如 $\{1,1\}$ 的每个元素在 $\{1\}$ 中出现。
+HTRichEx 的真实构造仅需要源码中给定的逐成员关系、
+长度及 lacunary 条件，按 RichOf 的见证逐项打包。
+SatCard 来自 HasSatGL.card，是 Satake 数据长度，
+不是几何表示维数 $dd=a$ 的证明。
+因此 RichOf 已有明确的位构造及逻辑机制，
+不把 HTRichEx 当成直接由局部 period 环自动产生的结论。
+
+\chapter{GeoOne 汇合验收与全局剩余的真实叶}
+\label{ch:geo-assembly-428}
+固定 GeoOneOfParts.lean、GeometricRealizationOfWeightOne.lean、
+MapInvMul.lean、StepsMain.lean、CrystallineTowers/ClosedHT.lean。
+对每个 Pack，RepEx 提供原始几何 piece 的连续半单表示，
+CharEx 提供代数特征的 Galois 实现。
+在非 $\ell$ 位 CongAll 经 CutStep、ESStep、TwES，
+结合逆乘恢复全部 Satake 根。
+在 $\ell$ 位 HTFor 经 GoodAtW 到 GoodAt，
+后者含 onto cover；CrysStep 加 TwCrys 给 CrysAt。
+JumpStep 应用于每个 $\tau$ 所选的 $\iota\circledast\sigma_\tau$，
+再经 TwJ、JumpsOf，恢复 JumpsOcc。
+在 $v'$ 使用 RichOf 得 HTRichEx；与有限异常集 ESAt、
+连续及半单性组为 VBase。
+对于 $\ell$ 位 CongAll，经 PhiStep、TwPhi、PhiOf 和 SatCard
+得到 PhiKilled。最后按第421章四种存在见证分别选 Pack，
+得到 GeoOne。该组合证明的条件式逻辑链已恢复。
+实际 jumpStep_holds 调用 G3.jumpStep_of Seam.HT.htSpecGood
+Seam.crysStep_holds repEx_holds；ClosedHT 的 htSpecGood
+再调用 htBij、HodgeTate naturality 与 etFin。
+CovLink.mIn 引用 Harris--Taylor integral model、
+projectivity、generic fibre immersion、finite etale model、
+placeOf、congKS_link 与 quotient/correspondence。
+PlanEx 的实际入口依赖 vecEx_holds、expOf_holds、specTop_holds。
+这些几何和谱存在性不是本章的形式组装能证明的。
+下一轮应直接核查 KunnethLefschetz.core_holds、
+HTSpecGood/G3.jumpStep_of、KSHodge 的固定点与 weighted trace、
+Harris--Taylor 模型与 PlanEx 的有限位选择，而非重复 GeoOne 包装。
+仍保留第211章等秩反例，尚未证实终端传递依赖。
+真实模型桥接、Siegel--Weil 局部首项、VWin 与最终公理依赖
+未闭合。未执行独立 Lean replay 或确认 XeLaTeX 编译；
+最终 GRH 尚未独立证明。

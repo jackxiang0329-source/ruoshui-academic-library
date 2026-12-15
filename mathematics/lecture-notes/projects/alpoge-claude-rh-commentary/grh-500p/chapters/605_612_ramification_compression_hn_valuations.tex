@@ -1,0 +1,507 @@
+% Batch 95: ramified ranks, frame matrices, compression, slope layer cake and local lattice transfer.
+\chapter{分歧秩公式与指数级维数损失}
+\label{ch:ram-rank-share-605}
+固定 GlobalSchurBounds/LinkPk.lean 的 ramRankF_of、
+TopDensityNGeSixteen.lean 的 RamRank_at、ramShare_at_of、ramShareF_of。
+实际 ramRankF_of 对 product_first_zeroth_parts.ConclusionOnFamily
+及 SettingEventually 的阈值 a0,a1，取
+$\max(a0,a1,Fm.x_1+1)$，应用前者在同一 x,i,u
+及后者给出的 setting 上的第二字段第一字段第一字段；
+exact_mod_cast 得真实秩公式
+\[
+ d_u=d_u^S(1-1/(T_u-1))^f .
+\]
+此处不从一般分歧理论推导该公式，保留 product_first_zeroth_parts。
+设 $b=\exp(x^\epsilon)\ge3$, $m\ge2$,
+$T_u\ge b^{m/2}\ge b$。令 $z=1/(T_u-1)\in[0,1]$。
+Bernoulli 不等式 $(1-z)^f\ge1-fz$ 由自然数归纳：
+乘 $1-z\ge0$ 后多出非负 $fz^2$。
+因此
+\[
+ 0\le d_u^S-d_u\le d_u^S f/(T_u-1)
+ \le (2f/b)d_u^S .
+\]
+$d_u^S=0$ 时原公式给 $d_u=0$，无需除零。
+若 $f\le k\le x^5$, $x\ge2$, $\epsilon>0$，
+充分大 x 时 $2f\le x^6\le\exp(x^\epsilon/2)$。
+最后不等式由 $6\log x=o(x^\epsilon)$ 得出，
+例如 $\log x\le(2/\epsilon)x^{\epsilon/2}$。
+同时取 $x^{7\epsilon/8}\ge4$，则
+$x^\epsilon\ge4x^{\epsilon/8}$。置 $de=2f/b$，
+\[
+ 0\le de\le e^{-x^\epsilon/2}\le e^{-2x^{\epsilon/8}},
+ \qquad \sqrt{de}\le e^{-x^{\epsilon/8}} .
+\]
+这是 ramShareF_of 的核心定量证明；TuSize、实际 k 界、
+RamRankF 的几何输入仍须保留。阈值独立于后选的 i,u。
+
+
+\section{分歧秩的自由轨道构造与双陪集消扭}
+\label{sec:ramrank-model-605}
+本节补上本章原来保留的秩计算输入，而非重复亏损估计。
+固定源 \texttt{FiniteModelOfAdmissibleTransports.rank\_nat}、
+\texttt{RamifiedRankEqFinrank}、
+\texttt{GroupActionMulSingleEqDilation.free\_rank\_model\_of\_free\_action}
+及 \texttt{EqOneOfCoprimeTorsionTwoPrimes.diamond\_free\_on\_classes}。
+将精确维数公式分为有限轨道代数与真实双陪集供给两部分。
+
+\begin{proposition}\label{prop:ram-free-model-605}
+设 $G$ 为有限交换群，自由作用于有限集合 $C$。
+设 $M$ 为复向量空间，$\Phi:M\overset{\sim}{\longrightarrow}
+(C\to\mathbb C^d)$ 为线性同构，$\rho:G\to\mathrm{GL}(M)$ 为表示。
+假设对所有 $g,c,\phi$，
+\[
+ \Phi(\rho(g)\phi)(c)=0\quad\Longrightarrow\quad
+ \Phi(\phi)(gc)=0.
+\]
+选每个轨道 $o\in C/G$ 的一个代表 $c_o$。
+则存在有限自由 $G$ 集
+$X=G\times(C/G)\times\{1,\ldots,d\}$
+及线性同构 $\Theta:M\to\mathbb C^X$，满足
+\[
+ \Theta(\rho(h)\phi)(g,o,j)=\Theta(\phi)(hg,o,j).
+\]
+\end{proposition}
+\begin{proof}
+定义 $\Theta(\phi)(g,o,j)=\Phi(\rho(g)\phi)(c_o)_j$。
+线性显然。若 $\Theta(\phi)=0$，由前提得到
+$\Phi(\phi)(gc_o)=0$ 对所有 $g,o$ 成立。
+这些点覆盖 $C$，故 $\Phi(\phi)=0$、$\phi=0$。
+自由性保证 $G\to Gc_o$ 双射，从而
+$\dim M=|C|d=|G||C/G|d=|X|$。
+有限维单射因而满射。若 $C$ 空或 $d=0$，两边均为零空间，
+结论仍成立。由表示乘法性及 $gh=hg$，
+$\Theta(\rho(h)\phi)(g,o,j)=\Phi(\rho(gh)\phi)(c_o)_j$，
+即所需移位。$G$ 左乘第一坐标的作用自由。
+不需要假定原 $\Phi$ 本身将 diamond 作用变成纯坐标置换，
+只需上面零纤维的蕴含。
+\end{proof}
+这是源 \texttt{free\_rank\_model\_of\_free\_action} 的纸面证明。
+真实输入的 $\Phi$ 来自 \texttt{forms\_level\_zero\_linear\_equiv}，
+由零层每个类的相同值空间选基得到。
+$\rho$ 与类集作用的交换性由不同处 diamond 的乘法和换序给出；
+源 \texttt{zero\_of\_group\_action\_zero} 将单处值空间
+的可逆线性传输逐项复合，得到命题的零纤维蕴含。
+这些识别需要同一 \texttt{Forms0} 与 \texttt{DiamondElementsExist}。
+
+\begin{proposition}\label{prop:ram-rank-exact-605}
+令 $G=\prod_{v\in V}G_v$，各 $G_v$ 为有限交换群，
+$X$ 为有限自由 $G$ 集，$M=\mathbb C^X$。
+记 $n_v=|G_v|\ge1$，令
+\[
+ (N_vF)(x)=\sum_{a\in G_v}F(\iota_v(a)x),\qquad
+ M_{\rm ram}=\bigcap_{v\in V}\ker N_v.
+\]
+则
+\[
+ \dim M_{\rm ram}=|X/G|\prod_v(n_v-1),\qquad
+ \dim M=|X/G|\prod_v n_v.
+\]
+特别地若每个 $G_v=\mathbb F_T^\times$（$T$ 素数）
+且 $|V|=f$，则
+\[
+ \dim M_{\rm ram}(T-1)^f=\dim M(T-2)^f,
+ \qquad
+ \dim M_{\rm ram}=\dim M
+ \left(1-\frac1{T-1}\right)^f.
+\]
+\end{proposition}
+\begin{proof}
+各自由轨道与 $G$ 双射，$M$ 为有限个 $\mathbb C^G$
+的直和，且 $N_v$ 保持轨道。对单轨道有张量分解
+$\mathbb C^G\simeq\bigotimes_v\mathbb C^{G_v}$，
+由点的 delta 基张量到乘积 delta 基给出同构。
+每因子分解为常值线 $\mathbb C\mathbf1$
+与零和空间 $W_v=\{z:\sum_{a\in G_v}z(a)=0\}$。
+因 $n_v\ne0$，均值投影 $P_v=N_v/n_v$ 在该因子为常值投影，
+在其他因子为恒等。交核故恰为 $\bigotimes_v W_v$：
+展开各因子直和，任何含常值线的张量分块被对应 $P_v$
+固定，而全为 $W_v$ 的分块被每个 $P_v$ 杀掉。
+其维数为 $\prod_v(n_v-1)$，再乘轨道数。
+若 $V$ 空则群平凡、空张量为 $\mathbb C$、空交核为全空间，
+公式亦成立。$T=2$ 且 $f>0$ 时分歧空间为零；
+$f=0$ 时不把 $0^0$ 的空积约定误认为零。
+由于 $T-1>0$，最后除法合法。
+\end{proof}
+对应 \texttt{finrankFiberSumZero}、\texttt{rank\_nat}、
+\texttt{ramified\_rank\_mul}。对真实 $M_u^0$，
+源 $\Theta$ 与每个 $\rho_T(v,a)$ 交织，
+于是 $\Theta(\sum_a\rho_T(v,a)\phi)=N_v\Theta(\phi)$。
+因此 $\Theta(M_u^{ram})=M_{\rm ram}$，
+而不是仅比较两个空间维数。源 $d_u^S=\dim M_u^0$、
+$d_u=\dim M_u^{ram}$、$|vT|=f$、$\#F_v=T$，
+给本章原式。若 $T>2$ 且 $d_u^S>0$，
+公式也给 $d_u>0$。
+自由性不可省略：取 $T=3,f=1$、$X$ 为单点平凡作用，
+则 $N_v=2I$、$d_u=0$，但右式为 $d_u^S/2=1/2$。
+故不能将任意有固定点的类作用当作上述自由模型。
+
+\begin{lemma}\label{lem:prime-to-p-torsion-605}
+设 $O$ 为离散赋值环，剩余特征为素数 $p$，
+均匀元为 $\pi$，$A\in\mathrm{GL}_n(O)$ 在剩余域的约化为
+上三角幺正矩阵。若 $A^N=I$ 且 $\gcd(N,p)=1$，则 $A=I$。
+\end{lemma}
+\begin{proof}
+约化为 $I+B$，$B$ 严格上三角且 $B^n=0$。
+选 $p^j\ge n$，在特征 $p$ 下 $(I+B)^{p^j}=I$。
+约化的阶同时整除 $N$ 与 $p^j$，故为1。
+若 $A\ne I$，在 $A-I$ 的非零矩阵元中取最小赋值 $h\ge1$。
+写 $A=I+\pi^h C$，$C$ 至少一元为单位。
+二项式展开（$I$ 与 $C$ 交换）给
+$A^N\equiv I+N\pi^h C\bmod\pi^{h+1}$，
+因为 $2h\ge h+1$。$N$ 在 $O$ 为单位，
+故右侧至少一元不满足 $A^N=I$，矛盾。
+\end{proof}
+源 \texttt{torsion\_reduction\_trivial} 先用真实局部格子的基
+把 $x,x^{-1}$ 都变为整矩阵，再由 $n\le a$ 的 level 块条件
+得到剩余上三角幺正；这一识别是下面使用本引理的前提，
+不是仅凭 $x$ 属于任意紧群而成立。
+
+\begin{proposition}\label{prop:double-coset-free-605}
+设有群嵌入 $\iota:\Gamma\hookrightarrow A$、
+层子群 $U\subseteq A$，以及双陪集 $\Gamma yU$ 的
+平凡稳定子 $\iota(\Gamma)\cap yUy^{-1}=\{1\}$。
+设 $\delta^{-1}U\delta\subseteq U$、$\delta^N\in U$、
+$N>0$。在两个不同的有理素数 $p,q$ 处，
+假设有局部群同态 $\lambda_v:A\to A_v$，
+其与 $\iota$ 的复合单射，
+$\lambda_v(\delta)=1$，且 $\lambda_v(U)$ 经固定基变换
+落入引理 \ref{lem:prime-to-p-torsion-605} 的局部矩阵群。
+若 $\Gamma y\delta U=\Gamma yU$，则 $\delta\in U$。
+\end{proposition}
+\begin{proof}
+由固定双陪集存在 $\gamma\in\Gamma,\kappa\in U$
+满足 $y=\iota(\gamma)y\delta\kappa$。
+故 $y(\delta\kappa)y^{-1}=\iota(\gamma^{-1})$。
+归纳得 $(\delta\kappa)^j=\delta^j\kappa_j$，$\kappa_j\in U$：
+下一步取 $\kappa_{j+1}=(\delta^{-1}\kappa_j\delta)\kappa$。
+于是 $\iota(\gamma^{-N})\in yUy^{-1}\cap\iota(\Gamma)$，
+平凡稳定子给 $\gamma^N=1$。
+对 $v=p,q$，$\lambda_v(\delta\kappa)=\lambda_v(\kappa)$。
+因此任意 $j,M$ 满足 $(\gamma^{-j})^M=1$ 且 $(M,v)=1$ 时，
+$\lambda_v((\delta\kappa)^j)=\lambda_v(\kappa)^j$ 属于局部层群，
+阶整除 $M$，由引理为1。共轭等式和 $\lambda_v\circ\iota$
+单射给 $\gamma^{-j}=1$。
+写 $N=p^a m$、$(m,p)=1$，先在 $p$ 处取 $j=p^a,M=m$，
+得 $\gamma^{-p^a}=1$；再在 $q$ 处取 $j=1,M=p^a$，
+因 $q\ne p$ 得 $\gamma=1$。所以 $\delta\kappa=1$，
+$\delta=\kappa^{-1}\in U$。
+\end{proof}
+这恢复 \texttt{fixed\_class\_mem\_level\_general} 的群论机制。
+在真实 diamond 情形，$\delta$ 的各局部乘子 $k_v$ 模 $T$ 非零。
+由 Fermat 小定理，$k_v^{T-1}\equiv1\bmod T$，
+源 \texttt{multi\_diamond\_mem\_level} 给 $\delta^{T-1}\in U$，
+正规化由 \texttt{multi\_diamond\_conj\_mem} 给出。
+若固定类，则上命题推出 $\delta\in U$。
+局部 level 功能 $f_v$ 非零、被 $T$ 杀掉；
+diamond 作用将它乘 $k_v$，而层群逐点固定它。
+选非零值 $w$，即 $(k_v-1)w=Tw=0$。
+若 $T\nmid k_v-1$，Bezout 给 $w=0$ 矛盾。
+故每个 $k_v\equiv1\bmod T$，整个乘积群元为恒等。
+这比只证明每个单独坐标的作用自由更强；
+后者不能排除不同坐标彼此抵消的固定点。
+实际 \texttt{diamond\_free\_on\_classes} 的两素数为
+$g(0),g(1)$；源 \texttt{level\_places\_prime\_to\_type}
+排除 level prime 与这两个 type prime 相等。
+仍需 \texttt{admS} 的平凡稳定子、\texttt{GLev} 的整矩阵
+与局部块识别、\texttt{Forms0} 的真实双陪集传输和
+\texttt{diamond\_elements\_of\_split} 的存在性。
+这里未把这些真实几何供给当成新证明的结论。
+
+\paragraph{共享接口的消除范围。}
+给定真实自由模型，命题 \ref{prop:ram-rank-exact-605}
+已独立得到 RamRank，不必依赖
+\texttt{product\_first\_zeroth\_parts.ConclusionOnFamily}
+的全部斜率、长度或 crystalline comparison 结论。
+固定源 \texttt{SlopeLineRamifiedFormula.freeT\_0}
+从 \texttt{Forms0}、admissible stabilisers 及 split at T
+构造该模型；\texttt{LinkPk.ramRankF\_of} 则使用 ConclusionOnFamily
+的秩字段。纸面重构可以直接沿前者的模型路径，
+但必须补足同一族的真实 Forms0 供给，不能直接标记
+RamRankF 无条件闭合。第605章原亏损估计保留并复用。
+第636章已给 \texttt{KerJoinS.besselId\_of\_joins} 的
+条件式核恒等式，第668章已给 BesselUnfold 的测度论推导；
+本轮重读后不再重复。实际 \texttt{BesselId} 还需 BuRational，
+并且 KerSide 的统一 $V$、非零 $a_u$ 及行列针映射仍未独立供给。
+\texttt{LinkSFinal.theoremS\_link} 实际经过
+\texttt{theoremS\_selected\_of\_loops}、四个
+KppOff/KppDiag/ClOff/ClDiag 分支以及
+\texttt{linkS\_of\_thmSPEv}；
+后者另需同一族的 residue、row tie、S30/A30 计数输入。
+故仅有本节秩公式不能推出 LinkS 的非对角和对角 HS 界。
+下一轮优先核验真实 Forms0 族供给及上述四个算子估计，
+而非再增加纯维数或数值引理。
+
+\chapter{正交基矩阵化与 MatK 的真实输入}
+\label{ch:matk-parseval-606}
+固定 TopDensityNGeSixteen.lean 的 hs_opMat、gram_PMat、
+kp_eq、opMat_sub_id、matKF_of。
+对有限维复 Hilbert 空间的正交归一基 $(e_i),(f_a)$，
+定义 $P_u(a,j)=\langle f_a,P_ue_j\rangle$（内积第二变量线性）。
+Parseval 给
+\[
+ (P_u^*P_{u'})_{ij}=\langle P_ue_i,P_{u'}e_j\rangle .
+\]
+若 $A:C_{u'}\to C_u$，则
+$\sum_{ij}|\langle e_i,Ae'_j\rangle|^2
+=\sum_j\|Ae'_j\|^2=\|A\|_{\rm HS}^2$。
+对源 IsIdOrConj 的环映射 $\varepsilon$，范数、共轭、
+实数固定的三个字段分别保证 HS 不变、
+$(P^\varepsilon)^*=(P^*)^\varepsilon$、实标量不变。
+不能将任意复域自同构视作保范。
+令 $c_u>0$、$\gamma_u=c_u^{-1}$，则
+$\sqrt{\gamma_u\gamma_{u'}}=(c_uc_{u'})^{-1/2}$，
+故实际 KpG 识别为归一化算子 KD 的矩阵，
+对角减恒等亦逐项保持。
+matKF_of 对 LinkS、ChosenProviso、LinkDIV
+取共同阈值 $\max(a0,a1,a2,1)$。
+LinkS 给 $\sqrt{e_0}\le E=\exp(-x^{\epsilon/8})<1$，
+故 $e_0<1$；ChosenProviso 的正下界给 $d_u^S>0$。
+源 unfolding_constant_pos_of_diagonal 用这些条件和
+对角误差 $hsDiagFull\le e_0d_u^S$ 给 $c_u>0$。
+若实际 Dall=0，所有 Pu 为零，KD=0，
+则 $hsDiagFull=\|1_{C_u}\|_{\rm HS}^2=d_u^S$，
+与 $e_0<1,d_u^S>0$ 矛盾，故 Dall>0。
+取 $\eta'_0=\max(\eta_0,0)$，则
+$0\le\eta'_0\le E$，因 $d_u^Sd_{u'}^S/Dstar\ge0$，
+放大非对角界的系数保持方向。
+MatK 的 BlockReal_at 仍需 blockReal_at_of 与 BesselId，
+真实行列兼容、Y,Y' 可逆、Vr 等距及局部格子识别
+并非 Parseval 的推论。本章只展开矩阵化及正性机制。
+
+\chapter{MatS 的秩预算与跨模型共同衰减}
+\label{ch:mats-uniform-decay-607}
+固定 TopDensityNGeSixteen.lean 的 matS_at_of、
+matSF_of、matRealF_of、frameRealF_of。
+设 $Drows=(1-\delta)Dall$、$\delta\ge0$，
+$Dall,Drows$ 为非负整数，故 Drows≤Dall。
+源附加行指标为 $Fin(Dall-Drows)$，
+实有行数 $|RR.ι|=Drows$，总行数精确 Dall。
+每个 Vr 的列数为真实格子向量空间维数 $d_u$，
+行数 $d_u^S$；由分歧预算求和得
+\[
+ \sum_u(d_u^S-d_u)\le de\,R_s,\quad R_s=\sum_u d_u^S .
+\]
+matS_at_of 以此与 MatK 的 Gram 界、LinkS 的
+$Dall\le(1+\eta_1)Dstar$ 组装 InputSG；
+不重新选择矩阵以实现缺失的预算。
+matSF_of 取五个阈值绝对值之和，保留同一 i
+的 $\eta_0,\eta_1,e_0,de$，均有相应 E 界。
+令 $CH\ge0,E=e^{-x^{\epsilon/8}}$。
+充分大 x 取 $x\ge18$ 且
+$x^{CH+1}\le\exp(x^{\epsilon/8})$，得
+$Ex^{CH}\le1/18$，$E\le1/18$，
+$E\le x^{-CH}/2$。
+统一选 $\bar d=E^2,\bar e=2E^2$，
+二者均在 $[0,1/4]$；局部 $de\le\bar d$、
+$2e_0\le\bar e$，且
+\[
+ (3\sqrt{\bar d}+4\sqrt{\bar e})x^{CH}
+ \le11Ex^{CH}\le11/18<1 .
+\]
+这就是 matRealF_of 中在所有 i 之前选择共同参数
+的实质；并保留实际 sg/2 约束。
+frameRealF_of 还需要 LinkDIV、LinkIRR、NuFullF、MuRank。
+LinkIRR 提供 $0\le\delta\le e^{-x^{ez/7}}<1$；
+NuFull 和正秩给总列数正；真实 RRFull、OneMapIntoCC、
+htMap≤h 与可逆框架共同构成 LatGeom。
+frameRealF_of'' 的实际路径是
+ramShareF_of -> matSF_of -> matRealF_of -> frameRealF_of，
+不能省掉任何一组几何输入。
+
+\chapter{矩阵压缩的 Hilbert--Schmidt 缩减与秩亏损}
+\label{ch:compression-diag-608}
+固定 ChainSlopeWindows/TraceConjTransposeMulSelf.lean
+的 compressDiagDefectBound、compressTraceSquareBound。
+设 $B_i$ 为 $D\times d_i$ 矩阵，
+$V_i$ 为 $d_i\times r_i$ 等距嵌入，$V_i^*V_i=1$，
+$\gamma_i\ge0$，$C_i=B_iV_i$。
+定义 $Q=\sum_i\gamma_i B_iB_i^*$、
+$Q_c=\sum_i\gamma_i C_iC_i^*$。
+对任何矩阵 A，等距嵌入左右压缩满足
+$\|V_i^*AV_j\|_{\rm HS}\le\|A\|_{\rm HS}$：
+将等距列补为正交基，压缩取子矩阵，平方和不增。
+故
+$\|\gamma_i C_i^*C_i-1\|_{\rm HS}^2
+\le\|\gamma_i B_i^*B_i-1\|_{\rm HS}^2\le e_0d_i$。
+令 $R=\sum d_i,R_c=\sum r_i$，
+$\sum(d_i-r_i)\le de R,\ 0\le de\le1/4$。
+则 $R_c\ge(1-de)R\ge R/2$，求和给
+\[
+ \sum_i\|\gamma_i C_i^*C_i-1\|_{\rm HS}^2
+ \le2e_0R_c.
+\]
+对任意 i,j，归一化交叉 Gram 块也为同样的双边压缩。
+因 $\operatorname{tr}Q^2=\sum_{ij}\gamma_i\gamma_j
+\|B_i^*B_j\|_{\rm HS}^2$，得
+$\operatorname{tr}Q_c^2\le\operatorname{tr}Q^2$。
+独立推导一阶迹下界：记 $A_i=\gamma_i B_i^*B_i-1$，
+$P_i=V_iV_i^*$，$a=\sqrt{e_0},t=\sqrt{de}$。
+$\operatorname{tr}Q\ge (1-a)R$，因为
+$|\operatorname{tr}A_i|\le\sqrt{d_i}\|A_i\|_{\rm HS}$。
+损失 $\operatorname{tr}(Q-Q_c)=
+\sum_i[\operatorname{tr}(1-P_i)+\operatorname{tr}((1-P_i)A_i)]$
+不超过 $\sum(d_i-r_i)+
+\sqrt{\sum(d_i-r_i)}\sqrt{\sum\|A_i\|_{\rm HS}^2}
+\le(t^2+ta)R$。
+故 $\operatorname{tr}Q_c\ge(1-a-t^2-ta)R$，
+这是源 compressTraceLowerBound 的机制。
+所有矩阵为有限维，不需要正定 Q 可逆。
+
+\chapter{压缩迹平方比的显式常数五与三}
+\label{ch:compression-trace-609}
+固定同文件 cor_common、num_main、num_ram、num_step。
+在第608章基础上，假定 $Dstar>0,\ 0<s=sg\le1/20$，
+$R\ge Dstar/s$，$-1\le\eta_0\le s/2$、
+$\eta_1\le s/2$、$D\le(1+\eta_1)Dstar$，
+$a=\sqrt{e_0}\le s/2$，$t=\sqrt{de}\le1/2$。
+非对角 HS 界为 $(1+\eta_0)d_id_j/Dstar$；
+对角由三角不等式
+$\|\gamma_i B_i^*B_i\|_{\rm HS}\le(1+a)\sqrt{d_i}$。
+故
+\[
+ \operatorname{tr}Q^2\le (R^2/Dstar)X,\quad
+ X=(1+\eta_0)+(1+a)^2s.
+\]
+R>0 且原迹下界为正，故 D>0，且 $1+\eta_1>0$。
+令 $P=1+5s$，有
+$(1+\eta_1)X\le P(1-a)^2$：
+左侧由 $(1+s/2)[1+s/2+(1+s/2)^2s]$ 控制，
+与 $P(1-s/2)^2$ 的差（右减左）为
+$2s-(13/2)s^2+(1/2)s^3-(1/8)s^4\ge0$
+对 $0<s\le1/4$ 成立（前两项≥3s/8，后两项≥0）。
+又令 $b=1-a-t^2-ta>0$，
+由于 $s\le1/20,a\le1/40,t\le1/2$，
+$2(P+3t)(t+a)\le 2(11/4)(21/40)=231/80
+<117/40\le3(1-a)$。
+展开平方差得到
+\[
+ (P+3t)b^2-P(1-a)^2
+ =3t(1-a)^2-2(P+3t)(1-a)t(t+a)
+ +(P+3t)t^2(t+a)^2\ge0.
+\]
+这里第一项与第二项之和非负正是上述常数界。
+结合第608章，
+$D\,\operatorname{tr}Q_c^2
+\le R^2(1+\eta_1)X\le(P+3t)(bR)^2
+\le(P+3t)(\operatorname{tr}Q_c)^2$。
+故得到 F1 的 $5sg+3\sqrt{de}$ 误差。
+这给出实际 num_main/num_ram/num_step 的独立纸面证明，
+并与 F2 的 $2e_0$ 配对。
+不将这些矩阵不等式误称为任意格子上的斜率结论。
+
+\chapter{词数下界、分歧线性转移及格子接口}
+\label{ch:words-ramlin-610}
+固定 ChainSlopeWindows/JointDModelAppliesUnitLattice.lean。
+对正数 Dstar,sg,C0,Gam，若
+$|I|\ge C0\,Gam^2/sg$，
+且所有 $d_i^S\ge Dstar/(C0\,Gam^2)$，
+逐项求和及乘非负因子得到
+\[
+ R_s=\sum_i d_i^S\ge |I|Dstar/(C0\,Gam^2)
+ \ge Dstar/sg>0 .
+\]
+此为 word_count_bound_holds；不由正数假设直接得到两个计数条件。
+ramification_linear_case_holds 将一般有限指标通过
+toFin、toFinV 变为 Fin 矩阵；重编号保持乘法、共轭、
+单位矩阵、迹、HS 范数与基数（逐指标双射）。
+input_size_transfer_holds、ramification_transfer_holds
+提供实际的相容等式。调用第608--609章两项压缩界，
+再以 first_family_transfer_holds、second_family_transfer_holds
+运回 FrameTraceRatioLinear、FrameDeviationLinear。
+$e=2e_0$，$\sqrt{e_0}\le sg/2\le1/40$
+给 $e\le1/800\le1/4$。$R_c\ge(1-de)R_s>0$。
+实际 ramification_condition_holds 将这些条件与
+LatGeom、LatNum、$\gamma_i>0$、$Ball_i=B_iV_i$ 结合。
+其结论有两个版本：普通版多扣 $\log |I|$，
+sharp 版不扣；joint_a_ramified_holds 取第一投影，
+不能误把它说成调用第二投影。
+flat_lattice_theorem_holds 与 sharp_flat_lattice_theorem_holds
+分别拆开 LatGeom 的十五字段、LatNum 的五字段，
+调用 theoremF 与 theoremFSharp。
+下面一章展开 sharp 的关键斜率积分；
+LatGeom 的真实映射和高度条件仍为独立输入。
+
+\chapter{Harder--Narasimhan 截断与斜率层蛋糕积分}
+\label{ch:hn-layer-cake-611}
+固定 HarderNarasimhan/HarderNarasimhanProofs/TheoremFSharp.lean。
+设有限非空修正源斜率族 $l_{ij}\le s+u,\ u\ge0$，
+其总平均至少 s。令 $N$ 为总个数，
+$B_\tau=\#\{l_{ij}<s-\tau\}$，$\tau\ge0$。
+由逐项上界
+$sN\le\sum l_{ij}\le(s-\tau)B_\tau+(s+u)(N-B_\tau)$，
+得 $(u+\tau)B_\tau\le uN$。
+当 $u+\tau>0$ 得比例≤$u/(u+\tau)$；
+当 $u=\tau=0$，所有斜率≤s 且平均≥s，
+故每项等于 s，$B_0=0$，符合总定义零除法。
+源用 $\theta_i(\tau)=(s-\tau+h_i-c_K)/2$，
+截断 $N_i(\tau)=hnStep(N_i,\theta_i(\tau))$。
+由 frameB_count_lt 及整数秩与 K 秩相差 $[K:\mathbb Q]$，
+上述比例控制截断的 K 秩亏损。
+对目标格子 cc，令 $\theta'=(s-\tau-c_K)/2$，
+$St(\tau)=hnStep(cc,\theta')$。
+源 slope_inequality_mean、hBN、hht 保证
+$B_iN_i(\tau)\subset St(\tau)$：
+非零像的最小斜率≥目标阈值且像在 cc 内；
+零像单列。故其和 M 的秩≤St 的秩。
+thmF_place 调用 FrameLA1 给矩阵控制的秩亏损，
+结合 $(1-\delta)Dall\le Drows$、$0\le\delta<1$，
+目标修正斜率 $q_j$ 的低尾计数满足
+\[
+ \#\{q_j<s-\tau\}/n\le
+ w(\tau)=(1-\delta)^{-1}(\eta+4\sqrt e+4u/(u+\tau)).
+\]
+n>0 源由总列数正、F2 及 $e\le1/4$ 排除空行，
+再由满格子取得；并由 HH 条件有 $q_j\ge s-HH$。
+有限层蛋糕：$(s-q_j)_+=\int_0^{HH}1_{q_j<s-\tau}\,d\tau$，
+端点不影响积分，故
+$s-\frac1n\sum q_j\le\frac1n\sum(s-q_j)_+
+\le\int_0^{HH}\min(1,w(\tau))\,d\tau
+\le\int_0^{HH}w(\tau)\,d\tau$。
+当 u>0，积分有 $\int_0^{HH}u/(u+\tau)d\tau
+=u\log(1+HH/u)$；u=0 时总定义为0。
+由修正斜率平均等于 muDef，得到
+\[
+ \mu(cc)\ge s-\frac{4u\log(1+HH/u)+(\eta+4\sqrt e)HH}{1-\delta}.
+\]
+普通版减 $\log |I|\ge0$ 即得。
+本章明确区分已展开的计数和积分、与尚待独立审计的
+FrameLA1、thmF_place、HN 截断性质、高度传递及格子实现。
+不把这些深层输入当作层蛋糕恒等式的结论。
+
+\chapter{分式理想消去与局部赋值的线性延伸}
+\label{ch:nu-map-valuations-612}
+固定 GroupLattices/JointServices/ShiftIdealSgFl.lean
+及 GroupLattices/ServJointF.lean。
+设 $I=Iu(D,L,u)$ 为有限非零素理想的整数幂积，
+负幂允许，故为非零可逆分式理想。
+shiftIdeal_sgFl 用 supp 之外 sg=0，取整为0，
+证明无限乘积有限化后经 plEq 双射等于 I。
+对 K 线性映射 e，$e(IN)=I e(N)$：
+双方皆由 $ae(x)=e(ax)$ 的生成元张成。
+实际 hlat、hshift、NprimeDef 给
+$I e(Nu)=D.div.Nu(u).L=I L.NuLat(u)$。
+乘 $I^{-1}$，利用分式理想作用结合律及单位理想作用恒等，
+得 $e(Nu)=L.NuLat(u)$，即 nu_map_eq，
+故 nu_into 对任意 $x\in Nu$ 成立。
+不能仅从两格子同秩或有非零交推出该等式。
+对离散赋值 v 定义集合 $S_s=\{0\}\cup\{y\ne0:v(y)\ge s\}$，
+$s$ 为任意实数。由非 Archimedean 三角不等式，
+该集合对加法封闭；对整理想环元素 a，
+$a=0$ 或 $v(a)\ge0$，故 $ay\in S_s$。
+源 perToVal2F 的 CutUp 将 F 的真实列向量
+写成有限 $\sum c_jF_j$，$c_j$ 属整数环，
+每个 $F_j$ 在 Mtilde 与 V0 交中。
+adm2 对真实格子元素给代数值 $y_j$ 及 $y_j\in S_s$。
+perCol_lin 与 embLL 单射、dcPt 的兼容等式
+给 $Pt(x,F)=\sum c_jy_j\in S_s$。
+再对 x 的 span 作生成元、零、加法、整数环标量四分支归纳，
+局部赋值下界延伸到全模。
+val2AllAtRF 用 hB.mu 将实际素位 z 的 $\muAt$
+识别为 B.tup(B.tz z)，由 Used 的见证调用 CutUp，
+取 $s=\lfloor ur(D,w,L.sg(u,w))\rfloor$，
+再由 nu_into 及 adm2 得上述结果。
+保留 CutUp、adm2、NprimeDef、真实列兼容及分歧秩公式；
+第211章反例的完整传递依赖隔离仍未完成。
+未重读原 PDF，未独立 Lean kernel replay、公理审计或
+XeLaTeX 编译；GRH 尚未独立证明。

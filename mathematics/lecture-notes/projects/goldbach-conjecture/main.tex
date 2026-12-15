@@ -1,0 +1,3719 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=onecol,11pt,openany,oneside]{elegantbook}
+% 使用 TeX Live 的独立简体中文字体，避免系统 TTC 默认选中日文字形。
+\setCJKmainfont[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+\setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\addbibresource{references.bib}
+\DeclareMathOperator{\rad}{rad}
+\definecolor{GBInk}{HTML}{20394B}
+\definecolor{GBAccent}{HTML}{376779}
+\definecolor{GBPaper}{HTML}{F7F6F1}
+\colorlet{structurecolor}{GBInk}
+\geometry{a4paper,left=25mm,right=25mm,top=28mm,bottom=28mm,headheight=15pt,headsep=6mm,footskip=12mm}
+\setstretch{1.30}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{.22em plus .10em minus .05em}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\counterwithout{section}{chapter}
+\renewcommand{\thesection}{\ifnum\value{section}<100 0\fi\ifnum\value{section}<10 0\fi\arabic{section}}
+\renewcommand{\theHsection}{\arabic{section}}
+\definecolor{GBMuted}{HTML}{596A70}
+\definecolor{GBRule}{HTML}{B9C9CB}
+\colorlet{second}{GBAccent}
+\setlength{\cftbeforechapskip}{.85em}
+\setlength{\cftsecindent}{1.4em}
+\setlength{\cftsecnumwidth}{3em}
+\setlength{\cftbeforesecskip}{.10em}
+\renewcommand{\cftchapfont}{\sffamily\bfseries\color{GBInk}}
+\renewcommand{\cftchappagefont}{\bfseries\color{GBInk}}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecdotsep}{2}
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries\color{GBInk}\raggedright}
+  {\large\color{GBAccent}\xchaptertitle}{.75ex}
+  {\fontsize{23}{31}\selectfont}[\vspace{.65ex}{\color{GBRule}\titlerule[.6pt]}]
+\titleformat{name=\chapter,numberless}[display]
+  {\sffamily\bfseries\color{GBInk}\raggedright}{}{0pt}
+  {\fontsize{23}{31}\selectfont}[\vspace{.65ex}{\color{GBRule}\titlerule[.6pt]}]
+\titlespacing*{\chapter}{0pt}{6pt}{2.1ex}
+\titleformat{\section}[hang]{\sffamily\bfseries\large\color{GBInk}}
+  {\color{GBAccent}\thesection}{.85em}{}
+\titlespacing*{\section}{0pt}{1.95ex plus .4ex minus .2ex}{.55ex}
+\fancyhf{}
+\fancyhead[L]{\small\color{GBMuted}哥德巴赫猜想专题讲义}
+\fancyhead[R]{\small\color{GBMuted}\leftmark}
+\fancyfoot[C]{\small\color{GBMuted}\thepage}
+\renewcommand{\headrule}{\color{GBRule}\hrule width\textwidth height .4pt}
+\renewcommand{\headrulewidth}{.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\color{GBMuted}\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\title{哥德巴赫猜想专题讲义}
+\author{三千弱水杂谈}
+\date{2026年12月}
+\hypersetup{pdftitle={哥德巴赫猜想专题讲义},pdfauthor={三千弱水杂谈；AI协作署名：GPT、Gemini、DeepSeek},
+  pdfkeywords={Goldbach conjecture, additive number theory, sieve methods},
+  linkcolor=GBAccent,citecolor=GBAccent,urlcolor=GBAccent,
+  bookmarksopenlevel=1}
+% 专题编号冻结；辅助引理、定理按章独立编号。
+\newcommand{\entry}[2]{\section{#2}\label{gb:#1}}
+\newcommand{\topicref}[1]{\hyperref[gb:#1]{专题~\ref*{gb:#1}}}
+\def\GBClassSplit#1 · #2\relax{#1}
+\newcommand{\topicclass}[1]{\par\noindent{\small\sffamily\color{GBMuted}\GBClassSplit#1 · \relax}\par\nobreak\smallskip}
+\newcommand{\forward}{\par\smallskip\noindent\textbf{\color{GBAccent}正向证明}\quad}
+\newcommand{\backward}{\par\smallskip\noindent\textbf{\color{GBAccent}反向证明}\quad}
+% 独立的章内辅助结论编号，不改变专题编号。
+\newcounter{gbaux}[chapter]
+\renewcommand{\thegbaux}{\arabic{chapter}.\arabic{gbaux}}
+\providecommand{\theHgbaux}{}
+\renewcommand{\theHgbaux}{\theHchapter.\arabic{gbaux}}
+\newcommand{\gbauxhead}[3]{\par\addvspace{.85em}\refstepcounter{gbaux}%
+  \noindent\label{aux:#2}{\sffamily\bfseries\color{GBAccent}#1~\thegbaux}\enspace
+  {\bfseries #3}\par\nobreak\smallskip}
+\newcommand{\gblemma}[2]{\gbauxhead{引理}{#1}{#2}}
+\newcommand{\gbtheorem}[2]{\gbauxhead{定理}{#1}{#2}}
+\newcommand{\gbauxref}[1]{\hyperref[aux:#1]{\ref*{aux:#1}}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[GBPaper] (current page.south west) rectangle (current page.north east);
+\fill[GBInk] (current page.south west) rectangle ([xshift=5mm]current page.north west);
+\draw[GBAccent,line width=.55pt] ([xshift=28mm,yshift=-30mm]current page.north west) -- ([xshift=-28mm,yshift=-30mm]current page.north east);
+\node[anchor=west,font=\small\sffamily\bfseries,text=GBAccent]
+  at ([xshift=28mm,yshift=-70mm]current page.north west) {数论专题研究\quad ·\quad 一百个专题};
+\node[anchor=west,align=left,font=\bfseries\fontsize{35}{47}\selectfont,text=GBInk]
+  at ([xshift=28mm,yshift=-101mm]current page.north west) {哥德巴赫猜想\\专题讲义};
+\node[anchor=west,font=\small,text=GBMuted]
+  at ([xshift=28mm,yshift=-129mm]current page.north west) {从局部密度、圆法与筛法理解素数加法问题};
+\draw[GBAccent,line width=.9pt] ([xshift=29mm,yshift=-145mm]current page.north west) -- ++(24mm,0);
+\node[anchor=west,font=\large\bfseries,text=GBInk] at ([xshift=28mm,yshift=-160mm]current page.north west) {编者：三千弱水杂谈};
+\node[anchor=west,font=\small,text=GBMuted] at ([xshift=28mm,yshift=-174mm]current page.north west) {AI 协作署名：GPT\quad ·\quad Gemini\quad ·\quad DeepSeek};
+\node[anchor=west,font=\small,text=GBMuted] at ([xshift=28mm,yshift=-188mm]current page.north west) {2026 年 12 月};
+\node[anchor=south east,font=\fontsize{41}{48}\selectfont,text=GBAccent!28!GBPaper]
+  at ([xshift=-27mm,yshift=30mm]current page.south east) {$2n=p+q$};
+\end{tikzpicture}
+\null\vfill
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\AddToHook{shipout/background}[gb-watermark]{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[rotate=35,text=black!3!white,font=\sffamily\bfseries\fontsize{42}{52}\selectfont] at (current page.center) {三千弱水杂谈};
+\end{tikzpicture}}
+\chapter*{前言}
+\phantomsection
+\addcontentsline{toc}{chapter}{前言}
+\begingroup
+\setstretch{1.18}
+\setlength{\parskip}{.10em plus .05em minus .02em}
+\section*{一、问题与研究边界}
+素数由乘法分解决定，而哥德巴赫猜想研究素数的加法结构。现代二元哥德巴赫猜想断言：每个不小于 $4$ 的偶数都能表示为两个素数之和。这一问题源于 $1742$ 年哥德巴赫与欧拉的通信\cite{goldbachhistory}。困难不在于找到大量素数表示，而在于保证每个偶数都有表示。
+
+解析数论、圆法与筛法推动了这一问题的研究。维诺格拉多夫证明了每个充分大的奇数都能表示为三个素数之和，陈景润证明了充分大偶数可以表示为一个素数与一个至多含两个素因子的数之和，赫尔戈特完成了三元哥德巴赫猜想的证明。大规模计算验证与例外集估计进一步揭示了二元问题的结构。然而，三元定理、几乎素数表示与平均意义上的结论，都不能代替二元猜想的完整证明。
+
+\section*{二、全书结构与阅读约定}
+本书按十章、一百个专题组织内容。前两章从基本命题、表示数及生成函数出发；第三、四章介绍局部同余、奇异级数和圆法，相关经典起点见哈代–李特尔伍德的论文\cite{hl1923}；第五、六章讨论加权素数和、筛法及陈氏定理；第七、八章研究例外集、平均估计与三元问题；最后两章介绍计算验证、显式阈值及条件研究路线。读者既可循序阅读，也可借助交叉引用查阅所需工具。
+
+本书力求明确区分无条件结论、等价判据、充分条件、条件推论与引用的已知定理。证明中保留量词、参数范围及误差项；辅助引理与定理按章编号，文献题名保留原文，便于检索。尚未独立核验的解析输入与数值常数均注明其适用边界。全书旨在提供可读、可查、可复核的数学讲义，不宣称已经证明二元哥德巴赫猜想。
+
+\endgroup
+\chapter*{记号与阅读约定}
+\phantomsection
+\addcontentsline{toc}{chapter}{记号与阅读约定}
+设 $\mathbb P$ 为现代意义下的正素数集合（不含1），$\chi(n)=\mathbf1_{\mathbb P}(n)$，非正整数处取0。记 $e(t)=\exp(2\pi it)$，$\Lambda$ 为冯·曼戈尔特函数，$\mu$ 为莫比乌斯函数，$\Omega(n)$ 按重数计素因子。二元表示均允许素数重复；除特别说明，表示数均按有序对计。
+\[
+r(N)=\sum_{p+q=N}1,\qquad
+R(N)=\sum_{p+q=N}\log p\log q.
+\]
+记 $G$ 为二元猜想：每个偶数 $N\ge4$ 均满足 $r(N)>0$。各含误差项的渐近估计均在注明的参数范围内理解，常数不允许暗中依赖正在趋于无穷的变量。
+
+\begingroup
+\setstretch{1.14}\small\tableofcontents
+\endgroup
+\mainmatter
+\chapter{基本猜想与等价表述}
+\entry{001}{二元哥德巴赫猜想}
+\topicclass{基准猜想 · 加法表示}
+对每个偶数 $N\ge4$，存在 $p,q\in\mathbb P$ 使 $N=p+q$。$N=4$ 只有 $2+2$；当 $N>4$ 为偶数时，不可能恰有一个加数为2，否则另一加数为大于2的偶数。因此后续仅需考虑两个奇素数之和，且不能把 $N=4$ 排除后忘记补回。
+
+\entry{002}{表示数的正性}
+\topicclass{等价判据 · 离散卷积}
+记二元表示数为
+\[
+r(N)=\sum_{j=1}^{N-1}\chi(j)\chi(N-j).
+\]
+则 $G$ 等价于对每个偶数 $N\ge4$ 有 $r(N)\ge1$。
+\forward 每个素数表示对应和式中的一个1，故下界成立。
+\backward 各项为0或1，非零和必含一个1，对应 $j,N-j$ 均为素数。此处没有渐近假设。
+
+\entry{003}{半区间与无序表示}
+\topicclass{等价判据 · 对称性}
+令 $u(N)$ 为满足 $p\le q$ 的素数对数，$d(N)=\chi(N/2)$（$N$ 偶）。交换两加数给出
+\[
+r(N)=2u(N)-d(N).
+\]
+证明：非对角无序对各产生两个有序对，对角仅产生一个，且对角存在当且仅当 $N/2$ 是素数。因此 $G$ 等价于 $u(N)>0$，也等价于每个偶数 $N\ge4$ 存在区间 $[2,N/2]$ 内的素数 $p$ 使 $N-p$ 为素数。不能以有序表示数至少2作为一般等价判据：$N=4,6$ 各只有一个对角表示。
+
+
+\gblemma{ordered-involution}{有序表示的对合分解}
+固定偶数 $N=2n\ge4$，设 $\mathcal R_N=\{(p,q)\in\mathbb P^2:p+q=N\}$。交换映射 $\iota(p,q)=(q,p)$ 满足 $\iota^2=\mathrm{id}$。其不动点集合恰为 $\{(n,n)\}$ 与 $\mathcal R_N$ 的交集。
+\begin{proof}
+由 $p=q$ 及 $p+q=2n$ 得 $p=q=n$，反之显然。有限集合 $\mathcal R_N$ 的轨道长度只能为1或2。若有 $t$ 个二元轨道及 $d=\chi(n)$ 个单元轨道，则 $r(N)=2t+d$、$u(N)=t+d$，消去 $t$ 即得 $r(N)=2u(N)-d$。当 $d=0$ 时，$r(N)>0$ 等价于 $r(N)\ge2$；当 $d=1$ 时，正性由不动点直接保证。
+\end{proof}
+\noindent 该引理同时支撑后文的中心参数及模二系数判据，其中并未使用 $G$。
+
+
+\forward 每个有序表示都能交换为满足 $p\le q$ 的表示。\backward 每个无序表示本身给出一个有序表示，故对全部偶数的无序正性推出 $G$。
+
+\entry{004}{素数集合的反射交集}
+\topicclass{等价判据 · 集合论}
+令 $A_N=\mathbb P\cap[2,N-2]$，$B_N=N-A_N$。映射 $p\mapsto N-p$ 为对合，且
+\[
+r(N)=|A_N\cap B_N|.
+\]
+事实上每个交集元素 $p$ 唯一决定有序表示 $(p,N-p)$，反之亦然。故二元猜想等价于每个偶数 $N\ge4$ 的反射交集非空。仅有 $|A_N|$ 的渐近估计不能保证交集非空；一般有限集合的交集下界为 $2|A_N|-(N-3)$，在素数稀疏的情形并不足以保证正性。
+
+
+\forward 给定表示 $p+q=N$，则 $p=N-q$ 同时属于两集合。\backward 取反射交集中的元素 $p$，则 $p,N-p$ 均为素数。
+
+\entry{005}{对称距离与中心素数对}
+\topicclass{等价判据 · 中心参数}
+令 $N=2n$，定义
+\[
+D(n)=\{d\in\mathbb Z:0\le d\le n-2,\
+n-d,n+d\in\mathbb P\}.
+\]
+无序表示 $(p,q)$ 与 $d=(q-p)/2$ 一一对应，因为偶数和保证两数同奇偶。于是 $|D(n)|=u(2n)$，$G$ 等价于每个 $n\ge2$ 有 $D(n)\ne\varnothing$。要求 $d$ 远小于 $n$ 则是额外限制，并非此等价本身。边界 $n=2$ 对应 $d=0$。
+
+
+\forward 对给定表示交换两端使 $p\le q$，取 $d=n-p$。\backward 若中心参数集合非空，取 $d$，则 $n-d+n+d=2n$ 给出表示。
+
+\entry{006}{偶数表示的非负乘积判据}
+\topicclass{等价判据 · 有限布尔运算}
+对 $N=2n\ge4$ 定义
+\[
+B(N)=\prod_{j=2}^{n}(1-\chi(j)\chi(N-j)).
+\]
+每个因子为0或1；乘积等于0当且仅当至少一个因子为0。由\topicref{003}，$G$ 等价于全部这样的 $B(N)=0$。这个乘积不能仅凭每个因子平均小于1而断言恰为0；这一有限布尔判据不提供独立的素数分布估计。
+
+
+\forward 任一表示使乘积中相应布尔因子为零。\backward 有限乘积为零必有一个零因子，由其定义得到两个素数。
+
+\entry{007}{最小素数见证与有限搜索半径}
+\topicclass{等价判据 · 最小见证}
+对偶数 $N=2n\ge4$，令 $m(N)$ 为使 $p,N-p$ 均为素数的最小 $p\le n$；若不存在则取 $+\infty$。由\topicref{003}，$G$ 等价于 $m(N)\le N/2$ 对全部偶数成立。若能建立 $m(N)\le H(N)\le N/2$ 的统一上界，则亦能证明猜想，但要求 $H(N)=o(N)$ 是更强的搜索半径条件，不能由单纯存在性推出。此记号将最小加数问题与表示数问题分开。
+
+
+\forward 有表示时有限候选集合非空，最小见证不超过 $N/2$。\backward 有限最小见证本身就是一个素数加数，故其补数亦为素数。
+
+\entry{008}{反例的必要局部性质}
+\topicclass{无条件结论 · 反例约束}
+若偶数 $N\ge4$ 是反例，则 $N>6$，$N/2$ 不是素数，且对每个奇素数 $p<N-2$，奇数 $N-p$ 必为合数。因为 $4=2+2$、$6=3+3$，若 $N/2$ 为素数则有对角表示；若任意上述 $N-p$ 为素数便形成反例所排除的表示。反向也成立：对 $N>6$，若所有奇素数 $p<N-2$ 的补数皆合数，则没有二元表示。这一反例描述不假定合数补数拥有共同的小素因子。
+
+\entry{009}{补集计数与反例等价}
+\topicclass{等价判据 · 集合计数}
+记 $A_N$ 如\topicref{004}，$C_N=\{p\in A_N:N-p\notin\mathbb P\}$。则 $r(N)=|A_N|-|C_N|$，因为素数与非素数补数将 $A_N$ 分成不交两类。故 $G$ 等价于全部偶数 $N\ge4$ 有 $|C_N|<|A_N|$。在 $N>4$ 时，应注意 $p=2$ 的补数为合数，它确实属于 $C_N$；因此不能将所有候选补数均视为奇数。真正困难是严格小于，而非非严格上界。
+
+
+\forward 表示给出不属于 $C_N$ 的 $A_N$ 元素。\backward 严格基数不等式保证存在 $A_N\setminus C_N$ 元素，故有表示。
+
+\entry{010}{偶数分块与一致覆盖}
+\topicclass{等价判据 · 区间分割}
+令 $I_j=\{N:2^j\le N<2^{j+1},\ 2\mid N\}$，$j\ge2$。各 $I_j$ 互不相交，且并集恰为所有不小于4的偶数。因此 $G$ 等价于每个 $j\ge2$ 有 $\min_{N\in I_j}r(N)\ge1$。若已验证前 $J$ 个块，则仅需对所有后续块证明此下界。只对无穷多个 $j$ 取得正下界不能保证覆盖其余区间。
+
+
+\forward 每个区间内的整数都受全称命题约束。\backward 任一偶数 $N\ge4$ 都属于唯一一个二进区间，故该区间下界适用于 $N$。
+
+\chapter{生成函数与有限代数}
+\entry{011}{形式幂级数的系数判据}
+\topicclass{等价判据 · 生成函数}
+在 $\mathbb Z[[z]]$ 中定义 $P(z)=\sum_{p\in\mathbb P}z^p$。则
+\[
+[z^N]P(z)^2=r(N).
+\]
+每个系数只包含有限个乘积，故无需解析收敛。由\topicref{002}，$G$ 等价于全部偶次系数（次数至少4）严格为正。
+
+
+\gblemma{finite-coefficient}{形式卷积的有限性}
+设 $a_i,b_i$ 为任意整数序列（$i\ge0$），令 $A(z)=\sum a_i z^i$、$B(z)=\sum b_i z^i$。则 $[z^N](AB)=\sum_{i=0}^N a_ib_{N-i}$。
+\begin{proof}
+对任意固定 $N$，将 $A,B$ 分别截断至次数 $N$。任一被舍弃的单项均具有次数大于 $N$，且另一个级数没有负次数，故不可能影响 $z^N$ 的系数。有限多项式乘法给出所述公式。这一论证也说明，改变截断阈值但保持其不小于 $N$，不会改变该系数。
+\end{proof}
+\forward 若 $G$ 为真，\topicref{002} 给出每个偶次系数至少1。
+\backward 若相应系数严格为正，非负的有限和中必有一对素数指标同时为1，从而得到二元表示。
+
+\entry{012}{奇素数的移位生成函数}
+\topicclass{等价判据 · 奇数编码}
+令 $A(w)=\sum_{p>2}w^{(p-1)/2}$。对 $n\ge3$，
+\[
+[w^{n-1}]A(w)^2=r(2n).
+\]
+因为 $(p-1)/2+(q-1)/2=n-1$ 当且仅当 $p+q=2n$，而 $2n>4$ 的素数表示只能用奇素数。故全部 $k\ge2$ 的系数 $[w^k]A(w)^2$ 为正与 $G$ 等价，另用 $4=2+2$ 补边界。
+
+
+\forward 对 $n\ge3$，由 $G$ 得两个奇素数表示，从而移位系数正。\backward 对每个 $n\ge3$，正系数给出两个奇素数；对 $n=2$ 用 $4=2+2$。
+
+\entry{013}{截断多项式与有限证书}
+\topicclass{无条件结论 · 有限代数}
+给定整数 $X\ge4$，令 $P_X(z)=\sum_{p\le X}z^p$。对 $N\le X$ 有 $[z^N]P_X^2=r(N)$，因为任何表示的加数都小于 $N$。因此有限乘法即可精确检查区间。若用长度 $M>2X$ 的离散傅里叶变换进行循环卷积，次数最高 $2X$，不发生绕回混叠；浮点计算还必须配合误差认证，不能将近似系数直接视为整数证书。
+
+\entry{014}{整数进位编码与精确系数恢复}
+\topicclass{无条件结论 · 整数卷积}
+固定整数 $X\ge4$，取基数 $b>X+1$，令 $A=\sum_{p\le X}b^p$。平方展开中次数 $k$ 的系数 $c_k$ 至多为 $X+1$，因每个第一加数最多对应一个第二加数。因此 $0\le c_k<b$，没有进位，
+\[
+c_k=\left\lfloor A^2/b^k\right\rfloor\bmod b.
+\]
+对 $4\le k\le X$，该数字恰为 $r(k)$。这提供纯整数的有限卷积方法，但指数位长增长使它未必比其他算法高效。
+
+\entry{015}{有限群上的正交系数}
+\topicclass{无条件结论 · 离散傅里叶}
+取整数 $M>2X$，记 $\zeta_M=e(1/M)$。则对 $0\le N\le X$，
+\[
+r(N)=\frac1M\sum_{j=0}^{M-1}
+ P_X(\zeta_M^j)^2\zeta_M^{-jN}.
+\]
+有限几何级数给出 $M^{-1}\sum_j\zeta_M^{jk}=\mathbf1_{M\mid k}$；展开后条件 $p+q\equiv N\pmod M$ 在 $0\le p+q\le2X<M$ 内恰为等式。因此公式精确。浮点 FFT 只能在误差小于半个整数单位并经过认证时恢复整数系数。
+
+\entry{016}{生成函数的微分加权恒等式}
+\topicclass{无条件结论 · 形式微分}
+令 $D=z\,d/dz$，由形式幂级数乘法法则，
+\[
+2P(z)DP(z)=D(P(z)^2).
+\]
+比较 $z^N$ 系数，得到 $\sum_{p+q=N}2q=Nr(N)$。交换加数也直接证明此式。它说明对称的一次加权没有提供新的独立存在性信息；即便带权形式看似更复杂，也必须先检验它与原表示数之间的恒等关系。
+
+\entry{017}{解析生成函数的圆内系数公式}
+\topicclass{无条件结论 · 柯西积分}
+在 $|z|<1$ 内，$P(z)=\sum_p z^p$ 绝对局部一致收敛，由几何级数控制。对 $0<\rho<1$，
+\[
+r(N)=\rho^{-N}\int_0^1 P(\rho e(\alpha))^2e(-N\alpha)\,d\alpha .
+\]
+在固定圆周上可逐项乘积积分；正交性只留下 $p+q=N$。因子 $\rho^{-N}$ 不可省去。公式不需要在单位圆上定义原无穷级数的点值。
+
+\entry{018}{模二系数与对角表示}
+\topicclass{无条件结论 · 特征二}
+在 $\mathbb F_2[[z]]$ 中有 $P(z)^2=P(z^2)$，因为交叉项成对消去。这给出 $r(2n)\equiv\chi(n)\pmod2$，并与\topicref{003} 的精确计数一致。若 $n$ 为素数，表示数必为奇数且正；若 $n$ 为合数，表示数为偶数，可能为0或正偶数。模二信息无法区分后二者。
+
+\entry{019}{素数阶卷积的同余恒等式}
+\topicclass{无条件结论 · 特征素数}
+设 $k$ 为素数，$r_k(N)=[z^N]P(z)^k$。在 $\mathbb F_k[[z]]$ 中弗罗贝尼乌斯恒等式给出 $P(z)^k=P(z^k)$。故当 $k\mid N$ 时 $r_k(N)\equiv\chi(N/k)\pmod k$，否则 $r_k(N)\equiv0\pmod k$。证明也可通过循环置换 $k$ 个加数：非全等的轨道大小为 $k$，固定点恰为全等素数元组。此法只提供模 $k$ 信息。
+
+\entry{020}{指数平滑下的表示总量}
+\topicclass{无条件结论 · 拉普拉斯生成函数}
+对 $t>0$，非负级数允许交换求和，从而
+\[
+\sum_{N\ge4}r(N)e^{-tN}
+=\left(\sum_p e^{-tp}\right)^2 .
+\]
+两边有限，因为 $\sum_p e^{-tp}\le\sum_{n\ge2}e^{-tn}<\infty$。这里 $N$ 遍历所有整数而不只偶数；若限定偶数，右端应改为 $e^{-4t}+(\sum_{p>2}e^{-tp})^2$。平滑总量控制整体规模，但不会自动给出逐点正性。
+
+\chapter{局部同余与奇异级数}
+\entry{021}{单素数局部密度}
+\topicclass{无条件结论 · 局部计数}
+对素数 $\ell$，令 $\nu_\ell(N)$ 为满足 $x\not\equiv0,N\pmod\ell$ 的剩余类个数。若 $\ell\mid N$，两禁类重合，故 $\nu_\ell(N)=\ell-1$；否则为 $\ell-2$。对偶数 $N$，$\ell=2$ 时为1，所有奇素数处均为正。因此不存在单素数局部障碍。这只涉及剩余类，不证明素数同时出现。
+
+\entry{022}{平方自由模数的精确局部计数}
+\topicclass{无条件结论 · 中国剩余定理}
+若 $d$ 平方自由，则
+\[
+\#\{x\bmod d:\gcd(x(N-x),d)=1\}
+=\prod_{\ell\mid d}\nu_\ell(N).
+\]
+由中国剩余定理，各素数位置的选择彼此独立，乘法原理给出等式。对偶数 $N$，任意固定有限素数集合均有允许的剩余类；这不等同于对无界素数集合存在同一个满足条件的整数。
+
+\entry{023}{二元奇异级数的正性}
+\topicclass{无条件结论 · 欧拉乘积}
+记双素数奇异常数为
+\[
+C_2=\prod_{\ell>2}\left(1-\frac1{(\ell-1)^2}\right).
+\]
+因 $\sum_{\ell>2}(\ell-1)^{-2}<\infty$ 且因子均正，利用 $\log(1-x)=-x+O(x^2)$ 得 $C_2>0$。将局部密度除以独立模型密度，得偶数 $N$ 的奇异级数
+\[
+\mathfrak S(N)=2C_2\prod_{\substack{\ell\mid N\\\ell>2}}
+\frac{\ell-1}{\ell-2}\ge2C_2.
+\]
+确实，$\nu_\ell(N)/\ell$ 除以 $(1-1/\ell)^2$，当 $\ell\nmid N$ 时得到 $1-(\ell-1)^{-2}$，当 $\ell\mid N$ 时得到 $\ell/(\ell-1)$。两者之比为 $(\ell-1)/(\ell-2)$。奇异级数为正是渐近模型的局部输入，不是表示数本身的正性。
+
+
+\gblemma{local-normalization}{局部因子的归一化与正下界}
+对偶数 $N$，设 $F_\ell(N)$ 为局部允许密度与独立模型密度之比。则
+\[
+F_\ell(N)=\frac{\ell\nu_\ell(N)}{(\ell-1)^2}.
+\]
+\begin{proof}
+随机均匀选模 $\ell$ 的剩余类，$x$ 与 $N-x$ 同时非零的比例恰为 $\nu_\ell(N)/\ell$；若两类独立，各非零概率为 $1-1/\ell$，乘积为 $(1-1/\ell)^2$。取比得到公式。对 $\ell=2$，$F_2(N)=2$；对奇素数，若 $\ell\mid N$ 则 $F_\ell(N)=\ell/(\ell-1)$，否则 $F_\ell(N)=\ell(\ell-2)/(\ell-1)^2$。二者之比是 $(\ell-1)/(\ell-2)$。此外 $0<1/(\ell-1)^2\le1/4$，故 $0\le-\log(1-(\ell-1)^{-2})\le2/(\ell-1)^2$。对奇素数求和有界，指数化得 $C_2>0$。所有整除 $N$ 的修正因子均至少1，给出统一下界 $2C_2$。
+\end{proof}
+
+\entry{024}{拉马努金和的除数公式}
+\topicclass{无条件结论 · 有限指数和}
+定义 $c_q(N)=\sum_{1\le a\le q,\ (a,q)=1}e(aN/q)$。利用莫比乌斯反演展开互素指标，有
+\[
+\begin{aligned}
+c_q(N)&=\sum_{d\mid q}\mu(d)
+ \sum_{1\le b\le q/d}e(bN/(q/d))\\
+&=\sum_{h\mid(q,N)} h\mu(q/h).
+\end{aligned}
+\]
+最后一步来自有限几何级数，并令 $h=q/d$。因此 $c_q(N)$ 是实整数，且 $c_q(-N)=c_q(N)$。当 $q$ 为素数 $\ell$ 时，$\ell\mid N$ 给出 $\ell-1$，否则给出 $-1$。对互素模数 $q_1,q_2$，除数公式分解为两个独立的乘积，故 $c_{q_1q_2}(N)=c_{q_1}(N)c_{q_2}(N)$。
+
+\entry{025}{二元奇异级数的拉马努金展开}
+\topicclass{无条件结论 · 绝对收敛}
+对固定正整数 $N$，级数
+\[
+\sum_{q\ge1}\frac{\mu(q)^2c_q(N)}{\varphi(q)^2}
+\]
+绝对收敛。事实上平方自由支集上的项是乘性的；素数 $\ell$ 处绝对局部增量为 $|c_\ell(N)|/(\ell-1)^2$。整除 $N$ 的素数只有有限个，其余增量为 $(\ell-1)^{-2}$，故绝对值的欧拉乘积有限。于是原级数等于
+\[
+\prod_\ell\left(1+\frac{c_\ell(N)}{(\ell-1)^2}\right).
+\]
+若 $N$ 为奇数，$\ell=2$ 的因子为0；若为偶数，各局部因子恰与\topicref{023} 的 $\mathfrak S(N)$ 相同。这里固定 $N$ 的收敛不能自动升级为关于 $N$ 的一致截断误差估计。圆法中的主弧级数背景参见 \cite{bg2026}。
+
+
+\gblemma{ramanujan-tail}{固定整数的显式截断尾项形式}
+对任意 $0<\epsilon<1$，存在与 $N,Q$ 无关的 $K_\epsilon$，使正整数 $N$、实数 $Q\ge1$ 满足
+\[
+\sum_{q>Q}\frac{\mu(q)^2|c_q(N)|}{\varphi(q)^2}
+\le K_\epsilon N Q^{-1+\epsilon}.
+\]
+\begin{proof}
+平方自由 $q$ 上，由\topicref{024} 的乘性及素数值，有 $|c_q(N)|=\prod_{\ell\mid(q,N)}(\ell-1)\le(q,N)\le N$。又 $\varphi(q)=q\prod_{\ell\mid q}(1-1/\ell)$。当 $\ell$ 充分大时 $(1-1/\ell)^{-2}\le\ell^\epsilon$；有限小素数的超出部分吸收入常数 $K'_\epsilon$，故 $\varphi(q)^{-2}\le K'_\epsilon q^{-2+\epsilon}$。由积分比较，$\sum_{q>Q}q^{-2+\epsilon}\ll_\epsilon Q^{-1+\epsilon}$，即得结论。这个估计保留了对 $N$ 的依赖；例如 $Q$ 仅为对数尺度时，不能据此声称尾项一致趋于0。
+\end{proof}
+
+
+\gbtheorem{ramanujan-divisor-tail}{拉马努金截断余项的除数型控制}
+设 $N\ge1$、$Q\ge1$，任取 $0<\epsilon<1$。则
+\[
+\sum_{q>Q}\frac{\mu(q)^2|c_q(N)|}{\varphi(q)^2}
+\ll_\epsilon \tau(N)Q^{-1+\epsilon}.
+\]
+\begin{proof}
+由引理~\gbauxref{ramanujan-tail} 的局部估计，平方自由 $q$ 上有 $|c_q(N)|\le(q,N)$、$\varphi(q)^{-2}\ll_\epsilon q^{-2+\epsilon}$。对任意正整数 $m$，$m=\sum_{d\mid m}\varphi(d)\le\sum_{d\mid m}d$，故
+\[
+\begin{aligned}
+\sum_{q>Q}(q,N)q^{-2+\epsilon}
+&\le\sum_{d\mid N}d^{-1+\epsilon}
+\sum_{k>Q/d}k^{-2+\epsilon}.
+\end{aligned}
+\]
+若 $d\le Q$，积分比较给出内和 $\ll_\epsilon (Q/d)^{-1+\epsilon}$；若 $d>Q$，内和至多 $\sum_{k\ge1}k^{-2+\epsilon}$，且 $d^{-1+\epsilon}\le Q^{-1+\epsilon}$。两种情形每个除数的贡献均为 $O_\epsilon(Q^{-1+\epsilon})$。共有 $\tau(N)$ 项，结论成立。
+\end{proof}
+\noindent 对任意 $\eta>0$，有 $\tau(N)\ll_\eta N^\eta$：对大素数 $p$，$j+1\le2^j\le p^{\eta j}$；有限小素数处取 $\sup_{j\ge0}(j+1)p^{-\eta j}<\infty$ 并相乘。故对固定 $b>0$，当 $Q\ge N^b$ 时，先取 $\epsilon=1/2$、$\eta=b/4$，尾项为 $O_b(N^{-b/4})$。这并不保证对数尺度截断具有同样的一致衰减。
+
+
+\gblemma{ramanujan-finite-norm}{拉马努金和的非负除数展开与有限区间二次矩}
+对正整数 $q,X$，存在非负系数 $h_q(d)$（$d\mid q$），使
+\[
+|c_q(N)|^2=\sum_{d\mid(q,N)}h_q(d),
+\qquad
+\sum_{1\le N\le X}|c_q(N)|^2\le X\varphi(q).
+\]
+当 $q\mid X$ 时取等号。
+\begin{proof}
+由\topicref{024} 的除数公式，在素数幂 $p^\nu$（$\nu\ge1$）处，
+\[
+|c_{p^\nu}(N)|^2
+=p^{2\nu-2}\mathbf1_{p^{\nu-1}\mid N}
++p^{2\nu-1}(p-2)\mathbf1_{p^\nu\mid N}.
+\]
+逐一核对 $p^{\nu-1}\nmid N$、$p^{\nu-1}\mid N$ 但 $p^\nu\nmid N$、$p^\nu\mid N$ 三种情况即得此式；最后一类的和为 $p^{2\nu-2}(p-1)^2$。两系数均非负（包括 $p=2$）。由拉马努金和的互素模数乘性，将这些有限局部展开相乘，得到所述 $h_q(d)$；当 $q=1$ 时取 $h_1(1)=1$。每个素数幂的局部平均为
+\[
+\frac{p^{2\nu-2}}{p^{\nu-1}}+
+\frac{p^{2\nu-1}(p-2)}{p^\nu}
+=\varphi(p^\nu).
+\]
+于是 $\sum_{d\mid q}h_q(d)/d=\varphi(q)$。交换有限求和，并利用 $\lfloor X/d\rfloor\le X/d$，
+\[
+\sum_{N\le X}|c_q(N)|^2
+=\sum_{d\mid q}h_q(d)\lfloor X/d\rfloor
+\le X\varphi(q).
+\]
+若 $q\mid X$，每个 $d\mid q$ 的取整均为等号。此式对 $q>X$ 同样成立。注意这里的区间从1开始；对任意平移区间不能照搬同一无附加项的上界。
+\end{proof}
+\noindent 与 \cite{bg2026} 第2.1节的拉马努金局部因子及式(2.9)--(2.10) 使用同一归一化；上述平方的非负展开是本书独立给出的有限推导。
+
+\gblemma{totient-three-halves-average}{欧拉函数负二分之三次相关权重的平均界}
+对实数 $Y\ge1$，有
+\[
+\sum_{n\le Y}(n/\varphi(n))^{3/2}\ll Y.
+\]
+因此对 $Q,P\ge1$，
+\[
+\sum_{q>Q}\varphi(q)^{-3/2}\ll Q^{-1/2},
+\qquad
+\sum_{q\le P}q\varphi(q)^{-3/2}\ll P^{1/2}.
+\]
+\begin{proof}
+定义平方自由整数上的非负乘性权重 $b(1)=1$、
+$b(p)=(1-1/p)^{-3/2}-1$，其余非平方自由数上置零。由欧拉函数公式，
+$(n/\varphi(n))^{3/2}=\sum_{d\mid n}b(d)$。
+函数 $(1-t)^{-3/2}$ 在 $0\le t\le1/2$ 上导数有界，故 $b(p)\ll1/p$。由非负性，
+\[
+\sum_{d\ge1}\frac{b(d)}d
+=\prod_p(1+b(p)/p)<\infty
+\]
+（有限素数乘积单调趋向左边，且由 $\sum_p p^{-2}<\infty$ 一致有界）。于是
+$\sum_{n\le Y}\sum_{d\mid n}b(d)
+=\sum_{d\le Y}b(d)\lfloor Y/d\rfloor\ll Y$。
+写 $\varphi(q)^{-3/2}=q^{-3/2}(q/\varphi(q))^{3/2}$，在区间 $(2^jQ,2^{j+1}Q]$ 上用前述平均界，所得上界为 $O((2^jQ)^{-1/2})$；求和得到第一式。第二式对 $(P/2^{j+1},P/2^j]$ 作同样分解，直到下端小于1，得到 $O(P^{1/2})$。不需要以逐点的 $q^\epsilon$ 上界取代平均控制。
+\end{proof}
+
+\gbtheorem{ramanujan-mean-square-tail}{奇异级数的均方截断尾界}
+令 $\mathfrak S(N)$ 为\topicref{025} 的拉马努金级数（奇数处取0），$\mathfrak S_Q(N)$ 为其 $q\le Q$ 的截断。对整数 $X\ge1$、实数 $Q\ge1$，
+\[
+\left(\sum_{N\le X}|\mathfrak S(N)-\mathfrak S_Q(N)|^2\right)^{1/2}
+\ll \sqrt{X/Q}.
+\]
+\begin{proof}
+由引理~\gbauxref{ramanujan-finite-norm} 及有限维闵可夫斯基不等式，任意有限截断尾的 $\ell^2$ 范数至多
+\[
+\sqrt X\sum_{q>Q}\frac{\mu(q)^2}{\varphi(q)^{3/2}}.
+\]
+引理~\gbauxref{totient-three-halves-average} 将其控制为 $O(\sqrt{X/Q})$。固定 $X$ 时坐标有限，\topicref{025} 已证明每个正整数处的级数绝对收敛；故令有限尾的上端趋于无穷，范数连续性保证不等式保留。所得隐常数为绝对常数，未用固定 $Q$ 的假设。
+\end{proof}
+\noindent 这个结果直接允许对数尺度的 $Q$，但它是关于 $N$ 的均方估计，并非逐点一致尾界。
+
+\entry{026}{偶数上的奇异级数平均值}
+\topicclass{无条件结论 · 平均欧拉乘积}
+令 $g(d)=\mu(d)^2\prod_{\ell\mid d}(\ell-2)^{-1}$（$d$ 奇），偶数 $d$ 时取0，$g(1)=1$。对 $n\ge1$，\topicref{023} 给出
+\[
+\mathfrak S(2n)=2C_2\sum_{d\mid n}g(d).
+\]
+于是整数 $Y\ge1$ 上
+\[
+\frac1Y\sum_{n\le Y}\mathfrak S(2n)
+=2C_2\sum_{d\le Y}g(d)\frac{\lfloor Y/d\rfloor}{Y}.
+\]
+每个因子 $\lfloor Y/d\rfloor/Y$ 趋于 $1/d$ 且不超过 $1/d$，而 $\sum_d g(d)/d$ 收敛，因其欧拉乘积为 $\prod_{\ell>2}(1+1/(\ell(\ell-2)))=C_2^{-1}$。用绝对收敛尾和控制交换极限，得
+\[
+\lim_{Y\to\infty}\frac1Y\sum_{n\le Y}\mathfrak S(2n)=2.
+\]
+平均值为2与每个偶数的局部主项正性相容，但不涉及实际表示误差。
+
+\entry{027}{素数幂模数的局部提升}
+\topicclass{无条件结论 · 局部同余}
+对素数 $\ell$ 及整数 $k\ge1$，约束 $\gcd(x(N-x),\ell^k)=1$ 等价于模 $\ell$ 的两个非零约束。因此每个允许的模 $\ell$ 类恰有 $\ell^{k-1}$ 个模 $\ell^k$ 提升，允许类总数为 $\ell^{k-1}\nu_\ell(N)$。结合中国剩余定理，对任意正整数 $d$ 的允许类数为
+\[
+d\prod_{\ell\mid d}\frac{\nu_\ell(N)}{\ell}.
+\]
+这解释了局部模型为何只涉及不同素因子，而不是指数。
+
+\entry{028}{奇异级数均值的定量余项}
+\topicclass{无条件结论 · 平均估计}
+沿用\topicref{026} 的 $g(d)$。对任意 $0<\epsilon<1$，有 $g(d)\ll_\epsilon d^{-1+\epsilon}$：在奇平方自由 $d$ 上，$dg(d)=\prod_{\ell\mid d}\ell/(\ell-2)$，而对充分大 $\ell$ 每因子不超过 $\ell^\epsilon$，其余有限素数吸收入常数。于是
+\[
+\sum_{d\le X}g(d)\ll_\epsilon X^\epsilon,\qquad
+\sum_{d>X}\frac{g(d)}d\ll_\epsilon X^{-1+\epsilon}.
+\]
+用 $\lfloor X/d\rfloor=X/d+O(1)$ 代入\topicref{026} 的恒等式，得到
+\[
+\sum_{n\le X}\mathfrak S(2n)=2X+O_\epsilon(X^\epsilon)
+\]
+（实数 $X\ge1$）。此为奇异级数自身的平均式，不是素数表示数的平均渐近式。
+
+
+\gbtheorem{mean-log}{均值余项的对数级加强}
+对实数 $X\ge2$，无条件有
+\[
+\sum_{n\le X}\mathfrak S(2n)=2X+O(\log X).
+\]
+\begin{proof}
+令 $f(m)=1/m$；定义非负乘性函数 $b$，支集为奇平方自由数，$b(1)=1$、$b(\ell)=2/(\ell(\ell-2))$。其总和
+\[
+B=\sum_{m\ge1}b(m)=\prod_{\ell>2}(1+b(\ell))
+\]
+有限，因 $\sum_{\ell>2}b(\ell)<\infty$。对奇平方自由 $d$，$(f*b)(d)=\prod_{\ell\mid d}(1/\ell+b(\ell))=g(d)$；其他 $d$ 上 $g(d)=0$，而卷积非负。故逐点 $g\le f*b$，并有
+\[
+\sum_{d\le X}g(d)
+\le\sum_{v\le X}b(v)\sum_{u\le X/v}\frac1u
+\le B(1+\log X).
+\]
+尾项方面，积分比较给出 $\sum_{u>y}u^{-2}\le 2/y$（任意 $y>0$）。因此
+\[
+\sum_{d>X}\frac{g(d)}d
+\le\sum_{v\ge1}\frac{b(v)}v\sum_{u>X/v}\frac1{u^2}
+\le\frac{2B}{X}.
+\]
+将两界代入\topicref{026} 的有限除数和，主项为 $2C_2 X\sum_d g(d)/d=2X$，取整误差为 $O(\log X)$，截断尾部为 $O(1)$。这就证明了所述加强，且所有常数绝对。
+\end{proof}
+
+\entry{029}{奇异级数的二阶矩}
+\topicclass{无条件结论 · 欧拉乘积}
+令 $h(d)$ 支持于奇平方自由整数，乘性且 $h(1)=1$、$h(\ell)=((\ell-1)/(\ell-2))^2-1$。则 $\mathfrak S(2n)^2=4C_2^2\sum_{d\mid n}h(d)$。由于 $h(\ell)=O(1/\ell)$ 且非负，$\sum_d h(d)/d$ 收敛。与\topicref{026} 同样用有限截断及正尾和控制可得
+\[
+\lim_{X\to\infty}\frac1X\sum_{n\le X}\mathfrak S(2n)^2
+=4C_2^2\prod_{\ell>2}\left(1+\frac{h(\ell)}\ell\right).
+\]
+均值为2，故方差极限为该常数减4。实际上每个局部因子的二阶矩与均值平方之比大于1：对应于 $\ell\mid n$ 或不整除的两个不同正值，其概率分别为 $1/\ell$ 与 $1-1/\ell$。因而方差严格为正。
+
+
+\gbtheorem{second-moment-product}{二阶矩的归一化欧拉乘积}
+沿偶数参数 $N=2n$，有
+\[
+\lim_{X\to\infty}\frac1X\sum_{n\le X}\mathfrak S(2n)^2
+=4\prod_{\ell>2}\left(1+\frac1{(\ell-1)^3}\right)>4.
+\]
+\begin{proof}
+将本专题前述公式的 $\ell$ 局部因子写成 $F_\ell(2n)=a_\ell+d_\ell I_\ell(n)$，其中 $I_\ell(n)=\mathbf1_{\ell\mid n}$，$a_\ell=1-(\ell-1)^{-2}$，$d_\ell=\ell/(\ell-1)^2$。在模 $\ell$ 的均匀平均下，$\mathbb E I_\ell=1/\ell$，故 $\mathbb E F_\ell=1$。其方差为
+\[
+d_\ell^2\frac1\ell\left(1-\frac1\ell\right)
+=\frac1{(\ell-1)^3}.
+\]
+于是 $\mathbb E F_\ell^2=1+(\ell-1)^{-3}$。与本专题已证明的收敛欧拉乘积逐因子比较，得到所述公式。绝对收敛由三次倒数可和性保证；单取 $\ell=3$ 已产生严格大于1的因子，其余因子至少1。因此严格正方差并不依赖任何随机素数假设。
+\end{proof}
+
+
+\gbtheorem{singular-higher-moments}{奇异级数任意固定正整数阶矩的定量公式}
+对整数 $k\ge1$，记 $h_k$ 为支集在奇平方自由数上的非负乘性函数，$h_k(1)=1$，且
+\[
+h_k(p)=\left(\frac{p-1}{p-2}\right)^k-1\quad(p>2).
+\]
+定义
+\[
+M_k=(2C_2)^k\prod_{p>2}\left(1+\frac{h_k(p)}p\right).
+\]
+则该乘积绝对收敛，且对 $X\ge2$，
+\[
+\sum_{n\le X}\mathfrak S(2n)^k
+=M_kX+O_k((1+\log X)^k).
+\]
+\begin{proof}
+由\topicref{023} 的有限修正乘积展开，
+$\mathfrak S(2n)^k=(2C_2)^k\sum_{d\mid n}h_k(d)$。
+二项式展开给出 $h_k(p)=k/p+O_k(p^{-2})$。设 $f_k(n)=d_k(n)/n$，其中 $d_k(n)$ 为 $k$ 个正整数乘积等于 $n$ 的有序计数。令非负乘性函数 $b$ 支持于奇平方自由数，$b(p)=\max(0,h_k(p)-k/p)$，$b(1)=1$。由 $b(p)=O_k(p^{-2})$ 得 $\sum b<\infty$。在奇平方自由 $d$ 上，$(f_k*b)(d)=\prod_{p\mid d}(k/p+b(p))\ge h_k(d)$，在其余 $d$ 上亦然。故
+\[
+\sum_{d\le Y}h_k(d)\le
+\sum_{v\le Y}b(v)\sum_{u\le Y/v}f_k(u)
+\ll_k (1+\log Y)^k,
+\]
+因为 $d_k$ 的定义将内和控制于 $k$ 个调和和的乘积。再按 $2^jY<d\le2^{j+1}Y$ 分块得
+$\sum_{d>Y}h_k(d)/d\ll_k(1+\log Y)^k/Y$，其中几何因子 $2^{-j}$ 吸收 $(1+j)^k$。因此 $\sum h_k(d)/d$ 收敛，且可作绝对收敛的欧拉乘积。交换有限除数和，
+\[
+\sum_{n\le X}\mathfrak S(2n)^k
+=(2C_2)^k\sum_{d\le X}h_k(d)\lfloor X/d\rfloor .
+\]
+用上述部分和估计控制取整误差，用尾界补全主项，即得结论。$k=1$ 与前面的对数误差定理一致；$k=2$ 的常数等于前面的归一化二阶矩乘积。这里 $k$ 必须固定，不保证对增长的阶数一致。
+\end{proof}
+
+\entry{030}{奇异级数的固定移位相关}
+\topicclass{无条件结论 · 双重除数和}
+固定整数 $a\ge1$，用\topicref{026} 的 $g$ 展开 $\mathfrak S(2n)\mathfrak S(2(n+a))$。同余 $d\mid n,e\mid n+a$ 有解当且仅当 $(d,e)\mid a$，有解时为模 $[d,e]$ 的一个剩余类。故平均值的极限为
+\[
+4C_2^2\sum_{\substack{d,e\ge1\\(d,e)\mid a}}
+ \frac{g(d)g(e)}{[d,e]} .
+\]
+证明：截断至 $d\le X,e\le X+a$，每对的计数为 $X/[d,e]+O(1)$ 或0。由\topicref{028}，除以 $X$ 后总误差为 $O_{a,\epsilon}(X^{-1+2\epsilon})$，取 $\epsilon<1/2$。主双级数绝对收敛，因为 $(d,e)\le a$，并有 $\sum g(d)/d<\infty$。所以截断主项趋于所示和。此相关描述局部模型而非真实素数相关。
+
+
+\gbtheorem{shift-product}{固定移位相关的欧拉因子与符号}
+记 $K(a)$ 为本专题已建立的相关极限。对每个固定正整数 $a$，
+\[
+K(a)=4\prod_{\substack{\ell>2\\\ell\mid a}}
+ \left(1+\frac1{(\ell-1)^3}\right)
+ \prod_{\substack{\ell>2\\\ell\nmid a}}
+ \left(1-\frac1{(\ell-1)^4}\right).
+\]
+\begin{proof}
+利用前述绝对收敛双除数和，按素数分解 $d,e$。对每个 $\ell>2$，局部四种选择由是否整除 $d$ 与 $e$ 决定；同时选择只在 $\ell\mid a$ 时允许。因此在乘上 $C_2^2$ 的局部因子后，恰为模 $\ell$ 平均 $\mathbb E(F_\ell(2n)F_\ell(2(n+a)))$，其中 $F_\ell$ 如定理~\gbauxref{second-moment-product}。具体地，$I_\ell(n)I_\ell(n+a)$ 的均值在 $\ell\mid a$ 时为 $1/\ell$，否则为0。两局部均值均为1，故局部相关等于
+\[
+1+d_\ell^2\bigl(\mathbb E[I_\ell(n)I_\ell(n+a)]-\ell^{-2}\bigr).
+\]
+分别代入两种情况便得到两种因子。所有因子严格正，且偏离1的绝对值可和，故欧拉乘积收敛到正数。特别地，$a=1$ 时每个奇素数均属于第二种情况，$K(1)<4$；这说明奇异级数模型的相邻偶数相关可以为负（协方差 $K(1)-4<0$），并非关于真实素数表示数的结论。
+\end{proof}
+
+
+\gbtheorem{shift-log-error}{固定移位相关的定量收敛}
+对固定整数 $a\ge1$ 及实数 $X\ge2$，有
+\[
+\sum_{n\le X}\mathfrak S(2n)\mathfrak S(2(n+a))
+=K(a)X+O_a((\log X)^2).
+\]
+\begin{proof}
+采用本专题双除数展开。有限范围为 $d\le X,e\le X+a$。每个可解同余条件的计数等于 $X/[d,e]+O(1)$，误差绝对值不超过1；不可解时为0。由定理~\gbauxref{mean-log} 证明中的 $\sum_{d\le Y}g(d)\ll1+\log Y$，总取整误差为 $O_a((\log X)^2)$。对主双级数的截断尾项，利用 $(d,e)\mid a$ 蕴涵 $1/[d,e]\le a/(de)$，再用同一定理中 $\sum_{d>Y}g(d)/d\ll1/Y$，得
+\[
+\sum_{\substack{(d,e)\mid a\\ d>X\ {\rm or}\ e>X+a}}
+\frac{g(d)g(e)}{[d,e]}
+\ll_a X^{-1}.
+\]
+乘回 $X$ 后仅为 $O_a(1)$。主项系数正是定理~\gbauxref{shift-product} 的 $K(a)$。
+\end{proof}
+
+
+\gblemma{mixed-lcm-marginal}{多重最小公倍数主项的统一边际尾界}
+沿用定理~\gbauxref{singular-higher-moments} 的权重 $h_{k_j}$。固定正整数 $m,k_1,\ldots,k_m$，记 $K=\sum_j k_j$。对任意 $Y\ge1$ 及 $1\le j\le m$，
+\[
+\sum_{\substack{d_1,\ldots,d_m\ge1\\d_j>Y}}
+\frac{\prod_i h_{k_i}(d_i)}{[d_1,\ldots,d_m]}
+\ll_{\boldsymbol k}\frac{(1+\log Y)^{k_j}}Y.
+\]
+不限制 $d_i$ 之间的公因数；全部主项之和亦为有限常数，仅依赖指数向量。
+\begin{proof}
+由非负性，先在有限奇素数集上求和，再单调扩展至全部奇素数。固定 $d_j$ 为奇平方自由数。对于 $p\mid d_j$，其局部因子（含 $h_{k_j}(p)$）恰为
+\[
+\frac{h_{k_j}(p)}p\prod_{i\ne j}(1+h_{k_i}(p)).
+\]
+对于 $p\nmid d_j$，其局部因子恰为
+\[
+1+\frac{\prod_{i\ne j}(1+h_{k_i}(p))-1}p.
+\]
+后者为 $1+O_{\boldsymbol k}(p^{-2})$，故全部此类因子的乘积一致有界。定义奇平方自由数上的非负乘性权重 $u_j$，令
+$u_j(p)=h_{k_j}(p)\prod_{i\ne j}(1+h_{k_i}(p))$，$u_j(1)=1$，其余置零。因为 $u_j(p)=k_j/p+O_{\boldsymbol k}(p^{-2})$，定理~\gbauxref{singular-higher-moments} 中的非负卷积支配论证同样给出
+$\sum_{d\le T}u_j(d)\ll_{\boldsymbol k}(1+\log T)^{k_j}$，及
+$\sum_{d>Y}u_j(d)/d\ll_{\boldsymbol k}(1+\log Y)^{k_j}/Y$。
+由前述局部分解，固定 $d_j$ 的全部边际和不超过常数乘 $u_j(d_j)/d_j$，故所求尾界成立。对所有 $d_i$ 的无约束主项也可直接写成
+$\prod_{p>2}(1+(\prod_i(1+h_{k_i}(p))-1)/p)$，其因子为 $1+O_{\boldsymbol k}(p^{-2})$，所以绝对收敛。此处未使用移位的差值，也不要求模数彼此互素。
+\end{proof}
+
+\gbtheorem{singular-mixed-shift-moments}{多个移位的统一混合矩}
+设 $a_1,\ldots,a_m$ 为任意非负整数，$k_1,\ldots,k_m$ 为固定正整数，$K=\sum_jk_j$。记 $T_j=X+a_j$，$X\ge2$，则
+\[
+\sum_{n\le X}\prod_{j=1}^m\mathfrak S(2(n+a_j))^{k_j}
+=C_{\boldsymbol a,\boldsymbol k}X+
+O_{\boldsymbol k}\left(\prod_j(1+\log T_j)^{k_j}\right),
+\]
+其中
+\[
+C_{\boldsymbol a,\boldsymbol k}
+=2^K\prod_{p>2}\frac1p
+\sum_{t\bmod p}\prod_j F_p(2(t+a_j))^{k_j}.
+\]
+此处 $F_p$ 为引理~\gbauxref{local-normalization} 的局部因子。误差常数与移位无关；特别地，当 $0\le a_j\le X$ 时，误差为 $O_{\boldsymbol k}((1+\log X)^K)$。
+\begin{proof}
+按定理~\gbauxref{singular-higher-moments} 展开各因子，得到非负的多重除数和。固定平方自由奇数 $d_j$，同余 $n\equiv-a_j\bmod d_j$ 可解当且仅当 $(d_i,d_j)\mid a_i-a_j$ 对所有 $i,j$ 成立；可解时为模 $D=[d_1,\ldots,d_m]$ 的一个类。这一判据也允许相同移位。对每个可解类，区间 $1\le n\le X$ 的计数为 $X/D+O(1)$，且绝对误差不超过1，不要求 $D\le X$。有限范围为 $d_j\le T_j$；总取整误差由
+$\prod_j\sum_{d\le T_j}h_{k_j}(d)$ 控制，至多为所述对数乘积。
+ 
+主项的全部非负和受引理~\gbauxref{mixed-lcm-marginal} 的无约束主项支配；尾项按至少一个 $d_j>T_j$ 分拆，乘回 $X$ 后不超过
+\[
+O_{\boldsymbol k}\left(
+\sum_j \frac{X}{T_j}(1+\log T_j)^{k_j}\right),
+\]
+此项被前述对数乘积吸收。故不再需要用移位差值的乘积支配公因数，也不会在相同移位处出现零因子。
+ 
+最后按素数分解绝对收敛主项。模 $p$ 的可解选择正对应局部平均中的指标乘积；恢复基础因子 $(2C_2)^K$ 即得常数。每个局部因子相对于基础因子的比值为 $1+O_{\boldsymbol k}(p^{-2})$，与移位一致；故乘积绝对收敛且为正。相同移位还可直接合并指数，两种计算给出相同常数。以上只研究奇异级数模型的混合矩，并未假定实际素数表示服从哈代–李特尔伍德渐近。
+\end{proof}
+
+\chapter{傅里叶正交性与圆法}
+\entry{031}{对数加权的正性}
+\topicclass{等价判据 · 正权重}
+定义 $R(N)$ 如前。因为表示中的每个权重为正，
+\[
+(\log2)^2 r(N)\le R(N)\le(\log N)^2r(N).
+\]
+因此 $G$ 等价于全部偶数 $N\ge4$ 满足 $R(N)>0$。证明只用正权重和 $2\le p,q<N$。
+
+
+\forward 每个表示的权重为正，故有表示即 $R(N)>0$。\backward 有限非负和为正至少包含一个非零素数对贡献。
+
+\entry{032}{圆周积分判据}
+\topicclass{等价判据 · 傅里叶系数}
+设 $S_N(\alpha)=\sum_{p\le N}(\log p)e(p\alpha)$。有限展开及正交关系 $\int_0^1 e(k\alpha)\,d\alpha=\mathbf1_{k=0}$ 给出
+\[
+R(N)=\int_0^1 S_N(\alpha)^2 e(-N\alpha)\,d\alpha.
+\]
+结合\topicref{031} 得等价判据。注意被积函数中的平方不能换成模平方，后者提取的是素数差而非素数和。
+
+
+\gblemma{orthogonality}{整数频率的精确正交}
+对整数 $m$，有 $\int_0^1 e(m\alpha)\,d\alpha=\mathbf1_{m=0}$。
+\begin{proof}
+$m=0$ 时被积函数恒为1。若 $m\ne0$，原函数为 $e(m\alpha)/(2\pi im)$，两端点值相同，积分为0。将此式应用于有限和 $S_N^2$ 的每一项，指数频率为 $p+q-N$，不需要级数换序或边界收敛定理。又因对数权重为正，所得实数积分值大于0当且仅当存在表示。
+\end{proof}
+
+
+\forward 由\topicref{031} 及正交恒等式，积分严格为正。\backward 正交恒等式将积分值还原为 $R(N)$，再由正权重得到表示。
+
+\entry{033}{主弧与次弧的严格闭合条件}
+\topicclass{充分条件 · 圆法}
+取可测集合 $\mathfrak M\subset[0,1]$，令 $\mathfrak m$ 为其补集。设主弧积分实部至少 $A_N>0$，次弧积分模至多 $B_N<A_N$。则由\topicref{032}，
+\[
+R(N)\ge A_N-B_N>0.
+\]
+若此估计对全部偶数 $N>X_0$ 成立，并验证 $4\le N\le X_0$，则 $G$ 成立。严格不等号、统一阈值以及两弧确实构成完整分割均不可省略。
+
+\entry{034}{帕塞瓦尔恒等式与二元次弧限制}
+\topicclass{无条件结论 · 均方估计}
+对 $S_N$ 直接展开模平方并积分，得
+\[
+\int_0^1|S_N(\alpha)|^2\,d\alpha
+=\sum_{p\le N}(\log p)^2.
+\]
+任意可测次弧 $\mathfrak m$ 满足
+\[
+\left|\int_{\mathfrak m}S_N^2e(-N\alpha)\,d\alpha\right|
+\le\int_{\mathfrak m}|S_N|^2.
+\]
+若仅使用全区间均方，上界至多 $N(\log N)^2$（即使应用素数定理也仅改进到 $O(N\log N)$），并不保证小于量级 $N$ 的主项。故需要次弧结构或额外抵消，不能由帕塞瓦尔独自闭合二元问题。
+
+
+\gblemma{geometric-sum}{有限指数和的几何级数界}
+定义 $\|t\|=\min_{k\in\mathbb Z}|t-k|$。对整数 $L\ge0$、$M\ge0$ 及实数 $t$，
+\[
+\left|\sum_{M<n\le M+L}e(nt)\right|
+\le\min\{L,(2\|t\|)^{-1}\},
+\]
+当 $\|t\|=0$ 时第二项按 $+\infty$ 理解。
+\begin{proof}
+若 $L=0$，结论显然。若 $t\in\mathbb Z$，和为 $L$；否则几何级数公式给出模为 $|\sin(\pi Lt)|/|\sin(\pi t)|$。由 $|\sin(\pi t)|=\sin(\pi\|t\|)\ge2\|t\|$（在 $[0,\pi/2]$ 上使用正弦函数的凹性），得到第二项，第一项来自三角不等式。该估计对起点 $M$ 一致，不能在 $\|t\|=0$ 时误除以零。
+\end{proof}
+
+\gblemma{type-i-abel}{第一类和的有限阿贝尔归约}
+对 $X\ge2$、$1\le M\le X$，设
+\[
+I=\sum_{m\le M}a_m\sum_{n\le X/m}(\log n)e(mn\alpha).
+\]
+则
+\[
+|I|\le 2\log X\sum_{m\le M}|a_m|
+\min\{\lfloor X/m\rfloor,(2\|m\alpha\|)^{-1}\}.
+\]
+\begin{proof}
+固定 $m$，置 $Y=\lfloor X/m\rfloor$、$A(t)=\sum_{n\le t}e(mn\alpha)$。由有限阿贝尔求和，
+$\sum_{n\le Y}\log n\,e(mn\alpha)=A(Y)\log Y-\int_1^Y A(t)\,dt/t$。
+引理~\gbauxref{geometric-sum} 给出整个区间内的一致界 $|A(t)|\le\min\{Y,(2\|m\alpha\|)^{-1}\}$。边界项与积分项的系数之和至多 $2\log X$。再对 $m$ 使用三角不等式即得。若 $Y=1$，原和为0，仍适用。对不带 $\log n$ 的内和可直接用几何级数界，不需要额外对数。
+\end{proof}
+\noindent 该式尚未估计外层的近整数频率总和；不能以第一类归约本身替代完整次弧估计。
+
+
+\gblemma{dirichlet-approximation}{狄利克雷有理逼近及分母约束}
+对任意实数 $\alpha$ 和整数 $H\ge1$，存在互素整数 $a,q$，$1\le q\le H$，使
+\[
+|\alpha-a/q|\le\frac1{qH}\le\frac1{q^2}.
+\]
+\begin{proof}
+把 $0,\{\alpha\},\ldots,\{H\alpha\}$ 的 $H+1$ 个小数部分放入 $H$ 个长度为 $1/H$ 的半开区间，必有两个落在同一区间。相减得整数 $1\le q_0\le H$ 与整数 $a_0$ 满足 $|q_0\alpha-a_0|\le1/H$。约去 $(q_0,a_0)$ 后，$a/q=a_0/q_0$、$q\le q_0$，故误差至多 $1/(q_0H)\le1/(qH)$。$a_0=0$ 时约分后分母为1。该论证不保证分母很大；必须结合主弧的定义排除小分母。
+\end{proof}
+
+\gblemma{rational-block-frequency}{有理逼近下的分块频率和}
+设 $(a,q)=1$、$q\ge2$，$|\alpha-a/q|\le q^{-2}$。对整数 $H\ge1$ 和实数 $Y\ge1$，
+\[
+\sum_{1\le h\le H}\min\{Y,(2\|h\alpha\|)^{-1}\}
+\le (1+3H/q)\{Y+2q(1+\log q)\}.
+\]
+\begin{proof}
+将 $1,\ldots,H$ 切成长度至多 $\lfloor q/2\rfloor$ 的连续块，共不超过 $1+3H/q$ 块。不同块之间的频点不必分离，但同一块内的非零差 $d$ 满足 $|d|<q/2$，故
+$\|d\alpha\|\ge\|da/q\|-|d|/q^2\ge1/(2q)$。
+将一块各频点的到整数距离按升序排列为 $t_1,\ldots,t_k$。圆周中到0距离不超过 $t$ 的弧长为 $2t$，在该弧内至多有 $1+4qt$ 个相互分离的点（取半开代表避免端点重复）。故 $t_j\ge(j-1)/(4q)$，$j\ge2$。第一个点的贡献不超过 $Y$，其余贡献不超过 $2q\sum_{i=1}^{k-1}1/i\le2q(1+\log q)$，空和按0处理。分块求和即得。
+\end{proof}
+\noindent 几何级数及频率和是圆法中的标准工具，参见 Salmensuu \cite{salmensuu2022} 预印本第4页引理2.1--2.2。本引理采用独立的分块证明与不同的显式上界，未把两式混同。
+
+\gblemma{weighted-frequency}{带双曲线权重的频率和}
+在引理~\gbauxref{rational-block-frequency} 的假设下，若 $2\le X$、$2\le q\le X$、$1\le H\le X$，则
+\[
+\sum_{h\le H}\min\{X/h,(2\|h\alpha\|)^{-1}\}
+\ll (X/q+H+q)(1+\log X)^2.
+\]
+\begin{proof}
+先处理 $h\le q/2$。这些频点与0的距离至少 $1/(2q)$，彼此分离至少 $1/(2q)$，所以按上一引理的排序论证，这部分总和至多 $q+2q(1+\log q)$。其余指标按 $M<h\le2M$ 分块，起始 $M=\lfloor q/2\rfloor$，逐次倍增，最后截断于 $H$。在每块使用 $X/h\le X/M$，并用上一引理的分块证明（对任意连续区间有效），得
+\[
+\ll (1+M/q)(X/M+q(1+\log q)).
+\]
+因 $M\ge q/3$，该式 $\ll X/q+(M+q)(1+\log X)$。块数为 $O(1+\log X)$，且每块 $M\le H$，从而得到所述上界。若 $H\le q/2$，只有第一部分。实数 $H$ 取整即可，不改变估计。
+\end{proof}
+
+
+\entry{035}{主弧近似替换的显式误差}
+\topicclass{无条件结论 · 范数控制}
+设 $S=V+E$ 在可测集合 $\mathfrak M$ 上成立，且三函数平方可积。对任意整数 $N$，
+\[
+\left|\int_{\mathfrak M}(S^2-V^2)e(-N\alpha)\,d\alpha\right|
+\le 2\|V\|_2\|E\|_2+\|E\|_2^2 .
+\]
+这里范数均在 $\mathfrak M$ 上。证明是代数恒等式 $S^2-V^2=2VE+E^2$、三角不等式与柯西–施瓦茨不等式。若用分段有理点近似构造 $V$，各段误差必须在同一范数下合并，不能把逐点小误差未经积分控制直接当作总误差。
+
+
+\gblemma{major-ap-transfer}{算术级数计数到主弧指数和的精确归约}
+取整数 $X\ge2$，$q\ge1$，$(a,q)=1$，并置
+\[
+D_X(\beta)=\sum_{1\le n\le X}e(n\beta),\qquad
+S_X(\alpha)=\sum_{p\le X}(\log p)e(p\alpha).
+\]
+定义 $\theta(t;q,r)=\sum_{p\le t,\ p\equiv r\pmod q}\log p$，以及
+\[
+E_q(X)=\max_{(r,q)=1}\sup_{1\le t\le X}
+\left|\theta(t;q,r)-\frac{\lfloor t\rfloor}{\varphi(q)}\right|.
+\]
+则任意实数 $\beta$ 满足
+\[
+\left|S_X(a/q+\beta)-\frac{\mu(q)}{\varphi(q)}D_X(\beta)\right|
+\le \log q+\varphi(q)E_q(X)(1+2\pi X|\beta|).
+\]
+\begin{proof}
+先把素数按模 $q$ 的剩余类分组。非互素类中的素数必整除 $q$，其总对数权重不超过 $\log q$（$q=1$ 时为空）。对互素类 $r$，令 $A_r(t)=\theta(t;q,r)-\lfloor t\rfloor/\varphi(q)$，在 $0\le t<1$ 定义为0。有限阿贝尔求和（或斯蒂尔切斯分部积分）给出
+\[
+\sum_{\substack{p\le X\\p\equiv r\bmod q}}\log p\,e(p\beta)
+-\frac{D_X(\beta)}{\varphi(q)}
+=A_r(X)e(X\beta)-2\pi i\beta\int_0^X A_r(t)e(t\beta)\,dt.
+\]
+右边模至多 $E_q(X)(1+2\pi X|\beta|)$。各互素类再乘 $e(ar/q)$ 求和，主项系数为 $c_q(a)/\varphi(q)=\mu(q)/\varphi(q)$（\topicref{024}）。三角不等式合并误差即得。
+\end{proof}
+\noindent 此处只建立误差传递恒等式与上界；并未假定或证明 $E_q(X)$ 在所需模数范围内足够小。圆法背景参阅 \cite{vaughan1997,iwakow2004}。
+
+
+\gblemma{sw-uniform-endpoint}{西格尔–瓦尔菲什的统一终点形式（外引归约）}
+对固定 $B,C>0$，整数 $X\ge3$，令 $P=(\log X)^B$。则
+\[
+\max_{q\le P}\max_{(r,q)=1}
+\sup_{1\le t\le X}\left|
+\theta(t;q,r)-\frac{\lfloor t\rfloor}{\varphi(q)}
+\right|\ll_{B,C}X(\log X)^{-C}.
+\]
+\begin{proof}
+本·格林 \cite{green2005} 第1617页命题4.2、式(4.4)给出对 $q\le(\log X)^B$、互素类及任意整数区间 $1\le N_1\le N_2\le X$ 的对数加权素数分布估计，误差为 $O_B(X\exp(-c_B\sqrt{\log X}))$。取 $N_1=1$、$N_2=\lfloor t\rfloor$，因素数均大于1，左端即 $\theta(t;q,r)$；原主项与这里的中心相差 $1/\varphi(q)\le1$，吸收进误差。指数衰减强于任意固定对数幂。原文保留可能的西格尔零点所导致的无效常数，本书同样保留，不由此给出可计算的最终阈值。
+\end{proof}
+
+\gbtheorem{variable-major-approx}{变宽主弧上的一致模型近似}
+固定 $B,C>0$，置 $P=(\log X)^B$、$H=\lfloor X/P\rfloor$。对充分大整数 $X$、既约 $a/q$、$q\le P$ 及 $|\beta|\le1/(qH)$，有
+\[
+S_X(a/q+\beta)
+=\frac{\mu(q)}{\varphi(q)}D_X(\beta)
++O_{B,C}(X(\log X)^{-C}).
+\]
+\begin{proof}
+引理~\gbauxref{sw-uniform-endpoint} 可按任意固定指数使用；在这里取 $C+B+2$。由 $H\ge X/(2P)$ 得
+$\varphi(q)(1+2\pi X|\beta|)\le q+4\pi P\ll P$。
+将其代入引理~\gbauxref{major-ap-transfer}，误差至多 $O_{B,C}(X(\log X)^{-C-2})+\log q$，后项亦可吸收。全部参数在取极限前固定，误差对所列主弧一致。该归约使用已知的无条件西格尔–瓦尔菲什定理，不假定 GRH 或无例外零点。
+\end{proof}
+
+\entry{036}{三次矩中的额外次弧因子}
+\topicclass{无条件结论 · 圆法比较}
+若 $S\in L^2(\mathfrak m)\cap L^\infty(\mathfrak m)$，则
+\[
+\left|\int_{\mathfrak m}S^3e(-N\alpha)\,d\alpha\right|
+\le\|S\|_{\infty,\mathfrak m}\|S\|_{2,\mathfrak m}^2 .
+\]
+逐点使用 $|S|^3\le\|S\|_\infty|S|^2$ 即得。三元问题因此具有一个可利用的次弧逐点小量，而二元积分只含平方。这是方法层面的差异，不是仅凭此不等式即可证明三元定理；仍需足够强的逐点估计及主弧下界。
+
+
+\gblemma{type-ii-hyperbola}{双曲线截断下第二类和的柯西归约}
+设 $I,J$ 为有限正整数连续区间，$J$ 含 $L$ 个整数；$X>0$。令
+\[
+B=\sum_{\substack{m\in I,n\in J\\mn\le X}}a_m b_n e(mn\alpha).
+\]
+记 $A_2=\sum_{m\in I}|a_m|^2$、$B_2=\sum_{n\in J}|b_n|^2$，则
+\[
+|B|^2\le A_2 B_2
+\left(|I|+2\sum_{1\le h<L}
+\min\{|I|,(2\|h\alpha\|)^{-1}\}\right).
+\]
+\begin{proof}
+在 $m$ 上应用柯西–施瓦茨，展开内和平方。对固定 $n,n'\in J$，剩余 $m$ 的范围为 $I$ 与 $m\le X/\max(n,n')$ 的交集，仍为连续整数区间，故其指数和适用引理~\gbauxref{geometric-sum}。对角贡献至多 $|I|B_2$。对于固定正差 $h$，$\sum_{n,n+h\in J}|b_n b_{n+h}|\le B_2$，由柯西–施瓦茨及子区间平方和不超过全区间平方和得到；负差同理。合并即得。若区间为空则和为0，可单独处理。
+\end{proof}
+\noindent 这个推导完整保留了 $mn\le X$，不把双曲线区域未经误差控制替换为矩形。最后的频率和仍须根据有理逼近与参数大小另作估计。
+
+\entry{037}{差分相关的傅里叶系数}
+\topicclass{无条件结论 · 自相关}
+设 $S(\alpha)=\sum_{p\le X}w_p e(p\alpha)$，$w_p$ 为实数。则
+\[
+\int_0^1 |S(\alpha)|^2 e(-h\alpha)\,d\alpha
+=\sum_{\substack{p,q\le X\\p-q=h}}w_pw_q.
+\]
+有限展开直接证明。相较于二元和式的 $S^2$，这里模平方提取差而非和。尤其 $h=0$ 只给出 $\sum w_p^2$。因此不能用对差相关的估计未经归约替换和相关的逐点估计。
+
+\entry{038}{四次矩与加法能量}
+\topicclass{无条件结论 · 帕塞瓦尔}
+令 $S(\alpha)=\sum_{p\le X}e(p\alpha)$，$r_X(N)$ 为截断有序表示数。由有限正交性，
+\[
+\int_0^1 |S(\alpha)|^4d\alpha
+=\sum_N r_X(N)^2
+=\#\{(p_1,p_2,p_3,p_4):p_1+p_2=p_3+p_4\},
+\]
+四个素数均不超过 $X$。最后的计数是加法能量。它可用于覆盖率估计，但只有在二阶矩控制达到足够强的精度时才可能排除所有反例。
+
+\entry{039}{次弧系数的贝塞尔总误差}
+\topicclass{无条件结论 · 平方可积控制}
+固定 $X$ 及可测次弧 $\mathfrak m$，定义 $a_N=\int_{\mathfrak m}S_X(\alpha)^2e(-N\alpha)d\alpha$。由 $L^2[0,1]$ 中傅里叶基的贝塞尔不等式，
+\[
+\sum_{N\in I}|a_N|^2\le\int_{\mathfrak m}|S_X|^4
+\le\|S_X\|_{\infty,\mathfrak m}^2\int_{\mathfrak m}|S_X|^2
+\]
+对任意有限整数集合 $I$ 成立。这是同一个截断 $X$、同一个弧集上的估计。若改成每个 $N$ 使用不同 $S_N,\mathfrak m_N$，不能直接应用该式。
+
+
+\gblemma{bessel-finite}{有限傅里叶投影的贝塞尔证明}
+设 $f\in L^2[0,1]$，$I$ 为有限整数集合，$a_n=\int_0^1 f(\alpha)e(-n\alpha)d\alpha$。令 $P_I=\sum_{n\in I}a_ne(n\alpha)$。
+\begin{proof}
+由引理~\gbauxref{orthogonality}，$\|P_I\|_2^2=\sum_{n\in I}|a_n|^2$，且 $\langle f,P_I\rangle=\sum_{n\in I}|a_n|^2$（内积对第一变量线性）。展开非负平方 $\|f-P_I\|_2^2$ 即得 $\sum_{n\in I}|a_n|^2\le\|f\|_2^2$。取 $f=\mathbf1_{\mathfrak m}S_X^2$ 给出本专题的第一个不等式。注意这里仅用有限投影，不需傅里叶级数点态收敛。
+\end{proof}
+
+
+\gblemma{sampling-sieve}{分离频点的初等大筛估计}
+设 $F(t)=\sum_{n=1}^{X}a_n e(nt)$，$X$ 为正整数；圆周上的有限点 $t_j$ 两两距离至少 $\delta$，$0<\delta\le1$。则
+\[
+\sum_j|F(t_j)|^2
+\le(\delta^{-1}+4\pi X)\sum_{n=1}^{X}|a_n|^2.
+\]
+\begin{proof}
+令 $u(t)=|F(t)|^2$，取以 $t_j$ 为中心、长度 $\delta$ 的弧 $I_j$，其内部互不相交。对每个 $t\in I_j$，基本微积分给出
+\[
+u(t_j)\le u(t)+\int_{I_j}|u'(v)|\,dv .
+\]
+对 $t$ 积分并除以 $\delta$，再对 $j$ 求和，得 $\sum_j u(t_j)\le\delta^{-1}\int_0^1u+\int_0^1|u'|$。由 $|u'|\le2|F||F'|$ 及柯西–施瓦茨，后一项至多 $2\|F\|_2\|F'\|_2$。整数频率正交给出 $\|F\|_2^2=\sum|a_n|^2$，$\|F'\|_2^2=4\pi^2\sum n^2|a_n|^2\le4\pi^2 X^2\|F\|_2^2$。合并得结论。弧跨越零点时使用周期延拓，边界零测集不影响积分。
+\end{proof}
+
+\gbtheorem{farey-large-sieve}{既约有理点的大筛界（外引及归约）}
+对整数 $Q\ge1$，
+\[
+\sum_{q\le Q}\ \sum_{\substack{a\bmod q\\(a,q)=1}}
+\left|\sum_{n=1}^{X}a_n e(an/q)\right|^2
+\le(X+Q^2)\sum_{n=1}^{X}|a_n|^2 .
+\]
+这里模1的既约类取唯一代表0。
+\begin{proof}
+蒙哥马利–沃恩 \cite{mv1973sieve} 第119页定理1、式(1.4)给出分离点大筛常数 $X+\delta^{-1}$。对于不同既约分数 $a/q,b/r$，其圆周距离至少 $1/(qr)\ge Q^{-2}$。代入该外引定理即得结论；只有一个频点时直接使用柯西–施瓦茨。引理~\gbauxref{sampling-sieve} 给出较弱但独立自足的常数 $4\pi X+Q^2$。两种结论都只是对频点的二次平均控制，不能直接推出每个偶数的表示正性。
+\end{proof}
+
+
+\gblemma{primitive-gauss}{本原特征的高斯和及非互素频率}
+令 $\chi$ 为模 $q$ 的本原狄利克雷特征，定义 $\tau(\chi)=\sum_{a\bmod q}\chi(a)e(a/q)$。则对任意整数 $n$，
+\[
+\sum_{a\bmod q}\chi(a)e(an/q)=\overline{\chi(n)}\tau(\chi),
+\qquad |\tau(\chi)|=\sqrt q .
+\]
+\begin{proof}
+若 $(n,q)=1$，以 $a\mapsto an$ 换元即可。若 $g=(n,q)>1$，设 $d=q/g<q$。本原性意味着存在单位类 $u\bmod q$ 满足 $u\equiv1\pmod d$ 且 $\chi(u)\ne1$：否则特征在模 $d$ 约化映射的核上恒为1，便由模 $d$ 的特征诱导（单位群约化满射，由中国剩余定理或逐素数幂提升得到）。乘以 $u$ 不改变相位，因为 $q\mid (u-1)n$，却将和乘以 $\chi(u)$；故该和为0，与非互素时 $\chi(n)=0$ 一致。最后对 $n\bmod q$ 求模平方和，由加法正交性得 $q\varphi(q)$；右侧为 $\varphi(q)|\tau(\chi)|^2$。约去 $\varphi(q)>0$ 即得模长。模1的唯一特征亦直接满足两式。
+\end{proof}
+\noindent 参见 \cite{vaughansieveNotes} 第16页定理15与引理16、第17页证明。非本原特征在非互素频率处不一定消失，因此不能删除本原性假设。
+
+\gbtheorem{primitive-large-sieve}{由加法大筛导出本原特征大筛}
+对有限复数列 $(a_n)_{1\le n\le X}$，有
+\[
+\sum_{q\le Q}\frac q{\varphi(q)}
+\sum_{\chi\bmod q}^{*}
+\left|\sum_{n\le X}a_n\chi(n)\right|^2
+\le (X+Q^2)\sum_{n\le X}|a_n|^2,
+\]
+星号仅取本原特征，$X,Q$ 为正整数。
+\begin{proof}
+令 $F(a/q)=\sum_{n\le X}a_ne(an/q)$。由引理~\gbauxref{primitive-gauss} 应用于 $\overline\chi$，
+\[
+\tau(\overline\chi)\sum_{n\le X}a_n\chi(n)
+=\sum_{(a,q)=1}\overline{\chi(a)}F(a/q).
+\]
+取模平方并乘 $q/\varphi(q)$，再对本原特征求和，利用 $|\tau(\overline\chi)|^2=q$。由于平方项非负，可将求和扩展至全部特征；有限单位群的帕塞瓦尔恒等式将其上界化为 $\sum_{(a,q)=1}|F(a/q)|^2$。最后对 $q\le Q$ 求和，应用定理~\gbauxref{farey-large-sieve}，得到结论。只有中间的非负平方和允许扩展；不能直接把左侧星号去掉而保留原不等式。
+\end{proof}
+
+
+\gblemma{induced-gauss}{诱导特征的高斯和精确公式}
+设 $\chi$ 为模 $r$ 的本原特征，$r\mid q$，$\chi^{(q)}$ 为模 $q$ 上的诱导特征。令 $m=q/r$，则
+\[
+\tau(\chi^{(q)})=\mu(m)\chi(m)\tau(\chi).
+\]
+\begin{proof}
+在求和中用 $\mathbf1_{(a,q)=1}=\sum_{d\mid(a,q)}\mu(d)$ 展开；因 $\chi(a)=0$ 在 $(a,r)>1$ 时成立，仅 $(d,r)=1$ 有贡献。写 $a=db$，内和为 $\chi(d)\sum_{b\bmod q/d}\chi(b)e(b/(q/d))$。此时 $r\mid q/d$，按 $b$ 模 $r$ 分组，几何级数使内和在 $q/d>r$ 时为0，在 $q/d=r$ 时为 $\chi(d)\tau(\chi)$。唯一可能的 $d$ 是 $m$；若 $(m,r)>1$，右边也为0。模1的平凡特征按恒等值1处理。由引理~\gbauxref{primitive-gauss}，非零时模长为 $\sqrt r$，一般不是 $\sqrt q$。
+\end{proof}
+
+\gblemma{twisted-local-finite}{有限模数上的广义局部计数}
+固定本原特征 $\chi_i\bmod r_i$（$i=1,2$），设 $L=[r_1,r_2]$，$L\mid M$。记
+\[
+K_M(N)=\frac{M}{\varphi(M)^2}
+\sum_{\substack{x\bmod M\\(x(N-x),M)=1}}
+\chi_1(x)\chi_2(N-x).
+\]
+对 $L\mid q$ 定义
+\[
+b_q(N)=\frac{\tau(\chi_1^{(q)})\tau(\chi_2^{(q)})}{\varphi(q)^2}
+\sum_{(a,q)=1}\overline{\chi_1(a)\chi_2(a)}e(-aN/q).
+\]
+则 $K_M(N)=\sum_{L\mid q,\ q\mid M}b_q(N)$。
+\begin{proof}
+在模 $M$ 上对两个诱导特征作有限加法傅里叶卷积，得到 $K_M(N)$ 等于其两个傅里叶变换乘积再乘 $e(-aN/M)$ 的和，归一化分母为 $\varphi(M)^2$。将频率写成既约 $a/q$，$q\mid M$。若 $r_i\nmid q$，特征在单位群约化至模 $q$ 的核上非平凡：否则会由模 $q$ 的特征诱导，其本原导子必整除 $q$。乘核中一个特征值非1的元素，保持相位不变，故该傅里叶变换为0。若 $r_i\mid q$，单位群约化满射，每个纤维大小 $\varphi(M)/\varphi(q)$；对应变换为该纤维数乘 $\overline{\chi_i(a)}\tau(\chi_i^{(q)})$。代入便得所列式。两特征共轭及负频率必须同时保留。
+\end{proof}
+
+\entry{040}{有理点主弧的互不相交条件}
+\topicclass{无条件结论 · 圆周距离}
+两个不同的既约分数 $a/q,b/r$（模1）且 $q,r\le Q$，其圆周距离至少 $1/(qr)\ge Q^{-2}$，因为任意整数 $k$ 下 $ar-bq-kqr$ 非零且为整数。若每个中心的主弧半径为 $\delta<1/(2Q^2)$，各弧必互不相交。主弧积分因而可按有理点相加；当弧半径依赖分母时，须重新核查两半径之和小于中心距离。
+
+
+\gblemma{major-model-sum}{互不相交主弧的模型积分}
+取整数 $Q\ge1$、$X\ge2$，$0<\delta<1/(2Q^2)$。在圆周 $\mathbb R/\mathbb Z$ 上取所有 $q\le Q$ 的既约有理点 $a/q$ 为中心、半径 $\delta$ 的弧。在该弧定义 $V(a/q+\beta)=\mu(q)D_X(\beta)/\varphi(q)$（$|\beta|\le\delta$）。则
+\[
+\int_{\mathfrak M}V(\alpha)^2 e(-N\alpha)\,d\alpha
+=\mathfrak S_Q(N)J_\delta(N),
+\]
+其中
+\[
+\mathfrak S_Q(N)=\sum_{q\le Q}\frac{\mu(q)^2c_q(N)}{\varphi(q)^2},
+\quad
+J_\delta(N)=\int_{-\delta}^{\delta}D_X(\beta)^2e(-N\beta)\,d\beta .
+\]
+\begin{proof}
+弧互不相交，故积分等于各弧积分之和。逐弧换元 $\alpha=a/q+\beta$ 后，$\beta$ 积分与 $a,q$ 无关；剩余中心相位的和为 $\sum_{(a,q)=1}e(-Na/q)=c_q(N)$。跨越圆周零点的弧按周期性换元，边界点为零测集。以上均为有限求和，不涉及无穷积分换序。
+\end{proof}
+
+\gblemma{singular-integral-cutoff}{离散主弧模型的积分截断误差}
+若整数 $2\le N\le X+1$、$0<\delta<1/2$，则
+\[
+|J_\delta(N)-(N-1)|\le\frac1{2\delta}.
+\]
+\begin{proof}
+由有限傅里叶正交性，全圆周积分是 $1\le m,n\le X$、$m+n=N$ 的有序对数；在给定范围内恰为 $N-1$。有限几何级数给出 $|D_X(\beta)|\le1/|\sin(\pi\beta)|\le1/(2|\beta|)$（$0<|\beta|\le1/2$），后一不等式由 $\sin t$ 在 $[0,\pi/2]$ 的凹性得出。于是弧外积分模至多 $2\int_\delta^{1/2}(4\beta^2)^{-1}d\beta\le1/(2\delta)$。
+\end{proof}
+
+\gbtheorem{major-minor-budget}{主弧、次弧与截断误差的统一账本}
+在引理~\gbauxref{major-model-sum} 的参数条件下，令 $N$ 为 $[4,X]$ 内偶数，$E=S_X-V$（主弧上），$\mathfrak m$ 为主弧补集。则
+\[
+\begin{aligned}
+|R(N)-\mathfrak S(N)(N-1)|
+\le{}&2\|V\|_{2,\mathfrak M}\|E\|_{2,\mathfrak M}
++\|E\|_{2,\mathfrak M}^2\\
+&+\frac{|\mathfrak S_Q(N)|}{2\delta}\\
+&+(N-1)|\mathfrak S_Q(N)-\mathfrak S(N)|\\
+&+\left|\int_{\mathfrak m}S_X^2 e(-N\alpha)\,d\alpha\right|.
+\end{aligned}
+\]
+\begin{proof}
+由于 $N\le X$，$R(N)$ 等于 $S_X^2$ 的第 $N$ 个傅里叶系数。先按主次弧分割，主弧上用\topicref{035} 的二次替换不等式；再用两条模型引理将主弧积分替换为 $\mathfrak S_Q(N)(N-1)$，最后加入奇异级数截断误差。逐项三角不等式即得。由\topicref{023}，若右边严格小于 $2C_2(N-1)$，则 $R(N)>0$。
+\end{proof}
+\noindent 该账本明确列出需要独立控制的全部误差。定理~\gbauxref{ramanujan-divisor-tail} 的多项式尺度尾界与主弧互斥条件须同时满足，且不能忽略算术级数误差及次弧贡献。未获得这些统一估计前，不能宣布二元猜想得到证明。
+
+
+\gblemma{variable-major-model}{变宽主弧的有限模型积分}
+取 $P\ge1$、整数 $H>2P$，在每个既约 $a/q$、$q\le P$ 处取圆周半径 $\delta_q=1/(qH)$，并在弧上置 $V=\mu(q)D_X(\beta)/\varphi(q)$。记所有弧之并为 $\mathfrak M$，则
+\[
+\int_{\mathfrak M}V^2e(-N\alpha)\,d\alpha
+=\sum_{q\le P}\frac{\mu(q)^2c_q(N)}{\varphi(q)^2}
+J_{\delta_q}(N).
+\]
+\begin{proof}
+不同中心的距离至少 $1/(qr)$，两半径之和为 $(q+r)/(qrH)<1/(qr)$，故各弧互不相交。对每个固定 $q$ 先按既约分子求和，积分宽度 $\delta_q$ 与分子无关，中心相位和为 $c_q(-N)=c_q(N)$。最后对 $q$ 求和即得；不能把依赖 $q$ 的 $J_{\delta_q}$ 提到模数和之外。
+\end{proof}
+
+\gbtheorem{variable-major-mean-square}{变宽主弧模型的均方截断误差}
+在引理~\gbauxref{variable-major-model} 的条件下，设 $X\ge2$ 为整数，$1\le P\le X$，$H\le X/P$。令 $I$ 为 $[2,X]$ 内的任意整数集合。则
+\[
+\begin{aligned}
+&\left(\sum_{N\in I}
+\left|\int_{\mathfrak M}V^2e(-N\alpha)\,d\alpha
+-(N-1)\mathfrak S(N)\right|^2\right)^{1/2}\\
+&\qquad\ll X^{3/2}P^{-1/2}.
+\end{aligned}
+\]
+\begin{proof}
+由引理~\gbauxref{singular-integral-cutoff}，$|J_{\delta_q}(N)-(N-1)|\le qH/2$。在有限 $I$ 上用闵可夫斯基不等式及引理~\gbauxref{ramanujan-finite-norm}，替换每个 $J_{\delta_q}$ 的总误差范数至多
+\[
+\frac{H\sqrt X}{2}
+\sum_{q\le P}\frac{\mu(q)^2q}{\varphi(q)^{3/2}}
+\ll H\sqrt X\,P^{1/2}.
+\]
+末步使用引理~\gbauxref{totient-three-halves-average}，不再损失任意小幂。因 $H\le X/P$，该式不超过所需量级。剩余的 $(N-1)(\mathfrak S_P(N)-\mathfrak S(N))$ 范数，由定理~\gbauxref{ramanujan-mean-square-tail} 及 $N-1\le X$ 控制在相同量级。合并即得。整个估计只控制均方范数，不把其误作逐点小量。
+\end{proof}
+
+\gbtheorem{variable-major-actual}{实际主弧积分的均方近似}
+固定 $B>0$、$P=(\log X)^B$、$H=\lfloor X/P\rfloor$，采用上述变宽主弧。对充分大整数 $X$，
+\[
+\sum_{2\le N\le X}
+\left|\int_{\mathfrak M}S_X^2e(-N\alpha)\,d\alpha
+-(N-1)\mathfrak S(N)\right|^2
+\ll_B X^3/P.
+\]
+\begin{proof}
+定理~\gbauxref{variable-major-mean-square} 平方后给出模型截断的 $O(X^3/P)$。再估计真实指数和与模型之差。由 $\varphi(q)\le q$ 及各弧互不相交，主弧总测度至多 $2P/H\le4P^2/X$。有 $|V|\le X$，由定理~\gbauxref{variable-major-approx}，$|S_X-V|\ll_{B,C}X(\log X)^{-C}$，故 $|S_X^2-V^2|\ll_{B,C}X^2(\log X)^{-C}$。在整圆周上将差函数置为零于主弧之外，再用傅里叶贝塞尔不等式，对有限的整数频率 $2\le N\le X$ 求和，得到
+\[
+\begin{aligned}
+\sum_{2\le N\le X}
+\left|\int_{\mathfrak M}(S_X^2-V^2)e(-N\alpha)\,d\alpha\right|^2
+&\le\int_{\mathfrak M}|S_X^2-V^2|^2\,d\alpha\\
+&\ll_{B,C}X^3P^2(\log X)^{-2C}.
+\end{aligned}
+\]
+取固定 $C=2B+2$，即可使其为 $O_B(X^3/P)$。最后由平方三角不等式合并两种误差。这里直接控制傅里叶系数的总平方，避免将每个系数的统一积分上界再乘以整数个数；改进不需要更强的素数分布输入。
+\end{proof}
+
+
+\gblemma{beta-zero-integral}{零点幂权卷积的伽马–贝塔因子}
+设复数 $z,w$ 的实部均为正，实数 $N>0$，幂采用正实数上的实对数定义。则
+\[
+\int_0^N t^{z-1}(N-t)^{w-1}\,dt
+=N^{z+w-1}\frac{\Gamma(z)\Gamma(w)}{\Gamma(z+w)}.
+\]
+\begin{proof}
+两端点绝对可积。置 $t=Nu$，积分化为 $N^{z+w-1}B(z,w)$。在 $\Gamma(z)\Gamma(w)$ 的双重欧拉积分中，令 $x+y=v,x/(x+y)=u$，雅可比因子为 $v$；由绝对可积性可交换积分，从而得到 $\Gamma(z+w)B(z,w)$。伽马函数在右半平面无零点，约去即得。参见 \cite{dlmfBeta} 式(5.12.1)。特别地，$z=w=1$ 给出 $N$；这对应连续模型，不能把离散全圆周卷积的 $N-1$ 无条件替换为 $N$ 而不记录误差。
+\end{proof}
+
+\gblemma{beta-uniform-near-one}{靠近1的复指数贝塔因子一致上界}
+固定 $H>0$，若 $\Re z,\Re w\ge1-H/\log X$，且 $X\ge e^{2H}$、$X>1$，则
+\[
+|B(z,w)|\le1+O_H((\log X)^{-1}).
+\]
+\begin{proof}
+由欧拉积分取绝对值得 $|B(z,w)|\le B(\Re z,\Re w)$。令 $\epsilon=H/\log X\le1/2$；被积函数至多 $[u(1-u)]^{-\epsilon}$。对 $v=-\log(u(1-u))\ge0$，$e^{\epsilon v}-1\le\epsilon v e^{v/2}$。而 $\int_0^1v[u(1-u)]^{-1/2}\,du$ 有限（两端为可积的对数乘平方根奇性）。因此积分不超过 $1+C\epsilon$。上界与虚部无关，但这并未给出虚部很大时所需的额外衰减。
+\end{proof}
+
+\chapter{加权素数幂与渐近公式}
+\entry{041}{冯·曼戈尔特权重的素数幂误差}
+\topicclass{无条件结论 · 权重剥离}
+设 $T(N)=\sum_{a+b=N}\Lambda(a)\Lambda(b)$，其中 $a,b\ge1$。则
+\[
+0\le T(N)-R(N)\ll\sqrt N(\log N)^3.
+\]
+证明：差中每个非零项至少有一端为 $p^k$，$k\ge2$。不超过 $N$ 的此类数至多 $\sum_{2\le k\le\log_2 N}N^{1/k}\le \sqrt N\log_2 N$。每端决定另一端，每项权重至多 $(\log N)^2$，两端的并集计数至多两倍。这一保守上界不依赖素数定理。
+
+
+\gblemma{vaughan-identity}{沃恩恒等式的完整四项分解}
+记狄利克雷卷积为 $*$，$\mathbf1(n)=1$，单位元为 $\varepsilon_1(n)=\mathbf1_{n=1}$。对任意实数 $U,V\ge1$，下标 $\le U$ 或 $>U$ 表示按自变量截断，则
+\[
+\begin{aligned}
+\Lambda={}&\Lambda_{\le V}+\mu_{\le U}*\log\\
+&-\mu_{\le U}*\Lambda_{\le V}*\mathbf1\\
+&+\mu_{>U}*\Lambda_{>V}*\mathbf1 .
+\end{aligned}
+\]
+\begin{proof}
+算术基本定理给出 $\log=\Lambda*\mathbf1$，莫比乌斯容斥给出 $\mu*\mathbf1=\varepsilon_1$。因此 $\mu*\log=\Lambda$。将 $\mu=\mu_{\le U}+\mu_{>U}$ 代入，并在后一项 $\mu_{>U}*\Lambda*\mathbf1$ 中分解 $\Lambda$。其中
+\[
+\mu_{>U}*\Lambda_{\le V}*\mathbf1
+=\Lambda_{\le V}-\mu_{\le U}*\Lambda_{\le V}*\mathbf1 .
+\]
+这利用的是完整 $\mu$ 的卷积逆性质；截断后的 $\mu_{\le U}$ 本身不是逆元。其余项保持原状即得恒等式，对每个 $n\ge1$ 均成立。特别地，只有在 $n>V$ 时才可删除第一项。
+\end{proof}
+\noindent 赫尔戈特 \cite{helfgottMinor2013} 第9页式(2.20)--(2.21) 给出带平滑权及完全乘性因子的对应四项分解。这里独立证明无平滑的逐整数形式；不引用该论文的显式次弧常数作为本引理的结论。
+
+\gbtheorem{vaughan-exp-split}{截断素数幂指数和的精确类型分解}
+设 $L_X(\alpha)=\sum_{n\le X}\Lambda(n)e(n\alpha)$，$1\le U,V\le X$。定义
+\[
+\begin{aligned}
+I_1&=\sum_{d\le U}\mu(d)\sum_{m\le X/d}\log m\,e(dm\alpha),\\
+I_2&=\sum_{k\le UV}a_k\sum_{m\le X/k}e(km\alpha),\\
+II&=\sum_{\substack{m>U,\ v>V\\mv\le X}}
+b_m\Lambda(v)e(mv\alpha),
+\end{aligned}
+\]
+其中 $a_k=\sum_{dc=k,\ d\le U,\ c\le V}\mu(d)\Lambda(c)$，$b_m=\sum_{d\mid m,\ d>U}\mu(d)$。则
+\[
+L_X= L_{\le V}+I_1-I_2+II,
+\quad L_{\le V}=\sum_{n\le V}\Lambda(n)e(n\alpha).
+\]
+\begin{proof}
+对引理~\gbauxref{vaughan-identity} 逐项乘 $e(n\alpha)$ 并在 $n\le X$ 求和。第二个卷积按 $n=dm$ 分组；第三项按 $k=dc$ 分组；末项按 $m=dw$、$v$ 为 $\Lambda_{>V}$ 的变量分组，得到所列式。全部和有限，交换次序无需极限条件。$b_m=0$ 对 $m\le U$ 成立；当 $m>U\ge1$，$\sum_{d\mid m}\mu(d)=0$，故也可写 $b_m=-\sum_{d\mid m,d\le U}\mu(d)$。这解释了第二类项两端的严格下界。对系数有 $|a_k|\le\sum_{c\mid k}\Lambda(c)=\log k$、$|b_m|\le\tau(m)$。第一类和可使用引理~\gbauxref{type-i-abel} 及几何级数界，第二类和可分区间后使用引理~\gbauxref{type-ii-hyperbola}；各区间仍须保留真实截断。完整次弧小量需额外的频率估计，不能仅由此恒等式得到。
+\end{proof}
+
+
+\gblemma{divisor-square-moment}{约数函数的初等二次矩}
+对实数 $Y\ge1$，有
+\[
+\sum_{n\le Y}\tau(n)^2\le Y(1+\log Y)^3 .
+\]
+\begin{proof}
+记 $d_4(n)$ 为四个正整数乘积等于 $n$ 的有序表示数。两函数均乘性，且对 $p^k$，$(k+1)^2\le\binom{k+3}{3}$，因为差等于 $(k+1)k(k-1)/6$，对整数 $k\ge0$ 非负。故逐点 $\tau(n)^2\le d_4(n)$。再按前三个因子分组，
+\[
+\sum_{n\le Y}d_4(n)
+=\sum_{abc\le Y}\left\lfloor\frac Y{abc}\right\rfloor
+\le Y\left(\sum_{a\le Y}a^{-1}\right)^3.
+\]
+调和和由 $1+\log Y$ 控制，结论成立。该估计不需要约数函数的渐近公式。
+\end{proof}
+
+\gbtheorem{vaughan-coarse-bound}{独立的较弱维诺格拉多夫--沃恩指数和估计}
+设 $X\ge8$ 为整数，$(a,q)=1$、$1\le q\le X$、$|\alpha-a/q|\le q^{-2}$。则
+\[
+|L_X(\alpha)|\ll
+\left(\frac{X}{\sqrt q}+X^{5/6}+\sqrt{Xq}\right)
+(1+\log X)^5 .
+\]
+\begin{proof}
+令 $U=V=\lfloor X^{1/3}\rfloor$，$L=1+\log X$。若 $q=1$，由 $|L_X|\le X\log X$ 即得。下设 $q\ge2$。采用定理~\gbauxref{vaughan-exp-split}，短项至多 $V\log V\le X^{1/3}L$。第一类项使用引理~\gbauxref{type-i-abel}、\gbauxref{weighted-frequency} 及 $|a_k|\le\log k$，得
+\[
+|I_1|+|I_2|\ll (X/q+UV+q)L^3 .
+\]
+此处 $UV\le X^{2/3}$；第二项的内和无对数，外系数由 $\log X$ 控制。
+
+第二类项将 $m>U,v>V$ 分别按 $M<m\le2M$、$K<v\le2K$ 切分，其中 $M=2^iU,K=2^jV$，最后截断在 $m,v\le X$。若块内有 $mv\le X$，则 $MK<X$，且 $M,K\ll X^{2/3}$（因为 $M\ge U,K\ge V$，而 $U,V\ge X^{1/3}/2$）。保留双曲线截断，使用引理~\gbauxref{type-ii-hyperbola} 及 \gbauxref{rational-block-frequency}。由引理~\gbauxref{divisor-square-moment}，$A_2\ll ML^3$；由 $\Lambda(v)\le\log X$，$B_2\ll KL^2$。故每块 $B_{M,K}$ 满足
+\[
+\begin{aligned}
+|B_{M,K}|^2
+&\ll MK L^5\{M+(1+K/q)(M+qL)\}\\
+&\ll X L^6(X^{2/3}+X/q+q).
+\end{aligned}
+\]
+展开括号时，$M,K\ll X^{2/3}$、$MK<X$；截短的区间长度不超过原长度，所有上界仍有效。取平方根并对至多 $O(L^2)$ 个块求和，得
+$|II|\ll L^5(X^{5/6}+X/\sqrt q+\sqrt{Xq})$。
+最后 $X/q\le X/\sqrt q$、$UV\le X^{5/6}$、$q\le\sqrt{Xq}$，合并四项即得。
+\end{proof}
+\noindent 这里刻意采用简单的对数损失和 $5/6$ 幂次，以保证每个步骤均可独立核查；不宣称这是最强的经典估计，也不引用未在正文证明的更强常数。高次素数幂个数至多 $\sqrt X+X^{1/3}\log_2 X=O(\sqrt X)$，每个权重至多 $\log X$。因此 $L_X$ 与 $S_X$ 之差在全圆周上为 $O(\sqrt X\log X)$，故同量级估计也适用于 $S_X$。
+
+
+\entry{042}{哈代–李特尔伍德型渐近的蕴涵}
+\topicclass{充分条件 · 渐近主项}
+假设对偶数 $N\to\infty$ 一致有
+\[
+T(N)=\mathfrak S(N)N+o(N).
+\]
+由\topicref{023}，主项至少 $2C_2N$；由\topicref{041}，素数幂误差为 $o(N)$。故充分大偶数满足 $R(N)>0$。若只知道沿某个子序列的渐近，结论也只能用于该子序列。该假设比单纯的存在性更强，逆向未证。
+
+\entry{043}{素数幂的显式排除门槛}
+\topicclass{充分条件 · 非渐近判据}
+由\topicref{041} 的计数过程直接得
+\[
+T(N)-R(N)\le
+2\sqrt N\,(\log_2 N)(\log N)^2.
+\]
+若 $T(N)$ 严格超过右端，则该偶数具有素数表示。若仅有 $T(N)>0$，可能全部贡献来自素数幂，不能直接推出结论。这个判据为显式估计提供无需隐藏常数的比较尺度。
+
+\entry{044}{中心区间剥离与端点计数}
+\topicclass{无条件结论 · 表示数误差}
+设 $2\le H\le N/2$，记 $r_H(N)$ 为满足 $p,q\ge H$ 的有序表示数，$R_H(N)$ 为相应对数加权和。每个小于 $H$ 的整数加数至多决定一个有序表示，故
+\[
+0\le r(N)-r_H(N)\le2H,\qquad
+0\le R(N)-R_H(N)\le2H(\log N)^2.
+\]
+此外
+\[
+(\log H)^2r_H(N)\le R_H(N)\le(\log N)^2r_H(N).
+\]
+这些不等式同时适用于实阈值 $H$，不要求任何素数定理。
+
+\entry{045}{加权主项到无权主项的严谨转移}
+\topicclass{条件推论 · 渐近转移}
+假设沿偶数有 $R(N)\sim \mathfrak S(N)N$，其中 $\mathfrak S(N)\ge2C_2>0$。取 $H=N/(\log N)^4$（充分大的 $N$）。\topicref{044} 给出端点加权误差 $O(N/(\log N)^2)=o(\mathfrak S(N)N)$，且 $\log H/\log N\to1$。由双边权重比较，
+\[
+r_H(N)\sim \frac{\mathfrak S(N)N}{(\log N)^2}.
+\]
+无权端点误差 $O(N/(\log N)^4)$ 相对该主项也趋于0，故 $r(N)\sim\mathfrak S(N)N/(\log N)^2$。此为对假设渐近式的推论，不证明该假设。
+
+
+\gblemma{quantitative-unweight}{加权与无权归一化计数的定量比较}
+对充分大的偶数 $N$，设
+\[
+A_N=\frac{R(N)}{N\mathfrak S(N)},\qquad
+B_N=\frac{r(N)(\log N)^2}{N\mathfrak S(N)}.
+\]
+则
+\[
+0\le B_N-A_N\ll
+\frac{\log\log N}{\log N}A_N+
+(\log N)^{-2}.
+\]
+\begin{proof}
+每个素数对的对数权不超过 $(\log N)^2$，故 $A_N\le B_N$。取 $H=N/(\log N)^4$，对充分大 $N$ 有 $2\le H\le N/2$。由\topicref{044}，
+$r(N)\le R(N)/(\log H)^2+2H$。
+除以 $N\mathfrak S(N)/(\log N)^2$，利用 $\mathfrak S(N)\ge2C_2>0$，得到
+\[
+B_N\le
+\left(1-\frac{4\log\log N}{\log N}\right)^{-2}A_N
++O((\log N)^{-2}).
+\]
+括号内被减项趋于0，充分大时不超过 $1/2$，由中值定理得到结论。该比较对所有充分大偶数成立，包括反例，不依赖任何逐点渐近猜想。
+\end{proof}
+
+\entry{046}{无权主项到加权主项的逆向转移}
+\topicclass{条件推论 · 渐近转移}
+反过来，若 $r(N)\sim\mathfrak S(N)N/(\log N)^2$，取\topicref{045} 的同一 $H$。由\topicref{044}，$r_H(N)\sim r(N)$，而中心权重比 $\log H/\log N$ 趋于1，因此 $R_H(N)\sim(\log N)^2r(N)$。再加上 $o(N)$ 的端点误差，得 $R(N)\sim\mathfrak S(N)N$。结合\topicref{045}，两种哈代–李特尔伍德渐近形式等价；它们与仅要求存在性的 $G$ 是否等价则没有由此得到证明。
+
+\entry{047}{素数幂计数的改进余项}
+\topicclass{无条件结论 · 权重误差}
+对 $N\ge4$，不同高次素数幂数目不超过
+\[
+\sqrt N+N^{1/3}\log_2 N\ll\sqrt N.
+\]
+第一项计平方，其余指数最多 $\log_2N$ 个，每个至多 $N^{1/3}$；函数 $N^{-1/6}\log_2 N$ 在 $N\ge4$ 上有界。由\topicref{041} 的双端计数，得到改进 $0\le T(N)-R(N)\ll\sqrt N(\log N)^2$。这里并未利用素数定理，因此隐含常数是绝对的。
+
+
+\gblemma{power-explicit}{高次素数幂剥离的统一显式常数}
+对 $N\ge4$，有
+\[
+0\le T(N)-R(N)\le 10\sqrt N(\log N)^2.
+\]
+\begin{proof}
+函数 $x^{-1/6}\log x$ 在 $x>1$ 的最大值为 $6/e$，由求导可得。因此 $N^{1/3}\log_2 N\le (6/(e\log2))\sqrt N<4\sqrt N$（可用 $e>5/2,\log2>2/3$）。不同高次素数幂数目至多 $\sqrt N+N^{1/3}\log_2N<5\sqrt N$。每个含高次素数幂的有序配对至少一端来自该集合；两端并集大小至多其二倍，单项权重至多 $(\log N)^2$。相乘即得上界。下界因 $\Lambda(p)=\log p$ 且其他项非负。
+\end{proof}
+
+\entry{048}{相对渐近式与素数幂剥离}
+\topicclass{条件推论 · 渐近等价}
+沿偶数 $N\to\infty$，由 $\mathfrak S(N)\ge2C_2$ 及\topicref{047}，
+\[
+\frac{T(N)-R(N)}{\mathfrak S(N)N}\longrightarrow0 .
+\]
+所以 $T(N)\sim\mathfrak S(N)N$ 当且仅当 $R(N)\sim\mathfrak S(N)N$。结合\topicref{045}、\topicref{046}，亦等价于无权哈代–李特尔伍德渐近。三者均是关于表示数的强渐近命题，不能由 $G$ 的逐点存在性未经证明推出。
+
+\entry{049}{单边加权主项与中心素数}
+\topicclass{充分条件 · 中心表示}
+若对充分大偶数有 $R(N)\ge cN$（$c>0$），令 $H=N/(\log N)^4$。由\topicref{044}，
+\[
+R_H(N)\ge cN-2N/(\log N)^2>0
+\]
+对充分大 $N$ 成立。故有素数表示且两个加数均至少 $H$。这比仅有正性更具数量信息，但不等同于要求两加数均在固定比例区间 $[\delta N,(1-\delta)N]$。后者需控制更大的端点误差。
+
+\entry{050}{权重下界推出多重表示}
+\topicclass{条件推论 · 定量存在性}
+若充分大偶数满足 $R(N)\ge cN$，\topicref{031} 的权重上界给出
+\[
+r(N)\ge cN/(\log N)^2\to\infty .
+\]
+无序表示数 $u(N)=(r(N)+\chi(N/2))/2$ 至少为 $cN/(2(\log N)^2)$。因此任何统一线性加权下界不仅能推出充分大偶数的存在性，还能推出表示数趋于无穷。不能把这一较强结论反过来作为二元猜想的无条件性质。
+
+\chapter{筛法与陈氏定理}
+\entry{051}{筛集合的精确解释}
+\topicclass{等价判据 · 筛法归约}
+对偶数 $N>4$ 取 $\mathcal A_N=\{N-p: p<N,\ p\in\mathbb P,\ N-p\ge2\}$。若一个 $m\in\mathcal A_N$ 不被任何不超过 $\sqrt{N}$ 的素数整除，则 $m$ 必为素数：若合数，则最小素因子至多 $\sqrt m\le\sqrt N$。但筛到此深度可能也删除小素数，故单独要求筛后集合非空不是无条件等价。精确的等价判据是筛后集合非空，或存在 $p+q=N$ 且 $q\le\sqrt N$ 为素数；两类合起来覆盖所有表示。
+
+
+\gblemma{exact-sift}{保留小素数的精确筛分解}
+令 $z=\sqrt N$，$P(z)=\prod_{\ell\le z}\ell$。对 $2\le m<N$，
+\[
+\mathbf1_{\mathbb P}(m)
+=\mathbf1_{(m,P(z))=1}+\mathbf1_{\mathbb P}(m)\mathbf1_{m\le z}.
+\]
+\begin{proof}
+若 $m$ 为素数且 $m\le z$，左项1，第一右项0，第二右项1；若 $m$ 为大于 $z$ 的素数，第一右项1、第二项0。若 $m$ 合数，其最小素因子至多 $\sqrt m<z$，右侧两项都为0。三种情况穷尽。对 $\mathcal A_N$ 求和，左侧等于有序表示数 $r(N)$，右侧为筛后计数与小素数补数计数之和。故两者之一为正恰为该偶数有表示。对全称命题还需另补 $4=2+2$。
+\end{proof}
+
+
+\forward 若 $G$ 成立，每个 $N>4$ 的表示补数或大于 $\sqrt N$，或不大于 $\sqrt N$；分别落在两类中。\backward 由精确筛分解，两类计数之一为正即有素数表示，另补 $4=2+2$。
+
+\entry{052}{陈氏定理的逻辑地位}
+\topicclass{已知外引定理 · 1+2}
+陈景润于1966年5月15日的短报（\cite{chen1966}，第385--386页，第I、III节）宣布并给出证明提纲，1973年发表完整论文。陈氏定理断言：每个充分大的偶数 $N$ 可写成 $p+m$，其中 $p$ 为素数、$m\ge2$ 且 $\Omega(m)\le2$。引用原论文 \cite{chen1973}，不在此重证深层筛法定理。若 $m$ 有两个素因子（允许相等），则 $m$ 并非素数。因此不能把该结论直接改写为二元猜想。若 $G$ 成立，相应的1+2存在性自然成立，因为素数的 $\Omega$ 为1。
+
+
+\gbtheorem{chen-explicit-source}{陈氏定理的显式版本（外引）}
+Bordignon、Johnston 与 Starichkova \cite{bjs2025} 在 arXiv:2207.09452v6 第2页定理3、第3页推论4中给出：若偶数 $N>\exp(\exp(32.7))$，则存在 $N=p+m$，$p$ 为素数，$m$ 为平方自由数且至多含两个素因子。原文定理3中的计数记作 $\pi_2(N)$，满足
+\[
+\pi_2(N)>2\cdot10^{-4}e^{-\gamma}
+\mathfrak S(N)\frac{N}{(\log N)^2}.
+\]
+\begin{proof}
+本书只核对外引定理及常数的记号转换，不重证原论文全部显式筛常数。原文式(2)的 $U_N$ 等于 $e^{-\gamma}\mathfrak S(N)$，由\topicref{023} 的定义逐因子比较即可。推论4还保证剩余项平方自由，因此即使为两个素数的乘积，也可要求两素数不同。阈值为双重指数，不能省略内层指数。该文第2、4、6--10节分别处理显式线性筛、算术级数估计、筛计数及结论；这些深层结果作为外引输入。
+\end{proof}
+\noindent 该结果说明如何把充分大条件变为明确阈值，但不能将其与二元验证 $4\cdot10^{18}$ 拼接成二元猜想的证明：所得是 $1+2$ 而非 $1+1$，且阈值不同。本书不将此阈值宣称为当前最优纪录。
+
+
+\gbtheorem{chen-original-normalization}{陈景润1973年原定理的常数归一化（外引）}
+中文原论文 \cite{chen1973cn} 第111页定义
+\[
+C_N=\prod_{\substack{p\mid N\\p>2}}\frac{p-1}{p-2}
+\prod_{p>2}\left(1-\frac1{(p-1)^2}\right).
+\]
+第112页定理1给出：对充分大的偶数 $N$，若 $P_N(1,2)$ 计数 $N-p$ 为素数或两个素数乘积的素数 $p$，则
+\[
+P_N(1,2)\ge\frac{0.67N C_N}{(\log N)^2}
+=\frac{0.335 N\mathfrak S(N)}{(\log N)^2}.
+\]
+\begin{proof}
+这一步是原定理的记号转换，并非重证其解析筛估计。\topicref{023} 中的经典奇异级数恰为 $2C_N$，所以系数必须除以2。原文第112页明确说明定理1主要使用引理8、9，而引理9使用邦别里定理及 Richert 的结果。定理2另处理固定偶数移位 $h$ 的素数与几乎素数问题，并不等同于定理1的加法表示计数。此处保留充分大条件，不把 $0.67$ 当成对任意偶数的显式下界。
+\end{proof}
+
+\gblemma{chen-squarefree-transfer}{原始计数与平方自由计数的端点修正}
+令 $\pi_2(N)$ 按 \cite{bjs2025} 第2页定理3及第63页推论4证明中的计数约定，允许补数1；令 $\pi_2^*(N)$ 只计补数 $m>1$、平方自由且 $\Omega(m)\le2$ 的表示。则
+\[
+\pi_2^*(N)\ge\pi_2(N)-1-\lfloor\sqrt N\rfloor.
+\]
+\begin{proof}
+补数1至多对应 $p=N-1$ 的一项；在 $m>1$ 且 $\Omega(m)\le2$ 时，非平方自由者必为素数平方 $q^2<N$，每个 $q$ 至多对应一项。因此至多剔除 $1+\lfloor\sqrt N\rfloor$ 项。注意1本身是平方自由整数，但在本书几乎素数定义中因 $m>1$ 而排除。结合外引定理~\gbauxref{chen-explicit-source}，得到
+\[
+\pi_2^*(N)>2\cdot10^{-4}e^{-\gamma}\mathfrak S(N)
+\frac{N}{(\log N)^2}-1-\sqrt N.
+\]
+其右端在原文阈值上为正；例如 $C_2\ge1/2$，由所有整数 $k\ge2$ 的望远镜乘积 $\prod(1-k^{-2})=1/2$ 得到，且 $e^{-\gamma}>1/3$。函数 $e^{t/2}/t^2$ 在 $t>4$ 递增，当 $t=\log N\ge100$ 时已经大于 $3\cdot10^4$，故主项大于 $2\sqrt N$，足以吸收剔除项。原阈值显然满足 $t>100$。这里没有改变外引定理的有效范围。
+\end{proof}
+
+\entry{053}{奇偶筛障碍的具体逻辑警示}
+\topicclass{无条件结论 · 反例}
+即使 $m$ 是奇整数且没有不超过 $z$ 的素因子，也可能是两个大素数的乘积。取任意奇素数 $p>z$，$m=p^2$ 就满足筛条件但不是素数。此例只说明有限深度筛的逻辑局限，并不冒充一般筛法奇偶障碍的完整定理。若还知道 $m\le z^2$，则合数情形被排除；这正说明筛深度与范围上界必须配合。
+
+
+\gblemma{parity-identical-data}{有限筛除数数据不能单独区分奇偶}
+设 $\mathcal P$ 是有限素数集合，$P=\prod_{p\in\mathcal P}p$。存在两个有限正整数集合 $A_+,A_-$，满足对每个 $d\mid P$，
+\[
+\#\{m\in A_+:d\mid m\}
+=\#\{m\in A_-:d\mid m\},
+\]
+但 $A_+$ 全部元素的刘维尔值为 $+1$，$A_-$ 全部为 $-1$。
+\begin{proof}
+对每个 $e\mid P$ 选择一个不同的素数 $q_e\notin\mathcal P$。两个数 $eq_e$ 与 $eq_e^2$ 对任何 $d\mid P$ 均具有相同的整除判据，即 $d\mid e$；而两数的素因子总数分别是 $\Omega(e)+1$ 与 $\Omega(e)+2$，奇偶相反。把刘维尔值为正的一个放入 $A_+$，另一个放入 $A_-$。不同 $e$ 所选素数不同，故每个集合内部无重复；两集合的元素均在某个共同有限整数区间内。逐个 $e$ 配对可见所有所述除数计数相等。
+\end{proof}
+\noindent 这是有限数据不可辨识的具体反例，而不是关于真实哥德巴赫候选集合或全部解析筛法的普遍不可能性定理。它精确说明只知道有限整除统计，尚不能决定素因子重数奇偶。
+
+\gbtheorem{parity-exact-density}{精确局部密度下的平方自由奇偶反例}
+设 $\mathcal P$ 为有限素数集合，$P=\prod_{p\in\mathcal P}p$，给定有理数 $0\le w(p)<1$。在 $P$ 的除数上乘性定义 $w(d)$，其中 $w(1)=1$。存在两个等基数的有限平方自由正整数集合 $A_-,A_+$，其公共基数记为 $M>0$，满足对每个 $d\mid P$，
+\[
+\#\{n\in A_-:d\mid n\}
+=\#\{n\in A_+:d\mid n\}=Mw(d).
+\]
+两集合分别只有奇数、偶数个素因子的元素。特别地，令
+$S_\pm=\{n\in A_\pm:(n,P)=1\}$，则
+\[
+|S_-|=|S_+|=M\prod_{p\in\mathcal P}(1-w(p))>0,
+\]
+但 $S_-$ 全为素数，$S_+$ 全为两个不同素数的乘积。两集合对任意只由 $d\mid P$ 的整除指标构成的函数，具有相同的求和结果。
+\begin{proof}
+写 $w(p)=a_p/b_p$，其中 $0\le a_p<b_p$ 为整数，$b_p>0$。令 $M=\prod_{p\in\mathcal P}b_p$，对每个 $e\mid P$ 定义
+\[
+m_e=\prod_{p\mid e}a_p
+     \prod_{\substack{p\mid P\\p\nmid e}}(b_p-a_p).
+\]
+这些数为非负整数，且 $\sum_{e\mid P}m_e=M$。对每个 $e$ 及每个 $1\le j\le m_e$，选取三个互异的、不属于 $\mathcal P$ 的素数；所有索引使用的素数也两两不同。把 $e$ 乘以第一个素数和把 $e$ 乘以其余两个素数得到一对平方自由整数，按素因子数奇偶分别放入 $A_-$ 与 $A_+$。唯一分解保证集合内部无重复，且每个数与 $P$ 的最大公因数恰为 $e$。对任意 $d\mid P$，
+\[
+\sum_{\substack{e\mid P\\d\mid e}}m_e
+=\prod_{p\mid d}a_p
+ \prod_{\substack{p\mid P\\p\nmid d}}b_p=Mw(d).
+\]
+取 $e=1$ 即得筛后集合的基数和素因子分类；空素数集时亦成立，空乘积取1。最后，任意只依赖整除指标的函数实际上是 $(n,P)$ 的函数；两集合的每个最大公因数类均恰含 $m_e$ 个元素，故其求和完全一致。
+\end{proof}
+\noindent 例如对偶数 $N$ 取 $w(p)=\#\{x\bmod p:x(N-x)\equiv0\bmod p\}/p$，则 $w(p)<1$。仅使用有限整除指标的平方筛权对此构造不能区分两类筛后元素。此反例没有约束元素与筛水平之间的大小关系，也没有要求两集合来自 $n$ 与 $N-n$ 的素数候选结构；它不能证明真实哥德巴赫问题不可能用筛法解决。
+
+\noindent\textbf{双线性数据的独立性。}
+还可以在保持上述全部有限密度与筛后素因子分类的同时，使两个集合的双线性统计不同。取素数 $q>P+2$，令 $T=q-1$，故 $T>P$ 且 $T<q\le2T$。对每个 $e\mid P$，仍构造 $m_e$ 个元素：奇类取 $e$ 乘以一个或两个新素数（按 $\omega(e)$ 的奇偶选择），所有新素数均大于 $2T$；偶类在 $\omega(e)$ 为偶数时取 $e q u$，为奇数时取 $e q u v$，其中 $u,v>2T$ 是新素数，所有新素数互异。每个元素平方自由，最大公因数类不变，且 $e=1$ 时奇类仍为素数、偶类仍为半素数。取 $x$ 不小于所有元素，定义
+\[
+\mathcal B_T(A)=\sum_{m\ge1}
+\left|\sum_{\substack{T<n\le2T\\mn\le x}}
+\mu(mn)\mathbf1_A(mn)\right|.
+\]
+在任何固定素因子奇偶性的平方自由集合中，内和的非零项同号，所以交换有限和得
+\[
+\mathcal B_T(A)=\sum_{k\in A}\#\{n\mid k:T<n\le2T\}.
+\]
+奇类没有位于该区间的除数；偶类恰有一个，即 $q$：所有含新素数的除数大于 $2T$，仅含 $e$ 的除数至多 $P<T$，而 $q$ 乘以任何大于1的除数至少为 $2q>2T$。因此 $\mathcal B_T(A_-)=0$、$\mathcal B_T(A_+)=M$。这严格展示有限整除数据并不决定带莫比乌斯符号的双线性统计，但并未要求 $T$ 与 $x$ 满足渐近筛的尺度条件。
+
+\noindent\textbf{原始渐近筛的适用范围。}
+Friedlander 与 Iwaniec \cite{fi1998asymptotic} 第1041--1044页的定理1以非负序列 $a_k$ 为对象，记 $A(t)=\sum_{k\le t}a_k$、$A_d(t)=\sum_{k\le t,\,d\mid k}a_k$、$r_d(t)=A_d(t)-g(d)A(t)$。其条件 (R)、(R1) 要求
+\[
+\sum_{d\le D}\mu^2(d)|r_d(t)|
+\le A(x)(\log x)^{-2^{22}}
+\quad(1\le t\le x),\qquad x^{2/3}<D<x.
+\]
+双线性条件 (B) 则对
+$\Delta^{-1}\sqrt D<T<\delta^{-1}\sqrt x$、
+$1\le C\le x/D$、$\delta,\Delta\ge2$ 要求
+\[
+\sum_m\left|
+\sum_{\substack{T<n\le2T\\mn\le x}}
+\gamma(n,C)\mu(mn)a_{mn}\right|
+\le A(x)(\log x)^{-2^{22}},
+\qquad
+\gamma(n,C)=\sum_{\substack{d\mid n\\d\le C}}\mu(d).
+\]
+这里 $C=1$ 时 $\gamma(n,1)=1$，正是上述有限统计的符号形式。原定理尚要求式(1.4)、(1.6)、(1.8)、(1.9) 的总量与密度条件及式(1.16) 的平方自由支集；式(1.17) 的相对误差为 $O_g(\log\delta/\log\Delta)$。只有在完整假设及适当小量条件下，才可由其正主项推出素数存在。
+
+对固定偶数 $N$ 的哥德巴赫候选集，若以 $x=N$ 为尺度，本书陈氏转换余项的模数水平至多为 $\sqrt N$ 附近，未达到 (R1)；单一终点的估计也不自动给出所有 $t\le x$ 的统一余项控制。更重要的是，转换分布所用的特征双线性和并非上述带 $\mu(mn)\gamma(n,C)$ 的双线性和。候选密度 $g_N$ 随 $N$ 变化，原定理中依赖 $g$ 的常数还须另行统一，并核对平方自由支集修正。因此不能用陈氏平均余项代替 (B)，也不能从本书有限反例推断实际哥德巴赫序列违反 (B)。
+
+\entry{054}{莫比乌斯容斥与精确筛指标}
+\topicclass{无条件结论 · 组合筛}
+令 $P(z)=\prod_{\ell\le z}\ell$，$\mathcal A$ 为有限正整数集合。则
+\[
+\#\{m\in\mathcal A:(m,P(z))=1\}
+=\sum_{d\mid P(z)}\mu(d)\#\{m\in\mathcal A:d\mid m\}.
+\]
+证明：对每个 $m$，$\sum_{d\mid(m,P(z))}\mu(d)$ 等于互素指标，有限求和交换即得。全容斥虽精确，但项数随不同素因子数指数增长；把精确式截断后必须另证上下界，不能随意丢掉余项。
+
+
+\gblemma{buchstab-exact}{布赫施塔布恒等式及端点约定}
+对有限正整数集合 $\mathcal A$，定义 $\mathcal A_d=\{m\in\mathcal A:d\mid m\}$。本引理专用严格筛界 $P_{<}(z)=\prod_{p<z}p$，令 $S_{<}(\mathcal A,z)$ 为与该乘积互素的元素数。若 $2\le z\le y$，则
+\[
+S_{<}(\mathcal A,y)=S_{<}(\mathcal A,z)
+-\sum_{z\le p<y}S_{<}(\mathcal A_p,p),
+\]
+其中和式只取素数。
+\begin{proof}
+在较浅的筛后集合中，未通过较深筛的每个整数恰有一个最小素因子 $p\in[z,y)$。它属于 $\mathcal A_p$ 且不被任何小于 $p$ 的素数整除，故被右边相应的项恰计一次。反之，任一该项中的整数确实通过深度 $z$ 的筛而不通过深度 $y$ 的筛。各项互斥，得到恒等式，整数1也正确保留。对于本书通常采用的 $P(z)=\prod_{p\le z}p$，只需相应改用 $z<p\le y$ 并在每个分项内筛掉严格小于 $p$ 的素数；不能在分项中把 $p$ 本身筛去。
+\end{proof}
+
+\entry{055}{区间上的双线性筛局部余项}
+\topicclass{无条件结论 · 同余计数}
+对平方自由 $d$，令 $\rho_N(d)$ 为 $d\mid x(N-x)$ 的剩余类数。中国剩余定理给出
+\[
+\rho_N(d)=\prod_{\ell\mid d}
+\begin{cases}1,&\ell\mid N,\\2,&\ell\nmid N.\end{cases}
+\]
+任意长度为整数 $L$ 的连续整数区间，每个模 $d$ 剩余类出现 $L/d+O(1)$ 次，误差绝对值不超过1，故
+\[
+\#\{x\in I:d\mid x(N-x)\}
+=\frac{L\rho_N(d)}d+O(\rho_N(d)).
+\]
+这里 $\rho_N(d)\le2^{\omega(d)}$。对固定模数有精确均匀余项，但对大量模数求和仍须控制累计误差。
+
+
+\gblemma{chen-local-product}{一维候选筛的局部密度与乘积}
+固定偶数 $N$，定义平方自由数上的乘性函数 $g_N(1)=1$，且
+\[
+g_N(p)=
+\begin{cases}
+0,&p\mid N,\\
+1/(p-1),&p\nmid N.
+\end{cases}
+\]
+若 $z\ge2$，令 $V_N(z)=\prod_{p\le z}(1-g_N(p))$。则
+\[
+\begin{aligned}
+V_N(z)={}&2\prod_{p\le z}(1-1/p)\\
+&\cdot\prod_{2<p\le z}\left(1-\frac1{(p-1)^2}\right)
+\prod_{\substack{2<p\le z\\p\mid N}}\frac{p-1}{p-2}.
+\end{aligned}
+\]
+\begin{proof}
+在模 $p$ 的非零剩余类中，补数 $N-a$ 被 $p$ 整除当且仅当 $a\equiv N$。若 $p\mid N$，这一类不允许；否则恰有一个允许类，给出 $g_N(p)$。在互素模数间由中国剩余定理相乘。对 $p=2$，因 $N$ 偶，局部因子为1，除以 $1-1/2$ 得2。对奇素数 $p\nmid N$，比值 $(1-1/(p-1))/(1-1/p)$ 为 $1-(p-1)^{-2}$；当 $p\mid N$，比值为 $p/(p-1)$，即前一因子再乘 $(p-1)/(p-2)$。这些有限等式相乘即得结论。
+\end{proof}
+\noindent 此处密度针对真实素数候选的算术级数主项，而不是\topicref{055} 中全部整数上的双线性密度 $\rho_N(p)/p$。二者不可混用。
+
+\gbtheorem{chen-product-uniform}{一维筛乘积的参数一致渐近}
+对固定实数 $\alpha>0$，当偶数 $N$ 趋于无穷、$z=N^\alpha$ 时，
+\[
+V_N(z)=\frac{e^{-\gamma}\mathfrak S(N)}{\log z}(1+o(1)).
+\]
+\begin{proof}
+由引理~\gbauxref{chen-local-product}，使用梅滕斯素数乘积定理 $\prod_{p\le z}(1-1/p)\sim e^{-\gamma}/\log z$（经典外引，参见 \cite{iwakow2004}）。奇素数基础乘积的尾部对数绝对值为 $O(1/z)$，因为 $-\log(1-(p-1)^{-2})\ll p^{-2}$ 且可用所有整数尾和控制。对整除 $N$ 且大于 $z$ 的素数，个数不超过 $\log N/\log z$，每个修正因子的对数 $\log((p-1)/(p-2))\ll1/z$（$z\ge3$）。故被遗漏的修正因子乘积的对数绝对值为 $O(\log N/(z\log z))$。在 $z=N^\alpha$ 的条件下两种尾项均趋于0，且误差界不依赖 $N$ 的具体因子分解。最后由\topicref{023} 的定义得到所述式。
+\end{proof}
+\noindent 渐近只控制局部模型。真实筛后计数还需要相应的筛函数及余项；不能从 $V_N(z)>0$ 直接推出有素数表示。
+
+\noindent 为区分严格筛界，定义 $V_N^{<}(z)=\prod_{p<z}(1-g_N(p))$。若 $z$ 不是素数则 $V_N^{<}(z)=V_N(z)$；若 $z$ 为素数则二者的比为 $(1-g_N(z))^{-1}=1+O(1/z)$（$z\to\infty$），一致于偶数 $N$。因此本定理的渐近式对 $V_N^{<}(N^\alpha)$ 同样成立。后续陈氏半权筛采用严格筛界，使用此版本。
+
+\entry{056}{筛深度与至多两个素因子}
+\topicclass{无条件结论 · 几乎素数}
+若 $2\le m\le N$ 且 $(m,P(N^{1/3}))=1$，则 $\Omega(m)\le2$。否则按重数取三个素因子，它们都严格大于 $N^{1/3}$，乘积严格超过 $N$，矛盾。以 $N^{1/2}$ 代替 $N^{1/3}$，同理可推出 $\Omega(m)=1$。这里的关键是严格排除小素因子及已知数值范围；证明并未保证筛后存在元素，因此不替代陈氏定理，也不能把筛深度提高后仍非空视为当然。
+
+
+\gblemma{weighted-p2-lower}{几乎素数候选的加权下界}
+对偶数 $N\ge4$，令 $\mathcal A_N$ 如\topicref{051}，$2\le z\le y$，$y\ge N^{1/3}$。置
+\[
+\mathcal B=\{m\in\mathcal A_N:(m,P(z))=1\}.
+\]
+记 $P_2(\mathcal B)$ 为 $\mathcal B$ 中 $\Omega(m)\le2$ 的元素数，则
+\[
+P_2(\mathcal B)\ge |\mathcal B|-
+\sum_{z<q\le y,\ q\ {\rm prime}}
+\#\{m\in\mathcal B:q\mid m\}.
+\]
+\begin{proof}
+对每个 $m\in\mathcal B$ 定义权重 $W(m)=1-\sum_{z<q\le y}\mathbf1_{q\mid m}$，和式只取素数 $q$。若 $\Omega(m)\le2$，则 $W(m)\le1$。若 $\Omega(m)\ge3$，则按重数最小的素因子 $q$ 满足 $q^3\le m<N$，从而 $q\le y$；又因筛除条件有 $q>z$。于是 $W(m)\le0$。故 $W(m)\le\mathbf1_{\Omega(m)\le2}$ 逐点成立，求和得到不等式。重复素因子不会破坏证明，因为只需至少出现一个符合范围的素因子。
+\end{proof}
+\noindent 此为初等加权下界的示例，并非陈氏定理完整权重方案。若右端不为正，则不能从它推出存在性；尤其不能用上界筛代替对 $|\mathcal B|$ 的下界。
+
+\entry{057}{邦费罗尼截断的严格方向}
+\topicclass{无条件结论 · 容斥筛}
+对有限素数集合 $\mathcal L$，记 $k(m)$ 为其中整除 $m$ 的素数数目。对整数 $J\ge0$，若 $k\ge1$，则
+\[
+\sum_{j=0}^J(-1)^j\binom{k}{j}=(-1)^J\binom{k-1}{J},
+\]
+其中越界二项式取0；该式由帕斯卡恒等式相消得出。若 $k=0$，和为1。故偶数 $J$ 的截断逐点上界互素指标，奇数 $J$ 的截断逐点下界。对有限筛集合求和便得邦费罗尼不等式。截断上下界的方向由截断阶数奇偶决定，不可凭主项正性跳过。
+
+
+\gblemma{bonferroni-proof}{截断容斥的符号证明}
+若 $k\ge1$，将 $\binom{k}{j}=\binom{k-1}{j}+\binom{k-1}{j-1}$ 代入交错和，并约定 $\binom{k-1}{-1}=0$，则相邻求和项抵消，仅剩 $(-1)^J\binom{k-1}{J}$。若 $J\ge k$，剩余为0，符合完整容斥。对每个候选整数 $m$，整除它的筛素数恰有 $k(m)$ 个，含 $j$ 个素因子的平方自由除数共有 $\binom{k(m)}j$ 个。因此对有限候选集合逐项应用上述恒等式再求和，得出奇数截断下界和偶数截断上界。该结论与素数分布的任何渐近猜想无关。
+
+\entry{058}{塞尔伯格二次权重的基本上界}
+\topicclass{无条件结论 · 上界筛}
+令实权重 $\lambda_d$ 支持于 $d\mid P(z)$ 且 $\lambda_1=1$。对任何正整数 $m$，
+\[
+\mathbf1_{(m,P(z))=1}
+\le\left(\sum_{d\mid(m,P(z))}\lambda_d\right)^2.
+\]
+互素时右端为1，非互素时右端非负。对有限集合 $\mathcal A$ 求和并展开，得到筛计数的上界
+\[
+\sum_{d,e\mid P(z)}\lambda_d\lambda_e
+\#\{m\in\mathcal A:[d,e]\mid m\}.
+\]
+这是上界而非下界；优化权重还需要对模数余项和正定二次型进行分析。
+
+
+\gblemma{selberg-diagonal}{塞尔伯格主二次型的有限对角化}
+设 $\mathcal D$ 是由平方自由整数构成的有限除数闭集，含1；每个素数 $p$ 在其支集中有 $0<w(p)<1$，令 $w$ 在平方自由数上乘性，$w(1)=1$。取实权重 $\lambda_d$ 支持于 $\mathcal D$，$\lambda_1=1$，置
+\[
+k(r)=\prod_{p\mid r}(w(p)^{-1}-1),\quad
+y_r=\sum_{\substack{d\in\mathcal D\\r\mid d}}w(d)\lambda_d.
+\]
+则
+\[
+\sum_{d,e\in\mathcal D}\lambda_d\lambda_e w([d,e])
+=\sum_{r\in\mathcal D}k(r)y_r^2,\qquad
+\sum_{r\in\mathcal D}\mu(r)y_r=1.
+\]
+\begin{proof}
+由平方自由乘性，$w([d,e])=w(d)w(e)/w((d,e))$；且 $w(m)^{-1}=\sum_{r\mid m}k(r)$。代入左端并交换有限求和，因 $\mathcal D$ 除数闭合，所得恰为右端。第二式将 $y_r$ 展开后，$w(d)\lambda_d$ 的系数为 $\sum_{r\mid d}\mu(r)=\mathbf1_{d=1}$。因此约束等于 $\lambda_1=1$，而所有对角系数严格为正。
+\end{proof}
+
+\gbtheorem{selberg-optimal}{有限塞尔伯格主项的精确最小值}
+在引理~\gbauxref{selberg-diagonal} 的条件下，定义
+\[
+\mathcal H=\sum_{r\in\mathcal D}\frac1{k(r)} .
+\]
+则主二次型在 $\lambda_1=1$ 下的最小值为 $\mathcal H^{-1}$，唯一达到最小值的对角变量为 $y_r=\mu(r)/(k(r)\mathcal H)$。
+\begin{proof}
+由柯西–施瓦茨及约束，
+\[
+1=\left|\sum_r\mu(r)y_r\right|^2
+\le\left(\sum_r k(r)y_r^2\right)
+\left(\sum_r\frac{\mu(r)^2}{k(r)}\right)
+=\mathcal H\sum_r k(r)y_r^2.
+\]
+等号条件给出 $y_r=c\mu(r)/k(r)$，约束迫使 $c=\mathcal H^{-1}$。反向构造权重时，有限整除偏序上的莫比乌斯反演给出
+\[
+w(d)\lambda_d
+=\sum_{\substack{r\in\mathcal D\\d\mid r}}\mu(r/d)y_r .
+\]
+验证：展开右端后，对每个 $e$（$d\mid e$）的系数是 $\sum_{d\mid r\mid e}\mu(r/d)$，因除数闭合该和完整，故等于 $\mathbf1_{e=d}$。因此任意 $y$ 均唯一对应权重；取上述等号情形即得到可行最优解。这里优化的只是主二次型，不是包含余项后的真实筛计数。
+
+进一步，设
+\[
+\mathcal H_d=\sum_{\substack{t:\,dt\in\mathcal D\\(t,d)=1}}\frac1{k(t)}.
+\]
+代入最优 $y_r$，由平方自由性及乘性得
+\[
+\lambda_d=\frac{\mu(d)\mathcal H_d}{w(d)k(d)\mathcal H}.
+\]
+对每个出现在 $\mathcal H_d$ 中的 $t$，以及每个 $a\mid d$，均有 $at\in\mathcal D$，因为 $at\mid dt$ 且 $\mathcal D$ 除数闭合。不同的 $(a,t)$ 产生不同的 $at$：其与 $d$ 的最大公因数恰为 $a$。故
+\[
+\mathcal H\ge\mathcal H_d\prod_{p\mid d}(1+1/k(p))
+=\frac{\mathcal H_d}{w(d)k(d)}.
+\]
+于是 $|\lambda_d|\le1$，且 $\mu(d)\lambda_d>0$（因为 $t=1$ 被计入）。此界对一般有限除数闭集成立，不需要支集为完整的素数乘积，也不需要 $w$ 为特定筛密度。
+
+若将假设放宽为 $0\le w(p)<1$，应先限制到 $\mathcal D_+=\{d\in\mathcal D:w(d)>0\}$。该集合仍含1且除数闭合。凡 $w(d)=0$，所有含 $d$ 的二次型项均为零，因为 $w([d,e])=0$；故主二次型仅取决于 $\mathcal D_+$ 上的权重。在其上应用前述公式，并将其余权重置零，便得到一组满足 $|\lambda_d|\le1$ 的最优解。全支集上的最优解一般不唯一，且不能对 $w(d)=0$ 使用含 $1/w(d)$ 的反演公式。若实际候选计数的零密度模数仍有非零余项，必须保留这些余项，不能由主密度为零推出实际计数为零。
+\end{proof}
+
+\gbtheorem{selberg-goldbach-upper}{二元表示的有限上界筛归约}
+对偶数 $N\ge4$、实数 $z\ge2$，取 $\mathcal D=\{d:d\mid P(z),\,d\le L\}$，$L\ge1$，并令 $w(p)=\rho_N(p)/p$（\topicref{055}）。由于 $N$ 偶，$w(2)=1/2$；对奇素数 $p$，$w(p)$ 为 $1/p$ 或 $2/p$，均在 $(0,1)$ 内。取定理~\gbauxref{selberg-optimal} 的最优权重，则
+\[
+r(N)\le \frac{N-3}{\mathcal H}
++\sum_{d,e\in\mathcal D}|\lambda_d\lambda_e|\rho_N([d,e])
++2\pi(z).
+\]
+\begin{proof}
+在整数区间 $I=[2,N-2]\cap\mathbb Z$ 中，若 $x,N-x$ 均为大于 $z$ 的素数，则 $(x(N-x),P(z))=1$。含不超过 $z$ 的素数的有序表示至多 $2\pi(z)$，因为固定一端唯一决定另一端。对剩余表示使用本专题的平方上界，展开后对模 $[d,e]$ 应用\topicref{055}，其计数为 $(N-3)w([d,e])+O(\rho_N([d,e]))$，误差绝对值不超过 $\rho_N([d,e])$。主项由最优二次型给出，余项逐项取绝对值即得。
+
+由定理~\gbauxref{selberg-optimal} 的权重界及平方自由性，
+\[
+\rho_N([d,e])\le2^{\omega([d,e])}
+\le\tau(d)\tau(e).
+\]
+因此余项不超过
+\[
+\left(\sum_{n\le L}\tau(n)\right)^2
+\le L^2(1+\log L)^2,
+\]
+其中最后一步由 $\sum_{n\le L}\tau(n)=\sum_{a\le L}\lfloor L/a\rfloor$ 和调和和上界得到。特别地，
+\[
+r(N)\le\frac{N-3}{\mathcal H}
++L^2(1+\log L)^2+2\pi(z).
+\]
+这一有限界只用区间同余计数，不含待估的最优权重。下文再用有限欧拉乘积估计 $\mathcal H$，完成数量级上界。
+\end{proof}
+\noindent 这是一条无条件有限上界。即使进一步获得理想数量级的上界，也不意味着表示数正；下界筛及奇偶问题仍须独立解决。塞尔伯格筛的系统背景见 \cite{friiwa2010}。
+
+
+\gbtheorem{selberg-goldbach-order}{二元表示数的无条件数量级上界}
+沿用定理~\gbauxref{selberg-goldbach-upper}，当 $z=L\ge256$ 时，
+\[
+\mathcal H\ge\frac{C_2}{128}\frac{(\log L)^2}{\mathfrak S(N)}.
+\]
+因此对所有偶数 $N\ge4$，
+\[
+r(N)\ll \mathfrak S(N)\frac{N}{(\log N)^2},
+\]
+其中隐常数绝对，不依赖 $N$ 的素因子分解。
+\begin{proof}
+取 $v=L^{1/8}\ge2$，令 $P(v)$ 为不超过 $v$ 的素数乘积，$a(p)=1/k(p)=w(p)/(1-w(p))$，并在平方自由整数上乘性延拓。定义有限乘积
+\[
+Z(v)=\sum_{d\mid P(v)}a(d)=\prod_{p\le v}(1-w(p))^{-1}.
+\]
+以 $a(d)/Z(v)$ 为 $P(v)$ 的除数上的概率权重。按是否含某个素数分组，得
+\[
+\frac1{Z(v)}\sum_{d\mid P(v)}a(d)\log d
+=\sum_{p\le v}w(p)\log p
+\le2\sum_{p\le v}\frac{\log p}{p}.
+\]
+令 $m=\lfloor v\rfloor$。由 $m!$ 的素因子分解，
+$\sum_{p\le m}\lfloor m/p\rfloor\log p\le\log(m!)\le m\log m$，且 $\lfloor m/p\rfloor\ge m/(2p)$，故右端至多 $4\log v=(\log L)/2$。因此权重中 $d>L$ 的部分不超过总量的一半，直接由 $\log d>\log L$ 得
+\[
+\mathcal H\ge\sum_{\substack{d\mid P(v)\\d\le L}}a(d)
+\ge Z(v)/2.
+\]
+这一步保留了支集截断，不能将整个欧拉乘积直接视为 $\mathcal H$。
+
+对 $p=2$，$(1-w(p))^{-1}/(1-1/p)^{-2}=1/2$；对奇素数 $p\nmid N$，比值为 $(p-1)^2/(p(p-2))\ge1$；对奇素数 $p\mid N$，比值为 $(p-1)/p\ge(p-2)/(p-1)$。由\topicref{023} 的奇异级数定义，
+\[
+Z(v)\ge
+\frac{C_2}{\mathfrak S(N)}
+\left(\prod_{p\le v}(1-1/p)^{-1}\right)^2.
+\]
+这里将修正因子乘积扩大到 $N$ 的全部奇素因子，只会减小下界。有限素数乘积的几何级数展开包含每个 $n\le v$ 的项 $1/n$，故括号内的乘积至少为 $\sum_{n\le v}1/n\ge\log v$。结合前式即得 $\mathcal H$ 的所述下界，无须假设素数定理。
+
+在有限上界中选 $L=z=N^{1/4}$，充分大的 $N$ 使 $L\ge256$。主项为 $O(\mathfrak S(N)N/(\log N)^2)$，余项 $O(N^{1/2}(1+\log N)^2+N^{1/4})=o(N/(\log N)^2)$；因 $\mathfrak S(N)\ge2C_2>0$，余项可吸收。有限个较小偶数可统一增大绝对常数。该结论仅为上界，不说明 $r(N)>0$，也不追求最优筛常数。
+\end{proof}
+\noindent 可对照 Kedlaya 的讲义 \emph{Notes on Analytic Number Theory} 第13.2节定理13.1、式(13.2.3)--(13.2.5)，\url{https://kskedlaya.org/ant/chap-selberg.html}；这里的有限乘积截断和初等主项下界由本书独立推导。
+
+\gblemma{linear-sieve-initial}{线性筛函数的初始区间解}
+设 $F,f$ 是线性筛的上、下界函数，$\gamma$ 为欧拉常数。采用 \cite{bjs2025}（arXiv:2207.09452v6，第5页式(8)）的延迟微分方程及初值：
+\[
+\begin{gathered}
+sF(s)=2e^\gamma,\quad f(s)=0\quad(0<s\le2),\\
+(sF(s))'=f(s-1),\qquad (sf(s))'=F(s-1)
+\quad(s>2).
+\end{gathered}
+\]
+则 $F(s)=2e^\gamma/s$ 对 $0<s\le3$ 成立，而
+\[
+f(s)=\frac{2e^\gamma}{s}\log(s-1)\quad(2\le s\le4).
+\]
+\begin{proof}
+对 $2<s\le3$，有 $s-1\le2$，故 $(sF(s))'=0$，从初值在2处的连续性得到第一式的延长。对 $2<s\le4$，$1<s-1\le3$，故 $(sf(s))'=2e^\gamma/(s-1)$；从 $2f(2)=0$ 积分至 $s$，即得第二式。特别地，$f(s)>0$ 对 $2<s\le4$ 成立，但初始区间 $s\le2$ 的下界函数恒为0。
+\end{proof}
+
+\gbtheorem{linear-sieve-budget}{显式线性筛的可用余项条件（外引归约）}
+采用严格筛界 $p<z$。在 \cite{bjs2025} 第4--5页定理6的共同乘性密度特例中，令有限非负权重总量为 $M$，$|\mathcal A_d|=Mg(d)+r(d)$，且 $0\le g(p)<1$。设有限小素数集的乘积为 $K$，并已验证该定理式(4)的维数一乘积条件：排除这些素数后，对所有 $1<u<z$ 有相应的逆局部乘积小于 $(1+\epsilon)\log z/\log u$（$0<\epsilon\le1/74$）。设 $z\ge2$、$D\ge z^2$、$s=\log D/\log z$、$V=\prod_{p<z}(1-g(p))$。则原文式(6)、(10)、(11)给出（统一采用非严格不等号）
+\[
+S_{<}(\mathcal A,z)\ge
+\{f(s)-\epsilon C_2(\epsilon)e^2h(s)\}MV
+-\sum_{\substack{d\mid P_{<}(z)\\d<KD}}|r(d)|.
+\]
+此处 $h$、$C_2(\epsilon)$ 采用原文式(7)及表1，而非本书的孪生素数常数 $C_2$。例如原表 $\epsilon=1/1000$ 时 $C_2(\epsilon)=114$。若已证右端严格为正，才得到筛后集合非空。对于 $D\ge z$，原文式(5)相应给出
+\[
+S_{<}(\mathcal A,z)\le
+\{F(s)+\epsilon C_1(\epsilon)e^2h(s)\}MV
++\sum_{\substack{d\mid P_{<}(z)\\d<KD}}|r(d)|.
+\]
+上下界的余项符号不同。
+\begin{proof}
+若 $M=0$，非负权重全为零，所有余项及筛计数均为零，故上述非严格不等式成立。若 $M>0$，直接将定理6的一般权重密度 $g_n$ 特化为共同函数 $g$，此时式(11)使 $X_{\mathcal A}=MV$，其余条件及余项支集全部保留。原文严格界可放宽为此处的非严格界。本书未重证该外引线性筛定理；上述为使用条件的逐项归约。特别地，筛余项需要控制至 $KD$，而不只是 $D$；若 $K$ 随参数增长，必须纳入模数预算。
+\end{proof}
+
+\entry{059}{几乎素数中的刘维尔奇偶分离}
+\topicclass{无条件结论 · 奇偶障碍}
+设 $\lambda(m)=(-1)^{\Omega(m)}$。若已知 $m\ge2,\Omega(m)\le2$，则
+\[
+\mathbf1_{\mathbb P}(m)=\frac{1-\lambda(m)}2.
+\]
+因为 $\Omega(m)=1$ 恰为素数，$\Omega(m)=2$ 对应半素数。若某个有限候选集合 $\mathcal B$ 全部满足上述范围，则其中素数数目恰为 $(|\mathcal B|-\sum_{m\in\mathcal B}\lambda(m))/2$。故严格的奇偶抵消 $\sum\lambda(m)<|\mathcal B|$ 可排除全为半素数的情形；陈氏定理本身只保证某个几乎素数存在，不给出该抵消。
+
+
+\gblemma{three-factor-switch}{粗糙三因子坏项的精确计数}
+设 $z\ge N^{1/4}$，仍用前述筛后集合 $\mathcal B$。令 $T_3$ 为满足
+\[
+z<q\le r\le s,\quad q,r,s\ {\rm prime},\quad
+qrs\le N-2,\quad N-qrs\in\mathbb P
+\]
+的有序非降三元组数。则 $P_2(\mathcal B)=|\mathcal B|-T_3$。
+\begin{proof}
+任意 $m\in\mathcal B$ 至少为2，所有素因子严格大于 $z$；若 $\Omega(m)\ge4$，则 $m>z^4\ge N$，与 $m\le N-2$ 矛盾。故坏元素只能有恰好三个素因子。算术基本定理给出唯一非降三元组 $q,r,s$，且 $N-m$ 为素数。反过来，每个满足条件的三元组产生唯一坏元素 $m=qrs\in\mathcal B$。重复素因子通过非降排序自然处理；没有除以6的错误。于是坏元素数恰为 $T_3$。
+\end{proof}
+\noindent 把 $T_3$ 按最小素因子 $q$、次小素因子 $r$ 分组后，剩余的 $s$ 及 $N-qrs$ 须同时为素数。这个精确归约说明了转换坏项的方向，但没有提供所需的非平凡上界；不能以它冒充陈氏筛法的转换原理全证。
+
+
+\gbtheorem{chen-half-weight-switch}{半权坏项与转换筛的有限下界}
+令偶数 $N\ge256$，$z=N^{1/8}$、$y=N^{1/3}$。本引理独立采用严格筛界 $P_{<}(u)=\prod_{p<u}p$，并令
+\[
+\mathcal A'=\{N-p: y\le p\le N-2,\ p\in\mathbb P,\ p\nmid N\}.
+\]
+写 $S(\mathcal C,u)=\#\{m\in\mathcal C:(m,P_{<}(u))=1\}$，$\mathcal A'_q=\{m\in\mathcal A':q\mid m\}$。定义转换集合
+\[
+\mathcal C=\{N-qrs:z\le q<y\le r\le s,\ 
+q,r,s\in\mathbb P,\ qrs\le N-2,\ (qrs,N)=1\}.
+\]
+设 $G_2$ 为 $\mathcal A'$ 中通过 $z$ 筛且平方自由、$\Omega(m)\le2$ 的元素数，$R$ 为通过 $z$ 筛但非平方自由的元素数。则
+\[
+\begin{aligned}
+G_2\ge{}& S(\mathcal A',z)
+-\frac12\sum_{z\le q<y} S(\mathcal A'_q,z)\\
+&-\frac12 S(\mathcal C,y)-R,\qquad
+R\le\frac{N}{\lceil z\rceil-1}.
+\end{aligned}
+\]
+中间求和只取素数。
+\begin{proof}
+对通过 $z$ 筛的 $m$，有 $2\le m\le N-2$ 且 $(m,N)=1$，因为候选素数 $p\nmid N$。记 $k(m)$ 为区间 $[z,y)$ 内整除它的不同素数个数，记 $I(m)$ 为 $N-m$ 属于 $\mathcal C$ 且通过 $y$ 筛的指标。考虑 $W(m)=1-k(m)/2-I(m)/2$。平方自由且至多两因子的 $m$ 有 $W(m)\le1$。平方自由坏元素若有至少两个小于 $y$ 的素因子，则 $W(m)\le0$；若至多一个，由 $m<N=y^3$，三个不小于 $y$ 的因子不可能同时存在。坏元素至少有三个素因子；若无小于 $y$ 的因子即矛盾，若有四个或更多因子则至少三个不小于 $y$，同样矛盾。因此 $\Omega(m)=3$ 且恰有一个小于 $y$ 的因子。唯一非降分解 $m=qrs$ 满足转换集合的条件；$N-m$ 是不小于 $y$ 的素数，故 $I(m)=1$，仍有 $W(m)\le0$。非平方自由元素一律以 $W(m)\le1$ 估计。求和并注意映射 $m\mapsto N-m$ 单射，$\sum I(m)\le S(\mathcal C,y)$，即得下界。重复因子必须扣除：任何这样的元素有 $q^2\mid m$、$q\ge z$，故 $R\le N\sum_{n\ge\lceil z\rceil}n^{-2}\le N/(\lceil z\rceil-1)$。
+\end{proof}
+\noindent 本书的 $\mathcal A'$ 额外排除小素数与补数1，故不是原文候选集的逐字转录。参见 \cite{bjs2025} 第35页式(104)--(109)、第36页引理37。半权系数的作用是惩罚中间素因子并转换三因子坏项；实际正下界还依赖三项筛估计，原文分别为定理44、50、51（第42、51、56页），第62页第9节完成参数选择。本引理不声称重新计算这些显式常数。
+
+
+\gblemma{chen-prime-reciprocal-measure}{素数倒数测度与转换集合的积分上界}
+令 $z=N^{1/8}$、$y=N^{1/3}$，记 $L=\log N$。沿用定理~\gbauxref{chen-half-weight-switch} 的转换集合，则
+\[
+|\mathcal C|\le(c+o(1))\frac N L,\qquad
+c=\int_{1/8}^{1/3}\frac{\log(2-3t)}{t(1-t)}\,dt.
+\]
+\begin{proof}
+忽略互素限制只会增大计数。对 $q=N^t$、$r=N^u$，非降三元组条件要求 $t\in[1/8,1/3]$、$u\in[1/3,(1-t)/2]$，而 $s\le N/(qr)$。由素数定理，因 $N/(qr)\ge N^{1/3}$，素数计数上界在此范围一致为 $(1+o(1))N/[qr(1-t-u)L]$。因此
+\[
+\frac{L|\mathcal C|}{N}
+\le(1+o(1))\sum_{q,r}\frac1{qr(1-t-u)},
+\]
+其中求和仅限上述区域。由梅滕斯素数倒数和定理，任意固定 $0<a<b$ 上
+$\sum_{N^a\le p\le N^b}1/p\to\log(b/a)$，端点单项趋于零。因此该倒数测度在任意固定正指数闭区间上弱收敛于 $dt/t$：先对有限分段常数函数逐段应用区间公式，再由一致逼近得到连续函数情形。对于上式的二维区域，可用矩形网格内外逼近；边界由有限条线段构成，邻域在固定正指数矩形上的极限测度随网格宽度趋于零。权函数 $1/(1-t-u)$ 在区域及其充分小邻域内连续有界，故乘积测度求和趋于
+\[
+\int_{1/8}^{1/3}\frac{dt}{t}
+\int_{1/3}^{(1-t)/2}\frac{du}{u(1-t-u)}
+=\int_{1/8}^{1/3}\frac{\log(2-3t)}{t(1-t)}\,dt.
+\]
+最后等式由内层原函数
+$(1-t)^{-1}\log(u/(1-t-u))$ 得到。这里先固定网格、令 $N$ 趋于无穷，再缩小网格；不把固定区间的梅滕斯渐近当作任意短区间上的一致估计。
+\end{proof}
+\noindent 与 \cite{bjs2025} 第57--58页引理52及式(186)--(188) 的转换集合积分相对应；本书仅给出非显式渐近上界，未重算原文的显式误差。
+
+\gblemma{chen-integral-certificate}{转换积分的有理数正性证书}
+上引理的常数满足 $0.362<c<0.364$，从而
+\[
+2\log3-\log6-c=\log(3/2)-c>0.04.
+\]
+\begin{proof}
+记 $h=5/12288$、$t_j=1/8+jh$（$0\le j\le512$）。被积函数在该区间非负且单调递减，因为分子递减，分母 $t(1-t)$ 递增。对 $x\in[1,13/8]$，令 $v=(x-1)/(x+1)$，定义
+\[
+\begin{aligned}
+L_{12}(x)&=2\sum_{k=0}^{11}\frac{v^{2k+1}}{2k+1},\\
+U_{12}(x)&=L_{12}(x)+\frac{2v^{25}}{25(1-v^2)}.
+\end{aligned}
+\]
+积分几何级数 $2/(1-v^2)$ 即得
+$L_{12}(x)\le\log x\le U_{12}(x)$，余项由几何级数上界控制。左右矩形和遂给出
+\[
+h\sum_{j=1}^{512}\frac{L_{12}(2-3t_j)}{t_j(1-t_j)}
+\le c\le
+h\sum_{j=0}^{511}\frac{U_{12}(2-3t_j)}{t_j(1-t_j)}.
+\]
+这两个完全有理的有限和分别严格大于 $362/1000$、小于 $364/1000$；可逐项按上述公式用整数分数运算核验，仓库审计程序复算这两个不等式，不依赖浮点舍入。对 $x=3/2$，有 $v=1/5$，故由同一正项级数的前两项，$\log(3/2)>2/5+2/375=152/375>81/200$。因此 $\log(3/2)-c>41/1000>1/25$。此证书比原文引理52的精细数值界弱，但已足够判定下述理想主项的正性。
+\end{proof}
+
+\gbtheorem{chen-asymptotic-budget}{半权筛主项的定量闭合条件}
+沿用定理~\gbauxref{chen-half-weight-switch}，令 $B=N\mathfrak S(N)/(\log N)^2$。若对充分大偶数 $N$，三个实际筛计数已经分别满足
+\[
+\begin{aligned}
+S(\mathcal A',z)&\ge(4\log3-o(1))B,\\
+\sum_{z\le q<y}S(\mathcal A'_q,z)&\le(4\log6+o(1))B,\\
+S(\mathcal C,y)&\le(4c+o(1))B,
+\end{aligned}
+\]
+则 $G_2\ge(0.08-o(1))B$，特别地对充分大偶数 $N$ 有 $G_2>0$。
+\begin{proof}
+代入有限半权下界，且 $R=O(N^{7/8})=o(B)$（因 $\mathfrak S(N)\ge2C_2>0$），得到
+$G_2\ge\{2(2\log3-\log6-c)-o(1)\}B$。由引理~\gbauxref{chen-integral-certificate} 的严格有理下界，系数 $2(\log(3/2)-c)>0.08$。因此在取充分大的 $N$ 以前仍保留一个严格正的常数间隙；这不是对所有偶数的显式下界。
+
+解释三个主项的来源而不把它们当作已经独立证明的筛估计：初始线性筛函数给出 $8e^{-\gamma}f(4)=4\log3$；中间项的理想筛参数为 $4-8t$，由引理~\gbauxref{linear-sieve-initial}，
+\[
+8e^{-\gamma}\int_{1/8}^{1/3}F(4-8t)\frac{dt}{t}
+=4\log6.
+\]
+该积分可用素数倒数测度解释；原函数为 $4\log(t/(1-2t))$。转换项利用前述基数积分，理想上界系数 $3e^{-\gamma}F(3/2)c=4c$。此处的参数值是极限值，实际筛层必须保留对数损失及模数分布余项，尤其转换集合的分布不能由其基数上界推出。原文 \cite{bjs2025} 第62页第9节将定理44、50、51代入引理37，另对例外模数分支检验所有显式常数；本书未将本条件命题冒充那三个深层估计的证明。
+\end{proof}
+
+\gblemma{chen-geometric-boxes}{转换集合的几何分块与独立乘积支集}
+沿用定理~\gbauxref{chen-half-weight-switch} 的记号，令 $X=N-2$，固定 $0<\eta<1$。设
+\[
+w_j=z(1+\eta)^j,\quad
+J=\left\lceil\frac{\log(y/z)}{\log(1+\eta)}\right\rceil .
+\]
+对 $0\le j<J$，定义两个有限集合
+\[
+\begin{aligned}
+Q_j={}&\{q\in\mathbb P:w_j\le q<\min(w_{j+1},y),\
+(q,N)=1\},\\
+B_j={}&\{rs:r,s\in\mathbb P,\ y\le r\le s,\
+rs\le X/w_j,\ (rs,N)=1\}.
+\end{aligned}
+\]
+定义整数集合 $\mathcal D_j=\{N-qb:q\in Q_j,b\in B_j\}$，
+$\mathcal D=\bigcup_{j=0}^{J-1}\mathcal D_j$。则
+\[
+\mathcal C\subseteq\mathcal D,\quad
+|\mathcal D|=\sum_{j<J}|Q_j||B_j|,\quad
+qb<(1+\eta)X .
+\]
+对整数集合仍以互素条件定义筛计数（本构造可含负数但不含零），因而
+$S(\mathcal C,y)\le\sum_{j<J}S(\mathcal D_j,y)$。
+\begin{proof}
+半开区间将 $[z,y)$ 无重叠地覆盖，故原转换集合中的 $q$ 唯一落入一个 $Q_j$。由 $qrs\le X$ 及 $q\ge w_j$ 得 $rs\le X/w_j$，于是原集合包含关系成立。由于 $q<y$ 而 $b$ 的两个素因子均不小于 $y$，算术基本定理唯一恢复 $q$ 及非降的两个大素因子；不同块也不可能给出同一整数。这证明基数乘积公式。由 $q<w_{j+1}$ 及 $b\le X/w_j$ 得 $qb<(1+\eta)X$。最后，互素筛计数对集合包含单调，且各块不交，故得所述不等式。扩大集合可产生负整数，但因 $(qb,N)=1$、$N>1$ 而必有 $(N-qb,N)=1$，所以不会包含零。负整数仅用于上界，不是原表示的候选项。
+\end{proof}
+\noindent 此为 \cite{bjs2025} 第8节式(179)--(183) 的独立有限归约，保留本书的 $N-2$ 截断及 $q$ 与 $N$ 互素的约定；原文采用略有不同的放宽支集。半开端点避免素数恰位于分点时的重复计数。
+
+\gblemma{chen-box-character-error}{分块转换筛的剩余类中心与双线性误差}
+沿用引理~\gbauxref{chen-geometric-boxes}。设 $d\mid P_{<}(y)$ 且 $(d,N)=1$，令 $Q_j(d)=\{q\in Q_j:(q,d)=1\}$。在群 $G=(\mathbb Z/d\mathbb Z)^\times$ 上记
+\[
+a_j(u)=\#\{q\in Q_j(d):q\equiv u\bmod d\},
+\quad b_j(v)=\#\{b\in B_j:b\equiv v\bmod d\}.
+\]
+设 $T_j(d)=\#\{n\in\mathcal D_j:d\mid n\}$。则有精确恒等式
+\[
+\begin{aligned}
+T_j(d)&=\frac{|Q_j(d)||B_j|}{\varphi(d)}+E_j(d),\\
+E_j(d)&=\sum_{u\in G}
+\left(a_j(u)-\frac{|Q_j(d)|}{\varphi(d)}\right)
+\left(b_j(Nu^{-1})-\frac{|B_j|}{\varphi(d)}\right).
+\end{aligned}
+\]
+特别地，若 $V_a,V_b$ 分别为上述两个中心化计数的平方和，则
+$|E_j(d)|^2\le V_a V_b$。
+\begin{proof}
+每个 $b$ 的素因子均不小于 $y$，所以 $(b,d)=1$。若 $qb\equiv N\bmod d$，由 $(d,N)=1$ 得 $(q,d)=1$。反之，在互素类中选定 $u$ 后，$b$ 的剩余类只能为 $Nu^{-1}$。因此
+$T_j(d)=\sum_{u\in G}a_j(u)b_j(Nu^{-1})$。
+映射 $u\mapsto Nu^{-1}$ 是 $G$ 的置换。展开两个中心化因子的乘积，利用各自中心化计数和为零，得到精确余项式。柯西–施瓦茨不等式给出平方界。$d=1$ 时群只有一个元素，两方差与余项均为零。若 $(d,N)>1$，则由于所有 $qb$ 与 $N$ 互素，$T_j(d)=0$。
+\end{proof}
+\noindent 主项中必须使用 $|Q_j(d)|$，而不能不加修正地替换为 $|Q_j|$；筛模数可能含有小于 $y$ 的首因子 $q$。对 $d$ 求和的双线性误差控制仍需真正的平均分布定理。参见 \cite{bjs2025} 第8节定理51及其使用的引理32、36；上述有限恒等式不是这些解析估计的替代证明。
+
+\gblemma{chen-box-center-correction}{分块筛主项的互素首因子修正}
+沿用引理~\gbauxref{chen-box-character-error}，设 $D\ge1$，令 $\mathcal M$ 为满足 $d\le D$、$d\mid P_{<}(y)$、$(d,N)=1$ 的模数集合，则
+\[
+\begin{aligned}
+&\sum_{d\in\mathcal M}
+\frac{(|Q_j|-|Q_j(d)|)|B_j|}{\varphi(d)}\\
+&\hspace{1em}\le
+\frac{|Q_j||B_j|}{z-1}(1+\log D)^2.
+\end{aligned}
+\]
+\begin{proof}
+首因子为素数，故 $|Q_j|-|Q_j(d)|=\sum_{q\in Q_j,\ q\mid d}1$。
+交换两个有限求和，将每个模数写成 $d=qk$；由 $d$ 平方自由知 $(q,k)=1$，故 $\varphi(d)=(q-1)\varphi(k)$。去掉对 $k$ 的其余限制，只会增大非负和，于是
+\[
+\sum_{\substack{d\in\mathcal M\\q\mid d}}\frac1{\varphi(d)}
+\le \frac1{q-1}\sum_{k\le D/q}\frac1{\varphi(k)}
+\le\frac{(1+\log D)^2}{z-1}.
+\]
+末个不等式来自 $k/\varphi(k)\le\tau(k)$ 以及
+$\sum_{k\le D}\tau(k)/k=\sum_{uv\le D}1/(uv)
+\le(1+\log D)^2$。若 $D<q$，左侧为空和，同样成立。乘以 $|B_j|$ 并对 $q$ 求和即得。
+\end{proof}
+\noindent 因此改用 $|Q_j||B_j|/\varphi(d)$ 作中心会产生非正的有符号修正；其绝对值总和有上述界。对所有块求和时，乘积基数之和等于扩大集合的基数（引理~\gbauxref{chen-geometric-boxes}）；不能将其未经估计替换为原集合的基数。
+
+\gblemma{chen-large-conductor-tail}{平方自由模数的本原导子分块与大筛尾界}
+沿用引理~\gbauxref{chen-box-character-error}，记 $U,V$ 为分别覆盖 $Q_j,B_j$ 的正整数上界，$M_1=|Q_j|,M_2=|B_j|$。对 $d\in\mathcal M$，定义
+\[
+A_d(\chi)=\sum_{q\in Q_j}\chi(q),\qquad
+B_d(\chi)=\sum_{b\in B_j}\chi(b).
+\]
+则
+\[
+E_j(d)=\frac1{\varphi(d)}
+\sum_{\chi\ne\chi_{0,d}}\overline{\chi(N)}
+A_d(\chi)B_d(\chi).
+\]
+对整数 $R\ge2$，令 $E_{j,R}(d)$ 为上式中本原导子 $r$ 满足 $R\le r<2R$ 的部分，则
+\[
+\begin{aligned}
+\sum_{d\in\mathcal M}|E_{j,R}(d)|
+\le{}&\frac{(1+\log D)^2}{R}\\
+&\cdot\sqrt{(U+4R^2)(V+4R^2)M_1M_2}.
+\end{aligned}
+\]
+\begin{proof}
+互素群上的特征正交关系给出
+$\mathbf1_{qb\equiv N\bmod d}=
+\varphi(d)^{-1}\sum_{\chi\bmod d}\chi(qb)\overline{\chi(N)}$；
+即使 $qb$ 非互素，双方也为零。主特征项恰为
+$|Q_j(d)||B_j|/\varphi(d)$，余下即所述恒等式。注意两因子特征和均不取共轭，共轭作用在 $N$ 上。
+
+每个模 $d$ 的特征由唯一的本原特征 $\chi^*$（模 $r$）诱导。写 $d=rm$；平方自由性给出 $(r,m)=1$。因此
+\[
+\chi(n)=\chi^*(n)\mathbf1_{(n,m)=1}.
+\]
+主特征对应 $r=1$，故已排除。先用三角不等式，再固定 $m$，记
+$A_m^*(\chi^*)=\sum_{q\in Q_j,(q,m)=1}\chi^*(q)$，
+$B_m^*(\chi^*)=\sum_{b\in B_j,(b,m)=1}\chi^*(b)$。
+由 $\varphi(rm)=\varphi(r)\varphi(m)$，原绝对值和不超过
+\[
+\sum_{m\le D}\frac1{\varphi(m)}
+\sum_{R\le r<2R}\frac1{\varphi(r)}
+\sum_{\chi^*\bmod r}^{*}|A_m^*(\chi^*)B_m^*(\chi^*)|.
+\]
+在此扩大模数集合是合法的，因为三角不等式之后所有项非负；不再要求扩大的 $rm$ 平方自由。对固定 $m$ 的内和，使用
+$1/\varphi(r)\le R^{-1}r/\varphi(r)$ 和柯西–施瓦茨不等式，再分别应用定理~\gbauxref{primitive-large-sieve}，取模数上界 $2R$。两个截断指示序列的平方范数分别不超过 $M_1,M_2$，长度分别不超过 $U,V$。这给出所述根式除以 $R$，与 $m$ 无关。最后应用
+$\sum_{m\le D}1/\varphi(m)\le(1+\log D)^2$，即得结论。
+\end{proof}
+\noindent 参见 \cite{bjs2025} 引理32的式(92)--(96)及引理36。本文只重构大导子区间的非显式归约，未重算原文常数。三角不等式后的绝对值乘积是上界，不是原带相位之和的等式。小导子仍需独立的素数特征和估计；原文式(91)与(103)分别对应不同例外模数分支，不允许混用。原文引理32还要求 $N/y<X\le N/z$、$XY<2N$、$Y>Z$、$Y>z$，以及 $|a(n)|\le1$、$D^*=\sqrt{XY}/\log^{10}Y$ 和明确的大数阈值；引理36另排除例外模数的倍数。此处 $U,V$ 为本书整数支集上界，不自动满足原文全部参数约束。即使大导子项得到节省，也不能省略小导子项或宣布整个转换筛估计已经成立。
+
+\gblemma{chen-small-conductor-budget}{小导子素数特征和的统一预算}
+沿用引理~\gbauxref{chen-large-conductor-tail} 的记号，令 $L=\log N$。对固定 $K,H>0$、任意 $m\le N$、非主本原特征 $\chi^*\bmod r$（$2\le r\le L^K$），有
+\[
+\left|\sum_{\substack{q\in Q_j\\(q,m)=1}}\chi^*(q)\right|
+\ll_{K,H} w_j L^{-H}.
+\]
+常数与分块编号 $j$、$N$、$m$ 及特征无关，但不主张有效。
+\begin{proof}
+取 $X_0=\lceil 2w_j\rceil$。因 $w_j\ge N^{1/8}$，$\log X_0\asymp L$，充分大 $N$ 时 $r\le(\log X_0)^{K+1}$。应用引理~\gbauxref{sw-uniform-endpoint}，将互素类的加权素数和乘以 $\chi^*(a)$ 后求和。非主特征在单位群上的和为零，主项严格消失；至多 $r$ 个误差相加，故只需在该引理中把对数节省指数提高到 $H+K+3$。由此对 $t\le X_0$ 一致有
+\[
+\left|\sum_{q\le t}\chi^*(q)\log q\right|
+\ll_{K,H}w_jL^{-H-3}.
+\]
+用分部求和在 $[w_j,\min(w_{j+1},y))$ 内去掉 $\log q$ 权重，两个端点及积分项均受上述界控制；半开端点可用左极限，因素数和为阶梯函数，其界仍成立。再删除整除 $Nm$ 的素数，损失至多 $\omega(Nm)\le 2L/\log2$，由于 $w_j\ge N^{1/8}$，对任意固定 $H$ 可吸收。上述过程没有假定不存在例外实零点；其影响由无效的西格尔–瓦尔菲什常数承担。
+\end{proof}
+
+\gbtheorem{chen-conversion-mean-remainder}{转换扩大集合的非显式平均分布估计}
+沿用引理~\gbauxref{chen-geometric-boxes} 的分块集合 $\mathcal D$，令 $L=\log N$、$M=|\mathcal D|$，分块宽度 $0<\eta<1$ 可随 $N$ 改变，分块数记为 $J$。对任意固定 $A>0$，在 $1\le D\le N^{1/2}L^{-A-6}$ 时，
+\[
+\sum_{\substack{d\le D,\ d\mid P_{<}(y)\\(d,N)=1}}
+\left|\#\{n\in\mathcal D:d\mid n\}
+-\frac M{\varphi(d)}\right|
+\ll_A JNL^{-A-4}.
+\]
+这里隐常数与 $\eta$、$J$ 无关。特别地，固定 $\eta$ 时 $J=O_\eta(L)$，得到原来的 $O_{A,\eta}(NL^{-A})$ 估计。
+\begin{proof}
+取 $U=\lceil 2w_j\rceil$、$V=\lceil N/w_j\rceil$，于是 $UV\ll N$，且 $U\ll N^{1/3}$、$V\ll N^{7/8}$。指示序列平方范数满足 $M_1\le U$、$M_2\le V$。设 $K=A+6$，$R_0=\lceil L^K\rceil$。按导子 $r<R_0$ 与 $r\ge R_0$ 分开处理。
+
+小导子部分使用引理~\gbauxref{chen-small-conductor-budget}（可将 $K$ 增为 $K+1$），并对另一因子用 $|B_m^*(\chi^*)|\le V$。在三角不等式之后按 $d=rm$ 重排，利用平方自由性及每个 $r$ 的本原特征数至多 $\varphi(r)$，总量至多
+\[
+O_{K,H}\left(NL^{-H}R_0(1+\log D)^2\right).
+\]
+取 $H=A+K+6$，即为 $O_A(NL^{-A-4})$（甚至更小）。模 $1$ 的主特征已单独计入主项。
+
+对大导子使用区间 $[R,2R)$，其中 $R=2^kR_0$、$R\le D$。由引理~\gbauxref{chen-large-conductor-tail} 及
+\[
+\sqrt{(U+4R^2)(V+4R^2)}
+\le\sqrt{UV}+2R(\sqrt U+\sqrt V)+4R^2
+\]
+得每个区间的误差界为
+\[
+O\left(L^2\left(\frac NR+N^{15/16}
++\sqrt N R\right)\right).
+\]
+首项及末项按几何级数求和，中项至多有 $O(L)$ 个区间，故大导子总量为
+\[
+O\left(\frac{NL^2}{R_0}+N^{15/16}L^3
++\sqrt N D L^2\right).
+\]
+由 $D\le\sqrt N L^{-A-6}$ 即得 $O_A(NL^{-A-4})$；若 $D<R_0$，大导子和为空。注意此处没有把每个区间的最大末项再乘一个不必要的区间个数。
+
+最后由引理~\gbauxref{chen-box-center-correction}，将分块互素主项改为 $M_1M_2/\varphi(d)$ 所付出的误差为
+$O(NL^2/(z-1))=O_A(NL^{-A-4})$。
+上述逐块估计只使用 $z\le w_j<y$、$w_{j+1}\le2w_j$、$m\le D\le N$，以及首因子的素性、另一支集的指示系数与小导子估计的统一端点界。特别地，并未用到固定宽度的短区间素数定理。各块不交；对全部 $J$ 块使用三角不等式，即得所述含 $J$ 的一致界。非互素于 $N$ 的模数，其实际计数恒为零，筛密度在相应素数处应取零。
+\end{proof}
+\noindent 此为非显式的独立推导：采用经典西格尔–瓦尔菲什定理及本原特征大筛，未调用陈氏定理本身。原文 \cite{bjs2025} 引理32、36另给出了具体阈值及例外模数分支，不能由本定理反推出那些显式常数。这里控制的是扩大集合 $\mathcal D$ 而非原集合 $\mathcal C$ 的剩余类分布；随后应用筛法须使用扩大集合的主项与相应基数上界，不能把 $\mathcal C\subseteq\mathcal D$ 误当成两者余项相等。本定理亦未直接建立半权筛的三项实际估计。
+
+\gblemma{chen-enlarged-cardinality}{扩大转换集合的基数及放宽损失}
+固定 $0<\eta<1$，沿用引理~\gbauxref{chen-geometric-boxes} 的扩大集合 $\mathcal D$ 与引理~\gbauxref{chen-prime-reciprocal-measure} 的积分常数 $c$。令 $L=\log N$，则
+\[
+|\mathcal D|\le ((1+\eta)c+o_\eta(1))N/L .
+\]
+\begin{proof}
+由几何分块的唯一分解与乘积放宽界，忽略互素限制后，每个元素对应一组 $z\le q<y\le r\le s$，且 $qrs<(1+\eta)N$。写 $t=\log q/L$、$u=\log r/L$、$\delta=\log(1+\eta)/L$。允许的区域为
+\[
+1/8\le t\le1/3,\qquad
+1/3\le u\le(1-t+\delta)/2.
+\]
+因 $r^2q<(1+\eta)N$，素数 $s$ 的上界参数 $(1+\eta)N/(qr)\ge y$；由素数定理，其计数一致不超过
+\[
+(1+o(1))\frac{(1+\eta)N}{qrL(1+\delta-t-u)}.
+\]
+对所有足够大的 $N$，此分母中的 $1+\delta-t-u$ 一致远离零。取任意固定 $0<\rho<1/20$，当 $\delta<\rho$ 时，扩大指数区域包含于把原区域上边界提高 $\rho$ 后的固定区域，且可用 $1/(1-t-u)$ 上界权函数。应用引理~\gbauxref{chen-prime-reciprocal-measure} 中的素数倒数乘积测度与矩形逼近，先令 $N$ 趋于无穷，再令 $\rho$ 下降至零。由于固定紧区域上权函数连续有界，新增边带的积分趋于零，得到
+$\limsup L|\mathcal D|/N\le(1+\eta)c$。这是对扩大集合独立取得的上界，不是将原集合的基数上界直接移植。
+\end{proof}
+\noindent 对应 \cite{bjs2025} 第8节引理52及式(182)、(184)--(188) 的非显式版本；此处不使用原文的显式误差系数。
+
+\gblemma{chen-conversion-cardinality-asymptotic}{原转换集合的基数渐近及扩大损失}
+沿用引理~\gbauxref{chen-geometric-boxes} 的记号。令 $L=\log N$，并采用引理~\gbauxref{chen-prime-reciprocal-measure} 的常数 $c$。则
+\[
+|\mathcal C|=(c+o(1))N/L,\qquad
+0\le|\mathcal D\setminus\mathcal C|
+\le(\eta c+o_\eta(1))N/L.
+\]
+\begin{proof}
+先暂时忽略条件 $(qrs,N)=1$。由唯一分解，三元组 $z\le q<y\le r\le s$ 与其乘积一一对应。记 $X=N-2$，则不加互素限制的三元组数精确等于
+\[
+\sum_{\substack{z\le q<y\\y\le r\le\sqrt{X/q}}}
+\bigl(\pi(X/(qr))-\pi(r)+1\bigr),
+\]
+其中两个求和变量均为素数，末项 $+1$ 保留 $s=r$ 的可能性。由于 $X/(qr)\ge r\ge y$，素数定理对第一项一致适用。另一方面，令 $R_q=\sqrt{X/q}$，空区间不贡献。第二项的总绝对值至多
+\[
+\sum_{z\le q<y}\pi(R_q)^2
+\ll \frac{N}{L^2}\sum_{z\le q<y}\frac1q
+=O(N/L^2).
+\]
+这里非空区间满足 $R_q\ge y$，故素数定理上界中的对数可统一用 $L/3$ 控制；最后的素数倒数和由梅滕斯定理有界。第三项亦由相同上界控制。
+
+对第一项令 $t=\log q/L$、$u=\log r/L$、$\delta_N=\log(X/N)/L$。其指数区域为
+\[
+1/8\le t<1/3,\quad 1/3\le u\le(1-t+\delta_N)/2.
+\]
+因 $\delta_N\to0$，用固定边带宽度 $\rho>0$ 的内外区域夹逼，并应用引理~\gbauxref{chen-prime-reciprocal-measure} 的乘积测度收敛。权函数 $1/(1+\delta_N-t-u)$ 在这些区域上一致趋于 $1/(1-t-u)$，且分母一致远离零。先令 $N\to\infty$，再令 $\rho\downarrow0$，可知第一项为 $(c+o(1))N/L$；乘数 $X/N\to1$ 不改变极限。半开区间与对角线的端点均由零测度边界处理。
+
+最后恢复互素限制。任何被删除的乘积必有素因子 $\ell\mid N$ 且 $\ell\ge z$。对固定 $\ell$，不超过 $X$ 的 $\ell$ 的倍数至多 $X/\ell$ 个，每个乘积至多对应一个非降三元组。故删除数至多
+\[
+\sum_{\substack{\ell\mid N\\\ell\ge z\\\ell\in\mathbb P}}\frac X\ell
+\le\frac{N\log N}{z\log 2}=o(N/L).
+\]
+这就证明原集合的基数渐近。再用引理~\gbauxref{chen-enlarged-cardinality} 的上界及 $\mathcal C\subseteq\mathcal D$，相减即得扩大损失。该损失只控制集合基数，不直接控制所有模数余项，更不声称两个集合的筛计数相等。
+\end{proof}
+
+\gbtheorem{chen-original-conversion-distribution}{缩小分块宽度与原转换集合的平均余项}
+沿用引理~\gbauxref{chen-geometric-boxes} 的原集合 $\mathcal C$，令 $L=\log N$。对任意固定 $A>0$，存在 $B=B(A)>0$，使当 $1\le D\le\sqrt N L^{-B}$ 时，
+\[
+\sum_{\substack{d\le D,\ d\mid P_{<}(y)\\(d,N)=1}}
+\left|\#\{n\in\mathcal C:d\mid n\}
+-\frac{|\mathcal C|}{\varphi(d)}\right|
+\ll_A NL^{-A}.
+\]
+\begin{proof}
+应用定理~\gbauxref{chen-conversion-mean-remainder} 中显式保留分块数 $J$ 的一致界，而非其固定 $\eta$ 的特例。取整数 $k>A+4$，令 $\eta=L^{-k}$，并依引理~\gbauxref{chen-geometric-boxes} 构造 $\mathcal D$。分块数满足
+\[
+J\le1+\frac{(5/24)L}{\log(1+\eta)}
+\ll L^{k+1},
+\]
+因为 $0<\eta<1$ 时 $\log(1+\eta)\ge\eta/2$。取 $A'=A+k+3$、$B=A'+6$，则扩大集合的平均余项和由上一定理直接控制为
+\[
+O_{A'}(JNL^{-A'-4})=O_A(NL^{-A-6}).
+\]
+此处可将 $k$ 固定为大于 $A+4$ 的最小整数，故全部隐常数仅依赖 $A$。这一节省与边缘整数区间的余项估计分别成立。
+
+记 $X=N-2$、$\mathcal E=\mathcal D\setminus\mathcal C$。若 $n=N-qb\in\mathcal E$，则 $qb>X$；否则它满足原集合的全部条件。又 $qb<(1+\eta)X$，所以
+\[
+\mathcal E\subset(2-\eta X,\,2)\cap\mathbb Z,\qquad
+|\mathcal E|\le\eta X+1.
+\]
+对每个正整数 $d$，区间内的 $d$ 的倍数至多 $\eta X/d+1$ 个。因此
+\[
+\begin{aligned}
+\sum_{d\le D}
+\left|\#\mathcal E_d-\frac{|\mathcal E|}{\varphi(d)}\right|
+&\le\eta X(1+\log D)+D\\
+&\quad+(\eta X+1)(1+\log D)^2\\
+&\ll NL^{2-k}+D+L^2=o(NL^{-A}).
+\end{aligned}
+\]
+使用了倒数欧拉函数的初等求和界。由于 $\mathcal D=\mathcal C\sqcup\mathcal E$，两组计数与真实中心都可以精确相减；三角不等式给出所述结论。非互素于 $N$ 的模数仍然具有零计数和零局部密度。
+\end{proof}
+\noindent 对照 \cite{bjs2025} 第8节式(179)--(183)，原文使用固定分块宽度及扩大集合上界。本引理在保留所有首因子互素限制的本书模型中，给出另一种非显式归约；不主张原文显式参数或误差常数在缩小分块宽度时保持不变。它没有使用陈氏定理或哥德巴赫猜想，也未将集合基数差直接当作平均余项差。
+
+\gblemma{chen-uniform-sieve-interface}{统一维数一条件与非显式筛误差接口}
+令 $N\ge4$ 为偶数，$v\ge2$。对素数 $p$ 定义
+\[
+g_N(p)=
+\begin{cases}
+0,&p\mid N,\\
+1/(p-1),&p\nmid N,
+\end{cases}
+\]
+并将其完全乘性延拓到正整数。对平方自由 $d$，这与 $g_N(d)=\prod_{p\mid d}g_N(p)$ 一致。记
+\[
+V_N^{<}(v)=\prod_{p<v}(1-g_N(p)).
+\]
+对任意固定 $0<\varepsilon\le1/74$，存在与 $N$ 无关的固定有限素数乘积 $K_\varepsilon$，使原文 \cite{bjs2025} 定理6的局部乘积条件（4）成立。令
+\[
+\Delta_\varepsilon
+=\varepsilon\max\{C_1(\varepsilon),C_2(\varepsilon)\},
+\]
+其中 $C_i(\varepsilon)$ 为原文定理6表1的常数；由该表后的单调性说明及有界性，$\Delta_\varepsilon\to0$ 当 $\varepsilon\downarrow0$。
+对有限整数集合 $\mathcal T$，若每个 $t\in\mathcal T$ 均与 $N$ 互素，令
+\[
+M=|\mathcal T|,\quad
+\mathcal T_d=\{t\in\mathcal T:d\mid t\},\quad
+r_{\mathcal T}(d)=|\mathcal T_d|-Mg_N(d).
+\]
+记 $s=\log H/\log v$。则线性筛上界在 $H\ge v$ 时给出
+\[
+S(\mathcal T,v)
+\le
+(F(s)+\Delta_\varepsilon)M V_N^{<}(v)
++\sum_{\substack{d\mid P_{<}(v)\\d<K_\varepsilon H}}
+|r_{\mathcal T}(d)|,
+\]
+而下界在 $H\ge v^2$ 时给出
+\[
+S(\mathcal T,v)
+\ge
+(f(s)-\Delta_\varepsilon)M V_N^{<}(v)
+-\sum_{\substack{d\mid P_{<}(v)\\d<K_\varepsilon H}}
+|r_{\mathcal T}(d)|.
+\]
+\begin{proof}
+对 $p\ge3$，有
+\[
+(1-g_N(p))^{-1}\le
+(1-1/p)^{-1}(1-(p-1)^{-2})^{-1}.
+\]
+取充分大的固定 $W>2$。由梅滕斯素数乘积定理，第一因子的区间乘积在 $u\ge W$ 时一致不超过 $(1+\varepsilon/2)\log v/\log u$；第二因子的尾乘积为 $1+O(1/W)$。增大 $W$ 后，两者乘积严格小于 $(1+\varepsilon)\log v/\log u$。令 $K_\varepsilon=\prod_{p<W}p$。若 $u<W<v$，删去 $p<W$ 后从 $W$ 起算，且 $\log v/\log W\le\log v/\log u$；若 $v\le W$，乘积为空。故原文定理6的条件（4）对所有 $1<u<v$ 成立。这里 $p=2$ 已因 $N$ 偶而满足 $g_N(2)=0$，且被 $W>2$ 排除。
+
+若 $M=0$，所有计数及余项皆为零，上下界以非严格不等号成立。以下只考虑 $M>0$。由于 $N>1$，与 $N$ 互素的整数不含零。若 $\mathcal T$ 含负整数，以
+$a(n)=\#\{t\in\mathcal T:|t|=n\}$（$n\ge1$）作为原文定理6的非负权重；正负数同绝对值时保留重数。因此总质量、每个平方自由模数的整除质量及筛后质量均与 $\mathcal T$ 完全相同。原文定理6的误差项恰为 $d\mid P_{<}(v)$、$d<K_\varepsilon H$ 上的余项绝对值和。又 $e^2h(s)\le1$ 对 $s\ge1$ 成立，故原文上下界中的 $\varepsilon C_i(\varepsilon)e^2h(s)$ 均不超过 $\Delta_\varepsilon$。其上界要求 $H\ge v$，下界要求 $H\ge v^2$，即得所述两式（本书统一使用非严格界以包含空集）。原文表1说明 $C_i(\varepsilon)$ 随 $\varepsilon^{-1}$ 增大而不增，并在 $\varepsilon^{-1}\ge10^5$ 时保持同一整数上界，故 $\Delta_\varepsilon\to0$。整个论证先固定 $\varepsilon$ 与 $K_\varepsilon$，再令 $N$ 趋于无穷；不把无效常数当作可计算常数。
+\end{proof}
+\noindent 该接口仅将原文显式线性筛定理6特化到本书的共同乘性密度；它不独立证明该外引定理。后续使用时必须分别核对上筛 $H\ge v$、下筛 $H\ge v^2$ 及误差模数上限 $K_\varepsilon H$，不能只检查 $s$ 的形式区间。
+
+\entry{060}{筛局部条件与素数分布余项}
+\topicclass{无条件结论 · 算术级数归约}
+记 $\pi(X;d,a)=\#\{p\le X:p\equiv a\pmod d\}$。对 $\mathcal A_N=\{N-p:p\le N-2,\ p\in\mathbb P\}$（与\topicref{051} 一致，排除补数1），
+\[
+\#\{m\in\mathcal A_N:d\mid m\}
+=\pi(N-2;d,N\bmod d).
+\]
+若 $d$ 与 $N$ 互素，可将该值形式上分成 $\operatorname{li}(N-2)/\varphi(d)$ 与余项；此分解是定义余项，不给出大小。若 $(d,N)>1$，可能的唯一素数为 $(d,N)$，尚须检验同余及范围；下文给出精确分类。由此可见，筛法的实际强度依赖大量算术级数中素数计数的统一控制。
+
+
+\gblemma{ap-character-variance}{算术级数余项的特征正交恒等式}
+设 $a_n$ 是有限复数列，支集在 $1\le n\le X$。固定 $q\ge1$，对互素类 $r\bmod q$ 定义
+\[
+A_q(r)=\sum_{n\equiv r\bmod q}a_n,\qquad
+A_q^*=\sum_{(n,q)=1}a_n,
+\quad F(\chi)=\sum_{n\le X}a_n\chi(n).
+\]
+其中狄利克雷特征在非互素整数上取0，$\chi_0$ 为主特征。则
+\[
+\sum_{(r,q)=1}
+\left|A_q(r)-\frac{A_q^*}{\varphi(q)}\right|^2
+=\frac1{\varphi(q)}\sum_{\chi\ne\chi_0}|F(\chi)|^2.
+\]
+\begin{proof}
+有限阿贝尔群 $(\mathbb Z/q\mathbb Z)^\times$ 的特征正交性来自：非平凡特征求和在乘任一使其值不为1的群元后保持不变，故和为0；平凡特征和为群阶。该群的特征数等于群阶（分解为循环群即可验证）。因此 $F(\chi)=\sum_r A_q(r)\chi(r)$，有限傅里叶帕塞瓦尔给出 $\sum_r|A_q(r)|^2=\varphi(q)^{-1}\sum_\chi|F(\chi)|^2$。减去常数分量，其傅里叶系数只在主特征处为 $A_q^*$，即得所述式。$q=1$ 时双方均为0。
+\end{proof}
+\noindent 取 $a_n=\Lambda(n)$ 时，中心是实际互素总权重除以 $\varphi(q)$，并非自动等于 $X/\varphi(q)$。后者还需要素数定理及整除 $q$ 的素数幂误差。若对所有模数求和，非本原特征会重复出现；不能直接将只对本原特征的大筛估计套在全部特征上。
+
+
+\gblemma{noncoprime-ap-exact}{非互素剩余类的完全分类}
+设 $(d,N)>1$，$X=N-2$。若素数 $p\le X$ 满足 $p\equiv N\bmod d$，则 $(d,N)=(d,p)$，故 $(d,N)$ 必为素数且 $p=(d,N)$。反过来，若 $h=(d,N)$ 为素数、$h\le X$ 且 $h\equiv N\bmod d$，恰有这一项。
+\begin{proof}
+同余给出两个最大公因数相等；因 $p$ 为素数，其与 $d$ 的最大公因数只能为1或$p$。非互素假设排除前者。反向直接核对。因此 $\pi(X;d,N\bmod d)$ 在非互素情形只可能为0或1，且上述判据完全确定它。对数加权时唯一可能的贡献为 $\log h$。
+\end{proof}
+
+\gbtheorem{bv-weighted-remainder}{邦别里–维诺格拉多夫到候选筛余项的归约}
+设 $\mathcal A_N$ 采用权重 $\log p$ 对应 $m=N-p$，$X=N-2\ge3$。记
+\[
+A_d=\sum_{\substack{p\le X\\d\mid N-p}}\log p,
+\qquad r_N(d)=A_d-X/\varphi(d)\quad((d,N)=1).
+\]
+对任意 $A>0$，存在 $B=B(A)>0$，在 $D\le X^{1/2}/(\log X)^B$ 时，
+\[
+\sum_{\substack{d\le D\\(d,N)=1}}|r_N(d)|
+\ll_A X(\log X)^{-A}.
+\]
+\begin{proof}
+使用经典邦别里–维诺格拉多夫定理的固定终点形式（\cite{kedlayaBV} 第17章定理17.1；历史出处 \cite{bombieri1965}）：对每个 $A>0$，存在 $B_0$ 使在上述尺度的模数范围内，$\sum_{d\le D}\max_{(a,d)=1}|\psi(X;d,a)-X/\varphi(d)|\ll_A X(\log X)^{-A}$。由\topicref{047} 的素数幂计数论证，$\psi(X;d,a)-\theta(X;d,a)$ 的绝对值一致不超过 $O(\sqrt X\log X)$；求和产生 $O(D\sqrt X\log X)$。取 $B\ge\max(B_0,A+2)$，该项亦为 $O_A(X(\log X)^{-A})$。再对每个互素模数选取剩余类 $N\bmod d$，即得结论。
+
+
+\medskip
+\noindent\textbf{无权候选集的归约。}
+令 $M=|\mathcal A'|$，其中 $\mathcal A'$ 为定理~\gbauxref{chen-half-weight-switch} 的截断候选集，$\mathcal A'_d=\{m\in\mathcal A':d\mid m\}$。对任意 $A>0$，增大 $B=B(A)$ 后，在同一形式的模数范围 $D\le X^{1/2}(\log X)^{-B}$ 内还有
+\[
+\sum_{\substack{d\le D\\(d,N)=1}}
+\left|\#\mathcal A'_d-\frac{M}{\varphi(d)}\right|
+\ll_A X(\log X)^{-A}.
+\]
+为证明这一无权版本，设 $L=\log X$、$J(t)=\int_2^t du/\log u$、
+$E_d(t,a)=\theta(t;d,a)-t/\varphi(d)$。分部求和给出（包括素数2）
+\[
+\begin{aligned}
+\pi(X;d,a)-\frac{J(X)}{\varphi(d)}
+={}&\frac{E_d(X,a)}{L}
++\int_2^X\frac{E_d(t,a)}{t(\log t)^2}\,dt\\
+&+\frac{2}{\varphi(d)\log2}.
+\end{aligned}
+\]
+末项来自积分下端点的归一化，不能无故省略。取 $K=A+5$、$T=X/L^K$，只需考虑充分大的 $X$，使 $T\ge2$ 且 $\log T\ge L/2$。上文由邦别里–维诺格拉多夫得到的固定终点 $\theta$ 估计在指数 $A+2$ 时所需的模数损失记为 $B_0$。若 $B\ge B_0+K/2$，则对所有 $T\le t\le X$，
+\[
+D\le\frac{\sqrt t}{(\log t)^{B_0}},\qquad
+\sum_{d\le D}\max_{(a,d)=1}|E_d(t,a)|
+\ll_A t(\log t)^{-A-2}.
+\]
+这里对每个终点分别应用固定终点定理，并未把它擅自加强为最大终点定理。
+
+在 $2\le t<T$ 上，使用 $\theta(t;d,a)\le(t/d+1)\log t$，以及
+\[
+\sum_{d\le D}\frac1{\varphi(d)}
+\le\sum_{d\le D}\frac{\tau(d)}d
+=\sum_{uv\le D}\frac1{uv}\le(1+\log D)^2.
+\]
+首个不等式来自 $d/\varphi(d)\le2^{\omega(d)}\le\tau(d)$。
+于是短区间的余项绝对值之和为 $O(tL^2+DL)$；由于
+$\int_2^\infty dt/[t(\log t)^2]=1/\log2$，其积分贡献为 $O(TL^2+DL)=O_A(XL^{-A})$。
+长区间积分为 $O_A(XL^{-A-4})$，下端点修正和为 $O(L^2)$。
+结合终点估计，得到
+\[
+\sum_{d\le D}\max_{(a,d)=1}
+\left|\pi(X;d,a)-\frac{J(X)}{\varphi(d)}\right|
+\ll_A XL^{-A}.
+\]
+将此估计的指数提高到 $A+3$（同时相应缩小模数范围），取 $d=1$ 可知 $\pi(X)-J(X)=O_A(XL^{-A-3})$，再利用上面的倒数欧拉函数求和界，即可统一将主项改为 $\pi(X)/\varphi(d)$。
+
+最后删除 $p<y=N^{1/3}$ 或 $p\mid N$ 的元素。记实际删除数为 $H\le y+\omega(N)$，则每个模数的计数变化至多 $H$，且 $\pi(X)-M=H$。总误差增加至多
+\[
+DH+H\sum_{d\le D}\frac1{\varphi(d)}
+=O(N^{5/6}+\sqrt N L+N^{1/3}L^2).
+\]
+它对于任意固定 $A$ 均为 $o(XL^{-A})$，所求结论成立。若 $(d,N)>1$，则 $\mathcal A'_d$ 为空，因为每个候选元素与 $N$ 互素；对应筛密度在整除 $N$ 的素数处取零。
+
+以上只依赖无条件的固定终点邦别里–维诺格拉多夫定理（\cite{kedlayaBV} 定理17.1）和初等估计；未主张常数有效可计算，也未建立转换集合 $\mathcal C$ 的分布估计。
+\end{proof}
+\noindent 该结论以 $X$ 为主项的尺度；若筛定理采用真实权重总量 $M=\theta(X)$，则必须另外处理中心差 $(X-M)/\varphi(d)$。可以使用素数定理误差，或改为独立给出相应余项估计。非互素模数则使用引理~\gbauxref{noncoprime-ap-exact}，不能直接套用定理。若 $z=X^\alpha$、$K$ 固定，则 $s=\log D/\log z$ 的上限趋于 $1/(2\alpha)$；当 $\alpha=1/2$ 时不能取得正的初始下界函数，即使平均余项足够小也不能据此证明二元猜想。
+
+\gblemma{exceptional-modulus-split}{例外模数的有限筛恢复恒等式}
+设筛素数集含互异素数 $p_1,\ldots,p_t$，令 $k=p_1\cdots p_t$。写 $m_j=p_1\cdots p_j$（$m_0=1$），$P_j=P_0/m_j$，其中 $P_0$ 为原全部筛素数的平方自由乘积。则对有限集合 $\mathcal A$，
+\[
+S(\mathcal A,P_0)=
+\sum_{j=0}^{t-1}(-1)^j S(\mathcal A_{m_j},P_{j+1})
++(-1)^t S(\mathcal A_{m_t},P_t),
+\]
+其中 $S(\mathcal C,P)=\#\{n\in\mathcal C:(n,P)=1\}$。
+\begin{proof}
+对每个 $j<t$，将 $S(\mathcal A_{m_j},P_{j+1})$ 按是否被 $p_{j+1}$ 整除分组，即得
+$S(\mathcal A_{m_j},P_j)=S(\mathcal A_{m_j},P_{j+1})-S(\mathcal A_{m_{j+1}},P_{j+1})$。
+逐项递代至 $t$ 即得交错展开。这里的 $p_i$ 必须互异且均属原筛集；最后一项并未消失，必须另作估计。若实际例外导子不是该形式，不能直接用此式宣称排除其影响。
+\end{proof}
+\noindent 这是一种有限容斥机制的独立演示。原文 \cite{bjs2025} 第3页、第4.2--4.3节及第6节区分小、大例外模数，前者吸收入误差，后者采用改造的容斥展开并估计终端余项。本书并未重构全部显式常数；保留例外零点的可能性，不将西格尔–瓦尔菲什的无效常数当作数值可计算的常数。
+
+
+\gblemma{exceptional-character-transfer}{单一例外实特征项的精确传递}
+固定模数 $q$，设 $\chi$ 是其非主实特征。若在互素剩余类 $r$ 上已经建立
+\[
+\psi(t;q,r)=\frac{t}{\varphi(q)}
+-\frac{\chi(r)}{\varphi(q)}\frac{t^\beta}{\beta}
++E_r(t),\qquad 1\le t\le X,\quad0<\beta<1,
+\]
+则对任意整数 $a$、实数 $\xi$，互素部分的加权指数和满足
+\[
+\begin{aligned}
+&\sum_{\substack{n\le X\\(n,q)=1}}\Lambda(n)e(n(a/q+\xi))\\
+={}&\frac{c_q(a)}{\varphi(q)}\int_1^X e(t\xi)\,dt\\
+&-\frac{G_\chi(a)}{\varphi(q)}\int_1^X t^{\beta-1}e(t\xi)\,dt+\mathcal E ,
+\end{aligned}
+\]
+其中 $G_\chi(a)=\sum_{(r,q)=1}\chi(r)e(ar/q)$，且
+\[
+|\mathcal E|\le(2+2\pi X|\xi|)\sum_{(r,q)=1}\sup_{1\le t\le X}|E_r(t)|.
+\]
+\begin{proof}
+对每一剩余类应用斯蒂尔切斯分部积分，从 $1$ 至 $X$（$\Lambda(1)=0$）。连续主项和例外项的导数分别为 $1/\varphi(q)$ 和 $-\chi(r)t^{\beta-1}/\varphi(q)$。余项的两端边界值各不超过其上确界，积分部分至多 $2\pi X|\xi|\sup|E_r|$。乘上各类相位并求和得到两个有限特征和，三角不等式给出统一余项界。
+\end{proof}
+\noindent 本引理只说明已建立的例外零点型展开如何进入主弧。它没有证明该展开或任何零点存在性、唯一性。若 $\chi$ 为模 $q$ 本原特征，则引理~\gbauxref{primitive-gauss} 可精确处理 $G_\chi(a)$；若为诱导特征，不能直接使用相同的模长结论。
+
+
+
+\gblemma{chen-modulus-injection}{中间素因子与小筛模数的无重复归约}
+设实数 $2\le z<y$、$D\ge1$，取素数 $z\le q<y$ 及平方自由 $d\mid P_{<}(z)$，满足 $qd\le D$。则映射 $(q,d)\mapsto qd$ 单射。因而对任意定义在正整数上的余项 $R(k)$，
+\[
+\sum_{z\le q<y}\ \sum_{\substack{d\mid P_{<}(z)\\qd\le D}}
+|R(qd)|\le\sum_{k\le D}|R(k)| .
+\]
+\begin{proof}
+因 $q\ge z$ 而 $d$ 的全部素因子严格小于 $z$，$qd$ 的唯一不小于 $z$ 的素因子为 $q$，由算术基本定理可恢复 $q$ 和 $d$。所有项非负，故只需将像集扩大到全部 $k\le D$。若还要求 $(qd,N)=1$，同样可在右边保留互素限制。结合定理~\gbauxref{bv-weighted-remainder}，在其模数范围内可对形如 $R(k)=r_N(k)$ 的余项使用此式，不必额外乘中间素数个数。若允许 $d$ 含不小于 $z$ 的素因子、或不同 $q$ 共享模数，则这个单射证明失效。它只控制合并模数的余项，不代替实际转换筛主项或例外模数处理。
+\end{proof}
+
+\gblemma{chen-level-budget}{三层线性筛水平的统一可行性}
+令 $L=\log N$、$z=N^{1/8}$、$y=N^{1/3}$。固定 $b>0$ 及 $K\ge1$，取
+\[
+H=\frac{N^{1/2}}{L^b}.
+\]
+则当 $N$ 充分大时，
+\[
+H\ge z^2,\qquad H\ge y,\qquad
+\inf_{z\le q<y}\frac Hq\ge z,
+\]
+且
+\[
+\frac{\log H}{\log z}=4-\delta_N,\qquad
+\frac{\log(H/q)}{\log z}
+\in(4/3-\delta_N,\,3-\delta_N]\subset(1,3),
+\]
+其中 $\delta_N=8b\log L/L$，一致成立于所有素数 $z\le q<y$。此外，对任意固定 $B_0>0$，若 $b>B_0$，则
+\[
+KH\le \frac{N^{1/2}}{L^{B_0}}
+\]
+对充分大的 $N$ 成立。
+\begin{proof}
+直接计算
+\[
+\frac H{z^2}=\frac{N^{1/4}}{L^b},\quad
+\frac Hy=\frac{N^{1/6}}{L^b},\quad
+\frac H{yz}=\frac{N^{1/24}}{L^b},
+\]
+三者均趋于无穷。又
+\[
+\frac{\log H}{\log z}
+=4-\frac{8b\log L}{L},
+\quad
+\frac{\log(H/q)}{\log z}
+=4-\frac{8\log q}{L}-\frac{8b\log L}{L}.
+\]
+由 $L/8\le\log q<L/3$ 得所述一致区间。最后 $KH\le N^{1/2}L^{-B_0}$ 等价于 $K\le L^{b-B_0}$，因 $K$ 固定且 $b>B_0$，充分大 $N$ 时成立。
+\end{proof}
+\noindent 本引理只核验线性筛定理6的水平门槛：首项下筛需 $H\ge z^2$，中间项上筛需 $H/q\ge z$，转换项上筛需 $H\ge y$。它不提供任何平均余项估计；余项仍分别由邦别里–维诺格拉多夫与本章的双线性大筛定理给出。
+
+\gbtheorem{chen-nonexplicit-reconstruction}{三项实际筛估计与陈氏定理的非显式重构}
+令 $N$ 为趋于无穷的偶数，沿用定理~\gbauxref{chen-half-weight-switch} 的候选集合及筛界。记
+$L=\log N$、$B_N=N\mathfrak S(N)/L^2$。则有
+\[
+\begin{aligned}
+S(\mathcal A',z)&\ge(4\log3-o(1))B_N,\\
+\sum_{z\le q<y}S(\mathcal A'_q,z)&\le(4\log6+o(1))B_N,\\
+S(\mathcal C,y)&\le(4c+o(1))B_N .
+\end{aligned}
+\]
+因此 $G_2\ge(0.08-o(1))B_N$，充分大的偶数均可表示为素数与平方自由的至多二素因子整数之和。
+\begin{proof}
+令 $M=|\mathcal A'|$，由素数定理及删去的至多 $y+\omega(N)$ 个素数，$M\sim N/L$。固定 $0<\varepsilon\le1/74$ 及后续所需的 $\eta>0$，使用引理~\gbauxref{chen-uniform-sieve-interface}。取 $H=\sqrt N/L^b$；由引理~\gbauxref{chen-level-budget}，首项满足 $H\ge z^2$，中间项对每个 $z\le q<y$ 满足 $H/q\ge z$，转换项满足 $H\ge y$。再将固定的 $b$ 取为大于各平均余项定理所需对数指数至少2的数，使 $K_\varepsilon H$ 同时落入定理~\gbauxref{bv-weighted-remainder} 与定理~\gbauxref{chen-conversion-mean-remainder} 的平均余项范围，并使各处余项为 $O(NL^{-6})$。前一定理使用 $X=N-2$ 而非 $N$，但 $\sqrt{N/X}\to1$、$\log X/\log N\to1$，且固定的 $K_\varepsilon$ 可被额外的 $L^2$ 吸收，故尺度替换合法。由于 $\mathfrak S(N)\ge2C_2>0$，该误差为 $o(B_N)$。在每次取 $N\to\infty$ 时，$\varepsilon,\eta,b,K_\varepsilon$ 均先固定。
+
+第一项：令 $v=z$，则 $s=\log H/\log z=4-o(1)>2$。由定理~\gbauxref{chen-product-uniform}，
+$MV_N^{<}(z)=(8e^{-\gamma}+o(1))B_N$。下界筛与引理~\gbauxref{linear-sieve-initial} 给出
+$S(\mathcal A',z)/B_N\ge4\log3-8e^{-\gamma}\Delta_\varepsilon-o(1)$；先取下极限，再令 $\varepsilon\downarrow0$，得到第一式。
+
+第二项：写 $r(d)=|\mathcal A'_d|-Mg_N(d)$。若 $q\mid N$，候选子集为空；其余 $q$ 满足 $g_N(q)=1/(q-1)$。在子集 $\mathcal A'_q$ 中，采用真实总量 $M_q=|\mathcal A'_q|$，对 $d\mid P_{<}(z)$ 有 $(q,d)=1$，故新余项恰为
+\[
+r_q(d)=r(qd)-r(q)g_N(d).
+\]
+用水平 $H/q$，此时 $s_q=\log(H/q)/\log z$ 满足精确关系 $s_q=4-8\log q/L-\delta_N$，其中 $\delta_N=8b\log L/L$。故 $4/3-\delta_N<s_q\le3-\delta_N$，充分大 $N$ 时此区间包含于 $(1,3)$；故逐个子集应用上筛时，定理6所需的 $H/q\ge z$ 已由引理~\gbauxref{chen-level-budget} 保证。引理~\gbauxref{chen-modulus-injection} 控制合并模数余项之和。中心修正的总和至多
+\[
+\sum_{\substack{z\le q<y\\q\nmid N}}|r(q)|
+\sum_{\substack{d<K_\varepsilon H/q\\d\mid P_{<}(z)}}g_N(d)
+\ll (1+\log N)^2
+\sum_{\substack{k\le K_\varepsilon H\\\mu^2(k)=1,\ (k,N)=1}}|r(k)|,
+\]
+这里外和只取素数，内和只取平方自由模数，$g_N(d)\le1/\varphi(d)$。最后的求和不扩大到非平方自由模数：完全乘性延拓的 $g_N(k)$ 在这些模数上一般并不等于 $1/\varphi(k)$，故只能在平方自由范围内直接应用无权候选集的平均余项界。由于 $H\ge y$，外和的素数均在允许模数范围内；因而总筛余项仍为 $O(NL^{-4})=o(B_N)$。对于非互素模数，$g_N(d)=r(d)=0$，也无需例外处理。
+
+上界筛主项中，用 $Mg_N(q)$ 代替 $M_q$ 的总误差至多 $O(\sum_q|r(q)|)$，因为 $F(s_q)+\Delta_\varepsilon$ 一致有界、$V_N^{<}(z)\le1$。此外 $g_N(q)$ 在求和中可为上界目的放宽为 $1/(q-1)$；它与 $1/q$ 的差的总和为 $O(1/z)$。由素数倒数测度及 $F$ 在参数闭区间上的连续性，
+\[
+\limsup_{N\to\infty}\frac{\sum_q S(\mathcal A'_q,z)}{B_N}
+\le8e^{-\gamma}\int_{1/8}^{1/3}
+\frac{F(4-8t)+\Delta_\varepsilon}{t}\,dt .
+\]
+令 $\varepsilon\downarrow0$，积分的无误差部分为
+$4\int_{1/8}^{1/3}dt/[t(1-2t)]=4\log6$，得到第二式。
+
+第三项：由引理~\gbauxref{chen-conversion-cardinality-asymptotic}，$|\mathcal C|=(c+o(1))N/L$。定理~\gbauxref{chen-original-conversion-distribution} 给出原集合的平均余项；在本证明起始处再增大固定的 $b$，使 $K_\varepsilon H$ 也落入该定理取 $A=6$ 的模数范围。将引理~\gbauxref{chen-uniform-sieve-interface} 直接用于 $\mathcal C$，取 $v=y$，此时 $s=3/2-o(1)>1$ 且 $H\ge y$。由严格端点局部乘积渐近，
+\[
+\limsup_{N\to\infty}\frac{S(\mathcal C,y)}{B_N}
+\le3e^{-\gamma}(F(3/2)+\Delta_\varepsilon)c .
+\]
+令 $\varepsilon\downarrow0$ 即得第三式，因为 $3e^{-\gamma}F(3/2)=4$。若采用固定宽度的扩大集合，则也可由引理~\gbauxref{chen-enlarged-cardinality}、定理~\gbauxref{chen-conversion-mean-remainder} 及包含关系得到右端多一个 $(1+\eta)$ 的上界，再令固定 $\eta\downarrow0$；两条路线均不要求无效常数对任意变化参数自动一致。
+
+三项实际估计已经成立，代入定理~\gbauxref{chen-asymptotic-budget}，即得所述结论。
+\end{proof}
+\noindent 此重构以经典素数定理、梅滕斯定理、邦别里–维诺格拉多夫定理、西格尔–瓦尔菲什定理、本原特征大筛及线性筛定理为外部输入；没有引用陈氏定理作为证明前提。原文 \cite{bjs2025} 第6--9节的显式证明使用另外的例外模数分支、有效常数和阈值；本书这里给出的是非显式定性及较弱定量版本，不重新声称那些阈值，不证明补数必为素数，亦不证明二元哥德巴赫猜想。
+
+\chapter{例外集与平均估计}
+\entry{061}{例外集的零值判据}
+\topicclass{等价判据 · 例外集合}
+定义
+\[
+E(X)=\#\{N:4\le N\le X,\ 2\mid N,\ r(N)=0\}.
+\]
+则 $G$ 等价于 $E(X)=0$ 对所有 $X\ge4$ 成立。因为 $E$ 是非负整数值的单调函数，也等价于 $\lim_{X\to\infty} E(X)=0$。若极限是正整数，只能说明存在有限个例外。
+
+
+\forward 若 $G$ 成立，则例外集为空，故所有 $X$ 的例外计数为0。\backward 若所有 $X$ 的例外计数为0，对任一偶数取 $X\ge N$ 即排除其为例外。
+
+\entry{062}{二次平均误差与例外集}
+\topicclass{无条件结论 · 条件估计归约}
+若对偶数 $X<N\le2X$ 有预测主项 $M(N)\ge cX$（$c>0$），则
+\[
+\#\{N:X<N\le2X,\ 2\mid N,\ R(N)=0\}
+\le \frac1{c^2X^2}\sum_{\substack{X<N\le2X\\2\mid N}}|R(N)-M(N)|^2.
+\]
+每个例外对右端未归一化的和贡献至少 $c^2X^2$，故结论立即成立。若均方和为 $o(X^2)$，则充分大区间中例外数小于1，从而为0；若只是 $o(X^3)$，则只能推出例外比例趋于0。
+
+
+\gblemma{exception-integer}{例外数小于1的精确门槛}
+设 $I$ 为有限偶数集合，$M(N)\ge L>0$，并令 $D=\sum_{N\in I}|R(N)-M(N)|^2$。若 $D<L^2$，则 $I$ 中不存在哥德巴赫反例。
+\begin{proof}
+反设 $N_0$ 为反例，则 $R(N_0)=0$，因而 $D\ge M(N_0)^2\ge L^2$，矛盾。特别地，若对每个充分大的二进区间 $I_j$ 有一致 $L_j\asymp2^j$、$D_j=o(2^{2j})$，便能排除所有充分大的偶数反例。反之，$D_j=o(2^{3j})$ 只能保证例外比例趋于0。两个误差阈值相差一个区间长度量级。
+\end{proof}
+
+
+\gblemma{exception-two-errors}{主弧和次弧总误差的例外集传递}
+固定整数 $X$，对有限偶数集合 $I\subset[4,X]$，设 $R(N)=M(N)+b_N+a_N$，其中 $M(N)\ge L>0$，$a_N$ 为\topicref{039} 的同一截断 $S_X$ 与同一次弧集的傅里叶系数。若 $\sum_{N\in I}|b_N|^2\le D$，则
+\[
+\#\{N\in I:R(N)=0\}
+\le \frac{2D+2\int_{\mathfrak m}|S_X|^4}{L^2}.
+\]
+\begin{proof}
+每个反例满足 $|b_N+a_N|\ge L$。由 $|u+v|^2\le2|u|^2+2|v|^2$ 对反例求和，再用全体 $I$ 的上界及引理~\gbauxref{bessel-finite}，得到所述式。若右侧严格小于1，便排除该区间全部反例。若只证明它为 $o(|I|)$，则结论仅为例外比例趋于零。
+\end{proof}
+
+
+\gblemma{minor-arc-exception-budget}{次弧逐点小量向例外数的定量传递}
+取整数 $X\ge4$，$I$ 为 $[X/2,X]$ 内偶数的任意子集，$\mathfrak m$ 为同一可测次弧。令 $S_X$ 为素数对数权指数和，$a_N=\int_{\mathfrak m}S_X^2 e(-N\alpha)\,d\alpha$。假设存在 $\eta\ge0$ 使 $\sup_{\mathfrak m}|S_X|\le\eta X$，并设主弧误差平方和 $\sum_{N\in I}|b_N|^2\le D$，且 $R(N)=M(N)+b_N+a_N$、$M(N)\ge cX$。则
+\[
+\#\{N\in I:R(N)=0\}
+\ll_c D/X^2+\eta^2 X\log X .
+\]
+\begin{proof}
+由帕塞瓦尔，$\int_0^1 |S_X|^2=\sum_{p\le X}(\log p)^2\le\log X\,\theta(X)\ll X\log X$，最后使用经典切比雪夫上界（或素数定理）。于是 $\int_{\mathfrak m}|S_X|^4\le\eta^2 X^2\int_0^1|S_X|^2\ll\eta^2 X^3\log X$。代入引理~\gbauxref{exception-two-errors} 即得。这里 $c$ 固定为正数，且 $X$ 与弧集对整个 $I$ 一致。若 $\eta=(\log X)^{-A}$ 且 $D\ll X^3(\log X)^{-2A}$，可得 $O_c(X(\log X)^{1-2A})$ 的例外数上界；当 $A>1/2$ 时仅推出密度趋零，仍不排除无穷多个反例。必须使完整上界严格小于1才可由整数性排除所有反例。
+\end{proof}
+
+
+\gblemma{logarithmic-minor-bound}{对数尺度次弧的统一逐点节省}
+固定 $A>0$，取 $B>2A+12$，置 $P=(\log X)^B$、$H=\lfloor X/P\rfloor$。对充分大整数 $X$，定义主弧为所有既约 $a/q$、$q\le P$ 的圆周邻域，半径 $1/(qH)$；补集记为 $\mathfrak m$。则
+\[
+\sup_{\alpha\in\mathfrak m}|S_X(\alpha)|\ll_A X(\log X)^{-A}.
+\]
+\begin{proof}
+狄利克雷逼近引理~\gbauxref{dirichlet-approximation} 给出 $1\le q\le H$ 及误差至多 $1/(qH)$。若 $q\le P$，频点属于主弧，矛盾。故 $P<q\le X/P$，并有误差不超过 $q^{-2}$。定理~\gbauxref{vaughan-coarse-bound} 于是给出
+\[
+|S_X(\alpha)|\ll (XP^{-1/2}+X^{5/6})(1+\log X)^5.
+\]
+由于 $B/2>A+6$ 且 $X^{-1/6}(\log X)^{A+5}\to0$，得到所述结论。主弧彼此分离不是本引理的必要条件；若需要逐弧积分，须另核查半径之和小于中心距离。事实上对充分大 $X$ 有 $H>2P$，故 $(1/q+1/r)/H<1/(qr)$，因而互不相交。
+\end{proof}
+\noindent 这给出了此前引理~\gbauxref{minor-arc-exception-budget} 中次弧逐点小量的一种无条件来源。然而这里的主弧半径随分母变化，不能直接套用等宽弧的模型积分公式；还须独立处理对应主弧误差。即使结合充分强的主弧平均估计，所得例外数对数节省仍不等于消灭全部例外。
+
+
+
+\gbtheorem{goldbach-almost-all-mean-square}{几乎所有偶数的加权表示均方定理}
+对每个固定 $A>0$，当整数 $X\ge4$ 时，
+\[
+\sum_{\substack{X/2\le N\le X\\2\mid N,\ N\ge4}}
+|R(N)-(N-1)\mathfrak S(N)|^2
+\ll_A X^3(\log X)^{-A}.
+\]
+\begin{proof}
+令 $T=A+2$，取固定 $B> \max\{2T+12,2A+2\}$，使用 $P=(\log X)^B$、$H=\lfloor X/P\rfloor$ 的同一套弧。定理~\gbauxref{variable-major-actual} 给出主弧均方误差 $O_B(X^3/P)$。引理~\gbauxref{logarithmic-minor-bound} 给出 $\sup_{\mathfrak m}|S_X|\ll_A X(\log X)^{-T}$。由引理~\gbauxref{bessel-finite} 及帕塞瓦尔，次弧傅里叶系数的平方和不超过
+\[
+\int_{\mathfrak m}|S_X|^4
+\ll_A X^3(\log X)^{1-2T};
+\]
+此处 $\sum_{p\le X}(\log p)^2\ll X\log X$，用经典切比雪夫上界即可。主次弧傅里叶系数之和为 $R(N)$，因为 $N\le X$，每个相关素数均不超过 $X$。由平方三角估计合并，两误差均在所需尺度以内。对有限的小 $X$ 扩大隐常数即可。这里的唯一深层主弧输入是无条件西格尔–瓦尔菲什定理；所用较弱次弧估计已在第五章给出完整证明。
+\end{proof}
+
+\gbtheorem{goldbach-almost-all-exception}{经典对数幂例外集估计的完整归约}
+对任意固定 $A>0$，有
+\[
+E(X)\ll_A X(\log X)^{-A}\quad(X\ge4).
+\]
+\begin{proof}
+先对 $[X/2,X]$ 内偶数应用定理~\gbauxref{goldbach-almost-all-mean-square}。由\topicref{023}，$(N-1)\mathfrak S(N)\ge2C_2(N-1)\gg X$，所以每个反例在均方和中贡献 $\gg X^2$；该半区间反例数为 $O_A(X(\log X)^{-A})$。再按尺度 $X, X/2, X/4,\ldots$ 分割，非整数尺度可用取整后的二进区间（或先对整数上端 $\lfloor X\rfloor$ 反复取 $\lfloor X/2\rfloor$）。上端至少 $\sqrt X$ 的区间，$\log Y\ge(\log X)/2$，故几何求和为 $O_A(X(\log X)^{-A})$；其余整数至多 $\sqrt X$ 个，亦被吸收。区间端点若重复只会增加上界。于是得到全范围估计。
+\end{proof}
+\noindent 这重构了经典的几乎所有偶数表示结论，而不是新的最优例外集纪录。任意固定对数幂节省仍允许无限稀疏反例；不能令 $A$ 随 $X$ 增长并假定隐常数不变，也不能用这个无效阈值直接衔接有限计算证明二元猜想。
+
+
+\gbtheorem{power-minor-conditional-budget}{多项式尺度次弧与幂次例外集的归约}
+固定 $0<\vartheta<1/2$，取 $P=X^\vartheta$、$H=\lfloor X/P\rfloor$，主弧仍采用半径 $1/(qH)$、$q\le P$。设 $a_N$ 为其补集上 $S_X^2$ 的傅里叶系数，则
+\[
+\sum_{N\le X,\ N\ge1}|a_N|^2
+\ll (X^{3-\vartheta}+X^{8/3})(1+\log X)^{11}.
+\]
+若进一步证明除 $O(X^{1-\delta})$ 个偶数外，$[X/2,X]$ 中实际主弧积分的实部至少 $cX$（$c,\delta>0$ 固定），则对任意固定 $0<\eta<\min(\vartheta,1/3,\delta)$ 有 $E(X)\ll X^{1-\eta}$，此处要求主弧假设对所有充分大尺度统一成立。
+\begin{proof}
+与引理~\gbauxref{logarithmic-minor-bound} 相同，有理逼近在次弧上给出 $P<q\le X/P$；定理~\gbauxref{vaughan-coarse-bound} 因而给出 $|S_X|\ll(XP^{-1/2}+X^{5/6})(1+\log X)^5$。平方后乘 $\int_0^1|S_X|^2\ll X\log X$，再用贝塞尔不等式即得第一式。对于不属于假设中异常集合的反例，因 $R(N)=0$，必有 $|a_N|\ge cX$；故此类反例至多
+$O_c((X^{1-\vartheta}+X^{2/3})(1+\log X)^{11})$。
+加入主弧异常数并吸收固定对数幂，得到半区间上界。按二进尺度几何求和即可得到全范围幂次估计，有限小尺度吸收入常数。
+\end{proof}
+\noindent 这里次弧部分无条件，幂次例外集结论的这条推导仍有明确的主弧输入。西格尔–瓦尔菲什的对数模数范围不能直接代替该多项式尺度输入。经典蒙哥马利–沃恩定理另有独立的深层主弧分析。
+
+\entry{063}{幂次节省不意味着消灭反例}
+\topicclass{已知外引定理 · 例外集}
+蒙哥马利–沃恩的定理给出某个 $\delta>0$，使 $E(X)\ll X^{1-\delta}$。原刊 \cite{mv1975} 第353页定理1明确断言 $\delta$ 可有效计算，且对所有充分大的 $X$ 有 $E_{\rm MV}(X)<X^{1-\delta}$；原文计入整数2，故当 $X\ge4$ 时 $E_{\rm MV}(X)=E(X)+1$。该定理不假设广义黎曼猜想，原文引言明确以加拉赫的零点分布结果代替这一假设。第354--355页第2节、式(2.2)--(2.4)使用截断素数和 $\sum_{P<p\le X}(\log p)e(p\alpha)$，其中 $P=X^{6\delta}$、$Q=X^{1-6\delta}$，主弧半径为 $1/(qQ)$，$q\le P$。第355页式(3.1)将截断表示数拆成主次弧积分，正值可推出存在表示，但截断表示数为零不必是哥德巴赫反例。不能把原文截断和直接等同于本书完整表示数。参见 \cite{bg2026} 的 arXiv v2 第2页历史说明、第17页定理5.1。本书不登记未独立核定的数值指数或具体有效阈值，也未重证加拉赫的深层输入。这是外引结果，不在本节重证。它蕴涵偶数中例外的相对密度为零，但不能推出有限性。例如集合 $\{2^k:k\ge2\}$ 的计数是 $O(\log X)$ 却是无限集合。这个例子只是逻辑模型，并非真实哥德巴赫反例。
+
+
+\gbtheorem{pintz-exception}{例外集的幂次估计（外引）}
+平茨 \cite{pintz2018} 的 arXiv:1804.09084v2 第2页定理1断言，存在无效阈值 $X_0$，对 $X>X_0$，
+\[
+E(X)<X^{0.72}.
+\]
+如果原文的集合计入本书不计的边界整数2，则本书的 $E(X)$ 不大于其计数，故不等式仍成立。原文第2节式(2.2)--(2.6)给出主次弧设定与次弧例外估计，第9节完成定理1；本文不重证其广义例外零点分析。2026年综述 \cite{bg2026} 第5.3节、第6节讨论主弧估计与零点密度方法。所述阈值无效，不能任意指定为可计算的具体数值；上界仍随 $X$ 增长，不推出 $E(X)=0$。这里引用一个已发表研究路线中的预印本结论，不宣称其为截至本书日期的最优纪录。
+
+
+\gblemma{zero-density-weighted-tail}{零点计数到指数权尾和的抽象归约}
+设 $\mathcal Z$ 为有限多重集合，给每个元素分配非负实数 $u_\rho$，且对所有 $v\ge0$ 有
+\[
+\#\{\rho\in\mathcal Z:u_\rho\le v\}
+\le C e^{\kappa v},\qquad 0\le\kappa<1.
+\]
+则对 $h\ge0$，
+\[
+\sum_{u_\rho\ge h}e^{-u_\rho}
+\le \frac{C}{1-\kappa}e^{-(1-\kappa)h}.
+\]
+\begin{proof}
+写 $e^{-u}=\int_u^\infty e^{-v}\,dv$，有限非负和可与积分交换。尾和等于
+$\int_h^\infty e^{-v}\#\{\rho:h\le u_\rho\le v\}\,dv$，
+将计数替换为假设上界后积分即得。等号端点和重复零点均按重数处理。令 $u_\rho=(1-\Re\rho)\log X$，该权即 $X^{\Re\rho-1}$。若已证同一族零点在所需高度、导子范围上满足 $Ce^{\kappa v}$ 计数且 $\kappa<1$，则可以如此控制远离1的零点尾和；靠近1的有限集合仍须另行处理。
+\end{proof}
+\noindent 参阅 \cite{bg2026} 的 arXiv:2607.27282v2 第17页定理5.1、第21页式(6.1)、第23页式(6.2)--(6.8)。综述区分固定模数零点密度与广义奇异级数所需的本原特征族。上述抽象引理不自动从固定模数公式推出对所有导子的统一常数，也没有控制广义奇异级数、低零点贡献或例外实零点。故不能以尾和小量冒充完整蒙哥马利–沃恩或平茨证明。
+
+
+\gbtheorem{generalized-series-domination}{固定特征广义奇异级数的收敛与支配}
+沿用引理~\gbauxref{twisted-local-finite}，固定本原特征及正偶数 $N$。定义
+\[
+\mathfrak S(\chi_1,\chi_2;N)=\sum_{L\mid q}b_q(N).
+\]
+此级数绝对收敛，且
+\[
+|\mathfrak S(\chi_1,\chi_2;N)|\le\mathfrak S(N).
+\]
+\begin{proof}
+由引理~\gbauxref{induced-gauss}，若两高斯因子均非零，则对 $p\mid L$，$q$ 的 $p$ 次幂指数恰为 $L$ 的相应指数：取导子指数较大的那个特征，额外的 $p$ 因子将使其高斯和为0。对 $p\nmid L$，指数只能为0或1。故 $q=Lt$，其中 $t$ 平方自由且 $(L,t)=1$（这一必要条件不保证非零）。中国剩余定理把内层加法和拆为模 $L$ 的带特征和与模 $t$ 的普通拉马努金和，模 $t$ 相位中的单位乘子不改变该和。模 $L$ 部分绝对值至多 $\varphi(L)$，模 $t$ 部分由\topicref{024} 至多 $(t,N)\le N$。两高斯因子的模长至多 $\sqrt{r_1r_2}$。所以 $|b_{Lt}(N)|\ll_{r_1,r_2,N}\varphi(t)^{-2}$，由\topicref{025} 的欧拉函数下界即知可和。
+
+取 $M=L j!$，$j\to\infty$；绝对收敛允许将 $\sum_{q\mid M}b_q$ 取极限为全级数。另一方面，由特征模长不超过1，
+\[
+|K_M(N)|\le
+\frac{M}{\varphi(M)^2}
+\#\{x\bmod M:(x(N-x),M)=1\}.
+\]
+右边按素数幂分解，每个 $p^a\Vert M$ 的归一化因子恰等于模 $p$ 的经典局部因子（允许类的每个提升数为 $p^{a-1}$）；随 $j\to\infty$ 趋于 $\mathfrak S(N)$，由\topicref{023} 得结论。两模1特征时该式回到经典级数，因为 $b_q=\mu(q)^2c_q(N)/\varphi(q)^2$。
+\end{proof}
+\noindent 此处独立重构了综述 \cite{bg2026} 第6.2节式(6.3)--(6.4) 的支配性质（采用等价的傅里叶共轭约定）；未建立式(6.5)--(6.6) 的一致小量和导子限制。绝对收敛的证明常数依赖固定导子及 $N$，不能当作对增长导子的统一截断估计。
+
+\gblemma{gallagher-window}{短区间和控制小频率积分}
+设 $a_n$ 为有限支集于正整数的复系数，$\eta>0$，取 $h=1/(2\eta)$。则
+\[
+\int_{-\eta}^{\eta}\left|\sum_n a_ne(n\alpha)\right|^2d\alpha
+\le \frac{\pi^2}{4h^2}\int_{\mathbb R}
+\left|\sum_{x-h<n\le x}a_n\right|^2dx.
+\]
+\begin{proof}
+设 $g(x)=\sum_n a_n\mathbf1_{[n,n+h)}(x)$。它在几乎处处等于所述短区间和；有限支集使其同时属于 $L^1,L^2$。以 $\widehat g(\alpha)=\int g(x)e(-x\alpha)\,dx$ 为约定，则 $\widehat g(\alpha)=\sum_na_ne(-n\alpha)\int_0^he(-t\alpha)\,dt$。当 $|\alpha|\le\eta$，有 $|h\alpha|\le1/2$，由正弦凹性，末积分模为 $|\sin(\pi h\alpha)/(\pi\alpha)|\ge2h/\pi$（零点用连续值）。用傅里叶普朗歇尔恒等式并在对称小频率区间换符号，即得结论。积分全实轴保留端点，不需要假设 $h$ 小于系数支集长度。
+\end{proof}
+\noindent 对应加拉赫引理的独立版本，参见 \cite{bg2026} 第5.2节引理5.3。这里归一化采用不同窗长，常数及短区间边界以本证明为准。
+
+\gbtheorem{mv-short-interval-budget}{蒙哥马利–沃恩主弧余项的短区间预算}
+设整数 $X$ 充分大，$2\le P<X$、$Q=X/P>2P$。采用专题063所述截断素数和及互不相交的变宽主弧。对导子 $r\le P$ 的本原特征 $\chi$，定义有限支集于 $P<n\le X$ 的系数
+\[
+ w_\chi(n)=\mathbf1_{n\ {\rm prime}}\chi(n)\log n-b_\chi(n),
+\]
+其中模1特征的 $b_\chi(n)=1$；若存在例外本原实特征 $\widetilde\chi$ 及实零点 $0<\widetilde\beta<1$，则其 $b_{\widetilde\chi}(n)=-n^{\widetilde\beta-1}$；其余为0。记 $W_\chi(\eta)=\sum_n w_\chi(n)e(n\eta)$，并定义
+\[
+ A_\chi=\sup_{\substack{0\le x\le X\\0\le h\le X}}
+ \frac{\left|\sum_{x-h<n\le x}w_\chi(n)\right|}{h+Q},
+ \qquad A=\sum_{r\le P}\sum_{\chi\bmod r}^{*}A_\chi .
+\]
+将每条主弧上的素数指数和按特征展开，再以 $b_\chi$ 的指数和代替相应特征的实际素数和，所得平方傅里叶积分记为 $M_0(N)$，实际主弧积分记为 $R_1(N)$。对 $0<N\le X$ 有
+\[
+ |R_1(N)-M_0(N)|\ll
+ \frac{N}{\varphi(N)}X(A+A^2).
+\]
+\begin{proof}
+对于 $r\le P$，在引理~\gbauxref{gallagher-window} 中取 $\eta_0=1/(rQ)$、$h=rQ/2$，因而 $Q/2\le h\le X/2$。短区间和仅在 $x$ 落于长度不超过 $X+h$ 的区间上可能非零。若 $x>X$，可把右端截为 $X$、同时把窗长缩至不超过 $h$，不改变截断系数之和；若 $x\le0$，和为零。由 $h+Q\le3h$，该窗和模长不超过 $3h A_\chi$。代入窗函数不等式得
+\[
+ \|W_\chi\|_{L^2[-1/(rQ),\,1/(rQ)]}
+ \le \frac{3\pi}{2}(X+h)^{1/2}A_\chi
+ \ll X^{1/2} A_\chi .
+\]
+由于 $p>P\ge q$，对每条模 $q$ 主弧，素数指数和可按单位群特征正交展开，诱导特征在截断支集上的值与其本原特征相同。模型项的指数和至多有两类非零本原系数列；由帕塞瓦尔，每列在整圆周上的 $L^2$ 范数至多 $X^{1/2}$，因为 $|b_\chi(n)|\le1$。平方展开后，误差恰由两个模型与余项的交叉乘积和余项的双乘积组成。对每对本原导子 $r_1,r_2$，先对既约分子求和，得到带乘积特征的有限加法和；然后对所有 $q\le P$、$[r_1,r_2]\mid q$ 使用原刊 \cite{mv1975} 第360页引理5.5式(5.4)，其绝对算术系数之和至多 $N/\varphi(N)$。各积分区间均包含于两本原导子所对应的窗内，故柯西–施瓦茨给出交叉项总界 $O((N/\varphi(N))X A)$，余项双和总界 $O((N/\varphi(N))X A^2)$。这里的交叉项包含两种排列及可能的例外模型，固定因子吸收入绝对常数。
+\end{proof}
+\noindent 原刊 \cite{mv1975} 第357--358页引理4.3式(4.2) 对未截断的短区间误差给出统一的本原特征总和估计，条件为 $\exp(\sqrt{\log X})\le P\le X^{c_4}$。与 $(P,X]$ 相交后的区间仍是一个右端不超过 $X$、长度不增加的区间，因此该估计也控制上面的 $A$。通常分支为 $A\ll\exp(-c_3\log X/\log P)$；例外分支还有乘因子 $(1-\widetilde\beta)\log P$。原文第358页以有效距离下界(4.1)及 $T=P^6$ 代替非有效的西格尔输入，说明引理4.3的有效性。以上定理以原刊引理5.5及4.3为外引输入，不重证其零点密度或算术估计。即使把 $P=X^\theta$ 取为小固定正幂，通常分支的指数因子也只是可随 $\theta$ 缩小的常量，不能写成随 $X$ 趋零。例外分支必须保留额外乘因子，并与实际模型主项的正性间隙比较；本式本身不证明 $M_0(N)$ 的严格正下界。参看原刊第362页式(6.6)--(6.9)及第363页式(6.17)，其中原文的 $W$ 是各窗 $L^2$ 范数之和，不是这里的 $A$。
+
+\gbtheorem{mv-final-closure}{蒙哥马利–沃恩例外集参数的最终闭合}
+令 $X$ 充分大，$P=X^{6\delta}$，$\delta>0$ 为足够小的固定常数，沿用专题063的截断表示数与主次弧积分 $R_1(N),R_2(N)$。以下使用原刊 \cite{mv1975} 的外引估计：第356页式(3.2)、第357页引理4.1、第365页带波浪号的式(6.17)、第366页式(7.1)及其例外分支、第368页式(8.5)。由这些输入可得半区间例外数
+\[
+ \#\{X/2<N\le X:2\mid N,\ r(N)=0\}
+ \ll X P^{-1/3}(\log X)^{35}.
+\]
+\begin{proof}
+先由原刊次弧均方界
+\[
+ \sum_{N\le X}|R_2(N)|^2\ll X^3P^{-1}(\log X)^{35}
+\]
+排除 $|R_2(N)|>XP^{-1/3}$ 的整数，数目至多 $O(XP^{-1/3}(\log X)^{35})$。以下证明其余偶数中，除另一个可控集合外，$R_1(N)>XP^{-1/3}$。记 $H_N=N/\varphi(N)$。由经典局部乘积，
+$\mathfrak S(N)\asymp H_N$：二者的比值为 $C_2$ 乘以整除 $N$ 的奇素数上 $(p-1)^2/(p(p-2))$ 的乘积，介于 $C_2$ 和1之间。
+
+若没有例外特征，原刊式(6.17)、(7.1)给出主项 $N\mathfrak S(N)$，误差为 $O(H_N X e^{-c/\delta})$（较小的截断余项可吸收）。先选充分小的 $\delta$，再令 $X$ 增大，即得 $R_1(N)\gg H_N X$。
+
+若有例外本原实特征，记其导子为 $r\le P$、零点为 $\beta=1-d$，则原刊引理4.1给出
+\[
+ c_2r^{-1/2}(\log r)^{-2}\le d\le c_1/\log P .
+\]
+原刊第365页的例外主弧公式可写成
+\[
+\begin{aligned}
+ R_1(N)&=N\mathfrak S(N)+\widetilde{\mathfrak S}(N)I_\beta(N)\\
+ &\quad+O\left(H_N X\,\chi(N)^2\frac r{\varphi(r)^2}\right)\\
+ &\quad+O(X^{1+\delta}P^{-1}(N,r))\\
+ &\quad+O(H_N X\,d\log P\,e^{-c/\delta}),
+\end{aligned}
+\]
+其中 $I_\beta(N)=\sum_{P<j<N-P}(j(N-j))^{\beta-1}$。在此范围内 $j(N-j)\ge N$，所以 $0\le I_\beta(N)\le N^\beta$（空和为零）。第365页式(6.16)以及经典局部乘积给出当 $(N,r)=1$ 时
+$|\widetilde{\mathfrak S}(N)|\ll H_N r/\varphi(r)^2$。由零点距离的上下界可知 $r\to\infty$；又 $r/\varphi(r)^2=o(1)$，故此互素分支的额外主项和混合误差相对于 $H_N X$ 均趋零。其余误差可由充分小的 $\delta$ 控制，于是仍有 $R_1(N)\gg H_N X$。这里无须断言 $\widetilde{\mathfrak S}(N)$ 的绝对值对所有 $N$ 一致趋零，只需相对于 $H_N$ 的估计。
+
+对于 $(N,r)>1$，混合误差中 $\chi(N)=0$。排除 $(N,r)>P^{1/2}$ 的整数，数目至多
+\[
+ \sum_{\substack{a\mid r\\a>P^{1/2}}}\lfloor X/a\rfloor
+ \le XP^{-1/2}\tau(r)\ll XP^{-1/3}.
+\]
+最后一步取固定除数界 $\tau(r)\ll r^{1/6}$。对保留整数有
+$X^{1+\delta}P^{-1}(N,r)\le XP^{-1/3}$，此处使用 $X^\delta=P^{1/6}$。原刊式(8.5)给出
+\[
+ |\widetilde{\mathfrak S}(N)|\le\mathfrak S(N)
+ \prod_{\substack{p\mid r,\ p\nmid N\\p>3}}(p-2)^{-1}.
+\]
+若乘积非空，其值至多 $1/3$，故两主项之和至少 $(2/3)N\mathfrak S(N)$，足以吸收余项。若乘积为空，由二次本原特征导子的结构（奇素因子指数为1，2的指数至多3），有 $(N,r)\ge r/24$，从而 $r\le24P^{1/2}$。
+
+在最后这一分支，用 $1-e^{-u}\gg\min(1,u)$、$d\log P\le c_1$ 及 $\log N\asymp\log X\ge\log P$，得到
+\[
+ N-N^\beta=N(1-e^{-d\log N})\gg N d\log P.
+\]
+故两主项之和至少 $\mathfrak S(N)(N-N^\beta)\gg H_N X d\log P$。先令 $\delta$ 足够小，使含 $e^{-c/\delta}$ 的误差不超过此下界的一半，再使用有效零点距离下界及 $r\le24P^{1/2}$，得到
+\[
+ R_1(N)\ge c' XP^{-1/4}(\log P)^{-1}-C'XP^{-1/3}
+ >XP^{-1/3}
+\]
+对充分大的 $X$ 成立，因为 $P^{1/12}/\log P\to\infty$。对所有未排除偶数，$R_1(N)>|R_2(N)|$ 蕴涵截断表示数严格为正，故存在真实素数表示。合并两个排除集合即得结论。
+
+最后 $XP^{-1/3}=X^{1-2\delta}$，固定 $\delta$ 后吸收对数幂，并按二进尺度求和，得到 $E(X)\ll X^{1-\delta}$。若要获得原刊定理1不带隐常数的形式，可先在半区间使用较强指数，再适当缩小最终指数。所有有效性结论依赖外引估计的有效常数，不在这里给出具体数值阈值。
+\end{proof}
+\noindent 此处为原刊第8节（第367--368页）的独立参数归约，采用前一引理的短区间预算解释式(7.1)的余项来源。第364--365页的广义算术系数及引理4.1、4.3仍属于外引；没有以待证二元猜想为输入。原刊第368--369页第9节的定理2另行讨论无哥德巴赫数的区间长度，并在引理9.2区分 RH 条件式(9.2)与无条件式(9.3)，不能把前者的误差界当成无条件结论。本书在此只闭合定理1的参数接口，不重证定理2。
+
+\gblemma{repulsion-tail-budget}{零点排斥与指数尾和的条件归约}
+设有限零点族去掉一个可能的例外实零点后，令 $u_\rho=(1-\Re\rho)\log X$。假设统一计数满足 $\#\{u_\rho\le v\}\le Ce^{\kappa v}$（$0\le\kappa<1$），又假设排斥估计给出 $u_\rho\ge c\log(1/\lambda)$，其中 $0<\lambda<1,c>0$。则
+\[
+\sum_\rho X^{\Re\rho-1}
+\le\frac{C}{1-\kappa}\lambda^{c(1-\kappa)}.
+\]
+\begin{proof}
+在引理~\gbauxref{zero-density-weighted-tail} 中令 $h=c\log(1/\lambda)$ 即得。若把例外零点加入求和，需另加其权，不能把该项计入排斥界。此处只给出条件推导；具体德乌林–海尔布隆定理的导子、高度、常数以及零点密度指数均必须独立核验，尤其计数指数若不小于1就不能使用本式。综述 \cite{bg2026} 第5.1节命题5.2与第8节式(8.2) 对例外零点分别处理，不能简单省略这一分支。
+\end{proof}
+
+\gbtheorem{zero-pair-budget}{有限零点对贡献的定量账本}
+设 $N\in[X/2,X]$ 为偶数，有限多重集 $\mathcal Z$ 中每项为 $(z,\chi)$，满足 $1-H/\log X\le\Re z\le1$，$X\ge e^{2H}$、$X>2$。定义
+\[
+Z(N)=\sum_{(z,\chi)\in\mathcal Z}N^{\Re z-1}.
+\]
+则完整双和
+\[
+\left|\sum_{\mathcal Z^2}\mathfrak S(\chi,\xi;N)
+ B(z,w)N^{z+w-1}\right|
+\le (1+O_H(1/\log X))N\mathfrak S(N) Z(N)^2.
+\]
+\begin{proof}
+逐项应用定理~\gbauxref{generalized-series-domination} 和引理~\gbauxref{beta-uniform-near-one}，取绝对值后乘法分离；有限双和的权重和为 $Z(N)^2$。如果只对某一子集的零点有足够小的总权，也可对相应子双和采用两集合权重乘积。实际主弧显式公式尚须证明有限双和之外的全部余项及混合项，并独立控制 $Z(N)$ 或利用导子稀疏性降低求和。综述 \cite{bg2026} 定理6.3及式(6.7)--(6.8) 是相关外引背景；本引理不是其显式公式的独立证明，也不假定无例外零点。
+\end{proof}
+
+
+\gbtheorem{twisted-local-factorization}{广义奇异级数的有限局部因子分解}
+沿用定理~\gbauxref{generalized-series-domination}，记 $L=[r_1,r_2]$。对 $p^a\Vert L$，将两特征按中国剩余定理分解为局部特征 $\chi_{i,p}$，提升至模 $p^a$ 的单位群（导子指数为0时取平凡特征）。令
+\[
+W_p(N)=\{x\bmod p^a:p\nmid x(N-x)\},\qquad
+A_p(N)=\frac{\sum_{x\in W_p(N)}
+\chi_{1,p}(x)\chi_{2,p}(N-x)}{|W_p(N)|}.
+\]
+则对正偶数 $N$，
+\[
+\mathfrak S(\chi_1,\chi_2;N)=\mathfrak S(N)
+\prod_{p\mid L}A_p(N),\qquad |A_p(N)|\le1.
+\]
+\begin{proof}
+取 $M=Lj!$。有限计数 $K_M(N)$ 及其无权对应式均按素数幂分解。若 $p\nmid L$，两局部特征平凡，因子比值为1。若 $p^a\Vert L$、$p^b\Vert M$，每个允许模 $p^a$ 类有 $p^{b-a}$ 个提升，特征值在纤维上恒定；故带权与无权的局部比值恰为 $A_p(N)$，与 $b$ 无关。由于 $N$ 偶，模2有允许类；对奇素数至多排除两个类，所以分母始终为正。由定理~\gbauxref{generalized-series-domination} 的绝对收敛取极限得到公式。每个平均值的模不超过1；若 $L=1$，空积为1。
+\end{proof}
+
+\gblemma{conductor-local-vanishing}{不等局部导子指数时的消失}
+设 $p^a\Vert L$，$a\ge2$。若两局部特征的导子指数不相等，则 $A_p(N)=0$。若 $p^a\mid N$，则无论 $a\ge1$，均有
+\[
+A_p(N)=\chi_{2,p}(-1)\,
+\mathbf1_{\chi_{1,p}\chi_{2,p}=1}.
+\]
+\begin{proof}
+不妨第一局部特征本原模 $p^a$，第二局部特征的导子整除 $p^{a-1}$。将 $W_p(N)$ 按模 $p^{a-1}$ 分组。每个允许类的所有 $p$ 个提升均允许，第二特征值恒定。第一特征在这些提升上的和为0：提升为单位群约化核的陪集，核上特征非平凡，有限群特征正交即给出消失。交换两端可处理另一种情形。若 $p^a\mid N$，则 $W_p(N)$ 恰为全部单位类，$\chi_{2,p}(N-x)=\chi_{2,p}(-1)\chi_{2,p}(x)$；对乘积特征求平均即得第二式。注意第二式的乘积没有共轭，其单位群平凡性等价于两特征互为共轭。
+\end{proof}
+
+\gbtheorem{mixed-character-bound}{单一非主本原特征的混合项精确界}
+令 $\chi$ 为模 $r>1$ 的本原特征，$1$ 表示模1平凡特征。若 $r$ 非平方自由，或 $(r,N)>1$，则 $\mathfrak S(1,\chi;N)=0$。其余情形 $r$ 为奇平方自由数，且
+\[
+\frac{\mathfrak S(1,\chi;N)}{\mathfrak S(N)}
+=\prod_{p\mid r}\frac{-\chi_p(N)}{p-2}.
+\]
+特别地，
+\[
+|\mathfrak S(1,\chi;N)|
+\le C_2^{-1}\mathfrak S(N)\frac r{\varphi(r)^2}.
+\]
+\begin{proof}
+由引理~\gbauxref{conductor-local-vanishing}，若有 $p^a\Vert r$、$a\ge2$，局部平均为0。若 $r$ 平方自由，本原性排除模2非平凡因子，故 $r$ 奇。对 $p\mid r$，将 $y=N-x$ 代入局部和。若 $p\mid N$，和遍历全单位群，非平凡特征和为0。否则恰排除单位类 $N$，分母为 $p-2$，分子为 $-\chi_p(N)$。定理~\gbauxref{twisted-local-factorization} 给出精确乘积。最后
+\[
+\prod_{p\mid r}\frac1{p-2}
+=\frac r{\varphi(r)^2}
+\prod_{p\mid r}\frac{(p-1)^2}{p(p-2)}
+\le C_2^{-1}\frac r{\varphi(r)^2}.
+\]
+交换变量 $x,N-x$ 可得相反顺序的同一结论。这里的界与综述 \cite{bg2026} 第8节式(8.1)一致，并给出独立常数。
+\end{proof}
+
+\gblemma{real-character-diagonal}{实特征对角项的精确符号}
+设 $\chi$ 为模 $r>1$ 的本原实特征。若 $r\mid N$、$N$ 为正偶数，则
+\[
+\mathfrak S(\chi,\chi;N)=\chi(-1)\mathfrak S(N),
+\qquad \mathfrak S(1,\chi;N)=0.
+\]
+\begin{proof}
+对每个 $p^a\Vert r$ 使用引理~\gbauxref{conductor-local-vanishing} 的第二式；实特征在单位群取 $\pm1$，平方为平凡特征。乘上各局部值 $\chi_p(-1)$ 即得第一式。第二式也可直接使用定理~\gbauxref{mixed-character-bound}，因为 $r>1$ 且 $r\mid N$。若 $r\nmid N$，不得直接使用这个符号公式。
+\end{proof}
+
+\gblemma{exceptional-model-sign}{例外实零点的连续主项抵消尺度}
+设 $0<d\le1/2$、$\beta=1-d$，$N>1$，记
+\[
+J_d(N)=B(1-d,1-d)N^{-2d}.
+\]
+存在绝对常数 $C>0$，使
+\[
+e^{-2d\log N}\le J_d(N)\le e^{-2d\log N+Cd}.
+\]
+因此当 $\log N\ge C$ 且 $d\log N\le1$ 时，
+\[
+1-J_d(N)\asymp d\log N,\qquad
+1+J_d(N)\ge1.
+\]
+\begin{proof}
+欧拉积分给出 $B(1-d,1-d)=\int_0^1[u(1-u)]^{-d}du\ge1$。令 $v=-\log(u(1-u))$，由 $e^{dv}-1\le dv e^{v/2}$ 及端点可积性，得 $B(1-d,1-d)\le1+Cd\le e^{Cd}$。当 $\log N\ge C$，上界进一步不超过 $e^{-d\log N}$。对 $0\le t\le2$，$1-e^{-t}$ 与 $t$ 同阶，所以 $1-e^{-d\log N}\le1-J_d(N)\le1-e^{-2d\log N}$ 给出结论。$J_d>0$ 使另一式显然。
+\end{proof}
+\noindent 在引理~\gbauxref{real-character-diagonal} 的条件下，极点与该实零点组成的连续主项为 $N\mathfrak S(N)(1+\chi(-1)J_d(N))$。负号时仅有 $d\log N$ 级的相对间隙，因而一般 $o(1)$ 相对误差不足以推出正性；必须逐项比较误差与这个间隙，不能由此排除例外零点。
+
+\gblemma{exceptional-gap-discrete}{例外零点抵消间隙的离散与连续比较}
+设整数 $N\ge4$，$0<d\le1/2$，记 $\lambda=d\log N$、$g=\min(1,\lambda)$。定义
+\[
+G_{\rm d}(N,d)=\sum_{n=1}^{N-1}\{1-[n(N-n)]^{-d}\},
+\qquad
+G_{\rm c}(N,d)=N(1-J_d(N)),
+\]
+其中 $J_d(N)$ 如引理~\gbauxref{exceptional-model-sign}。存在绝对常数 $c,C>0$，使
+\[
+cNg\le G_{\rm d}(N,d)\le CNg,\qquad
+|G_{\rm d}(N,d)-G_{\rm c}(N,d)|\le Cg.
+\]
+特别地，对充分大的 $N$，$G_{\rm c}(N,d)\asymp Ng$ 一致成立于全部 $0<d\le1/2$。
+\begin{proof}
+对 $1\le n\le N-1$，有 $N-1\le n(N-n)\le N^2/4$，而 $\log(N-1)\ge\frac12\log N$。故每项夹在 $1-e^{-\lambda/2}$ 与 $1-e^{-2\lambda}$ 之间。由 $1-e^{-u}\asymp\min(1,u)$（$u\ge0$）得到第一组界。
+
+为避免分别估计两个主项，直接令 $f(t)=1-[t(N-t)]^{-d}$，$0<t<N$。在 $[1,N-1]$ 上，$f$ 非负且不超过 $2g$，先单调递增后单调递减，故总变差不超过 $4g$。由逐单位区间的积分与左端值之差不超过该区间变差，得到
+\[
+\left|\sum_{n=1}^{N-1}f(n)-\int_1^{N-1}f(t)\,dt\right|\le6g.
+\]
+余下两端利用对称性只需处理 $0<t<1$。写 $u=\log(t(N-t))$，则
+$|1-e^{-du}|\le d|u|\max(1,e^{-du})$。
+由于 $N-t\ge3$、$d\le1/2$，有
+$\max(1,e^{-du})\le t^{-1/2}$，且 $|u|\le|\log t|+\log N$。积分得到 $O(d(1+\log N))=O(\lambda)$。另由 $|f(t)|\le1+t^{-1/2}$ 得到绝对常数上界；二者取较小值即为 $O(g)$。最后，变量代换 $t=Nv$ 及贝塔积分给出 $\int_0^N f(t)\,dt=G_{\rm c}(N,d)$，合并即得。第一组界及 $O(g)$ 的差给出连续模型的一致正性。
+\end{proof}
+\noindent 当实本原特征 $\chi$ 满足 $r\mid N$ 且 $\chi(-1)=-1$ 时，引理~\gbauxref{real-character-diagonal} 表明上述两项模型恰对应极点和该实零点的抵消（离散极点项为 $N-1$，连续极点项为 $N$）。应当比较抵消后的整体误差，而非分别用不含 $d$ 的误差控制两个大项。本引理不适用于未经核实的混合特征符号，也不控制真实素数指数和的解析余项。
+
+\gbtheorem{exceptional-general-sign-kernel}{一般实本原特征的符号核与统一正性间隙}
+设 $\chi$ 为模 $r>1$ 的本原实特征，$N\ge16$ 为偶数，$0<d\le1/2$，$g=\min(1,d\log N)$。令
+\[
+W_r=\{x\bmod r:(x(N-x),r)=1\},
+\]
+\[
+P_{st}=\frac{\#\{x\in W_r:\chi(x)=s,\ \chi(N-x)=t\}}{|W_r|}
+\quad(s,t\in\{1,-1\}).
+\]
+记 $k(s,t)=\mathbf1_{s=1}+\mathbf1_{t=1}$，以及
+$h=\sum_{s,t}P_{st}g^{k(s,t)}$。定义
+\[
+K_{st}(u)=(1-su^{-d})(1-t(N-u)^{-d}),\qquad 0<u<N.
+\]
+则对充分大的 $N$，一致于 $r,\chi,d$，
+\[
+\begin{aligned}
+D_\chi&=\sum_{s,t}P_{st}\sum_{n=1}^{N-1}K_{st}(n)\asymp Nh,\\
+C_\chi&=\sum_{s,t}P_{st}\int_0^N K_{st}(u)\,du\asymp Nh,\\
+|D_\chi-C_\chi|&\ll h,\qquad g^2\le h\le1.
+\end{aligned}
+\]
+其中连续模型精确等于
+\[
+C_\chi=N\left(1-\frac{2A N^{-d}}{1-d}+B J_d(N)\right),
+\quad
+A=\frac{\mathfrak S(1,\chi;N)}{\mathfrak S(N)},\quad
+B=\frac{\mathfrak S(\chi,\chi;N)}{\mathfrak S(N)}.
+\]
+\begin{proof}
+因 $N$ 偶，每个素数幂上的允许类数为正，故 $W_r$ 非空。按中国剩余定理及定理~\gbauxref{twisted-local-factorization}，$A$ 与 $B$ 分别为 $W_r$ 上 $\chi(x)$ 与 $\chi(x)\chi(N-x)$ 的均值；交换 $x,N-x$ 可知两个边际均值相同。展开核并使用引理~\gbauxref{beta-zero-integral}，即得连续模型公式，其中 $J_d(N)$ 见引理~\gbauxref{exceptional-model-sign}。所有 $P_{st}$ 非负且总和为1。由符号指标函数 $(1+s\chi(x))/2$ 的乘积还可直接得到
+\[
+P_{st}=\frac{1+(s+t)A+stB}{4}.
+\]
+该式允许用已计算的两个广义奇异级数比值恢复全部符号比例。
+
+先固定符号 $s,t$。在整数区间 $1\le n\le N-1$ 上，每个正号因子 $1-n^{-d}$ 位于 $[0,g]$，每个负号因子 $1+n^{-d}$ 位于 $[1,2]$；另一因子同理。在 $N/4\le n\le3N/4$ 内，$\log n,\log(N-n)\ge(\log N)/2$，故正号因子至少为 $1-e^{-d\log N/2}\gg g$。该区间含 $\gg N$ 个整数，故离散和上下界均为 $Ng^{k(s,t)}$ 的常数倍。
+
+在 $[1,N-1]$ 上，每个因子单调，正号因子的上确界及总变差均不超过 $g$，负号因子的上确界及总变差均不超过2。由乘积变差不等式，核的上确界及总变差均为 $O(g^{k(s,t)})$。逐单位区间比较和与积分，连同末端孤立项，误差为 $O(g^{k(s,t)})$。
+
+对端点 $0<u<1$，第一因子若为正号，其绝对值不超过 $d|\log u|u^{-1/2}$；若为负号，则不超过 $1+u^{-1/2}$。第二因子因 $1<N-u<N$，正号时不超过 $g$，负号时不超过2。利用 $\int_0^1|\log u|u^{-1/2}du<\infty$ 及 $d\ll g$，该端点积分绝对值为 $O(g^{k(s,t)})$；另一端点交换两个因子即可。故连续和离散的差保持对应符号的全部小量。对四种符号以 $P_{st}$ 作非负加权，得到全部结论。$g^2\le h\le1$ 来自 $0<g\le1$ 和 $k\in\{0,1,2\}$。
+\end{proof}
+\noindent 特别地，若 $r\mid N$，则 $A=0$、$B=\chi(-1)$，奇特征时两个符号相反且 $h=g$，与引理~\gbauxref{exceptional-gap-discrete} 一致。若 $r=3$、$\chi$ 为非主特征且 $N\equiv2\bmod3$，唯一允许类为 $x=1$，两符号均为正，故 $h=g^2$；这表明不加条件时不能用一阶间隙替代二阶间隙。这个有限算术例子只说明符号核的尺度，并不假定模3的特征实际存在例外零点。这里使用的是完整极点与单实零点模型（两个混合项系数均为负1），而不是任意改变混合项符号的双和。
+
+\gblemma{exceptional-real-zero-linear-gap}{真实实零点情形的一阶统一间隙}
+沿用定理~\gbauxref{exceptional-general-sign-kernel} 的记号。若 $r\ne3$，则
+\[
+P_{++}\le\frac23,\qquad h\ge\frac{g}{3}.
+\]
+尤其当 $\beta=1-d$ 是 $L(s,\chi)$ 的真实实零点且 $1/2\le\beta<1$ 时，上述界总成立，因而 $D_\chi,C_\chi\gg Ng$，且 $|D_\chi-C_\chi|\ll h$；不要求 $h$ 与 $g$ 同阶。
+\begin{proof}
+由定理~\gbauxref{mixed-character-bound}，若 $r$ 非平方自由或 $(r,N)>1$，则边际均值 $A=0$。其余情形 $r$ 是奇平方自由数；若 $r>1$ 且 $r\ne3$，它至少含一个 $p\ge5$，故
+\[
+|A|=\prod_{p\mid r}\frac1{p-2}\le\frac13.
+\]
+由非负符号比例，$P_{++}\le P_{++}+P_{+-}=(1+A)/2\le2/3$。除 $(+,+)$ 外的三类权重均不小于 $g$，故 $h\ge (1-P_{++})g\ge g/3$。这里并不要求 $r\mid N$，也不假定局部符号相互独立。
+
+剩下的 $r=3$ 只有一个非主本原实特征 $\chi_3$。对复数 $s$ 满足 $\Re s>0$，有
+\[
+L(s,\chi_3)=\sum_{j=0}^\infty
+\bigl((3j+1)^{-s}-(3j+2)^{-s}\bigr).
+\]
+确实，每个括号等于 $s\int_{3j+1}^{3j+2}t^{-s-1}dt$；在 $\Re s>0$ 的任意紧子集上一致绝对可和，因此定义全纯函数。在 $\Re s>1$ 与狄利克雷级数相等，恒等定理将等式延拓至 $\Re s>0$。对实数 $s>0$ 每个括号严格正，故 $L(s,\chi_3)>0$。于是导子3不可能产生所述实零点。定义与解析延拓可对照 NIST DLMF 第25.15节式(25.15.1)，\url{https://dlmf.nist.gov/25.15.E1}；这里的正性由配对级数独立证明。
+
+结合定理~\gbauxref{exceptional-general-sign-kernel} 即得结论。注意 $h$ 可能比 $g$ 大，不能把 $O(h)$ 的离散化误差普遍改写成 $O(g)$；但相对于主项 $Nh$ 仍有 $O(1/N)$ 的节省。
+\end{proof}
+\noindent 模3的二阶抵消仍是有效的形式核反例，但不是实际实零点分支。这个区分排除了不必要的二阶解析误差要求，并未排除其他导子的例外实零点。
+
+\gblemma{large-conductor-exception-count}{有限导子集合导致的整除异常计数}
+设 $\mathcal R$ 是有限正整数集合，$C$ 为固定正整数。若每个 $r\in\mathcal R$ 满足 $r\ge Y>0$，则
+\[
+\#\{1\le N\le X:\exists r\in\mathcal R,\ r\mid CN\}
+\le |\mathcal R|\,CX/Y.
+\]
+\begin{proof}
+对固定 $r$，条件等价于 $r/(r,C)\mid N$，故计数为 $\lfloor X(r,C)/r\rfloor\le CX/Y$。对集合取并集上界。若只取偶数，计数不增加。
+\end{proof}
+\noindent 综述 \cite{bg2026} 式(6.5)--(6.6) 的导子稀疏性定理还需独立控制不满足整除条件的广义级数及乘积特征的导子；这里仅给出从整除条件到异常数的有限计数，不将该深层定理视为本书已经重证。
+
+
+
+\gblemma{prime-power-jacobi}{素数幂雅可比和的精确模长}
+设 $q=p^a$，$\chi_1,\chi_2$ 均为模 $q$ 的本原特征，$\psi=\chi_1\chi_2$ 的导子为 $p^b$（$b=0$ 表示平凡特征）。记
+\[
+J_N=\sum_{x\bmod q}\chi_1(x)\chi_2(N-x),
+\]
+特征均在非单位处取零。若 $b\ge1$，则
+\[
+|J_N|=\begin{cases}
+p^{a-b/2},&v_p(N)=a-b,\\
+0,&v_p(N)\ne a-b.
+\end{cases}
+\]
+若 $b=0$，则 $J_N=\chi_2(-1)c_q(N)$。
+\begin{proof}
+对 $J_N$ 作有限加法傅里叶反演，由引理~\gbauxref{primitive-gauss}，
+\[
+J_N=\frac{\tau(\chi_1)\tau(\chi_2)}q
+\sum_{u\bmod q,\ (u,q)=1}\overline{\psi(u)}e(-uN/q).
+\]
+若 $b\ge1$，按 $u$ 模 $p^b$ 分组。每个单位类的提升所产生的几何级数在 $p^{a-b}\nmid N$ 时为零；否则和等于 $p^{a-b}$ 乘模 $p^b$ 的本原高斯和，其频率为 $-N/p^{a-b}$。该和在频率非互素时消失，互素时模长为 $p^{b/2}$。前面的两高斯因子之积除以 $q$ 模长为1，故得到第一式。若 $b=0$，内和为 $c_q(N)$；此时 $\chi_2=\overline{\chi_1}$，利用 $\overline{\tau(\chi_1)}=\chi_1(-1)\tau(\overline{\chi_1})$ 及 $|\tau(\chi_1)|^2=q$ 即得第二式。$N=0$ 时将其赋值 $v_p(0)=+\infty$。
+\end{proof}
+\noindent 参见 Ostergaard--Pigno--Pinner \cite{opp2017} 第229页定理1.1，特别是 $k=2$ 的模长和导子条件。这里的两特征均本原，独立傅里叶证明也覆盖乘积导子指数为0或1的边界，不声称重证原文的全部相位公式。
+
+\gbtheorem{product-conductor-relative}{乘积特征导子的相对支配}
+采用定理~\gbauxref{twisted-local-factorization} 的直接卷积约定，记 $\psi=\chi_1\chi_2$ 为模 $L$ 的乘积特征，$D$ 为其本原导子。对每个固定 $0<\epsilon<1/2$，
+\[
+|\mathfrak S(\chi_1,\chi_2;N)|
+\ll_\epsilon \mathfrak S(N)D^{-1/2+\epsilon}.
+\]
+\begin{proof}
+若某个 $p^a\Vert L$、$a\ge2$ 上两导子指数不同，整个级数由引理~\gbauxref{conductor-local-vanishing} 消失。其余非零情形，设 $p^b\Vert D$、$b\ge1$。若两局部特征均本原模 $p^a$，由引理~\gbauxref{prime-power-jacobi} 及 $|W_p(N)|=p^{a-1}(p-1)$ 或 $p^{a-1}(p-2)$，得到 $|A_p(N)|\le 3p^{-b/2}$，其中 $p=2$ 时用 $N$ 偶，分母为 $2^{a-1}$。若 $a=1$ 且一方平凡，$p$ 必为奇素数，由混合项局部公式 $|A_p(N)|\le 1/(p-2)\le 3p^{-1/2}$。对 $p\nmid D$ 使用 $|A_p(N)|\le1$。故乘积不超过 $3^{\omega(D)}D^{-1/2}$，其中 $\omega$ 为不同素因子数。对 $p$ 足够大有 $3\le p^\epsilon$，有限小素数的额外因子吸入常数，得到所述一致相对界。这里没有假定导子固定。
+\end{proof}
+\noindent 综述 \cite{bg2026} 第6.2节式(6.3)--(6.6) 使用其自身的高斯和与特征约定。平茨原始预印本 \cite{pintzPartI} 第18--19页主引理1与1'明确区分和与差的问题；和问题用乘积，差问题用带共轭的乘积。本文的 $D$ 是明确由直接卷积 $\chi_1(x)\chi_2(N-x)$ 定义的乘积导子，不能未经逐项转换就与原文导子等同。本式仅为相对上界，不是该文式(6.5) 的绝对小量定理。
+
+\gbtheorem{twisted-tail-uniform}{广义级数按导子尺度的统一截断尾界}
+沿用引理~\gbauxref{twisted-local-finite} 的 $b_q(N)$。对 $Q\ge L$ 及 $0<\epsilon<1$，
+\[
+\sum_{q>Q,\ L\mid q}|b_q(N)|
+\ll_\epsilon \mathfrak S(N)\tau(N)(Q/L)^{-1+\epsilon}.
+\]
+\begin{proof}
+由定理~\gbauxref{generalized-series-domination} 的支集论证，非零项只能在 $q=Lt$、$t$ 平方自由且 $(L,t)=1$ 处出现。对这样的 $t$，有限模数计数的中国剩余定理给出
+$K_{Lt}(N)=K_L(N)\prod_{p\mid t}(1+c_p(N)/(p-1)^2)$。
+由引理~\gbauxref{twisted-local-finite}，左边等于 $\sum_{d\mid t}b_{Ld}(N)$，且 $b_L=K_L$；在有限除数偏序上反演即得
+\[
+b_{Lt}(N)=b_L(N)\frac{\mu(t)^2c_t(N)}{\varphi(t)^2}.
+\]
+由有限带权计数的绝对值上界，$|b_L|\le\prod_{p\mid L}F_p(N)$。正偶数的遗漏局部乘积至少 $C_2>0$（每个奇素数因子不小于其基础因子，模2因子为2），故 $|b_L|\le C_2^{-1}\mathfrak S(N)$。对 $t>Q/L$ 使用定理~\gbauxref{ramanujan-divisor-tail}，得到结论。隐常数不依赖 $L$；但若 $Q/L$ 不增长，不能据此宣称尾项很小，尤其 $Q<L$ 时没有截入任何项。
+\end{proof}
+
+\gblemma{discrete-beta-error}{离散复幂卷积到连续贝塔模型的误差}
+设整数 $N\ge4$，固定 $0<\sigma\le1$，复参数 $z,w$ 满足 $\sigma\le a=\Re z\le1$、$\sigma\le b=\Re w\le1$。则
+\[
+\begin{aligned}
+&\left|\sum_{n=1}^{N-1}n^{z-1}(N-n)^{w-1}
+ -N^{z+w-1}B(z,w)\right|\\
+&\quad\ll_\sigma(1+|z|+|w|)(1+\log N)
+ (N^{a-1}+N^{b-1}).
+\end{aligned}
+\]
+\begin{proof}
+令 $f(t)=t^{z-1}(N-t)^{w-1}$，实变量幂使用实对数。由引理~\gbauxref{beta-zero-integral}，连续项为 $\int_0^N f(t)dt$。两端长度1的积分分别为 $O_\sigma(N^{b-1})$、$O_\sigma(N^{a-1})$，因为 $a,b\ge\sigma>0$；孤立末项 $f(N-1)$ 也满足相同类型界。对每个 $1\le n\le N-2$，基本微积分给出 $|f(n)-\int_n^{n+1}f(t)dt|\le\int_n^{n+1}|f'(t)|dt$。在 $[1,N/2]$ 上，
+\[
+|f'(t)|\ll |z-1|N^{b-1}t^{a-2}
+ +|w-1|N^{b-2}t^{a-1}.
+\]
+因 $a\le1$，第一项积分至多 $O(|z-1|N^{b-1}\log N)$；第二项利用 $a\ge\sigma$ 为 $O_\sigma(|w-1|N^{a+b-2})$，且 $N^{a+b-2}\le N^{b-1}$。另一半区间交换 $a,b$ 与 $z,w$。合并全部误差即得。若 $z,w$ 的虚部受固定常数限制，则该界至多为对数级；若高度增长，必须保留参数因子。这只是单个离散幂权卷积的误差，不是完整显式公式中所有零点和的截断误差。
+\end{proof}
+
+
+
+\gblemma{absolute-coefficient-budget}{广义级数绝对系数和的统一控制}
+沿用前述记号，设 $A=\sum_{L\mid q}|b_q(N)|$。则
+\[
+A\le B_0|\mathfrak S(\chi_1,\chi_2;N)|,\qquad
+B_0=\prod_{p>2}\left(1+\frac{2}{p(p-2)}\right)<\infty.
+\]
+\begin{proof}
+由定理~\gbauxref{twisted-tail-uniform} 证明中的精确系数分解，绝对系数和为
+$|b_L|\prod_{p\nmid L}(1+|c_p(N)|/(p-1)^2)$。
+广义级数的模长等于 $|b_L|\prod_{p\nmid L}(1+c_p(N)/(p-1)^2)$，因 $N$ 偶，各因子为正。若 $b_L=0$，两边均为0。若 $p\mid N$，比值为1；否则 $p>2$，$c_p(N)=-1$，比值为 $1+2/(p(p-2))$。其对数之和收敛，由逐因子比较即得常数 $B_0$。特别地，此界允许导子随 $N$ 改变，不要求先固定特征。
+\end{proof}
+\noindent 该结果对应平茨 \cite{pintzPartI} 预印本第19页式(7.7) 的绝对系数预算，并由本书已有的局部乘积独立导出。
+
+
+\gbtheorem{twisted-simultaneous-tail}{全部导子共用的广义奇异级数均方尾界}
+对实数 $T\ge1$ 及正整数 $N$ 定义非负函数
+\[
+U_T(N)=\sum_{t>T}\frac{\mu(t)^2|c_t(N)|}{\varphi(t)^2}.
+\]
+则对正整数 $X$，
+\[
+\sum_{N\le X}U_T(N)^2\ll X/T.
+\]
+对正偶数 $N$、任意本原特征对及其导子最小公倍数 $L$，设 $Q\ge LT$，则
+\[
+\sum_{\substack{q>Q\\L\mid q}}|b_q(N)|
+\le C_2^{-1}|\mathfrak S(\chi_1,\chi_2;N)|\,U_T(N).
+\]
+因此对任意 $\delta>0$，存在一个只依赖 $X,T,\delta$ 的偶数异常集合，基数为 $O(X/(T\delta^2))$；在其外，对所有本原特征对及所有 $Q\ge LT$ 同时有
+\[
+\sum_{\substack{q>Q\\L\mid q}}|b_q(N)|
+\le\delta|\mathfrak S(\chi_1,\chi_2;N)|.
+\]
+\begin{proof}
+先将 $U_T$ 的上端截断为有限实数 $Z$。由闵可夫斯基不等式和引理~\gbauxref{ramanujan-finite-norm}，
+\[
+\begin{aligned}
+\left(\sum_{N\le X}
+\left(\sum_{T<t\le Z}
+\frac{\mu(t)^2|c_t(N)|}{\varphi(t)^2}\right)^2\right)^{1/2}
+&\le\sqrt X\sum_{t>T}\varphi(t)^{-3/2}\\
+&\ll\sqrt{X/T},
+\end{aligned}
+\]
+末步用引理~\gbauxref{totient-three-halves-average}。所有内部和非负，且每个正整数处绝对收敛（\topicref{025}）；故取 $Z\to\infty$ 后仍成立。注意这里对每项取绝对值后才求和，强于直接估计带符号级数尾的均方。
+
+由定理~\gbauxref{twisted-tail-uniform} 中的精确系数分解，非零项仅可能为 $q=Lt$，$(L,t)=1$，且
+$b_{Lt}(N)=b_L(N)\mu(t)^2c_t(N)/\varphi(t)^2$。
+另一方面绝对收敛乘积给出
+\[
+\mathfrak S(\chi_1,\chi_2;N)=
+b_L(N)\prod_{p\nmid L}\left(1+\frac{c_p(N)}{(p-1)^2}\right).
+\]
+对于偶数 $N$，所有局部因子严格正，且遗漏乘积至少为 $C_2$：每个奇素数因子不小于 $1-(p-1)^{-2}$，模2若出现则因子为2。于是
+$|b_L(N)|\le C_2^{-1}|\mathfrak S(\chi_1,\chi_2;N)|$；若级数为零，则 $b_L=0$，所有系数亦为零，无须除以零。由 $Q/L\ge T$ 和非负性，舍去 $(L,t)=1$ 的限制即得第二式。
+
+取公共异常集合
+$\mathcal E=\{2\mid N,\ 1\le N\le X:U_T(N)>C_2\delta\}$。
+由第一式，$|\mathcal E|\ll X/(T\delta^2)$。对不在 $\mathcal E$ 内的偶数代入第二式，所述结论同时成立于全部导子和全部允许的截断值，因为 $\mathcal E$ 的定义没有使用特征或导子。若 $T$ 不增长，则不保证异常比例趋零；若 $Q<L$，原截断未包含任何非零项，亦不适用。
+\end{proof}
+\noindent 平茨 \cite{pintzPartI} 第19--20页式(7.7)、(7.14)--(7.15) 给出系数分解及绝对系数总和的支配。本定理另行控制截断尾的公共均方包络；它不是对原文显式公式中所有零点误差的估计。特别地，共用异常集合不会消除零点对数目和权重在累加时造成的损失，也不提供逐点正性。
+
+
+\gblemma{conductor-valuation-support}{乘积导子与剩余整除因子的支集}
+设 $M=L/(L,N)$、$D=\operatorname{cond}(\chi_1\chi_2)$。若广义级数非零，则 $D\mid M$，$M/D$ 平方自由且与 $D$ 互素。并且
+\[
+|\mathfrak S(\chi_1,\chi_2;N)|
+\le \mathfrak S(N)3^{\omega(M)}M^{-1/2}.
+\]
+\begin{proof}
+逐个 $p^a\Vert L$ 考察，设 $b=v_p(D)$、$u=v_p(M)=\max(a-v_p(N),0)$。若 $a\ge2$ 且两局部导子不同，已知全级数为零。若两局部特征均本原，使用引理~\gbauxref{prime-power-jacobi}：当 $b>0$ 时，非零要求 $v_p(N)=a-b$，即 $u=b$，且 $|A_p|\le3p^{-u/2}$；当 $b=0$ 时，拉马努金和非零要求 $v_p(N)\ge a-1$，故 $u=0$ 或1。若 $u=0$，使用 $|A_p|\le1$；若 $u=1$，分子模长为 $p^{a-1}$，奇素数的分母至少 $p^{a-1}(p-2)$，所以 $|A_p|\le3p^{-1/2}$；模2因 $N$ 偶，分母为 $2^{a-1}$，亦满足同一界。最后若 $a=1$ 且一方平凡，混合项公式说明 $p$ 为奇素数、$p\nmid N$，此时 $u=b=1$ 且 $|A_p|\le3p^{-1/2}$。故逐素数指数的差 $u-b$ 为0或1，且仅在 $b=0$ 时可能为1。乘积给出结论。$L=1$ 时 $D=M=1$，等式边界成立。
+\end{proof}
+
+\gbtheorem{conductor-relative-sparsity}{相对阈值下的导子稀疏性与绝对小量}
+对任意固定 $0<\epsilon<1/2$，
+\[
+|\mathfrak S(\chi_1,\chi_2;N)|\ll_\epsilon
+\mathfrak S(N)M^{-1/2+\epsilon},\qquad M=L/(L,N).
+\]
+特别地，对于固定 $\eta>0$，若广义级数模长至少 $\eta\mathfrak S(N)$，则 $M\le K_\eta$，且 $D\mid M$。对 $0<\vartheta<1$、$L\ge X^\vartheta$、$N\le X$，令 $\mathcal B=\{N:M\le X^{\vartheta/2}\}$，则
+\[
+|\mathcal B|\le X^{1-\vartheta/2}\tau(L).
+\]
+若再有 $L\le X^c$（$c>0$ 固定），则除 $\mathcal B$ 外，
+\[
+|\mathfrak S(\chi_1,\chi_2;N)|\ll_{\vartheta} X^{-\vartheta/8}.
+\]
+\begin{proof}
+引理~\gbauxref{conductor-valuation-support} 的 $3^{\omega(M)}$ 可由 $O_\epsilon(M^\epsilon)$ 控制，零值情形无需支集条件。固定阈值时取 $\epsilon=1/4$ 得 $M\le K_\eta$；此时 $D\mid M$，且 $L\mid K_\eta! N$（将 $K_\eta$ 上取整）。对每个可能的 $d=M\mid L$，$L/d\mid N$，故计数不超过 $\lfloor Xd/L\rfloor$。在 $d\le X^{\vartheta/2}$ 的条件下对至多 $\tau(L)$ 个 $d$ 求和，得到异常数上界。另一方面，由\topicref{023} 的有限乘积，对任意固定 $\delta>0$，$\mathfrak S(N)\ll_\delta N^\delta$：充分大的素数满足 $(p-1)/(p-2)\le p^\delta$，有限小素数吸收入常数。取 $\epsilon=1/8$、$\delta=\vartheta/16$，当 $M>X^{\vartheta/2}$，乘积上界为 $X^{\vartheta/16-3\vartheta/16}=X^{-\vartheta/8}$。最后 $\tau(L)\ll_\delta L^\delta$，若 $L\le X^c$ 则异常数为 $O_{\vartheta,c}(X^{1-\vartheta/4})$（取 $\delta=\vartheta/(4c)$）。这是增长导子条件下的绝对小量，不声称对任意固定导子及全部整数有固定绝对阈值。
+\end{proof}
+\noindent 固定相对阈值和固定绝对阈值是不同命题；尤其经典奇异级数不具有统一常数上界。本书不把平茨第二篇定理A中式(2.12)的绝对阈值直接视为以上相对命题的推论。
+
+\gblemma{finite-zero-accumulation}{有限零点对的离散化误差预算}
+设有限带重数索引集 $\mathcal Z$ 含 $K$ 项，每项 $(z,\chi)$ 满足 $\sigma\le\Re z\le1$、$|\Im z|\le T$，其中 $0<\sigma\le1$、$T\ge0$。取任意子集 $\mathcal P\subseteq\mathcal Z^2$，并设 $|a_{ij}|\le1$。将每对的离散幂卷积替换为连续贝塔模型，则总误差满足
+\[
+\begin{aligned}
+\Delta_{ij}(N)&=\sum_{n=1}^{N-1}n^{z_i-1}(N-n)^{z_j-1}\\
+&\quad-N^{z_i+z_j-1}B(z_i,z_j),\\
+\left|\sum_{(i,j)\in\mathcal P}a_{ij}
+\mathfrak S(\chi_i,\chi_j;N)\Delta_{ij}(N)\right|
+&\ll_\sigma K^2(1+T)(1+\log N)\mathfrak S(N).
+\end{aligned}
+\]
+\begin{proof}
+逐对使用引理~\gbauxref{discrete-beta-error}，因实部至多1，两个幂因子均至多1，且 $|z_i|\le1+T$。再使用定理~\gbauxref{generalized-series-domination} 并对至多 $K^2$ 个项使用三角不等式。若 $K,T$ 固定，相对于 $N\mathfrak S(N)$ 的误差为 $O_{\sigma,K,T}((1+\log N)/N)$。若存在非常靠近1的例外实零点，仍须比较该误差与引理~\gbauxref{exceptional-model-sign} 的实际正性间隙。若 $K,T$ 增长，则必须保留其显式因子，不能先假设其为常数。
+\end{proof}
+
+\gbtheorem{pintz-explicit-input}{平茨主弧显式公式的外引接口}
+采用平茨第二篇预印本 \cite{pintz2018} 第3--5页式(2.1)--(2.10)的截断素数和，令 $X_1=X^{1-\epsilon_0}$，只取 $X_1<p\le X$。固定 $0<\epsilon<\epsilon_0$、$\epsilon<\vartheta<4/9-\epsilon$，$X/2\le N\le X$ 为偶数。原文定理A给出可选尺度 $P\in(X^{\vartheta-\epsilon},X^\vartheta)$，相应主弧积分写为有限零点对与极点项的双和，误差为
+\[
+O(Xe^{-cH}+X/\sqrt T+X^{1-\epsilon}).
+\]
+其中零点族限制为导子 $\le P$、实部 $\ge1-H/\log X$、高度 $\le T$；极点的系数为1，零点的系数为负（按原文重数约定）。第一篇 \cite{pintzPartI} 第9页定理1式(2.10)和第18--19页主引理1是该外引的主要来源。
+\begin{proof}
+这是一条文献接口而非重证。原文的极点项给出 $N\mathfrak S(N)$，其余项含广义奇异级数及 $B(z,w)N^{z+w-1}$。本书前述支配、导子和离散积分引理解释这些算术因子及单对误差，但不提供真实主弧中的所有零点和、选择 $P$ 的方法或统一余项。不能把可选 $P$ 改成任意预先指定的 $P=X^\vartheta$，也不能把原文截去小素数的和直接认作本书未截断的和。若满足第一篇第10页定理2、式(2.13)所列例外实零点条件，则原文另给 $E(X)<X^{3/5+\epsilon}$，阈值无效；第二篇第5页定理B重述此分支。本书第七章使用的 $E$ 不计整数2，因此不超过原文计数。无例外零点时仍须控制其余零点项；一般的有限零点对预算不能替代原文第II篇第3--9节的精细分组。
+\end{proof}
+
+\noindent \textbf{固定尺度下的通常分支预算。}
+对照原文第5--6页式(2.11)--(2.14)、(2.19)--(2.22)，固定 $H,T$ 及其允许的 $P$，令 $\delta_i=1-\Re z_i$，并把极点列为 $\delta_0=0$。对 $X/2\le N\le X$，
+\[
+N^{-\delta_i-\delta_j}
+=X^{-\delta_i-\delta_j}
+\left(1+O_H((\log X)^{-1})\right),
+\]
+因为 $0\le\delta_i,\delta_j\le H/\log X$，而 $0\le\log(X/N)\le\log2$。这一步须使用同一零点族的近1窄带条件，不能对任意左半平面零点直接使用。记有序非极点对总权重为 $W_*$，满足式(2.13)（包括乘积导子限制）的非极点对权重为 $W_{\rm good}$；两者均以 $X^{-\delta_i-\delta_j}$ 计，且排除的只有极点与极点之对。依原文的绝对小量界，未满足限制者的算术因子模长至多 $\eta$。结合 $|B(z_i,z_j)|\le1+O_H(1/\log X)$，设 $b_*>0$ 为经典奇异级数的统一下界，可得
+\[
+\frac{R_1(N)}{N\mathfrak S(N)}
+\ge 1-(1+O_H(1/\log X))
+\left(W_{\rm good}+\frac{\eta W_*}{b_*}\right)-e_N,
+\]
+其中 $e_N$ 为实际解析余项除以 $N\mathfrak S(N)$ 后的绝对上界。这是将外引定理A的算术限制与主项正性衔接的条件估计，不独立证明 $W_{\rm good}$ 的小量。这里的 $R_1$ 是截断素数和的主弧积分，而非完整表示数；次弧还须单独控制。原文第6页式(2.22)的区间来自将定理A中的指数参数改为 $\vartheta+2\epsilon$，必须另满足 $\vartheta+2\epsilon<4/9-\epsilon$。 若调用第3页式(2.6)的次弧估计，还须 $\vartheta+2\epsilon\le2/5$；两个范围不可混同。固定 $H,T$ 后才令 $X$ 增大；若要选择 $H,T$ 使余项充分小，须核对原定理中的一致常数，不能仅以符号 $O$ 推定可任意缩小。
+
+
+
+\gbtheorem{pintz-relative-gap}{广义奇异级数的严格相对间隙}
+对正偶数 $N$，沿用直接卷积约定，记 $g=(r_1,r_2)$、$L=[r_1,r_2]$、$M=L/(L,N)$、$D=\operatorname{cond}(\chi_1\chi_2)$。除非下列五个条件全部成立，
+\[
+\begin{gathered}
+r_i/(r_i,N)\mid36,\quad r_i/g\mid3\quad(i=1,2),\\
+D\mid36,
+\end{gathered}
+\]
+否则
+\[
+|\mathfrak S(\chi_1,\chi_2;N)|\le
+\frac{\sqrt3}{2}\mathfrak S(N).
+\]
+\begin{proof}
+若广义级数为零，结论立即成立。否则使用定理~\gbauxref{twisted-local-factorization} 及引理~\gbauxref{conductor-valuation-support}。对 $p^a\Vert L$ 写 $u=v_p(M)$。若两局部导子指数不等，则 $a=1$，且一方平凡；非零要求 $p\nmid N$，局部模长为 $1/(p-2)$。若 $p\ge5$，此值至多 $1/3$；模2不存在非平凡本原特征。因此当总比值大于 $\sqrt3/2$ 时，不等导子只可能出现在 $p=3$ 的一次幂，故 $r_i/g\mid3$。
+
+若两局部特征均本原，且乘积导子指数 $b>0$，非零要求 $u=b$。由引理~\gbauxref{prime-power-jacobi}，对奇素数有
+$|A_p|\le p^{1-u/2}/(p-2)$；对 $p=2$，因 $N$ 偶，有 $|A_2|=2^{1-u/2}$。若 $p\ge5$ 且 $u\ge1$，上界至多 $\sqrt5/3<\sqrt3/2$；若 $p=3$ 或 $2$ 且 $u\ge3$，分别至多 $1/\sqrt3$ 或 $1/\sqrt2$。若乘积导子指数为0，则非零时 $u=0$ 或1；在 $u=1$、$p\ge5$ 时，局部模长至多 $1/(p-2)$。结合不等导子情形可知，总比值大于 $\sqrt3/2$ 必有 $M\mid36$。此时 $r_i/(r_i,N)\mid M$，且 $D\mid M$。五个条件因此均成立，逆否即得结论。
+\end{proof}
+\noindent 该证明重构平茨 \cite{pintzPartI} 第19页主引理1式(7.8) 的严格间隙部分，不重证原文完整相位公式。五个条件是大于阈值的必要条件，不是充分条件。
+
+\gblemma{zero-family-sparse-union}{有限导子族的统一异常集合}
+设有限特征族含 $K$ 项（允许重复），$r_i\le X^c$，其中 $c>0$ 固定。固定 $0<\vartheta<1$。存在集合 $\mathcal B\subseteq[1,X]\cap\mathbb Z$，使
+\[
+|\mathcal B|\ll_{\vartheta,c}K^2 X^{1-\vartheta/4},
+\]
+并且对每个 $N\notin\mathcal B$ 的正偶数、每对满足 $[r_i,r_j]\ge X^\vartheta$ 的特征，有
+\[
+|\mathfrak S(\chi_i,\chi_j;N)|\ll_\vartheta X^{-\vartheta/8}.
+\]
+\begin{proof}
+逐对排除 $L_{ij}/(L_{ij},N)\le X^{\vartheta/2}$，其中 $L_{ij}=[r_i,r_j]\ge X^\vartheta$。由定理~\gbauxref{conductor-relative-sparsity}，每对的异常数为 $O_{\vartheta,c}(X^{1-\vartheta/4})$，因 $L_{ij}\le X^{2c}$。对至多 $K^2$ 对取并集，得到统一异常数 $O_{\vartheta,c}(K^2X^{1-\vartheta/4})$，且在补集上得到所述绝对小量。
+\end{proof}
+\noindent 本引理使用的是逐对并集上界；不将 $K^2$ 擅自缩减为 $K$，也不宣称异常指数已达到原论文纪录。
+
+\gblemma{zero-family-single-union}{按单个导子排除异常整数的统一小量}
+设 $\mathcal R$ 为有限特征族的不同本原导子集合，$J=|\mathcal R|$，且 $r\le X^c$（$r\in\mathcal R$），其中 $c>0$ 固定。取固定 $0<\vartheta<1$、$X\ge2$。存在集合 $\mathcal B_1\subseteq[1,X]\cap\mathbb Z$，满足
+\[
+|\mathcal B_1|\ll_{\vartheta,c}J X^{1-\vartheta/8},
+\]
+且对其外的正偶数 $N$，所有导子在 $\mathcal R$ 中并满足 $[r_i,r_j]\ge X^\vartheta$ 的特征对同时有
+\[
+|\mathfrak S(\chi_i,\chi_j;N)|\ll_\vartheta X^{-\vartheta/8}.
+\]
+\begin{proof}
+取 $\mathcal B_1$ 为存在 $r\in\mathcal R$ 使 $(r,N)\ge X^{\vartheta/4}$ 的整数集合。对固定 $r$，每个这样的整数必为某个 $d\mid r$、$d\ge X^{\vartheta/4}$ 的倍数，故其数目至多
+\[
+\sum_{\substack{d\mid r\\d\ge X^{\vartheta/4}}}\lfloor X/d\rfloor
+\le X^{1-\vartheta/4}\tau(r).
+\]
+利用 $\tau(r)\ll_{\vartheta,c}r^{\vartheta/(8c)}$ 并对不同导子取并集，即得计数界。对不属于 $\mathcal B_1$ 的整数，逐素数比较赋值可得
+\[
+([r_i,r_j],N)=[(r_i,N),(r_j,N)]
+\le (r_i,N)(r_j,N)<X^{\vartheta/2}.
+\]
+若 $L=[r_i,r_j]\ge X^\vartheta$，则 $M=L/(L,N)>X^{\vartheta/2}$。应用定理~\gbauxref{conductor-relative-sparsity} 的统一相对估计，取 $\epsilon=1/8$，并利用 $\mathfrak S(N)\ll_\vartheta N^{\vartheta/16}$，得到所述绝对小量。这里不要求各导子互素，也不要求特征不重复。与逐对并集相比，因子由特征项数的平方改为不同导子数，但异常集的幂次界有所减弱；可取两种估计中较小者，不能同时宣称保留两者的全部优势。
+\end{proof}
+
+\gbtheorem{zero-family-truncation-budget}{有限零点族的统一算术截断预算}
+设有限带重数索引集含 $K$ 项 $(z_i,\chi_i)$，本原导子集合满足引理~\gbauxref{zero-family-single-union} 的条件，且
+$1-H/\log X\le\Re z_i\le1$，其中 $H>0$ 固定，$X\ge e^{2H}$、$X>2$。取任意 $T\ge1$、$\delta>0$，以及 $Q\ge X^\vartheta T$。定义
+\[
+w_i=N^{\Re z_i-1},\quad W=\sum_i w_i,\quad
+\mathfrak S_Q(\chi_i,\chi_j;N)=
+\sum_{\substack{q\le Q\\{}[r_i,r_j]\mid q}} b_q(N),
+\]
+这里每对系数按引理~\gbauxref{twisted-local-finite} 定义。存在一个与 $Q$ 无关的公共异常集 $\mathcal B$，其基数满足
+\[
+|\mathcal B|\ll_{\vartheta,c} X/(T\delta^2)+JX^{1-\vartheta/8},
+\]
+使对 $N\in[X/2,X]$ 内不属于 $\mathcal B$ 的正偶数及任意 $|a_{ij}|\le1$，
+\[
+\begin{aligned}
+&\left|\sum_{i,j} a_{ij}(\mathfrak S-\mathfrak S_Q)(\chi_i,\chi_j;N)
+ B(z_i,z_j)N^{z_i+z_j-1}\right|\\
+&\qquad\ll_{H,\vartheta} NW^2
+ \bigl(\delta\mathfrak S(N)+X^{-\vartheta/8}\bigr).
+\end{aligned}
+\]
+\begin{proof}
+令 $\mathcal B$ 为定理~\gbauxref{twisted-simultaneous-tail} 的公共异常集与引理~\gbauxref{zero-family-single-union} 的异常集之并，计数即得。按 $L=[r_i,r_j]<X^\vartheta$ 和 $L\ge X^\vartheta$ 分两类。第一类有 $Q\ge LT$，公共尾界及定理~\gbauxref{generalized-series-domination} 给出 $|\mathfrak S-\mathfrak S_Q|\le\delta\mathfrak S(N)$。第二类不要求 $L\le Q$；由引理~\gbauxref{absolute-coefficient-budget}，任何截断尾的绝对值均不超过 $B_0|\mathfrak S(\chi_i,\chi_j;N)|$，故在公共异常集之外为 $O_\vartheta(X^{-\vartheta/8})$。引理~\gbauxref{beta-uniform-near-one} 给出贝塔因子的统一上界，而 $|N^{z_i+z_j-1}|=Nw_iw_j$。逐项取绝对值，利用 $\sum_{i,j}w_iw_j=W^2$ 即得结论。对任意子双和同理，亦可分别保留两类的权重和。
+ 
+本式允许 $K$ 和 $J$ 随 $X$ 改变，但必须保留 $W^2$ 及异常数中的 $J$。它不证明相应零点族具有给定大小、也不证明主弧的显式公式余项或主项正性。特别地，若例外实零点使主项间隙趋于零，仍须将这里的截断误差与实际间隙比较。
+\end{proof}
+\noindent 对照平茨 \cite{pintzPartI} 第5页式(1.20)--(1.25)及第19页主引理1的式(7.7)--(7.8)。原文提供广义级数支配和有限近1零点族的解析背景；以上公共异常集与截断预算为本书独立归约，不声称由此建立原文的显式公式或更强的例外集纪录。
+
+
+\gbtheorem{pintz-common-modulus}{有限导子族的公共模数归约与同类零点预算}
+设 $X\ge2$、$1<Y\le X$、$C\in\mathbb N$，给定不超过 $K$ 项的有限零点族（重复零点按重数计），本原导子为 $r_i$，并允许另列模1的极点。设不同导子数为 $J$。对每个正整数 $N\le X$，定义活跃指标集和公共模数
+\[
+ \mathcal I(N)=\{i:r_i\mid CN\},\qquad
+ q(N)=\mathop{\rm lcm}_{i\in\mathcal I(N)}r_i,
+\]
+空集的最小公倍数约定为1。则
+\[
+ \#\{N\le X:q(N)>Y\}\le 2^J CX/Y .
+\]
+在其余整数上，所有活跃本原特征均可诱导为同一模 $q(N)\le Y$ 的特征。若 $\delta_i=1-\Re z_i\ge0$、$Y=X^\vartheta$、$q(N)>1$，则
+\[
+ X^{-\delta_i-\delta_j}\le
+ q(N)^{-(\delta_i+\delta_j)/\vartheta}.
+\]
+\begin{proof}
+按照哪些不同导子整除 $CN$ 划分整数，至多得到 $2^J$ 类；同一类的最小公倍数 $q$ 固定。类内每个 $N$ 满足 $q\mid CN$，即 $q/(q,C)\mid N$。若 $q>Y$，该类整数至多 $\lfloor X(q,C)/q\rfloor\le CX/Y$ 个；求和即得。对 $q\le Y$，活跃导子整除 $q$，故存在相应诱导特征。权重不等式由 $\log q\le\vartheta\log X$ 及 $\delta_i+\delta_j\ge0$ 得到；$q=1$ 时不使用 $\log q$ 的归一化。
+\end{proof}
+\noindent 这一有限归约对应平茨 \cite{pintz2018} 第7--8页式(2.26)--(2.34)。原文以对数无损零点密度估计(2.14)控制 $K$，固定参数 $H,T$ 后才将 $2^J$ 视为常数；若 $J$ 增长，不可省略此因子。令 $C$ 为式(2.13)中的正整数整除常数（若需扩大，取其整数倍），即可处理两个导子条件，乘积特征导子限制仍须保留。
+
+\gblemma{pintz-character-components}{乘积导子限制与连通类平方和}
+沿用前一结论，在某个公共模数 $q$ 上考虑非极点零点所对应的不同本原特征诱导出的特征，顶点总数不超过 $K$（若纳入额外的极点，须将顶点数上界相应改为 $K+1$）。对于固定整数 $D\ge2$，若
+$\operatorname{cond}(\chi_i\overline{\chi_j})<D$，
+则连接这两个特征。将其无向图的连通分量记为 $\mathcal H_\nu$。同一分量内任意两特征的商之导子至多 $D^{K-1}$。给每个零点分配非负权重 $w_i$，令 $S_\nu=\sum_{\chi_i\in\mathcal H_\nu}w_i$（按零点重数求和），则满足上述乘积导子限制的有序零点对权重和不超过
+\[
+ \sum_\nu S_\nu^2.
+\]
+\begin{proof}
+商特征的导子整除相应因子导子的最小公倍数，因将两个特征诱导至该最小公倍数后，其乘积仍是此模数上的特征。连通分量内取无重复顶点的路径，长度至多 $K-1$，将相邻商特征相乘，导子不超过相邻导子的乘积，故得到 $D^{K-1}$ 的上界。每个满足限制的有序对均落在同一分量中，加入分量内所有有序对只会增加非负权重和，即得平方和界。
+\end{proof}
+\noindent 原文第8--9页式(2.35)--(2.44)从 $\chi_i\chi_j$ 改为 $\chi_i\overline{\chi_j}$，依赖零点族在特征及零点共轭下封闭、实部不变且重数保留。极点与极点之对始终排除；若想只对零点分组，须先证明没有符合限制的极点与零点混合对。例如当 $D,H,T$ 均固定，混合对要求非极点导子小于 $D$，固定有限特征族在有界高度内由直线 $\Re s=1$ 上的经典非消失性及零点孤立性得到固定正距离；当 $X$ 足够大，这些零点不能进入 $\Re z\ge1-H/\log X$ 的窄带。此步骤不声称对随 $X$ 增长的 $D,T$ 一致成立。模1的非极点零点同样处理。
+
+在通常分支中取 $\vartheta=7/25$，并使 $\vartheta+2\epsilon\le2/5$ 且 $\vartheta+2\epsilon<4/9-\epsilon$。选定原文(2.22)的 $P$ 后，(2.6)给出次弧异常数 $O(XP^{-1}(\log X)^{10})=o(X^{1-\vartheta})$；公共模数排除集为 $O(X^{1-\vartheta})$。若再用独立的零点密度和排斥估计证明
+$\sum_\nu S_\nu^2\le1-c_0$，$c_0>0$ 固定，其中 $w_i=q^{-\delta_i/\vartheta}$，并按原文控制全部解析误差，则前述通常分支主项预算给出正性。不能只凭公共模数或连通类划分就断言此平方和界。原文第43页式(9.36)--(9.37)的近例外零点数值不等式还需该零点的正距离及定理B的单独分支，不能将严格小于1但可能趋于1的上界当作固定正间隙。由此，本书仅补齐有限算术归约，并未独立重证原文第3--9节的所有零点估计，也不把 $O(X^{0.72})$ 的有限归约直接升级为原文严格不等式 $E(X)<X^{0.72}$。
+
+\gblemma{pintz-convex-weight-budget}{拉普拉斯权重预算的凸性与贪心极值}
+设 $f$ 为支集于 $[0,t_0]$ 的非负连续函数且不恒为零，$t_0>0$，令
+$F(z)=\int_0^{t_0}e^{-zt}f(t)\,dt$。固定 $a>0$、$B>\max(C,t_0)$、$C\ge0$，定义
+\[
+ U(d)=F(a-d)-F(a),\quad V(d)=e^{Bd}-e^{Cd}
+ \qquad(0\le d\le a).
+\]
+对有限个有序上限 $a\ge e_1\ge\cdots\ge e_J\ge0$，若 $0\le d_j\le e_j$ 且 $\sum_j U(d_j)\le L$（$L\ge0$），则 $\sum_j V(d_j)$ 的最大值可由下述贪心构造达到：按上限从大到小依次填满预算，至多一个坐标部分填充，之后取零。若总容量不超过 $L$，全部填满。
+\begin{proof}
+由紧支集可在积分号下求导。因为 $f$ 非负连续且不恒为零，
+\[
+ U'(d)=\int_0^{t_0}t e^{-(a-d)t}f(t)\,dt>0,\qquad
+ 0\le U''(d)\le t_0 U'(d).
+\]
+另一方面 $V'(d)=Be^{Bd}-Ce^{Cd}>0$，
+$V''(d)-BV'(d)=C(B-C)e^{Cd}\ge0$。
+令 $\Phi(x)=V(U^{-1}(x))$，定义域为 $[0,U(a)]$。于是
+\[
+ \Phi''(U(d))=
+ \frac{V''(d)U'(d)-V'(d)U''(d)}{U'(d)^3}>0,
+\]
+其中严格性来自 $B>t_0$。故 $\Phi$ 严格凸、严格递增且 $\Phi(0)=0$。写 $x_j=U(d_j)$、$c_j=U(e_j)$，并置 $L_*=\min(L,\sum_j c_j)$。取
+\[
+ y_j=\min\left(c_j,\max\left(0,L_*-\sum_{i<j}c_i\right)\right).
+\]
+此向量非增且总和为 $L_*$；令 $x_{(j)}$ 为 $x_j$ 从大到小重排，则对每个 $k$，
+\[
+ \sum_{j\le k}x_{(j)}
+ \le \min\left(L_*,\sum_{j\le k}c_j\right)
+ =\sum_{j\le k}y_j .
+\]
+为了直接证明凸函数和的比较，对任意 $t\ge0$ 写
+\[
+ \sum_j(x_j-t)_+
+ =\max_{0\le k\le J}\left(\sum_{j\le k}x_{(j)}-kt\right)
+ \le\sum_j(y_j-t)_+.
+\]
+用 $\Phi(x)=\Phi'(0)x+\int_0^{U(a)}(x-t)_+\Phi''(t)\,dt$ 并求和，即得 $\sum_j\Phi(x_j)\le\sum_j\Phi(y_j)$。取 $d_j=U^{-1}(y_j)$ 可达上界。空族或零预算时最大值为零；预算恰等于若干容量之和时无需额外部分坐标。
+\end{proof}
+\noindent 这给出平茨 \cite{pintz2018} 第4节定理K、式(4.35)--(4.43) 的独立有限优化证明，且同一论证适用于定理L的前缀预算形式：若 $c(0)=0$，增量 $c(k)-c(k-1)$ 非负、非增且不超过 $U(a)$，则在有序变量及前缀约束 $\sum_{j\le k}x_j\le c(k)$ 下，取 $y_k=c(k)-c(k-1)$ 同时饱和所有约束并使凸目标最大。这里明确补上增量位于反函数定义域内的条件；若不满足，不能直接令全部前缀约束取等号。
+
+取 $a=\Lambda-\lambda_0$、$d_j=\Lambda-\lambda_j$，原文定理J式(4.36)给出实际零点的预算（须满足其核函数条件及参数限制）。定理K只需上述实变量凸性，不要求证明 $F$ 在复半平面的实部条件；但定理J需要原文条件1与2，不能由本引理反推。具体地，$F(\lambda_j-\lambda_0)-F(\Lambda-\lambda_0)=U(d_j)$，故由式(4.31)、(4.36)得到总预算 $L=F(-\lambda_0)(1-\xi+O(\varepsilon))/(2\Delta)$，其中 $\Delta>0$，须把误差替换成有效的非负上界后再计算。这里不据有限优化证明宣称原文第9节所有数值间隙已经核验。
+
+\gblemma{pintz-case-eight-margin}{近例外零点分支的显式线性间隙}
+设有限零点参数按类分组，权重为 $e^{-25\lambda/7}$，且唯一最小参数 $l$ 满足 $0<l\le1/25$。假定其他参数均不小于
+\[
+ L_*=\max\{(12/11-\varepsilon)\log(1/l),99/25\},
+ \qquad 0<\varepsilon\le1/11,
+\]
+并假定其全体 $e^{-8\lambda/3}$ 权重和不超过 $52/5$，各类的 $e^{-2\lambda}$ 权重和也不超过 $52/5$（均只计其他参数）。记完整类权重和为 $S_i$，则
+\[
+ \sum_i S_i^2\le 1-l.
+\]
+\begin{proof}
+将唯一最小参数的完整权重记作 $a_i$（仅一项非零），其余完整权重记作 $b_i$，故 $S_i=a_i+b_i$。记 $A=\sum_i a_i=e^{-25l/7}$、$B=\sum_i b_i$、$b=\max_i b_i$，则
+\[
+ \sum_i S_i^2\le A^2+b(2A+B).
+\]
+由假定，$B\le(52/5)e^{-19L_*/21}<3/10$，最后一式可由有理数检验
+\[
+ \sum_{j=0}^{7}\frac{(19\cdot99/525)^j}{j!}>104/3
+\]
+及指数级数的正项性得到。又因 $12/11-\varepsilon\ge1$，
+$b\le(52/5)e^{-11L_*/7}\le(52/5)l^{11/7}$。因此
+\[
+ \sum_i S_i^2\le e^{-7l}+
+ \frac{23}{10}\frac{52}{5}l^{11/7}
+ <e^{-7l}+5l.
+\]
+最后的严格不等式由 $( (23/10)(52/5)/5)^7<25^4$ 及 $l\le1/25$ 得到。对 $y\ge0$，$e^{-y}\le1-y+y^2/2$（积分余项或两次求导），故
+\[
+ e^{-7l}+5l\le 1-2l+\frac{49}{2}l^2
+ \le 1-\frac{51}{50}l<1-l .
+\]
+这证明所述线性间隙。若另有统一的 $l\ge h>0$，则可取固定间隙 $h$；否则不能把逐点间隙当成统一常数。
+\end{proof}
+\noindent 本引理独立核算平茨 \cite{pintz2018} 第43页式(9.31)--(9.37)的有限数值归约，保留排斥指数中的 $\varepsilon$，直接拆分完整权重而非截断计数积分。实际零点仍须满足原文定理G、推论1和式(9.32)的适用条件；不能无条件断言存在唯一最小实零点或所有剩余零点落入该范围。要得到固定正间隙，须结合定理B或另行证明适当的统一下界，尤其不能混同以 $\log q$ 或 $\log X$ 归一化的零点距离。
+
+\noindent \textbf{第9节其他数值的审校边界。}
+原文式(2.44)定义的是完整有限指数权重。若使用第38页附近式(9.2)的有限上端 $H$，令 $N_i(t)$ 为该类截至 $t$ 的计数，则精确恒等式为
+\[
+ \sum_{\lambda_{ij}\le H}e^{-A\lambda_{ij}}
+ = A\int_0^H N_i(t)e^{-At}\,dt+N_i(H)e^{-AH},
+ \qquad A=25/7 .
+\]
+不能漏掉非负端点项；或者将积分延伸至无穷并在 $H$ 后冻结计数。式(9.5)印作 $c_4^*=0.715$，式(9.28)却为 $0.0715$，两者相差十倍，暂记为待核对的原文数值不一致，不擅自认定哪一个经过了完整计算。若采用式(9.28)的较小数作为外引假设，式(9.30)的十进小数按精确有理数计算为 $0.9999046941<0.99991$；而式(9.22)--(9.26)给出的基线及两项增量之和为 $0.98311306<0.9832$。这些核算仅验证给定输入后的算术，不验证引理6、7的全部密度计算或端点补偿，也不能自动补足式(9.28)的较小常数。
+
+\gblemma{zero-group-budget}{有限零点分组的非对角贡献预算}
+固定正偶数 $N$，记 $w_i=N^{\Re z_i-1}$，其中 $1-H/\log X\le\Re z_i\le1$、$N\in[X/2,X]$，且 $X\ge e^{2H}$、$X>2$。将有限索引集分为互不相交的组 $G_j$，令 $W_j=\sum_{i\in G_j}w_i$，$W=\sum_jW_j$。若对不同组的所有特征对有 $|\mathfrak S(\chi_i,\chi_k;N)|\le\eta\mathfrak S(N)$，则在 $|a_{ik}|\le1$ 下，跨组零点对的总贡献模长至多
+\[
+(1+O_H(1/\log X))\eta N\mathfrak S(N)
+\left(W^2-\sum_jW_j^2\right).
+\]
+\begin{proof}
+逐项使用引理~\gbauxref{beta-uniform-near-one}，再按组求和；不同组的有序对权重和恰为 $\sum_{j\ne k}W_jW_k=W^2-\sum_jW_j^2$。同组项必须单独估计，不能将所有零点项直接视为跨组小量。此式也适用于含极点的索引集（极点权重为1）。若采用前述严格间隙，$\eta=\sqrt3/2$ 并不自动保证全部跨组贡献小于主项；必须结合真实权重及同组贡献。若采用增长导子的绝对小量，则需先排除相应异常整数，再除以经典奇异级数的正下界。
+\end{proof}
+
+\gbtheorem{exceptional-gap-error-budget}{例外实零点分支的条件正性预算}
+设 $N\in[X/2,X]$ 为偶数，$X$ 充分大；存在本原实特征 $\chi$（导子 $r>1$）及实零点 $\beta=1-d$，$0<d\le1/2$。假设 $r\mid N$ 且 $\chi(-1)=-1$。有限零点族除极点 $1$ 及 $\beta$ 外的权重和记为 $V=\sum_i N^{\Re z_i-1}$，其中 $1-H/\log X\le\Re z_i\le1$，$H>0$ 固定。令 $g=\min(1,d\log N)$。若实际表示数或其截断加权版本具有以该族连续贝塔双和为主项的公式，系数模长至多1，极点及例外零点的两对角项系数均为1，并将其余所有解析误差的绝对值控制为 $N\mathfrak S(N)e_N$（$e_N\ge0$），则该计数满足
+\[
+R_{\rm model}(N)\ge N\mathfrak S(N)
+\{c_0g-C_H(4V+V^2)-e_N\}
+\]
+（这里 $R_{\rm model}$ 表示所假设公式左端的实值计数，$c_0>0$ 为绝对常数）。特别地，若 $V=o(g)$ 且 $e_N=o(g)$，则得到严格正性。
+\begin{proof}
+由引理~\gbauxref{real-character-diagonal}，极点与例外零点之间的两个混合算术因子均为零，两个对角项的和为 $\mathfrak S(N)G_{\rm c}(N,d)$。用引理~\gbauxref{exceptional-gap-discrete} 控制其下界。其余双和每项至少有一个索引来自剩余族，且两个特殊索引的总权重为 $1+N^{-d}\le2$，故这些有序对的权重和为
+$2(1+N^{-d})V+V^2\le4V+V^2$。
+由定理~\gbauxref{generalized-series-domination} 逐项取绝对值。对剩余族之间的配对可用引理~\gbauxref{beta-uniform-near-one}；若一端为例外实零点，则 $\beta\ge1/2$，充分大的 $X$ 使另一端实部也至少 $1/2$，由欧拉积分直接有 $|B(z,w)|\le B(1/2,1/2)=\pi$。因此即使 $d>H/\log X$，上述预算仍成立。再扣除假设给定的解析误差即可。这里 $V=o(g)$ 蕴涵 $V^2=o(g)$，因为 $0<g\le1$。
+
+若进一步具有引理~\gbauxref{repulsion-tail-budget} 的条件，令 $\lambda_X=d\log X$，在 $\lambda_X\to0$ 的范围内有
+$V\ll_{C,\kappa,H}\lambda_X^{c(1-\kappa)}$：因为 $N\ge X/2$，$0\le1-\Re z_i\le1$ 时 $N^{\Re z_i-1}\le2X^{\Re z_i-1}$。又 $g\asymp\lambda_X$，所以当固定的排斥与密度指数满足 $c(1-\kappa)>1$ 时，这个条件界足以给出 $V=o(g)$。等号情形仅给出同阶估计，须另比常数；指数小于1则不能由该界推出所需小量。实际密度、排斥强度及 $e_N=o(g)$ 都是额外输入，不能由本引理产生。
+\end{proof}
+\noindent 平茨 \cite{pintz2018} 第5页在式(2.15)之后明确指出通常主项正性界可能在西格尔零点分支失效，定理B及式(2.16)--(2.17) 单独处理该分支；第6页式(2.19)--(2.21) 给出通常分支的贝塔权重及非极点预算。本定理仅为抵消分支的条件误差接口，未重证定理B，也未假设原文中的 $P,H,T$ 可任意选择。特别地，本书没有据此排除例外实零点或证明二元哥德巴赫猜想。
+
+\noindent 一般导子情形可用定理~\gbauxref{exceptional-general-sign-kernel} 替换特殊对角模型：若完整极点与例外实零点的四个系数分别为 $1,-1,-1,1$，则其和为 $\mathfrak S(N)C_\chi$。其余权重预算不变，得到 $R_{\rm model}(N)\ge N\mathfrak S(N)\{c_0h-C_H(4V+V^2)-e_N\}$。充分条件相应为 $V=o(h)$、$e_N=o(h)$。对任意形式核参数，$V=o(g^2)$、$e_N=o(g^2)$ 是统一的较强充分条件；但若 $\beta$ 确为实零点，则引理~\gbauxref{exceptional-real-zero-linear-gap} 给出 $h\ge g/3$，所以 $V=o(g)$、$e_N=o(g)$ 已足够。若 $d\log X\to0$，条件排斥指数 $c(1-\kappa)>1$ 足以控制剩余权重为 $o(g)$，但仍不提供解析余项小量。原文 \cite{pintz2018} 定理B（第5页式(2.16)--(2.17)）要求导子不超过 $X^{4/9-\varepsilon'}$ 且 $\beta>1-h_0/\log X$，其中 $h_0$ 依赖 $\varepsilon'$ 且充分小；原文在这一分支直接给出例外集界 $E(X)<X^{3/5+\varepsilon'}$，而非由本书的条件预算推得。
+
+
+
+
+\entry{064}{截断表示数的一阶矩}
+\topicclass{无条件结论 · 有限矩}
+定义 $r_X(N)=\sum_{p,q\le X,\ p+q=N}1$，并令 $\pi_o(X)$ 为不超过 $X$ 的奇素数数目。对 $X\ge2$，
+\[
+\sum_{\substack{4\le N\le2X\\2\mid N}}r_X(N)=1+\pi_o(X)^2.
+\]
+偶数和的有序素数对只有 $(2,2)$ 和两个奇素数的配对；逐对计数即得。由于 $r_X(N)\le r(N)$，这给出未截断表示数一阶矩的下界。它不能控制每个偶数的单独表示数。
+
+\entry{065}{二阶矩与表示覆盖率}
+\topicclass{无条件结论 · 支集下界}
+令 $I$ 为有限偶数集合，$A=\{N\in I:r(N)>0\}$。若 $\sum_I r>0$，柯西–施瓦茨给出
+\[
+|A|\ge\frac{(\sum_{N\in I}r(N))^2}{\sum_{N\in I}r(N)^2}.
+\]
+因为非零项只在 $A$ 上，$(\sum_A r)^2\le|A|\sum_A r^2$。这一方法将覆盖率问题归约为矩估计，但要得到全覆盖，右端必须严格超过 $|I|-1$（利用整数性），而不能只证明正比例覆盖。
+
+\gblemma{support-variance-sharp}{零值比例的精确方差约束}
+设 $I$ 为非空有限集合，$n=|I|$，$u_i\ge0$，平均数 $m=n^{-1}\sum_{i\in I}u_i>0$，方差 $V=n^{-1}\sum_{i\in I}(u_i-m)^2$。记 $Z=\#\{i:u_i=0\}$。则
+\[
+ Z\le \frac{nV}{m^2+V}.
+\]
+等号成立当且仅当所有正值相等。若 $n>1$，则 $V<m^2/(n-1)$ 足以推出 $Z=0$；当 $n=1$ 时由 $m>0$ 直接得到 $Z=0$。
+\begin{proof}
+记正值支集为 $A$，$k=n-Z>0$，其条件平均数为 $m_A=nm/k$。将平方和按支集拆分，利用 $\sum_{i\in A}(u_i-m_A)=0$，有
+\[
+\begin{aligned}
+ nV&=Zm^2+k(m_A-m)^2+
+ \sum_{i\in A}(u_i-m_A)^2\\
+ &=\frac{nZm^2}{n-Z}+
+ \sum_{i\in A}(u_i-m_A)^2.
+\end{aligned}
+\]
+舍去最后的非负项并移项即得所述界；等号的充要条件是该项为零。若 $n>1$，则 $nV/(m^2+V)<1$ 当且仅当 $(n-1)V<m^2$，由 $Z$ 的整数性得结论。若恰有一个零值而其余值均为同一正数，则 $V=m^2/(n-1)$，故严格不等号不可改为非严格不等号。全覆盖本身不要求这个方差条件。例如 $n=3$、$(u_1,u_2,u_3)=(1,1,10)$ 时 $Z=0$、$m=4$、$V=18$，但 $(n-1)V=36>16=m^2$。因此该条件仅为充分条件。
+\end{proof}
+\noindent 对哥德巴赫表示数应用时，可取 $u_N=r(N)$ 或任意具有相同零值集合的非负归一化表示数。若在长度趋于无穷的区间上仅有 $V/m^2=o(1)$，则只得到 $Z=o(n)$，不能推出 $Z=0$；要使用上面的逐区间充分条件，须控制相对方差到严格小于 $1/(n-1)$ 的尺度，且不能从猜想成立反向假设这一估计。
+
+\entry{066}{高阶误差矩与例外阈值}
+\topicclass{无条件结论 · 误差矩归约}
+设有限偶数集合 $I$ 上有 $M(N)\ge L>0$，并取任意实数 $k>0$。每个 $R(N)=0$ 的元素满足 $|R(N)-M(N)|^k\ge L^k$，故
+\[
+\#\{N\in I:R(N)=0\}\le L^{-k}\sum_{N\in I}|R(N)-M(N)|^k.
+\]
+若右端小于1，则没有例外。若 $I$ 随尺度增长，必须证明对每个所需区间的一致界；在稀疏子序列上达到此阈值并不足以覆盖全部大偶数。
+
+\gblemma{higher-central-moment-sharp}{高阶中心矩的尖锐零值门槛}
+设非空有限集合上有 $n$ 个非负实数 $u_i$，平均数 $m>0$，零值数 $Z$，并令 $p>1$、$D_p=\sum_i|u_i-m|^p$。则
+\[
+ D_p\ge m^p\left(Z+\frac{Z^p}{(n-Z)^{p-1}}\right).
+\]
+等号成立当且仅当所有正值相等。若 $n\ge2$，则
+\[
+ D_p<m^p\bigl(1+(n-1)^{1-p}\bigr)
+ \quad\Longrightarrow\quad Z=0.
+\]
+\begin{proof}
+记正值支集为 $A$，$h=n-Z\ge1$。由平均数定义，
+$\sum_{i\in A}(u_i-m)=Zm$。严格凸函数 $x\mapsto |x|^p$ 的詹森不等式给出
+\[
+ \sum_{i\in A}|u_i-m|^p
+ \ge h\left|\frac{Zm}{h}\right|^p.
+\]
+加上零值项 $Zm^p$ 即得第一式。严格凸性说明等号当且仅当正值支集上的 $u_i-m$ 恒定；该条件也包含 $h=1$ 的情形。函数 $z+z^p/(n-z)^{p-1}$ 在 $0\le z<n$ 上严格递增：第一项严格递增，第二项为两个非负递增因子的乘积。因此若 $Z\ge1$，第一式的右端至少为 $m^p(1+(n-1)^{1-p})$，与严格门槛矛盾。取一个零值，其余 $n-1$ 个值均为 $nm/(n-1)$，则恰达到该门槛，表明严格不等号不能放宽。若 $n=1$，平均数为正已经给出全覆盖。
+\end{proof}
+\noindent 当 $p=2$ 时，$D_2=nV$，此式化为引理~\gbauxref{support-variance-sharp} 的方差约束。对于任意正阶 $p$，专题066前述关于外部预测主项的误差矩估计仍成立；本引理的改进专门利用中心为实际算术平均数这一条件。若将中心改成随 $N$ 变化的外部预测值，则正值支集的偏差和未必为 $Zm$，不能直接套用尖锐门槛。若 $D_p/n=o(m^p)$，仍只得到 $Z=o(n)$；固定阶数的平均小量不自动产生总量门槛。
+
+\entry{067}{相对误差的异常集合}
+\topicclass{无条件结论 · 马尔可夫不等式}
+在有限偶数集合 $I$ 上，令 $M(N)>0$，$E(N)=R(N)/M(N)-1$。对 $\eta>0,k>0$，
+\[
+\#\{N\in I:|E(N)|\ge\eta\}
+\le\eta^{-k}\sum_{N\in I}|E(N)|^k .
+\]
+这是对每个异常元素贡献至少 $\eta^k$ 的直接计数。每个哥德巴赫反例有 $E(N)=-1$，故取 $\eta=1$ 即得到例外集上界。如果只对平均相对误差取得 $o(1)$，则异常比例趋零而非异常数为零。
+
+
+\gbtheorem{weighted-relative-moments}{加权相对误差的任意固定正阶矩}
+记 $I_X=\{N:X/2\le N\le X,\ 2\mid N,\ N\ge4\}$，$A_N$ 如引理~\gbauxref{quantitative-unweight}。对固定实数 $k,L>0$，
+\[
+\sum_{N\in I_X}|A_N-1|^k\ll_{k,L} X(\log X)^{-L}.
+\]
+\begin{proof}
+先由定理~\gbauxref{goldbach-almost-all-mean-square} 及 $N\mathfrak S(N)\gg X$ 得对任意固定 $D>0$，
+$\sum_{I_X}|A_N-(1-1/N)|^2\ll_D X(\log X)^{-D}$。
+加入平方和至多 $O(X^{-1})$ 的 $1/N$ 误差，得到同量级的 $\sum|A_N-1|^2$。若 $0<k\le2$，Hölder 不等式（$k=2$ 直接使用）给出
+$\sum|A_N-1|^k\le |I_X|^{1-k/2}(\sum|A_N-1|^2)^{k/2}$，选择 $D\ge2L/k$ 即可。若 $k>2$，由 $R(N)\le N(\log N)^2$ 和奇异级数正下界，$|A_N-1|\ll(1+\log X)^2$；用此界控制额外 $k-2$ 次方，再取 $D>L+2(k-2)$ 即得。所有指数在取极限前固定，绝不声称对增长的 $k$ 或 $L$ 一致。
+\end{proof}
+
+\gbtheorem{unweighted-relative-moments}{无权相对误差的定量矩及渐近}
+记 $B_N$ 如引理~\gbauxref{quantitative-unweight}。对固定 $k>0$，充分大 $X$ 有
+\[
+\frac1X\sum_{N\in I_X}|B_N-1|^k
+\ll_k\left(\frac{\log\log X}{\log X}\right)^k.
+\]
+\begin{proof}
+引理~\gbauxref{quantitative-unweight} 逐点给出
+$|B_N-1|\le |A_N-1|+O(t_X A_N+(\log X)^{-2})$，
+其中 $t_X=\log\log X/\log X$，在半区间内该尺度一致。用 $A_N\le1+|A_N-1|$，并使用对非负数的 $(u+v)^k\le C_k(u^k+v^k)$（$k\le1$ 时取 $C_k=1$，$k>1$ 由凸性取 $2^{k-1}$）。由定理~\gbauxref{weighted-relative-moments} 选择 $L>k+1$ 即得。对任意固定 $\epsilon>0$，相对误差超过 $\epsilon$ 的偶数所占比例因马尔可夫不等式趋于0；故无权哈代–李特尔伍德渐近在密度一的意义下成立。更精确地，选取阈值 $t_X^{1/2}$，异常比例为 $O_k(t_X^{k/2})$；具体地，取 $X=2^{j+1}$，在半开区间 $[2^j,2^{j+1})$ 中排除相对误差超过 $t_X^{1/2}$ 的偶数；每块排除 $O_k(2^j t_{2^{j+1}}^{k/2})=o(2^j)$ 个。对任意上界 $Y$，先固定充分大的 $j_0$ 使所有 $j\ge j_0$ 的排除比例小于任意给定的正数，再对 $2^j\le Y$ 的块按几何级数求和（包含最后一个可能不完整的块）。有限初段贡献为 $O(2^{j_0})$，故总排除数为 $o(Y)$。所得集合在正偶数中的相对自然密度为1，在全部正整数中的自然密度为 $1/2$；在此集合上相对误差趋于0。这里的无权误差含权重转换损失，不能声称任意对数幂精度。
+\end{proof}
+
+\entry{068}{二进区间例外估计的全局合并}
+\topicclass{无条件结论 · 计数求和}
+假设对每个整数 $j\ge2$，区间 $[2^j,2^{j+1})$ 中的例外数至多 $C2^{j(1-\delta)}$，其中 $0<\delta<1$，$C$ 与 $j$ 无关。对 $X\ge4$，令 $J=\lfloor\log_2 X\rfloor$，由几何级数求和得 $E(X)\ll_{C,\delta}X^{1-\delta}$。若 $\delta=1$，仅得 $O_C(\log X)$；若 $\delta>1$，则大 $j$ 时上界小于1，所有充分大的块都没有例外。三个参数区域的逻辑强度不同。
+
+\entry{069}{归一化表示数与方差覆盖}
+\topicclass{无条件结论 · 平均量化}
+设有限偶数集合 $I$ 非空，$m=|I|^{-1}\sum_{N\in I}r(N)>0$，$V=|I|^{-1}\sum_{N\in I}(r(N)-m)^2$。若 $Z$ 是零值数，则 $Zm^2\le |I|V$，因为每个零值贡献 $m^2$。也可由\topicref{065} 得覆盖比例至少 $m^2/(m^2+V)$。后者来自 $\sum r^2=|I|(m^2+V)$。这些不等式不假设表示数服从概率分布。 引理~\gbauxref{support-variance-sharp} 进一步给出 $Z\le nV/(m^2+V)$ 及其等号情形，其中 $n=|I|$；当 $n>1$ 时，严格门槛 $(n-1)V<m^2$ 足以推出全覆盖，但并非全覆盖的必要条件。
+
+\entry{070}{最大表示数与覆盖下界}
+\topicclass{无条件结论 · 有限矩}
+若在有限集合 $I$ 上 $r(N)\le B$ 且 $B>0$，则非零支集大小至少 $\sum_I r(N)/B$。这是因为每个非零项至多为 $B$。若该比值严格超过 $|I|-1$，由整数性得到全覆盖。与二阶矩下界相比，此法仅需统一最大值控制，但其强度依赖 $B$ 与实际平均值的接近程度。 记 $n=|I|$、$S=\sum_I r(N)>0$，则零值数满足 $Z\le n-\lceil S/B\rceil$；上界对一般非负实向量是尖锐的，因为可以令 $\lfloor S/B\rfloor$ 项等于 $B$，再用至多一项取剩余量，其余项为0。若 $S/B$ 为整数，不增设剩余项。这一构造只说明有限不等式本身不可普遍改进，不宣称该向量能由真实素数表示数实现。
+
+\chapter{三元哥德巴赫与加法基}
+\entry{071}{二元命题推出三元命题}
+\topicclass{条件推论 · 三素数}
+若 $G$ 成立，对每个奇数 $N\ge7$，偶数 $N-3\ge4$ 可表示为 $p+q$，故 $N=3+p+q$。这一证明只建立二元到三元的方向。三元表示允许三个加数自由变化，无法保证存在一个固定加数为3的表示。
+
+
+\gblemma{exception-shift-cover}{例外集上界与第三加数的有限选择}
+固定奇数 $N\ge7$，设 $\mathcal C$ 为 $[3,N-4]$ 内任意有限奇素数集合。若 $|\mathcal C|>E(N-3)$，则 $N$ 有三素数表示，其中一个加数属于 $\mathcal C$。
+\begin{proof}
+对 $p\in\mathcal C$，映射 $p\mapsto N-p$ 单射，像为 $[4,N-3]$ 中偶数。若所有这些偶数均无二元表示，则 $E(N-3)\ge|\mathcal C|$，矛盾。因此至少一项为两个素数之和，添加相应 $p$ 即得结论。
+\end{proof}
+\noindent 由外引的幂次估计（\topicref{063}）及素数定理 $\pi(x)\sim x/\log x$，取全部可用奇素数作为 $\mathcal C$，对充分大的奇数有 $|\mathcal C|>E(N-3)$，从而可独立得到充分大奇数的三元表示。这是例外集估计的一个应用，不反向推出二元猜想，也不提供三元定理的显式完整范围。
+
+\entry{072}{赫尔戈特三元定理}
+\topicclass{已知外引定理 · 三元问题}
+每个奇数 $N>5$ 是三个素数之和。这是赫尔戈特的定理 \cite{helfgott2013}，原稿（arXiv:1312.7748）第2页主定理及第7.4节给出结论；有限验证的独立原始来源为 \cite{helfgottplatt2013} 第4节定理4.1。第2页明示解析部分覆盖 $N\ge10^{27}$，引用赫尔戈特–普拉特的有限验证覆盖 $N\le8.875\cdot10^{30}$，附录C另给验证小数值的路线。两区间重叠，故没有遗漏。本书引用其结论，不声称重证全部显式常数。维诺格拉多夫的早期定理 \cite{vinogradov1937} 已覆盖充分大奇数；从充分大到全部范围需要额外的严格衔接。
+
+
+\gbtheorem{ternary-range}{三元定理的范围闭合（外引）}
+使用 \cite{helfgott2013} 第2页所列两项输入：奇数 $N\ge10^{27}$ 的解析结论，及奇数 $5<N\le8.875\cdot10^{30}$ 的有限验证结论，则对任意奇数 $N>5$，若 $N\ge10^{27}$ 用第一项，否则 $N<10^{27}<8.875\cdot10^{30}$ 用第二项。此处仅重构范围拼接，不重证两项深层输入。有限验证上限与二元问题的 $4\cdot10^{18}$ 是不同命题的两个数值，不应互换。
+
+
+\gblemma{prime-ladder}{素数阶梯与有限二元验证的衔接}
+设偶整数 $B\ge4$，且所有偶数 $4\le n\le B$ 均有二元素数表示。取递增奇素数序列 $p_0,\ldots,p_m$，满足 $p_0=3$ 且 $p_{j+1}-p_j\le B-2$。则所有奇数 $7\le N\le p_m+B$ 都有三元素数表示。
+\begin{proof}
+对每个 $p_j$，奇数区间 $[p_j+4,p_j+B]$ 内的 $N$ 均满足 $N-p_j$ 为已验证偶数，故有三元表示。相邻区间若 $p_{j+1}+4\le p_j+B+2$，则其奇数格点间没有空缺，此不等式等价于阶梯间距条件。首区间从7开始，最后区间止于 $p_m+B$，所以覆盖整个目标范围。该论证不需要无限二元猜想。
+\end{proof}
+\noindent 赫尔戈特–普拉特的论文 \cite{helfgottplatt2013} 第1节、第3--4节采用素数阶梯计算及独立素性、间距复核；arXiv:1305.3062v2 第3页定理4.1给出三元验证上限 $8\,875\,694\,145\,621\,773\,516\,800\,000\,000\,000$。这里的引理是本书对阶梯覆盖的独立有限归约，不声称重跑原文计算，也不把上述上限当作二元验证上限。
+
+\entry{073}{每个大于1的整数至多四素数}
+\topicclass{无条件结论 · 加法基}
+由\topicref{072} 得：奇数 $N\ge7$ 用三个素数；偶数 $N\ge10$ 时 $N-3\ge7$ 为奇数，故 $N$ 用四个素数。余下整数 $2,3,4,5,6,8,9$ 分别可用素数本身或 $2+2,3+3,3+5,3+3+3$ 等表示。因此所有 $N\ge2$ 至多为四个素数之和。该结论不保证偶数只用两个。
+
+\entry{074}{三元局部因子的有限推导}
+\topicclass{无条件结论 · 局部密度}
+对素数 $\ell$，记 $A_\ell(N)$ 为非零剩余类 $x,y,z$ 满足 $x+y+z=N$ 的有序三元组数。有限群正交性给出
+\[
+A_\ell(N)=\frac{(\ell-1)^3-c_\ell(N)}{\ell}.
+\]
+具体地，零频率贡献 $(\ell-1)^3$；非零频率上每个非零类之和为 $-1$，三次幂为 $-1$，再求和得到 $-c_\ell(-N)=-c_\ell(N)$。除以独立模型期望 $(\ell-1)^3/\ell$，得局部因子 $1-c_\ell(N)/(\ell-1)^3$。对奇数 $N$，$\ell=2$ 因子为2，其他素数因子均正；对偶数 $N$，$\ell=2$ 因子为0。该局部模型未计入实际素数2的特殊表示。
+
+\entry{075}{三元奇异级数的绝对收敛与下界}
+\topicclass{无条件结论 · 欧拉乘积}
+对固定奇数 $N$，定义
+\[
+\mathfrak S_3(N)=\prod_\ell\left(1-\frac{c_\ell(N)}{(\ell-1)^3}\right).
+\]
+由 $|c_\ell(N)|\le\ell-1$，奇素数处增量绝对值至多 $(\ell-1)^{-2}$。因此乘积绝对收敛，且统一满足 $\mathfrak S_3(N)\ge2C_2>0$。由\topicref{024} 的乘性，展开得到
+\[
+\mathfrak S_3(N)=\sum_{q\ge1}
+ \frac{\mu(q)c_q(N)}{\varphi(q)^3}.
+\]
+绝对收敛来自相应绝对局部增量的可和性；三元奇异级数正性不等于三元定理的独立证明。
+
+\entry{076}{固定第三加数与二元猜想}
+\topicclass{等价判据 · 三元受限形式}
+对每个奇数 $M\ge7$ 要求存在三个素数表示 $M=3+p+q$，其中一个加数固定为3。该受限命题与 $G$ 等价：由 $G$ 应用于 $M-3$ 即得正向；反向对任意偶数 $N\ge4$ 令 $M=N+3$，消去固定加数3得到 $N=p+q$。已知三元定理允许第三加数自由取值，不能保证此受限版本。
+
+
+\forward 若 $G$ 成立，对 $M-3\ge4$ 应用它。\backward 给定偶数 $N\ge4$，取 $M=N+3$ 并删除固定加数3，得到表示。
+
+\entry{077}{一般多素数局部计数公式}
+\topicclass{无条件结论 · 有限群}
+设 $k\ge2$ 为整数，$A_{\ell,k}(N)$ 为非零模 $\ell$ 类的有序 $k$ 元组、和为 $N$ 的数目。有限傅里叶正交性给出
+\[
+\ell A_{\ell,k}(N)=(\ell-1)^k+(-1)^k c_\ell(N).
+\]
+零频率每个变量贡献 $\ell-1$，非零频率每个变量贡献 $-1$，其余求和为 $c_\ell(-N)=c_\ell(N)$。$k=2,3$ 分别恢复二元、三元局部模型。对 $\ell=2$，唯一允许的非零类为1，故当 $N\equiv k\pmod2$ 时计数为1，否则为0。
+
+\entry{078}{高阶奇异级数的统一正性}
+\topicclass{无条件结论 · 欧拉乘积}
+对 $k\ge3$ 及 $N\equiv k\pmod2$，定义
+\[
+\mathfrak S_k(N)=\prod_\ell
+\left(1+\frac{(-1)^k c_\ell(N)}{(\ell-1)^k}\right).
+\]
+奇素数处增量绝对值不超过 $(\ell-1)^{1-k}\le(\ell-1)^{-2}$，因而乘积绝对收敛；2处因子为2。逐因子比较得 $\mathfrak S_k(N)\ge2C_2$。这是局部密度统一下界，不是一般多素数表示的渐近定理。
+
+\entry{079}{三元表示中素数2的精确剥离}
+\topicclass{无条件结论 · 奇偶计数}
+设 $r_{3,o}(N)$ 只计三个奇素数的有序表示，$r_3(N)$ 允许素数2。若 $N$ 为奇数，含2的表示必须恰有两个2，因此
+\[
+r_3(N)=r_{3,o}(N)+3\chi_o(N-4),
+\]
+其中 $\chi_o$ 为奇素数指标。若 $N$ 为偶数，含2的表示要么恰有一个2，要么三个2，故
+\[
+r_3(N)=3r_o(N-2)+\mathbf1_{N=6},
+\]
+$r_o$ 只计两个奇素数的有序表示。系数3来自素数2或唯一奇素数的位置选择。这个恒等式表明偶数三元表示与移位二元表示有直接关系，而已知三元定理覆盖的是奇数。
+
+
+\gblemma{parity-of-three}{三素数元组的互斥分类}
+对有序三素数元组，记 $j$ 为其中素数2的个数。其和的奇偶性等于 $3-j$ 的奇偶性。若和为奇数，$j=0,2$；若和为偶数，$j=1,3$。在 $j=2$ 时，唯一奇素数等于 $N-4$ 且有3个位置；在 $j=1$ 时，唯一的2有3个位置，余下两个位置保留有序奇素数表示；在 $j=3$ 时只有 $N=6$。四类互不相交。故对 $N\ge8$ 的偶数三素数表示，必恰有一个2，从而可以删去它。这一点不能从奇数三元定理推出。
+
+\entry{080}{偶数三素数表示的等价性}
+\topicclass{等价判据 · 受限加法基}
+考虑命题：每个偶数 $M\ge8$ 都是三个素数之和。由\topicref{079}，此命题等价于每个偶数 $N=M-2\ge6$ 是两个奇素数之和，再补 $4=2+2$，即 $G$。正向亦可由 $M=2+p+q$ 直接构造。注意偶数 $M=6$ 的 $2+2+2$ 不能用于推出 $N=4$ 的奇素数表示；边界单独处理。
+
+
+\forward 对偶数 $M\ge8$，应用 $G$ 于 $M-2$ 再添加2。\backward 由三素数的奇偶分类，引理~\gbauxref{parity-of-three}，当 $M\ge8$ 时恰有一个2，取 $M=N+2$ 即恢复所有 $N\ge6$ 的表示；$N=4$ 单独核对。
+
+\chapter{计算验证与显式阈值}
+\entry{081}{筛表算法的有限正确性}
+\topicclass{无条件结论 · 计算证书}
+对整数 $X\ge4$，初始化数组 $b(0)=b(1)=0$，其余为1，依次对每个未标记的 $p\le\sqrt X$ 将 $p^2,p^2+p,\ldots$ 标为0。任何合数有不超过自身平方根的最小素因子，故终态正好是 $\chi$。对每个偶数 $N\le X$ 遍历 $2\le p\le N/2$ 检查 $b(p)b(N-p)=1$，由\topicref{003}，找到即给出有限见证，找不到则在该有限范围内排除表示。
+
+\entry{082}{已发表的有限验证}
+\topicclass{已知外引结果 · 计算范围}
+Oliveira e Silva、Herzog、Pardi 的论文 \cite{ohp2014} 第2033页摘要及引言、第1节报告对不超过 $4\cdot10^{18}$ 的偶数的验证；原文采用大于4的偶数与两个奇素数的约定。本书另以 $4=2+2$ 补齐边界。本文不重跑该规模计算，亦不把更大的未经核查的网络记录写成已确认结果。任何有限验证的逻辑量词均限于其已覆盖区间。
+
+\entry{083}{有限验证与充分大定理的拼接}
+\topicclass{充分条件 · 阈值闭合}
+设整数 $B\ge4$ 已经有限验证，且无条件定理保证所有偶数 $N>B$ 均有素数表示，则 $G$ 成立。证明只是全集的二分。若理论仅对 $N>C>B$ 成立，则 $(B,C]$ 中尚未覆盖的偶数必须另行处理；一个不明确的“充分大”不足以宣称验证区间与理论区间相接。
+
+\entry{084}{位集合移位与精确覆盖}
+\topicclass{无条件结论 · 整数算法}
+对 $X\ge4$，令 $B=\sum_{p\le X}2^p$。以 $\vee$ 表示非负整数按位或，构造
+\[
+W=\bigvee_{p\le X}(B\cdot2^p).
+\]
+则 $W$ 的第 $N$ 个二进制位（最低位编号0）为1当且仅当存在 $p,q\le X$ 满足 $p+q=N$。因为乘 $2^p$ 只是移位，按位或表示集合并，不发生普通加法的进位。对 $N\le X$，这精确给出 $r(N)>0$ 的布尔值；但不提供表示数的大小，也不消除无限范围验证问题。
+
+\entry{085}{分段筛的左端点与正确性}
+\topicclass{无条件结论 · 有限素数表}
+对整数区间 $[L,U]$，$2\le L\le U$，先求出所有不超过 $\sqrt U$ 的素数。对每个这样的素数 $p$，从
+\[
+\max\{p^2,\ p\lceil L/p\rceil\}
+\]
+开始按步长 $p$ 标记直到 $U$。每个被标记数是合数；每个合数的最小素因子不超过自身平方根，且其倍数至少为 $p^2$，因此必被标记。由此得到分段区间内的完整素数表。起点若不含 $p^2$ 保护，可能误删区间内的素数 $p$ 本身。
+
+\entry{086}{模数恢复与有限非零证书}
+\topicclass{无条件结论 · 精确算术}
+对固定 $X$，有 $0\le r(N)\le X$ 当 $N\le X$。若整数 $m>X$，则 $r(N)\bmod m$ 唯一决定 $r(N)$；若使用多个两两互素模数且乘积超过 $X$，中国剩余定理同样给出唯一恢复。若只需证明正性，任意模数下余数非零已经足够；余数为零则不必然意味着表示数为零。所有模运算必须对应无混叠的真实卷积，不能忽略循环卷积的长度条件。
+
+\entry{087}{有限见证证书的独立核验}
+\topicclass{无条件结论 · 计算逻辑}
+对有限偶数集合 $I$，若给出函数 $w:I\to\mathbb Z$，满足 $2\le w(N)\le N/2$，且 $w(N)$、$N-w(N)$ 均经确定性素性检查，则 $I$ 上每个偶数均有表示。验证器须先检查定义域恰为 $I$、无遗漏或重复，然后检查两加数。生成器与验证器可以使用不同算法；验证器只需确认有限见证正确，不必重做搜索。随机抽样不等价于完整证书核验。
+
+\entry{088}{分块卷积的无遗漏条件}
+\topicclass{无条件结论 · 有限代数}
+将 $[2,X]$ 中的素数分成互不相交的有限块 $P_i$，记 $F_i(z)=\sum_{p\in P_i}z^p$。则
+\[
+P_X(z)^2=\sum_iF_i(z)^2+2\sum_{i<j}F_i(z)F_j(z).
+\]
+同块贡献一次，异块在有序表示中对应两个方向。若只验证同块卷积，可能漏掉异块表示；若只计 $i<j$ 而忘记系数2，则表示数错误。按位覆盖时只关心非零，不需乘2，但仍须覆盖所有块对。
+
+\entry{089}{有限范围的模卷积证书}
+\topicclass{无条件结论 · 模算术}
+对整数 $X\ge4$、模数 $m\ge2$，在 $(\mathbb Z/m\mathbb Z)[z]$ 中计算 $P_X(z)^2$。若某个系数 $[z^N]$ 非零，则整数系数必非零，故该 $N\le X$ 有表示。若模系数为0，不能确定整数系数是否为0，除非另知 $m>X$ 或按\topicref{086} 结合足够多的互素模数。模运算提供的是单向证书，不能把模零当作反例。
+
+\entry{090}{素数表的完整性与分段拼接}
+\topicclass{无条件结论 · 计算审计}
+若整数区间 $[2,X]$ 被有限个不交闭整数区间覆盖，且每段由\topicref{085} 的正确分段筛产生，则拼接后的素数表恰为 $\mathbb P\cap[2,X]$。证明是每个整数恰属一个区间，局部标记等价于合数判定。若区间端点存在空隙，整表会遗漏候选；若重叠，集合意义仍正确，但普通计数可能重复。有限验证必须同时检查区间覆盖与局部素性，不只是输出素数总数。
+
+\chapter{条件路线、研究边界与逻辑审计}
+\entry{091}{广义黎曼猜想与额外谱假设}
+\topicclass{条件研究 · 文献登记}
+2026年11月13日公开的 Li--Liu 论文摘要 \cite{liliu2026} 声称在狄利克雷广义黎曼猜想以及两个额外谱假设之一成立时，可推出充分大偶数的二元表示，并断言两个素数位于 $[N/3,2N/3]$ 内。机构摘要区分一个指定无零区域的谱假设和一个全部谱零点实部为 $1/2$ 的较强谱假设。本文仅登记摘要内容，不将其作为已核验定理使用。特别地，假设形如 $A\land(B\lor C)$，即使 $A$ 已证，也还需要 $B$ 或 $C$。充分大结论还须进行\topicref{083} 的阈值闭合。
+
+\entry{092}{平均成功与逐点正性的区别}
+\topicclass{无条件结论 · 逻辑模型}
+令 $a(2n)=0$ 当 $n$ 是2的正整数幂，否则为1。则
+\[
+\frac1X\sum_{2\le n\le X}a(2n)\longrightarrow1,
+\]
+因为零值至多 $\log_2 X$ 个，但仍有无穷多个零值。这说明平均值趋近1不足以推出逐点非零。此模型不是素数表示数；它仅检验从均值到全称命题的推理是否合法。
+
+\entry{093}{二元猜想的完整证明验收条件}
+\topicclass{等价判据 · 反例排除}
+$G$ 等价于存在整数 $B\ge4$，使所有 $4\le N\le B$ 的偶数都有素数表示，且所有偶数 $N>B$ 都有素数表示。这里讨论命题真值，而非预先假定存在证明。\forward 若 $G$ 为真，任选 $B\ge4$，两部分都是全称命题的限制。\backward 任取偶数 $N\ge4$，根据 $N\le B$ 或 $N>B$ 适用相应部分，得到 $r(N)>0$。在证明实践中，两部分均须获得独立、严格的证据；不能将未证的第二部分视为既成事实。全书的证明审查将分别记录渐近阈值、有限证书、条件依赖和逆向蕴涵。
+
+\entry{094}{抽象算子误差的范数充分条件}
+\topicclass{充分条件 · 谱论模型}
+设某个严格建立的表示公式具有 $R(N)=M(N)+\langle T_Nv_N,v_N\rangle$，其中 $M(N)>0$，$T_N$ 为希尔伯特空间上的有界自伴算子。由柯西–施瓦茨，
+\[
+|\langle T_Nv_N,v_N\rangle|\le
+\|T_N\|\|v_N\|^2.
+\]
+若 $\|T_N\|\|v_N\|^2<M(N)$，则 $R(N)>0$。若 $T_N$ 为希尔伯特–施密特算子，还可用 $\|T_N\|\le\|T_N\|_{\mathrm{HS}}$（由正交基展开及柯西–施瓦茨得到）。这是独立的抽象充分条件：本节没有构造与真实素数相关的 $T_N$，也没有证明 Li--Liu 所提出的额外谱假设。
+
+\entry{095}{逐项收敛与统一阈值的反例}
+\topicclass{无条件结论 · 量词审计}
+令 $a_{j,N}=\mathbf1_{j\ge N}$，$j,N$ 为正整数。对每个固定 $N$，$a_{j,N}\to1$；但对每个固定 $j$，$\inf_{N\ge1}a_{j,N}=0$。故逐个 $N$ 的近似极限不能交换为所有 $N$ 的统一下界。应用于截断级数、算子近似或数值计算时，若要统一证明全部充分大偶数正性，必须另行建立误差相对于主项的统一控制。
+
+\entry{096}{充分条件链的阈值与误差审计}
+\topicclass{充分条件 · 逻辑闭合}
+假设对所有偶数 $N>B$ 已经严格建立 $T(N)=M(N)+E(N)$，且 $M(N)\ge cN$、$|E(N)|\le\eta N$，其中 $0\le\eta<c$。\topicref{041} 的素数幂误差给出
+\[
+R(N)\ge(c-\eta)N-O(\sqrt N(\log N)^3).
+\]
+若余项的显式常数为 $K$，则在满足 $K(\log N)^3/\sqrt N<c-\eta$ 的范围内有正性。该比值对 $N>e^6$ 单调下降并趋于0，故一旦给出可验证阈值 $B_1>e^6$，其后的全部 $N$ 均覆盖；最后按\topicref{083} 拼接有限验证。若 $M,E$ 的界依赖未证假设，则最终结论也依赖该假设，不能借阈值闭合去掉前提。
+
+
+\gbtheorem{explicit-closure}{使用改进素数幂界的显式闭合}
+设本专题的 $c,\eta,B$ 满足所列条件。由引理~\gbauxref{power-explicit}，
+\[
+R(N)\ge N\left(c-\eta-\frac{10(\log N)^2}{\sqrt N}\right).
+\]
+函数 $(\log x)^2/\sqrt x$ 在 $x>e^4$ 单调下降，极限为0。若给定整数 $L>\max\{B,e^4\}$ 且 $10(\log L)^2/\sqrt L<c-\eta$，则每个偶数 $N\ge L$ 有表示。若另已无条件验证 $4\le N<L$ 的全部偶数，则在本专题的全部假设下得到 $G$。若这些假设本身无条件成立，才得到无条件结论。
+
+\entry{097}{自伴算子的单侧谱下界}
+\topicclass{充分条件 · 抽象谱模型}
+在\topicref{094} 的假设表示式下，若存在 $\beta_N\ge0$ 使 $T_N\ge-\beta_N I$（二次型意义），则
+\[
+R(N)\ge M(N)-\beta_N\|v_N\|^2 .
+\]
+所以只需 $\beta_N\|v_N\|^2<M(N)$。与控制全部算子范数相比，单侧下界允许正谱很大。若已知 $T_N$ 紧且自伴，可由负特征值的下界取得该估计；这仍需要先构造正确的表示式，不是关于真实素数算子的已证谱结论。
+
+\entry{098}{迹为零并不能控制负谱}
+\topicclass{无条件结论 · 谱反例}
+在 $\mathbb R^2$ 上取 $T=\operatorname{diag}(L,-L)$，$L>0$。则 $T$ 自伴且迹为0，但对单位向量 $v=(0,1)$，$\langle Tv,v\rangle=-L$，可任意负。因此单凭迹抵消不能推出逐向量的二次型下界；即使算子是有限秩、希尔伯特–施密特也一样。若谱路线中已建立迹估计，仍需连接所需向量或负谱控制。
+
+\entry{099}{条件证明的依赖传递}
+\topicclass{无条件结论 · 逻辑审计}
+设命题 $A,B,C,D$，已证 $(A\land B)\Rightarrow C$ 与 $C\Rightarrow D$。则只能无条件断言 $(A\land B)\Rightarrow D$；即使 $A$ 已证，若 $B$ 未证，也不能声称 $D$ 已证。反例赋值为 $A$ 真、$B,C,D$ 假，两个前提蕴涵都真而 $D$ 假。对哥德巴赫的条件性研究，应将解析假设、谱假设、有限阈值和后续归约分别登记，不能以已证明其中一个假设代替全部假设。
+
+\entry{100}{全书的命题边界与终审准则}
+\topicclass{无条件结论 · 证明验收}
+二元猜想只要求 $r(N)>0$ 的全称命题；主项渐近、固定比例区间中的表示、统一线性加权下界都是可能更强的研究目标。终审时对每条等价判据分别核查正反方向；对充分条件核查是否需要额外假设与有限阈值；对外引定理核查原始命题和使用范围。有限算例可以检查公式及发现错误，但不能推出无限量词。全书的一百个专题是研究组织的数量，并不声称一百个独立的等价形式，更不宣称解决二元哥德巴赫猜想。
+
+\backmatter
+\printbibliography[heading=bibintoc,title={参考文献}]
+\end{document}

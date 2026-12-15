@@ -1,0 +1,80 @@
+% 第三十批：BqCoeff, BqEntire, BqGrowth, BqKeyOf 的数学证明。
+\chapter{Siegel 四因子乘积、非负系数及 Taylor 关键不等式}
+\label{ch:siegel-key-107}
+令 $\chi_1,\chi_2$ 为模 $q_1,q_2$ 的非主实特征，
+$Q=q_1q_2$，$\psi(n)=\chi_1(n)\chi_2(n)$ 为模 $Q$ 的乘积字符。
+它在单位群上为同态，非单位处至少一因子为零；
+故确为 Dirichlet 特征且 $\psi^2$ 为主特征。
+本章先假定 $\psi$ 非主，设
+\[
+ F(s)=\zeta(s)L(s,\chi_1)L(s,\chi_2)L(s,\psi),\qquad
+ \lambda=L(1,\chi_1)L(1,\chi_2)L(1,\psi).
+\]
+\section{包括坏素数的非负系数}
+对任意素数 $p$，记 $b=\chi_1(p),d=\chi_2(p)$，
+二者在 $\{-1,0,1\}$。Euler 因子为
+$(1-X)^{-1}(1-bX)^{-1}(1-dX)^{-1}(1-bdX)^{-1}$，
+$X=p^{-s}$。若 $b,d$ 非零，则四个符号或全为正（因子 $(1-X)^{-4}$），
+或两个正两个负（因子 $(1-X^2)^{-2}$）。
+若恰一为零，另一为正时因子 $(1-X)^{-2}$，为负时 $(1-X^2)^{-1}$。
+若二者为零，则因子 $(1-X)^{-1}$。
+每种形式的幂级数系数均非负且常数项为1。
+由绝对收敛 Euler 乘积得
+$F(s)=\sum_{n\ge1}a_n n^{-s}$ 于 $\Re s>1$，
+$a_n\ge0,a_1=1$。坏素因子没有被略去。
+\section{解析去极点与圆周增长}
+设 $P(s)$ 为三个 $L$ 函数的乘积，整函数。
+$\zeta(s)-1/(s-1)$ 可去延拓为整函数，故
+\[
+ G(s)=(\zeta(s)-1/(s-1))P(s)+(P(s)-P(1))/(s-1)
+\]
+在 $s=1$ 补导数后整，且 $F=G+\lambda/(s-1)$。
+在圆周 $|s-2|=3/2$，有 $\Re s\ge1/2,|s|\le7/2,|s-1|\ge1/2$。
+第95章的积分式给 $|\zeta(s)|\le7+7=14$；
+各非主 $L$ 的模长至多 $2q_i|s|\le7q_i$（$\psi$ 模 $Q$）。
+故 $|F|\le14\cdot7^3 Q^2$。
+在一点由 Abel 尾和界，取截断 $N=q$，
+$|L(1,\chi)|\le1+\log q+2$，因为 $|A(u)|\le q$，
+尾界至多2。因此 $|L(1,\chi)|\le 4\log(3q)$，
+从而 $|\lambda|\le27\cdot4^3 Q^2$（用 $\log(3q)\le3q$）。
+置 $B_*=14\cdot7^3+54\cdot4^3+1$，
+圆周有 $|G|\le B=B_*Q^2$。
+这比原 \texttt{BqGrowth} 的 $Q^3$ 足够强，
+原更宽上界亦成立。
+
+\section{截断 Taylor 与极点账本}
+记 $x=2-\sigma$，$7/8\le\sigma<1$，则 $1<x\le9/8$。
+对于 $k\ge0$，
+\[
+ b_k=\frac{(-1)^kF^{(k)}(2)}{k!}
+ =\frac1{k!}\sum_{n\ge1}a_n n^{-2}(\log n)^k\ge0,\quad b_0\ge1 .
+\]
+逐项微分因任意固定阶的对数因子可由小正幂吸收，
+在 $2$ 的小邻域绝对一致收敛。
+$G$ 的 Taylor 在 $2-x$ 处前 $m$ 项恰为
+$\sum_{k<m}x^k(b_k-\lambda)$。
+余项 $E_m$ 由 Cauchy 系数估计满足
+$|E_m|\le4B(3/4)^m$，因 $x/(3/2)\le3/4$。
+再加回 $\lambda/(\sigma-1)=-\lambda/(x-1)$，
+利用有限等比和得到
+\[
+ F(\sigma)=\sum_{k<m}x^k b_k-\lambda x^m/(x-1)+E_m.
+\]
+特别 $m\ge1$ 时，
+$\Re F(\sigma)\ge1-|\lambda|x^m/(1-\sigma)-4B(3/4)^m$。
+注意不能直接在 $\sigma<1$ 使用 $F$ 的 Dirichlet 级数；
+只在收敛中心 $2$ 取导数并对整函数 $G$ 展开。
+取 $\ell=\log(4/3)$，
+$m=\lceil\log(8B)/\ell\rceil+1$，则尾项不超过 $1/2$，
+且 $m\le2+\log(8B)/\ell$。
+用 $\log x\le1-\sigma\le1/8$，
+\[
+ x^m\le e^2(8B_*)^{1/(8\ell)}Q^{2(1-\sigma)/\ell}.
+\]
+定义 $C=e^2(8B_*)^{1/(8\ell)}, K=2/\ell$，
+得到源 \texttt{BqKey} 的同形结论
+\[
+ \boxed{\Re F(\sigma)\ge
+ \tfrac12-C|\lambda|Q^{K(1-\sigma)}/(1-\sigma).}
+\]
+此处采用独立的显式常数，不声称与原 Lean 的 $C,K$ 数值相同。

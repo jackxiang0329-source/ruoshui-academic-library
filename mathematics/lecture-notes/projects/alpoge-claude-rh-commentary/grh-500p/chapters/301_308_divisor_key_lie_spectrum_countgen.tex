@@ -1,0 +1,306 @@
+% Batch 57: complete algebraic divisor extraction, conditional on the actual Sen input.
+\chapter{Lie 切空间、正规有限指数与形式指数}
+\label{ch:div-lie-301}
+固定源 OpenCoset.lean 定义 $Zcl(S)$ 为所有在 $S$ 上消失的矩阵多项式的共同零集，
+$Tan(S)$ 为这些多项式在单位矩阵处的共同导数核。令 $C$ 为代数闭特征零域，
+$S\subset GL_N(C)$ 为群像，$I(S)$ 为其消失理想。
+对 $Y\in Tan(S)$，令 $D_Y f(x)=df_x(Yx)$。
+对任意 $s\in S$，$f(xs)$ 在 $S$ 上为0，故在 $x=1$ 沿 $Y$ 求导得
+$D_Yf(s)=0$。所以 $D_Y I(S)\subset I(S)$；反向在单位处评价即得。
+交换子 $[D_Y,D_Z]=D_{ZY-YZ}$（在坐标函数上计算，再由 derivation 唯一性），
+故 $Tan(S)$ 对矩阵 Lie 括号封闭。以形式变量 $t$，有
+\[
+ f(\exp(tY))=\sum_{k\ge0}\frac{t^k}{k!}(D_Y^kf)(1).
+\]
+证明：对矩阵坐标成立（$d\exp(tY)/dt=Y\exp(tY)$），
+对多项式由形式链式法则及系数递推成立。
+若 $f\in I(S)$，每项为0，故整个级数为0。
+这给 TanField、TanLie、ExpVan；若 $Y^2=0$，$\exp(tY)=1+tY$ 为多项式，
+代 $t=1$ 得 $1+Y\in Zcl(S)$，即 Unip。
+ZclMul：对 $f\in I(S)$ 及 $s\in S$，$f(xs)$ 在 $S$ 上为0，
+故 $f(as)=0$ 对 $a\in Zcl(S)$；再对 $f(ay)$ 用闭包定义，
+得到 $f(ab)=0$。同样对任意矩阵乘法半群成立。
+对于群像，在 $GL_N$ 开子簇中取 Zariski 闭包 $G$，
+乘法与逆（逆在 $GL_N$ 上为正则映射）使其为代数子群；
+这里 $G=Zcl(S)\cap GL_N$，不是断言整个矩阵闭包只含可逆元。
+若 $U\triangleleft\Gamma$ 有限指数，$H=\overline{\rho(U)}^{Zar}\subset G$；
+有限陪集的闭包之并给 $G=\bigcup_j\rho(g_j)H$，
+其中不同的 $H$ 陪集不交且均闭，因此 $H$ 是含单位的开闭子簇。
+单位处 $G,H$ 的局部环相同，切空间相同，得到 TanIndex。
+矩阵闭包与其 $GL_N$ 开子簇的单位处切空间相同。
+这些步骤采用经典代数簇的 Zariski 闭包、局部环及形式微分，
+无需假定 $C$ 有复数拓扑或指数收敛。
+由第293章 Deg 多项式子式刻画，$\exp(tY)$ 在 $C((t))$ 上满足 Deg $n$；
+而 $(\exp(tY)-I)/t$ 也满足，因为非零仿射变换保持最小多项式次数。
+其矩阵项属于 $C[[t]]$，所以相应子式在 $C[[t]]$ 上为0，
+取常数项得到 Deg $n$ 的 $Y$。这正恢复 TangentDegree.lean 的论证。
+若 $n=0$，非零维单位矩阵不可能满足 Deg 0，故仅零空间边界。
+
+\chapter{稀疏 Lie 谱、Lagrange 幂等元及标量对角}
+\label{ch:div-struct-302}
+固定源 StructPf.lean 的 $X$ 属于 Lie，具有 $n$ 个满足 IsLac 的特征值 $e_i$，
+而所有 Lie 元具有最小多项式次数$\le n$（第301章）。
+因此 $X$ 的最小多项式恰为 $\prod_i(T-e_i)$，无重根；
+定义
+\[
+ p_i=\prod_{j\ne i}\frac{X-e_j I}{e_i-e_j}.
+\]
+它们为完整、非零、两两正交的幂等元，$X=\sum_i e_i p_i$；
+皆属于 $C[X]\subset A=C\langle\mathfrak g\rangle$，$\mathfrak g=lie(\rho)$。
+对有序对 $i\ne j$，非零差 $e_i-e_j$ 两两不同：
+若 $e_i-e_j=e_k-e_l$，即 $e_i+e_l=e_k+e_j$，
+约去双方公共指数；剩余若各为两个不同元素，则违反不交子集平均数分离；
+若一边重复，则为单元素平均等于另一边两元素平均；两边均重复亦迫使相等。
+故只可能 $(i,j)=(k,l)$。于是 $\operatorname{ad}X$ 在
+$\operatorname{Hom}(p_jV,p_iV)$ 上特征值为 $e_i-e_j$，
+利用该算子的 Lagrange 投影及 $\mathfrak g$ 对 $\operatorname{ad}X$ 稳定，
+得到 $p_iYp_j\in\mathfrak g$（$i\ne j$），即 Grade。
+若 $Y\in\mathfrak g$ 与所有 $p_i$ 交换，在 $V_i=p_iV$ 上记 $Y_i$。
+对 $s\in C$，$X+sY$ 的各块为 $e_iI+sY_i$。
+取 $s\ne0$ 避开有限多个跨块特征值碰撞：
+$e_i+s\alpha=e_j+s\beta$ 对 $i\ne j$ 至多一个解。
+各块至少贡献一个不同特征值，总计至少 $n$ 个；
+Deg $n$ 迫使恰 $n$ 个，且最小多项式平方自由。
+所以每块仅一个特征值且可对角化，$e_iI+sY_i$ 为标量，
+进而 $Y_i$ 为标量。这恢复 DiagScalar，无须预先假定 $Y$ 半单。
+将任意 $Y\in\mathfrak g$ 减去全部非对角块，得到仍在 $\mathfrak g$ 的对角元；
+故每个 $p_iYp_i$ 为标量角。
+令 $B$ 为所有矩阵 $a$ 满足 $p_iap_i\in Cp_i$ 且
+$p_iap_j\in\mathfrak g$（$i\ne j$）的集合。
+它含 $I,\mathfrak g$，且对加法、标量封闭。对 $a,b\in B$，
+$p_iabp_k=\sum_j(p_iap_j)(p_jbp_k)$。
+若 $i\ne k$，当 $j=i,k$ 时由标量角给 Lie 元；
+其余 $j$ 时逆序乘积为0，故正序乘积等于 Lie 括号，仍在 $\mathfrak g$。
+若 $i=k$ 且 $j\ne i$，两因子的括号为块对角 Lie 元；
+其 $i$ 角等于正序乘积，故为标量。$j=i$ 情况直接。
+于是 $B$ 为代数，$A\subset B$，得到 AlgStruct 的两个结论。
+该论证对应 AlgStruct2.lean，而不是假定 Lie 代数对任意乘法封闭。
+
+\chapter{Lie 包络的半单性、幂等元共轭和初等因子}
+\label{ch:div-idem-303}
+对任何 $g\in\Gamma$，共轭 $x\mapsto\rho(g)x\rho(g)^{-1}$
+保持群像，因此其微分保持 $\mathfrak g$，进而正规化 $A$。
+若 $W\subset V$ 为 $\Gamma$ 不变空间，则保持 $W$ 的矩阵组成线性闭子空间；
+所有 $\rho(g)$ 属于其中，故消失线性方程的微分使 $\mathfrak g$ 保持 $W$，
+$A$ 亦保持 $W$。得到 EnvStab。
+令 $J=\operatorname{rad}A$，因正规化，$JV$ 是 $\Gamma$ 不变空间。
+由 $\rho$ 半单，取 $\Gamma$ 不变补 $W$，故 $W$ 也被 $A$ 保持。
+于是 $JW\subset JV\cap W=0$，从 $V=JV\oplus W$ 得 $JV=J^2V$，
+反复至 $J^m=0$ 得 $JV=0$，忠实矩阵作用给 $J=0$。
+若 $Y\in A$ 且所有 $aY$ nilpotent，则 $1-aY$ 对每个 $a$ 可逆，
+由 Jacobson 根基判据 $Y\in J=0$。所以 NoNil 成立。
+这恢复 SemisPf.lean 的核心。
+由 Artin--Wedderburn（代数闭域），$A=\prod_\alpha M_{d_\alpha}(C)$；
+第302章的标量角表明每个 $p_i$ 是某一块中的秩1原始幂等元，
+在每块组成完整正交系统。选各一维像的基向量，得矩阵单位 $E_{ij}$
+（不同简单块时取0），满足 MUnits。
+若另一系统 $q_i$ 也有标量角，则每块中两系统的指标数均为 $d_\alpha$。
+在每块内选择双射 $\pi$：对 $p_i,q_i$ 属于同一块的指标，先固定 $i$，
+再任意匹配剩余指标。两系统基向量的可逆变换给 $v\in A^\times$，
+$v p_j=q_{\pi(j)} v$。若 $q_i A p_i\ne0$，两者必在同一块，
+故 $\pi(i)=i$，这正是实际 IdemConj 的额外要求。
+任何 $v\in A^\times$ 可写为 $v=uD$，$D=\sum_i d_i p_i$，$d_i\ne0$，
+$u$ 为有限个 $1+cE_{ij}$（$i\ne j$、同块）的乘积：
+每块选择对角矩阵使其 determinant 等于该块 $v$ 的 determinant，
+剩余矩阵 determinant 1，由高斯消元的初等加行生成 $SL_d$。
+为明确不依赖缩放与交换的偷换，二阶
+$\operatorname{diag}(t,t^{-1})$ 可写为
+$w(t)w(-1)$，$w(t)=(I+tE_{12})(I-t^{-1}E_{21})(I+tE_{12})$；
+它是矩阵 $\left(\begin{smallmatrix}0&t\\-t^{-1}&0\end{smallmatrix}\right)$。
+这同时提供符号交换与所需对角缩放，$d=1$ 时剩余为1。
+因此 $u\in Tv(A,p)$。所有逆仍在 $A$，也可由 Cayley--Hamilton 直接见之。
+此处使用标准有限维半单代数与初等矩阵理论，恢复实际 Struct 与 Key 所需的这些叶。
+注意 $q_i$ 的构造在下一章取 $q_i=R^{-1}p_iR$，不是任意置换原 $p_i$。
+
+\chapter{稀疏形式指数的代数专门化与跨循环谱分离}
+\label{ch:div-torus-304}
+固定源 TorusPtPf.lean：令 $X=\sum e_i p_i\in Tan(S)$，
+$\tau_i(t)=\exp(e_it)\in C[[t]]$，则 $\exp(tX)=\sum\tau_i(t)p_i$。
+第301章给所有消失多项式在该形式点为0。
+对于有限常数集 $B\subset C$，任意非空不交指标集 $O,O'$，
+由 IsLac 得 $A_0=|O'|\sum_{i\in O}e_i\ne
+B_0=|O|\sum_{i\in O'}e_i$。
+故 $\exp(A_0t)-b\exp(B_0t)\ne0$ 对所有 $b\in B$：
+$b\ne1$ 时常数项非零，$b=1$ 时一次项非零。
+同时各 $\tau_i(t)$ 常数项1。以第293章 Nullstellensatz 专门化
+应用至形式点的消失理想（$C[[t]]$ 为整域，评价核为素理想），
+同时保留有限个这些非零多项式，得到 $\tau_i\in C^\times$，
+\[
+ D_\tau=\sum_i\tau_i p_i\in Zcl(S),\qquad
+ (\prod_{i\in O}\tau_i)^{|O'|}
+ \ne b(\prod_{i\in O'}\tau_i)^{|O|}.
+\]
+这完整给 TorusPt 及 MulLac，无须取实际数值指数或声称所有 $e_i$ 线性独立。
+现设 $x\in GL(V)$，$xp_i=p_{\pi(i)}x$。
+置 $y=xD_\tau$。在置换 $\pi$ 的一个循环 $O$（长度 $r$）的空间
+$V_O=\bigoplus_{i\in O}V_i$ 上，有
+\[
+ y^r=(\prod_{i\in O}\tau_i)x^r.
+\]
+故 $y|_{V_O}$ 的每个特征值 $\lambda$ 满足
+$\lambda^r=(\prod_O\tau_i)\beta$，
+$\beta\ne0$ 为 $x^r$ 的特征值。
+若另一循环 $O'$ 长度 $s$ 有同一 $\lambda$，则
+$(\prod_O\tau_i)^s=(\beta'^r/\beta^s)(\prod_{O'}\tau_i)^r$。
+可取 $B$ 为所有 $1\le r,s\le n$ 与 $x^r,x^s$ 的非零特征值
+产生的上述有限比值集合，MulLac 排除碰撞。
+这是 GenSpecProof.lean 的实际公式。
+每个循环至少给 $r$ 个不同特征值：取 $y^r|_{V_i}$ 的非零特征向量 $v$、
+特征值 $\gamma\ne0$，向量 $v,yv,\ldots,y^{r-1}v$ 位于不同非零块，线性无关，
+其张成上的 $y$ 为循环伴随矩阵，特征多项式 $T^r-\gamma$，
+在代数闭特征零域有 $r$ 个不同根。
+各循环谱互不交，故共至少 $\sum_O|O|=n$ 个不同根。
+若 $y$ 还满足 Deg $n$，则其最小多项式恰为这些根的平方自由乘积；
+因此 $y$ 可对角化且每个固定循环（$r=1$）只能有一个特征值，
+在该块为标量。得到 CycleCount 的 HasEig $n$ 及固定角标量结论。
+没有假定所有循环内部原矩阵 $x$ 事先可对角化。
+
+\chapter{Key 的完整矩阵代数拼合与 DivWCoreLac}
+\label{ch:div-key-305}
+真正 Key_of 位于 SumMulSum.lean（不是 KeyPf.lean）。
+以下依照其数学结构重构。令 $R=\rho(g)$，$A=env(\rho)$，
+$q_i=R^{-1}p_iR$。第303章给 $v\in A^\times,\pi$，
+$v p_j=q_{\pi(j)}v$，并在 $q_iAp_i\ne0$ 时 $\pi(i)=i$。
+写 $v=uD$ 如第303章，则 $Ru$ 也按 $\pi$ 置换 $p_j$。
+给任意正规有限指数子群 $U$，第301章 TanIndex 保证 Lie 元属于 $Tan(\rho(U))$。
+每个 $E=p_jap_k$（$j\ne k$）在 Lie 中且 $E^2=0$，
+故初等因子 $1+E\in Zcl(\rho(U))$，乘法闭性给 $u$ 属于该闭包。
+对 $x=Ru$ 应用第304章 TorusPt 与 GenSpec，得 $D_\tau\in Zcl(\rho(U))$
+使 $y=RuD_\tau$ 跨循环谱分离。
+由 $R\in\rho(\Gamma)$、ZclMul，$y\in Zcl(\rho(\Gamma))$；
+第293章 Deg 闭性给 Deg $n$ 的 $y$。
+第304章 CycleCount 给 HasEig $n$，且 $\pi(i)=i$ 时
+$yp_i=p_iy=c_i p_i$。
+于是 $m=uD_\tau\in Zcl(\rho(U))$，$Rm$ 有 $n$ 个不同特征值。
+另一方面若 $p_i aR p_i\ne0$ 对某 $a\in A$，
+左乘 $R^{-1}$ 得 $q_i(R^{-1}aR)p_i\ne0$，其中括号属于 $A$。
+故 $\pi(i)=i$，并且
+\[
+ p_iR=p_i y m^{-1}=p_i(c_i m^{-1}),\qquad c_i m^{-1}\in A.
+\]
+这同时证明实际 Key 的两个结论。结合第294章 BigCorner，存在
+含群像的半单矩阵代数 $A'$，其 $n$ 个幂等元均有标量角；
+取全部简单类型各一次得到 $\dim W=n$、连续半单 $r$ 及 Inside/Covers。
+为恢复实际 DenseAlg，不需要从 Zariski 闭包直接选一个拓扑近点。
+令 $B_0A_0=I$ 为上述包含及投影，定义多项式映射 $L(z)=B_0zA_0$。
+对 $z=\rho(h)$，$\operatorname{charpol}(L(z))$ 湮灭 $z$，
+由覆盖交织成立；这是关于 $z$ 项的多项式恒等式，
+故对 $z\in Zcl(\rho(\Gamma))$ 同样成立。
+特别取 $z=Rm$，它有 $n$ 个不同根，故 $\operatorname{charpol}(L(Rm))$ 可分。
+若所有 $u\in U$ 的 $r(gu)$ 都不可分，则
+$\operatorname{disc}(\operatorname{charpol}(L(Rz)))$ 在 $\rho(U)$ 上恒0，
+从而在 $m$ 上亦0，矛盾。故每个正规有限指数陪集均有可分点。
+实际绝对 Galois 群为 profinite，该结论立即给可分点拓扑稠密。
+一般紧拓扑群的 FinDense 也可用以下 OpenCoset 论证：
+若某矩阵多项式在非空开集 $gO$ 上恒0（$O$ 为单位邻域），
+在 $O$ 内选对称开单位邻域 $V$，使 $Z=Zcl(r(V))$
+在所有这样的邻域的闭包中极小（Zariski 闭集满足降链条件）。
+对 $u\in V$，$V\cap uV$ 含单位，是开邻域，含一个对称开单位邻域；
+故其像的闭包等于 $Z$，从而 $Z\subset r(u)Z$。
+对 $u^{-1}$ 同理得反向包含，所以 $r(u)Z=Z$。
+左乘稳定 $Z$ 的元素构成含 $V$ 的开子群 $H$；
+紧性给有限指数，取正规核 $U$（有限个共轭之交），仍有限指数。
+因 $I\in Z$，$r(H)\subset Z$，原多项式在 $r(g)Z$ 恒0，
+故在 $gU$ 恒0。与 Key 的陪集非消失矛盾。
+因此源 FinDense 的一般紧群情形亦得到纸面证明。
+第295章 determinant、ProdGen 及第294章堆叠覆盖映射完成 DivWCoreLac 的
+数学推导（经典 Nullstellensatz、Artin--Wedderburn、有限维代数根基等为输入）。
+PDivSet 将 HTRichEx 经 SenWLac/LacBridge 给出所需 Lie 元，
+再直接调用这一结论。故本轮关闭的是 DivWCoreLac 的代数部分，
+不是 HTRichEx 到 Lie 元的实际 p-adic Hodge 桥，也未证明几何 seed/VBase 存在。
+源全部 Lean 内核依赖尚未重放，不能等同于形式验证完成。
+
+\chapter{CountCore 的 Hilbert--Schmidt 界与有限测试处并集}
+\label{ch:countgen-306}
+固定源 CountCore.lean：真实有限双陪集代表集合 $X$，无穷处型 $W$ 维数 $d$，
+选一组基并使其表示矩阵项模$\le M_0$（紧群连续作用）。
+评价映射 $\mathrm{ev}:V\to\mathbb C^{X\times\{1,\ldots,d\}}$
+为单射，因为真实左有理不变、右水平固定与无穷处等变可将任意值还原到代表。
+设有限支撑 Hecke 元 $h$ 固定坏谱空间 $V$，右作用在代表上的表达
+给矩阵 $B$，其中第 $(x,i)$ 行对每个支撑元 $g$ 贡献
+$h(g)m_{x,g,i,j}$ 至 $(\pi(x,g),j)$。
+实际 sep 条件保证固定 $x$ 时 $\pi(x,g)$ 对 $g\in\operatorname{supp}h$ 单射；
+因而不会有多项贡献相加造成额外支撑基数因子。
+所以
+\[
+ \|B\|_{\rm HS}^2\le |X|d^2M_0^2\sum_g|h(g)|^2.
+\]
+对 $\mathrm{ev}(V)$ 取正交归一基并扩充为全空间基；
+因 $B$ 在该空间为恒等，$\dim V\le\sum_i\|Be_i\|^2=\|B\|_{\rm HS}^2$。
+这恢复实际 HS 和 CountCore。即使 $B$ 不是自伴或投影，估计仍成立。
+真实 Count 还需 $|X|$ 相对于水平指数的统一控制及有限支撑分离，
+源 Cover、Sep、PartFacts 提供这些输入，本轮未独立证明。
+CountGen.lean 对有限测试处集合 $S$ 取
+$\epsilon=1/(2(|S|+1))$，对每处使用 Count 与 NeglAt，
+在足够高统一水平 $J_m$，各处坏谱空间 $V_w$ 维数
+$\le\epsilon H_m$，$H_m=|J_0/J_m|$。
+坏谱的任一简单分量至少有一处坏，故总坏谱在 $\sum_{w\in S}V_w$ 内，
+由有限维空间和的维数次可加性，
+\[
+ 2\dim V_{\rm bad}\le 2|S|\epsilon H_m
+ =\frac{|S|}{|S|+1}H_m\le H_m.
+\]
+$S=\varnothing$ 时坏谱为0。这里取各处阈值的最大值，不需不同处水平独立。
+这接通第297章 StepCore 的精确一半维数阈值。
+当前未闭合的 Count 输入已缩小到真实 Cover/Sep 以及局部 NeglAt 的构造，
+不应继续重复维数并集与误差迭代。
+
+\chapter{局部小范数谱截取的精确条件}
+\label{ch:neglat-307}
+固定 NeglAt.lean 的实际证明通过 GlobOp 和 Small：
+给非零谱多项式 $\Phi$，Small 选有限对称 Laurent 多项式 $p$，
+要求在坏谱上恰取1，并且
+$\int_{\mathbb T^a}|p|^2$ 任意小。
+这里精确取1不是仅在紧环面上近似指示函数。
+在一个可明确验证的情形，设坏谱为 $\Phi(z)=0$，
+$\Phi$ 为非零对称 Laurent 多项式，坏点在代数复环面内。
+令 $\Phi^*(z)=\overline{\Phi}(z^{-1})$（对系数共轭），
+在单位环面 $\Phi\Phi^*=|\Phi|^2$。取
+$M>\max_{\mathbb T^a}|\Phi|^2$，定义
+\[
+ p_k(z)=(1-\Phi(z)\Phi^*(z)/M)^k .
+\]
+它对所有 $\Phi(z)=0$ 的复非零坐标（不只酉坐标）恰为1，
+且在单位环面上 $0<p_k\le1$，在非零 $\Phi$ 处趋0。
+非零 Laurent 多项式的单位环面零集 Haar 零测：
+乘单项式化为普通多项式，按最后一个变量展开；
+除去其一个非零系数的零集（按维数归纳零测），
+每条剩余一维切片至多有限个零点，Fubini 即得。
+故支配收敛给 $\int|p_k|^2\to0$。
+若 $\Phi$ 非对称但坏条件涉及任意坐标排列，先取各排列下 $\Phi$ 的乘积，
+仍为非零 Laurent 多项式且对称，其零集覆盖所需坏点。
+这是 Small 所需的一种独立数学构造；实际 Small 还需匹配源
+Sym、GenAt、star 与允许的 Satake 变量，本轮未读 Small 的完整声明，
+故不标记为该源定理已全量验证。
+若真实 GlobOp 给 Hecke 元 $h$ 在坏谱上作用恒等，且
+$\sum_g|h(g)|^2\le C\int|p|^2$（常数 $C$ 独立于所选 $p$），
+取积分小于 $\delta/(|C|+1)$，则 $\sum_g|h(g)|^2<\delta$，
+并保留实际 split/apart、支撑分离。第306章给坏谱维数估计。
+这一估计的关键仍是 GlobOp、LocOp、Planch 的真实归一与上界，
+不能从环面 Laurent 多项式的 Parseval 直接推断 Hecke 代数的 Plancherel 密度。
+本轮未独立证明该局部球面变换及测度。
+第298章 FamEx 权重同余族与 SepPoly 的 $p$-进紧集分离是另一不同问题，
+本章复环面构造不能替代它们。
+
+\chapter{本批依赖验收及剩余义务}
+\label{ch:div-closure-308}
+本批实质推进：第301--305章与第293--295章合起来，
+在经典特征零代数几何/有限维代数输入下给 DivWCoreLac 的连贯纸面重构：
+Deg 闭性、Lie 形式指数、谱投影与 Grade、AlgStruct、NoNil、
+幂等元共轭、初等因子、MulLac 专门化、跨循环谱分离、Key、
+BigCorner、最小覆盖表示、DenseAlg/FinDense、determinant/ProdGen。
+特别此前待补的 Struct/Key 不再仅作为本纸面代数链的假设。
+本批使用的实际定义见 OpenCoset.lean、CycleCount.lean、
+StructPf.lean、SumMulSum.lean、TorusPtPf.lean、GenSpecProof.lean、
+CycleCount2.lean、DivPlus.lean 等。
+真实 FinDense 的一般紧群结论也已给出不依赖 profinite 假设的证明，
+但不宣称重放了源 OpenCoset_of 所转引的 CapelliIdentities/CosetOfCover。
+需要下一步逐项验证 PDivSet 的 SenWLac/LacBridge 与 HTRichEx 的
+几何/Hodge 输入；仅代数定理不足以推出全局几何 Galois 表示存在。
+第306--307章给实际 CountGen 的 Hilbert--Schmidt 与有限并集估计，
+并给环面多项式小范数构造；GlobOp/Planch、Cover/Sep、
+FamEx/FamWt、CoverExists/Breuil--Kisin、权一几何及 VWin 仍待闭合。
+第211章等秩反例与第292章严格分支继续保留，
+本批未重构 Siegel--Weil 的实际局部首项或晶体比较。
+不以章节数估计最终证明完成率。未执行独立 Lean kernel replay，
+未确认 XeLaTeX 编译；最终 GRH 尚未独立闭合。

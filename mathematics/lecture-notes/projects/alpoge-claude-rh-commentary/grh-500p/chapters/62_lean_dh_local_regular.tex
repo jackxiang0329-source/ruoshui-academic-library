@@ -1,0 +1,218 @@
+% 第十五批第62章：固定原始 Lean 版 DHCauchy 与 DHLocal 的真正接口。
+\chapter{局部零点展开：正则对数导数、Cauchy 界与主特征消极点}
+\label{ch:lean-dh-local-regular}
+
+\begin{auditnote}
+本章直接核对原始
+\texttt{PNTDHSt.lean}、
+\texttt{PNTDHCauchy.lean}、
+\texttt{PNTDHLocal.lean}。
+真实声明分别是
+\texttt{DHCauchy}、
+\texttt{deuring\_heilbronn\_cauchy : DHCauchy}、
+\texttt{deuring\_heilbronn\_local : DHCauchy \texorpdfstring{$\to$}{to} DHLocal}。
+本章完整证明局部有限零点去极点与
+归一化高阶导数的\emph{条件式}估计；
+产生零点重数及正则部分幅度的
+\texttt{landau\_local3} 是仍须单独重构的
+深层输入，不虚称已经证明它。
+\end{auditnote}
+
+\section{精确源类型与几何}
+固定 $M\ge3$、字符 $\psi\bmod M$
+及实数 $t$，源文件
+\texttt{DHLocal} 选取
+\[
+ z_t=\frac{26}{25}+it,\quad
+ \mathcal B_t=\{z:|z-z_t|\le4/25\}.
+\]
+它要求存在与 $M,\psi,t$ \emph{统一}的
+$C>0$、有限零点集 $Z$、重数函数
+$m:Z\to\mathbb N_{\ge1}$，满足
+\begin{equation}\label{eq:DH-local-mass}
+ \sum_{\rho\in Z}m(\rho)
+ \le C\log\bigl(M(|t|+2)\bigr),
+ \qquad \Re\rho<1\quad(\rho\in Z).
+\end{equation}
+对 $1<\Re s$ 且 $|s-z_t|\le1/25$，
+源类型还要求
+\begin{align}
+ \biggl|
+ &\frac{(-1)^k}{k!}
+   D_\psi^{(k)}(s)
+ -\mathbf1_{\psi=1}\frac1{(s-1)^{k+1}}\notag\\
+ &\qquad+
+   \sum_{\rho\in Z}\frac{m(\rho)}{(s-\rho)^{k+1}}
+ \biggr|
+ \le C\log\bigl(M(|t|+2)\bigr)25^k.
+ \label{eq:DH-local-type}
+\end{align}
+$D_\psi=-L'/L$。
+主特征的零点类型实际是
+\texttt{IsLZero}，不能把 $s=1$
+的极点错误列为零点。
+
+\section{局部对数导数的可去极点}
+\begin{lemma}[有限零点正则化]\label{lem:DH-local-removal}
+设 $f$ 在开域 $U\subset\mathbb C$
+全纯且不恒为零，有限集
+$Z$ 恰为所研究连通子域内的全部零点，
+$m(\rho)$ 为各点的真实零点阶数。
+则
+\[
+ H(z)=\frac{f'(z)}{f(z)}
+      -\sum_{\rho\in Z}\frac{m(\rho)}{z-\rho}
+\]
+在该子域去掉 $Z$ 的部分全纯，
+并在每个 $\rho\in Z$ 具有唯一可去延拓。
+\end{lemma}
+\begin{proof}
+在每个 $\rho$ 附近，
+由全纯函数零点的局部分解
+\[
+ f(z)=(z-\rho)^{m(\rho)}g_\rho(z),
+ \qquad g_\rho(\rho)\ne0
+\]
+得到
+$f'/f=m(\rho)/(z-\rho)+g_\rho'/g_\rho$。
+第二项全纯，其他零点对应的
+$(z-\rho')^{-1}$ 在 $\rho$ 附近也全纯。
+因此相减后局部无奇性，
+按唯一解析延拓拼接。
+\end{proof}
+
+\begin{lemma}[高阶零点极项的精确相消]
+\label{lem:DH-local-derivative}
+在上述条件下，若 $s\notin Z$、
+$k\ge0$，则
+\begin{align}
+ &\frac{(-1)^k}{k!}
+   \left(\frac{-f'}f\right)^{(k)}(s)
+  +\sum_{\rho\in Z}\frac{m(\rho)}{(s-\rho)^{k+1}}
+ \notag\\
+ &\hspace{3em}
+  =-\frac{(-1)^k}{k!}H^{(k)}(s).
+ \label{eq:DH-regular-identity}
+\end{align}
+\end{lemma}
+\begin{proof}
+$(-f'/f)(z)=-H(z)-
+\sum_{\rho\in Z}m(\rho)/(z-\rho)$；
+而
+\[
+ \frac{d^k}{dz^k}(z-\rho)^{-1}
+ =(-1)^kk!(z-\rho)^{-k-1}.
+\]
+乘以 $(-1)^k/k!$ 后所有极项
+系数均为 $-m(\rho)$，
+恰与左边加回的极项逐个抵消。
+\end{proof}
+
+\section{准确继承 Lean 的几何常数}
+\begin{lemma}[Cauchy 归一化转移]\label{lem:DH-cauchy-transfer}
+设 $r>0$，$H$ 在
+$B(z_0,r/6)$ 全纯，
+并在此球满足
+\[
+ |H(z)|\le A.
+\]
+则对 $|s-z_0|\le r/12$ 与所有 $k\ge0$，
+\begin{equation}\label{eq:DH-cauchy-transfer}
+ \left|\frac1{k!}H^{(k)}(s)\right|
+ \le A\left(\frac{12}r\right)^k.
+\end{equation}
+\end{lemma}
+\begin{proof}
+以 $s$ 为圆心取任意
+$0<R<r/12$，其闭圆盘包含于
+$B(z_0,r/6)$。
+Cauchy 公式给
+$|H^{(k)}(s)|/k!\le A/R^k$。
+令 $R\uparrow r/12$ 即得。
+\end{proof}
+原始 \texttt{DHCauchy} 的真实界是
+\[
+ A=\frac{72\log B}{r},\quad
+ \sum_{\rho\in Z}m(\rho)\le\frac{\log B}{\log2},
+\]
+且 $Z$ 正是
+$|z-z_0|\le r/3$ 的零点集。
+所以
+\eqref{eq:DH-regular-identity} 与
+\eqref{eq:DH-cauchy-transfer} 立刻给出
+\[
+ \left|\frac{(-1)^k}{k!}
+ \left(\frac{-f'}f\right)^{(k)}(s)
+ +\sum_{\rho\in Z}\frac{m(\rho)}{(s-\rho)^{k+1}}
+ \right|
+ \le\frac{72\log B}{r}
+ \left(\frac{12}{r}\right)^k.
+\]
+但这里关于 $Z$、$m$、$A$
+的\emph{存在与数值界}来自
+\texttt{landau\_local3}，
+不是本章三个初等引理自动产生的。
+
+\section{主特征的极点抵消：符号不可反}
+原始 \texttt{PNTDHLocal.lean}
+主支使用整函数
+\[
+ F_0(s)=(s-1)L(s,\chi_0)
+ \qquad(s\ne1)
+\]
+及在 $s=1$ 的可去延拓。
+已知 $F_0(1)\ne0$，
+并在 $\Re s>1$ 取对数导数得到
+\begin{equation}\label{eq:DH-pole-remove}
+ -\frac{F_0'(s)}{F_0(s)}
+ =D_{\chi_0}(s)-\frac1{s-1}.
+\end{equation}
+故对每个 $k$，
+\[
+ \frac{(-1)^k}{k!}
+ \left(-\frac{F_0'}{F_0}\right)^{(k)}(s)
+ =
+ \frac{(-1)^k}{k!}D_{\chi_0}^{(k)}(s)
+ -\frac1{(s-1)^{k+1}}.
+\]
+这解释了真实
+\eqref{eq:DH-local-type} 中
+\emph{负号的主极点校正}。
+若将其写成加号，
+高阶主极点就会被重复计入。
+
+原始 \texttt{PNTDHLocal.lean}
+的 \texttt{deuring\_heilbronn\_local}
+首先从 \texttt{lfunction\_polynomial\_growth}
+取得全局增长常数 $C_0$，
+随后选
+$K=\max(10400,52C_0)$，
+并构造
+\[
+ C=150(\log K+2).
+\]
+主支通过
+\texttt{dhl\_triv}，
+非主支通过 \texttt{dhl\_nontriv}；
+两者都调用依赖
+\texttt{DHCauchy} 的
+\texttt{dhl\_core}。
+这里这些 $K,C$ 是\emph{源码构造值}，
+并非我们已把全部增长估计重新证明。
+
+\section{源码分层审计}
+本章作为局部技术铺垫，
+先推导了有限零点去极点、高阶正规化、
+Cauchy 传递与主极点消去的正确符号。
+第 \ref{ch:landau-local-full} 章随后从
+最大模原理与解析对数完整证明
+\texttt{landau\_local3} 所需的两项
+定量预算；第
+\ref{ch:dh-local-full-assembly} 章
+另证明主、非主 Dirichlet $L$
+函数的相对增长并合成
+\eqref{eq:DH-local-type} 的
+完整数学形式（明确使用经典
+$\Re s\ge1$ 无零线输入）。
+原 Lean 隐式实例及 tactic
+的完整 S2 对照仍未完成。

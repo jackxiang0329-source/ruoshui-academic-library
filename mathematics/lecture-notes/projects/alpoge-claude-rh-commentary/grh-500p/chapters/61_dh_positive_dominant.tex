@@ -1,0 +1,186 @@
+% 第十四批，第61章：以真实 Lean DHPos、DHDom 类型重构正性。
+\chapter{Deuring--Heilbronn 正性与支配：四个对数导数的统一级数证明}
+\label{ch:dh-positivity-dominance}
+
+\begin{auditnote}
+本章直接核对固定 Lean 原始版
+\texttt{PNTDHSt.lean}、
+\texttt{DHFinish2Of.lean}、
+\texttt{PNTDHPos.lean} 和
+\texttt{PNTDHDom.lean}。
+独立给出两个被证明项
+\texttt{deuring\_heilbronn\_positivity : DHPos}
+与
+\texttt{deuring\_heilbronn\_dominant : DHDom}
+的纸面级数论证。
+这里的严格性来自 $\Re s>1$
+的绝对收敛 Dirichlet 级数，
+不涉及 GRH 及例外零点结论；
+更难的 \texttt{DHIneqF} 仍需
+\texttt{DHLocal} 等独立输入。
+\end{auditnote}
+
+\section{所有导数的统一符号}
+对模 $M\ge3$ 的字符 $\chi$，设
+\[
+ D_\chi(s)=-\frac{L'(s,\chi)}{L(s,\chi)},
+ \qquad \Re s>1.
+\]
+对所有整数 $k\ge0$，有
+\begin{equation}\label{eq:dh-log-der-series}
+ (-1)^k D_\chi^{(k)}(s)
+ =\sum_{n\ge1}
+ \Lambda(n)(\log n)^k\chi(n)n^{-s}.
+\end{equation}
+\begin{lemma}[高阶逐项求导的合法性]
+\label{lem:dh-high-derivatives}
+公式 \eqref{eq:dh-log-der-series}
+在每一个闭子半平面 $\Re s\ge1+\varepsilon$
+上一致绝对收敛，故与通常复导数相等。
+\end{lemma}
+\begin{proof}
+对 $\varepsilon>0$，
+$|\chi(n)|\le1$、$\Lambda(n)\le\log n$，
+因此级数由
+$\sum_{n\ge2}(\log n)^{k+1}n^{-(1+\varepsilon)}$
+控制，后者可由积分判别法证明收敛。
+在 $\Re s>1$ 已知的 Euler
+乘积对数导数从 $k=0$ 得
+\eqref{eq:dh-log-der-series}。
+局部一致收敛允许重复逐项求导，
+每次引入因子 $-\log n$。
+\end{proof}
+
+\section{二次字符的取值范围必须从群结构推得}
+令 $\chi_1$ 为满足 $\chi_1^2=1$
+的 Dirichlet 字符（Lean 中这个 $1$
+是乘法单位字符）。
+对于每个 $n$：
+若 $(n,M)=1$，则
+$\chi_1(n)^2=1$，
+故 $\chi_1(n)\in\{-1,1\}$；
+若 $(n,M)>1$，则任何模 $M$
+的 Dirichlet 字符均取 $0$。
+因此
+\begin{equation}\label{eq:dh-char-values}
+ \chi_0(n)+\chi_1(n)
+ =\begin{cases}
+   1+\chi_1(n)\in\{0,2\}, &(n,M)=1,\\
+   0,&(n,M)>1,
+  \end{cases}
+\end{equation}
+其中 $\chi_0$ 是模 $M$ 的主特征。
+
+\begin{theorem}[四个高阶对数导数的非负实部]
+\label{thm:dh-positive-sum}
+设 $\chi_1^2=\chi_0$、
+$\chi$ 为任意模 $M$ 字符，
+$k\ge0$、$\sigma>1$、$\gamma\in\mathbb R$。
+则
+\begin{align}
+ 0\le \Re\Bigl((-1)^k\bigl(
+ &D_{\chi_0}^{(k)}(\sigma)
+ +D_{\chi_1}^{(k)}(\sigma)\notag\\
+ &+D_\chi^{(k)}(\sigma+i\gamma)
+ +D_{\chi\chi_1}^{(k)}(\sigma+i\gamma)
+ \bigr)\Bigr).
+ \label{eq:dh-positive-four}
+\end{align}
+这是原始 Lean \texttt{DHPos}
+类型的数学内容。
+\end{theorem}
+\begin{proof}
+对每个整数 $n\ge2$，令
+\[
+ w_n=\frac{\Lambda(n)(\log n)^k}{n^\sigma}
+ \ge0,\qquad
+ b_n=\chi(n)e^{-i\gamma\log n}.
+\]
+若 $(n,M)>1$，四条字符在该
+$n$ 处均为零，故这项贡献为零。
+若 $(n,M)=1$，令 $a_n=\chi_1(n)$；
+由 \eqref{eq:dh-char-values} 知
+$a_n=\pm1$，且 $|b_n|\le1$。
+四项实部严格合并为
+\[
+ w_n\Re(1+a_n+b_n+a_nb_n)
+ =w_n(1+a_n)(1+\Re b_n)\ge0,
+\]
+因为 $1+a_n\ge0$、
+$\Re b_n\ge-|b_n|\ge-1$。
+由引理 \ref{lem:dh-high-derivatives}
+可对全部 $n$ 求和并保留非负性；
+所得和恰为
+\eqref{eq:dh-positive-four} 左边。
+\end{proof}
+
+\begin{theorem}[双字符导数被主、二次字符支配]
+\label{thm:dh-dominant-sum}
+对相同条件，成立
+\begin{align}
+ &\left|
+ D_\chi^{(k)}(\sigma+i\gamma)
+ +D_{\chi\chi_1}^{(k)}(\sigma+i\gamma)
+ \right|\notag\\
+ &\qquad\le
+ \Re\Bigl((-1)^k
+ \bigl(D_{\chi_0}^{(k)}(\sigma)
+      +D_{\chi_1}^{(k)}(\sigma)\bigr)\Bigr).
+ \label{eq:dh-dominant}
+\end{align}
+这正是 \texttt{DHDom}
+所要求的复数范数不等式。
+\end{theorem}
+\begin{proof}
+由 \eqref{eq:dh-log-der-series}，
+左边乘以单位模数因子 $(-1)^k$
+并不改变其绝对值。
+按 $n$ 合并后，用三角不等式得到
+\[
+ \left|\sum_n w_n b_n(1+\chi_1(n))\right|
+ \le\sum_n w_n|b_n|\,
+                 |1+\chi_1(n)|.
+\]
+若 $(n,M)>1$，此项零；
+若 $(n,M)=1$，
+则 $|b_n|=1$ 且
+$1+\chi_1(n)\in\{0,2\}$，
+从而
+\[
+ w_n|b_n||1+\chi_1(n)|
+ \le w_n(\chi_0(n)+\chi_1(n)).
+\]
+右侧求和，利用
+\eqref{eq:dh-log-der-series}
+在实数 $\sigma$ 上的级数，
+恰等于
+\eqref{eq:dh-dominant} 的右边。
+该级数非负且收敛，证明完成。
+\end{proof}
+
+\section{两项已闭合的局部数学输入与真实后续}
+\texttt{PNTDHPos.lean}
+第149行用 \texttt{dhPos\_term\_nonneg}
+和四个收敛级数求和，得到
+\texttt{deuring\_heilbronn\_positivity}。
+\texttt{PNTDHDom.lean} 第108行
+从 \texttt{dhDom\_term\_le}
+及绝对收敛构造
+\texttt{deuring\_heilbronn\_dominant}。
+本章的两条纸面证明直接解释了
+这些真源引理的数学机理。
+
+但 \texttt{DHIneqFOf} 在
+\texttt{DHFinish2Of.lean} 中实际是
+\[
+ \texttt{DHPos}\to\texttt{DHLocal}
+ \to\texttt{DHDom}\to\texttt{DHIneqF}.
+\]
+本章只完整展开其中两个输入
+\texttt{DHPos} 和 \texttt{DHDom}；
+涉及有限零点集、重数、局部
+Cauchy 余项及高阶零点幂和的
+\texttt{DHLocal} 与
+\texttt{DHIneqF} 本身
+仍须独立严格推进，不能被
+上述正性级数所代替。

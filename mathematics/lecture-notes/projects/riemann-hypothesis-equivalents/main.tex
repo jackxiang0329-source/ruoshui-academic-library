@@ -1,0 +1,2400 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,toc=onecol,11pt,openany,oneside]{elegantbook}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont[AutoFakeBold=2.2]{Noto Serif CJK SC}
+  \setCJKsansfont{Noto Sans CJK SC}
+  \setCJKmonofont{Noto Sans Mono CJK SC}
+}{%
+  \setCJKmainfont[AutoFakeBold=2.2]{FandolSong-Regular}
+  \setCJKsansfont{FandolHei-Regular}
+}
+\usepackage{amsmath,amssymb,mathtools,longtable,booktabs}
+\input{book-style.tex}
+\title{黎曼猜想的100个等价形式}
+\subtitle{}
+\author{三千弱水杂谈}
+\date{2026年}
+\begin{document}
+\rhcover
+\rhenablewatermark
+\frontmatter
+\hypersetup{pageanchor=true}
+\rhunchapter{前言}
+\section*{一、从素数到复变函数（1859年以前）}
+
+素数是整数乘法结构中最基本的组成部分。欧几里得证明素数有无穷多个，却没有回答素数究竟以怎样的规律分布。随着数表的积累，这个问题逐渐由存在性转向定量分布。十八世纪，欧拉将级数与素数乘积联系起来，建立了后来成为解析数论起点的恒等式
+\[
+\sum_{n=1}^{\infty}\frac1{n^s}
+=\prod_{p\ {\rm prime}}\frac1{1-p^{-s}},
+\qquad \Re s>1.
+\]
+左侧遍历全体正整数，右侧仅遍历素数，算术的乘法结构由此进入分析的世界。十八世纪末至十九世纪初，高斯与勒让德分别研究素数计数的近似规律。高斯的对数积分近似与勒让德的经验公式虽不尽相同，却指向共同的渐近尺度：不超过 $x$ 的素数个数大致为 $x/\log x$。1837年，狄利克雷证明互素等差数列中存在无穷多个素数，所引入的特征与 $L$ 函数为后来广义黎曼猜想奠定了基础。十九世纪中叶，切比雪夫进一步给出素数计数的上下界，并证明若相应的渐近比例存在，则必须等于1。这些工作使问题逐步明朗：不仅要寻找素数分布的主项，更要理解它偏离主项的程度。
+
+\section*{二、八页论文与一个世纪之问（1859--1900年）}
+
+1859年11月，年仅33岁的伯恩哈德·黎曼向柏林科学院发表《论小于给定数值的素数个数》。这篇篇幅极短的论文把欧拉的级数推广为复变量函数，讨论其解析延拓与函数方程，并将素数计数同非平凡零点联系起来。原稿及译文可见\href{https://www.claymath.org/collections/riemanns-1859-manuscript/}{Clay 数学研究所的1859年文献档案}。黎曼引入的完整函数，经现代记号写成
+\[
+\xi(s)=\frac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),
+\qquad \xi(s)=\xi(1-s).
+\]
+其零点正是 $\zeta(s)$ 的非平凡零点。猜想的内容可以简洁地写为：每个非平凡零点 $\rho$ 都满足 $\Re\rho=1/2$。函数方程本身只保证零点集合关于临界线对称，并不保证所有零点都落在这条直线上。正是这一步，从对称性走向实根性，构成了问题的困难。
+
+黎曼的思想还揭示，素数的分布并不是一条平滑曲线：在适当的解释下，冯·曼戈尔特函数的求和公式中出现形如 $x^\rho/\rho$ 的零点贡献。零点实部越大，对误差项可能产生的影响就越显著。若全部非平凡零点位于临界线，素数分布的误差便具有平方根量级的强约束。这一联系是后来大量等价形式的共同出发点。
+
+黎曼去世于1866年，未能见到此后的突破。1893年，Hadamard 的整函数研究使零点乘积表示得到严格理论支撑；1895年，von Mangoldt 对黎曼显式公式作出严格证明；1896年，Hadamard 与 de la Vallée Poussin 分别证明素数定理
+\[
+\pi(x)\sim\frac{x}{\log x}.
+\]
+其关键在于排除 $\Re s=1$ 上的零点，而非证明全部零点位于 $\Re s=1/2$。素数定理回答了平均分布问题，黎曼猜想则进一步约束偏差。1900年巴黎国际数学家大会上，Hilbert 将黎曼猜想列入第八个问题，使它成为二十世纪数学的标志性挑战之一。关于这一时期及其后的历史，参见 H. M. Edwards 的 \emph{Riemann's Zeta Function}（1974）与 J. B. Conrey 的历史综述 \href{https://aimath.org/~kaur/publications/90.pdf}{\emph{The Riemann Hypothesis}}（2003）。
+
+\section*{三、等价判据与临界线研究的兴起（1901--1939年）}
+
+1901年，von Koch 给出了黎曼猜想与素数计数误差之间的经典联系。用现代形式表述，黎曼猜想等价于
+\[
+\pi(x)=\operatorname{li}(x)+O(\sqrt{x}\log x).
+\]
+1912年前后，Littlewood 的研究将零点问题与莫比乌斯函数的抵消联系起来：对每个固定的 $\varepsilon>0$，
+\[
+M(x)=\sum_{n\le x}\mu(n)=O_\varepsilon(x^{1/2+\varepsilon})
+\]
+也是黎曼猜想的等价表达。这样，复平面中的零点分布可以转写成整数序列的求和问题。1914年，Littlewood 还证明 $\pi(x)-\operatorname{li}(x)$ 会反复改变符号，表明在有限范围内长期成立的数值规律未必具有全局效力。
+
+同在1914年，Hardy 证明临界线上有无穷多个零点。这是零点直接研究的重大突破，但无穷多个与全部之间仍相隔甚远。Hardy 与 Littlewood 随后得到临界线零点数量的更强下界。1916年，Riesz 提出特殊整函数增长的等价判据，Hardy 与 Littlewood 也发展出相关级数形式；1924年，Franel 与 Landau 将法里数列的分布偏差同黎曼猜想联系起来；1927年，Pólya 通过 Jensen 多项式将问题转化为实根性；1934年，Speiser 给出 $\zeta'(s)$ 在临界带左半部无零点的等价条件。这些工作说明，黎曼猜想不是只有一种表述、只有一条可能道路的孤立命题，而是贯穿分析、代数与算术的共同结构。
+
+与此同时，数值研究也开始从手工计算发展为系统算法。Gram 在二十世纪初计算了早期零点；1932年，Siegel 整理黎曼遗稿，揭示了高效计算 $\zeta(s)$ 的黎曼--Siegel 公式；Titchmarsh 随后将这些工具用于零点验证。数值研究能够排除有限高度内的反例，但无论验证多少零点，都不能仅凭有限计算推出无限范围的结论。
+
+\section*{四、正比例、几何类比与函数空间（1940--1969年）}
+
+1942年，Selberg 证明落在临界线上的非平凡零点占全部零点的一个正比例。与 Hardy 的无穷性相比，这已经是一种定量的总体结论：若 $N(T)$ 表示虚部在 $(0,T]$ 内的非平凡零点总数，$N_0(T)$ 表示其中位于临界线的零点数（均计重数），则存在正常数使 $N_0(T)$ 在充分大的 $T$ 上至少达到 $N(T)$ 的该固定比例。然而，这一比例与100\%之间仍有巨大距离。1948--1949年，Selberg 与 Erdős 的初等素数定理证明又说明，某些原来通过复分析获得的算术结论，也可以经由直接算术方法得到。
+
+另一条极为重要的道路来自有限域。二十世纪二三十年代，Artin、Hasse 等人的研究逐步建立了函数域的类比；Weil 在1940年代完成有限域上代数曲线的黎曼猜想型结论，并于1949年提出著名的 Weil 猜想。1949年的几何猜想后来经 Grothendieck 学派的发展及 Deligne 于1974年的突破而得到解决。有限域中的成功表明，零点位置可以由深层几何结构控制；但有限域上代数簇的结论并不是经典黎曼猜想的证明，两者必须严格区分。
+
+1950年，Nyman 提出函数空间中的逼近判据；1955年，Beurling 将其推广。经典黎曼猜想由此可以表述为某些小数部分函数的线性组合能否在平方可积范数下逼近常数函数。1952年，Weil 从显式公式出发建立正性判据，将问题转化为测试函数上的二次型是否半正定。1953年，Turing 发表用于验证零点计数的方法，后来成为大规模严格计算的重要工具。1950年 de Bruijn 的整函数热流研究也开启了另一条路线：观察变形参数改变时零点的实根性如何演化。这些成果分别提供了泛函分析、正性、谱论与计算方面的研究视角。
+
+\section*{五、从三分之一到五分之二（1970--1999年）}
+
+1970年代，零点统计与经典解析估计出现了新的突破。1973年，Montgomery 发表关于零点成对相关的研究，Dyson 指出相关统计规律与随机矩阵理论中的高斯酉系综存在惊人的联系。该理论涉及适当缩放后的零点间距，部分结论以黎曼猜想为条件，不能倒过来把统计吻合当作黎曼猜想的证明。此后，Odlyzko 对高处零点的大规模数值计算进一步支持了这种类比。Hilbert--Pólya 的谱论设想因此得到更丰富的数学动机：若能以恰当的方式将零点纵坐标实现为一个统一自伴算子的谱，实谱性质或可解释临界线现象；但仅给每个零点另设一个算子，并不等同于完成这一构造。
+
+1974年，Levinson 将临界线零点的比例提高到三分之一以上；1989年，Conrey 将其提高到五分之二以上。1976年，Newman 建立热流实根性的临界参数理论，形成 de Bruijn--Newman 常数 $\Lambda$；黎曼猜想等价于 $\Lambda\le0$，而 Newman 猜想断言 $\Lambda\ge0$。这一对不等式赋予原问题一种新的临界现象解释。
+
+1980年代，Nicolas 与 Robin 分别给出涉及欧拉函数和约数和函数的著名等价不等式。Robin 在1984年证明，经典黎曼猜想等价于对每个整数 $n>5040$ 都有
+\[
+\sigma(n)<e^\gamma n\log\log n.
+\]
+1985年，Odlyzko 与 te Riele 推翻了更强的默滕斯猜想 $|M(n)|<\sqrt n$（$n>1$），却没有推翻黎曼猜想。这是研究历史中极具启发性的教训：一个看似自然的加强版即使被否定，也未必影响原命题。1997年，李贤进（Xian-Jin Li）证明黎曼猜想等价于一列由 $\xi$ 函数定义的系数全部非负；1999年，Bombieri 与 Lagarias 进一步研究这一正性判据。1999年，Balazard、Saias 与 Yor 又给出加权对数积分的等价恒等式。到二十世纪末，经典猜想已经拥有一套跨越多个数学领域的判据体系。
+
+\section*{六、千禧年后的深化（2000--2025年）}
+
+2000年5月24日，Clay 数学研究所在巴黎公布七个千禧年难题，黎曼猜想位列其中，单题奖金为100万美元。它由此成为继 Hilbert 问题之后又一个时代的共同挑战。2002年，Lagarias 给出仅用调和数与约数和函数书写的等价不等式：
+\[
+\sigma(n)\le H_n+e^{H_n}\log H_n,\qquad n\ge1.
+\]
+2003年，Báez-Duarte 加强 Nyman--Beurling 判据，将连续参数逼近化为离散形式，随后又发展出数列与卷积判据。这些成果不断降低某些等价命题的表述门槛，却并不意味着证明本身也变得初等。
+
+2017年，Kevin Broughan 出版 \emph{Equivalents of the Riemann Hypothesis} 的算术与解析两卷，2024年又出版第三卷，系统整理经典及新发展的判据。本书主要依据这三卷专著\cite{b1,b2,b3}，正是希望借助这种系统性，呈现一个猜想如何生长出众多相互联系的数学理论。
+
+2018年，Rodgers 与 Tao 宣布证明 de Bruijn--Newman 常数非负，论文于2020年正式发表\cite{rodgers2020}。因此黎曼猜想与 $\Lambda=0$ 等价；但非负性本身并未证明所需的另一方向。2019年，Griffin、Ono、Rolen 与 Zagier 证明与 $\xi$ 函数相关的 Jensen 多项式在每个固定次数下最终具有实根性，这一成果并不意味着所有次数、所有位移都已验证。2020年，Pratt、Robles、Zaharescu 与 Zeindler 将已发表的临界线零点比例提高到五分之十二以上（参见 \href{https://doi.org/10.1007/s40687-019-0199-8}{原论文}）。同年 Platt 与 Trudgian 的计算预印本（2021年正式发表）严格验证了所有虚部不超过 $3\times10^{12}$ 的正高非平凡零点均在临界线上，见\href{https://arxiv.org/abs/2004.09765}{原论文}。这里的 $3\times10^{12}$ 是高度界，而不是零点个数。2024年，Guth 与 Maynard 提出新的狄利克雷多项式大值估计，改进了零点密度与短区间素数分布结果；其论文于2026年正式刊载于 \href{https://annals.math.princeton.edu/2026/203-2/p06}{\emph{Annals of Mathematics}}。零点密度估计限制远离临界线的零点数量，却不自动排除所有这样的零点。
+
+\section*{七、2026年：人工智能与形式化证明的历史性转折}
+
+在本书编成的2026年，研究进程出现了不同于以往的变化。8月，Anthropic 公布研究版 Claude 关于临界线零点比例的研究，报告把先前约41.6\%的下界提高到约67.2\%，并说明数学家参与了论证核查（见\href{https://www.anthropic.com/research/riemann-zeta}{研究公告及8月13日更新}）。这是该机构公布的研究进展，应与已正式发表的历史比例记录分别看待；它也不是当时对全部零点的证明。
+
+11月20日，Levent Alpöge 公布与 Claude 合作获得的 Lean 形式化证明，涉及经典黎曼猜想以及狄利克雷 $L$ 函数的广义黎曼猜想。原始证明库规模约为1700万行 Lean 代码。11月21日，Lean FRO 与 Mathlib Initiative 发表\href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{联合验证声明}，确认其中的经典命题与 Mathlib 标准定义吻合，并报告多种独立核验工具的验证结果。此后的社区工作还大幅精简代码并开展可读性重构。滑铁卢大学 Michael Rubinstein 的\href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/}{独立复核记录}给出了精简版本的构建、内核复验及命题一致性检查。这与仅仅验证若干零点不同：形式化证明所核验的是含全称量词的数学命题，而不是某个有限高度范围内的数值事实。
+
+12月4日，Clay 数学研究所发表\href{https://www.claymath.org/news/millennium-prize-problems-update/}{正式回应}，肯定这一公告的重大历史意义。与此同时，该所的千禧年难题认定及奖励有独立的程序，按\href{https://www.claymath.org/millennium-problems/rules/}{规则}须满足合格发表、至少两年以及数学共同体广泛接受等条件。形式化证明的机器核验与奖金认定是不同层次的事项，不应把后者的时间要求误认为数学正确性的判据。12月5日，William D. Banks 提交阐释性预印本 \href{https://arxiv.org/abs/2612.09198}{\emph{The Alpöge--Claude proof of the Riemann hypothesis}}，介绍证明如何经由解析归约、自守形式格、迭代 theta 提升、高度及乘积公式等结构获得所需的单边素数和估计。该文有助于理解形式化证明的总体机制，其性质是阐释性预印本，而非另一份已完成同行评审的独立证明。
+
+截至2026年12月9日，应准确区分三件事：形式化证明的数学命题及内核验证，传统数学语言中的解释与同行审查，以及 Clay 数学研究所的正式认定。经典黎曼猜想及狄利克雷广义黎曼猜想的形式化核验取得了具有历史意义的进展，但不能因此把结论无条件扩展到任意数域、所有自守 $L$ 函数或零点单重性猜想。书中涉及2026年新证明的叙述以以上公开材料为依据，而不将尚待公布或核查的更广泛主张写成既定事实。
+
+\section*{八、现在该叫“黎曼定理”了吗？}
+
+从1859年到2026年，整整167年。黎曼留下的八页文章，经过几代数学家的努力，衍生出难以计数的理论、论文、计算方法和等价判据。如今，甚至人工智能与形式化证明助手也加入了这段历史。编者不免想开个玩笑：既然 Lean 已经点头，这部讲义是否该改名为《黎曼定理的100个等价形式》？又或者，数学家还在阅读证明，排版软件已经开始担心书名要不要换了？
+
+不过，“黎曼猜想”已经成为一个具有历史辨识度的名称。即使在新的证明得到充分理解和广泛认可之后，沿用这一称谓也并无不妥。费马大定理与庞加莱猜想的名称，同样承载着问题从提出到解决的漫长历史。一个问题的解决不是抹去它的过去，而是为过去的努力赋予新的意义。黎曼猜想一旦成为公认的定理，其等价形式也将不再只是对同一个未知命题的转述，而成为理解众多数学结论为何能够共同成立的桥梁。
+
+本书选编100个经典黎曼猜想的等价形式，依数学对象和主要论证工具分为13章，内容包括整函数、素数分布、算术函数、离散结构、约数函数、函数空间、正性、积分、热流、谱表述及整数编码。每条按正文顺序编号，先给出等价命题，继而注明文献定位，分别论证两个方向，并说明所引用的定理及适用条件。100是本书的选编数量，不代表全部已知等价形式的总数，也不意味着这些命题的证明方法彼此独立。有限数值证书与无限解析结论、无条件辅助引理与条件估计、经典猜想与各种广义猜想，均应分别理解。
+
+本书并不试图以罗列等价形式代替对2026年形式化证明的重构。它更希望成为一份能够独立阅读的研究讲义，使读者从不同入口认识同一个数学问题，既看到历史积累的深度，也理解新证明所处的学术背景。对于学习者而言，掌握一个定理并不意味着阅读的终点；能够在一百种不同的表述中认出同一种数学结构，或许才是更长久的收获。
+\par\hfill 三千弱水杂谈
+\par\hfill 2026年12月9日
+
+\cleardoublepage
+\tableofcontents
+\hypersetup{linkcolor=structurecolor}
+\rhunchapter{基本记号}
+设 $s=\sigma+it$，$\rho$ 遍历 $\zeta$ 的非平凡零点（计重数）；RH 断言 $\Re\rho=1/2$。
+\[
+\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),
+\quad \Xi(z)=\xi(1/2+iz).
+\]
+$\pi(x)$ 为素数计数函数，$\operatorname{li}(x)=\mathrm{PV}\int_0^x dt/\log t$；
+$\vartheta(x)=\sum_{p\le x}\log p$，$\psi(x)=\sum_{n\le x}\Lambda(n)$，其中 $\Lambda(p^k)=\log p$，其余正整数处为0（包括 $n=1$）。
+$\mu(n)$、$\varphi(n)$、$\sigma(n)$ 分别为莫比乌斯函数（Möbius function）、欧拉函数与正约数和函数；$\lambda(n)=(-1)^{\Omega(n)}$ 为刘维尔函数（Liouville function），其中 $\Omega(n)$ 按重数计素因子个数，$\Omega(1)=0$。常数 $\gamma$ 为欧拉–马歇罗尼常数（Euler--Mascheroni constant）；在局部写法 $\rho=\beta+i\gamma$ 中，$\gamma$ 专指零点纵坐标，与该常数无关。常用求和记号为
+\[
+M(x)=\sum_{n\le x}\mu(n),\qquad
+L(x)=\sum_{n\le x}\lambda(n),\qquad
+H_n=\sum_{j=1}^n\frac1j .
+\]
+记 $p_j$ 为第 $j$ 个素数，$P_k=\prod_{j=1}^kp_j$，$d(n)=\sum_{j\mid n}1$，$\Delta=2+\gamma-\log(4\pi)$；$\Delta$ 的零点和表达见等价形式 035。$\log$ 为自然对数，$\log_2 x=\log x/\log2$，$\operatorname{li}^{-1}$ 取 $x>1$ 的单调逆支。$\mathbb N=\{1,2,\ldots\}$；除特别注明外，计数求和包括右端点，$L^2$ 采用 勒贝格测度，闭线性张成在相应范数下取闭包。$\Omega_\pm$ 表示分别沿无界序列出现正、负方向的相应量级，$\Omega_+$ 或 $\Omega_-$ 单独表示一个方向。所有含 $\varepsilon$ 的估计均对每个固定的 $\varepsilon>0$ 成立，常数可依赖于 $\varepsilon$；渐近方向为变量趋于无穷（另有规定除外）。所有实数不等式以所述区间为准。$\{\cdot\}$ 表示小数部分。
+
+\mainmatter
+\setcounter{secnumdepth}{1}
+\chapter{零点分布、整函数与实根性}
+从黎曼 ζ 函数的零点出发，利用函数方程、整函数分解、对数导数及多项式实根性刻画临界线上的零点分布。Li 系数与全纯对数提供另一组复分析表述。
+
+\section{等价形式 001：右半平面无零点}
+\label{rh:eq:1}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\zeta(s)\ne0$ 对 $\Re s>1/2$（排除极点 $s=1$）。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §2.2。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{预备事实} $\zeta$ 在 $\Re s>1$ 由 Euler 乘积无零点，在 $\Re s=1$ 的无零点性为经典素数定理中的无条件结果；非平凡零点位于开临界带，并满足 $\rho\mapsto1-\rho$ 与 $\rho\mapsto\bar\rho$ 的对称性。极点 $s=1$ 不属于零点。
+\paragraph{RH 推出判据} 若 $\Re s>1/2$ 且 $\zeta(s)=0$，则该零点不可能是负偶整数，只可能是非平凡零点，与 RH 矛盾。
+\paragraph{判据推出 RH} 假设存在非平凡零点 $\rho$ 且 $\Re\rho\ne1/2$。若 $\Re\rho>1/2$，直接矛盾；若 $\Re\rho<1/2$，函数方程给出零点 $1-\rho$，其实部大于 $1/2$，仍矛盾。
+\paragraph{文献与适用条件} I, §2.2--2.3；只使用无条件函数方程、零点分类和边界无零点定理，不要求零点单重。
+
+\section{等价形式 002：狄利克雷 \texorpdfstring{$\eta$}{eta} 判据}
+\label{rh:eq:2}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\eta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}$ 在 $0<\Re s<1$ 的零点均满足 $\Re s=1/2$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 10.12。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{预备事实} 对 $\Re s>0$，交错级数在紧集上一致收敛。事实上，$A(N)=\sum_{n\le N}(-1)^{n-1}$ 有界，Abel 求和给出尾项在 $\Re s\ge\delta>0,\ |s|\le R$ 上为 $O_{\delta,R}(N^{-\delta})$。在 $\Re s>1$ 分离奇偶项，得到
+\[
+\eta(s)=(1-2^{1-s})\zeta(s).
+\]
+由解析延拓，该恒等式在 $\Re s>0$ 成立，$s=1$ 取可去奇点补值。
+\paragraph{RH 推出判据} 若 $0<\sigma<1$，则 $|2^{1-s}|=2^{1-\sigma}>1$，因子 $1-2^{1-s}$ 不为零。于是 $\eta(s)=0$ 等价于 $\zeta(s)=0$，且重数相同。RH 即给出 $\sigma=1/2$。
+\paragraph{判据推出 RH} 取任一非平凡零点 $\rho$。由恒等式 $\eta(\rho)=0$，按判据 $\Re\rho=1/2$。
+\paragraph{文献与适用条件} I, 定理 10.12。$1-2^{1-s}$ 在 $\Re s=1$ 的零点不能误计为开临界带内的 $\eta$ 零点。
+
+\section{等价形式 003：Speiser 判据}
+\label{rh:eq:3}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\zeta'(s)\ne0$ 对 $0<\Re s<1/2$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §10.7（Speiser 定理）。\cite{b1,speiser1934}
+
+\noindent\textbf{双向证明：}
+\paragraph{引用定理} Speiser 的零点判据及 Levinson--Montgomery 对导函数零点的严格研究：$\zeta$ 的全部非平凡零点位于临界线，当且仅当 $\zeta'$ 在 $0<\Re s<1/2$ 无零点。原书 I, §10.7，定理 10.16 给出相关结论；不能从该处单独一个 $O(\log T)$ 的计数上界推导存在性。
+\paragraph{RH 推出判据} 直接应用 Speiser 定理的必要方向；注意 $\zeta'$ 在临界线上的零点未被排除。
+\paragraph{判据推出 RH} 假设 RH 假，Speiser 定理的逆否方向保证 $\zeta'$ 在开临界带左半部至少有一个零点，与假设矛盾。
+\paragraph{文献与适用条件} 本条引用 Speiser 定理的完整双向结论；I, §10.7 的渐近计数关系本身并不足以推出精确无零点性。零点计数与拓扑论证见所引文献，不要求零点单重性。
+
+\section{等价形式 004：Dixon--Spira 不等式}
+\label{rh:eq:4}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 对 $1/2<\sigma<1,\ t\ge6.29073$，$|\zeta(1-s)|>|\zeta(s)|$，$s=\sigma+it$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 10.18；Trudgian (2015), 定理1及推论1，\cite{trudgian2015}。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{预备事实} 采用原书 I, 定理10.18 的开带范围 $1/2<\sigma<1$ 和阈值 $t\ge6.29073$。设
+\[
+\zeta(1-s)=\chi(1-s)\zeta(s),\qquad
+\chi(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2).
+\]
+该区域内 $\chi(1-s)$ 有限非零，I, 引理10.17仅证明 $|t|\ge2\pi+0.1$ 时的严格模长界。Trudgian 的强化定理1及其证明给出 $t\ge6.29073$ 时 $|\chi(1-s)|>1$，不以 RH 为前提。另使用早期已验证低高度无非临界线零点的无条件事实；此处不重新进行有限高度数值验证。
+\paragraph{RH 推出判据} 此区域内 $\zeta(s)\ne0$。取函数方程模长，得到 $|\zeta(1-s)|=|\chi(1-s)||\zeta(s)|>|\zeta(s)|$。
+\paragraph{判据推出 RH} 若存在非临界线零点，利用对称性可取 $\rho=\beta+i\gamma$，$1/2<\beta<1,\ \gamma\ge0$。由低高度验证 $\gamma\ge6.29073$。函数方程使 $\zeta(1-\rho)=\zeta(\rho)=0$，违反严格不等式。
+\paragraph{文献与适用条件} 伽马因子的强化模长界及低高度验证是外部输入；本条保持原书开半临界带的表述。
+
+\section{等价形式 005：\texorpdfstring{$\Xi$}{Xi} 函数实零点}
+\label{rh:eq:5}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\Xi(z)=\xi(1/2+iz)$ 的所有零点为实数。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, §7.3。\cite{b3}
+
+\noindent\textbf{双向证明：}
+\paragraph{预备事实} $\xi$ 为整函数，其零点恰是 $\zeta$ 的非平凡零点，重数相同；伽马因子与 $s(s-1)$ 消除平凡零点及极点，不制造其他零点。令 $z=u+iv$，则
+\[
+s=\tfrac12+iz=\tfrac12-v+iu.
+\]
+因此 $\Re s=1/2$ 当且仅当 $v=0$。
+\paragraph{RH 推出判据} 任取 $\Xi(z)=0$，对应 $\xi(s)=0$，RH 保证 $\Re s=1/2$，从而 $z\in\mathbb R$。
+\paragraph{判据推出 RH} 任取非平凡零点 $\rho$，令 $z=(\rho-1/2)/i$，则 $\Xi(z)=0$，由假设 $z$ 实，故 $\Re\rho=1/2$。
+\paragraph{文献与适用条件} II, 第4章；III, §7.3。映射是双射，未假设零点简单。
+
+\section{等价形式 006：\texorpdfstring{$\xi$}{xi} 模长单调性}
+\label{rh:eq:6}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 对每个 $t\in\mathbb R$，$\sigma\mapsto|\xi(\sigma+it)|$ 在 $(1/2,\infty)$ 严格递增。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 定理 4.10。\cite{b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{预备事实} RH 下由 $\xi$ 的阶一 Hadamard 分解、偶性 $\xi(1/2+w)=\xi(1/2-w)$ 与零点计数 $N(T)=O(T\log T)$，有
+\begin{equation}\label{rh:paired-product}
+\xi(1/2+w)=\xi(1/2)\prod_{\gamma>0}\left(1+\frac{w^2}{\gamma^2}\right).
+\end{equation}
+正虚部 $\gamma$ 按重数列出；$\sum_{\gamma>0}\gamma^{-2}<\infty$ 保证局部一致收敛。配对消去一次指数因子，偶性使剩余一次指数项为常数。$\xi(1/2)\ne0$ 由 $\eta(1/2)>0$ 及函数方程定义得出。
+\paragraph{RH 推出判据} 设 $w=a+it,\ a>0$。对每个因子，
+\[
+\left|1+\frac{w^2}{\gamma^2}\right|
+=\gamma^{-2}\sqrt{a^2+(t-\gamma)^2}\sqrt{a^2+(t+\gamma)^2}
+\]
+严格随 $a$ 增加。对 $0<a<b$，任一固定因子的模长比大于1，其余因子比亦大于1；有限乘积比值有统一大于1的下界。令截断趋于无穷，两端乘积均非零，严格性保留。
+\paragraph{判据推出 RH} 假设 $\xi(\beta+it_0)=0,\ \beta>1/2$。取 $1/2<a<\beta$，严格单调将导致 $0\le|\xi(a+it_0)|<|\xi(\beta+it_0)|=0$，不可能。由等价形式 001 得 RH。
+\paragraph{文献与适用条件} II, 定理 4.10、§4.2--4.3。本证明用 RH 下的配对乘积推必要方向；逆向完全不使用 RH。
+
+\section{等价形式 007：对数导数实部正性}
+\label{rh:eq:7}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\xi'(s)/\xi(s)$ 在 $\Re s>1/2$ 有定义且 $\Re(\xi'(s)/\xi(s))>0$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, §4.3；I, §10.9。\cite{b2,b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 令 $w=s-1/2$。在 $\Re w>0$，配对乘积 \eqref{rh:paired-product} 无零点，且局部一致的对数导数级数给出
+\[
+\frac{\xi'(s)}{\xi(s)}
+=\sum_{\gamma>0}\frac{2w}{w^2+\gamma^2}
+=\sum_{\gamma>0}\left(\frac1{w-i\gamma}+\frac1{w+i\gamma}\right).
+\]
+首个级数在避开零点的紧集绝对一致收敛，因为尾项为 $O_K(\gamma^{-2})$；第二个必须按所示成对求和。写 $w=a+it,\ a>0$，则每个配对项的实部等于
+\[
+\frac{a}{a^2+(t-\gamma)^2}+
+\frac{a}{a^2+(t+\gamma)^2}>0.
+\]
+总和严格为正，且分母不消失。
+\paragraph{判据推出 RH} 若右半平面存在 $m$ 重零点 $\rho$，则局部有 $\xi(s)=(s-\rho)^m h(s)$，$h(\rho)\ne0$，从而 $\xi'/\xi=m/(s-\rho)+h'/h$，在 $\rho$ 处存在不可去极点。与判据要求处处有定义矛盾。由等价形式 001 得 RH。
+\paragraph{文献与适用条件} II, §4.1--4.3；I, §10.9。不能把未配对的倒数零点级数当作绝对收敛。
+
+\section{等价形式 008：Laguerre--Pólya 类}
+\label{rh:eq:8}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\Xi\in\mathcal{LP}$，即 $\Xi$ 是非零实系数、仅有实零点的多项式在复平面上的局部一致极限（允许非零常数多项式）。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, 推论 7.2、定理 7.3。\cite{b3}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 令 $w=iz$ 代入 \eqref{rh:paired-product}，得到
+\[
+\Xi(z)=\Xi(0)\prod_{\gamma>0}(1-z^2/\gamma^2).
+\]
+其有限截断为实系数实根多项式，且在任意紧集上一致趋于 $\Xi(z)$，符合 $\mathcal{LP}$ 的定义。
+\paragraph{判据推出 RH} 假设 $P_n$ 为实根多项式并局部一致趋于 $\Xi$。若 $\Xi$ 在非实点 $z_0$ 有零点，则选取与实轴不相交的小闭圆盘，使其边界无 $\Xi$ 零点。由于 $\Xi$ 不恒为零，Rouché 定理保证充分大的 $n$ 时 $P_n$ 在盘内有零点，矛盾。由等价形式 005 得 RH。
+\paragraph{文献与适用条件} III, 推论 7.2、定理 7.3；也可用 Hurwitz 定理。不以有限阶近似的实根性代替全阶结论。
+
+\section{等价形式 009：零位移 Jensen 多项式的实根性}
+\label{rh:eq:9}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 设 $\Xi(z)=\sum_{k\ge0}a_kz^k/k!$，对每个 $d\ge1$，$J_d(X)=\sum_{k=0}^d\binom dk a_kX^k$ 只有实根（允许无根的非零常数多项式）。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, §7.2--7.3；§8.8。\cite{b3}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 由等价形式 008，$\Xi$ 属于 $\mathcal{LP}$。Jensen 定理（III, 定理 7.1）断言实整函数属于该类当且仅当它的零位移 Jensen 多项式对所有阶数均为实根多项式，常数多项式允许。因此结论成立。此经典定理作为外部输入。
+\paragraph{判据推出 RH} 对任意 $R>0$，写
+\[
+J_d(z/d)=\sum_{k=0}^d\frac{a_kz^k}{k!}
+\prod_{j=0}^{k-1}(1-j/d).
+\]
+当 $k$ 固定且 $d\to\infty$，有限积趋于1，且其绝对值不超过1。因为 $\Xi$ 整，$\sum_{k\ge0}|a_k|R^k/k!$ 收敛，由一致支配收敛，$J_d(z/d)\to\Xi(z)$ 在 $|z|\le R$ 一致成立。实数正比例缩放保留实根性，故 $\Xi\in\mathcal{LP}$。等价形式 008推出 RH。
+\paragraph{文献与适用条件} III, 定理 7.1、推论 7.2。这里直接用 $\Xi$ 的全部 Taylor 系数，奇数项为0；不与压缩偶系数的归一化混淆。
+
+\section{等价形式 010：任意位移 Jensen 多项式的实根性}
+\label{rh:eq:10}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 用等价形式 009的 $a_k$，对 $d\ge1,m\ge0$，非零多项式 $\sum_{k=0}^d\binom dk a_{k+m}X^k$ 只有实根（零多项式不作限制）。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, §7.2；§8。\cite{b3}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} $\Xi\in\mathcal{LP}$。若 $P_n\to\Xi$ 局部一致且各 $P_n$ 为实根多项式，则 Cauchy 积分公式保证 $P_n^{(m)}\to\Xi^{(m)}$ 局部一致。Rolle 定理对实根多项式给出导数仍为实根多项式（常数允许；恒零情形忽略）。故非零的 $\Xi^{(m)}\in\mathcal{LP}$。其 Taylor 系数为 $a_{k+m}$，由 Jensen 定理得到
+\[
+J_{d,m}(X)=\sum_{k=0}^d\binom dk a_{k+m}X^k
+\]
+若非零则所有根为实数。
+\paragraph{判据推出 RH} 取 $m=0$，$J_{d,0}(0)=\Xi(0)\ne0$，因而并非零多项式。全阶实根性即等价形式 009，从而 RH 成立。
+\paragraph{文献与适用条件} III, §7.2、定理 7.1。此处 Rolle 定理仅用于实根多项式求导，不是直接应用于复变量 $\zeta$。
+
+\section{等价形式 011：\texorpdfstring{$\xi$}{xi} 平方变量整函数}
+\label{rh:eq:11}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 令 $E(w)=\sum_{n\ge0}\xi^{(2n)}(1/2)w^n/(2n)!$。则 $E$ 的所有零点均为负实数。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, 定理 7.3 的证明。\cite{b3}
+
+\noindent\textbf{双向证明：}
+\paragraph{预备事实} 函数方程说明 $G(z)=\xi(1/2+z)$ 是偶整函数。其 Taylor 展开只含偶次幂，故定义 $E(w)$ 为
+\[
+E(w)=\sum_{n\ge0}\frac{\xi^{(2n)}(1/2)}{(2n)!}w^n
+\]
+时，取任意 $R>0$ 用 $G$ 在 $|z|\le\sqrt R$ 的绝对收敛可知 $E$ 整且 $G(z)=E(z^2)$。此外 $E(0)=\xi(1/2)\ne0$。
+\paragraph{RH 推出判据} 若 $E(w)=0$，取任意平方根 $z^2=w$，则 $\xi(1/2+z)=0$。RH 保证 $\Re z=0$，且 $z\ne0$，故 $w=z^2<0$。
+\paragraph{判据推出 RH} 若 $\xi(\rho)=0$，令 $z=\rho-1/2$，则 $E(z^2)=0$，按假设 $z^2<0$。写 $z=a+ib$，有 $2ab=0$ 和 $a^2-b^2<0$，因此 $a=0$，即 $\Re\rho=1/2$。
+\paragraph{文献与适用条件} III, 定理 7.3 的证明；压缩变量是 $w=(s-1/2)^2$，故实根方向为负，不是正。
+
+\section{等价形式 012：Li 系数}
+\label{rh:eq:57}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 对所有 $n\ge1$，$\ell_n=\frac1{(n-1)!}\left.\frac{d^n}{ds^n}(s^{n-1}\log\xi(s))\right|_{s=1}>0$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 推论 4.17。\cite{b2,li1997}
+
+\noindent\textbf{双向证明：}
+\paragraph{系数与生成函数} 在 $s=1$ 附近选择 $\log\xi(s)$ 的全纯分支，实轴上为实数。令
+\[
+F(z)=\log\xi\!\left(\frac1{1-z}\right),\qquad
+F(z)=F(0)+\sum_{n\ge1}\frac{\ell_n}{n}z^n
+\]
+（初始仅在0附近成立）。Cauchy 系数公式及变量代换 $z=(s-1)/s$，使 $dz/z^{n+1}=s^{n-1}ds/(s-1)^{n+1}$，恰给出题设的导数公式。
+\paragraph{RH 推出判据} Li 零点恒等式（II, §4.5；按共轭零点及高度对称截断）给出
+\[
+\ell_n=\sum_\rho\left[1-(1-1/\rho)^n\right].
+\]
+在 RH 下 $|1-1/\rho|=1$，共轭配对后每项实贡献为 $2(1-\cos(n\theta_\rho))\ge0$。严格性：非平凡零点的虚部无界，沿正虚部趋于无穷的零点，$\theta_\rho=\arg(1-1/\rho)$ 非零且趋于0；固定 $n$ 时充分大的某个零点有 $0<|n\theta_\rho|<2\pi$，贡献严格为正。
+\paragraph{判据推出 RH} 也可借助 Pringsheim 定理给出生成函数论证：若全部 $\ell_n>0$，则 $F-F(0)$ 的 Taylor 级数系数非负。若其收敛半径 $R<1$，Pringsheim 定理断言正实点 $R$ 为奇点。但对每个实 $0\le z<1$，$s=1/(1-z)\ge1$，$\xi(s)>0$，故沿正实轴可作全纯对数延拓至 $R$ 的邻域，矛盾。因此收敛半径至少1。在单位圆盘内 $\exp F(z)=\xi(1/(1-z))$ 由恒等定理成立，右侧无零点。映射 $z\mapsto1/(1-z)$ 将单位圆盘映为 $\Re s>1/2$，得到 RH。
+\paragraph{文献与适用条件} II, 推论4.17及 Li 原定理。零点和及 Pringsheim 定理作为外部输入；不把一般的条件零点和擅作绝对和。
+
+\section{等价形式 013：去极点函数的全纯对数}
+\label{rh:eq:98}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 存在全纯函数 $G$ 定义于 $\Re s>1/2$，使 $\exp G(s)=(s-1)\zeta(s)$，右侧在 $s=1$ 处补值1。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §2.2；II, 附录 B（独立复分析推论）。\cite{b1,b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 设 $\Omega=\{s:\Re s>1/2\}$，$F(s)=(s-1)\zeta(s)$ 在 $s=1$ 处以 $F(1)=1$ 补值。RH 下 $F$ 在 $\Omega$ 全纯且无零点。因 $\Omega$ 单连通，$F'/F$ 有全纯原函数；定义 $G(s)=\int_1^s F'(w)/F(w)dw$，路径无关。则 $(Fe^{-G})'=0$，且 $F(1)e^{-G(1)}=1$，所以 $e^G=F$。
+\paragraph{判据推出 RH} 若存在上述 $G$，指数函数不消失，故 $F$ 在 $\Omega$ 无零点。$s=1$ 处已知非零，其余点 $F(s)=0$ 等价于 $\zeta(s)=0$，由等价形式 001得 RH。
+\paragraph{文献与适用条件} I, §2.2；复分析中单连通域的全纯对数定理。不能直接要求 $\zeta$ 本身在包含极点的半平面具有全纯对数。
+
+\section{等价形式 014：广义 Laguerre 不等式}
+\label{rh:eq:99}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 对每个实数 $u$ 和整数 $n\ge0$，\[\sum_{j=0}^{2n}\frac{(-1)^{n+j}\Xi^{(j)}(u)\Xi^{(2n-j)}(u)}{j!(2n-j)!}\ge0.\]
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, §7.2--7.3（独立 LP 推论）。\cite{b3}
+
+\noindent\textbf{双向证明：}
+\paragraph{Taylor 恒等式} 记题设左端为 $L_n(u)$。因 $\Xi$ 是实整函数，$\Xi(\bar z)=\overline{\Xi(z)}$；对实 $u,v$ 展开
+\[
+|\Xi(u+iv)|^2=\Xi(u+iv)\Xi(u-iv)=\sum_{n\ge0}L_n(u)v^{2n}.
+\]
+两 Taylor 级数绝对收敛，乘积按 Cauchy 乘积展开；乘积关于实变量 $v$ 为偶函数，奇数项抵消。$v^{2n}$ 的系数中 $i^j(-i)^{2n-j}=(-1)^{n+j}$，恰为题设的符号。
+\paragraph{RH 推出判据} 由等价形式 008，取实根实系数多项式 $P_k$ 局部一致趋于 $\Xi$。每个 $P_k(z)=c_k\prod_j(z-r_j)$ 的
+$|P_k(u+iv)|^2=c_k^2\prod_j((u-r_j)^2+v^2)$ 作为 $v^2$ 的多项式所有系数非负。由 Cauchy 公式，所有阶导数在紧集上一致收敛，因此每个固定 $L_n(u)$ 是非负系数的极限。
+\paragraph{判据推出 RH} 若 $u+iv$ 是非实零点，$v\ne0$。若 $\Xi(u)\ne0$，则 $L_0(u)>0$，与全部非负项之和为0矛盾。若 $\Xi(u)=0$ 且实零点重数为 $m$，其首个非零 Taylor 系数给 $L_m(u)=|\Xi^{(m)}(u)/m!|^2>0$，同样矛盾。故 $\Xi$ 无非实零点，等价形式 005得 RH。
+\paragraph{文献与适用条件} III, §7.2--7.3；独立 LP 推论。必须量化全部 $n$ 与全部实 $u$，不假设零点简单。
+
+\section{等价形式 015：压缩偶系数的 Jensen 多项式判据}
+\label{rh:eq:100}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 令 $a_n=n!\xi^{(2n)}(1/2)/(2n)!$。对每个 $d\ge1$，多项式 $\sum_{j=0}^d\binom dj a_jX^j$ 的所有零点均为负实数。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, 定理 7.3 及其证明；II, 定理 4.13。\cite{b3,b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{压缩函数} 令 $E(w)=\sum_{n\ge0}a_nw^n/n!$，则 $\xi(1/2+z)=E(z^2)$（等价形式 011）。由 $\xi$ 阶为1且为偶函数，$E$ 阶为 $1/2$（由最大模关系 $M_E(R)=M_{\xi(1/2+\cdot)}(\sqrt R)$）。II, 定理4.13给出 $a_n>0$，所以常数项及最高次项均非零。
+\paragraph{RH 推出判据} RH 下 $E$ 的全部零点为负实数。因其阶小于1，Hadamard 分解为 $E(w)=E(0)\prod_j(1+w/\alpha_j)$，$\alpha_j>0$，计重数，$\sum_j\alpha_j^{-1}<\infty$。截断积局部一致收敛，故 $E$ 属于 Laguerre--Pólya 类。Jensen 定理给所有 $J_d(X)=\sum_{j=0}^d\binom dj a_jX^j$ 实根；因各系数严格正，非负实轴无根，故全部根为负。
+\paragraph{判据推出 RH} 对任意紧集，$J_d(w/d)\to E(w)$（等价形式 009的支配收敛证明直接适用）。若 $E$ 在不属于负实轴的点有零点，且该点不是0，则可取一个与闭负实半轴不交、边界无 $E$ 零点的小圆盘；Rouché 定理使充分大的 $J_d(w/d)$ 在离开负实轴的小圆盘内有零点，矛盾；$E(0)=a_0>0$。故 $E$ 所有根为负，等价形式 011推出 RH。
+\paragraph{文献与适用条件} III, 定理7.3及第8章；II, 定理4.13。不能由固定阶数 $d$ 的最终双曲性反推全部阶数实根性；压缩偶系数的符号与等价形式 009的未压缩系数不同。
+
+\chapter{素数分布与显式误差估计}
+素数计数、切比雪夫函数、光滑数及其加权和的误差，反映 ζ 函数零点对算术分布的影响。本章同时讨论显式常数、单边估计和积分型误差条件。
+
+\section{等价形式 016：von Koch 素数计数}
+\label{rh:eq:12}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\pi(x)=\operatorname{li}(x)+O(\sqrt{x}\log x)$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §4.2。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{预备恒等式} 对 $x\ge2$ 的 Abel 求和给出
+\[
+\pi(x)=\frac{\vartheta(x)}{\log x}+\int_2^x\frac{\vartheta(u)}{u\log^2u}\,du,\qquad
+\vartheta(x)=\pi(x)\log x-\int_2^x\frac{\pi(u)}{u}\,du.
+\]
+两式均含 $p=2$；使用 $\operatorname{li}$ 替换 $\int_2^xdu/\log u$ 仅产生固定常数。
+\paragraph{RH 推出判据} 由 I, 定理 4.6 的 Schoenfeld 条件界，$\vartheta(u)=u+O(\sqrt u\log^2u)$。代入第一式，主项与 $\operatorname{li}(x)$ 相差常数；端点误差为 $O(\sqrt x\log x)$，积分误差为 $O(\int_2^x u^{-1/2}du)=O(\sqrt x)$。
+\paragraph{判据推出 RH} 代入第二式。用 $\operatorname{li}'(u)=1/\log u$ 分部积分，主项为 $x+O(1)$；端点误差 $O(\sqrt x\log^2x)$，积分误差 $O(\int_2^x u^{-1/2}\log u\,du)=O(\sqrt x\log x)$。故 $\vartheta$ 满足等价形式 019；由该条的反向证明及等价形式 017 得 RH。
+\paragraph{文献与适用条件} I, §4.2、定理 4.6。$\pi(x)$ 不含素数幂的重复计数。
+
+\section{等价形式 017：切比雪夫 \texorpdfstring{$\psi$}{psi} 误差}
+\label{rh:eq:13}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\psi(x)=x+O(\sqrt{x}\log^2x)$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §4.1--4.2。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 直接使用 Schoenfeld 定理（I, 定理 4.6）：对 $x\ge74$，有 $|\psi(x)-x|<\sqrt x\log^2x/(8\pi)$。这是一条已发表的条件定理，其显式估计与有限区间验证见所引定理的证明。
+\paragraph{判据推出 RH} 更一般地，只要对每个 $\varepsilon>0$ 有 $\psi(x)-x=O_\varepsilon(x^{1/2+\varepsilon})$ 即可。对 $\Re s>1$，Euler 乘积与 Abel 求和给出
+\begin{equation}\label{rh:psi-mellin}
+-\frac{\zeta'(s)}{\zeta(s)}
+=\sum_{n\ge1}\frac{\Lambda(n)}{n^s}
+=\frac{s}{s-1}+s\int_1^\infty(\psi(u)-u)u^{-s-1}\,du.
+\end{equation}
+积分在 $\Re s>1/2$ 局部绝对一致收敛：对紧集取 $0<\varepsilon<\min\Re s-1/2$，以可积幂函数控制尾项。因此右侧在该半平面除 $s=1$ 外全纯。由亚纯函数恒等定理它延拓左侧。若右半平面有零点 $\rho\ne1$，$\zeta'/\zeta$ 在 $\rho$ 有非零留数的极点，矛盾。等价形式 001 得 RH。
+\paragraph{文献与适用条件} I, §4.2、定理 4.6、4.9。关键是任意 $\varepsilon$ 的量词；仅一个固定 $\varepsilon$ 不能排除所有右半带零点。
+
+\section{等价形式 018：任意 \texorpdfstring{$\varepsilon$}{epsilon} 的素数计数}
+\label{rh:eq:14}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\pi(x)-\operatorname{li}(x)=O_\varepsilon(x^{1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §4.2；由经典误差判据导出。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 由等价形式 016，$\pi(x)-\operatorname{li}(x)=O(\sqrt x\log x)$。对每个 $\varepsilon>0$，$\log x=O_\varepsilon(x^\varepsilon)$，故结论成立。
+\paragraph{判据推出 RH} 给定目标 $\varepsilon>0$，先使用原假设中指数 $\varepsilon/2$。由等价形式 016中的 Abel 恒等式，
+\[
+\vartheta(x)-x=O_\varepsilon(x^{1/2+\varepsilon/2}\log x)=O_\varepsilon(x^{1/2+\varepsilon}).
+\]
+再用 $\psi(x)-\vartheta(x)=O(\sqrt x\log^2x)$（等价形式 019中独立推导），得 $\psi(x)-x=O_\varepsilon(x^{1/2+\varepsilon})$。应用 \eqref{rh:psi-mellin} 的反向证明。
+\paragraph{文献与适用条件} I, §4.2；本判据由该节的经典误差定理导出。
+
+\section{等价形式 019：切比雪夫 \texorpdfstring{$\vartheta$}{theta} 误差}
+\label{rh:eq:15}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\vartheta(x)=x+O(\sqrt{x}\log^2x)$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 4.6、§4.2。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{无条件预备估计} 由素数幂分组，
+\[
+0\le\psi(x)-\vartheta(x)
+=\sum_{2\le k\le\lfloor\log_2x\rfloor}\vartheta(x^{1/k}).
+\]
+用初等界 $\vartheta(y)\le y\log y$，每项不超过 $\sqrt x\log x$，项数为 $O(\log x)$，所以差为 $O(\sqrt x\log^2x)$。不需要 RH。
+\paragraph{RH 推出判据} 由等价形式 017，$\psi(x)-x=O(\sqrt x\log^2x)$，减去无条件差值即得 $\vartheta$ 误差。
+\paragraph{判据推出 RH} 反向相加，得到 $\psi$ 的同阶误差；应用等价形式 017的 梅林 反向证明。
+\paragraph{文献与适用条件} I, §4.2；定理 4.6 亦直接给出 $\vartheta$ 的条件显式界。两函数均按 $\le x$ 取右连续计数。
+
+\section{等价形式 020：Schoenfeld 的 \texorpdfstring{$\psi$}{psi} 界}
+\label{rh:eq:16}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 所有 $x\ge74$，$|\psi(x)-x|\le\sqrt{x}\log^2x/(8\pi)$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 4.9。\cite{b1,schoenfeld1976}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} I, 定理 4.6 的结论为：若 RH 成立，则对每个实数 $x\ge74$，
+\[
+|\psi(x)-x|<\frac{\sqrt x\log^2 x}{8\pi}.
+\]
+严格不等式当然推出题设的非严格不等式。此处使用书中已证的显式界，包括其有限区间计算。
+\paragraph{判据推出 RH} 题设立即给出 $\psi(x)=x+O(\sqrt x\log^2x)$。等价形式 017的反向证明只需该渐近界，因此 RH 成立。
+\paragraph{文献与适用条件} I, 定理 4.6、4.9；III, 附录 B 的定理 B.1 记录另一阈值 $73.2$，此处采用第一卷等价定理的阈值 $74$。
+
+\section{等价形式 021：Schoenfeld 的 \texorpdfstring{$\vartheta$}{theta} 界}
+\label{rh:eq:17}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 所有 $x\ge599$，$|\vartheta(x)-x|<\sqrt{x}\log^2x/(8\pi)$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 4.6。\cite{b1,schoenfeld1976}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} I, 定理 4.6 给出对所有实数 $x\ge599$ 的严格不等式
+\[
+|\vartheta(x)-x|<\frac{\sqrt x\log^2x}{8\pi}.
+\]
+本条引用该条件定理，不独立重跑其有限范围核验。
+\paragraph{判据推出 RH} 假设显示 $\vartheta(x)-x=O(\sqrt x\log^2x)$，由等价形式 019的无条件素数幂差值估计可转化为 $\psi$ 的同阶误差。等价形式 017的反向 梅林 论证完成证明。
+\paragraph{文献与适用条件} I, 定理 4.6；保留 $x\ge599$ 和严格小于号。
+
+\section{等价形式 022：Schoenfeld 的 \texorpdfstring{$\pi$}{pi} 界}
+\label{rh:eq:18}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 所有 $x\ge2657$，$|\pi(x)-\operatorname{li}(x)|\le\sqrt{x}\log x/(8\pi)$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 推论 4.7。\cite{b1,schoenfeld1976}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} I, 推论 4.7 明确给出当 $x\ge2657$ 时
+\[
+|\pi(x)-\operatorname{li}(x)|\le\frac{\sqrt x\log x}{8\pi}.
+\]
+原书通过 Abel 求和和显式误差估计获得该常数。该常数及其适用范围由所引条件推论保证。
+\paragraph{判据推出 RH} 非严格界直接蕴含 $\pi(x)-\operatorname{li}(x)=O(\sqrt x\log x)$，即等价形式 016，由其反向证明得到 RH。
+\paragraph{文献与适用条件} I, 推论 4.7。精确常数需使用主值对数积分 $\operatorname{li}(x)$，不能未经调整改为从2起算的积分。
+
+\section{等价形式 023：积分 切比雪夫 误差}
+\label{rh:eq:19}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\int_1^x(\psi(u)-u)\,du=O_\varepsilon(x^{3/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §4.2；由 梅林 表示导出。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 令 $E(x)=\int_1^x(\psi(u)-u)\,du$。由等价形式 017，任取 $\varepsilon>0$，有 $|\psi(u)-u|\ll_\varepsilon u^{1/2+\varepsilon}$（有限区间吸收入常数），故
+\[
+|E(x)|\ll_\varepsilon \int_1^x u^{1/2+\varepsilon}\,du
+\ll_\varepsilon x^{3/2+\varepsilon}.
+\]
+\paragraph{判据推出 RH} 对 $\Re s>1$，分部积分给出
+\[
+\int_1^\infty(\psi(u)-u)u^{-s-1}\,du
+=(s+1)\int_1^\infty E(u)u^{-s-2}\,du.
+\]
+$E(1)=0$；无穷远边界项 $E(u)u^{-s-1}$ 在该区域趋于0（也可由原假设选取足够小的 $\varepsilon$）。根据题设，对 $\Re s>1/2$ 的任意紧集选取 $\varepsilon<\min\Re s-1/2$，右侧局部绝对一致收敛，因而解析。将其代入 \eqref{rh:psi-mellin}，排除所有 $\Re s>1/2$ 的零点，再用对称性得 RH。
+\paragraph{文献与适用条件} I, §4.2 的 梅林 表示；本条为独立推论。积分抵消不直接意味着点态界，反向依赖解析延拓。
+
+\section{等价形式 024：切比雪夫 的单边上界}
+\label{rh:eq:20}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 对每个 $\varepsilon>0$，存在 $C_\varepsilon>0$ 与 $X_\varepsilon\ge2$，使 $\psi(x)-x\le C_\varepsilon x^{1/2+\varepsilon}$ 对所有 $x\ge X_\varepsilon$ 成立。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 4.8。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 等价形式 017给出双边误差；利用 $\log^2x=O_\varepsilon(x^\varepsilon)$，即得所需单边上界。
+\paragraph{判据推出 RH} 假设 RH 假。令
+\[
+\Theta=\sup\{\Re\rho:\zeta(\rho)=0,\ 0<\Re\rho<1\}>1/2.
+\]
+取 $0<\varepsilon<(\Theta-1/2)/2$。I, 定理 4.8（Landau 型振荡）说明存在 $c>0$ 及 $x_j\to\infty$，满足 $\psi(x_j)-x_j\ge c x_j^{\Theta-\varepsilon}$。而假设给出
+\[
+c x_j^{\Theta-\varepsilon}\le C_\varepsilon x_j^{1/2+\varepsilon}.
+\]
+除以右侧幂函数，得 $c x_j^{\Theta-1/2-2\varepsilon}\le C_\varepsilon$，与正指数及 $x_j\to\infty$ 矛盾。故 RH 成立。
+\paragraph{文献与适用条件} I, 定理 4.8，§4.3 的 $\Omega_+$ 定义。振荡定理是外部无条件输入；无需假定上确界 $\Theta$ 被某零点达到，也不能用只含绝对值的振荡结论取代正向振荡。
+
+\section{等价形式 025：切比雪夫 的单边下界}
+\label{rh:eq:21}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 对每个 $\varepsilon>0$，存在 $C_\varepsilon>0$ 与 $X_\varepsilon\ge2$，使 $\psi(x)-x\ge-C_\varepsilon x^{1/2+\varepsilon}$ 对所有 $x\ge X_\varepsilon$ 成立。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 4.8。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 由等价形式 017，$|\psi(x)-x|\ll\sqrt{x}\log^2x$。利用 $\log^2x=O_\varepsilon(x^\varepsilon)$，得到所述单边下界。
+\paragraph{判据推出 RH} 若 RH 假，记 $\Theta=\sup_\rho\Re\rho>1/2$。选择 $0<\varepsilon<(\Theta-1/2)/2$。I, 定理4.8 的负向振荡给出 $c>0$ 及趋于无穷的 $x_j$，使 $\psi(x_j)-x_j\le-cx_j^{\Theta-\varepsilon}$。与假定下界合并，得到 $cx_j^{\Theta-1/2-2\varepsilon}\le C_\varepsilon$，矛盾。
+\paragraph{文献与适用条件} I, 定理4.8；与等价形式 024的区别在于必须使用负向而非仅绝对值振荡。
+
+\section{等价形式 026：最小公倍数增长}
+\label{rh:eq:22}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\log\operatorname{lcm}(1,\ldots,n)=n+O(\sqrt n\log^2n)$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, §11.3；I, §4.2。\cite{b3,b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{预备恒等式} 对整数 $n\ge1$，设 $Q(n)=\operatorname{lcm}(1,\ldots,n)$。其素数分解为
+\[
+Q(n)=\prod_{p\le n}p^{\lfloor\log n/\log p\rfloor},
+\qquad
+\log Q(n)=\sum_{p^k\le n}\log p=\psi(n).
+\]
+\paragraph{RH 推出判据} 由等价形式 017在整数点的估计，直接得 $\log Q(n)-n=O(\sqrt n\log^2n)$。
+\paragraph{判据推出 RH} 对实数 $x\ge2$ 置 $n=\lfloor x\rfloor$。$\psi(x)=\psi(n)$，且 $|n-x|<1$，因此
+\[
+|\psi(x)-x|\le|\log Q(n)-n|+1=O(\sqrt x\log^2x).
+\]
+应用等价形式 017的反向 梅林 论证。
+\paragraph{文献与适用条件} III, §11.3；I, §4.2。最小公倍数必须包含所有 $1,\ldots,n$，不是素数连乘。
+
+\section{等价形式 027：Hildebrand 光滑数}
+\label{rh:eq:64}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 令 $\Psi(x,y)=\#\{n\le x:P^+(n)\le y\}$（包括1），$\rho_D$ 为 Dickman 函数。对每个 $\varepsilon>0$，$y\ge2,\ 1\le u\le y^{1/2-\varepsilon}$，$\Psi(y^u,y)=y^u\rho_D(u)\exp(O_\varepsilon(\log(u+1)/\log y))$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 定理13.18，印刷页356；Hildebrand (1984)，\cite{b2,hildebrand1984}。
+
+\noindent\textbf{双向证明：}
+\paragraph{定义与量词} $P^+(n)$ 为最大素因子，约定 $P^+(1)=1$。Dickman 函数由 $\rho_D(u)=1$（$0\le u\le1$）与 $u\rho_D'(u)=-\rho_D(u-1)$（$u>1$）逐区间确定。它在有限正实参数上为正。记 $E(y,u)=\log(\Psi(y^u,y)/(y^u\rho_D(u)))$。题设即对每个 $0<\varepsilon<1/2$，存在仅依赖 $\varepsilon$ 的常数，使 $|E(y,u)|\ll_\varepsilon \log(u+1)/\log y$ 在给定区域一致成立；当 $\varepsilon=1/2$ 时只剩 $u=1$，已被任何较小正 $\varepsilon$ 的范围覆盖；当 $\varepsilon>1/2$ 时区间为空。令 $x=y^u$，则在 $0<\varepsilon<1/2$ 下，条件 $u\le y^{1/2-\varepsilon}$ 等价于 $\log x\le y^{1/2-\varepsilon}\log y$。若以任意正余量重新参数化，所得区域族与 $(\log x)^{2+\delta}\le y\le x$（任意 $\delta>0$）等价于渐近意义下的相互包含，而不是在固定 $\varepsilon=\delta$ 时逐点相等。
+\paragraph{RH 推出判据} II, 引理13.17给出 RH 下的统一上下估计；其证明使用加权 von Mangoldt 和的控制及 Dickman 延迟微分关系，通过区间上的相对误差极值获得指数形式。采用该引理的结论，便有上述 $E$ 界，而非仅对每个固定 $u$ 的 Dickman 渐近式。
+\paragraph{判据推出 RH} II, 引理13.15表明若 RH 假，则存在某个 $\varepsilon_0>0$，在 $y\ge2,\ 1\le u\le y^{1/2-\varepsilon_0}$ 上连较弱的 $|E(y,u)|=O_{\varepsilon_0}(y^{\varepsilon_0})$ 都不成立。题设在此范围内给出 $|E|=O_{\varepsilon_0}(1)$（因 $\log(u+1)\le\log2+(1/2-\varepsilon_0)\log y$），必推出较弱界，矛盾。
+\paragraph{文献与适用条件} II, §13.4，引理13.15、13.17、定理13.18，印刷页351--356。两引理的深层统一估计作为引用输入；不能用固定 $u$ 的无条件渐近代替随 $y$ 增长的统一估计。
+
+\section{等价形式 028：黎曼素数幂计数函数}
+\label{rh:eq:88}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 令 $J(x)=\sum_{p^k\le x}1/k$，则 $J(x)=\operatorname{li}(x)+O(\sqrt x\log x)$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §4.2；III, §1.6（由 von Koch 判据导出）。\cite{b1,b3}
+
+\noindent\textbf{双向证明：}
+\paragraph{无条件差值} 对 $x\ge2$，
+\[
+J(x)-\pi(x)=\sum_{2\le k\le\lfloor\log_2x\rfloor}\pi(x^{1/k})/k.
+\]
+每项非负，且 $\pi(x^{1/k})\le x^{1/k}\le\sqrt x$，项数为 $O(\log x)$，故差为 $O(\sqrt x\log x)$。这里 $p^k=x$ 的端点计入。
+\paragraph{RH 推出判据} 由 von Koch 等价形式 016，$\pi(x)=\operatorname{li}(x)+O(\sqrt x\log x)$。加上无条件差值得题设。
+\paragraph{判据推出 RH} 从题设减去该差值，恢复等价形式 016，故 RH。
+\paragraph{文献与适用条件} I, §4.2；本条为独立有限和推论，不将 $J$ 与无权素数幂计数混淆。
+
+\section{等价形式 029：von Mangoldt 调和加权和}
+\label{rh:eq:89}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\sum_{n\le x}\Lambda(n)/n=\log x-\gamma+O_\varepsilon(x^{-1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §4.2（独立推论）。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 记 $E(x)=\psi(x)-x$，$A(x)=\sum_{n\le x}\Lambda(n)/n$。Abel 求和给
+\[
+A(x)=\log x+C+E(x)/x-\int_x^\infty E(t)t^{-2}dt,\qquad
+C=1+\int_1^\infty E(t)t^{-2}dt.
+\]
+由等价形式 017，任取 $0<a<1/2$，$E(t)=O_a(t^{1/2+a})$，故定义 $C$ 的积分绝对收敛，尾差为 $O_a(x^{-1/2+a})$。确定常数：对实 $h>0$，
+$-\zeta'(1+h)/\zeta(1+h)=h\int_1^\infty A(t)t^{-1-h}dt=1/h+C+o(1)$ 当 $h\downarrow0$，由上述尾界保证误差积分乘 $h$ 后趋于0。另一方面 $\zeta(1+h)=h^{-1}+\gamma+O(h)$ 的 Laurent 展开给 $-\zeta'/\zeta(1+h)=1/h-\gamma+O(h)$，故 $C=-\gamma$。
+\paragraph{判据推出 RH} 若 $A(x)=\log x-\gamma+R(x)$ 且 $R(x)=O_\varepsilon(x^{-1/2+\varepsilon})$，逆向 Abel 求和给
+$\psi(x)=xA(x)-\int_1^x A(t)dt=x-1-\gamma+xR(x)-\int_1^xR(t)dt$。
+故 $\psi(x)-x=O_\varepsilon(x^{1/2+\varepsilon})$，由等价形式 017的 梅林 反向论证得 RH。
+\paragraph{文献与适用条件} I, §4.2；独立 Abel 推论，常数不能未经 Laurent 展开任意设定。
+
+\section{等价形式 030：素数对数权重和}
+\label{rh:eq:90}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 存在常数 $C$，使 $\sum_{p\le x}(\log p)/p=\log x+C+O_\varepsilon(x^{-1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §4.2（由 $\vartheta$ 误差判据导出）。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 记 $E_\theta(x)=\vartheta(x)-x$，$A_p(x)=\sum_{p\le x}\log p/p$。等价形式 019及 Abel 求和得到
+\[
+A_p(x)=\log x+C_\theta+E_\theta(x)/x-\int_x^\infty E_\theta(t)t^{-2}dt,\quad C_\theta=1+\int_1^\infty E_\theta(t)t^{-2}dt.
+\]
+在 RH 下 $E_\theta(t)=O_a(t^{1/2+a})$ 对每个 $0<a<1/2$ 成立，故 $C_\theta$ 的积分绝对收敛，尾差为 $O_a(x^{-1/2+a})$。给定任意 $\varepsilon>0$，取 $a\le\varepsilon$ 即得题设。
+\paragraph{判据推出 RH} 设 $A_p(x)=\log x+C+R_p(x)$，逆向 Abel 求和
+$\vartheta(x)=xA_p(x)-\int_1^xA_p(t)dt=x+C-1+xR_p(x)-\int_1^xR_p(t)dt$。
+故 $\vartheta(x)-x=O_\varepsilon(x^{1/2+\varepsilon})$；无条件素数幂差值（等价形式 019）给同阶 $\psi$ 误差，从而 RH。
+\paragraph{文献与适用条件} I, §4.2，独立加权推论。常数存在即可，若需确定其精确值，可由等价形式 029及绝对收敛的高次素数幂贡献得到。
+
+\section{等价形式 031：素数倒数和}
+\label{rh:eq:91}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 设 $B_1$ 为 Meissel--Mertens 常数，则 $\sum_{p\le x}p^{-1}=\log\log x+B_1+O_\varepsilon(x^{-1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §4.2、§5.2（由素数计数误差导出）。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 记 $P(x)=\sum_{p\le x}1/p$、$E_\pi(x)=\pi(x)-\operatorname{li}(x)$。从 $x\ge2$ 的 Abel 求和
+$P(x)=\pi(x)/x+\int_2^x\pi(t)t^{-2}dt$ 出发，用 $\operatorname{li}'(t)=1/\log t$ 得
+\[
+P(x)=\log\log x+B_1+E_\pi(x)/x-\int_x^\infty E_\pi(t)t^{-2}dt.
+\]
+积分常数由无条件素数倒数 默滕斯定理确定为 $B_1$。RH 下由等价形式 016，尾项为 $O(x^{-1/2}\log x)$，吸收对数即可。
+\paragraph{判据推出 RH} 若 $P(x)=\log\log x+B_1+R(x)$，则
+$\pi(x)=xP(x)-\int_2^xP(t)dt$。主项分部积分为 $\operatorname{li}(x)+O(1)$，常数贡献为 $2B_1$，误差为 $xR(x)-\int_2^xR(t)dt=O_\varepsilon(x^{1/2+\varepsilon})$。由等价形式 018得到 RH。
+\paragraph{文献与适用条件} I, §4.2、§5.2；$x\ge2$ 避免 $\log\log1$；常数的存在性与误差阶必须分别说明。
+
+\section{等价形式 032：默滕斯乘积的对数误差}
+\label{rh:eq:92}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\log\prod_{p\le x}(1-1/p)^{-1}=\log\log x+\gamma+O_\varepsilon(x^{-1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §5.2（由素数倒数判据导出）。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{无条件对数分解} 对 $x\ge2$，Euler 因子展开给
+\[
+\log\prod_{p\le x}(1-p^{-1})^{-1}=\sum_{p\le x}p^{-1}+\sum_{p\le x}\sum_{k\ge2}\frac1{kp^k}.
+\]
+令 $B=\sum_p\sum_{k\ge2}1/(kp^k)$，绝对收敛，因为内和 $\le2/p^2$。截断尾 $\le2\sum_{m>x}m^{-2}=O(1/x)$。经典 默滕斯定理给出 $B_1+B=\gamma$（由对数乘积与素数倒数渐近式相减取极限）。
+\paragraph{RH 推出判据} 由等价形式 031及上述分解，左侧等于 $\log\log x+B_1+B+O_\varepsilon(x^{-1/2+\varepsilon})$，即题设。
+\paragraph{判据推出 RH} 从题设减去 $B+O(1/x)$，得等价形式 031，故 RH。
+\paragraph{文献与适用条件} I, §5.2；仅对数乘积误差而非未经换算的乘积绝对误差。
+
+\section{等价形式 033：第 \texorpdfstring{$n$}{n} 个素数的反函数误差}
+\label{rh:eq:93}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $p_n=\operatorname{li}^{-1}(n)+O_\varepsilon(n^{1/2+\varepsilon})$，逆函数取 $x>1$ 支。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §4.2（独立反函数推论）。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{预备事实} 无条件素数定理给 $p_n\sim n\log n$；在 $x>1$ 上 $\operatorname{li}$ 严格递增，且 $\operatorname{li}(x)\sim x/\log x$，故 $q_n=\operatorname{li}^{-1}(n)\sim n\log n$。两序列之间的任意点的对数为 $O(\log n)$。
+\paragraph{RH 推出判据} 在等价形式 016中取 $x=p_n$，有 $|\operatorname{li}(p_n)-n|=O(\sqrt{p_n}\log p_n)$。中值定理给 $|p_n-q_n|=O(\sqrt{p_n}\log^2p_n)=O_\varepsilon(n^{1/2+\varepsilon})$。
+\paragraph{判据推出 RH} 由题设及中值定理，$|\operatorname{li}(p_n)-n|=O_\varepsilon(n^{1/2+\varepsilon})$。对充分大的 $x$ 取 $n=\pi(x)$，则 $p_n\le x<p_{n+1}$，故 $\operatorname{li}(p_n)\le\operatorname{li}(x)\le\operatorname{li}(p_{n+1})$。两端分别为 $n+O_\varepsilon(n^{1/2+\varepsilon})$ 和 $n+1+O_\varepsilon((n+1)^{1/2+\varepsilon})$，利用 $n\le x$ 即等价形式 018。
+\paragraph{文献与适用条件} I, §4.2，独立反演推论；无需额外假定素数间隔界。
+
+\section{等价形式 034：切比雪夫 加权平方可积性}
+\label{rh:eq:97}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 对每个 $\delta>0$，$\int_1^\infty|\psi(x)-x|^2x^{-2-2\delta}\,dx<\infty$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §4.2（独立平方可积推论）。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 令 $E(x)=\psi(x)-x$。由等价形式 017取 $0<a<\delta$，得 $E(x)=O_a(x^{1/2+a})$，故平方加权积分有限。
+\paragraph{判据推出 RH} 对任意紧集 $K\subset\{\Re s>1/2\}$，选 $0<\delta<\min_K\Re s-1/2$，用等价形式 047的 Cauchy--Schwarz 估计（以 $E$ 代替 $M$）证明 $\int_1^\infty E(x)x^{-s-1}dx$ 局部绝对一致收敛。代入 \eqref{rh:psi-mellin}，得到 $-\zeta'/\zeta$ 在该半平面除 $s=1$ 外全纯，排除其零点极点。由等价形式 001得 RH。
+\paragraph{文献与适用条件} I, §4.2；独立平方可积推论。主极点 $s=1$ 必须单独保留，任意零点重数均导致非零留数。
+
+\chapter{对数积分与素数分布的精细比较}
+本章围绕 Nicolas 的对数积分判据展开，通过归一化误差、显式上下界以及有限区间与渐近估计的衔接，将零点问题转化为素数计数函数之间的比较。
+
+\section{等价形式 035：Nicolas 对数积分不等式}
+\label{rh:eq:23}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 对所有 $x\ge11$，$\pi(x)<\operatorname{li}(\vartheta(x))$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, 定理 1.17。\cite{b3,nic2017}
+
+\noindent\textbf{双向证明：}
+\paragraph{统一记号与外部输入} 对 $x\ge2$ 记
+\[
+A(x)=\operatorname{li}(\vartheta(x))-\pi(x),\quad
+B(x)=\frac{A(x)\log^2x}{\sqrt{x}},\quad
+\Delta=\sum_\rho\frac{1}{\rho(1-\rho)}=2+\gamma-\log(4\pi).
+\]
+零点和按重数计，绝对收敛；最后恒等式为 I, 引理2.10(b)。在 RH 下 $\Delta=\sum_\rho|\rho|^{-2}$。在相邻素数 $p\le x<p^+$ 之间，$A(x)=A(p)$。通过严格整数区间计算检验 $11\le p\le83$ 的19个素数段，全部满足 $A(p)>0$，因此独立覆盖 $11\le x<89$。方法见等价形式 038及 \texttt{audit\_log\_integral.py}。第三卷引理1.13(2)在 RH 下给出 $x\ge84.11$ 的下界 $B(x)\ge2-\Delta+5.12/\log x$。两个区间覆盖全部 $x\ge11$。
+\paragraph{RH 推出判据} 因 $2-\Delta>0$，上述两个外部结果直接给出 $A(x)>0$。
+\paragraph{判据推出 RH} III, 定理1.16 的 Robin 振荡定理说明：若 RH 假，存在 $\alpha>1/2$ 及 $c>0$，使 $A(x_j)\le-cx_j^\alpha$ 对某个 $x_j\to\infty$ 成立。于是 $A(x_j)<0$，与判据矛盾。
+\paragraph{文献与适用条件} III, 定理1.17，印刷页33--34。有限区间由上述整数证书保证；引理1.13(2)的解析估计及其数值条件见原书。
+
+\section{等价形式 036：Nicolas 归一化误差上界}
+\label{rh:eq:24}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 设 $A(x)=\operatorname{li}(\vartheta(x))-\pi(x)$，$\Delta=\sum_\rho[\rho(1-\rho)]^{-1}$。则 $\limsup_{x\to\infty}A(x)(\log x)^2/\sqrt{x}\le2+\Delta$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, §1.7 (1)。\cite{b3,nic2017}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 由 III, 定理1.12，有
+\[
+B(x)\le2+\Delta+\frac{8.007+o(1)}{\log x}.
+\]
+取上极限得题设。
+\paragraph{判据推出 RH} 这一方向需要 Robin 的正向振荡。Nicolas 的论文 \emph{Estimates of li(theta(x))-pi(x) and the Riemann hypothesis}，推论1.1及其证明，明确引用 Robin 的完整 $\Omega_\pm$ 定理：若 RH 假，存在 $\alpha>1/2$、$c>0$ 与 $x_j\to\infty$，使 $A(x_j)\ge cx_j^\alpha$。所以
+\[
+B(x_j)\ge c x_j^{\alpha-1/2}\log^2x_j\longrightarrow+\infty,
+\]
+与有限上极限矛盾。
+\paragraph{文献与适用条件} III, §1.7(1)，印刷页34；Nicolas 原论文定理1.1(1.6)、推论1.1。第三卷定理1.16仅展开负向振荡，不能单凭它证明本条逆向；完整 Robin 振荡定理见所引文献。
+
+\section{等价形式 037：Nicolas 归一化显式下界}
+\label{rh:eq:25}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 沿用等价形式 035中的 $A(x)$ 与 $\Delta$。对所有 $x\ge37$，$A(x)(\log x)^2/\sqrt{x}\ge2-\Delta$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, §1.7 (3)。\cite{b3,nic2017}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 设 $\phi(x)=\log^2x/\sqrt{x}$，则 $\phi'(x)=\log x(4-\log x)/(2x^{3/2})$，故在闭区间上其最小值取于端点。对 $37\le p<89$ 的12个素数段，使用严格整数包络检验 $A(p)>0$ 及 $A(p)\min\{\phi(p),\phi(p^+)\}>2-\Delta$（24个端点比较）。由 $A(x)=A(p)$，得到 $37\le x<89$ 上的严格下界；在 RH 下，引理1.13(2)对 $x\ge84.11$ 给出更强界 $B(x)\ge2-\Delta+5.12/\log x$。两区间相交，故覆盖 $[37,\infty)$；$x=89$ 由引理1.13(2)覆盖。有限端点证书见 \texttt{audit\_log\_integral.py}。
+\paragraph{判据推出 RH} 若 RH 假，由 III, 定理1.16 的负向振荡，存在 $\alpha>1/2$ 及 $x_j\to\infty$，使 $B(x_j)\le-cx_j^{\alpha-1/2}\log^2x_j\to-\infty$，违反固定下界 $2-\Delta$。
+\paragraph{文献与适用条件} III, §1.7(3)；Nicolas 原论文定理1.1(1.9)、推论1.1。此处采用阈值 $37$，不要求阈值最优。
+
+\section{等价形式 038：Nicolas 全局最大值}
+\label{rh:eq:26}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 沿用等价形式 035中的 $A(x)$。对所有 $x\ge2$，$A(x)(\log x)^2/\sqrt{x}\le A(3643)(\log3643)^2/\sqrt{3643}$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, §1.7 (4)。\cite{b3,nic2017}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 设 $x_0=3643$，$B_*=B(x_0)$。Nicolas 原论文定理1.1(1.10)给出精确全局界。有限区间可由如下严格数值证书验证。令 $t=\log\vartheta(p)$，使用无条件级数
+\[
+\operatorname{li}(\vartheta(p))
+=\gamma+\log|t|+\sum_{j\ge1}\frac{t^j}{j\,j!}.
+\]
+对 $2\le p\le10000$，严格包络确认 $0<|t|\le10$；取前100项，余项绝对值小于 $2\cdot10^{101}/101!<10^{-30}$。所有对数、平方根和乘除均使用向外舍入的整数区间，$\gamma$ 与 $\pi$ 采用前述严格级数包络。程序得到
+\[
+5.064356912<B_*<5.064356915.
+\]
+对 $p<59$，验证 $A(p)<2$，且 $\phi(x)=\log^2x/\sqrt{x}\le16/e^2<9/4$（$e>8/3$），故 $B(x)<9/2<B_*$。此论证也覆盖 $A(p)\le0$。对 $59\le p\le10000$，$\phi$ 严格递减，程序逐一验证 $A(p)>0$、$B(p)<B_*$（除 $p=3643$ 的定义等号）；在 $p=3643$ 这一段也由递减性得到上界。两部分合计1228个非最大素数段，覆盖 $2\le x\le10000$。
+\par
+在 RH 下，对 $x\ge10000$，III, 引理1.13(1)给出
+\[
+B(x)\le2+\Delta+\frac{27.727}{\log x}
+\le2+\Delta+\frac{27.727}{\log10000}<B_*.
+\]
+最后一个常数比较已经严格整数包络验证。故所需全局上界成立；这里仍依赖引理1.13(1)的条件估计及其内部数值输入。
+\paragraph{判据推出 RH} 若 RH 假，使用等价形式 036所引用的完整 Robin 正向振荡，得某个 $x_j\to\infty$ 满足 $B(x_j)\to+\infty$，与 $B(x_j)\le B_*$ 矛盾。
+\paragraph{文献与适用条件} III, §1.7(4)；Nicolas 原论文定理1.1(1.10)、推论1.1。有限部分与尾部常数比较采用上述区间证书；引理1.13(1)的证明及其数值输入见原书。
+
+\chapter{算术函数的抵消与加权和}
+莫比乌斯函数与刘维尔函数的部分和、狄利克雷级数、加权尾和、指数平滑和及平方可积性，体现了同一抵消现象在不同函数空间中的表达。
+
+\section{等价形式 039：Littlewood 的 默滕斯函数判据}
+\label{rh:eq:27}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $M(x)=\sum_{n\le x}\mu(n)=O_\varepsilon(x^{1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 4.16。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 使用 Littlewood 的经典条件估计（I, 定理4.16，印刷页89--91）。展开其主要解析机制：RH 下，对每个固定 $0<\delta<1/2$ 及 $\eta>0$，倒数估计
+\[
+|\zeta(\sigma+it)^{-1}|\ll_{\delta,\eta}(2+|t|)^\eta
+\quad(\sigma\ge1/2+\delta)
+\]
+成立。此深层估计作为引用输入。取半整数 $x$，$c=1+1/\log x$，$T=x^2$，截断 Perron 公式给出
+\[
+M(x)=\frac1{2\pi i}\int_{c-iT}^{c+iT}
+\frac{x^s}{s\zeta(s)}\,ds+O(x^c\log^2 x/T).
+\]
+截断误差的依据是标准 Perron 误差和 $\sum_{n\ge1}(x/n)^c\min(1,(T|\log(x/n)|)^{-1})$。对 $x/2<n<2x$，利用半整数 $x$ 及 $|\log(x/n)|\gg |x-n|/x$ 得 $O(x\log x/T)$；在其余区间 $|\log(x/n)|$ 有统一正下界，利用 $\sum n^{-c}=\zeta(c)=O(\log x)$ 得 $O(x^c\log x/T)$。原式的较宽误差界因而成立。
+移至 $\Re s=1/2+\delta$，因倒数在该域全纯（$s=1$ 为零点而非极点）无留数；竖边为 $O_{\delta,\eta}(x^{1/2+\delta}T^\eta\log(2T))$，两横边合计 $O_{\delta,\eta}(x^cT^{\eta-1})$。给定 $\varepsilon>0$，取 $\delta,\eta$ 足够小使 $\delta+2\eta<\varepsilon$，对数因子吸收入剩余幂次。对任意实数 $x$，以 $\lfloor x\rfloor+1/2$ 替换而不改变 $M$，得到结论。
+\paragraph{判据推出 RH} 对 $\Re s>1$，由 Euler 乘积及 Abel 求和，
+\begin{equation}\label{rh:mobius-mellin}
+\frac1{\zeta(s)}=\sum_{n\ge1}\mu(n)n^{-s}
+=s\int_1^\infty M(u)u^{-s-1}\,du.
+\end{equation}
+任取右半平面紧集 $K\subset\{\Re s>1/2\}$，取 $\varepsilon<\min_K\Re s-1/2$。题设使积分在 $K$ 上绝对一致收敛，故给出全纯延拓。任何右半带零点都会使 $1/\zeta$ 有不可去极点，矛盾。由等价形式 001 得 RH。
+\paragraph{文献与适用条件} I, 定理4.16。正向使用 RH 下的倒数增长估计及截断 Perron 公式；这两项均为所引文献中的定理。不得仅以无零点性断言任意倒数增长界。
+
+\section{等价形式 040：刘维尔函数部分和}
+\label{rh:eq:28}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $L(x)=\sum_{n\le x}\lambda(n)=O_\varepsilon(x^{1/2+\varepsilon})$，$\lambda(n)=(-1)^{\Omega(n)}$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 4.18。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{预备恒等式} $\lambda(n)=(-1)^{\Omega(n)}$，并令 $\Omega(1)=0$。由 Euler 乘积或逐个素数幂核验，
+\[
+\lambda(n)=\sum_{d^2\mid n}\mu(n/d^2),\qquad
+\mu(n)=\sum_{d^2\mid n}\mu(d)\lambda(n/d^2).
+\]
+例如第一式在 $n=p^a$ 时，仅 $a-2v_p(d)=0$ 或1有非零贡献，值为 $(-1)^a$；第二式由平方约数上的 莫比乌斯 反演得到。
+\paragraph{RH 推出判据} 交换有限求和，
+\[
+L(x)=\sum_{d\le\sqrt{x}}M(x/d^2).
+\]
+按等价形式 039，$|L(x)|\ll_\varepsilon x^{1/2+\varepsilon}\sum_{d\le\sqrt{x}}d^{-1-2\varepsilon}\ll_\varepsilon x^{1/2+\varepsilon}$。
+\paragraph{判据推出 RH} 反向恒等式给出 $M(x)=\sum_{d\le\sqrt{x}}\mu(d)L(x/d^2)$。利用 $|\mu(d)|\le1$，完全相同的收敛级数估计给出 $M(x)\ll_\varepsilon x^{1/2+\varepsilon}$，再由等价形式 039反推 RH。
+\paragraph{文献与适用条件} I, 定理4.18 的原表述为 $L(N)/N^{1/2+\varepsilon}\to0$。两种表述等价：使用较小指数 $\varepsilon/2$ 的大 $O$ 界即可得到所述小 $o$ 界。
+
+\section{等价形式 041：莫比乌斯函数的狄利克雷级数}
+\label{rh:eq:29}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\sum_{n\ge1}\mu(n)n^{-s}$ 在 $\Re s>1/2$ 收敛。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §4.4；定理 4.16 的推论。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 由等价形式 039及 Abel 求和，
+\[
+\sum_{n\le X}\frac{\mu(n)}{n^s}
+=M(X)X^{-s}+s\int_1^X M(u)u^{-s-1}\,du.
+\]
+在 $\Re s>1/2$ 的任意紧集上选择充分小的 $\varepsilon>0$；首项一致趋于0，积分绝对一致收敛。因此级数局部一致收敛，并表示 \eqref{rh:mobius-mellin} 的全纯函数。
+\paragraph{判据推出 RH} 假定级数在整个半平面逐点收敛。普通 狄利克雷 级数的收敛半平面定理说明，其和函数在开收敛半平面内全纯。也可直接取实数 $a$ 满足 $1/2<a<\min_K\Re s$，利用 $\sum\mu(n)n^{-a}$ 的收敛及 Abel 求和证明紧集 $K$ 上一致收敛。记其和为 $F(s)$，则 $\zeta(s)F(s)=1$ 在 $\Re s>1$ 成立。由恒等定理延拓至 $\Re s>1/2,\ s\ne1$；若其中有零点，代入即矛盾。
+\paragraph{文献与适用条件} I, 定理4.16、§4.4；收敛不要求绝对收敛，$F(1)=0$ 由倒数解析延拓确定。
+
+\section{等价形式 042：刘维尔函数的狄利克雷级数}
+\label{rh:eq:30}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\sum_{n\ge1}\lambda(n)n^{-s}$ 在 $\Re s>1/2$ 收敛。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §4.4；由定理 4.18 导出。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 利用等价形式 040的 $L(x)$ 界及 Abel 公式
+\[
+\sum_{n\le X}\lambda(n)n^{-s}=L(X)X^{-s}+s\int_1^X L(u)u^{-s-1}\,du,
+\]
+同等价形式 041一样在右半平面紧集上一致收敛。
+\paragraph{判据推出 RH} 设级数和为 $F_\lambda(s)$，由普通 狄利克雷 级数定理知其在 $\Re s>1/2$ 全纯。对 $\Re s>1$，Euler 乘积为
+\[
+F_\lambda(s)=\prod_p(1+p^{-s})^{-1}=\frac{\zeta(2s)}{\zeta(s)}.
+\]
+故 $\zeta(s)F_\lambda(s)=\zeta(2s)$ 在 $\Re s>1/2,\ s\ne1$ 成立。如果 $\rho$ 是该域内的零点，则右侧 $\zeta(2\rho)$ 不为零（$\Re(2\rho)>1$），左侧为0，矛盾。
+\paragraph{文献与适用条件} I, §4.4、定理4.18。$\zeta(2s)$ 在目标开半平面无零点也无极点；其极点 $s=1/2$ 位于边界。
+
+\section{等价形式 043：莫比乌斯函数加权尾和}
+\label{rh:eq:31}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 级数 $\sum_{n\ge1}\mu(n)/n$ 收敛，且其尾和 $\sum_{n>x}\mu(n)/n=O_\varepsilon(x^{-1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §4.4；由 Littlewood 判据导出。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 取 $0<\varepsilon<1/2$。由等价形式 039及 Abel 求和，
+\[
+\sum_{n>x}\frac{\mu(n)}n
+=-\frac{M(x)}x+\int_x^\infty\frac{M(t)}{t^2}\,dt
+=O_\varepsilon(x^{-1/2+\varepsilon}).
+\]
+无穷级数收敛；$\varepsilon\ge1/2$ 的界由较小指数自动得到。
+\paragraph{判据推出 RH} 假定尾和存在且满足题设，设 $S=\sum_{n\ge1}\mu(n)/n$、$T(t)=\sum_{n>t}\mu(n)/n$，则加权部分和 $S(t)=S-T(t)$。再次 Abel 求和，
+\[
+M(x)=xS(x)-\int_1^xS(t)\,dt
+=S-xT(x)+\int_1^xT(t)\,dt.
+\]
+对任意 $\varepsilon>0$，两尾项皆为 $O_\varepsilon(x^{1/2+\varepsilon})$，所以等价形式 039成立。
+\paragraph{文献与适用条件} I, §4.4；独立 Abel 推论。证明不需预先假设 $S=0$，也不需把尾和解释为绝对收敛级数。
+
+\section{等价形式 044：刘维尔函数加权尾和}
+\label{rh:eq:32}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 级数 $\sum_{n\ge1}\lambda(n)/n$ 收敛，且其尾和 $\sum_{n>x}\lambda(n)/n=O_\varepsilon(x^{-1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §4.4；由定理 4.18 导出。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 对 $0<\varepsilon<1/2$，等价形式 040给出
+\[
+\sum_{n>x}\frac{\lambda(n)}n
+=-\frac{L(x)}x+\int_x^\infty\frac{L(t)}{t^2}\,dt
+=O_\varepsilon(x^{-1/2+\varepsilon}).
+\]
+其余正指数由较强估计推出。
+\paragraph{判据推出 RH} 设 $S_\lambda=\sum_{n\ge1}\lambda(n)/n$，$T_\lambda(t)=\sum_{n>t}\lambda(n)/n$。同样的逆向 Abel 恒等式给出
+\[
+L(x)=S_\lambda-xT_\lambda(x)+\int_1^xT_\lambda(t)\,dt
+=O_\varepsilon(x^{1/2+\varepsilon}).
+\]
+由等价形式 040得 RH。
+\paragraph{文献与适用条件} I, §4.4、定理4.18。在 RH 下等价形式 042还给出 $S_\lambda=0$，但这一事实不作为逆向证明的假设。
+
+\section{等价形式 045：莫比乌斯函数指数平滑和}
+\label{rh:eq:94}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\sum_{n\ge1}\mu(n)e^{-n/x}=O_\varepsilon(x^{1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 4.16；II, 附录 G（独立 梅林 推论）。\cite{b1,b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 记 $S_\mu(x)=\sum_{n\ge1}\mu(n)e^{-n/x}$。固定 $x>0$ 绝对收敛；Abel 求和给 $S_\mu(x)=x^{-1}\int_1^\infty M(t)e^{-t/x}dt$。由等价形式 039，取 $a>0$ 并令 $t=xu$，
+$|S_\mu(x)|\ll_a x^{1/2+a}\int_0^\infty u^{1/2+a}e^{-u}du$，得题设。
+\paragraph{判据推出 RH} 当 $x\downarrow0$，$|S_\mu(x)|\le e^{-1/x}/(1-e^{-1/x})$。对 $\Re s>1$，逐项积分（由绝对 狄利克雷 级数保证）得
+\[
+\int_0^\infty S_\mu(x)x^{-s-1}dx
+=\Gamma(s)\sum_{n\ge1}\mu(n)n^{-s}
+=\frac{\Gamma(s)}{\zeta(s)}.
+\]
+题设使左侧在 $\Re s>1/2$ 局部绝对一致收敛，故全纯；右侧如有该半平面的 zeta 零点便出现极点，因为 Gamma 无零点。由等价形式 001得 RH。
+\paragraph{文献与适用条件} I, 定理4.16，II, 附录G；独立指数平滑 梅林 推论。
+
+\section{等价形式 046：刘维尔函数指数平滑和}
+\label{rh:eq:95}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\sum_{n\ge1}\lambda(n)e^{-n/x}=O_\varepsilon(x^{1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 4.18；II, 附录 G（独立 梅林 推论）。\cite{b1,b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 设 $S_\lambda(x)=\sum_{n\ge1}\lambda(n)e^{-n/x}$，由等价形式 040及 Abel 求和，
+\[ S_\lambda(x)=x^{-1}\int_1^\infty L(t)e^{-t/x}dt=O_\varepsilon(x^{1/2+\varepsilon}). \]
+\paragraph{判据推出 RH} 与等价形式 045一样，零附近指数衰减且 $\Re s>1$ 时绝对交换积分、级数，得到
+\[
+\int_0^\infty S_\lambda(x)x^{-s-1}dx
+=\Gamma(s)\frac{\zeta(2s)}{\zeta(s)}.
+\]
+假设的增长界使积分全纯延拓至 $\Re s>1/2$；在此域 $\Gamma(s)$ 和 $\zeta(2s)$ 均不消失，后者的极点 $s=1/2$ 在边界。因此任何右半带 zeta 零点都会导致不可去极点，矛盾。
+\paragraph{文献与适用条件} I, 定理4.18；II, 附录G；独立 梅林 推论。
+
+\section{等价形式 047：Mertens 加权平方可积性}
+\label{rh:eq:96}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 对每个 $\delta>0$，$\int_1^\infty |M(x)|^2 x^{-2-2\delta}\,dx<\infty$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 4.16（独立平方可积推论）。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 固定 $\delta>0$，由等价形式 039取 $0<a<\delta$，则
+\[ \int_1^\infty |M(x)|^2x^{-2-2\delta}dx\ll_a\int_1^\infty x^{-1-2(\delta-a)}dx<\infty. \]
+\paragraph{判据推出 RH} 对任意紧集 $K\subset\{\Re s>1/2\}$，设 $\sigma_0=\min_K\Re s$，取 $0<\delta<\sigma_0-1/2$。Cauchy--Schwarz 给
+\[
+\begin{aligned}
+\int_1^\infty |M(x)x^{-s-1}|dx
+&\le\left(\int_1^\infty |M(x)|^2x^{-2-2\delta}dx\right)^{1/2}\\
+&\quad\times\left(\int_1^\infty x^{-2\sigma_0+2\delta}dx\right)^{1/2}.
+\end{aligned}
+\]
+同一估计适用于尾积分，故紧集上一致绝对收敛。由 \eqref{rh:mobius-mellin} 得 $1/\zeta$ 在 $\Re s>1/2$ 全纯，从而 RH。
+\paragraph{文献与适用条件} I, 定理4.16；独立平方可积推论。不能从积分界未经论证直接得到点态界。
+
+\chapter{离散结构、组合恒等式与分圆多项式}
+法里数列、整除矩阵、图论计数、置换的阶以及分圆多项式，将连续的解析问题与有限离散结构联系起来。精确恒等式在这一类判据中具有核心地位。
+
+\section{等价形式 048：Franel--Landau 绝对偏差和}
+\label{rh:eq:33}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 设 $m=\sum_{k=1}^N\varphi(k)$，$0=r_0<\cdots<r_m=1$ 是 $N$ 阶 Farey 序列。则 $\sum_{j=1}^m|r_j-j/m|=O_\varepsilon(N^{1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 10.6。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{预备恒等式} 对 $0\le u\le1$ 记
+\[
+C_N(u)=\#\{1\le j\le m:r_j\le u\},\qquad D_N(u)=C_N(u)-mu.
+\]
+由约分唯一性与 莫比乌斯 反演，
+\[
+C_N(u)=\sum_{k\le N}M(N/k)\lfloor ku\rfloor,\quad
+m=\sum_{k\le N} k M(N/k).
+\]
+因此 $D_N(u)=-\sum_{k\le N}M(N/k)\{ku\}$。令 $b(v)=\{v\}-1/2$；$\sum_{k\le N}M(N/k)=1$，所以
+\begin{equation}\label{rh:farey-discrepancy}
+D_N(u)=-\frac12-\sum_{k\le N}M(N/k)b(ku).
+\end{equation}
+\paragraph{RH 推出判据} 由等价形式 049的平方偏差正向论证（只依赖等价形式 039及上式），$\sum_{j=1}^m(r_j-j/m)^2=O_\varepsilon(N^{-1+\varepsilon})$。因 $m\le N(N+1)/2$，Cauchy--Schwarz 给出
+\[
+\sum_{j=1}^m|r_j-j/m|\le
+\sqrt{m}\left(\sum_{j=1}^m(r_j-j/m)^2\right)^{1/2}
+=O_\varepsilon(N^{1/2+\varepsilon}).
+\]
+\paragraph{判据推出 RH} 原书 I, §10.3 的 莫比乌斯 反演也给出 $\sum_{j=1}^m e^{2\pi i r_j}=M(N)$：对每个分母 $k\le N$ 的完整网格求和，$k>1$ 时指数和为0，$k=1$ 时为1。对 $N\ge2$，$m>1$，所以 $\sum_{j=1}^m e^{2\pi i j/m}=0$，进而
+\[
+|M(N)|\le\sum_{j=1}^m|e^{2\pi i r_j}-e^{2\pi i j/m}|
+\le 2\pi\sum_{j=1}^m|r_j-j/m|.
+\]
+题设及等价形式 039得 RH。
+\paragraph{文献与适用条件} I, 定理10.6、引理10.2--10.5；等价形式 049的正向证明不使用本条的等价结论，故相互引用不循环。端点1计入，0不计入 $C_N$。
+
+\section{等价形式 049：Franel 平方偏差}
+\label{rh:eq:34}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 沿用等价形式 048的定义，$\sum_{j=1}^m(r_j-j/m)^2=O_\varepsilon(N^{-1+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §10.3；Franel 1924 判据。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 由等价形式 048的无条件恒等式 \eqref{rh:farey-discrepancy}，以及锯齿函数积分
+\[
+\int_0^1 b(ju)b(ku)\,du=\frac{\gcd(j,k)^2}{12jk},
+\quad\int_0^1 b(ku)\,du=0
+\]
+（I, 引理10.5；也可由锯齿函数的 $L^2$ 傅里叶 展开和正交性得到），于是
+\[
+\int_0^1D_N(u)^2\,du
+=\frac14+\frac1{12}\sum_{j,k\le N}
+\frac{M(N/j)M(N/k)\gcd(j,k)^2}{jk}.
+\]
+应用等价形式 039，取 $a>0$，绝对值上界为
+\[
+O_a\left(1+N^{1+2a}\sum_{j,k\le N}
+\frac{\gcd(j,k)^2}{(jk)^{3/2+a}}\right)=O_a(N^{1+2a}).
+\]
+最后一个级数可令 $j=dr,k=ds$、$\gcd(r,s)=1$，用
+$\sum_d d^{-1-2a}(\sum_r r^{-3/2-a})^2<\infty$ 控制。
+再利用精确积分恒等式
+\begin{equation}\label{rh:farey-L2}
+\int_0^1D_N(u)^2du
+=m\sum_{j=1}^m(r_j-j/m)^2+\frac13.
+\end{equation}
+为验证它，按各区间 $[r_j,r_{j+1})$ 积分 $(j-mu)^2$，并对每个 $j$ 在区间端点代入 $-(j-mu)^3/(3m)$，相邻区间端点配对（端点0与1处的额外贡献为零），得到
+$\int D_N^2=m\sum_{j=1}^m(r_j-(j-1/2)/m)^2+1/12$。
+Farey 对称性 $r_{m-j}=1-r_j$ 蕴含 $\sum_{j=1}^m(r_j-j/m)=0$，展开平方便得 \eqref{rh:farey-L2}。
+由无条件 $\sum_{k\le N}\varphi(k)\sim3N^2/\pi^2$，选择 $a=\varepsilon/2$，得到所需平方和估计。
+\paragraph{判据推出 RH} Cauchy--Schwarz 将平方和界变为等价形式 048的绝对偏差界；该条的反向证明独立利用指数和恒等式反推 RH。
+\paragraph{文献与适用条件} I, §10.3、引理10.5；平方偏差公式可由上述直接推导获得。偏差为未归一化的总和，不能混用平均平方偏差。
+
+\section{等价形式 050：Redheffer 行列式}
+\label{rh:eq:35}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 设 $R_N=(r_{ij})$，当 $j=1$ 或 $i\mid j$ 时 $r_{ij}=1$，否则为0。则 $|\det R_N|=O_\varepsilon(N^{1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 10.9。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{无条件行列式恒等式} 设 $U_N=(\mathbf1_{i\mid j})$。它是对角线全为1的上三角矩阵，逆矩阵为 $V_N=(v_{ij})$，定义
+\[
+v_{ij}=\begin{cases}\mu(j/i),&i\mid j,\\0,&i\nmid j.\end{cases}
+\qquad
+(U_NV_N)_{ij}=\begin{cases}
+\displaystyle\sum_{d\mid j/i}\mu(d),&i\mid j,\\
+0,&i\nmid j
+\end{cases}
+=\mathbf1_{i=j}.
+\]
+令 $\boldsymbol 1=(1,\ldots,1)^T$，$e_1=(1,0,\ldots,0)^T$，则 $R_N=U_N+(\boldsymbol 1-e_1)e_1^T$。矩阵行列式引理给出
+\[
+\det R_N
+=\det U_N\left(1+e_1^TV_N(\boldsymbol 1-e_1)\right)
+=1+\sum_{j=2}^N\mu(j)=M(N).
+\]
+这里 $V_N$ 第一行恰为 $(\mu(1),\ldots,\mu(N))$。
+\paragraph{RH 推出判据} 将上述恒等式代入等价形式 039。
+\paragraph{判据推出 RH} 行列式估计直接还原 $M(N)$ 的整数点估计；$M(x)=M(\lfloor x\rfloor)$ 给出实数点版本，再应用等价形式 039。
+\paragraph{文献与适用条件} I, 定理10.9；矩阵行列式引理的直接证明，无需假定 $R_N$ 可逆。
+
+\section{等价形式 051：整除图奇偶圈差}
+\label{rh:eq:36}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 令 $G_N$ 的邻接矩阵为 $R_N-I_N$，$o_N,e_N$ 分别为奇、偶长度的简单有向圈数（按循环移位去重）。则 $|o_N-e_N|=O_\varepsilon(N^{1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 10.10。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{无条件计数关系} $R_N-I_N$ 的边要么沿严格整除 $i<j$，要么从 $j>1$ 返回1。因此任一简单有向圈都经过1，任意两个非平凡圈不可能顶点不交。在 $\det R_N$ 的 Leibniz 展开中，恒等置换贡献1；每个其他非零项对应一个长度 $\ell\ge2$ 的简单圈，其余顶点固定。一个 $\ell$ 圈的符号是 $(-1)^{\ell-1}$，因而
+\[
+\det R_N=1+o_N-e_N,\qquad o_N-e_N=M(N)-1.
+\]
+每圈按循环移位只计一次，且不计自环。
+\paragraph{RH 推出判据} 由等价形式 039，$|o_N-e_N|\le|M(N)|+1=O_\varepsilon(N^{1/2+\varepsilon})$。
+\paragraph{判据推出 RH} $|M(N)|\le1+|o_N-e_N|$，由等价形式 039得 RH。
+\paragraph{文献与适用条件} I, 定理10.10、§10.5；采用去自环的邻接矩阵，因此恒等置换贡献的常数1不能漏掉。
+
+\section{等价形式 052：无平方因子数奇偶差}
+\label{rh:eq:37}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 令 $Q_\pm(x)=\#\{n\le x:\mu(n)=\pm1\}$。则 $|Q_+(x)-Q_-(x)|=O_\varepsilon(x^{1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 推论 4.17。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{无条件恒等式} 无平方因子整数 $n$ 有 $\mu(n)=(-1)^{\Omega(n)}$；含平方因子的整数贡献0。约定 $1$ 有0个素因子，故计入偶数类。于是
+\[
+M(x)=\sum_{n\le x}\mu(n)=Q_+(x)-Q_-(x).
+\]
+\paragraph{RH 推出判据} 由等价形式 039及恒等式立即得到无平方因子数奇偶差的绝对值界。
+\paragraph{判据推出 RH} 由同一恒等式得到 $|M(x)|=O_\varepsilon(x^{1/2+\varepsilon})$，应用等价形式 039。
+\paragraph{文献与适用条件} I, 推论4.17，印刷页92；这是 Littlewood 判据的组合计数表达，不是另一种独立的解析方法。
+
+\section{等价形式 053：Shapiro 判据}
+\label{rh:eq:38}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 定义 $\delta(n)=\prod_{j=1}^{n-1}\kappa(j)^{n-j}$，其中 $\kappa(j)=p$ 当 $j=p^a$（$a\ge1$），其他情形为1。则对每个 $n\ge1$，$\left|\sum_{j\le\delta(n)}j^{-1}-n^2/2\right|^2<36n^3$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 10.1。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{整数定义} 令 $\kappa(j)=p$ 若 $j=p^a$ 为素数幂（$a\ge1$），否则 $\kappa(j)=1$，并定义
+\[
+\delta(n)=\prod_{j=1}^{n-1}\kappa(j)^{n-j}\in\mathbb N.
+\]
+逐区间积分 $\psi$ 可得 $\log\delta(n)=\sum_{j<n}(n-j)\Lambda(j)=\int_1^n\psi(t)\,dt$。因 $0\le H_m-\log m\le1$（积分比较），$H_{\delta(n)}$ 与积分相差至多1。
+\paragraph{RH 推出判据} 使用 von Mangoldt 显式公式的积分版本（I, 定理10.1的证明）：
+\[
+\int_1^n(\psi(t)-t)\,dt
+=-\sum_\rho\frac{n^{\rho+1}-1}{\rho(\rho+1)}
+-(n-1)\log(2\pi)-\frac12\int_1^n\log(1-t^{-2})\,dt.
+\]
+半权端点的取法不改变积分；零点级数绝对收敛。RH 下 $|\rho+1|\ge|\rho|$，所以零点项的绝对值不超过 $\Delta(n^{3/2}+1)$。将 $-\log(1-t^{-2})=\sum_{k\ge1}t^{-2k}/k$ 逐项积分（非负项由 Tonelli 定理保证），最后的非负积分项不超过
+$\frac12\sum_{k\ge1}1/[k(2k-1)]=\log2$。因此
+\[
+|H_{\delta(n)}-n^2/2|
+\le\Delta(n^{3/2}+1)+(n-1)\log(2\pi)+\log2+\tfrac32
+<6n^{3/2}.
+\]
+最后一界例如使用 $\Delta<0.05$、$\log(2\pi)<2$、$\log2<1$，且 $n\ge1$。平方即题设。
+\paragraph{判据推出 RH} 由题设及调和数比较，
+\[
+\left|\int_1^n(\psi(t)-t)\,dt\right|
+\le6n^{3/2}+\tfrac32.
+\]
+对实数 $x$ 取 $n=\lfloor x\rfloor$，因 $\psi(t)\le t\log t$，从 $n$ 到 $x$ 的附加积分绝对值为 $O(x\log x)$。故积分误差为 $O(x^{3/2})$，由等价形式 023反推 RH。
+\paragraph{文献与适用条件} I, 定理10.1，印刷页239--241；$\delta(1)=1$ 为空积，且不需要直接计算巨大整数的全部调和项。
+
+\section{等价形式 054：对称群元素阶的最大值}
+\label{rh:eq:51}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 令 $g(n)=\max_{\tau\in S_n}\operatorname{ord}(\tau)$。存在整数 $n_0\ge1$，对所有整数 $n\ge n_0$，$\log g(n)<\sqrt{\operatorname{li}^{-1}(n)}$，取对数积分在 $x>1$ 的逆支。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 10.42。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{无条件组合表达} 若 $m=\prod_p p^{a_p}$，置 $h(m)=\sum_{a_p>0}p^{a_p}$，$h(1)=0$。置换的阶是互不相交循环长度的最小公倍数。因此
+\[
+g(n)=\max\{m:h(m)\le n\}.
+\]
+证明：用互不相交的素数幂长度循环实现 $h(m)\le n$ 的每个 $m$；反过来，将循环长度拆成互素素数幂，利用 $a+b\le ab$ 对整数 $a,b\ge2$ 成立，并去掉同一素数的较小幂，得到阶 $m$ 满足 $h(m)\le n$。
+\paragraph{RH 推出判据} Massias--Nicolas--Robin 的精细估计（I, 定理10.41(iv)）给出 RH 下充分大 $n$ 的严格负向误差，正是题设。
+\paragraph{判据推出 RH} 若 RH 假，设 $\Theta=\sup_\rho\Re\rho>1/2$，取 $1/2<\alpha<\Theta$。I, 定理10.41(ii)给出
+\[
+\log g(n)-\sqrt{\operatorname{li}^{-1}(n)}
+=\Omega_\pm((n\log n)^{\alpha/2}).
+\]
+正向振荡使不等式无穷次失败，矛盾。
+\paragraph{文献与适用条件} I, 引理10.36、定理10.41--10.42。深层精细估计采用文献输入；无条件 Landau 主项 $\log g(n)\sim\sqrt{n\log n}$ 不足以推出严格符号。
+
+\section{等价形式 055：Amoroso 分圆多项式高度}
+\label{rh:eq:68}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 设
+\[
+\begin{aligned}
+\Phi_n(X)&=\prod_{1\le j\le n,\ (j,n)=1}(X-e^{2\pi ij/n}),\\
+A_N(X)&=\prod_{n\le N}\Phi_n(X),\\
+h(A_N)&=(2\pi)^{-1}\int_0^{2\pi}\log^+|A_N(e^{it})|dt.
+\end{aligned}
+\]
+则 $h(A_N)=O_\varepsilon(N^{1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 定理 7.6。\cite{b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{高度定义} 取 $u>0$ 时 $\log^+u=\max(0,\log u)$，并规定 $\log^+0=0$；单位圆上有限个零点的对数奇性不影响 Lebesgue 积分。所有 $\Phi_n$ 为首一多项式且根在单位圆上。
+\paragraph{RH 推出判据} 等价形式 056给出只依赖 Littlewood 判据与傅里叶正交性的平方均值界。由 Cauchy--Schwarz 直接有
+\[
+h(A_N)\le\left(\frac1{2\pi}\int_0^{2\pi}\log^2|A_N(e^{it})|dt\right)^{1/2}
+=O_\varepsilon(N^{1/2+\varepsilon}).
+\]
+也可使用 II, 定理7.6：对任意固定 $1/2<\lambda<1$，该定理给出无零点半平面与 $h(A_N)=O_\delta(N^{\lambda+\delta})$（每个 $\delta>0$）的等价性；选择 $\lambda$ 和 $\delta$ 使 $\lambda+\delta<1/2+\varepsilon$。
+\paragraph{判据推出 RH} 可由等价形式 056的无条件 傅里叶恒等式直接反推。令 $L_N(t)=\log|A_N(e^{it})|$，则其均值为零，因为每个 $\log|1-e^{idt}|$ 的均值为零。因此
+\[
+\frac1{2\pi}\int_0^{2\pi}|L_N(t)|dt=2h(A_N).
+\]
+该恒等式的一阶 傅里叶 系数仅由 $d=1$ 的项贡献，且 $\widehat b(1)=-1/2$，于是
+\[
+-\frac{M(N)}2=\frac1{2\pi}\int_0^{2\pi}L_N(t)e^{-it}dt,
+\qquad |M(N)|\le4h(A_N).
+\]
+由题设恢复等价形式 039的 默滕斯函数界，故 RH。这里使用的 傅里叶恒等式无条件成立，不使用等价形式 056的结论。
+\paragraph{文献与适用条件} II, 定理7.6，印刷页124--126。正反向均可由等价形式 056的无条件 傅里叶恒等式、等价形式 039及 Cauchy--Schwarz 不等式推出；Amoroso 定理保留为原始文献定位，不作为新增反向证明的前提。
+
+\section{等价形式 056：分圆多项式的对数平方均值}
+\label{rh:eq:69}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 沿用 $A_N$，$\left((2\pi)^{-1}\int_0^{2\pi}\log^2|A_N(e^{it})|dt\right)^{1/2}=O_\varepsilon(N^{1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 引理 7.4、定理 7.6 的证明。\cite{b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{无条件 傅里叶 计算} 由 $\Phi_n(X)=\prod_{d\mid n}(X^d-1)^{\mu(n/d)}$，对几乎处处的 $t$ 有
+\[
+L_N(t):=\log|A_N(e^{it})|
+=\sum_{d\le N}M(N/d)\log|1-e^{idt}|.
+\]
+函数 $b(t)=\log|1-e^{it}|$ 在 $L^2(0,2\pi)$ 中的 傅里叶 展开为 $-\sum_{m\ge1}\cos(mt)/m$（可先取半径 $r<1$ 再令 $r\uparrow1$）。正交性给
+\[
+\frac1{2\pi}\int_0^{2\pi}b(dt)b(et)dt
+=\frac{\pi^2}{12}\frac{\gcd(d,e)^2}{de}.
+\]
+这是因为 $md=ne$ 的正整数解为 $m=e j/\gcd(d,e),\ n=dj/\gcd(d,e)$。
+\paragraph{RH 推出判据} 由等价形式 039，任取 $a>0$，上式给
+\[
+\|L_N\|_2^2\ll_a N^{1+2a}\sum_{d,e\le N}
+\frac{\gcd(d,e)^2}{(de)^{3/2+a}}
+\ll_a N^{1+2a}.
+\]
+范数使用归一化测度 $dt/(2\pi)$。最后以 $d=gr,e=gs$ 分组，用 $\sum_g g^{-1-2a}(\sum_r r^{-3/2-a})^2<\infty$ 控制。开平方并取 $a=\varepsilon$ 即得题设。
+\paragraph{判据推出 RH} Cauchy--Schwarz 给 $h(A_N)\le\|L_N\|_2$；更直接地，由一阶 傅里叶 系数恒等式（等价形式 055）得 $|M(N)|/2\le\|L_N\|_2$。题设恢复等价形式 039，故 RH。
+\paragraph{文献与适用条件} II, 引理7.4、定理7.6；上述独立 傅里叶 推导与 Farey 锯齿核计算类似，但函数及常数不同。
+
+\chapter{约数函数、欧拉函数与极值整数}
+本章整理 Robin、Lagarias 和 Nicolas 等算术不等式，以及超丰数、特殊丰数和极丰数的限制条件。重点区分全体整数、素数连乘数及特定整数子集上的量词。
+
+\section{等价形式 057：Robin 不等式}
+\label{rh:eq:39}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\sigma(n)<e^\gamma n\log\log n$ 对所有整数 $n>5040$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 7.11、7.15、7.16。\cite{b1,robin1984}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 定义 $G(n)=\sigma(n)/(n\log\log n)$（$n\ge3$）。Robin 的条件定理（I, 定理7.11）断言 RH 下对所有 $n\ge5041$ 有 $G(n)<e^\gamma$。这一深层结果涉及超丰数、高度丰数和显式乘积估计，其证明见所引文献；Grönwall 的无条件上极限并非逐点上界。
+\paragraph{判据推出 RH} 假设 RH 假，记 $\Theta=\sup_\rho\Re\rho>1/2$。I, 定理7.15给出：选择 $b\in(1-\Theta,1/2)$，存在 $c>0$ 及无穷多个整数 $n$ 满足
+\[
+G(n)>e^\gamma\left(1+\frac{c}{(\log n)^b}\right)>e^\gamma.
+\]
+这些整数中有任意大的，故违反 $n>5040$ 上的严格不等式。于是判据蕴含 RH。
+\paragraph{文献与适用条件} I, 定理7.11、7.15、7.16；Robin 1984。双向论证分别使用 Robin 的条件不等式和定量反例定理；显式常数见原论文。
+
+\section{等价形式 058：Lagarias 不等式}
+\label{rh:eq:40}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\sigma(n)\le H_n+e^{H_n}\log H_n$ 对每个 $n\ge1$，$H_n=\sum_{k=1}^n1/k$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 7.18。\cite{b1,lagarias2002}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 由调和数与 欧拉常数的经典估计
+\[
+H_n=\log n+\gamma+r_n,\qquad 0<r_n<1/n.
+\]
+当 $n\ge5041$ 时 $H_n>\log n+\gamma>\log n>1$，从而
+$e^{H_n}\log H_n>e^\gamma n\log\log n$。与等价形式 057合用得到
+$\sigma(n)<e^{H_n}\log H_n<H_n+e^{H_n}\log H_n$。
+对 $1\le n\le5040$，可按 I, 定理7.18的有限核验，或使用定点整数下界算法验证：$n=1$ 时等号成立，其余5039项均为严格不等式。算法对调和数、指数及对数作向下取整并以整数比较，参见配套程序 \texttt{audit\_finite.py}。
+\paragraph{判据推出 RH} 上述调和数估计及 Taylor 展开给出
+\[
+H_n+e^{H_n}\log H_n
+=e^\gamma n\log\log n+O(n/\log n).
+\]
+确实，$e^{r_n}=1+O(1/n)$，$\log H_n=\log\log n+O(1/\log n)$，而 $H_n=O(\log n)$。若 RH 假，由等价形式 057所引 Robin 定理7.15，存在 $0<b<1/2$、$c>0$，对无穷多个 $n$ 有
+\[
+\sigma(n)>e^\gamma n\log\log n+
+ce^\gamma n\frac{\log\log n}{(\log n)^b}.
+\]
+后一个增量与 $n/\log n$ 的比值趋于无穷，故对于其中充分大的 $n$ 违反假设。这一矛盾证明 RH。
+\paragraph{文献与适用条件} I, 引理7.17、定理7.18，印刷页193--196。不可只用 Robin 不等式失效这一事实反推 Lagarias 失效，必须使用定量超额。
+
+\section{等价形式 059：Nicolas 素数连乘判据}
+\label{rh:eq:41}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $P_k/\varphi(P_k)>e^\gamma\log\log P_k$ 对每个 $k\ge1$，$P_k=\prod_{j=1}^kp_j$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 5.31。\cite{b1,nic1983}
+
+\noindent\textbf{双向证明：}
+\paragraph{预备关系} 对 $x\ge2$ 定义
+\[
+f(x)=e^\gamma\log\vartheta(x)\prod_{p\le x}(1-p^{-1}).
+\]
+当 $p_k\le x<p_{k+1}$ 时，$\vartheta(x)=\log P_k$，且 $\varphi(P_k)/P_k=\prod_{p\le x}(1-p^{-1})$。因此题设恰为 $f(p_k)<1$ 对全部 $k$ 成立；即使 $k=1$ 时 $\log\log2<0$，乘以正数仍保持不等号。
+\paragraph{RH 推出判据} 在 RH 下，I, 引理5.30对 $x\ge3000$ 给出 $\log f(x)\le-0.8/(\sqrt{x}\log x)<0$，故该区间的素数连乘数满足题设。对于 $p_k<3000$，严格整数包络程序 \texttt{audit\_nicolas.py} 已覆盖全部该范围，验证了等价的正性条件 $c(P_k)>0$（$c$ 见等价形式 060；其定义无条件有效）。两段覆盖全部 $k$；引理5.30的深层条件估计仍为文献输入。
+\paragraph{判据推出 RH} 若 RH 假，I, 定理5.29正文给出 $\log f(x)=\Omega_\pm(x^{-b})$（某个 $0<b<1/2$，在充分大的 $x$ 上 $f(x)>0$）。尤其有任意大的 $x$ 使 $\log f(x)>0$，即 $f(x)>1$。由于 $f$ 在相邻素数之间为常数，相应 $p_k$ 也违反题设。
+\paragraph{文献与适用条件} I, §5.5--5.6，定理5.29、5.31。使用的是超过1的振荡而非单纯 $f(x)\to1$。
+
+\section{等价形式 060：Nicolas 极限上确界}
+\label{rh:eq:42}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 令 $c(n)=(n/\varphi(n)-e^\gamma\log\log n)\sqrt{\log n}$，$\beta=2+\gamma-\log(4\pi)$。则 $\limsup_{n\to\infty}c(n)=e^\gamma(2+\beta)$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 5.34 (1)。\cite{b1,nic2012}
+
+\noindent\textbf{双向证明：}
+\paragraph{统一常数与条件估计} 记 $C_*=e^\gamma(2+\beta)$，其中 $\beta=\Delta$ 为等价形式 035中的零点和。先证明 I, 引理5.26 的无条件整数比较。若 $P_k\le n<P_{k+1}$，或 $k=\omega(n)$（$\omega(n)$ 为不同素因子的个数），则 $n\ge P_k$ 且 $\omega(n)\le k$，从素因子按大小排列得
+\[
+\frac{n}{\varphi(n)}\le \frac{P_k}{\varphi(P_k)}=:R_k.
+\]
+令 $h_k(x)=(R_k-e^\gamma\log\log x)\sqrt{\log x}$，$x\ge P_k$，则 $c(n)\le h_k(n)$，且
+\[
+h'_k(x)=\frac{R_k-e^\gamma\log\log x-2e^\gamma}{2x\sqrt{\log x}}.
+\]
+对于 $k=1,2$，分别用 $R_1=2,R_2=3$、$\log\log2>-2/5$、$\log\log6>1/2$ 和 $e^\gamma>17/10$，得分子严格负。对于 $k\ge3$，使用 I, 定理5.25（包含第九连乘数的统一稍宽界）
+\[
+R_k\le e^\gamma\log\log P_k+\frac{2.50637}{\log\log P_k},
+\]
+因 $\log\log P_k\ge\log\log30>1$，故
+\[ R_k-e^\gamma\log\log P_k<2e^\gamma. \]
+上述四个粗常数界均由 \texttt{audit\_nicolas.py} 的整数包络核验。故 $h_k$ 严格递减，得到无条件结论 $c(n)\le c(P_k)$，且 $n>P_k$ 时严格小于。该证明仍引用无条件定理5.25，不引用 RH 下的估计。
+\par
+I, 引理5.27、5.33 提供 RH 下的条件比较及振荡上极限，其中
+\[
+W(x)=\sum_{\rho}\frac{x^{i\Im\rho}}{|\rho|^2}.
+\]
+仅在 RH 下使用此表达与 $\beta=\sum_\rho|\rho|^{-2}$ 的关系。因级数绝对收敛，$W(x)\in\mathbb R,\quad W(x)\le\beta$；由有限多个相位同时逼近0模 $2\pi$（狄利克雷 同时逼近），再控制剩余尾和，可取任意大的 $x$ 使 $W(x)$ 接近 $\beta$。具体地，对有限个频率 $\gamma_j/(2\pi)$ 使用 狄利克雷 同时逼近，得到正整数 $q_Q\le Q^m$，各相位距整数不超过 $1/Q$。若 $q_Q$ 沿子列无界，则取 $x=e^{q_Q}$；若有固定 $q$ 在无界的 $Q$ 子列重复，则所有有限频率乘以 $q$ 恰为整数，取 $x=e^{kq}$ 即得任意大的精确同时回归。由绝对收敛选取足够多的频率，使尾和任意小，故 $\limsup W=\beta$。
+\paragraph{RH 推出判据} 由刚证明的无条件整数比较及 I, 引理5.27 的显式双侧估计给出
+\[
+C_*\le\limsup_k c(P_k)\le\limsup_n c(n)
+\le\limsup_k c(P_k)\le C_*.
+\]
+故所需上极限等式成立。这里引理5.27的条件双侧估计为文献输入；引理5.26的比较已展开证明。
+\paragraph{判据推出 RH} 若 RH 假，设 $f$ 如等价形式 059。素数定理与 默滕斯乘积给出 $f(p_k)\to1$、$\log P_k\sim p_k$ 及 $P_k/\varphi(P_k)\sim e^\gamma\log p_k$。由精确恒等式
+\[
+f(p_k)-1=-\frac{\varphi(P_k)c(P_k)}{P_k\sqrt{\log P_k}}
+\]
+得到沿非零差值的序列
+$c(P_k)\sim-e^\gamma\sqrt{p_k}\log p_k\,\log f(p_k)$。
+I, 定理5.29 的双向振荡（见定理5.34证明）及 $f(x)=f(p_k)$（$p_k\le x<p_{k+1}$）给出 $\log f(p_k)=\Omega_\pm(p_k^{-b})$：由素数定理 $p_{k+1}/p_k\to1$，因此 $x^{-b}\asymp p_k^{-b}$。其中 $b<1/2$，故
+\begin{equation}\label{rh:nicolas-c-osc}
+\limsup_k c(P_k)=+\infty,\qquad\liminf_k c(P_k)=-\infty.
+\end{equation}
+与题设的有限上极限矛盾。
+\paragraph{文献与适用条件} I, 定理5.34(1)，印刷页140--142。相位同时逼近不需要零点虚部线性无关；反向不使用 RH 下的 $W$ 公式。
+
+\section{等价形式 061：Nicolas 显式大整数界}
+\label{rh:eq:43}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 沿用等价形式 059的 $P_k$ 及等价形式 060的 $c(n),\beta$。对所有整数 $n\ge P_{120569}$，$c(n)<e^\gamma(2+\beta)$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 5.34 (2)。\cite{b1,nic2012}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 采用等价形式 060的无条件整数比较、I, 引理5.27及定理5.34(2)的核验。令 $k_0=\pi(10^9)=50847534$。在 $120569\le k\le k_0$ 的素数连乘数上，原书的有限计算给出 $c(P_k)<C_*$；$k>k_0$ 由引理5.27的条件估计给出同一严格界。引理5.26及定理证明中的整数比较将这一界扩展至全部 $n\ge P_{120569}$。
+\paragraph{判据推出 RH} 若题设成立，则所有足够大的 $c(P_k)$ 均小于 $C_*$。若 RH 假，式 \eqref{rh:nicolas-c-osc} 给出任意大的正值，矛盾。
+\paragraph{文献与适用条件} I, 定理5.34(2)、推论5.35；$P_{120569}$ 是素数连乘数而非第120569个素数。整数区间证书覆盖 $120569\le k\le148933$ 的28365项比较，确认 $p_{120569}=1591883$，且每一项 $c(P_k)<C_*$；前一项 $c(P_{120568})>C_*$。常数 $C_*=e^\gamma(4+\gamma-\log(4\pi))$ 通过欧拉常数双侧界与 Machin 公式的交错级数严格包络，详见 \texttt{audit\_nicolas.py}。其余 $148933<k\le50847534$ 的有限比较采用 I, 定理5.34(2)的结果；区间证书仅认证上述范围，不涉及一般整数的最优阈值。
+
+\section{等价形式 062：Nicolas 全局上界}
+\label{rh:eq:44}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 沿用等价形式 059的 $P_k$ 及等价形式 060的 $c(n)$。对所有整数 $n\ge2$，$c(n)\le c(P_{66})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 5.34 (3)。\cite{b1,nic2012}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 原书 I, 定理5.34(3)在 $k\le\pi(10^9)$ 的有限区间核验 $c(P_k)\le c(P_{66})$，并由引理5.27控制其余 $k$。再依据引理5.26及原定理对一般整数的比较，得到对所有 $n\ge2$ 的上界。这里 $P_{66}$ 的最大素因子为317；常数以精确函数值而非截断小数定义。
+\paragraph{判据推出 RH} 假若 RH 假，式 \eqref{rh:nicolas-c-osc} 中的上极限无穷大否定任何固定全局上界，特别否定 $c(P_{66})$。
+\paragraph{文献与适用条件} I, 定理5.34(3)，印刷页140--142。全区间计算见原书，一般整数比较见等价形式 060的无条件证明。严格整数区间算法另验证 $p_k\le2000000$ 的148933个连乘数：除 $k=66$ 的等号外，148932项 $c(P_k)<c(P_{66})$ 均成立，见 \texttt{audit\_nicolas.py}。此证书仅覆盖所列连乘数范围。
+
+\section{等价形式 063：Nicolas 素数连乘下界}
+\label{rh:eq:45}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 沿用等价形式 059的 $P_k$ 及等价形式 060的 $c(n)$。对所有整数 $k\ge1$，$c(P_k)\ge c(2)$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 5.34 (4)。\cite{b1,nic2012}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} I, 定理5.34(4)先在 $1\le k\le k_0=\pi(10^9)$ 上核验 $c(P_k)\ge c(2)$；对 $k>k_0$，因 $p_k>10^9$，引理5.27给出
+\[
+c(P_k)\ge e^\gamma(2-\beta)-\frac{3.7}{\log(10^9)}>c(2).
+\]
+两区间覆盖全部 $k\ge1$，故题设成立。
+\paragraph{判据推出 RH} 若 RH 假，式 \eqref{rh:nicolas-c-osc} 的负向部分使 $c(P_k)$ 沿某序列趋于负无穷，与统一下界矛盾。
+\paragraph{文献与适用条件} I, 定理5.34(4)。这里下界只对素数连乘数要求；不得改为对所有整数 $n\ge2$ 的同一下界。原书 $p_k\le10^9$ 的有限核验见所引定理。整数区间证书另覆盖其中 $p_k\le2000000$ 的148933个连乘数，除 $k=1$ 的等号外，148932项 $c(P_k)>c(2)$ 成立（见 \texttt{audit\_nicolas.py}）。
+
+\section{等价形式 064：Robin 不等式的十一次幂限制}
+\label{rh:eq:46}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 对每个整数 $n>5040$，若存在素数 $p$ 满足 $p^{11}\mid n$，则 $\sigma(n)<e^\gamma n\log\log n$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理8.16、推论8.17；Broughan--Trudgian (2015), 定理1，\cite{b1,bt2015}。
+
+\noindent\textbf{双向证明：}
+\paragraph{无条件输入} I, 定理8.16：若 $n>5040$ 且对每个素数 $p$ 有 $p^{11}\nmid n$，则 $n$ 满足 Robin 严格不等式。其证明涉及
+\[
+\frac{\sigma(n)}n\le\prod_{p\mid n}(1+p^{-1}+\cdots+p^{-10})
+\]
+及素数连乘比较、显式素数估计和有限范围核验；仅乘积上界本身还不足以推出该定理。
+\paragraph{RH 推出判据} 由等价形式 057对所有 $n>5040$ 成立，当然对限制的子集成立。
+\paragraph{判据推出 RH} 对任意 $n>5040$，若存在 $p^{11}\mid n$，使用题设；否则使用无条件定理8.16。两种情形均满足 Robin 不等式，故等价形式 057成立。
+\paragraph{文献与适用条件} I, 定理8.16、推论8.17。无十一次幂因子整数的无条件定理依赖 Briggs 的计算与 Dusart 的估计，详见所引文献。
+
+\section{等价形式 065：超丰数限制}
+\label{rh:eq:47}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 称 $n$ 为超丰数（superabundant number） 若 $\sigma(m)/m<\sigma(n)/n$ 对所有 $1\le m<n$。则 Robin 不等式对所有此类 $n>5040$ 成立。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, §8.2、引理 8.9。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 由 Robin 等价形式 057，所有 $n>5040$ 均满足该不等式，因此限制在超丰数上仍成立。
+\paragraph{判据推出 RH} I, 引理8.9使用两项有限事实：$5040<n\le10080$ 都满足 Robin 不等式，且 $10080$ 为超丰数。定点整数下界算法逐一验证5040项 Robin 严格不等式，并用精确整数交叉相乘验证10079个比例比较，结果均成立（见 \texttt{audit\_finite.py}）。假设 RH 假，取最小反例 $n_0>5040$，则 $n_0>10080$。若非超丰数，存在 $1\le m<n_0$ 使 $\sigma(m)/m\ge\sigma(n_0)/n_0$。若 $m<10080$，由超丰性可用 $10080$ 替代 $m$，使比例不减。故可设 $10080\le m<n_0$，于是
+\[
+\frac{\sigma(m)}m\ge\frac{\sigma(n_0)}{n_0}
+\ge e^\gamma\log\log n_0>e^\gamma\log\log m.
+\]
+这与 $n_0$ 的最小性矛盾。因此 $n_0$ 是超丰数，违反题设。
+\paragraph{文献与适用条件} I, 引理8.9，印刷页208。有限事实除原书证明外，另可由 \texttt{audit\_finite.py} 中的精确整数下界验证；$n\le5040$ 的例外不在所述条件中。
+
+\section{等价形式 066：特殊丰数判据}
+\label{rh:eq:48}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 设 $G(n)=\sigma(n)/(n\log\log n)$（$n\ge2$）。合数 $n$ 若对所有 $p\mid n$ 的素数有 $G(n/p)\le G(n)$ 且对所有 $a\ge1$ 有 $G(an)\le G(n)$，称为特殊丰数（extraordinary number）。其中第一个条件称为左丰性，第二个条件称为右丰性。则 $4$ 是唯一特殊丰数。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理9.8、引理9.5--9.7；Caveney--Nicolas--Sondow 定理5，\cite{b1,cns2011}。
+
+\noindent\textbf{双向证明：}
+\paragraph{外部事实} I, 定理9.2（Grönwall）及引理9.5给出 $\limsup_{a\to\infty}G(an)=e^\gamma$ 对每个固定 $n\ge2$ 成立；因此右丰数必满足 $G(n)\ge e^\gamma$。以下将引理9.6--9.7所需的有限事实与无条件上界分开。记
+\[
+\begin{aligned}
+\mathcal A={}&\{3,4,5,6,8,9,10,12,16,18,20,24,30,36,\\
+&48,60,72,84,120,180,240,360,720,840,2520,5040\}.
+\end{aligned}
+\]
+以双侧定点整数包络复核 $3\le n\le5040$ 的5038个比较，恰有 $\mathcal A$ 中的整数满足 $G(n)>e^\gamma$，其余严格小于。此处不把原书所列 Robin 例外 $1,2$ 当作 $G(n)\ge e^\gamma$ 的解：$G(1)$ 无定义，$G(2)<0$。对 $\mathcal A$ 中除素数及4以外的23个合数，另验证存在素因子 $p$ 使 $G(n/p)>G(n)$。同一整数算法还证明全部 $5041\le n\le35280$ 满足 $G(n)<e^\gamma$，且对每个 $r\in\mathcal A$，其素因子均不超过7、$G(11r)<e^\gamma$；证书见 \texttt{audit\_finite.py}。
+\par
+现独立核实4的全倍数条件。由 I, 定理7.13 的无条件 Robin 界，对 $n\ge8$，
+\[
+G(n)\le e^\gamma+\frac{2}{3(\log\log n)^2}
+<2+\frac{2}{3(0.7)^2}<5.
+\]
+而 $\log\log4<0.35$ 给出 $G(4)=(7/4)/\log\log4>5$，且 $G(2)<0$，故4左丰且右丰。这里 $e^\gamma<2$、$\log\log8>0.7$、$\log\log4<0.35$ 均经同一定点包络验证。于是4确为不超过5040的唯一特殊丰数。
+\paragraph{RH 推出判据} RH 下任何 $n>5040$ 均满足 $G(n)<e^\gamma$，故不可能右丰，也不可能是特殊丰数。结合上述小整数结论得到唯一性。
+\paragraph{判据推出 RH} 若 RH 假，Robin 的定量超额定理给出某个 $n>5040$ 的 $G(n)>e^\gamma$。由于 $\limsup G(n)=e^\gamma$，在 $n>5040$ 上的最大值 $\mu>e^\gamma$ 必被达到。取达到最大值的最小整数 $N$；它是右丰数，且对 $p\mid N$ 且 $N/p>5040$ 有 $G(N/p)<G(N)$。由有限区间证书，$N>35280$。若 $N$ 为素数，则
+$G(N)=(1+1/N)/\log\log N<e^\gamma$，矛盾（例如 $N>35280$ 时 $\log\log N>1$、$1+1/N<e^\gamma$）。故 $N$ 为合数。令 $r=N/p\le5040$；若 $r=2$ 或 $r\notin\mathcal A$，则 $G(r)<e^\gamma<G(N)$。若 $r\in\mathcal A$，由 $N>7\cdot5040$ 得 $p\ge11$，故 $p\nmid r$。于是
+\[
+G(pr)=\frac{(1+1/p)\sigma(r)}{r\log\log(pr)}
+\le G(11r)<e^\gamma,
+\]
+与 $G(N)>e^\gamma$ 矛盾。因此每个素因子均满足左丰条件，$N$ 是特殊丰数。$N>5040$ 与唯一性矛盾。
+\paragraph{文献与适用条件} I, 定理9.8，印刷页225--226。有限候选集、除因子及 $11r$ 比较由整数证书保证，4的全倍数条件用无条件定理7.13；仍引用 Grönwall、Robin定量超额及固定倍数上极限定理。
+
+\section{等价形式 067：右丰数的有限性}
+\label{rh:eq:49}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 沿用等价形式 066中的 $G$，集合 $\{n\in\mathbb N:n\ge2,\ G(an)\le G(n)\ \forall a\in\mathbb N\}$ 有限。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 9.17。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 由引理9.5，若 $n$ 右丰，则 $G(n)\ge\limsup_{a\to\infty}G(an)=e^\gamma$。RH 下等价形式 057使一切 $n>5040$ 的 $G(n)<e^\gamma$，故右丰数均在有限区间内。
+\paragraph{判据推出 RH} 若 RH 假，由 I, 定理7.15 存在任意大的 $m>5040$ 使 $G(m)>e^\gamma$。对每个这样的 $m$，考虑集合 $\{G(am):a\in\mathbb N\}$。其上极限为 $e^\gamma$，但包含超过该值的 $G(m)$，故最大值在某个有限指标 $a_0$ 达到。令 $N=a_0m$，则对任意 $b\ge1$，$G(bN)\le G(N)$，所以 $N$ 右丰。因 $N\ge m$ 且可选任意大的 $m$，右丰数无穷多，与有限性矛盾。
+\paragraph{文献与适用条件} I, 引理9.5、定理9.17。这里 $n\ge2$，$a=1$ 的不等式自动成立；不必假定 $G$ 单调。
+
+\section{等价形式 068：极丰数的无限性}
+\label{rh:eq:50}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 沿用等价形式 066中的 $G$，称 $10080$ 及满足 $n>10080$、$G(n)>G(m)$ 对所有 $10080\le m<n$ 成立的整数 $n$ 为极丰数（extremely abundant number）。则极丰数有无穷多个。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 9.22。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 假设极丰数仅有限多个，令 $m$ 为其中最大的。按纪录值定义，对全部 $n>m$ 有 $G(n)\le G(m)$（若有更大值，首个超过的整数即为新纪录）。RH 下 $m\ge10080>5040$，所以 $G(m)<e^\gamma$。于是 $\limsup_{n\to\infty}G(n)\le G(m)<e^\gamma$，与 Grönwall 定理矛盾。
+\paragraph{判据推出 RH} 若 RH 假，I, 定理7.15保证某个 $n\ge10080$ 有 $G(n)>e^\gamma$。因为 $\limsup G=e^\gamma$，在 $n\ge10080$ 上最大值 $\mu>e^\gamma$ 存在且达到。取达到最大值的最小整数 $m_0$，则 $m_0$ 后不可能出现严格的新纪录，所以极丰数有限，矛盾。
+\paragraph{文献与适用条件} I, 定理9.2、7.15、9.22。这里刻意使用严格超过 $e^\gamma$ 的反例以保证最大值达到，而不是仅从 $\sup\ge e^\gamma$ 推断达到。
+
+\section{等价形式 069：Nicolas 约数个数显式界}
+\label{rh:eq:81}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 设 $d(n)=\sum_{k\mid n}1$，$\beta_2=\log(3/2)/\log2$，$\beta_3=\log(4/3)/\log2$，$\tau=2+\gamma-\log(4\pi)$，$F(t)=\operatorname{li}(t)+\beta_2\operatorname{li}(t^{\beta_2})-t^{\beta_2}/\log t$。对每个整数 $n>122522400$，\[
+\begin{aligned}
+\frac{\log d(n)}{\log2}
+&\le F(\log n)-\frac{(2-\tau)\sqrt{\log n}}{(\log\log n)^2}\\
+&\quad-\frac{5.12\sqrt{\log n}}{(\log\log n)^3}
++\frac{1.52(\log n)^{\beta_3}}{\log\log n}.
+\end{aligned}
+\]
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, 定理 2.24；Nicolas (2022，2021年在线发表), 推论1.2、式(1.10)、(4.23)--(4.24)，\cite{nic2021}。\cite{b3}
+
+\noindent\textbf{双向证明：}
+\paragraph{记号与原书勘误} 令 $t=\log n$，$T(t)=\sum_\rho t^\rho/\rho^2$，$R(t)=(2\sqrt t+T(t))/(\log t)^2$。这里 $\tau=\Delta$（等价形式 035），RH 下 $|T(t)|\le\tau\sqrt t$，故 $R(t)\ge(2-\tau)\sqrt t/(\log t)^2$。第三卷 §2.8 定义的 $L(t)$ 及定理2.24证明使用这一尺度；式(2.9)的印刷分式与证明不一致，本文采用原论文推论1.2、式(1.10)的尺度，原书式(2.9)仅作为勘误对照。Nicolas 原论文 \emph{Highly composite numbers and the Riemann hypothesis} (2022，2021年在线发表) 的定理1.1含 $R(t)$，与本条的常数简化版本有区别。
+\paragraph{RH 推出判据} Nicolas 原论文推论1.2、式(1.10)直接给出本条的全部常数和阈值 $n>122522400$，因此不必依赖第三卷式(2.9)的排印。原论文定理1.1(i)的较强含 $R(t)$ 的界则以 $n>183783600$ 为条件。推论1.2结合式(1.6)及第4.3节的有限计算得到本条；这些大规模有限计算仍作为文献输入。
+\paragraph{判据推出 RH} 令 $\Theta=\sup_\rho\Re\rho$，假设 RH 假，故 $\Theta>1/2$。Nicolas 原论文第4节末尾的式(4.23)--(4.24)给出两种情形下沿 superior highly composite 整数 $N$（$L=\log N$）的正向振荡：
+\[
+\begin{cases}
+\dfrac{\log d(N)}{\log2}-\operatorname{li}(L)=\Omega_+(L^\omega),
+&\Theta>\beta_2,\ \beta_2<\omega<\Theta,\\[4pt]
+\dfrac{\log d(N)}{\log2}-F(L)=\Omega_+(L^\omega),
+&1/2<\Theta\le\beta_2,\ 1/2<\omega<\Theta .
+\end{cases}
+\]
+第一种情形满足\[F(L)-\operatorname{li}(L)=O(L^{\beta_2}/\log L)=o(L^\omega),\]所以两种情形都给出任意大的 $N$，使 $\log d(N)/\log2-F(L)\ge cL^\omega$，其中 $\omega>1/2$、$c>0$。而题设给出该差值的单边上界 $O(\sqrt L/(\log L)^2+L^{\beta_3}/\log L)$，因 $\beta_3<1/2$ 而为 $o(L^\omega)$，矛盾。故 RH 成立。
+\paragraph{文献与适用条件} Nicolas 原论文 \cite{nic2021}，推论1.2及式(4.23)--(4.24)；III, §2.8。常数与振荡估计采用原论文的正式表述，其有限计算及深层振荡见所引证明。
+
+\chapter{特殊级数、梅林变换与卷积}
+Riesz 函数、Hardy--Littlewood 级数、Báez-Duarte 数列及一般乘法卷积，借助变换的收敛域与解析延拓将增长估计同 ζ 函数的无零点性相联系。
+
+\section{等价形式 070：Riesz 函数}
+\label{rh:eq:52}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $R(x)=\sum_{k\ge1}(-1)^{k+1}x^k/((k-1)!\zeta(2k))=O_\varepsilon(x^{1/4+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 定理 2.4。\cite{b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{无条件级数变换} 对 $x>0$，由绝对收敛的 Euler 乘积及指数级数，
+\[
+R(x)=x\sum_{n\ge1}\frac{\mu(n)}{n^2}e^{-x/n^2}.
+\]
+交换级数合法，因为对固定 $x$ 的绝对和由 $xe^x\sum n^{-2}$ 控制。
+\paragraph{RH 推出判据} 令 $w_x(t)=t^{-2}e^{-x/t^2}$。Abel 求和给 $R(x)=-x\int_1^\infty M(t)w_x'(t)\,dt$，边界项在无穷远消失。由 $|w_x'(t)|\le2(t^{-3}+xt^{-5})e^{-x/t^2}$ 及等价形式 039，取 $0<a<1/2$，再作代换 $t=\sqrt{x}\,u$，得到
+\[
+|R(x)|\ll_a x\int_0^\infty t^{1/2+a}(t^{-3}+xt^{-5})e^{-x/t^2}\,dt
+\ll_a x^{1/4+a/2}.
+\]
+对给定 $\varepsilon>0$ 选择 $a\le2\varepsilon$ 即可。
+\paragraph{判据推出 RH} 无条件有 $R(x)=O(x)$ 当 $x\to0^+$，且 $R(x)=O(\sqrt{x})$ 当 $x\to\infty$（当 $n\le\sqrt{x}$ 时，每项 $xn^{-2}e^{-x/n^2}\le1$；其余项的和由 $x\sum_{n>\sqrt{x}}n^{-2}=O(\sqrt{x})$ 控制）。在 $-1<\Re z<-1/2$ 上令 $\sigma=\Re z$，绝对积分和由
+\[
+\sum_{n\ge1}n^{-2}\int_0^\infty x^\sigma e^{-x/n^2}dx
+=\Gamma(\sigma+1)\sum_{n\ge1}n^{2\sigma}<\infty
+\]
+控制，故可交换积分与和：
+\[
+\int_0^\infty R(x)x^{z-1}\,dx=\frac{\Gamma(z+1)}{\zeta(-2z)}.
+\]
+若题设成立，对每个紧集选取充分小的 $\varepsilon$，左侧解析延拓到 $-1<\Re z<-1/4$。任一 $1/2<\Re\rho<1$ 的零点在 $z=-\rho/2$ 产生右侧不可去极点，因为 伽马函数无零点，矛盾。故 RH 成立。
+\paragraph{文献与适用条件} II, 定理2.4；正向使用 Littlewood 判据与 Abel 求和，反向使用梅林变换的解析延拓。
+
+\section{等价形式 071：Hardy--Littlewood 级数}
+\label{rh:eq:53}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $H(x)=\sum_{k\ge1}(-1)^kx^k/(k!\zeta(2k+1))=O_\varepsilon(x^{-1/4+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 定理 2.5。\cite{b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{无条件级数变换} 展开倒数 Euler 乘积得
+\[
+H(x)=\sum_{n\ge1}\frac{\mu(n)}n(e^{-x/n^2}-1).
+\]
+固定 $x>0$ 时，由 $|e^{-x/n^2}-1|\le x/n^2$，该级数绝对收敛。素数定理的经典等价式 $\sum_{n\ge1}\mu(n)/n=0$（II, 附录A.2）允许写成条件收敛的指数核和。
+\paragraph{RH 推出判据} 记 $S(t)=\sum_{n\le t}\mu(n)/n$。由等价形式 043及上述总和为0，$S(t)=O_a(t^{-1/2+a})$ 对 $0<a<1/2$ 成立。Abel 求和，端点项消失，得到
+\[
+H(x)=-2x\int_1^\infty S(t)t^{-3}e^{-x/t^2}\,dt
+=O_a(x^{-1/4+a/2}),
+\]
+最后用 $t=\sqrt{x}\,u$；积分延至 $(0,\infty)$ 的绝对上界有限。取 $a$ 充分小即得题设。
+\paragraph{判据推出 RH} 从绝对收敛的差值表达出发，$H(x)=O(x)$ 当 $x\to0^+$，$H(x)=O(1+\log x)$ 当 $x\to\infty$：在 $n\le\sqrt{x}$ 上用 $1/n$ 控制，在 $n>\sqrt{x}$ 上用 $x/n^3$ 控制。对 $-1<\Re z<0$，逐项 梅林 积分（绝对和由 $\sum n^{2\Re z-1}$ 控制）给出
+\[
+\int_0^\infty H(x)x^{z-1}\,dx
+=\frac{\Gamma(z)}{\zeta(1-2z)}.
+\]
+其中 $\int_0^\infty(e^{-u}-1)u^{z-1}du=\Gamma(z)$ 由分部积分得到。题设使左侧全纯延拓到 $-1<\Re z<1/4$；任何 $1/2<\Re\rho<1$ 的零点对应 $z=(1-\rho)/2$，在该带内产生极点。伽马函数不消失；$z=0$ 的表观奇点由 $\zeta$ 在1处的极点抵消，与排除零点无关。
+\paragraph{文献与适用条件} II, 定理2.5；素数定理的 莫比乌斯 调和和为无条件输入，不能未经说明将两个发散的绝对和相减。
+
+\section{等价形式 072：Báez-Duarte 离散 Riesz 数列}
+\label{rh:eq:67}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $c_k=\sum_{j=0}^k(-1)^j\binom{k}{j}/\zeta(2j+2)=O_\varepsilon(k^{-3/4+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, §2.6，文献 [19]。\cite{b2,bd2005seq}
+
+\noindent\textbf{双向证明：}
+\paragraph{无条件恒等式} 由倒数 Euler 乘积及有限二项式展开，
+\[
+c_k=\sum_{m\ge1}\frac{\mu(m)}{m^2}(1-m^{-2})^k.
+\]
+定义 $P_k(z)=\prod_{j=1}^k(1-z/j)$，$P_0=1$。对 $\Re s>1$，二项式级数给
+\begin{equation}\label{rh:baez-newton}
+1/\zeta(s)=\sum_{k\ge0}c_kP_k(s/2).
+\end{equation}
+事实上 $(m^{-2})^{s/2-1}=\sum_{k\ge0}P_k(s/2)(1-m^{-2})^k$。在该域，$|P_k(s/2)|\ll_s(k+1)^{-\Re s/2}$，而 $\sum_m m^{-2}(1-m^{-2})^k=O((k+1)^{-1/2})$（用 $(1-u)^k\le e^{-ku}$ 及积分比较），故双重级数绝对收敛。
+\paragraph{RH 推出判据} 对 $k\ge2$ 令 $w(t)=t^{-2}(1-t^{-2})^k$（$t\ge1$）。Abel 求和及等价形式 039给
+\[
+|c_k|\ll_a\int_1^\infty t^{1/2+a}
+[2t^{-3}(1-t^{-2})^k+2kt^{-5}(1-t^{-2})^{k-1}]dt.
+\]
+用 $(1-t^{-2})^{k-1}\le e^{-(k-1)/t^2}$ 并令 $t=\sqrt{k-1}\,u$，两项均为 $O_a(k^{-3/4+a/2})$，其中 $0<a<1/2$。选 $a$ 充分小得到题设。
+\paragraph{判据推出 RH} 对任意紧集 $K\subset\{\Re s>1/2\}$，有一致估计 $|P_k(s/2)|\ll_K(k+1)^{-\min_K\Re s/2}$：选整数 $J>2\max_K|s/2|$，保留前 $J$ 个因子的有界乘积，对其余因子用 $\log|1-s/(2j)|=-\Re(s)/(2j)+O_K(j^{-2})$，再用调和和估计。此前有限因子可能为零，但只需上界，故不影响估计。选择 $\varepsilon<(\min_K\Re s-1/2)/2$，题设使 \eqref{rh:baez-newton} 局部绝对一致收敛，故给出 $1/\zeta$ 的全纯延拓；由等价形式 001得 RH。
+\paragraph{文献与适用条件} II, §2.6，文献[19]；上述论证采用 Abel 求和与 Newton 级数。不能删去任意正 $\varepsilon$ 而仍声称完全同一命题。
+
+\section{等价形式 073：Báez-Duarte 一般 梅林 卷积}
+\label{rh:eq:70}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 取固定连续函数 $f:(0,\infty)\to\mathbb C$，使 $\int_0^\infty t^{-\sigma-1}|f(t)|dt<\infty$ 对 $-1/2<\sigma\le0$ 成立，且 $\int_0^\infty t^{-s-1}f(t)dt\ne0$ 对 $-1/2<\Re s<0$ 成立。令 $g(x)=\sum_{n\le x}\mu(n)/n$。则 $\int_0^\infty g(xt)f(1/t)\,dt/t=O_\varepsilon(x^{-1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 定理 2.6。\cite{b2,bd2005conv}
+
+\noindent\textbf{双向证明：}
+\paragraph{卷积定义及无条件收敛} 换元 $u=1/t$，写 $G_f(x)=\int_0^\infty g(x/u)f(u)\,du/u$。由素数定理的经典加强形式，$g$ 有界（且 $g(x)=0$ 当 $x<1$）；$f$ 的 $\sigma=0$ 条件保证积分绝对收敛。对负实部的 梅林 加权可积性将在使用相应衰减界时另行证明，不由固定 $x$ 的卷积绝对收敛直接推出。
+\paragraph{RH 推出判据} 等价形式 043及 $\sum\mu(n)/n=0$ 给出 $|g(v)|\ll_a v^{-1/2+a}$ 对所有 $v>0$ 成立，取 $0<a<1/2$。因此
+\[
+|G_f(x)|\ll_a x^{-1/2+a}\int_0^\infty u^{1/2-a}|f(u)|\frac{du}{u},
+\]
+右侧积分由题设 $\sigma=-1/2+a$ 的条件有限。给定 $\varepsilon$ 取 $a\le\varepsilon$。
+\paragraph{判据推出 RH} 记 $\mathcal M_-h(s)=\int_0^\infty h(x)x^{-s-1}dx$。无条件使用经典零点自由区域的推论 $M(x)=O(x/\log^3x)$ 及 $\sum_n\mu(n)/n=0$；由 Abel 求和，$g(x)=O(1/\log^2 x)$，故 $g\in L^1((0,\infty),dx/x)$。由题设 $f$ 也在这一空间，乘法卷积 $G_f$ 同样在其中（Tonelli 估计）。此外 $G_f$ 有界。假设题设的衰减界成立，对 $-1/2<\Re s<0$，零附近的有界性及无穷远的衰减使 $\mathcal M_-G_f(s)$ 绝对且局部一致收敛，故为全纯函数；它连续延至 $\Re s=0$，具体地，固定 $0<a<1/2$，在 $-a\le\Re s\le0$ 上，$x\le1$ 时权因子 $x^{-\Re s}\le1$，$x>1$ 时 $x^{-\Re s}\le x^a$；选 $0<\varepsilon<1/2-a$ 即得统一可积控制。$\mathcal M_-f(s)$ 亦有相同性质。
+在边界 $s=it$，Fubini 定理保证 $\mathcal M_-G_f(it)=\mathcal M_-g(it)\mathcal M_-f(it)$。在 $\Re s>0$，Abel 求和给 $\mathcal M_-g(s)=1/[s\zeta(1+s)]$；凭 $g$ 的 $L^1$ 性延至虚轴，$s=0$ 以可去值理解。于是
+\[
+D(s)=s\zeta(1+s)\mathcal M_-G_f(s)-\mathcal M_-f(s)
+\]
+在 $-1/2<\Re s<0$ 全纯，连续到虚轴且边界值恒为零（$s\zeta(1+s)$ 在0可去）。在任一虚轴小圆盘用 Schwarz 反射原理（旋转坐标至实轴）延拓 $D$，并由恒等定理得 $D\equiv0$。若 $\zeta(\rho)=0$ 且 $1/2<\Re\rho<1$，取 $s=\rho-1$ 即 $\mathcal M_-f(s)=0$，与核的非消失条件矛盾。因此 RH 成立。
+\paragraph{文献与适用条件} II, 定理2.6，印刷页17--19；Báez-Duarte, \emph{M\"obius convolutions and the Riemann hypothesis}, 2005，定理3.1。无条件零点自由区域估计为外部输入；卷积乘积仅在已证明绝对可积的边界上使用，反向不假定 $g$ 在负实部条带可积。
+
+\section{等价形式 074：指数型整函数级数}
+\label{rh:eq:71}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\sum_{n\ge1}(-1)^{n-1}x^n/(n!\zeta(n+1))=O_\varepsilon(x^{-1/2+\varepsilon})$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 定理 2.7，§2.5 例 (3) 的特例。\cite{b2,bd2005conv}
+
+\noindent\textbf{双向证明：}
+\paragraph{级数恒等式} 设 $J(x)=\sum_{n\ge1}(-1)^{n-1}x^n/[n!\zeta(n+1)]$。由绝对收敛交换求和，
+\[
+J(x)=\sum_{m\ge1}\frac{\mu(m)}m(1-e^{-x/m}).
+\]
+这是固定 $x$ 的绝对收敛表达。按 II, 定理2.7，它也是 $f(z)=ze^{-z}$ 的系数变换 $a_n\mapsto a_n/[n\zeta(n+1)]$。
+\paragraph{RH 推出判据} 用素数定理的 $\sum_m\mu(m)/m=0$ 及等价形式 043，置 $S(t)=\sum_{m\le t}\mu(m)/m=O_a(t^{-1/2+a})$，$0<a<1/2$。于是 $J(x)=-\sum_m\mu(m)e^{-x/m}/m$，Abel 求和得
+\[
+J(x)=x\int_1^\infty S(t)t^{-2}e^{-x/t}dt=O_a(x^{-1/2+a}),
+\]
+由 $t=xu$ 验证积分界，选 $a\le\varepsilon$。
+\paragraph{判据推出 RH} 无条件 $J(x)=O(x)$ 当 $x\downarrow0$，$J(x)=O(1+\log x)$ 当 $x\to\infty$（分 $m\le x,m>x$）。在 $-1<\Re z<0$，绝对交换 梅林 积分得到
+\[
+\int_0^\infty J(x)x^{z-1}dx=-\frac{\Gamma(z)}{\zeta(1-z)}.
+\]
+使用 $\int_0^\infty(1-e^{-u})u^{z-1}du=-\Gamma(z)$。题设使左侧全纯延拓至 $-1<\Re z<1/2$；若有右半带零点 $\rho$，则 $z=1-\rho$ 产生不可去极点，因为 Gamma 无零点。故 RH。
+\paragraph{文献与适用条件} II, 定理2.7；上述论证直接处理该核，不依赖一般卷积定理的反向延拓。
+
+\chapter{函数空间、逼近与完备性}
+从 Nyman--Beurling 逼近到离散化、序列空间和正弦逼近，本章讨论函数族的闭线性张成、完备性与零点诱导的连续线性泛函。
+
+\section{等价形式 075：Nyman--Beurling 稠密性}
+\label{rh:eq:54}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 设 $f_\theta(x)=\{\theta/x\}-\theta\{1/x\}$，$0<\theta\le1$，$0<x<1$。则 $\overline{\mathrm{span}\{f_\theta\}}^{L^2}=L^2(0,1)$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 定理 3.1、3.6。\cite{b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{空间与 梅林 恒等式} 令 $\mathcal M=\operatorname{span}\{f_\theta:0<\theta\le1\}$。它等于所有满足 $\sum_j a_j\theta_j=0$ 的有限和 $\sum_j a_j\{\theta_j/x\}$：一个方向逐项展开，反向利用约束抵消 $\{1/x\}$ 项。可先在实 希尔伯特空间证明，再复化。对 $\Re s>0$（$s=1$ 取可去值），
+\begin{equation}\label{rh:nyman-mellin}
+\int_0^1 f_\theta(x)x^{s-1}\,dx=-\frac{\zeta(s)}s(\theta^s-\theta).
+\end{equation}
+在 $\Re s>1$，$\lfloor\theta/x\rfloor=\sum_{m\ge1}\mathbf1_{x\le\theta/m}$，逐项积分合法，因为绝对积分和为 $\theta^\sigma\zeta(\sigma)/\sigma$（$\sigma=\Re s>1$）。因此
+\[
+\int_0^1\{\theta/x\}x^{s-1}dx
+=\frac{\theta}{s-1}-\frac{\theta^s}{s}\zeta(s).
+\]
+减去 $\theta$ 倍的 $\theta=1$ 情形即得所示恒等式。由于 $f_\theta$ 有界，左侧在 $\Re s>0$ 全纯，右侧在 $s=1$ 处的表观极点可去，故由恒等定理延拓。
+\paragraph{RH 推出判据} II, 定理3.6（Beurling）断言上述带约束的空间在 $L^p(0,1)$ 稠密，当且仅当 $\zeta$ 在 $\Re s>1/p$ 无零点。取 $p=2$ 并用等价形式 001得稠密性。该定理的充分方向依赖 Blaschke 分解与泛函分析，作为外部引用。
+\paragraph{判据推出 RH} 若 $\zeta(\rho)=0$ 且 $\Re\rho>1/2$，则 $x^{\rho-1}\in L^2(0,1)$，映射 $u\mapsto\int_0^1u(x)x^{\rho-1}dx$ 是非零连续线性泛函，在 $\mathcal M$ 上由 \eqref{rh:nyman-mellin} 恒为0，但在常数1上的值为 $1/\rho\ne0$，与稠密矛盾。故 RH。
+\paragraph{文献与适用条件} II, 定理3.1、3.6；小数部分与取整版本相差整体负号，不改变线性张成。
+
+\section{等价形式 076：Nyman--Beurling 常数逼近}
+\label{rh:eq:55}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\inf_{m,\theta_j,a_j}\|1-\sum_{j=1}^m a_j f_{\theta_j}\|_{L^2(0,1)}=0$，其中 $0<\theta_j\le1$，$m\ge1$，$a_j\in\mathbb C$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, §3.3。\cite{b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 由等价形式 075的稠密性，常数1属于 $\overline{\mathcal M}$，即距离为0。
+\paragraph{判据推出 RH} 如果存在 $\Re\rho>1/2$ 的零点，则等价形式 075中的连续泛函在每个 $\mathcal M$ 元素上为0，而在1上的值为 $1/\rho$。由连续性不可能有 $\|1-u_j\|_2\to0$ 且 $u_j\in\mathcal M$，矛盾。因此无右半带零点，得到 RH。
+\paragraph{进一步的空间论证} 常数逼近也直接推出全空间稠密。将 $f_\theta$ 延为 $x>1$ 时为0，定义 $T_a u(x)=u(x/a)$（$0<a\le1$，零延拓）。则 $\|T_a u\|_2^2=a\|u\|_2^2$，且逐项展开小数部分可得 $T_a f_\theta=f_{a\theta}-\theta f_a$（当 $x>a$ 时两侧均为零），所以闭包在 $T_a$ 下不变。若1属于闭包，则所有 $\mathbf1_{(0,a)}$ 也属于闭包；其线性组合含阶梯函数，后者在 $L^2(0,1)$ 稠密。
+\paragraph{文献与适用条件} II, §3.3；这里下确界允许有限项数及任意参数，不要求有限项达到零误差。
+
+\section{等价形式 077：Báez-Duarte 离散逼近}
+\label{rh:eq:56}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 沿用等价形式 075中的 $f_\theta$。令 $N\ge2$ 为整数、$a_2,\ldots,a_N\in\mathbb C$，范数取 $L^2(0,1)$。则 $\lim_{N\to\infty}\inf_{a_2,\ldots,a_N}\|1-\sum_{k=2}^N a_k f_{1/k}\|_2=0$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, §3.4；Báez-Duarte 强 Nyman--Beurling 定理。\cite{b2,bd2003}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 采用 II, §3.4 所述 Báez-Duarte 强离散化定理：RH 时 $\chi=\mathbf1_{(0,1]}$ 属于 $L^2(0,\infty;dx)$ 中 $v_k(x)=\{1/(kx)\}$ 的闭线性张成。取有限和 $u_j=\sum_k a_{j,k}v_k$ 使 $\|u_j-\chi\|_{L^2(0,\infty)}\to0$。在 $x>1$ 时 $u_j(x)=b_j/x$，其中 $b_j=\sum_k a_{j,k}/k$，所以
+\[
+|b_j|^2=\int_1^\infty |u_j(x)|^2\,dx\to0.
+\]
+于是 $u_j-b_jv_1=\sum_{k\ge2}a_{j,k}f_{1/k}$，限制到 $(0,1)$ 时仍趋于1，因为 $\|b_jv_1\|_2\to0$。故题设的最佳距离随 $N$ 增大趋于0。
+\paragraph{判据推出 RH} 离散有限和属于连续空间 $\mathcal M$；距离趋于0推出等价形式 076，故 RH。
+\paragraph{文献与适用条件} II, §3.4，Báez-Duarte 2003 强判据。明确区别正半轴无约束版本与 $(0,1)$ 带抵消约束版本；强离散化定理见所引文献。
+
+\section{等价形式 078：Salem 卷积方程}
+\label{rh:eq:60}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 对每个 $1/2<\sigma<1$，若有界可测 $\phi:\mathbb R\to\mathbb C$ 满足 $\int_{\mathbb R}\frac{e^{-\sigma y}\phi(y)}{\exp(e^{x-y})+1}\,dy=0$ 对所有 $x\in\mathbb R$，则 $\phi=0$ 几乎处处。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, §8.4（定理 8.12；采用右半临界带）。\cite{b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{卷积核} 固定 $1/2<\sigma<1$，定义
+\[
+K_\sigma(u)=\frac{e^{\sigma u}}{\exp(e^u)+1}.
+\]
+当 $u\to-\infty$ 时为 $O(e^{\sigma u})$，当 $u\to+\infty$ 时超指数衰减，故 $K_\sigma\in L^1(\mathbb R)$。原方程左端等于 $e^{-\sigma x}(K_\sigma*\phi)(x)$，故与 $K_\sigma*\phi=0$ 等价。取 傅里叶 变换约定 $\widehat K(t)=\int K(u)e^{itu}du$，令 $v=e^u$，得到
+\[
+\widehat K_\sigma(t)=
+\int_0^\infty\frac{v^{\sigma+it-1}}{e^v+1}\,dv
+=\Gamma(\sigma+it)(1-2^{1-\sigma-it})\zeta(\sigma+it).
+\]
+最后恒等式先在 $\Re s>1$ 由绝对收敛展开证明，再延拓至 $\Re s>0$；也可用交错指数和的支配收敛。
+\paragraph{RH 推出判据} 伽马函数无零点，$|2^{1-\sigma-it}|>1$，且 RH 排除该直线的 $\zeta$ 零点，故 傅里叶 变换处处非零。Wiener 平移稠密定理（II, 定理8.11）说明核的平移线性组合在 $L^1$ 稠密，反射核亦然。若 $K_\sigma*\phi=0$，则有界函数 $\phi$ 所定义的 $L^1$ 连续线性泛函消去反射核的全部平移，继而消去整个 $L^1$，所以 $\phi=0$ 几乎处处。
+\paragraph{判据推出 RH} 若 $\zeta(\sigma+it_0)=0$ 且 $1/2<\sigma<1$，令 $\phi(y)=e^{-it_0y}$，则
+$(K_\sigma*\phi)(x)=e^{-it_0x}\widehat K_\sigma(t_0)=0$，而 $\phi$ 非零且有界可测，违反唯一性。故等价形式 001成立。
+\paragraph{文献与适用条件} II, §8.4、定理8.11--8.12。原书定理8.12字面写 $0<\sigma<1$，但必须解释为右半临界带 $1/2<\sigma<1$（或另加 $\sigma\ne1/2$ 并利用对称性）；若包含 $\sigma=1/2$，已知临界线零点即构造非零解。Wiener 定理的充分方向作为外部输入。
+
+\section{等价形式 079：Levinson 完备性}
+\label{rh:eq:61}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 固定 $\lambda_n=n$。对所有 $1/2<a<b<1$，若 $f\in L^2(0,\infty)$ 满足 $\int_0^\infty\frac{x^{a-1/2}+x^{b-1/2}}{1+e^{nx}}f(x)\,dx=0$ 对每个 $n\ge1$，则 $f=0$ 几乎处处。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 定理 8.15。\cite{b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{完备性表述} 固定 $1/2<a<b<1$，置
+\[
+h_n(x)=\frac{x^{a-1/2}+x^{b-1/2}}{1+e^{nx}}.
+\]
+在0附近 $h_n=O(x^{a-1/2})$，在无穷远指数衰减，故 $h_n\in L^2(0,\infty)$。题设等价于 $\{h_n:n\ge1\}$ 的闭线性张成为整个 希尔伯特空间：因 $h_n$ 实值，题设积分即相应正交条件，正交补为零当且仅当稠密。
+\paragraph{RH 推出判据} II, 定理8.15适用于 $1=\lambda_1<\lambda_2<\cdots$ 且 $\sum_n1/\lambda_n=\infty$ 的序列。取 $\lambda_n=n$、$\sigma_1=1/2,\sigma_2=1$；RH 给出开带无零点，定理的必要方向即所需完备性。该方向利用全纯函数的零点条件及 Wiener 型逼近；完整解析证明作为引用输入。
+\paragraph{判据推出 RH} 若存在零点 $\rho=\beta+i\gamma$ 且 $1/2<\beta<1$，选 $1/2<a<\beta<b<1$，定义非零函数
+\[
+f_\rho(x)=\frac{x^{\rho-1}}{x^{a-1/2}+x^{b-1/2}}.
+\]
+在零附近 $|f_\rho(x)|^2\le x^{2(\beta-a)-1}$，在无穷远 $|f_\rho(x)|^2\le x^{2(\beta-b)-1}$，故 $f_\rho\in L^2(0,\infty)$。由等价形式 078中的 Gamma--$\eta$ 恒等式，换元 $v=nx$ 给出
+\[
+\int_0^\infty h_n(x)f_\rho(x)dx
+=n^{-\rho}\Gamma(\rho)\eta(\rho)=0
+\quad(n\ge1).
+\]
+这里 $\eta(\rho)=(1-2^{1-\rho})\zeta(\rho)=0$。题设完备性迫使 $f_\rho=0$ 几乎处处，矛盾。故由等价形式 001得 RH。若空间限于实函数，则取非零的实部或虚部即可。
+\paragraph{文献与适用条件} II, 定理8.15，式(8.19)，印刷页146起。不是只固定某一对 $a,b$；也未假定有限个 $h_n$ 就能完备。
+
+\section{等价形式 080：Báez-Duarte 正半轴逼近}
+\label{rh:eq:72}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\chi_{(0,1]}\in\overline{\operatorname{span}\{\{1/(nx)\}:n\ge1\}}^{L^2(0,\infty;dx)}$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, §3.4，文献 [18]。\cite{b2,bd2003}
+
+\noindent\textbf{双向证明：}
+\paragraph{函数空间} $v_k(x)=\{1/(kx)\}$ 在 $(0,1)$ 有界，$x>1$ 时等于 $1/(kx)$，故属于 $L^2(0,\infty;dx)$。$\chi_{(0,1]}$ 也在该空间内。
+\paragraph{RH 推出判据} 由 Báez-Duarte 2003年的强 Nyman--Beurling 定理（II, §3.4，文献[18]），在 RH 下 $\chi_{(0,1]}$ 属于上述离散生成族的闭线性张成。该强离散化结论为外部输入。
+\paragraph{判据推出 RH} 设有限和 $u_j=\sum_k a_{j,k}v_k\to\chi$。令 $b_j=\sum_k a_{j,k}/k$，由 $\int_1^\infty|u_j|^2dx=|b_j|^2\to0$，可作修正
+$u_j-b_jv_1=\sum_{k\ge2}a_{j,k}f_{1/k}$，限制到 $(0,1)$ 趋于1。由等价形式 076反推 RH。
+\paragraph{文献与适用条件} II, §3.4；与等价形式 077属于同一判据族，但此处无约束正半轴逼近及其尾部控制均明确列出。反向从等价形式 077亦可通过零延拓直接回到本条。
+
+\section{等价形式 081：Bagchi 加权序列的常数逼近}
+\label{rh:eq:73}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 令 $\mathcal H=\{a=(a_n)\in\mathbb C^{\mathbb N}:\sum_{n\ge1}|a_n|^2/[n(n+1)]<\infty\}$，$v_j=(\{n/j\})_{n\ge1}$。则 $(1,1,\ldots)\in\overline{\operatorname{span}\{v_j:j\ge1\}}^{\mathcal H}$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, §3.4，文献 [21]。\cite{b2,bagchi2006}
+
+\noindent\textbf{双向证明：}
+\paragraph{空间转换} 令 $I_n=(1/(n+1),1/n]$，对 $a\in\mathcal H$ 定义 $(Ua)(x)=a_n$ 当 $x\in I_n$。因 $|I_n|=1/[n(n+1)]$，$U$ 是到分段常值闭子空间的等距映射。常数序列属于 $\mathcal H$，因为权重和为1；每个 $v_j$ 有界，也属于 $\mathcal H$。
+对几乎每个 $x\in I_n$，有
+\[
+f_{1/j}(x)=\{1/(jx)\}-j^{-1}\{1/x\}=\{n/j\}.
+\]
+证明：令 $1/x=n+r$，$0\le r<1$，则 $\{(n+r)/j\}=\{n/j\}+r/j$。
+\paragraph{RH 推出判据} 由等价形式 077，常数1可由 $f_{1/j}$ 的有限线性组合在 $L^2(0,1)$ 逼近。等距映射把这些组合精确对应到 $v_j$ 的有限线性组合，故常数序列可逼近。
+\paragraph{判据推出 RH} 反向利用同一等距映射，将常数序列的逼近变为等价形式 077，从而 RH。
+\paragraph{文献与适用条件} II, §3.4，Bagchi 文献[21]。这里使用精确的区间长度而不是任意类似权重；$j=1$ 的向量为零。
+
+\section{等价形式 082：Bagchi 加权序列的稠密性}
+\label{rh:eq:74}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 沿用 $\mathcal H,v_j$，$\overline{\operatorname{span}\{v_j:j\ge1\}}^{\mathcal H}=\mathcal H$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, §3.4，文献 [21]。\cite{b2,bagchi2006}
+
+\noindent\textbf{双向证明：}
+\paragraph{空间记号} 沿用等价形式 081的 $\mathcal H$ 与 $v_j$。它的内积为 $\langle a,b\rangle=\sum_{n\ge1}a_n\bar b_n/[n(n+1)]$。
+\paragraph{RH 推出判据} Bagchi 的序列空间定理（II, §3.4，文献[21]）同时证明 RH、常数序列在闭张成中、全空间稠密三者等价。由 RH 得全空间稠密；此方向的附加稠密性证明为外部引用。
+\paragraph{判据推出 RH} 若全空间稠密，则属于 $\mathcal H$ 的常数序列可逼近，应用等价形式 081的直接空间转换即可得到 RH。
+\paragraph{文献与适用条件} II, §3.4，印刷页36，Bagchi 定理。等价形式 081的等距映射值域只是分段常值子空间，不是整个 $L^2(0,1)$；不能把该等距性本身误当作全空间稠密的证明。
+
+\section{等价形式 083：Habsieger 正弦逼近}
+\label{rh:eq:75}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 在 $L^2((0,\infty),dx/x^2)$ 中，$\sin(2\pi x)/\pi$ 属于 $\{\{nx\}-\{x\}:n\ge1\}$ 的闭线性张成空间。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, §3.4，文献 [109]。\cite{b2,habsieger2007}
+
+\noindent\textbf{双向证明：}
+\paragraph{空间与核} 令 $\mathcal K=L^2((0,\infty),dx/x^2)$，$e_n(x)=\{nx\}-\{x\}$。当 $0<x<1/n$ 时 $e_n(x)=(n-1)x$，故零附近平方加权可积；无穷远有 $|e_n|\le1$，故 $e_n\in\mathcal K$。同理 $h(x)=\sin(2\pi x)/\pi$ 在0附近为 $O(x)$、在无穷远有界，所以属于 $\mathcal K$。
+\paragraph{RH 推出判据} II, §3.4，文献[109] 陈述 Habsieger 的等价定理（正式卷年2007，电子出版2008；\cite{habsieger2007}）：在 RH 下 $h$ 是 $e_n$ 的有限线性组合在该加权空间中的极限。采用原定理的必要方向。
+\paragraph{判据推出 RH} 反向论证如下。设 RH 假，由函数方程可选零点 $s$ 满足 $0<\sigma=\Re s<1/2$。对周期为1且属于 $\mathcal K$ 的函数 $v$，定义
+\[
+\mathcal L_s(v)=\int_0^\infty v(x)x^{-s-1}dx .
+\]
+在 $(0,1)$ 上由 Cauchy--Schwarz，绝对积分不超过 $\|v\|_{\mathcal K}(1-2\sigma)^{-1/2}$；在 $[1,\infty)$ 上，按单位区间分组，绝对积分不超过 $\sum_{k\ge1}k^{-1-\sigma}\int_0^1|v(x)|dx\ll_\sigma\|v\|_{\mathcal K}$。故 $\mathcal L_s$ 对这些周期函数连续（不需要在全空间上定义连续泛函）。
+由无条件 梅林 公式 $\int_0^\infty\{x\}x^{-s-1}dx=-\zeta(s)/s$（$0<\Re s<1$，可由等价形式 075的单个小数部分积分经换元并补上 $(0,1)$ 段得到），有
+\[
+\mathcal L_s(e_n)=-(n^s-1)\zeta(s)/s=0.
+\]
+而分部积分及经典 Gamma--余弦积分给出
+\[
+\mathcal L_s(h)=\frac{(2\pi)^s\Gamma(1-s)\sin(\pi s/2)}{\pi s}\ne0.
+\]
+边界项消失，余弦积分在 $0<\Re s<1$ 条件收敛；伽马函数及此条带内的正弦因子均不消失。若有限线性组合趋于 $h$，其差仍为周期函数，连续性迫使 $\mathcal L_s(h)=0$，矛盾。故 RH。
+\paragraph{文献与适用条件} II, §3.4，印刷页36。权重 $dx/x^2$ 及差函数 $e_n$ 不得改为普通 勒贝格测度或任意小数部分函数。
+
+\chapter{Weil 二次型与正性}
+以零点的对称性和测试函数的局部化为基础，建立 Weil 二次型的半正定性判据，并区分偶测试函数与奇测试函数的限制版本。
+
+\section{等价形式 084：Weil 正性}
+\label{rh:eq:62}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 对所有复值 $f\in C_c^\infty(\mathbb R)$，置 $F(s)=\int_\mathbb R f(u)e^{(s-1/2)u}du$，有 $\sum_\rho F(\rho)\overline{F(1-\overline\rho)}\ge0$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 定理 9.6（加法坐标写法）。\cite{b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{坐标与收敛} 定义 $q(f)=\sum_\rho F(\rho)\overline{F(1-\bar\rho)}$。由于 $f$ 光滑紧支撑，沿任意有界实部带反复分部积分得到 $F(\sigma+it)=O_{A,f}((1+|t|)^{-A})$，结合 $N(T)=O(T\log T)$，零点和绝对收敛。共轭及反射对称性保证 $q(f)$ 为实数。
+\paragraph{RH 推出判据} RH 下 $1-\bar\rho=\rho$，故 $q(f)=\sum_\rho |F(\rho)|^2\ge0$。此处只使用半正定性，不需要关于不同零点个数的附加估计。
+\paragraph{判据推出 RH} 采用 II, 引理11.2 的零点局部化结论（等价形式 085详细陈述）。若 RH 假，取 $\Re r\ne1/2$ 的非平凡零点 $r$，并设 $r'=1-\bar r$。这两点不同且重数相同。局部化引理提供光滑紧支撑测试函数的变换 $U_r,U_{r'}$，分别在计重数的零点集合上按平方可和范数逼近单点指标函数。令 $F=U_r-U_{r'}$，则它仍为光滑紧支撑测试函数的变换。零点反射 $\rho\mapsto1-\bar\rho$ 保持重数且为对合置换。在计重数的 $\ell^2$ 空间，记此置换为 $J$，则 $q(v)=\langle v,Jv\rangle$（内积在第一变量线性），$\|Jv\|_2=\|v\|_2$。由 Cauchy--Schwarz 不等式，
+\[
+|q(v)-q(w)|\le(\|v\|_2+\|w\|_2)\|v-w\|_2 .
+\]
+故二次型在平方可和范数下连续。极限向量在 $r,r'$ 处分别为 $1,-1$，其余为零，因而 $q\to-2m_r<0$，其中 $m_r$ 为重数。充分精确的局部化即给出 $q<0$，与题设矛盾。此证明只需要非严格正性，不从严格正性判据作无根据的弱化。
+\paragraph{文献与适用条件} II, 定理9.5--9.6、引理11.2；局部化引理的完整证明见等价形式 085的预备段，独立于 RH。等价形式 085与等价形式 086的正向直接为平方和，反向独立使用同一局部化引理，故没有循环论证。
+
+\section{等价形式 085：Weil 偶测试函数正性}
+\label{rh:eq:76}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 令 $F(s)=\int_\mathbb R f(u)e^{(s-1/2)u}du$。对所有复值偶函数 $f\in C_c^\infty(\mathbb R)$，$\sum_\rho F(\rho)\overline{F(1-\overline\rho)}\ge0$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 定理 11.3。\cite{b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{局部化输入} 以下证明零点局部化引理（II, 引理11.2，印刷页228--229）。固定非平凡零点 $r$ 与 $0<\eta<1$，任取积分为1的光滑紧支撑函数 $\phi$，设 $a_0(u)=\phi(u)e^{-(r-1/2)u}$，其变换 $V_0(s)$ 满足 $V_0(r)=1$。沿闭带 $0\le\Re s\le1$，对 $a_0$ 三次分部积分，得到 $V_0(s)=O((1+|\Im s|)^{-3})$，故可取 $R>1$，使所有 $|\rho-r|\ge R$ 的零点满足
+\[
+|V_0(\rho)|\le\eta/|\rho-r|^2 .
+\]
+零点离散性保证集合 $\{\rho:0<|\rho-r|<R\}$ 只有有限个不同元素 $r_1,\ldots,r_m$。令
+\[
+P(s)=\prod_{j=1}^m\frac{s-r_j}{r-r_j}
+\]
+（空积为1）。记 $D=d/du$；由分部积分，$a_1=P(1/2-D)a_0$ 仍光滑紧支撑，且其变换为 $V_1(s)=P(s)V_0(s)$。这是因为 $\mathcal M(Da)(s)=-(s-1/2)\mathcal M(a)(s)$，所有边界项为零。故 $V_1(r)=1$、$V_1(r_j)=0$。任意有限阶分部积分给 $V_0$ 在闭带内任意幂次衰减，所以 $V_1$ 在闭带有界，记其界为 $C\ge1$。
+\par
+取 $a=a_1*\underbrace{a_0*\cdots*a_0}_{h\text{ 个}}$，$h\ge1$。有限卷积保持光滑紧支撑，Fubini 给出变换 $U_r=V_1V_0^h$。它在 $r$ 取1，在所有 $r_j$ 取0，且对 $|\rho-r|\ge R$，
+\[
+|U_r(\rho)|\le
+C(\eta/R^2)^{h-1}\frac{\eta}{|\rho-r|^2}.
+\]
+因 $\eta/R^2<1$，选充分大的 $h$ 使前因子不超过1，即得要求的局部化估计。最后
+$\sum_{\rho\ne r}|\rho-r|^{-4}<\infty$（计重数），由离散性处理有界区间、由 $N(T)=O(T\log T)$ 及分段求和处理尾部。因此
+\[
+\|U_r-\mathbf1_{\{r\}}\|_{\ell^2}
+\le\eta\left(\sum_{\rho\ne r}|\rho-r|^{-4}\right)^{1/2}\to0.
+\]
+此处指标函数在 $r$ 的每个重数副本取1，其他取0。证明未使用 RH 或零点单重性。
+\paragraph{RH 推出判据} RH 下 $1-\bar\rho=\rho$，由零点和的绝对收敛，$q(f)=\sum_\rho|F(\rho)|^2\ge0$，特别适用于本条的偶测试函数。
+\paragraph{判据推出 RH} 若 RH 假，选离开临界线的非实零点 $r$，四点 $r,1-r,\bar r,1-\bar r$ 两两不同：在实区间 $0<s<1$，交错级数 $\eta(s)>0$ 而 $1-2^{1-s}<0$，故 $\zeta(s)\ne0$；再用 $\Re r\ne1/2$。取上述局部化变换的线性组合 $U_r-U_{\bar r}$，对应某个测试函数 $h$；偶化 $f(u)=h(u)+h(-u)$ 后，其变换为 $F(s)=U_r(s)-U_{\bar r}(s)+U_r(1-s)-U_{\bar r}(1-s)$。当 $\eta\to0$，在零点的平方可和范数中趋向四点上的值 $(1,1,-1,-1)$（顺序为 $r,1-r,\bar r,1-\bar r$），其余为0。反射共轭 $\rho\mapsto1-\bar\rho$ 保持重数且置换零点，所以 $q$ 在该范数中连续；极限为 $-4m_r<0$，$m_r$ 为零点重数。因此充分小的 $\eta$ 给出偶测试函数负值，矛盾。
+\paragraph{文献与适用条件} II, 引理11.2、定理11.3。反向论证使用上述零点局部化引理；不预设零点单重，也不把有限个测试函数的正性推广成全体。
+
+\section{等价形式 086：Weil 奇测试函数正性}
+\label{rh:eq:77}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 沿用等价形式 085的 $F$，对所有复值奇函数 $f\in C_c^\infty(\mathbb R)$，$\sum_\rho F(\rho)\overline{F(1-\overline\rho)}\ge0$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 定理 11.3。\cite{b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} RH 下 $1-\bar\rho=\rho$，由零点和的绝对收敛，$q(f)=\sum_\rho|F(\rho)|^2\ge0$，特别适用于本条的奇测试函数。
+\paragraph{判据推出 RH} 假设存在离开临界线的零点 $r$，仍用等价形式 085已证明的无条件局部化引理及四点互异性，二次型连续性见等价形式 084的范数估计。取 $U_r+U_{\bar r}$，对应测试函数 $h$，并奇化 $f(u)=h(u)-h(-u)$。变换为
+\[
+F(s)=U_r(s)+U_{\bar r}(s)-U_r(1-s)-U_{\bar r}(1-s).
+\]
+在计重数零点的平方可和范数中，随着局部化误差趋于0，$F$ 趋近于 $r,1-r,\bar r,1-\bar r$ 上的 $(1,-1,1,-1)$，其他点为0。每一对 $\rho,1-\bar\rho$ 取相反号，所以由 $q$ 的连续性，$q(f)\to-4m_r<0$，违背假设。故 RH。
+\paragraph{文献与适用条件} II, 定理11.3；与偶测试函数证明的区别在于共轭两点取同号、中心反射取反号。二次型始终含复共轭。
+
+\chapter{对数积分、辐角与复积分}
+围绕加权对数积分、辐角积分及广义 Littlewood 公式，研究非临界线零点如何在积分恒等式中产生额外贡献。
+
+\section{等价形式 087：Balazard--Saias--Yor 积分}
+\label{rh:eq:58}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\int_{\mathbb R}\frac{\log|\zeta(1/2+it)|}{1+4t^2}\,dt=0$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 推论 8.7。\cite{b2,bsy1999}
+
+\noindent\textbf{双向证明：}
+\paragraph{外部精确恒等式} Balazard--Saias--Yor 公式（II, 式(8.4)、推论8.7）为
+\[
+\frac{2}{\pi}\int_{\mathbb R}\frac{\log|\zeta(1/2+it)|}{1+4t^2}\,dt
+=\sum_{\Re\rho>1/2}\log\left|\frac{\rho}{\rho-1}\right|.
+\]
+原式的归一化来自 $|1/2+it|^2=(1+4t^2)/4$；右端零点按重数计，项为非负且为 $O(|\Im\rho|^{-2})$，由零点计数可知收敛。其证明通过圆盘映射 $s=1/(1-z)$、去极点函数 $(s-1)\zeta(s)$ 及 Jensen/Blaschke 分解，包含边界积分收敛论证；完整恒等式的证明见所引文献。
+\paragraph{RH 推出判据} RH 时右侧为空和，故积分为0。
+\paragraph{判据推出 RH} 对 $\rho=\beta+i\gamma$ 且 $\beta>1/2$，有
+$|\rho|^2-|\rho-1|^2=2\beta-1>0$，所以右侧每一项严格为正。若积分为0，不能存在任何此类零点；应用等价形式 001。
+\paragraph{文献与适用条件} II, 定理8.6、推论8.7；边界零点的对数奇性按原恒等式的积分意义处理，不将积分中的 $\log|\zeta|$ 当作处处有限的连续函数。
+
+\section{等价形式 088：Volchkov 双重积分}
+\label{rh:eq:59}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\int_0^\infty\int_{1/2}^\infty\frac{1-12t^2}{(1+4t^2)^3}\log|\zeta(\sigma+it)|\,d\sigma\,dt=\frac{\pi}{32}(3-\gamma)$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 定理 8.10；Volchkov (1995), 原论文，\cite{volchkov1995}。\cite{b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{记号与引用输入} 此式亦称 Volchkov 积分判据。令
+\[
+J(t)=\int_{1/2}^\infty\log|\zeta(\sigma+it)|\,d\sigma,\qquad
+g(t)=\frac{t}{(1/4+t^2)^2}.
+\]
+II, 定理8.10给出原式；其中使用标准连续路径定义的 $\arg\zeta(1/2+it)$，零点高度按边界约定。由该节所引 $S_1(t)=\pi^{-1}\int_0^t\arg\zeta(1/2+iu)\,du$ 恒等式，
+$\pi S_1(t)=J(t)-J(0)$，且 $S_1(t)=O(\log(2+t))$。
+\paragraph{双向转换} 因
+$g'(t)=16(1-12t^2)/(1+4t^2)^3$，$g(0)=g(\infty)=0$，分部积分给出
+\[
+\int_0^\infty \arg\zeta(1/2+it)g(t)\,dt
+=-16\int_0^\infty\frac{1-12t^2}{(1+4t^2)^3}J(t)\,dt.
+\]
+常数 $J(0)$ 的贡献为0，边界项由 $S_1$ 界消失。注意负号不可漏掉。故题设与加权辐角积分等于 $\pi(\gamma-3)/2$ 等价。
+\paragraph{RH 推出判据} 由 II, 推论8.9、定理8.10（Volchkov/Sekatskii 等人的积分等价结果），RH 给出上述加权辐角等式；再用转换得到题设。
+\paragraph{判据推出 RH} 反向转换后使用同一已发表的加权辐角积分等价定理的充分方向。广义 Littlewood 轮廓积分与零点项的符号见所引等价定理的证明。
+\paragraph{文献与适用条件} II, 定理8.10，印刷页138--139；保留内外积分次序和标准辐角定义，避免把主值辐角代入。
+
+\section{等价形式 089：Poisson 加权对数积分}
+\label{rh:eq:78}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\frac1\pi\int_\mathbb R\frac{\log|\zeta(1/2+it)|}{1+t^2}dt=\log(\zeta(3/2)/3)$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 引理 8.5（$a=1,b=1/2$）。\cite{b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{统一 Poisson--Jensen 公式} II, 引理8.5 给出 $a>0,\ 1/2\le b<1,\ a+b\ne1$ 时的等式判据。其轮廓计算可表为
+\[
+\frac a\pi\int_{\mathbb R}\frac{\log|\zeta(b+it)|}{a^2+t^2}dt
+=\log\left|\frac{(a+b-1)\zeta(a+b)}{a+1-b}\right|+E(a,b),
+\]
+其中 $E(a,b)\ge0$，且为0当且仅当 $\Re s>b$ 无零点。其零点项为 Poisson--Jensen 的 Blaschke 贡献
+\[
+E(a,b)=\sum_{\Re\rho>b}\log\left|\frac{\rho-b+a}{\rho-b-a}\right|.
+\]
+此处使用该已发表公式及边界收敛条件；若分母为零则需单独解释中心零点，但本文取 $a+b>1$，无此问题。每个零点项严格正，因为模平方之差为 $4a(\Re\rho-b)>0$。零点按重数计，固定 $a,b$ 时高处的项为 $O_{a,b}(|\Im\rho|^{-2})$，故零点和收敛。
+\paragraph{RH 推出判据} 取 $a=1,b=1/2$，RH 使 $E=0$，常数为 $\log(\zeta(3/2)/3)$。
+\paragraph{判据推出 RH} 题设使 $E(1,1/2)=0$，故无右半带零点，等价形式 001推出 RH。
+\paragraph{文献与适用条件} II, 引理8.5，印刷页135--136；必须保留由 $\zeta$ 的极点引起的 $1/3$ 因子，不能仅用普通无极点 Poisson 公式。
+
+\section{等价形式 090：移动直线的对数积分}
+\label{rh:eq:79}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 对每个 $b\in(1/2,1)$，$\frac{1-b}{\pi}\int_\mathbb R\frac{\log|\zeta(b+it)|}{(1-b)^2+t^2}dt=-\log(2-2b)$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 定理 8.6。\cite{b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{固定直线恒等式} II, 定理8.6表明对每个 $b\in[1/2,1)$，$\Re s>b$ 无零点当且仅当
+\[
+\frac{1-b}{\pi}\int_{\mathbb R}\frac{\log|\zeta(b+it)|}{(1-b)^2+t^2}dt=-\log(2-2b).
+\]
+它是等价形式 089中的公式令 $a\downarrow1-b$ 的极限；因 $\operatorname{Res}_{s=1}\zeta(s)=1$，常数项趋于 $-\log(2-2b)$。零点贡献仍非负，且若有 $\Re\rho>b$ 的零点，固定该项取极限仍严格正。边界积分的极限合法性采用原书定理8.6，不由形式代入极点推出。
+\paragraph{RH 推出判据} RH 下对每个 $b>1/2$ 都无 $\Re s>b$ 的零点，固定直线恒等式立即成立。
+\paragraph{判据推出 RH} 若存在 $\Re\rho=\beta>1/2$ 的零点，选 $1/2<b<\beta$，则题设等式与固定直线定理的无零点结论矛盾。故 RH。
+\paragraph{文献与适用条件} II, 定理8.6。固定一个 $b>1/2$ 仅排除其右侧零点；必须量化全部 $b$ 才等价于 RH。
+
+\section{等价形式 091：Sekatskii--Beltraminelli--Merlini 复对数积分}
+\label{rh:eq:80}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} $\frac1{2\pi}\int_\mathbb R\frac{\log\zeta(1/2+it)}{(1/2+it)^2}dt=-1$，其中对数从 $\sigma\to+\infty$ 沿水平直线延拓，遇零点的例外高度取边界极限，采用原定理的积分约定。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 推论8.4；Sekatskii--Beltraminelli--Merlini (2012), 定理2，\cite{b2,sbm2012}。
+
+\noindent\textbf{双向证明：}
+\paragraph{复对数及引用公式} 设 $1/2\le b<1$，取从 $\Re s\to+\infty$ 沿水平线延拓的 $\log\zeta(s)$，遇零点或极点的水平线以两侧边界值解释。II, 定理8.2--8.3及推论8.4的广义 Littlewood 公式给
+\[
+I_b:=\frac1{2\pi}\int_{\mathbb R}\frac{\log\zeta(b+it)}{(b+it)^2}dt
+=1-\frac1b+
+\sum_{\Re\rho>b}\left(\frac1{b+i\Im\rho}-\frac1{\rho}\right).
+\]
+式中零点按重数、共轭成对计数；对数支路、边界零点及无穷远轮廓极限沿用原定理。常数项 $1-1/b$ 来自极点 $1$ 的水平割线积分的负贡献。
+\paragraph{RH 推出判据} 令 $b=1/2$，RH 使零点和为空，故 $I_{1/2}=-1$。
+\paragraph{判据推出 RH} 对 $\rho=\beta+i\gamma$ 且 $\beta>b$，配对的实贡献为 $2[b/(b^2+\gamma^2)-\beta/(\beta^2+\gamma^2)]$。已知非平凡零点的 $|\gamma|>1$（原书使用的无条件低高度验证），所以 $u/(u^2+\gamma^2)$ 在 $b\le u\le\beta<1$ 严格递增，每对贡献严格负。零点和按配对绝对收敛（每项 $O(|\gamma|^{-2})$）。若 $I_{1/2}=-1$，不能存在右半带零点，故 RH。
+\paragraph{文献与适用条件} II, 定理8.3、推论8.4，印刷页133--135；完整轮廓公式与边界收敛为引用输入。复对数不能替换为主值复对数或 $\log|\zeta|$。
+
+\chapter{离散测度与复函数回归}
+离散测度的收敛速度及 ζ 函数的强回归性质，分别从测度渐近和复函数普适性的角度刻画黎曼猜想。
+
+\section{等价形式 092：Verjovsky 离散测度}
+\label{rh:eq:63}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 对任意 $f\in C_c^\infty(0,\infty)$，$m_y(f)=y\sum_{n\ge1}\varphi(n)f(n\sqrt y)$，$m_0(f)=\frac6{\pi^2}\int_0^\infty uf(u)\,du$。对每个 $\varepsilon>0$，均有 $m_y(f)-m_0(f)=o(y^{3/4-\varepsilon})$（$y\to0^+$）。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} II, 定理 10.10。\cite{b2}
+
+\noindent\textbf{双向证明：}
+\paragraph{梅林 公式} 令 $F(z)=\int_0^\infty f(u)u^{z-1}du$，则 $F$ 整且在有界竖带内快速衰减。对 $\Re s>1$，由 $\sum_n\varphi(n)n^{-2\Re s}<\infty$ 以及 $f$ 的紧支撑性保证绝对收敛，换元 $u=n\sqrt y$ 得
+\begin{equation}\label{rh:verjovsky-mellin}
+\int_0^\infty m_y(f)y^{s-2}dy
+=2F(2s)\frac{\zeta(2s-1)}{\zeta(2s)}=:V_f(s).
+\end{equation}
+其中使用 $\sum_{n\ge1}\varphi(n)n^{-z}=\zeta(z-1)/\zeta(z)$，可由 $\varphi(n)=n\sum_{d\mid n}\mu(d)/d$ 推出。
+\paragraph{RH 推出判据} 梅林 反演给 $m_y(f)=(2\pi i)^{-1}\int_{(c)}V_f(s)y^{1-s}ds$，$c>1$。RH 下移线至 $\Re s=1/4+a$，$0<a<1/4$，仅越过 $s=1$。利用倒数增长界（等价形式 039的引用输入）、$\zeta$ 的竖带多项式增长及 $F$ 的快速衰减，横边趋于零且新竖线绝对可积。留数为
+\[
+\operatorname{Res}_{s=1}V_f(s)=F(2)/\zeta(2)=m_0(f).
+\]
+于是误差 $O_{a,f}(y^{3/4-a})$；给定 $\varepsilon>0$ 取 $a<\varepsilon$ 即得所需小 $o$。
+\paragraph{判据推出 RH} 对 $f$ 支撑于 $(0,1)$，$m_y(f)=0$ 当 $y\ge1$。将 \eqref{rh:verjovsky-mellin} 写为
+$V_f(s)=m_0(f)/(s-1)+\int_0^1(m_y(f)-m_0(f))y^{s-2}dy$。对任意紧集 $K\subset\{\Re s>1/4\}$，取 $0<\varepsilon<\min_K\Re s-1/4$，则误差积分的零附近绝对值由 $O(y^{\min_K\Re s-5/4-\varepsilon})$ 控制，其指数大于 $-1$。故积分局部一致绝对收敛并全纯延拓至 $\Re s>1/4$。若 $\zeta(\rho)=0$ 且 $1/2<\Re\rho<1$，则 $\zeta(\rho-1)\ne0$（函数方程及平凡零点分类）。选择支撑于 $(0,1)$ 的非负窄区间光滑函数 $f$，使 $F(\rho)\ne0$（例如让 $u^{\rho-1}$ 的相位在支撑上变化小于 $\pi/2$）。于是 $V_f$ 在 $s=\rho/2$ 有极点，矛盾。
+\paragraph{文献与适用条件} II, 定理10.10；原书覆盖 $C_c^r$、$r\ge2$，这里采用足以推出 RH 的 $C_c^\infty$ 版本。
+
+\section{等价形式 093：Bagchi 强回归性}
+\label{rh:eq:66}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 在 $D=\{s:1/2<\Re s<1\}$ 上，对每个紧集 $K\subset D$ 与 $\delta>0$，集合 $\{\tau\in\mathbb R:\sup_{s\in K}|\zeta(s+i\tau)-\zeta(s)|<\delta\}$ 在 $[0,T]$ 上有正上密度（以 勒贝格测度除以 $T$，取 $T\to\infty$ 的上极限）。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, 定理 9.19。\cite{b3}
+
+\noindent\textbf{双向证明：}
+\paragraph{密度定义} 令 $D=\{1/2<\Re s<1\}$，$E(K,\delta)=\{\tau\in\mathbb R:\sup_{s\in K}|\zeta(s+i\tau)-\zeta(s)|<\delta\}$。本文正上密度指 $\limsup_{T\to\infty}|E\cap[0,T]|/T>0$，其中 $|\cdot|$ 为 勒贝格测度；由共轭对称，对所有紧集的版本亦可采用对称区间定义。
+\paragraph{RH 推出判据} 若 RH 成立，任意紧集 $K\subset D$ 的凸包 $K'$ 仍紧且包含于 $D$，补集连通。$\zeta$ 在其邻域全纯且无零点。由 Voronin--Gonek--Bagchi 普适性（III, 定理9.18），取目标函数为 $\zeta$ 本身，$E(K',\delta)$ 有正下密度；它包含于 $E(K,\delta)$，故后者有正上密度。
+\paragraph{判据推出 RH} 若有零点 $\rho\in D$，取闭圆盘 $K$ 包含 $\rho$ 于内部，且边界无零点、整个圆盘满足 $\Re s\ge c>1/2$。选择 $\delta<\min_{\partial K}|\zeta(s)|$。对每个 $\tau\in E(K,\delta)$，Rouché 定理给出 $\zeta(s+i\tau)$ 在 $K$ 内有零点，即 $\zeta$ 在 $K+i\tau$ 内有零点。若圆盘中心为 $\rho$、半径为 $r$，则对应某个零点 $\rho'$ 的 $\tau$ 必满足 $|\tau-(\Im\rho'-\Im\rho)|\le r$，故每个零点至多覆盖长度 $2r$ 的区间。故 $|E\cap[0,T]|\ll_K N(c,T+C)+O_K(1)$。经典无条件零点密度定理（III, 引理A.4）给 $N(c,T)=o(T)$，与正上密度矛盾。
+\paragraph{文献与适用条件} III, 定理9.18--9.19，印刷页385--386。普适性与零点密度定理为外部输入；仅存在无穷多个回归时刻不能替代正密度。
+
+\section{等价形式 094：Bagchi 正下密度回归性}
+\label{rh:eq:87}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 对每个紧集 $K\subset\{1/2<\Re s<1\}$、$\delta>0$，$\{\tau\in\mathbb R:\sup_{s\in K}|\zeta(s+i\tau)-\zeta(s)|<\delta\}$ 在 $[0,T]$ 上有正下密度（以 勒贝格测度除以 $T$，取下极限）。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, 定理 9.18--9.19。\cite{b3}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 令 $D=\{1/2<\Re s<1\}$。对任意紧集 $K\subset D$，其凸包仍为 $D$ 内紧集且补集连通。RH 下 $\zeta$ 为非消失的全纯目标，III, 定理9.18的普适性给
+$\liminf_{T\to\infty}T^{-1}|\{\tau\in[0,T]:\sup_{s\in K}|\zeta(s+i\tau)-\zeta(s)|<\delta\}|>0$。
+\paragraph{判据推出 RH} 正下密度必蕴含正上密度，所以等价形式 093适用。若有右半带零点，Rouché 定理将每个足够精确的回归映射至相应平移圆盘中的零点，而无条件零点密度 $N(c,T)=o(T)$（$c>1/2$）排除正上密度，矛盾。
+\paragraph{文献与适用条件} III, 定理9.18--9.19。密度以 $[0,T]$ 内 勒贝格测度除以 $T$ 定义；同族加强形式，不是独立的证明方法。
+
+\chapter{热流、变形与谱表述}
+de Bruijn--Newman 常数反映整函数零点随热流参数的变化；逐零点自伴谱表述则强调实谱与临界线的逻辑联系，并区别于构造统一谱算子的研究纲领。
+
+\section{等价形式 095：de Bruijn--Newman 常数}
+\label{rh:eq:65}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 在原书 II 第5章、III 第4章的热流归一化下，$\Lambda_{\rm DN}=0$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, 定理 5.9；第4章。\cite{b3,rodgers2020}
+
+\noindent\textbf{双向证明：}
+\paragraph{热流归一化} 采用常见的 $H_t(z)=\int_0^\infty e^{tu^2}\Phi_C(u)\cos(zu)\,du$，其中
+\[
+\Phi_C(u)=\sum_{n\ge1}(2\pi^2n^4e^{9u}-3\pi n^2e^{5u})e^{-\pi n^2e^{4u}}.
+\]
+该核在正半轴超指数衰减；积分对每个实 $t$ 定义整函数，$H_0$ 与 $\xi(1/2+iz/2)$ 相差非零归一化常数（II, 第5章）。因此 $H_0$ 的全部零点实当且仅当 RH。不同正比例缩放的时间常数数值不同，但等于零的命题不变。
+\paragraph{RH 推出判据} de Bruijn 的实根保持定理与 Newman 的存在定理给出有限实数 $\Lambda_{\rm DN}$，使 $H_t$ 全部零点实当且仅当 $t\ge\Lambda_{\rm DN}$。RH 说明 $H_0$ 全实根，因此 $\Lambda_{\rm DN}\le0$。Rodgers--Tao 的无条件定理 $\Lambda_{\rm DN}\ge0$（III, 第4章；第5章定理5.9还给出 Dobner 的另一证明）故推出等号。
+\paragraph{判据推出 RH} 若 $\Lambda_{\rm DN}=0$，则 $0\ge\Lambda_{\rm DN}$，由临界阈值性质 $H_0$ 全实根，再由变量对应得到 RH。
+\paragraph{文献与适用条件} II, 第5章；III, 第4--5章。两项阈值定理及非负性定理见所引文献；单独的 $\Lambda_{\rm DN}\ge0$ 已是无条件定理，不是 RH 的证明。
+
+\section{等价形式 096：Hilbert--Pólya 型逐零点弱谱表述}
+\label{rh:eq:86}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 对每个非平凡零点 $\rho$，定义复数 $\eta_\rho=(\rho-1/2)/i$。存在复 希尔伯特空间 $\mathcal H_\rho$ 及其上的自伴算子 $T_\rho$，使 $\eta_\rho$ 为其特征值。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} I, 定理 10.45。\cite{b1}
+
+\noindent\textbf{双向证明：}
+\paragraph{RH 推出判据} 任取非平凡零点 $\rho=1/2+i\eta_\rho$。RH 保证 $\eta_\rho\in\mathbb R$。在复一维 希尔伯特空间 $\mathbb C$ 上取 $T_\rho v=\eta_\rho v$，则 $\langle T_\rho u,v\rangle=\langle u,T_\rho v\rangle$，其伴随等于自身，且 $1$ 是特征向量。
+\paragraph{判据推出 RH} 若 $T_\rho$ 自伴，取非零特征向量 $v$ 属于其定义域。由 $\langle T_\rho v,v\rangle\in\mathbb R$ 及 $T_\rho v=\eta_\rho v$，得 $\eta_\rho\|v\|^2\in\mathbb R$，所以 $\eta_\rho\in\mathbb R$，即 $\Re\rho=1/2$。对所有零点成立即 RH。
+\paragraph{文献与适用条件} I, 定理10.45，页284--285。这是较弱的逐零点存在性谱表述，不是构造具有独立数论定义的统一 Hilbert--Pólya 算子；正向构造依赖 RH，不能用于无条件证明 RH。
+
+\chapter{整数方程与可计算性}
+本章将解析不等式转换成整数谓词、纯整数比较、指数方程组与程序停机性质，说明算术编码和解析数论之间的逻辑联系。
+
+\section{等价形式 097：Matiyasevich 算术谓词}
+\label{rh:eq:82}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 对非负整数 $a,b$ 定义 $B(a,b)$ 为存在正整数 $x>b+1$，使 $(1+1/x)^{xb}\le a+1<4(1+1/x)^{xb}$。RH 等价于不存在正整数 $k,l,m,n$ 同时满足 $n\ge600$、$m=\operatorname{lcm}(1,\ldots,n)$、$4nk^4<(l-n)^2$、$B(m-1,l)$、$B(n-1,k)$。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, 定理 11.1。\cite{b3}
+
+\noindent\textbf{双向证明：}
+\paragraph{谓词误差} 若 $B(a,b)$ 成立，由 $x>b+1$ 和 $\log(1+1/x)\ge1/x-1/(2x^2)$ 得
+\[
+b-1<xb\log(1+1/x)\le\log(a+1)<b+\log4
+\]
+（$b=0$ 时中间幂指数的对数恒为零，下界亦成立）。故 $|b-\log(a+1)|<2$。反之，对任意 $a\ge0$ 取 $b=\lfloor\log(a+1)\rfloor$，因 $(1+1/x)^{xb}\to e^b$ 且当 $b>0$ 时从下方趋近、$b=0$ 时恒等于1，$a+1<e^{b+1}<4e^b$，选充分大的整数 $x$ 即有 $B(a,b)$。对 $n\ge600$ 和 $m=\operatorname{lcm}(1,\ldots,n)$，所得 $k,l$ 都为正。
+\paragraph{RH 推出判据} 假设存在题设的四元组，则 $\log m=\psi(n)$，$|l-\psi(n)|<2$，且 $k>\log n-\log4$。于是
+\[
+|\psi(n)-n|>2\sqrt n\,k^2-2
+> \frac{\sqrt n\log^2 n}{8\pi}\quad(n\ge600).
+\]
+最后一步可用 $\log4<(\log n)/4$，得 $2k^2>(9/8)\log^2n$；其余量至少为 $(9/8-1/(8\pi))\log^2 n>\log^2 n>2/\sqrt n$，故严格不等式成立。这与 Schoenfeld 条件界矛盾。
+\paragraph{判据推出 RH} 若 RH 假，等价形式 017的等价性保证对任意固定常数 $C$ 存在任意大的整数 $n$ 使 $|\psi(n)-n|>C\sqrt n\log^2n$（实数点可取整，误差至多1）。取 $C=10$，令 $m=\operatorname{lcm}(1,\ldots,n)$，并选上述 $k,l$。由 $k<\log n+2$，有 $|l-n|>10\sqrt n\log^2n-2>2\sqrt n k^2$，平方后得到反例四元组。
+\paragraph{文献与适用条件} III, 定理11.1，页429--431；LCM 可展开为 $1,\ldots,n$ 均整除 $m$ 且不存在更小正公共倍数。谓词中的有理幂比较可清分母成为整数比较，但存在量词 $x$ 本身不附加固定有限搜索上界。
+
+\section{等价形式 098：Matiyasevich 纯整数不等式}
+\label{rh:eq:83}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 令 $q(n)=\operatorname{lcm}(1,\ldots,n)$，$l(n)=\lfloor\log_2q(n)\rfloor$（即二进制位数减1），$b(n)=\sum_{j=1}^{n-1}(-1)^{j+1}/j$，$d_*(n)=(2n-2)!!b(n)$，规定 $0!!=1$。则对每个 $n\ge1$，\[\pi(n)^2\left(d_*(n)l(n)-\frac{(2n)!!}{2}\right)<\frac{(2n+3)!!}{15}.\]
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} Matiyasevich (2020), 式(25)--(26)；III, §11.4（有印刷差异）。\cite{b3,mat2020}
+
+\noindent\textbf{双向证明：}
+\paragraph{原论文公式} Matiyasevich, \emph{The Riemann Hypothesis in computer science}, Theoretical Computer Science 807 (2020), 257--265, DOI 10.1016/j.tcs.2019.07.028，式(21)--(26)明确给出 $f_3(n)=(2n+3)!!/15$。第三卷 §11.4 定义处的 $(2n+5)!!$ 与原论文、证明使用的 Stirling 比值不一致；此处采用原论文的公式。设 $D_n=(2n-2)!!$，则 $d_*(1)=0$ 且 $d_*(n+1)=2nd_*(n)-2(-1)^nD_n$，故为整数。
+\paragraph{RH 推出判据} 原论文式(10)、(20)、(23)、(24)给出 RH 下 $\psi(n)-n<(1/25)\sqrt n\log^2n$，以及对 $n\ge30$ 的无条件估计
+\[
+|\psi(n)-b(n)l(n)|<\tfrac1{25}\sqrt n\log^2n,\quad
+1<\frac{\pi(n)\log n}{n}<\tfrac{13}{10},\quad
+\tfrac92n^{5/2}<\frac{(2n+3)!!}{D_n}<5n^{5/2}.
+\]
+因此 $\pi(n)^2(b(n)l(n)-n)<(2/25)(13/10)^2n^{5/2}< (3/10)n^{5/2}<(2n+3)!!/(15D_n)$。乘以 $D_n$ 即题设。对于 $1\le n<30$，按精确整数递推逐项验证（参见配套整数检验程序）。
+\paragraph{判据推出 RH} 对 $n\ge30$ 除以正数 $D_n\pi(n)^2$，利用无条件下界 $\pi(n)>n/\log n$，得 $b(n)l(n)-n<(1/3)\sqrt n\log^2n$。加上式(20)，有 $\psi(n)-n<(1/3+1/25)\sqrt n\log^2n$，对任意实数 $x\ge30$ 取 $n=\lfloor x\rfloor$，有 $\psi(x)-x\le\psi(n)-n$，故相同的单边估计推广到实变量。吸收对数因子后由等价形式 024的反向论证得 RH。
+\paragraph{文献与适用条件} 原论文 §3--4、式(10)--(26)；III, §11.4。整数不等式必须严格小于；不能换回 $(2n+5)!!$，该错误将改变增长阶。
+
+\section{等价形式 099：Lagarias 型整数方程组无解}
+\label{rh:eq:84}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 以下方程组不存在正整数解 $n,m,k,p,q,s,t,c,a,b$：
+\[
+\begin{aligned}
+c&=\sum_{d\mid n}d,\\
+s&=\prod_{i=1}^n(2mi+1)^m,\qquad
+t=\prod_{i=1}^n(2mi-1)^m,\\
+k^kp^ss^t+b&=(ct+k)^kq^st^t,\\
+k^kq^ks+a&=(kq+p)^kt.
+\end{aligned}
+\]
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, 定理 11.2，印刷页 431--433。\cite{b3}
+
+\noindent\textbf{双向证明：}
+\paragraph{记号与基本不等式} 记 $R=s/t$、$z=p/q$、$H=H_n$。由 $\log((1+v)/(1-v))>2v$ 对 $0<v<1$ 成立，第二、三式给出 $\log R>H$，且随 $m\to\infty$ 有 $\log R\to H$。对每个 $u>0$，$(1+u/k)^k<e^u$ 且随 $k\to\infty$ 趋于 $e^u$。
+\paragraph{RH 推出判据} 若方程组有正整数解，第四式由 $b>0$、第五式由 $a>0$ 分别给出
+\[
+z^sR^t<(1+ct/k)^k<e^{ct},\qquad
+R<(1+z/k)^k<e^z.
+\]
+第二式给出 $\log R<z$，第一式取对数并除以 $t$ 得 $R\log z+\log R<c$。因此 $\log R<z<\exp((c-\log R)/R)$，所以
+$c>\log R+R\log\log R$。函数 $u\mapsto u+e^u\log u$ 在 $u\ge1$ 严格递增，而 $\log R>H\ge1$。于是 $c>H+e^H\log H$，与 Lagarias 等价形式 058矛盾。
+\paragraph{判据推出 RH} 若 RH 假，取严格 Lagarias 反例 $c=\sigma(n)>H+e^H\log H$。先取充分大的整数 $m$，由连续性得到 $c>\log R+R\log\log R$，再选正有理数 $z=p/q$ 满足 $\log R<z<\exp((c-\log R)/R)$。两端是严格不等式，由指数极限，可选同一个充分大的正整数 $k$，使 $z^sR^t<(1+ct/k)^k$ 且 $R<(1+z/k)^k$。清分母后定义
+$b=(ct+k)^kq^st^t-k^kp^ss^t$、$a=(kq+p)^kt-k^kq^ks$，二者都是正整数，恢复全部方程，与无解性矛盾。
+\paragraph{文献与适用条件} III, 定理11.2，页431--433；等价形式 058。这里为指数方程组，不等于已显式展开的固定整数系数多项式。
+
+\section{等价形式 100：整数反例搜索程序不停机}
+\label{rh:eq:85}
+\begin{rhstatement}
+\noindent\textbf{等价命题：} 依次枚举 $n=1,2,\ldots$，使用第083条所定义的整数数据；一旦该严格不等式失败即停止。RH 等价于这个固定程序永不停机。
+\end{rhstatement}
+
+\noindent\textbf{文献定位：} III, §11.4（定理 11.6 的算法解释）。\cite{b3,mat2020}
+
+\noindent\textbf{双向证明：}
+\paragraph{程序定义} 以等价形式 098修正后的严格不等式为准。从 $n=1$ 起依次计算 $q(n)$（用 $\operatorname{lcm}(a,b)=ab/\gcd(a,b)$）、$\pi(n)$（可用有限试除）、$l(n)$（取二进制位数减1）、$D_n,d_*(n)$ 与 $f_3(n)=(2n+3)!!/15$，若 $\pi(n)^2(d_*(n)l(n)-nD_n)\ge f_3(n)$ 则停机，否则 $n$ 增1。每一步均为有限整数运算，且没有实数近似比较。
+\paragraph{RH 推出判据} RH 下由等价形式 098，每一步严格不等式都成立，故程序永不进入停止分支。
+\paragraph{判据推出 RH} 若 RH 假，等价形式 098保证至少一个有限正整数反例。按枚举顺序该反例或更早反例必被访问，程序停机。因此永不停机蕴含 RH。
+\paragraph{文献与适用条件} III, §11.4；Matiyasevich 原论文 §4。这里只证明一个固定程序的逻辑等价，此等价关系不蕴含 RH 的可判定性；有限时间内未停机也不蕴含永久不停机。
+
+\backmatter
+\rhunchapter{判据分类与适用范围}
+本书各判据共享经典黎曼猜想这一逻辑对象。不同判据族之间可以共享无条件恒等式或经典定理，不能据编号数量推断证明方法的独立性。莫比乌斯函数的部分和、指数平滑和及加权平方可积性通过求和与梅林变换联系；Nyman--Beurling 判据、离散逼近与加权序列属于逼近论判据族；Weil 正性及其奇偶测试函数版本共享无条件的零点局部化引理。
+
+须区别经典黎曼猜想与相关命题：Cardon--Roberts 关于可判定性的论证另有零点单重性条件；固定次数 Jensen 多项式的最终双曲性并不蕴含全阶双曲性；Lindelöf 猜想是黎曼猜想的推论，其逆命题尚未确立；狄利克雷 $L$ 函数的广义黎曼猜想并非经典黎曼猜想。等价形式 096仅为逐零点的弱谱存在性命题；等价形式 099为整数指数方程组，等价形式 100为固定程序的停机性质，均不提供无条件解决黎曼猜想的算法。
+
+\rhunchapter{术语对照}
+\small
+\begin{longtable}{@{}p{.48\textwidth}p{.45\textwidth}@{}}
+\toprule
+\textbf{中文术语} & \textbf{英文原名或通用术语}\\
+\midrule
+\endhead
+黎曼猜想 & Riemann hypothesis\\
+非平凡零点 & nontrivial zero\\
+临界线；临界带 & critical line; critical strip\\
+整函数；实整函数 & entire function; real entire function\\
+Laguerre--Pólya 类 & Laguerre--Pólya class\\
+实根性（双曲性） & real-rootedness (hyperbolicity)\\
+素数计数函数 & prime-counting function\\
+切比雪夫函数 & Chebyshev functions\\
+对数积分 & logarithmic integral\\
+莫比乌斯函数 & Möbius function\\
+刘维尔函数 & Liouville function\\
+默滕斯函数 & Mertens function\\
+欧拉函数 & Euler's totient function\\
+欧拉–马歇罗尼常数 & Euler--Mascheroni constant\\
+无平方因子整数 & squarefree integer\\
+光滑数 & smooth number\\
+素数连乘数（素数阶乘） & primorial\\
+分圆多项式 & cyclotomic polynomial\\
+对数高度 & logarithmic height\\
+超丰数 & superabundant number\\
+特殊丰数 & extraordinary number\\
+左丰数；右丰数 & left abundant; right abundant\\
+极丰数 & extremely abundant number\\
+狄利克雷级数 & Dirichlet series\\
+狄利克雷 $\eta$ 函数 & Dirichlet eta function\\
+梅林变换 & Mellin transform\\
+傅里叶变换 & Fourier transform\\
+阿贝尔求和（Abel 求和） & Abel summation\\
+乘法卷积 & multiplicative convolution\\
+希尔伯特空间 & Hilbert space\\
+闭线性张成空间 & closed linear span\\
+完备性；稠密性 & completeness; density\\
+紧支撑光滑函数 & smooth compactly supported function\\
+半正定性 & positive semidefiniteness\\
+强回归性；普适性 & strong recurrence; universality\\
+自伴算子 & self-adjoint operator\\
+停机问题 & halting problem\\
+\bottomrule
+\end{longtable}
+\normalsize
+\rhunchapter{判据编号索引}
+下列等价形式按正文顺序编号，点击编号可跳转至相应条目。
+\par\medskip
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabular}{@{}*{5}{p{.182\textwidth}}@{}}
+\toprule
+\hyperref[rh:eq:1]{001}\dotfill\pageref{rh:eq:1} & \hyperref[rh:eq:2]{002}\dotfill\pageref{rh:eq:2} & \hyperref[rh:eq:3]{003}\dotfill\pageref{rh:eq:3} & \hyperref[rh:eq:4]{004}\dotfill\pageref{rh:eq:4} & \hyperref[rh:eq:5]{005}\dotfill\pageref{rh:eq:5}\\
+\hyperref[rh:eq:6]{006}\dotfill\pageref{rh:eq:6} & \hyperref[rh:eq:7]{007}\dotfill\pageref{rh:eq:7} & \hyperref[rh:eq:8]{008}\dotfill\pageref{rh:eq:8} & \hyperref[rh:eq:9]{009}\dotfill\pageref{rh:eq:9} & \hyperref[rh:eq:10]{010}\dotfill\pageref{rh:eq:10}\\
+\hyperref[rh:eq:11]{011}\dotfill\pageref{rh:eq:11} & \hyperref[rh:eq:57]{012}\dotfill\pageref{rh:eq:57} & \hyperref[rh:eq:98]{013}\dotfill\pageref{rh:eq:98} & \hyperref[rh:eq:99]{014}\dotfill\pageref{rh:eq:99} & \hyperref[rh:eq:100]{015}\dotfill\pageref{rh:eq:100}\\
+\hyperref[rh:eq:12]{016}\dotfill\pageref{rh:eq:12} & \hyperref[rh:eq:13]{017}\dotfill\pageref{rh:eq:13} & \hyperref[rh:eq:14]{018}\dotfill\pageref{rh:eq:14} & \hyperref[rh:eq:15]{019}\dotfill\pageref{rh:eq:15} & \hyperref[rh:eq:16]{020}\dotfill\pageref{rh:eq:16}\\
+\hyperref[rh:eq:17]{021}\dotfill\pageref{rh:eq:17} & \hyperref[rh:eq:18]{022}\dotfill\pageref{rh:eq:18} & \hyperref[rh:eq:19]{023}\dotfill\pageref{rh:eq:19} & \hyperref[rh:eq:20]{024}\dotfill\pageref{rh:eq:20} & \hyperref[rh:eq:21]{025}\dotfill\pageref{rh:eq:21}\\
+\hyperref[rh:eq:22]{026}\dotfill\pageref{rh:eq:22} & \hyperref[rh:eq:64]{027}\dotfill\pageref{rh:eq:64} & \hyperref[rh:eq:88]{028}\dotfill\pageref{rh:eq:88} & \hyperref[rh:eq:89]{029}\dotfill\pageref{rh:eq:89} & \hyperref[rh:eq:90]{030}\dotfill\pageref{rh:eq:90}\\
+\hyperref[rh:eq:91]{031}\dotfill\pageref{rh:eq:91} & \hyperref[rh:eq:92]{032}\dotfill\pageref{rh:eq:92} & \hyperref[rh:eq:93]{033}\dotfill\pageref{rh:eq:93} & \hyperref[rh:eq:97]{034}\dotfill\pageref{rh:eq:97} & \hyperref[rh:eq:23]{035}\dotfill\pageref{rh:eq:23}\\
+\hyperref[rh:eq:24]{036}\dotfill\pageref{rh:eq:24} & \hyperref[rh:eq:25]{037}\dotfill\pageref{rh:eq:25} & \hyperref[rh:eq:26]{038}\dotfill\pageref{rh:eq:26} & \hyperref[rh:eq:27]{039}\dotfill\pageref{rh:eq:27} & \hyperref[rh:eq:28]{040}\dotfill\pageref{rh:eq:28}\\
+\hyperref[rh:eq:29]{041}\dotfill\pageref{rh:eq:29} & \hyperref[rh:eq:30]{042}\dotfill\pageref{rh:eq:30} & \hyperref[rh:eq:31]{043}\dotfill\pageref{rh:eq:31} & \hyperref[rh:eq:32]{044}\dotfill\pageref{rh:eq:32} & \hyperref[rh:eq:94]{045}\dotfill\pageref{rh:eq:94}\\
+\hyperref[rh:eq:95]{046}\dotfill\pageref{rh:eq:95} & \hyperref[rh:eq:96]{047}\dotfill\pageref{rh:eq:96} & \hyperref[rh:eq:33]{048}\dotfill\pageref{rh:eq:33} & \hyperref[rh:eq:34]{049}\dotfill\pageref{rh:eq:34} & \hyperref[rh:eq:35]{050}\dotfill\pageref{rh:eq:35}\\
+\hyperref[rh:eq:36]{051}\dotfill\pageref{rh:eq:36} & \hyperref[rh:eq:37]{052}\dotfill\pageref{rh:eq:37} & \hyperref[rh:eq:38]{053}\dotfill\pageref{rh:eq:38} & \hyperref[rh:eq:51]{054}\dotfill\pageref{rh:eq:51} & \hyperref[rh:eq:68]{055}\dotfill\pageref{rh:eq:68}\\
+\hyperref[rh:eq:69]{056}\dotfill\pageref{rh:eq:69} & \hyperref[rh:eq:39]{057}\dotfill\pageref{rh:eq:39} & \hyperref[rh:eq:40]{058}\dotfill\pageref{rh:eq:40} & \hyperref[rh:eq:41]{059}\dotfill\pageref{rh:eq:41} & \hyperref[rh:eq:42]{060}\dotfill\pageref{rh:eq:42}\\
+\hyperref[rh:eq:43]{061}\dotfill\pageref{rh:eq:43} & \hyperref[rh:eq:44]{062}\dotfill\pageref{rh:eq:44} & \hyperref[rh:eq:45]{063}\dotfill\pageref{rh:eq:45} & \hyperref[rh:eq:46]{064}\dotfill\pageref{rh:eq:46} & \hyperref[rh:eq:47]{065}\dotfill\pageref{rh:eq:47}\\
+\hyperref[rh:eq:48]{066}\dotfill\pageref{rh:eq:48} & \hyperref[rh:eq:49]{067}\dotfill\pageref{rh:eq:49} & \hyperref[rh:eq:50]{068}\dotfill\pageref{rh:eq:50} & \hyperref[rh:eq:81]{069}\dotfill\pageref{rh:eq:81} & \hyperref[rh:eq:52]{070}\dotfill\pageref{rh:eq:52}\\
+\hyperref[rh:eq:53]{071}\dotfill\pageref{rh:eq:53} & \hyperref[rh:eq:67]{072}\dotfill\pageref{rh:eq:67} & \hyperref[rh:eq:70]{073}\dotfill\pageref{rh:eq:70} & \hyperref[rh:eq:71]{074}\dotfill\pageref{rh:eq:71} & \hyperref[rh:eq:54]{075}\dotfill\pageref{rh:eq:54}\\
+\hyperref[rh:eq:55]{076}\dotfill\pageref{rh:eq:55} & \hyperref[rh:eq:56]{077}\dotfill\pageref{rh:eq:56} & \hyperref[rh:eq:60]{078}\dotfill\pageref{rh:eq:60} & \hyperref[rh:eq:61]{079}\dotfill\pageref{rh:eq:61} & \hyperref[rh:eq:72]{080}\dotfill\pageref{rh:eq:72}\\
+\hyperref[rh:eq:73]{081}\dotfill\pageref{rh:eq:73} & \hyperref[rh:eq:74]{082}\dotfill\pageref{rh:eq:74} & \hyperref[rh:eq:75]{083}\dotfill\pageref{rh:eq:75} & \hyperref[rh:eq:62]{084}\dotfill\pageref{rh:eq:62} & \hyperref[rh:eq:76]{085}\dotfill\pageref{rh:eq:76}\\
+\hyperref[rh:eq:77]{086}\dotfill\pageref{rh:eq:77} & \hyperref[rh:eq:58]{087}\dotfill\pageref{rh:eq:58} & \hyperref[rh:eq:59]{088}\dotfill\pageref{rh:eq:59} & \hyperref[rh:eq:78]{089}\dotfill\pageref{rh:eq:78} & \hyperref[rh:eq:79]{090}\dotfill\pageref{rh:eq:79}\\
+\hyperref[rh:eq:80]{091}\dotfill\pageref{rh:eq:80} & \hyperref[rh:eq:63]{092}\dotfill\pageref{rh:eq:63} & \hyperref[rh:eq:66]{093}\dotfill\pageref{rh:eq:66} & \hyperref[rh:eq:87]{094}\dotfill\pageref{rh:eq:87} & \hyperref[rh:eq:65]{095}\dotfill\pageref{rh:eq:65}\\
+\hyperref[rh:eq:86]{096}\dotfill\pageref{rh:eq:86} & \hyperref[rh:eq:82]{097}\dotfill\pageref{rh:eq:82} & \hyperref[rh:eq:83]{098}\dotfill\pageref{rh:eq:83} & \hyperref[rh:eq:84]{099}\dotfill\pageref{rh:eq:84} & \hyperref[rh:eq:85]{100}\dotfill\pageref{rh:eq:85}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\cleardoublepage
+\begin{thebibliography}{99}
+\bibitem{b1} Kevin Broughan, \emph{Equivalents of the Riemann Hypothesis}, Vol. I: Arithmetic Equivalents, Cambridge University Press, 2017. DOI: 10.1017/9781108178228.
+\bibitem{b2} Kevin Broughan, \emph{Equivalents of the Riemann Hypothesis}, Vol. II: Analytic Equivalents, Cambridge University Press, 2017. DOI: 10.1017/9781108178266.
+\bibitem{b3} Kevin Broughan, \emph{Equivalents of the Riemann Hypothesis}, Vol. III: Further Steps towards Resolving the Riemann Hypothesis, Cambridge University Press, 2024. DOI: 10.1017/9781009384780.
+\bibitem{mat2020} Yuri Matiyasevich, The Riemann Hypothesis in computer science, \emph{Theoretical Computer Science} 807 (2020), 257--265, DOI: 10.1016/j.tcs.2019.07.028.
+\bibitem{nic2021} J.-L. Nicolas, Highly composite numbers and the Riemann hypothesis, \emph{Ramanujan J.} 57 (2022), 507--550 (online 2021). Theorem 1.1, Corollary 1.2, equations (1.10), (4.23)--(4.24).
+\bibitem{trudgian2015} T. S. Trudgian, A short extension of two of Spira's results, \emph{Journal of Mathematical Inequalities} 9 (2015), 795--798, DOI: 10.7153/jmi-09-65.
+\bibitem{volchkov1995} V. V. Volchkov, On an equality equivalent to the Riemann hypothesis, \emph{Ukrainian Mathematical Journal}, 1995. \url{https://umj.imath.kiev.ua/index.php/umj/article/view/5435}.
+\bibitem{speiser1934} A. Speiser, Geometrisches zur Riemannschen Zetafunktion, \emph{Math. Ann.} 110 (1934), 514--521.
+\bibitem{schoenfeld1976} L. Schoenfeld, Sharper bounds for the Chebyshev functions $\theta(x)$ and $\psi(x)$. II, \emph{Math. Comp.} 30 (1976), 337--360. DOI: 10.1090/S0025-5718-1976-0457374-X.
+\bibitem{nic1983} J.-L. Nicolas, Petites valeurs de la fonction d'Euler, \emph{J. Number Theory} 17 (1983), 375--388. DOI: 10.1016/0022-314X(83)90055-0.
+\bibitem{nic2012} J.-L. Nicolas, Small values of the Euler function and the Riemann hypothesis, \emph{Acta Arith.} 155 (2012), 311--321. DOI: 10.4064/AA155-3-7.
+\bibitem{nic2017} J.-L. Nicolas, Estimates of $\operatorname{li}(\theta(x))-\pi(x)$ and the Riemann Hypothesis, in \emph{Analytic Number Theory, Modular Forms and $q$-Hypergeometric Series}, Springer Proc. Math. Stat. 221 (2017), 587--610.
+\bibitem{robin1984} G. Robin, Grandes valeurs de la fonction somme des diviseurs et hypoth\`ese de Riemann, \emph{J. Math. Pures Appl.} 63 (1984), 187--213.
+\bibitem{lagarias2002} J. C. Lagarias, An elementary problem equivalent to the Riemann hypothesis, \emph{Amer. Math. Monthly} 109 (2002), 534--543. arXiv:math/0008177.
+\bibitem{bd2003} L. B\'aez-Duarte, A strengthening of the Nyman--Beurling criterion for the Riemann hypothesis, \emph{Atti Accad. Naz. Lincei Rend. Lincei Mat. Appl.} 14 (2003), 5--11. arXiv:math/0202141.
+\bibitem{li1997} X.-J. Li, The positivity of a sequence of numbers and the Riemann hypothesis, \emph{J. Number Theory} 65 (1997), 325--333.
+\bibitem{bsy1999} M. Balazard, E. Saias and M. Yor, Notes sur la fonction $\zeta$ de Riemann, 2, \emph{Adv. Math.} 143 (1999), 284--287. DOI: 10.1006/aima.1998.1797.
+\bibitem{hildebrand1984} A. Hildebrand, Integers free of large prime factors and the Riemann hypothesis, \emph{Mathematika} 31 (1984), 258--271.
+\bibitem{rodgers2020} B. Rodgers and T. Tao, The de Bruijn--Newman constant is non-negative, \emph{Forum Math. Pi} 8 (2020), e6. DOI: 10.1017/fmp.2020.6.
+\bibitem{bd2005seq} L. B\'aez-Duarte, A sequential Riesz-like criterion for the Riemann hypothesis, \emph{Int. J. Math. Math. Sci.} (2005), 3527--3537. DOI: 10.1155/IJMMS.2005.3527.
+\bibitem{bd2005conv} L. B\'aez-Duarte, M\"obius convolutions and the Riemann hypothesis, \emph{Int. J. Math. Math. Sci.} (2005), 3599--3608. DOI: 10.1155/IJMMS.2005.3599.
+\bibitem{bagchi2006} B. Bagchi, On Nyman, Beurling and Baez-Duarte's Hilbert space reformulation of the Riemann hypothesis, \emph{Proc. Indian Acad. Sci. Math. Sci.} 116 (2006), no. 2. arXiv:math/0607733.
+\bibitem{habsieger2007} L. Habsieger, On the Nyman--Beurling criterion for the Riemann hypothesis, \emph{Funct. Approx. Comment. Math.} 37 (2007), 187--201 (online 2008). DOI: 10.7169/facm/1229618750.
+\bibitem{cns2011} G. Caveney, J.-L. Nicolas and J. Sondow, Robin's theorem, primes, and a new elementary reformulation of the Riemann hypothesis, \emph{Integers} 11 (2011), A33.
+\bibitem{bt2015} K. A. Broughan and T. S. Trudgian, Robin's inequality for 11-free integers, \emph{Integers} 15 (2015), A12.
+\bibitem{sbm2012} S. K. Sekatskii, S. Beltraminelli and D. Merlini, On equalities involving integrals of the logarithm of the Riemann zeta-function and equivalent to the Riemann hypothesis, \emph{Ukrainian Math. J.} 64 (2012), 247--261. \url{https://umj.imath.kiev.ua/index.php/umj/article/view/2568}.
+\end{thebibliography}
+\end{document}

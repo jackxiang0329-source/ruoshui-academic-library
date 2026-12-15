@@ -1,0 +1,201 @@
+% 第九批，第39章；原稿第118页第21.2节。
+\chapter{两个端点的去平滑与靠近一的零点误差}
+\label{ch:desmooth-rigorous}
+
+\begin{auditnote}
+本章独立证明源稿第118页式(77)--(78)
+中的精确差分权重、短区间误差和零点核差。
+条件式只涉及已给定的平滑显式公式及两端的
+一致误差 $E$；后者必须另外从第21.1节
+真实移线估计导出，不能由本章反向获得。
+\end{auditnote}
+
+\section{短区间差分算子}
+固定 $y\ge2$、$0<h\le1/2$，
+置 $u=(1+h)y$。对一个函数 $F$ 定义
+\begin{equation}\label{eq:desmooth-D}
+ \mathcal D_hF:=
+ \frac{yu}{u-y}\bigl(F(u)-F(y)\bigr).
+\end{equation}
+这是一个在 $y,u$ 处求值的数，
+并非传统微分算子。
+记
+$\psi_\chi(y)=\sum_{n\le y}\Lambda(n)\chi(n)$
+与 $A_\chi(v)=S_\chi(v)/v$。
+
+\begin{lemma}[每个整数的精确差分权重]\label{lem:desmooth-integer}
+对任何 $n\ge1$，$\mathcal D_h$ 作用于
+$\mathbf1_{\{n\le v\}}(1/n-1/v)$
+所得的权重为
+\[
+ w_{y,u}(n)=
+ \begin{cases}
+ 1,&n\le y,\\
+ \displaystyle\frac{yu}{u-y}
+          \left(\frac1n-\frac1u\right),
+       &y<n\le u,\\
+ 0,&n>u.
+ \end{cases}
+\]
+对于 $y<n\le u$，
+$0\le w_{y,u}(n)\le1$。
+\end{lemma}
+\begin{proof}
+$n\le y$ 时，
+$\frac{yu}{u-y}[(1/n-1/u)-(1/n-1/y)]
+=\frac{yu}{u-y}(1/y-1/u)=1$。
+若 $y<n\le u$，只有端点 $u$
+包含该整数，得到第二式。
+又
+$0\le 1/n-1/u\le1/y-1/u$，
+故该权重介于 $0$ 与 $1$。
+剩余整数不进入两端和。
+\end{proof}
+
+\begin{proposition}[去平滑的算术短区间误差]\label{prop:desmooth-arith}
+对所有 Dirichlet 特征 $\chi$ 有
+\begin{equation}\label{eq:arith-desmooth}
+ \left|\mathcal D_hA_\chi-\psi_\chi(y)\right|
+ \le(hy+1)\log(2y).
+\end{equation}
+\end{proposition}
+\begin{proof}
+引理 \ref{lem:desmooth-integer}
+表明二者之差是
+$y<n\le u$ 的加权和，
+每个权重模长至多 $1$。
+由于 $u\le3y/2<2y$，
+$|\Lambda(n)\chi(n)|\le\log n\le\log(2y)$。
+区间 $(y,u]$ 包含至多
+$\lfloor u\rfloor-\lfloor y\rfloor
+\le u-y+1=hy+1$ 个整数，
+得 \eqref{eq:arith-desmooth}。
+\end{proof}
+
+\section{零点核的分母消失}
+令 $\rho\in\mathbb C$ 满足
+$0<\Re\rho\le1$、$\rho\ne1$；
+定义
+\[
+ F_\rho(v)=\frac{v^{\rho-1}}{\rho(\rho-1)}.
+\]
+它是平滑显式公式除以 $v$ 后
+每一零点对应的核。
+
+\begin{lemma}[没有 $1/|\rho-1|$ 损失]\label{lem:desmooth-zero}
+对上述 $\rho$ 与 $0<h\le1/2$，有
+\begin{equation}\label{eq:zero-desmooth}
+ \left|\mathcal D_h F_\rho
+  -\frac{y^\rho}{\rho}\right|
+ \le2h\,y^{\Re\rho}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+令 $t=1+h$，写
+\[
+ H_\rho(t)=
+ \frac{t^{\rho-1}-1}{\rho-1}
+ +(t^{-1}-1).
+\]
+由于 $\rho\ne1$，这些表达式有意义，
+而直接求导给出
+$H_\rho'(t)=(t^\rho-1)/t^2$。
+对 $1\le t\le1+h$，
+\[
+ |t^\rho-1|
+ =\left|\int_1^t \rho v^{\rho-1}\,dv\right|
+ \le|\rho|(t-1),
+\]
+因为 $\Re\rho\le1$。
+故 $|H_\rho(1+h)|\le|\rho|h^2/2$。
+从差分定义严格计算
+\[
+ \mathcal D_h F_\rho-\frac{y^\rho}{\rho}
+ =\frac{(1+h)y^\rho}{\rho h}H_\rho(1+h).
+\]
+因此左侧至多
+$\frac{1+h}{2}h\,y^{\Re\rho}
+\le \frac34 h\,y^{\Re\rho}
+\le2h\,y^{\Re\rho}$。
+这里 $1/|\rho-1|$ 已通过
+$H_\rho$ 的\emph{积分表示}消掉，
+所以不因零点靠近 $1$ 而放大。
+\end{proof}
+
+\section{主项与两端平滑误差}
+\begin{lemma}[主特征对数主项差分]\label{lem:principal-desmooth}
+取 $B(v)=\log v-1$。则
+\[
+ \mathcal D_h B=\frac{y(1+h)}h\log(1+h),
+ \qquad
+ \left|\mathcal D_hB-y\right|\le hy.
+\]
+常数函数 $K_\chi$ 满足
+$\mathcal D_h K_\chi=0$。
+\end{lemma}
+\begin{proof}
+首式直接代入定义。
+对 $0<h\le1/2$，
+$h/(1+h)\le\log(1+h)\le h$。
+故
+$y\le\mathcal D_hB\le y(1+h)$，
+即得误差界；常数函数的端点差为零。
+\end{proof}
+
+\begin{theorem}[从平滑显式公式到非平滑式：条件式]\label{thm:desmooth-explicit}
+令 $\mathcal Z_\chi$ 是不同零点构成的有限集合（另记重数 $m_\rho$），
+其中每个零点满足
+$0<\Re\rho<1$。假定在
+$v=y,u$ 两端已验证
+\begin{equation}\label{eq:desmooth-input}
+ \left|\frac{S_\chi(v)}v-K_\chi
+ -\mathbf1_{\chi=\chi_0}(\log v-1)
+ +\sum_{\rho\in\mathcal Z_\chi}
+    \frac{m_\rho v^{\rho-1}}{\rho(\rho-1)}
+ \right|\le E
+\end{equation}
+且 $E\ge0$ 对两个端点一致。
+则
+\begin{equation}\label{eq:desmooth-final}
+ \left|
+ \psi_\chi(y)-\mathbf1_{\chi=\chi_0}y
+ +\sum_{\rho\in\mathcal Z_\chi}
+   \frac{m_\rho y^\rho}{\rho}
+ \right|
+ \le
+ \frac{3yE}{h}
+ +2h\sum_{\rho\in\mathcal Z_\chi}
+     m_\rho y^{\Re\rho}
+ +hy+(hy+1)\log(2y).
+\end{equation}
+\end{theorem}
+\begin{proof}
+对 \eqref{eq:desmooth-input}
+两端之差施加 $\mathcal D_h$，
+由其系数 $yu/(u-y)=y(1+h)/h$，
+绝对误差增加至多
+$2y(1+h)E/h\le3yE/h$。
+$K_\chi$ 的差分为零，
+主特征的对数项由引理
+\ref{lem:principal-desmooth} 给出主项 $y$
+以及至多 $hy$ 的误差；
+每个零点项由引理
+\ref{lem:desmooth-zero} 给出
+$y^\rho/\rho$ 以及不超过
+$2h y^{\Re\rho}$ 的误差。
+最后用命题 \ref{prop:desmooth-arith}
+将 $\mathcal D_h(S_\chi(v)/v)$
+替换为 $\psi_\chi(y)$，
+其差至多 $(hy+1)\log(2y)$。
+三角不等式完成证明。
+\end{proof}
+
+\begin{remark}[式(78)的确切依赖]
+原稿第118页式(78)使用更宽松的
+$4yE/h$、$20hy\sum m_\rho y^{\Re\rho-1}$
+和 $4(hy+1)\log(2y)$。
+本章给出的 \eqref{eq:desmooth-final}
+在相同输入下更直接，
+但绝不证明源稿式(76)
+所要求的两端统一误差 $E$。
+\end{remark}

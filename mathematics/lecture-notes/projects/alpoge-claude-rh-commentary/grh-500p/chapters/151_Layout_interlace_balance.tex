@@ -1,0 +1,20 @@
+\chapter{实际布局的块坐标、交错与平衡量公式}
+\label{ch:layout-interlace-151}
+对照 IntegralMultipleNormLowerBound.lean 的 Layout、parL、parR、lamT、sgT、wG、LayoutGapBounds、LamTFormula、Use_interlace、BalanceFormula。设 $K,m\ge1,s\ge0$，$k=2K,d=2s+2,N=k+md=n+1$，记 $w_j=e_j-K-(2j+1)(s+1)$。
+源间隙为 $e_j-b_j\ge s+2$、$b_{j+1}-e_j\ge s+2$，故 $e_{j+1}-e_j\ge2s+4$，$w_{j+1}-w_j\ge2$。累加得 $e_j-e_i\ge(j-i)(2s+4)$。
+\section{坐标的显式展开}
+写 $C_i=U_i-K+i+1$（$0\le i<k$），$h$ 为任意整数。直接代入 Euclidean 除法 $i=k+jd+r,0\le r<d$，得到左权
+$\lambda_i=C_i+K-h$（$i<k$），$\lambda_{k+jd+r}=-w_j+K-h$。
+右权 $\nu_i$ 在 $i+1<k$ 时为 $v_i-h+i+1$；当 $i+1=k+jd$ 时为 $-b_j-h+k+jd$；当 $i+1=k+jd+r,1\le r<d$ 时为 $-w_j+K-h$。
+柱内由 $U_{i+1}+1\le v_i\le U_i$ 得 $\lambda_{i+1}\le\nu_i\le\lambda_i$；块内两端相同，自动交错。
+首个交界 $i=k-1$ 的上界来自 $-b_0\le U_{k-1}$，下界来自 $e_0-b_0\ge s+2$。
+后续交界 $i=k+jd-1,j\ge1$ 的上界等价 $b_j-e_{j-1}\ge s+1$，下界等价 $e_j-b_j\ge s+1$，均由源严格间隙保证。于是全部交错，左权反单调。
+\section{平衡量}
+逐坐标计算 $\nu_i-\lambda_{i+1}$：柱内为 $v_i-U_{i+1}-1$；块交界为 $e_j-b_j-(s+1)$；块内为0。故
+\[
+ B_0=\sum_{i=0}^{k-2}(v_i-U_{i+1}-1)+
+ \sum_{j=0}^{m-1}(e_j-b_j-(s+1)).
+\]
+后和非负且不超过 $\eta$，因为 $\sum_j(e_j-b_j)\le e_{m-1}-b_0\le\eta$（中间 $b_{j+1}-e_j$ 非负）。移位 $h$ 完全抵消。由第145章 $\deg Z=\lambda_0-B_0$。
+源 GapSumTelescoping 同样由尾部 $\sum_{i>b}(\lambda_i-\lambda_{i+1})=\lambda_{b+1}-\lambda_n$ 得出，不要求额外交错。
+本章对真实源布局的整数坐标证明，不假定实际谱表示已构造。

@@ -1,0 +1,124 @@
+% 第二十三批：固定原 Lean 40e56bab026552e089d7afcfeff08d2defb9c005
+% PNTBAsmB.lean Git blob 71b3322363ac160465ac29560f1e86f7b1a3a953
+\chapter{远模数例外零的单字符剔除及三角预算}
+\label{ch:pnt-far-exceptional-character}
+\begin{auditnote}
+本章对照原始 \texttt{PNTBAsmB.lean} 的
+\texttt{excI}, \texttt{excT}, \texttt{sum\_excI\_le},
+\texttt{sum\_excW\_le}, \texttt{excT\_sub\_le} 与
+\texttt{one\_char}，独立证明有限集合上的代数及分析估计。
+所用 \texttt{IsExcPair} 的存在性、零点分布及平滑显式公式
+\texttt{ExplicitS} 均为外部输入；本章不声称完成 GRH。
+\end{auditnote}
+\section{单个例外字符的指示函数}
+令 $\mathcal X_M$ 为模 $M$ 的复 Dirichlet 字符有限集。
+例外选择 $e$ 或为空，或为 $(\chi_*,\beta_*)$。定义
+\[
+ I_e(\chi)=\begin{cases}1&e=(\chi_*,\beta_*),\ \chi=\chi_*;\\0&\text{其他},\end{cases}
+\quad
+ E_e(\chi;y)=\begin{cases}y^{\beta_*}/\beta_*&e=(\chi_*,\beta_*),\ \chi=\chi_*;\\0&\text{其他}.\end{cases}
+\]
+并设 $w_e(\chi,\rho)=1$ 当且仅当
+$e=(\chi_*,\beta_*)$、$\chi=\chi_*$、$\rho=\beta_*$；
+其余为零。这里 $\rho=\beta_*$ 表示复数 $\rho$ 等于实数嵌入。
+于是
+\[
+ 0\le I_e(\chi)\le1,\qquad
+ \sum_{\chi\in\mathcal X_M}I_e(\chi)\le1,\qquad
+ 0\le w_e(\chi,\rho)\le1.
+\]
+\begin{proof}
+若 $e$ 为空，每项为零。若 $e$ 非空，
+仅 $\chi=\chi_*$ 一项非零，且值为一。上述三个结论均由有限求和
+及指示函数定义直接得出。
+\end{proof}
+\begin{lemma}[被删去零点的权重]\label{lem:exc-weight-89}
+若 $y\ge1$，$Z$ 是互异复数的有限集合，且每个
+$\rho\in Z$ 满足 $\Re\rho<1$，则
+\[
+ \sum_{\rho\in Z}w_e(\chi,\rho)y^{\Re\rho-1}
+ \le I_e(\chi).
+\]
+\end{lemma}
+\begin{proof}
+仅当 $\chi=\chi_*$ 时左边可能非零；此时仅
+$\rho=\beta_*$ 一项可能非零。若该点不属于 $Z$，左边为零；
+若属于，则左边等于 $y^{\beta_*-1}\le1$，
+因为 $y\ge1$、$\beta_*<1$。这里 $Z$ 是集合而非多重集，
+故单个例外点只出现一次；真实零点重数另由 $m(\rho)$ 记录。
+\end{proof}
+\section{例外主项与有限零集的误差}
+\begin{lemma}[例外零缺席的定量代价]\label{lem:exc-omission-89}
+设 $M\ge3$、$y\ge1$、$T\ge0$、$\kappa>0$，
+且非空例外对满足
+\[
+ L(\beta_*,\chi_*)=0,\quad
+ \Im\beta_*=0,\quad
+ \frac12\le\beta_*<1.
+\]
+假设 $Z$ 包含每个满足
+$L(\rho,\chi)=0$、$\Re\rho\ge1-\kappa/2$、
+$|\Im\rho|\le T$ 的零点（只按位置记录）。
+则
+\[
+ \left|E_e(\chi;y)-
+ \sum_{\rho\in Z}w_e(\chi,\rho)\frac{y^\rho}{\rho}\right|
+ \le 2I_e(\chi)y^{1-\kappa/2}.
+\]
+\end{lemma}
+\begin{proof}
+空例外或 $\chi\ne\chi_*$ 时两端左式为零。
+在 $\chi=\chi_*$ 时，若 $\beta_*\in Z$，两个复数主项相同，
+左式为零。若 $\beta_*\notin Z$，由于 $\beta_*$ 是实零、
+$T\ge0$ 且所有满足阈值的零点都在 $Z$，必有
+$\beta_*<1-\kappa/2$。由 $\beta_*\ge1/2$ 与 $y\ge1$，
+\[
+ \left|\frac{y^{\beta_*}}{\beta_*}\right|
+ \le2y^{\beta_*}\le2y^{1-\kappa/2}.
+\]
+这也解释了为什么不能无条件假设例外零一定落入截断零集。
+\end{proof}
+\section{带重数零点的单字符装配}
+\begin{lemma}[远模数单字符三角预算]\label{lem:one-char-89}
+设 $Z$ 中每个零点满足 $\Re\rho\ge1/2$，重数
+$m(\rho)\in\mathbb N$ 且 $m(\rho)\ge1$。
+假设上述例外对、覆盖及参数条件成立，并且
+\[
+ \left|\psi_\chi(y)-\mathbf1_{\chi=1}y+
+ \sum_{\rho\in Z}m(\rho)\frac{y^\rho}{\rho}\right|\le R,
+ \qquad R\ge0.
+\]
+则对 $\mathrm{mainPsi}_e(\chi;y)
+ =\mathbf1_{\chi=1}y-E_e(\chi;y)$ 有
+\[
+ \begin{aligned}
+ |\psi_\chi(y)-\mathrm{mainPsi}_e(\chi;y)|
+ &\le R+2y\sum_{\rho\in Z}
+ \bigl(m(\rho)-w_e(\chi,\rho)\bigr)y^{\Re\rho-1}\\
+ &\quad+2I_e(\chi)y^{1-\kappa/2}.
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+将差写成三个部分：假设中由 $R$ 控制的余项、
+$-\sum_{\rho\in Z}(m(\rho)-w_e(\chi,\rho))y^\rho/\rho$，
+以及 $E_e(\chi;y)-\sum_{\rho\in Z}w_e(\chi,\rho)y^\rho/\rho$。
+三角不等式控制总范数。由于
+$0\le w_e(\chi,\rho)\le1\le m(\rho)$，
+系数 $m(\rho)-w_e(\chi,\rho)$ 非负；又由
+$|\rho|\ge|\Re\rho|\ge1/2$ 及 $y>0$，
+\[
+ \left|\frac{y^\rho}{\rho}\right|
+ =\frac{y^{\Re\rho}}{|\rho|}
+ \le2y\,y^{\Re\rho-1}.
+\]
+逐项相加，并应用引理 \ref{lem:exc-omission-89} 即得。
+\end{proof}
+\section{严格边界与后续接口}
+本章没有证明 $R$ 的来源；它来自更深的平滑/去平滑显式公式。
+此外，原 Lean 的 \texttt{excT\_sub\_le} 使用
+\texttt{IsExcPair} 的精确类型来取得 $\beta_*$ 下界和零点性，
+本文只将证明实际用到的假设明写。对非本原字符、零点定义
+\texttt{exLF} 与 \texttt{IsLZero} 的等价、以及有限零集构造
+仍需在上游证明中独立核验。本章是条件式数学叶证明，
+不是 Lean kernel replay。

@@ -1,0 +1,212 @@
+% 第十九批第75章：真实 ZFRDirichletOf 六输入合并，精确处理不同字符与同字符两类唯一性。
+\chapter{六项零域输入合成狄利克雷例外零唯一性：严格重证 \texorpdfstring{\texttt{ZFRDirichletOf}}{ZFRDirichletOf}}
+\label{ch:zfr-dirichlet-six-assembly}
+
+\begin{auditnote}
+本章逐式对应固定 Lean
+\texttt{NoZeroComplexOf.lean}
+的六个抽象接口与
+\texttt{ExceptionalZeroBounds/ZFRDirichletOf.lean}
+第54--108行。真实
+\texttt{ZFRDirichletOf}
+类型为
+\[
+ \texttt{ZF.ZeroFreeRegion}\to\texttt{TrivZeros}
+ \to\texttt{NoZeroComplex}\to\texttt{RealLargeT}
+ \to\texttt{RealSmallT}\to\texttt{TwoReal}
+ \to\texttt{ZFRDirichlet}.
+\]
+我们完整证明的是\emph{这条组合蕴涵}；
+六项的更深解析证明仍需另行追溯。
+\end{auditnote}
+
+\section{区域与零点定义}
+对任意 $q\ge1$、$c>0$ 和
+$s=\sigma+it$，定义
+\[
+ \mathcal R(c,q)=
+ \left\{s:
+ \sigma\ge1-\frac{c}
+ {\log(q(|t|+2))}\right\}.
+\]
+分母严格正，因为
+$q(|t|+2)\ge2$。
+若 $\chi$ 为模 $q$ 的字符，
+称 $(\chi,s)$ 是
+\emph{非假极点零对}，
+是指 $L(s,\chi)=0$，
+且排除主字符在 $s=1$
+的特殊项；这正是
+\texttt{IsLZero} 的条件
+$(\chi\ne1\ \lor\ s\ne1)$。
+
+对 $0<c\le c'$，
+由于分母为正，
+\begin{equation}\label{eq:zfr-mono}
+ \mathcal R(c,q)\subseteq
+ \mathcal R(c',q).
+\end{equation}
+这是合成多项零域定理时
+必须保留的方向：区域宽度
+随常数增大而增大，
+不能倒置。
+
+\section{六项输入的数学形式}
+假设存在正数
+$c_\zeta,c_N,c_L,c_S,c_2$
+及 $\Delta>0$，
+对应下列已知定理：
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \texttt{ZF.ZeroFreeRegion}：
+Riemann $\zeta$ 在相应
+$c_\zeta$ 经典窄零域无零
+（主字符的极点另行消去）。
+\item \texttt{TrivZeros}：
+若主字符 $L(s,\chi_0)=0$、
+$\Re s>0$、$s\ne1$，
+则 $\zeta(s)=0$。
+\item \texttt{NoZeroComplex}：
+若 $\chi^2\ne1$，
+则 $L(s,\chi)$ 在
+$\mathcal R(c_N,q)$ 无零。
+\item \texttt{RealLargeT}：
+若 $\chi^2=1$、$\chi\ne1$，
+且 $|t|\ge
+ \Delta/\log(q(|t|+2))$，
+则 $L(s,\chi)$ 在
+$\mathcal R(c_L,q)$ 无零。
+\item \texttt{RealSmallT}：
+在 $\mathcal R(c_S,q)$ 中，
+同一个非主二次字符
+的所有零点，如果各自满足
+$|t|<\Delta/\log(q(|t|+2))$，
+则它们的虚部为零、是单零，
+而且两个零点必相等。
+\item \texttt{TwoReal}：
+两个\emph{不同}的非主二次字符
+在 $\mathcal R(c_2,q)$
+不可能同时具有实零。
+\end{enumerate}
+这些定理是原源码
+\texttt{NoZeroComplex.lean}
+的真实上游；
+将它们写成外部输入，
+不等于此前已证明全部六项。
+
+\section{统一见证常数}
+定义
+\begin{equation}\label{eq:zfr-common-c}
+ c_*=\min\{c_\zeta,c_N,c_L,
+             c_S,c_2,1/2\}>0.
+\end{equation}
+每个常数在选取模数、字符和
+零点之前固定。由
+\eqref{eq:zfr-mono}，
+$\mathcal R(c_*,q)$
+包含于上述所有相关区域。
+此外对 $s\in\mathcal R(c_*,q)$，
+因 $\log(q(|t|+2))\ge\log2$，
+\[
+ \Re s\ge1-\frac{1/2}{\log2}>0.
+\]
+这里仅需已知
+$\log2>1/2$ 的初等估计。
+这一正实部门槛是将主字符零
+转成 $\zeta$ 零的必备条件。
+
+\begin{theorem}[所有窄区域零点是同一个简单实二次零]
+\label{thm:zfr-unique-paper}
+在本章六项输入下，
+对任意模数 $q\ge1$，
+若 $\mathcal R(c_*,q)$
+含有一个合法零对
+$(\chi,s)$，则
+\[
+ \chi^2=1,\qquad
+ \chi\ne1,\qquad
+ \Im s=0,\qquad
+ L'(s,\chi)\ne0.
+\]
+并且若另一个零对
+$(\chi',s')$ 也位于
+$\mathcal R(c_*,q)$，
+则
+\[
+ \chi'=\chi,\qquad s'=s.
+\]
+\end{theorem}
+\begin{proof}
+固定第一个零对。
+若 $\chi=1$，
+\texttt{IsLZero} 迫使
+$s\ne1$；上述正实部保证
+$\Re s>0$。
+由输入(ii)，$\zeta(s)=0$。
+由 $\mathcal R(c_*,q)$
+的区域包含及
+$q\ge1$ 得
+\[
+ \Re s
+ \ge1-\frac{c_\zeta}
+         {\log(q(|t|+2))}
+ \ge1-\frac{c_\zeta}
+         {\log(|t|+2)}.
+\]
+故输入(i)矛盾，
+因此 $\chi\ne1$。
+
+若 $\chi^2\ne1$，
+由区域包含于
+$\mathcal R(c_N,q)$
+和输入(iii)矛盾。
+所以 $\chi^2=1$。
+又若
+$|t|\ge\Delta/\log(q(|t|+2))$，
+由输入(iv)矛盾。
+故
+\[
+ |t|<\frac{\Delta}
+ {\log(q(|t|+2))}.
+\]
+在输入(v)中两次取同一零点
+$s=s'$，得到
+$\Im s=0$ 及 $L'(s,\chi)\ne0$。
+这证明零点实且简单。
+
+再令 $(\chi',s')$ 为第二零对。
+相同的步骤使
+$\chi'^2=1$、$\chi'\ne1$、
+$\Im s'=0$、$L'(s',\chi')\ne0$，
+且其高度同样满足小高度条件。
+如果 $\chi'\ne\chi$，
+把 $s,s'$ 视为实零，
+由 $\mathcal R(c_*,q)
+ \subseteq\mathcal R(c_2,q)$
+与输入(vi)矛盾。
+因此 $\chi'=\chi$。
+最后对同一个二次字符应用
+输入(v)的两个小高度零点
+唯一性，得到 $s'=s$。
+定理证毕。
+\end{proof}
+
+\section{与第73章的接口关系和当前缺口}
+第
+\ref{thm:DH-final-B3} 章使用的
+\texttt{DHF.region\_gap}
+正是将本定理的唯一性
+进一步转写成
+$1-\Re\rho\ge c_Z/(2\log(MT))$
+的结论。
+本章已补上
+\texttt{ZFRDirichletOf} 的
+\emph{有限逻辑合成}，
+但独立证明输入
+\texttt{NoZeroComplex}、
+\texttt{RealLargeT}、
+\texttt{RealSmallT}、
+\texttt{TwoReal}
+仍须逐数学估计进行。
+因此不能据此宣称
+\texttt{zFRDirichlet} 整条
+上游依赖均已纸面重构。

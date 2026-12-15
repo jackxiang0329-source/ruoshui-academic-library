@@ -1,0 +1,338 @@
+% !TeX program = xelatex
+% 广义黎曼猜想中文重构：第1—18章重建版及原第19—708章统一入口。
+\documentclass[UTF8,12pt,a4paper,oneside,fontset=none]{ctexbook}
+\usepackage{fontspec}
+\usepackage[a4paper,left=26mm,right=24mm,top=27mm,bottom=26mm,headheight=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,tabularx,longtable,enumitem,microtype}
+\usepackage{tikz,graphicx,xcolor,hyperref,fancyhdr,eso-pic}
+\usetikzlibrary{calc}
+
+\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{DejaVu Serif}}
+\IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{\setsansfont{DejaVu Sans}}
+\IfFileExists{/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc}{%
+\setCJKmainfont[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont=NotoSerifCJK-Bold.ttc,BoldFeatures={FontIndex=2},ItalicFont=NotoSerifCJK-Regular.ttc,ItalicFeatures={FontIndex=2},SlantedFont=NotoSerifCJK-Regular.ttc,SlantedFeatures={FontIndex=2}]{NotoSerifCJK-Regular.ttc}
+\setCJKsansfont[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont=NotoSansCJK-Bold.ttc,BoldFeatures={FontIndex=2}]{NotoSansCJK-Regular.ttc}
+}{%
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+}
+
+\definecolor{ink}{HTML}{243542}
+\definecolor{deep}{HTML}{152F3A}
+\definecolor{teal}{HTML}{25535A}
+\definecolor{gold}{HTML}{BE965B}
+\definecolor{muted}{HTML}{62727A}
+\definecolor{soft}{HTML}{E9F2F1}
+\definecolor{paper}{HTML}{FAF9F5}
+\hypersetup{
+  unicode=true,colorlinks=true,
+  linkcolor=teal,urlcolor=teal,citecolor=teal,
+  pdftitle={广义黎曼猜想严格证明重构·统一合稿工作稿},
+  pdfauthor={三千弱水杂谈}
+}
+\ctexset{
+  chapter={format=\huge\bfseries\color{deep},beforeskip=0pt,afterskip=15pt},
+  section={format=\Large\bfseries\color{teal}},
+  subsection={format=\large\bfseries\color{teal}}
+}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.8pt}
+\linespread{1.20}
+\emergencystretch=3em
+\allowdisplaybreaks[2]
+\setlist[enumerate]{itemsep=4pt,topsep=6pt}
+\numberwithin{equation}{chapter}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\renewcommand{\proofname}{证明}
+\newenvironment{auditnote}
+ {\begin{quote}\small\color{teal}\noindent\textbf{核验边界：}\ }
+ {\end{quote}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}广义黎曼猜想 · 严格证明重构}
+\fancyhead[R]{\small\color{muted}统一合稿：解析估计与算术窗口}
+\fancyfoot[L]{\small\color{muted}三千弱水杂谈}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\AddToShipoutPictureBG{%
+  \AtPageCenter{\makebox(0,0){%
+  \rotatebox{46}{\textcolor{gray!12}{\fontsize{31}{38}\selectfont 三千弱水杂谈}}}}}
+
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[deep] (current page.south west) rectangle (current page.north east);
+  \fill[teal,opacity=.50]
+    ([xshift=112mm]current page.south west) rectangle
+    (current page.north east);
+  \draw[gold,line width=.8pt]
+    ([xshift=23mm,yshift=-23mm]current page.north west) rectangle
+    ([xshift=-23mm,yshift=23mm]current page.south east);
+  \draw[gold,line width=1.15pt]
+    ([xshift=37mm,yshift=-62mm]current page.north west) --
+    ([xshift=62mm,yshift=-62mm]current page.north west);
+  \begin{scope}[shift={([xshift=29mm,yshift=38mm]current page.south west)}]
+    \draw[white!30,line width=.4pt] (0,0) grid[xstep=17mm,ystep=10mm] (144mm,51mm);
+    \draw[white!65,->] (0,11mm)--(151mm,11mm);
+    \draw[white!65,->] (73mm,0)--(73mm,56mm);
+    \draw[white!75,dashed] (140mm,0)--(140mm,51mm);
+    \draw[gold,line width=1.2pt] (107mm,0)--(107mm,51mm);
+    \node[below,text=white!85] at (73mm,11mm){$\scriptscriptstyle 0$};
+    \node[below,text=gold] at (107mm,11mm){$\scriptscriptstyle \frac12$};
+    \node[below,text=white!85] at (140mm,11mm){$\scriptscriptstyle 1$};
+    \node[right,text=white!85] at (147mm,11mm){$\operatorname{Re}s$};
+  \end{scope}
+\end{tikzpicture}
+\vspace*{64mm}
+{\noindent\hspace*{25mm}\begin{minipage}{.79\textwidth}
+  {\color{white}\fontsize{27}{39}\selectfont\bfseries 广义黎曼猜想}\\[7mm]
+  {\color{white}\fontsize{25}{34}\selectfont\bfseries 严格证明重构}\\[18mm]
+  {\color{gold}\rule{30mm}{.9pt}}\\[7mm]
+  {\color{white!85}\Large 统一合稿：解析估计与算术窗口}\\[9mm]
+  {\color{white!70}\normalsize 中文 XeLaTeX 数学重构 · 研究工作稿}
+\end{minipage}}
+\vfill
+{\noindent\hspace*{25mm}{\color{gold}\large 三千弱水杂谈}\par
+\vspace{5mm}\hspace*{25mm}{\color{white!70}二〇二六年十一月 · v0.120}\par}
+\vspace*{9mm}
+\end{titlepage}
+
+\frontmatter
+\chapter*{编者说明}
+本卷现采用统一主稿入口，编号第一至第七百零八章。第一至十八章是由于准确历史原件未找到而重新编写的基础总论，已通过独立编译；不是原七十四页稿的复原。第十九至第七百零八章保持原编号，逐章回填已核验的有效证明，原历史版本可由 Git 提交追溯。全书数学去重、传递依赖核验与整本编译仍待完成，不宣称已经定稿。
+各批均坚持把独立纸面证明、正确引用的经典定理、依赖外部已发表结果的条件式命题及尚未证明的关键环节分开标示。
+第十三批首次对照社区保存的 Alpöge--Claude Lean 原始提交（40e56bab026552e089d7afcfeff08d2defb9c005），核对零密度、强化 Deuring--Heilbronn 与素数定理的部分真实 Lean 声明及直接依赖；除本批已定位的小范围 S1 级别源码追踪外，之前多数章节仍为仅据 PDF 的 S0 级重构。迄今未完成逐语义 S2 或重新编译 S3，具体固定文件及哈希见同工程的 Lean 源码审计清单。任何关于广义黎曼猜想已经独立证明完毕的断言，都不来自这份局部工作稿。
+\tableofcontents
+
+\mainmatter
+\input{chapters/01_18_rebuilt}
+\input{chapters/19_local_parameters}
+\input{chapters/20_frobenius_compatibility}
+\input{chapters/21_satake_global_matching}
+\input{chapters/22_dependency_audit}
+\input{chapters/23_padic_sparse_twists}
+\input{chapters/24_common_square_window}
+\input{chapters/25_budget_rounding}
+\input{chapters/26_h2_recovery}
+\input{chapters/27_odd_parity_split}
+\input{chapters/28_total_budget_and_audit}
+\input{chapters/29_conductor_budget}
+\input{chapters/30_auxiliary_prime_pair}
+\input{chapters/31_odd_minus_global}
+\input{chapters/32_odd_plus_exceptional}
+\input{chapters/33_square_threehalf_transport}
+\input{chapters/34_jacobi_continuum}
+\input{chapters/35_zero_density_injection}
+\input{chapters/36_ap_exceptional_main}
+\input{chapters/37_two_stage_smooth_G}
+\input{chapters/38_perron_residues}
+\input{chapters/39_desmoothing}
+\input{chapters/40_exceptional_zero_weights}
+\input{chapters/41_abel_relative_ap}
+\input{chapters/42_avoid_zeros}
+\input{chapters/43_local_logderivative}
+\input{chapters/44_safe_contour_bounds}
+\input{chapters/45_contour_error}
+\input{chapters/46_far_modulus_budget}
+\input{chapters/47_near_far_glue}
+\input{chapters/48_separated_density_weight}
+\input{chapters/49_dh_eta_recovery}
+\input{chapters/50_zero_sum_bridge}
+\input{chapters/51_siegel_gap_ineffective}
+\input{chapters/52_gram_mobius}
+\input{chapters/53_periodic_gram}
+\input{chapters/54_two_zero_detectors}
+\input{chapters/55_reconstruct_log_density}
+\input{chapters/56_two_real_exclusion}
+\input{chapters/57_lean_density_audit}
+\input{chapters/58_lean_dh_source_audit}
+\input{chapters/59_lean_detector_parameters}
+\input{chapters/60_turan_complete_finite_proof}
+\input{chapters/61_dh_positive_dominant}
+\input{chapters/62_lean_dh_local_regular}
+\input{chapters/63_lean_dh_inequality_interface}
+\input{chapters/64_dh_hyperbola_400}
+\input{chapters/65_DHPrime_complete_assembly}
+\input{chapters/66_Jensen_landau_zero_count}
+\input{chapters/67_LandauLocal_full_72}
+\input{chapters/68_DHLocal_complete_source_math}
+\input{chapters/69_DHIneqF_multiset_full}
+\input{chapters/70_DH_finish_type_B3_constants}
+\input{chapters/71_DH_turan_near_far_finite}
+\input{chapters/72_DH_NormUSum_core2_complete}
+\input{chapters/73_DH_final_B3_assembly}
+\input{chapters/74_ExcBoundOf_siegel_derivative}
+\input{chapters/75_ZFRDirichlet_six_input}
+\input{chapters/76_ZeroSum_density_normalization}
+\input{chapters/77_ZeroSum_parity_multiplicity}
+\input{chapters/78_ZeroSum_outer_exceptional_weight}
+\input{chapters/79_ZeroSum_level_exponential}
+\input{chapters/80_ZeroSum_core_complete_levels}
+\input{chapters/81_PsiRelA_near_range}
+\input{chapters/82_PNTGlue_two_ranges}
+\input{chapters/83_Abel_log_psi_to_prime}
+\input{chapters/84_pi_core_relative_error}
+\input{chapters/85_PNTSharp_Lean_exact}
+\input{chapters/86_PNTPiA_orthogonality_primepowers}
+\input{chapters/87_PNTBAsm_far_weight_budget}
+\input{chapters/88_PNTBAsmA_num_main}
+\input{chapters/89_PNTBAsmB_exceptional_character}
+\input{chapters/90_PNTExplPick_finite_avoidance}
+\input{chapters/91_PNTExplBox_local_to_global}
+\input{chapters/92_PNTExplLocL_growth_landau}
+\input{chapters/93_PNTExplRectF_analytic_residues}
+\input{chapters/94_PNTExplMain_explicitS_assembly}
+\input{chapters/95_PNTExplLF_growth_inverse_right}
+\input{chapters/96_PNTExplLF_nonvanishing_line_one}
+\input{chapters/97_PNTExplLoc_multiplicity_landau}
+\input{chapters/98_PerronChi_fourier_mellin}
+\input{chapters/99_ZeroDetectionSecond_exact}
+\input{chapters/100_ZeroDetectionFirst_double_cutoff}
+\input{chapters/101_PNTDensBlock_exact_absorption}
+\input{chapters/102_PNTDens_counts_assembly}
+\input{chapters/103_ZFR_local_positivity}
+\input{chapters/104_ZFR_complex_large_height}
+\input{chapters/105_ZFR_small_two_real}
+\input{chapters/106_ZFR_zeta_assembly}
+\input{chapters/107_Siegel_Bq_taylor_key}
+\input{chapters/108_Siegel_two_branches}
+\input{chapters/109_LDerivNearOne_excBound}
+\input{chapters/110_LogDerivRegionChi_exceptional}
+\input{chapters/111_SmoothChi_GzPNT_contour}
+\input{chapters/112_PsiChiBound_desmoothing}
+\input{chapters/113_SiegelWalfisz_char_AP}
+\input{chapters/114_PNTEOf_near_range}
+\input{chapters/115_DH_ZeroSum_interface}
+\input{chapters/116_PNTFinal_relative_assembly}
+\input{chapters/117_Jacobi_population_active_zero}
+\input{chapters/118_Jacobi_cross_exception}
+\input{chapters/119_Jacobi_mean_square}
+\input{chapters/120_PrimePair_CRT_GFiniteSplit}
+\input{chapters/121_BoxCount_varying_conductors}
+\input{chapters/122_BoxTail_logderivative_kernel}
+\input{chapters/123_BoxTail_contour_absorption}
+\input{chapters/124_TwPrimitive_conductor}
+\input{chapters/125_PrimePair_six_twists}
+\input{chapters/126_ThinIntegral_smoothing}
+\input{chapters/127_Ray_norm_congruence}
+\input{chapters/128_Ray_exception_gap}
+\input{chapters/129_Ray_PNT_interval_reduction}
+\input{chapters/130_Exponential_prime_selection}
+\input{chapters/131_Reciprocal_short_interval}
+\input{chapters/132_Polynomial_prime_bound_signs}
+\input{chapters/133_Ray_TZ_specialization}
+\input{chapters/134_Ray_exception_normalization}
+\input{chapters/135_Ray_interval_final}
+\input{chapters/136_Jacobi_common_cutoff}
+\input{chapters/137_Jacobi_tail_window}
+\input{chapters/138_PrimePair_continuous_window}
+\input{chapters/139_Separated_packing_integer_count}
+\input{chapters/140_Gaussian_layer_cake}
+\input{chapters/141_Fock_Parseval}
+\input{chapters/142_Weighted_block_Fourier_jets}
+\input{chapters/143_Moduli_norm_index_budget}
+\input{chapters/144_Weighted_integral_real_characters}
+\input{chapters/145_Interlace_integer_separation}
+\input{chapters/146_Hook_row_factorial}
+\input{chapters/147_Hook_top_thin_bounds}
+\input{chapters/148_Mean_log_norm_twist}
+\input{chapters/149_PropZi_assembly}
+\input{chapters/150_PropZii_iii_tail}
+\input{chapters/151_Layout_interlace_balance}
+\input{chapters/152_Layout_partition_degree}
+\input{chapters/153_Layout_special_positions_columns}
+\input{chapters/154_Separant_integral_norm}
+\input{chapters/155_PropU_explicit_hook}
+\input{chapters/156_Exterior_Gram_explicit_slopes}
+\input{chapters/157_164_integrality_theta_weil_spectral}
+\input{chapters/165_172_local_weil_adelic_theta}
+\input{chapters/173_180_dyadic_global_weil_theta}
+\input{chapters/181_188_heisenberg_metaplectic_theta}
+\input{chapters/189_196_siegel_reduction_density}
+\input{chapters/197_204_gram_fibres_orbits_tamagawa}
+\input{chapters/205_212_null_gram_density_boundary_audit}
+\input{chapters/213_220_mass_normalization_prime_choice}
+\input{chapters/221_228_cyclotomic_exclusions_residual_irreducibility}
+\input{chapters/229_236_good_label_mass_terminal_dependencies}
+\input{chapters/237_244_level_projectors_root_exchange_bad_share}
+\input{chapters/245_252_green_series_definite_trace_tame_labels}
+\input{chapters/253_260_artin_kummer_depthzero_residual}
+\input{chapters/261_268_restricted_llc_residual_admissibility}
+\input{chapters/269_276_triple_guards_theta_nonvan_geometry}
+\input{chapters/277_284_rallis_bump_lefschetz_trace_limit}
+\input{chapters/285_292_seed_congruence_closure_unfolding}
+\input{chapters/293_300_divisor_corners_densegen_weight_towers}
+\input{chapters/301_308_divisor_key_lie_spectrum_countgen}
+\input{chapters/309_316_hodge_tate_cocharacter_plancherel_level_count}
+\input{chapters/317_324_weight_families_lattice_cover_bk_compat}
+\input{chapters/325_332_bk_period_integrality_link_comparison}
+\input{chapters/333_340_bk_height_etale_lattice_frobenius_section}
+\input{chapters/341_348_bk_coefficient_descent_common_lattice_seed}
+\input{chapters/349_356_bk_valuation_points_fixflat_disc_invariant_lift}
+\input{chapters/357_364_bk_topbasis_disc_division_initial_beta}
+\input{chapters/365_372_bk_rational_columns_wseed_hodge_operator}
+\input{chapters/373_380_witt_gauss_semistable_log_period_assembly}
+\input{chapters/381_388_kummer_regular_prism_lattice_oe_descent}
+\input{chapters/389_396_ax_sen_tate_fontaine_acris_comparison}
+\input{chapters/397_404_acris_injection_fundamental_sequence_inertia}
+\input{chapters/405_412_fontaine_theta_log_unit_period_foundations}
+\input{chapters/413_420_fontaine_core_sections_phi_surjectivity_derham_span}
+\input{chapters/421_428_geoone_flags_pack_htrich_realization}
+\input{chapters/429_436_etale_core_ht_matrix_spectral_extraction}
+\input{chapters/437_444_htbij_rank_diagonal_cup_retract}
+\input{chapters/445_452_ht_injection_lifts_period_pairing}
+\input{chapters/453_460_rees_chern_residue_jump_transport}
+\input{chapters/461_468_filtered_residue_trace_jump_weights}
+\input{chapters/469_476_trace_dvr_ht_symbols_tate_conjugation}
+\input{chapters/477_484_ax_cyclotomic_filtered_comparison}
+\input{chapters/485_492_derham_span_etale_duality_diagonal}
+\input{chapters/493_500_gysin_trace_projective_etside}
+\input{chapters/501_508_geometric_components_relative_hodge_kill}
+\input{chapters/509_516_cover_descent_relative_dlog_terminal_audit}
+\input{chapters/517_524_stable_siegel_weil_euler_theta}
+\input{chapters/525_532_local_density_equal_rank_correction}
+\input{chapters/533_540_sharp_counts_lambda_global_assembly}
+\input{chapters/541_548_arithmetic_counts_simultaneous_window}
+\input{chapters/549_556_prime_pairs_selmer_supply_corgk}
+\input{chapters/557_564_analytic_bad_sets_selmer_landau_window}
+\input{chapters/565_572_zero_detection_landau_pole_kernels}
+\input{chapters/573_580_mellin_regularization_topg_links}
+\input{chapters/581_588_character_balance_size_division_links}
+\input{chapters/589_596_size_terms_strong_trace_lattice_rounding}
+\input{chapters/597_604_frame_trace_ideal_twists_fourier}
+\input{chapters/605_612_ramification_compression_hn_valuations}
+\input{chapters/613_620_frame_corank_hn_slope_bessel}
+\input{chapters/621_628_lattice_supermod_hn_polygon_twist}
+\input{chapters/629_636_minkowski_place_gram_bessel_joins}
+\input{chapters/637_644_height_gram_image_column_dictionary}
+\input{chapters/645_652_equivariant_columns_poincare_l2}
+\input{chapters/653_660_double_coset_complex_bessel_unfold}
+\input{chapters/661_668_measurable_representatives_bessel_interface}
+\input{chapters/669_676_adelic_topology_strict_fundamental_domains}
+\input{chapters/677_684_multiplicity_tau_compact_columns_weighted_unfold}
+\input{chapters/685_692_weighted_unfold_multiplicity_sections}
+\input{chapters/693_700_finite_levi_cayley_unipotent_lattice}
+\input{chapters/701_708_integral_approximation_local_wu_decay}
+
+\backmatter
+\chapter*{来源与后续核验}
+\addcontentsline{toc}{chapter}{来源与后续核验}
+\begin{enumerate}
+ \item 用户提供《广义黎曼猜想证明（未简化 2000 页）》，第四批参考第 103、125--147、260--283、314--319、1227 节，第五批参考第 69--70、82--85 页；第六批复核第 67、69--70 页式 (10) 与上同调分支，并对照文末「一页主链进度」；第七批核对第14、47、55、56节（第94--97、191--192、213--218页）；第八批核对第14.1、14.2及第21节（第94--96、117--119页）的 Jacobi 均方、零密度及增长模数素数估计。第九至十批详细对照第21节第117--120页的 Perron 公式、去平滑、避零矩形与远近模数拼接；第十一批再核第34.3节（第156、177页）、第42节（第178、326页）及第122节（第398--400页）的零密度、三次对数损失与 Siegel 常数有效性。第十二批核对第34.1--34.3节（第153--156页）及第42.1--42.4节（第175--178页），完整展开 Gram 检测、固定模数分隔零密度与两不同实特征近一零的互斥。
+ \item 用户提供《狄利克雷 $L$ 函数与临界线》，仅以其深青色封面、中文宋体、淡色水印、数学公式与定理层级为版式参考；不能把其中概述当作深层定理证明。
+ \item 经典引用待按正式书目逐项补齐版本、页码与归一化：Satake 球形同构、Flath 限制张量积分解、$\mathrm{GL}_n$ 强重数一性、Čebotarev 密度定理、Brauer--Nesbitt 唯一性、适用的 Galois 实现与局部整体相容定理。
+ \item 第十三至二十批均直接读取固定 Lean 原源码并记录 blob SHA：此前的零密度、\texttt{DHIneqF}、终端 $B=3$、\texttt{ExcBoundOf}、\texttt{ZFRDirichletOf}、\texttt{ZeroSum} 等数学归约继续保留严格外部输入；第二十批将近模数 \texttt{PsiRelA}、\texttt{GlueOf}、\texttt{abel\_core}、\texttt{pi\_core} 及 \texttt{SharpenS} 的精确系数和阈值展开成中文可审计证明。\texttt{PsiRelB} 的 \texttt{num\_main} 和 \texttt{ExplicitS} 的深层 Perron/避零矩形仍待逐数学证明义务核对，不能用当前章节数代表 GRH 完成度。本工程尚未完成全量逐行语义映射、原档独立哈希、Lean 编译及 kernel replay；但截至2026年11月23日，其他独立研究者已公开报告原 Alpöge--Claude Lean 版本的完整模块编译、公理审计、kernel replay及额外独立检查器核验通过。那些外部核验不等于本中文稿已逐式完成。
+\end{enumerate}
+\end{document}

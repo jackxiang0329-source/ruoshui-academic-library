@@ -1,0 +1,124 @@
+% 第四批，第19章；独立章文件，由 main.tex 调用。
+\chapter{局部 Weil--Deligne 参数与零深度迹读数}
+\label{ch:local-wd}
+\begin{auditnote}
+本章重构所附 2178 页原稿的第 125--130、133--137 节（约第 406--432 页）所需的局部参数逻辑。文内直接证明未分歧情形、正规诱导的迹公式与单值算子的不可恢复性；涉及局部 Langlands 对应、全局到局部比较的断言均标示精确附加前提，不据此宣称全部局部匹配无条件完成。
+\end{auditnote}
+
+\section{符号及 Frobenius 正规化}
+令 $F$ 为残余域 $k_F$ 大小为 $q$ 的非阿基米德局部域，$W_F$ 为 Weil 群，$I_F\triangleleft W_F$ 为惯性子群。本文取几何 Frobenius 的一个提升 $\varphi\in W_F$，规定
+\[
+ |\varphi|_F=q^{-1},\qquad |u|_F=1\quad(u\in I_F).
+\]
+若在某一条经典局部对应中改用算术 Frobenius，则所有在此基础上写出的 Satake 参数须同步取逆；不能只更改符号而保持迹公式不变。
+
+\begin{definition}[Weil--Deligne 表示]
+特征零系数域 $\Omega$ 上一个 $n$ 维 Weil--Deligne 表示是一对 $(r,N)$，其中
+$r:W_F\rightarrow\mathrm{GL}_{\Omega}(V)$ 的惯性像有限，$N\in\mathrm{End}_{\Omega}(V)$ 幂零，满足
+\begin{equation}\label{eq:wd-relation}
+ r(w)Nr(w)^{-1}=|w|_F\,N\qquad(w\in W_F).
+\end{equation}
+以下所说「Frobenius 半单化」保留 $N$，仅按照局部对应的规定将 $r$ 的 Frobenius 作用半单化；它不是抹掉 $N$ 的操作。
+\end{definition}
+
+\begin{lemma}[未分歧 Frobenius 的全部幂迹]\label{lem:unram-traces}
+设 $(r,0)$ 为未分歧且 Frobenius 半单的 $n$ 维参数。若
+$r(\varphi)$ 的特征值按重数记作 $\alpha_1,\ldots,\alpha_n\in\overline\Omega^\times$，则对每个 $m\geq1$，
+\[
+ \operatorname{tr}\bigl(r(\varphi)^m\bigr)=\sum_{i=1}^n\alpha_i^m,\qquad
+ \det\bigl(1-Tr(\varphi)\bigr)=\prod_{i=1}^n(1-\alpha_iT).
+\]
+特别地，全部未分歧 Euler 数据由同一组 $\alpha_i$ 给出。
+\end{lemma}
+\begin{proof}
+将 $\Omega$ 扩大至分裂域。在该域上 $r(\varphi)$ 可对角化，任意整数幂及行列式均逐对角元计算。结果是对原域有意义的多项式恒等式，故下降到 $\Omega$。论证没有使用任何关于分歧处 $N$ 的信息。
+\end{proof}
+
+\begin{remark}
+对于真实自守表示，$\{\alpha_i\}$ 须来自选定的未分歧 Satake 归一化。上一个线性代数引理并不创造 Satake 参数，更不能由一个迹值推出全部 $n$ 个参数。
+\end{remark}
+
+\section{温和正规诱导的循环矩阵}
+
+取未分歧扩张 $E/F$，次数为 $d\geq1$。记 $W_E\triangleleft W_F$，商由 $\varphi$ 的像生成，阶为 $d$。设 $\vartheta:W_E\rightarrow\Omega^\times$ 为一维光滑字符。假设 $\Omega$ 足够大以容纳惯性特征值。
+
+\begin{definition}[正规性]
+在 $I_E=I_F$ 上写 $\vartheta_j(u)=\vartheta(\varphi^{-j}u\varphi^j)$，$0\leq j<d$。称 $\vartheta$ 在此扩张上正规，若 $\vartheta_j$ 两两不同。若 $\vartheta$ 为温和字符，这等价于相应残余域字符的 Frobenius 轨道恰有长度 $d$。
+\end{definition}
+
+\begin{proposition}[循环模型与迹]\label{prop:induced-cyclic}
+令 $R=\operatorname{Ind}_{W_E}^{W_F}\vartheta$，且 $\alpha=\vartheta(\varphi^d)$. 存在 $R$ 的一组基，使
+\[
+ R(\varphi)=
+ \begin{pmatrix}
+ 0&0&\cdots&0&\alpha\\
+ 1&0&\cdots&0&0\\
+ 0&1&\ddots&0&0\\
+ \vdots&&\ddots&0&0\\
+ 0&0&\cdots&1&0
+ \end{pmatrix},
+ \qquad R(u)=\mathrm{diag}(\vartheta_0(u),\ldots,\vartheta_{d-1}(u))
+ \quad(u\in I_F).
+\]
+于是
+\begin{align}
+ \det(X-R(\varphi))&=X^d-\alpha,\label{eq:cyc-char}\\
+ \operatorname{tr}\bigl(R(\varphi)^m\bigr)&=
+ \begin{cases}0,&d\nmid m,\\d\,\alpha^{m/d},&d\mid m.\end{cases}\label{eq:cyc-trace}
+\end{align}
+若 $\vartheta$ 正规，则 $R$ 不可约。
+\end{proposition}
+\begin{proof}
+在诱导表示中按余类 $W_E,\varphi W_E,\ldots,\varphi^{d-1}W_E$ 选择标准基。左乘 $\varphi$ 顺次移位，在第 $d$ 次回到初始余类时累积的标量是 $\vartheta(\varphi^d)=\alpha$，得到所示伴随矩阵。惯性正规性给出相应的对角作用。
+
+矩阵 $R(\varphi)^m$ 在 $d\nmid m$ 时把每条基线移至不同的基线，因此对角元全部为零；在 $m=de$ 时它等于 $\alpha^e I_d$。这同时证明 \eqref{eq:cyc-trace}。由基向量依次形成循环基，行列式直接为 $X^d-\alpha$。
+
+最后设 $0\neq U\subseteq R$ 为 $W_F$-不变子空间。正规性说明惯性在各基线上作用的字符两两不同，因此 $U$ 是其中某些基线之直和。Frobenius 循环置换这些线，非空的 Frobenius 稳定子集必为全部，故 $U=R$。
+\end{proof}
+
+\begin{remark}[不允许的推断]
+式 \eqref{eq:cyc-trace} 是一个已给诱导表示的迹公式，并不证明任意零深超尖表示都对应这样的参数。要把一项有限群 Green 标签读成 $\vartheta$，仍需要有限类型分类及归一化的局部 Langlands 对应；对一般分歧处，不能仅以球形 Satake 公式代替这一步。
+\end{remark}
+
+\section{为什么单靠迹不能恢复单值算子}
+
+\begin{proposition}[同一幂迹、不同单值算子]\label{prop:monodromy-counterexample}
+存在两个不相同的二维 Weil--Deligne 表示，它们的惯性作用相同、Frobenius 半单矩阵相同，因而所有 Frobenius 幂迹相同，但是单值算子不同。
+\end{proposition}
+\begin{proof}
+取 $V=\Omega^2$，使惯性平凡且
+\[
+ r(\varphi)=\begin{pmatrix}1&0\\0&q^{-1}\end{pmatrix},\qquad
+ N_0=0,\qquad N_1=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
+\]
+由于
+$r(\varphi)N_1r(\varphi)^{-1}=q^{-1}N_1=|\varphi|_F N_1$，
+惯性上的关系也成立，所以 $(r,N_0)$ 与 $(r,N_1)$ 都满足 \eqref{eq:wd-relation}。二者 Frobenius 幂迹均为 $1+q^{-m}$，但 $\operatorname{rank}N_0=0$ 而 $\operatorname{rank}N_1=1$，故参数不同。
+\end{proof}
+
+这一反例说明：即使已证明所有未分歧 Frobenius 幂迹相合，仍不能未经额外论证就断言完整 Weil--Deligne 参数（包括 $N$）相合。尤其在文稿所需的多重段分类中，不能由半单特征多项式反推出段长度。标准局部 Langlands 理论确实提供含 $N$ 的完整参数，但其使用条件和归一化必须独立陈列。
+
+\section{真正允许使用的局部整体比较}
+设 $E$ 为 CM 数域，$\Pi$ 是 $\mathrm{GL}_n(\mathbb A_E)$ 上的正则代数尖自守表示，并满足指定的极化及无穷位符号条件。令 $\ell$ 为系数素数，$\iota:\overline{\mathbb Q}_{\ell}\simeq\mathbb C$ 为域同构。下式是需要借助已发表局部整体相容定理的\emph{输入}：
+\begin{equation}\label{eq:local-global-input}
+ \iota\,\mathrm{WD}\!\left(
+ r_{\ell,\iota}(\Pi)|_{G_{E_v}}\right)^{F\text{-ss}}
+ \ \simeq\
+ \mathrm{rec}_{E_v}\!\left(
+ \Pi_v\otimes |\det|_{E_v}^{(1-n)/2}\right),
+ \qquad v\nmid\ell .
+\end{equation}
+它不是从引理 \ref{lem:unram-traces} 推出的结论。特别注意三个边界：其一，$\Pi$ 必须是满足定理假设的\emph{同一个}经典表示；其二，在某些已发表定理中只证明 $F$-半单化的版本；其三，$v\mid\ell$ 的晶体性、潜在半稳定性与 Hodge--Tate 权比较属于另一套定理，不能由 \eqref{eq:local-global-input} 越界得到。
+
+\begin{proposition}[局部读数的唯一性：条件式]\label{prop:local-read-conditional}
+若同一经典 $\Pi$ 已经构成，且其限制张量积分解
+$\Pi\simeq\bigotimes'_v\Pi_v$ 与源码局部读法的非零交织定义相容，则每个局部不可约读法 $\sigma_v$ 只可能同构于 $\Pi_v$。在 \eqref{eq:local-global-input} 的适用范围内，所有这些读法给出相同的 Frobenius 半单 Weil--Deligne 参数。
+\end{proposition}
+\begin{proof}
+取限制张量积中 $v$ 以外的非零张量因子空间 $M$，局部群在 $M$ 上平凡。若
+$T:\sigma_v\to \Pi_v\otimes M$ 是非零局部交织，选取 $x$ 使 $T(x)\neq0$，再取线性泛函 $\lambda\in M^*$ 使
+$(1\otimes\lambda)T(x)\neq0$。复合映射是两个光滑不可约局部表示之间的非零交织；由 Schur 引理它是同构。此时应用 \eqref{eq:local-global-input} 即得第二项。这里不证明限制张量积分解的原模型识别，也不把 Schur 引理误当成该识别的替代。
+\end{proof}
+
+\section{本章证明状态}
+已独立写出的部分为：未分歧线性代数公式 \eqref{eq:cyc-char}--\eqref{eq:cyc-trace}、正规性下的诱导不可约性、单值算子反例，以及\emph{给定同一全球模型}后的局部读法唯一性。仍需逐项核查：经典自守模型的实现、局部对应的归一化、分歧处的 $F$-半单比较、系数素数处的比较。上述清单不能用「原源码通过类型检查」四字替代。

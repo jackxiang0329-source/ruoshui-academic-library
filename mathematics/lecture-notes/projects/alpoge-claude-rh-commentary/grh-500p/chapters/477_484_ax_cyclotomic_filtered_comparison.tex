@@ -1,0 +1,260 @@
+% Batch 79: Ax approximation, cyclotomic estimates and filtered comparison.
+\chapter{Hasse 导数与有限轨道降阶}
+\label{ch:ax-hasse-477}
+固定 IwasawaDecomposition/BoundedOrbitHasNearbyFixedPoint.lean
+及 ExistsRootNormSubPowLe.lean。
+设 $\Omega=\overline{\mathbb Q}_\ell$，带扩张的非 Archimedean 范数，
+$H$ 为其绝对 Galois 群的子群。给 $x\in\Omega$，
+其轨道 $T=Hx$ 有限，因为包含于最小多项式的根集。
+假定 $|gx-x|\le r$ 对所有 $g\in H$ 成立，故 $r\ge0$。
+设 $N=|T|$，$f(X)=\prod_{z\in T}(X-z)$。
+群作用置换 $T$，故 $f$ 的系数固定。
+若 $2^k<N\le2^{k+1}$，令 $q=N-2^k$，
+取 Hasse 导数 $P=D^{[q]}f$，即 $f(x+X)$ 的
+第 $q$ 个 Taylor 系数定义 $D^{[q]}f(x)$。
+于是 $\deg P=2^k$，首项系数 $\binom Nq\ne0$。
+由于 $f(x+X)=\prod_{z\in T}(X+x-z)$，
+第 $q$ 次系数由 $N-q$ 个差值的有限乘积求和，
+超度量不等式给 $|P(x)|\le r^{2^k}$。
+对任意正次数多项式 $P$，由代数闭域根分解，
+选距 $x$ 最近的根 $b$，则
+$|\operatorname{lc}(P)||b-x|^{\deg P}\le|P(x)|$，
+包括重根情形（根按重数计）。
+对正整数 $N$ 与 $0\le q\le N$，
+Legendre 公式给
+$v_\ell\binom Nq=\sum_{j\ge1}(\lfloor N/\ell^j\rfloor
+-\lfloor q/\ell^j\rfloor-\lfloor(N-q)/\ell^j\rfloor)$。
+每项至多1，且 $\ell^j>N$ 时为0，故
+$\ell^{v_\ell\binom Nq}\le N$。
+因此 $N|\binom Nq|\ge1$。
+合并得 $|b-x|^{2^k}\le 2^{k+1}r^{2^k}$，
+即 $|b-x|\le L_k r$，其中 $L_k=2^{(k+1)/2^k}$。
+$P$ 的系数也固定，故 $Hb$ 位于 $P$ 根集，大小至多 $2^k$。
+又 $gb-b=g(b-x)+(gx-x)+(x-b)$，
+由等距性及超度量不等式，$|gb-b|\le L_kr$。
+此为 ax\_step 的实际降阶；不要求 $H$ 正规或闭。
+
+\chapter{统一 Ax 常数及完备化固定域}
+\label{ch:ax-completion-478}
+定义 $C_k=2^{4-(2k+4)/2^k}$。
+直接计算 $C_0=1$、$C_{k+1}=C_k L_k$，
+故 $1\le C_k\le16$。
+归纳证明轨道大小至多 $2^k$ 时存在固定元素 $y$
+使 $|x-y|\le C_k r$。
+$k=0$ 轨道仅含 $x$，取 $y=x$。
+若实际轨道大小至多 $2^k$，直接用归纳；
+否则第477章给 $b$，其轨道大小至多 $2^k$，
+且扰动界为 $L_kr$。归纳得 $|b-y|\le C_k L_kr$，
+超度量不等式得 $|x-y|\le C_{k+1}r$。
+取 $k$ 足够大便得统一常数16，而不是轨道次数乘积界。
+这恢复 ax\_lemma 的核心。
+固定 AxSenTateComplexPadicFixedClosure.lean。
+设 $x\in C_\ell$ 被 $H$ 固定，$\varepsilon>0$。
+若 Ax 界常数 $C=16$，令 $\delta=\varepsilon/(2C+2)$。
+由代数闭包在完备化中稠密，取 $a\in\Omega$，
+$|x-a|<\delta$。Galois 等距且固定 $x$，
+$|ga-a|\le2\delta$。Ax 引理给 $H$ 固定的 $y\in\Omega$，
+$|a-y|\le2C\delta$。
+故 $|x-y|<(2C+1)\delta<\varepsilon$。
+反向包含由固定集是连续映射等值集的交、故闭。
+因此 $(C_\ell)^H=\overline{\Omega^H}$（在 $C_\ell$ 中闭包）。
+CLTateInvariantsFiniteExtensionMem.lean 对 $H=GK(K)$
+用无限 Galois 对应得 $\Omega^H=K$，
+而有限扩张 $K$ 是 $\mathbb Q_\ell$ 上有限维完备空间，
+其等距像闭，故 $(C_\ell)^{GK(K)}=K$。
+不可把无限扩张的固定域直接去掉闭包。
+本章使用标准 p-adic 范数等距、完备性和 Galois 对应，
+不是新的关于 GRH 的结论。
+
+\chapter{Cyclotomic 一致范数及系数无抵消}
+\label{ch:cyc-coeff-479}
+固定 NormSubOnePowTotient.lean。
+设 $z$ 为 $\ell^n$ 阶本原根，$n\ge1$，
+$e=\varphi(\ell^n)$，$\pi=z-1$。
+根的范数为1；由 $z^a-1=(z-1)\sum_{j=0}^{a-1}z^j$
+得 $|z^a-1|\le|z-1|$，$a=0$ 也成立。
+任意两本原根互为整数幂，故其到1的距离相同。
+由 $\Phi_{\ell^n}(1)=\ell$ 及本原根乘积分解得
+$|\pi|^e=|\ell|=\ell^{-1}$。
+令 $Q(X)=\sum_{i<e}b_i X^i\in\mathbb Q_\ell[X]$。
+若两非零项 $b_i\pi^i,b_j\pi^j$ 范数相同，
+写 $|b_i|=\ell^{-v_\ell(b_i)}=|\pi|^{e v_\ell(b_i)}$，
+得 $e(v_\ell(b_i)-v_\ell(b_j))=j-i$。
+由于 $0\le i,j<e$，只可能 $i=j$。
+故非零项范数互异，超度量等号给
+$|Q(\pi)|=\max_{i<e}|b_i\pi^i|$；
+零多项式另行成立。于是
+$|\ell|\,|b_i|\le|Q(\pi)|$ 对所有 $i$ 成立。
+对任意 $\deg P<e$，令 $Q(X)=P(X+1)$，
+则 $Q(\pi)=P(z)$，且 $P(X)=Q(X-1)$。
+逆平移系数是各 $b_i$ 乘整数二项式系数及符号之和，
+范数不超过 $\max_i|b_i|$，故
+\[
+ |\ell|\,|[X^j]P|\le|P(z)|.
+\]
+这恢复 coeff\_bound\_unif 与 coeff\_bound。
+统一常数不随 $n$ 增长，且并未先用 cyclotomic 扩张次数
+等于 $e$ 来证明范数等式；乘积公式只需本原根的多项式恒等式。
+
+\chapter{塔的常数项投影、稳定性及扩张次数}
+\label{ch:cyc-projection-480}
+固定 NormSubOnePowTotient.lean 的 normalised\_trace\_bound
+与 EqZeroOfTateTwistInvariantFiniteExtension.lean。
+令 $z$ 为 $\ell^{n+m}$ 阶本原根，$n\ge1$，
+$M=\ell^m$，$w=z^M$，$F=\mathbb Q_\ell(w)$。
+每个 $a_i\in F$ 可表示为 $p_i(w)$，
+其中 $\deg p_i<e=\varphi(\ell^n)$：
+先用代数元素生成的域等于生成的代数，
+再除以首一 cyclotomic 多项式取余。
+这不预设该多项式在 $\mathbb Q_\ell$ 不可约。
+令 $P(X)=\sum_{i=0}^{M-1}X^i p_i(X^M)$，
+其次数小于 $Me=\varphi(\ell^{n+m})$，
+且 $P(z)=\sum_i a_i z^i$。
+指数的模 $M$ 余数区分各 $p_i$，故
+$[X^{jM}]P=[X^j]p_0$。
+第479章给 $|\ell|\,|[X^j]p_0|\le|P(z)|$；
+由 $|w|=1$ 及超度量不等式得
+\[
+ |\ell|\,|a_0|\le\left|\sum_{i<M}a_i z^i\right|.
+\]
+这是源码所谓 normalized trace bound 的实际系数证明。
+若有次数小于 $M$ 的最小多项式关系，
+其非零常数项（因为 $z\ne0$）违反此界；
+故 $[F(z):F]\ge M$，又 $z^M=w$ 给反向界，
+于是等于 $M$。此时常数项投影确为归一化域迹：
+全部根为 $z\xi$，$\xi^M=1$，对 $0<i<M$
+有 $\sum_{\xi^M=1}\xi^i=0$，故迹为 $Ma_0$。
+定义 $V$ 为 $F$ 上非 $M$ 整除幂 $z^k$ 的张成空间。
+用 Euclid 分解 $k=Mq+i$ 归约至 $1\le i<M$，
+得 $F(z)=F\oplus V$，且 $|\ell||b|\le|b+v|$。
+若 $g$ 固定 $F$，则 $gz=z^a$，$\gcd(a,M)=1$，
+故 $M\nmid k$ 蕴含 $M\nmid ak$，从而 $gV=V$。
+$y=b+v$ 时，$y-y_0=(b-y_0)+v$，
+$g(y)c-y=(c-1)b+(cg(v)-v)$。
+应用同一投影界即得第474章的两条估计。
+$m=0$ 时 $M=1$、$V=0$，论证仍成立。
+至此第474章所留 cyclotomic bound 与扩张次数下界
+在标准域、范数及多项式事实下已展开。
+
+\chapter{分次可逆元与分次 Galois 不变量}
+\label{ch:graded-inv-481}
+固定 InertiaEigenvalues/DeRhamComparisonIsFiltered.lean。
+设 $B=B_{\rm dR}$，$F^aB=t^aF^0B$，
+$t$ 可逆且 $\sigma(t)=\chi(\sigma)t$，
+$\theta:F^0B\to C_\ell$ 满射、核 $F^1B$，
+与 Galois 作用及域嵌入相容。
+若 $b\in F^aB\setminus F^{a+1}B$，
+$u=t^{-a}b$ 的 $\theta(u)\ne0$。
+选 $v\in F^0B$ 使 $\theta(v)=\theta(u)^{-1}$，
+令 $\beta=t^{-a}v$，则 $\beta\in F^{-a}B$，
+$\beta b-1=vu-1\in F^1B$。
+这给 graded\_inv，不要求 $\theta$ 有环截面。
+若 $e\in F^nB$ 且 $\sigma e-e\in F^{n+1}B$，
+令 $u=t^{-n}e$，则
+$\chi(\sigma)^n\sigma_C(\theta(u))=\theta(u)$。
+若 $n\ne0$，由第474--475章 Tate 消失得 $\theta(u)=0$，
+因此 $e\in F^{n+1}B$，取 $\kappa=0$。
+若 $n=0$，由第478章固定域结论
+$\theta(e)\in K$，取其在 $B$ 中的相容嵌入 $\kappa$，
+则 $\sigma\kappa=\kappa$，$\kappa\in F^0B$，
+且 $e-\kappa\in F^1B$。
+因此源 graded\_invariants 的两种情形均成立。
+保留实际 period 环的 ThetaL、fil\_shift、actC
+及 LocTied 的构造；不能从形式符号 $\theta,t$ 自行推出它们存在。
+
+\chapter{分次独立性：归一化关系与 Galois 消去}
+\label{ch:graded-indep-482}
+固定 DeRhamComparisonIsFiltered.lean 的 graded\_indep。
+设 $M$ 带与 $B$ 相容的整数滤过，
+$d_i\in F_M^{k_i}$ 为有限族固定元素。
+假设无如下可消去关系：
+$d_i+\sum_{j\ne i}\kappa_jd_j\in F_M^{k_i+1}$，
+其中 $\kappa_j\in F^0B$ 固定，且 $k_j\ne k_i$ 时 $\kappa_j=0$。
+证明若 $b_i\in F^{c-k_i}B$ 且 $\sum b_id_i\in F_M^{c+1}$，
+则每个 $b_i\in F^{c-k_i+1}B$。
+对族大小归纳；删去一项后仍无可消去关系，
+因为可给删去的项系数0。
+若某首项 $b_i$ 不在高一层，取第481章 $\beta$，
+使 $\beta b_i-1\in F^1B$，
+$\beta\in F^{k_i-c}B$。
+乘原关系并减掉 $(\beta b_i-1)d_i$ 得
+$d_i+\sum_{j\ne i}e_jd_j\in F_M^{k_i+1}$，
+$e_j=\beta b_j\in F^{k_i-k_j}B$。
+对任意 $\sigma$ 应用作用再减去原式，
+$\sum_{j\ne i}(\sigma e_j-e_j)d_j\in F_M^{k_i+1}$。
+由较小族的归纳假设，每个差值在
+$F^{k_i-k_j+1}B$。第481章分次不变量给
+固定 $\kappa_j\in F^0B$，不同权时为0，
+且 $e_j-\kappa_j\in F^{k_i-k_j+1}B$。
+减掉所有这些高一层项，即得到禁止的可消去关系。
+矛盾，故首项系数必在高一层；去掉它再用归纳。
+此处并未假设普通线性独立性直接蕴含分次独立，
+而是利用实际不变量提升和无可消去关系。
+
+\chapter{严格滤过张成的双重有限归纳}
+\label{ch:dr-filtered-483}
+固定 DeRhamComparisonIsFiltered.lean 的 step、filtered。
+假定 $y=\sum_i b_i d_i\in F_M^{c+1}$，
+$b_i\in F^{c-k_i}$、$d_i\in F_M^{k_i}$ 固定。
+若不存在第482章的可消去关系，
+所有系数均自动进入高一层，得到权 $c+1$ 的表示。
+否则取一条关系 $d'_i=d_i+\sum_{j\ne i}\kappa_jd_j
+\in F_M^{k_i+1}$，且 $d'_i$ 固定。
+重写
+\[
+ y=b_i d'_i+\sum_{j\ne i}(b_j-b_i\kappa_j)d_j.
+\]
+第一项已经在所需生成族中，因为
+$b_i\in F^{(c+1)-(k_i+1)}$；
+剩余和在 $F_M^{c+1}$，且系数仍属 $F^{c-k_j}$：
+同权用 $\kappa_j\in F^0$，异权用 $\kappa_j=0$。
+对剩余较少项应用强归纳，故 $y$ 可表示成
+权 $c+1$ 的固定元素与滤过系数有限和。
+注意这里仅对剩余项数归纳，不对可能等长的新全族归纳。
+对一般 $y\in F_M^a$，假定普通比较已给有限表示
+$\sum_i b_i d_i$。由穷尽性选整数 $r_i,k_i$
+使 $b_i\in F^{r_i}$、$d_i\in F_M^{k_i}$。
+选 $c_0\le a$ 且 $c_0\le r_i+k_i$ 对所有 $i$，
+空族取 $c_0=a$。降滤过性给权 $c_0$ 的表示。
+有限次应用 step 从 $c_0$ 到 $a$，
+因为 $y\in F_M^{c+1}$ 对所有 $c<a$ 成立。
+得到所求严格滤过表示。无须无限级数或完备性。
+实际 deRham\_filtered 先调用
+deRhamDieudonne\_spans\_tensor\_deRham\_periods，
+再由张量归纳验证半线性、滤过乘法、作用保持及穷尽性，
+并调用本章 filtered。
+故严格性是已展开的条件式结论；普通 de Rham 比较的张成、
+真实 period datum 和 ThetaL 仍须审计。
+
+\chapter{比较链汇合与真正的 etale 对偶入口}
+\label{ch:ax-dr-etale-audit-484}
+固定 KunnethLefschetz/EtSideGoodHolds.lean、CoreHolds.lean、
+EtSideGood.lean。
+实际 core\_holds 由 C2、C3、C4、C5、D1 五个输入构成，
+分别为 etC\_c2、ind-etale 基变换、同伦不变性、
+严格 Henselian Laurent 多项式消失、射影丛公式。
+Core.upTo 提供一系列已经命名的 etale 基础接口。
+Core.d2 由 Chern/Whitney/局部几何组装；
+d3 取 intersectionNumber\_baseChange；
+e3 调 UpperTheory.Et.E3.main；
+e4 使用 d2、d3、affine\_proper\_base\_change、
+duality\_diagonalClass\_of\_affineProperBaseChange 及 e3。
+Core.inputs 还包含 purGysin、Kummer 等真实输入。
+随后 qDual := qDual\_holds inputs trIn\_holds，
+qDiag := qDiag\_holds inputs trIn\_holds，
+diagEt3 := Di.diagEt3\_of inputs qDiag；
+etSide\_sm 由 inputs、qDual、inSum\_holds、
+comp、geo 构造；etFin 同样依赖这些。
+因此 HTBij 所用 DiagEt3 与 EtSide.dual/comp
+不能由第483章的 de Rham 严格性替代。
+本章只登记上述实际接口和未闭合依赖，不重复把它们标成已证。
+本批新增 477--483 的代数与估计论证，
+将 Ax 固定域、cyclotomic 投影界及严格滤过机制接回
+第474--476章以及第472章特征基；第484章定位另一条几何支路。
+后续优先独立核查普通 de Rham 张成、ThetaL/LocTied、
+qDual\_holds/qDiag\_holds、comp/geo、
+ConeLocal/ConeLdlog/ConeLRestr、Rees 局部 NI、
+DiagEt3/HodgeKill、FixK/GeoStep、Harris--Taylor 与 Siegel--Weil/VWin。
+第211章反例继续保留，终端传递依赖尚未证实。
+未重读原 PDF、未独立 Lean kernel replay 或确认 XeLaTeX 编译。
+本中文重构尚未独立证明 GRH。

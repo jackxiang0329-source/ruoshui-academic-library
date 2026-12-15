@@ -1,0 +1,241 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,twocol,10pt]{elegantbook}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont[AutoFakeBold=2.2]{Noto Serif CJK SC}
+  \setCJKsansfont{Noto Sans CJK SC}
+  \setCJKmonofont{Noto Sans Mono CJK SC}
+}{%
+  \setCJKmainfont[AutoFakeBold=2.2]{FandolSong-Regular}
+  \setCJKsansfont{FandolHei-Regular}
+}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\definecolor{probInk}{HTML}{26354B}
+\definecolor{probTeal}{HTML}{13787F}
+\definecolor{probCoral}{HTML}{B45342}
+\definecolor{probMuted}{HTML}{66778A}
+\tikzset{
+  probOutline/.style={draw=probInk,line width=.65pt},
+  probGrid/.style={draw=probMuted!70,line width=.48pt},
+  probArrow/.style={draw=probInk,-{Stealth[length=2.1mm]},line width=.65pt},
+  probCurve/.style={draw=probTeal,line width=1.08pt,line cap=round}
+}
+\newcommand{\BookTitle}{概率论与数理统计·百幅图形讲义}
+\newcommand{\BookSubtitle}{原创 TikZ 图谱 · 完整合订本（001—100）}
+\newcommand{\BookEnglishTitle}{A TikZ Atlas of Probability and Statistics}
+\newcommand{\BookAuthor}{三千弱水}
+\newcommand{\CoverSeed}{20261113}
+\newcommand{\CoverStyle}{1}
+\newcommand{\CoverKicker}{概率论与数理统计 · 可视化图谱}
+\title{\BookTitle}
+\subtitle{\BookSubtitle}
+\author{\BookAuthor}
+\date{2026 年 11 月}
+\version{4.7}
+\hypersetup{pdftitle={概率论与数理统计·百幅图形讲义},pdfauthor={三千弱水},
+  pdfsubject={概率论与数理统计原创 TikZ 讲义图谱}}
+\counterwithout{figure}{chapter}
+\renewcommand{\thefigure}{\ifnum\value{figure}<100 0\fi\ifnum\value{figure}<10 0\fi\arabic{figure}}
+\renewcommand{\theHfigure}{\arabic{figure}}
+\newcommand{\ProbFigure}[3]{%
+  \begin{figure}[H]
+    \centering
+    \input{figures/#1.tex}
+    \caption{#2}
+    \label{fig:#3}
+  \end{figure}
+}
+\begin{document}
+\hypersetup{pageanchor=false}
+\input{../../templates/elegantbook/cover-design.tex}
+\hypersetup{pageanchor=true}
+\frontmatter
+\begingroup
+\small
+\setlength{\cftbeforechapskip}{4pt}
+\tableofcontents
+\endgroup
+\mainmatter
+\chapter{样本空间与随机事件}
+\section{事件及其运算}
+\ProbFigure{001-dice-sample-space}{两枚独立公平骰子的点数组成 $36$ 个等可能有序对。点数和为 $7$ 的事件有 $6$ 个结果，故概率为 $1/6$。横向为第一枚骰子的点数。}{dice-space}
+\ProbFigure{002-event-intersection-union}{左图着色部分表示两个事件同时发生，即 $A\cap B$。右图着色部分表示至少一个事件发生，即 $A\cup B$。圆的面积仅用来示意集合关系。}{event-operations}
+\ProbFigure{003-complement-at-least-one}{独立抛掷三次公平硬币，$H$ 表示正面，$T$ 表示反面。“至少一次正面”的补事件只有 $TTT$，故所求概率为 $1-1/8=7/8$。}{complement}
+\clearpage
+\section{计数与几何概型}
+\ProbFigure{004-inclusion-exclusion-counts}{从 $1$ 到 $12$ 等可能地选一个整数。设 $A$ 为选中偶数，$B$ 为选中 $3$ 的倍数。两事件的交集是 $\{6,12\}$，故 $P(A\cup B)=8/12=2/3$。示意框内数字为结果数。}{inclusion-exclusion}
+\ProbFigure{005-ordered-draws}{从三张不同的卡片中不放回抽两张，并记录先后顺序。每个首张选择都有两个后续选择，故共有 $6$ 个有序结果。若每次都均匀抽取，每个有序结果的概率为 $1/6$。}{ordered-draw}
+\ProbFigure{006-geometric-probability}{在单位正方形上均匀取点。事件 $x+y\le1$ 对应的区域为直角三角形，其面积占整个正方形的 $1/2$。}{geometric}
+\chapter{条件概率、贝叶斯公式与独立性}
+\section{条件概率与乘法公式}
+\ProbFigure{007-conditioning-restricts-sample-space}{掷一枚公平骰子。已知结果至少为 $4$，即在事件 $B$ 内观察，可能结果是 $\{4,5,6\}$。其中只有 $5$ 为奇数，故 $P(A\mid B)=1/3$。}{conditioning}
+\ProbFigure{008-multiplication-rule-tree}{袋中有 $3$ 个红球和 $2$ 个蓝球，连续均匀、不放回地抽两次。树枝标注的是到达该分支前提下的条件概率，沿路径相乘，得到两次都是红球的概率 $3/10$。}{multiplication}
+\section{全概率与贝叶斯公式}
+\ProbFigure{009-total-probability-mosaic}{左右两列对应互斥且完备的 $B_1,B_2$。各列宽度为 $P(B_i)$，深色部分的高度为 $P(A\mid B_i)$。深色面积之和为 $P(A)=0.32$。}{total-probability}
+\ProbFigure{010-bayes-update}{沿用图~\ref{fig:total-probability}。观察到 $A$ 后，原来属于 $B_2$ 的联合概率 $0.20$ 在总概率 $0.32$ 中占 $5/8$，于是 $P(B_2)$ 从先验 $2/5$ 更新为后验 $5/8$。}{bayes}
+\clearpage
+\section{事件的独立性}
+\ProbFigure{011-independence-area}{在单位正方形上均匀取点。事件 $A=\{x\le0.6\}$ 与 $B=\{y\le0.5\}$ 的交叠面积为 $0.30$，等于两个事件概率之积，因此独立。}{independence}
+\ProbFigure{012-disjoint-not-independent}{掷一枚公平骰子，令 $A=\{1\}$、$B=\{2\}$。两事件互斥且都有正概率。交集概率为零，而边缘概率之积为 $1/36$，所以两事件不独立。}{disjoint}
+\chapter{离散随机变量及其分布}
+\section{从样本点到概率质量函数}
+\ProbFigure{013-coin-toss-random-variable}{独立抛掷两次公平硬币，以正面次数定义随机变量 $X$。两个样本点 $HT,TH$ 对应同一个值 $X=1$，其概率相加得到 $P(X=1)=1/2$。}{random-variable}
+\ProbFigure{014-bernoulli-mass-function}{一次试验的成功概率为 $0.3$，用 $X=1$ 表示成功，$X=0$ 表示失败。竖线高度分别为对应的概率质量 $0.3$ 和 $0.7$。}{bernoulli}
+\ProbFigure{015-binomial-mass-function}{进行 $5$ 次独立、成功概率均为 $1/2$ 的试验。成功次数 $X$ 服从二项分布，$k=2,3$ 各取得最大概率质量 $10/32$。}{binomial}
+\clearpage
+\section{不放回抽样与首次成功}
+\ProbFigure{016-hypergeometric-without-replacement}{从 $3$ 个红球和 $5$ 个蓝球中均匀、不放回地抽 $3$ 个。红球数 $X$ 服从超几何分布，$k=0,1,2,3$ 的概率质量分子依次为 $10,30,15,1$，公分母为 $56$。}{hypergeometric}
+\ProbFigure{017-geometric-first-success}{在相互独立、每次成功概率为 $1/3$ 的试验中，$X$ 为首次成功所在的试验序号。图中画出前五项，其余概率质量是前五次均失败的概率 $(2/3)^5$。}{geometric-wait}
+\chapter{泊松分布与分布函数}
+\section{稀有事件计数}
+\ProbFigure{018-poisson-probability-mass}{设 $X\sim\operatorname{Pois}(2)$。相邻概率质量满足 $p_{k+1}/p_k=2/(k+1)$，因此 $k=1,2$ 同为众数，概率均为 $2e^{-2}$。图中显示 $k=0,\ldots,7$。}{poisson}
+\ProbFigure{019-poisson-binomial-approximation}{比较 $\operatorname{Bin}(20,0.1)$ 与 $\operatorname{Pois}(2)$ 在 $k=0,\ldots,6$ 的概率质量。两者均值均为 $2$，例如零次成功的概率分别为 $0.9^{20}\approx0.1216$ 与 $e^{-2}\approx0.1353$。每对竖线对应同一个整数 $k$，横向略作错位。}{poisson-approximation}
+\clearpage
+\section{阶梯、跳跃与右连续}
+\ProbFigure{020-discrete-cdf-right-continuity}{沿用图~\ref{fig:random-variable} 的抛硬币算例。分布函数 $F_X(x)=P(X\le x)$ 在 $x=1$ 的左极限为 $1/4$，函数值为 $3/4$。跳跃大小 $1/2$ 正是 $P(X=1)$。}{discrete-cdf}
+\ProbFigure{021-mixed-distribution-cdf}{以概率 $0.3$ 令 $X=0$，以概率 $0.7$ 从 $(0,2)$ 均匀取 $X$。分布函数在 $0$ 处跳跃 $0.3$，随后线性增加，到 $x=2$ 达到 $1$。}{mixed-cdf}
+\chapter{密度与常见连续分布}
+\section{面积和累积概率}
+\ProbFigure{022-density-area-interval}{设 $f_X(x)=2x$（$0<x<1$），区间外为零。阴影区域的面积为 $(3/4)^2-(1/4)^2=1/2$，即 $P(1/4<X<3/4)$。}{density-area}
+\ProbFigure{023-integrating-density-to-cdf}{沿用图~\ref{fig:density-area}，在 $0\le x\le1$ 有 $F_X(x)=x^2$，特别地 $F_X(1/2)=1/4$。左端延伸为 $0$，右端延伸为 $1$。}{integrated-density}
+\ProbFigure{024-uniform-density-and-cdf}{若 $X\sim U(1,3)$，区间内密度恒为 $1/2$。累积概率从 $1$ 到 $3$ 以斜率 $1/2$ 由 $0$ 增至 $1$。}{uniform}
+\clearpage
+\section{指数分布与等待时间}
+\ProbFigure{025-exponential-survival-tail}{若 $X\sim\operatorname{Exp}(2)$，$P(X>1)=\int_1^\infty 2e^{-2x}\,dx=e^{-2}$。图中的阴影显示从 $1$ 向右的可见部分，积分一直延伸到无穷远。}{exponential-tail}
+\ProbFigure{026-exponential-memorylessness}{若 $X\sim\operatorname{Exp}(1)$，已等待 $s$ 个时间单位后还要再等超过 $t$ 的概率为 $e^{-(s+t)}/e^{-s}=e^{-t}$。它与从零开始等待超过 $t$ 的概率相同。}{memorylessness}
+\section{正态分布与标准化}
+\ProbFigure{027-normal-location-and-scale}{实线为 $N(0,1)$，虚线为 $N(1.5,4)$。均值决定对称中心，标准差由 $1$ 增至 $2$ 时，曲线变宽，峰高降为原来的一半。}{normal-parameters}
+\clearpage
+\ProbFigure{028-standard-normal-probability-band}{标准正态变量 $Z$ 落在 $(-1,1)$ 内的概率为 $\Phi(1)-\Phi(-1)\approx0.6827$，对应图中阴影面积。}{normal-area}
+\ProbFigure{029-normal-standardization}{若 $X\sim N(10,2^2)$，则 $Z=(X-10)/2\sim N(0,1)$。区间 $(8,12)$ 映为 $(-1,1)$，故原区间内的概率等于图~\ref{fig:normal-area} 中的标准正态概率。}{normal-standardization}
+\section{伽马分布的形状}
+\ProbFigure{030-gamma-shape-and-rate}{采用形状、率参数。$\Gamma(1,1)$ 即 $\operatorname{Exp}(1)$，其密度从 $x=0$ 开始递减。$\Gamma(3,1)$ 的密度为 $x^2e^{-x}/2$（$x>0$），在 $x=2$ 达到峰值。}{gamma}
+\chapter{一维随机变量的变换}
+\section{仿射变换与单调变换}
+\ProbFigure{031-affine-change-of-density}{若 $X\sim U(0,1)$，则 $Y=2X+1\sim U(1,3)$。区间宽度加倍，密度高度减半，矩形面积保持为 $1$。两幅图使用相同的横向刻度比例。}{affine-transform}
+\ProbFigure{032-monotone-exponential-transform}{若 $X\sim\operatorname{Exp}(2)$，则 $Y=e^{-X}$ 的取值在 $(0,1)$。因变换递减，$Y\le y$ 对应 $X\ge-\ln y$，所以 $F_Y(y)=y^2$，密度为 $2y$（$0<y<1$）。}{decreasing-transform}
+\clearpage
+\section{多原像与分位数}
+\ProbFigure{033-square-transform-two-preimages}{若 $X\sim U(-1,1)$ 且 $Y=X^2$，则 $0<y<1$ 时，$Y\le y$ 对应 $X\in[-\sqrt y,\sqrt y]$。该区间概率为 $\sqrt y$，求导得 $f_Y(y)=1/(2\sqrt y)$。}{square-transform}
+\ProbFigure{034-quantile-inverse-transform}{对 $X\sim\operatorname{Exp}(2)$，令 $u=F_X(x)$，解得 $x=-\frac12\ln(1-u)$。例如 $u=3/4$ 对应 $x=\ln2$。若用 $U\sim U(0,1)$ 代入该逆函数，则所得变量服从 $\operatorname{Exp}(2)$。}{inverse-transform}
+\chapter{二维离散型随机变量}
+\section{联合概率与边缘概率}
+\ProbFigure{035-two-dice-random-vector}{沿用图~\ref{fig:dice-space} 的两枚独立公平骰子，令 $X,Y$ 分别为第一、第二枚的点数。每个格子代表一个整数点，其概率为 $1/36$。有 $15$ 个格满足 $Y>X$，故 $P(Y>X)=5/12$。}{joint-dice}
+\ProbFigure{036-joint-mass-and-marginals}{中心四格给出 $(X,Y)$ 的联合概率质量。逐行相加得到 $X$ 的边缘分布，逐列相加得到 $Y$ 的边缘分布。两组边缘概率各自相加均为 $1$。}{joint-table}
+\ProbFigure{037-discrete-joint-cdf-section}{沿用图~\ref{fig:joint-table}，固定联合分布函数的第一个阈值为 $0$。$F_{X,Y}(0,y)$ 的两次跳跃分别为 $1/4$ 和 $1/8$，当 $y\to+\infty$ 时趋于边缘概率 $P(X=0)=3/8$。}{joint-cdf-slice}
+\clearpage
+\section{条件分布与独立性}
+\ProbFigure{038-discrete-conditional-row-normalization}{把图~\ref{fig:joint-table} 中每一行除以其行和，得到给定 $X$ 后 $Y$ 的条件分布。$P(Y=1\mid X=0)=1/3$，而 $P(Y=1\mid X=1)=4/5$。}{discrete-conditional}
+\ProbFigure{039-independent-discrete-product}{令 $P(X=0)=2/3$、$P(Y=0)=1/2$，并令二者独立。把两组边缘概率逐项相乘即可填出联合概率表，每个格子的概率都是对应行与列的边缘概率之积。}{product-table}
+\ProbFigure{040-same-marginals-different-joints}{两幅图的 $X,Y$ 边缘分布都为 $\operatorname{Bernoulli}(1/2)$。左图四个格子各占 $1/4$，右图的概率集中在 $Y=X$ 的两格。仅知道边缘分布，无法确定联合分布。}{same-marginals}
+\addtocontents{toc}{\protect\columnbreak}
+\chapter{二维连续型随机变量}
+\section{联合密度、联合分布函数与边缘密度}
+\ProbFigure{041-uniform-joint-density-on-triangle}{令 $(X,Y)$ 在三角形 $D=\{(x,y):x>0,\ y>0,\ x+y<1\}$ 内均匀分布。$D$ 的面积为 $1/2$，所以联合密度在内部为 $2$，在外部为 $0$。}{triangle-density}
+\ProbFigure{042-joint-cdf-rectangle-intersection}{沿用图~\ref{fig:triangle-density}，$F_{X,Y}(1/2,3/4)$ 对应左下矩形与三角形的交集。矩形面积为 $3/8$，扣除边长 $1/4$ 的直角三角形后，再乘密度 $2$，得到 $11/16$。}{triangle-joint-cdf}
+\ProbFigure{043-continuous-marginal-slice}{固定 $0<x<1$，竖向截线在三角形内的长度为 $1-x$。沿截线积分得到边缘密度 $f_X(x)=2(1-x)$。}{marginal-slice}
+\clearpage
+\section{边缘密度与条件密度}
+\ProbFigure{044-symmetric-marginal-density}{三角形和联合密度在交换 $x,y$ 后保持不变，因此 $X,Y$ 的边缘密度相同。密度从 $2$ 线性降至 $0$，全区间下的面积为 $1$。}{symmetric-marginals}
+\ProbFigure{045-conditional-density-slices}{对 $0<x<1$，取 $f_{Y\mid X}(y\mid x)=f_{X,Y}(x,y)/f_X(x)$。给定 $X=x$ 时，$Y$ 在 $(0,1-x)$ 内均匀分布。图中两条条件密度下的总面积各为 $1$。}{conditional-density}
+\clearpage
+\section{支持集、独立性与奇异联合分布}
+\ProbFigure{046-triangular-support-dependence}{沿用三角形分布，两个边缘尾概率 $P(X>3/5)$、$P(Y>3/5)$ 均为 $4/25$，但右上角事件与支持集不相交，联合概率为 $0$，所以 $X,Y$ 不独立。}{triangle-dependence}
+\ProbFigure{047-continuous-marginals-singular-joint}{令 $X=Y=U$，其中 $U\sim U(0,1)$。两个边缘都有一维密度，但联合概率全部集中在面积为零的线段上，因此联合分布没有二维密度。}{singular-joint}
+\chapter{极值与和的分布}
+\section{最大值、最小值与离散卷积}
+\ProbFigure{048-maximum-minimum-uniform}{若 $X,Y$ 独立且均服从 $U(0,1)$，则联合密度在单位正方形上为 $1$。对 $0\le t\le1$，最大值不超过 $t$ 的概率为 $t^2$，最小值不超过 $t$ 的概率为 $1-(1-t)^2$。}{extreme-uniform}
+\ProbFigure{049-discrete-convolution-diagonals}{令 $X$ 在 $\{0,1\}$ 上均匀取值，$Y$ 在 $\{0,1,2\}$ 上均匀取值，且二者独立。求 $X+Y=2$ 的概率时，将对角线上 $(0,2)$、$(1,1)$ 两格的概率相加，得到 $1/3$。}{discrete-convolution}
+\section{连续卷积与区间重叠}
+\ProbFigure{050-continuous-convolution-overlap}{若 $X,Y$ 独立且均服从 $U(0,1)$，卷积 $f_S(s)=\int_{\mathbb R} f_X(x)f_Y(s-x)\,dx$ 等于区间 $(0,1)$ 与 $(s-1,s)$ 的重叠长度。图中 $1<s<2$，重叠区间为 $(s-1,1)$，长度为 $2-s$。}{convolution-overlap}
+\ProbFigure{051-sum-of-uniforms-triangular-density}{沿用图~\ref{fig:convolution-overlap}。当 $0<s\le1$ 时，重叠长度为 $s$，当 $1<s<2$ 时为 $2-s$，其余位置可取密度为零。所得三角形的面积为 $1$，峰值位于 $s=1$。}{convolution-triangle}
+\chapter{期望、方差与条件期望}
+\section{期望的计算与线性性质}
+\ProbFigure{052-expectation-as-balance}{设 $P(X=0)=1/4$、$P(X=2)=3/4$。两点按概率加权，平衡点位于 $E[X]=3/2$。图中圆点面积与概率成比例，支点两侧的概率与距离的乘积相等。}{expectation-balance}
+\ProbFigure{053-continuous-expectation-integrand}{沿用图~\ref{fig:density-area} 的密度 $f_X(x)=2x$（$0<x<1$）。实线为密度，虚线为计算期望的被积函数 $xf_X(x)$，阴影面积为 $E[X]=2/3$。}{continuous-expectation}
+\ProbFigure{054-linearity-with-dependent-variables}{令 $X\sim\operatorname{Bernoulli}(1/2)$，且 $Y=1-X$。尽管 $X,Y$ 相依，仍有 $E[X+Y]=E[X]+E[Y]=1$。期望的线性性质只要求相应期望存在。}{expectation-linearity}
+\clearpage
+\section{离散程度与按组求期望}
+\ProbFigure{055-same-mean-different-variance}{设 $X$ 等可能取 $-1,1$，$Y$ 等可能取 $-2,2$。四个质量均为 $1/2$，两变量的均值都为 $0$，但 $X,Y$ 的方差分别为 $1,4$。}{variance-spread}
+\ProbFigure{056-affine-mean-and-variance}{令 $X$ 等可能取 $-1,0,1$，$Y=2X+1$。对任意常数 $a,b$，$E[aX+b]=aE[X]+b$，$\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$。此处 $E[Y]=1$，$\operatorname{Var}(Y)=8/3$。}{affine-moments}
+\ProbFigure{057-law-of-total-expectation}{沿用图~\ref{fig:discrete-conditional} 的条件分布。$Y$ 为零一变量，组均值等于组内取 $1$ 的概率。按 $P(X=0)=3/8$、$P(X=1)=5/8$ 加权，得到 $E[Y]=E[E[Y\mid X]]=5/8$。}{total-expectation}
+\chapter{协方差、相关与方差分解}
+\section{中心化乘积与线性相关}
+\ProbFigure{058-covariance-centered-products}{沿用图~\ref{fig:joint-table}。横、纵虚线是两变量的均值，将中心化乘积 $(X-E[X])(Y-E[Y])$ 按正负分区。加权求和得 $\operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y]=7/64$。}{covariance-centered}
+\ProbFigure{059-perfect-positive-negative-correlation}{设 $X$ 等可能取 $-2,-1,1,2$。令 $Y=X$ 时，$\rho(X,Y)=1$；令 $Y=-X$ 时，$\rho(X,Y)=-1$。两组变量均有有限且非零的方差。}{perfect-correlation}
+\ProbFigure{060-uncorrelated-but-dependent}{令 $X$ 等可能取 $-1,0,1$，$Y=X^2$。对称性给出 $E[X]=E[X^3]=0$，因而协方差为零。但 $P(Y=0\mid X=0)=1$ 与 $P(Y=0)=1/3$ 不同，二者相依。}{uncorrelated-dependent}
+\clearpage
+\section{和的方差与全方差}
+\ProbFigure{061-variance-of-dependent-sums}{设 $X$ 等可能取 $-1,1$。分别令 $Y=X$ 与 $Y=-X$，两种情况下 $\operatorname{Var}(Y)=1$，协方差分别为 $1,-1$，和的方差分别为 $4,0$。}{variance-sum}
+\ProbFigure{062-law-of-total-variance}{沿用图~\ref{fig:total-expectation}。全方差公式将 $\operatorname{Var}(Y)$ 分解为 $E[\operatorname{Var}(Y\mid X)]$ 与 $\operatorname{Var}(E[Y\mid X])$。这里两项为 $176/960$ 与 $49/960$，总和等于 $(5/8)(3/8)=15/64$。}{total-variance}
+\chapter{概率不等式与极限定理}
+\section{用矩控制尾概率}
+\ProbFigure{063-markov-tail-bound}{对任意非负 $X$，逐点有 $\mathbf{1}_{\{X\ge2\}}\le X/2$，其中 $\mathbf{1}$ 表示指示函数。取期望即得马尔可夫不等式在阈值 $2$ 时的形式。}{markov}
+\ProbFigure{064-chebyshev-sharp-example}{设 $P(X=-2)=P(X=2)=1/8$，$P(X=0)=3/4$。则均值为 $0$、方差为 $1$，而 $P(|X|\ge2)=1/4$，恰等于切比雪夫不等式的上界。}{chebyshev}
+\clearpage
+\section{大数定律与样本均值}
+\ProbFigure{065-weak-law-exact-tail-probabilities}{对独立公平伯努利试验，枚举二项概率得到图中的偏差概率，柱按三个样本量分类。一般地，独立同分布且有有限方差时，$P(|\overline X_n-\mu|>\varepsilon)\le \sigma^2/(n\varepsilon^2)$，故样本均值依概率收敛到 $\mu$。}{weak-law}
+\ProbFigure{066-bernoulli-running-mean}{两条线分别连接两组独立公平伯努利试验的前缀均值。每组包含 $80$ 次观察，用固定种子生成以便复算。强大数定律保证无限试验中的样本均值几乎必然收敛到 $1/2$。}{running-mean}
+\clearpage
+\section{中心极限定理与正态近似}
+\ProbFigure{067-clt-standardized-binomial}{取 $S_n\sim\operatorname{Bin}(n,1/3)$，标准化为 $Z_n=(S_n-n/3)/\sqrt{2n/9}$。柱高为对应概率除以柱宽。右图略去总概率小于 $2\times10^{-5}$ 的尾柱。中心极限定理给出 $Z_n$ 依分布收敛到 $N(0,1)$。}{binomial-clt}
+\ProbFigure{068-continuity-correction}{对 $S\sim\operatorname{Bin}(40,1/2)$，用 $N(20,10)$ 近似。将整数范围 $17,\ldots,23$ 扩为连续区间 $[16.5,23.5]$ 后标准化，得图中阴影。二项精确值为 $0.7318$。直接使用 $[17,23]$ 时近似为 $0.6572$，校正后为 $0.7316$。}{continuity-correction}
+\chapter{随机样本与抽样分布}
+\section{由样本计算统计量}
+\ProbFigure{069-sample-to-statistic}{设 $X_1,X_2$ 独立且服从公平伯努利分布。四个有序样本等可能，将得到同一个样本均值的概率合并，得 $\overline X$ 在 $0,1/2,1$ 处的抽样概率分别为 $1/4,1/2,1/4$。}{sample-statistic}
+\ProbFigure{070-sampling-distribution-of-mean}{从 $N(0,4)$ 独立同分布抽样，则 $\overline X\sim N(0,4/n)$，标准误为 $2/\sqrt n$。样本量由 $4$ 增至 $16$ 时，标准误由 $1$ 降至 $1/2$，密度在零附近更集中。}{mean-sampling-distribution}
+\ProbFigure{071-residual-degrees-of-freedom}{三项残差 $r_i=X_i-\overline X$ 满足 $r_1+r_2+r_3=0$，故残差向量位于过原点的二维平面。两根绿色箭头表示该平面的两个独立方向。一般地，$n$ 项残差有 $n-1$ 个自由度。}{residual-degrees-of-freedom}
+\clearpage
+\section{卡方、学生 \texorpdfstring{$t$}{t} 与 \texorpdfstring{$F$}{F} 分布}
+\ProbFigure{072-chi-square-density}{若 $Z_1,\dots,Z_\nu$ 独立且服从 $N(0,1)$，则 $\sum_i Z_i^2\sim\chi^2_\nu$。对正态总体的容量 $n$ 样本，采用分母为 $n-1$ 的样本方差 $S^2$，有 $(n-1)S^2/\sigma^2\sim\chi^2_{n-1}$。}{chi-square-density}
+\ProbFigure{073-student-t-heavier-tails}{若 $Z\sim N(0,1)$，$V\sim\chi^2_\nu$ 且二者独立，则 $Z/\sqrt{V/\nu}\sim t_\nu$。$t_3$ 的远端尾部更厚，例如 $P(|t_3|>3)\approx0.05767$，而标准正态的同一尾概率约为 $0.00270$。}{student-t-density}
+\ProbFigure{074-f-distribution-from-ratio}{若 $U\sim\chi^2_{d_1}$、$V\sim\chi^2_{d_2}$ 且独立，则 $(U/d_1)/(V/d_2)\sim F_{d_1,d_2}$。图中采用 $d_1=4,d_2=8$，密度在 $x=2/5$ 处达最大。}{f-ratio-density}
+\chapter{点估计及其评价}
+\section{偏差、方差与均方误差}
+\ProbFigure{075-bias-variance-and-mse}{在真值 $\theta=1$ 处比较两个估计量的抽样分布，两组中的两点均等可能。$T_1$ 无偏，均方误差为 $1$。$T_2$ 的偏差为 $1/2$、方差为 $1/16$，均方误差为 $5/16$。}{bias-variance-mse}
+\ProbFigure{076-unbiased-sample-variance}{从公平伯努利总体独立抽两次，记 $Q=\sum_{i=1}^{2}(X_i-\overline X)^2$。表中按观测相同与相异枚举。用 $Q/(n-1)$ 可得到无偏的方差估计，此处期望等于总体方差 $1/4$。}{unbiased-sample-variance}
+\clearpage
+\section{矩估计、最大似然与相合性}
+\ProbFigure{077-exponential-method-of-moments}{指数分布用率参数 $\lambda>0$，总体均值为 $1/\lambda$。以样本均值替代总体均值，解得矩估计 $\widehat\lambda=1/\overline X$。当观测均值为 $2$ 时，估计值为 $1/2$。}{exponential-moments}
+\ProbFigure{078-bernoulli-maximum-likelihood}{在 $5$ 次独立伯努利试验的一组有序观测中，有 $3$ 次成功。似然为 $L(p)=p^3(1-p)^2$，最大值在 $p=3/5$ 处取得。对数似然导数为 $3/p-2/(1-p)$，在该处由正变负。}{bernoulli-likelihood}
+\ProbFigure{079-smoothed-proportion-consistency}{设 $K\sim\operatorname{Bin}(n,p)$。图中取 $p=0.7$，按样本量分组画出 $K/n$ 与 $(K+1)/(n+2)$ 的均方误差。对固定 $p$，二者的均方误差均随 $n\to\infty$ 趋于零，故二者均依概率收敛到 $p$。}{proportion-consistency}
+\chapter{区间估计与置信水平}
+\section{正态均值的 \texorpdfstring{$z$}{z} 区间与 \texorpdfstring{$t$}{t} 区间}
+\ProbFigure{080-known-variance-z-interval}{从正态总体独立同分布抽样，标准差 $\sigma=4$ 已知。取 $n=16$、观测均值 $\overline x=10$，标准误为 $1$。由标准正态中央 $95\%$ 区间反解 $\mu$，得 $[8.04,11.96]$（端点已舍入）。}{known-variance-z-interval}
+\ProbFigure{081-studentized-mean-t-interval}{正态总体方差未知，取 $n=9$、$\overline x=10$、$s=2$。以 $t_8$ 的 $0.975$ 分位数 $2.306$ 乘以 $s/\sqrt n$，得 $95\%$ 置信区间 $[8.463,11.537]$。虚线展示对同一标准误误用 $z$ 临界值所得的较窄区间。}{unknown-variance-t-interval}
+\clearpage
+\section{方差区间、覆盖与误差限}
+\ProbFigure{082-chi-square-variance-interval}{从正态总体独立同分布抽取 $n=9$ 个样本，以 $q_a$ 表示 $\chi^2_8$ 的 $a$ 分位数。反解中央 $95\%$ 的枢轴不等式时，$q_{.975}$ 对应方差下限，$q_{.025}$ 对应上限。}{chi-square-variance-interval}
+\ProbFigure{083-repeated-confidence-interval-coverage}{设 $\overline X\sim N(\mu,1)$ 且真值 $\mu=0$，每次按 $\overline X\pm1.960$ 构造区间。图示的十个样本均值为演示选值，有八条区间覆盖真值。未舍入的 $95\%$ 方法在重复抽样下的覆盖概率为 $0.95$。}{repeated-coverage}
+\ProbFigure{084-margin-of-error-and-sample-size}{沿用图~\ref{fig:known-variance-z-interval} 的已知方差情形。固定置信水平和 $\sigma$ 时，误差限（区间半宽）与 $\sqrt n$ 成反比。样本量增为四倍，误差限减半。}{margin-of-error}
+\chapter{假设检验、两类错误与功效}
+\section{拒绝域与检验结论}
+\ProbFigure{085-one-sided-and-two-sided-rejection}{在原假设下设 $Z\sim N(0,1)$。显著性水平 $0.05$ 时，右侧检验将拒绝概率全部放在右尾，临界值约为 $1.645$。等尾双侧检验把拒绝概率平分到两尾，临界值约为 $\pm1.960$。}{one-two-sided-tests}
+\ProbFigure{086-p-value-and-significance}{沿用图~\ref{fig:one-two-sided-tests} 的右侧检验。观测到 $z=2.20$ 后，$p$ 值是原假设下统计量至少达到 $2.20$ 的概率，约为 $0.0139$。因其小于预先选定的 $0.05$，拒绝原假设。}{p-value-and-level}
+\ProbFigure{087-type-i-and-type-ii-errors}{以 $Z>1.645$ 为拒绝规则。原假设下 $Z\sim N(0,1)$，右尾面积 $\alpha\approx0.05$ 是误拒概率。给定备择值下 $Z\sim N(2.5,1)$，左侧面积 $\beta\approx0.196$ 是漏拒概率。}{two-error-types}
+\clearpage
+\section{功效、临界值与样本量}
+\ProbFigure{088-power-as-function-of-effect}{设检验统计量在给定参数下服从 $N(\delta,1)$。用 $Z>c$ 拒绝原假设时，功效为 $P_\delta(Z>c)=1-\Phi(c-\delta)$。取 $c=\Phi^{-1}(0.95)$，则功效在 $\delta=0$ 时为 $0.05$，在 $\delta=c$ 时为 $1/2$。}{power-curve}
+\ProbFigure{089-alpha-beta-threshold-tradeoff}{沿用图~\ref{fig:two-error-types} 的两个正态分布。随临界值 $c$ 增大，$\alpha=1-\Phi(c)$ 下降，$\beta=\Phi(c-2.5)$ 上升。表中概率按给出的临界值计算并四舍五入。}{threshold-tradeoff}
+\ProbFigure{090-power-and-sample-size}{正态总体标准差 $\sigma$ 已知，固定真实差值 $(\mu-\mu_0)/\sigma=0.3$。沿用图~\ref{fig:power-curve} 的右侧拒绝规则，此时 $\delta=0.3\sqrt n$。按样本量分组画出的柱高是各自的功效。}{power-by-sample-size}
+\chapter{均值检验与拟合优度}
+\section{单样本、独立样本与配对样本}
+\ProbFigure{091-one-sample-t-test}{独立正态样本有 $n=10$、$\overline x=12$、$s=3$。检验 $H_0\colon\mu=10$，得 $t_{\mathrm{obs}}=2\sqrt{10}/3\approx2.108$，双侧 $p\approx0.0643$。因 $|t_{\mathrm{obs}}|<t_{9,0.975}\approx2.262$，在 $5\%$ 水平下不拒绝。}{one-sample-t-test}
+\ProbFigure{092-welch-two-sample-mean-test}{对两组独立正态样本检验 $H_0\colon\mu_A=\mu_B$。Welch 方法用两组方差分别计算标准误贡献，再用 Satterthwaite 公式求近似自由度。图中的双侧 $p$ 值约为 $0.0114$。}{welch-test}
+\ProbFigure{093-paired-t-test}{每个对象有前后两次测量，先取同一对象的差值 $D=\text{后}-\text{前}$。若五个对象的差值独立同分布且总体正态，检验 $E[D]=0$ 用单样本 $t$ 方法。图中 $\overline d=2$、$s_D^2=1/2$，得 $t=\sqrt{40}$，双侧 $p\approx0.0032$。}{paired-test}
+\clearpage
+\section{区间反演与 Pearson 拟合优度}
+\ProbFigure{094-confidence-interval-test-duality}{沿用图~\ref{fig:unknown-variance-t-interval} 的样本。对于双侧 $5\%$ 的单样本 $t$ 检验，落在相应 $95\%$ 置信区间内的假设值 $\mu_0$ 不被拒绝。图示中 $\mu_0=8$ 被拒绝，$\mu_0=9$ 不被拒绝。}{interval-test-duality}
+\ProbFigure{095-pearson-goodness-of-fit-components}{对 $100$ 次独立分类观测，原假设规定四类概率均为 $1/4$。期望频数为 $E_i=25$，观测频数为 $O_i$。Pearson 拟合优度统计量为 $Q=\sum_i (O_i-E_i)^2/E_i=4$，其中首尾两类各贡献 $49/25$。}{pearson-components}
+\ProbFigure{096-pearson-goodness-of-fit-decision}{沿用图~\ref{fig:pearson-components}。四类概率预先给定，频数之和固定，故参考分布近似为 $\chi^2_3$。图中两种阴影合计表示 $p\approx0.2615$，右侧深色为 $5\%$ 拒绝域。因 $4<7.815$，不拒绝原假设。}{pearson-decision}
+\chapter{一元线性回归}
+\section{拟合直线与残差平方和}
+\ProbFigure{097-least-squares-fit-and-residuals}{对图中的五个数据点作带截距的最小二乘拟合。由 $\overline x=2$、$\overline y=4$、$S_{xx}=10$、$S_{xy}=12$，得到 $\widehat y=1.6+1.2x$。虚线表示 $y_i-\widehat y_i$ 的纵向距离。}{least-squares-fit}
+\ProbFigure{098-least-squares-objective}{沿用图~\ref{fig:least-squares-fit}。固定斜率 $b$ 后使残差平方和最小的截距为 $4-2b$。代入后得到 $3.6+10(b-1.2)^2$，其最小值为 $3.6$，在 $b=1.2$ 处取得。}{least-squares-objective}
+\clearpage
+\section{残差诊断与预测区间}
+\ProbFigure{099-residual-pattern-from-curvature}{对五个横坐标 $-2,-1,0,1,2$ 取 $y=x^2$。带截距的一元线性拟合给出 $\widehat y=2$，残差为 $2,-1,-2,-1,2$。残差图的弯曲形态提示线性均值模型遗漏了曲率。}{curvature-residuals}
+\ProbFigure{100-mean-response-and-prediction-interval}{沿用图~\ref{fig:least-squares-fit} 的五个点。在线性均值模型、固定设计及独立同方差正态误差下，对每个固定 $x$ 分别绘制 $95\%$ 均值响应置信区间和独立新观测预测区间。预测标准误的平方多出一项 $s^2$，所以外带更宽。}{mean-and-prediction-intervals}
+\end{document}

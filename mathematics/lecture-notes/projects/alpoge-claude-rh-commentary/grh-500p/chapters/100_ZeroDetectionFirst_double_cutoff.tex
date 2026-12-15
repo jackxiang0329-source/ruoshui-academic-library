@@ -1,0 +1,67 @@
+% 第二十九批；OneSubTwoCpowLower.lean 29ddc423297fba43e7a6b8b0c497115408c6ed88。
+\chapter{主特征双截断检测：零域输入和精确常数}
+\label{ch:detection-first-100}
+沿用第99章的 $M,T,q,Y,J,N$。设 $\rho$ 为模 $M$ 主特征
+的真实零点，$\beta=\Re\rho\ge3/4$，$|\Im\rho|\le T$。
+在 $\beta>0$ 时坏素因子 $1-p^{-\rho}$ 非零，故
+$\zeta(\rho)=0$。这里明确保留经典零域输入：
+存在 $c_0>0$，使所有这样的主特征零点
+\[
+ 1-\beta>\frac{c_0}{\log(M(|\Im\rho|+2))}.
+\]
+这是原 \texttt{zero\_detection\_first} 从 \texttt{zFRDirichlet}
+取得的前件，主特征不能成为例外实零。
+由 $M(T+2)\le2MT\le q^2$，
+得 $1-\beta>c_0/(2\log q)>0$。
+
+\section{交错级数与有限差}
+令 $z=2^{1-\rho}$，$P_1=\sum_{n\le N}n^{-\rho}$、
+$P_2=\sum_{n\le2N}n^{-\rho}$。
+交错级数 $\eta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}$ 在 $\Re s>0$
+由 Abel 求和局部一致收敛，并等于 $(1-2^{1-s})\zeta(s)$
+（先在绝对收敛半平面计算，后用解析延拓）。
+在 $\rho$ 处为零，而其 $2N$ 项和恰为 $P_2-zP_1$。
+尾段的从 $2N+1$ 起的部分和绝对值至多一，
+所以 Abel 积分给
+\[
+ |P_2-zP_1|\le\frac{|\rho|}{\beta}(2N)^{-\beta}
+ \le4(1+|\rho|/\beta)N^{-\beta}.
+\]
+后一式与源 \texttt{EtaPartial} 在此处的宽松常数一致。
+使用 $1+|\rho|/\beta\le3T\le3q$、
+$Y=q^3$ 与 $N^\beta\ge q^6$，
+得到 $|P_2-zP_1|Y\le12/q^2$。
+
+\section{双族 mollifier 恒等式}
+使用模1恒等字符（即系数工作字符恒为一），而不是模 $M$ 的
+主特征有限坏素因子。令 $V=\sum_{d\le Y}\mu(d)d^{-\rho}$，
+则 $|V|\le Y$。分别用长度 $N$ 和 $2N$ 的截断，
+得到 $P_1V=1+D_1$、$P_2V=1+D_2$。
+因此
+\[
+ 1-z=(P_2-zP_1)V-D_2+zD_1,\qquad
+ |1-z|\le12/q^2+|D_2|+2|D_1|.
+\]
+最后一步使用 $\beta\ge0$ 从而 $|z|\le2$。
+反三角不等式及 $e^v\ge1+v$ 给
+\[
+ |1-z|\ge 2^{1-\beta}-1\ge(\log2)(1-\beta)
+ \ge(1-\beta)/2>c_0/(4\log q).
+\]
+若 $q\ge\lceil96/c_0\rceil$，由 $\log q\le q$ 得
+$12/q^2\le c_0/(8\log q)$。
+置 $\vartheta=c_0/(24\log q)>0$，则
+$|D_2|+2|D_1|>3\vartheta$，所以至少一个 $D_i$
+的模长不小于 $\vartheta$。
+\section{两个不同系数族的鸽巢原理}
+$D_1$ 分成 $J$ 块，系数为 $m_{Y,N}$；
+$D_2$ 分成 $J+1$ 块，系数为 $m_{Y,2N}$。
+无论哪个族命中，存在 $i\in\{0,1\}$、
+$0\le j<J+1$（$i=0$ 实际可取 $j<J$）满足
+\[
+ \boxed{|B_{Y,2^iN,Y2^j}(1,\rho)|
+ \ge \frac{c_0/24}{(J+1)\log q}.}
+\]
+这精确恢复 \texttt{Detect0} 的常数 $c=c_0/24$、
+$q_0=\lceil96/c_0\rceil$。不能合并两族系数再使用 Gram 估计。
+本章完成给定经典主特征零域后的检测；不是独立证明 \texttt{zFRDirichlet}。

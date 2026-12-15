@@ -1,0 +1,285 @@
+% Batch 83: cover descent, relative logarithmic homotopies and terminal audit.
+\chapter{双复形最高竖次数消去与边界下降}
+\label{ch:onesurj-elimination-509}
+固定 BlockDecomposition/SglMem.lean 的 kill、step、down、up。
+设第一象限双复形 $K^{p,q}$，两微分交换，
+总微分 $D=d_h+(-1)^p d_v$。记 $F_{<t}\operatorname{Tot}^n$
+为所有 $q\ge t$ 坐标为零的总上链子模；$D$ 未必保持它，
+故以下只对指定闭元及其边界操作，不能直接称其为子复形。
+若 $x$ 为总次数 $n$ 的闭元且最高竖次数至多 $t$，
+则在 $(p,t+1)$ 的闭性等式给 $d_v x_{p,t}=0$，
+因为水平来源在竖次数 $t+1$ 为零。
+若柱的 $H^t$ 消失且 $t>0$，取
+$d_v u=x_{p,t}$，其中 $p=n-t$，
+将 $(-1)^pu$ 放在 $(p,t-1)$ 得总次数 $n-1$ 上链 $g$。
+则 $Dg$ 在竖次数 $t$ 恰为 $x_{p,t}$，
+其余可能非零坐标仅为 $(p+1,t-1)$。
+故 $x-Dg$ 闭，竖次数严格小于 $t$。
+若 $t=0$，柱0消失直接给 $x_{p,0}=0$；
+若 $t>n$，原坐标已为零，取 $g=0$。
+对 $t$ 有限归纳：若所有 $q<t$ 柱同调为零，
+任何闭元 $x\in F_{<t}\operatorname{Tot}^n$ 都是边界
+$Dw=x$，其中 $w$ 竖次数小于 $t$。
+次数0无前次上链，结论为 $x=0$。
+若仅 $q>a$ 柱同调为零，则从 $t=n$ 逐级消去至 $a+1$，
+得到 $x=x'+Dw$ 且 $x'$ 竖次数至多 $a$。
+若 $n<a$，可直接使用下方消失使 $x$ 为边界。
+这些归纳只依赖总次数有限对角，不要求列指标或
+覆盖上所有有序元组构成有限集。
+源码 colK 是逐元组乘积；闭性及边界在每个坐标判定，
+原像由逐坐标选择，不把无限乘积误作直和。
+
+\chapter{单一同调行的提升、比较及 OneSurj}
+\label{ch:onesurj-lift-510}
+固定 SglMem.lean 的 lift、surj、sprop、surjS。
+设每柱同调除竖次数 $a$ 外均零。
+若 $x_0\in K^{p,a}$ 竖直闭，且
+$d_h x_0$ 是下一柱的竖直边界，
+将 $x_0$ 放在 $(p,a)$，其总微分只剩 $(p+1,a)$。
+选 $g$ 放在 $(p+1,a-1)$（带符号），
+使 $Dg$ 消去该坐标。
+若 $a=0$，边界就是零，取 $g=0$。
+剩余 $D(i x_0-g)$ 闭且竖次数小于 $a$，
+由第509章 down 得 $Dw=D(i x_0-g)$，
+其中 $w$ 竖次数小于 $a$。
+故 $X=i x_0-g-w$ 为总闭元，最高坐标仍 $x_0$。
+令 $m:K\to L$ 为双复形态射，两边均只在 $a$ 有柱同调。
+若每柱的 $H_v^a(m)$ 有线性右逆 $\sigma_p$，
+且 $\sigma$ 与诱导水平微分交换，
+任取 $L$ 的总闭元 $y$，先消去 $q>a$ 得 $y'$。
+$n<a$ 时 $y$ 已为边界；否则 $p=n-a$。
+闭性给 $y'_{p,a}$ 竖直闭且
+$d_h y'_{p,a}$ 为下一柱边界。
+取 $[x_0]=\sigma_p[y'_{p,a}]$ 的闭代表，
+则 $[d_hx_0]=0$，且 $[m x_0]=[y'_{p,a}]$。
+上述 lift 给总闭元 $X$。
+$mX-y'$ 在最高竖次数的坐标为边界，
+再用 kill 去掉该坐标、down 消灭剩余，
+得到 $[mX]=[y]$，即总比较满射。
+在实际覆盖系统 $A,B$ 中，$K^{p,q}$
+为非空交上的 $q$ 次上链对有序 $(p+1)$ 元组的乘积，
+水平微分为带符号限制之和。
+局部 $\sigma_S$ 与限制相容，故逐坐标构成
+$\sigma_p$ 并与水平微分交换。sprop 选各坐标闭代表，
+利用 cl\_dh 识别水平微分与逐坐标类运算。
+Desc 给增强行逐次正合，P.dc\_row 以 $s=1$
+给两边增强到总复形的同调同构 $e_A,e_B$。
+自然性 $e_B m_\varnothing=m_{\rm tot}e_A$，
+所以全局满射由总满射及两个同构推出。
+这恢复 OneSurj 的实际代数机制，
+与第506章 coneKillOf 衔接，未重证几何 CovDesc。
+
+\chapter{相对微分形式的除子对数算子}
+\label{ch:relative-dlog-511}
+固定 BlockDecomposition/FormConsMul.lean 的 lam\_one、eta\_diff。
+令 $I=(f)\subset A$，相对形式
+$N^a=\ker(\Omega^a_{A/K}\to\Omega^a_{(A/I)/K})$。
+源 relOm 定义为含系数或至少一个微分参数在 $I$ 中
+的单项式形式的张成；对 Kähler 形式，这与上述核相同，
+由商环微分的表示及外幂的商表示得到。
+在抽象形式层只使用源码 DWedge、DLog、FormLaws 的条件。
+若乘 $f$ 在 $\Omega^{a+1}$ 上单射，
+对 $\omega\in N^a$ 存在唯一 $\eta\in N^{a+1}$
+使 $f\eta=df\wedge\omega$。
+在通常 Kähler 形式中，生成元可写为 $f\gamma$
+或 $d(fg)\wedge\gamma$（调整符号及系数）。
+第一类 $df\wedge f\gamma=f(df\wedge\gamma)$；
+第二类由 $d(fg)=f\,dg+g\,df$ 得
+$df\wedge d(fg)\wedge\gamma=f\,df\wedge dg\wedge\gamma$。
+右侧括号含 $df$，故相对；对线性组合延拓。
+$a=0$ 仅第一类，亦成立。唯一性由 $f$ 无核。
+因此 $T_f(\omega)=\eta$ 良定义且线性：
+对和及标量乘法，乘 $f$ 后由楔积线性给等式，
+再消去 $f$。这里不需在整个 $A$ 中求 $1/f$。
+若 $f=u f'$，$u$ 单位，利用
+$df=u\,df'+f'\,du$ 得
+\[
+ f(T_f\omega-T_{f'}\omega-u^{-1}du\wedge\omega)=0.
+\]
+故 $T_f-T_{f'}=u^{-1}du\wedge(-)$ 于相对形式。
+这就是 eta\_diff 的关键恒等式。
+若 $f$ 有挠核，存在性不足以保证自然选择；
+例如 $A=K[t]/(t^2)$、$f=t$、特征0，$t\,dt=0$，
+对应除法唯一性失败，故不能删无核假设。
+源码 DLog 的完整接口还需其实际 relOm 构造与
+各形式生成元性质核验，本章只证明上述楔积除法机制。
+
+\chapter{相对同调修正截面的自然性与交叠差}
+\label{ch:relative-lam-512}
+固定 FormConsMul.lean、LamFamily.lean。
+对每非空交 $S$，记相对同调 $H_2,H_3$，
+普通同调 $X_2,X_3$ 及包含映射 $i_2,i_3$。
+设 $e_2:\Omega^a\simeq X_2$ 为线性同构，
+$e_3:\Omega^{a+1}\to X_3$ 线性，
+$i_3$ 单射，且
+$e_j(\omega)\in\operatorname{im}i_j$
+当且仅当 $\omega$ 属于对应相对形式。
+于是 $g=e_2^{-1}i_2$ 落在相对形式子模；
+$g'$ 是 $i_3$ 到其像的同构的逆与 $e_3$ 的复合。
+定义 $\lambda_\alpha=g'\circ(c T_{f_\alpha})\circ g$，
+$c\in\mathbb Z$ 为第一 Chern 公式的符号系数。
+这是 lam\_one 的真实线性构造，不要求 $i_2$ 单射。
+若限制环映射 $\phi:A_S\to A_T$ 送 $f_{\alpha,S}$
+到 $f_{\alpha,T}$，微分及楔积自然，则
+$f_{\alpha,T}\phi_\Omega(T_{f_{\alpha,S}}\omega)
+=d f_{\alpha,T}\wedge\phi_\Omega(\omega)$，
+由目标无核得 $T_f$ 与限制交换。
+在 $e_j,i_j$ 比较自然性下，将两个 $\lambda$ 复合
+送入 $X_3(T)$，所得相同，$i_3(T)$ 单射给
+$\lambda_\alpha(T)\operatorname{res}
+=\operatorname{res}\lambda_\alpha(S)$。
+实际 lam\_family 即这样构造。
+设闭 Chern 上链 $r$ 在 $U_\alpha$ 上为 $d\beta_\alpha$。
+定义 $\rho(x)=r\cup x$、$\eta_\alpha(x)=\beta_\alpha\cup x$。
+由 Leibniz，$d\rho=\rho d$，
+$d\eta_\alpha+\eta_\alpha d=\rho$。
+若 $x$ 为指定次数 $a$ 的相对闭元，
+$\eta_\alpha x-\eta_\beta x$ 闭；
+FirstChernCoboundary 与 FormCup 给其普通同调像
+为 $e_3(c\,u^{-1}du\wedge\omega)$。
+而第511章给
+$i_3(\lambda_\alpha[x]-\lambda_\beta[x])
+=e_3(c\,u^{-1}du\wedge\omega)$。
+由 $i_3$ 单射得到相对同调差的精确等式，
+正是第506章修正截面所需条件。
+cone\_apply 用 CovDesc、One、ConeKill，
+第510章 OneSurj 保障全局锥投影满射，故 $\rho x$ 是相对边界。
+这补足 cov\_kill 的核心；几何仿射比较、除子覆盖、
+Chern 局部上链以及 CovDesc 仍需单独审计。
+
+\chapter{Cosieve 零延拓与相对闭代表}
+\label{ch:rel-lift-513}
+固定 HodgeSurjectivity/RelativeLiftCosieves/RelLiftOf.lean。
+设 $Q$ 是范畴 $C$ 的 cosieve，即对象属于 $Q$ 时
+沿任意出箭头到达的对象仍属 $Q$。
+Cech 型 $n$ 上链以长度 $n$ 的可合成箭头为索引。
+若首对象在 $Q$，则全部对象在 $Q$，该链唯一提升
+至 $Q$ 的全子范畴。
+对 $Q$ 上上链 $b$，定义 $\operatorname{ext}b$
+在首对象属 $Q$ 的链上取原值，否则为0。
+限制 $\operatorname{res}\operatorname{ext}b=b$。
+当首对象属于 $Q$，所有面链仍属于 $Q$，
+各系数映射及面符号一致，因此
+$\operatorname{res}d\operatorname{ext}b=db$。
+不声称 $d\operatorname{ext}=\operatorname{ext}d$
+在所有链上成立：首对象不在 $Q$ 但后继在 $Q$ 时
+删首面可能产生非零值。
+设 $[z_0]\in H^n(C)$ 拉回到闭子空间为0，
+OnIso 的单射及自然性给 $\operatorname{res}_Q[z_0]=0$。
+若 $n>0$，取 $b$ 使 $\operatorname{res}_Q z_0=db$，
+令 $z=z_0-d\operatorname{ext}b$。
+则 $dz=0$、$[z]=[z_0]$、$\operatorname{res}_Q z=0$。
+若 $n=0$，限制边界为0，直接取 $z=z_0$。
+这恢复 RelLift；仅需 OnIso 的相关单射部分，
+但其几何构造仍为输入。
+相对复形是限制映射核而非所有普通零类的集合，
+故不能将此结果误读为相对类到普通类恒单射。
+
+\chapter{吹起覆盖的局部比较与 RelInj 全局回传}
+\label{ch:rel-inj-514}
+固定 HodgeSurjectivity/EtaleChartBaseChange/OptUCoverPre.lean、
+RelInjOf.lean。
+真实 Blow 数据提供 $U=Z\setminus i(W)$、
+沿 $W$ 的仿射图 $V_\alpha$，以及在 $U$ 上的同构。
+以 $\mathrm{Option}(\iota)$ 为指标，none 对应 $U$，
+some $\alpha$ 对应 $V_\alpha$。
+点在 $i(W)$ 中则由 $W$ 的覆盖进入某 $V_\alpha$，
+否则进入 $U$；故这是覆盖。
+对非空有限 $S$，capU 的至少属于一个条件
+由属于每个 $s\in S$ 蕴含，
+故 capU 等同于交开集；空集时则为覆盖 cosieve，
+不等于把空交直接置为全站点。
+由 SiteLaws，基变换的 capU 与开集反像相容。
+若 none 属于 $S$，交开集包含于 $U$，
+IsoBij 给相对复形比较双射。
+否则选 some $\alpha$ 属于 $S$；
+分离性给非空有限仿射交仍仿射，
+ChartLaws 将该交的坐标限制为新的 chart，
+ChartBij 给各次数相对同调双射。
+以此为逐交输入，CovDesc 与 MVBij
+给覆盖 cosieve 上相对比较的同调单射。
+若原相对闭元 $z$ 拉回为相对边界，
+限制后仍为相对边界，故其覆盖 cosieve 类为0。
+ZarRel 给全开 cosieve 到覆盖 cosieve 的比较单射，
+所以全开 cosieve 中的相对类也为0。
+若 $n>0$，取该处相对原像 $b'$，
+TopRes 的逐上链双射提升至原站点 $b$，
+其相对性由 TopRes 的成员等价保证，
+再由逐链单射及微分相容得 $db=z$。
+若 $n=0$，覆盖类为0就是上链为0，
+同样逐级用单射回传。
+故原相对零成立，得到 RelInj。
+RelInj 的实际关键为 ChartBij/IsoBij 与相对下降；
+此章不从一般吹起的普通同调比较推断相对同调双射。
+
+\chapter{终端 EveryCharacter 的真实调用及临界线归约}
+\label{ch:terminal-every-515}
+固定 src/Main.lean、Supplements/Kernels/MainTheorems.lean、
+CharacterBoxes/MainConclusion.lean、EveryCharacter.lean、
+ClaimStrip.lean、Formalism/GammaFactorNonvanishing/CritLine.lean。
+Main 的 LFunction\_eq\_zero\_re := claimAll.2.1；
+claimAll := (allChi,Claim.strip allChi,Claim.zeta allChi)。
+allChi := FinalTheorems.everyCharacter。
+该命题实际为对每个正模数 $N$、每个复 Dirichlet 特征
+$\chi$ 及 $\Re s>1/2$，
+若 $\chi\ne1$ 或 $s\ne1$，则 $L(\chi,s)\ne0$。
+它由 everyCharacter\_of\_row 接收
+galoisLocalGlobalStrong\_recParameter，
+再以同一个 $h$ 构造 OpenLiteratureStatements 的两项 Row
+及 recTExists，并调用 vwin\_of\_row $h$。
+另一方面 plugAll 使用 plugWin 与 imprimitive；
+plugWin 使用 shapeWin、supplyChi 以及全局 Hyps，
+并非仅由 VWin 推出 EveryCharacter。
+在 EveryCharacter 已证条件下，对 $0<\Re s<1$ 的零点，
+若 $\Re s>1/2$ 即矛盾。
+若 $\Re s<1/2$，先换到本原特征：
+有限 Euler 因子 $1-\psi(p)p^{-s}$ 非零，
+因为 $|\psi(p)p^{-s}|\le p^{-\Re s}<1$。
+故原零点给本原零点。Gamma 因子在正实部非零，
+所以完成函数在 $s$ 为零。
+本原函数方程给逆特征的完成函数在 $1-s$ 为零，
+而 $\Re(1-s)>1/2$ 且 $1-s\ne1$，
+故 EveryCharacter 再给矛盾。
+只剩 $\Re s=1/2$。
+模数1 特征的 $L$ 函数即 zeta，
+结合标准函数方程及非平凡零点条件得 RH。
+这里只审计条件归约；没有从这些恒等式独立推出右半平面无零。
+
+\chapter{VWin 与 Siegel--Weil 的直接调用边界}
+\label{ch:terminal-sw-audit-516}
+固定 DenseThresholdCases/VwinOfRow.lean、
+ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean。
+实际 vwin\_of\_row $h$ 调用
+One.Join.automorphic\_window\_of\_inputs
+(OpenImageCondition.mk $h$) baseChangeN $h$。
+名称搜索定位 TopMainZj.lean 中的下一层
+v\_window\_of\_depth\_zero\_residual\_bc\_cm，
+本批未逐项审计其证明体。
+every\_character\_of\_literature\_of\_vWin 调
+Lit.every\_character\_of\_theta\_integrals\_local\_matching，
+实参包括 published\_results\_eigen、published\_results\_first、
+theta\_integrals\_agree\_and\_local\_matching 的两投影、
+topCovolSlim2\_use\_alt\_alt 的算术几何结果、
+local Langlands 参数存在性及 VWin。
+其中 published\_results\_first 的
+weilSiegelFormulaUnitary 字段使用 weil\_siegel\_formula\_unitary\_of\_literature，
+其证明体为 UpperTheory.Lit.Sw47.weilUnitary。
+published\_results\_eigen 的 siegelWeilUnitaryConvergent2
+调用 GlobalTheory.CompanionTheory.SW.siegelWeilUnitaryConvergent。
+theta 匹配调用 PositivityTheory.ThKR.theoremK\_head2，
+以 eis\_bl\_of\_literature 与 siegel\_weil\_std\_of\_literature 为输入。
+这是实际至少三条需要审计的 Siegel--Weil 相关支路。
+名称搜索将 Sw47.weilUnitary 定位至 FockAnisoFree.lean：
+weilSiegelFormulaUnitary\_of\_two 接受
+weilThetaConvergence 与 PositivityTheory.Rg.Wsf.weilSiegelFormula。
+这只是搜索所得下一层片段，不是传递依赖验收。
+第211章 SchwartzBruhatConvergence 的等秩反例保持；
+尚未确定上述支路是否依赖其过强声明，
+不能用某个未使用命题的反例直接否定终端定理，
+也不能以检索未命中宣布绕开。
+需继续逐一追踪以上三支实际常量及 baseChangeN、
+RowSrc、VWin 的实质输入，并执行可信内核重放和公理审计。
+第509--514章为相对覆盖机制的纸面重构，
+第515--516章为终端条件归约和直接调用审计。
+未重读原 PDF、未独立 Lean kernel replay，
+未确认 XeLaTeX 编译。GRH 尚未独立证明。

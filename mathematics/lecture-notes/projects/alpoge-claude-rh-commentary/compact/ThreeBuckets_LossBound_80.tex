@@ -1,0 +1,179 @@
+\Page{三项参数窗口的共同证书}{III.6；OneLeThresholdMulPowers}
+令 $x>1$、$b>0$、$m\ge0$、$T\ge1$、$K\ge1$，且 $0<\varepsilon<1/4$。为与 Lean 的 \texttt{Par}、\texttt{Facts} 对照，置
+\begin{equation}\tag{H1}
+ U=mTb,\qquad s=100K\frac{x^{4\varepsilon}}x,
+ \qquad a=xb,\qquad X'=P.Xp,\quad X''=P.Xpp.
+\end{equation}
+所有参数与指数均取原始窗口中的同一组值。所需三项预算分别为
+\begin{align}\tag{H2}
+ \mathscr D_4&=2(\log4)mT X'Q_2,\\
+ \mathscr D_7&=\frac{4mTa C_{\rm ord}J_{\rm ord}}q\bigl[\log(qM)\bigr]^2,
+ &q&=2^{e_2},\quad M=\max(Y,X''),\nonumber\\
+ \mathscr D_8&=4mTa I_b\left(4\rho+\frac1{p_0}\right)\log(2X').\nonumber
+\end{align}
+目标是在具体窗口证书成立时逐项证明
+\begin{equation}\tag{H3}
+ \mathscr D_4\le(2C\log4+3s)U,
+ \qquad\mathscr D_7\le sU,\qquad\mathscr D_8\le sU.
+\end{equation}
+其中 $C=P.C$，且 $0\le C\le K$；$C_{\rm ord}=P.Cord$ 是另一常数，不能与 $C$ 混淆。由 $4\varepsilon<1$ 可知，对固定 $K,\varepsilon$ 而言 $s(x)\to0$，故足够大的 $x$ 满足 $s\le1$。
+
+\textbf{缩放引理。} 对 $m\ge0,T\ge1,b>0$，若 $A\le s b$，则 $mTA\le sU$；若 $A\le(C+s)b$，则
+\[
+ 2(\log4)mTA\le(2C\log4+3s)U.
+\]
+\textbf{证明。} 第一式逐项乘以 $mT\ge0$。第二式同理，并利用 $2\log4<3$ 及 $s\ge0$。\hfill$\square$
+
+以下将 \texttt{Facts} 中的正性、比较和幂次界压缩为可核对的\emph{窗口证书}。这只是把长参数表中确实用到的字段抽出，并不改变它们在原始定理中的量词顺序。
+
+\Page{高区间预算：四项剩余的精确分解}{III.6；size\_prime\_high\_bound}
+在 \texttt{OneLeThresholdMulPowers.lean} 中，展开 $Q_2$ 后的关键恒等式是
+\begin{equation}\tag{H4}
+ X'Q_2=Cb+A_1+A_2+A_3+A_4,
+\end{equation}
+其中
+\begin{equation}\tag{H5}
+ \begin{aligned}
+ A_1&=CX(\eta+S_c),&
+ A_2&=C\frac bn\ell_xw_8,\\
+ A_3&=CXt\ell_xw_8,&
+ A_4&=Xb_o.
+ \end{aligned}
+\end{equation}
+这里 $X,S,z,E$ 是 \texttt{Facts} 所引入的正参数，$S_c$ 对应 $P.Sc$，$b_o$ 对应 $P.bo$。要求以下从窗口中提取的证书：
+\begin{equation}\tag{H6}
+\begin{gathered}
+ 0\le\eta,S_c\le S,\quad 8KXS\le sb,\\
+ n\ge x^2,\quad 0\le\ell_x,w_8\le z,\quad z^2\le x^{4\varepsilon},\\
+ 0\le t\le E,\quad z^2\le x,\quad 4KExX\le sb,\\
+ 0\le b_o\le b_{\rm aux},\quad4Xb_{\rm aux}\le sb.
+\end{gathered}
+\end{equation}
+\textbf{定理 23（高区间主项及四项剩余）。} 在 (H1)、(H4)--(H6) 下，$X'Q_2\le(C+s)b$，从而第一条 (H3) 成立。
+
+\textbf{证明。} 因 $0\le C\le K$，逐项计算得
+\begin{align*}
+ 4A_1&\le 8KXS\le sb;\\
+ 4A_2&\le4Kb\frac{z^2}{x^2}
+ \le4Kb\frac{x^{4\varepsilon}}{x^2}\le sb;\\
+ 4A_3&\le4KXEz^2\le4KExX\le sb;\\
+ 4A_4&\le4Xb_{\rm aux}\le sb.
+\end{align*}
+第二行最后一步只用 $x>1$ 及 $4\le100x$。于是 $\sum_{i=1}^4A_i\le sb$，将其代入 (H4) 得 $X'Q_2\le(C+s)b$。再用缩放引理即得
+\[
+\boxed{\mathscr D_4\le\bigl(2C\log4+3s\bigr)mTb.}
+\]
+这保留了主项 $2C\log4$，没有把高区间预算错误地计入十个普通小项。\hfill$\square$
+
+\Page{阶数项：轨道分母的统一控制}{III.6；size\_orders\_bucket\_bound}
+置 $q=2^{e_2}>0$、$M=\max(Y,X'')$。此处需要的窗口证书是
+\begin{equation}\tag{H7}
+ 0\le C_{\rm ord}\le K,\quad
+ 0\le J_{\rm ord}\le z,\quad
+ q\ge x^2,\quad
+ 0\le\log(qM)\le4z,\quad
+ z^3\le x^{4\varepsilon}.
+\end{equation}
+对于实际 \texttt{Par}，$C_{\rm ord}$ 由 \texttt{first\_kind\_bound} 选择；$J_{\rm ord}$ 是低阶轨道数量参数。要特别注意 $q=2^{e_2}$ 在预算式中位于分母：若只有 $q\ge1$，下述平方根尺度的节省不能成立。
+
+\textbf{定理 24（阶数预算）。} 在 (H1)、(H2)、(H7) 下，
+\begin{equation}\tag{H8}
+ \boxed{\ \mathscr D_7\le\frac{64}{100}sU\le sU.\ }
+\end{equation}
+\textbf{证明。} 利用所有因子非负，依次估计
+\begin{align*}
+ \mathscr D_7
+ &\le4mT(xb)\frac{Kz(4z)^2}{x^2}\\
+ &=64mTb\,K\frac{z^3}{x}\\
+ &\le64mTb\,K\frac{x^{4\varepsilon}}x
+ =\frac{64}{100}sU.
+\end{align*}
+最后一步恰好使用 $s=100Kx^{4\varepsilon-1}$。无须对不同 $p$ 的阶数重新求和：所有这类贡献已归并在 $C_{\rm ord}J_{\rm ord}/q$ 的窗口预算中。\hfill$\square$
+
+\textbf{量词要求。} 在应用时须对\emph{同一}组 $m,T,a,q,M$ 证明 (H7)，而不是分别为每个素数选取不同的 $q$。Lean 在 \texttt{size\_orders\_bucket\_bound} 中通过 $\texttt{F.n2x}$、$\texttt{F.n2n}$、$\texttt{F.Joz}$ 和对 $\log(qM)$ 的拆分得到这些比较；其中 $z^3\le x^{4\varepsilon}$ 是充分大的 $x$ 的幂对数控制。
+
+\Page{窄带项：参数长度和端点控制}{III.6；size\_band\_bound}
+与阶数项不同，窄带项的损失来自同时靠近 $X'$ 的素数幂所需的窗口宽度 $\rho$ 与带数 $I_b$。这里单独采用如下证书：
+\begin{equation}\tag{H9}
+\begin{gathered}
+ 0\le I_b\le z,\qquad 0\le\rho\le x^{-2},
+ \qquad p_0\ge x^2,\\
+ 0\le\log(2X')\le2z,\qquad z^2\le x^{4\varepsilon}.
+\end{gathered}
+\end{equation}
+\textbf{定理 25（窄带预算）。} 在 (H1)、(H2)、(H9) 下，
+\begin{equation}\tag{H10}
+ \boxed{\ \mathscr D_8\le\frac{40}{100K}sU\le sU.\ }
+\end{equation}
+\textbf{证明。} $1/p_0\le x^{-2}$，故
+\begin{align*}
+\mathscr D_8
+&=4mTa I_b\left(4\rho+\frac1{p_0}\right)\log(2X')\\
+&\le4mT(xb)\cdot z\cdot5x^{-2}\cdot2z\\
+&=40mTb\frac{z^2}{x}
+\le40mTb\frac{x^{4\varepsilon}}x
+=\frac{40}{100K}sU.
+\end{align*}
+因 $K\ge1$，末项不大于 $sU$。\hfill$\square$
+
+原始形式化证明由 $\texttt{F.Ibu}$、$\rho$ 的二次幂上界、$\texttt{F.px}$、$\texttt{F.hXp}$ 及 $\texttt{F.logX}$ 获得这些比较；其中最后一项表示 $\log(2X')$ 的统一上界。上式只使用宽度和带数的乘积，不需要假设不同窄带互不重叠。窄带的\emph{实际}计数结果则已作为前置组合定理进入 $I_b$。
+
+\Page{从素数分类进入 \texttt{loss\_bound}}{III.6；SecondKindBucket、AdmissibleSchurLemma}
+为使三项预算与实际 $\operatorname{gain}$、$\tau$ 对应，须先建立 \texttt{SecondKindLoss} 的输入。它不只要求 $\mathscr D_4,\mathscr D_7,\mathscr D_8$ 的大小，还精确涉及以下数据：
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{30mm}X@{}}\toprule
+输入&实际须验证的条件\\\midrule
+素数集合与分区&$\mathcal P$ 中各 $p$ 为素数；$\mathrm{served}$ 类满足 $p\le X''$，$\mathrm{high}$ 类满足 $p>X''$\\
+系数与支持&$0\le a_t\le a(1+\theta)$，$0\le\theta\le1/2$；所有被计入的 $I_{j,t,p}$ 为奇指数，$w_{j,t,p,i}\ge w''$\\
+层级素数&特殊素数 $d\ge4$；低素数 $p<p_0$ 满足 $K_0\le p^{L_1(p)-1}$\\
+服务与丢弃&服务类具有 $T_p\subseteq T$ 及局部 $\operatorname{SizeData}_2$；非服务类所有 $j$ 的 $\operatorname{gain}(j,p)=0$ 且 $\tau(p)=0$\\
+局部误差&服务类 $\operatorname{fl}(p)\le\operatorname{flF}(p)$、$\operatorname{lo}(p)\le\operatorname{loF}(p)$\\
+全局身份&\texttt{UnitRule} 保证地方增益、素数增益、特殊素数修正和总成本是同一组数据\\\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{引理 26（奇指数局部粗界）。} 若 $p\ge2$ 且 $0\le a_t\le\frac32a$，则
+\begin{equation}\tag{H11}
+ \sum_{i\ge1,\ i\,\mathrm{odd}}\frac{a_t}{p^i}
+ =\frac{a_t p}{p^2-1}\le\frac{2a}{p}.
+\end{equation}
+\textbf{证明。} 对 $p\ge2$，$p^2/(p^2-1)\le4/3$，于是右端至多 $(3a/2)(4/(3p))=2a/p$。\hfill$\square$
+由此，对非负的实际局部系数损失 $\operatorname{askAt}$，只要其逐项不超过上式的奇素数幂总和，就有
+\begin{equation}\tag{H12}
+ 2\log p\,\operatorname{askAt}(j,t,p)
+ \le4a\frac{\log p}{p}.
+\end{equation}
+这正是 \texttt{loss\_bound} 中 $\texttt{hTop}$ 的数值来源。再结合 \texttt{UnitRule} 对全部素数分区求和，可将原始成本归并为阶乘、$C_p$、低/高素数、轨道、未服务标签、阶数、窄带、截断、特殊素数和第二类素数的十一项。
+
+\Page{窗口预算与实际算术家族的接合}{III.6；joint\_core、stLoss7}
+令 $\mathcal C$ 是候选素数，$\mathcal R$ 是坏轨道计数集合。对每个实际家族成员 $\upsilon$，除了上一页的 \texttt{SecondKindLoss} 条件，还须验证
+\begin{equation}\tag{H13}
+\begin{aligned}
+ &\sum_{p\in\mathcal C}\frac{\log p}{p}
+ (2\mathbf1_{\{\Sigma(p)>\theta\}}+4\Sigma(p))\le x^{-9},\\
+ &\sum_{p\in\mathcal R}\frac{\log p}{p}
+  \#\{t\in T:\operatorname{Bad}(p,t)\}
+ \le |T|x^{-2+\varepsilon},\\
+ &\operatorname{io}_{\upsilon}(p)
+ \le\frac{4am|T|}{p}\Sigma(p)
+ \quad(p\in\mathcal C),
+\end{aligned}
+\end{equation}
+并要求 $p$ 为第二类时属于 $\mathcal C$ 且 $\Sigma(p)>\theta$，服务类中未服务的标签只可能出现于 $\mathcal R$ 的坏轨道。这些条件连同局部十一项输入，在 Lean 中合并为 \texttt{PrimeClassLossHypotheses}。
+
+\textbf{定理 27（统一预算与实际映射）。} 对于固定的参数 $P$，若 \texttt{PrimeClassLossHypotheses}、\texttt{WindowsD} 和 \texttt{LargeX} 成立，且 $P.Cord$ 选为 \texttt{first\_kind\_bound} 所给通用常数与零的较大者，在同一参数上有 $0\le s\le1$，则每个家族成员 $\upsilon$ 满足
+\begin{equation}\tag{H14}
+\begin{aligned}
+ \operatorname{ASK}_{\upsilon}-\operatorname{Ga}_{\upsilon}
+ &\le(2C\log4+13s)U\le(3C+13)U,\\
+ \sum_{p\in\mathcal C}(\log p)\operatorname{io}_{\upsilon}(p)
+ &\le sU\le U.
+\end{aligned}
+\end{equation}
+\textbf{证明。} 在相同的参数窗口上调用 \texttt{loss\_bound}，再由坏轨道估计、第一类的阶数界与第二类阈值估计，得到
+\[
+ \operatorname{ASK}_{\upsilon}-\operatorname{Ga}_{\upsilon}
+ \le\sum_{\nu=1}^{11}\mathscr D_\nu.
+\]
+上一轮已核算其中十项小损失及合计常数；本轮定理23--25把第4、7、8项的参数比较逐项写出，故上式不超过 $(2C\log4+13s)U$。分母指标由 (H13) 和 \texttt{io\_discriminant\_bound} 进入 $\mathscr D_{\mathrm{io}}=amT x^{-9}\le sU$。最后利用 $2\log4<3$、$s\le1$。\hfill$\square$
+
+\textbf{构造层面的剩余输入。} 上述定理在明示前提下闭合。下文根据 $\texttt{loss\_setting\_family}$ 与 $\texttt{losses\_of\_small\_share\_weight}$，逐项核对所选权重、标签、轨道及 $\texttt{LinkG}$ 数据如何满足 $\texttt{PrimeClassLossHypotheses}$。\texttt{joint\_discriminant\_eventually} 保证在固定 $\varepsilon,e,K$ 后存在足够大的起点 $x_0$；这并不表示 $x_0$ 可对所有 $\varepsilon$ 统一选择。全局主不等式 (M) 还需要周期、余体积和秩等独立的算术输入。

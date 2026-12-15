@@ -1,0 +1,266 @@
+% Batch 96: frame corank, base extension, HN steps and slope transport.
+\chapter{框架算子的总迹与正交补局部迹}
+\label{ch:frame-trace-complement-613}
+固定 HarderNarasimhan/HarderNarasimhanProofs/
+FrameLinearAlgebraFirst.lean 的 frame_linear_algebra_first。
+设 $B_i:V_i\to H$ 为有限维复 Hilbert 空间间线性映射，
+$c_i>0$，$N_i\subset V_i$ 为子空间。
+记 $d_i=\dim V_i,R=\sum_i d_i>0$，
+$A_i=c_iB_i^*B_i-1$，$Q=\sum_i c_iB_iB_i^*$。
+设 $\sum_i\|A_i\|_{\rm HS}^2\le eR$，$0\le e\le1/4$。
+由迹的循环性及 HS Cauchy--Schwarz，
+\[
+ T=\operatorname{tr}Q=R+\sum_i\operatorname{tr}A_i
+ \ge R-\sum_i\sqrt{d_i}\|A_i\|_{\rm HS}
+ \ge R(1-\sqrt e)>0 .
+\]
+令 $S=\sum_i B_iN_i,\ W=S^\perp$，$P_W$ 为正交投影，
+$q_i=d_i-\dim N_i$，且 $\sum_i q_i\le\varepsilon R$。
+由 $R>0$ 及 $q_i\ge0$ 知 $\varepsilon\ge0$。
+因为 $P_W B_i$ 在 $N_i$ 上为0，若 $P_i$ 是
+$N_i^\perp$ 的正交投影，则 $P_W B_i=P_W B_iP_i$。
+故
+\[
+ \operatorname{tr}(P_WQ)=\sum_i c_i\|P_WB_iP_i\|_{\rm HS}^2
+ \le\sum_i c_i\|B_iP_i\|_{\rm HS}^2
+ =\sum_i(q_i+\operatorname{tr}(P_i A_i)).
+\]
+再用 $\|P_i\|_{\rm HS}=\sqrt{q_i}$ 及两次
+Cauchy--Schwarz 得
+\[
+ T_W\le\varepsilon R+R\sqrt{\varepsilon e}.
+\]
+空子空间时投影为零，等式仍成立。
+此为源 fam_bound、W_upper 与 hCS 的矩阵证明。
+不假定 B_i 满射、单射或精确等距。
+
+\chapter{中心化框架迹及余秩不等式的显式吸收}
+\label{ch:frame-corank-614}
+固定同文件 final_real1。沿用第613章，记
+$D=\dim H,w=\dim W$。若 D=0，则 w=0，目标平凡。
+设 D>0，$\eta\ge0$，且
+$\operatorname{tr}(Q^2)\le(1+\eta)T^2/D$。
+因 Q Hermitian，
+\[
+ X=\|Q-(T/D)1\|_{\rm HS}^2
+ =\operatorname{tr}(Q^2)-T^2/D\le\eta T^2/D.
+\]
+用 HS Cauchy--Schwarz 得
+$T_W\ge(T/D)w-\sqrt w\sqrt X$。
+若 $\varepsilon\ge1/4$，由 $w\le D$ 立即得到所需界。
+否则令 $y=D\sqrt X/T\ge0$，则 $y^2\le\eta D$，
+且 $R\le2T$（第613章及 $\sqrt e\le1/2$）。
+将上下界合并，乘正因子 $D/T$ 得
+\[
+ w-\sqrt w\,y\le2D(\varepsilon+\sqrt{\varepsilon e}).
+\]
+由 $(\sqrt w-y)^2\ge0$ 得
+$\sqrt w\,y\le(w+y^2)/2$，从而
+\[
+ w\le y^2+4D(\varepsilon+\sqrt{\varepsilon e})
+ \le D(\eta+4\varepsilon+4\sqrt e).
+\]
+最后一步使用 $\varepsilon<1/4<1$。
+这完整恢复 FrameLA1 的纯线性代数结论，
+包括 D=0 及大亏损参数分支。
+与第608--610章结合时，e 是压缩后的误差 $2e_0$，
+$\eta=5sg+3\sqrt{de}$；不能误用压缩前的 e0。
+原几何模型的 F1/F2 成立性仍独立于本定理。
+
+\chapter{数域嵌入后的复线性秩保持}
+\label{ch:place-rank-615}
+固定 PlaceSplit.lean 的 finrank_span_complex。
+设 K 数域，$v:K\hookrightarrow\mathbb C$ 为嵌入，
+$V$ 有 K 基 b，N 为整数环子模。
+取 $x_1,\ldots,x_r\in N$ 为 $KN$ 的 K 基
+（从生成集 N 中选取有限极大线性无关子集）。
+其坐标列矩阵秩为 r，存在一个非零 r 阶子式。
+应用单射域嵌入 v 后，该子式仍非零，
+故嵌入后的坐标列在复数上仍线性无关。
+其余 $x\in N$ 的 K 线性展开经 v 变为复线性展开，
+故这些列亦生成复坐标空间。r=0 时空间均为零。
+若 $X_v$ 可逆，乘 $X_v^{-1}$ 不改变秩，
+因此
+\[
+ \dim_{\mathbb C}\operatorname{span}_{\mathbb C}
+ fcoord_{b,X,v}(N)=\dim_K KN=rk_K N.
+\]
+源使用 li_map、span_le 及 map_span，
+上述非零子式给独立纸面证明。
+关键不是一般 Q 线性无关在复化后保持：
+必须是 K 线性无关与相同嵌入的坐标。
+本章仅证明单一无穷位的复秩，
+不由此直接推出整数格子离散性或实余体积公式。
+
+\chapter{附加行投影与矩阵余秩的数域传递}
+\label{ch:frame-place-corank-616}
+固定 TheoremFSharp.lean 的 thmF_place。
+设 $B_i:V_i\to W$ 为 K 线性映射，
+$N_i$ 为整数环子模，$M=\sum_i B_iN_i$。
+实际 $Ball_i$ 的真行块为
+$Y'^{-1}v(\operatorname{Mat}_{b_i,b'}B_i)Y_i$，
+其中 $Y_i,Y'$ 可逆；附加行数为 $|\kappa_1|$。
+由第615章，复化源子空间 $N_i^\mathbb C$
+及目标 $T=M^\mathbb C$ 分别有维数 $rk_K N_i,rk_K M$。
+定义 $S=\sum_i Ball_i N_i^\mathbb C$
+位于 $\mathbb C^{\kappa\sqcup\kappa_1}$，
+投影 P 到真行。由实际 hBall 等式与 fcoord_map，
+$P(S)\subset T$。证明只需逐生成元识别，
+再用复线性闭包与有限和。
+P 满射，零扩张给原像，$\dim\ker P=|\kappa_1|$。
+限制于 S 得
+$\dim S=\dim P(S)+\dim(S\cap\ker P)
+\le rk_K M+|\kappa_1|$。
+因此
+\[
+ |\kappa|-rk_K M
+ \le|\kappa|+|\kappa_1|-\dim S=\dim S^\perp .
+\]
+代入第614章的 FrameLA1，
+得到实际 thmF_place 的上界
+$(\eta+4\varepsilon+4\sqrt e)|\kappa\sqcup\kappa_1|$。
+不要求真行投影在 S 上单射，
+亦不将附加行视为真实格子坐标。
+结合 $(1-\delta)|\kappa\sqcup\kappa_1|\le|\kappa|$
+且 $\delta<1$，恢复第611章的目标亏损比例。
+真实 hBall 与局部高度条件仍必须另行建立。
+
+\chapter{HN 截断的超模闭合与饱和性}
+\label{ch:hn-supermod-saturation-617}
+固定 HNStep.lean 的 hnStep_of、
+FrameHermSharpB.lean 的 frameB_hnStep。
+在格子 L 内记 $g(N)=\deg N-\theta\,rk N$。
+源 DegSupermod 提供秩模性及度数超模性，故
+$g(A)+g(B)\le g(A+B)+g(A\cap B)$。
+令 P(A) 表示所有 $N\subset A$ 有 $g(N)\le g(A)$。
+对非零 A，MuChar 给 P(A) 等价于 $\mu_{\min}(A)\ge\theta$。
+若 P(A),P(B)，且 $N\subset A+B$，
+超模性与 P(A) 给 $g(N)\le g(N+A)$；
+再用 P(B) 给 $g(N+A)\le g(A+B)$。
+因此 P(A+B) 成立；P(0) 平凡。
+源 FinSup 将所有满足条件的非零子模的上确界
+表示为有限和 F，故 $F\subset L$、P(F)，
+且所有合格子模包含于 F。
+取 F 在 L 中的实饱和 $F'$，由 SatR、SatBasic
+得 $F\subset F'\subset L$、秩相等。
+若 $F'=0$ 则 F=0 已饱和。
+否则对 $M\subset F'$，超模性与 P(F) 给
+$g(M)\le g(M+F)$。因为 F 和 F' 同秩，
+$M+F$ 与 F' 同秩；同秩包含下度数单调给
+$g(M+F)\le g(F')$。
+故 P(F')，于是 $\mu_{\min}(F')\ge\theta$，
+由最大性 $F'\subset F$，即 F=F'。
+这证明截断饱和、非零时最小斜率不小于阈值，
+以及所有合格子模的包含性。
+保留 DegSupermod、MuChar、FinSup、SatR、SatBasic
+的底层格子性质，不能仅凭一般模的任意上确界有限化。
+
+\chapter{HN 最大商斜率、严格阈值及斜率计数}
+\label{ch:hn-quotient-count-618}
+固定同 HNStep.lean 后半及 FrameHermSharpB.lean。
+沿用 F 的饱和性，若 $F<N\subset L$ 则
+$rk N>rk F$（源 SatBasic 的同秩相等性质）。
+假设存在这样的 N 满足增量斜率≥$\theta$。
+由 RatioMax 选饱和 $N_0>F$ 达到最大增量斜率
+$\alpha=(\deg N_0-\deg F)/(rk N_0-rk F)\ge\theta$。
+对任意 $F<X\subset N_0$，有
+$g(X)-g(F)\le(\alpha-\theta)(rk X-rk F)
+\le(\alpha-\theta)(rk N_0-rk F)=g(N_0)-g(F)$。
+X=F 亦成立。对 $M\subset N_0$，由超模性及 P(F)
+得 $g(M)\le g(M+F)\le g(N_0)$。
+故 P(N0)，从而 $N_0\subset F$，矛盾。
+因此每个严格上层的增量斜率严格小于 $\theta$。
+源 frameB_count_lt 调用 polygon_slopes_characterization：
+$rk F=\#\{j:\lambda_j\ge\theta\}$。
+由于 $\lambda_j<\theta$ 与 $\lambda_j\ge\theta$
+互补，得 $\#\{j:\lambda_j<\theta\}=rk L-rk F$。
+等于阈值的斜率进入保留截断，不能错改为严格大于。
+源 frameB_sum_sl 由多边形斜率总和等于度数给
+$\sum_j(2\lambda_j+c)=rk L(2\mu(L)+c)$（正秩）。
+实际 $c_K=-\log2+\logDisc(K)/[K:\mathbb Q]$，
+muDef、muMaxDef、muMinDef 都按 $2\lambda+c_K$ 归一化。
+此章补足第611章截断性质的逻辑链；
+polygon_slopes_characterization 与 RatioMax 本身仍为输入。
+
+\chapter{格子有界映射、商度数及无穷位几何平均}
+\label{ch:slope-mean-transport-619}
+固定 SlopeIneq.lean、SlopeIneqMean.lean。
+对离散格子 $\alpha(G),\beta(G)$，若两核相等，
+存在整数线性同构 $T:\alpha(G)\to\beta(G)$，
+由 $T(\alpha g)=\beta g$ 定义。
+若 $\|\beta g\|\le C\|\alpha g\|,\ C>0$，
+取整数基，范数不等式先延伸至有理系数（清分母），
+再由有限维连续性延伸至实系数。
+于是 $T^*T\le C^2 1$ 在实张成空间成立，
+余体积比为 $\sqrt{\det(T^*T)}\le C^r$。
+取负对数给
+$\deg\beta(G)\ge\deg\alpha(G)-r\log C$。
+源 rank_range_eq_and_degree_le 走 Gram determinant 证明。
+对非零像 Im 与其任意子格子 N'，先取其饱和 N''，
+同秩且 $\deg N'\le\deg N''$。在源格子 L 中取
+N 为 N'' 的原像。范数界通过实线性延伸及正交投影
+给商空间范数界：对 $x$ 减去源张成子空间内任意向量，
+其像落入目标商的被消子空间，取距离下确界。
+由 N'' 饱和及原像关系，N 饱和，两个商的核相同。
+因此商秩相等，商度数损失至多 $r\log C$。
+使用饱和商的度数可加性与 MuChar，
+得到 $\mu_{\min}(Im)\ge\mu_{\min}(L)-\log C$。
+对单射映射，逐子格子直接用度数界给
+$\mu_{\max}(L)\le\mu_{\max}(M)+\log C$。
+这些是 slopeIneq_of 的机制；保留格子饱和商的离散性
+及度数可加性，不对非饱和商直接使用余体积。
+数域情形，设 $\phi\ne0$、各无穷位算子范数 $a_v>0$，
+$s=\frac1{nPl}\sum_v\log a_v=\frac12 htMap$。
+源用 $c_v=a_v e^{-s}>0$、$X''_v=c_v X'_v$。
+则平均 $\log c_v=0$，新范数中算子范数为
+$a_v/c_v=e^s$（框架坐标使用逆矩阵）。
+零平均扭曲由 Twist 保持极端斜率；
+逐位范数平方求和给全局范数界 $e^s$。
+对像非零的 A 应用前述不等式，按 $2\lambda+c_K$
+归一化后，得到
+$\mu_{\min}^{def}(\phi A)\ge\mu_{\min}^{def}(A)-htMap$。
+这正是第611章 HN 截断高度传递所需方向。
+若 $\phi A=0$ 则包含关系平凡，不取零像斜率。
+保留 place_lattice_structure、Twist 与高度定义的真实兼容。
+
+\chapter{Bessel 双线性矩阵识别及真实框架的条件}
+\label{ch:bessel-block-real-620}
+固定 GlobalSchurBounds/TopDensityNGeSixteen.lean。
+实际 BesselId 给 BuRational、等距自同构 V、U_u
+与非零复标量 a_u，满足
+$Bu_u(\phi,F)=a_u besS_u(U_u\phi,VF)$。
+besS 对两变量复线性（第二变量的共轭由其定义中的
+反线性映射抵消）；不能将普通 Hermitian 内积
+直接当成双线性形式。源 bes_sum_left/right
+分别验证有限展开。
+在真实格子诱导基 $b_N,b_E$ 与正交基 $o_M,o_E$ 之间，
+写变基矩阵 $L_u=[o_M]_{b_N}$、$R=[o_E]_{b_E}$。
+令 $M_u=v(\operatorname{Mat}(Bk_u))$，
+源 block_eq 的双线性展开给
+\[
+ [besS(U_uo_M,Vo_E)]=R^{\mathsf T}M_u(a_u^{-1}L_u).
+\]
+这里是转置而非共轭转置。两变基矩阵与 a 非零
+保证 $Y_u=a_u^{-1}L_u,Y'=(R^{\mathsf T})^{-1}$ 可逆。
+源 exists_rowBasis 将 $D.sEE(V o_E)$ 的正交族
+补为整个 H 的正交基，额外行数为 Dall-Drows。
+由等距 $U_u$ 及 iotaC，$Vr0$ 的列为正交坐标，
+Parseval 给 $Vr0^*Vr0=1$。
+由基展开，$PMat\cdot Vr0$ 的真实行块恰为上述
+besS 矩阵；与 block_eq 合并得 $Y'^{-1}M_uY_u$。
+实际无穷位代表嵌入可能为 embLL 或其共轭，
+对全体矩阵一致施加恒等或共轭，保持行列式单位性、
+Gram 恒等及范数，不允许任意复域自同构。
+此为 blockReal_at_of 的构造机制。
+若权常数 c0≥0 且 c0=0，源码总定义的 KD=0，
+故 $\|KD-1\|_{\rm HS}^2=d_u^S$。
+当 $d_u^S>0,e_0<1$，与对角界矛盾，
+所以 c0>0，才能使用真实归一化的倒数。
+本批已展开 FrameLA1、thmF_place、HN 截断及
+高度平均传递，继续保留 BesselId 的算术供给、
+product_first_zeroth_parts 的真实秩公式、CutUp、adm2，
+以及 DegSupermod、MuChar、RatioMax、FinSup、
+polygon_slopes_characterization 的底层证明义务。
+第211章等秩反例完整传递隔离尚未完成。
+未重读原 PDF，未独立 Lean kernel replay、公理审计
+或 XeLaTeX 编译；GRH 尚未独立证明。

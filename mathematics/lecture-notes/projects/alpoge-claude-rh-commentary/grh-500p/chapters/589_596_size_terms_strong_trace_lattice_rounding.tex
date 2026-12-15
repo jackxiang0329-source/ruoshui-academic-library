@@ -1,0 +1,474 @@
+% Batch 93: four size terms, zeta Lipschitz, ledger bounds and lattice rounding.
+\chapter{SizeWindows 前两项误差的精确常数}
+\label{ch:size-t1-t2-589}
+固定 Formalism/SizeWindowBrackets/ChainSlopeWindows/
+LipschitzWeightAndMinimum.lean 中 SZ.T1,T2。
+设 $x\ge3,\epsilon>0$，$n>0,b>0$，并取
+$X=x^{1/2+\epsilon}$，$Y=x^{1/2+13\epsilon/8}$，
+$Q=n_Tmb$。实际 SizeWindows 给
+$m\ge x^{1/2-\epsilon}$、
+$n_T\ge nx^{-\epsilon/8}/2$、$a_E\le2xb$、
+$a_E\ge0$、$k\ge xm$。
+因此 $m,n_T,k,Q$ 均严格正，且 $X\le Y$。
+由 $Xm\ge x$，直接有
+\[
+ n_Ta_E\le2n_Txb\le2n_TYmb=2YQ.
+\]
+这是 T1；不能把 $a_E$ 与 ErrWindows 中的 a
+混为同一个参数而不检查比较条件。
+因为 $k\ge xm>0$，乘非负 $m$ 后交叉相乘得
+$m^2/k\le m/x$。故
+\[
+ n_Ta_E m^2/k\le2n_Txb(m/x)=2Q\le2YQ.
+\]
+这是 T2。实际 T1,T2 允许部分因子为0，
+但最后 proposition_size_bound 消去 Q 时
+必须使用上述严格正性。此二项为纯实代数证明。
+
+\chapter{SizeWindows 后两项及十倍误差预算}
+\label{ch:size-t3-t4-590}
+固定同文件 SZ.nT_bound,T3,T4，
+及 PChain.lean 的 size_windows_split。
+沿用第589章，另有 $m\le x^{1/2+\epsilon/2}$、
+$0\le n_{T2}\le n$、$k\le n^2x^{1/2-\epsilon}$。
+由 $n_T\ge nx^{-\epsilon/8}/2$ 乘正的
+$2x^{\epsilon/8}$，得 $n\le2n_Tx^{\epsilon/8}$。
+于是
+\[
+ 2nm x^\epsilon
+ \le4n_Tx^{1/2+\epsilon/2+\epsilon+\epsilon/8}
+ =4n_TY.
+\]
+乘 $mb$ 给 $m(2nmbx^\epsilon)\le4YQ$，即 T3。
+对 T4，因 $x^{-\epsilon}x^\epsilon=1$，
+\[
+ m\frac{n_{T2}kb x^\epsilon}{n^2x^{-\epsilon}}
+ =mb\frac{n_{T2}kx^{2\epsilon}}{n^2}
+ \le mb\,n x^{1/2+\epsilon}
+ \le2Q x^{1/2+9\epsilon/8}\le2QY.
+\]
+分母 $n^2x^{-\epsilon}>0$，故所有约分合法。
+四项合并：
+\[
+ n_Ta_E(1+m^2/k)+m(2nmbx^\epsilon+
+ n_{T2}kb x^\epsilon/(n^2x^{-\epsilon}))\le10YQ.
+\]
+乘 $P=x^{C\epsilon}\ge0$，利用实际 Err 上界，
+即得第587章 $Err\le10PYQ$。
+size_windows_split 只是将 SizeWindows 的定义拆成
+RestSize、Err 比较、基本正性、尺度限制等逻辑合取，
+其源码为 unfold 后 tauto，不是从任意正参数证明 RestSize。
+第587章的 26 与 $3\epsilon/8$ 余量现已获得
+四项原始代数估计的支持；真实几何数据是否满足
+RestSize 及其余条件仍需另证。
+
+\chapter{阶乘恒等式与主字符的全局 Lipschitz 控制}
+\label{ch:zeta-lipschitz-factorial-591}
+固定 Formalism/ZetaNonvanishing/GzLipschitz.lean。
+对整数 $k\ge1$，令 $A(k)=\sum_{n\le k}\Lambda(n)/n$、
+$\Psi(k)=\sum_{n\le k}\Lambda(n)$（均从1开始）。
+由 $\log j=\sum_{d\mid j}\Lambda(d)$，换有限求和，
+\[
+ \log(k!)=\sum_{n\le k}\Lambda(n)\lfloor k/n\rfloor .
+\]
+故 $kA(k)-\Psi(k)\le\log(k!)\le kA(k)$。
+源使用独立 Chebyshev.psi_le_const_mul_self，
+$\Psi(k)\le(\log4+4)k$，及 $k!\le k^k$，
+推出 $A(k)\le\log k+\log4+4$。
+另一方面 $\exp(k)\ge k^k/k!$ 给
+$\log(k!)\ge k\log k-k$，故 $A(k)\ge\log k-1$。
+在闭区间 $[k,k+1]$ 上，
+$G_z(x)=xA(k)-\Psi(k)-x\log x+(1+\gamma)x$；
+右端点新增的 $n=k+1$ 项权重为0，故仍成立。
+该表达式导数为 $A(k)-\log x+\gamma$。
+$k\ge1$ 时 $\log k\le\log x\le\log k+\log2$，
+且 $1/2<\gamma<2/3$，故绝对值 $\le K_0=\log4+7$。
+$k=0,x\in[1/2,1]$ 时 $A(0)=0$，
+$-\log2\le\log x\le0$，同样成立。
+均值定理给每个闭小区间 Lipschitz 常数 $K_0$，
+沿任意 $a,b\ge1/2$ 之间有限个整数端点分段，
+三角不等式的区间长度恰好相加为 $|a-b|$，
+从而
+$|G_z(a)-G_z(b)|\le K_0|a-b|$。
+并且 $|G_z(t)|\le K_0(t-1/2)+|G_z(1/2)|
+\le (K_0+2|G_z(1/2)|)t$。
+源 GzLipschitz 取后一个较大常数同时覆盖两式。
+这不是 GRH 型误差估计，只是移动控制；
+不需要在整数折点假设 Gz 全局可微。
+Chebyshev 粗界和 Euler 常数范围为标准输入，
+未独立检查 mathlib 公理闭包。
+
+\chapter{几何逐单位误差的加权平均及正因子}
+\label{ch:each-unit-ledger-592}
+固定 ChainSlopeWindows/LevelOfCongruence.lean。
+源 Ga_bound5 从 s_lower5、u_function_le_mean、
+key_identity5、SlopeIneq、HHBound、FParams 得
+\[
+ Ga\le Main+\log|W|+K_{0v5}+\mathcal L+
+ (1-\bar\delta)^{-1}
+ [4\log(1+x^{cHH})(K_3+\mathcal L+b)+E_t],
+\]
+其中 $\mathcal L=wmean(d,Lo5)$，
+$E_t=(\bar\eta+4\sqrt{\bar e})x^{cHH}b$。
+实际 $0\le\delta_u\le\bar\delta<1$，
+故 $(1-\delta_u)^{-1}\le(1-\bar\delta)^{-1}$。
+$\eta_u\le\bar\eta$、$e_u\le\bar e$、非负性及
+$0<HH_u\le x^{cHH}b$ 给
+$(\eta_u+4\sqrt{e_u})HH_u\le E_t$。
+源 phi_bound 另控制 $4uF\log(1+HH/uF)$，
+需 $uF\ge0,HH>0$；若 $uF=0$，数学上用
+连续延拓值0（$\lim_{t\downarrow0}t\log(1+H/t)=0$），
+源使用总定义除法，不能直接以0为非零分母。
+weighted_mean_lower_bound_le 用 Count5 与
+非负系数 $cSl1 n_Tm(a/k+b')$，
+给每个单位 $Lo5\le cSl1 IO+K_{7v5}$。
+权重 $d>0$、有限非空 W 保证总权重正，
+故加权平均也受该常数控制。
+实际
+$K_{7v5}=cSl1 n_Tm(a/k+b')cCount\,mL+cSl1 Xpp+1$。
+令 $LoP=cLoss n_Tmb x^{eLoss\,\epsilon}$，
+hLoss 给 $IO\le LoP$ 及 $ASK-Ga\le LoP$。
+因此 $\mathcal L\le MLo5=cSl1 LoP+K_{7v5}$。
+因 $(1-\bar\delta)^{-1}4\log(1+x^{cHH})\ge0$，
+可在 Ga 上界的两个位置同时替换 $\mathcal L$，
+再加 ASK-Ga，恰得实际 ErrX5at 的逐单位上界。
+这是 each_unit_bound_statement 的组装，不是
+weighted_mean_bound_statement 的全体平均替代。
+保留 s_lower5、phi_bound、key_identity5、SlopeIneq、
+Count5、DIV、HComp、QuotientSlopeBoundsWith 等底层输入。
+
+\chapter{强窗口误差预算的七项与嵌套项估计}
+\label{ch:core-ineq-ledger-593}
+固定 ChainSlopeWindows/SubThreeMulLogTwoLe.lean
+的 core_ineq 及 ErrorFormsWeakWindowsFalse.lean。
+设 $y,y_D,y_L\ge1,n_T,a\ge1$，$k>0$，
+$m\ge0,m\le k,mb\le a,0\le b\le a$，
+$0\le b',kb'\le a,0\le Xpp\le a$；
+$0\le L,La\le2y$，$0\le s_A\le2n_Ta$、
+$B_0,N_c\ge0$，$l_W\le a$，
+$0\le l_k\le gy,0\le l_H\le hy$，$g,h\ge1$，
+$0\le d_I\le2$，$E_t\le Kyn_Ta$，
+所有七个系数 $cDiv,cE,cH,cCount,cSlope,cSl1,cLoss$
+均在 $[0,K]$。
+置 $r=m^2/k\ge0,q=m/k\in[0,1]$（仅 q 在该区间；
+r 只要求非负），$A_1=n_Ta,A_3=mB_0,A_4=mN_c$，
+$E=A_1(1+r)+A_3+A_4\ge1$，
+$Y=y_Dy_Ly,\ P=YE\ge E$。
+直接由非负性和上述限制得：
+\[
+\begin{array}{rl}
+s_A cCount(La+m^2La/k)&\le4KP,\\
+cDiv n_TaLa&\le2KP,\\
+cDiv m(B_0+N_c)y_D&\le KP,\\
+m cE B_0&\le KP,\\
+cSlope n_TaLa(1+m/k)&\le4KP,\\
+l_W&\le P,\\
+L_p=cLoss n_Tmb y_L&\le KP.
+\end{array}
+\]
+其中第一项用 $s_A(1+r)\le2E$；
+第五项用 $1+q\le2$。另因 $b'\le a/k$，
+$n_Tm^2(a/k+b')\le2A_1r\le2E$，
+故 $cSl1 n_Tm(a/k+b')cCount\,mL\le4K^2P$。
+所以
+\[
+ M_L=cSl1 L_p+cSl1 n_Tm(a/k+b')cCount\,mL+
+ cSl1 Xpp+1\le(5K^2+K+1)P .
+\]
+内层 $U$（包括 b）为
+$cSlope n_TaLa(2+q)+2mcE B_0+
+ cH(n_TaLa+mB_0)+s_AcCount l_k+
+ cSl1mB_0+M_L+b$。
+逐项用 $6KP,2KP,3KP,2KgP,KP$、上述 $M_L$
+及 $b\le P$，得到
+$U\le uP$，$u=5K^2+13K+2Kg+2$。
+且 $E_t\le KP$，所以嵌套项
+$d_I(4l_H U+E_t)\le2(4hyuP+KP)$：
+即使原括号可能为负，也先用 $d_I\ge0$ 放大至
+非负上界，再用 $d_I\le2$。
+外层七项及 $M_L$ 合计 $\le(5K^2+14K+2)P$。
+全式因此 $\le[(5K^2+16K+2)+8hu]yP$。
+$h,g\ge1,K\ge0$ 给括号
+$\le(45K^2+136K+18)hg\le200(1+K)^2hg$。
+若 $y\ge200(1+K)^2hg$，总误差 $\le y^2P
+=y_Dy_Ly^3E$。这逐项恢复实际 core_ineq。
+
+\chapter{ErrWindows 的强迹条件与逐点误差指数}
+\label{ch:err-x5at-strong-594}
+固定 PChain.lean 的 errX5at_le、SubThreeMulLogTwoLe.lean
+的 error_sizes、large_x_eventually，以及
+ErrorFormsWeakWindowsFalse.lean 的定义。
+取 $y=x^\epsilon,y_D=x^{eDiv\,\epsilon},
+y_L=x^{eLoss\,\epsilon},g=1+eK,h=1+cHH$。
+实际 $x\ge1,0<\epsilon\le1$ 与
+$m\le x^{1/2+\epsilon/2}$ 给 $m\le x$，
+再由 $xm\le k,xb\le a$ 得 $m\le k,mb\le a$。
+$0\le a_t\le2a$ 求和得 $s_A\le2n_Ta$；
+$\log|W_u|\le(k-3)\log2\le k\le a$。
+$1\le k\le x^{eK}$ 与 $\log x\le y$
+给 $\log k\le eK\,y\le gy$。
+$1+x^{cHH}\le2x^{cHH}$ 给
+$\log(1+x^{cHH})\le(1+cHH)y$。
+若 $\bar\delta\le1/2$，则
+$0<(1-\bar\delta)^{-1}\le2$。
+强 ErrWindows 另外要求
+\[
+ E_t=(\bar\eta+4\sqrt{\bar e})x^{cHH}b
+ \le Kx^\epsilon n_Ta.
+\]
+这正是第593章需要的 et 界。
+仅 $\bar\eta,\bar e\le1$ 不会自动推出它；
+例如单看这些标量限制，取 $\bar\eta=1,\bar e=0,
+b=n_T=1,a=x,cHH=3$，则 $E_t=x^3$，
+大 x 时超过 $Kx^{1+\epsilon}$（固定 $K,\epsilon\le1$）。
+该例只说明这一标量推理不成立，并非宣称
+完整 ErrWindowsWeak 模型的反例已构造。
+实际 $KBig=200(1+K)^2(1+cHH)(1+eK)$；
+对固定参数充分大 x 有 $KBig\le x^\epsilon$、
+$\log x\le x^\epsilon$。后一式也可由
+$\log x\le (2/\epsilon)x^{\epsilon/2}$ 吸收。
+将全部代入第593章，得
+\[
+ ErrX5at(D,C,Xpp,u)\le
+ x^{(eDiv+eLoss+3)\epsilon}
+ [n_Ta(1+m^2/k)+m(B_0+N_c)].
+\]
+这是逐点 errX5at_le；error_sizes 对 lW 用
+均值 $\le a$，其余相同，得到全体平均版。
+不能把平均版直接用于某个 u。
+强迹条件的实际几何来源仍未闭合，
+并且不得从 LargeX 单独推出 ErrWindows。
+
+
+\section{强迹预算的实际供给与主机惯性分类}
+\label{sec:strong-trace-host-594}
+本节对照固定源 \texttt{LossesSmallShares.linkCore}、
+\texttt{TopDensityNGeSixteen}、\texttt{QuadraticLogDerivCongr}
+及 \texttt{hostFactsS}，补足上一节留下的两处接口。
+以下所有族数据均属于同一个 $Fm$，不拼接不同主机的见证。
+
+\begin{proposition}\label{prop:trace-budget-594}
+固定 $\epsilon>0$、$H>0$。设在同一族全部充分大的 $x$ 上，
+\texttt{MatSF} 给每个 $i$ 的非负 $d_i,e_i$ 及 $\eta_{0i},\eta_{1i}$，
+满足（记 $E=\exp(-x^{\epsilon/8})$）
+\[
+ -1\le\eta_{0i}\le E,\quad \eta_{1i}\le E,\quad
+ \sqrt{d_i},\sqrt{e_i}\le E.
+\]
+则可统一选择
+\[
+ d_B=E^2,\quad e_B=2E^2,\quad
+ s=x^{-H},\quad \eta_B=5s+3\sqrt{d_B}.
+\]
+充分大的 $x$ 满足 $s\le1/20$、$d_B,e_B\le1/4$、
+$E\le s/2$、$2e_i\le e_B$，且
+\[
+ (3\sqrt{d_B}+4\sqrt{e_B})x^H\le1,\qquad
+ (\eta_B+4\sqrt{e_B})x^H\le6.
+\]
+若 $b>0,a\ge xb,n_T\ge1,K\ge6$，遂有
+\[
+ (\eta_B+4\sqrt{e_B})x^H b
+ \le 6b\le K x^\epsilon n_T a.
+\]
+\end{proposition}
+\begin{proof}
+取整数 $j>8(H+1)/\epsilon$。由指数级数
+$\exp(x^{\epsilon/8})\ge x^{j\epsilon/8}/j!$，故
+$E x^{H+1}\le j!x^{H+1-j\epsilon/8}\to0$。
+统一要求 $x\ge18$、$E x^{H+1}\le1$、$x^H\ge20$，
+即可得 $Ex^H\le1/18$ 及 $E\le s/18$。
+因 $x^H\ge1$，亦有 $E\le1/18$。
+各平方界由非负性和平方根定义得到。
+$3+4\sqrt2\le11$，故第一迹界至多 $11/18\le1$；
+加上 $5sx^H=5$ 得第二迹界。最后 $x\ge1$，
+故 $b\le n_Ta$ 及 $6\le Kx^\epsilon$，
+乘非负量即证。全部阈值在选择 $i$ 之前确定。
+\end{proof}
+源 \texttt{matRealF\_of} 正是取 $(d_B,e_B)=(E^2,2E^2)$；
+源 \texttt{frameF\_of} 将 $\eta_B$ 加上 $5x^{-H}$。
+上式只完成从统一矩阵小量到数值强迹界，不产生矩阵本身：
+\texttt{frameReal\_at\_of} 还要求 RRFull、NuFull、正秩、
+OneMapIntoCC、$htMap$ 界以及实际 Bessel 子块；
+\texttt{frame\_at\_of} 另需 LatF、ChosenProviso、ChosenCode。
+\texttt{linkCore} 中 $H=CH$，
+$K=\max(C_d,0)+C_c+C_s+C_1+C_l+6\ge6$。
+其 $n_T$ 正性来自 ChosenTT 的正密度及有限群阶正，
+不是预设任意有限集合非空。因而真实 \texttt{ErrWindows}
+的附加强迹不等式不必作为独立假设重复列出；
+但 \texttt{FrameF} 的几何存在性及 \texttt{ErrWindows0}
+其余字段须保留。弱版 $\eta_B,e_B\le1$ 的反例不适用于
+已经给出上述统一衰减的模型。
+
+\begin{proposition}\label{prop:ram-share-594}
+设 $T\ge b\ge3$、$r,f\ge0$（$f$ 为整数），
+$d=r(1-1/(T-1))^f$。则
+\[
+ 0\le r-d\le (2f/b)r.
+\]
+若在族上 $b=\exp(x^\epsilon)$、$f\le x^5$，
+则 $d_i^{\rm def}=2f_i/b$ 满足
+$\sqrt{d_i^{\rm def}}\le\exp(-x^{\epsilon/8})$
+对充分大的 $x$ 及全部 $i$ 成立。
+\end{proposition}
+\begin{proof}
+$u=1/(T-1)\in(0,1)$。恒等式
+$1-(1-u)^f=u\sum_{j=0}^{f-1}(1-u)^j\le fu$
+（$f=0$ 时空和），给出非负差及
+$r-d\le r f/(T-1)\le 2rf/b$。
+不需除以 $r$，故 $r=0$ 同样成立。
+对固定 $\epsilon>0$，$2x^5\le\exp(x^\epsilon/2)$ 最终成立
+（同上一命题的指数级数证明），且
+$x^\epsilon\ge4x^{\epsilon/8}$ 最终成立。
+于是
+$\sqrt{2f/b}\le\exp(-x^\epsilon/4)
+\le\exp(-x^{\epsilon/8})$。
+\end{proof}
+对应 \texttt{ramShare\_at\_of,ramShareF\_of}；
+$T\ge b$ 从 $T\ge b^{m/2},m\ge2$ 得到。
+实际 \texttt{RamRank\_at} 的秩等式仍需几何证明。
+\texttt{matKF\_of} 则用 LinkS 的对角及非对角 HS 界和
+LinkDIV 的 BesselId；$e_0<1$ 与正维数排除零展开常数。
+这些是 II、IV、V 板块共享的实质输入，不得把
+纯数值的指数吸收当作证明了 BesselId 或 Selmer。
+
+\begin{proposition}\label{prop:host-facts-594}
+在实际 \texttt{HostAx} 的算术条件下，令 $N=Qq d$、
+$S=\{p:p\text{ 素},p\mid Qq\}$，其中 $Q=QS>0$、
+$q,d$ 为不同素数、$2\mid Q$、$d\nmid Qq$、
+$d\equiv3\bmod4$。令
+$r:(\mathbb Z/N)^\times\to E_0\times A$ 为源 Artin
+映射的加法坐标，$\Phi$ 为第一符号坐标为零的子群，
+$c$ 为源 \texttt{sgc0}。
+则源 \texttt{HostFactsS} 的七项分类成立：
+$ d$ 素、$2,q\in S$、$d\notin S$；
+$p\notin S\cup\{d\}$ 时惯性为零；
+$p\in S$ 时惯性及指定 Frobenius 代表均落入 $\Phi$；
+$d$ 处惯性恰为 $\{0,c\}$。
+\end{proposition}
+\begin{proof}
+使用源 \texttt{arith} 的有限群定义。写
+$N=p^{v_p(N)}N_p$，$(p,N_p)=1$。
+CRT 给唯一单位 $w_p$，满足
+$w_p\equiv p\bmod N_p$、$w_p\equiv1\bmod p^{v_p(N)}$。
+局部单位群 $I_p^0=\ker((\mathbb Z/N)^\times\to
+(\mathbb Z/N_p)^\times)$，惯性为 $r(I_p^0)$，
+指定 Frobenius 为 $r(w_p)$。
+这些正是 \texttt{mem\_localUnits\_iff}、
+\texttt{frobUnit\_modEq} 所用定义（模1条件为空条件）。
+若 $p\nmid N$，则 $N_p=N$，所以 $I_p^0=\{1\}$。
+前四个素数集合条件由整数分解立即成立。
+若 $p\in S$，则 $p\ne d$，故 $d\mid N_p$。
+对 $u\in I_p^0$ 有 $u\equiv1\bmod d$，
+由 \texttt{HostAx.der.art\_ch}，
+第一符号的乘法值为 $(u/d)=1$，故 $r(u)\in\Phi$。
+同理 $w_p\equiv p\bmod d$。
+当 $p=2$，源 \texttt{jac\_two\_d} 给 $(2/d)=1$；
+当 $p$ 为奇素数时，因 $d\equiv3\bmod4$，
+二次互反律及 $(-1/p)$ 的符号相消，给
+$(p/d)=(-d/p)$。对 $p\mid Q$ 使用 \texttt{QS\_split}，
+对 $p=q$ 使用 \texttt{HostHyp} 的分裂条件，
+两者均给 $(-d/p)=1$。所以 $r(w_p)\in\Phi$。
+最后 $N_d=Qq$，故 $u\in I_d^0$ 等价于
+$u\equiv1\bmod Qq$。源 \texttt{HostAx.art\_d}
+规定此类单位的 Artin 值只能是恒等或 iod，
+在加法坐标中即 $0,c$。恒等显然出现。
+CRT 选 $u\equiv1\bmod Qq,\ u\equiv-1\bmod d$，
+它是模 $N$ 单位且在 $I_d^0$。
+其第一符号为 $(-1/d)=-1$，因此不可能是恒等，
+只能为 iod，故 $c$ 亦出现。
+\end{proof}
+源的最后集合是用等式逐点表述，不需另加惯性生成元。
+此命题恢复 \texttt{hostFactsS\_pf} 及
+$\operatorname{insert}(q,H.small)=\operatorname{primeFactors}(Qq)$
+下的 \texttt{hostFactsS}，所用经典 CRT 与二次互反律无 GRH 输入。
+它闭合的是给定 HostAx 的有限算术分类；HostAx 的全局构造、
+Artin 坐标与实际数域惯性对应（源 \texttt{extension\_data\_field}）
+仍须在 III、V 的源接口中核验，不能以此证明主机存在。
+
+\chapter{分式理想范数与局部取整误差}
+\label{ch:mu-round-prime-support-595}
+固定 Formalism/SharpRestriction/AdmissibleParameterJoins/
+SumLogPrimeFactorsLe.lean。
+设数域 K 次数 d，非零分式理想 I，
+$N=IM$ 为源定义的生成子模，N 有限生成且非零。
+若 M=0 则 N=0，矛盾；选非零 $a\in I$，
+$aM\subset N$，乘 a 为单射。
+因整数环 Noetherian，$aM$ 有限生成，
+故 M 有限生成。清分母取 $d_0I=J$ 为非零整理想，
+则 $(d_0)N=JM$（逐生成元及分配律）。
+源 mu_frac 使用 mu_smul_ideal 与范数乘法性，
+得到 $\mu(N)-\mu(M)=-2\log N(I)/[K:\mathbb Q]$；
+mu_smul_ideal 的底层体积公式本章仍保留。
+实际 Iu 是局部非零素理想幂的积，指数为
+$-\lfloor e_w s_w\rfloor$，包括负整数。
+范数为正，故可对乘积、整数幂取对数。
+令 $\lambda_w=\log N(\mathfrak p_w)/[K:\mathbb Q]\ge0$，
+由 mu_frac、NprimeDef 得
+$\Delta\mu=\sum_w 2\lambda_w\lfloor e_ws_w\rfloor$。
+对任意实数 z（包括负数），
+$0\le z-\lfloor z\rfloor<1$；
+$z=0$ 时差恰为0，故
+\[
+ |\Delta\mu-\sum_w2\lambda_we_ws_w|
+ \le2\sum_{w:s_w\ne0}\lambda_w.
+\]
+这是 round_le。对同一有理素数 p 上方所有素理想，
+由 $\sum_{w\mid p}e_w f_w=[K:\mathbb Q]$，
+$\lambda_w=f_w\log p/[K:\mathbb Q]$，
+且 $e_w\ge1$，故任何子集的权重和 $\le\log p$。
+源 sum_lwP_le 用 plEq 的双射而非允许重复计数。
+实际 ZeroAbove、F_above 给 $s_w=0$ 若
+$p>Xpp,p\notin\{T,g_0,g_1,d_h\},p\nmid DGam$。
+于是非零支撑映到有限集合
+$P=\{p\le\lfloor Xpp\rfloor:p\text{ prime}\}
+\cup\{T,g_0,g_1,d_h\}\cup\operatorname{primeFactors}(DGam)$。
+非负权重及有限并集求和给
+\[
+ |\Delta\mu-\sum_w2\lambda_we_ws_w|
+ \le2[Xpp\log4+\log T+\log g_0+\log g_1+
+ \log d_h+\log DGam].
+\]
+这里用源 primorial_le_4_pow 与正整数 DGam 的
+无重素因子积整除 DGam；保留各特殊整数的正性。
+这补足 nprimeMu_at；第588章再用尺度控制各对数。
+未从取整误差推出 ZeroAbove 或 NprimeDef。
+
+\chapter{行列模型到 Face 模型及 LinkDIV 的共同阈值}
+\label{ch:rows-face-linkdiv-596}
+固定 Formalism/LocalToGlobal/Divisibility/
+RecBridgeTied.lean、RecBridge.lean。
+实际 rowsTtoF 保留原阈值 Rt.1，
+对每个 x、有效性 hx、h 与 i，取原行列数据的 toF。
+BridgeRowsT.toF 对 Nonempty DivisionPackageColumns
+应用投影到 DivisionPackageFace，保留存在量词中的
+同一 $C,x_0$，并原样传递 adm2,cut,c3,hh,c2,c5,bu,rr,la。
+故 linkDIVt_of_rowsT 归约 linkDIVt_of_rowsF。
+后者接受 DIVinN 的见证 hN（另有入口参数未使用），
+从 pkg 与 hh(hN) 以及其余八项分别取有效阈值。
+令
+\[
+ M=\max(x_1,x_3,x_H,x_2,x_5,x_b,x_r,x_l,x_a,x_o,
+ R_w.1,Fm.x_1+1),
+ \quad C_*=\max(C_1,C_3,C_2,0).
+\]
+对 $x\ge M$，自动满足 $Fm.x_1<x$，
+以及所有十二个下界；对每个同一 $i$ 取包 P。
+实际 P.wordFacts 需要 adm2、cut、Fm.nprimeDef，
+再经 mono 使用 $C_1\le C_*$、$C_*\ge0$、$La\ge0$。
+Compl3.mono 用 $C_3\le C_*$ 与 La 非负，
+degree_weight_bound_mono 用 $C_2\le C_*$。
+linkDIV_at_words 再组合 hh、c5、bu、rr、
+Fm.h_eq 与 zero_gain_above_family。
+这里 h_eq 将真实 div.h 与 hExpl6 识别，
+不能用任意同秩格子代替真实格子。
+所有构造均使用同一 x,i 的模型，
+不从独立存在的行列包拼出未证明的兼容包。
+closedT、closedF 保留原 Closed 的 epsilon_1 与 K，
+不改变常数的量词次序。
+本批完成 SZ.T1--T4、core_ineq 及主字符移动的纸面展开，
+保留真实几何强迹条件、wordFacts、linkDIV_at_words、
+mu_smul_ideal、ld/lsplit/lunram、设计与不可约性输入。
+第211章等秩反例完整传递依赖隔离仍未完成。
+未重读原 PDF，未独立 Lean kernel replay、公理审计或
+XeLaTeX 编译；GRH 尚未独立证明。

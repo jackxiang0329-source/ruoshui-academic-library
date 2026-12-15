@@ -1,0 +1,181 @@
+% 第十六批第66章：LandauLocal3 中真正可独立证明的零点计数环节。
+\chapter{Jensen 积分严格推出局部零点重数上界：\texorpdfstring{\texttt{LandauLocal3}}{LandauLocal3} 的一项独立证明}
+\label{ch:landau-jensen-count}
+
+\begin{auditnote}
+固定 Lean 原始文件
+\texttt{PNTDHCauchy.lean}
+直接调用
+\texttt{landau\_local3}，
+而后者由
+\texttt{LandauLocal3.lean}
+调用
+\texttt{exists\_localZeroExpansion\_of\_bound}。
+本章用 Jensen 公式完整证明其
+$ \sum m_\rho\le\log B/\log2 $
+的局部重数上界。
+并不由此自动得到
+$72\log B/r$ 的去极点
+对数导数幅度；两项内容必须分开。
+\end{auditnote}
+
+\section{统一归一化和开闭圆盘}
+设 $r>0$、
+$z_0\in\mathbb C$，
+函数 $f$ 在开圆盘 $D(z_0,r)$
+全纯，并且连续至闭圆盘
+$\overline D(z_0,r)$，
+且 $f(z_0)\ne0$。
+这正是本章在 $R<r$ 上使用
+Jensen 公式所需的正则性；
+不额外要求 $f$ 延拓至整个
+闭圆盘的某个更大开邻域。
+取 $B\ge1$，并假设
+\begin{equation}\label{eq:Jensen-source-bound}
+ |f(z)|\le B|f(z_0)|,
+ \qquad |z-z_0|\le r.
+\end{equation}
+令
+\[
+ Z=\{\rho:|\rho-z_0|\le r/3,\
+ f(\rho)=0\},
+\]
+每个零点的重数为
+$m(\rho)\in\mathbb N_{>0}$。
+
+\begin{lemma}[内圆盘零点为有限集]
+\label{lem:Jensen-finite-zeros}
+$Z$ 有限，且 $z_0\notin Z$。
+\end{lemma}
+\begin{proof}
+$f(z_0)\ne0$ 给第二项。
+若闭圆盘 $|z-z_0|\le r/3$
+含无穷不同零点，
+紧致性保证它们在该闭圆盘
+中有聚点。该点属于 $f$
+全纯的开域；
+全纯函数的恒等定理就迫使
+$f$ 在包含 $z_0$ 的连通圆盘
+恒等于零，与 $f(z_0)\ne0$
+矛盾。
+\end{proof}
+
+\section{Jensen 公式保留全部真实重数}
+\begin{lemma}[标准 Jensen 积分计数]
+\label{lem:Jensen-log-formula}
+取 $0<R<r$，
+且圆周 $|z-z_0|=R$ 上无零点。
+令 $\mathcal Z_R$
+为 $|\rho-z_0|<R$ 的全部零点。
+则
+\begin{equation}\label{eq:Jensen-exact}
+ \sum_{\rho\in\mathcal Z_R}
+ m(\rho)\log\frac{R}{|\rho-z_0|}
+ =
+ \frac1{2\pi}\int_0^{2\pi}
+ \log\left|\frac{f(z_0+Re^{it})}{f(z_0)}\right|dt.
+\end{equation}
+\end{lemma}
+\begin{proof}
+把圆盘内全部零点
+按阶数有限重列，
+并分别取
+\[
+ B_\rho(z)=\frac{R(z-\rho)}
+ {R^2-\overline{(\rho-z_0)}(z-z_0)}
+\]
+在平移坐标 $z-z_0$ 的
+对应解析 Blaschke 因子。
+它在 $|z-z_0|=R$ 上模长为一，
+中心模长为 $|\rho-z_0|/R$。
+因此
+\[
+ g(z)=\frac{f(z)}
+ {\prod_{\rho\in\mathcal Z_R}B_\rho(z)^{m(\rho)}}
+\]
+在圆盘内部全纯且不为零，
+并连续至无零边界。
+$\log|g|$ 是调和函数，
+其中心值等于边界平均。
+由 Blaschke 因子在边界
+的模长为 $1$，又在中心
+贡献 $\log(|\rho-z_0|/R)$，
+移项得到
+\eqref{eq:Jensen-exact}。
+\end{proof}
+
+\begin{theorem}[真实 \texorpdfstring{\texttt{DHCauchy}}{DHCauchy} 的零点重数预算]
+\label{thm:Jensen-zeros-bound}
+对 $Z$ 按真实阶数计数，有
+\begin{equation}\label{eq:Jensen-zero-final}
+ \sum_{\rho\in Z}m(\rho)
+ \le\frac{\log B}{\log2}.
+\end{equation}
+这里 $B=1$ 时右边为零，
+结论强制内圆盘无零点。
+\end{theorem}
+\begin{proof}
+先取任意
+$r/3<R<2r/3$，
+使 $|z-z_0|=R$
+没有零点。因为零点离散，
+可取一列 $R_j\uparrow2r/3$
+满足上述条件。
+按
+\eqref{eq:Jensen-source-bound}
+和 Jensen 公式，
+\[
+ \sum_{\rho\in\mathcal Z_{R_j}}
+  m(\rho)\log\frac{R_j}{|\rho-z_0|}
+ \le\log B.
+\]
+由于 $Z\subset\mathcal Z_{R_j}$
+且每个 Jensen 权重非负，
+\[
+ \sum_{\rho\in Z}
+  m(\rho)\log\frac{R_j}{|\rho-z_0|}
+ \le\log B.
+\]
+令 $j\to\infty$，
+有限和的连续性给
+\[
+ \sum_{\rho\in Z}
+  m(\rho)\log\frac{2r/3}{|\rho-z_0|}
+ \le\log B.
+\]
+而 $|\rho-z_0|\le r/3$
+使每个对数至少为 $\log2$，
+所以
+$\log2\sum_{\rho\in Z}m(\rho)
+\le\log B$。
+因 $\log2>0$，
+得到 \eqref{eq:Jensen-zero-final}。
+\end{proof}
+
+\section{分离零点计数与正规部分导数}
+第 \ref{ch:lean-dh-local-regular} 章的
+对数导数局部表达式要求两种
+\emph{性质不同}的上界：
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item 有多少个零点，按真实重数计；
+\item 去掉有限极点之后，
+正则全纯函数 $H$ 的绝对值有多大。
+\end{enumerate}
+本章的定理
+\ref{thm:Jensen-zeros-bound}
+仅由 Jensen 公式证明第一项。
+单凭这一重数计数界，
+\emph{不能}由三角不等式推出
+\[
+ |H(z)|\le72\log B/r.
+\]
+第 \ref{ch:landau-local-full} 章
+随后从零点因式分解、最大模原理、
+解析对数、Schwarz 引理与 Cauchy
+导数估计\emph{另外}证明这一
+正则部分幅度界，
+从而完成了
+\texttt{DHCauchy} 的两项
+经典复分析数学责任。
+本章保留另一条 Jensen 路线，
+便于交叉审查重数界。

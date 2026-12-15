@@ -1,0 +1,273 @@
+% Batch 80: ordinary de Rham span, etale detection and diagonal integrality.
+\chapter{半线性固定向量的扩域独立性}
+\label{ch:dr-invariant-indep-485}
+固定 InertiaEigenvalues/LinearIndependentOfInvariant.lean。
+设域 $E$ 带群作用 $\sigma$，$M$ 为半线性 $E$ 表示，
+$v_i$ 是有限族固定向量。假定它们在固定域 $E^G$ 上独立。
+若在 $E$ 上有非零关系，取支撑大小最小者
+$\sum_i c_i v_i=0$，选 $i_0$ 使 $c_{i_0}\ne0$，
+乘其逆归一化为 $c_{i_0}=1$。
+应用任意 $g$ 并减原式，
+\[
+ \sum_i(\sigma_g(c_i)-c_i)v_i=0.
+\]
+新支撑包含于原支撑去掉 $i_0$，因为域同态保持0、1。
+最小性迫使全部差值为零。于是归一化系数均固定，
+由固定域独立性得 $c_{i_0}=0$，矛盾。
+这恢复 linearIndependent\_of\_invariant 的支撑归纳。
+不要求 $E/E^G$ 有限、作用忠实或表示可半单化。
+若固定族恰有 $\dim_E M$ 个元素，则它是 $E$ 基。
+反过来仅有 $E^G$ 上独立而没有固定向量条件不够：
+在 $E=\mathbb C$、固定域 $\mathbb R$、$M=E$
+取 $1,i$，实独立而复相关；$i$ 不是固定向量。
+源 span\_of\_invariant 使用有限维与基数相等，
+不能将一般无穷维独立族的基数相等直接视作张成。
+
+\chapter{普通 de Rham 张成的实际维数运输}
+\label{ch:dr-span-486}
+固定 DeRhamDieudonneSpansTensorDeRhamPeriods.lean。
+记 $F=\mathbb Q_\ell$，$K,LL$ 为有限扩张，
+$V$ 为有限维 $LL$ 空间，$B=B_{\rm dR}$。
+源 IsDR 的维数条件为
+$\dim_{LL}D=[K:F]\dim_{LL}V$，
+其中 $D=(V\otimes_F B)^G$。
+通过张量交换同构 $V\otimes B\simeq B\otimes V$
+将 $D$ 运输为 $K$ 模 $D_K$，先由有限维性及限制标量
+得 $D_K$ 有限维。因
+\[
+ [K:F]\dim_K D_K
+ =[LL:F]\dim_{LL} D
+ =[K:F][LL:F]\dim_{LL}V,
+\]
+消去正整数 $[K:F]$ 得 $\dim_K D_K=\dim_F V$。
+这恢复 finrank\_DdRK。
+取 $D_K$ 的 $K$ 基 $e_i$。
+实际 PD.invdR 提供 $B^G=K$，
+故固定系数的关系 $\sum_i c_i e_i=0$
+可将每个 $c_i$ 提升至 $K$ 后由基独立性消去。
+由第485章，$e_i$ 在 $B$ 上独立。
+这里必须 $B$ 为域，实际 tied\_field.1 提供 IsField。
+又 $\dim_B(B\otimes_F V)=\dim_F V$，
+所以 $e_i$ 为 $B$ 基。
+对任意 $y\in V\otimes_F B$，取其交换像的基坐标，
+再经逆交换得到 $y=\sum_i b_i d_i$，其中 $d_i\in D$。
+半线性及交换图均可在纯张量上核查再线性延拓。
+这是 span\_of\_isField 与 tied\_deRham\_span 的实际机制；
+与第483章严格滤过归纳相接。
+真实 PD.invdR、tied\_field、LocTied 及 IsDR
+仍是输入，不从维数公式自证 period 环性质。
+
+\chapter{有限逆系统提升与归一化点迹}
+\label{ch:etale-point-trace-487}
+固定 KunnethLefschetz/PLimOnto.lean、IntOne.lean、
+PTrComp.lean。
+设有限集 $A_j$ 向 $B_j$ 的映射 $f_j$ 与降层相容，
+给相容 $z_j$ 且每层有原像。
+令 $F_j=f_j^{-1}(z_j)$，有限非空，降层诱导 $F_{j+1}\to F_j$。
+构造由相容有限前缀组成的树，任意长度都有节点
+（从该层任选原像并逐层降下）。
+每个节点有限分枝，从虚根开始选具有任意长后继的子节点：
+若每个子节点后继长度有界，则有限个界的最大值矛盾。
+递归得无限相容路径，即逐层原像。
+这给 limOnto，不要求原降层映射满射；
+对无限层集无有限性时不成立。
+源 gysQ 使用该接口把 torsion Gysin
+的局部支持满射运输至有理系数，
+仍需 QOnto 与真实有限性。
+对光滑射影整 $X$，设 $D=2d$，点类 $p_y$。
+实际 pt\_ne 先在射影空间找到非零顶次支持类，
+经有限满射 $\pi$ 拉回（InjL 提供单射），
+由有限纤维及 FinSupp 得拉回类属于点类张成。
+若全部点类为零，则非零拉回为零矛盾。
+取非零点类 $p_{y_0}$，线性泛函分离向量并归一化，
+得 $\lambda(p_{y_0})=1$。此步无需先验有限维。
+Kunneth 给积分映射 $\Lambda_0$，
+Slice 与 PtInt 给 $y^*\Lambda_0(\delta)=\lambda(p_y)1$。
+连通性使所有点限制相等，基点单位非零故
+$\lambda(p_y)=1$ 对所有 $y$。
+点限制联合单射则推出 $\Lambda_0(\delta)=1_X$。
+对不连通模型，PTrComp 使用有限不交整分支，
+取各自归一化迹 $\lambda_j$，令
+$\lambda=\sum_j\lambda_j\circ\mathrm{res}_j$。
+一个点只位于一个分支，其他分支上的点类限制因支持性为0，
+故仍归一化为1。这里不主张不连通模型顶次空间一维。
+FinCov、InjL、FinSupp、点类非零源头及分支构造
+保留真实几何证明义务。
+
+\chapter{对角类有限检测及完美对偶}
+\label{ch:etale-detect-dual-488}
+固定 PDetectL.lean、PDualL.lean、IntOne.lean。
+设 $A^n$ 是分次交换 $F=\mathbb Q_\ell$ 代数，
+负次数为0。Kunneth 外积张成给
+$\delta=\sum_{t=1}^s c_t u_t\boxtimes v_t$，
+$\deg u_t=a_t,\deg v_t=b_t,\ a_t+b_t=D$。
+$\lambda:A^D\to F$，定义对外积积分
+$I_n(u\boxtimes v)=\lambda(u)v$ 若 $\deg u=D,\deg v=n$，
+其他次数为0；实际 Kunneth 同构提供其良定义。
+假定 $I_0(\delta)=1$，及
+$(x\boxtimes1)\delta=\delta(1\boxtimes x)$。
+由结合律与外积张成，
+$I_n(\delta(1\boxtimes x))=I_0(\delta)x=x$，
+而左侧展开积分为
+\[
+ x=\sum_{t:b_t=n}c_t\lambda(xu_t)v_t.
+\]
+这里两边外积的乘法顺序与源码一致，
+未任意将奇次元素交换而遗漏符号。
+于是若全部 $\lambda(xu_t)=0$（只在 $a_t+n=D$ 时），
+则 $x=0$。同一有限族检测所有次数。
+定义 $A^n\to F^s$ 的坐标为上述泛函，
+不匹配次数填0，检测性给单射，
+从而 $A^n$ 有限维；也直接由重构式得有限张成。
+若 $n>D$，所有匹配的 $a_t$ 为负，故 $A^n=0$。
+设 $n+m=D$，由检测性及分次交换，
+若 $\lambda(xy)=0$ 对所有 $x\in A^n$，则 $y=0$。
+得到 $A^m\hookrightarrow(A^n)^*$，交换 $n,m$ 得反向维数界，
+于是维数相等且映射双射。
+整连通模型的点检测及连通性给 $\dim A^0\le1$：
+若有点，任一点限制单射至一维基域空间；
+若无点，联合检测的空条件给 $A^0=0$。
+由对偶维数不等式及 $\lambda\ne0$，
+$1\le\dim A^D\le\dim A^0\le1$，
+故 $\lambda$ 为线性同构。
+这恢复 Detect.finite 与 dualL\_holds，
+无需预先假设上同调有限维、顶次一维或 Poincare 对偶。
+几何对角类、积分、交换及点归一化仍需真实接口。
+
+\chapter{归一化顶次基及对角类双次数分解}
+\label{ch:etale-basis-top-489}
+固定 PBasisOne.lean、PTopPart.lean。
+有限维空间 $M$ 及线性泛函 $\lambda$，
+假定 $\lambda=0$ 蕴含 $M=0$。
+零空间取空基。否则选 $v$ 使 $\lambda(v)=1$，
+取 $\ker\lambda$ 的基 $e_1,\ldots,e_r$。
+族 $v,v+e_1,\ldots,v+e_r$ 皆取值1。
+它张成 $v$ 与每个 $e_i$，且任意 $x$ 分解为
+$\lambda(x)v+(x-\lambda(x)v)$，故张成 $M$；
+由秩零化度定理其个数等于维数，故为基。
+源 basisOne\_holds 正是此构造。
+对 $\delta\in A^D(X\times X)$，
+Kunneth 外积生成后将每项按右次数 $b$ 分类。
+$b<0$ 为零；$b=0$ 时左次数 $D$，
+以归一化基 $a_t$ 展开左因子。
+$b>0$ 时积分为零，若左次数负则该项也为零，
+否则保留为正右次数余项。
+由加法及标量乘法合并，得到
+\[
+ \delta=\sum_t a_t\boxtimes b_t+\delta_+,\quad
+ b_t\in A^0,\quad
+ \sum_t b_t=I_0(\delta).
+\]
+其中 $\delta_+$ 属于左次数非负、右次数正的外积张成。
+对对角类 $I_0(\delta)=1_X$。
+QDiag 的一般模型先用第487章分支迹，
+检测性给有限维及 $\lambda=0\Rightarrow A^D=0$，
+故可用上述基；不能在不连通时直接假定顶次一维。
+该分解与上一批 HT 满射中的顶次独立及零次和条件衔接。
+
+\chapter{例外除子整除的射影丛系数证明}
+\label{ch:etale-divisor-490}
+固定 DivLHolds.lean、DiagonalPullbacks/PDiagSq.lean。
+设 $i:E\to W$ 为余维1闭嵌入，$s:W\to X$，
+$r=s\circ i$，$U=W\setminus E$。
+给 $e\in A^2(W)$ 在 $U$ 上为0，
+且 $\xi=i^*e$ 满足实际 PBQ 射影丛分解。
+此处需射影丛秩至少2，保证次数2中 $1,\xi$
+对应项独立，不能用于秩1而无独立性。
+设 $\epsilon=i_*1$。由 Gysin 支持满射，$e=i_*u$，
+PBQ 零次给 $u=r^*u_0$；投影公式得 $e=s^*u_0\epsilon$。
+PBQ 次数2给 $i^*\epsilon=r^*a+r^*v\,\xi$，
+其中 $a\in A^2(X),v\in A^0(X)$。
+代入
+$\xi=r^*u_0 i^*\epsilon$ 得
+\[
+ r^*(u_0a)+r^*(u_0v-1)\xi=0.
+\]
+PBQ 独立性给 $u_0v=1$，故 $\epsilon=e\,s^*v$。
+PBQ 张成还给 $i^*:A^n(W)\to A^n(E)$ 满射：
+生成元 $r^*u\,\xi^j$ 由 $s^*u\,e^j$ 拉回，
+所以任意有限线性组合有原像。
+对任意 $z\in A^{n+2}(W)$ 在 $U$ 上为0，
+由支持满射取 $b$ 使 $z=i_*b$，再取 $i^*m'=b$。
+投影公式给 $z=m'\epsilon=e(s^*v\,m')$，
+交换度2时符号为1。
+因此在这些实际几何输入下，支持类由 $e$ 整除。
+对角类拉回沿吹起例外除子的补集为0，
+故 QDiag 可取 $m$ 使 $\pi^*\delta=e m$。
+PDiagSq 由任意纤维积的典范同构与投影相容
+将标准外积分解运输到实际 $P$，
+再将余项的标量吸收到左因子，
+并由非负整数次数转换得实际 DiagQ。
+本章不从抽象射影丛分解自行推出 blowE 或 Gysin 支持满射。
+
+\chapter{统一清分母与 DiagEt3 的真实组装}
+\label{ch:etale-clear-diag-491}
+固定 DiagonalPullbacks/PClear.lean、UntwZero.lean、
+DiagEt3Of.lean。
+令 $T^n$ 为相容整系数上同调族，
+$A^n=\mathbb Q_\ell\otimes_{\mathbb Z_\ell}T^n$。
+任意有理类可写为 $b^{-1}\otimes x$，
+$b\in\mathbb Z_\ell\setminus0$（共同分母），
+若 $b\mid B$ 则 $B$ 倍有理类为 $1\otimes (B/b)x$。
+已知 DiagQ 的
+$\pi^*\delta=e m$，
+$\delta=\sum_s a_s\boxtimes b_s+\sum_t u_t\boxtimes v_t$，
+其中 $a_s$ 独立、$\sum_s b_s=1$，且余项右次数正。
+为全部 $a_s,b_s,u_t,v_t,m$ 取非零分母，
+乘积 $D\in\mathbb Z_\ell\setminus0$。
+将外积各因子乘 $D$ 后取整提升，
+将 $m$ 乘 $D^2$ 后取整提升。
+实际 A11 给各整提升的相容 cup 见证，
+定义整对角代表为外积杯积见证之和；
+其有理像为 $D^2\delta$。
+因
+$\pi^*(D^2\delta)=e(D^2 m)$，
+得到实际 DiagL 所需的有理像等式。
+$Da_s$ 仍独立，$\sum_s Db_s=D\,1$，
+非零 $D$ 的像在 $\mathbb Q_\ell$ 中非零。
+不能将有理像相等直接认作整族相等，
+因为整到有理的映射可能有挠核；
+PClear 正确地只要求相关有理比较等式，
+另保留真实整 cup 见证。
+UntwZero.core 先用 blowE 得例外除子闭嵌入及射影丛；
+PBE 给各 $\ell^n$ 层 Chern 类限制满足 PBT 且补集为0。
+untw 是与负一次 Tate twist 的根类作杯积，
+自然性与零乘法使补集限制在各层仍为0，
+从而整相容族、有理像的补集限制为0。
+根类自然性、untw、PBLim、PBQOf 将逐层 PBT
+运输成有理 PBQ；此为实际证明义务。
+DiagEt2 经 GeoPB/GeoM/BlowBC 将模型基变换到代数闭域，
+Chern base change 传递线丛类，pullback 泛性质保持两个对角投影，
+再调用 core、DiagSq、Clear。
+DiagEt3Of 将14项 Steps 组装，
+最后由 Onto.diagEt3\_of 传递（仅增加额外输入参数）。
+所以 DiagEt3 不是单由 QDual 推出；
+仍依赖 blow、Chern、PBQ 与整层相容。
+本章完整展开清分母和接口传递，不宣称底层几何已独立重证。
+
+\chapter{证明验收矩阵及剩余实质依赖}
+\label{ch:etale-dr-audit-492}
+本批固定源码 DeRhamSpan 与 KunnethLefschetz 的真实证明。
+普通 de Rham span 的条件式链为
+PD.invdR、tied\_field、IsDR
+$\Rightarrow$ 固定族独立 $\Rightarrow$ 普通张成
+$\Rightarrow$ 第483章严格滤过 $\Rightarrow$ 第472章符号基。
+étale 对偶链为 GysQ、点类非零、连通检测、Kunneth、
+对角交换 $\Rightarrow$ 归一化积分
+$\Rightarrow$ Detect $\Rightarrow$ 有限维与 QDual。
+另一支路经分支迹、顶次归一化基、例外除子 PBQ 与支持满射
+得到 QDiag，随后 DiagSq/Clear 与模型基变换得到 DiagEt3。
+IntOne.Steps 的33个接口由 EtMain.steps\_holds 组装；
+此批读取核心及部分接口证明，不代表33项的所有传递依赖已验收。
+实际 qDual\_holds 与 qDiag\_holds 只接受 In、TrIn，
+其余接口经 Steps 提供；两者并未调用 HTBij。
+本批重构第485--491章的纸面证明机制，
+第492章为依赖审计；不以章节数量衡量 GRH 完成比例。
+下一步重点：PD.invdR、ThetaL/LocTied、
+Gysin 支持满射 QOnto、有限性与 Kunneth、
+InjL 的 trace degree、PnCls、FinSupp、PComps、
+PBQOf/PBLim、EtSide.dual/comp 的模型运输、
+HodgeKill、FixK/GeoStep、Harris--Taylor 与 Siegel--Weil/VWin。
+第211章反例保留，尚未证实终端传递依赖。
+未重读原 PDF、未独立执行 Lean kernel replay，
+未确认 XeLaTeX 编译，本中文重构尚未独立证明 GRH。

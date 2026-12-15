@@ -1,0 +1,113 @@
+% 第二十二批；原 Lean PNTBAsmA.lean blob 73eccf9ef5d1942ca6f5bd908e2760f9684ad7fd
+\chapter{远模数数值引理的完全初等预算}
+\label{ch:pnt-far-numeric}
+\begin{auditnote}
+本章独立证明原始 \texttt{PNTBAsmA.lean} 中
+\texttt{num\_alg} 的实数不等式及 \texttt{num\_main}
+的关键指数代换。固定原 Lean 提交
+\texttt{40e56bab026552e089d7afcfeff08d2defb9c005}，
+文件 blob \texttt{73eccf9ef5d1942ca6f5bd908e2760f9684ad7fd}。
+这不证明 \texttt{ExplicitS}、零点分布或 GRH。
+\end{auditnote}
+\section{代数预算：常数 $676$ 的来源}
+\begin{lemma}[远范围数值主引理]\label{lem:num-alg-paper}
+设 $M\ge1$, $y\ge M^5$, $C,D\ge0$，且
+\[
+ P\le M^{-8},\quad t\le M^{-2},\quad
+ g\le DM^2,\quad 0\le l\le13M.
+\]
+则
+\[
+\begin{aligned}
+&M\left\{\frac{4yC(P+gl^2/M^{12})}{M^{-5}}
+       +4(M^{-5}y+1)g\right\}
+ +20M^{-5}y+2yt\\
+&\qquad\le(4C+676CD+8D+22)yM^{-2}.
+\end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+由 $M>0$ 可将第一个花括号中的第一项恒等改写为
+\[
+ 4Cy\bigl(M^6P+gl^2/M^6\bigr).
+\]
+其第一部分不超过 $4CyM^{-2}$。另一方面
+\[
+ gl^2/M^6\le(DM^2)(169M^2)/M^6
+ =169DM^{-2},
+\]
+故这部分的预算为 $(4C+676CD)yM^{-2}$。
+对剩下的含 $g$ 项，
+\[
+ 4M(M^{-5}y+1)g
+ \le4D(yM^{-2}+M^3)
+ \le8DyM^{-2},
+\]
+最后一步使用 $M^5\le y$。又因 $M\ge1$，
+\[
+ 20M^{-5}y\le20yM^{-2},\qquad
+ 2yt\le2yM^{-2}.
+\]
+逐项相加即得；各项乘法使用 $C,D,y\ge0$，
+并未暗中假设 $P,t,g$ 自身非负。
+\end{proof}
+\section{对数阈值与指数项}
+\begin{lemma}[指数压缩]\label{lem:num-main-paper}
+设 $c_A,\kappa,C>0$，$M\ge8$, $y\ge2$，并令
+\[
+ D=1+c_A^{-2},\quad
+ C_0=5+\frac{26C+20}{\kappa},\quad
+ B=4C+676CD+8D+22.
+\]
+若
+\[
+ C_0\log M\log(\log M+2)\le\log y,\qquad
+ c_A\sqrt{\log y}<\log M,
+\]
+则取 $T=M^{12}$, $P=(MT)^C y^{-\kappa/2}$,
+$t=y^{-\kappa/2}$, $g=\log(2y)$,
+$l=\log(MT)$，满足引理
+\ref{lem:num-alg-paper} 的全部假设，并由此得到原
+\texttt{num\_main} 的 $ByM^{-2}$ 上界。
+\end{lemma}
+\begin{proof}
+记 $L=\log y$, $h=\log M$。由于 $M\ge8$，
+$h>1$ 且 $\log(h+2)>1$，所以
+\[
+ L\ge C_0h,\qquad
+ \kappa L\ge(5\kappa+26C+20)h.
+\]
+特别地 $L\ge5h$，故 $y\ge M^5$。
+由 $MT=M^{13}$，
+\[
+ \log P=13Ch-\frac{\kappa L}{2}
+ \le13Ch-\frac{26C+20}{2}h=-10h\le-8h,
+\]
+即 $P\le M^{-8}$；同理
+\[
+ \log t=-\frac{\kappa L}{2}\le-10h\le-2h,
+ \qquad t\le M^{-2}.
+\]
+由第二个严格不等式及非负性，平方得
+$c_A^2L<h^2$，即 $L<c_A^{-2}h^2$。
+又 $\log2\le1$ 和 $1\le M^2$、$h\le M$，
+\[
+ g=\log2+L\le1+c_A^{-2}h^2
+ \le(1+c_A^{-2})M^2=DM^2.
+\]
+最后 $l=13h\in[0,13M]$。
+把这些不等式代入引理 \ref{lem:num-alg-paper}
+即得所需结论。
+\end{proof}
+\section{接口与不可省略的前提}
+\begin{auditnote}
+本章的 $P$ 是 \texttt{PNTBAsmA.num\_alg}
+中的抽象实数参数，不是素数计数函数；
+$T=M^{12}$、$\delta=M^{-5}$ 的代入顺序
+必须与原 Lean 保持一致。
+本章证明的只是远模数误差的数值吸收，
+不提供零点权重上界、\texttt{ex\_box} 或
+\texttt{exm\_core} 的解析证明。
+严格量词中还包括 $c_A\sqrt{\log y}<\log M$，
+不得将此远范围条件遗漏。
+\end{auditnote}

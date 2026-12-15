@@ -1,0 +1,321 @@
+% 第二十批第84章：PNTPiC 主项下界、指数合并、低端吸收与素数计数归约。
+\chapter{等差数列素数主项的相对下界：严格合成 \texorpdfstring{\texttt{pi\_core}}{pi core}}
+\label{ch:pnt-prime-count-relative}
+
+\begin{auditnote}
+本章对照 Lean 固定提交的
+\texttt{PNTPiC.lean}（blob
+\texttt{3ddbaa0ff2ded4ac263218a357635abb952b0a0f}）
+与
+\texttt{PrimeCountOfPsi.lean}（blob
+\texttt{b9de07b020e092a99735799208f2762dabf0551c}）。
+与前章分工为：前章从高段
+$\psi$ 控制得到含绝对低端项的 Abel 误差；
+本章在主项足够大时把所有绝对低端项
+吸收到相对误差，并核实
+$c_*=\min(c/2,c^2/2)$。
+全部深层 $\psi$ 和
+$\eta_M$ 下界均作为明示输入，
+不把相对素数定理当作已无条件证明。
+\end{auditnote}
+
+\section{异常主项的正性和大小}
+设 $M\ge8$、$8\mid M$、
+$b$ 与 $M$ 互素，
+\[
+ \ell=\log M\ge2,\qquad
+ L=\log X\ge16\ell,\qquad
+ \phi=\varphi(M)\in[1,M],
+\]
+并假定
+$X\ge16$、
+$\eta\in[0,1]$、
+$|\theta|\le1$、
+$1/2\le\beta\le1$，
+及
+\[
+ \theta\le0
+ \quad\text{或}\quad
+ \eta\le(1-\beta)\ell.
+\]
+记
+\[
+ m(X)=\operatorname{Li}_2(X)
+ -\theta\operatorname{Li}_2(X^\beta),
+ \qquad \mathcal M(X)=\frac{m(X)}{\phi}.
+\]
+
+\begin{lemma}[源 \texttt{main\_lower} 的定量归约]
+\label{lem:pi-main-positive}
+在上述范围内，
+\begin{equation}\label{eq:pi-main-positive}
+ \mathcal M(X)\ge
+ \frac{X\eta}{2\phi\log X}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+若 $\theta\le0$，
+由 $X^\beta\ge4$ 和
+$\operatorname{Li}_2(X^\beta)\ge0$，
+\[
+ m(X)\ge\operatorname{Li}_2(X)
+ \ge\frac X{2\log X}
+ \ge\frac{X\eta}{2\log X}.
+\]
+这里第二个不等式也有直接证明：
+$X\ge16$ 时 $X/2\ge2$，所以
+\[
+ \operatorname{Li}_2(X)
+ =\int_2^X\frac{dt}{\log t}
+ \ge\int_{X/2}^X\frac{dt}{\log X}
+ =\frac{X}{2\log X}.
+\]
+没有调用素数定理或任何零点估计。
+若 $\theta>0$，
+则 $0<\theta\le1$，
+$\operatorname{Li}_2(X^\beta)\ge0$，故
+\[
+ m(X)\ge
+ \operatorname{Li}_2(X)
+ -\operatorname{Li}_2(X^\beta)
+ =\int_{X^\beta}^{X}\frac{dt}{\log t}
+ \ge\frac{X-X^\beta}{\log X}.
+\]
+另一方面
+$\eta\le(1-\beta)\ell
+ \le(1-\beta)L$，
+$0\le\eta\le1$。
+由 $e^{-t}\le1-t/2$
+对 $0\le t\le1$ 成立，
+\[
+ X^\beta
+ =Xe^{-(1-\beta)L}
+ \le Xe^{-\eta}
+ \le X(1-\eta/2).
+\]
+代入得
+$m(X)\ge X\eta/(2L)$；
+除以 $\phi>0$ 得结论。
+\end{proof}
+
+\section{把两个指数合成同一参数}
+\begin{lemma}[源 \texttt{exp\_sum\_le\_min\_exponent}]
+\label{lem:pi-two-exponents}
+设 $c>0$、$\ell>0$、
+$L\ge0$、$u\ge L/2$，定义
+\[
+ d=\min(c/2,c^2/2)>0,\qquad
+ E(L)=e^{-dL/\ell}+e^{-\sqrt{dL}}.
+\]
+则
+\begin{equation}\label{eq:pi-two-exponents}
+ e^{-cu/\ell}+e^{-c\sqrt u}
+ \le E(L).
+\end{equation}
+\end{lemma}
+\begin{proof}
+由于 $d\le c/2$，
+$cu/\ell\ge cL/(2\ell)
+ \ge dL/\ell$。
+又 $d\le c^2/2$，
+$c\sqrt u\ge\sqrt{c^2L/2}
+ \ge\sqrt{dL}$。
+分别取负指数并求和即得
+\eqref{eq:pi-two-exponents}。
+\end{proof}
+
+\section{低端 $44\sqrt X L$ 怎样被相对主项吸收}
+\begin{lemma}[源 \texttt{small\_terms} 的全部常数]
+\label{lem:pi-smallterms-5632}
+设 $d\ge0$、
+$c_\eta>0$、
+$L\ge16\ell$、
+$L\ge1$、
+$\ell>0$、
+$\eta\ge c_\eta e^{-\ell}$、
+$0<\phi\le e^\ell$。
+则
+\begin{equation}\label{eq:pi-smallterms-5632}
+ 44e^{L/2}L
+ \le\frac{5632e^{2d}}{c_\eta}
+ e^{-\sqrt{dL}}\,
+ \frac{e^L\eta}{2L\phi}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+所有分母严格正。
+首先由
+$(2d-L/8)^2\ge0$，
+可得
+\[
+ \sqrt{dL}\le2d+L/8.
+\]
+又 $L\ge16\ell$，
+所以 $2\ell\le L/8$，
+因此
+\begin{equation}\label{eq:pi-small-exponent}
+ 2d-\sqrt{dL}+\frac L2-2\ell
+ \ge\frac L4.
+\end{equation}
+其次由 $e^t\ge t^2/2$、
+$t=L/4$ 得
+$L^2\le32e^{L/4}
+ \le64e^{L/4}$。
+从而
+\[
+ \begin{aligned}
+ 44e^{L/2}L
+ &\le2816\,e^{3L/4}/L\\
+ &\le2816\,e^{2d-\sqrt{dL}
+                 +L-2\ell}/L.
+ \end{aligned}
+\]
+最后，$\eta\ge c_\eta e^{-\ell}$、
+$\phi\le e^\ell$，
+使
+\[
+ \frac{5632e^{2d}}{c_\eta}
+ e^{-\sqrt{dL}}\frac{e^L\eta}{2L\phi}
+ \ge2816\,e^{2d-\sqrt{dL}
+                    +L-2\ell}/L,
+\]
+合并得
+\eqref{eq:pi-smallterms-5632}。
+\end{proof}
+
+\section{从字符 $\psi$ 误差得到真正的相对素数计数}
+\begin{theorem}[源 \texttt{pi\_core} 的条件式定量结论]
+\label{thm:pi-core-relative}
+仍设上述全部参数条件。
+另有 $A\ge0$、$c>0$、
+$c_\eta>0$，
+假设
+\[
+ \eta\ge\frac{c_\eta}{M}
+\]
+并且对所有 $\sqrt X\le t\le X$，
+有字符误差
+\begin{equation}\label{eq:pi-core-psi-input}
+ \sum_{\chi\bmod M}
+ \left|\psi_\chi(t)-\Psi_\chi^{\rm main}(t)\right|
+ \le A t\eta
+ \left(e^{-c\log t/\ell}
+       +e^{-c\sqrt{\log t}}\right).
+\end{equation}
+还假设对于该互素余类，
+字符正交给出
+\[
+ \sum_{\chi\bmod M}
+ \chi(b^{-1})\Psi_\chi^{\rm main}(t)
+ =t-\theta t^\beta/\beta,
+\]
+并且 $\theta\le0$
+或 $\eta\le(1-\beta)\ell$。
+令 $d=\min(c/2,c^2/2)$、
+$E(L)=e^{-dL/\ell}+e^{-\sqrt{dL}}$。
+则
+\begin{align}
+ &\left|\pi(X;M,b)-
+   \frac{\operatorname{Li}_2(X)
+      -\theta\operatorname{Li}_2(X^\beta)}
+      {\varphi(M)}\right|\notag\\
+ &\quad\le\left(
+ 10A+\frac{5632e^{2d}}{c_\eta}\right)
+ E(L)\,
+ \frac{\operatorname{Li}_2(X)
+      -\theta\operatorname{Li}_2(X^\beta)}
+      {\varphi(M)}.
+ \label{eq:pi-core-relative}
+\end{align}
+\end{theorem}
+\begin{proof}
+令 $\phi=\varphi(M)>0$，
+利用字符正交与三角不等式，
+对 $\sqrt X\le t\le X$
+有
+\[
+ \left|\psi(t;M,b)-\frac1\phi
+  \left(t-\theta\frac{t^\beta}{\beta}\right)\right|
+ \le\frac{At\eta E(L)}{\phi},
+\]
+因为 $\log t\ge L/2$，
+由引理
+\ref{lem:pi-two-exponents}
+可同时控制两个指数。
+在第
+\ref{thm:abel-core-lean} 章取
+\[
+ K=\frac1\phi,\qquad
+ D=\frac{A\eta E(L)}{\phi}.
+\]
+由 $\phi\ge1$ 知
+$0\le K\le1$。
+再利用该章末尾的素数幂修正
+$4\sqrt X L$，
+严格得到
+\begin{equation}\label{eq:pi-core-absolute}
+ |\pi(X;M,b)-\mathcal M(X)|
+ \le\frac{5A\eta E(L)X}{\phi L}
+       +44\sqrt X L.
+\end{equation}
+令
+$P=X\eta/(2\phi L)$。
+引理 \ref{lem:pi-main-positive}
+给 $0\le P\le\mathcal M(X)$。
+因此第一项恰为
+$10AE(L)P$。
+从 $\eta\ge c_\eta/M
+=c_\eta e^{-\ell}$、
+$\phi\le M=e^\ell$、
+$L\ge16\ell$，
+引理 \ref{lem:pi-smallterms-5632}
+给
+\[
+ 44\sqrt X L
+ \le\frac{5632e^{2d}}{c_\eta}
+ e^{-\sqrt{dL}}P
+ \le\frac{5632e^{2d}}{c_\eta}E(L)P.
+\]
+代入 \eqref{eq:pi-core-absolute}、
+最后以 $\mathcal M(X)\ge P$
+替换（正系数），
+即得 \eqref{eq:pi-core-relative}。
+\end{proof}
+
+\section{原始 \texorpdfstring{\texttt{PrimeCountOfPsi}}{PrimeCountOfPsi} 的最终常数}
+若从第
+\ref{thm:PNTGlue-complete} 章
+取得 \texttt{PsiRel} 的统一
+$c,A,C_0$，
+则原 Lean 精确选择
+\[
+ d=\min(c/2,c^2/2),\quad
+ A_{\pi}=10|A|
+       +\frac{5632e^{2d}}{c_\eta},\quad
+ C_{\pi}=\max(2C_0,16).
+\]
+由 $C_\pi\ell\log(\ell+2)\le L$
+可推出 $L\ge16\ell$
+和对所有 $t\in[\sqrt X,X]$
+适用 \texttt{PsiRel} 的原阈值
+$C_0\ell\log(\ell+2)\le\log t$。
+这里仍用到了
+$\ell\ge2$ 及
+$\log(\ell+2)\ge1$。
+此外 $\theta=0,\beta=1$
+对应无例外零；
+有例外零时，二次字符
+$\chi_1(b)\in\{-1,+1\}$：
+若为负，$\theta\le0$；
+若为正，则由
+$\eta_M=\min\{1,(1-\beta)\log M\}$
+得主项下界所需的
+$\eta\le(1-\beta)\ell$。
+因此本章在明确的字符正交、
+异常零资格及
+\texttt{PsiRel} 输入下，
+完成了原
+\texttt{PrimeCountOfPsi} 从
+$\psi$ 到 $\pi$ 的数学归约。
+这些输入的上游完整复分析
+及零密度证明仍须另行审计。

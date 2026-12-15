@@ -1,0 +1,373 @@
+name: Beautiful Integrals XeLaTeX
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/beautiful-integrals/**'
+      - 'templates/elegantbook/**'
+      - '.github/workflows/beautiful-integrals.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 独立标准库数学回归
+        working-directory: projects/beautiful-integrals
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          mkdir -p quick-audit-diagnostics
+          failed=0
+          for round in 68 69 70 71 72 73 74 75 76; do
+            if python3 "audit-publication-round${round}.py" 2>&1 | tee "quick-audit-diagnostics/round${round}.log"; then
+              echo "PASS round${round}" | tee -a quick-audit-diagnostics/summary.txt
+            else
+              echo "FAIL round${round}" | tee -a quick-audit-diagnostics/summary.txt
+              failed=1
+            fi
+          done
+          cat quick-audit-diagnostics/summary.txt >> "$GITHUB_STEP_SUMMARY"
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beautiful-integrals-quick-audit
+          path: projects/beautiful-integrals/quick-audit-diagnostics/
+          if-no-files-found: warn
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 运行各批次可复跑数学审校
+        run: |
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          failed=0
+          for script in audit-mzv.mjs audit-elliptic-heat.mjs audit-matrix-probability.mjs audit-operators-radon.mjs audit-selberg-feynman.mjs audit-q-bridge.mjs audit-hankel-haar.mjs audit-mehler-periods.mjs audit-hahn-sobolev.mjs audit-spectral-roots.mjs audit-schur-conformal.mjs audit-free-multiloop.mjs audit-jack-bessel-means.mjs audit-elliptic-curvature.mjs audit-eta-sphere.mjs audit-airy-modular-green.mjs audit-whittaker-schur-tube.mjs audit-clausen-kronecker-fredholm.mjs audit-hua-robin.mjs; do
+            echo "::group::$script"
+            if node "projects/beautiful-integrals/$script" > "projects/beautiful-integrals/audit-diagnostics/$script.log" 2>&1; then
+              echo "PASS $script" | tee -a projects/beautiful-integrals/audit-diagnostics/summary.txt
+            else
+              echo "FAIL $script" | tee -a projects/beautiful-integrals/audit-diagnostics/summary.txt
+              failed=1
+            fi
+            cat "projects/beautiful-integrals/audit-diagnostics/$script.log"
+            echo "::endgroup::"
+          done
+          cat projects/beautiful-integrals/audit-diagnostics/summary.txt >> "$GITHUB_STEP_SUMMARY"
+          exit "$failed"
+      - name: Cantor 自相似能量独立审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          python3 projects/beautiful-integrals/audit-cantor-energy.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-cantor-energy.log
+      - name: 非均匀 Cantor 交叉能量审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          python3 projects/beautiful-integrals/audit-cantor-weighted.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-cantor-weighted.log
+      - name: 平面两步径向积分审校
+        if: always()
+        run: |
+          set -o pipefail
+          python3 -m venv /tmp/beautiful-integrals-venv
+          /tmp/beautiful-integrals-venv/bin/pip install mpmath==1.3.0
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-two-step.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-two-step.log
+      - name: 多步平面随机游走积分审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-walk.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-walk.log
+      - name: 多步退化闭合尺度积分审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-degenerate.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-degenerate.log
+      - name: 非极端共线闭合鞍点积分审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-saddle.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-saddle.log
+      - name: Bessel 密度光滑性与热正则化审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-smooth.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-smooth.log
+      - name: Bessel 临界 Sobolev 能量审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-sobolev.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-sobolev.log
+      - name: 高阶热差分与 Besov 能量审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-highorder.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-highorder.log
+      - name: 整数 Mellin 与临界对数能量审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-logcritical.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-logcritical.log
+      - name: 光滑截断与迭代对数能量审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-cutoffs.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-cutoffs.log
+      - name: 高阶 Mellin 极点与正则变化审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-mellin-regular.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-mellin-regular.log
+      - name: 高阶对数消矩与近共振积分审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-logmoments.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-logmoments.log
+      - name: 多频率消矩稳定性及谱有限部审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-stability.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-stability.log
+      - name: 任意阶 Bessel 谱尾与 Mellin 延拓审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-allorders.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-allorders.log
+      - name: Mellin 留数、共振与增长阶余项审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-residues.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-residues.log
+      - name: 多重共振与谱有限部求积审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-multiresonance.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-multiresonance.log
+      - name: Abel 正则化与外推滤波审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-abel.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-abel.log
+      - name: Mellin--Abel 联合尺度与外推有限常数审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-mellin-abel.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-mellin-abel.log
+      - name: 振荡临界矩及共振消去审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-oscillatory.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-oscillatory.log
+      - name: 多尺度共振及外推锐性审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-multiscale.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-multiscale.log
+      - name: 广义滤波、分数阶尾矩与最优权重审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-general-filter.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-general-filter.log
+      - name: Peano 核及最优外推权重审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-peano-optimal.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-peano-optimal.log
+      - name: 广义矩对偶及正求积外推审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-moment-duality.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-moment-duality.log
+      - name: 广义交错、合流矩及整数分配审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-extremal.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-extremal.log
+      - name: 信息设计、方差缺口及外部预测审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-design.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-design.log
+      - name: 多目标信息设计与谱扰动审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-design-spectrum.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-design-spectrum.log
+      - name: 算子凸性及岭设计稳定性审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-planar-regularized-design.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-planar-regularized-design.log
+      - name: 积分算子谱逼近及随机特征审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-integral-spectral-approx.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-integral-spectral-approx.log
+      - name: 广义矩与变分极值审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-moment-variations.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-moment-variations.log
+      - name: 分布函数与跨领域积分审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-distribution-integrals.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-distribution-integrals.log
+      - name: 风险度量与统计预测积分审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-risk-integrals.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-risk-integrals.log
+      - name: 积分逆问题及重建审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          /tmp/beautiful-integrals-venv/bin/python projects/beautiful-integrals/audit-inverse-integrals.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-inverse-integrals.log
+      - name: 出版终审第一轮专项审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          python3 projects/beautiful-integrals/audit-publication-round01.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round01.log
+      - name: 出版终审第二轮专项审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          python3 projects/beautiful-integrals/audit-publication-round02.py 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round02.log
+      - name: 出版终审第三轮专项审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          node projects/beautiful-integrals/audit-publication-round03.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round03.log
+      - name: 出版终审第四轮专项审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          node projects/beautiful-integrals/audit-publication-round04.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round04.log
+      - name: 出版终审第五轮专项审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          node projects/beautiful-integrals/audit-publication-round05.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round05.log
+      - name: 出版终审第六轮专项审校
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          node projects/beautiful-integrals/audit-publication-round06.js 2>&1 | tee projects/beautiful-integrals/audit-diagnostics/audit-publication-round06.log
+      - name: 出版终审第七至二十七轮专项审校（逐项诊断）
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          failed=0
+          for script in audit-publication-round07.js audit-publication-round08.js audit-publication-round09.js audit-publication-round10.js audit-publication-round11.js audit-publication-round12.js audit-publication-round13.js audit-publication-round14.js audit-publication-round15.js audit-publication-round16.js audit-publication-round17.js audit-publication-round18.js audit-publication-round19.js audit-publication-round20.js audit-publication-round21.js audit-publication-round22.js audit-publication-round23.js audit-publication-round24.js audit-publication-round25.js audit-publication-round26.js audit-publication-round27.js; do
+            echo "::group::$script"
+            if node "projects/beautiful-integrals/$script" > "projects/beautiful-integrals/audit-diagnostics/${script%.js}.log" 2>&1; then
+              echo "PASS $script" | tee -a projects/beautiful-integrals/audit-diagnostics/publication-summary.txt
+            else
+              echo "FAIL $script" | tee -a projects/beautiful-integrals/audit-diagnostics/publication-summary.txt
+              failed=1
+            fi
+            cat "projects/beautiful-integrals/audit-diagnostics/${script%.js}.log"
+            echo "::endgroup::"
+          done
+          cat projects/beautiful-integrals/audit-diagnostics/publication-summary.txt >> "$GITHUB_STEP_SUMMARY"
+          exit "$failed"
+      - name: 出版终审第三十至九十轮专项审校（逐项诊断）
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p projects/beautiful-integrals/audit-diagnostics
+          failed=0
+          for round in 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107; do
+            script="audit-publication-round${round}.py"
+            log="projects/beautiful-integrals/audit-diagnostics/${script%.py}.log"
+            if /tmp/beautiful-integrals-venv/bin/python "projects/beautiful-integrals/$script" > "$log" 2>&1; then
+              echo "PASS $script" | tee -a projects/beautiful-integrals/audit-diagnostics/publication-recent-summary.txt
+            else
+              echo "FAIL $script" | tee -a projects/beautiful-integrals/audit-diagnostics/publication-recent-summary.txt
+              failed=1
+            fi
+            cat "$log"
+          done
+          cat projects/beautiful-integrals/audit-diagnostics/publication-recent-summary.txt >> "$GITHUB_STEP_SUMMARY"
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beautiful-integrals-audit
+          path: projects/beautiful-integrals/audit-diagnostics/
+          if-no-files-found: warn
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 XeLaTeX 与中文字体
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-bibtex-extra latexmk fonts-noto-cjk poppler-utils
+      - name: 编译与检查中文文本
+        working-directory: projects/beautiful-integrals
+        run: |
+          set -Eeuo pipefail
+          mkdir -p build-diagnostics
+          bash build.sh 2>&1 | tee build-diagnostics/build.log
+          pdffonts main.pdf | tee build-diagnostics/fonts.txt
+          pdftotext -layout main.pdf build-diagnostics/text.txt
+          grep -q '积分之美' build-diagnostics/text.txt
+          grep -q 'Clausen' build-diagnostics/text.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beautiful-integrals-build
+          path: |
+            projects/beautiful-integrals/main.pdf
+            projects/beautiful-integrals/main.log
+            projects/beautiful-integrals/build-diagnostics/
+          if-no-files-found: warn

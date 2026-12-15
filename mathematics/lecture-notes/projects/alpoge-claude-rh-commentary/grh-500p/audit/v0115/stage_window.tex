@@ -1,0 +1,80 @@
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\setCJKmainfont[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\title{全窗口坏集合与两阶段筛选\\\large 广义黎曼猜想重构附录 v0.115}
+\author{数学讲义仓库研究工作稿}
+\date{2026年11月24日}
+\begin{document}
+\maketitle
+固定 Lean 源提交 \texttt{7cbf7a0}。本文重构均方界到全窗口坏集合的逻辑桥梁，不把均方界或零点密度估计当作已证明事实。
+\section{从逐点均方到全窗口}
+设 $P$ 是有限素数集合，$Z>0$，$J_q(n)$ 为 Jacobi 符号，$|\kappa(n)|\le1$，定义
+\[
+ S_q(t;\kappa)=\sum_{1\le n\le Z}\Lambda(n)\min(1,t/n)\kappa(n)J_q(n).
+\]
+\begin{theorem}\label{thm:bad}
+设 $2\le Y\le X$、$C\ge0$、$\tau>0$。若对每个 $t\in[Y,X]$ 和每个模不超过1的复序列 $\kappa$ 都有
+\begin{equation}\label{eq:mean}
+ \sum_{q\in P}|S_q(t;\kappa)|^2\le Ct\log t\,|P|,
+\end{equation}
+则坏集合 $B=\{q\in P:\exists t\in[Y,X],\ |S_q(t;\kappa)|>t^{1/2+\tau}/2\}$ 满足
+\[
+ |B|\le\frac{32C}{\tau(1-2^{-\tau})}Y^{-\tau}|P|.
+\]
+因此给定 $\eta>0$，只需 $Y\ge2$ 且 $Y^\tau\ge32C/[\eta\tau(1-2^{-\tau})]$，即可使 $|B|\le\eta|P|$，阈值与 $X,Z,P,\kappa$ 无关。
+\end{theorem}
+\begin{proof}
+有限和绝对连续，右导数为
+\[
+ D_q(v)=\sum_{v<n\le Z}\Lambda(n)\kappa(n)J_q(n)/n.
+\]
+令 $\kappa_v(n)=\kappa(n)\mathbf 1_{n>v}$，则 $vD_q(v)=S_q(v;\kappa_v)$。
+注意式\eqref{eq:mean} 对全部有界序列成立，因而可用于随 $v$ 变化的截断序列，得到
+\[
+ \sum_{q\in P}|D_q(v)|^2\le C|P|\log v/v.
+\]
+对任意子窗口 $[L,W]\subseteq[Y,X]$，$L\le W\le2L$，每个 $q$ 可取不同 $t_q\in[L,W]$。由积分恒等式和 Cauchy--Schwarz 不等式，
+\[
+ |S_q(t_q;\kappa)|^2\le2|S_q(L;\kappa)|^2+2L\int_L^W|D_q(v)|^2dv.
+\]
+对 $q$ 求和，使用 $\log v\le\log(2L)$、$v\ge L$、$W-L\le L$，得
+\[
+ \sum_{q\in P}|S_q(t_q;\kappa)|^2\le4CL\log(2L)|P|.
+\]
+若 $B_L$ 为此窗口的坏集合，则对其中每个 $q$ 选一个坏点，其余取 $L$。于是
+\[
+ |B_L|L^{1+2\tau}/4\le4CL\log(2L)|P|.
+\]
+由 $L\ge2$ 和 $\log L\le L^\tau/\tau$，可得
+$|B_L|\le(32C/\tau)L^{-\tau}|P|$。
+以 $L=2^iY$、$W=\min(2L,X)$ 的有限个非空窗口覆盖 $[Y,X]$，包括端点；坏集合包含在这些坏集合的并中。求和并用几何级数 $\sum_{i\ge0}2^{-i\tau}=(1-2^{-\tau})^{-1}$ 即得结论。若 $P$ 为空，两边均为零。
+\end{proof}
+\section{共同筛选定理的条件式组合部分}
+\begin{lemma}\label{lem:stage}
+设 $U\ge4$、$1\le F\le\sqrt U$、$Q=FU$，候选集 $P$ 满足 $|P|\ge U^{9/10}$。固定至多 $R$ 个本原基特征。假设每个坏素数或者属于零点盒坏集合 $B_1$，或者属于某个基特征的全窗口坏集合 $B_{2,\xi}$；并且 $|B_1|\le C_b Q^{1/4}$（$C_b\ge0$），每个 $B_{2,\xi}$ 满足定理\ref{thm:bad} 的假设。则对充分大的 $Y,U$，坏素数至多占 $\eta>0$ 的比例。
+\end{lemma}
+\begin{proof}
+由 $Q\le U^{3/2}$ 得 $|B_1|\le C_b U^{3/8}$。
+若 $U^{21/40}\ge2C_b/\eta$，则 $|B_1|\le\eta|P|/2$，因为 $9/10-3/8=21/40$。
+在定理\ref{thm:bad} 中把目标比例替换为 $\eta/[2(R+1)]$，并取相同阈值，便得所有 $B_{2,\xi}$ 的并至多占 $\eta R/[2(R+1)]\le\eta/2$。两部分相加即得所求。这里不要求各坏集合互不相交，也不需要对每个窗口点重新选择素数。
+\end{proof}
+\section{两阶段参数相容性}
+置 $z=Y^{\varepsilon/5}$，$z(\log Y)^2\le z'\le K^2z(\log Y)^2$，固定 $N_0\ge1$、$K\ge1$、$0<\varepsilon<1/52$。
+第一阶段 $U=e^z,F=N_0,m_0=8,a_0=3$，第二阶段 $U=e^{z'},F=N_0e^z,m_0=16\operatorname{oddM}(z,q)$，采用 $\varepsilon'=6\varepsilon/5$。
+在 $Y$ 充分大时，$\log Y\ge2$、$z\ge2\log N_0+2$、$K^2\le Y^{\varepsilon/25}$、$z/2\ge400K\log Y$；均因正幂增长快于对数而成立。第一阶段另取 $z\ge(\log8)(\log Y)^2/4$。
+第一阶段满足 $F\le\sqrt U$ 与 $Y^{\varepsilon/6}\le\log U\le Y^{\varepsilon/5}(\log Y)^2$。第二阶段 $z'\ge4z$，故 $\log F=\log N_0+z\le z'/2$，且
+\[
+ Y^{\varepsilon'/6}=z\le z'\le Y^{\varepsilon'/5}(\log Y)^2.
+\]
+若 $e^{z/2}<q\le e^z$，则 $q>(Y^K)^{400}$。因此第二阶段模数的素因子（除2外）若是 $q$ 则超过截断尺度；若来自不超过 $z$ 的素数乘积则不超过 $Y^{\varepsilon'/5}$。若另有源中的 $\log m_0\le4z$，则 $(\log Y)^2\log m_0/4\le z'$。
+两阶段的基特征数上界分别为 $\varphi(N_0)$ 与 $2\varphi(N_0)$；本原化与诱导唯一性需要另外验证。第二阶段的同余候选集识别、互素性、模数对数界仍是独立前件。上述只闭合参数算术，不证明候选素数实际存在。
+\section{验收边界}
+定理\ref{thm:bad}对应 \texttt{QH.bad\_share}，其中截断导数与变点取值为关键。引理\ref{lem:stage}对应 \texttt{QH.stage} 的坏集合并集部分；第3节对应 \texttt{stage1}、\texttt{stage2} 的参数部分。
+实际 \texttt{meanSqK}、\texttt{count\_bad}、\texttt{count\_a}、\texttt{box\_of\_S}、本原化及同余构造均未由本文证明。特别是 \texttt{box\_of\_S} 仍需实际尾项界和对数导数估计。未完成全工程 Lean 内核审计，不能声称证明 GRH。
+\end{document}

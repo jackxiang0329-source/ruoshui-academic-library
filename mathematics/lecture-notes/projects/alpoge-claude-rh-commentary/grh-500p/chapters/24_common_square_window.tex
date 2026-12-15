@@ -1,0 +1,101 @@
+% 第五批，第24章。参考 2178 页稿第 70 页「共同避让引理」。
+\chapter{有限例外集合的共同平方窗口}
+\label{ch:common-square-window}
+
+\begin{auditnote}
+原稿第 70 页给出「共同避让引理」，其目的不是从无到有证明全部上同调估计，而是让\emph{同一个}平方区间避开一个有限例外集合的中间尺度。这里完整证明量词与显式常数，并指出必须另外输入异常扭转的个数界与坏扭转的替代上界。
+\end{auditnote}
+
+\section{把幂尺度问题转为实数禁区}
+取常数
+\[
+ 0<\eta\le C_t,\qquad B=\frac{C_t}{\eta}\ge1,
+\]
+以及一个有限正整数集合 $D$，满足 $\#D\le R$，$R\in\mathbb Z_{\ge0}$。
+设 $X>1$。目标是选择一个实数 $Y$，使
+\begin{equation}\label{eq:square-window}
+ X^{1/J}\le Y,\qquad Y^2\le X,\qquad
+ D\cap(x^\eta,x^{C_t}]=\varnothing
+ \quad\text{对所有 }x\in[Y,Y^2].
+\end{equation}
+注意最后的全称量词作用于\emph{整个区间}，而非只作用于端点。
+
+写 $U=\log X>0$、$y=\log Y$、$u=\log x$。
+对于 $d\in D$ 记 $a_d=(\log d)/C_t\ge0$。则
+\begin{equation}\label{eq:forbidden-log}
+ d\in(x^\eta,x^{C_t}]
+ \quad\Longleftrightarrow\quad
+ a_d\le u<B a_d .
+\end{equation}
+因此只需寻找
+\[
+ \frac{U}{J}\le y,\quad 2y\le U,\quad
+ [y,2y]\cap\bigcup_{d\in D}[a_d,Ba_d)=\varnothing.
+\]
+当 $a_d=0$（即 $d=1$）时区间 $[a_d,Ba_d)$ 为空集，不会产生例外；以下证明也覆盖该情形。
+
+\begin{theorem}[统一平方窗口的显式避让]\label{thm:greedy-window}
+设 $D,\eta,C_t,B,R,X$ 如上，定义
+\begin{equation}\label{eq:window-J}
+ J=2(2B)^R=2^{R+1}(C_t/\eta)^R.
+\end{equation}
+则存在 $Y$ 满足 \eqref{eq:square-window}。若 $D=\varnothing$，可取 $Y=X^{1/2}$，在此情形 $J=2$。
+\end{theorem}
+\begin{proof}
+构造实数上端序列 $U_0=U$。在第 $r$ 步，已经删去若干标记 $a_d$，其余标记组成集合 $A_r$，且 $U_r>0$。检验开闭区间
+\[
+ \left(\frac{U_r}{2B},\,U_r\right].
+\]
+若其中\emph{没有}剩余标记，选择 $y=U_r/2$ 并终止。任取 $u\in[y,2y]=[U_r/2,U_r]$，若存在剩余标记 $a$ 令 $a\le u<Ba$，则
+\[
+ \frac{U_r}{2B}\le\frac{u}{B}<a\le u\le U_r,
+\]
+与检验结果矛盾。对已在此前步骤删去的标记，删去时其值严格大于下一步的 $U$ 上端，故在任何后来选择的 $u\le U_r$ 都不能满足 $a\le u$。于是全部标记均无禁区交集。
+
+若检验区间非空，选一个标记 $a\in A_r$ 落在其中，将其删去，并令
+$U_{r+1}=U_r/(2B)$。因 $a>U_{r+1}$，对于所有以后可能出现的 $u\le U_{r+1}$，都有 $a>u$，故该标记确实可以永久删除；其他标记继续保留供后续检验。一次失败至少删除一个标记，至多失败 $R$ 次，因此构造必在某个 $r\le R$ 终止。
+
+终止时 $U_r=U/(2B)^r$，所取 $y=U_r/2$ 满足
+\[
+ \frac{U}{2(2B)^R}\le y=\frac{U}{2(2B)^r}
+ \le\frac U2,\qquad
+ 2y=U_r\le U.
+\]
+这就是 $U/J\le y$ 与 $2y\le U$，并且上面已证明所有 $u\in[y,2y]$ 都避开禁区。取 $Y=e^y$，再用 \eqref{eq:forbidden-log} 返回幂尺度，即得到 \eqref{eq:square-window}。
+\end{proof}
+
+\begin{remark}[与原稿常数的关系]
+这里将上端每次缩小的因子明确写为 $2B$，得到 $J=2^{R+1}B^R$。若原稿使用更宽松的常数，也可取更大的 $J$，因为较大的 $J$ 只放弱下界 $Y\ge X^{1/J}$。任何版本都需保留 $J$ 对 $R$、$B$ 的依赖，而不能在误差精度 $\eta$ 变化时把它私自当成不变常数。
+\end{remark}
+
+\section{坏扭转在同一窗口中自动变小}
+\begin{corollary}[小扭转回收]\label{cor:small-bad}
+设 $D$ 是前章中所有被标记的例外扭转的\emph{一个共同有限并集}，并按定理 \ref{thm:greedy-window} 选择 $Y$。那么对于每个 $x\in[Y,Y^2]$ 与每个 $j\in D$，
+\[
+ 1\le j\le x^{C_t}\quad\Longrightarrow\quad j\le x^\eta.
+\]
+\end{corollary}
+\begin{proof}
+若 $j>x^\eta$，再加上 $j\le x^{C_t}$ 就会得到 $j\in D\cap(x^\eta,x^{C_t}]$，与 \eqref{eq:square-window} 矛盾。
+\end{proof}
+
+\begin{remark}[这一推论并非长度估计]
+对\emph{好扭转}，第 \ref{ch:padic-sparsity} 章由 $\ell$-进中心距离直接控制长度；对\emph{坏扭转}，本推论仅给其指数 $j\le x^\eta$。如需对坏扭转的上同调群给出数值上界，仍须在固定参考层上使用额外的 $H^2$ 有限性、数域判别式估计与层间比较。仅有 $j$ 小，不等于该群大小小。
+\end{remark}
+
+\section{为何不能让每个素数各选一个窗口}
+假设对每个 $\ell\in\mathcal B$ 都能各自避开 $D_\ell$，并得到 $Y_\ell$。不论窗口数目有限还是无限，都不能直接断言这些 $[Y_\ell,Y_\ell^2]$ 有交集。例如
+$[2,4]$ 与 $[8,64]$ 均是平方窗口却互不相交。
+
+真正的顺序是先用推论 \ref{cor:finite-primes-bad} 对\emph{同一扭转范围}取
+$D=\bigcup_{\ell\in\mathcal B}D_\ell$，计算 $R=\sum_{\ell\in\mathcal B}R_\ell$，然后只应用\emph{一次}定理 \ref{thm:greedy-window}。即使此步正确，仍没有自动得到真实 CM 数域、辅助素数对、谱行和自守表示在该窗口的相容性。
+
+\section{从平方窗口到解析窗口仍缺一座桥}
+本章的输出为 $x\in[Y,Y^2]$ 的长度预算可用区间。解析零点判别法的输入是
+$z\in[Z,Z^{3/2}]$ 的\emph{补偿素数和单侧上界}。虽然
+$[Y,Y^{3/2}]\subset[Y,Y^2]$ 当 $Y\ge1$，不能只按集合包含就推出解析估计：前者还需相同族的字符筛选、积分匹配、整除和谱核误差。准确的逻辑界面因此是
+\[
+ \text{有限例外集合}
+ \ \Longrightarrow\ \text{共同平方长度窗口}
+ \ \not\Longrightarrow_{\text{单独}}\ \text{素数和窗口界}.
+\]

@@ -1,0 +1,279 @@
+% Batch 94: logarithmic slope bounds, ideal twists, local Fourier terms and frame trace budget.
+\chapter{对数斜率函数的切线控制及零参数分支}
+\label{ch:phi-tangent-597}
+固定 RankGapBounds/RankGapProofs/WeightedMeanData.lean 的 phi_bound。
+设 $0\le u\le U,H>0,X>0,b>0,H\le Xb$。
+定义 $\phi(u)=u\log(1+H/u)$ 在 $u>0$，
+在 $u=0$ 定义为0（亦为连续延拓）。
+令 $w=(1+X)^{-1}\in(0,1)$，$L=\log(1+X)>0$。
+由 $\log t\le t-1$ 应用于 $t=w$，
+$1-w\le L$。应用于 $t=w(1+H/u)>0$ 得
+$\log(1+H/u)\le L+w(1+H/u)-1$。
+乘 $u>0$，
+\[
+ \phi(u)\le uL-u(1-w)+Hw
+ \le UL+b(1-w)\le (U+b)L .
+\]
+第二步使用 $Hw\le Xbw=b(1-w)$，
+并舍弃非正项 $-u(1-w)$。$u=0$ 时右端非负，
+结论仍成立。此证不需要 $U>0$，也不除以零。
+实际 Ga_bound5 代入
+$H=HH_u,\ X=x^{cHH},\ u=uF_u,\ U=K_3+wmean(d,Lo5)$。
+$uF\ge0$ 来自有限非空集合的最大值及加权平均：
+若 $d_i>0$、$X_i\le Y_i$，则
+$\sum d_i X_i/\sum d_i\le\max_iY_i$。
+源使用 mu≤muMax 与相同 h 修正。
+对于任何实数组 $a_i,b_i$、正权 $d_i$，
+若 $c-b_i\le a_i$ 对每个 i 成立，
+逐项乘 $d_i$ 求和再除以正总权重得到
+$c-wmean(d,b)\le wmean(d,a)$，即 sub_wmean_le。
+这是纯有限代数与初等分析，不预设几何斜率不等式。
+
+\chapter{逐单位斜率下界、两点振幅及最大值控制}
+\label{ch:slope-lower-variation-598}
+固定 LevelOfCongruence.lean 中 s_lower5、
+Vvar_bound5、u_function_le_mean。
+固定 $u_0$，W 为其有限非空单位集合，权重 d 正。
+令 $A=\sum_t a_t\ge0$。实际 Count5 给
+$\Lambda_5\le\log T(u)$，故 $A\Lambda_5\le A\log T(u)$。
+将 DIV 的有限和拆为差的和（Data.sum_aT_mul），
+并用 EComp5 的 Ee 上界、Slopes 第一分支、
+QuotientSlopeBoundsWith 第二分支，源逐点整理为
+\[
+ Ga+\mu CC-K_{5v5}-Lo5(u)\le \mu N(u)-h(u).
+\]
+对 u 应用第597章的 sub_wmean_le，
+$s=wmean(d,\mu N-h)$，得到
+$Ga+\mu CC-K_{5v5}-wmean(d,Lo5)\le s$。
+其中
+\[
+ K_{5v5}=cSlope\,n_TaLa(1+m/k)+m(A\,lg+cE B_0)
+ +SDiv-A\Lambda_5+EDiv.
+\]
+不能把 Count5 的下界换成上界，因为乘 A 的方向固定。
+对两点 u,u'，实际 EComp5 上下界、HComp 绝对差、
+Count5 的 log T 差界合并为
+$(-Ee(u)-h(u))-(-Ee(u')-h(u'))\le Vvar$。
+由源 hSN 两分支与 hSl 两分支，结合此振幅界，
+对所有 u,u' 得
+\[
+ \mu MaxN(u)-h(u)-K_3-Lo5(u')
+ \le \mu N(u')-h(u').
+\]
+先对 u' 加权平均，再对 u 取最大值，
+$uF=\max_u(\mu MaxN(u)-h(u))-s$
+遂满足 $uF\le K_3+wmean(d,Lo5)$。
+这里不将 s 与最大斜率等同，也不要求最大值在
+任一预先选定的单位达到。K3 的实际定义是
+$cSlope\,n_TaLa(2+m/k)+Vvar+cSl1\,mB_0$。
+上述逐点整理为源已读 proof 的接口级重构，
+DIV、Count5、EComp5、HComp、Slopes、hSN 的底层估计
+仍需证明，未将它们视为纯平均不等式的结果。
+
+\chapter{Main 主项的对数归一化精确消去}
+\label{ch:key-identity-normalization-599}
+固定 WeightedMeanData.lean 的 Data.key_identity
+及 LevelOfCongruence.lean 的 key_identity5。
+设 $f>0,v>0,w_{j\rho}>0$，定义
+$S=\sum_j f^{-1}\sum_\rho\log w_{j\rho}$、
+$B=\sum_t a_t(\log a_t-1-\gamma+LpL)$、
+$A=\sum_t a_t$。实际 $\logOm=\gamma-LpL+\log(\pi/v)$。
+有限求和与 $f^{-1}f=1$ 给
+\[
+ \sum_j f^{-1}\sum_\rho\log(w_{j\rho}v/\pi)
+ = S+m(\log v-\log\pi).
+\]
+源 $SDiv=mB-mA(\log\pi-\log v)$，
+$Main=mB-AS$，均可按有限分配律逐项验证。
+其中 $a_t=0$ 时使用源 $a_t\log a_t$ 的总定义值0，
+不对 $a_t$ 作需要非零的对数乘法。
+设 $J=cCount(La+m^2La/k)$，
+则 $\Lambda_5=S+m(\log v-\log\pi)+m\,lg-J$。
+于是精确恒等式
+\[
+ SDiv-A\Lambda_5+mA\,lg=Main+AJ.
+\]
+旧 abelian2 定义使用 L 而非 La 并含
+$2\logGam/(fk)$，同样得到相应额外修正。
+key_identity5 通过替换这些修正项而不是假设 L=La
+或 logGam=0 得到。本章独立展开其环运算，
+保留所有对数参数的正性及指标数 f 非零。
+这补足第598章与第592章间主项识别。
+
+\chapter{Dedekind 格子理想扭曲的指数与余体积}
+\label{ch:ideal-twist-covolume-600}
+固定 HarderNarasimhan/HarderNarasimhanProofs/DualPl.lean
+及 SumLogPrimeFactorsLe.lean 的 mu_smul_ideal。
+设 K 数域，$d=[K:\mathbb Q]>0$，$M$ 为 K 向量空间
+内有限生成非零整数环子模，$r=\dim_K KM>0$，
+$\mathfrak b\ne0$ 为整理想。
+取 $0\ne\alpha\in\mathfrak b$，则
+$\alpha M\subset\mathfrak bM\subset M$，
+在 K 上乘 $\alpha^{-1}$ 给相同 K 生成空间，秩不变。
+独立纸面证法：M 为 Dedekind 环上有限生成无挠模，
+在每个非零素理想 $\mathfrak p$ 局部化为 DVR 上自由秩 r。
+若 $\mathfrak b=\prod\mathfrak p^{a_p}$，
+局部商 $M_p/\mathfrak b_p M_p$ 具有长度 $ra_p$，
+逐层剩余域基数 $N\mathfrak p$，故基数
+$(N\mathfrak p)^{ra_p}$。
+商被 $\mathfrak b$ 消灭，CRT 分解为各局部商，
+因此 $[M:\mathfrak bM]=(N\mathfrak b)^r$。
+实际 Lean twist_index 另走 twist_prime_le：
+剩余域独立向量的提升在 K 上独立（局部化或
+除去关系中最小局部赋值证明），故维数≤r。
+逐素理想乘法得指数上界。令 $m=N\mathfrak b>0$，
+$m\in\mathfrak b$，$(m)=\mathfrak b\mathfrak c$；
+自由整数格子秩 dr 给 $[M:mM]=m^{dr}$。
+两层指数上界之积等于
+$(N\mathfrak b)^r(N\mathfrak c)^r=m^{dr}$，
+故两上界均取等，实际源码由严格不等式矛盾实现。
+对于可逆无穷位框架的单射 realization，指数保持；
+两离散格子同 K 生成空间且秩 dr，实线性包相同，
+余体积乘指数（基本域按有限余类拼接）。
+令 $\mu=2$ 倍负对数余体积除以整数秩的斜率，
+则
+\[
+ \mu(\mathfrak bM)-\mu(M)
+ =-\frac{2\log((N\mathfrak b)^r)}{dr}
+ =-\frac{2\log N\mathfrak b}{d}.
+\]
+正性保证对数和消秩合法。实际 mu_smul_ideal
+调用 place_lattice_structure、realize_injective、
+covol_eq_relIndex_mul_covol、twist_index。
+本章展开数学机制；仍未独立重放这些 Lean 常量。
+
+\chapter{局部惯性余类的傅里叶核及三类素数}
+\label{ch:inertia-fourier-prime-601}
+固定 ChainSlopeWindows/StronglyIrreducible.lean
+与 LandauTheorems/ChBalance.lean。
+令 $G=(\mathbb Z/2)^2\times H$，$\Phi$ 为第一符号
+坐标为0的子群，$|G|=2|\Phi|$。
+对惯性子群 $I$、Frobenius 代表 F，
+实际 primitive_value_pow 给
+$\operatorname{primVal}(\psi,p^i)=
+ |I|^{-1}\sum_{h\in I}\psi(iF+h)$（$i\ge1$）。
+故有限傅里叶核
+\[
+ K_c(p^i,g)=\frac1{|\Phi|}\sum_\psi
+ \overline{\psi(g)}\operatorname{primVal}(\psi,p^i)
+ =\frac2{|I|}1_{iF+I}(g).
+\]
+证明：交换有限和，内层全字符和在 $iF+h-g=0$
+为 $|G|$，否则为0；后者由有限 Abel 群字符分离
+及乘一个非1的字符值获得。只有唯一 h 可能贡献。
+因此 lsplit 在实际 $p\in S_0$ 时，因
+$I\subset\Phi,F\in\Phi$，余类在 $\Phi$ 内，
+对 $g\notin\Phi$ 的核全部为0。
+这里 split 指相对于所用符号商的条件，
+不声称该素数在整个扩张完全分裂。
+对 $p\notin S_0,p\ne d$，HostFactsS.unram 给 $I=0$，
+故核只在 $g=iF$ 取2；若 $iF\notin\Phi$，
+贡献为 $2\log p\,Fc(a,t,w,p^i,iF)$，否则0。
+这即 lunram。特殊素数 d 由实际 cardI 给 $|I|=2$，
+核在其惯性余类取1，故 ld 的系数为 $\log d$。
+所有这些只用固定 HostFactsS 的算术输入，
+不从字符正交推出真实惯性群结构。
+von Mangoldt 的支持为唯一素数幂 $p^i,i\ge1$，
+$n\le N$ 时 $p,i\le N$；延伸到矩形求和时
+$p^i>N$ 的项由 $a/w\le N$、$w>0$ 使 ramp 为0。
+因此 askExp 的三类重排严格成立。
+
+\chapter{FrameRealF 到强迹项常数六的定量传递}
+\label{ch:frame-trace-six-602}
+固定 GlobalSchurBounds/TopDensityNGeSixteen.lean。
+实际 FrameRealF 对充分大 x 给共同 de,eB，
+$0\le de,eB\le1/4$，并满足
+$(3\sqrt{de}+4\sqrt{eB})x^{CH}\le1$，
+以及所有 i 的 FrameReal_at。
+frameF_of 需要 $CH>0,C0\ge1$，
+并另有 LatF、ChosenProviso、ChosenCode、NuFullF。
+若阈值为 $a_0,\ldots,a_4$，
+源取 $Fm.x_1+1+\sum_{j=0}^4|a_j|+20^{1/CH}$，
+由于 $Fm.x_1>1$，它超过所有阈值且
+$x\ge20^{1/CH}$，故 $sg=x^{-CH}\le1/20$。
+置 $\eta_B=5sg+3\sqrt{de}$，则
+\[
+ (\eta_B+4\sqrt{eB})x^{CH}
+ =5+(3\sqrt{de}+4\sqrt{eB})x^{CH}\le6.
+\]
+真实 frame_at_of 取局部 $\eta=\eta_B,e=2e_0$；
+FrameReal_at 给 $0\le e\le eB$，不能只由 e0 非负推出。
+ChosenCode 与 ChosenProviso、GamL>0、Dstar>0
+经 word_count_bound_holds 给 $Dstar/sg\le RsG$。
+由 NuFull 识别指标数与实际秩，Lat_at 给每个秩正
+且 $\mu\le\mu Max$。于是
+$sFrame=\sum d_u(\mu_u-h_u)/\sum d_u$ 不超过
+$\max_u(\mu Max_u-h_u)$，分母正。
+这一点及 HH 的条件构造 LatNum，实际
+joint_a_ramified_holds 给 Frame_at 的斜率结论。
+因此常数6的标量传递已独立证明；
+FrameReal_at 的矩阵、RamRank、MatK、几何衰减，
+以及 joint_a_ramified_holds 仍是实质输入。
+源 LossesSmallShares 调用 frameRealF_of''、
+ramRankF_of、matKF_of，再调用 frameF_of；
+不能以较弱 frameRealF_of 的接口替换实际路径。
+
+\chapter{从统一框架衰减至 ErrWindows 与 LinkCore}
+\label{ch:frame-to-window-linkcore-603}
+固定 GlobalSchurBounds/LossesSmallShares.lean 的 linkCore，
+及 QuadraticLogDerivCongr.lean 的 linkGLOBAL_of。
+实际 FrameF(CH) 给充分大 x 的同一 etaB,eB，
+满足强衰减及所有 $i$ 的 Frame_at。
+选同一模型 M，对每个 $u_0$ 取 $i=M.pt(u_0)$，
+局部 Frame_at 选择 $\eta_u,e_u$，共同上界不变。
+M.data 的 SlopeIneq 由 hfr（Frame_at 的最后字段）取得，
+FParams 由 hI 的 delta 条件及所选参数上下界组成。
+注意此处依赖所有 i 的共同上界，而不是每个 i
+存在一个可能依赖 i 的增长常数。
+源定义 $K=\max(C_d,0)+C_c+C_s+C_1+C_l+6$，
+各加项非负，故 $K\ge6$。
+由 $a=xb,\ b>0,x\ge1,n_T\ge1,x^\epsilon\ge1$，
+\[
+ (\eta_B+4\sqrt{eB})x^{CH}b
+ \le6b\le6n_Ta\le Kx^\epsilon n_Ta.
+\]
+即 E1 的强迹条件，连同独立构造的 E0:ErrWindows0
+才得到 ErrWindows。第594章的弱参数问题在这个
+具体条件链上有明确解决机制。
+实际 B1:BNBounds 由 $|M.e.A|=n$、
+模型厚集基数与定义识别
+$B_0=2nmbx^\epsilon$、
+$N_c=n_{T2}kb x^\epsilon/(n^2x^{-\epsilon})$，
+分母正。R1 的节点与截止条件来自 hnod、hcut，
+CostWindows 来自 w11,w12；RestSize 来自 hTT、w13--w15。
+linkCore 的 L1--L8 为 HidaSetting、DIV、EComp5、
+HComp、Count5、Slopes、QuotientSlopeBoundsWith、LossBounds，
+另需 SlopeIneq、HHBound、FParams；同一 M 用于所有字段。
+本章只闭合强迹项从 FrameF 到 ErrWindows 的
+标量与量词部分，未证明 E0、损失或几何供给。
+
+\chapter{真实除性词数据的兼容性与最终接口}
+\label{ch:wordfacts-real-linkdiv-604}
+固定 LocalToGlobal/Divisibility/RecBridge.lean。
+实际 DivisionPackageFace.wordFacts 不是任意格子上的
+估计：h2:adm2、hcut 对 Used 的 CutUp、hN:NprimeDef
+与同一包 P 的 inp、shift、hNu、hRR、hBk 共同使用。
+nu_into 由 NprimeDef、eNu、lat、shift 给真实格子
+进入局部模型的见证，val2AllAtRF 用 brTied、hcut、
+h2 及这个见证提供 DivInputs0R 之外的 val2。
+linkDIV_L2R_face 接受 P.hZs 对 Rw.wf0/wf1 的运输、
+R、wU、Nu、sgRec 和完整输入；
+再 wordFacts_of_face 结合 shift、hTie、foTie、rhs
+输出 WordFacts。sgRec 是局部取整
+$\lfloor ur(D,w,sg(u,w))\rfloor$ 的实数像，
+负值不能截成自然数。
+linkDIV_at_words 假设所有 u 的
+$D.div.h(u)=hExpl6(D,L,Z,Csz,u)$。
+函数外延给整函数相等，用于 FrameNumberBound；
+对任意 u,u' 分别代换，用 Compl3 给差界。
+WordFacts 的三个字段按实际投影送入 LinkDIV_at，
+ZeroAbove、BuRational、adm13、RRFull 原样保留；
+adm11 的第一字段经 prod_gTypes 重写。
+这是接口级重构，不是从存在抽象 face 包推出
+NprimeDef 或真实兼容性。本批进一步将强迹条件追到
+FrameRealF/FrameReal_at 的几何衰减、MatK 与
+joint_a_ramified_holds；下一步必须展开这些实质输入，
+以及 linkDIV_L2R_face、wordFacts_of_face、nu_into、
+val2AllAtRF。第211章等秩反例的完整传递依赖隔离
+仍未完成。未重读原 PDF，未独立 Lean kernel replay、
+公理审计或 XeLaTeX 编译；GRH 尚未独立证明。

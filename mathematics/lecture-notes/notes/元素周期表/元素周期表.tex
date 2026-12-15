@@ -1,0 +1,234 @@
+% ============================================================
+%  元素周期表（TikZ 绘制，A3 横版）
+%  复刻标准 IUPAC 18 列周期表：118 个元素
+%  参考 ctex-ptable（github.com/Choultion-Rudas/ctex-ptable）增强：
+%    每个元素增加拼音、英文名、简化电子排布式；顶部增加旧式族号标注；
+%    镧系/锕系占位格改用 La-Lu / Ac-Lr 样式
+%  保留特色：彩色分类、图例、foreach 数据驱动、生僻字 SimSun-ExtB
+%  编译：xelatex 两次
+% ============================================================
+\documentclass[landscape]{article}
+\usepackage[a3paper, margin=0.7cm]{geometry}
+\usepackage{ctex}
+\usepackage{tikz}
+
+% 扩展B区生僻字（104-118 号元素新汉字）使用宋体-方正超大字符集
+\newCJKfontfamily\extbfont{SimSun-ExtB}
+
+% ==================== 类别颜色 ====================
+\definecolor{alkali}{HTML}{FF7B7B}      % 碱金属
+\definecolor{alkaline}{HTML}{FFB347}    % 碱土金属
+\definecolor{transition}{HTML}{FFE066}  % 过渡金属
+\definecolor{posttrans}{HTML}{A8E05F}   % 后过渡金属
+\definecolor{metalloid}{HTML}{4ECDC4}   % 类金属
+\definecolor{nonmetal}{HTML}{74B9FF}    % 非金属
+\definecolor{halogen}{HTML}{45AAF2}     % 卤素
+\definecolor{noble}{HTML}{B39DDB}       % 稀有气体
+\definecolor{lanthanide}{HTML}{FF9FF3}  % 镧系
+\definecolor{actinide}{HTML}{F368E0}    % 锕系
+\definecolor{unknown}{HTML}{C9CCD1}     % 化学性质未知
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries 元素周期表}\\[2pt]
+  {\small Periodic Table of the Elements}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{center}
+\begin{tikzpicture}[x=2.0cm, y=-2.3cm]
+  % ---------- 族号（顶部：IUPAC 数字 + 旧式罗马数字） ----------
+  \foreach \coln in {1,...,18}{
+    \node[font=\scriptsize] at (\coln-0.5, -0.4) {\coln};
+  }
+  \foreach \coln/\oldg in {
+    1/I\,A, 2/II\,A, 3/III\,B, 4/IV\,B, 5/V\,B, 6/VI\,B, 7/VII\,B,
+    8/VIII, 9/VIII, 10/VIII, 11/I\,B, 12/II\,B, 13/III\,A, 14/IV\,A,
+    15/V\,A, 16/VI\,A, 17/VII\,A, 18/0
+  }{
+    \node[font=\scriptsize] at (\coln-0.5, -0.9) {\oldg};
+  }
+  % ---------- 周期号（左侧 1-7） ----------
+  \foreach \rown in {1,...,7}{
+    \node[font=\scriptsize] at (-0.7, \rown-0.5) {\rown};
+  }
+  % ---------- 镧系 / 锕系标签 ----------
+  \node[font=\small] at (-0.7, 7.9) {镧系};
+  \node[font=\small] at (-0.7, 9.1) {锕系};
+
+  % ============================================================
+  %  元素数据：序号/符号/中文名/拼音/英文名/原子量/电子构型/列/行/类别
+  %  主表行 1-7；镧系行 8.4；锕系行 9.6
+  % ============================================================
+  \foreach \z/\sym/\nm/\py/\en/\am/\ec/\cl/\rw/\ct in {
+    1/H/氢/qīng/Hydrogen/1.008/$1s^1$/1/1/nonmetal,
+    2/He/氦/hài/Helium/4.0026/$1s^2$/18/1/noble,
+    3/Li/锂/lǐ/Lithium/6.94/$[He]\,2s^1$/1/2/alkali,
+    4/Be/铍/pí/Beryllium/9.0122/$[He]\,2s^2$/2/2/alkaline,
+    5/B/硼/péng/Boron/10.81/$[He]\,2s^2\,2p^1$/13/2/metalloid,
+    6/C/碳/tàn/Carbon/12.011/$[He]\,2s^2\,2p^2$/14/2/nonmetal,
+    7/N/氮/dàn/Nitrogen/14.007/$[He]\,2s^2\,2p^3$/15/2/nonmetal,
+    8/O/氧/yǎng/Oxygen/15.999/$[He]\,2s^2\,2p^4$/16/2/nonmetal,
+    9/F/氟/fú/Fluorine/18.998/$[He]\,2s^2\,2p^5$/17/2/halogen,
+    10/Ne/氖/nǎi/Neon/20.180/$[He]\,2s^2\,2p^6$/18/2/noble,
+    11/Na/钠/nà/Sodium/22.990/$[Ne]\,3s^1$/1/3/alkali,
+    12/Mg/镁/měi/Magnesium/24.305/$[Ne]\,3s^2$/2/3/alkaline,
+    13/Al/铝/lǚ/Aluminium/26.982/$[Ne]\,3s^2\,3p^1$/13/3/posttrans,
+    14/Si/硅/guī/Silicon/28.085/$[Ne]\,3s^2\,3p^2$/14/3/metalloid,
+    15/P/磷/lín/Phosphorus/30.974/$[Ne]\,3s^2\,3p^3$/15/3/nonmetal,
+    16/S/硫/liú/Sulfur/32.06/$[Ne]\,3s^2\,3p^4$/16/3/nonmetal,
+    17/Cl/氯/lǜ/Chlorine/35.45/$[Ne]\,3s^2\,3p^5$/17/3/halogen,
+    18/Ar/氩/yà/Argon/39.948/$[Ne]\,3s^2\,3p^6$/18/3/noble,
+    19/K/钾/jiǎ/Potassium/39.098/$[Ar]\,4s^1$/1/4/alkali,
+    20/Ca/钙/gài/Calcium/40.078/$[Ar]\,4s^2$/2/4/alkaline,
+    21/Sc/钪/kàng/Scandium/44.956/$[Ar]\,3d^1\,4s^2$/3/4/transition,
+    22/Ti/钛/tài/Titanium/47.867/$[Ar]\,3d^2\,4s^2$/4/4/transition,
+    23/V/钒/fán/Vanadium/50.942/$[Ar]\,3d^3\,4s^2$/5/4/transition,
+    24/Cr/铬/gè/Chromium/51.996/$[Ar]\,3d^5\,4s^1$/6/4/transition,
+    25/Mn/锰/měng/Manganese/54.938/$[Ar]\,3d^5\,4s^2$/7/4/transition,
+    26/Fe/铁/tiě/Iron/55.845/$[Ar]\,3d^6\,4s^2$/8/4/transition,
+    27/Co/钴/gǔ/Cobalt/58.933/$[Ar]\,3d^7\,4s^2$/9/4/transition,
+    28/Ni/镍/niè/Nickel/58.693/$[Ar]\,3d^8\,4s^2$/10/4/transition,
+    29/Cu/铜/tóng/Copper/63.546/$[Ar]\,3d^{10}\,4s^1$/11/4/transition,
+    30/Zn/锌/xīn/Zinc/65.38/$[Ar]\,3d^{10}\,4s^2$/12/4/transition,
+    31/Ga/镓/jiā/Gallium/69.723/$[Ar]\,3d^{10}\,4s^2\,4p^1$/13/4/posttrans,
+    32/Ge/锗/zhě/Germanium/72.630/$[Ar]\,3d^{10}\,4s^2\,4p^2$/14/4/metalloid,
+    33/As/砷/shēn/Arsenic/74.922/$[Ar]\,3d^{10}\,4s^2\,4p^3$/15/4/metalloid,
+    34/Se/硒/xī/Selenium/78.971/$[Ar]\,3d^{10}\,4s^2\,4p^4$/16/4/nonmetal,
+    35/Br/溴/xiù/Bromine/79.904/$[Ar]\,3d^{10}\,4s^2\,4p^5$/17/4/halogen,
+    36/Kr/氪/kè/Krypton/83.798/$[Ar]\,3d^{10}\,4s^2\,4p^6$/18/4/noble,
+    37/Rb/铷/rú/Rubidium/85.468/$[Kr]\,5s^1$/1/5/alkali,
+    38/Sr/锶/sī/Strontium/87.62/$[Kr]\,5s^2$/2/5/alkaline,
+    39/Y/钇/yǐ/Yttrium/88.906/$[Kr]\,4d^1\,5s^2$/3/5/transition,
+    40/Zr/锆/gào/Zirconium/91.224/$[Kr]\,4d^2\,5s^2$/4/5/transition,
+    41/Nb/铌/ní/Niobium/92.906/$[Kr]\,4d^4\,5s^1$/5/5/transition,
+    42/Mo/钼/mù/Molybdenum/95.95/$[Kr]\,4d^5\,5s^1$/6/5/transition,
+    43/Tc/锝/dé/Technetium/[98]/$[Kr]\,4d^5\,5s^2$/7/5/transition,
+    44/Ru/钌/liǎo/Ruthenium/101.07/$[Kr]\,4d^7\,5s^1$/8/5/transition,
+    45/Rh/铑/lǎo/Rhodium/102.91/$[Kr]\,4d^8\,5s^1$/9/5/transition,
+    46/Pd/钯/bǎ/Palladium/106.42/$[Kr]\,4d^{10}$/10/5/transition,
+    47/Ag/银/yín/Silver/107.87/$[Kr]\,4d^{10}\,5s^1$/11/5/transition,
+    48/Cd/镉/gé/Cadmium/112.41/$[Kr]\,4d^{10}\,5s^2$/12/5/transition,
+    49/In/铟/yīn/Indium/114.82/$[Kr]\,4d^{10}\,5s^2\,5p^1$/13/5/posttrans,
+    50/Sn/锡/xī/Tin/118.71/$[Kr]\,4d^{10}\,5s^2\,5p^2$/14/5/posttrans,
+    51/Sb/锑/tī/Antimony/121.76/$[Kr]\,4d^{10}\,5s^2\,5p^3$/15/5/metalloid,
+    52/Te/碲/dì/Tellurium/127.60/$[Kr]\,4d^{10}\,5s^2\,5p^4$/16/5/metalloid,
+    53/I/碘/diǎn/Iodine/126.90/$[Kr]\,4d^{10}\,5s^2\,5p^5$/17/5/halogen,
+    54/Xe/氙/xiān/Xenon/131.29/$[Kr]\,4d^{10}\,5s^2\,5p^6$/18/5/noble,
+    55/Cs/铯/sè/Caesium/132.91/$[Xe]\,6s^1$/1/6/alkali,
+    56/Ba/钡/bèi/Barium/137.33/$[Xe]\,6s^2$/2/6/alkaline,
+    72/Hf/铪/hā/Hafnium/178.49/$[Xe]\,4f^{14}\,5d^2\,6s^2$/4/6/transition,
+    73/Ta/钽/tǎn/Tantalum/180.95/$[Xe]\,4f^{14}\,5d^3\,6s^2$/5/6/transition,
+    74/W/钨/wū/Tungsten/183.84/$[Xe]\,4f^{14}\,5d^4\,6s^2$/6/6/transition,
+    75/Re/铼/lái/Rhenium/186.21/$[Xe]\,4f^{14}\,5d^5\,6s^2$/7/6/transition,
+    76/Os/锇/é/Osmium/190.23/$[Xe]\,4f^{14}\,5d^6\,6s^2$/8/6/transition,
+    77/Ir/铱/yī/Iridium/192.22/$[Xe]\,4f^{14}\,5d^7\,6s^2$/9/6/transition,
+    78/Pt/铂/bó/Platinum/195.08/$[Xe]\,4f^{14}\,5d^9\,6s^1$/10/6/transition,
+    79/Au/金/jīn/Gold/196.97/$[Xe]\,4f^{14}\,5d^{10}\,6s^1$/11/6/transition,
+    80/Hg/汞/gǒng/Mercury/200.59/$[Xe]\,4f^{14}\,5d^{10}\,6s^2$/12/6/transition,
+    81/Tl/铊/tā/Thallium/204.38/$[Xe]\,4f^{14}\,5d^{10}\,6s^2\,6p^1$/13/6/posttrans,
+    82/Pb/铅/qiān/Lead/207.2/$[Xe]\,4f^{14}\,5d^{10}\,6s^2\,6p^2$/14/6/posttrans,
+    83/Bi/铋/bì/Bismuth/208.98/$[Xe]\,4f^{14}\,5d^{10}\,6s^2\,6p^3$/15/6/posttrans,
+    84/Po/钋/pō/Polonium/[209]/$[Xe]\,4f^{14}\,5d^{10}\,6s^2\,6p^4$/16/6/posttrans,
+    85/At/砹/ài/Astatine/[210]/$[Xe]\,4f^{14}\,5d^{10}\,6s^2\,6p^5$/17/6/metalloid,
+    86/Rn/氡/dōng/Radon/[222]/$[Xe]\,4f^{14}\,5d^{10}\,6s^2\,6p^6$/18/6/noble,
+    87/Fr/钫/fāng/Francium/[223]/$[Rn]\,7s^1$/1/7/alkali,
+    88/Ra/镭/léi/Radium/[226]/$[Rn]\,7s^2$/2/7/alkaline,
+    104/Rf/{\extbfont{𬬻}}/lú/Rutherfordium/[267]/$[Rn]\,5f^{14}\,6d^2\,7s^2$/4/7/transition,
+    105/Db/{\extbfont{𬭊}}/dù/Dubnium/[268]/$[Rn]\,5f^{14}\,6d^3\,7s^2$/5/7/transition,
+    106/Sg/{\extbfont{𬭳}}/xǐ/Seaborgium/[269]/$[Rn]\,5f^{14}\,6d^4\,7s^2$/6/7/transition,
+    107/Bh/{\extbfont{𬭛}}/bō/Bohrium/[270]/$[Rn]\,5f^{14}\,6d^5\,7s^2$/7/7/transition,
+    108/Hs/{\extbfont{𬭶}}/hēi/Hassium/[277]/$[Rn]\,5f^{14}\,6d^6\,7s^2$/8/7/transition,
+    109/Mt/鿏/mài/Meitnerium/[278]/$[Rn]\,5f^{14}\,6d^7\,7s^2$/9/7/transition,
+    110/Ds/{\extbfont{𫟼}}/dá/Darmstadtium/[281]/$[Rn]\,5f^{14}\,6d^8\,7s^2$/10/7/transition,
+    111/Rg/{\extbfont{𬬭}}/lún/Roentgenium/[282]/$[Rn]\,5f^{14}\,6d^9\,7s^2$/11/7/transition,
+    112/Cn/鿔/gē/Copernicium/[285]/$[Rn]\,5f^{14}\,6d^{10}\,7s^2$/12/7/transition,
+    113/Nh/鿭/nǐ/Nihonium/[286]/$[Rn]\,5f^{14}\,6d^{10}\,7s^2\,7p^1$/13/7/unknown,
+    114/Fl/{\extbfont{𫓧}}/fū/Flerovium/[289]/$[Rn]\,5f^{14}\,6d^{10}\,7s^2\,7p^2$/14/7/unknown,
+    115/Mc/镆/mò/Moscovium/[290]/$[Rn]\,5f^{14}\,6d^{10}\,7s^2\,7p^3$/15/7/unknown,
+    116/Lv/{\extbfont{𫟷}}/lì/Livermorium/[293]/$[Rn]\,5f^{14}\,6d^{10}\,7s^2\,7p^4$/16/7/unknown,
+    117/Ts/鿬/tián/Tennessine/[294]/$[Rn]\,5f^{14}\,6d^{10}\,7s^2\,7p^5$/17/7/unknown,
+    118/Og/鿫/ào/Oganesson/[294]/$[Rn]\,5f^{14}\,6d^{10}\,7s^2\,7p^6$/18/7/unknown,
+    57/La/镧/lán/Lanthanum/138.91/$[Xe]\,5d^1\,6s^2$/3/8.4/lanthanide,
+    58/Ce/铈/shì/Cerium/140.12/$[Xe]\,4f^1\,5d^1\,6s^2$/4/8.4/lanthanide,
+    59/Pr/镨/pǔ/Praseodymium/140.91/$[Xe]\,4f^3\,6s^2$/5/8.4/lanthanide,
+    60/Nd/钕/nǚ/Neodymium/144.24/$[Xe]\,4f^4\,6s^2$/6/8.4/lanthanide,
+    61/Pm/钷/pǒ/Promethium/[145]/$[Xe]\,4f^5\,6s^2$/7/8.4/lanthanide,
+    62/Sm/钐/shān/Samarium/150.36/$[Xe]\,4f^6\,6s^2$/8/8.4/lanthanide,
+    63/Eu/铕/yǒu/Europium/151.96/$[Xe]\,4f^7\,6s^2$/9/8.4/lanthanide,
+    64/Gd/钆/gá/Gadolinium/157.25/$[Xe]\,4f^7\,5d^1\,6s^2$/10/8.4/lanthanide,
+    65/Tb/铽/tè/Terbium/158.93/$[Xe]\,4f^9\,6s^2$/11/8.4/lanthanide,
+    66/Dy/镝/dī/Dysprosium/162.50/$[Xe]\,4f^{10}\,6s^2$/12/8.4/lanthanide,
+    67/Ho/钬/huǒ/Holmium/164.93/$[Xe]\,4f^{11}\,6s^2$/13/8.4/lanthanide,
+    68/Er/铒/ěr/Erbium/167.26/$[Xe]\,4f^{12}\,6s^2$/14/8.4/lanthanide,
+    69/Tm/铥/diū/Thulium/168.93/$[Xe]\,4f^{13}\,6s^2$/15/8.4/lanthanide,
+    70/Yb/镱/yì/Ytterbium/173.05/$[Xe]\,4f^{14}\,6s^2$/16/8.4/lanthanide,
+    71/Lu/镥/lǔ/Lutetium/174.97/$[Xe]\,4f^{14}\,5d^1\,6s^2$/17/8.4/lanthanide,
+    89/Ac/锕/ā/Actinium/[227]/$[Rn]\,6d^1\,7s^2$/3/9.6/actinide,
+    90/Th/钍/tǔ/Thorium/232.04/$[Rn]\,6d^2\,7s^2$/4/9.6/actinide,
+    91/Pa/镤/pú/Protactinium/231.04/$[Rn]\,5f^2\,6d^1\,7s^2$/5/9.6/actinide,
+    92/U/铀/yóu/Uranium/238.03/$[Rn]\,5f^3\,6d^1\,7s^2$/6/9.6/actinide,
+    93/Np/镎/ná/Neptunium/[237]/$[Rn]\,5f^4\,6d^1\,7s^2$/7/9.6/actinide,
+    94/Pu/钚/bù/Plutonium/[244]/$[Rn]\,5f^6\,7s^2$/8/9.6/actinide,
+    95/Am/镅/méi/Americium/[243]/$[Rn]\,5f^7\,7s^2$/9/9.6/actinide,
+    96/Cm/锔/jú/Curium/[247]/$[Rn]\,5f^7\,6d^1\,7s^2$/10/9.6/actinide,
+    97/Bk/锫/péi/Berkelium/[247]/$[Rn]\,5f^9\,7s^2$/11/9.6/actinide,
+    98/Cf/锎/kāi/Californium/[251]/$[Rn]\,5f^{10}\,7s^2$/12/9.6/actinide,
+    99/Es/锿/āi/Einsteinium/[252]/$[Rn]\,5f^{11}\,7s^2$/13/9.6/actinide,
+    100/Fm/镄/fèi/Fermium/[257]/$[Rn]\,5f^{12}\,7s^2$/14/9.6/actinide,
+    101/Md/钔/mén/Mendelevium/[258]/$[Rn]\,5f^{13}\,7s^2$/15/9.6/actinide,
+    102/No/锘/nuò/Nobelium/[259]/$[Rn]\,5f^{14}\,7s^2$/16/9.6/actinide,
+    103/Lr/铹/láo/Lawrencium/[266]/$[Rn]\,5f^{14}\,7s^2\,7p^1$/17/9.6/actinide
+  }{
+    \pgfmathsetmacro{\cellx}{\cl-0.5}
+    \pgfmathsetmacro{\celly}{\rw-0.5}
+    \node[draw=black, line width=0.4pt, fill/.expanded=\ct, minimum width=2.0cm, minimum height=2.3cm, align=center, inner sep=1pt] at (\cellx, \celly) {
+      \makebox[1.9cm][s]{\scriptsize \z\hfill\am}\\[0pt]
+      {\large\bfseries \sym}\\[0pt]
+      {\small \nm}\\[0pt]
+      {\tiny \py}\\[0pt]
+      {\tiny \en}\\[0pt]
+      {\tiny \ec}
+    };
+  }
+
+  % ---------- La-Lu / Ac-Lr 占位格 ----------
+  \node[draw=black, line width=0.4pt, fill=lanthanide, minimum width=2.0cm, minimum height=2.3cm, align=center, inner sep=1pt] at (2.5, 5.5) {
+    {\scriptsize 57--71}\\[0pt]
+    {\scriptsize\bfseries La--Lu}\\[0pt]
+    {\small 镧系}\\[0pt]
+    {\tiny Lanthanoids}\\[0pt]
+    {\tiny}
+  };
+  \node[draw=black, line width=0.4pt, fill=actinide, minimum width=2.0cm, minimum height=2.3cm, align=center, inner sep=1pt] at (2.5, 6.5) {
+    {\scriptsize 89--103}\\[0pt]
+    {\scriptsize\bfseries Ac--Lr}\\[0pt]
+    {\small 锕系}\\[0pt]
+    {\tiny Actinoids}\\[0pt]
+    {\tiny}
+  };
+
+  % ---------- 主表外框 ----------
+  \draw[line width=1pt] (0,0) rectangle (18,7);
+\end{tikzpicture}
+\end{center}
+
+% ---------- 图例 ----------
+\vspace{0.2cm}
+\begin{center}
+\begin{tikzpicture}[x=1cm, y=0.55cm]
+  \foreach \cname/\clabel [count=\i] in {
+    alkali/碱金属, alkaline/碱土金属, transition/过渡金属, posttrans/后过渡金属,
+    metalloid/类金属, nonmetal/非金属, halogen/卤素, noble/稀有气体,
+    lanthanide/镧系, actinide/锕系, unknown/化学性质未知
+  }{
+    \pgfmathsetmacro{\xx}{(\i-1)*3.0}
+    \node[draw=black, fill/.expanded=\cname, minimum width=0.45cm, minimum height=0.45cm] at (\xx, 0) {};
+    \node[anchor=west, font=\footnotesize] at (\xx+0.3, 0) {\clabel};
+  }
+\end{tikzpicture}
+\end{center}
+
+\end{document}

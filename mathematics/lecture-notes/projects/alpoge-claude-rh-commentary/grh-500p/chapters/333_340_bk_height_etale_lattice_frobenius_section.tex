@@ -1,0 +1,345 @@
+% Batch 61: height reduction, etale bases, saturated lattices and Frobenius sections.
+\chapter{Semistable seed 的真实入口与双侧高度调整}
+\label{ch:bk-height-333}
+固定 ExistsBreuilKisinFrameSemistablePeriods.lean 的实际调用次序：
+从 WSeed 调 exists_breuilKisinBasis_of_semistablePeriods，
+再调 semistablePeriods_breuilKisin_galoisStable、semistablePeriodFrame_isDeRham；
+晶体情形另用 isCr_of_wSeed_alt，前提是 seed 的 $\kappa(g)=1$。
+SemistableSeedOfAcrisPeriods.lean 并非仅以 semistability 为输入：
+其 wseed_of_periods 还要求 $A_{\rm cris}$ 上给定的矩阵 period 数据、
+解析圆盘上的评价、Galois 变换与 filtration 可除性。源最后使用
+acris_fil_dvd_eisenstein_pow_on_disc 将 filtration 条件运输到解析圆盘，
+包括对每个 $m$ 的近似不变矩阵 $\Lambda$。
+因此本轮只定位该 seed 构造的真实输入，不将其全部存在性视为已证。
+一旦给定初始 Frame，ExistsBreuilKisinFrameHeightOfJumpsLe.lean
+的 raise/lower 可严格复原。记 $\mathfrak S$ 为 BK 环，$E$ 为 Eisenstein 元，
+$e=\operatorname{evW}(E)\ne0$，$T$ 为可逆 period 矩阵，
+$A A'=E^{2N}I$、$e^N\varphi(T)=T\operatorname{evW}(A)$。
+若目标 $N_0=N+k$，取 $A_0=E^k A,A_0'=E^k A'$，
+立即有 $A_0A_0'=E^{2N_0}I$ 及相应 Frobenius 方程；
+$T$、$\varepsilon$ 和 Galois 固定条件全不变。
+若 $N=N_0+k$ 且两矩阵逐项被 $E^k$ 整除，写
+$A=E^k A_0,A'=E^k A_0'$。在整域 $\mathfrak S$ 消去 $E^{2k}$，
+在 $W$ 消去 $e^k$，得到同样结论。
+所以高度降阶的真正义务是双侧整除而非重新选择 period 基。
+第334章解释该整除的数学来源。保持 $\varepsilon$ 不变意味着
+Frame.IsDR/IsCr 的定义在这次高度调整下不变。
+初始 semistable frame 的存在仍保留为输入，特别不从任意
+potentially semistable 表示直接假定有统一有限扩张上的 WSeed。
+
+\chapter{Hodge 适配基、Eisenstein 双侧整除与统一 height}
+\label{ch:bk-adapted-334}
+固定 AdaptedBasisThetaGaloisFixedPoles.lean 的第二个结论。
+在 $B_{\rm dR}^+$ 中记 $x=\operatorname{ev}(E)$ 的像，为非零 uniformizer，
+$t=\tau$ 的像为单位（第325章）。第326章给 $Y,Y'$，$YY'=t^{2N}I$。
+真实 Hodge 数据 $H$ 给可逆矩阵 $V$、非负整数 $q,p_j$；
+$Q_H=x^{-q}V\operatorname{diag}(x^{p_j})$ 是不变 period 基。
+第330章的 $Q=(xt)^{-N}\varphi(Y) B$ 为另一不变基，
+其中 $B\in GL_d(B_{\rm dR}^+)$。
+两不变基的比矩阵 $c=Q^{-1}Q_H$ 属于固定域 $K$，
+逆同样固定；在 $B_{\rm dR}^+$ 中非零 $K$ 元为单位。
+因此 $c,c^{-1}$ 在该环整。使用 $\varphi(Y)=Y\operatorname{ev}A$，
+清除分母得到源 hstar：
+\[
+ x^q Y A B c=(xt)^N V\operatorname{diag}(x^{p_j}).
+\]
+此处 $A$ 表示其 $B_{\rm dR}^+$ 之像。令
+$V_0=t^{-N}Y'V$，则 $YV_0=t^NV$，$V_0$ 可逆。
+消去 $t^{2N}$ 得
+$x^q A Bc=x^N V_0\operatorname{diag}(x^{p_j})$，
+在分式域中即
+\[
+ A=V_0\operatorname{diag}(x^{N+p_j-q})(Bc)^{-1}.
+\]
+若 $|p_j-q|\le N_0\le N$，所有指数均$\ge N-N_0$，
+故 $A\in x^{N-N_0}M_d(B_{\rm dR}^+)$。
+由 $AA'=x^{2N}I$，又
+$A'=Bc\,\operatorname{diag}(x^{N-p_j+q}) V_0^{-1}$，
+同样整除。这给实际 FrobeniusMatrixComatrixDivisible 的代数核心。
+真实 eisenstein_pow_dvd_of_bdRPlus_dvd 将该整除反映回 $\mathfrak S$；
+标准模型可理解为 $\mathfrak S[1/p]$ 的 $E$-进阶数与
+$B_{\rm dR}^+$ 的 filtration 相容，再用 $p$ 对 $(E^a)$ 的饱和性清除分母。
+后者需要实际评价嵌入、核及 Eisenstein 理想性质，
+本轮保留该源定理为输入，不声称从域嵌入单射即可推出整除反映。
+与第333章组合，在真实初始 frame、Hodge 基、比较与反映条件下，
+统一 height 的数学机制已贯通。
+实际源第一结论还要求 $V_0$ 的 theta 值 Galois 固定，
+通过近似矩阵及 theta_galoisFixed_of_congr 证明；
+那是 Hodge--Tate operator 比较的额外义务，不能由高度整除自动推出。
+
+\chapter{模幂 étale 基的拼接与极限 Frobenius 矩阵}
+\label{ch:bk-etale-limit-335}
+固定 ExistsEtaleBasisModPow.lean 与 ExistsEtaleBasisLimitLatticeTower.lean。
+源单层构造先取 $\ker(\Pi\bmod p^n)$ 的等变满格，因其含 $p^n\mathbb Z_p^{d'}$
+且被近似表示稳定，Smith 正规形给自由基与非零行列式的包含矩阵 $f$。
+稳定性给诱导整表示，$f$ 严格交织。
+将核关系扩到 $W$，可用 DVR Smith 正规形或 $\mathbb Z_p$ 上无扭即平坦
+保持短正合序列；注意模幂核的扩张，而非只扩张普通核。
+源接着以 exists_etale_OE_basis_of_isogenous_lattice 和
+exists_smith_factorization_etale_OE_mod_prime_pow 取得
+$T_n\in GL_d(W)$、$R_n,R_n'$ 在 $\mathcal O_{\mathcal E}$ 中，
+\[
+ \Pi_n F_n.T\equiv T_nR_n,\quad
+ \Pi_n F_n.T R_n'\equiv T_n\pmod{p^n}.
+\]
+本轮读到真实 isogenous_lattice 的末段使用饱和格的
+isUnit_of_saturated；该单层 period 基存在仍保留为输入。
+现在给出实际极限拼接。对 $n\ge1$，过渡 $f_n$ 严格等变，
+源 exists_equivariantMap_breuilKisinMatrix 给 $Y_n$ 满足
+$f_n F_{n+1}.T=F_n.T\operatorname{evW}(Y_n)$。
+由 $\Pi_nf_n\equiv\Pi_{n+1}\bmod p^n$ 得
+$T_{n+1}\equiv T_n U_n\bmod p^n$，
+$U_n=R_n\operatorname{evW}(Y_n)R_{n+1}'$。
+$U_n$ 项在 $\mathcal O_{\mathcal E}$，其模 $p$ 可逆，
+由真实 OE 单位反映性质，$U_n^{-1}$ 也在 $\mathcal O_{\mathcal E}$。
+定义 $C_1=I,C_{n+1}=U_n^{-1}C_n$，$D_n=C_n^{-1}$。
+则 $S_n=T_nC_n$ 满足 $S_{n+1}\equiv S_n\bmod p^n$。
+在完备 $W$ 逐项取极限 $T_0$，与 $S_1$ 同余模 $p$，故可逆。
+以 $\widetilde R_n=D_nR_n,\widetilde R_n'=R_n'C_n$ 替换，
+有 $\Pi_n F_n.T\equiv T_0\widetilde R_n$、
+$\widetilde R_n\widetilde R_n'\equiv I\bmod p^n$。
+$n=0$ 的模1条件取零矩阵即可。
+这恢复源的 C,D 递归及可逆极限，而非假定原 $T_n$ 本身收敛。
+固定 LimitBreuilKisinBasisInvariantEtale.lean：
+由第326章 $e=\operatorname{evW}E$ 在 OE 可逆的真实输入，
+置 $L_n=e^{-N}\operatorname{evW}(A_n)$，$L_n'$ 为同样的 $A_n'$，
+则 $\varphi(F_n.T)=F_n.T L_n$，逆式 $F_n.T=\varphi(F_n.T)L_n'$。
+对 link 施 Frobenius、利用 $\varphi(\Pi_n)=\Pi_n$，
+得
+$T_0^{-1}\varphi(T_0)\equiv\widetilde R_n L_n\varphi(\widetilde R_n')\bmod p^n$，
+其逆同余 $\varphi(\widetilde R_n)L_n'\widetilde R_n'$。
+右侧在 OE；由 OE 在 $W$ 的 $p$-进闭性，目标 Frobenius 及逆矩阵均在 OE。
+对 FixFlat 群元，OE 系数固定及近似 Galois 等变给
+$\rho(g)\sigma(T_0)=T_0\bmod p^n$ 对全部 $n$，
+分离性给精确等式。此处 FixFlat 不是整个 $G_K$，
+完整 cocycle 仍须第328章的 link 下降。
+保留 OE 结构、单层 period 基和真正等变矩阵 $Y_n$ 的存在条件。
+
+\chapter{极限稳定像的可逆基与饱和格自由性}
+\label{ch:bk-free-336}
+固定 LimitVectorsInvertibleBasisOverOE.lean：
+取第329章 $n=1$ 的稳定阈值 $m$。由于 $\widetilde R_m'$ 项在 OE，
+其模 $p$ 均为有限剩余域上的 Laurent 级数，经共同 $X^a$ 清除负幂，
+可选 $\mathfrak S$ 矩阵 $J$ 使
+$\operatorname{evW}(J)\equiv\operatorname{evW}(X)^a\widetilde R_m'\bmod p$。
+逐列用 ML 稳定像提升至 $V$，其列在所有层均可模幂逼近，
+且 $V\equiv\operatorname{evW}(X)^a I\bmod p$。
+因 $\operatorname{evW}(X)$ 在 OE 可逆且模 $p$ 非零，$V$ 可逆，
+各项及逆由 OE 闭性和单位反映仍在 OE。
+这里使用真实 OE 模 $p$ 为 Laurent 域的结构，不假定任意 $W$ 元都可如此清除。
+固定 AinfClosedMembershipLimit.lean 的 abstract/approx。
+设 $M\subset A^d$ 为 $\mathfrak S$ 子模，满足 $py\in M\Rightarrow y\in M$；
+$A$ 为 $p$-进分离整域，$\mathfrak S$ 完备。
+设存在 $Y_1$ 非零行列式且 $Y_1\operatorname{ev}(\mathfrak S^d)\subset M$。
+令 $R=\mathfrak S/p\simeq\mathbb F_q[[X]]$，是 PID；
+$\overline A$ 嵌入域 $k$，且 $cc:A\to k$ 的核为 $pA$。
+若某 $P\in GL_d(k)$ 使 $Pcc(M)\subset R^d$（省略剩余嵌入），
+则 $L=Pcc(M)$ 为 $R$ 子模，取自由基 $b_1,\dots,b_s$，$s\le d$。
+选 $y_j\in M$ 提升 $Pcc(y_j)=b_j$，组成 $Y$。
+对任意 $y\in M$，由基展开及 $\mathfrak S\to R$ 满射，取 $c_0$
+使 $y-Y\operatorname{ev}(c_0)\in p A^d$；
+除以 $p$ 后仍在 $M$。递归得
+$y=Y\operatorname{ev}(\sum_{j<h}p^jc_j)+p^h y_h$。
+系数在 $\mathfrak S$ 收敛，$A$ 分离给
+$M=Y\operatorname{ev}(\mathfrak S^s)$。
+$Y_1$ 的全部列均属于 $M$，故在 $\operatorname{Frac}(A)$ 上
+由 $Y_1=Y\operatorname{ev}(C)$ 推出 $s\ge d$。于是 $s=d$，
+且 $Pcc(Y)$ 是 $R$ 中线性独立的 $d$ 列，在 $k$ 上行列式非零，
+故 $Y$ 在 $W$ 可逆。这不是对任意饱和子模的自由性断言；
+关键是 $Pcc(M)$ 被一个有限秩 PID 模容纳。
+实际 SaturatedAinfLatticeFreeOverBreuilKisin 中
+$M=\{y\in A^d:(\tau^NT_0)^{-1}\iota(y)\in OE^d\}$，
+由 OE 的 $p$ 饱和及闭性满足上述条件。
+取 $P$ 为 $(\tau^NT_0)^{-1}$ 的模 $p$ 矩阵乘足够大的
+$\overline X^a$，使其各项在 $\overline A$。
+则 $Pcc(M)$ 同时在 Laurent 域的 $d$ 份及 $\overline A^d$。
+因 $\overline X$ 非单位、非零，Laurent 域中负 $X$ 阶元素不可能整：
+写成 $X^{-b}f$，$f$ 常数项非零，故 $f$ 在 $\overline A$ 为单位，
+若 $X^{-b}f$ 整即推出 $X$ 单位，矛盾。
+从而所需容纳 $Pcc(M)\subset R^d$ 成立。
+若已由真实 limitVector_mem_OE_and_ainf 得 $\tau^NT_0 V$ 的整提升 $Y_1$，
+上述自由性给 $Y=\tau^NT_0 W_0$，$W_0$ 项在 OE；
+且 $V=W_0 C$，$C$ 在 $\operatorname{evW}(\mathfrak S)$，
+故 $W_0$ 在 OE 有逆 $CV^{-1}$。
+这恢复实际饱和自由基推论，保留 limitVector 的整性和 ML 公共子模构造输入。
+
+\chapter{统一 Link 指数：period 系数理想及右逆下降}
+\label{ch:bk-link-index-337}
+固定 TwistedMatrixCongruenceLiftSequence.lean：
+假定第336章基 $Y=\tau^NT$ 已构造，
+并且真实 ML 稳定像中的列满足 $\tau^NT_0v\in\iota(A^d)$。
+对每个 $n$ 取稳定层 $m\ge n$，逐列提升 $R_m$ 至稳定向量 $v_j$。
+由 $M$ 的基表达，有 $\tau^NT_0v_j=Y\operatorname{evW}(c_j)$。
+消去 $\tau^N$ 得 $T_0v_j=T\operatorname{evW}(c_j)$。
+组成 $\mathfrak S$ 矩阵 $R$，得
+$\Pi_m F_m.T\equiv T\operatorname{evW}(R)\bmod p^n$。
+取模 $p^m$ 的格右逆 $S_m$，及第326章 $Y_m'=\tau^NF_m.T^{-1}$。
+令 $Q=Y_m'S_m$，则
+\[
+ Y\operatorname{ev}(R)Q\equiv \tau^{2N}I\bmod p^n A
+\]
+（先在 $W$ 中计算，后用第327章饱和反映）。
+第327章的近逆引理给 $Y'$ 满足 $YY'=\tau^{2N}I$。
+左乘 $Y^{-1}$ 后得到 $\operatorname{ev}(R)Q\equiv Y'$ 模 $p^n$，
+再右乘 $Y$ 得 $\operatorname{ev}(R)QY\equiv\tau^{2N}I$。
+固定 DescendRightInverse.lean：取实际 $\mathfrak S$-线性 TopBasis
+系数映射 $c_i:A\to\mathfrak S$。若存在有限线性组合
+$\lambda=\sum_i a_i c_i$ 满足 $\lambda(\tau^{2N})=p^r$，
+对上式逐项施 $\lambda$，得 $G=\lambda(QY)$ 且
+$RG\equiv p^rI\bmod p^n\mathfrak S$。
+$r$ 仅依赖 $\tau,2N$ 及固定基，不依赖层或矩阵尺寸。
+该组合的真实存在由 ExistsPowMemSpanCoeffPeriodPow.lean：
+令 $I=(c_i(\tau^M))$，取 $p$ 饱和 $J=(I:p^\infty)$。
+在 $\mathfrak S/p$ 为 PID、$\mathfrak S$ 完备且 $p$ 在 Jacobson 根基的条件下，
+$J$ 主理想：提升剩余理想生成元 $g$，对每个 $y\in J$
+递归减去 $g$ 的倍数并除 $p$，收敛给 $y\in(g)$。
+若剩余理想为零，饱和性与分离性给 $J=0$；但 $\tau^M\ne0$，
+TopBasis 系数分离，故非零情形 $p\nmid g$。
+由 $\varphi(\tau^M)=\operatorname{ev}(E)^M\tau^M$、
+真实 TopBasis 的 Frobenius 理想运输 c_frob_mem，
+得到 $\varphi(g)\mid E^M I$。因 $p^r g\in I$ 且 $p\nmid\varphi(g)$
+（模 $p$ Frobenius 为 $p$ 次方），消去 $p^r$ 得
+$\varphi(g)\mid E^M g$。
+固定 IsUnitOfFrobeniusDvdEisensteinPowMul.lean：
+以 Weierstrass 预备写 $g=UP$，$U$ 单位、$P$ distinguished monic。
+多项式整除下降给 $\varphi(P)\mid E^M P$，
+其中 $\varphi(P)=\sigma(P)(X^p)$。若 $P$ 正次数，常数项非零：
+若 $P=X^aP_0$ 且 $a>0$，左边 $X$ 阶为 $pa>a$，与 $E(0)\ne0$ 矛盾。
+取最大模根 $x$，$0<|x|<1$，Frobenius 系数自同构送至 $\sigma(x)$，
+其所有最小多项式共轭 $z$ 均同模。每个 $y^p=z$ 有 $|y|>|x|$，
+故 $y$ 是 $E^M P$ 的根而不是 $P$ 的根，必须为 $E$ 的根。
+当 $M=0$ 已矛盾；否则最小多项式 $m_z(X^p)$ 的所有根均为 $E$ 的根。
+其无重根（特征0且 $z\ne0$），于是它整除 $E$。
+$E$ 在未分歧系数域上 Eisenstein 不可约，两者 monic，
+故 $E=m_z(X^p)$，与实际 BK.not_expand 假设矛盾。
+故 $P=1$，$g$ 单位，$J=\mathfrak S$，某 $p^r\in I$。
+这复原系数理想与统一右逆的数学核心。
+注意 BK.not_expand 是真实数据约束，不能删掉；若 $E$ 本身为 $p$ 次展开，
+根论证不再给矛盾。TopBasis 存在、其 Frobenius 系数运输、Weierstrass
+和多项式整除下降仍列作经典/源输入。真实 ML 公共子模与
+etale invariant bounded poles 到 Pre 的构造仍需继续检查。
+
+\chapter{Beta 分母的递归界与归一化唯一性}
+\label{ch:bk-beta-338}
+固定 BreuilKisinBetaNextCoeffThetaMem.lean、
+BreuilKisinBetaBoundedDenominators.lean 与 BreuilKisinBetaUniqueModEPow.lean。
+设 $e=\operatorname{ev}(E)$，$\sigma(e)=ew$，在 $\theta$ 下
+$\lambda=\theta(w)$ 非单位根（意指不为任何有限阶单位根，
+不是说 $\lambda$ 非整环单位）。
+真实源先选择这样的 $g,\lambda$，依据 cyclotomic_period_not_root_of_unity。
+对 IsBeta $b,k,\beta$，有 $\beta\equiv p^kI\bmod E$ 及
+$F_g(\beta)=\varphi(\varepsilon_g)\sigma(\operatorname{ev}\beta)
+-\operatorname{ev}\beta\in(e^b)$。
+应用 $\theta$ 并消去非零 $p^k$，得 $\theta(\varphi\varepsilon_g)=I$。
+若 $\beta=p^n\gamma+E^i\delta$（$1\le i<b$），展开
+\[
+ F_g(\beta)=p^n F_g(\gamma)+e^i
+ (w^i\varphi(\varepsilon_g)\sigma(\operatorname{ev}\delta)-\operatorname{ev}\delta).
+\]
+由 $(e^i)$ 的 $p$ 饱和性，$F_g(\gamma)\in(e^i)$；
+除以 $e^i$ 再取 $\theta$，使用 $\theta(\operatorname{ev}s)$
+被局部 $g$ 固定，得
+$(\lambda^i-1)\theta(\operatorname{ev}\delta)\in p^n\mathcal O_{\mathbb C_p}$。
+每个 $i$ 选择 $a_i\ge0$ 使 $v_p(\lambda^i-1)\le a_i$，
+则当 $n\ge a_i$ 时
+$\theta(\operatorname{ev}\delta)\in p^{n-a_i}\mathcal O_{\mathbb C_p}$。
+实际 exists_primePow_dvd_mod_eisenstein_of_theta 将此整除反映为
+$\delta=p^{n-a_i}\delta_0+E\delta_1$。
+因此若 $\beta\equiv p^{k-S_i}\gamma\bmod E^i$，
+其中 $S_1=0,S_{i+1}=S_i+a_i$，且 $k\ge S_b$，
+则下一步以 $p^{a_i}\gamma+E^i\delta_0$ 为新提升，
+$\beta\equiv p^{k-S_{i+1}}\gamma_{\rm new}\bmod E^{i+1}$。
+最后得固定指数 $S_b$ 的 IsBeta，需用真实 $p$ 饱和性消去 $p^{k-S_b}$
+并保持全部 Galois 条件；若 $k<S_b$，直接乘 $p^{S_b-k}$。
+此界与矩阵尺寸、height、原分母无关。
+唯一性：两 beta $\beta,\beta'$ 的差
+$\Delta=p^{k'}\beta-p^k\beta'$ 在 $(E)$ 且 $F_g(\Delta)\in(e^b)$。
+若 $\Delta=E^i\delta$ 且 $i<b$，同样除 $e^i$ 再取 $\theta$，
+得到 $(\lambda^i-1)\theta(\operatorname{ev}\delta)=0$；
+非零因子与评价核反映给 $E\mid\delta$。
+归纳 $\Delta\in(E^b)$，恢复 beta_unique。
+这给第330章 $B_{\rm dR}^+$ 极限的实际分母与唯一性输入的主要机制，
+但仍需上述 cyclotomic 选择、theta 整除反映及
+exists_invariant_lift_mod_E（直接猜测的文件路径返回404，未计为已读）。
+尤其不能用 beta 的唯一性代替 invariant lift 的存在。
+
+\chapter{Frobenius section 的实际收敛迭代}
+\label{ch:bk-phi-section-339}
+固定 ExistsFrobeniusSectionAcrisBreuilKisin.lean 的 CrisSec.core。
+设 $R$ 为无 $p$ 扭的 $p$-进完备分离环，$\varphi(p)=p$，
+$\varphi(u)=u^q$，$q>0$。设 $\alpha\alpha'=\beta\beta'=D I$，
+$D=p^{2N}$，且 $p(\alpha-\beta)=u^q\Gamma$。
+在 $R[1/p]$ 两矩阵均可逆，故反向乘积也为 $DI$，由无扭回到 $R$。
+定义
+\[
+ X_0=Z_0=I,\quad X_{n+1}=\alpha\varphi(X_n)\beta',\quad
+ Z_{n+1}=\beta\varphi(Z_n)\alpha'.
+\]
+归纳 $X_nZ_n=D^{2n}I$。
+由初始差及 Frobenius 递推，
+$p(X_{n+1}-DX_n)\in u^{q^{n+1}}M_d(R)$，
+对 $Z$ 同理。
+另归纳 $p^n(X_n-D^nI)\in uM_d(R)$：
+将第 $n+1$ 差分解为 $(X_{n+1}-DX_n)+D(X_n-D^nI)$，
+乘 $p^{n+1}$ 后两项都被 $u$ 整除。
+选择统一 $n_0$，使对所有 $n\ge n_0$，
+$p^{(2N+1)(n+1)+1}\mid u^{q^{n+1}-1}$。
+实际 $q=p$，此由第331章指数整除成立。
+于是 $X_{n+1}-DX_n\in p^{(2N+1)(n+1)}u M_d(R)$。
+对 $j\ge0$，定义在 $R[1/p]$ 的归一量 $S_j=D^{-j}X_{n_0+j}$。
+其差
+\[
+ S_{j+1}-S_j\in p^{2Nn_0+n_0+j+1}u M_d(R).
+\]
+故从 $S_0$ 起所有 $S_j$ 实在 $R$，且差为 $u$ 乘一个
+$p$-进可和级数的项；不需要假定 $(u)$ 本身闭。
+由完备性得 $S$，且 $S-S_0\in uM_d(R)$。
+对 $Z$ 同理得 $S'$。由 $X_nZ_n=D^{2n}I$，
+取极限 $SS'=D^{2n_0}I$。
+递推给 $S_{j+1}\beta=\alpha\varphi(S_j)$，连续性给
+$S\beta=\alpha\varphi(S)$。
+令 $k=(2N+1)n_0$、$Q=p^{n_0}S,Q'=p^{n_0}S'$，
+得到
+\[
+ QQ'=p^{2k}I,\qquad Q\beta=\alpha\varphi(Q),\qquad
+ Q,Q'\equiv p^k I\bmod u.
+\]
+这完整恢复 core 的抽象代数迭代。
+真实 phiSection 取 $\alpha=v^{-N}A(\varphi_{\mathfrak S})$、
+$\beta=w_0^{-N}A(\varphi_{\mathfrak S}\circ\operatorname{const})$ 的
+$A_{\rm cris}$ 评价，$e_\varphi=pv,e_{\varphi,0}=pw_0$，两者单位因子。
+$A'$ 同样给 $\alpha',\beta'$，两侧乘积为 $p^{2N}I$。
+源用 Frobenius 后的系数与常数项差被 $u^p$ 整除，
+以及 $p(v-w_0)\in(u^p)$，得
+$p(\alpha-\beta)\in u^pM_d(R)$（负单位幂的差由 $v-w_0$ 整除）。
+因此 core 适用，并清除单位得到第331章 section 方程。
+实际 $A_{\rm cris}$ 的 Frobenius 与单位因子性质仍需其真实 period ring 输入；
+但 section 的收敛与有界分母不再作为本纸面代数链的黑箱。
+
+\chapter{晶体闭性的依赖验收与下一层真实义务}
+\label{ch:bk-closure-340}
+本批补齐第333--339章的数学机制：
+高度 raise/lower 与适配基双侧整除、etale 极限基拼接、
+剩余 PID 模自由性与逐次提升、稳定像可逆基、
+period 系数理想与统一 link 指数、beta 分母与唯一性、
+Frobenius section 的收敛迭代。
+与第322--332章合并，晶体闭性的代数后段已较完整；
+不将它宣称为整个 ClosedOfCover 独立证明。
+真实尚待闭合：
+(1) semistable period data 到 WSeed/初始 Frame 的构造，
+以及实际 period ring 的嵌入、filtration 与固定域；
+(2) 单层 isogenous lattice 的 etale 基存在、
+isUnit_of_saturated、等变矩阵和 OE 的完整结构；
+(3) LatticeApproximationMittagLeffler 的统一公共子模
+（真实源经 $X^c\equiv\tau^{2N}y\bmod p^n$ 及
+breuilKisin_descent_coefficients_ainf_mod_pow），
+limitVector 的整性与 bounded poles 到 Pre 的构造；
+(4) TopBasis 的存在与 Frobenius 系数运输、Eisenstein 反映、
+invariant lift、Hodge--Tate operator 的真实上游；
+(5) 权一几何、HTRichEx、严格 Siegel--Weil 局部首项、VWin 与最终公理依赖。
+本批未将未找到的 PowDvdEntriesOfMulEqDiagonalPow.lean 或
+ExistsInvariantLiftModE.lean 记为已读；前者实际由
+FrobeniusMatrixComatrixDivisibleStatement 转引，后者需定位真实路径。
+第211章等秩反例继续保留，未确认其对最终链的传递依赖。
+没有执行独立 Lean kernel replay 或 XeLaTeX 全量编译；
+最终 GRH 尚未独立闭合。

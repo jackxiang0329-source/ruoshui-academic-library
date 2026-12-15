@@ -1,0 +1,38 @@
+name: Tongji linear algebra TikZ atlas
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/tongji-linear-algebra-tikz/**'
+      - 'templates/elegantbook/**'
+      - '.github/workflows/tongji-linear-algebra-tikz.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate source inventory and exact mathematical invariants
+        run: python3 projects/tongji-linear-algebra-tikz/scripts/check_atlas.py
+      - name: XeLaTeX build with ElegantBook 4.7
+        uses: xu-cheng/latex-action@v4
+        env:
+          TEXINPUTS: ".:../../templates/elegantbook//:"
+        with:
+          root_file: main.tex
+          working_directory: projects/tongji-linear-algebra-tikz
+          latexmk_use_xelatex: true
+          extra_system_packages: 'fonts-noto-cjk fonts-liberation fonts-dejavu-core'
+          os: debian
+      - name: Upload vector PDF preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: tongji-linear-algebra-tikz-cumulative-pdf
+          path: projects/tongji-linear-algebra-tikz/main.pdf
+          if-no-files-found: error
+          retention-days: 14

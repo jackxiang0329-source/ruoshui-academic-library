@@ -1,0 +1,109 @@
+% 第三十批：NoZeroComplex.lean，ZFRDirichletOf 的独立纸面归约。
+\chapter{Riemann zeta 窄无零域与统一例外零定理}
+\label{ch:zfr-assemble-106}
+\section{大高度 zeta 无零域}
+用第103章主特征去极点展开于模1，
+保留局部零点负项，而非全丢弃。
+令 $C_P$ 如第103章，$\ell=\log(|t|+2)$。
+假设 $\zeta(\beta+it)=0,\ |t|\ge1$，
+$1-\beta\le a/(8\ell)$，其中
+\[
+ 0<a=\min\{1/10,1/[4(6C_P+3C_R+1)]\}.
+\]
+取 $\sigma=1+a/\ell$，零点属于中心 $11/10+it$ 的闭小盘；
+由第103章的相对增长及第97章余项，
+\[
+ \Re D_\zeta(\sigma+it)
+ \le C_P\ell+\Re(\sigma-1+it)^{-1}
+             -8\ell/(9a).
+\]
+另一高度 $2t$ 有粗界 $2C_P\ell+\Re(\sigma-1+2it)^{-1}$。
+两个主极点实部各不超过1，因为 $|t|\ge1$。
+主实参数处 $D_\zeta(\sigma)\le\ell/a+C_R$。
+将模1的三角正性合并，右端至多
+\[
+ -\tfrac59\ell/a+6C_P\ell+3C_R+5.
+\]
+这里 $\ell\ge\log3>1$，故余项至多
+$(6C_P+3C_R+5)\ell$。为使余量严格负，
+将 $a$ 再缩小至
+$\min\{a,1/[4(6C_P+3C_R+5)]\}$，仍为统一正数。
+则右端至多 $(-5/9+1/4)\ell/a<0$，矛盾。
+
+\section{有界高度和极点}
+$f(s)=(s-1)\zeta(s)$ 为整函数，
+第96章已证 $\Re s=1$ 全线上非零（包括 $f(1)=1$）。
+紧线段 $\{1+it:|t|\le1\}$ 上模长有严格正的最小值。
+由紧性及连续性，存在 $\eta>0$，
+使 $1-\eta\le\Re s\le1,\ |\Im s|\le1$ 上 $f(s)\ne0$。
+结合右半平面 Euler 非零及大高度结论，取
+$c_\zeta=\min(a/8,\eta\log2)>0$，
+则 $\zeta(s)$ 在 $s\ne1,\ \Re s\ge1-c_\zeta/\log(|\Im s|+2)$
+无零。紧性常数未给数值；这不是 GRH 临界线结论。
+
+\section{六项接口的最终合并}
+对模 $q$ 主特征，$\Re s>0,s\ne1$ 时，
+有限 Euler 因子 $1-p^{-s}$ 非零，故其零点只能是 $\zeta$ 零点。
+先由第105章选择 $\delta_S,c_S$，再以 $\delta=\delta_S$
+调用第104章大高度结论得到 $c_L$。
+取
+\[
+ c_Z=\min(c_\zeta,c_N,c_L,c_S,c_2,1/2)>0.
+\]
+由于 $\ell_q(t)\ge\log2$，该区域实部严格正。
+第75章的组合逻辑现在接上本批全部六个数学输入：
+主特征被排除，非实特征被排除，实字符大高度被排除；
+余下的候选由第105章证明实性、单重性及同字符唯一性；
+不同字符的候选也互斥。
+故固定模 $q$ 的区域 $\mathcal R(c_Z,q)$
+至多包含一个合法零对，若存在则是非主实特征的简单实零。
+这是 \texttt{zFRDirichlet} 的数学重构（经典解析延拓、复分析等
+仍作为基础定理引用），不是原 Lean kernel replay。
+同时可用 $c_Z$ 补第100章主特征检测的近一零域输入。
+
+\section{经典定理的文献闭合与共同模数传递}
+\begin{theorem}\label{thm:zfr-cited-106}
+存在绝对常数 $c_Z>0$，对每个整数 $q\ge1$，区域
+\[
+ \Re s\ge1-\frac{c_Z}{\log(q(|\Im s|+2))}
+\]
+中的全部合法 Dirichlet $L$ 函数零对 $(\chi,s)$ 至多一个。
+若存在，则 $\chi$ 非主且实，$s=\beta\in(0,1)$，并且
+$L'(\beta,\chi)\ne0$。主特征在 $s=1$ 的极点不计为零。
+\end{theorem}
+\begin{proof}
+采用已发表的经典定理，而非把此结果作为未证假设：
+Montgomery--Vaughan, \emph{Multiplicative Number Theory I: Classical Theory},
+第11.2节余论11.8（Landau），以及 McCurley,
+\href{https://doi.org/10.1016/0022-314X(84)90089-1}{\emph{Explicit zero-free regions for Dirichlet L-functions}},
+J. Number Theory 19 (1984), 7--32，摘要所述乘积无零区结果。
+后者给固定模数全字符乘积在
+$\Re s>1-1/(R\log M)$ 内至多一个简单实零，属于非主实字符，
+其中 $R=9.645908801$、$M=\max(q,q|\Im s|,10)$。
+也可参见 Tao 2014 年12月9日讲义
+\href{https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/}{254A, Notes 2} 的命题51及定理53。
+令 $B=q(|\Im s|+2)\ge2$。因 $q,q|\Im s|\le B$ 且 $10\le B^4$，
+有 $\log M\le4\log B$。取
+$c_Z=\min(c_\zeta,1/80,1/4)$，则闭区域严格包含于上述开无零区，
+因为 $R<10$ 且 $c_Z/\log B<1/(R\log M)$。
+该闭区域亦位于 $\Re s>0$。
+模1由本章前文的 zeta 无零区处理。模 $q\ge2$ 时，
+第96章实部一非消失及 Euler 乘积排除 $\Re s\ge1$ 的合法零。
+在其余区域所有乘积因子均全纯，不存在极点抵消零点；
+乘积的简单零必来自唯一因子，且该因子零点重数为一。
+故原 Lean 的闭区域、导数非零及跨同模数全字符唯一性均成立。
+\end{proof}
+\begin{corollary}\label{cor:page-across-106}
+设 $Z\ge3$、$1\le M_1,M_2\le Z$。若模 $M_i$ 的非主实字符
+$\chi_i$ 有实零 $1-c_Z/(3\log Z)<\beta_i<1$，则在与
+$M_1M_2$ 互素的所有整数上两字符相同，且 $\beta_1=\beta_2$。
+\end{corollary}
+\begin{proof}
+取共同模数 $M=M_1M_2\le Z^2$。单位群降模满射，故提升保持非主性。
+Euler 乘积给提升函数与原函数之比为有限因子
+$\prod_{p\mid M,\,p\nmid M_i}(1-\chi_i(p)p^{-s})$，
+每项在正实部非零，因而保留零点及重数。
+由于 $\log(2M)\le3\log Z$，两实零均在定理\ref{thm:zfr-cited-106}的闭区域内。
+唯一性迫使提升字符及实零相同，限制到共同单位即得。
+这对应 \texttt{MSqPage.lean} 的 \texttt{page\_across}，可取 $c_0=c_Z/3$。
+\end{proof}

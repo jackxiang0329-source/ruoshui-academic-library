@@ -1,0 +1,433 @@
+% Batch 91: Mellin transforms, removable poles, derivative moments and geometric assembly.
+\chapter{Ramp 权函数的 Mellin 变换与绝对积分}
+\label{ch:mellin-ramp-573}
+固定 LandauTheorems/MellinRamp.lean。
+设 $n\ge1$，$s\in\mathbb C$，$\sigma=\Re s>1$，
+正实底数的复幂定义为 $y^s=\exp(s\log y)$。
+令 $r_n(y)=\max(y/n-1,0)$。在 $1<y\le n$ 时为0，
+在 $y>n$ 时为 $y/n-1$。故
+\[
+ \int_1^\infty r_n(y)y^{-s-1}dy
+ =\frac1n\frac{n^{1-s}}{s-1}-\frac{n^{-s}}s
+ =\frac{n^{-s}}{s(s-1)}.
+\]
+两积分绝对收敛，因为 $\sigma>1$，分母均非零。
+由 $r_n\ge0$ 及 $|y^{-s-1}|=y^{-\sigma-1}$，
+绝对积分等于 $n^{-\sigma}/[\sigma(\sigma-1)]$。
+若 $a_n=\Lambda(n)f(n)$ 且
+$\sum_{n\ge1}|a_n|n^{-\sigma}<\infty$，则
+\[
+ \sum_{n\ge1}\int_1^\infty |a_nr_n(y)y^{-s-1}|dy
+ =\frac{\sum_n|a_n|n^{-\sigma}}{\sigma(\sigma-1)}<\infty.
+\]
+因此可合法交换级数和积分（绝对可积的 Fubini），
+得到 Mellin 变换为 $\sum_n a_nn^{-s}/[s(s-1)]$。
+对每个固定 $y$，非零项只有 $n<y$，故点态和
+无需另行证明无限级数收敛。源从自然数0开始时
+$\Lambda(0)=0$，不对零底数使用上述积分公式。
+当 $|f(n)|\le1$，利用 $\Lambda(n)\le\log n$、
+$\sum_n(\log n)n^{-\sigma}<\infty$ 即满足条件。
+这恢复 mellin_ramp、mellin_Gchi_of_ne_one_norm、
+mellin_Gchi_of_ne_one_ramp 的交换机制；
+绝不可只凭点态有限支撑推断积分可交换。
+
+\chapter{非主字符的对数导数 Mellin 恒等式}
+\label{ch:mellin-nonprincipal-574}
+固定 mellinGchiOfNeOne.lean。
+非主 Dirichlet 字符 $\chi$ 的实际定义为
+$G_\chi(y)=\sum_n\Lambda(n)\chi(n)r_n(y)+cy$，
+$c=L'(1,\chi)/L(1,\chi)$。
+此处经典 $L(1,\chi)\ne0$ 为输入，不借助 GRH。
+在 $\Re s>1$，Euler 乘积绝对收敛：
+$\sum_p\sum_{k\ge1}|\chi(p)^k p^{-ks}|/k<\infty$，
+并在紧子集上一致收敛，故 $L(s,\chi)$ 非零。
+逐次微分的绝对局部一致收敛由
+$\sum_n(\log n)n^{-\sigma}<\infty$ 支持，得到
+\[
+ -L'(s,\chi)/L(s,\chi)=
+ \sum_{n\ge1}\Lambda(n)\chi(n)n^{-s}.
+\]
+源实际调用 LSeries_twist_vonMangoldt_eq、
+LFunction_eq_LSeries、deriv_LFunction_eq_deriv_LSeries。
+将第573章与 $\int_1^\infty y^{-s}dy=1/(s-1)$ 合并：
+\[
+ \Phi_\chi(s)=\int_1^\infty G_\chi(y)y^{-s-1}dy
+ =-\frac{L'(s,\chi)/L(s,\chi)-sc}{s(s-1)} .
+\]
+这在 $\Re s>1$ 是积分等式；延拓至更左半平面
+不能继续声称原积分绝对收敛。
+非主字符的整函数延拓、实部1非消失
+属于经典输入及源后续接口，而非上述 Euler 乘积的推论。
+特别是在 $s=1$，绝对收敛的 Euler 乘积论证不适用。
+按 $y=e^u$ 换元给
+$\int_0^\infty G_\chi(e^u)e^{-su}du=\Phi_\chi(s)$，
+Jacobian $e^u$ 恰好抵消 Mellin 权中的额外 $y^{-1}$。
+此等式为第569章的非主字符支路补足计算。
+
+\chapter{模一主字符的对数修正及极点消去}
+\label{ch:mellin-zeta-575}
+固定 mellinGchiModOne.lean。
+模1字符在所有整数上取1；其他模数的主字符并非如此。
+实际修正
+$G(y)=\sum_n\Lambda(n)r_n(y)-y\log y+(1+\gamma)y$，
+$\gamma$ 为 Euler--Mascheroni 常数。
+若 $\Re s>1$，取 $b=(\Re s-1)/2>0$，
+$\log y\le y^b/b$ 给
+$(\log y)y^{-s}$ 绝对可积且
+$(\log y)y^{1-s}\to0$。
+积分分部得
+\[
+ \int_1^\infty(\log y)y^{-s}dy=\frac1{(s-1)^2}.
+\]
+利用第573章及 zeta 的 Euler 对数导数公式，
+\[
+ \Phi_1(s)=-\frac{\zeta'/\zeta(s)}{s(s-1)}
+          -\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}
+ =-\frac{\zeta'/\zeta(s)+1/(s-1)+1-(1+\gamma)s}
+         {s(s-1)}.
+\]
+取 $g(s)=(s-1)\zeta(s)$ 在 $s=1$ 的延拓，
+经典 Laurent 展开
+$\zeta(s)=1/(s-1)+\gamma+O(s-1)$
+给 $g(1)=1,g'(1)=\gamma$，且 $g$ 整。
+在 $s\ne1$ 的非零点处
+$g'/g=\zeta'/\zeta+1/(s-1)$。
+故上式分子为 $N(s)=g'/g(s)-s\gamma+1-s$，
+$N(1)=0$，且在1附近全纯。
+其差商 $N(s)/(s-1)$ 在1全纯延拓为 $N'(1)$，
+所以 $\Phi_1(1)=-N'(1)$ 是有限值。
+不能在原分母为0的式子里直接代入1。
+源 poleData_char 采用 Function.update 与留数极限，
+再用 dslope 延拓。上述经典 Laurent 定理为明确输入，
+不是本章从 GRH 或欲证无零结论推出的。
+Lean 中 zeta 在1的总定义值与真正的复解析极点
+必须分开理解；其非零值不代表原 zeta 在1全纯。
+
+\chapter{一般差商延拓、正留数与实部一的独立输入}
+\label{ch:dslope-removable-576}
+固定 poleData.lean 的 poleData_abstract、
+CharFamilyLFunctionNeZeroOfOneLeRe.lean。
+设 $g$ 整且 $g(1)\ne0$，$c=g'(1)/g(1)$，
+$k\in\mathbb C$。定义
+$N(s)=g'/g(s)-sc+k(1-s)$ 在非零点处。
+$N(1)=0$，差商
+$D(s)=N(s)/(s-1)$（$s\ne1$）在1取 $N'(1)$，
+由 Taylor 展开全纯。置 $\Phi=-D/s$，
+在 $g(s)\ne0,s\ne0$ 处全纯。
+若 $g$ 在 $\rho\ne0$ 有 $m>0$ 阶零点，
+则 $\rho\ne1$。令 $R(s)=1/[s(s-1)]$，
+在 $\rho$ 附近全纯；由第569章
+$g'/g=m/(s-\rho)+h(s)$。
+因 $R(s)-R(\rho)=(s-\rho)R_1(s)$，
+$R_1$ 全纯，遂
+\[
+ \Phi(s)=-\frac{mR(\rho)}{s-\rho}
+         -mR_1(s)-R(s)(h(s)-sc+k(1-s)).
+\]
+后两项全纯，故极点为简单极点且留数非零。
+非主分支 $k=0,g=L$；模1分支 $k=1,g=(s-1)\zeta$。
+正权合并及实极点正性由第569章。
+CharFamily 的 adm 强制 $N=1$ 或 $\chi\ne1$，
+所以在 $\Re s\ge1$ 的非消失分别调用
+riemannZeta_ne_zero_of_one_le_re 与
+DirichletCharacter.LFunction_ne_zero_of_one_le_re。
+这两个是实际 mathlib 定理输入；本批没有读取其底层证明
+或验证公理闭包，不能将它们称作由 Mellin 计算证明。
+经典数学的陈述需排除 zeta 在1的极点位置，
+源使用总定义函数的相应非零定理。
+因此 $\rho$ 的实部在 $(0,1)$ 时才需 Landau 排除；
+实部1的非消失不从本轮终端判据反推。
+
+\chapter{Laplace 积分逐阶微分的严格支配条件}
+\label{ch:laplace-derivatives-577}
+固定 IteratedDerivLaplace.lean、LandauCoeff.lean。
+设 $g:\mathbb R\to\mathbb R$ 可测，
+$|g(u)|\le C e^{2u}$ 对 $u\ge0$，$C\ge0$。
+对 $s_0$ 满足 $\Re s_0>2$，取
+$b=(\Re s_0-2)/2>0$。
+若 $|z-s_0|<b$，则 $\Re z>2+b$。
+定义 $F_j(z,u)=g(u)(-u)^j e^{-zu}$。
+在该圆盘内
+$|F_j(z,u)|\le C u^j e^{-bu}$，
+$|\partial_z F_j(z,u)|\le C u^{j+1}e^{-bu}$。
+两者可积，由 $\int_0^\infty u^j e^{-bu}du=j!/b^{j+1}$。
+固定 $u$，沿复线段积分导数，
+$\{F_j(s_0+h,u)-F_j(s_0,u)\}/h
+=\int_0^1 F_{j+1}(s_0+th,u)dt$，
+故差商有相同可积支配且逐点趋于 $F_{j+1}(s_0,u)$。
+支配收敛定理给积分导数。
+在整个开半平面归纳，得到
+\[
+ \Phi^{(j)}(s)=\int_0^\infty g(u)(-u)^je^{-su}du,\quad\Re s>2.
+\]
+若 $\Phi$ 只已知在此开半平面等于 Laplace 积分，
+局部函数相等足以识别各阶导数；单点等式不足。
+乘 $(-1)^j/j!$ 即得 landau_coeff 的导数矩公式。
+此章补足第572章的逐阶微分细节，未使用零点假设。
+对于上述 ramp 字符族增长界，可直接用
+$\sum_{n\le y}\Lambda(n) r_n(y)\le y\sum_{n\le y}\log n/n
+\le y(y-1)\log y$ 的粗界不够给 $O(y^2)$，
+应改用 $\log n/n\le1$，得 $\le y\lfloor y\rfloor\le y^2$。
+修正项 $y\log y\le y^2$（$y\ge1$），线性项同样受控。
+有限正权求和遂给 $g(u)=O(e^{2u})$；
+可测性由局部有限的连续 ramp 和及连续修正项得到。
+这是 GchiGrowth 的独立纸面估计，源文件本批未读。
+
+\chapter{Level 到正权字符族的精确识别}
+\label{ch:level-family-identification-578}
+固定 PrimitiveCosets/GChiEq.lean、GzEq.lean、LevelFamily.lean。
+在 $n\in[1,\lfloor y\rfloor]$ 时 $y/n-1\ge0$，
+因而 ramp 中的 $\max(y/n-1,0)$ 可以去掉。
+对 $y<1$，上述有限和为空，且自然数0项
+由 $\Lambda(0)=0$ 消失，不需要除以0。
+GChiEq 先把 range(floor+1) 改为 Icc 1 floor，
+再分别识别主字符与非主字符的修正项。
+若本原字符为主字符，则导子为1，
+本原性强制模数为1；这才允许所有整数上取1。
+GzEq 识别 Formalism.Gz、An.G、Deduction.G。
+对 Level $\mathcal L$，取指标集其有限 KEPT 的成员子类型，
+每个成员携带本原字符、非零模数。
+权重 $a(\psi)=1$ 若 $\psi=PChar.one$，
+其余 $a(\psi)=\mathcal L.wt(\psi)>0$。
+源 level_family_wt_pos 由实际 wt 的定义给正性，
+不能仅从 KEPT 的有限性推出权重正。
+因 one_mem，将平凡字符项与其余项分离，
+GChiEq/GzEq 给 $\sum_{\psi\in KEPT}a(\psi)\Re G_\psi(y)
+=\mathcal L.Gm(y)$。子类型上的全体求和与原有限集相同。
+故对每个 $\theta$，
+$\operatorname{ZeroFree}(F,\theta)\Leftrightarrow
+\mathcal L.\operatorname{ZeroFreeAbove}(\theta)$：
+前向将 $\psi\in KEPT$ 变为子类型元素，
+反向取子类型投影及其成员见证。
+不需要假设所有本原字符都在同一 KEPT 中；
+终端对每个固定字符再选择含它的 Level。
+FormB 因此可调用第569--577章的正权 Landau 判据。
+保留真实 Level.wt、KEPT 与成员构造的依赖。
+
+
+\section{FormB 的纸面闭合：从正权窗口到零点排除}
+\label{sec:formb-closure-578}
+本节合并第562、563、569--572、573--578章的已写证明，
+不再把 \texttt{PoleData}、\texttt{LandauWin}、\texttt{FormB}
+作为未证明的新假设。这里的闭合指使用明确列出的经典定理，
+不指本工程已重放 Lean 内核。引用 NIST DLMF
+\href{https://dlmf.nist.gov/25.15}{25.15(i)}（Dirichlet 级数、Euler 乘积、
+非主字符整函数延拓）、\href{https://dlmf.nist.gov/25.15.E9}{25.15.9}
+（非主字符在1非零）及
+\href{https://dlmf.nist.gov/25.2.E4}{25.2.4}（zeta Laurent 展开）。
+以下使用复分析的恒等、可去奇点、Cauchy 估计及紧集零点有限性。
+
+\begin{lemma}\label{lem:formb-lineone-578}
+对任意 Dirichlet 字符 $\chi$，$\Re s\ge1$ 时 $L(s,\chi)$
+无零（主字符在1是极点，不作为零点）。
+\end{lemma}
+\begin{proof}
+$\Re s>1$ 由绝对收敛 Euler 乘积。$s=1$ 由上述经典定理，
+主字符由导子分解为 zeta 乘有限非零因子。
+若 $t\ne0$，对实 $\sigma>1$，Euler 乘积的实对数给
+\[
+ 3\log\zeta(\sigma)+4\log|L(\sigma+it,\chi)|
+ +\log|L(\sigma+2it,\chi^2)|\ge0.
+\]
+逐素数幂验证：若 $p$ 与模数互素，令
+$z=\chi(p)^j p^{-ijt}$，则 $|z|=1$ 且
+$3+4\Re z+\Re z^2=2(1+\Re z)^2\ge0$；
+其余素数贡献仅为3。每项权重 $p^{-j\sigma}/j>0$，
+绝对收敛保证求和合法。指数化给乘积至少为1。
+若 $L(1+it,\chi)=0$，全纯性给
+$|L(\sigma+it,\chi)|=O(\sigma-1)$。
+$\zeta(\sigma)=O((\sigma-1)^{-1})$；
+$L(\sigma+2it,\chi^2)$ 在 $1+2it$ 附近全纯且有界，
+即使 $\chi^2$ 为主字符亦无极点（因 $t\ne0$）。
+故乘积为 $O(\sigma-1)\to0$，矛盾。
+\end{proof}
+
+\begin{theorem}\label{thm:formb-closure-578}
+令 $F$ 为有限字符族，每个成员为非主字符或模1字符，
+权重 $a_i>0$。以第574、575章的修正 ramp 定义
+$G_m(y)=\sum_i a_i\Re G_{\chi_i}(y)$。
+设 $0<\theta<1,\lambda>1$。若存在常数 $C\in\mathbb R$，使
+\[
+ \forall Y_0\ \exists Y\ge Y_0\ \forall y\in[Y,Y^\lambda],
+ \qquad G_m(y)\le C y^\theta ,
+\]
+则对每个 $i$，$L(s,\chi_i)$ 在 $\Re s>\theta$ 无零
+（模1在 $s=1$ 排除极点）。特别地，源 \texttt{Level.FormB}
+对全部 \texttt{Level} 成立。
+\end{theorem}
+\begin{proof}
+先令 $g_i(s)=L(s,\chi_i)$（非主）或
+$g_i(s)=(s-1)\zeta(s)$（模1，按 $g_i(1)=1$ 延拓），
+$c_i=g_i'(1)/g_i(1)$，$k_i=0$（非主）或1（模1）。
+这些整函数不恒零且在1非零。构造
+\[
+ \Phi_i(s)=-\frac{g_i'(s)/g_i(s)-sc_i+k_i(1-s)}{s(s-1)} .
+\]
+在1用第576章差商延拓。第573--575章给
+$\Phi_i(s)=\int_0^\infty G_{\chi_i}(e^u)e^{-su}du$ 对 $\Re s>2$；
+注意模1时 $c_i=\gamma$。
+在 $\Re s>1$，绝对收敛级数与复共轭给
+$L(s,\chi_i^{-1})=\overline{L(\bar s,\chi_i)}$；
+恒等定理（主字符允许唯一极点）延拓该式。
+同理修正 ramp 满足 $G_{\chi_i^{-1}}(y)=\overline{G_{\chi_i}(y)}$
+（$y>0$），因为在实点1的非主对数导数也满足共轭关系。
+因此用 $\Phi_i^{-}$ 表示逆字符的同一构造，置
+$\Phi=\sum_i (a_i/2)(\Phi_i+\Phi_i^{-})$，
+$g(u)=G_m(e^u)$，便有
+$\Phi(s)=\int_0^\infty g(u)e^{-su}du$。
+该有限求和的积分绝对收敛，且 $g$ 可测、$|g(u)|\le C_0e^{2u}$
+（第577章的逐项估计）。
+令 $Z$ 为全部 $\chi_i$ 或逆字符在正半平面的零点集合。
+由引理 \ref{lem:formb-lineone-578}，$Z\subset\{0<\Re z<1\}$；
+局部无聚点来自有限个非恒零整函数，$\Phi$ 在正半平面去掉 $Z$
+后全纯（包括1）。在 $\rho\in Z$，第569、576章给留数
+\[
+ c_\rho=-\frac{\sum_i(a_i/2)(m_i+m_i^-)}{\rho(\rho-1)}\ne0,
+\]
+其中 $m_i,m_i^-$ 为对应零点重数。实极点的留数严格正。
+所以 \texttt{PoleData} 的七项条件全部由已列构造满足；
+不是以极点数据存在性作为额外假设。
+令 $\delta=\lambda-1>0$。由窗口条件和第572章，
+对于任意 $\eta>0,U_0$ 选择 $U\ge\max(U_0,1)$，
+$R(u)=|C|e^{\theta u}$ 在 $[U,(1+\delta)U]$
+非负、支配 $g$，且
+$\int_U^{(1+\delta)U}R(u)e^{-\theta u}du
+=|C|\delta U\le e^{\eta U}$。
+可取 $Y_0$ 足够大使 $U=\log Y$ 达到此要求。
+于是 \texttt{WindowHypU} 成立。
+由第571--572章，存在固定 $\sigma>2,C_1>0$，对每个
+$\eta>0,U_0$ 可取 $U\ge U_0,k\ge U$，同时对全部 $\gamma_0\in\mathbb R$，
+\[
+ |A_k(\sigma+i\gamma_0)|+\Re A_k(\sigma)
+ \le C_1e^{\eta U}/(\sigma-\theta)^k,\qquad
+ A_k(z)=(-1)^k\Phi^{(k)}(z)/k!.
+\]
+若存在 $\Re\rho>\theta$ 的极点，第570章的最近极点二分
+给半径 $0<d<e\le E=\sigma-\theta$。
+第一支用复中心唯一最近极点、实中心无极点圆盘；
+第二支用唯一实极点的正留数。第563章 Cauchy 下界给
+$c/d^k-M/e^k$（$c>0,M\ge0$）不超过上述左端，
+第二支取 $\gamma_0=0$ 时左端至少为 $\Re A_k(\sigma)$。
+因此第562章的指数矛盾（取 $\eta=\tfrac12\log(e/d)>0$）
+排除该极点。由 $Z$ 的定义，全部族成员在 $\Re s>\theta$
+无零，主字符在1的极点按约定排除。
+最后，对固定 Level，源 \texttt{LevelFamily.level\_family}
+按第578章取有限 KEPT，平凡字符权重1，其余为 Level.wt，
+从实际定义均严格正；\texttt{GChiEq,GzEq} 的有限 ramp
+识别和 \texttt{one\_mem} 给同一个 $G_m$。
+取 $C=1$，再用该有限族与 Level 零点条件的双向识别，
+即为 \texttt{FormBAt}；任意 $\lambda>1$ 给 \texttt{FormB}。
+\end{proof}
+
+\paragraph{已闭合接口与尚待证明的供给。}
+这里的结论不依赖 Row、VWin、Green 或 TopG，
+也不预设任何 GRH 型估计。
+它证明的是窗口估计一旦成立就排除零点，而非证明窗口估计成立。
+源 \texttt{TopWin.level\_of\_tiedWin} 的小 $\epsilon$ 选择
+已在第564章写明：对固定 $s$、$\Delta=\min(\Re s-1/2,1/2)$，
+先固定 $e_D,e_L,\epsilon_1$，再选
+$\epsilon=\min(\epsilon_1/2,\Delta/(2(|e_D+e_L+7|+1)))$。
+由同一族的窗口上界得到 $\theta=1/2+\Delta/2$；
+定理 \ref{thm:formb-closure-578} 不再是该推导的未闭合前提。
+真正尚未闭合的 II 切口是
+\texttt{core\_gm} 的同一主机算术输入及 \texttt{TopG} 的族供给。
+第581--587、589--594章已给 \texttt{ch\_core/ch\_top} 的主要
+误差组合，后续只核查其未证的 \texttt{HostFactsS}、
+\texttt{ThinScales}、\texttt{RestSize}、
+\texttt{each\_unit\_bound\_statement} 的底层几何输入和强迹条件，
+不再重新推导本节的分析判据。
+
+\chapter{CoreAtH 误差指数及统一窗口阈值}
+\label{ch:core-gm-579}
+固定 PrimitiveCosets/CoreGm.lean、
+WindowInequalityOfArtinInputs.lean、LevelGmLeOnFamilyScales.lean。
+实际 core_gm 固定 $\mathcal L,e_D,e_L,K,cHH,eK,C,\epsilon$
+后，由 ch_core、large_x_eventually、
+$x^\epsilon\ge1+4\mathcal L.o$ 分别取阈值，
+再取最大值。后续才量化主机 $H$、框架和 $TT$。
+在 CoreAtH 的非负性条件下 $e_D+e_L\ge0$，
+故 ch_core 中 $\max(e_D+e_L,0)+3$ 变为 $e_D+e_L+3$。
+实际 CErr 界为 $CErr\le e_D+e_L+3$，
+因 $x\ge1,\epsilon>0$，
+$x^{CErr\epsilon}\le x^{(e_D+e_L+3)\epsilon}$。
+errorBracketSizeWindows 非负，乘此界不改变方向。
+ch_top 提供逐项控制，hcov 将所需指标送到实际见证，
+charsA、gmA_eq、hostFactsS 识别算术输入；
+ch_core 与 sigA_le 组装为
+\[
+ G_m(x)\le x^{1/2+(e_D+e_L+6)\epsilon}
+               +4\mathcal L.o\, x^{1/2+\epsilon}.
+\]
+由 $e_D+e_L\ge0$，后一幂不超过前者。
+故
+$G_m(x)\le(1+4\mathcal L.o)x^{1/2+(e_D+e_L+6)\epsilon}
+\le x^{1/2+(e_D+e_L+7)\epsilon}$。
+这一指数吸收不等于 ch_core 或 ch_top 已经独立证明。
+tiedCore_of_chainTied 将 TT 通过 Frame.A.val_injective
+识别为所选主机 TT；其最后的循环子群成员条件
+由 t2 在层0的见证及 digit_mem_cyclic_subgroup 得出。
+不能随意选主机，必须用同一个 $i$ 的 CoreAtH 与 EAtH。
+windowInequality_of_artinInputs 取
+$x_*=\max(x_1,x_0,x_E)$，
+在 $x\ge x_*$ 且 $x\in Win$ 时，由 Tied 取见证 $i$，
+再用 EFamC 对所有 $i$ 的估计应用 core_gm。
+保留 ch_top、ch_core、charsA、gmA_eq、sigA_le、
+CoreAtH 的全部几何与算术前提。
+
+\chapter{VVle 至除性闭合及 TopG 九组共同条件}
+\label{ch:topg-nine-links-580}
+固定 CharacterBoxes/DivinNOfHypV.lean、DesWin.lean、
+ShapeWin.lean、ThirdPlaceSeries/TopShape.lean。
+实际 vvRecord 从 VVle 得每个素数及 $1\le e<t$
+的 shaLen 有限，故 D.nd.sha_eq 与 toNat 一致。
+令 $v_l=vvTerm(D,l)\ge0$，非素数为0；
+对任意有限自然数集合 $S$，源按素数过滤并由 VVle
+得 $\sum_{l\in S}v_l\le B$。
+非负级数的部分和单调且有界，故可和且总和 $\le B$。
+不能先取 toNat 再用有界性证明有限。
+HypV 提供 $B=\sqrt b$，实际 $b=\exp(x^\epsilon)\ge1$，
+故 $B\le b$。令 $y=x^\epsilon\ge1$，
+$B_0=fmb y$，其中 $f,m\ge1$，$N_c\ge0$。
+于是 $b\le B_0$，且最终 $(\log x)^2\le y$。
+LinkN_at 及 SmallLevelRankEq 给实际除性估计，
+其预算核心项为
+$B_0+C(fmb y^2+(\log x)^2 N_c)$。
+因 $fmb y^2=yB_0$，非负性给
+\[
+ B_0+C(yB_0+(\log x)^2N_c)
+ \le (|C|+1)y(B_0+N_c).
+\]
+源 divinN_at 在同一非负自然数因子下使用此式，
+故得到 DIVinN_at；不把预算不等式自身当成 LinkN_at。
+divinN_of_hypV 对 HypV、LinkN、SmallLevelRankEq、
+对数平方界及族的有效阈值取最大值，统一所有 $i,j$。
+实际 topDesWin 接受 DesignExists 与九组 Closed 条件：
+LinkN、LinkDIVt（另需 TuSize、DGamSize）、
+LinkEta、LinkIRR、SmallLevelRankEq、NuFullF/MuRank
+（需 ChosenE）、LinkG、LinkS、LinkGLOBAL。
+Closed.and 先选共同 $\epsilon_1$ 和参数 $K$；
+DesignExists 有 $\epsilon_3$，取 $\min(\epsilon_1,\epsilon_3)>0$。
+对同一个设计 Fm,CH，hK 同时给九项见证。
+先由 HypV、LinkN、SmallLevelRankEq 得 DIVinN，
+配合 LinkEta/TuSize/DGamSize 得 LinkDIVt；
+再由 J.linkMu_of_linkDIV 与秩条件、muTu、muDGam 得 LinkMu；
+最后 LinkGLOBAL 合并 LinkG、LinkS、LinkIRR、LinkDIVt、LinkMu，
+给 FamilyClassConnected，所有量词使用同一族。
+实际 shapeWin 与 shape_closed_link_n_of_green
+都用 topDesWin 固定参数 Cabs=2,C0=3,eD=2,eL=0，
+但前者 TopShape、后者 TopShapeAlt，
+其 BridgeRowsK/DivisionKernelConstantBounds
+及若干 link_alt 接口不同，不得混为同一声明。
+TopShapeAlt 中 bRest、cut_of_stable、rRows、oneMap、
+Csz 非负、admissible_twist_link、complement_two_of_items、
+selection_closed_of_wu_decay 经 toRows_alt、wire_sel_alt
+及 closed_linkDIVt_of_closed_bridge_kernel 组装 hDIV；
+designExists_of_tuSize_aux4n_litThin 提供 hE。
+其余实际输入为 Green、link_gl、closed_linkEta_of_duty、
+closed_linkIRR_of_join_count、link_alt_alt_alt、
+closed_linkG_of_duty、link_alt_alt_bis、nRest。
+本批只重构这些组合与预算机制，未证明底层几何估计。
+尤其不能从 VWin 单独推出 TopG。第211章反例的完整
+传递常量隔离仍未完成；未重读原 PDF，未独立 Lean
+kernel replay、公理审计或 XeLaTeX 编译。
+GRH 尚未独立证明。

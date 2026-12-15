@@ -1,0 +1,30 @@
+\begin{tikzpicture}[scale=1.18,font=\small]
+\coordinate (A) at (0,0); \coordinate (B) at (4,0);
+\draw[edge] (A) circle (1.2) (B) circle (.7);
+\draw[aux] (A)--(B);
+\foreach \sgn in {-1,1}{
+\foreach \eps in {-1,1}{
+\pgfmathsetmacro{\nx}{(1.2-\eps*.7)/4}
+\pgfmathsetmacro{\ny}{\sgn*sqrt(1-\nx*\nx)}
+\coordinate (U) at ({1.2*\nx},{1.2*\ny});
+\coordinate (V) at ({4+\eps*.7*\nx},{\eps*.7*\ny});
+\ifnum\eps=1
+\draw[key] ($(U)!-.15!(V)$)--($(U)!1.15!(V)$);
+\else
+\draw[accent,dashed,line width=.9pt] ($(U)!-.15!(V)$)--($(U)!1.15!(V)$);
+\fi
+\draw[aux] (A)--(U) (B)--(V);
+\fill[ink] (U) circle (1pt) (V) circle (1pt);
+\ifnum\sgn=1
+\ifnum\eps=1
+\pic[draw=ink,angle radius=3pt] {right angle=A--U--V};
+\node[above] at (U) {$U_+$}; \node[above right] at (V) {$V_+$};
+\else
+\pic[draw=ink,angle radius=3pt] {right angle=A--U--V};
+\draw[ink!65,thin] (U)--(1.19,.83) node[right,fill=white,inner sep=.5pt] {$U_-$};
+\draw[ink!65,thin] (V)--(3.25,-1.05) node[below left,fill=white,inner sep=.5pt] {$V_-$};
+\fi\fi}}
+\node[dot,label=below:$A$] at (A) {}; \node[dot,label=above:$B$] at (B) {};
+\node at (2,-1.65) {$U_+V_+=\sqrt{d^2-(r-s)^2}$};
+\node at (2,-2.03) {$U_-V_-=\sqrt{d^2-(r+s)^2}$};
+\end{tikzpicture}

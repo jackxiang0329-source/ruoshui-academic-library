@@ -1,0 +1,162 @@
+% 第七批，第30章。来源：原稿第14节第94--97页。
+\chapter{辅助素数的同余合并与两级筛选的不可省条件}
+\label{ch:prime-pair-screen}
+
+\begin{auditnote}
+本章以原稿第94--97页第14节为基础。只靠中国剩余定理可保证
+「允许剩余类非空」，不能证明预定巨大区间中确有\emph{素数}；
+源稿对此另用含例外实零的等差数列素数定理、零密度和
+整段 Jacobi 和均方估计。下文独立证明同余兼容与
+两个候选集的选择逻辑，不将后面三项分析输入偷换为常规 CRT。
+\end{auditnote}
+
+\section{先选 $q$ 再选 $d$ 的真实模数}
+固定 $z\ge2$，令
+\[
+ P_z=\prod_{\substack{3\le p\le z\\p\text{ 为素数}}}p.
+\]
+给定奇素数 $q$，定义
+\[
+ M_q=16qP_z.
+\]
+源稿要求第二枚素数满足
+\begin{equation}\label{eq:d-crt-cond}
+ d\equiv7\pmod{16},\qquad
+ d\equiv-1\pmod{qP_z}.
+\end{equation}
+此处即使 $q\mid P_z$，取 $qP_z$ 仍只是可能
+加强第二个同余；中国剩余定理照样适用，因为
+$\gcd(16,qP_z)=1$。
+
+\begin{lemma}[合并成唯一的原始剩余类]\label{lem:crt-pair}
+存在且仅存在一个
+$b_q\in\mathbb Z/M_q\mathbb Z$，
+满足 \eqref{eq:d-crt-cond}，并且
+\[
+ \gcd(b_q,M_q)=1.
+\]
+任意正整数 $d\equiv b_q\pmod{M_q}$ 均满足
+\[
+ q\mid d+1,\qquad
+ p\mid d+1\quad(3\le p\le z,\ p\text{ 奇素数}),
+\]
+以及 $d\equiv7\pmod{16}$。
+\end{lemma}
+\begin{proof}
+因为 $qP_z$ 是奇数，模 $16$ 与模 $qP_z$ 互素，
+中国剩余定理给出同构
+\[
+ \mathbb Z/M_q\mathbb Z
+ \simeq \mathbb Z/16\mathbb Z\times
+       \mathbb Z/(qP_z)\mathbb Z.
+\]
+取坐标 $(7,-1)$ 的唯一逆像即为 $b_q$。
+$7$ 与 $16$ 互素，$-1$ 与 $qP_z$ 互素，
+故该逆像也与 $M_q$ 互素。各项整除由第二个
+同余直接得到。
+\end{proof}
+
+\begin{lemma}[模数的对数成本]\label{lem:mq-cost}
+若 $q\le e^z$，则
+\[
+ \log M_q\le\log16+z+z\log4\le4z
+ \qquad(z\ge2).
+\]
+\end{lemma}
+\begin{proof}
+初等素数积界
+$\prod_{p\le z}p\le4^{\lfloor z\rfloor}$
+已由第 \ref{ch:budget-to-div} 章的 Chebyshev 引理证明，
+所以 $\log P_z\le z\log4$。
+再加 $\log q\le z$、$\log16$ 得首个不等式。
+对 $z\ge2$，有 $\log16\le(4-1-\log4)z$，
+因为右端在 $z=2$ 已超过 $\log16$。
+\end{proof}
+
+\section{从 CRT 到真实素数的距离}
+固定 $z'>0$ 和正数 $U=e^{z'}$。需要的是
+\[
+ \mathcal P_q=
+ \{d\text{ 素数}:
+    \sqrt U<d\le U,\quad
+    d\equiv b_q\pmod{M_q}\}.
+\]
+CRT 只说明无限多\emph{整数}落在对应等差数列；
+结合 Dirichlet 素数定理只保证固定模数下
+无限多素数，没有自动提供随 $z$ 增长且
+$M_q$ 同时增长时的\emph{统一区间计数}。
+
+原稿第94--96页采用的实际候选输入是如下定量版本：
+当模数、区间上端与例外零参数满足指定统一尺度假设时，
+\begin{equation}\label{eq:prime-population-input}
+ \#\mathcal P_q\ge U^{9/10}.
+\end{equation}
+其证明依赖\emph{包含可能例外实零的}等差数列素数估计。
+本章仅检验其模数前提 $\log M_q\le4z$、
+$\gcd(b_q,M_q)=1$，并不自行证明
+\eqref{eq:prime-population-input} 的统一性。
+
+\begin{proposition}[长度分离确保第二枚素数更大]\label{prop:q-less-d}
+若 $e^{z/2}<q\le e^z$ 且
+$e^{z'/2}<d\le e^{z'}$，
+其中 $z'\ge2z$，则 $d>q$。
+\end{proposition}
+\begin{proof}
+由 $z'/2\ge z$，有
+$d>e^{z'/2}\ge e^z\ge q$。
+\end{proof}
+
+\section{两级筛选如何不丢失先选的 $q$}
+\begin{lemma}[先固定第一素数的有限筛选]\label{lem:two-stage}
+设 $\mathcal Q$ 为有限非空的第一层候选素数集，
+$G_1\subseteq\mathcal Q$ 满足
+$\#G_1\ge\frac12\#\mathcal Q$。
+对每个 $q\in G_1$，设
+$\mathcal D(q)$ 为非空第二层候选素数集，
+而 $G_2(q)\subseteq\mathcal D(q)$ 满足
+$\#G_2(q)\ge\frac12\#\mathcal D(q)$。
+则存在\emph{一对} $(q,d)$，使
+$q\in G_1$ 且 $d\in G_2(q)$。
+此选择先固定 $q$，再按它的真实模数 $M_q$
+挑选 $d$，不需要有一个与 $q$ 无关的 $d$。
+\end{lemma}
+\begin{proof}
+$\mathcal Q$ 非空且 $\#G_1\ge\#\mathcal Q/2>0$，
+故 $G_1$ 非空。选定任意 $q\in G_1$。
+同理 $G_2(q)$ 非空，任选其中的 $d$ 即得。
+\end{proof}
+
+\begin{remark}[「每层损失不超过一半」不能删掉统一性]
+实际应用需要对\emph{每个已经可能选定的良 $q$}
+均有第二层候选与损失的共同阈值。
+若仅知某个 $q_1$ 有第一层条件，
+另一个 $q_2$ 有第二层条件，
+甚至分别存在好 $d$，便不足以应用引理
+\ref{lem:two-stage}。
+\end{remark}
+
+\section{两类真正深层的筛选输入}
+源稿在第二级候选中还同时排除：
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item 二次扭转的 $L$ 函数在指定零点盒中出现零点的坏素数；
+ 这需适用范围精确的零密度估计。
+ \item 某个 $y$ 位于\emph{整个}连续区间 $[Y,Y^K]$
+ 而加权有限 Jacobi 和过大的坏素数；
+ 这需对 $y$ 与切换高度统一的均方估计，
+ 不能只在单个固定的 $y$ 上用 Markov 不等式。
+\end{enumerate}
+对长度为 $K$ 的一段连续高度，简单在每个整数点分别筛选也不够：
+坏素数的见证高度不必是整数。源稿第96页使用
+分段线性、对其导数的均方积分，再对二倍区间求和，
+才使损失保持为 $O(Y^{-\tau})$ 量级。
+这些核积分与零密度本章均未独立重构。
+
+\section{共同平方窗口的正确选择顺序}
+先在给定大尺度 $T$ 上通过真实双层筛取得 $(q,d)$，
+再用\emph{这一对}去构造平方上同调窗口
+$[W,W^2]$。若反过来分别取得一个算术好窗口
+与一个扭转好窗口，它们即使各自在任意远处存在，
+也未必相交；不能把两个存在量词随意交换。
+本章证得的是同余和选择器的形式闭合；
+完整的\emph{素数对存在性}仍依赖
+\eqref{eq:prime-population-input} 及两种剔除输入。

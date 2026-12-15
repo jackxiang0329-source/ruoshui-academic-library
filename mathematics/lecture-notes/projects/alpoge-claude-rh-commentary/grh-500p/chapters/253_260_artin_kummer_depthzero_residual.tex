@@ -1,0 +1,260 @@
+% Batch 51. Explicit global/local normalization and residual bridge.
+\chapter{非分歧局部扩张的全局实现及小素数边界}
+\label{ch:unram-global-253}
+固定源 ExtensionUnramifiedAtOnePlaceStatement.lean 要求 $E_w\simeq\mathbb Q_g$，$n>0$，
+构造全虚数域 $E'\subset\Omega$ 包含 $E$，使给定延拓 $w'$ 满足
+$g\in w'\setminus w'^2$，$|\kappa(w')|=g^n$，$E'$ 含原始 $(g^n-1)$ 次单位根，
+并且 $I_w$ 逐点固定 $E'$。
+令 $m=g^n-1$。若 $m\ge3$，取 $\zeta_m\in\Omega$ 原始单位根，$E'=E(\zeta_m)$。
+在局部最大非分歧扩张中，残域代数闭包的素于 $g$ 阶单位根由 Hensel 唯一提升
+（$X^m-1$ 在每个根处导数为单位）。所有 $m$ 次根均在该非分歧扩张内；
+因此 $I_w$ 固定 $\zeta_m$。约化保持其阶：若素于 $g$ 阶单位根约化为1，
+由 Hensel 唯一性必为1。
+$\mathbb F_{g^a}^\times$ 含原始 $m$ 次根当且仅当 $m\mid g^a-1$。
+最小正整数 $a$ 为 $n$，因为 $a<n$ 时 $0<g^a-1<m$，
+而 $a=n$ 可行。因此局部非分歧扩张度恰为 $n$，
+且 $g$ 仍为均匀化元。全局 $E'$ 为有限数域；包含非实原始单位根，故无实嵌入。
+当 $g^n<4$，只有 $(g,n)=(2,1),(3,1)$。
+前者取 $E'=E(\alpha)$，$\alpha^2-\alpha+2=0$；模2有两个简单根，Hensel 给两根均在 $\mathbb Q_2$。
+判别式 $-7<0$，故全虚，且所需原始一次单位根为1。
+后者取 $\alpha^2+2=0$，模3有两个简单根，根均在 $\mathbb Q_3$；
+判别式负，原始二次根为 $-1$。两者局部扩张均为平凡，惯性固定。
+$\Omega$ 仍是 $E'$ 的代数闭包，因为 $E'/E$ 有限代数且 $\Omega$ 代数闭。
+由标准完备化与分解群识别，以上构造同时满足给定 valuation subring 的所有源量词。
+这恢复源 exists_unramified_ext 的数学内容；使用经典 Hensel、有限域循环群及非分歧局部扩张理论，
+不需要额外假设全局扩张只有一个素点。
+
+\chapter{Kummer 字符的交换化与相容 tame 生成元}
+\label{ch:kummer-ab-254}
+设 $E'$ 含全部 $m$ 次单位根，$c\in E'^\times$，$y^m=c$。
+定义 $\kappa_y(\sigma)=\sigma(y)/y$，则其值在 $\mu_m\subset E'$。
+对 $\sigma,\tau\in G_{E'}$，
+\[
+ \kappa_y(\sigma\tau)=\sigma(\kappa_y(\tau))\kappa_y(\sigma)
+ =\kappa_y(\sigma)\kappa_y(\tau).
+\]
+其核含固定 $E'(y)$ 的开子群，故连续有限像；
+又值群交换，核含闭交换子群，因而通过绝对 Galois 交换化。
+这严格给出源 kummerCharacter_factors_absoluteGaloisAbelianization：
+$\sigma^{ab}=\tau^{ab}$ 蕴含 $\sigma(y)/y=\tau(y)/y$。
+对于 $m=1$ 字符平凡；$c\ne0$ 保证所有商有定义。
+在 $K=\mathbb Q_g$ 的最大非分歧扩张中，取 $m_d=g^d-1$，
+相容选择 $y_d^{m_d}=g$，当 $d\mid e$ 时 $y_e^{m_e/m_d}=y_d$。
+可沿阶乘共终链递归选根再取相应幂。
+惯性固定 $\mu_{m_d}$，故商 $\sigma(y_d)/y_d$ 与 $y_d$ 的其他根选择无关。
+局部 tame inertia 的标准结构 $I/P\simeq\varprojlim_{(m,g)=1}\mu_m$，
+其中投影为对均匀化元 $m$ 次根的作用商，给任意相容生成元族的一个提升。
+$L.gen(d)$ 的相容性正是第245章的幂相容性；
+利用 Hensel 将残域根提升为 $\mu_{m_d}$，且 $m_d$ 在所有素于 $g$ 的整数中共终于整除序，
+故存在 $\sigma$ 同时满足
+\[
+ \operatorname{red}\bigl(\sigma(y_d)/y_d\bigr)=L.gen(d)\quad(d\ge1).
+\]
+这解释源 TypesDefs.TameCoupled 的实质内容。此处 tame inertia 结构是标准局部域定理输入；
+没有把 wild inertia 的任意元素当作 tame 生成元。
+
+\chapter{Artin 方向、Eisenstein Frobenius 与 tame 单位公式}
+\label{ch:artin-unit-255}
+核对源 ExistsFrobFixOfEisensteinStatement.lean：令 $q=|\kappa(v)|$，$m=q-1$，
+均匀化元 $\varpi$、$\pi^m=\varpi$，其断言存在算术 Frobenius $\tau$ 固定 $\pi$，且
+\[
+ (\tau^{-1})^{ab}=\operatorname{art}(\operatorname{idele}_v((-1)^q\varpi)).
+\]
+这是源的几何 Frobenius Artin 规范，不能随意改成算术 Frobenius。
+数学证明采用经典局部类域论及范数相容性、与全局 Artin 的局部限制相容性：
+$K(\pi)/K$ 由 Eisenstein 多项式给出全分歧度 $m$、剩余度1（$m=1$ 平凡），
+$N_{K(\pi)/K}(\pi)=(-1)^{m+1}\varpi=(-1)^q\varpi$。
+在 $K(\pi)$ 中取局部 Artin($\pi$) 的 Galois 提升，其逆为算术 Frobenius，
+固定 $\pi$；范数相容性给上式。通过分解群输运至全局绝对 Galois 群。
+给单位 $u\in\mathcal O_K^\times$，取 $t^m=u$；
+再选算术 Frobenius $\tau'$ 固定 $\pi t$，其交换化逆对应 $(-1)^q u\varpi$。
+则 $\sigma_0=\tau'^{-1}\tau$ 在惯性内，且
+$\sigma_0^{ab}=\operatorname{art}(\operatorname{idele}_v(u))$。
+由 $\tau\pi=\pi$、$\tau'(\pi t)=\pi t$，
+$\sigma_0(\pi)/\pi=t/\tau'^{-1}(t)$。
+$t$ 为单位；在代数闭残域上 $\tau'^{-1}$ 作用为逆 $q$-Frobenius，
+而 $\bar t^q=\bar u\,\bar t$，$\bar u\in\mathbb F_q^\times$，
+故 $\bar t/\bar t^{1/q}=\bar u$。得到
+\[
+ \operatorname{red}(\sigma_0(\pi)/\pi)=\bar u.
+\]
+若给一般局部单位 $x$ 与全局整数近似 $u$，$x/u\in1+\mathfrak m$，
+由 Hensel，存在 $z\in1+\mathfrak m$ 使 $z^m=x/u$。
+取 $\rho\in I_v$ 的交换化对应 Artin($z$)（经典 Artin 单位像为惯性像），
+令 $\sigma=\sigma_0\rho^m$。
+由于 $q-1=m$，$\rho$ 固定 $\mu_m$，且 $\rho(\pi)/\pi\in\mu_m$，
+故 $\rho^m\pi=\pi$。因此
+\[
+ \sigma^{ab}=\operatorname{art}(\operatorname{idele}_v(x)),\qquad
+ \operatorname{red}(\sigma(\pi)/\pi)=\bar u.
+\]
+这恢复 ExistsIneOfUnit.lean 的实际结论，含其符号及主单位修正。
+采用标准局部/全局类域论，不声称独立证明 Artin 互反存在性。
+整数近似由 $\mathcal O_E\to\kappa(v)$ 满射选择同余代表即可。
+
+\chapter{NarrowBigAlt 实际归属与深度零惯性公式的拼合}
+\label{ch:narrow-type-256}
+实际源码 Narrow.lean 的 New.typeS 为
+\texttt{H.choose\_spec.choose\_spec.type}：从 IsRecT 直接取 LawsT.type。
+MNarrow.lean 的 narrowBig_alt 仅调用该投影并取第二分量；
+其名义上的 Artin、RecTExists 参数并未在此定理体内使用。
+TypeLaw 在 IsRecTOfIsRec.lean 中含 mono0 与惯性乘积，量词为所有 $n>0$；
+NarrowBigAlt 的 $n=1$ 或 $16n^2<g$ 实际是较弱范围，并非这里得到的独立解析估计。
+注意旧入口 Old.typeS 使用 Sw.elim；本轮不把旧入口与新入口混为一谈，
+也不凭此片段断言最终证明依赖不可满足前件。
+进一步直接读取 LocalCentralUnits/RecTExists.lean：真实 recTExists 依次调用
+artEx、cuspEx、exists_isLExt（Pr.exh、Pr.multi）、extDim、extTw、
+extDual、extInj、extDepth、typeIff；最后 TypeAt 由 hr.type（cuspEx 的 cusp law）供给，
+并用 isCuspidal_of_inflates 证明可归入 cusp。
+因此关键叶是 cuspEx 及其 TypeAt 构造，而不是重复证明 NarrowBigAlt 的投影。
+本章尚未审计 cuspEx 全部传递依赖，不将 RecTExists 记为独立已证。
+在 IsRecT 真实 TypeLaw 及 Artin 输入下，现可完成 MDzInertia 的数学拼合：
+第253章选 $E'$，原惯性 $t$ 限制为 $E'$ 惯性 $t'$；
+其局部 Artin 单位 $a'(\mathrm{ineIncl}(t'))$ 记为 $x$。
+第255章给 $\sigma'$，交换化与 $t'$ 相同，且其 Kummer 商约化为 $\bar u=\bar x$。
+第254章 Kummer 交换化给两者商相同，TameCoupled 给
+$\bar x=L.gen(n)$（通过指定 residual embedding）。
+若 $P$ 的根为 $r$，第245章正则字符 $\theta_r$ 满足
+$\theta_r(L.gen(n))=\mathrm{teich}(r)$。
+所以 TypeLaw 的惯性乘积
+$\prod_{j<n}(X-\theta_r(\bar x^{g^j}))$
+恰为
+\[
+ \boxed{\operatorname{inePol}(rc(\sigma),t)
+ =\prod_{r'\in rootsBar(P)}(X-\mathrm{teich}(r')).}
+\]
+这严格保留了实际规范，不再遗留第251章的互反方向歧义。
+但该等式仍依赖真正 IsRecT 的 TypeLaw；绝不能用该拼合反向证明 TypeLaw 本身。
+
+\chapter{深度零超尖点的有限群尖点性与固定向量}
+\label{ch:depthzero-cusp-257}
+设 $K=GL_n(\mathcal O)$，$K_1=\ker(K\to GL_n(k))$，
+$Z$ 为 $GL_n(F_v)$ 中心。经典深度零超尖点分类给：
+不可约超尖点 $\pi$ 若 $\pi^{K_1}\ne0$，则是
+$\mathrm{c\!-\!Ind}_{ZK}^{GL_n(F_v)}\widetilde\tau$，
+其中 $\tau$ 为有限群不可约尖点表示，膨胀并延拓至 $ZK$。
+本章以该分类为输入，独立核验 $K_1$ 固定空间恰为 $\tau$，而非任意有限群系列。
+Cartan 分解给双陪集代表 $a k$，$a=\operatorname{diag}(\varpi^{a_1},\dots,\varpi^{a_n})$，
+$a_1\le\cdots\le a_n$，$k\in K$。若各 $a_i$ 相等，则属于 $ZK$。
+否则存在 $0<r<n$，$a_r<a_{r+1}$。
+对于 $i\le r<j$，共轭 $a^{-1}(I+bE_{ij})a=I+b\varpi^{a_j-a_i}E_{ij}\in K_1$
+对任意 $b\in\mathcal O$ 成立。
+因此 $K\cap aK_1a^{-1}$ 的约化含该完整两块上根基。
+$K_1$ 正规于 $K$，同样适用于 $ak$。
+固定向量在该双陪集上的取值必须被此根基固定；
+但 $\tau$ 尖点性使不变量为0，故只能支撑在 $ZK$。
+在 $ZK$ 上取值自由，右 $K$ 作用与 $\tau$ 同构（采用 $f(hg)=\widetilde\tau(h)f(g)$ 的诱导约定）。
+所以
+\[
+ \boxed{\pi^{K_1}\simeq\tau.}
+\]
+对于 $n=1$，分类为局部字符，结论直接。
+这给实际 TameGen.DepthZeroCuspidal 所需数学结论的经典分类路线。
+源 DepthZeroSupercuspidalCuspidalModule.lean 则通过 opposite-root averaging、
+对角伸缩及超尖点矩阵系数模中心紧支撑直接证明；
+本章没有声称独立重放该较长证明，明确保留经典分类输入。
+注意正深度超尖点没有非零 $K_1$ 固定向量，不能用本章无条件识别其所有类型。
+
+\chapter{抛物支撑乘积、固定空间精确性与 LabParamLe}
+\label{ch:labparam-258}
+设 $P=MN$ 为局部 $GL_n$ 的标准抛物，$M=\prod_i GL_{n_i}$。
+Iwasawa $G=PK$（标准格旗消元）给光滑抛物诱导的限制模型为 $K$ 上协变函数。
+模数及非分歧扭曲在 $P\cap K$ 上平凡。
+固定 $K_1$ 的函数降为有限商 $K/K_1$ 上的函数；
+对任意 $k\in K$，$P\cap K_1$ 的协变要求其值落在 $\bigotimes_i V_i^{K_{1,i}}$，
+因 $K_1$ 正规于 $K$，该要求不依赖 $k$。
+反向从有限抛物诱导的函数按 $PK$ 延拓即得原固定向量。
+因此
+\[
+ (\operatorname{Ind}_P^G\bigotimes_i V_i)^{K_1}
+ \simeq \operatorname{Ind}_{\bar P}^{GL_n(k)}\bigotimes_i V_i^{K_{1,i}}.
+\]
+采用归一或非归一诱导均不影响此等式。
+紧开群固定向量函子在复光滑表示上正合：对商中不变向量取任意提升，
+在紧开群上取 Haar 概率平均，因光滑性为有限和，得到不变提升。
+因此局部诱导的任何 subquotient 的固定空间是上式有限群表示的 subquotient；
+对于源 InInd 的 MapsToProd，非零 $P$-等变映射通过 Frobenius reciprocity
+得到到诱导的非零 $G$-映射，源不可约性给单射。
+迭代此论证；若某个 cusp 因子的 $K_{1,i}$ 固定空间为0，则整个诱导固定空间为0。
+当所有因子有不变量，利用第257章有限尖点性及第246章的唯一 cusp support，
+任何出现的有限系列标签必为 $f=\prod_iP_i$，含重数。
+真实 SupportCompat 给局部惯性多项式为各 cusp 因子乘积（第251章）。
+第256章给每一 $P_i$ 的惯性公式；
+因根多重集满足 $roots(fh)=roots(f)\sqcup roots(h)$（首一非零），
+liftPoly 保持乘法，从而
+\[
+ I_\pi(X)=\prod_i liftPoly(P_i)=liftPoly(f).
+\]
+每个 $n_i\le n\le b$，故受同一 TameParamLe 维数范围控制。
+这恢复 IneEqOfHasGreenLe 及 SerLocOfTiesLe 的 LabParamLe 核心。
+保留真实 IsRecT/SupportCompat（含 Zelevinsky 支撑链）、Green、深度零分类输入及源局部同构；
+不把这些上游输入视为由固定空间正合性证明。
+第252章的标签唯一性因而可应用于该条件链。
+
+\chapter{真实全局 Good 行的共轭、对偶标签与非零向量}
+\label{ch:good-dual-row-259}
+固定源 DzGoodVec.lean 的 good_of_vector_row_m 并非直接将 Good 投影标签当成行标签；
+它实际通过 SeriesConj、ConjIn 把标签 $t$ 送至 dualLab($t$)，然后匹配 D.nd.lab。
+设首一 $f$ 次数 $n$、$f(0)\ne0$，定义
+$f^\vee(X)=f(0)^{-1}X^nf(X^{-1})$。
+若 $f=\prod_{j=1}^n(X-a_j)$，则
+\[
+ f^\vee=\prod_j(X-a_j^{-1}),\quad (f^\vee)^\vee=f,\quad
+ (fh)^\vee=f^\vee h^\vee .
+\]
+这保持首一性、非零常数、次数及平方自由性。
+Frobenius 与取逆交换，因此不可约因子次数型保持；第226章投影为乘法同态，
+故去主分量后两根相同当且仅当对应逆根相同。
+对指定值 $c$ 的避开，取逆后等价于原根避开 $c^{-1}$。
+源 Good 同时要求两套 $c,c^{-1}$ 的避开（第234章），所以 Good 在逐行对偶下不变；
+若只要求其中一套，一般不能断言此不变性。
+有限群复表示的对偶字符 $\chi^\vee(h)=\chi(h^{-1})=\overline{\chi(h)}$，
+由 Green 正则字符公式、HC 诱导及 support 唯一性，标签对偶与复共轭的系列相容。
+中心幂等元的系数复共轭相应得到对偶标签中心幂等元；
+该结论不能替代实际 ConjIn 所需的全局半线性输运。
+在真实源模型中，$e_0x=x\ne0$，有限和展开给某 Good 标签族投影 $a$ 后的向量非零，
+且 $ax\in W$（源要求所有群代数元素作用后都在 $W$）。
+每坐标经 ConjIn 的非零作用传递及 SeriesConj，得到局部 $K_1$ 固定空间中
+$e_{t_{kv}^\vee}$ 非零作用。
+第258章 LabParamLe 识别其惯性多项式；若实际 RowSide/IsClassMapD 给同一惯性多项式
+对应 $D.nd.lab(k,\sigma,v)$，第252章 Teichmuller 单射给
+$t_{kv}^\vee=D.nd.lab(k,\sigma,v)$。
+由 Good 对偶不变性得 $goodRow(\sigma)$。
+这恢复 DzGoodVec 的条件式数学链，特别纠正此前只用原标签直接匹配的简化。
+真实全局谱分量存在、OPinAlt、ConjIn、RowSide 及 Hecke 行匹配尚须独立建立；
+非零抽象 Good 空间不自动给某一满足所有条件的全局 Galois 行。
+
+\chapter{惯性特征多项式约化与剩余不可约性接口}
+\label{ch:residual-poly-260}
+设 $A$ 为特征0赋值环，残域特征 $\ell$，$M\in GL_n(A)$，
+假定其特征多项式在某含系数及单位根的扩环中分解为
+$\prod_j(X-\zeta_j)$。每个根为单位（根为有限阶单位根），故在延拓赋值环中可约化。
+行列式多项式公式给 $\overline{\operatorname{charpol}(M)}=\operatorname{charpol}(\bar M)$，
+并且逐系数约化保持上述乘积。
+写 $\operatorname{ord}(\zeta)=\ell^a m$，$(m,\ell)=1$，
+分解为 $\zeta_\ell\zeta_{\ell'}$。
+残域无非平凡 $\ell$ 幂阶单位根，因为 $X^{\ell^a}-1=(X-1)^{\ell^a}$。
+因此 $\bar\zeta=\overline{\zeta_{\ell'}}$。
+素于 $\ell$ 的单位根约化单射：若 $\bar\xi=1$ 且 $\xi^m=1$、$\ell\nmid m$，
+则几何和 $1+\cdots+\xi^{m-1}$ 约化为 $m\ne0$，故为非零单位，
+$(\xi-1)(1+\cdots+\xi^{m-1})=0$ 给 $\xi=1$。
+这也说明 primeToPart 与任意到特征 $\ell$ 域的乘法映射相容（对非零有限阶元素）。
+若源 IotaRed 的 $\iota$ 与 char0 Teichmuller 根约化兼容，且 RowRepAtG、RbarTie
+给实际 integral model 及惯性 charpoly（非分歧扭曲在惯性上平凡），得到
+\[
+ \boxed{\operatorname{charpol}(\bar\rho(t_{kv}))
+ =\prod_{x\in rootsBar(f_{kv})}
+ (X-\iota_{kv,\ell}(\operatorname{primeToPart}_\ell(x))).}
+\]
+这与实际 CharpolyReductionGoodPrime.lean 的 charpoly_tameGen 一致，
+其量词还要求 $\ell\ne g_k$、对应 isot 非零及 goodRow。
+若不同域间通过注入比较，则注入后多项式相等可由逐系数单射降回原域，
+不必预先认定两种残域定义相同。
+若行满足 Good，两类型素数的 BB 不交保证至少一组 $k$ 有 $\ell\notin BB(n,g_k)$；
+特别 $\ell\ne g_k$。在实际 tame Frobenius 共轭关系和惯性群条件下，
+第227--228章给剩余绝对不可约性及有限可解商限制不可约性。
+固定源 MemMaximalIdealIff.lean 的搜索结果已定位从 charpoly_tameGen、BB_disj 到 admissible_at_of_irreducible_tame 的路径，
+但本轮尚未完整读取其 RowRepAtG 构造、tameOff_all 与 Bloch--Kato 接口。
+本批明确恢复从 TypeLaw 到惯性谱、从深度零分类到 LabParamLe、从真实 Good 行到剩余 charpoly 的数学桥梁；
+保留 cuspEx/TypeLaw 的真正构造、全局谱行及上同调/Galois 实现、Theta、VWin 与最终公理依赖审计。
+未执行独立 Lean kernel replay，未确认 XeLaTeX 编译；最终 GRH 尚未独立闭合。

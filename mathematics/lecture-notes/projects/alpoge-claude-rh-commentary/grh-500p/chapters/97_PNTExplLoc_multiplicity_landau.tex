@@ -1,0 +1,87 @@
+% 第二十八批：PNTExplLoc.lean 固定 blob 365ba981899769b51578238ca34eb658d116ed02。
+\chapter{带真实重数的局部 Landau 估计及显式公式接口回填}
+\label{ch:expl-landau-97}
+\begin{auditnote}
+本章直接证明第92章 (92.5)--(92.6) 的精确半径与常数，
+对应固定源码 \texttt{ex\_landau\_ord\_core} 和
+\texttt{ex\_landau\_ord}。只用零点孤立、可去奇点、最大模、
+全纯对数、Schwarz 引理、Cauchy 估计。
+无需引用 \texttt{Formalism.ZF.landauLocal} 作为数学黑盒。
+\end{auditnote}
+\section{闭圆盘重数计数}
+设 $f$ 在 $|z-z_0|<r$ 全纯且在闭圆盘连续，
+$r>0$，$f(z_0)\ne0$，$B\ge1$，并且
+$|f(z)|\le B|f(z_0)|$ 在整个闭圆盘成立。
+$Z$ 为 $|z-z_0|\le r/3$ 中全部不同零点，
+$m_\rho$ 为真实解析阶数。紧性与恒等定理保证 $Z$ 有限。
+令
+\[
+ N=\sum_{\rho\in Z}m_\rho,\qquad
+ P(z)=\prod_{\rho\in Z}(z-\rho)^{m_\rho},\qquad g=f/P.
+\]
+在每个 $\rho$ 按 Taylor 首个非零项消去可去奇点，
+$g$ 全纯于开圆盘、连续于闭圆盘，并在
+$|z-z_0|\le r/3$ 无零。此处 $Z$ 是位置集合而不是重数列表。
+在中心有 $|P(z_0)|\le(r/3)^N$，在外圆周有
+$|P(z)|\ge(2r/3)^N$。因此在外圆周
+\[
+ |g(z)|\le B|f(z_0)|/(2r/3)^N
+ \le (B/2^N)|g(z_0)|.
+\]
+最大模原理将此不等式延伸到闭圆盘。
+置 $D=B/2^N$。因 $g(z_0)\ne0$，代入中心给出 $D\ge1$，
+所以
+\[
+ \boxed{N\le\log B/\log2.}
+\]
+$Z$ 为空时 $P=1,N=0$，同样成立。
+
+\section{无零因子的定量对数导数}
+设 $R=r/3$。$g$ 在开盘 $|z-z_0|<R$ 无零，
+故存在全纯函数 $h$ 满足
+$e^{h(z)}=g(z)/g(z_0)$ 且 $h(z_0)=0$。
+由上一节 $|g(z)/g(z_0)|\le D$，
+得 $\Re h(z)\le A=\log D$。
+若 $A=0$，实部在内部中心达到最大值零，故 $h\equiv0$。
+若 $A>0$，令 $w=h/(2A-h)$；分母实部至少 $A$，
+且
+\[
+ |2A-h|^2-|h|^2=4A(A-\Re h)\ge0.
+\]
+于是 $|w|\le1$、$w(z_0)=0$，Schwarz 引理给出
+$|w(z)|\le |z-z_0|/R$。反解得 $h=2Aw/(1+w)$，
+故在 $|z-z_0|\le 3R/4$ 有 $|h(z)|\le6A$。
+若 $|s-z_0|\le R/2$，以 $s$ 为中心、半径 $R/4$
+的圆周完全落在上述小盘内，Cauchy 导数估计给出
+\[
+ |h'(s)|\le\frac{6A}{R/4}=\frac{24A}{R}
+ \le\frac{72\log B}{r}.
+\]
+$h'=g'/g$，而在 $f(s)\ne0$ 时 $P(s)\ne0$，
+对有限乘积作对数微分即得
+\[
+ \boxed{\left|\frac{f'(s)}{f(s)}
+ -\sum_{\rho\in Z}\frac{m_\rho}{s-\rho}\right|
+ \le\frac{72\log B}{r}}
+ \qquad (|s-z_0|\le r/6).
+\]
+这里不要求 $g$ 在整个外盘无零，只有半径 $r/3$ 内无零；
+Schwarz 的定义域与 Cauchy 小圆严格受此限制。
+闭小盘的等号端点也包含在证明中。
+\section{将已证叶引理接回第90--94章}
+第95章给出 $C_g=6$ 及第92章的逆界。
+将本章两条估计应用于 $r=2/5$、$z_0=101/100+it$，
+第92章的常数可明确取
+\[
+ C_{\rm loc}=180\bigl(\log(60600)+3\bigr).
+\]
+第96章在通常解析延拓下证明整性、$1$ 点非零、
+所有真实零点实部小于 $1$，第95章给出
+$C_R=C_3=\log2$。故第93章可取
+$C_2=2C_{\rm loc}+100/7+\log2$。
+这消除了第92--94章列出的上述特定解析输入。
+第90--94章其余已列假设仍须分别审计；特别是全右侧平滑
+Perron 恒等式（第94章引用）应单独从 Mellin 核与交换条件核查。
+本章不把这些局部结果当作完整零密度、Siegel 常数或 GRH。
+原固定源码的逐隐式实参核对及本项目 Lean kernel replay
+尚未完成。

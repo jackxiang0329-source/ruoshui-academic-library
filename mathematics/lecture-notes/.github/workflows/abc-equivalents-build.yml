@@ -1,0 +1,74 @@
+name: ABC equivalents XeLaTeX
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/abc-conjecture-equivalents/**'
+      - 'templates/elegantbook/**'
+      - '.github/workflows/abc-equivalents-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install symbolic regression and PARI/GP dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pari-gp
+          gp --version
+          python3 -m venv "$RUNNER_TEMP/abc-audit-venv"
+          "$RUNNER_TEMP/abc-audit-venv/bin/python" -m pip install sympy==1.14.0
+          echo "$RUNNER_TEMP/abc-audit-venv/bin" >> "$GITHUB_PATH"
+      - name: Run independent source and mathematical audits
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p projects/abc-conjecture-equivalents/build-diagnostics
+          (
+            bash projects/abc-conjecture-equivalents/audit.sh
+          ) 2>&1 | tee projects/abc-conjecture-equivalents/build-diagnostics/audit.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: abc-audit-diagnostics
+          path: projects/abc-conjecture-equivalents/build-diagnostics/
+          if-no-files-found: warn
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XeLaTeX, Biber and required fonts
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p projects/abc-conjecture-equivalents/build-diagnostics
+          (
+            set -e
+            sudo apt-get update
+            sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-pictures texlive-bibtex-extra biber latexmk fonts-noto-cjk fonts-liberation poppler-utils python3-venv
+          ) 2>&1 | tee projects/abc-conjecture-equivalents/build-diagnostics/install.log
+      - name: Compile and inspect the actual PDF
+        shell: bash
+        run: bash projects/abc-conjecture-equivalents/build.sh --compile-only
+      - name: Inspect actual PDF bookmarks, links and embedded fonts
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/abc-pdf-venv"
+          "$RUNNER_TEMP/abc-pdf-venv/bin/python" -m pip install PyMuPDF==1.26.7
+          cd projects/abc-conjecture-equivalents
+          "$RUNNER_TEMP/abc-pdf-venv/bin/python" audit_pdf.py main.pdf --report build-diagnostics/pdf-preflight.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: abc-equivalents-build
+          path: |
+            projects/abc-conjecture-equivalents/main.pdf
+            projects/abc-conjecture-equivalents/main.log
+            projects/abc-conjecture-equivalents/main.blg
+            projects/abc-conjecture-equivalents/build-diagnostics/
+          if-no-files-found: warn

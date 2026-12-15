@@ -1,0 +1,554 @@
+% !TEX program = xelatex
+\documentclass[UTF8,11pt,oneside]{ctexbook}
+\usepackage[a4paper,left=24mm,right=23mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,tabularx,enumitem,array,hyperref,fancyhdr,tcolorbox,xcolor,microtype}
+\tcbuselibrary{skins,breakable}
+\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{DejaVu Serif}\setsansfont{DejaVu Sans}
+\definecolor{navy}{HTML}{19364B}\definecolor{teal}{HTML}{0F6473}\definecolor{muted}{HTML}{596E78}\definecolor{light}{HTML}{F1F7F7}\definecolor{warn}{HTML}{835019}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,pdftitle={Alpoge Claude 黎曼猜想证明中文译注 第六辑},pdfauthor={中文数学译注与文献整理}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}Alpöge--Claude 证明解读｜中文译注}\fancyhead[R]{\small\color{teal}第六辑 · III.6}\fancyfoot[C]{}\renewcommand{\headrulewidth}{.35pt}
+\ctexset{chapter={format=\huge\sffamily\bfseries\color{navy},name={第,章}},section={format=\Large\sffamily\bfseries\color{navy}},subsection={format=\large\sffamily\bfseries\color{teal}}}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}\emergencystretch=3em
+\setlist[itemize]{itemsep=3pt,topsep=4pt,leftmargin=2.1em}
+\newtcolorbox{note}[1]{enhanced,breakable,colback=white,colbacktitle=navy,colframe=navy!65!black,coltitle=white,boxrule=.72pt,arc=1.0mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newtcolorbox{caution}[1]{enhanced,breakable,colback=white,colbacktitle=warn!92!black,colframe=warn!82!black,coltitle=white,boxrule=.8pt,arc=.8mm,left=3.0mm,right=3.0mm,top=2.8mm,bottom=2.6mm,before skip=8pt,after skip=10pt,title={#1},fonttitle=\sffamily\bfseries\fontsize{11.2}{15}\selectfont,fontupper=\normalsize}
+\newcommand{\src}[1]{\hfill\textcolor{muted}{\small 原稿第 #1 页}}
+\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}\newcommand{\RR}{\mathbb R}
+\newcommand{\OO}{\mathfrak o}\newcommand{\pp}{\mathfrak p}
+\newcommand{\wt}{\mathrm{wt}}\newcommand{\gain}{\operatorname{gain}}\newcommand{\lgw}{\operatorname{lg}_w}
+\newcommand{\covol}{\operatorname{covol}}\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\len}{\operatorname{len}}\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\sg}{\operatorname{sg}}\newcommand{\cell}{\operatorname{cell}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\odd}{\mathrm{odd}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\emergencystretch=4em
+\hypersetup{pdftitle={Alpoge--Claude 中文数学译注 · 编校阅读版},pdfauthor={中文数学译注与审校}}
+\begin{document}
+\mainmatter
+
+\chapter{数域上的格：三项基础引理}\src{91--94}
+\section{地方、归一化权重与斜率}
+设 $L_0$ 为次数 $n_0$ 的全复数域，整数环为 $\OO$。地方 $w$ 对应非零素理想 $\pp_w$；其下的有理素数记 $p_w$，分歧指数 $e_w$，局部赋值 $v_w(\pp_w)=1$，局部整数环 $\OO_w$。注意 $\pp_w$ 与 $p_w$ 不同。
+\begin{equation}\tag{III.99}
+ \lambda_w=\frac{\log \operatorname{Norm}(\pp_w)}{n_0},\qquad
+ \sum_{w\mid p}\lambda_w e_w=\log p,\qquad
+ \mathrm{sz}_w(\sigma)=2\lambda_we_w\sigma.
+\end{equation}
+中间恒等式来自 $\sum_{w\mid p}e_w f_w=n_0$，不要求数域是 Galois 扩张。在每个 $w\mid p$ 处都获得同样 $\sigma$ 单位的提升，总平方归一化收益恰为 $2\sigma\log p$。
+
+设 $U$ 为非零有限维 $L_0$-向量空间，$\Lambda\subset U$ 为张满的有限生成 $\OO$-模，亦即格，$\rk\Lambda=\dim_{L_0}U\ge1$。固定实向量空间 $U\otimes_\QQ\RR$ 上的 Haar 测度，定义
+\begin{equation}\tag{III.100}
+ \mu(\Lambda)=-\frac{2}{n_0\rk\Lambda}\log\covol(\Lambda)+c_{L_0},\qquad
+ c_{L_0}=-\log2+\frac{\log|\operatorname{disc}L_0|}{n_0}.
+\end{equation}
+这种斜率对应\textbf{平方范数}归一化。只比较同空间的两个格时，测度与常数 $c_{L_0}$ 抵消。对有限 $\OO$-模 $M$，$\lgw(M)$ 是 $M_w$ 的组成长度。
+
+\section{L1：子格的指数和斜率 [直接证明]}
+\textbf{引理 L1。} 若 $\Lambda'\subset\Lambda$ 是 $U$ 中的两个格，则
+\begin{equation}\tag{III.101}
+ [\Lambda:\Lambda']=\prod_w\operatorname{Norm}(\pp_w)^{\lgw(\Lambda/\Lambda')},\quad
+ \mu(\Lambda')=\mu(\Lambda)-\frac{2}{\rk\Lambda}\sum_w\lambda_w\lgw(\Lambda/\Lambda').
+\end{equation}
+\textbf{证明。} 有限商模的各局部分量之直和给出指数；每个构成因子 $\OO/\pp_w$ 恰有 $\operatorname{Norm}(\pp_w)$ 个元素。利用 $\covol(\Lambda')=[\Lambda:\Lambda']\covol(\Lambda)$ 及 $\log\operatorname{Norm}(\pp_w)=n_0\lambda_w$ 即得第二式。\par
+这说明\textbf{缩小格导致斜率下降}，下降值按每个地方的长度加总。
+
+\section{L2：用分式理想乘格，并计入取整损失}
+令整数 $z_w$ 除有限多个地方外为零，$I=\prod_w\pp_w^{-z_w}$ 为分式理想。\textbf{引理 L2：}
+\begin{itemize}
+\item $I\Lambda$ 是格，且 $(I\Lambda)_w=\pp_w^{-z_w}\Lambda_w$；具有这些局部化的格唯一。
+\item $\mu(I\Lambda)=\mu(\Lambda)+2\sum_w\lambda_w z_w$。
+\item 若 $\sigma_w\in\RR$，$z_w=\lfloor\sigma_w\rfloor$，有限素数集 $R_d$ 包含所有 $\sigma_w\notin\ZZ$ 所在的有理素数，则
+\end{itemize}
+\begin{equation}\tag{III.102}
+ 2\sum_w\lambda_w\sigma_w-2\sum_{p\in R_d}\log p
+ \le \mu(I\Lambda)-\mu(\Lambda)
+ \le2\sum_w\lambda_w\sigma_w.
+\end{equation}
+\textbf{证明要点。} 在局部 DVR 上无挠有限模自由，秩为 $\rk\Lambda$；缩格的局部长度为 $-z_w\rk\Lambda$，用 L1 得斜率公式。一般分式理想可写为两个整理想之商。取整后 $0\le\sigma_w-z_w<1$，又 $\sum_{w\mid p}\lambda_w\le \log p$，便得到取整损失不超过 $2\sum_{p\in R_d}\log p$。
+
+\section{L3：整除性乘以分式理想后变成配对整数性}
+设 $\langle\ ,\ \rangle:U\times U'\to L_0$ 双线性；$\Lambda\subset U$、$R\subset U'$ 为格；$\mathrm{Gen}_w\subset U'$ 在 $\OO_w$ 上生成 $R_w$。设整数 $z_w$ 使
+\begin{equation}\tag{III.103}
+ \langle y,y'\rangle=0\quad\text{或}\quad
+ v_w(\langle y,y'\rangle)\ge z_w
+ \quad(y\in\Lambda,\ y'\in\mathrm{Gen}_w).
+\end{equation}
+\textbf{引理 L3。} 取 $I=\prod_w\pp_w^{-z_w}$，则对全部 $\tilde y\in I\Lambda$、$\tilde y'\in R$，$\langle\tilde y,\tilde y'\rangle\in\OO$。若某处 $w_0$ 存在非零配对恰达到 $z_{w_0}$，扩大格至 $\pp_{w_0}^{-1}I\Lambda$ 即不再保证整数性。
+
+\textbf{证明。} 在 $w$ 处，$I$ 中的系数赋值至少 $-z_w$，$R_w$ 生成元系数赋值至少零，加上 (III.103) 的 $z_w$ 恰抵消。每个地方均非负，故配对属于 $\OO$。尖锐性通过让一个系数恰多带 $\pp_{w_0}^{-1}$ 得到。
+
+\begin{note}{直接结论与实测之间的区别}
+L1--L3 的证明对一般数域成立。原作者还在类数为2的 $\QQ(\sqrt{-5})$ 上以非自由格进行有限精确计算，这些检查验证了归一化系数 $2$、局部指数和尖锐性；\textbf{数值检查不是取代上面证明的依据}。
+\end{note}
+
+\chapter{胶合格与斜率：定理 L4}\src{94--99}
+\section{一个 record 与其中的成员是两种索引}
+原文的一个 \emph{record} 选择一个平移 $u\in H$，其内部有若干成员 $\alpha$（Lean: \texttt{Word}）。所有成员共享 $u$，但各自的层级 $\mathrm{Lv}_\alpha$、源格、整除格及误差可不同。素数和 $P_{u,t,j}$ 依赖平移，不依赖 record 的成员 $\alpha$。
+
+对每个成员给定 $U_\alpha$、$\Lambda^{\mathrm{src}}_\alpha\supset\Lambda^{\mathrm{div}}_\alpha$、公共目标空间 $U'$、格 $R\subset U'$、周期配对 $\langle\ ,\ \rangle_\alpha$ 和比较秩 $\rk^*_\alpha\ge\rk\Lambda^{\mathrm{src}}_\alpha\ge1$。还给定有限支撑的数值 $\gain(j,w)\ge0$、$\phi(j,w)$、$\mathrm{err}(\alpha,j,w)$、$\tau(w)\ge0$、$\mathrm{io}(w)\ge0$。
+\begin{equation}\tag{III.104}
+ \sg_\alpha(w)=\sum_{j=1}^m\bigl(\gain(j,w)+\phi(j,w)-\mathrm{err}(\alpha,j,w)\bigr).
+\end{equation}
+\begin{equation}\tag{III.105}
+ \begin{aligned}
+ G_{\mathrm{top}}&=\sum_w\mathrm{sz}_w\!\left(\sum_j\gain(j,w)-\tau(w)\right),\\
+ F_0&=\sum_{j,w}\mathrm{sz}_w(\phi(j,w)),\qquad
+ E_{\mathrm{err}}(\alpha)=\sum_{j,w}\mathrm{sz}_w(\mathrm{err}(\alpha,j,w)).
+ \end{aligned}
+\end{equation}
+于是
+\begin{equation}\tag{III.106}
+ \sum_w\mathrm{sz}_w(\sg_\alpha(w)-\tau(w))
+ =G_{\mathrm{top}}+F_0-E_{\mathrm{err}}(\alpha).
+\end{equation}
+胶合格定义为
+\begin{equation}\tag{III.107}
+ \Lambda^{\mathrm{gl}}_\alpha=I_\alpha\Lambda^{\mathrm{div}}_\alpha,\qquad
+ I_\alpha=\prod_w\pp_w^{-\lfloor e_w\sg_\alpha(w)\rfloor}.
+\end{equation}
+$e_w$ 的作用是把以有理素数 $p_w$ 为单位写的增益转换为素理想 $\pp_w$ 的幂。
+
+\section{两条从 Lean 取来的输入： (Val) 与 (Lat)}
+\textbf{(Val) 赋值。} 对每个成员 $\alpha$ 与地方 $w$，存在 $R_w$ 的生成集合 $\mathrm{Gen}_w$，对全部 $y\in\Lambda_\alpha^{\mathrm{div}}$、$y'\in\mathrm{Gen}_w$，有
+\begin{equation}\tag{III.108}
+ \langle y,y'\rangle_\alpha=0\quad\text{或}\quad
+ v_w(\langle y,y'\rangle_\alpha)\ge\lfloor e_w\sg_\alpha(w)\rfloor.
+\end{equation}
+\textbf{(Lat) 格。} 若 $p_w\ne\mathrm{Lv}_\alpha$，则 $\tau(w)$ 是整数，且
+\begin{equation}\tag{III.109}
+ (\Lambda^{\mathrm{div}}_\alpha)_w
+ \subseteq\pp_w^{e_w\tau(w)}(\Lambda^{\mathrm{src}}_\alpha)_w,
+ \quad
+ \lgw(\Lambda^{\mathrm{src}}_\alpha/\Lambda^{\mathrm{div}}_\alpha)
+ \le\rk^*_\alpha e_w\bigl(\tau(w)+\mathrm{io}(w)\bigr).
+\end{equation}
+\begin{caution}{不能把 (Val) 写成“已独立证明”}
+原文说明 (Val) 依赖 \texttt{LocalQuadraticParts.adm2}、\texttt{val2AllAtRF} 的 \texttt{Tied}、\texttt{CutUp} 条件，以及配对比较字段 \texttt{l1b}。其中要求 $F$ 同时属于局部格 $\widetilde M(\mu_w)$ 与子空间 $V_0(\mu_w)$；不允许删去任一限制。原文没有确认所有这些条件在终极证明链中如何逐一解除。 (Lat) 在层级素数上没有承诺，且长度系数是 $\rk^*_\alpha$，不是实际秩。
+\end{caution}
+
+\section{定理 L4：胶合格的积分性与精确斜率公式}
+写 $r=\rk\Lambda^{\mathrm{src}}_\alpha$，$r^*=\rk^*_\alpha$。定理分三条：
+
+\textbf{(i) 在 (Val) 下，配对积分。} 对所有 $y\in\Lambda^{\mathrm{gl}}_\alpha$、$y'\in R$，都有 $\langle y,y'\rangle_\alpha\in\OO$，即胶合格被映入对偶格
+\[
+ R^\vee=\{\xi\in\operatorname{Hom}_{L_0}(U',L_0):\xi(R)\subset\OO\}.
+\]
+这一结论由 L3 与 (III.108) 直接得到。
+
+\textbf{(ii) 无附加假设的斜率恒等式。}
+\begin{equation}\tag{III.110}
+ \mu(\Lambda^{\mathrm{gl}}_\alpha)
+ =\mu(\Lambda^{\mathrm{src}}_\alpha)
+ +2\sum_w\lambda_w\lfloor e_w\sg_\alpha(w)\rfloor
+ -\frac{2}{r}\sum_w\lambda_w\lgw(\Lambda^{\mathrm{src}}_\alpha/\Lambda^{\mathrm{div}}_\alpha).
+\end{equation}
+只需将 L2 的分式理想乘格公式与 L1 的子格公式相加。
+
+\textbf{(iii) 在 (Lat) 下的斜率下界。}
+\begin{equation}\tag{III.111}
+ \mu(\Lambda^{\mathrm{gl}}_\alpha)\ge
+ \mu(\Lambda^{\mathrm{src}}_\alpha)+G_{\mathrm{top}}+F_0
+ -E_{\mathrm{err}}(\alpha)-\mathrm{Lo}(\alpha),
+\end{equation}
+\begin{equation}\tag{III.112}
+\begin{aligned}
+ \mathrm{Lo}(\alpha)={}&\sum_{w:p_w\ne\mathrm{Lv}_\alpha}
+ \mathrm{sz}_w\!\left(\frac{r^*\mathrm{io}(w)+(r^*-r)\tau(w)}r\right)\\
+ &+\sum_{w:p_w=\mathrm{Lv}_\alpha}
+ \left[\frac{2\lambda_w}{r}\lgw(\Lambda^{\mathrm{src}}_\alpha/\Lambda^{\mathrm{div}}_\alpha)
+ -\mathrm{sz}_w(\tau(w))\right]+2\sum_{p\in R_{d,\alpha}}\log p, 
+\end{aligned}
+\end{equation}
+其中 $R_{d,\alpha}$ 是存在 $e_w\sg_\alpha(w)\notin\ZZ$ 的有理素数集。三项损失分别是\textbf{缩格兼秩差}、\textbf{层级素数}和\textbf{向下取整}。
+
+\section{定理 L4 的证明：不要遗忘的三项损失}
+由 L2(iii) 得
+\begin{equation}\tag{III.113}
+ 2\sum_w\lambda_w\lfloor e_w\sg_\alpha(w)\rfloor
+ \ge\sum_w\mathrm{sz}_w(\sg_\alpha(w))
+ -2\sum_{p\in R_{d,\alpha}}\log p.
+\end{equation}
+对于非层级地方，用 (III.109) 和后面的 L5 得
+\begin{equation}\tag{III.114}
+ \frac{2\lambda_w}{r}\lgw(\Lambda^{\mathrm{src}}_\alpha/\Lambda^{\mathrm{div}}_\alpha)
+ \le\mathrm{sz}_w(\tau(w))
+ +\mathrm{sz}_w\!\left(\frac{r^*\mathrm{io}(w)+(r^*-r)\tau(w)}r\right).
+\end{equation}
+层级地方只做恒等拆分，不能强加 (Lat)。把这些代入 (III.110)，得到
+\begin{equation}\tag{III.115}
+ \mu(\Lambda^{\mathrm{gl}}_\alpha)\ge\mu(\Lambda^{\mathrm{src}}_\alpha)
+ +\sum_w\mathrm{sz}_w\bigl(\sg_\alpha(w)-\tau(w)\bigr)-\mathrm{Lo}(\alpha).
+\end{equation}
+最后应用 (III.106) 即是 (III.111)。注意 $\gain$ 以正号进入，而 $\tau$ 以负号进入，因为赋值收益首先只保证在\textbf{较小的}整除格上，必须支付从源格缩小到该格的代价。
+
+\textbf{引理 L5（秩亏损）。} 若 $r^*\ge r\ge1$ 且 $\lgw(\Lambda/\Lambda')\le r^*e_w(\tau+\mathrm{io})$，则
+\begin{equation}\tag{III.116}
+ \frac{2\lambda_w}{r}\lgw(\Lambda/\Lambda')-\mathrm{sz}_w(\tau)
+ \le\mathrm{sz}_w\!\left(\frac{r^*\mathrm{io}+(r^*-r)\tau}{r}\right).
+\end{equation}
+证明只需将分子展开为 $r^*(\tau+\mathrm{io})-r\tau$。若错误地把 $r^*$ 改成 $r$，会丢失不能忽略的秩亏损。
+
+\section{如何与 Lean 中较弱、但适用于终极链的斜率界对接}
+原文强调 Lean 实际调用的 \texttt{SlopesN\_at} 并非逐字的 (III.111)，而是
+\begin{equation}\tag{III.117}
+\begin{aligned}
+\mu(\Lambda^{\mathrm{gl}}_\alpha)\ge{}&\mu_{0,\alpha}+G_{\mathrm{top}}+F_0-E_{\mathrm{err}}(\alpha)\\
+&-\Bigl(C_{\mathrm{pl}}\sum_w\lambda_we_w\mathrm{io}(w)
+ +C_{\mathrm{pl}}|T|m(a/k+b')\log\mathrm{Lv}_\alpha
+ +C_{\mathrm{pl}}X''+1\Bigr).
+\end{aligned}
+\end{equation}
+这里 $\mu_{0,\alpha}$ 是链的\textbf{第一格}的斜率，不是其逆像源格的斜率。过渡要依次使用四类外部输入：
+\begin{itemize}
+\item 秩公式 $r=(1-1/(\mathrm{Lv}_\alpha-1))fr^*$ 及 $r^*/r\le2$；
+\item 层级处 $\tau(w)=0$，并用引用的层级损失界约束 $\sum_{w\mid\mathrm{Lv}_\alpha}$；
+\item 各种非零指数所涉及素数的取整损失受 $X''$ 控制；
+\item 从 $\mu(\Lambda^{\mathrm{src}}_\alpha)$ 到 $\mu_{0,\alpha}$ 的修正，和秩差中的 $\tau$ 部分一起合并为\textbf{恰好一个 $+1$ 损失}。
+\end{itemize}
+在第三步，原文有
+\begin{equation}\tag{III.118}
+ \sum_{p\in R_{d,\alpha}}\log p\le
+ X''\log4+\log\mathrm{Lv}_\alpha+\log g_0+\log g_1+\log d+\log D_\alpha.
+\end{equation}
+这还需引用 $\log\mathrm{Lv}_\alpha$、$\log D_\alpha$ 等界；不能把 $R_{d,\alpha}$\textbf{擅自设为}完全包含于 $[1,X'']$。第 (iv) 步需要 $\sum_w\mathrm{sz}_w(\tau(w))\le b^2$ 和 \texttt{HypLow2}；这里出现的单个 $+1$ 不是任意忽略的常数。
+
+\chapter{两条证明分支：记账与真实整除性}\src{99--100}
+\section{\texttt{LinkG} 本身没有包含 theta 核}
+\texttt{LinkG\_at} 的五个条款分别是：格条件（即前文所需的 (Lat) 部分）、辅助量 $S_v$ 的界、包含 (III.79) 的素数类数值不等式、一个由定义成立的条款、以及在第5小节用到的 $\kappa(Q)$ 平均上界。它们涉及 $\gain$、$\tau$、$\mathrm{wPart}$，但\textbf{没有出现} theta 函数、Taylor 系数或周期配对。
+
+Lean 用一个参数填充结构 \texttt{ParametersFill}（字段 \texttt{fills}）将这些符号固定成显式公式。原文提醒：\texttt{linkG\_without\_kernels} 的证明在中途用一条\textbf{所有映射均为零的链}验证某赋值条款；零映射的赋值是无穷大，所以这一步是平凡的。它\textbf{不能}推出实际 theta 核的局部整除性。这样做并非逻辑矛盾，说明 \texttt{LinkG} 只是“数量账本”，不承担真正核的整除性。
+
+\section{真正的核整除性通过 (Val) 进入}
+从最终定理逆向追踪，另一条分支是：
+\begin{enumerate}[label=\textbf{(\alph*)}]
+\item \texttt{divClausesR\_of} 消费四组输入：第一组是局部赋值与配对积分性；第二组是复地方上的算子范数高度；第三组是大小估计；第四组是格斜率恒等式。这些分支\textbf{不能互相推出}。
+\item \texttt{val2AllAtRF} 在 \texttt{Tied}、\texttt{CutUp} 等条件下从局部 \texttt{adm2} 得到 (Val) 的矩阵形式。
+\item \texttt{admissible\_level\_two} 在层级素数处单独处理，其余地方通过 \texttt{WeilJacquet\discretionary{}{}{}ShalikaLaw.lean} 中的 \texttt{Conclusion1} 获得链的整体赋值。
+\item \texttt{Conclusion1} 来自 \texttt{ServF}；后者通过 \texttt{sum\_over\_primes\_service}、\texttt{split\_bound\_eleven\_one} 和 III.5 的 \texttt{ThmAOp}（定理 J 的形式化版本）连接到假设 (B)。
+\end{enumerate}
+在步骤 (c) 中，一开始还有成员分母 $D_\alpha$ 的额外指数项；周期比较的 \texttt{period\_geTU} 正好扣掉该赋值项，使之在 (Val) 中抵消。这个抵消不能省略，也不应误译为“分母天然为单位”。
+
+\begin{caution}{这一节的逻辑分叉}
+\textbf{第一分支：} \texttt{LinkG} 把公式整理成 $\gain$、$\tau$ 及 $V$ 的不等式（不靠真实核）。\par
+\textbf{第二分支：} \texttt{ServF}\,$\to$\,(Val) 证明实际核对链和周期有对应整除性（依赖形式群的 (B) 与定理 J）。\par
+两支最后在\textbf{定理 L4 与第5小节的求和}处汇合。单独其中任何一支都不足以证明 (M)。
+\end{caution}
+
+\chapter{单个素数的权重、增益与损失}\src{100--105}
+\section{把素数幂放进二行的单元格}
+令 $H$ 为前文的 $n$ 阶群，$T\subseteq H$ 为标签集，$f=2n$。对奇素数 $p$ 记其在 $H$ 中的类为 $h_p$，阶为 $n_p$。依 $\chi_d(p)$ 和 $\chi_q(p)$ 把未分歧素数分为：\texttt{splitK}（$\chi_d(p)=1$）、\texttt{signal}（$\chi_d(p)=-1,\chi_q(p)=1$）、\texttt{inertClass}（$\chi_d(p)=-1,\chi_q(p)=-1$）。对 $p\ne q$，定义
+\begin{equation}\tag{III.119}
+ \cell(p,t,i)=\left(\frac{1+\chi_q(p)^i}{2},\,t+ih_p\right),\qquad i\ge1.
+\end{equation}
+当 $i$ 为奇数时，signal 落在第一行（行号1），inertClass 落在第二行（行号0）。每个 $j$ 对应正权重 $\wt_j$；参数填充输入规定 $\mathrm{wPart}(j,t,p,i)=\wt_j(\cell(p,t,i))$。令
+\begin{equation}\tag{III.120}
+ V_\infty(j,t,p)=\sum_{i\ge1,\ i\ \odd}
+ \pos{\frac{a_t}{p^i}-\wt_j(\cell(p,t,i))}.
+\end{equation}
+III.5 的 $V(j,t,p)$ 截断于 $p^{i-1}\le a_t$。\textbf{若所有权重至少1，则 $V_\infty=V$}；若某权重小于1，不可等同。
+
+\section{L6：素数和的准确拆解 [直接证明]}
+\textbf{引理 L6。} 对任意正权重，第二部分 (4.1) 的 $P_{u,t,j}$ 可写为
+\begin{equation}\tag{III.121}
+\begin{aligned}
+ P_{u,t,j}={}&\sum_{\substack{p\ \text{signal 或 inertClass}}}
+ 2\log p\,V_\infty(j,t,p)\\
+ &+\log d\sum_{i\ge1}
+ \pos{\frac{a_t}{d^i}-\wt_j(\cell(d,t,i))}.
+\end{aligned}
+\end{equation}
+证明只需对素数幂分类：当 $p\ne d$，$(1-\chi_d(p^i))\log p$ 在 $\chi_d(p)=-1$ 且 $i$ 奇数时为 $2\log p$，其余为零；$p=d$ 时因 $\chi_d(d)=0$，每个幂带 $\log d$。$2,q$ 与分裂素数没有对应贡献。
+
+\textbf{精确例子。} 原稿取 $q=3,d=23,n=4,a_t=10000$，某些单元权重为 $0.05$ 与 $10$，一个平移得到 $P=95461.6156\ldots$。由于 $0.05<1$，把 $V_\infty$ 错换成 $V$ 会损失 $0.309064\ldots$。这说明\textbf{不能在未检查权重下界时交换两个定义}。
+
+\section{轨道、一般增益与服务增益}
+$h_p$（signal 类用 $2h_p$）在 $H$ 上平移得到若干轨道 $Q$，令 $T(Q)=T\cap Q$。设 $\mathrm{kaj}=\tfrac12(k+(2j-1)(t_0+1))$，原文要求 $0\le\mathrm{kaj}\le S_c$。对每个轨道，定义不使用服务机制的基本增益
+\begin{equation}\tag{III.122}
+\begin{aligned}
+ \gain_{\rm plain}(j,Q)={}&
+ \sum_{t\in T(Q)}\sum_{\substack{i\ge1,\ i\ \odd\\i\notin\mathrm{Ex}(p,t)}}
+ \pos{\frac{a_t-8S_c}{p^i}-\wt_j(\cell(p,t,i))
+ +\mathrm{kaj}-4S_c}\\
+ &-\mathrm{dl}(Q),
+\end{aligned}
+\end{equation}
+\begin{equation}\tag{III.123}
+ \mathrm{dl}(Q)=C_1n(Q)N_m^2\log_p(2a)
+ +C_2|T(Q)|\bigl(\log_p(2a)\bigr)^2.
+\end{equation}
+$\mathrm{Ex}(p,t)$ 是若干被排除的奇指数；$n(Q)$ 是轨道中的“位置”数，signal 类有一个奇偶性翻倍。它与群元素数可能不同。$\mathrm{Srv}(p)$ 表示\emph{served} 轨道，且只有符合条件的 inertClass 小素数才可能非空。总增益是
+\begin{equation}\tag{III.124}
+\begin{aligned}
+ \gain(j,p)={}&\sum_{Q\in\mathrm{Srv}(p)}
+ \max\{\gain_{\rm srv}(j,Q)-\mathrm{Pr}(j,Q),\ \gain_{\rm plain}(j,Q),\ 0\}\\
+ &+\sum_{Q\notin\mathrm{Srv}(p)}\max\{\gain_{\rm plain}(j,Q),0\},
+\end{aligned}
+\end{equation}
+它只在规定的区间内采用；当 $p>X''$ 或 inertClass 的 $h_p=0$ 时定义为零。$\gain_{\rm srv}$、$\mathrm{Pr}$ 有源代码中的进一步显式公式，\textbf{这份原稿没有在此完整展开其证明}。
+
+\subsection{与 III.5 定理 J 的对照}
+一条轨道对应一组 site；顶位置对应 $T(Q)$，顶行长度对应 $a_t-8S_c$，普通容量对应 $\wt_j-\mathrm{kaj}+4S_c$。定理 J 中 $\operatorname{top}$ 的正部和形成 (III.122)，其系数损失被 (III.123) 支配。\textbf{但从这个“字典”到 $m$ 条映射的格的精确赋值，原稿仍引用} \texttt{normCor7}、\texttt{split\_bound\_eleven\_one} 等 Lean 条目，没有在这里证明。
+
+\section{顶行半径引理在真正依赖链中的名称}
+III.5 的顶行优化引理，在最终依赖链中写为 \texttt{asmA\_top}：对任意有限的正奇数集合，可选一个半径 $\omega\ge0$（若 $d_{\rm top}(s)<\infty$，还要求 $\omega\ge\ell^{-d_{\rm top}(s)}$），使
+\begin{equation}\tag{III.125}
+ \operatorname{top}(s)+\nu_1(s)\omega
+ +\sum_{i\in\mathcal I}\operatorname{cap}(s+i)\pos{1-\ell^i\omega}
+ \le\nu_1(s)\frac{\ell}{\ell^2-1}.
+\end{equation}
+这是存在性陈述，\textbf{不是}对任意合格 $\omega$ 均成立。原文给出 $\nu_1=9,\ell=3,d_{\rm top}=1$ 的反例：$\omega=1/3$ 取等号，$\omega=3/8$ 则不满足。
+
+另一条源代码实际使用的 \texttt{lemma\_R\_log\_loss} 控制单个 Taylor 系数，并带显式数字损失 $|\iota|(\log_\ell a+1)$；它与 III.5 的命题5相近，但\textbf{并非同名、同一证明}。原文指出命题5在其陈述范围内较强。
+
+\section{L7--L9：三条初等损失比较}
+\textbf{L7，正部的平移。} 若 $p\ge2,A,c\ge0$，$\psi_i\ge1,c_i\ge0$，$\mathrm{odd}_p(A)=\#\{i\ge1:i\text{奇数},p^i\le A\}$，则
+\begin{equation}\tag{III.126}
+\sum_{i\ \odd}\pos{\frac{A-2c}{p^i}-\psi_i+c_i-c}
+ \ge\sum_{i\ \odd}\pos{\frac A{p^i}-\psi_i}
+ -c\left(1+\frac2p\right)\mathrm{odd}_p(A).
+\end{equation}
+当 $A\ge1$，$\mathrm{odd}_p(A)\le\frac12(\log_p A+1)$；如果 $0<A<1/p$，这个后一个界可能右侧为负，\textbf{不能照抄}。证明由 $\pos{u-v}\ge\pos u-v$（$v\ge0$）逐项得到。
+
+\textbf{L8，数字位数的损失。} 对整数 $\bar a\ge p$，定义 $\mathrm{dig}_p(\bar a)=\lfloor\log_p\bar a\rfloor+1$。有
+\[
+ \mathrm{dig}_p(\bar a)\le\log_p\bar a+1\le2\log_p\bar a.
+\]
+单变量损失至多 $n_{\rm var}\mathrm{dig}_p(\bar a)$，某阶乘计数的损失至多
+\[
+ n_{\rm st}(r_1+r_0r_1)\mathrm{dig}_p(\bar a)
+ +n_{\rm top}\mathrm{dig}_p(\bar a)^2.
+\]
+若 $N_0,N_1,r_0,r_1\le N_m$，两者均受 $2n_{\rm st}N_m^2\mathrm{dig}_p(\bar a)+n_{\rm top}\mathrm{dig}_p(\bar a)^2$ 支配；取 $\bar a\le2a$ 给出 (III.123) 可用 $C_1=C_2=4$。这里有\textbf{三个不同}的数字损失（幂级数、阶乘、闭式轨道损失），不是互相相等。
+
+\textbf{L9，各轨道求和。} 因轨道划分标签集，$\sum_Qn(Q)\le f$、$\sum_Q|T(Q)|=|T|$，从而
+\begin{equation}\tag{III.127}
+ \sum_Q\mathrm{dl}(Q)\le
+ C_1fN_m^2\log_p(2a)+C_2|T|\bigl(\log_p(2a)\bigr)^2.
+\end{equation}
+关键是整个轨道损失\textbf{按一个映射 $j$ 计一次}，而不是按 $t$ 再重复一次；这解释 III.5 的 $m\,\mathrm{flG}(p)$。
+
+\section{L10：signal 类的 (III.79) 形状 [仅在附加比较条件下]}
+令 $p\le X''$ 属于 signal，权重均至少1，且 $0\le\mathrm{kaj}\le S_c$。此时没有 served 轨道，没有被排除的奇指数。命题 L10 给出
+\begin{equation}\tag{III.128}
+\begin{aligned}
+ \gain(j,p)\ge{}&\sum_{t\in T}
+ \left[V(j,t,p)-4S_c\left(1+\frac2p\right)\mathrm{odd}_p(a_t)\right]\\
+ &-C_1fN_m^2\log_p(2a)-C_2|T|\bigl(\log_p(2a)\bigr)^2,
+\end{aligned}
+\end{equation}
+并且 $0\le\gain(j,p)\le\frac43\sum_t a_t/p\le4|T|a/p$。定义
+\[
+ \mathrm{lo}'(p)=2S_c(1+2/p)(\log_p(2a)+1),\quad
+ \mathrm{fl}'(p)=C_1fN_m^2\log_p(2a)+C_2|T|(\log_p(2a))^2.
+\]
+对所有 $j$ 求和，便得到
+\begin{equation}\tag{III.129}
+ \sum_{j=1}^m\sum_{t\in T}\bigl(V(j,t,p)-\mathrm{lo}'(p)\bigr)
+ -m\mathrm{fl}'(p)\le\sum_{j=1}^m\gain(j,w)-\tau(w),
+\end{equation}
+其中 $\tau(w)=0$。如果另外满足
+\begin{equation}\tag{III.130}
+ C\ge\frac{20}{3},\quad C\ge2C_1,\quad C\ge2C_2,
+ \quad a\ge2,\ \eta\ge0,\ p\le2a,
+\end{equation}
+则 $\mathrm{lo}'\le\mathrm{loG}$、$\mathrm{fl}'\le\mathrm{flG}$，所以 (III.79) 真正适用于 signal 类。原作者没有在本文验证源代码具体常数符合 (III.130)，而是引用 \texttt{lo\_le\_loG} 和 \texttt{fl\_le\_flG} 进行另一套常数比较。
+
+对 inertClass 的 served 轨道，上述证明不能套用：$\mathrm{Ex}(p,t)$ 非空，$\mathrm{Srv}(p)$ 与 $\tau$ 非平凡，必须依赖 Lean 中更复杂的论证（\texttt{AuxBlock8.Pf.stmtF}）。
+
+\chapter{全部素数求和：拆分类别与十一项损失}\src{105--108}
+\section{L11：先拆分，然后才估误差}
+此处固定一个 record 及平移 $u$，所有权重至少1，故 $V=V_\infty$。$T_p$ 是在素数 $p$ 处被\emph{served} 的标签集（并非全部 $T$）。令 $\Xi$ 为 signal 与 inertClass 素数的有限集合，假设在 $\Xi$ 外相应 $V$ 均为零，且不属于 $\Xi$ 的地方有
+\begin{equation}\tag{III.131}
+ \gain(j,w)=0\quad(1\le j\le m),\qquad\tau(w)=0.
+\end{equation}
+定义每个有理素数的缺口
+\[
+ \mathrm{def}(p)=\sum_{j=1}^m\sum_{t\in T}V(j,t,p)
+ -\left(\sum_{j=1}^m\gain(j,p)-\tau(p)\right).
+\]
+\textbf{命题 L11（拆分）。} 由 L6 与 (III.99) 得
+\begin{equation}\tag{III.132}
+\begin{aligned}
+ \sum_{t\in T}\sum_{j=1}^m P_{u,t,j}-G_{\rm top}
+ ={}&\sum_{p\in\Xi}2\log p\,\mathrm{def}(p)\\
+ &+\sum_{t\in T}\sum_{j=1}^m\log d\sum_{i\ge1}
+ \pos{\frac{a_t}{d^i}-\wt_j(\cell(d,t,i))}.
+\end{aligned}
+\end{equation}
+设 $\Xi_s\subseteq\Xi$ 为能对 $T_p\subseteq T$ 使用 (III.79) 的素数集合，且 $\Xi\setminus\Xi_s$ 中的 $\gain$ 与 $\tau$ 为零，那么
+\begin{equation}\tag{III.133}
+ \begin{cases}
+ \mathrm{def}(p)\le\displaystyle\sum_j\sum_{t\in T\setminus T_p}V(j,t,p)
+ +m|T_p|\mathrm{loG}(p)+m\mathrm{flG}(p),&p\in\Xi_s,\\[6pt]
+ \mathrm{def}(p)=\displaystyle\sum_j\sum_{t\in T}V(j,t,p),&p\in\Xi\setminus\Xi_s.
+ \end{cases}
+\end{equation}
+由此能精确看到四类成本：\emph{loG/flG} 的局部损失、未服务的标签、完全丢弃的素数、以及素数 $d$ 的额外项。不能漏掉 (III.131)：否则某个 split 素数处的增益会改变左侧却不会出现在右侧。原文列出 Lean 中的 \texttt{not\_inert}、\texttt{level\_split} 和 \texttt{gain\_g} 作为零值输入。
+
+\section{L12：单个素数的统一粗界}
+对全部 $p\ge2$，由奇幂几何级数得到
+\[
+ V(j,t,p)\le\sum_{i\ \odd}\frac{a_t}{p^i}
+ =a_t\frac{p}{p^2-1}\le\frac{4a_t}{3p}.
+\]
+它只给出朴素的 $1/p$ 上界，不提供素数分布的节省；要在巨大素数集上求和，需要额外的稀疏性、筛选或解析数论估计。
+
+\section{素数四分类必须按给定顺序}
+原文设 $X'=a/b'$、$X''=a/w''$，并定义 band：$p\ge p_0$ 且某个 $p^i$ 距 $X'$ 的比值在 $1\pm b_w$ 的窄带内。对 inertClass 素数 $p<X'$，若 $n_p\ge x^{\varepsilon/4}$ 且不在 band，称为 candidate。其好轨道满足 III.3 的 (G1)--(G3)，从中定义 $\kappa(Q)\ge0$ 与 $\mathrm{Sig}(p)=m\sum_Q\kappa(Q)$。
+
+当 $\mathrm{Sig}(p)\le x^{-\varepsilon}$ 时 candidate 的好轨道被选为 $\mathrm{Srv}(p)$，否则为空。服务标签为
+\begin{equation}\tag{III.134}
+ T_p=\begin{cases}
+ T,&p\text{ 为 signal 或 }p\ge X',\\
+ \{t\in T:\text{$t$ 的轨道属于 }\mathrm{Srv}(p)\},&\text{其余情况}.
+ \end{cases}
+\end{equation}
+四类的判断\textbf{按下表顺序执行}；条件本身可能重叠（尤其 high 与 first）。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{18mm}p{26mm}X@{}}\toprule
+优先级&类别&判断与处理\\\midrule
+1&high&$p>X''$，增益为零；只有很短的靠近 $X''$ 的区间可能仍有 $V$\\
+2&second&candidate 且 $\mathrm{Sig}(p)>x^{-\varepsilon}$；完全不服务\\
+3&first&指定的低阶 inertClass、band 素数，或非平凡的奇数阶轨道；增益为零\\
+4&served&剩余的素数；只对 $T_p$ 使用 (III.79)\\\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{引理 L13。} 若 $p$ 是 served 而 $t\in T\setminus T_p$，那么 $p$ 属于 inertClass，$p<X'$，$n_p\ge x^{\varepsilon/4}$，且 $t$ 所在轨道\textbf{不是} (G1)--(G3) 所定义的好轨道。证明直接检查四分类和 $T_p$ 定义。III.3 的组合定理正是在此处被用来控制这类坏轨道。
+
+\section{L14：三组可直接估计的“小项”}
+设 $\Xi_1$ 为 $p<X'$、$n_p\ge x^{\varepsilon/4}$ 的 inertClass 素数。由 III.3 的定理 III.3.2，在相应参数条件、$x^{2\varepsilon/3}\ge16C_b$、以及 $\sum_{p<X'}\log p/p\le2x^{\varepsilon/3}$ 下，坏轨道标签数的加权和满足
+\begin{equation}\tag{III.135}
+ \sum_{p\in\Xi_1}\frac{\log p}{p}
+ \#\{t\in T:\text{$t$ 关于 $h_p$ 的轨道不好}\}
+ \le|T|x^{-2+\varepsilon}.
+\end{equation}
+因此，利用 L12，未服务标签的总成本至多 $\frac83ma'|T|x^{-2+\varepsilon}$（$a'=\max_t a_t$）。
+
+对于“second”类别，原文采用阈值与 Markov 型估计。任给 $\theta>0$、有限素数集 $\Xi_c$ 和非负数 $\mathrm{Sig}(p)$，有
+\begin{equation}\tag{III.136}
+ \begin{aligned}
+ &2\sum_{\substack{p\in\Xi_c\\\mathrm{Sig}(p)>\theta}}\frac{\log p}{p}
+ \le\sum_{p\in\Xi_c}\frac{\log p}{p}\,\bigl(2\mathbf1_{\{\mathrm{Sig}(p)>\theta\}}+4\mathrm{Sig}(p)\bigr)\\
+ &\hspace{30mm}\le \left(\frac2\theta+4\right)
+ \sum_{p\in\Xi_c}\frac{\log p}{p}\mathrm{Sig}(p).
+ \end{aligned}
+\end{equation}
+中间的正项 $4\mathrm{Sig}(p)$ 也一并保留，与原文的逐项比较完全一致。若相应平均量至多 $x^{-9}$，则第二类成本至多 $\frac83 ma'|T|x^{-9}$。
+
+\textbf{为何能选到适当权重？} \texttt{LinkG\_at} 第5条给出在候选自由参数上 $\kappa(Q)$ 的平均上界。加上
+\begin{equation}\tag{III.137}
+ m\le x^{1/2+\varepsilon/100},\quad
+ |T|\le2x^{2+9\varepsilon},\quad x\ge10^5,
+\end{equation}
+可以使上述平均求和得到 $x^{-9}$ 级别（原文给出系数 $24x^{-9.3}$ 的渐近比较）。于是至少存在一组自由权重不劣于平均。\textbf{这里的 $m|T|$ 上界是必要的，缺失时论证不成立。}
+
+\section{关键缺口：十一项损失的总估计并未证明}
+除上述小项外，还剩下 served 素数上的 $\mathrm{loG}$、$\mathrm{flG}$，第一类、high 类及特殊素数 $d$。原文对其中一些项使用经典 Chebyshev 或 Mertens 界，\emph{但未把所有项在本文中完全闭合}。它引用 Lean 中 \texttt{joint\_discriminant\_eventually}、\texttt{stLoss7} 的合计结果：对充分大的 $x$，
+\begin{equation}\tag{III.138}
+ \boxed{\ \sum_{t\in T}\sum_{j=1}^m P_{u,t,j}-G_{\rm top}
+ \le(3C+13)|T|mb,\qquad
+ \sum_w\lambda_we_w\mathrm{io}(w)\le |T|mb.\ }
+\end{equation}
+此式是将格斜率收益 $G_{\rm top}$ 与素数和连通的关键输入，\textbf{在本文没有证明}。定理 III.3.2 只协助产生 (III.135)，并不单独推出 (III.138)。第二个不等式用于后续格损失控制。
+
+\begin{caution}{核验提示}
+(III.138) 不是“漏写细节的简单误差估计”：它包含11类局部损失的共同求和，以及大小、层级和系数上界的配合。若要制作不引用 Lean 的传统证明，必须逐项重新给出假设、统一常数和求和区间。
+\end{caution}
+
+\chapter{模型计算：哪些主项相互抵消}\src{108--109}
+\section{命题 L15 的假设不是原始构造的假设}
+固定 record 的一个成员 $\alpha$ 和一个平移 $u$，假设定理 L4 的配对积分性与斜率结论，且接受 (III.138) 的第一条。另作一个\textbf{仅用于模型的}假设：周期配对给出\textbf{单个等维单射}
+\[
+ \mathrm{Per}_\alpha:U_\alpha\hookrightarrow
+ \operatorname{Hom}_{L_0}(U',L_0),\qquad\dim U_\alpha=\dim U',
+\]
+并假定向量范数、算子高度 $h_\alpha$ 可以按各复嵌入的平方范数求平均。原文明确指出：\textbf{这一假设在真正的 Lean 构造中不成立}，因为源秩小于目标秩，必须同时处理多个映射。
+
+其余模型输入分别是：
+\begin{enumerate}[label=\textbf{(\alph*)},start=2]
+\item 大小：
+\[
+ \mu(R^\vee)+h_\alpha-F_0\le
+ \sum_{t\in T}m(a_t\log a_t-a_t-a_t\log\Omega_E)
+ -\sum_ta_t\log\mathrm{Lv}_\alpha+E_{\rm size}.
+\]
+\item 层级修正：
+\[
+ |E_{\rm err}(\alpha)-m\log(g_0g_1)\sum_t a_t|\le E_{\rm lev}.
+\]
+\item 数量与权重：
+\[
+ \log\mathrm{Lv}_\alpha\ge\sum_j\bigl(\langle\log\wt_j\rangle
+ +\log(r_{d_E}/2)-\log\pi\bigr)+m\log(g_0g_1)-E_{\rm cnt}.
+\]
+\item 源格斜率：$\mu(\Lambda^{\rm src}_\alpha)\ge-E_{\rm src}$。
+\end{enumerate}
+\textbf{提示：}上述是将 Part II §6.7 的几类输入抽象写出的模型条件；本章展示抵消逻辑，不把它们冒充实际 Lean 定理。特别是 (d) 的索引与常数必须以原文中配套的 $a_t$ 求和及对应层级参数为准。
+
+定义主项 $M_{u,t,j}=a_t(\log a_t-1-\gamma+c_{\chi_d}-\langle\log\wt_j\rangle)$，其中此处 $\gamma$ 是 Euler 常数。模型的结论为
+\begin{equation}\tag{III.139}
+\begin{aligned}
+ \sum_{t\in T}\sum_{j=1}^m\bigl(P_{u,t,j}-M_{u,t,j}\bigr)
+ \le{}&(3C+13)|T|mb+\mathrm{Lo}(\alpha)\\
+ &+E_{\rm size}+E_{\rm lev}+E_{\rm cnt}\sum_t a_t+E_{\rm src}.
+\end{aligned}
+\end{equation}
+\textbf{证明核心。} 等维单射在复地方的体积至多按算子范数的相应幂增长，因而 $\mu(\Lambda^{\rm gl}_\alpha)\le\mu(R^\vee)+h_\alpha$。由 L4(iii) 得
+\begin{equation}\tag{III.140}
+ G_{\rm top}\le
+ \mu(\Lambda^{\rm gl}_\alpha)-\mu(\Lambda^{\rm src}_\alpha)-F_0
+ +E_{\rm err}(\alpha)+\mathrm{Lo}(\alpha)
+ \le\mu(R^\vee)+h_\alpha-F_0+E_{\rm src}+E_{\rm err}(\alpha)+\mathrm{Lo}(\alpha).
+\end{equation}
+将大小、层级、权重输入代入：(1) 两个 $F_0$ 相消；(2) 层级素数 $g_0,g_1$ 的项相消；(3) 余下 $\log a_t-1-\log\Omega_E-\log(r_{d_E}/2)+\log\pi$ 由 Part II (6.3) 化为 $\log a_t-1-\gamma+c_{\chi_d}$。所以 $G_{\rm top}$ 被 $\sum M_{u,t,j}$ 加模型误差控制，再加上 (III.138) 第一条即得 (III.139)。
+
+\begin{caution}{它不是 (M)}
+真实证明中只有“全体成员的均值斜率”估计 \texttt{Frame\_at}，还要支付成员数对数、斜率分布、二阶矩等误差。并且 (M) 还需对不同平移 $u$ 平均；一个 record 内的成员 $\alpha$ 不能用来冒充这些平移。\textbf{命题 L15 是抵消关系的解释性算例，不是已完成的 (M) 推导。}
+\end{caution}
+
+\chapter{形式化来源与适用前提}\src{109--111}
+\section{原文逐项列出的依赖}
+\begin{enumerate}[label=\textbf{(\roman*)},leftmargin=2.7em]
+\item \textbf{赋值输入 (Val)。} \texttt{LocalQuadraticParts.adm2}、\texttt{val2AllAtRF} 的 \texttt{Tied} 与 \texttt{CutUp}、结构字段 \texttt{l1b}。实际核的 (B) 假设经 \texttt{ServF}、\texttt{split\_bound\_eleven\_one} 向下传递。
+\item \textbf{从定理 J 到服务链。} 轨道的 site、行列式的 frame、特殊标签、长度及 \texttt{Conclusion1} 的精确对应没有在稿中完整证明。
+\item \textbf{格输入 (Lat) 与修正 (III.117)。} 包括 $\tau(w)$ 的整数性、层级地方的专门上界、秩差、\texttt{HypLow2} 和取整成本。
+\item \textbf{inertClass 的 (III.79)。} served 轨道的 \texttt{AuxBlock8.Pf.stmtF}、关于 $\kappa(Q)$ 的平均上界、signal 类的损失常数比较。
+\item \textbf{素数和。} 十一项损失总估计 (III.138)、标签与提升次数大小条件 (III.137)、非相关素数增益为零、经典初等素数估计。
+\item \textbf{多人映射的斜率界。} \texttt{Frame\_at}，代替模型 L15 的单射等维假设；其中包含更多二阶矩和斜率分布误差。
+\item \textbf{辅助素数 $d$ 的分裂性。} 所有足够小的相关奇素数分裂，源代码中通过 \texttt{split\_small} 等输入实现；原稿指出常数 $J\ge2$ 的细节尚未确认，而相关分裂结论不依赖此确认。
+\item \textbf{跨平移 $u$ 的平均。} 作者尚未检查 record 如何在最终 (M) 中对平移求平均。
+\end{enumerate}
+
+\section{能确认什么、不能确认什么}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{32mm}X@{}}\toprule
+核验问题&本节支持的结论\\\midrule
+格论计算是否自洽？&L1--L3、L5 有直接证明；L4(ii) 恒等式不需 (Val)/(Lat)\\
+是否证明胶合格的配对积分？&只在 (Val) 作为输入时证明\\
+是否证明斜率收益？&L4(iii) 还要求 (Lat)，最终版本另需秩和取整输入\\
+是否直接证明全部核赋值？&没有；由 III.5 的 (B) 和 Lean 中的服务链提供\\
+是否完整证明十一项损失？&没有；总界 (III.138) 是引用\\
+是否推出真正 (M)？&没有；L15 是不适用于真实情况的模型\\\bottomrule
+\end{tabularx}
+\end{center}
+\section{下一辑衔接}
+英文原稿 III.7（从第111页开始）研究\textbf{大小不等式的算术输入}，与本节的整除性一侧互补。它以十一项指定输入推出大小界，又讨论周期的指数校正平均。前面 III.4 的高斯解析估计本身不足以完成这条大小链，需要继续检查周期公式、格的 covolume 与层级因子。
+
+\chapter*{中文术语与符号速查}\addcontentsline{toc}{chapter}{中文术语与符号速查}
+\small\noindent\begin{tabularx}{\linewidth}{@{}p{38mm}p{37mm}X@{}}\toprule
+英文或 Lean 名称&本译注译法&本节作用\\\midrule
+place $w$ / $\pp_w$&地方／素理想&局部赋值与有理素数区分\\
+slope $\mu(\Lambda)$&格的斜率&平方范数正规化的体积指标\\
+fractional ideal $I_\alpha$&分式理想&将局部赋值整体胶合为格\\
+source, div, glued&源格／整除格／胶合格&$\Lambda^{\rm src}$、$\Lambda^{\rm div}$、$\Lambda^{\rm gl}$\\
+(Val), (Lat)&赋值输入、格输入&定理 L4 的两类假设\\
+signal / inertClass&信号类／惰性类&不同素数类需不同计数论证\\
+served orbits / labels&已服务轨道／标签&限定可使用 (III.79) 的范围\\
+record vs. member&记录／成员&记录固定一个平移；成员不是平移\\
+\texttt{stLoss7}&损失求和输入&十一项总界仍引用\\
+\texttt{Frame\_at}&平均斜率不等式&真实证明替换 L15 模型的关键\\\bottomrule
+\end{tabularx}\par\normalsize
+\vspace{8mm}
+\noindent\textbf{阅读指引：}先核对英文原稿 III.6 的证明状态，再参看 L4、L10、L11 与 L15 的相互关系。编号与假设应以英文原稿为准；被标记为“引用输入”的陈述不能视为本章的独立证明。
+\end{document}

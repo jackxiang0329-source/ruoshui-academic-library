@@ -1,0 +1,115 @@
+name: 百年数学中文讲义编译
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/century-pure-mathematics/main.tex'
+      - 'projects/century-pure-mathematics/CANDIDATES.md'
+      - 'projects/century-pure-mathematics/SELECTION.md'
+      - 'projects/century-pure-mathematics/references.bib'
+      - 'projects/century-pure-mathematics/CHAPTER-REGISTER.md'
+      - 'projects/century-pure-mathematics/C336-replacement.tex'
+      - 'projects/century-pure-mathematics/C177-replacement.tex'
+      - 'projects/century-pure-mathematics/audit.mjs'
+      - 'templates/elegantbook/**'
+      - '.github/workflows/century-pure-mathematics.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: century-pure-mathematics-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  static-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 执行全书静态质检
+        run: node projects/century-pure-mathematics/audit.mjs
+
+  build:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      contains(toJSON(github.event.commits.*.modified), 'projects/century-pure-mathematics/main.tex') ||
+      contains(toJSON(github.event.commits.*.added), 'projects/century-pure-mathematics/main.tex') ||
+      contains(toJSON(github.event.commits.*.removed), 'projects/century-pure-mathematics/main.tex') ||
+      contains(toJSON(github.event.commits.*.modified), 'projects/century-pure-mathematics/references.bib') ||
+      contains(toJSON(github.event.commits.*.added), 'projects/century-pure-mathematics/references.bib') ||
+      contains(toJSON(github.event.commits.*.removed), 'projects/century-pure-mathematics/references.bib') ||
+      contains(toJSON(github.event.commits.*.modified), 'templates/elegantbook/') ||
+      contains(toJSON(github.event.commits.*.added), 'templates/elegantbook/') ||
+      contains(toJSON(github.event.commits.*.removed), 'templates/elegantbook/') ||
+      contains(toJSON(github.event.commits.*.modified), '.github/workflows/century-pure-mathematics.yml') ||
+      contains(toJSON(github.event.commits.*.added), '.github/workflows/century-pure-mathematics.yml') ||
+      contains(toJSON(github.event.commits.*.removed), '.github/workflows/century-pure-mathematics.yml')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装原生 TeX Live 与字体
+        run: |
+          set -euo pipefail
+          mkdir -p projects/century-pure-mathematics
+          {
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends \
+              texlive-xetex texlive-lang-chinese texlive-latex-extra \
+              texlive-fonts-recommended texlive-fonts-extra texlive-bibtex-extra \
+              latexmk biber fonts-noto-cjk fonts-liberation fonts-dejavu-core
+          } 2>&1 | tee projects/century-pure-mathematics/ci-install.log
+      - name: 预检及直接编译
+        working-directory: projects/century-pure-mathematics
+        env:
+          TEXINPUTS: ".:${{ github.workspace }}/templates/elegantbook//:"
+        run: |
+          set -euo pipefail
+          {
+            git rev-parse HEAD
+            pwd
+            xelatex --version
+            latexmk -v
+            biber --version
+            test -s main.tex
+            test -s references.bib
+            test -s ../../templates/elegantbook/elegantbook.cls
+            kpsewhich elegantbook.cls
+            kpsewhich TeXGyreTermesX-Regular.otf
+            fc-match 'Noto Serif CJK SC'
+            fc-match 'Liberation Sans'
+            for pkg in ctex.sty biblatex.sty fontspec.sty tcolorbox.sty adforn.sty; do
+              kpsewhich "$pkg"
+            done
+          } 2>&1 | tee ci-preflight.log
+          latexmk -xelatex -halt-on-error -file-line-error -interaction=nonstopmode main.tex 2>&1 | tee ci-build.log
+          test -s main.pdf
+      - name: 保存安装与编译日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: century-pure-mathematics-compile-log
+          path: |
+            projects/century-pure-mathematics/main.log
+            projects/century-pure-mathematics/main.blg
+            projects/century-pure-mathematics/ci-install.log
+            projects/century-pure-mathematics/ci-preflight.log
+            projects/century-pure-mathematics/ci-build.log
+          if-no-files-found: warn
+          retention-days: 14
+      - name: 保存试稿 PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: century-pure-mathematics-draft
+          path: projects/century-pure-mathematics/main.pdf
+          if-no-files-found: error
+          retention-days: 14

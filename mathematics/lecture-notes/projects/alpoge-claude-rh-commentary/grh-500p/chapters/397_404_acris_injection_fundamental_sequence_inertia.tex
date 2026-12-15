@@ -1,0 +1,356 @@
+% Batch 69: crystalline period injection, fundamental sequence and Galois lines.
+\chapter{Fontaine 核幂完备与 Acris 的 canonical 注入}
+\label{ch:acris-inj-397}
+固定 IwasawaDecomposition/FontaineXiPowSaturatedQuotientComplete.lean、
+AcrisDivisibleOfKernelPowers.lean、AcrisToBdRPlusInjective.lean。
+记 $A=A_{\inf}$、$I=(\xi)=\ker\theta$、$D=A_{\rm cris,0}$、
+$C=\widehat D^{\,p}$。采用真实 Fontaine 核生成元、Witt 正则性、
+$D\subset A[1/p]$ 除幂模型及 $A$ 的 $p$ 进完备分离性。
+由 $\theta$ 的目标无 $p$ 扭，$\xi\mid pa$ 蕴含 $\xi\mid a$。
+消去非零 $\xi$ 并归纳，得 $\xi^n\mid pa\Rightarrow\xi^n\mid a$；
+迭代可消去任意 $p$ 幂。
+证明 $A/(\xi^n)$ 完备分离：令 $v=\xi^n$。
+若 $a=vb_k+p^kc_k$ 对所有 $k$ 成立，
+$m\ge k$ 时 $v(b_m-b_k)\in p^kA$。
+由 $v$ 的 $p$ 饱和性，若 $v d=p^k e$ 则 $v\mid e$，
+消去 $v$ 得 $d\in p^k A$。故 $b_k$ 收敛至 $b$，
+由分离性 $a=vb$。对商中任意 Cauchy 族，逐级取代表 $a_k$，
+有 $a_k-a_{k+1}=v b_k+p^k c_k$，
+令 $a_k'=a_k+v\sum_{i<k}b_i$，则
+$a_k'-a_{k+1}'=p^k c_k$，故极限在商中实现原族极限。
+这补齐第393章的核幂商完备输入。
+对 $D$ 写 $\gamma_j=\xi^j/j!$，令 $D_{<M}$ 为 $j<M$ 的有限线性张成。
+有 $D_{<M}\cap \xi^M A[1/p]\subset A\cdot M\gamma_M$（$M\ge1$）。
+证明更精确的归纳：$D_{<M}\cap \xi^M A[1/p]$ 中元素
+可写为 $c\xi\gamma_{M-1}=c M\gamma_M$，$c\in A$。
+$M=1$ 是饱和性。若 $s=a\gamma_{M-1}+y$，$y\in D_{<M-1}$，
+且 $\xi^M\mid s$，则 $\xi^{M-1}\mid y$ 于局部化中。
+归纳给 $y=c(M-1)\gamma_{M-1}$，故
+$s=(a+c(M-1))\gamma_{M-1}$。
+乘 $(M-1)!$、消去 $\xi^{M-1}$，再由饱和性得
+$\xi\mid a+c(M-1)$ 于 $A$，即所求。
+若 $s\in D$ 对任意 $n$ 可写 $s=u_n+pw_n$，
+$u_n\in \xi^n A[1/p]$、$w_n\in D$，
+选 $M\ge1$ 使 $s\in D_{<M}$，取 $n=pM$。
+截断 $w_n=w_{<n}+w_{\ge n}$，后项属于 $\xi^n A[1/p]$，
+故 $s-pw_{<n}\in D_{<n}\cap\xi^n A[1/p]$。
+上段给 $s-pw_{<n}=c n\gamma_n\in pD$，遂 $s\in pD$。
+这是源 mem_of_forall 的有限截断机制，不需要把 $D$ 视作 $\xi$ 进完备。
+对 $x\in\ker j$，$j:C\to B_{\rm dR}^+$ 是第393章 canonical map，
+取 $x=s+pz$，$s\in D$。对每个 $n$，第393章 fil_dense 给
+$x=u_n+pz_n$、$u_n\in D\cap\xi^n A[1/p]$。
+模 $p$ 的完成反映 $D/pD\simeq C/pC$（由 $D$ 无 $p$ 扭及主理想完成）
+给 $s-u_n\in pD$。于是 $s\in pD$，故 $x=py$。
+$p$ 在 $B_{\rm dR}^+$ 可逆，$j(y)=0$；反复得
+$x\in\bigcap_k p^k C=0$。从而 $j$ 单射。
+这里 $D/pD\simeq C/pC$ 可直接证：
+对相容代表族中模 $p$ 为零的元，取第 $k+1$ 级代表 $p d_k$，
+消去 $p$ 得 $d_k$ 模 $p^k$ 相容，给 $C$ 中的商。
+同理 $C$ 无 $p$ 扭：若 $px=0$，第 $k+1$ 级代表被 $p^k$ 整除，
+故所有第 $k$ 级为0。
+保留真实 $\xi$ 生成元、除幂模型及 canonical 目标识别，
+但第393章所留核幂商完备与注入的代数部分在此已补齐。
+
+\chapter{Acris Frobenius 固定元的逐位下降}
+\label{ch:phi-fixed-398}
+固定 IwasawaDecomposition/AcrisFrobeniusFixedEqPadicInt.lean。
+设 $\varphi$ 是与 Witt Frobenius 相容的完成环自同态（这里只需环自映射），
+$\varphi(p)=p$。对 $a\in I$，$\varphi(a)=a^p+pb$ 于 $A$，
+而 $a^p/p=(p-1)!\gamma_p(a)\in D$，故 $\varphi(a)\in pD$。
+因此对 $n\ge1$，$\varphi(a^n/n!)\in pD$，
+因 $p^n/n!\in p\mathbb Z_p$（Legendre 公式 $v_p(n!)<n$）。
+由除幂生成、环运算及完成模 $p$，得
+$\varphi(C)\subset i(A)+pC$。
+若 $\varphi(x)=x$，写 $x=i(a)+py$，
+模 $pC$ 有 $i(a)^p=i(a)$。
+真实 $\theta$ 在 $D$ 上取整值（正阶除幂取零），
+且由 $D/pD\to C/pC$ 同构，
+$\theta(a)^p-\theta(a)\in p\mathcal O_{\mathbb C_p}$。
+将 $\theta(a)$ 约化模赋值极大理想，
+其剩余值满足 $T^p=T$，故属于 $\mathbb F_p$。
+选整数 $c\in[0,p-1]$ 使 $|\theta(a)-c|<1$，
+取 $N$ 足够大使 $(\theta(a)-c)^N\in p\mathcal O_{\mathbb C_p}$。
+由 theta 满射，选 $b\in A$ 使 $(a-c)^N-pb\in I$。
+其 $p$ 次幂在 $pD$，故 $\overline{i(a)-c}$ 在 $C/pC$ 幂零。
+同时该元满足 $z^p=z$，幂零性迫使 $z=0$
+（反复 $z=z^{p^k}$）。于是 $x\equiv c\bmod pC$。
+写 $x=c+px_1$，由无 $p$ 扭消去得 $\varphi(x_1)=x_1$。
+迭代取数位 $c_j$，得到 $x-\sum_{j<n}p^jc_j\in p^n C$。
+$\mathbb Z_p$ 中的级数极限 $z$ 通过自然环映射进入 $C$，
+由分离性 $x=z$。反向固定 $\mathbb Z_p$ 由整数稠密及
+环映射保持 $p$ 进同余得到。
+故在真实基础模型下
+\[
+ A_{\rm cris}^{\varphi=1}=\mathbb Z_p .
+\]
+注意 $C/pC$ 不是域，不能仅凭 $z^p=z$ 就断言来自 $\mathbb F_p$；
+先取 theta 残值再证差幂零，才是实际 fixed_mod 的关键。
+
+\chapter{全部 Frobenius theta 核与 $\mu$ 分解}
+\label{ch:mu-kernel-399}
+固定 IwasawaDecomposition/TeichmullerTiltMinusOneDvdOfThetaFrobeniusZero.lean、
+FrobeniusAcrisDecompositionMuPower.lean。
+令 $\varepsilon$ 是兼容本原 $p$ 幂单位根的 tilt，
+$\mu=[\varepsilon]-1$、$\xi=\mu/\varphi^{-1}(\mu)$，
+后一式由几何和的多项式恒等式在 $A$ 中成立。
+$\xi_n=\varphi^{-n}(\xi)$，$\mu_n=\varphi^{-n}(\mu)$，
+则 $\mu_n=\xi_n\mu_{n+1}$。
+设 $\theta(\varphi^n(a))=0$ 对所有 $n\ge0$。
+归纳得 $a=c_n b_n$、$\mu=c_n\mu_n$，
+$c_n=\prod_{i<n}\xi_i$。
+事实上 $m\ge n$ 时 $\theta(\varphi^m(c_n))=p^n\ne0$，
+因为每个几何和在 theta 下变成 $p$。
+故 $\theta(\varphi^n(b_n))=0$，真实核生成元给
+$\xi\mid\varphi^n(b_n)$，由 perfect Witt Frobenius 可逆性，
+$\xi_n\mid b_n$，完成归纳。
+模 $p$ 取第一 Witt 坐标，得
+$\bar a(\varepsilon-1)^{1/p^n}=(\varepsilon-1)\bar b_n$。
+由于 $0<|\varepsilon-1|_\flat<1$，
+推出 $|\bar a|\le|\varepsilon-1|^{1-1/p^n}$，
+令 $n\to\infty$ 得 $\varepsilon-1\mid\bar a$ 于 tilt 赋值环。
+取 $d$ 为商，写 $a=\mu[d]+pa_1$；
+$\theta\varphi^n(\mu)=0$、目标无 $p$ 扭，得
+$\theta\varphi^n(a_1)=0$。重复并取 $p$ 进极限得到
+\[
+ \bigcap_{n\ge0}\ker(\theta\circ\varphi^n)=\mu A .
+\]
+反向由 $\theta(\varepsilon^{p^n})=1$。
+保留真实 cyclotomic tilt 核、赋值及 Witt 完备模型。
+再证 Frobenius 像分解。几何和给
+$\varphi(\xi)=pc+\mu^{p-1}$，$c\in A$。
+实际源另构造 $w\in C$ 使 $pw=\mu^{p-1}$
+（本章保留 exists_teichmullerTiltMinusOne_pow_div_envelope 的存在输入，
+不可仅由 $\mu\in I$ 推出 $p-1$ 次幂已被 $p$ 整除）。
+于是 $\varphi(\gamma_n)=(p^n/n!)(c+w)^n\in A+wC$。
+由有限线性张成，$\varphi(s)\in A+wC$ 对 $s\in D$ 成立。
+取 $x=s+px'$，得 $\varphi(x)=a+wz+p\varphi(x')$。
+迭代两组系数，在 $A,C$ 中分别按 $p$ 进求和，余项趋0，
+得到 $\varphi(C)\subset A+wC$。
+这里没有预先假设 $A+wC$ 闭，故不发生闭性循环论证。
+这恢复源 PhiImage.approx 与 on_span 的实际内容。
+
+\chapter{Fontaine 基本正合性的核}
+\label{ch:fund-kernel-400}
+固定 IwasawaDecomposition/AcrisFrobeniusEigenFilEqQlMulTPow.lean、
+BcrisFrobeniusFixedFilZeroEqQp.lean。
+采用真实 $t=\mu u$、$u\in C^\times$、$\varphi(t)=pt$、
+$t$ 的 de Rham 像为 uniformizer；第399章 $pw=\mu^{p-1}$。
+设 $x\in C$、$\varphi(x)=p^{r+1}x$、$\theta j(x)=0$。
+由第399章写 $\varphi(x)=a+wz$。
+对每个 $n$，施 $\theta j\varphi^n$：
+$x$ 的 Frobenius 幂仍取零；由 $pw=\mu^{p-1}$ 及 $p$ 非零，
+$w$ 的 Frobenius 幂亦取零；因此
+$\theta\varphi^n(a)=0$，第399章给 $a=\mu b$。
+故
+\[
+ p^{r+2}x=t x',\qquad
+ x'=u^{-1}(pb+\mu^{p-2}z).
+\]
+施 $\varphi$ 再消去非零 $pt$，得 $\varphi(x')=p^r x'$。
+若 $j(x)\in\operatorname{Fil}^{r+1} B_{\rm dR}^+$，
+因 $p$ 单位、$j(t)$ 为 uniformizer，$j(x')\in\operatorname{Fil}^r$。
+归纳于 $r$，以第398章固定元结论为底，
+得到对 $x$ 满足 $\varphi(x)=p^r x$ 且 $j(x)\in\operatorname{Fil}^r$，
+存在 $k\ge0,z\in\mathbb Z_p$ 使 $p^kx=zt^r$。
+指数可取 $\sum_{i=1}^r(i+1)=r(r+3)/2$，
+因为每步从 $i$ 降到 $i-1$ 乘 $p^{i+1}$。
+真实 $B_{\rm cris}=C[1/t]$（$p$ 亦可逆）；
+对 $b\in B_{\rm cris}^{\varphi=1}$ 且其 de Rham 像在正环，
+写 $b=t^{-r}x$，$x\in C$。
+由嵌入及 $\varphi(t)=pt$，$x$ 为特征 $p^r$，
+且过滤至少 $r$。于是 $b=p^{-k}z$。
+反向 $\mathbb Q_p$ 固定且在正环，由真实系数相容得
+$B_{\rm cris}^{\varphi=1}\cap B_{\rm dR}^+=\mathbb Q_p$。
+这恢复 fundamental_exact 的数学证明；
+仍需第399章所留 $w$、真实 $t/\mu$ 单位及 period 局部化模型。
+不能将后者仅当作形式定义而跳过来源验收。
+
+\chapter{FundOnto：Frobenius 特征元的剩余提升与消极点}
+\label{ch:fund-onto-401}
+固定 InertiaEigenvalues/FundamentalMapSurjective.lean。
+在 $C$ 中给 $v=1+p^2 w$ 满足 $\varphi(v)=v^p$，
+定义 $W_n$ 使 $v^{p^n}=1+p^{n+2}W_n$。
+二项展开给 $W_{n+1}=W_n+p^{n+1}s_n$，
+因为高次项均被 $p^{2(n+2)}$ 整除；
+故 $W_n$ 收敛于 $y$。由 $\varphi$ 相容，
+$\varphi(W_n)=pW_{n+1}$，取极限得 $\varphi(y)=py$。
+若 $\Theta=\theta j:C\to\mathcal O_{\mathbb C_p}$，
+且 $\Theta(v)=(1+p^2 c)^{p^2}$，则
+$\Theta(W_3)=p^2 V$，$V\equiv c\bmod p$，
+由同一二项递推在目标环上应用5次并消去 $p^5$ 得到。
+故 $\Theta(y)\equiv p^2c\bmod p^3$。
+$\Theta$ 确实取整值：第393章 bdd 在固定精度1给
+$|\Theta(x)|\le p^N$ 对所有 $x$，应用于 $x^m$ 取 $m$ 次根
+并令 $m\to\infty$ 即 $\le1$。
+构造所需 $v$：由 untilt 满射取 $x^\flat$ 满足
+$(x^\flat)^\sharp=1+p^2c$，令 $X=[x^\flat]$。
+取 $a^\flat$ untilt 为 $c$，
+则 $k=X-1-p^2[a^\flat]\in I$。
+$k^p\in pD$，故模 $pC$ 有 $X^p=1$；
+再取 $p$ 次幂得 $v=X^{p^2}\equiv1\bmod p^2C$。
+它满足 $\varphi(v)=v^p$、指定的 theta。
+因此对每个 $c$ 有 $Y(c)$ 满足
+$\varphi(Y(c))=pY(c)$、$\Theta(Y(c))=p^2 c+p^3d(c)$。
+令 $c_0=c,c_{n+1}=-d(c_n)$，
+$S_n=\sum_{i<n}p^iY(c_i)$。
+则 $\varphi(S_n)=pS_n$，
+$\Theta(S_n)=p^2 c-p^{n+2}c_n$。
+完成取极限给 $\Theta(y)=p^2 c$，$\varphi(y)=py$。
+任意 $a\in\mathbb C_p$ 可取 $p^ka$ 整，乘 $p^{-k-2}$
+得到 $b\in B_{\rm cris}$，$\varphi(b)=pb$，
+其 de Rham 像 $b'$ 整且 theta 为 $a$。
+特别取 $o$ 为 theta 等于1的这种特征元。
+对 $z\in B_{\rm dR}^+$、$n\ge1$，
+用上述提升取 $b$ 使 $\theta(b')=\theta(z)$。
+则 $z-b'(o')^{n-1}\in tB_{\rm dR}^+$。
+因此 $zt^{-n}$ 模正环可由
+$b o^{n-1}t^{-n}\in B_{\rm cris}^{\varphi=1}$
+及极点阶数至多 $n-1$ 的余项表示。
+按 $n$ 归纳消去全部极点（$n=0$ 取0）。
+任意 $B_{\rm dR}$ 元均为此种有限极点元，由此满射
+\[
+ B_{\rm cris}^{\varphi=1}\longrightarrow
+ B_{\rm dR}/B_{\rm dR}^+ .
+\]
+与第400章合并得到标准短正合序列的条件式完整推导。
+不需要 $\varphi$ 在 $B_{\rm dR}$ 上有定义；
+所有 Frobenius 计算在 Acris/Bcris 进行，theta 仅用于剩余值。
+保留真实 untilt 满射、除幂与 de Rham DVR 模型和 $t$ 性质。
+
+\chapter{Bcris Galois 固定域的 Frobenius 周期及插值}
+\label{ch:cris-inv-402}
+固定 IwasawaDecomposition/GaloisInvariantsBcrisEqMaxUnramified.lean。
+设 $S=B_{\rm cris}^{G_K}$，真实 $\iota$ 嵌入 $B_{\rm dR}$，
+并与 Galois 相容。由第389--391章分级不变量：
+若 $b\in B_{\rm dR}^{G_K}$ 非零，其离散过滤阶 $m$
+的非零分级类固定，故 $m=0$。
+$\theta(b)\in K$，取 Galois 固定系数嵌入 $o(\theta(b))$，
+相减为正过滤阶固定元，必零。于是
+$B_{\rm dR}^{G_K}=o(K)$（保留真实系数嵌入与过滤识别）。
+$\varphi(S)\subset S$。若 $b\in S$，$\iota(b)=o(y)$，
+$y\in K$。其最小多项式 $P\in\mathbb Q_p[T]$ 在 $b$ 上消失，
+由 $\varphi$ 固定系数，对全部 $\varphi^n(b)$ 亦消失。
+在 $\iota$ 单射下，这些元只有有限种可能。
+$\varphi$ 在 $S$ 上单射：若 $\varphi(b)=0$，
+$P(0)=0$，$P$ 不可约，故 $P=T$、$b=0$；
+对差使用同一论证。因此重复值可消去迭代，得
+$\varphi^N(b)=b$，$N>0$。
+取 $\zeta$ 为 $p^N-1$ 阶本原单位根于最大未分歧域 $U$，
+其 Frobenius $\sigma$ 的轨道恰长 $N$：
+对 $0<i<N$，$0<p^i-1<p^N-1$，
+故 $\zeta^{p^i}\ne\zeta$；$N=1$ 情形自动成立。
+记 $u:U\to B_{\rm cris}$ 是真实嵌入，满足 $\varphi u=u\sigma$。
+对每个 $j\ge0$，
+$T_j=\sum_{i<N}u(\sigma^i(\zeta)^j)\varphi^i(b)$
+由循环置换固定于 $\varphi$；其 de Rham 像为代数系数的和，
+故在正环。第400章给 $T_j\in\mathbb Q_p$。
+取插值多项式 $L\in U[T]$，
+$L(\zeta)=1,L(\sigma^i\zeta)=0$（$1\le i<N$），
+将其系数与 $T_j$ 线性组合得 $b\in u(U)$。
+再由 $\iota(b)=o(y)$、系数嵌入单射得该未分歧元属于 $K$。
+故在上述比较输入下
+$B_{\rm cris}^{G_K}=u(K\cap U)$，反向由真实 Galois 相容。
+该证明无需依赖第394章 TensorInj；实际源码用周期及多项式插值。
+由此第395章引用的固定域入口已有明确重构。
+
+\chapter{惯性特征的有限性：一致逼近与部分迹收缩}
+\label{ch:inertia-char-403}
+固定 InertiaEigenvalues/NormSubLt.lean、NormPowIndexLeOfFixed.lean、
+NormGeomSumGaloisLe.lean、NormInertiaPowPrimePowSubLe.lean、
+NormInertiaPartialTraceGeometricLe.lean、CyclotomicAlgHomSubDvdOfXDvd.lean、
+TateEstimateGaloisEigenvectorCLTate.lean、TateCharacterFiniteOnInertiaOfEigenvector.lean。
+设 $\tau=p^{-1}$，$H$ 正规有限指数 $d\le p^m$，
+$\gamma$ 属惯性且 $\gamma^{p^n}\in H$。
+对 $H$ 固定的代数元 $x\ne0$，令 $z=\gamma x/x$。
+惯性在剩余域上恒等（由 prime-to-$p$ 根的 Teichmuller 提升），
+故 $\overline{\gamma^k x/x}=\bar z^k$。
+取 $k=p^n$ 得 $\bar z^{p^n}=1$，特征 $p$ 给 $\bar z=1$，
+因此 $|\gamma x-x|<|x|$。
+对 $H$ 固定且 $|v|<1$ 的代数元，
+其有限陪集共轭积在 $\mathbb Q_p$、范数为 $|v|^d<1$，
+故 $|v|^{p^m}\le |v|^d\le\tau$。
+应用于 $v=z-1$（正规性保证固定）得
+$|(\gamma-1)x|\le\tau^{1/p^m}|x|$。
+在 $H$ 固定加法群上，若 $|(\sigma-1)x|\le s|x|$，
+$0\le s\le1$，则 $D=\sigma-1$ 的 $j$ 次幂范数界为 $s^j$。
+几何和 $\sum_{i<p}\sigma^i=\sum_{j<p}\binom p{j+1}D^j$，
+故其范数界为 $\max(\tau,s^{p-1})$；
+再乘 $D$ 得 $\sigma^p-1$ 的界
+$s\max(\tau,s^{p-1})$。取初始 $s=\tau^{1/p^m}$，
+逐次得到 $|(\gamma^{p^j}-1)x|\le\tau^{1/p^{m-j}}|x|$
+对 $0\le j\le m$ 成立，因为中间 $s^p\ge\tau$。
+设 $\eta:G_{\mathbb Q_p}\to\mathbb Z_p^\times$，
+$y\ne0$ 且 $g(y)=\eta(g)y$。取统一 $N$ 使
+$\eta(g)^N\equiv1\bmod p^{k_0}$，利用有限单位群的阶。
+$k_0\ge2$ 取足够大使 $16\tau^{k_0}<1$。
+若惯性上某 $\gamma=\gamma_0^N$ 有 $u=\eta(\gamma)\ne1$，
+令 $k=v_p(u-1)\ge k_0$。
+设 $H_n=\ker(\eta\bmod p^{k+n})$，其指数不超过 $p^{k+n}$。
+二项式估计 $v_p(u^{p^n}-1)=k+n$（$k\ge2$ 亦覆盖 $p=2$），
+故 $\gamma^{p^n}\in H_n$，且生成 $H_n/H_{n+1}$：
+首个非零 $p$ 进系数给模 $p^{k+n+1}$ 的加法 $\mathbb F_p$ 生成元。
+令 $\rho=\tau^{1/p^{k+1}}<1$。
+在 $H_{n+1}$ 固定元上，$\sigma=\gamma^{p^n}$ 的移动界为 $\rho$，
+所以上述几何和界 $\max(\tau,\rho^{p-1})\le\rho$。
+该 $p$ 项和在 $H_n$ 固定，由 $\sigma^p\in H_{n+1}$、
+正规性及生成性。逐层分组，得到
+$|\sum_{i<p^n}\gamma^i x|\le\rho^n|x|$ 对 $H_n$ 固定的 $x$。
+由第389章统一 Ax 逼近（对 $\mathbb C_p$ 的非固定元，
+先以任意精度代数近似，使轨道移动界不增加），
+可取 $H_n$ 固定的代数 $z$，使 $|y-z|\le16\tau^{k+n}|y|$，
+因为 $H_n$ 对 $y$ 的移动界为 $\tau^{k+n}|y|$。
+设 $e=16\tau^{k+n}|y|$、$v=\gamma z-uz$，
+则 $v$ 固定于 $H_n$、$|v|\le e$。
+令 $M=p^n$，$\gamma^M z=z$，故
+$\sum_{i<M}\gamma^iv=(1-u)\sum_{i<M}\gamma^iz$。
+而 $(u^M-1)y=(u-1)\sum_{i<M}\gamma^i y$。
+相减结合超度量性及部分迹界得到
+\[
+ \tau^{k+n}|y|
+ \le\max(\tau^k,\rho^n)\,16\tau^{k+n}|y|.
+\]
+取 $n$ 使 $16\rho^n<1$，矛盾。
+故 $\eta(\gamma_0)^N=1$ 对所有惯性元，惯性像有限。
+此重构覆盖源码的关键估计；保留真实剩余域 Teichmuller 模型与
+惯性定义识别，不把任意 $p$ 进特征都当作有 $\mathbb C_p$ 特征向量。
+
+\chapter{未分歧 Witt period 单位与本轮依赖验收}
+\label{ch:unram-period-404}
+固定 InertiaEigenvalues/ExistsUnramifiedPeriodAinfUnit.lean。
+在 $W(\overline{\mathbb F}_p)$ 中给 $u\in\mathbb Z_p^\times$，
+构造单位 $w$ 满足 $\varphi(w)=uw$。
+模 $p$ 选 $\bar w\ne0$ 满足 $\bar w^{p-1}=\bar u$，
+由代数闭性存在。若 $w_n$ 已满足模 $p^n$ 方程，
+写 $\varphi(w_n)-u w_n=p^n a$，
+令 $w_{n+1}=w_n+p^n[b]$，
+则模 $p^{n+1}$ 的误差约化为 $\bar a+b^p-\bar u b$。
+选择该多项式根 $b$，完成逐次提升。
+$w_n$ 收敛于 $w$，模 $p$ 非零故为单位。
+经真实 $\overline{\mathbb F}_p\hookrightarrow\mathcal O_{\mathbb C_p^\flat}$
+的嵌入，得到 $w\in A_{\inf}^\times$。
+每个非零系数属于有限域、为 prime-to-$p$ 阶单位根；
+在实际 tilt 兼容根模型中，惯性固定这些根，
+算术 Frobenius 作用为 $p$ 次幂。
+因此 $\sigma_I(w)=w$、$\sigma_F(w)=\varphi(w)=uw$。
+$\mathbb Z_p$ 的两种自然环映射由模 $p^n$ 的整数近似
+和目标分离性相等，保证方程中的 $u$ 是真实标量。
+若 $g$ 任意，由 Galois 与 $\varphi$ 交换，
+$\varphi(gw/w)=gw/w$；perfect tilt 整域中 $z^p=z$
+的根只有 $\mathbb F_p$，Witt 坐标逐个固定，
+故 $gw/w\in W(\mathbb F_p)^\times=\mathbb Z_p^\times$。
+这补齐第395章的未分歧 period 单位构造和全群线特征机制。
+结合第403章有限惯性特征、第402章 Bcris 固定域及第395章，
+Regular 的稳定线单位性后段已有连贯纸面证明。
+本批另补齐核幂商完备、canonical Acris 注入、Acris Frobenius 固定元、
+全部 theta--Frobenius 核、基本正合序列核及满射、Bcris 固定域。
+仍需实际 Fontaine theta 核生成元、tilt 及 period 环局部化/过滤模型、
+$\mu^{p-1}/p$ 的除幂存在、$t/\mu$ 单位与 log 收敛、
+真实未分歧系数嵌入、principal unit 分解和 log_eq 的独立验收。
+第400章的显式依赖不能由第401章满射反推消除。
+固定源码均读到本轮相应的证明体或关键片段；
+GaloisInvariantsBcris 的实际路径是 IwasawaDecomposition 而非
+InertiaEigenvalues，后者404不计已读。
+权一几何、HTRichEx、严格 Siegel--Weil 局部首项、VWin 与
+最终公理传递仍未闭合。第211章等秩反例保留，未确认终端传递依赖。
+未执行独立 Lean kernel replay 或 XeLaTeX 全量编译；
+最终 GRH 尚未独立证明。

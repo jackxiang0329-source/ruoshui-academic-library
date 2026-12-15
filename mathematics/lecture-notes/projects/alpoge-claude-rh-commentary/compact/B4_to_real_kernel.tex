@@ -1,0 +1,76 @@
+\Page{实际 theta 核的标准局部数据}{III.5；形式化对应的局部定理}
+设 $p\ge5$ 为相关惰性素数，$d\ge2$ 为偶数，$K_0$ 为 $p$-进无分歧扩张的完备域，$\sigma$ 为其 Frobenius 提升。实际核的局部标准形由七组数据指定：高度二形式群律 $F$、双变量级数 $\beta_0$、轨道长度 $d$、偶奇对偶基 $\omega,\omega^*$、原始 $(p^d-1)$ 次单位根 $\zeta$，以及单位正规化常数 $e$。原始形式化代码把前六组数据记录为 $\operatorname{BeData}$，并令
+\[
+\beta=\operatorname{beOf}(p,d,\sigma,\beta_0,\omega,\omega^*,\zeta).
+\]
+其中 $\operatorname{beOf}$ 是先在无分歧域内形成 Frobenius 轨道平均 $\operatorname{beMean}$，再映入 $\mathbb C_p$ 的结果；它并非单纯对一个任意级数进行环面投影。
+
+\textbf{标准局部数据的条件。} \emph{(i)} $\sigma$ 保持赋值并满足 $\sigma(a)\equiv a^p\pmod p$；\emph{(ii)} $F$ 是与高度二对数相应的形式群律；\emph{(iii)} $\beta_0$ 满足一阶双扩张条件 $F1$；\emph{(iv)} $\beta_0$ 还满足形式乘法的 Frobenius 相容条件 $F2$；\emph{(v)} $\omega,\omega^*$ 满足整性、周期性及迹对偶条件；\emph{(vi)} $\zeta$ 具有指定阶。这些条件合称 $\operatorname{BeData}$；若存在上述数据表示 $\beta$，则记 $\operatorname{BeStd}(p,d,\beta)$。
+
+\textbf{定理（标准级数的局部整性）。} 若 $p\ge5$、$d\ge2$ 为偶数，且 $\operatorname{BeStd}(p,d,\beta)$ 成立，则
+\begin{equation}\tag{B*}
+ (B1)(\beta)\;\land\;(B2)(\beta)\;\land\;(B3)(\beta)\;\land\;(B4)(\beta).
+\end{equation}
+这里 (B4) 指两个复制变量差分指数在形式对数代入以后\emph{全部次数}的整性，不是任何有限截断结论。对应的形式化定理为 \texttt{bHyps\_of\_beStd}。
+
+\textbf{依赖的收缩。} 在证明 (B*) 的实现中，实际送入双扩张整性定理的条件为 $\sigma$ 的无分歧性、$F$ 的形式群律性质、$\beta_0$ 的 $F1$、偶奇基的周期整性，以及 $\zeta$ 的原始性。代码在此步没有调用 $F2$ 和迹对偶条件；它们仍可用于建立实际 theta 展开与其它局部事实。因此可把“证明 (B4)”与“构造满足全部 $\operatorname{BeData}$ 的真实局部数据”区分开来。
+
+\Page{双扩张同余与差分指数整性}{III.5；由局部双扩张输入推出 (B4)}
+取无分歧整环 $\mathcal O_0\subset K_0$，令 $\widetilde\beta=\operatorname{beMean}(p,d,\sigma,\beta_0,\omega,\omega^*,\zeta)$。记 $\Delta_1,\Delta_2$ 为偶、奇两族变量的加法差分，并置
+\[
+ D_i=(\Delta_i\widetilde\beta)\circ\operatorname{letterLog},\qquad i=1,2.
+\]
+定义形式同余 $f\sim g$ 为 $f-g$ 的常数项为零，且 $\exp(f-g)$ 系数全在 $\mathcal O_0$ 中。双扩张局部定理在适当的形式群及轨道数据下给出
+\begin{equation}\tag{Q1}
+ D_1\sim0,\qquad D_2\sim0.
+\end{equation}
+因此有
+\[
+ \exp D_i\in1+(\mathbf X)\mathcal O_0[[\mathbf X]],\qquad i=1,2.
+\]
+沿无分歧域的嵌入 $\iota:K_0\hookrightarrow\mathbb C_p$ 逐项映射，并运用复制变量与形式对数的代入恒等式，得到
+\begin{equation}\tag{Q2}
+ \iota_*(\exp D_i)=
+ \exp\bigl((\Delta_i\beta)\circ\operatorname{jetLogG}\bigr),
+ \qquad i=1,2.
+\end{equation}
+右端的常数项均为 $1$，系数均属于 $p$-进整数环。于是 (B4) 成立。此处从 (Q1) 到 (Q2) 及整性结论的步骤只涉及系数映射、指数级数与形式代入的交换；真正的算术输入是双扩张同余 (Q1)。
+
+\textbf{命题（形式对数代入并不自动保整）。} 设
+\[
+ L_s(X)=X_s+\frac{X_{s-2}^{p^2}}p+\sum_{h\ge2}\frac{X_{s-2h}^{p^{2h}}}{p^h}.
+\]
+尽管 $1+Z_s$ 具有整数系数，$1+L_s(X)$ 中 $X_{s-2}^{p^2}$ 的系数为 $p^{-1}$，故未必具有整数系数。\emph{证明。} 上述单项式不可能由 $h=0$ 或 $h\ge2$ 项贡献，系数恰为 $p^{-1}$。\hfill$\square$
+
+这一反例说明，证明未经形式对数代入的因子具有整数系数并不足够。式 (Q1) 的内容正是在\emph{指定的对数坐标代入以后}证明指数整性，它不能用形式群的一般整系数性质代替。
+
+\Page{从局部核到 Frobenius 轨道与实际映射}{III.5--III.6；标准基的整数性}
+实际 theta 核首先由复乘椭圆曲线的局部参数构造。原始形式化定理在局部几何条件 $\operatorname{HostAt}$、轨道条件 $\operatorname{OrbOK}$ 与指定的惰性或信号素数条件下，给出一个单位 $e\in\mathbb C_p$ 及一个 $\beta$，使
+\begin{equation}\tag{T1}
+ |e|_p=1,\qquad\operatorname{BeStd}(p,d,\beta),
+\end{equation}
+并使按实际整格的标准基计算的 theta 级数 $\Theta$ 满足
+\begin{equation}\tag{T2}
+ \Theta(eL)=U\cdot
+ \exp\!\left(-\sum_{r\in\mathcal R}\sum_{a,b}
+ \beta\bigl(L(X_{r,a,b})\bigr)\right),
+ \qquad U\in\mathcal O_{\mathbb C_p}[[\mathbf X]].
+\end{equation}
+式 (T2) 是局部展开的结构写法；各位置的变量需依轨道映射放入。原始代码用 \texttt{ThetaExpansionAllPlaces} 固定该等式，并用 \texttt{BeOK} 要求轨道代表 $r$ 都满足 (B1)--(B4)。由 (T1)、(B*) 可为每个轨道代表建立这些条件。构造标准基的对应引理进一步把局部结果放回真实映射链，而非抽象 jet 模型。
+
+形式化证明中有如下可定位的传递路径：
+\[
+\begin{gathered}
+ \text{复乘椭圆曲线局部数据}
+ \Longrightarrow \operatorname{BeStd}(p,d,\beta)
+ \Longrightarrow (B1)\text{--}(B4),\\
+ \text{标准基整数性}
+ \Longrightarrow\operatorname{ThetaExpansionAllPlaces}
+ \Longrightarrow\operatorname{BeOK},\\
+ \operatorname{BeOK}+\text{形状、半径及轨道条件}
+ \Longrightarrow\text{局部子式赋值下界}.
+\end{gathered}
+\]
+源代码依次使用标准基整数性、标准级数的 B 条件、惰性素数处核的容许性三项定理。其声明名称为\par\smallskip\noindent{\footnotesize\ttfamily normalisedFamily\_standardBases\_integrality; bHyps\_of\_beStd;}\par\noindent{\footnotesize\ttfamily admissibleKernelSeries\_inertPrimeNonConjugateFrob.}\par\smallskip 完整推导中须保持标准基、核单位、轨道代表及局部嵌入的一致性。
+
+\textbf{独立纸面证明所需的几何输入。} 以上将 (B4) 的核验压缩为：先从真实椭圆曲线证明 $F$、$\beta_0$、Frobenius 提升与偶奇基满足标准数据条件；再逐项证明 (Q1)，特别是双扩张同余对全部系数成立；最后通过标准基展开 (T2) 传到真实 theta 核。依赖链在形式化源码中有明确定理接口，而当前短篇讲义对这些深层几何定理采取引用方式。
