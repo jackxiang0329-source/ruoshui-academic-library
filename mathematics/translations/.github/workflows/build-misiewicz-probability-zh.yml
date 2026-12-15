@@ -1,0 +1,78 @@
+name: Misiewicz probability Chinese ElegantBook
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'books/misiewicz-probability-zh/**'
+      - '.github/workflows/build-misiewicz-probability-zh.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Rapid successive QA commits only need the newest PDF preview.
+concurrency:
+  group: misiewicz-probability-zh-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Identify assigned GitHub runner
+        run: |
+          echo "RUNNER_OS=$RUNNER_OS"
+          echo "RUNNER_NAME=$RUNNER_NAME"
+          echo "GITHUB_SHA=$GITHUB_SHA"
+          echo "GITHUB_RUN_ID=$GITHUB_RUN_ID"
+      - uses: actions/checkout@v4
+      - name: Check translation source structure (not a PDF build)
+        run: python3 books/misiewicz-probability-zh/tools/check_translation.py
+      - name: Check final-reading editorial language (not a PDF build)
+        run: python3 books/misiewicz-probability-zh/tools/check_publication_language.py
+      - name: XeLaTeX A4 official ElegantBook 4.7
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: books/misiewicz-probability-zh
+          latexmk_use_xelatex: true
+          extra_system_packages: 'fonts-noto-cjk fonts-liberation fonts-dejavu-core'
+          os: debian
+      - name: Verify actual PDF file exists after XeLaTeX
+        working-directory: books/misiewicz-probability-zh
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          pdf = Path("main.pdf")
+          if not pdf.is_file():
+              raise SystemExit("XeLaTeX returned, but main.pdf does not exist.")
+          data = pdf.read_bytes()
+          if not data.startswith(b"%PDF-") or b"%%EOF" not in data[-2048:]:
+              raise SystemExit("main.pdf lacks expected PDF header/trailer.")
+          if len(data) < 1024:
+              raise SystemExit("main.pdf is unexpectedly small.")
+          print(f"PDF file exists: {len(data)} bytes; SHA256={hashlib.sha256(data).hexdigest()}")
+          print("PDF byte checks are NOT page-by-page visual proofing.")
+          PY
+      - name: Upload private Chinese preview PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: misiewicz-probability-zh-preview
+          path: books/misiewicz-probability-zh/main.pdf
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload XeLaTeX diagnostics, even if compilation fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: misiewicz-probability-zh-tex-diagnostics
+          path: |
+            books/misiewicz-probability-zh/main.log
+            books/misiewicz-probability-zh/main.fls
+            books/misiewicz-probability-zh/main.fdb_latexmk
+            books/misiewicz-probability-zh/main.blg
+            books/misiewicz-probability-zh/main.ilg
+          retention-days: 14
+          if-no-files-found: warn

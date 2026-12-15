@@ -1,0 +1,2613 @@
+% 第二卷第183-208题：原始片段无删节合订；历史Git Blob SHA可追溯。
+% 原分段内部采用 \TapaCloseBox 保存装框边界，原书章节命令保持原位。
+% === MERGED SOURCE BEGIN: volume2-problems-183-195.tex | original git-blob 8203a5da3ca8e7d71395d53f51117785e7d2ce8e ===
+% 第二卷183—195题；原书PDF物理页189—201，第8/9轮中文初译。
+\tapaproblem{183（$\star\star$）}{与三条坐标轴相交的三角形薄板的最小面积}
+在三维空间中考虑顶点分别为
+$A=(x,0,0),B=(0,y,0),C=(0,0,z)$ 的三角形薄板，
+$x,y,z>0$，并要求薄板通过给定点
+$(a,b,c)$，其中 $a,b,c>0$。
+问是否存在面积最小的薄板；若存在，如何确定？
+考虑 $a=1,b=4,c=6$ 的例子。
+\tapashint 面积平方为
+\[
+ 4\mathcal A^2=x^2y^2+x^2z^2+y^2z^2,
+\]
+约束为 $a/x+b/y+c/z=1$，$x,y,z>0$。
+用约束最优化和 Lagrange 乘子讨论存在性、唯一性和构造。
+\tapasanswer 原书给出唯一最优构型。
+定义
+\[
+ \theta(t)=
+ \frac{a}{a+\sqrt{t+a^2}}+
+ \frac{b}{b+\sqrt{t+b^2}}+
+ \frac{c}{c+\sqrt{t+c^2}},\qquad t\ge0.
+\]
+它连续严格递减，且
+$\theta(0)=3/2$、$\lim_{t\to\infty}\theta(t)=0$，
+所以存在唯一 $t^*>0$ 使 $\theta(t^*)=1$。
+最小面积薄板的三个轴截距为
+\[
+ x^*=a+\sqrt{t^*+a^2},\quad
+ y^*=b+\sqrt{t^*+b^2},\quad
+ z^*=c+\sqrt{t^*+c^2}.
+\]
+\TapaCheckNote{编校说明：}公式已对照原PDF物理第189页图像复核。
+
+\par\noindent\TapaProofNote{译者补充的存在性、唯一性及数值复算。}
+令 $q_1=1/x$、$q_2=1/y$、$q_3=1/z$，
+则约束成为
+\[
+ q_i>0,\qquad aq_1+bq_2+cq_3=1.
+\]
+面积平方的四倍写为
+\[
+ \Psi(q)=
+ \frac1{q_1^2q_2^2}
+ +\frac1{q_1^2q_3^2}
+ +\frac1{q_2^2q_3^2}.
+\]
+对正变量，函数 $q_i^{-2}q_j^{-2}$
+是严格凸函数，因为它是严格凸函数
+$-2\log q_i-2\log q_j$ 经过严格递增的
+凸指数函数复合所得。
+三项之和在正正交象限严格凸。
+在约束单纯形靠近任一边界 $q_i=0$ 时，
+$\Psi(q)\to+\infty$；
+所以 $\Psi$ 在约束集内取得唯一极小点。
+
+对题设
+\[
+ \theta(t)=\sum_{i=1}^3
+       \frac{a_i}{a_i+\sqrt{a_i^2+t}},
+ \quad(a_1,a_2,a_3)=(a,b,c),
+\]
+有 $\theta(0)=3/2$、
+$\theta(+\infty)=0$，
+且每项在 $t\ge0$ 严格递减。
+故存在唯一 $t^*>0$ 满足
+$\theta(t^*)=1$。
+令
+$x_i=a_i+\sqrt{a_i^2+t^*}$，
+则
+$x_i^2-2a_ix_i=t^*$，
+且 $\sum_i a_i/x_i=1$。
+后一等式可重写为
+\[
+ t^*\sum_{i=1}^3x_i^{-2}=1.
+\]
+记 $P=(x_1x_2x_3)^2$、
+$S=\sum_i x_i^{-2}=1/t^*$，
+则在 $q_i=1/x_i$ 处
+\[
+ \frac{\partial\Psi}{\partial q_i}
+ =-2x_i^3\sum_{j\ne i}x_j^2
+ =-2PS\left(x_i-\frac{t^*}{x_i}\right)
+ =-4PS\,a_i.
+\]
+因此 $\nabla\Psi$ 与约束法向量
+$(a,b,c)$ 平行，符合唯一极小点的
+Lagrange 驻点条件；
+凸性保证该条件也充分。
+这验证了原书的精确构造，而不仅是数字代入。
+
+当 $(a,b,c)=(1,4,6)$ 时，
+独立数值求得
+\[
+ t^*\approx22.816611,\qquad
+ (x^*,y^*,z^*)\approx
+ (5.880226,\ 10.230298,\ 13.669199),
+\]
+相应最小面积约为
+$86.073573$（面积单位）。
+数值仅作为以上严格存在唯一性论证的核验，
+并非将浮点迭代误充为证明。
+
+
+\tapaproblem{184（$\star\star$）}{一种 Coulomb 型能量的最小化}
+在三维空间取 $N\ge3$ 个互异点。
+每三个点构成三角形，共形成
+$N(N-1)(N-2)/2$ 个角 $\theta_i$。
+考虑能量
+\[
+ E_N=-\frac14\left[\binom N2+F_N\right],
+ \qquad
+ F_N=\sum_{\text{所有这些角 }\theta_i}\cos\theta_i.
+\]
+原书说明问题可转化为优化 $F_N$。
+对 $N=3$ 和 $N=4$ 求最优点构型。
+\tapashint 当 $N=3$ 时研究
+$\cos\theta_1+\cos\theta_2+\cos\theta_3$
+在 $\theta_i\ge0$、
+$\theta_1+\theta_2+\theta_3=\pi$ 下的极值；
+也可考察 Lagrange 条件。
+\tapasanswer 原书给出 $N=3$ 的等边三角形和
+$N=4$ 的正四面体构型。
+\tapascomment 原书提及 $N\ge5$ 的一般情形尚未完全解决。
+\emph{原书的能量恒等式为}
+\[
+ E_N=-\frac14\left[\binom N2+F_N\right],
+\]
+负号和因子 $1/4$ 作用于\emph{整个方括号}。
+
+因为 $\binom N2$ 与点的位置无关，
+最小化正确的 $E_N$ 确实等价于\emph{最大化} $F_N$。
+
+\emph{三点情形的证明：}
+记三角形内角为 $A,B,C>0$，$A+B+C=\pi$，
+则
+\[
+ \cos A+\cos B+\cos C
+ =1+4\sin\frac A2\sin\frac B2\sin\frac C2.
+\]
+由于 $t\mapsto\log\sin t$ 在 $(0,\pi)$ 上严格凹，
+\[
+ \prod_{\theta\in\{A,B,C\}}\sin\frac\theta2
+ \le\left(\sin\frac{A+B+C}{6}\right)^3
+ =\frac18,
+\]
+等号当且仅当 $A=B=C=\pi/3$。
+故 $F_3\le3/2$，等边三角形使能量最小，
+与原书结论完全一致；
+相应最小能量为 $-\frac98$。
+
+\tapaproblem{185（$\star\star$）}{矩阵空间中的逼近问题}
+在 $M_n(\mathbb R)$ 上赋予 Frobenius 内积
+$\langle A,B\rangle=\operatorname{tr}(A^{\mathsf T}B)$，
+定义闭集 $S=\{M:\det M=1\}$。
+求 $S$ 中到零矩阵距离最近的全部矩阵，即
+\[
+ \min_{\det M=1}\|M\|_F.
+\]
+\tapashint 把目标写为 $\frac12\|M\|_F^2$，
+以 $\det M=1$ 为约束；先说明最优解存在，
+再运用 Lagrange 必要条件。
+\tapasanswer 全部解是行列式为 $1$ 的实正交矩阵
+（即 $SO(n)$），最小距离为 $\sqrt n$。
+
+\tapasanswer
+\TapaProofNote{译者补充的奇异值证明。}
+若 $\det M=1$，则 $M$ 可逆，
+其奇异值 $\sigma_i>0$ 满足
+$\prod_{i=1}^n\sigma_i=|\det M|=1$。
+由算术—几何平均不等式，
+\[
+ \|M\|_F^2=\sum_{i=1}^n\sigma_i^2
+ \ge n\left(\prod_{i=1}^n\sigma_i^2\right)^{1/n}
+ =n.
+\]
+等号当且仅当所有 $\sigma_i=1$，
+等价于 $M^{\mathsf T}M=I$。
+再结合 $\det M=1$，
+全部取到最小距离 $\sqrt n$ 的矩阵
+恰为 $SO(n)$。
+这同时证明存在性、全部极小点的刻画，
+无需只用必要的 Lagrange 条件便声称得到全部解。
+
+
+\tapaproblem{186（$\star\star$）}{单位球面上的乘积极大问题}
+(1) 在 $\sum_{i=1}^n x_i^2=1$ 下求
+$\max\prod_{i=1}^n x_i^2$。
+(2) 推出对任意 $x\in\mathbb R^n$，
+\[
+ \left|\prod_{i=1}^n x_i\right|
+ \le\left(\frac{\|x\|}{\sqrt n}\right)^n.
+\]
+\tapashint 可使用 Lagrange 乘子条件或算术—几何平均不等式。
+\tapasanswer (1) 最大值为 $n^{-n}$，
+在 $|x_1|=\cdots=|x_n|=1/\sqrt n$ 达到。
+
+\tapaproblem{187（$\star\star$）}{静电能量极小化}
+设 $n\ge2$，$O=\{x\in\mathbb R^n:x_i\ne x_j\ (i\ne j)\}$，
+\[
+ f(x)=\sum_{i=1}^n x_i^2-
+ \sum_{1\le i<j\le n}\log|x_i-x_j|.
+\]
+(1) 证明 $f$ 在 $O$ 上有极小点。
+若最优点为 $(a_1,\ldots,a_n)$，置
+$H(t)=\prod_{i=1}^n(t-a_i)$。
+(i) 证明 $H''(a_k)-4a_kH'(a_k)=0$；
+(ii) 推出
+\[
+ H''(t)-4tH'(t)=-4nH(t);
+\]
+(iii) 据此描述计算全部极小点和最优值的过程。
+(2) 对 $n=2$ 和 $n=3$ 显式求解。
+\tapashint 对
+$H(t)=(t-a_k)Q_k(t)$ 求导，
+将极小点的梯度条件代入。
+$H''-4tH'$ 与 $H$ 同次数并有 $n$ 个共同互异根。
+\tapasanswer 原书建议先代入首一多项式
+$H(t)=t^n+c_{n-1}t^{n-1}+\cdots+c_0$
+求系数，再求根并取全部坐标排列。
+$n=2$ 时两极小点为
+$(1/2,-1/2)$ 及其置换，最小能量为 $1/2$。
+\tapascomment 极小点与 Hermite 多项式的根有联系。
+
+\par\noindent\tapasanswer
+\TapaProofNote{译者补充的存在性、全部极小点与三点计算。}
+对于任意固定的分量严格排序区域，
+$f$ 在其中连续，且
+\[
+ f(x)\ge\|x\|^2-\binom n2\log(2\|x\|)
+ \quad(\|x\|\ge1).
+\]
+当 $\|x\|\to\infty$，右侧趋于无穷；
+当任意 $x_i-x_j\to0$ 且各分量有界时，
+相应的 $-\log|x_i-x_j|$ 趋于无穷。
+故在每个非空排序区域内，$f$ 都有极小点。
+在这些区域中，
+\[
+ \nabla^2 f(x)=
+ 2I_n+\sum_{i<j}
+   \frac{(e_i-e_j)(e_i-e_j)^{\mathsf T}}
+        {(x_i-x_j)^2}\succ0;
+\]
+所以各区域的极小点唯一，
+全部区域互为排列，总共有 $n!$ 个极小点。
+
+驻点满足
+$2a_k-\sum_{j\ne k}(a_k-a_j)^{-1}=0$。
+对
+$H(t)=\prod_j(t-a_j)$，
+因
+\[
+ \frac{H''(a_k)}{H'(a_k)}
+ =2\sum_{j\ne k}\frac1{a_k-a_j}=4a_k,
+\]
+可知 $H''-4tH'$ 在每个 $a_k$ 处为零。
+比较最高次项得到
+\[
+ H''-4tH'+4nH=0.
+\]
+这给出可逐项解出的首一多项式递推。
+
+当 $n=2$ 时，
+$H(t)=t^2-\frac14$，
+两极小点为 $(\pm\frac12,\mp\frac12)$，
+最小能量为 $\frac12$。
+
+\TapaOriginalNote{原书第(2)问遗漏的三点答案现已补齐：}
+当 $n=3$ 时，
+$H(t)=t^3-\frac34t$，
+所以全部六个极小点
+是
+\[
+ \left(-\frac{\sqrt3}{2},\,0,\,
+             \frac{\sqrt3}{2}\right)
+\]
+的六个排列。
+三个两两距离之积为 $3\sqrt3/4$，
+平方和为 $3/2$，故最小能量是
+\[
+ \boxed{\displaystyle
+ \min_O f=\frac32-\log\frac{3\sqrt3}{4}
+ \approx1.238376}.
+\]
+这里的根与最小值已同原书PDF物理第193页
+逐式核对，排除了根号横线带来的文本提取歧义。
+
+
+\tapaproblem{188（$\star\star$）}{二次规划的全局极小点判据}
+设实对称矩阵 $A_0,A_1$、向量 $b_0,b_1$
+及标量 $c_0,c_1$，考虑
+\[
+ \min f(x)=\frac12x^{\mathsf T}A_0x+b_0^{\mathsf T}x+c_0
+ \quad\text{使}\quad
+ h(x)=\frac12x^{\mathsf T}A_1x+b_1^{\mathsf T}x+c_1=0.
+\]
+不要求目标凸，约束集可不连通。
+原书印刷页还明确要求 $A_1\ne0$，
+并存在 $u,v\in\mathbb R^n$，
+使 $h(u)>0$、$h(v)<0$；
+这两类非退化假设是第(1)问全局判据的前提。
+(1) 证明可行点 $x$ 是全局极小点当且仅当
+存在 $\lambda\in\mathbb R$，使
+\[
+ (A_0+\lambda A_1)x+b_0+\lambda b_1=0,\qquad
+ A_0+\lambda A_1\succeq0.
+\]
+(2) 在双曲线 $x_1^2-x_2^2=4$ 上，
+求距 $(1,0)$ 最近的点。
+\tapashint 对二次型使用精确二阶 Taylor 展开；
+非凸约束问题需要检查 S-引理式的充分必要条件。
+\TapaOriginalNote{原书印字与前提的边界：}
+PDF物理第193页确实印有 $A_1\ne0$，
+此前文本提取漏识不等号，不是原著排错。
+但原书把这一条件称为
+“without loss of generality”（不失一般性），
+这句话不能视为可以删去该假设；
+本题末尾给出反例。
+
+\textbf{第(1)问的全局判据。}
+固定可行点 $\bar x$，
+设 $q(x)=f(x)-f(\bar x)$。
+若 $\bar x$ 为等式约束下的全局极小点，
+则
+\[
+ h(x)=0\quad\Longrightarrow\quad q(x)\ge0.
+ \tag{188.1}
+\]
+应用\emph{等式型 S-引理}：
+若二次函数 $h$ 同时取严格正值和负值，
+且其二次项矩阵 $A_1\ne0$，
+则对于任意二次函数 $q$，
+(188.1) 蕴含存在 $\lambda\in\mathbb R$ 使
+\[
+ q(x)+\lambda h(x)\ge0
+ \qquad(\forall x\in\mathbb R^n).
+ \tag{188.2}
+\]
+这里使用的是允许\emph{实值乘子}的
+二次\emph{等式约束}精确 S-引理，
+不可与仅有一侧不等式约束的常规 S-引理混淆。
+其完整一般性、例外类别已有正式证明，参见
+Y.~Xia、S.~Wang 与 R.-L.~Sheu，
+\emph{S-Lemma with Equality and Its Applications}，
+\emph{Mathematical Programming}
+\textbf{156} (2016), 513--547，
+DOI: \texttt{10.1007/s10107-015-0907-0}。
+此处\emph{明确引用}这条非平凡定理，
+并未把它的证明冒称为原书提供的初等展开。
+
+令 $L(x)=f(x)+\lambda h(x)$。
+由于 $h(\bar x)=0$、
+$q(\bar x)=0$，
+由(188.2)得 $L(x)\ge L(\bar x)$
+对所有 $x$ 成立。
+无约束二次函数在 $\bar x$ 达到全局极小，
+由精确 Taylor 展开
+\[
+ \begin{aligned}
+ L(\bar x+d)-L(\bar x)
+  ={}&\langle(A_0+\lambda A_1)\bar x
+                   +b_0+\lambda b_1,d\rangle\\
+    &+\frac12d^{\mathsf T}(A_0+\lambda A_1)d
+ \end{aligned}
+\]
+可知对每个 $d$ 该式非负。
+分别比较微小的正负 $d$，
+得到线性项为零；
+再用任意 $d$ 的二次项，得到
+$A_0+\lambda A_1\succeq0$。
+这证明了\emph{必要性}。
+
+反之，如果可行点 $\bar x$
+满足题列的驻点等式与
+$A_0+\lambda A_1\succeq0$，
+则上面的精确展开非负，
+所以 $L(x)\ge L(\bar x)$。
+对所有满足 $h(x)=0$ 的可行点，
+由 $h(\bar x)=0$ 得
+$f(x)\ge f(\bar x)$。
+这证明了\emph{充分性}。
+
+\textbf{不能去掉 $A_1\ne0$：独立反例。}
+在 $\mathbb R^2$ 中取
+\[
+ h(x_1,x_2)=x_1,\qquad f(x_1,x_2)=x_1x_2.
+\]
+$h$ 既取正值又取负值，但 $A_1=0$。
+在等式可行集 $x_1=0$ 上
+$f\equiv0$，故任意可行点都是全局极小点。
+然而不论 $\lambda\in\mathbb R$ 如何选，
+\[
+ \nabla^2(f+\lambda h)=
+ \begin{pmatrix}0&1\\1&0\end{pmatrix},
+\]
+其特征值为 $1$ 与 $-1$，
+永不半正定。
+因而若允许 $A_1=0$，
+原书第(1)问的\emph{必要性不成立}。
+这验证了 $A_1\ne0$ 的实质必要性，
+并指出原书把它称作“无损假设”
+这一措辞的数学缺陷。
+
+\tapasanswer 第(2)问取平方距离
+\[
+ f(x_1,x_2)=(x_1-1)^2+x_2^2,\qquad
+ h(x_1,x_2)=x_1^2-x_2^2-4.
+\]
+约束迫使 $|x_1|\ge2$，从而
+\[
+ f(x_1,x_2)\ge(x_1-1)^2
+ \ge1,
+\]
+且取等号必须 $x_1=2,x_2=0$。
+故\textbf{唯一最近点是 $(2,0)$}，距离为 $1$。
+原书也列出两个 Lagrange 驻点及乘子：
+\[
+ (2,0),\ \lambda=-\tfrac12;\qquad
+ (-2,0),\ \lambda=-\tfrac32.
+\]
+沿用这两个未带 $\tfrac12$ 的二次表达式，
+Hessian 组合分别为
+\[
+ \nabla^2(f+\lambda h)=
+ \begin{cases}
+ \operatorname{diag}(1,3),&\lambda=-\frac12,\\
+ \operatorname{diag}(-1,5),&\lambda=-\frac32.
+ \end{cases}
+\]
+因此半正定检验仅在 $(2,0)$ 处通过，
+与直接的全局距离比较一致。
+\emph{验算说明：}第(2)问的数值、乘子和
+Hessian 已分别由符号计算独立复核；
+第(1)问的充要性已由
+明确引用的已发表等式型 S-引理推出，
+并以 $A_1=0$ 反例独立验证其关键假设。
+等式型 S-引理本身的通用证明属于引用定理，
+不能误称为本节自行给出的初等证明。
+\tapascomment 原书还指出：此类模型包括“给定点到二次曲面
+的最短距离”问题。带两个以上二次等式约束时，
+不应期待将同一个半正定 Lagrange 判据无条件推广；
+若唯一约束不再是二次函数，原书同样不主张此种刻画。
+
+\tapaproblem{189（$\star\star$）}{一个积分与一个特殊级数}
+对 $x>0$ 定义 $x^x$，规定 $0^0=1$，
+并令 $0\log0=0$。证明著名的等式
+\[
+ \int_0^1 x^{-x}\,\mathrm dx=
+ \sum_{n=1}^\infty\frac1{n^n}.
+\]
+可依次完成：
+(i) 将 $x^{-x}=e^{-x\log x}$ 展开为幂级数并交换求和与积分；
+(ii) 证明
+$I(p,q)=\int_0^1x^p(\log x)^q\,\mathrm dx$
+对正整数 $p,q$ 收敛；
+(iii) 用分部积分计算 $I(p,q)$；
+(iv) 得出结论。
+\tapasanswer 可由
+$\int_0^1x^n(-\log x)^n\,\mathrm dx
+=n!/(n+1)^{n+1}$，
+故积分等于
+$\sum_{n=0}^\infty(n+1)^{-(n+1)}$。
+
+\tapascomment 原书还以相同方法给出对应的交错级数公式
+\[
+ \int_0^1x^x\,\mathrm dx=
+ -\sum_{n=1}^{\infty}\frac{(-1)^n}{n^n}
+ =\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n^n}.
+\]
+这是因为对 $x\in[0,1]$，
+$0\le -x\log x\le1/e$，故
+$e^{x\log x}$ 的指数幂级数在该区间一致收敛，
+可以逐项积分，并使用
+\[
+ \int_0^1x^k(\log x)^k\,\mathrm dx
+ =\frac{(-1)^k k!}{(k+1)^{k+1}}
+ \qquad(k\ge0).
+\]
+此前译稿遗漏原书这条对应公式；此处按原书评论补回。
+
+\TapaCloseBox
+\chapter{三星题}\label{chap:volume-two-three-stars}
+
+\tapaproblem{190（$\star\star\star$）}{连续线性算子族及其点态像}
+设 $E,F$ 为 Banach 空间，
+$\mathcal A\subset\mathcal L(E,F)$ 可数。
+若 $B\in\mathcal L(E,F)$ 满足
+\[
+ Bx\in\{Ax:A\in\mathcal A\}\quad(\forall x\in E),
+\]
+证明 $B\in\mathcal A$。
+\tapashint 使用 Baire 范畴定理：
+Banach 空间若被可数个闭集覆盖，
+则某个闭集有非空内部。
+\tapasanswer 每个 $A_i\in\mathcal A$ 给出
+闭线性子空间 $\ker(B-A_i)$，其并为 $E$；
+Baire 定理使某一核有内点，因而等于 $E$，
+所以 $B=A_i$。
+\tapascomment 对不可数的算子族，即使有限维也未必成立。
+原书提及第一卷第323题。
+
+\tapaproblem{191（$\star\star\star$）}{指数函数与余弦函数的奇特刻画}
+仅考虑 $C^\infty$ 实函数 $f:\mathbb R\to\mathbb R$。
+(1) 证明满足
+\[
+ f^{(n)}(x)\ge0\quad(\forall x,n\ge0),\qquad
+ f(0)=f'(0)=f''(0)=1
+\]
+的唯一函数为 $f(x)=e^x$。
+(2) 证明满足
+\[
+ |f^{(n)}(x)|\le1\quad(\forall x,n\ge0),\qquad
+ f(0)=1,\quad f''(0)=-1
+\]
+的唯一函数为 $f(x)=\cos x$。
+\tapascomment 原书将指数函数与余弦函数的上述
+独特刻画分别归功于 S.~Bernstein（1928年）
+及 H.~Delange（1967年）。
+原作者随后还给出同一方向的正弦函数刻画：
+在所有 $C^\infty$ 实函数中，
+\[
+ |f^{(n)}(x)|\le1
+ \quad(x\in\mathbb R,\ n=0,1,2,\ldots),
+ \qquad f'(0)=1
+\]
+这两个条件唯一决定 $f(x)=\sin x$。
+\emph{此处不对 $f(0)$ 另作要求。}
+译前版本中的“第264题”不是原书此处的
+交叉题号，已对照英文第二卷物理第197页纠正。
+
+\tapaproblem{192（$\star\star\star$）}{双随机矩阵构成的凸多面体}
+设
+\[
+ V_n=\left\{M=(m_{ij})\in M_n(\mathbb R):
+ \sum_jm_{ij}=1\ (\forall i),\
+ \sum_im_{ij}=1\ (\forall j)\right\},\quad
+ \Sigma_n=\{M\in V_n:m_{ij}\ge0\}.
+\]
+(1) 证明 $\Sigma_n$ 的仿射包为 $V_n$，
+且其仿射维数为 $(n-1)^2$。
+(2) 令 $J_n=\frac1n\mathbf1\mathbf1^{\mathsf T}$，
+证明 $J_n$ 是 $\Sigma_n$ 的相对内点，
+并满足 $J_nM=MJ_n=J_n$（$M\in\Sigma_n$）。
+(3) 在 Frobenius 内积下，记
+$e=(1,\ldots,1)^{\mathsf T}$，
+求 $V_n$ 的方向空间的正交补：
+\[
+ \{ue^{\mathsf T}+ev^{\mathsf T}:u,v\in\mathbb R^n\}.
+\]
+(4) 令 $K_n=I_n-J_n$，证明
+\[
+ p_{V_n}(M)=J_n+K_nMK_n.
+\]
+\tapascomment 可先投影到仿射空间 $V_n$，
+再在该空间内部将结果投影到 $\Sigma_n$。
+\TapaCheckNote{编校说明：}原印第(3)问把仿射空间直接记为
+$V_n^\perp$，需理解为其方向子空间的正交补；
+否则仿射空间本身并非线性空间。
+
+\tapasanswer
+% --- BEGIN EMBEDDED SOURCE volume2-supplement-192.tex ---
+% Legacy Git blob SHA: 4a1b73b12e5ce99d277d31d7063a30722d2500b6
+% 原版第二卷第192题，物理第198页；译者补证，非作者原书答案。
+\par\smallskip\noindent\TapaProofNote{译者独立证明与原印校勘（非原书答案）。}
+记 $e=(1,\ldots,1)^{\mathsf T}$，
+$J=\frac1n ee^{\mathsf T}$、$K=I-J$，并令
+\[
+ T=\{X\in M_n(\mathbb R):Xe=0,\ X^{\mathsf T}e=0\}.
+\]
+则 $V_n=J+T$，$T$ 是 $V_n$ 的方向空间。
+
+\textbf{第(1)问。} 任意指定矩阵的左上角
+$(n-1)\times(n-1)$ 块，其余元素先由各行和为 $1$，
+再由各列和为 $1$ 唯一确定。
+最后一格的行列约束由于总行和、总列和均为 $n$ 自动相容。
+故 $\dim V_n=\dim T=(n-1)^2$。
+$J$ 的每项等于 $1/n>0$；
+若 $X\in T$ 足够接近零，则 $J+X$ 每项仍正，
+说明 $J$ 是 $\Sigma_n$ 相对于 $V_n$ 的内点，
+并推出 $\operatorname{aff}(\Sigma_n)=V_n$。
+
+\textbf{第(2)问。} 对 $M\in V_n$，
+$Me=e$ 且 $e^{\mathsf T}M=e^{\mathsf T}$。
+直接相乘得到
+$JM=\frac1n ee^{\mathsf T}M=J$、
+$MJ=\frac1n Mee^{\mathsf T}=J$。
+
+\textbf{第(3)问。} $T$ 的 $2n$ 个行列和条件
+有且仅有一条线性冗余，故
+$\dim T^\perp=2n-1$。
+对 $X\in T$，有
+\[
+ \langle ue^{\mathsf T}+ev^{\mathsf T},X\rangle_{\mathrm F}
+ =u^{\mathsf T}Xe+v^{\mathsf T}X^{\mathsf T}e=0.
+\]
+线性映射 $(u,v)\mapsto ue^{\mathsf T}+ev^{\mathsf T}$
+的核恰为
+$\{(ce,-ce):c\in\mathbb R\}$，
+其像维数为 $2n-1$，因此
+\[
+ T^\perp=\{ue^{\mathsf T}+ev^{\mathsf T}:u,v\in\mathbb R^n\}.
+\]
+
+\textbf{第(4)问。} 令 $P=J+KMK$。
+由 $Ke=0$、$K^2=K=K^{\mathsf T}$，
+有 $Pe=e$、$P^{\mathsf T}e=e$，故 $P\in V_n$。
+对每个 $X\in T$ 有 $KXK=X$，
+因此
+\[
+ \langle M-P,X\rangle_{\mathrm F}
+ =\langle M-KMK-J,X\rangle_{\mathrm F}=0.
+\]
+所以 $M-P\in T^\perp$，
+$P$ 就是 $M$ 到仿射空间 $V_n$ 的正交投影。
+
+\TapaOriginalNote{原印校勘。} 原版物理第198页第(2)问
+将 $J_n$ 写为 $V_n$ 的相对内点。
+严格的非平凡陈述应为
+$J_n\in\operatorname{relint}_{V_n}(\Sigma_n)$：
+若直接说 $J_n$ 在 $V_n$ 的相对内部，
+则整个 $V_n$ 本就属于自身的相对内部，
+失去原题需要表达的双随机矩阵非负约束信息。
+第(3)问所记 $V_n^\perp$
+严格说也应是仿射空间方向子空间
+$T=V_n-J_n$ 的正交补；不能把 $V_n$ 本身
+未经平移就当成线性空间。
+% --- END EMBEDDED SOURCE volume2-supplement-192.tex ---
+
+\tapaproblem{193（$\star\star\star$）}{双随机矩阵多面体的顶点}
+设
+$P=\{x\in\mathbb R^n:Ax=b,\ x\ge0\}$，
+$A$ 为 $m\times n$ 矩阵。
+(1) 对 $0\ne x=(\xi_1,\ldots,\xi_n)\in P$，
+证明 $x$ 是顶点当且仅当
+$A$ 中所有与 $\xi_i>0$ 对应的列向量线性无关。
+(2) 推出 Birkhoff 定理：
+$n\times n$ 双随机矩阵集合 $\Sigma_n$ 的极点
+恰好是全部置换矩阵。
+\tapashint 把 $\Sigma_n$ 看作
+$\mathbb R^{n^2}$ 内满足线性等式与非负条件的多面体。
+\tapascomment 若可逆方阵 $A$ 及 $A^{-1}$ 的所有元素
+均是非负整数，则 $A$ 必为置换矩阵。
+
+\tapasanswer
+% --- BEGIN EMBEDDED SOURCE volume2-supplement-193.tex ---
+% Legacy Git blob SHA: b95358ccb55fbd4f30ded2ad82e1a778e0adb6ba
+% 原版第二卷第193题（物理第198—199页），译者独立证明。
+% 原书只有题设、提示、评注，不提供完整原作者答案。
+\par\smallskip\noindent\TapaProofNote{译者独立证明（非原书答案）。}
+
+\textbf{第(1)问：顶点与正支撑列的线性无关性。}
+记 $I=\{i:\xi_i>0\}$。
+若 $(A_i)_{i\in I}$ 线性相关，
+则存在不全为零且仅在 $I$ 上有非零坐标的向量
+$v$，满足 $Av=0$。
+取充分小的 $\varepsilon>0$，
+使 $x+\varepsilon v$ 与 $x-\varepsilon v$
+逐坐标非负；二者均满足 $Ay=b$，
+属于 $P$，且
+\[
+ x=\tfrac12(x+\varepsilon v)+
+   \tfrac12(x-\varepsilon v).
+\]
+由于两端不同，$x$ 不是顶点。
+
+反之，若 $(A_i)_{i\in I}$ 线性无关，
+且 $x=\tfrac12(y+z)$，
+其中 $y,z\in P$，
+则当 $\xi_i=0$ 时，
+因 $y_i,z_i\ge0$，必有 $y_i=z_i=0$。
+故 $y-z$ 仅在 $I$ 上可能非零，
+又因 $A(y-z)=0$，
+线性无关性迫使 $y=z$。
+因此 $x$ 为顶点。
+以上证明也适用于 $x=0$；
+原书题设只要求对非零 $x$ 证明。
+
+\textbf{第(2)问：Birkhoff 顶点定理。}
+将 $n\times n$ 矩阵 $M=(m_{ij})$
+按格点顺序写成 $\mathbb R^{n^2}$ 的向量。
+矩阵属于 $\Sigma_n$ 当且仅当
+$m_{ij}\ge0$，且每行、每列的和都等于 $1$。
+对应线性等式约束的第 $(i,j)$ 列向量
+可写为
+\[
+ a_{ij}=(e_i,e_j)\in\mathbb R^n\oplus\mathbb R^n.
+\]
+于是可应用第(1)问的顶点判据。
+
+给每一非零元素 $m_{ij}>0$
+画一条连接第 $i$ 个行顶点与第 $j$ 个列顶点的边，
+得到一个有限二部图。
+每个图顶点所邻接边的权重和等于 $1$，
+所以每个图顶点至少连接一条正权边。
+
+若此图含一个长度为 $2r$ 的偶环，
+沿环交替在边上取 $+1,-1$，
+其他边取 $0$，
+可得到一个非零系数族 $(c_{ij})$，
+满足每个行顶点和列顶点的系数和均为零，
+亦即
+\[
+ \sum_{m_{ij}>0}c_{ij}a_{ij}=0.
+\]
+因此相应的正支撑列线性相关，
+由第(1)问，$M$ 不是顶点。
+
+若该二部图不含环，则它是森林，
+每个有限非空树分量都有度数为 $1$ 的顶点。
+这条唯一相邻边的权重必须为 $1$；
+其另一端由于所有相邻边权重非负且总和为 $1$，
+便不可能再连另一条正权边。
+所以这一连通分量恰好是一条孤立的边。
+逐分量可知每个行、列顶点都恰有一条权重为 $1$
+的边，即 $M$ 是置换矩阵。
+
+反过来，置换矩阵的正支撑恰由
+$n$ 条互不共用行或列顶点的边组成，
+其对应的列向量 $(e_i,e_j)$ 线性无关，
+所以由第(1)问它确为 $\Sigma_n$ 的顶点。
+综上，
+\[
+ \operatorname{ext}(\Sigma_n)
+ =\{\text{全部 $n$ 阶置换矩阵}\}.
+\]
+
+\medskip
+\noindent\TapaProofNote{原书评注的补证：非负整数逆矩阵。}
+设 $A$ 及其逆矩阵 $B=A^{-1}$ 的元素
+均为非负整数。由 $AB=I$，固定第 $i$ 行可知
+\[
+ \sum_k a_{ik}b_{ki}=1.
+\]
+各项是非负整数，故恰有一个指标 $k$ 满足
+$a_{ik}b_{ki}=1$，
+从而 $a_{ik}=b_{ki}=1$。
+若该行还在另一列 $l\ne k$ 有 $a_{il}>0$，
+则对每个 $j\ne i$，
+\[
+ 0=(AB)_{ij}\ge a_{il}b_{lj}
+ \quad\Longrightarrow\quad b_{lj}=0.
+\]
+因此 $B$ 的第 $l$ 行至多在第 $i$ 列非零，
+而第 $k$ 行因 $b_{ki}=1$、
+其余列为零，也只在第 $i$ 列非零。
+两行线性相关，矛盾于 $B$ 可逆。
+所以 $A$ 每行恰有一个 $1$，其余为零；
+再由 $A$ 可逆，这些 $1$ 所处列互不重复，
+$A$ 必为置换矩阵。
+% --- END EMBEDDED SOURCE volume2-supplement-193.tex ---
+
+\tapaproblem{194（$\star\star\star$）}{凸多边形距离函数诱导的积分}
+设 $C\subset\mathbb R^2$ 为紧凸多边形，
+$d_C(x,y)$ 是到 $C$ 的欧几里得距离。
+求
+\begin{equation}
+ I=\int_{\mathbb R^2}e^{-d_C(x,y)}\,\mathrm dx\,\mathrm dy.
+ \tag{1}
+\end{equation}
+\tapashint 分三类积分区域：
+点在 $C$ 内、投影落于 $C$ 顶点、
+投影落于 $C$ 边的内部。
+计算将用到高斯积分
+\[
+ \int_0^{+\infty}e^{-u^2}\,\mathrm du=\frac{\sqrt\pi}{2},
+\]
+结果与面积和边界周长相关。
+\tapasanswer 若 $\mathcal A(C)$、$L(C)$ 分别为面积和周长，则
+\begin{equation}
+ I=\mathcal A(C)+L(C)+2\pi.
+ \tag{2}
+\end{equation}
+\tapascomment 原书给出的同类积分恒等式为
+\begin{equation}
+ \int_{\mathbb R^2}e^{-d_C(x,y)^2}\,
+       \mathrm dx\,\mathrm dy
+ =\pi+\mathcal A(C)+\frac{\sqrt\pi}{2}L(C).
+ \tag{3}
+\end{equation}
+
+\tapasanswer
+% --- BEGIN EMBEDDED SOURCE volume2-supplement-194.tex ---
+% Legacy Git blob SHA: 360823c23b553970382dc2209142f69e387d319b
+% 第二卷第194题（原PDF物理第199—200页）
+% 原书只有结果(2)及评注(3)，以下为明确标注的译者独立证明。
+\par\smallskip
+\noindent\TapaProofNote{译者独立证明（非原书所附证明）。}
+设 $C$ 是具有非空内部的紧凸多边形，
+以 $\mathcal A(C)$ 和 $\ell(C)$ 表示其面积及周长。
+记外平行集
+\[
+ C_r=C+r\overline B(0,1)
+    =\{z\in\mathbb R^2:d_C(z)\le r\}
+ \qquad(r\ge0).
+\]
+在多边形每条边外侧添上宽度为 $r$
+的矩形带，再在顶点外侧添上圆心角等于外角的扇形。
+所有外角之和等于 $2\pi$，所以
+\begin{equation}
+ \mathcal A(C_r)
+ =\mathcal A(C)+r\ell(C)+\pi r^2.
+ \tag{194.A}
+\end{equation}
+由于被积函数非负，
+由逐点恒等式
+$e^{-d_C(z)}=\int_{d_C(z)}^\infty e^{-r}\,\mathrm dr$
+及 Tonelli 定理，
+\[
+ \begin{aligned}
+ I
+ &=\int_{\mathbb R^2}\int_0^\infty
+   e^{-r}\mathbf1_{\{d_C(z)\le r\}}
+        \,\mathrm dr\,\mathrm dz\\
+ &=\int_0^\infty e^{-r}\mathcal A(C_r)\,\mathrm dr\\
+ &=\mathcal A(C)+\ell(C)+2\pi.
+ \end{aligned}
+\]
+这严格推出原书公式（2）。
+
+对原书评论中的高斯型积分，同理利用
+$e^{-d_C(z)^2}
+ =\int_{d_C(z)}^\infty2r e^{-r^2}\,\mathrm dr$，
+得到
+\[
+ \begin{aligned}
+ \int_{\mathbb R^2}e^{-d_C(z)^2}\,\mathrm dz
+ &=\int_0^\infty2r e^{-r^2}
+     \left[\mathcal A(C)+r\ell(C)+\pi r^2\right]
+            \,\mathrm dr\\
+ &=\mathcal A(C)
+   +\frac{\sqrt\pi}{2}\ell(C)+\pi.
+ \end{aligned}
+\]
+其中分别使用
+$\int_0^\infty2r e^{-r^2}\mathrm dr=1$、
+$\int_0^\infty2r^2e^{-r^2}\mathrm dr=\sqrt\pi/2$
+及
+$\int_0^\infty2r^3e^{-r^2}\mathrm dr=1$。
+
+\TapaOriginalNote{原书范围的必要校勘：}
+原文只称 $C$ 为平面上的“紧凸多面体”，
+同时把 $\ell(C)$ 明定为“边界的长度”。
+若允许 $C$ 退化为长度为 $a>0$ 的线段，
+其二维面积为零，
+$r$-邻域是长为 $a$、宽为 $2r$
+的矩形与两个半圆的并，故
+\[
+ \mathcal A(C_r)=2ar+\pi r^2,\qquad
+ \int_{\mathbb R^2}e^{-d_C(z)}\,\mathrm dz
+ =2a+2\pi.
+\]
+按二维拓扑边界的普通一维长度计，
+线段的边界就是自身，其长度为 $a$，
+此时直接使用原式（2）会错得 $a+2\pi$。
+所以应\emph{要求 $C$ 具有非空内部}，
+或对低维凸集明确使用
+“广义周长”（线段取 $2a$）。
+这一注记不否定原书针对真正凸多边形的结论。
+% --- END EMBEDDED SOURCE volume2-supplement-194.tex ---
+
+\tapaproblem{195（$\star\star\star$）}{紧凸集的 Minkowski 加法消去律}
+令 $\mathcal K(\mathbb R^n)$ 为所有非空紧子集之族，
+$\operatorname{co}S$ 表示凸包。
+对集合用 Minkowski 加法 $A+B=\{a+b:a\in A,b\in B\}$。
+(1) 对 $A,B,C\in\mathcal K$，证明
+\begin{equation}
+ A+B=A+C\Longrightarrow
+ \operatorname{co}B=\operatorname{co}C.
+ \tag{1}
+\end{equation}
+(2) 对紧集 $B$ 证明
+\begin{equation}
+ n(\operatorname{co}B)+B
+ =n(\operatorname{co}B)+\operatorname{co}B.
+ \tag{2}
+\end{equation}
+并给出 $k<n$ 时可能失败的反例。
+(3) 原书要求研究
+\begin{equation}
+ \begin{gathered}
+ [\,\forall A\in\mathcal K,\ A+B=A+C\Rightarrow B=C\,]\\
+ \Longleftrightarrow [\,B,C\text{ 均凸}\,].
+ \end{gathered}
+ \tag{3}
+\end{equation}
+\tapashint (2) 使用 Carathéodory 定理及凸包极点属于
+紧集的性质。对于第(3)问，作者建议
+在 $B$ 非凸时取 $A=n\operatorname{co}(B)$，
+但该方法不能处理已经固定的任意 $C$。
+可取
+$B=\{0,e_1,\ldots,e_n\}$ 给出 $k<n$ 时的反例。
+\tapasanswer
+原书对第(2)问建议的反例 $B=\{0,e_1,\ldots,e_n\}$，
+给出
+\[
+ \operatorname{co}(B)=
+ \bigl\{(\alpha_1,\ldots,\alpha_n)\in\mathbb R^n:
+   \alpha_i\ge0,\ \sum_{i=1}^{n}\alpha_i\le1\bigr\}.
+\]
+并指出当 $0\le k<n$ 时，
+$k\operatorname{co}(B)+B$ 严格包含于
+$(k+1)\operatorname{co}(B)$ 中。
+\TapaOriginalNote{这是原作者现有答案的全部内容；
+第(3)问原印等价命题实际不成立。}
+
+% --- BEGIN EMBEDDED SOURCE volume2-supplement-195.tex ---
+% Legacy Git blob SHA: a8f108c6e2ae7e4bd91b9ca0b098457f551f6444
+% 第二卷第195题（原PDF物理第200—201页）
+% 原著第(3)问量词错误；译者证明和正确修正不得冒充原作者解答。
+\par\smallskip
+\noindent\TapaProofNote{译者独立证明及原印命题校勘。}
+以下 $A+B=\{a+b:a\in A,\ b\in B\}$，
+$K=\operatorname{co}(B)$，$nK$ 为凸集的 $n$ 倍
+Minkowski 和（亦即数乘 $nK$）。
+
+\textbf{第(1)问：凸包消去。}
+对于非空紧集 $D$，定义支撑函数
+$\sigma_D(u)=\max_{d\in D}\langle u,d\rangle$。
+它满足
+\[
+ \sigma_{A+B}=\sigma_A+\sigma_B,\qquad
+ \sigma_D=\sigma_{\operatorname{co}(D)}.
+\]
+若 $A+B=A+C$，
+则 $\sigma_B=\sigma_C$，
+而非空紧凸集由其支撑函数唯一决定，
+故 $\operatorname{co}(B)=\operatorname{co}(C)$。
+
+\textbf{第(2)问：Carathéodory 定理给出精确等式。}
+包含关系
+$nK+B\subseteq(n+1)K$
+由 $B\subseteq K$ 直接得到。
+反过来，取任意 $x\in(n+1)K$，
+由 Carathéodory 定理可将
+$x/(n+1)$ 写成最多 $n+1$ 个 $B$ 中点
+$b_1,\ldots,b_m$ 的凸组合：
+\[
+ \frac{x}{n+1}=\sum_{i=1}^{m}\lambda_i b_i,
+ \quad m\le n+1,\quad
+ \lambda_i\ge0,\quad\sum_i\lambda_i=1.
+\]
+由于 $m\le n+1$，
+必有某个 $j$ 满足
+$\lambda_j\ge1/(n+1)$。
+于是
+\[
+ x=b_j+\sum_{i=1}^{m}
+    \big((n+1)\lambda_i-\delta_{ij}\big)b_i.
+\]
+求和式中的系数全部非负且总和为 $n$，
+所以后一项属于 $nK$。
+因此 $x\in nK+B$，
+即
+\begin{equation}
+ nK+B=(n+1)K=nK+K.
+ \tag{195.A}
+\end{equation}
+
+对于 $0\le k<n$，取原书建议的
+$B=\{0,e_1,\ldots,e_n\}$，
+其凸包是标准单纯形
+$K=\{x_i\ge0:\sum_ix_i\le1\}$。
+令
+\[
+ x=\frac{k+1}{n+1}(e_1+\cdots+e_n).
+\]
+因为 $\sum_i x_i=n(k+1)/(n+1)\le k+1$，
+有 $x\in(k+1)K$。
+但若从 $B$ 减去一个 $e_j$，
+则第 $j$ 个坐标
+$(k+1)/(n+1)-1<0$，
+不在 $kK$；
+若从 $B$ 减去 $0$，
+则 $\sum_i x_i>k$（因 $n>k$），
+仍不在 $kK$。
+所以 $x\notin kK+B$，
+从而
+\[
+ kK+B\subsetneq(k+1)K\qquad(0\le k<n).
+\]
+这补全了原书第201物理页仅陈述而未证明的严格包含。
+
+\TapaOriginalNote{第(3)问：原印充要条件按固定 $B,C$ 解读不成立。}
+原书原式（3）声称
+\[
+ [\,\forall A\in\mathcal K,\
+     A+B=A+C\Longrightarrow B=C\,]
+ \quad\Longleftrightarrow\quad
+ [\,B,C\text{ 都是凸集}\,].
+\]
+取任意\emph{非凸}紧集 $B=C=\{0,e_1\}$
+（$n\ge1$），
+左侧因 $B=C$ 必然为真，
+右侧却为假；
+这已是直接反例。
+即使 $B\ne C$，
+若 $\operatorname{co}(B)\ne\operatorname{co}(C)$，
+由第(1)问，左侧仍因不存在
+$A+B=A+C$ 的 $A$ 而空泛成立，
+所以原版从左向右的论证不能成立。
+
+对于\emph{固定的两个}非空紧集 $B,C$，
+准确的等价表述是
+\[
+ \begin{aligned}
+ & [\,\forall A\in\mathcal K,\
+    A+B=A+C\Longrightarrow B=C\,]\\
+ &\qquad\Longleftrightarrow
+ [\,B=C\ \text{或}\
+    \operatorname{co}(B)\ne\operatorname{co}(C)\,].
+ \end{aligned}
+\]
+充分性由 $B=C$ 的恒真性及第(1)问给出。
+证明必要性只须取反：
+若 $B\ne C$ 却
+$\operatorname{co}(B)=\operatorname{co}(C)=K$，
+取 $A=nK$，则第(2)问推出
+\[
+ A+B=(n+1)K=A+C,
+\]
+左侧所要求的消去蕴含式便为假。
+此定理保留原书真实的固定量词，
+不擅自偷换成“只在凸紧集类别中检验”的新题。
+% --- END EMBEDDED SOURCE volume2-supplement-195.tex ---
+% === MERGED SOURCE END: volume2-problems-183-195.tex ===
+\TapaCloseBox
+
+% === MERGED SOURCE BEGIN: volume2-problems-196-208.tex | original git-blob 5ca957a84e6043fd51e52327c9d167d9bfe3105c ===
+% 第二卷196—208题；原书PDF物理页201—218；第8/9轮中文初译。
+\tapaproblem{196（$\star\star\star$）}{函数的凸包是否可微？}
+设 $f:\mathbb R^n\to\mathbb R$ 可微，
+且从下方被某个仿射函数控制。
+定义它的凸包函数
+\[
+ (\operatorname{co}f)(x)
+ =\sup\{a(x):a\text{ 为仿射函数},\
+ a(y)\le f(y)\ (\forall y\in\mathbb R^n)\}.
+\]
+讨论 $\operatorname{co}f$ 是否可微。
+(1) $n=1$：(a) 求
+$f(x)=e^{-x^2}$、$f(x)=(x^2-1)^2$
+的凸包函数；(b) 证明一维情形下 $\operatorname{co}f$ 可微。
+(2) $n\ge2$：在二维中取
+\[
+ f(x,y)=\sqrt{x^2+e^{-y^2}}.
+\]
+求其凸包函数并说明结论。
+\tapasanswer (1) 第一个例子的凸包为零函数；
+第二个例子为
+\[
+ (\operatorname{co}f)(x)=\bigl[(x^2-1)_+\bigr]^2.
+\]
+一维可微的 $f$ 的凸包仍可微。
+(2) 上述光滑函数的凸包为
+$(\operatorname{co}f)(x,y)=|x|$，
+它在 $x=0$ 不可微。
+\tapascomment 此题说明高维中可微（甚至 $C^\infty$）
+函数的凸包未必可微。
+\emph{译校注：}原书第201物理页的正部记号
+为 $\bigl[(x^2-1)_+\bigr]^2$，
+不可读成先将 $(x^2-1)^2$ 取正部。
+
+\tapasanswer
+% --- BEGIN EMBEDDED SOURCE volume2-supplement-196.tex ---
+% Legacy Git blob SHA: 3c7e745c70960b5afc2f62ced3b0aa580dcfcb3c
+% 第196题：原著 PDF 物理第201页的三个结论。
+% 以下为译者独立补证；原作者只印结果，没有提供完整推导。
+\par\smallskip
+\noindent\TapaProofNote{译者独立证明（非原书答案）。}
+
+\textbf{第(1)问（a），两个例子的凸包。}
+首先取 $f(x)=e^{-x^2}$。
+零函数是 $f$ 的仿射下界，故 $\operatorname{co}f\ge0$。
+若仿射函数 $\ell(x)=ax+b$ 在整个实轴上
+满足 $\ell(x)\le e^{-x^2}$，
+分别令 $x\to+\infty$、$x\to-\infty$，
+就有 $a=0$、$b\le0$。
+所以
+\[
+ \operatorname{co}f\equiv0,
+ \qquad
+ (\operatorname{co}f)(x)<f(x)\quad(\forall x\in\mathbb R).
+\]
+
+其次取 $f(x)=(x^2-1)^2$，令
+\[
+ h(x)=\bigl[(x^2-1)_+\bigr]^2
+ =\begin{cases}
+ 0,&|x|\le1,\\
+ (x^2-1)^2,&|x|\ge1.
+ \end{cases}
+\]
+$h$ 在 $[-1,1]$ 上为零，
+在 $(-\infty,-1)$、$(1,\infty)$ 上
+有二阶导数 $h''(x)=12x^2-4>0$，
+而在接点 $\pm1$ 的左右一阶导数均为零；
+因此 $h$ 是凸函数，且 $h\le f$。
+另一方面，若凸函数 $g\le f$，
+则 $g(-1),g(1)\le0$，
+由凸性得 $g\le0=h$ 于 $[-1,1]$，
+而区间之外 $g\le f=h$。
+所以
+\[
+ \operatorname{co}f=h
+ =\bigl[(x^2-1)_+\bigr]^2.
+\]
+
+\textbf{第(1)问（b），一维凸包必可微。}
+记 $g=\operatorname{co}f$。
+由 $f$ 存在仿射下界且处处有限，
+$g$ 也是整个实轴上有限的凸函数，
+从而处处连续，左右导数均存在；
+其凸次微分 $\partial g(x)$
+是非空闭区间。
+
+若 $g(x)=f(x)$，
+任何 $p\in\partial g(x)$ 都满足
+\[
+ f(y)\ge g(y)\ge g(x)+p(y-x)
+ =f(x)+p(y-x)
+ \quad(\forall y).
+\]
+因为 $f$ 在 $x$ 可微，
+由左右差商立刻得到 $p=f'(x)$。
+于是 $\partial g(x)$ 只有一个元素，
+$g$ 在 $x$ 可微。
+
+若 $g(x)<f(x)$，
+反设 $g$ 在 $x$ 不可微，
+令
+\[
+ \alpha=g'_-(x)<g'_+(x)=\beta
+\]
+并选取 $p\in(\alpha,\beta)$。
+仿射函数 $\ell(y)=g(x)+p(y-x)$
+是 $g$ 的支撑直线，且由左右斜率单调性，
+\[
+ g(y)-\ell(y)\ge
+ \varepsilon|y-x|,\quad
+ \varepsilon=\min\{p-\alpha,\beta-p\}>0.
+\]
+一方面，$f(x)-\ell(x)>0$，
+由 $f$ 的连续性，存在 $\rho>0$、
+$\delta>0$，使
+$f(y)-\ell(y)\ge\delta$
+在 $|y-x|<\rho$ 时成立。
+另一方面，$|y-x|\ge\rho$ 时，
+\[
+ f(y)-\ell(y)\ge g(y)-\ell(y)
+                  \ge\varepsilon\rho.
+\]
+因此取
+$0<\eta\le\min\{\delta,\varepsilon\rho\}$，
+便有 $\ell+\eta\le f$ 于整条实轴。
+但 $\ell(x)+\eta=g(x)+\eta>g(x)$，
+与 $g(x)$ 为所有仿射下界在 $x$ 的
+上确界矛盾。
+所以此时 $g$ 同样可微。
+
+两种情形覆盖每个 $x\in\mathbb R$，
+证明一维结论。
+
+\textbf{第(2)问，二维光滑反例。}
+设
+\[
+ f(x,y)=\sqrt{x^2+e^{-y^2}}\qquad((x,y)\in\mathbb R^2).
+\]
+$|x|$ 是 $f$ 的凸下界，因此
+$\operatorname{co}f(x,y)\ge|x|$。
+反过来，任取全局仿射下界
+$\ell(x,y)=ax+by+c\le f(x,y)$。
+对固定 $x$，让 $y\to\pm\infty$；
+因 $f(x,y)\to|x|$，
+得到 $b=0$ 且 $ax+c\le|x|$。
+所以任意此类 $\ell(x,y)\le|x|$，
+对其取上确界得到
+\[
+ \boxed{\operatorname{co}f(x,y)=|x|.}
+\]
+它沿 $x=0$ 不可微，
+从而原书“一维成立、二维可失效”的结论完全证得。
+% --- END EMBEDDED SOURCE volume2-supplement-196.tex ---
+
+\tapaproblem{197（$\star\star\star$）}{梯度为零何时意味着全局极小？}
+设可微函数 $f:\mathbb R^n\to\mathbb R$
+从下方被某个仿射函数控制，
+记 $\operatorname{co}f$ 为上述意义下的最大凸下界。
+(1) 若 $x$ 是 $f$ 的全局极小点，证明
+\begin{equation}
+ \nabla f(x)=0.
+ \tag{1}
+\end{equation}
+\begin{equation}
+ (\operatorname{co}f)(x)=f(x).
+ \tag{2}
+\end{equation}
+(2) 反过来，若 $x$ 为临界点且
+$(\operatorname{co}f)(x)=f(x)$：
+(a) 证明 $\operatorname{co}f$ 在 $x$ 可微，
+$\nabla(\operatorname{co}f)(x)=0$；
+(b) 推出 $x$ 是 $f$ 的全局极小点。
+\tapashint (1) 全局最小值作为常数函数是 $f$ 的仿射下界。
+(2) 利用凸函数的方向导数和
+“正齐次凸函数若处处被某个线性函数从上方控制，则它必为线性”
+的事实。
+\tapascomment
+原作者强调：
+能够确保临界点皆为全局极小点的
+可微函数，恰是满足
+\[
+ \{x:\nabla f(x)=0\}
+ \subseteq\{x:f(x)=(\operatorname{co}f)(x)\}
+\]
+的函数。
+对于不可微函数，不可把式（2）未经证明
+替换为“局部极小点”或“折点”等条件。
+相关文献：
+J.-B.~Hiriart-Urruty，
+\emph{When is a point $x$ satisfying
+$\nabla f(x)=0$ a global minimum of $f$?}，
+\emph{The American Mathematical Monthly}
+\textbf{93} (1986), 556--558.
+
+\tapasanswer
+% --- BEGIN EMBEDDED SOURCE volume2-supplement-197.tex ---
+% Legacy Git blob SHA: 5efefd2b61b0a20578e46c81bf613c2adf5ff0d0
+% 第197题：原著PDF物理第202—203页。
+% 本文件为译者独立证明，原作者只提供Hints与Comments。
+\par\smallskip
+\noindent\TapaProofNote{译者独立证明（非原书答案）。}
+设 $g=\operatorname{co}f$。
+由于 $f$ 有全局仿射下界，
+$g$ 为整个 $\mathbb R^n$ 上有限的凸函数，
+故在每个点都有非空次微分。
+
+\textbf{第(1)问，必要性。}
+如果 $\bar x$ 是 $f$ 的全局极小点，
+由可微函数的 Fermat 条件
+$\nabla f(\bar x)=0$，得到式（1）。
+常数函数 $a(y)=f(\bar x)$
+处处不超过 $f(y)$，
+所以由凸包的定义
+$g(\bar x)\ge f(\bar x)$。
+另一方面 $g\le f$，
+故 $g(\bar x)=f(\bar x)$，即式（2）。
+
+\textbf{第(2)问，充分性。}
+现在设 $\nabla f(\bar x)=0$ 且
+$g(\bar x)=f(\bar x)$。
+对任意 $p\in\partial g(\bar x)$，
+凸函数的次梯度不等式给出
+\[
+ f(y)\ge g(y)\ge
+ g(\bar x)+\langle p,y-\bar x\rangle
+ =f(\bar x)+\langle p,y-\bar x\rangle
+ \qquad(\forall y\in\mathbb R^n).
+\]
+因为 $f$ 在 $\bar x$ 可微，
+以 $y=\bar x+td$ 分别取 $t\downarrow0$
+和 $t\uparrow0$ 可得
+\[
+ \langle p,d\rangle
+ =\langle\nabla f(\bar x),d\rangle
+ =0
+ \qquad(\forall d\in\mathbb R^n).
+\]
+因此 $\partial g(\bar x)=\{0\}$。
+有限维、处处有限的凸函数在某点
+次微分仅为单点，当且仅当该点可微，
+所以
+\[
+ \nabla g(\bar x)=0.
+\]
+由凸函数的一阶全局支持不等式，
+$g(y)\ge g(\bar x)$ 对所有 $y$ 成立。
+再次利用 $f(y)\ge g(y)$ 与
+$g(\bar x)=f(\bar x)$，得到
+\[
+ f(y)\ge f(\bar x)\qquad(\forall y\in\mathbb R^n).
+\]
+即 $\bar x$ 是 $f$ 的全局极小点。
+
+综上，
+\[
+ \boxed{
+ \bar x\in\operatorname*{argmin}f
+ \iff
+ \nabla f(\bar x)=0
+ \ \text{且}\ g(\bar x)=f(\bar x).
+ }
+\]
+\emph{证明边界：}这里用到了 $f$ 的可微性、
+$g$ 处处有限且为凸函数；
+它不意味着单凭一个临界点或者一个局部极小点
+就能断定 $f$ 达到全局最小值。
+
+\medskip
+\noindent\textbf{原作者非光滑反例的完整恢复。}
+原书在物理第203页给出
+\[
+ f(x)=
+ \begin{cases}
+ |x|,&|x|\le1,\\
+ 2-|x|,&1\le|x|\le\tfrac32,\\
+ |x|-1,&|x|\ge\tfrac32.
+ \end{cases}
+\]
+这是连续但在多个接点不可微的函数；
+例如 $x=\pm\tfrac32$ 都是局部极小点，
+其函数值为 $\frac12$，
+但 $f(0)=0$，因此它们不是全局极小点。
+该例用来说明“局部极小”“折点”
+不能未经论证就代替上面式（2）的
+凸包接触条件。
+% --- END EMBEDDED SOURCE volume2-supplement-197.tex ---
+
+\tapaproblem{198（$\star\star\star$）}{集合距离函数的可微性与凸性}
+设 $n\ge2$，$S\subset\mathbb R^n$ 非空闭，
+\[
+ d_S(x)=\inf_{s\in S}\|x-s\|,\qquad
+ P_S(x)=\{s\in S:\|x-s\|=d_S(x)\}.
+\]
+在投影唯一时，记该投影为 $p_S(x)$。
+(1) $d_S$ 与 $d_S^2$ 的可微性：
+(a) 在 $x\notin\partial S$ 处，比较两者可微性；
+(b) 证明
+\[
+ d_S\text{ 在 }\mathbb R^n\setminus S\text{ 可微}
+ \Longleftrightarrow
+ d_S^2\text{ 在 }\mathbb R^n\text{ 可微};
+\]
+(c) 在 $x\in\partial S$ 处，$d_S$ 是否可能可微？
+(2) 当 $x\notin S$：
+(a) 若 $d_S$ 在 $x$ 可微，
+证明 $P_S(x)=\{p_S(x)\}$ 且
+\[
+ \nabla d_S(x)=\frac{x-p_S(x)}{\|x-p_S(x)\|};
+\]
+(b) 证明最近点唯一反过来也蕴含距离函数在 $x$ 可微。
+(3) 证明以下条件等价：
+\[
+ \text{(i) }d_S^2\text{ 在 }\mathbb R^n\text{ 可微};\quad
+ \text{(ii) }P_S(x)\text{ 对所有 }x\text{ 为单点};\quad
+ \text{(iii) }S\text{ 凸}.
+\]
+\tapashint (2)(b) 对任意包含 $p_S(x)$ 的邻域 $V$，
+证明存在 $x$ 的邻域 $U$ 使
+$P_S(x')\subset V$（$x'\in U$）。
+(3) 若 $S$ 闭凸，则投影映射非扩张：
+$\|p_S(x)-p_S(y)\|\le\|x-y\|$。
+\tapasanswer (1)(c) 可以成立，但原书所给的例子
+\[
+ S_0=\overline B(0,1)\cup
+       \{(x,y)\in\mathbb R^2:y\le0\},\quad p=(0,0),
+\]
+并不能证明该命题，因为 $p$ 实际上是
+$S_0$ 的\emph{内部点}，并非边界点。
+这一点已由原书PDF物理第204页直接核验，
+不是从文本提取猜测出来的。
+
+\TapaCheckNote{译者提供的正确边界反例：}
+取开尖角状集合
+\[
+ U=\{(x,y)\in\mathbb R^2:
+             x>0,\ |y|<x^2\},
+ \qquad S=\mathbb R^2\setminus U.
+\]
+由于 $U$ 开，$S$ 为非空闭集；
+点 $p=(0,0)\in S$，
+又有 $(t,0)\in U$（$t>0$），
+所以 $p\in\partial S$。
+对任意 $q=(x,y)$，
+若 $q\in S$ 则 $d_S(q)=0$。
+若 $q\in U$，
+可向同横坐标的曲线边界
+$(x,\operatorname{sgn}(y)x^2)$ 移动
+（当 $y=0$ 时任取一侧），得到
+\[
+ 0\le d_S(q)\le x^2-|y|
+ \le x^2\le\|q\|^2.
+\]
+于是对 $q\to0$，
+\[
+ \frac{|d_S(q)-d_S(0)|}{\|q\|}
+ \le\|q\|\longrightarrow0,
+\]
+所以 $d_S$ 在\emph{真正的边界点}
+$(0,0)$ 处 Fréchet 可微，且梯度为零。
+这才严格回答了原书第(1)(c)问。
+
+\tapascomment
+原作者指出：当 $S$ 为非空闭凸集时，
+上述结论还表明
+$d_S$ 在整个 $\mathbb R^n$ 可微，
+当且仅当 $S=\mathbb R^n$。
+
+第(3)问的 (ii)$\Leftrightarrow$(iii)
+是 Bunt--Motzkin 定理（1934—1935年）。
+在原著出版时，作者指出这一结论向任意
+无穷维 Hilbert 空间的推广问题尚未解决。
+参考文献：
+
+A.~Pommellet，
+\emph{Différentiabilité de la fonction distance
+à une partie}，
+\emph{Revue de Mathématiques Spéciales}
+第7期（1993），377--382。
+
+J.-B.~Hiriart-Urruty，
+\emph{Ensembles de Tchebychev vs ensembles convexes:
+l'état de la situation vu via l'analyse convexe non lisse}，
+\emph{Annales des Sciences Mathématiques du Québec}
+\textbf{22}（1998），第1期，47--62。
+
+当 $S$ 为闭凸集时，$d_S$ 不可微的点
+恰为 $\partial S$；该集合的 Lebesgue 测度为零。
+
+\emph{译校注：}原印第(1)(c)问的集合与指定点
+实际上使 $(0,0)$ 为内点，
+没有给出题目要求的\emph{边界点}反例。
+上文保留原印数据并提供独立正确实例。
+
+\tapasanswer
+% --- BEGIN EMBEDDED SOURCE volume2-supplement-198.tex ---
+% Legacy Git blob SHA: 823e3a8818498863ad3885648787f686fe82b14b
+% 第二卷第198题，PDF物理第203—204页。
+% 原作者只提供第(1)(c)问例子和一般提示；以下完整证明属译者独立补证。
+\par\smallskip
+\noindent\TapaProofNote{译者独立证明（非原书答案）。}
+
+\textbf{第(1)问：平方距离与距离。}
+由于 $S$ 非空闭，
+$d_S$ 在整个 $\mathbb R^n$ 上连续且非负。
+若 $x\in\operatorname{int}S$，
+则其邻域上 $d_S=d_S^2=0$，
+二者都可微。
+若 $x\notin S$，则 $d_S(x)>0$，
+在其邻域上平方函数和正平方根函数都可微，
+故 $d_S$ 与 $d_S^2$ 在该点的可微性等价；
+这证明第(1)(a)问。
+对于任意 $x\in S$，利用 $x\in S$，
+\[
+ 0\le d_S(x+h)^2\le\|h\|^2
+ \qquad(h\in\mathbb R^n),
+\]
+所以 $d_S^2$ 在 $x$ 总是 Fréchet 可微，
+且梯度为零。与集合外的等价关系合并，
+即得第(1)(b)问。
+第(1)(c)问的正确边界例子
+和原作者印错的例子，详见本题前面的译校注。
+
+\textbf{第(2)问（a）：可微推出最近点唯一。}
+设 $x\notin S$，
+且 $d_S$ 在 $x$ 可微。
+因为 $S$ 闭且处于有限维空间，
+集合 $P_S(x)$ 非空。
+固定任意 $p\in P_S(x)$，
+由距离定义，
+\[
+ d_S(x+h)\le\|x+h-p\|,
+ \quad d_S(x)=\|x-p\|>0.
+\]
+两边在 $h=0$ 相等，且两侧在该点可微。
+于是函数
+$h\mapsto\|x+h-p\|-d_S(x+h)$
+在零点取最小值，故梯度为零，
+给出
+\[
+ \nabla d_S(x)=\frac{x-p}{\|x-p\|}.
+ \tag{198.1}
+\]
+右侧的范数为 $1$，又因
+$d_S(x)=\|x-p\|$ 对所有最近点均相同，
+(198.1) 唯一确定 $p$；
+因此 $P_S(x)$ 仅含一个点。
+
+\textbf{第(2)问（b）：唯一最近点推出可微。}
+反之，设 $P_S(x)=\{p\}$，$x\notin S$。
+任取 $h\to0$，选 $p_h\in P_S(x+h)$。
+由
+\[
+ \|p_h-x\|
+ \le\|p_h-(x+h)\|+\|h\|
+ =d_S(x+h)+\|h\|
+\]
+及距离函数的连续性，
+$(p_h)$ 在 $h$ 充分小时有界。
+取任意收敛子列，其极限在 $S$ 中，
+并由连续性成为 $x$ 的最近点，
+只能是 $p$。
+因此所有选取均满足 $p_h\to p$。
+
+对平方距离函数使用两次最近点比较：
+\[
+ \begin{aligned}
+ d_S(x+h)^2-d_S(x)^2
+ &\le 2\langle x-p,h\rangle+\|h\|^2,\\
+ d_S(x+h)^2-d_S(x)^2
+ &\ge 2\langle x-p_h,h\rangle-\|h\|^2.
+ \end{aligned}
+\]
+由于 $p_h\to p$，
+二式夹逼得到
+\[
+ d_S(x+h)^2
+ =d_S(x)^2+2\langle x-p,h\rangle+o(\|h\|).
+\]
+即 $\nabla(d_S^2)(x)=2(x-p)$。
+因 $d_S(x)>0$，
+\[
+ \nabla d_S(x)=\frac{x-p}{d_S(x)}
+\]
+并证明了第(2)(b)问。
+
+\textbf{第(3)问：三个条件。}
+由第(1)(b)问和第(2)问，
+$S$ 外的平方距离可微性，
+与所有外点最近点唯一等价；
+而 $S$ 内投影当然就是该点自身，
+平方距离又自动可微，所以
+(i)$\Longleftrightarrow$(ii)。
+若 $S$ 闭凸，
+Hilbert 空间的凸投影定理直接给出
+所有点投影唯一，
+从而 (iii)$\Longrightarrow$(ii)。
+反方向
+(ii)$\Longrightarrow$(iii)
+是\emph{有限维欧几里得空间中的
+Bunt--Motzkin 定理}：
+每个点都具有唯一最近点的非空闭集必凸。
+这里明确引用该非平凡定理，
+不把它未经证明就写成显然成立，
+也不把有限维结论擅自推广到任意
+无穷维 Hilbert 空间。
+
+因此原书三条件的等价性成立。
+% --- END EMBEDDED SOURCE volume2-supplement-198.tex ---
+
+\tapaproblem{199（$\star\star\star$）}{二次型除以范数的凸性}
+设 $M\in S_n(\mathbb R)$，定义正一次齐次函数
+\begin{equation}
+ f(x)=\begin{cases}
+ \dfrac{x^{\mathsf T}Mx}{\|x\|},&x\ne0,\\[2pt]
+ 0,&x=0.
+ \end{cases}
+ \tag{1}
+\end{equation}
+求 $f$ 在 $\mathbb R^n$ 上为凸函数的充要条件。
+\tapashint 先证明 $M$ 必须半正定，
+然后利用极端特征值研究 Hessian 的半正定性。
+\tapasanswer 当且仅当
+\begin{equation}
+ \lambda_{\max}(M)\le2\lambda_{\min}(M).
+ \tag{2}
+\end{equation}
+\par\noindent\TapaProofNote{译者补充的 Hessian 充要性证明。}
+当 $x\ne0$ 时令 $r=\|x\|$、$u=x/r$。
+任取方向 $v$，正交分解为
+$v=\langle v,u\rangle u+w$，其中 $w\perp u$。
+由于 $f$ 正一次齐次，其 Hessian 在径向
+$u$ 上为零；沿切向 $w$ 作二阶展开，可得
+\[
+ D^2f(x)(v,v)
+ =\frac1r\left[
+   2w^{\mathsf T}Mw-(u^{\mathsf T}Mu)\|w\|^2
+ \right].
+ \tag{199.A}
+\]
+若 $f$ 凸，则该式对每个非零 $x$ 和任意 $v$
+必须非负。当 $n\ge2$，取
+$u$ 为最大特征值对应的单位特征向量、
+$w$ 为与之正交的最小特征值单位特征向量，
+即得
+$\lambda_{\max}(M)\le2\lambda_{\min}(M)$。
+$n=1$ 时
+$f(x)=M_{11}|x|$，
+其凸性等价于 $M_{11}\ge0$，
+与同一个特征值不等式等价。
+
+反过来，设该特征值不等式成立。
+它首先蕴含 $\lambda_{\min}(M)\ge0$，
+故 $M\succeq0$。
+对于每个 $x\ne0$，
+由
+$w^{\mathsf T}Mw\ge\lambda_{\min}\|w\|^2$
+及
+$u^{\mathsf T}Mu\le\lambda_{\max}$，
+式（199.A）非负。
+因此 $f$ 在任何不经过原点的直线上为凸函数。
+对于经过原点的直线，由 $M\succeq0$，
+\[
+ f(tu)=|t|\,u^{\mathsf T}Mu
+\]
+也是凸函数。
+所有直线上的限制都凸，故 $f$ 全局凸。
+这证明题设条件既必要又充分，
+并且说明原点处无须存在 Hessian。
+
+\tapascomment 非零 $M$ 满足该条件时必正定，
+而且它的逆矩阵也满足同类条件。
+
+\tapaproblem{200（$\star\star\star$）}{正齐次、分别凸与联合凸}
+(1) 设 $f:\mathbb R^n\to\mathbb R$ 正一次齐次，
+即
+\begin{equation}
+ f(tx)=tf(x)\qquad(x\in\mathbb R^n,\ t>0).
+ \tag{1}
+\end{equation}
+(a) 证明 $f$ 凸当且仅当次可加，即
+\begin{equation}
+ f(x+y)\le f(x)+f(y)
+ \qquad(x,y\in\mathbb R^n).
+ \tag{2}
+\end{equation}
+(b) 证明 $f$ 连续当且仅当它在单位球面每点连续。
+(2) 设 $f:\mathbb R^2\to\mathbb R$ 分别凸：
+固定任意一个变量时，它关于另一个变量为凸函数。
+(a) 证明 $f$ 在 $\mathbb R^2$ 上连续；
+(b) 若 $f$ 还正一次齐次，证明它联合凸。
+\tapashint 可将二维平面分成四个开半平面，
+并从 $f(x,1),f(x,-1),f(1,y),f(-1,y)$
+借助透视变换证明相应区域的凸性。
+\tapascomment
+原作者还提醒：与正齐次凸函数有关的题目
+可参看本书第70题；第(2)问提示中的
+透视变换与第163题末尾的评论相联系。
+第(2)问的重要结论归功于
+B.~Dacorogna（1989年）。
+不先证明连续性而直接得出凸性也有其他方法；
+这里所采用的四个开半平面与透视变换路线
+来自 P.~Maréchal（2007年）。
+
+原作者还指出，如果允许函数取值 $+\infty$，
+二维结论也不再成立；
+此时凸性及正齐次性的定义保持不变，
+只是相应运算在扩展实数集
+$\mathbb R\cup\{+\infty\}$ 中理解。
+例如
+\[
+ F(x,y)=
+ \begin{cases}
+ 0,&xy\ge0,\\
+ +\infty,&xy<0.
+ \end{cases}
+\]
+$F$ 对每一个变量分别都是凸函数，
+且对每个 $t>0$ 有 $F(tx,ty)=tF(x,y)$，
+却并非联合凸函数。
+\TapaCheckNote{译者验证：}
+$F(1,0)=F(0,-1)=0$，
+但中点 $(\tfrac12,-\tfrac12)$ 处为 $+\infty$，
+因此违反凸性不等式。
+本题的二维实值结论也不能不加限定
+推广到 $n\ge3$ 的情形。
+
+\tapasanswer
+\TapaProofNote{译者补充的齐次与分别凸证明。}
+(1)(a) 若 $f$ 凸且正一次齐次，
+\[
+ f(x+y)=2f\!\left(\frac{x+y}2\right)
+ \le f(x)+f(y).
+\]
+反之若 $f$ 次可加，则对
+$0<\lambda<1$，
+\[
+ f(\lambda x+(1-\lambda)y)
+ \le f(\lambda x)+f((1-\lambda)y)
+ =\lambda f(x)+(1-\lambda)f(y).
+\]
+因此两者等价。
+(1)(b) 齐次性在 $x=0$ 处强迫 $f(0)=0$。
+若 $f$ 在单位球面逐点连续，
+则由其紧性可知 $\sup_{\|u\|=1}|f(u)|<\infty$；
+由
+$f(x)=\|x\|f(x/\|x\|)$（$x\ne0$）
+可知 $f(x)\to0$ 当 $x\to0$。
+非零点由上述表示及单位球面连续性可知连续。
+逆向显然。
+
+(2)(a) 先证分别凸的实值函数局部有界。
+任取以某点为中心的矩形，
+分别沿横、纵方向应用一维凸性，
+得到在矩形内的统一上界 $M$，
+它可取四个顶点函数值的最大值。
+适当缩小矩形后，先对
+$(x,y)$ 与 $(-x,y)$ 的中点应用凸性，
+再对 $(0,y)$ 与 $(0,-y)$ 的中点应用凸性，
+便得到局部统一下界
+$f(x,y)\ge4f(0,0)-3M$
+（这里通过平移把矩形中心记为原点）。
+因此各水平、竖直截面是局部
+\emph{一致有界}的一元凸函数族。
+一元凸函数的割线斜率估计表明，
+在更小的内部矩形上，
+这些截面有共同的 Lipschitz 常数。
+沿横、纵各移动一次，
+即可得到 $f$ 的局部联合连续性。
+
+(2)(b) 若 $y>0$，正齐次性给出
+\[
+ f(x,y)=y\,f(x/y,1).
+\]
+右侧是一元凸函数 $g(t)=f(t,1)$
+的透视函数，因而在上半平面联合凸。
+类似地，下半平面上的
+$f(x,y)=(-y)f(x/(-y),-1)$ 也凸。
+再分别以 $x>0$、$x<0$ 为分母作透视变换，
+同样得到左右半平面的联合凸性。
+
+任取不经过原点的直线，其每一点都位于
+上述四个开半平面中的至少一个。
+所以沿此直线，$f$ 在每一点附近都凸；
+由第(2)(a)问的连续性，
+局部凸的一元函数在整个区间上凸。
+对于经过原点的直线，
+以趋近该直线的平行直线逼近，
+在每个对应点取极限，
+由连续性保留凸性不等式。
+因此 $f$ 在全部直线上的限制都凸，
+从而在 $\mathbb R^2$ 上联合凸。
+\emph{维数限制：}这里关于四个半平面的
+覆盖与透视论证特定于二维，
+不能直接向 $n\ge3$ 推广。
+
+\tapaproblem{201（$\star\star\star$）}{两个二次型只有公共零点零向量}
+设 $n\ge3$，$A,B\in S_n(\mathbb R)$。
+证明下列条件等价：
+\begin{equation}
+ x^{\mathsf T}Ax=x^{\mathsf T}Bx=0
+ \quad\Longrightarrow\quad x=0.
+ \tag{1}
+\end{equation}
+存在 $\mu_1,\mu_2\in\mathbb R$，使
+\begin{equation}
+ \mu_1A+\mu_2B\succ0.
+ \tag{2}
+\end{equation}
+(2) 举反例说明 $n=2$ 时等价性可能失败。
+\tapashint Brickman 定理保证当 $n\ge3$ 时
+\begin{equation}
+ K=\{(x^{\mathsf T}Ax,x^{\mathsf T}Bx):\|x\|=1\}
+ \tag{3}
+\end{equation}
+为 $\mathbb R^2$ 中的紧凸集。
+若原点不在 $K$，可用严格分离定理。
+\tapasanswer $n=2$ 时可取
+\begin{equation}
+ A=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ B=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+ \tag{4}
+\end{equation}
+此时没有非零公共零点，却不存在正定线性组合。
+\tapascomment 这种结论与 Finsler（1936—1937）
+和 Calabi（1964）有关；
+原书还介绍 Dines 关于二次型联合值域是凸锥的定理。
+
+
+\par\noindent\tapasanswer
+\TapaProofNote{译者补充的双向证明与二维反例。}
+当 $n\ge3$，由题设没有非零公共零点，
+对每个单位向量 $x$，
+$\bigl(x^{\mathsf T}Ax,x^{\mathsf T}Bx\bigr)\ne(0,0)$。
+因此紧集
+\[
+ K=\{(x^{\mathsf T}Ax,x^{\mathsf T}Bx):\|x\|=1\}
+\]
+不含原点。依 Brickman 定理，$K$ 还具有凸性，
+故有限维严格分离定理保证存在
+$(\mu_1,\mu_2)\ne(0,0)$ 和 $\delta>0$，使
+\begin{equation}
+ \mu_1u+\mu_2v>\delta>0
+ \qquad((u,v)\in K).
+ \tag{5}
+\end{equation}
+即对每个 $\|x\|=1$，
+\[
+ \mu_1x^{\mathsf T}Ax+\mu_2x^{\mathsf T}Bx
+ >\delta.
+\]
+于是 $\mu_1A+\mu_2B\succeq\delta I_n\succ0$。
+反过来，若某一线性组合正定，
+则任何两个二次型都同时为零的向量
+必满足 $x^{\mathsf T}(\mu_1A+\mu_2B)x=0$，
+只能是零向量。
+
+$n=2$ 时，对题中两矩阵，
+任取 $x=(s,t)$，有
+\[
+ x^{\mathsf T}Ax=s^2-t^2,\qquad
+ x^{\mathsf T}Bx=2st.
+\]
+若两者都为零，则 $st=0$ 且 $s^2=t^2$，
+故 $x=0$；然而
+$\mu_1A+\mu_2B=
+\begin{psmallmatrix}\mu_1&\mu_2\\
+\mu_2&-\mu_1\end{psmallmatrix}$
+的迹恒为零，不可能正定。
+这说明维数 $n\ge3$ 在原定理中不可删去。
+
+
+\tapaproblem{202（$\star\star\star$）}{两个二次型的最大值何时非负？}
+设 $A,B\in S_n(\mathbb R)$。
+证明以下对应的两个命题等价：
+\begin{equation}
+ \max\{x^{\mathsf T}Ax,x^{\mathsf T}Bx\}\ge0
+ \quad(\forall x\in\mathbb R^n),
+ \tag{1}
+\end{equation}
+存在 $\mu_1,\mu_2\ge0$，
+\begin{equation}
+ \mu_1+\mu_2=1,\qquad
+ \mu_1A+\mu_2B\succeq0.
+ \tag{2}
+\end{equation}
+并讨论把相应条件改为对所有 $x\ne0$ 严格大于零、
+以及矩阵正定时的对应结论。
+\tapashint 根据 Dines 定理，
+\begin{equation}
+ K=\{(x^{\mathsf T}Ax,x^{\mathsf T}Bx):x\in\mathbb R^n\}
+ \tag{3}
+\end{equation}
+是平面凸锥；
+它与开负象限
+$(-\infty,0)\times(-\infty,0)$ 不相交
+当且仅当存在适当的非负分离线性泛函。
+\tapascomment 原书将此定理归于 Y. Yuan（1990），
+视为上一题二次型分离结论的单侧版本。
+\TapaCheckNote{编校说明：}原印约束误作 $\mu_1+\mu_1=1$，
+应为 $\mu_1+\mu_2=1$，否则与两系数结构矛盾。
+
+\tapasanswer 原书第(1)问的\emph{非严格版本}可由 Dines
+二次型联合值域凸锥定理及凸锥分离直接推出。
+设
+\[
+ K=\{(x^{\mathsf T}Ax,x^{\mathsf T}Bx):x\in\mathbb R^n\},
+ \qquad N=(-\infty,0)^2.
+\]
+“对所有 $x$，两二次型的最大值非负”
+恰说明 $K\cap N=\varnothing$。
+按原书提示的凸锥分离方法，
+存在 $(\mu_1,\mu_2)\ne(0,0)$ 使
+\begin{equation}
+ \mu_1u+\mu_2v\ge0\qquad((u,v)\in K),
+ \tag{4}
+\end{equation}
+\begin{equation}
+ \mu_1\alpha+\mu_2\beta\le0
+ \qquad((\alpha,\beta)\in N).
+ \tag{5}
+\end{equation}
+第二式说明 $\mu_1,\mu_2\ge0$，
+归一化为 $\mu_1+\mu_2=1$。
+第一式于是等价于
+$\mu_1A+\mu_2B\succeq0$。
+反向若存在这样的半正定凸组合，
+则不可能两个二次型在同一点同时严格为负。
+\TapaOriginalNote{原书勘误：}源PDF物理第208页的答案式(5)
+把负象限上的分离符号同样印成了“$\ge0$”；
+与随后推出 $\mu_i\ge0$ 自相矛盾，
+正确方向必须是上式的“$\le0$”。
+这与题干另一处 $\mu_1+\mu_1=1$
+的下标笔误是\emph{不同}的错误。
+严格正定版本需独立处理强分离的条件，
+不能由非严格结论直接把所有不等号替换成严格号。
+
+\input{chapters/volume2-supplement-202-strict.tex}
+
+\tapaproblem{203（$\star\star\star$）}{可微函数的梯度 Lipschitz 条件}
+设 $H$ 为 Hilbert 空间，$f:H\to\mathbb R$ 可微，
+$L>0$。证明以下条件等价：
+\begin{equation}
+ |\langle\nabla f(x)-\nabla f(y),x-y\rangle|
+ \le L\|x-y\|^2\quad(\forall x,y).
+ \tag{1}
+\end{equation}
+\begin{equation}
+ \|\nabla f(x)-\nabla f(y)\|
+ \le L\|x-y\|\quad(\forall x,y).
+ \tag{2}
+\end{equation}
+\tapashint 从梯度 Lipschitz 到内积不等式使用
+Cauchy--Schwarz。
+反向可证明
+$(L/2)\|\cdot\|^2-f$ 与
+$(L/2)\|\cdot\|^2+f$ 都为凸函数。
+\tapascomment
+原书指出只需 $f$ 为 Gâteaux 可微：
+对每个 $x,d\in H$，
+\[
+ \lim_{t\to0}\frac{f(x+td)-f(x)}t
+ =\langle\nabla f(x),d\rangle,
+\]
+右端关于 $d$ 是连续线性泛函。
+虽然 $f\in C^2$ 时上述等价性早已熟知，
+对于一般可微函数，两种条件竟然等价，
+仍颇令人惊讶；式（1）只涉及线段上的方向，
+往往比式（2）更容易直接核查。
+相关问题参见本卷第157、158题。
+
+\emph{译校注：}原印物理第209页在题设
+声明的是“$\alpha>0$”，但后续
+式（1）、式（2）及提示一致使用常数 $L$。
+故将题设统一记为 $L>0$，
+这是原印参数名不一致的订正。
+
+
+\par\noindent\tapasanswer
+\TapaProofNote{译者补充的反向 Lipschitz 严格证明。}
+由题设内积条件，对
+$h_\pm(x)=\frac L2\|x\|^2\pm f(x)$，
+\[
+ \langle\nabla h_\pm(x)-\nabla h_\pm(y),x-y\rangle
+ =L\|x-y\|^2
+   \pm\langle\nabla f(x)-\nabla f(y),x-y\rangle
+ \ge0.
+\]
+所以 $h_\pm$ 均凸；换言之，
+$f$ 同时是 $L$-半凸和 $L$-半凹函数。
+
+为使无限维 Hilbert 空间中的反向推导
+无须预设 Hessian 存在，
+固定 $x,y\in H$，
+取维数至多二的子空间
+\[
+ V=\operatorname{span}\{y-x,\nabla f(y)-\nabla f(x)\},
+\]
+并把 $f$ 限制在仿射平面 $x+V$ 上。
+原条件对该限制函数仍成立，
+其梯度为 $\nabla f$ 在 $V$ 上的正交投影。
+在有限维空间 $V$ 内，取非负光滑积分核
+作标准卷积平滑 $f_\varepsilon$。
+由于原内积条件在平移后不变，
+再对平移参数积分，
+平滑函数依然满足同一常数 $L$ 的条件。
+
+对光滑的 $f_\varepsilon$，
+将 $y=x+th$ 代入条件再令 $t\to0$，
+有
+\[
+ -L\|h\|^2\le
+ \langle\nabla^2f_\varepsilon(z)h,h\rangle
+ \le L\|h\|^2\qquad(h\in V).
+\]
+Hessian 自伴，故
+$\|\nabla^2f_\varepsilon(z)\|_{\mathrm{op}}\le L$。
+沿线段积分得到
+\[
+ \|\nabla f_\varepsilon(y)-\nabla f_\varepsilon(x)\|
+ \le L\|y-x\|.
+\]
+原函数在 $x,y$ 均可微，
+标准卷积近似的梯度在这两点分别收敛于
+原函数的梯度（在 $V$ 上的投影）。
+令 $\varepsilon\downarrow0$，
+并注意 $V$ 已包含原梯度差，
+便得到
+\[
+ \|\nabla f(y)-\nabla f(x)\|
+ \le L\|y-x\|.
+\]
+若 $V=\{0\}$，结论显然。
+这给出在一般 Hilbert 空间中
+不先假定 $f\in C^2$ 的严格证明。
+
+\tapaproblem{204（$\star\star\star$）}{和为范数平方的两个凸函数}
+设 $H$ 为 Hilbert 空间、$\alpha>0$，
+$f,g:H\to\mathbb R$ 均凸，且
+\begin{equation}
+ f(x)+g(x)=\alpha\|x\|^2\quad(\forall x\in H).
+ \tag{1}
+\end{equation}
+(1) 证明 $f,g$ 都 Gateaux 可微。
+(2) 证明
+\begin{equation}
+ \langle\nabla f(x)-\nabla f(y),
+ \nabla g(x)-\nabla g(y)\rangle\ge0.
+ \tag{2}
+\end{equation}
+并证明 $\nabla f,\nabla g$ 都是
+$2\alpha$-Lipschitz 映射。
+\tapashint 凸函数有单侧方向导数，两个方向导数之和
+是连续线性函数 $2\alpha\langle x,\cdot\rangle$；
+结合凸方向导数的次线性性质。
+\tapascomment 原书强调统一 Lipschitz 常数
+$2\alpha$ 不能普遍改得更小，并与上一题关联。
+
+
+\par\noindent\tapasanswer
+\TapaProofNote{译者补充的可微性与正交增量证明。}
+因为 $f,g$ 为处处有限的连续凸函数，
+每点的次微分 $\partial f(x)$ 与
+$\partial g(x)$ 均非空。
+连续凸函数的次微分和规则给出
+\[
+ \partial f(x)+\partial g(x)
+ =\partial(\alpha\|\cdot\|^2)(x)=\{2\alpha x\}.
+\]
+两个非空集合的 Minkowski 和为单点，
+所以各自只能是单点，
+由凸函数的次微分判据可知
+$f,g$ 都 Gateaux 可微，且
+$\nabla f(x)+\nabla g(x)=2\alpha x$。
+
+由于 $g=\alpha\|\cdot\|^2-f$ 凸，
+对任意 $x,y$ 有
+\[
+ f(y)\le f(x)+\langle\nabla f(x),y-x\rangle
+                +\alpha\|y-x\|^2.
+\]
+以该二次上界对凸函数 $f$ 施行
+第二卷第158题中证明的下降与交换端点论证，
+得到
+\[
+ \langle\nabla f(x)-\nabla f(y),x-y\rangle
+ \ge\frac1{2\alpha}\|\nabla f(x)-\nabla f(y)\|^2.
+\]
+令 $u=\nabla f(x)-\nabla f(y)$，
+$v=\nabla g(x)-\nabla g(y)=2\alpha(x-y)-u$，
+便有
+\[
+ \langle u,v\rangle
+ =2\alpha\langle u,x-y\rangle-\|u\|^2\ge0.
+\]
+由 Cauchy--Schwarz 不等式还得到
+$\|u\|\le2\alpha\|x-y\|$；
+交换 $f,g$ 同理。
+所以两梯度均为 $2\alpha$-Lipschitz 映射。
+取 $f=\alpha\|x\|^2,g=0$，
+可见该普遍系数不能减小。
+
+
+\tapaproblem{205（$\star\star\star$）}{闭凸锥及其极锥的 Moreau 分解}
+设 $(H,\langle\cdot,\cdot\rangle)$ 为 Hilbert 空间，
+$K\subset H$ 为以零为顶点的闭凸锥。
+其负极锥定义为
+\[
+ K^\circ=\{y\in H:\langle y,x\rangle\le0
+                   \quad(\forall x\in K)\}.
+\]
+$K^\circ$ 也是闭凸锥，且
+$(K^\circ)^\circ=K$。
+
+\noindent\textbf{第(1)问：凸锥投影的刻画。}
+对任意 $x\in H$，证明
+\begin{equation}
+ \begin{gathered}
+ z=p_K(x)\\
+ \Longleftrightarrow\
+ z\in K,\quad x-z\in K^\circ,\quad
+       \langle x-z,z\rangle=0.
+ \end{gathered}
+ \tag{1}
+\end{equation}
+
+\noindent\textbf{第(2)问：Moreau 分解。}
+证明以下关于 $x\in H$ 的两个陈述等价：
+\begin{equation}
+ x=x_1+x_2,\quad x_1\in K,\quad
+ x_2\in K^\circ,\quad
+ \langle x_1,x_2\rangle=0;
+ \tag{2-1}
+\end{equation}
+\begin{equation}
+ x_1=p_K(x),\qquad x_2=p_{K^\circ}(x).
+ \tag{2-2}
+\end{equation}
+这一正交分解称为 $x$ 的 Moreau 分解。
+\emph{译校注：}原印式（2-2）把第二个
+$x_2$ 误排为 $x_1$；此处依数学定义修正，
+并保留原式号。
+
+\noindent\textbf{第(3)问：分解的最优性。}
+假设另有不要求正交的分解
+\begin{equation}
+ x=x_1+x_2,\qquad x_1\in K,\quad x_2\in K^\circ.
+ \tag{3}
+\end{equation}
+证明
+\begin{equation}
+ \|x_1\|\ge\|p_K(x)\|,\qquad
+ \|x_2\|\ge\|p_{K^\circ}(x)\|.
+ \tag{4}
+\end{equation}
+
+\noindent\textbf{第(4)问：对称矩阵的例子。}
+取实对称矩阵空间
+$H=S_n(\mathbb R)$，
+内积为 $\langle A,B\rangle=\operatorname{tr}(AB)$。
+设 $K=S_n^+$ 为半正定矩阵锥。
+(a) 证明 $K^\circ=-K$；
+(b) 给出任意 $A\in S_n(\mathbb R)$
+沿 $K$ 与 $K^\circ$ 的 Moreau 分解，
+并写出相应正交投影。
+
+\noindent\textbf{第(5)问：无限维 $L^2$ 的例子。}
+设 $I=(a,b)$ 为实数端点的有限区间，
+$H=L^2(I,\mathbb R)$，
+内积为
+$\langle f,g\rangle_{L^2}=\int_I f(t)g(t)\,\mathrm dt$。
+令 $K$ 是 $L^2$ 中几乎处处非减的函数所成的集合；
+等价地，$g\in K$ 当且仅当存在凸函数
+$F:I\to\mathbb R$，使 $g=F'$ 几乎处处成立。
+
+(a) 证明 $K$ 是闭凸锥。
+记 $\mathcal S$ 为所有将区间 $I$ 映到自身、
+且保持 Lebesgue 测度的映射
+$h:I\to I$ 组成的集合。
+恒等映射 $\operatorname{id}_I$ 显然属于
+$\mathcal S$。
+原书允许直接使用以下结论：
+\begin{equation}
+ g\in K
+ \Longleftrightarrow
+ \langle g,h-\operatorname{id}_I\rangle_{L^2}\le0
+ \quad(\forall h\in\mathcal S).
+ \tag{5}
+\end{equation}
+不要求另外证明这一刻画。
+
+(b) 由式（5）证明：
+$K^\circ$ 是以下凸锥 $L$
+在 $L^2(I)$ 中的闭包：
+\begin{equation}
+ L=\left\{
+ \sum_{j=1}^{k}\alpha_j(h_j-\operatorname{id}_I):
+ \begin{array}{l}
+ k\in\mathbb N,\ \alpha_j\ge0,\\
+ h_j\in\mathcal S\ (1\le j\le k)
+ \end{array}
+ \right\}.
+ \tag{6}
+\end{equation}
+
+(c) 对任意 $\varphi\in L^2(I)$，
+证明存在凸函数 $F:I\to\mathbb R$
+（在加法常数意义下唯一）和 $h\in K^\circ$，
+使
+\begin{equation}
+ \varphi=F'+h,\qquad
+ \langle F',h\rangle_{L^2}=0.
+ \tag{7}
+\end{equation}
+
+\tapashint
+第(1)问：将闭凸集投影的变分不等式用于锥 $K$，
+并利用 $z\in K$ 时 $\lambda z\in K$
+对一切 $\lambda\ge0$ 成立。
+
+第(2)问：画出平面中的闭凸锥及其负极锥，
+理解式（2-1）和（2-2）所表示的正交关系。
+
+第(4)问：若
+$A=U\operatorname{diag}(\lambda_1,\ldots,\lambda_n)U^{\mathsf T}$，
+将每个 $\lambda_i$ 分为
+$\lambda_i^+=\max(\lambda_i,0)$、
+$\lambda_i^-=\min(\lambda_i,0)$，
+它们正是 $\mathbb R^n$ 的正正交锥
+及其负极锥上的 Moreau 分解。
+
+第(5)问（b）：$L$ 是集合
+$\{h-\operatorname{id}_I:h\in\mathcal S\}$
+生成的凸锥。
+
+\tapasanswer
+第(4)问（b）：
+\[
+ p_K(A)=U\operatorname{diag}(\lambda_1^+,\ldots,\lambda_n^+)
+                   U^{\mathsf T},\quad
+ p_{K^\circ}(A)=U\operatorname{diag}(\lambda_1^-,\ldots,\lambda_n^-)
+                   U^{\mathsf T}.
+\]
+第(5)问（b）：原作者指出，
+这一结论直接来自原题允许使用的式（5）
+和闭凸锥的双极恒等式
+$(K^\circ)^\circ=K$。
+
+\tapascomment
+Moreau 正交分解由 J.-J.~Moreau（1965年）提出，
+是闭线性子空间 $V$ 上正交分解的推广；
+在线性情形中 $K^\circ=V^\perp$，并有
+\[
+ x=p_V(x)+p_{V^\perp}(x),\qquad
+ \langle p_V(x),p_{V^\perp}(x)\rangle=0.
+\]
+与线性子空间的情况不同，
+对于一般凸锥，
+满足式（3）的非正交分解可以不唯一。
+式（4）表明 Moreau 的正交分解在
+两个分量的范数方面具有最优性。
+
+
+\par\noindent\tapasanswer
+\TapaProofNote{译者补充的 Moreau 分解前四问。}
+闭凸锥投影的变分不等式是
+\[
+ z=p_K(x)\Longleftrightarrow
+ z\in K,\quad
+ \langle x-z,y-z\rangle\le0\quad(y\in K).
+\]
+将 $y=0$ 和 $y=2z$ 分别代入，
+得到 $\langle x-z,z\rangle=0$；
+于是原不等式等价于
+$\langle x-z,y\rangle\le0$ 对每个 $y\in K$，
+即 $x-z\in K^\circ$。
+令 $z=p_K(x)$、$w=x-z$；
+由于 $w\in K^\circ$ 且 $\langle z,w\rangle=0$，
+对任意 $v\in K^\circ$，
+\[
+ \langle x-w,v-w\rangle
+ =\langle z,v-w\rangle
+ \le0,
+\]
+故 $w=p_{K^\circ}(x)$，
+从而 $x=z+w$ 正交分解。
+
+若 $x=x_1+x_2$，
+$x_1\in K$、$x_2\in K^\circ$，
+不要求两项正交；
+由投影与锥的极性条件，
+\[
+ \|p_K(x)\|
+ =\sup_{\substack{v\in K\\\|v\|\le1}}\langle x,v\rangle
+ \le\|x_1\|,
+\]
+且交换两个互为极锥的锥后也有
+$\|p_{K^\circ}(x)\|\le\|x_2\|$。
+这证明第(3)问。
+对 $K=S_n^+$，
+若 $Y\in K^\circ$，
+用 $xx^{\mathsf T}\in K$ 测试，
+得 $x^{\mathsf T}Yx\le0$，
+从而 $Y\preceq0$；
+反向由迹与谱分解立即成立，
+故 $K^\circ=-K$。
+若 $A=U\operatorname{diag}(\lambda_i)U^{\mathsf T}$，
+正、负特征值部分的矩阵互相正交，
+按 Moreau 分解的唯一性，
+其正、负部分就是原书给出的两项投影。
+
+
+\input{chapters/volume2-supplement-205-part5.tex}
+
+\tapaproblem{206（$\star\star\star$）}{Hilbert 空间闭凸集投影的方向导数}
+原著题首称 $C$ 为 Hilbert 空间 $H$ 中的闭集，
+随后在提示和证明中实际使用了其凸性。
+为保证正交投影唯一及切锥为闭凸锥，
+这里按题目的数学意图假定
+$C\subset H$ 是非空\emph{闭凸集}。
+设 $x\in C$，记 $p_C$ 为正交投影。
+
+在点 $x$ 处定义切锥：
+\begin{equation}
+ \begin{gathered}
+ d\in T_C(x)\ \Longleftrightarrow\
+ \text{存在 }t_n>0,\ t_n\to0,\ d_n\to d,\\
+ \text{使 }x+t_nd_n\in C\quad(n\ge1).
+ \end{gathered}
+ \tag{1}
+\end{equation}
+该集合是以原点为顶点的闭凸锥。
+
+证明对于每个 $d\in H$，
+投影 $p_C$ 在 $x$ 的右方向导数存在，且
+\begin{equation}
+ p_C'(x;d)=
+ \lim_{t\downarrow0}
+ \frac{p_C(x+td)-p_C(x)}{t}
+ =p_{T_C(x)}(d),
+ \tag{2}
+\end{equation}
+其中极限为 $H$ 的\emph{强收敛}。
+
+\tapashint
+由 $C$ 的凸性，切锥还可写为
+\begin{equation}
+ T_C(x)=\overline{
+ \{\lambda(c-x):\lambda\ge0,\ c\in C\}}.
+ \tag{3}
+\end{equation}
+其负极锥是点 $x$ 处的法锥
+$N_C(x)=[T_C(x)]^\circ$，也可由
+\begin{equation}
+ v\in N_C(x)
+ \Longleftrightarrow
+ \langle v,c-x\rangle\le0
+ \quad(\forall c\in C)
+ \tag{4}
+\end{equation}
+定义。
+
+结合前一题 Moreau 分解和正交投影的
+变分不等式，可在平面上画图理解式（2）。
+无限维问题的困难在于：
+有界数列可取得弱收敛子列，
+而题目要求最终证明\emph{强收敛}。
+为此先可考虑有限维情形；
+对任意选取的 $t_n>0$、$t_n\to0$，
+令
+\begin{equation}
+ u_n=\frac{p_C(x+t_nd)-x}{t_n}.
+ \tag{5}
+\end{equation}
+
+\tapasanswer
+原作者只给出下列三个证明步骤：
+第一，利用投影的非扩张性证明
+$\|u_n\|\le\|d\|$，并取得一个弱收敛子列；
+第二，证明任何这样的弱极限
+必等于 $p_{T_C(x)}(d)$；
+第三，进一步证明整列在范数意义下
+收敛到该投影。原版未写出详细证明。
+
+\tapascomment
+这个方向导数公式在固体力学中有重要用途，
+包括接触问题、摩擦问题等。
+通过 Moreau 分解，可将固体 $C$ 上的点
+$x$ 处的力或速度分成切向分量和法向分量。
+
+原书特意选择 $x\in C$，从而
+$p_C(x)=x$。若 $x\notin C$，
+上述右方向导数不一定存在，
+甚至在 $H=\mathbb R^3$ 中已有反例。
+
+\emph{译校注：}原著物理第213页最初只说
+$C$ 是闭集，却在同页提示中
+明确要求\emph{利用 $C$ 的凸性}；
+这里将凸性列为命题条件，不是
+在任意闭集上无条件主张单值正交投影。
+
+
+\textbf{独立严格证明：}
+对于 $t>0$ 定义非空闭凸集
+\[
+ C_t=\frac{C-x}{t}=\{(c-x)/t:c\in C\}.
+\]
+投影的平移与正缩放性质给出
+\[
+ \frac{p_C(x+td)-x}{t}=p_{C_t}(d).
+\]
+如果 $0<s<t$，因为 $x\in C$ 且 $C$ 凸，
+对任意 $c\in C$ 均有
+$x+(s/t)(c-x)\in C$，故 $C_t\subseteq C_s$。
+也就是说，$C_t$ 在 $t\downarrow0$ 时\emph{递增}。
+其并集的闭包正是切锥
+\[
+ \overline{\bigcup_{t>0}C_t}
+ =\overline{\bigcup_{\lambda>0}\lambda(C-x)}
+ =T_C(x).
+\]
+由 Hilbert 空间中递增非空闭凸集的正交投影
+\emph{强收敛定理}（第二卷第149题已给出证明），
+\[
+ p_{C_t}(d)\longrightarrow p_{T_C(x)}(d)
+ \qquad(t\downarrow0).
+\]
+这正是原书要求的强意义右方向导数。
+此处不需假定 $H$ 有限维，但必须保留
+$C$ 的闭性与凸性。
+
+\tapaproblem{207（$\star\star\star$）}{von Neumann 两个闭子空间的交替投影}
+设 $V_1,V_2$ 为 Hilbert 空间 $H$ 的闭线性子空间，
+任取 $x\in H$，构造
+\begin{equation}
+ \begin{aligned}
+ &x_0=x,\\
+ &x_{2n-1}=p_{V_1}(x_{2n-2}),\qquad
+ x_{2n}=p_{V_2}(x_{2n-1})\quad(n\ge1).
+ \end{aligned}
+ \tag{1}
+\end{equation}
+证明 $x_n$ 强收敛至
+$p_{V_1\cap V_2}(x)$。
+\tapashint 先在有限维空间理解几何构造，
+然后处理无限维中弱收敛与强收敛的区别；
+两个闭子空间本身都是完备的。
+\tapasanswer 原书给出的证明步骤是：
+(a) $\|x_n\|$ 非增；
+(b) 偶数子列在 $V_2$ 中为 Cauchy 列；
+(c) 全序列强收敛于 $V_1\cap V_2$ 中某点；
+(d) 该点为 $p_{V_1\cap V_2}(x)$。
+\tapascomment 若交替投影的是两个一般闭凸集，
+极限不一定为到交集的正交投影；
+原书指出二维就可构造反例。
+
+\textbf{Hilbert 空间强收敛的另一种独立证明：}
+记 $P_i=p_{V_i}$，在闭子空间 $V_2$ 上定义
+$T=P_2P_1P_2$。因为 $P_i$ 都是自伴正交投影，
+$T$ 是自伴正算子，并满足 $0\preceq T\preceq I$。
+利用
+\[
+ \langle Tv,v\rangle=\|P_1v\|^2
+ \quad(v\in V_2)
+\]
+及正交投影的范数判据可知
+\[
+ \ker(I-T)\big|_{V_2}=V_1\cap V_2.
+\]
+由有界自伴算子的谱定理，
+对于任意 $v\in V_2$，$T^nv$ 都\emph{强收敛}到
+$V_1\cap V_2$ 上的正交投影 $P_\cap v$：
+其谱乘子 $t^n$ 在 $[0,1]$ 上趋于
+$\mathbf1_{\{1\}}(t)$，再用控制收敛定理。
+由交替投影的递推，
+\[
+ x_{2n}=T^{n-1}P_2P_1x\qquad(n\ge1),
+\]
+故
+\[
+ x_{2n}\to P_\cap P_2P_1x=P_\cap x.
+\]
+又 $x_{2n+1}=P_1x_{2n}$ 且 $P_1$ 连续，
+因此奇数子列也收敛到同一个 $P_\cap x$。
+这完成全序列的强收敛证明。
+\emph{证明路线说明：}此为借助谱定理的替代证明，
+并非声称原书所述的初等Cauchy 列证明已逐行重构。
+
+\tapasanswer
+\input{chapters/volume2-supplement-207-cauchy.tex}
+
+\tapaproblem{208（$\star\star\star$）}{Hermite 多项式与 $L^2(\mathbb R)$ 中的 Fourier 变换}
+Hermite 函数由适当缩放的 Hermite 多项式乘以
+$e^{-\pi x^2}$ 构成；
+它们给出 $L^2(\mathbb R)$ 的正交基，
+同时是 Fourier 变换的特征函数。
+这里所讨论的 Fourier 变换以复数为值；
+因此在讲它作为等距算子时，
+应把空间严格理解为
+$L^2(\mathbb R;\mathbb C)$，
+采用复内积
+$\langle f,g\rangle=\int_{\mathbb R}
+ f(x)\overline{g(x)}\,\mathrm dx$。
+\emph{译校注：}原书导言仅以实函数的乘积
+说明 $L^2$ 内积；
+但 Fourier 变换一般并不保持实值，
+因而以下四个复特征子空间的叙述
+应在复 Hilbert 空间中理解。
+(1) Hermite 多项式：对非负整数 $n$ 定义
+\begin{equation}
+ H_n(x)=(-1)^ne^{x^2/2}
+ \frac{\mathrm d^n}{\mathrm dx^n}e^{-x^2/2}.
+ \tag{1}
+\end{equation}
+(a) 证明递推关系
+\begin{equation}
+ H_n(x)=xH_{n-1}(x)-H'_{n-1}(x)
+ \qquad(n\ge1).
+ \tag{2}
+\end{equation}
+(b) 求 $H_6$。
+(2) Hermite 函数：定义
+\begin{equation}
+ h_n(x)=e^{\pi x^2}\frac{\mathrm d^n}{\mathrm dx^n}
+ (e^{-2\pi x^2}).
+ \tag{3-1}
+\end{equation}
+\begin{equation}
+ h_n(x)=(-2\sqrt\pi)^ne^{-\pi x^2}
+ H_n(2\sqrt\pi x).
+ \tag{3-2}
+\end{equation}
+(a) 求 $h_2$；
+(b) 证明以下微分递推：
+\begin{equation}
+ h_n(x)=h'_{n-1}(x)-2\pi x h_{n-1}(x)
+ \qquad(n\ge1).
+ \tag{4}
+\end{equation}
+(3) 对 $L^1$ 函数取 Fourier 变换约定
+\[
+ \widehat f(\xi)=\int_{\mathbb R}
+ e^{-2\pi ix\xi}f(x)\,\mathrm dx.
+\]
+(a) 证明
+\begin{equation}
+ \widehat h_n=(-i)^nh_n\qquad(n\ge0).
+ \tag{5}
+\end{equation}
+(b) 证明 $(h_n)_{n\ge0}$ 构成
+$L^2(\mathbb R)$ 的正交基。
+(4) 令 $e_n=h_n/\|h_n\|_2$。
+按 $n$ 除以 $4$ 的余数，将正交基分成
+四个闭子空间 $\mathcal H_0,\ldots,\mathcal H_3$，
+\[
+ L^2(\mathbb R)=
+ \mathcal H_0\oplus\mathcal H_1\oplus
+ \mathcal H_2\oplus\mathcal H_3.
+\]
+对分解 $f=f_0+f_1+f_2+f_3$ 定义
+\begin{equation}
+ \mathcal Ff=f_0-if_1-f_2+if_3.
+ \tag{6}
+\end{equation}
+(a) 证明它与 $L^1\cap L^2$ 上的积分 Fourier 变换一致；
+(b) 证明 $\mathcal F$ 是 $L^2$ 上的等距算子。
+(5) 从 $L^1$、$L^2$ 扩展到 $L^p$（$1\le p\le2$）：
+(a) 证明 Fourier 变换在 $L^1+L^2$ 上定义无歧义；
+(b) 证明 $L^p\subset L^1+L^2$，
+并据此给出 $L^p$ 上 Fourier 变换的定义。
+\tapashint (3)(a) 可对 $n$ 归纳，
+利用
+$\widehat{f'}(\xi)=2\pi i\xi\widehat f(\xi)$
+以及乘以 $x$ 与 Fourier 像函数求导的联系。
+(3)(b) 先证两两正交，再证若某 $L^2$ 函数
+与全部 $h_n$ 正交，则该函数为零。
+\tapasanswer (1)(b)
+$H_6(x)=x^6-15x^4+45x^2-15$；
+(2)(a)
+$h_2(x)=4\pi(4\pi x^2-1)e^{-\pi x^2}$。
+\tapascomment
+借助 Hermite 函数的正交基来定义
+$L^2$ Fourier 变换的方法，源于
+N.~Wiener（1933年）。
+Fourier 变换在四个特征子空间上的特征值
+依次为 $1,-i,-1,i$；
+在这些子空间上，Fourier 变换相当于
+分别旋转 $0,-\pi/2,\pi,\pi/2$。
+
+由第(3)问（b）的完备正交性，
+每个 $f\in L^2(\mathbb R;\mathbb C)$
+均可写为原书给出的正交基展开式：
+\[
+ f=\sum_{n=0}^{\infty}
+ \frac{\langle f,h_n\rangle}
+      {\|h_n\|_2^2}\,h_n,
+\]
+其中级数在 $L^2$ 范数意义下收敛。
+
+作者最后推荐继续阅读：
+J.-B.~Hiriart-Urruty、M.~Pradel，
+\emph{La transformation de Fourier de fonctions:
+au-delà de $L^1$ et $L^2$}，
+\emph{Revue de la filière Mathématiques}
+（原称 \emph{Revue de Mathématiques Spéciales}），
+第2期（2002—2003年），25—31页。
+
+\par\noindent\tapasanswer
+\TapaProofNote{译者补充的 Hermite 正交基与 Fourier 特征值证明。}
+记
+$D=\frac{d}{dx}-2\pi x$，
+由题设递推关系
+$h_n=D^nh_0$，
+其中 $h_0(x)=e^{-\pi x^2}$。
+在约定
+$\widehat f(\xi)=\int e^{-2\pi ix\xi}f(x)\,dx$
+下，高斯积分给出
+$\widehat h_0=h_0$。
+对快速下降的光滑函数，
+\[
+ \widehat{f'}(\xi)=2\pi i\xi\,\widehat f(\xi),
+ \qquad
+ \widehat{xf}(\xi)=\frac{i}{2\pi}
+             \frac d{d\xi}\widehat f(\xi).
+\]
+所以 $\widehat{Df}=-iD\widehat f$，
+逐次应用立即得到
+\[
+ \widehat h_n=(-i)^nh_n.
+\]
+这一步包含了题设全部 $2\pi$ 缩放因子。
+
+又因为
+$h_n=(-2\sqrt\pi)^n
+e^{-\pi x^2}H_n(2\sqrt\pi x)$，
+且 $H_n$ 为首一的 $n$ 次多项式，
+Hermite 多项式的 Rodrigues 公式
+与反复分部积分给出
+\[
+ \int_{\mathbb R}
+ H_m(y)H_n(y)e^{-y^2/2}\,dy=0
+ \qquad(m\ne n).
+\]
+故 $(h_n)$ 在 $L^2(\mathbb R)$ 中两两正交。
+
+为证明其\emph{完备性}，假设 $g\in L^2$
+与所有 $h_n$ 正交。
+由于 $\{H_n:n\ge0\}$ 张成全部多项式，
+有
+$\int g(x)e^{-\pi x^2}x^k\,dx=0$
+对所有 $k\ge0$ 成立。
+定义整个函数
+\[
+ G(z)=\int_{\mathbb R}
+          g(x)e^{-\pi x^2}e^{zx}\,dx.
+\]
+对每个有界复区域，Cauchy--Schwarz
+与 Gaussian 积分提供统一可积的控制，
+因而 $G$ 全纯，且全部 Taylor 系数
+$G^{(k)}(0)$ 等于上述消失的矩。
+故 $G\equiv0$。
+在虚轴 $z=-2\pi i\xi$ 上，
+$G$ 是 $g e^{-\pi x^2}\in L^1$
+的 Fourier 变换；
+由其单射性
+$g e^{-\pi x^2}=0$ 几乎处处，
+故 $g=0$。这证明 $(h_n)$ 为完整正交系。
+
+由正交归一基，按 $n\bmod4$ 分组的
+四个闭子空间给出正交直和分解；
+Fourier 变换在各个分量上乘以
+$1,-i,-1,i$，故保持 $L^2$ 范数，
+并在稠密的 Hermite 有限线性组合上
+与积分定义一致。
+进一步由两种变换的等距性和密度，
+得到对 $L^1\cap L^2$ 的一致延拓。
+对于 $L^1+L^2$，若
+$f=f_1+f_2=f_1'+f_2'$，
+则 $f_1-f_1'=f_2'-f_2\in L^1\cap L^2$，
+两种原定义在该交集相同，
+所以得到的 Fourier 变换不依赖分解。
+
+% === MERGED SOURCE END: volume2-problems-196-208.tex ===

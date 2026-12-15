@@ -1,0 +1,289 @@
+% Raffoul (2025), 用户原PDF物理页391—399：第6章开篇、§6.1、定义6.1.1—6.1.3、
+% 例6.1—6.3、定理6.1.1—6.1.2及证明。属于八份计划3/8。
+\chapter{Lyapunov 函数}
+
+本章讨论以俄罗斯数学家 Aleksandr Mikhailovich Lyapunov 命名的
+\textbf{Lyapunov 函数}。Lyapunov 于1892年在哈尔科夫大学完成了
+题为《运动稳定性的一般问题》的论文，开创了非线性动力系统的
+系统稳定性研究方法。相关工作最初以俄文发表，后来译为法文；
+它对积分方程、积分微分方程、泛函微分方程和离散动力系统的
+稳定性理论产生了深远影响。Lyapunov 方法的核心是构造一个
+标量函数，并考察它沿系统轨道是否增加。
+本章中§6.2、§6.3、§6.5与§6.6包括较高阶内容，
+可以用作离散动力系统专题阅读的素材。
+
+\section{Lyapunov 函数导论}
+
+Lyapunov 函数的存在对于许多差分方程和微分方程的稳定性判定
+十分重要。一般情形下，构造这种函数没有统一的直接步骤；
+但对若干自治的常系数系统，可以尝试二次型。
+即使对应线性化系统的平衡点是中心，
+Lyapunov 函数也可能帮助判定原非线性系统的稳定性。
+
+令 $G\subset\mathbb R^k$ 是开集，考虑自治差分方程组
+\begin{equation}
+\mathbf x(n+1)=\mathbf f(\mathbf x(n)),
+\tag{6.1.1}\label{eq:raffoul-6-1-1}
+\end{equation}
+其中 $\mathbf f:G\to\mathbb R^k$ 连续，
+$\mathbf x^*$ 是平衡点，即
+$\mathbf f(\mathbf x^*)=\mathbf x^*$。
+
+\begin{definition}{Lyapunov函数（原著定义 6.1.1）}{raffoul-lyapunov-definition}
+设连续函数 $V:\mathbb R^k\to\mathbb R$。
+\begin{enumerate}
+\item[(i)] $V$ 沿式~\eqref{eq:raffoul-6-1-1}
+轨道的\textbf{差分}或\textbf{变化量}定义为
+\[
+\boxed{\Delta V(\mathbf x)
+=V(\mathbf f(\mathbf x))-V(\mathbf x)
+=V(\mathbf x(n+1))-V(\mathbf x(n))}.
+\]
+\item[(ii)] 在集合 $H\subset\mathbb R^k$ 上，
+若 $V(\mathbf x^*)=0$、
+对 $\mathbf x\ne\mathbf x^*$ 有 $V(\mathbf x)>0$，
+并且当 $\mathbf x,\mathbf f(\mathbf x)\in H$ 时
+$\Delta V(\mathbf x)\le0$，
+则称 $V$ 为该集合上的\textbf{Lyapunov函数}。
+\item[(iii)] 若在相关的非平衡点上进一步有
+$\Delta V(\mathbf x)<0$，则称为\textbf{严格Lyapunov函数}。
+\item[(iv)] 记
+\[
+B_\gamma(\mathbf x)
+=\{\mathbf y\in\mathbb R^k:\|\mathbf y-\mathbf x\|<\gamma\}.
+\]
+若 $V(\mathbf x^*)=0$，且存在 $\gamma>0$，
+使 $\mathbf x\in B_\gamma(\mathbf x^*)\setminus\{\mathbf x^*\}$
+时 $V(\mathbf x)>0$，则称 $V$
+在平衡点 $\mathbf x^*$ \textbf{正定}。
+\end{enumerate}
+\end{definition}
+
+\begin{example}{原著例 6.1：标量线性方程}{raffoul-example-6-1}
+考虑
+\[
+x(n+1)=ax(n),\qquad x(0)=x_0.
+\]
+原点是平衡点。令 $V(x)=|x|$，则
+\[
+\Delta V(x(n))
+=|x(n+1)|-|x(n)|
+=(|a|-1)|x(n)|.
+\]
+当 $|a|\le1$ 时，$\Delta V\le0$，
+原点稳定；当 $|a|<1$ 时，
+$\Delta V<0$ 对 $x\ne0$ 成立，原点指数稳定；
+当 $|a|>1$ 时原点不稳定。
+\emph{译校注：} 原书只显式提到了 $a=0$ 的稳定性，
+并未完整列出 $|a|=1$ 的稳定但不渐近稳定边界；
+这里把源函数的推论按正确的全参数分类写出。
+\end{example}
+
+一个系统可以拥有不止一个满足条件的 Lyapunov 函数。
+
+\begin{example}{原著例 6.2：平方映射}{raffoul-example-6-2}
+考虑标量递推
+\[
+x(n+1)=x(n)^2,\qquad x(0)=x_0.
+\]
+其平衡点为 $x^*=0,1$。
+先研究 $x^*=0$，取 $V(x)=x^2$：
+\[
+\Delta V(x)=x^4-x^2=x^2(x^2-1)<0
+\quad\text{当 }0<|x|<1.
+\]
+因此原点渐近稳定。
+也可取 $V(x)=|x|$，则
+\[
+\Delta V(x)=x^2-|x|
+=(|x|-1)|x|<0
+\quad\text{当 }0<|x|<1.
+\]
+再讨论平衡点 $x^*=1$。试取 $V(x)=(x-1)^2$：
+\[
+\begin{aligned}
+\Delta V(x)
+&=(x^2-1)^2-(x-1)^2\\
+&=(x-1)^2\bigl[(x+1)^2-1\bigr].
+\end{aligned}
+\]
+在 $x=1$ 的充分小去心邻域，
+$(x+1)^2-1>0$，故 $\Delta V>0$，
+说明 $x^*=1$ 不稳定。
+\emph{译校注：} 源书先在 $-2<x<0$ 上得到
+$\Delta V<0$，随后又误把它解释为“该区间内解趋向平衡点1”。
+实际上此区间靠近的是平衡点0而非1；
+原著随后也承认该推论与解的唯一性矛盾。
+正确解释是函数 $V=(x-1)^2$ 只有在平衡点1附近
+才可用来判定平衡点1的稳定性，且其差分在该邻域为正。
+\end{example}
+
+\subsection{自治系统的稳定性}
+
+设 $D\subset\mathbb R^k$ 为包含原点的开集，
+$\mathbf f:D\to\mathbb R^k$ 满足
+$\mathbf f(\mathbf0)=\mathbf0$。考虑初值问题
+\begin{equation}
+\mathbf x(n+1)=\mathbf f(\mathbf x(n)),
+\qquad\mathbf x(0)=\mathbf x_0,\quad n\ge0.
+\tag{6.1.2}\label{eq:raffoul-6-1-2}
+\end{equation}
+
+\begin{definition}{开球（原著定义 6.1.2）}{raffoul-ball-def}
+对 $\mathbf x^*\in\mathbb R^k$ 及 $r>0$，
+称
+\[
+B_r(\mathbf x^*)=
+\{\mathbf x\in\mathbb R^k:
+\|\mathbf x-\mathbf x^*\|<r\}
+\]
+为以 $\mathbf x^*$ 为中心、半径为 $r$ 的\textbf{开球}。
+\end{definition}
+
+\begin{definition}{稳定性与渐近稳定性（原著定义 6.1.3）}{raffoul-lyapunov-stability-def}
+对式~\eqref{eq:raffoul-6-1-2} 的平衡点 $\mathbf x^*$：
+\begin{enumerate}
+\item[(a)] 若对任意 $\varepsilon>0$，
+存在 $\delta=\delta(\varepsilon)>0$
+使 $\mathbf x_0\in B_\delta(\mathbf x^*)$
+蕴含
+$\mathbf x(n,\mathbf x_0)\in B_\varepsilon(\mathbf x^*)$
+对所有 $n\ge0$ 成立，则称该平衡点\textbf{稳定}；
+\item[(b)] 若它稳定，并且存在半径 $\gamma>0$，
+使对所有 $\mathbf x_0\in B_\gamma(\mathbf x^*)$
+都有 $\mathbf x(n,\mathbf x_0)\to\mathbf x^*$，
+则称其\textbf{渐近稳定}。
+\end{enumerate}
+\end{definition}
+\emph{译校注：} 原印 (b) 仅在原点处表述，
+这里依原著先前平移平衡点的约定写为一般 $\mathbf x^*$。
+对自治系统，其余条件相同。
+
+\begin{example}{原著例 6.3：二维缩放}{raffoul-example-6-3}
+考虑
+\[
+\begin{cases}
+x(n+1)=\frac12x(n),\\
+y(n+1)=\frac12y(n).
+\end{cases}
+\]
+对初值 $x(0)=c_1$、$y(0)=c_2$，
+\[
+\begin{pmatrix}x(n)\\y(n)\end{pmatrix}
+=\begin{pmatrix}c_1\,2^{-n}\\c_2\,2^{-n}\end{pmatrix}.
+\]
+所以
+\[
+\|\mathbf x(n)\|_2
+=\sqrt{c_1^2+c_2^2}\,2^{-n}
+\le\sqrt{c_1^2+c_2^2}
+\]
+并且 $\mathbf x(n)\to(0,0)$。
+原点稳定且渐近稳定。
+\end{example}
+
+\begin{theorem}{Lyapunov稳定判据（原著定理 6.1.1）}{raffoul-lyapunov-stable}
+设 $V:D\to[0,\infty)$ 连续，
+$V(\mathbf0)=0$，
+$V(\mathbf x)>0$ 对 $\mathbf x\ne\mathbf0$ 成立，
+并且在包含原点的邻域内
+$\Delta V(\mathbf x)\le0$。
+则式~\eqref{eq:raffoul-6-1-2} 的零解稳定。
+\end{theorem}
+\begin{proof}
+这里的离散步进可能直接跨过某个球面，
+因此不能沿用连续时间轨道“必须经过球面”的说法。
+但\emph{原假设已足够}：由
+$\mathbf f(\mathbf0)=\mathbf0$、
+$\mathbf f$ 在零点连续以及 $V$ 正定，
+可以直接构造一个紧致环带障碍。
+
+任给足够小的 $\varepsilon>0$，
+使闭球 $\overline B_\varepsilon(\mathbf0)$
+包含在 $D$ 和 $\Delta V\le0$ 的适用邻域内。
+由 $\mathbf f$ 在零点连续，可取
+$0<\eta<\varepsilon$，使
+\[
+\|\mathbf x\|<\eta
+\quad\Longrightarrow\quad
+\|\mathbf f(\mathbf x)\|<\varepsilon.
+\]
+在紧致环带
+\[
+K_{\eta,\varepsilon}
+=\{\mathbf y:\eta\le\|\mathbf y\|\le\varepsilon\}
+\]
+上，$V$ 连续且严格正定，故
+\[
+m=\min_{\mathbf y\in K_{\eta,\varepsilon}}
+V(\mathbf y)>0.
+\]
+由 $V(\mathbf0)=0$ 及连续性，
+选择 $0<\delta<\eta$，
+使 $\|\mathbf x_0\|<\delta$
+蕴含 $V(\mathbf x_0)<m$。
+
+反设轨道第一次离开 $B_\eta(\mathbf0)$
+是在 $n_*\ge1$。
+由于 $\|\mathbf x(n_*-1)\|<\eta$，
+连续性选择保证
+$\|\mathbf x(n_*)\|<\varepsilon$；
+因此 $\mathbf x(n_*)\in K_{\eta,\varepsilon}$，
+故 $V(\mathbf x(n_*))\ge m$。
+另一方面，对所有 $0\le j<n_*$，
+$\mathbf x(j)\in B_\eta$，
+且迭代终点均处于 $D$，
+于是逐次使用 $\Delta V\le0$ 得
+\[
+V(\mathbf x(n_*))
+\le V(\mathbf x_0)<m,
+\]
+矛盾。所以轨道始终留在 $B_\eta$，
+从而对任意初始 $\varepsilon$ 都稳定。
+\end{proof}
+\emph{译校说明（离散跨球面的正确处理）：}
+原书直接依赖“轨道不能穿过球面”的说法
+对离散时间系统不充分；
+此前译稿虽注意到这一缺口，却误把
+\emph{另行假设前向不变区域}列成必要附加条件。
+上述双半径--紧致环带证明仅使用
+\textbf{本定理已列出的}连续性、正定性和
+局部 $\Delta V\le0$，就严格推出不变小邻域。
+这与任意给定子水平集（例如后述定理6.2.1）
+是否前向不变是不同问题，不能混淆。
+
+\begin{theorem}{严格Lyapunov渐近稳定判据（原著定理 6.1.2）}{raffoul-lyapunov-AS}
+设式~\eqref{eq:raffoul-6-1-2}
+存在正定连续函数 $V:D\to[0,\infty)$，
+使在原点的某个合适的前向不变邻域中
+$\Delta V(\mathbf x)<0$ 对 $\mathbf x\ne0$ 成立。
+则原点渐近稳定。
+\end{theorem}
+\begin{proof}
+由定理 6.1.1，原点稳定。
+沿轨道的 $V(\mathbf x(n))$ 非负、严格递减，
+故收敛到某个 $c\ge0$。
+若 $c>0$，由稳定性可把轨道限制在一个紧致球体，
+并选取 $0<\beta<\varepsilon$，
+使 $V(\mathbf x)<c$ 对所有
+$\mathbf x\in B_\beta(0)$ 成立。
+这表示轨道不能进入该更小的球，
+所以始终停留于紧致环带
+$\{\mathbf x:\beta\le\|\mathbf x\|\le\varepsilon\}$。
+由 $\Delta V<0$ 及连续性，
+环带上存在 $m>0$，使
+$\Delta V(\mathbf x)\le-m$。
+于是
+\[
+V(\mathbf x(n))
+\le V(\mathbf x(0))-mn\to-\infty,
+\]
+与 $V\ge0$ 矛盾。
+故 $c=0$。
+若 $\mathbf x(n)\not\to0$，
+可选取 $\|\mathbf x(n_j)\|\ge\alpha>0$
+的子列，由紧致性存在收敛子列，
+其极限 $\mathbf z\ne0$ 满足
+$V(\mathbf z)=0$，与正定性矛盾。
+故 $\mathbf x(n)\to0$，并且原点渐近稳定。
+\end{proof}

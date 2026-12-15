@@ -1,0 +1,125 @@
+% Raffoul (2025) 原PDF物理第149—154页，第三章引言与§3.1全部。
+\chapter{\texorpdfstring{$Z$}{Z} 变换}
+
+本章研究和发展 $Z$ 变换。$Z$ 变换是一种强大的数学工具，可用于分析、设计和综合离散时间系统。其应用范围从信号处理延伸至控制系统分析，因此在工程和科学的众多领域具有重要价值。
+
+通过 $Z$ 变换，可以在频域中描述离散时间信号与系统。把信号由时域转换至 $Z$ 域之后，就能研究其幅频响应、相频响应、极点和零点等频率特征，从而更容易理解系统的行为、稳定性和性能。$Z$ 变换广泛应用于数字信号处理，并为数字滤波器的分析和设计提供框架。滤波器可用于降噪、信号放大和频率修改；借助 $Z$ 变换，还可以研究其频率响应、相位响应和群时延。
+
+\section{引言}
+
+本节给出发展 $Z$ 变换所需的若干基础定义。
+
+\begin{definition}{指数阶数列（原著定义 3.1.1）}{raffoul-z-exponential-order}
+如果存在数 $r>0$、整数 $N>0$ 以及适当的常数 $c\ge0$，使
+\[
+|x(n)|\le r\,c^n,\qquad\text{对所有 }n>N,
+\]
+则称数列 $x(n)$ 为\textbf{指数阶}数列。
+\end{definition}
+
+\begin{definition}{单边 $Z$ 变换（原著定义 3.1.2）}{raffoul-z-one-sided}
+指数阶数列 $x(n)$ 的 $Z$ 变换记作 $Z[x(n)]$，定义为
+\begin{equation}
+Z[x(n)]=\sum_{n=0}^{\infty}x(n)z^{-n},
+\qquad |z|>\rho,
+\tag{3.1.1}\label{eq:raffoul-3-1-1}
+\end{equation}
+其中 $z$ 是复数，$\rho$ 是与该级数相应的收敛半径。
+\end{definition}
+
+在原著定义 3.1.2 中，所考虑数列的自变量为 $n\in\mathbb N_0$。作者还写道，对非正整数 $n\le0$ 令 $u(n)=0$；这里须注意这可能同时迫使 $u(0)=0$，与一般单边变换保留 $x(0)$ 的定义不一致。若仅为零延拓，则应写作 $u(n)=0$ 对 $n<0$，保留 $u(0)$ 的原值。
+
+从级数的角度看，$Z$ 变换是一种特殊的 Laurent 级数；但把 $1/z$ 视为变量后，它更接近普通的 Taylor 级数。
+
+定义 3.1.2 是连续变量 Laplace 变换的离散对应物。为便于比较，重述 Laplace 变换的定义：
+
+\begin{definition}{Laplace 变换（原著定义 3.1.3）}{raffoul-laplace}
+设函数 $f$ 定义于 $t\ge0$。函数 $f$ 的 Laplace 变换记为
+\begin{equation}
+\mathcal L[f(t)]=F(s)=\int_0^\infty e^{-st}f(t)\,\mathrm dt,
+\qquad s>0.
+\tag{3.1.2}\label{eq:raffoul-3-1-2}
+\end{equation}
+如果式~\eqref{eq:raffoul-3-1-2} 的广义积分收敛，就称 $f$ 的 Laplace 变换存在。
+\end{definition}
+
+定义 3.1.2 是\textbf{单边} $Z$ 变换。相应的\textbf{双边} $Z$ 变换为
+\[
+Z[x(n)]=\sum_{n=-\infty}^{\infty}x(n)z^{-n}.
+\]
+除非另有说明，本书均使用定义 3.1.2 给出的单边变换。
+
+以后常用记法 $U(z)=Z[u(n)]$ 表示数列 $u(n)$ 的 $Z$ 变换。下面是关于 $Z$ 变换存在性的第一个定理。
+
+\begin{theorem}{指数阶数列的 $Z$ 变换（原著定理 3.1.1）}{raffoul-z-existence}
+若数列 $x(n)$ 具有指数阶，则它的 $Z$ 变换存在（在充分大的 $|z|$ 上收敛）。
+\end{theorem}
+\begin{proof}
+因 $x(n)$ 具有指数阶，存在常数 $r>0$、$c\ge0$ 和整数 $N^*>0$，使
+\[
+|x(n)|\le r c^n,\qquad n\ge N^*.
+\]
+这里将原定义中的 $n>N$ 重新选取
+$N^*=N+1$，使估计从求和尾项的首个整数时刻
+起即成立，避免将尚未受约束的第 $N$ 项误放入
+几何级数上界。依照定义，
+\[
+\sum_{n=0}^{\infty}x(n)z^{-n}
+=\sum_{n=0}^{N^*-1}x(n)z^{-n}
++\sum_{n=N^*}^{\infty}x(n)z^{-n}.
+\]
+第一项仅含有限个项，故在 $z\ne0$ 时有限。另一方面，
+\[
+\begin{aligned}
+\left|\sum_{n=N^*}^{\infty}x(n)z^{-n}\right|
+&\le\sum_{n=N^*}^{\infty}\frac{|x(n)|}{|z|^n}\\
+&\le r\sum_{n=N^*}^{\infty}\left|\frac c z\right|^n.
+\end{aligned}
+\]
+当 $|z|>c$ 时，右端是收敛的几何级数，因此 $Z$ 变换存在。
+\end{proof}
+
+对任意数列 $\{a(n)\}_{n\ge0}$，存在一个广义收敛半径 $R\in[0,\infty]$，使 $A(z)=Z[a(n)]$ 在 $|z|>R$ 上定义，并在 $|z|<R$ 上不收敛。$1/R$ 是普通幂级数
+$\sum_{n=0}^{\infty}a(n)w^n$ 关于 $w=1/z$ 的收敛半径，其中须按通常约定处理 $R=0,\infty$。
+
+在开集 $\{z:|z|>R\}$ 上，$A(z)$ 是解析函数，并可逐项求导：
+\[
+\begin{aligned}
+A'(z)
+&=-\sum_{n=0}^{\infty}\frac{n a(n)}{z^{n+1}}\\
+&=-\sum_{n=1}^{\infty}\frac{n a(n)}{z^{n+1}}
+=-\sum_{m=2}^{\infty}\frac{(m-1)a(m-1)}{z^m}.
+\end{aligned}
+\]
+当 $R$ 有限时，级数展开还给出
+\[
+a(0)=\lim_{|z|\to\infty}A(z),
+\]
+\[
+a(1)=-\lim_{|z|\to\infty}z^2A'(z)
+=\lim_{|z|\to\infty}z\bigl(A(z)-a(0)\bigr).
+\]
+\emph{译校注：} 原著物理第153页在 $a(1)$ 的第一项印作
+$\lim z^2A'(z)$（没有负号），却又给出后一项
+$\lim z(A(z)-a(0))$。由 $A(z)=a(0)+a(1)/z+\cdots$ 可直接验算，第一项须有负号。
+
+下一个定理讨论 $Z$ 变换的唯一性。
+
+\begin{theorem}{唯一性定理（原著定理 3.1.2）}{raffoul-z-uniqueness}
+设数列 $a(n),b(n)$ 分别具有 $Z$ 变换 $A(z),B(z)$。如果当 $|z|$ 足够大时 $A(z)=B(z)$，则在共同解析延拓可比的区域两者一致，并且
+\[
+a(n)=b(n)\qquad\text{对所有 }n\ge0.
+\]
+\end{theorem}
+
+最后比较双边 $Z$ 变换与离散时间 Fourier 变换。设
+\[
+X(z)=\sum_{n=-\infty}^{\infty}x(n)z^{-n}.
+\]
+若取 $z=e^{j\omega}$，则
+\[
+X(e^{j\omega})=\sum_{n=-\infty}^{\infty}x(n)e^{-j\omega n},
+\]
+即离散时间 Fourier 变换。因此 $Z$ 变换在\textbf{单位圆属于其收敛域}的前提下，可通过 $z=e^{j\omega}$ 限制到相应的离散时间 Fourier 变换。
+
+$Z$ 变换的复变量 $z$ 可处于其收敛域内的任意位置，而离散时间 Fourier 变换的频率变量对应单位圆上 $z=e^{j\omega}$，且对 $\omega$ 呈 $2\pi$ 周期性。原书将一般的 $X(z)$ 与 $X(e^{j\omega})$ 直接写作相等，正确理解是对单位圆处的取值关系，不能据此声称它们对任意复数 $z$ 恒等。

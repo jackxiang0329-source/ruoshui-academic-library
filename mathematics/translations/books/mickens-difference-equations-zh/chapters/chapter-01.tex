@@ -1,0 +1,2017 @@
+% 第 01 章：保持原书各节的顺序与公式编号。
+
+% ===== BEGIN chapters/01-introduction.tex =====
+\chapter{差分学}
+
+% 原书 pp. 1–5，上传 PDF pp. 25–29。
+\section{差分方程的由来}
+
+本章先举几个例子说明差分方程是怎样产生的。这些例子也表明，差分方程的应用领域十分广泛。一般而言，所研究的系统只要依赖于一个或多个只能取离散值的变量，就可能出现差分方程。
+
+\subsection{例 A}
+Chebyshev 多项式由下式定义：
+\begin{equation}
+ C_k(x)=\frac{\cos(k\arccos x)}{2^{k-1}},
+ \qquad k=0,1,2,\ldots,\quad |x|<1.
+ \label{m:cheb}
+\end{equation}
+下面证明这些函数满足递推关系
+\begin{equation}
+ C_{k+1}(x)-xC_k(x)+\tfrac14C_{k-1}(x)=0
+ \qquad (k\ge1).
+ \label{m:cheb-rec}
+\end{equation}
+由 \eqref{m:cheb} 可知
+\begin{equation}
+ C_0(x)=2,\qquad C_1(x)=x.
+\end{equation}
+由恒等式
+\begin{equation}
+ \cos(\theta_1\pm\theta_2)
+ =\cos\theta_1\cos\theta_2\mp\sin\theta_1\sin\theta_2
+ \label{m:cos}
+\end{equation}
+可得
+\begin{equation}
+ \begin{aligned}
+ C_{k+1}(x)
+ &=\frac{1}{2^k}\cos[(k+1)\arccos x]\\
+ &=\frac{\cos(\arccos x)\cos(k\arccos x)
+         -\sin(\arccos x)\sin(k\arccos x)}{2^k}
+ \end{aligned}
+\end{equation}
+以及
+\begin{equation}
+ \begin{aligned}
+ C_{k-1}(x)
+ &=\frac{1}{2^{k-2}}\cos[(k-1)\arccos x]\\
+ &=\frac4{2^k}\cos(\arccos x)\cos(k\arccos x)
+  +\frac4{2^k}\sin(\arccos x)\sin(k\arccos x).
+ \end{aligned}
+\end{equation}
+因此，
+\begin{equation}
+ \begin{aligned}
+ C_{k+1}(x)+\tfrac14 C_{k-1}(x)
+ &=\frac2{2^k}\cos(\arccos x)\cos(k\arccos x)\\
+ &=\frac{x}{2^{k-1}}\cos(k\arccos x)=xC_k(x),
+ \end{aligned}
+\end{equation}
+这正是 \eqref{m:cheb-rec}。
+
+\subsection{例 B}
+对非负整数 \(k\)，考虑积分
+\begin{equation}
+ I_k(\phi)=\int_0^\pi
+ \frac{\cos(k\theta)-\cos(k\phi)}{\cos\theta-\cos\phi}\,d\theta.
+ \label{m:int}
+\end{equation}
+其中 \(I_0=0\)、\(I_1=\pi\)。注意，被积函数在分母为零处可用极限补定义。%
+\footnote{译校注：原书将 \(\theta=\phi\) 处的极限写成 \(k^2\)。当 \(\sin\phi\ne0\) 时，洛必达法则给出 \(k\sin(k\phi)/\sin\phi\)。\(k^2\) 是 \(\phi=0\) 时的极限；\(\phi=\pi\) 时的极限为 \((-1)^{k-1}k^2\)（\(k\ge1\)）。}
+因为 \(k=0,1\) 时 \(I_k\) 已知，试确定 \(I_{k+1},I_k,I_{k-1}\) 之间的一个线性关系，用来递推计算 \(I_k\)。
+
+定义算子 \(L\)：
+\begin{equation}
+ LI_k=AI_{k+1}+BI_k+CI_{k-1},
+\end{equation}
+这里 \(A,B,C\) 与 \(k,\theta\) 无关，但可以依赖于 \(\phi\)。由 \eqref{m:cos}，
+\begin{equation}
+ \begin{aligned}
+ L\cos(k\theta)
+ &=A\cos[(k+1)\theta]+B\cos(k\theta)+C\cos[(k-1)\theta]\\
+ &=[(A+C)\cos\theta+B]\cos(k\theta)
+   -(A-C)\sin\theta\sin(k\theta).
+ \end{aligned}
+ \label{m:op1}
+\end{equation}
+取 \(A=C\)、\(B=-2A\cos\phi\)，并令 \(A=1\)，则 \eqref{m:op1} 成为
+\begin{equation}
+ L\cos(k\theta)=2(\cos\theta-\cos\phi)\cos(k\theta).
+\end{equation}
+右端含有 \eqref{m:int} 被积函数的分母作为因子。将 \(L\) 作用于 \(\cos(k\phi)\)，则有
+\begin{equation}
+ L\cos(k\phi)=0.
+ \label{m:op2}
+\end{equation}
+因此，将 \(L\) 作用于 \eqref{m:int} 两端，可得
+\begin{equation}
+ \begin{aligned}
+ LI_k(\phi)
+ &=\int_0^\pi
+ \frac{L\cos(k\theta)-L\cos(k\phi)}{\cos\theta-\cos\phi}\,d\theta\\
+ &=2\int_0^\pi\cos(k\theta)\,d\theta=0.
+ \end{aligned}
+\end{equation}
+所以对 \(k=1,2,\ldots\)，积分 \(I_k(\phi)\) 满足
+\begin{equation}
+ I_{k+1}-(2\cos\phi)I_k+I_{k-1}=0.
+\end{equation}
+由于 \(I_0\) 和 \(I_1\) 已知，任意正整数 \(k\) 对应的 \(I_k\) 都可递推求得。
+
+\subsection{例 C}
+平面上有 \(k\) 条两两不平行的直线，且任意三条直线不共点。它们把平面分成多少个区域？
+
+设 \(N_k\) 为区域数。第 \(k+1\) 条直线与先前的 \(k\) 条直线相交于 \(k\) 个不同的点，从而分成 \(k+1\) 段，每一段把它经过的原有区域一分为二。因此
+\begin{equation}
+ N_{k+1}=N_k+(k+1).
+\end{equation}
+注意，\(k=0\) 时平面未经分割，故 \(N_0=1\)。\(k=1\) 时一条直线把平面分成两个区域，故 \(N_1=2\)，依此类推。
+
+\subsection{例 D}
+现考虑一个种群，其规模在一组离散时刻 \(t_k=(\Delta t)k\) 上已知。这里 \(\Delta t\) 为固定的时间间隔，\(k\) 是非负整数。把时刻 \(t_k\) 的种群规模记作 \(P_k\)。
+
+假定种群规模较小时，种群从 \(t_k\) 到 \(t_{k+1}\) 的变化由下式给出：
+\begin{equation}
+ P_{k+1}=\alpha P_k,
+ \label{m:pop0}
+\end{equation}
+其中 \(\alpha\) 为正常数。再假定种群规模较大时，个体之间会为食物等资源发生竞争。可在 \eqref{m:pop0} 中加入 \(-\beta P_k(P_k-1)\) 一项来刻画这种竞争，其中 \(\beta>0\)。粗略地说，竞争的大小与个体间可能发生的相互作用总数成正比，且竞争对种群增长产生负面影响。合并两项得到种群动力学方程
+\begin{equation}
+ P_{k+1}=\alpha P_k-\beta P_k(P_k-1),
+\end{equation}
+可改写成
+\begin{equation}
+ P_{k+1}=(\alpha+\beta)P_k-\beta P_k^2.
+\end{equation}
+系数 \(\alpha+\beta\) 是有效或净“出生率”，\(\beta\) 则衡量竞争强度。注意，\(\alpha\) 是无竞争时的出生率。按这个简单模型，竞争出现时，线性项中的净“出生率”系数增大。%
+\footnote{译校注：这指线性系数。模型中的竞争对 \(P_k\ge1\) 时的下一期种群规模是非正修正。}
+
+\subsection{例 E}
+设微分方程
+\begin{equation}
+ \frac{dy}{dt}=f(y,t)
+ \label{m:ode}
+\end{equation}
+无法积分得到用初等函数表示的闭式解，其中 \(f(y,t)\) 是给定的二元函数。可以用下面的简单格式求数值解。
+
+首先构造网格 \(t_k=(\Delta t)k\)，其中 \(\Delta t\) 是固定的时间间隔，\(k\) 取整数。其次，用下式近似导数：
+\begin{equation}
+ \frac{dy(t)}{dt}\ \longrightarrow\
+ \frac{y(t+\Delta t)-y(t)}{\Delta t}
+ =\frac{y_{k+1}-y_k}{\Delta t},
+ \label{m:euler-diff}
+\end{equation}
+这里右端是在网格点上用数值近似表示的，\(y_k\) 近似 \eqref{m:ode} 在 \(t=t_k\) 时的精确解，即
+\begin{equation}
+ y_k\simeq y(t_k).
+\end{equation}
+最后，将 \eqref{m:ode} 的右端作如下替换：
+\begin{equation}
+ f(y,t)\ \longrightarrow\ f[y_k,(\Delta t)k].
+\end{equation}
+合在一起得到
+\begin{equation}
+ \frac{y_{k+1}-y_k}{\Delta t}=f[y_k,(\Delta t)k],
+\end{equation}
+或
+\begin{equation}
+ y_{k+1}=y_k+(\Delta t)f[y_k,(\Delta t)k].
+\end{equation}
+给定 \(y_0\)，便能求出 \(k=1,2,\ldots\) 时的 \(y_k\)。这种求 \eqref{m:ode} 数值解的初等方法称为向前 Euler 格式。
+
+\subsection{例 F}
+来求微分方程的幂级数解
+\begin{equation}
+ y(x)=\sum_{k=0}^\infty C_k x^k,
+ \label{m:series}
+\end{equation}
+所满足的方程为
+\begin{equation}
+ \frac{d^2y}{dx^2}+3x\frac{dy}{dx}+3y=0,
+ \label{m:series-ode}
+\end{equation}
+其中系数 \(C_k\) 待定。我们有
+\begin{align}
+ x\frac{dy}{dx}
+ &=x\sum_{k=1}^\infty kC_kx^{k-1}
+  =\sum_{k=2}^\infty(k-2)C_{k-2}x^{k-2},\label{m:ser1}\\
+ \frac{d^2y}{dx^2}
+ &=\sum_{k=2}^\infty k(k-1)C_kx^{k-2},\label{m:ser2}\\
+ y
+ &=\sum_{k=0}^\infty C_kx^k
+  =\sum_{k=2}^\infty C_{k-2}x^{k-2}.\label{m:ser3}
+\end{align}
+将 \eqref{m:ser1}、\eqref{m:ser2}、\eqref{m:ser3} 代入 \eqref{m:series-ode}，得
+\begin{equation}
+ \sum_{k=2}^\infty[k(k-1)C_k+3(k-1)C_{k-2}]x^{k-2}=0.
+\end{equation}
+令每个系数为零，得到 \(C_k\) 满足的递推关系
+\begin{equation}
+ kC_k+3C_{k-2}=0\qquad(k\ge2).
+\end{equation}
+将这条递推关系的解代入 \eqref{m:series}，即可得到 \eqref{m:series-ode} 所需的幂级数解。
+
+% 原书 pp. 5–7，上传 PDF pp. 29–31。
+\section{定义}
+序列是以整数集为定义域的函数。我们主要考察以非负整数集为定义域的序列。这个限制并不重要，若序列另有定义域，读者可由上下文判断。记序列的一般项为 \(y_k\)，用 \(\{y_k\}\) 表示序列 \(y_0,y_1,y_2,\ldots\)。
+
+现在考虑给定序列 \(\{y_k\}\)，设有一条确定一般项 \(y_k\) 的规则。这条规则或关系形如
+\begin{equation}
+ y_{k+n}=F(k,y_{k+n-1},y_{k+n-2},\ldots,y_k),
+ \label{m:general}
+\end{equation}
+其中 \(F\) 是其各个自变量的一个有明确定义的函数。因此，给定适当的起始值，就可以生成序列的其余各项。事实上，从 \eqref{m:general} 可知，只要指定 \(y_k\) 的连续 \(n\) 个起始值，序列 \(\{y_k\}\) 就唯一确定。这些指定值称为\textbf{初始条件}。
+
+下面的定义说明了序列和差分方程的联系。
+
+\smallskip\noindent\textbf{定义}\quad \textbf{常差分方程}是形如 \eqref{m:general} 的关系式。
+
+还需要引入几个概念，定义如下。
+
+\smallskip\noindent\textbf{定义}\quad 差分方程的\textbf{阶数}是方程中出现的各项的最大下标与最小下标之差。
+
+当且仅当 \(F\) 实质上依赖于 \(y_k\) 时，\eqref{m:general} 为 \(n\) 阶差分方程。注意，整体平移下标不会改变差分方程的阶数。例如，对整数 \(r\)，
+\begin{equation}
+ y_{k+n+r}=F(k+r,y_{k+n+r-1},y_{k+n+r-2},\ldots,y_{k+r})
+\end{equation}
+仍为 \(n\) 阶差分方程，与 \eqref{m:general} 等价。
+
+\smallskip\noindent\textbf{定义}\quad 若差分方程可写成
+\begin{equation}
+ \begin{aligned}
+ y_{k+n}+a_1(k)y_{k+n-1}+a_2(k)y_{k+n-2}
+ &+\cdots+a_{n-1}(k)y_{k+1}\\
+ &+a_n(k)y_k=R_k,
+ \end{aligned}
+\end{equation}
+其中 \(a_i(k)\)（\(i=1,2,\ldots,n\)）与 \(R_k\) 都是 \(k\) 的已知函数，就称它是\textbf{线性}的。
+
+\smallskip\noindent\textbf{定义}\quad 若差分方程不是线性的，就称它是\textbf{非线性}的。
+
+\smallskip\noindent\textbf{定义}\quad 差分方程的\textbf{解}是使方程化为恒等式的函数 \(\phi(k)\)。
+
+下面的例子用来说明以上定义。
+
+\subsection{例 A}
+下面逐一指出各差分方程的阶数及其线性与否。
+\begin{subequations}
+\begin{align}
+ y_{k+1}-3y_k+y_{k-1}&=e^{-k} &&\text{（二阶，线性）},\\
+ y_{k+1}&=y_k^2 &&\text{（一阶，非线性）},\\
+ y_{k+4}-y_k&=k2^k &&\text{（四阶，线性）},\\
+ y_{k+1}&=y_k-\tfrac1{100}y_k^2 &&\text{（一阶，非线性）},\\
+ y_{k+3}&=\cos y_k &&\text{（三阶，非线性）},\\
+ y_{k+2}+(3k-1)y_{k+1}-\frac{k}{k+1}y_k&=0 &&\text{（二阶，线性）}.
+\end{align}
+\end{subequations}
+
+\subsection{例 B}
+函数
+\begin{equation}
+ \phi(k)=2^k
+\end{equation}
+是一阶线性差分方程
+\begin{equation}
+ y_{k+1}-2y_k=0
+\end{equation}
+的一个解，因为代入 \(\phi(k)\) 后得到恒等式
+\begin{equation}
+ 2^{k+1}-2\cdot2^k=0.
+\end{equation}
+
+\subsection{例 C}
+一阶非线性方程
+\begin{equation}
+ y_{k+1}^2-y_k^2=1
+ \label{m:sqrt-eq}
+\end{equation}
+有解
+\begin{equation}
+ \phi(k)=\sqrt{k+c},
+\end{equation}
+其中 \(c\) 为常数，在根式有定义的范围内取值。把 \(\phi(k)\) 代入 \eqref{m:sqrt-eq} 左边，可得
+\begin{equation}
+ \bigl(\sqrt{k+1+c}\bigr)^2-\bigl(\sqrt{k+c}\bigr)^2
+ =(k+1+c)-(k+c)=1,
+\end{equation}
+这正是原方程的右边。
+
+\subsection{例 D}
+二阶线性方程
+\begin{equation}
+ y_{k+1}-y_{k-1}=0
+ \label{m:lin-comb}
+\end{equation}
+有两个解
+\begin{equation}
+ \phi_1(k)=(-1)^k,\qquad \phi_2(k)=1.
+\end{equation}
+直接代入 \eqref{m:lin-comb} 即可验证。令 \(c_1,c_2\) 为任意常数。下面证明
+\begin{equation}
+ \phi(k)=c_1\phi_1(k)+c_2\phi_2(k)=c_1(-1)^k+c_2
+\end{equation}
+也是解。将此式代入 \eqref{m:lin-comb} 左端，得
+\begin{equation}
+ c_1(-1)^{k+1}+c_2-c_1(-1)^{k-1}-c_2=0.
+\end{equation}
+
+% 原书 pp. 8–10，上传 PDF pp. 32–34。
+\section{差分方程的导出}
+设序列 \(\{y_k\}\) 的一般项是 \(k\) 和 \(n\) 个任意常数 \(c_1,c_2,\ldots,c_n\) 的给定函数。下面说明如何导出 \(y_k\) 满足的 \(n\) 阶差分方程。
+
+由假设，
+\begin{equation}
+ y_k=f(k,c_1,c_2,\ldots,c_n),
+\end{equation}
+并且
+\begin{equation}
+ \begin{aligned}
+ y_{k+1}&=f(k+1,c_1,c_2,\ldots,c_n),\\
+ &\ \vdots\\
+ y_{k+n}&=f(k+n,c_1,c_2,\ldots,c_n).
+ \end{aligned}
+\end{equation}
+这是 \(n+1\) 个等式。从中消去 \(n\) 个常数 \(c_i\)，得到形如
+\begin{equation}
+ G(k,y_k,y_{k+1},\ldots,y_{k+n})=0
+ \label{m:general-G}
+\end{equation}
+的关系。当所得关系确实依赖首尾两项时，它是 \(n\) 阶差分方程。因此，从一个由 \(n\) 个任意常数组成的序列族出发，可以用消元法导出这类差分方程。%
+\footnote{译校注：原书式 (1.48) 的末项印作 \(y_{k+1}\)，代入上式所列的末项应为 \(y_{k+n}\)。消元后须有非平凡的关系，而且若首尾项中有一项消失，所得方程可能低于 \(n\) 阶。}
+
+\subsection{例 A}
+设序列一般项为
+\begin{equation}
+ y_k=A2^k,
+\end{equation}
+其中 \(A\) 为任意常数。这里只有一个任意常数，所求差分方程为一阶。计算如下：
+\begin{equation}
+ y_{k+1}=A2^{k+1}=2A2^k=2y_k.
+\end{equation}
+
+\subsection{例 B}
+设一般项为
+\begin{equation}
+ y_k=c_12^k+c_25^k,
+\end{equation}
+其中 \(c_1,c_2\) 为任意常数。因此，\(y_k\) 满足一个二阶差分方程。为求此方程，计算
+\begin{equation}
+ \begin{aligned}
+ y_{k+1}&=2c_12^k+5c_25^k,\\
+ y_{k+2}&=4c_12^k+25c_25^k.
+ \end{aligned}
+\end{equation}
+消去 \(c_1,c_2\)，得
+\begin{equation}
+ \begin{vmatrix}
+ y_k&1&1\\
+ y_{k+1}&2&5\\
+ y_{k+2}&4&25
+ \end{vmatrix}=0.
+\end{equation}
+展开并约去公共因子即得
+\begin{equation}
+ y_{k+2}-7y_{k+1}+10y_k=0.
+\end{equation}
+
+\subsection{例 C}
+考虑由下式给出的 \(y_k\)：
+\begin{equation}
+ y_k=Ak+f(A),
+ \label{m:param}
+\end{equation}
+其中 \(A\) 是任意常数，\(f\) 是 \(A\) 的任意函数。于是
+\begin{equation}
+ y_{k+1}=Ak+f(A)+A=y_k+A,
+\end{equation}
+即
+\begin{equation}
+ A=y_{k+1}-y_k.
+\end{equation}
+代入 \eqref{m:param}，得到
+\begin{equation}
+ y_k=(y_{k+1}-y_k)k+f(y_{k+1}-y_k).
+\end{equation}
+这是一个一般为非线性的一阶差分方程，而 \eqref{m:param} 给出的 \(y_k\) 是它的解。
+
+\subsection{例 D}
+函数
+\begin{equation}
+ y_k=(c_1+c_2k)2^k,
+ \label{m:twoconst}
+\end{equation}
+其中 \(c_1,c_2\) 为任意常数，是一个二阶差分方程的解。为了确定这个方程，先计算 \(y_{k+1}\) 和 \(y_{k+2}\)：
+\begin{align}
+ y_{k+1}&=2c_12^k+2c_2(k+1)2^k,\label{m:shift1}\\
+ y_{k+2}&=4c_12^k+4c_2(k+2)2^k.\label{m:shift2}
+\end{align}
+用 \eqref{m:shift2} 减去 \eqref{m:shift1} 的两倍，可解出 \(c_2\)：
+\begin{equation}
+ c_2=\frac{y_{k+2}-2y_{k+1}}{2^{k+2}},
+\end{equation}
+于是
+\begin{equation}
+ c_2k2^k=\frac{k}{4}(y_{k+2}-2y_{k+1}).
+ \label{m:c2}
+\end{equation}
+将 \(c_2\) 代入 \eqref{m:shift1}，得到
+\begin{equation}
+ c_12^k=\frac12y_{k+1}-\frac{k+1}{4}(y_{k+2}-2y_{k+1}).
+ \label{m:c1}
+\end{equation}
+将 \eqref{m:c2}、\eqref{m:c1} 代入 \eqref{m:twoconst} 的右端并化简，可得
+\begin{equation}
+ y_{k+2}-4y_{k+1}+4y_k=0.
+\end{equation}
+\eqref{m:twoconst} 就是该差分方程的解。
+
+\section{存在唯一性定理}
+一个差分方程即使已知有解，解也未必唯一。需要用一组初始条件进一步限制解，条件数目与方程的阶数相同。下面的定理给出保证解存在且唯一的条件。
+
+\begin{theorem}{}{exist-unique}
+设
+\begin{equation}
+ y_{k+n}=f(k,y_k,y_{k+1},\ldots,y_{k+n-1}),\qquad k=0,1,2,\ldots,
+\end{equation}
+是一个 \(n\) 阶差分方程，其中 \(f\) 对其各自变量的取值都有定义。任意选定 \(n\) 个初始值 \(y_0,y_1,\ldots,y_{n-1}\)，方程均有且仅有一个相应的解。
+\end{theorem}
+\begin{proof}
+给定 \(y_0,y_1,\ldots,y_{n-1}\) 后，取 \(k=0\) 的差分方程唯一确定 \(y_n\)。知道 \(y_n\) 后，再取 \(k=1\) 就能求出 \(y_{n+1}\)。依此进行，所有 \(k\ge n\) 时的 \(y_k\) 都可以确定。
+\end{proof}
+
+% 原书 pp. 10–14，上传 PDF pp. 34–38。
+\clearpage
+\section[\texorpdfstring{算子 \(\Delta\) 和 \(E\)}{算子 Delta 和 E}]{算子 \(\Delta\) 和 \(E\)}
+算子 \(\Delta\) 定义为
+\begin{equation}
+ \Delta y_k\equiv y_{k+1}-y_k .
+ \label{m:diff}
+\end{equation}
+式 \(y_{k+1}-y_k\) 称为 \(y_k\) 的差分，相应地，\(\Delta\) 称为一阶差分算子。
+
+二阶差分算子记作 \(\Delta^2=\Delta\cdot\Delta\)，作用于 \(y_k\) 得
+\begin{equation}
+ \begin{aligned}
+ \Delta^2 y_k
+ &=\Delta(\Delta y_k)=\Delta(y_{k+1}-y_k)\\
+ &=\Delta y_{k+1}-\Delta y_k=(y_{k+2}-y_{k+1})-(y_{k+1}-y_k)\\
+ &=y_{k+2}-2y_{k+1}+y_k.
+ \end{aligned}
+\end{equation}
+一般地，对正整数 \(n\)，定义
+\begin{equation}
+ \Delta(\Delta^n y_k)=\Delta^{n+1}y_k.
+\end{equation}
+由此可见，对正整数 \(m,n\)，
+\begin{equation}
+ \Delta^m\Delta^n y_k=\Delta^n\Delta^m y_k=\Delta^{m+n}y_k .
+ \label{m:compose}
+\end{equation}
+若要求 \eqref{m:compose} 在 \(m=0\) 时也成立，就有
+\begin{equation}
+ \Delta^0\Delta^n y_k=\Delta^{n+0}y_k=\Delta^n\Delta^0 y_k,
+\end{equation}
+故取 \(\Delta^0\) 为恒等算子，
+\begin{equation}
+ \Delta^0 y_k=y_k.
+\end{equation}
+显然，\(\Delta\) 满足对加法的分配律
+\begin{equation}
+ \Delta(x_k+y_k)=\Delta x_k+\Delta y_k
+\end{equation}
+以及与常数乘法的交换关系
+\begin{equation}
+ \Delta(cy_k)=c\Delta y_k,
+\end{equation}
+其中 \(c\) 为常数。因此，\(\Delta\) 是线性算子，
+\begin{equation}
+ \Delta(c_1x_k+c_2y_k)=c_1\Delta x_k+c_2\Delta y_k .
+\end{equation}
+
+\begin{theorem}{}{nth-difference}
+\begin{equation}
+ \begin{aligned}
+ \Delta^n y_k
+ &=y_{k+n}-ny_{k+n-1}+\frac{n(n-1)}{2!}\,y_{k+n-2}\\
+ &\quad+\cdots+(-1)^i\frac{n(n-1)\cdots(n-i+1)}{i!}\,y_{k+n-i}\\
+ &\quad+\cdots+(-1)^n y_k .
+ \end{aligned}
+ \label{m:diff-expansion}
+\end{equation}
+\end{theorem}
+\begin{proof}
+用数学归纳法证明。\(n=1\) 时，所求关系就是 \eqref{m:diff}。在归纳假设 \eqref{m:diff-expansion} 中将 \(k\) 换成 \(k+1\)，得到
+\begin{equation}
+ \begin{aligned}
+ \Delta^n y_{k+1}
+ &=y_{k+n+1}-ny_{k+n}+\frac{n(n-1)}2\,y_{k+n-1}\\
+ &\quad+\cdots+(-1)^{i+1}
+     \frac{n(n-1)\cdots(n-i)}{(i+1)!}\,y_{k+n-i}\\
+ &\quad+\cdots+(-1)^n y_{k+1}.
+ \end{aligned}
+\end{equation}
+接下来，将两式相减，同一下标的项合并，得
+\begin{equation}
+ \begin{aligned}
+ \Delta(\Delta^n y_k)
+ &=\Delta^n y_{k+1}-\Delta^n y_k\\
+ &=y_{k+n+1}-(n+1)y_{k+n}+\frac{(n+1)n}{2!}\,y_{k+n-1}\\
+ &\quad+\cdots+(-1)^{i+1}
+     \frac{(n+1)n(n-1)\cdots(n-i+1)}{(i+1)!}\,y_{k+n-i}\\
+ &\quad+\cdots+(-1)^{n+1}y_k.
+ \end{aligned}
+\end{equation}
+最后一个式子正是将 \eqref{m:diff-expansion} 中的 \(n\) 换成 \(n+1\) 所得的式子。由归纳法，\eqref{m:diff-expansion} 对所有正整数 \(n\) 成立。
+\end{proof}
+
+利用二项式系数的定义
+\begin{equation}
+ \binom{n}{i}
+ =\frac{n(n-1)\cdots(n-i+1)}{i!}
+ =\frac{n!}{i!\,(n-i)!},
+\end{equation}
+可将上面的定理改写为
+\begin{equation}
+ \Delta^n y_k=\sum_{i=0}^n(-1)^i\binom{n}{i}y_{k+n-i}.
+\end{equation}
+
+现在考虑算子 \(\Delta\) 的函数。设 \(f(r)\) 是变量 \(r\) 的多项式，
+\begin{equation}
+ f(r)=a_0r^m+a_1r^{m-1}+\cdots+a_m,
+ \label{m:poly}
+\end{equation}
+其中 \(a_0,a_1,\ldots,a_m\) 为常数。算子函数 \(f(\Delta)\) 定义如下：
+\begin{equation}
+ \begin{aligned}
+ f(\Delta)y_k&=(a_0\Delta^m+a_1\Delta^{m-1}+\cdots+a_m)y_k\\
+ &=a_0\Delta^m y_k+a_1\Delta^{m-1}y_k+\cdots+a_m y_k.
+ \end{aligned}
+\end{equation}
+设 \(\alpha_1,\alpha_2,\beta_1,\beta_2\) 是常数，于是
+\begin{equation}
+ \begin{aligned}
+ &(\alpha_1+\beta_1\Delta)(\alpha_2+\beta_2\Delta)y_k\\
+ &\quad=\alpha_1(\alpha_2+\beta_2\Delta)y_k
+                +\beta_1\Delta(\alpha_2+\beta_2\Delta)y_k\\
+ &\quad=\alpha_1\alpha_2y_k+\alpha_1\beta_2\Delta y_k
+               +\beta_1\alpha_2\Delta y_k+\beta_1\beta_2\Delta^2 y_k\\
+ &\quad=\alpha_1\alpha_2y_k+(\alpha_1\beta_2+\alpha_2\beta_1)\Delta y_k
+               +\beta_1\beta_2\Delta^2 y_k .
+ \end{aligned}
+\end{equation}
+类似地，容易算出
+\begin{equation}
+ \begin{aligned}
+ &(\alpha_2+\beta_2\Delta)(\alpha_1+\beta_1\Delta)y_k\\
+ &\quad=\alpha_1\alpha_2y_k+(\alpha_1\beta_2+\alpha_2\beta_1)\Delta y_k
+                +\beta_1\beta_2\Delta^2 y_k .
+ \end{aligned}
+\end{equation}
+可见，当 \(\alpha_1,\alpha_2,\beta_1,\beta_2\) 不依赖于 \(k\)，即系数均为常数时，两个算子 \(\alpha_1+\beta_1\Delta\) 和 \(\alpha_2+\beta_2\Delta\) 可以交换次序。这个结果可以推广到含 \(m\) 个这样的一次因子的算子。\eqref{m:poly} 中的 \(f(r)\) 为 \(m\) 次多项式，在复数域中可分解为
+\begin{equation}
+ f(r)=a_0(r-r_1)(r-r_2)\cdots(r-r_m)=a_0\prod_{i=1}^{m}(r-r_i),
+ \label{m:fact}
+\end{equation}
+于是
+\begin{equation}
+ f(\Delta)y_k=a_0\left[\prod_{i=1}^m(\Delta-r_i)\right]y_k.
+\end{equation}
+\emph{译校注：原书式 (1.85)、(1.86) 和下文 (1.91) 省去首项系数 \(a_0\)，相当于在这几式中取 \(f\) 首一。此处保留 \eqref{m:poly} 的一般写法。}
+
+接下来引入作用于 \(y_k\) 的另一个算子 \(E\)。对任意正整数或负整数 \(p\)，有
+\begin{equation}
+ E^p y_k=y_{k+p}.
+\end{equation}
+因此，\(E^p\) 作用于 \(k\) 的函数时，新函数的自变量平移 \(p\) 个单位。由定义可得
+\begin{equation}
+ E^0 y_k=y_{k+0}=y_k,
+\end{equation}
+所以 \(E^0\) 是恒等算子。称 \(E\) 为\textbf{移位算子}。%
+
+下面列出移位算子 \(E\) 的一些基本性质：
+\begin{align}
+ E^p(c_1x_k+c_2y_k)&=c_1x_{k+p}+c_2y_{k+p},\\
+ E^pE^q y_k&=E^qE^p y_k=E^{p+q}y_k,\\
+ f(E)y_k&=a_0\left[\prod_{i=1}^m(E-r_i)\right]y_k.
+\end{align}
+这些关系中，\(c_1,c_2\) 为常数，\(p,q\) 为整数，\(f(r)\) 是 \eqref{m:fact} 中的 \(m\) 次多项式。若序列只在非负下标处定义，各式应在所涉及的下标都有定义时使用。
+
+由定义可知算子 \(\Delta\) 和 \(E\) 有联系。由于 \(\Delta y_k=y_{k+1}-y_k\)、\(Ey_k=y_{k+1}\)，得
+\begin{equation}
+ \Delta y_k=(E-1)y_k.
+\end{equation}
+所以 \(\Delta\) 等价于 \(E-1\)，其中 \(1\) 为恒等算子，即 \(1\cdot y_k=y_k\)。写成符号形式就是
+\begin{equation}
+ \Delta\equiv E-1.
+\end{equation}
+同样，由 \(y_{k+1}=y_k+\Delta y_k\)，得
+\begin{equation}
+ E\equiv1+\Delta.
+\end{equation}
+如果 \(f(r)\)、\(g(r)\) 是变量 \(r\) 的多项式，则
+\begin{equation}
+ \begin{aligned}
+ f(E)&=f(1+\Delta),\\
+ g(\Delta)&=g(E-1).
+ \end{aligned}
+\end{equation}
+以上结果可以用来证明下面的定理，它给出了定理~\ref{thm:nth-difference} 的反向关系。
+
+\begin{theorem}{}{shift-expansion}
+\begin{equation}
+ \begin{aligned}
+ y_{k+n}&=y_k+n\Delta y_k+\frac{n(n-1)}{2!}\Delta^2 y_k\\
+ &\quad+\cdots+\binom{n}{i}\Delta^i y_k+\cdots+\Delta^n y_k.
+ \end{aligned}
+ \label{m:shift}
+\end{equation}
+\end{theorem}
+\begin{proof}
+将 \(y_{k+n}\) 写成
+\begin{equation}
+ y_{k+n}=E^n y_k=(1+\Delta)^n y_k
+       =\sum_{i=0}^n\binom{n}{i}\Delta^i y_k .
+\end{equation}
+最后一个式子就是 \eqref{m:shift}。
+\end{proof}
+
+% §1.6 原书 pp. 14–18，上传 PDF pp. 38–42。
+\section{基本差分运算}
+设 \(x_k,y_k\) 都是 \(k\) 的函数。下面推导乘积、商以及有限和的差分公式。
+
+\paragraph{乘积的差分}
+对乘积 \(x_ky_k\) 应用差分算子：
+\begin{equation}
+ \begin{aligned}
+  \Delta(x_ky_k)
+  &=x_{k+1}y_{k+1}-x_ky_k\\
+  &=x_{k+1}y_{k+1}-x_{k+1}y_k+y_kx_{k+1}-x_ky_k\\
+  &=x_{k+1}(y_{k+1}-y_k)+y_k(x_{k+1}-x_k)\\
+  &=x_{k+1}\Delta y_k+y_k\Delta x_k.
+ \end{aligned}
+\end{equation}
+
+\paragraph{差分的 Leibniz 定理}
+现在证明
+\begin{equation}
+ \begin{aligned}
+  \Delta^n(x_ky_k)
+  &=x_k\Delta^n y_k+\binom n1(\Delta x_k)(\Delta^{n-1}y_{k+1})\\
+  &\quad+\binom n2(\Delta^2x_k)(\Delta^{n-2}y_{k+2})+\cdots
+       +\binom nn(\Delta^nx_k)y_{k+n}.
+ \end{aligned}
+ \label{m:leibniz}
+\end{equation}
+\begin{proof}
+定义算子 \(E_1,E_2\)，分别只对 \(x_k\) 和 \(y_k\) 起作用。于是
+\begin{equation}
+ E_1(x_ky_k)=x_{k+1}y_k,\qquad E_2(x_ky_k)=x_ky_{k+1}.
+\end{equation}
+由于
+\begin{equation}
+ E_1E_2(x_ky_k)=x_{k+1}y_{k+1},
+\end{equation}
+可知 \(E=E_1E_2\)。再定义算子 \(\Delta_1,\Delta_2\)：
+\begin{equation}
+ \Delta_1=E_1-1,\qquad \Delta_2=E_2-1.
+\end{equation}
+因此
+\begin{equation}
+ \begin{aligned}
+  \Delta&=E-1=E_1E_2-1=(1+\Delta_1)E_2-1\\
+        &=E_2+\Delta_1E_2-1=\Delta_2+\Delta_1E_2,
+ \end{aligned}
+\end{equation}
+从而
+\begin{equation}
+ \Delta^n(x_ky_k)=(\Delta_2+\Delta_1E_2)^n(x_ky_k).
+\end{equation}
+这里两个因子上的移位彼此可交换，故可按二项式定理展开 \((\Delta_2+\Delta_1E_2)^n\)：
+\begin{equation}
+ \begin{aligned}
+  \Delta^n(x_ky_k)
+  &=\Bigl[\Delta_2^n+\binom n1\Delta_2^{n-1}\Delta_1E_2
+     +\binom n2\Delta_2^{n-2}\Delta_1^2E_2^2+\cdots
+     +\binom nn\Delta_1^nE_2^n\Bigr](x_ky_k)\\
+  &=x_k\Delta^ny_k+\binom n1(\Delta x_k)(\Delta^{n-1}y_{k+1})
+     +\cdots+\binom nn(\Delta^nx_k)y_{k+n},
+ \end{aligned}
+\end{equation}
+这就是 \eqref{m:leibniz}。
+\end{proof}
+
+\paragraph{商的差分}
+对商 \(x_k/y_k\) 应用差分算子，在 \(y_k y_{k+1}\ne0\) 时得到
+\begin{equation}
+ \begin{aligned}
+  \Delta\left(\frac{x_k}{y_k}\right)
+  &=\frac{x_{k+1}}{y_{k+1}}-\frac{x_k}{y_k}
+   =\frac{x_{k+1}y_k-y_{k+1}x_k}{y_ky_{k+1}}\\
+  &=\frac{(x_{k+1}-x_k)y_k-x_k(y_{k+1}-y_k)}{y_ky_{k+1}}
+   =\frac{y_k\Delta x_k-x_k\Delta y_k}{y_ky_{k+1}}.
+ \end{aligned}
+\end{equation}
+
+\paragraph{有限和的差分}
+设
+\begin{equation}
+ S_k=y_1+y_2+y_3+\cdots+y_k.
+\end{equation}
+则
+\begin{equation}
+ S_{k+1}=y_1+y_2+y_3+\cdots+y_k+y_{k+1},
+\end{equation}
+从而
+\begin{equation}
+ \Delta S_k=S_{k+1}-S_k=y_{k+1}.
+\end{equation}
+下面的例子说明如何使用并推广上述算子关系。
+
+\subsection{例 A}
+若 \(y_k=1\)，则
+\begin{equation}
+ \Delta\cdot1=1-1=0.
+\end{equation}
+若 \(y_k=k\)，则
+\begin{equation}
+ \Delta\cdot k=(k+1)-k=1.
+\end{equation}
+若 \(y_k=k^n\)，其中 \(n\) 是正整数，则
+\begin{equation}
+ \begin{aligned}
+  \Delta k^n&=(k+1)^n-k^n\\
+            &=nk^{n-1}+\binom n2 k^{n-2}+\cdots+\binom n{n-1}k+1.
+ \end{aligned}
+\end{equation}
+若 \(y_k=(-1)^k\)，则
+\begin{equation}
+ \Delta(-1)^k=(-1)^{k+1}-(-1)^k=2(-1)^{k+1}.
+\end{equation}
+若 \(y_k=k(-1)^k\)，则
+\begin{equation}
+ \Delta[k(-1)^k]=(k+1)(-1)^{k+1}-k(-1)^k=-(2k+1)(-1)^k.
+\end{equation}
+若 \(y_k=a^k\)，则
+\begin{subequations}
+\begin{align}
+ \Delta a^k&=a^{k+1}-a^k=(a-1)a^k,\\
+ \Delta^n a^k&=(a-1)^na^k.
+\end{align}
+\end{subequations}
+注意，取 \(a=2\) 时，\(\Delta^n2^k=2^k\)。
+
+若 \(y_k=\cos(ak)\)，则
+\begin{equation}
+ \begin{aligned}
+  \Delta\cos(ak)&=\cos(ak+a)-\cos(ak)\\
+               &=\cos a\cos(ak)-\sin a\sin(ak)-\cos(ak)\\
+               &=(\cos a-1)\cos(ak)-\sin a\sin(ak).
+ \end{aligned}
+\end{equation}
+
+\subsection{例 B}
+现在证明以下关系：
+\begin{align}
+ E(x_ky_k)&=(Ex_k)(Ey_k),\label{m:shift-product}\\
+ E(y_k^n)&=(Ey_k)^n.\label{m:shift-power}
+\end{align}
+根据移位算子的定义，
+\begin{equation}
+ E(x_ky_k)=x_{k+1}y_{k+1}.\label{m:shift-product-step}
+\end{equation}
+又有 \(x_{k+1}=Ex_k\)、\(y_{k+1}=Ey_k\)。代入 \eqref{m:shift-product-step} 右端即得 \eqref{m:shift-product}。
+
+同样，由移位算子的定义，
+\begin{equation}
+ E(y_k^n)=(y_{k+1})^n=(Ey_k)^n,
+\end{equation}
+这正是 \eqref{m:shift-power}。设 \(f_1(k),f_2(k),\ldots,f_n(k)\) 都是 \(k\) 的函数，则可推出
+\begin{equation}
+ E^m[f_1(k)f_2(k)\cdots f_n(k)]
+ =[E^m f_1(k)]\cdots[E^m f_n(k)].
+\end{equation}
+
+\subsection{例 C}
+设 \(P_k\) 是 \(n\) 次多项式，
+\begin{equation}
+ P_k=a_0k^n+a_1k^{n-1}+\cdots+a_n.
+\end{equation}
+证明
+\begin{align}
+ \Delta^nP_k&=a_0n!,\\
+ \Delta^{n+m}P_k&=0,\qquad m=1,2,\ldots .
+\end{align}
+我们有
+\begin{equation}
+ \begin{aligned}
+ \Delta P_k
+ &=\bigl[a_0(k+1)^n+a_1(k+1)^{n-1}+\cdots+a_n\bigr]\\
+ &\quad-\bigl[a_0k^n+a_1k^{n-1}+\cdots+a_n\bigr]\\
+ &=a_0nk^{n-1}+\text{次数低于 \(n-1\) 的项},
+ \end{aligned}
+\end{equation}
+接着（\(n\ge2\)），
+\begin{equation}
+ \Delta^2P_k=a_0n(n-1)k^{n-2}+\text{次数低于 \(n-2\) 的项}.
+\end{equation}
+因此，对次数仍为正的多项式，每应用一次差分算子便使次数降低一阶，并使首项系数依次乘上 \(n,n-1,n-2,\ldots\) 中的一个因子。进行 \(n\) 次得到
+\begin{equation}
+ \Delta^nP_k=a_0n(n-1)(n-2)\cdots1=a_0n!.
+\end{equation}
+右端是常数，故再作任何正阶差分都得到零。
+
+\subsection{例 D}
+证明
+\begin{equation}
+ \begin{aligned}
+ &(k+r)^n-\binom r1(k+r-1)^n+\binom r2(k+r-2)^n\\
+ &\qquad+\cdots+(-1)^r\binom rrk^n=
+ \begin{cases}
+  0,&r>n,\\
+  n!,&r=n.
+ \end{cases}
+ \end{aligned}\label{m:power-difference}
+\end{equation}
+我们来计算 \(\Delta^r k^n\)：
+\begin{equation}
+ \begin{aligned}
+  \Delta^r k^n&=(E-1)^r k^n\\
+  &=\left[E^r-\binom r1E^{r-1}+\binom r2 E^{r-2}
+      +\cdots+(-1)^r\binom rr\right]k^n.
+ \end{aligned}
+\end{equation}
+结合例 1.6.3 的结论和移位算子的定义，就得到 \eqref{m:power-difference}。
+
+\subsection{例 E}
+量 \(\Delta^r(0^n)\)，即先对 \(k^n\) 作 \(r\) 阶差分再在 \(k=0\) 处取值，称为零的差分。把例 1.6.4 的结论中的 \(k\) 取为零，就得到
+\begin{equation}
+ \Delta^r(0^n)=
+ \begin{cases}
+  0,&r>n,\\
+  n!,&r=n.
+ \end{cases}
+\end{equation}
+
+\subsection{例 F}
+用 Leibniz 定理计算 \(\Delta^n(k^2v_k)\)（\(n\ge2\)）。在 \eqref{m:leibniz} 中取 \(x_k=k^2\)、\(y_k=v_k\)，得到
+\begin{equation}
+ \begin{aligned}
+  \Delta^n(k^2v_k)
+   &=k^2\Delta^nv_k+\binom n1(\Delta k^2)(\Delta^{n-1}v_{k+1})\\
+   &\quad+\binom n2(\Delta^2k^2)(\Delta^{n-2}v_{k+2}),
+ \end{aligned}
+\end{equation}
+其余项均为零，因为 \(m>2\) 时 \(\Delta^mk^2=0\)。因此
+\begin{equation}
+ \Delta^n(k^2v_k)=k^2\Delta^nv_k+n(2k+1)\Delta^{n-1}v_{k+1}
+                   +n(n-1)\Delta^{n-2}v_{k+2}.
+ \label{m:quadratic-product}
+\end{equation}
+\emph{译校注：原书式 (1.132) 的第二项漏印 \(n\)，该系数来自前式的 \(\binom n1\)，下一式也保留了它。}
+
+特别取 \(v_k=a^k\)，得到
+\begin{equation}
+ \begin{aligned}
+  \Delta^n(k^2a^k)
+  &=\bigl[(a-1)^2k^2+na(a-1)(2k+1)\\
+  &\qquad+a^2n(n-1)\bigr](a-1)^{n-2}a^k .
+ \end{aligned}
+\end{equation}
+
+% §1.7 原书 pp. 19–27，上传 PDF pp. 43–51。
+\section{阶乘多项式}
+在例 1.6.1 中我们看到，\(y_k=k^n\) 的一阶差分为一个比较繁复的式子：
+\begin{equation}
+ \Delta k^n=nk^{n-1}+\binom n2 k^{n-2}+\cdots+1.
+\end{equation}
+若要计算 \(k\) 的一个多项式函数的差分，所得表达式也会相当复杂。下面将看到，可以定义 \(k\) 的一种特殊函数，使其各阶差分的形式都很简单。这种函数称为阶乘函数。
+
+设 \(n\) 是正整数，定义 \(k^{(n)}\) 为
+\begin{equation}
+ k^{(n)}\equiv k(k-1)(k-2)\cdots(k-n+1).
+ \label{m:falling}
+\end{equation}
+读作“\(k\) 的 \(n\) 阶下降阶乘”。\emph{译校注：原书式 (1.135) 的末项误印为 \(k-n-1\)。\(n\) 个连续下降因子的末项应为 \(k-n+1\)。}
+当 \(k\) 是整数且 \(k\ge n\) 时，可将上式写成
+\begin{equation}
+ k^{(n)}=\frac{k!}{(k-n)!}.
+\end{equation}
+注意，
+\begin{equation}
+ k^{(k)}=k!,
+\end{equation}
+且当 \(n>k\ge0\) 时，\eqref{m:falling} 的乘积中含有零，故
+\begin{equation}
+ k^{(n)}=0,\qquad n>k\ge0.
+\end{equation}
+设 \(j\) 为正整数。由阶乘函数的定义，在各阶乘均有定义时有
+\begin{equation}
+ k^{(n)}(k-n)^{(j)}
+ =\frac{k!}{(k-n)!}\frac{(k-n)!}{(k-n-j)!}
+ =\frac{k!}{(k-n-j)!}=k^{(n+j)}.
+ \label{m:falling-combine}
+\end{equation}
+从乘积定义可见，这个乘法关系对其他 \(k\) 也成立。若要求 \eqref{m:falling-combine} 在 \(n=0,\ j>0\) 时亦成立，则
+\begin{equation}
+ k^{(0)}(k-0)^{(j)}=k^{(0+j)}=k^{(j)},
+\end{equation}
+由此取 \(k^{(0)}=1\)，与阶乘比的写法一致。
+
+再把 \eqref{m:falling-combine} 推广到负阶。设第一阶数为 \(-n\)，第二阶数为 \(j=n>0\)，则
+\begin{equation}
+ k^{(-n)}(k+n)^{(n)}=k^{(-n+n)}=1,
+\end{equation}
+即
+\begin{equation}
+ k^{(-n)}=\frac1{(k+n)^{(n)}}=\frac1{(k+n)(k+n-1)\cdots(k+1)}.
+\end{equation}
+因此，对负整数 \(n\)，可写成
+\begin{equation}
+ k^{(n)}=\frac1{(k+1)(k+2)\cdots(k-n)}.
+ \label{m:falling-negative}
+\end{equation}
+负阶下降阶乘只在分母非零时有定义。
+
+现在证明，在有关各项有定义时，
+\begin{equation}
+ \Delta k^{(n)}=nk^{(n-1)}.
+ \label{m:falling-diff}
+\end{equation}
+当 \(n>0\) 时，由此可见
+\begin{equation}
+ \Delta^2k^{(n)}=\Delta(\Delta k^{(n)})
+ =\Delta[nk^{(n-1)}]=n\Delta k^{(n-1)}
+ =n(n-1)k^{(n-2)}
+ \qquad(n\ge2),
+\end{equation}
+再例如
+\begin{align}
+ \Delta^3k^{(n)}&=\Delta(\Delta^2k^{(n)})=n(n-1)(n-2)k^{(n-3)}
+   \qquad(n\ge3),\\
+ &\ \vdots\notag\\
+ \Delta^n k^{(n)}&=n!.
+\end{align}
+证明 \eqref{m:falling-diff} 时，分别考虑 \(n>0,n<0,n=0\) 三种情形。对于最后一种情形，直接有
+\begin{equation}
+ \Delta k^{(0)}=\Delta1=0.
+\end{equation}
+若 \(n>0\)，则
+\begin{equation}
+ \begin{aligned}
+  \Delta k^{(n)}
+  &=(k+1)^{(n)}-k^{(n)}\\
+  &=(k+1)k(k-1)\cdots(k-n+2)
+     -k(k-1)\cdots(k-n+2)(k-n+1)\\
+  &=\bigl[(k+1)-(k-n+1)\bigr]k(k-1)\cdots(k-n+2)\\
+  &=nk^{(n-1)}.
+ \end{aligned}
+\end{equation}
+\(n=1\) 时，提取的公共乘积按空积 \(1\) 理解。若 \(n<0\)，则
+\begin{equation}
+ \begin{aligned}
+  \Delta k^{(n)}
+  &=\frac1{\prod_{i=2}^{1-n}(k+i)}-\frac1{\prod_{i=1}^{-n}(k+i)}\\
+  &=\frac{(k+1)-(k-n+1)}{\prod_{i=1}^{1-n}(k+i)}
+   =nk^{(n-1)}.
+ \end{aligned}
+\end{equation}
+因此，\eqref{m:falling-diff} 在上述定义域内成立。
+
+值得一提的是，也可用 Gamma 函数把阶乘函数定义到 \(k\) 的非整数取值上。设 \(x\) 是连续变量，则
+\begin{equation}
+ x^{(n)}=\frac{\Gamma(x+1)}{\Gamma(x+1-n)}
+ \label{m:gamma-falling}
+\end{equation}
+是阶乘比的推广。对于整数阶，在 Gamma 比值表面上未定义的点，可在适用时按多项式或有理函数延拓。
+
+将 \(n\) 次\textbf{阶乘多项式}定义为形如
+\begin{equation}
+ \phi_k=a_0k^{(n)}+a_1k^{(n-1)}+\cdots+a_{n-1}k^{(1)}+a_n
+ \label{m:fpoly-def}
+\end{equation}
+的表达式。其中 \(a_0,a_1,\ldots,a_n\) 是常数，\(a_0\ne0\)，且 \(n\) 是正整数。若去掉 \(a_0\ne0\) 的限制，并假定对于所有 \(k\) 都有 \(\phi_k=0\)，则下面证明
+\begin{equation}
+ a_0=a_1=\cdots=a_n=0.
+ \label{m:fpoly-independent}
+\end{equation}
+实际上，
+\begin{equation}
+ a_0k^{(n)}+a_1k^{(n-1)}+\cdots+a_n=0
+ \label{m:fpoly-zero}
+\end{equation}
+对所有 \(k\) 成立。取 \(k=0\) 得
+\begin{equation}
+ a_n=0.
+\end{equation}
+对 \eqref{m:fpoly-zero} 两端取差分，
+\begin{equation}
+ na_0k^{(n-1)}+(n-1)a_1k^{(n-2)}+\cdots+a_{n-1}=0,
+\end{equation}
+再取 \(k=0\)，得到
+\begin{equation}
+ a_{n-1}=0.
+\end{equation}
+反复作差分，每次都在 \(k=0\) 处取值，便可得出所有系数都为零。
+
+阶乘多项式的表示是唯一的。也就是说，若 \(\phi_k\) 可由 \eqref{m:fpoly-def} 给出，也能写成
+\begin{equation}
+ \begin{aligned}
+  \phi_k&=b_{-m}k^{(n+m)}+\cdots+b_{-1}k^{(n+1)}\\
+        &\quad+b_0k^{(n)}+b_1k^{(n-1)}+\cdots+b_n,
+ \end{aligned}
+ \label{m:fpoly-second}
+\end{equation}
+则
+\begin{align}
+ b_{-m}=\cdots=b_{-1}&=0,\\
+ b_i&=a_i,\qquad i=0,1,\ldots,n .
+\end{align}
+从 \eqref{m:fpoly-second} 减去 \eqref{m:fpoly-def}，得到
+\begin{equation}
+ \begin{aligned}
+  &b_{-m}k^{(n+m)}+\cdots+b_{-1}k^{(n+1)}+(b_0-a_0)k^{(n)}\\
+  &\qquad+\cdots+(b_n-a_n)=0 .
+ \end{aligned}
+\end{equation}
+由于它对所有 \(k\) 成立，根据 \eqref{m:fpoly-independent} 和 \eqref{m:fpoly-zero}，上面两条系数关系都必须成立。因此，阶乘多项式的系数唯一。
+
+设 \(P_k\) 是 \(k\) 的函数。对正整数 \(n\)，定义
+\begin{equation}
+ P_k^{(n)}\equiv P_kP_{k-1}P_{k-2}\cdots P_{k-n+1}
+ =\prod_{i=0}^{n-1}P_{k-i}.
+ \label{m:falling-sequence}
+\end{equation}
+对负整数 \(n\)，当分母非零时定义
+\begin{equation}
+ P_k^{(n)}=(P_{k+1}P_{k+2}\cdots P_{k-n})^{-1}
+ =\frac1{\prod_{i=1}^{-n} P_{k+i}}.
+\end{equation}
+另定义 \(P_k^{(0)}=1\)。
+
+由于阶乘函数作差分后具有如此简明的性质，把普通多项式化成阶乘多项式往往很有用。给定
+\begin{equation}
+ P_k=a_0k^n+a_1k^{n-1}+\cdots+a_{n-1}k+a_n,
+\end{equation}
+要求系数 \(c_0,c_1,\ldots,c_n\)，使得
+\begin{equation}
+ P_k=c_0k^{(n)}+c_1k^{(n-1)}+\cdots+c_{n-1}k^{(1)}+c_n.
+\end{equation}
+在阶乘函数的定义 \eqref{m:falling} 中依次取 \(n=0,1,2,\ldots\) 并展开，得到
+\begin{equation}
+ \begin{aligned}
+ k^{(0)}&=1,\\
+ k^{(1)}&=k,\\
+ k^{(2)}&=k^2-k,\\
+ k^{(3)}&=k^3-3k^2+2k,\\
+ k^{(4)}&=k^4-6k^3+11k^2-6k,\\
+ k^{(5)}&=k^5-10k^4+35k^3-50k^2+24k,\\
+ &\ \vdots
+ \end{aligned}
+ \label{m:falling-low}
+\end{equation}
+也可反过来把 \(k\) 的各次幂用阶乘函数表示：
+\begin{equation}
+ \begin{aligned}
+ 1&=k^{(0)},\\
+ k&=k^{(1)},\\
+ k^2&=k^{(2)}+k^{(1)},\\
+ k^3&=k^{(3)}+3k^{(2)}+k^{(1)},\\
+ k^4&=k^{(4)}+6k^{(3)}+7k^{(2)}+k^{(1)},\\
+ k^5&=k^{(5)}+10k^{(4)}+25k^{(3)}+15k^{(2)}+k^{(1)},\\
+ &\ \vdots
+ \end{aligned}
+ \label{m:powers-low}
+\end{equation}
+\emph{译校注：原书式 (1.167) 在 \(k^4\) 的展开式中对调了 \(k^{(3)}\) 与 \(k^{(2)}\) 的系数，在 \(k^5\) 的展开式中对调了 \(k^{(4)}\) 与 \(k^{(2)}\) 的系数。此处据多项式恒等式订正，并在例 1.7.3 中沿用。}
+当 \(n>0\) 时，\eqref{m:falling-low} 和 \eqref{m:powers-low} 的一般形式分别是
+\begin{align}
+ k^{(n)}&=\sum_{i=1}^n s_i^n k^i,\label{m:stirling-first}\\
+ k^n&=\sum_{i=1}^n S_i^n k^{(i)}.\label{m:stirling-second}
+\end{align}
+系数 \(s_i^n\) 称为（带符号的）第一类 Stirling 数，\(S_i^n\) 称为第二类 Stirling 数。它们满足递推式
+\begin{equation}
+ s_i^{n+1}=s_{i-1}^n-ns_i^n,
+ \label{m:stirling-first-rec}
+\end{equation}
+其中当 \(n>0\) 时，
+\begin{equation}
+ s_n^n=1,\qquad s_i^n=0\quad(i\le0\ \text{或}\ i\ge n+1).
+ \label{m:stirling-first-boundary}
+\end{equation}
+另一类递推式为
+\begin{equation}
+ S_i^{n+1}=S_{i-1}^n+iS_i^n,
+ \label{m:stirling-second-rec}
+\end{equation}
+其中当 \(n>0\) 时，
+\begin{equation}
+ S_n^n=1,\qquad S_i^n=0\quad(i\le0\ \text{或}\ i\ge n+1).
+ \label{m:stirling-second-boundary}
+\end{equation}
+将在例 1.7.4 推导 \eqref{m:stirling-first-rec} 和 \eqref{m:stirling-second-rec}。
+
+\subsection{例 A}
+求 \((a+bk)^{(n)}\) 的一阶差分，其中 \(a,b\) 为常数。根据 \eqref{m:falling-sequence} 的定义，
+\begin{equation}
+ (a+bk)^{(n)}=(a+bk)[a+b(k-1)]\cdots[a+b(k-n+1)].
+ \label{m:arithmetic-falling}
+\end{equation}
+因此，
+\begin{equation}
+ \begin{aligned}
+ \Delta(a+bk)^{(n)}
+ &=[a+b(k+1)](a+bk)\cdots[a+b(k-n+2)]\\
+ &\quad-\bigl((a+bk)\cdots[a+b(k-n+2)]\bigr)[a+b(k-n+1)]\\
+ &=\bigl([a+b(k+1)]-[a+b(k-n+1)]\bigr)\\
+ &\qquad{}\cdot\bigl((a+bk)\cdots[a+b(k-n+2)]\bigr)\\
+ &=bn(a+bk)^{(n-1)}.
+ \end{aligned}
+\end{equation}
+当 \(n=1\) 时，两个乘积的公共部分是空积。同样地，有
+\begin{equation}
+ \begin{aligned}
+ \Delta^2(a+bk)^{(n)}
+ &=\Delta[\Delta(a+bk)^{(n)}]=bn\Delta(a+bk)^{(n-1)}\\
+ &=bn[b(n-1)](a+bk)^{(n-2)}=b^2n(n-1)(a+bk)^{(n-2)}
+ \qquad(n\ge2).
+ \end{aligned}
+\end{equation}
+一般地，
+\begin{align}
+ \Delta^m(a+bk)^{(n)}
+ &=b^mn(n-1)\cdots(n-m+1)(a+bk)^{(n-m)},
+ \quad 0<m<n,\\
+ \Delta^n(a+bk)^{(n)}&=b^nn!,\\
+ \Delta^p(a+bk)^{(n)}&=0,\quad p>n.
+\end{align}
+下面的例子说明使用 \eqref{m:arithmetic-falling} 时需要小心。先计算 \(P_k=k^{(3)}\) 在 \(k=6\) 时的值。由 \eqref{m:arithmetic-falling}，
+\begin{equation}
+ P_k=k^{(3)}=k(k-1)(k-2),
+\end{equation}
+且
+\begin{equation}
+ P_6=6(6-1)(6-2)=120.
+\end{equation}
+再考虑
+\begin{equation}
+ Q_k=(1+4k)^{(3)}.
+\end{equation}
+根据 \eqref{m:arithmetic-falling}，正确的写法是
+\begin{equation}
+ \begin{aligned}
+ Q_k&=(1+4k)[1+4(k-1)][1+4(k-2)]\\
+    &=(1+4k)(-3+4k)(-7+4k).
+ \end{aligned}
+\end{equation}
+因此
+\begin{equation}
+ Q_5=(1+20)(-3+20)(-7+20)=4641.
+\end{equation}
+若误写成
+\begin{equation}
+ Q_5=(1+4\cdot5)^{(3)}=21^{(3)}=21\cdot20\cdot19=7980,
+\end{equation}
+就会得到错误的值 \(7980\)。正确的 \(4641\) 来自先求 \(Q_k\) 的三个因子，再令 \(k=5\)。
+
+\subsection{例 B}
+证明下述 Newton 定理：若 \(f_k\) 为 \(n\) 次多项式，则可写成
+\begin{equation}
+ f_k=f_0+\frac{\Delta f_0}{1!}k^{(1)}
+       +\frac{\Delta^2 f_0}{2!}k^{(2)}
+       +\cdots+\frac{\Delta^n f_0}{n!}k^{(n)}.
+ \label{m:newton-expansion}
+\end{equation}
+设 \(f_k\) 的阶乘多项式表示为
+\begin{equation}
+ f_k=a_0+a_1k^{(1)}+a_2k^{(2)}+\cdots+a_nk^{(n)},
+\end{equation}
+其中 \(a_0,a_1,\ldots,a_n\) 为常数。逐次对 \(f_k\) 作差分，得到
+\begin{equation}
+ \begin{aligned}
+ \Delta f_k&=a_1+2a_2k^{(1)}+3a_3k^{(2)}+\cdots+na_nk^{(n-1)},\\
+ \Delta^2 f_k&=2\cdot1\cdot a_2+3\cdot2\cdot a_3k^{(1)}
+               +\cdots+n(n-1)a_nk^{(n-2)},\\
+ &\ \vdots\\
+ \Delta^n f_k&=a_n n(n-1)\cdots1.
+ \end{aligned}
+\end{equation}
+分别在原函数及各阶差分中取 \(k=0\)，于是
+\begin{equation}
+ a_m=\frac{\Delta^m f_0}{m!},\qquad m=0,1,\ldots,n.
+ \label{m:newton-coefficient}
+\end{equation}
+这里 \(\Delta^m f_0\) 表示在 \(k=0\) 处取差分的值。
+
+为说明这个定理的用法，先考察
+\begin{equation}
+ f_k=k^4.
+\end{equation}
+有
+\begin{equation}
+ \begin{aligned}
+ \Delta f_k&=4k^3+6k^2+4k+1,\\
+ \Delta^2 f_k&=12k^2+24k+14,\\
+ \Delta^3 f_k&=24k+36,\\
+ \Delta^4 f_k&=24,
+ \end{aligned}
+\end{equation}
+以及
+\begin{equation}
+ f_0=0,\quad\Delta f_0=1,\quad\Delta^2 f_0=14,\quad
+ \Delta^3 f_0=36,\quad\Delta^4 f_0=24.
+\end{equation}
+由 \eqref{m:newton-coefficient}，
+\begin{equation}
+ a_0=0,\qquad a_1=1,\qquad a_2=7,\qquad a_3=6,\qquad a_4=1.
+\end{equation}
+所以 \(f_k=k^4\) 的阶乘多项式表示是
+\begin{equation}
+ f_k=k^4=k^{(1)}+7k^{(2)}+6k^{(3)}+k^{(4)}.
+\end{equation}
+
+再考虑
+\begin{equation}
+ f_k=3k^3+k-1.
+\end{equation}
+有
+\begin{equation}
+ \Delta f_k=9k^2+9k+4,\qquad\Delta^2 f_k=18k+18,\qquad\Delta^3 f_k=18,
+\end{equation}
+由 \eqref{m:newton-coefficient} 得
+\begin{equation}
+ a_0=-1,\qquad a_1=4,\qquad a_2=9,\qquad a_3=3.
+\end{equation}
+因此，
+\begin{equation}
+ f_k=3k^3+k-1=3k^{(3)}+9k^{(2)}+4k^{(1)}-1.
+\end{equation}
+
+\subsection{例 C}
+利用 \eqref{m:powers-low} 中的展开式，求函数
+\begin{equation}
+ P_k=k^5-4k^4+2k^3-k^2+k+10
+\end{equation}
+的阶乘多项式表示。直接代入 \eqref{m:powers-low} 的展开式，有
+\begin{equation}
+ \begin{aligned}
+ P_k={}&\bigl(k^{(5)}+10k^{(4)}+25k^{(3)}+15k^{(2)}+k^{(1)}\bigr)\\
+ &-4\bigl(k^{(4)}+6k^{(3)}+7k^{(2)}+k^{(1)}\bigr)\\
+ &+2\bigl(k^{(3)}+3k^{(2)}+k^{(1)}\bigr)
+   -\bigl(k^{(2)}+k^{(1)}\bigr)+k^{(1)}+10.
+ \end{aligned}
+\end{equation}
+合并同类项，得到
+\begin{equation}
+ P_k=k^{(5)}+6k^{(4)}+3k^{(3)}-8k^{(2)}-k^{(1)}+10.
+\end{equation}
+
+\subsection{例 D}
+现在推导第一类 Stirling 数的递推关系。根据 \eqref{m:stirling-first-boundary}，当 \(n>0\) 时，\(s_n^n=1\)，且 \(i\le0\) 或 \(i\ge n+1\) 时 \(s_i^n=0\)。因此，可把 \eqref{m:stirling-first} 改写为
+\begin{equation}
+ k^{(n)}=\sum_{i=-\infty}^{\infty}s_i^n k^i,
+ \label{m:stirling-sum-s}
+\end{equation}
+进而有
+\begin{equation}
+ k^{(n+1)}=\sum_{i=-\infty}^{\infty}s_i^{n+1}k^i.
+ \label{m:stirling-sum-s-next}
+\end{equation}
+这些求和只取系数非零的项。按阶乘多项式的定义，
+\begin{equation}
+ k^{(n+1)}=(k-n)k^{(n)}.
+ \label{m:falling-next}
+\end{equation}
+把 \eqref{m:stirling-sum-s}、\eqref{m:stirling-sum-s-next} 代入 \eqref{m:falling-next}，得
+\begin{equation}
+ \begin{aligned}
+ \sum_{i=-\infty}^{\infty}s_i^{n+1}k^i
+ &= (k-n)\sum_{i=-\infty}^{\infty}s_i^n k^i\\
+ &=\sum_{i=-\infty}^{\infty}s_i^nk^{i+1}
+   -\sum_{i=-\infty}^{\infty}ns_i^nk^i\\
+ &=\sum_{i=-\infty}^{\infty}s_{i-1}^nk^i
+   -\sum_{i=-\infty}^{\infty}ns_i^nk^i.
+ \end{aligned}
+\end{equation}
+比较 \(k^i\) 的系数，得到
+\begin{equation}
+ s_i^{n+1}=s_{i-1}^n-ns_i^n,
+\end{equation}
+这就是 \eqref{m:stirling-first-rec}。
+
+根据 \eqref{m:stirling-second-boundary} 中的条件，第二类 Stirling 数的定义式可写成
+\begin{equation}
+ k^n=\sum_{i=-\infty}^{\infty} S_i^n k^{(i)}.
+ \label{m:stirling-sum-S}
+\end{equation}
+现在有
+\begin{equation}
+ k^{n+1}=\sum_{i=-\infty}^{\infty} S_i^{n+1}k^{(i)}
+ \label{m:stirling-sum-S-next}
+\end{equation}
+以及
+\begin{equation}
+ k^{n+1}=k\,k^n.
+ \label{m:power-next}
+\end{equation}
+把 \eqref{m:stirling-sum-S}、\eqref{m:stirling-sum-S-next} 代入 \eqref{m:power-next}，得
+\begin{equation}
+ \sum_{i=-\infty}^{\infty} S_i^{n+1} k^{(i)}
+ = k\sum_{i=-\infty}^{\infty}S_i^n k^{(i)}
+ =\sum_{i=-\infty}^{\infty}S_i^n k\,k^{(i)}.
+\end{equation}
+然而，
+\begin{equation}
+ \begin{aligned}
+ k\,k^{(i)}
+ &=k\,[k(k-1)\cdots(k-i+1)]\\
+ &=(k-i+i)\,[k(k-1)\cdots(k-i+1)]\\
+ &=k^{(i+1)}+ik^{(i)}.
+ \end{aligned}
+\end{equation}
+把这一结果代入上面的求和等式，则
+\begin{equation}
+ \begin{aligned}
+ \sum_{i=-\infty}^{\infty}S_i^{n+1} k^{(i)}
+ &=\sum_{i=-\infty}^{\infty}S_i^n\bigl(k^{(i+1)}+ik^{(i)}\bigr)\\
+ &=\sum_{i=-\infty}^{\infty}S_i^n k^{(i+1)}
+   +\sum_{i=-\infty}^{\infty}iS_i^n k^{(i)}\\
+ &=\sum_{i=-\infty}^{\infty}S_{i-1}^n k^{(i)}
+   +\sum_{i=-\infty}^{\infty}iS_i^n k^{(i)}.
+ \end{aligned}
+\end{equation}
+因而
+\begin{equation}
+ S_i^{n+1}=S_{i-1}^n+iS_i^n,
+\end{equation}
+这就是 \eqref{m:stirling-second-rec}。
+
+% §1.8 原书 pp. 27–37，上传 PDF pp. 51–61。
+\section{\texorpdfstring{算子 \(\Delta^{-1}\) 与求和学}{算子 Delta 逆与求和学}}
+定义 \(\Delta^{-1}y_k\) 为满足
+\begin{equation}
+ \Delta(\Delta^{-1}y_k)=y_k
+ \label{m:antidiff-definition}
+\end{equation}
+的函数。令 \(z_k=\Delta^{-1}y_k\)，则由 \eqref{m:antidiff-definition} 得
+\begin{equation}
+ \Delta z_k=z_{k+1}-z_k=y_k.
+\end{equation}
+因此，
+\begin{equation}
+ \begin{aligned}
+ z_{k+1}-z_k&=y_k,\\
+ z_k-z_{k-1}&=y_{k-1},\\
+ z_{k-1}-z_{k-2}&=y_{k-2},\\
+ &\ \vdots\\
+ z_2-z_1&=y_1.
+ \end{aligned}
+\end{equation}
+分别把两端各式相加，得到
+\begin{equation}
+ z_{k+1}-z_1=y_1+y_2+\cdots+y_{k-1}+y_k,
+\end{equation}
+即
+\begin{equation}
+ z_{k+1}=z_1+\sum_{r=1}^{k}y_r,
+\end{equation}
+从而
+\begin{equation}
+ z_k=z_1+\sum_{r=1}^{k-1}y_r.
+ \label{m:antidiff-telescoping}
+\end{equation}
+代回 \(z_k=\Delta^{-1}y_k\)，得到
+\begin{equation}
+ \Delta^{-1}y_k=\sum_{r=1}^{k-1}y_r+\text{任意常数} .
+ \label{m:antidiff-sum}
+\end{equation}
+
+总之，\(\Delta^{-1}y_k\) 的差分是 \(y_k\)。对于任意正整数 \(n\)，相应地把 \(\Delta^{-n}y_k\) 定义为 \(n\) 阶差分等于 \(y_k\) 的函数。规定
+\begin{equation}
+ \Delta^{-n}y_k=\Delta^{-1}\bigl(\Delta^{-(n-1)}y_k\bigr).
+\end{equation}
+因此，
+\begin{equation}
+ \begin{aligned}
+ \Delta^{-2}y_k
+ &=\Delta^{-1}(\Delta^{-1}y_k)
+   =\Delta^{-1}\left(\sum_{r=1}^{k-1}y_r+c_1\right)\\
+ &=\sum_{m=1}^{k-1}\sum_{r=1}^{m-1}y_r+\Delta^{-1}c_1+c_2,
+ \end{aligned}
+\end{equation}
+其中 \(c_1,c_2\) 任意。由于 \(\Delta z_k=1\) 蕴含 \(z_k=k+\text{常数}\)，故
+\begin{equation}
+ \Delta^{-2}y_k=\sum_{m=1}^{k-1}\sum_{r=1}^{m-1}y_r+c_1k+c_2.
+\end{equation}
+类似地，
+\begin{equation}
+ \begin{aligned}
+ \Delta^{-3}y_k&=\Delta^{-1}(\Delta^{-2}y_k)\\
+ &=\sum_{\ell=1}^{k-1}\sum_{m=1}^{\ell-1}\sum_{r=1}^{m-1}y_r
+   +c_1k^2+c_2k+c_3,
+ \end{aligned}
+\end{equation}
+其中 \(c_1,c_2,c_3\) 任意。用 \(\Sigma\) 表示下限为 \(1\)、上限为 \(k-1\) 的求和，可将结果推广为
+\begin{equation}
+ \Delta^{-n}y_k=(\Sigma)^ny_k+c_1k^{n-1}+c_2k^{n-2}+\cdots+c_n,
+\end{equation}
+这里 \(n\) 个常数 \(c_i\) 任意。
+
+下面比较 \(\Delta\Delta^{-1}\) 与 \(\Delta^{-1}\Delta\)。由定义，
+\begin{equation}
+ \begin{aligned}
+ \Delta^{-1}\Delta y_k
+ &=\Delta^{-1}(y_{k+1}-y_k)=c+\sum_{r=1}^{k-1}(y_{r+1}-y_r)\\
+ &=c+y_k-y_1=c_1+y_k,
+ \end{aligned}
+\end{equation}
+其中 \(c,y_1,c_1\) 对 \(k\) 都是常数。用 \eqref{m:antidiff-definition} 替换右端的 \(y_k\)，得到
+\begin{equation}
+ \Delta^{-1}\Delta y_k=\Delta\Delta^{-1}y_k+c_1 .
+\end{equation}
+所以两种复合作用所得结果可以相差一个任意常数。先差分再取反差分时，最后一步引入任意常数。先取反差分再差分时，最后一步消除了该常数。若把反差分固定为从 \(1\) 起求和的那个特解，两种复合一般也不交换。
+
+现在证明分部求和公式。由式 (1.98)，
+\begin{equation}
+ \Delta(x_ky_k)=x_{k+1}\Delta y_k+y_k\Delta x_k,
+\end{equation}
+即
+\begin{equation}
+ y_k\Delta x_k=\Delta(x_ky_k)-x_{k+1}\Delta y_k .
+\end{equation}
+两端取反差分：
+\begin{equation}
+ \Delta^{-1}(y_k\Delta x_k)
+ =\Delta^{-1}\Delta(x_ky_k)-\Delta^{-1}(x_{k+1}\Delta y_k).
+\end{equation}
+于是
+\begin{equation}
+ \sum_{r=1}^{k-1}y_r\Delta x_r
+ =x_ky_k-\sum_{r=1}^{k-1}x_{r+1}\Delta y_r+\text{常数}.
+ \label{m:summation-by-parts}
+\end{equation}
+最后一个关系式就是所求的分部求和公式。
+
+下面的结果称为求和学基本定理。
+\begin{theorem}{}{sum-theorem}
+若 \(\Delta F_k=f_k\)，且 \(a,b\) 为整数、\(b\ge a\)，则
+\begin{equation}
+ \sum_{k=a}^{b}f_k=F_{b+1}-F_a.
+ \label{m:finite-telescope}
+\end{equation}
+\end{theorem}
+\begin{proof}
+把 \(\Delta F_k=F_{k+1}-F_k\) 代入求和式，即得与 \eqref{m:antidiff-telescoping} 相同的逐项抵消。
+\end{proof}
+
+现在推导 Abel 变换：
+\begin{equation}
+ \sum_{k=1}^n x_ky_k
+ =x_{n+1}\sum_{k=1}^ny_k-\sum_{k=1}^n\Delta x_k\left(\sum_{r=1}^ky_r\right).
+ \label{m:abel-transform}
+\end{equation}
+将分部求和 \eqref{m:summation-by-parts} 与求和学基本定理结合，得到
+\begin{equation}
+ \sum_{k=1}^nf_k\Delta g_k=f_{n+1}g_{n+1}-f_1g_1
+   -\sum_{k=1}^ng_{k+1}\Delta f_k.
+ \label{m:abel-parts}
+\end{equation}
+其中 \(f_k,g_k\) 都是 \(k\) 的函数。令
+\begin{equation}
+ f_k=x_k,\qquad\Delta g_k=y_k.
+\end{equation}
+于是
+\begin{equation}
+ \sum_{k=1}^{n-1}\Delta g_k=g_n-g_1=\sum_{k=1}^{n-1}y_k,
+\end{equation}
+即
+\begin{equation}
+ g_n=g_1+\sum_{k=1}^{n-1}y_k .
+\end{equation}
+代入 \eqref{m:abel-parts} 可得
+\begin{equation}
+ \begin{aligned}
+ \sum_{k=1}^n x_ky_k
+ &=x_{n+1}\left(g_1+\sum_{k=1}^ny_k\right)-x_1g_1
+   -\sum_{k=1}^n\Delta x_k\left(g_1+\sum_{r=1}^ky_r\right)\\
+ &=x_{n+1}\sum_{k=1}^ny_k-\sum_{k=1}^n\Delta x_k\left(\sum_{r=1}^ky_r\right)\\
+ &\quad+x_{n+1}g_1-x_1g_1-\sum_{k=1}^n g_1\Delta x_k.
+ \end{aligned}
+\end{equation}
+又
+\begin{equation}
+ x_{n+1}g_1-x_1g_1-\sum_{k=1}^n g_1\Delta x_k
+ =g_1\left[x_{n+1}-x_1-\sum_{k=1}^n(x_{k+1}-x_k)\right]=0.
+\end{equation}
+这就得到 \eqref{m:abel-transform}。
+
+现在考虑算子 \((1-\lambda\Delta)^{-1}\)，其中 \(\lambda\) 是常数。取
+\begin{equation}
+ (1-\lambda\Delta)(1-\lambda\Delta)^{-1}y_k=y_k
+\end{equation}
+作为逆算子所要满足的关系。对给定的 \(y_k\)，各阶差分 \(\Delta^ny_k\) 都是 \(k\) 的函数。考察级数
+\begin{equation}
+ y_k+\lambda\Delta y_k+\lambda^2\Delta^2 y_k+\cdots
+\end{equation}
+并假定它在有关的 \(k\) 处绝对收敛，或只有有限个非零项。若 \(y_k\) 是多项式函数，后一情形便会发生。该级数对应于算子 \((1-\lambda\Delta)^{-1}\) 作用于 \(y_k\) 的形式展开，即
+\begin{equation}
+ \begin{aligned}
+ (1-\lambda\Delta)^{-1}y_k
+ &=\frac{1}{1-\lambda\Delta}y_k
+   =(1+\lambda\Delta+\lambda^2\Delta^2+\cdots)y_k\\
+ &=y_k+\lambda\Delta y_k+\lambda^2\Delta^2y_k+\cdots .
+ \end{aligned}
+ \label{m:resolvent}
+\end{equation}
+因此，若
+\begin{equation}
+ (1-\lambda\Delta)z_k=y_k,
+\end{equation}
+可以展开 \((1-\lambda\Delta)^{-1}\)，用级数作用于 \(y_k\) 得到一个确定的特解：
+\begin{equation}
+ z_k=(1-\lambda\Delta)^{-1}y_k
+ =y_k+\lambda\Delta y_k+\lambda^2\Delta^2 y_k+\cdots .
+\end{equation}
+第 4 章将说明，这个过程一般只给出特解。在这里约定 \((1-\lambda\Delta)^{-1}y_k\) 表示级数所确定的这个解。对于两侧都满足上述收敛条件的序列，还可以看出这两个算子可交换，即
+\begin{equation}
+ (1-\lambda\Delta)(1-\lambda\Delta)^{-1}y_k
+ =(1-\lambda\Delta)^{-1}(1-\lambda\Delta)y_k .
+\end{equation}
+
+以下两个定理可以用于级数求和。
+\begin{theorem}{Montmort 无穷求和公式}{montmort}
+考虑级数
+\begin{equation}
+ S(x)=a_0+a_1x+a_2x^2+\cdots+a_kx^k+\cdots ,
+ \label{m:ordinary-generating}
+\end{equation}
+其中 \(a_k\) 为给定的序列。在换序成立时，
+\begin{equation}
+ S(x)=\frac{a_0}{1-x}+\frac{x\Delta a_0}{(1-x)^2}
+       +\frac{x^2\Delta^2a_0}{(1-x)^3}+\cdots .
+ \label{m:montmort-transform}
+\end{equation}
+\end{theorem}
+这是 Montmort 的无穷求和公式。如果 \(a_k\) 是 \(k\) 的 \(n\) 次多项式，则对 \(m>n\) 有 \(\Delta^ma_0=0\)，所以当 \(\lvert x\rvert<1\) 时，右端只有有限个非零项。
+\begin{proof}
+形式计算如下：
+\begin{equation}
+ \begin{aligned}
+ S(x)&=(1+xE+x^2E^2+\cdots)a_0
+       =(1-xE)^{-1}a_0\\
+ &=\frac{1}{1-x}\left(1-\frac{x}{1-x}\Delta\right)^{-1}a_0\\
+ &=\frac{1}{1-x}\left(1+\frac{x\Delta}{1-x}
+               +\frac{x^2\Delta^2}{(1-x)^2}+\cdots\right)a_0\\
+ &=\frac{a_0}{1-x}+\frac{x\Delta a_0}{(1-x)^2}
+               +\frac{x^2\Delta^2 a_0}{(1-x)^3}+\cdots .
+ \end{aligned}
+\end{equation}
+\end{proof}
+\emph{译校注：}原书只要求 \eqref{m:ordinary-generating} 绝对收敛，但这不足以保证变换后的级数收敛。例如 \(a_k=(-1)^k,\ x=1/2\) 时，原级数收敛，右端通项的绝对值却为 \(2^{j+1}\)。一个充分条件是 \(|x|<1\) 且
+\(\sum_{j\ge0}|\Delta^ja_0|(|x|/(1-|x|))^j<\infty\)。
+由 \(a_k=E^ka_0=(1+\Delta)^ka_0\) 展开，并用
+\(\sum_{k\ge j}\binom{k}{j}x^k=x^j/(1-x)^{j+1}\)，即可在该条件下绝对换序，得到 \eqref{m:montmort-transform}。
+
+\begin{theorem}{}{exponential-summation}
+对 \(\lambda\ne1\)，当右端有限或相应算子级数收敛时，\(\lambda^k P_k\) 的一个反差分为
+\begin{equation}
+ \sum \lambda^k P_k
+ =\frac{\lambda^k}{\lambda-1}
+   \left(1-\frac{\lambda\Delta}{\lambda-1}
+              +\frac{\lambda^2\Delta^2}{(\lambda-1)^2}-\cdots\right)P_k .
+ \label{m:exponential-anti}
+\end{equation}
+此处左端表示不定和，通式还可以加上任意常数。
+\end{theorem}
+\begin{proof}
+设 \(F_k\) 为 \(k\) 的函数。于是
+\begin{equation}
+ \Delta(\lambda^kF_k)=\lambda^{k+1}F_{k+1}-\lambda^kF_k
+ =\lambda^{k+1}EF_k-\lambda^kF_k=\lambda^k(\lambda E-1)F_k.
+\end{equation}
+令 \((\lambda E-1)F_k=P_k\)，则可取
+\begin{equation}
+ F_k=(\lambda E-1)^{-1}P_k .
+\end{equation}
+从而
+\begin{equation}
+ \Delta(\lambda^kF_k)=\lambda^kP_k .
+\end{equation}
+于是
+\begin{equation}
+ \begin{aligned}
+ \Delta^{-1}(\lambda^kP_k)
+ &=\lambda^kF_k=\lambda^k(\lambda E-1)^{-1}P_k\\
+ &=\frac{\lambda^k}{\lambda(1+\Delta)-1}P_k
+   =\frac{\lambda^k}{\lambda-1}\frac{1}{1+\lambda\Delta/(\lambda-1)}P_k\\
+ &=\frac{\lambda^k}{\lambda-1}
+   \left(1-\frac{\lambda\Delta}{\lambda-1}
+            +\frac{\lambda^2\Delta^2}{(\lambda-1)^2}-\cdots\right)P_k .
+ \end{aligned}
+\end{equation}
+\end{proof}
+
+\subsection{例 A}
+表 \ref{t:m-anti} 和表 \ref{t:m-sums} 分别列出一些函数的反差分及定和。每一项都可由 \(\Delta^{-1}y_k\) 的定义和求和学基本定理算出。例如，
+\begin{equation}
+ \Delta^{-1}1=\sum_{r=1}^{k-1}1+\text{常数}=k+\text{常数}.
+\end{equation}
+表 \ref{t:m-anti} 省略了任意常数。同样，由求和学基本定理，
+\begin{equation}
+ \sum_{k=0}^n1=\left.\Delta^{-1}1\right|_0^{n+1}=n+1.
+\end{equation}
+
+\begin{table}[htbp]
+ \centering
+ \caption{若干函数及其反差分。}\label{t:m-anti}
+ \renewcommand{\arraystretch}{1.17}
+ \begin{tabular}{@{}cll@{}}
+ \toprule
+ 编号 & \(y_k\) & 一个 \(\Delta^{-1}y_k\)\\
+ \midrule
+ 1 & \(1\) & \(k\)\\[2pt]
+ 2 & \(a^k\) & \(\dfrac{a^k}{a-1}\)，\(a\ne1\)\\[8pt]
+ 3 & \((-1)^k\) & \(\tfrac12(-1)^{k+1}\)\\[3pt]
+ 4 & \(ka^k\) & \(\dfrac{a^k}{a-1}\left(k-\dfrac{a}{a-1}\right)\)，\(a\ne1\)\\[8pt]
+ 5 & \((ak+b)^{(n)}\) & \(\dfrac{(ak+b)^{(n+1)}}{a(n+1)}\)，\(a\ne0,\ n\ne-1\)\\[8pt]
+ 6 & \(\sin(ak+b)\) & \(-\dfrac{\cos(ak+b-a/2)}{2\sin(a/2)}\)，\(\sin(a/2)\ne0\)\\[8pt]
+ 7 & \(\cos(ak+b)\) & \(\dfrac{\sin(ak+b-a/2)}{2\sin(a/2)}\)，\(\sin(a/2)\ne0\)\\[6pt]
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+第二个例子取 \(y_k=a^k\)，求 \(\Delta^{-1}a^k\)。因为
+\begin{equation}
+ \Delta a^k=(a-1)a^k,
+\end{equation}
+在 \(a\ne1\) 时，对两端取反差分并除以 \(a-1\)，可取
+\begin{equation}
+ \Delta^{-1}a^k=\frac{a^k}{a-1}.
+\end{equation}
+亦有
+\begin{equation}
+ \sum_{k=0}^{n}a^k=\left.\Delta^{-1}a^k\right|_0^{n+1}
+ =\frac{a^{n+1}-1}{a-1},\qquad a\ne1.
+\end{equation}
+这是表 \ref{t:m-sums} 的第 7 项。依次用这样的办法，可以求出两表中其余各项。
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{若干函数的定和。}\label{t:m-sums}
+ \renewcommand{\arraystretch}{1.23}
+ \begin{tabular}{@{}cll@{}}
+ \toprule
+ 编号 & 求和式 & 定和\\
+ \midrule
+ 1 & \(\displaystyle\sum_{k=0}^n1\) & \(n+1\)\\[8pt]
+ 2 & \(\displaystyle\sum_{k=0}^nk\) & \(\dfrac{n(n+1)}2\)\\[8pt]
+ 3 & \(\displaystyle\sum_{k=0}^nk^2\) & \(\dfrac{n(n+1)(2n+1)}6\)\\[8pt]
+ 4 & \(\displaystyle\sum_{k=0}^nk^3\) & \(\dfrac{n^2(n+1)^2}4\)\\[8pt]
+ 5 & \(\displaystyle\sum_{k=0}^nk^{(m)}\)，\(m\ne-1\)
+   & \(\dfrac{(n+1)^{(m+1)}-0^{(m+1)}}{m+1}\)\\[8pt]
+ 6 & \(\displaystyle\sum_{k=0}^n(ak+b)^{(m)}\)，\(a\ne0,\ m\ne-1\)
+   & \(\dfrac{\left.(ak+b)^{(m+1)}\right|_0^{n+1}}{a(m+1)}\)\\[8pt]
+ 7 & \(\displaystyle\sum_{k=0}^na^k\)，\(a\ne1\)
+   & \(\dfrac{a^{n+1}-1}{a-1}\)\\[8pt]
+ 8 & \(\displaystyle\sum_{k=0}^nka^k\)，\(a\ne1\)
+   & \(\dfrac{(a-1)(n+1)a^{n+1}-a^{n+2}+a}{(a-1)^2}\)\\[8pt]
+ 9 & \(\displaystyle\sum_{k=0}^n\sin(ak)\)，\(\sin(a/2)\ne0\)
+   & \(\dfrac{\sin(a(n+1)/2)\sin(an/2)}{\sin(a/2)}\)\\[8pt]
+ 10 & \(\displaystyle\sum_{k=0}^n\cos(ak)\)，\(\sin(a/2)\ne0\)
+   & \(\dfrac{\sin(a(n+1)/2)\cos(an/2)}{\sin(a/2)}\)\\[8pt]
+ \bottomrule
+ \end{tabular}
+ \par\smallskip{\footnotesize 第 5、6 项须在各下降阶乘有定义时使用。原书第 5 项漏列下限项，第 9 项将分子误印为两个余弦的乘积。}
+\end{table}
+
+\subsection{例 B}
+计算 \(\sum_{k=1}^n k^4\)。在表 \ref{t:m-anti} 的第 5 项令 \(a=1,\ b=0\)，得到
+\begin{equation}
+ \Delta^{-1}k^{(n)}=\frac{k^{(n+1)}}{n+1}.
+ \label{m:falling-antidiff}
+\end{equation}
+这里选取不含任意常数的一种反差分。由 \eqref{m:antidiff-sum} 对 \(y_k=k^4\) 有
+\begin{equation}
+ \Delta^{-1}[(n+1)^4]=\sum_{r=1}^n r^4+\text{常数},
+\end{equation}
+即
+\begin{equation}
+ \sum_{r=1}^n r^4=\Delta^{-1}[(n+1)^4]+A,
+\end{equation}
+其中 \(A\) 是待定常数。\((n+1)^4\) 是四次多项式，可用阶乘函数表示为
+\begin{equation}
+ \begin{aligned}
+ (n+1)^4&=c_0+c_1n^{(1)}+c_2n^{(2)}+c_3n^{(3)}+c_4n^{(4)}\\
+ &=c_0+c_1n+c_2n(n-1)+c_3n(n-1)(n-2)\\
+ &\quad+c_4n(n-1)(n-2)(n-3).
+ \end{aligned}
+\end{equation}
+依次取 \(n=0,1,2,3,4\)，得到 \(c_0=1,\ c_1=15,\ c_2=25,\ c_3=10,\ c_4=1\)。因此，
+\begin{equation}
+ (n+1)^4=n^{(4)}+10n^{(3)}+25n^{(2)}+15n^{(1)}+1.
+\end{equation}
+两端取反差分并用 \eqref{m:falling-antidiff}，得到一个特解
+\begin{equation}
+ \Delta^{-1}[(n+1)^4]=\tfrac15n^{(5)}+\tfrac52n^{(4)}
+                      +\tfrac{25}{3}n^{(3)}+\tfrac{15}2n^{(2)}+n^{(1)},
+\end{equation}
+故
+\begin{equation}
+ \sum_{r=1}^n r^4=\tfrac15n^{(5)}+\tfrac52n^{(4)}
+                 +\tfrac{25}{3}n^{(3)}+\tfrac{15}2n^{(2)}+n^{(1)}+A.
+\end{equation}
+取 \(n=1\)，得 \(1=1+A\)，即 \(A=0\)。因此有
+\begin{subequations}
+\begin{align}
+ \sum_{r=1}^n r^4
+ &=\tfrac15n^{(5)}+\tfrac52n^{(4)}+\tfrac{25}{3}n^{(3)}
+       +\tfrac{15}2n^{(2)}+n^{(1)}.
+\intertext{用 \eqref{m:falling-low} 把阶乘函数改写成 \(n\) 的幂，得到}
+ \sum_{r=1}^n r^4&=\frac{n(6n^4+15n^3+10n^2-1)}{30}.
+\end{align}
+\end{subequations}
+
+\subsection{例 C}
+求 \(\Delta^{-1}(k3^k)\)。令 \(y_k=k\)、\(\Delta x_k=3^k\)，则 \(\Delta y_k=1\)，可取 \(x_k=\Delta^{-1}3^k=3^k/2\)。代入分部求和公式 \eqref{m:summation-by-parts}，得到
+\begin{equation}
+ \begin{aligned}
+ \sum k3^k&=\tfrac12k3^k-\sum\tfrac12\,3^{k+1}+c
+           =\tfrac12k3^k-\tfrac34\,3^k+c\\
+ &=\left(\tfrac12k-\tfrac34\right)3^k+c,
+ \end{aligned}
+\end{equation}
+其中求和符号表示不定和，\(c\) 是任意常数。
+
+\subsection{例 D}
+求 \(1\cdot2+2\cdot3+3\cdot4+\cdots+n(n+1)\) 的和。由于 \(k(k+1)=(k+1)^{(2)}\)，由求和学基本定理得
+\begin{equation}
+ \begin{aligned}
+ \sum_{k=1}^n k(k+1)&=\sum_{k=1}^n(k+1)^{(2)}
+   =\left.\Delta^{-1}[(k+1)^{(2)}]\right|_{1}^{n+1}\\
+ &=\left.\tfrac13(k+1)^{(3)}\right|_1^{n+1}
+   =\tfrac13(n+2)^{(3)}-\tfrac13\,2^{(3)}\\
+ &=\tfrac13(n+2)(n+1)n .
+ \end{aligned}
+\end{equation}
+
+\subsection{例 E}
+若 \(\sin(a/2)\ne0\)，证明可取
+\begin{equation}
+ \sum\sin(ak)=-\frac{\cos(ak-a/2)}{2\sin(a/2)}
+ \label{m:sine-antidiff}
+\end{equation}
+作为不定和的一个特解。对 \(\cos(ak)\) 作差分，
+\begin{equation}
+ \Delta\cos(ak)=-2\sin(a/2)\sin(ak+a/2).
+\end{equation}
+在这个三角恒等式中用 \(k-\tfrac12\) 替换 \(k\)，得
+\begin{equation}
+ \Delta\cos(ak-a/2)=-2\sin(a/2)\sin(ak).
+\end{equation}
+现在除以 \(-2\sin(a/2)\) 后取反差分，得到
+\begin{equation}
+ \Delta^{-1}\sin(ak)=-\frac{\cos(ak-a/2)}{2\sin(a/2)},
+\end{equation}
+加上任意常数即为 \eqref{m:sine-antidiff} 的通式。
+
+\subsection{例 F}
+用定理 1.6 求 \(\sum_{k=1}^n k\,2^k\)。与 \eqref{m:exponential-anti} 比较可知 \(\lambda=2,\ P_k=k\)。又 \(\Delta P_k=1\)，且当 \(m>1\) 时 \(\Delta^mP_k=0\)。由 \eqref{m:exponential-anti}，
+\begin{equation}
+ \Delta^{-1}(2^kk)=\sum 2^kk
+ =\frac{2^k}{2-1}\left(k-\frac{2\cdot1}{2-1}\right)=2^k(k-2).
+\end{equation}
+应用求和学基本定理得到
+\begin{equation}
+ \sum_{k=1}^n k2^k=\left.\Delta^{-1}(k2^k)\right|_1^{n+1}
+                 =\left.2^k(k-2)\right|_1^{n+1}=2^{n+1}(n-1)+2 .
+\end{equation}
+
+\subsection{例 G}
+考虑级数
+\begin{equation}
+ S(x)=x+2x^2+3x^3+\cdots+kx^k+\cdots .
+\end{equation}
+\(x^k\) 的系数为 \(a_k=k\)，故 \(\Delta a_k=1\)，而 \(m\ge2\) 时 \(\Delta^ma_k=0\)。于是 \(a_0=0,\ \Delta a_0=1\)，更高阶差分都为零。对 \(\lvert x\rvert<1\)，用定理 1.5 的 \eqref{m:montmort-transform} 得
+\begin{equation}
+ S(x)=\frac0{1-x}+\frac{x\cdot1}{(1-x)^2}
+       +\frac0{(1-x)^3}+\cdots
+     =\frac{x}{(1-x)^2}.
+\end{equation}
+
+\subsection{例 H}
+介绍另一种求和方法，适用于形如
+\begin{equation}
+ S(x)=a_0+\frac{a_1x}{1!}+\frac{a_2x^2}{2!}
+          +\cdots+\frac{a_kx^k}{k!}+\cdots
+\end{equation}
+的级数，其中 \(a_k\) 为 \(k\) 的函数。利用移位算子，有
+\begin{equation}
+ a_k=E^ka_0.
+\end{equation}
+于是可写成如下形式展开：
+\begin{equation}
+ \begin{aligned}
+ S(x)&=\left(1+\frac{xE}{1!}+\frac{x^2E^2}{2!}
+          +\cdots+\frac{x^kE^k}{k!}+\cdots\right)a_0\\
+ &=e^{xE}a_0=e^{x(1+\Delta)}a_0=e^x e^{x\Delta}a_0\\
+ &=e^x\left(a_0+\frac{x\Delta a_0}{1!}+\frac{x^2\Delta^2a_0}{2!}+\cdots\right).
+ \end{aligned}
+\end{equation}
+若 \(a_k\) 是 \(k\) 的 \(n\) 次多项式，则当 \(m>n\) 时 \(\Delta^ma_k=0\)，末式括号内只有有限个非零项。以 \(a_k=k^2-1\) 为例，
+\begin{equation}
+ S(x)=-1+\frac{3x^2}{2!}+\frac{8x^3}{3!}
+          +\cdots+\frac{(k^2-1)x^k}{k!}+\cdots .
+\end{equation}
+此时 \(\Delta a_k=2k+1,\ \Delta^2a_k=2\)，而 \(m>2\) 时 \(\Delta^ma_k=0\)。因此 \(a_0=-1,\ \Delta a_0=1,\ \Delta^2a_0=2\)，更高阶差分均为零。代入上式，得所求的和：
+\begin{equation}
+ S(x)=e^x\left(-1+\frac{x\cdot1}{1!}+\frac{x^2\cdot2}{2!}\right)
+     =e^x(x^2+x-1).
+\end{equation}
+
+% 第一章习题与注释，原书 pp. 38–43，上传 PDF pp. 62–67。
+\FloatBarrier
+\section*{第一章习题}
+\markboth{第一章习题}{第一章习题}
+\addcontentsline{toc}{section}{第一章习题}
+
+\subsection*{第 1.1 节}
+\begin{enumerate}[label=\textbf{1.\arabic*.},leftmargin=*,widest=20,series=mickens-chapter-one]
+ \item 考虑 \(k\) 个球面，摆放成每个球面均与其余球面相交。设 \(c_k\) 是这些球面把空间分成的区域数。证明在一般位置下，当 \(k\ge1\) 时，
+ \[
+  c_{k+1}=c_k+k^2-k+2 .
+ \]
+ \emph{译校注：仅两两相交不足以保证此递推式。这里要求新增球面上的 \(k\) 条交圆两两交于两个点，且没有三条交圆共点。}
+ \item 有 \(k\) 个盒子和 \(k\) 张标签，每个盒子都有一张专属标签。将标签重新分配，设没有盒子得到其专属标签的分配方式有 \(N_k\) 种。证明
+ \[
+  N_k=(k-1)N_{k-1}+(k-1)N_{k-2}.
+ \]
+ \item 考虑 \(k\) 阶行列式
+ \[
+ D_k=
+ \begin{vmatrix}
+ b&a&0&0&\cdots&0&0\\
+ a&b&a&0&\cdots&0&0\\
+ 0&a&b&a&\cdots&0&0\\
+ \vdots&\ddots&\ddots&\ddots&\ddots&\vdots&\vdots\\
+ 0&0&0&\cdots&a&b&a\\
+ 0&0&0&\cdots&0&a&b
+ \end{vmatrix}.
+ \]
+ 证明 \(D_k=bD_{k-1}-a^2D_{k-2}\)。
+ \item 在例 1.1.4 的单种群、种内相互作用模型中加入收获项，即在每个时间段末 \(t_k=(\Delta t)k\) 移除固定数目的个体。求新的种群方程。
+ \item 为微分方程 \(dy/dt=f(y,t)\) 构造一个数值求解格式，其中导数用中心差分近似
+ \[
+  \frac{dy}{dt}\ \longrightarrow\
+  \frac{y(t+\Delta t)-y(t-\Delta t)}{2\Delta t}
+  \ \longrightarrow\
+  \frac{y_{k+1}-y_{k-1}}{2\Delta t}.
+ \]
+ \item 下列微分方程有形如 \(y(x)=\sum_{k=0}^\infty c_kx^k\) 的幂级数解。确定系数 \(c_k\) 满足的差分方程。
+ \begin{enumerate}[label=(\alph*)]
+  \item \(dy/dx=-xy\)。
+  \item \(d^2y/dx^2+y=0\)。
+  \item \(d^2y/dx^2-2x\,dy/dx+2ny=0\)，其中 \(n\) 为整数。
+ \end{enumerate}
+\end{enumerate}
+
+\subsection*{第 1.2 节}
+\begin{enumerate}[resume*=mickens-chapter-one]
+ \item 对下列各差分方程，指出其阶数并判断其是否线性。
+ \begin{enumerate}[label=(\alph*)]
+  \item \(y_{k+2}=1\)。
+  \item \(y_{k+1}/y_k=y_k/y_{k+1}\)。
+  \item \(y_{k+3}-3y_{k+4}=ky_{k+1}\)。
+  \item \(\cos y_{k+2}=\cos(2y_{k+1})\)。
+  \item \(y_{k+1}=y_k/(1+y_k)\)。
+ \end{enumerate}
+ \item 验证下列差分方程分别具有所给出的解。
+ \begin{enumerate}[label=(\alph*)]
+  \item \(y_{k+1}-(2\cos\phi)y_k+y_{k-1}=0\)，其中 \(y_k=\cos(\phi k)\) 或 \(y_k=\sin(\phi k)\)。
+  \item \(y_{k+1}-y_k=1-k+2k^3\)，其中 \(y_k=k^4/2-k^3+3k/2+A\)，\(A\) 任意。
+  \item \(y_{k+2}-3y_{k+1}+2y_k=0\)，其中 \(y_k=2+3\cdot2^k\)。
+  \item \(y_{k+2}=y_{k+1}+y_k\)，其中
+   \[
+    y_k=\left(\frac{1+\sqrt5}{2}\right)^k-\left(\frac{1-\sqrt5}{2}\right)^k .
+   \]
+  \item \(y_{k+3}+y_{k+2}-8y_{k+1}-12y_k=0\)，其中 \(y_k=3^k+(1+k)(-2)^k\)。
+ \end{enumerate}
+\end{enumerate}
+
+\subsection*{第 1.3 节}
+\begin{enumerate}[resume*=mickens-chapter-one]
+ \item 对下列序列通项 \(y_k\)，分别推导对应的差分方程。式中的 \(c_1,c_2,\ldots\) 都是任意常数。
+ \begin{enumerate}[label=(\alph*)]
+  \item \(y_k=c_1\)。
+  \item \(y_k=c_1+c_2(-1)^k\)。
+  \item \(y_k=c_1+c_2(-1)^k+c_3k\)。
+  \item \(y_k=c_1(-2)^k+c_2\cdot3^{-k}\)。
+  \item \(y_k=c_1+c_2k+c_3k^2\)。
+  \item \(y_k=1/(c_1+k)\)。
+  \item \(y_k=1/(c_1+c_2k)\)。
+  \item \(y_k=\sqrt{c_1/k}\)。
+  \item \(y_k=ck+2c^2\)，其中 \(c\) 任意。
+ \end{enumerate}
+\end{enumerate}
+
+\subsection*{第 1.5 节}
+\begin{enumerate}[resume*=mickens-chapter-one]
+ \item 用式 (1.80) 对给定的函数计算相应的差分。
+ \begin{enumerate}[label=(\alph*)]
+  \item 求 \(\Delta^3y_k\)，其中 \(y_k=1+k+2^k\)。
+  \item 求 \(\Delta^2y_k\)，其中 \(y_k=\cos k\)。
+  \item 求 \(\Delta^4y_k\)，其中 \(y_k=1+2(-1)^k\)。
+ \end{enumerate}
+ \item 设 \(f(x)\) 的各阶导数存在。定义 \(Ef(x)=f(x+a)\)，并记 \(Df(x)=df(x)/dx\)。若 Taylor 展开收敛到 \(f(x+a)\)，证明 \(e^{aD}f(x)=Ef(x)\)。说明形式算子恒等式
+ \[
+  aD=\log E=\Delta-\frac{\Delta^2}{2}+\frac{\Delta^3}{3}-\cdots .
+ \]
+ \emph{译校注：仅有各阶导数不足以保证 Taylor 级数在位移点处等于函数。}
+\end{enumerate}
+
+\subsection*{第 1.6 节}
+\begin{enumerate}[resume*=mickens-chapter-one]
+ \item 设 \(x_k=\cos k,\ y_k=1+3k+2^k\)。计算：
+ \begin{enumerate}[label=(\alph*)]
+  \item \(\Delta(x_ky_k)\)。
+  \item \(\Delta^2(x_ky_k)\)。
+  \item \(\Delta(x_k/y_k)\)。
+  \item \(\Delta(x_k^2)\)。
+  \item \(\Delta^2(x_k^2)\)。
+  \item \(\Delta^2 y_k\)。
+  \item \(\Delta^n y_k\)。
+ \end{enumerate}
+ \item 用 Leibniz 定理计算：
+ \begin{enumerate}[label=(\alph*)]
+  \item \(\Delta^n(k^3\cdot3^k)\)。
+  \item \(\Delta^n[(-1)^k(2-3k+k^2)]\)。
+  \item \(\Delta^n[(1+k)\cos k]\)。
+  \item \(\Delta^n(a^kb^k)\)。
+  \item \(\Delta^n[(-1)^k\cos(2\pi k)]\)。
+  \item \(\Delta^n[(1+2k+k^4)(k+k^2)]\)。
+ \end{enumerate}
+\end{enumerate}
+
+\subsection*{第 1.7 节}
+\begin{enumerate}[resume*=mickens-chapter-one]
+ \item 求下列函数的阶乘多项式表示。
+ \begin{enumerate}[label=(\alph*)]
+  \item \(3+k^2\)。
+  \item \(-1+2k-3k^2+4k^3-5k^4\)。
+  \item \(k^6+2k^5-k^3+1\)。
+ \end{enumerate}
+ \item 记 \(C_n^k=k!/[(k-n)!n!]\) 为二项式系数。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明 \(C_n^k=k^{(n)}/n!\)。
+  \item 固定 \(n\ge1\)，证明 \(\Delta C_n^k=C_{n-1}^k\)，因而 \(C_n^{k+1}=C_n^k+C_{n-1}^k\)。
+ \end{enumerate}
+ \item 证明 Stirling 数满足下列关系：
+ \begin{enumerate}[label=(\alph*)]
+  \item \(s_1^n=(-1)^{n-1}(n-1)!\)，\(n\ge1\)。
+  \item \(\displaystyle\sum_{i=1}^n s_i^n=0\)，\(n>1\)。
+  \item \(\displaystyle\sum_{i=1}^n(-1)^{i-1}(i-1)!S_i^n=0\)，\(n>1\)。
+  \item \(\displaystyle\sum_{i=r}^n s_i^n S_r^i=\sum_{i=r}^n s_r^i S_i^n=\delta_{rn}\)。
+ \end{enumerate}
+ \emph{译校注：原书（b）把求和项误印为 \(s_1^n\)，与（a）矛盾。由 \eqref{m:stirling-first} 取 \(k=1\) 可核对订正。}
+\end{enumerate}
+
+\subsection*{第 1.8 节}
+\begin{enumerate}[resume*=mickens-chapter-one]
+ \item 计算下列各和：
+ \begin{multicols}{2}
+ \begin{enumerate}[label=(\alph*)]
+  \item \(\displaystyle\sum_{k=1}^n k\)。
+  \item \(\displaystyle\sum_{k=1}^n[k(k+1)+k^3]\)。
+  \item \(\displaystyle\sum_{k=1}^n(2k-1)(2k+1)(2k+3)\)。
+  \item \(\displaystyle\sum_{k=1}^n\frac1{(2k-1)(2k+1)}\)。
+  \item \(\displaystyle\sum_{k=1}^n(3k-1)^2\)。
+  \item \(\displaystyle\sum_{k=1}^n\frac{k}{2^k}\)。
+  \item \(\displaystyle\sum_{k=1}^n k(k+1)^2\)。
+ \end{enumerate}
+ \end{multicols}
+ \item 计算下列各和：
+ \begin{multicols}{2}
+ \begin{enumerate}[label=(\alph*)]
+  \item \(\displaystyle\sum_{k=1}^n\lambda^k\)。
+  \item \(\displaystyle\sum_{k=1}^n\lambda^{2k}k\)。
+  \item \(\displaystyle\sum_{k=1}^n\lambda^k\frac{k}{2^k}\)。
+  \item \(\displaystyle\sum_{k=1}^n\lambda^k k^2\)。
+ \end{enumerate}
+ \end{multicols}
+ \item 求级数 \(S(x)=\sum_{k=0}^{\infty}a_kx^k\) 的和，其中：
+ \begin{multicols}{2}
+ \begin{enumerate}[label=(\alph*)]
+  \item \(a_k=1\)。
+  \item \(a_k=k^2-1\)。
+  \item \(a_k=k-k^3+k^5\)。
+  \item \(a_k=(1+k)/k!\)。
+  \item \(a_k=2/k!\)。
+  \item \(a_k=(1-k-k^3)/k!\)。
+ \end{enumerate}
+ \end{multicols}
+ \item 证明当 \(\lvert r\rvert<1\) 且 \(a\) 为实数时，
+ \begin{enumerate}[label=(\alph*)]
+  \item \(\displaystyle\sum_{k=1}^{\infty}r^k\sin(ak)=\frac{r\sin a}{r^2-2r\cos a+1}\)。
+  \item \(\displaystyle\sum_{k=1}^{\infty}r^k\cos(ak)=-\frac12+\frac{1-r^2}{2(r^2-2r\cos a+1)}\)。
+ \end{enumerate}
+\end{enumerate}
+
+\section*{注释与参考文献}
+\markboth{注释与参考文献}{注释与参考文献}
+\addcontentsline{toc}{section}{注释与参考文献}
+\noindent\textbf{第 1.4 节。} Thomas K. Caughey 的技术报告（Jet Propulsion Laboratory Publication 79–50，加州理工学院，1979 年 6 月 1 日）给出了隐式非线性差分方程初值问题的存在性与唯一性条件。Selmo Tauber 在 \textit{American Mathematical Monthly} 71, 859 (1964) 发表的论文，对正规形差分方程与联立差分方程组的存在唯一性定理作了统一处理。这里的正规形指方程可以解出最高阶差分项。
+
+\noindent\textbf{第 1.5–1.6 节。} 这两节以 Levy 和 Lessman（1961）第 1 章的论述为基础。
+
+\noindent\textbf{第 1.7 节。} Jordan（1965）第 16 节及第 50–77 节详细讨论阶乘多项式、Stirling 数、有关差分方程的求解及应用。另见 Miller（1960）第 1.3–1.5 节。
+
+\noindent\textbf{第 1.8 节。} Jordan（1965）第三章详细讨论算子 \(\Delta^{-1}\) 及其应用。
+% ===== END chapters/01-introduction.tex =====

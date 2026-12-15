@@ -1,0 +1,2164 @@
+% --- BEGIN SOURCE ch3_1.tex ---
+% Legacy chapter-part Git blob SHA: 171df166ead74bb5e69adca861843ce12f2ccfba
+% 第3章第3.1节无删节合订；每段保留原始文件名及Git blob SHA以供复核。
+% --- BEGIN ORIGINAL ch3_1_1.tex ---
+% 第二版，第3章卷首及3.1.1，正文79--84页，PDF91--96
+\chapter{群}
+\begin{quote}\small\itshape
+世界上没有什么比群体活动更让我厌恶：那种公共浴池般的地方，毛茸茸的和滑溜溜的东西混在一起，平庸被成倍放大。
+\par\hfill 弗拉基米尔·纳博科夫（1899—1977）
+\end{quote}
+\begin{quote}\small
+“什么是群”似乎不言自明，不过这件事仍值得仔细想一想。
+\par\hfill ——摘自企业管理文献
+\end{quote}
+
+群的概念把许多乍看毫无联系的数学结构统一起来。本章首先研究作为群论历史起点的\textbf{置换群}，然后给出群的一般定义，继而考察模 $n$ 整数的乘法群以及椭圆曲线上的点群。后两类群近年来在密码学中具有重要意义。群论在密码学中处于核心地位；事实上，任何一个足够大的有限群都有可能成为密码系统的基础。
+
+置换在密码学中随处可见。第 5.3 节将重新讨论置换，并指出 RSA 加密函数实际上也是一个置换。
+
+\section{置换}
+
+\subsection{映射的复合与 $n$ 次置换群}
+
+设 $A,B,C$ 是三个集合，有映射 $f:A\to B$、$g:B\to C$。对任意 $a\in A$，先求 $f(a)\in B$，再求它在 $g$ 下的像 $g(f(a))\in C$。由此隐含地定义了从 $A$ 到 $C$ 的第三个映射：
+\[
+a\longmapsto g(f(a)).
+\]
+本书把它记作 $f\circ g$，称为 $f$ 与 $g$ 的\textbf{复合}。按这一约定，
+\[
+(f\circ g)(a)=g(f(a)).
+\]
+
+\statement{重要约定} 本书的复合次序与微积分中的惯例相反。微积分中通常定义
+$(f\circ g)(x)=f(g(x))$，即先做 $g$，再做 $f$。这可能使习惯另一约定的读者稍感不便。本书采用“先左后右”，其优点是与 \GAP{} 的约定一致。\tnote{以下置换乘积始终按原书的从左向右施行规则计算。不可在不说明的情况下改用现代常见的函数复合次序，否则例题及有关乘法表都会改变。}
+
+复合运算的一个非常重要的性质是满足结合律。
+
+\statement{命题 3.1.1} 设 $A,B,C,D$ 为集合，映射 $f:A\to B$、$g:B\to C$、$h:C\to D$。则
+\[
+(f\circ g)\circ h=f\circ(g\circ h).
+\]
+
+\proofzh 两个从 $A$ 到 $D$ 的映射相等，当且仅当它们对 $A$ 中每个元素指定相同的像。任取 $a\in A$，分别计算：
+\[
+\begin{aligned}
+((f\circ g)\circ h)(a)
+&=h((f\circ g)(a))=h(g(f(a))),\\
+(f\circ(g\circ h))(a)
+&=(g\circ h)(f(a))=h(g(f(a))).
+\end{aligned}
+\]
+两者对任意 $a$ 的像相同，所以这两个映射相等。\qedzh
+
+设 $A$ 是任意集合。众所周知，如果函数 $f:A\to A$ 既是单射又是满射，那么它可逆。也就是说，存在函数 $g:A\to A$，满足
+\begin{equation}
+g\circ f=f\circ g=\mathrm{id},
+\tag{3.1}
+\end{equation}
+其中 $\mathrm{id}$ 是 $A$ 上的恒等映射。此时 $f,g$ 称为互逆映射，记为
+$g=f^{-1}$、$f=g^{-1}$。式 (3.1) 表示：$g$ 将 $f(a)$ 映回 $a$，而 $f$ 将 $g(a)$ 映回 $a$。
+
+\statement{例 3.1.1} 设 $\mathbb R_+$ 为正实数集，定义
+\[
+f:\mathbb R_+\to\mathbb R,\quad f(x)=\ln x;
+\qquad
+g:\mathbb R\to\mathbb R_+,\quad g(x)=e^x.
+\]
+两者互为逆映射，因此都可逆。
+
+以下假定集合 $A$ 有限，研究 $A$ 到自身的映射。若 $|A|=n$，不妨将其元素标成 $1,2,\ldots,n$，这不损失一般性。
+
+\statement{定义 3.1.1} 设 $n$ 为正整数。一个\textbf{$n$ 次置换}是既为单射又为满射的映射
+\[
+\pi:\{1,2,\ldots,n\}\longrightarrow\{1,2,\ldots,n\}.
+\]
+
+列出每个元素及其像，就能完全确定一个置换，通常写作
+\[
+\pi=\begin{pmatrix}
+1&2&3&\cdots&n-1&n\\
+\pi(1)&\pi(2)&\pi(3)&\cdots&\pi(n-1)&\pi(n)
+\end{pmatrix}.
+\]
+由于 $\pi$ 为单射，第二行没有数字重复；由于它为满射，每个 $1,\ldots,n$ 都出现。因此第二行恰为第一行的一个重排。\footnote{原书注：对于有限集合，单射意味着满射，反之亦然；但对无限集合一般不成立。}
+
+\statement{例 3.1.2}
+\[
+\pi=\begin{pmatrix}
+1&2&3&4&5&6&7\\
+2&5&3&1&7&6&4
+\end{pmatrix}
+\]
+是一个七次置换，依次把 $1$ 映至 $2$、$2$ 映至 $5$、$3$ 映至 $3$、$4$ 映至 $1$、$5$ 映至 $7$、$6$ 映至 $6$、$7$ 映至 $4$。
+
+\statement{例 3.1.3} 定义
+$\sigma:\{1,\ldots,6\}\to\{1,\ldots,6\}$，
+$\sigma(i)=3i\bmod7$。这是六次置换，因为
+\[
+\sigma(1)=3,\ \sigma(2)=6,\ \sigma(3)=2,\quad
+\sigma(4)=5,\ \sigma(5)=1,\ \sigma(6)=4,
+\]
+所以
+\[
+\sigma=\begin{pmatrix}1&2&3&4&5&6\\3&6&2&5&1&4\end{pmatrix}.
+\]
+
+\statement{定理 3.1.1} 恰有 $n!$ 个 $n$ 次置换。
+
+\proofzh 置换由它的第二行唯一决定。填入第一个位置有 $n$ 种选择，第二个位置不能重复第一个数字，有 $n-1$ 种选择，依此类推，全部选择共有
+$n(n-1)\cdots2\cdot1=n!$ 种。\qedzh
+
+两个 $n$ 次置换复合后仍是 $n$ 次置换（参见本节习题 10）。此后通常省略复合符号 $\circ$，将 $\pi\circ\sigma$ 写作 $\pi\sigma$，称为置换 $\pi,\sigma$ 的乘积。
+
+\statement{例 3.1.4} 设
+\[
+\sigma=\begin{pmatrix}
+1&2&3&4&5&6&7&8\\2&4&5&6&1&8&3&7
+\end{pmatrix},\quad
+\pi=\begin{pmatrix}
+1&2&3&4&5&6&7&8\\4&6&1&3&8&5&7&2
+\end{pmatrix}.
+\]
+那么
+\[
+\sigma\pi=
+\begin{pmatrix}1&2&3&4&5&6&7&8\\6&3&8&5&4&2&1&7\end{pmatrix},
+\]
+而
+\[
+\pi\sigma=
+\begin{pmatrix}1&2&3&4&5&6&7&8\\6&8&2&5&7&1&3&4\end{pmatrix}.
+\]
+解释：求 $\sigma\pi$ 时，先施行 $\sigma$，再施行 $\pi$。因此
+$1\xrightarrow{\sigma}2\xrightarrow{\pi}6$，在 $1$ 下写 $6$；
+$2\xrightarrow{\sigma}4\xrightarrow{\pi}3$，在 $2$ 下写 $3$；其余同理。求 $\pi\sigma$ 时则先施行 $\pi$ 再施行 $\sigma$，例如
+$1\xrightarrow{\pi}4\xrightarrow{\sigma}6$；
+$2\xrightarrow{\pi}6\xrightarrow{\sigma}8$。
+
+\statement{重要说明} 例子清楚表明 $\pi\sigma\ne\sigma\pi$；置换乘法一般不满足交换律。计算时务必注意因子的顺序。不过复合满足结合律（命题 3.1.1）。
+
+还可以求置换的逆，例如对上面的 $\pi$，
+\[
+\pi^{-1}=
+\begin{pmatrix}
+1&2&3&4&5&6&7&8\\
+3&8&4&1&6&2&7&5
+\end{pmatrix},
+\]
+而
+\[
+\sigma^{-1}=
+\begin{pmatrix}
+1&2&3&4&5&6&7&8\\
+5&1&7&2&3&4&8&6
+\end{pmatrix}.
+\]
+求逆时，只要把原置换的上下两行反过来读，再按第一行数字的自然顺序排列即可。此时
+$\pi\pi^{-1}=\pi^{-1}\pi=\mathrm{id}$。
+
+简单的代数推导给出逆映射的乘积公式（注意次序反转）：
+\begin{equation}
+(\pi\sigma)^{-1}=\sigma^{-1}\pi^{-1}.
+\tag{3.2}
+\end{equation}
+事实上，由结合律，
+\[
+(\pi\sigma)(\sigma^{-1}\pi^{-1})
+=\pi\bigl(\sigma(\sigma^{-1}\pi^{-1})\bigr)
+=\pi\bigl((\sigma\sigma^{-1})\pi^{-1}\bigr)
+=\pi\pi^{-1}=\mathrm{id}.
+\]
+
+\statement{定义 3.1.2} 全体 $n$ 次置换在复合运算下构成的集合称为\textbf{$n$ 次对称群}，记为 $S_n$。
+
+之所以称其为群，是因为：
+\begin{enumerate}
+\item 结合律：$(\pi\sigma)\tau=\pi(\sigma\tau)$；
+\item 存在单位元 $\mathrm{id}$，满足
+$\pi\,\mathrm{id}=\mathrm{id}\,\pi=\pi$；
+\item 每个 $\pi\in S_n$ 都有逆元 $\pi^{-1}$，满足
+$\pi\pi^{-1}=\pi^{-1}\pi=\mathrm{id}$。
+\end{enumerate}
+第 1 章已经定义过交换群，但一般的 $S_n$ 不满足交换律。群的概念由埃瓦里斯特·伽罗瓦引入数学。\footnote{原书注：埃瓦里斯特·伽罗瓦（Évariste Galois，1811—1832）是法国数学家，率先把“群”（法语 groupe）用作表示置换群的技术术语。他在少年时代便给出多项式能否用根式求解的充要条件，奠定了抽象代数学重要分支——伽罗瓦理论的基础。}\tnote{原书此处回指“第 1.6 节”定义交换群，但本版第一章并无第 1.6 节；实际定义位于第 1.4 节。}
+
+\subsubsection*{习题（第 3.1.1 节）}
+\begin{enumerate}
+\item 对下列两组函数，分别求 $f\circ g$、$g\circ f$。注意：两种复合在每组中都不同，且自然定义域也可能不同。
+\begin{enumerate}[label=(\alph*)]
+\item $f(x)=\sin x$，$g(x)=1/x$；
+\item $f(x)=e^x$，$g(x)=\sqrt x$。
+\end{enumerate}
+\item 设 $R_\theta$ 表示平面绕原点逆时针旋转 $\theta$ 角。证明它可逆，且逆映射为 $R_{2\pi-\theta}$。
+\item 证明：平面关于任意直线的反射 $H$ 可逆，且 $H^{-1}=H$。
+\item 求有多少个 $n$ 次置换在 $\{1,\ldots,n\}$ 的一个固定 $k$ 元子集上保持每个元素不动。
+\item 将 $\sigma(i)=5i\bmod9$ 写成两行表，证明它是 $\{1,\ldots,8\}$ 上的置换。
+\item 设 $\pi(k)=3k\bmod13$，证明它定义了 $\{1,\ldots,12\}$ 上的置换，即 $S_{12}$ 的元素。
+\item 设 $\tau(k)=k^2\bmod13$。通过证明其既不单射也不满射，说明 $\tau$ 不是 $S_{12}$ 中的置换。
+\item 求置换
+\[
+\rho=\begin{pmatrix}1&2&3&4&5&6\\3&4&5&6&1&2\end{pmatrix},
+\quad
+\tau=\begin{pmatrix}1&2&3&4&5&6\\4&6&5&1&3&2\end{pmatrix}
+\]
+的逆及全部互不相同的幂。
+\item 设
+\[
+\sigma=\begin{pmatrix}
+1&2&3&4&5&6&7&8&9\\2&4&5&6&1&9&8&3&7
+\end{pmatrix},\quad
+\gamma=\begin{pmatrix}
+1&2&3&4&5&6&7&8&9\\6&2&7&9&3&8&1&4&5
+\end{pmatrix}.
+\]
+计算 $(\sigma\gamma)^{-1}$，再用 \GAP{} 核对。
+\item 严格证明：两个 $n$ 次置换的复合仍是一个 $n$ 次置换。
+\end{enumerate}
+% --- END ORIGINAL ch3_1_1.tex ---
+% --- BEGIN ORIGINAL ch3_1_2.tex ---
+% 原著第二版，正文84--86页，PDF96--98
+\subsection{分组置换密码}
+
+可以把一个 $n$ 次置换 $\pi$ 当作下面这种密码系统的秘密密钥，称为\textbf{置换密码}。明文和密文使用同一字母表。设固定长度为 $n$ 的消息为
+\[
+m=a_1a_2\cdots a_n.
+\]
+对应的密文定义为
+\[
+E(m,\pi)=a_{\pi(1)}a_{\pi(2)}\cdots a_{\pi(n)},
+\]
+也就是按置换 $\pi$ 重新排列消息中的字符。若消息长于 $n$，便将其分成长度为 $n$ 的若干块；必要时可以补入无意义的字母，使总长度被 $n$ 整除。
+
+\statement{例 3.1.5} 设秘密密钥为
+\[
+\pi=\begin{pmatrix}
+1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16\\
+2&12&3&16&4&10&9&15&7&8&6&5&14&1&13&11
+\end{pmatrix}.
+\]
+消息是
+\begin{center}\ttfamily
+ALL ALL ARE GONE THE OLD FAMILIAR FACES
+\end{center}
+去掉空格，拆成两个长度为 $16$ 的子消息：
+\begin{center}\ttfamily
+ALLALLAREGONETHE \quad OLDFAMILIARFACES
+\end{center}
+分别用 $\pi$ 加密得到
+\begin{center}\ttfamily
+LNLEAGEHARLLTAEO \quad LFDSFAIEILMACOAR
+\end{center}
+因此最终密文为
+\begin{center}\ttfamily
+LNLEAGEHARLLTAEOLFDSFAIEILMACOAR
+\end{center}
+\tnote{密码学例子必须保留原英文字母以维持逐位置换的计算；不应把这些字母先翻译成中文后再尝试套用同一置换。}
+
+如果只知道密文，置换密码往往不易破解，因为分块长度未知；即使已知长度，秘密密钥空间也非常大，共有 $n!$ 种置换，而阶乘增长很快。例如 $n=128$ 时，可能的密钥数目是天文数字。但是，如果可以猜到一小段明文，破解便可能变得容易。
+
+为了增加猜测明文的困难程度，可以先应用代换密码。代换与置换组合而成的密码称为\textbf{乘积密码}。现代密码学通常不单独使用简单置换或代换，而把它们作为不可缺少的组成部分。例如，1976 年 11 月 23 日正式采用的\textbf{数据加密标准}（DES）包含 $16$ 轮代换和置换。
+
+DES 的主要步骤如下：
+\begin{itemize}
+\item 将消息划分为长度为 $64$ 比特的块；
+\item 对每一块实施初始置换；
+\item 将块分成左、右两部分，分别记为 $L,R$；
+\item 对有关部分重复进行 $16$ 轮置换与代换；
+\item 重新合并左右部分，并实施初始置换的逆置换。
+\end{itemize}
+DES 现在已被认为不适用于许多安全场景。1997 年，人们启动了寻找替代 DES 加密算法的公开征集。经过国际竞赛，2001 年选中分组密码 Rijndael 作为后继者，称为\textbf{高级加密标准}（AES）。\footnote{原书注：J.~Daemen 与 V.~Rijmen，The block cipher Rijndael，载 Smart Card Research and Applications，LNCS 1820，Springer-Verlag，第 288—296 页。}
+% --- END ORIGINAL ch3_1_2.tex ---
+% --- BEGIN ORIGINAL ch3_1_3.tex ---
+% Slinko 二版正文 86--88 页；PDF 98--100 页
+\subsection{轮换与轮换分解}
+
+如果一个 $n$ 次置换 $\pi$ 将 $1,\ldots,n$ 中的某些数按环状顺序依次置换，而其余数保持不动，就称 $\pi$ 为一个\textbf{轮换}（cycle）。例如
+\[
+\pi=\begin{pmatrix}
+1&2&3&4&5&6&7\\1&5&3&7&4&6&2
+\end{pmatrix}
+\]
+是一个轮换，因为
+\[
+5\xrightarrow{\pi}4\xrightarrow{\pi}7\xrightarrow{\pi}2
+\xrightarrow{\pi}5,
+\]
+而 $1,3,6$ 均保持不动。这样的环状结构不容易直接从两行表示看出，因此写作
+\[
+\pi=(5\ 4\ 7\ 2).
+\]
+这意味着括号中没有出现的数均不变；括号中的每个数映到紧随其后的数，最后一个数则映回第一个数。
+
+\statement{注意} 轮换表示不是唯一的，因为一个圆周没有自然的起点。下列记号表示同一个轮换：
+\[
+(5\ 4\ 7\ 2)=(2\ 5\ 4\ 7)
+=(4\ 7\ 2\ 5)=(7\ 2\ 5\ 4).
+\]
+
+若轮换移动 $k$ 个数，就称为长度为 $k$ 的轮换，或\textbf{$k$-轮换}。例如
+$(3\ 6\ 4\ 9\ 2)$ 是五轮换，$(3\ 6)$ 是二轮换，$(1\ 3\ 2)$ 是三轮换。
+
+轮换的逆仍是轮换。例如
+\[
+(1\ 2\ 3)^{-1}=(1\ 3\ 2),\qquad
+(1\ 2\ 3\ 4\ 5)^{-1}=(1\ 5\ 4\ 3\ 2).
+\]
+只要把轮换箭头的方向反过来，就能求逆。
+
+\statement{定理 3.1.2}
+\[
+(i_1\ i_2\ i_3\ \cdots\ i_k)^{-1}
+=(i_k\ i_{k-1}\ \cdots\ i_2\ i_1).
+\]
+
+不是所有置换都只包含一个轮换。例如
+\begin{equation}
+\sigma=\begin{pmatrix}
+1&2&3&4&5&6&7&8&9&10&11&12\\
+4&3&2&11&8&9&5&6&7&10&1&12
+\end{pmatrix}
+\tag{3.3}
+\end{equation}
+就不是单个轮换。这里
+$1\to4\to11\to1$，而其他元素并非都固定：$2\to3\to2$，并且
+$5\to8\to6\to9\to7\to5$。因此一个置换中可能存在几个互不相交的轮换。
+
+若轮换 $(i_1\,i_2\,\ldots\,i_k)$ 与
+$(j_1\,j_2\,\ldots\,j_m)$ 所移动的元素集合不相交，即
+\[
+\{i_1,\ldots,i_k\}\cap\{j_1,\ldots,j_m\}=\varnothing,
+\]
+就称它们是\textbf{不交轮换}。例如
+$(1\ 5\ 8)$ 和 $(2\ 4\ 3\ 6\ 9)$ 不交。
+
+任意两个不交轮换 $\sigma,\tau$ 可以交换，即 $\sigma\tau=\tau\sigma$（见习题 1）。例如
+\[
+(1\ 2\ 3\ 4)(5\ 6\ 7)
+=(5\ 6\ 7)(1\ 2\ 3\ 4).
+\]
+但对于不相交条件不成立的轮换，必须注意相乘次序：
+\[
+(1\ 2)(1\ 3)=(1\ 2\ 3),\qquad
+(1\ 3)(1\ 2)=(1\ 3\ 2),
+\]
+而这两个三轮换不同。\tnote{本书始终使用先左后右的置换乘法约定；以此计算以上两个乘积，确与原书一致。}
+
+轮换与它所属置换群的关系，在某种程度上类似素数与自然数的关系。
+
+\statement{定理 3.1.3} 每个置换都能表示为若干个两两不交轮换的乘积。此外，这种表示除因子排列顺序外是唯一的。\tnote{如果把不动点写成长度为 $1$ 的轮换，则这些轮换是否显式写出不影响所表示的置换。唯一性通常理解为非平凡不交轮换的分解在顺序与每个轮换的循环起点之外唯一。}
+
+\proofzh 设 $\sigma$ 为 $n$ 次置换。任取 $i_1\in\{1,\ldots,n\}$，依次令
+$\sigma(i_1)=i_2,\sigma(i_2)=i_3,\ldots$。设 $i_1,\ldots,i_k$ 两两不同，但
+$\sigma(i_k)$ 已在其中出现；由于集合有限，这终会发生。
+
+必有 $\sigma(i_k)=i_1$。若
+$\sigma(i_k)=i_\ell$ 且 $2\le\ell\le k$，则
+$\sigma(i_{\ell-1})=i_\ell=\sigma(i_k)$，与 $\sigma$ 为单射矛盾。因此
+$(i_1\,i_2\,\ldots\,i_k)$ 构成一个轮换。
+
+把这个轮换从 $\sigma$ 中分离出来，写
+\[
+\sigma=(i_1\ i_2\ \cdots\ i_k)\sigma',
+\]
+其中 $\sigma'$ 固定 $i_1,\ldots,i_k$，并在其余元素上与 $\sigma$ 的作用一致。这样 $\sigma'$ 固定的元素严格多于 $\sigma$。对 $\sigma'$ 重复同样过程；由于元素数有限，最终得到 $\sigma$ 的不交轮换分解。\qedzh
+
+特别地，式 (3.3) 的置换可写成
+\[
+\sigma=(1\ 4\ 11)(2\ 3)(5\ 8\ 6\ 9\ 7).
+\]
+\tnote{原书印作 $(5\ 8\ 6\ 9\ 7\ 5)$，把首位数字 $5$ 又写在末尾，违反通常轮换记号的元素互异约定。根据原书式 (3.3) 及轨道，规范写法应省去末尾重复的 $5$。}
+
+\subsubsection*{习题（第 3.1.3 节）}
+\begin{enumerate}
+\item 解释为什么任意两个不交轮换可交换。
+\item 设 $\pi(k)=3k\bmod13$ 是 $\{1,\ldots,12\}$ 上的置换（无需证明这一点）。求其不交轮换分解。
+\item 计算 $S_5$ 中的置换乘积
+\[
+(1\ 2)(1\ 3\ 5\ 2)^{-1}(4\ 3\ 5)(2\ 5)
+\]
+并把结果表示成不交轮换的乘积。
+\item 设
+\[
+\sigma=\begin{pmatrix}
+1&2&3&4&5&6&7&8&9\\9&8&7&6&5&3&1&4&2
+\end{pmatrix},\quad
+\tau=\begin{pmatrix}
+1&2&3&4&5&6&7&8&9\\6&2&1&4&7&5&9&3&8
+\end{pmatrix}.
+\]
+计算 $(\sigma\tau)^{-1}$，并将结果写成不交轮换的乘积。
+\item[$5^\circ$.] 求下列置换的不交轮换分解：
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\sigma=\begin{pmatrix}
+1&2&3&4&5&6&7&8&9&10&11&12\\
+12&3&2&5&9&6&11&1&4&7&8&10
+\end{pmatrix}$；
+\item $\tau=(1\ 4\ 3\ 2)^{-1}(3\ 4\ 5\ 6)(1\ 2\ 5\ 6)$。
+\end{enumerate}
+\item[$6^\circ$.] 证明 $\sigma(i)=5i\bmod11$ 给出 $S_{10}$ 的一个置换，并将它写成标准两行表和不交轮换分解两种形式。
+\end{enumerate}
+% --- END ORIGINAL ch3_1_3.tex ---
+% --- BEGIN ORIGINAL ch3_1_4.tex ---
+% 原著第二版正文88--91页，PDF100--103
+\subsection{置换的阶}
+
+群中元素有一个重要的特征——\textbf{阶}。阶在密码学中十分重要。下面定义置换的阶，并说明如何利用不交轮换分解计算它。
+
+若置换 $\tau$ 是长度为 $k$ 的轮换，那么显然
+$\tau^k=\mathrm{id}$：连续施行它 $k$ 次，就回到恒等置换。而对每个正整数 $s<k$，$\tau^s\ne\mathrm{id}$。进一步，如果某个正整数 $m$ 满足 $\tau^m=\mathrm{id}$，那么 $k\mid m$。
+
+\statement{定义 3.1.3} 对置换 $\pi$，使 $\pi^i=\mathrm{id}$ 的最小正整数 $i$ 称为 $\pi$ 的\textbf{阶}。
+
+并非立刻可以看出每个置换都具有阶；后文将证明这一点。
+
+\statement{例 3.1.6} 五轮换 $(3\ 2\ 6\ 4\ 1)$ 的阶为 $5$。
+
+\statement{例 3.1.7} 求
+$\pi=(1\ 2)(3\ 4\ 5)$ 的阶。依次计算：
+\[
+\begin{aligned}
+\pi&=(1\ 2)(3\ 4\ 5),\\
+\pi^2&=(3\ 5\ 4),\\
+\pi^3&=(1\ 2),\\
+\pi^4&=(3\ 4\ 5),\\
+\pi^5&=(1\ 2)(3\ 5\ 4),\\
+\pi^6&=\mathrm{id}.
+\end{aligned}
+\]
+因此 $\pi$ 的阶为 $2\cdot3=6$。注意 $\pi$ 是两个不交轮换的乘积，它们的长度互素。对于 $k=2,3,4,5$，如果
+$(1\ 2)^k=\mathrm{id}$，就有 $(3\ 4\ 5)^k\ne\mathrm{id}$；反过来也一样，这是由于两个轮换的阶互素。
+
+\statement{例 3.1.8} 置换 $\rho=(1\ 2)(3\ 4\ 5\ 6)$ 的阶为 $4$。事实上，
+\[
+\begin{aligned}
+\rho&=(1\ 2)(3\ 4\ 5\ 6),\\
+\rho^2&=(3\ 5)(4\ 6),\\
+\rho^3&=(1\ 2)(3\ 6\ 5\ 4),\\
+\rho^4&=\mathrm{id}.
+\end{aligned}
+\]
+此时两个轮换的长度不互素。
+
+一般而言，这些例子暗示：若置换表示为不交轮换的乘积，其阶便是各轮换长度的最小公倍数。
+
+\statement{定理 3.1.4} 设置换
+$\sigma=\tau_1\tau_2\cdots\tau_r$ 是不交轮换分解，$\sigma$ 的阶为 $k$，各轮换 $\tau_i$ 的阶（长度）分别为 $k_1,k_2,\ldots,k_r$。则
+\begin{equation}
+k=\operatorname{lcm}(k_1,k_2,\ldots,k_r).
+\tag{3.4}
+\end{equation}
+
+\proofzh 对每个轮换 $\tau_i$，$\tau_i^m=\mathrm{id}$ 当且仅当 $k_i\mid m$。记
+$L=\operatorname{lcm}(k_1,\ldots,k_r)$。由于轮换两两不交、因而可交换，
+\[
+\sigma^L=\tau_1^L\tau_2^L\cdots\tau_r^L=\mathrm{id}.
+\]
+因此 $\sigma$ 的阶不超过 $L$。
+
+反过来，若 $\sigma^m=\mathrm{id}$，则
+\[
+\tau_1^m\tau_2^m\cdots\tau_r^m=\mathrm{id}.
+\]
+这些轮换的幂分别作用在两两不交的元素集合上。如果某个 $\tau_s^m$ 将 $i$ 映到不同的 $j$，其他各因子都保持 $i,j$ 不动，则乘积不可能是恒等置换。因此每个 $\tau_i^m=\mathrm{id}$，从而每个 $k_i\mid m$。于是 $L\mid m$，所以 $\sigma$ 的阶不小于 $L$。两方向结合，得到结论。\qedzh
+
+\statement{例 3.1.9} 置换
+\[
+\sigma=(1\ 2\ 3\ 4)(5\ 6\ 7)(8\ 9)
+(10\ 11\ 12)(13\ 14\ 15\ 16\ 17)
+\]
+的阶为
+\[
+\operatorname{lcm}(4,3,2,3,5)=60.
+\]
+应用式 (3.4) 前必须确认各轮换确实两两不交。
+
+\statement{例 3.1.10} 求任意置换的阶，先把它写成不交轮换的乘积。例如
+\[
+\sigma=\begin{pmatrix}
+1&2&3&4&5&6&7&8&9&10&11&12\\
+4&3&2&11&8&9&5&6&7&10&1&12
+\end{pmatrix}
+=(1\ 4\ 11)(2\ 3)(5\ 8\ 6\ 9\ 7).
+\]
+因此其阶为 $\operatorname{lcm}(3,2,5)=30$。
+
+\subsubsection*{习题（第 3.1.4 节）}
+\begin{enumerate}
+\item 求以下置换的阶：
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\sigma=\begin{pmatrix}
+1&2&3&4&5&6&7&8&9\\
+5&3&6&7&1&2&8&9&4
+\end{pmatrix}$；
+\item $\tau=(1\ 2)(2\ 3\ 4)(4\ 5\ 6\ 7)(7\ 8\ 9\ 10\ 11)$。
+\end{enumerate}
+\item 关于公元一世纪的著名历史学家和数学家弗拉维乌斯·约瑟夫斯，有一个有趣的传说。相传在犹太人反抗罗马的起义中，约瑟夫斯和另外 $40$ 名同伴被困在山洞里。败局已定，他们像马萨达的反抗者一样，宁死也不愿沦为罗马人的奴隶。他们站成一个圆圈，把其中一人指定为一号，从一号开始沿顺时针方向数，每数到第三个人就杀掉他。起初顺序很清楚：位置 $3,6,9,12,\ldots,39$ 的人首先被杀；接下来被杀的是位置 $1$，然后是位置 $5$（因为原来位置 $3$ 的人已经死去），依此类推。传说约瑟夫斯立即算出自己应站在哪个位置，才能成为最后一名幸存者；到最后一刻，他没有自杀，而是向罗马人投降，后来写下《犹太古史》与《犹太战争》。
+\begin{enumerate}[label=(\alph*)]
+\item 求\textbf{约瑟夫斯置换} $\sigma$：令 $\sigma(i)$ 表示第 $i$ 个被杀的人的原始位置编号。
+\item 约瑟夫斯站在圆圈中的哪个位置？
+\item 求约瑟夫斯置换的不交轮换结构。
+\item 求该置换的阶。
+\item 计算 $\sigma^2$ 和 $\sigma^3$。
+\end{enumerate}
+\item 映射 $\pi(i)=13i\bmod23$ 给出 $S_{22}$ 的一个置换（无需证明）。求其不交轮换分解及阶。
+\item[$4^\circ$.] 不使用 \GAP{}，求下面两个置换的不交轮换分解和阶。注意置换乘积按从左向右施行：
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\sigma=\begin{pmatrix}
+1&2&3&4&5&6&7&8&9&10&11&12\\
+10&5&2&3&12&6&11&1&4&7&8&9
+\end{pmatrix}$；
+\item $\tau=(1\ 2\ 5\ 6)^{-1}(3\ 4\ 5\ 6)(1\ 4\ 3\ 2)$。
+\end{enumerate}
+\item[$5^\circ$.] 用 \GAP{} 创建置换群 $S_4$，列出其全部元素，再列出这些元素的阶。使用命令：
+\begin{verbatim}
+gap> S4:=SymmetricGroup(4); List(S4); List(S4,Order);
+\end{verbatim}
+\item[$6^\circ$.] $S_{42}$ 中恰好具有两个轮换的置换，其可能的最大阶是多少？
+\end{enumerate}
+% --- END ORIGINAL ch3_1_4.tex ---
+% --- BEGIN ORIGINAL ch3_1_5.tex ---
+% 原著第二版正文91--93页，PDF103--105
+\subsection{重复操作的分析}
+
+本节讨论置换的一项重要应用。有时（尤其在密码学中）某个操作会被反复实施，我们希望知道多次重复后的结果。
+
+一个很有启发性的例子是牌手常用的\textbf{交错洗牌}。假设有 $2n$ 张牌（通常为 $52$ 张），依次编号为 $1,\ldots,2n$，最初顺序为
+\[
+a_1a_2a_3\cdots a_{2n-1}a_{2n}.
+\]
+把整副牌分成两半：第一堆是 $a_1,\ldots,a_n$，第二堆是 $a_{n+1},\ldots,a_{2n}$。交错合并时，先放第二堆第一张，再放第一堆第一张，接着放第二堆第二张、第一堆第二张，依此类推。洗牌后的顺序为
+\[
+a_{n+1}a_1a_{n+2}a_2\cdots a_{2n}a_n.
+\]
+对此洗牌，定义置换
+\[
+\sigma_n=
+\begin{pmatrix}
+1&2&3&\cdots&n&n+1&n+2&\cdots&2n\\
+2&4&6&\cdots&2n&1&3&\cdots&2n-1
+\end{pmatrix}.
+\]
+这表示：第一张牌移到第二个位置，第二张移到第四个位置，依此类推。也可以用公式
+\[
+\sigma_n(i)=2i\bmod(2n+1)
+\]
+定义；$\sigma_n(i)$ 是洗牌后原来第 $i$ 张牌所在的位置。
+
+经过第 $2,3,4,\ldots$ 次洗牌后的变化分别由
+$\sigma_n^2,\sigma_n^3,\sigma_n^4,\ldots$ 表示。
+
+\statement{例 3.1.11} 当 $n=4$ 时，
+\[
+\sigma_4=
+\begin{pmatrix}
+1&2&3&4&5&6&7&8\\
+2&4&6&8&1&3&5&7
+\end{pmatrix}
+=(1\ 2\ 4\ 8\ 7\ 5)(3\ 6).
+\]
+所以 $\sigma_4$ 的阶为 $6$。
+
+\statement{例 3.1.12} 当 $n=5$ 时，
+\[
+\sigma_5=
+\begin{pmatrix}
+1&2&3&4&5&6&7&8&9&10\\
+2&4&6&8&10&1&3&5&7&9
+\end{pmatrix}
+=(1\ 2\ 4\ 8\ 5\ 10\ 9\ 7\ 3\ 6).
+\]
+因此 $\sigma_5^{10}=\mathrm{id}$，且 $\sigma_5$ 的阶为 $10$。所以恰好经过 $10$ 次洗牌，全部牌才首次回到原来位置。
+
+现在考虑真正的一副 $52$ 张牌。交错洗牌由
+$\sigma_{26}(i)=2i\bmod53$ 给出。利用 \GAP{} 可以进行计算：
+\begin{verbatim}
+gap> lastrow:=[1..52];;
+gap> for i in [1..52] do
+> lastrow[i]:=2*i mod 53;
+> od;
+gap> lastrow;
+[ 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40,
+  42, 44, 46, 48, 50, 52, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27,
+  29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51 ]
+gap> PermList(lastrow);
+(1,2,4,8,16,32,11,22,44,35,17,34,15,30,7,14,28,3,6,12,24,48,43,33,13,26,52,51,
+49,45,37,21,42,31,9,18,36,19,38,23,46,39,25,50,47,41,29,5,10,20,40,27)
+gap> Order(PermList(lastrow));
+52
+\end{verbatim}
+因此，交错洗牌 $\sigma_{26}$ 是长度为 $52$ 的轮换，其阶为 $52$。\tnote{原书程序最后一条使用未定义变量 \texttt{last}，
+使代码不能独立运行。现已在正式 \GAP{} 代码块中改为
+\texttt{Order(PermList(lastrow))}，以实际计算所得置换的阶；
+原印错误单独保留在本注中。}
+
+\subsubsection*{习题（第 3.1.5 节）}
+\begin{enumerate}
+\item 对一副 $15$ 张的牌进行如下洗牌：先把最上面一张放到最下面，再把牌分成三等份，将最下方三分之一与中间三分之一交换，最后把所得整副牌最下面的一张移至最上方。需要重复多少次，整副牌才回到原顺序？写出对应置换及其不交轮换分解。
+\item 利用 \GAP{}，求两副普通 $52$ 张牌合在一起得到 $104$ 张时的交错洗牌 $\sigma_{52}$ 的不交轮换分解与阶。
+\item 某圆周上有 $n$ 只甲虫。某一时刻，它们同时以相同速度开始沿圆周爬行，方向可以不同。任意两只甲虫相遇时，二者都立即反转方向，并以同样速度继续移动。证明：必然存在某个时刻，所有甲虫都重新回到自己的初始位置。（提示：假设甲虫绕圆周一圈需时间 $t$，思考所有甲虫运动 $t$ 时间后会发生什么。）
+\item[$4^\circ$.] 设 $\sigma_n$ 是 $2n$ 张牌的交错洗牌置换。
+\begin{enumerate}[label=(\alph*)]
+\item 当 $n=2,4,8,16,32$ 时，$\sigma_n$ 的阶分别是多少？
+\item 当 $n=1,3,7,15,31$ 时，$\sigma_n$ 的阶分别是多少？
+\item 能否猜出当 $n=2^{10}=1024$，以及当 $n=2^{10}-1=1023$ 时，$\sigma_n$ 的阶？
+\end{enumerate}
+\end{enumerate}
+% --- END ORIGINAL ch3_1_5.tex ---
+% --- BEGIN ORIGINAL ch3_1_6.tex ---
+% 原书正文93--97页，PDF105--109
+\subsection{对换、偶置换与奇置换}
+
+长度为 $2$ 的轮换是最简单的置换，只移动两个元素。
+
+\statement{定义 3.1.4} 长度为 $2$ 的轮换称为\textbf{对换}（transposition）。
+
+直观上，任意置换都应当能写成对换的乘积：因为从一组对象的任意排列出发，经过若干次交换位置，就能获得任何其他排列。首先观察任意长度的轮换都可以表示为对换的乘积，再利用定理 3.1.3 推广到所有置换。
+
+\statement{例 3.1.13}
+\[
+(1\ 2\ 3\ 4\ 5)
+=(1\ 2)(1\ 3)(1\ 4)(1\ 5).
+\]
+读者可以直接检查两边相等。
+
+同理，任意轮换都可以写成
+\begin{equation}
+(i_1\ i_2\ \cdots\ i_r)
+=(i_1\ i_2)(i_1\ i_3)\cdots(i_1\ i_r).
+\tag{3.5}
+\end{equation}
+
+\statement{定理 3.1.5} 每个置换都可以表示为若干对换的乘积。
+
+\proofzh 先将置换 $\sigma$ 分解为不交轮换的乘积，再按式 (3.5) 把其中每个轮换写成对换的乘积即可。\qedzh
+
+\statement{例 3.1.14} 对之前出现过的置换，有
+\[
+\begin{aligned}
+&\begin{pmatrix}
+1&2&3&4&5&6&7&8&9&10&11\\
+4&3&2&11&8&9&5&6&7&10&1
+\end{pmatrix}\\
+&\quad=(1\ 4\ 11)(2\ 3)(5\ 8\ 6\ 9\ 7)\\
+&\quad=(1\ 4)(1\ 11)(2\ 3)(5\ 8)(5\ 6)(5\ 9)(5\ 7).
+\end{aligned}
+\]
+
+\statement{例 3.1.15} 一个置换写成对换乘积的方式远不唯一。例如，
+\[
+\begin{aligned}
+(1\ 2\ 3\ 4\ 5)
+&=(1\ 2)(1\ 3)(1\ 4)(1\ 5)\\
+&=(3\ 4)(3\ 5)(3\ 1)(3\ 2)\\
+&=(3\ 4)(3\ 5)(2\ 3)(1\ 3)(2\ 3)(2\ 1)(3\ 1)(3\ 2).
+\end{aligned}
+\]
+不必追究这些分解是如何构造的；关键是验证它们都相等，并理解对换分解不具有唯一性。
+
+不过，同一个置换的所有对换分解之间仍有一个共同之处：对换的数量总是同为偶数，或同为奇数。
+
+\statement{定义 3.1.5} 如果置换可以表示为偶数个对换的乘积，就称它是\textbf{偶置换}；如果可以表示为奇数个对换的乘积，就称它是\textbf{奇置换}。
+
+为了使定义有意义，必须证明不存在同时是奇置换又是偶置换的置换。考虑多项式
+\[
+f(x_1,x_2,\ldots,x_n)=\prod_{i<j}(x_i-x_j).
+\]
+例如当 $n=4$ 时，
+\[
+\begin{aligned}
+f(x_1,x_2,x_3,x_4)
+&=(x_1-x_2)(x_1-x_3)(x_1-x_4)\\
+&\quad\cdot(x_2-x_3)(x_2-x_4)(x_3-x_4).
+\end{aligned}
+\]
+
+如果 $\pi=(i\ i+1)$ 是相邻两指标的对换，则
+\begin{equation}
+f(x_{\pi(1)},x_{\pi(2)},\ldots,x_{\pi(n)})
+=-f(x_1,x_2,\ldots,x_n).
+\tag{3.6}
+\end{equation}
+因为因子 $(x_i-x_{i+1})$ 变为
+$(x_{i+1}-x_i)=-(x_i-x_{i+1})$；其他含这两个变量的因子可以成对互换，因此它们的总乘积不变，最后只有一个负号。\tnote{原书说“除一个括号外其他括号都不变”，严格说对于含交换变量的因子，单个括号会发生改变并互换位置；只有这些因子的\emph{乘积}保持不变。此处补全论证。}
+
+利用归纳法，假定式 (3.6) 对所有满足 $|j-i|<\ell$ 的对换 $(i\ j)$ 成立。若 $|j-i|=\ell$，由于
+\[
+(i\ j)=(j-1\ j)(i\ j-1)(j-1\ j),
+\]
+右侧共有三个已知会改变符号的对换，因而 (3.6) 对 $(i\ j)$ 也成立。故任意对换都使上述多项式改变符号；奇数个对换的乘积使其改变一次符号，而偶数个对换的乘积则使它保持不变：
+\begin{equation}
+f(x_{\pi(1)},x_{\pi(2)},\ldots,x_{\pi(n)})
+=+f(x_1,x_2,\ldots,x_n).
+\tag{3.7}
+\end{equation}
+因为多项式 $f$ 不恒为零，任何置换不可能同时满足式 (3.6) 和 (3.7)。因此奇偶性确实定义良好。
+
+\statement{例 3.1.16} 四轮换 $(1\ 2\ 3\ 4)$ 是奇置换，因为它等于三个对换的乘积
+$(1\ 2)(1\ 3)(1\ 4)$。五轮换 $(1\ 2\ 3\ 4\ 5)$ 则是偶置换，因为它等于四个对换的乘积。
+
+\statement{例 3.1.17} 恒等置换是偶置换：
+它可表示为\emph{零个}对换的空乘积；
+当 $n\ge2$ 时，也可写成
+$\mathrm{id}=(1\ 2)(1\ 2)$。
+\tnote{原例采用对换 $(1\ 2)$ 说明恒等置换为偶置换，
+但该对换在 $S_1$ 中不存在。按空乘积约定才能兼容全部 $n\ge1$。}
+
+\statement{例 3.1.18} 考察
+\[
+\pi=\begin{pmatrix}
+1&2&3&4&5&6&7&8&9\\
+4&3&2&5&1&6&9&8&7
+\end{pmatrix}.
+\]
+它是奇置换还是偶置换？先作轮换分解：
+\[
+\pi=(1\ 4\ 5)(2\ 3)(7\ 9)
+=(1\ 5)(1\ 4)(2\ 3)(7\ 9).
+\]
+它是四个对换的乘积，所以是偶置换。
+
+\statement{定理 3.1.6} 一个 $k$-轮换，当 $k$ 为奇数时是偶置换；当 $k$ 为偶数时是奇置换。
+
+\proofzh 这由式 (3.5) 立即得到：$k$-轮换可以分解为 $k-1$ 个对换。\qedzh
+
+\statement{定义 3.1.6} 若两个置换同为奇置换或同为偶置换，就称它们具有\textbf{相同奇偶性}；若一个为奇置换，另一个为偶置换，就称它们的奇偶性不同。
+
+\statement{定理 3.1.7} 在任意对称群 $S_n$ 中：
+\begin{enumerate}[label=(\roman*)]
+\item 两个偶置换的乘积是偶置换；
+\item 两个奇置换的乘积是偶置换；
+\item 一个偶置换与一个奇置换的乘积是奇置换；
+\item 任意置换与其逆具有相同奇偶性。
+\end{enumerate}
+
+\proofzh 前三项由对换分解中的因子数相加立即成立。第四项只需简短说明：对任意 $\pi$，有
+$\pi\pi^{-1}=\mathrm{id}$，而恒等置换是偶置换。因此由 (iii)，$\pi$ 与 $\pi^{-1}$ 不可能奇偶性相异。\qedzh
+
+\statement{定理 3.1.8} 对每个整数 $n\ge2$，
+对称群 $S_n$ 中恰有一半置换为偶置换，另一半为奇置换。
+\tnote{原书将本定理无条件表述在 $S_n$ 上。
+但 $S_1=\{\mathrm{id}\}$ 只有一个偶置换而无奇置换，
+且证明必须选取一个实际存在的对换 $\tau$。
+故正文明确限定 $n\ge2$。}
+
+\proofzh 记偶置换集合为 $E$，奇置换集合为 $O$。任取一个固定对换 $\tau\in S_n$，定义
+\[
+f:E\longrightarrow O,\qquad f(\pi)=\tau\pi.
+\]
+由于对换是奇置换，$f$ 的确将偶置换映至奇置换。若
+$f(\pi)=f(\sigma)$，则 $\tau\pi=\tau\sigma$，从而 $\pi=\sigma$，所以它是单射。任取奇置换 $\kappa$，$\tau\kappa$ 为偶置换且
+$f(\tau\kappa)=\tau\tau\kappa=\kappa$，故 $f$ 还是满射。于是 $|E|=|O|$。\qedzh
+
+\statement{推论 3.1.1} $S_n$ 中偶置换和奇置换的个数均为 $n!/2$（$n\ge2$）。
+
+\statement{推论 3.1.2} 所有 $n$ 次偶置换在复合运算下构成一个群，称为\textbf{$n$ 次交错群}，记为 $A_n$。
+
+\statement{例 3.1.19} 列出 $S_4$ 的所有元素并判断其奇偶性：
+\[
+\begin{aligned}
+S_4=\{&
+\mathrm{id},(1\ 2\ 3),(1\ 3\ 2),(1\ 2\ 4),(1\ 4\ 2),
+(2\ 3\ 4),(2\ 4\ 3),\\
+&(1\ 3\ 4),(1\ 4\ 3),(1\ 2)(3\ 4),(1\ 3)(2\ 4),
+(1\ 4)(2\ 3),\\
+&(1\ 2),(1\ 3),(1\ 4),(2\ 3),(2\ 4),(3\ 4),\\
+&(1\ 2\ 3\ 4),(1\ 4\ 3\ 2),(1\ 3\ 2\ 4),
+(1\ 4\ 2\ 3),(1\ 2\ 4\ 3),(1\ 3\ 4\ 2)\}.
+\end{aligned}
+\]
+前两行是偶置换，其余为奇置换。因此
+\[
+\begin{aligned}
+A_4=\{&
+\mathrm{id},(1\ 2\ 3),(1\ 3\ 2),(1\ 2\ 4),(1\ 4\ 2),
+(2\ 3\ 4),(2\ 4\ 3),\\
+&(1\ 3\ 4),(1\ 4\ 3),
+(1\ 2)(3\ 4),(1\ 3)(2\ 4),(1\ 4)(2\ 3)\}.
+\end{aligned}
+\]
+
+\subsubsection*{习题（第 3.1.6 节）}
+\begin{enumerate}
+\item 将
+\[
+(1\ 3\ 7)(5\ 8)(2\ 4\ 6\ 9),\qquad
+(1\ 3\ 7)(5\ 7\ 8)(2\ 3\ 4\ 6\ 9)
+\]
+分别写成对换的乘积。
+\item $11$ 个奇置换的乘积具有什么奇偶性？
+\item 设 $\pi,\rho\in S_n$。证明 $\pi$ 与 $\rho^{-1}\pi\rho$ 奇偶性相同。
+\item 设 $\pi,\rho\in S_n$。证明 $\pi^{-1}\rho^{-1}\pi\rho$ 是偶置换。
+\item 设 $n$ 次置换 $\sigma(i)=n+1-i$。判断 $\sigma$ 的奇偶性。
+\item[$6^\circ$.] 判断下列 $S_{10}$ 中的置换哪些是偶置换，哪些是奇置换：
+\begin{enumerate}[label=(\alph*)]
+\item $(1\ 2)(3\ 4\ 5\ 6\ 7)$；
+\item $(1\ 2)(3\ 4\ 5\ 6\ 7\ 8)$；
+\item $(1\ 2)(3\ 4\ 5)(6\ 7\ 8)$；
+\item $(1\ 2)(3\ 4\ 5)(6\ 7\ 8\ 9)$；
+\item $(1\ 2\ 3)(4\ 5\ 6\ 7\ 8\ 9\ 10)$。
+\end{enumerate}
+\end{enumerate}
+% --- END ORIGINAL ch3_1_6.tex ---
+% --- BEGIN ORIGINAL ch3_1_7.tex ---
+% 原著二版正文97--100页，PDF109--112
+\subsection{十五数码问题}
+
+本节最后讨论一种简单玩具上的游戏。这种游戏似乎由著名的谜题设计者萨姆·洛伊德在十九世纪七十年代发明，随后风靡美国。1879 年 W.~Johnson 在《美国数学杂志》上讨论过这一问题。它通常称为\textbf{十五数码问题}（15-puzzle）。
+
+玩具由 $4\times4$ 共 $16$ 个小方格构成，十五块滑块依次标为 $1$ 至 $15$，右下角空出一格。初始局面为
+\[
+\begin{array}{|c|c|c|c|}\hline
+1&2&3&4\\\hline
+5&6&7&8\\\hline
+9&10&11&12\\\hline
+13&14&15&\phantom{16}\\\hline
+\end{array}
+\]
+
+空格使邻近滑块可以水平或竖直移动。由上面的初始局面出发，进行一系列合法滑动，并使终点仍以右下角为空的局面结束。若某个局面能够这样得到，就称它是\textbf{可实现的}。我们希望判断一个给定局面能否实现。
+
+滑动过程实际上重排了数 $1$ 到 $15$，因而实施了一个置换。由于空格本身也在移动，把它视为第 $16$ 个元素，就得到一个 $S_{16}$ 中的置换。问题可以改写为：玩具的合法移动究竟能够实现 $S_{16}$ 中的哪些置换？
+
+例如，下面的局面是否可实现？
+\[
+\begin{array}{|c|c|c|c|}\hline
+13&4&12&15\\\hline
+1&14&9&6\\\hline
+8&3&2&7\\\hline
+10&5&11&\phantom{16}\\\hline
+\end{array}
+\]
+
+将空格标为 $16$。一般局面
+\[
+\begin{array}{|c|c|c|c|}\hline
+a_1&a_2&a_3&a_4\\\hline
+a_5&a_6&a_7&a_8\\\hline
+a_9&a_{10}&a_{11}&a_{12}\\\hline
+a_{13}&a_{14}&a_{15}&a_{16}\\\hline
+\end{array}
+\]
+就对应置换
+\[
+\begin{pmatrix}
+1&2&\cdots&16\\
+a_1&a_2&\cdots&a_{16}
+\end{pmatrix}.
+\]
+
+\statement{例 3.1.20} 下面的局面
+\[
+\begin{array}{|c|c|c|c|}\hline
+1&3&5&7\\\hline
+9&11&13&15\\\hline
+2&4&\phantom{16}&6\\\hline
+8&10&12&14\\\hline
+\end{array}
+\]
+对应置换
+\[
+\sigma=\begin{pmatrix}
+1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16\\
+1&3&5&7&9&11&13&15&2&4&16&6&8&10&12&14
+\end{pmatrix}.
+\]
+
+若把标号 $13$ 的滑块向下移一格，就得到新局面
+\[
+\begin{array}{|c|c|c|c|}\hline
+1&3&5&7\\\hline
+9&11&\phantom{16}&15\\\hline
+2&4&13&6\\\hline
+8&10&12&14\\\hline
+\end{array}
+\]
+以及新置换
+\[
+\begin{pmatrix}
+1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16\\
+1&3&5&7&9&11&16&15&2&4&13&6&8&10&12&14
+\end{pmatrix}
+=\sigma(13\ 16).
+\]
+由此得到规则：每次交换标号为 $i$ 的滑块与相邻空格，对应于在置换右端乘一个对换 $(i\ 16)$。
+
+\statement{定理 3.1.9} 若置换 $\sigma$ 所表示的局面可以通过合法移动回到初始局面，则存在对换
+$\tau_1,\ldots,\tau_m$，满足
+\begin{equation}
+\mathrm{id}=\sigma\tau_1\tau_2\cdots\tau_m.
+\tag{3.8}
+\end{equation}
+如果空格最初在右下角，且最终也在右下角，那么 $m$ 为偶数，$\sigma$ 也是偶置换。\tnote{“最初在右下角”应指正在判断可实现性的那个局面的空格位置，与最终初始局面的空格位置一致。}
+
+\proofzh 如例 3.1.20 所示，每次合法移动等价于右乘某个对换 $(i\ 16)$，其中 $i\in\{1,\ldots,15\}$。初始局面对应恒等置换，于是得到式 (3.8)。因此
+\[
+\sigma=\tau_m\tau_{m-1}\cdots\tau_2\tau_1,
+\]
+从而 $\sigma$ 与 $m$ 具有相同奇偶性。
+
+现在将棋盘按国际象棋棋盘的方式相间涂成黑、白两色。每次合法移动都使空格从一种颜色的方格移到另一种颜色的方格。如果空格移动前后均在同一个右下角方格，那么移动次数必为偶数。因此 $m$ 为偶数，$\sigma$ 为偶置换。\qedzh
+
+进一步可以证明：当空格仍在右下角时，由偶置换对应的每个局面都能够通过合法移动回到初始局面；不过本书不提供这一事实的简便证明。
+
+\subsubsection*{习题（第 3.1.7 节）}
+\begin{enumerate}
+\item 考察下列两个十五数码局面。无需写出对应置换或计算其奇偶性，说明其中一个可实现，另一个不可实现：
+\[
+\begin{array}{|c|c|c|c|}\hline
+14&10&13&12\\\hline
+6&11&9&8\\\hline
+7&3&5&1\\\hline
+4&15&2&\phantom{16}\\\hline
+\end{array}
+\qquad
+\begin{array}{|c|c|c|c|}\hline
+10&14&13&12\\\hline
+6&11&9&8\\\hline
+7&3&5&1\\\hline
+4&15&2&\phantom{16}\\\hline
+\end{array}
+\]
+\item[$2^\circ$.] 求下列两个局面所对应置换的奇偶性，并判断哪个可实现：
+\[
+\begin{array}{|c|c|c|c|}\hline
+1&3&2&4\\\hline
+6&5&7&8\\\hline
+9&13&15&11\\\hline
+14&10&12&\phantom{16}\\\hline
+\end{array}
+\qquad
+\begin{array}{|c|c|c|c|}\hline
+13&\phantom{16}&5&3\\\hline
+9&2&7&10\\\hline
+1&15&14&8\\\hline
+12&11&6&4\\\hline
+\end{array}
+\]
+\item[$3^\circ$.] 假设通过合法移动，十五数码由左边的初始局面变为右边的局面：
+\[
+\begin{array}{|c|c|c|c|}\hline
+1&2&3&4\\\hline
+5&6&7&8\\\hline
+9&10&11&12\\\hline
+13&14&15&\phantom{16}\\\hline
+\end{array}
+\qquad
+\begin{array}{|c|c|c|c|}\hline
+12&6&3&1\\\hline
+15&2&4&14\\\hline
+13&8&11&9\\\hline
+5&10&7&\phantom{16}\\\hline
+\end{array}
+\]
+把这一变换反复进行多少次，才能回到初始局面？
+\end{enumerate}
+% --- END ORIGINAL ch3_1_7.tex ---
+
+% --- END SOURCE ch3_1.tex ---
+
+% --- BEGIN SOURCE ch3_2.tex ---
+% Legacy chapter-part Git blob SHA: 9f104a5b3b83c4a01b279e6a3a7ecd2791d40caf
+% 第3章第3.2节无删节合订；原始文件名与Git blob均在Git历史中可恢复。
+% --- BEGIN ORIGINAL ch3_2_1.tex ---
+% 原著二版，正文100--103页，物理PDF112--115
+\section{一般的群}
+\subsection{群的定义与例子}
+
+令人惊讶的是，数学中有许多对象与定义 3.1.2 中的对称群满足相同的性质。因此有充分理由把这些对象放在一起研究。为此，我们引入一般群的概念。
+
+\statement{定义 3.2.1} 一个集合 $G$ 连同其上的一个二元运算 $\ast$，若满足下列三个条件，就称为\textbf{群}：
+\begin{enumerate}
+\item \textbf{结合律}：对所有 $a,b,c\in G$，
+\[
+(a\ast b)\ast c=a\ast(b\ast c).
+\]
+\item \textbf{单位元}：存在 $e\in G$，使得对任意 $g\in G$，
+\[
+e\ast g=g\ast e=g.
+\]
+单位元常记为 $1$；若群运算用加法表示，则通常记为 $0$。
+\item \textbf{逆元}：对每个 $g\in G$，存在唯一的 $h\in G$，满足
+\[
+g\ast h=h\ast g=e,
+\]
+其中 $e$ 是单位元。$h$ 称为 $g$ 的逆元，记作 $g^{-1}$；若群运算写成加法，则记作 $-g$。
+\end{enumerate}
+
+群记为 $(G,\ast)$；如果不会混淆，也可简称 $G$。如果群还满足交换律 $a\ast b=b\ast a$（对所有 $a,b\in G$），则称为\textbf{交换群}或\textbf{阿贝尔群}。
+
+在任意群中，乘积的逆满足
+\[
+(a\ast b)^{-1}=b^{-1}\ast a^{-1},
+\]
+证明方法与式 (3.2) 相同。
+
+\statement{例 3.2.1} 前面已经证明：$S_n$ 在置换复合（即置换乘法）下构成群。
+当 $n\ge3$ 时它不是阿贝尔群；
+$S_1$ 与 $S_2$ 则都是阿贝尔群。
+\tnote{原书笼统写“$S_n$ 不是阿贝尔群”，
+未排除 $n=1,2$，正文已明确范围。}
+
+\statement{例 3.2.2} 一个运算写作加法的例子是 $\mathbb Z_n$。在模 $n$ 加法 $\oplus$ 下，它是阿贝尔群，见定理 1.4.1。
+
+\statement{例 3.2.3} $\mathbb Z_n^*$ 是环 $\mathbb Z_n$ 中全体可逆元构成的集合，在模 $n$ 乘法下构成群。例如
+\[
+\mathbb Z_8^*=\{1,3,5,7\},
+\]
+其中 $3^{-1}=3$，$5^{-1}=5$，$7^{-1}=7$。
+
+谈论群时，必须明确其运算。运算可以明示，也可以由上下文约定。最重要的两个习惯是：
+\begin{itemize}
+\item 说“群 $\mathbb Z_n$”时，指模 $n$ 整数集在模 $n$ \textbf{加法}下的群；
+\item 说“群 $\mathbb Z_n^*$”时，指模 $n$ 整数环的可逆元在模 $n$ \textbf{乘法}下的群。
+\end{itemize}
+\tnote{原书第一项写为“模 $m$ 加法”，但此处对象是 $\mathbb Z_n$，应为模 $n$ 加法。这是原文记号笔误。}
+
+通常对群作一般性陈述时，采用乘法式的运算记号；但必须能够把这些陈述应用到运算用加法表示的情形，此时需作一些显然的记号调整。
+
+\statement{定义 3.2.2} 设 $G$ 为群，其单位元为 $e$。$G$ 中元素的个数称为\textbf{群 $G$ 的阶}，记作 $|G|$。
+
+\statement{例 3.2.4} 几个群的阶：
+\begin{itemize}
+\item $S_n$ 的阶为 $n!$；
+\item $\mathbb Z_n$ 的阶为 $n$；
+\item $\mathbb Z_n^*$ 的阶为 $\varphi(n)$，例如 $|\mathbb Z_{12}^*|=4$；
+\item 整数加法群 $\mathbb Z$ 是无限群；
+\item 正实数集 $\mathbb R_+$ 在通常乘法下也是无限群。
+\end{itemize}
+\tnote{原书此处在文字中把 $\mathbb R_+$ 误称为“正整数”，但所指是正实数集合；正整数在通常乘法下并不构成群，因为一般没有乘法逆元。}
+
+\subsubsection*{习题（第 3.2.1 节）}
+\begin{enumerate}
+\item 证明 $a\star b=a/b$ 是 $\mathbb R\setminus\{0\}$ 上的二元运算，并证明它不满足结合律。
+\item 证明 $a\star b=a^b$ 是正实数集合 $\mathbb R_+$ 上的二元运算，并证明它没有双侧单位元。
+\item 设 $C_n$ 为满足 $z^n=1$ 的全体复数的集合。证明 $C_n$ 是一个阶为 $n$ 的阿贝尔群。
+\item 设整数 $n\ge2$。证明全体可逆的 $n\times n$ 实矩阵在矩阵乘法下构成非阿贝尔群 $GL_n(\mathbb R)$。
+\tnote{原书习题未限制 $n$；
+当 $n=1$ 时 $GL_1(\mathbb R)=\mathbb R^\times$
+是阿贝尔群，原题“不交换”结论不成立。}
+\item 设 $g_1,g_2,g_3,g_4$ 为群 $G$ 的任意四个元素，运算写成乘法。证明
+\[
+(g_1g_2)(g_3g_4)=(g_1(g_2g_3))g_4.
+\]
+列出乘积 $g_1g_2g_3g_4$ 的全部可能括号组合，证明其值都相同，因此可以不加歧义地写成
+$g_1g_2g_3g_4$。进一步尝试证明：当 $n\ge3$ 时，任意乘积
+$g_1g_2\cdots g_n$ 的值与括号结合方式无关。
+\item[$6^\circ$.] 设 $G=[0,1)$，运算为
+$a\oplus b=\{a+b\}$，其中 $\{x\}$ 是 $x$ 的小数部分。验证这是一个群。
+\end{enumerate}
+% --- END ORIGINAL ch3_2_1.tex ---
+% --- BEGIN ORIGINAL ch3_2_2.tex ---
+% 原著2020第二版，正文103--105页，PDF115--117
+\subsection{幂、倍数与阶：循环群}
+
+\statement{定义 3.2.3} 设群 $G$ 的运算采用乘法记号，$g\in G$，单位元为 $e$，$n\in\mathbb Z$。定义
+\[
+g^n=
+\begin{cases}
+\underbrace{gg\cdots g}_{n\text{ 个}},&n>0,\\
+e,&n=0,\\
+\underbrace{g^{-1}g^{-1}\cdots g^{-1}}_{|n|\text{ 个}},&n<0.
+\end{cases}
+\]
+由于乘积的值不依赖于括号组合方式，通常的指数法则
+$g^ig^j=g^{i+j}$ 仍成立。$g\in G$ 的全部整数次幂的集合记为
+\[
+\langle g\rangle=\{g^i:i\in\mathbb Z\}.
+\]
+
+\statement{定义 3.2.4} 若群 $G$ 的运算用加法表示，$g\in G$，单位元为 $0$，$n\in\mathbb Z$，则定义
+\[
+ng=
+\begin{cases}
+\underbrace{g+\cdots+g}_{n\text{ 个}},&n>0,\\
+0,&n=0,\\
+\underbrace{(-g)+\cdots+(-g)}_{|n|\text{ 个}},&n<0.
+\end{cases}
+\]
+通常的倍数法则 $mg+ng=(m+n)g$ 也成立。$g$ 的所有整数倍的集合仍记为 $\langle g\rangle$。
+
+\statement{定义 3.2.5} 若群 $G$ 的所有元素都是某个元素 $g$ 的幂（或整数倍），即
+$G=\langle g\rangle$，则称 $G$ 为\textbf{循环群}，$g$ 称为 $G$ 的\textbf{生成元}。
+
+所有循环群都是阿贝尔群，因为 $g^ig^j=g^{i+j}=g^jg^i$；加法记号下亦然。
+
+\statement{例 3.2.5} 若干例子：
+\begin{itemize}
+\item 对于 $n\ge3$，$S_n$ 不是循环群，因为它不是阿贝尔群；
+\item $\mathbb Z_n=\langle1\rangle$，因而是循环群；
+\item $\mathbb Z_5^*=\langle2\rangle$，也是循环群；读者可自行计算 $2$ 的各次幂验证；
+\item $\mathbb Z=\langle1\rangle$ 是无限循环群。
+\end{itemize}
+阿贝尔群不一定是循环群，后面会看到例子。
+
+\statement{定义 3.2.6} 设 $G$ 为群，$e$ 为其单位元。若存在正整数 $i$ 使 $g^i=e$，则满足条件的最小正整数称为 $g$ 的\textbf{阶}，记作 $\operatorname{ord}(g)$。若不存在这样的正整数，则称 $g$ 的阶为无穷大。
+
+这与此前定义的置换的阶一致。若群采用加法记号，则 $g$ 的阶就是满足 $mg=0$ 的最小正整数 $m$；不存在时，阶为无穷大。
+
+\statement{例 3.2.6} 验证以下事实：
+\begin{itemize}
+\item $\mathbb Z_{12}^*$ 的每个非单位元的阶都是 $2$；
+\item 加法群 $\mathbb Z_{12}$ 中元素 $10$ 的阶为 $6$；
+\item 整数加法群 $\mathbb Z$ 中元素 $6$ 的阶为无穷大。
+\end{itemize}
+
+后面将发现，有限群 $G$ 中元素的阶与群的阶 $|G|$ 密切相关。
+
+\statement{引理 3.2.1} 若 $\operatorname{ord}(g)=n$，则
+\[
+\langle g\rangle=\{e,g,g^2,\ldots,g^{n-1}\},
+\]
+且这些 $n$ 个元素两两不同，所以 $|\langle g\rangle|=n$。反之，如果 $|\langle g\rangle|=n$，则 $g$ 的阶为 $n$。
+
+\proofzh 设 $\operatorname{ord}(g)=n$，则 $g^n=e$。任意整数 $k$ 均可写成
+$k=qn+r$，$0\le r<n$。因此
+\[
+g^k=g^{qn+r}=(g^n)^qg^r=g^r,
+\]
+说明所有幂都在集合 $\{e,g,\ldots,g^{n-1}\}$ 中。若其中存在两项相等，设 $g^i=g^j$ 且 $i<j$，则
+$g^{j-i}=e$，但 $0<j-i<n$，与 $n$ 为阶矛盾。所以它们两两不同。
+
+反过来，设 $|\langle g\rangle|=n$。由于只有有限多个不同的幂，存在不同整数 $k>m$ 使 $g^k=g^m$，从而 $g^{k-m}=e$，所以 $g$ 有有限阶。前一部分已经证明，有限阶等于 $\langle g\rangle$ 的元素数，因此 $\operatorname{ord}(g)=n$。\qedzh
+
+\statement{推论 3.2.1} 阶为 $n$ 的群是循环群，当且仅当它有一个阶为 $n$ 的元素。
+
+\statement{例 3.2.7} $\mathbb Z_8^*$ 不是循环群，因为
+$|\mathbb Z_8^*|=\varphi(8)=4$，但其中没有阶为 $4$ 的元素；事实上其非单位元的阶均为 $2$。
+
+下面的定理提供计算加法群 $\mathbb Z_n$ 中元素阶的工具。
+
+\statement{定理 3.2.1} 元素 $i\in\mathbb Z_n$ 的阶为
+\[
+\operatorname{ord}(i)=\frac{n}{\gcd(i,n)}.
+\]
+
+\proofzh 当 $i=0$ 时，模 $n$ 加法的零元的阶为 $1$。
+又 $\gcd(0,n)=n$，故公式在这种情形下成立。
+
+以下设 $1\le i\le n-1$。元素 $i$ 的阶是满足
+$ki\equiv0\pmod n$ 的最小正整数 $k$。
+即 $ki$ 是 $i$ 与 $n$ 的最小正公倍数：
+\[
+ki=\operatorname{lcm}(i,n).
+\]
+由于 $i\ne0$，可以合法地除以 $i$；
+利用式 (1.13) 的最小公倍数与最大公约数恒等式，得到
+\[
+k=\frac{\operatorname{lcm}(i,n)}i
+=\frac{in}{i\gcd(i,n)}
+=\frac{n}{\gcd(i,n)}.
+\]
+这证明了全部剩余类，包括零元。\qedzh
+\tnote{原书的推导无条件除以 $i$，在 $i=0$ 时无定义；
+零元须单独处理，不能在 $i=0$ 时将等式两边除以 $i$。
+原书回引式 (1.13) 时另有多余的上标。}
+
+\statement{例 3.2.8} 在 $\mathbb Z_{121}$ 中，
+\[
+\operatorname{ord}(110)
+=\frac{121}{\gcd(121,110)}
+=\frac{121}{11}=11.
+\]
+
+\subsubsection*{习题（第 3.2.2 节）}
+\begin{enumerate}
+\item 求 $\mathbb Z_{16427202}$ 中元素 $5,1331,594473$ 的阶。
+\item 求 $\mathbb Z_{84}$ 中所有阶为 $7$ 的元素。
+\item 在阿贝尔群 $\mathbb Z_n$ 中，取
+\[
+n=563744998038700032,\qquad i=41670852902912.
+\]
+求 $i$ 的阶。
+\item 证明 $\mathbb Z_{12}^*$ 是阿贝尔群，但不是循环群。
+\item 证明第 3.1.5 节定义的交错洗牌 $\sigma_n$ 的阶，等于 $2$ 在 $\mathbb Z_{2n+1}^*$ 中的阶。
+\item[$6^\circ$.] 求 $\mathbb Z_{105}$ 中所有阶为 $7$ 的元素。
+\item[$7^\circ$.] 设 $\theta:\mathbb Z_{15}\to\mathbb Z_{15}$，
+\[
+\theta(k)=7k+2\pmod{15}.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 证明 $\theta$ 是置换，并求其阶；
+\item 求两个置换 $\psi,\tau$，其阶分别为 $4$ 和 $15$，且 $\theta=\psi\tau$。
+\end{enumerate}
+\end{enumerate}
+% --- END ORIGINAL ch3_2_2.tex ---
+% --- BEGIN ORIGINAL ch3_2_3.tex ---
+% 原著二版正文105--109页，PDF117--121
+\subsection{同构}
+
+同一个群可能具有外观很不相同的表达形式。为了处理这种情况，数学引入了\textbf{同构}的概念。
+
+\statement{定义 3.2.7} 设 $G,H$ 分别为带运算 $\ast,\circ$ 的群。一个同时是满射和单射的映射 $\sigma:G\to H$，如果对任意 $g_1,g_2\in G$ 满足
+\begin{equation}
+\sigma(g_1\ast g_2)=\sigma(g_1)\circ\sigma(g_2),
+\tag{3.9}
+\end{equation}
+就称为\textbf{群同构}。
+
+这意味着：恰当地重命名 $H$ 的元素并改变运算的记号，就可以得到群 $G$。若 $G,H$ 同构，记作 $G\cong H$。
+
+式 (3.9) 也可以写成
+\[
+g_1\ast g_2
+=\sigma^{-1}\bigl(\sigma(g_1)\circ\sigma(g_2)\bigr),
+\]
+具有计算意义：要在 $G$ 中计算 $g_1\ast g_2$，可以先把二者映到 $H$，在那里进行运算，再取结果的原像。
+
+\statement{例 3.2.9} 一个经典的同构是：实数加法群 $(\mathbb R,+)$ 与正实数乘法群 $(\mathbb R_+,\cdot)$ 同构。映射
+\[
+\sigma:\mathbb R\to\mathbb R_+,\qquad \sigma(x)=e^x
+\]
+是同构，因为
+\[
+\sigma(x+y)=e^{x+y}=e^xe^y=\sigma(x)\sigma(y).
+\]
+电子计算器普及前，科学与工程中常用的\textbf{计算尺}正是利用了这一同构。
+
+\statement{例 3.2.10} 下面证明 $\mathbb Z_4\cong\mathbb Z_5^*$。先写出二者的运算表：
+\begin{center}\small
+\begin{tabular}{c|rrrr}
+$\oplus$&0&1&2&3\\\hline
+0&0&1&2&3\\
+1&1&2&3&0\\
+2&2&3&0&1\\
+3&3&0&1&2
+\end{tabular}
+\qquad
+\begin{tabular}{c|rrrr}
+$\odot$&1&2&3&4\\\hline
+1&1&2&3&4\\
+2&2&4&1&3\\
+3&3&1&4&2\\
+4&4&3&2&1
+\end{tabular}
+\end{center}
+观察发现，若作替换
+\[
+0\mapsto1,\quad1\mapsto2,\quad2\mapsto4,\quad3\mapsto3,
+\]
+便可将第一张运算表变成第二张。因此这个从 $\mathbb Z_4$ 到 $\mathbb Z_5^*$ 的映射是一个同构。它的来由是
+\[
+0\mapsto2^0,\quad1\mapsto2^1,\quad2\mapsto2^2,\quad3\mapsto2^3,
+\]
+即 $2^i\odot2^j=2^{i\oplus j}$。
+
+在继续讨论同构前，注意群 $G$ 中满足 $g^2=g$ 的唯一元素是单位元 $e$：只需将等式两侧乘以 $g^{-1}$，得到 $g=e$。
+
+\statement{命题 3.2.1} 设 $(G,\ast)$ 与 $(H,\circ)$ 为群，$e$ 为 $G$ 的单位元，$\sigma:G\to H$ 为同构。那么 $\sigma(e)$ 是 $H$ 的单位元。
+
+\proofzh 令 $\varepsilon=\sigma(e)$，则
+\[
+\varepsilon^2=\sigma(e)\circ\sigma(e)
+=\sigma(e\ast e)=\sigma(e)=\varepsilon.
+\]
+群中唯一满足这一性质的元素为单位元，所以 $\varepsilon$ 为 $H$ 的单位元。\qedzh
+
+\statement{定理 3.2.2} 设群 $(G,\ast)$ 与 $(H,\circ)$ 同构，$\sigma:G\to H$ 为同构。那么逆映射 $\sigma^{-1}:H\to G$ 也为同构。
+
+\proofzh 需要证明对任意 $h_1,h_2\in H$，
+\begin{equation}
+\sigma^{-1}(h_1\circ h_2)
+=\sigma^{-1}(h_1)\ast\sigma^{-1}(h_2).
+\tag{3.10}
+\end{equation}
+分别对等式两边应用 $\sigma$：
+\[
+\sigma(\sigma^{-1}(h_1\circ h_2))=h_1\circ h_2,
+\]
+而由式 (3.9)，
+\[
+\sigma(\sigma^{-1}(h_1)\ast\sigma^{-1}(h_2))
+=\sigma(\sigma^{-1}(h_1))\circ
+\sigma(\sigma^{-1}(h_2))=h_1\circ h_2.
+\]
+因为 $\sigma$ 是单射，两边原像相等，式 (3.10) 得证。\qedzh
+
+任何群同构都会保持元素的阶。
+
+\statement{定理 3.2.3} 设 $\sigma:G\to H$ 是同构，$g\in G$ 具有有限阶，则
+\[
+\operatorname{ord}(g)=\operatorname{ord}(\sigma(g)).
+\]
+
+\proofzh 由命题 3.2.1，$\sigma(e)=\varepsilon$，其中 $e,\varepsilon$ 分别为 $G,H$ 的单位元。设 $\operatorname{ord}(g)=n$，则 $g^n=e$。应用 $\sigma$，得到
+\[
+\sigma(g)^n=\sigma(g^n)=\sigma(e)=\varepsilon.
+\]
+所以 $\operatorname{ord}(\sigma(g))\le n$。又由于 $\sigma^{-1}$ 是同构，把同样论证应用于 $\sigma(g)$，得到反向不等式，从而两个阶相等。\qedzh
+
+下面是本节的主要定理之一，它尤其有助于计算采用乘法记号的循环群中元素的阶。
+
+\statement{定理 3.2.4} 每个阶为 $n$ 的循环群 $G$ 都与 $\mathbb Z_n$ 同构。
+
+\proofzh 由于 $G=\langle g\rangle$ 且 $|G|=n$，由引理 3.2.1，
+\[
+\operatorname{ord}(g)=n,\qquad
+G=\{g^0,g^1,\ldots,g^{n-1}\}.
+\]
+定义 $\sigma:\mathbb Z_n\to G$，$\sigma(i)=g^i$。由于所有这些幂两两不同且穷尽 $G$，该映射是双射。并且
+\[
+\sigma(i\oplus j)=g^{i\oplus j}
+=g^{i+j}=g^ig^j=\sigma(i)\sigma(j).
+\]
+所以满足同构条件 (3.9)，定理得证。\qedzh
+
+\statement{推论 3.2.2} 设 $G=\langle g\rangle$ 是乘法循环群，$g$ 的阶为 $n$。那么
+\begin{equation}
+\operatorname{ord}(g^i)=\frac{n}{\gcd(i,n)}.
+\tag{3.11}
+\end{equation}
+\proofzh 由定理 3.2.4，$G\cong\mathbb Z_n$，且 $g^i$ 对应 $\mathbb Z_n$ 中的元素 $i$。结合定理 3.2.1 和定理 3.2.3，得到上式。\qedzh
+
+\subsubsection*{习题（第 3.2.3 节）}
+\begin{enumerate}
+\item 设 $\sigma:G\to H$ 是群同构，$g\in G$。证明 $\sigma(g^{-1})=\sigma(g)^{-1}$。
+\item 设 $C_n$ 为所有满足 $z^n=1$ 的复数所组成的群。证明 $C_n\cong\mathbb Z_n$。
+\item 证明：非零复数的乘法群 $\mathbb C^*$ 与下列实矩阵群同构：
+\[
+G=\left\{\begin{pmatrix}a&-b\\b&a\end{pmatrix}:a,b\in\mathbb R,\ a^2+b^2\ne0\right\},
+\]
+其中矩阵采用通常的乘法。\tnote{原书集合的文字只写 $a,b\in\mathbb R$，但若未排除 $a=b=0$，零矩阵不可逆，所给集合便不是群。此处明确指出必须排除零矩阵的条件。}
+\item 已知 $G_1=\mathbb Z_{191}^*$、$G_2=\mathbb Z_{193}^*$ 都是循环群（无需证明）。哪一个群包含阶为 $19$ 的元素？这样的元素有多少个？
+\item 已知 $2$ 是循环群 $\mathbb Z_{211}^*$ 的生成元，求 $2^{150}$ 在 $\mathbb Z_{211}^*$ 中的阶。
+\item 已知 $264$ 是 $\mathbb Z_{271}^*$ 的生成元，即 $264$ 在 $\mathbb Z_{271}^*$ 中的乘法阶为 $270$，可由 \GAP{} 检验：
+\begin{verbatim}
+gap> OrderMod(264,271);
+270
+\end{verbatim}
+不使用 \GAP{}，求 $264^{72}$ 在 $\mathbb Z_{271}^*$ 中的乘法阶。
+\item[$7^\circ$.] 已知域 $\mathbb Z_{14591}$ 的乘法群 $\mathbb Z_{14591}^*$ 是循环群。
+\begin{enumerate}[label=(\alph*)]
+\item 说明该群中为什么存在阶为 $1459$ 的元素，却没有阶为 $1458$ 的元素；
+\item 使用 \GAP{} 找到一个阶为 $1459$ 的元素。
+\end{enumerate}
+\item[$8^\circ$.] 群 $\mathbb Z_{12}^*$ 与 $\mathbb Z_5$ 同构吗？说明理由。
+\item[$9^\circ$.] 设 $G$ 是一个偶数阶群，定义取逆映射
+\[
+\nu:G\to G,\qquad \nu(x)=x^{-1}.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 证明 $\nu$ 是双射；
+\item 证明 $\nu$ 为同构当且仅当 $G$ 是阿贝尔群；
+\item 哪些元素满足 $\nu(x)=x$（即为 $\nu$ 的不动点）？
+\item 把不被 $\nu$ 固定的元素两两配对，证明偶数阶群中阶大于 $2$ 的元素个数为偶数，并至少有一个阶为 $2$ 的元素；
+\item 当 $|G|$ 为奇数时会发生什么？
+\end{enumerate}
+\item[$10^\circ$.] 证明：阶为 $6$ 的群要么是交换群，要么与 $S_3$ 同构。
+\end{enumerate}
+% --- END ORIGINAL ch3_2_3.tex ---
+% --- BEGIN ORIGINAL ch3_2_4.tex ---
+% 原著二版正文109--112页，PDF121--124
+\subsection{子群}
+
+\statement{定义 3.2.8} 设 $G$ 为群。若子集 $H\subseteq G$ 满足下列三个条件，就称 $H$ 为 $G$ 的\textbf{子群}：
+\begin{enumerate}
+\item $H$ 包含 $G$ 的单位元；
+\item 对群运算封闭：若 $a,b\in H$，则 $ab\in H$；
+\item 对取逆封闭：若 $a\in H$，则 $a^{-1}\in H$。
+\end{enumerate}
+记 $H\le G$ 表示 $H$ 是 $G$ 的子群。任意群都有平凡子群 $G$ 本身与 $\{e\}$。
+
+先介绍一种从任意元素 $g\in G$ 构造子群的方法。它总能给出一个包含 $g$ 的子群，而且是包含 $g$ 的最小子群。所需的正是此前出现的
+\[
+\langle g\rangle=\{g^i:i\in\mathbb Z\}.
+\]
+
+\statement{命题 3.2.2} 设 $G$ 为群，$g\in G$，那么 $\langle g\rangle$ 是 $G$ 的子群，并且是包含 $g$ 的最小子群。
+
+\proofzh 根据子群定义，需要检查三个条件：
+\begin{itemize}
+\item 单位元 $e\in\langle g\rangle$，因为 $g^0=e$；
+\item 如果 $x,y\in\langle g\rangle$，则存在整数 $i,j$ 使 $x=g^i,y=g^j$，从而
+$xy=g^{i+j}\in\langle g\rangle$；
+\item 如果 $x=g^i\in\langle g\rangle$，则 $x^{-1}=g^{-i}\in\langle g\rangle$。
+\end{itemize}
+因此 $\langle g\rangle$ 为子群。任意包含 $g$ 的子群都必须包含 $g$ 的所有整数次幂，所以 $\langle g\rangle$ 是包含 $g$ 的最小子群。\qedzh
+
+称 $\langle g\rangle$ 为\textbf{由元素 $g$ 生成的子群}。
+
+下面在非交换群中给出子群的例子。
+
+\statement{例 3.2.11} 考虑置换集合
+\[
+V=\{e,a,b,c\}\subseteq S_4,
+\]
+其中 $e$ 为恒等置换，且
+\[
+a=(1\ 2)(3\ 4),\quad
+b=(1\ 3)(2\ 4),\quad
+c=(1\ 4)(2\ 3).
+\]
+证明 $V$ 是 $S_4$ 的子群。
+
+首先 $e\in V$。其次，检查任意两元素之积，发现
+\[
+ab=ba=c,\quad bc=cb=a,\quad ac=ca=b,\quad
+a^2=b^2=c^2=e.
+\]
+因此运算对 $V$ 封闭。最后，$a^{-1}=a,b^{-1}=b,c^{-1}=c$，故 $V$ 对取逆封闭。于是 $V$ 确为子群，称为\textbf{克莱因四元群}（Klein four-group）。
+
+拉格朗日定理能够提供有关元素阶的更多信息。陈述与证明这一定理之前，先定义子群的陪集。
+
+设 $G$ 为群，$H\le G$，$g\in G$。集合
+\[
+gH=\{gh:h\in H\}
+\]
+称为 $H$ 的一个\textbf{左陪集}；集合
+\[
+Hg=\{hg:h\in H\}
+\]
+称为一个\textbf{右陪集}。
+
+\statement{例 3.2.12} 设 $G=S_4$，$H=V$ 是上面的克莱因四元子群，取 $g=(1\ 2)$。对应的左陪集为
+\[
+(1\ 2)V
+=\{(1\ 2),(3\ 4),(1\ 4\ 2\ 3),(1\ 3\ 2\ 4)\}.
+\]
+这是因为
+\[
+\begin{aligned}
+(1\ 2)&=(1\ 2)e,&(3\ 4)&=(1\ 2)a,\\
+(1\ 4\ 2\ 3)&=(1\ 2)b,&
+(1\ 3\ 2\ 4)&=(1\ 2)c.
+\end{aligned}
+\]
+
+\statement{命题 3.2.3} 若 $H$ 有限，则对任意 $g\in G$，
+\[
+|gH|=|Hg|=|H|.
+\]
+
+\proofzh 只需证明各个 $gh$ 互不相同。若 $gh_1=gh_2$，两边左乘 $g^{-1}$ 即得 $h_1=h_2$。所以 $|gH|=|H|$。证明 $|Hg|=|H|$ 同理。\qedzh
+
+现在可以陈述拉格朗日定理。
+
+\statement{定理 3.2.5（拉格朗日定理）} 设 $G$ 是有限群，$H$ 是 $G$ 的子群，则
+\[
+|H|\mid |G|.
+\]
+
+\proofzh 我们把 $G$ 分解为若干两两不交的 $H$ 的左陪集；由命题 3.2.3，各陪集元素数均为 $|H|$。关键在于证明任意两个左陪集要么不交，要么相同。
+
+假设 $aH$ 和 $bH$ 有公共元素，那么存在 $h_1,h_2\in H$ 使
+$ah_1=bh_2$。于是
+\[
+b^{-1}a=h_2h_1^{-1}\in H.
+\]
+任取 $ah\in aH$，可写为
+\[
+ah=b(b^{-1}a)h,
+\]
+而 $(b^{-1}a)h\in H$，故 $ah\in bH$。因此 $aH\subseteq bH$。由于两陪集元素数相等（均为 $|H|$），得 $aH=bH$。
+
+这样，$G$ 被划分成若干个不交陪集，每个包含 $|H|$ 个元素。若有 $k$ 个陪集，则 $|G|=k|H|$，所以 $|H|\mid|G|$。\qedzh
+
+\statement{推论 3.2.3} 有限群 $G$ 的任意元素 $g$ 的阶整除 $|G|$。特别地，
+\[
+g^{|G|}=e.
+\]
+
+\proofzh 由引理 3.2.1，$\operatorname{ord}(g)=|\langle g\rangle|$。再由拉格朗日定理，该数整除 $|G|$。设 $\operatorname{ord}(g)=m$、$|G|=n=mk$，则
+\[
+g^n=g^{mk}=(g^m)^k=e^k=e.
+\]
+\qedzh
+
+\statement{例 3.2.13} 求元素 $2\in\mathbb Z_{17}^*$ 的阶。
+
+最直接的方法是逐一计算 $2$ 的各次幂，直到出现单位元。但现在有更省力的方法：由于 $|\mathbb Z_{17}^*|=16$，只需要检查指数为 $16$ 的约数的幂。已知
+$2^{16}\equiv1\pmod{17}$，只需再计算
+$2^2,2^4,2^8$ 模 $17$ 的值。发现
+$2^8\equiv1\pmod{17}$，而之前两个指数没有得到 $1$，因此 $2$ 在 $\mathbb Z_{17}^*$ 中的阶为 $8$。
+
+\statement{例 3.2.14} 判断 $2$ 是否为群 $\mathbb Z_{13}^*$ 的生成元。
+
+即问 $2$ 的阶是否等于 $12$。由于
+$|\mathbb Z_{13}^*|=\varphi(13)=12$，无需逐一计算所有幂，只需测试
+\[
+2^2,\quad2^3,\quad2^4,\quad2^6
+\]
+模 $13$ 是否为 $1$。实际计算表明，对 $k=2,3,4,6$，
+$2^k\not\equiv1\pmod{13}$。所以 $2$ 的阶为 $12$，确是 $\mathbb Z_{13}^*$ 的生成元。
+
+\subsubsection*{习题（第 3.2.4 节）}
+\begin{enumerate}
+\item 设 $SL_n(\mathbb R)$ 为全体行列式等于 $1$ 的实矩阵的集合。证明它是 $GL_n(\mathbb R)$ 的子群。
+\item 设 $m,n$ 为正整数，且 $m\mid n$。证明 $C_m$ 是 $C_n$ 的子群。
+\item 证明阶为 $n$ 的循环群恰有 $\varphi(n)$ 个生成元，即恰有 $\varphi(n)$ 个元素 $g$ 满足 $G=\langle g\rangle$。
+\item 设 $G$ 是有限群，$|G|$ 为偶数。证明 $G$ 中存在一个阶为 $2$ 的元素。
+\item 证明复数域 $\mathbb C$ 的乘法群 $\mathbb C^*$ 的任何有限子群都是循环群。
+\item[$6^\circ$.] 群 $\mathbb Z_8^*$ 与 $\mathbb Z_3$ 同构吗？与 $\mathbb Z_4$ 同构吗？与克莱因四元群 $V_4$ 同构吗？
+\item[$7^\circ$.] \begin{enumerate}[label=(\alph*)]
+\item 阶为 $12$ 的群可能有阶为 $4$ 的子群吗？
+\item 每个阶为 $12$ 的群都一定有阶为 $6$ 的子群吗？
+\item 阶为 $12$ 的群可能有阶为 $9$ 的子群吗？
+\end{enumerate}
+\item[$8^\circ$.] 设 $A,B,C,D$ 是加法循环群 $\mathbb Z_{20}$ 中分别由 $2,4,5,10$ 生成的子群。求这四个子群的阶，以及两两交集
+\[
+A\cap B,\ A\cap C,\ A\cap D,\ B\cap C,\ B\cap D,\ C\cap D
+\]
+的元素个数。能观察到什么共同规律？
+\item[$9^\circ$.] 求交错群 $A_4$ 的全部子群。
+\item[$10^\circ$.] 在 $S_4$ 中，对子群
+$H=\langle(1\ 2\ 3\ 4)\rangle$，找出两个不同的右陪集 $Hx,Hy$。
+\end{enumerate}
+% --- END ORIGINAL ch3_2_4.tex ---
+
+% --- END SOURCE ch3_2.tex ---
+
+% --- BEGIN SOURCE ch3_3.tex ---
+% Legacy chapter-part Git blob SHA: c6f238915ba5fdbbd433bb6241f2cc0a81d7ff81
+% 第3章第3.3节椭圆曲线：按原主入口顺序合订；原图input保持不动。
+% --- BEGIN ORIGINAL ch3_3_1.tex ---
+% 原书印刷正文 112--119 页，物理 PDF 页 124--131。
+\section{椭圆曲线的阿贝尔群}
+
+近二十年来，有限域上的椭圆曲线理论已被发现对密码学具有极大的价值。随着整数分解方法的改进和计算机性能的提高，为了保持同样的安全等级，RSA 所用素数 $p,q$ 必须选得越来越大，这使运算速度降低。1985 年，Neal Koblitz（文献 [11]）与 Victor Miller（文献 [16]）分别独立提出了基于椭圆曲线点群的密码系统。到本书出版时，此类系统的安全性已经经历广泛研究。美国国家安全局在 2009 年曾表示：“椭圆曲线密码学提供的安全性更高、运行效率也优于当时所用的第一代公钥技术（RSA 和 Diffie--Hellman）。”一些研究者还把椭圆曲线视为下一代密码系统的来源。Certicom（\url{https://www.certicom.com}）是较早将椭圆曲线密码产品商业化的公司之一。\tnote{以上属于原书对出版时技术发展与机构表态的历史叙述，不意味着所有椭圆曲线实现都优于所有 RSA 配置，或可以略去曲线参数及实现安全检查。}
+
+\subsection{椭圆曲线及其点群}
+
+椭圆曲线并不是椭圆，外形也不像椭圆。名称源于它们与计算椭圆弧长时出现的椭圆积分分母之间的联系。
+
+\statement{定义 3.3.1} 设 $F$ 为\emph{特征不为 $2$ 的域}，
+$a,b\in F$，且三次多项式 $X^3+aX+b$ 没有重根。域 $F$ 上的一条\textbf{椭圆曲线} $E$ 是满足
+\begin{equation}
+Y^2=X^3+aX+b
+\tag{3.12}
+\end{equation}
+的点 $(X,Y)\in F^2$ 的集合，再添上一个称为\textbf{无穷远点}、记为 $\infty$ 的特殊点。
+
+当 $F=\mathbb R$ 时，三次多项式无重根的条件可以用 $a,b$ 表示。设 $r_1,r_2,r_3$ 是 $X^3+aX+b$ 的全部根（可以是复根，按重数计），满足
+\begin{equation}
+X^3+aX+b=(X-r_1)(X-r_2)(X-r_3).
+\tag{3.13}
+\end{equation}
+可以验证
+\begin{equation}
+d=(r_1-r_2)^2(r_1-r_3)^2(r_2-r_3)^2=-(4a^3+27b^2).
+\tag{3.14}
+\end{equation}
+实数 $d$ 称为该三次多项式的\textbf{判别式}。三次多项式无重根当且仅当判别式非零，即
+\begin{equation}
+d=-(4a^3+27b^2)\ne0.
+\tag{3.15}
+\end{equation}
+原书进一步指出，此条件在任意域 $F$ 上也保证无重根。\tnote{原书将这一短式及后面的点群加法套用于“任意域”，
+但在特征 $2$ 时其倍点斜率含 $2y=0$ 的分母，
+即使三次式 $X^3+aX+b$ 没有重根也不能照搬该群运算。
+对于特征 $3$，若判别式非零（即此时 $a\ne0$），
+这里的公式仍然有意义；一般在特征 $2$ 的椭圆曲线
+必须使用更完整的 Weierstrass 方程和相应的运算法则。}
+
+\statement{例 3.3.1} 方程
+\[
+Y^2=X^3+3X+4
+\]
+在 $\mathbb Z_7$ 上定义一条椭圆曲线，因为
+$d=-(4a^3+27b^2)\equiv6\not\equiv0\pmod7$。
+点 $(5,2)\in\mathbb Z_7^2$ 在曲线上，因为
+\[
+2^2\equiv5^3+3\cdot5+4\equiv4\pmod7.
+\]
+
+当 $F=\mathbb R$ 时，根据式 (3.12) 右侧三次多项式有一个还是三个实根，椭圆曲线的实图形有两种类型（见图 3.1）。
+
+\input{figures/elliptic_types.tex}
+
+Jacobi\footnote{原书注：Carl Gustav Jacob Jacobi（1804—1851）是德国数学家，在椭圆函数、动力学、微分方程和数论方面作出了奠基性贡献。}在 1835 年首先提出在三次曲线上利用群运算。本节将为式 (3.12) 的曲线上的点引入加法，使这些点构成阿贝尔群。我们先研究容易画出图像的实椭圆曲线。
+
+\statement{定义 3.3.2} 设 $E$ 是 $\mathbb R$ 上的椭圆曲线，$P=(x,y)\in E$。定义
+\[
+-P=(x,-y).
+\]
+也就是说，$-P$ 是 $P$ 关于 $x$ 轴的对称点。显然，只要 $(x,y)\in E$，便有 $(x,-y)\in E$。
+
+\statement{定义 3.3.3} 设 $E$ 是 $\mathbb R$ 上的椭圆曲线，$P,Q\in E$。
+\begin{enumerate}[label=(\alph*)]
+\item 若 $P\ne Q$ 且直线 $PQ$ 不平行于 $y$ 轴，则直线 $PQ$ 与曲线 $E$ 有第三个交点 $R$（稍后证明）。定义 $P+Q=-R$，见下图。
+\item 若 $P=Q$，且曲线在 $P$ 点的切线不平行于 $y$ 轴，并且该切线与曲线相交于第三点 $R$，则定义 $2P=P+P=-R$。当 $P$ 是拐点，切线在 $P$ 处重切时，取 $R=P$。
+\item 若 $P\ne Q$ 且 $PQ$ 平行于 $y$ 轴，则定义 $P+Q=\infty$。
+\item 若 $P=Q$ 且曲线在 $P$ 处的切线平行于 $y$ 轴，则定义 $2P=P+P=\infty$。
+\item 对每个 $P\in E$（包括 $\infty$），定义 $P+\infty=P$。
+\end{enumerate}
+\input{figures/elliptic_addition.tex}
+
+\statement{定理 3.3.1} 实椭圆曲线 $E$ 在上述加法下构成一个（无限）阿贝尔群。设 $P=(x_1,y_1)$、$Q=(x_2,y_2)$ 为 $E$ 上的两个点，且 $P+Q=(x_3,y_3)$，则：
+\begin{enumerate}
+\item 对情形 (a)，
+\begin{equation}
+x_3=\left(\frac{y_2-y_1}{x_2-x_1}\right)^2-x_1-x_2,
+\tag{3.16}
+\end{equation}
+\begin{equation}
+y_3=-y_1+\frac{y_2-y_1}{x_2-x_1}(x_1-x_3).
+\tag{3.17}
+\end{equation}
+\item 对情形 (b)，
+\begin{equation}
+x_3=\left(\frac{3x_1^2+a}{2y_1}\right)^2-2x_1,
+\tag{3.18}
+\end{equation}
+\begin{equation}
+y_3=-y_1+\frac{3x_1^2+a}{2y_1}(x_1-x_3).
+\tag{3.19}
+\end{equation}
+\end{enumerate}
+
+\proofzh 首先要证明对曲线上任意两点（可以重合），加法都有定义。考虑情形 (a)，即 $x_1\ne x_2$。我们证明直线 $PQ$ 上存在第三个交点 $R$。
+
+这条直线的方程为 $y=mx+c$，其中
+\[
+m=\frac{y_2-y_1}{x_2-x_1},\qquad c=y_1-mx_1.
+\]
+直线上的点 $(x,mx+c)$ 位于曲线上，当且仅当
+$(mx+c)^2=x^3+ax+b$，也就是
+\begin{equation}
+x^3-m^2x^2+(a-2mc)x-(c^2-b)=0.
+\tag{3.20}
+\end{equation}
+此三次多项式已有实根 $x_1,x_2$，第三个根必为实数。将其左端分解可写成
+\[
+x^3-m^2x^2+(a-2mc)x-(c^2-b)
+=(x-x_1)(x-x_2)(x-x_R).
+\]
+由韦达定理，$x_1+x_2+x_R=m^2$，所以
+$x_R=m^2-x_1-x_2$，这正是式 (3.16) 中的 $x_3$。因为
+$(x_3,y_3)=-R$，得到
+\[
+y_3=-(mx_3+c)=-mx_3-(y_1-mx_1)
+=-y_1+m(x_1-x_3),
+\]
+即式 (3.17)。
+
+情形 (b) 类似，只不过斜率 $m$ 由曲线在 $P$ 处的导数求得。对 (3.12) 隐式求导：
+\[
+2y\,\frac{dy}{dx}=3x^2+a,
+\]
+故 $m=(3x_1^2+a)/(2y_1)$。这里假设切线不竖直，所以 $y_1\ne0$。于是推出式 (3.18)、(3.19)。\qedzh
+
+把无穷远点 $\infty$ 想象成位于 $y$ 轴遥远上方的点，有助于理解：所有竖直直线都可以视为还与曲线在该点相交，于是定义中的 (c)、(d)、(e) 也能用统一的几何图景说明。
+
+上面在实数域推导了公式 (3.16)—(3.19)，但公式本身也适用于其他能够进行相应除法的域。只需不再提及平行直线，而改用坐标直接定义加法。
+
+\statement{定义 3.3.4} 设 $F$ 为特征不为 $2$ 的域，
+且 $4a^3+27b^2\ne0$。令 $E$ 是满足式 (3.12) 的
+点 $(x,y)\in F^2$ 与特殊符号 $\infty$ 所组成的集合。对 $(x_1,y_1),(x_2,y_2)\in E$，规定：
+\begin{enumerate}[label=(\alph*)]
+\item 若 $x_1\ne x_2$，则按式 (3.16)、(3.17) 定义其和 $(x_3,y_3)$。
+\item 若 $y_1\ne0$，则按式 (3.18)、(3.19) 定义 $(x_1,y_1)+(x_1,y_1)$。
+\item 对任意 $(x,y)\in E$，$(x,y)+(x,-y)=\infty$（包括 $y=0$）。
+\item $(x,y)+\infty=\infty+(x,y)=(x,y)$。
+\item $\infty+\infty=\infty$。
+\end{enumerate}
+
+\statement{定理 3.3.2} 设 $F$ 为特征不为 $2$ 的域，
+$a,b\in F$ 满足 $4a^3+27b^2\ne0$。令
+\[
+E:\quad Y^2=X^3+aX+b,\qquad a,b\in F,
+\]
+连同无穷远点 $\infty$ 构成点集。
+则定义 3.3.4 的加法使 $E$ 成为一个阿贝尔群。
+
+\proofzh 容易验证加法单位元为 $\infty$，点 $P=(x,y)$ 的逆元为
+$-P=(x,-y)$，从而群公理中的两条显然成立。验证所定义的加法满足结合律则不容易，这涉及烦琐的计算，原书在此略去证明。\qedzh
+\tnote{原著原印无条件声称“任意域”；正文已明确禁止特征 $2$，
+以确保点倍加公式与曲线光滑性一致。结合律的完整代数证明
+原书省略，本译本同样未冒充已完成证明；可参见椭圆曲线群法的一般理论。}
+
+\statement{例 3.3.2} 设 $F=\mathbb Z_{11}$，曲线方程为
+$Y^2=X^3+7$，则 $P=(5,0)$、$Q=(3,10)$ 都在曲线上，并且
+\[
+P+Q=(6,5),\qquad 2Q=(3,1),\qquad 2P=\infty.
+\]
+确实，对 $P+Q=(x_3,y_3)$，斜率为
+\[
+m=\frac{10-0}{3-5}=\frac{10}{-2}\equiv6\pmod{11}.
+\]
+于是
+\[
+x_3=6^2-5-3\equiv6,\qquad
+y_3=-0+6(5-6)\equiv5\pmod{11}.
+\]
+对 $2Q=(x_4,y_4)$，切线斜率
+\[
+m=\frac{3\cdot3^2+0}{2\cdot10}
+\equiv\frac{27}{20}\equiv3\pmod{11},
+\]
+所以
+\[
+x_4=3^2-2\cdot3=3,\qquad
+y_4=-10+3(3-3)\equiv1\pmod{11}.
+\]
+最后，由定义 3.3.4(c) 可知 $2P=\infty$。
+
+上一例的计算可以用 \GAP{} 完成。需先读取附录中的 \texttt{elliptic.gd} 与 \texttt{elliptic.gi}：
+\begin{verbatim}
+Read("/.../elliptic.gd");
+Read("/.../elliptic.gi");
+gap> G:=EllipticCurveGroup(0,7,11);
+EllipticCurveGroup(0,7,11)
+gap> points:=AsList(G);
+[ ( 2, 2 ), ( 2, 9 ), ( 3, 1 ), ( 3, 10 ), ( 4, 4 ),
+  ( 4, 7 ), ( 5, 0 ), ( 6, 5 ), ( 6, 6 ), ( 7, 3 ),
+  ( 7, 8 ), infinity ]
+gap> P:=points[7];
+( 5, 0 )
+gap> Q:=points[4];
+( 3, 10 )
+gap> P*Q;
+( 6, 5 )
+gap> Q^2;
+( 3, 1 )
+gap> P^2;
+infinity
+\end{verbatim}
+可见，\GAP{} 对椭圆曲线点加法使用乘法记号；程序
+\texttt{EllipticCurveGroup(a,b,p)} 用于生成
+$Y^2=X^3+aX+b\pmod p$ 的点群。\tnote{原书说明这条 GAP 指令是“$Y^2=aX+b$”，显然漏掉 $X^3$；根据第 3.3.1 节的曲线定义及调用 \texttt{EllipticCurveGroup(0,7,11)} 的结果，应为 $Y^2=X^3+aX+b$。本处按正确公式展示，并记录勘误。}
+
+\subsubsection*{习题（第 3.3.1 节）}
+\begin{enumerate}
+\item 下列方程中，哪些在 $\mathbb Z_{13}$ 上定义椭圆曲线？
+\[
+Y^2=X^3+4X+11,\qquad Y^2=X^3+6X+11.
+\]
+\item 从式 (3.13) 推出
+\begin{equation}
+r_1+r_2+r_3=0,\quad
+r_1r_2+r_1r_3+r_2r_3=a,\quad
+r_1r_2r_3=-b.
+\tag{3.21}
+\end{equation}
+\item 利用式 (3.21) 证明式 (3.14)。
+\item 考虑 $\mathbb Z_7$ 上曲线
+$E:Y^2=X^3+X-1$。
+\begin{enumerate}[label=(\alph*)]
+\item 验证 $(1,1),(2,3),(3,1),(4,2),(6,2)$ 都在 $E$ 上。
+\item 找出曲线上另外六个点。
+\item 计算 $-(2,3)$、$2(4,2)$、$(1,1)+(3,1)$。
+\item 利用 \GAP{} 证明 $E$ 共有 $11$ 个点。
+\end{enumerate}
+\item 设 $F=\mathbb Z_{13}$，$E:Y^2=X^3+5X+1$。
+\begin{enumerate}[label=(\alph*)]
+\item 使用 \GAP{} 列出椭圆曲线阿贝尔群 $E$ 的全部元素，求群阶。
+\item 手算 $P=(0,1)$ 在 $E$ 中的阶。群 $E$ 是循环群吗？
+\end{enumerate}
+\item 用 \GAP{} 生成 $\mathbb Z_{46301}$ 上的椭圆曲线
+$Y^2=X^3+7X+11$，求其点群的阶并检查它是否为循环群。
+\item[$7^\circ$.] 设 $E$ 为 $\mathbb Z_{346111}$ 上
+$Y^2=X^3+1234X+17$ 的点群。（使用 \GAP{} 的 \texttt{EllipticCurveGroup} 命令生成该群可能需要约一分钟。不要试图把它的全部点显示在屏幕上。）
+\begin{enumerate}[label=(\alph*)]
+\item 验证 $Q=(283468,291812)$ 在曲线上。
+\item 从 $E$ 中随机选一点 $P$（使用 \texttt{Random(G)}）。
+\item 以 $P$ 为参考点，按照第 9.4.2 节的方法把 $Q$ 输入为 $E$ 中的点。
+\item 求 $Q$ 在 $E$ 中的阶。
+\item 求 $G$ 的阶，并判断 $Q$ 是否为生成元。
+\end{enumerate}
+\item[$8^\circ$.] 设 $\mathbb Z_{11}$ 上
+$E:Y^2=X^3+X+4$ 的点群为 $G$。
+\begin{enumerate}[label=(\alph*)]
+\item 验证 $P=(0,9)$、$Q=(2,5)$ 在曲线上。
+\item 计算 $P+Q$。
+\item Bob 想把消息 $8$ 和 $9$ 编成曲线上某个点的 $x$ 坐标，哪个消息可以成功？
+\end{enumerate}
+\item[$9^\circ$.] 根据如下 GAP 计算
+\begin{verbatim}
+gap> G:=EllipticCurveGroup(11,2,17);
+EllipticCurveGroup(11,2,17)
+gap> Size(G);
+13
+\end{verbatim}
+证明 $\mathbb Z_{17}$ 上曲线
+$Y^2=X^3+11X+2$ 的点群是循环群。
+\item[$10^\circ$.] 用试探法找出最小整数 $x\ge2010$，使得存在正整数 $y$，满足
+\[
+y^2\equiv x^3+111x+328\pmod{3001}.
+\]
+可用 \texttt{RootMod(x,p)} 求模 $p$ 平方根（返回其中一个根）。
+\end{enumerate}
+% --- END ORIGINAL ch3_3_1.tex ---
+% --- BEGIN ORIGINAL ch3_3_2.tex ---
+% 原书印刷正文 119--123 页，PDF 131--135
+\subsection{二次剩余与哈塞定理}
+
+\statement{定义 3.3.5} 设 $F$ 为有限域。若非零元素 $h\in F^*$ 可以写作某个 $g\in F$ 的平方，即 $g^2=h$，则称 $h$ 为一个\textbf{二次剩余}；否则称它为\textbf{二次非剩余}。
+
+\statement{定理 3.3.3} 若 $F=\mathbb Z_p$，其中 $p>2$ 为素数，则乘法群 $\mathbb Z_p^*$ 中恰好有一半非零元素是二次剩余。
+
+\proofzh 因为 $p$ 为奇素数，$p-1$ 为偶数。可以将 $\mathbb Z_p$ 的全部非零元素配对：
+\[
+\mathbb Z_p\setminus\{0\}
+=\{\pm1,\pm2,\ldots,\pm(p-1)/2\}.
+\]
+由于 $i^2=(-i)^2$，每对至多给出一个不同的二次剩余，所以二次剩余的个数不会超过 $(p-1)/2$。另一方面，如果 $x^2=y^2$，则
+\[
+(x-y)(x+y)=0.
+\]
+由于域中没有零因子，必有 $x=\pm y$。因此每个非零平方值恰好对应一对互为相反数的元素，二次剩余恰有 $(p-1)/2$ 个。\qedzh
+
+\statement{例 3.3.3} 在 $\mathbb Z_7$ 中，
+\[
+1^2=6^2=1,\qquad
+2^2=5^2=4,\qquad
+3^2=4^2=2.
+\]
+所以非零二次剩余集合为 $\{1,2,4\}$。
+
+判断给定元素 $a\in\mathbb Z_p^*$ 是二次剩余还是二次非剩余，对椭圆曲线应用十分重要。更重要的是，在知道平方根存在时，实际找出它。第一个问题可以通过下面的准则高效解决。
+
+\statement{定理 3.3.4（欧拉判别法）} 设 $p$ 为奇素数，$a\in\mathbb Z_p^*$。则
+\[
+a^{(p-1)/2}=
+\begin{cases}
+ 1,&a\text{ 为二次剩余},\\
+ -1,&a\text{ 为二次非剩余}.
+\end{cases}
+\]
+这里的等式在 $\mathbb Z_p$ 中成立。
+
+\proofzh 由费马小定理，
+\[
+\bigl(a^{(p-1)/2}\bigr)^2=a^{p-1}=1,
+\]
+故 $a^{(p-1)/2}\in\{1,-1\}$。若 $a$ 为二次剩余，设 $b^2=a$，则
+\[
+a^{(p-1)/2}=b^{p-1}=1.
+\]
+逆向蕴含的证明留给习题 5。\qedzh
+
+这一定理的重要性在于：可以用平方—乘法算法计算
+$a^{(p-1)/2}$，以判断 $a$ 是否为二次剩余。由定理 2.3.2，该算法在本书单位成本模型下具有线性复杂度。因此判别问题是容易求解的。
+
+若已知 $a$ 是二次剩余，求它的平方根要稍困难一些。存在运行速度适中的多项式时间算法，尤其是 Tonelli--Shanks 算法。\footnote{原书注：Daniel Shanks，Five Number Theoretic Algorithms，载 Proceedings of the Second Manitoba Conference on Numerical Mathematics，第 51—70 页，1973。}不过，该算法需要预先找到至少一个二次非剩余，因此它并非完全确定性的算法。用试探法找到二次非剩余相当容易：平均仅需两次尝试。原书指出，当时尚不知道完全确定性的多项式时间算法。\tnote{这一段是原著出版时期的算法研究概述。确定性、随机性与所需复杂度的精确范围依具体模型而异，不应将“未发现”的叙述解释为不可能存在。}
+
+\GAP{} 利用 Tonelli--Shanks 算法求有限域中的平方根。下面的计算说明 $12$ 是 $\mathbb Z_{103}$ 中的二次非剩余，而 $13$ 是二次剩余：
+\begin{verbatim}
+gap> RootMod(12,103);
+fail
+gap> RootMod(13,103);
+61
+\end{verbatim}
+
+现在设 $p$ 是一个大素数，尝试估计有限域 $\mathbb Z_p$ 上椭圆曲线
+$Y^2=f(X)$ 的点数，其中 $f(X)$ 为三次多项式。固定横坐标 $X$ 后，要有纵坐标 $Y$，就需要 $f(X)$ 为二次剩余，或者 $f(X)=0$。直观上，约一半的 $X\in\mathbb Z_p$ 会使 $f(X)$ 为非零二次剩余。每个这样的 $X$ 对应两个纵坐标 $Y$。因此我们预期曲线点数大约为
+\[
+2\cdot\frac p2+1=p+1,
+\]
+其中额外的 $1$ 是无穷远点。\tnote{原书这里把“存在解”直接等同于“非零二次剩余”，实际上 $f(X)=0$ 时也有唯一解 $Y=0$。这是启发式点数估计，不影响后面的严格哈塞界。}
+
+Hasse 于 1930 年给出精确的界，本书不证明：
+
+\statement{定理 3.3.5（哈塞定理）} 设 $E$ 是 $\mathbb Z_p$ 上的椭圆曲线，$N$ 为其点数，则
+\begin{equation}
+p+1-2\sqrt p\le N\le p+1+2\sqrt p.
+\tag{3.22}
+\end{equation}
+
+哈塞定理给出点数的必要范围，但仅凭不等式并不能推出\emph{本书所采用的短 Weierstrass 形式}
+$Y^2=X^3+aX+b$ 能实现范围内的每个整数点数。
+例如在 $\mathbb Z_3$ 上，短式曲线要满足判别式非零，
+故 $a\ne0$；逐一取 $a\in\{1,2\}$、$b\in\{0,1,2\}$
+可知点数只有 $1,4,7$ 三种。然而 $N=2$ 也满足
+\[
+3+1-2\sqrt3\le2\le3+1+2\sqrt3,
+\]
+却不能由上述短式实现。
+\tnote{原著在哈塞界后声称对界内“任意 $p,N$”都存在相应点数的椭圆曲线。
+这一一般存在性问题应与“由本节给出的短 Weierstrass 方程生成”
+严格区分：特征 $3$ 时并非每个椭圆曲线都能变换成
+$Y^2=X^3+aX+b$ 的短式。这里只陈述并检验短式族的实际反例，
+不把它误报成一般椭圆曲线存在性定理的反例。}
+\footnote{原书注：Helmut Hasse（1898—1979）是德国数学家，在代数数论方面有许多重要贡献。他的重要发现处于德国数学十分艰难的时期。1933 年纳粹上台后，许多具有犹太血统的数学家被迫辞职，很多人离开了德国。哈塞曾反对试图把数学置于政治教条之下的纳粹官员，但也公开持有强烈的民族主义立场，赞同希特勒的若干政策。}
+
+我们已经看到，密码学往往处理难以直接枚举或计算的大型对象。因此，大型椭圆曲线尤其受到关注。哈塞定理表明，若需要很多曲线点，就需要很大的域。实现这一点有两条途径：一是取大素数 $p$；二是令 $p$ 较小，但构造 $\mathbb Z_p$ 的大扩域 $F$。后面将看到，对每个正整数 $n$，都存在恰含 $q=p^n$ 个元素的域。
+
+哈塞定理还有如下更一般的版本。
+
+\statement{定理 3.3.6} 设 $E$ 是有 $q$ 个元素的有限域 $F$ 上的椭圆曲线，$N$ 为 $E$ 的点数，则
+\begin{equation}
+q+1-2\sqrt q\le N\le q+1+2\sqrt q.
+\tag{3.23}
+\end{equation}
+
+在密码学中，使用定义在具有 $2^{150}$ 个或更多元素的域上的椭圆曲线并不罕见。值得注意的是，当 $n\ge20$ 时，即使只想逐一列出一个含 $2^n$ 个元素的域上的椭圆曲线的全部点，也已经十分困难。
+
+尽管每条椭圆曲线都包含相当多的点，人们在原书讨论的计算框架中尚无可在低于指数时间内稳定生成任意给定曲线 $Y^2=f(X)$ 上一点的确定性算法。尤其是，寻找使 $f(X)$ 成为二次剩余的 $X$ 并不简单。实践中通常使用速度很快的概率算法。
+
+\statement{例 3.3.4} 设 $F=\mathbb Z_5$，考虑
+$E:Y^2=X^3+2$。列出所有曲线点，并为阿贝尔群 $E$ 作加法表。
+
+$\mathbb Z_5$ 的非零二次剩余为 $1=1^2=4^2$ 和 $4=2^2=3^2$。逐一取 $x$：
+\[
+\begin{array}{rcl}
+x=0&\Longrightarrow&y^2=2,\quad\text{无解},\\
+x=1&\Longrightarrow&y^2=3,\quad\text{无解},\\
+x=2&\Longrightarrow&y^2=0,\quad y=0,\\
+x=3&\Longrightarrow&y^2=4,\quad y=2,3,\\
+x=4&\Longrightarrow&y^2=1,\quad y=1,4.
+\end{array}
+\]
+因此
+\[
+E=\{\infty,(2,0),(3,2),(3,3),(4,1),(4,4)\}.
+\]
+下面给出加法表，其中空格依原书习题 1 留给读者填写：
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c|cccccc}
+$+$&$\infty$&$(2,0)$&$(3,2)$&$(3,3)$&$(4,1)$&$(4,4)$\\\hline
+$\infty$&$\infty$&$(2,0)$&$(3,2)$&$(3,3)$&$(4,1)$&$(4,4)$\\
+$(2,0)$&$(2,0)$&$\infty$&$(4,1)$&$(4,4)$&&\\
+$(3,2)$&$(3,2)$&$(4,1)$&$(3,3)$&$\infty$&&\\
+$(3,3)$&$(3,3)$&$(4,4)$&$\infty$&$(3,2)$&&\\
+$(4,1)$&$(4,1)$&&&&&$\infty$\\
+$(4,4)$&$(4,4)$&&&&$\infty$&$(3,2)$
+\end{tabular}
+\end{center}
+可见 $2(2,0)=\infty$，所以 $\operatorname{ord}((2,0))=2$。
+同样 $3(3,2)=3(3,3)=\infty$，而这两点的两倍均不为 $\infty$，故
+\[
+\operatorname{ord}((3,2))
+=\operatorname{ord}((3,3))=3.
+\]
+
+\subsubsection*{习题（第 3.3.2 节）}
+\begin{enumerate}
+\item 填完上面加法表的全部空格，并求 $(4,1)$、$(4,4)$ 的阶。
+\item 求域 $\mathbb Z_{17}$ 中所有二次剩余。
+\item 利用哈塞定理估计 $\mathbb Z_{2011}$ 上椭圆曲线的点数。
+\item 证明：
+\begin{enumerate}[label=(\alph*)]
+\item 两个二次剩余的积、二次剩余的逆仍为二次剩余；
+\item 二次剩余与二次非剩余的积是二次非剩余；
+\item 两个二次非剩余的积是二次剩余。
+\end{enumerate}
+\item 证明：若 $a$ 是二次非剩余，则
+$a^{(p-1)/2}=-1$。（使用第 1.4 节习题 7 中的威尔逊定理。）
+\item 在
+\[
+p=359334085968622831041960188598043661065388726959079837
+\]
+时，使用试探法找出 $\mathbb Z_p$ 中的一个二次非剩余。
+\item[$7^\circ$.] 对域 $\mathbb Z_{331}$ 中的 $96$、$97$，分别判断它是二次剩余还是非剩余（使用定理 3.3.4 中的欧拉判别法）。
+\item[$8^\circ$.] 是否存在 $\mathbb Z_5$ 上的椭圆曲线 $E$，使
+\begin{enumerate}[label=(\alph*)]
+\item $E$ 恰好有 $11$ 个点（包括 $\infty$）？
+\item $E$ 恰好有 $10$ 个点（包括 $\infty$）？
+\end{enumerate}
+若答案肯定，请找到这样的曲线并列出所有点；否则给出证明。
+\item[$9^\circ$.] 已知 $\mathbb Z_{101}$ 上一条椭圆曲线包含一个阶为 $116$ 的点，求该曲线的点数。
+\end{enumerate}
+% --- END ORIGINAL ch3_3_2.tex ---
+% --- BEGIN ORIGINAL ch3_3_3.tex ---
+% 原著正文第 123—124 页，PDF 第 135—136 页
+\subsection{高效计算大整数倍点}
+
+高效计算整数倍点的规则，与高效计算幂的规则相同。下面给出平方—乘法算法的完全类似形式。
+
+\statement{定理 3.3.7} 给定椭圆曲线上的点 $P\in E$，对任意正整数 $N$，最多进行
+$2\lfloor\log_2N\rfloor$ 次点加法，便可求得 $N\cdot P$。
+
+\proofzh 设 $N$ 已写成二进制形式，否则需另进行
+$\lfloor\log_2N\rfloor$ 次左右的除法才能取得二进制表示。写
+\[
+N=2^{m_0}+2^{m_1}+\cdots+2^{m_s},
+\quad
+m_0=\lfloor\log_2N\rfloor,\qquad
+m_0>m_1>\cdots>m_s.
+\]
+通过连续倍加，我们可以在 $m_0$ 次点加法内算出所需的所有
+$2^{m_i}P$：
+\[
+\begin{aligned}
+2P&=P+P,\\
+2^2P&=2P+2P,\\
+&\ \vdots\\
+2^{m_0}P&=2^{m_0-1}P+2^{m_0-1}P.
+\end{aligned}
+\]
+然后
+\[
+NP=(2^{m_0}+\cdots+2^{m_s})P
+=2^{m_0}P+\cdots+2^{m_s}P.
+\]
+再将这些已算出的倍点相加，最多需要 $m_0$ 次点加法。因此总次数至多为
+$2m_0=2\lfloor\log_2N\rfloor$。\qedzh
+
+这称为\textbf{倍加—相加算法}（Double and Add）。它关于输入的比特长度具有线性复杂度。忽略同构造成的运算记号差异，它本质上与平方—乘法算法相同。
+
+由此可见，给定整数 $N$ 和椭圆曲线上的点 $P$，求 $NP$ 是容易的。然而，在原书讨论的参数选择下，若只知道 $P$ 与 $NP$，便没有已知的简便办法恢复 $N$。因此映射
+\[
+N\longmapsto NP
+\]
+可用作单向函数候选者。这项重要的密码学应用称为\textbf{椭圆曲线密码学}（ECC）。1985 年，Victor Miller 和 Neal Koblitz 提出利用这种结构实现不同于 RSA 的公钥密码学方案。下一节将介绍其中一种椭圆曲线密码系统。\tnote{应将“容易”和“困难”理解为与群阶、点的阶以及曲线安全参数有关的计算陈述。若 $P$ 的阶很小，可以枚举求离散对数；并非任意曲线上的任意点都能用于安全的 ECC。}
+
+\subsubsection*{习题（第 3.3.3 节）}
+\begin{enumerate}
+\item 若 \GAP{} 使用倍加—相加算法求椭圆曲线上某点 $P$ 的 $1729P$，共执行多少次点加法？
+\end{enumerate}
+% --- END ORIGINAL ch3_3_3.tex ---
+
+% --- END SOURCE ch3_3.tex ---
+
+% --- BEGIN SOURCE ch3_4.tex ---
+% Legacy chapter-part Git blob SHA: e65da96d1d31406d454474f53a02437af4e7e20e
+% 第3章第3.4节密码学应用：原文无删节连续合订。
+% --- BEGIN ORIGINAL ch3_4_1.tex ---
+% 原著正文第 124—125 页，PDF 第 136—137 页
+\section{密码学应用}
+\subsection{明文的编码}
+
+与 RSA 相比，把一条消息表示为给定椭圆曲线上的点并不那么直接。一个困难在于：对任意给定的曲线，寻找一个点本身就不是显然的任务。原书指出，这一问题在理论上尚未完全解决，尤其是没有已知的确定性多项式时间算法能够对每条给定曲线稳定找到一个点。不过有快速的概率性方法，适用于大部分消息；在一小部分情况下，这些方法未能找到点。通过合理选取参数，可以把这种失败概率控制得很小。
+
+下面介绍 Koblitz 于 1985 年建议的一种方法。设 $\mathbb Z_p$ 上的椭圆曲线
+\[
+E:\ Y^2=X^3+aX+b.
+\]
+假设消息已经表示成整数 $m$，我们希望把它嵌入椭圆曲线上一点
+$P=(X,Y)\in E$ 的横坐标中。最理想的是取 $X=m$，但这未必可行，因为 $f(m)=m^3+am+b$ 仅在大约一半的情况下是二次剩余。失败率约为 $1/2$，显然不可接受。
+
+假设我们容许的失败率为 $2^{-k}$，其中 $k$ 为一个足够大的正整数。依次考虑
+\[
+m_i=km+i,\qquad 0\le i<k.
+\]
+对每一个 $i$，检查 $f(m_i)$ 是否为二次剩余或零。如果有合适的平方根，就能找到
+\[
+P=(X,Y)\in E,\qquad X=m_i,
+\]
+其中 $Y$ 可借助 \GAP{} 命令 \texttt{RootMod(f(m_i),p);} 求出。把找到的点作为编码后的明文；接收方从横坐标 $X$ 恢复原消息：
+\[
+m=\left\lfloor\frac Xk\right\rfloor.
+\]
+必须把 $p$ 选得足够大，使每条允许消息 $m$ 都满足 $(m+1)k<p$。
+
+现在同一消息对应 $k$ 个可能的横坐标。如果这些尝试的失败可像独立概率事件那样估计，则全部失败的概率小于约 $2^{-k}$。当 $k=10$ 时，可以在 $m$ 的十进制表示末尾附加一位无意义的数字；当 $k=100$ 时，则可附加两位。收件人只需丢弃这些多余位。原书指出，$2^{-100}$ 足以令失败概率非常小。\tnote{原书直接用“每次成功概率约为 $1/2$”推导 $k$ 次失败概率低于 $2^{-k}$，这只是启发式估计。不同横坐标对应的二次剩余事件并非严格独立；若要保证概率界，还需要对曲线、消息与参数选择作具体概率分析。对于 $f(X)=0$ 的情况，即使它不是定义 3.3.5 中的非零二次剩余，也仍有 $Y=0$ 的点。}
+
+\statement{例 3.4.1} 取素数 $p=17487707$，希望把消息
+\begin{center}
+\texttt{HAPPY NEW YEAR}
+\end{center}
+编码成椭圆曲线
+\[
+Y^2=X^3+123X+456\pmod p
+\]
+上的点。采用字母编码 $A=11,B=12,\ldots,Z=36$，并取 $k=10$。由于 $p$ 是八位十进制整数，消息可分成每块六位、即每块三个字母，另添一位试探数字。分块为
+\[
+[\texttt{HAP},\texttt{PYN},\texttt{EWY},\texttt{EAR}]
+\longmapsto
+[x_1,x_2,x_3,x_4]
+=[181126,263524,153335,151128].
+\]
+编码后的点列为
+\[
+\begin{aligned}
+[ &(1811261,11301481),\ (2635241,14638357),\\
+  &(1533350,13487258),\ (1511282,9580769)].
+\end{aligned}
+\]
+计算时，我们首先在每个 $x_i$ 后添 $0$，并尝试求一个与之对应的 $y_i$。若失败，就把末位改为 $1$，再次失败则改为 $2$，依次继续。可以看到，第三块一次便找到合适的点；第一、二块在末位为 $1$ 时成功；第四块在末位为 $2$ 时成功。\tnote{四个点的坐标满足原书所给模 $17487707$ 的椭圆曲线方程；这些数值可用模运算直接验证。}
+
+\subsubsection*{习题（第 3.4.1 节）}
+\begin{enumerate}
+\item 使用试探法在 $\mathbb Z_p$ 中求一个二次剩余 $r$ 和一个二次非剩余 $n$，其中
+\[
+p=359334085968622831041960188598043661065388726959079837.
+\]
+再找出 $s\in\mathbb Z_p$ 使 $r=s^2$。
+\item 将消息 \texttt{CHRISTMAS} 表示为模 $17487707$ 的椭圆曲线
+\[
+Y^2=X^3+123X+456
+\]
+上的点列。（不必生成整个点群，那样很耗时。）
+\item[$3^\circ$.] 使用失败率为 $2^{-10}$ 的方法，将消息
+\texttt{CRYPTO} 编码为椭圆曲线
+\[
+Y^2=X^3+111X+1111\pmod{65231563}
+\]
+上的两个点。字母编码为 $A=11,B=12,\ldots,Z=36$。（本题无须生成点群的全部元素，那可能超出 \GAP{} 的能力。）
+\end{enumerate}
+% --- END ORIGINAL ch3_4_1.tex ---
+% --- BEGIN ORIGINAL ch3_4_2.tex ---
+% 原著正文第 126—127 页，PDF 第 138—139 页
+\subsection{加法型 Diffie--Hellman 密钥交换与 ElGamal 密码系统}
+
+指数型 Diffie--Hellman 密钥交换很容易改写为适合椭圆曲线的形式。设 $E$ 为公开已知的 $\mathbb Z_p$ 上椭圆曲线。Alice 和 Bob 通过公开信道选定一个点 $Q\in E$。Alice 秘密选择一个正整数 $k_A$（她的私有乘数），把 $k_AQ$ 发给 Bob；Bob 秘密选择正整数 $k_B$，把 $k_BQ$ 发给 Alice。
+
+Bob 计算
+\[
+P=k_B(k_AQ)=k_Ak_BQ,
+\]
+Alice 则计算
+\[
+P=k_A(k_BQ)=k_Ak_BQ.
+\]
+双方由此取得同一个点 $P$，可把它用作传统秘密密钥密码系统的共享密钥。窃听者想了解 Alice 与 Bob 的通信，就会遇到下面的问题。
+
+\statement{椭圆曲线 Diffie--Hellman 问题} 已知 $Q,k_AQ,k_BQ$，却不知道 $k_A,k_B$，求
+\[
+P=k_Ak_BQ.
+\]
+对适当选择的椭圆曲线群，这一问题没有已知的多项式时间解法。\tnote{原书将其笼统陈述为“没有已知的多项式时间算法”。实际安全性取决于所选点的阶、曲线参数和攻击模型；小群或不安全曲线不能用于此类协议。还必须对公开交换的点进行验证与参与者身份认证。}
+
+ElGamal\footnote{原书注：Taher Elgamal（1955 年 8 月 18 日生）是埃及裔美国密码学家。1985 年他发表《A Public Key Cryptosystem and a Signature Scheme Based on Discrete Logarithms》，提出 ElGamal 离散对数密码系统及签名方案。他还被称为“SSL 之父”，SSL 曾是互联网上传送保密文档的重要协议。} 于 1985 年修改了 Diffie--Hellman 的思想，使之适合消息传送（见文献 [2] 第 287 页）。过程与上面类似：Alice 和 Bob 公开选定 $Q$，互相交换 $k_AQ,k_BQ$，它们分别充当公钥。也可以想象存在一个由可信机构维护的公开目录，其中保存 $Q$；任何新用户，比如 Cathy，只需选定自己的私有乘数 $k_C$，然后公开公钥 $k_CQ$。
+
+设通信双方已经约定一种把消息表示为椭圆曲线点的方法。现在 Bob 想向 Alice 发送明文点 $M\in E$。对每条消息，他独立随机选择一个秘密整数 $s$，从公开目录取得 Alice 的公钥 $k_AQ$，发送如下两个点组成的密文：
+\[
+C_1=sQ,\qquad C_2=M+s(k_AQ).
+\]
+Alice 用自己的私有乘数 $k_A$ 计算
+\[
+C_2-k_AC_1
+=M+s(k_AQ)-k_A(sQ)=M,
+\]
+因而恢复明文。原书指出，不知道 Alice 私有乘数 $k_A$ 的其他人不能这样恢复消息。\tnote{这里属于教学性 ElGamal 描述。加密用的随机数 $s$ 绝不能不恰当地复用，公开点必须经过曲线与子群有效性检查；实际保密性需要基于所选群及相应计算假设证明，不能仅以“别人不知道 $k_A$”作为完整安全证明。}
+
+\subsubsection*{习题（第 3.4.2 节）}
+\begin{enumerate}
+\item Alice 和 Bob 准备建立椭圆曲线 ElGamal 密码系统。他们选定
+$\mathbb Z_{95701}$ 上的椭圆曲线
+\[
+E:Y^2=X^3+12345
+\]
+上的点 $Q=(88134,77186)$，私有乘数分别为 $k_A=373$、
+$k_B=5191$，公开的点分别为
+\[
+Q_A=(27015,92968),\qquad Q_B=(55035,17248).
+\]
+双方约定将消息拆成两个字母一组，编码规则是
+\[
+A=11,B=12,\ldots,Z=36,\quad
+\text{空格}=41,\quad
+\texttt{' }=42,\quad
+\texttt{.}=43,\quad
+\texttt{,}=44,\quad
+\texttt{?}=45.
+\]
+对每一个点 $(x,y)$，只有 $x$ 的前四位具有消息意义；为获得曲线上的点，可以在末尾附加无意义数字。
+\begin{enumerate}[label=(\alph*)]
+\item Alice 收到下列密文点对序列：
+\begin{verbatim}
+[ [ ( 87720, 6007 ), ( 59870, 82101 ) ],
+  [ ( 34994, 7432 ), ( 36333, 86213 ) ],
+  [ ( 50702, 2643 ), ( 33440, 56603 ) ],
+  [ ( 34778, 12017 ), ( 81577, 501 ) ],
+  [ ( 93385, 52237 ), ( 38536, 21346 ) ],
+  [ ( 63482, 12110 ), ( 70599, 87781 ) ],
+  [ ( 16312, 46508 ), ( 62735, 69061 ) ],
+  [ ( 64937, 58445 ), ( 41541, 36985 ) ],
+  [ ( 40290, 45534 ), ( 11077, 77207 ) ],
+  [ ( 64001, 62429 ), ( 32755, 18973 ) ],
+  [ ( 81332, 47042 ), ( 35413, 9688 ) ],
+  [ ( 5345, 68939 ), ( 475, 53184 ) ] ]
+\end{verbatim}
+帮助 Alice 解密这条消息。
+\item Alice 怀疑消息发自 Bob。说明 Alice 可以怎样回复，以及 Bob 如何解密回复。
+\end{enumerate}
+\item[$2^\circ$.] 考虑椭圆曲线版 Diffie--Hellman 密钥交换：选取
+\[
+E:y^2=x^3+3x+4\pmod{17},\qquad P=(1,5).
+\]
+设 Alice 的秘密整数为 $k_a=3$，Bob 的秘密整数为 $k_b=4$。完成协议，并展示计算步骤。
+\end{enumerate}
+% --- END ORIGINAL ch3_4_2.tex ---
+
+% --- END SOURCE ch3_4.tex ---

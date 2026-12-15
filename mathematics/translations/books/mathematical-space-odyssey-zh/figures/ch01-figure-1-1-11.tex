@@ -1,0 +1,62 @@
+% 原著图1.1.11：三个面对角线和五面展开图（几何比例示例a=1.35,b=.95,c=1.15）。
+% 展开图五面：左下a×c、左中a×b、中间c×b、上中c×a、上右b×a。
+% 折线路径：(0,0)->(a,c)->(a+c,b+c)->(a+b+c,a+b+c)。
+% 虚线为从(0,0)到(a+b+c,a+b+c)的对角线，长度sqrt(2)(a+b+c)。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[line cap=round,line join=round,scale=.97]
+\begin{scope}
+ \coordinate (A) at (0,2.65);
+ \coordinate (B) at (1.55,2.65);
+ \coordinate (C) at (2.16,2.23);
+ \coordinate (D) at (.58,2.23);
+ \coordinate (E) at (0,.78);
+ \coordinate (F) at (1.55,.78);
+ \coordinate (G) at (2.16,1.18);
+ \draw[thick,fill=gray!9] (A)--(B)--(C)--(D)--cycle;
+ \draw[thick,fill=gray!6] (A)--(D)--(E)--cycle;
+ \draw[thick] (D)--(C)--(G)--(F)--(E)--cycle;
+ \draw[black,line width=1.25pt] (A)--(F)--(B)--cycle;
+ \node[left,font=\small] at (0,1.70) {$c$};
+ \node[below,font=\small] at (1.04,.76) {$b$};
+ \node[right,font=\small] at (2.17,1.70) {$a$};
+ \node[below,font=\small] at (1.0,.34) {(a) 三条面对角线};
+\end{scope}
+\begin{scope}[xshift=4.45cm]
+ \def\pyramA{1.35}
+ \def\pyramB{.95}
+ \def\pyramC{1.15}
+ \pgfmathsetmacro{\sumab}{\pyramA+\pyramB}
+ \pgfmathsetmacro{\sumbc}{\pyramB+\pyramC}
+ \pgfmathsetmacro{\sumac}{\pyramA+\pyramC}
+ \pgfmathsetmacro{\sumall}{\pyramA+\pyramB+\pyramC}
+ % 带虚线的边界网格是定位参考，不代表额外纸面。
+ \draw[densely dashed,gray!50] (0,0) rectangle (\sumall,\sumall);
+ \draw[densely dashed,gray!50] (\pyramA,0)--(\pyramA,\sumall)
+    (\sumac,0)--(\sumac,\sumall)
+    (0,\pyramC)--(\sumall,\pyramC)
+    (0,\sumbc)--(\sumall,\sumbc);
+ \foreach \xlow/\ylow/\xhi/\yhi in {
+   0/0/\pyramA/\pyramC,
+   0/\pyramC/\pyramA/\sumbc,
+   \pyramA/\pyramC/\sumac/\sumbc,
+   \pyramA/\sumbc/\sumac/\sumall,
+   \sumac/\sumbc/\sumall/\sumall
+ }{
+   \filldraw[fill=gray!19,draw=black!78,line width=.65pt]
+     (\xlow,\ylow) rectangle (\xhi,\yhi);
+ }
+ \draw[densely dashed,line width=1.35pt] (0,0)--(\sumall,\sumall);
+ \draw[black,line width=1.25pt] (0,0)--(\pyramA,\pyramC)
+    --(\sumac,\sumbc)--(\sumall,\sumall);
+ \node[below,font=\scriptsize] at ({\pyramA/2},0) {$a$};
+ \node[below,font=\scriptsize] at ({\pyramA+\pyramC/2},0) {$c$};
+ \node[below,font=\scriptsize] at ({\pyramA+\pyramC+\pyramB/2},0) {$b$};
+ \node[left,font=\scriptsize] at (0,{\pyramC/2}) {$c$};
+ \node[left,font=\scriptsize] at (0,{\pyramC+\pyramB/2}) {$b$};
+ \node[left,font=\scriptsize] at (0,{\pyramC+\pyramB+\pyramA/2}) {$a$};
+ \node[below,font=\small] at ({\sumall/2},-.45) {(b) 五面展开图};
+\end{scope}
+\end{tikzpicture}
+\caption{例1.10：长方体三个相邻面对角线与五面展开。图(b)粗折线长为$P=\sqrt{a^2+c^2}+\sqrt{b^2+c^2}+\sqrt{a^2+b^2}$；虚线长为$\sqrt2(a+b+c)$。五个矩形纸面保持原著图1.1.11的连接关系}
+\label{fig:ch01-box-diagonal-net}
+\end{figure}

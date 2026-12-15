@@ -1,0 +1,782 @@
+% 第 06 章，历史源码顺序合并。
+
+% ===== BEGIN chapters/06-introduction.tex =====
+% 原书第 195–196 页，上传 PDF 第 219–220 页。
+\chapter{非线性差分方程}
+\section{导言}
+
+非线性差分方程没有通用的求解方法。本章介绍若干适用于特定类型方程的解法。基本做法是构造非线性代换，把原方程化为线性差分方程。这里讨论的非线性方程大多为一阶。还应注意，当方程对下一步未知量的次数超过一次时，同一个初值可能对应多个解。
+
+\section{齐次方程}
+
+对 $y_k$ 齐次的方程，在 $y_k\ne0$ 时可以化为
+\begin{equation}\label{m:6.1.eq}
+ f\left(\frac{y_{k+1}}{y_k},k\right)=0.
+\end{equation}
+如果 $f$ 关于 $z_k=y_{k+1}/y_k$ 是次数为 $n$ 的多项式，且首项系数非零，那么可以将首项系数约去，得到
+\begin{equation}\label{m:6.2.eq}
+ \prod_{i=1}^{n}[z_k-A_i(k)]=0,
+\end{equation}
+其中 $A_i(k)$ 是给定 $k$ 时该多项式的根。实值解只从实根中选取。逐一求解
+\begin{equation}\label{m:6.3.eq}
+ z_k-A_i(k)=0,
+\end{equation}
+相当于求解
+\begin{equation}\label{m:6.4.eq}
+ y_{k+1}-A_i(k)y_k=0.
+\end{equation}
+固定一个分支就得到一类解。对原来的隐式方程，根的选择可以随 $k$ 改变；若某步出现 $y_k=0$，须回到原式检验。下面两例说明这一方法。
+
+\subsection{例 A}
+考察
+\begin{equation}\label{m:6.5.eq}
+ y_{k+1}^2-4y_{k+1}y_k-5y_k^2=0.
+\end{equation}
+置 $z_k=y_{k+1}/y_k$，得到
+\begin{equation}\label{m:6.6.eq}
+ z_k^2-4z_k-5=(z_k-5)(z_k+1)=0.
+\end{equation}
+直接对 \eqref{m:6.5.eq} 因式分解也可得出
+\begin{equation}\label{m:6.7.eq}
+ y_{k+1}-5y_k=0\qquad\text{或}\qquad y_{k+1}+y_k=0.
+\end{equation}
+两个固定分支分别给出
+\begin{equation}\label{m:6.8.eq}
+ y_k=C_1\,5^k\qquad\text{或}\qquad y_k=C_2(-1)^k.
+\end{equation}
+一般前向解可从初值 $y_{k_0}$ 出发，在每一步独立选择乘子 $5$ 或 $-1$。若 $y_k=0$，原式迫使 $y_{k+1}=0$。
+
+\Needspace{12\baselineskip}
+\subsection{例 B}
+齐次方程
+\begin{equation}\label{m:6.9.eq}
+ y_{k+1}^2+(3-k)y_{k+1}y_k-3k y_k^2=0
+\end{equation}
+可以写成
+\begin{equation}\label{m:6.10.eq}
+ (y_{k+1}+3y_k)(y_{k+1}-k y_k)=0 .
+\end{equation}
+因此每一步可选
+\begin{equation}\label{m:6.11.eq}
+ y_{k+1}+3y_k=0\qquad\text{或}\qquad y_{k+1}-k y_k=0 .
+\end{equation}
+当 $k\ge1$ 时，固定分支分别给出
+\begin{equation}\label{m:6.12.eq}
+ y_k=C_1(-3)^k\qquad\text{或}\qquad y_k=C_2(k-1)! .
+\end{equation}
+逐步选择乘子 $-3$ 或 $k$ 可以得到其余解。若从 $k=0$ 开始，选择乘子 $0$ 会使以后各项全为零，仍直接由 \eqref{m:6.10.eq} 判断。
+% ===== END chapters/06-introduction.tex =====
+
+% ===== BEGIN chapters/06-riccati.tex =====
+% 原书第 196–200 页，上传 PDF 第 220–224 页。
+\section{Riccati 方程}
+
+下列一类非线性差分方程属于 Riccati 型：
+\begin{equation}\label{m:6.13.eq}
+ P(k)y_{k+1}y_k+Q(k)y_{k+1}+R(k)y_k=0,
+\end{equation}
+其中 $P,Q,R$ 是 $k$ 的函数。在解的相关各项都非零的区间上，代换
+\begin{equation}\label{m:6.14.eq}
+ x_k=\frac1{y_k}
+\end{equation}
+给出一阶线性差分方程
+\begin{equation}\label{m:6.15.eq}
+ R(k)x_{k+1}+Q(k)x_k+P(k)=0,
+\end{equation}
+这可以用通常的方法求解。零值则须直接在原方程中检验。
+
+方程 \eqref{m:6.13.eq} 可以推广为
+\begin{equation}\label{m:6.16.eq}
+ P(k)y_{k+1}y_k+Q(k)y_{k+1}+R(k)y_k=S(k),
+\end{equation}
+其中 $P,Q,R,S$ 都是 $k$ 的函数。除以非零的 $P(k)$ 再将指标后移一位，得到
+\begin{equation}\label{m:6.17.eq}
+ y_k y_{k-1}+A(k)y_k+B(k)y_{k-1}=C(k),
+\end{equation}
+这里
+\begin{equation}\label{m:6.18.eq}
+ A(k)=\frac{Q(k-1)}{P(k-1)},\quad
+ B(k)=\frac{R(k-1)}{P(k-1)},\quad
+ C(k)=\frac{S(k-1)}{P(k-1)}.
+\end{equation}
+以下说明代换
+\begin{equation}\label{m:6.19.eq}
+ y_k=\frac{x_k-B(k)x_{k+1}}{x_{k+1}}
+\end{equation}
+如何把 \eqref{m:6.17.eq} 化为二阶线性方程。代入并清除非零分母，得
+\begin{equation}\label{m:6.20.eq}
+ \begin{aligned}
+ &[x_k-B(k)x_{k+1}][x_{k-1}-B(k-1)x_k]\\
+ &\quad{}+A(k)[x_k-B(k)x_{k+1}]x_k\\
+ &\quad{}+B(k)[x_{k-1}-B(k-1)x_k]x_{k+1}
+   =C(k)x_{k+1}x_k.
+ \end{aligned}
+\end{equation}
+化简为
+\begin{equation}\label{m:6.21.eq}
+ x_k\{x_{k-1}+[A(k)-B(k-1)]x_k-[A(k)B(k)+C(k)]x_{k+1}\}=0.
+\end{equation}
+因此在代换有定义时，所求方程为
+\begin{equation}\label{m:6.22.eq}
+ [A(k)B(k)+C(k)]x_{k+1}-[A(k)-B(k-1)]x_k-x_{k-1}=0 .
+\end{equation}
+这里先按最高项系数非零的二阶情形讨论。虽然 \eqref{m:6.17.eq} 是一阶方程、\eqref{m:6.22.eq} 是二阶方程，但后者的两个任意常数在代换后只留下一个射影参数。设
+\begin{equation}\label{m:6.23.eq}
+ x_k=D_1v_k+D_2w_k
+\end{equation}
+是 \eqref{m:6.22.eq} 的通解，其中 $v,w$ 是线性无关的解。代入 \eqref{m:6.19.eq} 有
+\begin{equation}\label{m:6.24.eq}
+ y_k=\frac{[v_k-B(k)v_{k+1}]D_1+[w_k-B(k)w_{k+1}]D_2}
+ {D_1v_{k+1}+D_2w_{k+1}}.
+\end{equation}
+若 $D_1\ne0$，令 $D=D_2/D_1$，则
+\begin{equation}\label{m:6.25.eq}
+ y_k=\frac{v_k-B(k)v_{k+1}+D[w_k-B(k)w_{k+1}]}
+ {v_{k+1}+Dw_{k+1}}.
+\end{equation}
+$D_1=0$ 时直接使用 $w_k$ 一支。若 $A(k)B(k)+C(k)\ne0$，由
+$(y_k+B(k))(y_{k-1}+A(k))=A(k)B(k)+C(k)$ 可知两个因子都非零，故反过来也可逐项构造 $x$。若该乘积常数为零，则直接研究因式为零的分支。
+
+另一种代换是
+\begin{equation}\label{m:6.26.eq}
+ y_k=\frac{x_{k+1}-A(k+1)x_k}{x_k}.
+\end{equation}
+将它代入 \eqref{m:6.17.eq} 并约去非零分母，得到
+\begin{equation}\label{m:6.27.eq}
+ x_{k+1}-[A(k+1)-B(k)]x_k-[A(k)B(k)+C(k)]x_{k-1}=0.
+\end{equation}
+
+\subsection{例 A}
+考察
+\begin{equation}\label{m:6.28.eq}
+ y_{k+1}y_k+a y_{k+1}+b y_k=0,
+\end{equation}
+其中 $a,b$ 为常数。令 $x_k=1/y_k$，有
+\begin{equation}\label{m:6.29.eq}
+ b x_{k+1}+a x_k+1=0 .
+\end{equation}
+若 $b\ne0$，这个一阶常系数非齐次方程的解为
+\begin{equation}\label{m:6.30.eq}
+ x_k=D(-a/b)^k-\frac1{a+b},\qquad a\ne-b,
+\end{equation}
+或
+\begin{equation}\label{m:6.31.eq}
+ x_k=D-\frac{k}{b},\qquad a=-b.
+\end{equation}
+$D$ 为任意常数，初始指标不为零时可从实际初始步计数。取其倒数得到非零解，另有零解。若 $ab\ne0$，任何有限解一旦有零项便全部为零。若 $ab=0$，直接考察因式 $(y_{k+1}+b)(y_k+a)=0$，以收录倒数代换不涵盖的分支。
+
+\subsection{例 B}
+设 $a,b,c$ 为常数，方程
+\begin{equation}\label{m:6.32.eq}
+ y_{k+1}y_k+a y_{k+1}+b y_k=c
+\end{equation}
+可用代换
+\begin{equation}\label{m:6.33.eq}
+ y_k=\frac{x_k}{x_{k+1}}-b
+\end{equation}
+化为
+\begin{equation}\label{m:6.34.eq}
+ (ab+c)x_{k+1}-(a-b)x_k-x_{k-1}=0 .
+\end{equation}
+若 $ab+c\ne0$，其特征方程为
+\begin{equation}\label{m:6.35.eq}
+ (ab+c)r^2-(a-b)r-1=0 .
+\end{equation}
+对两个相异根 $r_1,r_2$，有
+\begin{equation}\label{m:6.36.eq}
+ x_k=D_1r_1^k+D_2r_2^k .
+\end{equation}
+取 $D=D_2/D_1$（$D_1\ne0$）得
+\begin{equation}\label{m:6.37.eq}
+ y_k=\frac{(1-br_1)+(1-br_2)D(r_2/r_1)^k}
+ {r_1+r_2D(r_2/r_1)^k}.
+\end{equation}
+分母按 \eqref{m:6.33.eq} 订正。$D_1=0$ 时用 $x_k=D_2 r_2^k$。重根 $r$ 时改用 $x_k=(D_1+kD_2)r^k$；共轭复根时取实线性组合构造实解。若 $ab+c=0$，每一步直接求解 $(y_{k+1}+b)(y_k+a)=0$。所有分式均只在分母非零的指标区间内使用。
+
+\subsection{例 C}
+方程
+\begin{equation}\label{m:6.38.eq}
+ y_{k+1}y_k-2y_k=-2
+\end{equation}
+可化为
+\begin{equation}\label{m:6.39.eq}
+ x_{k+2}-2x_{k+1}+2x_k=0,
+\end{equation}
+所用代换是
+\begin{equation}\label{m:6.40.eq}
+ y_k=x_{k+1}/x_k .
+\end{equation}
+特征方程
+\begin{equation}\label{m:6.41.eq}
+ r^2-2r+2=0
+\end{equation}
+的根为
+\begin{equation}\label{m:6.42.eq}
+ r_{1,2}=1\pm i=\sqrt2\,e^{\pm i\pi/4}.
+\end{equation}
+于是
+\begin{equation}\label{m:6.43.eq}
+ x_k=2^{k/2}[D_1\cos(\pi k/4)+D_2\sin(\pi k/4)],
+\end{equation}
+从而
+\begin{equation}\label{m:6.44.eq}
+ y_k=\sqrt2\,\frac{D_1\cos[\pi(k+1)/4]+D_2\sin[\pi(k+1)/4]}
+ {D_1\cos(\pi k/4)+D_2\sin(\pi k/4)}.
+\end{equation}
+令 $-\pi/2<\alpha\le\pi/2$，满足
+\begin{equation}\label{m:6.45.eq}
+ \tan\alpha=D_2/D_1
+\end{equation}
+（$D_1=0$ 时取 $\alpha=\pi/2$），便可将上式写为
+\begin{equation}\label{m:6.46.eq}
+ y_k=\sqrt2\,\frac{\cos[\pi(k+1)/4-\alpha]}{\cos(\pi k/4-\alpha)}
+\end{equation}
+或者
+\begin{equation}\label{m:6.47.eq}
+ y_k=1-\tan(\pi k/4-\alpha) .
+\end{equation}
+因为 $\tan(\theta+\pi)=\tan\theta$，当四个分母都非零时，解以 4 为周期，四项为
+\begin{equation}\label{m:6.48.eq}
+ \begin{aligned}
+ y_0&=1-\tan(-\alpha),          & y_1&=1-\tan(\pi/4-\alpha),\\
+ y_2&=1-\tan(\pi/2-\alpha),     & y_3&=1-\tan(3\pi/4-\alpha).
+ \end{aligned}
+\end{equation}
+特别是 $y_4=y_0$。若有极点，则不能用它给出所有整数时刻的有限实值解。原方程也不允许零项。
+% ===== END chapters/06-riccati.tex =====
+
+% ===== BEGIN chapters/06-clairaut.tex =====
+% 原书第 200–201 页，上传 PDF 第 224–225 页。
+\section{Clairaut 方程}
+
+下面的方法经常可以求出一阶非线性差分方程的解。设
+\begin{equation}\label{m:6.49.eq}
+ f(k,y_k,\Delta y_k)=0.
+\end{equation}
+令 $x_k=\Delta y_k$，对该式作用 $\Delta$ 算子，有
+\begin{equation}\label{m:6.50.eq}
+ \Delta f=\phi(k,y_k,x_k,\Delta x_k)=0 .
+\end{equation}
+若 \eqref{m:6.50.eq} 不显含 $y_k$，并且可以求解关于 $x_k$ 的关系，便得到
+\begin{equation}\label{m:6.51.eq}
+ g(k,x_k,A)=0,
+\end{equation}
+其中 $A$ 为任意常数。结合 \eqref{m:6.49.eq} 消去 $x_k$ 可构造 $y_k$。应验证 $\Delta y_k=x_k$ 及原式，以排除差分后引入的多余解。
+
+例如，考察 Clairaut 差分方程
+\begin{equation}\label{m:6.52.eq}
+ y_k=k\Delta y_k+f(\Delta y_k),
+\end{equation}
+其中 $f$ 为非线性函数。将它写作
+\begin{equation}\label{m:6.53.eq}
+ y_k=kx_k+f(x_k),
+\end{equation}
+则
+\begin{equation}\label{m:6.54.eq}
+ \Delta y_k=x_k=(k+1)x_{k+1}-kx_k+f(x_{k+1})-f(x_k).
+\end{equation}
+由
+\begin{equation}\label{m:6.55.eq}
+ x_{k+1}=\Delta x_k+x_k,\qquad (k+1)x_{k+1}=(k+1)(\Delta x_k+x_k),
+\end{equation}
+得到
+\begin{equation}\label{m:6.56.eq}
+ (k+1)\Delta x_k+f(x_k+\Delta x_k)-f(x_k)=0 .
+\end{equation}
+这说明每一步或有
+\begin{equation}\label{m:6.57.eq}
+ \Delta x_k=0,
+\end{equation}
+或有
+\begin{equation}\label{m:6.58.eq}
+ k+1+\frac{f(x_k+\Delta x_k)-f(x_k)}{\Delta x_k}=0
+ \qquad(\Delta x_k\ne0).
+\end{equation}
+若每一步都取第一支，则
+\begin{equation}\label{m:6.59.eq}
+ x_k=c,
+\end{equation}
+由 \eqref{m:6.53.eq} 得
+\begin{equation}\label{m:6.60.eq}
+ y_k=ck+f(c) .
+\end{equation}
+从第二支可能得到另一族解。
+
+\subsection{例}
+取 $f(x)=x^2$，则 \eqref{m:6.52.eq} 化为
+\begin{equation}\label{m:6.61.eq}
+ y_k=kx_k+x_k^2.
+\end{equation}
+作一次前向差分并令 $\Delta y_k=x_k$，有
+\begin{equation}\label{m:6.62.eq}
+ (k+1)\Delta x_k+2x_k\Delta x_k+(\Delta x_k)^2=0.
+\end{equation}
+若固定选择
+\begin{equation}\label{m:6.63.eq}
+ \Delta x_k=0,\qquad y_k=ck+c^2,
+\end{equation}
+就得到第一族解。固定选择另一因子为零，得
+\begin{equation}\label{m:6.64.eq}
+ \Delta x_k+2x_k+k+1=x_{k+1}+x_k+k+1=0.
+\end{equation}
+其解为
+\begin{equation}\label{m:6.65.eq}
+ x_k=c(-1)^k-\tfrac12 k-\tfrac14 .
+\end{equation}
+故第二族解为
+\begin{equation}\label{m:6.66.eq}
+ y_k=[c(-1)^k-\tfrac14]^2-\tfrac14 k^2 .
+\end{equation}
+也可以在每一步任选 $x_{k+1}=x_k$ 或 $x_{k+1}=-x_k-k-1$。按 \eqref{m:6.61.eq} 构造的 $y_k$ 满足 $\Delta y_k=x_k$，因此这些混合分支同样给出解。
+% ===== END chapters/06-clairaut.tex =====
+
+% ===== BEGIN chapters/06-transformations.tex =====
+% 原书第 202–206 页，上传 PDF 第 226–230 页。
+\section{非线性代换及其他形式}
+
+考察下列一类非线性差分方程：
+\begin{equation}\label{m:6.67.eq}
+ (y_{k+n})^{\gamma_1}(y_{k+n-1})^{\gamma_2}\cdots(y_k)^{\gamma_{n+1}}=f(k).
+\end{equation}
+这里 $\gamma_i$ 为常数，$f(k)$ 已知。若各 $y_j$ 及 $f(k)$ 均为正，对两边取对数：
+\begin{equation}\label{m:6.68.eq}
+ \gamma_1\log y_{k+n}+\gamma_2\log y_{k+n-1}+\cdots+\gamma_{n+1}\log y_k=\log f(k).
+\end{equation}
+令
+\begin{equation}\label{m:6.69.eq}
+ x_k=\log y_k,\qquad g(k)=\log f(k),
+\end{equation}
+便得到常系数线性非齐次方程
+\begin{equation}\label{m:6.70.eq}
+ \gamma_1x_{k+n}+\gamma_2x_{k+n-1}+\cdots+\gamma_{n+1}x_k=g(k).
+\end{equation}
+可用通常的方法求 $x_k$，再用 $y_k=e^{x_k}$ 还原正值解。
+
+又若已知方程
+\begin{equation}\label{m:6.71.eq}
+ h(k,y_k,y_{k+1},\ldots,y_{k+n})=0
+\end{equation}
+的解，便可用于求
+\begin{equation}\label{m:6.72.eq}
+ h[k,f(x_k),f(x_{k+1}),\ldots,f(x_{k+n})]=0
+\end{equation}
+的解。这里 $f$ 已知，并取
+\begin{equation}\label{m:6.73.eq}
+ y_{k+i}=f(x_{k+i}),\qquad i=0,\ldots,n .
+\end{equation}
+还原时须逐项检查 $y_j$ 是否在 $f$ 的值域内。若 $f$ 非单射，各步可以分别选取其原像。以下例题说明这些方法。
+
+\subsection{例 A}
+考察
+\begin{equation}\label{m:6.74.eq}
+ y_{k+2}=\frac{y_{k+1}^2}{y_k}.
+\end{equation}
+对正值解取 $x_k=\log y_k$，得
+\begin{equation}\label{m:6.75.eq}
+ x_{k+2}-2x_{k+1}+x_k=0,
+\end{equation}
+所以
+\begin{equation}\label{m:6.76.eq}
+ x_k=c_1+c_2k.
+\end{equation}
+于是
+\begin{equation}\label{m:6.77.eq}
+ y_k=e^{c_1+c_2k},
+\end{equation}
+也即
+\begin{equation}\label{m:6.78.eq}
+ y_k=c_3e^{c_2k},\qquad c_3>0 .
+\end{equation}
+对于逐项非零的实值解，也可直接写成 $y_{k+2}/y_{k+1}=y_{k+1}/y_k$，得任意非零首项和非零公比的等比数列。
+
+\subsection{例 B}
+方程
+\begin{equation}\label{m:6.79.eq}
+ (k+1)y_{k+1}^2-ky_k^2=0
+\end{equation}
+可用 $x_k=ky_k^2$ 化为
+\begin{equation}\label{m:6.80.eq}
+ x_{k+1}-x_k=0 .
+\end{equation}
+故 $x_k=c$，即
+\begin{equation}\label{m:6.81.eq}
+ ky_k^2=c.
+\end{equation}
+在正整数区间内，$c\ge0$，两种固定符号的解是
+\begin{equation}\label{m:6.82.eq}
+ y_k=\sqrt{c/k}\qquad\text{或}\qquad y_k=-\sqrt{c/k}.
+\end{equation}
+符号也可以逐项选取。若从 $k=0$ 开始，原式给出 $y_1=0$，随后各项为零，而 $y_0$ 任意。
+
+\subsection{例 C}
+对方程
+\begin{equation}\label{m:6.83.eq}
+ y_{k+2}^2-4y_{k+1}^2+3y_k^2=k
+\end{equation}
+取 $x_k=y_k^2$，则
+\begin{equation}\label{m:6.84.eq}
+ x_{k+2}-4x_{k+1}+3x_k=k.
+\end{equation}
+齐次根为 $1,3$，二次特解的系数可由回代确定。因此
+\begin{subequations}\label{m:6.85.eq}
+\begin{align}
+ x_k&=c_1+c_2\,3^k-\tfrac14 k^2,\label{m:6.85a.eq}\\
+ y_k^2&=c_1+c_2\,3^k-\tfrac14 k^2.\label{m:6.85b.eq}
+\end{align}
+\end{subequations}
+在根号内非负的指标区间上，
+\begin{subequations}\label{m:6.86.eq}
+\begin{align}
+ y_k&=+\sqrt{c_1+c_2\,3^k-\tfrac14 k^2},\label{m:6.86a.eq}\\
+ y_k&=-\sqrt{c_1+c_2\,3^k-\tfrac14 k^2}.\label{m:6.86b.eq}
+\end{align}
+\end{subequations}
+可在每一项独立选择符号。
+
+\subsection{例 D}
+考察
+\begin{equation}\label{m:6.87.eq}
+ \sqrt{y_{k+1}}=k\sqrt{y_k}.
+\end{equation}
+当 $k\ge1$ 时，令 $x_k=\sqrt{y_k}$，得
+\begin{equation}\label{m:6.88.eq}
+ x_{k+1}=kx_k,
+\end{equation}
+其非负解为
+\begin{equation}\label{m:6.89.eq}
+ x_k=c(k-1)!,\qquad c\ge0 .
+\end{equation}
+所以
+\begin{equation}\label{m:6.90.eq}
+ y_k=[c(k-1)!]^2 .
+\end{equation}
+对正值解还可以令 $z_k=\tfrac12\log y_k$，取对数得到
+\begin{equation}\label{m:6.91.eq}
+ z_{k+1}-z_k=\log k .
+\end{equation}
+这是形如
+\begin{equation}\label{m:6.92.eq}
+ z_{k+1}-P_kz_k=R_k
+\end{equation}
+的一阶方程，可用第 1 章的方法求得
+\begin{equation}\label{m:6.93.eq}
+ z_k=\log[c(k-1)!],\qquad c>0 .
+\end{equation}
+于是仍得 \eqref{m:6.90.eq}。若定义域从 $k=0$ 开始，原式在该步迫使 $y_1=0$。
+
+\subsection{例 E}
+对方程
+\begin{equation}\label{m:6.94.eq}
+ y_{k+1}=(1+y_k^{1/3})^3
+\end{equation}
+作代换 $x_k=\sqrt[3]{y_k}$，得
+\begin{equation}\label{m:6.95.eq}
+ x_{k+1}=x_k+1 .
+\end{equation}
+解为
+\begin{equation}\label{m:6.96.eq}
+ x_k=c+k,
+\end{equation}
+所以
+\begin{equation}\label{m:6.97.eq}
+ y_k=(c+k)^3 .
+\end{equation}
+实立方根处处有定义。
+
+\subsection{例 F}
+考虑
+\begin{equation}\label{m:6.98.eq}
+ y_{k+1}y_ky_{k-1}=A^2(y_{k+1}+y_k+y_{k-1}),
+\end{equation}
+其中 $A$ 为常数。若 $A\ne0$，利用
+\begin{equation}\label{m:6.99.eq}
+ \tan(\theta_1+\theta_2) =\frac{\tan\theta_1+\tan\theta_2}{1-\tan\theta_1\tan\theta_2}
+\end{equation}
+及代换
+\begin{equation}\label{m:6.100.eq}
+ y_k=A\tan x_k .
+\end{equation}
+将 \eqref{m:6.98.eq} 除以 $A^3$，再乘三个角的余弦，用三角和角公式可得 $\sin(x_{k+1}+x_k+x_{k-1})=0$。因此
+\begin{equation}\label{m:6.101.eq}
+ \tan(x_{k+1}+x_k+x_{k-1})=0.
+\end{equation}
+模 $\pi$ 选定初始两个角，再逐项选择代表元，便可令
+\begin{equation}\label{m:6.102.eq}
+ x_{k+1}+x_k+x_{k-1}=n\pi,
+\end{equation}
+其中 $n$ 为固定整数。这个线性方程的齐次特征根为
+\begin{equation}\label{m:6.103.eq}
+ r_1=e^{i\phi},\qquad r_2=e^{-i\phi},\qquad \phi=2\pi/3 .
+\end{equation}
+故
+\begin{equation}\label{m:6.104.eq}
+ x_k=c_1\cos(2k\pi/3)+c_2\sin(2k\pi/3)+n\pi/3,
+\end{equation}
+从而
+\begin{equation}\label{m:6.105.eq}
+ y_k=A\tan[c_1\cos(2k\pi/3)+c_2\sin(2k\pi/3)+n\pi/3].
+\end{equation}
+原印第二项漏写正弦。按上述常数参数的写法，相位 $n\pi/3$ 模 $\pi$ 只需取 $0,\pi/3,2\pi/3$。公式用于正切有定义的各项。$A=0$ 时应直接用 $y_{k+1}y_ky_{k-1}=0$，即任意三个连续项中至少有一项为零。
+
+\subsection{例 G}
+代换
+\begin{equation}\label{m:6.106.eq}
+ y_k=\tfrac12(1-x_k)
+\end{equation}
+把方程
+\begin{equation}\label{m:6.107.eq}
+ y_{k+1}=2y_k(1-y_k)
+\end{equation}
+化为
+\begin{equation}\label{m:6.108.eq}
+ x_{k+1}=x_k^2 .
+\end{equation}
+以 $x_0$ 为初值，所得解为
+\begin{equation}\label{m:6.109.eq}
+ x_k=x_0^{\,2^k}\qquad(k\ge0).
+\end{equation}
+因此
+\begin{equation}\label{m:6.110.eq}
+ y_k=\tfrac12[1-(1-2y_0)^{2^k}].
+\end{equation}
+当 $x_0>0$ 时，亦可写作 $x_k=\exp(c\,2^k)$，其中 $c=\log x_0$。用幂的形式可同时保留零初值和负初值。
+
+\subsection{例 H}
+考察
+\begin{equation}\label{m:6.111.eq}
+ y_{k+1}=2y_k\sqrt{1-y_k^2}.
+\end{equation}
+若 $|y_k|\le1$，置 $y_k=\sin x_k$，并选 $\cos x_k\ge0$ 的角代表；此时代换给出
+\begin{equation}\label{m:6.112.eq}
+ \sin x_{k+1}=\sin 2x_k.
+\end{equation}
+在这些条件下，角的关系是
+\begin{equation}\label{m:6.113.eq}
+ x_{k+1}=(-1)^n\,2x_k+n\pi,\qquad n\in\mathbb Z.
+\end{equation}
+若始终选偶数分支 $n=2m$，其中 $m$ 固定，则
+\begin{equation}\label{m:6.114.eq}
+ x_{k+1}-2x_k=2m\pi,
+\end{equation}
+所以
+\begin{equation}\label{m:6.115.eq}
+ x_k=c\,2^k-2m\pi,\qquad
+\end{equation}
+\begin{equation}\label{m:6.116.eq}
+ y_k=\sin(c\,2^k).
+\end{equation}
+若始终选奇数分支 $n=2m+1$，则
+\begin{equation}\label{m:6.117.eq}
+ x_{k+1}+2x_k=(2m+1)\pi,
+\end{equation}
+进而
+\begin{equation}\label{m:6.118.eq}
+ x_k=c(-2)^k+\tfrac13(2m+1)\pi,\qquad
+\end{equation}
+\begin{equation}\label{m:6.119.eq}
+ y_k=\sin[c(-2)^k+\tfrac13(2m+1)\pi].
+\end{equation}
+这些固定分支只适用于所取角逐步满足根号符号条件的区间。事实上，不加条件地平方或把 $\sqrt{1-\sin^2 x}$ 换为 $\cos x$ 都可能改变原方程。对任意 $y_0\in[-1,1]$，取 $x_0=\arcsin y_0$，并用 $x_{k+1}=\arcsin(\sin 2x_k)$，便得到始终与原式等价的递推。
+
+\subsection{例 I}
+设 $N>0$，考察
+\begin{equation}\label{m:6.120.eq}
+ y_{k+1}=\tfrac12(y_k-N/y_k).
+\end{equation}
+利用
+\begin{equation}\label{m:6.121.eq}
+ \cot(2\theta)=\frac{\cot^2\theta-1}{2\cot\theta},
+\end{equation}
+令 $y_k=\sqrt N\cot x_k$，有
+\begin{equation}\label{m:6.122.eq}
+ \cot x_{k+1}=\cot 2x_k .
+\end{equation}
+模 $\pi$ 选取角后，可令
+\begin{equation}\label{m:6.123.eq}
+ x_{k+1}=2x_k .
+\end{equation}
+因此
+\begin{equation}\label{m:6.124.eq}
+ x_k=c\,2^k,\qquad
+\end{equation}
+\begin{equation}\label{m:6.125.eq}
+ y_k=\sqrt N\cot(c\,2^k).
+\end{equation}
+所得公式在原式各分母非零且各余切有定义的指标区间成立。
+% ===== END chapters/06-transformations.tex =====
+
+% ===== BEGIN chapters/06-partial.tex =====
+% 原书第 207–209 页，上传 PDF 第 231–233 页。
+\section{偏差分方程}
+
+非线性偏差分方程与非线性常差分方程一样，只有某些特殊类型有通用的解法。若能通过非线性代换化为线性方程，就可以用第 5 章的方法求解。
+
+推广的 Clairaut 方程为
+\begin{equation}\label{m:6.126.eq}
+ z(k,\ell)=k\Delta_1 z(k,\ell)+\ell\Delta_2 z(k,\ell)+f[\Delta_1 z(k,\ell),\Delta_2 z(k,\ell)],
+\end{equation}
+其中
+\begin{equation}\label{m:6.127.eq}
+ \begin{aligned}\Delta_1 z(k,\ell)&=z(k+1,\ell)-z(k,\ell),\\ \Delta_2 z(k,\ell)&=z(k,\ell+1)-z(k,\ell).\end{aligned}
+\end{equation}
+对任意常数 $c_1,c_2$，方程 \eqref{m:6.126.eq} 的一项解为
+\begin{equation}\label{m:6.128.eq}
+ z(k,\ell)=c_1k+c_2\ell+f(c_1,c_2).
+\end{equation}
+代入即可验证。
+
+推广的 Riccati 型方程组也可精确求解：
+\begin{equation}\label{m:6.129.eq}
+ \begin{aligned}u(k+1,\ell+1)&=\frac{au+bv+c}{pu+qv+r},\\ v(k+1,\ell+1)&=\frac{Au+Bv+C}{pu+qv+r},\end{aligned}
+\end{equation}
+其中 $a,b,c,A,B,C,p,q,r$ 均为常数，右端在 $(k,\ell)$ 取值，分母须非零。以下记 $u'=u(k+1,\ell+1)$、$v'=v(k+1,\ell+1)$，并取待定乘子 $\lambda,\mu,\nu$。由 \eqref{m:6.129.eq} 得
+\begin{equation}\label{m:6.130.eq}
+ \lambda u'+\mu v'+\nu=\frac{(a\lambda+A\mu+p\nu)u+(b\lambda+B\mu+q\nu)v+(c\lambda+C\mu+r\nu)}{pu+qv+r}.
+\end{equation}
+这是原印比值等式消去容易为零的公共因子后的形式。要求
+\begin{equation}\label{m:6.131.eq}
+ \begin{aligned}a\lambda+A\mu+p\nu&=h\lambda,\\ b\lambda+B\mu+q\nu&=h\mu,\\ c\lambda+C\mu+r\nu&=h\nu,\end{aligned}
+\end{equation}
+暂把 $h$ 看成待定常数。要使 $\lambda,\mu,\nu$ 不全为零，必须有
+\begin{equation}\label{m:6.132.eq}
+ \det\begin{pmatrix}a-h&A&p\\ b&B-h&q\\ c&C&r-h\end{pmatrix}=0.
+\end{equation}
+这个三次特征方程按重数有三个根。在具有一组左特征向量的情形，取
+\begin{equation}\label{m:6.133.eq}
+ h_i\ \longleftrightarrow\ (\lambda_i,\mu_i,\nu_i),\qquad i=1,2,3.
+\end{equation}
+定义
+\begin{equation}\label{m:6.134.eq}
+ P_i(k,\ell)=\lambda_i u(k,\ell)+\mu_i v(k,\ell)+\nu_i .
+\end{equation}
+那么由 \eqref{m:6.130.eq} 得
+\begin{equation}\label{m:6.135.eq}
+ P_i(k+1,\ell+1)=\frac{h_iP_i(k,\ell)}{p u(k,\ell)+q v(k,\ell)+r},\qquad i=1,2,3.
+\end{equation}
+若 $h_3\ne0$，并且参考分量 $P_3$ 非零，则
+\begin{equation}\label{m:6.136.eq}
+ \frac{P_i(k+1,\ell+1)}{P_3(k+1,\ell+1)}=\frac{h_i}{h_3}\frac{P_i(k,\ell)}{P_3(k,\ell)},\qquad i=1,2.
+\end{equation}
+这些方程形如
+\begin{equation}\label{m:6.137.eq}
+ z(k+1,\ell+1)=\beta z(k,\ell),
+\end{equation}
+其中 $\beta$ 为常数。第 5 章已解过这类方程。若格线用 $k=0$ 参数化，则
+\begin{equation}\label{m:6.138.eq}
+ \frac{P_i(k,\ell)}{P_3(k,\ell)}=\left(\frac{h_i}{h_3}\right)^k\frac{\phi_i(k-\ell)}{\phi_3(k-\ell)}\equiv\psi_i(k,\ell),\qquad i=1,2 .
+\end{equation}
+这里 $\phi_i$ 表示格线初始数据，$\phi_3$ 非零。也可以从各格线的实际首个下标 $k_0$ 起算，把 $k$ 换成 $k-k_0$。将 \eqref{m:6.134.eq} 代入 \eqref{m:6.138.eq}，化为
+\begin{equation}\label{m:6.139.eq}
+ \begin{aligned}(\lambda_1-\lambda_3\psi_1)u+(\mu_1-\mu_3\psi_1)v&=\nu_3\psi_1-\nu_1,\\ (\lambda_2-\lambda_3\psi_2)u+(\mu_2-\mu_3\psi_2)v&=\nu_3\psi_2-\nu_2.\end{aligned}
+\end{equation}
+当该组可逆时即求出 $u,v$。
+
+也可直接沿各条 $k-\ell$ 不变的格线迭代齐次坐标。令 $M$ 为行向量分别为 $(a,b,c)$、$(A,B,C)$、$(p,q,r)$ 的矩阵。对给定 $u_0,v_0$，沿该格线第 $j$ 步的齐次向量为 $M^j(u_0,v_0,1)^{\mathsf T}$，以前两分量除以第三分量即为 $u,v$。只要此前每步的第三分量均非零，就得到原系统的解。这个方法也涵盖重根、缺少足够特征向量或所选 $P_3$ 为零的情形。
+
+\subsection{例 A}
+设 $\gamma$ 为常数，考察
+\begin{equation}\label{m:6.140.eq}
+ z(k+1,\ell)=[z(k,\ell+1)]^\gamma .
+\end{equation}
+对正值解，方程可以化为
+\begin{equation}\label{m:6.141.eq}
+ w(k+1,\ell)=\gamma w(k,\ell+1),
+\end{equation}
+其中
+\begin{equation}\label{m:6.142.eq}
+ w(k,\ell)=\log z(k,\ell).
+\end{equation}
+固定 $k+\ell$ 后，沿格线逐步递推。以 $k=0$ 的值为参数可写成
+\begin{equation}\label{m:6.143.eq}
+ w(k,\ell)=\gamma^k f(k+\ell),
+\end{equation}
+其中 $f$ 为任意函数。故
+\begin{equation}\label{m:6.144.eq}
+ z(k,\ell)=\exp[\gamma^k f(k+\ell)].
+\end{equation}
+若 $\gamma=0$，公式按前向递推理解：起点 $w$ 任取，其后各项为零。
+
+\subsection{例 B}
+方程
+\begin{equation}\label{m:6.145.eq}
+ z(k,\ell)=k\Delta_1z(k,\ell)+\ell\Delta_2z(k,\ell)+(\Delta_1z)^2\cos[\Delta_2z(k,\ell)]
+\end{equation}
+有解
+\begin{equation}\label{m:6.146.eq}
+ z(k,\ell)=Ak+B\ell+A^2\cos B,
+\end{equation}
+其中 $A,B$ 是任意常数。
+% ===== END chapters/06-partial.tex =====
+
+% ===== BEGIN chapters/06-exercises.tex =====
+% 原书第 209–212 页，上传 PDF 第 233–236 页。
+\Needspace{8\baselineskip}
+\section*{第 6 章习题}
+\addcontentsline{toc}{section}{第 6 章习题}
+
+\subsection*{§6.2}
+求下列非线性齐次差分方程的解。
+\begin{enumerate}[label=\textbf{6.\arabic*.},leftmargin=*]
+ \item $y_{k+1}^2+y_k^2=0$。
+ \item $y_{k+1}^2-2y_{k+1}y_k+y_k^2=0$。
+ \item $y_{k+1}^2+(k-\tfrac14)y_{k+1}y_k-y_k^2=0$。
+ \item $y_{k+1}^3+(1-2k)y_{k+1}^2y_k-2(1+k)y_{k+1}y_k^2+4k y_k^3=0$。
+ \item $y_{k+2}^2+(3-k)y_{k+2}y_k-3k y_k^2=0$。
+ \item 设 $f(x,z)$ 关于 $x$ 为非线性多项式。说明齐次差分方程的概念可推广至 $f(y_{k+n}/y_k,k)=0$（$n\ge2$）。构造几个这样的方程并求解。
+\end{enumerate}
+
+\subsection*{§6.3}
+求解下列 Riccati 型差分方程，其中 $\lambda,a,b,h$ 是正常数。
+\begin{enumerate}[label=\textbf{6.\arabic*.},leftmargin=*,start=7]
+ \item $y_{k+1}=\lambda y_k/(1+b y_k)$。
+ \item $y_{k+1}=\lambda y_k/(1+b y_k)-h$。
+ \item $y_{k+1}=\lambda y_k(1-y_{k+1})$。
+ \item $y_{k+1}y_k=a^2$。
+ \item $y_{k+1}=a-b/y_k$。
+\end{enumerate}
+
+\subsection*{§6.4}
+\begin{enumerate}[label=\textbf{6.\arabic*.},leftmargin=*,start=12]
+ \item 方程 $y_k=k\Delta y_k+\Delta y_k$ 属于 Clairaut 型吗？
+ \item 求解 $y_k=k\Delta y_k+a$，其中 $a$ 为常数。
+ \item 求解 $y_k=k\Delta y_k+(\Delta y_k)^3$。
+\end{enumerate}
+
+\subsection*{§6.5}
+\begin{enumerate}[label=\textbf{6.\arabic*.},leftmargin=*,start=15]
+ \item 每个可解的非线性差分方程都能化归为一组线性差分方程吗？
+ \item 用非线性代换将下列方程化为线性形式，求解后还原为原方程的解。
+ \begin{enumerate}[label=(\alph*)]
+  \item $k y_{k+2}^2-(k+1)y_k^2=0$。
+  \item $k y_{k+1}^2-(k+1)y_k^2=k$。
+  \item $y_{k+1}=\sqrt{y_k}$。
+  \item $y_{k+2}=y_{k+1}y_k$。
+  \item $y_{k+2}=y_{k+1}\sqrt{y_k}$。
+  \item $y_{k+1}=(1+y_k^{1/n})^n$，其中 $n$ 为非零整数。
+  \item $y_{k+1}y_k=e^{-k}$。
+  \item $y_{k+1}/(y_k)^k=e^k$。
+ \end{enumerate}
+\end{enumerate}
+
+\subsection*{§6.6}
+\begin{enumerate}[label=\textbf{6.\arabic*.},leftmargin=*,start=17]
+ \item 偏差分方程
+ \[
+ \begin{aligned}
+ z(k+1,\ell+1)^2&+f(k+\ell)g(k-\ell)z(k,\ell+1)z(k+1,\ell)\\
+ &+h(k+\ell)z(k,\ell)^2=0
+ \end{aligned}
+ \]
+ 有形如 $z(k,\ell)=F(r)G(s)$ 的解，其中 $r=k+\ell$、$s=k-\ell$。写出 $F$ 与 $G$ 满足的方程。
+ \item 在第 6.17 题中，取 $f(r)=1$、$g(s)=e^{-s}$、$h(r)=1$。求解 $F$ 与 $G$ 满足的非线性方程。
+ \item 求 $z(k+1,\ell+1)[z(k,\ell)]^2=e^{(k+\ell+1)^2}$ 的通解。
+ \item 用分离变量法求 $u_\ell^{k+1}-u_\ell^k+u_\ell^{k+1}(u_\ell^k-u_{\ell-1}^k)=0$ 的一项特解。提示：取 $u_\ell^k=C_kD_\ell$。
+ \item 求 $u_\ell^{k+1}-u_\ell^k=u_\ell^{k+1}(u_{\ell+1}^k-2u_\ell^k+u_{\ell-1}^k)$ 的一项形如 $u_\ell^k=C_kD_\ell$ 的特解。
+\end{enumerate}
+
+\Needspace{8\baselineskip}
+\section*{注释与参考文献}
+\addcontentsline{toc}{section}{注释与参考文献}
+
+除第 5 章末的文献外，可参阅 Renfrey B. Potts 的论文（\textit{Journal of the Australian Mathematical Society}, Series B, 第 27 卷，第 488 页，1986）。文中推导了与连续波动方程及若干非线性演化偏微分方程相对应的偏差分方程。较早且更详尽的一篇论文由 R. Courant、K. Friedrichs 与 H. Levy 撰写，论述数学物理中的偏差分方程（\textit{IBM Journal}，1967 年 3 月，第 215--234 页），原文发表于 \textit{Mathematische Annalen} 第 100 卷，第 32--74 页（1928）。
+% ===== END chapters/06-exercises.tex =====

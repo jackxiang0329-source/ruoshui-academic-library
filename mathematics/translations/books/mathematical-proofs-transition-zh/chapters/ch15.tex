@@ -1,0 +1,1012 @@
+% --- 原分节：ch15-binary-operations.tex ---
+% 第15章第15.1节；原书第400—405页，源PDF物理第417—422页。
+\chapter{群论中的证明}\label{chap:proofs-group-theory}
+
+前面的大多数证明涉及我们熟悉的数集，特别是整数、有理数和实数。其中许多定理关注这些数的加法或乘法性质，或同时涉及两者。整数的一些重要性质并非只由整数集合本身决定，而是来自定义在该集合上的加法和乘法运算。
+
+由此产生一个基本问题：给定一个非空集合 $S$，是否可以采用其他不那么熟悉的方式，把 $S$ 中每一对元素与 $S$ 中一个元素联系起来，并使这种对应具有某些有趣的性质？研究这类问题的数学分支称为\emph{抽象代数}，也称\emph{近世代数}。本章研究抽象代数中最基本的概念之一——群。在此之前，必须先严格说明如何为一个集合中的元素对定义运算，以及我们关心哪些运算性质。
+
+\section{二元运算}\label{sec:ch15-binary-operations}
+两个整数 $a,b$ 的和 $a+b$ 与积 $a\cdot b$，分别由加法和乘法得到。这两个运算有一个共同点：每个整数有序对 $(a,b)$ 都对应唯一一个整数。因此，加法和乘法事实上都是从 $\mathbb Z\times\mathbb Z$ 到 $\mathbb Z$ 的函数。
+
+\noindent\textbf{定义（二元运算）}\quad 非空集合 $S$ 上的一个\emph{二元运算} $\ast$，就是函数
+\[
+\ast:S\times S\longrightarrow S.
+\]
+若有序对 $(a,b)$ 的像为 $c$，通常记作 $a\ast b=c$，而不写成 $\ast((a,b))=c$。
+
+整数上的加法、乘法和减法都是二元运算；但减法不是 $\mathbb N$ 上的二元运算，因为 $3-5=-2\notin\mathbb N$。除法也不是 $\mathbb Z$ 或 $\mathbb N$ 上的二元运算：例如 $1/0$ 无定义，而 $2/3$ 不是自然数。不过，除法在正有理数集 $\mathbb Q^+$ 上确为二元运算。
+
+加法与乘法也都是 $\mathbb Q$、$\mathbb R$、$\mathbb Q^+$ 和 $\mathbb R^+$ 上的二元运算。对非零实数集 $\mathbb R^\ast=\mathbb R-\{0\}$，乘法是二元运算，但加法不是，因为 $1+(-1)=0\notin\mathbb R^\ast$。
+
+若 $\ast$ 是 $S$ 上的二元运算，且 $T\subseteq S$ 非空，那么从 $a,b\in T$ 只能推出 $a\ast b\in S$，未必有 $a\ast b\in T$。若每当 $a,b\in T$ 都有 $a\ast b\in T$，就称 $T$ 对运算 $\ast$\emph{封闭}。例如 $\mathbb N$ 作为 $\mathbb Z$ 的子集，对减法不封闭。
+
+此前已遇到若干常见的二元运算：
+\begin{enumerate}
+\item 模 $n$ 整数集 $\mathbb Z_n=\{[0],[1],\ldots,[n-1]\}$（$n\ge2$）上的加法 $[a]+[b]=[a+b]$ 和乘法 $[a][b]=[ab]$。
+\item 实数域上的所有 $2\times2$ 矩阵组成的集合 $M_2(\mathbb R)$ 上，矩阵加法与矩阵乘法：
+\[
+\begin{pmatrix}a&b\\c&d\end{pmatrix}
++\begin{pmatrix}e&f\\g&h\end{pmatrix}
+=\begin{pmatrix}a+e&b+f\\c+g&d+h\end{pmatrix},
+\]
+\[
+\begin{pmatrix}a&b\\c&d\end{pmatrix}
+\begin{pmatrix}e&f\\g&h\end{pmatrix}
+=\begin{pmatrix}ae+bg&af+bh\\ce+dg&cf+dh\end{pmatrix}.
+\]
+\item 全体实函数集 $F_{\mathbb R}=\mathbb R^{\mathbb R}$ 上，逐点加法、逐点乘法与复合：
+\[
+(f+g)(x)=f(x)+g(x),\quad
+(fg)(x)=f(x)g(x),\quad
+(f\circ g)(x)=f(g(x)).
+\]
+\item 集合 $A$ 的幂集 $\mathcal P(A)$ 上的并、交和差运算。
+\end{enumerate}
+
+一个较抽象的例子是集合 $S=\{a,b,c\}$ 上用如下运算表定义的 $\ast$：
+\[
+\begin{array}{c|ccc}
+\ast&a&b&c\\\hline
+a&b&c&a\\
+b&a&c&a\\
+c&c&a&b
+\end{array}
+\]
+\begin{center}
+\textit{图15.1：集合 $\{a,b,c\}$ 上的一个二元运算。}
+\end{center}
+表内每个结果都属于 $S$，故确实定义了二元运算。例如 $a\ast a=b$、$a\ast b=c$。
+
+\noindent\textbf{结论 15.1}\quad 对 $a,b\in\mathbb R-\{-2\}$，定义
+\[
+a\ast b=ab+2a+2b+2.
+\]
+则 $\ast$ 是 $\mathbb R-\{-2\}$ 上的二元运算。
+\begin{proof}
+只需证明当 $a,b\ne-2$ 时，$a\ast b\ne-2$。反设存在 $x,y\ne-2$，使
+\[
+x\ast y=xy+2x+2y+2=-2.
+\]
+整理得 $(x+2)(y+2)=0$，故 $x=-2$ 或 $y=-2$，矛盾。因此运算结果仍在 $\mathbb R-\{-2\}$ 内。
+\end{proof}
+
+非空集合及其上的二元运算通常记为 $(S,\ast)$，称为一个\emph{代数结构}。以下四条性质尤其重要：
+\begin{description}
+\item[\textbf{G1 结合律}] 对任意 $a,b,c\in S$，$a\ast(b\ast c)=(a\ast b)\ast c$。
+\item[\textbf{G2 单位元}] 存在 $e\in S$，使任意 $a\in S$ 都满足 $a\ast e=e\ast a=a$。
+\item[\textbf{G3 逆元}] 结构具有单位元 $e$，而且每个 $a\in S$ 都存在 $s\in S$，使 $a\ast s=s\ast a=e$；称 $s$ 为 $a$ 的逆元。
+\item[\textbf{G4 交换律}] 对任意 $a,b\in S$，$a\ast b=b\ast a$。
+\end{description}
+
+若 $a\ast b=b\ast a$，称 $a,b$ \emph{可交换}。G2 保证单位元与一切元素可交换，G3 保证每个元素与其逆元可交换。结构可以满足上述全部性质，也可能只满足其中若干条甚至一条都不满足；但是没有 G2 就谈不上满足 G3。
+
+由于二元运算严格说来只作用于两个元素，三个元素的表达式 $a\ast b\ast c$ 必须通过括号指定为 $a\ast(b\ast c)$ 或 $(a\ast b)\ast c$。只有在满足 G1 时两者总相等，才可放心省略括号。
+
+例如 $(\mathbb Z,+)$ 满足 G1—G4，单位元为 $0$，$n$ 的逆元为 $-n$。结构 $(\mathbb R,\cdot)$ 满足 G1、G2、G4，但不满足 G3，因为 $0$ 没有乘法逆元；$(\mathbb R^\ast,\cdot)$ 则满足四条性质。结构 $(\mathbb Z_n,+)$ 满足全部性质，单位元是 $[0]$，$[a]$ 的逆元是 $[-a]$。然而 $(\mathbb Z_n,\cdot)$ 只有 G1、G2、G4：$[0]$ 没有乘法逆元。
+
+矩阵加法结构 $(M_2(\mathbb R),+)$ 满足四条性质，零矩阵是单位元，矩阵 $A$ 的加法逆元为 $-A$。矩阵乘法结构 $(M_2(\mathbb R),\cdot)$ 满足 G1、G2，但不满足 G3，因为行列式 $ad-bc=0$ 的矩阵没有逆元；也不满足 G4，例如
+\[
+\begin{pmatrix}1&0\\0&0\end{pmatrix}
+\begin{pmatrix}0&1\\0&0\end{pmatrix}
+=\begin{pmatrix}0&1\\0&0\end{pmatrix}
+\ne
+\begin{pmatrix}0&0\\0&0\end{pmatrix}
+=\begin{pmatrix}0&1\\0&0\end{pmatrix}
+\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+\]
+图15.1的结构也不满足结合律：$b\ast(b\ast c)=b\ast a=a$，但 $(b\ast b)\ast c=c\ast c=b$。其运算表既无单位元也不满足交换律，故不满足 G1—G4 中任何一条。
+
+\noindent\textbf{例 15.2}\quad 在 $S=\{a,b,c\}$ 上定义 $x\ast y=x$。判断 G1—G4。
+\noindent\textbf{解}\quad 任取 $x,y,z\in S$，有
+\[
+x\ast(y\ast z)=x\ast y=x=x\ast z=(x\ast y)\ast z,
+\]
+故满足 G1。但任取候选单位元 $e$，都有 $e\ast a=e\ast b=e$，而 $a\ne b$，故不存在单位元；因而 G2、G3 不成立。又 $a\ast b=a\ne b=b\ast a$，故 G4 不成立。\hfill$\diamond$
+
+\noindent\textbf{例 15.3}\quad 令 $\mathbb N_0=\mathbb N\cup\{0\}$，对 $a,b\in\mathbb N_0$ 定义 $a\ast b=|a-b|$，判断 G1—G4。
+\noindent\textbf{解}\quad
+\[
+1\ast(2\ast3)=1\ast1=0,\qquad
+(1\ast2)\ast3=1\ast3=2,
+\]
+因此不满足结合律。对每个 $a\ge0$，
+\[
+a\ast0=0\ast a=a,\qquad a\ast a=0,
+\]
+故 $0$ 是单位元，$a$ 是自身的逆元。因为 $|a-b|=|b-a|$，还满足交换律。综上满足 G2—G4，不满足 G1。\hfill$\diamond$
+
+\noindent\textbf{例 15.4}\quad 在 $\mathbb Z$ 上定义 $a\ast b=a+b-1$，判断 G1—G4。
+\noindent\textbf{解}\quad 对整数 $a,b,c$，
+\[
+a\ast(b\ast c)=a+b+c-2=(a\ast b)\ast c,
+\]
+故满足结合律。由 $a+b-1=b+a-1$，也满足交换律。任意整数 $a$ 都满足 $a\ast1=a$，故 $1$ 是单位元。令 $b=2-a$，则 $a\ast b=1$，所以每个 $a$ 都有逆元 $2-a$。四条性质全部成立。\hfill$\diamond$
+
+\noindent\textbf{证明分析}\quad 单位元 $1$ 并非凭空猜测：求解 $a\ast e=a$，得到 $a+e-1=a$，故 $e=1$。再求 $a\ast b=e=1$，得到 $b=2-a$。\hfill$\diamond$
+
+\subsection*{第 15.1 节习题}
+\begin{enumerate}
+\item[\textbf{15.1}] 考察 $S=\{x,y,z\}$ 上用原书图15.2给出的运算
+\[
+\begin{array}{c|ccc}
+\ast&x&y&z\\\hline
+x&y&z&y\\
+y&y&x&x\\
+z&z&z&y
+\end{array}.
+\]
+分别求（a）$x\ast(y\ast z)$ 与 $(x\ast y)\ast z$；（b）$x\ast(x\ast x)$ 与 $(x\ast x)\ast x$；（c）$y\ast(y\ast y)$ 与 $(y\ast y)\ast y$；（d）从（a）—（c）得到什么结论？
+\item[\textbf{15.2}] 对下列集合上的指定表达式 $a\ast b$，先判断是否为二元运算；若是，再判断 G1—G4 哪些成立：
+（a）$\mathbb Z$ 上 $a\ast b=1$；（b）$\mathbb N$ 上 $a\ast b=a/b$；（c）$\mathbb N$ 上 $a\ast b=ab$；（d）$\mathbb N$ 上 $a\ast b=\max\{a,b\}$；
+（e）$\mathbb Z$ 上 $a\ast b=a+b+ab$；（f）$\mathbb Z$ 上 $a\ast b=a+b-1$；（g）$\mathbb Z$ 上 $a\ast b=ab+2a$；（h）$\mathbb R-\{1\}$ 上 $a\ast b=ab-a-b+2$；（i）$\mathbb Q$ 上 $a\ast b=\sqrt{ab}$；（j）全体奇整数集 $S$ 上 $a\ast b=a+b$。
+\item[\textbf{15.3}] 设
+\[
+T=\left\{\begin{pmatrix}a&-b\\b&a\end{pmatrix}:a,b\in\mathbb R\right\}.
+\]
+$T$ 对（a）矩阵加法；（b）矩阵乘法是否封闭？
+\item[\textbf{15.4}] 若 $\ast$ 是 $S$ 上满足结合律的二元运算，设
+\[
+T=\{a\in S:a\ast x=x\ast a\ \text{对每个 }x\in S\text{ 成立}\}.
+\]
+证明 $T$ 对 $\ast$ 封闭。
+\item[\textbf{15.5}] 若 $\ast$ 是 $S$ 上结合且交换的二元运算，设 $T=\{a\in S:a\ast a=a\}$。证明 $T$ 对 $\ast$ 封闭。
+\item[\textbf{15.6}] 对
+$A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$、
+$B=\begin{pmatrix}e&f\\g&h\end{pmatrix}\in M_2(\mathbb R)$，
+定义
+\[
+A\ast B=\begin{pmatrix}a+e-1&b+f\\c+g&d+h+1\end{pmatrix}.
+\]
+判断 $(M_2(\mathbb R),\ast)$ 满足 G1—G4 哪些性质。
+\item[\textbf{15.7}] 对 $n\ge2$ 和 $[a],[b]\in\mathbb Z_n$，定义 $[a]\ast[b]=[a+b+1]$。判断此结构满足 G1—G4 哪些性质。
+\end{enumerate}
+
+% --- 原分节：ch15-groups.tex ---
+% 原著第15.2节，原书405—410页，PDF物理422—427页
+\section{群}\label{sec:ch15-groups}
+代数结构 $(\mathbb Z,+)$ 的一个基本性质是任取 $a,b\in\mathbb Z$，方程 $a+x=b$ 总能在整数中求解。这一结论其实来自三个事实：加法满足结合律，存在单位元 $0$，且 $a$ 具有逆元 $-a$。对方程两边加上 $-a$，
+\begin{equation}\label{eq:ch15-linear-add}
+-a+(a+x)=-a+b,
+\end{equation}
+由结合律得到 $( -a+a)+x=0+x=x=-a+b$。反过来，令 $x=-a+b$，则
+\[
+a+x=a+(-a+b)=(a-a)+b=b,
+\]
+故确实得到一个解，而且这个解唯一。由于整数加法也满足交换律，答案还可写作 $b-a$。
+
+类似地，在非零实数的乘法结构 $(\mathbb R^\ast,\cdot)$ 中，对 $a,b\ne0$ 求解 $ax=b$，利用乘法单位元 $1$ 及逆元 $1/a$，有
+\begin{equation}\label{eq:ch15-linear-mul}
+\frac1a(ax)=\frac1a b,\qquad
+\left(\frac1a a\right)x=x=\frac ba.
+\end{equation}
+代回得 $a(b/a)=b$，证明所求的解确实存在。
+
+上述两例可以推广。设 $(S,\ast)$ 满足结合律，具有单位元 $e$，并且元素 $a$ 有双侧逆元 $s$。若 $a\ast x=b$，则
+\[
+x=e\ast x=(s\ast a)\ast x=s\ast(a\ast x)=s\ast b.
+\]
+反过来令 $x=s\ast b$，便有
+\[
+a\ast x=a\ast(s\ast b)=(a\ast s)\ast b=e\ast b=b.
+\]
+因此解唯一且为 $s\ast b$。这里完全不需要交换律。正是 G1—G3 的重要性引出了「群」的概念。
+
+\noindent\textbf{定义（群）}\quad \emph{群}是一个非空集合 $G$ 与其上的二元运算 $\ast$ 所构成的代数结构 $(G,\ast)$，并要求：
+\begin{enumerate}
+\item[(G1)] 对所有 $a,b,c\in G$，有 $a\ast(b\ast c)=(a\ast b)\ast c$；
+\item[(G2)] 存在 $e\in G$，使对所有 $a\in G$ 有 $a\ast e=e\ast a=a$；
+\item[(G3)] 对每个 $a\in G$，存在 $s\in G$，使 $a\ast s=s\ast a=e$。
+\end{enumerate}
+满足 G2 的元素 $e$ 称为\emph{单位元}；满足 G3 的元素 $s$ 称为 $a$ 的\emph{逆元}。若运算没有歧义，常简称群 $G$。
+
+如果群另外满足 G4，即运算可交换，则称其为\emph{阿贝尔群}或\emph{交换群}，名称来自挪威数学家尼尔斯·亨利克·阿贝尔（Niels Henrik Abel）。不满足 G4 的群称为\emph{非阿贝尔群}。前面遇到的
+\[
+(\mathbb Z,+),\quad(\mathbb Q,+),\quad(\mathbb R,+),\quad
+(\mathbb Z_n,+),\quad
+(\mathbb Q^+,\cdot),\quad(\mathbb R^+,\cdot),\quad(\mathbb R^\ast,\cdot)
+\]
+以及例15.4中的 $(\mathbb Z,\ast)$ 都是阿贝尔群。
+
+群 $G$ 的\emph{阶}是其基数 $|G|$。若 $|G|$ 有限，则为\emph{有限群}；否则为\emph{无限群}。上述例子中 $(\mathbb Z_n,+)$ 的阶为 $n$，其他群均为无限群。对于元素不多的有限群，通常用\emph{群表}（即运算表）来表示运算。例如：
+\[
+\begin{array}{c|ccc}
++&[0]&[1]&[2]\\\hline
+[0]&[0]&[1]&[2]\\
+[1]&[1]&[2]&[0]\\
+[2]&[2]&[0]&[1]
+\end{array}
+\qquad
+\begin{array}{c|cccc}
++&[0]&[1]&[2]&[3]\\\hline
+[0]&[0]&[1]&[2]&[3]\\
+[1]&[1]&[2]&[3]&[0]\\
+[2]&[2]&[3]&[0]&[1]\\
+[3]&[3]&[0]&[1]&[2]
+\end{array}
+\]
+\begin{center}\textit{图15.3：$(\mathbb Z_3,+)$ 与 $(\mathbb Z_4,+)$ 的群表。}\end{center}
+
+虽然 $(\mathbb Z_n,+)$ 总是群，但 $(\mathbb Z_n,\cdot)$ 不是群，因为 $[0]$ 没有逆元。考虑去掉零元后的集合
+\[
+\mathbb Z_n^\ast=\mathbb Z_n-\{[0]\}=\{[1],\ldots,[n-1]\}.
+\]
+乘法未必在 $\mathbb Z_n^\ast$ 上封闭，例如 $[2]\cdot[2]=[0]\notin\mathbb Z_4^\ast$。但在 $\mathbb Z_5^\ast$ 中，乘法封闭，并且 $[1]$ 是单位元，$[2]$ 与 $[3]$ 互为逆元，$[4]$ 是自己的逆元；因此 $(\mathbb Z_5^\ast,\cdot)$ 是阿贝尔群。
+
+\noindent\textbf{定理 15.5}\quad 对 $n\ge2$，结构 $(\mathbb Z_n^\ast,\cdot)$ 是群，当且仅当 $n$ 是素数。
+\begin{proof}
+若 $n$ 是合数，可写成 $n=ab$，其中 $2\le a,b\le n-1$。于是 $[a],[b]\in\mathbb Z_n^\ast$，但
+\[
+[a][b]=[ab]=[n]=[0]\notin\mathbb Z_n^\ast,
+\]
+因此乘法不封闭，不能构成群。
+
+反过来，设 $p$ 为素数。先证乘法在 $\mathbb Z_p^\ast$ 上封闭。若 $[a],[b]\in\mathbb Z_p^\ast$ 却有 $[ab]=[0]$，则 $p\mid ab$。由推论12.14（素数整除乘积的性质），得 $p\mid a$ 或 $p\mid b$，即 $[a]=[0]$ 或 $[b]=[0]$，矛盾。
+
+结合律直接继承自整数乘法，$[1]$ 为单位元。现在取 $[r]\in\mathbb Z_p^\ast$，其中 $1\le r\le p-1$。因为 $\gcd(r,p)=1$，由定理12.12（贝祖恒等式），存在整数 $x,y$ 使
+\[
+rx+py=1.
+\]
+在 $\mathbb Z_p$ 中，
+\[
+[1]=[rx+py]=[r][x]+[p][y]=[r][x]+[0]=[r][x].
+\]
+故 $[x]\in\mathbb Z_p^\ast$，它就是 $[r]$ 的逆元。G1—G3 全部成立，故是群。
+\end{proof}
+
+\noindent\textbf{证明分析}\quad 合数情形的关键是发现非零剩余类乘积可以为零，因此甚至无法构成二元运算。素数情形的关键则是先用素数性质证明封闭，再使用整数的贝祖恒等式构造每个非零剩余类的逆元。\hfill$\diamond$
+
+特别地，若 $p$ 是素数，则 $(\mathbb Z_p^\ast,\cdot)$ 是阶为 $p-1$ 的阿贝尔群。
+
+再看集合 $G=\{a,b,c\}$ 上由下表定义的运算：
+\[
+\begin{array}{c|ccc}
+\ast&a&b&c\\\hline
+a&a&b&c\\
+b&b&c&a\\
+c&c&a&b
+\end{array}
+\]
+\begin{center}\textit{图15.4：三元阿贝尔群的运算表。}\end{center}
+此处 $a$ 是单位元，$b,c$ 互为逆元，$a$ 为自身逆元；表格关于主对角线对称，说明满足交换律。为了说明它是群，还须验证结合律：三个变量各有三种取值，共涉及 $3^3=27$ 个等式。例如
+\[
+b\ast(c\ast b)=b\ast a=b=(b\ast c)\ast b.
+\]
+逐一验证剩余等式也成立，所以确实得到一个三元阿贝尔群。
+
+另一个重要例子来自可逆矩阵。设
+\[
+M_2^\ast(\mathbb R)=\{A\in M_2(\mathbb R):\det A\ne0\}.
+\]
+若 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$、$\det A=ad-bc\ne0$，则
+\[
+A^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
+\]
+由于 $\det(AB)=\det A\cdot\det B$，两个可逆矩阵的积仍可逆。单位矩阵 $I$ 与结合律从矩阵运算继承下来，因此 $(M_2^\ast(\mathbb R),\cdot)$ 是群。然而它不是阿贝尔群。例如
+\[
+A=\begin{pmatrix}1&1\\1&0\end{pmatrix},
+\qquad B=\begin{pmatrix}0&1\\1&1\end{pmatrix}
+\]
+均可逆，但
+\[
+AB=\begin{pmatrix}1&2\\0&1\end{pmatrix}
+\ne
+\begin{pmatrix}1&0\\2&1\end{pmatrix}=BA.
+\]
+
+\subsection*{第 15.2 节习题}
+\begin{enumerate}
+\item[\textbf{15.8}] 设 $S=\{a,b,c,d\}$。原书图15.5给出 $S$ 上一个满足结合律的二元运算 $\ast$ 的部分运算表（空格待填）：
+\[
+\begin{array}{c|cccc}
+\ast&a&b&c&d\\\hline
+a&a& &c&\\
+b& & & &a\\
+c& &d&a&\\
+d& & &b&
+\end{array}
+\]
+（a）完成运算表；（b）判断 $(S,\ast)$ 是否为群。
+\item[\textbf{15.9}] 设 $(G,\ast)$ 是群，$G=\{a,b,c,d\}$。原书图15.6给出部分运算表：
+\[
+\begin{array}{c|cccc}
+\ast&a&b&c&d\\\hline
+a&d&c& &\\
+b& & &a&\\
+c& & & &\\
+d& & & &
+\end{array}
+\]
+补全运算表。
+\item[\textbf{15.10}] 以下每种运算均是所给集合上的二元运算，但所构成的结构都不是群。分别指出 G1、G2、G3 中\emph{第一个}不满足的性质：
+（a）在 $\mathbb R^+$ 上 $a\ast b=\sqrt{ab}$；
+（b）在 $\mathbb R^\ast$ 上 $a\ast b=a/b$；
+（c）在 $\mathbb R^+$ 上 $a\ast b=a+b+ab$。
+\item[\textbf{15.11}] （a）在 $\mathbb Z_6^\ast=\{[1],[2],[3],[4],[5]\}$ 中，对所有 $[a],[b]$，是否都存在 $[x]\in\mathbb Z_6^\ast$ 使 $[a][x]=[b]$？（b）为什么（a）的答案并不令人意外？
+\item[\textbf{15.12}] 令
+\[
+G=\left\{\begin{pmatrix}a&b\\0&0\end{pmatrix}:a,b\in\mathbb R,\ a\ne0\right\}.
+\]
+（a）证明 $G$ 对矩阵乘法封闭；（b）证明存在 $E\in G$，使所有 $A\in G$ 满足 $EA=A$；（c）证明对每个 $A\in G$，存在 $A'\in G$ 使 $AA'=E$；（d）判断 $(G,\cdot)$ 是否为群并证明。
+\item[\textbf{15.13}] 设 $\ast$ 是集合 $G$ 上满足结合律的二元运算，且：（i）存在 $e\in G$，使所有 $g\in G$ 满足 $g\ast e=g$；（ii）对每个 $g\in G$，存在 $g'\in G$，使 $g\ast g'=e$。证明 $(G,\ast)$ 为群。
+\end{enumerate}
+
+% --- 原分节：ch15-permutation-groups.tex ---
+% 原著15.3，原书411—414页，PDF物理428—431页。
+\section{置换群}\label{sec:ch15-permutation-groups}
+第10章曾讨论\emph{置换}，第13章也再次出现这一概念：非空集合 $A$ 上的置换是从 $A$ 到自身的双射 $f:A\to A$。先前已经证明如下事实：两个置换的复合仍是置换；置换复合满足结合律；恒等函数 $i_A(a)=a$ 是置换；每个置换都存在逆函数，且逆函数还是置换。
+
+\noindent\textbf{定义（置换群）}\quad 若 $(G,\circ)$ 是一个群，其中 $G$ 是集合 $A$ 上某些置换的集合，群运算为函数复合，则称其为一个\emph{置换群}。用 $S_A$ 表示 $A$ 上全部置换所成的集合。
+
+\noindent\textbf{定理 15.6}\quad 对任意非空集合 $A$，$(S_A,\circ)$ 是置换群。
+
+群 $(S_A,\circ)$ 称为 $A$ 上的\emph{对称群}。因此每个对称群都是置换群；但是并非每个置换群都包含某集合上的全部置换。
+
+例如 $\mathbb R$ 上全体双射组成的 $(S_{\mathbb R},\circ)$ 是对称群，其单位元为恒等函数 $i_{\mathbb R}(x)=x$。考虑
+\[
+f(x)=x+1,\qquad g(x)=2x.
+\]
+二者都是双射，但
+\[
+(f\circ g)(x)=2x+1,\qquad(g\circ f)(x)=2x+2.
+\]
+因此 $f\circ g\ne g\circ f$，$(S_{\mathbb R},\circ)$ 是非阿贝尔群。
+
+如果 $A=\{1,2,\ldots,n\}$，通常把 $S_A$ 简记为 $S_n$。因为从一个 $n$ 元集合到自身的双射有 $n!$ 个，对称群 $(S_n,\circ)$ 的阶就是 $n!$。
+
+对于集合 $\{1,2,3\}$，按第10章记号，
+\[
+S_3=\{\alpha_1,\alpha_2,\alpha_3,\alpha_4,\alpha_5,\alpha_6\},
+\]
+其中
+\[
+\begin{aligned}
+\alpha_1&=\begin{pmatrix}1&2&3\\1&2&3\end{pmatrix},
+&\alpha_2&=\begin{pmatrix}1&2&3\\1&3&2\end{pmatrix},\\
+\alpha_3&=\begin{pmatrix}1&2&3\\3&2&1\end{pmatrix},
+&\alpha_4&=\begin{pmatrix}1&2&3\\2&1&3\end{pmatrix},\\
+\alpha_5&=\begin{pmatrix}1&2&3\\2&3&1\end{pmatrix},
+&\alpha_6&=\begin{pmatrix}1&2&3\\3&1&2\end{pmatrix}.
+\end{aligned}
+\]
+每个二行记号的上行列出原像，下行相同列给出其对应的像。特别地，$\alpha_1$ 是 $S_3$ 的恒等置换。例如计算 $\alpha_3\circ\alpha_6$：
+\[
+(\alpha_3\circ\alpha_6)(1)=\alpha_3(\alpha_6(1))=\alpha_3(3)=1,
+\]
+类似地，$(\alpha_3\circ\alpha_6)(2)=3$、$(\alpha_3\circ\alpha_6)(3)=2$，故
+\[
+\alpha_3\circ\alpha_6=\alpha_2.
+\]
+另一方面，$\alpha_6\circ\alpha_3=\alpha_4$。所以 $(S_3,\circ)$ 不是阿贝尔群。这证明存在阶为六的非阿贝尔群。原著指出，不存在阶小于六的非阿贝尔群。
+
+置换的复合通常也写为相乘，即 $\alpha\beta=\alpha\circ\beta$，所以
+\[
+\alpha_3\alpha_6=\alpha_2,\quad
+\alpha_6\alpha_3=\alpha_4,\quad
+\alpha_3^2=\alpha_1,\quad \alpha_6^2=\alpha_5.
+\]
+完整的 $S_3$ 群表为
+\[
+\begin{array}{c|cccccc}
+\circ&\alpha_1&\alpha_2&\alpha_3&\alpha_4&\alpha_5&\alpha_6\\\hline
+\alpha_1&\alpha_1&\alpha_2&\alpha_3&\alpha_4&\alpha_5&\alpha_6\\
+\alpha_2&\alpha_2&\alpha_1&\alpha_5&\alpha_6&\alpha_3&\alpha_4\\
+\alpha_3&\alpha_3&\alpha_6&\alpha_1&\alpha_5&\alpha_4&\alpha_2\\
+\alpha_4&\alpha_4&\alpha_5&\alpha_6&\alpha_1&\alpha_2&\alpha_3\\
+\alpha_5&\alpha_5&\alpha_4&\alpha_2&\alpha_3&\alpha_6&\alpha_1\\
+\alpha_6&\alpha_6&\alpha_3&\alpha_4&\alpha_2&\alpha_1&\alpha_5
+\end{array}
+\]
+\begin{center}\textit{图15.7：$S_3$ 的群表。}\end{center}
+
+对称群的某些真子集在复合下也可构成群。例如
+\[
+G_1=\{\alpha_1,\alpha_2\},\qquad G_2=\{\alpha_1,\alpha_5,\alpha_6\},
+\]
+两者都是置换群。它们的群表分别为
+\[
+\begin{array}{c|cc}
+\circ&\alpha_1&\alpha_2\\\hline
+\alpha_1&\alpha_1&\alpha_2\\
+\alpha_2&\alpha_2&\alpha_1
+\end{array}
+\qquad
+\begin{array}{c|ccc}
+\circ&\alpha_1&\alpha_5&\alpha_6\\\hline
+\alpha_1&\alpha_1&\alpha_5&\alpha_6\\
+\alpha_5&\alpha_5&\alpha_6&\alpha_1\\
+\alpha_6&\alpha_6&\alpha_1&\alpha_5
+\end{array}
+\]
+\begin{center}\textit{图15.8：$(G_1,\circ)$ 和 $(G_2,\circ)$ 的群表。}\end{center}
+
+再取集合 $\{1,2,3,4\}$ 上的四个置换
+\[
+\begin{aligned}
+\beta_1&=\begin{pmatrix}1&2&3&4\\1&2&3&4\end{pmatrix},
+&\beta_2&=\begin{pmatrix}1&2&3&4\\2&1&3&4\end{pmatrix},\\
+\beta_3&=\begin{pmatrix}1&2&3&4\\1&2&4&3\end{pmatrix},
+&\beta_4&=\begin{pmatrix}1&2&3&4\\2&1&4&3\end{pmatrix}.
+\end{aligned}
+\]
+集合 $G_3=\{\beta_1,\beta_2,\beta_3,\beta_4\}$ 在函数复合下构成一个阿贝尔群，其运算表为
+\[
+\begin{array}{c|cccc}
+\circ&\beta_1&\beta_2&\beta_3&\beta_4\\\hline
+\beta_1&\beta_1&\beta_2&\beta_3&\beta_4\\
+\beta_2&\beta_2&\beta_1&\beta_4&\beta_3\\
+\beta_3&\beta_3&\beta_4&\beta_1&\beta_2\\
+\beta_4&\beta_4&\beta_3&\beta_2&\beta_1
+\end{array}
+\]
+\begin{center}\textit{图15.9：群 $(G_3,\circ)$ 的群表。}\end{center}
+
+十八世纪后期，数学界一个重要问题是：任意实系数五次多项式的根，是否都能用根式及通常的算术运算表示？二次方程的求根公式早已为人熟知，而三次和四次多项式也自十六世纪以来有类似的根式解法。五次方程却有所不同。1824年，阿贝尔证明一般的实系数五次方程不能用根式求解。这还意味着每个整数 $n\ge5$ 都存在无法用根式及普通四则运算表示其根的 $n$ 次多项式。阿贝尔年仅26岁便去世，其工作在身后才得到充分重视。
+
+后来，法国数学家埃瓦里斯特·伽罗瓦（Évariste Galois）确定了五次及更高次多项式何时可以通过根式求解。伽罗瓦年仅20岁便死于决斗，他的研究也直到去世十一年后才由约瑟夫·刘维尔（Joseph Liouville）向巴黎科学院报告，并称在伽罗瓦的论文中发现了一个既严谨又深刻的解答：判断方程能否用根式求解。
+
+在理论构建中，伽罗瓦将一个多项式与其根的一些置换组成的集合 $G$ 联系起来，而且这一集合对复合运算封闭。他使用了「群」一词；此后这一名称成为抽象代数的核心术语。
+
+\subsection*{第 15.3 节习题}
+\begin{enumerate}
+\item[\textbf{15.14}] 在 $\mathbb Q-\{0,1\}$ 上定义六个置换：
+\[
+\begin{aligned}
+f_1(x)&=x,& f_2(x)&=1-x,&f_3(x)&=\frac1x,\\
+f_4(x)&=\frac{x-1}{x},&f_5(x)&=\frac1{1-x},&f_6(x)&=\frac{x}{x-1}.
+\end{aligned}
+\]
+证明 $F=\{f_1,\ldots,f_6\}$ 在复合运算下构成群。
+\item[\textbf{15.15}] 若集合 $A$ 至少有三个元素，证明对称群 $(S_A,\circ)$ 不是阿贝尔群。
+\item[\textbf{15.16}] 若存在，分别给出（a）有限阿贝尔群；（b）有限非阿贝尔群；（c）无限阿贝尔群；（d）无限非阿贝尔群的例子。
+\item[\textbf{15.17}] 找出群 $S_3$ 中所有满足 $x^2=\alpha_1$ 的元素 $x$，以及所有满足 $y^3=\alpha_1$ 的元素 $y$。
+\item[\textbf{15.18}] 考虑 $\{1,2,3,4\}$ 上的置换
+\[
+\begin{aligned}
+\gamma_1&=\begin{pmatrix}1&2&3&4\\1&2&3&4\end{pmatrix},
+&\gamma_2&=\begin{pmatrix}1&2&3&4\\2&3&4&1\end{pmatrix},\\
+\gamma_3&=\begin{pmatrix}1&2&3&4\\3&4&1&2\end{pmatrix},
+&\gamma_4&=\begin{pmatrix}1&2&3&4\\4&1&2&3\end{pmatrix}.
+\end{aligned}
+\]
+证明 $G=\{\gamma_1,\gamma_2,\gamma_3,\gamma_4\}$ 在复合运算下构成阿贝尔群。
+\item[\textbf{15.19}] 对 $A=\{1,2,3,4,5\}$，定义
+\[
+\begin{aligned}
+\beta_1&=\begin{pmatrix}1&2&3&4&5\\1&2&3&4&5\end{pmatrix},
+&\beta_2&=\begin{pmatrix}1&2&3&4&5\\2&3&1&4&5\end{pmatrix},\\
+\beta_3&=\begin{pmatrix}1&2&3&4&5\\3&1&2&4&5\end{pmatrix},
+&\beta_4&=\begin{pmatrix}1&2&3&4&5\\1&2&3&5&4\end{pmatrix},\\
+\beta_5&=\begin{pmatrix}1&2&3&4&5\\2&3&1&5&4\end{pmatrix},
+&\beta_6&=\begin{pmatrix}1&2&3&4&5\\3&1&2&5&4\end{pmatrix}.
+\end{aligned}
+\]
+证明 $G=\{\beta_1,\ldots,\beta_6\}$ 在复合运算下是 $A$ 上的一个置换群。
+\item[\textbf{15.20}] 对集合 $A$ 上的置换群 $G$，定义关系
+\[
+aRb\quad\Longleftrightarrow\quad
+\exists g\in G\text{ 使 }g(a)=b.
+\]
+（a）证明 $R$ 是 $A$ 上的等价关系，由此产生的等价类称为 $A$ 在 $G$ 作用下的\emph{轨道}。（b）求习题15.19中群 $G$ 在 $A$ 上的全部轨道。
+\end{enumerate}
+
+% --- 原分节：ch15-group-properties.tex ---
+% 原著15.4，原书414—417页，PDF物理431—434页。
+\section{群的基本性质}\label{sec:ch15-group-properties}
+现在讨论所有群共有的性质。这些结论必须由群公理 G1—G3 推出。除非另有说明，以 $e$ 表示所研究群的单位元。
+
+每个群都有一种基本性质：等式 $a\ast b=a\ast c$ 两边的 $a$ 可以约去，从而得到 $b=c$。由于群不一定满足交换律，所以必须分别讨论左消去与右消去。
+
+\noindent\textbf{定理 15.7（消去律）}\quad 任意群 $(G,\ast)$ 满足：
+（a）\emph{左消去律}：若 $a\ast b=a\ast c$，则 $b=c$；
+（b）\emph{右消去律}：若 $b\ast a=c\ast a$，则 $b=c$。
+\begin{proof}
+只证明（a）；（b）留作习题15.21。设 $s$ 是 $a$ 的逆元。对等式 $a\ast b=a\ast c$ 左侧同时施以 $s\ast$ 运算，得
+\[
+s\ast(a\ast b)=s\ast(a\ast c).
+\]
+利用结合律和 $s\ast a=e$，便得
+\[
+b=e\ast b=(s\ast a)\ast b=s\ast(a\ast b)
+=s\ast(a\ast c)=(s\ast a)\ast c=e\ast c=c.
+\]
+\end{proof}
+
+\noindent\textbf{定理 15.8}\quad 设 $(G,\ast)$ 是群，$a,b\in G$。方程 $a\ast x=b$ 与 $x\ast a=b$ 在 $G$ 中各有唯一解。
+\begin{proof}
+仅证明第一个方程。设 $s$ 为 $a$ 的逆元，令 $x=s\ast b$。于是
+\[
+a\ast x=a\ast(s\ast b)=(a\ast s)\ast b=e\ast b=b,
+\]
+所以至少有一个解。若 $x_1,x_2$ 都满足 $a\ast x=b$，则 $a\ast x_1=a\ast x_2$。由左消去律，$x_1=x_2$，故解唯一。
+\end{proof}
+
+这一定理还说明：有限群 $G$ 的运算表中，每一行、每一列都恰好包含 $G$ 的所有元素各一次。因为对给定 $a,b\in G$，方程 $a\ast x=b$ 有唯一解，故元素 $b$ 在对应于 $a$ 的那一行恰好出现一次；列的情形利用方程 $x\ast a=b$ 得出。原书图15.10用示意图说明了 $a\ast x=b$ 的意义。
+
+通常群运算也被称为「乘法」，并把 $a\ast b$ 简写为 $ab$，写 $a\ast a=a^2$。对运算为加法的群仍使用加法符号；非阿贝尔群一般不用 $+$ 表示运算。
+
+\noindent\textbf{定理 15.9}\quad 对任何群 $G$，（a）单位元唯一；（b）每个元素的逆元唯一。
+\begin{proof}
+若 $e,f$ 都是单位元，则由 $e$ 为单位元得 $ef=f$，由 $f$ 为单位元得 $ef=e$，所以 $e=f$。
+
+任取 $g\in G$，若 $s,t$ 均为 $g$ 的逆元，则
+\[
+gs=e=gt.
+\]
+由左消去律，$s=t$。
+\end{proof}
+
+因此可以明确地谈论\emph{群的单位元}和\emph{元素的逆元}，并用 $a^{-1}$ 表示 $a$ 的唯一逆元。在加法群中，单位元习惯记为 $0$，元素 $a$ 的逆元记为 $-a$。
+
+\noindent\textbf{定理 15.10}\quad 群 $G$ 的任意元素 $a$ 满足
+\[
+(a^{-1})^{-1}=a.
+\]
+\begin{proof}
+因为 $aa^{-1}=a^{-1}a=e$，所以 $a$ 正是 $a^{-1}$ 的逆元。由逆元唯一性，$(a^{-1})^{-1}=a$。
+\end{proof}
+
+\noindent\textbf{定理 15.11}\quad 群 $G$ 中任意 $a,b$ 满足
+\[
+(ab)^{-1}=b^{-1}a^{-1}.
+\]
+\begin{proof}
+要证明 $b^{-1}a^{-1}$ 是 $ab$ 的逆元，只需验证它与 $ab$ 从左右相乘均得到 $e$。首先
+\[
+(ab)(b^{-1}a^{-1})=((ab)b^{-1})a^{-1}
+=(a(bb^{-1}))a^{-1}=(ae)a^{-1}=e.
+\]
+类似地，
+\[
+(b^{-1}a^{-1})(ab)
+=b^{-1}(a^{-1}a)b=b^{-1}eb=e.
+\]
+由逆元唯一性，即得 $(ab)^{-1}=b^{-1}a^{-1}$。
+\end{proof}
+
+这说明\emph{乘积的逆元等于各因子逆元按照相反顺序相乘}。只有当群为阿贝尔群时，才可以进一步写成 $(ab)^{-1}=a^{-1}b^{-1}$。
+
+对于 $g\in G$，定义 $g^2=gg$，$g^n$（$n\ge3$）为 $n$ 个 $g$ 的乘积，$g^0=e$，$g^{-n}=(g^{-1})^n=(g^n)^{-1}$。若群为阿贝尔群，则对任意整数 $n$ 还有
+\begin{equation}\label{eq:ch15-abelian-powers}
+(gh)^n=g^nh^n.
+\end{equation}
+
+\subsection*{第 15.4 节习题}
+\begin{enumerate}
+\item[\textbf{15.21}] 证明右消去律（定理15.7（b））：若 $b\ast a=c\ast a$，则 $b=c$。
+\item[\textbf{15.22}] 证明定理15.8的第二部分：群 $(G,\ast)$ 中方程 $x\ast a=b$ 有唯一解。
+\item[\textbf{15.23}] 设 $a,b,c\in G$，其中 $(G,\ast)$ 为群。证明方程均有唯一解 $x\in G$，并确定它：
+（a）$a\ast x\ast b=c$；（b）$a\ast b\ast x=c$。
+\item[\textbf{15.24}] 设 $a,b\in G$。证明：若 $a$ 与 $b$ 可交换，则 $a^{-1}$ 与 $b^{-1}$ 也可交换。
+\item[\textbf{15.25}] 证明群 $G$ 是阿贝尔群，当且仅当对所有 $a,b\in G$ 都有 $(ab)^{-1}=a^{-1}b^{-1}$。
+\item[\textbf{15.26}] 按原书图15.11所示九个 $3\times3$ 方块，将群 $(\mathbb Z_9,+)$ 的元素以某种顺序分别列在表格顶部和左侧，使得每个 $3\times3$ 方块中都恰好出现 $\mathbb Z_9$ 的九个元素各一次。构造这样的群表。
+\end{enumerate}
+
+% --- 原分节：ch15-subgroups.tex ---
+% 第15章第15.4节其余习题15.27—15.30，15.5节及15.31—15.47。原书第418—423页。
+\subsection*{第 15.4 节习题（续）}
+\begin{enumerate}
+\item[\textbf{15.27}] 已知定理15.9说明群 $G$ 有唯一单位元 $e$。若某个 $e'\in G$ 满足对于\emph{某一个} $b\in G$ 有 $e'b=b$，则 $e'$ 一定是群 $G$ 的单位元吗？证明或举反例。
+\item[\textbf{15.28}] 设 $(G,\ast)$ 是群。证明：若所有 $g\in G$ 均满足 $g\ast g=e$，则 $G$ 是阿贝尔群。
+\item[\textbf{15.29}] 设 $(G,\ast)$ 是偶数阶有限群。证明存在 $g\in G$，使 $g\ne e$ 且 $g\ast g=e$。
+\item[\textbf{15.30}] 设 $G=\{g_1,\ldots,g_n\}$ 是阶为 $n$ 的有限阿贝尔群。若 $g=g_1g_2\cdots g_ng_1g_2\cdots g_n$，求 $g$。
+\end{enumerate}
+
+\section{子群}\label{sec:ch15-subgroups}
+以前曾见到这样一种情况：$(G,\ast)$ 是群，而 $G$ 的某个子集 $H$ 在\emph{相同的}运算下也构成群。若 $H\subseteq G$ 且 $(H,\ast)$ 也是群，就称 $H$ 是 $G$ 的一个\emph{子群}。例如
+\[
+(\mathbb Z,+)\le(\mathbb Q,+)\le(\mathbb R,+).
+\]
+图15.8中的 $G_1,G_2$ 是 $S_3$ 的子群，图15.9中的 $G_3$ 是 $S_4$ 的子群。任何群 $G$ 都有两个显然的子群：$\{e\}$ 与 $G$ 本身。当 $|G|>1$ 时它们不同。
+
+例如偶整数集 $2\mathbb Z=\{2k:k\in\mathbb Z\}$ 是加法群 $(\mathbb Z,+)$ 的子群：它对加法封闭，包含加法单位元 $0$，每个偶整数的负数仍是偶整数。结合律则自动继承自 $\mathbb Z$。实际上验证一个子集是否为子群可以更简便。
+
+\noindent\textbf{定理 15.12（子群判别法）}\quad 设 $H$ 是群 $G$ 的非空子集。则 $H$ 是 $G$ 的子群，当且仅当：
+\[
+\text{（1）}\ \forall a,b\in H,\quad ab\in H;
+\qquad
+\text{（2）}\ \forall a\in H,\quad a^{-1}\in H.
+\]
+\begin{proof}
+若 $H$ 为子群，则乘法封闭，即满足（1）。设 $f$ 为 $H$ 的单位元，$e$ 为 $G$ 的单位元。因为 $ff=f=fe$，在 $G$ 中应用左消去律得到 $f=e$。任取 $a\in H$，设 $a'$ 是 $a$ 在 $H$ 中的逆元。由于 $aa'=e=aa^{-1}$，消去 $a$ 得 $a'=a^{-1}\in H$，故（2）成立。
+
+反过来，设非空子集 $H$ 满足（1）（2）。结合律从 $G$ 继承；（1）表明乘法对 $H$ 封闭；（2）表明每个元素的逆元仍属于 $H$。由于 $H\ne\varnothing$，取 $a\in H$，则 $a^{-1}\in H$，进而 $e=aa^{-1}\in H$。这就是 $H$ 的单位元，所以 $H$ 是群，即 $G$ 的子群。
+\end{proof}
+
+\noindent\textbf{结论 15.13}\quad 令
+\[
+H=\left\{\begin{pmatrix}a&b\\c&0\end{pmatrix}:a,b,c\in\mathbb R\right\}.
+\]
+则 $(H,+)$ 是群。
+\begin{proof}
+事实上证明 $H$ 是 $(M_2(\mathbb R),+)$ 的子群即可。零矩阵属于 $H$，故 $H$ 非空。任取
+\[
+A=\begin{pmatrix}a_1&a_2\\a_3&0\end{pmatrix},
+\quad
+B=\begin{pmatrix}b_1&b_2\\b_3&0\end{pmatrix}\in H.
+\]
+则
+\[
+A+B=\begin{pmatrix}a_1+b_1&a_2+b_2\\a_3+b_3&0\end{pmatrix}\in H,
+\quad
+-A=\begin{pmatrix}-a_1&-a_2\\-a_3&0\end{pmatrix}\in H.
+\]
+由子群判别法，$H$ 是 $M_2(\mathbb R)$ 的加法子群。
+\end{proof}
+
+尽管非阿贝尔群 $G$ 不一定具有交换律，其单位元总与所有元素交换。还可能有其他元素与 $G$ 的所有元素交换。把所有这样的元素组成的集合称为 $G$ 的\emph{中心}，记作
+\[
+Z(G)=\{a\in G:ga=ag\text{ 对所有 }g\in G\}.
+\]
+当且仅当 $G$ 为阿贝尔群时 $Z(G)=G$；中心对非阿贝尔群尤其有意义。
+
+\noindent\textbf{结论 15.14}\quad 任意群 $G$ 的中心 $Z(G)$ 是 $G$ 的子群。
+\begin{proof}
+因为 $eg=ge$ 对所有 $g\in G$ 成立，故 $e\in Z(G)$，中心非空。
+
+设 $a,b\in Z(G)$，任取 $g\in G$，利用结合律与 $a,b$ 的交换性质：
+\[
+(ab)g=a(bg)=a(gb)=(ag)b=(ga)b=g(ab).
+\]
+故 $ab\in Z(G)$，说明中心对乘法封闭。
+
+再取 $a\in Z(G)$ 和 $g\in G$。因为 $a$ 与 $g^{-1}$ 交换，有 $ag^{-1}=g^{-1}a$。两边取逆元，并用定理15.11，得
+\[
+(ag^{-1})^{-1}=(g^{-1}a)^{-1}
+\quad\Longrightarrow\quad
+ga^{-1}=a^{-1}g.
+\]
+故 $a^{-1}\in Z(G)$。由子群判别法，$Z(G)$ 是子群。
+\end{proof}
+
+对于 $A=\{1,2,\ldots,n\}$（$n\ge2$）、$k\in A$，令
+\[
+G_k=\{\alpha\in S_n:\alpha(k)=k\}.
+\]
+它由所有\emph{固定}元素 $k$ 的置换组成，称为 $k$ 在 $S_n$ 中的\emph{稳定子}。
+
+\noindent\textbf{结论 15.15}\quad 对 $n\ge2$、$1\le k\le n$，稳定子 $G_k$ 是 $S_n$ 的子群。
+\begin{proof}
+恒等置换 $i_A$ 固定 $k$，所以 $G_k$ 非空。若 $\alpha,\beta\in G_k$，则
+\[
+(\alpha\circ\beta)(k)=\alpha(\beta(k))=\alpha(k)=k,
+\]
+故复合封闭。再由 $\alpha^{-1}\circ\alpha=i_A$，
+\[
+\alpha^{-1}(k)=\alpha^{-1}(\alpha(k))
+=(\alpha^{-1}\circ\alpha)(k)=k.
+\]
+因此逆元也在 $G_k$ 中，判别法给出结论。
+\end{proof}
+
+图15.8中的 $G_1$ 是 $S_3$ 中元素 $1$ 的稳定子，但其中的 $G_2$ 并不是元素 $2$ 的稳定子。
+
+在第9章中，整数的模 $n$ 同余关系可以写作 $a\equiv b\pmod n$，等价于 $a-b\in n\mathbb Z$，即存在 $h\in n\mathbb Z$ 使 $a=b+h$。这一关系可推广至任意群中的子群。
+
+\noindent\textbf{定理 15.16}\quad 若 $H$ 是群 $(G,\cdot)$ 的子群，在 $G$ 上定义关系
+\[
+aRb\iff \exists h\in H,\ a=bh,
+\]
+则 $R$ 是等价关系。
+\begin{proof}
+\emph{自反性：}对任意 $a\in G$，因为 $e\in H$ 且 $a=ae$，故 $aRa$。
+
+\emph{对称性：}若 $aRb$，则 $a=bh$（$h\in H$）。由于 $h^{-1}\in H$，
+\[
+b=ah^{-1},
+\]
+故 $bRa$。
+
+\emph{传递性：}若 $aRb$ 与 $bRc$，可写成 $a=bh_1$、$b=ch_2$，其中 $h_1,h_2\in H$。于是
+\[
+a=bh_1=(ch_2)h_1=c(h_2h_1).
+\]
+由子群封闭性，$h_2h_1\in H$，故 $aRc$。
+\end{proof}
+
+由此定义的元素 $g$ 的等价类为
+\[
+[g]=\{x\in G:xRg\}=\{gh:h\in H\},
+\]
+记作 $gH$，称为 $H$ 在 $G$ 中的一个\emph{左陪集}。不同左陪集组成 $G$ 的一个划分。
+
+左陪集与 $H$ 具有相同的基数。定义
+\[
+\varphi:H\to gH,\qquad \varphi(h)=gh.
+\]
+如果 $\varphi(h_1)=\varphi(h_2)$，则 $gh_1=gh_2$，由左消去律 $h_1=h_2$，故它为单射。对任意 $gh\in gH$，都有 $\varphi(h)=gh$，故它也是满射。因此 $\varphi$ 为双射，$|gH|=|H|$。这一观察立即导出群论的基本定理。
+
+\noindent\textbf{定理 15.17（拉格朗日定理）}\quad 若 $H$ 是阶为 $m$ 的子群，而有限群 $G$ 的阶为 $n$，则
+\[
+m\mid n.
+\]
+\begin{proof}
+不同左陪集将 $G$ 划分，且每个陪集都含有恰好 $m$ 个元素。若左陪集共有 $k$ 个，则
+\[
+n=|G|=km.
+\]
+因此 $m\mid n$。
+\end{proof}
+
+原著指出，拉格朗日定理可追溯到约瑟夫·路易·拉格朗日1770—1771年对高次代数方程的研究，当时「群论」这个学科尚未出现，但后来这一结论普遍以他的名字命名。
+
+例如在乘法群 $\mathbb Z_7^\ast=\{[1],\ldots,[6]\}$ 中，$H=\{[1],[6]\}$ 为二阶子群，它的三个不同左陪集为
+\[
+[1]H=H,\qquad
+[2]H=\{[2],[5]\},\qquad
+[3]H=\{[3],[4]\}.
+\]
+
+\subsection*{第 15.5 节习题}
+\begin{enumerate}
+\item[\textbf{15.31}] 对整数 $n\ge2$，证明倍数集 $n\mathbb Z=\{nk:k\in\mathbb Z\}$ 是 $(\mathbb Z,+)$ 的子群。
+\item[\textbf{15.32}] 判断下列集合是否为所给群的子群：
+（a）$(\mathbb Z,+)$ 中的 $\mathbb N$；
+（b）$(\mathbb Z_7,+)$ 中的 $\{[0],[2],[4]\}$；
+（c）$(\mathbb Z_7^\ast,\cdot)$ 中的 $\{[1],[2],[4]\}$；
+（d）$(\mathbb Q^\ast,\cdot)$ 中的 $\{2^n:n\in\mathbb Z\}$。
+\item[\textbf{15.33}] 设 $H,K$ 都是 $G$ 的子群。判断并证明或反驳：
+（a）$H\cap K$ 是 $G$ 的子群；（b）$H\cup K$ 是 $G$ 的子群。
+\item[\textbf{15.34}] 对 $M_2^\ast(\mathbb R)$ 的以下子集 $H$，判断是否为矩阵乘法子群，并给出证明或反例：
+（a）
+$\left\{\begin{pmatrix}a&b\\c&0\end{pmatrix}:a,b,c\in\mathbb R,\ bc\ne0\right\}$；
+（b）
+$\left\{\begin{pmatrix}a&b\\0&c\end{pmatrix}:a,b,c\in\mathbb R,\ ac\ne0\right\}$。
+\item[\textbf{15.35}] 设
+\[
+H=\{a+b\sqrt3:a,b\in\mathbb Q,\ (a,b)\ne(0,0)\}.
+\]
+证明 $H$ 是 $(\mathbb R^\ast,\cdot)$ 的子群。
+\item[\textbf{15.36}] 对 $n\in\mathbb N$，取非空子集 $T\subseteq\{1,2,\ldots,n\}$，定义
+\[
+G_T=\{\alpha\in S_n:\alpha(t)=t\text{ 对每个 }t\in T\}.
+\]
+证明 $G_T$ 是 $(S_n,\circ)$ 的子群。
+\item[\textbf{15.37}] 令
+\[
+H=\{A\in M_2^\ast(\mathbb R):\det A=1\text{ 或 }\det A=-1\}.
+\]
+证明 $H$ 是 $M_2^\ast(\mathbb R)$ 的乘法子群。
+\item[\textbf{15.38}] 设 $G$ 为阿贝尔群，$H=\{a^2:a\in G\}$。证明 $H$ 是 $G$ 的子群。
+\item[\textbf{15.39}] 设 $G$ 为阿贝尔群，$H=\{a\in G:a^2=e\}$。证明 $H$ 是 $G$ 的子群。
+\item[\textbf{15.40}] 若群 $G$ 的阶为素数 $p$，求它的全部子群。
+\item[\textbf{15.41}] 证明或否定：存在一个阶为 $372$ 的群，它有一个阶为 $22$ 的子群。
+\item[\textbf{15.42}] 证明：群 $G$ 的非空子集 $H$ 是子群，当且仅当对所有 $a,b\in H$，有 $ab^{-1}\in H$。
+\item[\textbf{15.43}] （a）设 $(G,\ast)$ 为有限群，证明：若非空子集 $H\subseteq G$ 对 $\ast$ 封闭，则 $H$ 是子群。（b）说明若 $G$ 为无限群，（a）结论不成立。
+\item[\textbf{15.44}] 设 $B$ 是非空集合 $A$ 的非空子集，且
+\[
+S=\{f\in S_A:f(B)=B\},\qquad
+T=\{f\in S_A:f(b)=b\text{ 对每个 }b\in B\}.
+\]
+（a）证明 $(S,\circ)$ 是 $(S_A,\circ)$ 的子群；（b）证明 $(T,\circ)$ 是 $(S,\circ)$ 的子群。
+\item[\textbf{15.45}] 设 $|G|=48$。若子群 $H$ 在 $G$ 中恰有六个不同左陪集，求 $|H|$。
+\item[\textbf{15.46}] 在 $(S_3,\circ)$ 中，设
+\[
+H=\{\alpha_1,\alpha_2\},\quad
+\alpha_1=\begin{pmatrix}1&2&3\\1&2&3\end{pmatrix},\quad
+\alpha_2=\begin{pmatrix}1&2&3\\1&3&2\end{pmatrix}.
+\]
+求 $H$ 在 $S_3$ 中的全部不同左陪集。
+\item[\textbf{15.47}] 设 $H$ 是群 $G$ 的子群，$gH$ 是与 $H$ 不同的左陪集。证明或否定：$g^2\in gH$。
+\end{enumerate}
+
+% --- 原分节：ch15-isomorphisms.tex ---
+% 原著第15.6节，原书423—428页，PDF物理440—445页
+\section{同构群}\label{sec:ch15-group-isomorphisms}
+如果要求举出两个三阶群，可以先给出 $(\mathbb Z_3,+)$，再考虑集合 $G=\{a,b,c\}$ 与 $H=\{x,y,z\}$，分别配以运算 $\ast$ 与 $\circ$。假设 $a$ 与 $x$ 分别为两个群的单位元。由于群表的每一行、每一列都必须恰好出现群中各元素一次，两个群的运算表只能是
+\[
+\begin{array}{c|ccc}
+\ast&a&b&c\\\hline
+a&a&b&c\\
+b&b&c&a\\
+c&c&a&b
+\end{array}
+\qquad
+\begin{array}{c|ccc}
+\circ&x&y&z\\\hline
+x&x&y&z\\
+y&y&z&x\\
+z&z&x&y
+\end{array}
+\]
+（这对应原书图15.12—15.13的部分群表及完整群表。）两表均符合结合律，也都给出了阿贝尔群。
+
+但这真的是两个本质不同的群吗？若把 $G$ 中的 $a,b,c$ 依次替换成 $H$ 中的 $x,y,z$，两张群表完全一致。重要的并不只是元素之间有对应，而且对应还保持运算，例如 $b\ast c=a$ 对应 $y\circ z=x$。若把 $H$ 的元素换成 $x,z,y$ 的顺序，仍可在相应的重新排列下得到同样结构（原书图15.14）。这种本质相同的群称为\emph{同构群}。
+
+\noindent\textbf{定义（群同构）}\quad 两个群 $(G,\ast)$ 与 $(H,\circ)$ 称为\emph{同构}，如果存在双射 $\varphi:G\to H$，对任意 $a,b\in G$ 均满足
+\begin{equation}\label{eq:ch15-isomorphism}
+\varphi(a\ast b)=\varphi(a)\circ\varphi(b).
+\end{equation}
+满足式~\eqref{eq:ch15-isomorphism} 的函数称为\emph{保持运算的函数}；若它又是双射，则称为一个\emph{同构映射}。群 $G,H$ 同构通常记为 $G\cong H$。同构映射具有逆函数 $\varphi^{-1}:H\to G$，而该逆函数也是同构映射（见习题15.51）。
+
+同构映射还必须把单位元送到单位元、把逆元送到逆元。
+
+\noindent\textbf{定理 15.18}\quad 设 $(G,\ast)$、$(H,\circ)$ 为同构群，其单位元分别为 $e,f$。若 $\varphi:G\to H$ 是同构映射，则
+\[
+\text{（a）}\quad\varphi(e)=f;\qquad
+\text{（b）}\quad\varphi(g^{-1})=(\varphi(g))^{-1}\quad(g\in G).
+\]
+\begin{proof}
+（a）任取 $h\in H$。由于 $\varphi$ 满射，存在 $g\in G$ 使 $\varphi(g)=h$。由 $e\ast g=g\ast e=g$ 与保持运算性质，
+\[
+\varphi(e)\circ h
+=\varphi(e\ast g)=\varphi(g)
+=\varphi(g\ast e)=h\circ\varphi(e).
+\]
+因此 $\varphi(e)$ 是 $H$ 的单位元，由唯一性 $\varphi(e)=f$。
+
+（b）任取 $g\in G$。由 $g\ast g^{-1}=g^{-1}\ast g=e$，
+\[
+\varphi(g)\circ\varphi(g^{-1})
+=\varphi(g\ast g^{-1})=\varphi(e)=f,
+\]
+同理 $\varphi(g^{-1})\circ\varphi(g)=f$。故 $\varphi(g^{-1})$ 为 $\varphi(g)$ 的逆元；由逆元唯一性，结论成立。
+\end{proof}
+
+同构映射是双射，所以同构群具有相同基数。但反过来，阶相同的群未必同构。例如 $(\mathbb Z_4,+)$ 与下表给出的四阶阿贝尔群 $G=\{e,a,b,c\}$：
+\[
+\begin{array}{c|cccc}
+\cdot&e&a&b&c\\\hline
+e&e&a&b&c\\
+a&a&e&c&b\\
+b&b&c&e&a\\
+c&c&b&a&e
+\end{array}
+\]
+\begin{center}\textit{图15.15：两个不同构的四阶群。}\end{center}
+在 $G$ 中，每个元素 $x$ 都满足 $x^2=e$，而 $\mathbb Z_4$ 中 $[1]+[1]=[2]\ne[0]$。若存在同构 $\varphi:\mathbb Z_4\to G$，由 $\varphi([0])=e$，设 $\varphi([1])=x$，则
+\[
+\varphi([2])=\varphi([1]+[1])=x^2=e=\varphi([0]),
+\]
+与单射性矛盾。原著指出，所有四阶群都与这两个群之一同构。因此群的阶并不足以决定同构类型。
+
+第11章已经看到 $|\mathbb Z|=|\mathbb Q|$，但加法群并不同构。
+
+\noindent\textbf{结论 15.19}\quad $(\mathbb Z,+)$ 与 $(\mathbb Q,+)$ 不同构。
+\begin{proof}
+反设存在同构 $\varphi:\mathbb Z\to\mathbb Q$。令 $\varphi(1)=a$。因 $\varphi(0)=0$ 且 $\varphi$ 单射，$a\ne0$。于是非零有理数 $a/2$ 在满射 $\varphi$ 的像中，故存在非零整数 $n$ 使 $\varphi(n)=a/2$。由保持加法，
+\[
+\varphi(2n)=\varphi(n+n)=\varphi(n)+\varphi(n)=a=\varphi(1).
+\]
+由于 $\varphi$ 是单射，得到 $2n=1$，即 $n=1/2\notin\mathbb Z$，矛盾。
+\end{proof}
+
+另一方面，偶整数的加法群是整数加法群的真子群，却与整数加法群同构。
+
+\noindent\textbf{结论 15.20}\quad $(2\mathbb Z,+)$ 与 $(\mathbb Z,+)$ 同构。
+\begin{proof}
+定义 $\varphi:\mathbb Z\to2\mathbb Z$ 为 $\varphi(n)=2n$。若 $\varphi(a)=\varphi(b)$，则 $2a=2b$，故 $a=b$，所以单射。任取偶整数 $m=2k$，有 $\varphi(k)=m$，所以满射。最后
+\[
+\varphi(a+b)=2(a+b)=2a+2b=\varphi(a)+\varphi(b),
+\]
+说明保持运算，故为同构。
+\end{proof}
+
+每个群 $G$ 显然与自身同构，因为恒等函数 $i_G:G\to G$ 本身就是同构映射。但群上的其他置换也可能是同构映射。
+
+\noindent\textbf{结论 15.21}\quad 设 $G$ 是群，$g\in G$。定义
+\[
+\varphi:G\to G,\qquad \varphi(a)=gag^{-1}.
+\]
+则 $\varphi$ 是同构映射。
+\begin{proof}
+若 $\varphi(a)=\varphi(b)$，则 $gag^{-1}=gbg^{-1}$。先在左侧消去 $g$，再在右侧消去 $g^{-1}$，得 $a=b$，所以单射。
+
+对任意 $c\in G$，取 $a=g^{-1}cg$，则
+\[
+\varphi(a)=g(g^{-1}cg)g^{-1}=(gg^{-1})c(gg^{-1})=c,
+\]
+故满射。
+
+任取 $a,b\in G$，
+\[
+\varphi(ab)=g(ab)g^{-1}
+=(gag^{-1})(gbg^{-1})
+=\varphi(a)\varphi(b).
+\]
+所以该双射保持运算，确为同构。
+\end{proof}
+
+\subsection*{第 15.6 节习题}
+\begin{enumerate}
+\item[\textbf{15.48}] 令
+\[
+H=\left\{\begin{pmatrix}1&n\\0&1\end{pmatrix}:n\in\mathbb Z\right\}.
+\]
+（a）证明 $H$ 是 $(M_2^\ast(\mathbb R),\cdot)$ 的子群。（b）证明从 $(\mathbb Z,+)$ 到 $(H,\cdot)$ 的函数 $f(n)=\begin{pmatrix}1&n\\0&1\end{pmatrix}$ 是同构映射。（c）从（a）（b）提出并回答一个相关问题。
+\item[\textbf{15.49}] 判断以下从第一个群到第二个群的函数 $\varphi$ 是否为同构：
+（a）$\varphi:(\mathbb Z,+)\to(\mathbb Z,+)$，$\varphi(n)=2n$；
+（b）$\varphi:(\mathbb Z,+)\to(\mathbb Z,+)$，$\varphi(n)=n+1$；
+（c）$\varphi:(\mathbb R,+)\to(\mathbb R^+,\cdot)$，$\varphi(r)=2^r$；
+（d）$\varphi:(M_2^\ast(\mathbb R),\cdot)\to(\mathbb R^\ast,\cdot)$，$\varphi(A)=\det A$。
+\item[\textbf{15.50}] 群 $(\mathbb R^+,\cdot)$ 与自身当然同构。判断函数 $\varphi:\mathbb R^+\to\mathbb R^+$，$\varphi(r)=r^2$ 是否也是同构。
+\item[\textbf{15.51}] 设 $(G,\ast)$、$(H,\circ)$ 是两个群。证明若 $\varphi:G\to H$ 为同构映射，则逆函数 $\varphi^{-1}:H\to G$ 也是同构映射。
+\item[\textbf{15.52}] 设 $G,H,K$ 是三个群。证明若 $\varphi_1:G\to H$、$\varphi_2:H\to K$ 均为同构映射，则其复合 $\varphi_2\circ\varphi_1:G\to K$ 也是同构映射。
+\item[\textbf{15.53}] 设 $(G,\ast)$ 为群，在 $G$ 上定义 $a\circ b=b\ast a$。（a）证明 $(G,\circ)$ 是群。（b）证明 $(G,\ast)$ 与 $(G,\circ)$ 同构。提示：考虑 $\varphi(g)=g^{-1}$。
+\item[\textbf{15.54}] 解释为什么 $(\mathbb Q,+)$ 与 $(\mathbb R,+)$ 不同构。
+\item[\textbf{15.55}] 例15.4证明：整数集上的运算 $a\ast b=a+b-1$ 使 $(\mathbb Z,\ast)$ 成为阿贝尔群。证明它与 $(\mathbb Z,+)$ 同构。
+\item[\textbf{15.56}] （a）设 $G,H$ 是同构群，证明若 $G$ 是阿贝尔群，则 $H$ 也是阿贝尔群。（b）证明 $(\mathbb Z_6,+)$ 与 $(S_3,\circ)$ 不同构。
+\item[\textbf{15.57}] 令 $B=\{1/n:n\in\mathbb Z-\{0\}\}$，$A=\mathbb R-B$。（a）对每个 $n\in\mathbb Z$，证明由
+\[
+f_n(x)=\frac{x}{1+nx}
+\]
+定义的 $f_n:A\to A$ 是双射。（b）令 $P=\{f_n:n\in\mathbb Z\}$，证明 $(P,\circ)$ 是 $A$ 上的一个置换群。（c）证明 $(\mathbb Z,+)$ 与 $(P,\circ)$ 同构。
+\item[\textbf{15.58}] 设 $(G,\circ)$ 与 $(H,\ast)$ 是单位元分别为 $e,e'$ 的群，函数 $f:G\to H$ 满足对所有 $a,b\in G$，
+$f(a\circ b)=f(a)\ast f(b)$。
+（a）令 $M=\operatorname{range}(f)$，证明 $(M,\ast)$ 是 $(H,\ast)$ 的子群；
+（b）令 $K=\{a\in G:f(a)=e'\}$，证明 $(K,\circ)$ 是 $(G,\circ)$ 的子群。
+\item[\textbf{15.59}] 设
+\[
+A=\left\{\frac mn:m,n\text{ 均为奇整数},\ \gcd(m,n)=1,\ n\ge1\right\}.
+\]
+对每个 $a\in A$，定义 $f_a:\mathbb R^\ast\to\mathbb R^\ast$，$f_a(x)=x^a$。
+（a）证明 $(A,\cdot)$ 是 $(\mathbb Q^\ast,\cdot)$ 的子群，乘积须约为最简分数；
+（b）证明每个 $f_a$ 都是 $\mathbb R^\ast$ 上的置换；
+（c）令 $F=\{f_a:a\in A\}$，证明 $(F,\circ)$ 是 $(S_{\mathbb R^\ast},\circ)$ 的子群；
+（d）证明 $(A,\cdot)$ 与 $(F,\circ)$ 同构。
+\end{enumerate}
+
+% --- 原分节：ch15-supplemental-exercises.tex ---
+% 原著第15章补充习题15.60—15.74，原书428—429页，PDF物理445—446页
+\section*{第 15 章补充习题}\addcontentsline{toc}{section}{第 15 章补充习题}
+\begin{enumerate}
+\item[\textbf{15.60}] 设 $(G,\ast)$ 是群。如果 $g\in G$ 满足 $g\ast g=g$，则称 $g$ 为运算 $\ast$ 的一个\emph{幂等元}。证明 $G$ 中恰好存在一个幂等元。
+\item[\textbf{15.61}] 设 $G$ 为群，$a\in G$。称
+\[
+Z(a)=\{g\in G:ga=ag\}
+\]
+为 $a$ 的\emph{中心化子}。证明 $Z(a)$ 是 $G$ 的子群。
+\item[\textbf{15.62}] 设 $a,b$ 为非零整数，令
+\[
+H=\{am+bn:m,n\in\mathbb Z\}
+\]
+为 $a,b$ 的所有整数线性组合构成的集合。
+（a）证明 $H$ 是 $(\mathbb Z,+)$ 的子群；
+（b）若 $d=\gcd(a,b)$，证明 $H=d\mathbb Z$。
+\item[\textbf{15.63}] 在 $\mathbb R-\{1\}$ 上定义 $a\ast b=a+b-ab$。
+（a）证明 $(\mathbb R-\{1\},\ast)$ 是阿贝尔群；
+（b）证明它与 $(\mathbb R^\ast,\cdot)$ 同构。
+\item[\textbf{15.64}] 设群 $G$ 的阶为 $pq$，其中 $p,q$ 是不同素数。子群的阶可能有哪些？
+\item[\textbf{15.65}] 设 $H$ 是 $(\mathbb Z,+)$ 的一个至少含两个元素的子群，$m$ 是 $H$ 中最小的正整数。证明
+\[
+H=m\mathbb Z.
+\]
+提示：使用带余除法。
+\item[\textbf{15.66}] 评析以下命题所给的证明。
+
+\noindent\textbf{命题}\quad 不存在一个群，其中恰好有两个不同元素不能与群中的所有元素交换。
+
+\noindent\textbf{所给证明}\quad 反设有一个群 $G$，恰好有两个不同元素 $x,y$ 不能与某些元素交换，特别地令 $xy\ne yx$。因为 $x,y$ 是仅有的两个不与所有元素交换的元素，$x^{-1}$ 与 $y$ 可交换，即 $x^{-1}y=yx^{-1}$。对等式左右两边同时在左侧和右侧乘以 $x$，得
+\[
+x(x^{-1}y)x=x(yx^{-1})x.
+\]
+化简得 $yx=xy$，与假设矛盾。
+\item[\textbf{15.67}] 阶为 $n\ge2$ 的群 $G$ 含子群 $H$。在 $G$ 对 $H$ 的左陪集划分中，不同左陪集的数目恰好等于 $H$ 的阶。若每个左陪集有 $p$ 个元素，其中 $p$ 为素数，求 $n$。
+\item[\textbf{15.68}] 评析以下命题所给的证明。
+
+\noindent\textbf{命题}\quad 不存在一个阿贝尔群恰好含有三个满足 $x^2=e$ 的不同元素 $x$。
+
+\noindent\textbf{所给证明}\quad 反设阿贝尔群 $G$ 中恰有三个不同元素的平方等于单位元 $e$。当然 $e^2=e$，所以另外两个是非单位元 $a,b$，满足 $a^2=b^2=e$。由交换律，
+\[
+(ab)^2=a^2b^2=ee=e.
+\]
+因此 $ab=a$、$ab=b$ 或 $ab=e$，分别意味着 $b=e$、$a=e$ 或 $a=b$，均矛盾。
+\item[\textbf{15.69}] 对任意奇整数 $k\ge3$，是否都不存在一个阿贝尔群，其中恰好有 $k$ 个满足 $x^2=e$ 的元素？证明或给出反例。
+\item[\textbf{15.70}] 对函数 $f:\mathbb N\to\mathbb N$，令 $f^1=f$、$f^2=f\circ f$；对 $k\ge2$，递归定义 $f^k=f\circ f^{k-1}$。因此每个 $n\in\mathbb N$ 都有 $f^n:\mathbb N\to\mathbb N$。举出两个置换 $f,g\in S_{\mathbb N}$，使 $f^2=g^2=i_{\mathbb N}$，但对所有 $m\in\mathbb N$，$(f\circ g)^m\ne i_{\mathbb N}$。
+\item[\textbf{15.71}] 六阶非阿贝尔群 $S_3$（见图15.7）只有一个元素与所有元素交换，即恒等置换 $\alpha_1$。证明：不存在这样的群 $G$，它恰好只有一个元素不能与群中至少一个元素交换。
+\item[\textbf{15.72}] 第15.6节提到恰有两个互不同构的四阶群。证明：恰有一个四阶群（同构意义下）含四个自逆元素，也恰有一个四阶群只含两个自逆元素。
+\item[\textbf{15.73}] 在群 $G$ 中，定义关系
+\[
+aRb\iff\exists g\in G,\ b=gag^{-1}.
+\]
+证明 $R$ 是等价关系。
+\item[\textbf{15.74}] （a）证明：若 $g$ 是具有单位元 $e$ 的有限群 $G$ 的元素，则存在 $n\in\mathbb N$ 使 $g^n=e$。
+（b）设 $(G,\cdot)$ 是有限或无限阿贝尔群，单位元为 $e$。证明
+\[
+H=\{g\in G:\text{对某个 }n\in\mathbb N,\ g^n=e\}
+\]
+是 $G$ 的子群。
+\end{enumerate}
+
+原著第15章配套资料链接：\url{https://goo.gl/Zz65k4}。
+

@@ -1,0 +1,387 @@
+% Lossless archive. Each source is preserved exactly with its Git blob SHA-1 and UTF-8 byte length.
+% Do not edit inside ARCHIVED SOURCE blocks without updating and reviewing the provenance manifest.
+% === BEGIN ARCHIVED SOURCE app_helfgott.tex SHA 4b53d91d7e95095d00c2edc49f1e524eda5ef45c BYTES 8518 ===
+\section{Helfgott 三元哥德巴赫猜想证明概要——Olivier Ramaré}
+
+2014 年，Harald Helfgott 发表了一篇预印本，其中包含了一个证明：每个严格大于 $5$ 的奇数都是三个素数之和。该证明尚待验证，但很可能是正确的。这一证明如今还留有一定余量，这一事实正指向其正确性。本附录的目的就是勾画这一证明，并试图突出其主要论证。关于这一结果的最新逼近，我们应提到：Ming-Chit Liu 与 Tianze Wang 在 2002 年的 [35] 中证明了每个大于 $\exp(3100)$ 的奇数确实都是三个素数之和；而 Terence Tao 在 2014 年的 [60] 中证明了每个大于 $5$ 的奇数都是至多五个素数之和。
+
+我们尽量贴近 Helfgott 证明的记号，以帮助读者跟进，但我们对某些表达式与参数作了简化。所考察的证明遵循 Hardy 与 Littlewood [19] 以及 Vinogradov [66] 所开辟的道路，并在 $N \geq 10^{27}$ 时考虑量
+\begin{equation}
+R_3(N) = \sum_{p_1 + p_2 + p_3 = N} \eta_+\!\left(\frac{p_1}{x}\right)\log p_1\,\eta_+\!\left(\frac{p_2}{x}\right)\log p_2\,\eta^*\!\left(\frac{p_3}{x}\right)\log p_3, \tag{4.1}
+\end{equation}
+其中 $x$ 是一个接近 $N/2$ 的尺度参数，$\eta_+$ 与 $\eta^*$ 是两个 $C^\infty$ 非负光滑函数，其形式经过选择以优化估计。粗略地说，$\eta_+(t)$ 接近
+\[
+t^3\max(0, 2 - t)^3 e^{-(t^2 + 1)/2},
+\]
+且被 $1.08$ 从上界住；而 $\eta^*(t)$ 也含有 $e^{-t^2/2}$ 的部分，但更为复杂，并被 $1.42$ 从上界住。下面是主要定理。
+
+\makeatletter\renewcommand{\thetcb@cnt@theorem}{4.1.1}\makeatother
+\begin{theorem}
+\label{thm:4.1.1}
+若 $N$ 为奇数且大于 $10^{27}$，则
+\[
+R_3(N) \geq \frac{N^2}{5000}.
+\]
+\end{theorem}
+\makeatletter\renewcommand{\thetcb@cnt@theorem}{\thechapter.\arabic{tcb@cnt@theorem}}\makeatother
+
+由上述定理我们推知，每个大于等于 $10^{27}$ 的奇数都是三个素数之和。Harald Helfgott 与 David Platt 在 [25] 中运行的计算表明，区间
+\[
+[7,\ 8.875 \cdot 10^{30}]
+\]
+内的每个奇数都是三个奇素数之和，从而完成了证明。Habiba Kadiri 与 Alyssa Lumley 关于包含素数的显式短区间的论文 [31] 也可导出同样的结果。
+
+定理\ref{thm:4.1.1} 的论证基线，是读者将在 [64, 第 4 章] 以及本书（本书正奉献于该定理的逐步证明）中看到的 Vinogradov 证明。对任意函数 $\eta$，我们引入三角多项式
+\[
+S_\eta(\alpha, x) = \sum_{p \geq 3} \eta\!\left(\frac{p}{x}\right)\log p\,e(\alpha p),
+\]
+并使用一个容易验证的恒等式
+\begin{equation}
+R_3(N) = \int_0^1 S_{\eta_+}(x, \alpha)^2 S_{\eta^*}(x, \alpha)\,e(-N\alpha)\,\dd\alpha. \tag{4.2}\label{eq:ap:2}
+\end{equation}
+
+对正整数 $q$，我们定义 $\mathbb{R}/\mathbb{Z}$ 的如下子集：
+\begin{align*}
+N_{q,\delta,r} = \bigcup_{\substack{1 \leq a \leq q\\ (a, q) = 1}} \left[\frac{a}{q} - \frac{\delta r}{2qx},\ \frac{a}{q} + \frac{\delta r}{2qx}\right]. \tag{4.3}
+\end{align*}
+我们取 $r_0 = 150\,000$ 以及 $Q = (3/4)x^{2/3}$。我们将区间 $[0, 1]$ 分成三个子集。
+
+\textbf{大弧。} 当
+\[
+\alpha \in \bigcup_{q \leq r_0} N_{q, 8, r_0}
+\]
+时，\eqref{eq:ap:2} 中 $S_\eta(\alpha, x)$ 的值由模 $q$ 的等差数列中素数的分布所控制。从显式角度看，并由于 [57] 与 [39]，我们知道获取这一信息的清晰路径在于验证一个部分 Riemann 假设，即证明附着于模 $q$ 的 Dirichlet 特征的 $L$-函数在集合
+\[
+\{1/2 < \beta < 1,\ |\gamma| \leq T_q\}
+\]
+内没有零点 $\rho = \beta + i\gamma$，其中 $T_q$ 为某个固定值。这类计算极为复杂；直到最近，我们也只能粗略地使用 $q \leq 60$ 与 $T_q = 10\,000$。David Platt 在 [45] 中的新算法改变了一切，如今我们可以使用高达 $300\,000$ 的 $q$ 值，并取
+\[
+T_q = \frac{10^8}{q}.
+\]
+Helfgott 不再按照 $p$ 模 $q$ 的剩余类来分解和
+\[
+S_\eta\!\left(\frac{a}{q} + u,\ x\right) = \sum_p \eta\!\left(\frac{p}{x}\right)e(pu)\,e\!\left(\frac{ap}{q}\right),
+\]
+而是回到最初的方法，把限制于乘法群 $(\mathbb{Z}/q\mathbb{Z})^*$ 上的加法特征 $n \mapsto e(an/q)$ 用 Dirichlet 特征表示出来，并使用一个显式公式。这也意味着要控制所用高斯光滑函数的 Mellin 变换，他为此投入了大量精力并取得了成功。以这种方式提取出一个大小为 $x^2$ 量级的主项。
+
+\textbf{小弧。} 我们现在给出其中一个主要步骤的核心。
+
+\makeatletter\renewcommand{\thetcb@cnt@lemma}{4.1.2}\makeatother
+\begin{lemma}
+\label{lem:4.1.2}
+若
+\[
+\alpha = \frac{a}{q} + \frac{\tau}{qQ}, \qquad |\tau| \leq 1,
+\]
+并令 $\delta^* = 2 + |\tau x|$。则对 $q \leq x^{1/3}$，有
+\[
+S_{\eta^*}(\alpha, x) \ll \frac{x\log(\delta^* q)}{\sqrt{\delta^*\,\varphi(q)}}.
+\]
+对 $x^{1/3} \leq q \leq Q$，有
+\[
+S_{\eta^*}(\alpha, x) \ll x^{5/6}(\log x)^{3/2}.
+\]
+\end{lemma}
+\makeatletter\renewcommand{\thetcb@cnt@lemma}{\thechapter.\arabic{tcb@cnt@lemma}}\makeatother
+
+隐含常数都很小。第二部分相当经典，但第一部分包含两个本质的新意：当 $\tau$ 很小时，该上界随着 $q \to \infty$ 趋于零，且不受诸如 $\log x$ 这样的乘性因子所“污染”，而常数仍保持很小。这是首次同时保有两个性质，参见例如 [8] 与 [49]。此外，当 $\tau$ 很大时还会得到额外的节省，而早期的处理都把这一因子当作 $\tau = 0$ 情形的扰动来处理，因而在 $\tau$ 增大时反而变差。我们仅指出，该方法使用了 [63] 的双线性形式，其中当 $q$ 较小时取 $UV = x/\sqrt{q}$。这一引理还需要形如
+\[
+\sum_{n \leq x} \left(\sum_{\substack{d \mid n\\ \mu(d) \neq 0\\ d \leq z}} 1\right)^2 \ll x
+\]
+的估计，其中 $z$ 是 $x$ 的某个幂次。在常数未指定时，这归功于 [11]。Helfgott 所采用的处理依赖于 [51]，而后者又依赖于 [1] 与 [50]。
+
+对 \eqref{eq:ap:2} 的相应处理遵循 [66] 中已有的论证：
+\begin{equation}
+\int_{\alpha \in \mathfrak{m}} S_{\eta_+}(x, \alpha)^2 S_{\eta^*}(x, \alpha)\,e(-N\alpha)\,\dd\alpha \ll \int_0^1 |S_{\eta_+}(x, \alpha)|^2\,\dd\alpha \cdot \max_{\alpha \in \mathfrak{m}} |S_{\eta^*}(x, \alpha)| \ll x^2\log x \cdot \max_{\alpha \in \mathfrak{m}} \frac{|S_{\eta^*}(x, \alpha)|}{x}, \tag{4.4}\label{eq:ap:4}
+\end{equation}
+其中 $\mathfrak{m}$ 是我们称之为小弧的子集。若取 $\mathfrak{m}$ 为大弧的补集，我们只能保证
+\[
+\max_{\alpha \in \mathfrak{m}} \frac{|S_{\eta^*}(x, \alpha)|}{x}
+\]
+小于某个常数，却无法收回 $\log x$ 的损失。Tao 在 [60] 中利用了 [35] 的结论，从而可以假设 $\log x \leq 3100$。这里的界太大了。Helfgott 引入了圆上另一个子集：中间弧。
+
+\textbf{中间弧。} 中间弧的关键是一个如下形式的引理。
+
+\makeatletter\renewcommand{\thetcb@cnt@lemma}{4.2.1}\makeatother
+\begin{lemma}
+\label{lem:4.2.1}
+设 $(\phi_n)$ 是 $\ell^1 \cap \ell^2$ 中的一个序列，且当 $n$ 含有一个不超过 $\sqrt{x}$ 的素因子时 $\phi_n = 0$。设 $Q_0 \geq 10^5$ 满足
+\[
+Q_0 \leq \frac{Q}{20000}, \qquad Q = \frac{\sqrt{x}}{4},
+\]
+且 $Q_0 \leq Q^{3/5}$。则
+\[
+\sum_{q \leq Q_0} \int_{N_{q, 8, Q_0}} \left|\sum_{n \geq 1} \phi_n e(n\alpha)\right|^2 \dd\alpha \leq \frac{\log Q_0 + 1.36}{\log Q + 1.33} \sum_n |\phi_n|^2.
+\]
+\end{lemma}
+\makeatletter\renewcommand{\thetcb@cnt@lemma}{\thechapter.\arabic{tcb@cnt@lemma}}\makeatother
+
+这本质上是 [52, 定理 5] 或更准确地 [48, 定理\ref{thm:5.3}] 的圆法版本。与 \eqref{eq:ap:4} 一样，在我们的情形中范数 $\sum_n |\phi_n|^2$ 的大小为 $x\log x$，可能损失一个 $\log x$，但它被 $1/\log Q$ 所收回。应用分部求和法并利用引理\ref{lem:4.1.2}，我们得到
+\[
+\int_{\alpha \in \mathfrak{m}'} S_{\eta_+}(x, \alpha)^2 S_{\eta^*}(x, \alpha)\,e(-N\alpha)\,\dd\alpha \ll x \cdot \max_{\alpha \in \mathfrak{m}'} \frac{(\log q)\,|S_{\eta^*}(x, \alpha)|}{x},
+\]
+其中
+\[
+\alpha = \frac{a}{q} + \frac{\tau}{qQ},
+\]
+且
+\[
+\mathfrak{m}' = \bigcup_{r_0 < q \leq r_1} N_{q, 8, q},
+\]
+其中 $r_1$ 约为 $x^{4/15}/8$。这还不足以最终得出结论：我们需要的是弧 $N_{q, 8, r_1}$ 而非 $N_{q, 8, q}$，但这正是引理\ref{lem:4.1.2} 中 $\delta^*$ 的增强效应再次发挥作用之处！
+
+\begin{note}
+这一证明中还有另外几项有趣的技术，无法容纳进这篇简短的概要之中。
+\end{note}
+
+\bigskip
+\hfill Olivier Ramaré\\
+\hfill 2015 年 4 月
+% === END ARCHIVED SOURCE app_helfgott.tex ===
+% === BEGIN ARCHIVED SOURCE app_bio1.tex SHA a15e6dd8aceefc79f0e50cfc242bd53f58c2b62c BYTES 11341 ===
+\section{一些传记性评注}
+
+本节简要介绍若干数学家的生平，他们多年来证明了与哥德巴赫弱猜想及强猜想相关的重要结果，即 C. Goldbach、G. H. Hardy、J. E. Littlewood、I. M. Vinogradov、L. G. Schnirelmann、J. Chen 与 H. A. Helfgott 的传记。
+
+\subsection{Christian Goldbach}
+
+Christian Goldbach 于 1690 年 3 月 18 日出生在东普鲁士首府 Königsberg。他在 Königsberg 的 Royal Albertus 大学求学。年仅 20 岁时，他决定开始一场历时 14 年的欧洲游学之旅。在此期间，他有机会结识当时一些非常重要的数学家。更具体地说，1711 年他在莱比锡（Leipzig）见了 Gottfried Leibniz；1712 年在伦敦见了 Nicolaus I. Bernoulli 与 Abraham de Moivre；1721 年在威尼斯见了 Nicolaus II. Bernoulli。
+
+1720 年，Goldbach 在《教师学报》（\textit{Acta Eruditorum}，德意志地区第一份科学期刊）上发表了他的第一篇论文，题名为 “Specimen methodi ad summas serierum”。三年后，在 D. Bernoulli 之兄 N. II. Bernoulli 的提议下，他开始与 Daniel Bernoulli 通信。这场通信一直持续到 1720 年代末。
+
+与此同时，1724 年 Goldbach 决定结束漫长的游学，1725 年迁往圣彼得堡（St. Petersburg），在新成立的圣彼得堡科学院（St. Petersburg Academy of Sciences）工作。他在该院一直工作到 1728 年 1 月，那时他被聘为年轻的俄国皇帝彼得二世（Peter II）的导师，因而移居莫斯科。次年，他与 Leonhard Euler 开始了重要的通信，这场通信持续了三十余年。在通信中，除了在 1742 年提出他著名的猜想外，Goldbach 还与 Euler 讨论了数论的多个话题，如完全数、Mersenne 数与 Fermat 数，以及 Waring 问题。
+
+彼得二世于 1730 年去世后两年，Goldbach 离开莫斯科，回到圣彼得堡，再次在圣彼得堡科学院工作。然而在 1742 年，他在俄国外交部谋得了一个高级职位，从而不再参与科学院的事务。C. Goldbach 于 1764 年 11 月 20 日在莫斯科逝世，享年 74 岁。
+
+\subsection{Godfrey Harold Hardy}
+
+Godfrey Harold Hardy 于 1877 年 2 月 7 日出生在英格兰萨里郡（Surrey）的 Cranleigh 村。他的父母都聪慧且具备数学才能，尽管他们从未有机会接受正规的大学教育。
+
+Hardy 与数字的亲密关系始于令人惊讶的幼年——据称两岁时他就能数数并写出大到百万的数字。他对数论的兴趣也同样明显：还是个小孩子时，被带去教堂的他很喜欢给赞美诗中的数字分解因式（参见 [32]）。他在 Cranleigh 学校读到 12 岁，随后获得奖学金进入 Winchester 学院——该国最好的数学教育基地之一。1896 年，他凭借奖学金进入剑桥大学三一学院（Trinity College）。
+
+在剑桥，Hardy 参加了 1898 年的数学荣誉学位考试（Mathematical Tripos）——这是剑桥最古老的 Tripos，也是当今世界上要求最高的数学考试之一。尽管只准备了两年，他仍取得了第四名（fourth wrangler）的成绩。有趣的是，未能在同伴中位居第一似乎让他感到恼火。
+
+1900 年，他当选三一学院研究员（fellow）；次年，他与 James Hopwood Jeans 共同获得剑桥大学的 Smith 奖。1903 年他从剑桥毕业，三年后获得讲师职位。1910 年当选皇家学会（Royal Society）会士。
+
+1911 年，他与 J. E. Littlewood 开始了长期的合作，这成为英国数学中最丰硕、最负盛名的合作之一。当时有个玩笑说，那个时期有三位伟大的英国数学家：Hardy、Littlewood 和 Hardy–Littlewood。在 1947 年 Harald Bohr 于 Hardy 六十寿辰的演讲中，除了别的内容，他还提到了 Hardy 与 Littlewood 视为彼此合作准则的四条公理（参见 [4]，第 8–11 页）。第一条公理说，两人之间写信所写内容正确与否，完全无关紧要。第二条公理主要着眼于保持某种自由，称收到对方来信时，并无义务回复甚至研读其内容。根据第三条公理，尽管两人都想到了同一细节也并无大碍，但最好不想。最后一条公理称，一个人对一篇合著论文贡献多少，完全无所谓。
+
+1913 年，Hardy 收到 S. Ramanujan 的第一封信，在意识到这位寄信人的数学天赋后，他安排邀请这位年轻的印度自学者到剑桥。这促成了一场重大的合作，影响了 Hardy 的数学生涯与个人生活。他对 Ramanujan 的天才钦佩至极，乃至认为他具有 Euler 与 Gauss 的才具。还值得一提的是，在一次接受 Paul Erdős 的访谈时，Hardy 把发现 Ramanujan 称为自己对数学最重要的贡献。
+
+1918 年，Hardy 与 Ramanujan [21] 在一篇关于分拆的论文中首次引入了圆法。然而，是 Hardy 与 Littlewood 发展了这一方法，使其能用于把指数和与加性数论的一般问题联系起来。更具体地说，1923 年 Hardy 与 Littlewood 运用圆法以及 Riemann 假设的修正形式，证明了存在自然数 $N$，使得每个满足 $n \geq N$ 的奇数都可表示为三个素数之和（参见 [19]、[20]）。
+
+尽管 Hardy 与 Littlewood 及 Ramanujan 的合作意义重大，他也与另外几位数学家合作过，其中有 E. Landau、E. C. Titchmarsh、G. Pólya 与 E. M. Wright。
+
+由于 Hardy 在剑桥并不快乐，1919 年他抓住机会，在接受 Savilian 讲席教授职位后移居牛津。他认为自己在那里的研究岁月是毕生中最丰硕的之一。此外，那些年里他在牛津大学随 E. C. Titchmarsh（他的第一个学生）建立了一个分析学派。
+
+移居牛津一年后，他获得伦敦皇家学会（RSL）的皇家奖章（Royal Medal）。1928 年，他与移居牛津的 Oswald Veblen 互换，赴普林斯顿（Princeton）工作一年。1929 年，他还获得 RSL 的 De Morgan 奖章。
+
+在 Ernest W. Hobson 于 1931 年退休后，Hardy 回到剑桥，担任纯粹数学的 Sadleirian 讲席。1940 年与 1947 年，他分别获得 RSL 的 Sylvester 奖章与 Copley 奖章。
+
+除数学外，Hardy 以其古怪的癖好与对板球的热爱而闻名。此外，Hardy 是一个狂热的无神论者。有趣的是，他曾在寄给朋友的一张明信片上列下了如下新年决心（参见 [27]）：
+\begin{enumerate}
+\item 证明 Riemann 假设；
+\item 在一场关键板球赛中打出精彩一击；
+\item 证明上帝不存在；
+\item 成为登上珠穆朗玛峰的第一人；
+\item 被宣布为苏联、大不列颠与德国的首任总统；
+\item 谋杀 Mussolini。
+\end{enumerate}
+1947 年夏，Hardy 试图服用过量巴比妥类药物自杀。然而剂量夸张到被他的身体排斥，因而他实际上幸存了下来。他于 1947 年 12 月 1 日在英格兰剑桥逝世，享年 70 岁。
+
+\subsection{John Edensor Littlewood}
+
+John Edensor Littlewood 于 1885 年 6 月 9 日出生在英格兰肯特郡（Kent）的 Rochester。像 Hardy 一样，他出生在一个能够提供数学训练的家庭。然而他享有更优厚的特权，因为他的数学家学要丰厚得多：不仅他的父亲与祖父都受过数学教育，而且他们分别在剑桥大学数学荣誉学位考试中名列第九与第三十五。
+
+1892 年，在参加数学荣誉学位考试十年后，Littlewood 的父亲收到两份重要邀约：剑桥大学 Magdalene 学院的研究员职位，以及南非开普敦 Wynberg 一所新办学校的校长职位。他接受了后者，同年全家迁往南非。年幼的 Littlewood 非常喜欢新家的自然与气候，因而毕生都对在那里度过的童年记忆犹新。然而，他在 Wynberg 所受的教育很差，其父担心若儿子留在南非，将严重损害他的数学训练。于是 1900 年 Littlewood 被送往伦敦的 St. Paul 学校——培养数学才能最著名的学校之一。在那里的第二年，他获得剑桥三一学院的奖学金。1905 年，年仅 19 岁的他参加了剑桥的数学荣誉学位考试，与 James Mercer 并列第一（Senior Wrangler）。获得这一荣誉曾被视为英国可取得的最高智力成就。那时 Senior Wrangler 被视为大学的名人，他们的照片在五月周（May Week，学年末常与若干节庆相关的时期）被售卖。
+
+1906 年，Littlewood 在 E. W. Barnes 指导下开始从事研究。由于 Littlewood 的数学早慧，以及他处理交给他的第一个问题时的成功，Barnes 决定建议他去证明 Riemann 假设。
+
+显然，Barnes 没有意识到 Riemann 假设与素数分布相关——这是他那个时代已知的结果。Littlewood 重新发现了这一点，并在 Riemann 假设下给出了素数定理的一个证明。
+
+开始研究一年后，Littlewood 在曼彻斯特大学（University of Manchester）作为 Richardson 讲师开始授课，这一职位他持有了不到三年，之后回到剑桥接替 A. N. Whitehead。回顾自己直至 1910–1911 年的那段生活，他曾写道：
+“回头看，这段时间对我而言仿佛标志着我抵达了有把握的判断与品味，我‘受教育’的终结。我很快开始了与 Hardy 长达 35 年的合作。”\footnote{关于 Hardy–Littlewood 的合作，读者可参阅本节 4.2 中 G. H. Hardy 的传记。}
+
+像 Hardy 一样，Littlewood 的个性也有某些怪癖。例如，尽管他有着终身亲密的友谊，但他总希望这些关系不影响他完全的独立性，因而从不愿长时间陪伴友人。
+
+他生命中的大部分时间饱受抑郁之苦，这也是他极少离开剑桥的原因之一。由于显然很少有人能在剑桥之外见过他从而确证其存在，当时有个玩笑说 Littlewood 是 Hardy 想象出来的虚构人物。
+
+作为导师，Littlewood 向学生提议研究问题的方式很有趣。Littlewood 的学生、著名数论学家 Sir Peter Swinnerton-Dyer 曾说：
+“他（Littlewood）有一份二三十个问题的清单，逐渐更新。其中一些看似困难，也确实困难；另一些看似容易，其实不然。学生可以任选其一尝试，若在一个上失败，可转向下一个……每个问题都是 Littlewood 所敬重的一位数学家曾认真尝试却未能解决者。”（完整引文及 J. E. Littlewood 的详尽传记见 [6]。）
+
+他一生中获得若干奖项并荣任要职。1916 年当选皇家学会会士，1929 年获皇家奖章。1938 年获 De Morgan 奖章，1943 年获 Sylvester 奖，1958 年获 Copley 奖章，1960 年获 Senior Berwick 奖。他还于 1941 至 1943 年担任伦敦数学会（London Mathematical Society）主席。此外，他于 1925 年当选哥廷根科学与人文学院（Göttingen Academy of Sciences and Humanities）外籍院士，1948 年当选瑞典学院与丹麦皇家学院（Royal Danish Academy）外籍院士，1950 年当选荷兰学院外籍院士，1957 年当选法兰西科学院外籍院士。
+
+除数学外，Littlewood 热爱音乐与攀岩。在音乐品味上，他倾心于 Bach、Beethoven 与 Mozart。他的密友、著名数学家 Bella Bollobás 在其著作《Littlewood's Miscellany》（见 [4]）中提到，Littlewood “认为人生苦短，不值得浪费在其他作曲家身上”。
+
+J. E. Littlewood 于 1977 年 9 月 6 日在剑桥逝世，享年 92 岁。
+% === END ARCHIVED SOURCE app_bio1.tex ===
+% === BEGIN ARCHIVED SOURCE app_bio2.tex SHA 9c045caffbc72a1abf94a6dd077210c9e8f9a63c BYTES 6002 ===
+\subsection{Ivan Matveevich Vinogradov}
+
+Ivan Matveevich Vinogradov 于 1891 年 9 月 14 日出生在俄国普斯科夫省（Pskov Province）Velikie Luki 地区 Milolyub 村的一个大家庭。他自幼聪慧过人。例如，他在三岁前就学会了阅读与书写；一个月之内，他就掌握了一套模式，能够读出并拼写出他以前从未见过的词。
+
+他是当地一位牧师的儿子，因而起初被期望进入一所教会学校接受教育。然而在 1903 年，他最终被送到一所实科学校（science school）就读。1910 年，他进入圣彼得堡大学（St. Petersburg University）数学与物理系。在本科阶段，他的论文导师是 Ya. V. Uspenskii，后者不仅推荐他发表第一篇论文，而且在其他许多方面都对他帮助良多。Vinogradov 的第一篇论文主题是二次剩余与非剩余，并发表于他就读本科的最后一年。
+
+1914 年从圣彼得堡大学毕业后，Vinogradov 留校担任讲师。四年后，他受邀到彼尔姆国立大学（Perm State University，今高尔基大学）任教；他在那里待了约两年，随后回到圣彼得堡。1920 年，他成为圣彼得堡理工学院（St. Petersburg Polytechnic Institute）的教授；五年后，他获得了圣彼得堡大学的教授职位。
+
+Vinogradov 一生获得众多奖项与荣誉。特别地，他于 1939 年当选伦敦数学会荣誉会员，1942 年当选皇家学会会士。此外，他还受邀在 1966 年的国际数学家大会（ICM）上作报告，并于 1970 年获得罗蒙诺索夫金质奖章（Lomonosov Gold Medal）——苏联科学院授予的最高荣誉之一。
+
+除数学外，Vinogradov 以惊人的体力闻名。例如，他喜欢夸耀自己力气之大，并且在 1946 年访问伦敦皇家学会时，他竟然把一架三角钢琴抬了起来！他于 1983 年 3 月 20 日在莫斯科逝世，享年 91 岁。
+
+\subsection{Lev Genrikhovich Schnirelmann}
+
+Lev Genrikhovich Schnirelmann 于 1905 年 1 月 2 日出生在俄国的戈梅利（Gomel）。和前文提到的几位一样，他自幼聪慧过人。
+
+1921 年，年仅 16 岁的 Schnirelmann 进入莫斯科国立大学（Moscow State University）。在那里，他受业于著名的 Nikolai Luzin，并在 1925 年毕业后成为其弟子之一。1931 年，他移居德国哥廷根（Göttingen）。同年 9 月 17 日，他在德国数学会（Deutsche Mathematiker-Vereinigung）的会议上报告了他的若干数论结果，其中就包括他的哥德巴赫定理：存在正整数 $q$，使得每个大于 $1$ 的整数都可表示为至多 $q$ 个素数之和。这些结果于 1933 年正式发表。同年，他当选斯捷克洛夫数学研究所（Steklov Mathematical Institute）的成员。
+
+Schnirelmann 于 1938 年 3 月 24 日在莫斯科逝世，年仅 34 岁。
+
+\subsection{Jing Run Chen}
+
+陈景润（Jing Run Chen）于 1933 年 5 月 22 日出生在福建省省会福州。他是贫寒大家庭中的第三个儿子。1950 年高中毕业后，他考入位于东南沿海、距福州二百多公里的厦门大学（Xiamen University）数学系。1953 年毕业后，他被分配到北京第四中学任教。然而次年（1954 年），他被学校辞退。1955 年，他回到厦门大学，在数学系资料室担任资料员。
+
+1955 年，因冷战局势升级（台湾海峡危机），厦门遭到轰炸，空袭警报成为常事。陈景润在躲避空袭时常携带华罗庚的《数论导引》，并由此对数论萌生了浓厚兴趣。他的首项研究成果是一篇关于 Tarry 问题的论文，于 1956 年 8 月在中国数学会年会上报告。次年，经华罗庚推荐，他调入中国科学院数学研究所工作。
+
+1966 年，他证明了与哥德巴赫强猜想密切相关的一项重大结果：对每个充分大的 $N$，都有
+\[
+2N = P_1 + P_2,
+\]
+其中 $P_1$ 为素数，$P_2$ 至多为两个素数的乘积。然而这一结果直到 1973 年才得以发表，原因是 1966 年 5 月爆发的“文化大革命”。在“文革”期间，陈景润遭遇了种种困难：一位身居高位的政治人物曾胁迫他在指控华罗庚剽窃他人成果的文件上签名。这使他陷入极大的精神苦闷，曾试图跳窗自杀，所幸未致重伤。1976 年“文革”结束后，一家中国杂志刊载了陈景润的事迹，使他成为全国家喻户晓的人物。1978 年，他当选中国科学院数学研究所研究员。
+
+陈景润于 1996 年 3 月 19 日逝世，享年 62 岁。
+
+\subsection{Harald Andrés Helfgott}
+
+Harald Andrés Helfgott 于 1977 年 11 月 25 日出生在秘鲁利马（Lima）。他的数学天赋很早就显露出来：12 岁时，他已在阅读父亲所写《几何》与《微积分初步》两本书的草稿。当时利马当地有学生小组为南美数学竞赛做准备，他在其中十分活跃。
+
+他于 1998 年在布兰戴斯大学（Brandeis University）获得数学与计算机科学学士学位；其后在普林斯顿大学（Princeton University）攻读博士，导师为 Henryk Iwaniec，共同导师为 Peter Sarnak，并于 2003 年取得博士学位。此后，他先后在耶鲁大学（Yale University）与蒙特利尔大学（Université de Montréal）从事博士后研究；在短暂任职于英国布里斯托大学（University of Bristol）之后，他加入法国国家科学研究中心（CNRS），成为一名全职研究人员。目前他是哥廷根大学的亚历山大·冯·洪堡讲席教授（Alexander von Humboldt Professor）。
+
+他获得的奖项包括 Leverhulme 奖、伦敦数学会的 Whitehead 奖，以及与 Tom Sanders 共同获得的剑桥大学 Adams 奖。他的主要研究领域为解析数论、丢番图几何、组合数学与群论；他因在群中增长性方面的研究而闻名。2013 年，他发表了两篇论文，给出三元哥德巴赫猜想的无条件证明：每个大于等于 $7$ 的奇数都是三个素数之和 [24]。
+% === END ARCHIVED SOURCE app_bio2.tex ===
+% === BEGIN ARCHIVED SOURCE app_refs.tex SHA 6441070973e10b379a7e414a2e699f28e0256077 BYTES 6211 ===
+\section{延伸阅读}
+
+\begin{itemize}
+\item J.\,E. Littlewood, \textit{A Mathematician's Miscellany} (Methuen \& Co. Ltd., London, 1953)
+\item V.\,A. Plaksin, A.\,A. Karatsuba, Contributions to the theory of trigonometric sums (Russian), Trudy Mat. Inst. Steklov \textbf{38}, 119–124 (1951)
+\item K. Prachar, \textit{Primzahlverteilung} (Springer, Berlin, 1957)
+\item J. Pintz, in \textit{Analytic Number Theory} (Kluwer Academic Publishers, Dordrecht, 2002), pp.\,39–91
+\item J.\,W.\,S. Cassels, R.\,C. Vaughan, Ivan Matveevich Vinogradov, Biographical Memoirs of Fellows of the Royal Society \textbf{31}, 613–629 (1985)
+\item J.\,R. Chen, On large odd numbers as sum of three almost equal primes, Sci. Sinica \textbf{14}, 1113–1117 (1965)
+\item J.\,R. Chen, C.\,D. Pan, The exceptional set of Goldbach numbers, Sci. Sinica \textbf{23}, 416–430 (1980)
+\item N.\,G. Chudakov, On the Goldbach problem, C. R. Acad. Sci. URSS \textbf{17}(2), 335–338 (1937)
+\item N.\,G. Chudakov, On the density of the sets of even integers which are not representable as a sum of two odd primes (Russian), Izv. Akad. Nauk SSSR Ser. Mat. \textbf{2}, 25–40 (1938)
+\item N.\,G. Chudakov, On the Goldbach–Vinogradov's theorem, Ann. Math. \textbf{48}(2), 515–545 (1947)
+\item J.\,M. Deshouillers, G. Effinger, H. te Riele, D. Zinoviev, A complete Vinogradov 3-primes theorem under the Riemann hypothesis, Electron. Res. Announc. Am. Math. Soc. \textbf{3}, 99–104 (1997)
+\item T. Estermann, On Goldbach's problem: Proof that almost all even positive integers are sums of two primes, Proc. Lond. Math. Soc. Ser. \textbf{44}(2), 307–314 (1938)
+\item T. Estermann, Proof that every large integer is the sum of two primes and a square, Proc. Lond. Math. Soc. \textbf{34}(2), 190–195 (1932)
+\item B. Green, T. Tao, The primes contain arbitrarily long arithmetic progressions, Ann. Math. \textbf{167}(2), 481–547 (2008)
+\item G.\,H. Hardy, Goldbach's theorem, Math. Tid. B, 1–16 (1922)
+\item D.\,R. Heath-Brown, A new form of the circle method, and its application to quadratic forms, J. Reine Angew. Math. \textbf{481}, 149–206 (1996)
+\item D.\,R. Heath-Brown, The circle method and diagonal cubic forms, R. Soc. Lond. Philos. Trans. Ser. A \textbf{356}, 673–699 (1998)
+\item L.\,K. Hua, Some results in additive prime number theory, Quart. J. Math. Oxford \textbf{9}, 68–80 (1938)
+\item L.\,K. Hua, \textit{Additive Theory of Prime Numbers} (American Mathematical Society, Providence, RI, 1965)
+\item C.\,H. Jia, The three primes theorem over short intervals (Chinese), Acta Math. Sinica \textbf{32}, 464–473 (1989)
+\item A.\,A. Karatsuba, I.\,M. Vinogradov and his method of trigonometric sums, in \textit{Proceedings of the Steklov Institute of Mathematics. Number Theory and Analysis}, vol.\,207, no.\,6 (1995), pp.\,1–25
+\item A. Languasco, On the exceptional set of Goldbach's problem in short intervals, Monatsh. Math. \textbf{141}, 147–169 (2004)
+\item A.\,F. Lavrik, On the representation of numbers as the sum of primes by Schnirel'man's method, Izv. Akad. Nauk UzSSR Ser. Fiz. Mat. Nauk \textbf{3}, 5–10 (1962)
+\item J. Law, \textit{The Circle Method on the Binary Goldbach Conjecture} (Princeton University, 2005)
+\item H.\,Z. Li, Prime numbers with powers of two (Russian), Trudy Mat. Inst. Steklov \textbf{38}, 152–169 (1951)
+\item Yu.\,V. Linnik, A new proof of the Goldbach–Vinogradov theorem, Mat. Sb. \textbf{19}(61), 3–8 (1946)
+\item Yu.\,V. Linnik, Prime numbers and powers of two, Trudy Mat. Inst. Steklov \textbf{38}, 151–169 (1951)
+\item Yu.\,V. Linnik, Addition of prime numbers and powers of one and the same number, Mat. Sb. (N.\,S.) \textbf{32}, 3–60 (1953)
+\item B. Lucke, Zur Hardy-Littlewoodschen Behandlung des Goldbachschen Problems (Doctoral Dissertation, University of Göttingen, 1926)
+\item A.\,P. Lursmanashvili, Representation of natural numbers by sums of prime numbers, Thbilis. Sahelmc. Univ. Shrom. Mekh.-Math. Mecn. Ser. \textbf{117}, 63–76 (1966)
+\item H.\,L. Montgomery, Problems concerning prime numbers, Proc. Symposia Pure Math. \textbf{28}, 307–310 (1976)
+\item M.\,B. Nathanson, \textit{Additive Number Theory: The Classical Bases} (Springer-Verlag, 1996)
+\item C.\,B. Pan, C.\,D. Pan, \textit{Goldbach Conjecture} (Science Press, 1992)
+\item T.\,P. Peneva, On the ternary Goldbach problem with primes $p_i$ such that $p_i+2$ are almost prime, Acta Math. Hungar. \textbf{86}, 305–318 (2000)
+\item X. Ren, The Waring–Goldbach problem for cubes, Acta Arith. \textbf{94}, 287–301 (2000)
+\item A. Rényi, On the representation of an even number as a sum of a single prime and a single almost prime number (Russian), Dokl. Akad. Nauk SSSR \textbf{56}, 455–458 (1947)
+\item A. Selberg, On an elementary method in the theory of primes, Norske Vid. Selsk. Forh. Trondhjem \textbf{19}, 64–67 (1947)
+\item R.\,C. Vaughan, A new estimate for the exceptional set in Goldbach's problem, Am. Math. Soc. Proc. Symp. Pure Math. \textbf{24}, 315–320 (1973)
+\item R.\,C. Vaughan, A survey of recent work in additive prime number theory, Sem. Théor. Nombres, Bordeaux \textbf{19}, 1–7 (1973/1974)
+\item R.\,C. Vaughan, Hardy's Legacy to number theory, J. Austral. Math. Soc. Ser. A \textbf{65}, 238–266 (1998)
+\item R.\,C. Vaughan, A ternary additive problem, Proc. Lond. Math. Soc. \textbf{41}, 516–532 (1980)
+\item R.\,C. Vaughan, Recent work in additive prime number theory, in \textit{Proceedings of the International Congress of Mathematicians} (Helsinki, 1978), pp.\,389–394
+\item I.\,M. Vinogradov, \textit{The Method of Trigonometrical Sums in the Theory of Numbers} (Interscience Publ., London, New York, 1954)
+\item A.\,I. Vinogradov, The binary Hardy–Littlewood problem (Russian), Acta Arith. \textbf{46}, 33–56 (1985)
+\item T.\,Z. Wang, On Linnik's almost Goldbach theorem, Sci. China Ser. A \textbf{42}, 1155–1172 (1999)
+\item A.\,P. Yushkevich, L.\,G. Shnirel'man in Göttingen (Russian), Istor. Mat. Issled. \textbf{28}, 287–290, 351 (1985)
+\item T. Zhan, On the representation of large odd integer as a sum of three almost equal primes, Acta Math. Sinica (N.\,S.) \textbf{7}, 259–272 (1991)
+\end{itemize}
+% === END ARCHIVED SOURCE app_refs.tex ===
+% === BEGIN ARCHIVED SOURCE app_bib.tex SHA b02f634a29926b5ac63509ec208b3e0ef276a243 BYTES 9386 ===
+\section{参考文献}
+
+\begin{enumerate}
+\item M. Balazard, Elementary remarks on Möbius' function, in \textit{Proceedings of the Steklov Institute of Mathematics}, (2012), pp.\,276
+\item A. Balog, J. Friedlander, A hybrid of theorems of Vinogradov and Piatetski-Shapiro, Pac. J. Math. \textbf{156}(1), 45–62 (1992)
+\item A. Balog, A. Perelli, Exponential sums over primes in an arithmetic progression, Proc. Am. Math. Soc. \textbf{93}, 578–582 (1985)
+\item B. Bollobás (ed.), \textit{Littlewood's Miscellany} (Cambridge University Press, Cambridge, New York, 1986)
+\item N.\,G. de Bruijn, On the number of positive integers $\leq x$ and free of prime factors $>y$, Nederl. Acad. Wetensch. Proc. Ser. A \textbf{54}, 50–60 (1951)
+\item J.\,C. Burkill, John Edensor Littlewood, Bull. Lond. Math. Soc. \textbf{11}, 59–103 (1979)
+\item J.\,R. Chen, On the representation of large even integer as the sum of a prime and the product of at most two primes, Sci. Sinica \textbf{16}, 157–176 (1973)
+\item H. Daboussi, J. Rivat, Explicit upper bounds for exponential sums over primes, Math. Comp. \textbf{70}(233), 431–447 (2001)
+\item H. Davenport, \textit{Multiplicative Number Theory} (Springer, New York, 1980)
+\item J.\,M. Deshouillers, Sur la constante de Šnirel'man, in \textit{Séminaire Delange-Pisot-Poitou, 17e année: (1975/1976), Théorie des nombres: Fasc.\,2, Exp.\,No.\,G16}, p.\,6, Secrétariat Math., Paris (1977)
+\item F. Dress, H. Iwaniec, G. Tenenbaum, Sur une somme liée à la fonction de Möbius, J. Reine Angew. Math. \textbf{340}, 53–58 (1983)
+\item P. Erdős, On the difference of consecutive primes, Q. J. Math. Oxf. Ser. \textbf{6}, 124–128 (1935)
+\item P. Erdős, M.\,B. Nathanson, Lagrange's Theorem and thin subsequences of squares, in \textit{Contributions to Probability}, eds. by J. Gani, V.\,K. Rohatgi (Academic Press, New York, 1981), pp.\,3–9
+\item T. Estermann, \textit{Introduction to Modern Prime Number Theory} (Cambridge University Press, Cambridge, 1961)
+\item K. Ford, B. Green, S. Konyagin, T. Tao, Large gaps between consecutive prime numbers, preprint, arXiv:1408.4505
+\item K. Ford, B. Green, S. Konyagin, J. Maynard, T. Tao, Long gaps between primes, arXiv:1412.5029v3
+\item B. Green, Generalizing the Hardy-Littlewood method for primes, in \textit{Proceedings of the International Congress of Mathematicians}, Madrid, (2006), pp.\,373–399 (European Math. Soc., Vol.\,II)
+\item H. Halberstam, H.-E. Richert, \textit{Sieve Methods} (Academic Press, London, 1974)
+\item G.\,H. Hardy, J.\,E. Littlewood, Some problems of “Partitio Numerorum”. III. On the expression of a number as a sum of primes, Acta Math. \textbf{44}, 1–70 (1923)
+\item G.\,H. Hardy, J.\,E. Littlewood, Some problems of “Partitio Numerorum”. V. A further contribution to the study of Goldbach's problem, Proc. London Math. Soc. \textbf{2}(22), 46–56 (1923)
+\item G.\,H. Hardy, S. Ramanujan, Asymptotic formulae in combinatorial analysis, Proc. Lond. Math. Soc. \textbf{17}, 75–115 (1918)
+\item D.\,R. Heath-Brown, Three primes and an almost–prime in arithmetic progression, J. Lond. Math. Soc. \textbf{2}(23), 396–414 (1981)
+\item D.\,R. Heath-Brown, The ternary Goldbach problem, Rev. Mat. Iberoamericana \textbf{1}(1), 45–59 (1985)
+\item H.\,A. Helfgott, Major arcs for Goldbach's theorem, Annals of Mathematics Studies, Princeton, to appear
+\item H.\,A. Helfgott, D.\,J. Platt, Numerical verification of the ternary Goldbach conjecture up to $8.875\cdot 10^{30}$, Exp. Math. \textbf{22}(4), 406–409 (2013)
+\item D. Hilbert, Mathematical problems, Lecture delivered before the International Congress of Mathematicians at Paris in 1900, Bull. Am. Math. Soc. \textbf{8}, 437–479 (1902)
+\item P.\,H. Hoffman, \textit{The Man Who Loved Only Numbers: The Story of Paul Erdős and the Search for Mathematical Truth} (Hyperion, New York, 1998)
+\item L.\,K. Hua, \textit{Introduction to Number Theory} (Springer, Berlin, 1982)
+\item H. Iwaniec, E. Kowalski, \textit{Analytic Number Theory}, vol.\,53 (American Mathematical Society Colloquium Publications, Providence, RI, 2004)
+\item H. Iwaniec, \textit{Lectures on the Riemann Zeta Function}, University Lecture Series, vol.\,62 (American Mathematical Society, Providence, RI, 2014)
+\item H. Kadiri, A. Lumley, Short effective intervals containing primes, Submitted (2014), arXiv:1407.7902
+\item R. Kanigel, \textit{The Man Who Knew Infinity: A Life of the Genius Ramanujan} (Charles Scribner's Sons, New York, 1991)
+\item A.\,V. Kumchev, D.\,I. Tolev, An invitation to additive prime number theory, Serdica Math. J. \textbf{31}(1–2), 1–74 (2005), http://front.math.ucdavis.edu/0412.5220
+\item J. Liu, T. Zhan, The ternary Goldbach problem in arithmetic progressions, Acta Arith. \textbf{82}(3), 197–227 (1997)
+\item M.\,C. Liu, T.\,Z. Wang, On the Vinogradov bound in the three primes Goldbach conjecture, Acta Arith. \textbf{105}, 133–175 (2002)
+\item H. Maier, C. Pomerance, Unusually large gaps between consecutive primes, Trans. Am. Math. Soc. \textbf{322}(1), 201–237 (1990)
+\item H. Maier, M.\,Th. Rassias, The ternary Goldbach problem with a prime and two isolated primes, in \textit{Proceedings of the Steklov Institute of Mathematics} (to appear)
+\item J. Maynard, Large gaps between primes, preprint, arXiv:1408.5110
+\item K.\,S. McCurley, Explicit estimates for the error term in the prime number theorem for arithmetic progressions, Math. Comp. \textbf{42}, 265–285 (1984)
+\item S.\,J. Miller, R. Takloo-Bighash, \textit{An Invitation to Modern Number Theory} (Princeton University Press, Princeton and Oxford, 2006)
+\item H.\,L. Montgomery, R.\,C. Vaughan, The exceptional set in Goldbach's problem, Acta Arith. \textbf{27}, 353–370 (1975)
+\item L.\,I. Piatetski-Shapiro, On the distribution of prime numbers in sequences of the form $[f(m)]$, Math. Sb. \textbf{33}, 559–566 (1953)
+\item W.\,W. Pin, Vinogradov's Theorem and its Generalization on Primes in Arithmetic Progression (National University of Singapore, 2009)
+\item J. Pintz, Very large gaps between consecutive primes, J. Number Theory \textbf{63}(2), 286–301 (1997)
+\item D.\,J. Platt, Numerical computations concerning the GRH, Ph.D. thesis, 2013, arXiv:1305.3087
+\item H. Rademacher, Über eine Erweiterung des Goldbachschen Problems, Math. Zeitschrift \textbf{25}, 627–657 (1926)
+\item O. Ramaré, On Šnirel'man's constant, Ann. Scuola Norm. Sup. Pisa \textbf{4}(22), 645–706 (1995)
+\item O. Ramaré, Arithmetical aspects of the large sieve inequality, vol.\,1 of Harish-Chandra Research Institute Lecture Notes (Hindustan Book Agency, New Delhi, 2009) (With the collaboration of D.\,S. Ramana)
+\item O. Ramaré, On Bombieri's asymptotic sieve, J. Number Theory \textbf{130}(5), 1155–1189 (2010)
+\item O. Ramaré, From explicit estimates for the primes to explicit estimates for the Moebius function, Acta Arith. \textbf{157}(4), 365–379 (2013)
+\item O. Ramaré, Explicit estimates on several summatory functions involving the Moebius function, Math. Comp. \textbf{84}, 1359–1387 (2015)
+\item O. Ramaré, I.\,M. Ruzsa, Additive properties of dense subsets of sifted sequences, J. Théorie N. Bordeaux \textbf{13}, 559–581 (2001)
+\item R.\,A. Rankin, The difference between consecutive prime numbers, J. Lond. Math. Soc. \textbf{13}, 242–247 (1938)
+\item R.\,A. Rankin, The difference between consecutive prime numbers. V, Proc. Edinburgh Math. Soc., \textbf{12/13} (1962/63), 331–332
+\item M.\,Th. Rassias, \textit{Problem-Solving and Selected Topics in Number Theory: In the Spirit of the Mathematical Olympiads} (Springer, New York, 2011)
+\item H. Riesel, R.\,C. Vaughan, On sums of primes, Ark. Mat. \textbf{21}(1), 46–74 (1983)
+\item J.\,B. Rosser, Explicit bounds for some functions of prime numbers, Am. J. Math. \textbf{63}, 211–232 (1941)
+\item L.\,G. Schnirelmann, Über additive Eigenschaften von Zahlen, Math. Ann. \textbf{107}, 649–690 (1932/1933)
+\item A. Schönhage, Eine Bemerkung zur Konstruktion grosser Primzahllücken, Arch. Math. \textbf{14}, 29–30 (1963)
+\item T. Tao, Every odd number greater than 1 is the sum of at most five primes, Math. Comp. \textbf{83}(286), 997–1038 (2014)
+\item R.\,C. Vaughan, On Goldbach's problem, Acta Arith. \textbf{22}, 21–48 (1972)
+\item R.\,C. Vaughan, On the estimation of Schnirelman's constant, J. Reine Angew. Math. \textbf{290}, 93–108 (1977)
+\item R.\,C. Vaughan, Sommes trigonométriques sur les nombres premiers, C. R. Acad. Sci. Paris Sér. A-B \textbf{285}(16), A981–A983 (1977)
+\item R.\,C. Vaughan, \textit{The Hardy-Littlewood Method} (Cambridge University Press, Cambridge, 1981)
+\item R.\,C. Vaughan, Goldbach's conjectures: A historical perspective, in \textit{Open Problems in Mathematics}, eds. J.\,F. Nash, Jr., M.\,Th. Rassias (Springer, New York, 2016), pp.\,479–520
+\item I.\,M. Vinogradov, Representation of an odd number as the sum of three primes, Dokl. Akad. Nauk SSSR \textbf{15}, 291–294 (1937)
+\item I.\,M. Vinogradov, Some theorems concerning the theory of primes, Mat. Sbornik N. S. \textbf{2}, 179–195 (1937)
+\item E. Westzynthius, Über die Verteilung der Zahlen die zu den $n$ ersten Primzahlen teilerfremd sind, Commun. Phys. Math. Helsingfors \textbf{25}, 1–37 (1931)
+\item E. Wirsing, Thin subbases, Analysis \textbf{6}, 285–308 (1986)
+\end{enumerate}
+% === END ARCHIVED SOURCE app_bib.tex ===

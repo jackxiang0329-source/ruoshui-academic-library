@@ -1,0 +1,1146 @@
+% --- 原分节：ch05-1.tex ---
+\chapter{逻辑}
+
+证明入门教材往往从逻辑讲起，这是有道理的：证明依赖逻辑。但我决定把它放到稍后的章节。前三章所需的逻辑并不复杂，你们凭直觉已经理解了许多推理方法。形式逻辑初学起来反而容易令人困惑，使人暂时失去方向感。高级逻辑确实古怪、需要格外细致的思考；罗素甚至开玩笑说，研究级别的逻辑是“一门没人知道自己在谈论什么、也不知道自己所说是真是假”的学问。不过本书不会深入那样的领域。
+
+学证明不易，但你原本的直觉与创造力仍是重要的工具。我不愿让学生在还没看过证明时就认为：必须先扭曲自己的思维，才能研究证明。此前你已经在没有复杂逻辑的情况下证明了很多结果。形式逻辑将教给我们必要的语言、开启重要的证明方法，但请不要丢掉自然的推理能力。
+
+\section{命题}
+
+逻辑关心的是\textbf{能否从前提正确地推出结论}，而不只是结论本身是否真实。例如：
+\begin{enumerate}
+\item 苏格拉底是火星人。
+\item 火星人住在冥王星。
+\item 因此，苏格拉底住在冥王星。
+\end{enumerate}
+这是逻辑上有效的推理，即使三个陈述事实上都不真实。反之，“苏格拉底是火星人，火星人住在冥王星，所以 $2+2=4$”的结论虽真，却没有由前提推出来。\footnote{若一个论证逻辑有效，而且前提真实，则称为可靠论证（sound argument）。}数学家先陈述公理，再用逻辑推导它们的后果。寻求真理时要区分“推理有效”与“信息真实”。
+
+\subsection*{命题与开放语句}
+
+\begin{definition}[命题]\label{def:logic-statement}
+\textbf{命题}（statement）是一个具有确定真值的句子或数学表达式，即它要么为真，要么为假。
+\end{definition}
+
+句子可以是任何自然语言写成的普通句子，但并非所有句子都是命题。含义模糊的陈述或一个问题，便可能没有确定的真值。
+
+\begin{example}\label{ex:logic-statements}
+下面六项是命题：
+\begin{enumerate}
+\item $\sqrt2\in\mathbb R$：真。
+\item 所有多项式函数都连续：真。
+\item $2+3=5$：真。
+\item $\sqrt2\in\mathbb Z$：假。
+\item 每个整数都是偶数：假。
+\item $3+4=15$：假。
+\end{enumerate}
+而“$8+9$”、“$\mathbb Q$”、“$x+7$”以及“多项式可导吗？”都不是命题。最后一项是问题，不是可以直接判真假的陈述。
+\end{example}
+
+如果说“我跑过”，时间、地点、行为的含义都可能不明确；说“今天早上我跑向汽车”就更精确。数学表达式也可能含混，例如网络上经常争论的缺少足够括号的算式。一个语句若没有被清楚界定，就谈不上唯一的真值。
+
+注意：每条定理、命题、引理和推论都是\textbf{真命题}；猜想也是命题，只是人们尚不知它的真假；错误的计算式则是假命题。
+
+\textbf{开放语句}（open sentence）是尚未赋予真值、依赖某个未知量的句子或数学表达式。一旦指定未知量，它就变成有真值的命题。
+
+\begin{example}
+以下四项是开放语句：
+\[
+x+7=12,\qquad 3\mid x,\qquad
+\text{$f$ 是连续函数},\qquad\text{$x$ 是偶数}.
+\]
+例如 $x=6$ 时 $3\mid x$ 为真，$x=8$ 时为假。对于函数 $f$，还要明确函数及其定义域，才能讨论连续性。\footnote{\textbf{原著数学辨误（PDF 第 161 页）：}英文原文以 $f(t)=t^2$ 和 $f(t)=1/t$ 举例，声称前者连续而后者不连续，同时注明后者的定义域为 $\mathbb R\setminus\{0\}$。但 $f:\mathbb R\setminus\{0\}\to\mathbb R$、$f(t)=1/t$ 在\emph{整个自身定义域内均连续}；它只是在 $t=0$ 处无法连续地延拓，而 $0$ 不属于原来给定的定义域。不能把“在零点无定义”误写为“在给定定义域上不连续”。}
+\end{example}
+
+但只要出现变量，不代表就一定是开放语句：“对每个实数 $x$，有 $x-x=0$”是真命题；“$x+x=2$”在 $x$ 未指定时是开放语句。勾股定理也有变量，却是带有相应假设的真命题。
+
+通常以大写字母 $P,Q,R$ 表示命题；开放语句也可写作 $P(x),Q(x),R(x)$，以强调它们依赖变量。下面介绍把一个或多个命题组合成新命题的记号。
+
+\begin{notation}[合取、析取与否定]\label{not:connectives}
+令 $P,Q$ 为命题或开放语句。
+\[
+\begin{aligned}
+P\land Q&:\quad\text{$P$ 且 $Q$（合取）};\\
+P\lor Q&:\quad\text{$P$ 或 $Q$（允许两者都成立，析取）};\\
+\neg P&:\quad\text{并非 $P$（否定）}.
+\end{aligned}
+\]
+\end{notation}
+
+数学中的“或”是\textbf{包含式或}，允许两者同时为真；与只允许其一成立的排他式或不同。比如，欧几里得引理说“若素数 $p$ 整除 $ab$，则 $p\mid a$ 或 $p\mid b$”，也允许 $p$ 同时整除两者。
+
+\begin{example}\label{ex:logic-operators}
+设 $P$ 为“$3$ 是奇数”（真），$Q$ 为“$4$ 是偶数”（真），$R$ 为“$5$ 是偶数”（假），$S$ 为“$6$ 是奇数”（假）。于是：
+\begin{enumerate}
+\item $P\land Q$ 为真；$P\land R$ 为假。
+\item $P\lor R$ 为真；$R\lor S$ 为假。
+\item $\neg P$ 为假；$\neg S$ 为真。
+\item $P\land\neg Q$ 为假；$S\lor\neg S$ 为真。\footnote{无论 $S$ 是何命题，$S\lor\neg S$ 恒真，称为重言式（tautology）。}
+\end{enumerate}
+\end{example}
+
+如果家长说：“要出去玩，必须洗碗\emph{并且}倒垃圾”，孩子就得两件都做；换成“\emph{或者}”，则只需至少做一件。接下来介绍逻辑蕴涵。
+
+\begin{notation}[蕴涵与双条件]\label{not:implication}
+令 $P,Q$ 为命题或开放语句。
+\[
+P\Rightarrow Q:\quad\text{$P$ 蕴涵 $Q$（若 $P$ 则 $Q$）};
+\qquad
+P\Leftrightarrow Q:\quad\text{$P$ 当且仅当 $Q$}.
+\]
+\end{notation}
+
+$P\Rightarrow Q$ 称为\textbf{条件命题}；$P\Leftrightarrow Q$ 称为\textbf{双条件命题}。二者的真假将在真值表中精确定义。
+
+“若 $P$ 则 $Q$”有多种等价的自然语言表达：“当 $P$ 时 $Q$”“只要 $P$ 就 $Q$”“$Q$ 如果 $P$”“$P$ 是 $Q$ 的\textbf{充分条件}”“$Q$ 是 $P$ 的\textbf{必要条件}”，以及“$P$\textbf{只有当} $Q$ 才成立”。最后一种尤其容易被误解：$P$ 只有当 $Q$ 才成立，方向仍是 $P\Rightarrow Q$，而不是反过来。
+
+例如“如果下雨，草地就湿了”也可说成“下雨是草地湿的充分条件”。但草地湿并不能保证下雨，也许有人打开了洒水器。双条件“$P$ 当且仅当 $Q$”的意思是
+\[
+(P\Rightarrow Q)\land(Q\Rightarrow P).
+\]
+“$P$ 与 $Q$ 等价”“$P$ 是 $Q$ 的必要且充分条件”都是同一种说法。假设杰茜卡晴天总戴墨镜、非晴天绝不戴墨镜，则她戴墨镜当且仅当天晴。数学上，“$n$ 是偶数当且仅当 $n\equiv0\pmod2$”也是例子。
+
+\begin{definition}[逆命题]\label{def:converse}
+$P\Rightarrow Q$ 的\textbf{逆命题}（converse）为 $Q\Rightarrow P$。
+\end{definition}
+
+原命题为真，不代表逆命题也为真。例如“若 $x=2$，则 $x$ 是偶数”是真的，而“若 $x$ 是偶数，则 $x=2$”是假的。同样，正方形一定是长方形，长方形却未必是正方形。现实中，如果甲喜欢乙，也未必意味着乙喜欢甲。
+
+\subsection*{来自集合论的直觉}
+
+逻辑与集合运算相互对应：
+\[
+A\cap B=\{x:x\in A\land x\in B\},\qquad
+A\cup B=\{x:x\in A\lor x\in B\}.
+\]
+交集 $\cap$ 对应合取 $\land$，并集 $\cup$ 对应析取 $\lor$，补集 $A^c$ 对应否定 $\neg P$。此外，$P\Rightarrow Q$ 类比 $A\subseteq B$，而 $P\Leftrightarrow Q$ 类比集合相等 $A=B$。
+
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.92]
+\fill[black!18] (0,0) ellipse (2.2 and 1.45);
+\draw[elegantdeep,thick] (0,0) ellipse (2.2 and 1.45);
+\fill[white] (-.85,-.15) ellipse (.86 and .94);
+\draw[elegantdeep,thick] (-.85,-.15) ellipse (.86 and .94);
+\node[font=\small,align=center] at (-.85,-.13) {$x$ 是\\偶数};
+\node[font=\small,align=center] at (.85,.47) {$x$ 是\\整数};
+\end{tikzpicture}
+\caption{对照原著第 161 页第一幅集合图：偶数集合是整数集的子集；蕴涵关系 $P\Rightarrow Q$ 对应集合包含 $A\subseteq B$。}
+\end{figure}
+
+例如偶整数集合是整数集的子集，所以“$x$ 是偶数”蕴涵“$x$ 是整数”。若
+\[
+A=\{x\in\mathbb Z:2\mid x\},\qquad
+B=\{x\in\mathbb Z:3\mid x\},
+\]
+则
+\[
+A\cap B=\{x\in\mathbb Z:6\mid x\}.
+\]
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.92]
+\begin{scope}
+ \clip (-.88,0) circle (1.30);
+ \fill[black!25] (.88,0) circle (1.30);
+\end{scope}
+\draw[elegantdeep,thick] (-.88,0) circle (1.30) (.88,0) circle (1.30);
+\node[font=\small] at (-1.48,0) {$2\mid x$};
+\node[font=\small] at (1.48,0) {$3\mid x$};
+\node[font=\small] at (0,0) {$6\mid x$};
+\end{tikzpicture}
+\caption{对照原著第 161 页第二幅集合图：既能被 $2$ 整除又能被 $3$ 整除的整数，正是能够被 $6$ 整除的整数。}
+\end{figure}
+于是“$x\in\mathbb Z$ 且 $2\mid x$”与“$x\in\mathbb Z$ 且 $3\mid x$”的合取，相当于“$x\in\mathbb Z$ 且 $6\mid x$”。注意逻辑否定符也常写为 $\sim P$、$\neg P$ 或 $!P$，本书统一采用 $\neg P$。
+
+% --- 原分节：ch05-2.tex ---
+\section{真值表}
+
+\textbf{真值表}（truth table）展示若干命题的真值如何决定复合命题的真值。先看合取 $P\land Q$：
+\[
+\begin{array}{c|c|c}
+P&Q&P\land Q\\\hline
+\text{真}&\text{真}&\text{真}\\
+\text{真}&\text{假}&\text{假}\\
+\text{假}&\text{真}&\text{假}\\
+\text{假}&\text{假}&\text{假}
+\end{array}
+\]
+双竖线左边列出 $P,Q$ 的所有可能真值组合，右边给出复合命题的真值。两个命题共有四种组合；三个命题则有八种。要使“$P$ 且 $Q$”为真，两者必须同时为真。例如“$3$ 是奇数\emph{且} $5$ 是偶数”是假命题。
+
+析取“$P$ 或 $Q$”的真值表为
+\[
+\begin{array}{c|c|c}
+P&Q&P\lor Q\\\hline
+\text{真}&\text{真}&\text{真}\\
+\text{真}&\text{假}&\text{真}\\
+\text{假}&\text{真}&\text{真}\\
+\text{假}&\text{假}&\text{假}
+\end{array}
+\]
+至少一个命题为真，就足以使析取为真。否定的真值表更简单：
+\[
+\begin{array}{c|c}
+P&\neg P\\\hline
+\text{真}&\text{假}\\
+\text{假}&\text{真}
+\end{array}
+\]
+因此 $\neg\neg P$ 与 $P$ 总具有相同的真值，类似集合论中的 $(A^c)^c=A$。
+
+\begin{example}\label{ex:logic-table}
+制作 $(P\lor Q)\land\neg(P\land Q)$ 的真值表。先列出 $P\lor Q$ 和 $P\land Q$，再否定后者，最后进行合取：
+\[
+\begin{array}{cc|cc|c|c}
+P&Q&P\lor Q&P\land Q&\neg(P\land Q)&(P\lor Q)\land\neg(P\land Q)\\\hline
+\mathrm T&\mathrm T&\mathrm T&\mathrm T&\mathrm F&\mathrm F\\
+\mathrm T&\mathrm F&\mathrm T&\mathrm F&\mathrm T&\mathrm T\\
+\mathrm F&\mathrm T&\mathrm T&\mathrm F&\mathrm T&\mathrm T\\
+\mathrm F&\mathrm F&\mathrm F&\mathrm F&\mathrm T&\mathrm F
+\end{array}
+\]
+这里 $\mathrm T$ 表示真，$\mathrm F$ 表示假。该式只有当 $P,Q$ 恰好一个为真时才为真，即表达“排他式或”。
+\end{example}
+
+\subsection*{逻辑中的德摩根律}
+
+回忆第三章的集合德摩根律。对逻辑表达式，比较 $\neg(P\land Q)$ 与 $\neg P\lor\neg Q$ 的真值表：
+\[
+\begin{array}{cc|cc}
+P&Q&\neg(P\land Q)&\neg P\lor\neg Q\\\hline
+\mathrm T&\mathrm T&\mathrm F&\mathrm F\\
+\mathrm T&\mathrm F&\mathrm T&\mathrm T\\
+\mathrm F&\mathrm T&\mathrm T&\mathrm T\\
+\mathrm F&\mathrm F&\mathrm T&\mathrm T
+\end{array}
+\]
+最后两列完全一致，说明无论选择怎样的 $P,Q$，两式真值相同。这样的表达式称为\textbf{逻辑等价}（logically equivalent），记作 $\Leftrightarrow$。所以
+\[
+\neg(P\land Q)\Leftrightarrow\neg P\lor\neg Q.
+\]
+文字解释是：“$P,Q$ 并非都成立”等价于“$P$ 不成立，或 $Q$ 不成立”。
+
+第二条逻辑德摩根律为
+\[
+\neg(P\lor Q)\Leftrightarrow\neg P\land\neg Q.
+\]
+可以用同样的真值表方法证明；习题 5.22 将要求你这样做。
+
+\begin{theorem}[逻辑德摩根律]\label{thm:logic-demorgan}
+若 $P,Q$ 为命题，则
+\[
+\neg(P\land Q)\Leftrightarrow\neg P\lor\neg Q,
+\qquad
+\neg(P\lor Q)\Leftrightarrow\neg P\land\neg Q.
+\]
+\end{theorem}
+
+实际上，如果已经有合取 $\land$ 和否定 $\neg$，就可以用 $\neg(\neg P\land\neg Q)$ 表示 $P\lor Q$。从逻辑表达能力而言，这些符号并非个个都必须独立作为原始运算。
+
+\subsection*{蕴涵的真值表}
+
+数学中的定理经常具有 $P\Rightarrow Q$ 的形式。那么，$P,Q$ 的真值如何决定 $P\Rightarrow Q$ 的真假？这比合取、析取微妙。
+
+先看“若 $n=2$，则 $n$ 是偶数”。当 $n=2$ 时，前提与结论均为真，蕴涵也为真。再想 $n=3$：$n=2$ 为假，$n$ 偶也为假，但“若 $n=2$，则 $n$ 偶”仍为真。同样当 $n=4$ 时，前提为假、结论为真，原命题仍为真。
+
+\textbf{以下就是数学逻辑对蕴涵的定义}：
+\[
+\begin{array}{cc|c}
+P&Q&P\Rightarrow Q\\\hline
+\mathrm T&\mathrm T&\mathrm T\\
+\mathrm T&\mathrm F&\mathrm F\\
+\mathrm F&\mathrm T&\mathrm T\\
+\mathrm F&\mathrm F&\mathrm T
+\end{array}
+\]
+可见，\textbf{蕴涵只有在前提为真而结论为假时才为假}。第二行直观：若 $P$ 成立而 $Q$ 不成立，就直接推翻了“若 $P$ 则 $Q$”。
+
+至于最后两行，为何前提为假时蕴涵仍为真？这正是第三章已经讨论过的\textbf{空真}。例如：“若 $x\in\varnothing$，则 $x$ 是会说德语的紫色大象。”空集中根本没有元素，因此找不到使前提成立、结论却不成立的反例。
+
+原著用独角兽作比喻：“若独角兽存在，则它们会飞。”找不到不飞的独角兽来推翻这一全称式陈述；在上述经典命题逻辑的蕴涵定义下，前提为假时该蕴涵为真。相同道理也会使“所有独角兽都会飞”和“所有独角兽都不会飞”同时空真，二者并不矛盾。
+
+再看一个现实例子：老师答应“如果期末考试得 A，那么课程总评就得 A”。设 $P$ 表示“期末得 A”，$Q$ 表示“总评得 A”。可能出现四种情形：
+\[
+\begin{array}{cc|c|c}
+\text{期末}&\text{总评}&P\Rightarrow Q&\text{是否违背承诺}\\\hline
+A&A&\mathrm T&\text{否}\\
+A&B&\mathrm F&\text{是}\\
+B&A&\mathrm T&\text{否}\\
+B&B&\mathrm T&\text{否}
+\end{array}
+\]
+只有第二行违背了原来的条件式承诺。最后两行并不构成违背。\footnote{作者引述一个关于罗素的轶事：学生问“从 $1=0$ 怎样证明你是教皇？”罗素将等式两边加 $1$ 得 $2=1$，再说由他和教皇组成的二元集合于是只能有一个人，所以自己就是教皇。这个故事用荒诞感表现错误前提下的推理，并不表示 $1=0$ 在标准算术里成立。}
+
+蕴涵的定义并非说“假前提能在现实中造成任意事情”，而是关于\emph{条件命题的真值}的一项约定。明白这一点，再回头看苏格拉底与火星人的故事，就能区分前提真实与推理有效。
+
+\subsection*{双条件的真值表}
+
+现在把 $P\Rightarrow Q$ 与 $Q\Rightarrow P$ 两张表组合起来。$P\Leftrightarrow Q$ 意味着这两个方向都成立，因此
+\[
+\begin{array}{cc|cc|c}
+P&Q&P\Rightarrow Q&Q\Rightarrow P&P\Leftrightarrow Q\\\hline
+\mathrm T&\mathrm T&\mathrm T&\mathrm T&\mathrm T\\
+\mathrm T&\mathrm F&\mathrm F&\mathrm T&\mathrm F\\
+\mathrm F&\mathrm T&\mathrm T&\mathrm F&\mathrm F\\
+\mathrm F&\mathrm F&\mathrm T&\mathrm T&\mathrm T
+\end{array}
+\]
+\textbf{双条件恰在 $P,Q$ 真值相同时为真}。请记住：$P,Q$ 自身各自的真假，与复合命题 $P\Rightarrow Q$、$P\Leftrightarrow Q$ 的真假，是不同层次的事情。真值表的用途，正是帮助我们明确地区分它们。
+
+% --- 原分节：ch05-3.tex ---
+\section{量词与否定}
+
+先想一道谜题。某餐馆的招牌写着：
+
+\begin{center}
+\emph{好吃的不便宜，便宜的不好吃。}
+\end{center}
+
+这两句话说的是同一回事，还是两件不同的事？先保留你的判断，我们将在本节末尾回到它。
+
+\subsection*{量词}
+
+“$n$ 是偶数”在 $n$ 未给定时不是命题。可以指定 $n=5$ 或 $n=6$，让它变成有确定真值的陈述；另一种重要的办法则是加入\textbf{量词}。
+
+例如，“对每个 $n\in\mathbb N$，$n$ 都是偶数”是假命题，因为 $n=5$ 就是反例。“存在某个 $n\in\mathbb N$，使 $n$ 是偶数”却是真命题，例如 $n=6$ 就满足。
+
+\textbf{全称量词} $\forall$ 读作“对所有”“对任意”“对每一个”；\textbf{存在量词} $\exists$ 读作“存在”“至少有一个”。此外，$\nexists$ 表示“不存在”，$\exists!$ 表示“存在唯一一个”。
+
+\begin{example}\label{ex:quantifiers}
+下面是几个为真的量词命题：
+\[
+\begin{aligned}
+&\exists n\in\mathbb N,\ \sqrt n\in\mathbb N;\\
+&\forall n\in\mathbb N,\ n\in\mathbb R;\\
+&\nexists n\in\mathbb N,\ n=n+1.
+\end{aligned}
+\]
+第一句是“存在一个自然数，其算术平方根仍为自然数”（例如 $n=4$）；第二句是“每个自然数都是实数”；第三句是“不存在等于自身加一的自然数”。
+
+下面的陈述也为真：
+\[
+\forall x\in\mathbb R,\ \exists y\in\mathbb R,\ x^2=y.
+\]
+它说的是\emph{每个实数的平方都是某个实数}。但如果交换量词顺序，
+\[
+\exists x\in\mathbb R,\ \forall y\in\mathbb R,\ x^2=y,
+\]
+意思就变成“存在一个固定的实数 $x$，它的平方等于\emph{每一个}实数 $y$”，显然为假。
+\end{example}
+
+\textbf{量词顺序非常重要。} 上述两个命题并不是都在谈“每个实数是否有平方根”。后一个命题要求\emph{同一个} $x^2$ 等于所有实数；前一个只要求对每个 $x$ 找到相应的 $y$。原稿紧接两式之后写了一段与这两个量词公式不一致的“平方根”解释，与所列量词公式不符；这里按照公式的实际含义理解。
+
+虽然此处使用 $\forall,\exists$ 很方便，作者建议在\emph{正式证明}中尽量改用完整文字：“任取”“对于每个”“存在某个”，而不是堆砌量词符号。课堂草算、板书或考试中使用它们则完全可以。
+
+\subsection*{命题的否定}
+
+前文用 $\neg P$ 表示“并非 $P$”。看看下面的例子：
+\begin{enumerate}
+\item $P$：“苏格拉底是狗，而且亚里士多德是猫”；其否定是“苏格拉底不是狗，\emph{或者}亚里士多德不是猫”。
+\item $Q$：“柏拉图是海象，或者柏拉图是黑猩猩”；其否定是“柏拉图既不是海象，\emph{也不是}黑猩猩”。
+\item $R$：“所有克里特人都说谎”；其否定是“\emph{并非所有}克里特人都说谎”，也即“\emph{至少存在}一位不说谎的克里特人”。
+\item $S$：“这个房间里有人困了”；其否定是“这个房间里没有任何人困了”，也即“这个房间里的每个人都不困”。
+\end{enumerate}
+
+第一个例子把“且”变成“或”，第二个把“或”变成“且”；第三个把“所有”变成“存在”，第四个则相反。这提示如下规则：
+\[
+\begin{aligned}
+\neg(P\land Q)&\Leftrightarrow\neg P\lor\neg Q,\\
+\neg(P\lor Q)&\Leftrightarrow\neg P\land\neg Q,\\
+\neg(\forall x\in S,\ P(x))&\Leftrightarrow
+\exists x\in S,\ \neg P(x),\\
+\neg(\exists x\in S,\ P(x))&\Leftrightarrow
+\forall x\in S,\ \neg P(x).
+\end{aligned}
+\]
+第三、四条说明：量词的否定不仅要交换“全称”和“存在”，也要否定其后被量化的性质。
+
+\begin{example}
+\begin{enumerate}
+\item 德摩根律指出 $\neg(P\land Q)$ 等价于 $\neg P\lor\neg Q$，因此“并非 $P,Q$ 都真”等价于“至少有一个为假”。
+\item 设 $R$ 表示“对每个实数 $x$，存在实数 $y$，使 $y^3=x$”，即
+\[
+R:\ \forall x\in\mathbb R,\ \exists y\in\mathbb R,\ y^3=x.
+\]
+那么其否定为
+\[
+\neg R:\ \exists x\in\mathbb R,\ \forall y\in\mathbb R,\ y^3\ne x.
+\]
+$R$ 为真，因为每个实数都有实数立方根；所以 $\neg R$ 为假。
+\end{enumerate}
+\end{example}
+
+这里没有把“$x\in\mathbb R$”否定为“$x\notin\mathbb R$”。原因是原命题只讨论\emph{实数域内的} $x$，其否定也必须在这个范围内寻找反例。例如要反驳“每一位 NBA 球员都能扣篮”，你必须找到一个不会扣篮的 NBA 球员；不能拿一个不在 NBA 效力的网球选手充作反例。
+
+\subsection*{蕴涵的否定}
+
+对于 $P\Rightarrow Q$，真值表告诉我们它只有在 $P$ 真、$Q$ 假时才为假。因此
+\[
+\boxed{\neg(P\Rightarrow Q)\Leftrightarrow P\land\neg Q}.
+\]
+也就是说，要推翻“如果 $P$ 则 $Q$”，只需给出一个满足 $P$ 却不满足 $Q$ 的反例。
+
+\begin{example}\label{ex:negating-quant}
+令 $S$ 为“对每个自然数 $n$，若 $3\mid n$，则 $6\mid n$”，符号化为
+\[
+S:\quad\forall n\in\mathbb N,\ (3\mid n)\Rightarrow(6\mid n).
+\]
+于是
+\[
+\begin{aligned}
+\neg S
+&:\quad\exists n\in\mathbb N,\ 
+\neg\bigl[(3\mid n)\Rightarrow(6\mid n)\bigr]\\
+&\Leftrightarrow\exists n\in\mathbb N,\ (3\mid n)\land(6\nmid n).
+\end{aligned}
+\]
+用文字说，就是“存在某个自然数，能被 $3$ 整除，却不能被 $6$ 整除”。它是真的，例如 $n=3$。
+\end{example}
+
+\subsection*{逆否命题}
+
+请回忆第 5.1 节的“逆命题”。接下来是另一个非常重要的概念。
+
+\begin{definition}[逆否命题]\label{def:contrapositive}
+蕴涵 $P\Rightarrow Q$ 的\textbf{逆否命题}（contrapositive）是 $\neg Q\Rightarrow\neg P$。
+\end{definition}
+
+比较原蕴涵和逆否命题的真值表：
+\[
+\begin{array}{cc|cc|cc}
+P&Q&\neg Q&\neg P&P\Rightarrow Q&\neg Q\Rightarrow\neg P\\\hline
+\mathrm T&\mathrm T&\mathrm F&\mathrm F&\mathrm T&\mathrm T\\
+\mathrm T&\mathrm F&\mathrm T&\mathrm F&\mathrm F&\mathrm F\\
+\mathrm F&\mathrm T&\mathrm F&\mathrm T&\mathrm T&\mathrm T\\
+\mathrm F&\mathrm F&\mathrm T&\mathrm T&\mathrm T&\mathrm T
+\end{array}
+\]
+最后两列完全一致。这表明任何蕴涵都与其逆否命题逻辑等价。
+
+\begin{theorem}[蕴涵与逆否命题等价]\label{thm:contrapositive}
+对任意命题 $P,Q$，
+\[
+(P\Rightarrow Q)\Leftrightarrow(\neg Q\Rightarrow\neg P).
+\]
+\end{theorem}
+
+现在回到餐馆招牌：
+\begin{center}
+\textbf{好吃的不便宜；便宜的不好吃。}
+\end{center}
+用 $F$ 表示一道食物，第一句话的形式是“$F$ 好吃 $\Rightarrow$ $F$ 不便宜”，第二句话则是“$F$ 便宜 $\Rightarrow$ $F$ 不好吃”。而后者恰是前者的逆否命题。因此两句话\textbf{逻辑等价}：它们都在说不存在既便宜又好吃的食物。
+
+下一章将围绕\textbf{逆否证明法}详细讨论如何利用这一事实证明定理。
+
+% --- 原分节：ch05-4.tex ---
+\section{证明带量词的命题}
+
+本节简要讨论\textbf{存在性证明}（“存在……”类型）和\textbf{全称性证明}（“对所有……”类型）。
+
+\subsection*{存在性证明}
+
+证明存在性命题的最直接方式是给出满足条件的例子。例如，要证明“存在一块棋盘的完美覆盖”，第一章已经展示了具体的铺砖方法。又如“存在恰好有三个正因数的整数”，只需给出 $4$，它的正因数恰好是 $1,2,4$。通过\emph{构造}一个例子完成存在性证明，称为\textbf{构造性证明}。
+
+也可以不用明确构造所求对象，而间接证明它一定存在，这称为\textbf{非构造性证明}。这类证明常利用另一个已有定理。例如实分析中的\textbf{介值定理}指出：若连续函数 $f$ 满足 $f(a)<0$、$f(b)>0$，则必存在某个 $c\in(a,b)$ 使 $f(c)=0$。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.88,>=Stealth]
+\draw[->,black!70] (-.3,0)--(5.6,0) node[right] {$x$};
+\draw[->,black!70] (0,-1.6)--(0,2.15) node[above] {$y$};
+\draw[elegantblue,very thick] plot[smooth] coordinates {(.55,-1.25)(1.4,-.95)(2.45,-.45)(3.15,.25)(4.4,1.4)(5,1.8)};
+\draw[dashed,black!45] (1.1,0)--(1.1,-1.1) (4.5,0)--(4.5,1.4);
+% 曲线在(2.45,-.45)与(3.15,.25)之间穿过x轴，线性估算交点x约2.90。
+\fill[elegantdeep] (2.90,0) circle (2pt);
+\node[below] at (1.1,0) {$a$};\node[below] at (2.90,0) {$c$};\node[below] at (4.5,0) {$b$};
+\end{tikzpicture}
+\caption{连续曲线从负值跨到正值，必在中间经过零点。}
+\end{figure}
+
+例如要求证明存在实数 $c$ 满足
+\[
+c^7=c^2+1.
+\]
+令 $f(x)=x^7-x^2-1$，计算得
+\[
+f(1)=-1<0,\qquad f(2)=128-4-1=123>0.
+\]
+多项式函数连续，因此介值定理保证存在 $c\in(1,2)$ 使 $f(c)=0$，即 $c^7=c^2+1$。我们没有求出 $c$ 的精确值，却已证明它必然存在。第一章的抽屉原理也是如此：它不告诉我们哪只盒子一定装了两个物件，只保证至少有这样一只盒子。
+
+\subsection*{全称性证明}
+
+要证明“对所有 $x\in A$，性质 $P(x)$ 成立”，通常任取一个\textbf{任意而固定的} $x\in A$，证明 $P(x)$，再指出论证没有用到这个 $x$ 的其他特殊性。因此推理适用于 $A$ 中的每个元素。
+
+例如若要证明“对每个奇整数 $n$，$n+1$ 为偶数”，不必逐一检查 $1,3,5,\ldots$。只需任取奇整数 $n$，写成
+\[
+n=2a+1\qquad(a\in\mathbb Z),
+\]
+于是
+\[
+n+1=2(a+1)
+\]
+为偶数。这里没有限定 $n$ 是哪个奇数，所以命题对所有奇整数都成立。
+
+实分析中有不少同时使用全称量词与存在量词的定义。例如数列 $(a_n)$ \textbf{收敛到}实数 $a$，意味着：
+\[
+\forall\varepsilon>0,\ \exists N\in\mathbb R,\
+\forall\text{整数 }n>N,\quad |a_n-a|<\varepsilon.
+\]
+这也是一条全称陈述，因为它以“对每个 $\varepsilon>0$”开始，但其中还包含存在性条件。掌握这类定义是训练量词思维的好办法。本章补充例题将用数页篇幅讨论数列极限的证明，原著还预告其后会有一段实分析导论。\footnote{\textbf{原书底本说明：}英文 PDF 第 179 页预告第五章之后有《实分析导论》（Introduction to Real Analysis），但此次所附 PDF 第 199 页结束第五章习题，第 200 页空白，第 201 页立即进入第六章；所预告的独立导论未包含在这份底本中。译稿不凭空补写缺失附录。}
+
+\section{悖论}
+
+结束逻辑主体内容之前，我们来谈谈\textbf{悖论}。这个词的用法很多，因此不容易给出统一定义。有时“悖论”只是指\emph{反直觉}的结果，并不意味着逻辑出了问题。
+
+例如辛普森悖论：在 1995 年和 1996 年单独计算棒球击球率时，德里克·基特均低于大卫·贾斯蒂斯；但把两年数据合并，基特的总击球率反而更高：
+\[
+\begin{array}{c|ccc}
+&1995&1996&\text{合计}\\\hline
+\text{基特}&12/48=.250&183/582\approx .314&195/630\approx .310\\
+\text{贾斯蒂斯}&104/411\approx .253&45/140\approx .321&149/551\approx .270
+\end{array}
+\]
+这与两人的样本数量不同有关，不能简单地把两年的比率直接平均。作者还引用 2000—2015 年美国教育分组的\textbf{收入中位数变化}作为第二个例子。原稿脚注按最高学历分别列出：高中未毕业者下降 $7.9\%$、高中毕业者下降 $4.7\%$、读过一些大学课程者下降 $7.6\%$、至少取得一个大学学位者下降 $1.2\%$，而\textbf{整体中位收入反而上升 $0.9\%$}。总体与各组变化方向不同，可以与群体构成变化有关；不能直接平均各组中位数来重建总体中位数。
+
+另一类“悖论”不过是像魔术一样\emph{隐藏了非法步骤}。例如第一章的“证明 $2=1$”：
+\[
+\begin{aligned}
+x=y&\Rightarrow x^2=xy\\
+&\Rightarrow x^2-y^2=xy-y^2\\
+&\Rightarrow(x+y)(x-y)=y(x-y)\\
+&\Rightarrow x+y=y\\
+&\Rightarrow2y=y\\
+&\Rightarrow2=1.
+\end{aligned}
+\]
+既然 $x=y$，则 $x-y=0$。从第三行到第四行偷偷约去 $x-y$，其实是除以零；这不是数学真理互相矛盾，而是论证本身无效。许多视觉型和动画型“悖论”也利用了类似技巧。
+
+还有一些悖论更令人不安。芝诺的\textbf{阿基里斯与乌龟}问题，似乎论证了一旦乌龟有一点领先优势，跑得快的阿基里斯就永远追不上它。现代微积分解释了无穷多段时间可以具有有限总和，因此这个反直觉结论并不成立。
+
+真正促使数学家反思基本概念的著名例子是\textbf{罗素悖论}。朴素地想，既然集合的元素也可以是集合，不妨考虑
+\[
+R=\{x:x\notin x\},
+\]
+即“所有不属于自身的集合所组成的集合”。那么问题是：$R\in R$ 吗？如果 $R\notin R$，根据定义就应有 $R\in R$；但如果 $R\in R$，根据定义又应有 $R\notin R$。于是得到
+\[
+R\in R\quad\Longleftrightarrow\quad R\notin R,
+\]
+构成矛盾。这说明不能不加限制地把任意文字描述的“对象总体”都视为集合。现代公理化集合论用更加谨慎的公理处理“哪些集合可以存在”的问题。\footnote{原书因此打趣说，第三章学过的集合论被更严谨的理论称为“朴素集合论”。}
+
+语言中也有自我指涉的趣事。一个形容词若描述的性质适用于它自身，就称为\textbf{自适用的}（autological）。例如英文 \textit{unhyphenated}（没有连字符的）本身确实不带连字符；而 \textit{pentasyllabic}（五音节的）本身也有五个音节。作者还以 \textit{oxymoron}（矛盾修辞）与 \textit{preposterous} 为例，玩起词源与自描述的文字游戏。
+
+若形容词不描述它自己，则称为\textbf{非自适用的}（heterological）。那么“非自适用的”这个词本身是非自适用的吗？如果它描述自身，就按其意思不能描述自身；如果它不描述自身，它又恰恰具有所描述的性质。这就是\textbf{格雷林—纳尔逊悖论}。与之类似的理发师难题是：“一个理发师给镇上所有且仅有那些不给自己理发的人理发，那么他会给自己理发吗？”
+
+在严格的数学体系中，真正的矛盾通常显示某个定义、公理或推理假设需要修正。至于辛普森悖论、芝诺悖论之类的名称，更多强调它们违背了初看时的直觉；一旦理解其结构，便不存在逻辑矛盾。
+
+作者最后感叹，数学追求严谨和可以认识的真理，而物理学中的相对论、量子力学也曾产生许多富有启发性的“悖论”。数学在严格公理框架内仍有极其广阔的探索空间，值得我们深入其中。
+
+% --- 原分节：ch05-5.tex ---
+\section{补充例题}
+
+\subsection*{三个及更多命题的真值表}
+
+真值表不仅能处理 $P,Q$ 两个命题，还能处理任意多个命题。三个命题 $P,Q,R$ 各有两个可能的真值，因此共有
+\[
+2^3=8
+\]
+种真值组合：
+\[
+\begin{array}{ccc|c}
+P&Q&R&\text{组合序号}\\\hline
+\mathrm T&\mathrm T&\mathrm T&1\\
+\mathrm T&\mathrm T&\mathrm F&2\\
+\mathrm T&\mathrm F&\mathrm T&3\\
+\mathrm T&\mathrm F&\mathrm F&4\\
+\mathrm F&\mathrm T&\mathrm T&5\\
+\mathrm F&\mathrm T&\mathrm F&6\\
+\mathrm F&\mathrm F&\mathrm T&7\\
+\mathrm F&\mathrm F&\mathrm F&8
+\end{array}
+\]
+
+\begin{example}\label{ex:three-truth}
+下表是复合命题 $(\neg P)\Leftrightarrow(Q\lor R)$ 的真值表：
+\[
+\begin{array}{ccc|cc|c}
+P&Q&R&\neg P&Q\lor R&(\neg P)\Leftrightarrow(Q\lor R)\\\hline
+\mathrm T&\mathrm T&\mathrm T&\mathrm F&\mathrm T&\mathrm F\\
+\mathrm T&\mathrm T&\mathrm F&\mathrm F&\mathrm T&\mathrm F\\
+\mathrm T&\mathrm F&\mathrm T&\mathrm F&\mathrm T&\mathrm F\\
+\mathrm T&\mathrm F&\mathrm F&\mathrm F&\mathrm F&\mathrm T\\
+\mathrm F&\mathrm T&\mathrm T&\mathrm T&\mathrm T&\mathrm T\\
+\mathrm F&\mathrm T&\mathrm F&\mathrm T&\mathrm T&\mathrm T\\
+\mathrm F&\mathrm F&\mathrm T&\mathrm T&\mathrm T&\mathrm T\\
+\mathrm F&\mathrm F&\mathrm F&\mathrm T&\mathrm F&\mathrm F
+\end{array}
+\]
+\end{example}
+
+如果使用四个命题 $P,Q,R,S$，表格就需要 $2^4=16$ 行。一般地，$m$ 个不同命题的完整真值表有 $2^m$ 行，必须涵盖真与假的所有组合，不能漏掉其中的情况。
+
+\subsection*{证明数列收敛}
+
+本节通过数列收敛来练习全称量词与存在量词的嵌套使用。数列可以看成一个无穷数字列表，例如
+\[
+1,\frac12,\frac13,\frac14,\frac15,\ldots.
+\]
+这些项越来越接近零，因此说数列\textbf{收敛到}零。
+
+但是，“越来越接近”还不够严格。例如
+\[
+1.1,\ 1.01,\ 1.001,\ 1.0001,\ 1.00001,\ldots
+\]
+这列数的每一项与 $0$ 的距离\textbf{确实严格小于前一项的距离}：$1.1>1.01>1.001>\cdots>1$。但距离始终\textbf{大于 $1$}，数列实际趋于 $1$ 而不是 $0$。所以，“到 $0$ 的距离逐项缩小”并不意味着“到 $0$ 的距离能变得任意小”。真正的收敛要求的是：对每个 $\varepsilon>0$，从某项起到极限的距离\textbf{始终小于 $\varepsilon$}。
+
+设一般数列为 $a_1,a_2,a_3,\ldots$。如果它收敛到实数 $a$，那么从某项起，所有后续项都应落在 $a$ 的 $0.5$ 邻域内；再往后，应该落在 $0.1$ 邻域内；对于更小的 $0.0001$ 也一样。事实上，\emph{任何}正的容许误差都必须可以满足，而且一旦进入该误差带，后续各项要始终在其中。
+
+\begin{figure}[htbp]\centering
+% 英文PDF物理第185页: 同一列点，两个逐渐缩窄的eps-neighborhood。
+\begin{tikzpicture}[scale=.71,>=Stealth]
+\begin{scope}[yshift=0cm]
+\fill[elegantblue!13] (0,0.20) rectangle (10.35,1.60);
+\draw[->,black!60] (0,-.30)--(10.70,-.30) node[right,font=\scriptsize] {$n$};
+\draw[->,black!60] (0,-.40)--(0,2.42);
+\draw[thin,elegantdeep!70] (0,1.60)--(10.35,1.60) node[right,font=\scriptsize] {$a+\varepsilon$};
+\draw[thin,densely dashed,black!70] (0,.90)--(10.35,.90) node[right,font=\scriptsize] {$a$};
+\draw[thin,elegantdeep!70] (0,0.20)--(10.35,0.20) node[right,font=\scriptsize] {$a-\varepsilon$};
+\draw[dashed,elegantblue] (4.9,-.30)--(4.9,2.26);
+\node[font=\scriptsize,below=3pt] at (4.9,-.30) {$N$};
+\foreach \px/\py in {.7/2.2,1.65/-.1,2.5/1.84,3.45/.06,4.3/1.62,5.2/.55,6.1/1.17,7/.74,7.9/1.0,8.8/.86,9.7/.95}{\fill[elegantdeep] (\px,\py) circle (2pt);}
+\end{scope}
+\begin{scope}[yshift=-3.25cm]
+\fill[elegantblue!13] (0,0.55) rectangle (10.35,1.25);
+\draw[->,black!60] (0,-.30)--(10.70,-.30) node[right,font=\scriptsize] {$n$};
+\draw[->,black!60] (0,-.40)--(0,2.42);
+\draw[thin,elegantdeep!70] (0,1.25)--(10.35,1.25) node[right,font=\scriptsize] {$a+\varepsilon_2$};
+\draw[thin,densely dashed,black!70] (0,.90)--(10.35,.90) node[right,font=\scriptsize] {$a$};
+\draw[thin,elegantdeep!70] (0,0.55)--(10.35,0.55) node[right,font=\scriptsize] {$a-\varepsilon_2$};
+\draw[dashed,elegantblue] (6.9,-.30)--(6.9,2.26);
+\node[font=\scriptsize,below=3pt] at (6.9,-.30) {$N_2$};
+\foreach \px/\py in {.7/2.2,1.65/-.1,2.5/1.84,3.45/.06,4.3/1.62,5.2/.55,6.1/1.17,7/.74,7.9/1.0,8.8/.86,9.7/.95}{\fill[elegantdeep] (\px,\py) circle (2pt);}
+\end{scope}
+\end{tikzpicture}
+\caption{对照原著物理第 185 页：同一列数列的两种 $\varepsilon$ 邻域；当 $\varepsilon_2<\varepsilon$ 时，应相应增大阈值至 $N_2>N$。}
+\end{figure}
+
+当误差 $\varepsilon$ 缩小时，可能需要取更大的 $N$，才能保证此后所有项都落入更窄的范围。这就是收敛的量词结构。
+
+\begin{definition}[数列与收敛]\label{def:sequence-limit}
+\begin{enumerate}
+\item 数列 $a_1,a_2,a_3,\ldots$ 记作 $(a_n)$。
+\item 若对\textbf{任意} $\varepsilon>0$，都\textbf{存在}某个 $N\in\mathbb R$，使每个满足 $n>N$ 的自然数下标 $n$ 都有
+\[
+|a_n-a|<\varepsilon,
+\]
+则称数列 $(a_n)$ \textbf{收敛到} $a\in\mathbb R$。
+\item 此时记作 $a_n\to a$，并称 $a$ 为数列的\textbf{极限}。
+\end{enumerate}
+\end{definition}
+
+这里的 $N$ 可以依赖于 $\varepsilon$，并不要求存在一个同时适合所有正 $\varepsilon$ 的 $N$。例如 $a_n=1+10^{-n}$ 到 $0$ 的距离虽逐项减小，但对 $\varepsilon=1$，任何 $N$ 都不能使此后各项与 $0$ 的距离小于 $1$。我们只需要：\emph{给定一个任意正误差后，能够找到一处足够靠后的界限，使其后所有项都在误差带内。}
+
+\begin{outline}[证明数列收敛的步骤]\label{outline:epsilon-N}
+为了证明 $a_n\to a$，建议先做探索计算：
+
+\textbf{第 0 步：} 从希望得到的 $|a_n-a|<\varepsilon$ 开始，倒推解出对 $n$ 的条件，从而确定一个合适的 $N$。
+
+正式证明则按相反方向进行：
+
+\textbf{第 1 步：} 任取 $\varepsilon>0$。
+
+\textbf{第 2 步：} 根据探索计算选择 $N$，并任取 $n>N$。
+
+\textbf{第 3 步：} 从 $n>N$ 正向推导 $|a_n-a|<\varepsilon$，最后引用定义得出极限。
+\end{outline}
+
+探索的核心是从\emph{结论}倒推，寻找能够保证结论的起点；正式证明却必须从这个起点出发，逐步推出结论。这是解证明题的重要技巧。
+
+\begin{proposition}\label{prop:one-over-n}
+令 $a_n=1/n$，则 $a_n\to0$。
+\end{proposition}
+
+\begin{figure}[htbp]\centering
+% 原著物理PDF第187页：实点为数列 1/n，N 右侧全落入零的 eps 带。
+% 示例 eps=0.26, N=4：任意整数 n>4 均有 1/n<0.26。
+\begin{tikzpicture}[scale=.80,>=Stealth]
+ \fill[elegantblue!14] (0,-.06) rectangle (10.45,.66);
+ \draw[->,black!60] (0,-.35)--(10.75,-.35) node[right,font=\scriptsize] {$n$};
+ \draw[->,black!60] (0,-.48)--(0,1.88);
+ \draw[densely dashed,black!65] (0,.30)--(10.45,.30)
+    node[right,font=\scriptsize] {$0$};
+ \draw[elegantdeep,thin] (0,.625)--(10.45,.625)
+    node[right,font=\scriptsize] {$0+\varepsilon$};
+ \draw[elegantdeep,thin] (0,-.025)--(10.45,-.025)
+    node[right,font=\scriptsize] {$0-\varepsilon$};
+ \draw[dashed,elegantblue,thin] (3.20,-.35)--(3.20,1.7);
+ \node[below,font=\scriptsize] at (3.20,-.35) {$N$};
+ \foreach \n in {1,...,12}{
+    \pgfmathsetmacro{\yy}{.30+1.25/\n}
+    \fill[elegantdeep] ({.80*\n},{\yy}) circle (2.15pt);
+ }
+\end{tikzpicture}
+\caption{对照原著第183页的 $a_n=1/n\to0$ 图：示例取 $\varepsilon=0.26$ 和 $N=4$，所有 $n>N$ 的点均在零附近的误差带内部。}
+\end{figure}
+
+\scratch 给定 $\varepsilon>0$，想让
+\[
+|a_n-0|=\frac1n<\varepsilon,
+\]
+等价于要求
+\[
+n>\frac1\varepsilon.
+\]
+因此可选 $N=1/\varepsilon$。
+
+\begin{proof}
+任取 $\varepsilon>0$，令 $N=1/\varepsilon$。对于每个自然数 $n>N$，
+\[
+|a_n-0|=\frac1n<\frac1N=\varepsilon.
+\]
+根据定义~\ref{def:sequence-limit}，$a_n\to0$。
+\end{proof}
+
+\begin{proposition}\label{prop:two-minus}
+令 $a_n=2-\frac1{n^2}$，则 $a_n\to2$。
+\end{proposition}
+
+\begin{figure}[htbp]\centering
+% 原著PDF物理第188页：a_n=2-1/n^2 单调从下方趋于 2。
+% 示例 eps=0.10, N=3：n>3 时 1/n^2<0.1。
+\begin{tikzpicture}[scale=.80,>=Stealth]
+ \fill[elegantblue!14] (0,1.38) rectangle (10.45,1.62);
+ \draw[->,black!60] (0,0)--(10.75,0) node[right,font=\scriptsize] {$n$};
+ \draw[->,black!60] (0,-.15)--(0,2.0);
+ \draw[elegantdeep,thin] (0,1.62)--(10.45,1.62)
+    node[right,font=\scriptsize] {$2+\varepsilon$};
+ \draw[black!65,densely dashed] (0,1.50)--(10.45,1.50)
+    node[right,font=\scriptsize] {$2$};
+ \draw[elegantdeep,thin] (0,1.38)--(10.45,1.38)
+    node[right,font=\scriptsize] {$2-\varepsilon$};
+ \draw[dashed,elegantblue,thin] (2.40,0)--(2.40,1.88);
+ \node[below,font=\scriptsize] at (2.40,0) {$N$};
+ \foreach \n in {1,...,12}{
+    \pgfmathsetmacro{\yy}{1.50-1.2/(\n*\n)}
+    \fill[elegantdeep] ({.80*\n},{\yy}) circle (2.15pt);
+ }
+\end{tikzpicture}
+\caption{对照原著第184页的 $a_n=2-1/n^2\to2$ 图：示例取 $\varepsilon=0.10$、$N=3$，其后的所有点都落入 $2$ 的误差带。}
+\end{figure}
+
+\scratch 从目标出发，
+\[
+\left|\left(2-\frac1{n^2}\right)-2\right|
+=\frac1{n^2}<\varepsilon
+\quad\Longleftrightarrow\quad
+n>\frac1{\sqrt\varepsilon}.
+\]
+只需取 $N=1/\sqrt\varepsilon$。
+
+\begin{proof}
+任取 $\varepsilon>0$，令 $N=1/\sqrt\varepsilon$。任意 $n>N$ 均满足
+\[
+\left|a_n-2\right|=\frac1{n^2}
+<\frac1{N^2}=\varepsilon.
+\]
+因此由收敛定义，$a_n\to2$。
+\end{proof}
+
+\begin{proposition}\label{prop:three-ratio}
+令 $a_n=\frac{3n+1}{n+2}$，则 $a_n\to3$。
+\end{proposition}
+
+\scratch 从所需的误差估计出发：
+\[
+\begin{aligned}
+\left|\frac{3n+1}{n+2}-3\right|
+&=\left|\frac{3n+1-3n-6}{n+2}\right|\\
+&=\frac5{n+2}<\varepsilon
+\quad\Longleftrightarrow\quad
+n>\frac5\varepsilon-2.
+\end{aligned}
+\]
+因此取 $N=5/\varepsilon-2$ 即可。即使这个 $N$ 为负数，原书允许 $N\in\mathbb R$，定义仍然有效；这里自然数下标 $n$ 始终大于 $0$，分母正。
+
+\begin{proof}
+任取 $\varepsilon>0$，令 $N=5/\varepsilon-2$。对任意自然数 $n>N$，由于 $n+2>5/\varepsilon$，
+\[
+\left|a_n-3\right|
+=\left|\frac{3n+1}{n+2}-3\right|
+=\frac5{n+2}<\varepsilon.
+\]
+因此 $a_n\to3$。
+\end{proof}
+
+原稿在命题~\ref{prop:three-ratio}的探索末尾有一处把 $3n+1$ 误写成 $3n-1$，又在正式证明中出现带缺失分数线的表达；由正确的代数运算可得 $(3n+1)/(n+2)$。上述三个证明还共同说明：不同数列需要不同的 $N(\varepsilon)$，但全都遵循量词次序“任取 $\varepsilon$，再选择 $N$”。
+
+% --- 原分节：ch05-tips.tex ---
+\section*{第五章：学习建议}
+\addcontentsline{toc}{section}{第五章：学习建议}
+
+\begin{itemize}
+\item \textbf{学习形式逻辑的目的，是训练精确解读陈述的能力。} 在今后的课程里，即使你从不再亲手画出真值表，也需要熟练使用量词、否定和逆否命题。研究数学的人未必经常明确写出真值表，却会不断依赖这些逻辑规则。
+
+\item \textbf{前提为假时蕴涵为真，确实比较反直觉。} 幸运的是，高等数学中通常假设前提成立，或已经知道前提为真；只有为了讨论逻辑语义时，才会频繁考虑“前提已知为假，蕴涵仍被判真”的情形。不过，既然学过，就应明白其中的严格含义，而不是凭日常语言判断。
+
+\item 原作者还拿逻辑学家喜欢蓄胡须和穿奇特鞋子开玩笑。这是一种幽默，不是研究逻辑的条件。
+
+\item \textbf{注意正式数学写作中的语言和标点。} 英文里“if..., then...”句式在两部分之间通常使用逗号。本书给出如下例子：
+\begin{enumerate}
+\item 若 $n$ 是奇数，则 $n^2$ 是奇数。
+\item 若 $p$ 与 $p+2$ 均为素数，则称它们为\textbf{孪生素数}。
+\item 若 $p$ 与 $p+4$ 均为素数，则称它们为\textbf{表亲素数}。
+\item 若 $p$ 与 $p+6$ 均为素数，则称它们为\textbf{性感素数}（sexy primes）。\footnote{这一术语确实存在，来自拉丁语 \textit{sex}“六”，并非日常形容词的意思。}
+\end{enumerate}
+请自行思考：是否可能有四个素数恰好构成 $p,p+2,p+4,p+6$？可尝试对模 $3$ 的余数分类。这里中文译稿统一用逗号连接“若……，则……”，符合中文阅读习惯。
+
+\item \textbf{数学定义中的“如果”常带有“当且仅当”的意思。} 例如定义“$n$ 为偶数，如果存在整数 $k$ 使 $n=2k$”，实际上要表述的就是两者等价，而不是仅有一个方向。这种定义用法须与普通定理中的单向蕴涵区分，不能推广到所有“如果”陈述。
+
+\item 除了德摩根律，还有下列\textbf{分配律}：
+\[
+\begin{aligned}
+P\land(Q\lor R)&\Leftrightarrow(P\land Q)\lor(P\land R),\\
+P\lor(Q\land R)&\Leftrightarrow(P\lor Q)\land(P\lor R),
+\end{aligned}
+\]
+以及\textbf{结合律}：
+\[
+\begin{aligned}
+P\land(Q\land R)&\Leftrightarrow(P\land Q)\land R,\\
+P\lor(Q\lor R)&\Leftrightarrow(P\lor Q)\lor R.
+\end{aligned}
+\]
+它们都能用真值表证明。正如德摩根律，逻辑中的合取、析取与集合中的交、并一一对应，因此换成集合运算后，这些定律同样成立。
+
+\item \textbf{存在性之外，还可能需要唯一性。} 微分方程及其他数学领域经常要求证明某对象不仅存在，而且\emph{恰好存在一个}。证明唯一性通常需要假设有两个符合条件的对象，再推出它们其实相同。
+
+\item 请继续与你的学习小组一起练习。作者在原稿里感谢了本科时期的学习伙伴 Zach、Adam、Hotovy、Corey 和 Laila，他们的帮助对他很重要。
+
+\item \textbf{逻辑学家的术语有时与数学家不同。} 数学中常说的“直接证明”，逻辑学家有时称为“条件证明”；而他们说的“直接证明”可能专指不依赖额外假设而建立一个命题。
+
+\item 本章最后，作者用一段合乎逻辑的推理呼吁数学教育的普及：如果数学兴趣与才能不应受人口背景因素左右，而帮助所有有教育热情的人追求目标是一项正当事业，那么数学教育者就应努力向更多年轻人展示数学之美，我们也应支持他们。\footnote{原书用符号 \(\mathrm{M}\forall\mathrm{TH}\) 表达“为所有人传播数学”的愿望。}
+\end{itemize}
+
+% --- 原分节：ch05-exercises-1.tex ---
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{qexercise}
+解释为什么下面的推理形式在逻辑上是正确的：
+\begin{enumerate}
+\item 每个人都爱我的宝贝；
+\item 我的宝贝只爱我；
+\item 因此，我就是自己的宝贝。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+你正在调查一桩谋杀案。案发现场已经确认下列事实：
+\begin{enumerate}
+\item 若芥末上校（Colonel Mustard）无罪，则案发地点是图书馆。
+\item 凶器是扳手，或者案发地点是台球室。
+\item 若案发时间是午夜，则芥末上校有罪。
+\item 李子教授（Professor Plum）无罪，当且仅当凶器不是扳手。
+\item 李子教授或芥末上校中至少有一个有罪。
+\end{enumerate}
+你业余还研究数学。请解释：如果又证实以下各项信息，那么每一项分别能够推知谁有罪，能否\textbf{唯一确定}凶手？\footnote{\textbf{原著条件说明：}英文题目问各线索怎样“determine the killer”，但只给出“李子教授或芥末上校中至少一人有罪”（包含式或），未规定恰有一人有罪。故“在台球室”只能保证芥末上校有罪，不能排除教授也有罪；“不在台球室”只能保证教授有罪，不能排除上校也有罪；“正午且凶器是刀”推出教授无罪而上校有罪；“午夜且在厨房”反而同时推出两人有罪（按房间地点互斥），若另设“恰有一名凶手”，这组线索会与已给条件矛盾。译稿保留原题的五条前提，不偷偷增加唯一作案者的假设。}
+\begin{enumerate}[label=(\alph*)]
+\item 案发地点是台球室；
+\item 案发地点不是台球室；
+\item 案发时间是正午，凶器是刀；
+\item 案发时间是午夜，地点是厨房。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+判断下列各项是否为命题；如果是命题，再判断真假。
+\begin{enumerate}[label=(\alph*)]
+\item $2+3=5$。
+\item 集合 $\mathbb Z$ 和 $\mathbb Q$。
+\item 集合 $\mathbb Z$ 与 $\mathbb Q$ 都包含 $\sqrt2$。
+\item 每个实数都是整数。
+\item 每个整数都是实数。
+\item $\mathbb N\in\mathcal P(\mathbb N)$。
+\item 整数 $n$ 是 $5$ 的倍数。
+\item $\sin x=1$。
+\item $5\mid n$ 或 $5\nmid n$。
+\item $8765309$ 是素数。
+\item $0$ 既不是正数，也不是负数。
+\item 证明很有趣。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+下列各项均可写成 $P\land Q$、$P\lor Q$ 或 $\neg P$ 的形式。写出相应形式，并明确说明 $P,Q$ 的含义。
+\begin{enumerate}[label=(\alph*)]
+\item $2\mid8$ 且 $4\mid8$；
+\item $x\ne y$；
+\item $x<y$；
+\item $x\le y$；
+\item $n$ 是偶数，而 $m$ 不是偶数；
+\item $x\in A\setminus B$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+考虑开放语句
+\[
+\frac{2n^2+5+(-1)^n}{2}\quad\text{是素数}.
+\]
+分别给出一个使该开放语句为真的 $n$，以及一个使它为假的 $n$。
+\end{qexercise}
+
+\begin{qexercise}
+自己举出一个开放语句，并分别给出一个使它为真和一个使它为假的输入值。
+\end{qexercise}
+
+\begin{qexercise}
+把下列陈述改写成“若 $P$，则 $Q$”的形式，不得改变原意。
+\begin{enumerate}[label=(\alph*)]
+\item 一个群只要阶是素数，它就是循环群。
+\item 两个图只要同构，其顶点度数序列就相同。
+\item 函数可导是函数连续的充分条件。
+\item 函数可积是函数连续的必要条件。\footnote{原文如此陈述，这是要求改写逻辑形式，而非断言该命题在不加条件时必然为真。}
+\item 集合 $A$ 若有无穷多个元素，则 $|A|\ge|\mathbb N|$。
+\item 一棵树若有 $m$ 条边，则有 $m+1$ 个顶点。
+\item 一个整数只要不是奇数就是偶数。
+\item 公比为 $r$ 的几何级数在 $|r|\ge1$ 时发散。\footnote{这句话按通常的非零首项几何级数 $\sum_{k=0}^{\infty}ar^k$（$a\ne0$）理解；如果允许 $a=0$，所有项恒为零，级数收敛。原题着重于改写条件命题，不应隐去使用发散结论时的假设。}
+\item 每个多项式函数都是连续的。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+下列句子隐含量词。请把它们改写为明确含有“对所有”或“存在”的句子。
+\begin{enumerate}[label=(\alph*)]
+\item 如果 $f$ 是奇函数，那么 $f(0)=0$。\footnote{原书未明说定义域。此结论要求 $0$ 属于 $f$ 的定义域；例如 $f(x)=1/x$ 在 $\mathbb R\setminus\{0\}$ 上是奇函数，却没有 $f(0)$。这里保留原题，在正式使用前应补足定义域条件。}
+\item 方程 $x^3+x=0$ 有解。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+把下列句子改写成“$P$ 当且仅当 $Q$”的形式，不改变含义。
+\begin{enumerate}[label=(\alph*)]
+\item 若 $n\in\mathbb Z$ 则 $n+1\in\mathbb Z$；反过来若 $n+1\in\mathbb Z$，则 $n\in\mathbb Z$。
+\item 一个长方形是正方形的充要条件是其各边长度全相等。
+\item 矩阵 $A$ 可逆，等价于 $\det(A)\ne0$。
+\item 若 $N$ 是 $G$ 的正规子群，则对所有 $g\in G$ 都有 $Ng=gN$，反过来也成立。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+否定下列命题。
+\begin{enumerate}[label=(\alph*)]
+\item 对每个素数 $p$，都存在比 $p$ 大的素数 $q$。
+\item 所有多项式函数都可导。
+\item 若 $xy=0$，则 $x=0$ 或 $y=0$。
+\item 若 $mn$ 是奇数，则 $m,n$ 都是奇数。
+\item 若 $p$ 是素数，则 $\sqrt p\notin\mathbb Q$。
+\item 存在最小自然数。
+\item 对每个 $\varepsilon>0$，存在 $N$，使 $n>N$ 时有 $|a_n-a|<\varepsilon$。
+\item 对每个 $\varepsilon>0$，存在 $\delta>0$，使 $|x-a|<\delta$ 时有 $|f(x)-f(a)|<\varepsilon$。
+\item 如果我本学期通过代数 I 和分析 I，下学期就会选修代数 II 或分析 II。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+给出两个原蕴涵 $P\Rightarrow Q$ 为真、但逆命题 $Q\Rightarrow P$ 为假的例子。其中一个应来自现实生活，另一个应来自整数数学（可以涉及奇偶、整除、集合等）。
+\end{qexercise}
+
+\begin{qexercise}
+原书要求证明：对\textbf{所有} $x,y\in\mathbb Q$，存在 $z\in\mathbb Q$ 满足
+\[
+x<z<y.
+\]
+\textbf{注意原题有遗漏条件。} 例如取 $x=2,y=1$ 就不可能有这样的 $z$；需补充 $x<y$，才能得到正确的有理数稠密性命题。保留原书的量词范围，并在此标明反例，不把错误命题作为可证明的事实。
+\end{qexercise}
+
+\begin{qexercise}
+查阅\textbf{费马大定理}与\textbf{哥德巴赫猜想}，在作业中写出二者的陈述。它们各自是否属于本章定义的“命题”？请说明理由。
+\end{qexercise}
+
+\begin{qexercise}
+下列每项或为命题，或为开放语句。把它们分别写成 $P\lor Q$、$P\land Q$ 或 $\neg P$ 的形式，并准确说明 $P,Q$ 所指的内容。
+\begin{enumerate}[label=(\alph*)]
+\item $27$ 是奇数，而且能够被 $3$ 整除；
+\item $x$ 或 $y$ 等于零；
+\item $x\ne y$；
+\item $x<y$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+令 $P,Q$ 为命题。找出两个由 $P,Q$ 组合而成、彼此\textbf{逻辑等价}的复合命题。正确答案不止一组。
+\end{qexercise}
+
+\begin{qexercise}
+在反乌托邦小说《1984》中，大洋国的官方口号是：
+\begin{center}
+\textbf{战争即和平\\
+自由即奴役\\
+无知即力量}
+\end{center}
+把每句话视作由两个命题组成的合取式，分析它们在逻辑上的性质与问题。
+\end{qexercise}
+
+% --- 原分节：ch05-exercises-2.tex ---
+\begin{qexercise}
+判断下列陈述的真假：“这个房间里那只会飞的熊猫正骑着半人马。”
+\end{qexercise}
+
+\begin{qexercise}
+令 $P,Q,R$ 为命题，分别制作下列复合命题的真值表。
+\begin{enumerate}[label=(\alph*)]
+\item $(\neg P\lor\neg Q)\land Q$；
+\item $\neg(\neg P\land Q)$；
+\item $\neg(P\lor Q)\lor(\neg P)$；
+\item $\neg(\neg P\lor\neg Q)$；
+\item $(P\lor Q)\lor(\neg P\land\neg Q)$；
+\item $(P\land Q)\lor\neg R$；
+\item $(P\land Q)\lor(P\land R)$；
+\item $\neg(P\Rightarrow Q)$；
+\item $P\lor(Q\Rightarrow R)$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+对下面两张真值表，找出可写在\textbf{最后一列}上方的复合命题，使整张表成立。
+\begin{enumerate}[label=(\alph*)]
+\item
+\[
+\begin{array}{cc|ccc|c}
+P&Q&\neg P&P\lor Q&\neg(P\lor Q)&\text{待命名}\\\hline
+\mathrm T&\mathrm T&\mathrm F&\mathrm T&\mathrm F&\mathrm F\\
+\mathrm T&\mathrm F&\mathrm F&\mathrm T&\mathrm F&\mathrm F\\
+\mathrm F&\mathrm T&\mathrm T&\mathrm T&\mathrm F&\mathrm F\\
+\mathrm F&\mathrm F&\mathrm T&\mathrm F&\mathrm T&\mathrm T
+\end{array}
+\]
+\item
+\[
+\begin{array}{cc|cc|c}
+P&Q&P\land Q&P\lor Q&\text{待命名}\\\hline
+\mathrm T&\mathrm T&\mathrm T&\mathrm T&\mathrm T\\
+\mathrm T&\mathrm F&\mathrm F&\mathrm T&\mathrm F\\
+\mathrm F&\mathrm T&\mathrm F&\mathrm T&\mathrm F\\
+\mathrm F&\mathrm F&\mathrm F&\mathrm F&\mathrm T
+\end{array}
+\]
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+考虑表达式
+\[
+(A\mathbin{x}B)\mathbin{y}(C\mathbin{z}D),
+\]
+其中 $A,B,C,D$ 将被替换为命题表达式，$x,y,z$ 将被替换为逻辑运算符。
+
+先使用网络随机数工具生成一个 $1$ 至 $6$ 的整数，依照下表替换 $A$：
+\[
+\begin{array}{c|cccccc}
+\text{随机数}&1&2&3&4&5&6\\\hline
+\text{替换式}&P&\neg P&Q&\neg Q&R&\neg R
+\end{array}
+\]
+对 $B,C,D$ 分别重复一次。接着每次随机生成 $1$ 或 $2$，若为 $1$ 则把对应运算符替换成 $\land$，若为 $2$ 则替换成 $\lor$；对 $x,y,z$ 分别操作。
+
+由此会得到一条涉及 $P,Q,R$ 的复合命题。写出你随机产生的表达式，再制作它的真值表。
+\end{qexercise}
+
+\begin{qexercise}
+先给出两个原命题为真、逆命题也为真的例子：一个来自现实生活，一个来自数学。再给出两个原命题为真、逆命题却为假的例子，同样要求一个现实生活例子和一个数学例子。
+\end{qexercise}
+
+\begin{qexercise}
+使用真值表证明下面的逻辑等价式，其中 $P,Q,R$ 为命题：
+\begin{enumerate}[label=(\alph*)]
+\item $P\Leftrightarrow\neg(\neg P)$；
+\item $\neg(P\lor Q)\Leftrightarrow\neg P\land\neg Q$；
+\item $P\land(Q\land R)\Leftrightarrow(P\land Q)\land R$；
+\item $P\lor(Q\lor R)\Leftrightarrow(P\lor Q)\lor R$；
+\item $P\land(Q\lor R)\Leftrightarrow(P\land Q)\lor(P\land R)$；
+\item $P\lor(Q\land R)\Leftrightarrow(P\lor Q)\land(P\lor R)$；
+\item $(P\Rightarrow Q)\Leftrightarrow\neg P\lor Q$；
+\item $[P\Rightarrow(Q\Rightarrow R)]\Leftrightarrow[(P\land Q)\Rightarrow R]$；
+\item $[P\Rightarrow(Q\land R)]\Leftrightarrow(P\Rightarrow Q)\land(P\Rightarrow R)$；
+\item $[P\Rightarrow(Q\lor R)]\Leftrightarrow[(P\land\neg R)\Rightarrow Q]$；
+\item $[(P\lor Q)\Rightarrow R]\Leftrightarrow(P\Rightarrow R)\land(Q\Rightarrow R)$；
+\item $(P\Rightarrow Q)\Leftrightarrow[(P\land\neg Q)\Rightarrow(Q\land\neg Q)]$；
+\item $(P\Leftrightarrow Q)\Leftrightarrow(\neg P\lor Q)\land(\neg Q\lor P)$；
+\item $\neg(P\Leftrightarrow Q)\Leftrightarrow(P\land\neg Q)\lor(Q\land\neg P)$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+上题已经证明了下列逻辑等价式。请用自己的语言解释每一个等价关系为什么合理。
+\begin{enumerate}[label=(\alph*)]
+\item $P\Leftrightarrow\neg(\neg P)$；
+\item $(P\Rightarrow Q)\Leftrightarrow\neg P\lor Q$；
+\item $[P\Rightarrow(Q\land R)]\Leftrightarrow(P\Rightarrow Q)\land(P\Rightarrow R)$；
+\item $[(P\lor Q)\Rightarrow R]\Leftrightarrow(P\Rightarrow R)\land(Q\Rightarrow R)$；
+\item $(P\Rightarrow Q)\Leftrightarrow[(P\land\neg Q)\Rightarrow(Q\land\neg Q)]$；
+\item $(P\Leftrightarrow Q)\Leftrightarrow(\neg P\lor Q)\land(\neg Q\lor P)$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+把下列句子翻译成明确含量词的符号表达式。
+\begin{enumerate}[label=(\alph*)]
+\item 每个自然数的平方仍是自然数。
+\item 每个实数在实数集内都有立方根。
+\item 并非每个整数都有实数平方根。
+\item 存在一个最小的自然数。
+\item 存在一个最大的负整数。
+\item 每个实数与零相乘都等于零。
+\item \textit{（原题此小项没有给出题干。）}
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+把下面各条符号陈述翻译成通顺的中文，再判断真假。
+\begin{enumerate}[label=(\alph*)]
+\item $\exists x\in\mathbb N,\ 3x+4=6x+13$；
+\item $\exists x\in\mathbb N,\ \forall y\in\mathbb N,\ x\le y$；
+\item $\forall x\in\mathbb Q,\ \exists y\in\mathbb Q,\ x=-y$；
+\item $\forall x\in\mathbb N,\ \exists y\in\mathbb N,\ x=-y$；
+\item $\exists a,b\in\mathbb N,\ a\ne b\land a^b=b^a$；
+\item $\forall x\in\mathbb R,\ \exists y\in\mathbb N,\ xy\ge0$；
+\item $\forall x,y\in\mathbb R,\ \exists z\in\mathbb Q,\ x<z<y$；
+\item $\exists x\in\mathbb N,\ \forall y\in\mathbb Z,\ x\le y^2$；
+\item $\forall x\in\mathbb N,\ \forall y\in\mathbb R,\ x\le y$；
+\item $\forall x\in\mathbb N,\ x^2-x+41\text{ 是素数}$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+\textbf{重言式}（tautology）指不论变量命题真假如何，整个表达式都为真的命题。请用真值表判断下列各式是否为重言式：
+\begin{enumerate}[label=(\alph*)]
+\item $\neg(P\land\neg P)$；
+\item $(P\land Q)\lor(\neg P\land\neg Q)$；
+\item $(P\land Q)\lor(\neg P\lor\neg Q)$；
+\item $(P\lor Q)\lor(\neg P\land\neg Q)$；
+\item $(\neg P\land Q)\land\neg(P\land R)$；
+\item $P\Rightarrow(P\lor Q)$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+判断下列陈述的真假。若为真，只需指出为真；若为假，则给出反例。
+\begin{enumerate}[label=(\alph*)]
+\item $\exists n\in\mathbb N,\ \sqrt n\in\mathbb N$；
+\item $\exists n\in\mathbb N,\ \sqrt n\notin\mathbb N$；
+\item $\forall n\in\mathbb N,\ 20-n^2\in\mathbb N$；
+\item $\forall n\in\mathbb N,\ \exists m\in\mathbb N,\ (m+1)\mid n$；
+\item $\forall x\in\mathbb R,\ \exists y\in\mathbb R,\ x^2=y$；
+\item $\exists x\in\mathbb R,\ \forall y\in\mathbb R,\ x^2=y$；
+\item $\forall x\in\mathbb R,\ \exists y\in\mathbb R,\ y^2=x$；
+\item $\forall x\in\mathbb R,\ \exists y\in\mathbb R,\ y^3=x$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+否定下列各句：
+\begin{enumerate}[label=(\alph*)]
+\item 整数 $n$ 为偶数。
+\item 若 $a\mid b$，则 $a\mid c$。
+\item $n$ 是偶数，而 $m$ 不是偶数。
+\item 对每个 $\varepsilon>0$，存在 $N$，使所有 $n>N$ 都满足 $|a_n-a|<\varepsilon$。
+\end{enumerate}
+\end{qexercise}
+

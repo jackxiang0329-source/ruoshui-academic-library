@@ -1,0 +1,879 @@
+% --- BEGIN ORIGINAL ch06-1.tex ---
+% Misiewicz 2025 pp.121–123 (PDF物理页131–133)
+\chapter{特征函数}\index{tezhenghanshu@特征函数}\label{ch:characteristic-functions}
+\section{定义与基本性质}\index{dingyiyujibenxingzhi@定义与基本性质}\label{sec:cf-definition}
+\noindent\textbf{定义 6.1}\label{def:6-1}
+随机变量 $X$ 的\textbf{特征函数}定义为
+\[
+\varphi_X(t)=E(e^{itX}),\qquad t\in\mathbb R,
+\]
+其中 $i^2=-1$。若随机变量 $X$ 的分布为 $P_X$，分布函数为 $F$，则
+\[
+\varphi_X(t)=\int_{\mathbb R}e^{itx}P_X(\mathrm dx)
+=\int_{\mathbb R}e^{itx}\,\mathrm dF(x).
+\]
+若 $X$ 具有离散分布，取值为 $x_j$、概率为 $p_j$，那么
+\[
+\varphi_X(t)=\sum_j p_je^{itx_j}.
+\]
+若 $X$ 有连续型密度 $f$，则
+\[
+\varphi_X(t)=\int_{-\infty}^{\infty}e^{itx}f(x)\,\mathrm dx.
+\]
+后一式说明特征函数是概率密度 $f$ 的\textbf{傅里叶变换}；也常把特征函数称为概率分布 $P_X$ 的傅里叶变换。简明时写作 $\varphi(t)$。
+
+\noindent\textbf{例 6.2}\label{ex:6-2}
+若 $P(X=1)=p$，$P(X=0)=q=1-p$，则
+\[
+\varphi_X(t)=pe^{it}+q.
+\]
+
+\noindent\textbf{例 6.3}\label{ex:6-3}
+若 $X$ 具有密度 $f(x)=\tfrac12e^{-|x|}$，则
+\[
+\varphi_X(t)=\tfrac12\int_{\mathbb R}e^{itx}e^{-|x|}\,\mathrm dx
+=\int_0^\infty e^{-x}\cos(tx)\,\mathrm dx
+=\frac1{1+t^2}.
+\]
+
+\noindent\textbf{定理 6.4}\label{thm:6-4}
+任意随机变量 $X$ 的特征函数具有下列性质：
+\begin{enumerate}[label=(\arabic*)]
+\item $|\varphi_X(t)|\le\varphi_X(0)=1$；
+\item $\varphi_X(-t)=\overline{\varphi_X(t)}=\varphi_{-X}(t)$；
+\item $\varphi_{aX+b}(t)=e^{itb}\varphi_X(at)$；
+\item 若 $X,Y$ 独立，则
+$\varphi_{aX+bY}(t)=\varphi_X(at)\varphi_Y(bt)$。
+\end{enumerate}
+\begin{proof}
+第一条由 $\varphi_X(0)=E1=1$ 与
+$|E(e^{itX})|\le E|e^{itX}|=1$ 得到。
+由欧拉公式 $e^{iu}=\cos u+i\sin u$ 及
+$\overline{e^{iu}}=e^{-iu}$，可得
+\[
+\varphi_X(-t)=E(e^{-itX})
+=\overline{E(e^{itX})}=\overline{\varphi_X(t)}
+=\varphi_{-X}(t).
+\]
+第三条由常数提取：
+$\varphi_{aX+b}(t)=E(e^{it(aX+b)})=e^{itb}\varphi_X(at)$。
+如果 $X,Y$ 独立，则对其分别作博雷尔可测变换所得的随机变量也独立，于是
+\[
+E(e^{it(aX+bY)})=E(e^{itaX})E(e^{itbY})
+=\varphi_X(at)\varphi_Y(bt).
+\]
+\end{proof}
+
+\noindent\textbf{例 6.5}\label{ex:6-5}
+若 $X$ 服从参数 $(n,p)$ 的伯努利（二项）分布，令 $q=1-p$，则
+\[
+\varphi_X(t)=\sum_{k=0}^n e^{itk}\binom nk p^kq^{n-k}
+=(pe^{it}+q)^n.
+\]
+还有一种更快捷的计算方式：令 $Y_1,\ldots,Y_n$ 为相互独立的参数为 $p$ 的零一随机变量，那么
+$X$ 与 $\sum_kY_k$ 同分布。由定理~6.4(4)，
+\[
+\varphi_X(t)=\prod_{k=1}^n\varphi_{Y_k}(t)
+=(pe^{it}+q)^n.
+\]
+
+\noindent\textbf{定理 6.6}\label{thm:6-6}
+\textbf{任意特征函数在整条实数轴上一致连续。}
+\begin{proof}
+对任意 $t,h\in\mathbb R$，
+\[
+|\varphi_X(t+h)-\varphi_X(t)|
+=\bigl|E[e^{itX}(e^{ihX}-1)]\bigr|
+\le E|e^{ihX}-1|.
+\]
+函数 $g_h(x)=|e^{ihx}-1|$ 始终不超过 $2$，且当 $h\to0$ 时在任意有界区间上一致趋于零。给定 $\varepsilon>0$，取 $m>0$ 使
+$P(|X|>m)<\varepsilon/4$。再取 $\delta>0$，使 $|h|<\delta$ 时在 $|x|\le m$ 上均有 $g_h(x)<\varepsilon/2$。于是
+\[
+E|e^{ihX}-1|
+\le(\varepsilon/2)P(|X|\le m)+2P(|X|>m)<\varepsilon.
+\]
+这个上界与 $t$ 无关，因此是一致连续性。
+\end{proof}
+% --- END ORIGINAL ch06-1.tex ---
+
+% --- BEGIN ORIGINAL ch06-1-exercises.tex ---
+% 原著习题302–315，物理PDF页133–134
+\subsection{习题}\label{subsec:6-1-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=302,leftmargin=2.6em]
+\item 若分布函数 $F$ 的特征函数 $\varphi(t)$ 是偶函数，证明
+\[
+\varphi(t)=\int_{-\infty}^{\infty}\cos(tx)\,\mathrm dF(x).
+\]
+\item 证明下列函数都不可能是概率分布的特征函数：
+(a) $\varphi(t)=e^{i|t|}$；
+(b) $\varphi(t)=a\cos t+b\sin t$，$a,b\in\mathbb R\setminus\{0\}$。
+\item 设 $\Omega=[0,1]$，事件族为博雷尔 $\sigma$-域，概率为勒贝格测度。求
+\[
+X(\omega)=2\omega-\mathbf1_{(1/2,1]}(\omega),\quad
+Y(\omega)=1-\mathbf1_{(1/3,2/3]}(\omega),\quad
+Z(\omega)=(\ln\omega)\mathbf1_{(0,1]}(\omega)
+\]
+的特征函数。\emph{说明：$Z(0)$ 与前两项的原书数学印刷须再对照；在零测点可任意补成有限值。}
+\item 求下列密度所对应的特征函数：
+\[
+\begin{array}{ll}
+\text{(a) }f(x)=2x\mathbf1_{[0,1]}(x),&
+\text{(b) }f(x)=4x\mathbf1_{[0,1/2]}(x)+
+(4-4x)\mathbf1_{[1/2,1]}(x),\\
+\text{(c) }f(x)=\frac32x^2\mathbf1_{[-1,1]}(x).&
+\end{array}
+\]
+\item 若 $X,Y$ 独立但各自分布都不对称，$Z=X+Y$ 的分布能否对称？
+\item 求正态分布 $N(m,\sigma)$ 的特征函数，并证明若 $X,Y$ 独立且各自服从（不必相同的）正态分布，那么任意 $a,b\in\mathbb R$ 下 $aX+bY$ 仍服从正态分布（允许退化情形）。
+\item 求下列分布的特征函数：（a）区间 $[a,b]$ 上的均匀分布；（b）伯努利 $B(n,p)$；（c）参数 $\lambda$ 的泊松分布；（d）参数 $a$ 的指数分布；（e）离散几何分布；（f）伯努利试验中等待第 $k$ 次成功的次数。
+\item 若独立随机变量 $X_1,\ldots,X_n$ 都服从参数 $a>0,m\in\mathbb R$ 的柯西分布，证明 $Y=\sum_{k=1}^nX_k$ 仍服从柯西分布。
+\item 若 $X_1,\ldots,X_n$ 独立且分别服从 $\Gamma(p_1,a),\ldots,\Gamma(p_n,a)$，求 $Y=\sum_{k=1}^nX_k$ 的分布。
+\item 设 $\varphi_1,\ldots,\varphi_n$ 是独立随机变量的特征函数，$\alpha_i>0$ 且 $\sum_i\alpha_i=1$。证明 $\varphi=\sum_i\alpha_i\varphi_i$ 仍为特征函数。
+\item 若 $\varphi$ 是特征函数，证明下列函数也是特征函数：
+\[
+\varphi_1(t)=\frac{2}{2-\varphi(t)}-1,\quad
+\varphi_2(t)=\operatorname{Re}\varphi(t),\quad
+\varphi_3(t)=|\varphi(t)|^2.
+\]
+\emph{复校说明：原版 PDF 物理第134页第一式确为 $2/(2-\varphi(t))-1$，在 $t=0$ 取值恰为 $1$，并无归一化错误。实际上 $\varphi_1(t)=\varphi(t)/(2-\varphi(t))=\sum_{k=1}^{\infty}2^{-k}\varphi(t)^k$，是几何权重下独立同分布随机变量和的混合特征函数。}
+\item 若 $\varphi$ 是特征函数，证明
+\[
+\phi(t)=\frac1t\int_0^t\varphi(x)\,\mathrm dx\quad(t\ne0),\qquad\phi(0)=1
+\]
+也是特征函数。
+\item 若 $X$ 服从标准正态分布，求 $Y=X^2$ 的特征函数。
+\item 若分布函数 $F:\mathbb R\to[0,1]$ 是一一对应的函数，且对应随机变量为 $X$，求 $Y=\ln F(X)$ 的特征函数。分析 $F(X)=0$ 时如何定义随机变量。
+\end{enumerate}
+% --- END ORIGINAL ch06-1-exercises.tex ---
+
+% --- BEGIN ORIGINAL ch06-2.tex ---
+% Misiewicz 2025 pp.125–130, PDF物理页135–140
+\section{分布、特征函数与矩之间的关系}\index{tezhenghanshuyuju@分布、特征函数与矩之间的关系}\label{sec:cf-inversion}
+\noindent\textbf{定理 6.7（傅里叶反演）}\label{thm:6-7}
+设 $\varphi$ 是随机变量 $X$ 的特征函数，其分布函数为 $F$。那么：
+\begin{enumerate}[label=(\alph*)]
+\item 对任意 $a<b$，
+\[
+\lim_{R\to\infty}\frac1{2\pi}
+\int_{-R}^{R}\frac{e^{-ita}-e^{-itb}}{it}\,
+\varphi(t)\,\mathrm dt
+=P(a<X<b)+\tfrac12P(X=a)+\tfrac12P(X=b).
+\]
+\item 若 $a,b$ 都是 $F$ 的连续点，则上式等于 $F(b)-F(a)$。
+\item 若 $\int_{\mathbb R}|\varphi(t)|\,\mathrm dt<\infty$，则 $X$ 的分布是绝对连续型，密度为
+\[
+f(x)=\frac1{2\pi}\int_{\mathbb R}e^{-itx}\varphi(t)\,\mathrm dt.
+\]
+\end{enumerate}
+\begin{proof}
+记 (a) 左端在有限 $R$ 时的积分为 $G(R)$。利用
+$\varphi(t)=\int e^{itx}\,\mathrm dF(x)$，有
+\[
+G(R)=\frac1{2\pi}\int_{-R}^R
+\frac{e^{-ita}-e^{-itb}}{it}
+\left[\int_{\mathbb R}e^{itx}\,\mathrm dF(x)\right]\mathrm dt.
+\]
+由
+\[
+\left|\frac{e^{-ita}-e^{-itb}}{it}e^{itx}\right|
+=\left|\int_a^b e^{it(x-u)}\,\mathrm du\right|
+\le b-a,
+\]
+可交换积分顺序。结合 $e^{iu}=\cos u+i\sin u$，并利用奇函数在对称区间上的积分为零，得到
+\[
+\begin{aligned}
+G(R)
+&=\frac1{\pi}\int_{\mathbb R}
+\left[\int_0^{R(x-a)}\frac{\sin y}{y}\,\mathrm dy
+-\int_0^{R(x-b)}\frac{\sin y}{y}\,\mathrm dy\right]\,\mathrm dF(x)\\
+&=\frac1{\pi}\int_{\mathbb R}
+\left[\int_{R(x-b)}^{R(x-a)}\frac{\sin y}{y}\,\mathrm dy\right]\mathrm dF(x).
+\end{aligned}
+\]
+为应用控制收敛定理，须证明正弦积分在全实轴上有界。由于 $\sin y/y$ 为偶函数，只需考虑正轴。在 $0<z<\pi/2$ 时，积分不超过 $\pi/2$；对 $z>\pi/2$ 可在 $[\pi/2,z]$ 上分部积分，利用
+\[
+\int_{\pi/2}^{\infty}\frac{|\cos y|}{y^2}\,\mathrm dy
+\le \int_{\pi/2}^{\infty}\frac{\mathrm dy}{y^2}=\frac2\pi
+\]
+得其一致有界。再用狄利克雷积分
+$\int_0^\infty(\sin y/y)\,\mathrm dy=\pi/2$，可逐点计算内层极限：
+\[
+\frac1\pi\lim_{R\to\infty}
+\int_{R(x-b)}^{R(x-a)}\frac{\sin y}{y}\,\mathrm dy
+=\begin{cases}
+1,&a<x<b,\\
+1/2,&x=a\text{ 或 }x=b,\\
+0,&x<a\text{ 或 }x>b.
+\end{cases}
+\]
+因此由勒贝格控制收敛定理，
+\[
+\lim_{R\to\infty}G(R)
+=P(a<X<b)+\tfrac12P(X=a)+\tfrac12P(X=b),
+\]
+完成 (a)。(b) 由连续点的点质量为零得到。
+
+最后设 $\varphi\in L^1(\mathbb R)$，定义
+\[
+f(x)=\frac1{2\pi}\int_{\mathbb R}e^{-itx}\varphi(t)\,\mathrm dt.
+\]
+由控制收敛定理，$f$ 连续且有界；由
+$\varphi(-t)=\overline{\varphi(t)}$，换元可知 $f$ 为实值函数。
+对任意 $a<b$，因
+\[
+\int_{\mathbb R}|\varphi(t)|\left|
+\int_a^b e^{-itx}\,\mathrm dx\right|\mathrm dt
+\le(b-a)\|\varphi\|_{L^1}<\infty,
+\]
+Fubini 定理允许交换积分顺序。故
+\[
+\begin{aligned}
+\int_a^b f(x)\,\mathrm dx
+&=\frac1{2\pi}\int_{\mathbb R}\varphi(t)
+\left(\int_a^b e^{-itx}\,\mathrm dx\right)\mathrm dt\\
+&=\lim_{R\to\infty}\frac1{2\pi}
+\int_{-R}^{R}\frac{e^{-ita}-e^{-itb}}{it}\,
+\varphi(t)\,\mathrm dt\\
+&=P(a<X<b)+\frac12P(X=a)+\frac12P(X=b).
+\end{aligned}
+\]
+\emph{这里尚不能立即删除端点的半个原子项。}
+固定 $x\in\mathbb R$，在上式中取
+$a=x-h,\ b=x+h$，其中 $h>0$，得到
+\[
+0\le P(X=x)\le
+\int_{x-h}^{x+h}f(y)\,\mathrm dy
+\le 2h\sup_{|y-x|\le1}|f(y)|
+\quad(0<h\le1).
+\]
+令 $h\downarrow0$，由 $f$ 有界知 $P(X=x)=0$。
+因此 $P$ 无任何单点原子，上式简化为
+\[
+\int_a^b f(x)\,\mathrm dx=P(a<X<b)
+=F(b)-F(a)\qquad(a<b).
+\]
+由于 $P(a<X<b)\ge0$ 且 $f$ 连续，
+若存在 $x_0$ 使 $f(x_0)<0$，就在其附近某个小区间
+有 $\int_a^b f<0$，矛盾。故 $f(x)\ge0$ 处处成立。
+再令 $a=-m,b=m$ 并取 $m\to\infty$，由单调收敛定理，
+\[
+\int_{\mathbb R}f(x)\,\mathrm dx
+=\lim_{m\to\infty}P(-m<X<m)=1.
+\]
+故 $f(x)\,\mathrm dx$ 确实定义概率测度；它与 $P$
+在全部开区间上的取值相同，由有限测度唯一性
+（例如 $\pi$-$\lambda$ 定理）知两者在
+$\mathcal B(\mathbb R)$ 上一致。这完成 (c)。
+
+\end{proof}
+
+\noindent\textbf{定理 6.8（唯一性）}\label{thm:6-8}
+\textbf{一个随机变量的特征函数唯一决定它的概率分布。}
+\begin{proof}
+由定理~6.7(b) 可在所有分布函数连续点求出相应的区间概率。因单调函数至多有可数个间断点，这些区间的概率唯一决定整个分布。
+\end{proof}
+
+\noindent\textbf{例 6.9}\label{ex:6-9}
+特征函数 $\varphi(t)=e^{-|t|}$ 可积。由反演公式，
+\[
+f(x)=\frac1{2\pi}\int_{\mathbb R}e^{-itx-|t|}\,\mathrm dt
+=\frac1\pi\int_0^\infty e^{-t}\cos(tx)\,\mathrm dt
+=\frac1{\pi(1+x^2)}.
+\]
+故由唯一性定理可知，$e^{-|t|}$ 对应标准柯西分布。
+
+\noindent\textbf{定理 6.10}\label{thm:6-10}
+特征函数 $\varphi_X$ 为实值函数，当且仅当随机变量 $X$ \textbf{对称}，即 $X$ 与 $-X$ 同分布。
+\begin{proof}
+若两者同分布，利用
+$\varphi_{-X}(t)=\varphi_X(-t)=\overline{\varphi_X(t)}$，
+得 $\varphi_X(t)=\overline{\varphi_X(t)}$，故为实值。反过来，若 $\varphi_X$ 为实值，$\varphi_{-X}(t)=\varphi_X(t)$；由唯一性定理，两者同分布。
+\end{proof}
+
+\noindent\textbf{定理 6.11}\label{thm:6-11}
+若 $E|X|^n<\infty$（$n\ge1$ 为整数），则对每个 $r\in\{1,\ldots,n\}$，特征函数的 $r$ 阶导数存在并满足
+\[
+\varphi_X^{(r)}(t)=\int_{\mathbb R}(ix)^re^{itx}\,\mathrm dF(x),
+\qquad
+EX^r=\frac{\varphi_X^{(r)}(0)}{i^r}.
+\]
+\begin{proof}
+先考虑 $r=1$。由 $|e^{ihx}-1|\le|hx|$，可在 $E|X|<\infty$ 的前提下对
+\[
+\frac{\varphi_X(t+h)-\varphi_X(t)}h
+=E\left[e^{itX}\frac{e^{ihX}-1}h\right]
+\]
+应用控制收敛定理，得到
+$\varphi_X'(t)=E(iXe^{itX})$。对 $r$ 作归纳即可得一般公式。取 $t=0$ 得矩公式。
+\end{proof}
+
+\noindent\textbf{注 6.12}\label{rem:6-12}
+上述命题的逆命题一般不成立：特征函数有某些导数，并不总能推出相应矩有限。不过，对偶数阶可有更强的结论；下一条定理给出二阶情形。
+
+\noindent\textbf{定理 6.13}\label{thm:6-13}
+若 $X$ 的特征函数 $\varphi_X$ 在 $0$ 处二阶可导，则 $EX^2<\infty$。
+\begin{proof}
+利用 $\varphi_X(0)=1$ 及共轭对称性，可取实部：
+\[
+\frac{2-\varphi_X(h)-\varphi_X(-h)}{h^2}
+=E\left[\frac{2(1-\cos(hX))}{h^2}\right].
+\]
+若 $\varphi_X''(0)$ 存在，左边有有限极限 $-\varphi_X''(0)$。而对固定 $x$，
+\[
+\lim_{h\to0}\frac{2(1-\cos hx)}{h^2}=x^2.
+\]
+由法图引理，
+\[
+EX^2\le\liminf_{h\to0}
+E\left[\frac{2(1-\cos(hX))}{h^2}\right]
+=-\varphi_X''(0)<\infty.
+\]
+\end{proof}
+% --- END ORIGINAL ch06-2.tex ---
+
+% --- BEGIN ORIGINAL ch06-2-exercises.tex ---
+% 原著习题316–321
+\subsection{习题}\label{subsec:6-2-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=316,leftmargin=2.6em]
+\item 已知随机变量 $X$ 在某点 $a\in\mathbb R$ 有一个原子，且 $P(X=a)>1/2$。原书要求证明“它的特征函数不能取负值”。\emph{说明：该命题如按任意 $a$ 理解并不成立；常值 $X\equiv1$ 便满足条件，但 $\varphi_X(\pi)=-1$。保留原书题意并标出反例，}
+\item 证明存在两个各自服从正态分布的随机变量 $X,Y$，但它们的联合分布不是二维正态分布。提示：构造集中在平面两条对角线上的随机向量，使
+\[
+P(X=Y)=P(X=-Y)=\frac12.
+\]
+\item 若 $\varphi$ 为某随机变量的特征函数，说明条件 $\varphi'(0)=0$ 可以推出哪些结论。注意该导数存在不总等价于一阶绝对矩存在。
+\item 函数 $\varphi(t)=\cos(t^2)$ 是否可能为某概率分布的特征函数？
+\item 设 $X_1,X_2,\ldots$ 独立同分布且在区间 $[-1,1]$ 上均匀，令 $S_n=X_1+\cdots+X_n$。
+(a) 求向量 $(S_2,S_3)$ 的联合密度；(b) 求 $n^{-1/2}S_n$ 的特征函数在 $n\to\infty$ 时的极限。
+\item 设 $X_1,X_2,\ldots$ 为独立同分布的二维整点随机向量，$S_n=\sum_{j=1}^nX_j$ 表示从原点出发的随机游走在第 $n$ 步的位置。若
+$\varphi_{(X,Y)}(r,s)=E[e^{i(rX+sY)}]$，求 $n^{-1/2}S_n$ 的二维特征函数在固定点 $(r,s)$ 的极限，分别考虑
+\begin{enumerate}[label=(\alph*)]
+\item $X_i$ 在 $(0,1),(1,0),(-1,0),(0,-1)$ 上各以 $1/4$ 概率取值；
+\item 对所有 $m,n\in\{-1,0,1\}$，$P(X_i=(m,n))=1/9$；
+\item $P(X_i=(-1,0))=P(X_i=(1,0))=1/3$，
+$P(X_i=(-1,1))=P(X_i=(1,-1))=1/6$。
+\end{enumerate}
+\end{enumerate}
+% --- END ORIGINAL ch06-2-exercises.tex ---
+
+% --- BEGIN ORIGINAL ch06-3.tex ---
+% Misiewicz pp.131–139，PDF物理页141–149
+\section{分布的弱收敛}\index{ruoshoulian@分布的弱收敛}\label{sec:weak-convergence}
+\noindent\textbf{定义 6.14}\label{def:6-14}
+设 $\mu,\mu_1,\mu_2,\ldots$ 是 $(\mathbb R,\mathcal B)$ 上的概率分布。若对每一个定义在 $\mathbb R$ 上的有界连续函数 $f$，都有
+\[
+\lim_{n\to\infty}\int_{\mathbb R}f(x)\,\mu_n(\mathrm dx)
+=\int_{\mathbb R}f(x)\,\mu(\mathrm dx),
+\]
+则称 $\mu_n$ \textbf{弱收敛}于 $\mu$，记为 $\mu_n\Rightarrow\mu$（原书还使用箭头上标 $\omega$）。
+
+“弱收敛”一词来自泛函分析的普遍概念：每个有界连续函数 $f$ 都通过 $\nu\mapsto\int f\,\mathrm d\nu$ 定义测度空间上的线性泛函。弱收敛意味着对每一个这样的泛函，都有 $\int f\,\mathrm d\mu_n\to\int f\,\mathrm d\mu$。
+
+\noindent\textbf{定义 6.15}\label{def:6-15}
+若随机变量 $X,X_1,X_2,\ldots$ 的分布分别为 $\mu,\mu_1,\mu_2,\ldots$，而 $\mu_n\Rightarrow\mu$，就称
+$X_n$ \textbf{依分布收敛}于 $X$，记为 $X_n\xrightarrow{d}X$。
+
+\noindent\textbf{定理 6.16}\label{thm:6-16}
+设 $X,X_n$ 的分布函数为 $F,F_n$，则
+\[
+X_n\xrightarrow{d}X
+\quad\Longleftrightarrow\quad
+F_n(x)\longrightarrow F(x)
+\ \ \text{在 $F$ 的每一个连续点 $x$ 上}.
+\]
+\begin{proof}
+首先设 $X_n\xrightarrow{d}X$。固定 $F$ 的连续点 $x$ 与 $\varepsilon>0$，选择 $\delta>0$ 使
+$F(x+\delta)-F(x-\delta)<\varepsilon$。构造两个在实轴上有界连续的分段线性函数：
+\[
+f_-(y)=
+\begin{cases}
+1,&y\le x-\delta,\\
+(x-y)/\delta,&x-\delta<y\le x,\\
+0,&y>x,
+\end{cases}
+\quad
+f_+(y)=
+\begin{cases}
+1,&y\le x,\\
+1-(y-x)/\delta,&x<y\le x+\delta,\\
+0,&y>x+\delta.
+\end{cases}
+\]
+由指示函数的夹逼关系，
+\[
+f_-(y)\le\mathbf1_{(-\infty,x)}(y)\le f_+(y),
+\]
+并利用弱收敛应用于 $f_-,f_+$，对于充分大的 $n$ 有
+\[
+F(x-\delta)-\varepsilon/2
+\le F_n(x)\le F(x+\delta)+\varepsilon/2.
+\]
+令 $\delta\downarrow0$ 并利用 $F$ 在 $x$ 连续，得 $F_n(x)\to F(x)$。
+
+反过来，假设在 $F$ 的每个连续点 $x$ 上有 $F_n(x)\to F(x)$。取任意有界连续函数 $f$，令 $M=\sup|f|<\infty$。给定 $\varepsilon>0$，选取 $F$ 的两个连续点 $a<b$，使
+\[
+P(X<a)+P(X>b)<\frac{\varepsilon}{16(M+1)}.
+\]
+由于 $F_n(a)\to F(a)$、$F_n(b)\to F(b)$，对足够大的 $n$，$\mu_n$ 在区间 $[a,b]$ 外的质量也很小，于是两侧尾部积分误差可控制为 $O(\varepsilon)$。
+
+函数 $f$ 在紧区间 $[a,b]$ 上一致连续。选一组也都是 $F$ 连续点的分点
+$a=x_0<x_1<\cdots<x_k=b$，使每个小区间内 $f$ 的振幅小于 $\varepsilon/4$。定义阶梯函数
+\[
+f_\delta(x)=\sum_{j=0}^{k-1}f(x_j)\mathbf1_{[x_j,x_{j+1})}(x).
+\]
+因 $f$ 与 $f_\delta$ 在区间内的差一致很小，故
+\[
+\begin{aligned}
+\left|\int f\,\mathrm d\mu_n-\int f\,\mathrm d\mu\right|
+&\le \text{尾部误差}+\text{两个阶梯逼近误差}\\
+&\qquad+
+\left|\int_{[a,b]} f_\delta\,\mathrm d\mu_n
+-\int_{[a,b]}f_\delta\,\mathrm d\mu\right|.
+\end{aligned}
+\]
+最后一项为
+\[
+\left|\sum_{j=0}^{k-1} f(x_j)
+\bigl((F_n(x_{j+1})-F_n(x_j))
+-(F(x_{j+1})-F(x_j))\bigr)\right|,
+\]
+它由有限多个连续点的分布函数收敛性趋于零。再利用误差参数的任意性，得到 $\int f\,\mathrm d\mu_n\to\int f\,\mathrm d\mu$。
+\end{proof}
+
+下一个关键结论是\textbf{莱维--克拉梅尔连续性定理}。为证明它，先介绍以下引理。
+
+\noindent\textbf{引理 6.17}\label{lem:6-17}
+若 $F$ 是特征函数为 $\varphi$ 的概率分布函数，那么对每个 $u>0$，
+\[
+F(2/u)-F(-2/u)
+\ge 1-\frac1u\int_{-u}^u(1-\varphi(s))\,\mathrm ds.
+\]
+\begin{proof}
+由 Fubini 定理和对称积分，右边的积分为实数，并且
+\[
+\begin{aligned}
+\frac1u\int_{-u}^u(1-\varphi(s))\,\mathrm ds
+&=\frac1u\int_{\mathbb R}
+\left[\int_{-u}^u(1-e^{isx})\,\mathrm ds\right]\mathrm dF(x)\\
+&=2\int_{\mathbb R}\left(1-\frac{\sin ux}{ux}\right)\mathrm dF(x).
+\end{aligned}
+\]
+当 $|x|\ge2/u$ 时，$\left|\frac{\sin ux}{ux}\right|\le1/2$，所以被积函数括号中的值至少为 $1/2$。从而
+\[
+\frac1u\int_{-u}^u(1-\varphi(s))\,\mathrm ds
+\ge P(X<-2/u)+P(X\ge2/u),
+\]
+恰为 $1-[F(2/u)-F(-2/u)]$。移项即得。
+\end{proof}
+
+\noindent\textbf{定理 6.18（莱维--克拉梅尔连续性定理）}\label{thm:6-18}
+设 $X_1,X_2,\ldots$ 的特征函数分别为 $\varphi_1,\varphi_2,\ldots$。若对每个 $t\in\mathbb R$，
+\[
+\varphi_n(t)\longrightarrow\varphi(t)
+\]
+且极限函数 $\varphi$ 在 $0$ 处连续，那么 $\varphi$ 是某个随机变量 $X$ 的特征函数，而且
+\[
+X_n\xrightarrow{d}X.
+\]
+
+\noindent\textbf{注 6.19}\label{rem:6-19}
+逆命题同样成立。若 $X_n\xrightarrow{d}X$，则由于 $\cos(tx)$ 与 $\sin(tx)$ 均为有界连续函数，
+\[
+\varphi_n(t)=\int_{\mathbb R}\cos(tx)\,\mathrm dF_n(x)
++i\int_{\mathbb R}\sin(tx)\,\mathrm dF_n(x)
+\longrightarrow\varphi(t)
+\]
+对每个 $t\in\mathbb R$ 成立。
+
+\begin{proof}[定理 6.18 的证明]
+证明分为五步。先由特征函数极限在原点的连续性得到
+概率测度族的一致紧性，再用有理数上的对角线方法
+构造极限分布函数，并验证其两端极限和左连续性。
+
+\textbf{第一步（由特征函数极限推出分布族紧性）。}
+设 $F_n$ 为 $X_n$ 的左连续分布函数。
+对于 $u>0$，记
+\[
+I_n(u)=\frac1u\int_{-u}^{u}
+(1-\varphi_n(s))\,\mathrm ds,\qquad
+I(u)=\frac1u\int_{-u}^{u}(1-\varphi(s))\,\mathrm ds.
+\]
+各特征函数具有共轭对称性，故上述对称积分均为实数；
+由引理~6.17，它们也非负。
+因为 $\varphi(0)=1$ 且 $\varphi$ 在原点连续，
+\[
+0\le I(u)\le
+2\sup_{|s|\le u}|1-\varphi(s)|
+\longrightarrow0\qquad(u\downarrow0).
+\]
+固定 $\varepsilon>0$，选 $u>0$ 使 $I(u)<\varepsilon/2$。
+由 $|\varphi_n|\le1$ 及控制收敛定理，
+$I_n(u)\to I(u)$，故充分大的 $n$ 满足
+$I_n(u)<\varepsilon$。引理~6.17 给出
+\[
+P(-2/u\le X_n<2/u)
+=F_n(2/u)-F_n(-2/u)>1-\varepsilon.
+\]
+再扩大区间以照顾有限多个较小的指标，
+可找到 $M=M(\varepsilon)>0$，使
+\[
+\inf_{n\ge1}P(-M\le X_n<M)>1-\varepsilon.
+\tag{6.18.1}
+\]
+这正是概率分布族 $(P_{X_n})$ 的一致紧性。
+
+\textbf{第二步（在有理数点逐点收敛的子列）。}
+将全体有理数列为 $q_1,q_2,\ldots$。
+对任意 $q_j$，数列 $(F_n(q_j))$ 位于 $[0,1]$，
+可依次抽取嵌套收敛子列。
+取对角线子列 $(F_{n_k})$，对每个 $q\in\mathbb Q$
+存在极限
+\[
+h(q)=\lim_{k\to\infty}F_{n_k}(q).
+\]
+由于每个 $F_n$ 非减，$h$ 也在 $\mathbb Q$ 上非减。
+
+\textbf{第三步（构造左连续分布函数）。}
+对每个 $x\in\mathbb R$ 定义
+\[
+F(x)=\sup\{h(q):q\in\mathbb Q,\ q<x\}.
+\]
+$F$ 非减、取值在 $[0,1]$，并且左连续：
+当 $x_j\uparrow x$ 时，有理数区间
+$\{q:q<x_j\}$ 递增穷尽 $\{q:q<x\}$，
+所以 $F(x_j)\uparrow F(x)$。
+
+还须验证两端的极限分别为 $0$ 和 $1$。
+给定 $\varepsilon>0$，由 (6.18.1) 选 $M$，
+再取有理数 $r<-M<s$。
+因为
+\[
+F_{n_k}(s)-F_{n_k}(r)
+=P(r\le X_{n_k}<s)>1-\varepsilon,
+\]
+故 $h(s)-h(r)\ge1-\varepsilon$。
+对所有 $x<r$ 有 $F(x)\le h(r)$；
+对所有 $y>s$ 有 $F(y)\ge h(s)$。
+因此
+\[
+F(+\infty)-F(-\infty)\ge h(s)-h(r)
+\ge1-\varepsilon.
+\]
+由 $0\le F\le1$ 及 $\varepsilon$ 的任意性，
+必有 $F(-\infty)=0$、$F(+\infty)=1$。
+于是 $F$ 是本书约定下的左连续概率分布函数。
+
+\textbf{第四步（子列弱收敛与特征函数识别）。}
+若 $x$ 是 $F$ 的连续点，任取有理数 $r<x<s$，
+由 $F_{n_k}$ 非减得到
+\[
+h(r)\le\liminf_kF_{n_k}(x)
+\le\limsup_kF_{n_k}(x)\le h(s).
+\]
+令 $r\uparrow x$（取有理数）则左端趋于 $F(x)$；
+又因对任意 $s<x+\delta$ 均有 $h(s)\le F(x+\delta)$，
+令 $s\downarrow x$、$\delta\downarrow0$，
+由 $x$ 处连续性，右端也被压至 $F(x)$。
+故 $F_{n_k}(x)\to F(x)$。
+由定理~6.16，子列分布弱收敛于 $F$ 所确定的概率测度 $\mu$。
+对 $x\mapsto\cos(tx)$、$\sin(tx)$ 应用弱收敛定义，
+得到
+\[
+\int_{\mathbb R}e^{itx}\,\mu(\mathrm dx)
+=\lim_k\varphi_{n_k}(t)=\varphi(t).
+\]
+因此 $\varphi$ 的确是 $\mu$ 的特征函数。
+
+\textbf{第五步（由子列推广至全列）。}
+若 $P_{X_n}$ 不弱收敛于 $\mu$，存在有界连续函数 $g$、
+$\delta>0$ 和子列 $(n'_k)$，使
+\[
+\left|\int g\,\mathrm dP_{X_{n'_k}}
+-\int g\,\mathrm d\mu\right|\ge\delta
+\qquad(k\ge1).
+\]
+但该子列仍满足第一步的紧性估计，而且其特征函数
+仍逐点趋于 $\varphi$。重复第二至第四步，
+可从它抽出弱收敛于某概率测度 $\nu$ 的子子列，
+并且 $\varphi_\nu=\varphi$。由特征函数唯一性
+（定理~6.8），$\nu=\mu$，
+与上述积分距离下界矛盾。
+故全列 $P_{X_n}\Rightarrow\mu$，证毕。
+\end{proof}
+% --- END ORIGINAL ch06-3.tex ---
+
+% --- BEGIN ORIGINAL ch06-3-exercises.tex ---
+% 原著习题322–329
+\subsection{习题}\label{subsec:6-3-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=322,leftmargin=2.6em]
+\item 若 $X_n\xrightarrow{d}X$，是否一定有 $X_n-X\xrightarrow{d}0$？注意两个随机变量之间的联合构造。
+\item 证明：若 $X_n\xrightarrow{d}X$，且 $a,b\in\mathbb R$，则
+$aX_n+b\xrightarrow{d}aX+b$。
+\item \textbf{泊松小数定律。}设 $X_n\sim B(n,p_n)$，且
+$np_n\to\lambda>0$。证明对每个固定 $k=0,1,\ldots$，
+\[
+\lim_{n\to\infty}P(X_n=k)
+=\lim_{n\to\infty}\binom nkp_n^k(1-p_n)^{n-k}
+=\frac{\lambda^k}{k!}e^{-\lambda}.
+\]
+\item $X_1,X_2,\ldots$ 同服从对称柯西分布，$a_1,a_2,\ldots>0$ 且
+$\sum_{k=1}^{\infty}a_k=A<\infty$。问
+$Y_n=\sum_{k=1}^{n}a_kX_k$ 是否依分布收敛？\emph{说明：原书没有明确写“相互独立”，因此不应擅自使用特征函数乘积。}
+\item 若 $X_n$ 分别服从参数 $\lambda_n$ 的泊松分布，且 $\lambda_n\to\lambda>0$，证明存在参数为 $\lambda$ 的泊松随机变量 $X$，使 $X_n\xrightarrow{d}X$。
+\item 设 $\Omega=[0,1]$，$P$ 为其上的勒贝格测度。将 $[0,1]$ 分成 $n$ 等份，在每段 $[(k-1)/n,k/n]$ 中任取
+$x_{k,n}$，令
+\[
+X_n(\omega)=\sum_{k=1}^n x_{k,n}
+\mathbf1_{((k-1)/n,k/n]}(\omega).
+\]
+证明 $X_n$ 依分布收敛于 $[0,1]$ 上的均匀分布随机变量。
+\item 若对每个 $\varepsilon>0$，存在紧集 $K$ 使
+$\mu_n(K)>1-\varepsilon$ 对所有 $n$ 成立，则称 $\{\mu_n:n\in\mathbb N\}$ 为\textbf{紧的（紧性族）}。设 $\varphi,\varphi_1,\ldots$ 是概率分布 $\mu,\mu_1,\ldots$ 的特征函数。证明若 $\varphi_n(t)\to\varphi(t)$ 对所有 $t$ 成立，则分布族 $\{\mu_n\}$ 是紧的。
+\item 原书要求证明：“序列 $(\mu_n)$ 弱收敛，当且仅当它的每个子列都含有一个弱收敛的子子列。”\emph{说明：原命题不成立。取 $\mu_{2k}=\delta_0$、$\mu_{2k-1}=\delta_1$，则任一子列都含有常值分布的弱收敛子子列，但全列不弱收敛。正确的判别是：存在同一个概率分布 $\mu$，使每个子列都含有弱收敛于 $\mu$ 的子子列，当且仅当 $\mu_n\Rightarrow\mu$。}
+\end{enumerate}
+% --- END ORIGINAL ch06-3-exercises.tex ---
+
+% --- BEGIN ORIGINAL ch06-4.tex ---
+% Misiewicz 2025 pp.139–141，PDF物理页149–151
+\section{随机向量的特征函数}\index{xiangliangtezhenghanshu@随机向量的特征函数}\label{sec:vector-cf}
+\noindent\textbf{定义 6.20}\label{def:6-20}
+设 $X=(X_1,\ldots,X_n)$ 为随机向量。函数
+$\varphi_X:\mathbb R^n\to\mathbb C$ 称为 $X$ 的\textbf{特征函数}，如果
+\[
+\varphi_X(\xi)=E\bigl(e^{i\langle X,\xi\rangle}\bigr)
+=E\exp\!\left(i\sum_{k=1}^n\xi_kX_k\right),
+\quad \xi=(\xi_1,\ldots,\xi_n)\in\mathbb R^n.
+\]
+这里 $\langle \xi,x\rangle=\sum_k\xi_kx_k$ 表示内积。原书习惯将向量视为行向量，并把内积写成行向量与列向量的矩阵乘积 $\xi x^\mathsf T$；本节为与第五章一致，有时也使用列向量写法。
+
+多维特征函数的基本性质与一维情形相似。例如，
+\[
+\varphi_{X-m}(\xi)=e^{-i\langle\xi,m\rangle}\varphi_X(\xi).
+\]
+
+
+坐标随机变量的特征函数可由联合特征函数取得。例如
+\[
+\varphi_{X_1}(t)=\varphi_X(t,0,\ldots,0).
+\]
+任意线性组合满足
+\[
+\varphi_{\sum_{k=1}^n a_kX_k}(t)
+=\varphi_X(ta_1,\ldots,ta_n).
+\]
+若把向量写成行向量 $X$，则对任意 $n\times n$ 矩阵 $A$，
+\[
+\varphi_{XA}(\xi)=\varphi_X(\xi A^\mathsf T).
+\]
+
+若随机向量 $Y=(Y_1,\ldots,Y_n)$ 的坐标相互独立且都服从标准正态 $N(0,1)$，则
+\[
+\varphi_Y(\xi)=\exp\!\left(-\frac12\sum_{k=1}^n\xi_k^2\right)
+=\exp\!\left(-\frac12\xi\xi^\mathsf T\right).
+\]
+因此在行向量约定下
+\[
+\varphi_{YA}(\xi)=\exp\!\left(-\frac12\xi A^\mathsf TA\,\xi^\mathsf T\right).
+\]
+这里\textbf{不要求 $A$ 非退化}。更确切地，
+$YA$ 的协方差矩阵为 $A^\mathsf TA$，并且
+\[
+\operatorname{rank}(A^\mathsf TA)=\operatorname{rank}A.
+\]
+若 $\operatorname{rank}A<n$，则 $YA$ 几乎必然落在
+$\operatorname{Im}(A)$ 所对应的真线性子空间上；
+该子空间的 $n$ 维勒贝格测度为零，
+所以 $YA$ 的联合分布不是相对于 $n$ 维勒贝格测度
+绝对连续的分布，但其特征函数仍由上式正确给出。
+若 $A$ 可逆，则它具有非退化多元正态密度。
+
+
+\index{duoweifuyan@多维傅里叶反演}\noindent\textbf{定理 6.21（多维反演与唯一性）}\label{thm:6-21}
+设 $\varphi:\mathbb R^n\to\mathbb C$ 为分布 $\mu$ 的特征函数，令
+\[
+B=[a_1,b_1]\times\cdots\times[a_n,b_n]
+\]
+是 $\mathbb R^n$ 中的矩形，并且 $\mu(\partial B)=0$，其中 $\partial B$ 为边界。那么
+\[
+\mu(B)=\lim_{T\to\infty}\frac1{(2\pi)^n}
+\int_{[-T,T]^n}
+\left[\prod_{k=1}^n
+\frac{e^{-ia_kt_k}-e^{-ib_kt_k}}{it_k}\right]
+\varphi(t_1,\ldots,t_n)\,\mathrm dt_1\cdots\mathrm dt_n.
+\]
+若 $\varphi$ 在 $\mathbb R^n$ 上绝对可积，则 $\mu$ 具有密度
+\[
+f(x)=\frac1{(2\pi)^n}\int_{\mathbb R^n}
+e^{-i\sum_{k=1}^nx_kt_k}\varphi(t_1,\ldots,t_n)
+\,\mathrm dt_1\cdots\mathrm dt_n.
+\]
+这些公式也表明：\textbf{多维特征函数唯一决定随机向量的联合分布}。
+\begin{proof}
+先证明矩形反演。对 $T>0$ 与实数 $a<b$，定义
+\[
+K_T(x;a,b)=\frac1{2\pi}\int_{-T}^{T}
+\frac{e^{it(x-a)}-e^{it(x-b)}}{it}\,\mathrm dt
+=\frac1\pi\int_{T(x-b)}^{T(x-a)}\frac{\sin y}{y}\,\mathrm dy.
+\]
+式中 $t=0$ 的商取连续延拓值 $b-a$。
+定理~6.7 的一维计算表明，$K_T$ 在所有 $T>0$、
+$x\in\mathbb R$ 上一致有界，并且当 $T\to\infty$ 时，
+\[
+K_T(x;a,b)\longrightarrow
+\mathbf1_{(a,b)}(x)
++\tfrac12\mathbf1_{\{a,b\}}(x).
+\]
+将 $\varphi(t)=\int_{\mathbb R^n}e^{i\langle t,x\rangle}\mu(\mathrm dx)$
+代入待证的 $n$ 重积分。
+由于对每个有限 $T$，
+\[
+\left|\prod_{j=1}^n
+\frac{e^{-ia_jt_j}-e^{-ib_jt_j}}{it_j}\right|
+\le\prod_{j=1}^n(b_j-a_j),
+\]
+时间变量的积分在有界立方体上绝对可积，
+故由 Fubini 定理可将其改写为
+\[
+\int_{\mathbb R^n}
+\prod_{j=1}^nK_T(x_j;a_j,b_j)\,\mu(\mathrm dx).
+\]
+每个因子在 $T$、$x_j$ 上一致有界，
+故整个乘积受到与 $T$ 无关的常数控制。
+在 $B$ 的内部，其极限为 $1$；在 $B$ 外且
+不属于 $\partial B$ 的点，其极限为 $0$。
+因 $\mu(\partial B)=0$，控制收敛定理给出
+反演积分的极限为 $\mu(B)$。
+
+再设 $\varphi\in L^1(\mathbb R^n)$，令
+\[
+f(x)=(2\pi)^{-n}
+\int_{\mathbb R^n}e^{-i\langle t,x\rangle}
+\varphi(t)\,\mathrm dt.
+\]
+由绝对可积性与控制收敛定理，$f$ 连续、有界；
+特征函数的共轭对称性又保证 $f$ 为实值。
+对任意满足 $\mu(\partial B)=0$ 的有界矩形 $B$，
+利用 Fubini 定理交换 $B$ 上的积分与 $\mathbb R^n$
+上的积分，再令频率立方体增大，可得
+\[
+\int_Bf(x)\,\mathrm dx=\mu(B).
+\]
+在每个坐标方向排除相应边缘分布的至多可数个
+原子坐标后，可选择任意小且包含给定点的
+此类矩形。若 $f$ 在某点为负，连续性将使某个
+此类小矩形上的积分为负，矛盾；故 $f\ge0$。
+同样选择边界 $\mu$-零测的递增矩形穷尽
+$\mathbb R^n$，由单调收敛定理得
+$\int_{\mathbb R^n}f(x)\,\mathrm dx=1$。
+边界为两个待比较测度的零测集且端点选自
+各坐标的共同稠密连续点集的半开矩形
+构成生成 博雷尔 $\sigma$-域的 $\pi$-系统。
+这些矩形上的积分与 $\mu$ 一致，
+有限测度的 $\pi$-$\lambda$ 唯一性论证因此证明
+$\mu(B)=\int_Bf\,\mathrm dx$ 对所有 博雷尔集 $B$ 成立。
+
+最后说明特征函数的唯一性：
+若 $\mu,\nu$ 的多维特征函数相同，取每个坐标上
+两者边缘测度都无原子的稠密端点集，
+则上述反演式表明它们在这些端点组成的矩形上
+取值相同。由这些矩形生成 博雷尔 $\sigma$-域
+及有限测度的 $\pi$-$\lambda$ 定理，
+可知 $\mu=\nu$。
+\end{proof}
+
+
+\noindent\textbf{定理 6.22（独立性判别）}\label{thm:6-22}
+随机变量 $X_1,\ldots,X_n$ 相互独立，当且仅当对任意 $(t_1,\ldots,t_n)\in\mathbb R^n$ 有
+\[
+\varphi_{(X_1,\ldots,X_n)}(t_1,\ldots,t_n)
+=\prod_{j=1}^n\varphi_{X_j}(t_j).
+\]
+\begin{proof}
+若独立，则按期望的乘法性，联合特征函数分解为各边缘特征函数之积。反过来，右端是相同边缘分布所确定的乘积分布的特征函数；由定理~6.21 的唯一性，原联合分布等于乘积分布，故各坐标独立。
+\end{proof}
+
+\index{kelameierwoerde@克拉梅尔—沃尔德定理}\noindent\textbf{定理 6.23（克拉梅尔--沃尔德定理）}\label{thm:6-23}
+设 $X_1,X_2,\ldots$ 是 $\mathbb R^n$ 值随机向量。那么
+\[
+X_k\xrightarrow{d}X
+\quad\Longleftrightarrow\quad
+\langle \xi,X_k\rangle\xrightarrow{d}\langle\xi,X\rangle
+\quad\text{对每个 }\xi\in\mathbb R^n.
+\]
+因而对随机向量而言，依分布收敛同样可以借助多维特征函数的逐点收敛及其在原点处的连续性来刻画。
+\begin{proof}
+若 $X_k\xrightarrow{d}X$，对任意固定 $\xi\in\mathbb R^n$
+和任何实值有界连续函数 $g$，
+$x\mapsto g(\langle\xi,x\rangle)$ 是
+$\mathbb R^n$ 上的有界连续函数。
+故由弱收敛定义，
+$\langle\xi,X_k\rangle\xrightarrow{d}\langle\xi,X\rangle$。
+
+反之，假设对每个 $\xi$ 均有上述一维依分布收敛。
+特别取标准基向量 $\xi=e_j$，得各坐标
+$X_{k,j}\xrightarrow{d}X_j$。
+由一维分布弱收敛的紧性，对任意 $\varepsilon>0$
+可选 $M>0$，使所有 $k$ 及 $j=1,\ldots,n$ 满足
+$P(|X_{k,j}|>M)<\varepsilon/n$。
+由并集上界，
+\[
+P\bigl(X_k\notin[-M,M]^n\bigr)
+\le\sum_{j=1}^nP(|X_{k,j}|>M)<\varepsilon.
+\]
+因此 $(P_{X_k})$ 在 $\mathbb R^n$ 上是一致紧的。
+这里使用\textbf{欧氏空间上紧性蕴含弱收敛子列存在}
+这一标准紧性定理（Prokhorov 定理在欧氏空间的情形）。
+由此，任意子列都有一个弱收敛到某概率测度 $\nu$ 的
+子子列。取一随机向量 $Y_\nu$，其分布为 $\nu$。
+沿该子子列对所有一维线性投影取弱极限，
+知 $Y_\nu$ 在每个方向 $\xi$ 的投影分布
+与 $X$ 在该方向的投影分布相同；特别地，
+\[
+\varphi_\nu(\xi)
+=E e^{i\langle\xi,Y_\nu\rangle}
+=E e^{i\langle\xi,X\rangle}
+=\varphi_X(\xi).
+\]
+由定理~6.21 多维特征函数的唯一性，
+$\nu=P_X$。
+若全列不弱收敛到 $P_X$，则可选有界连续函数 $g$、
+$\varepsilon>0$ 和一个子列，使其积分
+与 $\int g\,\mathrm dP_X$ 的差始终至少为
+$\varepsilon$。然而此子列又有弱收敛到 $P_X$
+的子子列，矛盾。因此全列弱收敛，证毕。
+\end{proof}
+上述证明使用了欧氏空间中的概率测度紧性定理：
+一致紧的概率测度列必存在弱收敛子列。
+% --- END ORIGINAL ch06-4.tex ---
+
+% --- BEGIN ORIGINAL ch06-4-exercises.tex ---
+% 原著习题330–335，PDF物理页151
+\subsection{习题}\label{subsec:6-4-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=330,leftmargin=2.6em]
+\item 已知 $\varphi(t_1,\ldots,t_n)$ 是随机向量 $X=(X_1,\ldots,X_n)$ 的特征函数，求
+$Y=\sum_{k=1}^n a_kX_k$ 的特征函数，其中 $a_k\in\mathbb R$。
+\item 若随机向量 $X=(X_1,\ldots,X_n)$ 服从期望向量为
+$m=(m_1,\ldots,m_n)$、协方差矩阵为 $\Sigma$ 的高斯分布，求 $\varphi_X$。
+\item 若
+\[
+\varphi(t,s)=\exp(-|at+bs|)
+\]
+是随机向量 $(X,Y)$ 的特征函数，问 $X,Y$ 是否相互独立？向量 $(X,Y)$ 的分布是否关于二维勒贝格测度绝对连续？讨论 $a,b$ 取零时的退化情况。
+\item 设 $X_1,X_2,\ldots$ 是独立同分布的 $\mathbb R^n$ 值高斯随机向量，其期望为零、协方差矩阵为 $\Sigma$。求
+\[
+Z_n=\frac{X_1+\cdots+X_n}{\sqrt n}
+\]
+的极限分布。
+\item 求在单位圆周 $S^1\subset\mathbb R^2$ 上均匀分布的随机向量 $(U,V)$ 的特征函数。提示：它与
+$(\cos\theta,\sin\theta)$ 同分布，其中 $\theta$ 在 $[0,2\pi]$ 上均匀分布。
+\item 若 $(X,Y)$ 是 $\mathbb R^2$ 上均值零、协方差矩阵 $I_2$ 的标准正态向量，令
+\[
+R=\sqrt{X^2+Y^2},\qquad
+(U,V)=\left(\frac XR,\frac YR\right).
+\]
+通过计算相应特征函数，证明随机变量 $R$ 与向量 $(U,V)$ 独立。
+\emph{说明：分式在 $R=0$ 处无定义。由于标准二维正态分布满足
+$P(R=0)=P(X=Y=0)=0$，可在该零概率事件上任意规定
+$(U,V)$ 的值（如 $(1,0)$），不改变所得分布或独立性结论。}
+\end{enumerate}
+% --- END ORIGINAL ch06-4-exercises.tex ---
+

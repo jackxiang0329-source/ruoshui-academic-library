@@ -1,0 +1,212 @@
+% Raffoul (2025), 原PDF物理第414—420页，§6.2 LaSalle不变性原理。
+% 原书例6.11的|.|差分计算有误：以下以原始系统为准，并在errata.md登记。
+\section{LaSalle 不变性原理}
+
+本节继续研究自治系统
+$\mathbf x(n+1)=\mathbf f(\mathbf x(n))$，即式~\eqref{eq:raffoul-6-1-1}。
+动力系统中两个重要的概念是\textbf{不变集}与\textbf{极限集}。
+极限集描述差分系统的渐近行为，即迭代序列
+$\mathbf f^n(\mathbf x_0)$ 在 $n\to\infty$ 时可能达到的聚点；
+若轨道包含于适当的紧致不变集，这种集合便非空。
+
+\begin{definition}{极限点与极限集（原著定义 6.2.1）}{raffoul-limit-set}
+对轨道 $\{\mathbf f^n(\mathbf x):n\in\mathbb N_0\}$，
+若存在严格递增的整数列 $n_k\to\infty$，使
+$\mathbf f^{n_k}(\mathbf x)\to\boldsymbol\omega$，
+则称 $\boldsymbol\omega\in\mathbb R^m$ 为该轨道的
+\textbf{极限点}。
+全部极限点组成的\textbf{极限集}记作
+\[
+\Omega(\mathbf x)=
+\left\{\mathbf y\in\mathbb R^m:
+\exists\,n_k\to\infty,\quad
+\mathbf f^{n_k}(\mathbf x)\to\mathbf y\right\}.
+\]
+原书进一步把集合 $H\subset\mathbb R^m$
+的极限集记为
+\[
+\Omega(H)=
+\left\{\mathbf y\in\mathbb R^m:
+\exists\, n_k\to\infty,\ \exists\,\boldsymbol\omega_k\in H,
+\quad\mathbf f^{n_k}(\boldsymbol\omega_k)\to\mathbf y\right\}.
+\]
+注意最后一个定义允许初始点 $\boldsymbol\omega_k$ 随 $k$ 改变。
+\end{definition}
+
+也可用初值问题的解记号描述单轨道极限点：
+存在严格递增的 $n_k$，使
+$\mathbf x(n_k,n_0,\mathbf x_0)\to\boldsymbol\omega$。
+
+\begin{definition}{不变集（原著定义 6.2.2）}{raffoul-invariant-set}
+对系统~\eqref{eq:raffoul-6-1-1}，
+若任意 $\mathbf y\in M$ 及起始时刻 $n_0\ge0$，
+都有
+\[
+\boxed{\mathbf x(n,n_0,\mathbf y)\in M
+\quad\text{对全部 }n\ge n_0},
+\]
+则称 $M\subset\mathbb R^k$ 为\textbf{不变集}。
+\end{definition}
+
+原著在引理6.1中列出了 $\Omega(H)$ 的性质。
+
+\begin{theorem}{原著引理 6.1：极限集的不变性与渐近性}{raffoul-lemma-6-1}
+设 $\mathbf f:\mathbb R^m\to\mathbb R^m$ 连续，
+$H\subset\mathbb R^m$。原书给出：
+\begin{enumerate}
+\item 对任意 $\mathbf x\in H$，
+$\Omega(\mathbf x)\subseteq\Omega(H)$；
+\item $\Omega(H)$ 为闭集且正向不变；
+\item 若 $\bigcup_{n\ge0}\mathbf f^n(H)$ 有界，则
+  \begin{enumerate}
+  \item $\Omega(H)$ 非空、紧致、不变；
+  \item 对每个 $\mathbf x\in H$，
+  $\mathbf f^n(\mathbf x)$ 趋近 $\Omega(H)$；
+  \item $\Omega(H)$ 是具有这一吸引性质的最小集合。
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+\emph{译校提示：} “不变”在本章定义6.2.2中是正向不变；
+若进一步指双向不变、或者“最小集合”的唯一性，
+应采用与定义一致的含义并给出条件。
+原著此引理没有详细证明；更精确的集合极限定义、
+闭包及紧致性条件需另行严格复核。
+
+\begin{theorem}{不变的 Lyapunov 子水平集（原著定理 6.2.1）}{raffoul-theorem-6-2-1}
+设 $V$ 是系统~\eqref{eq:raffoul-6-1-1}
+在有界开集 $U\subset\mathbb R^k$ 上的 Lyapunov 函数，
+平衡点 $\mathbf x^*\in U$。
+取 $c>0$，令
+\[
+\boxed{S=\{\mathbf x\in U:V(\mathbf x)\le c\}}.
+\]
+如果 $S$ 在 $\mathbb R^k$ 中闭合（因而紧致），
+且系统的演化使这个子水平集前向留在 $U$ 内，
+则 $S$ 为正向不变集。
+\end{theorem}
+\begin{proof}
+若 $\mathbf x_0\in S$，
+沿轨道由 $\Delta V\le0$ 得
+$V(\mathbf x(n+1))\le V(\mathbf x(n))\le c$。
+在保证轨道始终位于 $U$ 的适用条件下，
+$\mathbf x(n)\in S$ 对所有 $n\ge n_0$ 成立，
+从而 $S$ 正向不变。
+\end{proof}
+\emph{译校注：} 原书没有明确写出“前向留在 $U$”的条件，
+仅由 $S$ 在 $\mathbb R^k$ 中闭、$U$ 有界，
+不能排除离散一步跳出 $U$。
+这与第6.1节原书证明的离散跨球面问题一致。
+例如原著例6.9的 $V=x_1^2+x_2^2$ 在
+$0<c<3$ 的对应正向不变球内应用是合法的。
+
+与要求 $\Delta V$ 严格为负的渐近稳定判据不同，
+LaSalle 原理允许 $\Delta V=0$ 出现在非平衡点上。
+
+\begin{theorem}{LaSalle 不变性原理（原著定理 6.2.2）}{raffoul-lasalle}
+设 $V:\mathbb R^k\to\mathbb R$ 连续，满足
+\[
+\Delta V(\mathbf x)\le0\qquad
+(\mathbf x\in\overline G),
+\]
+其中 $G\subset\mathbb R^k$ 为系统的一个适当区域。
+对任意初值 $\mathbf x_0\in G$，若对应的正向轨道有界，
+并始终停留在 $G$ 内，则存在实数 $c$ 使
+\[
+V(\mathbf x(n))\to c.
+\]
+设
+\[
+E=\{\mathbf x\in\overline G:\Delta V(\mathbf x)=0\},\qquad
+M=\text{$E$ 内最大的正向不变子集}.
+\]
+则轨道趋近于
+\[
+\boxed{M\cap V^{-1}(c)},\qquad
+V^{-1}(c)=\{\mathbf x\in\mathbb R^k:V(\mathbf x)=c\}.
+\]
+\end{theorem}
+\begin{proof}
+记 $B=\{\mathbf x(n):n\ge n_0\}$。
+由有界性，$\overline B$ 紧致，
+连续函数 $V$ 在 $\overline B$ 上有下界。
+又由 $\Delta V\le0$，
+数列 $V(\mathbf x(n))$ 单调不增，
+故收敛至某个实数 $c$。
+若 $\boldsymbol\omega\in\Omega(\mathbf x_0)$，
+取子列 $\mathbf x(n_j)\to\boldsymbol\omega$，
+由连续性
+\[
+V(\boldsymbol\omega)
+=\lim_{j\to\infty}V(\mathbf x(n_j))=c.
+\]
+所以 $\Omega(\mathbf x_0)\subseteq V^{-1}(c)$。
+极限集的正向不变性表明
+$\mathbf f(\boldsymbol\omega)\in\Omega(\mathbf x_0)$，
+故
+\[
+\Delta V(\boldsymbol\omega)
+=V(\mathbf f(\boldsymbol\omega))-V(\boldsymbol\omega)
+=c-c=0.
+\]
+因此 $\Omega(\mathbf x_0)\subseteq E$，
+进而 $\Omega(\mathbf x_0)\subseteq M\cap V^{-1}(c)$。
+有界轨道到自身非空紧致极限集的距离趋于零，
+故也趋近 $M\cap V^{-1}(c)$。
+\end{proof}
+
+\begin{theorem}{LaSalle 渐近稳定判据（原著定理 6.2.3）}{raffoul-lasalle-AS}
+设 $D\subset\mathbb R^k$ 包含原点，
+$V:D\to\mathbb R$ 满足 $\Delta V\le0$，
+令
+\[
+Z=\{\mathbf x\in D:\Delta V(\mathbf x)=0\}.
+\]
+若 $Z$ 内唯一有界且能始终停留在 $Z$ 中的系统轨道
+是平衡解 $\mathbf x\equiv0$，
+则原书断言原点渐近稳定。
+若进一步 $V$ 正定且径向无界，原书断言原点 GAS。
+\end{theorem}
+\emph{译校注：} 严格使用这一结论时，
+还应保证原点附近的轨道局部稳定、
+存在合适紧致正向不变子水平集。
+仅给出 $\Delta V\le0$ 与
+“$Z$ 中的唯一有界轨道是原点”，
+不足以代替这些轨道有界和正定性的前提。
+
+\begin{example}{原著例 6.11：线性系统与不变集}{raffoul-example-6-11}
+考虑
+\[
+\begin{cases}
+x(n+1)=y(n),\\
+y(n+1)=-\dfrac12x(n)-y(n).
+\end{cases}
+\]
+原著尝试取 $V(x,y)=|x|+|y|$，
+但直接代入得到的真实差分是
+\[
+\boxed{\Delta V(x,y)
+=\left|\frac12x+y\right|-|x|},
+\]
+而非原书所印的
+$|y|-\frac12|x|$。
+例如 $x=0,y=1$ 时真实差分为 $1>0$；
+因此 $V=|x|+|y|$ 在整个平面上
+并不是非增的 Lyapunov 函数，
+不能用原印集合 $y=\pm x/2$ 直接应用
+LaSalle 原理并证明 GAS。
+
+不过原著\textbf{结论}仍正确。
+原系统矩阵为
+\[
+A=\begin{pmatrix}0&1\\-\frac12&-1\end{pmatrix},
+\quad
+\det(\lambda I-A)=\lambda^2+\lambda+\frac12,
+\]
+特征值
+$\lambda_\pm=(-1\pm i)/2$，
+模长均为 $1/\sqrt2<1$。
+所以按第5.4节谱判据，
+零解事实上全局指数稳定，特别全局渐近稳定。
+这一区分将原印不合法的 Lyapunov 差分
+与独立正确的谱验证明确分开。
+\end{example}

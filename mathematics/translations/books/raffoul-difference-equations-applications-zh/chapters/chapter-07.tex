@@ -1,0 +1,213 @@
+% Raffoul (2025), 原PDF物理第471—479页，第7章、§7.1与§7.2主公式、
+% 定义7.2.1—7.2.3、引理7.1、定理7.2.1证明。
+\chapter{新的参数变分法}
+\section{引言}
+对于非线性问题，无论微分方程还是差分方程，通常都很难、甚至不可能将问题反演成一个合适的映射，以便有效应用不动点理论作定性分析。
+本章考虑引入一个正数列作为乘积因子，推导\textbf{新的参数变分公式}；再利用该公式和压缩映射原理研究解的有界性、周期性和稳定性。
+本章需要赋范空间、Banach空间与压缩映射的知识；原著特别提醒应首先阅读附录A。
+
+\section{标量方程}
+本章以整数 $t$ 为自变量。
+首先考虑线性初值问题
+\begin{equation}
+x(t+1)=a(t)x(t),\qquad x(t_0)=x_0,\quad t\ge t_0\ge0.
+\tag{7.2.1}\label{eq:raffoul-7-2-1}
+\end{equation}
+形式解为
+\begin{equation}
+x(t)=x_0\prod_{s=t_0}^{t-1}a(s).
+\tag{7.2.2}\label{eq:raffoul-7-2-2}
+\end{equation}
+沿用约定：若 $a>b$，则 $\sum_{k=a}^b x(k)=0$、$\prod_{k=a}^b x(k)=1$。
+取满足 $v(t)\ne0$ 的实数列 $v$。将等式~\eqref{eq:raffoul-7-2-1} 乘以适当的乘积因子，得到
+\begin{equation}
+\Delta\left[x(t)\prod_{s=t_0}^{t-1}v(s)^{-1}\right]
+=[a(t)-v(t)]x(t)\prod_{s=t_0}^{t}v(s)^{-1}.
+\tag{7.2.3}\label{eq:raffoul-7-2-3}
+\end{equation}
+从 $t_0$ 求和至 $t-1$，得到本章的\textbf{新参数变分公式}
+\begin{equation}
+\boxed{x(t)=x_0\prod_{s=t_0}^{t-1}v(s)
++\sum_{r=t_0}^{t-1}[a(r)-v(r)]x(r)
+\prod_{s=r+1}^{t-1}v(s).}
+\tag{7.2.4}\label{eq:raffoul-7-2-4}
+\end{equation}
+若取 $v(t)=a(t)$，式~\eqref{eq:raffoul-7-2-4} 退化为~\eqref{eq:raffoul-7-2-2}。
+要使零解的渐近稳定性由普通乘积式直接得到，通常需要
+$\prod_{s=t_0}^{t}a(s)\to0$；使用新公式则可以选择使
+$\prod_{s=t_0}^{t}v(s)\to0$ 的\emph{辅助}数列，而非直接要求原系数乘积趋零。
+这一变换对完全非线性或含延迟的右端尤其重要。
+
+考虑非线性标量方程
+\begin{equation}
+x(t+1)=f(t,x(t)),\qquad x(t_0)=x_0.
+\tag{7.2.5}\label{eq:raffoul-7-2-5}
+\end{equation}
+其中 $f:\mathbb Z^+\times\mathbb R\to\mathbb R$ 关于状态变量连续。
+
+\begin{definition}{解（原著定义7.2.1）}{raffoul-7-2-1-def}
+称 $x(t)=x(t,t_0,x_0)$ 是式~\eqref{eq:raffoul-7-2-5} 的解，
+若 $x(t_0)=x_0$，且在 $t\ge t_0\ge0$ 上满足该方程。
+\end{definition}
+\begin{definition}{零解稳定性（原著定义7.2.2）}{raffoul-7-2-2-def}
+若对任意 $\varepsilon>0$ 和整数 $t_0\ge0$，
+存在 $\delta>0$ 使 $|x_0|\le\delta$ 蕴含
+\[
+|x(t,t_0,x_0)|\le\varepsilon,\qquad t\ge t_0,
+\]
+则称零解\textbf{稳定}。
+\end{definition}
+\begin{definition}{零解渐近稳定性（原著定义7.2.3）}{raffoul-7-2-3-def}
+若零解稳定，并且当初值充分接近零时
+\[
+|x(t,t_0,x_0)|\longrightarrow0\qquad(t\to\infty),
+\]
+则称零解\textbf{渐近稳定}。
+\end{definition}
+
+\begin{theorem}{非线性新参数变分公式（原著引理7.1）}{raffoul-7-2-lemma1}
+若 $x$ 是~\eqref{eq:raffoul-7-2-5} 在
+$\mathbb Z^+\cap[0,T]$ 的解且 $x(t_0)=x_0$，
+则对任何满足 $v(t)\ne0$ 的辅助数列 $v$，
+\begin{equation}
+\boxed{x(t)=x_0\prod_{s=t_0}^{t-1}v(s)
++\sum_{r=t_0}^{t-1}
+[f(r,x(r))-v(r)x(r)]
+\prod_{s=r+1}^{t-1}v(s).}
+\tag{7.2.6}\label{eq:raffoul-7-2-6}
+\end{equation}
+反过来，任何满足上式的数列亦满足原差分方程。
+\end{theorem}
+\begin{proof}
+将式~\eqref{eq:raffoul-7-2-5} 改写成
+$x(t+1)=v(t)x(t)+[f(t,x(t))-v(t)x(t)]$，
+乘上逆乘积因子并对前向差分求和，即得~\eqref{eq:raffoul-7-2-6}。
+反向用相邻两项相减即可恢复~\eqref{eq:raffoul-7-2-5}。
+\end{proof}
+
+令 $C$ 为所有实值有界数列的集合。
+原书一开始选取了\emph{同时要求趋零}的闭集 $S$；
+但其定理7.2.1的第一阶段仅假设辅助乘积有界，
+没有假设该乘积趋零，
+所以无法在此阶段证明映射保持“趋零”性质。
+严格区分两种函数空间：
+\[
+\boxed{
+S_b=\{\phi:[t_0,\infty)\cap\mathbb Z\to\mathbb R:
+\|\phi\|_\infty\le L\}},\qquad
+\|\phi\|_\infty=\sup_{t\ge t_0}|\phi(t)|,
+\]
+以及
+\[
+S_0=\{\phi\in S_b:\lim_{t\to\infty}\phi(t)=0\}.
+\]
+两者均在上确界范数下完备。
+先在 $S_b$ 证明存在唯一有界解；
+\emph{只有}进一步验证尾乘积衰减和卷积趋零后，
+才能改在 $S_0$ 上使用压缩映射。
+假设
+\begin{equation}
+f(t,0)=0,
+\tag{7.2.7}\label{eq:raffoul-7-2-7}
+\end{equation}
+并且 $f$ 在 $S_b$ 上局部 Lipschitz，即存在
+$\lambda(t)>0$，满足
+\begin{equation}
+|f(t,\phi_1)-f(t,\phi_2)|
+\le\lambda(t)\|\phi_1-\phi_2\|_\infty.
+\tag{7.2.8}\label{eq:raffoul-7-2-8}
+\end{equation}
+其中原著用 $\phi_i$ 同时表示数列及其在时刻 $t$ 的值；
+严格的逐点写法应为
+$|f(t,\phi_1(t))-f(t,\phi_2(t))|$。
+对 $\phi\in S_b$ 和常数 $L>0$，假设
+\begin{equation}
+\left|x_0\prod_{s=t_0}^{t-1}v(s)\right|
++L\sum_{r=t_0}^{t-1}(|v(r)|+\lambda(r))
+\left|\prod_{s=r+1}^{t-1}v(s)\right|\le L.
+\tag{7.2.9}\label{eq:raffoul-7-2-9}
+\end{equation}
+此外要求存在 $\alpha<1$，使
+\[
+\sum_{r=t_0}^{t-1}(|v(r)|+\lambda(r))
+\left|\prod_{s=r+1}^{t-1}v(s)\right|\le\alpha .
+\]
+\emph{译校注：} 原著式(7.2.9)在带正负的乘积求和外侧有绝对值，
+而证明中逐项使用三角不等式；上式采用更明确的
+\emph{逐项绝对值上界}，以保证后续压缩证明逻辑成立。
+这是一项条件强化，不能视为原印文字完全等价。
+
+\begin{theorem}{压缩映射与渐近稳定（原著定理7.2.1）}{raffoul-7-2-theorem1}
+假设~\eqref{eq:raffoul-7-2-7}—
+\eqref{eq:raffoul-7-2-9}及以上统一压缩常数条件成立。
+若存在 $k>0$ 使
+\begin{equation}
+\left|\prod_{s=t_0}^{t-1}v(s)\right|\le k,
+\tag{7.2.10}\label{eq:raffoul-7-2-10}
+\end{equation}
+则式~\eqref{eq:raffoul-7-2-5}
+有唯一的有界解，且其零解稳定。
+若进一步
+\begin{equation}
+\prod_{s=t_0}^{t-1}v(s)\longrightarrow0
+\quad(t\to\infty),
+\tag{7.2.11}\label{eq:raffoul-7-2-11}
+\end{equation}
+并满足后述卷积余项收敛所需条件，
+则零解渐近稳定。
+\end{theorem}
+\begin{proof}
+在有界数列空间上定义映射 $\mathcal P:S_b\to S_b$，
+\begin{equation}
+(\mathcal P\phi)(t)=
+x_0\prod_{s=t_0}^{t-1}v(s)+
+\sum_{r=t_0}^{t-1}[f(r,\phi(r))-v(r)\phi(r)]
+\prod_{s=r+1}^{t-1}v(s).
+\tag{7.2.12}\label{eq:raffoul-7-2-12}
+\end{equation}
+由式~\eqref{eq:raffoul-7-2-9} \emph{直接逐时刻}
+得到 $|\mathcal P\phi(t)|\le L$，
+故 $\|\mathcal P\phi\|_\infty\le L$。
+\emph{注意：} 不可仅由两个分开的上界
+$\sup_t|\prod v|\le k$ 与
+$\sup_t\sum(\cdots)\le\alpha$
+反推 $|x_0|k+\alpha L\le L$；
+这两个上确界可能在不同的 $t$ 取得。
+固定点属于 $S_b$ 的证明应使用式(7.2.9)
+本身，而不是这个未经保证的合并不等式。
+对 $\phi_1,\phi_2\in S_b$，
+\[
+\|\mathcal P\phi_1-\mathcal P\phi_2\|_\infty
+\le\alpha\|\phi_1-\phi_2\|_\infty.
+\]
+故 $\mathcal P$ 是压缩映射，由 Banach 不动点定理有唯一不动点；
+利用引理7.1，它是原初值问题的唯一有界解。
+此外，
+\begin{equation}
+(1-\alpha)\|x\|_\infty\le |x_0|k.
+\tag{7.2.13}\label{eq:raffoul-7-2-13}
+\end{equation}
+取 $\delta=\varepsilon(1-\alpha)/k$ 证明稳定性。
+
+为证明渐近趋零，再考察
+\begin{equation}
+S^*=\{\phi:\phi(t_0)=x_0,\ \|\phi\|_\infty\le\varepsilon,\
+\phi(t)\to0\}.
+\tag{7.2.14}\label{eq:raffoul-7-2-14}
+\end{equation}
+第一项由~\eqref{eq:raffoul-7-2-11} 衰减。
+对卷积余项，以大整数 $t_1$ 将求和拆成
+$r<t_1$ 的有限前段和 $r\ge t_1$ 的后段。
+固定前段中的每个 $r$ 时，
+$\prod_{s=r+1}^{t-1}v(s)$ 需要趋零；
+尾段利用 $\phi(r)\to0$ 和统一上界 $\alpha$，
+可使其整体任意小。
+于是 $\mathcal P:S^*\to S^*$，且仍为压缩映射，
+其唯一不动点趋零，得到渐近稳定。
+\end{proof}
+
+\emph{译校提示：} 源PDF第477—479页的证明直接把“所有固定
+$r$ 的尾乘积趋零”归因于~\eqref{eq:raffoul-7-2-11}；
+若 $v$ 在任意时刻均非零，这可由有限因子除法得到。
+另原书多处把零解的方程编号写成(7.2.11)，而该编号实际是
+乘积衰减条件；译文在语义上明确对应(7.2.5)。

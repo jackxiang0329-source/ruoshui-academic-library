@@ -1,0 +1,187 @@
+% --- 原文件 chapters/ch10_1.tex：保持原文顺序 ---
+% 原书附录 B，第 275—276 页。
+\chapter{附录 B：杂项}
+\section{线性相关关系算法}
+这个算法基于下面的引理。
+
+\statement{引理 10.1.1} 设
+$A=[\mathbf a_1,\ldots,\mathbf a_n]$ 和
+$B=[\mathbf b_1,\ldots,\mathbf b_n]$ 是两个 $m\times n$ 矩阵，各列分别为
+$\mathbf a_i$、$\mathbf b_i$。若 $A$ 可通过初等行变换化为 $B$，那么
+\begin{equation}
+\sum_{i=1}^n x_i\mathbf a_i=0
+\quad\Longleftrightarrow\quad
+\sum_{i=1}^n x_i\mathbf b_i=0.
+\tag{10.1}
+\end{equation}
+特别地，选取同一组列指标，两矩阵对应的列向量组或者都线性无关，或者都线性相关。
+
+\proofzh 取 $\mathbf x=(x_1,\ldots,x_n)^{\mathsf T}$，则
+$A\mathbf x=\sum_i x_i\mathbf a_i$，
+$B\mathbf x=\sum_i x_i\mathbf b_i$。
+初等行变换不会改变齐次线性方程组的解集，故
+$A\mathbf x=0\iff B\mathbf x=0$，式 (10.1) 得证。\qedzh
+当给定向量 $\mathbf v_1,\ldots,\mathbf v_n$，需要找出其张成空间的基，并把其余向量表示成基向量的线性组合时，可将向量作为矩阵的列，化为\textbf{简化行阶梯形}（RREF），由此读取关系。
+
+\statement{例 10.1.1} 矩阵 $A=[\mathbf a_1,\ldots,\mathbf a_5]$ 经行变换化为
+$R=[\mathbf r_1,\ldots,\mathbf r_5]$：
+\[
+A=\begin{pmatrix}
+1&-1&0&1&-4\\
+0&2&2&2&0\\
+2&1&3&1&4\\
+3&2&5&4&0
+\end{pmatrix}
+\xrightarrow{\mathrm{rref}}
+R=\begin{pmatrix}
+1&0&1&0&2\\
+0&1&1&0&3\\
+0&0&0&1&-3\\
+0&0&0&0&0
+\end{pmatrix}.
+\]
+从 $R$ 可直接看出，$\{\mathbf r_1,\mathbf r_2,\mathbf r_4\}$ 线性无关，而且
+\[
+\mathbf r_3=\mathbf r_1+\mathbf r_2,\qquad
+\mathbf r_5=2\mathbf r_1+3\mathbf r_2-3\mathbf r_4.
+\]
+由引理可知，$A$ 的相应列也满足这些关系。因此
+$\{\mathbf a_1,\mathbf a_2,\mathbf a_4\}$ 是原五个向量张成空间的一组基，
+且
+\[
+\mathbf a_3=\mathbf a_1+\mathbf a_2,\qquad
+\mathbf a_5=2\mathbf a_1+3\mathbf a_2-3\mathbf a_4.
+\]
+
+% --- 原文件 chapters/ch10_2.tex：保持原文顺序 ---
+% 原著第 10.2 节，印刷第 276—277 页
+\section{范德蒙德行列式}
+所谓范德蒙德行列式是
+\[
+V_n(x_1,\ldots,x_n)=
+\begin{vmatrix}
+1&1&\cdots&1\\x_1&x_2&\cdots&x_n\\
+x_1^2&x_2^2&\cdots&x_n^2\\
+\vdots&\vdots&\ddots&\vdots\\
+x_1^{n-1}&x_2^{n-1}&\cdots&x_n^{n-1}
+\end{vmatrix}.
+\tag{10.2}
+\]
+\statement{定理 10.2.1} 若 $F$ 为域，$a_1,\ldots,a_n\in F$，则
+\begin{equation}
+V_n(a_1,\ldots,a_n)=\prod_{i=1}^{n-1}\prod_{j=i+1}^{n}(a_j-a_i).
+\tag{10.3}
+\end{equation}
+\tnote{原印式 (10.3) 中因子的减法顺序反了。根据该行列式排列，二阶时必有 $V_2=a_2-a_1$。}
+\proofzh 以 $n$ 归纳。$n=2$ 时，
+$V_2(a_1,a_2)=a_2-a_1$，命题成立。设结论对 $n-1$ 阶成立。令
+\[
+f(x)=V_n(x,a_2,\ldots,a_n).
+\]
+由于当 $x$ 等于 $a_2,\ldots,a_n$ 中任一元素时出现两列相同，
+$f(x)$ 在这些点均为零。它的次数至多为 $n-1$，展开首列后，最高次项系数为
+$(-1)^{n+1}V_{n-1}(a_2,\ldots,a_n)$。因此
+\[
+f(x)=V_{n-1}(a_2,\ldots,a_n)
+\prod_{j=2}^{n}(a_j-x).
+\]
+令 $x=a_1$，再用归纳假设，得到式 (10.3)。\qedzh
+\statement{推论 10.2.1} 如果 $a_1,\ldots,a_n$ 是域中两两不同的元素，则
+$V_n(a_1,\ldots,a_n)$ 非零。
+
+有时，下面这个行列式也称为范德蒙德行列式：
+\begin{equation}
+V'_n(x_1,\ldots,x_n)=
+\begin{vmatrix}
+x_1&x_2&\cdots&x_n\\
+x_1^2&x_2^2&\cdots&x_n^2\\
+\vdots&\vdots&\ddots&\vdots\\
+x_1^n&x_2^n&\cdots&x_n^n
+\end{vmatrix}.
+\tag{10.4}
+\end{equation}
+\statement{定理 10.2.2} 对域中的任意 $a_1,\ldots,a_n$，有
+\begin{equation}
+V'_n(a_1,\ldots,a_n)
+=\left(\prod_{i=1}^{n}a_i\right)V_n(a_1,\ldots,a_n).
+\tag{10.5}
+\end{equation}
+\proofzh 从第 $i$ 列提取一个 $a_i$，便得到式 (10.5)。\qedzh
+
+% --- 原文件 chapters/ch10_3.tex：保持原文顺序 ---
+% 原著第 10.3 节
+\section{斯特林公式}
+最常见的连乘式是阶乘
+\[
+n!=1\cdot2\cdots n=\prod_{i=1}^{n}i.
+\]
+为估计阶乘，先把连乘转换为对数求和：
+\[
+\ln(n!)=\ln1+\ln2+\cdots+\ln n
+=\sum_{i=1}^n\ln i.
+\]
+利用积分比较法，用 $\ln x$ 与 $\ln(x+1)$ 对这些项作上下界估计。
+图~\ref{fig:stirling-step-bounds} 依照原书图 10.1 重绘：两条虚线分别表示
+$y=\ln(x+1)$ 与 $y=\ln x$，每个单位宽的矩形高度为
+$\ln(k+1)$，其上方左端点接触前者，下方右端点接触后者。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.0cm,y=1.35cm,>=stealth,line cap=round]
+  % Corresponds to the original Fig. 10.1, original print p. 278.
+  \draw[gray!75,line width=.75pt] (0,0) -- (6.55,0);
+  \draw[gray!75,line width=.75pt] (0,0) -- (0,2.35);
+  \draw[gray!85,densely dashed,line width=.8pt,domain=0:6.25,samples=150]
+      plot (\x,{ln(\x+1)});
+  \draw[gray!85,densely dashed,line width=.8pt,domain=1:6.25,samples=150]
+      plot (\x,{ln(\x)});
+  \foreach \k in {1,2,3,4,5} {
+    \draw[gray!75,line width=.6pt] (\k,0) -- (\k,{ln(\k+1)});
+    \draw[gray!75,line width=.6pt]
+        (\k,{ln(\k+1)}) -- (\k+1,{ln(\k+1)});
+  }
+  \draw[gray!75,line width=.6pt] (6,0) -- (6,{ln(6)});
+  \node[font=\normalsize] at (1.55,1.64) {$\ln(x+1)$};
+  \draw[->,gray!85,line width=.65pt]
+      (2.25,1.55) .. controls (2.38,1.50) and (2.42,1.33) .. (2.51,1.24);
+  \node[font=\normalsize] at (4.17,2.17) {$\ln x$};
+  \draw[->,gray!85,line width=.65pt]
+      (4.77,2.09) .. controls (5.02,2.07) and (5.05,1.82) .. (5.09,1.70);
+\end{tikzpicture}
+\caption{利用积分比较法估计 $\ln(n!)$（按原书图 10.1 重绘）}
+\label{fig:stirling-step-bounds}
+\end{figure}
+\[
+\int_1^n\ln x\,dx
+\le\sum_{i=1}^{n}\ln i
+\le\int_1^n\ln(x+1)\,dx.
+\]
+求积分可得精确端点值
+\[
+\int_1^n\ln x\,dx=n\ln(n/e)+1,\qquad
+\int_1^n\ln(x+1)\,dx
+=(n+1)\ln((n+1)/e)+2-2\ln2.
+\]
+由于 $2-2\ln2<1$，故进一步得到原书所列的较粗界
+\[
+n\ln(n/e)+1
+\le\sum_{i=1}^n\ln i
+\le(n+1)\ln((n+1)/e)+1.
+\]
+因此
+\[
+e\left(\frac ne\right)^n
+\le n!
+\le e\left(\frac{n+1}{e}\right)^{n+1}.
+\]
+于是可以将 $n!$ 近似看成 $(n/e)^n$，这里忽略了额外的 $e$ 和 $n$ 因子。进一步精细估计得到更准确的公式。
+
+\statement{定理 10.3.1（斯特林公式）}
+\begin{equation}
+n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n,
+\tag{10.6}
+\end{equation}
+这里的渐近符号意味着
+\[
+\lim_{n\to\infty}
+\frac{n!}{\sqrt{2\pi n}(n/e)^n}=1.
+\]

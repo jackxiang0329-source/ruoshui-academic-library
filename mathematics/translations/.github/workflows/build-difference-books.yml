@@ -1,0 +1,135 @@
+name: Build Elaydi and Mickens ElegantBook PDFs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'books/elaydi-difference-equations-zh/**'
+      - 'books/mickens-difference-equations-zh/**'
+      - '.github/workflows/build-difference-books.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        book:
+          - elaydi-difference-equations-zh
+          - mickens-difference-equations-zh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate ElegantBook source
+        shell: bash
+        run: |
+          set -euo pipefail
+          book='books/${{ matrix.book }}'
+          test -f "$book/main.tex"
+          test -f "$book/elegantbook.cls"
+          grep -Fq '\documentclass[lang=cn' "$book/main.tex"
+          grep -Fq '{elegantbook}' "$book/main.tex"
+      - name: Check both book source maps
+        shell: bash
+        run: python3 scripts/verify_difference_books.py
+      - name: Difference equations mathematical formula regressions
+        shell: bash
+        run: python3 scripts/test_difference_math_batch32.py -v
+      - name: Compile full book with ElegantBook and XeLaTeX
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: books/${{ matrix.book }}
+          latexmk_use_xelatex: true
+          os: debian
+          extra_system_packages: 'fonts-noto-cjk fonts-liberation fonts-dejavu-core'
+      - name: Verify PDF exists and is A4
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="books/${{ matrix.book }}/main.pdf"
+          test -s "$file"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          pdfinfo "$file" > /tmp/book-pdfinfo.txt
+          cat /tmp/book-pdfinfo.txt
+          grep -Eq '^Page size:[[:space:]]+595[.]2[0-9]* x 841[.]8[0-9]* pts \(A4\)' /tmp/book-pdfinfo.txt
+          sha256sum "$file" > "${file}.sha256"
+          cat "${file}.sha256"
+      - name: Upload full PDF and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: elegantbook-${{ matrix.book }}
+          path: |
+            books/${{ matrix.book }}/main.pdf
+            books/${{ matrix.book }}/main.pdf.sha256
+          if-no-files-found: error
+          retention-days: 14
+      - name: Publish the latest successful private-book PDF
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          book="${{ matrix.book }}"
+          cp "books/$book/main.pdf" "$book.pdf"
+          sha256sum "$book.pdf" > "$book.pdf.sha256"
+          tag="book-$book-latest"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$book.pdf" "$book.pdf.sha256" --clobber
+          else
+            gh release create "$tag" "$book.pdf" "$book.pdf.sha256" --title "$book (latest)" --notes "Latest successful ElegantBook XeLaTeX build"
+          fi
+
+  publish-to-repository:
+    name: Commit both verified PDFs to math translation repository
+    needs: compile
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: elegantbook-elaydi-difference-equations-zh
+          path: ${{ runner.temp }}/elaydi-difference-equations-zh
+      - uses: actions/download-artifact@v4
+        with:
+          name: elegantbook-mickens-difference-equations-zh
+          path: ${{ runner.temp }}/mickens-difference-equations-zh
+      - name: Check both compiled books and stage PDF artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          for book in elaydi-difference-equations-zh mickens-difference-equations-zh; do
+            src="$(find "${RUNNER_TEMP}/$book" -type f -name main.pdf -print -quit)"
+            test -s "$src"
+            pages="$(pdfinfo "$src" | awk '/^Pages:/ {print $2}')"
+            test "$pages" -ge 100
+            pdfinfo "$src" | grep -Eq '^Page size:[[:space:]]+595[.]2[0-9]* x 841[.]8[0-9]* pts'
+            dest="books/$book/builds/full-elegantbook.pdf"
+            mkdir -p "$(dirname "$dest")"
+            install -m 644 "$src" "$dest"
+            (cd "books/$book/builds" && sha256sum full-elegantbook.pdf > full-elegantbook.pdf.sha256)
+            sha256sum "$dest"
+            echo "$book: $pages A4 pages"
+          done
+          git add -f --             books/elaydi-difference-equations-zh/builds/full-elegantbook.pdf             books/elaydi-difference-equations-zh/builds/full-elegantbook.pdf.sha256             books/mickens-difference-equations-zh/builds/full-elegantbook.pdf             books/mickens-difference-equations-zh/builds/full-elegantbook.pdf.sha256
+          if git diff --cached --quiet; then
+            echo "Both complete PDFs already match the latest tracked artifacts."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish verified full ElegantBook difference-equation PDFs [skip ci]'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main

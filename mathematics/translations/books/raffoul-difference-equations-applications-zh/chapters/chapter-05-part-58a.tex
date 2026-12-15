@@ -1,0 +1,296 @@
+% Raffoul (2025), PDF物理页368—379；§5.8周期系数系统及Floquet理论前半，
+% 定理5.8.1—5.8.4、引理5.2—5.3、定义5.8.1、例5.20—5.22及原印差异。
+\section{Floquet 理论}
+
+Floquet 理论用于分析周期性线性与非线性动力系统的行为，
+对于研究具有周期系数的离散系统的稳定性与动力学十分有用。
+此理论以法国数学家 Gaston Floquet 命名。
+本节主要研究系数矩阵随时间变化、但具有固定周期的
+线性差分系统。考虑齐次系统
+\begin{equation}
+\mathbf x(n+1)=A(n)\mathbf x(n),
+\tag{5.8.1}\label{eq:raffoul-5-8-1}
+\end{equation}
+其中 $A(n)$ 是周期为正整数 $T$ 的矩阵函数：
+\[
+A(n+T)=A(n),\qquad n\in\mathbb N_0,
+\]
+且通常取其最小正周期。若 $A$ 为常矩阵，
+可以借助 $A$ 的特征值和特征向量构造基本矩阵；
+当 $A(n)$ 随 $n$ 变化时，情形一般不同。
+
+先看一阶标量方程
+\begin{equation}
+x(n+1)=a(n)x(n),
+\tag{5.8.2}\label{eq:raffoul-5-8-2}
+\end{equation}
+其中 $a(n)$ 为周期 $T$ 的标量数列。
+以 $x(0)=c$ 为初值，其解为
+\begin{equation}
+\boxed{\phi(n)=c\prod_{i=0}^{n-1}a(i)}.
+\tag{5.8.3}\label{eq:raffoul-5-8-3}
+\end{equation}
+由于
+$\prod_{i=n}^{n+T-1}a(i)$ 与 $n$ 无关，
+可记为 $\lambda^T$。
+于是
+\begin{equation}
+\boxed{\phi(n+T)=\lambda^T\phi(n)}.
+\tag{5.8.4}\label{eq:raffoul-5-8-4}
+\end{equation}
+如果 $\lambda\ne0$，令
+$p(n)=\phi(n)\lambda^{-n}$，
+则 $p(n+T)=p(n)$，
+因此每个解可表示成 Floquet 形式
+\begin{equation}
+\boxed{\phi(n)=p(n)\lambda^n},
+\tag{5.8.5}\label{eq:raffoul-5-8-5}
+\end{equation}
+其中 $p(n)$ 为 $T$ 周期数列。
+这一分解显示，解可以看作周期性振荡因子与指数因子的乘积。
+若 $\phi(n)$ 是非零 $T$ 周期解，则必须有 $\lambda^T=1$。
+\emph{译校注：} 当某个 $a(i)=0$ 时，
+$\lambda=0$，原书使用 $\lambda^{-n}$ 的形式并无定义；
+因此上述指数—周期分解须加上相应非零性条件。
+
+\begin{example}{原著例 5.20：二周期标量系统}{raffoul-example-5-20}
+考虑 $T=2$ 的差分方程
+\[
+x(n+1)=\cos(n\pi)x(n),\qquad n\ge0.
+\]
+因为 $\cos(n\pi)=(-1)^n$，
+其解为
+\[
+\boxed{\phi(n)=c(-1)^{n(n-1)/2}}.
+\]
+直接计算
+$\phi(n+2)=-\phi(n)$。
+所以 $\lambda^2=-1$，
+可取复数 $\lambda=i$（或 $-i$），
+得到含二周期因子的分解。
+\end{example}
+
+回到系统~\eqref{eq:raffoul-5-8-1}。
+令 $\Phi(n)$ 为基本矩阵解，满足
+$\Phi(n+1)=A(n)\Phi(n)$。
+由于 $A(n+T)=A(n)$，
+$\Phi(n+T)$ 同样是该系统的矩阵解。
+由基本矩阵之间相差一个常可逆矩阵的性质，
+存在常矩阵 $B_\Phi$，使
+\begin{equation}
+\boxed{\Phi(n+T)=\Phi(n)B_\Phi}.
+\tag{5.8.6a}\label{eq:raffoul-5-8-6a}
+\end{equation}
+
+\begin{theorem}{周期系统的单周期矩阵（原著定理 5.8.1）}{raffoul-floquet-monodromy}
+设 $A(n+T)=A(n)$，且 $\Phi$ 是系统
+~\eqref{eq:raffoul-5-8-1} 的基本矩阵。
+在所涉单步演化矩阵可逆的条件下：
+\begin{enumerate}
+\item[(a)] 存在常可逆矩阵 $B_\Phi$，
+使 $\Phi(n+T)=\Phi(n)B_\Phi$；
+\item[(b)] 若取\textbf{主基本矩阵} $\Phi(0)=I$，则
+\[
+\boxed{
+B_\Phi=A(T-1)A(T-2)\cdots A(1)A(0)=:M_T}.
+\]
+对于一般 $\Phi(0)=C$，则
+$B_\Phi=C^{-1}M_TC$。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+周期性保证
+$\Phi(n+T+1)=A(n+T)\Phi(n+T)=A(n)\Phi(n+T)$，
+所以 $\Phi(n+T)$ 与 $\Phi(n)$ 满足同一系统。
+由基本矩阵公式，可在初始点定义
+$B_\Phi=\Phi(0)^{-1}\Phi(T)$，
+从而有 $\Phi(n+T)=\Phi(n)B_\Phi$。
+
+逐次将 $\Phi(j+1)=A(j)\Phi(j)$ 代入，
+\[
+\Phi(T)=A(T-1)A(T-2)\cdots A(0)\Phi(0)
+=M_T\Phi(0).
+\]
+故 $B_\Phi=\Phi(0)^{-1}M_T\Phi(0)$；
+若 $\Phi(0)=I$，就得到 $B_\Phi=M_T$。
+\end{proof}
+\emph{译校注：} 原书定理5.8.1将
+$B=A(T-1)\cdots A(0)$ 直接用于\emph{任意}
+基本矩阵，并在证明中从
+$\Phi(0)B=M_T\Phi(0)$
+漏掉相似变换的两个因子。
+正确的通式是 $\Phi(0)^{-1}M_T\Phi(0)$。
+又若单步矩阵可能奇异，则单周期乘积也可能奇异，
+原著的“$B$ 必非奇异”须增加可逆性条件。
+
+\begin{definition}{Floquet 乘子（原著定义 5.8.1）}{raffoul-floquet-multipliers}
+周期系统~\eqref{eq:raffoul-5-8-1}
+的单周期矩阵
+\[
+M_T=A(T-1)A(T-2)\cdots A(0)
+\]
+的特征值 $\mu_1,\ldots,\mu_k$
+称为该系统的\textbf{Floquet 乘子}。
+\end{definition}
+
+\begin{theorem}{Floquet 乘子与基本矩阵选择无关（原著推论 5.4）}{raffoul-floquet-intrinsic}
+Floquet 乘子是周期系统
+~\eqref{eq:raffoul-5-8-1} 的内在性质，
+与基本矩阵 $\Phi$ 的选取无关。
+\end{theorem}
+\begin{proof}
+若 $\Psi(n)=\Phi(n)C$，其中 $C$ 是常可逆矩阵，
+则
+\[
+\Psi(n+T)=\Phi(n+T)C
+=\Phi(n)B_\Phi C
+=\Psi(n)(C^{-1}B_\Phi C).
+\]
+所以
+$B_\Psi=C^{-1}B_\Phi C$。
+相似矩阵具有相同的特征值，结论成立。
+\end{proof}
+\emph{译校注：} 原书推论5.4的计算中把
+$\Phi(n)CB$ 与 $\Phi(n)BC$ 混同，
+最后错误得到 $CB=BC$。正确关系是
+$B_\Psi=C^{-1}B_\Phi C$，而非一般可交换。
+
+\begin{example}{原著例 5.21：二周期二维系统}{raffoul-example-5-21}
+考虑
+\[
+\mathbf x(n+1)=
+\begin{pmatrix}
+0&(2+(-1)^n)/2\\
+(2+(-1)^n)/2&0
+\end{pmatrix}\mathbf x(n).
+\]
+其周期 $T=2$，而
+\[
+A(0)=\begin{pmatrix}0&\frac32\\\frac32&0\end{pmatrix},
+\qquad
+A(1)=\begin{pmatrix}0&\frac12\\\frac12&0\end{pmatrix}.
+\]
+由此
+\[
+M_2=A(1)A(0)=\frac34I,
+\]
+所以 Floquet 乘子是
+$\boxed{\mu_1=\mu_2=\frac34}$。
+\end{example}
+
+\begin{theorem}{矩阵根（原著引理 5.2）}{raffoul-matrix-roots}
+原著表述：若 $B$ 是非奇异 $k\times k$ 矩阵，
+则存在 $C$ 使 $C^T=B$。
+在\textbf{复数域}上这一结论对每个非奇异矩阵成立。
+\end{theorem}
+\begin{proof}
+原书只证明 $B$ 可对角化的情况。
+若 $B=PDP^{-1}$，
+$D=\operatorname{diag}(\mu_1,\ldots,\mu_k)$
+且所有 $\mu_j\ne0$，
+取各 $\mu_j$ 的复数 $T$ 次方根，
+\[
+C=P\operatorname{diag}
+(\mu_1^{1/T},\ldots,\mu_k^{1/T})P^{-1},
+\]
+则 $C^T=B$。
+对于不可对角化的情况，
+可在复数 Jordan 规范形的每个非奇异 Jordan 块上
+使用有限截断二项式展开构造矩阵根；
+原书未提供这部分完整证明，而是指向线性代数教材。
+\end{proof}
+\emph{译校注：} 原书未限定实数或复数域；
+若强制要求\textbf{实}矩阵 $C$，
+“每个可逆实矩阵都有偶数次实矩阵根”是假的，
+例如一维实矩阵 $[-1]$ 没有实平方根。
+本译稿明确在复数域陈述一般结论。
+
+\begin{theorem}{离散 Floquet 定理（原著定理 5.8.2）}{raffoul-floquet-theorem}
+在基本矩阵和单周期矩阵可逆的条件下，
+系统~\eqref{eq:raffoul-5-8-1} 的每个基本矩阵
+可写成
+\[
+\boxed{\Phi(n)=P(n)C^n},
+\]
+其中 $C$ 是常可逆（允许复数）矩阵，
+$P(n)$ 是 $T$ 周期矩阵。
+\end{theorem}
+\begin{proof}
+取常矩阵 $B_\Phi$ 使
+$\Phi(n+T)=\Phi(n)B_\Phi$。
+由矩阵根引理，在复数域选 $C$ 满足
+$C^T=B_\Phi$。令
+\[
+P(n)=\Phi(n)C^{-n}.
+\]
+则
+\[
+\begin{aligned}
+P(n+T)
+&=\Phi(n+T)C^{-(n+T)}\\
+&=\Phi(n)B_\Phi C^{-T}C^{-n}\\
+&=\Phi(n)C^{-n}=P(n).
+\end{aligned}
+\]
+这里 $B_\Phi=C^T$ 与 $C$ 可交换，因此以上等式成立。
+\end{proof}
+
+\begin{theorem}{Floquet 乘子对应的特殊解（原著定理 5.8.3）}{raffoul-floquet-eigen-solution}
+设 $\mu$ 为系统~\eqref{eq:raffoul-5-8-1} 的一个
+Floquet 乘子，则存在非零解 $\mathbf x(n)$，
+满足
+\[
+\boxed{\mathbf x(n+T)=\mu\mathbf x(n)}.
+\]
+\end{theorem}
+\begin{proof}
+取与 $\mu$ 对应的非零特征向量 $\mathbf v$，
+设基本矩阵按 $\Phi(0)=I$ 归一化。
+令 $\mathbf x(n)=\Phi(n)\mathbf v$，则
+\[
+\mathbf x(n+T)=\Phi(n+T)\mathbf v
+=\Phi(n)M_T\mathbf v
+=\mu\Phi(n)\mathbf v
+=\mu\mathbf x(n).
+\]
+\end{proof}
+
+\begin{example}{原著例 5.22：返回二周期标量方程}{raffoul-example-5-22}
+对
+$x(n+1)=\cos(n\pi)x(n)$，
+原著例5.20已经求得
+\[
+x(n)=c(-1)^{n(n-1)/2}.
+\]
+根据定理5.8.3，
+\[
+\mu=\frac{x(2)}{x(0)}=-1
+\quad(c\ne0),
+\]
+故其 Floquet 乘子为 $\boxed{-1}$。
+\end{example}
+
+\begin{theorem}{Floquet 乘子的稳定性判据（原著定理 5.8.4）}{raffoul-floquet-stability}
+对满足上述适用条件的周期线性系统：
+\begin{enumerate}
+\item[(i)] 零解稳定当且仅当所有 Floquet 乘子
+$|\mu|\le1$，且模长为1的乘子对应的特征空间
+有足够多的线性无关特征向量
+（即相应 Jordan 块全为一阶）。
+\item[(ii)] 零解渐近稳定当且仅当每个 Floquet 乘子
+满足 $|\mu|<1$。
+\item[(iii)] 若有某个 $|\mu|>1$，则零解不稳定。
+此外，即使没有模长大于1的乘子，
+若单位圆上存在非平凡 Jordan 块，零解仍不稳定。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Floquet 定理将原系统通过有界且周期可逆的变换
+$\mathbf x(n)=P(n)\mathbf z(n)$
+化为 $\mathbf z(n+1)=C\mathbf z(n)$。
+因此稳定性由常矩阵 $C$ 的离散谱判据决定。
+$C^T=B_\Phi$ 的特征值的 $T$ 次幂是
+$B_\Phi$ 的特征值。因 $T$ 固定，
+取 $T$ 次方不会改变模长与单位圆内外的分类，
+由原著第5.4节矩阵幂稳定性结果得证。
+\end{proof}

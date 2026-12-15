@@ -1,0 +1,1975 @@
+% 第 01 章汇总：按历史文件加载顺序原样合并；源码边界见下方注释。
+
+% ===== BEGIN chapters/01-introduction.tex =====
+\chapter{一阶差分方程的动力学}
+
+% 原书 pp. 1–2，上传 PDF pp. 19–20。
+\section{引言}
+差分方程通常描述某种现象随时间的演化。例如，若某个种群的世代是离散的，则第 \(n+1\) 代的规模 \(x(n+1)\) 是第 \(n\) 代的规模 \(x(n)\) 的函数。这一关系可表示成差分方程
+\begin{equation*}
+ x(n+1)=f(x(n)). \tag{1.1.1}\label{e:aut}
+\end{equation*}
+也可以换一个角度看这个问题。从一点 \(x_0\) 出发，可生成序列
+\[
+ x_0,\quad f(x_0),\quad f(f(x_0)),\quad f(f(f(x_0))),\quad\ldots .
+\]
+为简便起见，约定 \(f^2(x_0)=f(f(x_0))\)、\(f^3(x_0)=f(f(f(x_0)))\)，依此类推。称 \(f(x_0)\) 为 \(x_0\) 在 \(f\) 下的一次迭代，称 \(f^2(x_0)\) 为二次迭代。一般地，\(f^n(x_0)\) 为 \(n\) 次迭代。定义 \(f^0(x_0)=x_0\)，所有正向迭代组成的集合 \(\{f^n(x_0):n\ge0\}\) 称为 \(x_0\) 的正向轨道，记作 \(O(x_0)\)。这种迭代过程是离散动力系统的一个例子。令 \(x(n)=f^n(x_0)\)，则
+\[
+ x(n+1)=f^{n+1}(x_0)=f[f^n(x_0)]=f(x(n)),
+\]
+从而回到方程 \eqref{e:aut}。注意 \(x(0)=f^0(x_0)=x_0\)。
+
+例如，取 \(f(x)=x^2\)、\(x_0=0.6\)。为求迭代序列 \(\{f^n(x_0)\}\)，在计算器中输入 \(0.6\)，再反复按平方键，得到
+\[
+ 0.6,\quad 0.36,\quad 0.1296,\quad 0.01679616,\quad\ldots .
+\]
+再按几次，读者就会相信 \(f^n(0.6)\) 趋于 \(0\)。请验证：对所有 \(x_0\in(0,1)\)，当 \(n\to\infty\) 时 \(f^n(x_0)\to0\)；若 \(x_0\notin[-1,1]\)，则 \(f^n(x_0)\to+\infty\)。显然，对所有正整数 \(n\)，有 \(f^n(0)=0\)、\(f^n(1)=1\)，且 \(f^n(-1)=1\)。
+
+由此可见，差分方程和离散动力系统是同一个问题的两个方面。例如，数学家谈到差分方程时通常指它的分析理论，谈到离散动力系统时则往往着眼于它的几何和拓扑性质。
+
+若把 \eqref{e:aut} 中的 \(f\) 换成二元函数 \(g\colon\mathbb Z_+\times\mathbb R\to\mathbb R\)，其中 \(\mathbb Z_+\) 是非负整数集，\(\mathbb R\) 是实数集，则得到
+\begin{equation*}
+ x(n+1)=g(n,x(n)). \tag{1.1.2}\label{e:nona}
+\end{equation*}
+称 \eqref{e:nona} 为非自治或时变方程，称 \eqref{e:aut} 为自治或时不变方程。研究 \eqref{e:nona} 要复杂得多，难以直接套用一阶方程的离散动力系统理论。给定初始条件 \(x(n_0)=x_0\)，则在 \(n\ge n_0\) 时，\eqref{e:nona} 有唯一解 \(x(n)\equiv x(n,n_0,x_0)\)，满足 \(x(n_0,n_0,x_0)=x_0\)。迭代即可得到这一结论：
+\begin{align*}
+ x(n_0+1,n_0,x_0)&=g(n_0,x(n_0))=g(n_0,x_0),\\
+ x(n_0+2,n_0,x_0)&=g(n_0+1,x(n_0+1))=g(n_0+1,g(n_0,x_0)),\\
+ x(n_0+3,n_0,x_0)&=g(n_0+2,x(n_0+2))\\
+ &=g[n_0+2,g(n_0+1,g(n_0,x_0))].
+\end{align*}
+依次类推，对 \(n>n_0\)，有 \(x(n,n_0,x_0)=g[n-1,x(n-1,n_0,x_0)]\)。
+
+% 原书 pp. 2–9，上传 PDF pp. 20–27；止于 §1.3 之前。
+\section{一阶线性差分方程}
+本节考察 \eqref{e:aut} 和 \eqref{e:nona} 最简单的特例，即线性方程。典型的一阶齐次线性方程为
+\begin{equation*}
+ x(n+1)=a(n)x(n),\qquad x(n_0)=x_0,\qquad n\ge n_0\ge0,
+ \tag{1.2.1}\label{e:hom}
+\end{equation*}
+相应的非齐次方程为
+\begin{equation*}
+ y(n+1)=a(n)y(n)+g(n),\qquad y(n_0)=y_0,\qquad n\ge n_0\ge0,
+ \tag{1.2.2}\label{e:inhom}
+\end{equation*}
+其中两式均假设 \(a(n)\ne0\)，且 \(a(n)\)、\(g(n)\) 是在 \(n\ge n_0\ge0\) 时定义的实值函数。
+
+简单迭代即可求出 \eqref{e:hom} 的解：
+\begin{align*}
+ x(n_0+1)&=a(n_0)x(n_0)=a(n_0)x_0,\\
+ x(n_0+2)&=a(n_0+1)x(n_0+1)=a(n_0+1)a(n_0)x_0,\\
+ x(n_0+3)&=a(n_0+2)x(n_0+2)=a(n_0+2)a(n_0+1)a(n_0)x_0.
+\end{align*}
+由归纳法可得 \(x(n)=a(n-1)a(n-2)\cdots a(n_0)x_0\)，即
+\begin{equation*}
+ x(n)=\left(\prod_{i=n_0}^{n-1}a(i)\right)x_0.
+ \tag{1.2.3}\label{e:product}
+\end{equation*}
+非齐次方程 \eqref{e:inhom} 的唯一解可如下求出：
+\begin{align*}
+ y(n_0+1)&=a(n_0)y_0+g(n_0),\\
+ y(n_0+2)&=a(n_0+1)y(n_0+1)+g(n_0+1)\\
+ &=a(n_0+1)a(n_0)y_0+a(n_0+1)g(n_0)+g(n_0+1).
+\end{align*}
+现在用归纳法证明，对所有 \(n\ge n_0\)，有
+\begin{equation*}
+ y(n)=\left(\prod_{i=n_0}^{n-1}a(i)\right)y_0
+   +\sum_{r=n_0}^{n-1}\left(\prod_{i=r+1}^{n-1}a(i)\right)g(r).
+ \tag{1.2.4}\label{e:sum}
+\end{equation*}
+当 \(n=n_0\) 时，右端等于 \(y_0\)。假设公式在 \(n=k\) 时成立。由 \eqref{e:inhom} 得 \(y(k+1)=a(k)y(k)+g(k)\)，代入 \eqref{e:sum} 得
+\begin{align*}
+ y(k+1)&=a(k)\left(\prod_{i=n_0}^{k-1}a(i)\right)y_0
+ +a(k)\sum_{r=n_0}^{k-1}\left(\prod_{i=r+1}^{k-1}a(i)\right)g(r)+g(k)\\
+ &=\left(\prod_{i=n_0}^{k}a(i)\right)y_0
+ +\sum_{r=n_0}^{k-1}\left(\prod_{i=r+1}^{k}a(i)\right)g(r)
+ +\left(\prod_{i=k+1}^{k}a(i)\right)g(k)\\
+ &=\left(\prod_{i=n_0}^{k}a(i)\right)y_0
+ +\sum_{r=n_0}^{k}\left(\prod_{i=r+1}^{k}a(i)\right)g(r).
+\end{align*}
+这里约定空积 \(\prod_{i=k+1}^{k}a(i)=1\)，空和 \(\sum_{i=k+1}^{k}a(i)=0\)。因此 \eqref{e:sum} 对所有 \(n\ge n_0\) 成立。
+
+\subsection{两个重要特例}
+在许多应用中，\eqref{e:inhom} 的两个特例很重要。第一个方程为
+\begin{equation*}
+ y(n+1)=ay(n)+g(n),\qquad y(0)=y_0.
+ \tag{1.2.5}\label{e:constant}
+\end{equation*}
+利用 \eqref{e:sum} 可得
+\begin{equation*}
+ y(n)=a^ny_0+\sum_{k=0}^{n-1}a^{n-k-1}g(k).
+ \tag{1.2.6}\label{e:constant-sol}
+\end{equation*}
+第二个方程为
+\begin{equation*}
+ y(n+1)=ay(n)+b,\qquad y(0)=y_0.
+ \tag{1.2.7}\label{e:affine}
+\end{equation*}
+由 \eqref{e:constant-sol} 得
+\begin{equation*}
+ y(n)=
+ \begin{cases}
+ a^ny_0+b\dfrac{a^n-1}{a-1},&a\ne1,\\[4pt]
+ y_0+bn,&a=1.
+ \end{cases}
+ \tag{1.2.8}\label{e:affine-sol}
+\end{equation*}
+
+注意，微分方程 \(dx/dt=ax(t)\)、\(x(0)=x_0\) 的解为 \(x(t)=e^{at}x_0\)。非齐次微分方程
+\[
+ \frac{dy}{dt}=ay(t)+g(t),\qquad y(0)=y_0,
+\]
+的解为
+\[
+ y(t)=e^{at}y_0+\int_0^t e^{a(t-s)}g(s)\,ds.
+\]
+因此，微分方程中的指数项 \(e^{at}\) 对应差分方程中的 \(a^n\)，积分 \(\int_0^t e^{a(t-s)}g(s)\,ds\) 对应求和 \(\sum_{k=0}^{n-1}a^{n-k-1}g(k)\)。下面举例练习这些公式。
+
+\medskip\noindent\textbf{例 1.1}\quad 求解方程
+\[
+ y(n+1)=(n+1)y(n)+2^n(n+1)!,\qquad y(0)=1,\qquad n\ge0.
+\]
+\emph{译校注：原书题面印作 \(n>0\)，解答由 \(n=0\) 开始递推。此处按解答写作 \(n\ge0\)。}
+
+\noindent\textbf{解}\quad
+\begin{align*}
+ y(n)&=\prod_{i=0}^{n-1}(i+1)
+ +\sum_{k=0}^{n-1}\left(\prod_{i=k+1}^{n-1}(i+1)\right)2^k(k+1)!\\
+ &=n!+\sum_{k=0}^{n-1}n!\,2^k
+ =2^n n!\qquad\text{（见表 \ref{t:sums}）。}
+\end{align*}
+
+\begin{table}[htbp]
+\centering
+\caption{有限和}\label{t:sums}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cll@{}}
+\toprule
+编号 & 求和式 & 有限和的值 \\
+\midrule
+1 & \(\displaystyle\sum_{k=1}^n k\) & \(\dfrac{n(n+1)}2\) \\[1em]
+2 & \(\displaystyle\sum_{k=1}^n k^2\) & \(\dfrac{n(n+1)(2n+1)}6\) \\[1em]
+3 & \(\displaystyle\sum_{k=1}^n k^3\) & \(\left(\dfrac{n(n+1)}2\right)^2\) \\[1em]
+4 & \(\displaystyle\sum_{k=1}^n k^4\) & \(\dfrac{n(6n^4+15n^3+10n^2-1)}{30}\) \\[1em]
+5 & \(\displaystyle\sum_{k=0}^{n-1}a^k\) & \((a^n-1)/(a-1)\)（\(a\ne1\)）；\(n\)（\(a=1\)） \\[1em]
+6 & \(\displaystyle\sum_{k=1}^{n-1}a^k\) & \((a^n-a)/(a-1)\)（\(a\ne1\)）；\(n-1\)（\(a=1\)） \\[1em]
+7 & \(\displaystyle\sum_{k=1}^n ka^k\)，\(a\ne1\)
+ & \(\dfrac{(a-1)(n+1)a^{n+1}-a^{n+2}+a}{(a-1)^2}\) \\[1em]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\medskip\noindent\textbf{例 1.2}\quad 求方程 \(x(n+1)=2x(n)+3^n\)、\(x(1)=0.5\) 的解。
+
+\noindent\textbf{解}\quad 由 \eqref{e:constant-sol}（初始时刻改为 \(1\)），得
+\begin{align*}
+ x(n)&=\left(\tfrac12\right)2^{n-1}+\sum_{k=1}^{n-1}2^{n-k-1}3^k\\
+ &=2^{n-2}+2^{n-1}\sum_{k=1}^{n-1}\left(\tfrac32\right)^k\\
+ &=2^{n-2}+2^{n-1}\frac{\tfrac32[(\tfrac32)^{n-1}-1]}{\tfrac32-1}\\
+ &=3^n-5\cdot2^{n-2}.
+\end{align*}
+
+\medskip\noindent\textbf{例 1.3}\quad 每隔四小时给药一次。记 \(D(n)\) 为第 \(n\) 个时段的血液中药量。在每个时段内，身体会清除药量中的固定比例 \(p\)。若每次给药量为 \(D_0\)，求 \(D(n)\) 和 \(\lim_{n\to\infty}D(n)\)。
+
+\noindent\textbf{解}\quad 首先建立方程。第 \(n+1\) 次给药后的体内药量等于第 \(n\) 次给药后的药量减去被清除的 \(pD(n)\)，再加上新给的剂量 \(D_0\)。因此
+\[
+ D(n+1)=(1-p)D(n)+D_0.
+\]
+取初次给药后 \(D(0)=D_0\)。用 \eqref{e:affine-sol} 解得
+\[
+ D(n)=\left(D_0-\frac{D_0}{p}\right)(1-p)^n+\frac{D_0}{p}.
+\]
+因此，当 \(0<p\le1\) 时，
+\begin{equation*}
+ \lim_{n\to\infty}D(n)=\frac{D_0}{p}.
+ \tag{1.2.9}\label{e:drug}
+\end{equation*}
+取 \(D_0=2\,\mathrm{cm}^3\)、\(p=0.25\)。原方程成为
+\[
+ D(n+1)=0.75D(n)+2,\qquad D(0)=2.
+\]
+表 \ref{t:drug} 给出 \(0\le n\le10\) 时 \(D(n)\) 的值。由 \eqref{e:drug} 知 \(\lim_{n\to\infty}D(n)=8\)，其中 \(D^*=8\,\mathrm{cm}^3\) 为体内药量的平衡值。下一个例子取自金融领域。
+
+\begin{table}[htbp]
+\centering
+\caption{\(D(n)\) 的值}\label{t:drug}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{11}{r}@{}}
+\toprule
+\(n\) & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\(D(n)\) & 2 & 3.5 & 4.62 & 5.47 & 6.1 & 6.58 & 6.93 & 7.2 & 7.4 & 7.55 & 7.66\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize 表中小数按原书所列精度保留。}
+\end{table}
+
+\medskip\noindent\textbf{例 1.4（分期偿还）}\quad 分期偿还是通过一系列定期付款还清贷款的过程。每次付款一部分用于支付利息，一部分用于减少未偿本金。
+
+设 \(p(n)\) 为第 \(n\) 次付款后的未偿本金，每一还款周期的复利利率为 \(r\)。记 \(g(n)\) 为从第 \(n\) 次到第 \(n+1\) 次结算时的付款额。第 \(n+1\) 次付款后的未偿本金 \(p(n+1)\) 等于第 \(n\) 次付款后的 \(p(n)\)，加上第 \(n+1\) 个周期的利息 \(rp(n)\)，再减去本周期的付款 \(g(n)\)。于是
+\[
+ p(n+1)=p(n)+rp(n)-g(n),
+\]
+即
+\begin{equation*}
+ p(n+1)=(1+r)p(n)-g(n),\qquad p(0)=p_0,
+ \tag{1.2.10}\label{e:loan}
+\end{equation*}
+其中 \(p_0\) 为初始债务。由 \eqref{e:constant-sol} 得
+\begin{equation*}
+ p(n)=(1+r)^np_0-\sum_{k=0}^{n-1}(1+r)^{n-k-1}g(k).
+ \tag{1.2.11}\label{e:loan-sol}
+\end{equation*}
+实际中，付款额 \(g(n)\) 往往固定，设为 \(T\)。此时（\(r\ne0\)），
+\begin{equation*}
+ p(n)=(1+r)^np_0-\bigl((1+r)^n-1\bigr)\frac{T}{r}.
+ \tag{1.2.12}\label{e:loan-flat}
+\end{equation*}
+如果恰在 \(n\) 次付款后还清贷款，每月应付多少 \(T\)？由 \(p(n)=0\) 及 \eqref{e:loan-flat} 可得
+\[
+ T=p_0\frac{r}{1-(1+r)^{-n}}.
+\]
+
+\subsection*{第 1.1 节与第 1.2 节习题}
+\addcontentsline{toc}{subsection}{第 1.1 节与第 1.2 节习题}
+\begin{enumerate}[label=\arabic*.]
+ \item 求下列各差分方程的解。
+ \begin{enumerate}[label=(\alph*)]
+  \item \(x(n+1)-(n+1)x(n)=0,\quad x(0)=c\)。
+  \item \(x(n+1)-3^nx(n)=0,\quad x(0)=c\)。
+  \item \(x(n+1)-e^{2n}x(n)=0,\quad x(0)=c\)。
+  \item \(x(n+1)-\dfrac{n+1}{n}x(n)=0,\quad n\ge1,\quad x(1)=c\)。
+ \end{enumerate}
+ \item 求下列各差分方程的通解。
+ \begin{enumerate}[label=(\alph*)]
+  \item \(y(n+1)-\tfrac12y(n)=2,\quad y(0)=c\)。
+  \item \(y(n+1)-\dfrac{n+1}{n}y(n)=4,\quad y(1)=c\)。
+ \end{enumerate}
+ \item 求下列各差分方程的通解。
+ \begin{enumerate}[label=(\alph*)]
+  \item \(y(n+1)-(n+1)y(n)=2^n(n+1)!,\quad y(0)=c\)。
+  \item \(y(n+1)=y(n)+e^n,\quad y(0)=c\)。
+ \end{enumerate}
+ \item
+ \begin{enumerate}[label=(\alph*)]
+  \item 平面上有 \(n\) 条直线，其中任意两条相交，且任意三条不共点。列出描述区域个数的差分方程。
+  \item 解（a）小题所得差分方程，求出区域个数。
+ \end{enumerate}
+ \item Gamma 函数定义为 \(\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\,dt\)，\(x>0\)。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明 \(\Gamma(x+1)=x\Gamma(x)\) 且 \(\Gamma(1)=1\)。
+  \item 若 \(n\) 为正整数，证明 \(\Gamma(n+1)=n!\)。
+  \item 证明 \(x^{(n)}=x(x-1)\cdots(x-n+1)=\dfrac{\Gamma(x+1)}{\Gamma(x-n+1)}\)。（按题中给出的积分定义，取 \(x>n-1\)。）
+ \end{enumerate}
+ \item 三维空间被 \(n\) 个两两不平行且任意四个不共点的平面分割。
+ \begin{enumerate}[label=(\alph*)]
+  \item 列出描述区域个数的差分方程。
+  \item 求这些区域的个数。
+ \end{enumerate}
+ \emph{译校注：按原书题面翻译。区域数随平面配置而变；若题意为一般位置，还须要求任意三个平面相交于唯一一点。}
+ \item 验证 \eqref{e:constant-sol}。
+ \item 验证 \eqref{e:affine-sol}。
+ \item 一笔 \(12\,000\) 美元的债务在每月末等额偿还 \(380\) 美元。最后一次付完 \(380\) 美元后，再隔一个月支付一笔不足 \(380\) 美元的尾款。若年利率为 \(12\%\) 并按月计复利，编制还款表，列出所需各笔付款。
+ \item 一笔 \(80\,000\) 美元的贷款按月等额偿还。若利率为 \(10\%\) 并按月计复利，求在 30 年内还清贷款所需的月还款额。
+ \item 在每个固定周期末，向银行存入固定金额 \(T\)。银行每期支付利息，利率为 \(r\)。记 \(A(n)\) 为 \(n\) 期后的银行存款总额。
+ \begin{enumerate}[label=(\alph*)]
+  \item 列出描述 \(A(n)\) 的差分方程。
+  \item 设 \(A(0)=0\)、\(T=200\) 美元、\(r=0.008\)，解（a）小题所得方程。
+ \end{enumerate}
+ \item 测得某物体温度为 \(110\,^\circ\mathrm{F}\)。观察发现，每两小时物体温度的改变量等于上一时段末温度与室温之差的 \(-0.3\) 倍。室温为 \(70\,^\circ\mathrm{F}\)。
+ \begin{enumerate}[label=(\alph*)]
+  \item 列出描述 \(n\) 个时段后的物体温度 \(T(n)\) 的差分方程。
+  \item 求 \(T(n)\)。
+ \end{enumerate}
+ \item 假定可按 \(8\%\) 的利率获得 30 年期住房抵押贷款。若每月能偿还 \(1\,000\) 美元，最多可贷到多少？
+ \item 镭以每年 \(0.04\%\) 的速率衰减。求其半衰期。放射性物质的半衰期指其衰减至原有量一半所需的时间。
+ \item （碳定年法）据观察，动植物活着时，体内碳-14 的比例与大气中的相同。动植物死亡后，组织中的碳-14 开始以速率 \(r\) 衰减。
+ \begin{enumerate}[label=(\alph*)]
+  \item 已知碳-14 的半衰期为 \(5\,700\) 年，求 \(r\)。
+  \item 若一块动物骨骼中的碳-14 剩余原有量的 \(70\%\)，求这块骨骼的年代。
+ \end{enumerate}
+\end{enumerate}
+
+% §1.3 原书 pp. 9–20，上传 PDF pp. 27–38。
+
+% ===== BEGIN figures/01-equilibria.tex =====
+% §1.3，图 1.1–1.11 及习题 1(b) 插图。数据未标刻度的原图按几何关系重绘。
+\tikzset{
+ elaydi axis/.style={-{Stealth[length=1.6mm]},semithick},
+ elaydi map/.style={thick,blue!65!black},
+ elaydi diag/.style={gray!80!black},
+ elaydi web/.style={-{Stealth[length=1.55mm]},orange!65!black,semithick},
+ elaydi track/.style={thick,blue!65!black,mark=*,mark size=1.1pt}
+}
+
+\newcommand{\ElaydiCubePlot}{%
+ \begin{tikzpicture}[x=1.85cm,y=1.4cm,font=\scriptsize]
+  \draw[elaydi axis] (-1.55,0)--(1.55,0) node[right] {\(x\)};
+  \draw[elaydi axis] (0,-1.5)--(0,1.7) node[above] {\(y\)};
+  \draw[elaydi diag] (-1.37,-1.37)--(1.37,1.37) node[right] {\(y=x\)};
+  \draw[elaydi map] plot[domain=-1.13:1.13,samples=55] (\x,{\x^3});
+  \draw[dashed] (-1,0)--(-1,-1) (1,0)--(1,1);
+  \foreach \a in {-1,0,1} {\fill (\a,\a) circle (1.1pt);}
+  \node[above left] at (-.93,0) {\(x_1^*=-1\)};
+  \node[below right] at (0,0) {\(x_2^*=0\)};
+  \node[below] at (1.05,0) {\(x_3^*=1\)};
+ \end{tikzpicture}%
+}
+
+\newcommand{\ElaydiParabolaPlot}{%
+ \begin{tikzpicture}[x=2.65cm,y=1.7cm,font=\scriptsize]
+  \draw[elaydi axis] (-.39,0)--(1.85,0) node[right] {\(x\)};
+  \draw[elaydi axis] (0,-.47)--(0,1.64) node[above] {\(f(x)\)};
+  \draw[elaydi diag] (-.37,-.37)--(1.52,1.52) node[right] {\(y=x\)};
+  \draw[elaydi map] plot[domain=-.29:1.37,samples=55] (\x,{\x*\x-\x+1});
+  \draw[dashed] (1,0)--(1,1);
+  \fill (1,1) circle (1.1pt);
+  \node[below] at (1,0) {\(x^*=1\)};
+ \end{tikzpicture}%
+}
+
+\newcommand{\ElaydiTentPlot}{%
+ \begin{tikzpicture}[x=5.4cm,y=3.9cm,font=\small]
+  \draw[elaydi axis] (-.04,0)--(1.16,0) node[right] {\(x(n)\)};
+  \draw[elaydi axis] (0,-.04)--(0,1.13) node[above] {\(x(n+1)\)};
+  \draw[elaydi diag] (0,0)--(.94,.94) node[right] {\(y=x\)};
+  \draw[elaydi map] (0,0)--(.5,1)--(1,0);
+  \draw[dashed] ({2/3},0)--({2/3},{2/3});
+  \fill (0,0) circle (1.35pt) node[below left] {\(x_2^*=0\)};
+  \fill ({2/3},{2/3}) circle (1.35pt);
+  \node[below] at ({2/3},0) {\(x_1^*=2/3\)};
+ \end{tikzpicture}%
+}
+
+% 图 1.4–1.7 使用统一的离散时刻横轴；背后的序列取自图中走向。
+\newcommand{\ElaydiTimeAxes}[1]{%
+ \draw[elaydi axis] (-.28,0)--(10.7,0) node[right] {\(n\)};
+ \draw[elaydi axis] (0,0)--(0,#1) node[above] {\(x(n)\)};
+ \foreach \k in {0,...,10} {
+  \draw (\k,0)--++(0,-.11) node[below,font=\scriptsize] {\k};
+ }
+}
+
+\newcommand{\ElaydiBound}[2]{%
+ \draw[gray!58] (0,#1)--(10.25,#1);
+ \node[left,font=\scriptsize] at (0,#1) {\(#2\)};
+}
+
+\newcommand{\ElaydiStablePlot}{%
+ \begin{tikzpicture}[x=.64cm,y=.95cm,font=\small]
+  \ElaydiTimeAxes{3.65}
+  \ElaydiBound{3.25}{x^*+\varepsilon}
+  \ElaydiBound{2.8}{x^*+\delta}
+  \ElaydiBound{2.35}{x^*}
+  \ElaydiBound{1.9}{x^*-\delta}
+  \ElaydiBound{1.45}{x^*-\varepsilon}
+  \node[left,font=\scriptsize] at (0,2.55) {\(x_0\)};
+  \draw[elaydi track] plot coordinates {(0,2.55)(1,2.95)(2,2.17)(3,3.05)
+   (4,3.06)(5,1.71)(6,2.69)(7,2.94)(8,2.79)(9,3.07)(10,3.08)};
+ \end{tikzpicture}%
+}
+
+\newcommand{\ElaydiUnstablePlot}{%
+ \begin{tikzpicture}[x=.64cm,y=.9cm,font=\small]
+  \ElaydiTimeAxes{4.1}
+  \ElaydiBound{3.37}{x^*+\varepsilon}
+  \ElaydiBound{2.86}{x^*+\delta}
+  \ElaydiBound{2.35}{x^*}
+  \ElaydiBound{1.84}{x^*-\delta}
+  \ElaydiBound{1.33}{x^*-\varepsilon}
+  \node[left,font=\scriptsize] at (0,2.58) {\(x_0\)};
+  \draw[elaydi track] plot coordinates {(0,2.58)(1,3.13)(2,2.54)(3,1.24)
+   (4,.45)(5,2.14)(6,3.14)(7,3.84)(8,2.92)(9,2.45)(10,1.55)};
+ \end{tikzpicture}%
+}
+
+\newcommand{\ElaydiAsymptoticPlot}{%
+ \begin{tikzpicture}[x=.64cm,y=.96cm,font=\small]
+  \ElaydiTimeAxes{3.75}
+  \ElaydiBound{3.25}{x^*+\eta}
+  \ElaydiBound{2.16}{x^*}
+  \ElaydiBound{1.07}{x^*-\eta}
+  \node[left,font=\scriptsize] at (0,2.94) {\(x_1(0)\)};
+  \node[left,font=\scriptsize] at (0,1.38) {\(x_2(0)\)};
+  \draw[elaydi track] plot coordinates {(0,2.94)(1,2.82)(2,2.68)(3,2.56)
+   (4,2.48)(5,2.40)(6,2.36)(7,2.31)(8,2.28)(9,2.26)(10,2.23)};
+  \draw[elaydi track] plot coordinates {(0,1.38)(1,1.48)(2,1.64)(3,1.76)
+   (4,1.84)(5,1.91)(6,1.96)(7,2.00)(8,2.04)(9,2.07)(10,2.09)};
+ \end{tikzpicture}%
+}
+
+\newcommand{\ElaydiGlobalPlot}{%
+ \begin{tikzpicture}[x=.64cm,y=.91cm,font=\small]
+  \ElaydiTimeAxes{4.25}
+  \ElaydiBound{2.08}{x^*}
+  \node[left,font=\scriptsize] at (0,3.88) {\(x_2(0)\)};
+  \node[left,font=\scriptsize] at (0,.32) {\(x_1(0)\)};
+  \draw[elaydi track] plot coordinates {(0,3.88)(1,3.63)(2,3.48)(3,3.22)
+   (4,3.04)(5,2.88)(6,2.70)(7,2.53)(8,2.40)(9,2.29)(10,2.18)};
+  \draw[elaydi track] plot coordinates {(0,.32)(1,.86)(2,1.25)(3,1.49)
+   (4,1.62)(5,1.69)(6,1.76)(7,1.83)(8,1.89)(9,1.94)(10,2.00)};
+ \end{tikzpicture}%
+}
+
+\newcommand{\ElaydiLogisticPlot}{%
+ \begin{tikzpicture}[x=7.25cm,y=6.25cm,font=\small]
+  \draw[elaydi axis] (0,0)--(1.08,0) node[right] {\(x(n)\)};
+  \draw[elaydi axis] (0,-.027)--(0,.79) node[above] {\(x(n+1)\)};
+  \draw[elaydi diag] (0,0)--(.76,.76) node[above right] {\(y=x\)};
+  \draw[elaydi map] plot[domain=0:1,samples=72] (\x,{2.5*\x*(1-\x)});
+  \draw[dashed,gray] (.6,0)--(.6,.6);
+  \fill (.6,.6) circle (1.15pt);
+  \node[below] at (.1,0) {\(x_0\)};
+  \node[below] at (.6,0) {\(x^*\)};
+  \draw[elaydi web] (.1,0)--(.1,.225);
+  \foreach \start/\end in {.1/.225,.225/.4359375,.4359375/.614740,
+                            .614740/.592087,.592087/.603800} {
+   \draw[elaydi web] (\start,\end)--(\end,\end);
+   \pgfmathsetmacro{\nextY}{2.5*\end*(1-\end)}
+   \draw[elaydi web] (\end,\end)--(\end,\nextY);
+  }
+ \end{tikzpicture}%
+}
+
+% #1 斜率；#2 初值；#3 作图的迭代步数；#4 画域的下界。
+\newcommand{\ElaydiPricePlot}[4]{%
+ \begin{tikzpicture}[x=3.5cm,y=2.5cm,font=\scriptsize]
+  \draw[elaydi axis] (#4,0)--(1.38,0) node[right] {\(p(n)\)};
+  \draw[elaydi axis] (0,#4)--(0,1.26) node[above] {\(p(n+1)\)};
+  \begin{scope}
+   \clip (#4,#4) rectangle (1.24,1.22);
+   \draw[elaydi diag] (#4,#4)--(1.24,1.24);
+   \draw[elaydi map] plot[domain=#4:1.24,samples=2] (\x,{.55+(#1)*(\x-.55)});
+  \end{scope}
+  \node[below] at (#2,0) {\(p_0\)};
+  \fill (.55,.55) circle (1.2pt);
+  \foreach \k in {0,...,#3} {
+   \pgfmathsetmacro{\xp}{.55+(#2-.55)*(#1)^\k}
+   \pgfmathsetmacro{\yp}{.55+(#2-.55)*(#1)^(\k+1)}
+   \ifnum\k=0 \def\fromY{0}\else \let\fromY\xp \fi
+   \draw[elaydi web] (\xp,\fromY)--(\xp,\yp);
+   \draw[elaydi web] (\xp,\yp)--(\yp,\yp);
+  }
+ \end{tikzpicture}%
+}
+
+\newcommand{\ElaydiExercisePlot}{%
+ \begin{tikzpicture}[x=.83cm,y=.95cm,font=\small]
+  \draw[elaydi axis] (-.25,0)--(5.72,0) node[right] {\(n\)};
+  \draw[elaydi axis] (0,-.18)--(0,2.3) node[above] {\(x(n)\)};
+  \foreach \j in {1,...,5} {\node[below,font=\scriptsize] at (\j,0) {\j};}
+  \draw[elaydi track] plot coordinates {(0,1.65)(1,.72)(2,0)(3,.96)(4,1.24)(5,2.12)};
+ \end{tikzpicture}%
+}
+% ===== END figures/01-equilibria.tex =====
+
+\section{平衡点}
+平衡点（平衡状态）的概念在研究任何物理系统的动力学时都很重要。在生物学、经济学、物理学、工程学等许多应用中，人们希望给定系统的所有状态（解）都趋于它的平衡状态（平衡点）。这正是稳定性理论研究的内容，对科学家和工程师都极为重要。下面给出平衡点的正式定义。
+
+\medskip\noindent\textbf{定义 1.5}\quad 若 \(f\) 的定义域中的点 \(x^*\) 是 \(f\) 的不动点，即 \(f(x^*)=x^*\)，则称 \(x^*\) 为 \eqref{e:aut} 的平衡点。
+
+换言之，\(x(n)\equiv x^*\) 是 \eqref{e:aut} 的一个常值解。因为若取 \(x(0)=x^*\)，则 \(x(1)=f(x^*)=x^*\)，\(x(2)=f(x(1))=f(x^*)=x^*\)，依此类推。
+
+从图形上看，平衡点就是 \(f\) 的图像与对角线 \(y=x\) 交点的横坐标，见图 \ref{fig:e-cube} 和图 \ref{fig:e-parabola}。例如，方程
+\[
+ x(n+1)=x(n)^3
+\]
+有三个平衡点，这里 \(f(x)=x^3\)。为求这些点，令 \(f(x^*)=x^*\)，即解 \(x^3=x\)，得到三个平衡点 \(-1,0,1\)（图 \ref{fig:e-cube}）。图 \ref{fig:e-parabola} 给出另一个例子，此时 \(f(x)=x^2-x+1\)，对应差分方程为
+\[
+ x(n+1)=x(n)^2-x(n)+1.
+\]
+令 \(x^2-x+1=x\)，得到唯一的平衡点 \(1\)。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiCubePlot
+  \caption{\(f(x)=x^3\) 的不动点。}\label{fig:e-cube}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiParabolaPlot
+  \caption{\(f(x)=x^2-x+1\) 的不动点。}\label{fig:e-parabola}
+ \end{minipage}
+\end{figure}
+
+差分方程中有一种现象，在解具有唯一性的微分方程中不会出现\footnote{译校注：原书没有明确给出这一限定。若常微分方程在平衡点处的初值问题不具有局部唯一性，非平衡解也可能在有限时间到达平衡点。}。差分方程的解可以从非平衡点出发，经有限次迭代后到达某个平衡点。换言之，一个非平衡状态可能在有限时间内进入平衡状态。这引出下面的定义。
+
+\medskip\noindent\textbf{定义 1.6}\quad 设 \(x\) 在 \(f\) 的定义域内。若存在正整数 \(r\) 和 \eqref{e:aut} 的平衡点 \(x^*\)，使得 \(f^r(x)=x^*\)、\(f^{r-1}(x)\ne x^*\)，则称 \(x\) 为最终到达平衡点的点（最终不动点）。
+
+\medskip\noindent\textbf{例 1.7（帐篷映射）}\quad 考察方程 \(x(n+1)=T(x(n))\)（图 \ref{fig:e-tent}），其中
+\[
+ T(x)=
+ \begin{cases}
+  2x,&0\le x\le \tfrac12,\\
+  2(1-x),&\tfrac12<x\le1.
+ \end{cases}
+\]
+它有两个平衡点 \(0\) 和 \(2/3\)（见图 \ref{fig:e-tent}）。用代数方法寻找最终不动点则没有这么简单。若 \(x(0)=1/4\)，则 \(x(1)=1/2\)、\(x(2)=1\)、\(x(3)=0\)，故 \(1/4\) 是一个最终不动点。请读者证明，若 \(x=k/2^n\)，其中 \(k,n\) 为正整数，且 \(0<k/2^n\le1\)，则 \(x\) 是最终不动点（第 1.3 节习题第 15 题）。
+
+\begin{figure}[htbp]
+ \centering \ElaydiTentPlot
+ \caption{帐篷映射的平衡点。}\label{fig:e-tent}
+\end{figure}
+
+研究动力系统的主要目标之一，是分析它的解在平衡点附近的行为。这构成了稳定性理论。下面引入几个关于稳定性的基本定义。
+
+\medskip\noindent\textbf{定义 1.8}
+\begin{enumerate}[label=(\alph*)]
+ \item 若对每个 \(\varepsilon>0\)，都存在 \(\delta>0\)，使得 \(\lvert x_0-x^*\rvert<\delta\) 蕴含对所有 \(n>0\) 均有 \(\lvert f^n(x_0)-x^*\rvert<\varepsilon\)，则称 \eqref{e:aut} 的平衡点 \(x^*\) 是稳定的（图 \ref{fig:e-stable}）。否则称为不稳定的（图 \ref{fig:e-unstable}）。
+ \item 若存在 \(\eta>0\)，使得
+ \[
+  \lvert x(0)-x^*\rvert<\eta\quad\Longrightarrow\quad
+  \lim_{n\to\infty}x(n)=x^*,
+ \]
+ 则称 \(x^*\) 是吸引的。若该结论对所有初值都成立（\(\eta=\infty\)），则称 \(x^*\) 为全局吸引点，或称 \(x^*\) 是全局吸引的。
+ \item 若 \(x^*\) 既稳定又吸引，则称其为渐近稳定的平衡点（图 \ref{fig:e-asymptotic}）。若吸引范围为整个定义域（\(\eta=\infty\)），则称 \(x^*\) 是全局渐近稳定的（图 \ref{fig:e-global}）。
+\end{enumerate}
+
+\begin{figure}[htbp]
+ \centering \ElaydiStablePlot
+ \caption{稳定的 \(x^*\)。若 \(\lvert x(0)-x^*\rvert<\delta\)，则对所有 \(n>0\) 都有 \(\lvert x(n)-x^*\rvert<\varepsilon\)。}\label{fig:e-stable}
+\end{figure}
+\begin{figure}[htbp]
+ \centering \ElaydiUnstablePlot
+ \caption{不稳定的 \(x^*\)。存在 \(\varepsilon>0\)，使得不论把初始邻域取多小，其中总有一个 \(x(0)\) 和某个时刻 \(N\)，满足 \(\lvert x(N)-x^*\rvert\ge\varepsilon\)。}\label{fig:e-unstable}
+\end{figure}
+\begin{figure}[htbp]
+ \centering \ElaydiAsymptoticPlot
+ \caption{渐近稳定的 \(x^*\)。\(x^*\) 稳定，且初值在它的 \(\eta\) 邻域内时，\(\lim_{n\to\infty}x(n)=x^*\)。}\label{fig:e-asymptotic}
+\end{figure}
+\begin{figure}[htbp]
+ \centering \ElaydiGlobalPlot
+ \caption{全局渐近稳定的 \(x^*\)。\(x^*\) 稳定，且对所有初值 \(x(0)\) 都有 \(\lim_{n\to\infty}x(n)=x^*\)。}\label{fig:e-global}
+\end{figure}
+
+在许多情况下，直接由上述定义判定平衡点的稳定性几乎行不通。即便 \eqref{e:aut} 看似简单，也不一定能求得闭式解。本节介绍几种简单而有效的图解方法，帮助理解 \eqref{e:aut} 的解在平衡点附近的行为。本节的绘图用一台掌上计算器即可完成。
+
+\subsection{阶梯图（蛛网图）}
+下面详细介绍另一种重要的图解方法，用于分析 \eqref{e:aut} 的平衡点及周期点的稳定性。由于 \(x(n+1)=f(x(n))\)，可在坐标为 \((x(n),x(n+1))\) 的平面上画出 \(f\) 的图像。给定 \(x(0)=x_0\)，过 \(x_0\) 作竖线，使其与 \(f\) 的图像交于 \((x_0,x(1))\)，便定出 \(x(1)\)。接着，从 \((x_0,x(1))\) 作水平线，与对角线 \(y=x\) 相交于 \((x(1),x(1))\)。从 \((x(1),x(1))\) 作竖线，与 \(f\) 的图像交于 \((x(1),x(2))\)。不断重复这一过程，即可求得所有 \(n>0\) 时的 \(x(n)\)。
+
+\medskip\noindent\textbf{例 1.9（Logistic 方程）}\quad 设 \(y(n)\) 是时刻 \(n\) 的种群规模。如果 \(\mu\) 是相邻两代之间的增长倍数，则可考虑下列数学模型：
+\begin{equation*}
+ y(n+1)=\mu y(n),\qquad \mu>0. \tag{1.3.1}\label{e:population-linear}
+\end{equation*}
+若初始种群规模为 \(y(0)=y_0>0\)，直接迭代得 \eqref{e:population-linear} 的解为
+\begin{equation*}
+ y(n)=\mu^n y_0. \tag{1.3.2}\label{e:population-linear-solution}
+\end{equation*}
+若 \(\mu>1\)，则 \(y(n)\) 不断增长，且 \(\lim_{n\to\infty}y(n)=+\infty\)。若 \(\mu=1\)，则对所有 \(n>0\) 有 \(y(n)=y_0\)，即种群规模将一直保持不变。若 \(0<\mu<1\)，则 \(\lim_{n\to\infty}y(n)=0\)，种群最终趋于灭绝。
+
+不过，对于大多数物种，上述几种情形都不符合种群增长直至某个上限的过程。可用资源有限，个体会为争取这些资源发生竞争。假定竞争强度与个体间发生相互作用的数目成正比，用 \(y(n)^2\) 来刻画。更合理的模型可取比例常数 \(b>0\)，写成
+\begin{equation*}
+ y(n+1)=\mu y(n)-by(n)^2. \tag{1.3.3}\label{e:competition}
+\end{equation*}
+在 \eqref{e:competition} 中令 \(x(n)=(b/\mu)y(n)\)，得到
+\begin{equation*}
+ x(n+1)=\mu x(n)(1-x(n))=f(x(n)). \tag{1.3.4}\label{e:logistic}
+\end{equation*}
+这是最简单的非线性一阶差分方程之一，通常称为（离散）Logistic 方程。除某些特殊的 \(\mu\) 外，\eqref{e:logistic} 没有可用的闭式解。这条方程形式简单，却有相当丰富、复杂的动力学。为求平衡点，令 \(f(x^*)=\mu x^*(1-x^*)=x^*\)，得到 \(x^*=0\) 和 \(x^*=(\mu-1)/\mu\)（\(\mu=1\) 时二者重合）。
+
+图 \ref{fig:e-logistic} 给出了 \(\mu=2.5\)、\(x(0)=0.1\) 时 \((x(n),x(n+1))\) 的阶梯图。此时有两个平衡点：\(x^*=0\) 不稳定，而 \(x^*=0.6\) 渐近稳定。
+
+\begin{figure}[htbp]
+ \centering \ElaydiLogisticPlot
+ \caption{\(\mu=2.5\) 时的阶梯图。}\label{fig:e-logistic}
+\end{figure}
+
+\medskip\noindent\textbf{例 1.10（蛛网现象，经济学应用）}\quad 这里研究某种商品的定价。记 \(S(n)\) 为第 \(n\) 期的供给量，\(D(n)\) 为第 \(n\) 期的需求量，\(p(n)\) 为第 \(n\) 期的单位价格。
+
+为简便起见，假设 \(D(n)\) 只依赖于 \(p(n)\)，且为其仿射函数：
+\begin{equation*}
+ D(n)=-m_dp(n)+b_d,\qquad m_d>0,\quad b_d>0. \tag{1.3.5}\label{e:demand}
+\end{equation*}
+这条曲线称为价格—需求曲线。常数 \(m_d\) 表示消费者对价格的敏感程度。再假设价格—供给曲线把任何一期的供给量与前一期的价格联系起来，即
+\begin{equation*}
+ S(n+1)=m_sp(n)+b_s,\qquad m_s>0,\quad b_s>0. \tag{1.3.6}\label{e:supply}
+\end{equation*}
+常数 \(m_s\) 表示供给者对价格的敏感程度。需求曲线斜率为负，因为价格每提高一单位，需求量就减少 \(m_d\) 单位。相应地，价格每提高一单位，供给量增加 \(m_s\) 单位，因而供给曲线斜率为正。
+
+第三个假设是市场价格使需求量和供给量相等，即 \(D(n+1)=S(n+1)\)。于是
+\[
+ -m_dp(n+1)+b_d=m_sp(n)+b_s,
+\]
+即
+\begin{equation*}
+ p(n+1)=Ap(n)+B=f(p(n)), \tag{1.3.7}\label{e:price-recurrence}
+\end{equation*}
+其中
+\begin{equation*}
+ A=-\frac{m_s}{m_d},\qquad B=\frac{b_d-b_s}{m_d}. \tag{1.3.8}\label{e:price-coefficients}
+\end{equation*}
+这是一个一阶线性差分方程。经济学中，均衡价格 \(p^*\) 是供给曲线 \(S(n+1)\) 与需求曲线 \(D(n)\) 交点处的价格，两条曲线均以同一个价格 \(p(n)\) 为横坐标。又因为 \(p^*\) 是 \eqref{e:price-recurrence} 中 \(f\) 的唯一不动点，所以 \(p^*=B/(1-A)\)（这个证明留作第 1.3 节习题第 6 题）。\(A\) 是供给曲线与需求曲线的斜率之比，故它决定价格序列的行为。需要考虑三种情形：
+\begin{enumerate}[label=(\alph*)]
+ \item \(-1<A<0\)；
+ \item \(A=-1\)；
+ \item \(A<-1\)。
+\end{enumerate}
+仍用阶梯图来表示这三种情形。
+\begin{enumerate}[label=(\roman*)]
+ \item 在情形（a）中，价格交替出现在均衡价格 \(p^*\) 的上、下两侧，并收敛到 \(p^*\)。经济学上称 \(p^*\) 为“稳定的”，数学上称其为“渐近稳定的”（图 \ref{fig:e-price-converges}）。
+ \item 在情形（b）中，价格最多在两个值之间振荡。若 \(p(0)=p_0\)，则 \(p(1)=-p_0+B\)、\(p(2)=p_0\)。因此，平衡点 \(p^*\) 是稳定的（图 \ref{fig:e-price-stable}）。
+ \item 在情形（c）中，只要初始价格不等于 \(p^*\)，价格就会一直在 \(p^*\) 两侧交替，并逐步远离它。因此，平衡点不稳定（图 \ref{fig:e-price-unstable}）。
+\end{enumerate}
+\begin{figure}[htbp]
+ \centering
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiPricePlot{-.48}{.17}{5}{-.12}
+  \caption{渐近稳定的均衡价格。}\label{fig:e-price-converges}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiPricePlot{-1}{.24}{4}{-.12}
+  \caption{稳定的均衡价格。}\label{fig:e-price-stable}
+ \end{minipage}
+\end{figure}
+\begin{figure}[htbp]
+ \centering \ElaydiPricePlot{-1.8}{.47}{3}{-.63}
+ \caption{不稳定的均衡价格。}\label{fig:e-price-unstable}
+\end{figure}
+给定 \(p(0)=p_0\)，\eqref{e:price-recurrence} 的一个显式解为
+\begin{equation*}
+ p(n)=\left(p_0-\frac{B}{1-A}\right)A^n+\frac{B}{1-A}.
+ \tag{1.3.9}\label{e:price-explicit}
+\end{equation*}
+见第 1.3 节习题第 9 题。由这个显式解，可以把上述结论表述如下。
+
+\subsection{经济学中的蛛网定理}
+若供给者对价格的敏感程度低于消费者，即 \(m_s<m_d\)，则市场是稳定的。若供给者比消费者对价格更敏感，则市场是不稳定的。
+
+也可以借助 Maple 等计算机代数系统求出闭式解 \eqref{e:price-explicit}。在 Maple 中输入：
+\begin{verbatim}
+rsolve({p(n+1)=a*p(n)+b,p(0)=p0},p(n));
+\end{verbatim}
+
+\subsection*{第 1.3 节习题}
+\addcontentsline{toc}{subsection}{第 1.3 节习题}
+\begin{enumerate}[label=\arabic*.]
+ \item 考察方程 \(x(n+1)=f(x(n))\)，其中 \(f(0)=0\)。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明 \(x(n)\equiv0\) 是该方程的一个解。
+  \item 说明下面的 \((n,x(n))\) 图所示的函数不可能是该方程的解。
+  \begin{center}\ElaydiExercisePlot\end{center}
+ \end{enumerate}
+ \item （计算正数平方根的 Newton 法）方程 \(x^2=a\) 可以写成 \(x=\tfrac12(x+a/x)\)。这种形式引出 Newton 迭代：
+ \[
+  x(n+1)=\frac12\left(x(n)+\frac{a}{x(n)}\right).
+ \]
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明该差分方程有两个平衡点 \(-\sqrt a\) 和 \(\sqrt a\)。
+  \item 取 \(a=3\)，分别以 \(x(0)=1\) 和 \(x(0)=-1\) 为初值画出阶梯图。
+  \item 从（b）中可以得出什么结论？
+ \end{enumerate}
+ \item （Pielou 的 Logistic 方程）E. C. Pielou［119］把下列方程称为离散 Logistic 方程：
+ \[
+  x(n+1)=\frac{\alpha x(n)}{1+\beta x(n)},\qquad \alpha>1,\quad\beta>0.
+ \]
+ \begin{enumerate}[label=(\alph*)]
+  \item 求正平衡点。
+  \item 取 \(\alpha=2,\beta=1\)，用阶梯图说明这个正平衡点是渐近稳定的。
+ \end{enumerate}
+ \item 求下列方程的平衡点，并判断其稳定性：
+ \[
+  x(n+1)=5-\frac{6}{x(n)}.
+ \]
+ \item
+ \begin{enumerate}[label=(\alph*)]
+  \item 在 \eqref{e:logistic} 中分别取 \(\mu=0.5,3,3.3\)，画出阶梯图。从这些图中可以得出什么结论？
+  \item 判断这些 \(\mu\) 值是否会产生最小周期为 \(2\) 的周期解。
+ \end{enumerate}
+ \item （蛛网现象，见 \eqref{e:price-recurrence}）经济学家把需求函数 \(D(n)\) 与供给函数 \(S(n+1)\) 相等时的价格称为商品的均衡价格 \(p^*\)。两函数分别见 \eqref{e:demand} 与 \eqref{e:supply}。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明 \(p^*=B/(1-A)\)，其中 \(A,B\) 由 \eqref{e:price-coefficients} 给出。
+  \item 令 \(m_s=2,\ b_s=3,\ m_d=1,\ b_d=15\)，求 \(p^*\)，并为 \(p(0)=2\) 画出阶梯图。
+ \end{enumerate}
+ \item 续第 6 题。经济学家使用另一种阶梯图，步骤如下。
+ \begin{enumerate}[label=(\roman*)]
+  \item 用横轴表示价格 \(p(n)\)，用纵轴表示 \(S(n+1)\) 或 \(D(n)\)。画出供给线、需求线，求交点对应的价格 \(p^*\)。
+  \item 从 \(p(0)=2\) 出发，竖直移到供给线，求得 \(S(1)\)，再水平移到需求线以得到 \(D(1)\)（因为 \(D(1)=S(1)\)），由此在价格轴上定出 \(p(1)\)。沿 \(p(1)\) 正上方的供给线求得 \(S(2)\)，再水平移到需求线得到 \(D(2)=S(2)\)，依此类推。
+  \item \(p^*\) 是否稳定？
+ \end{enumerate}
+ \item 对下列两组参数重做第 6、7 题：
+ \begin{enumerate}[label=(\alph*)]
+  \item \(m_s=m_d=2,\ b_d=10,\ b_s=2\)；
+  \item \(m_s=1,\ m_d=2,\ b_d=14,\ b_s=2\)。
+ \end{enumerate}
+ \item 验证 \eqref{e:price-explicit} 是 \eqref{e:price-recurrence} 的解。
+ \item 利用 \eqref{e:price-explicit} 说明：
+ \begin{enumerate}[label=(\alph*)]
+  \item 若 \(-1<A<0\)，则 \(\lim_{n\to\infty}p(n)=B/(1-A)\)。
+  \item 若 \(A<-1\) 且 \(p_0\ne p^*\)，则 \(p(n)\) 无界。
+  \item 若 \(A=-1\)，则 \(p(n)\) 至多取两个值：
+  \[
+   p(n)=\begin{cases}
+    p(0),&n\text{ 为偶数},\\
+    p(1)=B-p_0,&n\text{ 为奇数}.
+   \end{cases}
+  \]
+ \end{enumerate}
+ \Needspace{15\baselineskip}
+ \item 设供给与需求方程为 \(D(n)=-2p(n)+3\) 和 \(S(n+1)=p(n)^2+1\)。
+ \begin{enumerate}[label=(\alph*)]
+  \item 假定市场价格使供给量与需求量相等，求联系 \(p(n+1)\) 与 \(p(n)\) 的差分方程。
+  \item 求该方程的正平衡值。
+  \item 用阶梯图判断这个正平衡值的稳定性。
+ \end{enumerate}
+ \item 考虑以下 Baker 映射：
+ \[
+  B(x)=\begin{cases}
+   2x,&0\le x\le\tfrac12,\\
+   2x-1,&\tfrac12<x\le1.
+  \end{cases}
+ \]
+ \begin{enumerate}[label=(\roman*)]
+  \item 在 \([0,1]\) 上画出 \(B(x)\) 的图像。
+  \item 证明 \(x\in[0,1]\) 是最终不动点，当且仅当 \(x=k/2^n\)，其中 \(k,n\) 为正整数且 \(1\le k\le2^n-1\)。\footnote{原书注：\([0,1)\) 中能写为 \(k/2^n\) 的数称为二进有理数，其中 \(k,n\) 为非负整数且 \(0\le k\le2^n-1\)。按定义 1.6，\(0\) 与 \(1\) 本来就是不动点，故第（ii）小题取 \(0<k/2^n<1\)。原书小题把 \(k\) 称为正整数，同时给下界 \(0\)，该处按定义统一。}
+ \end{enumerate}
+ \item 求方程 \(x(n+1)=f(x(n))\) 的不动点和最终不动点，其中 \(f(x)=x^2\)。
+ \item 求例 1.7 中帐篷映射的一个最终不动点，要求不能写成 \(k/2^n\) 的形式。
+ \item 考虑例 1.7 中的帐篷映射。证明若 \(x=k/2^n\)，其中 \(k,n\) 为正整数且 \(0<k/2^n\le1\)，则 \(x\) 是最终不动点。
+\end{enumerate}
+\FloatBarrier
+
+% §1.4 原书 pp. 20–27，上传 PDF pp. 38–45。
+
+% ===== BEGIN figures/01-numerical-stability.tex =====
+% §§1.4–1.5，原书图 1.12–1.24。未标参数的示意图用同一类型的映射重绘。
+\newcommand{\ElaydiEulerPlot}{%
+ \begin{tikzpicture}[x=9.5cm,y=.35cm,font=\small]
+  \draw[elaydi axis] (0,0)--(1.10,0) node[right] {\(t\)};
+  \draw[elaydi axis] (0,0)--(0,12.7) node[above] {\(x(t)\)};
+  \foreach \i in {.2,.4,.6,.8,1} {\draw (\i,0)--++(0,-.18) node[below] {\i};}
+  \foreach \i in {2,4,6,8,10,12} {
+   \draw[gray!24] (0,\i)--(1,\i);
+   \node[left] at (0,\i) {\i};
+  }
+  \draw[elaydi map] plot[domain=0:1,samples=70] (\x,{tan(deg(.7*\x+pi/4))});
+  \draw[orange!75!black,semithick,mark=*,mark size=1.1pt]
+   plot coordinates {(0,1)(.1,1.14)(.2,1.301)(.3,1.489)(.4,1.715)
+   (.5,1.991)(.6,2.338)(.7,2.791)(.8,3.406)(.9,4.288)(1,5.645)};
+  \draw[green!45!black,semithick,mark=square*,mark size=1.1pt]
+   plot coordinates {(0,1)(.2,1.28)(.4,1.649)(.6,2.170)(.8,2.969)(1,4.343)};
+  \node[right,font=\footnotesize] at (1,11.681) {精确解};
+  \node[right,font=\footnotesize] at (1,5.645) {\(h=0.1\)};
+  \node[right,font=\footnotesize] at (1,4.343) {\(h=0.2\)};
+ \end{tikzpicture}%
+}
+
+\newcommand{\ElaydiOdeGrow}{%
+ \begin{tikzpicture}[x=1.38cm,y=1.86cm,font=\footnotesize]
+  \draw[elaydi axis] (0,0)--(3.8,0) node[right] {\(t\)};
+  \draw[elaydi axis] (0,0)--(0,1.83) node[above] {\(x(t)\)};
+  \draw[dashed,gray!65] (0,1)--(3.62,1);
+  \node[left] at (0,1) {\(1\)};
+  \foreach \init in {.33,1.53} {
+   \draw[elaydi map] plot[domain=0:3.58,samples=45]
+    (\x,{1/(1+(1/\init-1)*exp(-\x))});
+   \node[left] at (0,\init) {\(x_0\)};
+  }
+ \end{tikzpicture}%
+}
+
+\newcommand{\ElaydiOdeDecay}{%
+ \begin{tikzpicture}[x=1.38cm,y=1.86cm,font=\footnotesize]
+  \draw[elaydi axis] (0,0)--(3.8,0) node[right] {\(t\)};
+  \draw[elaydi axis] (0,-.68)--(0,1.15) node[above] {\(x(t)\)};
+  \node[left] at (0,1) {\(1\)};
+  \node[left] at (0,0) {\(0\)};
+  \foreach \init in {-.53,.74} {
+   \draw[elaydi map] plot[domain=0:3.58,samples=45]
+    (\x,{\init*exp(-\x)/(1-\init+\init*exp(-\x))});
+   \node[left] at (0,\init) {\(x_0\)};
+  }
+ \end{tikzpicture}%
+}
+
+% 迭代路径由指定映射逐次计算；表达式以 \prev 表示当前横坐标。
+\newcommand{\ElaydiWebSteps}[3]{%
+ \foreach \j [remember=\nextY as \prev (initially #1)] in {1,...,#2} {
+  \pgfmathsetmacro{\nextY}{#3}
+  \ifnum\j=1 \def\startY{0}\else \let\startY\prev \fi
+  \draw[elaydi web] (\prev,\startY)--(\prev,\nextY);
+  \draw[elaydi web] (\prev,\nextY)--(\nextY,\nextY);
+ }
+}
+
+\newcommand{\ElaydiUnitAxes}{%
+ \draw[elaydi axis] (0,0)--(1.09,0) node[right] {\(x(n)\)};
+ \draw[elaydi axis] (0,0)--(0,1.09) node[above] {\(x(n+1)\)};
+ \draw[elaydi diag] (0,0)--(1.02,1.02);
+ \foreach \t in {.5,1} {
+  \draw (\t,0)--++(0,-.025) node[below] {\t};
+  \draw (0,\t)--++(-.025,0) node[left] {\t};
+ }
+}
+
+\newcommand{\ElaydiLogisticWeb}[3]{%
+ \begin{tikzpicture}[x=4.55cm,y=3.7cm,font=\scriptsize]
+  \ElaydiUnitAxes
+  \draw[elaydi map] plot[domain=0:1,samples=68] (\x,{#1*\x*(1-\x)});
+  \node[below] at (#2,0) {\(x_0\)};
+  \ElaydiWebSteps{#2}{#3}{#1*\prev*(1-\prev)}
+ \end{tikzpicture}%
+}
+
+\newcommand{\ElaydiRationalWeb}{%
+ \begin{tikzpicture}[x=5.65cm,y=3.9cm,font=\scriptsize]
+  \ElaydiUnitAxes
+  \draw[elaydi map] plot[domain=0:1.02,samples=58] (\x,{3*\x/(1+2*\x)});
+  \node[below] at (.13,0) {\(x_0\)};
+  \ElaydiWebSteps{.13}{5}{3*\prev/(1+2*\prev)}
+ \end{tikzpicture}%
+}
+
+\newcommand{\ElaydiNewtonPlot}{%
+ \begin{tikzpicture}[x=5.5cm,y=1.63cm,font=\footnotesize]
+  \draw[elaydi axis] (.18,0)--(1.15,0) node[right] {\(x\)};
+  \draw[elaydi axis] (.24,-.62)--(.24,1.08) node[above] {\(g(x)\)};
+  \draw[elaydi map] plot[domain=.24:1.06,samples=55] (\x,{1.4*\x*\x-.5});
+  \foreach \x/\y in {.96/.666011905,.666011905/.601126428} {
+   \pgfmathsetmacro{\fx}{1.4*\x*\x-.5}
+   \draw[dashed,gray] (\x,0)--(\x,\fx);
+   \draw[elaydi web] (\x,\fx)--(\y,0);
+  }
+  \node[below] at (.96,0) {\(x_0\)};
+  \node[below right] at (.666011905,-.05) {\(x(1)\)};
+  \node[below left] at (.601126428,-.05) {\(x(2)\)};
+ \end{tikzpicture}%
+}
+
+\newcommand{\ElaydiNeutralWeb}[2]{%
+ \begin{tikzpicture}[x=3.36cm,y=2.18cm,font=\scriptsize]
+  \draw[elaydi axis] (-.8,0)--(.84,0) node[right] {\(x(n)\)};
+  \draw[elaydi axis] (0,-.76)--(0,.84) node[above] {\(x(n+1)\)};
+  \begin{scope}
+   \clip (-.78,-.73) rectangle (.76,.79);
+   \draw[elaydi diag] (-.78,-.78)--(.78,.78);
+   \draw[elaydi map] plot[domain=-.76:.76,samples=50] (\x,{\x+(#2)*(\x)^#1});
+   \foreach \init in {-.46,.46} {
+    \ElaydiWebSteps{\init}{4}{\prev+(#2)*(\prev)^#1}
+   }
+  \end{scope}
+  \fill (0,0) circle (1.25pt) node[below right] {\(x^*\)};
+  \node[below] at (-.46,0) {\(x(0)\)};
+  \node[below] at (.46,0) {\(x(0)\)};
+ \end{tikzpicture}%
+}
+
+\newcommand{\ElaydiQuadraticWeb}{%
+ \begin{tikzpicture}[x=1.45cm,y=.9cm,font=\footnotesize]
+  \draw[elaydi axis] (-3.84,0)--(2.18,0) node[right] {\(x(n)\)};
+  \draw[elaydi axis] (0,-2.53)--(0,3.65) node[above] {\(x(n+1)\)};
+  \begin{scope}
+   \clip (-3.84,-2.48) rectangle (2.12,3.61);
+   \draw[elaydi diag] (-3.7,-3.7)--(2.16,2.16);
+   \draw[elaydi map] plot[domain=-3.84:1.04,samples=63] (\x,{\x*\x+3*\x});
+   \ElaydiWebSteps{-2.9}{6}{\prev*\prev+3*\prev}
+   \ElaydiWebSteps{.5}{2}{\prev*\prev+3*\prev}
+  \end{scope}
+  \node[above] at (-2.9,0) {\(x_0=-2.9\)};
+  \node[below] at (.61,0) {\(x_0=0.5\)};
+  \fill (-2,-2) circle (1.25pt);
+ \end{tikzpicture}%
+}
+% ===== END figures/01-numerical-stability.tex =====
+
+\section{微分方程的数值解}
+微分方程广泛用于建立物理现象和人工系统的数学模型。这类模型描述连续演化的种群或物体，时间或自变量取值于实数集的某个子集。差分方程则描述离散演化的种群或物体，时间或自变量取值于整数集的某个子集。很多时候无法直接求解给定的微分方程，这时需要用数值格式近似其解。数值格式给出相应的差分方程，便于用图形计算器或计算机求解。下面介绍两种简单的数值格式。我们先从最早的数值方法之一 Euler 法说起。
+
+\subsection{Euler 法}
+考虑一阶微分方程
+\begin{equation*}
+ \dot x(t)=g(t,x(t)),\qquad x(t_0)=x_0,\qquad t_0\le t\le b.
+ \tag{1.4.1}\label{e:ode}
+\end{equation*}
+将区间 \([t_0,b]\) 等分为 \(N\) 个子区间。每个子区间的长度称为该方法的步长，记为 \(h=(b-t_0)/N\)。由此定义节点 \(t_0,t_1,\ldots,t_N\)，其中 \(t_j=t_0+jh\)。Euler 法用
+\[
+ \frac{x(t+h)-x(t)}{h}
+\]
+近似 \(\dot x(t)\)。将此近似代入 \eqref{e:ode}，并把所得关系作为递推格式，写成 \(x(t+h)=x(t)+hg(t,x(t))\)。取 \(t=t_0+nh\)，得到
+\begin{equation*}
+ x[t_0+(n+1)h]=x(t_0+nh)+hg[t_0+nh,x(t_0+nh)],
+ \quad n=0,\ldots,N-1.
+ \tag{1.4.2}\label{e:euler-time}
+\end{equation*}
+改用差分方程记法，把节点 \(t_0+nh\) 处的数值近似记为 \(x(n)\)，便得到
+\begin{equation*}
+ x(n+1)=x(n)+hg[t_0+nh,x(n)].
+ \tag{1.4.3}\label{e:euler}
+\end{equation*}
+式 \eqref{e:euler} 定义了 Euler 算法，用来近似 \eqref{e:ode} 的解在各节点处的值。对自治情形 \(g(t,x)=g(x)\)，\(x^*\) 是 \eqref{e:euler} 的平衡点，当且仅当 \(g(x^*)=0\)。因此，自治微分方程和对应的 Euler 差分方程有相同的平衡点。
+
+\medskip\noindent\textbf{例 1.11}\quad 用 Euler 法求解下列微分方程：
+\[
+ \dot x(t)=0.7x(t)^2+0.7,\qquad x(0)=1,\qquad t\in[0,1]\quad\text{(DE)}.
+\]
+这里 DE 表示微分方程。分离变量得到 \(\frac{1}{0.7}\frac{dx}{x^2+1}=dt\)，从而 \(\arctan x(t)=0.7t+c\)。由 \(x(0)=1\) 知 \(c=\pi/4\)，所以精确解为 \(x(t)=\tan(0.7t+\pi/4)\)。相应的 Euler 差分方程为
+\[
+ x(n+1)=x(n)+0.7h[x(n)^2+1],\qquad x(0)=1\quad(\Delta\mathrm E).
+\]
+这里 \(\Delta\mathrm E\) 表示差分方程。表 \ref{t:euler} 列出 \(h=0.2\) 和 \(h=0.1\) 时的 Euler 近似以及精确解的值。图 \ref{fig:e-euler} 把各节点的近似值按时间 \(t\) 标出。在该例中，步长越小，近似效果越好。
+
+\begin{table}[htbp]
+ \centering
+ \caption{例 1.11 的 Euler 近似与精确值。}\label{t:euler}
+ \begin{tabular}{@{}rrrrr@{}}
+ \toprule
+ \(n\) & \(t\) & Euler（\(h=0.2\)） & Euler（\(h=0.1\)） & 精确值 \(x(t)\) \\
+ \midrule
+ 0&0   &1     &1     &1\\
+ 1&0.1 &      &1.14  &1.150\\
+ 2&0.2 &1.28  &1.301 &1.328\\
+ 3&0.3 &      &1.489 &1.542\\
+ 4&0.4 &1.649 &1.715 &1.807\\
+ 5&0.5 &      &1.991 &2.150\\
+ 6&0.6 &2.170 &2.338 &2.614\\
+ 7&0.7 &      &2.791 &3.286\\
+ 8&0.8 &2.969 &3.406 &4.361\\
+ 9&0.9 &      &4.288 &6.383\\
+ 10&1  &4.343 &5.645 &11.681\\
+ \bottomrule
+ \end{tabular}
+ \par\smallskip{\footnotesize \(n\) 对应表中 \(0.1\) 的时间网格。表中近似数沿用原书。逐步采用全精度时，Euler 列与原表最多相差约 \(0.00125\)。}
+\end{table}
+\begin{figure}[htbp]
+ \centering \ElaydiEulerPlot
+ \caption{例 1.11 的精确解和两种步长的 Euler 近似。}\label{fig:e-euler}
+\end{figure}
+
+\medskip\noindent\textbf{例 1.12}\quad 考虑 Logistic 微分方程
+\[
+ \dot x(t)=ax(t)(1-x(t)),\qquad x(0)=x_0.
+\]
+当 \(a\ne0\) 时，令 \(\dot x(t)=0\)，得 \(ax(1-x)=0\)，于是有两个平衡点（常值解）\(x_1^*=0\) 和 \(x_2^*=1\)。先考虑 \(0<x_0<1\)，用分离变量法求精确解：
+\[
+ \frac{dx}{x(1-x)}=a\,dt,\qquad
+ \frac{dx}{x}+\frac{dx}{1-x}=a\,dt,\qquad
+ \ln\frac{x}{1-x}=at+c.
+\]
+因此，若 \(b=e^c\)，则 \(x/(1-x)=be^{at}\)，从而 \(x(t)=be^{at}/(1+be^{at})\)。由 \(x(0)=x_0=b/(1+b)\)，得 \(b=x_0/(1-x_0)\)。代入后得到
+\[
+ x(t)=\frac{x_0e^{at}}{1-x_0+x_0e^{at}}
+     =\frac{x_0e^{at}}{1+x_0(e^{at}-1)}.
+\]
+这一公式也适用于分母非零的其他初值和时刻。若 \(a>0\)，所有 \(x_0>0\) 的解趋于平衡点 \(x_2^*=1\)（图 \ref{fig:e-ode-grow}）。若 \(a<0\)，所有 \(x_0<1\) 的解趋于 \(x_1^*=0\)（图 \ref{fig:e-ode-decay}）。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiOdeGrow
+  \caption{\(a>0\) 时，\(x_0>0\) 的解趋于 \(1\)。}\label{fig:e-ode-grow}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiOdeDecay
+  \caption{\(a<0\) 时，\(x_0<1\) 的解趋于 \(0\)。}\label{fig:e-ode-decay}
+ \end{minipage}
+\end{figure}
+
+现在对 Logistic 微分方程应用 Euler 法。相应差分方程为
+\[
+ x(n+1)=x(n)+ha\,x(n)(1-x(n)),\qquad x(0)=x_0.
+\]
+当 \(a\ne0\) 时，这个差分方程同样有两个平衡点 \(0,1\)。若 \(1+ha\ne0\)，令 \(y(n)=\frac{ha}{1+ha}x(n)\)，得到
+\[
+ y(n+1)=\mu y(n)(1-y(n)),\qquad
+ y(0)=\frac{ha}{1+ha}x(0),\qquad \mu=1+ha.
+\]
+对应的平衡点为 \(y_1^*=0\) 和 \(y_2^*=(\mu-1)/\mu=ha/(1+ha)\)，分别对应 \(x_1^*=0\) 和 \(x_2^*=1\)。由蛛网图可见，当 \(1<\mu<3\)（\(0<ha<2\)）时，初值 \(y_0\in(0,1)\) 的解趋于 \(y_2^*=ha/(1+ha)\)（图 \ref{fig:e-euler-web-stable}）。当 \(0<\mu<1\)（\(-1<ha<0\)）时，初值 \(y_0\in(0,1)\) 的解趋于 \(y_1^*=0\)（图 \ref{fig:e-euler-web-zero}）。当 \(\mu>3\)（\(ha>2\)）时，\((0,1)\) 中几乎所有初值对应的解都不趋向这两个平衡点。到后面的章节将看到，当 \(\mu\) 超过约 \(3.57\)（\(ha\) 超过约 \(2.57\)）时，可以出现混沌行为（图 \ref{fig:e-euler-web-chaos}）。%
+\footnote{译校注：原书在此写成超过该阈值即出现混沌，实际在其上方也存在周期窗口。原书还将吸引平衡点 \(0\) 误记为 \(y_2^*\)，现统一为 \(y_1^*\)。}
+下一小节研究另一种在不少情形下有效的数值格式［100］。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiLogisticWeb{2.7}{.13}{8}
+  \caption{\(0<ha<2\) 的示例。}\label{fig:e-euler-web-stable}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiLogisticWeb{.7}{.22}{5}
+  \caption{\(-1<ha<0\) 的示例。}\label{fig:e-euler-web-zero}
+ \end{minipage}
+\end{figure}
+\begin{figure}[htbp]
+ \centering \ElaydiLogisticWeb{3.9}{.13}{15}
+ \caption{\(ha>2.57\) 的示例。}\label{fig:e-euler-web-chaos}
+\end{figure}
+
+\subsection{一种非标准格式}
+仍考虑 Logistic 微分方程。若把 Euler 法中的 \(x(n)^2\) 换成 \(x(n)x(n+1)\)，则得到
+\[
+ x(n+1)=x(n)+ha\,x(n)-ha\,x(n)x(n+1).
+\]
+化简为有理差分方程
+\[
+ x(n+1)=\frac{(1+ha)x(n)}{1+ha\,x(n)}
+       =\frac{\alpha x(n)}{1+\beta x(n)},\qquad
+ \alpha=1+ha,\quad\beta=\alpha-1=ha .
+\]
+当 \(a>0\) 时，这个方程有两个平衡点 \(x_1^*=0\) 和 \(x_2^*=1\)。从蛛网图（图 \ref{fig:e-nonstandard}）可见，当 \(\alpha>1\) 且初值 \(x(0)>0\) 时，\(\lim_{n\to\infty}x(n)=1\)。由于 \(h>0\)，\(\alpha>1\) 当且仅当 \(a>0\)。因此，只要 \(a>0\)，任意正步长下由正初值出发的解都趋于 \(x_2^*=1\)，与微分方程的相应解一致。
+
+\begin{figure}[htbp]
+ \centering \ElaydiRationalWeb
+ \caption{\(\alpha=1+ha,\ \beta=\alpha-1=ha\) 的非标准格式。}\label{fig:e-nonstandard}
+\end{figure}
+
+\subsection*{第 1.4 节习题}
+\addcontentsline{toc}{subsection}{第 1.4 节习题}
+对第 1–5 题完成以下三项。
+\begin{enumerate}[label=(\alph*)]
+ \item 求相应的差分方程。
+ \item 画出 \((n,y(n))\) 图。
+ \item 如可能，求微分方程的精确解，并将其图像画在（b）的同一张图上，按 \(t=nh\) 对齐横坐标。
+\end{enumerate}
+\begin{enumerate}[label=\arabic*.]
+ \item \(\dot y=-y^2,\quad y(0)=1,\quad 0\le t\le1,\quad h=0.2,0.1\)。
+ \item \(\dot y=-y+y^4,\quad y(0)=1,\quad 0\le t\le1,\quad h=0.25\)。
+ \item \(\dot y=-y+1,\quad y(0)=2,\quad 0\le t\le1,\quad h=0.25\)。
+ \item \(\dot y=y(1-y),\quad y(0)=0.1,\quad 0\le t\le1,\quad h=0.25\)。
+ \item \(\dot y=y^2+2,\quad y(0)=1/4,\quad 0\le t\le1,\quad h=0.25\)。
+ \item 用非标准数值法求第 1 题微分方程所对应的差分方程。
+ \item 用非标准数值法重做第 4 题，并与 Euler 法所得结果比较。
+ \item 用非标准数值法重做第 5 题，并与 Euler 法所得结果比较。
+ \item 分别用 Euler 法和一种非标准方法对下列微分方程作离散化：
+ \[
+  \dot y(t)=y^2+t,\qquad y(0)=1,\qquad 0\le t\le1,\qquad h=0.2 .
+ \]
+ 画出两种方法的 \(n\) 与 \(y(n)\) 的关系图，猜测哪一种方法给出的近似更好。
+ \item
+ \begin{enumerate}[label=(\alph*)]
+  \item 在 \([0,1]\) 上以步长 \(h=0.25\) 使用 Euler 法，对微分方程 \(dy/dt=2t+y,\ y(0)=1\)，求 \(t=0.5\) 时 \(y\) 的近似值。
+  \item 将（a）的结果与精确值比较。
+ \end{enumerate}
+ \item 对第 10 题的微分方程，证明差分方程
+ \[
+  y(n+1)=y(n)+\tfrac12h[\dot y(n)+\dot y(n+1)]
+ \]
+ 给出更好的近似。这里 \(\dot y(n)\) 表示将第 \(n\) 个节点及其数值代入微分方程右端。此法有时称为修正 Euler 法。
+\end{enumerate}
+\FloatBarrier
+
+% §1.5 原书 pp. 27–35，上传 PDF pp. 45–53。
+\section{平衡点渐近稳定性的判据}
+下面给出判定平衡点渐近稳定性的一个简明判据。本节主要使用以下定理。
+
+\medskip\noindent\textbf{定理 1.13}\quad 设 \(x^*\) 是差分方程
+\begin{equation*}
+ x(n+1)=f(x(n))
+ \tag{1.5.1}\label{e:linearization-map}
+\end{equation*}
+的一个平衡点，且 \(f\) 在 \(x^*\) 的一个邻域内连续可微。则：
+\begin{enumerate}[label=(\roman*)]
+ \item 若 \(\lvert f'(x^*)\rvert<1\)，则 \(x^*\) 渐近稳定。
+ \item 若 \(\lvert f'(x^*)\rvert>1\)，则 \(x^*\) 不稳定。
+\end{enumerate}
+
+\noindent\textbf{证明（i）}\quad 取 \(\lvert f'(x^*)\rvert<M<1\)。存在包含 \(x^*\) 的区间 \(J=(x^*-\gamma,x^*+\gamma)\)，使 \(\lvert f'(x)\rvert\le M\) 对 \(x\in J\) 均成立。否则对充分大的每个 \(n\)，在 \(I_n=(x^*-1/n,x^*+1/n)\) 中可取 \(x_n\) 使 \(\lvert f'(x_n)\rvert>M\)。由于 \(x_n\to x^*\)，导数的连续性给出 \(M\le\lim_{n\to\infty}\lvert f'(x_n)\rvert=\lvert f'(x^*)\rvert<M\)，矛盾。
+
+对 \(x(0)\in J\)，有 \(\lvert x(1)-x^*\rvert=\lvert f(x(0))-f(x^*)\rvert\)。由中值定理，存在介于 \(x(0)\) 和 \(x^*\) 之间的 \(\xi\)，使
+\[
+ \lvert f(x(0))-f(x^*)\rvert=\lvert f'(\xi)\rvert\,\lvert x(0)-x^*\rvert
+ \le M\lvert x(0)-x^*\rvert.
+\]
+故
+\begin{equation*}
+ \lvert x(1)-x^*\rvert\le M\lvert x(0)-x^*\rvert .
+ \tag{1.5.2}\label{e:contraction-step}
+\end{equation*}
+由于 \(M<1\)，\eqref{e:contraction-step} 表明 \(x(1)\) 仍在 \(J\) 内。归纳可得 \(\lvert x(n)-x^*\rvert\le M^n\lvert x(0)-x^*\rvert\)。给定 \(\varepsilon>0\)，取 \(\delta=\min\{\gamma,\varepsilon/(2M)\}\)。若 \(\lvert x(0)-x^*\rvert<\delta\)，则对所有 \(n>0\) 都有 \(\lvert x(n)-x^*\rvert<\varepsilon\)，这说明 \(x^*\) 稳定。又对任何 \(x(0)\in J\)，上式给出 \(x(n)\to x^*\)，因此 \(x^*\) 渐近稳定。\hfill\(\square\)
+
+第（ii）部分的证明留作第 1.5 节第 10 题。
+
+\noindent\textbf{注}\quad 动力系统文献中，若 \(\lvert f'(x^*)\rvert\ne1\)，则称平衡点 \(x^*\) 是双曲的。
+
+\medskip\noindent\textbf{例 1.14（Newton--Raphson 法）}\quad Newton--Raphson 法是求方程 \(g(x)=0\) 的根的著名数值方法之一，其中 \(g\) 连续可微。求零点 \(x^*\) 的 Newton 迭代为
+\begin{equation*}
+ x(n+1)=x(n)-\frac{g(x(n))}{g'(x(n))}.
+ \tag{1.5.3}\label{e:newton}
+\end{equation*}
+\(x(0)=x_0\) 是对根的初始猜测。记 \(f(x)=x-g(x)/g'(x)\)。当 \(g'(x^*)\ne0\) 时，\(g\) 的零点 \(x^*\) 也是 \eqref{e:newton} 的平衡点。若 \(g\) 在 \(x^*\) 邻域内二阶连续可微，则
+\[
+ \lvert f'(x^*)\rvert
+ =\left|1-\frac{[g'(x^*)]^2-g(x^*)g''(x^*)}{[g'(x^*)]^2}\right|
+ =0,
+\]
+因为 \(g(x^*)=0\)。由定理 1.13，只要 \(x_0\) 足够接近 \(x^*\)，就有 \(x(n)\to x^*\)。
+
+\begin{figure}[htbp]
+ \centering \ElaydiNewtonPlot
+ \caption{Newton 法。}\label{fig:e-newton}
+\end{figure}
+
+定理 1.13 没有涵盖 \(\lvert f'(x^*)\rvert=1\) 的非双曲情形。此时需要进一步分析平衡点 \(x^*\) 的稳定性，先讨论 \(f'(x^*)=1\) 的情形。
+
+\medskip\noindent\textbf{定理 1.15}\quad 设 \(x^*\) 是 \eqref{e:linearization-map} 的平衡点，\(f'(x^*)=1\)，且 \(f\) 在其邻域内三阶连续可微。则：
+\begin{enumerate}[label=(\roman*)]
+ \item 若 \(f''(x^*)\ne0\)，则 \(x^*\) 不稳定。
+ \item 若 \(f''(x^*)=0,\ f'''(x^*)>0\)，则 \(x^*\) 不稳定。
+ \item 若 \(f''(x^*)=0,\ f'''(x^*)<0\)，则 \(x^*\) 渐近稳定。
+\end{enumerate}
+\noindent\textbf{证明（i）}\quad 当 \(f''(x^*)>0\) 时，曲线 \(y=f(x)\) 在平衡点附近向上弯曲。若 \(f''(x^*)<0\)，则向下弯曲。若 \(f''(x^*)>0\)，则在右侧的一小段区间 \(I=(x^*,x^*+\varepsilon)\) 上有 \(f'(x)>1\)。由中值定理，\(f(x)>x\) 对 \(x\in I\) 成立。从 \(I\) 内出发的迭代若始终留在一个更小的右邻域内，便会单调增加并收敛到该邻域闭包中的另一个不动点。这与 \(f(x)>x\) 矛盾，因此 \(x^*\) 不稳定。若 \(f''(x^*)<0\)，则 \(f'(x)>1\) 在左侧的小区间 \(I=(x^*-\varepsilon,x^*)\) 上成立。类似地，从该侧出发的迭代向左离开，故 \(x^*\) 仍不稳定。\hfill\(\square\)
+
+各情形的蛛网图见图 \ref{fig:e-qplus} 至图 \ref{fig:e-cminus}。第（ii）、（iii）部分的证明留作第 1.5 节第 14 题。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiNeutralWeb{2}{.44}
+  \captionsetup{justification=raggedright,singlelinecheck=false}
+  \caption{不稳定。\(f''(x^*)>0\)，左侧半稳定。}\label{fig:e-qplus}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiNeutralWeb{2}{-.44}
+  \captionsetup{justification=raggedright,singlelinecheck=false}
+  \caption{不稳定。\(f''(x^*)<0\)，右侧半稳定。}\label{fig:e-qminus}
+ \end{minipage}
+\end{figure}
+\begin{figure}[htbp]
+ \centering
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiNeutralWeb{3}{.7}
+  \captionsetup{justification=raggedright,singlelinecheck=false}
+  \caption{不稳定。\(f'(x^*)=1,\ f''(x^*)=0,\ f'''(x^*)>0\)。}\label{fig:e-cplus}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.46\textwidth}
+  \centering \ElaydiNeutralWeb{3}{-.7}
+  \captionsetup{justification=raggedright,singlelinecheck=false}
+  \caption{渐近稳定。\(f'(x^*)=1,\ f''(x^*)=0,\ f'''(x^*)<0\)。}\label{fig:e-cminus}
+ \end{minipage}
+\end{figure}
+
+下面借助上述结果讨论 \(f'(x^*)=-1\) 的情形。先介绍函数 \(f\) 的 Schwarzian 导数：
+\[
+ Sf(x)=\frac{f'''(x)}{f'(x)}-\frac32\left[\frac{f''(x)}{f'(x)}\right]^2
+ \qquad (f'(x)\ne0).
+\]
+注意，如果 \(f'(x^*)=-1\)，则 \(Sf(x^*)=-f'''(x^*)-\tfrac32[f''(x^*)]^2\)。
+
+\medskip\noindent\textbf{定理 1.16}\quad 设 \(x^*\) 是 \eqref{e:aut} 的平衡点，\(f'(x^*)=-1\)，且 \(f\) 在其邻域内三阶连续可微。则：
+\begin{enumerate}[label=(\roman*)]
+ \item 若 \(Sf(x^*)<0\)，则 \(x^*\) 渐近稳定。
+ \item 若 \(Sf(x^*)>0\)，则 \(x^*\) 不稳定。
+\end{enumerate}
+\noindent\textbf{证明}\quad 考察方程
+\begin{equation*}
+ y(n+1)=g(y(n)),\qquad g(y)=f^2(y).
+ \tag{1.5.4}\label{e:second-iterate}
+\end{equation*}
+有两点值得注意。第一，\eqref{e:aut} 的平衡点 \(x^*\) 也是 \eqref{e:second-iterate} 的平衡点。第二，如果 \(x^*\) 对 \eqref{e:second-iterate} 渐近稳定（或不稳定），则它对 \eqref{e:aut} 同样如此。为什么？见第 1.5 节第 12 题。
+
+由链式法则，\(g'(y)=f'(f(y))f'(y)\)，所以 \(g'(x^*)=[f'(x^*)]^2=1\)，从而可用定理 1.15。再求二阶导数，
+\[
+ g''(y)=[f'(y)]^2 f''(f(y))+f'(f(y))f''(y).
+\]
+于是 \(g''(x^*)=0\)。由定理 1.15 的（ii）、（iii），可用 \(g'''(x^*)\) 的符号判定相应的稳定性。再用一次链式法则可得
+\begin{equation*}
+ g'''(x^*)=-2f'''(x^*)-3[f''(x^*)]^2 .
+ \tag{1.5.5}\label{e:schwarzian-second}
+\end{equation*}
+具体推导留作第 13 题。右端等于 \(2Sf(x^*)\)，于是第（i）、（ii）部分成立。\hfill\(\square\)
+
+\medskip\noindent\textbf{例 1.17}\quad 对差分方程 \(x(n+1)=x(n)^2+3x(n)\)，求平衡点并判定其稳定性。
+
+\noindent\textbf{解}\quad 平衡点是 \(0\) 与 \(-2\)，且 \(f'(x)=2x+3\)。由于 \(f'(0)=3\)，由定理 1.13 可知 \(0\) 不稳定。又 \(f'(-2)=-1\)，由 \eqref{e:schwarzian-second} 得到 \(g'''(-2)=-2f'''(-2)-3[f''(-2)]^2=-12<0\)。定理 1.16 表明 \(-2\) 渐近稳定。蛛网图见图 \ref{fig:e-quadratic-example}。
+
+\begin{figure}[htbp]
+ \centering \ElaydiQuadraticWeb
+ \caption{\(x(n+1)=x(n)^2+3x(n)\) 的阶梯图。}\label{fig:e-quadratic-example}
+\end{figure}
+
+\noindent\textbf{注}\quad 上例的结果可推广到一般二次映射 \(Q(x)=ax^2+bx+c\)，其中 \(a\ne0\)。设 \(x^*\) 是 \(Q\) 的平衡点，即 \(Q(x^*)=x^*\)。则：
+\begin{enumerate}[label=(\roman*)]
+ \item 若 \(Q'(x^*)=-1\)，则由定理 1.16，\(x^*\) 渐近稳定。在此情形中，\(Q\) 有两个平衡点
+ \[
+  x_1^*=\frac{1-b-\sqrt{(b-1)^2-4ac}}{2a},\qquad
+  x_2^*=\frac{1-b+\sqrt{(b-1)^2-4ac}}{2a}.
+ \]
+ 当 \((b-1)^2=4ac+4\) 时，\(Q'(x_1^*)=-1\)，且 \(Q'(x_2^*)\ne-1\)。由此 \(x_1^*\) 渐近稳定。见第 8 题。
+ \item 若 \(Q'(x^*)=1\)，由定理 1.15 知 \(x^*\) 不稳定。此时只有一个平衡点 \(x^*=(1-b)/(2a)\)。因此，当 \((b-1)^2=4ac\) 时，\(x^*\) 不稳定。
+\end{enumerate}
+
+\noindent\textbf{注}
+\begin{enumerate}[label=(\roman*)]
+ \item 若 \(f'(x^*)=1\) 且 \(f''(x^*)=f'''(x^*)=0\)，定理 1.15 无法判定稳定性。例如，映射 \(f(x)=x+(x-1)^4\) 在不动点 \(x^*=1\) 处有 \(f'(x^*)=1,\ f''(x^*)=f'''(x^*)=0\)，但 \(f^{(4)}(x^*)=24>0\)。这里 \(f^{(4)}\) 表示四阶导数。
+ \item 若 \(f'(x^*)=-1\) 且 \(Sf(x^*)=0\)，定理 1.16 无法判定稳定性。例如 \(f(x)=-x+2x^2-4x^3\)，在不动点 \(x^*=0\) 处有 \(f'(x^*)=-1,\ Sf(x^*)=0\)。
+\end{enumerate}
+附录 A 介绍 Dannan、Elaydi 和 Ponomarenko 于 2003 年建立的一般理论［30］，并将判定上述两个例子中不动点的稳定性。
+
+\subsection*{第 1.5 节习题}
+\addcontentsline{toc}{subsection}{第 1.5 节习题}
+第 1–7 题求平衡点，并用定理 1.13、1.15、1.16 判定其稳定性。
+\begin{enumerate}[label=\arabic*.]
+ \item \(x(n+1)=\tfrac12[x(n)^3+x(n)]\)。
+ \item \(x(n+1)=x(n)^2+\tfrac18\)。
+ \item \(x(n+1)=\arctan x(n)\)。
+ \item \(x(n+1)=x(n)^2\)。
+ \item \(x(n+1)=x(n)^3+x(n)\)。
+ \item \(x(n+1)=\dfrac{\alpha x(n)}{1+\beta x(n)},\quad\alpha>1,\ \beta>0\)。
+ \item \(x(n+1)=-x(n)^3-x(n)\)。
+ \item 设 \(Q(x)=ax^2+bx+c,\ a\ne0\)，且 \(x^*\) 是 \(Q\) 的不动点。证明：
+ \begin{enumerate}[label=(\roman*)]
+  \item 若 \(Q'(x^*)=-1\)，则 \(x^*\) 渐近稳定。再证明上文对应注（i）的其余结论。
+  \item 若 \(Q'(x^*)=1\)，则 \(x^*\) 不稳定。再证明上文对应注（ii）的其余结论。
+ \end{enumerate}
+ \item 在 \eqref{e:newton} 中，设 \(g\) 在 \(x^*\) 附近二阶连续可微，且 \(g(x^*)=g'(x^*)=0,\ g''(x^*)\ne0\)。证明将 Newton 映射在 \(x^*\) 处连续延拓后，\(x^*\) 是其平衡点。%
+ \footnote{译校注：原式在这个二重根处的商为 \(0/0\)，须先连续延拓。}
+ \item 证明定理 1.13 的第（ii）部分。
+ \item 证明若 \(x^*\) 是 \eqref{e:linearization-map} 的平衡点，则它也是 \eqref{e:second-iterate} 的平衡点。说明反命题一般不成立。对哪类映射 \(f\)，反命题成立？
+ \item 证明若 \eqref{e:linearization-map} 的平衡点 \(x^*\) 对 \eqref{e:second-iterate} 渐近稳定（或不稳定），则对 \eqref{e:aut} 也渐近稳定（或不稳定）。
+ \item 验证公式 \eqref{e:schwarzian-second}。
+ \item 证明定理 1.15 的第（ii）、（iii）部分。
+ \item （半稳定的定义）设 \(x^*\) 是 \(x(n+1)=f(x(n))\) 的平衡点。若对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使得 \(0<x(0)-x^*<\delta\) 时，对所有 \(n\ge0\) 有 \(\lvert x(n)-x^*\rvert<\varepsilon\)，则称 \(x^*\) 从右侧半稳定。左侧半稳定类似定义。若此外还存在 \(\eta>0\)，使 \(0<x(0)-x^*<\eta\)（左侧取 \(0<x^*-x(0)<\eta\)）时都有 \(x(n)\to x^*\)，则相应地称 \(x^*\) 从右侧（或左侧）半渐近稳定。
+
+ 设 \(f'(x^*)=1\) 且 \(f''(x^*)\ne0\)。证明：
+ \begin{enumerate}[label=(\roman*)]
+  \item \(f''(x^*)<0\) 时，\(x^*\) 从右侧半渐近稳定。
+  \item \(f''(x^*)>0\) 时，\(x^*\) 从左侧半渐近稳定。
+ \end{enumerate}
+ \item 判定平衡点 \(x^*=0\) 从哪一侧半渐近稳定。
+ \begin{enumerate}[label=(\alph*)]
+  \item \(x(n+1)=x(n)^3+x(n)^2+x(n)\)。
+  \item \(x(n+1)=x(n)^3-x(n)^2+x(n)\)。
+ \end{enumerate}
+\end{enumerate}
+\FloatBarrier
+% ===== END chapters/01-introduction.tex =====
+
+% ===== BEGIN chapters/01-periodic-and-logistic.tex =====
+\section{周期点与周期轨道}\label{e:periodic}
+
+周期性是动力系统研究中继平衡点之后的另一个重要概念。例如，摆的运动是周期性的。在例 1.10 中，当供给者和消费者对价格的敏感程度相等时，价格只在两个数值之间交替。
+
+\medskip\noindent\textbf{定义 1.18}\quad 设 $b$ 在 $f$ 的定义域内。
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item 若存在正整数 $k$ 使 $f^k(b)=b$，则称 $b$ 为 $f$（或式 (1.5.1)）的周期点。因此，$k$ 周期点就是 $f^k$ 的不动点，亦即差分方程
+\begin{equation*}
+  x(n+1)=g(x(n)),\qquad g=f^k
+  \tag{1.6.1}\label{e:periodic-iterate}
+\end{equation*}
+的平衡点。$b$ 的周期轨道 $O(b)=\{b,f(b),f^2(b),\ldots,f^{k-1}(b)\}$ 通常称为 $k$ 周期轨道。讨论一个周期轨道的周期时，取使 $f^k(b)=b$ 的最小正整数。
+\item 若存在正整数 $m$ 使 $f^m(b)$ 为 $k$ 周期点，则称 $b$ 为最终 $k$ 周期点。换言之，此时 $f^{m+k}(b)=f^m(b)$。
+\end{enumerate}
+
+从图上看，$k$ 周期点是 $f^k$ 的图像与对角线 $y=x$ 的交点的横坐标。图 \ref{fig:e-logistic-square-fixed} 给出 Logistic 映射 $f$ 的二次迭代图像。$f^2$ 有四个不动点，其中两个也是 $f$ 的不动点，另外两个组成一个 2 周期轨道。图 \ref{fig:e-logistic-cycle-web} 中，从 $x_0=0.3$ 出发的轨道趋于这个 2 周期轨道。图 \ref{fig:e-logistic-square-web} 表明，周期点 $x^*\approx0.445$ 作为 $f^2$ 的不动点是渐近稳定的。
+
+\noindent\textit{译注。} 原文称 $0.3$ 为最终 2 周期点。按定义 1.18(ii)，轨道必须在有限步后精确落到周期点上。图中的现象是渐近趋近。这里 $f$ 的系数与 $x_0$ 都是有理数，而这两个周期点是无理数。
+
+
+% ===== BEGIN figures/01-periodic-cycles.tex =====
+% 图 1.25–1.37：以映射及迭代公式重绘。
+\pgfmathdeclarefunction{elLogistic}{2}{\pgfmathparse{#1*#2*(1-#2)}}
+\pgfmathdeclarefunction{elLogisticA}{1}{\pgfmathparse{elLogistic(3.43,#1)}}
+\pgfmathdeclarefunction{elLogisticB}{1}{\pgfmathparse{elLogisticA(elLogisticA(#1))}}
+\pgfmathdeclarefunction{elLogisticLow}{1}{\pgfmathparse{elLogistic(.83,#1)}}
+\pgfmathdeclarefunction{elLogisticMid}{1}{\pgfmathparse{elLogistic(2.7,#1)}}
+\pgfmathdeclarefunction{elLogisticHigh}{1}{\pgfmathparse{elLogistic(3.35,#1)}}
+\pgfmathdeclarefunction{elTent}{1}{\pgfmathparse{1-abs(2*#1-1)}}
+\pgfmathdeclarefunction{elTentB}{1}{\pgfmathparse{elTent(elTent(#1))}}
+\pgfmathdeclarefunction{elNinthRoot}{1}{\pgfmathparse{sign(#1)*abs(#1)^(1/9)}}
+
+\newcommand{\ElaydiCycleAxes}[1]{%
+ \draw[elaydi axis] (-.03,0)--(1.14,0) node[right] {\(x(n)\)};
+ \draw[elaydi axis] (0,-.03)--(0,1.12) node[above] {\(x(n+#1)\)};
+ \draw[elaydi diag] (0,0)--(1.03,1.03);
+ \draw (1,.014)--(1,-.014) node[below] {\(1\)};
+}
+\newcommand{\ElaydiCycleWebSteps}[3]{%
+ \draw[gray!80!black] (#2,0)--(#2,#2);
+ \foreach \step [remember=\nextx as \prevx (initially #2)] in {1,...,#3} {
+  \pgfmathsetmacro{\nextx}{#1(\prevx)}
+  \draw[elaydi web] (\prevx,\prevx)--(\prevx,\nextx)--(\nextx,\nextx);
+ }%
+}
+\newcommand{\ElaydiLogisticGraph}[6]{%
+ \begin{tikzpicture}[x=4.52cm,y=3.05cm,font=\scriptsize]
+  \ElaydiCycleAxes{#1}
+  \draw[elaydi map] plot[domain=0:1,samples=97] (\x,{#2(\x)});
+  \foreach \a in {#3} {
+   \fill (\a,\a) circle (1.15pt);
+  }
+  \ifnum#5>0
+   \ElaydiCycleWebSteps{#2}{#4}{#5}
+   \node[below] at (#4,0) {\(x_0\)};
+  \fi
+  #6
+ \end{tikzpicture}%
+}
+
+\begin{figure}[htbp]
+ \centering
+ \begin{minipage}[t]{.48\linewidth}\centering
+  \ElaydiLogisticGraph{2}{elLogisticB}{0,.444580,.708455,.846965}{0}{0}{}
+  \caption{\(f^2\) 的四个不动点，其中 \(f(x)=3.43x(1-x)\)。}
+  \label{fig:e-logistic-square-fixed}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.48\linewidth}\centering
+  \ElaydiLogisticGraph{1}{elLogisticA}{0,.708455}{.3}{17}{}
+  \caption{\(x_0=0.3\) 的轨道趋于 \(f\) 的 2 周期轨道。}
+  \label{fig:e-logistic-cycle-web}
+ \end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \ElaydiLogisticGraph{2}{elLogisticB}{.444580}{.35}{14}{%
+  \draw[densely dashed] (.444580,0)--(.444580,.444580);
+  \node[below right] at (.444580,0) {\(x^*\)};
+ }
+ \caption{\(x^*\approx0.445\) 作为 \(f^2\) 的不动点渐近稳定。}
+ \label{fig:e-logistic-square-web}
+\end{figure}
+
+\newcommand{\ElaydiTentCycleFigures}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{.48\linewidth}\centering
+   \begin{tikzpicture}[x=4.52cm,y=3.05cm,font=\scriptsize]
+    \ElaydiCycleAxes{2}
+    \draw[elaydi map] (0,0)--(.25,1)--(.5,0)--(.75,1)--(1,0);
+    \fill (0,0) circle (1.15pt);
+    \foreach \p/\t in {.4/{0.4},{2/3}/{2/3},.8/{0.8}} {
+      \draw[densely dashed] ({\p},0)--({\p},{\p});
+      \fill ({\p},{\p}) circle (1.15pt);
+      \node[below] at ({\p},0) {\(\t\)};
+    }
+   \end{tikzpicture}
+   \caption{\(T^2\) 的不动点。}\label{fig:e-tent-square-fixed}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.48\linewidth}\centering
+   \begin{tikzpicture}[x=4.52cm,y=3.05cm,font=\scriptsize]
+    \ElaydiCycleAxes{2}
+    \draw[elaydi map] (0,0)--(.25,1)--(.5,0)--(.75,1)--(1,0);
+    \ElaydiCycleWebSteps{elTentB}{.796}{5}
+    \fill (.8,.8) circle (1.15pt);
+    \draw[densely dashed] (.8,0)--(.8,.8);
+    \node[below] at (.8,0) {\(x^*\)};
+   \end{tikzpicture}
+   \caption{\(x^*=0.8\) 作为 \(T^2\) 的不动点不稳定。}
+   \label{fig:e-tent-square-web}
+  \end{minipage}
+ \end{figure}
+ \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=5.7cm,y=3.2cm,font=\small]
+   \ElaydiCycleAxes{3}
+   \draw[elaydi map]
+    (0,0)--(.125,1)--(.25,0)--(.375,1)--(.5,0)--(.625,1)--(.75,0)--(.875,1)--(1,0);
+   \foreach \p in {0,2/9,2/7,4/9,4/7,2/3,6/7,8/9} {
+    \fill ({\p},{\p}) circle (1.15pt);
+   }
+  \end{tikzpicture}
+  \caption{\(T^3\) 的不动点。}\label{fig:e-tent-cube-fixed}
+ \end{figure}%
+}
+
+\newcommand{\ElaydiLogisticFixedFigures}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{.48\linewidth}\centering
+   \ElaydiLogisticGraph{1}{elLogisticLow}{0}{.88}{7}{}
+   \caption{\(0<\mu<1\) 时 \(0\) 渐近稳定。}
+   \label{fig:e-logistic-zero-stable}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.48\linewidth}\centering
+   \ElaydiLogisticGraph{1}{elLogisticMid}{0,.62963}{.14}{10}{%
+    \node[below] at (.62963,0) {\(x^*\)};
+   }
+   \caption{\(\mu=2.7\) 时 \(0\) 不稳定，\(x^*\) 渐近稳定。}
+   \label{fig:e-logistic-positive-stable}
+  \end{minipage}
+ \end{figure}
+ \begin{figure}[htbp]
+  \centering
+  \ElaydiLogisticGraph{1}{elLogisticHigh}{0,.70149}{.67}{14}{%
+   \node[below right] at (.70149,0) {\(x^*\)};
+  }
+  \caption{\(\mu=3.35>3\) 时 \(x^*\) 不稳定。}
+  \label{fig:e-logistic-positive-unstable}
+ \end{figure}%
+}
+
+\newcommand{\ElaydiBifurcationFigures}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=2.22cm,y=3.75cm,font=\small]
+   \pgfmathsetmacro{\flip}{1+sqrt(6)}
+   \draw[elaydi axis] (0,0)--(4.12,0) node[right] {\(\mu\)};
+   \draw[elaydi axis] (0,0)--(0,1.12) node[above] {\(x\)};
+   \draw (0,1)--++(-.043,0) node[left] {\(1\)};
+   \draw[elaydi map] (0,0)--(1,0);
+   \draw[elaydi map] plot[domain=1:3,samples=100] (\x,{1-1/\x});
+   \draw[elaydi map,dashed] plot[domain=3:4,samples=60] (\x,{1-1/\x});
+   \foreach \sgn in {-1,1} {
+    \draw[elaydi map] plot[domain=0:{sqrt(\flip-3)},samples=85]
+      ({3+\x^2},{(4+\x^2+\sgn*\x*sqrt(4+\x^2))/(2*(3+\x^2))});
+    \draw[elaydi map,dashed] plot[domain=\flip:4,samples=75]
+      (\x,{(1+\x+\sgn*sqrt((\x-3)*(\x+1)))/(2*\x)});
+   }
+   \foreach \p/\t in {1/1,3/3,\flip/{1+\sqrt6}} {
+    \draw[gray] (\p,.014)--(\p,-.014) node[below] {\(\t\)};
+   }
+  \end{tikzpicture}
+  \caption{\(\{F_\mu\}\) 的部分分岔图。实线表示吸引分支，虚线表示已失去稳定性的分支。}
+  \label{fig:e-logistic-partial-bifurcation}
+ \end{figure}
+ \begin{figure}[htbp]
+  \centering
+  % x_0=1/2；mu=j/500 (j=0,...,2000)，保留 n=200,...,500；无平滑。
+  \begin{tikzpicture}[x=2.58cm,y=5.06cm,font=\small]
+   \node[anchor=south west,inner sep=0] at (0,0)
+    {\includegraphics[width=10.32cm,height=5.06cm]{figures/01-logistic-bifurcation.png}};
+   \draw[elaydi axis] (0,0)--(4.17,0) node[right] {\(\mu\)};
+   \draw[elaydi axis] (0,0)--(0,1.07) node[above] {\(x\)};
+   \foreach \k in {0,1,2,3,4} \draw (\k,0)--++(0,-.018) node[below] {\(\k\)};
+   \draw (0,.5)--++(-.035,0) node[left] {\(0.5\)};
+   \draw (0,1)--++(-.035,0) node[left] {\(1\)};
+  \end{tikzpicture}
+  \caption{\(F_\mu\) 的分岔图。}\label{fig:e-logistic-bifurcation}
+ \end{figure}%
+}
+
+\newcommand{\ElaydiPiecewiseBasinFigure}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1.09cm,y=.77cm,font=\small]
+   \draw[elaydi axis] (-2.35,0)--(4.55,0) node[right] {\(x\)};
+   \draw[elaydi axis] (0,-.36)--(0,4.6) node[above] {\(g(x)\)};
+   \draw[elaydi diag] (0,0)--(4.16,4.16) node[right] {\(y=x\)};
+   \draw[elaydi map] plot[domain=-2:1,samples=75] (\x,{\x*\x});
+   \draw[elaydi map] plot[domain=1:4,samples=75] (\x,{3*sqrt(\x)-2});
+   \foreach \p in {-2,-1,1,4} {
+    \draw (\p,-.05)--(\p,.05) node[below=3pt] {\(\p\)};
+   }
+   \foreach \p in {0,1,4} {\fill (\p,\p) circle (1.3pt);}
+   \draw[blue!65!black,densely dashed] (-1,0)--(-1,1) (1,0)--(1,1) (4,0)--(4,4);
+  \end{tikzpicture}
+  \caption{\(W^s(0)=(-1,1)\)，\(W^s(4)=[-2,-1)\cup(1,4]\)，\(B(4)=(1,4]\)。}
+  \label{fig:e-basin-piecewise}
+ \end{figure}%
+}
+
+\newcommand{\ElaydiCubeRootBasinFigure}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=2.29cm,y=1.85cm,font=\small]
+   \draw[elaydi axis] (-1.38,0)--(1.45,0) node[right] {\(x(n)\)};
+   \draw[elaydi axis] (0,-1.32)--(0,1.46) node[above] {\(x(n+2)\)};
+   \draw[elaydi diag] (-1.28,-1.28)--(1.28,1.28);
+   \draw[elaydi map] plot[domain=-1.031:1.031,samples=135] ({\x^9},\x);
+   \ElaydiCycleWebSteps{elNinthRoot}{-.43}{5}
+   \ElaydiCycleWebSteps{elNinthRoot}{.43}{5}
+   \foreach \p in {-1,0,1} {\fill (\p,\p) circle (1.2pt);}
+   \foreach \p in {-1,1} \draw[densely dashed] (\p,\p)--(\p,0) node[below] {\(\p\)};
+  \end{tikzpicture}
+  \caption{\(f^2(x)=x^{1/9}\) 的阶梯图，原映射为 \(f(x)=-x^{1/3}\)。}
+  \label{fig:e-basin-cube-root}
+ \end{figure}%
+}
+% ===== END figures/01-periodic-cycles.tex =====
+
+
+还应注意，若式 (1.3.7) 中 $A=-1$，则 $f^2(p_0)=-(-p_0+B)+B=p_0$。因此，每一点都是 $f^2$ 的不动点（见图 1.10）。若某商品最初的单位价格为 $p_0$，价格便在 $p_0$ 与 $B-p_0$ 之间交替。两值相等时价格恒定。
+
+\medskip\noindent\textbf{例 1.19}\quad 再看帐篷映射所生成的差分方程，其中
+\[
+ T(x)=
+ \begin{cases}
+  2x,&0\le x\le\tfrac12,\\
+  2(1-x),&\tfrac12<x\le1.
+ \end{cases}
+\]
+它也可写作 $T(x)=1-2|x-\tfrac12|$。2 周期点需要从 $T^2$ 的不动点中寻找。直接计算得到
+\[
+ T^2(x)=
+ \begin{cases}
+  4x,& 0\le x<\tfrac14,\\
+  2(1-2x),&\tfrac14\le x<\tfrac12,\\
+  4(x-\tfrac12),&\tfrac12\le x<\tfrac34,\\
+  4(1-x),&\tfrac34\le x\le1.
+ \end{cases}
+\]
+它有四个不动点 $0,0.4,\tfrac23,0.8$（图 \ref{fig:e-tent-square-fixed}）。其中 $0$ 和 $\tfrac23$ 是 $T$ 的不动点，因此 $\{0.4,0.8\}$ 是 $T$ 唯一的 2 周期轨道。从图 \ref{fig:e-tent-square-web} 可以看出，$x^*=0.8$ 作为 $T^2$ 的不动点是不稳定的。
+
+图 \ref{fig:e-tent-cube-fixed} 给出 $T^3$ 的图像。直接计算可验证 $\{\tfrac27,\tfrac47,\tfrac67\}$ 是一个 3 周期轨道，因为
+\[
+ T(\tfrac27)=\tfrac47,\qquad T(\tfrac47)=\tfrac67,\qquad T(\tfrac67)=\tfrac27.
+\]
+借助计算机或计算器绘制阶梯图，可以考察 $T$ 的各阶迭代。帐篷映射具有每种正整数周期的周期点。对区间上的连续自映射，这是存在 3 周期轨道时共有的现象。Li 和 Yorke 在论文《周期三蕴含混沌》[92] 中给出了这一结果。
+
+\ElaydiTentCycleFigures
+\FloatBarrier
+
+下面考察周期点的稳定性。
+
+\medskip\noindent\textbf{定义 1.20}\quad 设 $b$ 为 $f$ 的 $k$ 周期点。
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item 若 $b$ 是 $f^k$ 的稳定不动点，则称 $b$ 稳定。
+\item 若 $b$ 是 $f^k$ 的渐近稳定不动点，则称 $b$ 渐近稳定。
+\item 若 $b$ 是 $f^k$ 的不稳定不动点，则称 $b$ 不稳定。
+\end{enumerate}
+对这里考虑的连续映射，若 $b$ 具有某种稳定性，则其周期轨道
+\[
+ \{x(0)=b,\ x(1)=f(b),\ x(2)=f^2(b),\ldots,\ x(k-1)=f^{k-1}(b)\}
+\]
+上的每一点也具有同样的稳定性。因此，可以直接讨论整个 $k$ 周期轨道的稳定性。由于 $0.8$ 作为 $T^2$ 的不动点不稳定，图 \ref{fig:e-tent-square-web} 中帐篷映射的 2 周期轨道是不稳定的。图 \ref{fig:e-logistic-square-web} 中 Logistic 映射的 2 周期轨道则是渐近稳定的。
+
+研究式 (1.1.1) 的 $k$ 周期点 $b$ 的稳定性，归结为研究 $b$ 作为式 \eqref{e:periodic-iterate} 的平衡点的稳定性。因此，可把上一节的定理应用于 $f^k$。例如，定理 1.13 可改写如下。
+
+\medskip\noindent\textbf{定理 1.21}\quad 设 $O(b)=\{b=x(0),x(1),\ldots,x(k-1)\}$ 是连续可微函数 $f$ 的一个 $k$ 周期轨道。
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item 若 $\left|\prod_{j=0}^{k-1} f'(x(j))\right|<1$，则 $O(b)$ 渐近稳定。
+\item 若 $\left|\prod_{j=0}^{k-1} f'(x(j))\right|>1$，则 $O(b)$ 不稳定。
+\end{enumerate}
+
+\noindent\textbf{证明}\quad 由链式法则，对任一轨道点 $x(r)$ 有
+\[
+ (f^k)'(x(r))=\prod_{j=0}^{k-1} f'(x(j)).
+\]
+见本节习题第 12 题。将定理 1.13 应用于式 \eqref{e:periodic-iterate} 即得。 \hfill$\square$
+
+\medskip\noindent\textbf{例 1.22}\quad 考虑在区间 $[-2,2]$ 上定义的映射 $Q(x)=x^2-0.85$。求其 2 周期轨道并判定稳定性。
+
+\noindent\textbf{解}\quad $Q^2(x)=(x^2-0.85)^2-0.85$。考虑
+\begin{equation*}
+ Q^2(x)=x,\qquad\text{即}\qquad x^4-1.7x^2-x-0.1275=0.
+ \tag{1.6.2}\label{e:q-cycle-quartic}
+\end{equation*}
+此方程有四个根，其中两个是 $Q$ 的不动点，也就是方程
+\begin{equation*}
+ x^2-x-0.85=0
+ \tag{1.6.3}\label{e:q-cycle-fixed}
+\end{equation*}
+的根。将式 \eqref{e:q-cycle-quartic} 的四次多项式除以式 \eqref{e:q-cycle-fixed} 左边的多项式，剔除这两个根，得到
+\begin{equation*}
+ x^2+x+0.15=0.
+ \tag{1.6.4}\label{e:q-cycle-quadratic}
+\end{equation*}
+所以两个 2 周期点为
+\[
+ a=\frac{-1+\sqrt{0.4}}2,\qquad b=\frac{-1-\sqrt{0.4}}2.
+\]
+因 $|Q'(a)Q'(b)|=|(-1+\sqrt{0.4})(-1-\sqrt{0.4})|=0.6<1$，由定理 1.21(i)，2 周期轨道 $\{a,b\}$ 渐近稳定。
+
+\subsection*{第 1.6 节习题}
+\addcontentsline{toc}{subsection}{第 1.6 节习题}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item 设差分方程 $x(n+1)=f(x(n))$ 有 2 周期轨道 $\{a,b\}$。证明，当 $|f'(a)f'(b)|<1$ 时它是渐近稳定的，当 $|f'(a)f'(b)|>1$ 时它是不稳定的。
+\item 设 $T$ 是例 1.17 中的帐篷映射。证明 $\{\tfrac29,\tfrac49,\tfrac89\}$ 是 $T$ 的不稳定 3 周期轨道。
+\item 设 $f(x)=-\tfrac12x^2-x+\tfrac12$。证明 $1$ 是 $f$ 的渐近稳定 2 周期点。
+\end{enumerate}
+
+第 4 至 6 题求 2 周期轨道并判定其稳定性。
+\begin{enumerate}[label=\arabic*.,leftmargin=*,start=4]
+\item $x(n+1)=3.5x(n)[1-x(n)]$。
+\item $x(n+1)=1-x(n)^2$。
+\item $x(n+1)=5-6/x(n)$。
+\item 设 $f(x)=ax^3-bx+1$，其中 $a,b\in\mathbb R$。求使 $\{0,1\}$ 成为吸引 2 周期轨道的 $a,b$。
+\end{enumerate}
+
+定义 Baker 映射 $B:[0,1]\to[0,1]$ 如下。第 8 至 10 题均使用此映射。
+\[
+ B(x)=
+ \begin{cases}
+  2x,&0\le x\le\tfrac12,\\
+  2x-1,&\tfrac12<x\le1.
+ \end{cases}
+\]
+\begin{enumerate}[label=\arabic*.,leftmargin=*,start=8]
+\refstepcounter{enumi}
+\item[*8.] （较难）绘制 $B$ 的图像，再求 $B$ 的 $n$ 周期点的个数。
+\item 绘制 $B^2$ 的图像，再求 $B$ 的 2 周期轨道。
+\item （较难）证明若 $m$ 为奇正整数，则 $x=k/m$ 是周期点，其中 $k=1,2,\ldots,m-1$。
+\item 考虑二次映射 $Q(x)=ax^2+bx+c$，$a\ne0$。
+ \begin{enumerate}[label=(\alph*)]
+ \item 设 $\{d,e\}$ 是一个 2 周期轨道，且 $Q'(d)Q'(e)=-1$。证明该轨道渐近稳定。
+ \item 若 $\{d,e\}$ 是一个 2 周期轨道，且 $Q'(d)Q'(e)=1$，可以对它的稳定性作出什么判断？
+ \end{enumerate}
+\item （推广第 1 题。）设 $\{x(0),x(1),\ldots,x(k-1)\}$ 是式 (1.2.1) 的 $k$ 周期轨道。证明，当 $\left|\prod_{j=0}^{k-1} f'(x(j))\right|<1$ 时它是渐近稳定的，当 $\left|\prod_{j=0}^{k-1} f'(x(j))\right|>1$ 时它是不稳定的。
+\item 举出一个既有不动点又有 2 周期轨道的递减函数。
+\item 回答下列问题。
+ \begin{enumerate}[label=(\roman*)]
+ \item 递减映射能否有 $k>1$ 的 $k$ 周期轨道？
+ \item 递增映射能否有 $k>1$ 的 $k$ 周期轨道？
+ \end{enumerate}
+\end{enumerate}
+
+\medskip\noindent\textbf{Carvalho 引理}\quad Carvalho 在文献 [18] 中给出了一种寻找给定函数的周期点的方法。该方法以如下引理为基础。
+
+\medskip\noindent\textbf{引理 1.23}\quad 设 $k$ 为正整数，且 $x(n)$ 为 $k$ 周期序列。
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item 若 $k>1$ 为奇数，且 $m=(k-1)/2$，则对所有 $n\ge1$，
+ \[
+ x(n)=c_0+\sum_{j=1}^{m}
+ \left(c_j\cos\frac{2jn\pi}{k}+d_j\sin\frac{2jn\pi}{k}\right).
+ \]
+\item 若 $k$ 为偶数，且 $k=2m$，则对所有 $n\ge1$，
+ \[
+ x(n)=c_0+(-1)^nc_m+\sum_{j=1}^{m-1}
+ \left(c_j\cos\frac{2jn\pi}{k}+d_j\sin\frac{2jn\pi}{k}\right).
+ \]
+\end{enumerate}
+
+\medskip\noindent\textbf{例 1.24 [23]}\quad 考虑方程
+\begin{equation*}
+ x(n+1)=x(n)\exp(r(1-x(n))).
+ \tag{1.6.5}\label{e:ricker}
+\end{equation*}
+该方程描述一种种群。在低密度时，种群近似按指数增长，在高密度时则倾向于减少。可将 $\lambda=\exp(r(1-x(n)))$ 看作依赖于密度的种群繁殖率。对于高密度时受流行病调节的单一物种种群，这是一个合理的模型。
+
+该方程的非零不动点为 $x^*=1$，且 $f'(1)=1-r$。因此，当 $0<r\le2$ 时，$x^*=1$ 渐近稳定（请验证 $r=2$ 的情形）。当 $r$ 增至 $2$ 并越过该值时，$x^*=1$ 失去稳定性，并产生一个渐近稳定的 2 周期轨道。由 Carvalho 引理，2 周期解可写成 $x(n)=a+(-1)^n b$。代入式 \eqref{e:ricker}，得
+\[
+ a-(-1)^n b=(a+(-1)^n b)\exp\bigl(r(1-a-(-1)^n b)\bigr).
+\]
+将 $n$ 换成 $n+1$，得
+\[
+ a+(-1)^n b=(a-(-1)^n b)\exp\bigl(r(1-a+(-1)^n b)\bigr).
+\]
+两式相乘，得到
+\[
+ a^2-b^2=(a^2-b^2)\exp(2r(1-a)).
+\]
+若 $a^2=b^2$，轨道中有一项为零，由递推式可知整个周期轨道恒为零。否则 $a=1$。故 2 周期解形如 $x(n)=1+(-1)^n b$。再次代入式 \eqref{e:ricker}，得到
+\[
+ 1-(-1)^n b=(1+(-1)^n b)\exp\bigl((-1)^{n+1}rb\bigr).
+\]
+令 $y=(-1)^{n+1}b$，则对真正的 2 周期轨道有
+\[
+ 1+y=(1-y)e^{ry},\qquad
+ r=\frac1y\ln\left(\frac{1+y}{1-y}\right)=g(y),\qquad 0<|y|<1.
+\]
+连续延拓后的 $g$ 在 $y=0$ 处取最小值 $g(0)=2$。于是 $r<2$ 时，$g(y)=r$ 无解，也就没有 2 周期轨道。每一 $r>2$ 则确定两个值 $\pm y_r$，从而给出相应的交替项 $(-1)^n b$。进一步分析表明，该映射也会出现与 Logistic 映射相似的分岔。
+
+\subsection*{第 1.6 节习题（续）}
+\addcontentsline{toc}{subsection}{第 1.6 节习题（续）}
+
+第 15 至 20 题使用 Carvalho 引理（引理 1.23）。
+\begin{enumerate}[label=\arabic*.,leftmargin=*,start=15]
+\item 考虑 Ricker 方程 $x(n+1)=x(n)\exp(r(1-x(n)))$。求 $r>2$ 时的 2 周期解。
+\item 某物种的种群由差分方程 $x(n+1)=\mu x(n)e^{-x(n)}$ 描述，其中 $x(n)\ge0$，$\mu>0$。求该方程存在 2 周期轨道的 $\mu$ 的范围。
+\item 用 Carvalho 引理求使映射 $Q_c(x)=x^2+c$（$c\in[-2,0]$）具有 3 周期轨道的 $c$ 的值，并判定轨道的稳定性。
+\refstepcounter{enumi}
+\item[18*.] （学期项目）求使 Logistic 方程 $x(n+1)=\mu x(n)[1-x(n)]$ 具有 3 周期解的 $\mu$ 的值。
+\item 用 Carvalho 引理求使 Logistic 方程 $x(n+1)=\mu x(n)[1-x(n)]$ 具有 2 周期解的 $\mu$ 的值。
+\item 求方程 $x(n+1)=ax(n)$（$a\ne1$）的 3 周期解。
+\end{enumerate}
+
+\section{Logistic 方程与分岔}\label{e:logistic-bifurcations}
+
+回到本章的主要例子，即 Logistic 差分方程
+\begin{equation*}
+ x(n+1)=\mu x(n)[1-x(n)].
+ \tag{1.7.1}\label{e:logistic-equation}
+\end{equation*}
+它由下列函数的迭代得到：
+\begin{equation*}
+ F_\mu(x)=\mu x(1-x),\qquad x\in[0,1],\quad \mu>0.
+ \tag{1.7.2}\label{e:logistic-map}
+\end{equation*}
+
+\subsection{平衡点}
+
+式 \eqref{e:logistic-equation} 的平衡点即 $F_\mu$ 的不动点，由 $F_\mu(x^*)=x^*$ 得到 $0$ 与 $x^*=(\mu-1)/\mu$。下面分别讨论这两个平衡点的稳定性。
+
+\medskip\noindent\textbf{（a）平衡点 $0$。}
+见图 \ref{fig:e-logistic-zero-stable}、\ref{fig:e-logistic-positive-stable}。由于 $F_\mu'(0)=\mu$，由定理 1.13 和 1.15 可得：
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item 当 $0<\mu<1$ 时，$0$ 是渐近稳定不动点。
+\item 当 $\mu>1$ 时，$0$ 是不稳定不动点。
+\end{enumerate}
+$\mu=1$ 的情形需另行考察，因为 $F_1'(0)=1$，且 $F_1''(0)=-2\ne0$。若容许 $0$ 附近的正、负初值，定理 1.15 给出不稳定性。但这里 $F_\mu$ 的定义域为 $[0,1]$，只考虑非负初值。习题 1.5 第 16 题告诉我们，$0$ 从右侧半渐近稳定，即 $0$ 相对于定义域 $[0,1]$ 是渐近稳定的。
+
+\medskip\noindent\textbf{（b）平衡点 $x^*=(\mu-1)/\mu$，$\mu\ne1$。}
+见图 \ref{fig:e-logistic-positive-stable}、\ref{fig:e-logistic-positive-unstable}。要使 $x^*\in(0,1]$，必须有 $\mu>1$。由于 $F_\mu'(x^*)=2-\mu$，由定理 1.13 与 1.16 得：
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item 当 $1<\mu\le3$ 时，$x^*$ 是渐近稳定不动点。
+\item 当 $\mu>3$ 时，$x^*$ 是不稳定不动点。
+\end{enumerate}
+
+\ElaydiLogisticFixedFigures
+\FloatBarrier
+
+\subsection{2 周期轨道}
+
+为求 2 周期轨道，解 $F_\mu^2(x)=x$，也可以联立
+$x_2=\mu x_1(1-x_1)$ 与 $x_1=\mu x_2(1-x_2)$。前一个方程写为
+\begin{equation*}
+ \mu^2x(1-x)[1-\mu x(1-x)]-x=0.
+ \tag{1.7.3}\label{e:logistic-square}
+\end{equation*}
+除去对应于平衡点 $0$ 和 $x^*$ 的因子 $x(x-(\mu-1)/\mu)$ 后，得到二次方程
+\[
+ \mu^2x^2-\mu(\mu+1)x+\mu+1=0.
+\]
+解得 2 周期轨道
+\begin{equation*}
+\begin{aligned}
+ x(0)&=\frac{1+\mu-\sqrt{(\mu-3)(\mu+1)}}{2\mu},\\
+ x(1)&=\frac{1+\mu+\sqrt{(\mu-3)(\mu+1)}}{2\mu}.
+\end{aligned}
+\tag{1.7.4}\label{e:logistic-cycle}
+\end{equation*}
+因此 $0<\mu\le3$ 时没有最小周期为 2 的点，而 $\mu>3$ 时存在一个 2 周期轨道。为便于引用，记 $\mu_0=3$。
+
+\subsubsection*{1.7.2.1\quad $\mu>3$ 时 2 周期轨道的稳定性}
+
+由定理 1.21，若 $|F_\mu'(x(0))F_\mu'(x(1))|<1$，即
+\begin{equation*}
+ -1<\mu^2(1-2x(0))(1-2x(1))<1,
+ \tag{1.7.5}\label{e:logistic-cycle-stability}
+\end{equation*}
+则这个 2 周期轨道渐近稳定。将式 \eqref{e:logistic-cycle} 的 $x(0)$ 与 $x(1)$ 代入，得
+\[
+ 3<\mu<1+\sqrt6\approx3.44949.
+\]
+因此，2 周期轨道在这个区间内具有吸引性。
+
+当 $\mu=1+\sqrt6$ 时又如何？这时
+\begin{equation*}
+ (F_\mu^2)'(x(0))=F_\mu'(x(0))F_\mu'(x(1))=-1.
+ \tag{1.7.6}\label{e:logistic-flip}
+\end{equation*}
+请在本节习题第 7 题核实。根据定理 1.16(i)，此时的 2 周期轨道仍有吸引性。记 $\mu_1=1+\sqrt6$。当 $\mu>\mu_1$ 时，该 2 周期轨道变得不稳定。
+
+\subsection{4 周期轨道}
+
+求 4 周期轨道须解 $F_\mu^4(x)=x$。手算已相当繁重，适合借助计算机。$\mu$ 越过 $1+\sqrt6$ 时出现一个 4 周期轨道，在 $1+\sqrt6<\mu<3.544090\ldots$ 时该轨道具有吸引性。当 $\mu>\mu_2=3.544090\ldots$ 时，这个 4 周期轨道变得不稳定。
+
+在 $\mu_2$ 处，4 周期轨道倍周期分岔为 8 周期轨道，后者在接下来的一段参数区间内具有吸引性，直至下一次倍周期分岔 $\mu_3$。这一过程不断继续，形成参数序列 $\{\mu_n\}_{n=0}^\infty$。当 $\mu$ 越过 $\mu_n$（$n\ge1$）时，原来的 $2^n$ 周期轨道失去稳定性，并产生一个 $2^{n+1}$ 周期轨道。在 $\mu_0=3$ 处则由不动点产生 2 周期轨道。见图 \ref{fig:e-logistic-partial-bifurcation}、\ref{fig:e-logistic-bifurcation}。
+
+\noindent\textit{译注。} 原文给 8 周期吸引轨道的区间误排为 $\mu_3<\mu\le\mu_4$，分岔时的周期指数也向前错移一位。这里与表 \ref{tab:e-feigenbaum} 和 $\mu_0,\mu_1$ 的定义统一。
+
+\ElaydiBifurcationFigures
+
+\begin{table}[htbp]
+ \centering
+ \caption{Feigenbaum 表。}\label{tab:e-feigenbaum}
+ \begin{tabular}{@{}rlll@{}}
+  \toprule
+  $n$ & $\mu_n$ & $\mu_n-\mu_{n-1}$ & $\dfrac{\mu_{n-1}-\mu_{n-2}}{\mu_n-\mu_{n-1}}$\\
+  \midrule
+  0 & $3$ & — & —\\
+  1 & $3.449489\ldots$ & $0.449489\ldots$ & —\\
+  2 & $3.544090\ldots$ & $0.094601\ldots$ & $4.751446\ldots$\\
+  3 & $3.564407\ldots$ & $0.020317\ldots$ & $4.656251\ldots$\\
+  4 & $3.568759\ldots$ & $0.004352\ldots$ & $4.668242\ldots$\\
+  5 & $3.569691\ldots$ & $0.000932\ldots$ & $4.668739\ldots$\\
+  6 & $3.569891\ldots$ & $0.000199\ldots$ & $4.669132\ldots$\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+\FloatBarrier
+
+\noindent\textit{译注。} 表中 $\mu_1=1+\sqrt6$ 原印为 $3.449499\ldots$。本表按周期乘子等于 $-1$ 的条件重新计算 $\mu_n$、相邻差值及比值。比值与同一行的已知参数对齐。
+
+从表 \ref{tab:e-feigenbaum} 可观察到：
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item 序列 $\{\mu_n\}$ 似乎收敛到 $\mu_\infty\approx3.57$。
+\item 比值 $(\mu_n-\mu_{n-1})/(\mu_{n+1}-\mu_n)$ 似乎趋于 $\delta=4.6692016\ldots$。这个数以发现者、物理学家 Mitchell Feigenbaum [56] 的名字命名。Feigenbaum 发现，对一类不同形式的映射族 $f_\mu$，$\delta$ 具有普适性。$\mu_\infty$ 则随映射族而变。
+\end{enumerate}
+
+\medskip\noindent\textbf{定理 1.25（Feigenbaum [56]，1978）}\quad 对 $F_\mu$ 这类具有二次临界点并发生上述倍周期级联的充分光滑区间自映射族，极限比值 $\delta=4.6692016\ldots$ 在相应的普适类中与具体映射族无关。
+
+\subsection{分岔图}
+
+横轴表示 $\mu$，纵轴表示高阶迭代值 $F_\mu^n(x)$。固定初值 $x_0$，分岔图显示 $F_\mu^n(x_0)$ 的长期行为。图 \ref{fig:e-logistic-bifurcation} 取 $x_0=\tfrac12$，在 $\mu\in[0,4]$ 上按步长 $1/500$ 取样，绘出所有 $200\le n\le500$ 的点 $(\mu,F_\mu^n(\tfrac12))$。
+
+当 $\mu>\mu_\infty$ 时会发生什么？从图 \ref{fig:e-logistic-bifurcation} 可见，在 $\mu_\infty<\mu\le4$ 中有许多小窗口，其中的吸引集是渐近稳定周期轨道。最大的窗口约从 $\mu=3.828427\ldots$ 开始，其中有一个吸引 3 周期轨道。其实，各正整数 $k$ 对应的吸引 $k$ 周期轨道都可出现，只是窗口太小，通常需要放大才能看到。与 $\mu<\mu_\infty$ 时的情形类似，这些 $k$ 周期轨道会失去稳定性，并通过倍周期分岔产生吸引的 $2^n k$ 周期轨道。窗口之外的图像呈现混沌的样貌。
+
+\medskip\noindent\textbf{注}\quad 对 Logistic 映射 $F_\mu$ 的分析可以推广到二次映射 $Q(x)=ax^2+bx+c$。对于适当配对的参数，$Q$ 与 $F_\mu$ 的迭代可以通过坐标变换互相对应，因而具有相同类型的定性行为。本节习题第 11 题要求验证，差分方程
+\begin{equation*}
+ y(n+1)=y(n)^2+c
+ \tag{1.7.7}\label{e:quadratic-family}
+\end{equation*}
+可以变换为
+\begin{equation*}
+ x(n+1)=\mu x(n)[1-x(n)]
+ \tag{1.7.8}\label{e:logistic-conjugate}
+\end{equation*}
+只须令
+\begin{equation*}
+ y(n)=-\mu x(n)+\frac\mu2,\qquad c=\frac\mu2-\frac{\mu^2}4.
+ \tag{1.7.9}\label{e:quadratic-conjugacy}
+\end{equation*}
+$\mu=2,3,4$ 分别对应 $c=0,-\tfrac34,-2$。在这些配对的参数处，式 \eqref{e:quadratic-family} 与 \eqref{e:logistic-conjugate} 的迭代行为相同。
+
+围绕差分方程
+\begin{equation*}
+ x(n+1)=f(x(n))
+ \tag{1.7.10}\label{e:cycle-questions}
+\end{equation*}
+的周期轨道，还有许多问题有待解答。
+
+\medskip\noindent\textbf{问题 A}\quad 是否所有初值都趋于某个渐近稳定的周期轨道？答案是否定的。例如，在式 \eqref{e:cycle-questions} 中取 $f(x)=1-2x^2$，就没有渐近稳定的周期轨道。你能验证吗？要证明不存在周期吸引子，还需要引入一些工具。
+
+\medskip\noindent\textbf{问题 B}\quad 如果式 \eqref{e:cycle-questions} 有周期吸引子，有多少点趋于它？解答这一问题同样需要更多工具。
+
+\medskip\noindent\textbf{问题 C}\quad 式 \eqref{e:cycle-questions} 能否有几个不同的周期吸引子？这一问题引出 Li–Yorke 的著名结果“周期三蕴含混沌”[92]。为了阐明这一结果和更广泛的结果，需要引入 $f$ 的 Schwarzian 导数。第 6 章会回到这些问题。
+
+\subsection*{第 1.7 节习题}
+\addcontentsline{toc}{subsection}{第 1.7 节习题}
+
+除另有说明外，下列各题均指 Logistic 差分方程 \eqref{e:logistic-equation}。
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item 对 $k=1,2,3,\ldots$，利用 $F_4^k$ 在 $[0,1]$ 上的阶梯图证明，$F_4$ 至少有 $2^k$ 个 $k$ 周期点（包括最小周期整除 $k$ 的点）。
+\item 求 $x(n+1)=4x(n)[1-x(n)]$ 的精确解。
+\item 设 $x^*=(\mu-1)/\mu$ 为式 \eqref{e:logistic-equation} 的平衡点。证明 $1<\mu\le3$ 时 $x^*$ 是吸引不动点，$\mu>3$ 时 $x^*$ 是排斥不动点。
+\item 证明若 $0<x<1$，则 $\lim_{n\to\infty}F_2^n(x)=\tfrac12$。
+\item 设 $1<\mu\le2$，$x^*=(\mu-1)/\mu$。证明若 $x^*<x<\tfrac12$，则 $\lim_{n\to\infty}F_\mu^n(x)=x^*$。
+\item 证明 $3<\mu<1+\sqrt6$ 时，式 \eqref{e:logistic-cycle} 给出的 2 周期轨道具有吸引性。
+\item 验证公式 \eqref{e:logistic-flip}。再证明 $\mu=1+\sqrt6$ 时，式 \eqref{e:logistic-cycle} 给出的 2 周期轨道仍具有吸引性。
+\item 用计算器或计算机验证 $\mu_2\approx3.54$。
+\refstepcounter{enumi}
+\item[*9.] （项目）证明映射 $H_\mu(x)=\sin(\mu x)$ 给出相同的 Feigenbaum 常数 $\delta$。
+\item 证明若 $|\mu-\mu_1|<\varepsilon$，则对所有 $x\in[0,1]$，都有 $|F_\mu(x)-F_{\mu_1}(x)|<\varepsilon$。
+\item 证明取 $c=\mu/2-\mu^2/4$ 后，式 \eqref{e:quadratic-family} 可以变换为 Logistic 方程 \eqref{e:logistic-conjugate}。
+\item 对于式 \eqref{e:quadratic-family}：
+ \begin{enumerate}[label=(\alph*)]
+ \item 求平衡点 $y_1^*,y_2^*$。
+ \item 求 $y_1^*$ 为吸引或不稳定不动点所对应的 $c$ 的范围。
+ \item 求 $y_2^*$ 为吸引或不稳定不动点所对应的 $c$ 的范围。
+ \end{enumerate}
+\item 求式 \eqref{e:quadratic-family} 的首次倍周期分岔参数 $c_0$，并判明它发生在 $c$ 向哪个方向穿过 $c_0$ 时。用式 \eqref{e:quadratic-conjugacy} 检验答案。\footnote{原书指定 $c>c_0$，但在首次倍周期分岔附近，$c=\mu/2-\mu^2/4$ 随 $\mu$ 增大而减小。}
+\refstepcounter{enumi}
+\item[*14.] （项目）用计算器或计算机为式 \eqref{e:quadratic-family} 绘制类似于图 \ref{fig:e-logistic-partial-bifurcation}、\ref{fig:e-logistic-bifurcation} 的分岔图。\footnote{原书误引式 \eqref{e:logistic-flip}，此处按相邻题目改指二次映射。}
+\refstepcounter{enumi}
+\item[*15.] （项目）为 $[-1,1]$ 上的二次映射 $Q_\lambda(x)=1-\lambda x^2$ 绘制分岔图，其中 $\lambda\in(0,2]$。
+\end{enumerate}
+
+第 16 至 19 题判定差分方程不动点的稳定性。
+\begin{enumerate}[label=\arabic*.,leftmargin=*,start=16]
+\item $x(n+1)=x(n)+\tfrac1\pi\sin(2\pi x(n))$。
+\item $x(n+1)=0.5\sin(\pi x(n))$。
+\item $x(n+1)=2x(n)\exp(-x(n))$。
+\item 某鸟类种群由差分方程
+ \[
+ x(n+1)=
+ \begin{cases}
+  3.2x(n),&0\le x(n)\le1,\\
+  0.5x(n),&x(n)>1
+ \end{cases}
+ \]
+ 描述，其中 $x(n)$ 为第 $n$ 年的鸟数。求平衡点并判定其稳定性。
+\end{enumerate}
+\FloatBarrier
+
+\section{吸引盆与全局稳定性（选读）}\label{e:basins}
+
+通常把渐近稳定的不动点或周期轨道称为\textbf{吸引子}，因为其附近的点都趋于它。被吸引子 $M$ 吸引的最大集合称为 $M$ 的\textbf{吸引盆}。下面的分析也适用于任意周期的轨道。
+
+\medskip\noindent\textbf{定义 1.26}\quad 设 $x^*$ 是映射 $f$ 的不动点。$x^*$ 的吸引盆（或稳定集）定义为
+\[
+ W^s(x^*)=\{x:\lim_{n\to\infty}f^n(x)=x^*\}.
+\]
+换言之，$W^s(x^*)$ 由前向迭代渐近趋于 $x^*$ 的所有点组成。
+
+若 $x^*$ 是吸引不动点，则 $W^s(x^*)$ 含有 $x^*$ 的一个邻域。其中含 $x^*$ 的最大区间称为\textbf{直接吸引盆}，记作 $B^s(x^*)$，下文简记为 $B(x^*)$。
+
+\medskip\noindent\textbf{例 1.27}\quad 映射 $f(x)=x^2$ 有一个吸引不动点 $x^*=0$，吸引盆为 $W^s(0)=(-1,1)$。$1$ 是不稳定不动点，$-1$ 是最终不动点，经过一次迭代到达 $1$。
+
+\medskip\noindent\textbf{例 1.28}\quad 修改映射 $f$，考虑 $g:[-2,4]\to[-2,4]$，
+\[
+ g(x)=
+ \begin{cases}
+  x^2,&-2\le x\le1,\\
+  3\sqrt{x}-2,&1<x\le4.
+ \end{cases}
+\]
+映射 $g$ 有三个不动点 $x_1^*=0,x_2^*=1,x_3^*=4$。$0$ 的吸引盆为 $W^s(0)=(-1,1)$，$4$ 的吸引盆为 $W^s(4)=[-2,-1)\cup(1,4]$。直接吸引盆分别为 $B(0)=W^s(0)=(-1,1)$ 和 $B(4)=(1,4]$，见图 \ref{fig:e-basin-piecewise}。
+
+\ElaydiPiecewiseBasinFigure
+
+\medskip\noindent\textbf{注}\quad 上例中，两个不动点 $x_1^*=0$ 和 $x_3^*=4$ 的吸引盆不相交。这是由序列极限的唯一性决定的。若 $\lim_{n\to\infty}f^n(x)=L_1$ 且 $\lim_{n\to\infty}f^n(x)=L_2$，必有 $L_1=L_2$。
+
+求一个不动点的吸引盆通常很难，给出严格证明往往更难。确定吸引盆的一种有效方法是第 4 章将介绍的 Lyapunov 函数法。本节建立吸引盆的一些基本拓扑性质。以下假定映射连续，并先定义不变性。
+
+\medskip\noindent\textbf{定义 1.29}\quad 若 $f(M)\subseteq M$，则称集合 $M$ 在映射 $f$ 下\textbf{正向不变}。换言之，对所有 $x\in M$，均有 $O(x)\subseteq M$。由于这里只考虑前向迭代，以下省去“正向”二字。
+
+显然，一个点的前向轨道是不变的。现在证明吸引不动点的吸引盆不变且为开集。
+
+\medskip\noindent\textbf{定理 1.30}\quad 设 $f:I\to I$ 连续，$I=[a,b]$，且 $x^*\in I$ 是 $f$ 的吸引不动点。
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item 直接吸引盆 $B(x^*)$ 是含 $x^*$ 的相对开区间，可能形如 $(c,d)$、$[a,c)$ 或 $(d,b]$，也可能是整个 $I$。此外，$B(x^*)$ 是不变的。
+\item $W^s(x^*)$ 是不变的，并且是 $I$ 中相对开区间的并。这里可以有无穷多个区间。
+\end{enumerate}
+
+\noindent\textbf{证明}\quad 由吸引性，存在 $x^*$ 的相对开邻域 $U$，使得 $U\subseteq W^s(x^*)$。对任意 $x\in W^s(x^*)$，存在 $m$ 使 $f^m(x)\in U$。反过来，若 $f^m(x)\in U$，则 $x\in W^s(x^*)$。因此
+\[
+ W^s(x^*)=\bigcup_{m\ge0}(f^m)^{-1}(U)
+\]
+在 $I$ 中相对开。它还满足 $f(W^s(x^*))\subseteq W^s(x^*)$，因为删去轨道首项不改变极限。这证明了（ii）。
+
+由于 $B(x^*)$ 是 $W^s(x^*)$ 中含 $x^*$ 的最大区间，它就是该开集的一个连通分支，故有（i）所列的形式。为证明其不变性，注意 $f(B(x^*))$ 是含 $x^*$ 的区间，且包含于 $W^s(x^*)$。它与 $B(x^*)$ 的并集仍是 $W^s(x^*)$ 中含 $x^*$ 的区间，由最大性得到 $f(B(x^*))\subseteq B(x^*)$。 \hfill$\square$
+
+\noindent\textit{译注。} 原书定理陈述写作“不动点”，而开性需要上文所说的局部吸引性。这里补明这一假设，并将端点情形统一为区间 $I$ 中的相对开性。
+
+在 Logistic 映射和 Ricker 映射等常见例子中，除去一两个不动点或最终不动点后，吸引不动点的吸引盆可以覆盖整个空间。对于 $F_\mu(x)=\mu x(1-x)$，当 $1<\mu<3$ 时，$x^*=(\mu-1)/\mu$ 的吸引盆为 $(0,1)$。对 Ricker 映射 $R_p(x)=xe^{p-x}$，当 $0<p<2$ 时，$x^*=p$ 的吸引盆为 $(0,\infty)$。这里只证明 Logistic 映射的结论，Ricker 映射留作习题。
+
+注意 $|F_\mu'(x)|=|\mu-2\mu x|<1$ 恰在
+\[
+ \frac{\mu-1}{2\mu}<x<\frac{\mu+1}{2\mu}
+\]
+时成立。对 $1<\mu<3$，此区间含 $x^*$。要得到整个吸引盆，可利用两个单调区间上的迭代。
+
+若 $1<\mu\le2$，每个 $x\in(0,1)$ 的第一次迭代都落在 $(0,\tfrac12]$。$F_\mu$ 在此区间递增，而
+$F_\mu(x)-x=\mu x(x^*-x)$。因此，以 $x^*$ 以下的点为初值，迭代递增且不超过 $x^*$；以 $x^*$ 以上的点为初值，迭代递减且不低于 $x^*$。极限必为正不动点 $x^*$。
+
+若 $2<\mu<3$，记 $J=[\tfrac12,\mu/4]$。$F_\mu$ 在 $J$ 上递减，而且 $F_\mu(\tfrac12)=\mu/4$，
+\[
+ F_\mu(\mu/4)-\tfrac12
+ =\frac{(\mu-2)(-\mu^2+2\mu+4)}{16}>0.
+\]
+故 $F_\mu(J)\subseteq J$。当 $0<x<\tfrac12$ 时，$F_\mu(x)>(\mu/2)x$，所以轨道不可能一直留在 $(0,\tfrac12)$。由于所有迭代值至多为 $\mu/4$，每个内部初值的轨道最终进入 $J$。此时 $F_\mu^2$ 是 $J$ 上的递增自映射，偶数步迭代单调有界，极限是 $F_\mu^2$ 的不动点。由第 1.7 节，$J$ 中唯一这样的点是 $x^*$，奇数步迭代也趋于它。而 $0$ 和 $1$ 的轨道最终停在 $0$。
+
+\noindent\textit{译注。} 原书从 $|F_\mu'|<1$ 的区间直接推出该区间属于吸引盆，少了迭代保持在区间内的条件。这里用不变区间和单调迭代补全全局收敛论证。
+
+\medskip\noindent\textbf{引理 1.31}\quad 对 Logistic 映射 $F_\mu(x)=\mu x(1-x)$，当 $1<\mu<3$ 时，$x^*=(\mu-1)/\mu$ 的吸引盆为 $W^s(x^*)=(0,1)$。
+
+现在转向周期点。若 $\bar x$ 是 $f$ 的 $k$ 周期点，则它的吸引盆 $W^s(\bar x)$ 是它作为 $f^k$ 的不动点的吸引盆，即
+\[
+ W^s(\bar x)=\{x:\lim_{n\to\infty}(f^k)^n(x)
+                   =\lim_{n\to\infty}f^{kn}(x)=\bar x\}.
+\]
+设 $\{\bar x_1,\bar x_2,\ldots,\bar x_k\}$ 是 $f$ 的一个 $k$ 周期轨道。显然，当 $i\ne j$ 时，$W^s(\bar x_i)\cap W^s(\bar x_j)=\varnothing$。为什么？更一般地，若 $x,y$ 是两个不同的周期点，周期分别为 $r,s$，则 $W^s(x)\cap W^s(y)=\varnothing$（见本节习题第 6 题）。
+
+\medskip\noindent\textbf{例 1.32}\quad 考虑函数 $f(x)=-x^{1/3}$。它唯一的不动点为 $x^*=0$。它有一个 2 周期轨道 $\{-1,1\}$，满足 $f(-1)=1$，$f^2(-1)=-1$。阶梯图（图 \ref{fig:e-basin-cube-root}）表明，$W^s(1)=(0,\infty)$，$W^s(-1)=(-\infty,0)$。
+
+\ElaydiCubeRootBasinFigure
+\FloatBarrier
+
+\subsection*{第 1.8 节习题}
+\addcontentsline{toc}{subsection}{第 1.8 节习题}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item 考察下列映射各不动点的吸引盆：
+ \[
+ f(x)=
+ \begin{cases}
+  x^2,&-3\le x\le1,\\
+  4\sqrt{x}-3,&1<x\le9.
+ \end{cases}
+ \]
+\item 设 $f(x)=|x-1|$，求 $W^s(\tfrac12)$。
+\item 设 $f:I\to I$ 是区间 $I$ 上的连续满射，$\bar x$ 是最小周期为 $k\ge2$ 的渐近稳定周期点。证明 $W^s(f(\bar x))=f(W^s(\bar x))$。
+\item 描述下列映射所有不动点和周期点的吸引盆。
+ \begin{enumerate}[label=(\roman*)]
+ \item $f(x)=x^2$；
+ \item $g(x)=x^3$；
+ \item $h(x)=2xe^{-x}$；
+ \item $q(x)=-\tfrac4\pi\arctan x$。
+ \end{enumerate}
+\item 考察下列映射的原点吸引盆：
+ \[
+ f(x)=
+ \begin{cases}
+  x/2,&0\le x\le0.2,\\
+  3x-\tfrac12,&0.2<x\le\tfrac12,\\
+  2-2x,&\tfrac12<x\le1.
+ \end{cases}
+ \]
+\item 设连续映射 $f$ 有两个不同的周期点 $x,y$，它们的周期分别为 $r,t$，且 $r\ne t$。证明 $W^s(x)\cap W^s(y)=\varnothing$。
+\refstepcounter{enumi}
+\item[7*.] 设集合 $M$ 在一一连续映射 $f$ 下不变。若对某个 $\delta>0$ 有 $(x-\delta,x+\delta)\subseteq M$，则称 $x\in M$ 为内点。证明 $M$ 的内点全体 $\operatorname{int}(M)$ 也不变。
+\item 设 $x^*$ 是连续映射 $f$ 的吸引不动点，且直接吸引盆为 $B(x^*)=(a,b)$。证明集合 $\{a,b\}$ 不变，并推断只可能有三种情形：$a,b$ 都是不动点；其中一个是不动点，另一个是最终不动点；或 $\{a,b\}$ 是一个 2 周期轨道。
+\item 证明对 Ricker 映射 $R_p(x)=xe^{p-x}$，当 $0<p<2$ 时，$x^*=p$ 的吸引盆为 $W^s(x^*)=(0,\infty)$。
+\item （学期项目）设 $F_\mu(x)=\mu x(1-x)$，其中 $3<\mu<1+\sqrt6$，并记吸引 2 周期轨道为 $c=\{\bar x_1,\bar x_2\}$。证明 $W^s(c)=W^s(\bar x_1)\cup W^s(\bar x_2)$ 是 $(0,1)$ 去掉所有最终不动点（包括不动点 $(\mu-1)/\mu$）后的集合。
+\end{enumerate}
+\FloatBarrier
+% ===== END chapters/01-periodic-and-logistic.tex =====

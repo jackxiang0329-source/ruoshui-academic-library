@@ -1,0 +1,225 @@
+% Raffoul (2025) 原PDF物理第240—246页，§4.2线性方程组开篇、定理4.2.1—4.2.3、例4.2—4.3。
+\section{线性方程组}
+
+考虑一阶线性差分系统
+\[
+\begin{aligned}
+x_1(n+1)
+ &=a_{11}(n)x_1(n)+\cdots+a_{1k}(n)x_k(n)+g_1(n),\\
+x_2(n+1)
+ &=a_{21}(n)x_1(n)+\cdots+a_{2k}(n)x_k(n)+g_2(n),\\
+&\ \vdots\\
+x_k(n+1)
+ &=a_{k1}(n)x_1(n)+\cdots+a_{kk}(n)x_k(n)+g_k(n).
+\end{aligned}
+\]
+其中 $a_{ij}(n)$、$g_i(n)$ 均为定义在 $\mathbb N_{n_0}$ 上的实值函数。
+记
+\[
+A(n)=\begin{pmatrix}
+a_{11}(n)&a_{12}(n)&\cdots&a_{1k}(n)\\
+a_{21}(n)&a_{22}(n)&\cdots&a_{2k}(n)\\
+\vdots&\vdots&\ddots&\vdots\\
+a_{k1}(n)&a_{k2}(n)&\cdots&a_{kk}(n)
+\end{pmatrix},
+\qquad
+\mathbf g(n)=\begin{pmatrix}g_1(n)\\g_2(n)\\\vdots\\g_k(n)\end{pmatrix}.
+\]
+采用列向量 $\mathbf x(n)=(x_1(n),\ldots,x_k(n))^{\mathsf T}$，
+系统可简记为
+\begin{equation}
+\boxed{\mathbf x(n+1)=A(n)\mathbf x(n)+\mathbf g(n)}.
+\tag{4.2.1}\label{eq:raffoul-4-2-1}
+\end{equation}
+
+\begin{definition}{线性差分系统的解（原著定义 4.2.1）}{raffoul-system-solution}
+若列向量 $\mathbf y(n)\in\mathbb R^k$ 定义在 $\mathbb N_{n_0}$ 上，且对所有 $n\in\mathbb N_{n_0}$ 均满足
+\[
+\mathbf y(n+1)=A(n)\mathbf y(n)+\mathbf g(n),
+\]
+则称 $\mathbf y$ 为系统~\eqref{eq:raffoul-4-2-1} 的解。
+对给定 $\mathbf y(n_0)=\mathbf y_0$，该前向初值问题的解由递推唯一确定。
+\end{definition}
+
+接下来先考虑\textbf{常系数齐次线性系统}
+\begin{equation}
+\mathbf x(n+1)=A\mathbf x(n),\qquad
+\mathbf x(n_0)=\mathbf x_0,
+\tag{4.2.2}\label{eq:raffoul-4-2-2}
+\end{equation}
+其中 $A$ 是常数矩阵。与标量一阶差分方程的迭代方法类似，
+\begin{equation}
+\boxed{\mathbf x(n)=A^{n-n_0}\mathbf x_0},
+\qquad n\in\mathbb N_{n_0}.
+\tag{4.2.3}\label{eq:raffoul-4-2-3}
+\end{equation}
+这一表达式使求解问题归结为矩阵幂 $A^m$ 的计算。当 $A$ 是对角矩阵时，计算尤其容易。
+
+\begin{example}{原著例 4.2：对角矩阵的矩阵幂}{raffoul-example-4-2}
+求
+\[
+\mathbf x(n+1)=
+\begin{pmatrix}2&0\\0&-3\end{pmatrix}\mathbf x(n),
+\qquad \mathbf x(n_0)=
+\begin{pmatrix}x_{01}\\x_{02}\end{pmatrix}.
+\]
+由于
+\[
+A^m=
+\begin{pmatrix}2^m&0\\0&(-3)^m\end{pmatrix},
+\]
+根据~\eqref{eq:raffoul-4-2-3}，得到
+\[
+\boxed{
+\mathbf x(n)=
+\begin{pmatrix}
+2^{n-n_0}&0\\
+0&(-3)^{n-n_0}
+\end{pmatrix}
+\begin{pmatrix}x_{01}\\x_{02}\end{pmatrix}}.
+\]
+\end{example}
+
+下面系统地研究常系数系统的求解。首先给出特征值与特征向量的定义。
+
+\begin{definition}{特征值与特征向量（原著定义 4.2.2）}{raffoul-system-eigenpair}
+设 $A$ 是 $k\times k$ 常数矩阵。若存在非零列向量 $\mathbf v$，使
+\begin{equation}
+A\mathbf v=\lambda\mathbf v,
+\tag{4.2.4}\label{eq:raffoul-4-2-4}
+\end{equation}
+则称 $\lambda$ 为矩阵 $A$ 的\textbf{特征值}，$\mathbf v$ 为对应的\textbf{特征向量}。
+两者合称一个\textbf{特征对}。
+\end{definition}
+
+考虑齐次常系数系统
+\begin{equation}
+\mathbf x(n+1)=A\mathbf x(n).
+\tag{4.2.5}\label{eq:raffoul-4-2-5}
+\end{equation}
+如果尝试寻找 $\mathbf x(n)=\lambda^n\mathbf v$ 形式的解，则
+\[
+\lambda^{n+1}\mathbf v
+=A\lambda^n\mathbf v.
+\]
+当 $\lambda\ne0$ 时，可以约去 $\lambda^n$，从而得到
+$(A-\lambda I)\mathbf v=0$。存在非零向量 $\mathbf v$ 当且仅当
+\[
+\det(A-\lambda I)=0,
+\]
+此式即矩阵的特征方程。\emph{译校注：}
+当 $\lambda=0$ 时不能机械地通过除以 $\lambda^n$ 推导；可直接从
+$A\mathbf v=0$ 验证候选数列，但须适当规定 $n=0$ 时的初值。
+以下原著结论以有效的指数定义域来理解。
+
+\begin{theorem}{特征对产生解（原著定理 4.2.1）}{raffoul-eigenvector-solution}
+若 $(\lambda_0,\mathbf v_0)$ 为矩阵 $A$ 的特征对，则
+\[
+\boxed{\mathbf x(n)=\lambda_0^n\mathbf v_0}
+\]
+是常系数齐次系统~\eqref{eq:raffoul-4-2-5} 的解，取数列有定义的非负整数域。
+\end{theorem}
+\begin{proof}
+由 $A\mathbf v_0=\lambda_0\mathbf v_0$，
+\[
+\mathbf x(n+1)=\lambda_0^{n+1}\mathbf v_0
+=\lambda_0^n A\mathbf v_0
+=A(\lambda_0^n\mathbf v_0)
+=A\mathbf x(n).
+\]
+\end{proof}
+
+\begin{theorem}{不同特征值的特征向量线性无关（原著定理 4.2.2）}{raffoul-distinct-eigenvectors}
+设 $\lambda_1,\ldots,\lambda_p$ 是矩阵 $A$ 的 $p$ 个两两互异的特征值，
+$\mathbf v_1,\ldots,\mathbf v_p$ 分别为相应非零特征向量。
+则这些特征向量线性无关。
+\end{theorem}
+\begin{proof}
+对 $p$ 用数学归纳法。$p=1$ 时，特征向量非零，结论显然。
+假设 $\mathbf v_1,\ldots,\mathbf v_j$ 已线性无关。
+若 $\mathbf v_{j+1}$ 与前 $j$ 个向量线性相关，则存在常数 $c_i$ 使
+\[
+\mathbf v_{j+1}=\sum_{i=1}^{j}c_i\mathbf v_i.
+\]
+两边作用矩阵 $A$，并利用 $A\mathbf v_i=\lambda_i\mathbf v_i$，
+得
+\[
+\lambda_{j+1}\mathbf v_{j+1}
+=\sum_{i=1}^jc_i\lambda_i\mathbf v_i.
+\]
+另一方面，在原线性关系上乘以 $\lambda_{j+1}$，再两式相减，
+\[
+\sum_{i=1}^{j}c_i(\lambda_{j+1}-\lambda_i)\mathbf v_i=0.
+\]
+由归纳假设以及 $\lambda_{j+1}\ne\lambda_i$，
+可得 $c_1=\cdots=c_j=0$，于是 $\mathbf v_{j+1}=0$，矛盾。
+故 $p$ 个向量线性无关。
+\end{proof}
+
+\begin{theorem}{互异实特征值的通解（原著定理 4.2.3）}{raffoul-distinct-eigenvalues}
+设 $A$ 为 $k\times k$ 实矩阵，具有 $k$ 个互不相同的实特征值
+$\lambda_1,\ldots,\lambda_k$，对应特征向量
+$\mathbf v_1,\ldots,\mathbf v_k$。则系统~\eqref{eq:raffoul-4-2-5}
+的通解为
+\[
+\boxed{\mathbf x(n)=
+c_1\mathbf v_1\lambda_1^n+\cdots+
+c_k\mathbf v_k\lambda_k^n},
+\]
+其中 $c_i$ 为常数。
+\end{theorem}
+\begin{proof}
+由定理 4.2.1，每一项都是齐次系统的解。由线性性，其线性组合仍为解。
+由定理 4.2.2，$k$ 个特征向量组成 $\mathbb R^k$ 的一组基；
+因此任意初值向量均可唯一表示为
+$\mathbf x(0)=\sum_i c_i\mathbf v_i$，从而所得线性组合覆盖所有初值问题的解。
+\end{proof}
+
+\noindent\textbf{原著注 4.1}\quad
+若令 $\boldsymbol\phi_i(n)=\mathbf v_i\lambda_i^n$，
+$i=1,\ldots,k$，可用这些列向量组成
+\[
+\Phi(n)=
+\begin{bmatrix}
+\boldsymbol\phi_1(n)&
+\boldsymbol\phi_2(n)&\cdots&
+\boldsymbol\phi_k(n)
+\end{bmatrix}.
+\]
+每列都满足
+$\boldsymbol\phi_i(n+1)=A\boldsymbol\phi_i(n)$，
+故 $\Phi(n+1)=A\Phi(n)$。当相应列向量线性无关时，
+该矩阵称为基本矩阵解。
+
+\begin{example}{原著例 4.3：三个互异特征值}{raffoul-example-4-3}
+考虑线性系统
+\[
+\mathbf x(n+1)=
+\begin{pmatrix}
+-4&1&1\\
+1&5&-1\\
+0&1&-3
+\end{pmatrix}
+\mathbf x(n).
+\]
+原著给出三个特征对：
+\[
+\begin{aligned}
+\lambda_1&=-3,&\quad
+\mathbf v_1&=\begin{pmatrix}1\\0\\1\end{pmatrix},\\
+\lambda_2&=-4,&\quad
+\mathbf v_2&=\begin{pmatrix}10\\-1\\1\end{pmatrix},\\
+\lambda_3&=5,&\quad
+\mathbf v_3&=\begin{pmatrix}1\\8\\1\end{pmatrix}.
+\end{aligned}
+\]
+直接代入 $A\mathbf v_i=\lambda_i\mathbf v_i$ 可核验这三个特征对。
+因此通解为
+\[
+\boxed{
+\mathbf x(n)
+=c_1\begin{pmatrix}1\\0\\1\end{pmatrix}(-3)^n
++c_2\begin{pmatrix}10\\-1\\1\end{pmatrix}(-4)^n
++c_3\begin{pmatrix}1\\8\\1\end{pmatrix}5^n}.
+\]
+\end{example}

@@ -1,0 +1,274 @@
+% Raffoul (2025) 原PDF物理第161—170页，§3.3伸缩、导数、平移、阶乘函数。
+% 本文件止于定理3.3.6证明；定理3.3.7由下一文件继续。
+\section{平移与伸缩}
+
+每次计算 $Z$ 变换都直接使用定义 3.1.2 并不方便。对于具有特殊结构的数列，可利用若干定理来简化变换计算。本节介绍这些省力的公式。
+
+\begin{theorem}{伸缩（原著定理 3.3.1）}{raffoul-z-scaling}
+设 $Z[u(n)]=U(z)$，$a\ne0$。则
+\[
+\text{(a)}\quad Z[a^{-n}u(n)]=U(az),\qquad
+\text{(b)}\quad Z[a^nu(n)]=U\left(\frac za\right).
+\]
+各式应在相应右侧变换实际收敛的区域内成立。
+\end{theorem}
+\begin{proof}
+直接使用定义，
+\[
+\begin{aligned}
+Z[a^{-n}u(n)]
+&=\sum_{n=0}^{\infty}a^{-n}u(n)z^{-n}
+ =\sum_{n=0}^{\infty}u(n)(az)^{-n}=U(az).
+\end{aligned}
+\]
+同理，
+\[
+Z[a^nu(n)]
+=\sum_{n=0}^{\infty}u(n)(z/a)^{-n}=U(z/a).
+\]
+\end{proof}
+
+\begin{example}{原著例 3.2}{raffoul-example-3-2}
+由原著定理 3.2.2(d) 的
+\[
+Z[\sin(n\theta)]
+=\frac{z\sin\theta}{z^2-2z\cos\theta+1},
+\]
+令 $u(n)=\sin(n\theta)$，$a=2$。据原著定理 3.3.1(b)，
+\[
+Z[2^n\sin(n\theta)]
+=\frac{(z/2)\sin\theta}{(z/2)^2-z\cos\theta+1}.
+\]
+\end{example}
+
+\begin{theorem}{幂函数的导数公式（原著定理 3.3.2）}{raffoul-z-power-derivative}
+对任意正整数 $p$，
+\[
+Z[n^p]=-z\frac{\mathrm d}{\mathrm dz}Z[n^{p-1}].
+\]
+\end{theorem}
+\begin{proof}
+根据定义，
+\begin{equation}
+Z[n^p]=\sum_{n=0}^{\infty}n^p z^{-n},
+\tag{3.3.1}\label{eq:raffoul-3-3-1}
+\end{equation}
+并且
+\begin{equation}
+Z[n^{p-1}]=\sum_{n=0}^{\infty}n^{p-1} z^{-n}.
+\tag{3.3.2}\label{eq:raffoul-3-3-2}
+\end{equation}
+在收敛域内对式~\eqref{eq:raffoul-3-3-2} 关于 $z$ 逐项求导，
+\[
+\frac{\mathrm d}{\mathrm dz}Z[n^{p-1}]
+=-\sum_{n=0}^{\infty}n^p z^{-n-1}
+=-z^{-1}Z[n^p].
+\]
+两边乘以 $-z$ 即得结论。
+\end{proof}
+
+\begin{example}{原著例 3.3}{raffoul-example-3-3}
+求 $Z[n]$ 和 $Z[n^2]$。先在原著定理 3.3.2 中取 $p=1$：
+\[
+Z[n]=-z\frac{\mathrm d}{\mathrm dz}\left(\frac z{z-1}\right)
+=\frac z{(z-1)^2}.
+\]
+然后取 $p=2$，
+\[
+Z[n^2]=-z\frac{\mathrm d}{\mathrm dz}
+\left(\frac z{(z-1)^2}\right)
+=\frac{z^2+z}{(z-1)^3}.
+\]
+上述有理式对应的变换级数均在 $|z|>1$ 上收敛。
+\end{example}
+
+\begin{theorem}{乘以离散变量（原著定理 3.3.3）}{raffoul-z-mult-by-n}
+若 $Z[u(n)]=U(z)$，则
+\[
+Z[nu(n)]=-z\frac{\mathrm d}{\mathrm dz}U(z).
+\]
+\end{theorem}
+\begin{proof}
+在绝对收敛域内，
+\[
+\begin{aligned}
+Z[nu(n)]
+ &=\sum_{n=0}^{\infty}nu(n)z^{-n}\\
+ &=-z\sum_{n=0}^{\infty}u(n)
+ \frac{\mathrm d}{\mathrm dz}z^{-n}\\
+ &=-z\frac{\mathrm d}{\mathrm dz}
+ \sum_{n=0}^{\infty}u(n)z^{-n}
+ =-zU'(z).
+\end{aligned}
+\]
+\end{proof}
+
+\begin{theorem}{平移性质（原著定理 3.3.4）}{raffoul-z-shifting}
+设 $Z[u(n)]=U(z)$。对正整数 $k$，有
+\[
+\text{(a)}\quad
+Z[u(n-k)]=z^{-k}\left(
+U(z)+\sum_{m=-k}^{-1}u(m)z^{-m}\right),
+\]
+其中需要已定义的负索引项；以及
+\[
+\text{(b)}\quad
+Z[u(n+k)]=z^k\left(
+U(z)-\sum_{m=0}^{k-1}u(m)z^{-m}\right).
+\]
+(a) 为右移公式，(b) 为左移公式。
+\end{theorem}
+\begin{proof}
+对 (b)，令 $j=n+k$，则
+\[
+\begin{aligned}
+Z[u(n+k)]
+ &=\sum_{n=0}^{\infty}u(n+k)z^{-n}
+ =\sum_{j=k}^{\infty}u(j)z^{k-j}\\
+ &=z^k\left[\sum_{j=0}^{\infty}u(j)z^{-j}
+ -\sum_{m=0}^{k-1}u(m)z^{-m}\right],
+\end{aligned}
+\]
+即得到 (b)。原书将 (a) 留给读者；对 (a)，令 $j=n-k$，把 $j=-k,\ldots,-1$ 的有限部分单独提出，即得上述公式。
+\end{proof}
+
+如果数列 $u(n)$ 在 $n<0$ 时等于零，则右移公式简化为
+\begin{equation}
+Z[u(n-k)]=z^{-k}U(z).
+\tag{3.3.3}\label{eq:raffoul-3-3-3}
+\end{equation}
+这里按单边 $Z$ 变换的约定，右移后前 $k$ 项为零。
+
+\begin{theorem}{左移的特例（原著推论 3.1）}{raffoul-z-shift-corollary}
+设 $X(z)=Z[x(n)]$。则
+\[
+\begin{aligned}
+\text{(a)}\quad
+Z[x(n+1)]&=z[X(z)-x(0)],\\
+\text{(b)}\quad
+Z[x(n+2)]&=z^2\left[X(z)-x(0)-\frac{x(1)}z\right],\\
+\text{(c)}\quad
+Z[x(n+3)]&=z^3\left[X(z)-x(0)-\frac{x(1)}z
+-\frac{x(2)}{z^2}\right].
+\end{aligned}
+\]
+\end{theorem}
+\begin{proof}
+依次在原著定理 3.3.4(b) 中取 $k=1,2,3$ 即得。
+\end{proof}
+
+为说明右移的图形意义，原著给出一个离散信号 $a(n)$ 及右移一单位后的 $a(n-1)$ 的茎叶图。下面依照原图可见的五个取值和整体坐标重绘：
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.65cm,y=0.7cm,>=Stealth]
+\begin{scope}
+ \draw[->](-.3,0)--(5.8,0)node[right]{$n$};
+ \draw[->](0,-.1)--(0,2.4);
+ \foreach \x/\y in {0/1,1/0.45,2/1,3/1,4/0.25}
+  {\draw[thin](\x,0)--(\x,\y);\draw[fill=white](\x,\y)circle(0.065);}
+ \node at (2.8,2.5){$a(n)$};
+ \node[left] at(0,1){\scriptsize 1};
+\end{scope}
+\begin{scope}[xshift=5.8cm]
+ \draw[->](-.3,0)--(6.2,0)node[right]{$n$};
+ \draw[->](0,-.1)--(0,2.4);
+ \foreach \x/\y in {1/1,2/0.45,3/1,4/1,5/0.25}
+  {\draw[thin](\x,0)--(\x,\y);\draw[fill=white](\x,\y)circle(0.065);}
+ \node at (3.0,2.5){$a(n-1)$};
+ \node[left] at(0,1){\scriptsize 1};
+\end{scope}
+\end{tikzpicture}
+\caption{数列向右平移一个单位的示意图（依据原图重绘）}
+\label{fig:raffoul-shift-example}
+\end{figure}
+
+在定义 3.2.1 中，单位阶跃从 $n=0$ 开始等于 1；如果阶跃被推迟到某个正整数 $k$ 才发生，就称它为延迟 $k$ 单位的\textbf{延迟单位阶跃数列}，记作 $U_n(k)$。
+
+\begin{definition}{延迟单位阶跃（原著定义 3.3.1）}{raffoul-delayed-step}
+对正整数 $k$，定义
+\begin{equation}
+U_n(k)=
+\begin{cases}
+0,&0\le n\le k-1,\\
+1,&n\ge k.
+\end{cases}
+\tag{3.3.4}\label{eq:raffoul-3-3-4}
+\end{equation}
+\end{definition}
+
+\begin{theorem}{延迟移位的 $Z$ 变换（原著定理 3.3.5）}{raffoul-z-delayed-shift}
+设 $A(z)=Z[a(n)]$，$k$ 为正整数。则
+\[
+Z[a(n-k)U_n(k)]=z^{-k}A(z).
+\]
+\end{theorem}
+\begin{proof}
+由单位阶跃的定义，
+\[
+\begin{aligned}
+Z[a(n-k)U_n(k)]
+ &=\sum_{n=k}^{\infty}a(n-k)z^{-n}\\
+ &=\sum_{j=0}^{\infty}a(j)z^{-j-k}
+ =z^{-k}A(z),
+\end{aligned}
+\]
+其中令 $j=n-k$。
+\end{proof}
+
+\begin{example}{原著例 3.4}{raffoul-example-3-4}
+求 $Z[U_n(k)]$。在原著定理 3.3.5 中取 $a(n)=1$，得到
+\[
+Z[U_n(k)]=z^{-k}Z[1]
+ =z^{-k}\frac z{z-1}
+ =\frac{z^{1-k}}{z-1}.
+\]
+\end{example}
+
+\begin{example}{原著例 3.5}{raffoul-example-3-5}
+对正整数 $k$，设
+\[
+a(n)=\begin{cases}
+3,&0\le n\le10,\\
+4,&n\ge11.
+\end{cases}
+\]
+求其 $Z$ 变换。注意 $a(n)=3+U_n(11)$。因此
+\[
+\begin{aligned}
+Z[a(n)]
+ &=Z[3]+Z[U_n(11)]\\
+ &=\frac{3z}{z-1}+\frac{z^{-10}}{z-1}.
+\end{aligned}
+\]
+\end{example}
+
+下一个定理涉及阶乘函数的 $Z$ 变换。
+
+\begin{theorem}{阶乘函数的导数公式（原著定理 3.3.6）}{raffoul-z-factorial-derivative}
+假设 $Z[a(n)]=A(z)$ 在 $|z|>\rho$ 上存在。对正整数 $k$，
+\[
+\begin{aligned}
+\text{(a)}\quad
+Z\bigl([n+k-1]^k a(n)\bigr)
+ &=(-1)^kz^k\frac{\mathrm d^k}{\mathrm dz^k}A(z),\\
+\text{(b)}\quad
+Z\bigl([n+k-1]^k\bigr)
+ &=\frac{k!\,z^k}{(z-1)^{k+1}}.
+\end{aligned}
+\]
+\end{theorem}
+\begin{proof}
+根据 $A(z)=\sum_{n=0}^{\infty}a(n)z^{-n}$，逐项求导 $k$ 次：
+\[
+\begin{aligned}
+\frac{\mathrm d^k}{\mathrm dz^k}A(z)
+&=(-1)^k\sum_{n=0}^{\infty}
+ n(n+1)\cdots(n+k-1)a(n)z^{-n-k}\\
+&=(-1)^kz^{-k}
+Z\bigl([n+k-1]^k a(n)\bigr).
+\end{aligned}
+\]
+两边乘以 $(-1)^kz^k$ 得 (a)。再令 $a(n)=1$，由
+$\frac{\mathrm d^k}{\mathrm dz^k}\frac z{z-1}
+ =(-1)^kk!/(z-1)^{k+1}$ 得 (b)。
+\end{proof}

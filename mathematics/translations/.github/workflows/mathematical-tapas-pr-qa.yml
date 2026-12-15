@@ -1,0 +1,30 @@
+name: Mathematical Tapas pull-request source QA
+
+# Checks draft PRs before merging; never builds, uploads or publishes PDFs.
+on:
+  pull_request:
+    paths:
+      - 'books/mathematical-tapas-zh/**/*.tex'
+      - 'books/mathematical-tapas-zh/**/*.py'
+      - 'books/mathematical-tapas-zh/**/*.cls'
+      - 'books/mathematical-tapas-zh/quality-check.md'
+      - '.github/workflows/mathematical-tapas-pr-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tapas-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile Python quality checks
+        run: python3 -m compileall -q books/mathematical-tapas-zh/qa
+      - name: Verify 57 merged and 16 embedded historical Git blobs
+        run: python3 books/mathematical-tapas-zh/qa/verify_publication_hygiene.py
+      - name: Verify 333 questions, hints, answers and errata
+        run: python3 books/mathematical-tapas-zh/qa/verify_volume1_special_archive.py verify_volume1_crosschapter.py
+      - name: Verify final 37 first-volume questions
+        run: python3 books/mathematical-tapas-zh/qa/verify_volume1_batches.py verify_volume1_297_333.py

@@ -1,0 +1,946 @@
+% --- 原分节：ch09-1.tex ---
+\chapter{关系}
+
+数千年来，“数学”主要涉及几何和初等数论。勾股定理最初被表述为几何事实，而非我们今日熟悉的 $a^2+b^2=c^2$。以字母代表代数方程中的未知量，是相对近代才成熟的习惯。十七世纪的牛顿等人以数学研究物理世界，十八世纪的欧拉等人拓展了不直接依赖应用的数学；到十九世纪，\textbf{抽象与一般化}成为重要潮流，这也正是本章的主题。
+
+\section{等价关系}
+
+回忆模 $5$ 同余：
+\[
+-2\equiv3\equiv8\equiv13\pmod5.
+\]
+例如 $-2\equiv13\pmod5$，因为 $-2-13=-15=5(-3)$。把整数按模 $5$ 的余数分为五组：
+\[
+\begin{aligned}
+P_0&=\{\ldots,-10,-5,0,5,10,15,\ldots\},\\
+P_1&=\{\ldots,-9,-4,1,6,11,16,\ldots\},\\
+P_2&=\{\ldots,-8,-3,2,7,12,17,\ldots\},\\
+P_3&=\{\ldots,-7,-2,3,8,13,18,\ldots\},\\
+P_4&=\{\ldots,-6,-1,4,9,14,19,\ldots\}.
+\end{aligned}
+\]
+每组中的所有整数彼此同余，每个整数又恰好落在一组里。它们叫作模 $5$ 同余的\textbf{等价类}，并构成 $\mathbb Z$ 的一个\textbf{划分}。
+
+\begin{definition}[划分]\label{def:ch09-partition}
+集合 $A$ 的一个\textbf{划分}（partition）是一族 $A$ 的\textbf{非空}子集，使得 $A$ 中的每个元素\textbf{恰好属于其中一个}子集。
+\end{definition}
+若划分记为 $\{P_i\}_{i\in I}$，则等价地要求
+\[
+P_i\ne\varnothing,\quad P_i\subseteq A,\quad
+\bigcup_{i\in I}P_i=A,\quad
+P_i\cap P_j=\varnothing\quad(i\ne j).
+\]
+这再次出现本书反复强调的\textbf{存在性与唯一性}。例如下面两个集合族都划分 $\{1,2,3,4,5\}$：
+\[
+\begin{aligned}
+&\bigl\{\{1,2\},\{3,5\},\{4\}\bigr\},\\
+&\bigl\{\{1,3,4,5\},\{2\}\bigr\}.
+\end{aligned}
+\]
+此外，偶整数与奇整数划分 $\mathbb Z$；正整数、负整数与 $\{0\}$ 也划分 $\mathbb Z$；非空集合 $A$ 甚至可仅以 $A$ 本身作为一个部分。\footnote{空集对应空划分，原作者这里只举非空集合的例子。}
+
+是不是只有模 $5$ 才能得到划分？不是。模 $6$ 仍产生划分，只不过有六组。更深的问题是：\textbf{什么抽象性质保证关系产生这样的划分？} 暂时记
+\[
+a\sim b\quad\Longleftrightarrow\quad a\equiv b\pmod5.
+\]
+直接由同余定义可以证明：
+\[
+\begin{array}{ll}
+\text{自反性}& a\sim a,\\
+\text{对称性}& a\sim b\Rightarrow b\sim a,\\
+\text{传递性}& a\sim b,\ b\sim c\Rightarrow a\sim c.
+\end{array}
+\]
+注意符号 $\sim$ 在本章的不同问题中会重新定义，\textbf{不总是}模 $5$ 同余，也不是逻辑中的否定符号。\footnote{英语中 $\sim$ 常读作 tilde。}
+
+\begin{example}\label{ex:ch09-geq}
+设 $A=\mathbb N$，规定 $a\sim b$ 当且仅当 $a\ge b$。自反性成立，因为 $a\ge a$；传递性成立，因为 $a\ge b$ 且 $b\ge c$ 推出 $a\ge c$。但对称性失败：$5\ge3$，却没有 $3\ge5$。
+
+若勉强把“与 $6$ 相关的元素”称为类，得到 $\{1,\ldots,6\}$；对 $4$ 得到 $\{1,\ldots,4\}$，对 $8$ 得到 $\{1,\ldots,8\}$。这些集合相互重叠，并不构成划分。
+\end{example}
+
+\begin{definition}[等价关系]\label{def:ch09-equivalence}
+设 $\sim$ 为集合 $A$ 上的关系。若满足
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{自反性}：$\forall a\in A,\ a\sim a$；
+\item \textbf{对称性}：$a\sim b\Rightarrow b\sim a$（$a,b\in A$）；
+\item \textbf{传递性}：$(a\sim b\land b\sim c)\Rightarrow a\sim c$（$a,b,c\in A$），
+\end{enumerate}
+则称它为\textbf{等价关系}（equivalence relation）。元素 $a$ 所在的\textbf{等价类}是 $\{b\in A:a\sim b\}$。
+\end{definition}
+
+\begin{definition}[集合上的二元关系]\label{def:ch09-relation}
+集合 $A$ 上的\textbf{二元关系}是对每个有序元素对 $(a,b)\in A\times A$ 判定是否相关的一项规则。记相关为 $a\sim b$，不相关为 $a\not\sim b$。给定 $a$，其\textbf{类}为 $\{b\in A:a\sim b\}$；一般关系不必满足上述三个条件。
+\end{definition}
+
+等价关系是特殊关系，而并非每个关系都是等价关系。等号 $=$ 的自反、对称、传递性是一切等价关系的原型。模同余虽然不要求两个整数相等，却保留了这三项结构。
+
+\begin{theorem}[等价关系与划分]\label{thm:ch09-partition}
+设 $\sim$ 是集合 $A$ 上的关系，定义 $[a]=\{b\in A:a\sim b\}$。下列两件事\textbf{等价}：
+\begin{enumerate}[label=(\roman*)]
+\item $\sim$ 是等价关系；
+\item 每个 $a\in A$ 都属于自己的类 $[a]$，且\textbf{不同的类}构成 $A$ 的划分。
+\end{enumerate}
+\footnote{条件辨析：仅说关系产生划分尚不足以保证自反性；原著定理 9.5 只写“该关系把 $A$ 划分为若干类”。若它仅指集合族 $\{[a]:a\in A\}$ 碰巧组成划分，则缺少 $a\in[a]$ 这一必要条件。例如 $A=\{1,2\}$，只规定 $1\sim2$、$2\sim1$，则 $[1]=\{2\}$、$[2]=\{1\}$ 构成划分，但关系不是自反的。此处将原作者在证明里默认的“元素属于其自身的类”明确列为条件。}
+\end{theorem}
+
+下面先看几个例子，再证明这个定理。
+
+\begin{example}\label{ex:ch09-floor}
+在 $\mathbb R$ 上定义 $a\sim b$ 当且仅当 $\lfloor a\rfloor=\lfloor b\rfloor$。例如 $12.4\sim12.85$，而 $12.4\not\sim13.4$。由于等号本身自反、对称且传递，这个关系也是等价关系。其等价类为
+\[
+\ldots,\ [-1,0),\ [0,1),\ [1,2),\ \ldots,\
+[12,13),\ \ldots,
+\]
+即全部 $[n,n+1)$（$n\in\mathbb Z$），恰好划分 $\mathbb R$。
+\end{example}
+
+\begin{example}\label{ex:ch09-even}
+在 $\mathbb Z$ 上规定 $a\sim b$ 当且仅当 $a+b$ 为偶数。它自反，因为 $a+a=2a$；它对称，因为加法交换律；而若 $a+b=2k$ 且 $b+c=2\ell$，则
+\[
+a+c=2(k+\ell-b)
+\]
+是偶数，所以传递。因此这是等价关系，其两个等价类分别是全体偶整数与全体奇整数。
+\end{example}
+
+\begin{example}\label{ex:ch09-rhyme}
+设 $D$ 是英语词典中的单词集合，规定两个单词相关当且仅当它们押韵。原作者举出 \textit{math}、\textit{path}、\textit{bath} 的例子：在“具有同一结尾韵音”的严格含义下，押韵是自反、对称且传递的，因而形成等价类。押韵词网站 RhymeZone 可被想象为按这种关系查询等价类的工具。
+
+同理，我们可形象地把 $4,9,14$ 称作模 $5$ 意义下的“押韵”，把 $3.4,3.9,\pi$ 称作下取整意义下的“押韵”。同一天生日或身高完全相同的关系也是现实世界中的例子。\footnote{日常所说“有点押韵”若缺少精确定义，未必满足传递性；这里遵照原著的理想化数学模型。}
+\end{example}
+
+% --- 原分节：ch09-2.tex ---
+\subsection*{证明等价关系产生划分}
+
+\begin{notation}[等价类记号]\label{not:ch09-class}
+给定集合 $A$ 上的等价关系 $\sim$ 和 $a\in A$，记
+\[
+[a]=\{x\in A:a\sim x\}.
+\]
+这是\textbf{集合}，而不是一个单独的元素。例如模 $5$ 同余时，
+\[
+\begin{aligned}
+[0]=[5]&=\{\ldots,-10,-5,0,5,10,\ldots\},\\
+[1]=[6]&=\{\ldots,-9,-4,1,6,11,\ldots\},\\
+[2]=[7]&=\{\ldots,-8,-3,2,7,12,\ldots\}.
+\end{aligned}
+\]
+同理有 $[3]$、$[4]$，以及 $[{-4}]=[6]$。
+\end{notation}
+
+\begin{lemma}[等价类相等的判据]\label{lem:ch09-classes-equal}
+设 $\sim$ 为 $A$ 上的等价关系，$a,b\in A$，则
+\[
+[a]=[b]\quad\Longleftrightarrow\quad a\sim b.
+\]
+\end{lemma}
+
+\proofidea 一个方向由自反性立即得到。另一个方向要证明两个\emph{集合}相等，因此分别证 $[a]\subseteq[b]$ 和 $[b]\subseteq[a]$，主要使用对称性和传递性。
+
+\begin{proof}
+先假设 $[a]=[b]$。自反性说明 $b\sim b$，因而 $b\in[b]=[a]$。由记号~\ref{not:ch09-class} 得 $a\sim b$。
+
+反过来，假设 $a\sim b$。任取 $x\in[a]$，则 $a\sim x$。由对称性得 $b\sim a$，再与 $a\sim x$ 结合，用传递性得 $b\sim x$，所以 $x\in[b]$。故 $[a]\subseteq[b]$。
+
+再取任意 $x\in[b]$，即 $b\sim x$。由 $a\sim b$ 和传递性得 $a\sim x$，因此 $x\in[a]$，故 $[b]\subseteq[a]$。两个包含关系推出 $[a]=[b]$，证毕。
+\end{proof}
+
+现在回到本章的核心定理~\ref{thm:ch09-partition}。
+
+\begin{proof}[定理~\ref{thm:ch09-partition} 的证明]
+需要证明两个方向。
+
+\textbf{第一部分：若各类构成划分，则关系是等价关系。} 假设关系 $\sim$ 所产生的\textbf{不同的类}组成划分 $\{P_i\}_{i\in I}$，并且对每个 $a\in A$ 都有 $a\in[a]$。我们需要从关系本身证明自反、对称、传递，而不是预先把“相关”偷换成“同一块”。
+
+\emph{自反性。} 任取 $a\in A$。由“自身属于自身的类”这一明确条件，$a\in[a]$，按类的定义就是 $a\sim a$。
+
+\emph{对称性。} 若 $a\sim b$，则 $b\in[a]$；又因 $b\in[b]$，两类有交集，所以由划分性质可知 $[a]=[b]$。已知 $a\in[a]$，于是也有 $a\in[b]$，即 $b\sim a$。
+
+\emph{传递性。} 若 $a\sim b$ 且 $b\sim c$，则 $b\in[a]\cap[b]$（第二个成员关系来自 $b\in[b]$）。故 $[a]=[b]$。由于 $c\in[b]$，也就有 $c\in[a]$，即 $a\sim c$。
+
+三个性质全部成立，所以 $\sim$ 是等价关系。
+
+\textbf{第二部分：若关系是等价关系，则各类构成划分。} 假设 $\sim$ 自反、对称且传递。自反性保证每个 $a\in A$ 均有 $a\in[a]$，所以每个元素至少属于一个非空类。
+
+只剩下证明不同的类不能重叠。设 $[a]\cap[b]\ne\varnothing$，选择
+\[
+c\in[a]\cap[b].
+\]
+按等价类定义，$a\sim c$ 且 $b\sim c$；对称性给出 $c\sim b$，传递性于是得 $a\sim b$。由引理~\ref{lem:ch09-classes-equal}，有
+\[
+[a]=[b].
+\]
+故只要两类有交集，它们就完全相等。这说明\emph{互不相同}的等价类必两两不交，且每个元素已知至少属于一个类，因此全体等价类构成 $A$ 的划分。
+\end{proof}
+
+定理解释了一个等价关系为何产生划分。但给定任意一个划分，是否都能反过来产生等价关系？答案也是肯定的。
+
+\begin{proposition}[每个划分对应一个等价关系]\label{prop:ch09-partition-relation}
+给定集合 $A$ 的任意划分 $\{P_i\}_{i\in I}$，存在 $A$ 上的等价关系，其等价类恰好是这些 $P_i$。
+\end{proposition}
+\begin{proof}
+定义
+\[
+a\sim b\quad\Longleftrightarrow\quad
+\text{存在 }i\in I\text{，使 }a,b\in P_i.
+\]
+因为每个 $a\in A$ 属于某个 $P_i$，故 $a\sim a$，满足自反性。若 $a,b$ 在同一划分块中，则 $b,a$ 也在该块中，所以对称。若 $a,b$ 在 $P_i$、$b,c$ 在 $P_j$ 中，则由 $b$ 的唯一归属可知 $P_i=P_j$，因此 $a,c$ 同类，满足传递性。
+
+所以 $\sim$ 是等价关系。根据定义，一个 $a\in P_i$ 的所有相关元素恰好是 $P_i$ 的元素，因而 $[a]=P_i$；这说明所给划分就是新关系的等价类划分。
+\end{proof}
+
+原作者在引理证明之后开了一个谐音玩笑，强调引理正好帮助完成了定理。这里的真正数学关系是：\emph{两类有交集便相等}，正是划分唯一性所需要的关键补步。
+
+\section{抽象与一般化}
+
+模 $5$、模 $6$、下取整、两个整数之和为偶数，乃至词语押韵，在具体对象上差别很大；但从产生划分的角度看，它们都仅需要\textbf{自反、对称、传递}三个条件。数学家因此能够越过计算细节，研究共同的抽象结构。
+
+亨利·庞加莱曾说过一句意味深长的话：数学是给不同的事物取同一个名字的艺术。实数、整数、矩阵或其他对象看起来迥异，却可能具有同样的代数本质。抓住这种共同结构并为它命名，就能建立一套适用范围广泛的理论。下一节群论导论还将展示“群”这一重要抽象名称。原作者还用一部好莱坞电影的不同翻拍版本打趣：无论演员、布景怎样变化，若主要剧情没变，抽象出来的结构便是一样的。
+
+\begin{definition}[两个集合之间的关系]\label{def:ch09-between}
+集合 $A$ 与 $B$ \textbf{之间的关系}，是对任意 $(a,b)\in A\times B$ 判定是否相关的一项规则。如果相关记 $a\sim b$，否则记 $a\not\sim b$。当 $B=A$ 时，这正是定义~\ref{def:ch09-relation}。
+\end{definition}
+
+\subsection*{函数也是特殊的关系}
+
+回忆第八章：函数 $f:A\to B$ 与关系 $\sim$ 都关联两个集合中的元素，且关联的次序不可随意交换。对于函数，我们写 $f(a)=b$；对关系，我们写 $a\sim b$。两者其实都可以用\textbf{有序对的集合}表示。
+
+\begin{note}[关系与函数的有序对表达]\label{note:ch09-graphs}
+\begin{enumerate}
+\item 从 $A$ 到 $B$ 的关系 $\sim$ 等价于某个子集 $R\subseteq A\times B$，规定
+\[
+(a,b)\in R\ \Longleftrightarrow\ a\sim b.
+\]
+\item 函数 $f:A\to B$ 等价于其图像（graph）
+\[
+F=\{(a,f(a)):a\in A\}\subseteq A\times B.
+\]
+即 $(a,b)\in F$ 当且仅当 $f(a)=b$。
+\end{enumerate}
+\end{note}
+
+例如实函数在平面上的图像，就是把全部有序对 $(x,f(x))$ 画出来。从集合角度看，任何 $A\times B$ 的子集都是一个关系；但要成为函数，还必须满足额外要求。一般关系允许某个 $a\in A$ 与\emph{任何} $b\in B$ 都无关，也允许它与两个不同的 $b,c$ 都相关。函数却必须对每个输入\emph{存在唯一}输出。
+
+\begin{definition}[以关系定义函数]\label{def:ch09-graph-function}
+从 $A$ 到 $B$ 的函数，就是满足下列性质的关系 $F\subseteq A\times B$：
+\[
+\forall a\in A,\ \exists! b\in B,\quad (a,b)\in F.
+\]
+\end{definition}
+
+“存在唯一一个”是函数的全部核心：它没有禁止 $(a_1,b)$ 和 $(a_2,b)$ 同时属于函数图像，因此通常并不要求单射；也没有要求每个 $b\in B$ 都被某个 $a$ 命中，因此通常并不要求满射。两者对应第八章的单射与满射的额外条件。
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{p{.27\linewidth}p{.63\linewidth}}\toprule
+\textbf{学习阶段}&\textbf{对函数的认识}\\\midrule
+小学&把公式（例如 $x^2$）看成函数。\\
+初中&学习图像与竖线检验。\\
+高中&每个输入只有一个输出。\\
+第八章&定义域的每个元素被映入陪域中的唯一元素。\\
+第九章初步&把函数视为 $A\times B$ 的一个特殊子集。\\
+第九章进一步&函数是具有 $\forall a\ \exists!b$ 性质的关系。\\
+更高层次&在集合范畴中把函数视为态射。\\\bottomrule
+\end{tabular}
+\caption{原书第 306 页从小学到范畴论的七层函数观念，重排为中文表格。}
+\end{table}
+
+% --- 原分节：ch09-3.tex ---
+\section{补充例题：偏序关系}
+
+关系是极其一般的概念。等价关系是其中满足自反性、对称性和传递性的一类。还有另一种非常重要的特殊关系，它并不符合本章等价类的主线，因此原作者将其放在补充例题中。
+
+例~\ref{ex:ch09-geq} 表明不等式 $\ge$ 不是等价关系，它虽自反且传递，却不对称。另一方面，$\le$ 具有如下关键性质：如果 $a\le b$ 且 $b\le a$，那么一定有 $a=b$。这不是对称性，而是\textbf{反对称性}（antisymmetry）。既然 $=$ 的三个重要性质被抽象为等价关系，数学家也将 $\le$ 的三个重要性质抽象为\textbf{偏序关系}。
+
+\begin{definition}[偏序关系与偏序集]\label{def:ch09-partial-order}
+设 $\preccurlyeq$ 是集合 $A$ 上的关系。如果满足
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{自反性}：$\forall a\in A,\ a\preccurlyeq a$；
+\item \textbf{反对称性}：$a\preccurlyeq b$ 且 $b\preccurlyeq a$ 蕴涵 $a=b$；
+\item \textbf{传递性}：$a\preccurlyeq b$ 且 $b\preccurlyeq c$ 蕴涵 $a\preccurlyeq c$，
+\end{enumerate}
+则称 $\preccurlyeq$ 为 $A$ 上的\textbf{偏序关系}（partial order），而二元组 $(A,\preccurlyeq)$ 称为\textbf{偏序集}（poset）。
+\end{definition}
+
+注意偏序\emph{没有}要求任意两个元素都可比较。实数上的 $\le$ 符合更强的要求——对于任意实数 $a,b$，至少一个 $a\le b$ 或 $b\le a$ 成立——但普通偏序不需要满足这一条件。例如两个集合 $C,D$ 完全可以既没有 $C\subseteq D$，又没有 $D\subseteq C$。
+
+\begin{example}[包含关系是偏序]\label{ex:ch09-subset-order}
+在 $\mathcal P(\mathbb N)$ 上规定
+\[
+a\preccurlyeq b\quad\Longleftrightarrow\quad a\subseteq b.
+\]
+\textbf{自反性：}每个集合都是自身的子集。
+
+\textbf{反对称性：}若 $a\subseteq b$ 且 $b\subseteq a$，按第三章证明集合相等的方法可知 $a=b$。
+
+\textbf{传递性：}若 $a\subseteq b$ 且 $b\subseteq c$，任取 $x\in a$，由第一个包含得 $x\in b$，再由第二个包含得 $x\in c$，于是 $a\subseteq c$。
+
+三个条件均满足，因此子集关系是偏序关系。例如 $\{1,4,6\}\subseteq\{1,2,4,6,7\}$，而 $\{1,2,3\}$ 和 $\{2,3,4\}$ 互不包含。
+\end{example}
+
+\subsection*{哈斯图}
+
+有限偏序集可以用\textbf{哈斯图}（Hasse diagram）绘制。点代表元素；若 $x\prec y$ 且不存在严格介于两者之间的元素，就在 $x$ 与 $y$ 之间画边，并把 $y$ 放在较高位置。通常省略自反环及传递性可推知的边。
+
+下面画出 $\mathcal P(\{1,2,3\})$ 在子集包含关系下的哈斯图。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.83]
+\node (z) at (0,0) {$\varnothing$};
+\node (a) at (-2.6,1.4) {$\{1\}$};
+\node (b) at (0,1.4) {$\{2\}$};
+\node (c) at (2.6,1.4) {$\{3\}$};
+\node (ab) at (-2.6,2.9) {$\{1,2\}$};
+\node (ac) at (0,2.9) {$\{1,3\}$};
+\node (bc) at (2.6,2.9) {$\{2,3\}$};
+\node (top) at (0,4.3) {$\{1,2,3\}$};
+\foreach \x in {a,b,c}{\draw[elegantblue,thick] (z)--(\x);}
+\foreach \u/\v in {a/ab,a/ac,b/ab,b/bc,c/ac,c/bc,ab/top,ac/top,bc/top}{
+\draw[elegantblue,thick] (\u)--(\v);}
+\end{tikzpicture}
+\caption{集合 $\{1,2,3\}$ 的幂集按包含关系构成的哈斯图。}
+\end{figure}
+
+习题 9.36 将让你证明整除关系在 $\mathbb N$ 上构成偏序，并亲手绘制有限集合 $\{1,2,3,5,6,10,15,30\}$ 的哈斯图。它的节点排列与本图颇为相似。
+
+\section*{第九章：学习建议}
+\addcontentsline{toc}{section}{第九章：学习建议}
+
+首先，再看定义~\ref{def:ch09-equivalence} 的三条条件。\textbf{自反性}必须保证\emph{每一个} $a\in A$ 都有 $a\sim a$；若漏掉任何一个，自反性就不成立。然而\textbf{对称性}和\textbf{传递性}都是条件式，必须先具备前件才能要求后件成立。例如对集合 $\{a,b,c\}$ 仅规定
+\[
+a\sim a,\qquad b\sim b,\qquad c\sim c
+\]
+且没有其他相关对，它\emph{确实}自反、对称而且传递。条件式的\textbf{空真}正是第五章真值表所解释的现象。
+
+作者接着用较长篇幅介绍伽罗瓦的数学史故事。埃瓦里斯特·伽罗瓦在青年时期对群论作出重要贡献，却屡次未能获得应有认可；他也投入法国动荡时期的政治活动，并遭遇个人情感上的挫折。原作者幽默地想象，假如当时就有 Twitter，伽罗瓦一定是最令人着迷的数学家之一。伽罗瓦在二十岁时因决斗早逝，这是一段令人惋惜的历史。但具体决斗的原因与传闻不应未经考证就被当作确切事实；这里将它作为原作者的历史叙述保留。
+
+最后，作者给出全书主要章节的最后一组学习建议：\textbf{尝试从数学中找到快乐。} 与同学建立学习小组，让彼此间的友谊比竞争更重要；做作业或研究时接受暂时不知道答案的状态，体验独立寻找思路的过程；数学的领域极广，不喜欢某个分支不代表自己不适合数学；主动向年龄更小的学生或非数学专业者分享数学，以热情与耐心吸引他们。人们可能很快忘记你教过的具体公式，却会记得你对数学的热爱。
+
+% --- 原分节：ch09-exercises-1.tex ---
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{qexercise}
+举出四个本章没有提过的\textbf{关系}实例：其中两个来自日常生活，另两个来自数学。
+\end{qexercise}
+\begin{qexercise}
+设 $A=\{1,2,3,4,5\}$。分别列出下列规则下所有满足 $a\sim b$ 的有序对 $(a,b)$：
+\begin{enumerate}[label=(\alph*)]
+\item $a<b$；\item $a\mid b$；
+\item $a\ge b$；\item $a+b$ 为奇数。
+\end{enumerate}
+\end{qexercise}
+\begin{qexercise}
+\begin{enumerate}[label=(\alph*)]
+\item 列出集合 $\{1,2\}$ 的\textbf{全部}划分。
+\item 列出集合 $\{a,b,c\}$ 的\textbf{全部}划分。
+\end{enumerate}
+\end{qexercise}
+\begin{qexercise}
+举出四个本章没有提到的\textbf{划分}：两个来自现实生活，两个来自数学。
+\end{qexercise}
+\begin{qexercise}
+集合 $A=\{w,x,y,z\}$ 上的关系仅有以下六对：
+\[
+(z,z),\ (x,y),\ (y,x),\ (w,w),\ (x,x),\ (y,y).
+\]
+判断它是否自反、对称、传递。成立的性质无须论证；不成立的给出失败的原因。若它是等价关系，列出等价类。
+\end{qexercise}
+\begin{qexercise}
+集合 $A=\{w,x,y,z\}$ 上的关系仅有以下六对：
+\[
+(y,y),\ (y,x),\ (w,y),\ (w,x),\ (x,y),\ (x,x).
+\]
+分别判断自反性、对称性、传递性，不成立时指出反例。若三个性质全成立，列出等价类。
+\end{qexercise}
+\begin{qexercise}
+在 $A=\{1,2,3,4,5,6\}$ 上给定等价关系，它的\textbf{全部}相关对为
+\[
+\begin{gathered}
+(1,1),(2,2),(3,3),(4,4),(5,5),(6,6),(1,2),\\
+(2,1),(4,5),(5,4),(5,6),(6,5),(4,6),(6,4).
+\end{gathered}
+\]
+求全部不同的等价类。
+\end{qexercise}
+\begin{qexercise}
+原书给出：“在 $\mathbb N$ 上的关系，全部相关对为 $\{a\sim a:a\in\mathbb Z\}$”，并解释为 $1\sim1,2\sim2,3\sim3,\ldots$。判断该关系是否为等价关系。
+
+\textbf{原文定义域不一致：}若关系定义在 $\mathbb N$ 上，相关对必须属于 $\mathbb N\times\mathbb N$，不能把所有负整数对一并列入。按照作者后面的解释，原意显然是 $\{(a,a):a\in\mathbb N\}$，即自然数上的恒等关系；应将两种读法区分开来。
+\end{qexercise}
+\begin{qexercise}
+在 $\{1,2,3,4\}$ 上分别举例构造：
+\begin{enumerate}[label=(\alph*)]
+\item 自反、对称，却不传递的关系；
+\item 自反、传递，却不对称的关系；
+\item 对称、传递，却不自反的关系；
+\item 自反、对称、传递三者均不成立的关系。
+\end{enumerate}
+\end{qexercise}
+\begin{qexercise}
+设 $A=\mathcal P(\mathbb N)$，关系由 $a\sim b$ 当且仅当 $a\subseteq b$ 给出。它是否自反、对称、传递？逐项证明或给出反例；它是否为等价关系？
+\end{qexercise}
+\begin{qexercise}
+设 $\mathbb N$ 上的关系为 $a\sim b$ 当且仅当 $a\mid b$。它自反吗？对称吗？传递吗？逐项说明并判断是否为等价关系；若是，则描述等价类。
+\end{qexercise}
+\begin{qexercise}
+下列每项都定义了 $\mathbb R$ 上的关系。判断是否为等价关系；若是，证明三性质并描述等价类；若不是，给出失败性质的反例。
+\begin{enumerate}[label=(\alph*)]
+\item $a-b\in\mathbb N$；\item $a-b\in\mathbb Z$；
+\item $a-b\in\mathbb Q$；\item $a-b\in\mathbb R$。
+\end{enumerate}
+\end{qexercise}
+\begin{qexercise}
+原书声称下列关系都是 $\mathbb Z$ 上的等价关系。逐项证明，并写出它们的等价类：
+\begin{enumerate}[label=(\alph*)]
+\item $a\equiv b\pmod6$；
+\item $7a-3b$ 为偶数；
+\item $a^2\equiv b^2\pmod4$；
+\item $a^2+b^2$ 为偶数；
+\item $2a+b\equiv0\pmod3$；
+\item $a+3b\equiv0\pmod4$。
+\end{enumerate}
+\end{qexercise}
+\begin{qexercise}
+在整数集上，分别判断以下关系的自反、对称、传递性。成立则简述理由，失败则给反例；若为等价关系，列出等价类：
+\begin{enumerate}[label=(\alph*)]
+\item $a^2=b^2$；
+\item $|a-b|\le5$。
+\end{enumerate}
+\end{qexercise}
+\begin{qexercise}
+在整数集上，分别判断以下关系的自反、对称、传递性；若为等价关系，列出等价类：
+\begin{enumerate}[label=(\alph*)]
+\item $a\ne b$；
+\item $ab\ge0$。
+\end{enumerate}
+\end{qexercise}
+\begin{qexercise}
+令 $A=\{a,b,c,d\}$，举例构造一个既\emph{不自反}、又\emph{不对称}、也\emph{不传递}的关系。
+\end{qexercise}
+\begin{qexercise}
+在 $\mathbb R\times\mathbb R$ 上定义
+\[
+(a,b)\sim(c,d)\quad\Longleftrightarrow\quad
+|a|+|b|=|c|+|d|.
+\]
+证明这是等价关系。
+\end{qexercise}
+\begin{qexercise}
+设 $A$ 为非空集合，$\mathcal P$ 是 $A$ 的一个划分（这里 $\mathcal P$ 表示集合族而非幂集运算）。例如 $A=\{1,2,3,4\}$ 时，可以取
+\[
+\mathcal P=\{\{1,3\},\{2\},\{4\}\}.
+\]
+原书定义关系：“若存在 $Q\in\mathcal P$，使 $a\in Q$ 且 $b\in C$，则 $a\sim b$”，并要求证明这是等价关系。
+
+\textbf{题意说明：}其中的 $C$ 在这道题里从未定义；根据“两个元素属于同一个划分块”及命题~\ref{prop:ch09-partition-relation}，正确应为 $a,b\in Q$。在这项必要的文字修复下证明原意，同时注明原稿笔误。
+\end{qexercise}
+
+% --- 原分节：ch09-exercises-2.tex ---
+\begin{qexercise}
+设 $d\in\mathbb N$，令
+\[
+P=\{\ldots,-3d,-2d,-d,0,d,2d,3d,\ldots\}.
+\]
+在 $\mathbb N$ 上定义 $a\sim b$ 当且仅当 $a-b\in P$。分别判断其自反、对称、传递性；若为等价关系，列出等价类。
+\end{qexercise}
+\begin{qexercise}
+设 $\mathrm{PEEPS}$ 表示世界上的所有人；同一天生日的人之间的关系构成等价关系。再举三个\textbf{不同}的现实生活中的等价关系例子。
+\end{qexercise}
+\begin{qexercise}
+设 $A=\{a,b,c,d,e\}$，已知 $\sim$ 为 $A$ 上的等价关系，恰好有两个等价类，并且
+\[
+b\sim e,\qquad c\sim d,\qquad a\sim e.
+\]
+列出所有相关的有序对。
+\end{qexercise}
+\begin{qexercise}
+我们希望将分数“约成最简”的直觉表述得严格一些。一个分数 $\frac ab$ 表示为有序对 $(a,b)$，其中 $b\ne0$；两个分数相等可表达为 $ad=bc$。
+
+设
+\[
+A=\{(a,b):a,b\in\mathbb Z,\ b\ne0\}.
+\]
+定义
+\[
+(a,b)\sim(c,d)\quad\Longleftrightarrow\quad ad=bc.
+\]
+证明它是 $A$ 上的等价关系。\footnote{传递性不能只对等式机械相乘而不说明为什么能约去中间分母；按假设 $b,d,f$ 均非零，可合法消去。}
+\end{qexercise}
+\begin{qexercise}
+设 $A$ 是无限集合。
+\begin{enumerate}[label=(\alph*)]
+\item 给出 $A$ 上一个只有\textbf{有限多个}等价类的等价关系。
+\item 给出 $A$ 上一个有\textbf{无穷多个}等价类的等价关系。
+\end{enumerate}
+\end{qexercise}
+\begin{qexercise}
+\begin{enumerate}[label=(\alph*)]
+\item 在 $\mathbb Z$ 上定义：$a\sim b$ 当且仅当 $a\equiv b\pmod2$ \textbf{且} $a\equiv b\pmod3$。是否为等价关系？
+\item 在 $\mathbb Z$ 上定义：$a\sim b$ 当且仅当 $a\equiv b\pmod2$ \textbf{或} $a\equiv b\pmod3$。是否为等价关系？
+\end{enumerate}
+\end{qexercise}
+\begin{qexercise}
+设 $\sim_1,\sim_2$ 都是集合 $A$ 上的等价关系。定义
+\[
+a\sim b\quad\Longleftrightarrow\quad
+(a\sim_1 b)\land(a\sim_2 b).
+\]
+判断 $\sim$ 是否\emph{必定}为等价关系。证明或给出具体反例，并解释其合理性。
+\end{qexercise}
+\begin{qexercise}
+设 $\sim_1,\sim_2$ 都是集合 $A$ 上的等价关系。定义
+\[
+a\sim b\quad\Longleftrightarrow\quad
+(a\sim_1 b)\lor(a\sim_2 b).
+\]
+判断 $\sim$ 是否\emph{必定}为等价关系。若不成立，给出集合 $A$ 及两种真正的等价关系 $\sim_1,\sim_2$，再指出上述关系怎样失败。
+\end{qexercise}
+\begin{qexercise}
+设 $\sim_1$ 是集合 $A$ 上的等价关系，$\sim_2$ 是集合 $B$ 上的等价关系。在 $A\times B$ 上规定
+\[
+(a,b)\sim(c,d)\quad\Longleftrightarrow\quad
+(a\sim_1 c)\land(b\sim_2 d).
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 证明 $\sim$ 是 $A\times B$ 上的等价关系。
+\item 用 $\sim_1,\sim_2$ 的等价类描述 $\sim$ 的等价类。
+\end{enumerate}
+\end{qexercise}
+\begin{qexercise}
+若 $\sim$ 是无限集合 $A$ 上的等价关系，它一定具有\textbf{无穷多个}等价类吗？证明你的回答。
+\end{qexercise}
+\begin{qexercise}
+找出一个熟悉的等价关系，其等价类恰好是
+\[
+\{\ldots,-6,-3,0,3,6,\ldots\},\
+\{\ldots,-5,-2,1,4,7,\ldots\},\
+\{\ldots,-4,-1,2,5,8,\ldots\}.
+\]
+\end{qexercise}
+\begin{qexercise}
+找出一个熟悉的等价关系，其等价类依次是
+\[
+\{0\},\ \{-1,1\},\ \{-2,2\},\ \{-3,3\},\ldots.
+\]
+\end{qexercise}
+\begin{qexercise}
+指出下面这段\textbf{伪证明}的错误：
+
+“如果 $\sim$ 是集合 $A$ 上一个同时具有对称性和传递性的关系，那么它也一定自反。
+
+\emph{伪证明。} 因为 $\sim$ 对称，所以若 $a\sim b$，则 $b\sim a$。再由传递性，从 $a\sim b$ 和 $b\sim a$ 推出 $a\sim a$。因此自反性成立。”
+
+注意推理从条件“若 $a\sim b$”开始，却并未证明对于\emph{任意} $a$ 都存在这样的 $b$。
+\end{qexercise}
+\begin{qexercise}
+定义~\ref{def:ch09-graph-function} 建立了函数与关系的联系。
+\begin{enumerate}[label=(\alph*)]
+\item 举出一个函数 $f_1:A\to B$，使按 $a\sim b\iff f_1(a)=b$ 定义的关系成为等价关系。
+\item 再举出一个函数 $f_2:A\to B$，使同样的规则\emph{不是}等价关系。
+\end{enumerate}
+\textbf{类型说明：} 要在同一个集合上讨论自反、对称、传递性，应选 $A=B$。原书在题面没有明确写出这一点，因此对任意不同的 $A,B$，不宜直接谈“它是 $A$ 上的等价关系”。
+\end{qexercise}
+\begin{qexercise}
+从 $\{1,2,3\}$ 到自身共有多少种关系？对每个 $n\in\mathbb N$，从 $\{1,2,\ldots,n\}$ 到自身共有多少种函数？又有多少种\textbf{不是函数}的关系？
+\end{qexercise}
+\begin{qexercise}
+对 $n\in\mathbb N$，设 $a\sim_n b$ 当且仅当 $a\equiv b\pmod n$，等价类为 $[0],[1],\ldots,[n-1]$。
+\begin{enumerate}[label=(\alph*)]
+\item 依模 $4$ 等价类，列出加法表与乘法表。
+\item 依模 $5$ 等价类，列出加法表与乘法表。
+\item 依模 $6$ 等价类，列出加法表与乘法表。
+\item 观察下面模 $3$ 的表格及你自己求得的三个表格，指出若干有趣的规律。
+\end{enumerate}
+\begin{center}\small
+\begin{tabular}{c|ccc}
+$+$&$[0]$&$[1]$&$[2]$\\\hline
+$[0]$&$[0]$&$[1]$&$[2]$\\
+$[1]$&$[1]$&$[2]$&$[0]$\\
+$[2]$&$[2]$&$[0]$&$[1]$
+\end{tabular}
+\hspace{9mm}
+\begin{tabular}{c|ccc}
+$\cdot$&$[0]$&$[1]$&$[2]$\\\hline
+$[0]$&$[0]$&$[0]$&$[0]$\\
+$[1]$&$[0]$&$[1]$&$[2]$\\
+$[2]$&$[0]$&$[2]$&$[1]$
+\end{tabular}
+\end{center}
+\end{qexercise}
+\begin{qexercise}
+根据说明~\ref{note:ch09-graphs}，$\mathbb R$ 或 $\mathbb Z$ 上的二元关系可以画成 $\mathbb R^2$ 中的阴影区域，或整数格点上的点。根据下面的\textbf{原书六幅关系图}，分别确定其熟悉的数学关系。
+\input{figures/ch09-ex35.tex}
+\end{qexercise}
+\begin{qexercise}
+本章补充例题介绍了偏序关系。
+\begin{enumerate}[label=(\alph*)]
+\item 令 $A=\mathbb N$，规定 $a\preccurlyeq b$ 当且仅当 $a\mid b$。证明 $\preccurlyeq$ 是 $A$ 上的偏序关系。
+\item 令 $A=\{1,2,3,5,6,10,15,30\}$，规定 $a\preccurlyeq b$ 当且仅当 $a\mid b$。绘制此偏序关系的哈斯图。
+\end{enumerate}
+\end{qexercise}
+
+% --- 原分节：ch09-group-1.tex ---
+\section*{群论导论}
+\addcontentsline{toc}{section}{群论导论}
+\markright{群论导论}
+
+十九世纪末，数学家不断发现，解决一个数学领域的问题所使用的工具，竟然同样适用于另一个领域。难道每遇到一个看起来不同的问题，就都要重新发明轮子吗？表面上迥异的对象，可能具有极为相近的基本结构。为了引出本节的主题，让我们先考察四种数学结构：虽然它们有许多差别，却共同满足五项重要性质。
+
+\subsection*{整数集与加法}
+
+考虑 $\mathbb Z$ 以及通常的加法 $+$。
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{二元运算（binary operation）。} 加法把两个整数结合起来，得到一个数。
+\item \textbf{封闭性（closure）。} 若 $m,n\in\mathbb Z$，则 $m+n\in\mathbb Z$。
+\item \textbf{单位元（identity element）。} $0\in\mathbb Z$，对所有 $n\in\mathbb Z$，
+\[
+n+0=0+n=n.
+\]
+\item \textbf{逆元（inverse）。} 对每个 $n\in\mathbb Z$，整数 $-n$ 也在 $\mathbb Z$ 中，而且
+\[
+n+(-n)=(-n)+n=0.
+\]
+换言之，任何元素都能与它的逆元结合而得到单位元。
+\item \textbf{结合律（associativity）。} 若 $k,m,n\in\mathbb Z$，则
+\[
+(k+m)+n=k+(m+n).
+\]
+\end{enumerate}
+
+\subsection*{非零实数集与乘法}
+
+考虑 $\mathbb R\setminus\{0\}$，运算为通常的实数乘法 $\times$。
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{二元运算。} 乘法把两个实数结合成一个数。
+\item \textbf{封闭性。} 若 $x,y$ 均是非零实数，则 $x\times y$ 仍是非零实数。
+\item \textbf{单位元。} $1$ 是非零实数，对所有非零实数 $x$，
+\[
+x\times1=1\times x=x.
+\]
+\item \textbf{逆元。} 对非零实数 $x$，其倒数 $x^{-1}=1/x$ 也非零，而且
+\[
+x\times\frac1x=\frac1x\times x=1.
+\]
+\item \textbf{结合律。} 对非零实数 $x,y,z$，
+\[
+(x\times y)\times z=x\times(y\times z).
+\]
+\end{enumerate}
+
+请注意：如果将 $0$ 也纳入实数乘法结构，那么 $0$ 就没有乘法逆元，所以这里必须明确\textbf{非零}这一条件。
+
+\subsection*{集合 $\{0,1,2,3,4,5\}$ 与模 $6$ 加法}
+
+在集合
+\[
+G_6=\{0,1,2,3,4,5\}
+\]
+上进行模 $6$ 加法，记为 $+_6$。例如
+\[
+4+_6 5=3,
+\]
+因为 $4+5=9\equiv3\pmod6$。
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{二元运算。} 模 $6$ 加法把两个数结合成另一个数。
+\item \textbf{封闭性。} 若 $m,n\in G_6$，则 $m+_6n$ 是 $G_6$ 中唯一的余数代表元。
+\item \textbf{单位元。} $0\in G_6$，且对所有 $n\in G_6$，
+\[
+n+_6 0=0+_6 n=n.
+\]
+\item \textbf{逆元。} 每个 $n\in G_6$ 都有 $m\in G_6$ 满足
+$n+_6m=m+_6n=0$，具体如下：
+\[
+\begin{array}{c|cccccc}
+n&0&1&2&3&4&5\\\hline
+m&0&5&4&3&2&1
+\end{array}
+\]
+每一列的两数相加都是 $6$ 的整数倍，\textbf{包括} $0+0=0=6\times0$；因此所有配对的模 $6$ 和均为 $0$。
+\item \textbf{结合律。} 对所有 $k,m,n\in G_6$，
+\[
+(k+_6m)+_6n=k+_6(m+_6n).
+\]
+\end{enumerate}
+
+\subsection*{可逆实 $2\times2$ 矩阵与矩阵乘法}
+
+设
+\[
+\mathrm{GL}_2(\mathbb R)=
+\left\{\begin{pmatrix}a&b\\c&d\end{pmatrix}:
+a,b,c,d\in\mathbb R,\ ad-bc\ne0\right\}.
+\]
+原著这里称其为“行列式非零的实 $2\times2$ 矩阵”，其中“实”表示四个矩阵元素都是实数。\footnote{名称 $\mathrm{GL}_2(\mathbb R)$ 在原书本节最后才引入，此处提前记出以统一书写；不改变原始集合。}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{二元运算。} 运算为矩阵乘法，两个 $2\times2$ 矩阵相乘仍给出一个 $2\times2$ 矩阵。
+\item \textbf{封闭性。} 若 $A,B$ 都满足行列式非零，则
+\[
+\det(AB)=\det(A)\det(B)\ne0;
+\]
+所以 $AB$ 仍可逆。此处引用线性代数中的行列式乘法公式。
+\item \textbf{单位元。} 矩阵
+\[
+I_2=\begin{pmatrix}1&0\\0&1\end{pmatrix}
+\]
+具有非零行列式，而且对任意 $2\times2$ 矩阵 $A$ 都满足
+\[
+AI_2=I_2A=A,
+\]
+即使 $A$ 本身不可逆也一样。
+\item \textbf{逆元。} 若
+\[
+A=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad
+\Delta=ad-bc\ne0,
+\]
+则
+\[
+A^{-1}=\frac1{\Delta}
+\begin{pmatrix}d&-b\\-c&a\end{pmatrix}
+\]
+仍具有非零行列式，且
+\[
+AA^{-1}=A^{-1}A=
+\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+例如
+\[
+AA^{-1}
+=\frac1\Delta
+\begin{pmatrix}
+ad-bc&-ab+ab\\cd-dc&-bc+ad
+\end{pmatrix}=I_2.
+\]
+\item \textbf{结合律。} 对任意三个 $2\times2$ 实矩阵 $A,B,C$，
+\[
+(AB)C=A(BC);
+\]
+矩阵乘法的结合律同样不要求三个矩阵可逆。
+\end{enumerate}
+
+至此，我们考察了四个“集合与运算”的配对：
+\[
+(\mathbb Z,+),\qquad
+(\mathbb R\setminus\{0\},\times),\qquad
+(G_6,+_6),\qquad
+(\mathrm{GL}_2(\mathbb R),\cdot).
+\]
+尽管这些对象差异很大，它们都具有二元运算、封闭性、单位元、逆元和结合律。如此重要的一组共同性质值得专门命名。原作者开玩笑地说，数学家为它们起了一个名称，然后让每位数学本科生花一个月学习：它们叫作\textbf{群}。
+
+\begin{definition}[群]\label{def:ch09-group}
+设 $G$ 为集合，$*$ 为 $G$ 上的二元运算，即它将任意 $a,b\in G$ 对应为唯一元素 $a*b\in G$。如果满足以下四条性质，就称 $(G,*)$ 为\textbf{群}（group）：
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{封闭性：}对所有 $a,b\in G$，有 $a*b\in G$。
+\item \textbf{单位元：}存在 $e\in G$，使所有 $a\in G$ 均满足 $a*e=e*a=a$。
+\item \textbf{逆元：}对每个 $a\in G$，存在 $b\in G$，使 $a*b=b*a=e$。
+\item \textbf{结合律：}对所有 $a,b,c\in G$，有
+\[
+(a*b)*c=a*(b*c).
+\]
+\end{enumerate}
+这四条称为\textbf{群公理}。\footnote{原稿强调：如果一开始就把“二元运算”定义为 $G\times G\to G$ 的函数，那么封闭性已包含在二元运算的定义里；作者仍把它单列，方便初学者核对。}
+\end{definition}
+
+由这套定义，我们立即可以研究任何群，而无需分别重复整数、实数、同余类或矩阵的运算证明。例如，群公理要求\emph{至少一个}单位元存在。那么单位元能不能有两个？
+
+\begin{proposition}[群的单位元唯一]\label{prop:ch09-group-identity-unique}
+若 $G$ 在运算 $*$ 下为群，则 $G$ 的单位元只有一个。
+\end{proposition}
+
+\begin{proof}
+反设存在两个\textbf{不同}的单位元 $e_1,e_2$。按单位元定义，对任意 $a\in G$ 都有
+\[
+a*e_1=e_1*a=a,\qquad a*e_2=e_2*a=a.
+\]
+因为 $e_1,e_2\in G$，上述式子当然也适用于它们。先在第一组等式中取 $a=e_2$，得到
+\[
+e_2*e_1=e_2.
+\]
+再在第二组等式中取 $a=e_1$，得到
+\[
+e_2*e_1=e_1.
+\]
+因此
+\[
+e_2=e_2*e_1=e_1,
+\]
+与 $e_1\ne e_2$ 矛盾。故单位元只能有一个。
+\end{proof}
+
+即使对于矩阵乘法，“不会出现第二个完全不同的单位矩阵”也值得认真想一想。命题~\ref{prop:ch09-group-identity-unique} 说明这并非只有矩阵才具有的特殊事实：\emph{任何满足群公理的集合与运算}都满足单位元唯一性。关于群的数学定理远不止这一条，事实上有整本书研究它们；四个出发点构成的群，都可以直接应用同样的抽象结论。
+
+接下来讨论两类重要的有限群：描述图形刚性对称的\textbf{二面体群}，以及描述元素重排的\textbf{置换群}。
+
+% --- 原分节：ch09-group-2.tex ---
+\input{figures/ch09-symmetry-process.tex}
+\subsection*{二面体群}
+
+想象一个放在平面上的正三角形。很快我们就要旋转、翻转它，所以先在三角形三个顶点上标出 $1,2,3$，以便区分位置的变化。作者幽默地解释：“我还没弄明白怎样把动态 GIF 放进印刷书里。”下面以六个静态状态图展示。
+
+\begin{figure}[htbp]\centering
+
+\chNineProcessInitial
+\caption{原著 PDF 第 327 页先展示未标记的三角形，再用顶点 $1,2,3$ 和字母 F 标记原始状态。}
+\end{figure}
+
+
+先做最不起眼的一件事：将三角形拿起而不进行任何转动，再放回原位。它的状态没有改变，但群论中恰好需要这样的\textbf{单位元}；我们记为 $1$（在别的群中也常写 $e$）。
+
+接着将三角形\textbf{顺时针旋转 $120^\circ$}，再放回原处，得到一个新状态，记为 $r$。继续顺时针转动 $120^\circ$ 得到 $r^2$，即总共旋转 $240^\circ$。再次旋转 $120^\circ$ 就回到原位，所以
+\[
+r^3=1.
+\]
+
+\begin{figure}[htbp]\centering
+\chNineProcessRotations
+\caption{原著第 327—328 页的连续旋转：初始位置、顺时针旋转 $120^\circ$ 和 $240^\circ$。顶点编号与 F 的方向同时改变。}
+\end{figure}
+此处的 $r^2$、$r^3$ 表示重复应用这一操作，并非实数乘法的平方或立方。\footnote{原作者自嘲，谈论顺时针与逆时针的方向越来越显得“过时”，因为许多学生已经不常看到指针式钟表，所以书中附上了转动箭头。}
+
+但这并不是三角形能有的全部位置。还可以沿竖直轴把三角形\textbf{翻过来}，并将它放回原来的平面区域。这种翻转记为 $f$。连续翻转两次又回到原位：
+\[
+f^2=1.
+\]
+
+\begin{figure}[htbp]\centering
+\chNineProcessReflections
+\caption{原著第 328 页沿竖直轴翻转正三角形：顶点 $2$ 保持在顶端，底部顶点 $1$ 和 $3$ 交换，字母 F 也镜像。}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\input{figures/ch09-group-triangles.tex}
+\caption{正三角形的六种刚性对称。顶点数字追踪旋转与翻转，字母 F 帮助识别正反面。}
+\label{fig:ch09-six-triangles}
+\end{figure}
+将翻转与 $120^\circ$ 或 $240^\circ$ 旋转组合，又得到两种状态，记为 $f*r$ 和 $f*r^2$。因此总共有\textbf{六个}对称变换：
+\[
+D_6=\{1,r,r^2,f,f*r,f*r^2\}.
+\]
+作者把它称为\textbf{六阶二面体群}（dihedral group of order $6$），写成 $D_6$。\footnote{某些教材将正三角形的这个群记为 $D_3$（按三角形边数），而原著采用 $D_6$（按群的元素数）。两套记法均存在，不宜仅按符号判断所谈群的阶。}
+
+这些操作怎样相乘？它们的运算是\textbf{先后施加三角形刚性变换}。例如原书以
+\[
+r^2*(f*r)
+\]
+为例，六种三角形状态说明所得仍是六种对称变换之一。这里须先\textbf{固定复合顺序}：以下的群乘法按照标准函数复合约定，$u*v=u\circ v$，即\emph{先施加右侧的变换，再施加左侧的变换}。因此原书这一算例写成
+\[
+r^2*(f*r)=f*r^2.
+\]
+
+\begin{figure}[htbp]\centering
+\chNineProcessComposition
+\caption{复原原著第 329 页用于说明复合的三幅连续三角形。这里演示的是原书画出的运动过程；代数式 $r^2*(f*r)=f*r^2$ 的顺序仍须依右侧先作用的函数复合约定独立核对。}
+\end{figure}
+也可以利用关系
+\[
+r^3=1,\quad f^2=1,\quad r*f=f*r^2
+\]
+直接检验。例如
+\[
+r^2*(f*r)=(r^2*f)*r=(f*r)*r=f*r^2.
+\]
+这里始终按\textbf{先右后左}的复合约定计算。\footnote{\textbf{原著顺序辨误：}英文 PDF 第 329 页通过“先取 $r^2$ 状态、再翻转、再旋转”描述示意图，但图形动作叙述和群乘积 $r^2*(f*r)$ 的标准右向左复合顺序并不完全一致。上文的代数等式与后面 $S_3$ 的函数复合采用同一严谨约定，不能把自然语言里的动作次序不加核验地替换成乘号次序。}
+
+\subsection*{对称群}
+
+\textbf{对称群}（symmetric group）的元素是某个集合到它自身的\textbf{双射}，也称\textbf{置换}。考虑集合 $\{1,2,3\}$ 的全部自双射。例如某个双射 $g$ 满足
+\[
+g(1)=2,\qquad g(2)=1,\qquad g(3)=3.
+\]
+为了简化记号，我们写成
+\[
+g=\begin{pmatrix}1&2&3\\2&1&3\end{pmatrix}.
+\]
+上行是输入，下行对应每个输入的输出。
+
+对三个元素的全部置换共有 $3!=6$ 种，这些置换构成\textbf{三阶对称群} $S_3$，亦即一个有六个元素的群。它们是
+\[
+\begin{aligned}
+g_1&=\begin{pmatrix}1&2&3\\1&2&3\end{pmatrix},&
+g_2&=\begin{pmatrix}1&2&3\\2&3&1\end{pmatrix},&
+g_3&=\begin{pmatrix}1&2&3\\3&1&2\end{pmatrix},\\[6pt]
+g_4&=\begin{pmatrix}1&2&3\\2&1&3\end{pmatrix},&
+g_5&=\begin{pmatrix}1&2&3\\1&3&2\end{pmatrix},&
+g_6&=\begin{pmatrix}1&2&3\\3&2&1\end{pmatrix}.
+\end{aligned}
+\]
+其运算为\textbf{函数复合}，因为双射复合仍然是双射（参见推论~\ref{cor:ch08-comp-bijective}）。例如对置换 $g_2$，
+\[
+g_2(1)=2,\quad g_2(2)=3,\quad g_2(3)=1.
+\]
+它与自身复合一次，便得到
+\[
+(g_2\circ g_2)(1)=3,\quad
+(g_2\circ g_2)(2)=1,\quad
+(g_2\circ g_2)(3)=2;
+\]
+这正是 $g_3$。因此
+\[
+g_2\circ g_2=g_3,\qquad
+g_2\circ g_2\circ g_2=g_1.
+\]
+其中 $g_1$ 是恒等函数，故为该群的单位元。
+
+注意与二面体群的对照：$g_2$ 三次复合回到单位元，如同 $r^3=1$；$g_4$ 与自身复合得到 $g_1$，如同 $f^2=1$。并且 $g_5$ 对应 $f*r$，$g_6$ 对应 $f*r^2$。为核实组合顺序，注意
+\[
+\begin{aligned}
+g_4\circ g_2
+&=\begin{pmatrix}1&2&3\\1&3&2\end{pmatrix}=g_5,\\[2pt]
+g_2\circ g_4
+&=\begin{pmatrix}1&2&3\\3&2&1\end{pmatrix}=g_6.
+\end{aligned}
+\]
+因此\emph{先做 $g_4$，再做 $g_2$}，对应的是 $g_2\circ g_4=g_6$，而非 $g_5$。原著 PDF 第 329 页把这一动作次序说成了 $g_5$，属于应予辨明的运算顺序笔误；正确的 $D_6$ 与 $S_3$ 对应关系则不受影响。六个元素依次对应为
+\[
+\begin{array}{c|cccccc}
+D_6&1&r&r^2&f&f*r&f*r^2\\\hline
+S_3&g_1&g_2&g_3&g_4&g_5&g_6
+\end{array}
+\]
+不仅元素个数相同，更重要的是\textbf{这两种群的运算表完全对应}：在 $D_6$ 中先组合两种操作，再将结果转成 $S_3$ 的相应元素，与先各自转换再在 $S_3$ 中复合，得到的是同一个结果。
+
+这种结构上的一一对应称为\textbf{同构}（isomorphism）。换句话说，尽管图形运动与函数重新排列的外观不同，作为\emph{带有运算的群}，$D_6$ 与 $S_3$ 具有相同的结构。
+
+\subsection*{群同构与阿贝尔群}
+
+回到最初的六元素集合，在模 $6$ 加法下形成的群叫作 $\mathbb Z_6$：
+\[
+\mathbb Z_6=(\{0,1,2,3,4,5\},+_6).
+\]
+它是否也与 $D_6$ 和 $S_3$ 同构？答案是\textbf{不}。虽然三个群都有六个元素，但任何保持运算的双射都不可能把 $\mathbb Z_6$ 变成 $D_6$ 或 $S_3$。
+
+为什么？因为同构不仅对应元素，也会保留运算所决定的\emph{结构性质}。要证明两个群不同构，只需找出其中一个具有、另一个不具有的这种性质即可。
+
+在 $\mathbb Z_6$ 中，元素 $1$ 能生成全部群元素：不断做模 $6$ 加法就得到
+\[
+\begin{aligned}
+1&=1,\\
+1+_6 1&=2,\\
+1+_6 1+_6 1&=3,\\
+1+_6 1+_6 1+_6 1&=4,\\
+1+_6 1+_6 1+_6 1+_6 1&=5,\\
+\underbrace{1+_6 1+_6 1+_6 1+_6 1+_6 1}_{6\text{ 次}}&=0.
+\end{aligned}
+\]
+所以 $\mathbb Z_6$ 有一个元素可以通过与自身反复运算产生\emph{全部六个元素}。这样的群称为\textbf{循环群}。但在 $D_6$ 与 $S_3$ 中，没有任何一个元素具有这一性质：旋转 $r$ 最多给出三种状态，而翻转类元素的平方便是单位元。因此 $\mathbb Z_6$ 不可能与另两者同构。
+
+数学家花了很长时间，才弄清楚哪些条件应该列入群的定义，哪些则不应该。例如，如果不要求结合律，那么结构太宽泛，很难证明许多有趣的定理。
+
+而群的定义中\textbf{并未}要求
+\[
+a*b=b*a.
+\]
+若一个群\emph{额外满足}交换律，就称它为\textbf{阿贝尔群}（abelian group）。例如
+\[
+(\mathbb Z,+),\qquad
+(\mathbb R\setminus\{0\},\times),\qquad
+\mathbb Z_6
+\]
+均是阿贝尔群；但 $D_6$ 与 $S_3$ 不是，因为某些旋转与翻转的先后次序会改变结果。实可逆矩阵群 $\mathrm{GL}_2(\mathbb R)$ 一般也不满足交换律。
+
+这就是为什么数学家没有把交换律列为群公理：若强制要求所有群的运算都可交换，就会把大量十分重要的例子排除在群论之外。群的定义在“足够一般”与“仍能得出有意义的结论”之间取得了恰当平衡。
+
+原作者以此结束全书：抽象的群论既深刻又灵活，而且极其美丽；他相信读者也会喜欢学习它。至此，从最直观的证明开始，经过直接证明、集合、归纳、逻辑、逆否、反证、函数、关系，我们终于看见了更大范围内\textbf{用共同公理理解不同数学对象}的力量。

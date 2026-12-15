@@ -1,0 +1,834 @@
+% --- 原分节：ch12-divisibility.tex ---
+% 原著第12章第12.1节，印刷303—305页
+\chapter{数论中的证明}\label{chap:number-theory}
+我们已经讨论过常见的证明技巧，并研究了贯穿数学各领域的两个基本概念：关系（特别是等价关系）和函数（特别是双射）。在之后的章节中，我们将通过若干数学分支的基本结论，说明这些证明方法是怎样实际运用的。首先研究数论。
+
+数论研究整数及其性质，是数学最古老的分支之一，其历史至少可以追溯到公元前五世纪的毕达哥拉斯学派。数论的许多问题表述简洁而富有吸引力，解法又常有优美的结构。有人称数学为科学的女王，而数论为数学的女王。本章的主要目的，是在已有知识上进一步介绍数论证明的典型方法。
+
+\section{整数的整除性质}\label{sec:number-theory-divisibility}
+我们已经知道，任何整数 $n\ge2$ 都可以分解为素数的乘积，而且除了因子次序外其分解唯一。本章稍后将严格证明这一重要结论；首先回顾第四章的整除定义和性质。
+
+\emph{素数}是只有 $1$ 与自身两个正因子的整数 $p\ge2$。若整数 $n\ge2$ 不是素数，则称为\emph{合数}。前十个素数是
+\[
+2,3,5,7,11,13,17,19,23,29;
+\]
+前十个合数是
+\[
+4,6,8,9,10,12,14,15,16,18.
+\]
+合数一定可以分解成两个严格介于 $1$ 与自身之间的整数之积。
+
+\noindent\textbf{引理 12.1}\quad 整数 $n\ge2$ 为合数，当且仅当存在整数 $a,b$ 满足
+\[
+n=ab,\qquad1<a<n,\quad1<b<n.
+\]
+
+\noindent\textbf{定理 12.2}\quad 设 $a,b,c\in\mathbb Z$ 且 $a\ne0$。
+\begin{enumerate}
+\item[(i)] 若 $a\mid b$，则 $a\mid bc$。
+\item[(ii)] 若 $a\mid b$、$b\mid c$ 且 $b\ne0$，则 $a\mid c$。
+\item[(iii)] 若 $a\mid b$ 且 $a\mid c$，则对任意整数 $x,y$，都有 $a\mid(bx+cy)$。
+\end{enumerate}
+\begin{proof}
+（i）由 $a\mid b$，存在整数 $q$ 使 $b=aq$。因此 $bc=a(qc)$，而 $qc\in\mathbb Z$，故 $a\mid bc$。
+
+（ii）存在整数 $q_1,q_2$ 满足 $b=aq_1$、$c=bq_2$，从而
+\[
+c=(aq_1)q_2=a(q_1q_2).
+\]
+由 $q_1q_2\in\mathbb Z$，得 $a\mid c$。
+
+（iii）由条件，有整数 $q_1,q_2$ 使 $b=aq_1$、$c=aq_2$。于是
+\[
+bx+cy=(aq_1)x+(aq_2)y=a(q_1x+q_2y),
+\]
+括号内为整数，故 $a\mid(bx+cy)$。
+\end{proof}
+
+\noindent\textbf{证明分析}\quad 三种证明的共同目标都是验证 $r\mid s$。按照定义，只需将 $s$ 表成 $rt$，其中 $t$ 是整数；不需要使用更复杂的定理。\hfill$\diamond$
+
+\noindent\textbf{定理 12.3}\quad 设 $a,b$ 为非零整数。
+\begin{enumerate}
+\item[(i)] 若 $a\mid b$ 且 $b\mid a$，则 $a=b$ 或 $a=-b$。
+\item[(ii)] 若 $a\mid b$，则 $|a|\le|b|$。
+\end{enumerate}
+\begin{proof}
+（i）由假设，$b=aq_1$、$a=bq_2$（$q_1,q_2\in\mathbb Z$）。因此
+\[
+a=bq_2=aq_1q_2.
+\]
+因为 $a\ne0$，约去 $a$ 得 $q_1q_2=1$。整数 $q_1,q_2$ 只能同时为 $1$ 或同时为 $-1$，故 $a=b$ 或 $a=-b$。
+
+（ii）写 $b=aq$，其中 $q\in\mathbb Z$。由于 $b\ne0$，有 $q\ne0$，于是 $|q|\ge1$，故
+\[
+|b|=|aq|=|a|\,|q|\ge|a|.
+\]
+\end{proof}
+
+\subsection*{第 12.1 节习题}
+\begin{enumerate}
+\item[\textbf{12.1}] 设 $a,b,c,d\in\mathbb Z$，$a,c\ne0$。证明：若 $a\mid b$ 且 $c\mid d$，则 $ac\mid(ad+bc)$。
+\item[\textbf{12.2}] 设 $a,b\in\mathbb Z$，$a\ne0$。证明：若 $a\mid b$，则 $a\mid(-b)$ 且 $(-a)\mid b$。
+\item[\textbf{12.3}] 设 $a,b,c\in\mathbb Z$，$a,c\ne0$。证明：若 $ac\mid bc$，则 $a\mid b$。
+\item[\textbf{12.4}] 对每个整数 $n$，证明 $3\mid(n^3-n)$。
+\item[\textbf{12.5}] 素数 $2$ 可写成 $1^3+1$。证明：若 $n=k^3+1\ge3$，其中 $k\in\mathbb Z$，则 $n$ 不是素数；也就是说，比一个整数立方大 $1$ 的素数只有一个。提示：
+\[
+k^3+1=(k+1)(k^2-k+1).
+\]
+\item[\textbf{12.6}] 证明：比完全立方数小 $1$ 的素数只有一个。
+\item[\textbf{12.7}] 对每个正整数 $n$，证明
+\[
+8\mid(5^{2n}+7).
+\]
+\item[\textbf{12.8}] 对每个正整数 $n$，证明
+\[
+5\mid(3^{3n+1}+2^{n+1}).
+\]
+\item[\textbf{12.9}] 对每个正整数 $n$，证明存在 $n$ 个连续正整数且每一个都是合数。提示：考虑
+\[
+(n+1)!+2,\ (n+1)!+3,\ldots,(n+1)!+(n+1).
+\]
+\item[\textbf{12.10}] （a）证明对所有正整数 $n$，$6\mid(5n^3+7n)$。（b）观察 $5+7=12$ 可被 $6$ 整除，提出并证明（a）的一个推广。
+\item[\textbf{12.11}] 设 $d\ne0$ 为整数，$a_1,\ldots,a_n,x_1,\ldots,x_n$ 共 $2n$ 个整数（$n\ge1$），且 $d\mid a_i$ 对所有 $i$ 成立。证明
+\[
+d\mid\sum_{i=1}^n a_ix_i.
+\]
+\item[\textbf{12.12}] 设 $p_n$ 为第 $n$ 个素数，$c_n$ 为第 $n$ 个合数，例如 $p_1=2,p_2=3,c_1=4,c_2=6$。求全部正整数 $n$，使 $|p_n-c_n|=1$。
+\item[\textbf{12.13}] （a）设奇正整数 $n$ 恰有 $k$ 个不同的正因子。$2n$ 有几个正因子？$4n$ 有几个？
+（b）若正整数 $n$ 不被 $3$ 整除，且恰有 $k$ 个不同正因子，那么 $3n$、$9n$ 各有几个正因子？
+（c）受（a）（b）启发，再提出并回答一个类似问题。
+\item[\textbf{12.14}] 设 $n\ge2$，$m$ 是所有小于 $n$ 且整除 $n$ 的正整数中的最大者。由于 $m\mid n$，可写 $n=mk$，其中 $k$ 为正整数。证明 $k$ 是素数。
+\end{enumerate}
+
+% --- 原分节：ch12-division-algorithm.tex ---
+% 原著第12章第12.2节，原书305—310页
+\section{带余除法定理}\label{sec:division-algorithm}
+前面我们已多次研究整除关系 $a\mid b$，其中 $a,b\in\mathbb Z$、$a\ne0$。小学阶段的除法则更常关注商和余数。例如
+\[
+17=5\cdot3+2,\qquad42=6\cdot7+0.
+\]
+第一个式子的商是 $3$、余数是 $2$；第二个式子的商是 $7$、余数是 $0$，并说明 $6\mid42$。
+
+对正整数 $a,b$，我们希望唯一地写出 $b=aq+r$，其中 $q,r$ 为整数，$0\le r<a$。这个重要结果称为\emph{带余除法定理}（原著称 Division Algorithm），虽然陈述简单，但严格证明并不完全显然。
+
+为了证明商和余数的存在性，考虑所有非负的 $b-ax$，即集合
+\[
+S=\{b-ax:x\in\mathbb Z,\ b-ax\ge0\}.
+\]
+如果 $S$ 非空，则由良序原理它有最小元素 $r$。把 $r$ 写为 $b-aq$，就得到所需的分解；接下来再利用最小性证明 $r<a$。
+
+\noindent\textbf{定理 12.4（带余除法定理）}\quad 对任意正整数 $a,b$，存在\emph{唯一}的整数 $q,r$，使
+\[
+b=aq+r,\qquad0\le r<a.
+\]
+\begin{proof}
+先证存在性。令
+\[
+S=\{b-ax:x\in\mathbb Z,\ b-ax\ge0\}.
+\]
+取 $x=0$ 时有 $b\in S$，故 $S$ 非空。由良序原理，$S$ 有最小元素 $r$，且 $r\ge0$。由于 $r\in S$，存在整数 $q$ 使 $r=b-aq$，从而 $b=aq+r$。
+
+反设 $r\ge a$。令 $t=r-a\ge0$，因为 $a>0$，有 $t<r$。另一方面，
+\[
+t=r-a=b-aq-a=b-a(q+1),
+\]
+所以 $t\in S$，与 $r$ 的最小性矛盾。因此 $0\le r<a$。
+
+再证唯一性。若另一对整数 $q',r'$ 也满足
+\[
+b=aq'+r',\qquad0\le r'<a,
+\]
+不妨设 $r'\ge r$。两式相减得
+\[
+a(q-q')=r'-r.
+\]
+由 $0\le r'-r<a$，且 $a\mid(r'-r)$，只能有 $r'-r=0$。所以 $r=r'$，再由 $a\ne0$ 得 $q=q'$。
+\end{proof}
+
+\noindent\textbf{推论 12.5（一般形式）}\quad 设 $a,b\in\mathbb Z$ 且 $a\ne0$，则存在唯一的整数 $q,r$，使
+\[
+b=aq+r,\qquad0\le r<|a|.
+\]
+证明留作习题~12.20。
+
+虽然定理的证明是存在性证明，没有直接给出算法步骤，但它与我们熟悉的长除法相符。例如 $89$ 除以 $14$，最大的不超过 $89$ 的 $14$ 的非负整数倍是 $14\cdot6=84$，所以余数为 $89-84=5$，即
+\[
+89=14\cdot6+5.
+\]
+
+\noindent\textbf{例 12.6}\quad 按推论~12.5，分别求下列 $a,b$ 所对应的商 $q$、余数 $r$：
+（i）$a=17,b=78$；
+（ii）$a=-17,b=78$；
+（iii）$a=17,b=-78$；
+（iv）$a=-17,b=-78$。
+
+\noindent\textbf{解}\quad（i）由于
+\[
+78=17\cdot4+10,
+\]
+有 $q=4,r=10$。
+（ii）改写为 $78=(-17)(-4)+10$，故 $q=-4,r=10$。
+
+（iii）先取负得到 $-78=17(-4)-10$，但余数必须非负。进一步改写为
+\[
+-78=17(-5)+7,
+\]
+故 $q=-5,r=7$。
+（iv）由上式可写为 $-78=(-17)\cdot5+7$，故 $q=5,r=7$。\hfill$\diamond$
+
+带余除法的一个基本推论是：任意整数 $b$ 要么为 $2q$，要么为 $2q+1$；这就是奇偶性的分类。对除数 $3$，每个整数则恰有 $3q,3q+1,3q+2$ 三种形式之一。
+
+更一般地，给定整数 $n\ge2$，每个整数 $b$ 都能唯一表示为
+\[
+b=nq+r,\qquad 0\le r<n.
+\]
+于是 $b\equiv r\pmod n$，即 $b$ 属于模 $n$ 等价类 $[r]$。因此模 $n$ 的全部剩余类
+\[
+[0],[1],\ldots,[n-1]
+\]
+彼此不交，且并集为 $\mathbb Z$，恰构成整数集的一个划分。对于 $0\le r<n$，
+\[
+[r]=\{nq+r:q\in\mathbb Z\}.
+\]
+例如模 $3$ 的三个剩余类为
+\[
+\begin{aligned}
+[0]&=\{\ldots,-6,-3,0,3,6,\ldots\},\\
+[1]&=\{\ldots,-5,-2,1,4,7,\ldots\},\\
+[2]&=\{\ldots,-4,-1,2,5,8,\ldots\}.
+\end{aligned}
+\]
+
+\subsection*{第 12.2 节习题}
+\begin{enumerate}
+\item[\textbf{12.15}] 对下列整数 $a,b$ 应用带余除法定理，求商与余数：
+（a）$a=17,b=125$；（b）$a=-17,b=125$；
+（c）$a=8,b=96$；（d）$a=-8,b=96$；
+（e）$a=22,b=-17$；（f）$a=-22,b=-17$；
+（g）$a=15,b=0$；（h）$a=-15,b=0$。
+\item[\textbf{12.16}] 分别举出具有以下形式的素数 $p$：
+（a）$4k+1$；（b）$4k+3$；（c）$6k+1$；（d）$6k+5$。
+\item[\textbf{12.17}] 设 $p$ 为奇素数，证明：
+（a）存在非负整数 $k$，使 $p=4k+1$ 或 $p=4k+3$；
+（b）若 $p\ge5$，则存在非负整数 $k$，使 $p=6k+1$ 或 $p=6k+5$。
+\item[\textbf{12.18}] 证明：除 $2,5$ 外，每个素数都可表示为 $10k+1,10k+3,10k+7$ 或 $10k+9$，其中 $k\in\mathbb Z$。
+\item[\textbf{12.19}] （a）证明：若整数 $n=6q+5$（$q\in\mathbb Z$），则存在 $k\in\mathbb Z$ 使 $n=3k+2$；（b）逆命题成立吗？
+\item[\textbf{12.20}] 证明带余除法定理的一般形式（推论~12.5）：若 $a,b\in\mathbb Z$ 且 $a\ne0$，则存在唯一整数 $q,r$，使 $b=aq+r$、$0\le r<|a|$。
+\item[\textbf{12.21}] 证明任意奇整数的平方可表示为 $4k+1$（$k\in\mathbb Z$）。
+\item[\textbf{12.22}] （a）证明任意不被 $3$ 整除的整数，其平方为 $3k+1$（$k\in\mathbb Z$）；
+（b）证明不存在整数的平方形如 $3m-1$（$m\in\mathbb Z$）。
+\item[\textbf{12.23}] 将下述陈述尽可能精确地补充完整并证明（参见习题~12.22（a））：「不被 $5$ 整除的整数的平方，或者形如……，或者形如……」。
+\item[\textbf{12.24}] （a）证明对每个整数 $m$，五个整数
+\[
+m,\ m+4,\ m+8,\ m+12,\ m+16
+\]
+中至少有一个被 $5$ 整除。（b）推广该结论并证明。
+\item[\textbf{12.25}] 若 $a_1,\ldots,a_n$（$n\ge2$）是整数，且对所有 $1\le i\le n$ 有 $a_i\equiv1\pmod3$，证明
+\[
+a_1a_2\cdots a_n\equiv1\pmod3.
+\]
+\item[\textbf{12.26}] 对整数 $a,b,c$，证明：若 $abc\equiv1\pmod3$，则 $a,b,c$ 中模 $3$ 同余于 $1$ 的数有奇数个。
+\item[\textbf{12.27}] 证明或否定：若 $a,b$ 都是奇整数，则 $4\mid(a-b)$ 或 $4\mid(a+b)$。
+\item[\textbf{12.28}] 对任意正整数 $n$，证明 $n^2+1$ 不是 $6$ 的倍数。
+\item[\textbf{12.29}] 已知存在无穷多个正整数，其平方可写成两个正整数平方之和，例如
+$5^2=3^2+4^2$、$13^2=5^2+12^2$。
+（a）证明存在无穷多个正整数，其平方可写成\emph{三个}正整数平方之和，例如 $59^2=50^2+30^2+9^2$；
+（b）证明对\emph{四个}正整数的平方和也有类似结论。
+\item[\textbf{12.30}] （a）给定正整数 $n$，证明：由 $n$ 个不同整数组成的任意集合 $S$，总有非空子集 $T$，其元素之和可被 $n$ 整除。提示：令 $S=\{a_1,\ldots,a_n\}$，考察
+\[
+S_k=\{a_1,\ldots,a_k\},\quad1\le k\le n.
+\]
+（b）条件「不同」是否必要？
+\item[\textbf{12.31}] 对整数 $n\ge2$，令 $S_n$ 为所有满足以下性质的正整数 $m$ 的集合：$n$ 是使 $m$ 除以该数的余数为 $1$ 的\emph{最小正整数}。
+（a）求 $S_2$；
+（b）$14$ 属于哪一个 $S_n$？
+（c）$16$ 属于哪一个 $S_n$？
+（d）证明或否定：对每个 $n\ge2$，$S_n$ 要么有无限多个元素，要么为空集。
+\end{enumerate}
+
+% --- 原分节：ch12-gcd.tex ---
+% 第12章第12.3节 最大公因数（原著310—312页）
+\section{最大公因数}\label{sec:gcd}
+从单个整数的因子转向两个整数的公因子。非零整数 $c$ 称为 $a,b\in\mathbb Z$ 的\emph{公因子}，如果 $c\mid a$ 且 $c\mid b$。当 $a,b$ 不全为零时，它们最大的正公因子称为\emph{最大公因数}，记作
+\[
+\gcd(a,b).
+\]
+排除 $a=b=0$ 是必要的，因为任意正整数都整除 $0$。例如
+\[
+\begin{gathered}
+\gcd(8,12)=4,\qquad\gcd(4,9)=1,\qquad\gcd(18,54)=18,\\
+\gcd(-10,-15)=5,\qquad\gcd(16,-72)=8,\qquad\gcd(0,-9)=9.
+\end{gathered}
+\]
+
+对整数 $a,b$，形如
+\[
+ax+by,\qquad x,y\in\mathbb Z
+\]
+的整数称为 $a,b$ 的一个\emph{整数线性组合}。根据定理~12.2（iii），任何同时整除 $a,b$ 的非零整数也整除它们的所有线性组合。
+
+例如对 $a=10,b=16$，有
+\[
+6=10(-1)+16(1),\quad
+-4=10(-2)+16(1),\quad
+2=10(-3)+16(2).
+\]
+但任何线性组合 $10x+16y=2(5x+8y)$ 都是偶数。因此 $2$ 是其最小正线性组合，而 $\gcd(10,16)=2$。下面证明这不是巧合。
+
+\noindent\textbf{定理 12.7}\quad 若整数 $a,b$ 不全为零，则 $\gcd(a,b)$ 是 $a,b$ 的全部正整数线性组合中的最小值。
+\begin{proof}
+考虑集合
+\[
+S=\{ax+by:x,y\in\mathbb Z,\ ax+by>0\}.
+\]
+因为 $a,b$ 不全为零，所以 $a^2+b^2>0$，且 $a^2+b^2=a\cdot a+b\cdot b\in S$。由良序原理，$S$ 有最小元素 $d>0$。于是存在 $x_0,y_0\in\mathbb Z$，使
+\[
+d=ax_0+by_0.
+\]
+
+先证明 $d\mid a$。用带余除法定理，将 $a$ 除以 $d$：
+\[
+a=dq+r,\qquad0\le r<d.
+\]
+于是
+\[
+r=a-dq=a(1-qx_0)+b(-qy_0),
+\]
+也是 $a,b$ 的整数线性组合。若 $r>0$，则 $r\in S$ 却 $r<d$，与 $d$ 最小矛盾。所以 $r=0$，即 $d\mid a$。同理 $d\mid b$。
+
+再任取一个正公因子 $c$，由 $c\mid a,c\mid b$ 及定理~12.2（iii）可得
+\[
+c\mid(ax_0+by_0)=d.
+\]
+由于 $c,d>0$，有 $c\le d$。故 $d$ 是最大正公因子，即 $d=\gcd(a,b)$。
+\end{proof}
+
+\noindent\textbf{证明分析}\quad 要证明 $d\mid a$，一个常见技巧是先把 $a$ 除以正整数 $d$，再证明余数必须为零。这里最小正线性组合的性质正好排除了正余数。\hfill$\diamond$
+
+\noindent\textbf{定理 12.8}\quad 设整数 $a,b$ 不全为零。整数 $d$ 满足 $d=\gcd(a,b)$，当且仅当 $d>0$ 且
+\begin{enumerate}
+\item[(1)] $d\mid a$ 且 $d\mid b$；
+\item[(2)] 任何同时整除 $a,b$ 的整数 $c$ 都满足 $c\mid d$。
+\end{enumerate}
+\begin{proof}
+若 $d=\gcd(a,b)$，条件（1）由定义成立。由定理~12.7，有 $d=ax_0+by_0$（$x_0,y_0\in\mathbb Z$）。任意公因子 $c$ 都整除该线性组合，故 $c\mid d$，条件（2）成立。
+
+反过来，若正整数 $d$ 满足（1）（2），则它是公因子。任取正公因子 $c$，由（2）知 $c\mid d$，从而 $c\le d$。所以 $d$ 就是最大的正公因子。
+\end{proof}
+
+\subsection*{第 12.3 节习题}
+\begin{enumerate}
+\item[\textbf{12.32}] 举出由四个不同正整数组成的集合 $S$，使其中六对元素的最大公因数都等于 $6$。
+\item[\textbf{12.33}] 举出由四个不同正整数组成的集合 $S$，使其中六对元素的最大公因数两两不同。
+\item[\textbf{12.34}] 设 $a\in\mathbb Z,n\in\mathbb N$，证明 $\gcd(a,a+n)\mid n$。
+\item[\textbf{12.35}] 若 $a,b$ 不全为零，且 $\gcd(a,b)=d$，证明对任意正整数 $k$，
+\[
+\gcd(ka,kb)=kd.
+\]
+\item[\textbf{12.36}] 对正整数 $a,b,c$，$\gcd(a,b,c)$ 表示同时整除三者的最大正整数。令 $d=\gcd(a,b,c)$、$e=\gcd(a,b)$、$f=\gcd(e,c)$，证明 $d=f$。
+\end{enumerate}
+
+% --- 原分节：ch12-euclidean-algorithm.tex ---
+% 第12章第12.4节 欧几里得算法（原著312—315页）
+\section{欧几里得算法}\label{sec:euclidean-algorithm}
+前一节给出最大公因数的定义和两种刻画，但这些结论并不直接告诉我们怎样高效计算。下面介绍归功于欧几里得的\emph{辗转相除法}，又称\emph{欧几里得算法}。
+
+首先，$\gcd(a,0)=|a|$（$a\ne0$），而
+\[
+\gcd(a,b)=\gcd(a,-b)=\gcd(-a,b)=\gcd(-a,-b).
+\]
+因此只需考虑 $0<a\le b$ 的正整数。
+
+\noindent\textbf{引理 12.9}\quad 设 $a,b$ 是正整数，且
+\[
+b=aq+r,\qquad0\le r<a.
+\]
+则
+\[
+\gcd(a,b)=\gcd(r,a).
+\]
+\begin{proof}
+若整数 $c$ 同时整除 $a,b$，则 $c\mid(b-aq)=r$，所以 $c$ 也是 $r,a$ 的公因子。反过来，若 $c$ 同时整除 $r,a$，则 $c\mid(aq+r)=b$，也就是 $a,b$ 的公因子。因此这两对整数具有完全相同的正公因子，最大公因数相等。
+\end{proof}
+
+由带余除法定理，依次进行
+\[
+\begin{aligned}
+b&=aq_1+r_1,&0&\le r_1<a,\\
+a&=r_1q_2+r_2,&0&\le r_2<r_1,\\
+r_1&=r_2q_3+r_3,&0&\le r_3<r_2,\\
+&\vdots&&\\
+r_{n-2}&=r_{n-1}q_n+0.&
+\end{aligned}
+\]
+若第一次的余数已为 $0$，则 $\gcd(a,b)=a$。否则不断重复，余数构成严格递减的非负整数列，故必在有限步内出现余数 $0$。引理~12.9 表明
+\[
+\gcd(a,b)=\gcd(a,r_1)=\gcd(r_1,r_2)=\cdots
+=\gcd(r_{n-1},0)=r_{n-1}.
+\]
+也就是说，\emph{最后一个非零余数就是原来两个数的最大公因数}。
+
+\noindent\textbf{例 12.10}\quad 用欧几里得算法求 $\gcd(374,946)$。
+
+\noindent\textbf{解}\quad 依次计算：
+\[
+\begin{aligned}
+946&=374\cdot2+198,\\
+374&=198\cdot1+176,\\
+198&=176\cdot1+22,\\
+176&=22\cdot8+0.
+\end{aligned}
+\]
+最后的非零余数为 $22$，故 $\gcd(374,946)=22$。\hfill$\diamond$
+
+由定理~12.7，最大公因数总可以表示为两个整数的整数线性组合：
+\[
+\gcd(a,b)=as+bt
+\]
+（$s,t\in\mathbb Z$）。欧几里得算法不仅能求最大公因数，还能通过\emph{逆向代入}找到这样的 $s,t$。
+
+设最后一个非零余数为 $r_{n-1}$。把倒数第二个除法式改写为
+\[
+r_{n-1}=r_{n-3}-r_{n-2}q_{n-1}.
+\]
+再由前一步关系写出 $r_{n-2}$ 并代入。如此逐次消去各个余数，最终得到 $r_{n-1}=as+bt$。
+
+\noindent\textbf{例 12.11}\quad 对 $a=374,b=946$，求整数 $s,t$，使
+\[
+374s+946t=\gcd(374,946).
+\]
+
+\noindent\textbf{解}\quad 沿用例~12.10 的计算，向后回代：
+\begin{align*}
+22&=198-176\\
+&=198-(374-198)\\
+&=2\cdot198-374\\
+&=2(946-2\cdot374)-374\\
+&=2\cdot946-5\cdot374.
+\end{align*}
+故可取 $s=-5,t=2$。\hfill$\diamond$
+
+系数 $s,t$ 一般并不唯一。例如如果 $d=as+bt$，那么
+\[
+d=a(s+b)+b(t-a)
+\]
+同样成立。
+
+\subsection*{第 12.4 节习题}
+\begin{enumerate}
+\item[\textbf{12.37}] 用欧几里得算法计算以下每一对整数的最大公因数：
+（a）$51,288$；（b）$357,629$；（c）$180,252$。
+\item[\textbf{12.38}] 对习题~12.37 的每一对数，求整数 $x,y$ 使
+\[
+\begin{array}{ll}
+\text{（a） }\gcd(51,288)=51x+288y,&
+\text{（b） }\gcd(357,629)=357x+629y,\\
+\text{（c） }\gcd(180,252)=180x+252y.&
+\end{array}
+\]
+\item[\textbf{12.39}] 若整数 $a,b$ 不全为零，证明存在无穷多组整数 $(s,t)$ 满足
+\[
+\gcd(a,b)=as+bt.
+\]
+\item[\textbf{12.40}] 若 $a,b$ 不全为零，$d=\gcd(a,b)$，证明整数 $n$ 是 $a,b$ 的线性组合当且仅当 $d\mid n$。
+\item[\textbf{12.41}] 已知某个整数 $m$ 与整数 $n>1$ 满足
+\[
+n\mid(35m+26),\qquad n\mid(7m+3).
+\]
+求 $n$。
+\item[\textbf{12.42}] 若 $a,b$ 不全为零，设 $d=\gcd(a,b)$、$a=a_1d$、$b=b_1d$，证明
+\[
+\gcd(a_1,b_1)=1.
+\]
+\item[\textbf{12.43}] 若 $a,b,c,m,n\in\mathbb Z$，$m,n\ge2$，且 $a\equiv b\pmod m$、$a\equiv c\pmod n$，$d=\gcd(m,n)$，证明 $b\equiv c\pmod d$。
+\item[\textbf{12.44}] 习题~12.36 证明了对正整数 $a,b,c$，$\gcd(a,b,c)=\gcd(\gcd(a,b),c)$。证明存在整数 $x,y,z$，使
+\[
+\gcd(a,b,c)=ax+by+cz.
+\]
+\item[\textbf{12.45}] 用欧几里得算法求正整数 $a,b$ 的最大公因数时，如果某一步得到的余数 $r_i$ 为素数，关于 $\gcd(a,b)$ 能得出什么结论？
+\end{enumerate}
+
+% --- 原分节：ch12-relatively-prime.tex ---
+% 第12章§12.5 互素整数（原书315—318页）
+\section{互素整数}\label{sec:relatively-prime}
+若 $a,b$ 不全为零，且 $\gcd(a,b)=1$，就称它们\emph{互素}。定理~12.7 给出一个重要性质：当且仅当 $1$ 是 $a,b$ 的一个整数线性组合时，它们互素。
+
+\noindent\textbf{定理 12.12}\quad 对不全为零的整数 $a,b$，
+\[
+\gcd(a,b)=1\quad\Longleftrightarrow\quad
+\exists s,t\in\mathbb Z,\ as+bt=1.
+\]
+\begin{proof}
+若 $\gcd(a,b)=1$，定理~12.7 保证存在整数 $s,t$，使 $as+bt=\gcd(a,b)=1$。
+
+反方向，若 $as+bt=1$，由于最大公因数为最小正线性组合，且 $1$ 已经是正线性组合，所以 $\gcd(a,b)=1$。
+\end{proof}
+
+虽然 $a\mid bc$ 并不一般推出 $a\mid b$ 或 $a\mid c$（例如 $4\mid6\cdot2$，却 $4\nmid6$ 且 $4\nmid2$），但加入互素条件后可以作出更强结论。
+
+\noindent\textbf{定理 12.13（欧几里得引理）}\quad 设 $a,b,c\in\mathbb Z$、$a\ne0$。若 $a\mid bc$ 且 $\gcd(a,b)=1$，则 $a\mid c$。
+\begin{proof}
+由 $a\mid bc$，存在整数 $q$ 使 $bc=aq$。又由互素条件，存在整数 $s,t$，使 $as+bt=1$。两边乘以 $c$ 得
+\[
+c=c(as+bt)=a(cs)+(bc)t
+=a(cs+qt).
+\]
+因为 $cs+qt$ 为整数，所以 $a\mid c$。
+\end{proof}
+
+\noindent\textbf{推论 12.14}\quad 若 $p$ 为素数、$p\mid bc$，则 $p\mid b$ 或 $p\mid c$。
+\begin{proof}
+若 $p\mid b$，已得结论。否则素数 $p$ 与 $b$ 的最大公因数只能为 $1$，由欧几里得引理得 $p\mid c$。
+\end{proof}
+
+\noindent\textbf{推论 12.15}\quad 设 $a_1,\ldots,a_n$ 为 $n\ge2$ 个整数，$p$ 为素数。若
+\[
+p\mid a_1a_2\cdots a_n,
+\]
+则存在 $1\le i\le n$，使 $p\mid a_i$。
+\begin{proof}
+对 $n$ 归纳。$n=2$ 是推论~12.14。假设结论对 $k\ge2$ 个因子成立，并且
+\[
+p\mid(a_1\cdots a_k)a_{k+1}.
+\]
+根据推论~12.14，要么 $p\mid a_{k+1}$，要么 $p\mid a_1\cdots a_k$。在后一种情况下应用归纳假设，得 $p\mid a_i$ 对某个 $1\le i\le k$ 成立。故归纳完成。
+\end{proof}
+
+\noindent\textbf{定理 12.16}\quad 若非零整数 $a,b$ 互素，且 $a\mid c$、$b\mid c$，则 $ab\mid c$。
+\begin{proof}
+设 $c=ax=by$、$as+bt=1$（$x,y,s,t\in\mathbb Z$）。于是
+\[
+\begin{aligned}
+c&=c(as+bt)=(by)(as)+(ax)(bt)\\
+&=ab(sy+xt).
+\end{aligned}
+\]
+故 $ab\mid c$。
+\end{proof}
+例如要证明 $12\mid c$，只需分别证明 $3\mid c$ 与 $4\mid c$，因为 $\gcd(3,4)=1$。
+
+\subsection*{第 12.5 节习题}
+\begin{enumerate}
+\item[\textbf{12.46}] （a）举例说明：若 $a\mid bc$ 但 $\gcd(a,b)\ne1$，则不一定有 $a\mid c$。（b）若非零整数 $a,b$ 都整除 $c$，但 $\gcd(a,b)\ne1$，则不一定有 $ab\mid c$；举例。
+\item[\textbf{12.47}] 使用推论~12.14，证明 $\sqrt3$ 无理。
+\item[\textbf{12.48}] （a）对任意两个不同的素数 $p,q$，证明 $\sqrt{pq}$ 无理；（b）证明 $\sqrt p+\sqrt q$ 无理。
+\item[\textbf{12.49}] 设 $p$ 是素数、$n\ge2$ 为整数，证明 $p^{1/n}$ 无理。
+\item[\textbf{12.50}] 令 $n\in\mathbb N$，分别证明或否定：（a）$2n$ 与 $4n+3$ 互素；（b）$2n+1$ 与 $3n+2$ 互素。
+\item[\textbf{12.51}] （a）证明任意两个连续的正奇整数互素；（b）陈述并证明一个推广结论。
+\item[\textbf{12.52}] 证明：若整数 $p\ge2$ 具有「对所有整数 $b,c$，$p\mid bc$ 蕴含 $p\mid b$ 或 $p\mid c$」的性质，则 $p$ 是素数。
+\item[\textbf{12.53}] 若 $p,q$ 是满足 $p\ge q\ge5$ 的素数，证明
+\[
+24\mid(p^2-q^2).
+\]
+\item[\textbf{12.54}] 满足 $a^2+b^2=c^2$ 的正整数三元组 $(a,b,c)$ 称为\emph{勾股数三元组}。若 $\gcd(a,b)=1$，称其为\emph{本原勾股数三元组}；此时也有 $\gcd(a,c)=\gcd(b,c)=1$。
+（a）若 $(a,b,c)$ 为勾股数三元组，证明对每个 $n\in\mathbb N$，$(an,bn,cn)$ 仍为勾股数三元组；
+（b）习题~4.13 已证明 $3\mid ab$。利用这一结论和定理~12.16，证明 $12\mid ab$；
+（c）证明本原勾股数三元组的 $a,b$ 奇偶性相反。
+\item[\textbf{12.55}] 若整数 $a,b$ 满足 $a\equiv b\pmod m$ 且 $a\equiv b\pmod n$，其中 $m,n\ge2$ 且 $\gcd(m,n)=1$，证明 $a\equiv b\pmod{mn}$。
+\item[\textbf{12.56}] 设 $a,b,c,n\in\mathbb Z$，$n\ge2$。若 $ac\equiv bc\pmod n$ 且 $\gcd(c,n)=1$，证明 $a\equiv b\pmod n$。
+\item[\textbf{12.57}] 若 $a,b$ 不全为零，$d=\gcd(a,b)$，则存在整数 $x,y$ 使 $d=ax+by$，故 $d$ 也为 $x,y$ 的线性组合。求 $d=\gcd(x,y)$ 的充要条件。
+\item[\textbf{12.58}] 用欧几里得算法计算正整数 $a,b$ 的最大公因数时，若连续余数 $r_i,r_{i+1}$ 满足 $r_{i+1}=r_i-1$，能得出什么结论？
+\item[\textbf{12.59}] （a）设 $a,b$ 是非零整数、$d=\gcd(a,b)$，$c\in\mathbb Z$。若 $a\mid c,b\mid c$，证明 $ab\mid cd$；（b）由（a）推出定理~12.16。
+\item[\textbf{12.60}] 证明存在无穷多个正整数 $n$，使 $n,n+1,n+2$ 均可写成两个非负整数平方之和。例如
+\[
+8=2^2+2^2,\quad9=3^2+0^2,\quad10=3^2+1^2;
+\]
+又如
+\[
+80=8^2+4^2,\quad81=9^2+0^2,\quad82=9^2+1^2.
+\]
+注意 $3=2+1$ 且 $9=8+1$。
+\item[\textbf{12.61}] （a）举出整数 $m,n\ge5$，使对所有 $x\in\mathbb Z_m,y\in\mathbb Z_n$ 都有 $x\cap y\ne\varnothing$；（b）猜测 $m,n\ge2$ 满足这一性质的条件。
+\end{enumerate}
+
+% --- 原分节：ch12-fundamental-arithmetic.tex ---
+% 第12章§12.6 算术基本定理，原著318—322页
+\section{算术基本定理}\label{sec:fundamental-arithmetic}
+整数的素因子分解是数论中最基本的事实之一。它的存在性可以用强数学归纳法证明，唯一性则依赖欧几里得引理。
+
+\noindent\textbf{定理 12.17（算术基本定理）}\quad 每个整数 $n\ge2$ 要么为素数，要么能够表示成素数的乘积
+\[
+n=p_1p_2\cdots p_m.
+\]
+而且除各素因子的次序外，这种分解唯一。
+\begin{proof}
+先证明存在性。对 $n\ge2$ 使用强归纳法。$n=2$ 时，$2$ 本身就是素数。假设所有 $2\le i\le k$ 的整数都为素数或可分解为素数之积。考察 $k+1$。若它是素数，结论成立；若是合数，由引理~12.1，可写成
+\[
+k+1=ab,\qquad2\le a,b\le k.
+\]
+由归纳假设，$a,b$ 各自是素数或素数之积，因此 $k+1$ 也是素数之积。由强归纳法，存在性得证。
+
+再证唯一性。反设某个 $n\ge2$ 有两种本质不同的素因子分解，将两边素因子按非降序排列：
+\[
+n=p_1p_2\cdots p_s=q_1q_2\cdots q_t.
+\]
+若前面若干素因子相同，就先约去它们。于是可设约去之后两边第一个素数 $p_r,q_r$ 不同，而
+\[
+p_rp_{r+1}\cdots p_s=q_rq_{r+1}\cdots q_t.
+\]
+因此 $p_r\mid(q_rq_{r+1}\cdots q_t)$，由推论~12.15，$p_r\mid q_j$ 对某个 $r\le j\le t$ 成立。因为 $q_j$ 是素数，故 $p_r=q_j$。由因子排序，$q_r\le q_j=p_r$。对称地，由 $q_r$ 整除左边积，可推出 $p_r\le q_r$。因而 $p_r=q_r$，与最初约去相同素因子后两者不同的假设矛盾。唯一性得证。
+\end{proof}
+
+\noindent\textbf{推论 12.18}\quad 每个大于 $1$ 的整数都有素因子。
+
+\noindent\textbf{引理 12.19}\quad 若 $n$ 是合数，则存在素数 $p$，使
+\[
+p\mid n,\qquad p\le\sqrt n.
+\]
+\begin{proof}
+由于 $n$ 为合数，可写成 $n=ab$，其中 $1<a,b<n$，不妨设 $a\le b$。则 $a^2\le ab=n$，所以 $a\le\sqrt n$。由推论~12.18，$a$ 有一个素因子 $p$，它也是 $n$ 的因子，且 $p\le a\le\sqrt n$。
+\end{proof}
+
+由算术基本定理，若把重复素因子归并到同一底数，任何整数 $n\ge2$ 都有唯一的\emph{标准素因子分解}
+\[
+n=p_1^{a_1}p_2^{a_2}\cdots p_k^{a_k},
+\]
+其中 $p_1<\cdots<p_k$ 为不同素数，$a_1,\ldots,a_k$ 为正整数。例如
+\[
+12=2^2\cdot3,\qquad
+210=2\cdot3\cdot5\cdot7,\qquad
+1000=2^3\cdot5^3.
+\]
+
+下面回顾一些常见的整除判别法。
+\begin{enumerate}
+\item \textbf{除以 $2$ 的幂：}整数被 $2$ 整除，当且仅当个位数为偶数；是否被 $4$ 整除只需看末两位，是否被 $8$ 整除只需看末三位，依此类推。例如 $14220$ 可被 $4$ 整除，因为末两位为 $20$，但不可被 $8$ 整除，因为末三位为 $220$。
+\item \textbf{除以 $3$ 或 $9$：}整数被 $3$（或 $9$）整除，当且仅当各位数字之和能被 $3$（或 $9$）整除。这种方法不能直接推广至 $27$。例如 $4278$ 的数字和为 $21$，故它被 $3$ 但不被 $9$ 整除；又由于它为偶数，定理~12.16 告诉我们 $6\mid4278$。
+\item \textbf{除以 $5$：}整数被 $5$ 整除，当且仅当末位数字为 $0$ 或 $5$。
+\item \textbf{除以 $11$：}将从左至右奇数位数字相加得到 $a$，偶数位数字相加得到 $b$，则 $11\mid n$ 当且仅当 $11\mid(a-b)$。例如对于 $71929$，$a=7+9+9=25$、$b=1+2=3$，差 $22$ 被 $11$ 整除。实际上 $71929=11\cdot6539$，但 $6539$ 的两组数字和之差为 $(6+3)-(5+9)=-5$，所以 $121\nmid71929$。
+\end{enumerate}
+还有其他素数的判别法，例如除以 $7$ 的方法（参见习题~12.66）。综合以上判别，原书举出
+\[
+471240=2^3\cdot3^2\cdot5\cdot7\cdot11\cdot17.
+\]
+
+\noindent\textbf{定理 12.20}\quad 对正整数 $n$，
+\[
+\sqrt n\text{ 为有理数}\quad\Longleftrightarrow\quad
+\sqrt n\text{ 为整数}.
+\]
+\begin{proof}
+若 $\sqrt n$ 为整数，它显然有理。反过来，反设 $\sqrt n$ 有理但不是整数。可写成最简分数
+\[
+\sqrt n=\frac ab,\qquad a,b\in\mathbb N,\quad\gcd(a,b)=1,\quad b\ge2.
+\]
+平方得 $a^2=nb^2$。由推论~12.18，$b$ 有素因子 $p$，所以 $p\mid b$，进而 $p\mid a^2$。由推论~12.14，$p\mid a$，这与 $\gcd(a,b)=1$ 矛盾。
+\end{proof}
+
+\noindent\textbf{推论 12.21}\quad 若 $p$ 为素数，则 $\sqrt p$ 无理。
+\begin{proof}
+反设 $\sqrt p$ 有理，按定理~12.20 必为整数 $m$，从而 $p=m^2$。由于 $p\ge2$，$m\ge2$，所以 $p$ 是合数，与其为素数矛盾。
+\end{proof}
+
+\noindent\textbf{定理 12.22（欧几里得的无穷素数定理）}\quad 素数有无穷多个。
+\begin{proof}
+反设所有素数恰为 $p_1,\ldots,p_n$。令
+\[
+r=p_1p_2\cdots p_n,\qquad m=r+1.
+\]
+对任何 $i$，若 $p_i\mid m$，同时又有 $p_i\mid r$，就得 $p_i\mid(m-r)=1$，矛盾。因此没有一个列出的素数整除 $m$。但 $m\ge2$，由推论~12.18 必有素因子，矛盾。
+\end{proof}
+
+若素数 $p<q$ 满足 $q=p+2$，则称 $(p,q)$ 为一对\emph{孪生素数}，例如 $(5,7)$ 与 $(11,13)$。
+
+\noindent\textbf{猜想 12.23（孪生素数猜想）}\quad 存在无穷多对孪生素数。
+
+此猜想等价于：按升序排列素数后的相邻间隙序列中，数字 $2$ 出现无穷多次。原著回顾了张益唐于2013年证明有无穷多素数对间隙小于 $70000000$，以及后来继续改进上界的进展。这些数字反映原书写作时的历史叙述，不是中文版对2026年最新记录的断言。
+
+\subsection*{第 12.6 节习题}
+\begin{enumerate}
+\item[\textbf{12.62}] 求下列整数的最小素因子：（a）$539$；（b）$1575$；（c）$529$；（d）$1601$。
+\item[\textbf{12.63}] 求下列整数的标准素因子分解：（a）$4725$；（b）$9702$；（c）$180625$。
+\item[\textbf{12.64}] 证明：（a）每个形如 $3n+1$ 的素数，也可写成 $6k+1$；
+（b）若正整数 $n$ 形如 $3k+2$，则 $n$ 至少有一个形如 $3j+2$ 的素因子。
+\item[\textbf{12.65}] （a）将 $4278$、$71929$ 分别分解为素数之积；（b）求 $\gcd(4278,71929)$。
+\item[\textbf{12.66}] 考虑周期为 $6$ 的数列
+\[
+1,3,2,-1,-3,-2,1,3,2,-1,-3,-2,\ldots.
+\]
+对八位正整数 $N=\overline{a_7a_6a_5a_4a_3a_2a_1a_0}$，已知
+\[
+7\mid N\quad\Longleftrightarrow\quad
+7\mid\bigl(3a_7+a_6-2a_5-3a_4-a_3+2a_2+3a_1+a_0\bigr).
+\]
+据此判断下列整数是否为 $7$ 的倍数：
+（a）$56$；（b）$821317$；（c）$31142524$。
+\item[\textbf{12.67}] 在定理~12.22 的证明中，反设素数只有 $p_1<\cdots<p_n$ 个，考虑数 $p_1\cdots p_n+1$ 得到矛盾。证明还可以改用 $p_n!+1$ 得到另一个证明。
+\item[\textbf{12.68}] 求标准分解 $p_1^{a_1}\cdots p_k^{a_k}$ 为某个整数 $n\ge2$ 的平方的充要条件。
+\item[\textbf{12.69}] 对正整数 $m,n\ge2$，令 $p_1,\ldots,p_r$ 为全部至少整除 $m,n$ 之一的不同素数，写
+\[
+m=p_1^{a_1}\cdots p_r^{a_r},\qquad
+n=p_1^{b_1}\cdots p_r^{b_r},
+\]
+其中各指数为非负整数。令 $c_i=\min(a_i,b_i)$，证明
+\[
+\gcd(m,n)=p_1^{c_1}\cdots p_r^{c_r}.
+\]
+\end{enumerate}
+
+% --- 原分节：ch12-divisor-sums.tex ---
+% 第12章§12.7 约数和的若干概念，原著322—324页
+\section{约数和的若干概念}\label{sec:sum-of-divisors}
+本章最后讨论一些与正整数的因子之和有关的有趣概念。
+
+对于整数 $n\ge2$，若正整数 $a$ 满足 $a\mid n$ 且 $a<n$，称 $a$ 为 $n$ 的\emph{真因子}。例如 $6$ 的真因子是 $1,2,3$，而 $28$ 的真因子是 $1,2,4,7,14$，并且
+\[
+1+2+3=6,\qquad 1+2+4+7+14=28.
+\]
+若 $n\ge2$ 的全部真因子之和恰为 $n$，称 $n$ 为\emph{完全数}。最小的三个完全数是 $6,28,496$。
+
+$6,28,496$ 的最大素因子分别是 $3,7,31$，而
+\[
+1+2+3=6,\quad
+1+2+\cdots+7=28,\quad
+1+2+\cdots+31=496.
+\]
+另一方面，
+\[
+6=2^1(2^2-1),\qquad
+28=2^2(2^3-1),\qquad
+496=2^4(2^5-1).
+\]
+
+欧几里得在两千多年前证明：若 $2^p-1$ 为素数，则
+\[
+2^{p-1}(2^p-1)
+\]
+为完全数。欧拉后来证明：每个\emph{偶}完全数都具有这一形式，且 $2^p-1$ 必为素数。形如 $2^p-1$ 的素数称为\emph{梅森素数}。原书记录截至2016年1月已知49个梅森素数，因此有49个已知偶完全数；这是原著的历史数据，不应误解为当前统计数字。
+
+完全数仍存在著名的开放问题：是否有奇完全数？是否有无穷多个偶完全数？原著将它们作为未解决的问题介绍。
+
+再考虑前七个素数
+\[
+2,3,5,7,11,13,17.
+\]
+取第 $1,2,4,7$ 个素数 $2,3,7,17$，其指标之和为
+\[
+1+2+4+7=14,
+\]
+剩余指标之和为 $3+5+6=14$。更巧的是对应素数之和也相等：
+\[
+2+3+7+17=5+11+13=29.
+\]
+根据算术基本定理，两边素数的积不可能相等，但它们相差仅 $1$：
+\[
+2\cdot3\cdot7\cdot17=714,\qquad
+5\cdot11\cdot13=715.
+\]
+原著接着提到棒球史上，贝比·鲁斯保持的职业生涯本垒打纪录为 $714$，1974年汉克·阿伦凭第 $715$ 次本垒打打破纪录。
+
+若相邻正整数 $n,n+1$ 的\emph{素因子之和}相等，则称其为\emph{鲁斯—阿伦数对}（Ruth–Aaron pair）。例如 $(714,715)$ 与 $(5,6)$ 都是此类数对。原著介绍了保罗·埃尔德什关于这类数对有无穷多个的结果。
+
+\subsection*{第 12.7 节习题}
+\begin{enumerate}
+\item[\textbf{12.70}] 设 $k$ 为正整数。
+（a）证明：若 $2^k-1$ 为素数，则 $k$ 是素数。
+（b）证明：若 $2^k-1$ 为素数，则
+\[
+n=2^{k-1}(2^k-1)
+\]
+是完全数。
+\item[\textbf{12.71}] 实数 $r$ 的下取整 $\lfloor r\rfloor$ 指不超过 $r$ 的最大整数。不同正整数之和等于 $5$ 时，最多能取两个加数，例如 $5=1+4=2+3$；和为 $8$ 时，最多取三个加数，例如 $8=1+2+5=1+3+4$。证明：当和为正整数 $n$ 时，互不相同的正整数加数的最大个数为
+\[
+\left\lfloor\frac{\sqrt{1+8n}-1}{2}\right\rfloor.
+\]
+\end{enumerate}
+
+% --- 原分节：ch12-supplemental-exercises.tex ---
+% 第12章章末补充习题（原书324—326页）
+\section*{第 12 章补充习题}\addcontentsline{toc}{section}{第 12 章补充习题}
+\begin{enumerate}
+\item[\textbf{12.72}] 评析下列问题的声称解答。
+
+\noindent\textbf{待判命题}\quad 不存在三个整数 $n,n+2,n+4$，使它们全都是素数。
+
+\noindent\textbf{声称的解答}\quad 命题是真的。反设存在这样的三个素数。由带余除法定理，$n$ 可以写成 $3q,3q+1$ 或 $3q+2$（$q\in\mathbb Z$）。分别考虑：
+（1）若 $n=3q$，则 $3\mid n$，所以 $n$ 不是素数，矛盾；
+（2）若 $n=3q+1$，则 $n+2=3(q+1)$，不是素数，矛盾；
+（3）若 $n=3q+2$，则 $n+4=3(q+2)$，不是素数，矛盾。
+\item[\textbf{12.73}] 若整数 $a\ge2$ 满足：对每个 $1\le n\le a-1$，多项式
+\[
+f(n)=n^2-n+a
+\]
+的值均为素数，则称 $a$ 为\emph{幸运整数}。已知 $41$ 是幸运整数，此外仅有九个其他的此类整数。
+（a）证明幸运整数 $a$ 必为素数；
+（b）举出另外三个幸运整数；
+（c）若 $a$ 是幸运整数，$f(a)$ 有什么特点？
+\item[\textbf{12.74}] 证明 $\log_2 3$ 为无理数。
+\item[\textbf{12.75}] 陈述并证明比习题~12.74 更一般的结论。
+\item[\textbf{12.76}] 补全下面尚未写完的结论与证明，以确定满足「$p$、$q=p+2$ 为素数，且 $pq-2$ 也为素数」的全部孪生素数对。
+
+\noindent\textbf{结论（填空）}\quad 设 $p$ 与 $q=p+2$ 均为素数。则 $pq-2$ 是素数，当且仅当\underline{\hspace{4cm}}。
+
+\noindent\textbf{证明（填空）}\quad 设 $p,q=p+2$ 都是素数且 $pq-2$ 为素数。因为 $p,p+2$ 都是素数，$p$ 为奇数。由带余除法定理，写 $p=3k+r$（$k\in\mathbb Z$、$0\le r\le2$），其中 $k\ge1$。按 $r$ 的取值分类：
+（1）$p=3k$，则 $p=\underline{\hspace{1cm}}$、$q=\underline{\hspace{1cm}}$、$pq-2=\underline{\hspace{1cm}}$；
+（2）$p=3k+1$，则 $q=3k+3=3(k+1)$，由于 $k\ge1$，所以\underline{\hspace{3cm}}；
+（3）$p=3k+2$，则 $q=3k+4$，因此\underline{\hspace{3cm}}。
+\item[\textbf{12.77}] 习题~12.76 应当启发另一道问题。陈述一条相关结果，并给出证明。
+\item[\textbf{12.78}] 每个正有理数都以互素正整数 $m,n$ 构成的最简分数 $m/n$ 表示。定义
+\[
+f:\mathbb Q^+\to\mathbb N,\qquad f(m/n)=2^m3^n.
+\]
+（a）证明 $f$ 为单射；（b）依据施罗德—伯恩斯坦定理，可以对 $\mathbb Q^+$ 得出什么结论？
+\item[\textbf{12.79}] 第~12.7~节给出前七个素数的一个划分，两部分的素数和相等。证明：前八个素数不可能有这样的划分，但前九个素数可以。
+\item[\textbf{12.80}] （a）证明 $5039=5040-1$ 为素数，而 $5041=5040+1$ 不是素数；
+（b）证明从 $5033=5040-7$ 到 $5047=5040+7$ 之间，除 $5039$ 外没有其他素数。
+\item[\textbf{12.81}] 设正整数数列 $a_0,a_1,a_2,\ldots$ 满足
+\[
+a_0=1,\qquad a_{2n+1}=a_n,\qquad
+a_{2n+2}=a_n+a_{n+1}\quad(n\ge0).
+\]
+证明对每个非负整数 $n$，$a_n$ 与 $a_{n+1}$ 互素。
+\item[\textbf{12.82}] 正整数 $n$ 的十进制表示写成 $a_ka_{k-1}\cdots a_1a_0$，即
+\[
+n=a_k10^k+a_{k-1}10^{k-1}+\cdots+a_110+a_0.
+\]
+第~12.6~节指出，$9\mid n$ 当且仅当 $9\mid(a_k+\cdots+a_0)$。例如 $32751$ 的数字和为 $18$，所以 $9\mid32751$。利用 $10=9+1$ 以及对每个正整数 $r$，存在整数 $s$ 使
+\[
+10^r=(9+1)^r=9s+1
+\]
+验证上述判别法。
+\item[\textbf{12.83}] 设 $A$ 是 $\mathbb N$ 全体二元素子集的集合，$B$ 是全体三元素子集的集合。定义
+\[
+\begin{aligned}
+f:A&\to B,& f(\{i,j\})&=\{i,j,i+j\}\quad(i<j),\\
+g:B&\to A,& g(\{i,j,k\})&=\{2^i,3^j5^k\}\quad(i<j<k).
+\end{aligned}
+\]
+借助这些函数以及可能需要的施罗德—伯恩斯坦定理，能够得出哪些结论？
+（a）$|A|\le|B|$；（b）$|B|\le|A|$；（c）$|A|=|B|$；（d）无法得出任何结论。
+\item[\textbf{12.84}] 记素数序列为 $2=p_1<p_2<p_3<\cdots$。设可列无限集 $A=\{a_1,a_2,\ldots\}$。对每个 $n\ge2$，令 $A^n$ 为 $n$ 个 $A$ 的笛卡尔积，定义
+\[
+f:A^n\to\mathbb N,\qquad
+f((a_{i_1},\ldots,a_{i_n}))=p_1^{i_1}p_2^{i_2}\cdots p_n^{i_n}.
+\]
+（a）证明 $f$ 单射；（b）证明 $A^n$ 与 $A$ 等势；
+（c）对任何两个可列无限集 $A,B$ 和整数 $n,m\ge2$，证明 $A^n$ 与 $B^m$ 等势。
+\item[\textbf{12.85}] 设 $p_1,\ldots,p_{n+1}$ 为前 $n+1$ 个素数，$\{U,V\}$ 为 $S=\{p_1,\ldots,p_n\}$ 的一个划分，其中
+\[
+U=\{q_1,\ldots,q_s\},\qquad V=\{r_1,\ldots,r_t\}.
+\]
+证明：若
+\[
+M=q_1q_2\cdots q_s+r_1r_2\cdots r_t<p_{n+1}^2,
+\]
+则 $M$ 是素数。
+\item[\textbf{12.86}] 已多次证明对任意整数 $n$，$3\mid(n^3-n)$。
+（a）证明对每个正整数 $n$，$6\mid(n^3-n)$；
+（b）若整数 $a,b$ 满足 $6\mid(a-b)$，证明对每个正整数 $n$，
+\[
+6\mid(an^3-bn).
+\]
+\item[\textbf{12.87}] 已知每个素数 $p$ 的 $\sqrt p$ 都无理，且不同素数 $p,q$ 的 $\sqrt p+\sqrt q$ 也无理。证明对任意三个不同素数 $p,q,r$，
+\[
+\sqrt p+\sqrt q+\sqrt r
+\]
+为无理数。
+\item[\textbf{12.88}] 求下列同余方程组的全部整数解：
+\[
+x\equiv3\pmod5,\qquad x\equiv4\pmod7.
+\]
+\end{enumerate}
+
+第~12~章原著配套演示文稿：\url{https://goo.gl/WbsS76}。
+

@@ -1,0 +1,42 @@
+% 内接圆柱的交错三角网格，多层反棱柱结构示意。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.85]
+\begin{scope}[shift={(-3,0)}]
+ \fill[blue!8] (-1.5,0) rectangle (1.5,4);
+ \draw[thick] (-1.5,0)--(-1.5,4) (1.5,0)--(1.5,4);
+ \draw[thick] (0,4) ellipse (1.5 and .35);
+ \draw[dashed] (0,0) ellipse (1.5 and .35);
+ \draw[thick] (-1.5,0) arc[start angle=180,end angle=360,x radius=1.5,y radius=.35];
+ \draw[<->] (-2,0)--(-2,4);
+ \node[left] at (-2,2) {$h$};
+ \draw[->] (0,4)--(1.5,4);
+ \node[above] at (.8,4) {$r$};
+ \node[below] at (0,-.7) {原圆柱};
+\end{scope}
+\begin{scope}[shift={(3,0)}]
+ \foreach \y in {0,1,2,3,4}{
+   \draw[gray!55,thick] (0,\y) ellipse (1.5 and .28);
+ }
+ \foreach \y in {0,1,2,3}{
+   \pgfmathtruncatemacro{\parity}{mod(\y,2)}
+   \ifnum\parity=0
+    \foreach \x in {-1.5,-.75,0,.75,1.5}{
+     \draw[blue!60!black] (\x,\y)--({\x+.375},{\y+1});
+    }
+   \else
+    \foreach \x in {-1.5,-.75,0,.75,1.5}{
+     \draw[blue!60!black] (\x,\y)--({\x-.375},{\y+1});
+    }
+   \fi
+   \draw[gray] (-1.5,\y)--(1.5,\y);
+ }
+ \draw[thick] (-1.5,0)--(-1.5,4) (1.5,0)--(1.5,4);
+ \node[below] at (0,-.7) {三角网格近似};
+ \draw[<->] (2,3)--(2,4);
+ \node[right] at (2,3.5) {$h/m$};
+\end{scope}
+\end{tikzpicture}
+\caption{施瓦茨灯笼：逐层交错的三角形网格逼近圆柱侧面（参照原书图7.5.2的原理示意）}
+\label{fig:ch07-schwarz}
+\end{figure}

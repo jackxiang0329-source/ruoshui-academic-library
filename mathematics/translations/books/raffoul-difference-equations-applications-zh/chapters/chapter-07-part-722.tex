@@ -1,0 +1,632 @@
+% Raffoul (2025) 原PDF物理第488—494页，§7.2.2周期解；
+% 定理7.2.7—7.2.8及例7.2，§7.2.3中性差分方程开头和定义7.2.5—7.2.7。
+\subsection{周期解（续）}
+
+考虑非线性差分方程
+\begin{equation}
+x(t+1)=a(t)x(t)+f(t,x(t)),
+\tag{7.2.28}\label{eq:raffoul-7-2-28}
+\end{equation}
+其中 $f$ 关于状态变量连续，
+存在整数周期 $T\ge1$ 满足
+\begin{equation}
+a(t+T)=a(t),\qquad
+f(t+T,x)=f(t,x).
+\tag{7.2.29}\label{eq:raffoul-7-2-29}
+\end{equation}
+令 $BC$ 表示有界实数列空间，并设
+\[
+P_T=\{\phi\in BC:\phi(t+T)=\phi(t)\},
+\]
+则由前一定理，$P_T$ 配备最大范数后是 Banach 空间。
+
+首先沿用经典线性参数变分公式。
+假设 $a(t)\ne0$，并且
+\begin{equation}
+\prod_{s=t-T}^{t-1}a(s)\ne1.
+\tag{7.2.30}\label{eq:raffoul-7-2-30}
+\end{equation}
+若 $x$ 为周期解，
+由乘上积分因子得到
+\begin{equation}
+\Delta\left[
+x(t)\prod_{s=t_0}^{t-1}a(s)^{-1}
+\right]=
+f(t,x(t))\prod_{s=t_0}^{t}a(s)^{-1}.
+\tag{7.2.31}\label{eq:raffoul-7-2-31}
+\end{equation}
+在 $[t-T,t-1]$ 上求和并利用
+$x(t-T)=x(t)$，得到
+\begin{equation}
+\boxed{
+x(t)=\left(1-\prod_{s=t-T}^{t-1}a(s)\right)^{-1}
+\sum_{r=t-T}^{t-1}f(r,x(r))
+\prod_{s=r+1}^{t-1}a(s).}
+\tag{7.2.32}\label{eq:raffoul-7-2-32}
+\end{equation}
+令
+\[
+(\mathcal P\phi)(t)=
+\left(1-\prod_{s=t-T}^{t-1}a(s)\right)^{-1}
+\sum_{r=t-T}^{t-1}f(r,\phi(r))
+\prod_{s=r+1}^{t-1}a(s).
+\]
+由于系数与函数满足周期条件，
+$\mathcal P\phi(t+T)=\mathcal P\phi(t)$，
+因此 $\mathcal P:P_T\to P_T$。
+
+\begin{theorem}{经典压缩判据下的周期解（原著定理7.2.7）}{raffoul-theorem-7-2-7}
+设 $a(t)\ne0$ 且满足~\eqref{eq:raffoul-7-2-30}。
+设 $f$ 关于状态变量 Lipschitz 连续，常数为 $k$。
+若存在 $\alpha\in(0,1)$，使
+\[
+k\left|1-\prod_{s=t-T}^{t-1}a(s)\right|^{-1}
+\sum_{r=t-T}^{t-1}
+\left|\prod_{s=r+1}^{t-1}a(s)\right|\le\alpha
+\]
+对所考虑的 $t$ 成立，
+则~\eqref{eq:raffoul-7-2-28} 有唯一的 $T$ 周期解。
+\end{theorem}
+\begin{proof}
+由式~\eqref{eq:raffoul-7-2-32}，
+对 $\phi,\psi\in P_T$，
+\[
+\begin{aligned}
+|\mathcal P\phi(t)-\mathcal P\psi(t)|
+&\le k\left|1-\prod_{s=t-T}^{t-1}a(s)\right|^{-1}\\
+&\qquad\cdot\sum_{r=t-T}^{t-1}
+\left|\prod_{s=r+1}^{t-1}a(s)\right|
+\|\phi-\psi\|_\infty\\
+&\le\alpha\|\phi-\psi\|_\infty.
+\end{aligned}
+\]
+故 $\mathcal P$ 为 $P_T$ 上的压缩映射。
+由 Banach 不动点原理存在唯一不动点，
+与原方程的周期解等价。
+\end{proof}
+
+\begin{theorem}{译校补充：允许零系数的经典周期压缩判据}
+{raffoul-qa-periodic-zero-coefficients}
+在式~\eqref{eq:raffoul-7-2-28} 中，
+设$a(t)$和$f(t,\cdot)$均为$T$周期，
+但\textbf{允许$a(t)=0$}。
+记
+\[
+A=\prod_{s=0}^{T-1}a(s)\ne1.
+\]
+若$f$关于状态全局Lipschitz，常数$k\ge0$，
+且
+\[
+\boxed{
+\frac{k}{|1-A|}
+\max_{0\le t<T}
+\sum_{r=t-T}^{t-1}
+\left|\prod_{s=r+1}^{t-1}a(s)\right|
+<1,}
+\]
+则存在唯一$T$周期解。
+这与原著定理7.2.7使用同一经典周期核，
+但不再要求每个$a(t)\ne0$；
+理由是\emph{直接前向迭代无需除以$a(t)$}。
+\end{theorem}
+\begin{proof}
+令$F_r=f(r,x(r))$。
+对任何整数区间$[m,t]$，
+由差分方程反复代入（而非乘逆积分因子）
+直接得到
+\[
+\boxed{x(t)=
+\left(\prod_{s=m}^{t-1}a(s)\right)x(m)
++\sum_{r=m}^{t-1}F_r
+\prod_{s=r+1}^{t-1}a(s).}
+\]
+这个等式用逐步归纳成立，\emph{即使某些$a(s)=0$}。
+令$m=t-T$，在$T$周期解上$x(t-T)=x(t)$，
+从而严格得到与
+式~\eqref{eq:raffoul-7-2-32}\emph{同形}的周期算子
+\[
+(\mathcal P x)(t)
+=\frac1{1-A}
+\sum_{r=t-T}^{t-1}
+f(r,x(r))\prod_{s=r+1}^{t-1}a(s).
+\]
+它保持$T$周期性，按本定理假设是压缩映射，
+故在完备的$P_T$上有唯一不动点。
+
+还需验证反向等价性而不能只证明必要性。
+对任何周期输入$x$，记分子为$N_x(t)$。
+用周期性及直接移项可得
+\[
+N_x(t+1)
+=a(t)N_x(t)+(1-A)f(t,x(t)).
+\]
+所以一旦$x=\mathcal Px$，就有
+$x(t+1)=a(t)x(t)+f(t,x(t))$。
+这一核递推恒等式也\emph{不涉及除以$a(t)$}，
+因而新定理在零系数下仍完全成立。
+\end{proof}
+
+\begin{example}{译校补充：经典周期方法确可处理零系数}
+{raffoul-qa-zero-coefficient-periodic-example}
+取$T=2$，
+$a(2j)=0$、$a(2j+1)=2$，
+$f(t,x)=x/5+1$。
+其状态Lipschitz常数是$k=1/5$，
+周期积$A=0$，
+两种时刻的经典周期核绝对和分别为
+\[
+1\quad\text{与}\quad 2+1=3.
+\]
+故统一压缩常数为$3/5<1$，
+本译校加强定理保证存在唯一二周期解。
+事实上直接算出
+\[
+\boxed{x(2j)=\frac{40}{7},\qquad
+x(2j+1)=\frac{15}{7}}
+\quad(j\in\mathbb Z),
+\]
+因为
+$\frac15\cdot\frac{40}{7}+1=\frac{15}{7}$
+且
+$(2+\frac15)\cdot\frac{15}{7}+1=\frac{40}{7}$。
+因此即使$a(2j)=0$，经典周期固定点方法
+也可给出\textbf{非零}且唯一的周期解。
+\end{example}
+
+作者的\textbf{新方法}允许使用另一辅助周期数列
+$v(t)\ne0$，以避开原系数 $a(t)$ 的零点。
+假设
+\begin{equation}
+\prod_{s=t-T}^{t-1}v(s)\ne1.
+\tag{7.2.37}\label{eq:raffoul-7-2-37}
+\end{equation}
+将式~\eqref{eq:raffoul-7-2-28} 写为
+\[
+x(t+1)=v(t)x(t)+
+[(a(t)-v(t))x(t)+f(t,x(t))].
+\]
+新的参数变分积分因子使
+\begin{equation}
+\Delta\left[
+x(t)\prod_{s=t_0}^{t-1}v(s)^{-1}\right]
+=[(a(t)-v(t))x(t)+f(t,x(t))]
+\prod_{s=t_0}^{t}v(s)^{-1}.
+\tag{7.2.34}\label{eq:raffoul-7-2-34}
+\end{equation}
+求和一个周期，得到
+\begin{equation}
+\boxed{
+x(t)=
+\left(1-\prod_{s=t-T}^{t-1}v(s)\right)^{-1}
+\sum_{r=t-T}^{t-1}
+\left[(a(r)-v(r))x(r)+f(r,x(r))\right]
+\prod_{s=r+1}^{t-1}v(s).}
+\tag{7.2.35}\label{eq:raffoul-7-2-35}
+\end{equation}
+定义
+\begin{equation}
+(\mathcal Q\phi)(t)=
+\left(1-\prod_{s=t-T}^{t-1}v(s)\right)^{-1}
+\sum_{r=t-T}^{t-1}
+\left[(a(r)-v(r))\phi(r)+f(r,\phi(r))\right]
+\prod_{s=r+1}^{t-1}v(s).
+\tag{7.2.36}\label{eq:raffoul-7-2-36}
+\end{equation}
+若 $v$ 具有周期 $T$，
+则 $\mathcal Q:P_T\to P_T$。
+\emph{译校注：} 原著的式(7.2.36)有几处仍写
+$x(r)$ 而非映射输入 $\phi(r)$；
+数学上定义压缩算子必须以 $\phi$ 为自变量，
+这里采用与定理证明相容的表达式。
+
+\begin{theorem}{新参数变分法的周期解（原著定理7.2.8）}{raffoul-theorem-7-2-8}
+设周期辅助数列 $v(t)\ne0$ 满足
+式~\eqref{eq:raffoul-7-2-37}，
+且 $f$ 关于状态变量 Lipschitz 连续、常数为 $k$。
+若存在 $\alpha\in(0,1)$，使
+\[
+\left|1-\prod_{s=t-T}^{t-1}v(s)\right|^{-1}
+\sum_{r=t-T}^{t-1}
+\bigl(|a(r)|+|v(r)|+k\bigr)
+\left|\prod_{s=r+1}^{t-1}v(s)\right|
+\le\alpha,
+\]
+则~\eqref{eq:raffoul-7-2-28} 有唯一 $T$ 周期解。
+\end{theorem}
+\begin{proof}
+利用三角不等式与 $f$ 的 Lipschitz 条件，
+\[
+|(a-v)(\phi-\psi)+f(t,\phi)-f(t,\psi)|
+\le(|a|+|v|+k)|\phi-\psi|.
+\]
+代入~\eqref{eq:raffoul-7-2-36} 后，
+得到
+$\|\mathcal Q\phi-\mathcal Q\psi\|_\infty
+\le\alpha\|\phi-\psi\|_\infty$。
+故 $\mathcal Q$ 在完备空间 $P_T$ 上有唯一不动点，
+即所求周期解。
+\end{proof}
+
+\begin{example}{原著例7.2：经典方法失效但拟用新方法}{raffoul-example-7-2}
+设 $k>0$，考虑
+\begin{equation}
+x(t+1)=\bigl[1-(-1)^t\bigr]x(t)
++\frac{kx(t)}{1+x(t)^2}.
+\tag{7.2.38}\label{eq:raffoul-7-2-38}
+\end{equation}
+有
+$a(t)=1-(-1)^t$，其周期为 $T=2$，
+$a(0)=0$，所以\emph{原著表述的}
+定理7.2.7要求的$a(t)\ne0$不成立。
+但这并不意味着\emph{经典周期方法本身}
+不可使用：上面的译校补充定理已经证明
+直接前向迭代的经典周期公式
+无需逐项非零。
+对本例$f(t,x)=kx/(1+x^2)$，
+其导数满足
+\[
+\left|\frac{\partial f}{\partial x}\right|
+=k\frac{|1-x^2|}{(1+x^2)^2}\le k,
+\]
+故由中值定理可取全局Lipschitz常数$k$。
+因周期积$A=0$、
+两种时刻的核绝对和最大为$3$，
+当
+\[
+\boxed{0<k<\frac13}
+\]
+时\emph{经典}周期压缩法事实上也可直接证明
+零解是唯一二周期解；
+这与后面给出的精确临界范围
+$0<k\le\sqrt2-1$相容。
+因此应区分“原著定理因人为非零假设无法引用”
+与“经典积分/前向迭代方法彻底失效”
+这两个不同断言。
+原著提出取
+$v(t)=(-1)^t/2$，
+并说当 $k$ 足够小时可应用定理7.2.8。
+\emph{译校独立检验：} 这里必须检查
+定理7.2.8的\emph{实际数值压缩常数}。
+对于原题周期 $T=2$，
+$a(0)=0$、$a(1)=2$，取上述 $v$，
+$\prod_{s=0}^{1}v(s)=-1/4$。
+在 $t=2$，定理右端（不含 $k$）为
+\[
+\frac{1}{|1+1/4|}
+\left[(|a(0)|+|v(0)|)|v(1)|
++(|a(1)|+|v(1)|)\right]
+=\frac{11}{5}>1.
+\]
+因此\emph{即使 $k=0$}，该充分条件也不成立。
+事实上本轮可证明更强的结论：
+\textbf{原著定理7.2.8所列的粗略压缩判据，
+对本例的任何非零二周期辅助数列$v$均不可能满足。}
+
+\paragraph{译校独立证明：不是某个辅助$v$选得不好。}
+令$v(0)=u\ne0$、$v(1)=w\ne0$，
+并设$P=uw$。
+若$P=1$，则原著定理所需
+$|1-P|>0$已经失败。
+若$P\ne1$，在偶时刻$t=2$
+计算原定理7.2.8的\emph{原印粗略核}：
+\[
+\begin{aligned}
+C_{\mathrm{src}}(2)
+&=\frac{(|a(0)|+|u|+k)|w|
++(|a(1)|+|w|+k)}
+{|1-uw|}\\
+&=\frac{|uw|+2+|w|+
+k(1+|w|)}{|1-uw|}\\
+&\ge\frac{|uw|+2+|w|+
+k(1+|w|)}{1+|uw|}
+>\boxed{1}\qquad(k\ge0).
+\end{aligned}
+\]
+最后一步来自$2+|w|>1$。
+因此不论怎样改变非零二周期$v$，
+都无法让这一原印\emph{充分判据}
+小于1；原书“适当取$v$使$k$足够小即可用
+定理7.2.8”不能按该定理所写的核界成立。
+这只否定特定的\emph{充分条件可用性}，
+不否定真实周期解存在且唯一。
+
+\begin{theorem}{译校补充：保留精确残差的辅助周期压缩判据}
+{raffoul-qa-periodic-sharp-residual}
+在定理7.2.8的周期性、$v(t)\ne0$
+和$\prod_{s=0}^{T-1}v(s)\ne1$
+条件下，若$f(t,\cdot)$全局Lipschitz，
+常数为$k$，并且
+\[
+\boxed{
+\max_{0\le t<T}
+\frac{\displaystyle
+\sum_{r=t-T}^{t-1}
+\bigl(|a(r)-v(r)|+k\bigr)
+\left|\prod_{s=r+1}^{t-1}v(s)\right|}
+{\displaystyle
+\left|1-\prod_{s=0}^{T-1}v(s)\right|}
+<1,}
+\]
+则式~\eqref{eq:raffoul-7-2-28}
+具有唯一$T$周期解。
+这是\textbf{译校严格增强版}，
+不是原著定理7.2.8已经证明了
+上述更小的核界。
+\end{theorem}
+\begin{proof}
+在修正后的周期参数变分映射
+~\eqref{eq:raffoul-7-2-36}中，
+两输入$\phi,\psi$的每个核差满足
+\[
+\begin{aligned}
+&|(a(r)-v(r))(\phi(r)-\psi(r))\\
+&\qquad+f(r,\phi(r))-f(r,\psi(r))|\\
+&\le\bigl(|a(r)-v(r)|+k\bigr)
+|\phi(r)-\psi(r)|.
+\end{aligned}
+\]
+这里\emph{不必}再用
+$|a(r)-v(r)|\le|a(r)|+|v(r)|$
+丢掉精确信息。
+从而上述核界恰使$\mathcal Q:P_T\to P_T$
+成为压缩映射，在完备周期函数空间
+有唯一不动点；反向核递推恒等式
+使该不动点等价于原差分方程的周期解。
+\end{proof}
+
+\paragraph{定量核验：精确修补可实际应用原例7.2。}
+对$a(0)=0$、$a(1)=2$，
+选非零辅助周期数列
+\[
+\boxed{v(2j)=\frac1{10},\qquad
+v(2j+1)=2.}
+\]
+则$P=v(0)v(1)=1/5$、$|1-P|=4/5$。
+对$f(t,x)=kx/(1+x^2)$可取
+全局Lipschitz常数$k$，精确残差分别是
+$|a(0)-v(0)|=1/10$与
+$|a(1)-v(1)|=0$。
+在偶、奇两个时间相位，
+上一定理的两个核商恰为
+\[
+\boxed{
+C_{\mathrm{even}}(k)=
+\frac{\,1/5+3k\,}{4/5},\qquad
+C_{\mathrm{odd}}(k)=
+\frac{\,1/10+11k/10\,}{4/5}.}
+\]
+因此取例如$k=1/10$，
+\[
+C_{\mathrm{even}}=\frac58<1,
+\qquad C_{\mathrm{odd}}=\frac{21}{80}<1.
+\]
+更一般地，$0\le k<1/5$时
+两相位均严格小于1，故
+\textbf{修正后的辅助周期固定点法}
+确实能够证明本例二周期解唯一，
+而原印的$|a|+|v|+k$判据
+对任何非零二周期$v$均不可用。
+本方法给出\emph{对上述固定$v$选择}的充分范围$k<1/5$，
+与前面经典零系数法的$k<1/3$
+及实际精确阈值$k\le\sqrt2-1$
+并不矛盾。
+
+\paragraph{再严格优化：精确残差判据的\emph{全部辅助$v$最优阈值}恰为$k<1/3$。}
+事实上令$0\le k<1/3$，
+并为不同$k$选取
+\[
+\boxed{u=v(0)=\frac{1-3k}{8}>0,\qquad
+w=v(1)=2.}
+\]
+周期积$P=2u<1$。
+两相位的精确残差核商分别为
+\[
+C_{\rm even}
+=\frac{2u+3k}{1-2u},\qquad
+C_{\rm odd}
+=\frac{u+(1+u)k}{1-2u}.
+\]
+因为
+\[
+\begin{aligned}
+1-2u-(2u+3k)
+&=1-4u-3k=\frac{1-3k}{2}>0,\\
+1-2u-\bigl[u+(1+u)k\bigr]
+&=1-k-u(3+k)\\
+&=\frac{5+3k^2}{8}>0,
+\end{aligned}
+\]
+所以\textbf{每个}$0\le k<1/3$
+都有某个非零2周期辅助$v$可满足新判据。
+前一段$k<1/5$只源于固定选$u=1/10$，
+不是增强判据的最优可能范围。
+
+反过来，对\emph{任何}非零
+$u,w$及$k\ge1/3$，
+如果$uw=1$则周期分母不合法；
+否则即使保留精确$|a-v|$，
+偶相位核商仍为
+\[
+C_{\rm sharp}(2)=
+\frac{|uw|+k|w|+|2-w|+k}{|1-uw|}.
+\]
+当$1/3\le k\le1$，
+\[
+k|w|+|2-w|+k
+\ge k\bigl(|w|+|2-w|\bigr)+k
+\ge3k\ge1.
+\]
+当$k>1$时，
+\[
+k|w|+|2-w|+k
+\ge|w|+|2-w|+k
+\ge2+k>1.
+\]
+所以无论哪种情况，
+\[
+\boxed{
+C_{\rm sharp}(2)\ge
+\frac{|uw|+1}{1+|uw|}=1.}
+\]
+因此在\emph{这类全局Lipschitz常数为$k$、
+逐项取绝对值的辅助周期核判据}中，
+存在合法辅助$v$使核商严格小于1的
+\textbf{充要范围正好是}
+\[
+\boxed{0\le k<\frac13}.
+\]
+这是\emph{判据可认证范围的精确阈值}，
+并非方程二周期唯一性的真实临界值。
+原方程真实唯一性依旧可由两步动力学
+证明到$k\le\sqrt2-1>1/3$；
+判据认证的局限不能被误述为解不存在。
+
+
+
+\emph{译校者的独立完整动力学分类（不依赖失效的压缩条件）：}
+此二周期方程可直接把偶、奇两个时刻复合。
+记
+\[
+E(x)=\frac{kx}{1+x^2},\qquad
+O(y)=2y+\frac{ky}{1+y^2},
+\quad G(x)=O(E(x)).
+\]
+从每个偶数时刻开始，
+$x(2m+1)=E(x(2m))$、
+$x(2m+2)=G(x(2m))$。
+对 $x\ne0$ 令 $z=x^2\ge0$，直接化简为
+\[
+\boxed{
+\frac{G(x)}x=H_k(z)
+=\frac{2k}{1+z}
++\frac{k^2(1+z)}{(1+z)^2+k^2z}}.
+\]
+它对 $z\ge0$ 严格递减，因为
+\[
+\boxed{
+H_k'(z)=
+-\frac{2k}{(1+z)^2}
+-\frac{k^2\bigl((1+z)^2+k^2\bigr)}
+{\bigl((1+z)^2+k^2z\bigr)^2}<0}.
+\]
+并且
+$H_k(0)=k(2+k)$，
+$H_k(z)\to0$ 当 $z\to\infty$。
+因此临界值恰为
+\[
+\boxed{k_c=\sqrt2-1}.
+\]
+\begin{enumerate}
+\item 若 $0<k<k_c$，则
+$|G(x)|\le k(2+k)|x|$，
+其中 $q=k(2+k)<1$；
+又 $|E(x)|\le k|x|$，
+从而对全部实初值都有
+\[
+|x(2m)|\le q^m|x(0)|,\qquad
+|x(2m+1)|\le kq^m|x(0)|.
+\]
+若初始时刻是奇数，同样有
+$|O(x)|\le(2+k)|x|$，
+$|E(O(x))|\le k(2+k)|x|=q|x|$。
+因此不论初始时刻落在周期的哪一相位，
+任意连续两步都使模长至多乘以 $q$，且
+\[
+|x(n_0+h)|\le(2+k)
+q^{\lfloor h/2\rfloor}|x(n_0)|,\qquad h\ge0.
+\]
+零解事实上\textbf{全局一致指数稳定}，
+且是\textbf{唯一二周期解}。
+\item 若 $k=k_c$，则对每个 $z>0$
+有 $0<H_k(z)<H_k(0)=1$。
+每条非零轨道的偶时刻模长严格递减，
+若极限正则矛盾于 $H_k(z)<1$；
+因此偶、奇子序列均趋零。
+零解\textbf{全局渐近稳定}，
+仍是唯一二周期解；
+但两步返回映射满足 $G'(0)=1$，
+故不能给出通常的统一线性增益指数衰减。
+事实上还能证明\emph{即使对固定非零小初值也没有指数率}：
+取充分小的 $z_0=x(0)^2>0$，
+由 $H_k(0)=1$ 和导数在 $[0,z_0]$
+连续，可取 $C>0$ 使
+$1-H_k(z)\le Cz$，并使
+$2Cz_0\le1/2$。
+写 $z_m=x(2m)^2$，
+则 $z_m\downarrow0$ 且
+\[
+z_{m+1}=z_mH_k(z_m)^2
+\ge z_m(1-2Cz_m).
+\]
+于是利用 $1/(1-u)\le1+2u$（$0\le u\le1/2$），
+\[
+\frac1{z_{m+1}}
+\le\frac1{z_m}+4C,\qquad
+\boxed{z_m\ge\frac1{z_0^{-1}+4Cm}}.
+\]
+这给出了沿该非零轨道的\emph{多项式衰减下界}，
+从而排除任意固定的正指数衰减上界；
+故临界点只有GAS而\textbf{并非指数稳定}。
+\item 若 $k>k_c$，则 $G'(0)=k(2+k)>1$，
+零解\textbf{不稳定}。
+由于 $H_k$ 严格递减并从大于1趋于0，
+存在唯一 $z_*>0$ 满足 $H_k(z_*)=1$。
+因此恰有\textbf{两个额外的非零二周期解}，
+它们的偶时刻值分别为
+$x(0)=\pm\sqrt{z_*}$，
+奇时刻值为 $E(\pm\sqrt{z_*})$。
+\end{enumerate}
+这给出了“$k$足够小时存在唯一二周期解”的
+准确参数范围和临界边界结论，
+而非错误套用原书选取的辅助数列 $v$。
+上述性质属于数学独立加强；
+原英文页中的具体条件仍须Q1对照。
+\end{example}
+
+\subsection{中性差分方程}
+\textbf{中性差分方程}含有序列的现值与历史值，
+尤其可能同时含过去或未来状态的差分项。
+它们用于数学、工程及物理模型中的时滞和超前效应。
+本节研究
+\begin{equation}
+\boxed{
+x(t+1)=a(t)x(t)+b(t)x(t-g(t))
++c(t)\Delta x(t-g(t)),}
+\tag{7.2.39}\label{eq:raffoul-7-2-39}
+\end{equation}
+其中 $a,b,c:\mathbb Z\to\mathbb R$，
+$g:\mathbb Z\to\mathbb Z^+$。
+若 $|g(t)|\le k$，初始时刻为 $t_0\ge0$，
+则初始历史需要指定在整数区间
+$Z_0=\{t_0-k,\ldots,t_0\}$；
+若时滞无界，则需在全部 $t\le t_0$
+的历史上指定函数
+$\psi(t)$。
+下面用求和分部公式
+\[
+\sum (E x(t))\Delta z(t)
+=x(t)z(t)-\sum z(t)\Delta x(t),
+\quad Ex(t)=x(t+1),
+\]
+推导适合中性方程的参数变分公式。
+
+\begin{definition}{初始历史解（原著定义7.2.5）}{raffoul-7-2-def5}
+称 $x(t)=x(t,t_0,\psi)$ 为
+式~\eqref{eq:raffoul-7-2-39} 的解，
+若它在历史整数集 $Z_0$ 满足
+$x(t)=\psi(t)$，并在 $t\ge t_0$
+满足该中性差分方程。
+\end{definition}
+\begin{definition}{零解稳定性（原著定义7.2.6）}{raffoul-7-2-def6}
+若任意 $\varepsilon>0$ 和整数 $t_0\ge0$
+都存在 $\delta>0$，使
+$\|\psi\|\le\delta$ 蕴含
+$|x(t,t_0,\psi)|\le\varepsilon$
+对所有 $t\ge t_0$ 成立，则称零解稳定。
+\end{definition}
+\begin{definition}{零解渐近稳定性（原著定义7.2.7）}{raffoul-7-2-def7}
+若零解稳定，并且存在初始历史半径 $r(t_0)>0$，
+使 $\|\psi\|\le r(t_0)$ 蕴含
+$x(t,t_0,\psi)\to0$（$t\to\infty$），
+则称零解渐近稳定。
+\end{definition}

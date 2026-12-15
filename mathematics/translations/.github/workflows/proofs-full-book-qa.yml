@@ -1,0 +1,122 @@
+name: Proofs (Chinese) strict full-book check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'books/proofs-long-form-zh/**'
+      - '.github/workflows/proofs-full-book-qa.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'books/proofs-long-form-zh/**'
+      - '.github/workflows/proofs-full-book-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package source snapshot for independent local debugging
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd books/proofs-long-form-zh
+          zip -q -r "$GITHUB_WORKSPACE/source-debug.zip" . -x '*.pdf' '*.aux' '*.log' '*.toc' '*.out' '*.fls' '*.fdb_latexmk' '*.synctex.gz'
+      - name: Upload source snapshot even if a subsequent TeX build fails
+        uses: actions/upload-artifact@v4
+        with:
+          name: proofs-zh-source-debug
+          path: source-debug.zip
+          if-no-files-found: error
+          retention-days: 3
+      - name: Static structure and independent mathematical checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m compileall -q books/proofs-long-form-zh/qa
+          python3 books/proofs-long-form-zh/qa/verify_chapters_archive.py verify_whole_book.py
+          python3 books/proofs-long-form-zh/qa/verify_chapters_archive.py verify_ch01_ch02_editorial.py
+          python3 books/proofs-long-form-zh/qa/verify_chapters_archive.py verify_ch03_ch04_editorial.py
+          python3 books/proofs-long-form-zh/qa/verify_chapters_archive.py verify_ch05_ch06_editorial.py
+          python3 books/proofs-long-form-zh/qa/verify_ch07_ch08_editorial.py
+          # Original publication regression suite: verify_whole_book.py, verify_ch01_ch02_editorial.py, verify_ch03_ch04_editorial.py, verify_ch05_ch06_editorial.py, verify_ch07_ch08_editorial.py, verify_ch09_editorial.py, verify_figure_round01.py, verify_figure_round02.py, verify_figure_round03.py, verify_figure_round04.py, verify_figure_round05.py, verify_figure_round06.py, verify_final_release.py, verify_publication_copy.py
+          python3 books/proofs-long-form-zh/qa/run_publication_regressions.py
+          for chapter in 03 04 05 06 07 08 09; do
+            python3 books/proofs-long-form-zh/qa/verify_chapters_archive.py "verify_ch${chapter}.py"
+          done
+          python3 books/proofs-long-form-zh/qa/verify_chapters_archive.py verify_ch09_groups.py
+      - name: Build A4 book with XeLaTeX to stable cross-references
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: books/proofs-long-form-zh
+          latexmk_use_xelatex: true
+          extra_system_packages: fonts-noto-cjk fonts-liberation fonts-dejavu-core
+          os: debian
+      - name: PDF page/A4 checks and full source packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s books/proofs-long-form-zh/main.pdf
+          if ! command -v pdfinfo >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
+          pdfinfo books/proofs-long-form-zh/main.pdf
+          pdfinfo books/proofs-long-form-zh/main.pdf | grep -q '(A4)'
+          PAGES="$(pdfinfo books/proofs-long-form-zh/main.pdf | awk '/^Pages:/ {print $2}')"
+          test "$PAGES" -ge 100
+          cd books/proofs-long-form-zh
+          zip -q -r "$GITHUB_WORKSPACE/source.zip" . -x '*.pdf' '*.aux' '*.log' '*.toc' '*.out' '*.fls' '*.fdb_latexmk' '*.synctex.gz'
+          unzip -t "$GITHUB_WORKSPACE/source.zip" | tail -2
+      - name: Upload verified PDF and editable LaTeX ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: proofs-zh-final-a4-pdf-and-source
+          path: |
+            books/proofs-long-form-zh/main.pdf
+            source.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  clean-source-recompile:
+    needs: build-verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: proofs-zh-final-a4-pdf-and-source
+      - name: Extract source ZIP in independent directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s source.zip
+          mkdir independent
+          unzip -q source.zip -d independent
+          test -s independent/main.tex
+          test -s independent/elegantbook.cls
+          test -s independent/figures/ch09-group-triangles.tex
+      - name: Independent XeLaTeX build from ZIP only
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: independent
+          latexmk_use_xelatex: true
+          extra_system_packages: fonts-noto-cjk fonts-liberation fonts-dejavu-core
+          os: debian
+      - name: Independently recompiled A4 PDF exists
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s independent/main.pdf
+          if ! command -v pdfinfo >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
+          pdfinfo independent/main.pdf | grep -q '(A4)'
+          test "$(pdfinfo independent/main.pdf | awk '/^Pages:/ {print $2}')" -ge 100

@@ -1,0 +1,2039 @@
+% 第 02 章汇总：按历史文件加载顺序原样合并；源码边界见下方注释。
+
+% ===== BEGIN chapters/02-linear.tex =====
+\chapter{高阶线性差分方程}\label{e:ch2}
+
+本章研究只含一个因变量的高阶线性差分方程。\footnote{含有多个因变量的差分方程称为差分方程组，将在第 3 章研究。}
+从种群动力学中单一物种的变化，到经济学中单一商品价格的变化，再到物理学中单个物体的运动，这类方程几乎见于科学研究的各个领域。本章将介绍其中若干应用。我们先介绍研究线性方程所需的差分学基础。
+
+\section{差分学}\label{e:difference-calculus}
+
+差分学是通常的微积分在离散情形下的对应理论。本节介绍研究差分方程所需的两个基本算子及其性质。它们分别是差分算子（见第 1.2 节）
+\[
+ \Delta x(n)=x(n+1)-x(n)
+\]
+与移位算子 $Ex(n)=x(n+1)$。显然 $E^kx(n)=x(n+k)$，而 $\Delta^kx(n)$ 的表达式需要进一步推导。记恒等算子为 $I$，即 $Ix=x$，于是 $\Delta=E-I$，$E=\Delta+I$。由二项式定理，
+\[
+ \Delta^k x(n)=(E-I)^k x(n)=\sum_{i=0}^k(-1)^i\binom{k}{i}E^{k-i}x(n),
+\]
+所以
+\begin{equation*}
+ \Delta^k x(n)=\sum_{i=0}^k(-1)^i\binom{k}{i}x(n+k-i).
+ \tag{2.1.1}\label{e:forward-difference-power}
+\end{equation*}
+类似地可得
+\begin{equation*}
+ E^k x(n)=\sum_{i=0}^k\binom{k}{i}\Delta^{k-i}x(n).
+ \tag{2.1.2}\label{e:shift-power}
+\end{equation*}
+$\Delta$ 对应于微积分中的导数算子 $D$。算子 $E$ 和 $\Delta$ 与 $D$ 一样具有线性性，即对于一切 $a,b\in\mathbb R$，
+\[
+ \Delta[ax(n)+by(n)]=a\Delta x(n)+b\Delta y(n),\qquad
+ E[ax(n)+by(n)]=aEx(n)+bEy(n).
+\]
+读者可在本节习题第 1 题验证。下面还有微积分基本定理的离散对应。\footnote{微积分基本定理给出 $\int_a^b df(x)=f(b)-f(a)$，以及 $\frac{d}{dx}\int_a^x f(t)\,dt=f(x)$（在相应的可微性或连续性假设下）。}
+
+\medskip\noindent\textbf{引理 2.1}\quad 有下列恒等式：
+\begin{enumerate}[label=(\roman*)]
+\item
+ \begin{equation*}
+  \sum_{k=n_0}^{n-1}\Delta x(k)=x(n)-x(n_0).
+  \tag{2.1.3}\label{e:telescoping}
+ \end{equation*}
+\item
+ \begin{equation*}
+  \Delta\left(\sum_{k=n_0}^{n-1}x(k)\right)=x(n).
+  \tag{2.1.4}\label{e:diff-sum}
+ \end{equation*}
+\end{enumerate}
+\noindent\textbf{证明}\quad 留作本节习题第 3 题。 \hfill$\square$
+
+差分算子与导数算子还有第三个共同性质。设 $p(n)=a_0n^k+a_1n^{k-1}+\cdots+a_k$ 是 $k$ 次多项式。相减可得
+\[
+ \Delta p(n)=p(n+1)-p(n)=a_0k n^{k-1}+\text{低于 $k-1$ 次的项}.
+\]
+类似地，$\Delta^2 p(n)=a_0k(k-1)n^{k-2}+\text{低于 $k-2$ 次的项}$。反复取差分，得到
+\begin{equation*}
+ \Delta^kp(n)=a_0k!,
+ \tag{2.1.5}\label{e:diff-polynomial}
+\end{equation*}
+进而
+\begin{equation*}
+ \Delta^{k+i}p(n)=0,\qquad i\ge1.
+ \tag{2.1.6}\label{e:diff-polynomial-zero}
+\end{equation*}
+
+\subsection{移位算子与指数序列}
+
+考察 $E$ 的 $k$ 次多项式作用在指数序列 $b^n$ 上的结果，其中 $b$ 为常数。令
+\begin{equation*}
+ p(E)=a_0E^k+a_1E^{k-1}+\cdots+a_kI.
+ \tag{2.1.7}\label{e:shift-polynomial}
+\end{equation*}
+则
+\begin{equation*}
+ \begin{aligned}
+ p(E)b^n&=a_0b^{n+k}+a_1b^{n+k-1}+\cdots+a_kb^n\\
+        &=(a_0b^k+a_1b^{k-1}+\cdots+a_k)b^n=p(b)b^n.
+ \end{aligned}
+ \tag{2.1.8}\label{e:shift-eigenvalue}
+\end{equation*}
+这条公式可以推广如下。
+
+\medskip\noindent\textbf{引理 2.2}\quad 设 $p(E)$ 为式 \eqref{e:shift-polynomial} 中的多项式，$g(n)$ 为任意离散函数，则
+\begin{equation*}
+ p(E)(b^ng(n))=b^np(bE)g(n).
+ \tag{2.1.9}\label{e:exponential-shift}
+\end{equation*}
+\noindent\textbf{证明}\quad 留作本节习题第 4 题。 \hfill$\square$
+
+\subsection{阶乘多项式}
+
+阶乘多项式 $x^{(k)}$ 是差分学中的基本函数。设 $x\in\mathbb R$，$k$ 为正整数，定义 $x$ 的 $k$ 阶下降阶乘为
+\[
+ x^{(k)}=x(x-1)\cdots(x-k+1).
+\]
+若 $x=n$ 是正整数且 $n\ge k$，则 $n^{(k)}=n!/(n-k)!$。特别地，$n^{(n)}=n!$。函数 $x^{(k)}$ 在差分学中的作用与 $x^k$ 在微分学中的作用相同，引理 2.3 将说明这一点。
+
+此前只在序列上定义了 $\Delta$ 和 $E$。对实变量函数 $f(t)$，也可定义 $\Delta f(t)=f(t+1)-f(t)$ 和 $Ef(t)=f(t+1)$。因此对 $f(x)=x^{(k)}$，有 $\Delta x^{(k)}=(x+1)^{(k)}-x^{(k)}$，$Ex^{(k)}=(x+1)^{(k)}$。
+
+\medskip\noindent\textbf{引理 2.3}\quad 设 $k$ 为正整数，$x\in\mathbb R$。令 $x^{(0)}=1$，则：
+\begin{enumerate}[label=(\roman*)]
+\item
+ \begin{equation*}
+  \Delta x^{(k)}=kx^{(k-1)}.
+  \tag{2.1.10}\label{e:falling-diff}
+ \end{equation*}
+\item 当 $1\le n\le k$ 时，
+ \begin{equation*}
+  \Delta^n x^{(k)}=k(k-1)\cdots(k-n+1)x^{(k-n)}.
+  \tag{2.1.11}\label{e:falling-diff-power}
+ \end{equation*}
+\item
+ \begin{equation*}
+  \Delta^k x^{(k)}=k!.
+  \tag{2.1.12}\label{e:falling-diff-full}
+ \end{equation*}
+\end{enumerate}
+\noindent\textbf{证明}\quad 对（i），提取公因子 $x(x-1)\cdots(x-k+2)$，有
+\[
+ (x+1)^{(k)}-x^{(k)}
+ =x(x-1)\cdots(x-k+2)[(x+1)-(x-k+1)]
+ =kx^{(k-1)}.
+\]
+$k=1$ 时公因子为空积。其余两项留作本节习题第 5 题。 \hfill$\square$
+
+进一步定义
+\begin{equation*}
+ x^{(-k)}=\frac1{x(x+1)\cdots(x+k-1)},\qquad k\in\mathbb Z_{>0},
+ \tag{2.1.13}\label{e:falling-negative}
+\end{equation*}
+其中分母须有定义且非零。这样，引理 2.3 的差分降阶公式可推广到任意整数阶（见本节习题第 6 题）。
+\footnote{原书在此笼统称引理三项均可推广。式 \eqref{e:falling-diff-full} 涉及 $k!$ 和取 $k$ 次差分，右端只在 $k\ge0$ 时有此意义。对负阶，可推广的是式 \eqref{e:falling-diff} 与 \eqref{e:falling-diff-power}，其中差分次数非负且避开各极点。}
+
+微分学中的乘积法则和商法则也有离散形式。证明留作本节习题第 7 题。乘积法则为
+\begin{equation*}
+ \Delta[x(n)y(n)]=Ex(n)\Delta y(n)+y(n)\Delta x(n).
+ \tag{2.1.14}\label{e:diff-product}
+\end{equation*}
+商法则为
+\begin{equation*}
+ \Delta\frac{x(n)}{y(n)}
+   =\frac{y(n)\Delta x(n)-x(n)\Delta y(n)}{y(n)Ey(n)},
+ \qquad y(n)y(n+1)\ne0.
+ \tag{2.1.15}\label{e:diff-quotient}
+\end{equation*}
+
+\subsection{反差分算子}
+
+不定积分的离散对应是反差分，记为 $\Delta^{-1}$。若 $\Delta F(n)=0$，则 $F(n)=c$ 为任意常数。若 $\Delta F(n)=f(n)$，则 $f(n)$ 的反差分全体为 $F(n)+c$。在这个意义下，$\Delta\Delta^{-1}f(n)=f(n)$，而 $\Delta^{-1}\Delta F(n)=F(n)+c$。由式 \eqref{e:diff-sum}，
+\begin{equation*}
+ \Delta^{-1}f(n)=\sum_{i=0}^{n-1}f(i)+c.
+ \tag{2.1.16}\label{e:antidifference}
+\end{equation*}
+
+\medskip\noindent\textbf{定理 2.4}\quad 固定初值为零时，反差分算子是线性的。
+\footnote{原书在等式两端省略了任意常数的选取。取初值为零得到线性算子，或将结果看作模去常数的等价类，也可表述为线性。}
+
+\noindent\textbf{证明}\quad 以式 \eqref{e:antidifference} 中 $c=0$ 为归一化，对 $a,b\in\mathbb R$，
+\[
+ \Delta^{-1}[ax(n)+by(n)]
+   =\sum_{i=0}^{n-1}[ax(i)+by(i)]
+   =a\sum_{i=0}^{n-1}x(i)+b\sum_{i=0}^{n-1}y(i)
+   =a\Delta^{-1}x(n)+b\Delta^{-1}y(n).
+ \quad\square
+\]
+
+下面给出若干基本函数的反差分。
+
+\medskip\noindent\textbf{引理 2.5}\quad 有
+\begin{enumerate}[label=(\roman*)]
+\item
+ \begin{equation*}
+  \Delta^{-k}0=c_1n^{k-1}+c_2n^{k-2}+\cdots+c_k.
+  \tag{2.1.17}\label{e:antidifference-zero}
+ \end{equation*}
+\item
+ \begin{equation*}
+  \Delta^{-k}1=\frac{n^k}{k!}+c_1n^{k-1}+c_2n^{k-2}+\cdots+c_k.
+  \tag{2.1.18}\label{e:antidifference-one}
+ \end{equation*}
+\item
+ \begin{equation*}
+  \Delta^{-1}n^{(k)}=\frac{n^{(k+1)}}{k+1}+c,\qquad k\ne-1.
+  \tag{2.1.19}\label{e:antidifference-falling}
+ \end{equation*}
+\end{enumerate}
+这里 $c,c_1,\ldots,c_k$ 为任意常数。（i）、（ii）中 $k$ 为正整数，（iii）中 $k$ 为整数，负阶时取各式均有定义的指标。
+
+\noindent\textbf{证明}\quad 对前两项的右边应用 $\Delta^k$，由式 \eqref{e:diff-polynomial-zero}、\eqref{e:diff-polynomial} 分别得到 $0$、$1$。取 $k$ 次反差分至多产生 $k$ 个自由常数，恰由这些低阶多项式系数给出。第三项由式 \eqref{e:falling-diff} 及其整数阶推广得到。 \hfill$\square$
+
+积分分部公式的离散形式称为分部求和公式：
+\begin{equation*}
+ \sum_{k=0}^{n-1}y(k)\Delta x(k)
+  =x(n)y(n)-\sum_{k=0}^{n-1}x(k+1)\Delta y(k)+c.
+ \tag{2.1.20}\label{e:summation-by-parts}
+\end{equation*}
+由乘积法则 \eqref{e:diff-product}，
+$y(n)\Delta x(n)=\Delta[x(n)y(n)]-x(n+1)\Delta y(n)$。
+两边取反差分，应用式 \eqref{e:antidifference} 即得上式。以 $0$ 为求和下限时，$c=-x(0)y(0)$。
+
+\subsection*{第 2.1 节习题}
+\addcontentsline{toc}{subsection}{第 2.1 节习题}
+\begin{enumerate}[label=\arabic*.]
+\item 证明 $\Delta$ 与 $E$ 是线性算子。
+\item 证明 $E^kx(n)=\sum_{i=0}^k\binom{k}{i}\Delta^{k-i}x(n)$。
+\item 验证式 \eqref{e:telescoping} 与 \eqref{e:diff-sum}。
+\item 验证式 \eqref{e:exponential-shift}。
+\item 验证式 \eqref{e:falling-diff-power} 与 \eqref{e:falling-diff-full}。
+\item 证明引理 2.3 的差分降阶公式对任意整数阶 $k$ 成立（在各项均有定义时）。
+\item 验证乘积法则 \eqref{e:diff-product} 与商法则 \eqref{e:diff-quotient}。
+\item （Abel 求和公式）证明
+ \[
+  \sum_{k=1}^{n}x(k)y(k)
+    =x(n+1)\sum_{k=1}^{n}y(k)
+     -\sum_{k=1}^{n}\Delta x(k)\left(\sum_{r=1}^{k}y(r)\right).
+ \]
+\item （Newton 定理）设 $f(n)$ 为 $k$ 次多项式，证明
+ \[
+  f(n)=f(0)+\frac{n^{(1)}}{1!}\Delta f(0)
+     +\frac{n^{(2)}}{2!}\Delta^2 f(0)+\cdots+\frac{n^{(k)}}{k!}\Delta^k f(0).
+ \]
+\item （离散 Taylor 公式）验证
+ \[
+  f(n)=\sum_{i=0}^{k-1}\binom ni\Delta^i f(0)
+     +\sum_{s=0}^{n-k}\binom{n-s-1}{k-1}\Delta^k f(s).
+ \]
+\item （Stirling 数）第二类 Stirling 数 $s_i(m)$ 由差分方程
+ $s_i(m+1)=s_{i-1}(m)+i s_i(m)$ 与条件
+ $s_i(i)=s_1(i)=1$（$i\ge1$）、$s_i(m)=0$（$i>m$）、$s_0(m)=0$（$m\ge1$）确定。证明
+ \begin{equation*}
+  x^m=\sum_{i=1}^{m}s_i(m)x^{(i)}.
+  \tag{2.1.21}\label{e:stirling-expansion}
+ \end{equation*}
+\item 用式 \eqref{e:stirling-expansion} 验证表 \ref{tab:e-stirling} 所列的 $1\le i,k\le7$ 的 Stirling 数 $s_i(k)$。
+\item 用表 \ref{tab:e-stirling} 和式 \eqref{e:stirling-expansion} 把 $x^3,x^4,x^5$ 表示为各阶乘多项式 $x^{(k)}$ 的线性组合。例如 $x^2=x^{(1)}+x^{(2)}$。
+\item 利用第 13 题求：（i）$\Delta^{-1}(n^3+1)$；（ii）$\Delta^{-1}\!\left(5/[n(n+3)]\right)$。
+\item 利用第 13 题求解差分方程 $y(n+1)=y(n)+n^3$。
+\item 利用第 13 题求解差分方程 $y(n+1)=y(n)-5n^2$。
+\item 考察差分方程\footnote{这种求非齐次方程解的方法称为常数变易法。}
+ \begin{equation*}
+  y(n+1)=a(n)y(n)+g(n).
+  \tag{2.1.22}\label{e:first-order-voc}
+ \end{equation*}
+ \begin{enumerate}[label=(\alph*)]
+ \item 假定各 $a(i)\ne0$。在式 \eqref{e:first-order-voc} 中令
+ $y(n)=\left(\prod_{i=0}^{n-1}a(i)\right)u(n)$，证明 $\Delta u(n)=g(n)/\prod_{i=0}^{n}a(i)$。
+ \item 证明
+ \[
+  y(n)=\left(\prod_{i=0}^{n-1}a(i)\right)y_0
+       +\sum_{r=0}^{n-1}\left(\prod_{i=r+1}^{n-1}a(i)\right)g(r),
+       \qquad y_0=y(0).
+ \]
+ 与第 1.2 节的结果比较。
+ \end{enumerate}
+\end{enumerate}
+
+\begin{table}[htbp]
+ \centering
+ \caption{第二类 Stirling 数 $s_i(k)$。}\label{tab:e-stirling}
+ \begin{tabular}{@{}rrrrrrrr@{}}
+  \toprule
+  $i\backslash k$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+  \midrule
+  1 & 1 & 1 & 1 & 1 & 1 & 1 & 1\\
+  2 &   & 1 & 3 & 7 & 15 & 31 & 63\\
+  3 &   &   & 1 & 6 & 25 & 90 & 301\\
+  4 &   &   &   & 1 & 10 & 65 & 350\\
+  5 &   &   &   &   & 1 & 15 & 140\\
+  6 &   &   &   &   &   & 1 & 21\\
+  7 &   &   &   &   &   &   & 1\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{线性差分方程的一般理论}\label{e:linear-theory}
+
+$k$ 阶非齐次线性差分方程的标准形式为
+\begin{equation*}
+ y(n+k)+p_1(n)y(n+k-1)+\cdots+p_k(n)y(n)=g(n),
+ \tag{2.2.1}\label{e:linear-normal}
+\end{equation*}
+其中 $p_i(n)$ 和 $g(n)$ 为 $n\ge n_0$ 上的实值函数，且 $p_k(n)\ne0$。若 $g(n)$ 恒等于零，则称式 \eqref{e:linear-normal} 为齐次方程。将方程改写为
+\begin{equation*}
+ y(n+k)=-p_1(n)y(n+k-1)-\cdots-p_k(n)y(n)+g(n).
+ \tag{2.2.2}\label{e:linear-forward}
+\end{equation*}
+以 $n_0=0$ 为例，令 $n=0$，得到由 $y(0),\ldots,y(k-1)$ 确定的值
+\[
+ y(k)=-p_1(0)y(k-1)-p_2(0)y(k-2)-\cdots-p_k(0)y(0)+g(0).
+\]
+再令 $n=1$，就能求得
+\[
+ y(k+1)=-p_1(1)y(k)-p_2(1)y(k-1)-\cdots-p_k(1)y(1)+g(1).
+\]
+如此继续，可以求出所有 $n\ge k$ 的 $y(n)$。用一个例子说明。
+
+\medskip\noindent\textbf{例 2.6}\quad 考虑三阶差分方程
+\begin{equation*}
+ y(n+3)-\frac{n}{n+1}y(n+2)+ny(n+1)-3y(n)=n,
+ \tag{2.2.3}\label{e:third-order-example}
+\end{equation*}
+其中 $y(1)=0$，$y(2)=-1$，$y(3)=1$。求 $y(4),y(5),y(6),y(7)$。
+
+\noindent\textbf{解}\quad 将式 \eqref{e:third-order-example} 改写为
+\begin{equation*}
+ y(n+3)=\frac{n}{n+1}y(n+2)-ny(n+1)+3y(n)+n.
+ \tag{2.2.4}\label{e:third-order-recursive}
+\end{equation*}
+依次令 $n=1,2,3,4$：
+\[
+ \begin{aligned}
+ y(4)&=\tfrac12 y(3)-y(2)+3y(1)+1=\tfrac52,\\
+ y(5)&=\tfrac23 y(4)-2y(3)+3y(2)+2=-\tfrac43,\\
+ y(6)&=\tfrac34 y(5)-3y(4)+3y(3)+3=-\tfrac52,\\
+ y(7)&=\tfrac45 y(6)-4y(5)+3y(4)+4=\tfrac{89}{6}.
+ \end{aligned}
+\]
+\noindent\textit{译注。} 原书最后两项印为 $-3/2$ 和 $20.9$，这里按式 \eqref{e:third-order-recursive} 重算。
+
+回到式 \eqref{e:linear-normal}。满足方程的序列 $\{y(n)\}_{n=n_0}^{\infty}$，简记为 $y(n)$，称为该方程的一个解。给定初始数据，就得到对应的初值问题
+\begin{equation*}
+ y(n+k)+p_1(n)y(n+k-1)+\cdots+p_k(n)y(n)=g(n),
+ \tag{2.2.5}\label{e:linear-ivp}
+\end{equation*}
+\begin{equation*}
+ y(n_0)=a_0,\quad y(n_0+1)=a_1,\quad \ldots,\quad y(n_0+k-1)=a_{k-1},
+ \tag{2.2.6}\label{e:linear-initial-values}
+\end{equation*}
+其中各 $a_i$ 均为实数。由上述递推过程可得下列结果。
+
+\medskip\noindent\textbf{定理 2.7}\quad 初值问题 \eqref{e:linear-ivp}、\eqref{e:linear-initial-values} 有唯一解 $y(n)$。
+
+\noindent\textbf{证明}\quad 在式 \eqref{e:linear-ivp} 中依次取 $n=n_0,n_0+1,\ldots$，由给定的前 $k$ 项逐项确定后续各项。具有相同初值的任意两个解在每一步都由相同的递推式计算，因而完全相同。 \hfill$\square$
+
+问题在于，能否写出式 \eqref{e:linear-normal} 或其初值问题的闭式解。与一阶方程相比，一般高阶方程很难求得闭式解。不过，当系数 $p_i$ 都是常数时，下一节将给出直接的求解方法。本节先研究如下 $k$ 阶线性齐次差分方程的一般理论：
+\begin{equation*}
+ x(n+k)+p_1(n)x(n+k-1)+\cdots+p_k(n)x(n)=0.
+ \tag{2.2.7}\label{e:homogeneous-linear}
+\end{equation*}
+先给出三个定义。
+
+\medskip\noindent\textbf{定义 2.8}\quad 若存在不全为零的常数 $a_1,\ldots,a_r$，使得
+\[
+ a_1f_1(n)+a_2f_2(n)+\cdots+a_rf_r(n)=0,\qquad n\ge n_0,
+\]
+则称 $f_1(n),\ldots,f_r(n)$ 在 $n\ge n_0$ 上\textbf{线性相关}。若 $a_j\ne0$，则有
+\begin{equation*}
+ f_j(n)=-\sum_{i\ne j}\frac{a_i}{a_j}f_i(n).
+ \tag{2.2.8}\label{e:dependent-combination}
+\end{equation*}
+也就是说，在一个非平凡线性关系中，系数非零的函数可由其余函数线性表示。两个函数线性相关，当且仅当其中一个是另一个的常数倍。若上述线性组合对所有 $n\ge n_0$ 为零只能推出 $a_1=\cdots=a_r=0$，则称这些函数在 $n\ge n_0$ 上\textbf{线性无关}。
+
+\medskip\noindent\textbf{例 2.9}\quad 证明 $3^n,n3^n,n^23^n$ 在 $n\ge1$ 上线性无关。
+
+\noindent\textbf{解}\quad 设 $a_1 3^n+a_2n3^n+a_3n^23^n=0$ 对所有 $n\ge1$ 成立。除以 $3^n$，得 $a_1+a_2n+a_3n^2=0$。非零二次多项式至多有两个根，故 $a_3=0$。同理 $a_2=a_1=0$，所给序列线性无关。
+
+\medskip\noindent\textbf{定义 2.10}\quad 方程 \eqref{e:homogeneous-linear} 的 $k$ 个线性无关解所成的集合称为\textbf{基本解组}。
+
+直接利用定义检验线性无关性有时并不方便。可用下列 Casoratian 行列式作为判据。
+
+\medskip\noindent\textbf{定义 2.11}\quad $x_1(n),\ldots,x_r(n)$ 的 \textbf{Casoratian 行列式} $W(n)$ 定义为
+\footnote{它是微分方程中 Wronskian 行列式的离散对应。}
+\begin{equation*}
+ W(n)=\det\begin{pmatrix}
+ x_1(n)&x_2(n)&\cdots&x_r(n)\\
+ x_1(n+1)&x_2(n+1)&\cdots&x_r(n+1)\\
+ \vdots&\vdots&\ddots&\vdots\\
+ x_1(n+r-1)&x_2(n+r-1)&\cdots&x_r(n+r-1)
+ \end{pmatrix}.
+ \tag{2.2.9}\label{e:casoratian}
+\end{equation*}
+
+\medskip\noindent\textbf{例 2.12}\quad 考虑方程 $x(n+3)-7x(n+1)+6x(n)=0$。
+（a）证明 $1,(-3)^n,2^n$ 是解。（b）求这三个序列的 Casoratian 行列式。
+
+\noindent\textbf{解}\quad （a）三个序列代入方程左端分别给出
+\[
+ 1-7+6=0,\qquad
+ (-3)^n(-27+21+6)=0,\qquad 2^n(8-14+6)=0.
+\]
+（b）按式 \eqref{e:casoratian} 展开第一行：
+\[
+ \begin{aligned}
+ W(n)&=\det\begin{pmatrix}
+ 1&(-3)^n&2^n\\1&(-3)^{n+1}&2^{n+1}\\1&(-3)^{n+2}&2^{n+2}
+ \end{pmatrix}\\
+ &=2^{n+2}(-3)^{n+1}-2^{n+1}(-3)^{n+2}
+   -(-3)^n(2^{n+2}-2^{n+1})\\
+ &\quad+2^n\bigl((-3)^{n+2}-(-3)^{n+1}\bigr)
+ =-20\cdot2^n(-3)^n.
+ \end{aligned}
+\]
+
+下面给出计算 Casoratian 行列式的 Abel 公式，可用它检验解的线性无关性。
+
+\medskip\noindent\textbf{引理 2.13（Abel 引理）}\quad 设 $x_1(n),\ldots,x_k(n)$ 是式 \eqref{e:homogeneous-linear} 的解，$W(n)$ 是它们的 Casoratian 行列式。对 $n\ge n_0$，
+\begin{equation*}
+ W(n)=(-1)^{k(n-n_0)}\left(\prod_{i=n_0}^{n-1}p_k(i)\right)W(n_0).
+ \tag{2.2.10}\label{e:abel-casoratian}
+\end{equation*}
+
+\noindent\textbf{证明}\quad 只证 $k=3$，一般情形类似。记
+$R(j)=(x_1(j),x_2(j),x_3(j))$，则
+\begin{equation*}
+ W(n+1)=\det\begin{pmatrix}R(n+1)\\R(n+2)\\R(n+3)\end{pmatrix}.
+ \tag{2.2.11}\label{e:casoratian-next}
+\end{equation*}
+对于 $1\le i\le3$，齐次方程给出
+\begin{equation*}
+ x_i(n+3)=-p_3(n)x_i(n)-p_1(n)x_i(n+2)-p_2(n)x_i(n+1).
+ \tag{2.2.12}\label{e:third-order-ab}
+\end{equation*}
+以此代入末行：
+\begin{equation*}
+ W(n+1)=\det\begin{pmatrix}
+ R(n+1)\\R(n+2)\\
+ -p_3(n)R(n)-p_1(n)R(n+2)-p_2(n)R(n+1)
+ \end{pmatrix}.
+ \tag{2.2.13}\label{e:casoratian-row}
+\end{equation*}
+将前两行的相应倍数加到末行，可得
+\begin{equation*}
+ W(n+1)=\det\begin{pmatrix}R(n+1)\\R(n+2)\\-p_3(n)R(n)\end{pmatrix}.
+ \tag{2.2.14}\label{e:casoratian-row-reduced}
+\end{equation*}
+提出 $-p_3(n)$，再经两次相邻行交换把 $R(n)$ 移到首行，故
+\begin{equation*}
+ W(n+1)=(-1)^3p_3(n)W(n).
+ \tag{2.2.15}\label{e:casoratian-one-step}
+\end{equation*}
+用式 (1.2.3) 求得 $W(n)=(-1)^{3(n-n_0)}\prod_{i=n_0}^{n-1}p_3(i)W(n_0)$。一般情形留作本节习题第 4 题。 \hfill$\square$
+
+当 $p_1,\ldots,p_k$ 是常数时，从式 \eqref{e:abel-casoratian} 得到
+\begin{equation*}
+ W(n)=(-1)^{k(n-n_0)}p_k^{\,n-n_0}W(n_0).
+ \tag{2.2.16}\label{e:abel-constant}
+\end{equation*}
+
+\medskip\noindent\textbf{推论 2.14}\quad 若对所有 $n\ge n_0$ 均有 $p_k(n)\ne0$，则 $W(n)$ 在 $n\ge n_0$ 上处处非零，当且仅当 $W(n_0)\ne0$。
+
+\noindent\textbf{证明}\quad 直接应用式 \eqref{e:abel-casoratian}（见本节习题第 7 题）。 \hfill$\square$
+
+由此可见，在所给区间上 $W(n)$ 要么恒为零，要么处处非零。因此只需在区间中选取一个适合计算的指标，检验 $W$ 在该点是否为零。
+
+现在考察 $k$ 个解的线性无关性与它们的 Casoratian 行列式之间的关系。设某组常数 $a_1,\ldots,a_k$ 使得下式对所有 $n\ge n_0$ 成立：
+\[
+ \sum_{i=1}^k a_i x_i(n)=0.
+\]
+在上式中依次取 $n+1$ 到 $n+k-1$，又得到 $k-1$ 个等式。这 $k$ 个等式写作
+\begin{equation*}
+ X(n)\xi=0,
+ \tag{2.2.17}\label{e:fundamental-matrix-system}
+\end{equation*}
+其中 $X(n)=(x_j(n+i-1))_{1\le i,j\le k}$，$\xi=(a_1,\ldots,a_k)^\mathsf{T}$，且 $W(n)=\det X(n)$。线性代数表明，当 $W(n)\ne0$ 时，式 \eqref{e:fundamental-matrix-system} 的唯一解为零。反过来，若 $W(n_0)=0$，便有一个非零向量 $\xi$ 使 $X(n_0)\xi=0$。相应的线性组合满足齐次方程，且其前 $k$ 项均为零。由初值问题的唯一性，该线性组合恒为零。因此得到下列判据。
+
+\medskip\noindent\textbf{定理 2.15}\quad 式 \eqref{e:homogeneous-linear} 的 $k$ 个解 $x_1(n),\ldots,x_k(n)$ 构成基本解组，当且仅当它们的 Casoratian 行列式在区间中某个指标处非零。
+
+\noindent\textbf{证明}\quad 结合上面的论证与推论 2.14。另见本节习题第 8 题。 \hfill$\square$
+
+\medskip\noindent\textbf{例 2.16}\quad 验证 $\{n,2^n\}$ 是下列方程在 $n\ge2$ 上的基本解组：
+\[
+ x(n+2)-\frac{3n-2}{n-1}x(n+1)+\frac{2n}{n-1}x(n)=0.
+\]
+\noindent\textbf{解}\quad 读者可直接代入验证 $n$ 和 $2^n$ 均为解。两解的 Casoratian 行列式为
+\[
+ W(n)=\det\begin{pmatrix}n&2^n\\n+1&2^{n+1}\end{pmatrix}=2^n(n-1).
+\]
+例如 $W(2)=4\ne0$，故由定理 2.15，两解构成基本解组。
+\footnote{原书以 $W(0)\ne0$ 作检验。该方程在 $n=1$ 处分母为零，故取 $n\ge2$ 应用定理。}
+
+\medskip\noindent\textbf{例 2.17}\quad 证明 $2^n,(-2)^n,(-3)^n$ 构成三阶差分方程
+\[
+ x(n+3)+3x(n+2)-4x(n+1)-12x(n)=0
+\]
+的基本解组。
+
+\noindent\textbf{解}\quad （i）将 $x(n)=2^n$ 代入，左端为 $2^n(8+12-8-12)=0$。另外两个序列也可直接验证为解。
+
+（ii）构造这三个解的 Casoratian 行列式，并取 $n=0$：
+\[
+ W(0)=\det\begin{pmatrix}1&1&1\\2&-2&-3\\4&4&9\end{pmatrix}=-20\ne0.
+\]
+所以由定理 2.15，它们线性无关并构成基本解组。
+\footnote{原书代入式将 $3\cdot2^{n+2}$ 排作 $3\cdot2^{n+1}$，行列式中也漏印了第三列第二项的负号，均按原方程和所给解订正。}
+
+\medskip\noindent\textbf{定理 2.18（基本定理）}\quad 若对所有 $n\ge n_0$ 均有 $p_k(n)\ne0$，则式 \eqref{e:homogeneous-linear} 在 $n\ge n_0$ 上有基本解组。
+
+\noindent\textbf{证明}\quad 由定理 2.7，对每个 $i=1,\ldots,k$，分别取初值向量为第 $i$ 个标准基向量，得到唯一的解 $x_i(n)$。即 $x_i(n_0+i-1)=1$，其余 $k-1$ 个初值全为零。于是 $W(n_0)=\det I=1$，由定理 2.15 即得。 \hfill$\square$
+
+基本解组有无穷多种选取方式。下面的结论给出了从已知解构造新解的方法。
+
+\medskip\noindent\textbf{引理 2.19}\quad 若 $x_1,x_2$ 是式 \eqref{e:homogeneous-linear} 的解，则 $x_1+x_2$ 与 $ax_1$ 也都是解，其中 $a$ 是任意常数。
+
+\noindent\textbf{证明}\quad 留作本节习题第 9 题。 \hfill$\square$
+
+\medskip\noindent\textbf{叠加原理}\quad 若 $x_1,\ldots,x_r$ 是式 \eqref{e:homogeneous-linear} 的解，则任意常系数线性组合 $x(n)=a_1x_1(n)+\cdots+a_rx_r(n)$ 也是解（见本节习题第 10 题）。
+
+设 $\{x_1,\ldots,x_k\}$ 为基本解组，$x(n)$ 是给定的另一个解。若 $\widehat{x}(n)=(x(n),x(n+1),\ldots,x(n+k-1))^\mathsf{T}$，则匹配 $n$ 起连续 $k$ 项的系数由 $X(n)\xi=\widehat{x}(n)$ 给出。由于 $X(n)$ 可逆，取 $\xi=X(n_0)^{-1}\widehat{x}(n_0)$ 即得到与 $x(n)$ 初值相同的线性组合。由唯一性，该线性组合等于 $x(n)$。
+
+\medskip\noindent\textbf{定义 2.20}\quad 设 $\{x_1,\ldots,x_k\}$ 为式 \eqref{e:homogeneous-linear} 的基本解组。该方程的通解为
+$x(n)=\sum_{i=1}^k a_ix_i(n)$，其中各 $a_i$ 为任意常数。
+选择适当的系数即可从通解得到任意给定的解。
+
+以上结论也可以用线性代数的语言表述。令 $S$ 为式 \eqref{e:homogeneous-linear} 的全体解，在其上定义逐项加法 $(x+y)(n)=x(n)+y(n)$ 和数乘 $(ax)(n)=ax(n)$。
+
+\medskip\noindent\textbf{定理 2.21}\quad $(S,+,\cdot)$ 是 $k$ 维向量空间。
+
+\noindent\textbf{证明}\quad 应用引理 2.19，定理 2.18 所构造的基本解组就是 $S$ 的一组基（见本节习题第 11 题）。 \hfill$\square$
+
+\subsection*{第 2.2 节习题}
+\addcontentsline{toc}{subsection}{第 2.2 节习题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 求下列各组序列的 Casoratian 行列式，并判定线性相关性。
+ \begin{enumerate}[label=(\alph*)]
+ \item $5^n,\ 3\cdot5^{n+2},\ e^n$。
+ \item $5^n,\ n5^n,\ n^25^n$。
+ \item $(-2)^n,\ 2^n,\ 3$。
+ \item $0,\ 3^n,\ 7^n$。
+ \end{enumerate}
+\item 求下列方程的解的 Casoratian 行列式 $W(n)$。
+ \begin{enumerate}[label=(\alph*)]
+ \item $x(n+3)-10x(n+2)+31x(n+1)-30x(n)=0$，已知 $W(0)=6$。
+ \item $x(n+3)-3x(n+2)+4x(n+1)-12x(n)=0$，已知 $W(0)=26$。
+ \end{enumerate}
+\item 对下列方程与所给序列，判定序列的线性相关性，并在可行时只用给出的解写出通解。先验证各给定序列是否为解。
+ \begin{enumerate}[label=(\alph*)]
+ \item $x(n+3)-3x(n+2)+3x(n+1)-x(n)=0$，给定 $1,n,n^2$。
+ \item $x(n+2)+x(n)=0$，给定 $\cos(n\pi/2),\sin(n\pi/2)$。
+ \item $x(n+3)+x(n+2)-8x(n+1)-12x(n)=0$，给定 $3^n,(-2)^n,(-2)^{n+3}$。
+ \item $x(n+4)-16x(n)=0$，给定 $2^n,n2^n,n^22^n$。
+ \end{enumerate}
+\item 验证一般情形的 Abel 公式 \eqref{e:abel-casoratian}。
+\item 证明式 \eqref{e:casoratian} 中的 $W(n)$ 也可写成
+ \[
+ W(n)=\det\begin{pmatrix}
+ x_1(n)&x_2(n)&\cdots&x_k(n)\\
+ \Delta x_1(n)&\Delta x_2(n)&\cdots&\Delta x_k(n)\\
+ \vdots&\vdots&\ddots&\vdots\\
+ \Delta^{k-1}x_1(n)&\Delta^{k-1}x_2(n)&\cdots&\Delta^{k-1}x_k(n)
+ \end{pmatrix}.
+ \]
+\item 验证式 \eqref{e:abel-constant}。
+\item 证明推论 2.14。
+\item 证明定理 2.15。
+\item 证明引理 2.19。
+\item 证明叠加原理：若 $x_1,\ldots,x_r$ 是式 \eqref{e:homogeneous-linear} 的解，则它们的任意线性组合也是解。
+\item 证明定理 2.21。
+\item 假设式 \eqref{e:linear-normal} 中 $p_k(m)=0$，其中 $m\ge n_0$ 为整数。考察相应齐次方程的解。
+ \begin{enumerate}[label=(\alph*)]
+ \item $n=m$ 与 $n>m$ 时，Casoratian 行列式的值分别能确定到什么程度？
+ \item 推论 2.14 此时还成立吗？为什么？
+ \end{enumerate}
+\stepcounter{enumi}
+\item[*13.] 证明方程 $\Delta^2y(n)=p(n)y(n+1)$ 有一个 Casoratian 行列式恒等于 $-1$ 的基本解组。
+\item 考察方程 $u(n+2)+p_1(n)u(n+1)+p_2(n)u(n)=0$。若 $u_1,u_2$ 是它的解，$W(n)$ 是以该顺序排列两解的 Casoratian 行列式，且 $u_1$ 在求和涉及的指标上均非零，证明
+ \begin{equation*}
+ u_2(n)=u_1(n)\left[\frac{u_2(0)}{u_1(0)}
+               +\sum_{r=0}^{n-1}\frac{W(r)}{u_1(r)u_1(r+1)}\right].
+ \tag{2.2.18}\label{e:reduction-order}
+ \end{equation*}
+ 原书的形式对应于取 $u_2(0)=0$，也可从原解中减去 $u_1$ 的相应倍数来达到这一归一化。
+\item 考察方程
+ \[
+ u(n+2)-\frac{n+3}{n+2}u(n+1)+\frac2{n+2}u(n)=0.
+ \]
+ \begin{enumerate}[label=(\alph*)]
+ \item 验证 $u_1(n)=2^n/n!$ 是解。
+ \item 利用式 \eqref{e:reduction-order} 求另一个解 $u_2(n)$。
+ \end{enumerate}
+\item 证明 $u(n)=n+1$ 是方程 $u(n+2)-u(n+1)-u(n)/(n+1)=0$ 的一个解，再用第 15 题的方法求第二个解。
+\end{enumerate}
+\FloatBarrier
+% ===== END chapters/02-linear.tex =====
+
+% ===== BEGIN chapters/02-constant-coefficients.tex =====
+\section{常系数线性齐次方程}\label{e:linear-constant}
+
+考察 $k$ 阶差分方程
+\begin{equation*}
+ x(n+k)+p_1x(n+k-1)+p_2x(n+k-2)+\cdots+p_kx(n)=0,
+ \tag{2.3.1}\label{e:constant-homogeneous}
+\end{equation*}
+其中各 $p_i$ 为常数，且 $p_k\ne0$。目标是求出一组基本解，进而得到式 \eqref{e:constant-homogeneous} 的通解。设解形如 $\lambda^n$，其中 $\lambda$ 可为复数。代入式 \eqref{e:constant-homogeneous}，得到
+\begin{equation*}
+ \lambda^k+p_1\lambda^{k-1}+\cdots+p_k=0.
+ \tag{2.3.2}\label{e:characteristic-equation}
+\end{equation*}
+这称为式 \eqref{e:constant-homogeneous} 的\textbf{特征方程}，其根称为\textbf{特征根}。由于 $p_k\ne0$，各特征根都非零。为什么？见本节习题第 19 题。
+
+\medskip\noindent\textbf{情形（a）\quad 特征根两两不同。}
+设特征根为 $\lambda_1,\ldots,\lambda_k$。为证明 $\{\lambda_1^n,\ldots,\lambda_k^n\}$ 构成基本解组，由定理 2.15，只需证明其 Casoratian 行列式 $W(0)\ne0$。此时
+\begin{equation*}
+ W(0)=\det\begin{pmatrix}
+  1&1&\cdots&1\\
+  \lambda_1&\lambda_2&\cdots&\lambda_k\\
+  \lambda_1^2&\lambda_2^2&\cdots&\lambda_k^2\\
+  \vdots&\vdots&\ddots&\vdots\\
+  \lambda_1^{k-1}&\lambda_2^{k-1}&\cdots&\lambda_k^{k-1}
+ \end{pmatrix}.
+ \tag{2.3.3}\label{e:vandermonde}
+\end{equation*}
+这是 Vandermonde 行列式。用数学归纳法可证明
+\begin{equation*}
+ W(0)=\prod_{1\le i<j\le k}(\lambda_j-\lambda_i).
+ \tag{2.3.4}\label{e:vandermonde-product}
+\end{equation*}
+证明留作本节习题第 20 题。因为特征根两两不同，故 $W(0)\ne0$，所给各解构成基本解组。因此通解为
+\begin{equation*}
+ x(n)=\sum_{i=1}^k a_i\lambda_i^n,\qquad a_i\in\mathbb C.
+ \tag{2.3.5}\label{e:distinct-root-solution}
+\end{equation*}
+
+\medskip\noindent\textbf{情形（b）\quad 有重特征根。}
+设互不相同的特征根为 $\lambda_1,\ldots,\lambda_r$，重数分别为 $m_1,\ldots,m_r$，且 $\sum_{i=1}^r m_i=k$。用移位算子 $E$，将式 \eqref{e:constant-homogeneous} 改写为
+\begin{equation*}
+ (E-\lambda_1)^{m_1}(E-\lambda_2)^{m_2}\cdots(E-\lambda_r)^{m_r}x(n)=0.
+ \tag{2.3.6}\label{e:factored-shift}
+\end{equation*}
+一个重要观察是，若 $\psi_s(n)$ 是
+\begin{equation*}
+ (E-\lambda_i)^{m_i}x(n)=0
+ \tag{2.3.7}\label{e:single-root}
+\end{equation*}
+的解，则它也是式 \eqref{e:factored-shift} 的解。因为各因子都是 $E$ 的多项式，可以交换次序，先施加 $(E-\lambda_i)^{m_i}$ 就得到零。下一步分别求出各因子的基本解组，再证明其并集构成原方程的基本解组。
+
+\medskip\noindent\textbf{引理 2.22}\quad 下列集合是式 \eqref{e:single-root} 的基本解组：
+\[
+ G_i=\left\{\lambda_i^n,\ \binom n1\lambda_i^{n-1},\
+         \binom n2\lambda_i^{n-2},\ \ldots,\
+         \binom n{m_i-1}\lambda_i^{n-m_i+1}\right\},
+ \qquad \binom n j=\frac{n^{(j)}}{j!}.
+\]
+
+\noindent\textbf{证明}\quad 先看该集合的 Casoratian 行列式。因为当 $j>n\ge0$ 时 $\binom n j=0$，而 $\binom n n=1$，在 $n=0$ 处其矩阵为单位下三角矩阵：
+\[
+ W(0)=\det\begin{pmatrix}
+ 1&0&\cdots&0\\
+ \lambda_i&1&\cdots&0\\
+ \lambda_i^2&2\lambda_i&\cdots&0\\
+ \vdots&\vdots&\ddots&\vdots\\
+ \lambda_i^{m_i-1}&(m_i-1)\lambda_i^{m_i-2}&\cdots&1
+ \end{pmatrix}=1.
+\]
+再验证每个序列是解。由式 \eqref{e:exponential-shift}，当 $0\le j<m_i$ 时，
+\[
+ \begin{aligned}
+ (E-\lambda_i)^{m_i}\left[\binom n j\lambda_i^{n-j}\right]
+ &=\lambda_i^{n-j}(\lambda_i E-\lambda_i I)^{m_i}\binom n j\\
+ &=\lambda_i^{n+m_i-j}\Delta^{m_i}\binom n j=0,
+ \end{aligned}
+\]
+最后一步由式 \eqref{e:diff-polynomial-zero} 得到。由定理 2.15 即知 $G_i$ 是基本解组。 \hfill$\square$
+
+\noindent\textit{译注。} 原书在引理的行列式末项印有额外阶乘因子。按给定序列，末项是 $\binom{m_i-1}{m_i-1}\lambda_i^0=1$。
+
+\medskip\noindent\textbf{定理 2.23}\quad $G=\bigcup_{i=1}^r G_i$ 是式 \eqref{e:factored-shift} 的基本解组。
+
+\noindent\textbf{证明}\quad 由上面的观察，$G$ 中各序列均为解。按根的次序将各 $G_i$ 依次作为列块，块内按 $j=0,\ldots,m_i-1$ 排列。$G$ 在 $n=0$ 处的 Casoratian 行列式为
+\begin{equation*}
+ W(0)=
+ \det\left[\binom{\ell}{j}\lambda_i^{\ell-j}\right]_{
+ \substack{0\le \ell\le k-1\\(i,j):\,1\le i\le r,\ 0\le j<m_i}}.
+ \tag{2.3.8}\label{e:confluent-vandermonde}
+\end{equation*}
+这称为广义 Vandermonde 行列式（见附录 B）。可证明 [76]
+\begin{equation*}
+ W(0)=\prod_{1\le i<j\le r}(\lambda_j-\lambda_i)^{m_im_j}.
+ \tag{2.3.9}\label{e:confluent-product}
+\end{equation*}
+因 $\lambda_i\ne\lambda_j$（$i\ne j$），有 $W(0)\ne0$。由推论 2.14 与定理 2.15，$G$ 是基本解组。 \hfill$\square$
+
+\medskip\noindent\textbf{推论 2.24}\quad 式 \eqref{e:factored-shift} 的通解为
+\begin{equation*}
+ x(n)=\sum_{i=1}^r\lambda_i^n
+        \bigl(a_{i0}+a_{i1}n+a_{i2}n^2+\cdots+a_{i,m_i-1}n^{m_i-1}\bigr).
+ \tag{2.3.10}\label{e:repeated-root-solution}
+\end{equation*}
+
+\noindent\textbf{证明}\quad 由引理 2.22 和定理 2.23 得到。对固定 $i$，去掉非零常数因子 $\lambda_i^{-j}$ 后，$\binom n j$ 与同次数范围内的幂 $n^j$ 张成同一多项式空间。 \hfill$\square$
+
+\medskip\noindent\textbf{例 2.25}\quad 求解
+\[
+ x(n+3)-7x(n+2)+16x(n+1)-12x(n)=0,\qquad
+ x(0)=0,\quad x(1)=1,\quad x(2)=1.
+\]
+
+\noindent\textbf{解}\quad 特征方程为 $r^3-7r^2+16r-12=0$，根为 $2$（二重根）与 $3$（单根）。因此通解为
+$x(n)=a_0 2^n+a_1n2^n+b_1 3^n$。代入初值得
+\[
+ a_0+b_1=0,\qquad 2a_0+2a_1+3b_1=1,\qquad
+ 4a_0+8a_1+9b_1=1.
+\]
+解得 $a_0=3,\ a_1=2,\ b_1=-3$。所求解为 $x(n)=3\cdot2^n+2n2^n-3^{n+1}$。
+
+\medskip\noindent\textbf{例 2.26（复特征根）}\quad 设实系数方程
+$x(n+2)+p_1x(n+1)+p_2x(n)=0$ 有共轭复根 $\alpha\pm i\beta$，
+其中 $\beta\ne0$。它的复通解为
+\[
+ x(n)=c_1(\alpha+i\beta)^n+c_2(\alpha-i\beta)^n.
+\]
+令 $r=\sqrt{\alpha^2+\beta^2}$，取 $\theta$ 为 $\alpha+i\beta$ 的一个辐角，于是 $\alpha=r\cos\theta$，$\beta=r\sin\theta$。由 de Moivre 公式，\footnote{$[r(\cos\theta+i\sin\theta)]^n=r^n(\cos n\theta+i\sin n\theta)$。}
+\begin{equation*}
+ \begin{aligned}
+ x(n)&=r^n[(c_1+c_2)\cos n\theta+i(c_1-c_2)\sin n\theta]\\
+     &=r^n[a_1\cos n\theta+a_2\sin n\theta],
+ \end{aligned}
+ \tag{2.3.11}\label{e:complex-characteristic}
+\end{equation*}
+其中 $a_1=c_1+c_2$，$a_2=i(c_1-c_2)$。对于实解，可令 $c_2=\overline{c_1}$，于是 $a_1,a_2$ 为实数。若 $A=\sqrt{a_1^2+a_2^2}\ne0$，令 $\cos\omega=a_1/A$，$\sin\omega=a_2/A$，则
+\begin{equation*}
+ x(n)=Ar^n\cos(n\theta-\omega).
+ \tag{2.3.12}\label{e:amplitude-phase}
+\end{equation*}
+当 $A=0$ 时，与任意相位搭配即给出零解。
+
+\medskip\noindent\textbf{例 2.27（Fibonacci 数列与兔子问题）}\quad
+Leonardo di Pisa（通常称 Fibonacci）于 1202 年在《Liber abaci》中提出以下问题。初始有一对成年兔子。每对兔子年满两个月进入繁殖期，此后每个月生下一对兔子。一年后总共有多少对？见图 \ref{fig:e-fibonacci-rabbits}。
+
+
+% ===== BEGIN figures/02-fibonacci-rabbits.tex =====
+% 原图 2.1。各节点表示一对兔子，按年龄和出生月份标明状态。
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[
+ font=\small,
+ pair/.style={draw,rounded corners=2pt,inner xsep=7pt,inner ysep=4pt},
+ mature/.style={pair,draw=blue!60!black,fill=blue!7},
+ young/.style={pair,draw=orange!65!black,fill=orange!8},
+ transition/.style={-{Stealth[length=1.7mm]},semithick,gray!85!black}]
+  \foreach \month/\x in {0/0,1/3.5,2/7} {
+   \node at (\x,.73) {第 \month\ 个月末};
+  }
+  \node[mature] (adult0) at (0,0) {成年};
+  \node[mature] (adult1) at (3.5,0) {成年};
+  \node[mature] (adult2) at (7,0) {成年};
+  \node[young] (born1) at (3.5,-.96) {新生};
+  \node[young] (older2) at (7,-.96) {满一月};
+  \node[young] (born2) at (7,-1.92) {新生};
+  \draw[transition] (adult0)--(adult1);
+  \draw[transition] (adult1)--(adult2);
+  \draw[transition] (born1)--(older2);
+  \draw[transition,dashed] (adult0.south east)--(born1.west);
+  \draw[transition,dashed] (adult1.south east)--(born2.west);
+ \end{tikzpicture}
+ \caption{第 0 至第 2 个月末的兔子对数。每个框表示一对，虚线表示繁殖。}
+ \label{fig:e-fibonacci-rabbits}
+\end{figure}
+% ===== END figures/02-fibonacci-rabbits.tex =====
+
+
+表 \ref{tab:e-rabbits} 列出每个月末的兔子对数。第一个月末，最初的一对生下一对，合计两对。第二个月末仍只有最初的一对繁殖，合计三对。第三个月末，最初的两对均已能繁殖，合计五对。按此继续可得全表。设 $R(n)$ 为第 $n$ 个月末的对数，则
+\[
+ R(n+2)=R(n+1)+R(n),\qquad R(0)=1,\quad R(1)=2,\quad 0\le n\le10.
+\]
+
+\begin{table}[htbp]
+ \centering
+ \caption{各月末的兔子对数。}\label{tab:e-rabbits}
+ \small
+ \setlength{\tabcolsep}{4.2pt}
+ \begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+  \toprule
+  月份 & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\
+  \midrule
+  对数 & 1 & 2 & 3 & 5 & 8 & 13 & 21 & 34 & 55 & 89 & 144 & 233 & 377\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+这是下列 Fibonacci 数列的一个移位：
+\begin{equation*}
+ F(n+2)=F(n+1)+F(n),\qquad F(0)=0,\quad F(1)=1,\quad n\ge0.
+ \tag{2.3.13}\label{e:fibonacci}
+\end{equation*}
+具体而言，$R(n)=F(n+2)$。从 $F(2)$ 到 $F(14)$ 的各项为
+$1,2,3,5,8,13,21,34,55,89,144,233,377$，也就是兔子问题中的对数。
+
+式 \eqref{e:fibonacci} 的特征方程为 $\lambda^2-\lambda-1=0$，根为
+$\alpha=(1+\sqrt5)/2$ 与 $\beta=(1-\sqrt5)/2$。
+所以通解为
+\begin{equation*}
+ F(n)=a_1\left(\frac{1+\sqrt5}{2}\right)^n
+      +a_2\left(\frac{1-\sqrt5}{2}\right)^n.
+ \tag{2.3.14}\label{e:fibonacci-general}
+\end{equation*}
+由初值 $F(0)=0,F(1)=1$，求得 $a_1=1/\sqrt5,\ a_2=-1/\sqrt5$，于是
+\begin{equation*}
+ F(n)=\frac1{\sqrt5}\left[
+        \left(\frac{1+\sqrt5}{2}\right)^n-
+        \left(\frac{1-\sqrt5}{2}\right)^n\right]
+     =\frac{\alpha^n-\beta^n}{\sqrt5}.
+ \tag{2.3.15}\label{e:binet}
+\end{equation*}
+相邻项之比趋于 $\alpha\approx1.618$（见本节习题第 15 题）。这个数称为黄金比，人们通常认为边长比为这个数的矩形较为悦目。Fibonacci 数列具有许多有趣的性质，甚至有专门讨论它的期刊 \textit{The Fibonacci Quarterly}。
+\FloatBarrier
+
+\subsection*{第 2.3 节习题}
+\addcontentsline{toc}{subsection}{第 2.3 节习题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 分别求以所给表达式为解的齐次差分方程。
+ \begin{enumerate}[label=(\alph*)]
+ \item $2^{n-1}-5^{n+1}$。
+ \item $3\cos(n\pi/2)-\sin(n\pi/2)$。
+ \item $(n+2)5^n\sin(n\pi/4)$。
+ \item $(c_1+c_2n+c_3n^2)7^n$。
+ \item $1+3n-5n^2+6n^3$。
+ \end{enumerate}
+\item 求一个生成数列 $1,2,5,12,29,\ldots$ 的二阶常系数线性齐次差分方程，并写出相应的解。
+\end{enumerate}
+第 3 至 8 题求差分方程的通解。
+\begin{enumerate}[label=\arabic*.,start=3]
+\item $x(n+2)-16x(n)=0$。
+\item $x(n+2)+16x(n)=0$。
+\item $(E-3)^2(E^2+4)x(n)=0$。
+\item $\Delta^3x(n)=0$。
+\item $(E^2+2)^2x(n)=0$。
+\item $x(n+2)-6x(n+1)+14x(n)=0$。
+\item 在例 2.26 中，验证 $x_1(n)=r^n\cos n\theta$ 与 $x_2(n)=r^n\sin n\theta$ 是所给方程的两个线性无关解。
+\item 定义积分
+ \[
+ I_k(\varphi)=\int_0^\pi
+       \frac{\cos(k\theta)-\cos(k\varphi)}{\cos\theta-\cos\varphi}\,d\theta,
+       \qquad k=0,1,2,\ldots,\quad \varphi\in\mathbb R.
+ \]
+ 被积函数在分母为零处按连续延拓理解。
+ \begin{enumerate}[label=(\alph*)]
+ \item 证明 $I_{n+2}(\varphi)-2\cos\varphi\,I_{n+1}(\varphi)+I_n(\varphi)=0$，
+ 且 $I_0(\varphi)=0$，$I_1(\varphi)=\pi$。
+ \item 求解上述差分方程，给出 $I_n(\varphi)$。
+ \end{enumerate}
+\item 对 $|x|<1$，定义第一类和第二类 Chebyshev 多项式分别为
+ \[
+ T_n(x)=\cos(n\arccos x),\qquad
+ U_n(x)=\frac{\sin[(n+1)\arccos x]}{\sqrt{1-x^2}}.
+ \]
+ \begin{enumerate}[label=(\alph*)]
+ \item 证明 $T_{n+2}(x)-2xT_{n+1}(x)+T_n(x)=0$，
+ 且 $T_0(x)=1,\ T_1(x)=x$。
+ \item 通过求解（a）的差分方程得到 $T_n(x)$。
+ \item 证明 $U_{n+2}(x)-2xU_{n+1}(x)+U_n(x)=0$，
+ 且 $U_0(x)=1,\ U_1(x)=2x$。
+ \item 写出数列 $T_n(x)$ 与 $U_n(x)$ 各自的前三项。
+ \item 证明 $T_n(\cos\theta)=\cos n\theta$ 与
+ $U_n(\cos\theta)=\sin[(n+1)\theta]/\sin\theta$，其中 $0<\theta<\pi$。
+ \end{enumerate}
+\item 证明当 $|s|<1$ 时，$x(n+2)-2sx(n+1)+x(n)=0$ 的通解为
+ $x(n)=c_1T_n(s)+c_2U_n(s)$。
+\item 证明当 $p_2>0$ 且 $p_1^2<4p_2$ 时，$x(n+2)+p_1x(n+1)+p_2x(n)=0$ 的通解为
+ $x(n)=r^n[c_1T_n(s)+c_2U_{n-1}(s)]$，其中
+ $r=\sqrt{p_2}$，$s=-p_1/(2\sqrt{p_2})$，取 $U_{-1}(s)=0$。
+ \footnote{原书的 $s$ 漏了负号。以 $x(n)=r^n z(n)$ 代入后，归一化方程的中间系数为 $p_1/r=-2s$。}
+\item Lucas 数 $L_n$ 由 $L_{n+2}=L_{n+1}+L_n$（$n\ge0$）及 $L_0=2,L_1=1$ 定义。求解此差分方程。
+\item 证明 $\lim_{n\to\infty}F(n+1)/F(n)=(1+\sqrt5)/2$。
+\item 证明相邻的 Fibonacci 数 $F(n)$ 和 $F(n+1)$ 互素。
+\item 完成下列各题。
+ \begin{enumerate}[label=(\alph*)]
+ \item 证明 $F(n)$ 是最接近 $\dfrac1{\sqrt5}\bigl(\dfrac{1+\sqrt5}2\bigr)^n$ 的整数。
+ \item 用（a）的结果求 $F(17),F(18),F(19)$。
+ \end{enumerate}
+\stepcounter{enumi}
+\item[*18.] 记 $x\equiv a\pmod p$ 表示存在整数 $m$ 使得 $x=mp+a$。设 $p>5$ 为素数。
+ \begin{enumerate}[label=(\alph*)]
+ \item 证明 $F(p)\equiv 5^{(p-1)/2}\pmod p$。
+ \item 证明 $F(p)\equiv\pm1\pmod p$。
+ \end{enumerate}
+\item 证明若式 \eqref{e:constant-homogeneous} 的 $p_k\ne0$，则不存在零特征根。
+\item 证明 Vandermonde 行列式 \eqref{e:vandermonde} 等于
+ $\prod_{1\le i<j\le k}(\lambda_j-\lambda_i)$。
+\item 求 $n\times n$ 三对角行列式
+ \[
+ D(n)=\begin{vmatrix}
+ b&a&0&\cdots&0\\
+ a&b&a&\ddots&\vdots\\
+ 0&a&\ddots&\ddots&0\\
+ \vdots&\ddots&\ddots&b&a\\
+ 0&\cdots&0&a&b
+ \end{vmatrix}.
+ \]
+\item 求 $n\times n$ 三对角行列式
+ \[
+ \begin{vmatrix}
+ a&b&0&\cdots&0\\
+ c&a&b&\ddots&\vdots\\
+ 0&c&\ddots&\ddots&0\\
+ \vdots&\ddots&\ddots&a&b\\
+ 0&\cdots&0&c&a
+ \end{vmatrix}.
+ \]
+\end{enumerate}
+\FloatBarrier
+% ===== END chapters/02-constant-coefficients.tex =====
+
+% ===== BEGIN chapters/02-nonhomogeneous.tex =====
+\section{线性非齐次方程：待定系数法}\label{e:nonhomogeneous-linear}
+
+前两节建立了线性齐次差分方程的理论，并介绍了常系数情形的求解方法。本节研究 $k$ 阶线性非齐次方程
+\begin{equation*}
+ y(n+k)+p_1(n)y(n+k-1)+\cdots+p_k(n)y(n)=g(n),
+ \qquad p_k(n)\ne0\quad(n\ge n_0).
+ \tag{2.4.1}\label{e:nonhom-linear-equation}
+\end{equation*}
+序列 $g(n)$ 称为强迫项、外力、控制量或系统的输入。第 6 章将讨论这种物理系统模型。图 \ref{fig:e-input-output} 中，$g(n)$ 是输入，$y(n)$ 是输出。求解方程就是确定给定输入所产生的输出。工程设计者可选择 $g(n)$ 来控制系统的行为。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[font=\small, node distance=11mm]
+  \node (g) {输入 \(g(n)\)};
+  \node[draw,rounded corners=2pt,fill=blue!7,inner sep=7pt,right=of g] (sys) {系统};
+  \node[right=of sys] (y) {输出 \(y(n)\)};
+  \draw[-{Stealth[length=1.8mm]},semithick] (g)--(sys);
+  \draw[-{Stealth[length=1.8mm]},semithick] (sys)--(y);
+ \end{tikzpicture}
+ \caption{输入与输出系统。}\label{fig:e-input-output}
+\end{figure}
+
+在叙述一般结果之前，先问一个问题。式 \eqref{e:nonhom-linear-equation} 的解集是向量空间吗？两个解相加仍是解吗？一个解的常数倍仍是解吗？下面用例题回答。
+
+\medskip\noindent\textbf{例 2.28}\quad 考察方程
+\[
+ y(n+2)-y(n+1)-6y(n)=5\cdot3^n.
+\]
+（a）验证 $y_1(n)=n3^{n-1}$ 与 $y_2(n)=(1+n)3^{n-1}$ 是解。（b）考察 $y_2-y_1$ 是否为解。（c）当常数 $c\ne1$ 时，证明 $\varphi(n)=cn3^{n-1}$ 不是解。
+
+\noindent\textbf{解}\quad （a）留给读者直接代入验证。（b）$y_2(n)-y_1(n)=3^{n-1}$，代入左端得 $3^{n+1}-3^n-6\cdot3^{n-1}=0$，而右端为 $5\cdot3^n$。（c）代入 $\varphi$ 后，左端为 $5c\cdot3^n$，只有 $c=1$ 时才等于右端。
+
+\medskip\noindent\textbf{结论}\quad 当 $g$ 非零时，非齐次方程的解集对逐项加法和一般数乘不封闭。不过，同一个非齐次方程的两个解之差是相应齐次方程的解。
+
+\medskip\noindent\textbf{定理 2.29}\quad 若 $y_1(n),y_2(n)$ 都是式 \eqref{e:nonhom-linear-equation} 的解，则 $x(n)=y_1(n)-y_2(n)$ 是相应齐次方程
+\begin{equation*}
+ x(n+k)+p_1(n)x(n+k-1)+\cdots+p_k(n)x(n)=0
+ \tag{2.4.2}\label{e:associated-homogeneous}
+\end{equation*}
+的解。
+
+\noindent\textbf{证明}\quad 留作本节习题第 12 题。 \hfill$\square$
+
+通常称式 \eqref{e:associated-homogeneous} 的通解为非齐次方程的\textbf{齐次通解}（也称补解），记为 $y_c(n)$。式 \eqref{e:nonhom-linear-equation} 的任一指定解称为一个\textbf{特解}，记为 $y_p(n)$。
+
+\medskip\noindent\textbf{定理 2.30}\quad 设 $\{x_1(n),\ldots,x_k(n)\}$ 为式 \eqref{e:associated-homogeneous} 的基本解组，$y_p(n)$ 为式 \eqref{e:nonhom-linear-equation} 的一个特解。则该非齐次方程的任一解可写成
+\[
+ y(n)=y_p(n)+\sum_{i=1}^k a_i x_i(n).
+\]
+
+\noindent\textbf{证明}\quad 由定理 2.29，$y-y_p$ 是相应齐次方程的解，因而为 $x_1,\ldots,x_k$ 的线性组合。反之，任一这样的组合加到 $y_p$ 上仍给出同一右端项。于是非齐次方程的通解写作
+\begin{equation*}
+ y(n)=y_c(n)+y_p(n).
+ \tag{2.4.3}\label{e:nonhom-general}
+\end{equation*}
+\hfill$\square$
+
+下面求常系数非齐次方程
+\begin{equation*}
+ y(n+k)+p_1y(n+k-1)+\cdots+p_ky(n)=g(n)
+ \tag{2.4.4}\label{e:nonhom-constant}
+\end{equation*}
+的特解。待定系数法先按 $g(n)$ 的结构选定特解的形式，再代入方程来确定系数。对于任意 $g(n)$，这种方法不一定适用。但当 $g(n)$ 是下列各类函数
+\begin{equation*}
+ a^n,\qquad\sin(bn),\qquad\cos(bn),\qquad n^k
+ \tag{2.4.5}\label{e:forcing-types}
+\end{equation*}
+或它们的乘积
+\begin{equation*}
+ a^n\sin(bn),\qquad a^nn^k,\qquad a^nn^k\cos(bn),\qquad\ldots
+ \tag{2.4.6}\label{e:forcing-products}
+\end{equation*}
+的线性组合时，可以按确定的规则选取特解形式。
+
+\medskip\noindent\textbf{定义 2.31}\quad 若移位算子 $E$ 的非零多项式 $N(E)$ 满足
+\begin{equation*}
+ N(E)g(n)=0,
+ \tag{2.4.7}\label{e:annihilator}
+\end{equation*}
+则称 $N(E)$ 为 $g(n)$ 的一个\textbf{零化算子}。
+
+例如 $E-3$ 是 $3^n$ 的一个零化算子，而 $E^2+1$ 是 $\cos(n\pi/2)$ 的一个零化算子。用移位算子将式 \eqref{e:nonhom-constant} 写成
+\begin{equation*}
+ p(E)y(n)=g(n),\qquad p(E)=E^k+p_1E^{k-1}+\cdots+p_kI.
+ \tag{2.4.8}\label{e:nonhom-operator}
+\end{equation*}
+若 $N(E)$ 是 $g(n)$ 的零化算子，则对两边施加 $N(E)$ 得
+\begin{equation*}
+ N(E)p(E)y(n)=0.
+ \tag{2.4.9}\label{e:annihilated-equation}
+\end{equation*}
+记
+\begin{equation*}
+ p(E)y(n)=0
+ \tag{2.4.10}\label{e:complementary-operator}
+\end{equation*}
+的特征根为 $\lambda_i$，而
+\begin{equation*}
+ N(E)y(n)=0
+ \tag{2.4.11}\label{e:forcing-operator}
+\end{equation*}
+的特征根为 $\mu_j$。分两种情形讨论。
+
+\medskip\noindent\textbf{情形一\quad 两组特征根无公共根。}
+取式 \eqref{e:forcing-operator} 的通解形式作为待定的 $y_p$，再代入式 \eqref{e:nonhom-constant} 求出各系数。表 \ref{tab:e-particular-solutions} 列出常见的选取形式。
+
+\begin{table}[htbp]
+ \centering
+ \caption{无公共特征根时特解 \(y_p(n)\) 的待定形式。}\label{tab:e-particular-solutions}
+ \begin{tabular}{@{}ll@{}}
+  \toprule
+  \(g(n)\) & \(y_p(n)\)\\
+  \midrule
+  \(a^n\) & \(c_1a^n\)\\
+  \(n^k\) & \(P_k(n)\)\\
+  \(n^ka^n\) & \(a^nP_k(n)\)\\
+  \(\sin bn,\ \cos bn\) & \(c_1\sin bn+c_2\cos bn\)\\
+  \(a^n\sin bn,\ a^n\cos bn\) & \(a^n(c_1\sin bn+c_2\cos bn)\)\\
+  \(a^nn^k\sin bn,\ a^nn^k\cos bn\) &
+      \(a^n[P_k(n)\sin bn+Q_k(n)\cos bn]\)\\
+  \bottomrule
+ \end{tabular}
+
+ \smallskip
+ {\small \(P_k,Q_k\) 为次数至多为 \(k\) 的待定多项式。}
+\end{table}
+
+\medskip\noindent\textbf{情形二\quad 有公共特征根。}
+在式 \eqref{e:annihilated-equation} 中，公共根的重数是它在两个因子中的重数之和。先写出该式的通解形式，再略去已出现在 $y_c$ 中的各项，剩下的各项构成待定的 $y_p$。将其代入原非齐次方程确定系数。
+
+\medskip\noindent\textbf{例 2.32}\quad 求解
+\begin{equation*}
+ y(n+2)+y(n+1)-12y(n)=n2^n.
+ \tag{2.4.12}\label{e:example-exp-forcing}
+\end{equation*}
+\noindent\textbf{解}\quad 相应齐次方程的特征根是 $3,-4$，故 $y_c(n)=c_1 3^n+c_2(-4)^n$。右端项的零化算子为 $(E-2)^2$。因此属于情形一，令 $y_p(n)=(a_1+a_2n)2^n$。代入得
+\[
+ \bigl[10a_2-6a_1-6a_2n\bigr]2^n=n2^n.
+\]
+于是 $10a_2-6a_1=0$，$-6a_2=1$，解得 $a_1=-5/18$，$a_2=-1/6$。通解为
+\[
+ y(n)=c_1 3^n+c_2(-4)^n-\tfrac5{18}2^n-\tfrac16 n2^n.
+\]
+
+\medskip\noindent\textbf{例 2.33}\quad 求解
+\begin{equation*}
+ (E-3)(E+2)y(n)=5\cdot3^n.
+ \tag{2.4.13}\label{e:example-resonance}
+\end{equation*}
+\noindent\textbf{解}\quad 右端的零化算子为 $E-3$。齐次方程的特征根为 $3,-2$，故用情形二。应用零化算子后得到
+\begin{equation*}
+ (E-3)^2(E+2)y(n)=0.
+ \tag{2.4.14}\label{e:annihilated-resonance}
+\end{equation*}
+这个方程的通解为 $(a_1+a_2n)3^n+a_3(-2)^n$。略去 $y_c$ 中已有的项，取 $y_p(n)=a_2n3^n$。代入式 \eqref{e:example-resonance} 得
+\[
+ a_2[(n+2)3^{n+2}-(n+1)3^{n+1}-6n3^n]=5\cdot3^n.
+\]
+于是 $a_2=1/3$，通解为 $y(n)=c_1 3^n+c_2(-2)^n+n3^{n-1}$。
+
+\medskip\noindent\textbf{例 2.34}\quad 求解
+\begin{equation*}
+ y(n+2)+4y(n)=8\cdot2^n\cos(n\pi/2).
+ \tag{2.4.15}\label{e:example-trig-forcing}
+\end{equation*}
+\noindent\textbf{解}\quad 齐次特征方程为 $\lambda^2+4=0$，其根为 $\pm2i$，模为 $2$，可以取正虚根的辐角 $\pi/2$。于是 $y_c(n)=2^n[c_1\cos(n\pi/2)+c_2\sin(n\pi/2)]$。右端项已有同形函数出现在齐次通解中，故令
+\begin{equation*}
+ y_p(n)=2^n\bigl[an\cos(n\pi/2)+bn\sin(n\pi/2)\bigr].
+ \tag{2.4.16}\label{e:trig-ansatz}
+\end{equation*}
+代入后，注意 $n$ 增加 $2$ 时两个三角函数都变号。比较余弦、正弦的系数得 $a=-1$，$b=0$。所以
+\[
+ y(n)=2^n\bigl[(c_1-n)\cos(n\pi/2)+c_2\sin(n\pi/2)\bigr].
+\]
+
+\subsection*{第 2.4 节习题}
+\addcontentsline{toc}{subsection}{第 2.4 节习题}
+
+第 1 至 6 题求特解。
+\begin{enumerate}[label=\arabic*.]
+\item $y(n+2)-5y(n+1)+6y(n)=1+n$。
+\item $y(n+2)+8y(n+1)+12y(n)=e^n$。
+\item $y(n+2)-5y(n+1)+4y(n)=4n-n^2$。
+\item $y(n+2)+8y(n+1)+7y(n)=ne^n$。
+\item $y(n+2)-y(n)=n\cos(n\pi/2)$。
+\item $(E^2+9)^2y(n)=\sin(n\pi/2)-\cos(n\pi/2)$。
+\end{enumerate}
+第 7 至 9 题求给定初值的解。
+\begin{enumerate}[label=\arabic*.,start=7]
+\item $\Delta^2y(n)=16$，$y(0)=2,\ y(1)=3$。
+\item $\Delta^2y(n)+7y(n)=2\sin(n\pi/4)$，$y(0)=0,\ y(1)=1$。
+\item $(E-3)(E^2+1)y(n)=3^n$，$y(0)=0,\ y(1)=1,\ y(2)=3$。
+\end{enumerate}
+第 10、11 题求通解。
+\begin{enumerate}[label=\arabic*.,start=10]
+\item $y(n+2)-y(n)=n2^n\sin(n\pi/2)$。
+\item $y(n+2)+8y(n+1)+7y(n)=n2^n$。
+\item 证明定理 2.29。
+\item 考察 $y(n+2)+p_1y(n+1)+p_2y(n)=g(n)$，其中 $p_1^2<4p_2$ 且 $0<p_2<1$。证明任意两个解 $y_1,y_2$ 满足 $y_1(n)-y_2(n)\to0$。
+\item 求 $y(n+2)+\lambda^2y(n)=\sum_{m=1}^N a_m\sin(m\pi n)$ 的通解，其中 $\lambda>0$，且对 $m=1,\ldots,N$ 有 $\lambda\ne m\pi$。
+ \footnote{保留原印。差分指标 $n$ 为整数时，右端各项恒为零，所列的额外限制不影响解法。}
+\item 设 $y(0)=0,\ y(1)=1$，求解
+ \[
+ y(n+2)+y(n)=
+ \begin{cases}1,&0\le n\le2,\\-1,&n>2.\end{cases}
+ \]
+\end{enumerate}
+
+\subsection{常数变易法（参数变易法）}\label{e:variation-constants}
+
+考虑二阶非齐次方程
+\begin{equation*}
+ y(n+2)+p_1(n)y(n+1)+p_2(n)y(n)=g(n)
+ \tag{2.4.17}\label{e:voc-nonhom}
+\end{equation*}
+及对应的齐次方程
+\begin{equation*}
+ y(n+2)+p_1(n)y(n+1)+p_2(n)y(n)=0.
+ \tag{2.4.18}\label{e:voc-hom}
+\end{equation*}
+对于变系数方程，常用常数变易法求特解。设 $y_1,y_2$ 是式 \eqref{e:voc-hom} 的两个线性无关解。寻找形如
+\begin{equation*}
+ y(n)=u_1(n)y_1(n)+u_2(n)y_2(n)
+ \tag{2.4.19}\label{e:voc-ansatz}
+\end{equation*}
+的特解，其中序列 $u_1,u_2$ 由下列习题确定。
+
+\begin{enumerate}[label=\arabic*.,start=16]
+\item 推导常数变易法。
+ \begin{enumerate}[label=(\alph*)]
+ \item 证明
+ \begin{equation*}
+ \begin{aligned}
+ y(n+1)={}&u_1(n)y_1(n+1)+u_2(n)y_2(n+1)\\
+ &+\Delta u_1(n)y_1(n+1)+\Delta u_2(n)y_2(n+1).
+ \end{aligned}
+ \tag{2.4.20}\label{e:voc-next}
+ \end{equation*}
+ \item 加入约束
+ \begin{equation*}
+ \Delta u_1(n)y_1(n+1)+\Delta u_2(n)y_2(n+1)=0.
+ \tag{2.4.21}\label{e:voc-constraint}
+ \end{equation*}
+ 利用它与式 \eqref{e:voc-next}，证明
+ \[
+ \begin{aligned}
+ y(n+2)={}&u_1(n)y_1(n+2)+u_2(n)y_2(n+2)\\
+ &+\Delta u_1(n)y_1(n+2)+\Delta u_2(n)y_2(n+2).
+ \end{aligned}
+ \]
+ \item 把 $y(n),y(n+1),y(n+2)$ 的表达式代入 \eqref{e:voc-nonhom}，证明
+ \begin{equation*}
+ \Delta u_1(n)y_1(n+2)+\Delta u_2(n)y_2(n+2)=g(n).
+ \tag{2.4.22}\label{e:voc-second-constraint}
+ \end{equation*}
+ \item 用式 \eqref{e:voc-constraint}、\eqref{e:voc-second-constraint} 证明，取 $u_1(0)=u_2(0)=0$ 时有
+ \begin{equation*}
+ \Delta u_1(n)=\frac{-g(n)y_2(n+1)}{W(n+1)},\qquad
+ u_1(n)=\sum_{r=0}^{n-1}\frac{-g(r)y_2(r+1)}{W(r+1)},
+ \tag{2.4.23}\label{e:voc-u-one}
+ \end{equation*}
+ \begin{equation*}
+ \Delta u_2(n)=\frac{g(n)y_1(n+1)}{W(n+1)},\qquad
+ u_2(n)=\sum_{r=0}^{n-1}\frac{g(r)y_1(r+1)}{W(r+1)},
+ \tag{2.4.24}\label{e:voc-u-two}
+ \end{equation*}
+ 其中 $W(n)$ 为 $y_1,y_2$ 的 Casoratian 行列式。
+ \end{enumerate}
+\item 用式 \eqref{e:voc-u-one} 和 \eqref{e:voc-u-two} 求解 $y(n+2)-7y(n+1)+6y(n)=n$。
+\item 用常数变易法解初值问题 $y(n+2)-5y(n+1)+6y(n)=2^n$，$y(1)=y(2)=0$。
+\item 利用第 16(d) 题证明，式 \eqref{e:voc-nonhom} 在 $y(0)=y(1)=0$ 时的唯一解为
+ \[
+ y(n)=\sum_{r=0}^{n-1} g(r)\,
+      \frac{y_1(r+1)y_2(n)-y_2(r+1)y_1(n)}{W(r+1)}.
+ \]
+ \footnote{原印求和式漏乘了 $g(r)$。}
+\item 考察
+ \begin{equation*}
+ x(n+1)=ax(n)+f(n).
+ \tag{2.4.25}\label{e:bounded-forcing}
+ \end{equation*}
+ \begin{enumerate}[label=(\alph*)]
+ \item 证明若 $a\ne0$，该方程的解为
+ \begin{equation*}
+ x(n)=a^n\left[x(0)+\frac{f(0)}a+\frac{f(1)}{a^2}
+                +\cdots+\frac{f(n-1)}{a^n}\right].
+ \tag{2.4.26}\label{e:bounded-forcing-solution}
+ \end{equation*}
+ \footnote{原印中 $a^n$ 只乘在 $x(0)$ 上，此处恢复括号。对任意 $a$，还可用
+ \(x(n)=a^nx(0)+\sum_{i=0}^{n-1}a^{n-1-i}f(i)\)。}
+ \item 若 $|a|<1$ 且 $|f(n)|\le M$（其中 $M>0$），证明式 \eqref{e:bounded-forcing} 的所有解均有界。
+ \item 若 $a>1$ 且 $\{f(n)\}$ 有界，证明选择
+ \begin{equation*}
+ x(0)=-\sum_{i=0}^{\infty}\frac{f(i)}{a^{i+1}}
+ \tag{2.4.27}\label{e:bounded-forcing-initial}
+ \end{equation*}
+ 可使式 \eqref{e:bounded-forcing-solution} 在非负整数上有界。给出该 $x(n)$ 的显式表达式。
+ \item 在（c）的假设下，证明凡不等于式 \eqref{e:bounded-forcing-initial} 的初值都给出无界解。
+ \end{enumerate}
+\end{enumerate}
+\FloatBarrier
+% ===== END chapters/02-nonhomogeneous.tex =====
+
+% ===== BEGIN chapters/02-limiting-behavior.tex =====
+\section{解的极限行为}\label{e:limits-of-solutions}
+
+为简明起见，只讨论二阶方程
+\begin{equation*}
+ y(n+2)+p_1y(n+1)+p_2y(n)=0.
+ \tag{2.5.1}\label{e:limit-homogeneous}
+\end{equation*}
+沿用前文的假设 $p_2\ne0$。设其特征根为 $\lambda_1,\lambda_2$，分三种情形。
+
+\medskip\noindent\textbf{（a）两个不同的实根。}
+独立解为 $\lambda_1^n,\lambda_2^n$。若 $|\lambda_1|>|\lambda_2|$，则称 $\lambda_1$ 为主导特征根、$\lambda_1^n$ 为主导解。若 $|\lambda_2|>|\lambda_1|$，可交换下标。假定 $|\lambda_1|>|\lambda_2|$，通解可写为
+\[
+ y(n)=\lambda_1^n\left[a_1+a_2(\lambda_2/\lambda_1)^n\right].
+\]
+由于 $|\lambda_2/\lambda_1|<1$，括号内趋于 $a_1$。若 $a_1\ne0$，主导项 $a_1\lambda_1^n$ 决定解的渐近形式；若 $a_1=0$，由第二项决定。另有两根异号而等模的情形，此时两项都要保留，可分别考察奇数项和偶数项。
+
+固定 $a_1\ne0$。主导项随 $\lambda_1$ 的取值有六种行为（见图 \ref{fig:e-real-roots-limits}）。
+\begin{enumerate}[label=\arabic*.]
+\item $\lambda_1>1$。序列的绝对值趋于无穷，符号与 $a_1$ 相同。
+\item $\lambda_1=1$。序列恒为 $a_1$。
+\item $0<\lambda_1<1$。序列单调趋于零。
+\item $-1<\lambda_1<0$。序列交替变号，趋于零。
+\item $\lambda_1=-1$。序列在 $a_1$ 与 $-a_1$ 之间交替。
+\item $\lambda_1<-1$。序列交替变号，绝对值趋于无穷。
+\end{enumerate}
+
+
+% ===== BEGIN figures/02-limiting-behavior.tex =====
+% 图 2.3–2.4 从特征根对应的离散序列采点绘制。
+\newcommand{\ElaydiLimitSamples}[2]{%
+ \begin{tikzpicture}[x=.56cm,y=.68cm,font=\scriptsize]
+  \draw[elaydi axis] (-.2,0)--(8.64,0) node[right] {\(n\)};
+  \draw[elaydi axis] (0,-1.63)--(0,1.9) node[above] {\(y(n)\)};
+  \foreach \j in {0,...,8} {
+   \pgfmathsetmacro{\point}{#1}
+   \fill[blue!68!black] (\j,\point) circle (1.23pt);
+  }
+  \node at (4.3,-1.94) {#2};
+ \end{tikzpicture}%
+}
+\newcommand{\ElaydiRealRootFigure}{%
+ \begin{figure}[htbp]
+  \centering
+  \ElaydiLimitSamples{.23*1.27^\j}{（1）\(\lambda_1=1.27\)}\hspace{7mm}
+  \ElaydiLimitSamples{.82}{（2）\(\lambda_1=1\)}
+
+  \smallskip
+  \ElaydiLimitSamples{1.36*.73^\j}{（3）\(\lambda_1=0.73\)}\hspace{7mm}
+  \ElaydiLimitSamples{1.36*(-.73)^\j}{（4）\(\lambda_1=-0.73\)}
+
+  \smallskip
+  \ElaydiLimitSamples{.82*(-1)^\j}{（5）\(\lambda_1=-1\)}\hspace{7mm}
+  \ElaydiLimitSamples{.23*(-1.27)^\j}{（6）\(\lambda_1=-1.27\)}
+  \caption{实特征根对应的序列 \(a_1\lambda_1^n\)。}
+  \label{fig:e-real-roots-limits}
+ \end{figure}%
+}
+
+\newcommand{\ElaydiComplexRootFigure}{%
+ \begin{figure}[htbp]
+  \centering
+  \ElaydiLimitSamples{.52*1.15^\j*cos(52*\j)}{（1）\(r=1.15\)}\hspace{7mm}
+  \ElaydiLimitSamples{1.05*cos(52*\j)}{（2）\(r=1\)}
+
+  \smallskip
+  \ElaydiLimitSamples{1.4*.77^\j*cos(52*\j)}{（3）\(r=0.77\)}\hspace{7mm}
+  \begin{tikzpicture}[x=1.46cm,y=1.05cm,font=\scriptsize]
+   \draw[elaydi axis] (-1.26,0)--(1.42,0) node[right] {\(\operatorname{Re}z\)};
+   \draw[elaydi axis] (0,-1.17)--(0,1.35) node[above] {\(\operatorname{Im}z\)};
+   \draw[elaydi diag,dashed] plot[domain=0:360,samples=72] ({cos(\x)},{sin(\x)});
+   \foreach \modulus/\idx in {1.15/1,1/2,.77/3} {
+    \foreach \angle in {-52,52} {
+     \fill[blue!68!black] ({\modulus*cos(\angle)},{\modulus*sin(\angle)})
+       circle (1.2pt);
+    }
+    \node[right] at ({\modulus*cos(52)},{\modulus*sin(52)}) {\(\idx\)};
+   }
+   \node at (0,-1.28) {共轭根的位置};
+  \end{tikzpicture}
+  \caption{共轭复特征根对应的振荡。左侧与上方绘制实解采样，右下为对应的共轭根。}
+  \label{fig:e-complex-roots-limits}
+ \end{figure}%
+}
+% ===== END figures/02-limiting-behavior.tex =====
+
+\ElaydiRealRootFigure
+
+\medskip\noindent\textbf{（b）二重实根 $\lambda_1=\lambda_2=\lambda$。}
+通解为 $y(n)=(a_1+a_2n)\lambda^n$。若 $|\lambda|<1$，则由 $n\lambda^n\to0$ 可知 $y(n)\to0$。若 $|\lambda|>1$，每个非零解的绝对值都趋于无穷，负根还引起变号。若 $|\lambda|=1$，$a_2\ne0$ 时绝对值最终线性增长；$a_2=0$ 时解为常数或在两值之间交替。
+
+\medskip\noindent\textbf{（c）一对共轭复根 $\lambda_{1,2}=\alpha\pm i\beta$，$\beta\ne0$。}
+由式 \eqref{e:amplitude-phase}，实解可写为
+\[
+ y(n)=Ar^n\cos(n\theta-\omega),\qquad
+ r=\sqrt{\alpha^2+\beta^2},\qquad \theta=\arg(\alpha+i\beta).
+\]
+非零解的取值在零的两侧振荡。其包络依 $r$ 分为三种，见图 \ref{fig:e-complex-roots-limits}。
+\begin{enumerate}[label=\arabic*.]
+\item $r>1$。特征根在单位圆外。包络幅度增长，非零解无界。
+\item $r=1$。特征根在单位圆上。包络幅度恒定，非零解有界振荡。
+\item $r<1$。特征根在单位圆内。解振荡并趋于零。
+\end{enumerate}
+\ElaydiComplexRootFigure
+\FloatBarrier
+
+\medskip\noindent\textbf{定理 2.35}\quad
+（i）式 \eqref{e:limit-homogeneous} 的所有非零实解都在零的两侧振荡，当且仅当特征方程没有正实根。
+（ii）所有解都趋于零，当且仅当 $\max(|\lambda_1|,|\lambda_2|)<1$。
+\footnote{这里的振荡指正项、负项各有无穷多项。原书脚注把振荡写成逐项交替变号，复根对应的余弦序列一般不满足这一较强的条件。}
+
+下面考虑输入为常数 $M\ne0$ 的非齐次方程
+\begin{equation*}
+ y(n+2)+p_1y(n+1)+p_2y(n)=M.
+ \tag{2.5.2}\label{e:constant-input}
+\end{equation*}
+零序列不再是解。若 $1+p_1+p_2\ne0$，令各项恒等于 $y^*$，得到平衡解
+\begin{equation*}
+ y^*=\frac{M}{1+p_1+p_2}.
+ \tag{2.5.3}\label{e:forced-equilibrium}
+\end{equation*}
+若 $1+p_1+p_2=0$，由于 $M\ne0$，没有平衡解。存在平衡解时，取其作为特解，故通解为
+\begin{equation*}
+ y(n)=y^*+y_c(n).
+ \tag{2.5.4}\label{e:forced-general}
+\end{equation*}
+于是 $y(n)$ 趋于 $y^*$ 当且仅当 $y_c(n)$ 趋于零，而 $y(n)$ 关于 $y^*$ 振荡当且仅当 $y_c(n)$ 关于零振荡。
+
+\medskip\noindent\textbf{定理 2.36}\quad 设式 \eqref{e:constant-input} 有平衡解 $y^*$。
+（i）所有非平衡解都关于 $y^*$ 振荡，当且仅当式 \eqref{e:limit-homogeneous} 无正实特征根。
+（ii）所有解都趋于 $y^*$，当且仅当 $\max(|\lambda_1|,|\lambda_2|)<1$。
+
+定理 2.35 和 2.36 给出了二阶方程渐近稳定的充要条件。应用中往往需要直接用 $p_1,p_2$ 表示的判据。
+
+\medskip\noindent\textbf{定理 2.37}\quad 式 \eqref{e:limit-homogeneous}、\eqref{e:constant-input} 的平衡解渐近稳定，当且仅当
+\begin{equation*}
+ 1+p_1+p_2>0,\qquad 1-p_1+p_2>0,\qquad 1-p_2>0.
+ \tag{2.5.5}\label{e:schur-second-order}
+\end{equation*}
+
+\noindent\textbf{证明}\quad 必要性。若平衡解渐近稳定，则两根都在单位圆内。由求根公式，
+\begin{equation*}
+ \lambda_1=\frac{-p_1+\sqrt{p_1^2-4p_2}}2,\qquad
+ \lambda_2=\frac{-p_1-\sqrt{p_1^2-4p_2}}2.
+ \tag{2.5.6}\label{e:quadratic-roots-limit}
+\end{equation*}
+若两根为实数，$\lambda_1,\lambda_2$ 落在 $(-1,1)$，因而
+\begin{align*}
+ -2+p_1<\sqrt{p_1^2-4p_2}<2+p_1,
+   &\tag{2.5.7}\label{e:real-schur-plus}\\
+ -2+p_1<-\sqrt{p_1^2-4p_2}<2+p_1.
+   &\tag{2.5.8}\label{e:real-schur-minus}
+\end{align*}
+式 \eqref{e:real-schur-plus} 的右侧不等式两端非负，平方后得
+\begin{equation*}
+ 1+p_1+p_2>0.
+ \tag{2.5.9}\label{e:schur-at-one}
+\end{equation*}
+类似地，式 \eqref{e:real-schur-minus} 的左侧不等式给出 $2-p_1>\sqrt{p_1^2-4p_2}$，平方后得
+\begin{equation*}
+ 1-p_1+p_2>0.
+ \tag{2.5.10}\label{e:schur-at-minus-one}
+\end{equation*}
+此外 $p_2=\lambda_1\lambda_2<1$。
+
+若两根为共轭复数，则 $p_1^2<4p_2$，且 $|\lambda_1|^2=p_2$，所以 $0<p_2<1$。由 $|p_1|<2\sqrt{p_2}$，
+\[
+ 1+p_2\pm p_1>1+p_2-2\sqrt{p_2}=(1-\sqrt{p_2})^2\ge0.
+\]
+这证明了必要性。充分性留作本节习题第 8 题。 \hfill$\square$
+
+\medskip\noindent\textbf{例 2.38}\quad 对 $\alpha,\beta>0$，求方程
+\[
+ y(n+2)-\alpha(1+\beta)y(n+1)+\alpha\beta y(n)=1
+\]
+的所有解（a）趋于平衡值，（b）非平衡解关于平衡值振荡的条件。
+
+\noindent\textbf{解}\quad $\alpha\ne1$ 时平衡值为 $y^*=1/(1-\alpha)$；$\alpha=1$ 时不存在平衡值。
+
+（a）式 \eqref{e:schur-second-order} 给出 $\alpha<1$、$1+\alpha+2\alpha\beta>0$ 与 $\alpha\beta<1$。中间条件恒满足，故所求条件为 $\alpha<1$ 且 $\alpha\beta<1$。
+
+（b）两根之和为 $\alpha(1+\beta)>0$，积为 $\alpha\beta>0$，所以实根必为正。于是所有非平衡解发生振荡，当且仅当特征根为非实的一对共轭根，即 $\alpha^2(1+\beta)^2<4\alpha\beta$，亦即 $\alpha<4\beta/(1+\beta)^2$。这也保证了 $\alpha<1$。
+
+一般 $k$ 阶标量差分方程的稳定性与振荡问题，分别见第 4 章与第 8 章。
+
+\subsection*{第 2.5 节习题}
+\addcontentsline{toc}{subsection}{第 2.5 节习题}
+
+第 1 至 4 题分别完成：（a）用定理 2.35 或 2.36 判定平衡解的稳定性；（b）判定解的振荡行为。
+\begin{enumerate}[label=\arabic*.]
+\item $y(n+2)-2y(n+1)+2y(n)=0$。
+\item $y(n+2)+\tfrac14 y(n)=\tfrac54$。
+\item $y(n+2)+y(n+1)+\tfrac12 y(n)=-5$。
+\item $y(n+2)-5y(n+1)+6y(n)=0$。
+\item 用定理 2.37 判定第 1 至 4 题各平衡解的稳定性。
+\item 证明对 $y(n+2)-\alpha y(n+1)+\beta y(n)=0$，判据 \eqref{e:schur-second-order} 可写为 $-1-\beta<\alpha<1+\beta$ 且 $\beta<1$。
+\item 考察 $y(n+2)-p_1y(n+1)-p_2y(n)=0$。证明若 $|p_1|+|p_2|<1$，则所有解均趋于零。
+\item 证明条件 \eqref{e:schur-second-order} 蕴含式 \eqref{e:constant-input} 的所有解都趋于 $y^*$。
+\item 求第 7 题方程的所有非零解都振荡的条件。沿用本节二阶方程的假设 $p_2\ne0$。
+\item 求第 6 题方程的所有非零解都振荡的条件，取 $\beta\ne0$。
+\item 设 $p$ 为实数。证明 $y(n+2)-y(n+1)+p y(n)=0$ 的每个非零解都振荡，当且仅当 $p>1/4$。
+\stepcounter{enumi}
+\item[*12.] 证明方程 $y(n+2)+p_1y(n+1)+p_2y(n)=0$ 的零解渐近稳定的充要条件是 $|p_1|<1+p_2<2$。
+\item 设 $\alpha,\beta,c$ 为正常数。分别在 $\alpha\beta=1,2,\tfrac12$ 时，确定方程 $y(n+2)=\alpha c+\alpha\beta[y(n+1)-y(n)]$ 的解的极限行为。
+\item 若 $p_1,p_2>0$，证明方程 $y(n+2)+p_1y(n+1)+p_2y(n)=0$ 的所有非零解都振荡。
+\item 设 $\alpha,\beta$ 为常数，$\alpha\ne0$。分别在 $\beta>4\alpha$ 和 $\beta<4\alpha$ 时，考察 $y(n+2)-(\beta/\alpha)y(n+1)+(\beta/\alpha)y(n)=0$ 的解的极限行为。
+\end{enumerate}
+\FloatBarrier
+% ===== END chapters/02-limiting-behavior.tex =====
+
+% ===== BEGIN chapters/02-nonlinear-transformations.tex =====
+\section{可化为线性方程的非线性差分方程}\label{e:linearizable-equations}
+
+大多数非线性差分方程很难显式求解。少数特殊类型可以借助变量代换化为线性方程。本节介绍几类常见的变换。
+
+\medskip\noindent\textbf{第一类\quad Riccati 型方程。}
+考察
+\begin{equation*}
+ x(n+1)x(n)+p(n)x(n+1)+q(n)x(n)=0.
+ \tag{2.6.1}\label{e:riccati-hom}
+\end{equation*}
+在 $x(n),x(n+1)$ 非零的区间令 $z(n)=1/x(n)$，得到
+\begin{equation*}
+ q(n)z(n+1)+p(n)z(n)+1=0.
+ \tag{2.6.2}\label{e:riccati-reciprocal}
+\end{equation*}
+零解不能由这一变换得到，但直接代入原式可见它也是解。对于非齐次方程
+\begin{equation*}
+ y(n+1)y(n)+p(n)y(n+1)+q(n)y(n)=g(n),
+ \tag{2.6.3}\label{e:riccati-nonhom}
+\end{equation*}
+则采用不同的变换。在相关分母非零时，令
+$y(n)=z(n+1)/z(n)-p(n)$，代入得
+\[
+ z(n+2)+[q(n)-p(n+1)]z(n+1)-[g(n)+p(n)q(n)]z(n)=0.
+\]
+
+\medskip\noindent\textbf{例 2.39（Pielou Logistic 方程）}\quad
+种群增长的一个常用连续模型是 Verhulst–Pearl 方程
+\begin{equation*}
+ x'(t)=x(t)[a-bx(t)],\qquad a,b>0.
+ \tag{2.6.4}\label{e:verhulst-pearl}
+\end{equation*}
+这里 $x(t)$ 为时刻 $t$ 的种群规模。若资源充足且个体间没有相互影响，$a$ 是种群的单位个体增长率；$-bx(t)^2$ 表示拥挤与资源有限造成的增长损失。对非零种群轨道，可将解写成
+\[
+ x(t)=\frac{a/b}{1+C e^{-at}},
+\]
+其中 $C$ 由初值确定。于是
+\[
+ x(t+1)=\frac{a/b}{1+C e^{-a(t+1)}}
+       =\frac{e^a(a/b)}{(1+C e^{-at})+(e^a-1)}.
+\]
+分子、分母同除以 $1+C e^{-at}$，得到一步采样形式
+\begin{equation*}
+ x(n+1)=\frac{\alpha x(n)}{1+\beta x(n)},\qquad
+ \alpha=e^a,\quad \beta=\frac ba(e^a-1).
+ \tag{2.6.5}\label{e:pielou}
+\end{equation*}
+这称为 Pielou Logistic 方程。它属于 Riccati 型。对正初值令 $x(n)=1/z(n)$，得到
+\[
+ z(n+1)=\frac1\alpha z(n)+\frac\beta\alpha.
+\]
+记 $c=z(0)$，其解为
+\[
+ z(n)=
+ \begin{cases}
+ \displaystyle\left(c-\frac{\beta}{\alpha-1}\right)\alpha^{-n}
+              +\frac{\beta}{\alpha-1},&\alpha\ne1,\\[4pt]
+ c+\beta n,&\alpha=1.
+ \end{cases}
+\]
+所以
+\[
+ x(n)=
+ \begin{cases}
+ \displaystyle\frac{\alpha^n(\alpha-1)}
+                    {\beta\alpha^n+c(\alpha-1)-\beta},&\alpha\ne1,\\[5pt]
+ \displaystyle\frac1{c+\beta n},&\alpha=1.
+ \end{cases}
+\]
+当 $\alpha>1$、$\beta>0$ 时，对所有 $x(0)>0$，解趋于 $(\alpha-1)/\beta$，这个正平衡点在正半轴上全局渐近稳定。对于一般模型参数 $0<\alpha\le1$、$\beta>0$，所有正解趋于零。初值为零的轨道恒为零。图 \ref{fig:e-pielou-cobweb} 给出 $\alpha=3,\ \beta=1,\ x(0)=0.5$ 的图解。
+
+\noindent\textit{译注。} 原书把所有 $\alpha\ne1$ 的正初值极限都写成 $(\alpha-1)/\beta$。连续模型导出的参数确有 $\alpha>1$；将参数推广至 $0<\alpha<1$ 时，应直接由 $z(n)$ 的表达式得出上述零极限。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=2.28cm,y=1.58cm,font=\small]
+  \draw[elaydi axis] (0,0)--(3.18,0) node[right] {\(x(n)\)};
+  \draw[elaydi axis] (0,0)--(0,3.0) node[above] {\(x(n+1)\)};
+  \draw[elaydi diag] (0,0)--(2.82,2.82) node[right] {\(y=x\)};
+  \draw[elaydi map] plot[domain=0:2.96,samples=70] (\x,{3*\x/(1+\x)});
+  \draw[densely dashed] (2,0)--(2,2);
+  \fill[blue!68!black] (2,2) circle (1.45pt);
+  \node[below] at (2,0) {\(2\)};
+  \node[below] at (.5,0) {\(0.5\)};
+  \draw[elaydi web] (.5,0)--(.5,1)--(1,1)--(1,1.5)--(1.5,1.5)
+     --(1.5,1.8)--(1.8,1.8)--(1.8,1.928571)--(1.928571,1.928571);
+ \end{tikzpicture}
+ \caption{Pielou Logistic 方程的阶梯图。初值 \(0.5\) 产生趋于平衡点 \(2\) 的轨道。}
+ \label{fig:e-pielou-cobweb}
+\end{figure}
+
+\medskip\noindent\textbf{第二类\quad 一般 Riccati 型方程。}
+考虑
+\begin{equation*}
+ x(n+1)=\frac{a(n)x(n)+b(n)}{c(n)x(n)+d(n)},
+ \tag{2.6.6}\label{e:general-riccati}
+\end{equation*}
+其中对 $n\ge0$，有 $c(n)\ne0$ 且 $a(n)d(n)-b(n)c(n)\ne0$。令
+\begin{equation*}
+ c(n)x(n)+d(n)=\frac{y(n+1)}{y(n)}.
+ \tag{2.6.7}\label{e:riccati-ratio}
+\end{equation*}
+把 $x(n)=y(n+1)/[c(n)y(n)]-d(n)/c(n)$ 及其移位式代入式 \eqref{e:general-riccati}，得
+\[
+ \frac{y(n+2)}{c(n+1)y(n+1)}-\frac{d(n+1)}{c(n+1)}
+ =
+ \frac{\frac{a(n)y(n+1)}{c(n)y(n)}-\frac{a(n)d(n)}{c(n)}+b(n)}
+      {y(n+1)/y(n)}.
+\]
+整理得线性初值问题
+\begin{equation*}
+ \begin{aligned}
+ y(n+2)+p_1(n)y(n+1)+p_2(n)y(n)&=0,\\
+ y(0)=1,\qquad y(1)&=c(0)x(0)+d(0),
+ \end{aligned}
+ \tag{2.6.8}\label{e:riccati-linear}
+\end{equation*}
+其中
+\[
+ \begin{aligned}
+ p_1(n)&=-\frac{c(n)d(n+1)+a(n)c(n+1)}{c(n)},\\
+ p_2(n)&=[a(n)d(n)-b(n)c(n)]\frac{c(n+1)}{c(n)}.
+ \end{aligned}
+\]
+求得 $y$ 后，用式 \eqref{e:riccati-ratio} 恢复 $x$，取原递推式各步分母非零的指标。
+
+\medskip\noindent\textbf{例 2.40}\quad 求解 $x(n+1)=[2x(n)+3]/[3x(n)+2]$。
+
+\noindent\textbf{解}\quad 这里 $a=2,\ b=3,\ c=3,\ d=2$，且 $ad-bc=-5\ne0$。令
+\begin{equation*}
+ 3x(n)+2=\frac{y(n+1)}{y(n)}.
+ \tag{2.6.9}\label{e:riccati-example-ratio}
+\end{equation*}
+式 \eqref{e:riccati-linear} 给出 $y(n+2)-4y(n+1)-5y(n)=0$，
+$y(0)=1,\ y(1)=3x(0)+2$。特征根为 $5,-1$，故
+\begin{equation*}
+ y(n)=c_1 5^n+c_2(-1)^n,\qquad
+ c_1=\frac{1+x(0)}2,\quad c_2=\frac{1-x(0)}2.
+ \tag{2.6.10}\label{e:riccati-example-solution}
+\end{equation*}
+从式 \eqref{e:riccati-example-ratio} 得
+\[
+ x(n)=\frac{y(n+1)}{3y(n)}-\frac23
+     =\frac{c_1 5^n-c_2(-1)^n}{c_1 5^n+c_2(-1)^n}.
+\]
+若 $c_1\ne0$，亦可写成 $[5^n-c(-1)^n]/[5^n+c(-1)^n]$，其中 $c=c_2/c_1$。若 $c_1=0$，则 $x(n)=-1$。
+\footnote{原印将这里的比值 $c=c_2/c_1$ 颠倒。用未约去 $c_1$ 的式子也能涵盖 $x(0)=-1$ 的常值解。}
+
+\medskip\noindent\textbf{第三类\quad 只依赖相邻项比值的方程。}
+对于形如 $f(x(n+1)/x(n),n)=0$ 的方程，可令 $z(n)=x(n+1)/x(n)$。先在每个 $n$ 求解代数方程 $f(z(n),n)=0$，再用 $x(n+1)=z(n)x(n)$ 恢复原序列。
+
+\medskip\noindent\textbf{例 2.41}\quad 求解
+\begin{equation*}
+ x(n+1)^2-3x(n+1)x(n)+2x(n)^2=0.
+ \tag{2.6.11}\label{e:ratio-polynomial}
+\end{equation*}
+
+\noindent\textbf{解}\quad 当 $x(n)\ne0$，两边除以 $x(n)^2$，得
+\begin{equation*}
+ \left(\frac{x(n+1)}{x(n)}\right)^2-3\frac{x(n+1)}{x(n)}+2=0.
+ \tag{2.6.12}\label{e:ratio-quadratic}
+\end{equation*}
+令 $z(n)=x(n+1)/x(n)$，则 $(z(n)-2)(z(n)-1)=0$。每一步可独立选择 $x(n+1)=2x(n)$ 或 $x(n+1)=x(n)$。因此，当 $x(0)=x_0\ne0$ 时，有无穷多个解，依次取 $x_0,2x_0,2^2x_0,\ldots$，在各值上可停留任意步，也可一直停在某个值上。\footnote{这一解法由慕尼黑工业大学的 Sebastian Pancratz 提供。}
+当 $x_0=0$ 时，原式给出唯一的零解。
+
+\medskip\noindent\textbf{第四类\quad 乘积与幂的方程。}
+考察正数值的方程
+\begin{equation*}
+ [y(n+k)]^{r_1}[y(n+k-1)]^{r_2}\cdots[y(n)]^{r_{k+1}}=g(n),
+ \qquad y(n)>0,\quad g(n)>0.
+ \tag{2.6.13}\label{e:log-product}
+\end{equation*}
+令 $z(n)=\ln y(n)$，取对数即得线性方程
+\begin{equation*}
+ r_1z(n+k)+r_2z(n+k-1)+\cdots+r_{k+1}z(n)=\ln g(n).
+ \tag{2.6.14}\label{e:log-linear}
+\end{equation*}
+
+\medskip\noindent\textbf{例 2.42}\quad 求解
+\begin{equation*}
+ x(n+2)=\frac{x(n+1)^2}{x(n)^2}.
+ \tag{2.6.15}\label{e:log-iterated-example}
+\end{equation*}
+\noindent\textbf{解}\quad 对正初值取 $z(n)=\ln x(n)$，得到 $z(n+2)-2z(n+1)+2z(n)=0$。其特征根为 $1\pm i$，故
+\[
+ z(n)=2^{n/2}[c_1\cos(n\pi/4)+c_2\sin(n\pi/4)].
+\]
+因此
+\[
+ x(n)=\exp\!\left(2^{n/2}[c_1\cos(n\pi/4)+c_2\sin(n\pi/4)]\right).
+\]
+若允许非零实初值，初始两项也可取负；这时用 $z(n)=\ln|x(n)|$ 求绝对值，$n\ge2$ 的所有项均为正。
+
+\subsection*{第 2.6 节习题}
+\addcontentsline{toc}{subsection}{第 2.6 节习题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 求 $y(n+1)^2-2y(n+1)y(n)-3y(n)^2=0$ 的通解。
+\item 解 $y(n+1)^2-(2+n)y(n+1)y(n)+2ny(n)^2=0$。
+\item 解 $y(n+1)y(n)-y(n+1)+y(n)=0$。
+\item 解 $y(n+1)y(n)-\tfrac23 y(n+1)+\tfrac16 y(n)=\tfrac5{18}$。
+\item 解 $y(n+1)=5-6/y(n)$。
+\item 解 $x(n+1)=[x(n)+a]/[x(n)+1]$，其中 $a>0$ 且 $a\ne1$。
+\item 解 $x(n+1)=x(n)^2$。
+\item 解 Logistic 方程 $x(n+1)=2x(n)[1-x(n)]$。
+\item 解 Logistic 方程 $x(n+1)=4x(n)[1-x(n)]$。
+\item 解 $x(n+1)=\tfrac12[x(n)-a/x(n)]$，其中 $a>0$。
+\item 解 $y(n+2)=y(n+1)^3/y(n)^2$。
+\item 解 $x(n+1)=[2x(n)+4]/[x(n)-1]$。
+\item 解 $y(n+1)=[2-y(n)^2]/[2(1-y(n))]$。
+\item 解 $x(n+1)=2x(n)/[x(n)+3]$。
+\item 解 $y(n+1)=2y(n)\sqrt{1-y(n)^2}$。
+\item 求 $f(x)=0$ 的试位法使用下列割线交点公式：
+ \[
+ x(n+1)=
+ \frac{x(n-1)f(x(n))-x(n)f(x(n-1))}
+      {f(x(n))-f(x(n-1))}.
+ \]
+ \begin{enumerate}[label=(\alph*)]
+ \item 对 $f(x)=x^2$，在原式有定义的条件下证明，它可化为
+ \[
+ x(n+1)=\frac{x(n-1)x(n)}{x(n-1)+x(n)}.
+ \]
+ \item 在（a）的化简递推式中取 $x(1)=x(2)=1$，证明其解为 $x(n)=1/F(n)$，其中 $F(n)$ 是第 $n$ 个 Fibonacci 数。
+ \end{enumerate}
+\end{enumerate}
+\FloatBarrier
+% ===== END chapters/02-nonlinear-transformations.tex =====
+
+% ===== BEGIN chapters/02-applications.tex =====
+\section{应用}\label{e:linear-applications}
+
+% ===== BEGIN figures/02-applications.tex =====
+% 图 2.6–2.10，按模型方程重绘。
+\tikzset{
+ elaydi seed/.style={draw=blue!70!black,fill=blue!6,rounded corners=2pt,
+    minimum width=11mm,minimum height=6.5mm,inner sep=2.7pt},
+ elaydi plant/.style={elaydi seed,draw=green!45!black,fill=green!8},
+ elaydi model arrow/.style={-{Stealth[length=1.65mm]},semithick}
+}
+\newcommand{\ElaydiAnnualPlantsFigure}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1.25cm,y=1.08cm,font=\small]
+   \node at (.8,1.1) {第 \(n\) 代};
+   \node at (4.25,1.1) {第 \(n+1\) 代};
+   \node at (8.1,1.1) {第 \(n+2\) 代};
+   \node[elaydi plant] (p0) at (0,0) {\(p(n)\)};
+   \node[elaydi seed] (s0) at (1.7,0) {\(s_0(n)\)};
+   \node[elaydi seed] (s1) at (3.85,0) {\(s_1(n+1)\)};
+   \node[elaydi plant] (p1) at (5.75,0) {\(p(n+1)\)};
+   \node[elaydi seed] (s2) at (6.15,-1.25) {\(s_2(n+2)\)};
+   \node[elaydi plant] (p2) at (8.3,-1.25) {\(p(n+2)\)};
+   \draw[elaydi model arrow] (p0)--node[above] {\(\gamma\)}(s0);
+   \draw[elaydi model arrow] (s0)--node[above] {\(\sigma\)}(s1);
+   \draw[elaydi model arrow] (s1)--node[above] {\(\alpha\)}(p1);
+   \draw[elaydi model arrow] (s1.south) |- node[pos=.77,below] {\(\sigma(1-\alpha)\)} (s2);
+   \draw[elaydi model arrow] (s2)--node[above] {\(\beta\)}(p2);
+  \end{tikzpicture}
+  \caption{第 \(n\) 代植物产生的新种子，可在下一代或再下一代发芽。}
+  \label{fig:e-annual-plants}
+ \end{figure}%
+}
+
+\newcommand{\ElaydiIncomeFigures}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=.76cm,y=1.06cm,font=\small]
+   \draw[elaydi axis] (-.16,0)--(10.9,0) node[right] {\(n\)};
+   \draw[elaydi axis] (0,0)--(0,2.86) node[above] {\(Y(n)\)};
+   \draw[elaydi diag,densely dashed] (0,2)--(10.25,2);
+   \foreach \j in {1,2} \draw (-.08,\j)--(.08,\j) node[left,xshift=-3pt] {\(\j\)};
+   \foreach \j in {1,...,10} \draw (\j,.045)--(\j,-.045) node[below] {\(\j\)};
+   \draw[elaydi map,mark=*,mark size=1.4pt]
+     plot[samples at={0,...,10}] (\x,{2-(1/sqrt(2))^(\x-1)*cos(45*(\x+1))});
+  \end{tikzpicture}
+  \caption{\(Y(n+2)-Y(n+1)+\tfrac12Y(n)=1\)，其中 \(Y(0)=1,\ Y(1)=2\)。}
+  \label{fig:e-income-trajectory}
+ \end{figure}%
+ \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=2.36cm,y=2.42cm,font=\small]
+   \path[fill=blue!9] (0,0)--(0,1)--(1,1)
+     --plot[domain=1:3.75,samples=72] (\x,{1/\x})--(3.75,0)--cycle;
+   \draw[elaydi axis] (0,0)--(3.85,0) node[right] {\(\beta\)};
+   \draw[elaydi axis] (0,0)--(0,1.68) node[above] {\(\alpha\)};
+   \draw[dashed,orange!75!black,semithick] (0,1)--(1,1)
+      --plot[domain=1:3.75,samples=90] (\x,{1/\x});
+   \draw[elaydi map] plot[domain=0:3.75,samples=105] (\x,{4*\x/(1+\x)^2});
+   \draw (-.04,1)--(0,1) node[left,xshift=-2pt] {\(1\)};
+   \draw (1,.035)--(1,-.035) node[below] {\(1\)};
+   \node[above] at (2.55,.77) {\(\alpha=\frac{4\beta}{(1+\beta)^2}\)};
+  \end{tikzpicture}
+  \caption{蓝色底区表示渐近稳定，实线下方表示共轭复根。虚线是稳定区的上边界。}
+  \label{fig:e-income-parameters}
+ \end{figure}%
+}
+
+\newcommand{\ElaydiMessageFigure}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1.26cm,y=.9cm,font=\small]
+   \fill[blue!7] (0,1.2) rectangle (4.4,1.82);
+   \fill[blue!20] (4.4,1.2) rectangle (6,1.82);
+   \fill[blue!7] (0,0) rectangle (3.7,.62);
+   \fill[orange!23] (3.7,0) rectangle (6,.62);
+   \draw (0,1.2) rectangle (6,1.82) (4.4,1.2)--(4.4,1.82);
+   \draw (0,0) rectangle (6,.62) (3.7,0)--(3.7,.62);
+   \node at (2.2,1.51) {前缀有 \(M(n-n_1)\) 种};
+   \node at (1.85,.31) {前缀有 \(M(n-n_2)\) 种};
+   \node at (5.2,1.51) {\(s_1\)};
+   \node at (4.85,.31) {\(s_2\)};
+   \node[below] at (6,0) {\(n\)};
+  \end{tikzpicture}
+  \caption{按消息的最后一个信号 \(s_1\) 或 \(s_2\) 分类计数。}
+  \label{fig:e-message-suffix}
+ \end{figure}%
+}
+
+\newcommand{\ElaydiSeedClockFigure}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1.3cm,y=1.12cm,font=\small]
+   \node[elaydi seed] (s0) at (0,0) {\(s_0(n)\)};
+   \node[elaydi seed] (s1) at (2,0) {一年生};
+   \node[elaydi plant] (p0) at (4.1,0) {\(p(n)\)};
+   \node[elaydi seed] (s0b) at (6.1,0) {\(s_0(n+1)\)};
+   \node[elaydi seed] (s2) at (4.1,-1.3) {二年生};
+   \node[elaydi plant] (p1) at (6.1,-1.3) {\(p(n+1)\)};
+   \draw[elaydi model arrow] (s0)--node[above] {\(\sigma\)}(s1);
+   \draw[elaydi model arrow] (s1)--node[above] {\(\alpha\)}(p0);
+   \draw[elaydi model arrow] (p0)--node[above] {\(\gamma\)}(s0b);
+   \draw[elaydi model arrow] (s1.south)|-node[pos=.74,below] {\(\sigma(1-\alpha)\)}(s2);
+   \draw[elaydi model arrow] (s2)--node[above] {\(\beta\)}(p1);
+   \draw[elaydi model arrow,dashed] (s0b)--node[right] {\(\sigma\alpha\)}(p1);
+  \end{tikzpicture}
+  \caption{以新种子产生时刻为一代起点的一年生植物模型。}
+  \label{fig:e-plants-seed-clock}
+ \end{figure}%
+}
+% ===== END figures/02-applications.tex =====
+
+
+\subsection{一年生植物的繁殖}
+
+本节的模型取自 Edelstein–Keshet [37] 对植物繁殖的研究。目标是描述任一代的植物数。植物在生长季末（例如八月）结籽，随后死亡。只有一部分种子能越冬。存活种子中有一部分在下一生长季开始时（例如五月）发芽，形成新一代植物。
+
+记 $\gamma$ 为八月每株植物产生的种子数，$\alpha$ 为五月一年生种子的发芽比例，$\beta$ 为二年生种子的发芽比例，$\sigma$ 为种子的越冬存活比例。设第 $n$ 代四月尚未发芽时，一年生、二年生的种子数分别为 $s_1(n),s_2(n)$，植物数为 $p(n)$，则
+\begin{equation*}
+ p(n)=\alpha s_1(n)+\beta s_2(n).
+ \tag{2.7.1}\label{e:plant-from-seeds}
+\end{equation*}
+五月发芽后剩余的种子数，等于发芽前的数目乘以未发芽比例，故
+\begin{align*}
+ \widetilde s_1(n)&=(1-\alpha)s_1(n),
+   &\tag{2.7.2}\label{e:seeds-one-left}\\
+ \widetilde s_2(n)&=(1-\beta)s_2(n).
+   &\tag{2.7.3}\label{e:seeds-two-left}
+\end{align*}
+八月新种子数 $s_0(n)$ 为
+\begin{equation*}
+ s_0(n)=\gamma p(n).
+ \tag{2.7.4}\label{e:new-seeds}
+\end{equation*}
+见图 \ref{fig:e-annual-plants}。
+
+\ElaydiAnnualPlantsFigure
+
+第 $n$ 代新种子越冬后，在第 $n+1$ 代成为一年生种子。由式 \eqref{e:new-seeds}，
+\begin{equation*}
+ s_1(n+1)=\sigma s_0(n)=\sigma\gamma p(n).
+ \tag{2.7.5}\label{e:seed-one-next}
+\end{equation*}
+类似地，由式 \eqref{e:seeds-one-left} 与 \eqref{e:seed-one-next}，
+\begin{equation*}
+ s_2(n+1)=\sigma\widetilde s_1(n)=\sigma(1-\alpha)s_1(n)
+                    =\sigma^2\gamma(1-\alpha)p(n-1).
+ \tag{2.7.6}\label{e:seed-two-next}
+\end{equation*}
+将这两个式子代入第 $n+1$ 代的式 \eqref{e:plant-from-seeds}，再平移指标，得
+\begin{equation*}
+ p(n+2)=\alpha\gamma\sigma p(n+1)
+            +\beta\gamma\sigma^2(1-\alpha)p(n).
+ \tag{2.7.7}\label{e:annual-plant-recurrence}
+\end{equation*}
+记 $A=\alpha\gamma\sigma$，$B=\beta\gamma\sigma^2(1-\alpha)$。特征方程为
+$\lambda^2-A\lambda-B=0$，其根为
+\[
+ \lambda_1=\frac{A+\sqrt{A^2+4B}}2,\qquad
+ \lambda_2=\frac{A-\sqrt{A^2+4B}}2.
+\]
+当 $A>0$ 且 $B>0$ 时，$\lambda_1>0>\lambda_2$，且 $|\lambda_2|<\lambda_1$。对于非零的非负种群初值，主导根项的系数为正。要使种群数随 $n$ 趋于无穷，只需且必须有 $\lambda_1>1$。由于 $1-\lambda_2>0$，这个条件等价于把 $\lambda=1$ 代入特征多项式得到负值，即 $A+B>1$。所以繁殖条件是
+\begin{equation*}
+ \gamma>\frac1{\alpha\sigma+\beta\sigma^2(1-\alpha)}.
+ \tag{2.7.8}\label{e:plant-growth-threshold}
+\end{equation*}
+若 $\beta=0$，即二年生种子不发芽，植株每一代乘上 $\alpha\gamma\sigma$。对正的初始种群，条件化为
+\begin{equation*}
+ \gamma>\frac1{\alpha\sigma}.
+ \tag{2.7.9}\label{e:plant-one-year}
+\end{equation*}
+这里每株的产籽数、一年生种子的发芽比例与一次越冬存活比例的乘积必须大于 $1$。
+
+\subsection{赌徒破产问题}
+
+赌徒同对手连续进行独立的游戏。每局以概率 $q$ 赢 $1$ 美元，以概率 $1-q$ 输 $1$ 美元，其中 $0\le q\le1$。当他输光或达到目标金额 $N$ 美元时停止。设 $p(n)$ 为持有 $n$ 美元时最终破产的概率。从 $0<n<N$ 出发，下一局获胜后破产的条件概率为 $p(n+1)$，下一局失败后则为 $p(n-1)$。由全概率公式，
+\[
+ p(n)=qp(n+1)+(1-q)p(n-1).
+\]
+当 $q>0$，将 $n$ 换成 $n+1$，再除以 $q$，得
+\begin{equation*}
+ p(n+2)-\frac1q p(n+1)+\frac{1-q}{q}p(n)=0,\qquad 0\le n\le N-2,
+ \tag{2.7.10}\label{e:ruin-recurrence}
+\end{equation*}
+且边界条件为 $p(0)=1,\ p(N)=0$。原书的递推上限写为 $N$，此处按边界值问题所涉及的指标订正。$q=0$ 时，所有内部起始状态都必破产；$q=1$ 时都必达到目标。
+
+对于 $0<q<1$，特征方程 $\lambda^2-\lambda/q+(1-q)/q=0$ 的根是 $r=(1-q)/q$ 与 $1$。当 $q\ne1/2$ 时通解是 $c_1+c_2r^n$。代入两端的边界值得 $c_2=1/(1-r^N)$，$c_1=-r^N/(1-r^N)$，所以
+\begin{equation*}
+ p(n)=\frac{r^n-r^N}{1-r^N},\qquad r=\frac{1-q}{q}.
+ \tag{2.7.11}\label{e:ruin-biased}
+\end{equation*}
+公平游戏 $q=1/2$ 的特征根都是 $1$。通解为 $a_1+a_2n$，因而
+\begin{equation*}
+ p(n)=1-\frac nN=\frac{N-n}{N}.
+ \tag{2.7.12}\label{e:ruin-fair}
+\end{equation*}
+例如，开始有 $4$ 美元，每局赢的概率为 $0.3$，目标为 $10$ 美元，则
+\[
+ p(4)=\frac{(7/3)^4-(7/3)^{10}}{1-(7/3)^{10}}\approx0.994.
+\]
+又如公平游戏中，开始有 $20$ 美元，目标为 $100$ 美元，则 $p(20)=1-20/100=0.8$。若 $q\le1/2$，固定 $n$ 而令 $N\to\infty$，从两式均得到 $p(n)\to1$，即破产几乎必然发生。
+
+达到目标的概率为
+\begin{equation*}
+ \widetilde p(n)=1-p(n)=
+ \begin{cases}
+ (1-r^n)/(1-r^N),&0<q<1,\ q\ne1/2,\\[2pt]
+ n/N,&q=1/2.
+ \end{cases}
+ \tag{2.7.13}\label{e:ruin-success}
+\end{equation*}
+
+\subsection{国民收入}
+
+在这一简化模型中，第 $n$ 期的国民收入 $Y(n)$ 分为三部分：
+\begin{equation*}
+ Y(n)=C(n)+I(n)+G(n).
+ \tag{2.7.14}\label{e:income-account}
+\end{equation*}
+其中 $C(n)$ 是购买消费品的消费支出，$I(n)$ 是购买资本设备的引致私人投资，$G(n)$ 是政府支出。$n$ 通常按年计。下面采用 Samuelson [129] 等所讨论的假设。
+
+\begin{enumerate}[label=(\alph*)]
+\item 消费支出与上一年的国民收入成正比：
+ \begin{equation*}
+ C(n)=\alpha Y(n-1),
+ \tag{2.7.15}\label{e:income-consumption}
+ \end{equation*}
+ 其中 $\alpha>0$ 称为边际消费倾向。
+\item 引致私人投资与消费的增量成正比：
+ \begin{equation*}
+ I(n)=\beta[C(n)-C(n-1)],
+ \tag{2.7.16}\label{e:income-investment}
+ \end{equation*}
+ 其中 $\beta>0$ 为投资加速系数。
+\item 每年政府支出固定。选择适当的单位，可令
+ \begin{equation*}
+ G(n)=1.
+ \tag{2.7.17}\label{e:income-government}
+ \end{equation*}
+\end{enumerate}
+将三式代入式 \eqref{e:income-account}，整理得
+\begin{equation*}
+ Y(n+2)-\alpha(1+\beta)Y(n+1)+\alpha\beta Y(n)=1,\qquad n\ge0.
+ \tag{2.7.18}\label{e:income-recurrence}
+\end{equation*}
+这是例 2.38 中研究的方程。若 $\alpha\ne1$，平衡收入为 $Y^*=1/(1-\alpha)$。它渐近稳定的充要条件为
+\begin{equation*}
+ \alpha<1,\qquad 1+\alpha+2\alpha\beta>0,\qquad\alpha\beta<1.
+ \tag{2.7.19}\label{e:income-stability}
+\end{equation*}
+所有非平衡轨道关于平衡值振荡的充要条件为
+\begin{equation*}
+ \alpha<\frac{4\beta}{(1+\beta)^2}.
+ \tag{2.7.20}\label{e:income-oscillation}
+\end{equation*}
+
+例如，当 $\alpha=1/2$、$\beta=1$ 时，$Y^*=2$，等于政府支出的两倍。此时同时满足式 \eqref{e:income-stability} 和 \eqref{e:income-oscillation}，所以所有非平衡轨道均以振荡方式趋于 $2$。通解可写为
+\[
+ Y(n)=A(1/\sqrt2)^n\cos(n\pi/4-\omega)+2.
+\]
+若 $Y(0)=1, Y(1)=2$，等价地取 $A=-\sqrt2,\ \omega=-\pi/4$，从而
+\[
+ Y(n)=2-(1/\sqrt2)^{n-1}\cos((n+1)\pi/4).
+\]
+图 \ref{fig:e-income-trajectory} 给出这条轨道，图 \ref{fig:e-income-parameters} 给出参数平面上的稳定与振荡区域。
+\footnote{原图 2.7 的方程漏了 $Y(n)$ 的系数 $1/2$。原文所列的 $\omega$ 也与紧随其后的显式解不一致，此处按两个初值核定。}
+
+\ElaydiIncomeFigures
+\FloatBarrier
+
+\subsection{信息传输}
+
+设一个信号系统有 $s_1,s_2$ 两种不同的信号，例如电报的点和划。消息先编码成由这两种信号组成的序列。设传输 $s_1$、$s_2$ 分别需要正整数 $n_1,n_2$ 个时间单位，$M(n)$ 是时长恰为 $n$ 的消息数。
+
+若消息以 $s_1$ 结尾，则最后一个信号从 $n-n_1$ 时刻开始，之前有 $M(n-n_1)$ 种可能的前缀。以 $s_2$ 结尾的情形类似，见图 \ref{fig:e-message-suffix}。因此
+\[
+ M(n)=M(n-n_1)+M(n-n_2).
+\]
+\ElaydiMessageFigure
+当 $n_1\ge n_2$ 时，可写成 $n_1$ 阶方程
+\begin{equation*}
+ M(n+n_1)-M(n+n_1-n_2)-M(n)=0.
+ \tag{2.7.21}\label{e:message-order-one}
+\end{equation*}
+当 $n_1\le n_2$ 时，写成 $n_2$ 阶方程
+\begin{equation*}
+ M(n+n_2)-M(n+n_2-n_1)-M(n)=0.
+ \tag{2.7.22}\label{e:message-order-two}
+\end{equation*}
+
+特例 $n_1=1,n_2=2$ 给出 Fibonacci 递推 $M(n+2)=M(n+1)+M(n)$，见例 2.27。记 $\xi=(1+\sqrt5)/2,\ \eta=(1-\sqrt5)/2$，其通解为
+\begin{equation*}
+ M(n)=a_1\xi^n+a_2\eta^n,\qquad n\ge0.
+ \tag{2.7.23}\label{e:message-general}
+\end{equation*}
+原书取 $M(0)=0,\ M(1)=1$，从而 $a_1=1/\sqrt5,\ a_2=-1/\sqrt5$，得到
+\begin{equation*}
+ M(n)=\frac{\xi^n-\eta^n}{\sqrt5}.
+ \tag{2.7.24}\label{e:message-fibonacci}
+\end{equation*}
+\noindent\textit{译注。} 若严格按上述前缀法计数，拼接单个信号时须把空前缀计作一种，故递推的初值应为 $M(0)=1,\ M(1)=1$（或从正时长取 $M(1)=1,\ M(2)=2$）。这样得到 $F(n+1)$。原书初值得到的是移位后的 Fibonacci 数列，两种约定给出的容量相同。
+
+信息论中，信道容量定义为
+\begin{equation*}
+ C=\lim_{n\to\infty}\frac{\log_2 M(n)}n,
+ \tag{2.7.25}\label{e:channel-capacity}
+\end{equation*}
+其中 $\log_2$ 是以 $2$ 为底的对数。由式 \eqref{e:message-fibonacci}，
+\begin{equation*}
+ C=\lim_{n\to\infty}\left[
+       \frac{\log_2(1/\sqrt5)}n+\log_2\xi
+            +\frac1n\log_2\bigl(1-(\eta/\xi)^n\bigr)\right].
+ \tag{2.7.26}\label{e:capacity-computation}
+\end{equation*}
+由于 $|\eta/\xi|<1$，第一项与最后一项趋于零。因此
+\begin{equation*}
+ C=\log_2\!\left(\frac{1+\sqrt5}{2}\right)\approx0.7
+ \quad\text{比特／时间单位}.
+ \tag{2.7.27}\label{e:golden-capacity}
+\end{equation*}
+\FloatBarrier
+
+\subsection*{第 2.7 节习题}
+\addcontentsline{toc}{subsection}{第 2.7 节习题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 一年生植物模型在式 \eqref{e:annual-plant-recurrence} 中用植株数 $p(n)$ 表示。
+ \begin{enumerate}[label=(\alph*)]
+ \item 改用 $s_1(n)$ 写出模型。
+ \item 若 $\alpha=\beta=0.01,\ \sigma=1$，$\gamma$ 多大才能保证种群增长？
+ \end{enumerate}
+\item 对一年生植物模型，现将种子产生的时刻定义为一代的起点，见图 \ref{fig:e-plants-seed-clock}。写出关于 $p(n)$ 的递推式，并给出发生繁殖时 $\gamma$ 的条件。
+\ElaydiSeedClockFigure
+\item 一粒播下的种子在第一年末长出一朵花，花结一粒种子。从第二年末起，以后每年末这株植物长出一朵花，结两粒种子。种子一经成熟立即播种。
+ \begin{enumerate}[label=(\alph*)]
+ \item 写出描述第 $n$ 年末花数 $F(n)$ 的差分方程。
+ \item 求第 $3,4,5$ 年末的花数。
+ \end{enumerate}
+\item 每局赢的概率为 $0.49$。初始有 $50$ 美元，有 $100$ 美元时停止。分别在每局下注 $1$、$10$、$50$ 美元的情形下，求输光的概率。
+\item John 有 $m$ 枚筹码，Robert 有 $N-m$ 枚。每局赌一枚筹码，John 获胜的概率为 $p$。设 $G(m)$ 为两人中一人破产前所进行的局数的期望。
+ \begin{enumerate}[label=(\alph*)]
+ \item 证明
+ \begin{equation*}
+ G(m)=1+pG(m+1)+(1-p)G(m-1),\qquad 1\le m\le N-1.
+ \tag{2.7.28}\label{e:mean-ruin-time}
+ \end{equation*}
+ \footnote{原印的齐次方程漏计了下一局本身。依据对下一局胜负作条件分解，右端应包含常数 $1$。}
+ \item 求 $G(0),G(N)$。
+ \item 结合边界条件求解式 \eqref{e:mean-ruin-time}。
+ \end{enumerate}
+\item 一个游戏中，每局赢 $2$ 美元、赢 $1$ 美元和输 $1$ 美元的概率分别为 $0.1,0.3,0.6$。当钱输光或达到至少 $N$ 美元时停止。写出描述初始有 $n$ 美元时最终破产概率的三阶差分方程并求解。
+\item 轮盘有 $37$ 格，其中红色、黑色各 $18$ 格，绿色 $1$ 格。Becky 押红或黑，若押中则净赢所下注的金额，否则输掉赌注。庄家有一百万美元，Becky 有 $5000$ 美元，每次下注 $100$ 美元。求她使庄家破产的概率。
+\item 在式 \eqref{e:income-account} 中，设 $G(n)=\gamma Y(n-2)$，$0<\gamma<1$。导出关于 $Y(n)$ 的方程，求解的稳定与振荡条件。
+\item 分别在 $\alpha=4\beta/(1+\beta)^2$ 和 $\alpha>4\beta/(1+\beta)^2$ 时，判定式 \eqref{e:income-recurrence} 的解的稳定性与振荡行为。
+\item 修改国民收入模型，令政府支出每期增加 $5\%$，即 $G(n)=(1.05)^n$。
+ \begin{enumerate}[label=(\alph*)]
+ \item 写出相应的二阶差分方程。
+ \item 考察是否存在常数平衡值。
+ \item 若 $\alpha=0.5,\ \beta=1$，求通解。
+ \end{enumerate}
+\item 在国民收入模型中作以下假设：$Y(n)=C(n)+I(n)$，无政府支出；$C(n)=a_1Y(n-1)+a_2Y(n-2)+K$，其中 $a_1,a_2,K$ 为常数；$I(n+1)=I(n)+h$，其中 $h>0$ 为常数。
+ \begin{enumerate}[label=(\alph*)]
+ \item 写出关于 $Y(n)$ 的三阶差分方程。
+ \item 若 $a_1=1/2,\ a_2=1/4$，求通解。
+ \item 在（b）的参数下，证明存在 $\alpha,\beta$，使 $Y(n)-(\alpha+\beta n)\to0$。
+ \end{enumerate}
+\item （库存分析）设第 $n$ 期生产供出售及入库的消费品数量分别为 $S(n),T(n)$。另有固定的非引致净投资 $V_0$，故总收入为 $Y(n)=T(n)+S(n)+V_0$。
+ \begin{enumerate}[label=(\alph*)]
+ \item 假定 $S(n)=\beta Y(n-1)$，$T(n)=\beta Y(n-1)-\beta Y(n-2)$，导出关于 $Y(n)$ 的递推。
+ \item 求使解趋于平衡的条件，以及使解振荡的条件。
+ \item 解释（b）的结果。
+ \end{enumerate}
+\item 令 $I(n)$ 表示第 $n$ 期末的库存。
+ \begin{enumerate}[label=(\alph*)]
+ \item 证明 $I(n)=I(n-1)+S(n)+T(n)-\beta Y(n)$，记号见第 12 题。
+ \item 若 $S(n)=0$（被动库存调整），证明 $I(n)-I(n-1)=(1-\beta)Y(n)-V_0$。
+ \item 原书在 $S(n)=0$ 的情形下要求证明 $I(n+2)-(\beta+1)I(n+1)+\beta I(n)=0$。由（b）说明当 $\beta\ne1$ 时为使这一结论成立，$Y(n)$ 应满足什么递推。
+ \footnote{仅有 $S(n)=0$ 不足以推出（c）。由（b）可看出，对 $\beta\ne1$ 还需有 $Y(n+2)-\beta Y(n+1)=V_0$。}
+ \item 若 $\beta\ne1$，且 $(E-\beta)I(n)=c$，证明
+ $I(n)=[I(0)-c/(1-\beta)]\beta^n+c/(1-\beta)$。
+ \end{enumerate}
+\item 在式 \eqref{e:message-order-one} 中取 $n_1=n_2=2$。以 $M(2)=M(3)=2$ 求解递推，并求信道容量。按题设给定初值计算。
+\item 在式 \eqref{e:message-order-one} 中取 $n_1=n_2=1$，求解递推并求信道容量。
+\item （求解二阶微分方程的 Euler 法）记 $x(n)=x(t_0+nh)$，其中 $h$ 为步长。第 1.4.1 节介绍了用 $[x(n+1)-x(n)]/h$ 近似一阶导数。
+ \begin{enumerate}[label=(\alph*)]
+ \item 证明二阶导数可用 $[x(n+2)-2x(n+1)+x(n)]/h^2$ 近似。
+ \item 写出 $x''(t)=f(x(t),x'(t))$ 的相应差分方程。
+ \end{enumerate}
+\item 用第 16 题的 Euler 法离散 $x''(t)-4x(t)=0$，其中 $x(0)=0,\ x'(0)=1$。分别求解微分方程与差分方程，比较结果。
+\item （中点法）中点法用 $[x(n+1)-x(n-1)]/(2h)$ 近似 $x'(t_0+nh)$，其中 $h$ 为步长。
+ \footnote{原印分母为 $h$，相邻两个采样点 $t_0+(n-1)h$ 与 $t_0+(n+1)h$ 的间距为 $2h$。}
+ \begin{enumerate}[label=(\alph*)]
+ \item 用此法写出 $x'(t)=g(t,x(t))$ 的差分方程。
+ \item 用此法离散 $x'(t)=0.7x(t)^2+0.7$，$x(0)=1$，$t\in[0,1]$，并解所得递推。说明如何另取一个起始值及如何处理精确解的存在区间。
+ \item 与第 1.4.1 节的结果比较，判断 Euler 法和中点法何者更准确。
+ \end{enumerate}
+\end{enumerate}
+\FloatBarrier
+% ===== END chapters/02-applications.tex =====

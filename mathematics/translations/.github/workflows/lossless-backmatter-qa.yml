@@ -1,0 +1,28 @@
+name: Verify reversible book backmatter bundles
+on:
+  pull_request:
+    paths:
+      - 'books/math-made-visual-cn/**'
+      - '.github/workflows/lossless-backmatter-qa.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'books/math-made-visual-cn/**'
+      - '.github/workflows/lossless-backmatter-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  provenance-and-structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Math Made Visual original Git blob byte hashes
+        run: python3 books/math-made-visual-cn/qa_backmatter_archive.py
+      - name: Verify Math Made Visual bibliography, index, questions and terminology
+        run: |
+          python3 books/math-made-visual-cn/validate_source_and_figures_archive.py --verify-only
+          python3 books/math-made-visual-cn/validate_source_and_figures_archive.py validate_bibliography_index.py
+          python3 books/math-made-visual-cn/validate_source_and_figures_archive.py validate_final_book.py
+          python3 books/math-made-visual-cn/validate_strict_final_crosscheck.py
+          python3 books/math-made-visual-cn/validate_source_and_figures_archive.py validate_terminology.py

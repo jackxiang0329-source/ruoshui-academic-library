@@ -1,0 +1,559 @@
+% --- 原分节：ch06-1.tex ---
+\chapter{逆否命题}
+
+1966 年，认知心理学家彼得·沃森（Peter Wason）设计了一道如今十分著名的逻辑谜题。下面是一种与它等价的表述：
+
+\begin{quote}
+桌面上摆着四张卡片。每张卡片的一面是数字，另一面是字母；你目前只看得见其中一面。为了判断下面的陈述是真还是假，\textbf{必须翻开哪几张卡片}？
+
+\emph{如果一张卡片的一面是偶数，那么另一面就是字母 H。}
+\end{quote}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.9]
+\foreach \x/\lab in {0/3,2.15/8,4.30/T,6.45/H}{
+  \draw[elegantdeep,semithick,fill=white]
+    (\x,0) rectangle ++(1.43,2.05);
+  \node[font=\LARGE] at (\x+.715,1.025) {\lab};
+}
+\end{tikzpicture}
+\caption{沃森选择任务（据英文原著 PDF 第 201 页重绘）：卡片可见的一面依次为 $3$、$8$、T、H。}
+\end{figure}
+
+先独立思考。不要因为下面马上有解释就跳过！原作者指出，沃森当年的实验中，正确回答这一任务的人不足 $10\%$。
+
+暂时不公布答案。我们换一个更贴近日常经验的情境：四个人各拿着一种不同的饮料；你需要判断这条规定是否被遵守：
+
+\begin{quote}
+\emph{如果一个人正在喝酒，那么这个人的年龄超过 21 岁。}
+\end{quote}
+
+何时会违反规定？\textbf{只有}当某人\emph{不超过 21 岁}而且\emph{正在喝酒}时，规定才被违反。\footnote{\textbf{源文精确性：}原题条件是英文“over 21”（严格大于 $21$），其否定必须是“at most 21”（小于或等于 $21$）；原作者在相邻文字又使用“under 21”（严格小于 $21$），漏掉恰好 $21$ 岁的边界。中文按形式逻辑的准确否定统一写成“不超过 21 岁”，不将原文的边界不一致带入证明。}如果只知道一半信息，就必须检查如下两类人：
+
+\begin{itemize}
+\item 如果已知这个人不超过 $21$ 岁，那么要查看他喝的是不是酒。
+\item 如果已知这个人正在喝酒，那么要查看他的年龄是否超过 $21$ 岁。
+\end{itemize}
+
+现在同样摆出四张卡片，只不过卡片两面的内容分别为年龄和饮料：
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.9]
+\foreach \x/\lab in {0/25,2.15/16,4.30/Pepsi,6.45/Beer}{
+  \draw[elegantdeep,semithick,fill=white]
+    (\x,0) rectangle ++(1.43,2.05);
+  \node[font=\large] at (\x+.715,1.025) {\lab};
+}
+\end{tikzpicture}
+\caption{年龄与饮料任务（据英文原著 PDF 第 202 页重绘）：应翻开“16”和“Beer”两张卡片。}
+\end{figure}
+
+你必须翻开“16”和“Beer”，对不对？因为只有两种可能导致规则失效：喝酒者不到规定年龄，或未达到年龄要求的人正在喝酒。注意，我们为了检验
+\[
+\text{饮酒}\Longrightarrow\text{超过 21 岁},
+\]
+检查的是“饮酒”卡和“\textbf{未}超过 21 岁”卡。这是否给出了沃森原谜题的答案？
+
+这也说明下面两句在逻辑上\textbf{等价}：
+\begin{enumerate}
+\item 如果某人正在喝酒，那么其年龄超过 $21$ 岁。
+\item 如果某人的年龄没有超过 $21$ 岁，那么此人没有喝酒。
+\end{enumerate}
+第二句是第一句的\textbf{逆否命题}。
+
+原著仍然没有直接揭晓第一道卡片题的答案，而是让读者自己推想；如果你最初想翻“8”和“H”，那就是最常见的错误。实际上，为判断原陈述是否被违反，应翻开“8”和“T”：前者可能在背面不是 H，后者可能在背面是偶数。并不需要翻“3”或“H”。\footnote{译文在这里明确补出谜题答案，方便独立核验；原作者故意留给读者思考，并附注可自行查找沃森选择任务。}
+
+第五章已经证明：
+\begin{quote}
+\textbf{定理~\ref{thm:contrapositive}（回顾）。} 一个蕴涵与其逆否命题逻辑等价，即
+\[
+(P\Rightarrow Q)\Leftrightarrow(\neg Q\Rightarrow\neg P).
+\]
+\end{quote}
+逻辑等价意味着：两式的真值永远相同。第五章通过比较真值表建立了这条结论。本章将把它用于真正的数学证明。
+
+\section{求命题的逆否命题}
+
+下面先看几个例子。
+
+\begin{example}\label{ex:contrapositive-list}
+下列每一对命题中，第二句都是第一句的逆否命题。
+\begin{enumerate}
+\item 原命题：若 $n=6$，则 $n$ 是偶数。
+
+逆否命题：若 $n$ 不是偶数，则 $n\ne6$。
+
+\item 原命题：如果我刚把水泼在你身上，那么你已经湿了。
+
+逆否命题：如果你没有湿，那么我刚才没有把水泼在你身上。
+
+\item 原命题：若沙奎尔·奥尼尔（Shaq）是其球队身高最高的球员，那么他将担任中锋。
+
+逆否命题：如果沙克没有打中锋，那么他就不是队里最高的球员。
+
+\item 原命题：如果你很开心、又知道自己很开心，那么你就会拍手。
+
+逆否命题：如果你没有拍手，那么你要么不开心，要么不知道自己开心。
+
+\item 原命题：若 $p\mid ab$，则 $p\mid a$ 或 $p\mid b$。
+
+逆否命题：若 $p\nmid a$ 且 $p\nmid b$，则 $p\nmid ab$。
+\end{enumerate}
+\end{example}
+
+这五组的逻辑形式都正确，但\textbf{逆否命题不一定本身为真}。它与原命题同真同假。例如，若沙克依然是球队\textbf{最高的球员}，却\textbf{没有担任中锋}，则前提为真而结论为假，第 (3) 组的原命题与逆否命题才\textbf{同时为假}。\footnote{\textbf{原著真值错误（PDF 第 203 页）：}作者举出的情形是“球队签下更高的球员，但沙克仍打中锋”，却把原命题与逆否命题判为假。事实上这时 $P=\mathrm F,Q=\mathrm T$，所以 $P\Rightarrow Q$ 与 $\neg Q\Rightarrow\neg P$ 均为\emph{真}。要令二者均假，必须取 $P=\mathrm T,Q=\mathrm F$，即沙克最高却未打中锋；译文据真值表修复叙述。}
+
+再看一对同样可能为假的条件命题：
+
+\begin{quote}
+原命题：如果 $3\mid n$，那么 $6\mid n$。
+
+逆否命题：如果 $6\nmid n$，那么 $3\nmid n$。
+\end{quote}
+取 $n=9$ 即可同时推翻两句：$3\mid9$ 而 $6\nmid9$。逆否法不是一种把假话变成真话的魔法，它只是将两个\emph{逻辑等价}的条件句相互转换。
+
+对逆否命题再次取逆否，得到
+\[
+\neg\neg P\Rightarrow\neg\neg Q,
+\]
+由于双重否定恢复原命题，所以它又是 $P\Rightarrow Q$。从代数意义上说，“取逆否”操作连续做两次，便回到起点。
+
+\section{利用逆否命题进行证明}
+
+随着技巧越来越多，你会发现同一命题往往有多种证明方法。有的结果可直接证明，也可用逆否法证明。能从不同角度证明同一事实是好事：理解一个证明有助于理解命题，理解第二种证明往往能进一步加深认识。\footnote{作者开玩笑说：若掌握 $k$ 种证明总能更好地理解结论，那么再学第 $k+1$ 种证明也会更进一步；这样运用归纳法，就永远不必停止学习新证明了。}
+
+\textbf{逆否证明法}（proof by contraposition）的基本结构如下：
+\[
+\begin{gathered}
+\text{目标：证明 }P\Rightarrow Q,\\
+\boxed{\text{假设 }\neg Q}
+\ \Longrightarrow\
+\boxed{\text{应用定义、代数与已有结论}}
+\ \Longrightarrow\
+\boxed{\neg P},\\
+\text{由逆否命题等价性得 }P\Rightarrow Q.
+\end{gathered}
+\]
+特别要注意：最后一句不可遗漏。你实际证明的是另一个条件命题 $\neg Q\Rightarrow\neg P$；最后必须说明它\emph{为何}保证原命题成立。下面从第二章命题 2.6 的逆命题开始练习。
+
+% --- 原分节：ch06-2.tex ---
+\begin{proposition}\label{prop:ch06-square-odd}
+设 $n\in\mathbb N$。若 $n^2$ 是奇数，则 $n$ 是奇数。
+\end{proposition}
+
+\proofidea 如果直接证明，就要从 $n^2=2a+1$ 出发（$a\in\mathbb Z$），设法把 $n$ 写成 $2b+1$ 的形式。但这条路线并不明显。原命题的逆否命题却是：
+
+\begin{quote}
+若 $n$ \textbf{不是}奇数，则 $n^2$ \textbf{不是}奇数。
+\end{quote}
+
+由于 $n$ 是自然数，“不是奇数”就意味着“是偶数”，所以这等价于：
+
+\begin{quote}
+若 $n$ 是偶数，则 $n^2$ 是偶数。
+\end{quote}
+
+这正是第二章已经练习过的直接证明类型。取逆否命题，把难以入手的方向换成了熟悉的计算。
+
+\begin{proof}
+任取 $n\in\mathbb N$，使用逆否证明法。
+
+假设 $n$ 不是奇数。由于 $n$ 是整数，且整数不是奇数就是偶数（事实~\ref{fact:integer}），所以 $n$ 为偶数。依照定义~\ref{def:parity}，存在 $a\in\mathbb Z$ 使
+\[
+n=2a.
+\]
+因此
+\[
+n^2=(2a)^2=4a^2=2(2a^2).
+\]
+由于 $2a^2$ 是整数，$n^2$ 为偶数，因而不是奇数。
+
+我们已经证明“若 $n$ 不是奇数，则 $n^2$ 不是奇数”。\textbf{由逆否命题等价性}，得到：若 $n^2$ 是奇数，则 $n$ 是奇数。
+\end{proof}
+
+\noindent\textbf{定义域说明。} 英文原著 PDF 第 205 页的命题 6.2 已正确写出“若 $n^2$ 是奇数，则 $n$ 是奇数”，证明末句同样正确，译稿保持这一方向。还必须保持 $n$ 为整数的前提；例如实数 $\pi$ 不是奇数，却也不是偶数。\footnote{当奇偶性定义为“是某个整数的 $2k$ 或 $2k+1$”时，对非整数而言，“不是奇数”不能推出“是偶数”。这是原著特别提醒的定义域条件。}
+
+学习证明方法时经常有人问：“怎样知道该选直接证明还是逆否证明？”归纳法有时比较容易辨认，因为问题明显讨论对所有 $n$ 成立的性质；而直接证明与逆否证明的取舍，则需要根据命题形式、已有定义和推理路线来判断。
+
+前一个例子使用逆否法很顺手，是因为“先知道 $n$ 的奇偶性，再推知 $n^2$ 的奇偶性”比反过来容易。下面的等价命题将拆成两部分：一个方向直接证明，另一个方向用逆否法。当然，后者也可以直接证明，作者会再给出另一种方法。
+
+\begin{proposition}\label{prop:ch06-odd-equivalence}
+设 $n\in\mathbb N$。那么
+\[
+n\text{ 是奇数}\quad\Longleftrightarrow\quad 3n+5\text{ 是偶数}.
+\]
+\end{proposition}
+
+\sketch 证明“当且仅当”时，必须完成两个方向：
+\begin{enumerate}
+\item 若 $n$ 是奇数，则 $3n+5$ 是偶数；
+\item 若 $3n+5$ 是偶数，则 $n$ 是奇数。
+\end{enumerate}
+第一部分沿用奇数定义进行直接运算。第二部分若取逆否，就变成“若 $n$ 是偶数，则 $3n+5$ 是奇数”，仍然是标准的奇偶性计算。
+
+\begin{proof}
+分两个方向证明。
+
+\textbf{第一部分：} 假设 $n$ 是奇数。则存在整数 $a$ 使 $n=2a+1$。于是
+\[
+3n+5=3(2a+1)+5=6a+8=2(3a+4).
+\]
+由于 $3a+4\in\mathbb Z$，故 $3n+5$ 是偶数。
+
+\textbf{第二部分：} 要证明“若 $3n+5$ 是偶数，则 $n$ 是奇数”，使用逆否命题。假设 $n$ 不是奇数，即 $n$ 是偶数，于是 $n=2a$，其中 $a\in\mathbb Z$。因此
+\[
+3n+5=3(2a)+5=6a+4+1=2(3a+2)+1.
+\]
+由于 $3a+2$ 是整数，$3n+5$ 是奇数，因而不是偶数。
+
+我们证明了“若 $n$ 不是奇数，则 $3n+5$ 不是偶数”。\textbf{由逆否命题等价性}，可知“若 $3n+5$ 是偶数，则 $n$ 是奇数”。
+
+两个方向都成立，所以
+\[
+n\text{ 为奇数}\quad\Longleftrightarrow\quad3n+5\text{ 为偶数}.
+\]
+\end{proof}
+
+\noindent\textbf{第二部分的另一种直接证明。} 假设 $3n+5$ 是偶数，则存在整数 $a$ 使
+\[
+3n+5=2a.
+\]
+我们希望把 $n$ 直接改写为“偶数乘二再加一”。关键是将 $3n$ 分拆为 $n+2n$：
+\[
+\begin{aligned}
+3n&=2a-5,\\
+n&=2a-2n-5\\
+ &=2a-2n-6+1\\
+ &=2(a-n-3)+1.
+\end{aligned}
+\]
+因 $a-n-3$ 是整数，故 $n$ 是奇数。
+
+这个第二种证明说明：\textbf{逆否法不是唯一选择}。如果想到合适的代数变形，直接证明也可能很简洁。重要的是掌握不同技巧，并在具体问题中寻找清楚、可靠的证明路线。
+
+下面回顾第二章的欧几里得引理~\ref{lem:euclid}：若素数 $p\mid ab$，则 $p\mid a$ 或 $p\mid b$。我们现在证明一个相关的“不整除”结果。
+
+\begin{proposition}\label{prop:ch06-prime-nondivisibility}
+设 $a,b\in\mathbb Z$，$p$ 为素数。若
+\[
+p\nmid ab,
+\]
+则
+\[
+p\nmid a\quad\text{且}\quad p\nmid b.
+\]
+\end{proposition}
+
+\proofidea 它看上去似乎是欧几里得引理的逆否命题，但实际上\textbf{不是}。把欧几里得引理写成 $P\Rightarrow Q$，其中
+\[
+P:\ p\mid ab,\qquad
+Q:\ (p\mid a)\lor(p\mid b).
+\]
+本命题形式却是 $\neg P\Rightarrow\neg Q$，这是\textbf{否命题}，而不是逆否命题 $\neg Q\Rightarrow\neg P$。我们不能仅仅引用欧几里得引理的逆否命题了事。
+
+尽管如此，我们仍能对本命题本身使用逆否法。其逆否命题是：
+
+\begin{quote}
+若“$p\nmid a$ 且 $p\nmid b$”不成立，则“$p\nmid ab$”不成立。
+\end{quote}
+根据逻辑德摩根律~\ref{thm:logic-demorgan}，前提等价于
+\[
+(p\mid a)\lor(p\mid b).
+\]
+所以只需证明：如果 $p$ 整除 $a$ 或整除 $b$，那么 $p$ 整除 $ab$。
+
+\begin{proof}
+采用逆否证明法。假设“$p\nmid a$ 且 $p\nmid b$”不成立。由逻辑德摩根律，有 $p\mid a$ 或 $p\mid b$，分情况讨论。
+
+\textbf{情形一：} $p\mid a$。那么 $a=pk$（$k\in\mathbb Z$），故
+\[
+ab=(pk)b=p(kb).
+\]
+由于 $kb\in\mathbb Z$，可知 $p\mid ab$。
+
+\textbf{情形二：} $p\mid b$。那么 $b=p\ell$（$\ell\in\mathbb Z$），故
+\[
+ab=a(p\ell)=p(a\ell).
+\]
+由于 $a\ell\in\mathbb Z$，同样可知 $p\mid ab$。
+
+无论哪种情形都得到 $p\mid ab$。因此我们已证明
+\[
+(p\mid a)\lor(p\mid b)\ \Longrightarrow\ p\mid ab,
+\]
+这正是原命题的逆否命题。由逆否命题等价性，得到
+\[
+p\nmid ab\ \Longrightarrow\ (p\nmid a)\land(p\nmid b).
+\]
+\end{proof}
+
+\noindent\textbf{原稿公式修正。} 原著情形二把
+\[
+ab=a(p\ell)
+\]
+错误地改写为 $b(a\ell)$；正确应为 $p(a\ell)$。译文已据乘法运算修正，此处应以正确的乘法表达式为准。
+
+\subsection*{“不失一般性”}
+
+上述两个情形几乎一模一样：一个是 $p\mid a$，另一个是 $p\mid b$，只需交换变量 $a,b$。既然它们在数学上完全对称，就没有必要把相同的计算写两遍。
+
+数学家因此经常使用一句话：\textbf{不失一般性}（without loss of generality，简称 WLOG）。例如可以写作：
+
+\begin{quote}
+假设 $p\mid a$ 或 $p\mid b$。\textbf{不失一般性，设 $p\mid a$。}
+于是 $a=pk$，故 $ab=p(kb)$。这表明 $p\mid ab$。由逆否法，原命题成立。
+\end{quote}
+
+另一种情况 $p\mid b$ 只不过是对同一推理交换了两个变量的名称。因此省略它\emph{并未失去任何实质性情形}。
+
+原作者幽默地说，数学界的“长老们”一致同意使用“不失一般性”，这样能节约纸张、保护树木，也让数学家更早下班陪伴家人。这只是故事式的玩笑；真正的数学依据是\textbf{变量互换的对称性}。若两个情形具有不同条件或结构，则不能滥用“不失一般性”。
+
+\subsection*{对证明保持审慎}
+
+随着证明变得复杂，写作者越需要谨慎。作家琼·狄迪恩曾说，写作不仅帮助人表达自己认为真实的事情，还会帮助人\emph{发现}自己认为真实的事情。但这种探索也有风险：我们可能在没有注意到盲点的情况下，渐渐说服自己相信错误的东西。
+
+证明写作尤其需要自我审查。作者鼓励读者在写下初稿时主动质疑自己的直觉、逐个测试关键步骤，把复杂问题分解得尽可能简单。如果能找到一位友善而严格的同伴来审阅自己的证明，就更好。写证明时，应当成为自己温和但坚定的批评者。
+
+% --- 原分节：ch06-3.tex ---
+\section{补充例题}
+
+面对新问题时，很难事先知道哪一种方法最合适。多练习可以提高判断力，不过即使经验丰富，也经常需要试过好几种思路以后才能找到有效的证明。下面的命题提供一个小提示：\textbf{如果前提和结论中出现许多“不”或“不成立”，不妨试着写出逆否命题}，也许会大幅简化。
+
+\begin{proposition}\label{prop:ch06-thirty-six}
+设 $a,b,n\in\mathbb N$。若
+\[
+36a\not\equiv36b\pmod n,
+\]
+则
+\[
+n\nmid36.
+\]
+\end{proposition}
+
+\proofidea 逆否命题会把“$n\nmid36$”转换成“$n\mid36$”，也把“$36a\not\equiv36b$”转换成“$36a\equiv36b$”。两边都变成了熟悉的整除和同余问题。
+
+按定义，$n\mid36$ 意味着存在整数 $k$ 使
+\[
+36=nk.
+\]
+目标 $36a\equiv36b\pmod n$ 等价于
+\[
+n\mid(36a-36b),
+\]
+也就是要把 $36a-36b$ 写成 $n$ 的整数倍。
+
+\begin{proof}
+使用逆否证明法。设 $a,b,n\in\mathbb N$ 且 $n\mid36$。根据整除定义~\ref{def:divides}，存在整数 $k$ 使
+\[
+36=nk.
+\]
+因此
+\[
+\begin{aligned}
+36a-36b
+&=nka-nkb\\
+&=n(ka-kb).
+\end{aligned}
+\]
+由于 $k,a,b$ 均为整数，所以 $ka-kb$ 也是整数。这就证明了
+\[
+n\mid(36a-36b),
+\]
+从而由同余定义~\ref{def:congruence} 得
+\[
+36a\equiv36b\pmod n.
+\]
+我们证明了“若 $n\mid36$，则 $36a\equiv36b\pmod n$”。由逆否命题等价性，原命题成立。
+\end{proof}
+
+这个结果中出现的 $36a$ 是\textbf{乘积} $36\cdot a$，并非指数 $36^a$。在核对原书时尤其要注意书写位置和数学字体，不能根据文字提取结果擅自改变运算类型。
+
+下一例还会使用中学所学的一元二次方程求根公式。首先陈述一个引理，其中两部分都曾作为前面章节的练习题出现。
+
+\begin{lemma}\label{lem:ch06-parity}
+以下两条结论成立。
+\begin{enumerate}[label=(\roman*)]
+\item 若 $m\in\mathbb Z$，则 $m^2+m$ 是偶数。
+\item 若 $a\in\mathbb Z$ 且 $a^2$ 是偶数，则 $a$ 是偶数。
+\end{enumerate}
+\end{lemma}
+
+\noindent\textbf{引理的证明留作习题。} 第 (i) 条可将 $m$ 分为偶数和奇数：若 $m$ 偶，则 $m^2+m$ 是两个偶数之和；若 $m$ 奇，则 $m^2+m$ 是两个奇数之和。两种情形下都是偶数。
+
+第 (ii) 条可以用逆否法：若 $a$ 不是偶数，则它是奇数，于是 $a^2$ 是奇数，故不可能是偶数。第二章还可以直接引用命题~\ref{prop:odd-square}。\footnote{原稿这里将第 (i) 条的来源标为一处未填写题号的习题；可对应第二章习题 2.5(a)。第 (ii) 条却指向习题 6.7(a)，实际该小题讨论 $m^2(n^2+5)$，并非本引理；对应的是习题 6.5(a)。因此此处采用本引理所对应的准确陈述。}
+
+\begin{proposition}\label{prop:ch06-no-integer-root}
+若 $a$ 是奇整数，则一元二次方程
+\[
+x^2+x-a^2=0
+\]
+没有整数解。
+\end{proposition}
+
+\proofidea 这里的结论是“\textbf{不存在}整数解”，取逆否后就转成“\textbf{若存在}整数解，则 $a$ 不是奇数”。存在整数解可以用具体整数 $m$ 来表示：
+\[
+m^2+m-a^2=0.
+\]
+由引理~\ref{lem:ch06-parity}(i)，左边前两项的和 $m^2+m$ 必为偶数，于是 $a^2$ 为偶数，再用引理第 (ii) 条得到 $a$ 为偶数。这样便找到证明路径。
+
+原作者还从求根公式开始探索这个结论：
+\[
+\begin{aligned}
+m&=\frac{-1\pm\sqrt{\,1^2-4(1)(-a^2)\,}}{2}\\
+&=\frac{-1\pm\sqrt{1+4a^2}}2.
+\end{aligned}
+\]
+移项后有 $2m+1=\pm\sqrt{1+4a^2}$；平方并化简，仍然得到 $m^2+m=a^2$。实际上，这一步也可直接从方程本身得出。因此，正式证明无需依赖求根公式。\footnote{原著在这段探索中先使用求根公式，再把等式化回方程的原始形式，并在脚注里开玩笑说：你的中学老师有没有让你把求根公式唱出来？}
+
+\begin{proof}
+使用逆否证明法。假设存在整数 $m$ 使
+\[
+m^2+m-a^2=0.
+\]
+整理可得
+\[
+a^2=m^2+m.
+\]
+由引理~\ref{lem:ch06-parity}(i)，$m^2+m$ 为偶数，所以 $a^2$ 也是偶数。再由引理~\ref{lem:ch06-parity}(ii)，$a$ 必为偶数，从而\textbf{不是}奇整数。
+
+因此我们已经证明：
+\[
+\text{存在整数解}\Longrightarrow\text{$a$ 不是奇整数}.
+\]
+由逆否命题等价性，得到：若 $a$ 是奇整数，则 $x^2+x-a^2=0$ 没有整数解。
+\end{proof}
+
+下一章将介绍另一种常用证明技巧——\textbf{反证法}。这道命题也可以用反证法给出简洁证明。
+
+% --- 原分节：ch06-tips.tex ---
+\section*{第六章：学习建议}
+\addcontentsline{toc}{section}{第六章：学习建议}
+
+\begin{itemize}
+\item \textbf{定理的陈述方式有一定选择空间。} 我们知道
+\[
+P\Rightarrow Q
+\quad\Longleftrightarrow\quad
+\neg Q\Rightarrow\neg P.
+\]
+因此数学家发现一条结果以后，可以决定用哪一个方向作为定理的正文。如果写成 $P\Rightarrow Q$，却采用逆否命题的方式证明，那么为什么不干脆把定理写成 $\neg Q\Rightarrow\neg P$，让整个证明看起来像直接证明呢？有时这只是作者事先在幕后作出的写作选择。
+
+\item \textbf{证明“当且仅当”时可以混合使用不同技巧。} 命题~\ref{prop:ch06-odd-equivalence} 展示了这一点。为了证明 $P\Leftrightarrow Q$，我们分别证明 $P\Rightarrow Q$ 和 $Q\Rightarrow P$。其中一个方向可能适合直接证明，另一个方向适合逆否法。这是值得记住的实用技巧。
+
+\item \textbf{阅读数学书时，要特别留意有专门名称的结果。} 一个定理通常因为经常用到、内容深刻或者具有重要历史地位，才获得专门名称。这类结论很可能出现在作业、考试、之后的课程和研究中。多数定理按最先证明它们的人命名，或者按“欧拉已经证明以后又有谁证明”来命名。作者还借此提到\textbf{斯蒂格勒定律}以及数学史上欧洲中心的归属问题。
+
+有些定理名称直接描述内容，例如轨道—稳定子定理；另有一些名称非常有趣，原作者列出了下列真实存在的定理名称，并表示在 2021 年初，读者都可以在维基百科查到对应条目：
+
+\begin{center}
+\begin{tabular}{p{.46\linewidth}p{.46\linewidth}}
+火腿三明治定理（Ham Sandwich Theorem）&
+蝴蝶定理（Butterfly Theorem）\\[3pt]
+丑小鸭定理（Ugly Duckling Theorem）&
+边缘楔形定理（Edge-of-the-Wedge Theorem）\\[3pt]
+没有免费午餐定理（No Free Lunch Theorem）&
+毛球定理（Hairy Ball Theorem）\\[3pt]
+鸡块定理（Chicken McNugget Theorem）&
+包络定理（Envelope Theorem）\\[3pt]
+美术馆定理（Art Gallery Theorem）&
+无限猴子定理（Infinite Monkey Theorem）\\[3pt]
+BEST 定理（BEST Theorem）&
+披萨定理（Pizza Theorem）\\[3pt]
+英国国旗定理（British Flag Theorem）&
+大卫之星定理（Star of David Theorem）
+\end{tabular}
+\end{center}
+
+这些名字确实都值得好奇，但在本章并不需要掌握其具体陈述。\footnote{原作者补充了几条幽默脚注：提到“毛球定理”时，他说“这个笑话显然易见，留给读者作习题”；谈到“无限猴子定理”时，他建议阅读百科页面的“真正的猴子”一节，并提及一家也叫 Infinite Monkey Theorem 的葡萄酒庄。}
+
+\item \textbf{练习困难的证明是一项重要能力训练。} 作者认为，长期面对自己不熟悉的想法、努力拆解难题，有助于形成毅力和心智韧性。高中生常问“这些数学将来在现实生活中有什么用”，这个问题有很多答案；其中一个是，学习证明会训练在现实生活中同样重要的耐心、韧性与处理陌生问题的能力。正如第一章学习建议所说，老师没有办法把“数学城堡”直接下载进学生的大脑；理解深刻的思想总需要自己的努力。\footnote{原书接着开玩笑说：“不过埃隆·马斯克似乎正在尝试这件事。”这是作者当年的幽默评论，并非技术或医学事实。}
+\end{itemize}
+
+% --- 原分节：ch06-exercises.tex ---
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{qexercise}
+请用自己的话解释\textbf{逆否命题}、\textbf{逆命题}和\textbf{反例}之间的区别。
+\end{qexercise}
+
+\begin{qexercise}
+自己构造四个“如果……那么……”的条件命题，并分别写出它们的逆否命题。其中两个例子来自现实生活，另两个例子来自数学。
+\end{qexercise}
+
+\begin{qexercise}
+\begin{enumerate}[label=(\alph*)]
+\item 写出“若 $n^2-4n+7$ 是偶数，则 $n$ 是奇数”的逆否命题。
+\item 设 $n\in\mathbb Z$。证明：若 $n^2-4n+7$ 是偶数，则 $n$ 是奇数。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+\begin{enumerate}[label=(\alph*)]
+\item 写出“若 $mn$ 是奇数，则 $m$ 和 $n$ 都是奇数”的逆否命题。
+\item 设 $m,n\in\mathbb Z$。证明：若 $mn$ 是奇数，则 $m$ 和 $n$ 都是奇数。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+设 $n\in\mathbb Z$。证明下列命题。
+\begin{enumerate}[label=(\alph*)]
+\item 若 $n^2$ 是偶数，则 $n$ 是偶数。
+\item 若 $5n^2+3$ 是偶数，则 $n$ 是奇数。
+\item \textit{原书只印有“If”，后续题干缺失。}
+\item \textit{原书只印有“If”，后续题干缺失。}
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+设 $n\in\mathbb Z$。证明下列命题。
+\begin{enumerate}[label=(\alph*)]
+\item 若 $4\nmid n^2$，则 $n$ 是奇数。
+\item 若 $3\nmid n^2$，则 $3\nmid n$。
+\item 若 $8\nmid(n^2-1)$，则 $n$ 是偶数。
+\item \textit{原书只印有“If”，后续题干缺失。}
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+设 $m,n,t\in\mathbb Z$。证明下列命题。
+\begin{enumerate}[label=(\alph*)]
+\item 若 $m^2(n^2+5)$ 为偶数，则 $m$ 是偶数或 $n$ 是奇数。
+\item 若 $(m^2+4)(n^2-2mn)$ 为奇数，则 $m,n$ 都是奇数。
+\item 若 $m\nmid nt$，则 $m\nmid n$ 且 $m\nmid t$。
+\item \textit{原书只印有“If”，后续题干缺失。}
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+设 $x,y\in\mathbb R$。证明下列命题。
+\begin{enumerate}[label=(\alph*)]
+\item 若 $x+y\ge2$，则 $x\ge1$ 或 $y\ge1$。
+\item 若 $x^3+xy^2\le y^3+yx^2$，则 $x\le y$。
+\item 若 $x^2+2x+\dfrac12<0$，则 $x<0$。
+\item 若 $x^2-5x+6<0$，则 $2<x<3$。
+\item 若 $x^3+x>0$，则 $x>0$。
+\item \textit{原书只印有“If”，后续题干缺失。}
+\end{enumerate}
+\footnote{第 (c) 题在 PDF 第 214 页的原始页面图像中，常数明确为 $\frac12$；文本提取器易将上下排版的分数误认成“21”。第 (e) 题原稿句首重复了两个“If”，中文版清除纯粹的重复词。}
+\end{qexercise}
+
+\begin{qexercise}
+自己设计一道题目，要求用逆否证明法比直接证明或数学归纳法更容易完成。
+\end{qexercise}
+
+\noindent\textbf{说明。} 要证明“$P$ 当且仅当 $Q$”，可分两部分：先证明 $P\Rightarrow Q$，再证明 $Q\Rightarrow P$。两个方向可以使用不同的证明方法。
+
+\begin{qexercise}
+设 $n\in\mathbb Z$。
+\begin{enumerate}[label=(\alph*)]
+\item 证明：$n$ 是偶数，当且仅当 $n^2+1$ 是奇数。
+\item 证明：$n$ 是奇数，当且仅当 $n^2+2n+6$ 是奇数。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+抽屉原理的\textbf{逆否命题}是什么？你认为抽屉原理本身和它的逆否命题，哪一个看起来更明显？解释你的判断。
+\end{qexercise}
+

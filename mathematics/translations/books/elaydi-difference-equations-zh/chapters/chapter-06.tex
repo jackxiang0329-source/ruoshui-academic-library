@@ -1,0 +1,1196 @@
+% 第 06 章：按历史原章节次序合并，保留全部 LaTeX 标签。
+
+% ===== BEGIN chapters/06-z-transform.tex =====
+% 原书第 273–282 页，上传 PDF 第 289–298 页，至 §6.2 之前。
+\chapter{\texorpdfstring{$Z$}{Z} 变换方法与 Volterra 差分方程}
+
+前五章采用时域分析。我们直接研究差分方程，求出它们的解，或者分析解的定性行为。
+
+本章介绍变换方法。选取适当的变换，可把线性差分方程或微分方程化为相应的复函数问题。Laplace 变换广泛用于求解和分析线性微分方程与连续控制系统，$Z$ 变换则适合线性差分方程和离散系统，常用于数字控制、通信和信号处理的分析与设计。
+
+$Z$ 变换的思想可追溯到 De Moivre 在 1730 年前后的工作。他在概率论中引入了更一般的生成函数。
+
+\section{定义与例题}
+
+设序列 $x(n)$ 在负整数处恒为零，即 $x(-1)=x(-2)=\cdots=0$。它的 $Z$ 变换定义为
+\begin{equation*}\tag{6.1.1}\label{e:6.1.1}
+ \widetilde{x}(z)=Z[x(n)]=\sum_{j=0}^{\infty}x(j)z^{-j},
+\end{equation*}
+其中 $z$ 为复数。级数 \eqref{e:6.1.1} 收敛的复数 $z$ 所成集合称为 $\widetilde{x}$ 的\emph{收敛域}。
+
+常用比值判别法确定收敛域。若相邻非零分母的比值满足
+\[
+ \lim_{j\to\infty}\left|\frac{x(j+1)}{x(j)}\right|=R
+\]
+且比值从某项起有定义，则在 $z\ne0$ 时，级数相邻项绝对值之比趋于 $R/|z|$。比值小于 $1$ 时级数绝对收敛，大于 $1$ 时发散。因此收敛域包含 $|z|>R$，并排除 $0<|z|<R$，如图~\ref{fig:elaydi-6.1}。边界 $|z|=R$ 须另行判定。这里将内边界的半径 $R$ 称为该 $Z$ 变换的收敛半径。即使比值判别法不适用，也可以用根值判别法取 $R=\limsup_{j\to\infty}|x(j)|^{1/j}$。若 $R=0$，级数在所有非零 $z$ 处收敛，原点能否包含在内须单独考察。若 $R=\infty$，则在所有有限的非零 $z$ 处发散。
+
+
+% ===== BEGIN figures/06-convergence.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth]
+  \fill[blue!6] (-3.4,-1.45) rectangle (3.4,1.45);
+  \fill[white] (0,0) circle (1.18);
+  \draw[->] (-3.55,0)--(3.7,0) node[right] {$\operatorname{Re}z$};
+  \draw[->] (0,-1.5)--(0,1.57) node[above] {$\operatorname{Im}z$};
+  \draw[blue!65!black,dashed] (0,0) circle (1.18);
+  \draw[blue!65!black,thick,->] (0,0)--(40:1.18) node[midway,above left] {$R$};
+  \node[fill=white,inner sep=1pt,font=\small] at (-.46,-.44) {发散域};
+  \node[font=\small] at (2.28,.75) {收敛域};
+ \end{tikzpicture}
+ \caption{$Z$ 变换的收敛域和发散域。虚线上的收敛性须单独判定。}\label{fig:elaydi-6.1}
+\end{figure}
+% ===== END figures/06-convergence.tex =====
+
+
+\paragraph{例 6.1}
+求序列 $\{a^n\}$ 的 $Z$ 变换及收敛域，其中 $a$ 是固定实数。
+
+\noindent\textbf{解}\quad 若 $a\ne0$，则两相邻系数的比值为 $|a|$，所以 $R=|a|$。由几何级数求和公式，
+\begin{equation*}\tag{6.1.2}\label{e:6.1.2}
+ Z[a^n]=\sum_{j=0}^{\infty}\left(\frac az\right)^j=\frac{1}{1-a/z}=\frac z{z-a},\qquad |z|>|a|.
+\end{equation*}
+在 $|z|=|a|$ 上，级数的项不趋于零。图~\ref{fig:elaydi-6.2} 画出 $a>0$ 的情形。若 $a=0$，按 $a^0=1$ 取值，变换为常数 $1$。特别地，$a=1$ 时，$Z[1]=z/(z-1)$，收敛域为 $|z|>1$。
+
+
+% ===== BEGIN figures/06-geometric.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth]
+  \fill[blue!6] (-3.4,-1.45) rectangle (3.4,1.45);
+  \fill[white] (0,0) circle (1.18);
+  \draw[->] (-3.55,0)--(3.7,0) node[right] {$\operatorname{Re}z$};
+  \draw[->] (0,-1.5)--(0,1.57) node[above] {$\operatorname{Im}z$};
+  \draw[blue!65!black] (0,0) circle (1.18);
+  \fill[blue!65!black] (1.18,0) circle (1.6pt) node[below right] {$a$};
+  \node[fill=white,inner sep=1pt,font=\small] at (-.47,-.46) {发散域};
+  \node[font=\small] at (2.28,.75) {收敛域};
+ \end{tikzpicture}
+ \caption{$a>0$ 时 $Z[a^n]$ 的收敛域为圆 $|z|=a$ 的外部。}\label{fig:elaydi-6.2}
+\end{figure}
+% ===== END figures/06-geometric.tex =====
+
+\FloatBarrier
+
+\paragraph{例 6.2}
+求序列 $\{na^n\}$ 和 $\{n^2a^n\}$ 的 $Z$ 变换。
+
+\noindent\textbf{解}\quad Laurent 级数在其收敛域的内部可以逐项求导 [20]。对 $\sum_{j=0}^{\infty}a^jz^{-j}=z/(z-a)$ 的两边求导，得到
+\[
+ \sum_{j=0}^{\infty}(-j)a^jz^{-j-1}=-\frac{a}{(z-a)^2},\qquad |z|>|a|.
+\]
+两边乘以 $-z$，得
+\begin{equation*}\tag{6.1.3}\label{e:6.1.3}
+ Z[na^n]=\sum_{j=0}^{\infty}ja^jz^{-j}=\frac{az}{(z-a)^2},\qquad |z|>|a|.
+\end{equation*}
+再作一次同样的运算，便有
+\begin{equation*}\tag{6.1.4}\label{e:6.1.4}
+ Z[n^2a^n]=\frac{az(z+a)}{(z-a)^3},\qquad |z|>|a|.
+\end{equation*}
+
+\paragraph{例 6.3}
+单位冲激序列，也称 Kronecker $\delta$ 序列，定义为
+\[
+ \delta_k(n)=\begin{cases}1,& n=k,\\0,&n\ne k,\end{cases}
+ \qquad k\ge0.
+\]
+它的 $Z$ 变换是 $\sum_{j=0}^{\infty}\delta_k(j)z^{-j}=z^{-k}$。当 $k=0$ 时，得到常用的特例
+\begin{equation*}\tag{6.1.5}\label{e:6.1.5}
+ Z[\delta_0(n)]=1.
+\end{equation*}
+$Z[\delta_k(n)]$ 的收敛半径为 $0$。
+
+\paragraph{例 6.4}
+求序列 $\{\sin(\omega n)\}$ 的 $Z$ 变换。
+
+\noindent\textbf{解}\quad 由 Euler 公式 $\mathrm e^{\mathrm i\theta}=\cos\theta+\mathrm i\sin\theta$ 及其共轭式可得
+\[
+ \cos\theta=\frac{\mathrm e^{\mathrm i\theta}+\mathrm e^{-\mathrm i\theta}}2,\qquad
+ \sin\theta=\frac{\mathrm e^{\mathrm i\theta}-\mathrm e^{-\mathrm i\theta}}{2\mathrm i}.
+\]
+在 $|z|>1$ 内，几何级数公式同样适用于 $a=\mathrm e^{\pm\mathrm i\omega}$，故
+\[
+ \begin{aligned}
+ Z[\sin(\omega n)]
+ &=\frac{1}{2\mathrm i}\left(
+    \frac{z}{z-\mathrm e^{\mathrm i\omega}}-
+    \frac{z}{z-\mathrm e^{-\mathrm i\omega}}\right)\\
+ &=\frac{z\sin\omega}{(z-\mathrm e^{\mathrm i\omega})(z-\mathrm e^{-\mathrm i\omega})}.
+ \end{aligned}
+\]
+因而
+\begin{equation*}\tag{6.1.6}\label{e:6.1.6}
+ Z[\sin(\omega n)]=\frac{z\sin\omega}{z^2-2z\cos\omega+1},\qquad |z|>1.
+\end{equation*}
+若 $\sin\omega=0$，原序列恒为零，收敛域相应扩大。
+
+\subsection{\texorpdfstring{$Z$}{Z} 变换的性质}
+
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+ \item \textbf{线性性。}
+ 设 $\widetilde{x}$ 和 $\widetilde{y}$ 的收敛半径分别为 $R_1$ 和 $R_2$。对任意复数 $\alpha,\beta$，
+\begin{equation*}\tag{6.1.7}\label{e:6.1.7}
+ Z[\alpha x(n)+\beta y(n)]=\alpha\widetilde{x}(z)+\beta\widetilde{y}(z),\qquad |z|>\max(R_1,R_2).
+\end{equation*}
+ 证明留作习题 6.1 第 18 题。
+
+ \item \textbf{移位。}设 $\widetilde{x}$ 的收敛半径为 $R$，且 $k$ 为正整数。
+ \begin{enumerate}[label=(\alph*)]
+  \item \textbf{右移。}若 $x(-i)=0$ 对 $i=1,2,\ldots,k$ 成立，则
+\begin{equation*}\tag{6.1.8}\label{e:6.1.8}
+ Z[x(n-k)]=z^{-k}\widetilde{x}(z),\qquad |z|>R.
+\end{equation*}
+  \item \textbf{左移。}有
+\begin{equation*}\tag{6.1.9}\label{e:6.1.9}
+ Z[x(n+k)]=z^k\widetilde{x}(z)-\sum_{r=0}^{k-1}x(r)z^{k-r},\qquad |z|>R.
+\end{equation*}
+ \end{enumerate}
+ 证明留作第 16 题。最常用的两种情形是
+ \[
+ \begin{aligned}
+ Z[x(n+1)]&=z\widetilde{x}(z)-zx(0),\\
+ Z[x(n+2)]&=z^2\widetilde{x}(z)-z^2x(0)-zx(1).
+ \end{aligned}
+ \]
+
+ \item \textbf{初值与终值。}设 $R<\infty$。
+ \begin{enumerate}[label=(\alph*)]
+  \item \textbf{初值定理。}由 \eqref{e:6.1.1} 在 $z=\infty$ 处的展开直接得到
+\begin{equation*}\tag{6.1.10}\label{e:6.1.10}
+ \lim_{|z|\to\infty}\widetilde{x}(z)=x(0).
+\end{equation*}
+  \item \textbf{终值定理。}若 $x(n)$ 有有限极限 $x(\infty)$，则沿实轴从 $z>1$ 趋向 $1$ 时，
+\begin{equation*}\tag{6.1.11}\label{e:6.1.11}
+ x(\infty)=\lim_{n\to\infty}x(n)=\lim_{z\downarrow1}(z-1)\widetilde{x}(z).
+\end{equation*}
+ \end{enumerate}
+ 为证明终值公式，用 \eqref{e:6.1.9} 得到
+ \[
+ (z-1)\widetilde{x}(z)=zx(0)+\sum_{j=0}^{\infty}[x(j+1)-x(j)]z^{-j}.
+ \]
+ 当 $z\downarrow1$ 时，右端幂级数的边界值可由 Abel 定理计算，因为差值级数望远镜求和，收敛于 $x(\infty)-x(0)$。故右端趋于 $x(\infty)$。若差值级数绝对收敛，以上结论也适用于从 $|z|>1$ 内趋向 $1$ 的复路径。
+
+ \item \textbf{卷积。}
+ 定义两个序列的卷积为
+ \[
+ (x*y)(n)=\sum_{j=0}^{n}x(n-j)y(j)=\sum_{j=0}^{n}x(j)y(n-j).
+ \]
+ 当 $z$ 位于两级数的绝对收敛域内时，可以交换求和次序，再令 $s=m-j$：
+ \[
+ \begin{aligned}
+ Z[(x*y)(n)]
+ &=\sum_{m=0}^{\infty}\sum_{j=0}^{m}x(m-j)y(j)z^{-m}\\
+ &=\sum_{j=0}^{\infty}y(j)z^{-j}\sum_{m=j}^{\infty}x(m-j)z^{-(m-j)}\\
+ &=\left(\sum_{j=0}^{\infty}y(j)z^{-j}\right)
+   \left(\sum_{s=0}^{\infty}x(s)z^{-s}\right).
+ \end{aligned}
+ \]
+ 因而
+\begin{equation*}\tag{6.1.12}\label{e:6.1.12}
+ Z[(x*y)(n)]=\widetilde{x}(z)\widetilde{y}(z).
+\end{equation*}
+ 也可把卷积写成 $\sum_{j=0}^{\infty}x(n-j)y(j)$，因为当 $j>n$ 时 $x(n-j)=0$。
+
+ \item \textbf{乘以 $a^n$。}
+ 若 $\widetilde{x}$ 的收敛半径为 $R$，且 $a\ne0$，则
+\begin{equation*}\tag{6.1.13}\label{e:6.1.13}
+ Z[a^n x(n)]=\widetilde{x}\!\left(\frac za\right),\qquad |z|>|a|R.
+\end{equation*}
+ 该式由定义直接得到，证明留作第 19 题。当 $a=0$ 并约定 $a^0=1$ 时，变换为常数 $x(0)$。
+
+ \item[] \textbf{例 6.5}\quad 求 $g(n)=a^n\sin(\omega n)$（$n=0,1,\ldots$）的 $Z$ 变换。由例 6.4 和 \eqref{e:6.1.13}，当 $a\ne0$ 时，
+\begin{equation*}\tag{6.1.14}\label{e:6.1.14}
+ \widetilde{g}(z)=\frac{(z/a)\sin\omega}{(z/a)^2-2(z/a)\cos\omega+1}=\frac{az\sin\omega}{z^2-2az\cos\omega+a^2},\qquad |z|>|a|.
+\end{equation*}
+ 当 $a=0$ 时，$g(n)$ 恒为零。
+
+ \item \textbf{乘以 $n^k$。}
+ 例 6.2 中的结果可写为
+ \[
+ Z[na^n]=-z\frac{\mathrm d}{\mathrm dz}Z[a^n],\qquad
+ Z[n^2a^n]=\left(-z\frac{\mathrm d}{\mathrm dz}\right)^2Z[a^n].
+ \]
+ 上式的平方表示算子 $-z\,\mathrm d/\mathrm dz$ 连续作用两次。一般地，对非负整数 $k$，有
+\begin{equation*}\tag{6.1.15}\label{e:6.1.15}
+ Z[n^k x(n)]=\left(-z\frac{\mathrm d}{\mathrm dz}\right)^k\widetilde{x}(z).
+\end{equation*}
+ 证明留作习题 6.1 第 7 题。
+\end{enumerate}
+
+\subsection*{习题 6.1}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+ \item 分别求 $\cos(\omega n)$、$n\sin(2n)$ 和 $n$ 的 $Z$ 变换及其收敛域。
+ \item 求下列序列的 $Z$ 变换及其收敛域：
+ \[
+ f(n)=\begin{cases}1,&n=1,3,5,\\0,&\text{其他 }n.\end{cases}
+ \]
+ \item 求下列序列的 $Z$ 变换及其收敛域：
+ \[
+ f(n)=\begin{cases}0,&n\le0,\\-1,&n=1,\\a^n,&n\ge2.\end{cases}
+ \]
+ \item 设 $x(n+N)=x(n)$ 对一切 $n\ge0$ 成立。记首个周期的 $Z$ 变换为 $\widetilde{x}_1(z)=\sum_{j=0}^{N-1}x(j)z^{-j}$。证明
+ \[
+ \widetilde{x}(z)=\frac{z^N}{z^N-1}\widetilde{x}_1(z),\qquad |z|>1.
+ \]
+ \item 求图~\ref{fig:elaydi-6.3} 所示周期序列的 $Z$ 变换。
+
+ 
+% ===== BEGIN figures/06-periodic-sequence.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[x=.69cm,y=.71cm,>=Stealth]
+  \draw[->] (-.23,0)--(11.75,0) node[right] {$n$};
+  \foreach \n/\v in {0/0,1/1,2/2,3/1,4/0,5/1,6/2,7/1,8/0,9/1,10/2,11/1}{
+   \draw[blue!65!black] (\n,0)--(\n,\v);
+   \fill[blue!65!black] (\n,\v) circle (1.65pt);
+   \node[below,font=\scriptsize] at (\n,0) {$\n$};
+  }
+  \foreach \n/\v in {1/1,2/2,3/1}{
+   \node[above,font=\scriptsize] at (\n,\v) {$\v$};
+  }
+ \end{tikzpicture}
+ \caption{周期序列的前三个周期。}\label{fig:elaydi-6.3}
+\end{figure}
+% ===== END figures/06-periodic-sequence.tex =====
+
+
+ \item 用第 4 题求周期为 $4$ 的下列序列的 $Z$ 变换及其收敛半径：
+ \[
+ f(n)=\begin{cases}1,&n=0,1,\\-1,&n=2,3.\end{cases}
+ \]
+ \item 设 $\widetilde{x}(z)$ 的收敛半径为 $R$。证明对 $|z|>R$ 有
+ \[
+ Z[n^k x(n)]=\left(-z\frac{\mathrm d}{\mathrm dz}\right)^k\widetilde{x}(z).
+ \]
+ \item 设 $n\ge2$ 时 $x(n)=(n-1)a^{n-2}$，$n<2$ 时 $x(n)=0$。证明 $\widetilde{x}(z)=1/(z-a)^2$ 对 $|z|>|a|$ 成立。约定 $a^0=1$。
+
+ \emph{译注。}原书将公式 $(n-1)a^{n-2}$ 从 $n=0$ 起使用。当 $a\ne0$ 时，这会多出常数项 $-a^{-2}$。这里把公式的起点改为 $n=2$，与所给变换一致。
+ \item 求下列序列的 $Z$ 变换及其收敛域：
+ \[
+ x(n)=\begin{cases}
+ \dfrac{(n-1)(n-2)}{2}a^{n-3},&n\ge3,\\
+ 0,&n<3 .
+ \end{cases}
+ \]
+ \emph{译注。}沿用第 8 题的约定，从非负指数 $n-3$ 开始。若按原书在 $a\ne0$ 时把通项用到 $n=0$，则须在所得变换中另加常数 $a^{-3}$。
+ \item 定义一阶后向差分为 $\nabla x(n)=x(n)-x(n-1)$。求 $Z[\nabla x(n)]$ 与 $Z[\nabla^2 x(n)]$。
+ \item 推广第 10 题，证明 $Z[\nabla^k x(n)]=[(z-1)/z]^k\widetilde{x}(z)$。
+ \item 求 $Z[\Delta x(n)]$ 与 $Z[\Delta^2 x(n)]$。
+ \item 证明
+ \[
+ Z[\Delta^k x(n)]=(z-1)^k\widetilde{x}(z)-z\sum_{j=0}^{k-1}(z-1)^{k-j-1}\Delta^j x(0).
+ \]
+ \item 设 $y(n)=\sum_{i=1}^{n}x(i)$，其中 $y(0)=0$。证明
+ \[
+ \widetilde{y}(z)=\frac{z}{z-1}[\widetilde{x}(z)-x(0)],\qquad |z|>\max\{1,R\},
+ \]
+ 其中 $R$ 是 $\widetilde{x}$ 的收敛半径。若 $x(0)=0$，便得到原书所列的式子。
+ \item 设 $y(n)=\sum_{i=0}^{n}i x(i)$。证明
+ \[
+ \widetilde{y}(z)=-\frac{z^2}{z-1}\frac{\mathrm d}{\mathrm dz}\widetilde{x}(z).
+ \]
+ \item 证明 \eqref{e:6.1.8} 与 \eqref{e:6.1.9}。
+ \item 分别求 $\sum_{r=0}^{n}a^{n-r}\sin(\omega r)$ 和 $\sum_{r=0}^{n}\cos(\omega(n-r))$ 的 $Z$ 变换。
+ \item 证明 \eqref{e:6.1.7}。
+ \item 设 $\widetilde{x}$ 的收敛半径是 $R$，且 $a\ne0$。证明对 $|z|>|a|R$ 有 $Z[a^n x(n)]=\widetilde{x}(z/a)$。
+ \item 求 $g(n)=a^n\cos(\omega n)$ 的 $Z$ 变换及其收敛半径。
+ \item 对以下各变换，用初值定理确定相应的 $x(0)$：
+ \begin{enumerate}[label=(\alph*)]
+  \item $\widetilde{x}(z)=2/(z-a)$，$|z|>|a|$。
+  \item $\widetilde{x}(z)=3z/(z-6)$，$|z|>6$。
+ \end{enumerate}
+ \item 证明以下两式，把初值定理推广到 $x(1)$ 与 $x(2)$：
+ \[
+ \begin{aligned}
+ x(1)&=\lim_{|z|\to\infty}z[\widetilde{x}(z)-x(0)],\\
+ x(2)&=\lim_{|z|\to\infty}z\{z[\widetilde{x}(z)-x(0)]-x(1)\}.
+ \end{aligned}
+ \]
+\end{enumerate}
+\FloatBarrier
+% ===== END chapters/06-z-transform.tex =====
+
+% ===== BEGIN chapters/06-inverse-z-transform.tex =====
+% 原书印页 282–291，上传 PDF 第 298–307 页，至 §6.3 之前。
+\section{逆 \texorpdfstring{$Z$}{Z} 变换与差分方程的解}
+
+$Z$ 变换把未知序列 $x(n)$ 所满足的差分方程化为关于 $\widetilde x(z)$ 的代数方程。从变换求回序列的运算称为逆 $Z$ 变换，记为
+\begin{equation*}\tag{6.2.1}\label{e:6.2.1}
+ Z^{-1}[\widetilde x(z)]=x(n).
+\end{equation*}
+逆变换是唯一的。若两个序列具有相同的变换，则在某个公共收敛域 $|z|>R$ 内，$\sum_{j=0}^{\infty}[x(j)-y(j)]z^{-j}=0$。据 Laurent 展开的唯一性 [20]，$x(j)=y(j)$ 对每个 $j\ge0$ 成立。以下始终采用单边变换，负下标处的序列值一律取零。常用的求逆方法有幂级数法、部分分式法和反演积分法。
+
+\subsection{幂级数法}
+
+在收敛域内把 $\widetilde x(z)$ 展开为 $z^{-1}$ 的幂级数 $\sum_{j=0}^{\infty}a_jz^{-j}$，比较系数即得 $x(n)=a_n$。若 $\widetilde x(z)$ 是有理函数，可把分子、分母改写为 $z^{-1}$ 的多项式之比，然后作长除法。这种方法便于逐项求得序列值，但未必能直接读出通项。
+
+\paragraph{例 6.6}
+求 $\widetilde x(z)=z(z+1)/(z-1)^2$ 的逆变换。
+
+\noindent\textbf{解}\quad 作长除法得
+\[
+ \frac{1+z^{-1}}{1-2z^{-1}+z^{-2}}=1+3z^{-1}+5z^{-2}+7z^{-3}+9z^{-4}+11z^{-5}+\cdots .
+\]
+展开式由 $(1-w)^{-2}=\sum_{j\ge0}(j+1)w^j$（$w=z^{-1}$）也可得到。故 $x(0)=1$，$x(1)=3$，$x(2)=5$，一般地 $x(n)=2n+1$。这里订正了原展开中 $z^{-1}$ 项的符号及随后错位的下标。
+
+\subsection{部分分式法}
+
+该方法适用于在无穷远处解析的有理变换，例如
+\begin{equation*}\tag{6.2.2}\label{e:6.2.2}
+ \widetilde x(z)=\frac{b_0z^m+b_1z^{m-1}+\cdots+b_{m-1}z+b_m}{z^n+a_1z^{n-1}+\cdots+a_{n-1}z+a_n},\qquad m\le n.
+\end{equation*}
+将 $\widetilde x=\widetilde x_1+\widetilde x_2+\cdots$ 分成易于反演的各项，再由线性性求 $x(n)=\sum_i Z^{-1}[\widetilde x_i(z)]$。各项可查本章末的表~\ref{tab:elaydi-6.1}。先约去分子和分母的公因子，此时分子的根是零点，分母的根是极点。因为 $\widetilde x(z)$ 的分子、分母可能同阶，实际计算常先分解真分式 $\widetilde x(z)/z$，再把各项乘回 $z$。
+
+\paragraph{例 6.7（单极点）}
+解 $x(n+2)+3x(n+1)+2x(n)=0$，其中 $x(0)=1$、$x(1)=-4$。
+
+\noindent\textbf{解}\quad 用左移公式 \eqref{e:6.1.9}，得
+\[
+ \widetilde x(z)=\frac{z(z-1)}{(z+1)(z+2)},\qquad
+ \frac{\widetilde x(z)}z=\frac{a_1}{z+1}+\frac{a_2}{z+2}.
+\]
+去分母并比较 $z$ 的系数和常数项，得到 $a_1+a_2=1$、$2a_1+a_2=-1$，故 $a_1=-2$、$a_2=3$。于是 $\widetilde x(z)=-2z/(z+1)+3z/(z+2)$，由 \eqref{e:6.1.2} 得
+\[
+ x(n)=-2(-1)^n+3(-2)^n.
+\]
+极点多时，可借助计算机求分式系数。
+
+\paragraph{例 6.8（重极点）}
+解
+\[
+ x(n+4)+9x(n+3)+30x(n+2)+44x(n+1)+24x(n)=0,
+\]
+初值为 $x(0)=x(1)=0$、$x(2)=1$、$x(3)=10$。
+
+\noindent\textbf{解}\quad 保留题定初值，由左移公式得到
+\[
+ \widetilde x(z)=\frac{z[zx(2)+x(3)+9x(2)]}{(z+2)^3(z+3)}
+ =\frac{z(z+19)}{(z+2)^3(z+3)}.
+\]
+原书的分子 $z(z-1)$ 对应 $x(3)=-10$。按本题初值重新分解，
+\begin{equation*}\tag{6.2.3}\label{e:6.2.3}
+ \frac{\widetilde x(z)}z=\frac{z+19}{(z+2)^3(z+3)}=\frac b{z+3}+\frac{a_1}{(z+2)^3}+\frac{a_2}{(z+2)^2}+\frac{a_3}{z+2}.
+\end{equation*}
+两边乘以 $z+3$，在 $z=-3$ 取极限，得 $b=-16$。两边改乘 $(z+2)^3$，得到
+\begin{equation*}\tag{6.2.4}\label{e:6.2.4}
+ \frac{z+19}{z+3}=a_1+a_2(z+2)+a_3(z+2)^2-16\frac{(z+2)^3}{z+3}.
+\end{equation*}
+右端最后一项在 $-2$ 处有三阶零点，求值即得 $a_1=17$，求一阶导数有
+\begin{equation*}\tag{6.2.5}\label{e:6.2.5}
+ -\frac{16}{(z+3)^2}=a_2+2a_3(z+2)-16\frac{(2z+7)(z+2)^2}{(z+3)^2}.
+\end{equation*}
+再在 $z=-2$ 取值，得 $a_2=-16$；二阶导数在该点取值后除以 $2$，得 $a_3=16$。乘回 $z$ 并逐项反演，
+\[
+ \begin{aligned}
+ x(n)&=-16(-3)^n+16(-2)^n-16n(-2)^{n-1}+17\binom n2(-2)^{n-2}\\
+ &=\left(16+8n+\frac{17}{8}n(n-1)\right)(-2)^n-16(-3)^n .
+ \end{aligned}
+\]
+
+一般地，若 $z_0$ 是 $\widetilde x(z)/z$ 的 $m$ 阶极点，将相应部分记为 $\sum_{r=1}^ma_r/(z-z_0)^{m-r+1}$，则
+\[
+ a_r=\left.\frac{1}{(r-1)!}\frac{\mathrm d^{r-1}}{\mathrm dz^{r-1}}
+ \left[(z-z_0)^m\frac{\widetilde x(z)}z\right]\right|_{z=z_0}.
+\]
+
+\paragraph{例 6.9（复极点）}
+解 $x(n+3)-x(n+2)+2x(n)=0$，其中 $x(0)=x(1)=x(2)=1$。原题漏列第三个初值，此处采用原解的变换所对应的 $x(2)=1$。
+
+\noindent\textbf{解}\quad 取变换得 $\widetilde x(z)=z^3/[(z^2-2z+2)(z+1)]$。令 $\lambda=1+\mathrm i$，则
+\[
+ \frac{\widetilde x(z)}z=\frac{a_1}{z-\lambda}+\frac{a_2}{z-\overline\lambda}+\frac{a_3}{z+1}.
+\]
+逐个乘去对应分母的一次因子，再在极点取值，得 $a_3=1/5$，$a_1=1/(2+\mathrm i)=(2-\mathrm i)/5$，$a_2=\overline a_1$。于是
+\[
+ \begin{aligned}
+ x(n)&=\tfrac15(-1)^n+2\operatorname{Re}(a_1\lambda^n)\\
+ &=\tfrac15(-1)^n+\tfrac{2\sqrt5}{5}(\sqrt2)^n\cos\!\left(\tfrac{n\pi}{4}-\arctan(\tfrac12)\right).
+ \end{aligned}
+\]
+相位为 $\arg a_1=-\arctan(1/2)$，约为 $-0.46$ 弧度。
+
+\subsection{反演积分法}
+
+本小节使用复分析中的留数 [20]。将变换的 Laurent 展开乘以 $z^{n-1}$，得到
+\begin{equation*}\tag{6.2.6}\label{e:6.2.6}
+ \widetilde x(z)z^{n-1}=\sum_{j=0}^{\infty}x(j)z^{n-j-1}=\cdots+x(n)z^{-1}+x(n+1)z^{-2}+\cdots .
+\end{equation*}
+取以原点为圆心、半径大于收敛半径的正向圆周 $C$。由 Laurent 系数的积分公式，
+\begin{equation*}\tag{6.2.7}\label{e:6.2.7}
+ x(n)=\frac1{2\pi\mathrm i}\oint_C \widetilde x(z)z^{n-1}\,\mathrm dz.
+\end{equation*}
+如果被积函数能亚纯延拓到圆内，则由留数定理，
+\begin{equation*}\tag{6.2.8}\label{e:6.2.8}
+ x(n)=\sum_{z_i\text{ 在 }C\text{ 内}}\operatorname{Res}_{z=z_i}\!\bigl[\widetilde x(z)z^{n-1}\bigr],
+\end{equation*}
+求和遍及被积函数的极点，包括可能出现的原点极点。设 $\widetilde x(z)z^{n-1}=h(z)/g(z)$，已约去公因子。若 $z_i$ 是单极点，留数为
+\begin{equation*}\tag{6.2.9}\label{e:6.2.9}
+ K_i=\lim_{z\to z_i}(z-z_i)\frac{h(z)}{g(z)}.
+\end{equation*}
+若是 $r$ 阶极点，则在 $z_i$ 求 $(z-z_i)^r h(z)/g(z)$ 的 $r-1$ 阶导数，再除以 $(r-1)!$。图~\ref{fig:elaydi-6.4} 示意包含极点的积分圆周。
+
+
+% ===== BEGIN figures/06-poles.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,scale=1.12]
+  \draw[->,gray] (-2.45,0)--(2.55,0) node[right] {$\operatorname{Re}z$};
+  \draw[->,gray] (0,-1.85)--(0,1.95) node[above] {$\operatorname{Im}z$};
+  \draw[blue!65!black,thick] (0,0) circle (1.55);
+  \draw[blue!65!black,thick,->] (20:1.55) arc[start angle=20,end angle=58,radius=1.55];
+  \node[blue!65!black,right] at (37:1.6) {$C$};
+  \fill (-.72,-.27) circle (1.4pt) node[below left] {$z_1$};
+  \fill (.81,.22) circle (1.4pt) node[above right] {$z_2$};
+  \fill (.91,-.8) circle (1.4pt) node[below right] {$z_3$};
+ \end{tikzpicture}
+ \caption{包围极点的正向圆周。}\label{fig:elaydi-6.4}
+\end{figure}
+% ===== END figures/06-poles.tex =====
+
+
+\paragraph{例 6.10}
+求 $\widetilde x(z)=z(z-1)/[(z-2)^2(z+3)]$ 的逆变换。
+
+\noindent\textbf{解}\quad 被积函数为 $(z-1)z^n/[(z-2)^2(z+3)]$，在 $-3$ 有单极点，在 $2$ 有二阶极点。其留数分别为
+\[
+ K_1=-\frac4{25}(-3)^n,\qquad
+ K_2=\left.\frac{\mathrm d}{\mathrm dz}\frac{(z-1)z^n}{z+3}\right|_{z=2}
+ =\frac{8+5n}{25}\,2^{n-1}.
+\]
+由 \eqref{e:6.2.8}，对 $n\ge0$ 有 $x(n)=-(4/25)(-3)^n+[(8+5n)/25]2^{n-1}$。
+
+\paragraph{例 6.11（梯形电路）}
+图~\ref{fig:elaydi-6.5} 中，$i(n)$ 是第 $n$ 个回路的网孔电流，各电阻的阻值为 $R$，电源电压为 $V$。欧姆定律给出电阻两端的电压降等于流过它的电流乘以 $R$。
+
+
+% ===== BEGIN figures/06-ladder.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[x=1.4cm,y=1.1cm,>=Stealth]
+  \tikzset{resistor/.style={decorate,decoration={zigzag,segment length=3pt,amplitude=2pt,pre length=4pt,post length=4pt}}}
+  \draw (0,0)--(0,.56) (0,1.04)--(0,1.6);
+  \draw (0,.8) circle[radius=.265cm] node[left=.3cm] {$V$};
+  \node[font=\scriptsize] at (0,.90) {$+$};
+  \node[font=\scriptsize] at (0,.68) {$-$};
+  \foreach \a/\b/\labeltext in {0/1/0,1/2/1,3/4/n,4/5/n+1,5/6/n+2,7/8/k} {
+   \draw[resistor] (\a,1.6)--(\b,1.6) node[midway,above=3pt] {$R$};
+   \draw (\a,0)--(\b,0);
+   \draw[->,blue!65!black] ({\a+.35},.67) arc[start angle=147,end angle=-129,radius=.19];
+   \node[font=\small,blue!65!black] at ({\a+.47},.22) {$i(\labeltext)$};
+  }
+  \foreach \p in {1,2,3,4,5,6,7,8} {
+   \draw[resistor] (\p,0)--(\p,1.6) node[midway,right=2pt,font=\small] {$R$};
+  }
+  \foreach \a/\b in {2/3,6/7} {
+   \draw[dashed] (\a,0)--(\b,0) (\a,1.6)--(\b,1.6);
+  }
+ \end{tikzpicture}
+ \caption{梯形电路。各回路的网孔电流按顺时针方向计。}\label{fig:elaydi-6.5}
+\end{figure}
+% ===== END figures/06-ladder.tex =====
+
+
+按 Kirchhoff 电压定律\footnote{德国物理学家 Gustav Kirchhoff（1824–1887）以对电学和光谱学的贡献著称。}，沿闭合回路的电压升等于电压降。对内部回路 $n+1$，有
+\[
+ R[i(n+1)-i(n+2)]+R[i(n+1)-i(n)]+Ri(n+1)=0,
+\]
+即
+\begin{equation*}\tag{6.2.10}\label{e:6.2.10}
+ i(n+2)-3i(n+1)+i(n)=0.
+\end{equation*}
+最左端回路满足 $V=Ri(0)+R[i(0)-i(1)]$，即
+\begin{equation*}\tag{6.2.11}\label{e:6.2.11}
+ i(1)=2i(0)-V/R.
+\end{equation*}
+把内部递推视作从 $n=0$ 起的半无限递推，对 \eqref{e:6.2.10} 作变换并代入 \eqref{e:6.2.11}，
+\begin{equation*}\tag{6.2.12}\label{e:6.2.12}
+ \widetilde i(z)=\frac{z[zi(0)-3i(0)+i(1)]}{z^2-3z+1}=\frac{(z^2-z)i(0)-zV/R}{z^2-3z+1}.
+\end{equation*}
+令 $\cosh\omega=3/2$、$\omega>0$，则 $\sinh\omega=\sqrt5/2$。把分式拆成
+\[
+ \widetilde i(z)= i(0)\frac{z^2-z\cosh\omega}{z^2-2z\cosh\omega+1}
+   +\frac{2}{\sqrt5}\left(\frac{i(0)}2-\frac VR\right)
+     \frac{z\sinh\omega}{z^2-2z\cosh\omega+1}.
+\]
+用几何级数公式 \eqref{e:6.1.2} 反演指数项，再合并为双曲函数，得
+\[
+ i(n)=i(0)\cosh(n\omega)+\frac{2}{\sqrt5}
+       \left(\frac{i(0)}2-\frac VR\right)\sinh(n\omega).
+\]
+其中 $V/R$ 前的减号由首端边界条件确定。有 $k+1$ 个回路时，把解限制在 $0\le n\le k$，并由末端方程 $3i(k)-i(k-1)=0$ 确定 $i(0)$（$k\ge1$）。
+
+\FloatBarrier
+\subsection*{习题 6.2}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+ \item 用部分分式法求逆变换。
+ \[
+ \text{(a) }\frac{z}{(z-1/2)(z+1)};\qquad
+ \text{(b) }\frac{z(z+1)}{(z+2)^2(z-1)} .
+ \]
+ \item 用幂级数法求逆变换。
+ \[
+ \text{(a) }\frac{z-2}{(z-1)(z+3)};\qquad
+ \text{(b) }\frac{\mathrm e^{-a}z}{(z-\mathrm e^{-a})^2} .
+ \]
+ \item 用反演积分法求逆变换。
+ \[
+ \text{(a) }\frac{z(z-1)}{(z+2)^3};\qquad
+ \text{(b) }\frac{z(z+2)}{(z-1/2)(z+\mathrm i)(z-\mathrm i)} .
+ \]
+ \item 分别用部分分式法和反演积分法求逆变换。
+ \[
+ \text{(a) }\frac{z(z+1)}{(z-2)^2};\qquad
+ \text{(b) }\frac{z^2+z+1}{(z-1)(z^2-z+1)} .
+ \]
+
+ \item[] 第 5–7 题用 $Z$ 变换求解。
+ \item （Fibonacci 序列。）$x(n+2)=x(n+1)+x(n)$，$x(0)=0$，$x(1)=1$。
+ \item $x(n+2)-3x(n+1)+2x(n)=\delta_0(n)$，$x(0)=x(1)=0$。
+ \item $(n+1)x(n+1)-nx(n)=n+1$，$x(0)=0$。
+ \item 考察连分式
+ \[
+ K=K\!\left(\frac{a_n}{b_n}\right)=\frac{a_0}{b_0}+
+ \cfrac{a_1}{b_1+\cfrac{a_2}{b_2+\cfrac{a_3}{b_3+\cdots}}}.
+ \]
+ 令 $a_i=b_i=1$（$i\ge0$），记后半部分截断到第 $n$ 层的值为 $x(n)$，且 $x(0)=0$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明 $x(n+1)=1/[1+x(n)]$，并求 $x(n)$。
+  \item 求 $K=1+\lim_{n\to\infty}x(n)$。
+ \end{enumerate}
+ \item 证明卷积满足交换律和结合律，即 $x*y=y*x$、$x*(y*f)=(x*y)*f$。
+ \item 用卷积求解 $x(n+1)=2+4\sum_{r=0}^{n}(n-r)x(r)$。初值 $x(0)$ 作为参数保留。
+ \item 求解 $x(n)=1-\sum_{r=0}^{n-1}\mathrm e^{n-r-1}x(r)$。
+\end{enumerate}
+% ===== END chapters/06-inverse-z-transform.tex =====
+
+% ===== BEGIN chapters/06-volterra-scalar.tex =====
+% 原书印页 291–295，上传 PDF 第 307–311 页，至 §6.4 之前。
+\section{卷积型 Volterra 差分方程：标量情形}
+
+本节用到复分析的一些基础知识 [20]。卷积型的 Volterra 差分方程形如
+\begin{equation*}\tag{6.3.1}\label{e:6.3.1}
+ x(n+1)=Ax(n)+\sum_{j=0}^nB(n-j)x(j),
+\end{equation*}
+其中 $A\in\mathbb R$，核 $B$ 是定义在非负整数集上的实值序列。这是 Volterra 积分微分方程
+\begin{equation*}\tag{6.3.2}\label{e:6.3.2}
+ x'(t)=Ax(t)+\int_0^t B(t-s)x(s)\,\mathrm ds
+\end{equation*}
+的离散对应形式。连续方程常用作种群动力学模型。两式所描述的系统中，未来状态既取决于当前状态，也取决于过去的各状态，故有时称为\emph{遗传系统}。给定 $x(0)=x_0$，由 \eqref{e:6.3.1} 可逐步确定解 $x(n,x_0)$。其唯一性留作习题 6.3 第 8 题证明。
+
+利用卷积记号，\eqref{e:6.3.1} 改写为
+\begin{equation*}\tag{6.3.3}\label{e:6.3.3}
+ x(n+1)=Ax(n)+(B*x)(n).
+\end{equation*}
+对两边形式地作 $Z$ 变换，得到 $z\widetilde x(z)-zx(0)=A\widetilde x(z)+\widetilde B(z)\widetilde x(z)$，故
+\begin{equation*}\tag{6.3.4}\label{e:6.3.4}
+ \widetilde x(z)=\frac{zx(0)}{z-A-\widetilde B(z)}.
+\end{equation*}
+若 $\widetilde B$ 的收敛半径有限，则右端在无穷远处展开得到的系数满足 \eqref{e:6.3.1}，由唯一性可知该展开确为 $\widetilde x$。令
+\begin{equation*}\tag{6.3.5}\label{e:6.3.5}
+ g(z)=z-A-\widetilde B(z).
+\end{equation*}
+$g$ 在稳定性分析中起着类似于第 2 章特征多项式的作用，不过它可能有无穷多个零点。
+
+\paragraph{定义 6.12}
+设 $E$ 是由所有实或复数序列 $x=(x(0),x(1),\ldots)$ 构成的空间。以下三个范数分别定义在取值有限的子空间上：
+\[
+ \|x\|_1=\sum_{j=0}^{\infty}|x(j)|,\qquad
+ \|x\|_2=\left(\sum_{j=0}^{\infty}|x(j)|^2\right)^{1/2},\qquad
+ \|x\|_\infty=\sup_{j\ge0}|x(j)|.
+\]
+相应的赋范空间记为 $\ell^1,\ell^2,\ell^\infty$。有 $\ell^1\subset\ell^2\subset\ell^\infty$，见第 6 题。
+
+\paragraph{定义 6.13}
+复函数 $g$ 若在一个开区域内处处复可微，则称它在该区域内解析。
+
+\paragraph{定理 6.14}
+若 $x\in\ell^1$，则：
+\begin{enumerate}[label=(\roman*)]
+ \item $\widetilde x(z)$ 在 $|z|>1$ 解析，并连续延伸至 $|z|\ge1$。
+ \item 在 $|z|\ge1$ 上有 $|\widetilde x(z)|\le\|x\|_1$。
+\end{enumerate}
+\textbf{证明。}\enspace 因为 $|x(j)z^{-j}|\le |x(j)|$，由一致收敛判别法，级数在 $|z|\ge1$ 一致收敛。在开区域 $|z|>1$ 内，局部一致收敛的解析函数级数仍解析。(ii) 由三角不等式得到，详见第 9 题。 \hfill$\square$
+
+原文把 $\ell^1$ 条件下的收敛半径写成恰为 $1$，将单位圆上的连续性写为解析性，并印反了 (ii) 中的不等号。这里的结论只给出收敛半径至多为 $1$。
+
+\paragraph{引理 6.15（[39]）}
+若 $\widetilde B$ 的收敛半径有限，则 $g$ 的零点全在某个圆盘 $|z|<c$ 内。若 $g$ 还在包含 $|z|\ge1$ 的区域内解析，则 $g$ 在 $|z|\ge1$ 只有有限个零点。
+
+\textbf{证明。}\enspace 假设 $g$ 有零点序列 $\{z_i\}$ 满足 $|z_i|\to\infty$。则
+\begin{equation*}\tag{6.3.6}\label{e:6.3.6}
+ |z_i-A|=|\widetilde B(z_i)|\le\sum_{j=0}^{\infty}|B(j)||z_i|^{-j}.
+\end{equation*}
+无穷远处右边趋于 $|B(0)|$，左边趋于无穷，矛盾。因此零点集合有界。若 $g$ 在包含 $|z|\ge1$ 的区域内解析，则该区域内的零点不可能在紧环域 $1\le|z|\le c$ 中聚集，因为 $g(z)\sim z$ 表明 $g$ 不恒为零。 \hfill$\square$
+
+例如，若 $\widetilde B$ 的收敛半径 $R_B<1$，则满足后一条件。下文在使用单位圆上的留数及移动积分路径时采用此假设。
+
+把 \eqref{e:6.3.4} 写为
+\begin{equation*}\tag{6.3.7}\label{e:6.3.7}
+ \widetilde x(z)=x(0)z\,g(z)^{-1}.
+\end{equation*}
+由 \eqref{e:6.2.7}，在充分大的正向圆周 $\gamma$ 上有
+\begin{equation*}\tag{6.3.8}\label{e:6.3.8}
+ x(n)=\frac1{2\pi\mathrm i}\oint_\gamma x(0)z^n g(z)^{-1}\,\mathrm dz.
+\end{equation*}
+若被积函数在圆内亚纯，其值为
+\begin{equation*}\tag{6.3.9}\label{e:6.3.9}
+ x(n)=\sum_{z_r\text{ 在 }\gamma\text{ 内}}\operatorname{Res}_{z=z_r}[x(0)z^n g(z)^{-1}],
+\end{equation*}
+其中计入被积函数的所有极点。在 $R_B<1$ 的一般情形，取 $R_B<\rho<1$，使 $|z|=\rho$ 不经过 $g$ 的零点。对 $\gamma$ 和小圆之间的环域应用留数定理，可把 $x(n)$ 写成有限个留数与小圆积分之和。小圆积分的绝对值不超过 $C|x(0)|\rho^n$，常数 $C$ 与 $n$ 无关。
+
+每个被跨越的极点 $z_r$ 对应一项 $p_r(n)z_r^n$，因此
+\begin{equation*}\tag{6.3.10}\label{e:6.3.10}
+ x(n)=\sum_r p_r(n)z_r^n+O(|x(0)|\rho^n).
+\end{equation*}
+若 $z_r$ 是 $g$ 的 $k$ 重零点，则 $p_r$ 的次数至多为 $k-1$。确切地说，设 $g(z)^{-1}=\sum_{\ell=-k}^{\infty}g_\ell(z-z_r)^\ell$，把 $z^n$ 在 $z_r$ 处作二项式展开后，$(z-z_r)^{-1}$ 的系数为
+\begin{equation*}\tag{6.3.11}\label{e:6.3.11}
+ \sum_{i=0}^{\min(n,k-1)}g_{-i-1}\binom ni z_r^{n-i}.
+\end{equation*}
+乘以 $x(0)$ 即得留数。这也说明 $z_r\ne0$ 时多项式的最高次项来自 $g_{-k}\ne0$。对原点的极点需直接取留数；在 \eqref{e:6.3.10} 的环域表示中，原点已经留在小圆内。
+
+\paragraph{定理 6.16（[39]）}
+设 $R_B<1$。方程 \eqref{e:6.3.1} 的零解一致稳定，当且仅当
+\begin{enumerate}[label=(\alph*)]
+ \item $z-A-\widetilde B(z)\ne0$ 对所有 $|z|>1$ 成立；
+ \item 对每个满足 $g(z_r)=0$、$|z_r|=1$ 的 $z_r$，$z^ng(z)^{-1}$ 在 $z_r$ 的留数关于 $n$ 有界。
+\end{enumerate}
+\textbf{证明。}\enspace 由 \eqref{e:6.3.10}，位于单位圆内的留数项随 $n$ 趋于零，位于单位圆上的留数项按 (b) 有界，小圆积分也有界。因此有 $|x(n)|\le L|x(0)|$，其中 $L$ 与 $n$ 无关。必要性留作第 10 题。 \hfill$\square$
+
+由 \eqref{e:6.3.11}，条件 (b) 等价于单位圆上的零点均为单根，证明留作第 11 题。
+
+\paragraph{定理 6.17（[39]）}
+设 $R_B<1$。方程 \eqref{e:6.3.1} 的零解一致渐近稳定，当且仅当
+\begin{equation*}\tag{6.3.12}\label{e:6.3.12}
+ z-A-\widetilde B(z)\ne0,\qquad |z|\ge1.
+\end{equation*}
+证明留作第 12 题。充分性由 \eqref{e:6.3.10} 立即得到；必要性可以取 $x(0)=1$，利用 \eqref{e:6.1.11} 排除单位圆上的零点。具体地，对 $|\zeta|=1$，把终值公式用于 $\zeta^{-n}x(n)$，若 $x(n)\to0$，则 $(s-1)\widetilde x(s\zeta)\to0$（$s\downarrow1$）。若 $g(\zeta)=0$，由于 $g$ 在 $\zeta$ 处解析且 $\widetilde x(z)=z/g(z)$，该极限不能为零。
+
+\emph{译注。}当 $B\in\ell^1$ 时，闭单位圆上的非零条件仍是充分条件。设 $w=z^{-1}$，令 $D(w)=1-Aw-w\sum_{j\ge0}B(j)w^j$。若 $D$ 在闭单位圆盘无零点，由 Wiener 引理，$1/D$ 的 Taylor 系数绝对可和，故解趋于零。反之，$x(n)\to0$ 时其变换在 $|z|>1$ 解析，因而排除外部零点。若 $g(\zeta)=0$ 且 $|\zeta|=1$，则
+\[
+ \frac{g(s\zeta)-g(\zeta)}{s-1}
+ =\zeta+\sum_{j\ge0} B(j)\zeta^{-j}\frac{1-s^{-j}}{s-1}.
+\]
+这里的右端不一定有界，因此仅凭径向终值不能排除一般的边界零点。事实上，对只有 $\ell^1$ 条件的核，零解趋于零未必能推出闭单位圆无零点。例如取 $0<\alpha<1$、$D(w)=(1-w)^\alpha$，把其绝对可和的非恒定系数写入 $-w\sum_jB(j)w^j$（取 $A=0$）。则 $D(1)=0$，但 $1/D$ 的系数为 $\Gamma(n+\alpha)/[\Gamma(\alpha)\Gamma(n+1)]=O(n^{\alpha-1})$，仍趋于零。闭盘非零在这一较弱假设下是充分条件。
+
+\subsection*{习题 6.3}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+ \item 解 $x(n+1)=2x(n)+\sum_{r=0}^n2^{n-r}x(r)$，并判断零解的稳定性。
+ \item 解 $x(n+1)=-\tfrac12x(n)+\sum_{r=0}^n3^{r-n}x(r)$，并判断零解的稳定性。
+ \item 利用定理 6.16、6.17 的极点分析，判断第 1、2 题的零解稳定性。第 1 题的核增长，使 $R_B<1$ 的假设不成立，应直接考察有理式 \eqref{e:6.3.4} 的极点。
+ \item 不求出通解，判断 $x(n+1)=-\tfrac14 x(n)+\sum_{r=0}^{n}(1/2)^{r-n}x(r)$ 的零解稳定性。
+ \item 由 $Z$ 变换判断 $x(n+1)=2x(n)-12\sum_{r=0}^{n}(n-r)x(r)$ 的零解稳定性。这一题的核也不满足 $R_B<1$，可使用 \eqref{e:6.3.4} 的有理形式。
+ \item 证明 $\ell^1\subset\ell^2\subset\ell^\infty$。
+ \item 设 $x,y\in\ell^1$，证明 $x*y\in\ell^1$。
+ \begin{enumerate}[label=(\roman*)]
+  \item 令 $a=\sum_{j\ge0}x(j)$、$b=\sum_{j\ge0}y(j)$、$c(n)=\sum_{j=0}^{n}x(n-j)y(j)$。证明 $\sum_{n\ge0}c(n)=ab$。
+  \item 证明 $\sum_{n\ge0}|c(n)|\le(\sum_{j\ge0}|x(j)|)(\sum_{j\ge0}|y(j)|)$。可先对非负项求和，以建立 (i) 中所需的绝对收敛。
+ \end{enumerate}
+ \item 证明 \eqref{e:6.3.1} 解的唯一性：若两个解在 $n=0$ 取值相同，则对一切 $n\ge0$ 相等。
+ \item 若 $x\in\ell^1$，证明对 $|z|\ge1$ 有 $|\widetilde x(z)|\le\|x\|_1$。
+ \item[\textsuperscript{*}10.]\setcounter{enumi}{10} 在定理 6.16 的核假设下，设零解一致稳定，证明 (a)、(b)。可先由有界性排除外部极点，再用 $|\widetilde x(s\zeta)|=O((s-1)^{-1})$（$s\downarrow1,\,|\zeta|=1$）限制边界极点的阶数。
+ \item 证明定理 6.16(b) 等价于单位圆上的零点为单根。
+ \item[\textsuperscript{*}12.] 证明定理 6.17。
+\end{enumerate}
+% ===== END chapters/06-volterra-scalar.tex =====
+
+% ===== BEGIN chapters/06-volterra-criteria.tex =====
+% 原书印页 295–299，上传 PDF 第 311–315 页，至 §6.5 之前。
+\section{Volterra 方程的显式稳定性判据}
+
+§6.3 的零点判据直接刻画稳定性，但实际求出 $g$ 的零点往往很难。本节给出可由系数检验的条件。主要工具为定理 6.17 和 Rouché 定理（定理 5.13）。
+
+\paragraph{定理 6.18（[39]）}
+设 $B$ 绝对可和且不变号。若
+\begin{equation*}\tag{6.4.1}\label{e:6.4.1}
+ |A|+\left|\sum_{n=0}^{\infty}B(n)\right|<1,
+\end{equation*}
+则方程 \eqref{e:6.3.1} 的零解一致渐近稳定。
+
+\textbf{证明。}\enspace 记 $\beta=\sum_{n\ge0}B(n)$。若 $\beta=0$，因核不变号，$B\equiv0$，结论由 $|A|<1$ 立即得到。若 $\beta\ne0$，设 $D(n)=B(n)/\beta$，则 $D(n)\ge0$、$\sum_{n\ge0}D(n)=1$，因而 $|\widetilde D(z)|\le1$ 对 $|z|\ge1$ 成立。写成
+\begin{equation*}\tag{6.4.2}\label{e:6.4.2}
+ g(z)=z-A-\beta\widetilde D(z).
+\end{equation*}
+若 $|z_r|\ge1$ 且 $g(z_r)=0$，则 $|z_r|\le |A|+|\beta|<1$，矛盾。于是可用定理 6.17 的充分性及其后的绝对可和核推广。 \hfill$\square$
+
+下一定理给出若干违反渐近稳定的条件。
+
+\paragraph{定理 6.19（[39]）}
+设 $B$ 不变号，且 $\widetilde B$ 的收敛半径 $R_B<1$，记 $\beta=\sum_{n\ge0}B(n)$。下列任一条件成立时，\eqref{e:6.3.1} 的零解均非渐近稳定。
+\begin{enumerate}[label=(\roman*)]
+ \item $A+\beta\ge1$；
+ \item $A+\beta\le-1$，且某个 $B(n)>0$；
+ \item $A+\beta<-1$，且某个 $B(n)<0$，并且 $|\beta|$ 相对于 $-1-A-\beta$ 充分小。
+\end{enumerate}
+
+\textbf{证明。}\enspace 先证 (i)。若 $A+\beta=1$，则 $g(1)=0$，由定理 6.17 得结论。下设 $A+\beta=1+\delta$，其中 $\delta>0$。若 $\beta=0$，有 $A>1$，结论显然。若 $\beta<0$，取以 $A$ 为圆心、以 $|\beta|+\delta/2$ 为半径的圆周 $\gamma$，如图~\ref{fig:elaydi-6.6}。由 $A=1+\delta+|\beta|$，圆盘完全位于 $|z|>1$。在 $\gamma$ 上，
+\begin{equation*}\tag{6.4.3}\label{e:6.4.3}
+ |\beta\widetilde D(z)|\le|\beta|<|z-A|.
+\end{equation*}
+由 Rouché 定理，$g(z)$ 和 $z-A$ 在 $\gamma$ 内的零点数相同，因此 $g$ 在 $|z|>1$ 内有零点。若 $\beta>0$，则 $g(1)=-\delta<0$，且 $g(A+\beta)=\beta[1-\widetilde D(A+\beta)]\ge0$。由连续性，存在 $z_r\in(1,A+\beta]$ 使 $g(z_r)=0$。两种情形均可用定理 6.17 得到结论。
+
+
+% ===== BEGIN figures/06-rouche-circle.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth]
+  \draw[->,gray] (-.3,0)--(8.45,0) node[right] {$\operatorname{Re}z$};
+  \draw[->,gray] (0,-1.63)--(0,1.85) node[above] {$\operatorname{Im}z$};
+  \draw[gray,dashed] (0,0) circle (1.3);
+  \draw[blue!65!black,thick] (5.28,0) circle (2.28);
+  \draw[gray] (1.3,-.1)--(1.3,.1) node[below=4pt] {$1$};
+  \draw[gray] (4.70,-.1)--(4.70,.1) node[below=4pt] {$1+\delta$};
+  \draw[blue!65!black,->] (5.28,0)--(6.43,1.97) node[midway,above left] {$|\beta|+\delta/2$};
+  \fill[blue!65!black] (5.28,0) circle (1.5pt) node[below] {$A$};
+  \node[blue!65!black] at (7.25,1.48) {$\gamma$};
+ \end{tikzpicture}
+ \caption{用于 Rouché 定理的圆周 $\gamma$。单位圆以虚线表示。}\label{fig:elaydi-6.6}
+\end{figure}
+% ===== END figures/06-rouche-circle.tex =====
+
+
+(ii) 和 (iii) 分别留作第 7、8 题。对于 (iii)，取 $2|\beta|<-1-A-\beta$ 即可：此时 $A+|\beta|<-1$，可把 Rouché 圆盘完全放在 $\operatorname{Re}z<-1$ 内。 \hfill$\square$
+
+一致稳定性还允许单位圆上有单根。为了获得容易检验的充分条件，可以使用第 4 章介绍过的 Lyapunov 方法。记 $E$ 为定义 6.12 中的序列空间。沿轨道取非负泛函 $V_n$，使其下界控制当前状态的大小，并考察 $\Delta V_n=V_{n+1}-V_n$。这里的泛函可以依赖截至第 $n$ 步的整个历史。
+
+\paragraph{定理 6.20（[39]）}
+若对每个 $n\ge0$，
+\begin{equation*}\tag{6.4.4}\label{e:6.4.4}
+ |A|+\sum_{j=0}^{n}|B(j)|\le1,
+\end{equation*}
+则 \eqref{e:6.3.1} 的零解一致稳定。
+
+\textbf{证明。}\enspace 令
+\begin{equation*}\tag{6.4.5}\label{e:6.4.5}
+ V_n=|x(n)|+\sum_{r=0}^{n-1}\sum_{s=n}^{\infty}|B(s-r)|\,|x(r)|.
+\end{equation*}
+由 \eqref{e:6.4.4}，$B$ 绝对可和，故每个 $V_n$ 有限。沿解有
+\begin{equation*}\tag{6.4.6}\label{e:6.4.6}
+ \begin{aligned}\Delta V_n={}&\left|Ax(n)+\sum_{j=0}^nB(n-j)x(j)\right|-|x(n)|\\ &+\sum_{r=0}^n\sum_{s=n+1}^{\infty}|B(s-r)|\,|x(r)|\\ &-\sum_{r=0}^{n-1}\sum_{s=n}^{\infty}|B(s-r)|\,|x(r)|.\end{aligned}
+\end{equation*}
+利用三角不等式，并约去已经在当前步计入的历史项，得
+\begin{equation*}\tag{6.4.7}\label{e:6.4.7}
+ \Delta V_n\le\left(|A|+\sum_{j=0}^{\infty}|B(j)|-1\right)|x(n)|.
+\end{equation*}
+再令 \eqref{e:6.4.4} 中的 $n$ 趋于无穷，得到
+\begin{equation*}\tag{6.4.8}\label{e:6.4.8}
+ \Delta V_n\le0.
+\end{equation*}
+于是 $|x(n)|\le V_n\le V_0=|x(0)|$，从而零解一致稳定。 \hfill$\square$
+
+\FloatBarrier
+\subsection*{习题 6.4}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+ \item[] 第 1–3 题判断零解的稳定性。可先检验定理 6.18、6.19 的条件；对于增长的核，可直接分析有理变换。
+ \item $x(n+1)=-\tfrac14x(n)+\sum_{r=0}^n(1/3)^{n+1-r}x(r)$。
+ \item $x(n+1)=\tfrac12x(n)+\sum_{r=0}^n(n-r)x(r)$。
+ \item $x(n+1)=\tfrac13x(n)+\sum_{r=0}^n\mathrm e^{r-n}x(r)$。
+ \item 求使方程 $x(n)=\sum_{r=0}^{n-1}(n-r-1)a^{n-r-1}x(r)$ 的零解分别为 (i) 一致稳定、(ii) 渐近稳定、(iii) 非渐近稳定的 $a$ 的取值。递推从 $n=1$ 开始，$x(0)$ 自由指定。
+ \item 求使方程 $\Delta x(n)=-\tfrac23 x(n)+\sum_{r=0}^n(n-r)^2a^{n-r}x(r)$ 的零解渐近稳定的 $a$ 的取值。
+ \item 用定理 6.20 证明中的 Lyapunov 泛函法证明定理 6.18。
+ \item 证明定理 6.19(ii)。
+ \item 证明定理 6.19(iii)。
+ \item 写出由 \eqref{e:6.4.6} 得到 \eqref{e:6.4.7} 的详细推导。
+ \item （原书列为开放问题。）在 $A+\sum_{n\ge0}B(n)=-1$、$\sum_{n\ge0}B(n)<0$ 时，讨论 \eqref{e:6.3.1} 的零解稳定性。原书错引的编号已订正。
+ \item （原书列为开放问题。）定理 6.19(iii) 中关于 $|\sum_{n\ge0}B(n)|$ 充分小的条件能否省去？\emph{译注。}考察 $A=-3/4$、$B(1)=-1/2$、其余 $B(n)=0$。此时 $A+\beta=-5/4$，而对应二阶递推的两个特征根均在单位圆内。
+ \item （原书列为开放问题。）为方程 \eqref{e:6.3.1} 的零解渐近稳定性建立可检验的充要条件。定理 6.17 已在核的收敛半径小于 $1$ 时给出零点判据，可以进一步问怎样直接用核的系数判定，或怎样减弱核的假设。
+\end{enumerate}
+% ===== END chapters/06-volterra-criteria.tex =====
+
+% ===== BEGIN chapters/06-volterra-systems.tex =====
+% 原书印页 299–305，上传 PDF 第 315–321 页，至 §6.6 之前。
+\section{Volterra 系统}
+
+本节考察卷积型 Volterra 系统
+\begin{equation*}\tag{6.5.1}\label{e:6.5.1}
+ x(n+1)=Ax(n)+\sum_{j=0}^n B(n-j)x(j).
+\end{equation*}
+这里 $A=(a_{ij})$ 和各个 $B(n)=(b_{ij}(n))$ 都是 $k\times k$ 实矩阵，$x(n)\in\mathbb R^k$。本节的稳定性定理假设核绝对可和，即 $\sum_{n\ge0}\|B(n)\|<\infty$。向量和矩阵的 $Z$ 变换按分量定义，例如
+\[
+ Z[x(n)]=\bigl(Z[x_1(n)],\ldots,Z[x_k(n)]\bigr)^{\mathsf T},
+ \qquad Z[B(n)]=\bigl(Z[b_{ij}(n)]\bigr)_{i,j}.
+\]
+标量变换的规则相应成立；在乘积和卷积中须保留矩阵因子的次序。对 \eqref{e:6.5.1} 作变换，有
+\[
+ z\widetilde x(z)-zx(0)=A\widetilde x(z)+\widetilde B(z)\widetilde x(z),
+\]
+从而在充分大的 $|z|$ 上
+\begin{equation*}\tag{6.5.2}\label{e:6.5.2}
+ \widetilde x(z)=[zI-A-\widetilde B(z)]^{-1}zx(0).
+\end{equation*}
+
+\paragraph{定理 6.21（[39]）}
+若 $\widetilde B$ 的收敛半径小于 $1$，则零解一致渐近稳定的充要条件为
+\begin{equation*}\tag{6.5.3}\label{e:6.5.3}
+ \det[zI-A-\widetilde B(z)]\ne0,\qquad |z|\ge1.
+\end{equation*}
+若只假设 $B$ 绝对可和，\eqref{e:6.5.3} 仍为充分条件。这里与 §6.3 一样，稳定性针对从零时刻给定的初值，估计应对初值一致。
+
+\textbf{证明。} 令 $w=z^{-1}$，$D(w)=I-Aw-w\sum_{j\ge0}B(j)w^j$。条件 \eqref{e:6.5.3} 等价于 $D$ 在闭单位圆盘内可逆，其中 $D(0)=I$。若核的收敛半径小于 $1$，则 $D^{-1}$ 在一个半径严格大于 $1$ 的圆盘内解析，其 Taylor 系数由 Cauchy 估计指数衰减。若 $B$ 只绝对可和，可以对 $\det D$ 应用 Wiener 引理，再乘以伴随矩阵，得到 $D^{-1}$ 的系数绝对可和。两种情形都由 \eqref{e:6.5.2} 推出一致渐近稳定。
+
+在核的收敛半径小于 $1$ 时，若 $D(w_0)$ 奇异且 $|w_0|\le1$，则 $D^{-1}$ 至少一个元素在 $w_0$ 有极点。若 $|w_0|<1$，这与响应系数有界相矛盾；若 $|w_0|=1$，则沿 $w=rw_0$、$r\uparrow1$，该元素乘以 $1-r$ 不可能趋于零，与其系数趋于零时的 Abel 终值公式矛盾。故 \eqref{e:6.5.3} 必要。仅有绝对可和条件时，§6.3 的标量反例已说明必要性未必成立。 \hfill$\square$
+
+为导出显式的判据，先介绍一个特征值引理。
+
+\paragraph{引理 6.22（[14]）}
+设 $G=(g_{ij})$ 是 $k$ 阶矩阵，$k\ge2$，且 $z_0$ 为其特征值。用 $\sum_r'$ 表示略去当前对角元的求和。则存在不同的行指标 $i,j$，使得
+\[
+ |z_0-g_{ii}|\,|z_0-g_{jj}|\le
+ \left(\sum_{r\ne i}|g_{ir}|\right)\left(\sum_{r\ne j}|g_{jr}|\right).
+\]
+也存在不同的列指标 $t,s$，使得
+\[
+ |z_0-g_{tt}|\,|z_0-g_{ss}|\le
+ \left(\sum_{r\ne t}|g_{rt}|\right)\left(\sum_{r\ne s}|g_{rs}|\right).
+\]
+第一式可取特征向量中绝对值最大的两个分量，从对应的两行方程相乘得到。若只有一个分量非零，则相应的 $z_0$ 就是该对角元，乘积为零。应用于转置矩阵即得第二式。
+
+记 $\beta_{ij}=\sum_{n\ge0}|b_{ij}(n)|$。
+
+\paragraph{定理 6.23（[39]）}
+若下列任一条件成立，则 \eqref{e:6.5.1} 的零解一致渐近稳定：
+\begin{enumerate}[label=(\roman*)]
+ \item 每一行都满足 $\sum_{j=1}^k(|a_{ij}|+\beta_{ij})<1$；
+ \item 每一列都满足 $\sum_{i=1}^k(|a_{ij}|+\beta_{ij})<1$。
+\end{enumerate}
+\textbf{证明。} 证 (i)。若存在 $|z_0|\ge1$ 使行列式为零，则 $z_0$ 是 $G=A+\widetilde B(z_0)$ 的特征值。$k=1$ 时直接由绝对值估计排除这种可能。$k\ge2$ 时，引理 6.22 给出
+\begin{equation*}\tag{6.5.4}\label{e:6.5.4}
+ \begin{aligned}|z_0-a_{ii}-\widetilde b_{ii}(z_0)|\,|z_0-a_{jj}-\widetilde b_{jj}(z_0)|\\ {}\le\left(\sum_{r\ne i}|a_{ir}+\widetilde b_{ir}(z_0)|\right)\left(\sum_{r\ne j}|a_{jr}+\widetilde b_{jr}(z_0)|\right).\end{aligned}
+\end{equation*}
+另一方面，
+\[
+ |z_0-a_{ii}-\widetilde b_{ii}(z_0)|
+ \ge1-|a_{ii}|-\beta_{ii}
+ >\sum_{r\ne i}(|a_{ir}|+\beta_{ir}),
+\]
+对第 $j$ 行也有同样的不等式。由于 $|a_{ir}+\widetilde b_{ir}(z_0)|\le |a_{ir}|+\beta_{ir}$，相乘便与 \eqref{e:6.5.4} 矛盾。由定理 6.21 的充分性得结论。(ii) 对 $G^{\mathsf T}$ 使用同样的估计即可。 \hfill$\square$
+
+对于非严格的列和条件，可以改用 Lyapunov 泛函。
+
+\paragraph{定理 6.24（[39]）}
+若对每个 $j=1,\ldots,k$，
+\begin{equation*}\tag{6.5.5}\label{e:6.5.5}
+ \sum_{i=1}^k\bigl(|a_{ij}|+\beta_{ij}\bigr)\le1,
+\end{equation*}
+则 \eqref{e:6.5.1} 的零解一致稳定。
+
+\textbf{证明。} 令
+\[
+ V_n=\sum_{i=1}^k\left[|x_i(n)|+
+     \sum_{j=1}^k\sum_{r=0}^{n-1}\sum_{s=n}^{\infty}
+       |b_{ij}(s-r)|\,|x_j(r)|\right].
+\]
+在 $V_{n+1}-V_n$ 中，使用三角不等式并约去 $r<n$ 的历史项，得
+\begin{equation*}\tag{6.5.6}\label{e:6.5.6}
+ \begin{aligned}\Delta V_n\le{}&\sum_{i,j=1}^k |a_{ij}|\,|x_j(n)|-\sum_{i=1}^k|x_i(n)|\\ &+\sum_{i,j=1}^k\sum_{s=n}^{\infty}|b_{ij}(s-n)|\,|x_j(n)|.\end{aligned}
+\end{equation*}
+交换前后两项的哑指标 $i,j$，也可以直接按 $|x_j(n)|$ 合并为
+\[
+ \Delta V_n\le
+ \sum_{j=1}^k\left[\sum_{i=1}^k(|a_{ij}|+\beta_{ij})-1\right]|x_j(n)|\le0.
+\]
+故 $\|x(n)\|_1\le V_n\le V_0=\|x(0)\|_1$。 \hfill$\square$
+
+\paragraph{例 6.25（流行病模型，[89]）}
+设 $x(n)$ 表示第 $n$ 天易感者所占比例，$a(j)>0$ 是描述传播历史的非负核。原书考察的模型为
+\begin{equation*}\tag{6.5.7}\label{e:6.5.7}
+ \ln\frac1{x(n+1)}=\sum_{j=0}^n [1+\varepsilon-x(n-j)]a(j),
+\end{equation*}
+其中 $\varepsilon>0$ 很小。令 $x(n)=\exp[-y(n)]$ 并换用求和指标，得到
+\begin{equation*}\tag{6.5.8}\label{e:6.5.8}
+ y(n+1)=\sum_{j=0}^n a(n-j)[1+\varepsilon-\mathrm e^{-y(j)}].
+\end{equation*}
+对于 $0<x(0)\le1$，有 $y(0)\ge0$，由递推可知 $y(n)\ge0$。初期 $x(n)$ 接近 $1$，相应的 $y(n)$ 接近零。把 $\mathrm e^{-y(j)}$ 线性近似为 $1-y(j)$，并取 $y(0)=0$，得
+\begin{equation*}\tag{6.5.9}\label{e:6.5.9}
+ y(n+1)=\sum_{j=0}^n a(n-j)[\varepsilon+y(j)],\qquad y(0)=0.
+\end{equation*}
+对两边作 $Z$ 变换，得到 $z\widetilde y(z)=\widetilde a(z)[\varepsilon z/(z-1)+\widetilde y(z)]$，从而
+\begin{equation*}\tag{6.5.10}\label{e:6.5.10}
+ \widetilde y(z)=\frac{\varepsilon z\widetilde a(z)}{(z-1)[z-\widetilde a(z)]}.
+\end{equation*}
+分母中的 $z-1$ 来自常值序列的变换，原书此处误印为 $z+1$。若 $a(n)=ca^n$，则 $\widetilde a(z)=cz/(z-a)$。在 $a+c\ne1$ 的情形，
+\[
+ \widetilde y(z)=\frac{\varepsilon cz}{(z-1)(z-a-c)}
+ =\frac{\varepsilon c}{1-a-c}
+   \left(\frac{z}{z-1}-\frac{z}{z-a-c}\right),
+\]
+于是
+\begin{equation*}\tag{6.5.11}\label{e:6.5.11}
+ y(n)=\frac{\varepsilon c}{1-a-c}[1-(a+c)^n].
+\end{equation*}
+若 $0<a+c<1$，则 $y(n)$ 趋于 $\varepsilon c/(1-a-c)$。在线性近似适用的范围内，这给出偏离全体易感状态的幅度，且该幅度随 $\varepsilon$ 减小而减小。
+
+现在回到非线性方程 \eqref{e:6.5.8}。记 $\widehat y(n)$ 为初值 $\widehat y(0)=0$ 的解。下面是 Kocić 与 Ladas 的结论 [80]。
+
+\paragraph{定理 6.26}
+若 $S=\sum_{n\ge0}a(n)<1$，则在非负初值的范围内，$\widehat y(n)$ 是 \eqref{e:6.5.8} 的全局渐近稳定解。
+
+\textbf{证明。} 令 $u(n)=y(n)-\widehat y(n)$。两式相减得到
+\begin{equation*}\tag{6.5.12}\label{e:6.5.12}
+ u(n+1)=\sum_{j=0}^n a(n-j)\mathrm e^{-\widehat y(j)}[1-\mathrm e^{-u(j)}].
+\end{equation*}
+由 $u(0)\ge0$ 和归纳法，$u(n)\ge0$。取历史泛函
+\begin{equation*}\tag{6.5.13}\label{e:6.5.13}
+ V_n=\frac1{1-S}\left[u(n)+\sum_{r=0}^{n-1}\sum_{s=n}^{\infty}a(s-r)u(r)\right].
+\end{equation*}
+因为 $\widehat y(j)\ge0$、$0\le1-\mathrm e^{-u(j)}\le u(j)$，计算差分并约去历史项得到
+\[
+ \Delta V_n\le\frac1{1-S}\left[\sum_{s=n}^{\infty}a(s-n)-1\right]u(n)=-u(n).
+\]
+于是 $0\le u(n)\le(1-S)V_n\le u(0)$，且 $\sum_{n\ge0}u(n)\le V_0$。这同时给出稳定性与 $u(n)\to0$。原书援引定理 4.20 的 Volterra 版本；上述望远镜求和直接给出了所需的结论。 \hfill$\square$
+
+\subsection*{习题 6.5}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+ \item 证明
+ \[
+ \sum_{i,j=1}^k\sum_{s=n}^{\infty}|b_{ij}(s-n)|\,|x_j(n)|
+ =\sum_{i,j=1}^k\sum_{s=n}^{\infty}|b_{ji}(s-n)|\,|x_i(n)|.
+ \]
+ \item[] 第 2–6 题判断零解的一致稳定性及一致渐近稳定性。若核不绝对可和，可直接使用有理变换。
+ \item $x(n+1)=\sum_{j=0}^nB(n-j)x(j)$，其中
+ $B(n)=\begin{pmatrix}\mathrm e^{-n}&1\\0&\mathrm e^{-n}\end{pmatrix}$。
+ \item $x(n+1)=Ax(n)+\sum_{j=0}^nB(n-j)x(j)$，其中
+ \[
+ A=\begin{pmatrix}0&1/5\\1/3&1/4\end{pmatrix},\qquad
+ B(n)=\begin{pmatrix}4^{-n-1}&0\\0&3^{-n-1}\end{pmatrix}.
+ \]
+ \item $x(n+1)=\sum_{j=0}^nB(n-j)x(j)$，其中
+ $B(n)=\begin{pmatrix}-1&4^{-n-1}\\0&3^{-n-1}\end{pmatrix}$。
+ \item $x(n+1)=\sum_{j=0}^nB(n-j)x(j)$，其中
+ $B(n)=\begin{pmatrix}2^{-n-1}&\mathrm e^{-n-1}\\0&5^{-n-1}\end{pmatrix}$。
+ \item[\textsuperscript{*}6.]\setcounter{enumi}{6} 已知 [14]：若实矩阵 $G=(g_{ij})$ 的对角元均为正，且对一切 $i\ne j$ 有
+ \[
+ g_{ii}g_{jj}>\left(\sum_{r\ne i}|g_{ir}|\right)
+               \left(\sum_{r\ne j}|g_{jr}|\right),
+ \]
+ 则 $\det G>0$。设 $\nu_{ij}=\sum_{n\ge0}b_{ij}(n)$，并假设
+ \[
+ \begin{aligned}
+ &a_{ii}+\nu_{ii}>1\quad (1\le i\le k),\\
+ &(a_{ii}+\nu_{ii}-1)(a_{jj}+\nu_{jj}-1)\\
+ &\qquad>\left(\sum_{r\ne i}|a_{ir}+\nu_{ir}|\right)
+         \left(\sum_{r\ne j}|a_{jr}+\nu_{jr}|\right)\quad(i\ne j).
+ \end{aligned}
+ \]
+ 第二个条件补回原题漏排的第二行非对角和。证明：(a) 若 $k$ 为奇数，\eqref{e:6.5.1} 的零解非渐近稳定；(b) 若 $k$ 为偶数，零解可能渐近稳定，也可能不渐近稳定。可采用定理 6.21 所说明的解析假设。
+ \item[\textsuperscript{*}7.]\setcounter{enumi}{7} （原书列为开放问题。）在每个 $a_{ii}+\nu_{ii}\le1$ 的条件下，讨论 \eqref{e:6.5.1} 零解的稳定性。接着考察以有界过去历史为初始数据的无限时滞系统
+\begin{equation*}\tag{6.5.14}\label{e:6.5.14}
+ x(n+1)=Ax(n)+\sum_{\ell=0}^{\infty}B(\ell)x(n-\ell).
+\end{equation*}
+ 这里用非负时滞 $\ell$ 表示原书意指的无限历史。
+ \item 仿照定理 6.23，为 \eqref{e:6.5.14} 的零解给出渐近稳定的判据。原题误指流行病模型的编号，此处按无限时滞系统订正。
+ \item 仿照定理 6.24，为 \eqref{e:6.5.14} 的零解给出一致稳定的判据。
+ \item 用类似定理 6.24 的 Lyapunov 泛函方法证明定理 6.23。
+\end{enumerate}
+% ===== END chapters/06-volterra-systems.tex =====
+
+% ===== BEGIN chapters/06-variation-of-constants.tex =====
+% 原书印页 305–308，上传 PDF 第 321–324 页，至 §6.7 之前。
+\section{常数变易公式}
+
+与齐次系统 \eqref{e:6.5.1} 相应的非齐次系统为
+\begin{equation*}\tag{6.6.1}\label{e:6.6.1}
+ y(n+1)=Ay(n)+\sum_{j=0}^n B(n-j)y(j)+g(n),
+\end{equation*}
+其中 $g(n)\in\mathbb R^k$。给定 $y(0)$ 后，逐步递推即可得到唯一解，见习题 6.6 第 13 题。
+
+令 $e_i$ 是 $\mathbb R^k$ 的第 $i$ 个标准基向量，$x_i(n)$ 是 \eqref{e:6.5.1} 中初值为 $x_i(0)=e_i$ 的解。这 $k$ 个解作为序列线性无关：若对每个 $n\ge0$ 都有 $\sum_i c_ix_i(n)=0$，则在 $n=0$ 处有 $\sum_i c_ie_i=0$，故所有系数都为零。取 $x_i(n)$ 为第 $i$ 列，组成系统的\emph{基本矩阵} $X(n)$，也称解算子矩阵。它满足 $X(0)=I$，而 $x(n)=X(n)x_0$ 是以 $x_0$ 为初值的解。逐列应用 \eqref{e:6.5.1}，得
+\begin{equation*}\tag{6.6.2}\label{e:6.6.2}
+ X(n+1)=AX(n)+\sum_{j=0}^n B(n-j)X(j).
+\end{equation*}
+这里 $X(n)$ 的各列在序列空间中无关，逐时刻的矩阵却可能奇异。例如取标量 $A=0,\ B(0)=0,\ B(1)=1$、其余 $B(j)=0$，则 $X(1)=0,\ X(2)=1$。一般也不能使用普通自治系统的半群关系 $X(n+m)=X(n)X(m)$。
+
+\paragraph{定理 6.27}
+设 $B(n)$ 与 $g(n)$ 都有 $Z$ 变换。非齐次系统 \eqref{e:6.6.1} 在初值 $y(0)=y_0$ 下的解为
+\begin{equation*}\tag{6.6.3}\label{e:6.6.3}
+ y(n;0,y_0)=X(n)y_0+\sum_{r=0}^{n-1} X(n-r-1)g(r).
+\end{equation*}
+若初始时刻为 $n_0$ 且记忆从 $n_0$ 开始，把上式中的 $X(n)$ 改为 $X(n-n_0)$，强迫项的求和从 $r=n_0$ 开始。若仍从 $0$ 记忆，仅给 $y(n_0)$ 一般不足以确定后续解。
+
+\textbf{证明。} 将基本矩阵的递推写为
+\begin{equation*}\tag{6.6.4}\label{e:6.6.4}
+ X(n+1)=AX(n)+\sum_{r=0}^n B(n-r)X(r).
+\end{equation*}
+由移位和卷积公式，在充分大的 $|z|$ 上有
+\begin{equation*}\tag{6.6.5}\label{e:6.6.5}
+ [zI-A-\widetilde B(z)]\,\widetilde X(z)=zI.
+\end{equation*}
+右边可逆，故等式左边的两个方阵都可逆，于是
+\begin{equation*}\tag{6.6.6}\label{e:6.6.6}
+ \widetilde X(z)=z[zI-A-\widetilde B(z)]^{-1}.
+\end{equation*}
+再对 \eqref{e:6.6.1} 作变换，得到
+\[
+ \begin{aligned}
+ \widetilde y(z)&=[zI-A-\widetilde B(z)]^{-1}[zy_0+\widetilde g(z)]\\
+ &=\widetilde X(z)y_0+z^{-1}\widetilde X(z)\widetilde g(z).
+ \end{aligned}
+\]
+原书把第二项的 $z^{-1}$ 误印为 $1/2$。由 \eqref{e:6.1.8} 的右移和 \eqref{e:6.1.12} 的卷积公式反演，得到 \eqref{e:6.6.3}。矩阵 $X$ 始终从左作用在 $g$ 上。 \hfill$\square$
+
+也可以把 \eqref{e:6.6.3} 直接代回递推，从有限和得到同一公式。因此，从递推的角度，存在变换是上述证明采用的条件，公式本身还可用于不具有收敛变换的强迫项。
+
+\subsection*{习题 6.6}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+ \item 设 $X(n)$ 为 \eqref{e:6.5.1} 的基本矩阵。证明对任意 $x_0\in\mathbb R^k$，$x(n)=X(n)x_0$ 是该系统的解。
+ \item 证明 $X(n)$ 满足 \eqref{e:6.6.2}。
+ \item 设记忆在 $n_0$ 开始，证明零解一致稳定当且仅当存在 $M>0$，使得 $\|x(n;n_0,x_0)\|\le M\|x_0\|$ 对一切 $n\ge n_0$、所有 $x_0$ 和 $n_0$ 成立。
+ \item 在 $\widetilde B$ 的收敛半径小于 $1$ 的条件下，证明零解一致渐近稳定当且仅当存在 $M>0$ 和 $\nu\in(0,1)$，使得
+ \[
+ \|x(n;n_0,x_0)\|\le M\nu^{n-n_0}\|x_0\|,\qquad n\ge n_0 .
+ \]
+ 原题的估计缺少初值因子，而且对一般的绝对可和核，渐近衰减未必是指数衰减。可用 §6.3 末的标量反例说明后一点。
+ \item 分别用 (a) $Z$ 变换、(b) 定理 6.27 求解
+ \[
+ \begin{aligned}
+ x(n+1)&=-2\sqrt3\,x(n)+\sum_{r=0}^n
+      2^{n-r}3^{1/[2(n-r+1)]}x(r)+2^n3^{n/2},\\
+ x(0)&=0.
+ \end{aligned}
+ \]
+ \item 分别用 (a) $Z$ 变换、(b) 定理 6.27 求解
+ \[
+ x(n+1)=\tfrac12x(n)+\sum_{r=0}^n(n-r)x(r)+n.
+ \]
+ 把 $x(0)$ 作为参数。
+ \item 考察 \eqref{e:6.6.1} 中 $x(0)=0$ 且
+ \[
+ A=\begin{pmatrix}-\sqrt2&0\\0&-\sqrt6\end{pmatrix},\qquad
+ B(n)=\begin{pmatrix}2^{-n/2}&0\\0&6^{-n/2}\end{pmatrix}
+ \]
+ 的平面系统。(a) 求齐次系统的基本矩阵 $X(n)$。(b) 用定理 6.27 求 $g(n)=(n,0)^{\mathsf T}$ 时的解。
+ \item 考察 $\Delta x(n)=\sum_{j=0}^nB(n-j)x(j)+g(n)$，其中 $B(n)=\operatorname{diag}(1,2^n)$。(a) 解 $g(n)=0$ 时的齐次系统。(b) 用定理 6.27 求 $g(n)=(a,0)^{\mathsf T}$ 时的解，其中 $a$ 为常数。
+ \item 考察
+\begin{equation*}\tag{6.6.7}\label{e:6.6.7}
+ y(n+1)=Ay(n)+g(n),\qquad y(0)=y_0.
+\end{equation*}
+ 用 $Z$ 变换证明：
+ \begin{enumerate}[label=(\alph*)]
+  \item $A^n=Z^{-1}[z(zI-A)^{-1}]$。
+  \item $\sum_{r=0}^{n-1}A^{n-r-1}g(r)=Z^{-1}[(zI-A)^{-1}\widetilde g(z)]$。
+  \item 解为 $Z^{-1}[z(zI-A)^{-1}]y_0+Z^{-1}[(zI-A)^{-1}\widetilde g(z)]$。
+ \end{enumerate}
+ \item 从 \eqref{e:6.6.5} 证明存在 $R>0$，使得 $\det[zI-A-\widetilde B(z)]\ne0$ 对 $|z|>R$ 成立。
+ \item[] 第 11、12 题用第 9 题的方法求解 \eqref{e:6.6.7}。
+ \item $A=\begin{pmatrix}3&-2\\1&0\end{pmatrix}$，$g(n)=(n,3)^{\mathsf T}$，$y(0)=0$。\emph{译注。}原书给出的 $g(n)$ 有三项，系数矩阵只有两行。这里保留前两项，使维数一致。
+ \item $A=\begin{pmatrix}1/2&1\\0&1/2\end{pmatrix}$，$g(n)=0$。
+ \item 证明 \eqref{e:6.6.1} 解的存在性和唯一性。
+\end{enumerate}
+% ===== END chapters/06-variation-of-constants.tex =====
+
+% ===== BEGIN chapters/06-laplace-comparison.tex =====
+% 原书印页 308–311，上传 PDF 第 324–327 页。
+\section{\texorpdfstring{$Z$}{Z} 变换与 Laplace 变换}
+
+不熟悉 Laplace 变换的读者可以略过本节。Laplace 变换在微分方程中的作用，类似于 $Z$ 变换在差分方程中的作用。连续函数 $f(t)$ 的 Laplace 变换定义为
+\[
+ \widehat f(s)=\mathcal L[f(t)]=\int_0^\infty \mathrm e^{-st}f(t)\,\mathrm dt.
+\]
+以单位步长对积分采样并用离散和代替，得到 $\sum_{n\ge0}\mathrm e^{-sn}f(n)$。令 $z=\mathrm e^s$，这个和便是样本序列 $f(n)$ 的 $Z$ 变换 $\sum_{n\ge0}f(n)z^{-n}$。对 $s=\alpha+\mathrm i\beta$，
+\[
+ z=\mathrm e^\alpha\mathrm e^{\mathrm i\beta}
+   =\mathrm e^\alpha\mathrm e^{\mathrm i(\beta+2m\pi)},\qquad m\in\mathbb Z.
+\]
+因此，每个非零的 $z$ 对应无穷多个 $s$。在工程中，$s$ 平面常称为频域。$s$ 的实部为负当且仅当 $|z|<1$。对于常系数线性微分方程，渐近稳定要求特征根都在左半平面；对于常系数线性差分方程，相应条件是特征根都在单位圆内。
+
+还可以借助双线性变换，把离散系统的稳定性检验转化为左半平面根的检验。设差分方程的特征方程为
+\[
+ P(z)=a_0z^n+a_1z^{n-1}+\cdots+a_n=0,\qquad a_0\ne0 .
+\]
+令 $z=(s+1)/(s-1)$，其逆为 $s=(z+1)/(z-1)$。如图~\ref{fig:elaydi-6.7} 所示，$s$ 平面的左半平面与 $z$ 平面的开单位圆盘一一对应。事实上，如果 $s=\alpha+\mathrm i\beta$，则
+\[
+ |z|^2=\frac{(\alpha+1)^2+\beta^2}{(\alpha-1)^2+\beta^2}<1
+ \quad\Longleftrightarrow\quad \alpha<0.
+\]
+
+
+% ===== BEGIN figures/06-bilinear.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,x=1.1cm,y=1.1cm]
+  \fill[blue!11] (0,0) circle (1);
+  \draw[blue!65!black,thick] (0,0) circle (1);
+  \draw[gray,->] (-1.45,0)--(1.65,0) node[right] {$\operatorname{Re}z$};
+  \draw[gray,->] (0,-1.3)--(0,1.42) node[above] {$\operatorname{Im}z$};
+  \node[below right,font=\small] at (1,0) {$1$};
+  \node[font=\small] at (0,-1.66) {$z$ 平面};
+  \draw[<->,thick,blue!65!black] (2.5,0)--(4.38,0) node[midway,above] {$z=\dfrac{s+1}{s-1}$};
+  \begin{scope}[xshift=7.1cm]
+   \fill[blue!11] (-1.38,-1.3) rectangle (0,1.3);
+   \draw[gray,->] (-1.44,0)--(1.17,0) node[right] {$\operatorname{Re}s$};
+   \draw[blue!65!black,thick,->] (0,-1.3)--(0,1.42) node[above] {$\operatorname{Im}s$};
+   \node[font=\small] at (0,-1.66) {$s$ 平面};
+  \end{scope}
+ \end{tikzpicture}
+ \caption{双线性变换把左半平面映到单位圆盘。}\label{fig:elaydi-6.7}
+\end{figure}
+% ===== END figures/06-bilinear.tex =====
+
+
+现在把 $z=(s+1)/(s-1)$ 代入 $P$，再乘以 $(s-1)^n$，得到
+\[
+ \begin{aligned}
+ Q(s)&=a_0(s+1)^n+a_1(s+1)^{n-1}(s-1)+\cdots+a_n(s-1)^n\\
+ &=b_0s^n+b_1s^{n-1}+\cdots+b_n .
+ \end{aligned}
+\]
+若 $P(1)=0$，差分方程已经有单位圆上的根；否则 $b_0=P(1)\ne0$。同时 $Q(1)=2^na_0\ne0$，所以不会引入 $s=1$ 这一根。在排除 $z=1$ 后，可以用 Routh 稳定判据 [102] 检验 $Q$ 的根是否全在左半平面，等价地判定 $P$ 的根是否全在单位圆内。这里不进一步展开这种计算。
+
+\FloatBarrier
+
+% ===== BEGIN chapters/06-transform-table.tex =====
+% 原书表 6.1，印页 311，上传 PDF 第 327 页。
+\begin{table}[!htbp]
+ \centering
+ \caption{$Z$ 变换对}\label{tab:elaydi-6.1}
+ \small
+ \renewcommand{\arraystretch}{1.37}
+ \begin{tabular}{@{}r l l@{}}
+ \toprule
+ 序号 & $x(n)$（$n\ge0$） & $\widetilde x(z)=\sum_{n\ge0}x(n)z^{-n}$\\
+ \midrule
+ 1 & $1$ & $z/(z-1)$\\
+ 2 & $a^n$ & $z/(z-a)$\\
+ 3 & $a^{n-1}$（$n\ge1$），$x(0)=0$ & $1/(z-a)$\\
+ 4 & $n$ & $z/(z-1)^2$\\
+ 5 & $n^2$ & $z(z+1)/(z-1)^3$\\
+ 6 & $n^3$ & $z(z^2+4z+1)/(z-1)^4$\\
+ 7 & $n^k$ & $(-1)^kD^k[z/(z-1)]$\\
+ 8 & $na^n$ & $az/(z-a)^2$\\
+ 9 & $n^2a^n$ & $az(z+a)/(z-a)^3$\\
+ 10 & $n^3a^n$ & $az(z^2+4az+a^2)/(z-a)^4$\\
+ 11 & $n^ka^n$ & $(-1)^kD^k[z/(z-a)]$\\
+ 12 & $\sin(n\omega)$ & $z\sin\omega/(z^2-2z\cos\omega+1)$\\
+ 13 & $\cos(n\omega)$ & $z(z-\cos\omega)/(z^2-2z\cos\omega+1)$\\
+ 14 & $a^n\sin(n\omega)$ & $az\sin\omega/(z^2-2az\cos\omega+a^2)$\\
+ 15 & $a^n\cos(n\omega)$ & $z(z-a\cos\omega)/(z^2-2az\cos\omega+a^2)$\\
+ 16 & $\delta_0(n)$ & $1$\\
+ 17 & $\delta_m(n)$ & $z^{-m}$\\
+ 18 & $a^n/n!$ & $\mathrm e^{a/z}$\\
+ 19 & $\cosh(n\omega)$ & $z(z-\cosh\omega)/(z^2-2z\cosh\omega+1)$\\
+ 20 & $\sinh(n\omega)$ & $z\sinh\omega/(z^2-2z\cosh\omega+1)$\\
+ 21 & $1/n$（$n\ge1$），$x(0)=0$ & $\log[z/(z-1)]$\\
+ 22 & $\mathrm e^{-\omega n}x(n)$ & $\widetilde x(\mathrm e^\omega z)$\\
+ 23 & $n^{\underline{2}}=n(n-1)$ & $2z/(z-1)^3$\\
+ 24 & $n^{\underline{3}}=n(n-1)(n-2)$ & $3!\,z/(z-1)^4$\\
+ 25 & $n^{\underline{k}}=n(n-1)\cdots(n-k+1)$ & $k!\,z/(z-1)^{k+1}$\\
+ 26 & $x(n-k)$ & $z^{-k}\widetilde x(z)$\\
+ 27 & $x(n+k)$ & $z^k\widetilde x(z)-\sum_{r=0}^{k-1} x(r)z^{k-r}$\\
+ \bottomrule
+ \end{tabular}
+
+ \medskip
+ \begin{minipage}{.94\textwidth}
+ \footnotesize
+ 表中均取 $x(n)=0$（$n<0$），$D=z\,\mathrm d/\mathrm dz$，$k,m$ 为非负整数，$a^0=1$。各式在相应变换的收敛域内使用。第 21 项的对数取在 $z=\infty$ 处为零的解析支。第 14 项分子的正弦不含下标 $n$，已按 \eqref{e:6.1.14} 订正。
+ \end{minipage}
+\end{table}
+% ===== END chapters/06-transform-table.tex =====
+
+\FloatBarrier
+% ===== END chapters/06-laplace-comparison.tex =====

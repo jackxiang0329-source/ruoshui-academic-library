@@ -1,0 +1,107 @@
+% !TeX program = xelatex
+% 《数学图标：二十个关键图像的探索》中文数学专著排版主文件
+% 原著 Claudi Alsina and Roger B. Nelsen, 2011
+\documentclass[lang=cn,chinesefont=nofont,scheme=chinese,color=blue]{elegantbook}
+\usepackage{fontspec,amsmath,amssymb,mathtools,graphicx,booktabs,enumitem,needspace,multicol}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=none,skip=6pt,justification=centering}
+\usetikzlibrary{calc,arrows.meta,patterns}
+\geometry{a4paper,inner=26mm,outer=23mm,top=27mm,bottom=25mm,headheight=15pt}
+% 保留官方 ElegantBook 4.7 自身的英文字体、章标题与定理排版。
+% 官方 nofont 模式由本文指定中文字体，缺字体时明确报错，禁止生成乱码。
+\definecolor{elegantblue}{HTML}{156E8B}
+\definecolor{elegantdeep}{HTML}{173B50}
+\definecolor{elegantgold}{HTML}{B38A47}
+\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{\PackageError{icons-of-mathematics}{Missing Noto Serif CJK SC}{Install fonts-noto-cjk before XeLaTeX}}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{\PackageError{icons-of-mathematics}{Missing Noto Sans CJK SC}{Install fonts-noto-cjk before XeLaTeX}}
+% 中文数学专著：段首缩进两汉字，段间不额外空行，以行距区分行文层次。
+\setlength{\parindent}{2\ccwd}
+\setlength{\parskip}{0pt plus .08em}
+\linespread{1.26}
+\frenchspacing
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=1.5em
+\setlist[enumerate]{leftmargin=2.5em,itemsep=2pt,topsep=4pt,parsep=0pt}
+\renewcommand{\proofname}{证明}
+% 偶数页及奇数页采取同一清晰的页码层次，避免多余装饰与错置页眉。
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+% 严格模式：所有原书图必须在编译前由私有流水线合法提取，不允许缺图时静默省略。
+% 书籍图像来源与未核验范围记录在 quality-check.md；Private CI 不存储原始书籍。
+\newcommand{\figfromsource}[1]{%
+  \IfFileExists{figures/fig-#1.png}{%
+    \begin{figure}[!htbp]
+      \centering
+      \includegraphics[width=.94\linewidth,height=.40\textheight,keepaspectratio]{figures/fig-#1.png}
+      \caption{}\label{fig:#1}
+    \end{figure}%
+  }{%
+    \PackageError{icons-of-mathematics}{Missing source image figures/fig-#1.png}{Extract and verify all 481 figures from the authorized original PDF before compiling.}%
+  }%
+}
+% 原书书末《挑战题解答》专用插图，按S章号.图号保持原书编号。
+\newcommand{\solfigfromsource}[1]{%
+  \IfFileExists{figures/fig-#1.png}{%
+    \begin{figure}[!htbp]
+      \centering
+      \includegraphics[width=.94\linewidth,height=.38\textheight,keepaspectratio]{figures/fig-#1.png}
+      \caption*{图 #1}\label{fig:#1}
+    \end{figure}%
+  }{%
+    \PackageError{icons-of-mathematics}{Missing source image figures/fig-#1.png}{Extract and verify all 481 figures from the authorized original PDF before compiling.}%
+  }%
+}
+\begin{document}
+\frontmatter
+\input{frontmatter/cover-tikz}
+\chapter*{原著信息}
+\addcontentsline{toc}{chapter}{原著信息}
+\noindent 原书：\textit{Icons of Mathematics: An Exploration of Twenty Key Images}。\par
+\noindent 作者：Claudi Alsina（克劳迪·阿尔西纳）、Roger B. Nelsen（罗杰·B. 尼尔森）。\par
+\noindent 出版：美国数学协会（The Mathematical Association of America），2011 年；Dolciani Mathematical Expositions 第 45 种。\par
+\noindent ISBN：纸本 978-0-88385-352-8；电子版 978-0-88385-986-5。\par
+\medskip
+本书依据2011年英文原著编译，原著书名、作者署名、数学记号及参考文献资料予以保留。涉及原著文字、图片及历史资料的公开传播与出版，须事先取得相应权利许可。
+\chapter*{献辞}
+\addcontentsline{toc}{chapter}{献辞}
+谨将本书献给我们生命中的那些图标——我们的英雄、导师与挚爱之人。
+\input{chapters/frontmatter-combined}
+\tableofcontents
+\mainmatter
+\input{chapters/ch01}
+\input{chapters/ch02}
+\input{chapters/ch03}
+\input{chapters/ch04}
+\input{chapters/ch05}
+\input{chapters/ch06}
+\input{chapters/ch07}
+\input{chapters/ch08}
+\input{chapters/ch09}
+\input{chapters/ch10}
+\input{chapters/ch11}
+\input{chapters/ch12}
+\input{chapters/ch13}
+\input{chapters/ch14}
+\input{chapters/ch15}
+\input{chapters/ch16}
+\input{chapters/ch17}
+\input{chapters/ch18}
+\input{chapters/ch19}
+\input{chapters/ch20}
+\backmatter
+\chapter*{挑战题解答}
+\addcontentsline{toc}{chapter}{挑战题解答}
+\noindent 原书指出，许多挑战题有多种解法；这里为每道题给出一种解法，同时鼓励读者寻找其他方法。
+\input{solutions/sol01}
+\input{solutions/sol06}
+\input{solutions/sol11}
+\input{solutions/sol16}
+\input{backmatter/book-endmatter-combined}
+\end{document}

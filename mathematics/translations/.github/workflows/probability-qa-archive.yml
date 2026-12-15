@@ -1,0 +1,23 @@
+name: Probability QA source archive integrity
+
+on:
+  pull_request:
+    paths:
+      - 'books/misiewicz-probability-zh/qa/**'
+      - 'books/misiewicz-probability-zh/progress.md'
+      - 'books/misiewicz-probability-zh/quality-check.md'
+      - '.github/workflows/probability-qa-archive.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'books/misiewicz-probability-zh/qa/**'
+      - 'books/misiewicz-probability-zh/progress.md'
+      - 'books/misiewicz-probability-zh/quality-check.md'
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify 12 original Git blobs and report references
+        run: python3 books/misiewicz-probability-zh/qa/verify_source_archive.py

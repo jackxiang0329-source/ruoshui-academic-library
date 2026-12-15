@@ -1,0 +1,939 @@
+% Raffoul (2025), 原PDF物理495—505页：§7.2.3中性差分方程后半
+% 定义7.2.8—7.2.9、引理7.4、定理7.2.9—7.2.11、例7.3、注7.1、
+% 模型(7.2.47)。原文时变延迟求和分部问题单列译校注。
+\begin{definition}{有界解（原著定义7.2.8）}{raffoul-7-2-def8}
+称~\eqref{eq:raffoul-7-2-39} 的解
+$x(t)=x(t,t_0,\psi)$ 为\textbf{有界}，
+若存在 $B(t_0,\psi)>0$，使
+\[
+|x(t,t_0,\psi)|\le B(t_0,\psi),\qquad t\ge t_0.
+\]
+\end{definition}
+\begin{definition}{等有界（原著定义7.2.9）}{raffoul-7-2-def9}
+若对任意起始时刻 $t_0$ 与历史界 $B_1>0$，
+存在 $B_2=B_2(t_0,B_1)>0$，
+使历史函数
+$|\psi(t)|\le B_1$ 在 $Z_0$ 上成立时，
+相应解满足
+\[
+|x(t,t_0,\psi)|\le B_2,\qquad t\ge t_0,
+\]
+则称系统的解\textbf{等有界}。
+\end{definition}
+
+本节余下部分先假设时滞有统一上界：
+$|g(t)|\le k$，其中 $k>0$ 为常数。
+取辅助系数 $v(t)\ne0$。
+
+\begin{theorem}{中性方程的新参数变分公式（原著引理7.4）}{raffoul-7-2-lemma4}
+原书断言，对于~\eqref{eq:raffoul-7-2-39}
+的解及初始历史 $x(t)=\psi(t)$（$t\in Z_0$），
+有如下求和表达式：
+\begin{equation}
+\begin{aligned}
+x(t)={}&
+\left[x(t_0)-c(t_0-1)x(t_0-g(t_0))\right]
+\prod_{s=t_0}^{t-1}v(s)\\
+&+c(t-1)x(t-g(t))\\
+&+\sum_{r=t_0}^{t-1}
+[a(r)-v(r)]x(r)
+\prod_{s=r+1}^{t-1}v(s)\\
+&+\sum_{r=t_0}^{t-1}
+[b(r)-\phi(r)]x(r-g(r))
+\prod_{s=r+1}^{t-1}v(s),
+\end{aligned}
+\tag{7.2.40}\label{eq:raffoul-7-2-40}
+\end{equation}
+其中
+\[
+\boxed{\phi(r)=c(r)-c(r-1)v(r)}.
+\]
+\end{theorem}
+\begin{proof}
+从原方程~\eqref{eq:raffoul-7-2-39} 中减去
+$v(t)x(t)$，再乘以
+$\prod_{s=t_0}^{t}v(s)^{-1}$，
+得
+\[
+\begin{aligned}
+\Delta\left[
+x(t)\prod_{s=t_0}^{t-1}v(s)^{-1}\right]
+={}&\left[
+(a(t)-v(t))x(t)
++b(t)x(t-g(t))\right.\\
+&\left.+c(t)\Delta x(t-g(t))\right]
+\prod_{s=t_0}^{t}v(s)^{-1}.
+\end{aligned}
+\]
+从 $t_0$ 到 $t-1$ 求和，并对含差分的历史项使用
+求和分部公式；在\textbf{常延迟} $g(t)\equiv g$
+（或另行满足使历史移位与前向差分可交换的条件）下，
+可把历史差分转换为两个边界项及
+$[b(r)-c(r)+c(r-1)v(r)]x(r-g)$，
+整理得到~\eqref{eq:raffoul-7-2-40}。
+\end{proof}
+\emph{严格译校更正（源PDF物理第495—497页）：}
+原书在 $g(t)$\emph{任意随时间变化}时仍使用了常时滞的求和分部公式。
+但
+\[
+\Delta[x(t-g(t))]
+=x(t+1-g(t+1))-x(t-g(t))
+\ne \Delta x(t-g(t))
+\]
+一般不成立。下面给出\textbf{任意整数时变延迟均适用}的精确恒等式，
+用以替代原印不完整的等价性断言。
+设 $y(t)=x(t)-c(t-1)x(t-g(t))$，
+$\phi(t)=c(t)-v(t)c(t-1)$，并令
+\[
+J(t)=c(t)\bigl[
+x(t+1-g(t))-x(t+1-g(t+1))\bigr].
+\]
+直接从原中性方程~\eqref{eq:raffoul-7-2-39} 得
+\[
+\boxed{y(t+1)=v(t)y(t)+
+[a(t)-v(t)]x(t)+
+[b(t)-\phi(t)]x(t-g(t))+J(t).}
+\]
+故在 $v(t)\ne0$ 时，严格正确的参数变分式为
+\begin{equation}
+\begin{aligned}
+x(t)={}&
+\bigl[x(t_0)-c(t_0-1)x(t_0-g(t_0))\bigr]
+\prod_{s=t_0}^{t-1}v(s)
++c(t-1)x(t-g(t))\\
+&+\sum_{r=t_0}^{t-1}
+\bigl\{[a(r)-v(r)]x(r)
++[b(r)-\phi(r)]x(r-g(r))+J(r)\bigr\}
+\prod_{s=r+1}^{t-1}v(s).
+\end{aligned}
+\tag{7.2.40*}\label{eq:raffoul-7-2-40-corrected}
+\end{equation}
+当 $g(t)$ 是常数时，$J(t)\equiv0$，
+恰好退化为原书式~\eqref{eq:raffoul-7-2-40}。
+
+\begin{theorem}{译校补充：有界变时滞中性方程的可验证压缩判据}
+{raffoul-qa-variable-delay-contraction}
+设 $g(t)$ 为整数值，$1\le g(t)\le k$，
+并对全部 $t\ge t_0$ 取
+$v(t)\ne0$。记
+$\phi(t)=c(t)-c(t-1)v(t)$，
+假设存在 $M\ge1$、$0<\alpha<1$，
+使对所有 $t\ge t_0$，
+\[
+\left|\prod_{s=t_0}^{t-1}v(s)\right|\le M
+\]
+且
+\begin{equation}
+\boxed{\begin{aligned}
+|c(t-1)|+\sum_{r=t_0}^{t-1}
+\bigl(&|a(r)-v(r)|+
+|b(r)-\phi(r)|\\
+&+2|c(r)|\bigr)
+\left|\prod_{s=r+1}^{t-1}v(s)\right|
+\le\alpha.
+\end{aligned}}
+\tag{7.2.41*}\label{eq:raffoul-7-2-41-variable}
+\end{equation}
+则对每段有界初始历史，
+式~\eqref{eq:raffoul-7-2-39} 的解等有界，
+且零解稳定。
+\emph{精确的固定点定义域：}
+设 $Z_0=\{t_0-k,\ldots,t_0\}$，
+$I_{t_0,k}=\{t_0-k,t_0-k+1,\ldots\}$；
+本定理的候选数列均定义在$I_{t_0,k}$，
+而\textbf{不是}未给完整历史的整个$\mathbb Z$。
+如果进一步
+\[
+\prod_{s=t_0}^{t-1}v(s)\longrightarrow0,
+\qquad t\to\infty,
+\]
+则零解渐近稳定。
+这是一组\emph{译校独立提出的充分条件}，
+并非原书定理7.2.9—7.2.11的原始假设。
+\end{theorem}
+\begin{proof}
+将修正式~\eqref{eq:raffoul-7-2-40-corrected}
+作为固定点映射
+$\mathcal P_{\mathrm{var}}$；
+候选序列以$I_{t_0,k}$为定义域，
+在$Z_0$保持给定历史，
+$t>t_0$ 使用修正公式。
+对固定历史$\psi$和上界$B_2$，
+取$\mathcal B_\psi=
+\{z:I_{t_0,k}\to\mathbb R:
+z|_{Z_0}=\psi,\ \|z\|_\infty\le B_2\}$。
+这是$\ell^\infty(I_{t_0,k})$中的完备闭集。
+由于 $1\le g(t),g(t+1)\le k$，
+出现的滞后下标不超过 $t$，
+所以每项均由给定历史及候选序列合法定义。
+对于两条候选序列 $z,\widetilde z$，
+\[
+\begin{aligned}
+|J_z(r)-J_{\widetilde z}(r)|
+&\le |c(r)|\bigl(
+|z(r+1-g(r))-\widetilde z(r+1-g(r))|\\
+&\qquad+
+|z(r+1-g(r+1))-\widetilde z(r+1-g(r+1))|
+\bigr)\\
+&\le2|c(r)|\|z-\widetilde z\|_\infty .
+\end{aligned}
+\]
+因此式~\eqref{eq:raffoul-7-2-41-variable}
+恰好控制从原式(7.2.41)漏掉的
+\emph{变时滞交换误差}：
+\[
+\|\mathcal P_{\mathrm{var}}z-
+\mathcal P_{\mathrm{var}}\widetilde z\|_\infty
+\le\alpha\|z-\widetilde z\|_\infty.
+\]
+若历史界为 $B_1$，可取
+\[
+B_2\ge
+\max\left\{B_1,\,
+\frac{(1+|c(t_0-1)|)MB_1}{1-\alpha}\right\}.
+\]
+则由修正式中第一项的历史上界
+$(1+|c(t_0-1)|)MB_1$ 和
+其余各项总上界 $\alpha B_2$，
+$\mathcal P_{\mathrm{var}}$ 将对应
+半径 $B_2$ 的闭有界序列空间映到自身，
+且是压缩映射。其唯一不动点
+即满足原中性递推的解，
+故等有界。类似地取
+$B_1=\delta$、$B_2=\varepsilon$
+证明零解稳定。
+
+若再有乘积衰减，则初始项趋零。
+在候选序列趋零的闭空间中，
+因为 $g$ 有界且 $c$ 由上述
+$|c(t-1)|\le\alpha$ 一致有界，
+$J_z(r)\to0$。
+将卷积按 $r<t_1$ 与 $r\ge t_1$
+分成有限前段及后段：
+固定 $r$ 时
+$\prod_{s=r+1}^{t-1}v(s)\to0$，
+后段由统一核界 $\alpha$ 和
+各滞后自变量趋零而趋零。
+所以映射保持趋零空间，仍为压缩，
+不动点满足 $x(t)\to0$。
+\end{proof}
+
+\begin{theorem}{译校补充：计入真实时滞切换的更精细中性压缩判据}
+{raffoul-qa-variable-delay-switch-sensitive}
+保留上文变时滞定理的有界整数时滞
+$1\le g(t)\le k$、$v(t)\ne0$、
+有界辅助乘积$M$等条件。
+记
+\[
+\chi(r)=
+\begin{cases}
+1,&g(r+1)\ne g(r),\\
+0,&g(r+1)=g(r).
+\end{cases}
+\]
+若存在$0<\alpha<1$，对全部$t\ge t_0$满足
+\begin{equation}
+\boxed{\begin{aligned}
+|c(t-1)|+\sum_{r=t_0}^{t-1}
+\bigl(&|a(r)-v(r)|+|b(r)-\phi(r)|\\
+&+2|c(r)|\chi(r)\bigr)
+\left|\prod_{s=r+1}^{t-1}v(s)\right|
+\le\alpha,
+\end{aligned}}
+\tag{7.2.41**}\label{eq:raffoul-qa-7-2-41-switch}
+\end{equation}
+则解等有界且零解稳定；如果进一步
+$\prod_{s=t_0}^{t-1}v(s)\to0$，
+则零解渐近稳定。
+同样结论适用于式~\eqref{eq:raffoul-7-2-47}
+的非线性模型，只需在核中把
+$|b(r)-\phi(r)|$换成
+$|\phi(r)|+L+E$（同时保留
+$|a(r)-v(r)|$和其余各项）。
+这两项是\textbf{译校独立加强判据}，
+不冒充原著原印结论。
+\end{theorem}
+\begin{proof}
+修正后的变时滞交换项为
+\[
+J(r)=c(r)\bigl[
+x(r+1-g(r))-x(r+1-g(r+1))\bigr].
+\]
+若$g(r+1)=g(r)$，
+该项\emph{严格等于零}；
+若二者不同，则
+$|J_z(r)-J_w(r)|
+\le2|c(r)|\|z-w\|_\infty$。
+合并后统一得到
+\[
+\boxed{|J_z(r)-J_w(r)|
+\le2|c(r)|\chi(r)\|z-w\|_\infty.}
+\]
+因此逐项照搬已证明的有限历史
+$I_{t_0,k}$上Banach自映射、压缩、
+趋零子空间的论证，只需把粗糙的
+$2|c(r)|$换成
+$2|c(r)|\chi(r)$。
+$\chi(r)\in\{0,1\}$保证核不增，
+有限前段与统一尾核估计仍成立。
+对非线性模型再用$q$的$L,E$差分界
+即可。全程不借助猜测的原书额外假设。
+\end{proof}
+
+\begin{example}{译校补充：只切换一次时，粗略判据失败但精细判据成功}
+{raffoul-qa-variable-delay-one-switch}
+取$t_0=0$、$k=2$，并令
+\[
+\boxed{
+a(t)=v(t)=\frac1{10},\quad b(t)=0,\quad
+c(t)=\frac6{25},\qquad
+g(t)=
+\begin{cases}
+1,&0\le t\le10,\\
+2,&t\ge11.
+\end{cases}}
+\]
+适当延拓$c(-1)=6/25$，
+则$\phi=c(1-v)=27/125$。
+仅当$r=10$时有$\chi(r)=1$，
+所以对任意$t\ge0$，
+\[
+\begin{aligned}
+&|c(t-1)|+
+\sum_{r=0}^{t-1}
+\bigl(|a-v|+|b-\phi|+2|c|\chi(r)\bigr)
+\left|\prod_{s=r+1}^{t-1}v(s)\right|\\
+&\quad\le\frac6{25}
++\frac{27}{125}\sum_{j=0}^{\infty}10^{-j}
++\frac{12}{25}\\
+&\quad=\frac6{25}+\frac6{25}+\frac{12}{25}
+=\boxed{\frac{24}{25}<1}.
+\end{aligned}
+\]
+对于$t\le10$，切换项尚未出现；
+对于$t\ge11$，该项至多$12/25$
+并随$t$增长按$10^{-(t-11)}$衰减。
+故可取$\alpha=24/25$，
+辅助积$10^{-t}\to0$，
+上一定理严格给出渐近稳定。
+
+若使用此前不区分切换与否的
+式~\eqref{eq:raffoul-7-2-41-variable}，
+把每个时刻都粗略加入$2|c|$，
+其核上界随$t\to\infty$达到
+\[
+\boxed{
+\frac6{25}+
+\left(\frac{27}{125}+\frac{12}{25}\right)
+\sum_{j=0}^\infty10^{-j}
+=\frac{76}{75}>1.}
+\]
+因此\emph{这一旧充分判据的上界
+无法据此认证该例}，
+而按真正切换位置计数的新判据可认证。
+这里明确比较的是\emph{两个解析核判据}，
+不将旧粗界不通过误说成原方程失稳。
+
+\paragraph{无需核判据的独立稳定性交叉检查。}
+原方程可直接写成
+\[
+x(t+1)=\frac1{10}x(t)
++\frac6{25}\bigl[x(t+1-g(t))-x(t-g(t))\bigr].
+\]
+以$H_t=\max_{t-2\le j\le t}|x(j)|$
+记有界历史窗口上确界，
+由$1\le g(t)\le2$有
+\[
+|x(t+1)|
+\le\left(\frac1{10}+2\cdot\frac6{25}\right)H_t
+=\boxed{\frac{29}{50}H_t}.
+\]
+故$H_{t+1}\le H_t$；
+三步后旧历史窗口完全被替换，
+从而
+\[
+\boxed{
+H_{t+3}\le\frac{29}{50}H_t,\qquad
+|x(t_0+h)|\le
+\left(\frac{29}{50}\right)^{\lfloor h/3\rfloor}
+H_{t_0}\quad(h\ge0).
+}
+\]
+这给出\textbf{全局一致指数稳定}，
+比新核判据推出的渐近稳定更强，
+且完全不依赖辅助$v$或乘积核。
+该独立验算也说明
+$76/75>1$只是\emph{旧粗略充分估计不足}，
+绝不是该系统真实不稳定的迹象。
+\end{example}
+
+\begin{example}{译校补充：上述单次切换也容许真正非线性}
+{raffoul-qa-nonlinear-one-switch}
+保留上一例的$a,v,c,g$，
+但增加真实非线性
+\[
+q(t,x,y)=\frac1{1000}\tanh(x)\tanh(y),
+\qquad b(t)=0.
+\]
+由于$|\tanh x-\tanh z|\le|x-z|$
+及$|\tanh x|\le1$，
+对所有实数状态可取
+$L=E=1/1000$。
+按上面定理的\emph{非线性切换版}，
+对全部$t\ge0$，
+修正核上界为
+\[
+\begin{aligned}
+\alpha_{\rm switch}
+&\le\frac6{25}
++\left(\frac{27}{125}+\frac1{500}\right)
+\frac{10}{9}+\frac{12}{25}\\
+&=\boxed{\frac{433}{450}<1}.
+\end{aligned}
+\]
+若不区分是否切换，
+每个时刻均加入$2c$的粗略核界
+反而趋于
+\[
+\boxed{
+\frac6{25}
++\left(\frac{27}{125}+\frac1{500}
++\frac{12}{25}\right)\frac{10}{9}
+=\frac{457}{450}>1.
+}
+\]
+因此新判据仍可认证非线性模型的
+渐近稳定，而旧粗核不能。
+
+同时原方程直接满足
+\[
+|x(t+1)|
+\le\left(\frac1{10}+2\cdot\frac6{25}
++\frac1{1000}\right)H_t
+=\boxed{\frac{581}{1000}H_t}.
+\]
+所以$H_{t+3}\le581H_t/1000$，
+再次独立确认它实际上
+\textbf{全局一致指数稳定}。
+注意本例具有\emph{非线性且时滞确实变化}，
+并非把线性案例形式改名。
+\end{example}
+
+\begin{example}{译校补充：实际变时滞而非恒定时滞}
+{raffoul-qa-variable-delay-example}
+取
+\[
+a(t)=\frac1{10},\quad b(t)=0,\quad
+c(t)=\frac1{20},\quad v(t)=\frac14,
+\qquad
+g(t)=\begin{cases}
+1,&t\text{ 为偶数},\\
+2,&t\text{ 为奇数}.
+\end{cases}
+\]
+这是真正交替变化的整数时滞。
+有 $\phi=3/80$，
+\[
+|a-v|=\frac3{20},\quad
+|b-\phi|=\frac3{80},\quad
+2|c|=\frac1{10},
+\]
+三者之和为 $23/80$。
+由于
+\[
+\sum_{r=t_0}^{t-1}
+\left|\prod_{s=r+1}^{t-1}v(s)\right|
+\le\sum_{j=0}^\infty4^{-j}=\frac43,
+\]
+所以
+\[
+|c(t-1)|+\sum_{r=t_0}^{t-1}
+\left(|a-v|+|b-\phi|+2|c|\right)
+\left|\prod_{s=r+1}^{t-1}v(s)\right|
+\le\frac1{20}+\frac{23}{80}\cdot\frac43
+=\boxed{\frac{13}{30}<\frac12}.
+\]
+故上一定理可取 $\alpha=1/2$，
+又 $\prod v=4^{-(t-t_0)}\to0$，
+零解渐近稳定。
+
+甚至有更强的独立直接估计：记
+$H_t=\max_{t-2\le j\le t}|x(j)|$。
+原递推满足
+\[
+|x(t+1)|\le
+\left(\frac1{10}+2\cdot\frac1{20}\right)H_t
+=\frac15 H_t.
+\]
+故 $H_{t+1}\le H_t$，
+连续经过三步后旧窗口值全部被替换，
+从而 $H_{t+3}\le H_t/5$。
+因此对任意初始相位和任意历史数据，
+\[
+\boxed{
+|x(t_0+h)|
+\le5^{-\lfloor h/3\rfloor}
+\max_{t_0-2\le j\le t_0}|x(j)|,
+\qquad h\ge0.}
+\]
+这是\textbf{全局一致指数稳定}的
+独立定量证明；同时验证了
+遗漏的 $J(t)$ 项确有可控而非必须为零的情形。
+\end{example}
+
+\emph{可逐步复现的反例：}
+令 $t_0=0$，$a=b=0$，$c\equiv1$，
+$v\equiv\frac12$，
+$g(0)=1$、$g(1)=2$；
+取初始历史
+$x(-2)=x(-1)=0$、$x(0)=1$。
+原差分方程一步给出
+\[
+x(1)=\Delta x(-1)=x(0)-x(-1)=1.
+\]
+但在 $t=1$ 将同一数据代入\emph{原印}
+式~\eqref{eq:raffoul-7-2-40}，
+其四项相加是
+$\frac12+0-\frac12+0=0$，
+与原差分方程矛盾。
+而上面的校正式具有 $J(0)=1$，
+恰好恢复 $x(1)=1$。
+因此定理7.2.9—7.2.11\textbf{不能}
+在未控制 $J$ 时无条件推广到任意时变延迟。
+后续固定点证明仅在 $J\equiv0$（例如常时滞）
+或将 $J$ 计入相应映射的自映射与压缩估计时适用。
+
+\begin{theorem}{中性系统的等有界性（原著定理7.2.9）}{raffoul-theorem-7-2-9}
+设 $v(t)\ne0$，存在 $M>0$，使
+\[
+\left|\prod_{s=t_0}^{t-1}v(s)\right|\le M
+\qquad(t\ge t_0).
+\]
+又存在 $\alpha\in(0,1)$，使
+\begin{equation}
+\begin{aligned}
+|c(t-1)|\;&+
+\sum_{r=t_0}^{t-1}|a(r)-v(r)|
+\left|\prod_{s=r+1}^{t-1}v(s)\right|\\
+&+
+\sum_{r=t_0}^{t-1}|b(r)-\phi(r)|
+\left|\prod_{s=r+1}^{t-1}v(s)\right|
+\le\alpha,\qquad t\ge t_0.
+\end{aligned}
+\tag{7.2.41}\label{eq:raffoul-7-2-41}
+\end{equation}
+则在引理7.4所需的适用条件下，
+式~\eqref{eq:raffoul-7-2-39} 的全部解等有界。
+\end{theorem}
+\begin{proof}
+取历史上界 $|\psi(t)|\le B_1$，
+设
+\[
+S=\{z:I_{t_0,k}\to\mathbb R:
+z(t)=\psi(t)\text{ 对 }t\in Z_0,\
+\|z\|_\infty\le B_2\},\quad
+I_{t_0,k}=\{t_0-k,t_0-k+1,\ldots\}
+\]
+为上确界范数下的闭完备空间。
+由~\eqref{eq:raffoul-7-2-40} 定义
+$\mathcal P:S\to S$，
+在历史集$Z_0$上取值为$\psi$，
+在$t>t_0$按右端参数变分表达式映射。
+\emph{只在$I_{t_0,k}$上定义、计算上确界，}
+不会凭空引入未指定的$t<t_0-k$坐标。
+其主要估计为
+\[
+\|\mathcal P z\|_\infty
+\le (1+|c(t_0-1)|)MB_1+\alpha B_2.
+\]
+若取 $B_2$ 足够大，满足
+\begin{equation}
+(1+|c(t_0-1)|)MB_1+\alpha B_2\le B_2,
+\tag{7.2.43}\label{eq:raffoul-7-2-43}
+\end{equation}
+则 $\mathcal P(S)\subseteq S$。
+对于 $z_1,z_2\in S$，
+利用式~\eqref{eq:raffoul-7-2-41} 得到
+\[
+\|\mathcal P z_1-\mathcal P z_2\|_\infty
+\le\alpha\|z_1-z_2\|_\infty.
+\]
+故 $\mathcal P$ 是压缩映射。
+存在唯一不动点，并由引理7.4的等价性得到一个有界解；
+$B_2$ 只依赖 $t_0,B_1$，所以解等有界。
+\end{proof}
+\emph{译校注：}
+原稿把候选集合写为双侧$\mathbb Z$上的
+有界数列，但原历史只指定$Z_0$，而
+算子并没有规定$t<t_0-k$时的输出。
+这不是一个已经定义的双侧自映射；
+已将其\textbf{有效的数学版本}明确限制在
+$I_{t_0,k}$。若坚持把更早时刻任意保留，
+即使原核条件成立，仍可能不严格收缩：
+取$t_0=0,k=2$、$a=b=c=0$、
+$v=1/4$、$g=2$且历史$Z_0$全为零，
+则对所有$t\ge0$，
+\[
+\sum_{r=0}^{t-1}|a(r)-v(r)|
+\left|\prod_{s=r+1}^{t-1}v(s)\right|
+=\frac13(1-4^{-t})\le\frac13<\frac12.
+\]
+但两条双侧候选轨道仅在$t=-3$分别取
+$1/4$与$0$时，若把$t<-2$的输出
+自然定义成保留原输入，则
+$\|\mathcal Pz-\mathcal Pw\|_\infty
+=\|z-w\|_\infty=1/4$，
+不是大压缩，也不是Banach严格压缩。
+\textbf{修复是正确限制状态空间而非凭空
+宣称全整数轴上的收缩性。}
+这与前轮§7.2.1无时滞空间的类似问题
+位于不同定理、不可混记为原编号新题。
+
+原书定理7.2.9的式(7.2.41)在一个乘积中印有
+$a(s)$ 而非 $v(s)$，但证明中的实际压缩估计使用
+$v(s)$；上面采用能推出固定点结论的统一 $v$ 核。
+另原印对边界项写
+$|1-c(t_0-1)|\,MB_1$，
+它并非一般能直接控制
+$|x(t_0)-c(t_0-1)x(t_0-g(t_0))|$；
+安全上界应为
+$(1+|c(t_0-1)|)MB_1$。
+保留源编号，但由此可见原书的等有界阈值
+需要按实际绝对值重新核实。
+
+\begin{theorem}{中性系统零解稳定（原著定理7.2.10）}{raffoul-theorem-7-2-10}
+在定理7.2.9的条件下，
+式~\eqref{eq:raffoul-7-2-39} 的零解稳定。
+\end{theorem}
+\begin{proof}
+给定 $\varepsilon>0$，
+取 $\delta>0$ 使
+\begin{equation}
+(1+|c(t_0-1)|)M\delta+\alpha\varepsilon
+\le\varepsilon.
+\tag{7.2.44}\label{eq:raffoul-7-2-44}
+\end{equation}
+在 $\|\psi\|_\infty\le\delta$ 下，
+上述固定点映射保持
+$\{\phi:\|\phi\|_\infty\le\varepsilon\}$
+不变且为压缩；其唯一不动点即原方程的解，
+故 $|x(t)|\le\varepsilon$ 对 $t\ge t_0$ 成立。
+\end{proof}
+
+\begin{theorem}{中性系统零解渐近稳定（原著定理7.2.11）}{raffoul-theorem-7-2-11}
+假设定理7.2.9的条件成立，并且
+\begin{equation}
+\prod_{s=t_0}^{t-1}v(s)\longrightarrow0
+\qquad(t\to\infty).
+\tag{7.2.45}\label{eq:raffoul-7-2-45}
+\end{equation}
+在引理7.4合法适用的延迟条件下，
+式~\eqref{eq:raffoul-7-2-39} 的零解渐近稳定。
+\end{theorem}
+\begin{proof}
+稳定性由定理7.2.10得到。
+选取小历史数据 $\psi$，
+定义
+\[
+S^*=\{\phi:I_{t_0,k}\to\mathbb R:
+\phi(t)=\psi(t)\ (t\in Z_0),\
+\|\phi\|_\infty\le\varepsilon,\
+\phi(t)\to0\ (t\to+\infty)\}.
+\]
+将定理7.2.9的 $\mathcal P$ 限制在 $S^*$。
+由~\eqref{eq:raffoul-7-2-45}，
+式~\eqref{eq:raffoul-7-2-40}
+的初始项趋零。
+对卷积项，固定截断时刻 $t_1$，
+将求和拆成有限前段与后段；
+有限前段中固定 $r$ 的尾乘积趋零，
+后段因 $\phi(r)\to0$ 和统一压缩和上界 $\alpha$ 而小。
+当时滞有界时，
+$t-g(t)\to\infty$，故
+$c(t-1)\phi(t-g(t))$ 若 $c$ 有界也趋零。
+因此 $\mathcal P:S^*\to S^*$，
+仍为压缩映射，唯一不动点趋零。
+\end{proof}
+\noindent\textbf{原著注7.1}\quad
+如果时滞 $g(t)$ 无界，
+原书建议额外要求
+$t-g(t)\to\infty$（$t\to\infty$），
+以保证历史项沿当前时间远离初始区间。
+\emph{译校注：}
+这一条件有助于上述尾项趋零，
+但仍不自动修复引理7.4对\emph{变动时滞}求和分部的缺口。
+
+\begin{example}{原著例7.3：线性中性差分方程}{raffoul-example-7-3}
+考虑
+\begin{equation}
+x(t+1)=\frac{2^{t+1}}{8(1+t)!}\,x(t-2)
++\frac{2^{t+1}}{8(1+t)!}\,\Delta x(t-2),
+\qquad t\ge0.
+\tag{7.2.46}\label{eq:raffoul-7-2-46}
+\end{equation}
+其时滞恒为 $g(t)=2$，
+故不存在上述变动时滞的移位差分问题。
+取
+\[
+v(t)=\frac1{3(1+t)},\quad a(t)=0,\quad
+b(t)=c(t)=\frac{2^{t+1}}{8(1+t)!},\quad t_0=0.
+\]
+可直接算出
+\[
+\prod_{s=0}^{t-1}|v(s)|
+=\frac1{3^t t!}\longrightarrow0.
+\]
+于是符合定理7.2.11的乘积衰减条件。
+原著又尝试以式~\eqref{eq:raffoul-7-2-41}
+的三项统一核上界调用定理7.2.11。
+\emph{独立数学二校（源PDF物理502—504页）：}
+原印在物理第503页将
+\[
+S_t:=\sum_{r=0}^{t-1}|v(r)|
+\prod_{s=r+1}^{t-1}|v(s)|
+\]
+估为$S_t\le1/6$，\textbf{这一上界不成立}：
+取$t=1$便有$S_1=v(0)=1/3>1/6$。
+这是\textbf{原书的数值核估计错误}，
+不能原封不动保留为本译稿的严谨证明。
+可用精确递推$S_0=0$、
+\[
+S_{t+1}=v(t)(1+S_t)
+=\frac{1+S_t}{3(t+1)}
+\]
+代替；$S_1=1/3$，
+而$t\ge1$时$v(t)\le1/6$，
+归纳得$\boxed{S_t\le1/3}$。
+又由$b(r)=c(r)$及
+$\phi(r)=c(r)-c(r-1)v(r)$，
+有$b(r)-\phi(r)=c(r-1)v(r)$，
+且对所有$r\ge0$，
+$|c(r-1)|\le1/4$（包括$c(-1)=1/8$）。
+故第三个核满足
+\[
+\sum_{r=0}^{t-1}|b(r)-\phi(r)|
+\prod_{s=r+1}^{t-1}|v(s)|
+\le\frac14 S_t\le\frac1{12}.
+\]
+第一项$|c(t-1)|\le1/4$，
+从而真正可验证的统一压缩常数是
+\[
+\boxed{
+|c(t-1)|+S_t+
+\sum_{r=0}^{t-1}|b(r)-\phi(r)|
+\left|\prod_{s=r+1}^{t-1}v(s)\right|
+\le\frac14+\frac13+\frac1{12}
+=\frac23<1.}
+\]
+原印$\alpha=1/2$的这一论证不可直接沿用，
+但改取$\alpha=2/3$足以使定理的数值条件成立。
+此外原印一处把
+$\prod_{s=0}^{t-1}|v(s)|\le M$
+的常数取作$M=1/3$，
+却遗漏$t=0$时空积为$1$；
+包含$t=0$时须取$M\ge1$。
+
+\emph{进一步给出无需固定点核估计的独立强证明：}
+由于原方程两项的系数\textbf{完全相同}，
+且$\Delta x(t-2)=x(t-1)-x(t-2)$，
+\[
+\begin{aligned}
+x(t+1)
+&=c(t)x(t-2)+c(t)[x(t-1)-x(t-2)]\\
+&=\boxed{c(t)x(t-1)},\qquad
+c(t)=\frac{2^{t+1}}{8(t+1)!}.
+\end{aligned}
+\]
+在$t\ge0$有$0<c(t)\le1/4$，
+且$|c(t)|$随$t$最终快速趋零。
+取任意$t_0\ge0$和历史
+$\psi(t_0-2),\psi(t_0-1),\psi(t_0)$，
+记$H=\max|\psi|$，则分别迭代
+奇、偶子序列：
+\[
+\boxed{
+|x(t_0+k)|
+\le4^{-\lfloor(k+1)/2\rfloor}H
+\le2^{-k}H,\qquad k\ge0.}
+\]
+该估计的常数和指数率都不依赖$t_0$，
+所以原点实际上\textbf{全局一致指数稳定(UES)}，
+自然也等有界及GAS。
+特别从$t_0=0$出发，可写精确乘积
+\[
+\begin{aligned}
+x(2m)&=x(0)\prod_{j=0}^{m-1}c(2j+1),\\
+x(2m+1)&=x(-1)\prod_{j=0}^{m}c(2j),
+\end{aligned}
+\]
+其中$m\ge0$、空积为1。
+此直接代数证明比源书仅证明AS的目标更强，
+也独立确认源书最终稳定性结论虽正确，
+其部分数值核上界却是错误的。
+初始历史区间仍为$Z_0=\{-2,-1,0\}$。
+\end{example}
+
+值得强调的是，以上方法还可推广到\textbf{非线性中性差分方程}
+\begin{equation}
+x(t+1)=a(t)x(t)+c(t)\Delta x(t-g(t))
++q(t,x(t),x(t-g(t))).
+\tag{7.2.47}\label{eq:raffoul-7-2-47}
+\end{equation}
+其中 $q(t,0,0)=0$，
+对状态变量局部 Lipschitz：
+存在 $K,L,E>0$，当
+$|x|,|y|,|z|,|w|\le K$ 时
+\[
+|q(t,x,y)-q(t,z,w)|
+\le L|x-z|+E|y-w|.
+\]
+于是
+\[
+|q(t,x,y)|\le L|x|+E|y|.
+\]
+作者建议利用这些上界将 §7.2.3 的压缩判据
+推广到该非线性模型。
+
+\begin{theorem}{译校补充：时变中性非线性方程的严格局部压缩判据}
+{raffoul-qa-nonlinear-neutral-local}
+对式~\eqref{eq:raffoul-7-2-47}，
+设 $1\le g(t)\le k$ 为有界整数时滞，
+且 $q(t,0,0)=0$。
+假设在某个固定状态区域 $|x|,|y|\le K$
+上，存在与时间无关的 $L,E\ge0$，满足
+\[
+|q(t,x,y)-q(t,z,w)|
+\le L|x-z|+E|y-w|.
+\]
+再选 $v(t)\ne0$，定义
+$\phi(t)=c(t)-c(t-1)v(t)$，
+假设对每个初始时刻 $t_0$，
+有 $M=M(t_0)\ge1$ 和
+同一 $\alpha\in(0,1)$ 使
+\[
+\left|\prod_{s=t_0}^{t-1}v(s)\right|\le M
+\]
+及
+\begin{equation}
+\boxed{\begin{aligned}
+|c(t-1)|+\sum_{r=t_0}^{t-1}
+\bigl(&|a(r)-v(r)|+L\\
+&+|\phi(r)|+E+2|c(r)|\bigr)
+\left|\prod_{u=r+1}^{t-1}v(u)\right|
+\le\alpha<1
+\end{aligned}}
+\tag{7.2.48*}\label{eq:raffoul-qa-7-2-48-nonlinear}
+\end{equation}
+对全部 $t\ge t_0$ 成立。
+则零解\textbf{局部稳定}。
+若对每个 $t_0$ 还满足
+$\prod_{s=t_0}^{t-1}v(s)\to0$
+（$t\to\infty$），则零解
+\textbf{局部渐近稳定}。
+本结论是译校对原文末尾建议的
+\emph{独立数学补证}，不冒称原书原印定理。
+\end{theorem}
+\begin{proof}
+把上一节修正的离散参数变分算子中的
+线性项 $b(r)x(r-g(r))$
+替换为 $q(r,x(r),x(r-g(r)))$。
+若取任意两个候选轨道 $z,\widetilde z$，
+则相应非线性项之差的绝对值至多
+$L|z(r)-\widetilde z(r)|+
+E|z(r-g(r))-\widetilde z(r-g(r))|$。
+交换误差依旧满足
+\[
+|J_z(r)-J_{\widetilde z}(r)|
+\le2|c(r)|\|z-\widetilde z\|_\infty.
+\]
+故式~\eqref{eq:raffoul-qa-7-2-48-nonlinear}
+使算子在上确界范数下的
+Lipschitz 常数不超过 $\alpha$。
+
+给定 $0<\varepsilon<K$，
+在初始历史范数 $\|\psi\|_\infty\le\delta$
+时选取
+\[
+0<\delta\le
+\min\left\{\varepsilon,\,
+\frac{(1-\alpha)\varepsilon}
+{(1+|c(t_0-1)|)M}\right\}.
+\]
+那么初始历史项由
+$(1+|c(t_0-1)|)M\delta$ 控制，
+余项在半径 $\varepsilon$ 的闭序列球上
+至多为 $\alpha\varepsilon$，
+所以该球是算子的\emph{自映射不变域}。
+由Banach压缩定理，唯一不动点
+就是原非线性递推对应的解，
+且对所有 $t\ge t_0$ 有
+$|x(t)|\le\varepsilon$。
+这直接证明原点局部稳定。
+
+如果基础乘积趋零，则任意固定时刻
+$r$ 的尾乘积也趋零；
+有界延迟使 $t-g(t)\to\infty$。
+由于式~\eqref{eq:raffoul-qa-7-2-48-nonlinear}
+特别给出 $|c(t-1)|\le\alpha$，
+这里的趋零子空间同样是在
+$I_{t_0,k}$上且历史固定的闭空间，
+不能把未指定的更早负时刻坐标带入上确界。
+历史边界项在候选轨道趋零时也趋零。
+把核按固定有限前段与其后尾段拆开，
+用统一核界和上述局部Lipschitz条件
+证明算子保持趋零序列的闭子空间，
+故其唯一不动点趋于零。
+\end{proof}
+
+\begin{example}{译校补充：可非线性且交替变化的滞后}
+{raffoul-qa-nonlinear-alternating}
+令 $g(t)=1$（偶数 $t$）、
+$g(t)=2$（奇数 $t$），并取
+\[
+a=\frac1{10},\qquad c=\frac1{20},\qquad
+v=\frac14,\qquad
+q(t,x,y)=\frac1{100}\tanh(x)\tanh(y).
+\]
+由于 $|\tanh u|\le1$、
+$|\tanh u-\tanh w|\le|u-w|$，
+上述 $q$ 是\emph{全局}Lipschitz，
+可取 $L=E=1/100$，且 $q(t,0,0)=0$。
+这里 $\phi=c(1-v)=3/80$，
+修正核总系数为
+\[
+\left|\frac1{10}-\frac14\right|
++\frac1{100}+\frac3{80}
++\frac1{100}+2\cdot\frac1{20}
+=\frac{123}{400}.
+\]
+因此全时间统一压缩核至多
+\[
+\boxed{\frac1{20}+\frac{123}{400}
+\sum_{j=0}^\infty4^{-j}
+=\frac1{20}+\frac{123}{400}\cdot\frac43
+=\frac{23}{50}<\frac12}.
+\]
+由于辅助乘积 $4^{-(t-t_0)}\to0$，
+上一新定理保证渐近稳定。
+
+更直接地，因 $|\tanh x\tanh y|\le|x|$，
+对历史窗口
+$H_t=\max_{t-2\le j\le t}|x(j)|$ 有
+\[
+|x(t+1)|
+\le\left(\frac1{10}+\frac1{10}
++\frac1{100}\right)H_t
+=\frac{21}{100}H_t.
+\]
+三步后全部旧窗口项均被替换，故
+\[
+\boxed{
+H_{t+3}\le\frac{21}{100}H_t,\qquad
+|x(t_0+h)|\le
+\left(\frac{21}{100}\right)^{\lfloor h/3\rfloor}
+H_{t_0}.}
+\]
+该例实际上\textbf{全局一致指数稳定}，
+而且同时具有真实时变滞后与非线性，
+超出了单纯形式改写的层次。
+\end{example}

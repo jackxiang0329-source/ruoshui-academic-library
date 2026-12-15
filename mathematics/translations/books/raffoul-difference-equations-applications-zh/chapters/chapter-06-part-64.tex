@@ -1,0 +1,237 @@
+% Raffoul (2025), 原PDF物理第436—444页，§6.4 Lyapunov函数与特征值的联系。
+\section{Lyapunov 函数与特征值的联系}
+
+考虑常系数齐次线性系统
+\begin{equation}
+\mathbf x(n+1)=A\mathbf x(n),
+\tag{6.4.1}\label{eq:raffoul-6-4-1}
+\end{equation}
+其中 $A$ 是 $k\times k$ 常矩阵。
+本节研究线性系统的特征值与 Lyapunov 函数的构造之间的联系：
+若所有特征值模长严格小于1，则存在严格下降的二次型
+Lyapunov 函数。
+
+\begin{definition}{矩阵正定性（原著定义 6.4.1）}{raffoul-matrix-definite}
+对实对称矩阵 $B\in\mathbb R^{k\times k}$，
+若对任意 $\mathbf x\ne0$ 都有
+\[
+\mathbf x^{\mathsf T}B\mathbf x>0,
+\]
+则称 $B$\textbf{正定}；
+若对任意 $\mathbf x\ne0$ 都有
+$\mathbf x^{\mathsf T}B\mathbf x<0$，
+则称 $B$\textbf{负定}。
+\end{definition}
+
+\begin{example}{原著例 6.16：单位矩阵正定}{raffoul-example-6-16}
+取 $B=I$。对非零向量
+$\mathbf x=(x_1,\ldots,x_k)^{\mathsf T}$，
+\[
+\mathbf x^{\mathsf T}I\mathbf x
+=x_1^2+\cdots+x_k^2>0.
+\]
+故单位矩阵 $I$ 正定。
+\end{example}
+
+若 $B$ 为正定对称矩阵，
+定义标量二次型
+\begin{equation}
+\boxed{V(\mathbf x)=\mathbf x(n)^{\mathsf T}B\mathbf x(n)}.
+\tag{6.4.2}\label{eq:raffoul-6-4-2}
+\end{equation}
+则 $V$ 正定，并且沿
+$\mathbf x(n+1)=A\mathbf x(n)$ 有
+\begin{equation}
+\begin{aligned}
+\Delta V(\mathbf x(n))
+&=\mathbf x(n+1)^{\mathsf T}B\mathbf x(n+1)
+-\mathbf x(n)^{\mathsf T}B\mathbf x(n)\\
+&=\boxed{\mathbf x(n)^{\mathsf T}
+(A^{\mathsf T}BA-B)\mathbf x(n)}.
+\end{aligned}
+\tag{6.4.3}\label{eq:raffoul-6-4-3}
+\end{equation}
+为使这个差分对非零向量严格为负，
+可以要求
+$A^{\mathsf T}BA-B=-C$，
+其中 $C$ 是另一个正定对称矩阵。
+由于 $B=B^{\mathsf T}$，
+矩阵 $A^{\mathsf T}BA-B$ 也对称。
+
+\noindent\textbf{原著注 6.1}\quad
+当 $B$ 正定时，存在两个正常数
+$\alpha_1,\alpha_2$，使
+\begin{equation}
+\boxed{\alpha_1\|\mathbf x\|_2^2
+\le\mathbf x^{\mathsf T}B\mathbf x
+\le\alpha_2\|\mathbf x\|_2^2}.
+\tag{6.4.4}\label{eq:raffoul-6-4-4}
+\end{equation}
+取 $\alpha_1$ 和 $\alpha_2$ 分别为
+$B$ 的最小与最大特征值即可。
+
+\begin{theorem}{离散 Lyapunov 矩阵方程（原著定理 6.4.1）}{raffoul-discrete-lyapunov-equation}
+对于给定正定对称矩阵 $C$，
+矩阵方程
+\begin{equation}
+\boxed{A^{\mathsf T}BA-B=-C}
+\tag{6.4.6}\label{eq:raffoul-6-4-6}
+\end{equation}
+存在正定对称矩阵解 $B$，
+当且仅当 $A$ 的所有特征值
+都严格位于单位圆内部，即 $\rho(A)<1$。
+\end{theorem}
+\begin{proof}
+若存在正定对称矩阵 $B,C$ 满足
+式~\eqref{eq:raffoul-6-4-6}，
+则 $V(\mathbf x)=\mathbf x^{\mathsf T}B\mathbf x$
+是严格 Lyapunov 函数：
+\[
+\Delta V=-\mathbf x^{\mathsf T}C\mathbf x<0
+\quad(\mathbf x\ne0).
+\]
+因此零解渐近稳定，按第5章谱判据
+$\rho(A)<1$。
+
+反过来，假设 $\rho(A)<1$。
+由矩阵幂的指数估计，存在 $K>0$ 和
+$q\in(0,1)$，使 $\|A^n\|\le Kq^n$。
+定义矩阵级数
+\[
+\boxed{
+B=\sum_{n=0}^{\infty}
+(A^{\mathsf T})^nCA^n}.
+\]
+因
+$\|(A^{\mathsf T})^nCA^n\|
+\le K^2q^{2n}\|C\|$，
+级数绝对收敛。
+每一项均对称，故 $B$ 对称。
+对任意非零向量 $\mathbf x$，
+\[
+\begin{aligned}
+\mathbf x^{\mathsf T}B\mathbf x
+&=\sum_{n=0}^\infty
+(A^n\mathbf x)^{\mathsf T}C(A^n\mathbf x)\\
+&\ge\mathbf x^{\mathsf T}C\mathbf x>0.
+\end{aligned}
+\]
+因此 $B$ 正定。最后
+\[
+\begin{aligned}
+A^{\mathsf T}BA
+&=\sum_{n=0}^{\infty}
+(A^{\mathsf T})^{n+1}CA^{n+1}\\
+&=\sum_{n=1}^{\infty}(A^{\mathsf T})^nCA^n
+=B-C.
+\end{aligned}
+\]
+于是满足所需矩阵方程。
+\end{proof}
+
+\noindent\textbf{原著推论 6.1}\quad
+如果存在正定对称矩阵 $B$ 满足
+\begin{equation}
+A^{\mathsf T}BA-B=-I,
+\tag{6.4.7}\label{eq:raffoul-6-4-7}
+\end{equation}
+则线性系统~\eqref{eq:raffoul-6-4-1}
+的零解一致渐近稳定（UAS）。
+\begin{proof}
+取 $V(\mathbf x)=\mathbf x^{\mathsf T}B\mathbf x$。
+由~\eqref{eq:raffoul-6-4-3}，
+$\Delta V=-\|\mathbf x\|_2^2$。
+结合~\eqref{eq:raffoul-6-4-4} 的上下二次界，
+由第6.3节的一致渐近稳定判据得到结论。
+\end{proof}
+
+非自治或非线性扰动系统常可写成
+\begin{equation}
+\mathbf x(n+1)=A\mathbf x(n)+
+\mathbf g(n,\mathbf x(n)),
+\quad n\ge0,
+\tag{6.4.8}\label{eq:raffoul-6-4-8}
+\end{equation}
+其中 $\mathbf g(n,\mathbf0)=\mathbf0$。
+原书用 Lyapunov 方程构造的二次型
+处理在零点附近足够小的扰动。
+
+\begin{theorem}{小非线性扰动的一致渐近稳定（原著定理 6.4.2）}{raffoul-theorem-6-4-2}
+假设存在正定对称矩阵 $B$ 满足
+\begin{equation}
+A^{\mathsf T}BA-B=-I,
+\tag{6.4.9}\label{eq:raffoul-6-4-9}
+\end{equation}
+并且
+\begin{equation}
+\lim_{\mathbf x\to\mathbf0}
+\frac{\|\mathbf g(n,\mathbf x)\|}
+{\|\mathbf x\|}=0,
+\quad\text{关于 }n\ge0\text{一致}.
+\tag{6.4.10}\label{eq:raffoul-6-4-10}
+\end{equation}
+则系统~\eqref{eq:raffoul-6-4-8}
+的零解局部一致渐近稳定。
+\end{theorem}
+\begin{proof}
+取 $V(\mathbf x)=\mathbf x^{\mathsf T}B\mathbf x$，
+利用式~\eqref{eq:raffoul-6-4-9} 展开
+\[
+\begin{aligned}
+\Delta V
+&=(A\mathbf x+\mathbf g)^{\mathsf T}
+B(A\mathbf x+\mathbf g)
+-\mathbf x^{\mathsf T}B\mathbf x\\
+&=-\|\mathbf x\|_2^2
++2\mathbf x^{\mathsf T}A^{\mathsf T}B\mathbf g
++\mathbf g^{\mathsf T}B\mathbf g.
+\end{aligned}
+\]
+因此
+\[
+\Delta V
+\le\|\mathbf x\|_2^2
+\left[
+-1+2\|A^{\mathsf T}B\|
+\frac{\|\mathbf g(n,\mathbf x)\|}{\|\mathbf x\|}
++\|B\|\left(
+\frac{\|\mathbf g(n,\mathbf x)\|}{\|\mathbf x\|}
+\right)^2\right].
+\]
+由~\eqref{eq:raffoul-6-4-10} 的统一小量条件，
+存在小半径 $\delta>0$ 及 $\xi\in(0,1)$，
+使
+\[
+\Delta V\le-\xi\|\mathbf x\|_2^2
+\quad(0<\|\mathbf x\|_2<\delta).
+\]
+正定矩阵 $B$ 给出常数
+$0<m\le M$ 及
+\begin{equation}
+m\|\mathbf x\|_2^2\le V(\mathbf x)
+\le M\|\mathbf x\|_2^2.
+\tag{6.4.11}\label{eq:raffoul-6-4-11}
+\end{equation}
+故在相应不变邻域中
+\[
+\Delta V\le-\frac{\xi}{M}V,
+\quad
+V(\mathbf x(n))
+\le V(\mathbf x(n_0))
+\left(1-\frac{\xi}{M}\right)^{n-n_0}.
+\]
+由上下二次界得到
+\[
+\|\mathbf x(n)\|_2
+\le\sqrt{\frac{M}{m}}
+\left(1-\frac{\xi}{M}\right)^{(n-n_0)/2}
+\|\mathbf x(n_0)\|_2.
+\]
+这实际上是局部统一指数稳定估计，
+因而零解一致渐近稳定。
+\end{proof}
+
+\noindent\textbf{原著注 6.2}\quad
+定理6.4.2的假设还蕴含系统
+~\eqref{eq:raffoul-6-4-8}
+的零解指数稳定。

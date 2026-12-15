@@ -1,0 +1,273 @@
+% Raffoul (2025) 原PDF物理页194—205；§3.5逆Z变换前半、例3.14—3.22。
+\section{逆 $Z$ 变换及其应用}
+
+前面研究了已知数列 $a(n)$ 时如何求 $Z$ 变换。
+现在考虑其逆过程：给定函数 $A(z)$，如何恢复原数列 $a(n)$？
+
+\begin{definition}{逆 $Z$ 变换（原著定义 3.5.1）}{raffoul-inverse-z-definition}
+若 $A(z)=Z[a(n)]$，则称 $a(n)$ 为 $A(z)$ 的逆 $Z$ 变换，记作
+\[
+\boxed{Z^{-1}[A(z)]=a(n)}.
+\]
+\end{definition}
+
+原书依次介绍六种求逆方法：直接观察、长除法、部分分式法、留数（逆积分）法、幂级数法以及卷积法。它们各有适用场合。
+
+\subsection*{直接观察}
+
+\begin{example}{原著例 3.14：直接比较系数}{raffoul-example-3-14}
+已知
+\[
+A(z)=1+\frac13z^{-1}+\frac19z^{-2}+\frac1{27}z^{-3}+\cdots.
+\]
+由几何级数可以改写为
+\[
+A(z)=\sum_{n=0}^{\infty}\left(\frac13\right)^n z^{-n}.
+\]
+将它与 $Z[a(n)]=\sum_{n=0}^{\infty}a(n)z^{-n}$ 比较，得
+\[
+\boxed{a(n)=\left(\frac13\right)^n}.
+\]
+\end{example}
+
+\begin{example}{原著例 3.15：负整数幂的级数}{raffoul-example-3-15}
+求
+\[
+A(z)=\frac{z^2}{(z-1)^2}
+\]
+所对应的数列。利用
+\[
+(1-x)^{-m}=1+mx+\frac{m(m+1)}{2!}x^2+\cdots
+\]
+并取 $m=2,x=z^{-1}$，
+\[
+A(z)=\left(1-\frac1z\right)^{-2}
+=1+2z^{-1}+3z^{-2}+4z^{-3}+\cdots.
+\]
+因此
+\[
+\boxed{a(n)=n+1}.
+\]
+作为验算，
+\[
+Z[n+1]=\frac{z}{(z-1)^2}+\frac{z}{z-1}
+=\frac{z^2}{(z-1)^2}.
+\]
+\end{example}
+
+\begin{example}{原著例 3.16：线性性和冲激}{raffoul-example-3-16}
+已知
+\[
+A(z)=2+\frac{3z}{z-1}+\frac{z}{5z-1}.
+\]
+利用
+$Z[\delta(n)]=1$、
+$Z[U(n)]=z/(z-1)$、
+$Z[(1/5)^n]=z/(z-1/5)$，有
+\[
+\begin{aligned}
+a(n)
+&=2Z^{-1}[1]+3Z^{-1}\left[\frac z{z-1}\right]
+ +\frac15Z^{-1}\left[\frac z{z-1/5}\right]\\
+&=\boxed{2\delta(n)+3U(n)+\left(\frac15\right)^{n+1}}.
+\end{aligned}
+\]
+\end{example}
+
+\subsection*{长除法}
+
+\begin{example}{原著例 3.17：长除法}{raffoul-example-3-17}
+已知
+\[
+A(z)=\frac{z}{z^2-3z+2}.
+\]
+在无穷远附近，把它按 $z^{-1}$ 展开：
+\[
+A(z)=z^{-1}+3z^{-2}+7z^{-3}+15z^{-4}+\cdots.
+\]
+由此可辨认
+\[
+A(z)=\sum_{n=0}^{\infty}(2^n-1)z^{-n}.
+\]
+于是
+\[
+\boxed{a(n)=2^n-1}.
+\]
+实际上，直接采用部分分式也能检查此结果：
+\[
+\frac{z}{(z-1)(z-2)}
+=\frac{z}{z-2}-\frac{z}{z-1}.
+\]
+\end{example}
+
+\subsection*{部分分式}
+
+部分分式法广泛用于逆 $Z$ 变换，特别适合把有理函数拆为若干个已知变换。
+
+\begin{example}{原著例 3.18：部分分式}{raffoul-example-3-18}
+设
+\[
+\frac{A(z)}z=\frac{2z+3}{(2z-1)(z+1)},\qquad |z|>1.
+\]
+令
+\[
+\frac{2z+3}{(2z-1)(z+1)}
+=\frac{F}{2z-1}+\frac{B}{z+1}.
+\]
+两边通分后比较分子：
+\[
+2z+3=F(z+1)+B(2z-1).
+\]
+故
+\[
+F+2B=2,\qquad F-B=3,
+\]
+得到 $F=8/3$、$B=-1/3$。因此
+\[
+A(z)=\frac43\frac{z}{z-\frac12}
+-\frac13\frac z{z+1}.
+\]
+逐项求逆，
+\[
+\boxed{a(n)=\frac43\left(\frac12\right)^n
+-\frac13(-1)^n}.
+\]
+\end{example}
+
+逆 $Z$ 变换还可以用于求解差分方程。通常先假设待求数列的变换在某个足够大的 $|z|$ 区域存在，将差分方程变换为代数关系，再通过部分分式求回时域解。
+
+\begin{example}{原著例 3.19：延迟开关}{raffoul-example-3-19}
+考虑初值问题
+\begin{equation}
+x(n+1)+x(n)=g(n),\qquad x(0)=0,\quad n\ge0,
+\tag{3.5.1}\label{eq:raffoul-3-5-1}
+\end{equation}
+其中 $k$ 为正整数，
+\[
+g(n)=\begin{cases}
+2^n,&0\le n\le k-1,\\
+0,&n\ge k.
+\end{cases}
+\]
+原书称其为\textbf{延迟开关}模型。用延迟阶跃数列 $U_n(k)$，
+\[
+g(n)=2^n-2^nU_n(k).
+\]
+令 $X(z)=Z[x(n)]$。由单边移位公式及初值 $x(0)=0$，
+\[
+(z+1)X(z)=\frac{z}{z-2}-Z[2^nU_n(k)].
+\]
+而
+\[
+\begin{aligned}
+Z[2^nU_n(k)]
+ &=2^kZ[2^{n-k}U_n(k)]
+ =2^kz^{-k}\frac{z}{z-2}.
+\end{aligned}
+\]
+所以
+\[
+X(z)=\frac{(1-2^kz^{-k})z}{(z+1)(z-2)}.
+\]
+先拆基本分式：
+\[
+\frac{z}{(z+1)(z-2)}
+=\frac13\frac z{z-2}-\frac13\frac z{z+1}.
+\]
+再利用右移性质求逆，得到
+\[
+\boxed{
+x(n)=
+\begin{cases}
+\dfrac13\bigl(2^n-(-1)^n\bigr),&0\le n<k,\\[2pt]
+\dfrac13\bigl(2^k-(-1)^k\bigr)(-1)^{n-k},&n\ge k.
+\end{cases}}
+\]
+对 $n=k$ 两段表达一致；当 $n\ge k$ 时由
+$x(n+1)=-x(n)$ 直接验证，而当 $n<k$ 时也满足
+$x(n+1)+x(n)=2^n$。原著在第202页还将求逆结果展开成四项含延迟因子的公式；以上分段式与之等价。
+\end{example}
+
+\begin{example}{原著例 3.20：重新选取合适的分式形式}{raffoul-example-3-20}
+求
+\[
+A(z)=\frac{z}{z^2-5z+6}
+=\frac{z}{(z-2)(z-3)}
+\]
+的逆变换。作者首先写成
+\[
+\frac{z}{(z-2)(z-3)}=-\frac2{z-2}+\frac3{z-3}.
+\]
+由于已有的变换表主要处理 $z/(z-a)$，更直接的写法是
+\[
+A(z)=-\frac z{z-2}+\frac z{z-3}.
+\]
+因此
+\[
+\boxed{a(n)=3^n-2^n}.
+\]
+特别地，$a(0)=0$，与 $A(z)$ 在无穷远趋于零一致。
+\end{example}
+
+\begin{example}{原著例 3.21：二阶差分方程}{raffoul-example-3-21}
+求初值问题
+\[
+x(n+2)+x(n)=1,\qquad x(0)=0,\quad x(1)=0,\quad n\ge0.
+\]
+令 $X(z)=Z[x(n)]$。取单边变换并使用两个初值，
+\[
+(z^2+1)X(z)=\frac z{z-1},
+\]
+所以
+\[
+X(z)=\frac{z}{(z-1)(z^2+1)}.
+\]
+以 $X(z)/z$ 为对象作部分分式：
+\[
+\frac{X(z)}z=\frac{1/2}{z-1}
+-\frac{(z+1)/2}{z^2+1}.
+\]
+故
+\[
+X(z)=\frac12\left(
+\frac z{z-1}-\frac{z^2}{z^2+1}-\frac z{z^2+1}\right).
+\]
+查表逆变换，
+\[
+\boxed{
+x(n)=\frac12\left[
+1-\cos\left(\frac{n\pi}{2}\right)
+-\sin\left(\frac{n\pi}{2}\right)\right]}.
+\]
+它满足 $x(0)=x(1)=0$，且逐项验证 $x(n+2)+x(n)=1$。
+\end{example}
+
+\begin{example}{原著例 3.22：差分方程组}{raffoul-example-3-22}
+求下列系统的解：
+\[
+\begin{cases}
+x(n+1)-10y(n)-7x(n)=0,&x(0)=3,\\
+y(n+1)-4y(n)-x(n)=0,&y(0)=2.
+\end{cases}
+\]
+令 $X(z)=Z[x(n)]$、$Y(z)=Z[y(n)]$，则
+\[
+(z-7)X(z)-10Y(z)=3z,\qquad
+-X(z)+(z-4)Y(z)=2z.
+\]
+消去 $X(z)$，得到
+\[
+\frac{Y(z)}z=\frac{2z-11}{(z-9)(z-2)}
+=\frac1{z-9}+\frac1{z-2}.
+\]
+因而
+\[
+\boxed{y(n)=9^n+2^n}.
+\]
+无须再重复部分分式求 $X(z)$：由第二个方程
+$x(n)=y(n+1)-4y(n)$，得
+\[
+\boxed{x(n)=5\cdot9^n-2^{n+1}}.
+\]
+代入 $n=0$ 得到 $x(0)=3$、$y(0)=2$，且对每个 $n$ 都满足两个递推方程。
+\end{example}

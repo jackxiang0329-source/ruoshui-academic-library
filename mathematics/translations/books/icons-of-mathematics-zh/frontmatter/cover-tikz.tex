@@ -1,0 +1,91 @@
+% !TeX root = ../main.tex
+% 《数学图标》正式设计封面：100% TikZ/LaTeX 矢量图，不依赖外部位图或字体文件。
+% 封面仅由TeX/TikZ绘制：深海蓝与古金双色、二十顶点星形、对数螺线、几何点阵及双色书名。
+% A4矢量绘制，所有字形使用XeLaTeX真实字体；不用任何外部图片。
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[elegantdeep] (current page.south west) rectangle (current page.north east);
+  % 深色层次与细线边框
+  \begin{scope}[shift={(current page.center)}]
+    \fill[elegantblue!23!elegantdeep,opacity=.56] (-10.5,-2.3) rectangle (10.5,4.0);
+    \draw[elegantgold!75,line width=.48pt]
+      (-8.65,-12.6) rectangle (8.65,12.6);
+    \draw[white!18,line width=.27pt]
+      (-8.42,-12.38) rectangle (8.42,12.38);
+    \foreach \yy in {-11,-10,...,10}{
+      \draw[white,opacity=.018,line width=.21pt] (-8.3,\yy) -- (8.3,\yy);
+    }
+    \foreach \xx in {-8,-7,...,8}{
+      \draw[white,opacity=.018,line width=.21pt] (\xx,-12.25) -- (\xx,12.25);
+    }
+    % 核心圆形图标：黄金比矩形与等角螺线（纯矢量）
+    \begin{scope}[shift={(0,-2.55)}]
+      \fill[elegantblue!32,opacity=.55] (0,0) circle (5.1cm);
+      \draw[elegantgold!52,line width=.7pt] (0,0) circle (5.0cm);
+      \draw[elegantgold!28,line width=.35pt] (0,0) circle (4.66cm);
+      \draw[white!26,line width=.35pt] (-4.05,0)--(4.05,0)
+        (0,-4.05)--(0,4.05);
+      \draw[white!24,line width=.3pt] (-3.35,-3.35)--(3.35,3.35)
+        (-3.35,3.35)--(3.35,-3.35);
+      % 正二十边形的顶点和星形连线
+      \foreach \n in {0,...,19}{
+        \pgfmathsetmacro{\a}{90+18*\n}
+        \fill[elegantgold!85] (\a:4.12cm) circle (1.15pt);
+        \draw[elegantgold!48,line width=.28pt]
+          (\a:4.12cm) -- ({\a+126}:4.12cm);
+      }
+      \draw[white!45,line width=.48pt] (90:4.12cm)
+        \foreach \n in {1,...,20}{
+          -- ({90+18*\n}:4.12cm)
+        };
+      \draw[elegantgold!86,line width=1.25pt,domain=0:760,samples=180,smooth,variable=\t]
+        plot ({0.17*exp(0.0034*\t)*cos(\t)},
+              {0.17*exp(0.0034*\t)*sin(\t)});
+      \fill[elegantgold] (0,0) circle (1.5pt);
+      % 有意使用不透明细节而非封面照片：LaTeX源码可无损放大
+      \foreach \ang in {0,45,...,315}{
+        \draw[white!29,line width=.45pt] (\ang:2.4cm) circle (.045cm);
+      }
+    \end{scope}
+    % 左上角有限几何构图与右下角黄金比例信息
+    \begin{scope}[shift={(-5.35,8.2)}]
+      \draw[elegantgold!55,line width=.55pt] (-1.16,-.98) rectangle (1.16,.98);
+      \draw[elegantgold!70,line width=.45pt] (-1.16,-.98)--(1.16,.98);
+      \draw[white!50,line width=.5pt] (0,0) circle (.96cm);
+      \fill[elegantgold!70] (-1.16,-.98) circle (1pt)
+        (1.16,.98) circle (1pt);
+    \end{scope}
+    \begin{scope}[shift={(5.35,-9.3)}]
+      \draw[elegantgold!72,line width=.55pt] (-1.35,-.83) rectangle (1.35,.83);
+      \draw[white!55,line width=.48pt] (-1.35,.83)--(.29,-.83)
+        (.29,-.83)--(1.35,.17);
+      \draw[elegantgold!80,line width=.6pt] (-1.35,-.83) arc[start angle=-135,end angle=39,radius=.88cm];
+    \end{scope}
+    % 细节：四象限细刻度和20个章节对应的黄金星点，以增强数学识别度。
+    \foreach \theta in {0,18,...,342}{
+      \draw[elegantgold!52,line width=.44pt]
+        ([shift={(\theta:5.45cm)}]0,-2.55) -- ([shift={(\theta:5.63cm)}]0,-2.55);
+    }
+    \draw[elegantgold!65,line width=.7pt] (-1.6,9.8)--(1.6,9.8);
+    \node[font=\scriptsize\bfseries,text=elegantgold!92] at (0,9.3) {\textit{XX} \quad ICONS \quad \textit{XX}};
+    % 分隔线与署名保留充足纵向间距，避免正文/装饰文字压叠。
+    \draw[elegantgold!70,line width=.45pt]
+      (-3.7,-8.85)--(3.7,-8.85);
+  \end{scope}
+  % 所有印刷文字由原生TeX排字，杜绝位图字体的乱码与错字。
+  \node[anchor=north,text=white,font=\bfseries\fontsize{39}{49}\selectfont]
+    at ([yshift=-38mm]current page.north) {数学图标};
+  \node[anchor=north,text=elegantgold!97,font=\fontsize{17}{25}\selectfont]
+    at ([yshift=-63mm]current page.north) {二十个关键图像的探索};
+  \node[anchor=north,text=white!85,font=\fontsize{13}{18}\selectfont]
+    at ([yshift=-79mm]current page.north) {\textit{Icons of Mathematics}};
+  \node[anchor=south,text=white,font=\fontsize{12}{17}\selectfont,align=center]
+    at ([yshift=41mm]current page.south)
+    {Claudi Alsina \qquad Roger B. Nelsen};
+  \node[anchor=south,text=elegantgold!90,font=\fontsize{10.5}{15}\selectfont]
+    at ([yshift=31mm]current page.south)
+    {克劳迪·阿尔西纳 \qquad 罗杰·B. 尼尔森};
+\end{tikzpicture}
+\null
+\end{titlepage}

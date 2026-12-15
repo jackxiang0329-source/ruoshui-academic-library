@@ -1,0 +1,599 @@
+% Raffoul (2025) 原PDF物理445—453页 §6.5指数稳定性前半，
+% 定义6.5.1、例6.17—6.18、定理6.5.1及证明。
+\section{指数稳定性}
+
+本节使用非负的 Lyapunov 函数或泛函，
+给出非线性离散系统零解指数稳定的充分条件。
+考虑非自治系统
+\begin{equation}
+\mathbf x(n+1)=\mathbf f(n,\mathbf x(n)),
+\quad n\ge0,\qquad
+\mathbf x(n_0)=\mathbf x_0,\quad n_0\ge0,
+\tag{6.5.1}\label{eq:raffoul-6-5-1}
+\end{equation}
+其中
+$\mathbf f:\mathbb Z^+\times\mathbb R^k\to\mathbb R^k$
+满足 $\mathbf f(n,\mathbf0)=\mathbf0$，
+并假设初值问题可向所有未来时刻延拓。
+本节的向量范数采用 Euclid 范数。
+
+\begin{definition}{指数与一致指数稳定（原著定义 6.5.1）}{raffoul-lyapunov-exp-def}
+若存在常数 $a>1$、$\delta>0$
+及正函数 $C(\|\mathbf x_0\|,n_0)$，
+使
+\[
+\boxed{
+\|\mathbf x(n,n_0,\mathbf x_0)\|
+\le C(\|\mathbf x_0\|,n_0)
+a^{-\delta(n-n_0)},\quad n\ge n_0},
+\]
+则称系统~\eqref{eq:raffoul-6-5-1}
+的零解\textbf{指数稳定}（ES）。
+若 $C$ 可以独立于 $n_0$ 选取，
+则称\textbf{一致指数稳定}（UES）。
+\end{definition}
+\emph{译校说明：} 原著此处 $C$ 可能不与初值大小成线性比例；
+与通常的 $K\|\mathbf x_0\|q^{n-n_0}$ 形式相比，
+这是更宽的指数稳定定义，应在结论中保持区分。
+
+作为动机，若 $V$ 正定且存在常数
+$\alpha\in(0,1)$，满足
+$\Delta V(n,\mathbf x)\le-\alpha V(n,\mathbf x)$，
+则
+\[
+V(n,\mathbf x(n))
+\le(1-\alpha)^{n-n_0}V(n_0,\mathbf x_0).
+\]
+若进一步存在 $r>0$ 使
+$\|\mathbf x\|^r\le V(n,\mathbf x)$，
+则
+\[
+\|\mathbf x(n)\|
+\le (1-\alpha)^{(n-n_0)/r}
+V(n_0,\mathbf x_0)^{1/r}.
+\]
+本节还允许 Lyapunov 差分含有衰减误差：
+\[
+\Delta V(n,\mathbf x)
+\le-w(\|\mathbf x\|)+e(n),
+\]
+其中 $w$ 为楔函数、$e(n)$ 指数衰减。
+
+\begin{example}{原著例 6.17：具有二次非线性的系统}{raffoul-example-6-17}
+考虑
+\[
+\begin{cases}
+x(n+1)=-\dfrac12x(n)+y(n)^2,\\
+y(n+1)=-\dfrac12y(n)-x(n)y(n).
+\end{cases}
+\]
+取 $V(x,y)=x^2+y^2$，沿解计算
+\[
+\begin{aligned}
+\Delta V
+&=\left(-\frac x2+y^2\right)^2+
+\left(-\frac y2-xy\right)^2-x^2-y^2\\
+&=-\frac34(x^2+y^2)+y^2(x^2+y^2)\\
+&=\left(-\frac34+y^2\right)V(x,y).
+\end{aligned}
+\]
+在 $|y|<1/\sqrt2$ 的区域内，
+$\Delta V\le-\frac14V$。
+若初始点满足
+$V(x_0,y_0)<\frac12$，
+则 $V$ 沿轨道不增加，
+故所有后继点也满足
+$|y(n)|^2\le V(n)<\frac12$。
+因此此处存在一个前向不变的局部球，
+可以严格迭代得
+\[
+V(n)\le\left(\frac34\right)^{n-n_0}V(n_0),
+\quad
+\boxed{
+\|(x(n),y(n))\|_2
+\le\left(\frac34\right)^{(n-n_0)/2}
+\|(x_0,y_0)\|_2}.
+\]
+原点局部一致指数稳定。
+\end{example}
+
+\begin{theorem}{译校补充：例6.17最大的原点中心前向不变欧氏球与两步UES}
+{raffoul-qa-617-maximal-ball}
+对例6.17的离散非线性系统，记
+$V_n=x_n^2+y_n^2$。
+闭球
+\[
+\boxed{
+B_*=\{(x,y):x^2+y^2\le\tfrac34\}}
+\]
+是\emph{前向不变}的，
+其半径$R_*=\sqrt3/2$是全部
+原点中心前向不变欧氏闭球的
+\textbf{最大半径}。
+对任何初始时刻$n_0$及
+$(x_{n_0},y_{n_0})\in B_*$，
+还具有一致的强指数收缩界
+\[
+\boxed{
+V_{n_0+h}\le
+\left(\frac34\right)^{\lfloor h/2\rfloor}
+V_{n_0},\qquad
+\|(x_{n_0+h},y_{n_0+h})\|_2
+\le
+\left(\frac34\right)^{\lfloor h/2\rfloor/2}
+\|(x_{n_0},y_{n_0})\|_2.}
+\]
+这是对本节原始$V_0<1/2$充分
+初值球的\textbf{译校独立强化}，
+不归为原书印误。
+\end{theorem}
+\begin{proof}
+本例前面已严格计算
+$V_{n+1}=(\frac14+y_n^2)V_n$。
+若$V_n\le3/4$，则
+$y_n^2\le3/4$，故
+$V_{n+1}\le V_n\le3/4$，
+闭球$B_*$前向不变。
+
+关键是下一步的纵坐标
+\[
+y_{n+1}=-y_n\left(\frac12+x_n\right).
+\]
+在$B_*$上，
+$y_n^2\le3/4-x_n^2$，
+因此
+\[
+\begin{aligned}
+\frac12-y_{n+1}^2
+&\ge\frac12-
+\left(\frac34-x_n^2\right)
+\left(x_n+\frac12\right)^2\\
+&=\boxed{
+\frac{(2x_n-1)^2
+\bigl(4(x_n+1)^2+1\bigr)}{16}
+\ge0.}
+\end{aligned}
+\]
+故$y_{n+1}^2\le1/2$，
+即使初值恰位于闭球边界亦然。
+于是
+\[
+V_{n+2}
+=\left(\frac14+y_{n+1}^2\right)V_{n+1}
+\le\frac34 V_{n+1}\le\frac34 V_n.
+\]
+逐两步迭代并对夹在其中的一步
+使用$V_{n+1}\le V_n$，
+得到所述全部$h\ge0$的上界。
+由于$\lfloor h/2\rfloor\ge(h-1)/2$，
+还可写成通常形式
+\[
+\|(x_{n_0+h},y_{n_0+h})\|_2
+\le\left(\frac43\right)^{1/4}
+\left(\frac34\right)^{h/4}
+\|(x_{n_0},y_{n_0})\|_2,
+\]
+所以确是\textbf{统一线性增益}的
+局部指数稳定，而不只是书中较弱UES。
+
+最后，对任意$R>\sqrt3/2$，
+取闭球边界点$(x_0,y_0)=(0,R)$。
+则$V_0=R^2$，而
+\[
+V_1=R^2\left(\frac14+R^2\right)
+>R^2.
+\]
+因此该点一步即离开半径$R$
+的球，任意较大的原点中心欧氏闭球
+均不能前向不变。这证明$R_*$的
+\textbf{精确极大性}。
+\end{proof}
+
+\begin{theorem}{带指数衰减误差的指数稳定判据（原著定理 6.5.1）}{raffoul-theorem-6-5-1}
+设 $a>1$，$D\subset\mathbb R^k$
+为含原点的开集，
+正函数 $V(n,\mathbf x)$ 满足
+\begin{equation}
+\lambda_1\|\mathbf x\|^p\le
+V(n,\mathbf x)\le
+\lambda_2\|\mathbf x\|^q,
+\tag{6.5.2}\label{eq:raffoul-6-5-2}
+\end{equation}
+以及
+\begin{equation}
+\Delta V(n,\mathbf x)
+\le-\lambda_3\|\mathbf x\|^r
++k a^{-\delta n},
+\tag{6.5.3}\label{eq:raffoul-6-5-3}
+\end{equation}
+其中 $\lambda_1,\lambda_2,\lambda_3,p,q,r,k,\delta$
+均为正数。进一步假设存在
+$\alpha\in(0,1)$、$\gamma>0$，使
+\begin{equation}
+0<\frac{\lambda_3}{\lambda_2^{r/q}}
+\le\alpha<1,
+\tag{6.5.4}\label{eq:raffoul-6-5-4}
+\end{equation}
+\begin{equation}
+V(n,\mathbf x)-V(n,\mathbf x)^{r/q}
+\le\gamma a^{-\delta n},
+\tag{6.5.5}\label{eq:raffoul-6-5-5}
+\end{equation}
+以及
+\begin{equation}
+\delta>
+-\frac{\ln(1-\lambda_3/\lambda_2^{r/q})}
+{\ln a}.
+\tag{6.5.6}\label{eq:raffoul-6-5-6}
+\end{equation}
+则零解一致指数稳定（按定义6.5.1的含义）。
+\end{theorem}
+\begin{proof}
+令
+\[
+M=-\frac{\ln(1-\lambda_3/\lambda_2^{r/q})}{\ln a},
+\quad 0<M<\delta.
+\]
+由式~\eqref{eq:raffoul-6-5-2}，
+$\|\mathbf x\|^r\ge
+(V/\lambda_2)^{r/q}$，
+所以
+\[
+\Delta V\le
+-\frac{\lambda_3}{\lambda_2^{r/q}}
+V^{r/q}+k a^{-\delta n}.
+\]
+用乘积的前向差分公式考察
+$Y(n)=a^{M(n-n_0)}V(n,\mathbf x(n))$，
+得
+\[
+\begin{aligned}
+\Delta Y(n)
+&=a^{M(n-n_0)}
+\bigl[a^MV(n+1)-V(n)\bigr]\\
+&\le a^{M(n-n_0)}
+\left[
+(a^M-1)V-
+a^M\frac{\lambda_3}{\lambda_2^{r/q}}
+V^{r/q}+k a^M a^{-\delta n}
+\right].
+\end{aligned}
+\]
+由 $a^M-1
+=a^M\lambda_3/\lambda_2^{r/q}$，
+及式~\eqref{eq:raffoul-6-5-5}，
+\[
+\Delta Y(n)\le
+L\,a^{M(n-n_0)-\delta n},
+\qquad
+L=(a^M-1)\gamma+k a^M.
+\]
+从 $n_0$ 求和至 $n-1$，
+利用 $M<\delta$、$n_0\ge0$，
+可得不依赖 $n_0$ 的有界常数项
+\[
+Y(n)\le V(n_0,\mathbf x_0)+
+\frac{L}{1-a^{M-\delta}}.
+\]
+再由式~\eqref{eq:raffoul-6-5-2}，
+\[
+\lambda_1\|\mathbf x(n)\|^p
+\le\left(
+\lambda_2\|\mathbf x_0\|^q+
+\frac{L}{1-a^{M-\delta}}
+\right)a^{-M(n-n_0)}.
+\]
+因此
+\[
+\boxed{
+\|\mathbf x(n)\|
+\le
+\left[
+\frac{\lambda_2\|\mathbf x_0\|^q+
+L/(1-a^{M-\delta})}{\lambda_1}
+\right]^{1/p}
+a^{-(M/p)(n-n_0)}}.
+\]
+按照原著定义6.5.1，
+上界的系数独立于 $n_0$，故为UES。
+\end{proof}
+
+\begin{theorem}{译校说明：定理6.5.1的全时间指数假设可满足性}
+{raffoul-qa-651-vacuous-power}
+若式~\eqref{eq:raffoul-6-5-2}
+和式~\eqref{eq:raffoul-6-5-5}
+要求对\emph{所有}$n\ge0$和
+\emph{同一个}含原点开邻域$D$
+内的所有非零$\mathbf x$成立，
+其中$\lambda_1,\lambda_2,\gamma,a,\delta$
+均是不依赖$n$的正数，则
+\[
+\boxed{r\le q}
+\]
+是这两组条件可同时成立的\emph{必要条件}。
+此外仅式~\eqref{eq:raffoul-6-5-2}
+在含原点开邻域上成立，就必须有
+\[
+\boxed{p\ge q}.
+\]
+事实上，若式~\eqref{eq:raffoul-6-5-3}
+同样对所有$n$及固定$D$成立，
+并且\emph{下一时刻}的Lyapunov函数值
+$V(n+1,\mathbf f(n,\mathbf x))$有定义且非负，
+则还必须有
+\[
+\boxed{r\ge q}.
+\]
+故在这一最自然的全称解释下，
+本定理全部假设能够同时满足的
+\emph{必要指数关系}事实上更强：
+\[
+\boxed{p\ge q=r}.
+\]
+当然它也蕴含原先的
+$\boxed{p\ge q\ge r}$。
+特别地，若$r\ne q$或$p<q$，
+原转录假设\textbf{不可能}在
+这样的时空域同时成立。
+这是对假设的\emph{可满足性检查}，
+并非证明原著定理结论为假。
+\end{theorem}
+\begin{proof}
+先检验式(6.5.2)本身。
+固定任意$n$，令$D$中一列非零向量
+$\mathbf x_j\to0$。若$p<q$，则
+\[
+\frac{\lambda_1}{\lambda_2}
+\le\|\mathbf x_j\|^{q-p}\to0,
+\]
+与$\lambda_1/\lambda_2>0$矛盾，
+故$p\ge q$。
+
+再反设$s=r/q>1$。因为$D$是含原点开集，
+可在$D$中取固定的非零向量$\mathbf x_*$
+且$\lambda_2\|\mathbf x_*\|^q<1$。
+记
+\[
+A=\lambda_1\|\mathbf x_*\|^p>0,\qquad
+B=\lambda_2\|\mathbf x_*\|^q<1.
+\]
+由式~\eqref{eq:raffoul-6-5-2}，
+任意$n$均有
+$A\le V(n,\mathbf x_*)\le B$，
+因此区间$[A,B]\subset(0,1)$非空。
+在该紧区间上，函数
+$h(u)=u-u^s$连续且严格为正，
+故存在\emph{不依赖$n$}的常数
+\[
+m=\min_{A\le u\le B}(u-u^s)>0.
+\]
+但式~\eqref{eq:raffoul-6-5-5}
+却要求$m\le\gamma a^{-\delta n}$
+对所有$n$成立。
+右端趋于零，矛盾。
+因此$r>q$不可能。
+
+最后考虑式(6.5.3)与非负性。
+沿每个使下一步Lyapunov值合法有定义
+的状态，有
+\[
+\begin{aligned}
+-V(n,\mathbf x)
+&\le \Delta V(n,\mathbf x)\\
+&\le-\lambda_3\|\mathbf x\|^r
++k a^{-\delta n}.
+\end{aligned}
+\]
+由$V(n,\mathbf x)\le
+\lambda_2\|\mathbf x\|^q$可得
+\[
+\lambda_3\|\mathbf x\|^r
+\le\lambda_2\|\mathbf x\|^q
++k a^{-\delta n}.
+\]
+固定任意非零$\mathbf x\in D$
+令$n\to\infty$，因$a>1$且$\delta>0$，
+得到
+\[
+\boxed{\lambda_3\|\mathbf x\|^r
+\le\lambda_2\|\mathbf x\|^q.}
+\]
+若$r<q$，移项后令
+$\mathbf x\to0$且$\mathbf x\ne0$，
+就要求
+$0<\lambda_3/\lambda_2
+\le\|\mathbf x\|^{q-r}\to0$，
+矛盾。因此$r\ge q$。
+与上一部分$r\le q$合并即$r=q$，
+再由前段得$p\ge q=r$。
+
+作为可独立复查的\emph{有理数不可能性证书}，
+考虑$r=1,q=2$、$\lambda_3=1/2$、
+$\lambda_2=1$，取固定$x=1/4$。
+式(6.5.3)和$V\ge0$将要求
+\[
+\frac18=\lambda_3|x|^r
+\le\frac1{16}+k a^{-\delta n}.
+\]
+若取$k=1,a=2,\delta=1$，
+则$n\ge5$时右端至多
+$1/16+1/32=3/32<1/8$，
+\textbf{立即矛盾}。
+这仅用于展示$r<q$下的机制，
+不是在声称这些参数本来
+满足原定理其余全部假设。
+\end{proof}
+\emph{量词警示：} 若原英文只要求式
+(6.5.5)沿一条特定轨道、或只对
+随$n$缩小的时变区域成立，
+本不可能性结论不适用。
+同样，证明$r\ge q$需要
+下一步Lyapunov值\emph{有定义且非负}；
+若原著仅在一个不前向不变的局部区域
+陈述差分不等式，则必须先确认其适用范围，
+不能在区域外擅自使用$\Delta V$。
+本轮没有再次读取原英文第445—453物理页；
+必须回源查明原书真正的全称量词，
+不得擅自给作者原印错误定性。
+
+\begin{example}{译校反例：原定义的UES未必包含通常一致Lyapunov稳定}
+{raffoul-qa-651-weak-ues}
+取实标量非自治系统
+\[
+\boxed{
+x(n+1)=F(n,x(n)),\quad
+F(n,x)=
+\begin{cases}
+\dfrac{2^n x}{1+2^n|x|},&n\text{ 为偶数},\\[2mm]
+0,&n\text{ 为奇数}.
+\end{cases}}
+\]
+对每个固定$n$，$F(n,\cdot)$连续，
+且$F(n,0)=0$，所以零解存在。
+任意初始时刻$n_0$和初值$x_0$
+都满足
+\[
+|x(n_0)|=|x_0|,\qquad
+|x(n_0+1)|\le1,\qquad
+x(n_0+h)=0\quad(h\ge2).
+\]
+因此取$a=2,\delta=1$，
+\[
+\boxed{C(\rho)=\rho+2>0,\qquad
+|x(n_0+h)|\le C(|x_0|)\,2^{-h}}
+\]
+对\emph{所有}$n_0$、$h\ge0$成立，
+而$C$完全不依赖$n_0$。
+所以它\emph{逐字满足}
+定义6.5.1的“UES”估计。
+
+但该零解\textbf{不是通常意义的
+一致Lyapunov稳定}：
+固定$\varepsilon=1/4$，
+对任意$\delta_0>0$可取充分大的偶数
+$n_0=2m$，令
+\[
+0<x_0=2^{-2m}<\delta_0.
+\]
+此时正好
+\[
+\boxed{x(n_0+1)=\frac12>\varepsilon.}
+\]
+因此没有独立于初始时刻的
+Lyapunov稳定初值半径。
+该反例不主张满足定理6.5.1的
+全部Lyapunov假设；
+它只精确证明\textbf{本书较弱UES定义}
+与通常$K|x_0|e^{-\omega h}$
+型一致指数稳定/一致Lyapunov稳定
+\emph{不可无条件互换}。
+特别是原定理证明所得
+$C(\rho)$含正的加性常数，
+该单项估计本身不足以证明
+$C(\rho)\to0$。
+\end{example}
+
+\begin{example}{原著例 6.18：带衰减外扰的立方根递推}{raffoul-example-6-18}
+考虑
+\begin{equation}
+x(n+1)=\sigma x(n)+
+R\,x(n)^{1/3}a^{-ln},
+\qquad a>1,
+\tag{6.5.11}\label{eq:raffoul-6-5-11}
+\end{equation}
+其中 $l>0$。
+原著假定
+\[
+\sigma^2+\frac43|\sigma|\,|R|+
+\frac{R^2}{3}<1.
+\]
+令 $V(n,x)=x^2$，利用
+$(\sigma x+Rx^{1/3}a^{-ln})^2$
+展开，并对含 $|x|^{4/3}$ 和
+$|x|^{2/3}$ 的项应用 Young 不等式：
+\[
+\begin{aligned}
+2|\sigma R||x|^{4/3}a^{-ln}
+&\le \frac43|\sigma R|x^2+
+\frac23|\sigma R|a^{-3ln},\\
+R^2|x|^{2/3}a^{-2ln}
+&\le\frac{R^2}{3}x^2+
+\frac{2R^2}{3}a^{-3ln}.
+\end{aligned}
+\]
+故
+\[
+\begin{aligned}
+\Delta V(n,x)
+&\le-\lambda_3x^2+
+\left(\frac23|\sigma R|+\frac23R^2\right)a^{-3ln},\\
+\lambda_3&=
+1-\left(\sigma^2+\frac43|\sigma R|+\frac{R^2}{3}\right)>0.
+\end{aligned}
+\]
+由上一定理的参数条件，在原书给定的
+额外衰减率限制下，零解一致指数稳定。
+\emph{译校注：} $x^{1/3}$ 在实数上取实立方根；
+非线性项在原点并非局部 Lipschitz，
+但该例使用的 Lyapunov 差分估计仍有意义。
+
+\paragraph{译校强核验：原例自身可满足弱UES定理，
+却不可能满足通常线性增益型UES。}
+取一组完全明确的参数
+\[
+\boxed{\sigma=0,\quad R=\frac14,\quad
+a=2,\quad l=4,\quad V(n,x)=x^2.}
+\]
+此时原例中的条件
+$\sigma^2+\frac43|\sigma R|+R^2/3<1$
+化为$1/48<1$。
+取
+\[
+\lambda_1=\lambda_2=1,\quad
+p=q=r=2,\quad
+\lambda_3=\frac{47}{48},\quad
+\alpha=\frac{99}{100},\quad
+\delta=12,\quad\gamma=1.
+\]
+式(6.5.2)为恒等式，
+式(6.5.3)由前述Young估计成立；
+式(6.5.4)是
+$0<47/48\le99/100<1$，
+式(6.5.5)左端$V-V=0$；
+式(6.5.6)要求
+\[
+\delta=12>
+\log_2 48=
+-\frac{\ln(1-47/48)}{\ln2},
+\]
+因为$2^{12}>48$，确实成立。
+所以本例的全部\emph{当前已转录定理条件}
+在这些显式参数下均成立，
+可以按书中\emph{较弱定义}得到UES。
+
+但是从$n_0=0$、$x_0>0$开始，
+精确的首步为
+\[
+x(1)=\frac14 x_0^{1/3},\qquad
+\frac{|x(1)|}{|x_0|}
+=\frac14 x_0^{-2/3}
+\xrightarrow[x_0\downarrow0]{}\infty.
+\]
+特别取$x_0=2^{-3m}$，就有
+\[
+\boxed{x(1)=2^{-m-2},\qquad
+\frac{|x(1)|}{|x_0|}=2^{2m-2}\to\infty.}
+\]
+故\textbf{不存在}统一有限常数$K$和
+衰减因子$\rho\in(0,1)$，
+使通常的线性增益型估计
+$|x(n_0+h)|\le K|x_0|\rho^h$
+对原点邻域中的全部初值成立；
+在\emph{固定的}$n_0=0$、
+$h=1$就已矛盾。
+这与原著弱UES结论不冲突，
+但说明必须严格保留定义6.5.1的
+非线性增益$C(|x_0|)$，
+不应把结果误译成通常的指数稳定常数
+乘以初值范数。
+\end{example}

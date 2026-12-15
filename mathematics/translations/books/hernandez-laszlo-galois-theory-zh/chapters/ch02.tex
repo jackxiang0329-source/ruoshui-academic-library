@@ -1,0 +1,657 @@
+% --- BEGIN ORIGINAL ch02-a.tex ---
+% 原著 PDF 物理页 23--29；正文印刷页 9--15，章节 2.1--2.4。
+\chapter{群论基本概念}
+
+本章回顾群论中若干重要知识，供以后使用。
+
+\section{群}
+
+\begin{sourceitem}{定义}{2.1.1}\index{qun@群}
+\textbf{群}是一个集合 $G$，配备一个内部运算，即映射
+\[
+  *:G\times G\longrightarrow G,
+\]
+满足：
+\begin{enumerate}
+\item \textbf{结合律}：对任意 $a,b,c\in G$，$(a*b)*c=a*(b*c)$；
+\item \textbf{单位元}：存在 $e\in G$，使对任意 $a\in G$ 有 $a*e=e*a=a$；
+\item \textbf{逆元}：每个 $a\in G$ 均有 $a^{-1}\in G$，满足
+$a*a^{-1}=a^{-1}*a=e$。
+\end{enumerate}
+称 $*$ 为群 $G$ 的运算。
+\end{sourceitem}
+
+如果对所有 $x,y\in G$ 都有 $x*y=y*x$，就称此运算\textbf{可交换}，相应的群称为\textbf{交换群}或\textbf{阿贝尔群}。实际使用时，对于交换群，我们通常采用加法记号，以 $a+b$ 代替 $a*b$、以 $0$ 表示单位元；否则常采用乘法记号，以 $ab$ 代替 $a*b$、以 $1$ 表示单位元。不过，这种惯例并不绝对，稍后还会遇到例外。
+
+例如，整数集 $\Z$ 对通常加法构成交换群；而一般线性群 $\mathrm{GL}_n(\R)$ 在矩阵乘法下，当 $n>1$ 时是非交换群。
+
+\begin{sourceitem}{定义}{2.1.2}\index{ziqun@子群}
+群 $G$ 的\textbf{子群} $G'$，是 $G$ 中一个非空子集，它对群运算及取逆运算封闭；也就是说，任意 $x,y\in G'$ 都满足 $x*y\in G'$、$x^{-1}\in G'$。
+\end{sourceitem}
+
+例如，$\Z$ 的子群恰好是 $n\Z$（$n\ge0$）。任意多个子群的交集仍然是子群。
+
+给定 $G$ 的子集 $A$，记 $\langle A\rangle$ 为由 $A$ \textbf{生成的子群}：它是包含 $A$ 的最小子群，即所有包含 $A$ 的子群的交集。如果 $\langle A\rangle=G$，就称 $A$ 生成 $G$。可以由单个元素生成的群称为\textbf{循环群}。例如，$\Z$ 及其子群 $n\Z$ 都是循环群。
+
+给定群 $G,G'$，若映射 $\varphi:G\to G'$ 满足
+\[
+\varphi(x*y)=\varphi(x)*\varphi(y),\qquad
+\varphi(x^{-1})=\varphi(x)^{-1}
+\quad(x,y\in G),
+\]
+则称它为\textbf{群同态}。由此自动有 $\varphi(e)=e'$，其中 $e,e'$ 分别是两群的单位元。
+
+同态 $\varphi:G\to G'$ 的\textbf{核}
+\[
+\ker\varphi=\{x\in G:\varphi(x)=e'\}
+\]
+是 $G$ 的子群（并具有即将讨论的“正规”性质）；它的\textbf{像}
+\[
+\operatorname{Im}\varphi=\{\varphi(x):x\in G\}
+\]
+是 $G'$ 的子群。
+
+双射的群同态称为\textbf{群同构}；它的逆映射也自动是群同态。例如，$\varphi:\Z\to n\Z$，$\varphi(m)=nm$，在 $n\ne0$ 时是群同构。
+
+\section{商群}
+
+设 $H$ 是群 $G$ 的子群。定义它的左陪集集合
+\[
+G/H=\{gH:g\in G\}.
+\]
+集合 $G/H$ 的基数（有限或无限）称为 $H$ 在 $G$ 中的\textbf{指数}。
+
+对 $g,g'\in G$，如果 $g'\in gH$，那么 $g'H=gH$。所以各个左陪集构成 $G$ 的一个划分，即 $G$ 是它们的不交并。而且，$h\mapsto gh$ 建立了 $H$ 与 $gH$ 之间的双射。
+
+因此，当 $G$ 是有限群时，每个左陪集的基数都等于 $|H|$，从而
+\[
+|G|=|G/H|\cdot|H|.
+\]
+特别地，$|H|$ 整除 $|G|$：这就是\textbf{拉格朗日定理}。此时 $|G/H|=|G|/|H|$。还可能出现 $G/H$ 有限，而 $G$ 和 $H$ 都无限的情形；稍后将见到这样的例子。
+
+现在返回 $G$ 不一定有限的一般情形。有自然满射
+\[
+\pi:G\longrightarrow G/H,\qquad g\longmapsto gH.
+\]
+我们希望给 $G/H$ 赋予群结构，并使 $\pi$ 成为群同态。这就要求对任意 $g_1,g_2\in G$ 有
+\[
+g_1g_2H=g_1Hg_2H.
+\]
+特别地，取 $g_1g_2=e$，必有 $H=g_1Hg_1^{-1}$。
+
+\begin{sourceitem}{定义}{2.2.1}\index{zhengguiziqun@正规子群}
+如果子群 $H\subset G$ 满足
+\[
+gHg^{-1}=H\qquad\text{对一切 }g\in G,
+\]
+就称 $H$ 是 $G$ 的\textbf{正规子群}，记为 $H\triangleleft G$。
+\end{sourceitem}
+
+例如，交换群的每个子群都是正规子群；但非交换情形则未必如此。
+
+\begin{sourceitem}{习题}{2.2.2}
+证明 $\mathrm{GL}_n(\R)$ 不是 $\mathrm{GL}_n(\C)$ 的正规子群。\footnote{编者注：原书未限定 $n$；当 $n=1$ 时，$\C^\times$ 是交换群，$\R^\times$ 实为正规子群。本题须补条件 $n\ge2$。}
+\end{sourceitem}
+
+对称群的另一个例子（见下节回顾）是：$S_3$ 不是 $S_4$ 的正规子群。
+
+\begin{sourceitem}{引理}{2.2.3}
+任何群同态的核都是正规子群。
+\end{sourceitem}
+\noindent\textbf{证明}\quad 设 $\varphi:G\to G'$ 为群同态，$g\in\ker\varphi$。任取 $h\in G$，有
+\[
+\varphi(hgh^{-1})
+=\varphi(h)\varphi(g)\varphi(h)^{-1}
+=\varphi(h)\varphi(h)^{-1}=e'.
+\]
+所以 $hgh^{-1}\in\ker\varphi$。\hfill$\square$
+
+条件 $H\triangleleft G$ 也可表述为 $gH=Hg$（任意 $g\in G$）；此时
+\[
+g_1g_2H=(g_1H)(g_2H).
+\]
+故可在 $G/H$ 上唯一地定义群结构，使 $\pi$ 成为同态，即规定
+\[
+(g_1H)*(g_2H)=(g_1g_2)H.
+\]
+上式只依赖陪集而不依赖代表元。这给出了\textbf{商群}，其单位元为 $H$，而
+\[
+(gH)^{-1}=g^{-1}H.
+\]
+由于自然满射 $G\to G/H$ 的核正是 $H$，每个正规子群都是某个群同态的核；这也是引理 2.2.3 的逆向叙述。
+
+\begin{sourceitem}{例}{2.2.4}
+整数模 $n$ 的群 $\Z/n\Z$ 是 $\Z$ 对正规子群 $n\Z$ 的商群，这就解释了这一记号。对每个 $n\in\Z$，$\Z/n\Z$ 都是循环群。当 $n\ne0$ 时，$\Z$ 与 $n\Z$ 均无限，而 $\Z/n\Z$ 是阶为 $|n|$ 的有限群。若 $n>0$，它的其他生成元是与 $n$ 互素的整数 $m\in\{1,\ldots,n-1\}$ 的剩余类。
+\end{sourceitem}
+
+回到一般群同态，得到如下结论。
+
+\begin{sourceitem}{命题}{2.2.5}
+若 $f:G\to G'$ 是群同态，那么 $\operatorname{Im}f$ 与商群 $G/\ker f$ 同构。
+\end{sourceitem}
+\noindent\textbf{证明}\quad 已知 $\ker f\triangleleft G$，故商群 $G/\ker f$ 存在。若 $g'\in g\ker f$，则 $f(g')=f(g)$，因此 $f$ 诱导出映射
+\[
+\bar f:G/\ker f\longrightarrow\operatorname{Im}f.
+\]
+它显然是满的群同态。若 $g\ker f$ 属于 $\bar f$ 的核，则 $f(g)=e'$，从而 $g\ker f=\ker f$。因此 $\bar f$ 也是单射，故为同构。\hfill$\square$
+
+\section{交换群的补充知识}
+
+\begin{sourceitem}{命题}{2.3.1}\index{youxianshengchengabelqun@有限生成阿贝尔群}
+有限生成的交换群 $G$ 是若干循环群的直积。
+\end{sourceitem}
+\noindent\textbf{证明}\quad 以 $n(G)$ 表示 $G$ 所需生成元的最少数目。若 $n(G)=0$，则 $G$ 是零群；若 $n(G)=1$，则 $G$ 是非平凡循环群。下面按 $n(G)$ 归纳，证明 $G$ 是至多 $n(G)$ 个循环群的直积。
+
+假定结论对 $n(G)=n\ge1$ 成立，现设 $n(G)=n+1$。对 $G$ 的一组 $n+1$ 个生成元 $\gamma=(\gamma_i)_{0\le i\le n}$，考虑满同态
+\[
+\bar\gamma:\Z^{n+1}\longrightarrow G,\qquad
+(m_i)\longmapsto\sum_i m_i\gamma_i.
+\]
+若某一组生成元使 $\bar\gamma$ 单射，则 $G\cong\Z^{n+1}$，结论成立。
+
+否则，对每一组这样的生成元，$\ker\bar\gamma\ne0$。定义
+\[
+|\gamma|=
+\min\bigl\{|m_i|:m_i\ne0,\ (m_j)\in\ker\bar\gamma\bigr\}
+\in\mathbb N_{>0}.
+\]
+选取使 $d=|\gamma|$ 在所有 $n+1$ 元生成族中最小的一组 $\gamma$。重新排列生成元，必要时改变符号，可设存在关系
+\[
+d\gamma_0+\sum_{i>0}m_i\gamma_i=0.
+\]
+必有 $d\ge2$，否则其余 $n$ 个元素就能生成 $G$。作欧几里得除法
+\[
+m_i=dq_i+r_i,\qquad0\le r_i<d,
+\]
+并置
+\[
+\widetilde\gamma_0=\gamma_0+\sum_{i\ge1}q_i\gamma_i,
+\qquad\widetilde\gamma_i=\gamma_i\quad(i\ge1).
+\]
+这些元素仍生成 $G$，并有
+\[
+d\widetilde\gamma_0+\sum_{i\ge1}r_i\widetilde\gamma_i=0.
+\]
+因此得到 $\widetilde\gamma$ 的核中的一个非零元素。由 $d$ 的极小性可知，所有 $i>0$ 的 $r_i$ 都为零，于是 $d\widetilde\gamma_0=0$；再次应用极小性，$\widetilde\gamma_0$ 的阶恰为 $d$。
+
+令 $H=\langle\widetilde\gamma_i:i\ge1\rangle$。$H$ 可由 $n$ 个元素生成；事实上 $n(H)=n$，否则再添上 $\widetilde\gamma_0$，就能用至多 $n$ 个元素生成 $G$，与 $n(G)=n+1$ 矛盾。加法映射
+\[
+\Z/d\Z\times H\longrightarrow G,\qquad
+(\bar m,h)\longmapsto m\widetilde\gamma_0+h
+\]
+是满射。若 $(\bar m,h)$ 属于其核，将 $m$ 除以 $d$ 得余数 $r$，便有
+$r\widetilde\gamma_0+h=0$，从而获得 $\widetilde\gamma$ 的核中的关系。由极小性，$r=0$，继而 $h=0$；又因 $\widetilde\gamma_0$ 的阶为 $d$，所以 $\bar m=0$。故该映射是同构：
+\[
+G\cong\Z/d\Z\times H.
+\]
+对 $H$ 应用归纳假设即可。\hfill$\square$
+
+\begin{sourceitem}{注}{2.3.2}
+以上结论是有限生成阿贝尔群结构的克罗内克定理的弱化形式（参见 [Wae49]）。利用整系数矩阵上的高斯算法，可以以完全类似的方式证明这一结论。
+\end{sourceitem}
+
+\begin{sourceitem}{习题（较难）}{2.3.3}
+用关于 $n$ 的归纳法证明：$\Z^n$ 的任何子群 $G$ 都与某个 $\Z^m$ 同构，其中 $m\le n$。
+
+\textbf{提示：}考虑末坐标投影 $(x_i)\mapsto x_n$ 在 $G$ 上的限制，再取其像的一个生成元的原像，以及该投影的核的一个 $\Z$-基。
+
+由此推出：有限生成交换群的任何子群仍有限生成。进一步证明，若 $\Z^n$ 与 $\Z^m$ 同构，则 $n=m$。
+
+\textbf{提示：}考虑该同构及其逆同构的矩阵，并化为普通线性代数问题。
+\end{sourceitem}
+
+\section{正合序列}
+
+设 $G_1,G_2,G_3$ 为三个群，
+\[
+f_1:G_1\to G_2,\qquad f_2:G_2\to G_3
+\]
+为两个群同态。
+
+\begin{sourceitem}{定义}{2.4.1}\index{zhenghexulie@正合序列}
+若 $\operatorname{Im}(f_1)=\ker(f_2)$，则称序列
+\[
+G_1\xrightarrow{f_1}G_2\xrightarrow{f_2}G_3
+\]
+\textbf{正合}。
+\end{sourceitem}
+当 $G_1$（分别地，$G_3$）为平凡群 $\{1\}$ 时，正合性表示 $f_2$ 为单射（分别地，$f_1$ 为满射）。
+
+考虑更长的群同态序列
+\[
+G_1\xrightarrow{f_1}G_2\xrightarrow{f_2}G_3
+\xrightarrow{f_3}\cdots\xrightarrow{f_{n-2}}G_{n-1}
+\xrightarrow{f_{n-1}}G_n.
+\]
+
+\begin{sourceitem}{定义}{2.4.2}
+如果每一段相邻三个群构成的子序列
+\[
+G_{i-1}\xrightarrow{f_{i-1}}G_i\xrightarrow{f_i}G_{i+1}
+\]
+都正合，就称整个序列正合。
+\end{sourceitem}
+
+对任意三个群 $G_1,G_2,G_3$，有自然同态 $\{1\}\to G_1$ 和 $G_3\to\{1\}$；再取同态 $f_1:G_1\to G_2$、$f_2:G_2\to G_3$。
+
+\begin{sourceitem}{命题}{2.4.3}
+序列
+\[
+\{1\}\longrightarrow G_1\xrightarrow{f_1}G_2
+\xrightarrow{f_2}G_3\longrightarrow\{1\}
+\]
+正合，当且仅当：
+\begin{enumerate}
+\item[(i)] $f_1$ 为单射；
+\item[(ii)] $f_2$ 为满射；
+\item[(iii)] $\operatorname{Im}(f_1)=\ker(f_2)$。
+\end{enumerate}
+此时 $\operatorname{Im}(f_1)\cong G_1$ 是 $G_2$ 的正规子群，且
+$G_3\cong G_2/\operatorname{Im}(f_1)$。
+\end{sourceitem}
+\noindent\textbf{证明}\quad 整个序列中相邻三个群的正合性恰分别等价于 (i)、(ii)、(iii)，故第一部分显然。若序列正合，由 $f_1$ 单射有 $\operatorname{Im}(f_1)\cong G_1$；由 $f_2$ 满射并用命题 2.2.5，有
+\[
+G_3\cong G_2/\ker(f_2)\cong G_2/\operatorname{Im}(f_1).
+\]
+\hfill$\square$
+
+回顾上一节的一般群同态 $f:G\to G'$，它自然给出正合序列
+\begin{equation}
+\{1\}\longrightarrow\ker(f)\xrightarrow{\iota}G
+\xrightarrow{f}\operatorname{Im}(f)\longrightarrow\{1\},
+\tag{2.4.1}
+\end{equation}
+其中 $\iota:\ker(f)\to G$ 是包含映射。同样，对 $H\triangleleft G$，有自然正合序列
+\[
+\{1\}\longrightarrow H\xrightarrow{\iota}G
+\xrightarrow{\pi}G/H\longrightarrow\{1\}.
+\]
+
+形如
+\[
+\{1\}\longrightarrow G_1\xrightarrow{f_1}G_2
+\xrightarrow{f_2}G_3\longrightarrow\{1\}
+\]
+的序列称为\textbf{短正合序列}。此时称 $G_2$ 是 $G_3$ 的一个\textbf{以 $G_1$ 为核的扩张}（即 $G_1$ 嵌入 $G_2$ 为正规子群，且 $G_2/G_1\cong G_3$；这里把 $G_1$ 与其像等同）。
+
+\begin{sourceitem}{例}{2.4.4}
+令 $D_n$ 是保持以原点为中心的正 $n$ 边形不变的平面等距变换所成的群，称为\textbf{二面体群}。它包含保持该多边形不变的旋转群；后者由旋转角 $2\pi/n$ 的变换生成，因而同构于 $\Z/n\Z$。等距变换保持距离，因此 $D_n$ 的元素由相邻两个顶点的像决定；$D_n$ 至多有 $2n$ 个元素。若 $n\ge3$，$n$ 个旋转彼此不同，而它们与一固定反射的复合也彼此不同，且都反转定向，故恰有 $2n$ 个元素。取保持或反转定向的符号，得到满同态 $D_n\to\{\pm1\}$，其核正是旋转群。于是有短正合序列
+\[
+\{1\}\longrightarrow\Z/n\Z\longrightarrow D_n
+\longrightarrow\Z/2\Z\longrightarrow\{1\}.
+\]
+所以当 $n\ge3$ 时，$D_n$ 是 $\Z/2\Z$ 被 $\Z/n\Z$ 的一个非交换扩张。\footnote{编者注：原书在此未写出 $n\ge3$；退化的 $n=2$ 情形并非非交换群。}
+\end{sourceitem}
+
+\begin{sourceitem}{习题}{2.4.5}
+证明
+\[
+\mathrm{GL}_n(\C)/\mathrm{SL}_n(\C)\cong\C^\times.
+\]
+\end{sourceitem}
+
+\medskip
+\noindent\textbf{原书脚注（第 12 页）}\quad 商群 $G/H$ 也可以用一个泛性质刻画。稍后讨论商环时，我们将看到泛性质的另一个例子。
+% --- END ORIGINAL ch02-a.tex ---
+
+% --- BEGIN ORIGINAL ch02-b.tex ---
+% 原著 PDF 物理页 30--37；正文印刷页 16--23，章节 2.5--2.7。
+\section{群作用}
+
+研究群的一个主要动机，是群可以\textbf{作用}在集合上。
+
+设 $E$ 是一个集合，$\operatorname{Bij}(E)$ 是 $E$ 上所有双射构成的集合。以映射复合为运算，$\operatorname{Bij}(E)$ 是一个群，单位元为 $E$ 的恒等映射，双射的逆元为其逆映射；它称为 $E$ 的\textbf{置换群}。
+
+\begin{sourceitem}{定义}{2.5.1}\index{qunzuoyong@群作用}
+设 $E$ 为集合、$G$ 为群。$G$ 在 $E$ 上的一个\textbf{作用}，就是给出一个群同态
+\[
+\varphi:G\longrightarrow\operatorname{Bij}(E).
+\]
+\end{sourceitem}
+
+例如，$\operatorname{Bij}(E)$ 的恒等同态给出它在 $E$ 上的作用。向量空间 $V$ 的线性自同构群 $\operatorname{GL}(V)$ 自然作用于 $V$，也作用于由 $V$ 的一维线性子空间组成的射影空间 $\mathbb P(V)$，以及所有固定维数的线性子空间所成的集合。
+
+又如，映射
+\[
+\varphi:\{1,-1\}\longrightarrow\operatorname{Bij}(\C)
+\]
+令 $\varphi(1)$ 为恒等映射，$\varphi(-1)$ 为复共轭，就定义了两元素群 $\{1,-1\}$ 在 $\C$ 上的作用。将 $\theta\in\R$ 送到平面旋转 $R_\theta$（旋转角为 $\theta$），也给出 $\R$ 在平面单位圆上的作用。群作用还有许多其他例子，后文将陆续见到。以下例子尤其重要。
+
+\begin{sourceitem}{例}{2.5.2}
+设 $G$ 为群。对 $g\in G$ 定义
+\[
+\varphi_g:G\longrightarrow G,\qquad h\longmapsto ghg^{-1}.
+\]
+$\varphi_g$ 是群同态；而
+\[
+\varphi:G\longrightarrow\operatorname{Bij}(G),\quad
+g\longmapsto\varphi_g
+\]
+也是群同态。这给出 $G$ 在自身上的\textbf{共轭作用}。注意，若 $H$ 是 $G$ 的子群，则 $\varphi_g(H)$ 仍是子群，因此 $G$ 也通过共轭作用在其全部子群的集合上。
+\end{sourceitem}
+
+本节后续设 $E$ 带有群 $G$ 的一个作用 $\varphi:G\to\operatorname{Bij}(E)$。对 $g\in G$、$x\in E$，简记
+\[
+g\cdot x=(\varphi(g))(x).
+\]
+
+\begin{sourceitem}{定义}{2.5.3}
+对于 $x\in E$：
+\begin{itemize}
+\item $x$ 在 $G$ 的作用下的\textbf{轨道}是 $\{g\cdot x:g\in G\}\subset E$；
+\item $x$ 在 $G$ 中的\textbf{稳定子}是 $\{g\in G:g\cdot x=x\}\subset G$。
+\end{itemize}
+\end{sourceitem}
+
+轨道将 $E$ 划分为不交子集，因为 $x$ 属于 $y$ 的轨道当且仅当 $y$ 属于 $x$ 的轨道。$x$ 的稳定子显然是 $G$ 的子群。一个子群 $H\subset G$ 正规，当且仅当它在 $G$ 对子群集合的共轭作用下的轨道是 $\{H\}$。
+
+\begin{sourceitem}{定义}{2.5.4}
+若 $x\in E$ 的稳定子是整个 $G$，则称 $x$ 为此作用的\textbf{不动点}（或不变元素）。
+\end{sourceitem}
+
+对 $H\subset G$，记在 $H$ 作用下的不变元素集合为
+\[
+E^H=\{x\in E:\ \forall h\in H,\ h\cdot x=x\}\subset E.
+\]
+$x$ 在 $G$ 作用下不动，等价于它的轨道只有 $\{x\}$ 一个元素，亦即对全部 $g\in G$ 有 $g\cdot x=x$。集合 $E^H$ 正是在 $G$ 的作用限制为 $H$ 后得到的不动点集合。
+
+\begin{sourceitem}{定义}{2.5.5}
+若 $\varphi$ 单射，则称 $G$ 在 $E$ 上的作用\textbf{忠实}；若 $E$ 只含一个轨道，则称此作用\textbf{传递}。
+\end{sourceitem}
+
+传递性的等价表述是：任意 $x,y\in E$，存在 $g\in G$ 使 $g\cdot x=y$。
+
+\begin{sourceitem}{习题}{2.5.6}
+设 $V$ 是域 $k$ 上维数为 $n$ 的有限维向量空间。对 $0\le d\le n$，证明 $\operatorname{GL}(V)$ 在 $V$ 的全体 $d$ 维线性子空间上的作用是传递的。
+\end{sourceitem}
+
+\begin{sourceitem}{定义}{2.5.7}
+若子集 $F\subset E$ 满足对每个 $g\in G$ 都有 $g(F)\subset F$，则称 $F$ 在 $G$ 的作用下\textbf{整体不变}。
+\end{sourceitem}
+
+由不动点组成的子集必整体不变，但反过来一般不成立。由于 $g^{-1}\in G$，定义中的 $g(F)\subseteq F$ 对所有 $g$ 成立时，亦有 $F=g(g^{-1}(F))\subseteq g(F)$，故实际上 $g(F)=F$；所谓\textbf{整体不变}并不要求 $F$ 中每个点逐一不动。
+
+\section{对称群}
+
+设整数 $n\ge2$。
+
+\begin{sourceitem}{定义}{2.6.1}\index{duichengqun@对称群}
+令 $X=\{1,\dots,n\}$。群
+\[
+S_n=\operatorname{Bij}(X)
+\]
+称为\textbf{对称群}。
+\end{sourceitem}
+
+$S_n$ 自然作用于 $X$，其阶为 $n!$。由于 $S_1$ 是平凡群，以下总设 $n\ge2$。
+
+对 $\sigma\in S_n$，规定 $x,y\in X$ 等价，当且仅当存在 $j\in\Z$ 使 $y=\sigma^j(x)$。每个等价类也称为一个 $\sigma$-\textbf{轨道}；因此 $X$ 是这些轨道 $\mathcal O_i(\sigma)$ 的不交并。将其中基数大于 $1$ 的轨道的基数降序排列，得到一个可能为空的序列
+\[
+n_1\ge n_2\ge\cdots\ge n_N.
+\]
+于是 $N=0$ 当且仅当 $\sigma=\operatorname{Id}$。
+
+\begin{sourceitem}{定义}{2.6.2}\index{duihuan@对换}\index{lunhuan@轮换}
+$N$ 元组 $\bar n=(n_1,\ldots,n_N)$ 称为 $\sigma$ 的\textbf{型}。如果 $N=1$，就称 $\sigma$ 为一个\textbf{轮换}，更准确地说是长度为 $d=n_1$ 的 \textbf{$d$-轮换}。它的\textbf{支集}是唯一非单点的轨道，轮换长度即支集的基数。长度为 $2$ 的轮换称为\textbf{对换}；对换生成 $S_n$。
+\end{sourceitem}
+
+一个长度为 $d>1$ 的轮换，可写成（写法不唯一）
+\[
+\sigma=(x,\sigma(x),\ldots,\sigma^{d-1}(x)),
+\]
+其中 $x$ 可取自其非平凡轨道。例如，轮换 $(3,7,5)$ 固定所有不同于 $3,7,5$ 的元素，而将其余三者按
+\[
+3\longmapsto7\longmapsto5\longmapsto3
+\]
+轮换。原书这里将“轮换的轨道”也称为由 $\sigma$ 生成的子群作用下的轨道。
+
+支集不交的两个轮换必可交换，所以它们的乘积不依赖排列顺序。有以下性质：\footnote{编者注：原著印刷第 18 页写作“两个轮换可交换，当且仅当其支集不交”，其中必要性不成立；例如两个不同的 $3$-轮换 $(1,2,3)$ 与 $(1,3,2)$ 互为逆元，支集相同且可交换。因此这里只使用支集不交推出可交换这一充分条件。}
+
+\begin{sourceitem}{命题}{2.6.3}
+每个置换都能写成支集两两不交的轮换之积（可以是空积）。这种分解在\textbf{交换各轮换的次序}以及\textbf{循环移动同一轮换记号中的起点}的意义下唯一。
+\end{sourceitem}
+
+对轮换 $(a_1,\ldots,a_m)\in S_n$（$m\le n$）与 $\sigma\in S_n$，有
+\begin{equation}
+\sigma\circ(a_1,\ldots,a_m)\circ\sigma^{-1}
+=(\sigma(a_1),\ldots,\sigma(a_m)).
+\tag{2.6.1}
+\end{equation}
+所以轮换的共轭仍是同长度轮换；任意两个轮换共轭当且仅当其长度相同。结合上一命题立即得到：
+
+\begin{sourceitem}{命题}{2.6.4}
+两个置换共轭，当且仅当它们具有相同的型。
+\end{sourceitem}
+
+强烈建议读者完成下一习题。
+
+\begin{sourceitem}{习题}{2.6.5}
+证明相邻对换 $(i,i+1)$（$1\le i\le n-1$）生成 $S_n$。由此推出 $(1,\ldots,n)$ 与 $(1,2)$ 生成 $S_n$。当 $n\ge3$ 时，证明任意由长度分别为 $n$、$n-1$ 与 $2$ 的轮换组成的三元组 $(a,b,c)$ 都生成 $S_n$。\footnote{编者注：原书此处沿用 $n\ge2$，但当 $n=2$ 时出现长度为 $1$ 的“轮换”，与定义 2.6.2 的非平凡轮换约定不合；应将此小问限于 $n\ge3$。}
+\end{sourceitem}
+
+定义置换的\textbf{符号}（signature）
+\[
+\varepsilon:S_n\longrightarrow\{1,-1\},
+\quad
+\varepsilon(\sigma)=(-1)^{\sum_{i=1}^{N}(n_i-1)},
+\]
+其中 $\sigma$ 的型为 $(n_1,\ldots,n_N)$。还可验证
+\[
+\varepsilon(\sigma)=(-1)^r,\qquad
+r=\#\{(x,y)\in X^2:x>y,\ \sigma(x)<\sigma(y)\},
+\]
+这里 $r$ 为 $\sigma$ 的\textbf{逆序数}。
+
+\begin{sourceitem}{命题}{2.6.6}
+$\varepsilon$ 是 $S_n\to\{1,-1\}$ 唯一的满群同态。
+\end{sourceitem}
+\noindent\textbf{证明}\quad 根据逆序数公式，$\varepsilon$ 是群同态。对换的符号为 $-1$，故它是满射。由于对换生成 $S_n$，任意群同态 $\phi:S_n\to\{1,-1\}$ 完全由其在对换上的值确定。所有对换彼此共轭，而 $\{1,-1\}$ 是交换群，所以 $\phi$ 在所有对换上的值相同。若其值为 $-1$，则 $\phi=\varepsilon$；若为 $1$，则 $\phi$ 是不满射的平凡同态。\hfill$\square$
+
+符号同态的核 $A_n$ 因而是正规子群，阶为 $n!/2$，称为\textbf{交错群}；它给出正合序列
+\[
+\{1\}\longrightarrow A_n\longrightarrow S_n
+\xrightarrow{\varepsilon}\{1,-1\}\longrightarrow\{1\}.
+\]
+
+每个对换的符号均为 $-1$。由此，一个置换分解成 $r$ 个对换的乘积时，其符号为 $(-1)^r$。
+
+\begin{sourceitem}{习题}{2.6.7}
+当 $n\ge3$ 时，证明 $A_n$ 由所有 $3$-轮换生成。
+\end{sourceitem}
+
+\begin{sourceitem}{习题}{2.6.8}
+设 $H$ 是 $G$ 的有限指数子群。证明若 $[G:H]=2$，则 $H\triangleleft G$，且 $G/H$ 自然同构于 $\{\pm1\}$。设整数 $n\ge2$，证明 $A_n$ 是 $S_n$ 唯一的指数为 $2$ 的子群。
+\end{sourceitem}
+
+\section{可解群}
+
+交换群类对短正合序列并不封闭。我们需要一个更大的类，即\textbf{可解群}。
+
+\begin{sourceitem}{定义}{2.7.1}\index{kejiequn@可解群}
+若群 $G$ 存在子群降链
+\[
+\{1\}=G_n\subset\cdots\subset G_0=G,
+\]
+使对每个 $0\le i\le n-1$，$G_{i+1}\triangleleft G_i$ 且商群 $G_i/G_{i+1}$ 交换，则称 $G$ \textbf{可解}。
+\end{sourceitem}
+
+我们也简述为“逐级商群都是交换群”。交换群当然可解，只需置 $G_1=\{1\}$。非交换的可解群总含有非平凡正规子群，即上述链中的 $G_1$。
+
+\begin{sourceitem}{习题}{2.7.2}
+证明 $n\ge2$ 时，行列式为 $1$ 的 $n$ 阶复矩阵所成的群 $\mathrm{SL}_n(\C)$ 不可解。
+\end{sourceitem}
+
+\begin{sourceitem}{定义}{2.7.3}
+群 $G$ 的\textbf{导出子群} $DG$，是由一切\textbf{交换子}
+\[
+[a,b]=aba^{-1}b^{-1}\qquad(a,b\in G)
+\]
+生成的子群。
+\end{sourceitem}
+
+一般地，$DG$ 不等于集合 $\{[a,b]:a,b\in G\}$，因为后者通常不是子群。
+
+\begin{sourceitem}{引理}{2.7.4}
+$DG$ 是 $G$ 的正规子群，且商群 $G/DG$ 交换。
+\end{sourceitem}
+\noindent\textbf{证明}\quad 对任意 $g\in G$，例 2.5.2 中的 $\varphi_g$ 为群同态，故对 $a,b\in G$ 有
+\[
+\varphi_g([a,b])=[\varphi_g(a),\varphi_g(b)]\in DG,
+\]
+从而 $DG\triangleleft G$。商群交换则由导出子群的构造直接得到。\hfill$\square$
+
+递归定义子群序列 $(D^nG)_{n\ge0}$：
+\[
+D^0G=G,\qquad D^{n+1}G=D(D^nG).
+\]
+
+\begin{sourceitem}{引理}{2.7.5}
+$G$ 可解，当且仅当充分大的 $n$ 满足 $D^nG=\{1\}$。
+\end{sourceitem}
+\noindent\textbf{证明}\quad 若 $G$ 可解并具有定义中的子群链 $(G_i)$，则交换子在交换群 $G_0/G_1$ 中的像平凡，因此 $D^1G\subset G_1$。归纳可得 $D^iG\subset G_i$，最终某个 $D^nG$ 平凡。反之，若 $D^nG$ 平凡，直接取 $G_i=D^iG$ 即可。\hfill$\square$
+
+\begin{sourceitem}{命题}{2.7.6}
+若
+\[
+\{1\}\longrightarrow G_1\longrightarrow G_2
+\longrightarrow G_3\longrightarrow\{1\}
+\]
+正合，则 $G_2$ 可解，当且仅当 $G_1,G_3$ 都可解。
+\end{sourceitem}
+\noindent\textbf{证明}\quad 导出子群序列对群同态具有自然性：$D^nG_2\to D^nG_3$ 满射，且 $D^nG_1\to D^nG_2$ 单射。因此若 $G_2$ 可解，则 $G_1,G_3$ 可解。
+
+反之，若 $D^nG_3=\{1\}$，那么 $D^nG_2$ 在 $G_3$ 中的像平凡，所以 $D^nG_2\subset G_1$。若再有 $D^mG_1=\{1\}$，便推出
+\[
+D^{m+n}G_2\subset D^mG_1=\{1\}.
+\]
+故 $G_2$ 可解。\hfill$\square$
+
+更一般地，可解群类对逐次扩张封闭，这可表述为：
+
+\begin{sourceitem}{推论}{2.7.7}
+若 $G$ 有递增子群链
+\[
+\{1\}=G_0\subset\cdots\subset G_n=G,
+\]
+其中 $G_i\triangleleft G_{i+1}$，且 $G_{i+1}/G_i$ 可解，那么 $G$ 可解。
+\end{sourceitem}
+
+\begin{sourceitem}{习题}{2.7.8}
+目标是证明域 $k$ 上所有 $n$ 阶可逆上三角矩阵组成的群 $B\subset\mathrm{GL}_n(k)$ 可解。令 $U$ 为 $B$ 中所有特征值都等于 $1$ 的矩阵（幺幂矩阵）所成的子群。
+
+\begin{enumerate}
+\item 证明群的正合序列
+\[
+\{1\}\to U\to B\to(k^\times)^n\to\{1\};
+\]
+由此推知 $B$ 可解当且仅当 $U$ 可解。
+\end{enumerate}
+
+设 $(e_i)$ 是 $k^n$ 的标准基，$F_i$ 为由 $e_1,\ldots,e_i$ 张成的子空间；若 $i\le0$，则 $F_i=(0)$，且 $F_n=k^n$。对 $f\in U$ 记 $\ell_n(f)=f-\operatorname{Id}$；对 $j=0,\ldots,n$，定义
+\[
+U_j=\{f\in U:\ \ell_n(f)(F_i)\subset F_{i-j}\text{ 对所有 }i\le n\}.
+\]
+\begin{enumerate}
+\item[(2)] 验证
+\[
+\{1\}=U_n\subset U_{n-1}\subset\cdots\subset U_1=U.
+\]
+证明各 $U_i$ 是 $U$ 的正规子群，因而也是 $U_{i-1}$ 的正规子群。
+\item[(3)] 对 $f\in U_j$，证明 $\ell_n(f)|_{F_i}$ 在商空间 $F_i/F_{i-j-1}$ 上诱导自同态 $\ell_n(f)_{i,j}$；证明该自同态为零，当且仅当 $\ell_n(f)(F_i)\subset F_{i-j-1}$。
+\item[(4)] 原书要求证明映射
+\[
+\ell_{n,j}:U_j\longrightarrow \prod_i\operatorname{End}(F_i/F_{i-j}),
+\qquad f\longmapsto (\ell_n(f)_{i,j})_i
+\]
+为群同态并计算其核。\footnote{编者注：原书第(3)问定义的自同态作用于 $F_i/F_{i-j-1}$，第(4)问却写成 $F_i/F_{i-j}$，二者并非同一对象；且 $f\in U_j$ 时 $f-\operatorname{Id}$ 在 $F_i/F_{i-j}$ 上诱导零映射，不能以此区分 $U_j/U_{j+1}$。下文采用一致的分级映射及其核。}
+\item[(5)] 推出 $U$ 可解，并作出结论。
+\end{enumerate}
+
+\noindent\textbf{关于分级同态的说明}\quad
+设 $T$ 是全体严格上三角矩阵组成的幂零理想（视为上三角矩阵代数的理想）。
+则 $U=1+T$，而 $U_j=1+T^j$；因为 $T^j$ 是上三角矩阵代数的双边理想，
+对每个可逆上三角矩阵 $b$ 有 $bU_jb^{-1}=U_j$。
+这同时证明第(2)问要求的正规性。
+
+对 $1\le j<n$，把 $f-\operatorname{Id}$ 限制在 $F_i$ 上，再投影到
+$F_{i-j}/F_{i-j-1}$，便得到良定义的 $k$-线性映射
+\[
+\lambda_{i,j}(f):F_i/F_{i-1}\longrightarrow F_{i-j}/F_{i-j-1},
+\quad [v]\longmapsto[(f-\operatorname{Id})v].
+\]
+这里约定 $F_r=0$（$r\le0$）。因 $f\in U_j$，有
+$(f-\operatorname{Id})(F_{i-1})\subset F_{i-j-1}$，故与代表元无关。
+由此定义
+\[
+\lambda_j:U_j\longrightarrow
+\prod_{i=1}^{n}\operatorname{Hom}_k
+(F_i/F_{i-1},F_{i-j}/F_{i-j-1}),\quad
+f\longmapsto(\lambda_{i,j}(f))_i,
+\]
+并把右端视为加法交换群。若 $f,g\in U_j$，则
+\[
+fg-\operatorname{Id}=(f-\operatorname{Id})+(g-\operatorname{Id})
++(f-\operatorname{Id})(g-\operatorname{Id}).
+\]
+末项把 $F_i$ 送入 $F_{i-2j}\subset F_{i-j-1}$（$j\ge1$），
+所以 $\lambda_j(fg)=\lambda_j(f)+\lambda_j(g)$。
+由定义可知 $\ker\lambda_j=U_{j+1}$，从而
+$U_j/U_{j+1}$ 同构于加法交换群的一个子群。
+再结合 $U_n=\{1\}$，即得到 $U$ 可解；上三角群 $B$ 也可解。
+上述改写保留原题的滤过思想，但不能视作原书第(4)问原式正确。
+\end{sourceitem}
+
+\begin{sourceitem}{引理}{2.7.9}
+$S_3,S_4$ 都是非交换的可解群。
+\end{sourceitem}
+\noindent\textbf{证明}\quad
+\[
+(1,2)(2,3)=(1,2,3)\ne(1,3,2)=(2,3)(1,2)
+\]
+说明 $S_3,S_4$ 非交换。对所有 $n\ge2$，正合序列
+\[
+\{1\}\to A_n\to S_n\to\{\pm1\}\to\{1\}
+\]
+及命题 2.7.6 表明 $S_n$ 可解当且仅当 $A_n$ 可解。$A_3$ 是 $3$ 阶循环群，因此可解。对于 $A_4$，观察到
+\[
+K=\{\operatorname{Id},(12)(34),(13)(24),(14)(23)\}
+\]
+是 $A_4$ 甚至 $S_4$ 的正规子群，称为\textbf{克莱因四元群}。由于 $|A_4|=12$，其商群 $A_4/K$ 阶为 $3$，因此同一切素数阶群一样为循环群。再次应用命题 2.7.6 即得结论。\hfill$\square$
+
+下述结果对于后文至关重要。
+
+\begin{sourceitem}{命题}{2.7.10}
+若 $n\ge5$，则 $D(A_n)=A_n$，因此 $S_n$ 不可解。
+\end{sourceitem}
+\noindent\textbf{证明}\quad 因 $n\ge3$，$A_n$ 由所有 $3$-轮换生成（参见习题 2.6.7）。设 $\gamma=(a,b,c)$ 为任意 $3$-轮换，则 $\gamma^2=(a,c,b)$。取 $\sigma\in S_n$，使其将三元组 $(a,b,c)$ 变为 $(a,c,b)$，即
+\[
+\sigma\gamma\sigma^{-1}=\gamma^2.
+\]
+由于 $n\ge5$，可在 $a,b,c$ 以外选取两个不同元素 $d,e$。必要时将 $\sigma$ 换为 $\sigma\circ(d,e)$，使 $\sigma\in A_n$，而上述共轭等式仍成立。于是
+\[
+[\sigma,\gamma]=\sigma\gamma\sigma^{-1}\gamma^{-1}=\gamma.
+\]
+所以每个 $3$-轮换都属于 $D(A_n)$，即 $D(A_n)=A_n$。最后，由 $D(S_n)\subset A_n$，以及 $D(A_n)=A_n\subset D(S_n)$，得到 $D(S_n)=A_n$；故 $D^r(S_n)=A_n\ne\{1\}$ 对每个 $r\ge1$ 都成立，$S_n$ 不可解。\hfill$\square$
+
+\begin{sourceitem}{习题}{2.7.11}
+设
+\[
+X=\{(1,2)(3,4),\ (1,3)(2,4),\ (1,4)(2,3)\}
+\]
+是 $S_4$ 中型为 $(2,2)$ 的置换所成的集合。证明 $S_4$ 通过共轭作用在 $X$ 上；由此构造同态 $\pi:S_4\to S_3$ 并计算其核。证明 $\pi$ 满射，并推知 $S_4$ 可解。
+
+\emph{编者注：原书末句所引习题 2.7.2 讨论的是特殊线性群的不可解性；本题结论是引理 2.7.9 所述 $S_4$ 的可解性。}
+\end{sourceitem}
+
+\begin{sourceitem}{习题（较难）}{2.7.12}
+设 $G$ 是阶为 $p^n$ 的群，其中 $p$ 为素数。我们要按 $n$ 归纳证明：$G$ 存在递增子群序列 $(G_i)_{1\le i\le n}$，满足 $|G_i|=p^i$，且 $G_i\triangleleft G_{i+1}$。特别地，这证明 $G$ 可解。
+\begin{enumerate}
+\item[(a)] 设 $H\triangleleft G$。证明若该命题对 $H$ 与 $G/H$ 成立，则对 $G$ 也成立。
+\item[(b)] 处理 $G$ 交换的情形。
+\item[(c)] 令 $G$ 通过共轭作用于自身，证明 $G$ 的中心不等于 $\{1\}$，并作出结论。
+\end{enumerate}
+\end{sourceitem}
+
+\medskip
+\noindent\textbf{原书脚注（第 23 页）}\quad 此类 $p$ 群的重要性部分在于：若 $p^n$ 是整除有限群 $G$ 的阶的最高 $p$ 次幂，则 $G$ 有一个 $p^n$ 阶子群，称为一个\textbf{西罗 $p$-子群}，且这些子群彼此共轭（参见 [Bou89]）。
+% --- END ORIGINAL ch02-b.tex ---

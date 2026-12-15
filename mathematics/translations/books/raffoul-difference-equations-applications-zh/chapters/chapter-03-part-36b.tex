@@ -1,0 +1,162 @@
+% Raffoul (2025) 原PDF物理页226—232，§3.6工程应用后半（采样、右移、Laplace极限）。
+\subsection*{采样}
+
+当连续时间信号 $f(t)$ 在离散时刻
+$t=0,T,2T,\ldots,nT$ 被采样时，所得到的数列为
+\[
+f(0),\,f(T),\,f(2T),\ldots,f(nT),\ldots.
+\]
+其中正实数 $T$ 称为\textbf{采样间隔}或\textbf{采样周期}，
+$n$ 表示采样时刻的离散序号；$n=0$ 对应 $t=0$，
+$n=1$ 对应 $t=T$，依此类推。离散采样信号常记作
+$f^{(n)}=f(nT)$，其应用包括数字信号处理和数据采集。
+
+下面的示意图依照原著图 3.8 的几何关系绘出：一条连续曲线在等间隔时刻被采样，竖线表示这些采样点的时间位置。原书并未提供该连续曲线的精确解析表达式，因此不应把示意曲线当成某个具体模型的数值解。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,x=.95cm,y=.85cm]
+\draw[->](-.25,0)--(7.3,0)node[right]{$t$};
+\draw[->](0,-.15)--(0,3.9)node[above]{$f(t)$};
+\draw[very thick,blue!70!black]plot[smooth]coordinates{
+(0,1.6) (.65,2.05) (1.25,1.45) (2,1.5)
+(2.7,2.25) (3.6,3.2) (4.45,3.45) (5.15,2.65) (6,2.4) (7,2.85)};
+\foreach \x/\y/\s in {1/1.58/T,2/1.5/2T,3/2.48/3T,4/3.37/4T,5/2.8/5T,6/2.4/6T}
+{\draw[thin,gray!70] (\x,0)--(\x,\y);
+ \draw[thin,densely dotted,gray!50] (0,\y)--(\x,\y);
+ \fill (\x,\y) circle(1.15pt);
+ \node[below,font=\scriptsize]at(\x,0){$\s$};}
+\end{tikzpicture}
+\caption{图 3.8：连续信号在等间隔时刻的采样（示意性重绘）}
+\label{fig:raffoul-sampling}
+\end{figure}
+
+对连续时间信号 $f(t)$，本书定义其采样数列的 $Z$ 变换为
+\begin{equation}
+\boxed{
+Z[f(t)]=Z[f(nT)]
+=\sum_{n=0}^{\infty}f(nT)z^{-n}},\qquad |z|>\rho,
+\tag{3.6.6}\label{eq:raffoul-3-6-6}
+\end{equation}
+其中 $z$ 为复变量，$\rho$ 为采样数列对应的收敛半径。
+将其简记为
+\[
+F(z)=\sum_{n=0}^{\infty}f(nT)z^{-n}.
+\]
+
+\begin{example}{原著例 3.30：斜坡函数}{raffoul-example-3-30}
+考虑斜坡函数
+\[
+r(t)=\begin{cases}
+t,&t\ge0,\\
+0,&t<0.
+\end{cases}
+\]
+在 $t=nT$ 时，采样值为
+$r(nT)=nT$，故采样数列
+$\{r(nT)\}_{n\ge0}=\{0,T,2T,\ldots\}$，于是
+\[
+R(z)=Z[nT]
+=T Z[n]
+=\boxed{\frac{Tz}{(z-1)^2}}.
+\]
+原书将归一化斜坡数列简记为 $r^{(n)}=n$，但是实际采样值为 $nT$；
+上述计算保留必要的 $T$ 因子。
+\end{example}
+
+\begin{example}{原著例 3.31：正弦型连续信号的采样}{raffoul-example-3-31}
+设
+$f(t)=\cos(t\theta)$，$t\ge0$。采样后数列为
+$f(nT)=\cos(nT\theta)$。因此
+\[
+\boxed{
+Z[f(nT)]
+=\frac{z(z-\cos(T\theta))}
+{z^2-2z\cos(T\theta)+1}},\qquad |z|>1.
+\]
+\end{example}
+
+还需研究采样信号平移一个或多个采样周期后的变换。对 $y(t)$，令
+$Y(z)=Z[y(nT)]$。若向右平移一个采样周期，则
+\[
+\begin{aligned}
+Z[y(t-T)]&=\sum_{n=0}^{\infty}y(nT-T)z^{-n}\\
+&=y(-T)+z^{-1}Y(z).
+\end{aligned}
+\]
+类似地，向右平移两个采样周期，
+\begin{equation}
+Z[y(t-2T)]
+=y(-2T)+y(-T)z^{-1}+z^{-2}Y(z).
+\tag{3.6.7}\label{eq:raffoul-3-6-7}
+\end{equation}
+
+\begin{theorem}{采样信号的右移（原著定理 3.6.2）}{raffoul-z-sampled-right-shift}
+设 $Y(z)=Z[y(nT)]$，$m$ 为正整数，则
+\[
+\boxed{
+Z[y(t-mT)]
+=z^{-m}\left[
+Y(z)+\sum_{j=-m}^{-1}y(jT)z^{-j}\right]}.
+\]
+\end{theorem}
+\begin{proof}
+直接用级数定义并令 $j=n-m$，
+\[
+\begin{aligned}
+Z[y(t-mT)]
+&=\sum_{n=0}^{\infty}y((n-m)T)z^{-n}\\
+&=z^{-m}\sum_{j=-m}^{\infty}y(jT)z^{-j}\\
+&=z^{-m}\left[
+\sum_{j=0}^{\infty}y(jT)z^{-j}
++\sum_{j=-m}^{-1}y(jT)z^{-j}\right]\\
+&=z^{-m}\left[
+Y(z)+\sum_{j=-m}^{-1}y(jT)z^{-j}\right].
+\end{aligned}
+\]
+\end{proof}
+\emph{译校注：} 原书物理第230页定理的公式取“$+$”，但证明末行印成了“$-$”；从第二行将 $j=-m,\ldots,-1$ 拆分出来必须取\textbf{加号}。本稿将证明中的号改为数学上一致的表达式，并记录原印差异。
+
+\begin{theorem}{因果采样信号的右移（原著推论 3.3）}{raffoul-causal-sampled-shift}
+若 $y(t)$ 为因果信号，即对所有 $t<0$ 有 $y(t)=0$，则
+\[
+\boxed{Z[y(t-mT)]=z^{-m}Y(z)}.
+\]
+\end{theorem}
+\begin{proof}
+由因果条件，
+$\sum_{j=-m}^{-1}y(jT)z^{-j}=0$，代入上一定理即可。
+\end{proof}
+
+\begin{example}{原著例 3.32}{raffoul-example-3-32}
+已知连续时间单位阶跃 $U(t)$ 是因果信号，
+\[
+Z[U(t)]=\frac1{1-z^{-1}}.
+\]
+由推论 3.3，
+\[
+\boxed{
+Z[U(t-T)]=\frac{z^{-1}}{1-z^{-1}}}.
+\]
+\end{example}
+
+\paragraph{与 Laplace 变换的联系。}
+设 $y(t)$ 是定义在 $t\ge0$ 的连续时间信号，采样数列的
+$Z$ 变换为
+\[
+Y(z)=\sum_{n=0}^{\infty}y(nT)z^{-n}.
+\]
+取 $z=e^{sT}$，则
+\[
+Y(e^{sT})=\sum_{n=0}^{\infty}y(nT)e^{-snT}.
+\]
+当采样周期 $T\to0^+$ 时，如果 $y(t)e^{-st}$ 可积并且上述黎曼和收敛（例如 $y$ 分段连续且具有合适的指数阶界），则
+\[
+\begin{aligned}
+\lim_{T\to0^+}T Y(e^{sT})
+&=\lim_{T\to0^+}
+\sum_{n=0}^{\infty}y(nT)e^{-snT}\,T\\
+&=\int_0^\infty y(t)e^{-st}\,\mathrm dt
+=\mathcal L[y](s).
+\end{aligned}
+\]
+这说明在适当条件下，离散采样信号的 $Z$ 变换乘以采样间隔 $T$，在 $T\to0$ 时收敛到对应连续信号的 Laplace 变换。

@@ -1,0 +1,1098 @@
+% 第 05 章，历史源码顺序合并。
+
+% ===== BEGIN chapters/05-introduction.tex =====
+\chapter{线性偏差分方程}
+
+\section{引言}
+
+本章介绍求解含有两个离散自变量的线性差分方程的方法。这类方程称为\emph{偏差分方程}。所求的函数记为
+\begin{equation}\label{m:5.1.eq}
+ z_{k,\ell}\quad\text{或}\quad z(k,\ell).
+\end{equation}
+仿照常差分方程的记号，定义四个算子：
+\begin{equation}\label{m:5.2.eq}
+ \begin{aligned}
+ E_1z(k,\ell)&=z(k+1,\ell),&
+ E_2z(k,\ell)&=z(k,\ell+1),\\
+ \Delta_1 z(k,\ell)&=z(k+1,\ell)-z(k,\ell),&
+ \Delta_2 z(k,\ell)&=z(k,\ell+1)-z(k,\ell).
+ \end{aligned}
+\end{equation}
+两个前向差分算子满足
+\begin{equation}\label{m:5.3.eq}
+ \Delta_1=E_1-1,\qquad \Delta_2=E_2-1.
+\end{equation}
+两方向的移位可交换。对非负整数 $m,n$，反复作用所得的移位以及它在指数函数上的取值如下，其中 $\lambda,\mu$ 为常数，$\phi$ 为两个移位算子的多项式。
+\begin{align}
+ E_1E_2 z(k,\ell)&=E_2E_1 z(k,\ell)=z(k+1,\ell+1),\label{m:5.4.eq}\\
+ E_1^m E_2^n z(k,\ell)&=z(k+m,\ell+n),\label{m:5.5.eq}\\
+ E_1^m E_2^n(\lambda^k\mu^\ell)&=\lambda^m\mu^n(\lambda^k\mu^\ell),\label{m:5.6.eq}\\
+ \phi(E_1,E_2)(\lambda^k\mu^\ell)&=\phi(\lambda,\mu)\lambda^k\mu^\ell.\label{m:5.7.eq}
+\end{align}
+
+偏差分方程是涉及 $z(k,\ell)$ 及其若干移位值的关系式。以下是四个例子：
+\begin{align}
+ z(k+1,\ell)-z(k,\ell+1)&=0,\label{m:5.8.eq}\\
+ z(k+2,\ell)+2z(k+1,\ell+1)+z(k,\ell)&=0,\label{m:5.9.eq}\\
+ z(k+1,\ell+1)&=3[z(k,\ell)]^2,\label{m:5.10.eq}\\
+ z(k+3,\ell+1)&=z(k,\ell)-5z(k+2,\ell+1)z(k,\ell+1).
+ \label{m:5.11.eq}
+\end{align}
+前两式为线性方程，后两式为非线性方程。线性方程也可写成算子形式
+\begin{align*}
+ (E_1-E_2)z(k,\ell)&=0,\tag{5.8$'$}\label{m:5.8p.eq}\\
+ (E_1^2+2E_1E_2+1)z(k,\ell)&=0.\tag{5.9$'$}\label{m:5.9p.eq}
+\end{align*}
+
+用方程中实际出现的各方向移位的跨度来定义该方向的阶数。将每个方向的最小下标分别归为 $k$ 和 $\ell$ 后，若最大下标分别为 $k+m$、$\ell+n$，则方程关于 $k$ 为 $m$ 阶，关于 $\ell$ 为 $n$ 阶。例如，式 \eqref{m:5.8.eq} 也可写为
+\begin{equation}\label{m:5.12.eq}
+ z(k+1,\ell)+z(k,\ell)=z(k,\ell+1)+z(k,\ell).
+\end{equation}
+两个方向的阶数均为 $1$。式 \eqref{m:5.9.eq} 在 $k$ 方向为二阶、在 $\ell$ 方向为一阶。式 \eqref{m:5.10.eq} 的两个方向均为一阶。式 \eqref{m:5.11.eq} 在 $k$ 方向为三阶、在 $\ell$ 方向为一阶。
+
+与偏微分方程类似，偏差分方程的通解通常含有任意函数。对常系数线性方程，可以按某一个方向组织初值或边界数据。在能沿选定方向递推的表示中，这些数据的组数取决于该方向的阶数。以下各节会具体说明如何选取这些数据。
+
+一般的二元常系数线性偏差分方程、相应的齐次方程以及非齐次方程的通解分别为
+\begin{align}
+ \phi(E_1,E_2)z(k,\ell)&=F(k,\ell),\label{m:5.13.eq}\\
+ \phi(E_1,E_2)z_h(k,\ell)&=0,\label{m:5.14.eq}\\
+ z(k,\ell)&=z_h(k,\ell)+z_p(k,\ell).\label{m:5.15.eq}
+\end{align}
+这里 $F$ 已知，$z_h$ 为齐次通解，$z_p$ 为 \eqref{m:5.13.eq} 的任一个特解。
+% ===== END chapters/05-introduction.tex =====
+
+% ===== BEGIN chapters/05-symbolic.tex =====
+\section{符号法}
+
+对于齐次方程 \eqref{m:5.14.eq}，设算子多项式可关于 $E_1$ 分解为
+\begin{equation}\label{m:5.16.eq}
+ \phi(E_1,E_2)=\prod_r[E_1-\psi_r(E_2)]^{s_r},
+\end{equation}
+其中 $s_r$ 为正整数，其和等于 $E_1$ 在 $\phi$ 中的次数，$\psi_r$ 有时是非多项式函数。各因子可交换，因此分别求解
+\begin{equation}\label{m:5.17.eq}
+ [E_1-\psi_r(E_2)]^{s_r}z(k,\ell)=0
+\end{equation}
+再将所得解相加，就能得到原方程的解。如果各因子有定义并能在所用算子代数中用 Bézout 恒等式分开，这种分解还给出全部解。若这一条件未能验证，可直接按某个变量递推，核对候选解能否满足全部初值。\footnote{原书仅以交换性和线性推出通解可以分解。二者足以说明各因子解之和仍是解，但不能单独保证所得解的完备性。}
+
+先考虑常系数 $a,b$ 给出的方程
+\begin{equation}\label{m:5.18.eq}
+ (E_1-aE_2-b)z(k,\ell)=0.
+\end{equation}
+当 $a\ne0$ 时，这是关于 $k$ 和 $\ell$ 均为一阶的差分方程
+\begin{equation}\label{m:5.19.eq}
+ z(k+1,\ell)=az(k,\ell+1)+bz(k,\ell).
+\end{equation}
+也即
+\begin{equation}\label{m:5.20.eq}
+ E_1z(k,\ell)=(aE_2+b)z(k,\ell).
+\end{equation}
+$E_2$ 只作用于 $\ell$。令初始数据 $z(0,\ell)=A(\ell)$，由递推可得
+\begin{equation}\label{m:5.21.eq}
+ z(k,\ell)=(aE_2+b)^k A(\ell)\qquad(k\ge0).
+\end{equation}
+二项式展开给出
+\begin{equation}\label{m:5.22.eq}
+ (aE_2+b)^k=\sum_{j=0}^k\binom{k}{j}a^j b^{k-j}E_2^j.
+\end{equation}
+当 $b\ne0$ 时可等价写成 $b^k(1+aE_2/b)^k$。由于只含有限多项，得到
+\begin{equation}\label{m:5.23.eq}
+ z(k,\ell)=\sum_{j=0}^k\binom{k}{j}a^j b^{k-j}A(\ell+j).
+\end{equation}
+这给出通解，包含一个任意函数 $A$。\footnote{原书式 (5.23) 的括号外漏印 $b^k$。这里把该因子分配至各项，也涵盖 $b=0$。}
+
+若 $a\ne0$，也可把同一方程写成
+\begin{equation}\label{m:5.24.eq}
+ \left[E_2-\frac{E_1-b}{a}\right]z(k,\ell)=0.
+\end{equation}
+改用 $z(k,0)=B(k)$ 作为初值，则
+\begin{equation}\label{m:5.25.eq}
+ z(k,\ell)=a^{-\ell}(E_1-b)^\ell B(k)
+ =a^{-\ell}\sum_{j=0}^{\ell}\binom{\ell}{j}(-b)^{\ell-j} B(k+j).
+\end{equation}
+这次任意函数 $B$ 的自变量是 $k$。
+
+再考虑重因子问题
+\begin{equation}\label{m:5.26.eq}
+ (E_1-aE_2-b)^r z(k,\ell)=0,\qquad r\ge1.
+\end{equation}
+令
+\begin{equation}\label{m:5.27.eq}
+ \mathcal E=aE_2+b.
+\end{equation}
+看成关于 $k$ 的算子递推：
+\begin{equation}\label{m:5.28.eq}
+ (E_1-\mathcal E)^r v(k)=0.
+\end{equation}
+若 $\mathcal E$ 可逆，置 $v(k)=\mathcal E^k w(k)$，则 $w$ 的 $r$ 阶前向差分为零，故
+\begin{equation}\label{m:5.29.eq}
+ v(k)=\mathcal E^k(A_1+k A_2+\cdots+k^{r-1} A_r).
+\end{equation}
+对于原方程，$A_i$ 可取为任意的 $\ell$ 的函数。更一般地，无需假定 $\mathcal E$ 可逆，可用从 $k=0$ 开始的公式
+\begin{equation}\label{m:5.30.eq}
+ z(k,\ell)=\sum_{j=0}^{\min(k,r-1)}\binom{k}{j}\mathcal E^{k-j}A_j(\ell).
+\end{equation}
+这里 $A_j=(E_1-\mathcal E)^j z(0,\cdot)$。事实上，利用两个算子可交换，将 $E_1^k=[\mathcal E+(E_1-\mathcal E)]^k$ 展开，得到上式。反过来，这些 $A_j$ 与前 $r$ 层初值之间是可逆的三角变换。若 $a\ne0$，还可沿 $\ell$ 方向求解，令 $\mathcal E'=(E_1-b)/a$。对应通解为
+\begin{equation}\label{m:5.31.eq}
+ z(k,\ell)=\sum_{j=0}^{\min(\ell,r-1)}\binom{\ell}{j}(\mathcal E')^{\ell-j}B_j(k).
+\end{equation}
+这含 $r$ 个任意函数；当 $\mathcal E'$ 可逆时也可写为 $(\mathcal E')^\ell$ 乘关于 $\ell$ 的次数不超过 $r-1$ 的多项式。\footnote{原印式 (5.31) 的算子因子缺少 $\ell$ 次幂。这里还使用有限二项式表达以纳入算子不可逆的情形。}
+
+\subsection{例 A}
+方程
+\begin{equation}\label{m:5.32.eq}
+ z(k+1,\ell)=4z(k,\ell+1)
+\end{equation}
+可写成
+\begin{equation}\label{m:5.33.eq}
+ (E_1-4E_2)z(k,\ell)=0.
+\end{equation}
+其解为
+\begin{equation}\label{m:5.34.eq}
+ z(k,\ell)=(4E_2)^k A(\ell)=4^k E_2^k A(\ell),
+\end{equation}
+即
+\begin{equation}\label{m:5.35.eq}
+ z(k,\ell)=4^k A(k+\ell).
+\end{equation}
+方程在两个方向均为一阶，通解含一个任意函数。
+
+\subsection{例 B}
+方程
+\begin{equation}\label{m:5.36.eq}
+ z(k+2,\ell)=4z(k,\ell+1)
+\end{equation}
+可写成
+\begin{equation}\label{m:5.37.eq}
+ (E_1^2-4E_2)z(k,\ell)=0.
+\end{equation}
+可以有两种处理方法。先写成
+\begin{equation}\label{m:5.38.eq}
+ (E_2-\tfrac14 E_1^2)z(k,\ell)=0.
+\end{equation}
+沿 $\ell$ 迭代得到
+\begin{equation}\label{m:5.39.eq}
+ z(k,\ell)=(\tfrac14 E_1^2)^\ell A(k)=4^{-\ell}A(k+2\ell).
+\end{equation}
+也可以形式地分解为
+\begin{equation}\label{m:5.40.eq}
+ (E_1-2E_2^{1/2})(E_1+2E_2^{1/2})z(k,\ell)=0.
+\end{equation}
+此时把 $\ell$ 的网格扩展到半整数，令 $E_2^{1/2}$ 表示平移半格。两个算子方程
+\begin{equation}\label{m:5.41.eq}
+ (E_1\pm2E_2^{1/2})z(k,\ell)=0
+\end{equation}
+各自给出
+\begin{equation}\label{m:5.42.eq}
+ z(k,\ell)=(\mp2)^k\phi_\pm(\ell+k/2).
+\end{equation}
+相加后限制在原来的整数网格上，有
+\begin{equation}\label{m:5.43.eq}
+ z(k,\ell)=2^k[\phi_-(\ell+k/2)+(-1)^k\phi_+(\ell+k/2)].
+\end{equation}
+在整数网格上，括号中的值只依赖 $k+2\ell$，因为 $k$ 的奇偶性由 $k+2\ell$ 决定。它等价于式 \eqref{m:5.39.eq}，所用的两族数据可以理解为 $A$ 在偶、奇指标上的取值。若直接沿 $k$ 递推，可以自由给定 $z(0,\ell)$ 与 $z(1,\ell)$；若沿 $\ell$ 递推，则可以给定单个函数 $z(k,0)$。
+
+\subsection{例 C}
+考虑一阶偏差分方程
+\begin{equation}\label{m:5.44.eq}
+ z(k+1,\ell+1)-z(k,\ell+1)-z(k,\ell)=0.
+\end{equation}
+在允许反向平移的 $\ell$ 网格上（例如 $\ell\in\mathbb Z$），有两种等价的写法：
+\begin{equation}\label{m:5.45.eq}
+ \begin{aligned}
+ [E_2(E_1-1)-1]z(k,\ell)&=0,\\
+ [E_1-(1+E_2^{-1})]z(k,\ell)&=0.
+ \end{aligned}
+\end{equation}
+由后一式，
+\begin{equation}\label{m:5.46.eq}
+ z(k,\ell)=(1+E_2^{-1})^k\phi(\ell).
+\end{equation}
+二项式公式给出
+\begin{equation}\label{m:5.47.eq}
+ (1+E_2^{-1})^k=\sum_{j=0}^k\binom{k}{j}E_2^{-j},
+\end{equation}
+其中
+\begin{equation}\label{m:5.48.eq}
+ \binom{k}{j}=\frac{k!}{j!(k-j)!}\quad(0\le j\le k).
+\end{equation}
+因此
+\begin{equation}\label{m:5.49.eq}
+ z(k,\ell)=\sum_{j=0}^k\binom{k}{j}\phi(\ell-j).
+\end{equation}
+$\phi$ 为任意函数。若只考虑 $\ell\ge0$，这仍给出一族解，此时需要交代负指标上的延拓或等价的边界数据。
+
+\subsection{例 D}
+方程
+\begin{equation}\label{m:5.50.eq}
+ z(k+2,\ell)=z(k,\ell+1)+z(k,\ell)
+\end{equation}
+在 $k$ 方向为二阶，在 $\ell$ 方向为一阶。算子形式为
+\begin{equation}\label{m:5.51.eq}
+ (E_1^2-E_2-1)z(k,\ell)=0.
+\end{equation}
+可形式地分解为
+\begin{equation}\label{m:5.52.eq}
+ (E_1+\sqrt{1+E_2})(E_1-\sqrt{1+E_2})z(k,\ell)=0.
+\end{equation}
+下文使用 \eqref{m:5.51.eq}，因为将 $\sqrt{1+E_2}$ 展开为 $E_2$ 的无穷级数时，在任意序列上未必有定义。由 \eqref{m:5.51.eq}，
+\begin{equation}\label{m:5.53.eq}
+ z(k,\ell)=(-1)^\ell(1-E_1^2)^\ell\phi(k).
+\end{equation}
+由二项式展开
+\begin{equation}\label{m:5.54.eq}
+ (1-E_1^2)^\ell=\sum_{j=0}^{\ell}(-1)^j\binom{\ell}{j}E_1^{2j},
+\end{equation}
+得到
+\begin{equation}\label{m:5.55.eq}
+ z(k,\ell)=\sum_{j=0}^{\ell}(-1)^{\ell-j}\binom{\ell}{j}\phi(k+2j).
+\end{equation}
+沿 $\ell$ 递推时只需一个任意函数 $\phi$。
+
+\subsection{例 E}
+方程
+\begin{equation}\label{m:5.56.eq}
+ z(k+1,\ell)-2z(k,\ell+1)=3z(k,\ell)
+\end{equation}
+对应于
+\begin{equation}\label{m:5.57.eq}
+ (E_1-2E_2-3)z(k,\ell)=0.
+\end{equation}
+因此
+\begin{equation}\label{m:5.58.eq}
+ z(k,\ell)=(2E_2+3)^k\phi(\ell)
+ =3^k\sum_{j=0}^k\binom{k}{j}(2/3)^j\phi(\ell+j).
+\end{equation}
+
+\subsection{例 F}
+考虑变系数方程
+\begin{equation}\label{m:5.59.eq}
+ z(k+1,\ell+1)-kz(k,\ell)=0.
+\end{equation}
+算子形式为
+\begin{equation}\label{m:5.60.eq}
+ (E_1E_2-k)z(k,\ell)=0.
+\end{equation}
+取 $k\ge1$、$\ell\in\mathbb Z$，则等价地
+\begin{equation}\label{m:5.61.eq}
+ (E_1-k E_2^{-1})z(k,\ell)=0.
+\end{equation}
+从 $z(1,\ell)=\phi(\ell)$ 出发，
+\begin{equation}\label{m:5.62.eq}
+ z(k,\ell)=\left[\prod_{i=1}^{k-1}(iE_2^{-1})\right]\phi(\ell)
+ =(k-1)! E_2^{-(k-1)}\phi(\ell).
+\end{equation}
+故通解为
+\begin{equation}\label{m:5.63.eq}
+ z(k,\ell)=(k-1)!\phi(\ell-k+1).
+\end{equation}
+若从 $k=0$ 开始递推，则 $k=0$ 那一行的系数使下一行清零，需要单独处理。
+% ===== END chapters/05-symbolic.tex =====
+
+% ===== BEGIN chapters/05-separation.tex =====
+\section{Lagrange 法与分离变量法}
+
+本节讨论两种求偏差分方程特解的方法。两种方法往往产生相同的解。
+
+先看 Lagrange 法。设方程为
+\begin{equation}\label{m:5.64.eq}
+ \phi(E_1,E_2)z(k,\ell)=0,
+\end{equation}
+其中 $\phi$ 为算子多项式。代入试探解
+\begin{equation}\label{m:5.65.eq}
+ z(k,\ell)=\lambda^k\mu^\ell,
+\end{equation}
+由式 \eqref{m:5.7.eq} 得到特征条件
+\begin{equation}\label{m:5.66.eq}
+ \phi(\lambda,\mu)=0.
+\end{equation}
+当它关于 $\lambda$ 的次数为 $n$ 时，给定 $\mu$，记相应的根为
+\begin{equation}\label{m:5.67.eq}
+ \lambda_i(\mu),\qquad 1\le i\le n.
+\end{equation}
+因此有指数型解
+\begin{equation}\label{m:5.68.eq}
+ z_i(k,\ell)=[\lambda_i(\mu)]^k\mu^\ell,\qquad 1\le i\le n.
+\end{equation}
+由线性性，不同根和不同参数对应的解可以叠加。记所得解为
+\begin{equation}\label{m:5.69.eq}
+ z(k,\ell)=\sum_{i=1}^n z_i(k,\ell),
+\end{equation}
+其中每一分量按参数作离散或连续的叠加，分别为
+\begin{align}
+ z_i(k,\ell)&=\sum_{\mu} C_i(\mu)[\lambda_i(\mu)]^k\mu^\ell,\label{m:5.70.eq}\\
+ z_i(k,\ell)&=\int_{-\infty}^{\infty} D_i(\mu)[\lambda_i(\mu)]^k\mu^\ell\,\mathrm d\mu.\label{m:5.71.eq}
+\end{align}
+权函数 $C_i,D_i$ 可自由选择，只要所需的求和或积分有定义且能与方程的有限移位交换。判定这些表达式能否表示一般解，还需要核对初值或说明所用展开的完备性。
+
+分离变量法有时也适用于变系数问题。设
+\begin{equation}\label{m:5.72.eq}
+ \psi(E_1,E_2,k,\ell)z(k,\ell)=0,
+\end{equation}
+其中 $\psi$ 对 $E_1,E_2$ 为多项式。尝试写成
+\begin{equation}\label{m:5.73.eq}
+ z(k,\ell)=C_kD_\ell.
+\end{equation}
+若代入后可将关系分成
+\begin{equation}\label{m:5.74.eq}
+ \frac{f_1(E_1,k)C_k}{f_2(E_1,k)C_k}
+ =\frac{g_1(E_2,\ell)D_\ell}{g_2(E_2,\ell)D_\ell},
+\end{equation}
+则在分母非零处，左侧只依赖 $k$，右侧只依赖 $\ell$。由于二者独立，两边必同为某一常数 $\alpha$。由此得到两个常差分方程
+\begin{equation}\label{m:5.75.eq}
+ \begin{aligned}
+ f_1(E_1,k)C_k&=\alpha f_2(E_1,k)C_k,\\
+ g_1(E_2,\ell)D_\ell&=\alpha g_2(E_2,\ell)D_\ell.
+ \end{aligned}
+\end{equation}
+求出的乘积应代回原式检验。在齐次线性方程中，也可对分离参数叠加。对形如 \eqref{m:5.64.eq} 的方程，Lagrange 法直接给出指数型候选解；要用分离变量法，则须能把代入后的方程化成适当的乘积关系。
+
+\subsection{例 A}
+对方程
+\begin{equation}\label{m:5.76.eq}
+ z(k+1,\ell)=z(k,\ell+1),
+\end{equation}
+代入式 \eqref{m:5.65.eq} 得
+\begin{equation}\label{m:5.77.eq}
+ \lambda^{k+1}\mu^\ell=\lambda^k\mu^{\ell+1},\qquad \lambda=\mu.
+\end{equation}
+特解及其连续叠加可写为
+\begin{align}
+ z(k,\ell)&=\mu^{k+\ell},\label{m:5.78.eq}\\
+ z(k,\ell)&=\int_{-\infty}^{\infty} C(\mu)\mu^{k+\ell}\,\mathrm d\mu.\label{m:5.79.eq}
+\end{align}
+后一式说明此类解只依赖于 $k+\ell$。由原方程可知，每条 $k+\ell$ 为常数的格线上的值相同，因此通解是
+\begin{equation}\label{m:5.80.eq}
+ z(k,\ell)=f(k+\ell),
+\end{equation}
+其中 $f$ 是任意函数。通解的结论来自格线上的等值关系，无需证明任意 $f$ 都有式 \eqref{m:5.79.eq} 的积分表示。
+
+若用分离变量法，代入 $C_kD_\ell$ 得
+\begin{align}
+ C_{k+1}D_\ell&=C_kD_{\ell+1},\label{m:5.81.eq}\\
+ \frac{C_{k+1}}{C_k}&=\frac{D_{\ell+1}}{D_\ell}=\alpha,\label{m:5.82.eq}\\
+ C_k&=A\alpha^k,\qquad D_\ell=B\alpha^\ell.\label{m:5.83.eq}
+\end{align}
+其中 $A,B$ 为常数，取 $\alpha=\mu$ 就得到同一族指数型解。
+
+\subsection{例 B}
+考虑
+\begin{equation}\label{m:5.84.eq}
+ z(k+1,\ell)=4z(k,\ell+1).
+\end{equation}
+特征条件为 $\lambda=4\mu$，故有
+\begin{align}
+ z(k,\ell)&=4^k\mu^{k+\ell},\label{m:5.85.eq}\\
+ z(k,\ell)&=4^k f(k+\ell).\label{m:5.86.eq}
+\end{align}
+第一式为指数型解，第二式是沿 $k$ 递推确定的通解（见式 \eqref{m:5.35.eq}）。另一方面，代入乘积给出
+\begin{equation}\label{m:5.87.eq}
+ C_{k+1}D_\ell=4C_kD_{\ell+1}.
+\end{equation}
+把因子 $4$ 放在不同的一侧，可得
+\begin{equation}\label{m:5.88.eq}
+ \frac{C_{k+1}}{4C_k}=\frac{D_{\ell+1}}{D_\ell}=\alpha
+ \quad\text{或}\quad
+ \frac{C_{k+1}}{C_k}=\frac{4D_{\ell+1}}{D_\ell}=\alpha.
+\end{equation}
+两种写法分别给出特解
+\begin{equation}\label{m:5.89.eq}
+ z(k,\ell)=4^k\alpha^{k+\ell}\quad\text{或}\quad
+ z(k,\ell)=4^{-\ell}\alpha^{k+\ell}.
+\end{equation}
+通解相应可写为
+\begin{equation}\label{m:5.90.eq}
+ z(k,\ell)=4^k f(k+\ell)\quad\text{或}\quad z(k,\ell)=4^{-\ell}g(k+\ell),
+\end{equation}
+其中 $g(s)=4^s f(s)$。
+
+\subsection{例 C}
+令 $p,q>0$、$p+q=1$，考察
+\begin{equation}\label{m:5.91.eq}
+ z(k,\ell)=p z(k+1,\ell-1)+q z(k-1,\ell+1).
+\end{equation}
+对非零的 $\lambda,\mu$，Lagrange 法给出
+\begin{equation}\label{m:5.92.eq}
+ p\lambda^2-\mu\lambda+q\mu^2=0.
+\end{equation}
+两根为
+\begin{equation}\label{m:5.93.eq}
+ \lambda_1(\mu)=\mu,\qquad \lambda_2(\mu)=\mu q/p.
+\end{equation}
+若 $p\ne q$，特解有
+\begin{equation}\label{m:5.94.eq}
+ z_1(k,\ell)=\mu^{k+\ell},\qquad z_2(k,\ell)=(q/p)^k\mu^{k+\ell}.
+\end{equation}
+在每条 $k+\ell=s$ 的格线上，原方程化为常系数二阶递推，故通解为
+\begin{equation}\label{m:5.95.eq}
+ z(k,\ell)=g(k+\ell)+(q/p)^k h(k+\ell),
+\end{equation}
+其中 $g,h$ 为任意函数。若 $p=q=1/2$，两根合并，第二项改为 $k h(k+\ell)$。\footnote{原书式 (5.92) 的末项误为 $q^2\mu^2$，且式 (5.95) 所用的两根在 $p=q$ 时重合。}
+若试用乘积 $C_kD_\ell$，则
+\begin{equation}\label{m:5.96.eq}
+ C_kD_\ell=pC_{k+1}D_{\ell-1}+qC_{k-1}D_{\ell+1}.
+\end{equation}
+这个式子不能直接整理成式 \eqref{m:5.74.eq} 的两侧分别只依赖一个变量的比值形式。
+
+\subsection{例 D}
+考虑系数随 $k$ 变化的方程
+\begin{equation}\label{m:5.97.eq}
+ z(k,\ell+1)=z(k-1,\ell)+kz(k,\ell).
+\end{equation}
+直接代入指数式不能消去 $k$。改设 $z(k,\ell)=C_kD_\ell$，有
+\begin{align}
+ C_kD_{\ell+1}&=C_{k-1}D_\ell+kC_kD_\ell,\label{m:5.98.eq}\\
+ \frac{D_{\ell+1}}{D_\ell}&=\frac{C_{k-1}+kC_k}{C_k}=\alpha.\label{m:5.99.eq}
+\end{align}
+因此
+\begin{equation}\label{m:5.100.eq}
+ D_{\ell+1}=\alpha D_\ell,\qquad (\alpha-k)C_k=C_{k-1}.
+\end{equation}
+用 Gamma 函数的递推关系，可以取
+\begin{equation}\label{m:5.101.eq}
+ D_\ell=A\alpha^\ell,\qquad
+ C_k=\frac{B(-1)^k}{\Gamma(k+1-\alpha)}.
+\end{equation}
+这里 $A,B$ 是常数；若 Gamma 函数的参数是极点，可用其倒数的整函数延拓解释。叠加各 $\alpha$ 的贡献得到一族解
+\begin{equation}\label{m:5.102.eq}
+ z(k,\ell)=(-1)^k\sum_\alpha\frac{\phi(\alpha)\alpha^\ell}{\Gamma(k+1-\alpha)}.
+\end{equation}
+
+\subsection{例 E}
+对
+\begin{equation}\label{m:5.103.eq}
+ z(k+1,\ell)-2z(k,\ell+1)-3z(k,\ell)=0,
+\end{equation}
+Lagrange 法给出 $\lambda=2\mu+3$，故有特解及其叠加
+\begin{align}
+ z_p(k,\ell)&=(2\mu+3)^k\mu^\ell,\label{m:5.104.eq}\\
+ z(k,\ell)&=\sum_{\mu} C(\mu)(2\mu+3)^k\mu^\ell.\label{m:5.105.eq}
+\end{align}
+将因子展开，
+\begin{equation}\label{m:5.106.eq}
+ (2\mu+3)^k=3^k\sum_{j=0}^k\binom{k}{j}(2\mu/3)^j,
+\end{equation}
+故
+\begin{equation}\label{m:5.107.eq}
+ z(k,\ell)=3^k\sum_{j=0}^k\binom{k}{j}(2/3)^j H(\ell+j),
+\end{equation}
+其中由叠加所得的 $H$ 满足
+\begin{equation}\label{m:5.108.eq}
+ H(\ell)=\sum_\mu C(\mu)\mu^\ell,\qquad
+ H(\ell+j)=\sum_\mu C(\mu)\mu^{\ell+j}.
+\end{equation}
+直接把 $H$ 取成任意的初始函数 $z(0,\ell)$，由式 \eqref{m:5.58.eq} 可知式 \eqref{m:5.107.eq} 给出通解。
+
+分离变量法给出
+\begin{equation}\label{m:5.109.eq}
+ \frac{C_{k+1}}{C_k}=\frac{2D_{\ell+1}+3D_\ell}{D_\ell}=\alpha.
+\end{equation}
+解得
+\begin{equation}\label{m:5.110.eq}
+ C_k=A\alpha^k,\qquad D_\ell=B\left(\frac{\alpha-3}{2}\right)^\ell.
+\end{equation}
+令
+\begin{equation}\label{m:5.111.eq}
+ \mu=\frac{\alpha-3}{2},
+\end{equation}
+即得与式 \eqref{m:5.104.eq} 相同的形式
+\begin{equation}\label{m:5.112.eq}
+ z(k,\ell)=AB(3+2\mu)^k\mu^\ell.
+\end{equation}
+
+\subsection{例 F}
+方程
+\begin{equation}\label{m:5.113.eq}
+ z(k+2,\ell)=4z(k,\ell+1)
+\end{equation}
+给出 $\lambda^2=4\mu$。选取 $\mu$ 的一个平方根，则两支特解为
+\begin{align}
+ z_1(k,\ell)&=(2\sqrt\mu)^k\mu^\ell,\label{m:5.114.eq}\\
+ z_2(k,\ell)&=(-2\sqrt\mu)^k\mu^\ell.\label{m:5.115.eq}
+\end{align}
+两支分别叠加，得到形如
+\begin{equation}\label{m:5.116.eq}
+ z(k,\ell)=2^k[f(k+2\ell)+(-1)^k g(k+2\ell)]
+\end{equation}
+的解。由式 \eqref{m:5.39.eq} 知，允许 $f,g$ 为任意函数时，式 \eqref{m:5.116.eq} 给出全部解；在整数网格上，仅组合 $f(s)+(-1)^s g(s)$ 决定实际取值。
+
+分离变量时写分离常数为 $\alpha^2$，则
+\begin{equation}\label{m:5.117.eq}
+ \frac{C_{k+2}}{4C_k}=\frac{D_{\ell+1}}{D_\ell}=\alpha^2.
+\end{equation}
+在 $\alpha\ne0$ 时，求得乘积
+\begin{equation}\label{m:5.118.eq}
+ z_p(k,\ell)=2^k[A_1\alpha^{k+2\ell}+A_2(-1)^k\alpha^{k+2\ell}].
+\end{equation}
+该式同样产生式 \eqref{m:5.116.eq} 所用的两类项。
+
+\subsection{例 G}
+考虑
+\begin{equation}\label{m:5.119.eq}
+ \begin{aligned}
+ z(k+3,\ell)-3z(k+2,\ell+1)&+3z(k+1,\ell+2)\\
+ &-z(k,\ell+3)=0.
+ \end{aligned}
+\end{equation}
+该式不能直接用比值法分离。Lagrange 法给出
+\begin{align}
+ \lambda^3-3\lambda^2\mu+3\lambda\mu^2-\mu^3&=0,\label{m:5.120.eq}\\
+ (\lambda-\mu)^3&=0.\label{m:5.121.eq}
+\end{align}
+对非零的 $\mu$，三重根给出三类特解 $\mu^{k+\ell}$、$k\mu^{k+\ell}$、$k^2\mu^{k+\ell}$。由多项式递推可知通解为
+\begin{equation}\label{m:5.122.eq}
+ z(k,\ell)=f(k+\ell)+k g(k+\ell)+k^2 h(k+\ell).
+\end{equation}
+下面用符号法再求一次。原式即
+\begin{align}
+ (E_1^3-3E_2 E_1^2+3E_2^2 E_1-E_2^3)z(k,\ell)&=0,\label{m:5.123.eq}\\
+ (E_1-E_2)^3 z(k,\ell)&=0.\label{m:5.124.eq}
+\end{align}
+在可反向平移的 $\ell$ 网格上，$E_2$ 可逆，式 \eqref{m:5.29.eq} 给出
+\begin{equation}\label{m:5.125.eq}
+ z(k,\ell)=E_2^k[A_1(\ell)+k A_2(\ell)+k^2 A_3(\ell)].
+\end{equation}
+即
+\begin{equation}\label{m:5.126.eq}
+ z(k,\ell)=A_1(\ell+k)+k A_2(\ell+k)+k^2 A_3(\ell+k).
+\end{equation}
+这与式 \eqref{m:5.122.eq} 相同。也可直接在 $s=k+\ell$ 固定的格线上检验：方程令 $z(k,s-k)$ 关于 $k$ 的三阶差分为零，所以每条格线上均为次数至多二的多项式。在非负整数网格上，长度不足三点的格线也可以作这样的多项式插值。
+% ===== END chapters/05-separation.tex =====
+
+% ===== BEGIN chapters/05-laplace.tex =====
+\section{Laplace 法}
+
+若一个偏差分方程中所有 $z(k+r,\ell+s)$ 的两个下标之和相同，或之差相同，便可把方程限制在相应的格线上。以常系数方程
+\begin{equation}\label{m:5.127.eq}
+ A_0z(k,\ell)+A_1z(k-1,\ell-1)+\cdots+A_n z(k-n,\ell-n)=W(k,\ell)
+\end{equation}
+为例，其中 $W$ 已知。各项的下标之差相同，固定 $k-\ell=m$。令
+\begin{subequations}\label{m:5.128.eq}
+\begin{align}
+ v_k&=z(k,k-m),\label{m:5.128a.eq}\\
+ A_0v_k+A_1v_{k-1}+\cdots+A_nv_{k-n}&=W(k,k-m).\label{m:5.128b.eq}
+\end{align}
+\end{subequations}
+当首尾系数非零时，后一式是通常的 $n$ 阶常差分方程。若 $\phi_1,\ldots,\phi_n$ 是齐次方程的一组基本解，$P(k,m)$ 是给定 $m$ 后的一项特解，则
+\begin{equation}\label{m:5.129.eq}
+ v_k=C_1\phi_1(k)+\cdots+C_n\phi_n(k)+P(k,m).
+\end{equation}
+每条格线的常数 $C_i$ 可以分别选取。以 $k-\ell$ 代回 $m$，并把 $C_i$ 写作任意函数 $f_i(m)$，得到
+\begin{equation}\label{m:5.130.eq}
+ z(k,\ell)=\sum_{i=1}^n f_i(k-\ell)\phi_i(k)+P(k,k-\ell).
+\end{equation}
+对变系数方程也可以这样化为沿格线的一元递推。
+
+\subsection{例 A}
+设 $0<p<1$。方程
+\begin{equation}\label{m:5.131.eq}
+ z(k,\ell)=p z(k+1,\ell-1)+(1-p)z(k-1,\ell+1)
+\end{equation}
+的各项下标和相同。令 $k+\ell=m$，并定义
+\begin{equation}\label{m:5.132.eq}
+ v_k=z(k,m-k).
+\end{equation}
+则方程变为
+\begin{equation}\label{m:5.133.eq}
+ v_k=p v_{k+1}+(1-p)v_{k-1}.
+\end{equation}
+若 $p\ne1/2$，两根互异，故
+\begin{equation}\label{m:5.134.eq}
+ v_k=C_1+C_2\left(\frac{1-p}{p}\right)^k.
+\end{equation}
+令两个常数各自依赖 $m$，便得到
+\begin{equation}\label{m:5.135.eq}
+ z(k,\ell)=f_1(k+\ell)+\left(\frac{1-p}{p}\right)^k f_2(k+\ell).
+\end{equation}
+若 $p=1/2$，应改用基本解 $1,k$，得到 $z(k,\ell)=f_1(k+\ell)+k f_2(k+\ell)$，与 §5.3 例 C 一致。
+
+\subsection{例 B}
+考虑
+\begin{equation}\label{m:5.136.eq}
+ z(k,\ell)+2z(k-1,\ell-1)=\ell.
+\end{equation}
+令 $m=k-\ell$，并取
+\begin{equation}\label{m:5.137.eq}
+ v_k=z(k,k-m).
+\end{equation}
+所得一元方程为
+\begin{equation}\label{m:5.138.eq}
+ v_k+2v_{k-1}=k-m,
+\end{equation}
+其通解为
+\begin{equation}\label{m:5.139.eq}
+ v_k=C_1(-2)^k+\frac29-\frac m3+\frac k3.
+\end{equation}
+将 $m$ 换回 $k-\ell$ 并令 $C_1=f(m)$，得到
+\begin{equation}\label{m:5.140.eq}
+ z(k,\ell)=(-2)^k f(k-\ell)+\frac29+\frac\ell3.
+\end{equation}
+
+\subsection{例 C}
+前两例的系数均为常数。现在考察
+\begin{equation}\label{m:5.141.eq}
+ z(k,\ell)-kz(k-1,\ell-1)=0.
+\end{equation}
+由于各项下标之差相同，取 $m=k-\ell$ 并令
+\begin{equation}\label{m:5.142.eq}
+ v_k=z(k,k-m).
+\end{equation}
+代入得到
+\begin{equation}\label{m:5.143.eq}
+ v_k-kv_{k-1}=0.
+\end{equation}
+在非负的 $k$ 上，若从各格线的首个定义点沿 $k$ 递推，则解可写作
+\begin{equation}\label{m:5.144.eq}
+ v_k=Ck!.
+\end{equation}
+将 $C$ 写成 $m$ 的任意函数就得
+\begin{equation}\label{m:5.145.eq}
+ z(k,\ell)=f(k-\ell)k!.
+\end{equation}
+
+\subsection{例 D}
+在方程
+\begin{equation}\label{m:5.146.eq}
+ \begin{aligned}
+ z(k+3,\ell)-3z(k+2,\ell+1)&+3z(k+1,\ell+2)\\
+ &-z(k,\ell+3)=0
+ \end{aligned}
+\end{equation}
+中，各项的下标之和相同。令
+\begin{equation}\label{m:5.147.eq}
+ m=k+\ell,\qquad v_k=z(k,m-k),
+\end{equation}
+则
+\begin{equation}\label{m:5.148.eq}
+ v_{k+3}-3v_{k+2}+3v_{k+1}-v_k=0.
+\end{equation}
+其特征方程为
+\begin{equation}\label{m:5.149.eq}
+ r^3-3r^2+3r-1=(r-1)^3=0.
+\end{equation}
+故通解为
+\begin{equation}\label{m:5.150.eq}
+ v_k=C_1+C_2 k+C_3 k^2.
+\end{equation}
+允许这些系数随格线而异，得到
+\begin{equation}\label{m:5.151.eq}
+ z(k,\ell)=f_1(k+\ell)+k f_2(k+\ell)+k^2f_3(k+\ell).
+\end{equation}
+% ===== END chapters/05-laplace.tex =====
+
+% ===== BEGIN chapters/05-particular.tex =====
+% 原书第 184–189 页，上传 PDF 第 208–213 页。
+\section{特解}
+
+前文介绍了线性齐次偏差分方程的若干解法。下面研究如何求常系数线性非齐次偏差分方程的一项特解。先设
+\begin{equation}\label{m:5.152.eq}
+ \phi(E_1,E_2)z(k,\ell)=F(k,\ell),
+\end{equation}
+其中 $\phi$ 是二元多项式，$F$ 是已知的 $k,\ell$ 的多项式。由
+\begin{equation}\label{m:5.153.eq}
+ E_1=1+\Delta_1,\qquad E_2=1+\Delta_2,
+\end{equation}
+得
+\begin{equation}\label{m:5.154.eq}
+ \phi(E_1,E_2)=\phi(1+\Delta_1,1+\Delta_2).
+\end{equation}
+当 $\phi(1,1)\ne0$ 时，可在多项式空间上把一项特解记为
+\begin{equation}\label{m:5.155.eq}
+ z_p(k,\ell)=\frac{1}{\phi(1+\Delta_1,1+\Delta_2)}F(k,\ell).
+\end{equation}
+将右端的逆算子按 $\Delta_1,\Delta_2$ 展开，得
+\begin{equation}\label{m:5.156.eq}
+ \begin{aligned}
+ \frac1{\phi(1+\Delta_1,1+\Delta_2)}
+ &=\phi_0+\phi_1\Delta_1+\phi_2\Delta_2+\phi_{11}\Delta_1^2\\
+ &\quad+\phi_{12}\Delta_1\Delta_2+\phi_{22}\Delta_2^2+\cdots,
+ \end{aligned}
+\end{equation}
+这里 $\phi_0,\phi_1,\ldots$ 都是可由 $\phi$ 确定的常数。因此
+\begin{equation}\label{m:5.157.eq}
+ z_p(k,\ell)=(\phi_0+\phi_1\Delta_1+\phi_2\Delta_2+\cdots)F(k,\ell).
+\end{equation}
+每作一次差分，多项式的总次数至少下降一次，所以实际作用在 $F$ 上的只有有限项。若 $c=\phi(1,1)$，把分母写为 $c+N$，则 $N$ 降低总次数。对 $d$ 次多项式，$c^{-1}\sum_{j=0}^d(-N/c)^j$ 就是所需的逆算子。
+
+再设方程为
+\begin{equation}\label{m:5.158.eq}
+ \phi(E_1,E_2)z(k,\ell)=\lambda^{ak+b\ell}F(k,\ell),
+\end{equation}
+其中 $\lambda,a,b$ 为常数，幂因子有定义且处处非零，$F$ 仍是多项式。置
+\begin{equation}\label{m:5.159.eq}
+ z(k,\ell)=\lambda^{ak+b\ell}w(k,\ell).
+\end{equation}
+在所取幂满足通常指数律的情形（如 $\lambda>0$），直接计算得
+\begin{equation}\label{m:5.160.eq}
+ E_1^m E_2^n[\lambda^{ak+b\ell}w]
+ =\lambda^{am+bn}\lambda^{ak+b\ell}E_1^m E_2^n w,
+\end{equation}
+故
+\begin{equation}\label{m:5.161.eq}
+ \phi(E_1,E_2)[\lambda^{ak+b\ell}w]
+ =\lambda^{ak+b\ell}\phi(\lambda^aE_1,\lambda^bE_2)w.
+\end{equation}
+由此把原方程变为
+\begin{equation}\label{m:5.162.eq}
+ \phi(\lambda^aE_1,\lambda^bE_2)w(k,\ell)=F(k,\ell).
+\end{equation}
+若 $\phi(\lambda^a,\lambda^b)\ne0$，可直接用前述多项式方法。以下各例还说明了如何处理一些共振情形。
+
+\subsection{例 A}
+方程
+\begin{equation}\label{m:5.163.eq}
+ z(k+1,\ell)-4z(k,\ell+1)=6k^2\ell+4
+\end{equation}
+可写成
+\begin{equation}\label{m:5.164.eq}
+ (E_1-4E_2)z(k,\ell)=6k^2\ell+4.
+\end{equation}
+齐次方程
+\begin{equation}\label{m:5.165.eq}
+ (E_1-4E_2)z_h(k,\ell)=0
+\end{equation}
+沿 $k+\ell$ 为常数的格线化为比值为 $4$ 的递推，得
+\begin{equation}\label{m:5.166.eq}
+ z_h(k,\ell)=4^k f(k+\ell),
+\end{equation}
+其中 $f$ 是任意函数。依 \eqref{m:5.155.eq}，特解写作
+\begin{equation}\label{m:5.167.eq}
+ z_p(k,\ell)=\frac{6k^2\ell+4}{E_1-4E_2}
+ =-\frac13\left(1-\frac{\Delta_1-4\Delta_2}3\right)^{-1}(6k^2\ell+4).
+\end{equation}
+令 $D=(\Delta_1-4\Delta_2)/3$。展开并保留作用后非零的项，有
+\begin{equation}\label{m:5.168.eq}
+ \begin{aligned}
+ -\tfrac13(1+D+D^2+D^3)(6k^2\ell+4)
+ &=-2k^2\ell-\frac{4k\ell}3+\frac{8k^2}3
+   +\frac{32k}9-\frac{10\ell}9+\frac{20}9.
+ \end{aligned}
+\end{equation}
+总解是
+\begin{equation}\label{m:5.169.eq}
+ z(k,\ell)=z_h(k,\ell)+z_p(k,\ell).
+\end{equation}
+
+\subsection{例 B}
+考察
+\begin{equation}\label{m:5.170.eq}
+ z(k+1,\ell+1)+2z(k,\ell)=k^2+\ell+1,
+\end{equation}
+亦即
+\begin{equation}\label{m:5.171.eq}
+ (E_1E_2+2)z(k,\ell)=k^2+\ell+1.
+\end{equation}
+令 $D=\Delta_1+\Delta_2+\Delta_1\Delta_2$，则
+\begin{equation}\label{m:5.172.eq}
+ \begin{aligned}
+ z_p(k,\ell)
+ &=\frac13(1+D/3)^{-1}(k^2+\ell+1)\\
+ &=\frac13(1-D/3+D^2/9)(k^2+\ell+1)\\
+ &=\frac{9k^2-6k+9\ell+5}{27}.
+ \end{aligned}
+\end{equation}
+其中
+\[
+ D^2=\Delta_1^2+\Delta_2^2+\Delta_1^2\Delta_2^2
+    +2\Delta_1\Delta_2+2\Delta_1^2\Delta_2+2\Delta_1\Delta_2^2.
+\]
+齐次方程
+\begin{equation}\label{m:5.173.eq}
+ (E_1E_2+2)z_h(k,\ell)=0
+\end{equation}
+沿 $\ell-k$ 不变的格线给出
+\begin{equation}\label{m:5.174.eq}
+ z_h(k,\ell)=(-2)^k f(\ell-k).
+\end{equation}
+因此通解为
+\begin{equation}\label{m:5.175.eq}
+ z(k,\ell)=(-2)^k f(\ell-k)+\frac{9k^2-6k+9\ell+5}{27}.
+\end{equation}
+
+\subsection{例 C}
+在
+\begin{equation}\label{m:5.176.eq}
+ z(k+1,\ell+1)+2z(k,\ell)=3^k(k^2+\ell+1)
+\end{equation}
+中，对应的参数为 $\phi(E_1,E_2)=E_1E_2+2$、$\lambda=3$、$a=1$、$b=0$、$F=k^2+\ell+1$。代换
+\begin{equation}\label{m:5.177.eq}
+ z(k,\ell)=3^k w(k,\ell)
+\end{equation}
+给出方程
+\begin{equation}\label{m:5.178.eq}
+ (3E_1E_2+2)w(k,\ell)=k^2+\ell+1.
+\end{equation}
+取例 B 中的 $D$，特解为
+\begin{equation}\label{m:5.179.eq}
+ \begin{aligned}
+ w_p(k,\ell)&=\tfrac15(1+3D/5)^{-1}(k^2+\ell+1)\\
+ &=\tfrac15(1-3D/5+9D^2/25)(k^2+\ell+1)\\
+ &=\frac{25k^2-30k+25\ell+13}{125}.
+ \end{aligned}
+\end{equation}
+齐次方程
+\begin{equation}\label{m:5.180.eq}
+ (3E_1E_2+2)w_h(k,\ell)=0
+\end{equation}
+的解为
+\begin{equation}\label{m:5.181.eq}
+ w_h(k,\ell)=(-2/3)^k f(\ell-k).
+\end{equation}
+将 $w_h+w_p$ 代回 \eqref{m:5.177.eq}，得到
+\begin{equation}\label{m:5.182.eq}
+ z(k,\ell)=(-2)^k f(\ell-k)
+       +\frac{3^k}{125}(25k^2-30k+25\ell+13).
+\end{equation}
+
+\subsection{例 D}
+设常数 $a,b,c$ 给定，考察一阶方程
+\begin{equation}\label{m:5.183.eq}
+ (aE_1+bE_2+c)z(k,\ell)=F(k,\ell),
+\end{equation}
+且右端本身满足齐次方程
+\begin{equation}\label{m:5.184.eq}
+ (aE_1+bE_2+c)F=0.
+\end{equation}
+设特解为
+\begin{equation}\label{m:5.185.eq}
+ z_p(k,\ell)=(Ak+B\ell)F(k,\ell).
+\end{equation}
+代入后，利用齐次关系可消去含因子 $Ak+B\ell$ 的项，余下
+\begin{equation}\label{m:5.186.eq}
+ (aAE_1+bBE_2-1)F=0.
+\end{equation}
+在 $c\ne0$ 时，取
+\begin{equation}\label{m:5.187.eq}
+ A=B=-1/c
+\end{equation}
+即可满足该式，从而
+\begin{equation}\label{m:5.188.eq}
+ z_p(k,\ell)=-\frac{k+\ell}{c}F(k,\ell).
+\end{equation}
+
+\subsection{例 E}
+现取 $c=0$，并设 $ab\ne0$。要解
+\begin{equation}\label{m:5.189.eq}
+ (aE_1+bE_2)z(k,\ell)=F(k,\ell),
+\end{equation}
+其中
+\begin{equation}\label{m:5.190.eq}
+ (aE_1+bE_2)F=0.
+\end{equation}
+后一式给出
+\begin{equation}\label{m:5.191.eq}
+ F(k,\ell)=(-b/a)^k f(k+\ell),
+\end{equation}
+其中 $f$ 是任意函数。用 Laplace 法，令
+\begin{equation}\label{m:5.192.eq}
+ k+\ell=m,\qquad v_k=z(k,m-k).
+\end{equation}
+在方程 \eqref{m:5.189.eq} 中取输入点 $(k,m-k-1)$，两个移位项便都落在和为 $m$ 的格线上。因此
+\begin{equation}\label{m:5.193.eq}
+ av_{k+1}+bv_k=(-b/a)^k f(m-1).
+\end{equation}
+固定 $m$ 时，$f(m-1)$ 为常数，故
+\begin{equation}\label{m:5.194.eq}
+ v_k=\left(-\frac ba\right)^k\left[A-\frac{k}{b}f(m-1)\right].
+\end{equation}
+令常数 $A$ 随格线而变，得到通解
+\begin{equation}\label{m:5.195.eq}
+ z(k,\ell)=\left(-\frac ba\right)^k
+       \left[g(k+\ell)-\frac{k}{b}f(k+\ell-1)\right].
+\end{equation}
+\emph{译注。原印式 (5.193)--(5.195) 中右端函数的格线指标少退了一格，以上各式按给定的 $F$ 订正。}
+若恰有一个移位系数为零，则直接沿相应方向移位即可求解。
+
+\subsection{例 F}
+在
+\begin{equation}\label{m:5.196.eq}
+ z(k+1,\ell+1)-z(k,\ell)=F(k-\ell)
+\end{equation}
+中，右端函数满足齐次方程。固定 $m=k-\ell$，沿格线向前一步增加常量 $F(m)$，所以
+\begin{equation}\label{m:5.197.eq}
+ z(k,\ell)=f(k-\ell)+\tfrac12(k+\ell)F(k-\ell),
+\end{equation}
+其中 $f$ 为任意函数。同样地，考虑
+\begin{equation}\label{m:5.198.eq}
+ z(k+1,\ell+1)-z(k,\ell)=\lambda^k F(k-\ell)w(k,\ell),
+\end{equation}
+其中 $\lambda$ 为常数，$w$ 是已知多项式。令
+\begin{equation}\label{m:5.199.eq}
+ k-\ell=m,\qquad v_k=z(k,k-m).
+\end{equation}
+便得到一阶差分方程
+\begin{equation}\label{m:5.200.eq}
+ v_{k+1}-v_k=\lambda^k F(m)w(k,k-m).
+\end{equation}
+从格线上的已知起点求和即可求 $v_k$，再由 \eqref{m:5.199.eq} 还原 $z(k,\ell)$。
+% ===== END chapters/05-particular.tex =====
+
+% ===== BEGIN chapters/05-systems.tex =====
+% 原书第 189–191 页，上传 PDF 第 213–215 页。
+\section{常系数联立方程}
+
+设 $u,v$ 都是 $k,\ell$ 的函数，$\phi_1,\phi_2,\psi_1,\psi_2$ 都是移位算子 $E_1,E_2$ 的多项式，$F,G$ 已知。下列两式构成关于 $u,v$ 的线性偏差分方程组：
+\begin{equation}\label{m:5.201.eq}
+ \begin{aligned}
+ \phi_1(E_1,E_2)u(k,\ell)+\phi_2(E_1,E_2)v(k,\ell)&=F(k,\ell),\\
+ \psi_1(E_1,E_2)u(k,\ell)+\psi_2(E_1,E_2)v(k,\ell)&=G(k,\ell).
+ \end{aligned}
+\end{equation}
+这些多项式算子彼此可交换，故可消去 $v$，求出关于 $u$ 的方程，也可以消去 $u$，求出关于 $v$ 的方程。所得标量方程的解通常各含若干任意函数。必须将它们代回原方程组，确定这些函数之间的约束。若消元算子恒等于零，消元式只能给出相容条件，仍需直接利用原方程组。
+
+\subsection{例 A}
+考虑
+\begin{equation}\label{m:5.202.eq}
+ \begin{aligned}
+ E_1u(k,\ell)+E_2v(k,\ell)&=0,\\
+ E_2u(k,\ell)+E_1v(k,\ell)&=1.
+ \end{aligned}
+\end{equation}
+分别消元得
+\begin{equation}\label{m:5.203.eq}
+ (E_1^2-E_2^2)u(k,\ell)=-1
+\end{equation}
+和
+\begin{equation}\label{m:5.204.eq}
+ (E_1^2-E_2^2)v(k,\ell)=1.
+\end{equation}
+沿 $k+\ell$ 不变的格线，齐次方程的两个基本解为 $1,(-1)^k$。每向前两步，两个非齐次方程的解分别减少及增加 $1$，故有
+\begin{equation}\label{m:5.205.eq}
+ u(k,\ell)=f(k+\ell)+(-1)^k g(k+\ell)-\tfrac12 k
+\end{equation}
+和
+\begin{equation}\label{m:5.206.eq}
+ v(k,\ell)=F(k+\ell)+(-1)^k G(k+\ell)+\tfrac12 k.
+\end{equation}
+将两式代入 \eqref{m:5.202.eq} 的第一式。设 $m=k+\ell$，则有
+\begin{equation}\label{m:5.207.eq}
+ E_1u+E_2v=f(m+1)+F(m+1)+(-1)^k[G(m+1)-g(m+1)]-\tfrac12.
+\end{equation}
+比较 $k$ 的两个奇偶类，得
+\begin{equation}\label{m:5.208.eq}
+ F(m)=\tfrac12-f(m),\qquad G(m)=g(m).
+\end{equation}
+这也使 \eqref{m:5.202.eq} 的第二式成立。通解为
+\begin{equation}\label{m:5.209.eq}
+ \begin{aligned}
+ u(k,\ell)&=f(k+\ell)+(-1)^k g(k+\ell)-\tfrac12 k,\\
+ v(k,\ell)&=\tfrac12-f(k+\ell)+(-1)^k g(k+\ell)+\tfrac12 k,
+ \end{aligned}
+\end{equation}
+其中 $f,g$ 任意。
+
+\subsection{例 B}
+以 $T=E_1E_2$ 表示同步移位，考察
+\begin{equation}\label{m:5.210.eq}
+ \begin{aligned}
+ 2(2T-1)u(k,\ell)-(3T-1)v(k,\ell)&=1,\\
+ 2(T-1)u(k,\ell)+(T-1)v(k,\ell)&=k.
+ \end{aligned}
+\end{equation}
+以 $T-1$ 作用于第一式，再加上以 $3T-1$ 作用于第二式的结果，消去 $v$ 得
+\begin{equation}\label{m:5.211.eq}
+ (T-1)(5T-2)u(k,\ell)=k+\tfrac32.
+\end{equation}
+沿 $m=k-\ell$ 不变的格线，齐次特征根为 $1,2/5$，求得通解
+\begin{equation}\label{m:5.212.eq}
+ u(k,\ell)=f(m)+(2/5)^k g(m)+\tfrac1{18}(3k-4)k.
+\end{equation}
+同理消去 $u$，得到
+\begin{equation}\label{m:5.213.eq}
+ (T-1)(5T-2)v(k,\ell)=k+2.
+\end{equation}
+这里右端是 $(2T-1)k=k+2$。原印的 $2k+1$ 与给定方程组不符。上式的通解为
+\begin{equation}\label{m:5.214.eq}
+ v(k,\ell)=F(m)+(2/5)^k G(m)+\tfrac1{18}(3k-1)k.
+\end{equation}
+代回第一式得 $F=f-7/9$、$G=-2g$，第二式也随之满足。于是
+\begin{equation}\label{m:5.215.eq}
+ \begin{aligned}
+ u(k,\ell)&=f(m)+(2/5)^k g(m)+\tfrac1{18}(3k-4)k,\\
+ v(k,\ell)&=f(m)-\tfrac79-2(2/5)^k g(m)+\tfrac1{18}(3k-1)k,
+ \end{aligned}
+\end{equation}
+其中 $f,g$ 任意。原印末式漏去 $v$ 中的常数 $-7/9$。
+% ===== END chapters/05-systems.tex =====
+
+% ===== BEGIN chapters/05-exercises.tex =====
+\Needspace{8\baselineskip}
+\subsection*{第 5 章习题}
+\addcontentsline{toc}{subsection}{第 5 章习题}
+
+\subsubsection*{§§5.1--5.4}
+用适当的方法求解下列偏差分方程，设 $a,b$ 均为正常数。
+\begin{enumerate}[label=\textbf{5.\arabic*.},leftmargin=*]
+ \item $z(k+1,\ell+1)=a z(k+1,\ell)+b z(k,\ell+1)$。
+ \item $z(k+2,\ell+2)-z(k,\ell+1)-z(k,\ell)=0$。
+ \item $z(k,\ell)=p z(k-1,\ell)+q z(k,\ell-1)$，$p,q>0$，$p+q=1$。
+ \item $z(k+1,\ell)-z(k-1,\ell)=a[z(k,\ell+1)-2z(k,\ell)+z(k,\ell-1)]$。
+ \item $z(k,\ell+1)=a z(k+1,\ell)+(1-2a)z(k,\ell)+a z(k-1,\ell)$。
+ \item $z(k,\ell+1)=z(k+1,\ell)+z(k-1,\ell)-z(k,\ell-1)$。
+ \item $z(k,\ell)=-b z(k+1,\ell+1)+(1-2b)z(k+1,\ell)-b z(k+1,\ell-1)$。
+ \item $4 z(k,\ell)=z(k+1,\ell)+z(k-1,\ell)+z(k,\ell+1)+z(k,\ell-1)$。
+ \item $z(k+1,\ell)-2z(k,\ell)+z(k,\ell-1)=0$。
+ \item $z(k+1,\ell)-z(k-1,\ell)=z(k,\ell+1)-z(k,\ell-1)$。
+ \item $z(k,\ell+1)+k z(k+1,\ell)=0$。
+ \item $z(k,\ell)+z(k-1,\ell-1)+z(k-2,\ell-2)=0$。
+\end{enumerate}
+
+\subsubsection*{§5.5}
+\begin{enumerate}[label=\textbf{5.\arabic*.},leftmargin=*,start=13]
+ \item 求下列线性非齐次偏差分方程的特解。
+ \begin{enumerate}[label=(\alph*)]
+  \item $z(k+1,\ell+1)+z(k,\ell)=1+\ell^2+3k+k^2$。
+  \item $z(k+1,\ell+1)+2z(k,\ell)=(\ell-k)a^k$。
+  \item $z(k+1,\ell)-z(k,\ell+1)=k+\ell$。
+  \item $z(k+1,\ell+1)-z(k,\ell)=a^{k-\ell}$。
+  \item $\begin{aligned}[t]
+       z(k+3,\ell)-3z(k+2,\ell+1)&+3z(k+1,\ell+2)\\
+       &-z(k,\ell+3)=k.
+       \end{aligned}$
+  \item $z(k+1,\ell+1)-z(k,\ell)=\sin[2(k-\ell)]$。
+  \item $z(k+1,\ell+1)-z(k,\ell)=2^k\,\ell^3\sin[5(k-\ell)]$。
+ \end{enumerate}
+ \item 设 $\phi(E_1,E_2)$ 是仅含乘积 $E_1E_2$ 的多项式，研究
+ \[
+ \phi(E_1,E_2)z(k,\ell)=\phi_1(E_1E_2)z(k,\ell)=0
+ \]
+ 的解，特别讨论特征方程 $\phi_1(x)=0$ 有重根的情形。
+ \item 证明方程 $z(k+1,\ell+1)-z(k,\ell)=R(k,\ell)$ 在各条对角格线上有解
+ \[
+ z(k,\ell)=f(m)+\sum_{j=1}^{k-1} R(j,j-m),\qquad m=k-\ell,
+ \]
+ 其中 $f$ 为任意函数，求和从格线的 $k=1$ 定义点起算。若该格线在定义域内从其他点开始，把下限改作相应的起始下标。
+ 利用同样的格线划分，证明 $z(k+1,\ell+1)-R(k,\ell)z(k,\ell)=0$ 总可沿前向格线求解。
+ \emph{译注。原印求和式中的等号和格线参数有误，这里按逐步求和改写。从任意起点反推非零解时须另查乘子是否为零。}
+\end{enumerate}
+
+\subsubsection*{§5.6}
+\begin{enumerate}[label=\textbf{5.\arabic*.},leftmargin=*,start=16]
+ \item 求解下列偏差分方程组。
+ \begin{enumerate}[label=(\alph*)]
+  \item $\begin{cases}E_1u(k,\ell)-E_2v(k,\ell)=0,\\
+   E_2u(k,\ell)+E_1v(k,\ell)=1.\end{cases}$
+  \item $\begin{cases}
+   2(2E_1E_2-1)u(k,\ell)-(3E_1E_2-1)v(k,\ell)=k^2,\\
+   2(E_1E_2-1)u(k,\ell)+(E_1E_2-1)v(k,\ell)=1.
+   \end{cases}$
+  \item $\begin{cases}u(k,\ell)+E_2v(k,\ell)=1,\\
+   E_1u(k,\ell)+v(k,\ell)=k.\end{cases}$
+ \end{enumerate}
+\end{enumerate}
+
+\Needspace{8\baselineskip}
+\subsection*{注释与参考文献}
+\addcontentsline{toc}{subsection}{注释与参考文献}
+
+本章材料主要依据 Levy 与 Lessman（1961）第 8 章。Jordan（1956）第 XII 章也详论线性偏差分方程，涉及三个及四个自变量。另见 Milne-Thomson（1960）§14.9 和 Kelley 与 Peterson（2001）§10.2。
+
+§5.3 中出现了如下表达式：
+\[
+ \sum_{\mu} A(\mu)\mu^{k+\ell}\quad(\mu\text{ 取离散值}),\qquad
+ \int_{-\infty}^{\infty}B(\mu)\mu^{k+\ell}\,\mathrm d\mu
+ \quad(\mu\text{ 取连续值}).
+\]
+$\mu$ 是线性偏差分方程的一项特殊解中出现的参数。求和时 $\mu$ 取离散值，可以取非整数。这些和式及积分体现了线性方程的叠加原理。连续情形需要选取使有关积分存在的 $B$；若把有限差分移入积分，各移位后的积分也须存在。
+
+Cheng（2003）对偏差分方程及相关数学问题作了详细介绍。其第 5 章说明了如何显式构造多类线性方程的精确解。
+% ===== END chapters/05-exercises.tex =====

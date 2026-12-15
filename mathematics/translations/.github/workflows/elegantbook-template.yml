@@ -1,0 +1,51 @@
+name: ElegantBook 4.7 Chinese template and TikZ covers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'templates/elegantbook/**'
+      - '.github/workflows/elegantbook-template.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-cover-variants:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cover: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Choose one TikZ cover design
+        shell: bash
+        env:
+          COVER_STYLE: ${{ matrix.cover }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          file = Path('templates/elegantbook/main.tex')
+          text = file.read_text(encoding='utf-8')
+          old = r'\newcommand{\CoverStyle}{auto}'
+          assert old in text, 'Template cover selector missing'
+          file.write_text(text.replace(old, r'\newcommand{\CoverStyle}{' + os.environ['COVER_STYLE'] + '}'), encoding='utf-8')
+          PY
+      - name: XeLaTeX A4, official ElegantBook 4.7
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: templates/elegantbook
+          latexmk_use_xelatex: true
+          extra_system_packages: 'fonts-noto-cjk fonts-liberation fonts-dejavu-core'
+          os: debian
+      - name: Upload Chinese PDF preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: elegantbook-cn-cover-${{ matrix.cover }}
+          path: templates/elegantbook/main.pdf
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,27 @@
+name: Diagnose GitHub Actions runner startup
+
+# Diagnostic only: never checkout private manuscripts, build PDFs, or publish releases.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/runner-smoke.yml'
+      - '.github/workflows/source-indentation.yml'
+      - 'scripts/verify_python_qa_archives.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runner-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Confirm runner reached a step
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "GitHub Actions runner started successfully"
+          echo "Run ID: $GITHUB_RUN_ID, attempt: $GITHUB_RUN_ATTEMPT"
+          echo "OS: $(uname -s)"
+          echo "Python: $(python3 --version)"

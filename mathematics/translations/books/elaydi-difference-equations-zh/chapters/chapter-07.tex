@@ -1,0 +1,508 @@
+% 第 07 章：按历史原章节次序合并，保留全部 LaTeX 标签。
+
+% ===== BEGIN chapters/07-oscillation-three-term.tex =====
+% 原书印页 313–319，上传 PDF 第 328–334 页。
+\chapter{振动理论}
+
+此前主要考察标量及向量差分方程解的渐近行为。本章进一步研究解在平衡点附近是否振动，而无须预先假定它趋于平衡。把平衡点 $x^*$ 平移到零之后，问题便是：解是否围绕零振动，还是最终恒正或最终恒负？
+
+§§7.1、7.3 主要依据 Erbe 与 Zhang 的论文 [53] 以及 Győri 与 Ladas 的著作 [63]，§7.2 则采用 Hooker 与 Patula 的方法 [67]。更深入的振动理论见 [3]、[63]、[64] 和 [79]。
+
+\section{三项差分方程}
+
+本节考察 $k+1$ 阶的三项差分方程
+\begin{equation*}\tag{7.1.1}\label{e:7.1.1}
+ x(n+1)-x(n)+p(n)x(n-k)=0,\qquad n\ge0,
+\end{equation*}
+其中 $k$ 为正整数，$p(n)$ 定义在非负整数上。要从 $n=0$ 起递推，给定 $x(-k),\ldots,x(0)$。
+
+若对任意正整数 $N$，总能找到 $n\ge N$ 使 $x(n)x(n+1)\le0$，就称非平凡解 $x(n)$ \emph{围绕零振动}。否则称为\emph{非振动}。换言之，振动解既非最终恒正，也非最终恒负。若 $x(n)-x^*$ 围绕零振动，则称 $x(n)$ 围绕平衡点 $x^*$ 振动。这一定义的判据也包括最终恒零的非平凡解。
+
+§2.5 已讨论 $k=1$、$p(n)\equiv p$ 的情形。此时平移下标，将方程写为
+\begin{equation*}\tag{7.1.2}\label{e:7.1.2}
+ x(n+2)-x(n+1)+px(n)=0.
+\end{equation*}
+特征根为 $\lambda_{1,2}=(1\pm\sqrt{1-4p})/2$。所有非平凡解都振动当且仅当不存在正实特征根，即 $p>1/4$。
+
+回到 \eqref{e:7.1.1}。它是时滞微分方程
+\begin{equation*}\tag{7.1.3}\label{e:7.1.3}
+ x'(t)+p(t)x(t-k)=0
+\end{equation*}
+的离散对应形式。两者的振动性质有不少相似之处，但 $k=0$ 时行为不同。连续方程 $x'(t)+p(t)x(t)=0$ 的解为
+\[
+ x(t)=x(t_0)\exp\left[-\int_{t_0}^t p(s)\,\mathrm ds\right],
+\]
+非零解始终保持符号。离散方程 $x(n+1)=[1-p(n)]x(n)$ 则有解
+\[
+ x(n)=x(n_0)\prod_{j=n_0}^{n-1}[1-p(j)].
+\]
+例如，若对所有 $j\ge n_0$ 都有 $1-p(j)<0$，非零解便交替变号。
+
+为了研究 \eqref{e:7.1.1}，先考察对应的差分不等式：
+\begin{equation*}\tag{7.1.4}\label{e:7.1.4}
+ x(n+1)-x(n)+p(n)x(n-k)\le0,
+\end{equation*}
+\begin{equation*}\tag{7.1.5}\label{e:7.1.5}
+ x(n+1)-x(n)+p(n)x(n-k)\ge0.
+\end{equation*}
+
+\paragraph{定义 7.1}
+对实数序列 $\{a(n)\}$，以 $\beta(n)=\sup_{j\ge n}a(j)$ 表示尾部的上确界，以 $\alpha(n)=\inf_{j\ge n}a(j)$ 表示尾部的下确界，允许取扩展实数值。因为尾部集合随 $n$ 缩小，$\beta(n)$ 非增，$\alpha(n)$ 非减。定义
+\[
+ \limsup_{n\to\infty}a(n)=\lim_{n\to\infty}\beta(n),\qquad
+ \liminf_{n\to\infty}a(n)=\lim_{n\to\infty}\alpha(n).
+\]
+两个值相等时，原序列在扩展实数意义下有极限；公共值有限时，就是通常的实数极限。
+
+\paragraph{例 7.2}
+考察以下三个序列：
+\[
+ \begin{aligned}
+ S_1&:\ 0,1,0,1,\ldots,\\
+ S_2&:\ 1,-2,3,-4,\ldots,(-1)^{n+1}n,\ldots,\\
+ S_3&:\ 3/2,-1/2,4/3,-1/3,5/4,-1/4,6/5,-1/5,\ldots .
+ \end{aligned}
+\]
+$S_1$ 的上、下极限为 $1,0$，$S_2$ 的为 $+\infty,-\infty$，$S_3$ 的为 $1,0$。原书把 $S_1$ 下极限的下标误印为 $S_2$，现已订正。
+
+\paragraph{定理 7.3（[53]）}
+假设
+\begin{equation*}\tag{7.1.6}\label{e:7.1.6}
+ \liminf_{n\to\infty}p(n)=p>\frac{k^k}{(k+1)^{k+1}}.
+\end{equation*}
+则 (i) \eqref{e:7.1.4} 没有最终恒正的解；(ii) \eqref{e:7.1.5} 没有最终恒负的解。
+
+\textbf{证明。} 证 (i)。若 $x(n)$ 最终恒正，则在充分大的 $n$ 处，\eqref{e:7.1.4} 两边同除以 $x(n)$，得
+\begin{equation*}\tag{7.1.7}\label{e:7.1.7}
+ \frac{x(n+1)}{x(n)}\le1-p(n)\frac{x(n-k)}{x(n)}.
+\end{equation*}
+令 $z(n)=x(n)/x(n+1)$。将 $x(n-k)/x(n)$ 写成 $z(n-k)z(n-k+1)\cdots z(n-1)$，从而
+\begin{equation*}\tag{7.1.8}\label{e:7.1.8}
+ \frac1{z(n)}\le1-p(n)z(n-k)z(n-k+1)\cdots z(n-1)
+\end{equation*}
+对充分大的 $n$ 成立。由 \eqref{e:7.1.6}，最终有 $p(n)\ge c>0$，而 \eqref{e:7.1.4} 说明 $x(n)$ 最终非增，故 $z(n)\ge1$。由 \eqref{e:7.1.8} 的左边为正，每个充分靠后的 $z(j)$ 都小于 $1/c$。此外 $p(n)<1$ 最终成立，故若 \eqref{e:7.1.6} 的 $p=+\infty$ 已立即矛盾。其余情形令 $q=\liminf_{n\to\infty}z(n)$。对 \eqref{e:7.1.8} 取上极限，利用下极限的乘积估计得到 $1/q\le1-pq^k$，即
+\begin{equation*}\tag{7.1.9}\label{e:7.1.9}
+ p\le\frac{q-1}{q^{k+1}}.
+\end{equation*}
+右端作为 $q\ge1$ 的函数，在 $q=(k+1)/k$ 取最大值 $k^k/(k+1)^{k+1}$，与 \eqref{e:7.1.6} 矛盾。(ii) 留作第 6 题。 \hfill$\square$
+
+\paragraph{推论 7.4}
+若 \eqref{e:7.1.6} 成立，则 \eqref{e:7.1.1} 的每个非平凡解都振动。
+
+\textbf{证明。} 等式的解同时满足两个不等式。定理 7.3(i)、(ii) 分别排除了最终恒正和最终恒负。 \hfill$\square$
+
+\paragraph{例 7.5}
+取 $p(n)=k^k/(k+1)^{k+1}$。令 $\lambda=k/(k+1)$，则 $x(n)=\lambda^{n-1}$（连同所需的初始历史）是 \eqref{e:7.1.1} 的正解。这说明推论 7.4 的严格阈值不能改成非严格不等式。
+
+\paragraph{定理 7.6（[53]）}
+若 $p(n)\ge0$ 且
+\begin{equation*}\tag{7.1.10}\label{e:7.1.10}
+ \sup_{n\ge0}p(n)<\frac{k^k}{(k+1)^{k+1}},
+\end{equation*}
+则方程 \eqref{e:7.1.1} 有非振动解。
+
+\textbf{证明。} 再取 $z(n)=x(n)/x(n+1)$，于是等式形式为
+\begin{equation*}\tag{7.1.11}\label{e:7.1.11}
+ \frac1{z(n)}=1-p(n)z(n-k)z(n-k+1)\cdots z(n-1).
+\end{equation*}
+只需求一个正的 $z$。为使方程从 $n=0$ 起成立，先取
+\begin{equation*}\tag{7.1.12}\label{e:7.1.12}
+ z(-k)=z(1-k)=\cdots=z(-1)=a=\frac{k+1}{k}>1,
+\end{equation*}
+再按递推取
+\begin{equation*}\tag{7.1.13}\label{e:7.1.13}
+ z(0)=[1-p(0)z(-k)\cdots z(-1)]^{-1}.
+\end{equation*}
+因为 $0\le p(0)a^k<1-1/a$，分母介于 $1/a$ 与 $1$ 之间，故 $1\le z(0)<a$。一旦前 $k$ 项都在 $[1,a]$ 内，同样的估计给出下一项在 $[1,a)$ 内。这就构造了 \eqref{e:7.1.11} 的正解。取 $x(-k)=1$，用 $x(n+1)=x(n)/z(n)$ 生成其余各项，则所得 $x$ 始终为正，且满足 \eqref{e:7.1.1}。 \hfill$\square$
+
+\paragraph{定理 7.7}
+设 $k$ 为正整数、$p\ge0$。方程
+\begin{equation*}\tag{7.1.14}\label{e:7.1.14}
+ x(n+1)-x(n)+px(n-k)=0
+\end{equation*}
+的每个非平凡解都振动，当且仅当 $p>k^k/(k+1)^{k+1}$。
+
+\textbf{证明。} 合用推论 7.4、例 7.5 和定理 7.6。 \hfill$\square$
+
+\paragraph{注}
+Győri 与 Ladas [63] 得到更一般的判据：常系数方程
+\begin{equation*}\tag{7.1.15}\label{e:7.1.15}
+ x(n+k)+p_1x(n+k-1)+\cdots+p_kx(n)=0
+\end{equation*}
+的每个非平凡解都振动，当且仅当特征方程没有正实根，见第 8 题。该判据也可用于 \eqref{e:7.1.14} 中的超前情形 $k=-d\le-2$。此时正根需满足 $p=(1-\lambda)/\lambda^d$，右端在 $\lambda>0$ 的最小值为 $-(d-1)^{d-1}/d^d$，值域没有上界。因此所有解振动的条件为 $p<-(d-1)^{d-1}/d^d$。原书把 $k>0$ 时的不等式方向一并用于负的 $k$，这里已订正。
+
+\subsection*{习题 7.1}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+ \item 求各序列的上极限和下极限。
+ \begin{enumerate}[label=(\alph*)]
+  \item $2/3,\ 1/3,\ 3/4,\ 1/4,\ 4/5,\ 1/5,\ 5/6,\ 1/6,\ldots$。
+  \item $(-1)^{n+1}$。
+  \item $\alpha n/(1+\beta n)$，其中参数取使序列有定义的实数。
+  \item $1+(-1)^{n+1}$。
+ \end{enumerate}
+ \item 证明下列等式与不等式。
+ \begin{enumerate}[label=(\alph*)]
+  \item 若 $a(n)>0$，则 $\limsup_{n\to\infty}1/a(n)=1/\liminf_{n\to\infty}a(n)$，并约定 $1/0=+\infty$、$1/(+\infty)=0$。
+  \item $\limsup_{n\to\infty}[-a(n)]=-\liminf_{n\to\infty}a(n)$。
+  \item $\liminf_{n\to\infty}a(n)\le\limsup_{n\to\infty}a(n)$。
+ \end{enumerate}
+ \item 证明 $\Delta^2x(n-1)+(1/n)x(n)=0$（$n\ge1$）的每个非平凡解都振动。
+ \item (a) 设 $p\in\mathbb R$，证明 $x(n+1)-x(n)+px(n)=0$ 的每个非平凡解都振动当且仅当 $p\ge1$。按本节的定义，$p=1$ 时解一步变为零，也满足振动判据。(b) 证明 $x(n+1)-x(n)+px(n-1)=0$ 的每个非平凡解都振动当且仅当 $p>1/4$。
+ \item 设 $p(n)>a>0$（$n\ge0$）。证明 $\Delta^2x(n)+p(n)x(n+1)=0$ 的每个非平凡解都振动。
+ \item 证明定理 7.3(ii)。
+ \item 设 $p\ge0$。证明 \eqref{e:7.1.14} 的特征方程 $\lambda^{k+1}-\lambda^k+p=0$ 没有正实根当且仅当 $p>k^k/(k+1)^{k+1}$。再据此证明定理 7.7。
+ \item 证明 \eqref{e:7.1.15} 的每个非平凡解都振动，当且仅当特征方程没有正实根。
+ \item[\textsuperscript{*}9.]\setcounter{enumi}{9} [53] 设 $\liminf p(n)=q>0$ 且 $\limsup p(n)>1-q$。证明定理 7.3 的两个结论仍成立。
+
+ \item[] 第 10–12 题考察多时滞方程
+\begin{equation*}\tag{7.1.16}\label{e:7.1.16}
+ x(n+1)-x(n)+\sum_{j=1}^m p_j(n)x(n-k_j)=0,
+\end{equation*}
+ 其中 $k_j$ 都是正整数，$p_j(n)\ge0$。
+ \item 若
+ \[
+ \sum_{i=1}^m\left(\liminf_{n\to\infty}p_i(n)\right)
+   \frac{(k_i+1)^{k_i+1}}{k_i^{k_i}}>1,
+ \]
+ 证明 \eqref{e:7.1.16} 的每个非平凡解都振动。
+ \item 令 $\bar k=\min\{k_1,\ldots,k_m\}$。若
+ \[
+ \liminf_{n\to\infty}\sum_{i=1}^m p_i(n)>
+              \frac{\bar k^{\bar k}}{(\bar k+1)^{\bar k+1}},
+ \]
+ 证明 \eqref{e:7.1.16} 的每个非平凡解都振动。
+ \item[\textsuperscript{*}12.] 若 $\liminf_{n\to\infty}\sum_{i=1}^m p_i(n)=c>0$，且 $\limsup_{n\to\infty}\sum_{i=1}^m p_i(n)=1-c$，证明 \eqref{e:7.1.16} 的每个非平凡解都振动。此处沿用前两题的非负系数条件。
+\end{enumerate}
+% ===== END chapters/07-oscillation-three-term.tex =====
+
+% ===== BEGIN chapters/07-self-adjoint.tex =====
+% 原书印页 320–327，上传 PDF 第 335–342 页，至 §7.3 之前。
+\section{自伴二阶方程}
+
+本节考察形如
+\begin{equation*}\tag{7.2.1}\label{e:7.2.1}
+ \Delta[p(n-1)\Delta x(n-1)]+q(n)x(n)=0
+\end{equation*}
+的二阶差分方程，其中 $p$ 在所需的下标范围内严格为正。该方程称为\emph{自伴方程}，名称来自连续情形的对应式 $[p(t)x'(t)]'+q(t)x(t)=0$。展开差分可得
+\begin{equation*}\tag{7.2.2}\label{e:7.2.2}
+ p(n)x(n+1)+p(n-1)x(n-1)=b(n)x(n),
+\end{equation*}
+其中
+\begin{equation*}\tag{7.2.3}\label{e:7.2.3}
+ b(n)=p(n-1)+p(n)-q(n).
+\end{equation*}
+任意形如
+\begin{equation*}\tag{7.2.4}\label{e:7.2.4}
+ p_0(n)x(n+1)+p_1(n)x(n)+p_2(n)x(n-1)=0
+\end{equation*}
+且 $p_0(n),p_2(n)>0$ 的方程都能写成自伴形式。给 \eqref{e:7.2.4} 乘以正序列 $h(n)$，得到
+\begin{equation*}\tag{7.2.5}\label{e:7.2.5}
+ p_0(n)h(n)x(n+1)+p_1(n)h(n)x(n)+p_2(n)h(n)x(n-1)=0.
+\end{equation*}
+把两侧邻点系数与 \eqref{e:7.2.2} 比较，要求 $p(n)=p_0(n)h(n)$、$p(n-1)=p_2(n)h(n)$。这两个要求相容的条件为
+\begin{equation*}\tag{7.2.6}\label{e:7.2.6}
+ h(n+1)=\frac{p_0(n)}{p_2(n+1)}h(n).
+\end{equation*}
+从 $h(n_0)=1$ 出发，取
+\[
+ h(n)=\prod_{j=n_0}^{n-1}\frac{p_0(j)}{p_2(j+1)},\qquad
+ p(n)=p_0(n)h(n).
+\]
+初始左邻系数取 $p(n_0-1)=p_2(n_0)h(n_0)$。由 \eqref{e:7.2.3}，势项取
+$q(n)=p_1(n)h(n)+p(n)+p(n-1)$。
+
+Hartman [64] 用广义零点建立了连续 Sturm 分离定理的离散对应形式。
+
+\paragraph{定义 7.8}
+设 $x(n)$ 是定义在 $n\ge n_0$ 上的解。若 $r>n_0$ 且 $x(r)=0$ 或 $x(r-1)x(r)<0$，称 $r$ 为 $x$ 的\emph{广义零点}。它或者是实际零点，或者标记相邻项之间的变号。
+
+\paragraph{定理 7.9（Sturm 分离定理）}
+设 $x_1,x_2$ 是 \eqref{e:7.2.1} 的两个线性无关解，则：
+\begin{enumerate}[label=(\roman*)]
+ \item $x_1$ 与 $x_2$ 没有共同零点。
+ \item 若 $x_1$ 在 $n_1$ 有实际零点，在 $n_2>n_1$ 有广义零点，则 $x_2$ 在 $(n_1,n_2]$ 有广义零点。
+ \item 若 $n_1<n_2$ 均为 $x_1$ 的广义零点，则 $x_2$ 在 $[n_1,n_2]$ 有广义零点。
+\end{enumerate}
+
+\textbf{证明。} 若 $x_1(r)=x_2(r)=0$，则两解的 Casoratian
+\[
+ W(r)=\begin{vmatrix}x_1(r)&x_2(r)\\x_1(r+1)&x_2(r+1)\end{vmatrix}=0,
+\]
+由推论 2.14，两个解线性相关，矛盾。证 (ii) 时可取 $n_2$ 为 $n_1$ 后的首个广义零点。乘以适当的符号后，有 $x_1(n)>0$（$n_1<n<n_2$）和 $x_1(n_2)\le0$。假设 $x_2$ 在 $(n_1,n_2]$ 没有广义零点。由 (i)，$x_2(n_1)\ne0$，故不妨取 $x_2(n)>0$（$n_1\le n\le n_2$）。
+
+取 $M$ 为内部点上比值 $x_2(n)/x_1(n)$ 的最小值，设在 $r$ 处取得。由叠加原理，$x=x_2-Mx_1$ 也是解，且 $x(r)=0$、$x(r-1),x(r+1)\ge0$。把 $x(r)=0$ 代入 \eqref{e:7.2.2} 得
+\begin{equation*}\tag{7.2.7}\label{e:7.2.7}
+ p(r)x(r+1)=-p(r-1)x(r-1).
+\end{equation*}
+因为 $p$ 为正，两侧邻点必须同为零，但两个相邻零值会使 $x$ 恒为零，与线性无关性矛盾。(iii) 留作习题 7.2 第 6 题。 \hfill$\square$
+
+非平凡解具有无穷多个广义零点，等价于它在半无限区间上振动。由分离定理，如果 \eqref{e:7.2.1} 有一个振动解，则每个非平凡解都振动。一般的非自伴方程没有这一性质，例如 $x(n+1)-x(n-1)=0$ 同时有非振动解 $1$ 和振动解 $(-1)^n$。
+
+\paragraph{引理 7.10}
+若有下标子序列 $n_j\to\infty$ 使 $b(n_j)\le0$，则 \eqref{e:7.2.2} 的每个非平凡解都振动。
+
+\textbf{证明。} 反设有最终恒正的解。取充分大的 $n_j$，等式左边的两个加项均为正，而右边 $b(n_j)x(n_j)\le0$，矛盾。最终恒负的解取负号后同样排除。 \hfill$\square$
+
+振动理论中常用 Riccati 变换。在 \eqref{e:7.2.2} 中，令
+\begin{equation*}\tag{7.2.8}\label{e:7.2.8}
+ z(n)=\frac{b(n+1)x(n+1)}{p(n)x(n)}.
+\end{equation*}
+在所需分母非零时，可把 \eqref{e:7.2.2} 除以 $b(n)x(n)$，得到
+\begin{equation*}\tag{7.2.9}\label{e:7.2.9}
+ c(n)z(n)+\frac1{z(n-1)}=1,
+\end{equation*}
+其中
+\begin{equation*}\tag{7.2.10}\label{e:7.2.10}
+ c(n)=\frac{p(n)^2}{b(n)b(n+1)}.
+\end{equation*}
+
+\paragraph{引理 7.11}
+设 $b(n)$ 最终恒正。\eqref{e:7.2.2} 的每个非平凡解都不振动，当且仅当 \eqref{e:7.2.9} 至少有一个在某个尾部恒正的解。
+
+\textbf{证明。} 对最终保号的解 $x$，式 \eqref{e:7.2.8} 给出尾部的正解 $z$。反过来，若在 $n\ge N$ 上已有正解 $z$，令 $x(N)=1$，再按 $x(n+1)=[p(n)/b(n+1)]z(n)x(n)$ 定义后续各项。从构造和 \eqref{e:7.2.9} 可知 $x$ 最终恒正，且满足 \eqref{e:7.2.2}；如需更早项，可借助正的左邻系数反向递推。分离定理于是给出所有非平凡解都不振动。原文把 Riccati 一侧的存在量词印成了全称量词。 \hfill$\square$
+
+\paragraph{引理 7.12}
+若 $c(n)\ge a(n)>0$（$n\ge1$），且
+\begin{equation*}\tag{7.2.11}\label{e:7.2.11}
+ c(n)z(n)+\frac1{z(n-1)}=1
+\end{equation*}
+有正解 $z$，则
+\begin{equation*}\tag{7.2.12}\label{e:7.2.12}
+ a(n)y(n)+\frac1{y(n-1)}=1
+\end{equation*}
+有解 $y(n)\ge z(n)>1$（$n\ge0$）。
+
+\textbf{证明。} 由 \eqref{e:7.2.11}，$1/z(n-1)<1$，故 $z(n-1)>1$。取 $y(0)\ge z(0)$，按 \eqref{e:7.2.12} 递推。若 $y(n-1)\ge z(n-1)$，则
+\[
+ a(n)y(n)=1-\frac1{y(n-1)}\ge1-\frac1{z(n-1)}=c(n)z(n).
+\]
+再用 $c(n)\ge a(n)>0$，即得 $y(n)\ge z(n)>1$。归纳完成证明。 \hfill$\square$
+
+\paragraph{定理 7.13}
+若存在 $\varepsilon>0$ 使 $b(n)b(n+1)\le(4-\varepsilon)p(n)^2$ 对所有充分大的 $n$ 成立，则 \eqref{e:7.2.2} 的每个非平凡解都振动。
+
+\textbf{证明。} 若 $b(n)\le0$ 无穷多次，引理 7.10 即给出结论。其中已包括 $\varepsilon\ge4$ 的情形。否则 $b$ 最终恒正，且 $0<\varepsilon<4$。若有一个非振动解，引理 7.11 给出尾部恒正的 $z$，而 \eqref{e:7.2.10} 给出 $c(n)\ge1/(4-\varepsilon)$。由引理 7.12，
+\begin{equation*}\tag{7.2.13}\label{e:7.2.13}
+ \frac1{4-\varepsilon}y(n)+\frac1{y(n-1)}=1
+\end{equation*}
+也有尾部正解。按 $v(n+1)=y(n)v(n)/\sqrt{4-\varepsilon}$ 从正的初值定义 $v$，即
+\begin{equation*}\tag{7.2.14}\label{e:7.2.14}
+ y(n)=\sqrt{4-\varepsilon}\,\frac{v(n+1)}{v(n)}.
+\end{equation*}
+代入 \eqref{e:7.2.13} 得 $v(n+1)-\sqrt{4-\varepsilon}\,v(n)+v(n-1)=0$。特征根为 $(\sqrt{4-\varepsilon}\pm\mathrm i\sqrt\varepsilon)/2$，均非正实根，故 $v$ 不可能最终恒正，矛盾。 \hfill$\square$
+
+\paragraph{例 7.14}
+对于 $y(n+1)+y(n-1)=[2+\tfrac12(-1)^n]y(n)$，有 $p(n)=1$，而 $b(n)b(n+1)=15/4$。取 $\varepsilon=1/4$，由定理 7.13 知每个非平凡解都振动。
+
+\paragraph{例 7.15（[67]）}
+考察 $x(n+1)+x(n-1)=b(n)x(n)$（$n\ge1$），其中 $b(n)=(\sqrt{n+1}+\sqrt{n-1})/\sqrt n$。由平方根的严格凹性，$b(n)<2$，而 $b(n)\to2$。令 $\varepsilon_n=4-b(n)b(n+1)>0$，则 $\varepsilon_n\to0$。另一方面，直接代入可知 $x(n)=\sqrt n$ 是非振动解。因此定理 7.13 中固定的 $\varepsilon>0$ 不能仅换成趋零的正序列。原书此例的邻点和中心项位置已经按所给 $b(n)$ 与解订正。
+
+\paragraph{定理 7.16}
+若 $b(n)>0$ 且 $b(n)b(n+1)\ge4p(n)^2$ 对所有充分大的 $n$ 成立，则 \eqref{e:7.2.2} 的每个非平凡解都不振动。
+
+\textbf{证明。} 此时 $0<c(n)\le1/4$。令 $z(N)=2$，并对 $n>N$ 取
+\[
+ z(n)=\frac{1-1/z(n-1)}{c(n)}.
+\]
+只要 $z(n-1)\ge2$，就得到 $z(n)\ge4(1-1/2)=2$。归纳得尾部正解，结论由引理 7.11 给出。这里明列了原证明所用的 $b$ 最终恒正条件。例如 $p\equiv1,b\equiv-3$ 虽满足乘积不等式，却有交替变号的非零解。 \hfill$\square$
+
+\paragraph{例 7.17}
+考察 $\Delta[n\Delta x(n-1)]-x(n)/n=0$（$n\ge1$）。此时 $p(n)=n+1$、$q(n)=-1/n$，故 $b(n)=2n+1+1/n>0$，且
+\[
+ b(n)b(n+1)=4n^2+8n+7+\frac{2n+4}{n(n+1)}\ge4(n+1)^2.
+\]
+定理 7.16 说明每个非平凡解都不振动。
+
+\subsection*{习题 7.2}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+ \item[] 第 1–5 题判断非平凡解的振动性。第 1、5 题照录原印的一阶方程，另可考察在内层把 $x(n-1)$ 换成 $\Delta x(n-1)$ 得到的自伴二阶版本。
+ \item $\Delta[(n-1)x(n-1)]+x(n)/n=0$，$n\ge2$。
+ \item $x(n+1)+x(n-1)=(2-1/n)x(n)$，$n\ge1$。
+ \item $x(n+1)+x(n-1)=(2+1/n)x(n)$，$n\ge1$。
+ \item $\Delta^2x(n-1)+x(n)/(n\ln n)=0$，$n>1$。
+ \item $\Delta[(n-1)x(n-1)]+x(n)=0$，$n\ge2$。
+ \item 证明定理 7.9(iii)。
+ \item [112] 若 $b(n)\le\min\{p(n),p(n-1)\}$ 对所有充分大的 $n$ 成立，证明 \eqref{e:7.2.2} 的每个非平凡解都振动。
+ \item 若最终有 $b(n)\le p(n)$，且 $p(n)$ 最终非增，证明 \eqref{e:7.2.2} 的每个非平凡解都振动。
+ \item 若最终有 $b(n)\le p(n-1)$，且 $p(n)$ 最终非减，证明 \eqref{e:7.2.2} 的每个非平凡解都振动。
+ \item （第二种 Riccati 变换。）令 $z(n)=x(n+1)/x(n)$。
+ \begin{enumerate}[label=(\roman*)]
+  \item 证明 \eqref{e:7.2.2} 化为
+\begin{equation*}\tag{7.2.15}\label{e:7.2.15}
+ p(n)z(n)+\frac{p(n-1)}{z(n-1)}=b(n).
+\end{equation*}
+  \item 设 $p(n)>0$，证明 \eqref{e:7.2.2} 的每个非平凡解都不振动，当且仅当 \eqref{e:7.2.15} 有最终恒正的解 $z$。
+ \end{enumerate}
+ \item[\textsuperscript{*}11.]\setcounter{enumi}{11} 用上一题的变换证明：若最终有 $b(n)\le p(n-1)$，且 $\liminf_{n\to\infty}p(n)/p(n-1)>1/2$，则每个非平凡解都振动。
+
+ 原题用的是上极限。作为反例，取 $z(2j)=3$、$z(2j+1)=6/5$，再令 $b(n)=p(n-1)$、$p(n)/p(n-1)=[1-1/z(n-1)]/z(n)$。两个交替出现的比值为 $1/18$ 和 $5/9$，满足原题的上极限条件，但 \eqref{e:7.2.15} 有正解。
+ \item [67] 若最终有 $b(n)\ge\max\{p(n-1),4p(n)\}$，证明每个非平凡解都不振动。
+ \item 若有 $n_j\to\infty$ 使 $p(n_j)^2\ge b(n_j)b(n_j+1)$，证明每个非平凡解都振动。原题中 $p(n_j)$ 的指数按 \eqref{e:7.2.10} 订正。
+ \item 设 $b(n)$ 最终恒正，$c(n)$ 由 \eqref{e:7.2.10} 定义。证明以下任一条件都蕴含振动，其中 $J$ 取在 $b$ 恒正的尾部：
+ \[
+ \text{(i) }\limsup_{n\to\infty}c(n)>1,\qquad
+ \text{(ii) }\limsup_{n\to\infty}\frac1n\sum_{j=J}^n c(j)>1 .
+ \]
+ \item 设 $a$ 为整数，$p(n)$ 在 $[a,\infty)$ 上有上界，且 \eqref{e:7.2.1} 有非振动解。证明 $\sum_{n=a+1}^\infty q(n)$ 或收敛为有限值，或趋于 $-\infty$。
+ \item 利用第 15 题证明：当 $p$ 在 $[a,\infty)$ 上有界时，只要以下任一条件成立，\eqref{e:7.2.1} 的每个非平凡解都振动。
+ \begin{enumerate}[label=(\roman*)]
+  \item $\sum_{n=a+1}^\infty q(n)=+\infty$。
+  \item $S_n=\sum_{s=a+1}^nq(s)$ 满足 $\liminf S_n<\limsup S_n$。原题只写了上、下极限的一般大小关系，此处按部分和没有扩展实数极限的情形订正。
+ \end{enumerate}
+\end{enumerate}
+% ===== END chapters/07-self-adjoint.tex =====
+
+% ===== BEGIN chapters/07-nonlinear-oscillation.tex =====
+% 原书印页 327–333，上传 PDF 第 342–348 页。
+\section{非线性差分方程}
+
+本节研究非线性时滞差分方程
+\begin{equation*}\tag{7.3.1}\label{e:7.3.1}
+ x(n+1)-x(n)+p(n)f(x(n-k))=0,\qquad n\ge0,
+\end{equation*}
+其中 $k$ 是非负整数。第一条判据来自 Erbe 与 Zhang [53]。
+
+\paragraph{定理 7.18}
+设 $f$ 在 $\mathbb R$ 上连续，且满足：
+\begin{enumerate}[label=(\roman*)]
+ \item $xf(x)>0$ 对 $x\ne0$ 成立；
+ \item $L=\liminf_{x\to0}f(x)/x$，且 $0<L<\infty$；
+ \item 记 $p=\liminf_{n\to\infty}p(n)>0$。当 $k\ge1$ 时，$pL>k^k/(k+1)^{k+1}$；当 $k=0$ 时，$pL>1$。
+\end{enumerate}
+则 \eqref{e:7.3.1} 的每个非平凡解都振动。
+
+\textbf{证明。} 反设有最终恒正的解。由于 $p(n)$ 最终有正下界，且 $f(x(n-k))>0$，$x(n)$ 最终严格递减，故 $x(n)\to c\ge0$。若 $c>0$，由连续性 $f(x(n-k))\to f(c)>0$，从而 $x(n+1)-x(n)$ 最终被某个负常数从上方控制，与 $x(n)$ 收敛矛盾。因此 $c=0$。在充分靠后的下标上令 $z(n)=x(n)/x(n+1)\ge1$，则
+\begin{equation*}\tag{7.3.2}\label{e:7.3.2}
+ \frac1{z(n)}=1-p(n)z(n-1)\cdots z(n-k)\frac{f(x(n-k))}{x(n-k)}.
+\end{equation*}
+当 $k=0$ 时，中间的乘积为空积，按 $1$ 计算。由于 $pL>1$，右端最终为负，矛盾。若 $k\ge1$，则有效系数 $p(n)f(x(n-k))/x(n-k)$ 最终有正下界。由右端为正并且各因子不小于 $1$，可知 $z(n)$ 最终有上界。若 $p=+\infty$，右端同样最终为负。否则可取 $r=\liminf z(n)\in[1,\infty)$，取上极限得到 $1/r\le1-pLr^k$，即
+\begin{equation*}\tag{7.3.3}\label{e:7.3.3}
+ pL\le\frac{r-1}{r^{k+1}}.
+\end{equation*}
+右端最大值为 $k^k/(k+1)^{k+1}$，再次矛盾。若解最终恒负，则换成 $y=-x$ 和 $\bar f(y)=-f(-y)$，其条件相同，也可用上述论证排除。 \hfill$\square$
+
+\paragraph{注}
+取 $L=1$、$p(n)\equiv p$，相应的线性比较方程是
+\begin{equation*}\tag{7.3.4}\label{e:7.3.4}
+ y(n+1)-y(n)+py(n-k)=0.
+\end{equation*}
+若 $f(x)/x\to1$，它就是在零处作一次线性近似得到的方程。对于 $k\ge1$，§7.1 的阈值定理与定理 7.18 说明，线性方程的全体非平凡解振动可推出非线性方程的全体非平凡解振动。对 $k=0$，这里使用严格条件 $p>1$；$p=1$ 时线性解在一步后恒零，需单独区分。
+
+Győri 与 Ladas [63] 考察了多时滞方程
+\begin{equation*}\tag{7.3.5}\label{e:7.3.5}
+ x(n+1)-x(n)+\sum_{i=1}^m p_i f_i(x(n-k_i))=0.
+\end{equation*}
+
+\Needspace{7\baselineskip}
+\paragraph{定理 7.19}
+假设：
+\begin{enumerate}[label=(\roman*)]
+ \item $p_i>0$、$k_i$ 为非负整数，且 $\sum_{i=1}^m(p_i+k_i)\ne1$；
+ \item 各 $f_i$ 在 $\mathbb R$ 上连续，且 $xf_i(x)>0$（$x\ne0$）；
+ \item 对每个 $i$，$\liminf_{x\to0}f_i(x)/x\ge1$；
+ \item $\sum_{i=1}^m p_i(k_i+1)^{k_i+1}/k_i^{k_i}>1$，其中当 $k_i=0$ 时该比值取 $1$。
+\end{enumerate}
+则 \eqref{e:7.3.5} 的每个非平凡解都振动。
+
+\paragraph{引理 7.20（[63]）}
+设定理 7.19(i) 成立，且实数序列 $q_i(n)$ 满足
+\begin{equation*}\tag{7.3.6}\label{e:7.3.6}
+ \liminf_{n\to\infty}q_i(n)\ge p_i,\qquad 1\le i\le m.
+\end{equation*}
+若线性不等式
+\begin{equation*}\tag{7.3.7}\label{e:7.3.7}
+ x(n+1)-x(n)+\sum_{i=1}^m q_i(n)x(n-k_i)\le0
+\end{equation*}
+有最终恒正的解，则极限方程
+\begin{equation*}\tag{7.3.8}\label{e:7.3.8}
+ y(n+1)-y(n)+\sum_{i=1}^m p_i y(n-k_i)=0
+\end{equation*}
+也有最终恒正的解。
+
+\textbf{证明。} 若所有 $k_i=0$，不等式和等式分别写成
+\begin{equation*}\tag{7.3.9}\label{e:7.3.9}
+ x(n+1)\le\left[1-\sum_{i=1}^m q_i(n)\right]x(n),
+\end{equation*}
+\begin{equation*}\tag{7.3.10}\label{e:7.3.10}
+ y(n+1)=\left[1-\sum_{i=1}^m p_i\right]y(n).
+\end{equation*}
+由 $x$ 最终恒正知
+\begin{equation*}\tag{7.3.11}\label{e:7.3.11}
+ \sum_{i=1}^m q_i(n)<1
+\end{equation*}
+最终成立。对任意 $\varepsilon>0$，由 \eqref{e:7.3.6}，有
+\begin{equation*}\tag{7.3.12}\label{e:7.3.12}
+ 0<p_i\le q_i(n)+\varepsilon/m
+\end{equation*}
+对所有充分大的 $n$ 成立。由此得 $\sum_i p_i<1+\varepsilon$，令 $\varepsilon\downarrow0$ 后，再用 $\sum_i p_i\ne1$，得 $\sum_i p_i<1$。\eqref{e:7.3.10} 因而有正解。
+
+现在设 $k=\max_i k_i\ge1$。令 $u(n)=x(n)/x(n-1)$。因 $q_i(n)$ 最终均为正，$x(n)$ 最终递减，故 $0<u(n)<1$。将 \eqref{e:7.3.7} 除以 $x(n)$，用比值的乘积表示 $x(n-k_i)/x(n)$，得到
+\begin{equation*}\tag{7.3.13}\label{e:7.3.13}
+ u(n+1)\le1-\sum_{i=1}^m q_i(n)\prod_{j=0}^{k_i-1}\frac1{u(n-j)}.
+\end{equation*}
+当 $k_i=0$ 时取空积为 $1$。选一个 $k_i\ge1$ 的指标：该项贡献小于 $1$，且乘积中其他各因子至少为 $1$，故 $u(n)>q_i(n)$，从而 $u(n)$ 最终有正下界。又所有乘积都不小于 $1$，可知 $u(n)$ 最终离 $1$ 有正距离。令 $u=\limsup_{n\to\infty}u(n)\in(0,1)$。对任意充分小的 $\varepsilon>0$，最终有 $u(n-j)\le u+\varepsilon$、$q_i(n)\ge(1-\varepsilon)p_i$。代入 \eqref{e:7.3.13}，取上极限，再令 $\varepsilon\downarrow0$，得到
+\begin{equation*}\tag{7.3.14}\label{e:7.3.14}
+ u-1+\sum_{i=1}^m p_i u^{-k_i}\le0.
+\end{equation*}
+这里的乘积从 $j=0$ 起算，共有 $k_i$ 个因子，且近似上界须取 $u$ 上方的值。令 $P(\lambda)=\lambda-1+\sum_i p_i\lambda^{-k_i}$。则 $P(0+)=+\infty$、$P(u)\le0$，故 $P$ 有正根 $\lambda$。因此 $y(n)=\lambda^n$ 是 \eqref{e:7.3.8} 的正解。 \hfill$\square$
+
+\textbf{定理 7.19 的证明。} 若有最终恒正的解 $x$，则它最终严格递减，且与定理 7.18 同理，极限只能为零。令
+\[
+ q_i(n)=p_i\frac{f_i(x(n-k_i))}{x(n-k_i)} .
+\]
+条件 (iii) 给出 \eqref{e:7.3.6}。由引理 7.20，$P(\lambda)=\lambda-1+\sum_i p_i\lambda^{-k_i}$ 有正根：有正时滞时由引理的构造可知，无正时滞时则由 \eqref{e:7.3.10} 可知。若 $\lambda\ge1$，显然 $P(\lambda)>0$。在 $0<\lambda<1$ 时，
+\[
+ (1-\lambda)\lambda^{k_i}\le \frac{k_i^{k_i}}{(k_i+1)^{k_i+1}},
+\]
+对 $k_i=0$，右端按 $1$ 计。故条件 (iv) 蕴含 $\sum_i p_i\lambda^{-k_i}>1-\lambda$，也即 $P(\lambda)>0$。矛盾。换用 $-x$ 和 $-f_i(-\,\cdot\,)$ 可排除最终恒负的解。 \hfill$\square$
+
+在附加条件下，[63，推论 7.4.1] 给出了对应线性与非线性方程的全体解振动之间的等价性。下面用已有的判据分析 Pielou 时滞 Logistic 方程，例 4.37 曾讨论它的稳定性。
+
+\paragraph{例 7.21（[63]）}
+考察
+\begin{equation*}\tag{7.3.15}\label{e:7.3.15}
+ y(n+1)=\frac{\alpha y(n)}{1+\beta y(n-k)},\qquad \alpha>1,\quad\beta>0,\quad k\ge1 .
+\end{equation*}
+证明：若
+\begin{equation*}\tag{7.3.16}\label{e:7.3.16}
+ \frac{\alpha-1}{\alpha}>\frac{k^k}{(k+1)^{k+1}},
+\end{equation*}
+则每个初始历史严格为正且不恒为平衡的解都围绕正平衡点 $y^*=(\alpha-1)/\beta$ 振动。
+
+\textbf{解。} 按例 4.37 的第二种方法，令 $y(n)=y^*\mathrm e^{x(n)}$，则
+\begin{equation*}\tag{7.3.17}\label{e:7.3.17}
+ x(n+1)-x(n)+\frac{\alpha-1}{\alpha}f(x(n-k))=0,
+\end{equation*}
+其中
+\[
+ f(x)=\frac{\alpha}{\alpha-1}\ln\left(\frac{1+(\alpha-1)\mathrm e^x}{\alpha}\right).
+\]
+$f(0)=0$，$f$ 严格递增，且 $f'(0)=1$。于是定理 7.18 的 (i)、(ii) 成立，$L=1$。再由 \eqref{e:7.3.16}，每个非平凡 $x$ 都围绕零振动。由指数函数严格递增，$y-y^*$ 与 $x$ 的符号相同，得到所求结论。
+
+\subsection*{习题 7.3}
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+ \item 判断 $\Delta x(n)+\mathrm e^{x(n-1)}-1=0$ 的各非平凡解是否振动。
+ \item 考察 $x(n+1)=x(n)\exp[r(1-x(n)/\alpha)]$，其中 $r,\alpha,x(0)>0$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明 $x^*=\alpha$ 是唯一的正平衡点。
+  \item 当 $r>1$ 时，证明每个非常值正解都围绕 $\alpha$ 振动。
+  \item 当 $r=1$ 时，证明每个正解都趋于 $\alpha$，且从第 $1$ 步起单调。若 $x(0)>\alpha$，首步可跨过 $\alpha$，故原题的单调性从第 $1$ 步起成立。
+ \end{enumerate}
+ \item 设 $r,\alpha>0$，并给定严格为正的初始历史。证明当 $r>1/4$ 时，$x(n+1)=x(n)\exp[r(1-x(n-1)/\alpha)]$ 的非常值正解都围绕 $x^*=\alpha$ 振动。
+ \item 设 $r,\alpha,\beta>0$，并给定严格为正的初始历史。考察
+ \[
+ x(n+1)=x(n)\exp\!\left[r\left(1-\frac{x(n-1)}{\alpha}-\frac{x(n-2)}{\beta}\right)\right].
+ \]
+ 若 $r>4(\alpha+\beta)/(27\alpha+16\beta)$，证明非常值正解都围绕 $x^*=\alpha\beta/(\alpha+\beta)$ 振动。
+ \item 设 $p>0$，考察 $\Delta x(n)+p[1+x(n)]x(n)=0$ 满足 $1+x(n)>0$ 的非平凡解。证明当 $p>1$ 时这些解都振动。
+ \item 对 $\Delta x(n)+p[1+x(n)]x(n-1)=0$，设 $p>0$、$1+x(n)>0$。证明当 $p>1/4$ 时，每个非平凡解都振动。
+ \item [63] 设 $k\ge1$、$p(n)>0$，考察 $\Delta x(n)+p(n)[1+x(n)]x(n-k)=0$（$n\ge1$）满足 $1+x(n)>0$（$n\ge-k$）的解。证明若 $\liminf p(n)>k^k/(k+1)^{k+1}$，则每个非平凡解都振动。
+ \item 设 $\alpha>1$、$\beta,\gamma>0$、$k\ge0$。求条件，使方程
+ \[
+ x(n+1)=\frac{\alpha x(n)}{1+\beta x(n-k)+\gamma x(n-1)}
+ \]
+ 的非常值正解围绕其正平衡点振动。这里按例 7.21 明列正初始历史及振动所绕的平衡点；此类解的符号始终为正。
+\end{enumerate}
+% ===== END chapters/07-nonlinear-oscillation.tex =====

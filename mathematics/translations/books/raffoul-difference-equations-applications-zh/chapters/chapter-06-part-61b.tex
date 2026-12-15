@@ -1,0 +1,358 @@
+% Raffoul (2025) 原PDF物理第399—409页：§6.1.1后半、例6.4—6.9、
+% 定义6.1.4—6.1.7、定理6.1.3—6.1.4。第三份译稿的第二部分。
+\begin{definition}{有界解与一致有界（原著定义 6.1.4）}{raffoul-bounded-lyapunov}
+设 $\mathbf x(n,n_0,\mathbf x_0)$ 为系统~\eqref{eq:raffoul-6-1-2} 的解。
+若给定初始时刻 $n_0$ 和初值半径 $r>0$，
+存在数值 $\alpha(n_0,r)>0$，使
+$\|\mathbf x_0\|<r$ 蕴含
+\[
+\|\mathbf x(n,n_0,\mathbf x_0)\|
+\le\alpha(n_0,r),\qquad n\ge n_0,
+\]
+则称该系统的解\textbf{有界}；
+如果 $\alpha$ 可以不依赖初始时刻 $n_0$，则称为
+\textbf{一致有界}。
+\end{definition}
+
+解有界和稳定并非同一概念。
+
+\begin{example}{原著例 6.4：稳定但无界的轨道}{raffoul-example-6-4}
+考虑
+\begin{equation}
+x(n+1)=x(n)+1,\qquad x(n_0)=x_0.
+\tag{6.1.3}\label{eq:raffoul-6-1-3}
+\end{equation}
+该方程有显式解
+\[
+x(n)=x_0+(n-n_0).
+\]
+任取另一解
+$y(n)=y_0+(n-n_0)$，则
+\[
+|x(n)-y(n)|=|x_0-y_0|,
+\]
+故按\textbf{两解之间距离}的 Lyapunov 稳定性定义，
+每条给定解是稳定的；但任意解的绝对值均随着 $n$ 增大而无界。
+这说明给定解稳定不必有界。
+另一方面，考虑
+\[
+x(n+1)=\sqrt[3]{x(n)}.
+\]
+对任意 $x_0\ne0$ 的正负轨道都有
+$|x(n)|\to1$；所有这样的轨道有界，
+但零平衡点不稳定。
+\end{example}
+
+\begin{example}{原著例 6.5：带有有理项的一阶系统}{raffoul-example-6-5}
+考虑
+\begin{equation}
+x(n+1)=a x(n)+b\frac{x(n)}{1+x(n)^2},
+\qquad x(n_0)=x_0.
+\tag{6.1.4}\label{eq:raffoul-6-1-4}
+\end{equation}
+若
+\[
+|a|+|b|\le1,
+\]
+则全部解有界且零解稳定；若
+\[
+|a|+|b|<1,
+\]
+则零解渐近稳定。
+事实上令 $V(x)=|x|$，则
+\[
+\begin{aligned}
+\Delta V(x)
+&=\left|ax+\frac{bx}{1+x^2}\right|-|x|\\
+&\le\left(|a|+\frac{|b|}{1+x^2}-1\right)|x|\\
+&\le(|a|+|b|-1)|x|.
+\end{aligned}
+\]
+当 $|a|+|b|\le1$ 时，
+$|x(n)|=V(x(n))$ 不增加，故所有轨道有界，
+原点稳定；严格不等式时有统一的
+$|x(n+1)|\le(|a|+|b|)|x(n)|$，
+因此指数趋零。
+\end{example}
+
+原书指出，本章除非另有说明，
+稳定性术语沿用定义 5.2.2 的约定。
+
+\begin{definition}{全局渐近稳定（原著定义 6.1.5）}{raffoul-lyapunov-GAS}
+若原点是稳定平衡点，
+且对于任意初值 $\mathbf x_0$（在所讨论的全局状态空间中）
+都有
+\[
+\lim_{n\to\infty}\|\mathbf x(n,n_0,\mathbf x_0)\|=0,
+\]
+则称原点\textbf{全局渐近稳定}（GAS）。
+\end{definition}
+
+\begin{definition}{径向无界（原著定义 6.1.6）}{raffoul-radially-unbounded}
+若正函数 $V:D\to[0,\infty)$ 满足
+\[
+\boxed{V(\mathbf x)\longrightarrow+\infty
+\quad\text{当 }\|\mathbf x\|\to+\infty},
+\]
+则称 $V$\textbf{径向无界}（radially unbounded）。
+\end{definition}
+这种性质要求任何离开有界区域的状态向量都使 $V$ 趋向无穷，
+而不仅仅是某一个坐标方向使 $V$ 增长。
+它与所有低水平子集是否有界密切相关。
+
+\begin{example}{原著例 6.6：不是径向无界的函数}{raffoul-example-6-6}
+考虑
+\[
+V(x_1,x_2)
+=\frac{x_1^2}{1+x_1^2}+x_2^2.
+\]
+若沿路径 $x_2=0$、$x_1\to+\infty$，
+则
+\[
+\|(x_1,0)\|_2\to+\infty,\qquad
+V(x_1,0)=\frac{x_1^2}{1+x_1^2}\to1\ne+\infty.
+\]
+因此 $V$ 并不径向无界。不能只看 $x_2\to\infty$
+时第二项的增长就得出相反结论。
+\end{example}
+
+\begin{theorem}{全局Lyapunov稳定判据（原著定理 6.1.3）}{raffoul-lyapunov-global}
+设 $D=\mathbb R^k$，且满足定理6.1.2中的
+正定性和严格递减条件。
+如果 $V$ 进一步径向无界，即
+\begin{equation}
+V(\mathbf x)\to+\infty
+\quad\text{当 }\|\mathbf x\|\to+\infty,
+\tag{6.1.5}\label{eq:raffoul-6-1-5}
+\end{equation}
+则系统~\eqref{eq:raffoul-6-1-2} 的零解
+全局渐近稳定。
+\end{theorem}
+\begin{proof}
+根据原著定理6.1.1，零解稳定。
+取任意初值 $\mathbf x_0$。
+因为 $\Delta V<0$，沿轨道
+\[
+0\le V(\mathbf x(n+1))
+<V(\mathbf x(n))\le V(\mathbf x_0)
+\]
+对 $\mathbf x(n)\ne0$ 成立。
+由径向无界性，子水平集
+\[
+K=\{\mathbf x:V(\mathbf x)\le V(\mathbf x_0)\}
+\]
+是闭且有界的，因此紧致。
+所有轨道留在 $K$ 内。
+假定轨道不趋零，则可找到
+$\varepsilon>0$ 与无穷多个 $n_j$
+使 $\|\mathbf x(n_j)\|\ge\varepsilon$。
+$V(\mathbf x(n))$ 非负单调，故存在极限
+$\gamma\ge0$。
+若 $\gamma>0$，考虑紧致集
+$\{\mathbf x\in K:\gamma\le V(\mathbf x)\le V(\mathbf x_0)\}$，
+其中 $\Delta V$ 在非零状态严格为负，
+所以存在 $d>0$ 使 $\Delta V\le-d$；
+沿轨道求和会使 $V$ 变负，矛盾。
+故 $\gamma=0$。
+若仍不趋零，取子列收敛到非零状态
+$\mathbf z\in K$，由连续性却有
+$V(\mathbf z)=0$，与正定性矛盾。
+因此任意轨道均趋零，结合局部稳定性得 GAS。
+\end{proof}
+
+原书强调：径向无界的目的，是保证轨道一直被
+$V(\mathbf x)\le V(\mathbf x_0)$ 对应的\textbf{有界区域}约束。
+若函数不径向无界，
+低水平子集有可能形成无限延伸的方向，
+单靠 $\Delta V<0$ 未必阻止轨道远离平衡点。
+
+\begin{example}{原著例 6.7：正弦因子的全局稳定}{raffoul-example-6-7}
+设 $|a|<1$，考虑
+\[
+x(n+1)=a x(n)\sin(x(n)),\qquad x(0)=x_0.
+\]
+令 $V(x)=x^2$，则
+\[
+\begin{aligned}
+\Delta V(x)
+&=a^2x^2\sin^2x-x^2\\
+&\le (a^2-1)x^2<0 \qquad(x\ne0).
+\end{aligned}
+\]
+又 $V(x)=x^2\to\infty$ 当 $|x|\to\infty$，
+故由定理 6.1.3，
+原点全局渐近稳定。
+\end{example}
+
+\begin{example}{原著例 6.8：线性化未决定的二维系统}{raffoul-example-6-8}
+回忆原著例5.17：
+\[
+\begin{cases}
+x(n+1)=y(n)-x(n)^2y(n),\\
+y(n+1)=x(n)-x(n)^3.
+\end{cases}
+\]
+原点的 Jacobian 特征值为 $1,-1$，
+因此第5章严格线性化定理无法直接判定。
+作者尝试
+$V(x,y)=x^2+y^2$，得
+\[
+\begin{aligned}
+\Delta V(x,y)
+&=(y-x^2y)^2+(x-x^3)^2-x^2-y^2\\
+&=(x^2+y^2)[(1-x^2)^2-1]\\
+&=\boxed{x^2(x^2+y^2)(x^2-2)}.
+\end{aligned}
+\]
+当 $0<|x|<\sqrt2$ 时，上式严格为负，
+而在 $x=0$ 的\textbf{非零}状态 $(0,y)$ 上
+却等于零。故原印把整个
+$H=\{(x,y)\ne0:|x|<\sqrt2\}$
+称为“严格Lyapunov下降区域”并不准确，
+不能直接引用定理6.1.2宣称严格渐近稳定。
+
+\emph{译校独立补充：}
+令 $R=x^2+y^2$。若轨道一直处于
+$R<1$ 的闭子水平集，
+则
+\[
+R(n+1)=R(n)(1-x(n)^2)^2\le R(n).
+\]
+对 $x(n)=0$ 而 $y(n)\ne0$ 的状态，
+下一步为 $(y(n),0)$，
+随后只要 $y(n)\ne0$ 且 $|y(n)|<1$，
+便有严格下降。
+因此通过分析不变集
+$\{\Delta V=0\}$，或直接采用离散 LaSalle 原理，
+可以判定原点\textbf{局部渐近稳定}；
+这个论证属于下一节的工具，不能把
+$\Delta V<0$ 的失败情况略去。
+\end{example}
+
+下面介绍\textbf{吸引域}，
+它在工程应用中用于估计哪些初始状态会收敛到给定平衡点。
+
+\begin{definition}{吸引域（原著定义 6.1.7）}{raffoul-attraction-domain}
+设 $\mathbf x^*$ 为稳定平衡点。
+它的\textbf{吸引域}是所有使解满足
+$\mathbf x(n,\mathbf x_0)\to\mathbf x^*$
+的初值 $\mathbf x_0$ 组成的集合。
+若函数 $V$ 在某个区域 $D$ 内严格下降，
+则满足适当不变性条件的子水平集
+\[
+\boxed{\overline N_C
+=\{\mathbf x\in D:V(\mathbf x)\le C\}}
+\]
+可提供吸引域的一个\textbf{内估计}。
+\emph{译校注：} 原书把此类子水平集直接等同于
+“整个吸引域”；通常它只能是吸引域的一个充分保证子集，
+并且必须确认该子水平集前向不变，
+才能合法使用 Lyapunov 推理。
+\end{definition}
+
+\begin{example}{原著例 6.9：径向平方根系统}{raffoul-example-6-9}
+考虑
+\[
+\begin{cases}
+x_1(n+1)=x_2(n)-x_2(n)\sqrt{x_1(n)^2+x_2(n)^2+1},\\
+x_2(n+1)=x_1(n)-x_1(n)\sqrt{x_1(n)^2+x_2(n)^2+1}.
+\end{cases}
+\]
+令 $R=x_1^2+x_2^2$，
+$V(x_1,x_2)=R$，则
+\[
+\begin{aligned}
+\Delta V
+&=R\left[(1-\sqrt{R+1})^2-1\right]\\
+&=R\sqrt{R+1}\bigl(\sqrt{R+1}-2\bigr).
+\end{aligned}
+\]
+当 $0<R<3$ 时，$\sqrt{R+1}<2$，
+故 $\Delta V<0$。
+又该系统对半径平方的更新为
+\[
+R(n+1)=R(n)\bigl(\sqrt{R(n)+1}-1\bigr)^2,
+\]
+在 $0<R(n)<3$ 时有
+$0<R(n+1)<R(n)$。
+因此集合
+$\{\mathbf x:x_1^2+x_2^2<3\}$
+前向不变，轨道趋向原点，
+所以原点局部渐近稳定。
+任取 $0<C<3$，
+球形子水平集
+$\overline N_C=\{x_1^2+x_2^2\le C\}$
+是吸引域的一个可核验内估计。
+\end{example}
+
+下面给出利用 $V$ 的\textbf{正增长}判定不稳定的条件。
+
+\begin{theorem}{正增长Lyapunov不稳定判据（原著定理 6.1.4）}{raffoul-lyapunov-unstable}
+设 $\mathbf x^*$ 是系统
+~\eqref{eq:raffoul-6-1-2} 的平衡点。
+令 $U$ 为其邻域，$V:U\to\mathbb R$
+连续，满足 $V(\mathbf x^*)=0$，
+并且存在任意接近平衡点的状态使
+$V(\mathbf x)>0$。
+若 $\Delta V(\mathbf x)>0$
+在适用的去心邻域内成立，
+则平衡点不稳定。
+\end{theorem}
+\begin{proof}
+为方便记号取 $\mathbf x^*=\mathbf0$。
+反设原点稳定。选取一个小闭球
+$\overline B_\beta(0)\subset U$，
+使从足够接近零的初值出发的轨道始终留在其中。
+选择 $V(\mathbf x_0)>0$ 且 $\mathbf x_0$ 足够接近零。
+由连续性 $V(0)=0$，
+可选 $\rho>0$ 使
+$V(\mathbf x)<V(\mathbf x_0)$ 对
+$\|\mathbf x\|<\rho$ 成立。
+又 $\Delta V>0$ 使沿轨道的 $V$ 递增，
+所以轨道无法进入小球 $B_\rho(0)$。
+它因而一直停留在紧致环带
+$\rho\le\|\mathbf x(n)\|\le\beta$ 上。
+由连续性和严格正增长，
+存在 $m>0$ 使环带上的 $\Delta V\ge m$。
+逐项累加得到
+\[
+V(\mathbf x(n))\ge V(\mathbf x_0)+nm\to+\infty,
+\]
+与 $V$ 在紧致球上有界矛盾。
+故平衡点不稳定。
+\end{proof}
+
+\begin{example}{原著例 6.10：不稳定的非线性平面系统}{raffoul-example-6-10}
+考虑
+\[
+\begin{cases}
+x(n+1)=y(n)-x(n)^4y(n),\\
+y(n+1)=-x(n)-x(n)^3y(n)^2.
+\end{cases}
+\]
+$(0,0)$ 是平衡点。设 $V(x,y)=x^2+y^2$，
+则
+\[
+\begin{aligned}
+\Delta V(x,y)
+&=(y-x^4y)^2+(-x-x^3y^2)^2-x^2-y^2\\
+&=x^8y^2+x^6y^4.
+\end{aligned}
+\]
+该式对 $x\ne0,y\ne0$ 严格为正；
+在任一坐标轴上则为零。
+\emph{译校注：} 原著第409页把它说成
+“对每个 $(x,y)\ne(0,0)$ 均为正”，
+实际上在 $x=0$ 或 $y=0$ 的非零点处
+$\Delta V=0$。若使用定理6.1.4，
+应进一步分析迭代一到两步后的严格增长、
+或把结论应用于恰当的正增长不变区域，
+不能照原印将零变化点隐藏。
+由于当 $y=0,x\ne0$ 时
+下一步为 $(0,-x)$，
+再下一步为 $(-x,0)$，
+\emph{在坐标轴上的点构成幅度不变的二周期轨道}；
+因此原书“原点不稳定”的结论也不能由
+坐标轴上的初值直接推出。
+一般非轴初值的进一步增长需另证。
+\end{example}

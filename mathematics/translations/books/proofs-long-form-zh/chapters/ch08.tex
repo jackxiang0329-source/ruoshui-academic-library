@@ -1,0 +1,1226 @@
+% --- 原分节：ch08-1.tex ---
+\chapter{函数}
+
+\section{重新认识函数}
+
+作者用一张层层递进的示意图回顾我们在不同学习阶段对函数的认识：小学时，函数看起来像 $x^2$ 这样的算式；中学时，它可能是“通过竖线检验的曲线”；高中阶段，我们知道每一个输入必须只有一个输出；在本章，函数是将定义域中的每个 $x$ 送往陪域中的\emph{唯一}元素的规则。下一章还将以笛卡尔积的特殊子集——\textbf{关系}——来定义函数，而更深入的抽象数学甚至把函数看成集合范畴中的态射。
+
+集合在数学中无处不在，一方面是因为集合的定义足够简单，另一方面是因为函数以集合为基础，而函数又\emph{几乎遍布数学的每个角落}。你从最初求平面图形的面积，到后来的代数、三角学、微积分，都不断遇到函数。本章则把第三章静态的集合理论与函数的动态对应联系起来。
+
+\begin{table}[htbp]\centering
+\small
+\begin{tabular}{p{.23\linewidth}p{.66\linewidth}}
+\toprule
+\textbf{学习阶段} & \textbf{对函数的进一步认识}\\\midrule
+小学 & 函数像 $x^2$ 这样的公式，按输入算出输出。\\
+初中 & 函数图像可以通过竖线检验。\\
+高中 & 每一个合法输入必须对应唯一的输出。\\
+本章 & 定义域 $A$ 中每个 $x$ 映到陪域 $B$ 的唯一 $f(x)$。\\
+第九章初步 & 函数可以表示为笛卡尔积 $A\times B$ 的特殊子集。\\
+第九章进一步 & 它是满足 $\forall a\in A,\ \exists! b\in B$ 且 $(a,b)$ 属于关系的对应。\\
+更高层次数学 & 从范畴论角度把函数视为集合范畴中的态射。\\
+\bottomrule
+\end{tabular}
+\caption{原书第八章开篇的七级函数观念图，改用可编辑中文表格重排。}
+\end{table}
+
+\begin{definition}[函数、定义域、陪域和值域]\label{def:ch08-function}
+给定两个集合 $A,B$，若一种规则把每个 $x\in A$ 都对应到 $B$ 中\textbf{唯一的}一个元素 $f(x)$，则称 $f$ 为从 $A$ 到 $B$ 的\textbf{函数}，记作
+\[
+f:A\longrightarrow B.
+\]
+集合 $A$ 称为 $f$ 的\textbf{定义域}（domain），$B$ 称为\textbf{陪域}（codomain），而
+\[
+f(A)=\{f(x):x\in A\}
+\]
+称为 $f$ 的\textbf{值域}（range）。
+\end{definition}
+
+直观地说，定义域是全部合法输入，值域是实际上能得到的输出，陪域则是允许输出所在的集合。三者都是集合，但作用不同。若 $f:\mathbb R\to\mathbb R$，$f(x)=2x$，则值域是 $\mathbb R$；若 $f(x)=x^2$，则值域仅为 $[0,\infty)$。例如 $4=f(2)$，$9=f(-3)$，而 $-1$ 不可能是实数平方的输出。
+
+\begin{figure}[htbp]\centering
+\eightExistenceFailures
+\caption{对照原著 PDF 第 253 页：左图满足函数定义，中图违反输出存在性，右图违反输出唯一性。为保持矢量可编辑，原版图标以字母节点表示，数学箭头关系不变。}
+\end{figure}
+
+\paragraph{反复出现的主题：存在性与唯一性。}
+定义~\ref{def:ch08-function} 要求定义域内每个输入的输出\emph{存在}，而且该输出\emph{唯一}。容许两个不同输入映到相同输出，却不容许输入没有输出，也不容许一个输入有两个不同输出。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth,scale=.82]
+\draw[elegantdeep] (0,0) ellipse (.9 and 1.85);
+\draw[elegantdeep] (4,0) ellipse (.9 and 1.85);
+\foreach \t/\y in {a/1.1,b/.4,c/-.4,d/-1.1}{\node (L\t) at (0,\y) {$\t$};}
+\foreach \t/\y in {u/.95,v/0,w/-.95}{\node (R\t) at (4,\y) {$\t$};}
+\draw[->,elegantblue] (La)--(Ru); \draw[->,elegantblue] (Lb)--(Rv);
+\draw[->,elegantblue] (Lc)--(Rv);\draw[->,elegantblue] (Ld)--(Rw);
+\node[below] at (0,-2) {定义域 $A$};\node[below] at (4,-2) {陪域 $B$};
+\end{tikzpicture}
+\caption{一个合法函数：每个左侧元素恰有一支出箭头，右侧可以接收多支箭头。}
+\end{figure}
+
+竖线检验之所以常用，是因为对以横轴全部实数为定义域的平面曲线，每条竖线应与图像恰好交于一点。不过若定义域不是全部实数，或函数输出是有序对而非实数，就不能机械地使用同一种平面竖线检验。例如
+\[
+f:\mathbb R\to\mathbb R^2,\qquad f(t)=(5\cos t,5\sin t)
+\]
+是一个合法函数，其图像的平面投影为圆，若把圆误当作 $x$ 到 $y$ 的实函数图像就会不通过竖线检验。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.68,>=Stealth]
+\begin{scope}
+\draw[->] (-2.3,0)--(2.3,0) node[right] {$x$};
+\draw[->] (0,-.2)--(0,2.3) node[above] {$y$};
+\draw[elegantblue,thick,domain=-1.45:1.45,samples=50] plot (\x,{\x*\x});
+\draw[elegantgold,thick,dashed] (.75,0)--(.75,2.2);
+\node[below,font=\small] at (0,-.6) {通过：$y=x^2$};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\draw[->] (-2.3,0)--(2.3,0) node[right] {$x$};
+\draw[->] (0,-1.8)--(0,1.8) node[above] {$y$};
+\draw[elegantblue,thick] (0,0) circle (1.36);
+\draw[elegantgold,thick,dashed] (.65,-1.65)--(.65,1.65);
+\node[below,font=\small] at (0,-2.15) {不通过：圆形关系};
+\end{scope}
+\end{tikzpicture}
+\caption{竖线检验的直观含义：竖线与曲线有两个不同交点时，不能将它看成一个给定 $x$ 有唯一 $y$ 的实函数图像。}
+\end{figure}
+
+\begin{example}\label{ex:ch08-functions}
+以下是一些函数。
+\begin{enumerate}
+\item 下取整函数 $f:\mathbb R\to\mathbb Z$，$f(x)=\lfloor x\rfloor$，例如 $\lfloor3.2\rfloor=3$、$\lfloor-3.2\rfloor=-4$。
+\item $g:\{1,2,3,4,5\}\to\{1,4,9,16,25,36,49\}$，$g(x)=x^2$。只能代入定义域中的数；值域是 $\{1,4,9,16,25\}$。
+\item 设 $\mathcal F$ 是整数集 $\mathbb Z$ 的所有\emph{有限}子集组成的集合，则 $|\cdot|:\mathcal F\to\mathbb N_0$ 把集合映为其元素个数，例如 $|\{-1,5,12\}|=3$。记号中的点是输入的占位符。
+\item 设 $S$ 是某证明入门课程的全部学生，$G:S\to\{A,B,C,D,F\}$ 把学生对应到最近一次作业得到的字母等级。
+\end{enumerate}
+\end{example}
+
+\section{单射、满射与双射}
+
+\begin{definition}[单射]\label{def:ch08-injective}
+函数 $f:A\to B$ 称为\textbf{单射}（injection，也称一一映射），如果对所有 $a_1,a_2\in A$，
+\[
+f(a_1)=f(a_2)\quad\Longrightarrow\quad a_1=a_2.
+\]
+\end{definition}
+
+\begin{example}\label{ex:ch08-inj-diagram}
+从 $\{x,y,z\}$ 到 $\{1,2,3,4\}$ 的规则
+\[
+z\mapsto1,\qquad y\mapsto3,\qquad x\mapsto2
+\]
+是单射。若改成 $z\mapsto3,y\mapsto2,x\mapsto2$，则 $f(x)=f(y)$，但 $x\ne y$，不是单射。以上两个具体对应与原著第 255 页的箭头图一致。
+\end{example}
+\begin{figure}[htbp]\centering
+\eightInjectionExamples
+\caption{原著第 255 页单射与非单射的两幅原例：左边 z、y、x 分别映到 1、3、2，右边 y 和 x 均映到 2。}
+\end{figure}
+
+采用逆否命题，定义~\ref{def:ch08-injective} 可以等价表述为：
+\[
+a_1\ne a_2\ \Longrightarrow\ f(a_1)\ne f(a_2).
+\]
+所以单射把不同输入送往不同输出；在箭头图中，陪域的任何一点至多接收一支箭头。
+
+\begin{definition}[满射]\label{def:ch08-surjective}
+函数 $f:A\to B$ 称为\textbf{满射}（surjection，也称映上），如果对于\emph{每个} $b\in B$，都存在\emph{至少一个} $a\in A$ 满足
+\[
+f(a)=b.
+\]
+\end{definition}
+
+\begin{example}\label{ex:ch08-surj-diagram}
+从 $\{w,x,y,z\}$ 到 $\{1,2,3\}$ 的函数
+\[
+z\mapsto2,\ y\mapsto3,\ x\mapsto2,\ w\mapsto1
+\]
+是满射，因为 $1,2,3$ 都被命中。原著右图将 $z,y,x$ 都映到 $2$，$w$ 映到 $1$，于是无人映到 $3$，该函数不是满射。
+\end{example}
+\begin{figure}[htbp]\centering
+\eightSurjectionExamples
+\caption{按原著 PDF 第 256 页恢复的两组满射正反例；左图三点均有原像，右图的 $3$ 没有原像。}
+\end{figure}
+
+满射的等价说法是\emph{不存在}一个 $b\in B$，使得每个 $a\in A$ 都满足 $f(a)\ne b$。在这里，存在性从函数定义中对\emph{输入}的要求，扩展到了对\emph{陪域每个元素}的要求；单射则保证陪域元素至多有一个原像。
+
+\begin{definition}[双射]\label{def:ch08-bijective}
+函数 $f:A\to B$ 称为\textbf{双射}（bijection），若它同时是单射和满射。
+\end{definition}
+
+\begin{figure}[htbp]\centering
+\eightClassesVenn
+\caption{恢复原著第 257 页的概念文氏图：单射与满射的交叠区域就是双射，而并非所有函数都在两圆内。}
+\end{figure}
+
+双射的箭头图中，定义域每一点恰有一支出箭头，陪域每一点也恰有一支入箭头；这样就使 $A,B$ 的元素\emph{一一配对}。作者拿社交关系作比喻：函数的定义保证每个 $A$ 中的人都有对应对象；满射使 $B$ 中的每个人都被某人对应；单射不允许多个 $A$ 中的人对应同一个 $B$ 中的人。两者兼具就是完全配对。
+
+\begin{figure}[htbp]\centering
+\eightNeitherMapping
+\caption{原著第 257 页分类表的首例：某函数既不是单射，也不是满射（与习题 8.1(a) 的图形性质不同）。}
+\end{figure}
+
+\begin{table}[htbp]\centering
+\begin{tabular}{lll}
+\toprule
+函数行为 & 对定义域的要求 & 对陪域的要求\\\midrule
+一般函数 & 每个输入恰好一个输出 & 可以完全未命中某些元素\\
+单射 & 每个输入恰好一个输出 & 每点最多一个原像\\
+满射 & 每个输入恰好一个输出 & 每点至少一个原像\\
+双射 & 每个输入恰好一个输出 & 每点恰好一个原像\\
+\bottomrule
+\end{tabular}
+\caption{单射、满射与双射的存在性—唯一性条件。}
+\end{table}
+\begin{figure}[htbp]\centering
+\eightBijectiveChart
+\caption{补回原著第 258 页分类表中的双射箭头示意：四个输入分别到达四个不同输出。此前只有无箭头的条件表。}
+\end{figure}
+
+\subsection*{怎样证明单射、满射与双射}
+
+证明单射通常任取 $a_1,a_2\in A$，假定 $f(a_1)=f(a_2)$，通过代数与逻辑推理得到 $a_1=a_2$。另一条路径是使用逆否法：从 $a_1\ne a_2$ 推出 $f(a_1)\ne f(a_2)$。
+
+证明满射通常先取\emph{任意} $b\in B$，再构造 $a\in A$ 并验证 $f(a)=b$。不可以为了方便而悄悄限定 $b$ 是正数、负数或非零数，除非所有情况都被分别讨论并穷尽。若要证明双射，可分别完成上述两个证明；后面也会介绍通过逆函数判断双射的方法。
+
+\begin{example}\label{ex:ch08-square}
+令 $\mathbb R_+=[0,\infty)$，比较以下四个函数：
+\[
+\begin{array}{c|l}
+f:\mathbb R\to\mathbb R & f(x)=x^2\\
+g:\mathbb R_+\to\mathbb R & g(x)=x^2\\
+h:\mathbb R\to\mathbb R_+ & h(x)=x^2\\
+k:\mathbb R_+\to\mathbb R_+ & k(x)=x^2
+\end{array}
+\]
+尽管都使用同一个公式，定义域和陪域的差异使它们具有不同性质：
+\begin{enumerate}[label=(\alph*)]
+\item $f$ 既非单射也非满射。因为 $f(2)=f(-2)=4$，而陪域中的 $-4$ 永远不会命中。
+\item $g$ 是单射但非满射。若 $x,y\ge0$ 且 $x^2=y^2$，取非负平方根得 $x=y$；但负数不在其值域内。
+\item $h$ 是满射但非单射。对任意 $b\ge0$，取 $x=\sqrt b$ 得 $h(x)=b$；但 $h(2)=h(-2)$。
+\item $k$ 同时是单射和满射，因此是双射。上述 $g$ 的单射论证与 $h$ 的满射论证均适用。
+\end{enumerate}
+\end{example}
+
+\begin{figure}[htbp]\centering
+\eightFourParabolas
+\caption{原著 PDF 第 260 页的四种 $x^2$ 图形：定义域与陪域改变后，其单射、满射和双射性质也随之改变。纵轴以下的灰色区域只是陪域示意，不属于抛物线图像。}
+\end{figure}
+
+例如 $f:\mathbb R\to\mathbb R$、$f(x)=\sin x$ 不是单射，因为 $\sin0=\sin\pi$；也不是满射，因为其全部输出位于 $[-1,1]$，无法等于 $17$。证明一个函数\emph{不是}单射或满射，往往只需分别找一对碰撞输入或一个永远未命中的陪域元素。
+
+\begin{example}\label{ex:ch08-ZZ-bij}
+函数
+\[
+f:\mathbb Z^2\longrightarrow\mathbb Z^2,\qquad
+f(x,y)=(x+2y,2x+3y)
+\]
+是双射。
+
+\textbf{单射：} 若 $f(x_1,y_1)=f(x_2,y_2)$，则
+\[
+x_1+2y_1=x_2+2y_2,\qquad
+2x_1+3y_1=2x_2+3y_2.
+\]
+将第一式乘 $2$ 再减去第二式，得到 $y_1=y_2$；代回第一式得 $x_1=x_2$。
+
+\textbf{满射：} 任取 $(a,b)\in\mathbb Z^2$，解
+\[
+x+2y=a,\qquad2x+3y=b
+\]
+得到
+\[
+y=2a-b,\qquad x=-3a+2b.
+\]
+这两个数都是整数，而且
+\[
+f(-3a+2b,\ 2a-b)=(a,b).
+\]
+因此 $f$ 是满射，也是双射。
+\end{example}
+
+\begin{theorem}[函数形式的抽屉原理]\label{thm:ch08-func-pigeonhole}
+设 $A,B$ 为有限集合，$f:A\to B$ 为函数。
+\begin{enumerate}[label=(\alph*)]
+\item 若 $|A|>|B|$，则 $f$ 不是单射。
+\item 若 $|A|<|B|$，则 $f$ 不是满射。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) 将 $A$ 的每个元素视为一个物件，$B$ 的每个元素视为一个盒子，把 $a$ 放进 $f(a)$ 所对应的盒子中。物件比盒子多，由抽屉原理至少有两个不同物件进入同一个盒子，因此存在 $a_1\ne a_2$ 而 $f(a_1)=f(a_2)$。
+
+(b) $A$ 中的每个元素只能产生一个输出，因此值域元素至多 $|A|$ 个。若 $|A|<|B|$，必有至少一个 $b\in B$ 未被命中，所以不是满射。
+\end{proof}
+
+其逆否形式分别为：如果 $f$ 是单射，则 $|A|\le|B|$；如果 $f$ 是满射，则 $|A|\ge|B|$。因此两个有限集之间若存在双射，就必须有 $|A|=|B|$。类似结论也适用于无穷集合，不过需要更谨慎地定义无限集合的大小；本章后的基数导论将详细讨论这一点。
+
+% --- 原分节：ch08-2.tex ---
+\section{函数的复合}
+
+若 $g:A\to B$ 而 $f:B\to C$，那么 $g$ 的输出正好是 $f$ 可以接受的输入。给定 $a\in A$，先得到 $g(a)\in B$，再得到 $f(g(a))\in C$。将这两步合成一次操作，就得到从 $A$ 到 $C$ 的新函数。
+
+\begin{definition}[复合函数]\label{def:ch08-composition}
+设 $A,B,C$ 为集合，$g:A\to B$，$f:B\to C$。两函数的\textbf{复合}（composition）记作
+\[
+f\circ g:A\longrightarrow C,\qquad
+(f\circ g)(a)=f(g(a)).
+\]
+计算顺序是先 $g$，后 $f$。
+\end{definition}
+
+\begin{figure}[htbp]\centering
+\eightCompositionOriginal
+
+\medskip
+\eightDirectComposite
+\caption{恢复原著 PDF 第 266 页的两幅复合图：先经 $g:A\to B$ 再经 $f:B\to C$，相当于直接经 $f\circ g:A\to C$。}
+\end{figure}
+
+\begin{example}\label{ex:ch08-composition}
+回忆 $\mathbb R_+=[0,\infty)$，$\mathbb N_0=\{0,1,2,\ldots\}$。
+\begin{enumerate}
+\item 若 $g:\mathbb R\to\mathbb R$，$g(x)=x+1$，且 $f:\mathbb R\to\mathbb R_+$，$f(x)=x^2$，则
+\[
+(f\circ g)(x)=(x+1)^2.
+\]
+\item 若 $g:\mathbb R\to\mathbb R_+$，$g(x)=x^2$，且 $f:\mathbb R_+\to\mathbb R_+$，$f(x)=x+1$，则
+\[
+(f\circ g)(x)=x^2+1.
+\]
+\item 若 $g:\mathbb R\to\mathbb Z$，$g(x)=\lfloor x\rfloor$，而 $f:\mathbb Z\to\mathbb N_0$，$f(t)=|t|$，则
+\[
+(f\circ g)(x)=|\lfloor x\rfloor|.
+\]
+例如 $(f\circ g)(3.2)=3$，但 $(f\circ g)(-3.2)=4$。原稿这一处的绝对值竖线在纯文本提取中容易丢失，译文按组合函数的定义恢复。
+\end{enumerate}
+\end{example}
+
+\begin{figure}[htbp]\centering
+\eightInjectionCompositionProof
+\caption{原著 PDF 第 269 页单射复合的箭头图：从 $a_1,a_2$ 出发，经 $g$ 再经 $f$，不同原像不能被两个单射合并。}
+\end{figure}
+
+\begin{theorem}[单射的复合仍为单射]\label{thm:ch08-comp-injective}
+设 $g:A\to B$、$f:B\to C$ 都是单射，则 $f\circ g:A\to C$ 也是单射。
+\end{theorem}
+
+\sketch 假设
+\[
+f(g(a_1))=f(g(a_2)).
+\]
+由于 $f$ 是单射，推出 $g(a_1)=g(a_2)$；由于 $g$ 也是单射，再推出 $a_1=a_2$。这就是复合函数的单射证明的全部核心。
+
+\begin{proof}
+任取 $a_1,a_2\in A$，并设 $(f\circ g)(a_1)=(f\circ g)(a_2)$。由复合定义，
+\[
+f(g(a_1))=f(g(a_2)).
+\]
+因 $g(a_1),g(a_2)\in B$ 而 $f$ 是单射，故 $g(a_1)=g(a_2)$。再由 $g$ 为单射，得 $a_1=a_2$。因此 $f\circ g$ 为单射。
+\end{proof}
+
+\begin{theorem}[满射的复合仍为满射]\label{thm:ch08-comp-surjective}
+设 $g:A\to B$、$f:B\to C$ 都是满射，则 $f\circ g:A\to C$ 也是满射。
+\end{theorem}
+\proofidea 要证明任意 $c\in C$ 都能被 $f\circ g$ 命中，应从\emph{右向左}寻找原像：因为 $f$ 满射，可以在 $B$ 中找到 $b$ 使 $f(b)=c$；因为 $g$ 满射，再在 $A$ 中找到 $a$ 使 $g(a)=b$，于是 $f(g(a))=c$。
+\begin{proof}
+任取 $c\in C$。由于 $f:B\to C$ 是满射，存在 $b\in B$ 使 $f(b)=c$。由于 $g:A\to B$ 也是满射，存在 $a\in A$ 使 $g(a)=b$。因此
+\[
+(f\circ g)(a)=f(g(a))=f(b)=c.
+\]
+$c$ 任意，所以 $f\circ g$ 是满射。
+\end{proof}
+
+\begin{corollary}[双射的复合仍为双射]\label{cor:ch08-comp-bijective}
+设 $g:A\to B$、$f:B\to C$ 均为双射，则 $f\circ g:A\to C$ 为双射。
+\end{corollary}
+\begin{proof}
+由定理~\ref{thm:ch08-comp-injective}，复合函数为单射；由定理~\ref{thm:ch08-comp-surjective}，它也是满射。按双射定义~\ref{def:ch08-bijective}，复合函数为双射。
+\end{proof}
+
+上述复合定义的条件可以稍作放宽：若 $g:A\to B$、$f:D\to C$，而 $B\subseteq D$，则所有 $g(a)$ 都能作为 $f$ 的输入，因此仍可定义 $f\circ g$。事实上只需 $g(A)\subseteq D$ 即可；译稿区分原书明确给出的条件 $B\subseteq D$ 与这一更一般的数学事实。
+
+\section{逆函数}
+
+在实数的乘法中，$1$ 是单位元：对所有 $a\in\mathbb R$，$a\cdot1=a$。非零实数 $a$ 有乘法逆元 $1/a$，使 $a(1/a)=1$。加法也有单位元 $0$ 以及加法逆元 $-a$，使 $a+(-a)=0$。
+
+函数在\emph{复合}运算下，同样有单位元和逆元。
+
+\begin{definition}[恒等函数和逆函数]\label{def:ch08-inverse}
+集合 $A$ 上的\textbf{恒等函数}为
+\[
+i_A:A\longrightarrow A,\qquad i_A(x)=x.
+\]
+函数 $f:A\to B$ 的\textbf{逆函数}，若存在，是函数 $f^{-1}:B\to A$，满足
+\[
+f^{-1}\circ f=i_A,\qquad f\circ f^{-1}=i_B.
+\]
+若存在逆函数，就称 $f$ \textbf{可逆}。
+\end{definition}
+
+\begin{figure}[htbp]\centering
+\eightInverseSixPanels
+\caption{按原著 PDF 第 271 页恢复的六幅箭头图：第一排 $f$ 与 $f^{-1}$，第二排 $f^{-1}\circ f=i_A$，第三排 $f\circ f^{-1}=i_B$，左侧展示复合、右侧展示恒等映射。}
+\end{figure}
+
+逆函数把原函数的对应反过来：若 $f(x)=y$，则 $f^{-1}(y)=x$。例如 $f:\mathbb R\to\mathbb R$，$f(x)=x+1$，其逆函数是 $f^{-1}(x)=x-1$，因为
+\[
+f^{-1}(f(x))=(x+1)-1=x,\quad f(f^{-1}(x))=(x-1)+1=x.
+\]
+更多例子如下：
+\begin{enumerate}
+\item $f:\mathbb R_+\to\mathbb R_+$，$f(x)=x^2$，则 $f^{-1}(x)=\sqrt x$。
+\item $f:[0,1]\to[0,2]$，$f(x)=2x$，则 $f^{-1}(x)=x/2$。
+\item 正切函数 $\tan:(-\pi/2,\pi/2)\to\mathbb R$ 的逆函数称为 $\arctan:\mathbb R\to(-\pi/2,\pi/2)$。
+\item 指数函数 $\exp:\mathbb R\to(0,\infty)$，$\exp(x)=e^x$ 的逆函数是自然对数 $\ln:(0,\infty)\to\mathbb R$。
+\end{enumerate}
+
+\paragraph{为什么可逆性离不开单射与满射？}
+如果 $f$ 不是满射，某个 $b\in B$ 不在值域中，那么逆函数 $f^{-1}$ 在输入 $b$ 时\emph{没有输出}。如果 $f$ 不是单射，存在 $a_1\ne a_2$ 满足 $f(a_1)=f(a_2)=b$，则逆函数在输入 $b$ 时应同时输出 $a_1$ 与 $a_2$，违反唯一性。因此可逆函数必须是双射。反过来，双射的每个 $b\in B$ 都与\emph{唯一} $a\in A$ 相配对，自然可以倒转这一关系。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.85,>=Stealth]
+ \eightMapPanel{0}{0}{z/1,y/0,x/-1}{4/1.15,3/.4,2/-.4,1/-1.15}{z/4,y/2,x/1}
+ \eightMapPanel{5.1}{0}{z/1.1,y/.35,x/-.35,w/-1.1}{3/1,2/0,1/-1}{z/3,y/2,x/2,w/1}
+ \node[font=\scriptsize] at (1.3,-2.1) {非满射：$3$ 没有原像};
+ \node[font=\scriptsize] at (6.4,-2.1) {非单射：$2$ 有两个原像};
+\end{tikzpicture}
+\caption{按原著第 272—273 页两幅反例补画：非满射时无法定义逆函数在 $3$ 处的输出；非单射时逆映射在 $2$ 处不唯一。}
+\end{figure}
+
+\begin{theorem}[可逆当且仅当双射]\label{thm:ch08-inverse-bijective}
+函数 $f:A\to B$ 可逆，当且仅当它是双射。
+\end{theorem}
+\begin{proof}
+\textbf{必要性。} 设 $f^{-1}:B\to A$ 存在。任取 $b\in B$，令 $a=f^{-1}(b)\in A$，则
+\[
+f(a)=f(f^{-1}(b))=b.
+\]
+所以 $f$ 满射。再任取 $a_1,a_2\in A$ 且 $f(a_1)=f(a_2)$，在两边施以 $f^{-1}$，得
+\[
+a_1=f^{-1}(f(a_1))=f^{-1}(f(a_2))=a_2.
+\]
+所以 $f$ 单射。因而 $f$ 双射。
+
+\textbf{充分性。} 设 $f$ 是双射。对于任意 $b\in B$，由于满射性，至少有一个 $a\in A$ 使 $f(a)=b$；由于单射性，这样的 $a$ 至多一个。因此可以无歧义地定义
+\[
+f^{-1}(b)=a\quad\text{当且仅当}\quad f(a)=b.
+\]
+它确实是从 $B$ 到 $A$ 的函数。依照定义，对于任意 $a\in A$、$b\in B$，
+\[
+f^{-1}(f(a))=a,\qquad f(f^{-1}(b))=b,
+\]
+所以它就是 $f$ 的逆函数。
+\end{proof}
+
+此定理有两部分，必须同时证明，才能得到“当且仅当”。前半说明可逆函数必须单射、满射；后半则以双射所提供的存在性与唯一性，真正\emph{构造}了逆函数。
+
+% --- 原分节：ch08-3.tex ---
+\section{补充例题}
+
+\subsection*{压缩算法不可能对全部文件同时有效}
+
+计算机科学中的\textbf{无损压缩}是指：通过编码减少保存文件所需的比特数，之后仍能完全恢复原文件。理想的算法似乎应当能够把\emph{每一个}文件都压缩成更短的文件，并且可逆。这样的算法并不存在。
+
+\begin{proposition}[不存在普适严格缩短的无损压缩算法]\label{prop:ch08-no-universal-compression}
+不存在一种对\emph{所有有限二进制串}都能严格缩短、而且能够从压缩结果唯一恢复原串的无损压缩算法。
+\end{proposition}
+
+\begin{proof}
+反设存在这样一种算法。固定正整数 $n$，考虑所有长度\emph{恰好}为 $n$ 的二进制串组成的集合 $A$，以及所有长度\emph{小于} $n$ 的二进制串组成的集合 $B$。前者有
+\[
+|A|=2^n
+\]
+个元素，而后者包括空串及长度为 $1,2,\ldots,n-1$ 的全部串，故
+\[
+|B|=1+2+\cdots+2^{n-1}=2^n-1.
+\]
+算法若对每个 $A$ 中的串都输出更短的串，就给出函数 $f:A\to B$。由于 $|A|>|B|$，按函数形式的抽屉原理~\ref{thm:ch08-func-pigeonhole}，$f$ 不可能是单射：必存在不同的 $a_1,a_2$ 使
+\[
+f(a_1)=f(a_2).
+\]
+若无损恢复算法存在，同一个压缩输出便必须同时还原为不同的两个输入，违反函数输出的唯一性。矛盾。因此这样的普适压缩算法不存在。
+\end{proof}
+
+原书的证明把 $A$ 写成“长度至多 $n$ 的所有二进制串”、$B$ 写成“长度至多 $n-1$ 的所有二进制串”，也可比较两集合大小；但若压缩算法对\emph{所有}有限串均适用，则只取恰为 $n$ 的串即可清楚体现矛盾。实际无损压缩当然有用，例如针对某一类结构明显的图片文件，可能存在完全无损的压缩方式；不能做到的是保证\emph{每个可能的输入文件}都严格缩短。
+
+\subsection*{两个具体函数的练习}
+
+\begin{example}\label{ex:ch08-reciprocal-bij}
+证明
+\[
+f:(0,\infty)\longrightarrow(0,1),\qquad
+f(x)=\frac1{x+1}
+\]
+是双射。
+
+\textbf{单射性。} 任取 $x,y>0$，若 $f(x)=f(y)$，则
+\[
+\frac1{x+1}=\frac1{y+1}.
+\]
+由于分母均非零，交叉相乘得 $y+1=x+1$，所以 $x=y$。
+
+\textbf{满射性。} 任取 $b\in(0,1)$，需要找到 $x>0$ 使 $f(x)=b$。由
+\[
+\frac1{x+1}=b
+\]
+反解得到
+\[
+x=\frac1b-1.
+\]
+因为 $0<b<1$，所以 $1/b>1$，从而 $x>0$，确在定义域中。直接验证
+\[
+f\left(\frac1b-1\right)=\frac1{(1/b-1)+1}=b.
+\]
+因此 $f$ 是满射，结合单射性，$f$ 是双射。
+
+又根据可逆性定理~\ref{thm:ch08-inverse-bijective}，它有逆函数
+\[
+f^{-1}:(0,1)\to(0,\infty),\qquad f^{-1}(y)=\frac1y-1.
+\]
+\end{example}
+
+高中阶段常教你“交换 $x,y$ 并求解”的技巧。作者提出另一种同样简单而且更能强调定义域交换的方法：从 $y=f(x)$ \emph{直接解出 $x$}，便得到 $f^{-1}(y)$。变量名称其实并不重要，因为原函数和逆函数的\emph{定义域与陪域}交换了。无论采用何种探索方法，最后都应以定义
+\[
+f^{-1}\circ f=i_A,\qquad f\circ f^{-1}=i_B
+\]
+核对所得逆函数，不能只凭代数变形就宣布可逆。
+
+\begin{example}\label{ex:ch08-linear-inverse}
+求函数 $f:\mathbb R\to\mathbb R$，$f(x)=2x+5$ 的逆函数。
+
+\textbf{探索：} 从 $y=2x+5$ 解得 $x=(y-5)/2$，所以猜测逆函数是 $f^{-1}(y)=(y-5)/2$。
+
+\textbf{验证：} 定义
+\[
+g:\mathbb R\to\mathbb R,\qquad g(x)=\frac{x-5}{2}.
+\]
+对于任意实数 $x$，
+\[
+f(g(x))=2\frac{x-5}2+5=x,\qquad
+g(f(x))=\frac{(2x+5)-5}2=x.
+\]
+故 $f\circ g=i_{\mathbb R}$，$g\circ f=i_{\mathbb R}$，根据逆函数定义~\ref{def:ch08-inverse}，$f^{-1}=g$。
+\end{example}
+
+\section*{第八章：学习建议}
+\addcontentsline{toc}{section}{第八章：学习建议}
+
+函数复合的思想是把一个函数的\emph{输出用作另一个函数的输入}，与此前反复出现的自引用和复合运算有联系。例如第七章的停机问题借助“把一个程序输入给它自己”构成对角线论证，这也体现了对象可以充当另一个操作的输入这一思想。
+
+作者还讨论了数学中\textbf{变量命名的习惯}。逻辑上我们当然可以把任意合法符号用作变量，计算机也不会在乎。但数学家仍有共同偏好：$x,y$ 常指实数，$k,m,n$ 常指整数，$p,q$ 常指素数，$z$ 常指复数，$\varepsilon$ 常指小的正数，集合通常用大写字母 $A,B$，其元素用对应的小写字母 $a\in A,b\in B$。
+
+这些规范本身不是数学定理，却能提升证明的可读性。作者还用数学家在衣着上不拘小节、却不愿把集合与元素的字母写乱的对比开玩笑。写证明时，合理使用惯例，有助于读者迅速判断符号是什么类型；而当符号另有含义时，应当清楚声明。
+
+% --- 原分节：ch08-exercises-1.tex ---
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{qexercise}
+对下方每一幅箭头图，判断它是否表示函数；若是函数，再判断它是单射、满射、双射，还是两者皆非。请注意箭头必须从 $A$ 中的每个元素发出且只能发出一支。
+\begin{enumerate}[label=(\alph*)]
+\item $A=\{x,y,z\}$，$B=\{1,2,3,4\}$：箭头 $z\mapsto4$、$y\mapsto2$、$x\mapsto3$。
+\item $A=\{w,x,y,z\}$，$B=\{1,2,3\}$：箭头 $z\mapsto3$、$y\mapsto2$、$w\mapsto1$，而 $x$ 没有出箭头。
+\item $A=\{x,y,z\}$，$B=\{1,2,3\}$：箭头 $z\mapsto1$、$y\mapsto3$、$x\mapsto2$。
+\item $A=\{w,x,y,z\}$，$B=\{1,2,3,4\}$：箭头 $z\mapsto3$、$y\mapsto3$、$x\mapsto2$、$w\mapsto2$。
+\end{enumerate}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.83,>=Stealth]
+% 原书 PDF 第 280 页：恢复上下两排、左右两列的 (a)(c)/(b)(d) 布局。
+% 各组箭头的源与目标均对照原著，而不是仅画通用“函数”示意图。
+\newcommand{\pairsets}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+  \draw[elegantdeep] (.45,0) ellipse (.44 and 1.50);
+  \draw[elegantdeep] (2.90,0) ellipse (.44 and 1.50);
+  \node[above] at (.45,1.5) {$A$};
+  \node[above] at (2.90,1.5) {$B$};
+  \node[above left,font=\small] at (-.24,1.65) {(#3)};
+  \end{scope}%
+}
+% (a) z -> 4, y -> 2, x -> 3; 1 is not hit.
+\pairsets{0}{4.45}{a}
+\begin{scope}[shift={(0,4.45)}]
+\foreach \lab/\y in {z/1.0,y/0,x/-1.0}{\node at (.45,\y) {$\lab$};}
+\foreach \lab/\y in {4/1.15,3/.40,2/-.38,1/-1.16}{\node at (2.90,\y) {$\lab$};}
+\draw[->,elegantblue] (.72,1)--(2.63,1.15);
+\draw[->,elegantblue] (.72,0)--(2.63,-.38);
+\draw[->,elegantblue] (.72,-1)--(2.63,.40);
+\end{scope}
+% (c) a bijection: z -> 1, y -> 3, x -> 2.
+\pairsets{6.25}{4.45}{c}
+\begin{scope}[shift={(6.25,4.45)}]
+\foreach \lab/\y in {z/1.0,y/0,x/-1.0}{\node at (.45,\y) {$\lab$};}
+\foreach \lab/\y in {3/1.0,2/0,1/-1.0}{\node at (2.90,\y) {$\lab$};}
+\draw[->,elegantblue] (.72,1)--(2.63,-1);
+\draw[->,elegantblue] (.72,0)--(2.63,1);
+\draw[->,elegantblue] (.72,-1)--(2.63,0);
+\end{scope}
+% (b) x has no outgoing arrow: NOT a function.
+\pairsets{0}{0}{b}
+\begin{scope}
+\foreach \lab/\y in {z/1.14,y/.38,x/-.38,w/-1.14}{\node at (.45,\y) {$\lab$};}
+\foreach \lab/\y in {3/1.0,2/0,1/-1.0}{\node at (2.90,\y) {$\lab$};}
+\draw[->,elegantblue] (.72,1.14)--(2.63,1);
+\draw[->,elegantblue] (.72,.38)--(2.63,0);
+\draw[->,elegantblue] (.72,-1.14)--(2.63,-1);
+\end{scope}
+% (d) z,y -> 3 and x,w -> 2; 4,1 are never hit.
+\pairsets{6.25}{0}{d}
+\begin{scope}[shift={(6.25,0)}]
+\foreach \lab/\y in {z/1.14,y/.38,x/-.38,w/-1.14}{\node at (.45,\y) {$\lab$};}
+\foreach \lab/\y in {4/1.15,3/.38,2/-.38,1/-1.15}{\node at (2.90,\y) {$\lab$};}
+\draw[->,elegantblue] (.72,1.14)--(2.63,.38);
+\draw[->,elegantblue] (.72,.38)--(2.63,.38);
+\draw[->,elegantblue] (.72,-.38)--(2.63,-.38);
+\draw[->,elegantblue] (.72,-1.14)--(2.63,-.38);
+\end{scope}
+\end{tikzpicture}
+\caption{习题 8.1 原著四幅箭头图，恢复其 $(a),(c)$ 上排、$(b),(d)$ 下排的位置关系及所有出入箭头。}
+\end{figure}
+\end{qexercise}
+
+\begin{qexercise}
+给出两个理由，说明“$f:\mathbb R\to\mathbb R$，$f(x)=\pm\sqrt x$”不是一个函数。
+\end{qexercise}
+
+\begin{qexercise}
+在预备微积分中，你可能见过
+\[
+\frac{x^2+x-6}{x+3}
+=\frac{(x+3)(x-2)}{x+3}=x-2.
+\]
+这似乎暗示 $f(x)=\frac{x^2+x-6}{x+3}$ 与 $g(x)=x-2$ 是同一个函数。解释为什么它们不是同一个函数。
+\end{qexercise}
+
+\begin{qexercise}
+求以下各函数的值域。
+\begin{enumerate}[label=(\alph*)]
+\item $f:\mathbb N\to\mathbb Z$，$f(n)=n-5$。
+\item $g:\mathbb R\to\mathbb R$，$g(x)=\lfloor x\rfloor$。
+\item $h:\mathbb R\setminus\{0\}\to\mathbb R$，$h(x)=1/x^2$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+用文字描述函数 $f:\mathbb N\times\mathbb N\to\mathbb N$，$f(m,n)=2^m3^n$ 的值域。
+\end{qexercise}
+
+\begin{qexercise}
+考虑“$f:\mathbb Z\to\mathbb Z$，$f(x)=y$，当且仅当 $x\equiv y\pmod6$”。这真的定义了一个函数吗？说明理由。
+\end{qexercise}
+
+\begin{qexercise}
+判断以下每个函数是单射、满射、双射，还是两者皆非，并证明你的结论。
+\begin{enumerate}[label=(\alph*)]
+\item $f:\mathbb R\to\mathbb R$，$f(x)=2x+7$。
+\item $g:\mathbb R\to\mathbb Z$，$g(x)=\lfloor x\rfloor$。
+\item $h:\mathbb R\to\mathbb R$，$h(x)=1/(x^2+1)$。
+\item $j:\mathbb R\to\mathbb R$，$j(x)=x^2$。
+\item $k:\mathbb N\to\mathbb N$，$k(x)=x^2$。
+\item $m:\mathbb R\setminus\{-1\}\to\mathbb R$，$m(x)=2x/(x+1)$。
+\item $n:\mathbb Z\to\mathbb N$，$n(x)=x^2-2x+1$。\footnote{原书函数定义有问题：$n(1)=0\notin\mathbb N$（本书自然数不包含零），因此按原指定陪域甚至不是合法函数。保留原题并注明。}
+\item $p:\mathbb N\to\mathbb N$，$p(x)=|x|$。
+\item $q:(-\infty,-10)\to(-\infty,0)$，$q(x)=-|x+4|$。
+\item $r:(-\infty,0)\to(-\infty,0)$，$r(x)=-|x+4|$。\footnote{原题的这条“函数”在 $x=-4$ 时输出 $0$，但 $0\notin(-\infty,0)$，所以按原书给定的陪域它不是合法函数。}
+\item $s:\mathbb N\to\mathbb N\times\mathbb N$，$s(x)=(x,x)$。
+\item $t:\mathbb Z\times\mathbb Z\to\mathbb Q$，$t(m,n)=m/(|n|+1)$。
+\item $u:\mathbb Z\times\mathbb Z\to\mathbb Z\times\mathbb Z$，$u(m,n)=(m+n,2m+n)$。
+\item $v:\mathbb Z\times\mathbb Z\to\mathbb Z$，$v(m,n)=3m-4n$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+设 $A$ 为集合，$f:A\to\mathbb R$ 是常值函数 $f(x)=7$。确定什么样的 $A$ 会使 $f$ 为单射。
+\end{qexercise}
+
+\begin{qexercise}
+\textbf{原书题面（注意先判断下式是否真正定义了函数）：} 设 $A=\mathcal P(\mathbb N)$，$B=\mathbb N$，令
+\[
+f(S)=\sum_{x\in S}x.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 求 $f(\{\{1,2\},\{3,4\}\})$。
+\item $f$ 是单射吗？满射吗？
+\end{enumerate}
+\textbf{原书题干存在三项严重问题：} (1) 输入可以是无限子集，这时求和不一定为有限自然数；(2) 空集的和是 $0\notin\mathbb N$；(3) 第 (a) 项的输入是“由两个集合组成的集合”，而非 $\mathbb N$ 的子集，因此不是 $A$ 的元素。译文忠实保留原式，不虚构合法答案。
+\end{qexercise}
+
+\begin{qexercise}
+设有限集 $A,B$ 满足 $|A|=|B|$，且 $f:A\to B$。证明：$f$ 是单射当且仅当 $f$ 是满射。
+\end{qexercise}
+
+\begin{qexercise}
+华氏温度 $F$ 与摄氏温度 $C$ 的换算公式为
+\[
+F=\frac95C+32.
+\]
+求逆向换算公式，并证明两个换算函数互为逆函数。\footnote{原稿文字写成“由华氏换算为摄氏”的对应方向与随后要找的逆向公式略有含混；以原书实际方程为依据，所求另一方向为 $C=\frac59(F-32)$。}
+\end{qexercise}
+
+\begin{qexercise}
+判断以下函数是否可逆。若可逆，写出其逆函数并验证定义~\ref{def:ch08-inverse}；若不可逆，说明其不满足单射性、满射性或二者均不满足，并按原书要求举出对应反例。
+\begin{enumerate}[label=(\alph*)]
+\item $k:\mathbb R\to\mathbb R$，$k(x)=x^5+2$。
+\item $f:\mathbb R\to\mathbb R$，$f(x)=\sqrt[3]x$。
+\item $g:\mathbb R_+\to\mathbb R$，$g(x)=x^4$。
+\item $h:[0,\pi]\to[-1,1]$，$h(x)=\cos x$。
+\item $j:[0,\pi]\to[-2,2]$，$j(x)=\cos x$。
+\item $k:\mathbb N\to\mathbb Z$，$\displaystyle k(n)=\frac{(-1)^n(2n-1)+1}{4}$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+设 $A=\mathbb R\setminus\{2\}$，$f(x)=3x/(x-2)$。
+\begin{enumerate}[label=(\alph*)]
+\item 找一个集合 $B$，使 $f:A\to B$ 为双射。
+\item 对你选择的 $B$ 求 $f:A\to B$ 的逆函数。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+考虑
+\[
+f:\mathbb R\setminus\{1\}\to\mathbb R\setminus\{3\},\qquad f(x)=\frac{3x}{x-1}.
+\]
+证明 $f^{-1}:\mathbb R\setminus\{3\}\to\mathbb R\setminus\{1\}$，$f^{-1}(x)=x/(x-3)$，确实满足逆函数定义。
+\end{qexercise}
+
+\begin{qexercise}
+设 $f:\mathbb Z^2\to\mathbb Z^2$，$f(m,n)=(5m-3n,2n)$；$g:\mathbb Z^2\to\mathbb Z^2$，$g(m,n)=(3m+2n,4n-m)$。分别求 $f\circ g$ 和 $g\circ f$ 的公式。
+\end{qexercise}
+
+% --- 原分节：ch08-exercises-2.tex ---
+\begin{qexercise}
+设 $f:A\to B$ 可逆。证明其逆函数 $f^{-1}:B\to A$ 是双射。
+\end{qexercise}
+
+\begin{qexercise}
+设 $f:\mathbb Z\to\mathbb Z$，$f(x)=x^2+x$，以及 $g:\mathbb Z\to\mathbb Z$，$g(x)=4x+3$。
+\begin{enumerate}[label=(\alph*)]
+\item 将 $(f\circ g)(x)$ 和 $(g\circ f)(x)$ 分别展开为多项式。
+\item 分别确定这两个复合函数的值域。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+构造函数 $f,g$，使得 $f\circ g$ 为单射、$g$ 为单射，但 $f$ 不是单射。写出 $f,g,f\circ g$ 的具体定义，无须详细证明你的例子。
+\end{qexercise}
+
+\begin{qexercise}
+构造函数 $f,g$，使得 $f\circ g$ 为满射、$f$ 为满射，但 $g$ 不是满射。写出 $f,g,f\circ g$ 的具体定义，无须详细证明你的例子。
+\end{qexercise}
+
+\begin{qexercise}
+设 $f:\mathbb R\to\mathbb R$，$f(x)=2x+1$；$g:\mathbb R\to\mathbb R$，$g(x)=3x-2$。
+\begin{enumerate}[label=(\alph*)]
+\item 求 $(f\circ g)(x)$。
+\item 求 $(f\circ g)^{-1}(x)$。
+\item 求 $f^{-1}(x)$。
+\item 求 $g^{-1}(x)$。
+\item 求 $(g^{-1}\circ f^{-1})(x)$。
+\item 从前面结果中观察到什么？证明你的观察对合适的所有可逆函数均成立。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+设 $f,g,h:\mathbb R\to\mathbb R$。证明或举反例推翻下列猜想。这里 $(f+g)(x)=f(x)+g(x)$。
+\begin{enumerate}[label=(\alph*)]
+\item 猜想一：$(f+g)\circ h=(f\circ h)+(g\circ h)$。
+\item 猜想二：$h\circ(f+g)=(h\circ f)+(h\circ g)$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+尝试用自己的语言写出：对于函数 $f:\mathbb R\to\mathbb R$，说它\textbf{连续}应当是什么意思。原书此题重在鼓励读者先尝试自己给出定义，而非直接照抄正式的 $\varepsilon$--$\delta$ 定义。
+\end{qexercise}
+
+\begin{qexercise}
+设 $f:\mathbb R\to\mathbb R$。若对所有实数 $x>y$ 均有 $f(x)>f(y)$，称 $f$ 为\textbf{严格递增函数}。判断以下猜想的真假；为真则证明，为假则给出反例。
+\begin{enumerate}[label=(\alph*)]
+\item 若 $f$ 严格递增，则 $f$ 为单射。
+\item 若 $f$ 严格递增，则 $f$ 为满射。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+从 $\{1,2,3\}$ 到自身，共有多少个不同函数？一般地，从 $\{1,2,\ldots,n\}$ 到自身共有多少个函数？又有多少个双射？
+
+\noindent\textbf{原书随后给出定义：}“设 $A$ 为集合，$A$ 的一个置换（permutation）是一个函数 $f:A\to A$。”\textbf{定义辨析：} 这是不完整的置换定义。常值自映射并不对应元素的重新排列；数学中的置换必须是 $A$ 到自身的\textbf{双射}。例如在 $A=\{1,2\}$ 上，常值函数 $f(1)=f(2)=1$ 符合原书 $f:A\to A$ 的文字定义，却丢失了元素 $2$，显然不是任何重新排列。译稿保留原书引文并指出所缺条件。
+\end{qexercise}
+
+\begin{qexercise}
+在先前数学课程中，“置换”通常指对象的重新排列。例如把 $(1,a,c)$ 重排为 $(c,1,a)$。解释为什么上题方框中的“把集合 $A$ 对应到自身”与“重新排列”的直觉有关；并结合上题的定义辨析，说明为何应要求此映射是双射。
+\end{qexercise}
+
+\noindent\textbf{原书为下面四题引入的定义。} 设函数 $f:A\to B$，并取 $X\subseteq A$、$Y\subseteq B$。集合 $X$ 的\textbf{像}定义为
+\[
+f(X)=\{y\in B:\text{存在 }x\in X,\ f(x)=y\},
+\]
+集合 $Y$ 的\textbf{逆像}定义为
+\[
+f^{-1}(Y)=\{x\in A:f(x)\in Y\}.
+\]
+这里 $f^{-1}(Y)$ 表示\emph{集合的逆像}，\textbf{即便函数 $f$ 本身没有逆函数，也总有定义}。这两种用法应当区别。原书定义方框中的英文误写为“the image of A is $f(X)$”，上下文实际应是“the image of $X$”。
+
+\begin{qexercise}
+设
+\[
+\begin{aligned}
+A&=\{-4,-3,-2,-1,0,1,2,3,4\},\\
+B&=\{0,1,4,6,9,12,16,25\},
+\end{aligned}
+\qquad f:A\to B,\quad f(x)=x^2.
+\]
+求：
+\begin{enumerate}[label=(\alph*)]
+\item $f(\{1,2,3\})$；
+\item $f(\{-4,4\})$；
+\item $f(\{-3,-1,0,2,4\})$；
+\item $f^{-1}(\{0,9\})$；
+\item $f^{-1}(\{6\})$；
+\item $f^{-1}(B)$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+设 $f:\mathbb R\setminus\{0\}\to\mathbb R$，$f(x)=1/x$。求：
+\begin{enumerate}[label=(\alph*)]
+\item $f((0,3])$；
+\item $f((-2,-1)\cup[3,4])$；
+\item $f^{-1}(\{2\})$；
+\item $f^{-1}([-1,1])$；
+\item $f(f^{-1}(\mathbb R))$；
+\item $f^{-1}(f(\mathbb R\setminus\{0\}))$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+设 $f:A\to B$，$C,D\subseteq A$，$E,F\subseteq B$。证明下列四个\textbf{原书写出的}集合关系：
+\begin{enumerate}[label=(\alph*)]
+\item $f(C\cap D)\subseteq f(C)\cap f(D)$。
+\item $f(C\cup D)=f(C)\cup f(D)$。
+\item $\displaystyle f^{-1}(E\cap F)=f^{-1}(E)\cap f^{-1}(E)$。
+\item $\displaystyle f^{-1}(E\cup F)=f^{-1}(F)\cup f^{-1}(F)$。
+\item 另证：若 $f$ 为单射，则 $f(C)\cap f(D)=f(C\cap D)$。
+\end{enumerate}
+\textbf{注意：原书 (c)、(d) 为错误公式。} (c) 最后一项错误地把 $F$ 写成 $E$；(d) 第一项错误地把 $E$ 写成 $F$。例如取 $A=B=\{0,1\}$、$f$ 为恒等映射，$E=\{0\}$、$F=\{1\}$：原式 (c) 左侧为空集、右侧为 $\{0\}$；原式 (d) 左侧为 $\{0,1\}$、右侧为 $\{1\}$。因此二式按原样都\textbf{不能证明}。正确的逆像恒等式为
+\[
+f^{-1}(E\cap F)=f^{-1}(E)\cap f^{-1}(F),\qquad
+f^{-1}(E\cup F)=f^{-1}(E)\cup f^{-1}(F).
+\]
+译稿保留原题及错误位置，不把原式当成可以完成的证明题。
+\end{qexercise}
+
+\begin{qexercise}
+设 $f:A\to B$，$C,D\subseteq A$。举例说明
+\[
+f(C\cap D)=f(C)\cap f(D)
+\]
+可能不成立。
+\end{qexercise}
+
+\begin{qexercise}
+设 $f:A\to B$。判断下列原书猜想，成立则证明，否则举出反例。
+\begin{enumerate}[label=(\alph*)]
+\item 若 $X\subseteq A$，则 $X=f^{-1}(f(X))$。
+\item 若 $X\subseteq A$，则 $X\subseteq f^{-1}(f(X))$。
+\item 若 $Y\subseteq B$，则 $Y=f(f^{-1}(Y))$。
+\item \textbf{原书原样：}若 $Y\subseteq A$，则 $Y\subseteq f(f^{-1}(Y))$。
+\end{enumerate}
+第 (d) 项中 $Y\subseteq A$，但 $f^{-1}(Y)$ 只有在 $Y\subseteq B$ 时才可按题前定义使用；同时右侧位于 $B$，左侧位于 $A$，缺乏统一的集合语义。这是原稿明显的\textbf{类型条件不一致}。如果把 $Y\subseteq A$ 更正为 $Y\subseteq B$，该命题仍未必为真（需要 $f$ 为满射等额外条件）。因此不自动把错误命题改写成“恒真”。
+\end{qexercise}
+
+% --- 原分节：ch08-cardinality.tex ---
+\section*{基数导论}
+\addcontentsline{toc}{section}{基数导论}
+
+\subsection*{双射与集合的大小}
+
+作者的研究领域之一是\textbf{组合数学}，而组合数学的基本问题之一就是“数一数集合有多少个元素”。科学哲学家恩斯特·马赫曾将数学比作计数的经济学，甚至提出一切数学问题都可以通过直接计数解决。作者并不完全赞同这样的夸张说法，但认为许多漂亮的数学解法确实与巧妙计数有关。
+
+对于有限集合，\textbf{基数}就是其中元素的个数。例如
+\[
+|\{a,b,c\}|=3,\qquad |\{1,4,9,\ldots,100\}|=10.
+\]
+对于无限集合，单写“大小为无穷”无法揭示不同无限集合之间的差别。集合论的关键想法是：如果可以把两个集合的元素\emph{一一配对}，那么这两个集合就具有相同基数。这与前面定义的双射恰好吻合。
+
+\begin{principle}[双射原理]\label{pr:ch08-bijection-principle}
+两个集合具有相同的基数，当且仅当它们之间存在双射。
+\end{principle}
+
+\begin{example}\label{ex:ch08-card-finite}
+集合 $\{1,2,3\}$ 与 $\{a,b,c\}$ 有相同基数，例如可配成
+\[
+1\leftrightarrow b,\qquad2\leftrightarrow a,\qquad3\leftrightarrow c.
+\]
+但 $\{x,y,z\}$ 与 $\{m,a,t,h\}$ 的基数不同，因为前者有三个元素、后者有四个；由函数形式的抽屉原理~\ref{thm:ch08-func-pigeonhole}，不可能存在从三元集到四元集的满射，更不可能存在双射。
+\end{example}
+
+有限集之间的配对方法直观且自然；将它用于\textbf{无限集}，却会产生许多令人意外的结果。
+
+\subsection*{怎样给无穷计数？希尔伯特旅馆}
+
+数学家大卫·希尔伯特曾指出：没有别的概念比“无穷”更深刻地撼动人心、更富有启发性，却也更需要澄清。想象一间叫作\textbf{希尔伯特旅馆}（Hilbert's Hotel）的旅馆，客房编号为
+\[
+1,2,3,4,5,\ldots
+\]
+而且每一间房都已经有人入住。“客满”招牌高高挂起。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.66]
+% 原著物理PDF第288页：NO VACANCY牌及编号1—11的无限房间。
+\draw[elegantdeep,thick] (-1.45,.32) rectangle (0.05,1.28);
+\node[font=\scriptsize,align=center] at (-.70,.83) {希尔伯特旅馆\\ \textbf{客满}};
+\draw[elegantdeep] (-.7,.32)--(-.7,-.20);
+\foreach \i in {1,...,11}{
+ \draw[elegantdeep,semithick] ({.89*(\i-1)+.38},0)
+   rectangle ++(.72,.94);
+ \node[font=\scriptsize] at ({.89*(\i-1)+.74},.52) {$\i$};
+ \fill[elegantdeep] ({.89*(\i-1)+.74},.18) circle (.035);
+}
+\draw[->,elegantdeep,thin] (.30,-.16)--(10.75,-.16);
+\node[font=\small] at (10.85,.45) {$\cdots$};
+\end{tikzpicture}
+\caption{依原著 PDF 第 288 页恢复的希尔伯特旅馆：招牌及 $1$ 至 $11$ 号的连续客房；右侧还有无穷多间。}
+\end{figure}
+
+\textbf{来了一个新房客怎么办？} 请第 $n$ 号房间的住客搬到第 $n+1$ 号房。原有每个人都保住了一个房间，而第 $1$ 号房就空出来了，可供新客入住。
+
+\textbf{如果来了两个人？} 令每位原房客从 $n$ 搬到 $n+2$。这样第 $1,2$ 号房同时空出。
+
+\textbf{如果来了无穷多人？} 令原房客从 $n$ 搬到 $2n$。这样所有奇数房间都空了，可以依序接纳无穷多个新房客。这几项操作揭示了无限集合不同于有限集合的性质：一个无限集合即使已经包含其全部元素，还可能与一个包含它的更大集合存在双射。
+
+作者用英文儿歌“墙上有无穷瓶啤酒”作了一个玩笑：取下一瓶、传给朋友，墙上却依然有无穷瓶。那种令人不安的无限感，正是这家旅馆的主题。
+
+\subsection*{具体集合的等势关系}
+
+\begin{example}\label{ex:ch08-card-shift}
+自然数集与所有大于 $1$ 的自然数组成的集合有相同基数。构造
+\[
+f:\mathbb N\to\{2,3,4,\ldots\},\qquad f(n)=n+1.
+\]
+它给出配对
+\[
+1\leftrightarrow2,\quad2\leftrightarrow3,\quad
+3\leftrightarrow4,\quad4\leftrightarrow5,\ldots
+\]
+显然既单射又满射，因而是双射。
+\end{example}
+
+\textbf{结论：} 即使一个无限集合是真子集，它仍可能与原集合大小相同。
+
+\begin{example}\label{ex:ch08-card-even}
+自然数与偶自然数具有相同基数。函数
+\[
+f:\mathbb N\to\{2,4,6,8,\ldots\},\qquad f(n)=2n
+\]
+将 $1,2,3,\ldots$ 分别配对到 $2,4,6,\ldots$，是双射。
+\end{example}
+
+更令人惊奇的是整数集 $\mathbb Z$ 和自然数集 $\mathbb N$ 也等势。例如函数
+\[
+f:\mathbb N\to\mathbb Z,\qquad
+f(n)=
+\begin{cases}
+n/2,&n\text{ 为偶数},\\[2pt]
+-(n-1)/2,&n\text{ 为奇数}
+\end{cases}
+\]
+产生配对
+\[
+1\leftrightarrow0,\quad2\leftrightarrow1,\quad
+3\leftrightarrow-1,\quad4\leftrightarrow2,\quad
+5\leftrightarrow-2,\ldots.
+\]
+所有整数恰好各出现一次。
+
+\begin{figure}[htbp]\centering
+% 原著物理PDF第290页的整数与自然数双射路径。
+\begin{tikzpicture}[scale=.84,>=Stealth]
+ \draw[->,elegantdeep] (-5,0)--(5.3,0);
+ \foreach \k in {-4,...,4}{
+   \fill[elegantdeep] (\k,0) circle (1.5pt);
+   \node[font=\scriptsize,below] at (\k,0) {$\k$};}
+ \draw[->,elegantblue,bend left=55] (0,.05) to (1,.05);
+ \draw[->,elegantblue,bend right=55] (1,.05) to (-1,.05);
+ \draw[->,elegantblue,bend left=55] (-1,.05) to (2,.05);
+ \draw[->,elegantblue,bend right=55] (2,.05) to (-2,.05);
+ \draw[->,elegantblue,bend left=55] (-2,.05) to (3,.05);
+ \draw[->,elegantblue,bend right=55] (3,.05) to (-3,.05);
+ \node[font=\scriptsize,above] at (0,1.5) {$0,\,1,\,-1,\,2,\,-2,\,3,\,-3,\ldots$};
+\end{tikzpicture}
+\caption{原著 PDF 第 290 页的自然数—整数配对弯箭头：依次经过 $0,1,-1,2,-2,3,-3,\ldots$，将所有整数不重不漏地编号。}
+\end{figure}
+
+甚至有理数集 $\mathbb Q$ 也与 $\mathbb N$ 等势。\begin{figure}[htbp]\centering
+% 英文PDF第291页 8x8 n/m分数网与斜对角箭头。
+\begin{tikzpicture}[scale=.82,>=Stealth]
+\node[font=\scriptsize] at (1.00,.75) {$1$};
+\node[font=\scriptsize] at (1.99,.75) {$2$};
+\node[font=\scriptsize] at (2.98,.75) {$3$};
+\node[font=\scriptsize] at (3.97,.75) {$4$};
+\node[font=\scriptsize] at (4.96,.75) {$5$};
+\node[font=\scriptsize] at (5.95,.75) {$6$};
+\node[font=\scriptsize] at (6.94,.75) {$7$};
+\node[font=\scriptsize] at (7.93,.75) {$8$};
+\node[font=\scriptsize] at (.22,0.00) {$1$};
+\node[font=\scriptsize,inner sep=1.5pt] (F1_1) at (1.00,0.00) {$1/1$};
+\node[font=\scriptsize,inner sep=1.5pt] (F2_1) at (1.99,0.00) {$2/1$};
+\node[font=\scriptsize,inner sep=1.5pt] (F3_1) at (2.98,0.00) {$3/1$};
+\node[font=\scriptsize,inner sep=1.5pt] (F4_1) at (3.97,0.00) {$4/1$};
+\node[font=\scriptsize,inner sep=1.5pt] (F5_1) at (4.96,0.00) {$5/1$};
+\node[font=\scriptsize,inner sep=1.5pt] (F6_1) at (5.95,0.00) {$6/1$};
+\node[font=\scriptsize,inner sep=1.5pt] (F7_1) at (6.94,0.00) {$7/1$};
+\node[font=\scriptsize,inner sep=1.5pt] (F8_1) at (7.93,0.00) {$8/1$};
+\node[font=\scriptsize] at (.22,-0.66) {$2$};
+\node[font=\scriptsize,inner sep=1.5pt] (F1_2) at (1.00,-0.66) {$1/2$};
+\node[font=\scriptsize,inner sep=1.5pt] (F2_2) at (1.99,-0.66) {$2/2$};
+\node[font=\scriptsize,inner sep=1.5pt] (F3_2) at (2.98,-0.66) {$3/2$};
+\node[font=\scriptsize,inner sep=1.5pt] (F4_2) at (3.97,-0.66) {$4/2$};
+\node[font=\scriptsize,inner sep=1.5pt] (F5_2) at (4.96,-0.66) {$5/2$};
+\node[font=\scriptsize,inner sep=1.5pt] (F6_2) at (5.95,-0.66) {$6/2$};
+\node[font=\scriptsize,inner sep=1.5pt] (F7_2) at (6.94,-0.66) {$7/2$};
+\node[font=\scriptsize,inner sep=1.5pt] (F8_2) at (7.93,-0.66) {$8/2$};
+\node[font=\scriptsize] at (.22,-1.32) {$3$};
+\node[font=\scriptsize,inner sep=1.5pt] (F1_3) at (1.00,-1.32) {$1/3$};
+\node[font=\scriptsize,inner sep=1.5pt] (F2_3) at (1.99,-1.32) {$2/3$};
+\node[font=\scriptsize,inner sep=1.5pt] (F3_3) at (2.98,-1.32) {$3/3$};
+\node[font=\scriptsize,inner sep=1.5pt] (F4_3) at (3.97,-1.32) {$4/3$};
+\node[font=\scriptsize,inner sep=1.5pt] (F5_3) at (4.96,-1.32) {$5/3$};
+\node[font=\scriptsize,inner sep=1.5pt] (F6_3) at (5.95,-1.32) {$6/3$};
+\node[font=\scriptsize,inner sep=1.5pt] (F7_3) at (6.94,-1.32) {$7/3$};
+\node[font=\scriptsize,inner sep=1.5pt] (F8_3) at (7.93,-1.32) {$8/3$};
+\node[font=\scriptsize] at (.22,-1.98) {$4$};
+\node[font=\scriptsize,inner sep=1.5pt] (F1_4) at (1.00,-1.98) {$1/4$};
+\node[font=\scriptsize,inner sep=1.5pt] (F2_4) at (1.99,-1.98) {$2/4$};
+\node[font=\scriptsize,inner sep=1.5pt] (F3_4) at (2.98,-1.98) {$3/4$};
+\node[font=\scriptsize,inner sep=1.5pt] (F4_4) at (3.97,-1.98) {$4/4$};
+\node[font=\scriptsize,inner sep=1.5pt] (F5_4) at (4.96,-1.98) {$5/4$};
+\node[font=\scriptsize,inner sep=1.5pt] (F6_4) at (5.95,-1.98) {$6/4$};
+\node[font=\scriptsize,inner sep=1.5pt] (F7_4) at (6.94,-1.98) {$7/4$};
+\node[font=\scriptsize,inner sep=1.5pt] (F8_4) at (7.93,-1.98) {$8/4$};
+\node[font=\scriptsize] at (.22,-2.64) {$5$};
+\node[font=\scriptsize,inner sep=1.5pt] (F1_5) at (1.00,-2.64) {$1/5$};
+\node[font=\scriptsize,inner sep=1.5pt] (F2_5) at (1.99,-2.64) {$2/5$};
+\node[font=\scriptsize,inner sep=1.5pt] (F3_5) at (2.98,-2.64) {$3/5$};
+\node[font=\scriptsize,inner sep=1.5pt] (F4_5) at (3.97,-2.64) {$4/5$};
+\node[font=\scriptsize,inner sep=1.5pt] (F5_5) at (4.96,-2.64) {$5/5$};
+\node[font=\scriptsize,inner sep=1.5pt] (F6_5) at (5.95,-2.64) {$6/5$};
+\node[font=\scriptsize,inner sep=1.5pt] (F7_5) at (6.94,-2.64) {$7/5$};
+\node[font=\scriptsize,inner sep=1.5pt] (F8_5) at (7.93,-2.64) {$8/5$};
+\node[font=\scriptsize] at (.22,-3.30) {$6$};
+\node[font=\scriptsize,inner sep=1.5pt] (F1_6) at (1.00,-3.30) {$1/6$};
+\node[font=\scriptsize,inner sep=1.5pt] (F2_6) at (1.99,-3.30) {$2/6$};
+\node[font=\scriptsize,inner sep=1.5pt] (F3_6) at (2.98,-3.30) {$3/6$};
+\node[font=\scriptsize,inner sep=1.5pt] (F4_6) at (3.97,-3.30) {$4/6$};
+\node[font=\scriptsize,inner sep=1.5pt] (F5_6) at (4.96,-3.30) {$5/6$};
+\node[font=\scriptsize,inner sep=1.5pt] (F6_6) at (5.95,-3.30) {$6/6$};
+\node[font=\scriptsize,inner sep=1.5pt] (F7_6) at (6.94,-3.30) {$7/6$};
+\node[font=\scriptsize,inner sep=1.5pt] (F8_6) at (7.93,-3.30) {$8/6$};
+\node[font=\scriptsize] at (.22,-3.96) {$7$};
+\node[font=\scriptsize,inner sep=1.5pt] (F1_7) at (1.00,-3.96) {$1/7$};
+\node[font=\scriptsize,inner sep=1.5pt] (F2_7) at (1.99,-3.96) {$2/7$};
+\node[font=\scriptsize,inner sep=1.5pt] (F3_7) at (2.98,-3.96) {$3/7$};
+\node[font=\scriptsize,inner sep=1.5pt] (F4_7) at (3.97,-3.96) {$4/7$};
+\node[font=\scriptsize,inner sep=1.5pt] (F5_7) at (4.96,-3.96) {$5/7$};
+\node[font=\scriptsize,inner sep=1.5pt] (F6_7) at (5.95,-3.96) {$6/7$};
+\node[font=\scriptsize,inner sep=1.5pt] (F7_7) at (6.94,-3.96) {$7/7$};
+\node[font=\scriptsize,inner sep=1.5pt] (F8_7) at (7.93,-3.96) {$8/7$};
+\node[font=\scriptsize] at (.22,-4.62) {$8$};
+\node[font=\scriptsize,inner sep=1.5pt] (F1_8) at (1.00,-4.62) {$1/8$};
+\node[font=\scriptsize,inner sep=1.5pt] (F2_8) at (1.99,-4.62) {$2/8$};
+\node[font=\scriptsize,inner sep=1.5pt] (F3_8) at (2.98,-4.62) {$3/8$};
+\node[font=\scriptsize,inner sep=1.5pt] (F4_8) at (3.97,-4.62) {$4/8$};
+\node[font=\scriptsize,inner sep=1.5pt] (F5_8) at (4.96,-4.62) {$5/8$};
+\node[font=\scriptsize,inner sep=1.5pt] (F6_8) at (5.95,-4.62) {$6/8$};
+\node[font=\scriptsize,inner sep=1.5pt] (F7_8) at (6.94,-4.62) {$7/8$};
+\node[font=\scriptsize,inner sep=1.5pt] (F8_8) at (7.93,-4.62) {$8/8$};
+\draw[->,elegantblue!65,line width=.52pt] (F1_1)--(F2_1);
+\draw[->,elegantblue!65,line width=.52pt] (F2_1)--(F1_2);
+\draw[->,elegantblue!65,line width=.52pt] (F1_2)--(F1_3);
+\draw[->,elegantblue!65,line width=.52pt] (F1_3)--(F2_2);
+\draw[->,elegantblue!65,line width=.52pt] (F2_2)--(F3_1);
+\draw[->,elegantblue!65,line width=.52pt] (F3_1)--(F4_1);
+\draw[->,elegantblue!65,line width=.52pt] (F4_1)--(F3_2);
+\draw[->,elegantblue!65,line width=.52pt] (F3_2)--(F2_3);
+\draw[->,elegantblue!65,line width=.52pt] (F2_3)--(F1_4);
+\draw[->,elegantblue!65,line width=.52pt] (F1_4)--(F1_5);
+\draw[->,elegantblue!65,line width=.52pt] (F1_5)--(F2_4);
+\draw[->,elegantblue!65,line width=.52pt] (F2_4)--(F3_3);
+\draw[->,elegantblue!65,line width=.52pt] (F3_3)--(F4_2);
+\draw[->,elegantblue!65,line width=.52pt] (F4_2)--(F5_1);
+\draw[->,elegantblue!65,line width=.52pt] (F5_1)--(F6_1);
+\draw[->,elegantblue!65,line width=.52pt] (F6_1)--(F5_2);
+\draw[->,elegantblue!65,line width=.52pt] (F5_2)--(F4_3);
+\draw[->,elegantblue!65,line width=.52pt] (F4_3)--(F3_4);
+\draw[->,elegantblue!65,line width=.52pt] (F3_4)--(F2_5);
+\draw[->,elegantblue!65,line width=.52pt] (F2_5)--(F1_6);
+\draw[->,elegantblue!65,line width=.52pt] (F1_6)--(F1_7);
+\draw[->,elegantblue!65,line width=.52pt] (F1_7)--(F2_6);
+\draw[->,elegantblue!65,line width=.52pt] (F2_6)--(F3_5);
+\draw[->,elegantblue!65,line width=.52pt] (F3_5)--(F4_4);
+\draw[->,elegantblue!65,line width=.52pt] (F4_4)--(F5_3);
+\draw[->,elegantblue!65,line width=.52pt] (F5_3)--(F6_2);
+\draw[->,elegantblue!65,line width=.52pt] (F6_2)--(F7_1);
+\node[font=\scriptsize,anchor=west] at (8.85,-1.5) {$\cdots$};
+\node[font=\scriptsize,anchor=west] at (8.85,-3.4) {$\ddots$};
+\end{tikzpicture}
+\caption{原著 PDF 第 291 页的分数网格与斜线枚举。沿相邻斜线穿过所有正整数分子、分母的格子；重复分数（如 $2/2=1/1$）仅保留一次。}
+\end{figure}
+
+原书画出一个以正整数为行、列的分数网格，其第 $m$ 行第 $n$ 列对应 $n/m$：
+\[
+\begin{array}{ccccc}
+1/1&2/1&3/1&4/1&\cdots\\
+1/2&2/2&3/2&4/2&\cdots\\
+1/3&2/3&3/3&4/3&\cdots\\
+1/4&2/4&3/4&4/4&\cdots\\
+\vdots&\vdots&\vdots&\vdots&\ddots
+\end{array}
+\]
+可沿对角线逐行列举，并跳过分数相等的重复项，枚举全部正有理数，再把 $0$ 和负有理数穿插进去。这证明
+\[
+|\mathbb N|=|\mathbb Z|=|\mathbb Q|.
+\]
+原著在这里仅作图示，并没有写出完整的精确枚举公式；中文版同样把它标为\emph{论证思路}而不是伪称已有逐项形式化证明。
+
+\begin{theorem}[康托尔：实数比自然数多]\label{thm:ch08-cantor}
+实数集 $\mathbb R$ 的基数严格大于自然数集 $\mathbb N$ 的基数。
+\end{theorem}
+
+\proofidea 由于 $\mathbb N\subseteq\mathbb R$，显然有从 $\mathbb N$ 到 $\mathbb R$ 的单射，所以 $|\mathbb N|\le|\mathbb R|$。为了证明严格不等，只需证明区间 $(0,1)$ 中的实数\emph{无法}被所有自然数逐一列尽。这个极为著名的技巧叫作\textbf{康托尔对角线论证}。
+
+\begin{proof}
+反设存在一份完整列表，列出了 $(0,1)$ 中的\emph{每个}实数，并依自然数 $1,2,\ldots$ 编号。把这些数写成小数展开
+\[
+\begin{array}{ccl}
+1&\leftrightarrow&0.a_{11}a_{12}a_{13}a_{14}\cdots,\\
+2&\leftrightarrow&0.a_{21}a_{22}a_{23}a_{24}\cdots,\\
+3&\leftrightarrow&0.a_{31}a_{32}a_{33}a_{34}\cdots,\\
+4&\leftrightarrow&0.a_{41}a_{42}a_{43}a_{44}\cdots,\\
+&\vdots&
+\end{array}
+\]
+其中每个 $a_{ij}$ 是 $0$ 到 $9$ 的一个数字。为了避开 $0.4999\ldots=0.5000\ldots$ 这样的表示歧义，约定采用\emph{不以无限多个 $9$ 结尾}的小数表示。
+
+原著先将候选小数按行展开，再在同一张表中圈出各行的对角位。先看未标记的六位局部表：
+\[
+\begin{array}{c|cccccc}
+ 1&a_{11} & a_{12} & a_{13} & a_{14} & a_{15} & a_{16}\\
+ 2&a_{21} & a_{22} & a_{23} & a_{24} & a_{25} & a_{26}\\
+ 3&a_{31} & a_{32} & a_{33} & a_{34} & a_{35} & a_{36}\\
+ 4&a_{41} & a_{42} & a_{43} & a_{44} & a_{45} & a_{46}\\
+ 5&a_{51} & a_{52} & a_{53} & a_{54} & a_{55} & a_{56}\\
+ 6&a_{61} & a_{62} & a_{63} & a_{64} & a_{65} & a_{66}\\
+\end{array}
+\]
+下图把同一张表中的对角位着色；原著用圈线标记，本图采用浅色方格以避免遮挡下标。
+
+\begin{figure}[htbp]\centering
+% 原著PDF第292页小数表中逐行选择的主对角位。
+\begin{tikzpicture}[scale=.83]
+ \node[font=\scriptsize,anchor=east] at (-.22,.40) {编号};
+ \node[font=\scriptsize,anchor=west] at (1.05,.40) {小数位};
+\node[font=\scriptsize] at (0,0.00) {$1$};
+\node[font=\scriptsize] at (.55,0.00) {$0.$};
+\fill[elegantgold!40] (0.95,-0.23) rectangle ++(.60,.48);
+\node[font=\scriptsize] at (1.25,0.00) {$a_{11}$};
+\node[font=\scriptsize] at (1.92,0.00) {$a_{12}$};
+\node[font=\scriptsize] at (2.59,0.00) {$a_{13}$};
+\node[font=\scriptsize] at (3.26,0.00) {$a_{14}$};
+\node[font=\scriptsize] at (3.93,0.00) {$a_{15}$};
+\node[font=\scriptsize] at (4.60,0.00) {$a_{16}$};
+\node at (5.35,0.00) {$\cdots$};
+\node[font=\scriptsize] at (0,-0.56) {$2$};
+\node[font=\scriptsize] at (.55,-0.56) {$0.$};
+\node[font=\scriptsize] at (1.25,-0.56) {$a_{21}$};
+\fill[elegantgold!40] (1.62,-0.79) rectangle ++(.60,.48);
+\node[font=\scriptsize] at (1.92,-0.56) {$a_{22}$};
+\node[font=\scriptsize] at (2.59,-0.56) {$a_{23}$};
+\node[font=\scriptsize] at (3.26,-0.56) {$a_{24}$};
+\node[font=\scriptsize] at (3.93,-0.56) {$a_{25}$};
+\node[font=\scriptsize] at (4.60,-0.56) {$a_{26}$};
+\node at (5.35,-0.56) {$\cdots$};
+\node[font=\scriptsize] at (0,-1.12) {$3$};
+\node[font=\scriptsize] at (.55,-1.12) {$0.$};
+\node[font=\scriptsize] at (1.25,-1.12) {$a_{31}$};
+\node[font=\scriptsize] at (1.92,-1.12) {$a_{32}$};
+\fill[elegantgold!40] (2.29,-1.35) rectangle ++(.60,.48);
+\node[font=\scriptsize] at (2.59,-1.12) {$a_{33}$};
+\node[font=\scriptsize] at (3.26,-1.12) {$a_{34}$};
+\node[font=\scriptsize] at (3.93,-1.12) {$a_{35}$};
+\node[font=\scriptsize] at (4.60,-1.12) {$a_{36}$};
+\node at (5.35,-1.12) {$\cdots$};
+\node[font=\scriptsize] at (0,-1.68) {$4$};
+\node[font=\scriptsize] at (.55,-1.68) {$0.$};
+\node[font=\scriptsize] at (1.25,-1.68) {$a_{41}$};
+\node[font=\scriptsize] at (1.92,-1.68) {$a_{42}$};
+\node[font=\scriptsize] at (2.59,-1.68) {$a_{43}$};
+\fill[elegantgold!40] (2.96,-1.91) rectangle ++(.60,.48);
+\node[font=\scriptsize] at (3.26,-1.68) {$a_{44}$};
+\node[font=\scriptsize] at (3.93,-1.68) {$a_{45}$};
+\node[font=\scriptsize] at (4.60,-1.68) {$a_{46}$};
+\node at (5.35,-1.68) {$\cdots$};
+\node[font=\scriptsize] at (0,-2.24) {$5$};
+\node[font=\scriptsize] at (.55,-2.24) {$0.$};
+\node[font=\scriptsize] at (1.25,-2.24) {$a_{51}$};
+\node[font=\scriptsize] at (1.92,-2.24) {$a_{52}$};
+\node[font=\scriptsize] at (2.59,-2.24) {$a_{53}$};
+\node[font=\scriptsize] at (3.26,-2.24) {$a_{54}$};
+\fill[elegantgold!40] (3.63,-2.47) rectangle ++(.60,.48);
+\node[font=\scriptsize] at (3.93,-2.24) {$a_{55}$};
+\node[font=\scriptsize] at (4.60,-2.24) {$a_{56}$};
+\node at (5.35,-2.24) {$\cdots$};
+\node[font=\scriptsize] at (0,-2.80) {$6$};
+\node[font=\scriptsize] at (.55,-2.80) {$0.$};
+\node[font=\scriptsize] at (1.25,-2.80) {$a_{61}$};
+\node[font=\scriptsize] at (1.92,-2.80) {$a_{62}$};
+\node[font=\scriptsize] at (2.59,-2.80) {$a_{63}$};
+\node[font=\scriptsize] at (3.26,-2.80) {$a_{64}$};
+\node[font=\scriptsize] at (3.93,-2.80) {$a_{65}$};
+\fill[elegantgold!40] (4.30,-3.03) rectangle ++(.60,.48);
+\node[font=\scriptsize] at (4.60,-2.80) {$a_{66}$};
+\node at (5.35,-2.80) {$\cdots$};
+\node[font=\scriptsize,anchor=west] at (6.0,-1.3) {高亮 $a_{ii}$};
+\node[font=\scriptsize,anchor=west] at (6.0,-1.9) {逐位取 $b_i\ne a_{ii}$};
+\end{tikzpicture}
+\caption{原著 PDF 第 292 页康托尔对角线法的数学等价重绘：突出第 $i$ 行第 $i$ 位 $a_{ii}$，构造一个与每行至少一位不同的新数。}
+\end{figure}
+
+现在构造一个新实数 $b=0.b_1b_2b_3\cdots$，其中
+\[
+b_i=
+\begin{cases}
+1,&a_{ii}\ne1,\\
+2,&a_{ii}=1.
+\end{cases}
+\]
+于是 $b_i$ 必与列表第 $i$ 行的第 $i$ 个小数数字 $a_{ii}$ 不同。由于 $b$ 的每位数字只能是 $1$ 或 $2$，显然 $b\in(0,1)$，而且它的小数表示不会遇到尾随无限个 $9$ 的歧义。
+
+$b$ 不等于列表第一项，因为其第一位不同；不等于列表第二项，因为第二位不同；一般地，对任意 $k\in\mathbb N$，它的第 $k$ 位与第 $k$ 项的第 $k$ 位不同，所以
+\[
+b\ne0.a_{k1}a_{k2}a_{k3}\cdots.
+\]
+因此 $b$ 不在列表中，与“已列出 $(0,1)$ 中全部实数”的反设矛盾。
+
+故不存在从 $\mathbb N$ 到 $(0,1)$ 的满射，更不存在双射。因为 $(0,1)\subseteq\mathbb R$，实数集的基数严格大于自然数集的基数。
+\end{proof}
+
+\begin{theorem}[无穷有不同大小]\label{thm:ch08-different-infinities}
+无穷集合存在不同基数。具体地说，
+\[
+|\mathbb N|=|\mathbb Z|=|\mathbb Q|<|\mathbb R|.
+\]
+\end{theorem}
+
+与 $\mathbb N$ 等势的无限集合称为\textbf{可数无限集}（countably infinite），基数更大的集合在本章语境下称为\textbf{不可数集}。不过“可数”有时也包括有限集合，因此使用术语时应注意教材习惯。原书在这里强调：无限并非只有一个尺度。
+
+作者还提出一些留给读者思考的问题：有没有比 $|\mathbb N|$ 更小的无限基数？$|\mathbb N|$ 与 $|\mathbb R|$ 之间是否存在其他基数？$\mathbb R^2$ 和 $\mathcal P(\mathbb R)$ 又有多大？这些属于更深入的集合论，不应在这里假装全部已经得到证明。
+
+康托尔的结果初次发表时遭到不少同时代数学家的强烈批评。庞加莱、克罗内克等人的反应，显示出数学思想更新并非始终平静；但康托尔的工作逐渐获得认可。希尔伯特后来的一句话成为著名总结：
+
+\begin{quote}
+“谁也不能把我们从康托尔为我们创造的乐园中驱逐出去。”
+\end{quote}
+
+原书还收录一首关于“取无穷的平方根”的幽默短诗，借数字太多使人不安的意象调侃研究无穷的困难。这首文学小品只是作者的幽默表达，并不承担数学论证。
+

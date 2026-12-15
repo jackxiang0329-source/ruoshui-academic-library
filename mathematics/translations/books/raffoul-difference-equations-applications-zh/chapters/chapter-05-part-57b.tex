@@ -1,0 +1,177 @@
+% Raffoul (2025), 物理页356—363：§5.7后半，原著例5.18/5.19、
+% 非线性生态模型、极坐标迭代、收敛域与译校勘误。
+\begin{example}{原著例 5.18：离散指数捕食者—猎物模型}{raffoul-example-5-18}
+考虑原著式(5.7.19)：
+\begin{equation}
+\begin{cases}
+x(n+1)=x(n)e^{r_1-a_{11}x(n)-a_{12}y(n)},\\
+y(n+1)=y(n)e^{r_2-a_{21}x(n)-a_{22}y(n)}.
+\end{cases}
+\tag{5.7.19}\label{eq:raffoul-5-7-19}
+\end{equation}
+$x(n),y(n)\ge0$ 分别表示第 $n$ 代猎物和捕食者的种群密度；
+$r_1,r_2>0$ 表示两种群内禀增长率，
+$a_{ij}>0$ 为两个种群间的接触/相互作用系数。
+下一代数量由当代数量乘以同时依赖两个种群的指数增长因子决定。
+
+为减少参数数量，令
+\[
+u(n)=a_{11}x(n),\quad
+v(n)=a_{22}y(n),\quad
+c_{12}=\frac{a_{12}}{a_{22}},\quad
+c_{21}=\frac{a_{21}}{a_{11}}.
+\]
+则模型化为
+\[
+\begin{cases}
+u(n+1)=u(n)e^{r_1-u(n)-c_{12}v(n)},\\
+v(n+1)=v(n)e^{r_2-c_{21}u(n)-v(n)}.
+\end{cases}
+\]
+为了得到对称模型，作者进一步专门取
+$r_1=r_2=r$、$c_{12}=c_{21}=c_1$，于是
+\begin{equation}
+\begin{cases}
+u(n+1)=u(n)e^{r-u(n)-c_1v(n)},\\
+v(n+1)=v(n)e^{r-c_1u(n)-v(n)}.
+\end{cases}
+\tag{5.7.20}\label{eq:raffoul-5-7-20}
+\end{equation}
+\emph{译校注：} 原书物理第357页将
+$c_{21}$ 的分母误印为 $a_1$；
+正确归一化由原式直接推出分母为 $a_{11}$。
+此外 $r_1=r_2$ 与 $c_{12}=c_{21}$
+是另外施加的对称化\emph{条件}，并非无条件自动成立。
+若所有交互项系数均为正，则两个增长指数中都含负的
+交叉密度项，通常更符合\emph{竞争}而非严格捕食者—猎物
+作用；但本稿保留原著模型命名。
+
+寻找式~\eqref{eq:raffoul-5-7-20} 的不动点
+$(u^*,v^*)$，须满足
+\[
+u^*\bigl[1-e^{r-u^*-c_1v^*}\bigr]=0,\qquad
+v^*\bigl[1-e^{r-c_1u^*-v^*}\bigr]=0.
+\]
+可得边界平衡点
+$(0,0)$、$(0,r)$、$(r,0)$；
+当 $c_1\ne1$ 时，内部平衡点为
+\[
+\boxed{(u^*,v^*)=
+\left(\frac r{1+c_1},\frac r{1+c_1}\right)}.
+\]
+（当 $c_1=1$ 时还可出现一条非孤立的平衡点线段，
+故不能直接称这四个点为\emph{全部}平衡点。）
+
+令
+\[
+f_1(u,v)=ue^{r-u-c_1v},\qquad
+f_2(u,v)=ve^{r-c_1u-v}.
+\]
+其偏导数为
+\[
+\begin{aligned}
+\partial_uf_1&=(1-u)e^{r-u-c_1v},
+&\partial_vf_1&=-c_1ue^{r-u-c_1v},\\
+\partial_uf_2&=-c_1ve^{r-c_1u-v},
+&\partial_vf_2&=(1-v)e^{r-c_1u-v}.
+\end{aligned}
+\]
+在共存平衡点取值后，令
+\[
+s=\frac r{1+c_1},\qquad
+a=d=1-s,\qquad b=c=-c_1s.
+\]
+Jacobian 的迹与行列式为
+\[
+p=a+d=2-2s,\qquad
+q=ad-bc=1-2s+(1-c_1^2)s^2.
+\]
+将其代入条件~\eqref{eq:raffoul-5-7-5}
+与~\eqref{eq:raffoul-5-7-8}，当
+$0<c_1<1$、$0<r<2$ 时
+满足两特征值模长严格小于 1，因此该共存平衡点
+局部渐近稳定。
+原著据此得出“当且仅当 $0<c_1<1$、$0<r<2$”
+这一严格双向表述；按照前述引理5.1的限制，
+这里直接建立的是\textbf{线性化特征值的严格稳定区间}，
+边界点的非线性稳定性另需分析。
+\end{example}
+
+当线性化的特征值位于单位圆边界时，线性化可能无法
+判断非线性系统的稳定性。原书下一例用极坐标把二维非线性系统
+化为一个可精确求解的标量递推。
+
+\begin{example}{原著例 5.19：极坐标下的二次非线性迭代}{raffoul-example-5-19}
+对 $n\in\mathbb Z^+$，考虑
+\begin{equation}
+\begin{cases}
+u(n+1)=2u(n)v(n),\\
+v(n+1)=v(n)^2-u(n)^2.
+\end{cases}
+\tag{5.7.22}\label{eq:raffoul-5-7-22}
+\end{equation}
+$(0,0)$ 是唯一平衡点，Jacobian 在原点为零矩阵，
+因此局部渐近稳定也可从严格线性化定理推出；
+作者仍用极坐标给出精确的\emph{全局径向分区}。
+
+设
+\[
+u(n)=r(n)\cos\theta(n),\quad
+v(n)=r(n)\sin\theta(n),
+\quad r(n)=\sqrt{u(n)^2+v(n)^2}\ge0.
+\]
+那么
+\[
+\begin{aligned}
+u(n+1)&=2r(n)^2\cos\theta(n)\sin\theta(n)
+      =r(n)^2\sin(2\theta(n)),\\
+v(n+1)&=r(n)^2(\sin^2\theta(n)-\cos^2\theta(n))
+      =-r(n)^2\cos(2\theta(n)).
+\end{aligned}
+\]
+故
+\[
+\begin{aligned}
+r(n+1)
+&=\sqrt{r(n)^4\sin^2(2\theta(n))
++r(n)^4\cos^2(2\theta(n))}\\
+&=\boxed{r(n)^2}.
+\end{aligned}
+\]
+角变量由
+$\theta(n+1)=\operatorname{atan2}(-\cos 2\theta(n),\sin2\theta(n))$
+给出（模 $2\pi$ 的正确象限）；若使用原书的
+$\arctan[-\cot(2\theta(n))]$，会有象限信息丢失的问题。
+
+令 $r(0)=r_0$，逐步迭代得到
+\[
+r(1)=r_0^2,\quad r(2)=r_0^{2^2},\quad\cdots,\quad
+\boxed{r(n)=r_0^{2^n}}.
+\]
+因此有三种情况：
+\begin{enumerate}
+\item 当 $0\le r_0<1$，
+$r(n)\to0$；所有单位圆\emph{内部}的轨道趋于原点，
+故原点局部渐近稳定；
+\item 当 $r_0>1$，
+$r(n)\to+\infty$，单位圆\emph{外部}的轨道远离原点；
+\item 当 $r_0=1$，则 $r(n)=1$，
+单位圆上的轨道始终留在单位圆上，
+但角度可能不断变化。
+\end{enumerate}
+
+\emph{译校注：} 原书在第二种情况说“$r_0>1$
+的轨道远离原点，故原点不稳定”，这一推理\textbf{错误}：
+Lyapunov 局部稳定性只关心充分靠近原点的初值，
+外部较远的轨道发散不影响原点的局部稳定性。
+由 $r_{n+1}=r_n^2$ 可直接证明原点
+（局部）渐近稳定：只要取 $0<r_0<\delta<\min(1,\varepsilon)$，
+便有 $r(n)\le r_0<\varepsilon$ 且 $r(n)\to0$。
+原书还把“线性化在此不适用”写为理由，但
+$J(0)=0$ 的谱半径严格小于 1，定理5.7.1其实同样适用。
+\end{example}
+
+本节最后提醒读者：当线性化系统呈中心或具有单位圆上的特征根
+时，线性化方法可能没有决定性结论。
+下一章将介绍 Lyapunov 函数方法，
+研究自治与非自治系统中的稳定性。

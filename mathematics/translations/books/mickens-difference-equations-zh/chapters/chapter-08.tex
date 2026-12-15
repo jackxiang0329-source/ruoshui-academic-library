@@ -1,0 +1,3217 @@
+% 第8章：原节顺序合并，保留原公式标签。
+
+% ===== BEGIN chapters/08-separation-of-variables.tex =====
+% 原书印页 371–376，上传 PDF 第 395–400 页，至 §8.3 之前。
+\chapter{进阶专题}
+
+\section{引言}
+
+本章讨论比前几章更深入的专题，其中包括 Lambert $W$ 函数。它补充了多项式、指数函数、三角函数等常用函数，广泛用于自然科学和工程。
+
+本章通过若干实例，说明如何把初等差分方程中的观念与技巧推广到更复杂的数学结构。与序言所述的体例一致，一些专题以模型的构造、主要性质和应用为重点，详细证明可参看相应文献。
+
+\section{广义分离变量法}
+
+分离变量法有时能给出偏差分方程的特解乃至通解。也有些方程不能直接分离，§§5.3.3、5.3.7 已给出实例。考虑方程
+\begin{equation}\label{m:8.1.eq}
+ \psi(E_1,E_2,k,\ell)z(k,\ell)=0,
+\end{equation}
+其中 $\psi$ 是移位算子 $E_1,E_2$ 的多项式，并且
+\begin{equation}\label{m:8.2.eq}
+ E_1z(k,\ell)=z(k+1,\ell),\qquad E_2z(k,\ell)=z(k,\ell+1).
+\end{equation}
+设
+\begin{equation}\label{m:8.3.eq}
+ z(k,\ell)=C_kD_\ell.
+\end{equation}
+如果代入 \eqref{m:8.1.eq} 后得到
+\begin{equation}\label{m:8.4.eq}
+ \frac{f_1(E_1,k)C_k}{f_2(E_1,k)C_k}=\frac{g_1(E_2,\ell)D_\ell}{g_2(E_2,\ell)D_\ell},
+\end{equation}
+两边分别只依赖 $k$ 和 $\ell$，故在商有定义处，它们同为一个常数 $\alpha$。于是
+\begin{subequations}\label{m:8.5.eq}
+\begin{equation}\label{m:8.5a.eq}
+ f_1(E_1,k)C_k=\alpha f_2(E_1,k)C_k,
+\end{equation}
+\begin{equation}\label{m:8.5b.eq}
+ g_1(E_2,\ell)D_\ell=\alpha g_2(E_2,\ell)D_\ell.
+\end{equation}
+\end{subequations}
+分别求出 $C_k(\alpha),D_\ell(\alpha)$，便得到一个分离解：
+\begin{equation}\label{m:8.6.eq}
+ z(k,\ell,\alpha)=C_k(\alpha)D_\ell(\alpha).
+\end{equation}
+若 \eqref{m:8.1.eq} 为线性方程，可以叠加这些特解：
+\begin{equation}\label{m:8.7.eq}
+ z(k,\ell)=\sum_\alpha A(\alpha)z(k,\ell,\alpha)+\int_{-\infty}^{\infty}B(\alpha)z(k,\ell,\alpha)\,\mathrm d\alpha.
+\end{equation}
+第一项针对离散的参数值，第二项针对连续参数。应选取适当的权函数，使求和或积分收敛并可逐项应用相关算子。要说明叠加给出通解，还需检查所得解族是否完备。
+
+例如 §5.3.3 的方程
+\begin{equation}\label{m:8.8.eq}
+ z(k,\ell)=p z(k+1,\ell-1)+q z(k-1,\ell+1),\qquad p+q=1,
+\end{equation}
+代入 $z(k,\ell)=C_kD_\ell$ 并除以 $C_{k-1}D_{\ell-1}$，给出
+\begin{equation}\label{m:8.9.eq}
+ \frac{C_k}{C_{k-1}}\frac{D_\ell}{D_{\ell-1}}=p\frac{C_{k+1}}{C_{k-1}}+q\frac{D_{\ell+1}}{D_{\ell-1}}.
+\end{equation}
+它不具有 \eqref{m:8.4.eq} 的可分离形式。van Horssen（2002）提出过一种处理方法，以下用另一种构造来讨论 §§5.3.3、5.3.7 的两个例子，这两个方程在该文中也有求解。
+
+\subsection{例 A}
+
+对 \eqref{m:8.8.eq}，设 $p,q>0$。在式 \eqref{m:8.9.eq} 中先固定一组几何型因子。令
+\begin{equation}\label{m:8.10.eq}
+ \frac{D_\ell}{D_{\ell-1}}=\alpha,\qquad \alpha\ne0,
+\end{equation}
+则
+\begin{equation}\label{m:8.11.eq}
+ D_\ell=A\alpha^\ell
+\end{equation}
+且
+\begin{equation}\label{m:8.12.eq}
+ \frac{D_{\ell+1}}{D_{\ell-1}}=\alpha^2.
+\end{equation}
+代入得常系数的二阶差分方程
+\begin{equation}\label{m:8.13.eq}
+ pC_{k+1}-\alpha C_k+q\alpha^2 C_{k-1}=0.
+\end{equation}
+在两根互异时，可取基本解
+\begin{equation}\label{m:8.14.eq}
+ C_k^{(i)}=r_i^k,\qquad i=1,2,
+\end{equation}
+其中 $r_1,r_2$ 是
+\begin{equation}\label{m:8.15.eq}
+ pr^2-\alpha r+q\alpha^2=0
+\end{equation}
+的根：
+\begin{equation}\label{m:8.16.eq}
+ r_1=\frac{\alpha q}{p},\qquad r_2=\alpha.
+\end{equation}
+因此在 $p\ne q$ 时
+\begin{equation}\label{m:8.17.eq}
+ C_k=A_1(\alpha)\alpha^k+A_2(\alpha)\left(\frac{\alpha q}{p}\right)^k,
+\end{equation}
+所以
+\begin{equation}\label{m:8.18.eq}
+ z(k,\ell,\alpha)=B_1(\alpha)\alpha^{k+\ell}+B_2(\alpha)\left(\frac qp\right)^k\alpha^{k+\ell}.
+\end{equation}
+形式上对 $\alpha$ 叠加，就得到
+\begin{equation}\label{m:8.19.eq}
+ z(k,\ell)=g(k+\ell)+\left(\frac qp\right)^kh(k+\ell),
+\end{equation}
+同式 (5.95) 一致。也可直接固定 $m=k+\ell$ 验证完备性：在每条 $m$ 不变的格点线上，方程是关于 $k$ 的二阶常系数递推，特征根为 $1,q/p$，两个初始常数可随 $m$ 变化。若 $p=q=1/2$，出现二重根 1，通式改为 $g(k+\ell)+kh(k+\ell)$。
+
+也可以先在 \eqref{m:8.9.eq} 中设
+\begin{equation}\label{m:8.20.eq}
+ \frac{C_k}{C_{k-1}}=\beta,\qquad C_k=A\beta^k,\qquad\beta\ne0.
+\end{equation}
+代入后得
+\begin{equation}\label{m:8.21.eq}
+ qD_{\ell+1}-\beta D_\ell+p\beta^2D_{\ell-1}=0,
+\end{equation}
+对应的特征方程为
+\begin{equation}\label{m:8.22.eq}
+ qr^2-\beta r+p\beta^2=0,
+\end{equation}
+两根是
+\begin{equation}\label{m:8.23.eq}
+ r_1=\beta,\qquad r_2=\frac{p\beta}{q}.
+\end{equation}
+当 $p\ne q$ 时，
+\begin{equation}\label{m:8.24.eq}
+ D_\ell=A_3(\beta)\beta^\ell+A_4(\beta)\left(\frac pq\right)^\ell\beta^\ell.
+\end{equation}
+乘上 $C_k$ 得
+\begin{equation}\label{m:8.25.eq}
+ z(k,\ell,\beta)=\bar A_3(\beta)\beta^{k+\ell}+\bar A_4(\beta)\left(\frac pq\right)^\ell\beta^{k+\ell}.
+\end{equation}
+对 $\beta$ 叠加便有
+\begin{equation}\label{m:8.26.eq}
+ z(k,\ell)=g_1(k+\ell)+\left(\frac pq\right)^\ell h_1(k+\ell).
+\end{equation}
+要比较 \eqref{m:8.19.eq} 与 \eqref{m:8.26.eq}，记
+\begin{equation}\label{m:8.27.eq}
+ m=k+\ell.
+\end{equation}
+于是
+\begin{equation}\label{m:8.28.eq}
+ \left(\frac qp\right)^k=\left(\frac qp\right)^{m-\ell}=\left(\frac qp\right)^m\left(\frac pq\right)^\ell,
+\end{equation}
+因此
+\begin{equation}\label{m:8.29.eq}
+ \left(\frac qp\right)^kh(k+\ell)=\left(\frac pq\right)^\ell h_1(k+\ell),\qquad h_1(m)=\left(\frac qp\right)^m h(m).
+\end{equation}
+这两个通式给出相同的解族。\textit{译注。}式 \eqref{m:8.18.eq} 的第二项中，$\alpha$ 的指数由 $C_kD_\ell$ 确定为 $k+\ell$。
+
+\subsection{例 B}
+
+在式 (5.119) 中设 $z(k,\ell)=C_kD_\ell$，得到
+\begin{equation}\label{m:8.30.eq}
+ C_{k+3}D_\ell-3C_{k+2}D_{\ell+1}+3C_{k+1}D_{\ell+2}-C_kD_{\ell+3}=0.
+\end{equation}
+在 $C_kD_\ell\ne0$ 处，两边除以 $C_kD_\ell$，得
+\begin{equation}\label{m:8.31.eq}
+ \frac{C_{k+3}}{C_k}-3\frac{C_{k+2}}{C_k}\frac{D_{\ell+1}}{D_\ell}+3\frac{C_{k+1}}{C_k}\frac{D_{\ell+2}}{D_\ell}-\frac{D_{\ell+3}}{D_\ell}=0.
+\end{equation}
+两种做法都可考虑：
+\begin{equation}\label{m:8.32.eq}
+ \frac{C_{k+1}}{C_k}=\alpha\quad\text{或}\quad\frac{D_{\ell+1}}{D_\ell}=\alpha.
+\end{equation}
+取第二式，$\alpha\ne0$，则
+\begin{equation}\label{m:8.33.eq}
+ D_\ell=A(\alpha)\alpha^\ell.
+\end{equation}
+代入得
+\begin{equation}\label{m:8.34.eq}
+ \frac{C_{k+3}}{C_k}-3\alpha\frac{C_{k+2}}{C_k}+3\alpha^2\frac{C_{k+1}}{C_k}-\alpha^3=0,
+\end{equation}
+即
+\begin{equation}\label{m:8.35.eq}
+ C_{k+3}-3\alpha C_{k+2}+3\alpha^2C_{k+1}-\alpha^3C_k=0.
+\end{equation}
+特征方程是
+\begin{equation}\label{m:8.36.eq}
+ r^3-3\alpha r^2+3\alpha^2r-\alpha^3=(r-\alpha)^3=0.
+\end{equation}
+故
+\begin{equation}\label{m:8.37.eq}
+ C_k(\alpha)=A_1(\alpha)\alpha^k+A_2(\alpha)k\alpha^k+A_3(\alpha)k^2\alpha^k.
+\end{equation}
+于是
+\begin{equation}\label{m:8.38.eq}
+ z(k,\ell,\alpha)=\bigl[\bar A_1(\alpha)+k\bar A_2(\alpha)+k^2\bar A_3(\alpha)\bigr]\alpha^{k+\ell}.
+\end{equation}
+叠加后得到式 (5.119) 的解族
+\begin{equation}\label{m:8.39.eq}
+ z(k,\ell)=f(k+\ell)+kg(k+\ell)+k^2h(k+\ell),
+\end{equation}
+其中 $f,g,h$ 是关于 $k+\ell$ 的任意函数。直接看原方程，在每条 $k+\ell$ 固定的格点线上，关于 $k$ 的三阶差分为零，因此这三个函数正好给出该格点线上的三个独立参数。
+
+\subsection{带混合偏导项的波动方程}
+
+广义分离变量法也适用于偏微分方程。以
+\begin{equation}\label{m:8.40.eq}
+ w_{tt}+2\gamma w_{xt}+(\gamma^2-1)w_{xx}=0
+\end{equation}
+为例，其中 $w=w(x,t)$，下标表示相应的偏导数。设
+\begin{equation}\label{m:8.41.eq}
+ w(x,t)=X(x)T(t).
+\end{equation}
+代入再除以 $X(x)T(t)$，得到
+\begin{equation}\label{m:8.42.eq}
+ \frac{T''}{T}+2\gamma\frac{X'}{X}\frac{T'}{T}+(\gamma^2-1)\frac{X''}{X}=0.
+\end{equation}
+撇号表示对相应的变量求导。取常数 $a$，令
+\begin{equation}\label{m:8.43.eq}
+ \frac{T'}{T}=-a^2.
+\end{equation}
+于是
+\begin{equation}\label{m:8.44.eq}
+ T(t,a^2)=A(a^2)\exp(-a^2t).
+\end{equation}
+代回 \eqref{m:8.42.eq}，得
+\begin{equation}\label{m:8.45.eq}
+ (1-\gamma^2)X''+2a^2\gamma X'-a^4X=0.
+\end{equation}
+其特征方程为
+\begin{equation}\label{m:8.46.eq}
+ (1-\gamma^2)r^2+2a^2\gamma r-a^4=0.
+\end{equation}
+当 $\gamma\ne\pm1$ 且 $a\ne0$ 时，两根是
+\begin{equation}\label{m:8.47.eq}
+ r_1=\frac{a^2}{1+\gamma},\qquad r_2=-\frac{a^2}{1-\gamma}.
+\end{equation}
+由此
+\begin{equation}\label{m:8.48.eq}
+ X(x,a^2)=B_1(a^2)\exp\left(\frac{a^2x}{1+\gamma}\right)+B_2(a^2)\exp\left(-\frac{a^2x}{1-\gamma}\right).
+\end{equation}
+与 \eqref{m:8.44.eq} 相乘，并吸收整体常数，得到分离解
+\begin{equation}\label{m:8.49.eq}
+ \begin{aligned}w(x,t,a^2)={}&A_1(a^2)\exp\left[\frac{a^2}{1+\gamma}x-a^2t\right]\\ &+A_2(a^2)\exp\left[-\frac{a^2}{1-\gamma}x-a^2t\right].\end{aligned}
+\end{equation}
+这两个分量分别只依赖 $x-(1+\gamma)t$ 与 $x+(1-\gamma)t$。因此叠加后得到形如
+\begin{equation}\label{m:8.50.eq}
+ w(x,t)=f\bigl(x-(1+\gamma)t\bigr)+g\bigl(x+(1-\gamma)t\bigr)
+\end{equation}
+的解。对一般二阶可微解，也可将原算子分解为 $[\partial_t+(\gamma+1)\partial_x][\partial_t+(\gamma-1)\partial_x]$。这两个特征坐标独立，换元后混合偏导为零，从而 \eqref{m:8.50.eq} 给出通解，并包含 $\gamma=\pm1$ 的情形。
+\textit{译注。}式 \eqref{m:8.46.eq} 中的线性项保留 \eqref{m:8.45.eq} 中的 $\gamma$，两个分离解的时间因子都为 $\exp(-a^2t)$。
+% ===== END chapters/08-separation-of-variables.tex =====
+
+% ===== BEGIN chapters/08-cauchy-euler.tex =====
+% 原书印页 377–381，上传 PDF 第 401–405 页，至 §8.4 之前。
+\section{Cauchy–Euler 方程}
+
+一类重要的二阶微分方程是 Cauchy–Euler 方程
+\begin{equation}\label{m:8.51.eq}
+ a_0 x^2\frac{\mathrm d^2y}{\mathrm dx^2}+a_1x\frac{\mathrm dy}{\mathrm dx}+a_2y=0,
+\end{equation}
+其中 $a_0,a_1,a_2$ 为常数，$a_0\ne0$。在 $x>0$ 上，设
+\begin{equation}\label{m:8.52.eq}
+ y(x)=x^r.
+\end{equation}
+代入 \eqref{m:8.51.eq}，除以 $x^r$，得到指标方程
+\begin{equation}\label{m:8.53.eq}
+ a_0r(r-1)+a_1r+a_2=0.
+\end{equation}
+它的两个根为
+\begin{equation}\label{m:8.54.eq}
+ r_{1,2}=\frac{(a_0-a_1)\pm\sqrt{(a_0-a_1)^2-4a_0a_2}}{2a_0}.
+\end{equation}
+当 $r_1\ne r_2$ 时，通解为
+\begin{equation}\label{m:8.55.eq}
+ y(x)=C_1x^{r_1}+C_2x^{r_2}.
+\end{equation}
+实根给出幂函数；若根为共轭复根，则实解的振荡相位与 $\log x$ 成正比。若两根重合为 $r$，第二个基本解是 $x^r\log x$。
+
+方程 \eqref{m:8.51.eq} 的一种离散模型为
+\begin{equation}\label{m:8.56.eq}
+ k(k+1)\Delta^2y_k+ak\Delta y_k+by_k=0,
+\end{equation}
+其中连续量与离散量的对应为
+\begin{subequations}\label{m:8.57.eq}
+\begin{equation}\label{m:8.57a.eq}
+ \frac{\mathrm dy}{\mathrm dx}\longmapsto\frac{\Delta y_k}{\Delta x},
+ \qquad \frac{\mathrm d^2y}{\mathrm dx^2}\longmapsto\frac{\Delta^2y_k}{(\Delta x)^2},
+\end{equation}
+\begin{equation}\label{m:8.57b.eq}
+ x\longmapsto k,\qquad x^2\longmapsto k(k+1),
+\end{equation}
+\end{subequations}
+并取 $\Delta x=1$。$x$ 和 $x^2$ 的替代量与 §1.7 的阶乘多项式有关。沿用 Kelley 和 Peterson（2000）的术语，以 $k^{\underline r}$ 表示降阶乘幂：
+\begin{subequations}\label{m:8.58.eq}
+\begin{equation}\label{m:8.58a.eq}
+ k^{\underline r}=k(k-1)\cdots(k-r+1),\qquad r=1,2,\ldots,
+\end{equation}
+\begin{equation}\label{m:8.58b.eq}
+ k^{\underline 0}=1,
+\end{equation}
+\begin{equation}\label{m:8.58c.eq}
+ k^{\underline r}=\frac1{(k+1)(k+2)\cdots(k-r)},\qquad r=-1,-2,\ldots,
+\end{equation}
+\begin{equation}\label{m:8.58d.eq}
+ k^{\underline r}=\frac{\Gamma(k+1)}{\Gamma(k-r+1)}.
+\end{equation}
+\end{subequations}
+最后一式给出非整数阶的定义，在各式有意义时也包含前三种情形。
+
+在 \eqref{m:8.56.eq} 中试取
+\begin{equation}\label{m:8.59.eq}
+ y_k=(k+r-1)^{\underline r}=\frac{\Gamma(k+r)}{\Gamma(k)}.
+\end{equation}
+由降阶乘幂的定义，
+\begin{equation}\label{m:8.60.eq}
+ \Delta k^{\underline r}=r k^{\underline{r-1}},\qquad\Delta^2 k^{\underline r}=r(r-1) k^{\underline{r-2}}.
+\end{equation}
+代入 \eqref{m:8.56.eq}，得
+\begin{equation}\label{m:8.61.eq}
+ \begin{aligned}k(k+1)r(r-1)(k+r-1)^{\underline{r-2}}&+akr(k+r-1)^{\underline{r-1}}\\&+b(k+r-1)^{\underline r}=0.\end{aligned}
+\end{equation}
+利用 Gamma 函数的递推关系，
+\begin{subequations}\label{m:8.62.eq}
+\begin{equation}\label{m:8.62a.eq}
+ k(k+r-1)^{\underline{r-1}}=(k+r-1)^{\underline r},
+\end{equation}
+\begin{equation}\label{m:8.62b.eq}
+ k(k+1)(k+r-1)^{\underline{r-2}}=(k+r-1)^{\underline r}.
+\end{equation}
+\end{subequations}
+在共同因子非零处约去它，便得到离散模型的指标方程
+\begin{equation}\label{m:8.63.eq}
+ r^2+(a-1)r+b=0.
+\end{equation}
+两根为
+\begin{equation}\label{m:8.64.eq}
+ r_{1,2}=\frac{1-a\pm\sqrt{(1-a)^2-4b}}2.
+\end{equation}
+若两根不同，则在避开极点且 $k$ 为正的尾部，通解为
+\begin{equation}\label{m:8.65.eq}
+ y_k=A(k+r_1-1)^{\underline{r_1}}+B(k+r_2-1)^{\underline{r_2}},
+\end{equation}
+也就是
+\begin{equation}\label{m:8.66.eq}
+ y_k=A\frac{\Gamma(k+r_1)}{\Gamma(k)}+B\frac{\Gamma(k+r_2)}{\Gamma(k)}.
+\end{equation}
+两解的相邻项之比分别为 $(k+r_1)/k$ 和 $(k+r_2)/k$，所以它们线性无关。若指标方程有二重根 $r$，可以对试解 \eqref{m:8.59.eq} 关于 $r$ 求导，得到第二个基本解 $\Gamma'(k+r)/\Gamma(k)$。这是因为递推算子作用到试解上等于指标多项式乘该试解，在二重根处，指标多项式及其一阶导数均为零。
+
+\subsection{例 A}
+
+Black–Scholes 方程可用于刻画某些金融市场交易，其数学形式是线性反应–平流–扩散方程：
+\begin{equation}\label{m:8.67.eq}
+ \frac{\partial u}{\partial t}=Dx^2\frac{\partial^2u}{\partial x^2}+Rx\frac{\partial u}{\partial x}-Ru.
+\end{equation}
+在简单情形下取 $D>0$、$R\ge0$ 为常数。设 $u$ 与时间无关，记为 $y$，则
+\begin{equation}\label{m:8.68.eq}
+ x^2\frac{\mathrm d^2y}{\mathrm dx^2}+\bar R x\frac{\mathrm dy}{\mathrm dx}-\bar R y=0,
+\end{equation}
+其中
+\begin{equation}\label{m:8.69.eq}
+ \bar R=\frac RD.
+\end{equation}
+相应的离散模型是
+\begin{equation}\label{m:8.70.eq}
+ k(k+1)\Delta^2y_k+\bar R k\Delta y_k-\bar R y_k=0.
+\end{equation}
+与 \eqref{m:8.56.eq} 比较可知
+\begin{equation}\label{m:8.71.eq}
+ a=\bar R,\qquad b=-\bar R,
+\end{equation}
+所以指标根为
+\begin{equation}\label{m:8.72.eq}
+ r_1=1,\qquad r_2=-\bar R.
+\end{equation}
+通解为
+\begin{equation}\label{m:8.73.eq}
+ y_k=A(k+r_1-1)^{\underline{r_1}}+B(k+r_2-1)^{\underline{r_2}}.
+\end{equation}
+其中
+\begin{equation}\label{m:8.74.eq}
+ (k+r_1-1)^{\underline{r_1}}=k,
+\end{equation}
+而
+\begin{equation}\label{m:8.75.eq}
+ (k+r_2-1)^{\underline{r_2}}=\frac{\Gamma(k-\bar R)}{\Gamma(k)}.
+\end{equation}
+因此在 $k$ 充分大时，离散的稳态 Black–Scholes 方程的通解为
+\begin{equation}\label{m:8.76.eq}
+ y_k=Ak+B\frac{\Gamma(k-R/D)}{(k-1)!}.
+\end{equation}
+\textit{译注。}原书 \eqref{m:8.75.eq}、\eqref{m:8.76.eq} 中 Gamma 函数自变量的符号与 $r_2=-R/D$ 不一致，这里按 \eqref{m:8.59.eq} 订正。
+
+\subsection{例 B}
+
+考察 Cauchy–Euler 微分方程
+\begin{equation}\label{m:8.77.eq}
+ x^2\frac{\mathrm d^2y}{\mathrm dx^2}+y=0.
+\end{equation}
+其指标方程为
+\begin{equation}\label{m:8.78.eq}
+ r(r-1)+1=r^2-r+1=0,
+\end{equation}
+两根为
+\begin{equation}\label{m:8.79.eq}
+ r_1=\overline{r_2}=\tfrac12+\tfrac{\sqrt3}{2}\mathrm i.
+\end{equation}
+当 $x>0$ 时，
+\begin{equation}\label{m:8.80.eq}
+ x^{r_1}=x^{1/2}\exp\left(\mathrm i\tfrac{\sqrt3}{2}\log x\right),
+\end{equation}
+因此实通解为
+\begin{equation}\label{m:8.81.eq}
+ y(x)=x^{1/2}\left[A\cos\left(\tfrac{\sqrt3}{2}\log x\right)+B\sin\left(\tfrac{\sqrt3}{2}\log x\right)\right].
+\end{equation}
+它的非零振荡解具有随 $x$ 增大的包络。
+
+离散模型是
+\begin{equation}\label{m:8.82.eq}
+ k(k+1)\Delta^2y_k+y_k=0,
+\end{equation}
+指标方程仍为 \eqref{m:8.78.eq}。令 $r=r_1$，实通解可写作
+\begin{equation}\label{m:8.83.eq}
+ y_k=C\frac{\Gamma(k+r)}{\Gamma(k)}+\overline C\frac{\Gamma(k+\overline r)}{\Gamma(k)},
+\end{equation}
+其中 $C$ 是复常数。Gamma 函数满足 $\Gamma(\overline z)=\overline{\Gamma(z)}$，该关系在 $\operatorname{Re}z>0$ 时可由积分表示直接看出：
+\begin{equation}\label{m:8.84.eq}
+ \Gamma(z)=\int_0^\infty\mathrm e^{-t}t^{z-1}\,\mathrm dt.
+\end{equation}
+连续与离散变量按
+\begin{equation}\label{m:8.85.eq}
+ x\longmapsto x_k=k\Delta x,\qquad\Delta x=1
+\end{equation}
+相比较。先将 \eqref{m:8.83.eq} 改写为
+\begin{equation}\label{m:8.86.eq}
+ y_k=2\operatorname{Re}\left(C\frac{\Gamma(k+r)}{\Gamma(k)}\right).
+\end{equation}
+令 $C=|C|\mathrm e^{\mathrm i\theta}$。当 $k\to\infty$，有
+\begin{equation}\label{m:8.87.eq}
+ \frac{\Gamma(k+r)}{\Gamma(k)}=k^r[1+O(k^{-1})],
+\end{equation}
+因此
+\begin{equation}\label{m:8.88.eq}
+ y_k=2\operatorname{Re}\bigl(|C|\mathrm e^{\mathrm i\theta} k^{a+\mathrm ib}\bigr)+O(k^{a-1}),
+\end{equation}
+其中
+\begin{equation}\label{m:8.89.eq}
+ a+\mathrm ib=r=\tfrac12+\tfrac{\sqrt3}{2}\mathrm i.
+\end{equation}
+取实部并把相位吸收到实常数 $A,B$ 中，得到
+\begin{equation}\label{m:8.90.eq}
+ y_k=k^{1/2}\left[A\cos\left(\tfrac{\sqrt3}{2}\log k\right)+B\sin\left(\tfrac{\sqrt3}{2}\log k\right)\right]+O(k^{-1/2}).
+\end{equation}
+所以 \eqref{m:8.81.eq} 与离散解 \eqref{m:8.83.eq} 具有相同的首阶振荡项。这里用绝对误差表述，以包括振荡项取零的情形。
+% ===== END chapters/08-cauchy-euler.tex =====
+
+% ===== BEGIN chapters/08-gamma-beta.tex =====
+% 原书印页 381–391，上传 PDF 第 405–415 页，至 §8.5 之前。
+\section{Gamma 函数与 Beta 函数}
+
+Gamma 函数在应用数学中出现得十分广泛。本节介绍这类高等超越函数在差分方程中常用的一些初等性质。
+
+\subsection{Gamma 函数}
+
+先定义
+\begin{equation}\label{m:8.91.eq}
+ f(a)=\int_0^\infty\mathrm e^{-at}\,\mathrm dt,\qquad\operatorname{Re}a>0.
+\end{equation}
+直接积分得
+\begin{equation}\label{m:8.92.eq}
+ f(a)=\frac1a.
+\end{equation}
+在积分号下对 $a$ 求 $n$ 阶导数，得到
+\begin{equation}\label{m:8.93.eq}
+ \frac{(-1)^nn!}{a^{n+1}}=(-1)^n\int_0^\infty t^n\mathrm e^{-at}\,\mathrm dt.
+\end{equation}
+令 $a=1$，则
+\begin{equation}\label{m:8.94.eq}
+ n!=\int_0^\infty t^n\mathrm e^{-t}\,\mathrm dt,\qquad n=0,1,2,\ldots .
+\end{equation}
+这给出了阶乘的积分表示。将幂指数推广到复数，得 Gamma 函数
+\begin{equation}\label{m:8.95.eq}
+ \Gamma(z)=\int_0^\infty t^{z-1}\mathrm e^{-t}\,\mathrm dt,\qquad\operatorname{Re}z>0,
+\end{equation}
+其中 $t^{z-1}=\exp((z-1)\log t)$。对正整数 $n$，
+\begin{equation}\label{m:8.96.eq}
+ \Gamma(n)=(n-1)!.
+\end{equation}
+于是
+\begin{equation}\label{m:8.97.eq}
+ \Gamma(n+1)=n!=n(n-1)!,
+\end{equation}
+即
+\begin{equation}\label{m:8.98.eq}
+ \Gamma(n+1)=n\Gamma(n).
+\end{equation}
+同样，对 $\operatorname{Re}z>0$ 分部积分得
+\begin{equation}\label{m:8.99.eq}
+ \Gamma(z+1)=\int_0^\infty t^z\mathrm e^{-t}\,\mathrm dt=\bigl[-t^z\mathrm e^{-t}\bigr]_0^\infty+z\int_0^\infty t^{z-1}\mathrm e^{-t}\,\mathrm dt.
+\end{equation}
+边界项为零，因此
+\begin{equation}\label{m:8.100.eq}
+ \Gamma(z+1)=z\Gamma(z).
+\end{equation}
+对任意正整数 $n$，反复应用这一递推得到
+\begin{equation}\label{m:8.101.eq}
+ \Gamma(z+n)=(z+n-1)(z+n-2)\cdots(z+1)z\Gamma(z),
+\end{equation}
+或者
+\begin{equation}\label{m:8.102.eq}
+ \Gamma(z)=\frac{\Gamma(z+n)}{z(z+1)\cdots(z+n-1)}.
+\end{equation}
+只要 $\operatorname{Re}z>-n$ 且分母非零，右边便可写成
+\begin{equation}\label{m:8.103.eq}
+ \Gamma(z)=\frac{1}{z(z+1)\cdots(z+n-1)}\int_0^\infty t^{z+n-1}\mathrm e^{-t}\,\mathrm dt.
+\end{equation}
+这把原来的积分定义亚纯延拓到更大的半平面。让 $n$ 逐渐增大，可延拓到整个复平面，并在 $0,-1,-2,\ldots$ 有单极点。各极点附近可取 $n$ 使分子为正整数处的非零 Gamma 值。
+
+设 $z=x+\mathrm i y$，$x>0$，由积分表示有
+\begin{equation}\label{m:8.104.eq}
+ \Gamma(x+\mathrm i y)=\int_0^\infty t^{x-1+\mathrm i y}\mathrm e^{-t}\,\mathrm dt.
+\end{equation}
+注意
+\begin{equation}\label{m:8.105.eq}
+ t^{\mathrm i y}=\mathrm e^{\mathrm i y\log t},\qquad |t^{\mathrm i y}|=1.
+\end{equation}
+利用三角不等式得
+\begin{equation}\label{m:8.106.eq}
+ |\Gamma(z)|\le\Gamma(x),\qquad x=\operatorname{Re}z>0.
+\end{equation}
+对积分取共轭则得
+\begin{equation}\label{m:8.107.eq}
+ \Gamma(\overline z)=\overline{\Gamma(z)}.
+\end{equation}
+共轭关系在延拓后的非极点处仍成立。
+
+\subsection{另一种 Gamma 函数积分表示}
+
+在 \eqref{m:8.95.eq} 中令 $u=\mathrm e^{-t}$，则
+\begin{equation}\label{m:8.108.eq}
+ t=0\longmapsto u=1,\qquad t\to\infty\longmapsto u\to0,\qquad\mathrm dt=-\frac{\mathrm du}{u}.
+\end{equation}
+故
+\begin{equation}\label{m:8.109.eq}
+ \Gamma(z)=\int_1^0[-\log u]^{z-1}u\left(-\frac{\mathrm du}u\right),
+\end{equation}
+即
+\begin{equation}\label{m:8.110.eq}
+ \Gamma(z)=\int_0^1\left(\log\frac1u\right)^{z-1}\,\mathrm du,\qquad \operatorname{Re}z>0.
+\end{equation}
+
+\subsection{Gamma 函数的乘积表示}
+
+考察一阶线性差分方程
+\begin{equation}\label{m:8.111.eq}
+ y(z+1)=zy(z).
+\end{equation}
+这就是 Gamma 函数满足的递推式。先在正实轴上讨论正值的解，取对数：
+\begin{equation}\label{m:8.112.eq}
+ \log y(z+1)=\log z+\log y(z).
+\end{equation}
+求导得
+\begin{equation}\label{m:8.113.eq}
+ \frac{y'(z+1)}{y(z+1)}-\frac{y'(z)}{y(z)}=\frac1z.
+\end{equation}
+令
+\begin{equation}\label{m:8.114.eq}
+ w(z)=\frac{y'(z)}{y(z)},
+\end{equation}
+则
+\begin{equation}\label{m:8.115.eq}
+ w(z+1)-w(z)=\frac1z.
+\end{equation}
+对 $z>0$，可把右端写成望远镜级数：
+\begin{equation}\label{m:8.116.eq}
+ \frac1z=\sum_{n=0}^\infty\left(\frac1{z+n}-\frac1{z+n+1}\right).
+\end{equation}
+令
+\begin{equation}\label{m:8.117.eq}
+ f(z)=\sum_{n=0}^\infty\frac{z-1}{(n+1)(z+n)}.
+\end{equation}
+每项等于 $1/(n+1)-1/(z+n)$。由 \eqref{m:8.116.eq}，
+\begin{equation}\label{m:8.118.eq}
+ w(z+1)-w(z)=f(z+1)-f(z).
+\end{equation}
+所以可取
+\begin{equation}\label{m:8.119.eq}
+ w(z)=c+(z-1)\sum_{n=0}^\infty\frac1{(n+1)(z+n)}.
+\end{equation}
+这里选择了常数型的齐次项；单凭差分方程还允许任意一步周期项。写成
+\begin{equation}\label{m:8.120.eq}
+ w(z)=\frac{\mathrm d}{\mathrm dz}\log y(z).
+\end{equation}
+从 1 积分到 $z+1$，利用级数在正实轴紧区间的一致收敛，得到
+\begin{equation}\label{m:8.121.eq}
+ \log y(z+1)-\log y(1)=cz-\sum_{n=0}^\infty\left[\log\left(1+\frac{z}{n+1}\right)-\frac{z}{n+1}\right].
+\end{equation}
+取 $y(1)=1$，则
+\begin{equation}\label{m:8.122.eq}
+ \log y(z+1)=\log\left(\frac{\mathrm e^{cz}}{\displaystyle\prod_{n=1}^\infty(1+z/n)\mathrm e^{-z/n}}\right),
+\end{equation}
+因此
+\begin{equation}\label{m:8.123.eq}
+ y(z+1)=\frac{\mathrm e^{cz}}{\displaystyle\prod_{n=1}^\infty(1+z/n)\mathrm e^{-z/n}}.
+\end{equation}
+要使 $y(2)=y(1)=1$，需取
+\begin{equation}\label{m:8.124.eq}
+ c=\lim_{N\to\infty}\left[\log(N+1)-\sum_{n=1}^N\frac1n\right]=-0.5772156649\ldots .
+\end{equation}
+$\gamma=-c$ 是 Euler–Mascheroni 常数。下面将用 Euler 乘积把 \eqref{m:8.123.eq} 与积分定义联系起来。
+
+\subsection{Euler 的 Gamma 函数定义}
+
+Euler 的乘积表示从
+\begin{equation}\label{m:8.125.eq}
+ u(z)=\frac1z\prod_{n=1}^\infty\frac{(1+1/n)^z}{1+z/n}
+\end{equation}
+出发。令 $u_N$ 为截断在 $N$ 的乘积，则直接合并因子得到
+\[
+ u_N(z)=\frac{N!(N+1)^z}{z(z+1)\cdots(z+N)},
+ \qquad u_N(z+1)=\frac{z(N+1)}{z+N+1}\,u_N(z).
+\]
+每个乘积因子在 $n\to\infty$ 时为 $1+O(n^{-2})$，故在 $\operatorname{Re}z>0$ 取极限可得
+\begin{equation}\label{m:8.126.eq}
+ u(z+1)=zu(z).
+\end{equation}
+而从 \eqref{m:8.125.eq} 直接得
+\begin{equation}\label{m:8.127.eq}
+ u(1)=1.
+\end{equation}
+递推与归一化不足以单独确定 Gamma 函数。为验证它就是积分定义的函数，在 $\operatorname{Re}z>0$ 上对
+\[
+ \int_0^{N+1} t^{z-1}\left(1-\frac{t}{N+1}\right)^N\,\mathrm dt
+\]
+换元并反复分部积分，可得其值恰为 $u_N(z)$。把被积函数在 $t>N+1$ 处延为零，得到的函数逐点趋于 $t^{z-1}\mathrm e^{-t}$，且当 $N\ge1$ 时其模不超过 $t^{\operatorname{Re}z-1}\mathrm e^{-t/2}$。由控制收敛定理，$u(z)=\Gamma(z)$。结合 \eqref{m:8.124.eq}，也得到 \eqref{m:8.123.eq} 中 $y(z+1)=\Gamma(z+1)$。
+
+\subsection{Gamma 函数的反射公式}
+
+把 \eqref{m:8.125.eq} 分别用于 $z$ 和 $1-z$。先取 $0<\operatorname{Re}z<1$。两个乘积相乘后，第 $n$ 对因子可化为 $[(1+z/n)(1-z/(n+1))]^{-1}$。合并有限截断的因子再取极限，
+\begin{equation}\label{m:8.128.eq}
+ \begin{aligned}\Gamma(z)\Gamma(1-z)&=\frac1{z(1-z)}\prod_{n=1}^\infty\frac1{(1+z/n)(1-z/(n+1))}\\&=\frac1{\displaystyle z\prod_{n=1}^\infty(1-z^2/n^2)}.\end{aligned}
+\end{equation}
+正弦函数具有乘积表示
+\begin{equation}\label{m:8.129.eq}
+ \sin z=z\prod_{n=1}^\infty\left(1-\frac{z^2}{\pi^2n^2}\right).
+\end{equation}
+把 $z$ 换成 $\pi z$，便有
+\begin{equation}\label{m:8.130.eq}
+ \sin(\pi z)=\pi z\prod_{n=1}^\infty\left(1-\frac{z^2}{n^2}\right).
+\end{equation}
+因此
+\begin{equation}\label{m:8.131.eq}
+ \Gamma(z)\Gamma(1-z)=\frac{\pi}{\sin(\pi z)}.
+\end{equation}
+这就是反射公式。由亚纯延拓，它在等式两边有定义的非整数点均成立。再用 \eqref{m:8.100.eq} 取自变量 $-z$，得到
+\begin{equation}\label{m:8.132.eq}
+ \Gamma(z)\Gamma(-z)=-\frac{\pi}{z\sin(\pi z)}.
+\end{equation}
+
+\subsection{Gamma 函数的特殊值}
+
+以下列出几个常用值。先有
+\begin{equation}\label{m:8.133.eq}
+ \Gamma(1/4)=3.62560990\ldots ,
+\end{equation}
+\begin{equation}\label{m:8.134.eq}
+ \Gamma(1/2)=\sqrt\pi=1.77245385\ldots ,
+\end{equation}
+\begin{equation}\label{m:8.135.eq}
+ \Gamma(3/4)=1.22541670\ldots .
+\end{equation}
+对正整数 $n$，
+\begin{equation}\label{m:8.136.eq}
+ \Gamma(n+1/4)=\frac{1\cdot5\cdot9\cdots(4n-3)}{4^n}\Gamma(1/4),
+\end{equation}
+\begin{equation}\label{m:8.137.eq}
+ \Gamma(n+1/2)=\frac{1\cdot3\cdot5\cdots(2n-1)}{2^n}\Gamma(1/2),
+\end{equation}
+\begin{equation}\label{m:8.138.eq}
+ \Gamma(n+3/4)=\frac{3\cdot7\cdot11\cdots(4n-1)}{4^n}\Gamma(3/4).
+\end{equation}
+在 \eqref{m:8.131.eq} 中取 $z=1/2$，并用该点的正值，可求得 $\Gamma(1/2)$。后三式均由递推关系得到。更一般地，在一个长度为 1 的正实区间内给定 Gamma 值后，可用递推计算区间之外的实值，极点除外。
+
+\subsection{Beta 函数}
+
+Beta 函数定义为
+\begin{equation}\label{m:8.139.eq}
+ B(p,q)=\int_0^1 t^{p-1}(1-t)^{q-1}\,\mathrm dt.
+\end{equation}
+积分存在的条件是
+\begin{equation}\label{m:8.140.eq}
+ \operatorname{Re}p>0,\qquad\operatorname{Re}q>0.
+\end{equation}
+令 $t=1-x$，便得到对称性：
+\begin{equation}\label{m:8.141.eq}
+ B(p,q)=\int_1^0(1-x)^{p-1}x^{q-1}(-\mathrm dx)=\int_0^1x^{q-1}(1-x)^{p-1}\,\mathrm dx=B(q,p).
+\end{equation}
+再考虑两个 Gamma 积分的乘积：
+\begin{equation}\label{m:8.142.eq}
+ \Gamma(p)\Gamma(q)=\left(\int_0^\infty u^{p-1}\mathrm e^{-u}\,\mathrm du\right)\left(\int_0^\infty v^{q-1}\mathrm e^{-v}\,\mathrm dv\right).
+\end{equation}
+取
+\begin{equation}\label{m:8.143.eq}
+ u=x^2,\qquad v=y^2,
+\end{equation}
+得到
+\begin{equation}\label{m:8.144.eq}
+ \Gamma(p)\Gamma(q)=4\int_0^\infty\int_0^\infty x^{2p-1}y^{2q-1}\mathrm e^{-(x^2+y^2)}\,\mathrm dx\,\mathrm dy.
+\end{equation}
+在第一象限改用极坐标
+\begin{equation}\label{m:8.145.eq}
+ x=r\cos\theta,\qquad y=r\sin\theta,
+\end{equation}
+可得
+\begin{equation}\label{m:8.146.eq}
+ \Gamma(p)\Gamma(q)=4\left(\int_0^\infty r^{2(p+q)-1}\mathrm e^{-r^2}\,\mathrm dr\right)\left(\int_0^{\pi/2}(\cos\theta)^{2p-1}(\sin\theta)^{2q-1}\,\mathrm d\theta\right).
+\end{equation}
+径向积分令 $t=r^2$，得 $\Gamma(p+q)/2$。角向积分令 $t=\cos^2\theta$，得
+\begin{equation}\label{m:8.147.eq}
+ \int_0^{\pi/2}(\cos\theta)^{2p-1}(\sin\theta)^{2q-1}\,\mathrm d\theta=\frac12\int_0^1t^{p-1}(1-t)^{q-1}\,\mathrm dt=\frac12 B(p,q).
+\end{equation}
+合并可知
+\begin{equation}\label{m:8.148.eq}
+ \Gamma(p)\Gamma(q)=\Gamma(p+q)B(p,q),
+\end{equation}
+即
+\begin{equation}\label{m:8.149.eq}
+ B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}.
+\end{equation}
+右端也给出 Beta 函数的亚纯延拓。结合 \eqref{m:8.100.eq} 可得
+\begin{equation}\label{m:8.150.eq}
+ B(p,q)=B(p+1,q)+B(p,q+1),
+\end{equation}
+\begin{equation}\label{m:8.151.eq}
+ B(p,q)=\frac{p+q}{q}B(p,q+1),
+\end{equation}
+\begin{equation}\label{m:8.152.eq}
+ B(p,q)=\frac{q-1}{p}B(p+1,q-1).
+\end{equation}
+进一步直接相乘，得到
+\begin{equation}\label{m:8.153.eq}
+ B(p,q)B(p+q,r)=B(q,r)B(p,q+r).
+\end{equation}
+这些关系在相应表达式有定义的点成立。\textit{译注。}将 $B(p,q+1)$ 按 \eqref{m:8.149.eq} 展开便可核对 \eqref{m:8.151.eq} 的系数；原书的分子 $p+1$ 应为 $p+q$。
+
+\subsection{Digamma 函数}
+
+Digamma 函数是 Gamma 函数的对数导数：
+\begin{equation}\label{m:8.154.eq}
+ \psi(z)=\frac{\mathrm d}{\mathrm dz}\log\Gamma(z)=\frac{\Gamma'(z)}{\Gamma(z)}.
+\end{equation}
+在 $\operatorname{Re}z>0$ 上，它有积分表示
+\begin{equation}\label{m:8.155.eq}
+ \psi(z)=\int_0^\infty\left[\frac{\mathrm e^{-t}}{t}-\frac{\mathrm e^{-zt}}{1-\mathrm e^{-t}}\right]\,\mathrm dt.
+\end{equation}
+两个被减项须合在同一个积分内，$t=0$ 处的 $1/t$ 奇异项相消。对正整数 $k$，
+\begin{equation}\label{m:8.156.eq}
+ \psi(k)=-\gamma+\sum_{n=1}^{k-1}\frac1n=-\gamma+H_{k-1},
+\end{equation}
+其中 $\gamma=0.5772156649\ldots$ 是 Euler–Mascheroni 常数，调和数为
+\begin{equation}\label{m:8.157.eq}
+ H_k=\sum_{n=1}^k\frac1n,\qquad H_0=0.
+\end{equation}
+常数 $\gamma$ 有多种表示：
+\begin{equation}\label{m:8.158.eq}
+ \gamma=-\int_0^\infty\mathrm e^{-t}\log t\,\mathrm dt,
+\end{equation}
+\begin{equation}\label{m:8.159.eq}
+ \gamma=\int_0^\infty\left(\frac1{1+t}-\mathrm e^{-t}\right)\frac{\mathrm dt}{t},
+\end{equation}
+\begin{equation}\label{m:8.160.eq}
+ \gamma=\int_0^\infty\left(\frac1{1-\mathrm e^{-t}}-\frac1t\right)\mathrm e^{-t}\,\mathrm dt,
+\end{equation}
+\begin{equation}\label{m:8.161.eq}
+ \gamma=\lim_{k\to\infty}(H_k-\log k).
+\end{equation}
+式 \eqref{m:8.158.eq} 可由 $-\Gamma'(1)$ 得到，式 \eqref{m:8.160.eq} 则是在 \eqref{m:8.155.eq} 中取 $z=1$ 并变号。
+
+对 Gamma 递推式取对数导数，得到
+\begin{equation}\label{m:8.162.eq}
+ \psi(z+1)-\psi(z)=\frac1z.
+\end{equation}
+由 \eqref{m:8.120.eq}–\eqref{m:8.124.eq} 也可得到级数
+\begin{equation}\label{m:8.163.eq}
+ \psi(z)=-\gamma+(z-1)\sum_{n=0}^\infty\frac1{(n+1)(z+n)}.
+\end{equation}
+取 $z=k$ 为正整数，
+\begin{equation}\label{m:8.164.eq}
+ \Delta\psi(k)=\frac1k.
+\end{equation}
+对 \eqref{m:8.162.eq} 求导，
+\begin{equation}\label{m:8.165.eq}
+ \psi'(z+1)-\psi'(z)=-\frac1{z^2},
+\end{equation}
+所以
+\begin{equation}\label{m:8.166.eq}
+ \Delta\psi'(k)=-\frac1{k^2}.
+\end{equation}
+据此，在整数序列上有反差分公式
+\begin{equation}\label{m:8.167.eq}
+ \Delta^{-1}\left[\frac1{k+a}\right]=\psi(k+a)+C_1,
+\end{equation}
+\begin{equation}\label{m:8.168.eq}
+ \Delta^{-1}\left[\frac1{(k+a)^2}\right]=-\psi'(k+a)+C_2.
+\end{equation}
+其中 $C_1,C_2$ 是常数，参数 $a$ 取使各式有定义的值。下面用这两式计算有理函数的有限和。
+
+首先考察
+\begin{equation}\label{m:8.169.eq}
+ h(k)=\sum_{n=0}^{k-1}\frac{5n+9}{n^3+6n^2+11n+6}.
+\end{equation}
+部分分式分解为
+\begin{equation}\label{m:8.170.eq}
+ \frac{5n+9}{n^3+6n^2+11n+6}=\frac2{n+1}+\frac1{n+2}-\frac3{n+3}.
+\end{equation}
+逐项应用反差分公式，
+\begin{equation}\label{m:8.171.eq}
+ h(k)=2\psi(k+1)+\psi(k+2)-3\psi(k+3)+C.
+\end{equation}
+从 $h(0)=0$ 得出
+\begin{equation}\label{m:8.172.eq}
+ C=3\psi(3)-\psi(2)-2\psi(1),
+\end{equation}
+因而
+\begin{equation}\label{m:8.173.eq}
+ \begin{aligned}h(k)={}&2\psi(k+1)+\psi(k+2)-3\psi(k+3)\\ &+3\psi(3)-\psi(2)-2\psi(1).\end{aligned}
+\end{equation}
+
+第二个例子是
+\begin{equation}\label{m:8.174.eq}
+ \begin{aligned}g(k)&=\sum_{n=0}^{k-1}\frac{4n^2+10n+3}{2n^3+5n^2+4n+1}\\&=\sum_{n=0}^{k-1}\left[\frac3{(n+1)^2}+\frac4{n+1}-\frac2{n+1/2}\right]\\&=-3\psi'(k+1)+4\psi(k+1)-2\psi(k+1/2)+C_1.\end{aligned}
+\end{equation}
+由 $g(0)=0$，
+\begin{equation}\label{m:8.175.eq}
+ C_1=3\psi'(1)-4\psi(1)+2\psi(1/2).
+\end{equation}
+于是
+\begin{equation}\label{m:8.176.eq}
+ \begin{aligned}g(k)={}&-3\psi'(k+1)+4\psi(k+1)-2\psi(k+1/2)\\&+3\psi'(1)-4\psi(1)+2\psi(1/2).\end{aligned}
+\end{equation}
+\textit{译注。}原书 \eqref{m:8.174.eq} 的部分分式与所列被加项不等。这里保留被加项，并据此重算 \eqref{m:8.175.eq}、\eqref{m:8.176.eq}。
+% ===== END chapters/08-gamma-beta.tex =====
+
+% ===== BEGIN chapters/08-lambert-w.tex =====
+% 原书印页 391–394，上传 PDF 第 415–418 页，至 §8.6 之前。
+\section{Lambert \texorpdfstring{$W$}{W} 函数}
+
+数学、自然科学和工程中的许多方程可化为
+\begin{equation}\label{m:8.177.eq}
+ x=W(x)\mathrm e^{W(x)}.
+\end{equation}
+函数 $W$ 称为 Lambert $W$ 函数。这里主要考察实自变量与实函数值。函数 $u\mapsto u\mathrm e^u$ 在 $u=-1$ 处取最小值 $-1/\mathrm e$。因此 $W$ 的实值仅在 $x\ge-1/\mathrm e$ 时存在。对 $-1/\mathrm e<x<0$，有两个实分支 $W_0(x)\in(-1,0)$ 与 $W_{-1}(x)<-1$。对 $x>0$，只有一个实值，它属于主分支 $W_0$。在端点有
+\begin{equation}\label{m:8.178.eq}
+ W_0(0)=0,\qquad W_0(-1/\mathrm e)=W_{-1}(-1/\mathrm e)=-1.
+\end{equation}
+主分支在零点附近解析。对任一可微分支求导得
+\begin{equation}\label{m:8.179.eq}
+ 1=[1+W(x)]W'(x)\mathrm e^{W(x)},
+\end{equation}
+即
+\begin{equation}\label{m:8.180.eq}
+ W'(x)=\frac{W(x)}{x[1+W(x)]},\qquad x\ne-1/\mathrm e,\quad x\ne0.
+\end{equation}
+由 \eqref{m:8.179.eq} 在 $x=0$ 得
+\begin{equation}\label{m:8.181.eq}
+ W'_0(0)=1.
+\end{equation}
+
+计算积分时，在固定的分支上令
+\begin{equation}\label{m:8.182.eq}
+ u=W(x),\qquad x=u\mathrm e^u.
+\end{equation}
+于是
+\begin{equation}\label{m:8.183.eq}
+ \int W(x)\,\mathrm dx=\int u(1+u)\mathrm e^u\,\mathrm du=\mathrm e^u(u^2-u+1)+C.
+\end{equation}
+在 $W(x)\ne0$ 处可写成
+\begin{equation}\label{m:8.184.eq}
+ \int W(x)\,\mathrm dx=x\left[W(x)-1+\frac1{W(x)}\right]+C.
+\end{equation}
+主分支在 $x=0$ 处可用 \eqref{m:8.183.eq} 的形式连续取值。
+
+主分支 $W_0$ 在 $x=0$ 的 Taylor 级数收敛半径为 $1/\mathrm e$，对应于复扩张在 $-1/\mathrm e$ 的分支点。其展开为
+\begin{equation}\label{m:8.185.eq}
+ \begin{aligned}W_0(x)&=x-x^2+\tfrac32x^3-\tfrac83x^4+\tfrac{125}{24}x^5+\cdots\\&=\sum_{k=1}^\infty\frac{(-k)^{k-1}}{k!}x^k.\end{aligned}
+\end{equation}
+对任意正整数 $n$，其 $n$ 次幂满足
+\begin{equation}\label{m:8.186.eq}
+ [W_0(x)]^n=\sum_{k=n}^\infty\frac{n(-k)^{k-n}}{k(k-n)!}x^k,\qquad |x|<1/\mathrm e.
+\end{equation}
+这两个系数公式也可由 Lagrange 反演得到。下面用三个例子说明怎样把方程化为 \eqref{m:8.177.eq}。
+
+\subsection{例 A}
+
+给定 $z>0$，求满足
+\begin{equation}\label{m:8.187.eq}
+ x^x=z,\qquad x>0
+\end{equation}
+的 $x$。取对数得
+\begin{equation}\label{m:8.188.eq}
+ x\log x=\log z,
+\end{equation}
+也就是
+\begin{equation}\label{m:8.189.eq}
+ (\log x)\,\mathrm e^{\log x}=\log z.
+\end{equation}
+因此
+\begin{equation}\label{m:8.190.eq}
+ \log x=W(\log z),\qquad x=\mathrm e^{W(\log z)}.
+\end{equation}
+又由定义，
+\begin{equation}\label{m:8.191.eq}
+ \log z=W(\log z)\mathrm e^{W(\log z)}.
+\end{equation}
+当 $W(\log z)\ne0$ 时，解也可写成
+\begin{equation}\label{m:8.192.eq}
+ x=\frac{\log z}{W(\log z)}.
+\end{equation}
+若 $\mathrm e^{-1/\mathrm e}<z<1$，用两个实分支得到两个正根。若 $z=\mathrm e^{-1/\mathrm e}$，二根合并为 $1/\mathrm e$；若 $z>1$，只有主分支给出正根。$z=1$ 时直接由 \eqref{m:8.190.eq} 得 $x=1$，而 $0<z<\mathrm e^{-1/\mathrm e}$ 时无正根。
+
+\subsection{例 B}
+
+求满足
+\begin{equation}\label{m:8.193.eq}
+ 3^x=5x
+\end{equation}
+的实数 $x$。将指数项移到右边，再乘 $-\log3$，得到
+\begin{equation}\label{m:8.194.eq}
+ \frac15=x\mathrm e^{-x\log3},\qquad -\frac{\log3}{5}=(-x\log3)\mathrm e^{-x\log3}.
+\end{equation}
+因而
+\begin{equation}\label{m:8.195.eq}
+ W\left(-\frac{\log3}{5}\right)=-x\log3,
+\end{equation}
+从而
+\begin{equation}\label{m:8.196.eq}
+ x=-\frac{W(-\log3/5)}{\log3}.
+\end{equation}
+因 $-1/\mathrm e<-\log3/5<0$，两个实分支分别给出一个实根。
+
+\subsection{例 C}
+
+考察方程
+\begin{equation}\label{m:8.197.eq}
+ A^{ax+b}=cx+d.
+\end{equation}
+先讨论
+\begin{equation}\label{m:8.198.eq}
+ A>0,\qquad A\ne1,\quad a\ne0,\quad c\ne0.
+\end{equation}
+令
+\begin{equation}\label{m:8.199.eq}
+ u=-ax-\frac{ad}{c},
+\end{equation}
+得到
+\begin{equation}\label{m:8.200.eq}
+ u A^u=R,\qquad R=-\frac ac A^{b-ad/c}.
+\end{equation}
+乘以 $\log A$ 后，用 Lambert $W$ 函数可得
+\begin{equation}\label{m:8.201.eq}
+ u=\frac{W(R\log A)}{\log A},
+\end{equation}
+因而
+\begin{equation}\label{m:8.202.eq}
+ x=-\frac{W\left(-\dfrac{a\log A}{c} A^{b-ad/c}\right)}{a\log A}-\frac dc.
+\end{equation}
+实根数由 $R\log A$ 所在的实分支范围确定。$A=1$ 时原方程退化为 $1=cx+d$。若 $A\ne1$、$a\ne0$ 而 $c=0$，则仅在 $d>0$ 时有实解，可直接取对数求出。
+% ===== END chapters/08-lambert-w.tex =====
+
+% ===== BEGIN chapters/08-symbolic-calculus.tex =====
+% 原书印页 394–401，上传 PDF 第 418–425 页。
+\section{符号演算}
+\label{sec:mickens-symbolic-calculus}
+
+差分方程通常只需用到 $\Delta$ 和 $E$。本节构造其他离散算子，说明它们如何用于数值计算、定义新的多项式族以及构造变系数线性差分方程的解析解。符号演算曾是经典差分方程教材的常见主题。进一步的论述及应用见 Boole（1958）第 XIII 章、Levy 与 Lessman（1961）第 6 章（尤其是第 190–211 页）、Milne-Thomson（1960）第 XIV 章。本节主要依据 Jordan（1965）第 1 章第 1–9 节。阅读前可复习本书 §§1.5–1.6。
+
+\subsection{算子 \texorpdfstring{$\Delta,E,\nabla,D,M$}{Δ, E, ∇, D, M}}
+
+分别用 $f(x)$ 和 $y_k$ 表示连续变量和离散变量的函数。取
+\begin{equation*}\tag{8.203}\label{eq:m-8-203}
+ x\in\mathbb R,\qquad k\in\mathbb N .
+\end{equation*}
+涉及负移位时，在各项都有定义的下标上使用公式，也可把序列延拓到 $\mathbb Z$。取有限步长 $h>0$。定义移位算子
+\begin{equation*}\tag{8.204}\label{eq:m-8-204}
+ Ey_k=y_{k+1},\qquad E_h f(x)=f(x+h).
+\end{equation*}
+前向差分算子定义为
+\begin{equation*}\tag{8.205}\label{eq:m-8-205}
+ \Delta y_k=y_{k+1}-y_k,\qquad \Delta_h f(x)=f(x+h)-f(x).
+\end{equation*}
+用 $1$ 表示恒等算子，则
+\begin{equation*}\tag{8.206}\label{eq:m-8-206}
+ \Delta=E-1,\qquad\Delta_h=E_h-1.
+\end{equation*}
+后向差分算子定义为
+\begin{equation*}\tag{8.207}\label{eq:m-8-207}
+ \nabla y_k=y_k-y_{k-1},\qquad \nabla_h f(x)=f(x)-f(x-h),
+\end{equation*}
+并且
+\begin{equation*}\tag{8.208}\label{eq:m-8-208}
+ \nabla=1-E^{-1},\qquad\nabla_h=1-E_h^{-1}.
+\end{equation*}
+将这些算子作用于函数即可看出
+\begin{align*}
+ \nabla y_k&=y_k-y_{k-1}=(1-E^{-1})y_k,\tag{8.209a}\label{eq:m-8-209a}\\
+ \nabla_h f(x)&=f(x)-f(x-h)=(1-E_h^{-1})f(x).\tag{8.209b}\label{eq:m-8-209b}
+\end{align*}
+从而
+\begin{align*}
+ \nabla&=\frac{\Delta}{E}=\Delta E^{-1}=E^{-1}\Delta,\tag{8.210a}\label{eq:m-8-210a}\\
+ \nabla_h&=\frac{\Delta_h}{E_h}=\Delta_hE_h^{-1}=E_h^{-1}\Delta_h.\tag{8.210b}\label{eq:m-8-210b}
+\end{align*}
+第一式也可直接验证：
+\begin{align*}
+ (\Delta E^{-1})y_k&=\Delta y_{k-1}=y_k-y_{k-1}=\nabla y_k,\tag{8.211a}\label{eq:m-8-211a}\\
+ (E^{-1}\Delta)y_k&=E^{-1}(y_{k+1}-y_k)=y_k-y_{k-1}=\nabla y_k.\tag{8.211b}\label{eq:m-8-211b}
+\end{align*}
+第二式同理。前向与后向差分也可交换：
+\begin{equation*}\tag{8.212}\label{eq:m-8-212}
+ \nabla\Delta=\Delta\nabla,\qquad \nabla_h\Delta_h=\Delta_h\nabla_h.
+\end{equation*}
+平均算子为
+\begin{align*}
+ My_k&=\tfrac12(y_k+y_{k+1}),\tag{8.213a}\label{eq:m-8-213a}\\
+ M_hf(x)&=\tfrac12[f(x)+f(x+h)],\tag{8.213b}\label{eq:m-8-213b}
+\end{align*}
+也可写成
+\begin{align*}
+ M&=\tfrac12(1+E),& M_h&=\tfrac12(1+E_h),\tag{8.214}\label{eq:m-8-214}\\
+ M&=E-\tfrac12\Delta,& M_h&=E_h-\tfrac12\Delta_h,\tag{8.215}\label{eq:m-8-215}\\
+ M&=1+\tfrac12\Delta,& M_h&=1+\tfrac12\Delta_h.\tag{8.216}\label{eq:m-8-216}
+\end{align*}
+在形式幂级数的意义下，
+\begin{equation*}\tag{8.217}\label{eq:m-8-217}
+ M^{-1}=(1+\tfrac12\Delta)^{-1}=\sum_{j=0}^\infty(-1)^j2^{-j}\Delta^j.
+\end{equation*}
+$M_h^{-1}$ 的形式类似。用于多项式时，差分降阶，故和式有限。若要在其他空间上把它解释为实际逆算子，须另行检验收敛与可逆性。
+
+微分算子 $D$ 可由前向或后向差商定义：
+\begin{align*}
+ Df(x)&=\lim_{h\to0}\frac{f(x+h)-f(x)}h
+ =\lim_{h\to0}\frac{\Delta_h f(x)}h=f'(x),\tag{8.218}\label{eq:m-8-218}\\
+ Df(x)&=\lim_{h\to0}\frac{f(x)-f(x-h)}h
+ =\lim_{h\to0}\frac{\nabla_h f(x)}h=f'(x).\tag{8.219}\label{eq:m-8-219}
+\end{align*}
+若 $f$ 在 $x$ 附近有连续的 $m$ 阶导数，则
+\begin{equation*}\tag{8.220}\label{eq:m-8-220}
+ D^mf(x)=\lim_{h\to0}\frac{\Delta_h^mf(x)}{h^m}
+ =\lim_{h\to0}\frac{\nabla_h^mf(x)}{h^m}=f^{(m)}(x).
+\end{equation*}
+
+\subsection{\texorpdfstring{$\Delta_h$ 与 $D$}{前向差分与微分} 的关系}
+
+在 Taylor 级数收敛到 $f(x+h)$ 的范围内，
+\begin{align*}
+ f(x+h)&=f(x)+hDf(x)+\frac{h^2}{2!}D^2f(x)+\cdots\\
+ &=\left(1+hD+\frac{h^2D^2}{2!}+\cdots\right)f(x),\tag{8.221}\label{eq:m-8-221}\\
+ f(x+h)&=E_h f(x).\tag{8.222}\label{eq:m-8-222}
+\end{align*}
+因而有如下算子展开，也可将它们理解为关于 $h$ 的形式展开：
+\begin{align*}
+ E_h&=\sum_{j=0}^\infty\frac{h^jD^j}{j!}=\exp(hD),\tag{8.223}\label{eq:m-8-223}\\
+ \Delta_h&=\exp(hD)-1,\tag{8.224}\label{eq:m-8-224}\\
+ hD&=\log(1+\Delta_h)
+ =\Delta_h-\tfrac12\Delta_h^2+\tfrac13\Delta_h^3-\tfrac14\Delta_h^4+\cdots,\tag{8.225}\label{eq:m-8-225}\\
+ E_h^{-1}&=\sum_{j=0}^\infty(-1)^j\frac{h^jD^j}{j!}=\exp(-hD).\tag{8.226}\label{eq:m-8-226}
+\end{align*}
+
+\subsection{中心差分与中心平均算子}
+
+定义中心差分 $\delta_h$ 和中心平均 $\mu_h$：
+\begin{align*}
+ \delta_h f(x)&=f(x+h/2)-f(x-h/2),\tag{8.227}\label{eq:m-8-227}\\
+ \mu_h f(x)&=\tfrac12[f(x+h/2)+f(x-h/2)].\tag{8.228}\label{eq:m-8-228}
+\end{align*}
+直接代入可得
+\begin{align*}
+ \delta_h^2 f(x)&=(\Delta_h^2 f)(x-h),\tag{8.229}\label{eq:m-8-229}\\
+ \mu_h^2 f(x)&=(M_h^2 f)(x-h),\tag{8.230}\label{eq:m-8-230}\\
+ \mu_h\delta_h f(x)&=(M_h\Delta_h f)(x-h).\tag{8.231}\label{eq:m-8-231}
+\end{align*}
+记 $E_h^{1/2}=E_{h/2}$，即向前平移半个步长。设 $m\ge0$，则
+\begin{align*}
+ \delta_h&=E_h^{-1/2}\Delta_h,& \mu_h&=E_h^{-1/2}M_h,\tag{8.232}\label{eq:m-8-232}\\
+ \delta_h^{2m}&=E_h^{-m}\Delta_h^{2m},&
+ \delta_h^{2m+1}&=E_h^{-m-1/2}\Delta_h^{2m+1}.\tag{8.233}\label{eq:m-8-233}
+\end{align*}
+
+\subsection{算子 \texorpdfstring{$\theta=xD$}{θ = xD}}
+
+此算子先求导再乘以 $x$：
+\begin{equation*}\tag{8.234}\label{eq:m-8-234}
+ \theta f(x)=(xD)f(x)=xf'(x).
+\end{equation*}
+用乘积法则连续作用两次和三次，得到
+\begin{align*}
+ \theta^2f(x)&=xD(xDf(x))=(xD+x^2D^2)f(x),\tag{8.235}\label{eq:m-8-235}\\
+ \theta^3f(x)&=(xD+3x^2D^2+x^3D^3)f(x).\tag{8.236}\label{eq:m-8-236}
+\end{align*}
+一般地，
+\begin{equation*}\tag{8.237}\label{eq:m-8-237}
+ \theta^n f(x)=\sum_{m=1}^n C_m^n x^m D^m f(x),\qquad n\ge1 .
+\end{equation*}
+系数 $C_m^n$ 是第二类 Stirling 数，可由 $C_m^{n+1}=m C_m^n+C_{m-1}^n$ 求出（另见 Jordan，1979，第 69 节）。对次数 $p>0$ 的多项式，$\theta$ 保持次数。以下是一些特例：
+\begin{align*}
+ \theta A&=0,\qquad A\text{ 为常数},\tag{8.238}\label{eq:m-8-238}\\
+ \theta x&=x,\tag{8.239}\label{eq:m-8-239}\\
+ \theta x^q&=qx^q,\tag{8.240a}\label{eq:m-8-240a}\\
+ \theta^2x^q&=q^2x^q,\tag{8.240b}\label{eq:m-8-240b}\\
+ \theta^mx^q&=q^m x^q,\tag{8.240c}\label{eq:m-8-240c}\\
+ \theta\log x&=x\,\frac{\mathrm d}{\mathrm dx}\log x=1\quad(x>0).\tag{8.241}\label{eq:m-8-241}
+\end{align*}
+若 $P_m(x)=\sum_{j=0}^m a_jx^j$，则
+\begin{equation*}\tag{8.242}\label{eq:m-8-242}
+ \theta^n P_m(x)=\sum_{j=0}^m a_jj^nx^j,\qquad n\ge1.
+\end{equation*}
+
+\subsection{算子 \texorpdfstring{$\Psi=k\Delta$}{Ψ = kΔ}}
+
+$\Psi$ 是 $\theta$ 的离散对应：
+\begin{equation*}\tag{8.243}\label{eq:m-8-243}
+ \Psi y_k=k\Delta y_k=k(y_{k+1}-y_k).
+\end{equation*}
+直接计算得
+\begin{align*}
+ \Psi^2&=k\Delta+(k+1)_{\underline2}\Delta^2,\tag{8.244}\label{eq:m-8-244}\\
+ \Psi^3&=k\Delta+3(k+1)_{\underline2}\Delta^2+(k+2)_{\underline3}\Delta^3.\tag{8.245}\label{eq:m-8-245}
+\end{align*}
+一般地，
+\begin{equation*}\tag{8.246}\label{eq:m-8-246}
+ \Psi^n=\sum_{m=1}^n C_m^n(k+m-1)_{\underline m}\Delta^m ,
+\end{equation*}
+其中 $C_m^n$ 与 \eqref{eq:m-8-237} 中相同。这里使用降阶乘幂
+\begin{equation*}\tag{8.247}\label{eq:m-8-247}
+ (k)_{\underline m}=k(k-1)\cdots(k-m+1).
+\end{equation*}
+例如
+\begin{align*}
+ \Psi A&=0,\qquad A\text{ 为常数},\tag{8.248a}\label{eq:m-8-248a}\\
+ \Psi k&=k,\tag{8.248b}\label{eq:m-8-248b}\\
+ \Psi(k+m-1)_{\underline m}&=m(k+m-1)_{\underline m}.\tag{8.248c}\label{eq:m-8-248c}
+\end{align*}
+
+\subsection{差分与微分的复合运算}
+
+令 $f$ 为连续变量 $x$ 的函数，$F$ 为其一个原函数，并令步长为 1：
+\begin{align*}
+ D f(x)&=f'(x),\tag{8.249a}\label{eq:m-8-249a}\\
+ D^{-1} f(x)&=F(x)+A,\qquad A\text{ 为常数},\tag{8.249b}\label{eq:m-8-249b}\\
+ \Delta f(x)&=f(x+1)-f(x).\tag{8.249c}\label{eq:m-8-249c}
+\end{align*}
+由 $\Delta D^{-1}f(x)=\int_0^1 f(x+t)\,\mathrm dt$，迭代 $m$ 次相当于在单位立方体上对 $f(x+t_1+\cdots+t_m)$ 积分。另一方面，对任意一个 $m$ 重原函数取 $m$ 次前向差分也得到同一积分。因此
+\begin{equation*}\tag{8.250}\label{eq:m-8-250}
+ (\Delta D^{-1})^m=\Delta^mD^{-m},
+\end{equation*}
+参见 Jordan（1979）第 200–201 页。单独比较两种运算顺序时，
+\begin{equation*}\tag{8.251}\label{eq:m-8-251}
+ \Delta D^{-1}\ne D^{-1}\Delta
+\end{equation*}
+是指一个结果唯一，另一个可以加任意积分常数。实际上
+\begin{align*}
+ (\Delta D^{-1}) f(x)&=\Delta[F(x)+A]=F(x+1)-F(x),\tag{8.252}\label{eq:m-8-252}\\
+ (D^{-1}\Delta) f(x)&=D^{-1}[f(x+1)-f(x)]=F(x+1)-F(x)+A_1.\tag{8.253}\label{eq:m-8-253}
+\end{align*}
+几个直接计算的例子如下：
+\begin{align*}
+ (\Delta D^{-1})1&=\Delta(x+A)=1,\tag{8.254}\label{eq:m-8-254}\\
+ (\Delta D^{-1})x&=\Delta(x^2/2+A)=x+\tfrac12,\tag{8.255}\label{eq:m-8-255}\\
+ (\Delta D^{-1})e^x&=\Delta(e^x+A)=(e-1)e^x,\tag{8.256}\label{eq:m-8-256}\\
+ (\Delta D^{-1})\frac1{x^2}&=\Delta(-1/x+A)=\frac1{x(x+1)}\quad(x>0).\tag{8.257}\label{eq:m-8-257}
+\end{align*}
+原书在 \eqref{eq:m-8-257} 最后一步误把 $x(x+1)$ 写成 $(x+1)^2$。求 $D\Delta^{-1}$ 时，任意可微的 1 周期函数 $p$ 都可加进差分原函数。取 $g(x)=x$ 或 $g(x)=x(x-1)/2$，分别有
+\begin{align*}
+ (D\Delta^{-1})1&=1+p'(x),\tag{8.258}\label{eq:m-8-258}\\
+ (D\Delta^{-1})x&=x-\tfrac12+p'(x).\tag{8.259}\label{eq:m-8-259}
+\end{align*}
+与 \eqref{eq:m-8-257} 配套的第三例应以 $1/[x(x+1)]$ 为输入，此时 $g(x)=-1/x$，所以
+\begin{equation*}\tag{8.260}\label{eq:m-8-260}
+ (D\Delta^{-1})\frac1{x(x+1)}=\frac1{x^2}+p'(x).
+\end{equation*}
+若保留原书印出的输入 $(x+1)^{-2}$，可取 $g(x)=-\sum_{j=0}^\infty(x+1+j)^{-2}$，在 $x>0$ 上输出为 $2\sum_{j=0}^\infty(x+1+j)^{-3}+p'(x)$。
+
+上述任意项来自差分算子的核：
+\begin{align*}
+ p(x+1)&=p(x),\tag{8.261}\label{eq:m-8-261}\\
+ \Delta p(x)&=p(x+1)-p(x)=0.\tag{8.262}\label{eq:m-8-262}
+\end{align*}
+若有
+\begin{equation*}\tag{8.263}\label{eq:m-8-263}
+ \Delta^{-1}f(x)=g(x)
+\end{equation*}
+作为一个特解，则一般结果可写成
+\begin{align*}
+ \Delta^{-1}f(x)&=g(x)+p(x),\tag{8.264}\label{eq:m-8-264}\\
+ (D\Delta^{-1})f(x)&=Dg(x)+Dp(x).\tag{8.265}\label{eq:m-8-265}
+\end{align*}
+$Dp$ 也是 1 周期的，而且在一个周期内的积分为零。
+
+\subsection{一般说明}
+
+连续变量和离散变量的函数都能使用多种算子。一个直接的应用是微分方程的数值积分，本节几乎所有算子都可用来构造高精度的离散化。进一步可查阅 Jordan（1979）第 2–8、32–41、67 和 69–71 节。
+% ===== END chapters/08-symbolic-calculus.tex =====
+
+% ===== BEGIN chapters/08-mixed-equations.tex =====
+% 原书印页 401–405，上传 PDF 第 425–429 页。
+\section{微分与差分混合方程}
+
+微分与差分混合方程同时含有差分与导数。未知函数可以只依赖连续变量 $x$，如 $y(x)$，也可以同时依赖离散变量 $k$ 和连续变量 $x$，如 $u_k(x)$。相应地，
+\begin{align*}
+ \Delta y(x)&=y(x+1)-y(x),& Dy(x)&=y'(x),\tag{8.266}\label{eq:m-8-266}\\
+ \Delta u_k(x)&=u_{k+1}(x)-u_k(x),& Du_k(x)&=u_k'(x).\tag{8.267}\label{eq:m-8-267}
+\end{align*}
+对 $u_k(x)$，差分只作用于 $k$，微分只作用于 $x$。这类方程没有统一的求解法，以下用五个例子说明可用的技巧。
+
+\subsection{例 A}
+
+考虑常数 $a,b$ 所确定的方程
+\begin{equation*}\tag{8.268}\label{eq:m-8-268}
+ (D-a)(\Delta-b)y(x)=0.
+\end{equation*}
+先展开算子，再展开差分：
+\begin{align*}
+ \Delta y'(x)-a\Delta y(x)-b y'(x)+ab y(x)&=0,\tag{8.269}\label{eq:m-8-269}\\
+ y'(x+1)-y'(x)-a[y(x+1)-y(x)]-b y'(x)+ab y(x)&=0,\tag{8.270}\label{eq:m-8-270}\\
+ y'(x+1)-(1+b)y'(x)+a(1+b)y(x)-ay(x+1)&=0.\tag{8.271}\label{eq:m-8-271}
+\end{align*}
+原书在最后两式误写了 $b y'(x)$ 的符号。由于 $D$ 与 $\Delta$ 可交换，下列和式给出解：
+\begin{equation*}\tag{8.272}\label{eq:m-8-272}
+ y(x)=y_1(x)+y_2(x),
+\end{equation*}
+其中分别取
+\begin{align*}
+ (D-a)y_1(x)&=0,& (\Delta-b)y_2(x)&=0,\tag{8.273}\label{eq:m-8-273}\\
+ y_1(x)&=Ae^{ax},& A&\text{ 为常数},\tag{8.274}\label{eq:m-8-274}\\
+ y_2(x)&=B(x)(1+b)^x,& B(x+1)&=B(x).\tag{8.275}\label{eq:m-8-275}
+\end{align*}
+这里先设 $1+b>0$，$B$ 可取任意可微的 1 周期函数。若 $e^a\ne1+b$，则通解是
+\begin{equation*}\tag{8.276}\label{eq:m-8-276}
+ y(x)=Ae^{ax}+B(x)(1+b)^x.
+\end{equation*}
+确实，$(\Delta-b)y=Ce^{ax}$，而 $(\Delta-b)e^{ax}=(e^a-1-b)e^{ax}$。当 $e^a=1+b$ 时，应把 $Ae^{ax}$ 换成 $Axe^{ax}$，因为 $(\Delta-b)(xe^{ax})=e^ae^{ax}$。当 $1+b<0$ 且要求实解时，差分齐次项可写成 $B(x)|1+b|^x$，其中 $B(x+1)=-B(x)$。若 $1+b=0$，在整条实线上差分齐次项为零，仍可用 $Ae^{ax}$ 表示全部解。
+
+\subsection{例 B}
+
+设混合方程为
+\begin{equation*}\tag{8.277}\label{eq:m-8-277}
+ \Delta y(x)=xD(\Delta y(x))+[D(\Delta y(x))]^2.
+\end{equation*}
+令 $z=\Delta y$，分解成两个方程：
+\begin{align*}
+ \Delta y&=z,\tag{8.278}\label{eq:m-8-278}\\
+ z&=xz'+(z')^2.\tag{8.279}\label{eq:m-8-279}
+\end{align*}
+后者是 Clairaut 型方程，直线解为
+\begin{equation*}\tag{8.280}\label{eq:m-8-280}
+ z=cx+c^2,\qquad c\text{ 为任意常数}.
+\end{equation*}
+把它代入差分方程，得到
+\begin{equation*}\tag{8.281}\label{eq:m-8-281}
+ \begin{aligned}
+ y(x)&=c\Delta^{-1}x+c^2\Delta^{-1}1\\
+ &=\tfrac c2x^2+(c^2-\tfrac c2)x+A(x),\qquad A(x+1)=A(x).
+ \end{aligned}
+\end{equation*}
+Clairaut 方程还允许包络解 $z=-x^2/4$。对应的差分原函数可取 $-x(x-1)(2x-1)/24$，再加任意 1 周期函数。
+
+\subsection{例 C}
+
+把方程
+\begin{equation*}\tag{8.282}\label{eq:m-8-282}
+ \Delta y(x)=D y(x)
+\end{equation*}
+写成
+\begin{equation*}\tag{8.283}\label{eq:m-8-283}
+ y(x+1)-y(x)=y'(x).
+\end{equation*}
+它线性且系数为常数，故可试探指数解
+\begin{equation*}\tag{8.284}\label{eq:m-8-284}
+ y(x)=e^{rx}.
+\end{equation*}
+移位乘上 $e^r$，微分乘上 $r$：
+\begin{equation*}\tag{8.285}\label{eq:m-8-285}
+ y(x+1)=e^re^{rx},\qquad y'(x)=re^{rx}.
+\end{equation*}
+代回并消去 $e^{rx}$，得特征方程
+\begin{equation*}\tag{8.286}\label{eq:m-8-286}
+ e^r-r-1=0.
+\end{equation*}
+其根可用 Lambert $W$ 各分支表示为 $r=-1-W_j(-e^{-1})$。若将不同的根记作 $r_m$，有限线性组合是解，在级数及其移位、逐项导数满足收敛条件时也可构造
+\begin{equation*}\tag{8.287}\label{eq:m-8-287}
+ y(x)=\sum_m a_m e^{r_m x}.
+\end{equation*}
+$r=0$ 是二重根，常数函数和 $y(x)=x$ 都是解。指数叠加式给出一类解，其完备性需要指定函数空间后另行论证。
+
+\subsection{例 D}
+
+设
+\begin{equation*}\tag{8.288}\label{eq:m-8-288}
+ \Delta u_k(x)=aD u_k(x),
+\end{equation*}
+其中
+\begin{equation*}\tag{8.289}\label{eq:m-8-289}
+ \Delta u_k(x)=u_{k+1}(x)-u_k(x),\qquad D u_k(x)=u_k'(x).
+\end{equation*}
+暂把 $D$ 当作形式常数 $b$，则
+\begin{equation*}\tag{8.290}\label{eq:m-8-290}
+ u_{k+1}(x)-u_k(x)=ab u_k(x).
+\end{equation*}
+任取初值函数 $C(x)$，即得
+\begin{equation*}\tag{8.291}\label{eq:m-8-291}
+ u_k(x)=(1+ab)^kC(x).
+\end{equation*}
+恢复 $b=D$，按递推可得 $u_k=(1+aD)^k C$。对 $a\ne0$，利用指数函数的乘积求导公式，
+\begin{equation*}\tag{8.292}\label{eq:m-8-292}
+ \begin{aligned}
+ u_k(x)&=a^k(D+1/a)^k C(x)\\
+ &=a^ke^{-x/a}D^k[e^{x/a}C(x)].
+ \end{aligned}
+\end{equation*}
+因此应令
+\begin{equation*}\tag{8.293}\label{eq:m-8-293}
+ \phi(x)=e^{x/a}C(x)
+\end{equation*}
+以保持 $u_0=C$。通解为
+\begin{equation*}\tag{8.294}\label{eq:m-8-294}
+ u_k(x)=a^ke^{-x/a}\phi^{(k)}(x).
+\end{equation*}
+当 $a=0$ 时，各 $u_k$ 均等于 $C(x)$。这里也可记 $u_k(x)=w(k,x)$，以明确区分离散变量和连续变量。
+
+\subsection{例 E}
+
+考虑
+\begin{equation*}\tag{8.295}\label{eq:m-8-295}
+ u_{k+2}(x)-3kD u_{k+1}(x)+2k(k-1)D^2u_k(x)=0,\qquad k\ge2.
+\end{equation*}
+它在下标 $k$ 的系数中具有 Cauchy–Euler 型结构。令
+\begin{equation*}\tag{8.296}\label{eq:m-8-296}
+ u_k(x)=(k-2)!\,v_k(x).
+\end{equation*}
+代入并约去 $k!$，就把系数化为常数：
+\begin{equation*}\tag{8.297}\label{eq:m-8-297}
+ v_{k+2}(x)-3D v_{k+1}(x)+2D^2v_k(x)=0.
+\end{equation*}
+以 $E v_k=v_{k+1}$ 改写并分解，
+\begin{align*}
+ (E^2-3ED+2D^2)v_k&=0,\tag{8.298}\label{eq:m-8-298}\\
+ (E-D)(E-2D)v_k&=0.\tag{8.299}\label{eq:m-8-299}
+\end{align*}
+取
+\begin{equation*}\tag{8.300}\label{eq:m-8-300}
+ v_k=v_k^{(1)}+v_k^{(2)},
+\end{equation*}
+其中
+\begin{equation*}\tag{8.301}\label{eq:m-8-301}
+ (E-D)v_k^{(1)}=0,\qquad (E-2D)v_k^{(2)}=0.
+\end{equation*}
+相应的两项为
+\begin{equation*}\tag{8.302}\label{eq:m-8-302}
+ v_k^{(1)}=D^k A(x),\qquad v_k^{(2)}=2^kD^k B(x).
+\end{equation*}
+于是
+\begin{equation*}\tag{8.303}\label{eq:m-8-303}
+ u_k(x)=(k-2)!\,[D^k A(x)+2^kD^k B(x)],\qquad k\ge2.
+\end{equation*}
+可任选光滑函数 $A,B$。给定 $v_2$ 和 $v_3$ 时，取 $B'''=(v_3-v_2')/4$、$A''=v_2-4B''$ 即可匹配两个初值，因而该表示给出全部光滑解。
+% ===== END chapters/08-mixed-equations.tex =====
+
+% ===== BEGIN chapters/08-euler-polynomials.tex =====
+% 原书印页 406–415，上传 PDF 第 430–439 页，至 §8.9 之前。
+\section{Euler 多项式}
+
+若多项式 $p_n$ 的次数为 $n$，$p_0$ 是非零常数（通常取 1），且
+\begin{equation*}\tag{8.304}\label{eq:m-8-304}
+ Dp_n(x)=np_{n-1}(x),\qquad n\ge1,
+\end{equation*}
+则称 $\{p_n\}$ 为 Appell 序列，以 Paul Émile Appell（1855–1930）命名。最简单的例子是幂函数
+\begin{equation*}\tag{8.305}\label{eq:m-8-305}
+ p_n(x):\quad 1,\ x,\ x^2,\ x^3,\ \ldots .
+\end{equation*}
+其他例子有 Bernoulli、Euler 和适当归一化的 Hermite 多项式。原书还列出 Boole 和 Laguerre 多项式，通常的这两族不满足 \eqref{eq:m-8-304}。本节介绍 Euler 多项式的重要性质和应用。差分、平均、微分和积分都作用于变量 $x$。
+
+\subsection{定义与基本性质}
+
+记 Euler 多项式为 $\{E_n(x)\}_{n\ge0}$。用平均算子
+\begin{equation*}\tag{8.306}\label{eq:m-8-306}
+ Mf(x)=\tfrac12[f(x)+f(x+1)]
+\end{equation*}
+定义 $E_n(x)$ 为满足下列条件的多项式：
+\begin{align*}
+ M E_n(x)&=x^n,\tag{8.307}\label{eq:m-8-307}\\
+ E_n(x)+E_n(x+1)&=2x^n.\tag{8.308}\label{eq:m-8-308}
+\end{align*}
+$M=1+\Delta/2$ 在多项式空间上可逆，因为 $\Delta$ 降低次数。微分得
+\begin{align*}
+ DM E_n(x)&=D x^n=nx^{n-1}=nM E_{n-1}(x),\tag{8.309}\label{eq:m-8-309}\\
+ M^{-1}DM E_n(x)&=nM^{-1}M E_{n-1}(x),\tag{8.310}\label{eq:m-8-310}\\
+ D E_n(x)&=n E_{n-1}(x).\tag{8.311}\label{eq:m-8-311}
+\end{align*}
+最后一步用到了 $MD=DM$。因此 Euler 多项式是 Appell 多项式。对导数积分，有
+\begin{align*}
+ \int_x^y\mathrm d E_n(t)&=n\int_x^y E_{n-1}(t)\,\mathrm dt,\tag{8.312a}\label{eq:m-8-312a}\\
+ E_n(y)-E_n(x)&=n\int_x^y E_{n-1}(t)\,\mathrm dt,\tag{8.312b}\label{eq:m-8-312b}\\
+ \int_x^y E_n(t)\,\mathrm dt&=\frac{E_{n+1}(y)-E_{n+1}(x)}{n+1}.\tag{8.313}\label{eq:m-8-313}
+\end{align*}
+由定义求前向差分：
+\begin{align*}
+ \Delta E_n(x)&=E_n(x+1)-E_n(x)=[2x^n-E_n(x)]-E_n(x),\tag{8.314}\label{eq:m-8-314}\\
+ \Delta E_n(x)&=2x^n-2E_n(x).\tag{8.315}\label{eq:m-8-315}
+\end{align*}
+对 $1\le m\le n$，反复应用 \eqref{eq:m-8-311}，得到
+\begin{equation*}\tag{8.316}\label{eq:m-8-316}
+ D^mE_n(x)=nD^{m-1}E_{n-1}(x)=n(n-1)\cdots(n-m+1)E_{n-m}(x).
+\end{equation*}
+因而
+\begin{equation*}\tag{8.317}\label{eq:m-8-317}
+ D^mE_n(x)=
+ \begin{cases}
+ n(n-1)\cdots(n-m+1)E_{n-m}(x),&1\le m<n,\\
+ n!,&m=n,\\
+ 0,&m>n.
+ \end{cases}
+\end{equation*}
+
+\subsection{\texorpdfstring{$E_n(x)$}{Euler 多项式} 的计算}
+
+将 \eqref{eq:m-8-307} 改写为
+\begin{equation*}\tag{8.318}\label{eq:m-8-318}
+ E_n(x)=M^{-1}x^n.
+\end{equation*}
+由 $M=1+\Delta/2$，取几何级数
+\begin{equation*}\tag{8.319}\label{eq:m-8-319}
+ M^{-1}=(1+\tfrac12\Delta)^{-1}=\sum_{m=0}^\infty(-1)^m\frac{\Delta^m}{2^m}.
+\end{equation*}
+代入可得
+\begin{align*}
+ E_n(x)&=\sum_{m=0}^\infty(-1)^m 2^{-m}\Delta^m x^n,\tag{8.320}\label{eq:m-8-320}\\
+ &=\sum_{m=0}^n(-1)^m 2^{-m}\Delta^m x^n,\tag{8.321}\label{eq:m-8-321}
+\end{align*}
+因为当 $m>n$ 时 $\Delta^m x^n=0$。前七个 Euler 多项式列于表~\ref{tab:m-8-1}。原表 $E_5$ 展开式的 $x^4$ 系数以及 $E_6$ 因式分解中的重复项均已按定义订正。
+
+\begin{table}[htbp]
+ \centering
+ \caption{前七个 Euler 多项式}
+ \label{tab:m-8-1}
+ \begin{tabular}{cl}
+  \toprule
+  $n$ & $E_n(x)$\\
+  \midrule
+  0 & $1$\\
+  1 & $x-\tfrac12$\\
+  2 & $x(x-1)$\\
+  3 & $x^3-\tfrac32 x^2+\tfrac14=(x-\tfrac12)(x^2-x-\tfrac12)$\\
+  4 & $x^4-2x^3+x=x(x-1)(x^2-x-1)$\\
+  5 & $x^5-\tfrac52x^4+\tfrac52x^2-\tfrac12$\\
+    & $\quad=(x-\tfrac12)(x^4-2x^3-x^2+2x+1)$\\
+  6 & $x^6-3x^5+5x^3-3x$\\
+    & $\quad=x(x-1)(x^4-2x^3-2x^2+3x+3)$\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+由表可看出，除常数 $E_0$ 外，$E_n$ 关于原点既非偶函数也非奇函数。奇数阶有零点 $x=1/2$，正偶数阶有零点 $x=0,1$。后文将证明这些零点结论。
+
+\subsection{用 Euler 多项式展开多项式}
+
+考虑给定系数的 $n$ 次多项式
+\begin{equation*}\tag{8.322}\label{eq:m-8-322}
+ P_n(x)=a_0+a_1x+\cdots+a_nx^n.
+\end{equation*}
+每个 $E_m$ 都是首一的 $m$ 次多项式，因此从 $E_0$ 到 $E_n$ 组成次数不超过 $n$ 的多项式空间的一组基。例如
+\begin{equation*}\tag{8.323}\label{eq:m-8-323}
+ 1=E_0(x),\quad x=\tfrac12 E_0(x)+E_1(x),\quad
+ x^2=\tfrac12 E_0(x)+E_1(x)+E_2(x).
+\end{equation*}
+一般地，写作
+\begin{align*}
+ x^n&=\sum_{m=0}^n d_m^{(n)} E_m(x),\tag{8.324}\label{eq:m-8-324}\\
+ P_n(x)&=c_0 E_0(x)+c_1 E_1(x)+\cdots+c_n E_n(x).\tag{8.325}\label{eq:m-8-325}
+\end{align*}
+对后一式作用 $M$，得到
+\begin{align*}
+ M P_n(x)&=c_0+c_1x+\cdots+c_nx^n,\tag{8.326}\label{eq:m-8-326}\\
+ c_0&=(M P_n)(0).\tag{8.327}\label{eq:m-8-327}
+\end{align*}
+对 $P_n$ 先求导，再取平均：
+\begin{align*}
+ D P_n(x)&=c_1 E_0(x)+2c_2E_1(x)+\cdots+nc_nE_{n-1}(x),\tag{8.328}\label{eq:m-8-328}\\
+ M D P_n(x)&=c_1+2c_2x+\cdots+nc_nx^{n-1},\tag{8.329}\label{eq:m-8-329}\\
+ c_1&=(M D P_n)(0).\tag{8.330}\label{eq:m-8-330}
+\end{align*}
+同样地，
+\begin{align*}
+ D^2P_n(x)&=2c_2E_0(x)+6c_3E_1(x)+\cdots+n(n-1)c_nE_{n-2}(x),\tag{8.331}\label{eq:m-8-331}\\
+ M D^2P_n(x)&=2c_2+6c_3x+\cdots+n(n-1)c_nx^{n-2},\tag{8.332}\label{eq:m-8-332}\\
+ c_2&=\frac1{2!}(M D^2P_n)(0).\tag{8.333}\label{eq:m-8-333}
+\end{align*}
+继续下去就有
+\begin{equation*}\tag{8.334}\label{eq:m-8-334}
+ c_m=\frac{(M D^mP_n)(0)}{m!}
+ =\frac{P_n^{(m)}(0)+P_n^{(m)}(1)}{2m!},\qquad 0\le m\le n .
+\end{equation*}
+这给出了用原系数 $a_j$ 计算 $c_m$ 的办法。
+
+\subsection{Fourier 展开}
+
+将 $E_n$ 从 $[0,1]$ 按 $f(x+1)=-f(x)$ 延拓，再取周期 2。当 $n\ge1$ 时，\eqref{eq:m-8-308} 保证两端相接，展开式为
+\begin{equation*}\tag{8.335}\label{eq:m-8-335}
+ E_n(x)=\frac{4n!}{\pi^{n+1}}\sum_{m=0}^\infty
+ \frac{\cos[(2m+1)\pi x-(n+1)\pi/2]}{(2m+1)^{n+1}},\quad 0\le x\le1 .
+\end{equation*}
+例如对奇数 $k$，以 $e^{\mathrm i k\pi x}$ 为基函数的系数是
+$\int_0^1 E_n(x)e^{-\mathrm i k\pi x}\,\mathrm dx
+=2n!/(\mathrm i k\pi)^{n+1}$。这一等式通过分部积分递推到 $E_0$，再将正负频率配对即得 \eqref{eq:m-8-335}。偶频率由反周期性消失。这里订正了原书的周期、振幅与相位。更多细节见 Jordan（1979）第 107 节。
+
+\subsection{生成函数}
+
+Euler 多项式的指数生成函数为
+\begin{equation*}\tag{8.336}\label{eq:m-8-336}
+ G(x,t)=\frac{2e^{xt}}{e^t+1}
+ =\sum_{n=0}^\infty E_n(x)\frac{t^n}{n!}.
+\end{equation*}
+将 $M$ 作用于左式得到 $e^{xt}$，比较系数即验证 \eqref{eq:m-8-307}。
+
+\subsection{对称关系与特殊值}
+
+生成函数可以用来导出许多性质。把 $t$ 换成 $-t$，得
+\begin{equation*}\tag{8.337}\label{eq:m-8-337}
+ G(x,-t)=\sum_{n=0}^\infty(-1)^n E_n(x)\frac{t^n}{n!}.
+\end{equation*}
+另一方面，将 $x$ 换成 $1-x$：
+\begin{align*}
+ G(1-x,t)&=\frac{2e^{(1-x)t}}{e^t+1}=\frac{2e^{-xt}}{1+e^{-t}}=G(x,-t),\tag{8.338}\label{eq:m-8-338}\\
+ G(1-x,t)&=\sum_{n=0}^\infty E_n(1-x)\frac{t^n}{n!}.\tag{8.339}\label{eq:m-8-339}
+\end{align*}
+比较系数得对称式
+\begin{equation*}\tag{8.340}\label{eq:m-8-340}
+ E_n(1-x)=(-1)^n E_n(x).
+\end{equation*}
+令 $x=1/2$：
+\begin{align*}
+ E_n(1/2)&=(-1)^n E_n(1/2),\tag{8.341}\label{eq:m-8-341}\\
+ E_{2m+1}(1/2)&=0,\qquad m\ge0.\tag{8.342}\label{eq:m-8-342}
+\end{align*}
+当 $n\ge1$，令 $x=0$，由 \eqref{eq:m-8-308} 得
+\begin{equation*}\tag{8.343}\label{eq:m-8-343}
+ E_n(0)+E_n(1)=0.
+\end{equation*}
+若 $n=2m>0$，逐步有
+\begin{align*}
+ E_{2m}(1)&=E_{2m}(0),\tag{8.344}\label{eq:m-8-344}\\
+ E_{2m}(1)&=-E_{2m}(1),\tag{8.345}\label{eq:m-8-345}\\
+ E_{2m}(1)&=0,\tag{8.346}\label{eq:m-8-346}\\
+ E_{2m}(0)&=0.\tag{8.347}\label{eq:m-8-347}
+\end{align*}
+综上，
+\begin{align*}
+ E_{2m+1}(1/2)&=0,\qquad m\ge0,\tag{8.348}\label{eq:m-8-348}\\
+ E_{2m}(0)&=E_{2m}(1)=0,\qquad m\ge1.\tag{8.349}\label{eq:m-8-349}
+\end{align*}
+
+\subsection{Euler 数}
+
+用下列 Taylor 级数定义 Euler 数 $E_n$：
+\begin{equation*}\tag{8.350}\label{eq:m-8-350}
+ \operatorname{sech}t=\frac2{e^t+e^{-t}}=\sum_{n=0}^\infty E_n\frac{t^n}{n!}.
+\end{equation*}
+左式为偶函数，故
+\begin{equation*}\tag{8.351}\label{eq:m-8-351}
+ E_{2m+1}=0,\qquad m\ge0.
+\end{equation*}
+在 \eqref{eq:m-8-336} 中令 $x=1/2$，再令 $t$ 加倍：
+\begin{align*}
+ \frac{2e^{t/2}}{e^t+1}&=\frac2{e^{t/2}+e^{-t/2}}
+ =\sum_{n=0}^\infty E_n(1/2)\frac{t^n}{n!},\tag{8.352}\label{eq:m-8-352}\\
+ \frac2{e^t+e^{-t}}&=\sum_{n=0}^\infty 2^n E_n(1/2)\frac{t^n}{n!},\tag{8.353}\label{eq:m-8-353}\\
+ E_n&=2^nE_n(1/2).\tag{8.354}\label{eq:m-8-354}
+\end{align*}
+由此也可得到奇数阶 Euler 数为零。前十个偶数阶 Euler 数见表~\ref{tab:m-8-2}。
+
+\begin{table}[htbp]
+ \centering
+ \caption{前十个偶数阶 Euler 数}
+ \label{tab:m-8-2}
+ \begin{tabular}{rr@{\qquad}rr}
+  \toprule
+  $n$ & $E_n$ & $n$ & $E_n$\\
+  \midrule
+  0 & $1$ & 10 & $-50\,521$\\
+  2 & $-1$ & 12 & $2\,702\,765$\\
+  4 & $5$ & 14 & $-199\,360\,981$\\
+  6 & $-61$ & 16 & $19\,391\,512\,145$\\
+  8 & $1\,385$ & 18 & $-2\,404\,879\,675\,441$\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+偶数阶 Euler 数的绝对值增长很快。对 $m\ge1$，原书给出下界
+\begin{equation*}\tag{8.355}\label{eq:m-8-355}
+ |E_{2m}|>8\sqrt{\frac m\pi}\left(\frac{4m}{\pi e}\right)^{2m}.
+\end{equation*}
+由 \eqref{eq:m-8-335} 在 $x=1/2$ 处的交错级数和 Stirling 下界可验证此式。原书还给出一个不易直接看出的显式求和式：
+\begin{equation*}\tag{8.356}\label{eq:m-8-356}
+ E_{2m}=\mathrm i\sum_{j=1}^{2m+1}\sum_{\ell=0}^j
+ \binom j\ell\frac{(-1)^\ell(j-2\ell)^{2m+1}}{2^j\mathrm i^j j},
+ \qquad \mathrm i^2=-1.
+\end{equation*}
+可由 $-\log(1+\mathrm i\sinh t)$ 的幂级数验证。将它求导后乘以 $\mathrm i$ 得 $\operatorname{sech}t-\mathrm i\tanh t$，偶次项来自 $\operatorname{sech}t$。在对数的第 $j$ 项中展开 $(e^t-e^{-t})^j$，即可得到 \eqref{eq:m-8-356}。
+
+\subsection{例题}
+
+\paragraph{8.8.8.1 求一个有限和}
+设
+\begin{equation*}\tag{8.357}\label{eq:m-8-357}
+ y_k=\sum_{j=1}^k(-1)^j j^n.
+\end{equation*}
+用定义式 \eqref{eq:m-8-307} 将幂换为平均值，再交错抵消：
+\begin{equation*}\tag{8.358}\label{eq:m-8-358}
+ \begin{aligned}
+ y_k&=\sum_{j=1}^k(-1)^j M E_n(j)
+ =\tfrac12\sum_{j=1}^k(-1)^j[E_n(j)+E_n(j+1)]\\
+ &=\tfrac12(-1)^k E_n(k+1)-\tfrac12 E_n(1).
+ \end{aligned}
+\end{equation*}
+
+\paragraph{8.8.8.2 计算前三个 Euler 多项式}
+按 \eqref{eq:m-8-321} 计算：
+\begin{align*}
+ E_0(x)&=1,\tag{8.359}\label{eq:m-8-359}\\
+ E_1(x)&=x-\tfrac12\Delta x=x-\tfrac12,\tag{8.360}\label{eq:m-8-360}\\
+ E_2(x)&=x^2-\tfrac12\Delta x^2+\tfrac14\Delta^2x^2
+ =x^2-\tfrac12(2x+1)+\tfrac14\cdot2=x^2-x.\tag{8.361}\label{eq:m-8-361}
+\end{align*}
+次数更高时也可用同样方法。
+
+\paragraph{8.8.8.3 展开二次多项式}
+令 $P_2(x)=1+x+x^2$。由 §8.8.3，
+\begin{align*}
+ P_2(x)&=c_0E_0(x)+c_1E_1(x)+c_2E_2(x),\tag{8.362}\label{eq:m-8-362}\\
+ c_0&=(M P_2)(0),\quad c_1=(M DP_2)(0),\quad
+ c_2=\tfrac12(M D^2P_2)(0).\tag{8.363}\label{eq:m-8-363}
+\end{align*}
+在 0、1 处取值并平均：
+\begin{align*}
+ c_0&=\tfrac12(1+3)=2,\tag{8.364}\label{eq:m-8-364}\\
+ c_1&=\tfrac12(1+3)=2,\tag{8.365}\label{eq:m-8-365}\\
+ c_2&=\tfrac12\cdot2=1.\tag{8.366}\label{eq:m-8-366}
+\end{align*}
+因此
+\begin{equation*}\tag{8.367}\label{eq:m-8-367}
+ 1+x+x^2=2E_0(x)+2E_1(x)+E_2(x).
+\end{equation*}
+
+\paragraph{8.8.8.4 关于中点的对称性}
+采用新变量
+\begin{equation*}\tag{8.368}\label{eq:m-8-368}
+ y=x-\tfrac12
+\end{equation*}
+并记 $\overline E_n(y)=E_n(y+\tfrac12)$。由表~\ref{tab:m-8-1}，
+\begin{equation*}\tag{8.369}\label{eq:m-8-369}
+ \begin{gathered}
+ \overline E_0=1,\qquad \overline E_1=y,\qquad \overline E_2=y^2-\tfrac14,\\
+ \overline E_3=y(y^2-\tfrac34),\qquad
+ \overline E_4=(y^2-\tfrac14)(y^2-\tfrac54).
+ \end{gathered}
+\end{equation*}
+借助 \eqref{eq:m-8-340}，$\overline E_n$ 在 $n$ 为偶数时为偶函数，在 $n$ 为奇数时为奇函数。正偶数阶的两个零点平移到 $y=\pm1/2$，奇数阶的中点零点平移到 $y=0$，于是
+\begin{align*}
+ \overline E_{2m+1}(y)&=y P_{2m}^{(1)}(y),&m&\ge0,\tag{8.370a}\label{eq:m-8-370a}\\
+ \overline E_{2m}(y)&=(y^2-\tfrac14) P_{2m-2}^{(2)}(y),&m&\ge1,\tag{8.370b}\label{eq:m-8-370b}
+\end{align*}
+其中 $P_{2m}^{(1)}$、$P_{2m-2}^{(2)}$ 是次数分别为 $2m$、$2m-2$ 的偶多项式。
+% ===== END chapters/08-euler-polynomials.tex =====
+
+% ===== BEGIN chapters/08-functional-equations.tex =====
+% 原书印页 415–426，上传 PDF 第 439–450 页。
+\section{函数方程}
+
+函数方程的未知量是函数。它常以一种特征来刻画一类函数。例如，周期为 $P$ 的函数以及偶函数、奇函数分别满足
+\begin{equation*}\tag{8.371}\label{eq:m-8-371}
+ f(x+P)=f(x).
+\end{equation*}
+\begin{equation*}\tag{8.372}\label{eq:m-8-372}
+ E(-x)=E(x),\qquad O(-x)=-O(x).
+\end{equation*}
+本节以初等例子说明怎样根据方程的结构选取求解方法。相关证明以及在自然科学、社会科学和工程中的应用，见本章的文献说明。除非另有说明，考虑连续函数，在求导的推导中假设存在所需的导数。
+
+\subsection{平移不变性与尺度不变性}
+设两个变量共同平移时函数值不变：
+\begin{equation*}\tag{8.373}\label{eq:m-8-373}
+ f(x+a,y+a)=f(x,y)\qquad(a\in\mathbb R).
+\end{equation*}
+在物理学中，系统能量对空间变量的共同平移不变，相关的对称性对应于线动量守恒。取 $a=-y$ 即得
+\begin{equation*}\tag{8.374}\label{eq:m-8-374}
+ f(x,y)=F(x-y),
+\end{equation*}
+其中 $F$ 是任意单变量函数。三个变量的情形为
+\begin{equation*}\tag{8.375}\label{eq:m-8-375}
+ f(x+a,y+a,z+a)=f(x,y,z),
+\end{equation*}
+\begin{equation*}\tag{8.376}\label{eq:m-8-376}
+ f(x,y,z)=F(x-y,x-z,y-z).
+\end{equation*}
+三个差值中只有两个独立，取 $a=-z$ 可只用 $x-z,y-z$ 表示。这里要求对任意 $a$ 都成立。若只给定一个非零的 $a$，只能推出沿共同平移方向的周期性。
+
+尺度不变性表示相同的单位缩放不改变函数值：
+\begin{equation*}\tag{8.377}\label{eq:m-8-377}
+ f(ax,ay)=f(x,y)\qquad(a>0).
+\end{equation*}
+在 $y>0$ 的区域取 $a=1/y$ 得
+\begin{equation*}\tag{8.378}\label{eq:m-8-378}
+ f(x,y)=G(x/y).
+\end{equation*}
+若 $y<0$，可从 $y=-1$ 的截面得到另一单变量函数。三个变量的相应结果是
+\begin{equation*}\tag{8.379}\label{eq:m-8-379}
+ h(ax,ay,az)=h(x,y,z)\qquad(a>0),
+\end{equation*}
+\begin{equation*}\tag{8.380}\label{eq:m-8-380}
+ h(x,y,z)=H(x/z,y/z)\qquad(z>0).
+\end{equation*}
+原书还列出 $x/y$，在有定义时它由另外两个比值确定。
+
+\subsection{周期为 1 的函数}
+$f(x+1)=f(x)$ 刻画 1 周期函数。例子有
+\begin{equation*}\tag{8.381a}\label{eq:m-8-381a}
+ f_1(x)=1,\qquad f_2(x)=\sin(2\pi x),
+\end{equation*}
+\begin{equation*}\tag{8.381b}\label{eq:m-8-381b}
+ f_3(x)=\frac{\cos(2\pi x)}{1+\tfrac12\cos(4\pi x)},
+\end{equation*}
+\begin{equation*}\tag{8.381c}\label{eq:m-8-381c}
+ f_4(x)=\begin{cases}1,&0<x<3/4,\\0,&3/4<x<1,\end{cases}
+\end{equation*}
+\begin{equation*}\tag{8.381d}\label{eq:m-8-381d}
+ f_5(x)=\sum_{j=1}^\infty\frac{\sin(2\pi jx)}{j^2}.
+\end{equation*}
+$f_4$ 在 $[0,1)$ 的分界点可指定值，再按周期延拓。$f_5$ 的级数一致收敛，因而是连续函数。
+
+\subsection{平方值满足加法关系}
+求满足
+\begin{equation*}\tag{8.382}\label{eq:m-8-382}
+ f(x+y)^2=f(x)^2+f(y)^2
+\end{equation*}
+的所有实值函数。取 $x=y=0$ 得
+\begin{equation*}\tag{8.383}\label{eq:m-8-383}
+ f(0)^2=f(0)^2+f(0)^2,
+\end{equation*}
+故 $f(0)=0$。再取 $y=-x$，得到
+\begin{equation*}\tag{8.384}\label{eq:m-8-384}
+ f(x-x)^2=f(x)^2+f(-x)^2,
+\end{equation*}
+\begin{equation*}\tag{8.385}\label{eq:m-8-385}
+ f(0)^2=f(x)^2+f(-x)^2,
+\end{equation*}
+\begin{equation*}\tag{8.386}\label{eq:m-8-386}
+ 0=f(x)^2+f(-x)^2.
+\end{equation*}
+平方为非负数，因此唯一解是
+\begin{equation*}\tag{8.387}\label{eq:m-8-387}
+ f(x)=0\qquad(x\in\mathbb R).
+\end{equation*}
+
+\subsection{复合函数方程}
+若 $g,h$ 已知，且 $g$ 在所考察的定义域上可逆，则
+\begin{equation*}\tag{8.388}\label{eq:m-8-388}
+ f(g(x))=h(x)
+\end{equation*}
+在 $g$ 的值域上给出
+\begin{equation*}\tag{8.389}\label{eq:m-8-389}
+ f(t)=h(g^{-1}(t)).
+\end{equation*}
+以下三个例子说明换元法。先考虑
+\begin{equation*}\tag{8.390}\label{eq:m-8-390}
+ f\left(\frac{x}{1+x}\right)=x+2x^2,\qquad x\ne-1.
+\end{equation*}
+取
+\begin{equation*}\tag{8.391}\label{eq:m-8-391}
+ t=\frac{x}{1+x}\quad\Longleftrightarrow\quad x=\frac{t}{1-t},\qquad t\ne1.
+\end{equation*}
+代入得
+\begin{equation*}\tag{8.392}\label{eq:m-8-392}
+ f(t)=\frac{t}{1-t}+\frac{2t^2}{(1-t)^2}=\frac{t(1+t)}{(1-t)^2}.
+\end{equation*}
+改记自变量，则
+\begin{equation*}\tag{8.393}\label{eq:m-8-393}
+ f(x)=\frac{x(1+x)}{(1-x)^2},\qquad x\ne1.
+\end{equation*}
+原书用 $f(1)=\infty$ 表示发散。准确地说，
+\begin{equation*}\tag{8.394}\label{eq:m-8-394}
+ \lim_{t\to1} f(t)=+\infty.
+\end{equation*}
+该复合方程没有指定 $f(1)$ 的值。
+
+第二例令 $t=x+4$，可把
+\begin{equation*}\tag{8.395}\label{eq:m-8-395}
+ f(x+4)=\frac{x^2}{1+x},\qquad x\ne-1
+\end{equation*}
+化为
+\begin{equation*}\tag{8.396}\label{eq:m-8-396}
+ f(t)=\frac{(t-4)^2}{t-3},\qquad t\ne3.
+\end{equation*}
+第三例令 $t=\ln x$，即 $x=e^t$，从而
+\begin{equation*}\tag{8.397}\label{eq:m-8-397}
+ f(\ln x)=x^2-1,\qquad x>0,
+\end{equation*}
+\begin{equation*}\tag{8.398}\label{eq:m-8-398}
+ f(t)=e^{2t}-1,\qquad t\in\mathbb R.
+\end{equation*}
+
+\subsection{含乘积和和式的函数方程}
+对 $f(xy)=f(x)f(y)-f(x+y)+1$，取 $y=1$：
+\begin{equation*}\tag{8.399}\label{eq:m-8-399}
+ f(x)=f(1)f(x)-f(x+1)+1,
+\end{equation*}
+\begin{equation*}\tag{8.400}\label{eq:m-8-400}
+ f(x+1)=[f(1)-1]f(x)+1.
+\end{equation*}
+当 $f(1)=1$ 时，
+\begin{equation*}\tag{8.401}\label{eq:m-8-401}
+ f(x+1)=1,\qquad\text{故 }f(x)=1.
+\end{equation*}
+当 $f(1)=2$ 时，
+\begin{equation*}\tag{8.402}\label{eq:m-8-402}
+ f(x+1)=f(x)+1.
+\end{equation*}
+在原式以 $x+1$ 代替 $x$ 再相减，得 $f(xy+y)-f(xy)=f(y)-1$。当 $y\ne0$ 时 $xy$ 可任取。又由 \eqref{eq:m-8-402} 得 $f(0)=1$。所以 $f-1$ 可加，结合连续性和 $f(1)-1=1$，得到
+\begin{equation*}\tag{8.403}\label{eq:m-8-403}
+ f(x)=x+1.
+\end{equation*}
+以上两个函数可直接代回验证。$f(1)\ne1,2$ 的情况留作思考。
+
+\subsection{含反射的线性方程}
+对实常数 $a,b,c$，先试设
+\begin{equation*}\tag{8.404}\label{eq:m-8-404}
+ f(x)=A+Bx.
+\end{equation*}
+代入
+\begin{equation*}\tag{8.405}\label{eq:m-8-405}
+ af(x-1)+bf(1-x)=cx
+\end{equation*}
+并合并同类项，得到
+\begin{equation*}\tag{8.406}\label{eq:m-8-406}
+ [(a+b)A-(a-b)B]+(a-b)Bx=cx,
+\end{equation*}
+\begin{equation*}\tag{8.407}\label{eq:m-8-407}
+ (a+b)A-(a-b)B=0,\qquad(a-b)B=c.
+\end{equation*}
+当 $a+b$ 与 $a-b$ 均非零，
+\begin{equation*}\tag{8.408}\label{eq:m-8-408}
+ A=\frac{a-b}{a+b}B,\qquad B=\frac c{a-b},
+\end{equation*}
+\begin{equation*}\tag{8.409}\label{eq:m-8-409}
+ A=\frac c{a+b},
+\end{equation*}
+\begin{equation*}\tag{8.410}\label{eq:m-8-410}
+ f(x)=\frac c{a+b}+\frac c{a-b}x.
+\end{equation*}
+令 $t=x-1$，分离方程的偶部和奇部，得到 $(a+b)f_{\mathrm e}(t)=c$、$(a-b)f_{\mathrm o}(t)=ct$。这也证明了非退化时的唯一性。若任一系数为零且 $c\ne0$，则无解。若 $c=0$，对应零系数的偶部或奇部可任取，其余部分须为零。
+
+\subsection{含倒数的线性方程}
+在
+\begin{equation*}\tag{8.411}\label{eq:m-8-411}
+ 2f(x)-3f(1/x)=x^2\qquad(x\ne0)
+\end{equation*}
+中以 $1/x$ 代入得
+\begin{equation*}\tag{8.412}\label{eq:m-8-412}
+ 2f(1/x)-3f(x)=1/x^2.
+\end{equation*}
+分别乘以 2、3 后相加，得 $-5f(x)=2x^2+3/x^2$，故
+\begin{equation*}\tag{8.413}\label{eq:m-8-413}
+ f(x)=-\tfrac25x^2-\tfrac{3}{5x^2}\qquad(x\ne0).
+\end{equation*}
+
+\subsection{由中间变量联系的加法与乘法方程}
+对加法式
+\begin{equation*}\tag{8.414}\label{eq:m-8-414}
+ f(x,y)+f(y,z)=f(x,z),
+\end{equation*}
+取 $z=0$ 得
+\begin{equation*}\tag{8.415}\label{eq:m-8-415}
+ f(x,y)+f(y,0)=f(x,0).
+\end{equation*}
+令 $g(x)=f(x,0)$，即可写出通解
+\begin{equation*}\tag{8.416}\label{eq:m-8-416}
+ f(x,y)=g(x)-g(y).
+\end{equation*}
+这里 $g$ 可以任取。对于乘法式
+\begin{equation*}\tag{8.417}\label{eq:m-8-417}
+ f(x,y)f(y,z)=f(x,z),
+\end{equation*}
+先设 $f$ 取正值。取对数得到
+\begin{equation*}\tag{8.418}\label{eq:m-8-418}
+ \ln f(x,y)+\ln f(y,z)=\ln f(x,z),
+\end{equation*}
+\begin{equation*}\tag{8.419}\label{eq:m-8-419}
+ F(x,y)+F(y,z)=F(x,z),
+\end{equation*}
+\begin{equation*}\tag{8.420}\label{eq:m-8-420}
+ F(x,y)=\ln f(x,y).
+\end{equation*}
+从而
+\begin{equation*}\tag{8.421}\label{eq:m-8-421}
+ F(x,y)=G(x)-G(y),
+\end{equation*}
+\begin{equation*}\tag{8.422}\label{eq:m-8-422}
+ f(x,y)=\frac{\Phi(x)}{\Phi(y)},
+\end{equation*}
+\begin{equation*}\tag{8.423}\label{eq:m-8-423}
+ \Phi(x)=e^{G(x)}.
+\end{equation*}
+对于任意实值解，若某个 $f(s,s)=0$，则 $f(x,s)$ 与 $f(s,y)$ 都为零，故 $f\equiv0$。否则每个 $f(x,x)=1$，且 $f(x,y)f(y,x)=1$。以 $\Phi(x)=f(x,0)$ 即可得到同一商式，且 $\Phi$ 处处非零。
+
+\subsection{Jensen 方程}
+Jensen 方程为
+\begin{equation*}\tag{8.424}\label{eq:m-8-424}
+ f\left(\frac{x+y}2\right)=\frac{f(x)+f(y)}2.
+\end{equation*}
+对可微函数分别关于 $x,y$ 求导：
+\begin{equation*}\tag{8.425a}\label{eq:m-8-425a}
+ \tfrac12 f'\left(\frac{x+y}2\right)=\tfrac12 f'(x),
+\end{equation*}
+\begin{equation*}\tag{8.425b}\label{eq:m-8-425b}
+ \tfrac12 f'\left(\frac{x+y}2\right)=\tfrac12 f'(y).
+\end{equation*}
+两式左侧相同，所以
+\begin{equation*}\tag{8.426}\label{eq:m-8-426}
+ f'(x)=f'(y)=A,
+\end{equation*}
+\begin{equation*}\tag{8.427}\label{eq:m-8-427}
+ f(x)=Ax+B.
+\end{equation*}
+其中 $A,B$ 任意。只假设连续也足够：记 $g=f-f(0)$，由 $g(x/2)=g(x)/2$ 和原式得 $g$ 可加，再由连续性得线性。
+
+\subsection{Pexider 方程}
+第一种 Pexider 方程为
+\begin{equation*}\tag{8.428}\label{eq:m-8-428}
+ f(x+y)=g(x)+h(y).
+\end{equation*}
+分别求偏导得
+\begin{equation*}\tag{8.429}\label{eq:m-8-429}
+ f'(x+y)=g'(x),\qquad f'(x+y)=h'(y),
+\end{equation*}
+\begin{equation*}\tag{8.430}\label{eq:m-8-430}
+ g'(x)=h'(y)=A.
+\end{equation*}
+因为 $x,y$ 可独立选取，$A$ 为常数。积分并令 $x=y=0$，得到
+\begin{equation*}\tag{8.431}\label{eq:m-8-431}
+ f(x)=Ax+B,\quad g(x)=Ax+C,\quad h(x)=Ax+D,
+\end{equation*}
+\begin{equation*}\tag{8.432}\label{eq:m-8-432}
+ f(0)=g(0)+h(0),\qquad B=C+D.
+\end{equation*}
+第二种方程为
+\begin{equation*}\tag{8.433}\label{eq:m-8-433}
+ f(x+y)=g(x)h(y).
+\end{equation*}
+求导得到
+\begin{equation*}\tag{8.434}\label{eq:m-8-434}
+ f'(x+y)=g'(x)h(y)=g(x)h'(y).
+\end{equation*}
+若 $f\not\equiv0$，则 $g,h$ 均处处非零。否则固定有零点的变量、变动另一变量，就会使 $f\equiv0$。因此可除以 $g(x)h(y)$，得到
+\begin{equation*}\tag{8.435}\label{eq:m-8-435}
+ \frac{g'(x)}{g(x)}=\frac{h'(y)}{h(y)}=A,
+\end{equation*}
+\begin{equation*}\tag{8.436}\label{eq:m-8-436}
+ f(x)=Be^{Ax},\qquad g(x)=Ce^{Ax},\qquad h(x)=De^{Ax},
+\end{equation*}
+\begin{equation*}\tag{8.437}\label{eq:m-8-437}
+ f(0)=g(0)h(0),\qquad B=CD.
+\end{equation*}
+当 $f\equiv0$ 时，$g,h$ 至少一者恒为零，另一者任意。
+
+第三种方程在 $x,y>0$ 上考虑：
+\begin{equation*}\tag{8.438}\label{eq:m-8-438}
+ f(xy)=g(x)+h(y).
+\end{equation*}
+分别求导，乘以 $x$ 或 $y$，得
+\begin{equation*}\tag{8.439}\label{eq:m-8-439}
+ yf'(xy)=g'(x),\qquad xf'(xy)=h'(y),
+\end{equation*}
+\begin{equation*}\tag{8.440}\label{eq:m-8-440}
+ xg'(x)=yh'(y)=A.
+\end{equation*}
+积分有
+\begin{equation*}\tag{8.441}\label{eq:m-8-441}
+ f(x)=A\ln x+B,\quad g(x)=A\ln x+C,\quad h(x)=A\ln x+D,
+\end{equation*}
+\begin{equation*}\tag{8.442}\label{eq:m-8-442}
+ B=C+D.
+\end{equation*}
+积分常数写在对数之外，故也涵盖 $A=0$ 的常值解。若方程要求在全实轴成立，分别令 $x=0$、$y=0$ 会迫使各函数为常值。
+
+第四种方程也在正实数上考虑：
+\begin{equation*}\tag{8.443}\label{eq:m-8-443}
+ f(xy)=g(x)h(y).
+\end{equation*}
+取 $x=e^s,y=e^t$，化为 \eqref{eq:m-8-433}。非零解为
+\begin{equation*}\tag{8.444}\label{eq:m-8-444}
+ f(x)=Bx^A,\qquad g(x)=Cx^A,\qquad h(x)=Dx^A,
+\end{equation*}
+\begin{equation*}\tag{8.445}\label{eq:m-8-445}
+ f(1)=g(1)h(1),\qquad B=CD.
+\end{equation*}
+零解情形同 \eqref{eq:m-8-433}。在上述各方程中令 $g=h=f$，得到四种 Cauchy 方程：
+\begin{equation*}\tag{8.446}\label{eq:m-8-446}
+ \begin{cases}f(x+y)=f(x)+f(y),\\f(xy)=f(x)+f(y),\\f(x+y)=f(x)f(y),\\f(xy)=f(x)f(y).\end{cases}
+\end{equation*}
+
+\subsection{幂次齐性方程}
+设 $x,y>0$，且 $f(xy)=y^k f(x)$。对 $y$ 求导再令 $y=1$：
+\begin{equation*}\tag{8.447}\label{eq:m-8-447}
+ xf'(xy)=ky^{k-1}f(x),
+\end{equation*}
+\begin{equation*}\tag{8.448}\label{eq:m-8-448}
+ xf'(x)=kf(x).
+\end{equation*}
+对非零解积分得
+\begin{equation*}\tag{8.449}\label{eq:m-8-449}
+ \ln|f(x)|=k\ln x+\ln|C|,
+\end{equation*}
+\begin{equation*}\tag{8.450}\label{eq:m-8-450}
+ f(x)=Cx^k.
+\end{equation*}
+取 $C=0$ 即得零解。在原式中令 $x=1$，也能直接得到该形式。
+
+\subsection{割线斜率等于中点处的导数}
+所求方程为
+\begin{equation*}\tag{8.451}\label{eq:m-8-451}
+ \frac{f(x)-f(y)}{x-y}=f'\left(\frac{x+y}2\right)\qquad(x\ne y).
+\end{equation*}
+令 $x=y+h$，得到
+\begin{equation*}\tag{8.452}\label{eq:m-8-452}
+ \frac{f(y+h)-f(y)}h=f'(y+h/2).
+\end{equation*}
+取 $h\to0$ 只给出 $f'(y)=f'(y)$。改从
+\begin{equation*}\tag{8.453}\label{eq:m-8-453}
+ f(x)-f(y)=(x-y)f'\left(\frac{x+y}2\right)
+\end{equation*}
+出发，在 $f$ 有三阶导数时，先对 $x$ 求导，再对 $y$ 求导：
+\begin{equation*}\tag{8.454}\label{eq:m-8-454}
+ f'(x)=f'\left(\frac{x+y}2\right)+\frac{x-y}2f''\left(\frac{x+y}2\right),
+\end{equation*}
+\begin{equation*}\tag{8.455}\label{eq:m-8-455}
+ 0=\frac{x-y}4 f'''\left(\frac{x+y}2\right).
+\end{equation*}
+每个实数都可作为两不同实数的中点，所以
+\begin{equation*}\tag{8.456}\label{eq:m-8-456}
+ f'''(x)=0,
+\end{equation*}
+\begin{equation*}\tag{8.457}\label{eq:m-8-457}
+ f(x)=Ax^2+Bx+C,
+\end{equation*}
+其中 $A,B,C$ 任意。代回可验证充分性。
+
+\subsection{积分型函数方程}
+求连续函数 $f$，使
+\begin{equation*}\tag{8.458}\label{eq:m-8-458}
+ \int_0^x f(t)\,\mathrm dt=x\sqrt{f(0)f(x)},\qquad x>0.
+\end{equation*}
+这表示函数在 $[0,x]$ 上的平均值等于两端函数值的几何平均。若 $f(0)=0$，则 $f\equiv0$。若 $f(0)<0$，充分小的正 $x$ 令左边为负，右边却非负。以下设 $f(0)>0$，令
+\begin{equation*}\tag{8.459}\label{eq:m-8-459}
+ g(x)=\sqrt{f(x)/f(0)}.
+\end{equation*}
+由于 $g(0)=1$，下式左边对 $x>0$ 恒正：
+\begin{equation*}\tag{8.460}\label{eq:m-8-460}
+ \int_0^x g(t)^2\,\mathrm dt=xg(x).
+\end{equation*}
+因此 $g(x)>0$，并且可由上式求导：
+\begin{equation*}\tag{8.461}\label{eq:m-8-461}
+ g(x)^2=xg'(x)+g(x).
+\end{equation*}
+令 $v=1/g$，则 $xv'=v-1$，从而 $v=1+cx$。把常数按符号区分，得到
+\begin{equation*}\tag{8.462}\label{eq:m-8-462}
+ g(x)=\begin{cases}(1-cx)^{-1},&c>0,\ 0\le x<1/c,\\(1+cx)^{-1},&c\ge0,\ x\ge0.\end{cases}
+\end{equation*}
+若要求在整个半轴上有定义且有界，则
+\begin{equation*}\tag{8.463}\label{eq:m-8-463}
+ f(x)=\frac{f(0)}{(1+cx)^2},\qquad c\ge0,\quad f(0)\ge0.
+\end{equation*}
+这包括零解，并可直接积分核对。
+
+\subsection{D’Alembert 方程}
+D’Alembert 方程为
+\begin{equation*}\tag{8.464}\label{eq:m-8-464}
+ f(x+y)+f(x-y)=2f(x)f(y).
+\end{equation*}
+两个常值解是
+\begin{equation*}\tag{8.465}\label{eq:m-8-465}
+ f(x)=0,\qquad f(x)=1.
+\end{equation*}
+取 $x=0$，然后在原式取 $y=0$，得
+\begin{equation*}\tag{8.466}\label{eq:m-8-466}
+ f(y)+f(-y)=2f(0)f(y),
+\end{equation*}
+\begin{equation*}\tag{8.467}\label{eq:m-8-467}
+ 2f(x)=2f(x)f(0).
+\end{equation*}
+非零解必有 $f(0)=1$，故
+\begin{equation*}\tag{8.468}\label{eq:m-8-468}
+ f(-y)=f(y).
+\end{equation*}
+对原式关于 $y$ 求两次导数，再令 $y=0$：
+\begin{equation*}\tag{8.469}\label{eq:m-8-469}
+ f''(x+y)+f''(x-y)=2f(x)f''(y),
+\end{equation*}
+\begin{equation*}\tag{8.470}\label{eq:m-8-470}
+ f''(x)=f''(0)f(x).
+\end{equation*}
+非零连续解实际上有这些导数。取充分小的 $h>0$ 使 $\int_0^hf(t)\,\mathrm dt\ne0$。在原式两边关于 $y$ 从 0 积分到 $h$，可把 $f(x)$ 写成 $\int_{x-h}^{x+h}f(t)\,\mathrm dt$ 的常数倍。重复使用这一等式即可提高可微阶数。
+
+令 $k=f''(0)$，解二阶常系数微分方程，得
+\begin{equation*}\tag{8.471}\label{eq:m-8-471}
+ \begin{cases}A\cosh(\sqrt k\,x)+B\sinh(\sqrt k\,x),&k>0,\\A+Bx,&k=0,\\ A\cos(\sqrt{|k|}\,x)+B\sin(\sqrt{|k|}\,x),&k<0.\end{cases}
+\end{equation*}
+用偶性与 $f(0)=1$ 确定系数，再将零解列入：
+\begin{equation*}\tag{8.472}\label{eq:m-8-472}
+ f(x)=\begin{cases}\cosh(\sqrt k\,x),&k>0,\\0\text{ 或 }1,&k=0,\\\cos(\sqrt{|k|}\,x),&k<0.\end{cases}
+\end{equation*}
+由三角函数和双曲函数的加法公式可核验。
+
+\paragraph{说明}
+函数方程的基本概念见 Castillo 与 Ruiz-Cobo（1992）第 1.4 节。一个函数方程可能有多个解，也可能无解。例如
+\begin{equation*}\tag{8.473}\label{eq:m-8-473}
+ f(x)-f(-x)=1
+\end{equation*}
+在 $x=0$ 即矛盾。换元或求导有时只保留原方程的必要条件，求得候选函数后应逐个代回。本节利用连续性或所需的高阶导数，把一些函数方程化为微分方程。此方法详见 Castillo 与 Ruiz-Cobo（1992）第 6 章。Small（2007）第 5 章还列出若干寻找解的思路。
+% ===== END chapters/08-functional-equations.tex =====
+
+
+% ===== BEGIN chapters/08-unit-circle-equation.tex =====
+% 原书印页 427–435，上传 PDF 第 451–459 页。
+\section{函数方程 \texorpdfstring{$f(x)^2+g(x)^2=1$}{f² + g² = 1}}
+
+考虑
+\begin{equation*}\tag{8.474}\label{eq:m-8-474}
+ f(x)^2+g(x)^2=1.
+\end{equation*}
+它与三角函数方程
+\begin{equation*}\tag{8.475}\label{eq:m-8-475}
+ f(x)f(y)+g(x)g(y)=f(x-y)
+\end{equation*}
+相关。若 $f(0)=1$，在 \eqref{eq:m-8-475} 中令 $y=x$ 就得到 \eqref{eq:m-8-474}。三角函数
+\begin{equation*}\tag{8.476}\label{eq:m-8-476}
+ f(x)=\cos x,\qquad g(x)=\sin x
+\end{equation*}
+满足两个方程。从 \eqref{eq:m-8-474} 本身无法推出 \eqref{eq:m-8-475}。最简单的一些常值解为
+\begin{equation*}\tag{8.477}\label{eq:m-8-477}
+ (f,g)=(1,0),\quad(0,1),\quad(-1,0),\quad(0,-1).
+\end{equation*}
+也能构造在 $0$ 处不连续的解：
+\begin{equation*}\tag{8.478}\label{eq:m-8-478}
+ f(x)=\theta(x),\qquad g(x)=1-\theta(x),
+\end{equation*}
+其中
+\begin{equation*}\tag{8.479}\label{eq:m-8-479}
+ \theta(x)=\begin{cases}1,&x\ge0,\\0,&x<0.\end{cases}
+\end{equation*}
+原书将 $g(x)$ 写成 $\theta(-x)$，会在 $x=0$ 取出 $f(0)=g(0)=1$。无论如何，
+\begin{equation*}\tag{8.480}\label{eq:m-8-480}
+ -1\le f(x)\le1,\qquad -1\le g(x)\le1.
+\end{equation*}
+以下研究连续解，在求导时另假设所需的可微性。解既可以周期振荡，也可以非周期振荡。
+
+\subsection{两类典型的周期函数}
+三角函数与 Jacobi 椭圆函数 $\operatorname{cn}x,\operatorname{sn}x$ 都满足 \eqref{eq:m-8-474}。对于三角函数，
+\begin{equation*}\tag{8.481a}\label{eq:m-8-481a}
+ \cos^2x+\sin^2x=1,
+\end{equation*}
+\begin{equation*}\tag{8.481b}\label{eq:m-8-481b}
+ \cos(-x)=\cos x,\qquad\sin(-x)=-\sin x,
+\end{equation*}
+\begin{equation*}\tag{8.481c}\label{eq:m-8-481c}
+ (\cos x)'=-\sin x,\qquad(\sin x)'=\cos x,
+\end{equation*}
+\begin{equation*}\tag{8.481d}\label{eq:m-8-481d}
+ \cos(x+2\pi)=\cos x,\qquad\sin(x+2\pi)=\sin x,
+\end{equation*}
+\begin{equation*}\tag{8.481e}\label{eq:m-8-481e}
+ \cos 0=1,\quad\cos(\pi/2)=0,\quad\cos\pi=-1,\quad\cos(3\pi/2)=0,
+\end{equation*}
+\begin{equation*}\tag{8.481f}\label{eq:m-8-481f}
+ \sin 0=0,\quad\sin(\pi/2)=1,\quad\sin\pi=0,\quad\sin(3\pi/2)=-1,
+\end{equation*}
+\begin{equation*}\tag{8.481g}\label{eq:m-8-481g}
+ \cos(2x)=2\cos^2x-1,\qquad\sin(2x)=2\sin x\cos x.
+\end{equation*}
+它们也是初值问题的解，方程与初值为
+\begin{equation*}\tag{8.481h}\label{eq:m-8-481h}
+ y''+y=0,
+\end{equation*}
+\begin{equation*}\tag{8.481i}\label{eq:m-8-481i}
+ \cos x:\quad y(0)=1,\qquad y'(0)=0,
+\end{equation*}
+\begin{equation*}\tag{8.481j}\label{eq:m-8-481j}
+ \sin x:\quad y(0)=0,\qquad y'(0)=1.
+\end{equation*}
+本节的 Jacobi 函数取模数 $1/\sqrt2$，即参数 $m=1/2$。它们分别满足
+\begin{equation*}\tag{8.482a}\label{eq:m-8-482a}
+ \begin{aligned} y''+y^3&=0&&(\operatorname{cn}),\\y''+\tfrac32 y-y^3&=0&&(\operatorname{sn}),\end{aligned}
+\end{equation*}
+\begin{equation*}\tag{8.482b}\label{eq:m-8-482b}
+ \operatorname{cn}x:\quad y(0)=1,\qquad y'(0)=0,
+\end{equation*}
+\begin{equation*}\tag{8.482c}\label{eq:m-8-482c}
+ \operatorname{sn}x:\quad y(0)=0,\qquad y'(0)=1.
+\end{equation*}
+原书对两者写了同一三次振子方程。由下面的导数公式可直接验证上述区别。为简便，将 $\operatorname{cn}x,\operatorname{sn}x,\operatorname{dn}x$ 记作 $c,s,d$。首先，
+\begin{equation*}\tag{8.483a}\label{eq:m-8-483a}
+ c^2+s^2=1,
+\end{equation*}
+\begin{equation*}\tag{8.483b}\label{eq:m-8-483b}
+ \operatorname{cn}(-x)=c,\qquad \operatorname{sn}(-x)=-s,
+\end{equation*}
+\begin{equation*}\tag{8.483c}\label{eq:m-8-483c}
+ c'=-ds,\qquad s'=dc,
+\end{equation*}
+\begin{equation*}\tag{8.483d}\label{eq:m-8-483d}
+ \operatorname{cn}(x+T)=c,\qquad\operatorname{sn}(x+T)=s.
+\end{equation*}
+特殊值为
+\begin{equation*}\tag{8.483e}\label{eq:m-8-483e}
+ \operatorname{cn}0=1,\quad\operatorname{cn}(T/4)=0,\quad\operatorname{cn}(T/2)=-1,\quad\operatorname{cn}(3T/4)=0,
+\end{equation*}
+\begin{equation*}\tag{8.483f}\label{eq:m-8-483f}
+ \operatorname{sn}0=0,\quad\operatorname{sn}(T/4)=1,\quad\operatorname{sn}(T/2)=0,\quad\operatorname{sn}(3T/4)=-1.
+\end{equation*}
+第三个 Jacobi 周期函数 $\operatorname{dn}$ 具有以下性质：
+\begin{equation*}\tag{8.483g}\label{eq:m-8-483g}
+ \operatorname{dn}(-x)=d,\qquad\operatorname{dn}0=1,
+\end{equation*}
+\begin{equation*}\tag{8.483h}\label{eq:m-8-483h}
+ d^2+\tfrac12s^2=1,
+\end{equation*}
+\begin{equation*}\tag{8.483i}\label{eq:m-8-483i}
+ d^2-\tfrac12c^2=\tfrac12.
+\end{equation*}
+倍角公式为
+\begin{equation*}\tag{8.483j}\label{eq:m-8-483j}
+ \operatorname{cn}(2x)=\frac{c^2-s^2d^2}{1-\tfrac12s^4},
+\end{equation*}
+\begin{equation*}\tag{8.483k}\label{eq:m-8-483k}
+ \operatorname{sn}(2x)=\frac{2scd}{1-\tfrac12s^4},
+\end{equation*}
+\begin{equation*}\tag{8.483l}\label{eq:m-8-483l}
+ \operatorname{dn}(2x)=\frac{d^2-\tfrac12s^2c^2}{1-\tfrac12s^4}.
+\end{equation*}
+再次列出三者的导数关系：
+\begin{equation*}\tag{8.483m}\label{eq:m-8-483m}
+ c'=-ds,
+\end{equation*}
+\begin{equation*}\tag{8.483n}\label{eq:m-8-483n}
+ s'=dc,
+\end{equation*}
+\begin{equation*}\tag{8.483o}\label{eq:m-8-483o}
+ d'=-\tfrac12 sc.
+\end{equation*}
+这里 \eqref{eq:m-8-483c} 中 $\operatorname{sn}$ 的导数符号与 \eqref{eq:m-8-483n} 一致。周期为
+\begin{equation*}\tag{8.484}\label{eq:m-8-484}
+ T=4F(1/\sqrt2),
+\end{equation*}
+其中 $F(k)$ 为第一类完全椭圆积分：
+\begin{equation*}\tag{8.485}\label{eq:m-8-485}
+ F(k)=\int_0^{\pi/2}\frac{\mathrm d\varphi}{\sqrt{1-k^2\sin^2\varphi}}.
+\end{equation*}
+两对正弦、余弦都有周期，绝对值不超过 1，并可由二阶常微分方程的初值问题定义。当其中一个的绝对值取最大值时，另一个为零。三角函数满足线性方程，Jacobi 函数满足非线性方程。Jacobi 函数还配有非负的周期函数 $\operatorname{dn}x$，对应三角函数的第三个量可取常数 1。
+
+\subsection{相位表示与一般解}
+给定实函数 $\theta(x)$，令
+\begin{equation*}\tag{8.486}\label{eq:m-8-486}
+ e^{\mathrm i\theta(x)}=\cos\theta(x)+\mathrm i\sin\theta(x)=f(x)+\mathrm i g(x).
+\end{equation*}
+则
+\begin{equation*}\tag{8.487}\label{eq:m-8-487}
+ f(x)^2+g(x)^2=1.
+\end{equation*}
+反过来，定义在实区间内的连续单位圆值函数有连续的实相位。可微时，由单位圆关系求导：
+\begin{equation*}\tag{8.488}\label{eq:m-8-488}
+ f(x)f'(x)+g(x)g'(x)=0.
+\end{equation*}
+于是导向量沿单位圆的切向，存在 $d(x)=fg'-gf'$，使
+\begin{equation*}\tag{8.489}\label{eq:m-8-489}
+ f'(x)=-d(x)g(x),\qquad g'(x)=d(x)f(x).
+\end{equation*}
+例如 $\theta=x$ 给出
+\begin{equation*}\tag{8.490}\label{eq:m-8-490}
+ f(x)=\cos x,\qquad g(x)=\sin x,
+\end{equation*}
+\begin{equation*}\tag{8.491}\label{eq:m-8-491}
+ f'(x)=-\sin x,\qquad g'(x)=\cos x,
+\end{equation*}
+\begin{equation*}\tag{8.492}\label{eq:m-8-492}
+ d(x)=1>0.
+\end{equation*}
+以下为了构造正向运动的解，额外要求
+\begin{equation*}\tag{8.493}\label{eq:m-8-493}
+ d(x)>0.
+\end{equation*}
+这一要求用于下面的构造。相位表示直接给出
+\begin{equation*}\tag{8.494}\label{eq:m-8-494}
+ f'=-\theta'\sin\theta,\qquad g'=\theta'\cos\theta,
+\end{equation*}
+\begin{equation*}\tag{8.495}\label{eq:m-8-495}
+ d(x)=\theta'(x).
+\end{equation*}
+因此可选用
+\begin{equation*}\tag{8.496}\label{eq:m-8-496}
+ \theta(0)=0,\qquad\theta'(x)>0.
+\end{equation*}
+例如对 $n$ 次多项式，
+\begin{equation*}\tag{8.497a}\label{eq:m-8-497a}
+ \theta(x)=a_0+a_1x+\cdots+a_nx^n,
+\end{equation*}
+\begin{equation*}\tag{8.497b}\label{eq:m-8-497b}
+ \theta'(x)=a_1+2a_2x+\cdots+na_nx^{n-1}.
+\end{equation*}
+一种充分条件为
+\begin{equation*}\tag{8.498}\label{eq:m-8-498}
+ a_0=0,\qquad a_{2j}=0\ (j\ge1),\qquad a_1>0,\qquad a_{2j+1}\ge0\ (j\ge1).
+\end{equation*}
+同样可选
+\begin{equation*}\tag{8.499}\label{eq:m-8-499}
+ \theta(x)=\sum_{j=0}^\infty b_jx^{2j+1},\qquad b_0>0,\quad b_j\ge0,
+\end{equation*}
+在级数可逐项求导的区间内使用。奇次非负系数只是一个方便的选取。例如
+\begin{equation*}\tag{8.500}\label{eq:m-8-500}
+ \theta(x)=x+x^3
+\end{equation*}
+满足
+\begin{equation*}\tag{8.501}\label{eq:m-8-501}
+ \theta(0)=0,\qquad\theta'(0)=1,\qquad\theta'(x)=1+3x^2.
+\end{equation*}
+相应地，
+\begin{equation*}\tag{8.502}\label{eq:m-8-502}
+ \begin{cases}f(x)=\cos(x+x^3),\\ g(x)=\sin(x+x^3),\\ d(x)=1+3x^2.\end{cases}
+\end{equation*}
+$f,g$ 有界且振荡，但随 $|x|$ 增大，瞬时角速度 $d(x)$ 增大，不能具有固定周期。
+
+\subsection{周期解与广义正弦、余弦}
+现在选取
+\begin{equation*}\tag{8.503}\label{eq:m-8-503}
+ \theta(-x)=-\theta(x),
+\end{equation*}
+\begin{equation*}\tag{8.504}\label{eq:m-8-504}
+ \theta(0)=0,\qquad\theta'(x)>0.
+\end{equation*}
+用 $C,S$ 表示 $f,g$，并记 $D=\theta'$：
+\begin{equation*}\tag{8.505}\label{eq:m-8-505}
+ \begin{gathered}C^2+S^2=1,\qquad C'=-DS,\qquad S'=DC,\\D(x)=\theta'(x).\end{gathered}
+\end{equation*}
+复指数表示与共轭关系给出
+\begin{equation*}\tag{8.506}\label{eq:m-8-506}
+ e^{\mathrm i\theta(x)}=C(x)+\mathrm iS(x),
+\end{equation*}
+\begin{equation*}\tag{8.507}\label{eq:m-8-507}
+ e^{-\mathrm i\theta(x)}=C(x)-\mathrm iS(x),
+\end{equation*}
+\begin{equation*}\tag{8.508}\label{eq:m-8-508}
+ e^{\mathrm i\theta(-x)}=C(-x)+\mathrm iS(-x),
+\end{equation*}
+\begin{equation*}\tag{8.509}\label{eq:m-8-509}
+ e^{\mathrm i\theta(-x)}=e^{-\mathrm i\theta(x)},
+\end{equation*}
+\begin{equation*}\tag{8.510}\label{eq:m-8-510}
+ C(-x)+\mathrm i S(-x)=C(x)-\mathrm i S(x).
+\end{equation*}
+所以
+\begin{equation*}\tag{8.511}\label{eq:m-8-511}
+ C(-x)=C(x),\qquad S(-x)=-S(x),
+\end{equation*}
+\begin{equation*}\tag{8.512}\label{eq:m-8-512}
+ D(-x)=D(x).
+\end{equation*}
+最后一式也可通过对 \eqref{eq:m-8-503} 求导得到。
+
+若希望三者以 $T>0$ 为周期，即
+\begin{equation*}\tag{8.513}\label{eq:m-8-513}
+ C(x+T)=C(x),\qquad S(x+T)=S(x),\qquad D(x+T)=D(x),
+\end{equation*}
+那么
+\begin{equation*}\tag{8.514}\label{eq:m-8-514}
+ e^{\mathrm i\theta(x+T)}=C(x+T)+\mathrm iS(x+T)=e^{\mathrm i\theta(x)}.
+\end{equation*}
+由
+\begin{equation*}\tag{8.515}\label{eq:m-8-515}
+ 1=e^{2\pi\mathrm i}
+\end{equation*}
+得 $\theta(x+T)-\theta(x)\in2\pi\mathbb Z$。由连续性，它是常数 $2j\pi$。若每个周期转一周，即 $j=1$，便有
+\begin{equation*}\tag{8.516}\label{eq:m-8-516}
+ e^{\mathrm i\theta(x+T)}=e^{\mathrm i[\theta(x)+2\pi]},
+\end{equation*}
+\begin{equation*}\tag{8.517}\label{eq:m-8-517}
+ \theta(x+T)=\theta(x)+2\pi.
+\end{equation*}
+解为
+\begin{equation*}\tag{8.518}\label{eq:m-8-518}
+ \theta(x)=A(x)+\frac{2\pi}{T}x,
+\end{equation*}
+其中 $A$ 是 $T$ 周期奇函数：
+\begin{equation*}\tag{8.519}\label{eq:m-8-519}
+ A(-x)=-A(x),\qquad A(x+T)=A(x).
+\end{equation*}
+若用 Fourier 正弦级数表示，
+\begin{equation*}\tag{8.520}\label{eq:m-8-520}
+ A(x)=\sum_{j=1}^\infty a_j\sin\left(j\frac{2\pi}{T}x\right),
+\end{equation*}
+则对应的四个表达式为
+\begin{equation*}\tag{8.521}\label{eq:m-8-521}
+ \theta(x)=\frac{2\pi}{T}x+\sum_{j=1}^\infty a_j\sin\left(j\frac{2\pi}{T}x\right),
+\end{equation*}
+\begin{equation*}\tag{8.522}\label{eq:m-8-522}
+ C(x)=\cos\left(A(x)+\frac{2\pi}{T}x\right),
+\end{equation*}
+\begin{equation*}\tag{8.523}\label{eq:m-8-523}
+ S(x)=\sin\left(A(x)+\frac{2\pi}{T}x\right),
+\end{equation*}
+\begin{equation*}\tag{8.524}\label{eq:m-8-524}
+ D(x)=\frac{2\pi}{T}\left[1+\sum_{j=1}^\infty j a_j\cos\left(j\frac{2\pi}{T}x\right)\right].
+\end{equation*}
+若取
+\begin{equation*}\tag{8.525}\label{eq:m-8-525}
+ \sum_{j=1}^\infty j|a_j|<1,
+\end{equation*}
+则导数级数一致收敛且 $D(x)>0$。原书称 $C,S$ 为广义余弦、广义正弦，称 $D$ 为广义 dine 函数。
+
+\subsection{广义余弦与正弦的一个例子}
+取最简单的非零扰动
+\begin{equation*}\tag{8.526}\label{eq:m-8-526}
+ A(x)=a_1\sin(2\pi x/T),
+\end{equation*}
+得到
+\begin{equation*}\tag{8.527}\label{eq:m-8-527}
+ \theta(x)=a_1\sin(2\pi x/T)+2\pi x/T,
+\end{equation*}
+\begin{equation*}\tag{8.528}\label{eq:m-8-528}
+ a_1\ne0,\qquad a_j=0\quad(j\ge2).
+\end{equation*}
+因此
+\begin{equation*}\tag{8.529}\label{eq:m-8-529}
+ C(x)=\cos[a_1\sin(2\pi x/T)+2\pi x/T],
+\end{equation*}
+\begin{equation*}\tag{8.530}\label{eq:m-8-530}
+ S(x)=\sin[a_1\sin(2\pi x/T)+2\pi x/T],
+\end{equation*}
+\begin{equation*}\tag{8.531}\label{eq:m-8-531}
+ D(x)=\frac{2\pi}{T}[1+a_1\cos(2\pi x/T)].
+\end{equation*}
+此时严格正值的充要条件是
+\begin{equation*}\tag{8.532}\label{eq:m-8-532}
+ D(x)>0\ \text{对所有 }x\qquad\Longleftrightarrow\qquad |a_1|<1.
+\end{equation*}
+为了展开 $C$ 和 $S$，使用第一类 Bessel 函数 $J_j$ 的展开式：
+\begin{equation*}\tag{8.533a}\label{eq:m-8-533a}
+ \cos(z\sin t)=J_0(z)+2\sum_{j=1}^\infty J_{2j}(z)\cos(2jt),
+\end{equation*}
+\begin{equation*}\tag{8.533b}\label{eq:m-8-533b}
+ \sin(z\sin t)=2\sum_{j=0}^\infty J_{2j+1}(z)\sin((2j+1)t).
+\end{equation*}
+令 $T=2\pi$，并暂将 $J_j(a_1)$ 写作 $J_j$，于是
+\begin{equation*}\tag{8.534}\label{eq:m-8-534}
+ C(x)=\cos(x+a_1\sin x),
+\end{equation*}
+\begin{equation*}\tag{8.535}\label{eq:m-8-535}
+ \begin{aligned}C(x)&=-J_1+\sum_{j=1}^\infty (J_{2j-1}-J_{2j+1})\cos(2jx)\\&\quad+\sum_{j=0}^\infty(J_{2j}+J_{2j+2})\cos((2j+1)x),\end{aligned}
+\end{equation*}
+以及
+\begin{equation*}\tag{8.536}\label{eq:m-8-536}
+ S(x)=\sin(x+a_1\sin x),
+\end{equation*}
+\begin{equation*}\tag{8.537}\label{eq:m-8-537}
+ \begin{aligned}S(x)&=\sum_{j=1}^\infty(J_{2j-1}+J_{2j+1})\sin(2jx)\\&\quad+\sum_{j=0}^\infty(J_{2j}-J_{2j+2})\sin((2j+1)x).\end{aligned}
+\end{equation*}
+式 \eqref{eq:m-8-537} 中奇谐波的系数来自 $J_{-j}=(-1)^jJ_j$ 与负频率正弦的符号，原书在这一处误用加号。展开也显示 $C,S,D$ 都以 $2\pi$ 为周期，$C,D$ 为偶函数，$S$ 为奇函数。
+
+\subsection{相位函数确定的微分方程}
+由 \eqref{eq:m-8-489}，在 $d>0$ 的区间，
+\begin{equation*}\tag{8.538}\label{eq:m-8-538}
+ f''=-d'g-dg'=\frac{d'}d f'-d^2 f.
+\end{equation*}
+移项得
+\begin{equation*}\tag{8.539}\label{eq:m-8-539}
+ f''-(\ln d)'f'+d^2f=0.
+\end{equation*}
+用 $d=\theta'$ 写成
+\begin{equation*}\tag{8.540}\label{eq:m-8-540}
+ f''-\frac{\theta''}{\theta'}f'+(\theta')^2 f=0.
+\end{equation*}
+同一方程也由 $g'=df$ 推出。给定相位 $\theta$ 后，这是二阶线性变系数方程。取相位为自变量可将其化成常系数的简谐振子方程。原书称其为广义 Mathieu 方程。
+% ===== END chapters/08-unit-circle-equation.tex =====
+
+% ===== BEGIN chapters/08-exact-discretizations.tex =====
+% 原书印页 435–447，上传 PDF 第 459–471 页，至章末文献说明之前。
+\section{微分方程的精确离散化}
+
+若已知微分方程的精确解，就可能构造相应的精确有限差分式。任意微分方程的精确解通常难以求得，但能做到精确离散化的例子，有助于理解连续模型怎样转化为离散模型，以及如何构造数值积分方法。本节通过实例说明几种构造办法。它们与非标准有限差分（NSFD）格式的关系，见本章文献说明。
+
+\subsection{精确离散化的定义与构造}
+考虑初值问题
+\begin{equation*}\tag{8.541}\label{eq:m-8-541}
+ \frac{\mathrm dy}{\mathrm dx}=f(y,x),\qquad y(x_0)=y_0.
+\end{equation*}
+假定 $f$ 满足使解存在且唯一的条件。记
+\begin{equation*}\tag{8.542}\label{eq:m-8-542}
+ y(x)=\phi(y_0,x_0,x),
+\end{equation*}
+则
+\begin{equation*}\tag{8.543}\label{eq:m-8-543}
+ \phi(y_0,x_0,x_0)=y_0 .
+\end{equation*}
+取步长 $h=\Delta x>0$，作离散化
+\begin{equation*}\tag{8.544}\label{eq:m-8-544}
+ x\longmapsto x_k=x_0+hk,\qquad y(x)\longmapsto y_k .
+\end{equation*}
+这里保留网格起点 $x_0$，原书取 $x_0=0$ 时写作 $x_k=hk$。设差分模型与其解为
+\begin{equation*}\tag{8.545}\label{eq:m-8-545}
+ y_{k+1}=F(h,y_k,x_0,x_k),
+\end{equation*}
+\begin{equation*}\tag{8.546}\label{eq:m-8-546}
+ y_k=\psi(h,y_0,x_0,x_k),
+\end{equation*}
+\begin{equation*}\tag{8.547}\label{eq:m-8-547}
+ \psi(h,y_0,x_0,x_0)=y_0 .
+\end{equation*}
+
+\paragraph{定义 8.1}
+若对每个可取的 $h$ 及初值，\eqref{eq:m-8-541} 和 \eqref{eq:m-8-545} 的解在共同定义的网格上满足
+\begin{equation*}\tag{8.548}\label{eq:m-8-548}
+ y_k=y(x_k),
+\end{equation*}
+则称这两个方程具有相同的通解。
+
+许多物理模型在 $x_0\le x<\infty$ 上有意义。若只考察 $[x_0,x_1]$，一般取
+\begin{equation*}\tag{8.549}\label{eq:m-8-549}
+ 0<h<|x_1-x_0|,
+\end{equation*}
+使区间内有不止一个取样点。允许从一端一步到达另一端时，也可取等号。注意 $y(x_k)$ 来自微分方程，$y_k$ 来自差分方程，等同性需要证明。
+
+\paragraph{定义 8.2}
+若微分方程与其差分模型具有相同的通解，则称该模型为精确差分格式。
+
+\paragraph{定理 8.1}
+在初值问题
+\begin{equation*}\tag{8.550}\label{eq:m-8-550}
+ \frac{\mathrm dy}{\mathrm dx}=f(y,x),\qquad y(x_0)=y_0
+\end{equation*}
+有唯一解 \eqref{eq:m-8-542} 的条件下，精确差分格式可取
+\begin{equation*}\tag{8.551}\label{eq:m-8-551}
+ y_{k+1}=\phi(y_k,x_k,x_{k+1}).
+\end{equation*}
+\textit{证明。}若在点 $x$ 以状态 $y(x)$ 重新指定初值，由唯一性得到同一解，因此
+\begin{equation*}\tag{8.552}\label{eq:m-8-552}
+ y(x+h)=\phi(y(x),x,x+h).
+\end{equation*}
+令
+\begin{equation*}\tag{8.553}\label{eq:m-8-553}
+ x=x_k,\qquad x+h=x_{k+1},\qquad y(x)=y_k,\qquad y(x+h)=y_{k+1},
+\end{equation*}
+即得 \eqref{eq:m-8-551}。从初值出发逐步应用此式即可在所有可达网格点复现精确解。
+
+\paragraph{说明}
+此定理利用已知的精确解构造格式，并不提供寻找精确解的办法。只要有精确差分格式，差分方程的解在每个计算网格点都恰等于微分方程的解。定理也适用于微分方程组，高阶方程可先写成一阶系统。构造和分析精确格式有助于理解怎样设计有效的数值积分方法。Mickens 等人的工作给出了许多实例。
+
+\subsection{衰减方程}
+在许多科学模型中出现的一阶线性方程
+\begin{equation*}\tag{8.554}\label{eq:m-8-554}
+ \frac{\mathrm dy}{\mathrm dx}=-\lambda y,\qquad y(x_0)=y_0
+\end{equation*}
+具有解
+\begin{equation*}\tag{8.555}\label{eq:m-8-555}
+ y(x)=\phi(y_0,x_0,x)=y_0 e^{-\lambda(x-x_0)} .
+\end{equation*}
+在 \eqref{eq:m-8-555} 中取 $x_0=x_k$、$x=x_{k+1}$、初始状态 $y_0=y_k$，由定理 8.1 得
+\begin{equation*}\tag{8.556}\label{eq:m-8-556}
+ y_{k+1}=e^{-\lambda h}y_k .
+\end{equation*}
+当 $\lambda\ne0$，移项有
+\begin{equation*}\tag{8.557}\label{eq:m-8-557}
+ y_{k+1}-y_k=(e^{-\lambda h}-1)y_k=-\lambda\left(\frac{1-e^{-\lambda h}}\lambda\right)y_k ,
+\end{equation*}
+因而
+\begin{equation*}\tag{8.558}\label{eq:m-8-558}
+ \frac{y_{k+1}-y_k}{D(h,\lambda)}=-\lambda y_k,
+\end{equation*}
+其中分母函数定义为
+\begin{equation*}\tag{8.559}\label{eq:m-8-559}
+ D(h,\lambda)=\frac{1-e^{-\lambda h}}\lambda\quad(\lambda\ne0),\qquad D(h,0)=h .
+\end{equation*}
+固定 $\lambda$，当 $h$ 小时，
+\begin{equation*}\tag{8.560}\label{eq:m-8-560}
+ D(h,\lambda)=h+O(|\lambda|h^2).
+\end{equation*}
+因此可把差商理解为导数的近似：
+\begin{equation*}\tag{8.561}\label{eq:m-8-561}
+ \frac{y_{k+1}-y_k}{D(h,\lambda)}=y'(x_k)+O(h).
+\end{equation*}
+标准前向 Euler 格式则使用
+\begin{equation*}\tag{8.562}\label{eq:m-8-562}
+ \frac{y_{k+1}-y_k}{h}=y'(x_k)+O(h).
+\end{equation*}
+精确差分格式可能需要更复杂的分母函数。在本例的精确解上，\eqref{eq:m-8-561} 左边甚至恰为 $y'(x_k)$。
+
+\subsection{Logistic 方程}
+考虑 Logistic 方程
+\begin{equation*}\tag{8.563}\label{eq:m-8-563}
+ \frac{\mathrm dy}{\mathrm dx}=\lambda_1y-\lambda_2y^2,\qquad y(x_0)=y_0 .
+\end{equation*}
+两参数通常取非负值。当 $\lambda_1\ne0$ 时，解和精确更新分别为
+\begin{equation*}\tag{8.564}\label{eq:m-8-564}
+ y(x)=\frac{\lambda_1 y_0}{(\lambda_1-\lambda_2 y_0)e^{-\lambda_1(x-x_0)}+\lambda_2 y_0},
+\end{equation*}
+\begin{equation*}\tag{8.565}\label{eq:m-8-565}
+ y_{k+1}=\frac{\lambda_1 y_k}{(\lambda_1-\lambda_2 y_k)e^{-\lambda_1 h}+\lambda_2 y_k}.
+\end{equation*}
+适用范围是分母不为零且与初值处在同一解区间。整理得
+\begin{equation*}\tag{8.566}\label{eq:m-8-566}
+ \frac{y_{k+1}-y_k}{D(\lambda_1,h)}=\lambda_1y_k-\lambda_2y_{k+1}y_k ,
+\end{equation*}
+分母函数为
+\begin{equation*}\tag{8.567}\label{eq:m-8-567}
+ D(\lambda_1,h)=\frac{e^{\lambda_1 h}-1}{\lambda_1}\quad(\lambda_1\ne0),\qquad D(0,h)=h .
+\end{equation*}
+$\lambda_1=0$ 时，\eqref{eq:m-8-566} 给出 $y_{k+1}=y_k/(1+\lambda_2hy_k)$。线性项用同一点的值，
+\begin{equation*}\tag{8.568}\label{eq:m-8-568}
+ \lambda_1 y\longmapsto \lambda_1y_k,
+\end{equation*}
+二次项则取相邻节点上的乘积：
+\begin{equation*}\tag{8.569}\label{eq:m-8-569}
+ \lambda_2y^2\longmapsto\lambda_2y_{k+1}y_k .
+\end{equation*}
+精确离散式由此有别于直接使用同点二次项的格式
+\begin{equation*}\tag{8.570}\label{eq:m-8-570}
+ \frac{y_{k+1}-y_k}{h}=\lambda_1y_k-\lambda_2y_k^2 .
+\end{equation*}
+
+\subsection{简谐振子}
+角频率为 $\omega>0$ 的简谐振子满足
+\begin{equation*}\tag{8.571}\label{eq:m-8-571}
+ y''+\omega^2y=0 .
+\end{equation*}
+其通解为
+\begin{equation*}\tag{8.572}\label{eq:m-8-572}
+ y(x)=A\cos(\omega x)+B\sin(\omega x).
+\end{equation*}
+任意常数 $A,B$ 可由
+\begin{equation*}\tag{8.573}\label{eq:m-8-573}
+ y(x_0)=y_0,\qquad y'(x_0)=y'_0
+\end{equation*}
+确定。我们改用两个基本解的采样
+\begin{equation*}\tag{8.574}\label{eq:m-8-574}
+ y_k^{(1)}=\cos(\omega x_k),\qquad y_k^{(2)}=\sin(\omega x_k).
+\end{equation*}
+将采样关系写成行列式，
+\begin{equation*}\tag{8.575}\label{eq:m-8-575}
+ \det\begin{pmatrix}y_{k+1}&y_k&y_{k-1}\\y_{k+1}^{(1)}&y_k^{(1)}&y_{k-1}^{(1)}\\y_{k+1}^{(2)}&y_k^{(2)}&y_{k-1}^{(2)}\end{pmatrix}=0 .
+\end{equation*}
+当 $\sin(\omega h)\ne0$ 时，展开约去非零公因子，得到二阶线性差分方程
+\begin{equation*}\tag{8.576}\label{eq:m-8-576}
+ y_{k+1}-2\cos(\omega h)y_k+y_{k-1}=0 .
+\end{equation*}
+利用
+\begin{equation*}\tag{8.577}\label{eq:m-8-577}
+ 2\cos(\omega h)=2-4\sin^2(\omega h/2),
+\end{equation*}
+可写为
+\begin{equation*}\tag{8.578}\label{eq:m-8-578}
+ \frac{y_{k+1}-2y_k+y_{k-1}}{(4/\omega^2)\sin^2(\omega h/2)}+\omega^2y_k=0 .
+\end{equation*}
+离散二阶导数为
+\begin{equation*}\tag{8.579}\label{eq:m-8-579}
+ \left(\frac{\Delta}{D}\right)\left(\frac{\nabla}{D}\right)y_k=\frac{y_{k+1}-2y_k+y_{k-1}}{(4/\omega^2)\sin^2(\omega h/2)},
+\end{equation*}
+其中
+\begin{equation*}\tag{8.580}\label{eq:m-8-580}
+ \nabla y_k=y_k-y_{k-1},\qquad \Delta y_k=y_{k+1}-y_k,
+\end{equation*}
+\begin{equation*}\tag{8.581}\label{eq:m-8-581}
+ D=D(h,\omega)=\frac2\omega\sin(\omega h/2).
+\end{equation*}
+若 $\omega h$ 为 $\pi$ 的整数倍，两支采样线性相关，\eqref{eq:m-8-576} 仍为采样所满足，但其一般二阶差分解含额外的重根项。此时须保留连续相容的起始值，或用位置与速度组成一阶系统取样。
+
+\subsection{阻尼简谐振子}
+无量纲阻尼简谐方程为
+\begin{equation*}\tag{8.582}\label{eq:m-8-582}
+ y''+2\epsilon y'+y=0 .
+\end{equation*}
+设 $v=y'$。离散格式可写为
+\begin{equation*}\tag{8.583}\label{eq:m-8-583}
+ \frac{y_{k+1}-\psi y_k}{\phi}=v_k,\qquad \frac{v_{k+1}-\psi v_k}{\phi}=-y_k-2\epsilon v_k,
+\end{equation*}
+与连续系统
+\begin{equation*}\tag{8.584}\label{eq:m-8-584}
+ y'=v,\qquad v'=-y-2\epsilon v
+\end{equation*}
+相对应。消去 $v$ 后，有两种等价的二阶形式：
+\begin{equation*}\tag{8.585}\label{eq:m-8-585}
+ \frac{y_{k+1}-2\psi y_k+\psi^2y_{k-1}}{\phi^2}+2\epsilon\frac{y_k-\psi y_{k-1}}\phi+y_{k-1}=0,
+\end{equation*}
+\begin{equation*}\tag{8.586}\label{eq:m-8-586}
+ \begin{aligned}\frac{y_{k+1}-2y_k+y_{k-1}}{\phi^2}+2\epsilon\frac{y_k-\psi y_{k-1}}\phi\\+\frac{2(1-\psi)y_k+(\phi^2+\psi^2-1)y_{k-1}}{\phi^2}=0.\end{aligned}
+\end{equation*}
+对 $0\le\epsilon<1$，记 $\omega=\sqrt{1-\epsilon^2}$，有
+\begin{equation*}\tag{8.587}\label{eq:m-8-587}
+ \phi(\epsilon,h)=e^{-\epsilon h}\frac{\sin(\omega h)}{\omega}=h-\epsilon h^2+O(h^3),
+\end{equation*}
+\begin{equation*}\tag{8.588}\label{eq:m-8-588}
+ \psi(\epsilon,h)=e^{-\epsilon h}\cos(\omega h)+\epsilon\phi(\epsilon,h)=1-\tfrac12 h^2+O(h^3).
+\end{equation*}
+原书式 \eqref{eq:m-8-588} 第一项漏印正弦因子。可直接用
+$A=\bigl(\begin{smallmatrix}0&1\\-1&-2\epsilon\end{smallmatrix}\bigr)$
+验证 $e^{hA}=\psi I+\phi A$，由此得到 \eqref{eq:m-8-583}。临界阻尼用 $\sin(\omega h)/\omega$ 在 $\omega=0$ 的极限 $h$，过阻尼用 $\sinh(\sqrt{\epsilon^2-1}\,h)/\sqrt{\epsilon^2-1}$，余弦也相应改为双曲余弦。差商形式要求 $\phi\ne0$，矩阵更新则在 $\phi=0$ 时仍可用。进一步的计算见本章文献说明中 Mickens 的著作。
+
+\subsection{带反应项的输运方程}
+设 $u=u(x,t)$，记
+\begin{equation*}\tag{8.589}\label{eq:m-8-589}
+ u_t=\frac{\partial u}{\partial t},\qquad u_x=\frac{\partial u}{\partial x}.
+\end{equation*}
+先考虑具有可微初值的输运方程
+\begin{equation*}\tag{8.590}\label{eq:m-8-590}
+ u_t+u_x=0,\qquad u(x,0)=f(x).
+\end{equation*}
+其解为
+\begin{equation*}\tag{8.591}\label{eq:m-8-591}
+ u(x,t)=f(x-t),
+\end{equation*}
+因为
+\begin{equation*}\tag{8.592}\label{eq:m-8-592}
+ u_t=-f'(x-t),\qquad u_x=f'(x-t).
+\end{equation*}
+差分方程
+\begin{equation*}\tag{8.593}\label{eq:m-8-593}
+ u_m^{k+1}=u_{m-1}^k
+\end{equation*}
+的解为
+\begin{equation*}\tag{8.594}\label{eq:m-8-594}
+ u_m^k=F(k-m).
+\end{equation*}
+代回即可验证：
+\begin{equation*}\tag{8.595}\label{eq:m-8-595}
+ u_m^{k+1}=F(k-m+1)=u_{m-1}^k .
+\end{equation*}
+因此精确离散式可写为
+\begin{equation*}\tag{8.596}\label{eq:m-8-596}
+ \frac{u_m^{k+1}-u_m^k}{\phi(\Delta t)}+\frac{u_m^k-u_{m-1}^k}{\phi(\Delta x)}=0,
+\end{equation*}
+其中
+\begin{equation*}\tag{8.597}\label{eq:m-8-597}
+ \Delta t=\Delta x,
+\end{equation*}
+\begin{equation*}\tag{8.598}\label{eq:m-8-598}
+ x_m=m\Delta x,\qquad t_k=k\Delta t,\qquad u(x_m,t_k)\longmapsto u_m^k,
+\end{equation*}
+\begin{equation*}\tag{8.599}\label{eq:m-8-599}
+ \phi(z)=z+O(z^2).
+\end{equation*}
+只要分母在所取步长下非零，格式就化为 \eqref{eq:m-8-593}。本例的分母函数并不唯一。
+
+现在取 $g(u)=u(1-u)$：
+\begin{equation*}\tag{8.600}\label{eq:m-8-600}
+ u_t+u_x=u(1-u),\qquad u(x,0)=f(x).
+\end{equation*}
+在 $u\ne0$ 的区间令
+\begin{equation*}\tag{8.601}\label{eq:m-8-601}
+ u(x,t)=w(x,t)^{-1}.
+\end{equation*}
+于是
+\begin{equation*}\tag{8.602}\label{eq:m-8-602}
+ w_t+w_x=1-w,\qquad w(x,0)=f(x)^{-1}.
+\end{equation*}
+沿特征线解这一直线方程，得到
+\begin{equation*}\tag{8.603}\label{eq:m-8-603}
+ w(x,t)=1+H(x-t)e^{-t}.
+\end{equation*}
+由
+\begin{equation*}\tag{8.604}\label{eq:m-8-604}
+ w(x,0)=1/f(x)=H(x)+1
+\end{equation*}
+得
+\begin{equation*}\tag{8.605}\label{eq:m-8-605}
+ H(x)=\frac{1-f(x)}{f(x)}.
+\end{equation*}
+回代给出
+\begin{equation*}\tag{8.606}\label{eq:m-8-606}
+ u(x,t)=\frac{f(x-t)}{e^{-t}+(1-e^{-t})f(x-t)} .
+\end{equation*}
+只要分母非零，此式也覆盖沿特征线初值为零的平衡解。由它反解
+\begin{equation*}\tag{8.607}\label{eq:m-8-607}
+ f(x-t)=\frac{e^{-t}u(x,t)}{1-(1-e^{-t})u(x,t)}.
+\end{equation*}
+在等步长网格上记
+\begin{equation*}\tag{8.608}\label{eq:m-8-608}
+ x_m=mh,\quad t_k=kh,\quad u_m^k=u(x_m,t_k),\quad f_m^k=f(h(m-k)).
+\end{equation*}
+显然
+\begin{equation*}\tag{8.609}\label{eq:m-8-609}
+ f_m^{k+1}=f_{m-1}^k .
+\end{equation*}
+代入 \eqref{eq:m-8-607} 得
+\begin{equation*}\tag{8.610}\label{eq:m-8-610}
+ \frac{e^{-h(k+1)}u_m^{k+1}}{1-[1-e^{-h(k+1)}]u_m^{k+1}}=\frac{e^{-hk}u_{m-1}^k}{1-(1-e^{-hk})u_{m-1}^k}.
+\end{equation*}
+交叉相乘，得到精确格式
+\begin{equation*}\tag{8.611}\label{eq:m-8-611}
+ \frac{u_m^{k+1}-u_m^k}{e^{\Delta t}-1}+\frac{u_m^k-u_{m-1}^k}{e^{\Delta x}-1}=u_{m-1}^k(1-u_m^{k+1}),\qquad \Delta t=\Delta x .
+\end{equation*}
+时间、空间的分母函数相同：
+\begin{equation*}\tag{8.612}\label{eq:m-8-612}
+ \phi(\Delta t)=\phi(\Delta x)=e^h-1,\qquad \Delta t=\Delta x=h.
+\end{equation*}
+时间用前向差分，空间用后向差分：
+\begin{equation*}\tag{8.613}\label{eq:m-8-613}
+ \frac{\partial u}{\partial t}\longmapsto\frac{u_m^{k+1}-u_m^k}{\phi(h)},
+\end{equation*}
+\begin{equation*}\tag{8.614}\label{eq:m-8-614}
+ \frac{\partial u}{\partial x}\longmapsto\frac{u_m^k-u_{m-1}^k}{\phi(h)}.
+\end{equation*}
+反应项中的线性部分在左侧网格点 $(x_{m-1},t_k)$ 取值，二次部分用 $(x_{m-1},t_k)$ 与 $(x_m,t_{k+1})$ 两个点的乘积。常规离散通常在中心点 $(x_m,t_k)$ 取 $u_m^k$ 和 $(u_m^k)^2$。
+
+\subsection{波动方程}
+波动方程
+\begin{equation*}\tag{8.615}\label{eq:m-8-615}
+ u_{tt}=u_{xx}
+\end{equation*}
+具有通解
+\begin{equation*}\tag{8.616}\label{eq:m-8-616}
+ u(x,t)=f(x-t)+g(x+t),
+\end{equation*}
+其中 $f,g$ 二次可微。差分方程
+\begin{equation*}\tag{8.617}\label{eq:m-8-617}
+ u_m^{k+1}+u_m^{k-1}=u_{m+1}^k+u_{m-1}^k
+\end{equation*}
+具有行波形式的解
+\begin{equation*}\tag{8.618}\label{eq:m-8-618}
+ u_m^k=F(m-k)+G(m+k).
+\end{equation*}
+在全整数网格上，可用 $m-k,m+k$ 作为坐标，分奇、偶两个子格。方程在每个子格上使混合差分为零，故该形式也覆盖全网格的通解。取
+\begin{equation*}\tag{8.619}\label{eq:m-8-619}
+ x_m=m\Delta x,\quad t_k=k\Delta t,\quad \Delta x=\Delta t=h,\quad u(x_m,t_k)\longmapsto u_m^k
+\end{equation*}
+即可在网格上复现 \eqref{eq:m-8-616}。两边减去 $2u_m^k$，再用
+\begin{equation*}\tag{8.620}\label{eq:m-8-620}
+ \phi(h)=h^2+O(h^4),
+\end{equation*}
+作非零分母，得到另一形式的精确离散式
+\begin{equation*}\tag{8.621}\label{eq:m-8-621}
+ \frac{u_m^{k+1}-2u_m^k+u_m^{k-1}}{\phi(\Delta t)}=\frac{u_{m+1}^k-2u_m^k+u_{m-1}^k}{\phi(\Delta x)}.
+\end{equation*}
+
+\subsection{一个非线性扩散方程}
+非线性偏微分方程常用于模拟热与扩散过程。一个简单模型是
+\begin{equation*}\tag{8.622}\label{eq:m-8-622}
+ u_t=uu_{xx}.
+\end{equation*}
+本式没有已知的通解，但可用分离变量法求出特殊有理解。令
+\begin{equation*}\tag{8.623}\label{eq:m-8-623}
+ u(x,t)=X(x)T(t).
+\end{equation*}
+代入并在允许约分的区间分离，得到
+\begin{equation*}\tag{8.624}\label{eq:m-8-624}
+ \frac{T'(t)}{T(t)^2}=X''(x)=-\alpha .
+\end{equation*}
+两常微分方程及相应的非零分离解为
+\begin{equation*}\tag{8.625}\label{eq:m-8-625}
+ T'=-\alpha T^2,\qquad T(t)=\frac1{\alpha_1+\alpha t},
+\end{equation*}
+\begin{equation*}\tag{8.626}\label{eq:m-8-626}
+ X''=-\alpha,\qquad X(x)=-\frac{\alpha}{2}x^2+\beta_1x+\beta_2 .
+\end{equation*}
+其中 $\alpha_1,\beta_1,\beta_2$ 为积分常数。因此
+\begin{equation*}\tag{8.627}\label{eq:m-8-627}
+ u(x,t)=\frac{-\tfrac{\alpha}{2}x^2+\beta_1x+\beta_2}{\alpha_1+\alpha t}
+\end{equation*}
+是在分母非零处成立的精确有理解。
+
+下面对这一解族构造精确格式。取 $x_m=m\Delta x$、$t_k=k\Delta t$，允许两个步长不同。先令
+\begin{equation*}\tag{8.628}\label{eq:m-8-628}
+ \frac{u_m^{k+1}-u_m^k}{\psi(\Delta t)}=u_m^{k+1}\frac{u_{m+1}^k-2u_m^k+u_{m-1}^k}{\phi(\Delta x)} .
+\end{equation*}
+分母函数暂留待定。取
+\begin{equation*}\tag{8.629}\label{eq:m-8-629}
+ u_m^k=C_kD_m .
+\end{equation*}
+将其代入，令分离常数与连续方程相同，得到
+\begin{equation*}\tag{8.630}\label{eq:m-8-630}
+ \frac{C_{k+1}-C_k}{\psi C_{k+1}C_k}=\frac{D_{m+1}-2D_m+D_{m-1}}\phi=-\alpha .
+\end{equation*}
+故需解
+\begin{equation*}\tag{8.631}\label{eq:m-8-631}
+ C_{k+1}-C_k=-\alpha\psi C_{k+1}C_k,
+\end{equation*}
+\begin{equation*}\tag{8.632}\label{eq:m-8-632}
+ D_{m+1}-2D_m+D_{m-1}=-\alpha\phi .
+\end{equation*}
+第一式取倒数后成为等差数列，第二式二次求和，得到
+\begin{equation*}\tag{8.633}\label{eq:m-8-633}
+ C_k=\frac1{A_1+\alpha\psi k},
+\end{equation*}
+\begin{equation*}\tag{8.634}\label{eq:m-8-634}
+ D_m=-\frac{\alpha}{2}\phi m^2+B_1m+B_2 .
+\end{equation*}
+比较 \eqref{eq:m-8-625}、\eqref{eq:m-8-626} 与上述差分解，取
+\begin{equation*}\tag{8.635}\label{eq:m-8-635}
+ A_1=\alpha_1,\qquad B_1=\Delta x\,\beta_1,\qquad B_2=\beta_2,
+\end{equation*}
+\begin{equation*}\tag{8.636}\label{eq:m-8-636}
+ \psi(\Delta t)=\Delta t,\qquad \phi(\Delta x)=(\Delta x)^2 .
+\end{equation*}
+便得到对有理解族 \eqref{eq:m-8-627} 精确的格式
+\begin{equation*}\tag{8.637}\label{eq:m-8-637}
+ \frac{u_m^{k+1}-u_m^k}{\Delta t}=u_m^{k+1}\frac{u_{m+1}^k-2u_m^k+u_{m-1}^k}{(\Delta x)^2}.
+\end{equation*}
+这一解族的精确性不要求 $\Delta t$ 和 $\Delta x$ 满足特定比例。
+% ===== END chapters/08-exact-discretizations.tex =====
+
+% ===== BEGIN chapters/08-notes.tex =====
+% 原书印页 447–449，上传 PDF 第 471–473 页。
+\section*{第 8 章说明与参考文献}
+\addcontentsline{toc}{section}{第 8 章说明与参考文献}
+
+\paragraph{§8.2}
+本节受 W.~T. van Horssen 的论文启发，见 \textit{Journal of Difference Equations and Applications}, 8 (2002), 53–60。该文也提到式 (8.40) 的偏微分方程，但未给出其解。
+
+\paragraph{§8.3}
+Bender 和 Orszag（1999）、Kelley 和 Peterson（2001）的著作均讨论 Cauchy–Euler 方程。Milne-Thomson（1933）的教材详论这类二阶线性差分方程，特别是 §§14.71、14.73、14.75 涉及线性、二次多项式系数。Black–Scholes 方程及其离散化可参阅 P. Wilmott、S. Howison 和 J. Dewynne 的 \textit{The Mathematics of Financial Derivatives}（Cambridge University Press，Cambridge，1995）。
+
+\paragraph{§8.4}
+Gamma、Beta、Digamma 函数及其推广与应用有丰富的文献。下列是部分参考资料。
+\begin{enumerate}
+ \item G. Arfken, \textit{Mathematical Methods for Physicists}，第 3 版（Academic Press，Orlando，1995），§10.2。
+ \item O.~J. Farrell 和 B. Ross, \textit{Solved Problems in Analysis}（Dover，New York，1963）。第 1、2 章介绍 Gamma 函数及相关函数的基本性质，附有许多例题和应用。
+ \item H. Levy 和 F. Lessman, \textit{Finite Difference Equations}（Dover，New York，1992），第 159–166 页。
+ \item C.~H. Richardson, \textit{An Introduction to the Calculus of Finite Differences}（Van Nostrand，New York，1954），第 XVII 章第 1–3 节。
+ \item Eric W. Weisstein, \textit{CRC Concise Encyclopedia of Mathematics}，第 2 版（Chapman and Hall/CRC，Boca Raton，2003），“Gamma Function”词条，第 1137–1142 页。
+\end{enumerate}
+
+\paragraph{§8.5}
+关于 Lambert $W$ 函数的参考文献包括：
+\begin{enumerate}
+ \item R.~M. Corless、G.~H. Gonnet、D.~E.~G. Hare、D.~J. Jeffrey 和 D.~E. Knuth，\textit{Advances in Computational Mathematics}, 5 (1996), 329–359。
+ \item S.~R. Valluri、D.~J. Jeffrey 和 R.~M. Corless，\textit{Canadian Journal of Physics}, 78 (2000), 823–831。
+ \item S.~M. Stewart，\textit{Australian Senior Mathematics Journal}, 19 (2005), 8–26。
+\end{enumerate}
+
+\paragraph{§8.6}
+Jordan（1979）对本节所用符号算子演算作了良好的入门介绍。相关讨论也见 Milne-Thomson（1933）第 II 章及 Boole（1970）第 II 章。A.~A. Samarskii 的 \textit{The Theory of Difference Schemes}（Marcel Dekker，New York，2001）详述常微分方程和偏微分方程差分格式的构造与分析，尤其可参阅 §§1.2、2.2、2.5、3.8。
+
+\paragraph{§8.7}
+本节关于微分与差分混合方程的讨论以 Boole（1970）第 XIV 章第 9–12 节为依据。
+
+\paragraph{§8.8}
+除 Jordan（1979）第 100–111 节的详细论述外，还可参阅 Ch.~A. Anderson，\textit{Journal of Mathematical Analysis and Applications}, 19 (1967), 475–491，以及 Zhi-Wei Sun 和 Hao Pan，\textit{Acta Arithmetica}, 125 (2006), 21–39。
+
+\paragraph{§8.9}
+许多教材介绍函数方程及其应用。本节若干主题遵循下列 Castillo 和 Ruiz-Cobo 的著作。其中列出了 1115 条专著及研究论文。
+\begin{enumerate}
+ \item J. Aczél, \textit{On Applications and Theory of Functional Equations}（Academic Press，New York，1969）。
+ \item E. Castillo 和 M.~R. Ruiz-Cobo, \textit{Functional Equations and Modelling in Science and Engineering}（Marcel Dekker，New York，1992）。
+ \item C. Efthimiou, \textit{Introduction to Functional Equations}（Mathematical Sciences Research Institute/American Mathematical Society，Providence，2010）。
+ \item P.~K. Sahoo 和 P. Kannappan, \textit{Introduction to Functional Equations}（CRC Press/Chapman and Hall，Boca Raton，2011）。
+ \item C.~G. Small, \textit{Functional Equations and How to Solve Them}（Springer Science + Business Media，New York，2007）。
+\end{enumerate}
+
+\paragraph{§8.10}
+从其他函数方程导出 $f(x)^2+g(x)^2=1$ 有大量文献。上一节所列教材对此已有概述。以下著作深入讨论 Mathieu 方程及其解的性质。
+\begin{enumerate}
+ \item F.~M. Arscott, \textit{Periodic Differential Equations: An Introduction to Mathieu, Lamé, and Allied Functions}（Pergamon Press / The Macmillan Co.，New York，1964）。
+ \item N.~W. McLachlan, \textit{Theory and Application of Mathieu Functions}（Clarendon Press，Oxford，1947）。
+ \item J. Meixner、F.~W. Schäfke 和 G. Wolf, \textit{Mathieu Functions and Spheroidal Functions and Their Mathematical Foundations: Further Studies}，\textit{Lecture Notes in Mathematics} 第 837 卷（Springer-Verlag，Berlin–New York，1980）。
+\end{enumerate}
+
+\paragraph{§8.11}
+「相同通解」的概念见 R.~B. Potts，\textit{American Mathematical Monthly}, 89 (1982), 402–407。精确差分格式及其在非标准有限差分格式中的应用源于 R.~E. Mickens，\textit{Numerical Methods for Partial Differential Equations}, 5 (1989), 313–325。关于 NSFD 方法的概述可参阅 Mickens, \textit{Nonstandard Finite Difference Models of Differential Equations}（World Scientific，Singapore，1994）。关于偏微分方程精确有限差分式的构造细节，还有以下资料。
+\begin{enumerate}
+ \item R.~E. Mickens，“Exact Finite Difference Scheme for a Spherical Wave Equation”，\textit{Journal of Sound and Vibrations}, 182 (1995), 342–344。
+ \item R.~E. Mickens，“Exact Finite Difference Schemes for the Wave Equation with Spherical Symmetry”，\textit{Journal of Difference Equations and Applications}, 2 (1996), 263–269。
+ \item R.~E. Mickens，“Exact Finite Difference Schemes for Two-Dimensional Advection Equations”，\textit{Journal of Sound and Vibrations}, 207 (1997), 426–428。
+ \item R.~E. Mickens，“Nonstandard Finite Difference Scheme for a Scalar Reaction-Convection PDE”，\textit{Journal of Difference Equations and Applications}, 3 (1998), 359–367。
+\end{enumerate}
+% ===== END chapters/08-notes.tex =====
+
+% ===== BEGIN chapters/08-exercises.tex =====
+% 原书印页 450–458，上传 PDF 第 474–482 页。
+\section*{第 8 章习题}
+\addcontentsline{toc}{section}{第 8 章习题}
+
+\subsection*{§8.2 广义分离变量法}
+\begin{enumerate}[label=8.\arabic*.,start=1,leftmargin=*,align=left]
+ \item\label{prob:mickens-8.1} 解释为什么可预期 $z(k,\ell)$ 具有式 \eqref{m:8.7.eq} 的形式。对于具体的偏差分方程，$A(\alpha),B(\alpha)$ 可能受到哪些限制？
+ \item\label{prob:mickens-8.2} 在 $p+q\ne1$ 时，写出求解式 \eqref{m:8.8.eq} 的详细计算。
+ \item\label{prob:mickens-8.3} 说明怎样由式 \eqref{m:8.18.eq} 得到式 \eqref{m:8.19.eq}。
+ \item\label{prob:mickens-8.4} 从 $C_{k+1}=\alpha C_k$ 出发，完成 §8.2.2 中例子的计算。
+ \item\label{prob:mickens-8.5} 说明为什么式 \eqref{m:8.39.eq} 的解不能写作 $z(k,\ell)=(A+Bk+Ck^2)F(k+\ell)$。
+ \item\label{prob:mickens-8.6} 对偏微分方程 \eqref{m:8.40.eq}，从 $X'/X=-b^2$（$b^2$ 为任意非负分离常数）出发构造精确解。它与先前由式 \eqref{m:8.43.eq} 得到的解有何关系？
+ \item\label{prob:mickens-8.7} 从式 \eqref{m:8.48.eq} 推导式 \eqref{m:8.49.eq}。
+\end{enumerate}
+
+\subsection*{§8.3 Cauchy–Euler 方程}
+\begin{enumerate}[label=8.\arabic*.,start=8,leftmargin=*,align=left]
+ \item\label{prob:mickens-8.8} 有什么理由预期式 \eqref{m:8.59.eq} 的函数可作为 Cauchy–Euler 差分方程 \eqref{m:8.56.eq} 的试解？
+ \item\label{prob:mickens-8.9} $k^2\Delta^2 y_k+ak\Delta y_k+by_k=0$ 是 Cauchy–Euler 差分方程吗？能否构造精确解？
+ \item\label{prob:mickens-8.10} 设指标方程的两根 $r_1,r_2$ 相等，求第二个线性无关解。提示：参阅 Bender 和 Orszag（1999）§2.3 以及 Kelley 和 Peterson（2001）。
+ \item\label{prob:mickens-8.11} 证明 $N$ 阶 Cauchy–Euler 差分方程可写为
+ \[
+ \frac{\Gamma(k+N)}{\Gamma(k)}\Delta^N y_k
+ +a_{N-1}\frac{\Gamma(k+N-1)}{\Gamma(k)}\Delta^{N-1}y_k
+ +\cdots+a_1 k\Delta y_k+a_0 y_k=0 .
+ \]
+ 其中 $a_0,\ldots,a_{N-1}$ 为常数。构造通解，并考虑指标方程有重根的情形。
+ \item\label{prob:mickens-8.12} 研究下列二阶线性差分方程的解：
+ \[
+ \begin{aligned}
+ \text{(a)}\quad &(a_0+a_1k)y_{k+2}+(b_0+b_1k)y_{k+1}+(c_0+c_1k)y_k=0,\\
+ \text{(b)}\quad &(a_0+a_1k)\Delta^2 y_k+(b_0+b_1k)\Delta y_k+(c_0+c_1k)y_k=0,\\
+ \text{(c)}\quad &(a_0+a_1k+a_2k^2)y_{k+2}+(b_0+b_1k+b_2k^2)y_{k+1}\\
+ &\quad+(c_0+c_1k+c_2k^2)y_k=0,\\
+ \text{(d)}\quad &(a_0+a_1k+a_2k^2)\Delta^2 y_k+(b_0+b_1k+b_2k^2)\Delta y_k\\
+ &\quad+(c_0+c_1k+c_2k^2)y_k=0 .
+ \end{aligned}
+ \]
+ 提示：见 Milne-Thomson（1933）§§14.73、14.75。
+ \item\label{prob:mickens-8.13} 推导式 \eqref{m:8.90.eq}。
+\end{enumerate}
+
+\subsection*{§8.4 Gamma、Beta 与 Digamma 函数}
+\begin{enumerate}[label=8.\arabic*.,start=14,leftmargin=*,align=left]
+ \item\label{prob:mickens-8.14} 对正整数 $n$ 和 $k-n\notin\{0,-1,-2,\ldots\}$，计算 $\Gamma(k+n)/\Gamma(k-n)$。
+ \item\label{prob:mickens-8.15} 定义 $(2k)!!=2\cdot4\cdots(2k)$。证明 $(2k)!!=2^k\Gamma(k+1)$。
+ \item\label{prob:mickens-8.16} 证明 $B(p,q)=\displaystyle\int_0^\infty u^{p-1}(1+u)^{-p-q}\,\mathrm du$（$p,q>0$）。提示：在 Beta 函数的单位区间积分中令 $t=u/(1+u)$。
+ \item\label{prob:mickens-8.17} 用 Gamma 函数表示 $I(a,b,c)=\displaystyle\int_0^\infty t^a e^{-bt^c}\,\mathrm dt$，其中 $\operatorname{Re}a>-1$、$\operatorname{Re}b>0$、$c>0$。
+ \item\label{prob:mickens-8.18} 证明
+ \[
+ \int_0^\infty\frac{x^a}{(m+x^b)^c}\,\mathrm dx
+ =\frac{m^{(a+1)/b-c}}b
+  \frac{\Gamma((a+1)/b)\Gamma(c-(a+1)/b)}{\Gamma(c)} ,
+ \]
+ 其中 $a>-1$、$b>0$、$m>0$、$c>(a+1)/b$。
+ \item\label{prob:mickens-8.19} 证明
+ \[
+ \int_0^a x^b(a^c-x^c)^d\,\mathrm dx
+ =\frac{a^{b+cd+1}}c
+  \frac{\Gamma((b+1)/c)\Gamma(d+1)}{\Gamma((b+1)/c+d+1)} .
+ \]
+ 取 $a>0,b>-1,c>0,d>-1$。若按原书把分母的 Gamma 函数降一阶，则另设 $b+cd>-1$。提示：令 $x^c=a^cu$。
+ \item\label{prob:mickens-8.20} 对 $z>0$ 定义 $g(z)=\displaystyle\int_z^{z+1}\ln\Gamma(t)\,\mathrm dt$。证明 $g'(z)=\ln z$。
+ \item\label{prob:mickens-8.21} 用 Digamma 函数及其导数表示下列有限和：
+ \[
+ \begin{array}{lll}
+ \text{(a)}\ \displaystyle\sum_{n=0}^{k-1}\frac{2n+3}{n^2+3n+2},&
+ \text{(b)}\ \displaystyle\sum_{n=0}^{k-1}\frac{n}{3n^3+3n^2-1},&
+ \text{(c)}\ \displaystyle\sum_{n=1}^{k-1}\frac1{(n+1)^3},\\[1.4em]
+ \text{(d)}\ \displaystyle\sum_{n=0}^{k-1}\frac1{n^2+1},&
+ \text{(e)}\ \displaystyle\sum_{n=0}^{k-1}\frac{k}{n^2+n+1}.&
+ \end{array}
+ \]
+ \item\label{prob:mickens-8.22} 求 $\psi(1/2)$、$\psi(1)$ 和 $\psi'(1)$ 的精确值。
+ \item\label{prob:mickens-8.23} 设 $f(x)=2^{2x-1}\Gamma(x)\Gamma(x+1/2)/\Gamma(2x)$（$x>0$）。证明 $f(x+1)=f(x)$。原书的指数 $2n-1$ 中未定义的 $n$ 应为 $x$。
+\end{enumerate}
+
+\subsection*{§8.5 Lambert \texorpdfstring{$W$}{W} 函数}
+\begin{enumerate}[label=8.\arabic*.,start=24,leftmargin=*,align=left]
+ \item\label{prob:mickens-8.24} 证明 $\mathrm i\pi/2$ 是 $W(-\pi/2)$ 的一个复值。
+ \item\label{prob:mickens-8.25} 推导 Lambert $W$ 在 $x=0$ 处取值为 0 的分支的 Taylor 级数，并证明收敛半径为 $e^{-1}$。
+ \item\label{prob:mickens-8.26} 证明
+ \[
+ \text{(a)}\quad\int_0^\infty\frac{W(x)}{x\sqrt x}\,\mathrm dx=2\sqrt{2\pi},\qquad
+ \text{(b)}\quad\int_0^\infty W(1/x^2)\,\mathrm dx=\sqrt{2\pi}.
+ \]
+ 提示：(a) 令 $u=W(x)$，即 $x=ue^u$。(b) 令 $u=1/x^2$。
+\end{enumerate}
+
+\subsection*{§8.6 符号演算}
+\begin{enumerate}[label=8.\arabic*.,start=27,leftmargin=*,align=left]
+ \item\label{prob:mickens-8.27} 计算 $\nabla\Delta y_k$ 和 $\nabla_h\Delta_h y(x)$。
+ \item\label{prob:mickens-8.28} 求 $(\nabla+\Delta)y_k$ 和 $(\nabla_h+\Delta_h)y(x)$。
+ \item\label{prob:mickens-8.29} 推导式 \eqref{eq:m-8-237} 中 $C_m^n$ 的表达式。
+ \item\label{prob:mickens-8.30} 对多项式，或在所用展开及逐项运算有效时，证明：
+ \begin{enumerate}[label=(\alph*)]
+  \item $\displaystyle\Delta^mD^{-m}f(x)=
+   \sum_{n=0}^\infty \frac{D^n f(0)}{(n+m)!}\Delta^m x^{n+m}$。
+  \item 取 $m$ 重差分原函数后求 $m$ 阶导数，有
+  \[
+   D^m\Delta^{-m}f(x)=D^m\left[
+    \sum_{n=0}^\infty\Delta^n f(0)\binom{x}{n+m}
+    +\sum_{j=0}^{m-1}\binom{x}{j}p_j(x)\right],
+  \]
+  其中 $p_j$ 是任意具有所需光滑性的 1 周期函数。
+ \end{enumerate}
+ 这里 $\binom xn=x(x-1)\cdots(x-n+1)/n!$，$\binom x0=1$。第二小问的周期自由项属于差分原函数，求导后相应为该自由项的 $m$ 阶导数。
+\end{enumerate}
+
+\subsection*{§8.7 微分与差分混合方程}
+\begin{enumerate}[label=8.\arabic*.,start=31,leftmargin=*,align=left]
+ \item\label{prob:mickens-8.31} 求下列方程的解：
+ \[
+ \begin{array}{ll}
+ \text{(a)}\ \nabla u_k(x)=aDu_k(x),&
+ \text{(b)}\ \Delta^2u_k(x)=aDu_k(x),\\
+ \text{(c)}\ u_{k+2}(x)-a^2u_k(x+2)=0,&
+ \text{(d)}\ u_{k+2}(x)-aDu_{k+1}(x)+bD^2u_k(x)=0,\\
+ \text{(e)}\ (E-a)(E-b)(D+c)y(x)=0,&
+ \text{(f)}\ (E^2+a^2)(D-b)y(x)=0 .
+ \end{array}
+ \]
+ \item\label{prob:mickens-8.32} 证明 $(D+a)^k=e^{-ax}D^ke^{ax}$，右侧指数表示乘法算子。
+\end{enumerate}
+
+\subsection*{§8.8 Euler 多项式}
+\begin{enumerate}[label=8.\arabic*.,start=33,leftmargin=*,align=left]
+ \item\label{prob:mickens-8.33} 为什么有许多组不同的多项式序列 $\{P_n(x)\}_{n\ge0}$ 满足式 \eqref{eq:m-8-304} 的 Appell 关系？
+ \item\label{prob:mickens-8.34} 将 $x^n$ 写为 $\sum_{m=0}^n d_m^{(n)} E_m(x)$，求系数 $d_m^{(n)}$。答案：$x^n=E_n(x)+\tfrac12\sum_{m=0}^{n-1}\binom{n}{m}E_m(x)$。
+ \item\label{prob:mickens-8.35} 用 Euler 多项式展开：
+ \[
+ \text{(a)}\ 1-x+x^2-x^3,\qquad
+ \text{(b)}\ 1+3x+2x^2+x^3-x^4,\qquad
+ \text{(c)}\ x-x^3+10x^7 .
+ \]
+ \item\label{prob:mickens-8.36} 若可能，用 Euler 多项式展开下列函数，并讨论收敛域及相关问题：
+ \[
+ \text{(a)}\ x/(1+x^2),\qquad\text{(b)}\ xe^{-x},\qquad\text{(c)}\ e^x .
+ \]
+ \item\label{prob:mickens-8.37} 证明 $E_n(x+y)=\sum_{m=0}^n\binom nm E_m(x)y^{n-m}$。
+ \item\label{prob:mickens-8.38} 推导 Euler 多项式的 Fourier 展开，见式 \eqref{eq:m-8-335}。
+ \item\label{prob:mickens-8.39} 推导 $E_n(x)$ 的生成函数 $G(x,t)$，见式 \eqref{eq:m-8-336}。
+ \item\label{prob:mickens-8.40} 证明：
+ \begin{enumerate}[label=(\alph*)]
+  \item $(-1)^nE_n(-x)=2x^n-E_n(x)$。
+  \item $\displaystyle\int_0^1 E_n(t)E_m(t)\,\mathrm dt
+   =(-1)^n(2^{m+n+2}-1)\frac{4m!n!}{(m+n+2)!}\,B_{m+n+2}$，
+  其中 $B_{m+n+2}$ 是 Bernoulli 数。原书分母漏印阶乘号。
+ \end{enumerate}
+\end{enumerate}
+
+\subsection*{§8.9 函数方程}
+\begin{enumerate}[label=8.\arabic*.,start=41,leftmargin=*,align=left]
+ \item\label{prob:mickens-8.41} 证明齐次方程 $f(\lambda x,\lambda y)=\lambda^k f(x,y)$（$\lambda>0$）的解在第一象限可写成
+ \[
+  f(x,y)=(\sqrt{xy})^k\Phi_1(x/y)+x^k\Phi_2(x/y)+y^k\Phi_3(x/y),\qquad x,y>0,
+ \]
+ 其中 $\Phi_1,\Phi_2,\Phi_3$ 是任意函数，三个自由项可以合并为 $y^k\Phi(x/y)$。正坐标轴上的解分别为 $f(x,0)=ax^k$、$f(0,y)=by^k$，原点 $f(0,0)=c$ 须满足 $ck=0$。若定义域还包括负半轴和其他象限，说明怎样按正缩放射线分别表示这些区域的解。
+ \item\label{prob:mickens-8.42} 求下列函数方程的通解，其中 $a$ 为常数：
+ \[
+ \begin{aligned}
+ \text{(a)}\quad&y(\sin x)-y(\cos x)=0,\\
+ \text{(b)}\quad&y(\sin x)+y(\cos x)=0,\\
+ \text{(c)}\quad&y(\sin x)+y(\cos x)=a.
+ \end{aligned}
+ \]
+ \item\label{prob:mickens-8.43} 求满足 $f(x+y)+f(x)f(y)=f(xy)+f(x)+f(y)$ 的全部实函数。
+ \item\label{prob:mickens-8.44} 给定实常数 $a>0$，求 $f(x+y)=a^{xy}f(x)f(y)$ 的解。
+ \item\label{prob:mickens-8.45} 求下列函数方程的所有解：
+ \[
+ \begin{aligned}
+ \text{(a)}\quad&f(x+y)+f(x-y)=2f(x),\\
+ \text{(b)}\quad&f(x-y)=f(x)f(y),\\
+ \text{(c)}\quad&f(x+y)=f(x)+f(y)+f(x)f(y),\\
+ \text{(d)}\quad&f(2x+1)=f(x)f(x+1).
+ \end{aligned}
+ \]
+ \item\label{prob:mickens-8.46} 三角函数方程为
+ \[
+ \begin{aligned}
+ \text{(a)}\quad& f(x-y)=f(x)f(y)+g(x)g(y),\\
+ \text{(b)}\quad& g(x+y)=g(x)f(y)+f(x)g(y),\\
+ \text{(c)}\quad& f(x+y)=f(x)f(y)-g(x)g(y),\\
+ \text{(d)}\quad& g(x-y)=g(x)f(y)-g(y)f(x).
+ \end{aligned}
+ \]
+ 验证 $f(x)=\cos x$、$g(x)=\sin x$ 满足这些关系。仅从 (a) 出发求其通解。
+ \item\label{prob:mickens-8.47} 求下列方程的通解，并推广到 $n$ 个变量：
+ \[
+ \begin{array}{ll}
+ \text{(a)}\ f(x+y+z)=f(x)+f(y)+f(z),&
+ \text{(b)}\ f(x+y+z)=f(x)f(y)f(z),\\
+ \text{(c)}\ f(xyz)=f(x)+f(y)+f(z),&
+ \text{(d)}\ f(xyz)=f(x)f(y)f(z).
+ \end{array}
+ \]
+ \item\label{prob:mickens-8.48} 求对所有实数 $a,x$ 满足 $f(a+x)-f(a-x)=4ax$ 的函数 $f$。
+ \item\label{prob:mickens-8.49} 求 Vincze 方程 $f(x+y)=g(x)k(y)+h(y)$ 的全部解。提示：见 Small 的著作 §2.7。
+\end{enumerate}
+
+\subsection*{§8.10 单位圆函数方程}
+\begin{enumerate}[label=8.\arabic*.,start=50,leftmargin=*,align=left]
+ \item\label{prob:mickens-8.50} 证明 $(f(x),g(x))=(\operatorname{sgn}x,0)$、$(0,\operatorname{sgn}x)$ 均是式 \eqref{eq:m-8-474} 的不连续解。其中 $\operatorname{sgn}x=1$（$x\ge0$），$\operatorname{sgn}x=-1$（$x<0$）。
+ \item\label{prob:mickens-8.51} 用几何方法或相平面方法，分别从初值问题 (8.481h)–(8.481j) 和 (8.482a)–(8.482c) 导出 (8.481e)–(8.481f) 和 (8.483e)–(8.483f) 的特殊值。
+ \item\label{prob:mickens-8.52} 用第一类完全椭圆积分的数值表求式 \eqref{eq:m-8-484} 的 $T$，与 $2\pi$ 比较。
+ \item\label{prob:mickens-8.53} 在 $f^2+g^2=1$ 下，式 \eqref{eq:m-8-488} 给出的导向量是否都能写成 \eqref{eq:m-8-489} 的形式？讨论 $d$ 为零或非正的情形。
+ \item\label{prob:mickens-8.54} 证明 $d(x)^2=f'(x)^2+g'(x)^2=\theta'(x)^2$。
+ \item\label{prob:mickens-8.55} 证明式 \eqref{eq:m-8-518} 和 \eqref{eq:m-8-519} 给出了在奇函数类中的差分方程 \eqref{eq:m-8-517} 的解。
+ \item\label{prob:mickens-8.56} 取 $A(x)=a_1\sin(2\pi x/T)+a_2\sin(4\pi x/T)$。对 $a_1,a_2$ 加哪些条件可保证 $D(x)=\theta'(x)>0$？能否同时使 $D(0)=1$？
+ \item\label{prob:mickens-8.57} 由 Bessel 展开推导式 (8.534)–(8.537) 的两组余弦、正弦表达式。
+ \item\label{prob:mickens-8.58} 证明 $g(x)$ 与 $f(x)$ 满足同一个微分方程 \eqref{eq:m-8-540}。
+\end{enumerate}
+
+\subsection*{§8.11 精确离散化}
+\begin{enumerate}[label=8.\arabic*.,start=59,leftmargin=*,align=left]
+ \item\label{prob:mickens-8.59} 求衰减方程的下列离散模型的精确解：
+ \[
+ \text{(a)}\quad\frac{y_{k+1}-y_k}{h}=-\lambda y_k,\qquad
+ \text{(b)}\quad\frac{y_{k+1}-y_{k-1}}{2h}=-\lambda y_k .
+ \]
+ 与 §8.11.2 的结果比较，解释解的行为怎样依赖于 $h=\Delta x$。
+ \item\label{prob:mickens-8.60} 在 $\lambda_1\to0$ 的极限下，§8.11.3 的 Logistic 方程成为 $y'=-\lambda_2 y^2$。讨论它的精确有限差分式。
+ \item\label{prob:mickens-8.61} 对简谐振子 $y''+y=0$，考虑
+ \[
+ \text{(a)}\quad\frac{y_{k+1}-2y_k+y_{k-1}}{4\sin^2(h/2)}+y_{k+1}=0,\qquad
+ \text{(b)}\quad\frac{y_{k+1}-2y_k+y_{k-1}}{4\sin^2(h/2)}+y_{k-1}=0 .
+ \]
+ 它们都是可精确求解的二阶线性差分方程。在分母非零的步长下分别求解，与原微分方程的解比较，并说明所得结论。
+ \item\label{prob:mickens-8.62} 对 §8.11.5 的阻尼振子，设两个不同的特征根为 $\lambda_1,\lambda_2$，则
+ \[
+ \psi=\frac{\lambda_1e^{\lambda_2h}-\lambda_2e^{\lambda_1h}}{\lambda_1-\lambda_2},\qquad
+ \phi=\frac{e^{\lambda_1h}-e^{\lambda_2h}}{\lambda_1-\lambda_2}.
+ \]
+ 证明 $\lim_{h\to0}\psi=1$，$\lim_{h\to0}\phi/h=1$。原书将后一关系误写成 $\lim\phi=h$。
+ \item\label{prob:mickens-8.63} 求 $u_t-u_x=u(1-u)$ 的精确离散式。
+ \item\label{prob:mickens-8.64} 求解 $u_t+u_x=u(1-u^2)$，并给出精确离散式。
+ \item\label{prob:mickens-8.65} 求下列两个偏微分方程的特解，并利用这些解的结构构造对该解族精确的离散格式：
+ \[
+ \text{(a)}\quad u_t+uu_x=0,\qquad
+ \text{(b)}\quad u_t+uu_x=uu_{xx}.
+ \]
+ \item\label{prob:mickens-8.66} 证明相对于该有理解族，$u_t=uu_{xx}$ 还有一种精确离散式：
+ \[
+ \frac{u_m^{k+1}-u_m^k}{\Delta t}
+ =u_m^k\frac{u_{m+1}^{k+1}-2u_m^{k+1}+u_{m-1}^{k+1}}{(\Delta x)^2}.
+ \]
+ 下列离散格式也精确吗？说明理由。
+ \[
+ \frac{u_m^{k+1}-u_m^k}{\Delta t}
+ =u_m^k\frac{u_{m+1}^k-2u_m^k+u_{m-1}^k}{(\Delta x)^2}.
+ \]
+\end{enumerate}
+% ===== END chapters/08-exercises.tex =====

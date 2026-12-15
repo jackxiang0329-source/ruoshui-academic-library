@@ -1,0 +1,183 @@
+% !TeX program = xelatex
+% Mathematical Tapas two-volume Chinese translation (private scholarly study).
+% Based on official ElegantBook 4.7 + reproducible TikZ cover from math_tran.
+\documentclass[lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,10pt]{elegantbook}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont[AutoFakeBold=2.2,AutoFakeSlant=0.18]{Noto Serif CJK SC}
+  \setCJKsansfont{Noto Sans CJK SC}
+  \IfFontExistsTF{Noto Sans Mono CJK SC}{\setCJKmonofont{Noto Sans Mono CJK SC}}{\setCJKmonofont{Noto Sans CJK SC}}
+}{%
+  \setCJKmainfont[AutoFakeBold=2.2]{FandolSong-Regular}
+  \setCJKsansfont{FandolHei-Regular}
+  \setCJKmonofont{FandolFang-Regular}
+}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,decorations.pathmorphing}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage{eso-pic,graphicx}
+\usepackage{indentfirst}
+\hypersetup{hypertexnames=false} % avoid duplicate PDF destinations for repeated local equation tags
+\usepackage{varwidth} % adaptive ElegantBook-style title tabs
+\usepackage{tabularx,array} % aligned editorial legend
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\linespread{1.17}
+\setlength{\emergencystretch}{2em}
+% 印刷页淡灰水印；标题封面保持纯净。正文各页均在物理中心旋转正45度。
+\newcommand{\TapaWatermark}{%
+  \rotatebox{45}{\textcolor{black!9}{\sffamily\bfseries\fontsize{22}{28}\selectfont 公众号：三千弱水杂谈}}%
+}
+\newcommand{\BookTitle}{数学小品}
+\newcommand{\BookSubtitle}{第一卷：本科篇 · 第二卷：进阶篇}
+\newcommand{\BookEnglishTitle}{Mathematical Tapas · Volumes 1 and 2}
+\newcommand{\BookAuthor}{Jean-Baptiste Hiriart-Urruty}
+\title{\BookTitle}
+\subtitle{\BookSubtitle}
+\author{\BookAuthor}
+\date{2026 年中文译校本}
+\version{4.7}
+% ElegantBook 4.7 classic-style framed questions.
+% Following elegantbook.cls: common / defstyle / prostyle (floating title
+% tab, pale background, a thin complete contour, natural page breaking).
+% Only the frame presentation changes; all book text and problem numbers stay.
+\tcbuselibrary{breakable,skins}
+\definecolor{TapaNavy}{HTML}{294F69}
+\definecolor{TapaSage}{HTML}{3F6C64}
+\definecolor{TapaAmber}{HTML}{866844}
+\newif\ifTapaBoxOpen
+\TapaBoxOpenfalse
+\newcommand{\TapaCloseBox}{%
+  \ifTapaBoxOpen
+    \end{tcolorbox}%
+    \global\TapaBoxOpenfalse
+  \fi
+}
+% This is intentionally based on the original ElegantBook fancy 'common'
+% theorem box, rather than a full-width color header or an open left rule.
+\tcbset{tapaentry/.style={
+  enhanced,breakable,
+  colback=white!96!blue,coltext=black,
+  colframe=TapaNavy!58,colbacktitle=TapaNavy,
+  coltitle=white,
+  boxrule=0.45pt,arc=1.1mm,
+  fonttitle=\bfseries\normalsize,
+  left=2.8mm,right=2.5mm,top=2.8mm,bottom=2.4mm,
+  boxsep=1.0mm,
+  before skip=13pt,after skip=11pt,
+  attach boxed title to top left={xshift=4mm,yshift=-2.7mm},
+  varwidth boxed title=0.89\linewidth,
+  boxed title style={
+    boxrule=0pt,arc=0.6mm,outer arc=0.6mm,
+    left=5pt,right=5pt,top=2.8pt,bottom=2.5pt
+  },
+  before upper={\setlength{\parindent}{2em}\setlength{\parskip}{0pt}},
+  pad at break*=1.2mm
+}}
+
+% Identical title start for 1-, 2-, and 3-digit numbers throughout both volumes.
+% A reserved three-digit counter cell keeps titles lined up between pages.
+\newcommand{\TapaNumberedTitle}[2]{%
+  \makebox[8.8em][l]{\strut 第\,#1\,题}%
+  \hspace{0.38em}#2%
+}
+% Editorial legend follows ElegantBook's subdued blue/green/orange palette:
+% category badges are flat typographic markers, not a box nested within a box.
+\definecolor{TapaCorrection}{HTML}{526B85}
+\definecolor{TapaProof}{HTML}{477765}
+\definecolor{TapaUnverified}{HTML}{A0703D}
+\definecolor{TapaCheck}{HTML}{677585}
+\newcommand{\TapaEditorialMark}[3]{%
+  \par\smallskip\noindent
+  \begingroup
+    \setlength{\fboxsep}{3pt}%
+    \colorbox{#1!11}{%
+      \makebox[4.6em][c]{\sffamily\bfseries\footnotesize\textcolor{#1}{#2}}%
+    }%
+  \endgroup
+  \hspace{.55em}{\small\color{black!78}#3}\enspace\ignorespaces
+}
+% "原文校核" is deliberately neutral: it does not assert that the author erred.
+\newcommand{\TapaOriginalNote}[1]{\TapaEditorialMark{TapaCorrection}{原文校核}{#1}}
+\newcommand{\TapaProofNote}[1]{\TapaEditorialMark{TapaProof}{译者补证}{#1}}
+\newcommand{\TapaPendingNote}[1]{\TapaEditorialMark{TapaUnverified}{待核疑点}{#1}}
+\newcommand{\TapaCheckNote}[1]{\TapaEditorialMark{TapaCheck}{数学核验}{#1}}
+
+\newcommand{\TapaBeginEntry}[3]{%
+  \TapaCloseBox
+  \begin{tcolorbox}[
+    tapaentry,
+    colframe=#3!58,
+    colback=#3!3,
+    colbacktitle=#3,
+    coltitle=white,
+    title={\TapaNumberedTitle{#1}{#2}},
+    notitle after break
+  ]%
+  \global\TapaBoxOpentrue
+}
+% Explicit termination prevents a frame from crossing a chapter boundary.
+\newcommand{\TapaInput}[1]{\input{#1}\TapaCloseBox}
+\newcommand{\tapaproblem}[2]{\TapaBeginEntry{#1}{#2}{TapaNavy}}
+% Quiet text labels (not nested boxes) inside longer answer narratives.
+\newcommand{\TapaSectionLabel}[2]{%
+  \par\smallskip\noindent
+  {\bfseries\footnotesize\textcolor{#1}{#2：}}\hspace{.25em}\ignorespaces
+}
+\newcommand{\tapashint}{\TapaSectionLabel{TapaSage}{提示}}
+\newcommand{\tapasanswer}{\TapaSectionLabel{TapaNavy}{答案}}
+\newcommand{\tapascomment}{\TapaSectionLabel{TapaAmber}{评注}}
+\newcommand{\tapasoriginalhint}[1]{\TapaBeginEntry{#1}{原书提示}{TapaSage}}
+\newcommand{\tapasoriginalanswer}[1]{\TapaBeginEntry{#1}{原书答案}{TapaNavy}}
+\newcommand{\tapastranslatoranswer}[1]{\TapaBeginEntry{#1}{译者补充解答}{TapaSage}}
+\newcommand{\tapasoriginalcomment}[1]{\TapaBeginEntry{#1}{原书评注}{TapaAmber}}
+\begin{document}
+\input{cover-design.tex}
+\AddToShipoutPictureBG{\AtPageCenter{\makebox(0,0){\TapaWatermark}}}
+\frontmatter
+\input{chapters/preface-zh.tex}
+\tableofcontents
+\mainmatter
+\part{第一卷：本科篇}
+\input{chapters/volume1-original-frontmatter.tex}
+\chapter{题目}\label{chap:volume-one}
+\begin{quote}
+“显然”是数学中最危险的词。
+\begin{flushright}
+E.~T.~Bell（1883—1960）
+\end{flushright}
+\end{quote}
+\TapaInput{chapters/volume1-problems-001-074.tex}
+\TapaInput{chapters/volume1-problems-075-148.tex}
+\TapaInput{chapters/volume1-problems-149-222.tex}
+\TapaInput{chapters/volume1-problems-223-296.tex}
+\TapaInput{chapters/volume1-problems-297-333.tex}
+\chapter{原书提示}\label{chap:volume-one-original-hints}
+\noindent 本节按原书第一卷第2章的题号译录提示；
+原书未提供提示的题目保留跳号；必要的数学勘误另作说明。
+\TapaInput{chapters/volume1-original-hints-001-332.tex}
+\chapter{原书答案与评注}\label{chap:volume-one-original-answers}
+\noindent 本章按原著第一卷第3章的稀疏题号翻译。
+原书未提供独立答案或评注的题目依照原著保留跳号。
+原书勘误、译者校订和数学补证分别标记。
+\TapaInput{chapters/volume1-original-answers-001-148.tex}
+\TapaInput{chapters/volume1-original-answers-149-257.tex}
+\TapaInput{chapters/volume1-original-answers-258-333.tex}
+\section*{译者补充解答}\addcontentsline{toc}{section}{译者补充解答}
+\TapaInput{chapters/volume1-translator-proofs.tex}
+\chapter{原书参考来源}\label{chap:volume-one-original-references}
+\input{chapters/volume1-original-references.tex}
+\part{第二卷：从本科到研究生}
+\input{chapters/volume2-original-frontmatter.tex}
+\chapter{一星题}\label{chap:volume-two}
+\TapaInput{chapters/volume2-problems-001-039.tex}
+\TapaInput{chapters/volume2-problems-040-078.tex}
+\TapaInput{chapters/volume2-problems-079-095.tex}
+\TapaInput{chapters/volume2-problems-096-130.tex}
+\TapaInput{chapters/volume2-problems-131-182.tex}
+\TapaInput{chapters/volume2-problems-183-208.tex}
+\TapaInput{chapters/volume2-problems-209-219.tex}
+\TapaInput{chapters/volume2-problems-220-230.tex}
+\input{chapters/volume2-epilogue-references.tex}
+\input{chapters/volume2-modern-status-223-230.tex}
+\end{document}
+

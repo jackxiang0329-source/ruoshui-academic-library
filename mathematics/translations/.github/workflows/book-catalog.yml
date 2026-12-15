@@ -1,0 +1,90 @@
+name: Check book catalog
+
+# Every new or changed book triggers catalog verification, even if catalog files were untouched.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'books/**'  # Includes report-only edits; broken local links fail static QA
+      - 'CATALOG.md'
+      - 'AGENTS.md'
+      - 'docs/translation-workflow.md'
+      - 'scripts/update_book_catalog.py'
+      - 'scripts/test_book_catalog.py'
+      - 'scripts/verify_book_entrypoints.py'
+      - 'scripts/test_book_entrypoints.py'
+      - 'scripts/verify_legacy_migration.py'
+      - 'scripts/test_legacy_migration.py'
+      - 'scripts/audit_legacy_tex_dependencies.py'
+      - 'scripts/test_legacy_tex_dependencies.py'
+      - 'docs/legacy-translation-archive-2026-10-26.json'
+      - '.github/workflows/book-catalog.yml'
+  pull_request:
+    paths:
+      - 'books/**'  # Includes report-only edits; broken local links fail static QA
+      - 'CATALOG.md'
+      - 'AGENTS.md'
+      - 'docs/translation-workflow.md'
+      - 'scripts/update_book_catalog.py'
+      - 'scripts/test_book_catalog.py'
+      - 'scripts/verify_book_entrypoints.py'
+      - 'scripts/test_book_entrypoints.py'
+      - 'scripts/verify_legacy_migration.py'
+      - 'scripts/test_legacy_migration.py'
+      - 'scripts/audit_legacy_tex_dependencies.py'
+      - 'scripts/test_legacy_tex_dependencies.py'
+      - 'docs/legacy-translation-archive-2026-10-26.json'
+      - '.github/workflows/book-catalog.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test catalog validation and new-book registration guard
+        run: python3 -m unittest discover -s scripts -p 'test_book_catalog.py'
+      - name: Check TeX entrypoints and Markdown archive links (static)
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_book_entrypoints.py'
+          python3 scripts/verify_book_entrypoints.py
+      - name: Verify bilingual catalog and book directory coverage
+        run: python3 scripts/update_book_catalog.py --check
+      - name: Test legacy migration inventory invariants
+        run: python3 -m unittest discover -s scripts -p 'test_legacy_migration.py'
+      - name: Check out the historical restoration snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: df02b82d6e39830b2903d99bf10e27538dbc94f3
+          path: legacy-restore
+      - name: Verify legacy inventory and per-book publication gates
+        run: |
+          if [ -f docs/legacy-translation-archive-2026-10-26.json ]; then
+            python3 scripts/verify_legacy_migration.py --root legacy-restore
+          else
+            echo 'Legacy consolidation inventory absent on this branch; no migration to audit.'
+          fi
+      - name: Verify all copied legacy file bytes against Git blob SHA
+        run: python3 scripts/verify_legacy_migration.py --verify-blobs-only --root legacy-restore
+      - name: Test recursive LaTeX dependency scanner
+        run: python3 -m unittest discover -s scripts -p 'test_legacy_tex_dependencies.py'
+      - name: Verify migrated TeX dependencies (static, no PDF publication)
+        shell: bash
+        run: |
+          if [ -f docs/legacy-translation-archive-2026-10-26.json ]; then
+            python3 scripts/audit_legacy_tex_dependencies.py \
+              --root legacy-restore --output legacy-tex-dependency-report.json --strict
+          else
+            echo 'No legacy migration inventory in this branch; skip dependency scan.'
+          fi
+      - name: Upload static dependency report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: legacy-tex-dependency-report
+          path: legacy-tex-dependency-report.json
+          if-no-files-found: ignore
+          retention-days: 14

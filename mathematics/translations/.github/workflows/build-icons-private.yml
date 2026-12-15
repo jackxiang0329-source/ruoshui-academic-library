@@ -1,0 +1,112 @@
+name: Build Icons of Mathematics from private original
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  private-pdf:
+    if: ${{ github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify four original Icons QA scripts and SHA records
+        run: python3 books/icons-of-mathematics-zh/tools/verify_source_archive.py --verify-only
+      - name: Download original PDF without adding it to Git history
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_URL: ${{ secrets.ICONS_SOURCE_PDF_URL }}
+        run: |
+          set -euo pipefail
+          dest="${RUNNER_TEMP}/icons-original.pdf"
+          if gh release view icons-original-private >/dev/null 2>&1; then
+            gh release download icons-original-private --pattern icons-original.pdf --dir "$RUNNER_TEMP" --clobber
+          elif [[ -n "${SOURCE_URL:-}" ]]; then
+            curl --fail --location --silent --show-error --retry 3 --proto '=https' --tlsv1.2 \
+              --output "$dest" "$SOURCE_URL"
+          else
+            echo 'No private input. Attach icons-original.pdf to private Release tag icons-original-private, or set repository secret ICONS_SOURCE_PDF_URL (HTTPS signed URL).' >&2
+            exit 1
+          fi
+          test -s "$dest"
+          echo "ICONS_ORIGINAL_PDF=$dest" >> "$GITHUB_ENV"
+      - name: Validate exactly the user-provided 347-page original PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' 'ad4b1c374a8e47676c1e4c73338dea076d72761c21b4003c5bb4f544119a2473' "$ICONS_ORIGINAL_PDF" | sha256sum --check --status
+          echo 'SHA-256 matched the authoritative user PDF.'
+      - name: Set up PDF image crop tooling
+        shell: bash
+        run: python3 -m pip install --user 'PyMuPDF>=1.24,<1.28'
+      - name: Verify all 481 original-PDF source positions
+        shell: bash
+        run: python3 books/icons-of-mathematics-zh/tools/audit_figure_clips.py --pdf "$ICONS_ORIGINAL_PDF"
+      - name: Generate 481 images with SHA-256 manifest (temporary, never Git committed)
+        shell: bash
+        run: |
+          python3 books/icons-of-mathematics-zh/tools/prepare_private_figures.py "$ICONS_ORIGINAL_PDF" \
+            --dpi 240 --expect-sha256 ad4b1c374a8e47676c1e4c73338dea076d72761c21b4003c5bb4f544119a2473
+          python3 books/icons-of-mathematics-zh/tools/verify_figures.py
+          python3 books/icons-of-mathematics-zh/tools/verify_source_archive.py verify_private_manifest.py
+      - name: Install private XeLaTeX build dependencies
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-pictures \
+            texlive-science texlive-fonts-recommended fonts-texgyre fonts-noto-cjk fonts-liberation \
+            fonts-dejavu-core poppler-utils
+      - name: Verify exact official ElegantBook 4.7 class from user baseline
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          cls = Path('books/icons-of-mathematics-zh/elegantbook.cls').read_bytes()
+          sha = hashlib.sha1(b'blob ' + str(len(cls)).encode() + b'\0' + cls).hexdigest()
+          expected = 'ad8bb9ce1d0669c8846cc90708901b823aedb72e'
+          print('ElegantBook class Git blob:', sha)
+          if sha != expected:
+              raise SystemExit('Official ElegantBook 4.7 differs from the user-provided authoritative ZIP')
+          PY
+      - name: XeLaTeX three independent passes (do not publish automatically)
+        working-directory: books/icons-of-mathematics-zh
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pass in 1 2 3; do
+            echo "Starting XeLaTeX pass $pass/3"
+            xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex > "pass-${pass}.log" 2>&1 || {
+              tail -n 110 "pass-${pass}.log"; exit 1;
+            }
+          done
+          test -s main.pdf
+          pdfinfo main.pdf | head -n 18
+      - name: Enforce translated Chinese editorial and terminology preflight
+        shell: bash
+        run: python3 books/icons-of-mathematics-zh/tools/verify_source_archive.py verify_editorial.py
+      - name: Check real PDF A4, TikZ cover, 481 images, Chinese fonts and all 3 XeLaTeX logs
+        shell: bash
+        run: |
+          python3 books/icons-of-mathematics-zh/tools/verify_pdf_layout.py \
+            books/icons-of-mathematics-zh/main.pdf --logs \
+            books/icons-of-mathematics-zh/pass-1.log \
+            books/icons-of-mathematics-zh/pass-2.log \
+            books/icons-of-mathematics-zh/pass-3.log
+      - name: Upload private DRAFT artifact only (not a Release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: icons-of-mathematics-zh-unreviewed-pdf
+          path: |
+            books/icons-of-mathematics-zh/main.pdf
+            books/icons-of-mathematics-zh/figures/source_manifest.json
+            books/icons-of-mathematics-zh/pass-1.log
+            books/icons-of-mathematics-zh/pass-2.log
+            books/icons-of-mathematics-zh/pass-3.log
+          if-no-files-found: error
+          retention-days: 7

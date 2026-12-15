@@ -1,0 +1,962 @@
+% --- BEGIN SOURCE ch4_1.tex ---
+% Legacy chapter-part Git blob SHA: 1da3dfd1735652ba0cc3849c60e449144fe0a346
+% 第4章按原著章节结构无删节合订；历史原文保留逻辑分段边界。
+% --- BEGIN ORIGINAL ch4_1_1.tex ---
+% 原著第 4 章开篇及 4.1.1，印刷第 129—131 页，PDF 第 140—142 页
+\chapter{域}
+
+\begin{quote}\itshape\small
+啊，战场，死亡之地！
+
+谁曾在你之上荣耀地沉眠？
+
+\par\hfill 普希金（1799—1837），《鲁斯兰与柳德米拉》
+\end{quote}
+
+\section{域的引论}
+
+我们在第 1.4 节定义了域，并证明：对任意素数 $p$，
+\[
+\mathbb Z_p=\{0,1,\ldots,p-1\},
+\]
+在运算
+\[
+a\oplus b=(a+b)\bmod p,\qquad
+a\odot b=(ab)\bmod p
+\]
+下构成一个域。这个域有 $p$ 个元素。到目前为止，我们学过的有限域只有这些。
+
+本章要证明：有限域的元素个数只能是素数的幂 $p^n$（其中 $p$ 为素数，$n$ 为正整数）。这样的域确实存在；我们将在第 5 章为构造它们奠定基础。本章还将证明一个重要结论：\textbf{任意有限域的乘法群都是循环群}。这使我们能够定义离散对数——有限域上的一种难以计算、在密码学中广泛使用的特殊函数。我们还将说明如何以大有限域的乘法群为基础建立 ElGamal 密码系统。
+
+\subsection{域的例子与基本性质}
+
+回顾域的定义。一个集合 $F$ 连同加法 $+$、乘法 $\cdot$ 两个运算构成的代数系统称为\textbf{域}，当且仅当满足以下九条公理：
+\begin{enumerate}[label=F\arabic*.]
+\item 对所有 $a,b\in F$，$a+b=b+a$（加法交换律）。
+\item 对所有 $a,b,c\in F$，$a+(b+c)=(a+b)+c$（加法结合律）。
+\item 存在唯一元素 $0$，使每个 $a\in F$ 均满足 $a+0=0+a=a$（加法零元）。
+\item 对每个 $a\in F$ 存在唯一元素 $-a$，满足 $a+(-a)=(-a)+a=0$（加法逆元）。
+\item 对所有 $a,b\in F$，$ab=ba$（乘法交换律）。
+\item 对所有 $a,b,c\in F$，$a(bc)=(ab)c$（乘法结合律）。
+\item 存在乘法单位元 $1\in F$，且 $1\ne0$，
+使\emph{每个} $a\in F$ 均满足
+$a\cdot1=1\cdot a=a$；这样的单位元必定唯一。
+\item 对所有 $a,b,c\in F$，$a(b+c)=ab+ac$（分配律）。
+\item 对每个非零 $a\in F$，存在唯一元素 $a^{-1}\in F$，使 $aa^{-1}=a^{-1}a=1$（乘法逆元）。
+\end{enumerate}
+\tnote{原书 F7 的单位元公理只覆盖非零元素，
+并没有明确要求 $1\ne0$。
+域的乘法单位元必须满足 $1\ne0$；明确这一条件可排除零环。}
+
+以后对任意域 $F$，将非零元素的集合记作 $F^*$。公理 F1—F4 表明 $F$ 关于加法构成阿贝尔群；由 F5—F7 和 F9，以及定理 4.1.1(ii) 的无零因子性质，
+$F^*$ 关于乘法构成阿贝尔群。公理 F1—F8 则表示 $F$ 关于这两个运算为交换环。只有最后一条公理为域所特有。
+
+无限域有许多例子，其中最重要的是有理数域 $\mathbb Q$、实数域 $\mathbb R$ 和复数域 $\mathbb C$。
+
+\statement{定义 4.1.1} 设 $F$ 是域，$G\subseteq F$。如果 $G$ 在与 $F$ 相同的加法和乘法下也是一个域，就称 $G$ 为 $F$ 的\textbf{子域}。
+
+\statement{例 4.1.1} $\mathbb Q$ 是 $\mathbb R$ 的子域，$\mathbb R$ 是 $\mathbb C$ 的子域。
+
+下面的定理列出域的三个基本性质。第二个称为没有零因子，第三个称为线性方程可解性。我们在 $\mathbb Z_p$ 上已经验证过它们，现在将它们推广到任意域。
+
+\statement{定理 4.1.1} 设 $F$ 为域，则对 $a,b\in F$：
+\begin{enumerate}[label=(\roman*)]
+\item 对任意 $a\in F$，有 $a0=0$；
+\item $ab=0$ 当且仅当 $a=0$ 或 $b=0$（或二者都为零）；
+\item 若 $a\ne0$，则方程 $ax=b$ 在 $F$ 中有唯一解 $x=a^{-1}b$。
+\end{enumerate}
+
+\proofzh (i) 首先证明对每个 $a\in F$ 都有 $0a=0$。由 F3、F8，
+\[
+0a=(0+0)a=0a+0a.
+\]
+在两边加上 $-(0a)$，利用 F2—F4 得到
+\[
+0=-(0a)+(0a+0a)
+=(-0a+0a)+0a=0+0a=0a.
+\]
+这也证明了 (ii) 的“如果”部分。
+
+(ii) 现在设 $ab=0$，并假设 $a,b$ 至少有一个非零。不妨设 $a\ne0$。由 F9 知 $a^{-1}$ 存在，于是
+\[
+0=a^{-1}0=a^{-1}(ab)=(a^{-1}a)b=1b=b,
+\]
+故 $b=0$。
+
+(iii) 因 $a\ne0$，逆元 $a^{-1}$ 存在。如果 $ax=b$ 有解，则两边左乘 $a^{-1}$，得
+\[
+a^{-1}(ax)=a^{-1}b.
+\]
+由结合律和逆元性质，左端就是 $x$，所以解必为 $a^{-1}b$。直接代入也验证它确实是解。\qedzh
+
+将一个域扩充成具有特定性质的更大域，是数学中一种非常重要的技术。学习多项式的若干基本事实后，我们将讨论如何作这样的扩张。
+
+\subsubsection*{习题（第 4.1.1 节）}
+\begin{enumerate}
+\item 证明全体非负有理数 $\mathbb Q_+$ 不是域。
+\item 证明整数集合 $\mathbb Z$ 不是域。
+\item 证明所有形如 $x+y\sqrt2$（$x,y\in\mathbb Q$）的实数所成的集合 $\mathbb Q(\sqrt2)$ 是域。
+\item 类似地定义 $\mathbb Q(\sqrt3)$。求 $2-\sqrt3$ 的逆元，并在该域中解方程
+\[
+(2-\sqrt3)x=1+\sqrt3.
+\]
+\item 在 $\mathbb Z_5$ 中解方程组
+\[
+\begin{cases}
+3x+y+4z=1,\\
+x+2y+z=2,\\
+4x+y+4z=4.
+\end{cases}
+\]
+\item[$6^\circ$.] 证明 $\mathbb Z_2$ 上的四个矩阵
+\[
+\begin{pmatrix}0&0\\0&0\end{pmatrix},\quad
+\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad
+\begin{pmatrix}0&1\\1&1\end{pmatrix},\quad
+\begin{pmatrix}1&1\\1&0\end{pmatrix}
+\]
+在通常的矩阵加法与乘法下构成一个四元素域，并证明其乘法群为循环群。
+\end{enumerate}
+% --- END ORIGINAL ch4_1_1.tex ---
+% --- BEGIN ORIGINAL ch4_1_2.tex ---
+% 原著正文 132—136 页；PDF 143—147 页
+\subsection{向量空间}
+
+熟悉线性代数的读者可以略过本节。
+
+\statement{定义 4.1.2} 假设给定以下对象与运算：
+\begin{enumerate}[label=VS\arabic*.]
+\item 一个作为\textbf{标量域}的域 $F$；
+\item 一个称为\textbf{向量集合}的集合 $V$，其中元素称为向量；
+\item 一种\textbf{向量加法}运算：将 $V$ 中任意两个向量 $u,v$ 对应到向量 $u+v\in V$，且满足
+\begin{enumerate}[label=(\alph*)]
+\item $u+v=v+u$（交换律）；
+\item $u+(v+w)=(u+v)+w$（结合律）；
+\item 存在唯一的零向量 $0\in V$，使 $u+0=u$；
+\item 对每个 $u\in V$，存在唯一的向量 $-u$，使 $u+(-u)=0$；
+\end{enumerate}
+\item 一种\textbf{标量乘法}运算：将每个标量 $a\in F$ 与向量 $u\in V$ 对应到向量 $au\in V$，并满足
+\begin{enumerate}[label=(\alph*)]
+\item $1u=u$；
+\item $a_1(a_2u)=(a_1a_2)u$；
+\item $a(u+v)=au+av$；
+\item $(a_1+a_2)u=a_1u+a_2u$。
+\end{enumerate}
+\end{enumerate}
+那么称 $V$ 为域 $F$ 上的\textbf{向量空间}。
+
+\statement{例 4.1.2} 设 $F$ 是域，$F^n$ 是所有由 $F$ 中标量构成的 $n$ 元组的集合。在逐项加法及标量乘法下，它是 $F$ 上的向量空间：
+\[
+\begin{pmatrix}a_1\\a_2\\\vdots\\a_n\end{pmatrix}
++\begin{pmatrix}b_1\\b_2\\\vdots\\b_n\end{pmatrix}
+=\begin{pmatrix}a_1+b_1\\a_2+b_2\\\vdots\\a_n+b_n\end{pmatrix},
+\qquad
+k\begin{pmatrix}a_1\\a_2\\\vdots\\a_n\end{pmatrix}
+=\begin{pmatrix}ka_1\\ka_2\\\vdots\\ka_n\end{pmatrix}.
+\]
+特别地，$\mathbb R^n,\mathbb C^n,\mathbb Z_p^n$ 分别是
+$\mathbb R,\mathbb C,\mathbb Z_p$ 上的向量空间。
+
+\statement{例 4.1.3} 设 $F^{m\times n}$ 为所有元素属于域 $F$ 的 $m\times n$ 矩阵的集合。它在矩阵加法与标量乘法下是 $F$ 上的向量空间。类似地，
+$\mathbb R^{m\times n},\mathbb C^{m\times n},(\mathbb Z_p)^{m\times n}$ 分别是对应域上的向量空间。
+
+\statement{例 4.1.4} 设 $F_n[x]$ 为所有次数不超过 $n$、系数属于 $F$ 的多项式的集合。关于多项式加法与标量乘法，它是 $F$ 上的向量空间。
+$\mathbb R_n[x],\mathbb C_n[x],(\mathbb Z_p)_n[x]$ 分别给出对应的例子。
+
+\statement{例 4.1.5} 设 $F[x]$ 为所有次数不受限制、系数属于 $F$ 的多项式的集合。它同样是 $F$ 上的向量空间。相应例子有
+$\mathbb R[x],\mathbb C[x]$ 和 $\mathbb Z_p[x]$。
+
+对我们而言，下面的例子尤其重要。
+
+\statement{定理 4.1.2} 若 $F$ 是域 $G$ 的子域，那么将 $G$ 中原有加法作为向量加法，将 $F$ 中元素与 $G$ 中元素的乘法作为标量乘法，$G$ 就成为域 $F$ 上的向量空间。
+
+\proofzh 逐条检查向量空间公理即可发现，它们都来自域的公理。\qedzh
+
+\statement{例 4.1.6} 复数域 $\mathbb C$ 是实数域 $\mathbb R$ 上的向量空间（$\mathbb R$ 是 $\mathbb C$ 的子域）。而 $\mathbb C$ 与 $\mathbb R$ 都是有理数域 $\mathbb Q$ 上的向量空间。
+
+向量空间公理有许多有用的推论，其中两条如下。
+
+\statement{命题 4.1.1} 对任意向量 $v\in V$，都有
+\[
+0\cdot v=0,\qquad(-1)\cdot v=-v.
+\]
+
+\proofzh 这里只证明第一个恒等式，第二个留作习题。由 VS4(d) 得
+\[
+0\cdot v=(0+0)\cdot v=0\cdot v+0\cdot v.
+\]
+记 $x=0\cdot v$，则向量加法群 $(V,+)$ 中有 $x=x+x$。两边加上 $-x$，得到 $0=x$。\qedzh
+
+\statement{定义 4.1.3} 设 $V$ 是域 $F$ 上的向量空间，$v_1,\ldots,v_k\in V$。所有可能的线性组合
+\[
+a_1v_1+a_2v_2+\cdots+a_kv_k,\qquad a_i\in F,
+\]
+所组成的集合称为 $v_1,\ldots,v_k$ 的\textbf{张成空间}，记作
+$\operatorname{span}\{v_1,\ldots,v_k\}$。\tnote{原书此处线性组合误排为 $a_1v_1+a_1v_2+\cdots+a_kv_k$；第二项的系数应为 $a_2$，因为各系数可独立选取。}
+
+\statement{定义 4.1.4} 若向量空间 $V$ 存在有限个向量
+$v_1,v_2,\ldots,v_k$，使
+\[
+V=\operatorname{span}\{v_1,v_2,\ldots,v_k\},
+\]
+则称 $V$ 是\textbf{有限维}的。
+
+\statement{例 4.1.7} 多项式空间 $F_n[x]$ 有限维，因为单项式集合
+$\{1,x,x^2,\ldots,x^n\}$ 张成它。相反，$F[x]$ 是无限维空间。
+
+\proofzh 这里仅证明第二项（第一项见后面的习题）。反设 $F[x]$ 有限维，可由有限多个多项式 $f_1,\ldots,f_s$ 张成：
+\[
+F[x]=\operatorname{span}\{f_1,\ldots,f_s\}.
+\]
+取正整数 $N$，使 $N>\deg(f_i)$ 对所有 $i$ 成立。由于这些多项式张成整个 $F[x]$，存在标量 $a_1,\ldots,a_s\in F$，满足
+\[
+x^N=a_1f_1(x)+\cdots+a_sf_s(x).
+\]
+于是
+\[
+G(x)=x^N-a_1f_1(x)-\cdots-a_sf_s(x)
+\]
+是一个恒等于零的 $N$ 次多项式，这不可能：其首项系数为 $1$，次数为 $N$，因此它不是零多项式，矛盾。\qedzh
+\tnote{原书将最后矛盾表述为“$G$ 不能有多于 $N$ 个根”。更直接的理由是 $G$ 最高次项系数为 $1$，所以并非零多项式，不需要依赖下一章的根数定理。}
+
+\statement{定义 4.1.5} 设 $V$ 为域 $F$ 上的向量空间。如果存在不全为零的标量 $a_1,\ldots,a_k\in F$，使
+\[
+a_1v_1+a_2v_2+\cdots+a_kv_k=0,
+\]
+则称向量集合 $\{v_1,\ldots,v_k\}$ \textbf{线性相关}；否则称为\textbf{线性无关}。
+
+\statement{例 4.1.8} 在 $F^{m\times n}$ 中，
+对每个 $1\le i\le m$、$1\le j\le n$，
+令 $E_{ij}$ 表示仅在第 $(i,j)$ 位置上取 $1$、
+其余位置全为 $0$ 的矩阵，称为一个\textbf{矩阵单位}。
+共有\emph{$mn$ 个}这样的矩阵；它们线性无关，
+并张成整个矩阵空间，因此是一组基，
+$\dim_F\!\bigl(F^{m\times n}\bigr)=mn$。
+\tnote{原书错写为“$n^2$ 个矩阵单位”；
+仅当 $m=n$ 时这个数才正确。
+现直接补充矩阵单位的完整指标范围、
+准确数量及其张成性，而不是只在译注指出错误。}
+
+\statement{例 4.1.9} 单项式集合
+$\{1,x,x^2,\ldots,x^n\}$ 在 $F_n[x]$ 中线性无关。
+
+\statement{定义 4.1.6} 如果一组向量线性无关，同时又张成向量空间 $V$，则称它是 $V$ 的一个\textbf{基}。
+
+\statement{定理 4.1.3} 设 $V$ 是有限维向量空间，则它的任何有限生成集合都可以删去若干向量，化为一个基。
+
+\proofzh 设
+$V=\operatorname{span}\{v_1,\ldots,v_k\}$，但这组向量线性相关，则存在系数不全为零的关系
+\[
+a_1v_1+\cdots+a_kv_k=0.
+\]
+不妨设 $a_k\ne0$。于是
+\[
+v_k=-a_k^{-1}a_1v_1-\cdots-a_k^{-1}a_{k-1}v_{k-1}.
+\]
+因此，$v_1,\ldots,v_k$ 的任意线性组合都可写成只包含
+$v_1,\ldots,v_{k-1}$ 的组合。具体地，
+\[
+\begin{aligned}
+b_1v_1+\cdots+b_kv_k
+&=(b_1-a_k^{-1}a_1b_k)v_1+\cdots\\
+&\quad+(b_{k-1}-a_k^{-1}a_{k-1}b_k)v_{k-1}.
+\end{aligned}
+\]
+所以
+\[
+V=\operatorname{span}\{v_1,\ldots,v_k\}
+=\operatorname{span}\{v_1,\ldots,v_{k-1}\}.
+\]
+不断重复删去可被其他向量线性表示的向量，直到留下线性无关的集合，就得到 $V$ 的一个基。\qedzh
+
+\statement{命题 4.1.2} 设 $\{v_1,\ldots,v_n\}$ 是域 $F$ 上有限维向量空间 $V$ 的一个基。那么对任意 $v\in V$，存在唯一的 $n$ 元组
+$(a_1,\ldots,a_n)\in F^n$，使
+\begin{equation}
+v=a_1v_1+\cdots+a_nv_n.
+\tag{4.1}
+\end{equation}
+
+\proofzh 存在性由基张成 $V$ 的定义保证。若有两种表示
+\[
+v=a_1v_1+\cdots+a_nv_n=b_1v_1+\cdots+b_nv_n,
+\]
+相减得到
+\[
+(a_1-b_1)v_1+\cdots+(a_n-b_n)v_n=0.
+\]
+由于基线性无关，每个 $a_i-b_i=0$，所以两种表示相同。\qedzh
+
+\statement{引理 4.1.1} 设有限域 $F$ 有 $q$ 个元素，而
+$\{v_1,\ldots,v_n\}$ 是 $V$ 在 $F$ 上的基，则 $V$ 恰含 $q^n$ 个元素。
+
+\proofzh 由式 (4.1)，每个 $v\in V$ 都可唯一表示为一组基向量的线性组合。每个系数 $a_i$ 可有 $q$ 种取值，因此不同的线性组合数恰为 $q^n$。\qedzh
+
+在 $F$ 有限时，基的元素个数必然相同；实际上对任意域也如此。
+
+\statement{定义 4.1.7} 设 $V$ 是域 $F$ 上的有限维向量空间。$V$ 的任意一个基所含向量的个数，称为 $V$ 的\textbf{维数}，记作 $\dim_FV$。
+
+\subsubsection*{习题（第 4.1.2 节）}
+\begin{enumerate}
+\item 逐条检查 $F^n$ 满足全部向量空间公理，并说明这些公理如何由域公理推出。
+\item 证明例 4.1.8 的结论。
+\item 证明例 4.1.9 的结论。
+\item 证明对称的 $n\times n$ 矩阵集合
+\[
+S=\{A\in F^{n\times n}:A^{\mathsf T}=A\}
+\]
+在矩阵加法与标量乘法下构成域 $F$ 上的向量空间，求其维数。
+\item 设 $V$ 为正实数集合，定义新加法
+$u\oplus v:=uv$（即以原来的乘法作为加法）。又对实数 $a$ 与向量 $u\in V$ 定义标量乘法
+\[
+a\odot u:=u^a.
+\]
+证明 $(V,\oplus,\odot)$ 是 $\mathbb R$ 上的向量空间。
+\item[$6^\circ$.] 设 $V=(V,+,\cdot)$ 是复数域 $\mathbb C$ 上的向量空间。定义
+\[
+\alpha\circ v:=\overline\alpha\cdot v,
+\qquad \alpha\in\mathbb C,\ v\in V.
+\]
+证明 $(V,+,\circ)$ 也是复数域上的向量空间。
+\end{enumerate}
+% --- END ORIGINAL ch4_1_2.tex ---
+% --- BEGIN ORIGINAL ch4_1_3.tex ---
+% 原书正文 136—138 页，物理 PDF 147—149 页
+\subsection{有限域的元素个数}
+
+\statement{定理 4.1.4} 任意有限域 $F$ 都包含某个素数 $p$ 对应的域 $\mathbb Z_p$。于是 $F$ 可以看成 $\mathbb Z_p$ 上的向量空间，并且
+\[
+|F|=p^n,\qquad n=\dim_{\mathbb Z_p}F.
+\]
+
+\proofzh 对任意正整数 $m$，考虑 $F$ 中由 $m$ 个单位元 $1$ 相加所得的元素
+\[
+m\cdot1=\underbrace{1+\cdots+1}_{m\text{ 项}}.
+\]
+随着 $m$ 取值 $1,2,\ldots$，得到元素序列
+\[
+1,\ 2\cdot1,\ 3\cdot1,\ \ldots,\ m\cdot1,\ldots.
+\]
+由环的公理，对任意正整数 $a,b$，有
+\begin{equation}
+a\cdot1+b\cdot1=(a+b)\cdot1,
+\tag{4.2}
+\end{equation}
+以及
+\begin{equation}
+(a\cdot1)(b\cdot1)=(ab)\cdot1.
+\tag{4.3}
+\end{equation}
+
+由于 $F$ 为有限集，必有两个不同的正整数 $m_1<m_2$，使
+$m_1\cdot1=m_2\cdot1$，所以 $(m_2-m_1)\cdot1=0$。设 $p$ 是满足
+$p\cdot1=0$ 的最小正整数。则 $p$ 必为素数；否则若
+$p=ab$，其中 $1<a,b<p$，则
+$a\cdot1\ne0$ 且 $b\cdot1\ne0$，但
+\[
+(a\cdot1)(b\cdot1)=(ab)\cdot1=p\cdot1=0,
+\]
+与域无零因子的定理 4.1.1 矛盾。
+
+由于 $p\cdot1=0$，式 (4.2)、(4.3) 变为
+\[
+a\cdot1+b\cdot1=(a\oplus b)\cdot1,\qquad
+(a\cdot1)(b\cdot1)=(a\odot b)\cdot1,
+\]
+这里 $\oplus,\odot$ 分别表示模 $p$ 加法、模 $p$ 乘法。因此
+\[
+\{0,1,2\cdot1,\ldots,(p-1)\cdot1\}
+\]
+在 $F$ 的运算下构成与 $\mathbb Z_p$ 同构的子域。由定理 4.1.2，
+$F$ 是 $\mathbb Z_p$ 上的向量空间。由于 $F$ 有限，此向量空间的维数有限，设 $n=\dim_{\mathbb Z_p}F$。引理 4.1.1 告诉我们 $F$ 恰有 $p^n$ 个元素。\qedzh
+
+这一定理指出：有限域的元素个数必须是某个素数的幂。其逆向存在性同样成立。
+
+\statement{定义 4.1.8} 若在域 $F$ 中有 $p\cdot1=0$，其中 $p$ 是某个素数，就称 $p$ 为域 $F$ 的\textbf{特征}。如果没有这样的素数，则称 $F$ 的特征为 $0$。
+
+\statement{定理 4.1.5} 对任意素数 $p$ 与正整数 $n$，都存在一个恰含 $p^n$ 个元素的域。并且这种域在同构意义下唯一。
+
+\proofzh 下一章将展示怎样构造具有 $p^n$ 个元素的域。至于唯一性，其证明超出本书范围。\qedzh
+
+恰含 $p^n$ 个元素的有限域记为
+$\mathrm{GF}(p^n)$，称为\textbf{$p^n$ 元伽罗瓦域}。\footnote{原书注：关于 Évariste Galois 的简短历史介绍参见第 3.1.3 节。}
+
+\subsubsection*{习题（第 4.1.3 节）}
+\begin{enumerate}
+\item 设
+\[
+n_1=449873499879757801,\quad
+n_2=449873475733618561.
+\]
+判断域 $\mathrm{GF}(n_1)$、$\mathrm{GF}(n_2)$ 是否存在；若其中一个存在，求出素数 $p$，使 $\mathbb Z_p\subseteq\mathrm{GF}(n_i)$，并确定该域在 $\mathbb Z_p$ 上的维数。
+\item 设有限域 $F$ 有 $q$ 个元素。证明 $F$ 的所有元素均满足
+\[
+x^q-x=0.
+\]
+（提示：考虑乘法群 $(F^*,\cdot)$，应用推论 3.2.3。）
+\item[$3^\circ$.] 设域 $F$ 的特征为 $p$，证明对每个正整数 $m$，
+\[
+(x+y)^{p^m}=x^{p^m}+y^{p^m}.
+\]
+\item[$4^\circ$.] 证明 $\mathrm{GF}(p^n)$ 上的映射
+\[
+x\longmapsto x^p
+\]
+是该域的一个\textbf{自同构}，即域到自身的同构。
+\end{enumerate}
+% --- END ORIGINAL ch4_1_3.tex ---
+
+% --- END SOURCE ch4_1.tex ---
+
+% --- BEGIN SOURCE ch4_2.tex ---
+% Legacy chapter-part Git blob SHA: e0e9320b8aa519bcff71c43df54cb07125c53284
+% 第4章按原著章节结构无删节合订；历史原文保留逻辑分段边界。
+% --- BEGIN ORIGINAL ch4_2_1.tex ---
+% 原书正文第 138—141 页，PDF 第 149—152 页
+\section{有限域的乘法群是循环群}
+
+对任何域 $F$，非零元素集合 $F^*$ 都很重要。公理 F9 说明 $F^*$ 的所有元素可逆。结合公理 F5—F7 可知，$F^*$ 在乘法下是交换群，称为域 $F$ 的\textbf{乘法群}。本章余下部分的主要目标是证明：任意有限域 $F$ 的乘法群 $F^*$ 均为循环群。
+
+我们将集中考察 $F^*$ 中元素的阶。最终将发现，总存在一个元素的阶恰等于 $|F^*|$，从而说明 $F^*$ 是循环群。
+
+先看域 $\mathbb Z_7$ 的例子。此时
+$\mathbb Z_7^*=\{1,2,3,4,5,6\}$，计算每个元素的幂（以下等式都在模 $7$ 意义下）：
+\begin{itemize}
+\item $1$ 的幂只有 $1$，阶为 $1$；
+\item $2,2^2=4,2^3=1$，所以 $2$ 有 $3$ 个不同的幂；
+\item $3,3^2=2,3^3=6,3^4=4,3^5=5,3^6=1$，即全部六个非零元素都是 $3$ 的幂；
+\item $4,4^2=2,4^3=1$，有三个不同的幂；
+\item $5,5^2=4,5^3=6,5^4=2,5^5=3,5^6=1$，所以全部非零元素也是 $5$ 的幂；
+\item $6,6^2=1$，只有两个不同的幂。
+\end{itemize}
+因此 $1$ 的阶为 $1$；$2,4$ 的阶为 $3$；$3,5$ 的阶为 $6$；$6$ 的阶为 $2$。所以
+\[
+\mathbb Z_7^*=\langle3\rangle=\langle5\rangle
+\]
+是一个循环群，生成元为 $3,5$。
+
+\subsection{关于元素阶的引理}
+
+\statement{引理 4.2.1} 设 $G$ 为群，$g\in G$ 的阶有限，则
+\[
+\operatorname{ord}(g)=\operatorname{ord}(g^{-1}).
+\]
+\proofzh 因为 $(g^k)^{-1}=(g^{-1})^k$，所以 $g^k=e$ 当且仅当
+$(g^{-1})^k=e$。故二者的阶相同。\qedzh
+
+\statement{引理 4.2.2} 有限群的每个元素都具有有限阶，而且元素的阶整除群的阶。
+
+\proofzh 设 $G$ 为有限群，$g\in G$。则
+$\operatorname{ord}(g)=|\langle g\rangle|$，由拉格朗日定理，它整除 $|G|$。\qedzh
+
+\statement{引理 4.2.3} 设 $g$ 是群 $G$ 中的有限阶元素。若
+$g^n=e$，则 $\operatorname{ord}(g)\mid n$。
+
+\proofzh 设 $\operatorname{ord}(g)=m$。由带余除法，把 $n$ 写成
+$n=qm+r$，其中 $0\le r<m$。若 $r\ne0$，则
+\[
+e=g^n=g^{qm+r}=(g^m)^qg^r=g^r,
+\]
+这与 $m$ 是使 $g^m=e$ 的最小正整数矛盾。所以 $r=0$，即 $m\mid n$。\qedzh
+
+我们将在下一个引理中多次使用式 (3.11)。该式说：如果 $g$ 的阶有限，则对任意正整数 $i$，
+\begin{equation}
+\operatorname{ord}(g^i)
+=\frac{\operatorname{ord}(g)}{\gcd(i,\operatorname{ord}(g))}.
+\tag{4.4}
+\end{equation}
+
+\statement{引理 4.2.4} 如果 $g\in G$ 满足
+$\operatorname{ord}(g)=ki$，其中 $k,i$ 为正整数，则
+$\operatorname{ord}(g^i)=k$。
+
+\proofzh 由式 (4.4)，
+\[
+\operatorname{ord}(g^i)
+=\frac{ki}{\gcd(i,ki)}=\frac{ki}{i}=k.
+\]
+\qedzh
+
+\statement{引理 4.2.5} 设 $G$ 为交换群，$a,b\in G$ 的阶分别为 $m,n$，并且 $\gcd(m,n)=1$。那么
+\[
+\operatorname{ord}(ab)=mn.
+\]
+
+\proofzh 由于
+$(ab)^{mn}=a^{mn}b^{mn}=e$，由引理 4.2.3，
+$\operatorname{ord}(ab)\mid mn$。
+
+若 $(ab)^k=e$，则
+\[
+a^kb^k=e,\qquad a^k=(b^k)^{-1}.
+\]
+令 $c=a^k=(b^k)^{-1}$，那么
+\[
+c^m=(a^m)^k=e,\qquad
+c^n=((b^n)^k)^{-1}=e.
+\]
+由 $\gcd(m,n)=1$，存在整数 $u,v$ 使 $um+vn=1$，从而
+\[
+c=c^{um+vn}=(c^m)^u(c^n)^v=e.
+\]
+所以 $a^k=b^k=e$，引理 4.2.3 给出 $m\mid k$、$n\mid k$。由于 $m,n$ 互素，$mn\mid k$。令 $k=\operatorname{ord}(ab)$，得到
+$mn\mid \operatorname{ord}(ab)$；与前面的整除关系合并，便得结论。\qedzh
+
+\statement{推论 4.2.1} 设 $G$ 为交换群，元素
+$a_1,\ldots,a_k\in G$ 具有有限阶
+\[
+\operatorname{ord}(a_i)=p_i^{\alpha_i},
+\]
+其中 $p_1,\ldots,p_k$ 是两两不同的素数。那么
+\[
+\operatorname{ord}(a_1a_2\cdots a_k)
+=p_1^{\alpha_1}\cdots p_k^{\alpha_k}.
+\]
+\proofzh 反复应用引理 4.2.5 共 $k-1$ 次即可。\qedzh
+
+\statement{例 4.2.1} 设交换群 $G$ 中元素 $a,b,c$ 的阶分别为
+\[
+\operatorname{ord}(a)=5^3\cdot17,\quad
+\operatorname{ord}(b)=7^2\cdot5,\quad
+\operatorname{ord}(c)=17^2\cdot7.
+\]
+我们希望利用这三个元素构造一个 $g\in G$，使其阶等于某个整数 $m$，且 $a^m=b^m=c^m=e$。
+
+可以取
+\[
+m=\operatorname{lcm}(\operatorname{ord}(a),
+\operatorname{ord}(b),\operatorname{ord}(c))
+=5^3\cdot7^2\cdot17^2,\qquad
+g=a^{17}b^5c^7.
+\]
+事实上，引理 4.2.4 给出
+\[
+\operatorname{ord}(a^{17})=5^3,\quad
+\operatorname{ord}(b^5)=7^2,\quad
+\operatorname{ord}(c^7)=17^2.
+\]
+由推论 4.2.1 可得
+$\operatorname{ord}(g)=5^3\cdot7^2\cdot17^2=m$。因为
+$\operatorname{ord}(a),\operatorname{ord}(b),\operatorname{ord}(c)$ 都整除 $m$，所以
+$a^m=b^m=c^m=e$。
+
+\subsubsection*{习题（第 4.2.1 节）}
+\begin{enumerate}
+\item 设 $G$ 为 $105$ 阶阿贝尔群，且有阶分别为 $3,5,7$ 的元素。证明 $G$ 是循环群。
+\item 设有限阿贝尔群 $G$ 中元素 $g,h,k$ 的阶分别为
+\[
+183618,\qquad131726,\qquad127308.
+\]
+利用它们构造一个阶为 $1018264646281$ 的元素，并写成 $g,h,k$ 的表达式。
+\item[$3^\circ$.] 设有限阿贝尔群 $G$ 中的元素 $g,h,k,\ell$ 的阶分别为
+\[
+\begin{aligned}
+\operatorname{ord}(g)&=11490055587882733971157745622141044411,\\
+\operatorname{ord}(h)&=63642900438454938873473894132841241058592519601,\\
+\operatorname{ord}(k)&=3810716361,\\
+\operatorname{ord}(\ell)&=1885175497551.
+\end{aligned}
+\]
+利用它们构造一个阶为
+\[
+362508549058231790456378224742027510209972363534502717904836842272670521
+\]
+的元素 $e$，写成 $g,h,k,\ell$ 的表达式。
+\end{enumerate}
+% --- END ORIGINAL ch4_2_1.tex ---
+% --- BEGIN ORIGINAL ch4_2_2.tex ---
+% 原书正文第 141—142 页，PDF 第 152—153 页
+\subsection{主要定理的证明}
+
+\statement{定理 4.2.1} 设 $G$ 是有限交换群，则存在 $g\in G$，使
+\[
+\operatorname{ord}(g)=m\le|G|,
+\]
+并且对所有 $x\in G$，都有 $x^m=e$。
+
+\proofzh 考虑集合
+\[
+I=\{\operatorname{ord}(g):g\in G\}.
+\]
+设 $p_1,\ldots,p_s$ 是出现在 $I$ 中各数的素因子分解中的全部素数。对每个素数 $p_i$，从 $G$ 中选取元素 $g_i$，使
+\[
+\operatorname{ord}(g_i)=p_i^{\alpha_i}q_i,\qquad
+\gcd(p_i,q_i)=1,
+\]
+且 $\alpha_i$ 是 $G$ 中所有元素的阶里素数 $p_i$ 所能出现的最大指数。注意同一个群元素可能对应多个素数，$g_1,\ldots,g_s$ 不必互不相同。
+
+令
+\[
+h_i=g_i^{q_i}.
+\]
+引理 4.2.4 告诉我们
+$\operatorname{ord}(h_i)=p_i^{\alpha_i}$。再取
+\[
+g=h_1h_2\cdots h_s.
+\]
+由推论 4.2.1，
+\[
+m=\operatorname{ord}(g)
+=p_1^{\alpha_1}p_2^{\alpha_2}\cdots p_s^{\alpha_s}.
+\]
+按照 $\alpha_i$ 的选取方式，$G$ 中任何元素的阶都整除 $m$，因此对每个 $x\in G$ 都有 $x^m=e$。最后，由引理 4.2.2，
+$m=\operatorname{ord}(g)\le |G|$。\qedzh
+
+\statement{定理 4.2.2} 设有限域 $F$ 有 $q$ 个元素，则存在 $g\in F^*$，满足
+\[
+\operatorname{ord}(g)=|F^*|=q-1.
+\]
+也就是说，$F^*=\langle g\rangle$。
+
+\proofzh 只需证明存在阶为 $q-1$ 的元素。由定理 4.2.1，存在一个阶为 $m\le q-1$ 的元素，使所有 $x\in F^*$ 都满足 $x^m=e=1$。
+
+下一章将证明：域上的一个 $n$ 次非零多项式至多有 $n$ 个根。现在把
+\[
+x^m-1\in F[x]
+\]
+看作 $m$ 次多项式；它有 $q-1$ 个不同的根，即 $F^*$ 中所有元素。因而 $q-1\le m$。但前面已有 $m\le q-1$，所以
+$m=q-1$，定理得证。\qedzh
+
+\statement{定义 4.2.1} 若有限域 $F$ 有 $q$ 个元素，则乘法阶为 $q-1$ 的元素 $g\in F^*$ 称为 $F$ 的\textbf{本原元}。
+
+\statement{推论 4.2.2} 每个有限域都有本原元。
+
+\statement{推论 4.2.3} 设 $F$ 是包含 $q$ 个元素的有限域，则任意 $a\in F^*$ 的阶整除 $q-1$。
+
+\proofzh 设 $g$ 为 $F$ 的一个本原元，$\operatorname{ord}(g)=q-1$。由于
+$F^*=\langle g\rangle$，存在整数 $i$，使 $a=g^i$；按模 $q-1$ 取代表元可令
+$0\le i<q-1$。由式 (4.4)，
+\[
+\operatorname{ord}(a)
+=\frac{q-1}{\gcd(i,q-1)},
+\]
+它必然整除 $q-1$。\qedzh
+\tnote{原书这里写 $1\le i<q-1$，遗漏了 $a=1$ 的情况，此时应取 $i=0$；而 $q=2$ 时更需要使用 $i=0$。另外其原引文把阶公式称为“引理 4.2.4”，实际完整表达应指式 (4.4)。}
+
+\statement{定理 4.2.3} 对每个素数 $p$ 和正整数 $n$，在同构意义下存在唯一的、包含 $p^n$ 个元素的有限域 $\mathrm{GF}(p^n)$。它的元素恰好是多项式
+\[
+f(x)=x^{p^n}-x
+\]
+的根。
+
+\proofzh 在本书中，我们无法证明本定理第一部分，即域
+$F=\mathrm{GF}(p^n)$ 的存在性与唯一性；不过可以证明第二部分。假设这样的域存在，设 $g$ 为一个本原元。于是
+$F^*$ 是阶为 $p^n-1$ 的循环群。由推论 4.2.3，任意非零元素 $a\in F^*$ 的阶整除 $p^n-1$，所以
+\[
+a^{p^n-1}=1,\qquad a^{p^n}=a.
+\]
+后一等式对 $a=0$ 也成立。因此 $F$ 的全部 $p^n$ 个元素都是
+$x^{p^n}-x$ 的根。该多项式的次数为 $p^n$，所以它不能有更多根。\qedzh
+
+构造 $\mathrm{GF}(p^n)$ 的想法是：先找到 $\mathbb Z_p$ 的扩域
+$\mathbb Z_p\subseteq K$，使每个系数属于 $\mathbb Z_p$ 的多项式都能在 $K$ 中找到根。特别地，
+$x^{p^n}-x$ 将在 $K$ 中有 $p^n$ 个根；还需证明它没有重根。这些互不相同的根将构成一个有限域，即 $\mathrm{GF}(p^n)$。
+
+从上述论证还可以得出：如果 $m\mid n$，则 $\mathrm{GF}(p^m)$ 是
+$\mathrm{GF}(p^n)$ 的子域，因为方程
+$x^{p^m}=x$ 的每个根也满足 $x^{p^n}=x$（见下列习题）。
+
+\subsubsection*{习题（第 4.2.2 节）}
+\begin{enumerate}
+\item 设 $p=192837481$ 是素数。$\mathbb Z_p^*$ 中是否存在阶为 $11561$ 和 $58380$ 的元素？
+\item 设 $p$ 是素数，$m,n$ 是正整数。证明
+\[
+p^m-1\mid p^n-1
+\quad\Longleftrightarrow\quad m\mid n.
+\]
+\item 证明 $\mathrm{GF}(p^m)$ 是 $\mathrm{GF}(p^n)$ 的子域，当且仅当 $m\mid n$。
+\item[$4^\circ$.] 域 $\mathbb Z_{2017}$ 中有多少个本原元？
+\item[$5^\circ$.] 分别找出 $\mathbb Z_{31}$ 和 $\mathbb Z_{1237}$ 的乘法群的一个生成元，并求每个群还有多少个其他生成元。
+\end{enumerate}
+% --- END ORIGINAL ch4_2_2.tex ---
+% --- BEGIN ORIGINAL ch4_2_3_4.tex ---
+% 原著正文 142—144 页，物理 PDF 153—155 页
+\subsection{欧拉判别法的证明}
+
+现在可以基于定理 4.2.2 给出欧拉判别法（定理 3.3.4）的一个更自然的证明。设 $p$ 是奇素数，$g$ 是 $\mathbb Z_p$ 的本原元。那么
+$\operatorname{ord}(g)=p-1$，而 $p-1$ 为偶数。写
+\[
+p-1=2^st,
+\qquad t\text{ 为奇数}.
+\]
+因为 $g$ 生成循环群 $\mathbb Z_p^*$，引理 4.2.3 告诉我们
+\[
+g^n=1\quad\Longleftrightarrow\quad p-1\mid n.
+\]
+
+设 $a$ 不是 $\mathbb Z_p$ 中的二次剩余。由后面的定理 4.2.4，
+\[
+a=g^k
+\]
+且 $k$ 为奇数。因此
+\[
+k\frac{p-1}{2}=2^{s-1}tk,
+\]
+其中 $tk$ 为奇数；这个整数不是 $p-1=2^st$ 的倍数。所以
+\[
+a^{(p-1)/2}=g^{k(p-1)/2}\ne1.
+\]
+另一方面，由费马小定理，此幂只可能等于 $\pm1$，故
+\[
+a^{(p-1)/2}=-1.
+\]
+再结合定理 3.3.4 已证明的二次剩余情形，欧拉判别法得证。\tnote{原书在此引用后面才陈述的定理 4.2.4，逻辑上属于提前引用而非错误；应注意定理 4.2.4 的“指数奇偶性”论证仅对奇数阶的情况需格外处理。本处因 $p$ 是奇素数，$p-1$ 必为偶数，故没有该问题。}
+
+\subsection{离散对数}
+
+\statement{定义 4.2.2} 设 $F$ 是恰含 $q$ 个元素的有限域，$g\in F^*$ 是本原元。则方程
+\[
+g^x=h
+\]
+在模 $q-1$ 意义下具有唯一解。这个解称为 $h$ 以 $g$ 为底的\textbf{离散对数}，记作
+$\log_g(h)$。
+
+\statement{例 4.2.2} 我们前面计算过
+\[
+\mathbb Z_7^*=\{3^1=3,3^2=2,3^3=6,
+3^4=4,3^5=5,3^6=1\}.
+\]
+因此 $3$ 是 $\mathbb Z_7$ 的本原元，并且
+\[
+\begin{aligned}
+&\log_3(3)=1,\quad\log_3(2)=2,\quad\log_3(6)=3,\\
+&\log_3(4)=4,\quad\log_3(5)=5,\quad\log_3(1)=6.
+\end{aligned}
+\]
+\tnote{离散对数是模 $q-1$ 的同余类。这里取 $\log_3(1)=6$，它与常用代表值 $0$ 模 $6$ 等价。}
+
+\statement{例 4.2.3} 在 $\mathbb Z_{19}$ 中，$g=3$ 是一个本原元，其幂表为
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{c|*{18}{r}}
+$n$&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17&18\\\hline
+$3^n$&3&9&8&5&15&7&2&6&18&16&10&11&14&4&12&17&13&1
+\end{tabular}
+\end{center}
+因此，以 $3$ 为底的离散对数表为
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{c|*{18}{r}}
+$n$&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17&18\\\hline
+$\log_3n$&18&7&1&14&4&8&6&3&2&11&12&15&17&13&5&10&16&9
+\end{tabular}
+\end{center}
+
+有限域中的离散对数计算通常被认为在计算上困难。因此，可以把下面的问题加入数论中那些看来难以求解的问题之列。
+
+\statement{离散对数问题} 给定素数 $p$、$\mathbb Z_p^*$ 的生成元 $g$ 和 $h\in\mathbb Z_p^*$，求整数 $x$，满足
+\[
+g^x=h,\qquad 0\le x\le p-2.
+\]
+
+回顾：有限域 $F$ 中的非零元素 $h$ 是二次剩余，如果存在 $g\in F$ 使 $g^2=h$。
+
+\statement{定理 4.2.4} 设 $F$ 是含 $q$ 个元素的有限域，
+$g\in F^*$ 是本原元，$h\in F^*$。那么
+$h$ 是二次剩余，当且仅当同余式
+\[
+2k\equiv\log_g(h)\pmod{q-1}
+\]
+有整数解 $k$。特别地，若 $q$ 为奇数，
+这个条件等价于 $\log_g(h)$ 的任意整数代表都是偶数；
+若 $q$ 为偶数，则\emph{所有非零元素都是二次剩余}。
+
+\proofzh 由于 $F^*=\langle g\rangle$，
+存在整数 $r$，使 $h=g^r$，且
+$r\equiv\log_g(h)\pmod{q-1}$。
+若 $h$ 为二次剩余，则 $h=(g^k)^2=g^{2k}$
+对某个整数 $k$ 成立，故
+$2k\equiv r\pmod{q-1}$。
+反之，若该同余式有解，
+则 $g^r=g^{2k}=(g^k)^2$，所以 $h$ 为二次剩余。
+
+若 $q$ 为奇数，则 $q-1$ 为偶数，
+同余式 $2k\equiv r\pmod{q-1}$ 有解当且仅当 $r$ 为偶数，
+而模偶数的同余类的奇偶性不依赖代表元。
+若 $q$ 为偶数，则 $q-1$ 为奇数，
+$\gcd(2,q-1)=1$，因此对任意 $r$ 该同余式都有解，
+因而 $F^*$
+的每个元素都是平方。\qedzh
+\tnote{原书直接对任意有限域声称“$\log_g(h)$ 为偶数”。
+但是离散对数只是模 $q-1$ 的同余类：
+当 $q=2^m$ 时模数为奇数，同一个对数类有奇、偶两类代表，
+故奇偶性不是良定义的性质。
+准确的判据应通过线性同余式表达，并分别讨论奇特征与特征 $2$ 的情形。}
+
+\subsubsection*{习题（第 4.2.4 节）}
+\begin{enumerate}
+\item 域 $\mathbb Z_{1237}$ 中有多少个本原元？
+\item 对 $F=\mathbb Z_{17}$：
+\begin{enumerate}[label=(\alph*)]
+\item 判断 $2$、$3$ 中哪一个是本原元，记作 $g$。
+\item 列出 $g$ 的幂表和以 $g$ 为底的离散对数表。
+\end{enumerate}
+\item 设 $g$ 是含 $q$ 个元素的有限域 $F$ 的本原元，证明
+\[
+\log_g(ab)\equiv\log_g(a)+\log_g(b)\pmod{q-1}.
+\]
+\item[$4^\circ$.] 
+\begin{enumerate}[label=(\alph*)]
+\item 用试探法及 \GAP{} 命令 \texttt{OrderMod(m,n)}（它计算 $m$ 在 $\mathbb Z_n^*$ 中的阶），找出 $\mathbb Z_{23}$ 的数值最小的本原元。
+\item 使用 \texttt{F:=GF(23);} 生成 $\mathbb Z_{23}$，再用
+\texttt{AsList(F);} 列出其元素。观察 \GAP{} 如何把所有非零元写成本原元 $g$ 的幂。
+\item 用 \texttt{Int(a)} 求 $a\in F$ 的数值，填写以 $g$ 为底的离散对数表。
+\end{enumerate}
+\item[$5^\circ$.] 刻画所有使 $-1=p-1$ 成为二次剩余的奇素数 $p$。
+\end{enumerate}
+% --- END ORIGINAL ch4_2_3_4.tex ---
+
+% --- END SOURCE ch4_2.tex ---
+
+% --- BEGIN SOURCE ch4_3.tex ---
+% Legacy chapter-part Git blob SHA: 1ea6ceb9a8059433457cc66757ac415d5a6f177f
+% 原书印刷正文第 144—146 页；PDF 第 155—157 页
+\section{重新讨论 ElGamal 密码系统}
+
+在第 2 章中，我们研究了一种以整数分解的计算困难性为安全基础的公钥密码系统。现在介绍另一种公钥密码系统，其安全性以离散对数的计算困难性为基础。它由 Diffie--Hellman 密钥交换发展而来，Taher ElGamal 于 1985 年提出。ElGamal 算法已用于自由软件 GNU Privacy Guard、若干版本的 PGP 及其他密码系统。
+
+假设公开目录中公布了大素数 $p$ 和 $\mathbb Z_p$ 的一个本原元 $\alpha$。每个希望发送或接收加密消息的参与者，都可以自行创建私钥与公钥。例如，Alice 秘密选择整数 $k_A$，计算
+$\alpha^{k_A}\bmod p$，把结果作为公钥公布。Bob 秘密选取整数 $k_B$，也在公开目录中公布自己的公钥 $\alpha^{k_B}$。现在双方就可以交换加密消息。
+
+假设 Bob 要向 Alice 发送消息 $m$。我们假定 $m$ 已表示成满足 $0\le m<p$ 的整数；如果消息太长，就照常将它分为若干块。Bob 另外选择一个秘密随机整数 $s$，计算
+\[
+c_1=\alpha^s\pmod p.
+\]
+他又从公开目录取得 Alice 的公钥 $\alpha^{k_A}$，并计算
+\[
+c_2=m(\alpha^{k_A})^s\pmod p.
+\]
+Bob 把一对元素 $(c_1,c_2)\in\mathbb Z_p^2$ 发给 Alice，这就是密文。
+
+Alice 收到后，用私钥 $k_A$ 恢复明文：
+\[
+m=c_2\bigl(c_1^{k_A}\bigr)^{-1}\pmod p.
+\]
+因为
+\[
+c_1^{k_A}=(\alpha^s)^{k_A}
+=\alpha^{sk_A}=(\alpha^{k_A})^s,
+\]
+乘上其逆便把加密时的乘子消去。
+
+原书指出，要从公开数据求 Alice 的秘密指数 $k_A$，窃听者 Eve 必须求解一个困难的离散对数问题。\tnote{对 ElGamal 的实际保密性，不能只用“恢复私钥须解离散对数”代替完整证明。协议安全性依赖选定群的计算假设、随机指数独立性及消息编码；若对同一公钥不恰当地复用随机数 $s$，可能泄露明文关系。}
+
+\subsubsection*{习题（第 4.3 节）}
+\begin{enumerate}
+\item Alice 与 Bob 使用 $\mathbb Z_{53}^*$ 上的 ElGamal 密码系统，并约定本原元为 $2$。由于 $p$ 很小，消息只包含一个字母，编码为
+\[
+A=11,\ B=12,\ldots,Z=36.
+\]
+Bob 的公钥为 $32$；Alice 发给他的密文为 $(30,42)$。求 Alice 发给 Bob 的字母。
+
+\item Alice 与 Bob 建立基于有限域 $\mathbb Z_p$ 乘法群的 ElGamal 密码系统，其中
+\[
+p=123456789987654353003,\qquad g=123456789.
+\]
+双方私有指数分别为
+$k_A=373$、$k_B=5191$，公开的群元素为
+\[
+g_A=52808579942366933355,\qquad
+g_B=39318628345168608817.
+\]
+他们约定按每十个字母一组编码消息：
+\[
+A=11,\ B=12,\ldots,Z=36,\quad
+\text{空格}=41,\quad
+\texttt{' }=42,\quad
+\texttt{.}=43,\quad
+\texttt{,}=44,\quad
+\texttt{?}=45.
+\]
+Bob 收到 Alice 的以下密文：
+\begin{verbatim}
+[ [ 83025882561049910713, 66740266984208729661 ],
+  [ 117087132399404660932, 44242256035307267278 ],
+  [ 67508282043396028407, 77559274822593376192 ],
+  [ 60938739831689454113, 14528504156719159785 ],
+  [ 5059840044561914427, 59498668430421643612 ],
+  [ 92232942954165956522, 105988641027327945219 ],
+  [ 97102226574752360229, 46166643538418294423 ] ]
+\end{verbatim}
+帮助 Bob 解密。
+
+\item[$3^\circ$.] Alice 与 Bob 仍使用乘法型 ElGamal 密码系统，每十个字母作为一组，编码为
+\[
+A=11,\ B=12,\ldots,Z=36,\quad
+\texttt{,}=37,\quad
+\texttt{.}=38,\quad
+\texttt{!}=39,\quad
+\text{空格}=40.
+\]
+他们选定素数 $p=112211293740262525327$、本原元 $g=3$，Bob 的公钥为 $g^{k_B}=2014$。
+
+\begin{enumerate}[label=(\alph*)]
+\item Alice 向 Bob 发送：
+\begin{verbatim}
+[ [ 109247194023665333196, 1176253216713736656587021548404671132096 ],
+  [ 106327406037146532225, 1761120487089701330655633148625834924019 ],
+  [ 7466307393140907153, 326143913360704463304844857246247116890 ],
+  [ 9229617509201388951, 37580022640750556252639107007714521998 ] ]
+\end{verbatim}
+说明 Eve 如何使用 \GAP{} 命令
+\texttt{LogMod(h,g,p)}（计算 $\mathbb Z_p$ 中的 $\log_g(h)$）
+来解密消息。
+\end{enumerate}
+这些数代表模 $p$ 的剩余类，因此密文第二坐标即使超过
+$p$，依然可以\emph{先模 $p$ 约化}再作群运算。
+原书的四组原始整数如上保留。按最小非负代表元规范化后，
+四组密文的第二分量依次为
+\[
+\begin{aligned}
+&90821926899215064920,\quad 25353549035696229105,\\
+&74650552054684204136,\quad 46138243617784248021.
+\end{aligned}
+\]
+\tnote{原印四个第二坐标均远大于 $p$，
+故不是标准的 $0,\ldots,p-1$ 代表元，
+但它们\emph{并非必然的坏数据}。
+独立恢复私钥并逐组解密后，四组恰好构成连贯的英文引句，
+说明原数值模约化后的密文内容相容。上述数字是译校计算的
+规范代表元，不应误称原著所印的新版本数据。}
+
+\textbf{补充解答（原书未附）。}
+可用离散对数求得 Bob 的一个私钥指数
+\[
+k_B=39337370770196487501,\qquad
+3^{k_B}\equiv2014\pmod p.
+\]
+于是每组以
+\[
+m_i\equiv c_{i,2}
+\left(c_{i,1}^{k_B}\right)^{-1}\pmod p
+\]
+解密。计算结果按先后顺序为
+\[
+\begin{aligned}
+m_1&=11221129374026252528,\\
+m_2&=40352528191321394019,\\
+m_3&=40212415334018192338,\\
+m_4&=401825281130192538.
+\end{aligned}
+\]
+按本题的两位字符编码逐一还原，
+最后一组只有九个字符，无需补齐为十个：
+\begin{quote}
+\texttt{ALAS, POOR YORICK! I KNEW HIM. HORATIO.}
+\end{quote}
+这些整数等式可直接以模幂重新核验。
+注意这一段是为排除原印数字歧义而补做的\emph{译校解答}，
+并不是第11章中原作者提供的第 $3^\circ$ 题答案。
+
+\item[$4^\circ$.] Alice 与 Bob 约定使用 Diffie--Hellman 密钥交换，为秘密密钥密码系统生成共享密钥。他们公开选定素数
+\[
+p=100140889442062814140434711571
+\]
+和 $\mathbb Z_p$ 的本原元 $\alpha=13$。Alice 选择私钥指数
+$k_A=123456789$，还收到 Bob 发来的
+\[
+92639204398732276532642490482.
+\]
+她应向 Bob 发送什么消息？又如何计算共同的秘密密钥？
+\end{enumerate}
+
+% --- END SOURCE ch4_3.tex ---

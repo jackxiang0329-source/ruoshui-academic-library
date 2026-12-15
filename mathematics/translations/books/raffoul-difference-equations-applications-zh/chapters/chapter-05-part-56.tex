@@ -1,0 +1,441 @@
+% Raffoul (2025) PDF物理第333—344页，§5.6二维系统的相平面分析。
+% 原著图5.4—5.7需数值复绘/视觉对照；图注与数学分类已翻译，待Q3。
+\section{相平面分析}
+
+本节详细研究二维线性自治系统
+\begin{equation}
+X(n+1)=AX(n),
+\qquad
+A=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+\quad X(n)=\begin{pmatrix}x(n)\\y(n)\end{pmatrix},
+\tag{5.6.1}\label{eq:raffoul-5-6-1}
+\end{equation}
+其中 $A$ 为非奇异实矩阵。
+给定初始点 $X(0)=X_0$ 后，
+\[
+X(n)=A^nX_0.
+\]
+当 $n$ 变化时，平面中的点 $(x(n),y(n))$
+形成一条\textbf{轨道}，不同初值生成不同轨道。
+相平面图展示这些轨道及其运动方向。
+原点 $(0,0)$ \textbf{始终是}平衡点，但\textbf{未必唯一}。
+平衡点满足
+\[
+(A-I)X_*=0,
+\]
+所以原点是唯一平衡点\textbf{当且仅当}
+$\det(I-A)\ne0$；
+这一条件\emph{不能}由原书给定的$\det A\ne0$推出。
+若$1$是$A$的特征值，可能存在一整条非零平衡点直线；
+特别当$A=I$时，\textbf{每个}平面点都是平衡点。
+本节不沿用原印“非奇异矩阵意味着唯一平衡点”的错误推理。
+
+回忆相似矩阵：
+若存在可逆矩阵 $P$，使
+$J=P^{-1}AP$，则 $J$ 是 $A$ 的一个实 Jordan 规范形式。
+原书列出三类可能：
+\begin{enumerate}
+\item[(1)] 当 $A$ 有两个实特征值 $\lambda_1,\lambda_2$，
+且有两个线性无关特征向量时，
+\[
+J=\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix};
+\]
+\item[(2)] 当 $A$ 只有一个实特征值 $\lambda$，
+且只有一个线性无关特征向量时，
+\[
+J=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix};
+\]
+\item[(3)] 当 $A$ 有共轭复特征值
+$\alpha\pm i\beta$（$\beta\ne0$）时，
+\[
+J=\begin{pmatrix}\alpha&\beta\\-\beta&\alpha\end{pmatrix}.
+\]
+\end{enumerate}
+
+令 $X(n)=PW(n)$，则
+\[
+PW(n+1)=APW(n),\qquad
+\boxed{W(n+1)=P^{-1}APW(n)=JW(n)}.
+\]
+因此可在简化后的 $W=(w_1,w_2)^{\mathsf T}$
+坐标中研究相轨道，再通过可逆线性变换返回原坐标。
+
+\subsection*{实特征值}
+
+首先考虑
+$J=\operatorname{diag}(\lambda_1,\lambda_2)$。
+方程分解为
+\[
+w_1(n+1)=\lambda_1w_1(n),\qquad
+w_2(n+1)=\lambda_2w_2(n).
+\]
+若初值为 $W(0)=(w_{10},w_{20})^{\mathsf T}$，则
+\[
+w_1(n)=w_{10}\lambda_1^n,\qquad
+w_2(n)=w_{20}\lambda_2^n.
+\]
+在 $\lambda_1,\lambda_2>0$ 且初始坐标非零的情况下，
+把 $n=\ln(w_1(n)/w_{10})/\ln\lambda_1$
+代入第二式，得到原著公式
+\begin{equation}
+\boxed{
+w_2(n)=w_{20}
+\lambda_2^{\frac{\ln(w_1(n)/w_{10})}{\ln\lambda_1}}}.
+\tag{5.6.2}\label{eq:raffoul-5-6-2}
+\end{equation}
+\emph{译校注：} 式~\eqref{eq:raffoul-5-6-2}
+一般描述幂律\textbf{曲线}，不是原书文字所称的“直线”；
+只有特定参数才会成为直线。对于负特征值，
+$\ln\lambda_i$ 的实数形式未必有定义，
+不应照搬这条实对数公式。
+
+以下根据 $\lambda_1,\lambda_2$ 的取值分类，
+并沿用原著图5.4—5.7的术语。
+
+\paragraph{稳定结点（汇点）}
+当 $0<\lambda_1<\lambda_2<1$ 时，
+两分量都趋于零。若某初始坐标为零，
+轨道沿相应坐标轴趋向原点；
+若两个坐标均非零，
+轨道沿式~\eqref{eq:raffoul-5-6-2}
+描述的曲线趋向原点。
+原点是\textbf{渐近稳定结点}或\textbf{汇点}
+（sink），原著图5.4给出此类相图。
+
+\paragraph{不稳定结点（源点）}
+当 $\lambda_1>\lambda_2>1$ 时，
+任意非零的相应分量都增大，
+典型轨道离开原点并趋于无穷；
+原点称为\textbf{不稳定结点}或\textbf{源点}
+（source）。原书图5.5(e)画出了从原点向外的箭头。
+
+\paragraph{鞍点与反射}
+当 $0<\lambda_1<1<\lambda_2$ 时，
+$w_1$ 方向收缩，$w_2$ 方向扩张。
+除特殊初值外轨道最终离开原点，
+原点是\textbf{鞍点}，因而不稳定。
+原书在此处使用“源点、退化结点”的文字，
+但有一条稳定方向与一条不稳定方向时，
+严格的常用分类是鞍点。
+若 $-1<\lambda_1<0<1<\lambda_2$，
+收缩方向的坐标每一步还会改变符号，
+出现与坐标轴有关的反射；
+原书称为带反射的鞍点，参见图5.5(f)。
+当 $\lambda_1<-1$ 而 $\lambda_2>1$ 时，
+两个方向都扩张，其中负特征值方向伴随
+奇偶步交替反射，原书称为\textbf{带反射的源点}。
+
+\medskip\noindent
+\textbf{第十三轮严格源页审校：稳定轴绝不发散。}
+原书PDF物理第338页在
+$0<\lambda_1<1<\lambda_2$，
+以及第339页在
+$-1<\lambda_1<0<1<\lambda_2$
+两种情况下，均声称当$w_{20}=0$时
+$\|W(n)\|\to\infty$且轨道沿$w_1$轴。
+此判断\textbf{错误}。对全部这些情形，
+精确解为
+\[
+W(n)=\bigl(\lambda_1^n w_{10},
+\lambda_2^n w_{20}\bigr)^{\mathsf T}.
+\]
+因此
+\[
+\boxed{
+w_{20}=0\ \Longrightarrow\
+\|W(n)\|=|\lambda_1|^n|w_{10}|\longrightarrow0.
+}
+\]
+而当$w_{20}\ne0$时，
+$\|W(n)\|\ge\lambda_2^n|w_{20}|
+\to\infty$。
+故\emph{稳定集合}
+$W^s(0)=\{(w_{10},0):w_{10}\in\mathbb R\}$
+恰为$w_1$轴，
+\emph{不稳定特征方向}
+$W^u(0)=\{(0,w_{20}):w_{20}\in\mathbb R\}$
+为$w_2$轴。
+两个方向一收一扩应称\textbf{鞍点}，
+不是全方向发散的源点。
+
+当$-1<\lambda_1<0$且$\lambda_2>1$时，
+对$w_{10}w_{20}\ne0$有
+\[
+\operatorname{sgn}w_1(n)
+=(-1)^n\operatorname{sgn}w_{10},\qquad
+\operatorname{sgn}w_2(n)=\operatorname{sgn}w_{20}.
+\]
+\textbf{唯一的奇偶反射来自$w_1$坐标翻号}，
+也就是相对于\emph{$w_2$纵轴}的镜像，
+不是随奇偶轮流相对于横轴、纵轴反射。
+原书第339页把奇数步和偶数步无条件指派到
+固定象限的表述也遗漏了\textbf{初值符号}；
+例如$W(0)=(1,1)$时偶数步始终第一象限，
+奇数步第二象限；$W(0)=(-1,1)$时次序恰好相反。
+若$\lambda_1<-1<0$且$\lambda_2>1$，
+两方向模均指数增长，但上述\emph{纵轴镜像}
+的奇偶符号关系仍成立。
+这些均是原版文字的条件/动力学错误，
+不应以旧版插图的箭头自测代替代数证明。
+
+\paragraph{一条平衡点直线}
+若 $\lambda_1=1$，且 $|\lambda_2|<1$，
+则
+\[
+W(n)=
+\begin{pmatrix}w_{10}\\w_{20}\lambda_2^n\end{pmatrix}.
+\]
+每个 $(w_1,0)$ 都是平衡点，
+其他轨道朝 $w_1$ 轴靠近；原书图5.7(a)
+将其称为\textbf{稳定平衡点直线}。
+若 $\lambda_1=1$、$|\lambda_2|>1$，
+则一般轨道远离这条平衡点直线，
+对应图5.7(b)的\textbf{不稳定平衡点直线}。
+\emph{第十三轮原印第341页补充纠错：}
+作者同时写平衡点在整个$w_1$轴，
+又不加初值限定地声称$\|W(n)\|\to\infty$。
+实际上$W(n)=(w_{10},\lambda_2^n w_{20})^{\mathsf T}$，
+仅在\textbf{$w_{20}\ne0$}时范数发散；
+若$w_{20}=0$，轨道恒为
+$(w_{10},0)^{\mathsf T}$，范数恒等于$|w_{10}|$。
+这并不妨碍任一固定点的Lyapunov不稳定性，
+因为其任意邻域都含有离轴且会发散的初值。
+\emph{译校注：} 原印仅写 $\lambda_2<1$，
+没有排除 $\lambda_2<-1$，
+但 $\lambda_2<-1$ 方向也会增长；
+严格的\textbf{横向吸引}范围应使用 $|\lambda_2|<1$。
+
+\medskip\noindent\textbf{第十二轮：平衡点直线的完整边界分类。}
+设
+\[
+A=\operatorname{diag}(1,\mu),\quad
+W(0)=(u,v)^{\mathsf T},\qquad
+W(n)=(u,\mu^n v)^{\mathsf T}.
+\]
+当$\mu\ne1$时平衡点集合为
+$E=\mathbb R\times\{0\}$；当$\mu=1$时
+$A=I$，\textbf{整个平面}都是平衡点。
+各边界须分别处理：
+\begin{enumerate}
+\item 若$|\mu|<1$，每个轴上平衡点
+\textbf{Lyapunov稳定}，且
+$\operatorname{dist}(W(n),E)=|\mu|^n|v|\to0$，
+即\textbf{平衡点集合}具有横向指数吸引性。
+但每一个\emph{单独的}平衡点都
+\textbf{不是局部渐近稳定}，
+因为相邻的不同轴上平衡点不会趋于该点。
+\item 若$\mu=-1$，轴上平衡点Lyapunov稳定，
+所有离轴轨道都在两点之间交替，
+故平衡点集合不吸引邻域。
+\item 若$\mu=1$，$A=I$使所有平面点固定，
+任一点都Lyapunov稳定，但不渐近吸引邻域。
+\item 若$|\mu|>1$，每个轴上平衡点
+在垂直方向均不稳定；特别取$\mu=-2$，
+虽然满足原印$\mu<1$，轨道
+$(u,\varepsilon)\mapsto(u,(-2)^n\varepsilon)$
+仍无界，构成原印范围的明确反例。
+\end{enumerate}
+证明：当$|\mu|\le1$，
+对任一轴上平衡点$P=(u_*,0)$
+有$\|W(n)-P\|_\infty\le\|W(0)-P\|_\infty$；
+$\mu=1$时对任意平面点$P$也是如此。
+当$|\mu|>1$，任意小的非零垂直扰动均指数增大。
+本节原书所设$A$非奇异时应有$\mu\ne0$，
+但上述动力学公式亦可涵盖数学边界$\mu=0$。
+
+\emph{原印物理第340页初值条件笔误：}
+原书在讨论$\lambda_1=1$的情形时，
+把$\|W(n)\|\to|w_{10}|$前面限定为
+“$w_{10}=0$”；
+真正的结论在$|\mu|<1$时
+对\textbf{任意}$w_{10},w_{20}$均成立。
+若令$w_{10}=0$，则极限恰为0，
+不能解释一般非零垂线$x=w_{10}$沿线趋近轴的运动。
+
+\paragraph{重合的实特征值且可对角化}
+当 $0<\lambda_1=\lambda_2<1$ 时，
+\[
+W(n)=\lambda_1^nW(0),
+\]
+所有非零轨道沿穿过原点的射线收缩，
+原点为\textbf{稳定星状结点}（原书图5.5(b)）。
+当 $\lambda_1=\lambda_2>1$ 时，
+轨道沿射线向外扩张，
+原点为\textbf{不稳定星状结点}
+（图5.5(a)）。
+
+\subsection*{只有一个线性无关特征向量的实重根}
+
+这时
+\[
+J=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix},
+\qquad
+J^n=\begin{pmatrix}
+\lambda^n&n\lambda^{n-1}\\0&\lambda^n
+\end{pmatrix}.
+\]
+令 $W(0)=(w_{10},w_{20})^{\mathsf T}$，
+则
+\[
+\boxed{
+w_1(n)=w_{10}\lambda^n+
+n\lambda^{n-1}w_{20},\qquad
+w_2(n)=w_{20}\lambda^n.
+}
+\]
+
+\medskip\noindent
+\textbf{第十三轮：源原书第342页Jordan公式逐式修复。}
+对非平凡Jordan块，上述两个递推方程
+\[
+\boxed{
+w_1(n+1)=\lambda w_1(n)+w_2(n),\qquad
+w_2(n+1)=\lambda w_2(n)
+}
+\]
+是\emph{上三角耦合系统}，不是原印所谓
+“两个解耦的一阶差分方程”。
+原印把第二式误写为
+$w_2(n+1)=\lambda_2w_1(n)$，
+不仅变量错，还在单特征值段无端引入$\lambda_2$。
+原印通解也把
+$n\lambda^{n-1}w_{20}$中的
+\textbf{因子$n$漏掉}；
+例如取$\lambda=2,W(0)=(0,1)^{\mathsf T}$，
+真实轨道为
+\[
+W(1)=(1,2)^{\mathsf T},\qquad
+W(2)=(4,4)^{\mathsf T},
+\]
+原印漏因子的第一分量却错误给出$w_1(2)=2$。
+对$\lambda\ne0$，严密证明可由
+$J=\lambda I+N$、$N^2=0$
+的二项式展开得到
+\[
+J^n=\lambda^nI+n\lambda^{n-1}N,
+\]
+包括$n=0$时应按$J^0=I$处理。
+
+原印随后以$w_{10}=0$声称轨道“沿$w_2$轴”
+趋于原点，也未成立：
+只要$w_{20}\ne0$，就有
+$w_1(1)=w_{20}\ne0$，
+其后通常也离开该轴。
+源印又使用涉及
+$\log_{|\lambda|}(w_1(n)/w_{10})$
+的轨道曲线表达式：
+$w_{10}=0$时\textbf{无定义}，
+而$\lambda=1$时对数底数亦无效；
+一般情形也不能从Jordan解直接消去$n$
+而得到这一原式。甚至\textbf{不存在一般适用的单值
+函数}$w_2=F(w_1)$来表示全部离散轨道：
+取
+\[
+\lambda=\frac34,\quad
+W(0)=(8,3)^{\mathsf T},
+\quad
+W(1)=\left(9,\frac94\right)^{\mathsf T},
+\quad
+W(2)=\left(9,\frac{27}{16}\right)^{\mathsf T}.
+\]
+同一轨道在$n=1,2$有
+\textbf{相同的$w_1=9$却不同的$w_2$}。
+此例$w_{10}=8\ne0$、
+$|\lambda|=3/4\ne1$，且$w_1/w_{10}=9/8>0$，
+因此它并不是通过让原印对数表达式无定义来钻空子，
+而是从根本上排除了该原式声称的
+\emph{普适单值轨迹关系}。
+因此原书该段
+\textbf{递推、通解、轨道沿轴、参数曲线四处}
+应逐项以精确矩阵幂为准，不采用错印去生成插图。
+（原章节此处已把通解主体写对，
+本批补的是来源错误与严谨反例。）
+
+若 $0<|\lambda|<1$，则
+$n|\lambda|^{n-1}\to0$，
+原点渐近稳定；当 $\lambda<0$ 时轨道
+因符号交替而具有反射特征。
+若 $|\lambda|>1$，则存在向外扩张轨道，
+原点不稳定。
+若 $|\lambda|=1$，非平凡 Jordan 块
+带来 $n\lambda^{n-1}$ 项，
+所以原点仍\textbf{不稳定}。
+原书写“当 $|\lambda|=1$ 时整个 $w_1$ 轴
+都是平衡点”，这一说法只在 $\lambda=1$ 时成立；
+若 $\lambda=-1$，轴上的非零点按两周期交替，
+并非不动点。
+
+\emph{第十一轮按原图5.6(d)补足的关键分类：}
+当$\lambda=1$而Jordan块非平凡时，取
+\[
+J=\begin{pmatrix}1&\gamma\\0&1\end{pmatrix},
+\quad\gamma>0,\qquad
+J^n=\begin{pmatrix}1&n\gamma\\0&1\end{pmatrix},
+\]
+便有
+\[
+w_1(n)=w_{10}+n\gamma w_{20},\quad
+w_2(n)=w_{20}.
+\]
+原版PDF物理第339页的图5.6(d)明确显示：
+\textbf{在同一上方水平线，不论初始点在纵轴左侧或右侧，
+箭头都向右；在下方都向左；横轴为定点集合。}
+这正对应非平凡单位Jordan\textbf{剪切}，
+而\emph{不是}第十轮曾误取的对角扩张矩阵。
+虽然整个横轴点点固定，因$w_{20}\ne0$时
+$|w_1(n)|\to\infty$，
+原点作为平衡点仍Lyapunov不稳定。
+不能从“存在平衡点直线”自动推断整个系统稳定。
+
+\subsection*{复共轭特征值}
+
+设
+\[
+J=\begin{pmatrix}\alpha&\beta\\-\beta&\alpha\end{pmatrix},
+\quad
+\rho=\sqrt{\alpha^2+\beta^2},\quad
+\theta=\arg(\alpha+i\beta).
+\]
+则
+\[
+\boxed{
+W(n)=\rho^n
+\begin{pmatrix}
+\cos(n\theta)&\sin(n\theta)\\
+-\sin(n\theta)&\cos(n\theta)
+\end{pmatrix}
+\begin{pmatrix}w_{10}\\w_{20}\end{pmatrix}.}
+\]
+原书把角度简记为 $\theta=\tan^{-1}(\beta/\alpha)$；
+若 $\alpha\le0$，须选取正确象限，严格地说应使用
+复数的辐角函数而非无条件的单值反正切。
+
+由公式可得：
+\begin{enumerate}
+\item 若 $\rho=1$（即 $\alpha^2+\beta^2=1$），
+轨道位于以原点为中心、半径为
+$\sqrt{w_{10}^2+w_{20}^2}$ 的圆上，
+原点是\textbf{稳定中心}，但不渐近稳定；
+参见原书图5.5(d)。
+\item 若 $\rho<1$，轨道旋转的同时趋向原点，
+原点是\textbf{渐近稳定焦点}，
+对应原图5.5(c)；
+\item 若 $\rho>1$，轨道旋转并远离原点，
+原点是\textbf{不稳定焦点}，
+对应原图5.6(a)。
+\end{enumerate}
+
+\emph{第九轮相图数学严格质检：} 原著物理第337—341页
+图5.4—5.7依照其相平面分类重新绘制，
+所有轨迹均来自明确给出的二维矩阵乘法及整数次迭代；
+矩阵数值为复刻源图拓扑类型而自行选取的代表值，
+不伪称原作者指定了这些数值。
+尤其$\lambda=1$的非孤立平衡点直线
+与$\lambda=-1$的二周期轴不可混淆。
+正式图件如下，仍需\textbf{整书XeLaTeX构建、
+源图逐幅视觉比对和页码校对}，
+尚未把Q3/Q5标为出版终验通过。
+\input{figures/raffoul-figure-5-4.tex}
+\input{figures/raffoul-figure-5-5.tex}
+\input{figures/raffoul-figure-5-6.tex}
+\input{figures/raffoul-figure-5-7.tex}

@@ -1,0 +1,1611 @@
+% 第 08 章：按历史原章节次序合并，保留全部 LaTeX 标签。
+
+% ===== BEGIN chapters/08-asymptotic-tools.tex =====
+% 原书印页 335–340，上传 PDF 第 349–354 页，至 §8.2 之前。
+\chapter{差分方程的渐近行为}
+
+第 4、5 章主要讨论稳定性问题，即差分方程的解是否趋于零或某个平衡点。渐近理论关心的是解以怎样的方式接近零或其他常数，并力求给出相应的近似公式。本章先介绍常用的渐近记号。
+
+\section{近似工具}
+
+记号 $\sim$、$o$ 和 $O$ 广泛用于描述函数的渐近行为。以下可以取自变量 $t$ 在实轴上趋于 $+\infty$，也可以让它在指定的复数域内以 $|t|\to\infty$ 的方式趋于无穷。序列就是 $t$ 沿整数变化的特例。
+
+\paragraph{定义 8.1（大 $O$）}
+设 $f,g$ 是具有相同定义域的实值或复值函数。若存在常数 $M>0$，使充分大的 $t$ 满足
+\[
+ |f(t)|\le M|g(t)|,
+\]
+则记 $f(t)=O(g(t))$，$t\to\infty$。若 $g$ 在尾部无零点，这等价于 $|f(t)/g(t)|$ 最终有界。也就是说，$f$ 的量级不超过 $g$。
+
+\paragraph{例 8.2}
+\begin{enumerate}[label=(\alph*)]
+ \item 对 $t>1$、$n\ge1$，有 $t^2+n^2=(t-n)^2+2tn\ge2tn$，所以
+ \[
+ \left(\frac{n}{t^2+n^2}\right)^n\le\frac{1}{(2t)^n}\le\frac1{t^n}.
+ \]
+ 因而当 $n\to\infty$ 时，$\bigl(n/(t^2+n^2)\bigr)^n=O(t^{-n})$，并且在 $t>1$ 上可以取统一的常数 $M=1$。
+ \item 由 $\sin(n\pi+1/n)=(-1)^n\sin(1/n)$ 和 $\sin u/u\to1$（$u\to0$），可知 $\sin(n\pi+1/n)=O(1/n)$。
+ \item 当 $t>1$ 时，$(t^2\ln t+t^3)/t^3=1+\ln t/t$。函数 $\ln t/t$ 在 $t=\mathrm e$ 时取最大值 $1/\mathrm e$，故 $t^2\ln t+t^3=O(t^3)$。
+\end{enumerate}
+
+大 $O$ 关系一般不对称。例如，$t=O(t^2)$，而 $t^2/t\to\infty$；又如，$\mathrm e^{-t}=O(1)$，而 $1/\mathrm e^{-t}\to\infty$。大 $O$ 关系满足传递律：若 $f=O(g)$、$g=O(h)$，把两个界相乘即得 $f=O(h)$，参见第 9 题。
+
+\paragraph{定义 8.3（小 $o$）}
+若 $\lim_{t\to\infty}f(t)/g(t)=0$，则记 $f(t)=o(g(t))$。这里取 $g$ 在尾部无零点。等价的绝对值表述是，对每个 $\varepsilon>0$，充分大的 $t$ 满足 $|f(t)|\le\varepsilon|g(t)|$。
+
+\paragraph{例 8.4}
+\begin{enumerate}[label=(\alph*)]
+ \item 因为
+ \[
+ \frac{t^2\ln t+t^3}{t^4}=\frac{\ln t}{t^2}+\frac1t\longrightarrow0
+ \qquad(t\to\infty),
+ \]
+ 所以 $t^2\ln t+t^3=o(t^4)$。其中 $\ln t/t^2\to0$ 可用 L'Hôpital 法则验证。
+ \item 若 $f=o(g)$，则 $f/g\to0$，即 $f/g=o(1)$，从而 $f=g\,o(1)$。反向也成立，所以可以用 $o(g)=g\,o(1)$ 表示这两类函数相同。
+\end{enumerate}
+
+\paragraph{定义 8.5（渐近等价）}
+若 $g$ 在尾部无零点，且 $\lim_{t\to\infty}f(t)/g(t)=1$，则称 $f$ 与 $g$ 渐近等价，记为 $f\sim g$（$t\to\infty$）。
+
+由于 $(f-g)/g=f/g-1\to0$，渐近等价可写为 $f-g=o(g)$，也可写成 $f=g[1+o(1)]$。
+
+\paragraph{例 8.6}
+\begin{enumerate}[label=(\alph*)]
+ \item $\sinh t/(\mathrm e^t/2)=1-\mathrm e^{-2t}\to1$，所以 $\sinh t\sim\mathrm e^t/2$。
+ \item $(t^2\ln t+t^3)/t^3=1+\ln t/t\to1$，所以 $t^2\ln t+t^3\sim t^3$。
+\end{enumerate}
+同样可以得到 $t^2\ln t+2t^3=O(t^3)$，但此时比值趋向 $2$，故两者并不渐近等价。
+
+素数定理是一个经典的渐近等价式。若 $\pi(t)$ 表示不超过 $t$ 的素数个数，则
+\[
+ \pi(t)\sim\frac{t}{\ln t}\qquad(t\to\infty).
+\]
+证明见 [144]。另一个例子是 Stirling 公式 [127]：
+\[
+ n!\sim n^n\sqrt{2\pi n}\,\mathrm e^{-n}\qquad(n\to\infty).
+\]
+
+\subsection*{习题 8.1}
+
+以下约定实自变量趋于 $+\infty$，除非另有说明。
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+ \item 证明 $t^2/(1+t^3)+\ln(1+t^2)=O(\ln t)$。
+ \item 证明 $\sinh t=O(\mathrm e^t)$。
+ \item 证明 $O(g(t))=g(t)O(1)$。
+ \item 证明
+ \[
+ \frac1{t-1}=\frac1t\left(1+\frac1t+O(t^{-2})\right)
+ =\frac1t\left(1+\frac1t+o(t^{-1})\right).
+ \]
+ \item 证明 $\sinh(1/t)=o(1)$。
+ \item 证明：(i) $[O(t)]^2\subseteq O(t^2)$，且 $O(t^2)\subset o(t^3)$；(ii) $t+o(t)=O(t)$。
+ \item 证明：(i) $\sin(O(t^{-1}))=O(t^{-1})$；(ii) 对任意实常数 $\alpha$，$\cos(t+\alpha+o(1))=\cos(t+\alpha)+o(1)$。
+ \item 在最终无零点的函数类上，证明 $\sim$ 是等价关系。
+ \item 证明 $o$ 与 $O$ 都满足传递律。
+ \item 设 $f(t)=O(t)$、$g(t)=O(t^2)$。证明任意常数 $a,b$ 均满足 $af(t)+bg(t)=O(t^2)$。若还假设 $|g(t)|\ge ct$ 最终成立，其中 $c>0$，证明 $af(t)+bg(t)=O(g(t))$。原题的后一结论须补充下界一类的条件，例如 $f=t,g=1$ 即为反例。
+ \item 若 $f=O(g)$，证明 $O(o(f))=o(O(f))\subseteq o(g)$，并证明 $O(f)o(g)\subseteq o(fg)$、$o(f)o(g)\subseteq o(fg)$。这里涉及函数类时，用包含关系区分严格的量级下降。
+ \item 设 $f$ 为正的右连续非增函数，且 $f(t)\sim g(t)$。证明 $\sup_{s>t}f(s)\sim g(t)$。原题缺少右连续或类似的跳跃控制条件。例如 $f(t)=g(t)=2^{-\lceil t\rceil}$ 时，右侧上确界在正整数处为 $f(t)/2$。
+ \item 设 $f,g$ 是实值连续函数，其在 $[1,\infty)$ 上的积分均收敛。若 $f(t)\sim g(t)$，且 $g$ 最终无零点，证明 $\int_t^\infty f(s)\,\mathrm ds\sim\int_t^\infty g(s)\,\mathrm ds$。
+ \item 设 $x>0$、$n$ 为正整数，定义
+ \[
+ E_n(x)=\int_1^\infty\frac{\mathrm e^{-xt}}{t^n}\,\mathrm dt.
+ \]
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明 $E_{n+1}(x)=[\mathrm e^{-x}-xE_n(x)]/n$。
+  \item 用分部积分证明 $E_n(x)=\frac{\mathrm e^{-x}}x[1+O(1/x)]$（固定 $n$，令 $x\to\infty$）。
+  \item 证明 $E_n(x)=\frac{\mathrm e^{-x}}{n-1}[1+O(1/(n-2))]$（固定 $x$，令 $n\to\infty$）。
+ \end{enumerate}
+ \item 证明
+ \[
+ \int_0^\infty \frac{\mathrm e^{-t}}{x+t}\,\mathrm dt
+ =\frac1x\left[1-\frac1x+O\!\left(\frac1{x^2}\right)\right].
+ \]
+ 原题分子误印为 $\mathrm e^{-1}$；常数分子会使积分发散。
+ \item 证明 $\sum_{k=1}^n k^k=n^n[1+O(1/n)]$。
+\end{enumerate}
+% ===== END chapters/08-asymptotic-tools.tex =====
+
+
+% ===== BEGIN chapters/08-poincare.tex =====
+% 原书印页 340–351，上传 PDF 第 354–365 页。
+\section{庞加莱定理}
+
+本节介绍庞加莱和佩龙关于变系数线性差分方程的渐近定理。一般认为，庞加莱的工作［123］开启了线性差分方程的定性研究。三十六年后，佩龙［117］进一步发展了这个结果。
+
+先考察比较简单的常系数线性差分方程
+\begin{equation*}\tag{8.2.1}\label{e:8.2.1}
+ x(n+k)+p_1x(n+k-1)+\cdots+p_kx(n)=0,
+\end{equation*}
+其中 $p_i$ 是实数或复数。它的特征方程为
+\begin{equation*}\tag{8.2.2}\label{e:8.2.2}
+ \lambda^k+p_1\lambda^{k-1}+\cdots+p_k=0.
+\end{equation*}
+记特征根为 $\lambda_1,\ldots,\lambda_k$，以下分两种情形讨论。
+
+\paragraph{情形一：不同的特征根具有不同的模}
+若所有特征根互异，重新编号后可以设 $|\lambda_1|>\cdots>|\lambda_k|$。方程的通解为
+\begin{equation*}\tag{8.2.3}\label{e:8.2.3}
+ x(n)=c_1\lambda_1^n+\cdots+c_k\lambda_k^n.
+\end{equation*}
+若 $c_1\ne0$ 且 $\lambda_1\ne0$，分子和分母分别提出 $\lambda_1^{n+1}$、$\lambda_1^n$，就得到
+\[
+ \frac{x(n+1)}{x(n)}
+ =\lambda_1\frac{c_1+\sum_{i=2}^kc_i(\lambda_i/\lambda_1)^{n+1}}
+ {c_1+\sum_{i=2}^kc_i(\lambda_i/\lambda_1)^n}
+ \longrightarrow\lambda_1.
+\]
+同理，若最先出现的非零系数为 $c_i$，且 $\lambda_i\ne0$，极限就是 $\lambda_i$。
+
+若有重根，例如模最大的根 $\lambda_1\ne0$ 的重数为 $r$，同时其余根均为单根，则通解可写成
+\[
+ x(n)=(c_1+c_2n+\cdots+c_rn^{r-1})\lambda_1^n
+       +c_{r+1}\lambda_{r+1}^n+\cdots+c_k\lambda_k^n.
+\]
+非零多项式 $P$ 满足 $P(n+1)/P(n)\to1$，模较小的根对应的项渐近可忽略。因此仍以模最大的有效根决定极限。参见习题 1。
+
+\paragraph{情形二：某些不同的特征根具有相同的模}
+设一对共轭根为 $\lambda_1=\alpha+\mathrm i\beta=r\mathrm e^{\mathrm i\theta}$ 和 $\lambda_2=\alpha-\mathrm i\beta=r\mathrm e^{-\mathrm i\theta}$，其中 $r=(\alpha^2+\beta^2)^{1/2}$、$\theta=\arg(\alpha+\mathrm i\beta)$。设各根为单根，则
+\[
+ x(n)=r^n(c_1\mathrm e^{\mathrm in\theta}+c_2\mathrm e^{-\mathrm in\theta})
+      +\sum_{j=3}^kc_j\lambda_j^n.
+\]
+因此相邻项之比为
+\begin{equation*}\tag{8.2.4}\label{e:8.2.4}
+ \frac{x(n+1)}{x(n)}=\frac{r^{n+1}(c_1\mathrm e^{\mathrm i(n+1)\theta}+c_2\mathrm e^{-\mathrm i(n+1)\theta})+\sum_{j=3}^kc_j\lambda_j^{n+1}}{r^n(c_1\mathrm e^{\mathrm in\theta}+c_2\mathrm e^{-\mathrm in\theta})+\sum_{j=3}^kc_j\lambda_j^n}.
+\end{equation*}
+若这两个根的模大于其余根，且 $c_1c_2\ne0$，两个主项的相对相位随 $n$ 变化。提出 $r^n\mathrm e^{-\mathrm in\theta}$ 后，商的主部是 $\mathrm e^{2\mathrm in\theta}$ 的非恒定分式线性函数，因此比值没有有限极限。若 $c_1\ne0,c_2=0$，极限为 $\lambda_1$；若 $c_1=0,c_2\ne0$，极限为 $\lambda_2$。另一种同模情形是 $\lambda_i=-\lambda_j$，参见习题 2。
+
+\paragraph{定理 8.7}
+如果 \eqref{e:8.2.2} 的不同特征根具有不同的模，那么 \eqref{e:8.2.1} 的每个最终并非恒零的解 $x(n)$ 都满足
+\begin{equation*}\tag{8.2.5}\label{e:8.2.5}
+ \lim_{n\to\infty}\frac{x(n+1)}{x(n)}=\lambda_m
+\end{equation*}
+其中 $\lambda_m$ 为某个特征根。若有不同的同模根，比值极限未必存在。给定非零特征根 $\lambda_m$，总可选取一个使极限等于 $\lambda_m$ 的解。常系数方程的零根所对应的解分量会在有限步后消失。
+
+\paragraph{例 8.8}
+考虑 $x(n+2)+\mu x(n)=0$，令 $\beta>0$。
+\begin{enumerate}[label=(\alph*)]
+ \item 若 $\mu=\beta^2$，特征方程为 $\lambda^2+\beta^2=0$，根为 $\pm\mathrm i\beta$，通解为
+ \[
+ x(n)=c_1\beta^n\mathrm e^{\mathrm in\pi/2}+c_2\beta^n\mathrm e^{-\mathrm in\pi/2}.
+ \]
+ 若两个分量均出现，则有定义的偶、奇下标比值分别是
+ $\mathrm i\beta(c_1-c_2)/(c_1+c_2)$ 与
+ $\mathrm i\beta(c_1+c_2)/(c_1-c_2)$，因而比值没有极限。若某个分母为零，相应的一支比值无定义。只保留一个分量时，比值分别恒为 $\mathrm i\beta$ 或 $-\mathrm i\beta$。
+ \item 若 $\mu=-\beta^2$，特征根为 $\beta$ 和 $-\beta$，通解为 $x(n)=c_1\beta^n+c_2(-\beta)^n$，此时
+\begin{equation*}\tag{8.2.6}\label{e:8.2.6}
+ \frac{x(n+1)}{x(n)}=\beta\frac{c_1+c_2(-1)^{n+1}}{c_1+c_2(-1)^n}.
+\end{equation*}
+ 两个分量都出现时，两支比值不同，或者其中一支无定义。只保留一个分量时，相邻项之比分别恒为 $\beta$ 或 $-\beta$。
+\end{enumerate}
+
+1885 年，法国数学家亨利·庞加莱［123］将上述观察推广到变系数方程
+\begin{equation*}\tag{8.2.7}\label{e:8.2.7}
+ x(n+k)+p_1(n)x(n+k-1)+\cdots+p_k(n)x(n)=0,
+\end{equation*}
+其中存在实数 $p_1,\ldots,p_k$，使得
+\begin{equation*}\tag{8.2.8}\label{e:8.2.8}
+ \lim_{n\to\infty}p_i(n)=p_i,\qquad 1\le i\le k.
+\end{equation*}
+把满足 \eqref{e:8.2.7}、\eqref{e:8.2.8} 的方程称为\emph{庞加莱型差分方程}。与其对应的特征方程为
+\begin{equation*}\tag{8.2.9}\label{e:8.2.9}
+ \lambda^k+p_1\lambda^{k-1}+\cdots+p_k=0.
+\end{equation*}
+当 $n$ 很大时，系数接近常数，因而可以预期解保留相应常系数方程解的某些性质。其中一条是，若 $x(n+1)/x(n)\to\alpha$，则 $\alpha$ 必是 \eqref{e:8.2.9} 的根，参见习题 9。
+
+\paragraph{定理 8.9（庞加莱定理）}
+设 \eqref{e:8.2.8} 成立，且 \eqref{e:8.2.9} 的特征根 $\lambda_1,\ldots,\lambda_k$ 的模两两不同。若 $x(n)$ 是 \eqref{e:8.2.7} 的解，则 $x(n)$ 或者对一切充分大的 $n$ 等于零，或者对某个 $i\in\{1,\ldots,k\}$ 有
+\begin{equation*}\tag{8.2.10}\label{e:8.2.10}
+ \lim_{n\to\infty}\frac{x(n+1)}{x(n)}=\lambda_i.
+\end{equation*}
+证明见 §8.8。这个定理并未说明每个特征根能否实现为某个解的比值极限。1921 年，奥斯卡·佩龙［117］给出了肯定答案。
+
+\paragraph{定理 8.10（佩龙第一定理）}
+设对所有 $n\in\mathbb Z_+$ 有 $p_k(n)\ne0$，且满足定理 8.9 的假设。则 \eqref{e:8.2.7} 有基本解组 $\{x_1(n),\ldots,x_k(n)\}$，使得
+\begin{equation*}\tag{8.2.11}\label{e:8.2.11}
+ \lim_{n\to\infty}\frac{x_i(n+1)}{x_i(n)}=\lambda_i,\qquad 1\le i\le k.
+\end{equation*}
+证明可见 Meschkowski［99，第 10 页］。这个结果通常称为\emph{庞加莱–佩龙定理}。佩龙后来又给出了无需特征根的模互异的结论。
+
+\paragraph{定理 8.11（佩龙第二定理）}
+设 \eqref{e:8.2.8} 成立，且对所有 $n\in\mathbb Z_+$ 有 $p_k(n)\ne0$。则 \eqref{e:8.2.7} 有基本解组，使每个 $x_i(n)$ 满足
+\begin{equation*}\tag{8.2.12}\label{e:8.2.12}
+ \limsup_{n\to\infty}\sqrt[n]{|x_i(n)|}=|\lambda_i|,\qquad 1\le i\le k.
+\end{equation*}
+同模特征根能否保留庞加莱定理中关于相邻项比值的结论？佩龙给出了一个反例。为看清这个反例，先介绍无穷乘积。
+
+\subsection{无穷乘积与佩龙的反例}
+
+设 $a(n)$ 为实数，且对每个 $n\ge1$ 有 $a(n)\ne-1$。称
+\begin{equation*}\tag{8.2.13}\label{e:8.2.13}
+ \prod_{n=1}^{\infty}(1+a(n))
+\end{equation*}
+为无穷乘积。若部分乘积 $\prod_{j=1}^n(1+a(j))$ 趋于有限的非零极限，称该无穷乘积收敛，否则称它发散。
+
+\paragraph{定理 8.12}
+同时考察无穷级数
+\begin{equation*}\tag{8.2.14}\label{e:8.2.14}
+ \sum_{n=1}^\infty a(n),
+\end{equation*}
+以及
+\begin{equation*}\tag{8.2.15}\label{e:8.2.15}
+ \sum_{n=1}^\infty a(n)^2.
+\end{equation*}
+有如下结论。
+\begin{enumerate}[label=(\roman*)]
+ \item \eqref{e:8.2.13}、\eqref{e:8.2.14}、\eqref{e:8.2.15} 中任意两个收敛，第三个也收敛。
+ \item 若 $\sum_{n=1}^\infty |a(n)|$ 收敛，则 \eqref{e:8.2.13} 和 \eqref{e:8.2.15} 均收敛。
+ \item 若 \eqref{e:8.2.14} 条件收敛，则当 \eqref{e:8.2.15} 收敛时，\eqref{e:8.2.13} 收敛；当 \eqref{e:8.2.15} 发散时，部分乘积趋于零。
+\end{enumerate}
+证明见［109］，也可参见习题 14。
+
+\paragraph{例 8.13}
+考虑
+\begin{equation*}\tag{8.2.16}\label{e:8.2.16}
+ x(n+2)-\left(1+\frac{(-1)^n}{n+1}\right)x(n)=0,\qquad n\ge0.
+\end{equation*}
+特征方程为 $\lambda^2-1=0$，特征根 $1,-1$ 的模相等。对偶下标和奇下标分别迭代得
+\begin{equation*}\tag{8.2.17}\label{e:8.2.17}
+ x(2k)=x(0)\prod_{j=1}^{k}\left(1+\frac1{2j-1}\right),
+\end{equation*}
+\begin{equation*}\tag{8.2.18}\label{e:8.2.18}
+ x(2k-1)=x(1)\prod_{j=1}^{k-1}\left(1-\frac1{2j}\right).
+\end{equation*}
+若 $x(0)x(1)\ne0$，则
+\begin{equation*}\tag{8.2.19}\label{e:8.2.19}
+ \frac{x(2k)}{x(2k-1)}=\frac{x(0)\prod_{j=1}^{k}(1+1/(2j-1))}{x(1)\prod_{j=1}^{k-1}(1-1/(2j))}.
+\end{equation*}
+现在分别考察
+\begin{equation*}\tag{8.2.20}\label{e:8.2.20}
+ \prod_{j=1}^{\infty}\left(1+\frac1{2j-1}\right)
+\end{equation*}
+和
+\begin{equation*}\tag{8.2.21}\label{e:8.2.21}
+ \prod_{j=1}^{\infty}\left(1-\frac1{2j}\right).
+\end{equation*}
+由于 $\sum_j(2j-1)^{-2}$ 收敛而 $\sum_j(2j-1)^{-1}$ 发散，由定理 8.12(i) 知 \eqref{e:8.2.20} 发散。各因子大于 1，故部分乘积趋于 $+\infty$。同理，\eqref{e:8.2.21} 发散，而部分乘积单调下降且为正，故趋于零。因此 \eqref{e:8.2.19} 的绝对值趋于无穷，另一支 $x(2k+1)/x(2k)$ 趋于零。若某个初值为零，相应奇偶子序列恒为零，整个比值序列也就没有有限极限。
+
+\paragraph{例 8.14}
+对方程
+\[
+ x(n+2)-\frac{n}{n+1}x(n+1)+\frac1n x(n)=0,\qquad n\ge1,
+\]
+特征方程为 $\lambda^2-\lambda=0$，根为 1 和 0。佩龙定理给出两个解 $x_1,x_2$，它们的相邻项之比分别趋于 1 和 0。单凭比值趋于 1，无法区分非零常数、非零多项式、$1/n$ 或 $\log n$ 的量级。比值趋于零也允许不同的衰减速度，例如 $\exp(-2^n)$ 和 $\exp(-n^2)$ 都有这个性质。
+
+这说明比值极限只刻画了解的部分渐近行为。Wimp［145］用零序列给出了一个简明的渐近表示。这里称满足 $\nu(n)\to0$ 的序列为零序列。
+
+\paragraph{引理 8.15}
+设实序列 $x(n)$ 最终非零，且 $x(n+1)/x(n)\to\lambda$。
+\begin{enumerate}[label=(\alph*)]
+ \item 若 $\lambda\ne0$，则对充分大的 $n$，
+\begin{equation*}\tag{8.2.22}\label{e:8.2.22}
+ x(n)=\pm\lambda^n\exp(n\nu(n)),
+\end{equation*}
+ 其中正负号固定，$\nu(n)$ 是零序列。
+ \item 若 $\lambda=0$，则对充分大的 $n$，
+\begin{equation*}\tag{8.2.23}\label{e:8.2.23}
+ |x(n)|=\exp(-n/\mu(n)),
+\end{equation*}
+ 其中 $\mu(n)$ 是正的零序列。
+\end{enumerate}
+
+\textit{证明。}
+对 (a)，取 $y(n)=|x(n)/\lambda^n|$，则 $y(n+1)/y(n)\to1$。令 $z(n)=\log y(n)$，有 $z(n+1)-z(n)\to0$。给定 $\varepsilon>0$，取 $N$ 使得 $n\ge N$ 时 $|z(n+1)-z(n)|<\varepsilon/2$，于是
+\[
+ |z(n)-z(N)|\le\sum_{r=N+1}^n|z(r)-z(r-1)|\le\tfrac12\varepsilon(n-N).
+\]
+两边除以 $n$，用 $z(N)/n\to0$ 可得 $z(n)/n\to0$。令 $\nu(n)=z(n)/n$。又因 $x(n+1)/(\lambda x(n))\to1$，$x(n)/\lambda^n$ 的符号最终固定，从而得到 (a)。(b) 留作习题 6。
+
+\paragraph{例 8.16}
+用引理 8.15 和庞加莱–佩龙定理，求下面方程基本解组的渐近估计：
+\[
+ y(n+2)+\frac{n+1}{n+2}y(n+1)-\frac{2n}{n+2}y(n)=0,\qquad n\ge1.
+\]
+\textit{解。}
+特征方程为 $\lambda^2+\lambda-2=0$，根为 1、$-2$。由佩龙第一定理，可选取基本解组 $y_1,y_2$，使相邻项之比分别趋于 1 和 $-2$。引理 8.15 给出 $y_1(n)=\exp(n\nu(n))$、$y_2(n)=(-2)^n\exp(n\mu(n))$，其中 $\nu,\mu$ 是零序列，且已选择各解的整体符号。也可以直接令 $z(n)=ny(n)$，将方程化为 $z(n+2)+z(n+1)-2z(n)=0$，得到精确的基本解组
+\[
+ y_1(n)=\frac1n,\qquad y_2(n)=\frac{(-2)^n}{n}.
+\]
+\textit{译注。}第二个解在原书中印作 $(-2)^n/2$，由上述代换更正分母。
+
+\subsection*{习题 8.2}
+
+\begin{enumerate}[label=\arabic*.]
+ \item 设方程 $x(n+2)+p_1x(n+1)+p_2x(n)=0$ 有非零二重特征根 $\lambda$。证明每个非平凡解均满足 $x(n+1)/x(n)\to\lambda$。
+ \item 若上一题方程的特征根满足 $\lambda_1=-\lambda_2\ne0$，证明存在某个解，使其比值 $x(n+1)/x(n)$ 没有极限。
+ \item 考虑方程
+ \[
+ \begin{aligned}
+ x(n+3)&-(\alpha+\beta+\gamma)x(n+2)\\
+ &+(\alpha\beta+\beta\gamma+\gamma\alpha)x(n+1)-\alpha\beta\gamma x(n)=0,
+ \end{aligned}
+ \]
+ 其中 $\alpha,\beta,\gamma$ 为常数（在 (b)、(c) 中假设它们非零）。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明特征根为 $\alpha,\beta,\gamma$。
+  \item 若 $|\alpha|>|\beta|>|\gamma|$，求一个基本解组 $x_1,x_2,x_3$，使各解的相邻项之比分别趋于 $\alpha,\beta,\gamma$。
+  \item 若 $|\alpha|=|\beta|>|\gamma|$ 且 $\alpha\ne\beta$，求一个满足 (b) 中比值极限的基本解组。
+ \end{enumerate}
+ \item 对方程
+ \[
+ x(n+2)+\frac1{n+4}x(n+1)-\frac{n+1}{n+4}x(n)=0,
+ \]
+ 用迭代证明，比值 $x(n+1)/x(n)$ 并非对每个解都有极限。
+ \item 对方程
+ \[
+ x(n+2)-\frac{(n+2)+2(-1)^n}{(n+2)^3(n+3)}x(n)=0,
+ \]
+ 用迭代证明，没有一个解的相邻项比值存在有限极限。
+ \item 证明引理 8.15(b)。
+ \item 证明方程
+ \[
+ x(n+1)-\frac{n+7}{n+5}x(n)-\frac{n^2+1}{n^2+4}x(n-1)=0
+ \]
+ 既有振荡解，也有非振荡解。
+ \item 考虑方程
+ \[
+ x(n+2)-\left(3+\frac{2n-1}{n^2-2n-1}\right)x(n+1)
+       +2\left(1+\frac{2n-1}{n^2-2n-1}\right)x(n)=0.
+ \]
+ \begin{enumerate}[label=(\alph*)]
+  \item 用引理 8.15 和佩龙定理求基本解组的渐近估计。
+  \item 验证 $x_1(n)=2^n$ 与 $x_2(n)=n^2$ 构成基本解组。
+ \end{enumerate}
+ \item 设 $x(n)$ 为 \eqref{e:8.2.7} 的非平凡解，且 $x(n+1)/x(n)\to\alpha$。证明 $\alpha$ 是 \eqref{e:8.2.9} 的根。
+ \item 若 $|\alpha|$ 大于庞加莱型方程 \eqref{e:8.2.7} 的所有特征根的模，证明其每个解均满足 $x(n)/\alpha^n\to0$。
+ \item 设 $x(n+1)/x(n)\to\lambda>0$。证明对任意 $\delta\in(0,\lambda)$，
+ \[
+ \text{(i) } |x(n)|=O\bigl((\lambda+\delta)^n\bigr),\qquad
+ \text{(ii) } (\lambda-\delta)^n=O(|x(n)|).
+ \]
+ \textit{译注。}原书 (ii) 印作 $(\lambda+\delta)^n$，取 $x(n)=\lambda^n$ 即可看出下界应使用减号。
+ \item 考虑 $x(n+2)-(n+1)x(n+1)-2n^2x(n)=0$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 令 $x(n)=(n-1)!\,y(n)$，化为庞加莱型方程。
+  \item 用 (a) 求一个基本解组的渐近估计。
+ \end{enumerate}
+ \item 对 $x(n+2)+4nx(n+1)+4n(n-1)x(n)=0$，用上一题的代换思路求基本解组的渐近估计。
+ \item 证明定理 8.12。
+ \item 考虑方程
+\begin{equation*}\tag{8.2.24}\label{e:8.2.24}
+ (n+2)x(n+2)-(n+3)x(n+1)+2x(n)=0.
+\end{equation*}
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明特征根为 1 和 0。
+  \item 在 \eqref{e:8.2.24} 中使用代换
+\begin{equation*}\tag{8.2.25}\label{e:8.2.25}
+ \frac{x(n+1)}{x(n)}=1+\mu(n),
+\end{equation*}
+  其中 $\mu(n)$ 为零序列。证明新方程为
+\begin{equation*}\tag{8.2.26}\label{e:8.2.26}
+ (n+2)\mu(n+1)=1-\frac{2}{1+\mu(n)}.
+\end{equation*}
+  \item 证明 $2/(1+\mu(n))=2+O(\mu(n))$。
+  \item 用 (c) 和 \eqref{e:8.2.26} 证明
+\begin{equation*}\tag{8.2.27}\label{e:8.2.27}
+ \mu(n+1)=-\frac1{n+1}+O\left(\frac1{n^2}\right).
+\end{equation*}
+  \item 证明
+\begin{equation*}\tag{8.2.28}\label{e:8.2.28}
+ x(n+1)=\frac{n}{n+1}\left(1+O\left(\frac1{n^2}\right)\right)x(n).
+\end{equation*}
+  \item 证明存在常数 $c\ne0$，使 $x(n)\sim c/n$。
+ \end{enumerate}
+ \item 证明 \eqref{e:8.2.24} 有另一个解 $x(n)\sim c\,2^n/n!$。
+ \item 用第 15 题的方法求方程 $(n+1)x(n+2)-(n+4)x(n+1)+x(n)=0$ 的一个基本解组的渐近估计。
+ \item 证明方程 $x(n+2)-(n+1)x(n+1)+(n+1)x(n)=0$ 有解 $x_1(n)\sim c(n-2)!$ 与 $x_2(n)\sim an$。
+ \textit{译注。}原书第二式写作等式。直接代入 $x_2(n)=an$，左端为 $a$，故此处写为渐近关系。
+ \item[] \hspace{-1.5em}\textbf{*19.}（较难）考虑庞加莱型方程
+ \[
+ x(n+2)-(2+p_1(n))x(n+1)+(1+p_2(n))x(n)=0,
+ \]
+ 其中 $p_1(n)\ge p_2(n)$ 对所有 $n\in\mathbb Z_+$ 成立。证明任一最终并非恒零的解均满足 $x(n+1)/x(n)\to1$。
+ \item[] \hspace{-1.5em}\textbf{*20.}（较难）考虑方程
+ \[
+ x(n+2)+P_1(n)x(n+1)+P_2(n)x(n)=0,
+ \]
+ 其中 $P_1(n)\to p_1$，$P_2(n)\to p_2$。设 $\eta>0$，且充分大的 $n$ 满足 $|x(n+1)/x(n)|^2>|p_2|+\eta$。若对应的特征根为 $\lambda_1,\lambda_2$，且 $|\lambda_1|\ge|\lambda_2|$，证明 $x(n+1)/x(n)\to\lambda_1$。
+\end{enumerate}
+% ===== END chapters/08-poincare.tex =====
+
+% ===== BEGIN chapters/08-asymptotically-diagonal.tex =====
+% 原书印页 351–360，上传 PDF 第 365–374 页。
+\section{渐近对角系统}
+
+本节给出扰动对角系统的解与原对角系统的解渐近一致的条件。这也为讨论非自治高阶标量差分方程提供了工具。考察扰动系统
+\begin{equation*}\tag{8.3.1}\label{e:8.3.1}
+ y(n+1)=(D(n)+B(n))y(n)
+\end{equation*}
+和无扰动系统
+\begin{equation*}\tag{8.3.2}\label{e:8.3.2}
+ x(n+1)=D(n)x(n).
+\end{equation*}
+其中 $D(n)=\operatorname{diag}(\lambda_1(n),\ldots,\lambda_k(n))$，所有 $\lambda_i(n)$ 在 $n\ge n_0\ge0$ 时非零，$B(n)$ 为同一范围内定义的 $k\times k$ 矩阵。取基本矩阵
+\begin{equation*}\tag{8.3.3}\label{e:8.3.3}
+ \Phi(n)=\operatorname{diag}\left(\prod_{r=n_0}^{n-1}\lambda_1(r),\ldots,\prod_{r=n_0}^{n-1}\lambda_k(r)\right).
+\end{equation*}
+给定 $S\subseteq\{1,\ldots,k\}$，定义
+\begin{equation*}\tag{8.3.4}\label{e:8.3.4}
+ \Phi_1(n)=\operatorname{diag}(\mu_1(n),\ldots,\mu_k(n)),
+\end{equation*}
+其中 $i\in S$ 时 $\mu_i(n)=\prod_{r=n_0}^{n-1}\lambda_i(r)$，否则 $\mu_i(n)=0$。再令 $\Phi_2(n)=\Phi(n)-\Phi_1(n)$。空积取值为 1。
+
+\paragraph{定义 8.17}
+若可选取 $S$ 和常数 $M$，使
+\begin{enumerate}[label=(\roman*)]
+ \item $\|\Phi_1(n)\Phi^{-1}(m)\|\le M$，$n\ge m\ge n_0$，
+ \item $\|\Phi_2(n)\Phi^{-1}(m)\|\le M$，$m\ge n\ge n_0$，
+\end{enumerate}
+则称系统 \eqref{e:8.3.2} 具有\emph{普通二分性}。如果 $D(n)$ 为常矩阵，可将模不超过 1 的对角元分到 $S$，其余分到补集，直接得到普通二分性。
+
+\paragraph{例 8.18}
+令
+\[
+ D(n)=\operatorname{diag}\left(1+\frac1{n+1},\,\frac12,\,n+1,\,\frac1{n+2}\right),
+ \qquad n\ge0.
+\]
+逐项计算乘积得到 $\Phi(n)=\operatorname{diag}\bigl(n+1,2^{-n},n!,1/(n+1)!\bigr)$。取 $S=\{2,4\}$，则
+\[
+ \Phi_1(n)=\operatorname{diag}\bigl(0,2^{-n},0,1/(n+1)!\bigr),\qquad
+ \Phi_2(n)=\operatorname{diag}(n+1,0,n!,0).
+\]
+对 $n\ge m\ge0$，$\Phi_1(n)\Phi^{-1}(m)$ 的非零对角元为 $2^{m-n}$ 与 $(m+1)!/(n+1)!$。对 $m\ge n\ge0$，$\Phi_2(n)\Phi^{-1}(m)$ 的非零对角元为 $(n+1)/(m+1)$ 与 $n!/m!$。在最大行和范数下，两式的界均可取 $M=1$。
+
+\paragraph{定理 8.19（常数变易公式）}
+设 \eqref{e:8.3.2} 具有普通二分性，且
+\begin{equation*}\tag{8.3.5}\label{e:8.3.5}
+ \sum_{n=n_0}^\infty\|B(n)\|<\infty.
+\end{equation*}
+取起点 $n_0$ 充分大。对 \eqref{e:8.3.2} 的每个有界解 $x(n)$，都存在 \eqref{e:8.3.1} 的有界解 $y(n)$，满足
+\begin{equation*}\tag{8.3.6}\label{e:8.3.6}
+ \begin{aligned}y(n)={}&x(n)+\sum_{j=n_0}^{n-1}\Phi_1(n)\Phi^{-1}(j+1)B(j)y(j)\\&-\sum_{j=n}^{\infty}\Phi_2(n)\Phi^{-1}(j+1)B(j)y(j).\end{aligned}
+\end{equation*}
+反过来，\eqref{e:8.3.1} 的每个有界解也通过 \eqref{e:8.3.6} 对应于 \eqref{e:8.3.2} 的一个有界解。
+
+\textit{证明。}设 $x(n)$ 有界，$|x(n)|\le c_1$。取 $y_1(n)=x(n)$，按逐次逼近定义
+\begin{equation*}\tag{8.3.7}\label{e:8.3.7}
+ \begin{aligned}y_{i+1}(n)={}&x(n)+\sum_{j=n_0}^{n-1}\Phi_1(n)\Phi^{-1}(j+1)B(j)y_i(j)\\&-\sum_{j=n}^{\infty}\Phi_2(n)\Phi^{-1}(j+1)B(j)y_i(j).\end{aligned}
+\end{equation*}
+先证每个 $y_i$ 有界。若对所有 $n\ge n_0$ 有 $|y_i(n)|\le c_i$，则由普通二分性，
+\[
+ |y_{i+1}(n)|\le c_1+Mc_i\sum_{j=n_0}^\infty\|B(j)\|=c_{i+1}.
+\]
+所以结论由归纳法成立。用 \eqref{e:8.3.7} 相邻两式作差，有
+\[
+ |y_{i+2}(n)-y_{i+1}(n)|
+ \le M\sum_{j=n_0}^\infty\|B(j)\|\,|y_{i+1}(j)-y_i(j)|.
+\]
+再次归纳（见习题 8）得
+\begin{equation*}\tag{8.3.8}\label{e:8.3.8}
+ |y_{i+1}(n)-y_i(n)|\le c_1\left(M\sum_{j=n_0}^\infty\|B(j)\|\right)^i.
+\end{equation*}
+由 \eqref{e:8.3.5}，可以选取充分大的起点，使
+\begin{equation*}\tag{8.3.9}\label{e:8.3.9}
+ M\sum_{j=n_0}^\infty\|B(j)\|=\eta<1.
+\end{equation*}
+于是 $|y_{i+1}(n)-y_i(n)|\le c_1\eta^i$。Weierstrass 判别法给出 $\sum_{i\ge1}(y_{i+1}-y_i)$ 在 $n\ge n_0$ 上一致收敛。\footnote{若在集合 $A$ 上 $|u_i(x)|\le M_i$，且 $\sum_iM_i$ 收敛，则 $\sum_i u_i(x)$ 与 $\sum_i|u_i(x)|$ 都在 $A$ 上一致收敛。}定义
+\[
+ y(n)=y_1(n)+\sum_{i=1}^\infty\bigl(y_{i+1}(n)-y_i(n)\bigr)=\lim_{i\to\infty}y_i(n).
+\]
+$y$ 有界。由于 \eqref{e:8.3.7} 中的两个和式所定义的算子在上确界范数下有界，取极限得到 \eqref{e:8.3.6}。再利用 $\Phi_j(n+1)=D(n)\Phi_j(n)$ 并相减相邻两式，得到 $y(n+1)-D(n)y(n)=B(n)y(n)$。反向证明留作习题 10。
+
+\paragraph{定理 8.20}
+假设满足\emph{条件（H）}：\eqref{e:8.3.2} 具有普通二分性，且 $\Phi_1(n)\to0$。若 \eqref{e:8.3.5} 也成立，则对 \eqref{e:8.3.2} 的每个有界解 $x(n)$，可在充分大的起点上找到 \eqref{e:8.3.1} 的有界解 $y(n)$，使
+\begin{equation*}\tag{8.3.10}\label{e:8.3.10}
+ y(n)=x(n)+o(1),\qquad n\to\infty.
+\end{equation*}
+\textit{证明。}对 $n\ge m\ge n_0$，把 \eqref{e:8.3.6} 写成
+\begin{equation*}\tag{8.3.11}\label{e:8.3.11}
+ y(n)=x(n)+\Phi_1(n)\sum_{j=n_0}^{m-1}\Phi^{-1}(j+1)B(j)y(j)+\Psi(n),
+\end{equation*}
+其中
+\begin{equation*}\tag{8.3.12}\label{e:8.3.12}
+ \begin{aligned}\Psi(n)={}&\sum_{j=m}^{n-1}\Phi_1(n)\Phi^{-1}(j+1)B(j)y(j)\\&-\sum_{j=n}^{\infty}\Phi_2(n)\Phi^{-1}(j+1)B(j)y(j).\end{aligned}
+\end{equation*}
+取 $L$ 使 $|y(n)|\le L$。由普通二分性可估计 $|\Psi(n)|\le ML\sum_{j=m}^\infty\|B(j)\|$。因此先取 $m$ 充分大，使 $|\Psi(n)|<\varepsilon/2$；再用 $\Phi_1(n)\to0$，使 \eqref{e:8.3.11} 的有限和一项小于 $\varepsilon/2$。于是 $|y(n)-x(n)|<\varepsilon$ 对充分大的 $n$ 成立。
+
+下面推导 Levinson 定理［91，36］的离散形式。固定 $i$，作代换
+\begin{equation*}\tag{8.3.13}\label{e:8.3.13}
+ y(n)=\left(\prod_{r=n_0}^{n-1}\lambda_i(r)\right)z(n),\qquad 1\le i\le k.
+\end{equation*}
+系统 \eqref{e:8.3.1} 变为
+\begin{equation*}\tag{8.3.14}\label{e:8.3.14}
+ z(n+1)=(D_i(n)+B_i(n))z(n),
+\end{equation*}
+其中 $D_i(n)=D(n)/\lambda_i(n)$，第 $i$ 个对角元为 1，并且 $B_i(n)=B(n)/\lambda_i(n)$。相应的无扰动系统为
+\begin{equation*}\tag{8.3.15}\label{e:8.3.15}
+ x(n+1)=D_i(n)x(n).
+\end{equation*}
+
+\paragraph{引理 8.21［9］}
+若下述\emph{条件（L）}成立，则每个系统 \eqref{e:8.3.15} 都满足条件（H）。存在 $\mu,K>0$，对每对不同的下标 $i,j$，以下两种情形至少有一个成立：
+\begin{enumerate}[label=(\roman*)]
+ \item $\prod_{r=n_0}^n|\lambda_i(r)/\lambda_j(r)|\to+\infty$，且对 $n_0\le n_1\le n_2$，
+ \[
+ \prod_{r=n_1}^{n_2}\left|\frac{\lambda_i(r)}{\lambda_j(r)}\right|\ge\mu;
+ \]
+ \item 对所有 $n_0\le n_1\le n_2$，有
+ \[
+ \prod_{r=n_1}^{n_2}\left|\frac{\lambda_i(r)}{\lambda_j(r)}\right|\le K.
+ \]
+\end{enumerate}
+证明留作习题 7。
+
+\paragraph{例 8.22}
+令 $D(n)=\operatorname{diag}(\lambda_1(n),\lambda_2(n),\lambda_3(n))$，其中
+\[
+ \lambda_1(n)=2+\sin\frac{(2n+1)\pi}{2},\qquad
+ \lambda_2(n)=2-\sin\frac{(2n+1)\pi}{2},\qquad
+ \lambda_3(n)=2.
+\]
+$\lambda_1/\lambda_2$ 在偶数时刻取 3，奇数时刻取 $1/3$。因此 $\prod_{r=n_1}^{n_2}|\lambda_1(r)/\lambda_2(r)|$ 在两个端点同为偶数、奇偶不同、同为奇数时，分别取 $3,1,1/3$。交换分子与分母后，各结果取倒数。对 $i=1,2$，$\lambda_i/\lambda_3$ 的连续两项乘积都是 $3/4$，故从 $0$ 到 $n$ 的乘积趋于零，任意区间的乘积至多为 $3/2$。其倒数的连续两项乘积为 $4/3$，从 $0$ 到 $n$ 的乘积趋于无穷，任意区间的乘积至少为 $2/3$。所以满足条件（L），相应的各个缩放系统满足条件（H）。
+\textit{译注。}原书把前两个相对于 $\lambda_3$ 的乘积极限都印为 $+\infty$，按每两步乘积 $3/4$ 更正为零。
+
+\paragraph{定理 8.23（Benzaid–Lutz 定理）}
+假设条件（L）成立，并且对每个 $i=1,\ldots,k$ 有
+\begin{equation*}\tag{8.3.16}\label{e:8.3.16}
+ \sum_{n=n_0}^\infty\frac{\|B(n)\|}{|\lambda_i(n)|}<\infty.
+\end{equation*}
+则 \eqref{e:8.3.1} 在充分大的起点上有基本解组 $y_i$，可归一化为
+\begin{equation*}\tag{8.3.17}\label{e:8.3.17}
+ y_i(n)=(e_i+o(1))\prod_{r=n_0}^{n-1}\lambda_i(r),
+\end{equation*}
+其中 $e_i$ 是第 $i$ 个标准单位向量。
+
+\textit{证明。}由引理 8.21，\eqref{e:8.3.15} 满足条件（H）。又由 \eqref{e:8.3.16}，$B_i$ 满足 \eqref{e:8.3.5}。因为 $D_i(n)$ 的第 $i$ 个对角元为 1，$x(n)=e_i$ 是 \eqref{e:8.3.15} 的有界解。定理 8.20 给出 \eqref{e:8.3.14} 的解 $z(n)=e_i+o(1)$，代回 \eqref{e:8.3.13} 即得 \eqref{e:8.3.17}。将各列除以相应的有限乘积，所得矩阵趋于单位矩阵，因此这些解在尾部线性无关。
+
+\paragraph{例 8.24}
+考察 $y(n+1)=A(n)y(n)$，其中
+\[
+ A(n)=\begin{pmatrix}
+       (n^2+2)/(2n^2)&0&1/n^3\\
+       0&1&0\\
+       2^{-n}&0&n
+      \end{pmatrix}.
+\]
+取 $D(n)=\operatorname{diag}(1/2,1,n)$，于是
+\[
+ B(n)=\begin{pmatrix}
+  1/n^2&0&1/n^3\\
+  0&0&0\\
+  2^{-n}&0&0
+ \end{pmatrix}.
+\]
+从 $n_0=2$ 起，各对角元满足条件（L），且 $\|B(n)\|=O(n^{-2})$，故 \eqref{e:8.3.16} 成立。由定理 8.23，在适当归一化后可取
+\[
+ y_1(n)=2^{-n}(e_1+o(1)),\quad y_2(n)=e_2+o(1),\quad
+ y_3(n)=(n-1)!(e_3+o(1)).
+\]
+
+\paragraph{补充说明}
+在 $\inf_{n,i}|\lambda_i(n)|>0$ 时，$B(n)=O(n^{-\alpha})$、$\alpha>1$ 足以保证 \eqref{e:8.3.16}。仅有 $B(n)=O(n^{-1})$ 一般不足。譬如取 $k=1$、$D(n)=1$、$B(n)=1/n$，方程为 $y(n+1)=(1+1/n)y(n)$，通解为 $y(n)=cn$。因此没有解满足 \eqref{e:8.3.17} 所要求的 $y(n)=1+o(1)$。
+
+\subsection*{习题 8.3}
+
+第 1–4 题用定理 8.23 求给定系统的基本解组的渐近估计。
+\begin{enumerate}[label=\arabic*.]
+ \item $y(n+1)=(D(n)+B(n))y(n)$，其中
+ \[
+ D(n)=\operatorname{diag}\left(\frac3{n+2},n+1\right),\qquad
+ B(n)=\begin{pmatrix}1/n^2 & 3/n^3\\0 & 5/n^{3/2}\end{pmatrix}.
+ \]
+ 对 $\lambda_1(n)=3/(n+2)$，直接以给定 $B(n)$ 检查 \eqref{e:8.3.16} 时会遇到发散项，可先把 $B(n)$ 的对角元并入 $D(n)$。
+ \item $y(n+1)=(D(n)+B(n))y(n)$，其中
+ \[
+ D(n)=\operatorname{diag}\left(\cos(n\pi),\frac n{n+1},3\right),\qquad
+ B(n)=\begin{pmatrix}
+      \sin(n)/n^3 & n/\mathrm e^n &0\\
+      0&0& n/3^n\\
+      2^{-n}&0& n/(n^3+5)
+      \end{pmatrix}.
+ \]
+ \item $y(n+1)=A(n)y(n)$，其中
+ \[
+ A(n)=\begin{pmatrix}
+      1+1/n&0&1/(n(n+1))\\
+      0&1/n&0\\
+      0&0&1+(-1)^n\cos(n\pi)
+      \end{pmatrix}.
+ \]
+ 第二分量满足独立的标量递推，可对其余两分量使用定理。
+ \item $y(n+1)=A(n)y(n)$，其中
+ \[
+ A(n)=\begin{pmatrix}
+      n&\mathrm e^{-n}&0\\
+      0&3-\mathrm e^{-2n}&0\\
+      2^{-n}&0&1+n
+      \end{pmatrix}.
+ \]
+ \item 举出一个二维差分系统，在放宽定理 8.20 的假设后，结论不成立。
+ \item 设 $S\subseteq\{1,\ldots,k\}$，$P=\operatorname{diag}(a_1,\ldots,a_k)$，其中 $a_i=1$（$i\in S$）或 0（$i\notin S$）。证明：
+ \begin{enumerate}[label=(\alph*)]
+  \item $P^2=P$，即 $P$ 是投影矩阵。
+  \item $\Phi(n)P=\Phi_1(n)$，其中 $\Phi_1$ 定义于 \eqref{e:8.3.4}。
+  \item $\Phi(n)(I-P)=\Phi_2(n)$，其中 $\Phi_2(n)=\Phi(n)-\Phi_1(n)$。
+  \item $\Phi_1(n)P=\Phi_1(n)$，且 $\Phi_2(n)(I-P)=\Phi_2(n)$。
+ \end{enumerate}
+ \item 证明引理 8.21。
+ \item 对 $i$ 作归纳，证明 \eqref{e:8.3.8}。
+ \item 证明由 \eqref{e:8.3.6} 构造的 \eqref{e:8.3.1} 的解 $y(n)$ 在 $n\ge n_0$ 有界。
+ \item 证明在定理 8.19 的假设下，对 \eqref{e:8.3.1} 的每个有界解 $y(n)$，都存在 \eqref{e:8.3.2} 的有界解 $x(n)$。
+ \item[] \hspace{-1.5em}\textbf{*11.}（原书列为公开问题）尝试放宽 \eqref{e:8.3.5}，仅要求 $\sum_{n=n_0}^\infty B(n)$ 条件收敛，以改进定理 8.19。
+ \item[] \hspace{-1.5em}\textbf{*12.}（较难）把定理 8.19 推广到 $D(n)$ 为单个 Jordan 块的常矩阵，再推广到一般的常 Jordan 矩阵。
+ \item[] \hspace{-1.5em}\textbf{*13.}（较难）把定理 8.19 推广到 $D(n)$ 有零特征值的情形。
+ \item[] \hspace{-1.5em}\textbf{*14.}（原书列为公开问题）设有 $r$ 个不同的特征值 $\lambda_1(n),\ldots,\lambda_r(n)$，且它们的模互异。研究能否用定理 8.19 的条件为每个 $i=1,\ldots,r$ 构造系统 \eqref{e:8.3.1} 的渐近解 $y_i(n)$。\textit{译注。}原书的目标公式编号指向 \eqref{e:8.3.12} 的余项定义，此处按本节上下文理解为 \eqref{e:8.3.17} 型渐近式。
+\end{enumerate}
+% ===== END chapters/08-asymptotically-diagonal.tex =====
+
+% ===== BEGIN chapters/08-high-order.tex =====
+% 原书印页 360–369，上传 PDF 第 374–383 页，至 §8.5 之前。
+\section{高阶差分方程}
+
+现在讨论形如
+\begin{equation*}\tag{8.4.1}\label{e:8.4.1}
+ y(n+k)+(a_1+p_1(n))y(n+k-1)+\cdots+(a_k+p_k(n))y(n)=0
+\end{equation*}
+的 $k$ 阶标量差分方程，其中 $a_i\in\mathbb R$，$p_i(n)$ 为实序列。按第 3 章的方法，可以将它化为 $k$ 维一阶系统。在 $p_i(n)\to0$ 时，这类系统属于渐近常系数系统
+\begin{equation*}\tag{8.4.2}\label{e:8.4.2}
+ y(n+1)=[A+B(n)]y(n),
+\end{equation*}
+其中 $A$ 是常值 $k\times k$ 矩阵，可以有非零的非对角元。这个框架也容纳了并非来自标量方程的一阶系统。下面第一个渐近结果是定理 8.23 的推论。
+
+\paragraph{定理 8.25［9］}
+设 $A$ 有 $k$ 个线性无关的特征向量 $\xi_1,\ldots,\xi_k$，对应的特征值 $\lambda_1,\ldots,\lambda_k$ 均非零。若 $B(n)$ 满足 \eqref{e:8.3.16}，则系统 \eqref{e:8.4.2} 在充分大的整数上有基本解组 $y_i$，使
+\begin{equation*}\tag{8.4.3}\label{e:8.4.3}
+ y_i(n)=[\xi_i+o(1)]\lambda_i^n,\qquad 1\le i\le k.
+\end{equation*}
+
+\textit{证明。}
+作变换
+\begin{equation*}\tag{8.4.4}\label{e:8.4.4}
+ y=Tz,
+\end{equation*}
+其中
+\begin{equation*}\tag{8.4.5}\label{e:8.4.5}
+ T=(\xi_1,\xi_2,\ldots,\xi_k).
+\end{equation*}
+把 $Tz(n+1)=[A+B(n)]Tz(n)$ 左乘 $T^{-1}$，得
+\begin{equation*}\tag{8.4.6}\label{e:8.4.6}
+ z(n+1)=[D+\widetilde B(n)]z(n),
+\end{equation*}
+这里 $D=T^{-1}AT=\operatorname{diag}(\lambda_1,\ldots,\lambda_k)$，$\widetilde B(n)=T^{-1}B(n)T$。常值对角元自动满足条件（L），而 $\widetilde B$ 也满足 \eqref{e:8.3.16}。应用定理 8.23，乘回 $T$ 并调整常数，得 \eqref{e:8.4.3}。
+
+\paragraph{例 8.26}
+求系统
+\begin{equation*}\tag{8.4.7}\label{e:8.4.7}
+ y(n+1)=[A+B(n)]y(n)
+\end{equation*}
+的基本解组的渐近估计，其中
+\[
+ A=\begin{pmatrix}2&2&1\\1&3&1\\1&2&1\end{pmatrix},\qquad
+ B(n)=\begin{pmatrix}
+       1/n^2+1&0&(0.5)^n\\
+       0&(0.2)^n&0\\
+       \mathrm e^{-n}&0&(\log n)/n^2
+      \end{pmatrix}.
+\]
+\textit{解。}
+按题中的矩阵，$B(n)$ 的左上角趋于 1。将这一常数移入常矩阵，令 $A_*=A+E_{11}$、$B_*(n)=B(n)-E_{11}$，其中 $E_{11}$ 只有左上角元素为 1。此时 $\sum_n\|B_*(n)\|<\infty$。$A_*$ 的特征多项式为 $\lambda^3-7\lambda^2+10\lambda-2$，三个根分别位于 $(0,1)$、$(1,2)$ 和 $(5,6)$。对任一根 $\lambda_i$，可取
+\[
+ \xi_i=(\lambda_i-1,\lambda_i-2,\lambda_i^2-6\lambda_i+7)^{\mathsf T}.
+\]
+由定理 8.25，基本解组满足 $y_i(n)=(\xi_i+o(1))\lambda_i^n$。
+\textit{译注。}原书解答所列特征值 $5,1,1$ 与题中矩阵不符。这里保留原题的 $A+B(n)$，按其实际极限矩阵重算。
+
+接下来把定理 8.25 用于标量方程。
+
+\paragraph{推论 8.27}
+设多项式
+\begin{equation*}\tag{8.4.8}\label{e:8.4.8}
+ p(\lambda)=\lambda^k+a_1\lambda^{k-1}+\cdots+a_k
+\end{equation*}
+有互异的非零根 $\lambda_1,\ldots,\lambda_k$，且
+\begin{equation*}\tag{8.4.9}\label{e:8.4.9}
+ \sum_{n=1}^{\infty}|p_i(n)|<\infty,\qquad 1\le i\le k.
+\end{equation*}
+则 \eqref{e:8.4.1} 有一组解 $y_1,\ldots,y_k$，使
+\begin{equation*}\tag{8.4.10}\label{e:8.4.10}
+ y_i(n)=[1+o(1)]\lambda_i^n.
+\end{equation*}
+
+\textit{证明。}令 $z(n)=(y(n),y(n+1),\ldots,y(n+k-1))^{\mathsf T}$，则 \eqref{e:8.4.1} 等价于
+\begin{equation*}\tag{8.4.11}\label{e:8.4.11}
+ z(n+1)=[A+B(n)]z(n),
+\end{equation*}
+其中
+\[
+ A=\begin{pmatrix}
+     0&1&\cdots&0\\
+     \vdots&\ddots&\ddots&\vdots\\
+     0&\cdots&0&1\\
+     -a_k&-a_{k-1}&\cdots&-a_1
+    \end{pmatrix},\qquad
+ B(n)=\begin{pmatrix}
+     0&\cdots&0\\
+     \vdots&&\vdots\\
+     -p_k(n)&\cdots&-p_1(n)
+    \end{pmatrix}.
+\]
+$A$ 的特征多项式为 \eqref{e:8.4.8}，与 $\lambda_i$ 对应的特征向量可取 $\xi_i=(1,\lambda_i,\ldots,\lambda_i^{k-1})^{\mathsf T}$。由 \eqref{e:8.4.9}，定理 8.25 的可求和条件成立。对得到的 $z_i(n)=(\xi_i+o(1))\lambda_i^n$ 取第一分量即得结论。
+
+\paragraph{例 8.28}
+求
+\[
+ y(n+3)-(2+\mathrm e^{-n-2})y(n+2)
+ -\left(1+\frac1{n^2+1}\right)y(n+1)+2y(n)=0
+\]
+的基本解的渐近估计。特征方程 $\lambda^3-2\lambda^2-\lambda+2=0$ 的根为 $2,1,-1$。扰动系数 $p_1(n)=-\mathrm e^{-n-2}$、$p_2(n)=-1/(n^2+1)$、$p_3(n)=0$ 都满足 \eqref{e:8.4.9}，故由推论 8.27 可取
+\[
+ y_1(n)=[1+o(1)]2^n,\qquad
+ y_2(n)=1+o(1),\qquad y_3(n)=[1+o(1)](-1)^n.
+\]
+推论 8.27 归功于 Evgrafov。只要方程系数趋近极限的速度足够快，每个非零单根都可实现为一个基本解的指数因子。
+
+当特征根全部相同时，要用更强的可求和条件。Coffman［22］得到了如下结果。
+
+\paragraph{定理 8.29}
+设 \eqref{e:8.4.8} 有 $k$ 重根 1，且
+\begin{equation*}\tag{8.4.12}\label{e:8.4.12}
+ \sum_{n=1}^{\infty}n^{k-1}|p_i(n)|<\infty,\qquad 1\le i\le k.
+\end{equation*}
+则 \eqref{e:8.4.1} 有 $k$ 个解 $y_1,\ldots,y_k$，满足
+\begin{equation*}\tag{8.4.13}\label{e:8.4.13}
+ y_i(n)=n^{i-1}[1+o(1)],\qquad n\to\infty.
+\end{equation*}
+Coffman 的结果还给出了逐阶差分的估计。若将第 $i$ 个解归一化为 $\binom n{i-1}+o(n^{i-1})$，则其 $m$ 阶前向差分在 $0\le m\le i-1$ 时为 $\binom n{i-1-m}+o(n^{i-1-m})$，在 $i\le m\le k-1$ 时为 $o(n^{i-1-m})$。这里的下标与 \eqref{e:8.4.13} 一致。
+
+对任意非零 $k$ 重根 $\mu$，特征方程可写为
+\begin{equation*}\tag{8.4.14}\label{e:8.4.14}
+ (\lambda-\mu)^k=0.
+\end{equation*}
+在 \eqref{e:8.4.1} 中令 $y(n)=\mu^nx(n)$，除以 $\mu^{n+k}$，得
+\begin{equation*}\tag{8.4.15}\label{e:8.4.15}
+ \begin{aligned}x(n+k)&+\frac{a_1+p_1(n)}{\mu}x(n+k-1)\\&+\cdots+\frac{a_k+p_k(n)}{\mu^k}x(n)=0.\end{aligned}
+\end{equation*}
+新方程的特征多项式为 $\mu^{-k}p(\mu\lambda)=(\lambda-1)^k$，而 $p_i(n)/\mu^i$ 仍满足 \eqref{e:8.4.12}。因此可将定理 8.29 用于 $x(n)$。
+
+\paragraph{推论 8.30}
+若 \eqref{e:8.4.8} 有非零 $k$ 重根 $\mu$，且 \eqref{e:8.4.12} 成立，则 \eqref{e:8.4.1} 有 $k$ 个解满足
+\begin{equation*}\tag{8.4.16}\label{e:8.4.16}
+ y_i(n)=n^{i-1}[1+o(1)]\mu^n,\qquad 1\le i\le k.
+\end{equation*}
+
+\paragraph{例 8.31}
+考察
+\[
+ y(n+3)-(6+\mathrm e^{-n-2})y(n+2)
+ +\left(12-\frac1{(n+1)^4}\right)y(n+1)-8y(n)=0.
+\]
+其特征方程为 $(\lambda-2)^3=0$。扰动 $-\mathrm e^{-n-2}$、$-1/(n+1)^4$ 和 0 都满足 \eqref{e:8.4.12}，故可取基本解分别渐近于 $2^n$、$n2^n$、$n^22^n$。
+
+\paragraph{例 8.32}
+考虑方程
+\begin{equation*}\tag{8.4.17}\label{e:8.4.17}
+ x(n+2)+p_1(n)x(n+1)+p_2(n)x(n)=0.
+\end{equation*}
+设 $p_1(n)$ 在所讨论的尾部无零点，并且极限
+\begin{equation*}\tag{8.4.18}\label{e:8.4.18}
+ \lim_{n\to\infty}\frac{4p_2(n)}{p_1(n)p_1(n-1)}=p
+\end{equation*}
+存在。记
+\begin{equation*}\tag{8.4.19}\label{e:8.4.19}
+ \alpha(n)=\frac{4p_2(n)}{p_1(n)p_1(n-1)}-p.
+\end{equation*}
+若 $p<1$、$p\ne0$，且
+\begin{equation*}\tag{8.4.20}\label{e:8.4.20}
+ \sum_{j=n_0}^{\infty}|\alpha(j)|<\infty,
+\end{equation*}
+则对 $\nu=\sqrt{1-p}$，可取两个解 $x_-,x_+$，使
+\begin{equation*}\tag{8.4.21}\label{e:8.4.21}
+ x_{\pm}(n)\sim\left(-\tfrac12\right)^n\prod_{j=n_0}^{n-2}p_1(j)\prod_{j=n_0}^{n-1}\left(1\pm\nu\mp\frac{\alpha(j)}{2\nu}\right).
+\end{equation*}
+这里选取 $n_0$ 充分大，保证乘积中的因子非零。由初值可以调整任一解的整体倍数。
+
+\textit{解。}
+作变量代换
+\begin{equation*}\tag{8.4.22}\label{e:8.4.22}
+ x(n)=\left(-\tfrac12\right)^n\left(\prod_{j=n_0}^{n-2}p_1(j)\right)y(n).
+\end{equation*}
+换元因子的相邻项之比为 $-p_1(n-1)/2$，故
+\begin{equation*}\tag{8.4.23}\label{e:8.4.23}
+ y(n+2)-2y(n+1)+[p+\alpha(n)]y(n)=0.
+\end{equation*}
+令 $z(n)=(y(n),y(n+1))^{\mathsf T}$，则
+\begin{equation*}\tag{8.4.24}\label{e:8.4.24}
+ z(n+1)=\begin{pmatrix}0&1\\\nu^2-1-\alpha(n)&2\end{pmatrix}z(n).
+\end{equation*}
+进一步令 $z(n)=Tu(n)$，其中 $T=\bigl(\begin{smallmatrix}1&1\\1-\nu&1+\nu\end{smallmatrix}\bigr)$，就有
+\begin{equation*}\tag{8.4.25}\label{e:8.4.25}
+ u(n+1)=\begin{pmatrix}1-\nu+\alpha(n)/(2\nu)&\alpha(n)/(2\nu)\\-\alpha(n)/(2\nu)&1+\nu-\alpha(n)/(2\nu)\end{pmatrix}u(n).
+\end{equation*}
+写成
+\begin{equation*}\tag{8.4.26}\label{e:8.4.26}
+ u(n+1)=[D(n)+B(n)]u(n),
+\end{equation*}
+其中 $D(n)$ 是 \eqref{e:8.4.25} 中的对角部分，$B(n)$ 是非对角部分。两个对角元的极限非零且模不同，所以条件（L）成立。由 \eqref{e:8.4.20}，$B(n)$ 满足 \eqref{e:8.3.16}。定理 8.23 给出分别沿两个坐标方向的基本解。因为 $T$ 的第一行是 $(1,1)$，从 $z=Tu$ 的第一分量就得到 $y$ 的两个乘积渐近式。最后代回 \eqref{e:8.4.22}，得
+\begin{equation*}\tag{8.4.27}\label{e:8.4.27}
+ x_-(n)\sim\left(-\tfrac12\right)^n\prod_{j=n_0}^{n-2}p_1(j)\prod_{j=n_0}^{n-1}\left(1-\nu+\frac{\alpha(j)}{2\nu}\right),
+\end{equation*}
+以及
+\begin{equation*}\tag{8.4.28}\label{e:8.4.28}
+ x_+(n)\sim\left(-\tfrac12\right)^n\prod_{j=n_0}^{n-2}p_1(j)\prod_{j=n_0}^{n-1}\left(1+\nu-\frac{\alpha(j)}{2\nu}\right).
+\end{equation*}
+\textit{译注。}这里统一用下标的符号对应根 $1\pm\nu$。式 \eqref{e:8.4.21} 中 $p_1$ 的乘积上限依换元式取 $n-2$，与 \eqref{e:8.4.27}、\eqref{e:8.4.28} 一致。
+
+\subsection*{习题 8.4}
+
+第 1–4 题求系统 $y(n+1)=[A+B(n)]y(n)$ 的基本解组的渐近估计。第 5–10 题研究所给方程的解的渐近行为。
+\begin{enumerate}[label=\arabic*.]
+ \item $A=\operatorname{diag}(2,3)$，$B(n)=\begin{pmatrix}\mathrm e^{-n}&0\\(n+1)^{-2}&(0.1)^n\end{pmatrix}$。
+ \item $A=\begin{pmatrix}1&6\\5&2\end{pmatrix}$，$B(n)=\begin{pmatrix}0&\mathrm e^{-n-1}\\2^{-n}&n/\mathrm e^n\end{pmatrix}$。
+ \item $A=\operatorname{diag}(-1,1,4)$，且
+ \[
+ B(n)=\begin{pmatrix}3^{-n}&0&2^{-n}\\\sin(n)/(n+1)^2&0&0\\0&\mathrm e^{-n}&1/(n+1)^3\end{pmatrix}.
+ \]
+ \item
+ \[
+ A=\begin{pmatrix}5&4&2\\4&5&2\\2&2&2\end{pmatrix},\qquad
+ B(n)=\begin{pmatrix}0&(0.2)^n&0\\(0.1)^n&0&\mathrm e^{-n^2}\\0&1/(n^2+1)&0\end{pmatrix}.
+ \]
+ \item $y(n+2)-(5+\mathrm e^{-n})y(n+1)+\bigl(6-1/(n+1)^2\bigr)y(n)=0$。
+ \item $y(n+2)-(4+n\mathrm e^{-n})y(n)=0$。
+ \item $y(n+2)+(4+n\mathrm e^{-n})y(n)=0$。
+ \item $y(n+3)-6y(n+2)+(11+\mathrm e^{-n}\sin n)y(n+1)-6y(n)=0$。
+ \item $y(n+3)-(3+2^{-n})y(n+2)+3y(n+1)-y(n)=0$。
+ \item $y(n+3)-15y(n+2)+75y(n+1)-(125+(0.1)^n)y(n)=0$。
+ \item 仿照对较小模态的推导，验证 \eqref{e:8.4.28}。
+ \item[\textbf{*12.}] 考虑
+\begin{equation*}\tag{8.4.29}\label{e:8.4.29}
+ x(n+2)+p_1(n)x(n+1)+p_2(n)x(n)=0,
+\end{equation*}
+ 其中 $p_1(n)$ 在尾部非零。设 \eqref{e:8.4.18} 成立，且 $\sum_{n=n_0}^{\infty}|\alpha(n)|<\infty$，这里
+\begin{equation*}\tag{8.4.30}\label{e:8.4.30}
+ \alpha(n)=\frac{4p_2(n)}{p_1(n)p_1(n-1)}-p.
+\end{equation*}
+ 若 $p\ne0,1$，证明存在两个解，使
+ \[
+ x_{\pm}(n)\sim\left(-\tfrac12\right)^n\left(\prod_{j=n_0}^{n-2}p_1(j)\right)(1\pm\nu)^n,
+ \qquad \nu=\sqrt{1-p}.
+ \]
+ \setcounter{enumi}{12}
+ \item 在上一题中令 $p=1$，并把可求和条件改为 $\sum_{n=n_0}^{\infty}n|\alpha(n)|<\infty$。证明存在两个解，分别满足
+ \[
+ x_1(n)\sim(-1/2)^n\prod_{j=n_0}^{n-2}p_1(j),\qquad x_2(n)\sim n(-1/2)^n\prod_{j=n_0}^{n-2}p_1(j).
+ \]
+ \item 考虑 \eqref{e:8.4.29}，假设 $p_1(n)$ 在尾部非零，且 $\alpha(n)=4p_2(n)/[p_1(n)p_1(n-1)]\to0$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 用 $x(n)=(-1/2)^n\bigl(\prod_{j=n_0}^{n-2}p_1(j)\bigr)z(n)$，将方程化为 $z(n+2)-2z(n+1)+\alpha(n)z(n)=0$。
+  \item 若 $\alpha(n)$ 在尾部非零且绝对可和，证明存在解 $x_1(n)\sim(-1)^n\prod_{j=n_0}^{n-2}p_1(j)$，以及对每个 $0<\nu<1$ 都满足 $x_2(n)=o(\nu^n|x_1(n)|)$ 的独立解。
+ \end{enumerate}
+ \textit{译注。}(a) 的系数依代换补上因子 4。(b) 的非零条件用于佩龙定理，绝对可和条件用于把比值估计加强为所列渐近等价。
+ \item[\textbf{*15.}] 对满足 \eqref{e:8.4.18} 的方程 \eqref{e:8.4.17}，若 $p>1$，证明 \eqref{e:8.4.21} 在下列条件下仍成立：
+\begin{equation*}\tag{8.4.31}\label{e:8.4.31}
+ \sum_{j=n_0}^{\infty}j|\alpha(j)|<\infty.
+\end{equation*}
+ \item[\textbf{*16.}] 在例 8.32 中，把 \eqref{e:8.4.20} 换为
+\begin{equation*}\tag{8.4.32}\label{e:8.4.32}
+ \sum_{j=n_0}^{\infty}|\alpha(j)|^{\sigma}<\infty,\qquad 1\le\sigma\le2.
+\end{equation*}
+ 证明 \eqref{e:8.4.21} 仍成立。
+ \item[\textbf{*17.}] 若把 \eqref{e:8.4.32} 换为 $\sum_{j=n_0}^{\infty}|\alpha(j)|^\sigma j^{\tau-1}<\infty$，其中 $1\le\sigma\le2$、$\tau>\sigma$，证明第 16 题的结论仍成立。
+\end{enumerate}
+% ===== END chapters/08-high-order.tex =====
+
+% ===== BEGIN chapters/08-second-order.tex =====
+% 原书印页 369–376，上传 PDF 第 383–390 页，至 §8.6 之前。
+\section{二阶差分方程}
+
+二阶差分方程的渐近理论在连分数、特殊函数、正交多项式和组合数学中都有重要作用。本节利用二阶方程的结构，更深入地研究解的渐近行为。考虑
+\begin{equation*}\tag{8.5.1}\label{e:8.5.1}
+ x(n+2)+p_1(n)x(n+1)+p_2(n)x(n)=0.
+\end{equation*}
+当 $p_1$ 在尾部非零时，一种有效的做法是换元
+\begin{equation*}\tag{8.5.2}\label{e:8.5.2}
+ x(n)=\left(-\tfrac12\right)^{n-1}\left(\prod_{j=n_0}^{n-2}p_1(j)\right)y(n).
+\end{equation*}
+这与 \eqref{e:8.4.22} 的换元因子仅差一个常数，所得方程同样是
+\begin{equation*}\tag{8.5.3}\label{e:8.5.3}
+ y(n+2)-2y(n+1)+\frac{4p_2(n)}{p_1(n)p_1(n-1)}y(n)=0.
+\end{equation*}
+设极限存在，并令
+\begin{equation*}\tag{8.5.4}\label{e:8.5.4}
+ q=\lim_{n\to\infty}\frac{4p_2(n)}{p_1(n)p_1(n-1)},\qquad \alpha(n)=\frac{4p_2(n)}{p_1(n)p_1(n-1)}-q.
+\end{equation*}
+于是 $\alpha(n)\to0$，对应的特征根为 $\lambda_1=1-\sqrt{1-q}$ 和 $\lambda_2=1+\sqrt{1-q}$。分以下三种情形讨论。
+
+\paragraph{情形 I：\texorpdfstring{$q<1$}{q<1}}
+两根都是实数，且 $|\lambda_1|<|\lambda_2|$。
+\begin{enumerate}[label=(\alph*)]
+ \item 若 $p_2$ 在尾部非零，由庞加莱–佩龙定理可取线性无关的解 $y_1,y_2$，使
+\begin{equation*}\tag{8.5.5}\label{e:8.5.5}
+ \lim_{n\to\infty}\frac{y_1(n+1)}{y_1(n)}=\lambda_1,\qquad \lim_{n\to\infty}\frac{y_2(n+1)}{y_2(n)}=\lambda_2.
+\end{equation*}
+ 这个结论保证了下面定义的一类特殊解的存在。
+
+ \textbf{定义 8.33（极小解）} 若 \eqref{e:8.5.1} 的非零解 $\varphi$ 对每个不与之成比例的解 $x$ 都满足 $\varphi(n)/x(n)\to0$，则称 $\varphi$ 为\emph{极小解}，也称次占优解或衰退解。非极小的非零解称为占优解。极小解在非零常数倍意义下唯一，见习题 1。
+
+ 回到 \eqref{e:8.5.3}，选取 $|\lambda_1|<\mu_1<\mu_2<|\lambda_2|$。由 \eqref{e:8.5.5}，对充分大的 $n\ge N$ 有 $|y_1(n+1)|\le\mu_1|y_1(n)|$ 和 $|y_2(n+1)|\ge\mu_2|y_2(n)|$。逐步迭代得
+\begin{equation*}\tag{8.5.6}\label{e:8.5.6}
+ 0\le\frac{|y_1(n)|}{|y_2(n)|}\le\left(\frac{\mu_1}{\mu_2}\right)^{n-N}\frac{|y_1(N)|}{|y_2(N)|}\longrightarrow0.
+\end{equation*}
+ 对任何不与 $y_1$ 成比例的解 $a y_1+b y_2$，系数 $b\ne0$，故 $y_1/(a y_1+b y_2)\to0$，即 $y_1$ 是极小解。共同的非零换元因子不会改变解之间的商。
+ \item 若 $q\ne0$ 且 $\alpha\in\ell^1$，即 $\sum_{n\ge n_0}|\alpha(n)|<\infty$，则由推论 8.27 可取 $y_i(n)=\lambda_i^n[1+o(1)]$。代回 \eqref{e:8.5.2}，得到原方程的相应基本解。例 8.32 中的 \eqref{e:8.4.27}、\eqref{e:8.4.28} 也讨论了这一情形。
+ \item 若 $q\ne0$ 且 $\alpha\in\ell^2$，即 $\sum_{n\ge n_0}|\alpha(n)|^2<\infty$，Elaydi［38］用例 8.32 的方法得到了两个基本解。令 $\nu=\sqrt{1-q}$，则在适当归一化后，
+\begin{equation*}\tag{8.5.7}\label{e:8.5.7}
+ x_1(n)=\left(-\tfrac12\right)^n\prod_{j=n_0}^{n-2}p_1(j)\prod_{j=n_0}^{n-1}\left(1-\nu+\frac{\alpha(j)}{2\nu}\right)[1+o(1)],
+\end{equation*}
+\begin{equation*}\tag{8.5.8}\label{e:8.5.8}
+ x_2(n)=\left(-\tfrac12\right)^n\prod_{j=n_0}^{n-2}p_1(j)\prod_{j=n_0}^{n-1}\left(1+\nu-\frac{\alpha(j)}{2\nu}\right)[1+o(1)].
+\end{equation*}
+ 其中 $x_1$ 是极小解，$x_2$ 是占优解。这类结论也可推广到系统和更高阶的差分方程［38］。
+\end{enumerate}
+
+\paragraph{情形 II：\texorpdfstring{$q=1$}{q=1}}
+特征根为二重根 1。若 $\sum_{n\ge n_0}n|\alpha(n)|<\infty$，应用 Coffman 的定理 8.29 可得 \eqref{e:8.5.3} 的两个解 $y_1(n)\sim1$、$y_2(n)\sim n$。
+
+\paragraph{情形 III：\texorpdfstring{$q>1$}{q>1}}
+两根共轭且同模，可应用下列结果。
+
+\paragraph{定理 8.34［43］}
+设 $q>1$ 且 $\sum_{n\ge n_0}|\alpha(n+1)-\alpha(n)|<\infty$。取一个固定的平方根分支，并假设 $\operatorname{Re}\sqrt{1-q-\alpha(n)}$ 在尾部不变号。则 \eqref{e:8.5.3} 有两个解满足
+\begin{equation*}\tag{8.5.9}\label{e:8.5.9}
+ y_i(n)=[1+o(1)]\prod_{m=n_0}^{n-1}\beta_i(m),\qquad i=1,2,
+\end{equation*}
+其中 $\beta_1(n)=1-\sqrt{1-q-\alpha(n)}$，$\beta_2(n)=1+\sqrt{1-q-\alpha(n)}$。在本节的实系数情形，根号内最终为负，可取正虚部的平方根。
+\textit{译注。}这里由瞬时特征多项式 $\lambda^2-2\lambda+q+\alpha(n)$ 确定根号内 $\alpha(n)$ 的符号。
+
+\subsection{庞加莱–佩龙定理的推广}
+
+在许多应用中［57］，\eqref{e:8.5.1} 的系数满足
+\[
+ p_1(n)\sim an^\alpha,\qquad p_2(n)\sim bn^\beta,\qquad ab\ne0,
+ \quad \alpha,\beta\in\mathbb R.
+\]
+把 $P_0=(0,0)$、$P_1=(1,\alpha)$、$P_2=(2,\beta)$ 标在平面上，就得到 Newton–Puiseux 图。$P_1$ 相对于线段 $P_0P_2$ 的位置决定了可采用的渐近尺度，见图~\ref{fig:elaydi-8.1}。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=1.85cm,y=1.0cm,>=stealth]
+  \draw[->] (0,0)--(2.6,0);
+  \draw[->] (0,0)--(0,2.65);
+  \draw[thick] (0,0)--(2,1.85);
+  \draw[gray,densely dashed] (1,0)--(1,2.36);
+  \draw[gray,densely dashed] (2,0)--(2,1.85);
+  \fill (0,0) circle (1.25pt) node[left] {$P_0$};
+  \fill (2,1.85) circle (1.25pt) node[above right] {$P_2$};
+  \draw[blue!70!black,thick] (1,.48) circle (1.25pt) node[right=4pt] {$P_1\ (\alpha<\beta/2)$};
+  \fill[blue!70!black] (1,2.09) circle (1.25pt) node[right=4pt] {$P_1\ (\alpha>\beta/2)$};
+  \node[below] at (0,0) {$0$};
+  \node[below] at (1,0) {$1$};
+  \node[below] at (2,0) {$2$};
+  \node[left] at (0,.925) {$\beta/2$};
+  \draw[gray,densely dotted] (0,.925)--(1,.925);
+ \end{tikzpicture}
+ \caption{方程 \eqref{e:8.5.14} 的 Newton–Puiseux 图。}
+ \label{fig:elaydi-8.1}
+\end{figure}
+
+\paragraph{定理 8.35［114，82］}
+以下渐近式均针对充分大的整数 $n$。
+\begin{enumerate}[label=(\alph*)]
+ \item 若 $P_1$ 在 $P_0P_2$ 上方，即 $\alpha>\beta/2$，则 \eqref{e:8.5.1} 有基本解组 $x_1,x_2$，满足
+\begin{equation*}\tag{8.5.10}\label{e:8.5.10}
+ \frac{x_1(n+1)}{x_1(n)}\sim-an^\alpha,\qquad \frac{x_2(n+1)}{x_2(n)}\sim-\frac ba\,n^{\beta-\alpha}.
+\end{equation*}
+ 其中 $x_2$ 是极小解。
+ \item 若三点共线，即 $\alpha=\beta/2$，设 $\lambda_1,\lambda_2$ 为 $\lambda^2+a\lambda+b=0$ 的根，且 $|\lambda_1|\ge|\lambda_2|$。若两根的模不同，则有基本解组 $x_1,x_2$，满足
+\begin{equation*}\tag{8.5.11}\label{e:8.5.11}
+ \frac{x_1(n+1)}{x_1(n)}\sim\lambda_1 n^\alpha,\qquad \frac{x_2(n+1)}{x_2(n)}\sim\lambda_2 n^\alpha.
+\end{equation*}
+ 其中 $x_2$ 是极小解。若两根同模，则每个不最终恒为零的解均满足
+\begin{equation*}\tag{8.5.12}\label{e:8.5.12}
+ \limsup_{n\to\infty}\left(\frac{|x(n)|}{(n!)^\alpha}\right)^{1/n}=|\lambda_1|.
+\end{equation*}
+ \item 若 $P_1$ 在 $P_0P_2$ 下方，即 $\alpha<\beta/2$，则每个不最终恒为零的解均满足
+\begin{equation*}\tag{8.5.13}\label{e:8.5.13}
+ \limsup_{n\to\infty}\left(\frac{|x(n)|}{(n!)^{\beta/2}}\right)^{1/n}=\sqrt{|b|}.
+\end{equation*}
+\end{enumerate}
+
+\textit{证明。}写 $p_1(n)=an^\alpha+\nu(n)$、$p_2(n)=bn^\beta+\mu(n)$，其中 $\nu(n)=o(n^\alpha)$、$\mu(n)=o(n^\beta)$。这样 \eqref{e:8.5.1} 成为
+\begin{equation*}\tag{8.5.14}\label{e:8.5.14}
+ x(n+2)+(an^\alpha+\nu(n))x(n+1)+(bn^\beta+\mu(n))x(n)=0.
+\end{equation*}
+作代换 $x(n)=(n!)^\alpha y(n)$，则
+\begin{equation*}\tag{8.5.15}\label{e:8.5.15}
+ y(n+2)+\frac{an^\alpha+\nu(n)}{(n+2)^\alpha}y(n+1)+\frac{bn^\beta+\mu(n)}{(n+1)^\alpha(n+2)^\alpha}y(n)=0.
+\end{equation*}
+若 $2\alpha>\beta$，归一化方程的特征方程为 $\lambda^2+a\lambda=0$。由庞加莱–佩龙定理，存在一个解 $y_1$，相邻项之比趋于 $-a$。换回 $x_1$ 即得 \eqref{e:8.5.10} 的第一式。第二个解可用式 (2.2.18) 中的降阶公式求得，留作习题 2。(b)、(c) 同样留作习题 2，其中 (c) 可采用 $(n!)^{\beta/2}$ 归一化。
+
+上述方法还适用于 $k$ 阶标量差分方程，见［113，82，146］。
+
+\subsection*{习题 8.5}
+
+\begin{enumerate}[label=\arabic*.]
+ \item 对特征根的模两两不同的 $k$ 阶庞加莱型差分方程 \eqref{e:8.2.7}，假设末项系数在尾部非零。(a) 证明存在极小解。(b) 证明极小解在非零倍数意义下唯一。
+ \item 补全定理 8.35 中 (a)、(b)、(c) 的证明。
+ \item 求方程 $y(n+2)-2y(n+1)+(1-1/n^3)y(n)=0$ 的解的渐近行为。
+ \item 若 $\alpha>1$，求 $\Delta^2y(n)=(-1)^n y(n+1)/n^{\alpha+1}$ 的解的渐近行为。
+ \item 若 $\alpha>1$ 且对 $n>1$ 有 $\left|\sum_{j=1}^n p(j)\right|\le M<\infty$，求 $\Delta^2y(n)=p(n)y(n+1)/n^{\alpha+1}$ 的解的渐近行为。
+ \item 证明方程 $\Delta^2x(n)=p(n)x(n+1)$ 有两个线性无关的解 $x_1,x_2$，使
+ \[
+ \det\begin{pmatrix}x_1(n)&x_2(n)\\\Delta x_1(n)&\Delta x_2(n)\end{pmatrix}=-1.
+ \]
+ \item（重求和）对任意序列 $f(n)$，证明
+\begin{equation*}\tag{8.5.16}\label{e:8.5.16}
+ \sum_{r=n_0}^{n-1}\sum_{j=n_0}^{r-1}f(j)=\sum_{j=n_0}^{n-1}(n-1-j)f(j).
+\end{equation*}
+ 可按图~\ref{fig:elaydi-8.2} 重排求和次序。原书右边的计数因子印作 $n-j$。固定 $j$ 后，$r$ 从 $j+1$ 到 $n-1$，故应为 $n-1-j$。
+ \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=.75cm,y=.49cm,>=stealth]
+   \fill[blue!8] (0,0)--(0,4.6)--(4.6,4.6)--cycle;
+   \draw[->] (0,0)--(5.45,0) node[right] {$j$};
+   \draw[->] (0,0)--(0,5.35) node[above] {$r$};
+   \draw[gray,densely dashed] (0,0)--(4.6,4.6) node[above right] {$j=r$};
+   \draw[gray,densely dotted] (0,4.6)--(4.6,4.6)--(4.6,0);
+   \node[left] at (0,4.6) {$n-1$};
+   \node[below] at (4.6,0) {$n-1$};
+   \node[below left] at (0,0) {$n_0$};
+   \node[blue!70!black] at (1.2,3.45) {$j<r$};
+  \end{tikzpicture}
+  \caption{重求和区域中的整数点满足 $n_0\le j<r\le n-1$。}
+  \label{fig:elaydi-8.2}
+ \end{figure}
+ \item 考虑二阶差分方程［34，35］
+\begin{equation*}\tag{8.5.17}\label{e:8.5.17}
+ \Delta^2y(n)+p(n)y(n)=0
+\end{equation*}
+ 且
+\begin{equation*}\tag{8.5.18}\label{e:8.5.18}
+ \sum_{j=1}^{\infty}j|p(j)|<\infty.
+\end{equation*}
+ 在充分大的起点上，不用 Coffman 定理，证明存在解 $y_1(n)\sim1$ 和 $y_2(n)\sim n$。可参考以下步骤。
+ \begin{enumerate}[label=(\alph*)]
+  \item 对 $\Delta^2 y(n)=-p(n)y(n)$ 求和两次，证明
+  \[
+  y(n)=c_1+c_2n-\sum_{r=1}^{n-1}\sum_{j=1}^{r-1}p(j)y(j).
+  \]
+  \item 用 \eqref{e:8.5.16} 证明
+  \[
+  \frac{|y(n)|}{n}\le |c_1|+|c_2|+\sum_{j=1}^{n-1}j|p(j)|\frac{|y(j)|}{j}.
+  \]
+  \item 由离散 Gronwall 不等式（引理 4.32）推出 $|y(n)|\le c_3 n$。
+  \item 代入 $\Delta y(n)=c_2-\sum_{j=1}^{n-1}p(j)y(j)$，证明 $\Delta y(n)$ 有有限极限。要构造趋于 1 的解，可以在充分大的起点上用逐次逼近求解 $y(n)=1-\sum_{j=n}^\infty(j-n+1)p(j)y(j)$，再用降阶法得到另一解。
+ \end{enumerate}
+ \item[\textbf{*9.}]（广义 Gronwall 不等式）设 $a>0$、$b>0$、$c(j)>0$、$u(j)>0$、$\gamma>0$ 且 $\gamma\ne1$，满足
+ \[
+ u(n)\le a+b\sum_{j=n_0}^{n-1}c(j)u(j)^\gamma.
+ \]
+ 证明
+\begin{equation*}\tag{8.5.19}\label{e:8.5.19}
+ u(n)\le\left[a^{1-\gamma}+b(1-\gamma)\sum_{j=n_0}^{n-1}c(j)\right]^{1/(1-\gamma)}.
+\end{equation*}
+ 当 $\gamma>1$ 时，要求方括号内的量为正。若 $0<\gamma<1$，可用 $a\downarrow0$ 得到 $a=0$ 的情形。
+ \item[\textbf{*10.}] 将第 8 题的方法推广到 Emden–Fowler 方程
+\begin{equation*}\tag{8.5.20}\label{e:8.5.20}
+ \Delta^2y(n)+p(n)|y(n)|^\gamma\operatorname{sgn}y(n)=0,
+\end{equation*}
+ 其中 $\gamma>0$、$\gamma\ne1$，并约定 $\operatorname{sgn}0=0$。取 $n_0\ge1$，设 $M=\sum_{j=n_0}^{\infty}j^\gamma|p(j)|<\infty$，记 $a_0=|\Delta y(n_0)|+|y(n_0)/n_0-\Delta y(n_0)|$。若 $\gamma>1$，设 $a_0>0$ 及 $a_0^{1-\gamma}+2(1-\gamma)M>0$。证明 $y(n)/n$ 有有限极限。若该极限为非零常数 $c$，则 $y(n)\sim cn$。可用以下步骤。
+ \begin{enumerate}[label=(\alph*)]
+  \item 令 $A(n)=\Delta y(n)$、$B(n)=y(n)-n\Delta y(n)$，则 $y(n)=nA(n)+B(n)$。
+  \item 证明 $\Delta A(n)=-p(n)|y(n)|^\gamma\operatorname{sgn} y(n)$，且 $\Delta B(n)=(n+1)p(n)|y(n)|^\gamma\operatorname{sgn} y(n)$。
+  \item 对两式分别求和，再用广义 Gronwall 不等式。
+  \item 设 $x_1,x_2$ 是 $\Delta^2x(n)=p(n)x(n+1)$ 的两个线性无关的解。对某个 $m\in\mathbb Z_+$，记
+  \[
+   u(n)=\max_{i,j\in\{1,2\}}|x_i(n+1)|\,|x_j(n)|^{2m+1},
+  \]
+  并假设 $\sum_{n=n_0}^{\infty}|q(n)|u(n)<\infty$。证明方程
+  \[
+   \Delta^2y(n)=p(n)y(n+1)+q(n)y(n)^{2m+1}
+  \]
+  有形如 $y(n)=\alpha(n)x_1(n)+\beta(n)x_2(n)$ 的解，其中 $\alpha(n)\to a$、$\beta(n)\to b$，$a,b$ 为常数。
+ \end{enumerate}
+ \textit{译注。}原书在第 10 题中把结论写成 $y(n)\sim n$，但取 $p=0$ 即可产生任意斜率，包括常值解。这里写成有限极限，并按 \eqref{e:8.5.20} 修正 $\Delta A(n)$ 的符号。
+\end{enumerate}
+\FloatBarrier
+% ===== END chapters/08-second-order.tex =====
+
+% ===== BEGIN chapters/08-birkhoff.tex =====
+% 原书印页 377–382，上传 PDF 第 391–396 页，至 §8.7 之前。
+\section{Birkhoff 定理}
+
+再考察二阶差分方程
+\begin{equation*}\tag{8.6.1}\label{e:8.6.1}
+ x(n+2)+p_1(n)x(n+1)+p_2(n)x(n)=0,
+\end{equation*}
+设其系数具有渐近展开
+\begin{equation*}\tag{8.6.2}\label{e:8.6.2}
+ p_1(n)\sim\sum_{j=0}^{\infty}\frac{a_j}{n^j},\qquad p_2(n)\sim\sum_{j=0}^{\infty}\frac{b_j}{n^j},
+\end{equation*}
+其中 $b_0\ne0$。这里的级数表示逐阶渐近展开，每次截断给出相应阶数的估计。特征方程 $\lambda^2+a_0\lambda+b_0=0$ 的根为
+\begin{equation*}\tag{8.6.3}\label{e:8.6.3}
+ \lambda_{1,2}=-\frac{a_0}{2}\pm\sqrt{\frac{a_0^2}{4}-b_0}.
+\end{equation*}
+Birkhoff［11，12］、Birkhoff 和 Trjitzinsky［13］以及 Adams［2］研究过这一类方程的渐近理论。以下只讨论二阶情形，叙述主要依据 Wong 和 Li［147，148］。
+
+\paragraph{定理 8.36（Birkhoff–Adams）}
+\begin{enumerate}[label=(\alph*)]
+ \item 若 $\lambda_1\ne\lambda_2$，即 $a_0^2\ne4b_0$，则 \eqref{e:8.6.1} 有两个线性无关的\emph{正规解}，形式为
+\begin{equation*}\tag{8.6.4}\label{e:8.6.4}
+ x_i(n)\sim\lambda_i^n n^{\alpha_i}\sum_{r=0}^{\infty}\frac{c_i(r)}{n^r},\qquad i=1,2,
+\end{equation*}
+ 其中
+\begin{equation*}\tag{8.6.5}\label{e:8.6.5}
+ \alpha_i=\frac{a_1\lambda_i+b_1}{a_0\lambda_i+2b_0},\qquad i=1,2.
+\end{equation*}
+ 取 $c_i(0)=1$。对每个整数 $s\ge1$，系数满足
+\begin{equation*}\tag{8.6.6}\label{e:8.6.6}
+ \begin{aligned}\sum_{j=0}^{s-1}c_i(j)\Biggl[&\lambda_i^2,2^{s-j}\binom{\alpha_i-j}{s-j}+b_{s-j}\\&+\lambda_i\sum_{r=j}^{s}\binom{\alpha_i-j}{r-j}a_{s-r}\Biggr]=0.\end{aligned}
+\end{equation*}
+ 特别地，由 $s=2$ 的等式整理得
+ \[
+ c_i(1)=
+ \frac{(4\lambda_i^2+a_0\lambda_i)\binom{\alpha_i}{2}
+       +a_1\lambda_i\alpha_i+a_2\lambda_i+b_2}
+      {2\lambda_i^2+a_0\lambda_i}.
+ \]
+ \item 若 $\lambda_1=\lambda_2=\lambda=-a_0/2$ 且 $a_1\lambda+b_1\ne0$，即 $2b_1\ne a_0a_1$，则 \eqref{e:8.6.1} 有两个线性无关的\emph{次正规解}，形式为
+\begin{equation*}\tag{8.6.7}\label{e:8.6.7}
+ x_i(n)\sim\lambda^n\exp(\gamma_i\sqrt n)\,n^\alpha\sum_{j=0}^{\infty}\frac{c_i(j)}{n^{j/2}},\qquad i=1,2,
+\end{equation*}
+ 其中
+\begin{equation*}\tag{8.6.8}\label{e:8.6.8}
+ \alpha=\tfrac14+\frac{b_1}{2b_0},\qquad \gamma_{1,2}=\pm2\sqrt{\frac{a_0a_1-2b_1}{2b_0}}.
+\end{equation*}
+ 取 $c_i(0)=1$，则
+\begin{equation*}\tag{8.6.9}\label{e:8.6.9}
+ \begin{aligned}c_i(1)=\frac1{24b_0^2\gamma_i}\bigl(&a_0^2a_1^2-24a_0a_1b_0+8a_0a_1b_1-24a_0a_2b_0\\&-9b_0^2-32b_1^2+24b_0b_1+48b_0b_2\bigr).\end{aligned}
+\end{equation*}
+ 更高阶系数的递推式见 Wong 和 Li［147］。
+ \item 若 $\lambda_1=\lambda_2=\lambda$ 且 $2b_1=a_0a_1$，则考察指标方程
+ \[
+ \alpha(\alpha-1)\lambda^2+(a_1\alpha+a_2)\lambda+b_2=0.
+ \]
+ 记其两根为 $\alpha_1,\alpha_2$，其中 $\operatorname{Re}\alpha_2\ge\operatorname{Re}\alpha_1$。再分三类。
+ \begin{enumerate}[label=(c\arabic*)]
+  \item 若 $\alpha_2-\alpha_1\notin\{0,1,2,\ldots\}$，则有两个线性无关的解
+\begin{equation*}\tag{8.6.10}\label{e:8.6.10}
+ x_i(n)\sim\lambda^n n^{\alpha_i}\sum_{j=0}^{\infty}\frac{c_i(j)}{n^j},\qquad i=1,2.
+\end{equation*}
+  \item 若 $\alpha_2-\alpha_1$ 为正整数，则第一个解 $x_1$ 由 \eqref{e:8.6.10} 给出，第二个解为 $x_2(n)=z(n)+c(\log n)x_1(n)$，其中 $c$ 可以为零，且
+\begin{equation*}\tag{8.6.11}\label{e:8.6.11}
+ z(n)\sim\lambda^n n^{\alpha_2}\sum_{s=0}^{\infty}\frac{d_s}{n^s}.
+\end{equation*}
+  \item 若 $\alpha_2=\alpha_1$，第一个解仍由 \eqref{e:8.6.10} 给出，第二个解为 $x_2(n)=z(n)+c(\log n)x_1(n)$，其中 $c\ne0$，且
+\begin{equation*}\tag{8.6.12}\label{e:8.6.12}
+ z(n)\sim\lambda^n n^{\alpha_1-r+2}\sum_{s=0}^{\infty}\frac{d_s}{n^s},
+\end{equation*}
+  这里 $r$ 为不小于 3 的整数。
+ \end{enumerate}
+\end{enumerate}
+
+\textit{证明思路。}将 \eqref{e:8.6.4} 和 \eqref{e:8.6.7} 的形式级数分别代入 \eqref{e:8.6.1}，再逐次比较 $n^{-1}$ 或 $n^{-1/2}$ 的幂次。比如 \eqref{e:8.6.6} 来自 $(n+2)^{\alpha_i-j}$ 和 $(n+1)^{\alpha_i-j}$ 的二项式展开。同阶的 $c_i(s)$ 项因特征方程而消失。原书另列的 $c_i(1)$ 式与递推式不符，此处直接用 $s=2$ 给出。关于这些形式展开对应实际解的证明，见 Wong 和 Li［147］。
+
+\paragraph{例 8.37（Apéry 序列）}
+序列［141］
+\[
+ u(n)=\sum_{k=0}^n\binom nk^2\binom{n+k}{k}^2
+\]
+满足
+\begin{equation*}\tag{8.6.13}\label{e:8.6.13}
+ \begin{aligned}(n+2)^3u(n+2)&-(34n^3+153n^2+231n+117)u(n+1)\\&+(n+1)^3u(n)=0.\end{aligned}
+\end{equation*}
+将它化为 \eqref{e:8.6.1}，得到
+\begin{equation*}\tag{8.6.14}\label{e:8.6.14}
+ p_1(n)=-\frac{34n^3+153n^2+231n+117}{(n+2)^3}\sim a_0+\frac{a_1}n+\frac{a_2}{n^2}+\cdots,
+\end{equation*}
+\begin{equation*}\tag{8.6.15}\label{e:8.6.15}
+ p_2(n)=\left(\frac{n+1}{n+2}\right)^3\sim b_0+\frac{b_1}n+\frac{b_2}{n^2}+\cdots.
+\end{equation*}
+取极限得 $a_0=-34$。减去 $a_0$ 后乘以 $n$ 再取极限，得到 $a_1=51$。依次可得 $a_2=-129$ 以及 $b_0=1$、$b_1=-3$、$b_2=9$。所以特征根是 $17\pm12\sqrt2$。代入 \eqref{e:8.6.5}，两个指数都是 $-3/2$。于是可取基本解
+\[
+ u_\pm(n)\sim(17\pm12\sqrt2)^n n^{-3/2}
+ \left(1+\frac{c_\pm(1)}n+\frac{c_\pm(2)}{n^2}+\cdots\right),
+\]
+其中由 \eqref{e:8.6.6} 得 $c_\pm(1)=-3/4\pm15\sqrt2/64$。由于 $0<17-12\sqrt2<1$，$u_-(n)$ 趋于零；而定义中的 $u(n)$ 至少为 1，所以它在 $u_+$ 方向上的系数非零。于是 $u(n)$ 具有 $u_+(n)$ 的渐近展开，乘以相应的整体常数。
+\textit{译注。}原书列出的两个一次修正系数与 \eqref{e:8.6.6} 不符。对于任意固定的基本解组，原序列还允许有一个指数衰减的 $u_-$ 分量。
+
+\paragraph{例 8.38（Laguerre 多项式）}
+设 $\beta>-1$、$x>0$。Laguerre 多项式 $L_n^\beta(x)$ 的 Rodrigues 公式为
+\[
+ L_n^\beta(x)=\frac{\mathrm e^x x^{-\beta}}{n!}
+ \frac{\mathrm d^n}{\mathrm dx^n}\bigl(\mathrm e^{-x}x^{n+\beta}\bigr)
+ =\sum_{m=0}^n(-1)^m\binom{n+\beta}{n-m}\frac{x^m}{m!}.
+\]
+见附录 F，作为 $n$ 的函数，$y(n)=L_n^\beta(x)$ 满足
+\[
+ ny(n)+(x-2n-\beta+1)y(n-1)+(n+\beta-1)y(n-2)=0.
+\]
+把下标前移两位得到
+\begin{equation*}\tag{8.6.16}\label{e:8.6.16}
+ y(n+2)+\frac{x-2n-\beta-3}{n+2}y(n+1)+\frac{n+\beta+1}{n+2}y(n)=0.
+\end{equation*}
+故
+\[
+ p_1(n)\sim-2+\frac{x-\beta+1}{n}-\frac{2(x-\beta+1)}{n^2}+\cdots,
+ \quad
+ p_2(n)\sim1+\frac{\beta-1}{n}-\frac{2(\beta-1)}{n^2}+\cdots.
+\]
+特征方程有二重根 $\lambda=1$，且 $a_1\lambda+b_1=x\ne0$。因此有两个次正规解。由 \eqref{e:8.6.8}，$\alpha=\beta/2-1/4$，$\gamma_{1,2}=\pm2\mathrm i\sqrt x$，所以
+\begin{equation*}\tag{8.6.17}\label{e:8.6.17}
+ y_r(n)\sim\exp\bigl((-1)^{r+1}2\mathrm i\sqrt{nx}\bigr)n^{\beta/2-1/4}\sum_{j=0}^{\infty}\frac{c_r(j)}{n^{j/2}},\qquad r=1,2.
+\end{equation*}
+其中 $c_r(0)=1$，由 \eqref{e:8.6.9} 得
+\[
+ c_r(1)=\frac{(-1)^r\mathrm i}{48\sqrt x}
+       \bigl(4x^2-12\beta^2-24x\beta-24x+3\bigr).
+\]
+可以选取 $y_2=\overline{y_1}$。由［98，第 245 页］的首阶渐近式，
+\[
+ L_n^\beta(x)=\pi^{-1/2}\mathrm e^{x/2}x^{-\beta/2-1/4}n^{\beta/2-1/4}
+ \cos\left(2\sqrt{nx}-\frac{\beta\pi}{2}-\frac\pi4\right)
+ +O(n^{\beta/2-3/4}).
+\]
+于是可将 $L_n^\beta(x)$ 表为 $y_1,y_2$ 的线性组合。记 $\theta=\beta\pi/2+\pi/4$，则
+\[
+ L_n^\beta(x)=\frac{\pi^{-1/2}\mathrm e^{x/2}x^{-\beta/2-1/4}}2
+       \left(\mathrm e^{-\mathrm i\theta}y_1(n)+\mathrm e^{\mathrm i\theta}y_2(n)\right).
+\]
+写出完整的渐近展开，并令 $\psi_n=2\sqrt{nx}-\theta$，得到
+\[
+ \begin{aligned}
+ L_n^\beta(x)\sim\pi^{-1/2}\mathrm e^{x/2}x^{-\beta/2-1/4}n^{\beta/2-1/4}
+ \Biggl[&\cos(\psi_n)\sum_{s=0}^\infty\frac{A_s(x)}{n^{s/2}}\\
+         &+\sin(\psi_n)\sum_{s=0}^\infty\frac{B_s(x)}{n^{s/2}}\Biggr].
+ \end{aligned}
+\]
+这里的展开按各振荡项的系数理解。$A_0=1$、$A_1=B_0=0$，且
+\[
+ B_1(x)=\frac{4x^2-12\beta^2-24x\beta-24x+3}{48\sqrt x}.
+\]
+\textit{译注。}Rodrigues 公式内的参数统一为 $\beta$。合成两个共轭解后，余弦和正弦的共同前因子由首阶式确定，其中 $\pi$ 的幂为 $-1/2$。
+
+\paragraph{补充说明}
+Wong 和 Li［148］还研究了 $x(n+2)+n^rp_1(n)x(n+1)+n^sp_2(n)x(n)=0$，其中 $r,s$ 为整数，且 $p_1,p_2$ 仍具有 \eqref{e:8.6.2} 的展开。
+
+\subsection*{习题 8.6}
+
+\begin{enumerate}[label=\arabic*.]
+ \item（二项式和）
+ \begin{enumerate}[label=(\alph*)]
+  \item 验证 $u(n)=\sum_{k=0}^n\binom nk^3$ 满足
+  \[
+   (n+2)^2u(n+2)-(7n^2+21n+16)u(n+1)-8(n+1)^2u(n)=0.
+  \]
+  \item 求 $u(n)$ 的渐近表示。
+ \end{enumerate}
+ \item
+ \begin{enumerate}[label=(\alph*)]
+  \item 验证 $u(n)=\sum_{k=0}^n\binom nk^4$ 满足
+  \[
+  \begin{aligned}
+   (n+2)^3u(n+2)&-12\left(n+\tfrac32\right)\left(n^2+3n+\tfrac73\right)u(n+1)\\
+    &-64\left(n+\tfrac34\right)(n+1)\left(n+\tfrac54\right)u(n)=0.
+  \end{aligned}
+  \]
+  \item 求 $u(n)$ 的渐近表示。
+ \end{enumerate}
+ \item 求方程
+ \[
+  (n+2)^5u(n+2)-\bigl((n+2)^5+(n+1)^5\bigr)u(n+1)+(n+1)^5u(n)=0
+ \]
+ 的解的渐近表示。
+ \item 求 $u(n+2)-u(n+1)-(n+1)u(n)=0$ 的解的渐近表示。
+ \item 对 $z\ne0$，求方程
+ \[
+  \begin{aligned}
+   (n+1)(n+2)x(n+2)&-(n+1)(2n+b+c+1+z)x(n+1)\\
+   &+(n+b)(n+c)x(n)=0
+  \end{aligned}
+ \]
+ 的解的渐近表示。
+ \item 求方程
+ \[
+ (n+1)(n+2)y(n+2)-(n+1)(2n+2b+1)y(n+1)+(n+b)^2y(n)=0
+ \]
+ 的解的渐近表示。
+\end{enumerate}
+% ===== END chapters/08-birkhoff.tex =====
+
+% ===== BEGIN chapters/08-nonlinear-asymptotic.tex =====
+% 原书印页 382–387，上传 PDF 第 396–401 页，至 §8.8 之前。
+\section{非线性差分方程}
+
+考虑带非线性扰动的系统
+\begin{equation*}\tag{8.7.1}\label{e:8.7.1}
+ y(n+1)=A(n)y(n)+f(n,y(n))
+\end{equation*}
+及相应的无扰动系统
+\begin{equation*}\tag{8.7.2}\label{e:8.7.2}
+ x(n+1)=A(n)x(n).
+\end{equation*}
+这里 $A(n)$ 是 $\mathbb Z_+$ 上的可逆 $k\times k$ 矩阵，$f$ 从 $\mathbb Z_+\times\mathbb R^k$ 到 $\mathbb R^k$，对状态变量连续。设 $\Phi(n)$ 是 \eqref{e:8.7.2} 的基本矩阵。为了将定理 8.19 的常数变易公式推广到 \eqref{e:8.7.1}，先把普通二分性的定义扩展到一般的矩阵。
+
+\paragraph{定义 8.39}
+若存在投影矩阵 $P$ 和常数 $M>0$，使
+\begin{equation*}\tag{8.7.3}\label{e:8.7.3}
+ \begin{aligned}\|\Phi(n)P\Phi^{-1}(m)\|&\le M,\quad n_0\le m\le n,\\\|\Phi(n)(I-P)\Phi^{-1}(m)\|&\le M,\quad n_0\le n\le m,\end{aligned}
+\end{equation*}
+则称系统 \eqref{e:8.7.2} 具有\emph{普通二分性}。若 $A(n)$ 是对角矩阵，取由坐标集合决定的投影 $P$，则 $\Phi_1(n)=\Phi(n)P$、$\Phi_2(n)=\Phi(n)(I-P)$，这就是定义 8.17 的情形。
+
+\paragraph{定理 8.40［44，121，131］}
+设 \eqref{e:8.7.2} 具有普通二分性，且
+\begin{equation*}\tag{8.7.4}\label{e:8.7.4}
+ \sum_{j=n_0}^{\infty}|f(j,0)|<\infty.
+\end{equation*}
+若还存在 $\gamma(n)\ge0$，使
+\begin{equation*}\tag{8.7.5}\label{e:8.7.5}
+ |f(n,x)-f(n,y)|\le\gamma(n)|x-y|,\qquad \sum_{j=n_0}^{\infty}\gamma(j)<\infty,
+\end{equation*}
+则在充分大的起点 $n_0$ 上，\eqref{e:8.7.2} 的每个有界解 $x(n)$ 都对应于 \eqref{e:8.7.1} 的一个有界解 $y(n)$，使
+\begin{equation*}\tag{8.7.6}\label{e:8.7.6}
+ \begin{aligned}y(n)={}&x(n)+\sum_{j=n_0}^{n-1}\Phi(n)P\Phi^{-1}(j+1)f(j,y(j))\\&-\sum_{j=n}^{\infty}\Phi(n)(I-P)\Phi^{-1}(j+1)f(j,y(j)).\end{aligned}
+\end{equation*}
+反过来，\eqref{e:8.7.1} 的每个有界解 $y$ 都可通过这个等式给出 \eqref{e:8.7.2} 的有界解 $x$。
+
+\textit{证明。}沿用定理 8.19 的逐次逼近法。给定有界解 $x$，取 $y_1=x$，并令
+\begin{equation*}\tag{8.7.7}\label{e:8.7.7}
+ \begin{aligned}y_{i+1}(n)={}&x(n)+\sum_{j=n_0}^{n-1}\Phi(n)P\Phi^{-1}(j+1)f(j,y_i(j))\\&-\sum_{j=n}^{\infty}\Phi(n)(I-P)\Phi^{-1}(j+1)f(j,y_i(j)).\end{aligned}
+\end{equation*}
+设 $|x(n)|\le c_1$。若第 $i$ 项满足 $|y_i(n)|\le c_i$，由二分估计及 Lipschitz 条件，
+\[
+ |y_{i+1}(n)|\le c_1+M\left(c_i\sum_{j=n_0}^{\infty}\gamma(j)
+                                  +\sum_{j=n_0}^{\infty}|f(j,0)|\right).
+\]
+因此每个 $y_i$ 均有界。选取起点使 $M\sum_{j\ge n_0}\gamma(j)<1$ 后，式 \eqref{e:8.7.7} 右端作为有界序列空间上的映射是压缩的，故 $y_i$ 一致收敛到满足 \eqref{e:8.7.6} 的有界序列。用 $\Phi(n+1)=A(n)\Phi(n)$ 比较相邻两式，即得 \eqref{e:8.7.1}。
+
+反过来，给定 $y$，把 \eqref{e:8.7.6} 中的两个和式连同各自符号记为 $u(n)$。由于 $y$ 有界且 $\sum_j|f(j,y(j))|<\infty$，$u$ 有界，并满足 $u(n+1)-A(n)u(n)=f(n,y(n))$。相减可知 $x=y-u$ 满足 \eqref{e:8.7.2}。\textit{译注。}反向构造的和式须使用给定解 $y$ 中的 $f(j,y(j))$，才能消去非线性项。
+
+\paragraph{定理 8.41［44］}
+在定理 8.40 的条件下，若 $\Phi(n)P\to0$，则对每个有界解 $x$，其对应的有界解 $y$ 满足
+\begin{equation*}\tag{8.7.8}\label{e:8.7.8}
+ y(n)=x(n)+o(1).
+\end{equation*}
+证明与定理 8.20 类似，见习题 7。这里是绝对误差结论。若 $x(n)\to0$，要得到相对误差 $o(|x(n)|)$，还须控制扰动与 $x$ 的衰减尺度。
+
+\paragraph{例 8.42}
+考察系统
+\begin{equation*}\tag{8.7.9}\label{e:8.7.9}
+ \begin{pmatrix}y_1(n+1)\\y_2(n+1)\end{pmatrix}=\begin{pmatrix}3&0\\0&1/2\end{pmatrix}\begin{pmatrix}y_1(n)\\y_2(n)\end{pmatrix}+\frac1{n^2}\begin{pmatrix}\sin y_1(n)\\1-\cos y_2(n)\end{pmatrix},\qquad n\ge1.
+\end{equation*}
+这里 $f(n,0)=0$。在欧氏范数下，对 $x=(x_1,x_2)^{\mathsf T}$、$y=(y_1,y_2)^{\mathsf T}$，
+\begin{equation*}\tag{8.7.10}\label{e:8.7.10}
+ |f(n,x)-f(n,y)|=\frac1{n^2}\sqrt{(\sin x_1-\sin y_1)^2+(\cos x_2-\cos y_2)^2}.
+\end{equation*}
+由中值定理，各平方项分别不超过 $|x_1-y_1|^2$ 和 $|x_2-y_2|^2$，故 Lipschitz 系数可取 $1/n^2$。取 $\Phi(n)=\operatorname{diag}(3^n,2^{-n})$、$P=\operatorname{diag}(0,1)$，则 $\Phi(n)P\to0$，与 $2^{-n}e_2$ 对应的解满足 $y(n)=2^{-n}e_2+o(1)$。
+进一步在方程中令 $y(n)=2^{-n}z(n)$，则无扰动矩阵变为 $\operatorname{diag}(6,1)$。此时取 $P=0$，并且缩放后的扰动在原点仍为零，Lipschitz 系数为 $2/n^2$。对常值解 $z=e_2$ 再用定理 8.41，得到 $y(n)=2^{-n}(e_2+o(1))$。
+
+\paragraph{推论 8.43}
+考虑 $k$ 阶非线性方程
+\begin{equation*}\tag{8.7.11}\label{e:8.7.11}
+ \begin{aligned}y(n+k)&+(a_1+p_1(n))y(n+k-1)+\cdots+(a_k+p_k(n))y(n)\\&=f(n,y(n)).\end{aligned}
+\end{equation*}
+设特征多项式 $\lambda^k+a_1\lambda^{k-1}+\cdots+a_k$ 的根互异且非零，且对每个 $j$ 有 $\sum_n|p_j(n)|<\infty$。再假定 \eqref{e:8.7.4} 和 \eqref{e:8.7.5} 成立。对每个实根 $\lambda_j$，若 $\rho=|\lambda_j|\le1$ 且
+\[
+ \sum_{n\ge n_0}\rho^{-n}|f(n,0)|<\infty,
+\]
+则 \eqref{e:8.7.11} 有解 $y_j(n)\sim\lambda_j^n$。若在复状态空间上假定同样的 Lipschitz 条件，结论也适用于非实根。
+
+\textit{证明。}将方程写成一阶系统。由推论 8.27，无扰动系统有渐近基本解组，对应标量首分量 $x_j(n)\sim\lambda_j^n$。以 $\rho^n$ 为尺度缩放整个系统。由基本解组的渐近形式，缩放系统中模小于 1 的模态给出满足衰减条件的投影，模不小于 1 的模态具有有界的后向传播矩阵。缩放后的扰动在原点的值为 $\rho^{-n-1}f(n,0)$，Lipschitz 系数为 $\gamma(n)/\rho$。对对应的有界无扰动解应用定理 8.41，再换回原变量，便有 $y_j(n)=x_j(n)+o(\rho^n)$。
+\textit{译注。}原书直接从绝对误差推出相对误差。这里加入上述加权可和条件，以保证换入相应衰减尺度后仍可应用定理。
+
+\paragraph{例 8.44}
+求方程
+\begin{equation*}\tag{8.7.12}\label{e:8.7.12}
+ y(n+2)-\tfrac32y(n+1)+\tfrac12y(n)=\frac{\mathrm e^{-n}}{1+y(n)^2}
+\end{equation*}
+的渐近解。特征多项式 $\lambda^2-3\lambda/2+1/2$ 的根为 1 和 $1/2$。函数 $u\mapsto(1+u^2)^{-1}$ 的导数绝对值不超过 1，故可取 $\gamma(n)=\mathrm e^{-n}$。在 $\rho=1$ 或 $1/2$ 下，$\sum_n\rho^{-n}|f(n,0)|=\sum_n(1/(\rho\mathrm e))^n$ 都收敛。因此存在两个解，分别满足 $y_1(n)\sim1$ 和 $y_2(n)\sim2^{-n}$。
+
+\subsection*{习题 8.7}
+
+第 1–3 题研究 $y(n+1)=A(n)y(n)+f(n,y(n))$ 的解的渐近行为。
+\begin{enumerate}[label=\arabic*.]
+ \item $A(n)=\operatorname{diag}(1/2,1/(n+2))$，$f(n,y)=(\mathrm e^{-n}\cos y_1,0)^{\mathsf T}$。
+ \item $A(n)=\begin{pmatrix}2&3\\3&-1\end{pmatrix}$，$f(n,y)=(n^{-3},0)^{\mathsf T}$。
+ \item $A(n)=\begin{pmatrix}3&2\\2&1\end{pmatrix}$，$f(n,y)=(y_1n\mathrm e^{-n},y_2\mathrm e^{-n})^{\mathsf T}$。
+ \item 研究方程
+ \[
+  y(n+2)+\left(\tfrac32+n^{-2}\right)y(n+1)-(1+\mathrm e^{-n})y(n)
+  =\frac{\sin y(n)}{n^2}
+ \]
+ 的解的渐近行为。
+ \item 研究 $y(n+2)-4y(n+1)+3y(n)=1/(n^2+y(n)^2)$（$n\ge1$）的解的渐近行为。
+ \item 研究 $y(n+2)+(1+\mathrm e^{-n})y(n)=\mathrm e^{-n}$ 的解的渐近行为。
+ \item 证明定理 8.41。
+ \item 研究 $\Delta^2y(n)+\mathrm e^{-n}y(n)^3=0$ 的解的渐近行为。
+ \item 研究 $\Delta^2y(n)-n^{-2}|y(n)|^{1/2}=0$ 的解的渐近行为。
+ \item 研究 $\Delta^2y(n)+n^{-2}y(n)^{1/3}=0$ 的解的渐近行为。
+ \item 在本题和第 12 题中，考察
+\begin{equation*}\tag{8.7.13}\label{e:8.7.13}
+ x(n+1)=f(x(n)),
+\end{equation*}
+ 其中 $f(0)=0$，$0<|f'(0)|<1$，$f'$ 在 0 处连续。证明存在 $\delta>0$、$0<\alpha<1$，使每个满足 $|x(0)|<\delta$ 的解均有 $|x(n)|\le\alpha^n|x(0)|$。
+ \item 再设 $f''$ 在 0 的某个邻域内有界，且 $|f'(x)|<1$。证明对足够小的非零初值，$x(n)\sim c\,x(0)f'(0)^n$，其中非零常数 $c$ 可依赖于 $x(0)$。
+ \item 求 $x(n+1)=x(n)/(1+x(n))$、$x(0)=0.1$ 的渐近表示。\textit{译注。}这里 $f'(0)=1$，可对递推取倒数求解。
+ \item 求 $u(n+1)=u(n)+1/u(n)$ 从实非零初值出发的渐近表示。
+\end{enumerate}
+% ===== END chapters/08-nonlinear-asymptotic.tex =====
+
+% ===== BEGIN chapters/08-poincare-extensions.tex =====
+% 原书印页 387–395，上传 PDF 第 401–409 页。
+\section{庞加莱与佩龙定理的推广}
+
+\subsection{佩龙第二定理的推广}
+
+Coffman［22］研究了非线性系统
+\begin{equation*}\tag{8.8.1}\label{e:8.8.1}
+ y(n+1)=Cy(n)+f(n,y(n)),
+\end{equation*}
+其中 $C$ 是 $k\times k$ 矩阵，$f:\mathbb Z_+\times\mathbb R^k\to\mathbb R^k$ 连续。以下结果将佩龙第二定理推广到非线性系统。
+
+\paragraph{定理 8.45［22］}
+设当 $(n,y)\to(\infty,0)$ 且 $y\ne0$ 时，$\|f(n,y)\|/\|y\|\to0$。若 \eqref{e:8.8.1} 的解 $y(n)$ 最终非零且趋于零，则
+\begin{equation*}\tag{8.8.2}\label{e:8.8.2}
+ \lim_{n\to\infty}\sqrt[n]{\|y(n)\|}=|\lambda_i|
+\end{equation*}
+对 $C$ 的某个特征值 $\lambda_i$ 成立，且 $|\lambda_i|\le1$。
+
+Pituk［122］用这个结果改进了佩龙第二定理，使根式极限的结论能够用于任意非平凡解，并得到了相应的系统形式。考虑扰动系统
+\begin{equation*}\tag{8.8.3}\label{e:8.8.3}
+ y(n+1)=[A+B(n)]y(n),
+\end{equation*}
+其中 $A$ 是常值 $k\times k$ 矩阵，且
+\begin{equation*}\tag{8.8.4}\label{e:8.8.4}
+ \lim_{n\to\infty}\|B(n)\|=0.
+\end{equation*}
+
+\paragraph{定理 8.46［122］}
+在 \eqref{e:8.8.4} 下，\eqref{e:8.8.3} 的任一解要么最终恒为零，要么满足
+\begin{equation*}\tag{8.8.5}\label{e:8.8.5}
+ \lim_{n\to\infty}\sqrt[n]{\|y(n)\|}=|\lambda_i|,
+\end{equation*}
+其中 $\lambda_i$ 是 $A$ 的某个特征值。
+
+\textit{证明。}若某步 $y(N)=0$，则以后各步均为零。以下设 $y$ 在尾部非零。取 $\mu>\max_i|\lambda_i|$，令
+\begin{equation*}\tag{8.8.6}\label{e:8.8.6}
+ z(n)=\mu^{-n}y(n).
+\end{equation*}
+代入得到
+\begin{equation*}\tag{8.8.7}\label{e:8.8.7}
+ z(n+1)=Cz(n)+E(n)z(n),
+\end{equation*}
+其中 $C=A/\mu$、$E(n)=B(n)/\mu$。$C$ 的谱严格位于单位圆内，且对 $z\ne0$ 有 $\|E(n)z\|/\|z\|\le\|B(n)\|/\mu\to0$。由推论 4.34，$z(n)$ 指数趋于零。定理 8.45 给出 $\sqrt[n]{\|z(n)\|}\to|\lambda_i|/\mu$，换回 $y$ 即得结论。
+
+现在把这一结果用于庞加莱型标量方程
+\begin{equation*}\tag{8.8.8}\label{e:8.8.8}
+ x(n+k)+p_1(n)x(n+k-1)+\cdots+p_k(n)x(n)=0.
+\end{equation*}
+
+\paragraph{定理 8.47}
+设 $x(n)$ 为 \eqref{e:8.8.8} 的解。则它或者最终恒为零，或者满足
+\begin{equation*}\tag{8.8.9}\label{e:8.8.9}
+ \limsup_{n\to\infty}\sqrt[n]{|x(n)|}=|\lambda_i|,
+\end{equation*}
+其中 $\lambda_i$ 是该方程的某个特征根。\footnote{这一结论由 U. Krause 和 S. Elaydi 在 Trinity University 的研讨班提出。Mihály Pituk 因证明本定理及相关结论，获国际差分方程学会 2002 年最佳论文奖。}
+
+\textit{证明。}令 $y(n)=(x(n),x(n+1),\ldots,x(n+k-1))^{\mathsf T}$，得到形如 \eqref{e:8.8.3} 的系统。在最大值范数下，$\|y(n)\|_\infty=\max_{0\le j<k}|x(n+j)|$。固定有限移位不改变根式序列的上极限，因此定理 8.46 给出 \eqref{e:8.8.9}。
+
+\paragraph{定理 8.48}
+若庞加莱型方程 \eqref{e:8.8.8} 的解 $x$ 不最终恒为零，则
+\[
+ \lim_{n\to\infty}\sqrt[n]{|x(n)|+|x(n+1)|+\cdots+|x(n+k-1)|}
+ =|\lambda_i|
+\]
+对某个特征根 $\lambda_i$ 成立。这是在上述状态系统中取 $\ell^1$ 范数得到的结果。
+
+\begin{enumerate}[label=(\roman*)]
+ \item \eqref{e:8.8.9} 中的上极限一般不能换成极限。例如 $x(n+2)-x(n)=0$ 有解 $1+(-1)^n$，偶数下标的根式趋于 1，奇数下标的根式恒为 0。
+ \item 定理 8.46 不借助 Coffman 定理的直接证明见 Pituk［122］。
+\end{enumerate}
+
+\subsection{再论庞加莱定理}
+
+本小节将庞加莱定理推广到系统 \eqref{e:8.8.3}，并用它证明标量定理。叙述依据 Abu-Saris、Elaydi 和 Jang［1］的工作。以下概念来自作者和不来梅大学 Ulrich Krause 在 Trinity University 主持的研讨班。
+
+\paragraph{定义 8.49}
+设 $y(n)$ 为 \eqref{e:8.8.3} 的解。基本类型如下，各式的商要求在尾部有定义。
+\begin{enumerate}[label=(\arabic*)]
+ \item \emph{弱庞加莱型（WP）}：对 $A$ 的某个特征值 $\lambda$，有 $\lim\sqrt[n]{\|y(n)\|}=|\lambda|$。
+ \item \emph{庞加莱型（P）}：对 $A$ 的某个特征值 $\lambda$，有 $\lim\|y(n+1)\|/\|y(n)\|=|\lambda|$。
+ \item \emph{强庞加莱型（SP）}：对 $A$ 的某个非零特征值 $\lambda$ 和某个非零向量 $C$，有 $\lim y(n)/\lambda^n=C$。
+ \item \emph{遍历庞加莱型（EP）}：对 $A$ 的某个特征向量 $v$，有 $\lim y(n)/\|y(n)\|=v$。
+\end{enumerate}
+下面三个例子［1］说明各类型之间的关系。
+
+\paragraph{例 8.50}
+考虑
+\[
+ y(n+1)=\begin{pmatrix}-1&2\\0&1\end{pmatrix}y(n),\qquad n\ge0.
+\]
+一个解是
+\[
+ y(n)=\alpha(-1)^n\begin{pmatrix}1\\0\end{pmatrix}
+      +\beta\begin{pmatrix}1\\1\end{pmatrix}
+      =\begin{pmatrix}\beta+\alpha(-1)^n\\\beta\end{pmatrix}.
+\]
+取 $0<\alpha<2\beta$，则在最大值范数下，偶数步的模为 $\beta+\alpha$，奇数步的模为 $\beta$。所以根式极限为 1，而相邻两步的范数之比在 $\beta/(\beta+\alpha)$ 与其倒数间交替。此解是弱庞加莱型，范数比没有极限。
+\textit{译注。}原书矩阵左上元印作 $1$。由所给交替解代回递推，应为 $-1$。
+
+\paragraph{例 8.51}
+对 $n\ge1$，令
+\[
+ y(n+1)=\begin{pmatrix}-(n+1)/(2n)&0\\0&1\end{pmatrix}y(n),
+ \qquad y(1)=\begin{pmatrix}1\\0\end{pmatrix}.
+\]
+解为 $y(n)=(-1)^{n-1}n2^{1-n}e_1$。范数之比趋于 $1/2$，等于特征值 $-1/2$ 的模。但归一化向量在 $e_1/\|e_1\|$ 与其相反向量间交替，所以此解是庞加莱型，归一化方向没有极限。
+
+\paragraph{例 8.52}
+在上一例中把左上元换为 $(n+1)/n$，仍取 $y(1)=e_1$，则 $y(n)=ne_1$。其归一化向量恒为 $e_1/\|e_1\|$，对应于特征值 1，但 $y(n)/1^n$ 无有限极限。所以此解是遍历庞加莱型，达不到强庞加莱型的渐近式。
+
+\paragraph{定义 8.53}
+若存在固定的 $r\in\{1,\ldots,k\}$，使得充分大的 $n$ 满足
+\[
+ \|y(n)\|_\infty=\max_{1\le i\le k}|y_i(n)|=|y_r(n)|,
+\]
+则称解 $y$ 具有\emph{最大分量指标性质}（IMP）。例 8.51 和例 8.52 具有这一性质。例 8.50 中最大分量的下标随奇偶改变。
+
+\paragraph{引理 8.54}
+若 $A=\operatorname{diag}(\lambda_1,\ldots,\lambda_k)$ 且 $|\lambda_1|<\cdots<|\lambda_k|$，并且 \eqref{e:8.8.4} 成立，则 \eqref{e:8.8.3} 的每个解都具有 IMP。
+
+\textit{证明。}最终恒零的解显然满足结论。其余情况下，令 $r_n$ 为在第 $n$ 步达到最大模的最小下标。给定 $\varepsilon>0$，充分大的 $n$ 满足 $\|B(n)\|_\infty<\varepsilon$，其中矩阵范数为最大绝对行和。于是
+\[
+ |\lambda_i||y_i(n)|-\varepsilon|y_{r_n}(n)|
+ \le |y_i(n+1)|\le |\lambda_i||y_i(n)|+\varepsilon|y_{r_n}(n)|.
+\]
+取 $\varepsilon$ 充分小，使 $|\lambda_i|+\varepsilon<|\lambda_j|-\varepsilon$ 对 $i<j$ 成立。若 $r_{n+1}<r_n$，则上式给出
+\[
+ \frac{|y_{r_{n+1}}(n+1)|}{|y_{r_n}(n+1)|}
+ \le\frac{|\lambda_{r_{n+1}}|+\varepsilon}{|\lambda_{r_n}|-\varepsilon}<1,
+\]
+这与 $r_{n+1}$ 的定义相矛盾。因此 $r_n$ 在尾部单调不减，且只能取有限个值，必最终固定。此论证也容许最小的特征根为零，因为只在 $r_{n+1}<r_n$ 时用到正的分母。
+
+\paragraph{引理 8.55}
+设 \eqref{e:8.8.4} 成立，$A=\operatorname{diag}(\lambda_1,\ldots,\lambda_k)$，$|\lambda_1|\le\cdots\le|\lambda_k|$。若解 $y$ 在尾部非零，且有 IMP，固定最大模下标为 $r$，则对 $|\lambda_j|\ne|\lambda_r|$ 有
+\[
+ \frac{|y_j(n)|}{|y_r(n)|}\longrightarrow0 .
+\]
+
+\textit{证明。}令 $a_n=|y_j(n)|/|y_r(n)|$，$s=\limsup a_n\in[0,1]$。固定充分小的 $\varepsilon>0$，在尾部用引理 8.54 证明中的上下界。若 $|\lambda_j|>|\lambda_r|$，沿 $a_n\to s$ 的子序列比较相邻分量，得到
+\[
+ s\ge\frac{|\lambda_j|s-\varepsilon}{|\lambda_r|+\varepsilon},
+ \qquad
+ s\le\frac{\varepsilon}{|\lambda_j|-|\lambda_r|-\varepsilon}.
+\]
+若某步的下界分子为负，该步的不等式由 $a_{n+1}\ge0$ 自动成立。
+若 $|\lambda_j|<|\lambda_r|$，则
+\[
+ a_{n+1}\le\frac{|\lambda_j|}{|\lambda_r|-\varepsilon}a_n
+             +\frac{\varepsilon}{|\lambda_r|-\varepsilon}.
+\]
+比值系数小于 1。取上极限得到 $s\le\varepsilon/(|\lambda_r|-|\lambda_j| -\varepsilon)$。两种情形均可令 $\varepsilon\downarrow0$，所以 $s=0$。
+
+\paragraph{定理 8.56}
+若 $A$ 的特征值的模两两不同，且 \eqref{e:8.8.4} 成立，则 \eqref{e:8.8.3} 的每个不最终恒零的解均为庞加莱型。
+
+\textit{证明。}通过常值可逆变换 $y=Tz$，可令 $z$ 的极限矩阵为按模排序的对角矩阵。由引理 8.54，$\|z(n)\|_\infty=|z_r(n)|$ 在尾部成立，其中 $r$ 固定。再由引理 8.55，$z_i(n)/z_r(n)\to0$（$i\ne r$）。因此
+\[
+ \frac{z_r(n+1)}{z_r(n)}\to\lambda_r,\qquad
+ z(n)=z_r(n)(e_r+o(1)).
+\]
+第一个极限由第 $r$ 个分量的递推得到，因为扰动矩阵趋于零且 $\|z(n)\|_\infty/|z_r(n)|=1$。第二式说明换回原变量后 $y(n)=z_r(n)(Te_r+o(1))$。所以在任一固定范数下，$\|y(n+1)\|/\|y(n)\|\to|\lambda_r|$。
+
+\paragraph{定理 8.9 的证明}
+把 \eqref{e:8.2.7} 写成状态为 $y(n)=(x(n),\ldots,x(n+k-1))^{\mathsf T}$ 的系统。若解不最终恒为零，定理 8.56 给出
+\begin{equation*}\tag{8.8.10}\label{e:8.8.10}
+ \lim_{n\to\infty}\frac{\|y(n+1)\|}{\|y(n)\|}=|\lambda_r|.
+\end{equation*}
+为了得到标量比值的符号或相位，保留上面证明中的主分量表示。取 $T$ 的第 $r$ 列为伴随矩阵的特征向量
+\[
+ (1,\lambda_r,\ldots,\lambda_r^{k-1})^{\mathsf T}.
+\]
+因为其首分量为 1，有 $x(n)=z_r(n)[1+o(1)]$，故 $x(n+1)/x(n)\to\lambda_r$。\textit{译注。}单独知道范数之比或绝对值之比收敛，不能推出带符号的比值收敛。
+
+\subsection*{专题研究 8.8}
+
+\begin{enumerate}[label=\arabic*.]
+ \item 确定标量方程和庞加莱型系统中 WP、P、SP、EP 四个概念之间的关系。
+ \item 求 EP 与 SP 成立的充分条件。
+ \item 将佩龙第一定理推广到系统。
+\end{enumerate}
+% ===== END chapters/08-poincare-extensions.tex =====

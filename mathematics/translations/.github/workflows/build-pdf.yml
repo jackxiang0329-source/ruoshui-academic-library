@@ -1,0 +1,215 @@
+name: Build changed math books
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'books/**'
+      - '!books/**/*.md'  # Pure progress/QA prose is not a TeX build input
+      - '!books/catalog.json'  # Metadata index alone never needs XeLaTeX
+      - 'scripts/**'
+      - '.github/workflows/build-pdf.yml'
+  workflow_dispatch:
+    inputs:
+      book:
+        description: "Book ID to build; all builds every general book"
+        required: false
+        default: all
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      books: ${{ steps.detect.outputs.books }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Compare all commits in fast successive pushes accurately
+      - name: Validate changed-book selector
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - id: detect
+        shell: bash
+        env:
+          BUILD_BOOK: ${{ inputs.book || 'all' }}
+        run: python3 scripts/select_changed_books.py
+
+  build:
+    needs: discover
+    if: ${{ needs.discover.outputs.books != '[]' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        book: ${{ fromJSON(needs.discover.outputs.books) }}
+    concurrency:
+      group: build-${{ matrix.book }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse to build or publish unreviewed legacy translation
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f "books/${{ matrix.book }}/.migration-pending" ]; then
+            echo "::error title=Unreviewed legacy book::${{ matrix.book }} has .migration-pending; publication is blocked"
+            exit 1
+          fi
+      - name: Mathematical Tapas mathematical regressions
+        if: ${{ matrix.book == 'mathematical-tapas-zh' }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          trap 'status=$?; echo "::error title=Mathematical Tapas QA failed::exit=${status}; command=${BASH_COMMAND}"; exit "${status}"' ERR
+          python3 -m compileall -q books/mathematical-tapas-zh/qa
+          python3 books/mathematical-tapas-zh/qa/verify_publication_hygiene.py
+          python3 books/mathematical-tapas-zh/qa/verify_volume2_batches.py
+          python3 books/mathematical-tapas-zh/qa/verify_volume1_special_archive.py --verify-only
+          python3 books/mathematical-tapas-zh/qa/verify_volume1_special_archive.py verify_volume1_frontmatter.py
+          python3 books/mathematical-tapas-zh/qa/verify_volume1_special_archive.py verify_volume1_early_14_26_31.py
+          python3 books/mathematical-tapas-zh/qa/verify_volume1_special_archive.py verify_volume1_060.py
+          python3 books/mathematical-tapas-zh/qa/verify_volume1_batches.py
+          python3 books/mathematical-tapas-zh/qa/verify_volume1_special_archive.py verify_volume1_317.py
+          python3 books/mathematical-tapas-zh/qa/verify_volume1_special_archive.py verify_volume1_318_319.py
+          python3 books/mathematical-tapas-zh/qa/verify_volume1_special_archive.py verify_volume1_crosschapter.py
+      - name: Proofs chapter three mathematics and source checks
+        if: ${{ matrix.book == 'proofs-long-form-zh' }}
+        run: python3 books/proofs-long-form-zh/qa/verify_chapters_archive.py verify_ch03.py
+      - name: Chapter 4 induction and formula checks
+        if: ${{ matrix.book == 'proofs-long-form-zh' }}
+        run: python3 books/proofs-long-form-zh/qa/verify_chapters_archive.py verify_ch04.py
+      - name: Chapter 5 logic and convergence checks
+        if: ${{ matrix.book == 'proofs-long-form-zh' }}
+        run: python3 books/proofs-long-form-zh/qa/verify_chapters_archive.py verify_ch05.py
+      - name: Chapter 6 contrapositive, parity and source checks
+        if: ${{ matrix.book == 'proofs-long-form-zh' }}
+        run: python3 books/proofs-long-form-zh/qa/verify_chapters_archive.py verify_ch06.py
+      - name: Verify all sourced diagrams for Icons of Mathematics
+        if: ${{ matrix.book == 'icons-of-mathematics-zh' }}
+        run: python3 books/icons-of-mathematics-zh/tools/verify_figures.py
+      - name: Chapter 7 contradiction, division, Chomp and magic-square QA
+        if: ${{ matrix.book == 'proofs-long-form-zh' }}
+        run: python3 books/proofs-long-form-zh/qa/verify_chapters_archive.py verify_ch07.py
+      - name: Chapter 8 functions and cardinality arithmetic QA
+        if: ${{ matrix.book == 'proofs-long-form-zh' }}
+        run: python3 books/proofs-long-form-zh/qa/verify_chapters_archive.py verify_ch08.py
+      - name: Chapter 9 equivalence classes, partitions and relation diagram checks
+        if: ${{ matrix.book == 'proofs-long-form-zh' }}
+        run: python3 books/proofs-long-form-zh/qa/verify_chapters_archive.py verify_ch09.py
+      - name: Full Proofs book static structure and group theory QA
+        if: ${{ matrix.book == 'proofs-long-form-zh' }}
+        shell: bash
+        run: |
+          python3 books/proofs-long-form-zh/qa/verify_chapters_archive.py verify_whole_book.py
+          python3 books/proofs-long-form-zh/qa/verify_chapters_archive.py verify_ch09_groups.py
+      - name: Mathematical Proofs source consolidation and original-answer QA
+        if: ${{ matrix.book == 'mathematical-proofs-transition-zh' }}
+        shell: bash
+        run: |
+          python3 books/mathematical-proofs-transition-zh/qa/verify_compacted_edition.py
+          python3 books/mathematical-proofs-transition-zh/qa/verify_source_integrity.py
+      - name: Slinko full source and mathematical regression suite
+        if: ${{ matrix.book == 'slinko-algebra-for-applications-zh' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gap
+          python3 books/slinko-algebra-for-applications-zh/qa/run_publication_acceptance.py \
+            --qa-only --require-gap \
+            --report books/slinko-algebra-for-applications-zh/acceptance-source-qa.json
+      - name: Archive Slinko mathematical QA report
+        if: ${{ always() && matrix.book == 'slinko-algebra-for-applications-zh' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: slinko-source-qa-report
+          path: books/slinko-algebra-for-applications-zh/acceptance-source-qa.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Mathematical Space Odyssey chapters and answers source QA
+        if: ${{ matrix.book == 'mathematical-space-odyssey-zh' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 books/mathematical-space-odyssey-zh/qa/verify_eight_rounds.py
+          python3 books/mathematical-space-odyssey-zh/qa/verify_chapters_02_06_archive.py --verify-only
+          python3 books/mathematical-space-odyssey-zh/qa/verify_chapters_02_06_archive.py
+          python3 books/mathematical-space-odyssey-zh/qa/verify_chapters_07_10_archive.py
+          python3 books/mathematical-space-odyssey-zh/qa/verify_solutions_archive.py
+          python3 books/mathematical-space-odyssey-zh/qa/verify_ch01_figures_archive.py --verify-only
+          python3 books/mathematical-space-odyssey-zh/qa/verify_ch01_figures_archive.py
+          python3 books/mathematical-space-odyssey-zh/qa/verify_solutions_figures_early_archive.py --verify-only
+          python3 books/mathematical-space-odyssey-zh/qa/verify_solutions_figures_early_archive.py
+          python3 books/mathematical-space-odyssey-zh/qa/verify_solutions_figures_late_archive.py --verify-only
+          python3 books/mathematical-space-odyssey-zh/qa/verify_solutions_figures_late_archive.py
+      - name: XeLaTeX (ElegantBook, A4)
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: books/${{ matrix.book }}
+          latexmk_use_xelatex: true
+          extra_system_packages: ${{ (matrix.book == 'math-made-visual-cn' || matrix.book == 'mathematical-tapas-zh' || matrix.book == 'cornucopia-quadrilaterals-zh' || matrix.book == 'proofs-long-form-zh' || matrix.book == 'icons-of-mathematics-zh' || matrix.book == 'slinko-algebra-for-applications-zh') && 'fonts-noto-cjk fonts-liberation fonts-dejavu-core' || '' }}
+          pre_compile: |
+            if [ "${{ matrix.book }}" = "math-made-visual-cn" ]; then
+              bash restore_figures.sh
+            fi
+          os: debian
+      - name: Slinko complete compiled PDF publication preflight
+        if: ${{ matrix.book == 'slinko-algebra-for-applications-zh' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v pdfinfo >/dev/null || ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
+          python3 books/slinko-algebra-for-applications-zh/qa/verify_compiled_pdf.py \
+            books/slinko-algebra-for-applications-zh/main.pdf
+      - name: Strict final PDF preflight (math-made-visual-cn)
+        if: ${{ matrix.book == 'math-made-visual-cn' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v pdfinfo >/dev/null || ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
+          python3 books/math-made-visual-cn/validate_final_pdf.py books/math-made-visual-cn/main.pdf
+      - name: Select temporary artifact retention
+        id: artifact_retention
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BOOK_ID: ${{ matrix.book }}
+        shell: bash
+        run: |
+          tag="book-${BOOK_ID}-latest"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "days=3" >> "$GITHUB_OUTPUT"
+          else
+            echo "days=14" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload compiled PDF to workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf-${{ matrix.book }}
+          path: books/${{ matrix.book }}/main.pdf
+          if-no-files-found: error
+          retention-days: ${{ steps.artifact_retention.outputs.days }}
+      - name: Publish fixed-name PDF to book release
+        if: ${{ matrix.book != 'slinko-algebra-for-applications-zh' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BOOK_ID: ${{ matrix.book }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "books/${BOOK_ID}/main.pdf" "${BOOK_ID}.pdf"
+          tag="book-${BOOK_ID}-latest"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${BOOK_ID}.pdf" --clobber
+          else
+            gh release create "$tag" "${BOOK_ID}.pdf" --title "$BOOK_ID (latest)" --notes "Latest successful XeLaTeX build for $BOOK_ID"
+          fi

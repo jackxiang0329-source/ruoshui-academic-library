@@ -1,0 +1,1190 @@
+% --- 原分节：ch17-vectors-spaces.tex ---
+% 原著在线第17章第17.1—17.2节，源PDF物理466—471页。
+\chapter{线性代数中的证明}\label{chap:linear-algebra-proofs}
+在几何、微积分或物理中，我们可能已经接触过\emph{向量}。平面 $\mathbb R^2=\mathbb R\times\mathbb R$ 与三维空间 $\mathbb R^3=\mathbb R\times\mathbb R\times\mathbb R$ 中的向量，通常可以画成从原点指向指定点的有向线段。例如原书图17.1(a) 的平面向量为 $\boldsymbol u=(4,3)$，图17.1(b) 的空间向量为 $\boldsymbol v=(2,3,4)$。平面上的基本向量 $\boldsymbol i=(1,0)$、$\boldsymbol j=(0,1)$，以及三维空间中的 $\boldsymbol i=(1,0,0)$、$\boldsymbol j=(0,1,0)$、$\boldsymbol k=(0,0,1)$ 将具有特别重要的作用。
+
+\section{三维空间中向量的性质}\label{sec:ch17-three-space}
+向量可以\emph{相加}，也可以与某个集合中的元素（通常是实数）相乘，得到另一个向量。这里与向量相乘的实数称为\emph{标量}。设
+\[
+\boldsymbol u=(a_1,b_1,c_1),\qquad
+\boldsymbol v=(a_2,b_2,c_2)
+\]
+为 $\mathbb R^3$ 中的向量，定义加法
+\[
+\boldsymbol u+\boldsymbol v=(a_1+a_2,b_1+b_2,c_1+c_2)
+\]
+及实数 $\alpha$ 对向量的标量乘法
+\[
+\alpha\boldsymbol u=(\alpha a_1,\alpha b_1,\alpha c_1).
+\]
+由此每个向量都可表示为
+\begin{align*}
+\boldsymbol u&=(a_1,0,0)+(0,b_1,0)+(0,0,c_1)\\
+&=a_1(1,0,0)+b_1(0,1,0)+c_1(0,0,1)
+=a_1\boldsymbol i+b_1\boldsymbol j+c_1\boldsymbol k.
+\end{align*}
+此表达式称为 $\boldsymbol i,\boldsymbol j,\boldsymbol k$ 的一个\emph{线性组合}。
+
+上述运算满足八条简单但根本的性质：
+\begin{enumerate}
+\item 对任意 $\boldsymbol u,\boldsymbol v\in\mathbb R^3$，$\boldsymbol u+\boldsymbol v=\boldsymbol v+\boldsymbol u$；
+\item 对任意 $\boldsymbol u,\boldsymbol v,\boldsymbol w\in\mathbb R^3$，$(\boldsymbol u+\boldsymbol v)+\boldsymbol w=\boldsymbol u+(\boldsymbol v+\boldsymbol w)$；
+\item 存在零向量 $\boldsymbol z=(0,0,0)$，对所有 $\boldsymbol u$，有 $\boldsymbol u+\boldsymbol z=\boldsymbol u$；
+\item 每个向量 $\boldsymbol u$ 都有负向量 $-\boldsymbol u$，使 $\boldsymbol u+(-\boldsymbol u)=\boldsymbol z$；
+\item 对 $\alpha\in\mathbb R$，$\alpha(\boldsymbol u+\boldsymbol v)=\alpha\boldsymbol u+\alpha\boldsymbol v$；
+\item 对 $\alpha,\beta\in\mathbb R$，$(\alpha+\beta)\boldsymbol u=\alpha\boldsymbol u+\beta\boldsymbol u$；
+\item $(\alpha\beta)\boldsymbol u=\alpha(\beta\boldsymbol u)$；
+\item $1\boldsymbol u=\boldsymbol u$。
+\end{enumerate}
+这些性质可由实数加法、乘法的相应性质直接验证。例如若 $\boldsymbol u=(a_1,a_2,a_3)$、$\boldsymbol v=(b_1,b_2,b_3)$，则
+\begin{align*}
+\boldsymbol u+\boldsymbol v
+&=(a_1+b_1,a_2+b_2,a_3+b_3)\\
+&=(b_1+a_1,b_2+a_2,b_3+a_3)
+=\boldsymbol v+\boldsymbol u.
+\end{align*}
+这证明第一条。
+
+若 $\boldsymbol v=(b_1,b_2,b_3)$，可取
+\[
+-\boldsymbol v=(-b_1,-b_2,-b_3);
+\quad
+\boldsymbol v+(-\boldsymbol v)=\boldsymbol z.
+\]
+并且
+\[
+(-1)\boldsymbol v=((-1)b_1,(-1)b_2,(-1)b_3)=-\boldsymbol v.
+\]
+这证明第四条并给出一个以后还会使用的观察。
+
+再看第六条：
+\begin{align*}
+(\alpha+\beta)\boldsymbol u
+&=((\alpha+\beta)a_1,(\alpha+\beta)b_1,(\alpha+\beta)c_1)\\
+&=(\alpha a_1+\beta a_1,\alpha b_1+\beta b_1,\alpha c_1+\beta c_1)\\
+&=\alpha(a_1,b_1,c_1)+\beta(a_1,b_1,c_1)
+=\alpha\boldsymbol u+\beta\boldsymbol u.
+\end{align*}
+可见这里仍只用到了实数的基本运算法则。平面 $\mathbb R^2$ 的向量以类似方式定义加法、标量乘法，也满足这八条性质。
+
+\section{向量空间}\label{sec:ch17-vector-spaces}
+除平面与三维空间中的向量外，许多数学对象也可以相加并乘以标量，且恰好满足上述八条性质。因而把这些较抽象的对象也称为向量；对它们的研究是\emph{线性代数}的重要内容。
+
+\noindent\textbf{定义（实向量空间）}\quad 设 $V$ 为非空集合，在 $V$ 上定义向量加法与实数的标量乘法，并对所有 $\boldsymbol u,\boldsymbol v,\boldsymbol w\in V$、$\alpha,\beta\in\mathbb R$ 满足：
+\begin{enumerate}
+\item[(V1)] $\boldsymbol u+\boldsymbol v=\boldsymbol v+\boldsymbol u$（交换律）；
+\item[(V2)] $(\boldsymbol u+\boldsymbol v)+\boldsymbol w=\boldsymbol u+(\boldsymbol v+\boldsymbol w)$（结合律）；
+\item[(V3)] 存在 $\boldsymbol z\in V$，使 $\boldsymbol v+\boldsymbol z=\boldsymbol v$；
+\item[(V4)] 每个 $\boldsymbol v\in V$ 都有 $-\boldsymbol v\in V$，使 $\boldsymbol v+(-\boldsymbol v)=\boldsymbol z$；
+\item[(V5)] $\alpha(\boldsymbol u+\boldsymbol v)=\alpha\boldsymbol u+\alpha\boldsymbol v$；
+\item[(V6)] $(\alpha+\beta)\boldsymbol v=\alpha\boldsymbol v+\beta\boldsymbol v$；
+\item[(V7)] $(\alpha\beta)\boldsymbol v=\alpha(\beta\boldsymbol v)$；
+\item[(V8)] $1\boldsymbol v=\boldsymbol v$。
+\end{enumerate}
+则称 $V$ 为\emph{实数域上的向量空间}，简称\emph{实向量空间}。$V$ 中元素称为\emph{向量}，实数称为\emph{标量}。
+
+对向量 $\boldsymbol u,\boldsymbol v$ 和实数 $\alpha,\beta$，表达式
+$\alpha\boldsymbol u+\beta\boldsymbol v$ 是两个向量的\emph{线性组合}。类似地，
+\[
+\alpha_1\boldsymbol v_1+\cdots+\alpha_n\boldsymbol v_n
+\]
+称为 $\boldsymbol v_1,\ldots,\boldsymbol v_n$ 的线性组合。这里省略加法括号是合法的，因为 V2 保证任意加括号的结果一致。
+
+V3 中的 $\boldsymbol z$ 称为\emph{零向量}；V4 中的 $-\boldsymbol v$ 称为 $\boldsymbol v$ 的\emph{负向量}。V1—V4 说明 $(V,+)$ 是阿贝尔群，因此零向量、负向量均唯一。本章只以实数为标量，不过一般向量空间也可在其他域（例如复数域）上定义。
+
+三维空间 $\mathbb R^3$、平面 $\mathbb R^2$ 显然是实向量空间。更一般地，
+\[
+\mathbb R^n=\underbrace{\mathbb R\times\cdots\times\mathbb R}_{n\text{ 个因子}}
+\]
+对逐坐标加法
+\[
+(a_1,\ldots,a_n)+(b_1,\ldots,b_n)
+=(a_1+b_1,\ldots,a_n+b_n)
+\]
+和逐坐标标量乘法
+\[
+\alpha(a_1,\ldots,a_n)=(\alpha a_1,\ldots,\alpha a_n)
+\]
+是实向量空间。
+
+还有一些性质完全不同的例子。设
+\[
+F_{\mathbb R}=\{f:f:\mathbb R\longrightarrow\mathbb R\}
+\]
+为全体实值实函数。函数 $f_1(x)=\sin x$ 以及
+$f_2(x)=3x+x/(x^2+1)$ 都属于 $F_{\mathbb R}$。定义
+\[
+(f+g)(x)=f(x)+g(x),\qquad
+(\alpha f)(x)=\alpha f(x).
+\]
+例如
+\[
+(f_1+f_2)(x)=\sin x+3x+\frac{x}{x^2+1},
+\quad
+(5f_2)(x)=15x+\frac{5x}{x^2+1}.
+\]
+
+逐点验证可知 $F_{\mathbb R}$ 是向量空间。以下特别验证性质 V2—V5。对任意 $f,g,h\in F_{\mathbb R}$ 和 $x\in\mathbb R$，
+\begin{align*}
+((f+g)+h)(x)
+&=(f(x)+g(x))+h(x)\\
+&=f(x)+(g(x)+h(x))
+=(f+(g+h))(x).
+\end{align*}
+故 V2 成立。零函数 $f_0(x)=0$ 满足
+\[
+(f+f_0)(x)=f(x)+0=f(x),
+\]
+因此为零向量，V3 成立。定义 $(-f)(x)=-f(x)$，则
+\[
+(f+(-f))(x)=f(x)+(-f(x))=0=f_0(x),
+\]
+所以 V4 成立。最后，
+\begin{align*}
+(\alpha(f+g))(x)
+&=\alpha(f(x)+g(x))\\
+&=\alpha f(x)+\alpha g(x)
+=(\alpha f+\alpha g)(x),
+\end{align*}
+验证了 V5。其余性质同理由实数运算得到。
+
+再考虑\emph{多项式函数}。若存在非负整数 $n$ 和实数 $a_0,\ldots,a_n$，使
+\[
+p(x)=a_0+a_1x+\cdots+a_nx^n
+\]
+对所有实数 $x$ 成立，则称 $p$ 为实多项式函数。当 $a_n\ne0$ 时称其次数为 $n$；零多项式函数不指定次数。把全体实多项式函数记为 $\mathbb R[x]$，于是 $\mathbb R[x]\subseteq F_{\mathbb R}$。
+
+若
+\[
+f(x)=a_0+\cdots+a_nx^n,\quad
+g(x)=b_0+\cdots+b_mx^m,\quad m\ge n,
+\]
+则
+\[
+(f+g)(x)=(a_0+b_0)+\cdots+(a_n+b_n)x^n+
+b_{n+1}x^{n+1}+\cdots+b_mx^m,
+\]
+而
+\[
+(\alpha f)(x)=\alpha a_0+\alpha a_1x+\cdots+\alpha a_nx^n.
+\]
+所以 $\mathbb R[x]$ 对函数加法与标量乘法封闭。由于这两种运算与 $F_{\mathbb R}$ 中的一致，V1、V2、V5—V8 都继承成立；零函数属于 $\mathbb R[x]$，且 $-f(x)$ 仍是多项式，所以 V3、V4 也成立。故 $\mathbb R[x]$ 是实向量空间。
+
+% --- 原分节：ch17-matrices-properties.tex ---
+% 原著在线第17章17.3—17.4节，PDF物理471—476页。
+\section{矩阵}\label{sec:ch17-matrices}
+\emph{矩阵}是按照矩形排列的一组数。本章只讨论实数矩阵。若矩阵有 $m$ 行、$n$ 列，就称为一个 $m\times n$ 矩阵，具有 $mn$ 个\emph{元素}（或\emph{条目}）。例如
+\[
+B=\begin{pmatrix}1&\sqrt2&-\frac32\\0&-8&4\end{pmatrix},\qquad
+C=\begin{pmatrix}4&1&9\\0&3&2\\7&-1&1\end{pmatrix}
+\]
+分别是 $2\times3$ 与 $3\times3$ 矩阵。
+
+一般 $m\times n$ 矩阵写成
+\[
+A=\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&\ddots&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}
+\end{pmatrix}=[a_{ij}],
+\]
+其中 $a_{ij}$ 是第 $i$ 行第 $j$ 列的条目。两个矩阵相等，当且仅当它们大小相同且对应条目逐一相等。例如
+\[
+\begin{pmatrix}2&x&-3\\\frac12&4&0\end{pmatrix}
+=\begin{pmatrix}2&\frac45&-3\\y&4&0\end{pmatrix}
+\]
+意味着 $x=4/5$ 且 $y=1/2$。
+
+记全体 $m\times n$ 实矩阵的集合为 $M_{mn}[\mathbb R]$；当 $m=n$ 时称为\emph{方阵}，全体 $m\times m$ 实方阵亦写作 $M_m[\mathbb R]$。
+
+对 $A=[a_{ij}]$、$B=[b_{ij}]\in M_{mn}[\mathbb R]$ 以及实数 $\alpha$，定义
+\[
+A+B=[a_{ij}+b_{ij}],\qquad
+\alpha A=[\alpha a_{ij}].
+\]
+例如
+\[
+A=\begin{pmatrix}2&-1&-3\\0&4&0\end{pmatrix},\quad
+B=\begin{pmatrix}3&-9&2\\-2&5&0\end{pmatrix},
+\]
+则
+\[
+A+B=\begin{pmatrix}5&-10&-1\\-2&9&0\end{pmatrix},
+\quad
+(-2)A=\begin{pmatrix}-4&2&6\\0&-8&0\end{pmatrix}.
+\]
+
+\noindent\textbf{结论}\quad $M_{mn}[\mathbb R]$ 在逐条目加法与标量乘法下是实向量空间。
+
+\noindent\textbf{证明}\quad 两种运算的封闭性显然。逐条目运算继承了实数的交换律、结合律与分配律，所以 V1、V2、V5—V8 都成立。为明确说明 V3、V4，先考虑 $2\times2$ 矩阵：
+\[
+Z=\begin{pmatrix}0&0\\0&0\end{pmatrix},
+\quad
+A=\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix},
+\quad
+-A=\begin{pmatrix}-a_{11}&-a_{12}\\-a_{21}&-a_{22}\end{pmatrix}.
+\]
+则 $A+Z=A$、$A+(-A)=Z$，且 $(-1)A=-A$。再举标量分配律的一例：
+\begin{align*}
+\alpha(A+B)
+&=\begin{pmatrix}
+\alpha(a_{11}+b_{11})&\alpha(a_{12}+b_{12})\\
+\alpha(a_{21}+b_{21})&\alpha(a_{22}+b_{22})
+\end{pmatrix}\\
+&=\begin{pmatrix}\alpha a_{11}+\alpha b_{11}&\alpha a_{12}+\alpha b_{12}\\
+\alpha a_{21}+\alpha b_{21}&\alpha a_{22}+\alpha b_{22}\end{pmatrix}
+=\alpha A+\alpha B.
+\end{align*}
+任意大小的矩阵完全相同地满足这些性质，故为向量空间。
+
+在维数允许时，还可以定义\emph{矩阵乘法}，但它不是向量空间定义的要求。若 $A=[a_{ij}]$ 是 $m\times n$ 矩阵，$B=[b_{ij}]$ 是 $n\times r$ 矩阵，则 $AB=[c_{ij}]$ 是 $m\times r$ 矩阵，其中
+\begin{equation}\label{eq:ch17-matrix-product}
+c_{ij}=a_{i1}b_{1j}+\cdots+a_{in}b_{nj}
+=\sum_{k=1}^{n}a_{ik}b_{kj}.
+\end{equation}
+也就是说，$AB$ 的第 $(i,j)$ 项是 $A$ 的第 $i$ 行与 $B$ 的第 $j$ 列对应条目乘积之和，称为\emph{内积}。例如取
+\[
+A=\begin{pmatrix}1&-3&5&0\\-1&0&6&2\end{pmatrix},
+\quad
+B=\begin{pmatrix}1&-6&5\\2&0&1\\3&3&2\\-6&9&0\end{pmatrix},
+\]
+则
+\[
+AB=\begin{pmatrix}
+1-6+15&-6+15&5-3+10\\
+-1+18-12&6+18+18&-5+12
+\end{pmatrix}
+=\begin{pmatrix}10&9&12\\5&42&7\end{pmatrix}.
+\]
+因 $A$ 为 $2\times4$、$B$ 为 $4\times3$，乘积 $BA$ 没有定义。若两者是同阶方阵，则 $AB$、$BA$ 虽都存在，却一般不相等。例如
+\[
+A=\begin{pmatrix}1&2\\1&2\end{pmatrix},
+\quad B=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\]
+满足
+\[
+AB=\begin{pmatrix}2&1\\2&1\end{pmatrix}
+\ne\begin{pmatrix}1&2\\1&2\end{pmatrix}=BA.
+\]
+
+\section{向量空间的若干性质}\label{sec:ch17-vector-properties}
+向量空间的八条公理还蕴含一些共同性质。由于任何向量空间在加法下都是阿贝尔群，我们此前的若干群论结论可以使用；为便于理解，本节仍直接给出证明。
+
+\noindent\textbf{定理 17.1}\quad 每个向量空间都有唯一的零向量。
+\begin{proof}
+设 $\boldsymbol z,\boldsymbol z'$ 都是向量空间 $V$ 的零向量。由 V3 与交换律，
+\[
+\boldsymbol z=\boldsymbol z+\boldsymbol z'
+=\boldsymbol z'+\boldsymbol z=\boldsymbol z'.
+\]
+\end{proof}
+
+\noindent\textbf{定理 17.2}\quad 向量空间中每个向量都具有唯一的负向量。
+\begin{proof}
+设 $\boldsymbol v_1,\boldsymbol v_2$ 均是 $\boldsymbol v$ 的负向量，于是 $\boldsymbol v+\boldsymbol v_1=\boldsymbol z=\boldsymbol v+\boldsymbol v_2$。由交换律、结合律，
+\[
+\boldsymbol v_1
+=\boldsymbol v_1+\boldsymbol z
+=\boldsymbol v_1+(\boldsymbol v+\boldsymbol v_2)
+=(\boldsymbol v_1+\boldsymbol v)+\boldsymbol v_2
+=\boldsymbol z+\boldsymbol v_2=\boldsymbol v_2.
+\]
+\end{proof}
+
+\noindent\textbf{定理 17.3}\quad 若向量 $\boldsymbol v$ 满足 $\boldsymbol v+\boldsymbol v=\boldsymbol v$，则 $\boldsymbol v=\boldsymbol z$。
+\begin{proof}
+由负向量的性质，
+\[
+\boldsymbol z=\boldsymbol v+(-\boldsymbol v)
+=(\boldsymbol v+\boldsymbol v)+(-\boldsymbol v)
+=\boldsymbol v+(\boldsymbol v+(-\boldsymbol v))
+=\boldsymbol v+\boldsymbol z=\boldsymbol v.
+\]
+\end{proof}
+
+\noindent\textbf{推论 17.4}\quad 对任意向量 $\boldsymbol v$ 与实数 $\alpha$，
+\[
+\text{（i）}\quad 0\boldsymbol v=\boldsymbol z;\qquad
+\text{（ii）}\quad\alpha\boldsymbol z=\boldsymbol z.
+\]
+\begin{proof}
+因为
+\[
+0\boldsymbol v=(0+0)\boldsymbol v
+=0\boldsymbol v+0\boldsymbol v,
+\]
+由定理17.3得 $0\boldsymbol v=\boldsymbol z$。同理，
+\[
+\alpha\boldsymbol z
+=\alpha(\boldsymbol z+\boldsymbol z)
+=\alpha\boldsymbol z+\alpha\boldsymbol z
+\]
+迫使 $\alpha\boldsymbol z=\boldsymbol z$。
+\end{proof}
+
+\noindent\textbf{定理 17.5}\quad 如果 $\alpha\boldsymbol v=\boldsymbol z$，则 $\alpha=0$ 或 $\boldsymbol v=\boldsymbol z$。
+\begin{proof}
+若 $\alpha\ne0$，由标量乘法公理及推论17.4，
+\[
+\boldsymbol v=1\boldsymbol v
+=\frac1\alpha(\alpha\boldsymbol v)
+=\frac1\alpha\boldsymbol z=\boldsymbol z.
+\]
+\end{proof}
+
+\noindent\textbf{定理 17.6}\quad 对向量空间中任意向量 $\boldsymbol v$，
+\[
+(-1)\boldsymbol v=-\boldsymbol v.
+\]
+\begin{proof}
+\[
+\boldsymbol v+(-1)\boldsymbol v
+=1\boldsymbol v+(-1)\boldsymbol v
+=(1+(-1))\boldsymbol v=0\boldsymbol v=\boldsymbol z.
+\]
+由负向量的唯一性，$(-1)\boldsymbol v=-\boldsymbol v$。
+\end{proof}
+
+% --- 原分节：ch17-subspaces-spans.tex ---
+% 原著在线第17章17.5—17.6节，PDF物理476—481页
+\section{子空间}\label{sec:ch17-subspaces}
+前面已说明，全体实函数构成的 $F_{\mathbb R}$ 是向量空间，而多项式函数集 $\mathbb R[x]$ 作为其子集，在同样的加法和标量乘法下也成为向量空间。此时 $\mathbb R[x]$ 称为 $F_{\mathbb R}$ 的一个\emph{子空间}。
+
+\noindent\textbf{定义（子空间）}\quad 若 $V$ 是向量空间，$W\subseteq V$，且 $W$ 在 $V$ 中已有的向量加法、标量乘法下也是向量空间，则称 $W$ 为 $V$ 的一个子空间。
+
+要使非空子集 $W$ 是子空间，首先必须对加法封闭，即
+$\boldsymbol u,\boldsymbol v\in W\Rightarrow\boldsymbol u+\boldsymbol v\in W$，
+并对标量乘法封闭，即
+$\boldsymbol u\in W,\alpha\in\mathbb R\Rightarrow\alpha\boldsymbol u\in W$。
+这些条件不仅必要，而且充分。
+
+\noindent\textbf{定理 17.7（子空间判别法）}\quad 向量空间 $V$ 的非空子集 $W$ 是子空间，当且仅当 $W$ 对向量加法与标量乘法均封闭。
+\begin{proof}
+必要性直接来自子空间定义。反过来，假设 $W\ne\varnothing$ 且满足两种封闭性。公理 V1、V2、V5—V8 从 $V$ 继承到 $W$，只需验证 V3、V4。
+
+由于 $W$ 非空，取 $\boldsymbol v\in W$。由标量乘法封闭及推论17.4，
+\[
+\boldsymbol z=0\boldsymbol v\in W,
+\]
+所以零向量属于 $W$，V3 成立。任取 $\boldsymbol w\in W$，由标量乘法封闭及定理17.6，
+\[
+-\boldsymbol w=(-1)\boldsymbol w\in W,
+\]
+故 V4 也成立。综上 $W$ 是向量空间，亦即 $V$ 的子空间。
+\end{proof}
+
+这证明了子空间 $W$ 的零向量一定就是 $V$ 的零向量，且 $W$ 中任意向量的负向量也在 $W$。任何非零向量空间 $V$ 至少有两个子空间：$\{\boldsymbol z\}$ 和 $V$ 本身。
+
+\noindent\textbf{结论 17.8}\quad 集合
+\[
+W=\{(a,b,2a-b):a,b\in\mathbb R\}
+\]
+是 $\mathbb R^3$ 的子空间。
+\begin{proof}
+取 $a=b=0$，得零向量属于 $W$，所以 $W$ 非空。任取
+$\boldsymbol u=(a,b,2a-b)$、$\boldsymbol v=(c,d,2c-d)\in W$ 以及 $\alpha\in\mathbb R$，则
+\[
+\boldsymbol u+\boldsymbol v=(a+c,b+d,2(a+c)-(b+d))\in W,
+\]
+\[
+\alpha\boldsymbol u=(\alpha a,\alpha b,2(\alpha a)-\alpha b)\in W.
+\]
+由判别法，$W$ 是子空间。
+\end{proof}
+
+\noindent\textbf{例 17.9}\quad 集合
+\[
+W=\{(a,b,a^2+b):a,b\in\mathbb R\}
+\]
+是否为 $\mathbb R^3$ 的子空间？
+\noindent\textbf{解}\quad 向量 $(1,1,2)\in W$，但其两倍为 $(2,2,4)$，而 $4\ne2^2+2$，所以 $(2,2,4)\notin W$。该集合对标量乘法不封闭，因而不是子空间。实际上它对加法也不封闭。\hfill$\diamond$
+
+多项式函数集 $\mathbb R[x]$ 是 $F_{\mathbb R}$ 的子空间；连续函数的集合
+\[
+C_{\mathbb R}=\{f\in F_{\mathbb R}:f\text{ 连续}\}
+\]
+也是子空间，并且 $\mathbb R[x]$ 是 $C_{\mathbb R}$ 的子空间。
+
+\noindent\textbf{结论 17.10}\quad 函数集合
+\[
+F_0=\{f\in F_{\mathbb R}:f(1)=0\}
+\]
+是 $F_{\mathbb R}$ 的子空间。
+\begin{proof}
+零函数属于 $F_0$，所以非空。任取 $f,g\in F_0$ 及 $\alpha\in\mathbb R$，有
+\[
+(f+g)(1)=f(1)+g(1)=0,\qquad(\alpha f)(1)=\alpha f(1)=0.
+\]
+因此 $f+g,\alpha f\in F_0$，由子空间判别法得证。
+\end{proof}
+
+\noindent\textbf{例 17.11}\quad 集合
+\[
+F_1=\{f\in F_{\mathbb R}:f(0)=1\}
+\]
+是子空间吗？
+\noindent\textbf{解}\quad 取 $g(x)=x+1$、$h(x)=x^2+1$，二者都属于 $F_1$，但
+\[
+(g+h)(x)=x^2+x+2,\qquad(g+h)(0)=2\ne1.
+\]
+故不对加法封闭，不是子空间。\hfill$\diamond$
+
+\noindent\textbf{结论 17.12}\quad 集合
+\[
+W=\left\{\begin{pmatrix}a&0\\b&c\end{pmatrix}:a,b,c\in\mathbb R\right\}
+\]
+是 $M_2[\mathbb R]$ 的子空间。
+\begin{proof}
+零矩阵属于 $W$。设
+\[
+A=\begin{pmatrix}a&0\\b&c\end{pmatrix},\quad
+B=\begin{pmatrix}d&0\\e&f\end{pmatrix}\in W,\quad\alpha\in\mathbb R.
+\]
+则
+\[
+A+B=\begin{pmatrix}a+d&0\\b+e&c+f\end{pmatrix},\qquad
+\alpha A=\begin{pmatrix}\alpha a&0\\\alpha b&\alpha c\end{pmatrix}.
+\]
+二者都在 $W$，故由判别法 $W$ 为子空间。
+\end{proof}
+
+\section{向量的张成空间}\label{sec:ch17-spans}
+在结论17.12中，每个矩阵
+\[
+A=\begin{pmatrix}a&0\\b&c\end{pmatrix}
+=a\begin{pmatrix}1&0\\0&0\end{pmatrix}
++b\begin{pmatrix}0&0\\1&0\end{pmatrix}
++c\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\]
+因此 $W$ 恰好是这三个特定矩阵的所有线性组合构成的集合。这反映了一个普遍定理。
+
+\noindent\textbf{定理 17.13}\quad 设向量空间 $V$ 含向量 $\boldsymbol v_1,\ldots,\boldsymbol v_n$。它们所有线性组合组成的集合
+\[
+W=\left\{\sum_{i=1}^n\alpha_i\boldsymbol v_i:\alpha_i\in\mathbb R\right\}
+\]
+是 $V$ 的子空间。
+\begin{proof}
+取所有系数为 $0$ 得零向量，所以 $W$ 非空。任取
+\[
+\boldsymbol u=\sum_{i=1}^n\alpha_i\boldsymbol v_i,\quad
+\boldsymbol w=\sum_{i=1}^n\beta_i\boldsymbol v_i\in W
+\]
+和实数 $t$，则
+\[
+\boldsymbol u+\boldsymbol w=\sum_{i=1}^n(\alpha_i+\beta_i)\boldsymbol v_i,\quad
+t\boldsymbol u=\sum_{i=1}^n(t\alpha_i)\boldsymbol v_i.
+\]
+二者仍是同一组向量的线性组合，故属于 $W$。由子空间判别法，结论成立。
+\end{proof}
+
+这个子空间称为 $\boldsymbol v_1,\ldots,\boldsymbol v_n$ 的\emph{张成空间}，也称由这些向量\emph{张成}的子空间，记作
+\[
+\langle\boldsymbol v_1,\ldots,\boldsymbol v_n\rangle.
+\]
+例如结论17.12中的 $W$ 就由上述三个矩阵张成。又因为
+\[
+(a,b,2a-b)=a(1,0,2)+b(0,1,-1),
+\]
+结论17.8的子空间满足
+\[
+W=\langle(1,0,2),(0,1,-1)\rangle.
+\]
+
+\noindent\textbf{结论 17.14}\quad 在 $\mathbb R[x]$ 中，令
+\[
+f_1(x)=1,\quad f_2(x)=1+x^2,\quad f_3(x)=1+x^2+x^4,\quad
+g_2(x)=x^2,\quad g_3(x)=x^4.
+\]
+则
+\[
+\langle f_1,f_2,f_3\rangle=\langle f_1,g_2,g_3\rangle.
+\]
+\begin{proof}
+记左右张成空间为 $W,W'$。若 $f\in W$，可写 $f=af_1+bf_2+cf_3$，则
+\[
+f(x)=(a+b+c)+(b+c)x^2+cx^4,
+\]
+所以 $f\in W'$，得 $W\subseteq W'$。
+
+反过来若 $g\in W'$，可写
+$g(x)=a+bx^2+cx^4$，而
+\[
+g=(a-b)f_1+(b-c)f_2+cf_3,
+\]
+故 $g\in W$，得 $W'\subseteq W$。两者相等。
+\end{proof}
+
+\noindent\textbf{定理 17.15}\quad 若
+\[
+W=\langle\boldsymbol v_1,\ldots,\boldsymbol v_n\rangle
+\]
+且 $W'$ 是 $V$ 中包含全部 $\boldsymbol v_i$ 的子空间，则 $W$ 是 $W'$ 的子空间。
+\begin{proof}
+只需证明 $W\subseteq W'$。任取 $\boldsymbol w\in W$，写成
+$\boldsymbol w=\sum_i\alpha_i\boldsymbol v_i$。由于 $\boldsymbol v_i\in W'$，且 $W'$ 对加法与标量乘法封闭，便有 $\boldsymbol w\in W'$。
+\end{proof}
+
+即张成空间是包含给定向量的\emph{最小子空间}。
+
+\noindent\textbf{推论 17.16}\quad 若 $V=\langle\boldsymbol v_1,\ldots,\boldsymbol v_n\rangle$，而 $W$ 是包含全部 $\boldsymbol v_i$ 的子空间，则 $W=V$。
+\begin{proof}
+由 $W$ 为子空间，$W\subseteq V$；由定理17.15，$V\subseteq W$，故两者相等。
+\end{proof}
+
+\noindent\textbf{结论 17.17}\quad 三维空间中：
+（i）对 $\boldsymbol i=(1,0,0)$、$\boldsymbol j=(0,1,0)$、$\boldsymbol k=(0,0,1)$，
+\[
+\mathbb R^3=\langle\boldsymbol i,\boldsymbol j,\boldsymbol k\rangle.
+\]
+（ii）对 $\boldsymbol w_1=(1,1,0)$、$\boldsymbol w_2=(0,1,1)$、$\boldsymbol w_3=(1,1,1)$，
+\[
+\mathbb R^3=\langle\boldsymbol w_1,\boldsymbol w_2,\boldsymbol w_3\rangle.
+\]
+（iii）对 $\boldsymbol u_1=(1,1,1)$、$\boldsymbol u_2=(1,1,0)$、$\boldsymbol u_3=(0,0,1)$，
+\[
+\langle\boldsymbol u_1,\boldsymbol u_2,\boldsymbol u_3\rangle
+=\langle\boldsymbol u_1,\boldsymbol u_2\rangle.
+\]
+\begin{proof}
+（i）任意 $(a,b,c)\in\mathbb R^3$ 都等于 $a\boldsymbol i+b\boldsymbol j+c\boldsymbol k$。
+
+（ii）利用
+\[
+\boldsymbol i=-\boldsymbol w_2+\boldsymbol w_3,\quad
+\boldsymbol j=\boldsymbol w_1+\boldsymbol w_2-\boldsymbol w_3,\quad
+\boldsymbol k=-\boldsymbol w_1+\boldsymbol w_3.
+\]
+因此三个标准向量都在 $\langle\boldsymbol w_1,\boldsymbol w_2,\boldsymbol w_3\rangle$ 中；由推论17.16与（i），该张成空间为 $\mathbb R^3$。
+
+（iii）显然 $\langle\boldsymbol u_1,\boldsymbol u_2\rangle$ 包含于加上 $\boldsymbol u_3$ 后的张成空间。但 $\boldsymbol u_3=\boldsymbol u_1-\boldsymbol u_2$ 已属于前一空间，故由定理17.15两个空间相等。
+\end{proof}
+
+% --- 原分节：ch17-independence.tex ---
+% 原著在线第17章17.7节，PDF物理482—485页
+\section{线性相关与线性无关}\label{sec:ch17-linear-independence}
+设 $\boldsymbol u_1=(1,1,0)$、$\boldsymbol u_2=(0,1,1)$。向量
+\[
+\boldsymbol u_3=(-1,1,2)=-\boldsymbol u_1+2\boldsymbol u_2
+\]
+是前两者的线性组合。这一关系也可改写成
+\[
+-\boldsymbol u_1+2\boldsymbol u_2-\boldsymbol u_3=\boldsymbol z.
+\]
+因此三个向量以线性的方式互相依赖。这引出了线性代数中的基本概念。
+
+\noindent\textbf{定义（线性相关与线性无关）}\quad 设
+$S=\{\boldsymbol v_1,\ldots,\boldsymbol v_m\}$ 是向量空间 $V$ 的非空有限向量集。若存在\emph{不全为零}的实数 $c_1,\ldots,c_m$，使
+\[
+c_1\boldsymbol v_1+\cdots+c_m\boldsymbol v_m=\boldsymbol z,
+\]
+则称 $S$（或这些向量）\emph{线性相关}；否则称其\emph{线性无关}。因此线性无关等价于：上式只在 $c_1=\cdots=c_m=0$ 时成立。
+
+\noindent\textbf{例 17.18}\quad 判断
+\[
+S=\{(1,1,1),(1,1,0),(0,1,1)\}
+\]
+在 $\mathbb R^3$ 中是否线性无关。
+
+\noindent\textbf{解}\quad 设
+\[
+a(1,1,1)+b(1,1,0)+c(0,1,1)=(0,0,0).
+\]
+比较坐标：
+\[
+a+b=0,\qquad a+b+c=0,\qquad a+c=0.
+\]
+第二式减第一式得 $c=0$；代入第三式得 $a=0$；再代入第一式得 $b=0$。因此只能取零系数，故 $S$ 线性无关。\hfill$\diamond$
+
+\noindent\textbf{例 17.19}\quad 判断矩阵集合
+\[
+S=\left\{
+\begin{pmatrix}2&1\\1&0\end{pmatrix},
+\begin{pmatrix}0&1\\1&2\end{pmatrix},
+\begin{pmatrix}1&1\\1&1\end{pmatrix}
+\right\}
+\]
+在 $M_2[\mathbb R]$ 中是否线性无关。
+
+\noindent\textbf{解}\quad 若三个系数分别为 $a,b,c$，则线性组合为零矩阵给出
+\[
+2a+c=0,\qquad a+b+c=0,\qquad 2b+c=0.
+\]
+由第一、三式得 $a=b=-c/2$，代入第二式恒成立。特别地可取 $c=-2$、$a=b=1$，得到一个非平凡线性关系：
+\[
+\begin{pmatrix}2&1\\1&0\end{pmatrix}
++\begin{pmatrix}0&1\\1&2\end{pmatrix}
+-2\begin{pmatrix}1&1\\1&1\end{pmatrix}
+=\begin{pmatrix}0&0\\0&0\end{pmatrix}.
+\]
+因此 $S$ 线性相关。\hfill$\diamond$
+
+\noindent\textbf{定理 17.20}\quad 对任意非负整数 $n$，在 $\mathbb R[x]$ 中，多项式集
+\[
+S_n=\{1,x,x^2,\ldots,x^n\}
+\]
+线性无关。
+\begin{proof}
+对 $n$ 归纳。$n=0$ 时，若 $c\cdot1=0$（零函数），则 $c=0$，故 $\{1\}$ 线性无关。
+
+假设 $S_k$ 线性无关。若某些实数 $c_0,\ldots,c_{k+1}$ 满足
+\begin{equation}\label{eq:ch17-independence-polynomial}
+c_0+c_1x+\cdots+c_{k+1}x^{k+1}=0\qquad(x\in\mathbb R),
+\end{equation}
+取 $x=0$，得 $c_0=0$。对等式两侧关于 $x$ 求导，得
+\[
+c_1+2c_2x+\cdots+(k+1)c_{k+1}x^k=0
+\quad(x\in\mathbb R).
+\]
+由于 $S_k$ 线性无关，故
+\[
+c_1=2c_2=\cdots=(k+1)c_{k+1}=0.
+\]
+从而 $c_1=\cdots=c_{k+1}=0$。连同 $c_0=0$，说明 $S_{k+1}$ 线性无关。数学归纳法证明完毕。
+\end{proof}
+
+\noindent\textbf{证明分析}\quad 定理17.20的基础步骤是说明常值函数 $1$ 不是零函数。如果 $c\cdot1$ 等于零多项式，则对每个实数 $x$ 都有 $c\cdot1=0$，因而 $c=0$。归纳步骤用求导把最高次数从 $k+1$ 降到 $k$，正好使用归纳假设。\hfill$\diamond$
+
+\noindent\textbf{结论 17.21}\quad 若向量 $\boldsymbol v_1,\boldsymbol v_2,\boldsymbol v_3$ 线性无关，则
+\[
+\boldsymbol v_1,\quad
+\boldsymbol v_1+\boldsymbol v_2,\quad
+\boldsymbol v_1+\boldsymbol v_2+\boldsymbol v_3
+\]
+也线性无关。
+\begin{proof}
+设
+\[
+a\boldsymbol v_1+
+b(\boldsymbol v_1+\boldsymbol v_2)+
+c(\boldsymbol v_1+\boldsymbol v_2+\boldsymbol v_3)=\boldsymbol z.
+\]
+整理得
+\[
+(a+b+c)\boldsymbol v_1+(b+c)\boldsymbol v_2+c\boldsymbol v_3=\boldsymbol z.
+\]
+原向量线性无关意味着 $a+b+c=b+c=c=0$，从而 $a=b=c=0$。故新向量也线性无关。
+\end{proof}
+
+\noindent\textbf{定理 17.22}\quad 设 $S$ 是向量空间 $V$ 的非空有限向量集。如果 $S$ 线性无关，则 $S$ 的每个非空子集 $S'$ 也线性无关。
+\begin{proof}
+重编号后设
+\[
+S'=\{\boldsymbol v_1,\ldots,\boldsymbol v_m\}
+\subseteq S=\{\boldsymbol v_1,\ldots,\boldsymbol v_n\},
+\quad 1\le m\le n.
+\]
+若
+$\sum_{i=1}^{m}c_i\boldsymbol v_i=\boldsymbol z$，
+则也有
+\[
+c_1\boldsymbol v_1+\cdots+c_m\boldsymbol v_m+
+0\boldsymbol v_{m+1}+\cdots+0\boldsymbol v_n=\boldsymbol z.
+\]
+因 $S$ 线性无关，所有系数都为零，特别是 $c_1=\cdots=c_m=0$。所以 $S'$ 线性无关。
+\end{proof}
+
+定理17.22的\emph{逆否命题}也值得注意：若某个非空子集 $S'$ 线性相关，则包含它的向量集 $S$ 也线性相关。对于无限向量集 $S$，定义它\emph{线性无关}为：其每个非空有限子集都线性无关。等价地，如果某个非空有限子集线性相关，那么无限向量集线性相关。
+
+\noindent\textbf{结论 17.23}\quad 无限多项式集合
+\[
+T=\{1,x,x^2,\ldots\}
+\]
+在 $\mathbb R[x]$ 中线性无关。
+\begin{proof}
+取任意非空有限子集 $S\subset T$，设其中出现的最高幂为 $x^m$。则 $S\subseteq S_m=\{1,x,\ldots,x^m\}$。由定理17.20，$S_m$ 线性无关；再由定理17.22，$S$ 线性无关。故 $T$ 的每个非空有限子集都线性无关，因此 $T$ 线性无关。
+\end{proof}
+
+% --- 原分节：ch17-linear-transformations.tex ---
+% 原著在线第17章17.8—17.9节，源PDF物理485—492页。
+\section{线性变换}\label{sec:ch17-linear-transformations}
+前面研究向量空间、子空间、张成空间和线性相关性时，始终围绕向量的线性组合。对于两个向量空间 $V,V'$，如果存在函数 $T:V\to V'$，使
+\[
+T(\alpha\boldsymbol u+\beta\boldsymbol v)
+=\alpha T(\boldsymbol u)+\beta T(\boldsymbol v)
+\]
+对任意向量与实数系数都成立，那么 $T$ 就\emph{保持线性组合}。如果它保持线性组合，就必然同时保持加法和标量乘法；反过来，同时保持这两种运算也保证保持线性组合。
+
+\noindent\textbf{定义（线性变换）}\quad 设 $V,V'$ 都是实向量空间。函数 $T:V\to V'$ 称为一个\emph{线性变换}，如果对任意 $\boldsymbol u,\boldsymbol v\in V$ 和 $\alpha\in\mathbb R$：
+\[
+\text{（L1）}\quad T(\boldsymbol u+\boldsymbol v)=T(\boldsymbol u)+T(\boldsymbol v);
+\qquad
+\text{（L2）}\quad T(\alpha\boldsymbol v)=\alpha T(\boldsymbol v).
+\]
+请注意，左边 $T(\boldsymbol u+\boldsymbol v)$ 中的加法发生在 $V$，右边两个像之间的加法发生在 $V'$；标量乘法亦分别发生在对应向量空间中。由 L1、L2，
+\[
+T(\alpha\boldsymbol u+\beta\boldsymbol v)
+=\alpha T(\boldsymbol u)+\beta T(\boldsymbol v).
+\]
+
+\noindent\textbf{结论 17.24}\quad 函数
+\[
+T:\mathbb R^3\to\mathbb R^2,\qquad
+T(a,b,c)=(2a+c,3c-b)
+\]
+是线性变换。
+\begin{proof}
+例如 $T(1,2,3)=(5,7)$、$T(1,-6,-2)=(0,0)$。现验证定义。设
+$\boldsymbol u=(a,b,c)$、$\boldsymbol v=(d,e,f)$，则
+\begin{align*}
+T(\boldsymbol u+\boldsymbol v)
+&=(2(a+d)+(c+f),3(c+f)-(b+e))\\
+&=(2a+c,3c-b)+(2d+f,3f-e)
+=T(\boldsymbol u)+T(\boldsymbol v).
+\end{align*}
+对实数 $\alpha$，
+\[
+T(\alpha\boldsymbol u)
+=(2\alpha a+\alpha c,3\alpha c-\alpha b)
+=\alpha(2a+c,3c-b)=\alpha T(\boldsymbol u).
+\]
+所以 $T$ 是线性变换。
+\end{proof}
+
+把向量写成列矩阵，则上例可表示为
+\[
+\begin{pmatrix}2a+c\\3c-b\end{pmatrix}
+=\begin{pmatrix}2&0&1\\0&-1&3\end{pmatrix}
+\begin{pmatrix}a\\b\\c\end{pmatrix}.
+\]
+若 $A$ 是任意 $m\times n$ 实矩阵，$T:\mathbb R^n\to\mathbb R^m$ 定义为 $T(\boldsymbol u)=A\boldsymbol u$，则矩阵乘法与标量乘法的分配律保证 $T$ 为线性变换。例如
+\[
+A=\begin{pmatrix}1&-2\\3&-1\\2&5\end{pmatrix}
+\]
+定义的 $T(a,b)=(a-2b,3a-b,2a+5b)$ 满足
+\[
+T(\boldsymbol u+\boldsymbol v)=T(\boldsymbol u)+T(\boldsymbol v),
+\qquad T(\alpha\boldsymbol u)=\alpha T(\boldsymbol u).
+\]
+
+\noindent\textbf{结论 17.25}\quad 多项式函数的\emph{求导算子}
+\[
+D:\mathbb R[x]\to\mathbb R[x],\qquad
+D(c_0+c_1x+\cdots+c_nx^n)=c_1+2c_2x+\cdots+nc_nx^{n-1}
+\]
+是线性变换。
+
+\noindent\textbf{译校注（零次多项式）}\quad
+原书显示的求导公式默认 $n\ge1$。
+若 $n=0$，多项式为常数 $c_0$，应另取
+$D(c_0)=0$；特别地，零多项式的导数也是零多项式。
+以下按相同约定理解系数为空时的求和。
+\begin{proof}
+取
+$f(x)=a_0+a_1x+\cdots+a_rx^r$、
+$g(x)=b_0+b_1x+\cdots+b_sx^s$，不妨设 $r\le s$。逐项求导与实系数相加的性质给出
+\[
+D(f+g)(x)=f'(x)+g'(x)=D(f)(x)+D(g)(x).
+\]
+此外对 $\alpha\in\mathbb R$，
+\[
+D(\alpha f)(x)
+=\alpha a_1+2\alpha a_2x+\cdots+r\alpha a_rx^{r-1}
+=\alpha D(f)(x).
+\]
+所以它保持加法与标量乘法，为线性变换。
+\end{proof}
+
+\noindent\textbf{结论 17.26}\quad 设 $V$ 为实向量空间，$c\in\mathbb R$。则
+\[
+T:V\to V,\qquad T(\boldsymbol v)=c\boldsymbol v
+\]
+是线性变换。
+\begin{proof}
+对任意 $\boldsymbol u,\boldsymbol w\in V$，
+\[
+T(\boldsymbol u+\boldsymbol w)
+=c(\boldsymbol u+\boldsymbol w)
+=c\boldsymbol u+c\boldsymbol w
+=T(\boldsymbol u)+T(\boldsymbol w).
+\]
+对任意 $\alpha\in\mathbb R$，
+\[
+T(\alpha\boldsymbol u)
+=c(\alpha\boldsymbol u)
+=(c\alpha)\boldsymbol u
+=\alpha(c\boldsymbol u)=\alpha T(\boldsymbol u).
+\]
+\end{proof}
+
+$c=1$ 时它是恒等变换，$c=0$ 时它是零变换，两者均线性。
+
+\noindent\textbf{例 17.27}\quad 令 $r\in\mathbb R$、$r\ne0$。在 $F_{\mathbb R}$ 上定义
+$T(f)=f+r$，其中 $(f+r)(x)=f(x)+r$。它是线性变换吗？
+\noindent\textbf{解}\quad 对任意 $f,g$，
+\[
+T(f+g)=(f+g)+r,\qquad
+T(f)+T(g)=(f+g)+2r.
+\]
+因 $r\ne0$，两者不同，所以 $T$ 不是线性变换。\hfill$\diamond$
+
+\noindent\textbf{例 17.28}\quad 对矩阵
+$A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，定义
+\[
+T(A)=\begin{pmatrix}ad&0\\0&bc\end{pmatrix}.
+\]
+判断 $T:M_2[\mathbb R]\to M_2[\mathbb R]$ 是否线性。
+\noindent\textbf{解}\quad 取全一矩阵
+$J=\begin{pmatrix}1&1\\1&1\end{pmatrix}$，
+则
+\[
+T(2J)=\begin{pmatrix}4&0\\0&4\end{pmatrix},
+\qquad
+2T(J)=\begin{pmatrix}2&0\\0&2\end{pmatrix}.
+\]
+两者不等，故 $T$ 不保持标量乘法，不是线性变换。\hfill$\diamond$
+
+\noindent\textbf{例 17.29}\quad 定义
+\[
+T\begin{pmatrix}a&b\\c&d\end{pmatrix}
+=\begin{pmatrix}a&a\\c&c\end{pmatrix}.
+\]
+证明 $T:M_2[\mathbb R]\to M_2[\mathbb R]$ 线性。
+
+\noindent\textbf{解}\quad 若
+$A=\begin{pmatrix}a_1&b_1\\c_1&d_1\end{pmatrix}$、
+$B=\begin{pmatrix}a_2&b_2\\c_2&d_2\end{pmatrix}$，则
+\[
+T(A+B)=\begin{pmatrix}a_1+a_2&a_1+a_2\\c_1+c_2&c_1+c_2\end{pmatrix}
+=T(A)+T(B).
+\]
+同样有
+\[
+T(\alpha A)
+=\begin{pmatrix}\alpha a_1&\alpha a_1\\\alpha c_1&\alpha c_1\end{pmatrix}
+=\alpha T(A),
+\]
+故 $T$ 为线性变换。\hfill$\diamond$
+
+\section{线性变换的性质}\label{sec:ch17-linear-map-properties}
+一个重要事实是：只要复合有定义，两个线性变换的复合仍是线性变换。
+
+\noindent\textbf{定理 17.30}\quad 设 $V,V',V''$ 为向量空间，$T_1:V\to V'$、$T_2:V'\to V''$ 均为线性变换，则
+\[
+T_2\circ T_1:V\to V''
+\]
+也为线性变换。
+\begin{proof}
+任取 $\boldsymbol u,\boldsymbol v\in V$ 和实数 $\alpha$，则
+\begin{align*}
+(T_2\circ T_1)(\boldsymbol u+\boldsymbol v)
+&=T_2(T_1(\boldsymbol u+\boldsymbol v))\\
+&=T_2(T_1(\boldsymbol u)+T_1(\boldsymbol v))\\
+&=T_2(T_1(\boldsymbol u))+T_2(T_1(\boldsymbol v))\\
+&=(T_2\circ T_1)(\boldsymbol u)+(T_2\circ T_1)(\boldsymbol v).
+\end{align*}
+又
+\[
+(T_2\circ T_1)(\alpha\boldsymbol v)
+=T_2(\alpha T_1(\boldsymbol v))
+=\alpha T_2(T_1(\boldsymbol v))
+=\alpha(T_2\circ T_1)(\boldsymbol v).
+\]
+所以复合保持加法与标量乘法。
+\end{proof}
+
+例如定义 $T_1:\mathbb R^3\to\mathbb R^2$、
+$T_2:\mathbb R^2\to\mathbb R^3$：
+\[
+T_1(a,b,c)=(a+2b-c,3b+2c),\qquad
+T_2(a,b)=(b,2a,a+b).
+\]
+则
+\[
+(T_2\circ T_1)(a,b,c)
+=(3b+2c,2a+4b-2c,a+5b+c).
+\]
+若
+\[
+A_1=\begin{pmatrix}1&2&-1\\0&3&2\end{pmatrix},\qquad
+A_2=\begin{pmatrix}0&1\\2&0\\1&1\end{pmatrix},
+\]
+两变换分别为 $\boldsymbol v\mapsto A_1\boldsymbol v$ 与 $\boldsymbol u\mapsto A_2\boldsymbol u$。复合变换的矩阵正是 $A_2A_1$，也就解释了为何矩阵乘法采用行与列的内积定义。
+
+\noindent\textbf{定理 17.31}\quad 设 $V,V'$ 的零向量分别为 $\boldsymbol z,\boldsymbol z'$。若 $T:V\to V'$ 为线性变换，则：
+（i）$T(\boldsymbol z)=\boldsymbol z'$；
+（ii）对所有 $\boldsymbol v\in V$，$T(-\boldsymbol v)=-T(\boldsymbol v)$。
+\begin{proof}
+由推论17.4及标量乘法保持性，
+\[
+T(\boldsymbol z)=T(0\boldsymbol z)=0T(\boldsymbol z)=\boldsymbol z'.
+\]
+再由加法保持性，
+\[
+T(\boldsymbol v)+T(-\boldsymbol v)
+=T(\boldsymbol v+(-\boldsymbol v))=T(\boldsymbol z)=\boldsymbol z'.
+\]
+因负向量唯一，$T(-\boldsymbol v)=-T(\boldsymbol v)$。
+\end{proof}
+
+若 $W\subseteq V$，定义 $W$ 在 $T$ 下的\emph{像}为
+\[
+T(W)=\{T(\boldsymbol w):\boldsymbol w\in W\}\subseteq V'.
+\]
+特别地，$T(V)$ 是 $T$ 的值域。
+
+\noindent\textbf{定理 17.32}\quad 若 $T:V\to V'$ 为线性变换，而 $W$ 是 $V$ 的子空间，则 $T(W)$ 是 $V'$ 的子空间。
+\begin{proof}
+因 $\boldsymbol z\in W$ 且 $T(\boldsymbol z)=\boldsymbol z'$，故 $\boldsymbol z'\in T(W)$，像非空。任取 $\boldsymbol x,\boldsymbol y\in T(W)$，存在 $\boldsymbol u,\boldsymbol v\in W$，使 $T(\boldsymbol u)=\boldsymbol x$、$T(\boldsymbol v)=\boldsymbol y$。于是
+\[
+\boldsymbol x+\boldsymbol y
+=T(\boldsymbol u)+T(\boldsymbol v)
+=T(\boldsymbol u+\boldsymbol v)\in T(W),
+\]
+因为 $\boldsymbol u+\boldsymbol v\in W$。对实数 $\alpha$，
+\[
+\alpha\boldsymbol x=\alpha T(\boldsymbol u)
+=T(\alpha\boldsymbol u)\in T(W).
+\]
+所以 $T(W)$ 对两种运算封闭，由子空间判别法得证。
+\end{proof}
+
+对结论17.24中的 $T(a,b,c)=(2a+c,3c-b)$，考虑
+\[
+W=\{(a,b,0):a,b\in\mathbb R\}.
+\]
+显然 $W$ 是 $\mathbb R^3$ 的子空间，且
+\[
+T(W)=\{(2a,-b):a,b\in\mathbb R\}=\mathbb R^2.
+\]
+最后一个等式可以由 $(1,0)=T(1/2,0,0)$ 与 $(0,1)=T(0,-1,0)$ 得到，因为这两个向量张成 $\mathbb R^2$。
+
+对于 $W'\subseteq V'$，把
+\[
+T^{-1}(W')=\{\boldsymbol v\in V:T(\boldsymbol v)\in W'\}
+\]
+称为 $W'$ 在 $T$ 下的\emph{原像}。特别地，零向量 $\boldsymbol z'$ 的原像称为 $T$ 的\emph{核}，记为
+\[
+\ker(T)=T^{-1}(\{\boldsymbol z'\})
+=\{\boldsymbol v\in V:T(\boldsymbol v)=\boldsymbol z'\}.
+\]
+
+\noindent\textbf{定理 17.33}\quad 若 $T:V\to V'$ 是线性变换，则 $\ker(T)$ 是 $V$ 的子空间。
+\begin{proof}
+由定理17.31，$T(\boldsymbol z)=\boldsymbol z'$，所以 $\boldsymbol z\in\ker(T)$，核非空。任取 $\boldsymbol u,\boldsymbol v\in\ker(T)$、$\alpha\in\mathbb R$，则
+\[
+T(\boldsymbol u+\boldsymbol v)
+=T(\boldsymbol u)+T(\boldsymbol v)
+=\boldsymbol z'+\boldsymbol z'=\boldsymbol z',
+\]
+以及
+\[
+T(\alpha\boldsymbol u)=\alpha T(\boldsymbol u)
+=\alpha\boldsymbol z'=\boldsymbol z'.
+\]
+因此 $\boldsymbol u+\boldsymbol v,\alpha\boldsymbol u\in\ker(T)$。由子空间判别法，核为子空间。
+\end{proof}
+
+再回到 $T(a,b,c)=(2a+c,3c-b)$。由
+\[
+2a+c=0,\qquad 3c-b=0
+\]
+得 $a=-c/2$、$b=3c$，因此
+\[
+\ker(T)=\{(-c/2,3c,c):c\in\mathbb R\}
+=\langle(-1/2,3,1)\rangle.
+\]
+
+% --- 原分节：ch17-exercises.tex ---
+% 原著在线第17章习题17.1—17.35，源PDF物理492—496页。
+\section*{第 17 章习题}\addcontentsline{toc}{section}{第 17 章习题}
+\begin{enumerate}
+\item[\textbf{17.1}] 证明复数集合
+\[
+\mathbb C=\{a+bi:a,b\in\mathbb R\}
+\]
+在加法 $(a+bi)+(c+di)=(a+c)+(b+d)i$ 以及实标量乘法
+$\alpha(a+bi)=\alpha a+(\alpha b)i$ 下构成实向量空间。
+\item[\textbf{17.2}] 向量空间的标量不一定来自 $\mathbb R$。令
+\[
+V=\{([a],[b]):[a],[b]\in\mathbb Z_3\},
+\]
+标量取自 $\mathbb Z_3$。（a）证明在
+\[
+([a],[b])+([c],[d])=([a+c],[b+d]),
+\quad
+[k]([a],[b])=([ka],[kb])
+\]
+两种运算下，$V$ 是 $\mathbb Z_3$ 上的向量空间。（b）列出 $V$ 的全部元素，说明有限向量空间可以具有不止一个向量。
+\item[\textbf{17.3}] 在 $\mathbb R^3$ 上，对向量加法或标量乘法作如下修改，另一种未修改的运算仍取标准定义。判断每种情况下所得结构是否为向量空间：
+（a）$(a,b,c)+(d,e,f)=(a,b,c)$；
+（b）$(a,b,c)+(d,e,f)=(a-d,b-e,c-f)$；
+（c）$(a,b,c)+(d,e,f)=(0,0,0)$；
+（d）$\alpha(a,b,c)=(a,b,c)$；
+（e）$\alpha(a,b,c)=(b,c,a)$；
+（f）$\alpha(a,b,c)=(0,0,0)$；
+（g）$\alpha(a,b,c)=(\alpha a,3\alpha b,\alpha c)$。
+\item[\textbf{17.4}] 设 $V$ 是向量空间，$\boldsymbol u,\boldsymbol v\in V$。证明存在唯一向量 $\boldsymbol x\in V$，使 $\boldsymbol u+\boldsymbol x=\boldsymbol v$。
+\item[\textbf{17.5}] 设 $V$ 是向量空间，$\boldsymbol v\in V$、$\alpha\in\mathbb R$。证明
+\[
+\alpha(-\boldsymbol v)=(-\alpha)\boldsymbol v=-(\alpha\boldsymbol v).
+\]
+\item[\textbf{17.6}] （a）设 $\boldsymbol u,\boldsymbol v,\boldsymbol w\in V$，证明
+\[
+\boldsymbol u+\boldsymbol v=\boldsymbol u+\boldsymbol w
+\quad\Longrightarrow\quad\boldsymbol v=\boldsymbol w
+\]
+（向量加法消去律）。（b）用（a）证明定理17.3。
+\item[\textbf{17.7}] 证明或否定：（a）没有向量是它自身的负向量；（b）每个向量都是某个向量的负向量；（c）每个向量空间至少有两个向量。
+\item[\textbf{17.8}] 设 $V$ 是向量空间，含两个非零向量 $\boldsymbol u,\boldsymbol v$。证明：如果对于每个 $\alpha\in\mathbb R$ 都有 $\boldsymbol u\ne\alpha\boldsymbol v$，则对于每个 $\beta\in\mathbb R$ 都有
+$\boldsymbol u\ne\beta(\boldsymbol u+\boldsymbol v)$。
+\item[\textbf{17.9}] 判断以下 $\mathbb R^4$ 的子集是否为子空间：
+\[
+\begin{aligned}
+W_1&=\{(a,a,a,a):a\in\mathbb R\},\\
+W_2&=\{(a,2b,3a,4b):a,b\in\mathbb R\},\\
+W_3&=\{(a,0,0,1):a\in\mathbb R\},\\
+W_4&=\{(a,a^2,0,0):a\in\mathbb R\},\\
+W_5&=\{(a,b,a+b,b):a,b\in\mathbb R\}.
+\end{aligned}
+\]
+\item[\textbf{17.10}] 设 $F_{\mathbb R}$ 是全体实值实函数的向量空间。判断以下子集是否为子空间：（a）$W_1$ 为全部满足 $f(1)=f(2)=0$ 的函数；（b）$W_2$ 为全部满足 $f(1)=0$ 或 $f(2)=0$ 的函数；（c）$W_3$ 为全部满足 $f(2)=2f(1)$ 的函数；（d）$W_4$ 为全部满足 $f(1)\ne f(2)$ 的函数；（e）$W_5$ 为全部满足 $f(1)\ne0$ 的函数。
+\item[\textbf{17.11}] 已知 $\mathbb R[x]$ 是 $F_{\mathbb R}$ 的子空间。判断以下集合是否为 $\mathbb R[x]$ 的子空间：
+（a）$U_1$ 为全部常数多项式函数；
+（b）
+\[
+U_2=\{f:f(x)=a+bx+cx^2+dx^3,\ a,b,c,d\in\mathbb R,\ d\ne0\};
+\]
+（c）
+\[
+U_3=\{f:f(x)=a+bx+cx^2+dx^3,\ a,b,c,d\in\mathbb R\};
+\]
+（d）$U_4$ 为全体仅含偶数幂的多项式函数
+$f(x)=a_0+a_2x^2+\cdots+a_{2m}x^{2m}$（$m\ge0$，各系数为实数）；
+（e）
+$U_5=\{f:f(x)=(x^3+1)g(x),\ g\in\mathbb R[x]\}$。
+\item[\textbf{17.12}] 在实矩阵向量空间 $M_2[\mathbb R]$ 中，判断：
+（a）
+\[
+W=\left\{\begin{pmatrix}a&b\\c&d\end{pmatrix}:ad-bc=0\right\};
+\]
+（b）
+\[
+W=\left\{\begin{pmatrix}a&b\\c&d\end{pmatrix}:
+\alpha_1a+\alpha_2b+\alpha_3c+\alpha_4d=0\right\},
+\]
+其中 $\alpha_1,\ldots,\alpha_4$ 为给定实数。它们是否为子空间？
+\item[\textbf{17.13}] 证明
+\[
+W=\left\{\begin{pmatrix}
+a_1&a_2&a_3\\0&a_4&a_5\\0&0&a_6
+\end{pmatrix}:a_i\in\mathbb R,\ 1\le i\le6\right\}
+\]
+是 $M_3[\mathbb R]$ 的子空间。
+\item[\textbf{17.14}] 设 $U,W$ 是向量空间 $V$ 的子空间。证明 $U\cap W$ 也是 $V$ 的子空间。
+\item[\textbf{17.15}] 实函数 $f(x)=3x/5$ 的图像是 $\mathbb R^2$ 中一条经过原点的直线。图像上的点 $(x,y)$ 正好满足 $3x-5y=0$。证明这一方程的解集是 $\mathbb R^2$ 的子空间。
+\item[\textbf{17.16}] 计算线性组合：
+（a）$4(1,-2,3)-2(1,-1,0)$；
+（b）
+\[
+-\begin{pmatrix}3&-2\\1&-3\end{pmatrix}
++2\begin{pmatrix}1&1\\1&2\end{pmatrix}
++5\begin{pmatrix}-1&-1\\-1&-1\end{pmatrix}.
+\]
+\item[\textbf{17.17}] 在 $\mathbb R^3$ 中，将 $\boldsymbol i=(1,0,0)$ 写成
+$\boldsymbol u_1=(0,1,1)$、$\boldsymbol u_2=(1,0,1)$、$\boldsymbol u_3=(1,1,0)$ 的线性组合。
+\item[\textbf{17.18}] 设
+\[
+\boldsymbol u=(1,2,3),\quad\boldsymbol v=(0,1,2),\quad
+\boldsymbol w=(3,1,-1).
+\]
+（a）证明 $\boldsymbol w$ 是 $\boldsymbol u,\boldsymbol v$ 的线性组合。（b）证明 $\boldsymbol x=(8,5,2)$ 可以以不止一种方式写成 $\boldsymbol u,\boldsymbol v,\boldsymbol w$ 的线性组合。
+\item[\textbf{17.19}] 在向量空间 $V$ 中，设
+\[
+W=\langle\boldsymbol v_1,\ldots,\boldsymbol v_n\rangle,
+\quad W'=\langle\boldsymbol w_1,\ldots,\boldsymbol w_m\rangle.
+\]
+若每个 $\boldsymbol v_i$（$1\le i\le n$）都是 $\boldsymbol w_1,\ldots,\boldsymbol w_m$ 的线性组合，证明 $W\subseteq W'$。
+\item[\textbf{17.20}] 在 $\mathbb R^3$ 中证明
+\[
+\langle(1,2,3),(0,4,1)\rangle
+=\langle(1,6,4),(1,-2,2)\rangle.
+\]
+\item[\textbf{17.21}] 对向量空间 $V$ 中的 $\boldsymbol u,\boldsymbol v$，证明：
+（a）$\langle\boldsymbol u,\boldsymbol v\rangle
+=\langle\boldsymbol u,2\boldsymbol u+\boldsymbol v\rangle$；
+（b）$\langle\boldsymbol u,\boldsymbol v\rangle
+=\langle\boldsymbol u+\boldsymbol v,\boldsymbol u-\boldsymbol v\rangle$。
+\item[\textbf{17.22}] 判断以下向量集 $S$ 在指定向量空间 $V$ 中是否线性无关：
+（a）$S=\{(1,1,1),(1,-2,3),(2,5,-1)\}$，$V=\mathbb R^3$；
+（b）$S=\{(1,0,-1),(2,1,1),(0,1,3)\}$，$V=\mathbb R^3$；
+（c）
+\[
+S=\left\{
+\begin{pmatrix}1&1\\0&0\end{pmatrix},
+\begin{pmatrix}1&2\\1&1\end{pmatrix},
+\begin{pmatrix}0&1\\0&1\end{pmatrix}
+\right\},\quad V=M_2[\mathbb R].
+\]
+\item[\textbf{17.23}] 设 $\boldsymbol u=(1,1,1)$、$\boldsymbol v=(1,0,2)$。在 $\mathbb R^3$ 中找出向量 $\boldsymbol w$，使 $\boldsymbol u,\boldsymbol v,\boldsymbol w$ 线性无关，并验证。
+\item[\textbf{17.24}] 证明或否定：若 $\boldsymbol u_1,\boldsymbol u_2,\boldsymbol u_3$ 线性无关，则
+$\boldsymbol u_1+\boldsymbol u_2,\boldsymbol u_1+\boldsymbol u_3,2\boldsymbol u_3$ 也线性无关。
+\item[\textbf{17.25}] 判断下列实函数集在 $F_{\mathbb R}$ 中是否线性无关：
+（a）$\{1,\sin^2x,\cos^2x\}$；
+（b）$\{1,\sin x,\cos x\}$；
+（c）$\{1,e^x,e^{-x}\}$；
+（d）$\{1,x,x/(x^2+1)\}$。
+\item[\textbf{17.26}] 设 $S=\{\boldsymbol u_1,\ldots,\boldsymbol u_n\}$ 为向量空间 $V$ 中由 $n\ge2$ 个向量组成的线性相关集。如果 $S$ 的每个含 $n-1$ 个向量的子集都线性无关，证明存在\emph{全部非零}的实数 $c_1,\ldots,c_n$，使
+\[
+c_1\boldsymbol u_1+\cdots+c_n\boldsymbol u_n=\boldsymbol z.
+\]
+\item[\textbf{17.27}] 若 $T:V\to V'$ 是线性变换，证明
+\[
+T\left(\sum_{i=1}^n\alpha_i\boldsymbol v_i\right)
+=\sum_{i=1}^n\alpha_iT(\boldsymbol v_i),
+\]
+其中 $\boldsymbol v_1,\ldots,\boldsymbol v_n\in V$、$\alpha_1,\ldots,\alpha_n\in\mathbb R$。
+\item[\textbf{17.28}] 若 $T:V\to V'$ 是线性变换、$W'$ 是 $V'$ 的子空间，证明 $T^{-1}(W')$ 是 $V$ 的子空间。
+\item[\textbf{17.29}] 证明存在双射的线性变换 $T:\mathbb R^2\to\mathbb C$，其中 $\mathbb C$ 按习题17.1中的定义看作实向量空间。
+\item[\textbf{17.30}] 设 $T_1,T_2:V\to V'$ 都是线性变换，定义
+\[
+(T_1+T_2)(\boldsymbol v)
+=T_1(\boldsymbol v)+T_2(\boldsymbol v).
+\]
+证明 $T_1+T_2$ 仍是线性变换。
+\item[\textbf{17.31}] 令
+\[
+W=\left\{\begin{pmatrix}a&b\\0&a+b\end{pmatrix}:a,b\in\mathbb R\right\}.
+\]
+（a）证明 $W$ 是 $M_2[\mathbb R]$ 的子空间；（b）证明存在双射的线性变换 $T:\mathbb R^2\to W$。
+\item[\textbf{17.32}] 对矩阵
+\[
+A=\begin{pmatrix}3&1&-1\\2&-5&2\end{pmatrix},
+\]
+定义 $T:\mathbb R^3\to\mathbb R^2$ 为 $T(\boldsymbol u)=A\boldsymbol u$，其中 $\boldsymbol u$ 以 $3\times1$ 列矩阵表示。
+（a）求 $\boldsymbol u=(4,-1,-2)$ 的 $T(\boldsymbol u)$；
+（b）证明 $T$ 是线性变换。
+\item[\textbf{17.33}] 令 $D:\mathbb R[x]\to\mathbb R[x]$ 为求导线性变换
+\[
+D(c_0+c_1x+\cdots+c_nx^n)
+=c_1+2c_2x+\cdots+nc_nx^{n-1}.
+\]
+分别求：（a）$D(W)$，$W=\{a+bx:a,b\in\mathbb R\}$；
+（b）$D(W)$，$W=\mathbb R$（视为常数多项式空间）；
+（c）$\ker(D)$。
+\item[\textbf{17.34}] 设线性变换 $T:M_2[\mathbb R]\to M_2[\mathbb R]$ 为
+\[
+T\begin{pmatrix}a&b\\c&d\end{pmatrix}
+=\begin{pmatrix}a&a\\c&c\end{pmatrix},
+\]
+并取
+\[
+W=\left\{\begin{pmatrix}a&0\\0&d\end{pmatrix}:a,d\in\mathbb R\right\}.
+\]
+（a）证明 $W$ 是 $M_2[\mathbb R]$ 的子空间；
+（b）求子空间 $T(W)$；
+（c）求子空间 $\ker(T)$。
+\item[\textbf{17.35}] 评析如下命题 $S$ 及其证明，判断：（1）命题真、证明正确；（2）命题真、证明错误；（3）命题假、证明错误。
+
+\noindent\textbf{命题}\quad 设 $V$ 为向量空间，若 $\boldsymbol u\in V$ 与某个 $\boldsymbol v\in V$ 满足
+$\boldsymbol u+\boldsymbol v=\boldsymbol v$，则对\emph{所有} $\boldsymbol v\in V$ 都有
+$\boldsymbol u+\boldsymbol v=\boldsymbol v$。
+
+\noindent\textbf{所给证明}\quad 假设对某个 $\boldsymbol v\in V$ 有 $\boldsymbol u+\boldsymbol v=\boldsymbol v$。因为零向量 $\boldsymbol z$ 满足 $\boldsymbol z+\boldsymbol v=\boldsymbol v$，所以
+\[
+\boldsymbol u+\boldsymbol v=\boldsymbol z+\boldsymbol v.
+\]
+由习题17.6的消去律，$\boldsymbol u=\boldsymbol z$，故对任意 $\boldsymbol v\in V$，都有
+$\boldsymbol u+\boldsymbol v=\boldsymbol v$。
+\end{enumerate}
+

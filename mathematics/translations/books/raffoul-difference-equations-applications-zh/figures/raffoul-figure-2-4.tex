@@ -1,0 +1,59 @@
+% Raffoul (2025), original physical PDF p79, Figure 2.4.
+% Deterministic numerical reconstruction, not source raster tracing.
+% Data: 2161 rows, x_{n+1}=r*x_n*(1-x_n), x_1=1/2,
+% discard 1300 warmup iterates, then retain 1/2/6/10 values by r interval.
+% Endpoint r=4 is NOT included: with x_1=1/2 it reaches x=0 exactly in two steps.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.94\linewidth,
+  height=7.3cm,
+  xmin=0,xmax=4,
+  ymin=0,ymax=1.01,
+  xlabel={增长率 $r$},
+  ylabel={长期轨道 $x(n)$},
+  xtick={0,0.5,1,1.5,2,2.5,3,3.5,4},
+  ytick={0,0.2,0.4,0.6,0.8,1},
+  tick align=outside,
+  enlargelimits=false,
+  scaled ticks=false,
+  axis line style={black!65},
+  every axis plot/.append style={line join=round},
+  clip=true]
+  \addplot[only marks,mark=*,mark size=0.18pt,blue,opacity=0.7]
+    table[x=r,y=x] {figures/raffoul-figure-2-4.dat};
+  \addplot[blue,thin] coordinates {(0,0)(1,0)};
+  \node[blue,fill=white,inner sep=1pt,font=\scriptsize]
+    at (axis cs:2.00,0.68) {周期1};
+  \node[blue,fill=white,inner sep=1pt,font=\scriptsize]
+    at (axis cs:3.16,0.78) {周期2};
+  \node[blue,fill=white,inner sep=1pt,font=\scriptsize]
+    at (axis cs:3.49,0.91) {周期4};
+\end{axis}
+\end{tikzpicture}
+\caption{Logistic映射 $x(n+1)=r x(n)(1-x(n))$ 的倍周期分岔图（原书图2.4的独立数值复绘）。}
+\label{fig:raffoul-2-4}
+\end{figure}
+\noindent\emph{数学审校：} 初值依原印取$x(1)=1/2$，
+展示$r\in[0,3.999]$。数据丢弃前1300步，
+按照参数区间保留1、2、6或10个后续点；
+中间参数仅为可重复的离散采样，并非完整连续分岔集。
+\textbf{端点例外：} 在\emph{恰好}$r=4$时，
+$x(1)=1/2\mapsto x(2)=1\mapsto x(3)=0$，
+此后恒为0；故$r=4$下不能由\emph{该特定初值}
+推出整条区间上的混沌轨道。图右缘密集云对应$r<4$。
+
+\emph{解析交叉质检：} 当$r>3$时二周期点为
+\[
+x_\pm=\frac{r+1\pm\sqrt{(r-3)(r+1)}}{2r}.
+\]
+二周期的乘子严格等于
+\[
+f_r'(x_+)f_r'(x_-)
+=-r^2+2r+4.
+\]
+首次翻转阈值由乘子等于$-1$得到
+$\boxed{r=1+\sqrt6\approx3.44949}$，
+与原图标注的“约$3.45$开始四周期”吻合。
+这是数学上的精确阈值，不以图上采样点估计代替。

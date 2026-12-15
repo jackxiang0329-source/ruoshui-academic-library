@@ -1,0 +1,282 @@
+% Raffoul (2025), PDF物理页183—193；§3.4卷积正文。
+% 原印存在索引笔误，以译校注与公式核算区分。
+\section{卷积}
+
+本节研究两个或多个数列的\textbf{卷积}。在信号处理以及工程、应用科学的其他相关领域，卷积是 $Z$ 变换的重要运算。首先给出定义。
+
+\begin{definition}{卷积（原著定义 3.4.1）}{raffoul-convolution-definition}
+两个数列 $u(n)$ 与 $v(n)$ 的卷积定义为
+\begin{equation}
+(u*v)(n)=\sum_{m=0}^{n}u(m)v(n-m).
+\tag{3.4.1}\label{eq:raffoul-3-4-1}
+\end{equation}
+\end{definition}
+
+例如，
+\[
+(2^n*3^n)(n)=\sum_{m=0}^{n}2^m3^{n-m},
+\qquad
+(1*a)(n)=\sum_{m=0}^{n}a(m).
+\]
+本章将用卷积计算 $Z$ 变换的乘积。
+
+\begin{theorem}{卷积定理（原著定理 3.4.1）}{raffoul-convolution-theorem}
+设 $U(z)=Z[u(n)]$ 在 $|z|>\ell_1$ 收敛，
+$V(z)=Z[v(n)]$ 在 $|z|>\ell_2$ 收敛。则在共同的绝对收敛区域 $|z|>\max(\ell_1,\ell_2)$ 上，
+\[
+\boxed{Z[(u*v)(n)]=U(z)V(z)}.
+\]
+\end{theorem}
+\begin{proof}
+由卷积定义与 $Z$ 变换定义，
+\[
+\begin{aligned}
+Z[(u*v)(n)]
+&=\sum_{n=0}^{\infty}\left(\sum_{m=0}^{n}u(m)v(n-m)\right)z^{-n}\\
+&=\sum_{m=0}^{\infty}\sum_{n=m}^{\infty}
+u(m)v(n-m)z^{-n}\\
+&=\sum_{m=0}^{\infty}\sum_{k=0}^{\infty}
+u(m)v(k)z^{-(m+k)} \quad (k=n-m)\\
+&=\left(\sum_{m=0}^{\infty}u(m)z^{-m}\right)
+  \left(\sum_{k=0}^{\infty}v(k)z^{-k}\right)
+=U(z)V(z).
+\end{aligned}
+\]
+交换求和次序在给定的绝对收敛域中成立，得证。
+\end{proof}
+
+原著在此附有两段有限数列及卷积的茎叶图。为了核对其含义，令
+\[
+a=(1,\tfrac12,1,1),\qquad b=(1,\tfrac12,\tfrac14).
+\]
+由逐项卷积可计算出
+\[
+(a*b)(0{:}5)
+=\left(1,1,\tfrac32,\tfrac{13}{8},\tfrac34,\tfrac14\right).
+\]
+图~\ref{fig:raffoul-convolution-stems} 以相同的有限支撑区间绘制这组三个离散信号。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.58cm,y=0.85cm,>=Stealth]
+\begin{scope}
+ \draw[->](-.4,0)--(5,0) node[right]{$n$};
+ \draw[->](0,-.1)--(0,2.0);
+ \foreach \x/\y in {0/1,1/.5,2/1,3/1}
+   {\draw (\x,0)--(\x,\y);\filldraw[fill=white] (\x,\y)circle(1.5pt);}
+ \node at (2,2.2){$a(n)$};
+\end{scope}
+\begin{scope}[xshift=4.0cm]
+ \draw[->](-.4,0)--(5,0) node[right]{$n$};
+ \draw[->](0,-.1)--(0,2.0);
+ \foreach \x/\y in {0/1,1/.5,2/.25}
+   {\draw (\x,0)--(\x,\y);\filldraw[fill=white] (\x,\y)circle(1.5pt);}
+ \node at (2,2.2){$b(n)$};
+\end{scope}
+\begin{scope}[xshift=8.0cm]
+ \draw[->](-.4,0)--(6.4,0) node[right]{$n$};
+ \draw[->](0,-.1)--(0,2.0);
+ \foreach \x/\y in {0/1,1/1,2/1.5,3/1.625,4/.75,5/.25}
+   {\draw (\x,0)--(\x,\y);\filldraw[fill=white] (\x,\y)circle(1.5pt);}
+ \node at (3,2.2){$c(n)=a(n)*b(n)$};
+\end{scope}
+\end{tikzpicture}
+\caption{两个有限数列及其卷积；坐标按逐项乘加所得}
+\label{fig:raffoul-convolution-stems}
+\end{figure}
+
+\begin{example}{原著例 3.10：前 $n+1$ 项之和的变换}{raffoul-example-3-10}
+计算
+\[
+Z\left[\sum_{m=0}^{n}a^m\right].
+\]
+注意
+\[
+(1*a^n)(n)=\sum_{m=0}^{n}a^m.
+\]
+利用卷积定理与原著定理 3.2.2，
+\[
+\boxed{
+Z\left[\sum_{m=0}^{n}a^m\right]
+=Z[1]Z[a^n]
+=\frac{z}{z-1}\frac{z}{z-a}
+=\frac{z^2}{(z-1)(z-a)}
+},\qquad |z|>\max(1,|a|).
+\]
+\end{example}
+
+下例通过卷积反求数列，并用到 $Z$ 变换的初值定理。
+
+\begin{example}{原著例 3.11：Catalan 数的递推}{raffoul-example-3-11}
+考虑递推
+\[
+a_0=1,\qquad
+a(n+1)=\sum_{j=0}^{n}a(j)a(n-j),\qquad n\ge0.
+\]
+令 $A(z)=Z[a(n)]$，先假设该变换在充分大的 $|z|$ 上存在。
+根据左移公式，
+\[
+Z[a(n+1)]=z[A(z)-a_0]=z[A(z)-1],
+\]
+而递推右边是 $a$ 与自身的卷积，其变换为 $A(z)^2$。于是
+\[
+z(A-1)=A^2,\qquad
+A^2-zA+z=0.
+\]
+解二次方程得到
+\[
+A(z)=\frac{z\pm\sqrt{z^2-4z}}2
+=\frac z2\left(1\pm\sqrt{1-\frac4z}\right).
+\]
+由初值定理要求
+$\lim_{|z|\to\infty}A(z)=a_0=1$；
+因而必须取负号的解析分支：
+\[
+\boxed{A(z)=\frac z2\left(1-\sqrt{1-\frac4z}\right)}.
+\]
+在 $|z|>4$ 上展开平方根的二项式级数，
+\[
+\begin{aligned}
+\sqrt{1-\frac4z}
+&=1-\frac2z-\frac2{z^2}-\frac4{z^3}
+-\frac{10}{z^4}-\cdots,\\
+\frac z2\left(1-\sqrt{1-\frac4z}\right)
+&=1+\frac1z+\frac2{z^2}+\frac5{z^3}
++\frac{14}{z^4}+\cdots.
+\end{aligned}
+\]
+因此
+\[
+\boxed{a(n)=\frac{(2n)!}{(n+1)!\,n!}},\qquad n\in\mathbb N_0.
+\]
+这就是 Catalan 数列。代回递推可检验前几项
+$1,1,2,5,14,\ldots$。
+\emph{译校注：} 原书第186页先写出含 $\pm$ 的两个分支，然后选择满足初值的减号分支。这里用无穷远初值极限明确说明选支理由，并按标准二项式系数写出结果。
+\end{example}
+
+下面讨论卷积在离散系统中的工程应用。一个\textbf{系统}是接收输入信号并产生输出信号的抽象对象。原著图 3.1 所示为基本的输入—输出系统：
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,node distance=1.6cm]
+\node (s) [draw,minimum width=2.6cm,minimum height=1.1cm] {系统};
+\draw[->] (-3.5,0)--(s.west) node[pos=.15,above] {$x(n)$};
+\draw[->] (s.east)--(3.5,0) node[pos=.84,above] {$y(n)$};
+\node at (-2.55,-.45) {\small 输入};
+\node at (2.55,-.45) {\small 输出};
+\end{tikzpicture}
+\caption{图 3.1：系统的抽象输入—输出表示}
+\end{figure}
+
+这种系统包括机械系统（速度、位移、压力等）、化学和生物系统（浓度及细胞响应）、电路（电压、电流）、环境系统（大气指标）、经济系统（价格和利率）、社会系统以及音视频信号处理系统。
+
+设系统具有输入 $x(n)$ 和输出 $y(n)$，并假定它是线性、时不变系统。记单位冲激 $\delta(n)$ 的输出为\textbf{冲激响应} $h(n)$。根据冲激分解
+\[
+x(n)=\sum_{k=-\infty}^{\infty}x(k)\delta(n-k),
+\]
+系统对移位冲激 $\delta(n-k)$ 的响应为 $h(n-k)$，因此由线性性及叠加原理，
+\[
+y(n)=\sum_{k=-\infty}^{\infty}x(k)h(n-k)
+=(x*h)(n).
+\]
+\emph{译校注：} 原书第189页双边卷积公式的求和项有把 $x(k)$ 印成 $x(n)$ 的索引笔误。这里使用与冲激分解一致的 $x(k)$。
+
+\begin{example}{原著例 3.12：有限脉冲的卷积}{raffoul-example-3-12}
+设输入和冲激响应均为
+\[
+x(n)=h(n)=
+\begin{cases}
+1,&0\le n\le4,\\
+0,&\text{其他 }n.
+\end{cases}
+\]
+由于两个数列在负索引处均为零，输出为单边卷积
+\[
+y(n)=\sum_{k=0}^{n}x(k)h(n-k).
+\]
+于是
+\[
+y(0)=1,\quad y(1)=2,\quad
+y(2)=3,\quad y(3)=4,\quad y(4)=5,
+\]
+\[
+y(5)=4,\quad y(6)=3,\quad
+y(7)=2,\quad y(8)=1,
+\qquad y(n)=0\ (n\ge9).
+\]
+即系统的输出为长度 9 的离散三角形数列。
+\end{example}
+
+如果系统的冲激响应满足 $h(n)=0$ 对所有 $n<0$ 成立，则输出在时刻 $n$ 仅依赖当前与过去的输入；这称为\textbf{因果系统}。
+
+若任意有界输入 $|x(n)|\le D$ 都对应有界输出，则系统具有\textbf{有界输入—有界输出稳定性}，简称 BIBO 稳定。由于
+\[
+|y(n)|\le\sum_{k=-\infty}^{\infty}
+|x(k)|\,|h(n-k)|
+\le D\sum_{j=-\infty}^{\infty}|h(j)|,
+\]
+若
+\[
+\boxed{\sum_{j=-\infty}^{\infty}|h(j)|<\infty},
+\]
+则任意有界输入的输出有界；对于定义在全部相关信号空间上的线性时不变卷积系统，这也是 BIBO 稳定的充要条件。
+
+\begin{example}{原著例 3.13：指数冲激响应的稳定性}{raffoul-example-3-13}
+考虑
+\[
+h(n)=
+\begin{cases}
+0,&n<0,\\
+\alpha^n,&n\ge0.
+\end{cases}
+\]
+则
+\[
+\sum_{j=-\infty}^{\infty}|h(j)|
+=\sum_{j=0}^{\infty}|\alpha|^j
+=\begin{cases}
+\dfrac1{1-|\alpha|},&|\alpha|<1,\\
++\infty,&|\alpha|\ge1.
+\end{cases}
+\]
+故该系统 BIBO 稳定，当且仅当 $|\alpha|<1$。
+\end{example}
+
+有时用\textbf{延迟模块}表示高阶差分方程。考虑原书编号 (3.4.2) 所对应的输入—输出关系
+\begin{equation}
+y(n+N)=-a_{N-1}y(n+N-1)-\cdots-a_0y(n)+b_0d(n).
+\tag{3.4.2}\label{eq:raffoul-3-4-2}
+\end{equation}
+延迟模块将输入 $y(n+1)$ 变为输出 $y(n)$，如原著图 3.2：
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[draw,minimum width=2.3cm,minimum height=.85cm] (d) at (0,0) {延迟模块 $D$};
+\draw[->] (-3,0)--(d.west) node[pos=.15,above] {$y(n+1)$};
+\draw[->] (d.east)--(3,0) node[pos=.8,above] {$y(n)$};
+\end{tikzpicture}
+\caption{图 3.2：延迟模块的输入与输出}
+\end{figure}
+
+串联 $N$ 个延迟模块，可从 $y(n+N)$ 依次产生
+$y(n+N-1),y(n+N-2),\ldots,y(n)$；这些信号乘以式~\eqref{eq:raffoul-3-4-2} 的相应系数后相加，即可构造差分系统。图 3.3 用下面的方框链表示：
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[draw,minimum width=.7cm,minimum height=.6cm] (a) at (0,0) {$D$};
+\node[draw,minimum width=.7cm,minimum height=.6cm] (b) at (2.1,0) {$D$};
+\node (ellipsis) at (3.4,0) {$\cdots$};
+\node[draw,minimum width=.7cm,minimum height=.6cm] (c) at (4.9,0) {$D$};
+\draw[->] (-1.7,0)--(a.west) node[pos=.15,above] {\scriptsize$y(n+N)$};
+\draw[->] (a.east)--(b.west) node[midway,above] {\scriptsize$y(n+N-1)$};
+\draw[->] (b.east)--(ellipsis.west);
+\draw[->] (ellipsis.east)--(c.west);
+\draw[->] (c.east)--(6.5,0) node[right] {\scriptsize$y(n)$};
+\end{tikzpicture}
+\caption{图 3.3：串联的延迟模块}
+\end{figure}
+
+若系统具有因果条件，所有必要负索引输出为零，那么在单边 $Z$ 变换域里
+\[
+Z[y(n-m)]=z^{-m}Y(z),\qquad m>0,
+\]
+因此时间域中的延迟操作，在 $Z$ 域中表现为乘以 $z^{-1}$。这一对应关系是用 $Z$ 变换分析和实现离散系统的重要基础。

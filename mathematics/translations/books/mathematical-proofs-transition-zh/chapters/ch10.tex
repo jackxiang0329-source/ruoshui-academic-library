@@ -1,0 +1,921 @@
+% --- 原分节：ch10-functions-definition.tex ---
+% Mathematical Proofs, fourth edition, chapter 10, §10.1, original pp.251--256
+\chapter{函数}\label{chap:functions}
+若 $R$ 是从集合 $A$ 到集合 $B$ 的关系，对每个 $x\in A$，它可能与 $B$ 中的元素都没有关系，也可能与一个或多个元素有关系。若每个元素都不与任何元素有关系，$R=\varnothing$；若每个元素与 $B$ 中全部元素有关系，$R=A\times B$。而当\emph{每个} $x\in A$ 都恰好与 $B$ 中\emph{一个}元素有关时，我们便得到了数学中最常研究的关系——\emph{函数}。
+
+\section{函数的定义}\label{sec:definition-function}
+设 $A,B$ 为非空集合。所谓从 $A$ 到 $B$ 的一个\emph{函数}，记为
+\[
+f:A\longrightarrow B,
+\]
+就是一个关系 $f\subseteq A\times B$，使每个 $a\in A$ 恰好是 $f$ 的一个有序对的第一坐标。因此函数的定义域是 $A$，记为 $\operatorname{dom}(f)=A$；集合 $B$ 称为函数的\emph{陪域}（又称目标集合）。
+
+若 $(a,b)\in f$，记 $b=f(a)$，称 $b$ 是 $a$ 在函数 $f$ 下的\emph{像}，或称 $f$ 将 $a$ 映到 $b$。这里的唯一性要求是：若 $(a,b),(a,c)\in f$，必有 $b=c$。函数也称为\emph{映射}。
+
+函数的\emph{值域}是
+\[
+\operatorname{range}(f)=\{b\in B:\text{存在 }a\in A,\ f(a)=b\}
+=\{f(x):x\in A\}.
+\]
+若 $A$ 为有限集，作为有序对集合的 $f$ 也有限，并且 $|f|=|A|$。本章中使用有限集合基数时，先只考虑有限集合；无限集合的基数将在下一章介绍。
+
+若 $f,g:A\to B$，由于每个 $a$ 各有唯一像，两个函数相等当且仅当
+\[
+f=g\quad\Longleftrightarrow\quad
+\text{对所有 }a\in A,\ f(a)=g(a).
+\]
+
+例如设 $A=\{1,2,3\}$、$B=\{w,x,y,z\}$，
+\[
+\begin{aligned}
+f_1&=\{(1,y),(2,w),(3,y)\},\\
+f_2&=\{(1,x),(2,z),(3,y),(2,x)\},\\
+f_3&=\{(1,z),(3,x)\}.
+\end{aligned}
+\]
+其中 $f_1:A\to B$ 是函数；$f_2$ 不是函数，因为元素 $2$ 对应了 $z$ 和 $x$ 两个不同的像；$f_3$ 也不是从 $A$ 到 $B$ 的函数，因为缺少 $2$ 的像，但它是从 $A-\{2\}$ 到 $B$ 的函数。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth,scale=.88]
+\node[draw,ellipse,minimum width=1.4cm,minimum height=3.5cm] (A) at (0,0) {};
+\node[draw,ellipse,minimum width=1.4cm,minimum height=4.2cm] (B) at (5,0) {};
+\node at (0,2.15) {$A$};\node at (5,2.5) {$B$};
+\foreach \l/\y in {1/1,2/0,3/-1}{\node (a\l) at (0,\y) {$\l$};}
+\foreach \l/\y in {w/1.5,x/.5,y/-.5,z/-1.5}{\node (b\l) at (5,\y) {$\l$};}
+\draw[->,thick,blue!65!black] (a1) -- (by);
+\draw[->,thick,blue!65!black] (a2) -- (bw);
+\draw[->,thick,blue!65!black] (a3) -- (by);
+\end{tikzpicture}
+\caption{函数 $f_1:A\to B$ 的箭头示意图（按原书图10.1重绘）}
+\label{fig:ch10-map}
+\end{figure}
+绘制箭头图时，$A$ 的每个元素都必须恰有\emph{一支}箭头指向 $B$ 中某元素。
+
+在微积分中常写 $f(x)=x^2$，这实际说明的是函数 $f:\mathbb R\to\mathbb R$ 的一个像。严格地说，函数本身是有序对集合
+\[
+f=\{(x,x^2):x\in\mathbb R\},
+\]
+也就是通常的抛物线图像所包含的点的集合。
+
+\noindent\textbf{例 10.1}\quad 另一个微积分中的函数是 $g(x)=e^x$。严格写成
+\[
+g:\mathbb R\to\mathbb R,\qquad
+g=\{(x,e^x):x\in\mathbb R\}.
+\]
+同样，$h(x)=1/(x-1)$ 指的是
+\[
+h:\mathbb R-\{1\}\to\mathbb R,\qquad h(x)=\frac1{x-1},
+\]
+而 $\varphi(x)=\ln x$ 指的是 $\varphi:\mathbb R^+\to\mathbb R$，$\varphi(x)=\ln x$，其中 $\mathbb R^+$ 为正实数集。\hfill$\diamond$
+
+若 $C\subseteq A$，则 $C$ 在 $f$ 下的\emph{像集}定义为
+\[
+f(C)=\{f(x):x\in C\}.
+\]
+显然 $f(C)\subseteq B$，而 $f(A)=\operatorname{range}(f)$。
+
+\noindent\textbf{例 10.2}\quad 对集合
+\[
+A=\{a,b,c,d,e\},\quad B=\{1,2,\ldots,6\},
+\quad f=\{(a,3),(b,5),(c,2),(d,3),(e,6)\},
+\]
+取 $C_1=\{a,b,c\},C_2=\{a,d\},C_3=\{e\},C_4=A$，则
+\[
+\begin{aligned}
+f(C_1)&=\{2,3,5\},&f(C_2)&=\{3\},\\
+f(C_3)&=\{6\},&f(C_4)&=\operatorname{range}(f)=\{2,3,5,6\}.
+\end{aligned}
+\]\hfill$\diamond$
+
+对于 $b\in B$，其\emph{原像集}定义为
+\[
+f^{-1}(b)=\{a\in A:f(a)=b\}.
+\]
+若 $D\subseteq B$，定义
+\[
+f^{-1}(D)=\{a\in A:f(a)\in D\}.
+\]
+特别地，$f^{-1}(B)=A$。这里 $f^{-1}$ 表示原像集运算，\emph{不要求}函数 $f$ 具有反函数。
+
+\noindent\textbf{例 10.3}\quad 对例~10.2的函数，
+\[
+f^{-1}(3)=\{a,d\},\quad
+f^{-1}(\{1,3\})=\{a,d\},\quad
+f^{-1}(4)=\varnothing,\quad f^{-1}(B)=A.
+\]\hfill$\diamond$
+
+多项式函数、有理函数、指数函数都是微积分中熟悉的函数类型；连续函数与可导函数也是重要的研究对象。
+
+函数概念的发展历经数百年。十八世纪初，约翰·伯努利强调函数可以由变量与常量通过任意方式组合而成；欧拉后来将函数理解为变量及常数构成的解析表达式。十九世纪初，狄利克雷提出更接近现代的说法：在给定区间内，对 $x$ 的每个取值都对应唯一的 $y$ 值；这种对应不必通过固定的公式或运算表达。他曾考虑
+\[
+f(x)=
+\begin{cases}
+1,&x\in\mathbb Q,\\
+0,&x\in\mathbb R-\mathbb Q.
+\end{cases}
+\]
+后来戴德金又以「把集合的每个指定元素对应到一个指定对象的法则」描述函数，现代定义因而逐步形成。
+
+对于非空集合 $A,B$，记
+\[
+B^A=\{f:f:A\to B\}
+\]
+为从 $A$ 到 $B$ 的\emph{全体函数的集合}。例如 $A=\{a,b\}$、$B=\{x,y,z\}$，每个函数可写成
+\[
+f=\{(a,\alpha),(b,\beta)\},\quad \alpha,\beta\in B.
+\]
+各坐标的像有 $3$ 种选择，所以总共有 $3^2=9$ 个函数，具体为
+\[
+\begin{aligned}
+f_1&=\{(a,x),(b,x)\},&f_2&=\{(a,x),(b,y)\},&f_3&=\{(a,x),(b,z)\},\\
+f_4&=\{(a,y),(b,x)\},&f_5&=\{(a,y),(b,y)\},&f_6&=\{(a,y),(b,z)\},\\
+f_7&=\{(a,z),(b,x)\},&f_8&=\{(a,z),(b,y)\},&f_9&=\{(a,z),(b,z)\}.
+\end{aligned}
+\]
+一般地，若 $A,B$ 是有限非空集合，则
+\[
+|B^A|=|B|^{|A|}.
+\]
+当 $B=\{0,1\}$ 时，习惯上简写 $B^A=2^A$（此处表示函数集）。在上述例子中，反向函数集 $A^B$ 有 $2^3=8$ 个元素。
+
+\subsection*{第 10.1 节习题}
+\begin{enumerate}
+\item[\textbf{10.1}] 设 $A=\{a,b,c,d\}$、$B=\{x,y,z\}$，$f=\{(a,y),(b,z),(c,y),(d,z)\}$ 是从 $A$ 到 $B$ 的函数。求 $\operatorname{dom}(f)$ 与 $\operatorname{range}(f)$。
+\item[\textbf{10.2}] 对 $A=\{1,2,3\}$、$B=\{a,b,c,d\}$，举出一个从 $A$ 到 $B$、恰有三个有序对却不是函数的关系 $R$，并说明原因。
+\item[\textbf{10.3}] 若 $A$ 非空，且 $A$ 上关系 $R$ 既是等价关系又是函数，那么 $R$ 是哪一个熟悉的函数？证明你的回答。
+\item[\textbf{10.4}] 对以下集合及从 $A_i$ 到 $\mathbb R$ 的关系 $R_i$（$1\le i\le3$），判断是否为函数：
+（a）$A_1=\mathbb R$，$R_1=\{(x,y):x\in A_1,\ y=4x-3\}$；
+（b）$A_2=[0,\infty)$，$R_2=\{(x,y):x\in A_2,\ (y+2)^2=x\}$；
+（c）$A_3=\mathbb R$，$R_3=\{(x,y):x\in A_3,\ (x+y)^2=4\}$。
+\item[\textbf{10.5}] 设 $A,B$ 非空，$R\subseteq A\times B$ 为非空关系。证明存在 $A'\subseteq A$ 和 $f\subseteq R$，使 $f$ 是从 $A'$ 到 $B$ 的函数。
+\item[\textbf{10.6}] 对下面的函数 $f_i:A_i\to\mathbb R$（$1\le i\le5$），其中 $A_i$ 取使表达式有定义的全部实数，分别求定义域与值域：
+\[
+\begin{array}{lll}
+\text{（a） }f_1(x)=1+x^2;&
+\text{（b） }f_2(x)=1-\dfrac1x;&
+\text{（c） }f_3(x)=\sqrt{3x-1};\\[4pt]
+\text{（d） }f_4(x)=x^3-8;&
+\text{（e） }f_5(x)=\dfrac{x}{x-3}.&
+\end{array}
+\]
+\item[\textbf{10.7}] 令 $A=\{3,17,29,45\}$、$B=\{4,6,22,60\}$。若 $aRb$ 当且仅当 $a+b$ 为素数，$R$ 是否是从 $A$ 到 $B$ 的函数？
+\item[\textbf{10.8}] 令 $A=\{5,6\}$、$B=\{5,7,8\}$、$S=\{n\ge3:n\text{ 为奇整数}\}$。定义从 $A\times B$ 到 $S$ 的关系：$(a,b)Rs$ 当且仅当 $s\mid(a+b)$。它是函数吗？
+\item[\textbf{10.9}] 判断以下哪些关系是函数：
+（a）在 $\mathbb R$ 上，$xR_1y\Longleftrightarrow x^2+y^2=1$；
+（b）在 $\mathbb R$ 上，$xR_2y\Longleftrightarrow4x^2+3y^2=1$；
+（c）从 $\mathbb N$ 到 $\mathbb Q$，$aR_3b\Longleftrightarrow3a+5b=1$；
+（d）在 $\mathbb R$ 上，$xR_4y\Longleftrightarrow y=4-|x-2|$；
+（e）在 $\mathbb R$ 上，$xR_5y\Longleftrightarrow|x+y|=1$。
+\item[\textbf{10.10}] 设 $g:\mathbb Q\to\mathbb Q$，$g(r)=4r+1$。
+（a）求 $g(\mathbb Z)$ 和 $g(E)$，其中 $E$ 为偶整数集；
+（b）求 $g^{-1}(\mathbb N)$ 与 $g^{-1}(D)$，其中 $D$ 为奇整数集。
+\item[\textbf{10.11}] 设 $C=[1,\infty)$、$D=\mathbb R^+$。对以下每个函数，分别求 $f(C)$、$f^{-1}(C)$、$f^{-1}(D)$、$f^{-1}(\{1\})$：
+（a）$f:\mathbb R\to\mathbb R$，$f(x)=x^2$；
+（b）$f:\mathbb R^+\to\mathbb R$，$f(x)=\ln x$；
+（c）$f:\mathbb R\to\mathbb R$，$f(x)=e^x$；
+（d）$f:\mathbb R\to\mathbb R$，$f(x)=\sin x$；
+（e）$f:\mathbb R\to\mathbb R$，$f(x)=2x-x^2$。
+\item[\textbf{10.12}] 对函数 $f:A\to B$、子集 $C,D\subseteq A$ 和 $E,F\subseteq B$，证明：
+\[
+\begin{aligned}
+\text{（a） }f(C\cup D)&=f(C)\cup f(D),\\
+\text{（b） }f(C\cap D)&\subseteq f(C)\cap f(D),\\
+\text{（c） }f(C)-f(D)&\subseteq f(C-D),\\
+\text{（d） }f^{-1}(E\cup F)&=f^{-1}(E)\cup f^{-1}(F),\\
+\text{（e） }f^{-1}(E\cap F)&=f^{-1}(E)\cap f^{-1}(F),\\
+\text{（f） }f^{-1}(E-F)&=f^{-1}(E)-f^{-1}(F).
+\end{aligned}
+\]
+\item[\textbf{10.13}] 对 $A=\{1,2,3\}$、$B=\{x,y\}$，列出集合 $B^A$。
+\item[\textbf{10.14}] 对 $A=\{1,2,3,4\}$、$B=\{x,y,z\}$，举出函数 $g\in B^A$ 和 $h\in B^B$ 各一例。
+\item[\textbf{10.15}] 对 $A=\{a,b,c\}$，确定 $2^A$。
+\item[\textbf{10.16}] （a）举出 $A,B$ 使 $|B^A|=8$；（b）对（a）中的集合，举出一个 $B^A$ 的元素。
+\item[\textbf{10.17}] （a）对非空集合 $A,B,C$，符号 $C^{B^A}$ 可以表示什么？（b）按（a）的定义，对 $A=\{0,1\}$、$B=\{a,b\}$、$C=\{x,y\}$，确定 $C^{B^A}$。
+\end{enumerate}
+
+% --- 原分节：ch10-injective-surjective-bijective.tex ---
+% 原著第10章§10.2—10.3，印刷256—263页
+\section{单射与满射}\label{sec:one-to-one-onto}
+函数可能具有两种重要性质。
+
+如果不同的定义域元素在 $f$ 下具有不同的像，就称 $f:A\to B$ 为\emph{单射}（或\emph{一对一函数}）。形式地，
+\[
+\forall x,y\in A,\quad x\ne y\Longrightarrow f(x)\ne f(y).
+\]
+因此，否定单射性，只需找到不同的 $w,z\in A$，使 $f(w)=f(z)$。
+
+例如令
+\[
+A=\{a,b,c,d\},\quad B=\{r,s,t,u,v\},\quad C=\{x,y,z\}.
+\]
+关系
+\[
+\begin{aligned}
+f_1&=\{(a,s),(b,u),(c,v),(d,r)\},\\
+f_2&=\{(a,s),(b,t),(c,s),(d,u)\}
+\end{aligned}
+\]
+均是从 $A$ 到 $B$ 的函数，其中 $f_1$ 是单射；$f_2$ 不是单射，因为 $f_2(a)=f_2(c)=s$。由于 $|A|=4>|C|=3$，从 $A$ 到 $C$ 不可能有单射。一般而言，有限集上的单射 $f:A\to B$ 必满足 $|A|\le|B|$。
+
+验证单射还有一个等价而常更方便的表述：其逆否命题是
+\[
+f(x)=f(y)\quad\Longrightarrow\quad x=y.
+\]
+
+\noindent\textbf{结论 10.4}\quad 函数 $f:\mathbb R\to\mathbb R$，$f(x)=3x-5$ 是单射。
+\begin{proof}
+设 $f(a)=f(b)$，则 $3a-5=3b-5$，所以 $3a=3b$，从而 $a=b$。
+\end{proof}
+
+\noindent\textbf{例 10.5}\quad 判断函数 $f:\mathbb R\to\mathbb R$，
+$f(x)=x^2-3x-2$ 是否为单射。
+
+\noindent\textbf{解}\quad 因为 $f(0)=f(3)=-2$ 且 $0\ne3$，所以 $f$ 不是单射。\hfill$\diamond$
+
+\noindent\textbf{证明分析}\quad 如果不容易直接找到相同像的两个不同自变量，可以从 $f(a)=f(b)$ 开始：
+\[
+\begin{aligned}
+a^2-3a-2&=b^2-3b-2,\\
+(a^2-b^2)-3(a-b)&=0,\\
+(a-b)(a+b-3)&=0.
+\end{aligned}
+\]
+因此相等像只要求 $a=b$ \emph{或} $a+b=3$，并不强制 $a=b$。取 $a=0,b=3$ 就能构造反例。事实上任意满足 $a+b=3$ 的实数对都有 $f(a)=f(b)$。\hfill$\diamond$
+
+函数 $f:A\to B$ 称为\emph{满射}，如果 $B$ 的每个元素都是某个 $A$ 中元素的像，即
+\[
+\forall b\in B,\ \exists a\in A,\ f(a)=b.
+\]
+等价地，$f(A)=B$。若 $A,B$ 有限，满射要求 $|A|\ge|B|$。
+
+例如取 $A=\{1,2,3\}$、$B=\{x,y,z,w\}$，函数
+\[
+f_1=\{(1,y),(2,w),(3,y)\}:A\to B
+\]
+不是满射，因为 $x,z$ 没有原像。由于 $|A|<|B|$，从 $A$ 到 $B$ 根本不存在满射。但
+\[
+g=\{(x,3),(y,1),(z,3),(w,2)\}:B\to A
+\]
+是满射。
+
+\noindent\textbf{结论 10.6}\quad $f:\mathbb R\to\mathbb R$，$f(x)=3x-5$ 是满射。
+\begin{proof}
+任取 $r\in\mathbb R$，令 $x=(r+5)/3$，则 $x\in\mathbb R$ 且
+\[
+f(x)=3\left(\frac{r+5}{3}\right)-5=r.
+\]
+所以每个 $r$ 都在值域中。
+\end{proof}
+
+\noindent\textbf{证明分析}\quad 构思证明时可以先解方程 $3x-5=r$，从中发现 $x=(r+5)/3$；但正式证明只需给出这个 $x$ 并验证它的像是 $r$。为解释如何发现构造，也可以把解方程的过程附在证明之前。\hfill$\diamond$
+
+相比之下，例~10.5 的函数并非满射，因为
+\[
+x^2-3x-2=\left(x-\frac32\right)^2-\frac{17}{4}\ge-\frac{17}{4},
+\]
+其值域是 $[-17/4,\infty)$，未覆盖全部实数。
+
+再令 $A=\{1,2,3\}$、$B=\{x,y,z,w\}$、$C=\{a,b,c\}$，考虑四个函数
+\[
+\begin{aligned}
+g_1&=\{(1,y),(2,w),(3,x)\}:A\to B,\\
+g_2&=\{(x,b),(y,a),(z,c),(w,b)\}:B\to C,\\
+g_3&=\{(1,a),(2,c),(3,b)\}:A\to C,\\
+g_4&=\{(1,b),(2,b),(3,b)\}:A\to C.
+\end{aligned}
+\]
+$g_1,g_3$ 是单射，$g_2,g_4$ 不是单射；$g_2,g_3$ 是满射，$g_1,g_4$ 不是满射。
+
+\subsection*{第 10.2 节习题}
+\begin{enumerate}
+\item[\textbf{10.18}] 设 $A=\{w,x,y,z\}$、$B=\{r,s,t\}$，举出既非单射也非满射的函数 $f:A\to B$，并解释原因。
+\item[\textbf{10.19}] 举出有限集合 $A,B$ 和函数 $f:A\to B$、$g:B\to A$，使 $f$ 单射但不满射，而 $g$ 满射但不单射。
+\item[\textbf{10.20}] 对 $f:\mathbb Z\to\mathbb Z$，$f(n)=2n+1$，分别判断是否为（a）单射，（b）满射。
+\item[\textbf{10.21}] 对 $f:\mathbb Z\to\mathbb Z$，$f(n)=n-3$，分别判断是否为（a）单射，（b）满射。
+\item[\textbf{10.22}] 对 $f:\mathbb Z\to\mathbb Z$，$f(n)=5n+2$，分别判断是否为（a）单射，（b）满射。
+\item[\textbf{10.23}] 证明或否定：对任意非空集合 $A$，存在单射 $f:A\to\mathcal P(A)$。
+\item[\textbf{10.24}] 判断 $f:\mathbb R\to\mathbb R$，$f(x)=x^2+4x+9$ 是否（a）单射，（b）满射。
+\item[\textbf{10.25}] 是否存在一个从 $\mathbb R$ 到 $\mathbb R$ 的满射，它却不是单射？说明理由。
+\item[\textbf{10.26}] 分别举出函数 $f:\mathbb N\to\mathbb N$，使它（a）单射且满射；（b）单射但不满射；（c）满射但不单射；（d）既非单射也非满射。
+\item[\textbf{10.27}] 令 $A=\{2,3,4,5\}$、$B=\{6,8,10\}$。定义 $aRb$ 当且仅当 $a\mid b$ 且 $b/a+1$ 是素数。（a）$R$ 是从 $A$ 到 $B$ 的函数吗？（b）若是，判断是否单射和（或）满射。
+\item[\textbf{10.28}] 令 $A=\{2,4,6\}$、$B=\{1,3,4,7,9\}$，定义 $af b$ 当且仅当 $5\mid(ab+1)$。$f$ 是单射吗？
+\item[\textbf{10.29}] 设函数 $f$ 的定义域为 $A$，$C,D\subseteq A$。证明若 $f$ 是单射，则
+\[
+f(C\cap D)=f(C)\cap f(D).
+\]
+\end{enumerate}
+
+\section{双射}\label{sec:bijective-functions}
+函数 $f:A\to B$ 若既是单射又是满射，就称为\emph{双射}（或\emph{一一对应}）。对于有限集合，单射要求 $|A|\le|B|$、满射要求 $|A|\ge|B|$，因此双射要求 $|A|=|B|$；反之，两个同样大小的有限集合间一定存在双射。无限集合的情况在下一章讨论。
+
+当 $A=\{a,b,c\}$、$B=\{x,y,z\}$ 时，存在六种双射：
+\[
+\begin{aligned}
+f_1&=\{(a,x),(b,y),(c,z)\},&
+f_2&=\{(a,y),(b,z),(c,x)\},\\
+f_3&=\{(a,z),(b,x),(c,y)\},&
+f_4&=\{(a,y),(b,x),(c,z)\},\\
+f_5&=\{(a,z),(b,y),(c,x)\},&
+f_6&=\{(a,x),(b,z),(c,y)\}.
+\end{aligned}
+\]
+
+\noindent\textbf{定理 10.7}\quad 若有限集 $A,B$ 满足 $|A|=|B|=n$，则从 $A$ 到 $B$ 恰有 $n!$ 个双射。
+\begin{proof}
+设 $A=\{a_1,\ldots,a_n\}$。为定义双射，$a_1$ 的像有 $n$ 种选择；选定后 $a_2$ 的像有 $n-1$ 种；同理 $a_3$ 的像有 $n-2$ 种，依次类推，最后 $a_n$ 只有一种选择。选择数相乘得
+\[
+n(n-1)\cdots2\cdot1=n!.
+\]
+\end{proof}
+
+\noindent\textbf{定理 10.8}\quad 设 $A,B$ 是满足 $|A|=|B|$ 的有限非空集合。函数 $f:A\to B$ 为单射，当且仅当它为满射。
+\begin{proof}
+令 $|A|=|B|=n$。若 $f$ 为单射，则 $A$ 的 $n$ 个元素有 $n$ 个不同的像，刚好覆盖 $B$，故它满射。反过来，若 $f$ 满射，$B$ 的 $n$ 个元素全有原像，$A$ 中只有 $n$ 个元素，因而这些原像必须两两不同，$f$ 为单射。
+\end{proof}
+
+这一结论对无限集合一般不成立。例如 $f:\mathbb Z\to\mathbb Z$，$f(n)=2n$ 是单射但不满射。再定义 $g:\mathbb N\to\mathbb N$ 为
+\[
+g(1)=1,\qquad g(n)=n-1\quad(n\ge2),
+\]
+则它满射但不单射，因为 $g(1)=g(2)=1$。
+
+对非空集合 $A$，\emph{恒等函数} $i_A:A\to A$ 定义为 $i_A(a)=a$。例如在 $S=\{1,2,3\}$ 上，
+\[
+i_S=\{(1,1),(2,2),(3,3)\}.
+\]
+任意非空集合上的恒等函数都是双射。若论域明确，也可简记为 $i$。
+
+\noindent\textbf{结论 10.9}\quad 函数
+\[
+f:\mathbb R-\{2\}\to\mathbb R-\{3\},\qquad
+f(x)=\frac{3x}{x-2}
+\]
+是双射。
+\begin{proof}
+若 $a,b\ne2$ 且 $f(a)=f(b)$，则
+\[
+\frac{3a}{a-2}=\frac{3b}{b-2}
+\quad\Longrightarrow\quad
+3a(b-2)=3b(a-2)
+\quad\Longrightarrow\quad a=b.
+\]
+所以 $f$ 是单射。
+
+任取 $r\in\mathbb R-\{3\}$，取 $x=\frac{2r}{r-3}$。因为 $r\ne3$，该式有定义；又若 $x=2$，则 $2r=2r-6$，矛盾，所以 $x\ne2$。代入得
+\[
+f(x)=\frac{3(2r/(r-3))}{2r/(r-3)-2}
+=\frac{6r}{2r-2(r-3)}=r.
+\]
+因此 $f$ 满射，故为双射。
+\end{proof}
+
+\noindent\textbf{证明分析}\quad 为找到满射证明所需的 $x$，可先求解 $3x/(x-2)=r$，由 $3x=r(x-2)$ 得 $x=2r/(r-3)$。关键条件 $r\ne3$ 保证除法合法，且构造得到的 $x$ 不等于 $2$。\hfill$\diamond$
+
+关系 $f\subseteq A\times B$ 是函数的条件可分成两项：
+（1）对每个 $a\in A$，存在 $b\in B$ 使 $(a,b)\in f$；
+（2）若 $(a,b),(a,c)\in f$，则 $b=c$。
+第二项称为像的\emph{唯一性}，也常称函数规则的\emph{良定义性}。当函数以等价类的代表元给出时，必须特别验证代表元不会改变结果。
+
+\noindent\textbf{结论 10.10}\quad 在 $\mathbb Z_4$ 上用
+\[
+f:\mathbb Z_4\to\mathbb Z_4,\qquad f([x])=[3x+1]
+\]
+定义的函数良定义且是双射。
+\begin{proof}
+若 $[a]=[b]$，则 $a-b=4k$（某个 $k\in\mathbb Z$）。于是
+\[
+(3a+1)-(3b+1)=3(a-b)=4(3k),
+\]
+故 $[3a+1]=[3b+1]$，说明更换代表元不会改变像，函数良定义。
+
+又有
+\[
+f([0])=[1],\quad f([1])=[0],\quad
+f([2])=[3],\quad f([3])=[2].
+\]
+四个像两两不同，且覆盖 $\mathbb Z_4$，所以 $f$ 为双射。
+\end{proof}
+
+\subsection*{第 10.3 节习题}
+\begin{enumerate}
+\item[\textbf{10.30}] 证明 $f:\mathbb R\to\mathbb R$，$f(x)=7x-2$ 是双射。
+\item[\textbf{10.31}] 在 $\mathbb Z_5$ 上定义 $f([a])=[2a+3]$。（a）证明它良定义；（b）判断它是否双射。
+\item[\textbf{10.32}] 证明函数
+\[
+f:\mathbb R-\{2\}\to\mathbb R-\{5\},\qquad
+f(x)=\frac{5x+1}{x-2}
+\]
+为双射。
+\item[\textbf{10.33}] 在闭区间 $A=[0,1]$ 上举出两个互不相同且都不是恒等函数的双射 $f_1,f_2:A\to A$。
+\item[\textbf{10.34}] 用数学归纳法证明定理~10.7。
+\item[\textbf{10.35}] 设有限非空集合 $A,B$，从 $A$ 到 $B$ 的关系 $R$ 满足 $\operatorname{range}(R)=B$。定义 $R$ 的\emph{支配数} $\gamma(R)$ 为满足「每个 $y\in B$ 都与某个 $x\in S$ 相关」的子集 $S\subseteq A$ 的最小基数。
+（a）若
+\[
+\begin{aligned}
+A&=\{1,2,3,4,5,6,7\},\quad B=\{a,b,c,d,e,f,g\},\\
+R&=\{(1,c),(1,e),(2,c),(2,f),(2,g),(3,b),(3,f),\\
+&\qquad(4,a),(4,c),(4,g),(5,a),(5,b),(5,c),\\
+&\qquad(6,d),(6,e),(7,a),(7,g)\},
+\end{aligned}
+\]
+求 $\gamma(R)$。（b）若 $R$ 是有限非空集合 $A$ 上的等价关系（$B=A$），$\gamma(R)$ 是什么？（c）若 $f:A\to B$ 是双射，$\gamma(f)$ 是什么？
+\item[\textbf{10.36}] 令 $A=\{a,b,c,d,e,f\}$、$B=\{u,v,w,x,y,z\}$，每个 $r\in A$ 关联一个列表 $L(r)\subseteq B$。目标是构造满足 $\varphi(r)\in L(r)$ 的\emph{列表函数} $\varphi:A\to B$。
+（a）若
+\[
+\begin{aligned}
+L(a)&=\{w,x,y\},&L(b)&=\{u,z\},&L(c)&=\{u,v\},\\
+L(d)&=\{u,w\},&L(e)&=\{u,x,y\},&L(f)&=\{v,y\},
+\end{aligned}
+\]
+是否存在双射列表函数？
+（b）若
+\[
+\begin{aligned}
+L(a)&=\{u,v,x,y\},&L(b)&=\{v,w,y\},&L(c)&=\{v,y\},\\
+L(d)&=\{u,w,x,z\},&L(e)&=\{v,w\},&L(f)&=\{w,y\},
+\end{aligned}
+\]
+是否存在双射列表函数？
+\end{enumerate}
+
+% --- 原分节：ch10-composition.tex ---
+% 原著第10章§10.4，印刷263—267页
+\section{函数的复合}\label{sec:composition-functions}
+对于实值函数 $f,g:\mathbb R\to\mathbb R$，我们熟悉按点相加或相乘所定义的新函数
+\[
+(f+g)(x)=f(x)+g(x),\qquad(fg)(x)=f(x)g(x).
+\]
+例如 $f(x)=x^2$、$g(x)=\sin x$ 时，
+\[
+(f+g)(x)=x^2+\sin x,\qquad(fg)(x)=x^2\sin x.
+\]
+微积分中的乘积求导法则为
+\[
+(fg)'(x)=f'(x)g(x)+f(x)g'(x).
+\]
+上述运算依赖于实数能相加、相乘；如果函数的陪域为符号集合 $\{a,b,c\}$，这些运算通常没有意义。
+
+但\emph{函数复合}不依赖数值运算。设 $A,B,C$ 为非空集合，$f:A\to B$、$g:B\to C$，则函数
+\[
+g\circ f:A\to C,\qquad(g\circ f)(a)=g(f(a))
+\]
+称为 $f$ 与 $g$ 的\emph{复合函数}。计算时先应用 $f$，再应用 $g$。
+
+例如令
+\[
+\begin{aligned}
+A&=\{1,2,3,4\},&B&=\{a,b,c,d\},&C&=\{r,s,t,u,v\},\\
+f&=\{(1,b),(2,d),(3,a),(4,a)\},\\
+g&=\{(a,u),(b,r),(c,r),(d,s)\}.
+\end{aligned}
+\]
+于是
+\[
+(g\circ f)(1)=g(b)=r,\quad
+(g\circ f)(2)=g(d)=s,
+\]
+而 $(g\circ f)(3)=(g\circ f)(4)=u$，所以
+\[
+g\circ f=\{(1,r),(2,s),(3,u),(4,u)\}.
+\]
+原书图~10.2通过箭头说明：从 $1$ 先沿 $f$ 的箭头到 $b$，再沿 $g$ 的箭头到 $r$。仅凭 $g\circ f$ 有定义，并不能断定 $f\circ g$ 有定义：上述例子中 $\operatorname{range}(g)=\{r,s,u\}$ 并非 $A$ 的子集，因此不能依次将 $g$ 的像再代入 $f$。
+
+在某些情况下两种复合都有定义，但不必相等。特别地，对实值函数求导，复合函数的链式法则为
+\[
+(g\circ f)'(x)=g'(f(x))f'(x).
+\]
+
+\noindent\textbf{定理 10.11}\quad 设 $f:A\to B$、$g:B\to C$。
+（a）若 $f,g$ 都是单射，则 $g\circ f$ 也是单射；
+（b）若 $f,g$ 都是满射，则 $g\circ f$ 也是满射。
+\begin{proof}
+（a）设 $a_1,a_2\in A$ 且 $(g\circ f)(a_1)=(g\circ f)(a_2)$，即
+\[
+g(f(a_1))=g(f(a_2)).
+\]
+由于 $g$ 是单射，$f(a_1)=f(a_2)$；由于 $f$ 也是单射，$a_1=a_2$。所以复合函数是单射。
+
+（b）任取 $c\in C$。由于 $g$ 满射，存在 $b\in B$ 满足 $g(b)=c$；由于 $f$ 满射，存在 $a\in A$ 满足 $f(a)=b$。因此
+\[
+(g\circ f)(a)=g(f(a))=g(b)=c.
+\]
+每个 $c$ 都有原像，故 $g\circ f$ 满射。
+\end{proof}
+
+\noindent\textbf{推论 10.12}\quad 若 $f:A\to B$、$g:B\to C$ 都是双射，则 $g\circ f:A\to C$ 也是双射。
+
+复合函数的另一个重要性质是结合律。
+
+\noindent\textbf{定理 10.13}\quad 设 $f:A\to B$、$g:B\to C$、$h:C\to D$，其中各集合非空。则
+\[
+(h\circ g)\circ f=h\circ(g\circ f).
+\]
+\begin{proof}
+任取 $a\in A$，两边在 $a$ 处的值分别为
+\[
+((h\circ g)\circ f)(a)=h(g(f(a)))
+\quad\text{与}\quad
+(h\circ(g\circ f))(a)=h(g(f(a))).
+\]
+因此两个函数对所有 $a\in A$ 的像相等，故两函数相等。
+\end{proof}
+
+以上为方便，通常要求 $f:A\to B$、$g:B\to C$。严格说来，更宽松的条件就足够：若 $g$ 的定义域为 $B'$，且 $\operatorname{range}(f)\subseteq B'$，则 $g\circ f$ 仍有定义。
+
+\noindent\textbf{例 10.14}\quad 令
+\[
+\begin{aligned}
+A&=\{-3,-2,\ldots,3\},\quad B=\{0,1,\ldots,10\},\\
+B'&=\{0,1,4,5,8,9\},\quad C=\{1,2,\ldots,10\}.
+\end{aligned}
+\]
+定义 $f:A\to B$ 为 $f(n)=n^2$，$g:B'\to C$ 为 $g(n)=n+1$。
+（a）证明 $g\circ f:A\to C$ 有定义；（b）求 $(g\circ f)(n)$。
+
+\noindent\textbf{解}\quad（a）由于 $f(A)=\{0,1,4,9\}\subseteq B'$，每个 $f(n)$ 都在 $g$ 的定义域中，故复合有定义。（b）对 $n\in A$，
+\[
+(g\circ f)(n)=g(n^2)=n^2+1.
+\]\hfill$\diamond$
+
+\subsection*{第 10.4 节习题}
+\begin{enumerate}
+\item[\textbf{10.37}] 令 $A=\{1,2,3,4\}$、$B=\{a,b,c\}$、$C=\{w,x,y,z\}$，函数
+\[
+f=\{(1,b),(2,c),(3,c),(4,a)\}:A\to B,\quad
+g=\{(a,x),(b,y),(c,x)\}:B\to C.
+\]
+求 $g\circ f$。
+\item[\textbf{10.38}] 在 $\mathbb R$ 上定义 $f(x)=3x^2+1$、$g(x)=5x-3$。分别求 $(g\circ f)(1)$ 和 $(f\circ g)(1)$。
+\item[\textbf{10.39}] 在 $\mathbb Z_{10}$ 上定义 $f([a])=[3a]$、$g([a])=[7a]$。（a）求 $g\circ f$ 和 $f\circ g$；（b）可以得出什么结论？
+\item[\textbf{10.40}] 设 $A,B$ 非空，$f:A\to B$。证明
+\[
+f\circ i_A=f,\qquad i_B\circ f=f.
+\]
+\item[\textbf{10.41}] 设 $A$ 非空，$f:A\to A$。证明：若 $f\circ f=i_A$，则 $f$ 是双射。
+\item[\textbf{10.42}] 分别证明或否定：
+（a）若 $f:A\to B$、$g:B\to C$ 都为双射，则 $g\circ f:A\to C$ 为双射；
+（b）若 $g$ 为满射，则 $g\circ f$ 为满射；
+（c）若 $g$ 为单射，则 $g\circ f$ 为单射；
+（d）存在 $f:A\to B$ 不满射，但 $g\circ f:A\to C$ 满射；
+（e）存在 $f:A\to B$ 非单射，但 $g\circ f:A\to C$ 单射。
+\item[\textbf{10.43}] 对非空集合 $A,B,C$ 及 $f:A\to B,g:B\to C$：
+（a）分别用直接证明法、逆否证明法与反证法证明：若 $g\circ f$ 单射，则 $f$ 单射；
+（b）否定「若 $g\circ f$ 单射，则 $g$ 单射」。
+\item[\textbf{10.44}] 令 $A=\{4k:k\in\mathbb Z\}$、$B=\{8k:k\in\mathbb Z\}$、$B'=\{2k:k\in\mathbb Z\}$，定义
+\[
+f:A\times A\to B,\ f(x,y)=xy,\qquad
+g:B'\to\mathbb Z,\ g(n)=n/2.
+\]
+（a）证明 $g\circ f:A\times A\to\mathbb Z$ 有定义；
+（b）求 $(g\circ f)(4k,4\ell)$（$k,\ell\in\mathbb Z$）。
+\item[\textbf{10.45}] 令 $A$ 为偶整数集、$B$ 为奇整数集，定义 $f:A\times B\to B\times A$、$f(a,b)=(a+b,a)$，以及 $g:B\times A\to B\times B$、$g(c,d)=(c+d,c)$。（a）求 $(g\circ f)(18,11)$；（b）判断 $g\circ f$ 是否单射；（c）是否满射？
+\item[\textbf{10.46}] 令 $A$ 为奇整数集、$B$ 为偶整数集，定义 $f:A\times B\to A\times A$、$f(a,b)=(3a-b,a+b)$，以及 $g:A\times A\to B\times A$、$g(c,d)=(c-d,2c+d)$。（a）求 $(g\circ f)(3,8)$；（b）判断 $g\circ f$ 是否单射；（c）是否满射？
+\item[\textbf{10.47}] 对定义域、陪域均为 $\mathbb R$ 的函数 $f,g,h$，证明或否定：
+\[
+\text{（a） }(g+h)\circ f=(g\circ f)+(h\circ f),\qquad
+\text{（b） }f\circ(g+h)=(f\circ g)+(f\circ h).
+\]
+\item[\textbf{10.48}] 函数 $f:(0,1)\to(-1,1)$ 定义为 $f(x)=2x-1$，且已知复合函数 $g\circ f:(0,1)\to\mathbb R$ 满足
+\[
+(g\circ f)(x)=\frac{4x-1}{2\sqrt{x-x^2}}.
+\]
+求函数 $g$。
+\end{enumerate}
+
+% --- 原分节：ch10-inverse-functions.tex ---
+% 原著第10章§10.5，印刷267—274页；初译
+\section{反函数}\label{sec:inverse-functions}
+每个双射都对应另一个双射。第九章讨论关系时，我们已定义从 $A$ 到 $B$ 的关系 $R$ 的\emph{逆关系}：
+\[
+R^{-1}=\{(b,a):(a,b)\in R\}\subseteq B\times A.
+\]
+例如从 $A=\{a,b,c,d\}$ 到 $B=\{1,2,3\}$ 的关系
+\[
+R=\{(a,1),(a,3),(c,2),(c,3),(d,1)\}
+\]
+的逆关系为
+\[
+R^{-1}=\{(1,a),(3,a),(2,c),(3,c),(1,d)\}.
+\]
+
+每个函数 $f:A\to B$ 也是关系，因此有逆关系 $f^{-1}$。什么时候这个逆关系也是从 $B$ 到 $A$ 的\emph{函数}？若它是函数，必须以全部 $B$ 为定义域，因此 $f$ 应为满射；它还必须使每个 $b\in B$ 只有一个原像，因此 $f$ 也应为单射。下面的定理将此观察严格化。
+
+\noindent\textbf{定理 10.15}\quad 设 $f:A\to B$ 是函数，则逆关系 $f^{-1}$ 是从 $B$ 到 $A$ 的函数，当且仅当 $f$ 是双射。而且若 $f$ 是双射，那么 $f^{-1}:B\to A$ 也为双射。
+\begin{proof}
+先设 $f^{-1}:B\to A$ 是函数。若 $f(a_1)=f(a_2)=y$，则
+\[
+(y,a_1),(y,a_2)\in f^{-1}.
+\]
+由于 $f^{-1}$ 为函数，同一 $y$ 的像唯一，$a_1=a_2$，故 $f$ 单射。再任取 $b\in B$，由 $f^{-1}$ 在 $b$ 处有像，存在 $a\in A$ 使 $(b,a)\in f^{-1}$，也就是 $(a,b)\in f$，故 $f(a)=b$。这说明 $f$ 满射，因此是双射。
+
+反过来，若 $f$ 是双射，对每个 $b\in B$，由满射性存在 $a\in A$ 使 $(a,b)\in f$，所以 $(b,a)\in f^{-1}$；由单射性这样的 $a$ 唯一。故 $f^{-1}$ 是函数。
+
+最后，若 $f^{-1}(b_1)=f^{-1}(b_2)=a$，则 $(a,b_1),(a,b_2)\in f$。因为 $f$ 为函数，所以 $b_1=b_2$，即 $f^{-1}$ 单射。对任意 $a\in A$，由 $f$ 是函数，存在 $b\in B$ 使 $f(a)=b$；于是 $f^{-1}(b)=a$，故 $f^{-1}$ 满射。
+\end{proof}
+
+当 $f$ 双射时，逆关系 $f^{-1}$ 称为 $f$ 的\emph{反函数}。这时
+\[
+f^{-1}\circ f=i_A,\qquad f\circ f^{-1}=i_B.
+\]
+也就是说，先用 $f$ 再用 $f^{-1}$，或反过来，都回到原来的元素。注意本节的\emph{反函数}与第~10.1~节定义的\emph{原像集}使用相同的 $f^{-1}$ 记号，但后者对不具备双射性的函数也有意义。
+
+\noindent\textbf{定理 10.16}\quad 若 $f:A\to B$、$g:B\to A$ 满足
+\[
+g\circ f=i_A,\qquad f\circ g=i_B,
+\]
+则 $f,g$ 都是双射，并且 $g=f^{-1}$。
+\begin{proof}
+若 $f(a_1)=f(a_2)$，在两边应用 $g$ 得
+\[
+a_1=(g\circ f)(a_1)=(g\circ f)(a_2)=a_2.
+\]
+所以 $f$ 单射。任取 $b\in B$，令 $a=g(b)$，则 $f(a)=f(g(b))=(f\circ g)(b)=b$，所以 $f$ 满射。于是 $f$ 双射，反函数存在。
+
+任取 $b\in B$，因为 $f$ 满射，可设 $f(a)=b$。于是
+\[
+g(b)=g(f(a))=(g\circ f)(a)=a=f^{-1}(b).
+\]
+故 $g=f^{-1}$；因定理~10.15，$g$ 也为双射。
+\end{proof}
+
+\noindent\textbf{例 10.17}\quad 已知
+\[
+f:\mathbb R-\{2\}\to\mathbb R-\{3\},\qquad
+f(x)=\frac{3x}{x-2}
+\]
+为双射。求 $f^{-1}(x)$。
+
+\noindent\textbf{解}\quad 由 $f(f^{-1}(x))=x$，
+\[
+\frac{3f^{-1}(x)}{f^{-1}(x)-2}=x,
+\]
+整理得 $(x-3)f^{-1}(x)=2x$，因此
+\[
+f^{-1}(x)=\frac{2x}{x-3},\qquad x\ne3.
+\]\hfill$\diamond$
+
+\noindent\textbf{证明分析}\quad 求反函数也可先令 $y=3x/(x-2)$，解出 $x=2y/(y-3)$，再将变量名对换。关键是先有函数双射的保证，再把求解结果验证为反函数；不能把代数操作替代函数存在性证明。\hfill$\diamond$
+
+\noindent\textbf{例 10.18}\quad 定义
+\[
+f:\mathbb R\to\mathbb R,\qquad f(x)=\frac{x^3+1}{2}.
+\]
+（a）证明 $f$ 是双射；（b）求 $f^{-1}(x)$。
+
+\noindent\textbf{解}\quad（a）若 $f(a)=f(b)$，则 $a^3=b^3$，所以 $a=b$，证明单射。任取 $r\in\mathbb R$，令 $x=\sqrt[3]{2r-1}$，就有 $f(x)=r$，证明满射。
+（b）由 $(f^{-1}(x))^3+1=2x$ 得
+\[
+f^{-1}(x)=\sqrt[3]{2x-1}.
+\]\hfill$\diamond$
+
+\noindent\textbf{例 10.19}\quad 定义
+\[
+f:[0,1]\to[0,1],\qquad f(x)=\sqrt{1-x^2}.
+\]
+（a）证明双射；（b）求反函数。
+
+\noindent\textbf{解}\quad（a）若 $f(a)=f(b)$，平方可得 $a^2=b^2$，而 $a,b\ge0$，故 $a=b$。任取 $r\in[0,1]$，令 $x=\sqrt{1-r^2}\in[0,1]$，则 $f(x)=r$。因此双射。
+（b）由 $f(f^{-1}(x))=x$ 和两个函数值非负，得
+\[
+f^{-1}(x)=\sqrt{1-x^2}=f(x).
+\]\hfill$\diamond$
+
+并非总能用简单的代数公式表示反函数。例如 $f:\mathbb R\to(0,\infty)$，$f(x)=e^x$ 是双射，其反函数是 $\ln x$。若 $f:A\to B$ 仅为单射、不满射，可以将陪域缩小到 $f(A)$，得到双射
+\[
+g:A\to f(A),\qquad g(x)=f(x),
+\]
+从而 $g^{-1}:f(A)\to A$ 存在。例如 $f:\mathbb Z\to\mathbb Z$，$f(n)=2n$ 不满射，但缩小陪域到偶整数集 $E$ 后，$g:\mathbb Z\to E$ 是双射，且 $g^{-1}(n)=n/2$。
+
+本章以另一类重要双射结束。非空集合 $A$ 上的\emph{置换}就是从 $A$ 到自身的双射。对 $n$ 元集合，定理~10.7 表明共有 $n!$ 个置换。
+
+以 $A=\{1,2,3\}$ 为例，置换可用两行记号表示：上行为自变量，下行为其像。
+\[
+\begin{aligned}
+\alpha_1&=\begin{pmatrix}1&2&3\\1&2&3\end{pmatrix},&
+\alpha_2&=\begin{pmatrix}1&2&3\\1&3&2\end{pmatrix},&
+\alpha_3&=\begin{pmatrix}1&2&3\\3&2&1\end{pmatrix},\\
+\alpha_4&=\begin{pmatrix}1&2&3\\2&1&3\end{pmatrix},&
+\alpha_5&=\begin{pmatrix}1&2&3\\2&3&1\end{pmatrix},&
+\alpha_6&=\begin{pmatrix}1&2&3\\3&1&2\end{pmatrix}.
+\end{aligned}
+\]
+例如
+\[
+\alpha_2\circ\alpha_5
+=\begin{pmatrix}1&2&3\\3&2&1\end{pmatrix}=\alpha_3.
+\]
+置换复合仍是置换，并满足结合律；每个置换都有逆置换。将 $\alpha_5$ 的两行交换后按上行 $1,2,3$ 重新排列，可得
+\[
+\alpha_5^{-1}=\begin{pmatrix}1&2&3\\3&1&2\end{pmatrix}=\alpha_6.
+\]
+$\{1,2,\ldots,n\}$ 的全体 $n!$ 个置换构成的集合记为 $S_n$。第十五章的群论将进一步讨论这些性质。
+
+\subsection*{第 10.5 节习题}
+\begin{enumerate}
+\item[\textbf{10.49}] 令 $A=\{a,b,c\}$，举出函数 $f:A\to A$，使其逆关系 $f^{-1}$ 不是函数。
+\item[\textbf{10.50}] 证明 $f:\mathbb R\to\mathbb R$，$f(x)=4x-3$ 为双射，并求 $f^{-1}(x)$。
+\item[\textbf{10.51}] 证明
+\[
+f:\mathbb R-\{3\}\to\mathbb R-\{5\},\qquad f(x)=\frac{5x}{x-3}
+\]
+为双射，并求其反函数。
+\item[\textbf{10.52}] 函数 $f(x)=2x+1$、$g(x)=3x-5$ 都是从 $\mathbb R$ 到 $\mathbb R$ 的双射。求 $g\circ f^{-1}$ 的反函数。
+\item[\textbf{10.53}] 若 $|A|=|B|=3$，从 $A$ 到 $B$ 的函数中，有多少个存在反函数？
+\item[\textbf{10.54}] 在 $\mathbb R$ 上定义 $f(x)=2x+3$、$g(x)=-3x+5$。（a）证明 $f$ 单射且满射；（b）证明 $g$ 单射且满射；（c）求 $g\circ f$；（d）求 $f^{-1},g^{-1}$；（e）求 $(g\circ f)^{-1}$ 与 $f^{-1}\circ g^{-1}$。
+\item[\textbf{10.55}] 令 $A=\mathbb R-\{1\}$、$f:A\to A$，$f(x)=x/(x-1)$。（a）证明 $f$ 双射；（b）求 $f^{-1}$；（c）求 $f\circ f\circ f$。
+\item[\textbf{10.56}] 设 $f:A\to B$、$g,h:B\to C$，各集合非空。分别证明或否定：（a）若 $g\circ f=h\circ f$，则 $g=h$；（b）若 $f$ 单射且 $g\circ f=h\circ f$，则 $g=h$。
+\item[\textbf{10.57}] 设 $f:\mathbb R\to\mathbb R$，
+\[
+f(x)=\begin{cases}
+\dfrac1{x-1},&x<1,\\[3pt]
+\sqrt{x-1},&x\ge1.
+\end{cases}
+\]
+（a）证明 $f$ 为双射；（b）求 $f^{-1}$。
+\item[\textbf{10.58}] 若 $f:A\to B$、$g:B\to A$ 满足 $f\circ g=i_B$，证明：如果 $g$ 满射，则 $g\circ f=i_A$。
+\item[\textbf{10.59}] 设 $f:A\to B$ 为双射，$g,h:B\to C$，且 $g\circ f=h\circ f$。证明 $g=h$。
+\item[\textbf{10.60}] 在 $S_5$ 中给定
+\[
+\alpha=\begin{pmatrix}1&2&3&4&5\\2&3&4&5&1\end{pmatrix},
+\quad
+\beta=\begin{pmatrix}1&2&3&4&5\\3&5&2&4&1\end{pmatrix}.
+\]
+求 $\alpha\circ\beta$ 与 $\beta^{-1}$。
+\item[\textbf{10.61}] 在 $S_6$ 中给定
+\[
+\alpha=\begin{pmatrix}1&2&3&4&5&6\\2&6&4&1&5&3\end{pmatrix},
+\quad
+\beta=\begin{pmatrix}1&2&3&4&5&6\\5&3&6&2&1&4\end{pmatrix}.
+\]
+（a）求 $\alpha^{-1},\beta^{-1}$；（b）求 $\alpha\circ\beta$、$\beta\circ\alpha$。
+\item[\textbf{10.62}] 证明：对任意整数 $n\ge3$，存在 $\alpha,\beta\in S_n$，使 $\alpha\circ\beta\ne\beta\circ\alpha$。
+\end{enumerate}
+
+% --- 原分节：ch10-supplemental-exercises.tex ---
+% 原著第10章补充习题，印刷274—277页
+\section*{第 10 章补充习题}\addcontentsline{toc}{section}{第 10 章补充习题}
+\begin{enumerate}
+\item[\textbf{10.63}] 设 $f:\mathbb R\to\mathbb R$，$f(x)=x^2+3x+4$。
+（a）证明 $f$ 非单射；
+（b）找出所有满足 $f(r_1)=f(r_2)$ 的实数对 $(r_1,r_2)$；
+（c）证明 $f$ 非满射；
+（d）找出所有不在 $f$ 值域中的实数构成的集合 $S$；
+（e）集合 $S$ 与哪个熟知的集合有关？
+\item[\textbf{10.64}] 设 $f:\mathbb R\to\mathbb R$，$f(x)=x^2+ax+b$，其中 $a,b\in\mathbb R$。证明 $f$ 不是单射。提示：可以按 $a=0$ 与 $a\ne0$ 分情况。
+\item[\textbf{10.65}] 第~10.2~节结论~10.4 证明 $f(x)=3x-5$ 是单射。将其推广：证明若 $a,b\in\mathbb R$ 且 $a\ne0$，则
+\[
+f:\mathbb R\to\mathbb R,\qquad f(x)=ax+b
+\]
+为单射。
+\item[\textbf{10.66}] 评析下面声称的证明。
+
+\noindent\textbf{结论}\quad 函数
+\[
+f:\mathbb R-\{1\}\to\mathbb R-\{3\},\quad f(x)=\frac{3x}{x-1}
+\]
+是双射。
+
+\noindent\textbf{声称的证明}\quad 若 $f(a)=f(b)$（$a,b\ne1$），则
+\[
+\frac{3a}{a-1}=\frac{3b}{b-1}
+\ \Longrightarrow\ 3a(b-1)=3b(a-1)
+\ \Longrightarrow\ 3ab-3a=3ab-3b,
+\]
+故 $a=b$，是单射。
+
+要证明满射，设 $f(x)=r$，于是
+\[
+\frac{3x}{x-1}=r,\quad 3x=r(x-1),\quad
+x(3-r)=-r.
+\]
+由于 $r\ne3$，可得 $x=r/(r-3)$。代回
+\[
+f\left(\frac r{r-3}\right)
+=\frac{3r/(r-3)}{r/(r-3)-1}=\frac{3r}{3}=r.
+\]
+因此 $f$ 满射。
+\item[\textbf{10.67}] 对下列函数，判断是否单射、是否满射，并说明理由：
+（a）$f:\mathbb R^2\to\mathbb R^2$，$f(x,y)=(3x-2,5y+7)$；
+（b）$g:\mathbb Z^2\to\mathbb Z^2$，$g(m,n)=(n+6,2-m)$；
+（c）$h:\mathbb Z^2\to\mathbb Z^2$，$h(r,s)=(2r+1,4s+3)$；
+（d）$\varphi:\mathbb Z^2\to S$，$S=\{a+b\sqrt2:a,b\in\mathbb Z\}$，$\varphi(a,b)=a+b\sqrt2$；
+（e）$\alpha:\mathbb R\to\mathbb R^2$，$\alpha(x)=(x^2,2x+1)$。
+\item[\textbf{10.68}] 设 $S$ 为非空集合，证明存在单射
+\[
+f:\mathcal P(S)\longrightarrow\mathcal P(\mathcal P(S)).
+\]
+\item[\textbf{10.69}] 令 $A=\{a,b,c,d,e\}$，$f=\{(a,c),(b,e),(c,d),(d,b),(e,a)\}$ 是从 $A$ 到 $A$ 的双射。
+（a）证明可将 $A$ 的五个元素排成一个序列，使前四个元素的像都恰为右邻元素，而最后一个元素的像是第一个元素；
+（b）说明并非每个 $A$ 上的双射都可以如此排列。
+\item[\textbf{10.70}] 原书设 $A=\mathbb R-\{0\}$，定义 $f:A\to A$，$f(x)=1-\frac1x$。
+（a）证明 $f\circ f\circ f=i_A$；（b）求 $f^{-1}$。
+\footnote{原题按原书保留，但取 $x=1\in A$ 得 $f(1)=0\notin A$，因而按题设 $f$ 并不是到 $A$ 的函数。该题在正式质检时必须作为原书定义域／陪域疑点核验，而不可按原文直接声称三重复合成立。}
+\item[\textbf{10.71}] 举出有限非空集合 $A$ 和双射 $f:A\to A$，使
+$f\ne i_A$、$f\circ f\ne i_A$，但 $f\circ f\circ f=i_A$。
+\item[\textbf{10.72}] 对非空集合 $A,B$，设 $f:A\to B$、$g:B\to A$ 满足 $g\circ f=i_A$。
+（a）证明 $f$ 单射、$g$ 满射；
+（b）说明 $f$ 不一定满射；
+（c）说明 $g$ 不一定单射；
+（d）证明若 $f$ 满射，则 $g$ 单射；
+（e）证明若 $g$ 单射，则 $f$ 满射；
+（f）把（d）（e）合并成一个命题。
+\item[\textbf{10.73}] 令 $A=\{1,2\}$、$B=\{1,-1,2,-2\}$、$C=\{1,2,3,4\}$。定义从 $A$ 到 $B$ 的关系
+\[
+f=\{(1,1),(1,-1),(2,2),(2,-2)\}
+\]
+以及从 $B$ 到 $C$ 的关系
+\[
+g=\{(1,1),(-1,1),(2,4),(-2,4)\}.
+\]
+再定义复合关系
+\[
+gf=\{(x,z):\exists y\in B,\ (x,y)\in f\text{ 且 }(y,z)\in g\}.
+\]
+虽然 $f$ 不是函数，$gf$ 却是从 $A$ 到 $C$ 的函数。解释原因。
+\item[\textbf{10.74}] 在 $\mathbb R$ 上定义关系
+\[
+f=\{(x,y):x\in\mathbb R,\ y=x\text{ 或 }y=-x\},
+\]
+并定义 $g:\mathbb R\to\mathbb R$，$g(x)=x^2$。令
+\[
+gf=\{(x,z):\exists y\in\mathbb R,\ (x,y)\in f,\ (y,z)\in g\}.
+\]
+（a）解释为何 $f$ 不是函数；（b）证明 $gf$ 是函数并显式写出；（c）说明为什么非函数 $f$ 与函数 $g$ 的复合关系在此仍是函数。
+\item[\textbf{10.75}] 令 $A=\{1,2\}$、$B=\{1,2,3,4\}$、$C=\{1,2,3,4,5,6\}$。举出函数 $f:A\to B$ 和一个不是函数的关系 $g\subseteq B\times C$，使复合关系
+\[
+gf=\{(x,z):\exists y\in B,\ (x,y)\in f,\ (y,z)\in g\}
+\]
+是从 $A$ 到 $C$ 的函数。
+\item[\textbf{10.76}] 令 $\mathcal F$ 为从 $\mathbb R$ 到 $\mathbb R$ 的所有函数组成的集合。定义 $fRg$ 当且仅当存在常数 $C$，使所有实数 $x$ 满足 $f(x)=g(x)+C$。
+（a）证明 $R$ 是等价关系；
+（b）若 $f$ 在 $\mathbb R$ 上处处可导，利用导数描述等价类 $[f]$ 中的函数。
+\item[\textbf{10.77}] 令 $S$ 为全体正奇整数。定义 $F:\mathbb N\to S$：对 $n\in\mathbb N$，若
+\[
+3n+1=2^mk,\qquad m\ge0,\ k\in S,
+\]
+则 $F(n)=k$。分别证明或否定：（a）$F$ 单射；（b）$F$ 满射。
+\item[\textbf{10.78}] 定义 $F:\mathbb N\to\mathbb N\cup\{0\}$：若
+\[
+3n+1=2^mk,\qquad m\ge0,\ k\text{ 为奇整数},
+\]
+则 $F(n)=m$。分别证明或否定：（a）$F$ 单射；（b）$F$ 满射。
+\item[\textbf{10.79}] 已知
+\[
+\frac{\mathrm d}{\mathrm dx}\ln x=\frac1x,\qquad
+\frac{\mathrm d}{\mathrm dx}x^n=nx^{n-1}.
+\]
+设 $f:\mathbb R^+\to\mathbb R$，$f(x)=\ln x$。证明对任意正整数 $n$，
+\[
+f^{(n)}(x)=\frac{(-1)^{n+1}(n-1)!}{x^n}.
+\]
+\item[\textbf{10.80}] 设 $f:\mathbb R\to\mathbb R$，$f(x)=xe^{-x}$。证明对任意正整数 $n$，
+\[
+f^{(n)}(x)=(-1)^ne^{-x}(x-n).
+\]
+\item[\textbf{10.81}] 在模整数类上定义 $h:\mathbb Z_{16}\to\mathbb Z_{24}$，$h([a])=[3a]$。
+（a）证明它良定义；
+（b）对 $\mathbb Z_{16}$ 的子集
+\[
+A=\{[0],[3],[6],[9],[12],[15]\},\quad B=\{[0],[8]\},
+\]
+求 $h(A)$ 和 $h(B)$；
+（c）对 $\mathbb Z_{24}$ 的子集
+\[
+C=\{[0],[6],[16],[18]\},\quad D=\{[4],[8],[16]\},
+\]
+求 $h^{-1}(C)$ 和 $h^{-1}(D)$。
+\item[\textbf{10.82}] 设非零实数 $s,t$，定义
+\[
+f:\mathbb R-\{t\}\to\mathbb R-\{s\},\qquad
+f(x)=\frac{sx}{x-t}.
+\]
+（a）证明 $f$ 为双射；（b）求 $f^{-1}(x)$。
+\item[\textbf{10.83}] 设 $f:\mathbb R\to\mathbb R$，$f(x)=\sqrt[3]{1-x^3}$。
+（a）证明 $f$ 是双射；（b）求其反函数。
+\item[\textbf{10.84}] 设全集为 $U$，$A\subseteq U$。函数 $g_A:U\to\{0,1\}$ 定义为
+\[
+g_A(x)=\begin{cases}1,&x\in A,\\0,&x\notin A.\end{cases}
+\]
+验证：
+（a）对所有 $x\in U$，$g_U(x)=1$；
+（b）对所有 $x\in U$，$g_\varnothing(x)=0$；
+（c）若 $U=\mathbb R,A=[0,\infty)$，则对每个 $x\in\mathbb R$，$(g_A\circ g_A)(x)=1$；
+（d）若 $A,B\subseteq U$，$C=A\cap B$，则 $g_C=g_Ag_B$（逐点相乘）；
+（e）对 $A\subseteq U$，每个 $x\in U$ 满足 $g_{\overline A}(x)=1-g_A(x)$。
+\item[\textbf{10.85}] （a）设 $S=\{a,b,c,d\}$，$T$ 为 $S$ 的全部六个二元素子集。证明存在单射 $f:S\to\{0,1,2,\ldots,|T|\}$，使
+\[
+g:T\to\{1,\ldots,|T|\},\quad
+g(\{i,j\})=|f(i)-f(j)|
+\]
+为双射。
+（b）若 $S=\{a,b,c,d,e\}$，$T$ 为其全部十个二元素子集，证明不存在单射 $f:S\to\{0,1,\ldots,|T|\}$ 使上式定义的 $g:T\to\{1,\ldots,|T|\}$ 为双射。
+（c）对（b）的 $S,T$，证明存在单射 $f:S\to\{0,1,\ldots,|T|+2\}$，使同样定义的
+\[
+g:T\to\{1,\ldots,|T|+2\}
+\]
+为单射。
+（d）根据（b）（c），提出并回答一个自然的新问题。
+\end{enumerate}
+
+原书第~10~章配套演示材料：\url{https://goo.gl/MrqVnH}。
+

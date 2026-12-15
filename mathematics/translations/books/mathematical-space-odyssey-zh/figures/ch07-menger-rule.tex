@@ -1,0 +1,24 @@
+% 门格尔海绵首次迭代的三层截面：每层3x3，保留8+4+8=20个子立方体。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.72]
+\foreach \z/\dx in {0/0,1/4.5,2/9}{
+ \begin{scope}[shift={(\dx,0)}]
+ \foreach \x in {0,1,2}{
+ \foreach \y in {0,1,2}{
+  \pgfmathtruncatemacro{\present}{ifthenelse(\z==1,ifthenelse(\x==1 || \y==1,0,1),ifthenelse(\x==1 && \y==1,0,1))}
+  \ifnum\present=1
+    \fill[blue!16] (\x,\y) rectangle ({\x+1},{\y+1});
+  \else
+    \fill[white] (\x,\y) rectangle ({\x+1},{\y+1});
+  \fi
+  \draw[gray!65] (\x,\y) rectangle ({\x+1},{\y+1});
+ }}
+ \pgfmathtruncatemacro{\level}{\z+1}
+ \node[below] at (1.5,-.25) {第 $\level$ 层};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{门格尔海绵首次迭代的三层格网截面：保留 $8+4+8=20$ 个小立方体（原书图7.3.1的构造原理）}
+\label{fig:ch07-menger-rule}
+\end{figure}

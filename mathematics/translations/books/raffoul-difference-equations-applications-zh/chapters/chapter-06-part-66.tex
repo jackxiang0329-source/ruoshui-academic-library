@@ -1,0 +1,440 @@
+% Raffoul (2025) 原PDF物理第459—468页 §6.6 l^p-stability，
+% 定义6.6.1—6.6.2、定理6.6.1—6.6.2、推论6.3—6.4及证明。
+\section{\texorpdfstring{$l^p$}{lp} 稳定性}
+
+对具有历史依赖的差分方程，$l^p$ 稳定性尤其重要。
+所谓\textbf{泛函差分方程}，
+是指未知函数在 $n+1$ 的值不仅依赖当前状态，
+还可依赖其它时刻的状态，例如
+\[
+x(n+1)=f(n,x(n),x(u(n))).
+\]
+一类典型的例子是 Volterra 差分方程
+\[
+x(n+1)=a(n)x(n)+
+\sum_{s=0}^{n-1}b(n,s)f(s,x(s)),
+\]
+其中 $f$ 在状态变量上连续。
+当 $f(n,x(n))=x(n)$ 时，
+通常称为线性 Volterra 差分方程。
+
+考虑一般非自治非线性离散系统
+\begin{equation}
+\boxed{
+\mathbf x(n+1)
+=G\bigl(n,\{\mathbf x(s):0\le s\le n\}\bigr)
+=:G(n,\mathbf x(\cdot)),
+}
+\tag{6.6.1}\label{eq:raffoul-6-6-1}
+\end{equation}
+其中 $G$ 在状态变量上连续，
+$G(n,\mathbf0)=\mathbf0$。
+记 $C(n_0)$ 为在
+$[0,n_0]$ 上有界的初始历史函数集合，
+并写
+\[
+\|\boldsymbol\phi\|=
+\sup_{0\le j\le n_0}\|\boldsymbol\phi(j)\|.
+\]
+若初始历史为 $\boldsymbol\phi$，
+则用
+$\mathbf x(n,n_0,\boldsymbol\phi)$
+表示解，并要求
+$\mathbf x(j)=\boldsymbol\phi(j)$ 对
+$j\le n_0$ 成立。
+
+\begin{definition}{带历史函数的稳定性（原著定义 6.6.1）}{raffoul-functional-stable}
+系统~\eqref{eq:raffoul-6-6-1} 的零解称为
+稳定（S），若对任意 $\varepsilon>0$，
+存在 $\delta=\delta(n_0,\varepsilon)>0$，
+使
+$\boldsymbol\phi\in C(n_0)$、
+$\|\boldsymbol\phi\|<\delta$ 蕴含
+\[
+\|\mathbf x(n,n_0,\boldsymbol\phi)\|<\varepsilon
+\quad(n\ge n_0).
+\]
+若 $\delta$ 可独立于 $n_0$ 选取，
+则称一致稳定（US）。
+若零解稳定且
+$\mathbf x(n,n_0,\boldsymbol\phi)\to\mathbf0$
+（对足够小的历史初值），
+则称渐近稳定（AS）。
+\end{definition}
+
+\begin{definition}{\texorpdfstring{$l^p$}{lp}稳定（原著定义 6.6.2）}{raffoul-lp-stability}
+若系统~\eqref{eq:raffoul-6-6-1}
+的零解稳定，并且对某个 $p>0$
+有
+\[
+\boxed{
+\sum_{n=n_0}^{\infty}
+\|\mathbf x(n,n_0,\boldsymbol\phi)\|^p<\infty},
+\]
+则称零解\textbf{$l^p$ 稳定}。
+\end{definition}
+
+\begin{theorem}{指数稳定蕴含 $l^p$ 稳定（原著定理 6.6.1）}{raffoul-exp-implies-lp}
+如果系统~\eqref{eq:raffoul-6-6-1}
+的零解满足定义6.5.1的指数稳定，
+则它也是 $l^p$ 稳定的。
+\end{theorem}
+\begin{proof}
+设存在 $a>1$、$\delta>0$、
+$C(\|\boldsymbol\phi\|,n_0)>0$，
+使
+\[
+\|\mathbf x(n,n_0,\boldsymbol\phi)\|
+\le C(\|\boldsymbol\phi\|,n_0)
+a^{-\delta(n-n_0)}.
+\]
+对任意 $p>0$ 求和得
+\[
+\begin{aligned}
+\sum_{n=n_0}^{\infty}\|\mathbf x(n)\|^p
+&\le C(\|\boldsymbol\phi\|,n_0)^p
+\sum_{n=n_0}^\infty
+a^{-p\delta(n-n_0)}\\
+&=\frac{C(\|\boldsymbol\phi\|,n_0)^p}
+{1-a^{-p\delta}}<\infty.
+\end{aligned}
+\]
+稳定性由指数稳定假设包含，
+故 $l^p$ 稳定成立。
+\end{proof}
+
+\paragraph{渐近稳定与 $l^p$ 稳定的差异。}
+回忆一阶非自治方程
+\[
+x(n+1)=\frac n{n+1}x(n),\quad n\ge n_0\ge1,
+\]
+其解为 $x(n)=n_0x_0/n$。
+它对固定 $n_0$ 渐近稳定、而非一致渐近稳定。
+当 $p>1$ 时，
+$\sum_{n=n_0}^\infty |x(n)|^p<\infty$；
+当 $0<p\le1$ 时，相应级数发散。
+所以 $l^p$ 稳定性会依赖 $p$ 的大小。
+
+原书进一步考虑
+\begin{equation}
+x(n+1)=\frac{g(n)}{g(n+1)}x(n),
+\qquad x(n_0)=x_0,
+\tag{6.6.2}\label{eq:raffoul-6-6-2}
+\end{equation}
+其中 $g(n)>0$、$g(n)\to\infty$。
+解为
+\[
+x(n)=\frac{g(n_0)}{g(n)}x_0,
+\]
+且对于固定 $n_0$ 收敛到零。
+但
+\begin{equation}
+\sum_{n=n_0}^\infty|x(n)|^p
+=|g(n_0)x_0|^p
+\sum_{n=n_0}^\infty\frac1{g(n)^p}.
+\tag{6.6.3}\label{eq:raffoul-6-6-3}
+\end{equation}
+若取 $g(n)=\ln(n+2)$，
+则对任意 $p>0$，
+$\sum 1/[\ln(n+2)]^p$ 均发散。
+故可以出现渐近稳定、
+但对任意 $p>0$ 均非 $l^p$ 稳定的情形。
+
+\begin{theorem}{Lyapunov 泛函的 $l^p$ 判据（原著定理 6.6.2）}{raffoul-lp-lyapunov}
+设 $D\subset\mathbb R^k$ 为含原点的开集，
+$V$ 是非负且沿系统~\eqref{eq:raffoul-6-6-1}
+定义的 Lyapunov 泛函。
+若零解稳定，并存在 $c>0$、$p>0$，使
+\[
+\boxed{
+\Delta V(n,\mathbf x)
+\le-c\|\mathbf x(n)\|^p},
+\]
+则零解 $l^p$ 稳定。
+\end{theorem}
+\begin{proof}
+记 $\mathbf x(n)=\mathbf x(n,n_0,\boldsymbol\phi)$，
+设
+\[
+L(n)=V(n,\mathbf x)+
+c\sum_{s=n_0}^{n-1}\|\mathbf x(s)\|^p.
+\]
+则
+\[
+\Delta L(n)=
+\Delta V(n,\mathbf x)+c\|\mathbf x(n)\|^p\le0.
+\]
+因为 $V\ge0$，
+\[
+0\le c\sum_{s=n_0}^{n-1}\|\mathbf x(s)\|^p
+\le L(n)\le L(n_0)=V(n_0,\boldsymbol\phi).
+\]
+令 $n\to\infty$，
+\[
+\boxed{
+\sum_{s=n_0}^\infty\|\mathbf x(s)\|^p
+\le\frac{V(n_0,\boldsymbol\phi)}{c}<\infty}.
+\]
+结合已有的稳定性假设，得到结论。
+\end{proof}
+\emph{译校注：} 原著证明中写
+“本定理假设蕴含零解稳定”，
+但仅有非负 $V$ 与严格负的 Lyapunov 差分，
+不含正定性/楔函数控制时，
+一般不能省略稳定性验证。
+因此在定理表述中明确保留稳定性要求。
+
+\noindent\textbf{原著推论 6.3}\quad
+考虑标量 Volterra 差分方程
+\begin{equation}
+x(n+1)=a(n)x(n)+
+\sum_{s=0}^{n-1}b(n,s)f(s,x(s)),
+\tag{6.6.4}\label{eq:raffoul-6-6-4}
+\end{equation}
+其中 $f$ 在状态上连续，并且
+$|f(n,x)|\le\lambda_1|x|$。
+若存在 $\lambda>0$、$\alpha>0$，满足
+\begin{equation}
+|a(n)|+\lambda\sum_{s=n+1}^{\infty}|b(s,n)|
+-1\le-\alpha,
+\tag{6.6.5}\label{eq:raffoul-6-6-5}
+\end{equation}
+\begin{equation}
+\lambda_1\le\lambda,
+\tag{6.6.6}\label{eq:raffoul-6-6-6}
+\end{equation}
+则零解 $l^1$ 稳定。
+\emph{严格补充：}
+条件~\eqref{eq:raffoul-6-6-5} 已使
+每个列尾和
+$C_j=\sum_{s=j+1}^{\infty}|b(s,j)|$
+有限；不需要另行假设零解前向稳定，
+它可以由下面的泛函估计\textbf{直接证明}。
+\begin{proof}
+定义沿历史轨道的非负泛函
+\[
+V(n)=|x(n)|+
+\lambda\sum_{j=0}^{n-1}
+\sum_{s=n}^{\infty}|b(s,j)|\,|x(j)|.
+\]
+逐项取前向差分并使用三角不等式，
+$\lambda_1\le\lambda$ 与
+式~\eqref{eq:raffoul-6-6-5}，得到
+\[
+\Delta V(n)\le
+\left(
+|a(n)|+\lambda\sum_{s=n+1}^\infty|b(s,n)|-1
+\right)|x(n)|
++(\lambda_1-\lambda)
+\sum_{j=0}^{n-1}|b(n,j)||x(j)|
+\le-\alpha|x(n)|.
+\]
+为避免只证明从$n_0=0$出发的轨道，
+考虑任意固定初始时刻$n_0\ge0$，
+给定历史$x(j)=\phi(j)$（$0\le j\le n_0$），
+记$\|\phi\|_\infty=\max_{0\le j\le n_0}|\phi(j)|$。
+由每个$C_j<\infty$，常数
+\[
+K_\lambda(n_0):=
+1+\lambda\sum_{j=0}^{n_0-1}C_j<\infty
+\]
+良定义。于是
+\[
+\begin{aligned}
+V(n_0)
+&=|\phi(n_0)|+\lambda
+\sum_{j=0}^{n_0-1}
+\sum_{s=n_0}^{\infty}|b(s,j)|\,|\phi(j)|\\
+&\le K_\lambda(n_0)\|\phi\|_\infty.
+\end{aligned}
+\]
+由$\Delta V\le-\alpha|x(n)|$及$V\ge|x(n)|$
+同时得到
+\[
+\boxed{
+\sup_{n\ge n_0}|x(n)|
+\le K_\lambda(n_0)\|\phi\|_\infty,\qquad
+\sum_{n=n_0}^{\infty}|x(n)|
+\le\frac{K_\lambda(n_0)}{\alpha}
+\|\phi\|_\infty.}
+\]
+前一个估计直接给出零解（按定义6.6.1）的
+稳定性，后一个给出$l^1$求和稳定性。
+注意$K_\lambda(n_0)$可能随$n_0$变动，
+所以这里不能无依据升级为\emph{一致}稳定。
+\end{proof}
+
+\noindent\textbf{原著推论 6.4}\quad
+仍考虑~\eqref{eq:raffoul-6-6-4}，
+假设 $|f(n,x)|\le\lambda_1|x|$。
+若对某些 $\lambda,\alpha>0$，
+\begin{equation}
+a(n)^2+\lambda\sum_{s=n+1}^{\infty}|b(s,n)|
++\lambda_1|a(n)|
+\sum_{s=0}^{n-1}|b(n,s)|-1\le-\alpha,
+\tag{6.6.7}\label{eq:raffoul-6-6-7}
+\end{equation}
+\begin{equation}
+\lambda_1|a(n)|+
+\lambda_1^2\sum_{s=0}^{n-1}|b(n,s)|
+-\lambda\le0,
+\tag{6.6.8}\label{eq:raffoul-6-6-8}
+\end{equation}
+则零解 $l^2$ 稳定。
+式~\eqref{eq:raffoul-6-6-7} 与$\lambda>0$
+已经保证全部列尾和$C_j$有限，
+无须另行假设待证的前向稳定性。
+\begin{proof}
+取
+\[
+V(n)=x(n)^2+
+\lambda\sum_{j=0}^{n-1}
+\sum_{s=n}^{\infty}|b(s,j)|\,x(j)^2.
+\]
+由
+$2zw\le z^2+w^2$
+与 Cauchy--Schwarz 不等式，
+可将包含历史项的平方估计为
+\[
+\left(\sum_{s=0}^{n-1}
+b(n,s)f(s,x(s))\right)^2
+\le \lambda_1^2
+\left(\sum_{s=0}^{n-1}|b(n,s)|\right)
+\left(\sum_{s=0}^{n-1}|b(n,s)|x(s)^2\right).
+\]
+再合并来自 $V(n+1)-V(n)$ 的尾和，
+由条件~\eqref{eq:raffoul-6-6-7}
+与~\eqref{eq:raffoul-6-6-8} 得
+\[
+\Delta V(n)\le-\alpha x(n)^2.
+\]
+与上一个推论相同，
+令$K_\lambda(n_0)=1+
+\lambda\sum_{j=0}^{n_0-1}C_j<\infty$。
+对任意初始历史$\phi$，
+\[
+V(n_0)
+=\phi(n_0)^2+\lambda
+\sum_{j=0}^{n_0-1}\sum_{s=n_0}^{\infty}
+|b(s,j)|\,\phi(j)^2
+\le K_\lambda(n_0)\|\phi\|_\infty^2.
+\]
+结合$V(n)\ge x(n)^2$与
+$\Delta V(n)\le-\alpha x(n)^2$，
+\[
+\boxed{
+\sup_{n\ge n_0}|x(n)|
+\le\sqrt{K_\lambda(n_0)}\,\|\phi\|_\infty,\qquad
+\sum_{n=n_0}^{\infty}x(n)^2
+\le\frac{K_\lambda(n_0)}{\alpha}
+\|\phi\|_\infty^2.}
+\]
+故稳定性和$l^2$求和性\emph{分别}得到严格证明；
+仍然不能仅凭$K_\lambda(n_0)<\infty$
+宣称初始时刻一致稳定。
+\end{proof}
+
+\paragraph{译校补充：$l^1$ 与 $l^2$ 两组充分条件不互相包含。}
+不能把上述两组充分判据笼统排序为
+“$l^2$ 比 $l^1$ 的假设更严格”。
+它们涉及不同的行和、列尾和及系数
+$\lambda$，\textbf{一般没有蕴含关系}。
+以下两个\emph{有限支撑有理数核}给出反向证据；
+此处仅比较\emph{判据能否适用}，
+绝不把“不满足某判据”误称为“不稳定”。
+
+统一取 $f(n,x)=x$、$\lambda_1=1$，
+并记
+\[
+B_n=\sum_{s=0}^{n-1}|b(n,s)|,\qquad
+C_n=\sum_{s=n+1}^{\infty}|b(s,n)|.
+\]
+那么推论6.3的条件成为
+\[
+\lambda\ge1,\qquad
+|a_n|+\lambda C_n\le1-\alpha;
+\]
+推论6.4的条件成为
+\[
+a_n^2+\lambda C_n+|a_n|B_n\le1-\alpha,
+\qquad |a_n|+B_n\le\lambda.
+\]
+其中两组的 $\lambda,\alpha$ 可分别选取，
+故不能只固定同一数值进行不公平比较。
+
+\emph{例A（$l^2$充分条件成立，$l^1$条件不成立）。}
+取
+\[
+a_0=\tfrac12,\quad a_1=0,\quad
+a_n=\tfrac12\ (n\ge2),\qquad
+b(1,0)=\tfrac35
+\]
+且所有其余 $b(n,s)=0$。
+此时 $C_0=3/5$、$B_1=3/5$，
+其它 $B_n,C_n$ 均为零。
+在推论6.4中取
+$\lambda=3/5$、$\alpha=3/10$：
+$n=0$ 时第一不等式左端减1为
+\[
+\tfrac14+\tfrac35\cdot\tfrac35-1
+=-\tfrac{39}{100}\le-\tfrac3{10},
+\]
+$n=1$ 时为 $-1$，
+$n\ge2$ 时为 $-3/4$；
+第二不等式在 $n=0,1,n\ge2$
+分别为 $-1/10,0,-1/10$，
+全部非正。
+然而在推论6.3中任何
+$\lambda\ge\lambda_1=1$
+都会使 $n=0$ 的左端减1满足
+\[
+|a_0|+\lambda C_0-1
+\ge\tfrac12+\tfrac35-1=\tfrac1{10}>0,
+\]
+故不存在所要求的正 $\alpha$。
+
+\emph{例B（$l^1$充分条件成立，$l^2$条件不成立）。}
+取 $a_n=1/10$（所有 $n\ge0$），
+只在 $n=10$ 令
+\[
+b(10,j)=\tfrac25\quad(0\le j\le9),
+\qquad\text{其余 }b(n,s)=0.
+\]
+于是 $C_j=2/5$（$0\le j\le9$）、
+$B_{10}=4$，其它行和、列尾和为零。
+推论6.3取 $\lambda=1$、$\alpha=2/5$，
+即有
+\[
+|a_n|+\lambda C_n-1
+\le\tfrac1{10}+\tfrac25-1
+=-\tfrac12\le-\tfrac25.
+\]
+反之推论6.4在 $n=10$ 的第二条件
+强迫 $\lambda\ge1/10+4=41/10$，
+从而在 $n=0$ 的第一条件左端减1至少为
+\[
+\tfrac1{100}+\tfrac{41}{10}\tfrac25-1
+=\tfrac{13}{20}>0.
+\]
+因而不可能满足推论6.4的全部条件。
+
+故\textbf{推论6.3与6.4是不可相互比较的充分判据}；
+实际轨道可能同时属于 $l^1$ 与 $l^2$，
+但这不改变两组判据之间没有一般逻辑蕴含的事实。
+
+还须区别\emph{稳定性质}与\emph{充分判据}：
+对任意实数数列，$l^1\subset l^2$，
+因为 $\sum_n|x_n|<\infty$ 蕴含
+$\sup_n|x_n|<\infty$，且
+\[
+\sum_n|x_n|^2
+\le\bigl(\sup_n|x_n|\bigr)\sum_n|x_n|
+<\infty.
+\]
+因此若稳定性本身已知，
+$l^1$稳定\emph{蕴含}$l^2$稳定，
+反过来一般不成立：
+数列 $x_n=1/(n+1)$ 属于$l^2$但不属于$l^1$。
+上述两对有限核反例证明的是
+\textbf{两组可检验的充分条件不相互包含}，
+并未否认 $l^1\subset l^2$ 的性质蕴含。

@@ -1,0 +1,229 @@
+% Raffoul 2025: 原始PDF物理第116—123页。§2.5待定系数法正文和表2.1。
+% 所有例题公式逐页对照可见原PDF；经独立验算的原印疑点以译校注区别标出。
+\section{待定系数法}
+
+上一节主要研究齐次差分方程的求解。本节转而研究常系数、非齐次的 $k$ 阶差分方程
+\begin{equation}
+ a_kx(n+k)+a_{k-1}x(n+k-1)+a_{k-2}x(n+k-2)
+ +\cdots+a_1x(n+1)+a_0x(n)=f(n),
+ \tag{2.5.1}\label{eq:raffoul-2-5-1}
+\end{equation}
+及其对应的齐次方程
+\begin{equation}
+ a_kx(n+k)+a_{k-1}x(n+k-1)+a_{k-2}x(n+k-2)
+ +\cdots+a_1x(n+1)+a_0x(n)=0.
+ \tag{2.5.2}\label{eq:raffoul-2-5-2}
+\end{equation}
+函数 $f(n)$ 称为\textbf{强迫函数}（forcing function）。
+以移位算子 $E$ 定义算子
+\[
+ \mathcal L=a_kE^k+a_{k-1}E^{k-1}+a_{k-2}E^{k-2}
+ +\cdots+a_1E+a_0I,
+\]
+则
+\[
+ \mathcal L x(n)=
+ \bigl(a_kE^k+a_{k-1}E^{k-1}+\cdots+a_1E+a_0I\bigr)x(n).
+\]
+由 $\mathcal Lx(n)=0$ 得到式~\eqref{eq:raffoul-2-5-2}。因此，两方程可分别简记为
+\[
+ \mathcal Lx=f,\qquad \mathcal Lx=0.
+\]
+
+如果 $x_p$ 是式~\eqref{eq:raffoul-2-5-1} 的一个给定特解，则 $\mathcal Lx_p=f$；若 $z$ 是原非齐次方程的任意另一个解，则 $\mathcal Lz=f$。由 $\mathcal L$ 的线性性，
+\[
+ \mathcal L(x_p-z)=\mathcal Lx_p-\mathcal Lz=f-f=0.
+\]
+因此 $z-x_p$ 是齐次方程~\eqref{eq:raffoul-2-5-2} 的解。应用原著定理 2.3.3，
+\[
+ x_h(n)=c_1\phi_1(n)+c_2\phi_2(n)+\cdots+c_k\phi_k(n),
+\]
+其中 $c_i$ 为常数，$\phi_1,\ldots,\phi_k$ 是相应齐次方程的基本解组。于是原非齐次方程的通解为 $x(n)=x_h(n)+x_p(n)$。
+
+求特解 $x_p$ 主要依赖两方面：(a) 强迫函数 $f(n)$ 的形式；(b) 对应齐次方程解 $x_h$ 的形式。
+
+待定系数法适用于 $f(n)$ 关于 $n$ 的多项式、正弦或余弦函数的组合、关于 $n$ 的指数函数，以及这些函数的有限线性组合和乘积。以下通过若干例题说明方法。
+
+\begin{example}{原著例 2.18：常数强迫项}{raffoul-example-2-18}
+考虑差分方程
+\[
+ x(n+2)+x(n+1)-6x(n)=8.
+\]
+对应齐次方程的特征方程为
+$\lambda^2+\lambda-6=0$，其根为 $\lambda_1=2$、$\lambda_2=-3$。因此
+\[
+ x_h(n)=c_1 2^n+c_2(-3)^n.
+\]
+因为右端为常数，尝试常数特解 $x_p(n)=A$。代回原方程得到
+\[
+ A+A-6A=8,\qquad A=-2.
+\]
+故通解为
+\[
+ \boxed{x(n)=c_1 2^n+c_2(-3)^n-2}.
+\]
+\emph{译校注：} 原书末行在 $(-3)^n$ 前漏印 $c_2$，但上一行明确给出 $x_h=c_1 2^n+c_2(-3)^n$。此处恢复相应自由常数。
+\end{example}
+
+\begin{example}{原著例 2.19：指数强迫项}{raffoul-example-2-19}
+对
+\[
+ x(n+2)+x(n+1)-6x(n)=4\cdot3^n,
+\]
+其齐次解仍为 $x_h(n)=c_1 2^n+c_2(-3)^n$。
+由于强迫函数是 $f(n)=4\cdot3^n$，且 $3$ 不是特征根，尝试
+$x_p(n)=A3^n$，其中常数因子 $4$ 已纳入 $A$。代入差分方程得
+\[
+ A3^{n+2}+A3^{n+1}-6A3^n=4\cdot3^n,
+\]
+即
+\[
+ (9A+3A-6A)3^n=4\cdot3^n.
+\]
+比较系数得到 $6A=4$，故 $A=2/3$。因此
+\[
+ \boxed{x(n)=c_1 2^n+c_2(-3)^n+\frac23 3^n}.
+\]
+\end{example}
+
+\begin{example}{原著例 2.20：特征根共振}{raffoul-example-2-20}
+考虑方程
+\[
+ x(n+2)+x(n+1)-6x(n)=2^n,
+\]
+其齐次解为 $x_h(n)=c_1 2^n+c_2(-3)^n$。如果直接尝试
+$x_p(n)=A2^n$，代入会得到
+\[
+ (4A+2A-6A)2^n=2^n,
+\]
+即 $0=1$，显然矛盾。
+
+问题在于 $2^n$ 已经包含在齐次解中。因此需要将试探解乘以 $n$，改取
+\[
+ x_p(n)=An2^n.
+\]
+代入原方程，
+\[
+ A(n+2)2^{n+2}+A(n+1)2^{n+1}-6An2^n=2^n.
+\]
+左端提取 $A2^n$ 后为
+\[
+ A[4(n+2)+2(n+1)-6n]2^n=10A2^n.
+\]
+所以 $A=1/10$，得到特解 $x_p(n)=\frac1{10}n2^n$，通解为
+\[
+ \boxed{x(n)=c_1 2^n+c_2(-3)^n+\frac1{10}n2^n}.
+\]
+\emph{译校注：} 原书中间的首次试探代入式出现系数 $A$ 遗漏及把 $2^{n+1}$ 误写入 $A2^{n+1}$ 的位置；这里按正确试探解重新列出等式，未改变原著所求的最终解。
+\end{example}
+
+\begin{example}{原著例 2.21：只确定特解形式}{raffoul-example-2-21}
+考虑
+\[
+ x(n+2)+9x(n)=f(n).
+\]
+分别在以下两种条件下确定特解 $x_p(n)$ 的待定形式：
+\begin{enumerate}
+\item[(a)] $f(n)=1+5^n+\sin(n\pi/3)$；
+\item[(b)] $f(n)=1+5^n+3^n\sin(n\pi/2)$。
+\end{enumerate}
+
+首先求出对应齐次解。特征方程为 $\lambda^2+9=0$，根为
+$\lambda=\pm3i$。若取 $\lambda_1=3i$，模为 $\rho=3$，辐角为 $\theta=\pi/2$，故
+\[
+ x_h(n)=3^n\left(c_1\cos\frac{n\pi}2+c_2\sin\frac{n\pi}2\right).
+\]
+
+(a) 中三个强迫项均未与齐次解发生共振。对常数 $1$ 使用待定常数 $A$；对 $5^n$ 使用 $B5^n$；对 $\sin(n\pi/3)$ 必须同时引入同频率的正弦和余弦项。因此
+\[
+ \boxed{x_p(n)=A+B5^n+C\sin\frac{n\pi}3+D\cos\frac{n\pi}3}.
+\]
+
+(b) 的前两个强迫项仍无共振，但 $3^n\sin(n\pi/2)$ 已是齐次解的一部分，因此将相应三角项的待定式乘以 $n$：
+\[
+ \boxed{x_p(n)=A+B5^n+3^n\left(
+ Cn\sin\frac{n\pi}2+Dn\cos\frac{n\pi}2\right)}.
+\]
+\emph{译校注：} 原书 (b) 的强迫函数含 $5^n$，最后所列试探特解却印成 $B3^n$；这与强迫项不一致。因此译文将首个指数试探项改为 $B5^n$，详见勘误台账。
+\end{example}
+
+再看一个用到三角恒等式的例子：
+\[
+ \sin(u+v)=\sin u\cos v+\cos u\sin v,\qquad
+ \cos(u+v)=\cos u\cos v-\sin u\sin v.
+\]
+
+\begin{example}{原著例 2.22：三角强迫项}{raffoul-example-2-22}
+考虑
+\[
+ x(n+2)+9x(n)=\sin(3n),\qquad n\in\mathbb N.
+\]
+对应齐次解为
+\[
+ x_h(n)=3^n\left(c_1\cos\frac{n\pi}2+c_2\sin\frac{n\pi}2\right).
+\]
+取特解
+\[
+ x_p(n)=A\sin(3n)+B\cos(3n).
+\]
+利用上述和角公式，代入得
+\[
+\begin{aligned}
+x_p(n+2)+9x_p(n)
+={}&[A(\cos6+9)-B\sin6]\sin(3n)\\
+&+[A\sin6+B(\cos6+9)]\cos(3n).
+\end{aligned}
+\]
+比较系数，
+\[
+ \begin{cases}
+  (\cos6+9)A-\sin6\,B=1,\\
+  \sin6\,A+(\cos6+9)B=0.
+ \end{cases}
+\]
+记 $D=(\cos6+9)^2+\sin^26=82+18\cos6>0$，则
+\[
+ A=\frac{9+\cos6}{D},\qquad
+ B=-\frac{\sin6}{D}.
+\]
+因此通解为
+\[
+\boxed{
+\begin{aligned}
+x(n)={}&3^n\left(c_1\cos\frac{n\pi}2+c_2\sin\frac{n\pi}2\right)\\
+&+\frac{9+\cos6}{82+18\cos6}\sin(3n)
+-\frac{\sin6}{82+18\cos6}\cos(3n).
+\end{aligned}}
+\]
+\emph{译校注：} 原著第122物理页在求出 $B$ 后，将 $A$ 误印为负号，导致末行正弦特解也带错误负号。依据上面的线性方程组和直接代回，应采用正号。
+\end{example}
+
+从这些例子可以看出，往往能够根据强迫函数 $f(n)$ 的形式推测特解的结构。当 $f(n)$ 是 $a^n$、$\sin(bn)$、$\cos(bn)$、$n^k$ 的有限线性组合或乘积时，待定系数法通常适用。其中 $a,b$ 为常数，$k$ 为非负整数。
+
+如果待定特解中含有已经出现于齐次解中的项，应先把相关试探项乘以 $n$；必要时重复乘以 $n$，直到试探项不再属于齐次解的线性张成空间。对于重根，这对应乘以足够高的 $n$ 次幂。
+
+表~\ref{tab:raffoul-2-1} 总结无共振时的常见试探特解（不同类型的强迫项可以叠加；若发生共振须另乘 $n$ 的适当次幂）。
+
+\begin{table}[htbp]
+\centering
+\caption{表 2.1：由强迫函数选择特解试探形式}
+\label{tab:raffoul-2-1}
+\small
+\begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+\hline
+强迫项 $f(n)$ & 试探特解 $x_p(n)$\\
+\hline
+常数 $C$ & $A$\\
+$a^n$ & $Aa^n$\\
+$Cn^k$，$k=0,1,2,\ldots$ &
+$A_0+A_1n+A_2n^2+\cdots+A_kn^k$\\
+$\cos(bn)$ 或 $\sin(bn)$ &
+$A_1\cos(bn)+A_2\sin(bn)$\\
+$n^k\cos(bn)$ 或 $n^k\sin(bn)$ &
+$(A_0+\cdots+A_kn^k)\cos(bn)
+ +(B_0+\cdots+B_kn^k)\sin(bn)$\\
+$n^ka^n$ &
+$(A_0+A_1n+\cdots+A_kn^k)a^n$\\
+\hline
+\end{tabular}
+\end{table}

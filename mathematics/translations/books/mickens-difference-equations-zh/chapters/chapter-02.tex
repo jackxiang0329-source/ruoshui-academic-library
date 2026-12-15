@@ -1,0 +1,1585 @@
+% 第 02 章：保持原书各节的顺序与公式编号。
+
+% ===== BEGIN chapters/02-first-order.tex =====
+\chapter{一阶差分方程}\label{m:ch2}
+
+\section{引言}\label{m:2.1}
+
+本章详细讨论一阶差分方程的各种求解方法。第 2.2 节给出构造变系数线性方程解的一般方法，接下来的两节研究线性方程的几种特殊形式。第 2.5 节说明如何用连分式求得级数形式的解。最后，第 2.7 节与第 2.8 节分别用几何方法和展开方法研究一般的非线性一阶差分方程。
+
+\section{一般线性方程}\label{m:2.2}
+
+一阶线性差分方程的一般形式为
+\begin{equation}\label{m:2.1.eq}
+  y_{k+1}-p_k y_k=q_k,
+\end{equation}
+其中 $p_k$ 和 $q_k$ 都是已知函数。若 $q_k$ 恒等于零，便得到齐次方程
+\begin{equation}\label{m:2.2.eq}
+  y_{k+1}-p_k y_k=0.
+\end{equation}
+否则，式 \eqref{m:2.1.eq} 是非齐次方程。它的通解是齐次方程 \eqref{m:2.2.eq} 的通解与非齐次方程 \eqref{m:2.1.eq} 的任一特解之和。下面说明如何用有限个代数运算写出这个通解。
+
+先看齐次方程 \eqref{m:2.2.eq}。给定 $y_1$，有
+\begin{equation}\label{m:2.3.eq}
+\begin{aligned}
+  y_2&=p_1y_1,\\
+  y_3&=p_2y_2,\\[-2pt]
+     &\ \vdots\\
+  y_{k-1}&=p_{k-2}y_{k-2},\\
+  y_k&=p_{k-1}y_{k-1}.
+\end{aligned}
+\end{equation}
+逐次代入可得
+\begin{equation}\label{m:2.4.eq}
+  y_k=y_1p_1p_2\cdots p_{k-2}p_{k-1}
+      =y_1\prod_{i=1}^{k-1}p_i.
+\end{equation}
+由于 $y_1$ 可以任取，这就是式 \eqref{m:2.2.eq} 的通解。
+
+再考虑非齐次方程 \eqref{m:2.1.eq}。在各 $p_i\ne0$ 的情形，两边同除以 $\prod_{i=1}^{k}p_i$，得到
+\begin{equation}\label{m:2.5.eq}
+  \frac{y_{k+1}}{\prod_{i=1}^{k}p_i}
+  -\frac{y_k}{\prod_{i=1}^{k-1}p_i}
+  =\frac{q_k}{\prod_{i=1}^{k}p_i},
+\end{equation}
+也就是
+\begin{equation}\label{m:2.6.eq}
+  \Delta\left(\frac{y_k}{\prod_{i=1}^{k-1}p_i}\right)
+  =\frac{q_k}{\prod_{i=1}^{k}p_i}.
+\end{equation}
+因而式 \eqref{m:2.1.eq} 的一个特解满足
+\begin{equation}\label{m:2.7.eq}
+  \frac{y_k}{\prod_{i=1}^{k-1}p_i}
+  =\Delta^{-1}\!\left(\frac{q_k}{\prod_{i=1}^{k}p_i}\right),
+\end{equation}
+可取为
+\begin{equation}\label{m:2.8.eq}
+  y_k=\left(\prod_{i=1}^{k-1}p_i\right)
+      \sum_{i=1}^{k-1}\frac{q_i}{\prod_{r=1}^{i}p_r}.
+\end{equation}
+将齐次通解和此特解相加，得到式 \eqref{m:2.1.eq} 的通解
+\begin{equation}\label{m:2.9.eq}
+  y_k=A\prod_{i=1}^{k-1}p_i+
+      \left(\prod_{i=1}^{k-1}p_i\right)
+      \sum_{i=1}^{k-1}\frac{q_i}{\prod_{r=1}^{i}p_r},
+\end{equation}
+其中 $A$ 为任意常数。空积取 $1$，空和取 $0$，故 $A=y_1$。
+
+\noindent\textit{译注。} 若某个 $p_i=0$，可用逐次代入得到的形式
+\[
+  y_k=y_1\prod_{i=1}^{k-1}p_i
+      +\sum_{i=1}^{k-1}q_i\prod_{r=i+1}^{k-1}p_r.
+\]
+这个写法对任意 $p_i$ 都成立。
+
+\subsection{例 A}
+
+一阶常系数齐次差分方程的形式为
+\begin{equation}\label{m:2.10.eq}
+  y_{k+1}-\beta y_k=0,\qquad \beta\text{ 为常数}.
+\end{equation}
+这里 $p_k=\beta$，由式 \eqref{m:2.4.eq} 可得
+\begin{equation}\label{m:2.11.eq}
+  y_k=A\prod_{i=1}^{k-1}\beta=A\beta^{k-1}.
+\end{equation}
+若 $\beta\ne0$，通解也可以写成 $y_k=C\beta^k$，其中 $C=A/\beta$ 是任意常数。若 $\beta=0$，则 $y_1$ 任意且 $y_k=0$（$k\ge2$）。
+
+\subsection{例 B}
+
+考虑非齐次方程
+\begin{equation}\label{m:2.12.eq}
+  y_{k+1}-\beta y_k=\alpha,
+\end{equation}
+其中 $\alpha$ 和 $\beta$ 为常数。这里 $p_k=\beta$，$q_k=\alpha$。对 $\beta\ne0$，
+\begin{equation}\label{m:2.13.eq}
+  \sum_{i=1}^{k-1}\frac{q_i}{\prod_{r=1}^{i}p_r}
+     =\sum_{i=1}^{k-1}\frac{\alpha}{\beta^i}
+     =\alpha\sum_{i=1}^{k-1}\beta^{-i}.
+\end{equation}
+利用等比数列求和公式
+\begin{equation}\label{m:2.14.eq}
+  \sum_{i=1}^{k-1}r^i=\frac{r-r^k}{1-r},\qquad r\ne1,
+\end{equation}
+得到
+\begin{equation}\label{m:2.15.eq}
+  \sum_{i=1}^{k-1}\beta^{-i}
+    =\frac{1-\beta^{-k+1}}{\beta-1},\qquad \beta\ne1.
+\end{equation}
+因此当 $\beta\ne0,1$ 时，通解为
+\begin{equation}\label{m:2.16.eq}
+  y_k=C\beta^k-\frac{\alpha}{\beta-1},
+\end{equation}
+其中 $C$ 为任意常数。若 $\beta=0$，则 $y_1$ 任意，$k\ge2$ 时 $y_k=\alpha$。
+
+当 $\beta=1$ 时，方程为
+\begin{equation}\label{m:2.17.eq}
+  y_{k+1}-y_k=\alpha,
+\end{equation}
+此时 $p_k=1$，$q_k=\alpha$。于是
+\begin{equation}\label{m:2.18.eq}
+  \prod_{i=1}^{k-1}p_i=\prod_{i=1}^{k-1}1=1
+\end{equation}
+且
+\begin{equation}\label{m:2.19.eq}
+  \sum_{i=1}^{k-1}\frac{q_i}{\prod_{r=1}^{i}p_r}
+     =\alpha\sum_{i=1}^{k-1}1
+     =\alpha(k-1).
+\end{equation}
+因此 $\beta=1$ 时的通解为
+\begin{equation}\label{m:2.20.eq}
+  y_k=A+\alpha(k-1)=C+\alpha k,
+\end{equation}
+其中 $A$ 与 $C=A-\alpha$ 分别表示任意常数。
+
+\subsection{例 C}
+
+在非齐次方程
+\begin{equation}\label{m:2.21.eq}
+  y_{k+1}-k y_k=1
+\end{equation}
+中，$p_k=k$，$q_k=1$。由于
+\begin{equation}\label{m:2.22.eq}
+  \prod_{i=1}^{k}i=k!,
+\end{equation}
+可得
+\begin{equation}\label{m:2.23.eq}
+  \sum_{i=1}^{k-1}\frac{q_i}{\prod_{r=1}^{i}p_r}
+     =\sum_{i=1}^{k-1}\frac1{i!}.
+\end{equation}
+式 \eqref{m:2.21.eq} 的解为
+\begin{equation}\label{m:2.24.eq}
+  y_k=A(k-1)!+(k-1)!\sum_{i=1}^{k-1}\frac1{i!},
+\end{equation}
+其中 $A$ 为任意常数。
+
+\subsection{例 D}
+
+考虑齐次方程
+\begin{equation}\label{m:2.25.eq}
+  y_{k+1}-e^{2k}y_k=0,
+\end{equation}
+其中 $p_k=e^{2k}$。因此
+\begin{equation}\label{m:2.26.eq}
+  y_k=A\prod_{i=1}^{k-1}p_i
+     =A\prod_{i=1}^{k-1}\exp(2i)
+     =A\exp\left(2\sum_{i=1}^{k-1}i\right).
+\end{equation}
+用
+\begin{equation}\label{m:2.27.eq}
+  \sum_{i=1}^{k-1}i=\frac{k(k-1)}2
+\end{equation}
+得
+\begin{equation}\label{m:2.28.eq}
+  y_k=A\exp[k(k-1)].
+\end{equation}
+
+\subsection{例 E}
+
+方程
+\begin{equation}\label{m:2.29.eq}
+  (k+1)y_{k+1}-k y_k=0
+\end{equation}
+可通过变换
+\begin{equation}\label{m:2.30.eq}
+  z_k=k y_k
+\end{equation}
+化为
+\begin{equation}\label{m:2.31.eq}
+  z_{k+1}-z_k=0.
+\end{equation}
+后者的解为
+\begin{equation}\label{m:2.32.eq}
+  z_k=A,\qquad A\text{ 为任意常数}.
+\end{equation}
+因此
+\begin{equation}\label{m:2.33.eq}
+  y_k=A/k.
+\end{equation}
+注意式 \eqref{m:2.29.eq} 对应于 $p_k=k/(k+1)$。于是
+\begin{equation}\label{m:2.34.eq}
+  \prod_{i=1}^{k-1}p_i=\prod_{i=1}^{k-1}\frac{i}{i+1}
+     =\frac{(k-1)!}{k!}=\frac1k.
+\end{equation}
+将此结果代入式 \eqref{m:2.4.eq}，同样得到式 \eqref{m:2.33.eq}。
+
+\subsection{例 F}
+
+方程
+\begin{equation}\label{m:2.35.eq}
+  (k+1)y_{k+1}-k y_k=k
+\end{equation}
+可以写成
+\begin{equation}\label{m:2.36.eq}
+  \Delta(k y_k)=k.
+\end{equation}
+因此
+\begin{equation}\label{m:2.37.eq}
+  k y_k=\Delta^{-1}(k)=\tfrac12 k(k-1)+A,
+\end{equation}
+其中 $A$ 是任意常数。两边除以 $k$ 得
+\begin{equation}\label{m:2.38.eq}
+  y_k=\frac{A}{k}+\tfrac12(k-1).
+\end{equation}
+
+式 \eqref{m:2.35.eq} 也可以写成
+\begin{equation}\label{m:2.39.eq}
+  y_{k+1}-\frac{k}{k+1}y_k=\frac{k}{k+1}.
+\end{equation}
+因此
+\begin{equation}\label{m:2.40.eq}
+  p_k=q_k=\frac{k}{k+1},
+\end{equation}
+并且
+\begin{equation}\label{m:2.41.eq}
+  \prod_{i=1}^{k-1}p_i=\frac1k,
+\end{equation}
+\begin{equation}\label{m:2.42.eq}
+  \sum_{i=1}^{k-1}\frac{q_i}{\prod_{r=1}^{i}p_r}
+    =\sum_{i=1}^{k-1}\frac{i}{i+1}(i+1)
+    =\sum_{i=1}^{k-1}i=\frac{k(k-1)}2.
+\end{equation}
+将式 \eqref{m:2.41.eq} 与 \eqref{m:2.42.eq} 代入式 \eqref{m:2.9.eq}，得到式 \eqref{m:2.38.eq}。
+
+\subsection{例 G}
+
+非齐次方程
+\begin{equation}\label{m:2.43.eq}
+  y_{k+1}-y_k=e^k
+\end{equation}
+对应于
+\begin{equation}\label{m:2.44.eq}
+  p_k=1,\qquad q_k=e^k.
+\end{equation}
+因而
+\begin{equation}\label{m:2.45.eq}
+  \prod_{i=1}^{k-1}p_i=1
+\end{equation}
+且
+\begin{equation}\label{m:2.46.eq}
+  \sum_{i=1}^{k-1}\frac{q_i}{\prod_{r=1}^{i}p_r}
+   =\sum_{i=1}^{k-1}e^i=\frac{e^k-e}{e-1}.
+\end{equation}
+所以式 \eqref{m:2.43.eq} 的通解是
+\begin{equation}\label{m:2.47.eq}
+  y_k=A+\frac{e^k}{e-1},
+\end{equation}
+其中 $A$ 为任意常数。
+
+\section{\texorpdfstring{$y_{k+1}-y_k=(n+1)k^n$}{y(k+1) - y(k) = (n+1) k\string^n}}\label{m:2.3}
+
+线性非齐次差分方程
+\begin{equation}\label{m:2.48.eq}
+ y_{k+1}-y_k=(n+1)k^n
+\end{equation}
+可以写成
+\begin{equation}\label{m:2.49.eq}
+ \Delta y_k=(n+1)k^n,
+\end{equation}
+其中 $n$ 为非负整数。先看几个方程及其解。
+\begin{align}
+ \Delta y_k&=0,   &y_k&=A,\label{m:2.50.eq}\\
+ \Delta y_k&=1,   &y_k&=k+A,\label{m:2.51.eq}\\
+ \Delta y_k&=2k,  &y_k&=k^2-k+A,\label{m:2.52.eq}\\
+ \Delta y_k&=3k^2,&y_k&=k^3-\tfrac32 k^2+\tfrac12 k+A.\label{m:2.53.eq}
+\end{align}
+各式中 $A$ 均为任意常数。对任意非负整数 $n$，
+\begin{equation}\label{m:2.54.eq}
+ y_k=(n+1)\Delta^{-1}(k^n)=(n+1)\sum_{i=1}^{k-1}i^n+A,
+\end{equation}
+因此 $y_k$ 是 $k$ 的 $n+1$ 次多项式。
+
+Bernoulli 多项式 $B_n(k)$ 定义为满足
+\begin{equation}\label{m:2.55.eq}
+ B_n(k+1)-B_n(k)=nk^{n-1}
+\end{equation}
+的多项式，其中任意常数的归一化由下文确定。当 $n=0$ 时，右端按零处理。这些多项式可以由生成函数
+\begin{equation}\label{m:2.56.eq}
+ G(k,\lambda)=\frac{\lambda e^{k\lambda}}{e^\lambda-1}
+\end{equation}
+得到，其中
+\begin{equation}\label{m:2.57.eq}
+ \lim_{\lambda\to0}G(k,\lambda)=1.
+\end{equation}
+将式 \eqref{m:2.56.eq} 按 $\lambda$ 展成幂级数，有
+\begin{equation}\label{m:2.58.eq}
+ G(k,\lambda)=\sum_{n=0}^{\infty}B_n(k)\frac{\lambda^n}{n!}.
+\end{equation}
+对式 \eqref{m:2.58.eq} 两边关于 $k$ 取一阶差分，再比较 $\lambda$ 各次幂的系数，即知 $B_n(k)$ 满足式 \eqref{m:2.55.eq}。因此，适当选取任意常数 $A$ 后，式 \eqref{m:2.50.eq} 至 \eqref{m:2.53.eq} 的解依次为 $B_0(k),\ldots,B_3(k)$。
+
+这些归一化常数就是各解在 $k=0$ 时的取值 $B_n(0)$，称为 Bernoulli 数。令式 \eqref{m:2.56.eq} 和 \eqref{m:2.58.eq} 中的 $k=0$，得到
+\begin{equation}\label{m:2.59.eq}
+ \frac{\lambda}{e^\lambda-1}
+ =\left(1+\frac{\lambda}{2!}+\frac{\lambda^2}{3!}+\cdots\right)^{-1}
+ =\sum_{n=0}^{\infty}B_n(0)\frac{\lambda^n}{n!}.
+\end{equation}
+比较 $\lambda$ 的同次幂系数，得
+\[
+\begin{aligned}
+ B_0(0)&=1,& B_1(0)&=-\tfrac12,& B_2(0)&=\tfrac16,& B_3(0)&=0,\\
+ B_4(0)&=-\tfrac1{30},&B_5(0)&=0,&B_6(0)&=\tfrac1{42},& &\ldots.
+\end{aligned}
+\]
+对应的 Bernoulli 多项式为
+\[
+\begin{aligned}
+ B_0(k)&=1,\\
+ B_1(k)&=k-\tfrac12,\\
+ B_2(k)&=k^2-k+\tfrac16,\\
+ B_3(k)&=k^3-\tfrac32 k^2+\tfrac12 k,\\
+ B_4(k)&=k^4-2k^3+k^2-\tfrac1{30},\\
+ B_5(k)&=k^5-\tfrac52 k^4+\tfrac53 k^3-\tfrac16 k,\\
+ B_6(k)&=k^6-3k^5+\tfrac52 k^4-\tfrac12 k^2+\tfrac1{42},\\
+ B_7(k)&=k^7-\tfrac72 k^6+\tfrac72 k^5-\tfrac76 k^3+\tfrac16 k,\\
+ B_8(k)&=k^8-4k^7+\tfrac{14}3 k^6-\tfrac73 k^4+\tfrac23 k^2-\tfrac1{30},
+\end{aligned}
+\]
+等等。
+
+因此，若 $a_m$ 为给定的常数，非齐次差分方程
+\begin{equation}\label{m:2.60.eq}
+ y_{k+1}-y_k=\sum_{m=0}^{n}a_m k^m
+\end{equation}
+的解可以用 Bernoulli 多项式表示。$B_n(k)$ 是 $k$ 的 $n$ 次多项式。反过来，也可以用 Bernoulli 多项式表示 $k^n$。由上面的结果可得
+\[
+\begin{aligned}
+ k&=B_1(k)+\tfrac12,\\
+ k^2&=B_2(k)+B_1(k)+\tfrac13,\\
+ k^3&=B_3(k)+\tfrac32 B_2(k)+B_1(k)+\tfrac14,\\
+ k^4&=B_4(k)+2B_3(k)+2B_2(k)+B_1(k)+\tfrac15,
+\end{aligned}
+\]
+等等。一般可以证明
+\begin{equation}\label{m:2.61.eq}
+ k^n=\frac1{n+1}\sum_{i=0}^{n}\binom{n+1}{i}B_i(k).
+\end{equation}
+
+\noindent\textit{译注。} 原书 $k^3$ 与 $k^4$ 展开式的常数项分别印为 $1/2$ 和 $19/30$，这里按式 \eqref{m:2.61.eq} 改为 $1/4$ 和 $1/5$。
+
+\subsection{例}
+
+方程
+\begin{equation}\label{m:2.62.eq}
+ y_{k+1}-y_k=1-k+2k^3
+\end{equation}
+有特解
+\begin{equation}\label{m:2.63.eq}
+\begin{aligned}
+ y_k&=\sum_{i=1}^{k-1}(1-i+2i^3)
+     =\sum_{i=1}^{k-1}1-\sum_{i=1}^{k-1}i+2\sum_{i=1}^{k-1}i^3\\
+    &=(k-1)-\frac{k(k-1)}2+\frac{(k-1)^2k^2}2.
+\end{aligned}
+\end{equation}
+通解为
+\begin{equation}\label{m:2.64.eq}
+ y_k=\tfrac12 k^4-k^3+\tfrac32 k+A,
+\end{equation}
+其中 $A$ 为任意常数。用 Bernoulli 多项式表示，得到
+\begin{equation}\label{m:2.65.eq}
+ y_k=B_1(k)-\tfrac12 B_2(k)+\tfrac12 B_4(k)+A_1,
+\end{equation}
+其中 $A_1$ 为任意常数。
+
+也可以直接写出式 \eqref{m:2.65.eq}。由于式 \eqref{m:2.60.eq} 是线性的，其特解是各个方程
+\begin{equation}\label{m:2.66.eq}
+ y_{k+1}-y_k=\alpha_m k^m,\qquad 0\le m\le n
+\end{equation}
+的特解之和。作变换
+\begin{equation}\label{m:2.67.eq}
+ y_k=\frac{\alpha_m}{m+1}B_{m+1}(k).
+\end{equation}
+若 $\alpha_m\ne0$，代入式 \eqref{m:2.66.eq} 即得
+\begin{equation}\label{m:2.68.eq}
+ B_{m+1}(k+1)-B_{m+1}(k)=(m+1)k^m,
+\end{equation}
+这正是 Bernoulli 多项式的定义差分方程。因此，由已知的系数 $a_m$，直接按式 \eqref{m:2.67.eq} 求和就可以得到特解。系数为零的项不贡献特解。
+
+\section{\texorpdfstring{$y_{k+1}=R_k y_k$}{y(k+1) = R(k) y(k)}}\label{m:2.4}
+
+设 $R_k$ 是 $k$ 的有理函数，可因式分解为
+\begin{equation}\label{m:2.69.eq}
+ R_k=\frac{C(k-\alpha_1)(k-\alpha_2)\cdots(k-\alpha_n)}
+          {(k-\beta_1)(k-\beta_2)\cdots(k-\beta_m)},
+\end{equation}
+其中 $C$ 及各 $\alpha_i$、$\beta_j$ 都是常数。由于
+\begin{equation}\label{m:2.70.eq}
+ \Gamma(k+1-\alpha_i)=(k-\alpha_i)\Gamma(k-\alpha_i),
+\end{equation}
+方程
+\begin{equation}\label{m:2.71.eq}
+ y_{k+1}=R_k y_k
+\end{equation}
+的解可以写成
+\begin{equation}\label{m:2.72.eq}
+ y_k=AC^k
+ \frac{\Gamma(k-\alpha_1)\Gamma(k-\alpha_2)\cdots\Gamma(k-\alpha_n)}
+      {\Gamma(k-\beta_1)\Gamma(k-\beta_2)\cdots\Gamma(k-\beta_m)},
+\end{equation}
+其中 $A$ 为任意常数。
+
+\noindent\textit{译注。} 以上 Gamma 函数形式用于 $C\ne0$ 且各因子有限、非零的指标区间。若递推系数等于零或在某点无定义，应结合原递推式单独处理该指标。
+
+\subsection{例 A}
+
+方程
+\begin{equation}\label{m:2.73.eq}
+ y_{k+1}=(k-k^2)y_k
+\end{equation}
+可以写成
+\begin{equation}\label{m:2.74.eq}
+ y_{k+1}=-k(k-1)y_k.
+\end{equation}
+对 $k\ge2$，它的解为
+\begin{equation}\label{m:2.75.eq}
+ y_k=A(-1)^k\Gamma(k)\Gamma(k-1)
+     =A(-1)^k(k-1)\Gamma^2(k-1),
+\end{equation}
+其中 $A$ 为任意常数。若递推从 $k=1$ 开始，则 $y_1$ 可任取，$y_2=0$，随后各项均为零。
+
+\subsection{例 B}
+
+方程
+\begin{equation}\label{m:2.76.eq}
+ y_{k+1}=3\left(\frac{k+1}{k^2}\right)y_k
+\end{equation}
+的解为
+\begin{equation}\label{m:2.77.eq}
+ y_k=A3^k\frac{\Gamma(k+1)}{\Gamma^2(k)}
+     =A3^k\frac{k}{\Gamma(k)},
+\end{equation}
+其中 $A$ 为任意常数。
+
+\subsection{例 C}
+
+考虑方程
+\begin{equation}\label{m:2.78.eq}
+ \left[\frac{(k-1)(k+\tfrac12)}{k}\right]y_{k+1}=y_k.
+\end{equation}
+对应的 $R_k$ 为
+\begin{equation}\label{m:2.79.eq}
+ R_k=\frac{k}{(k-1)(k+\tfrac12)}.
+\end{equation}
+所以，对 $k\ge2$，式 \eqref{m:2.78.eq} 的通解为
+\begin{equation}\label{m:2.80.eq}
+ y_k=A\frac{\Gamma(k)}{\Gamma(k-1)\Gamma(k+\tfrac12)},
+\end{equation}
+其中 $A$ 为任意常数。若将原方程用于 $k=1$，它只要求 $y_1=0$，$y_2$ 仍可任取。
+
+\subsection{例 D}
+
+上述方法可用于求系数为一次函数的一阶线性方程的通解。此类方程形如
+\begin{equation}\label{m:2.81.eq}
+ (ak+b)y_{k+1}+(ck+d)y_k=0,
+\end{equation}
+其中 $a,b,c,d$ 为常数。当 $a,c$ 都非零且 $ak+b\ne0$ 时，
+\begin{equation}\label{m:2.82.eq}
+ \frac{ck+d}{ak+b}=\frac{c(k+d/c)}{a(k+b/a)}.
+\end{equation}
+所以式 \eqref{m:2.81.eq} 可以写成
+\begin{equation}\label{m:2.83.eq}
+ y_{k+1}+\frac{c}{a}\left[\frac{k+d/c}{k+b/a}\right]y_k=0.
+\end{equation}
+在 Gamma 函数形式有定义的指标区间，解为
+\begin{equation}\label{m:2.84.eq}
+ y_k=A\left(-\frac{c}{a}\right)^k
+ \frac{\Gamma(k+d/c)}{\Gamma(k+b/a)},
+\end{equation}
+其中 $A$ 为任意常数。
+
+\section{连分式}\label{m:2.5}
+
+求式 \eqref{m:2.1.eq} 的一个特解，可以使用连分式方法。把该方程写成
+\begin{subequations}\label{m:2.85.eq}
+\begin{equation}\label{m:2.85a.eq}
+ a_k y_k=y_{k+1}+b_k,
+\end{equation}
+其中 $a_k=p_k$，$b_k=-q_k$。当 $a_k\ne0$ 时，解出 $y_k$ 得
+\begin{equation}\label{m:2.85b.eq}
+ y_k=\frac{b_k+y_{k+1}}{a_k}.
+\end{equation}
+\end{subequations}
+在后续指标上反复应用式 \eqref{m:2.85b.eq}，可得到下列连分式形式的特解
+\begin{subequations}\label{m:2.86.eq}
+\begin{equation}\label{m:2.86a.eq}
+ y_k=\cfrac{b_k+\cfrac{b_{k+1}+\cfrac{b_{k+2}+\cfrac{b_{k+3}+\ddots}{a_{k+3}}}{a_{k+2}}}{a_{k+1}}}{a_k}.
+\end{equation}
+也可以写成
+\begin{equation}\label{m:2.86b.eq}
+ y_k=\frac{b_k}{a_k}+\frac{b_{k+1}}{a_k a_{k+1}}
+          +\frac{b_{k+2}}{a_k a_{k+1}a_{k+2}}+\cdots.
+\end{equation}
+\end{subequations}
+将齐次方程的通解加到这个特解上，便得到通解。式 \eqref{m:2.86b.eq} 的级数未必收敛。原文指出，通常可将它作为渐近级数来处理。
+
+\subsection{例 A}
+
+考虑方程
+\begin{equation}\label{m:2.87.eq}
+ \lambda y_k=y_{k+1}-1,\qquad \lambda\text{ 为常数}.
+\end{equation}
+它对应于 $a_k=\lambda$，$b_k=-1$。在 $|\lambda|>1$ 时，用本章前述任一方法可得通解
+\begin{equation}\label{m:2.88.eq}
+ y_k=A\lambda^k+\frac1{1-\lambda},
+\end{equation}
+其中 $A$ 为任意常数。由式 \eqref{m:2.86b.eq}，方程 \eqref{m:2.87.eq} 的一个特解是
+\begin{equation}\label{m:2.89.eq}
+ y_k=-\left(\frac1\lambda+\frac1{\lambda^2}+\frac1{\lambda^3}+\cdots\right).
+\end{equation}
+在 $|\lambda|>1$ 时，
+\begin{equation}\label{m:2.90.eq}
+ \frac1{1-\lambda}=-\frac1\lambda\frac1{1-1/\lambda}
+ =-\left(\frac1\lambda+\frac1{\lambda^2}+\frac1{\lambda^3}+\cdots\right).
+\end{equation}
+所以对式 \eqref{m:2.89.eq} 右边的级数求和，就得到式 \eqref{m:2.88.eq} 中的特解。
+
+\subsection{例 B}
+
+当 $|\lambda|>1$ 时，方程
+\begin{equation}\label{m:2.91.eq}
+ y_{k+1}-\lambda y_k=k
+\end{equation}
+的通解为
+\begin{equation}\label{m:2.92.eq}
+ y_k=A\lambda^k+\frac{k}{1-\lambda}-\frac1{(1-\lambda)^2},
+\end{equation}
+其中 $A$ 为任意常数。式 \eqref{m:2.91.eq} 可写成
+\begin{equation}\label{m:2.93.eq}
+ \lambda y_k=y_{k+1}-k.
+\end{equation}
+此时 $a_k=\lambda$，$b_k=-k$。代入式 \eqref{m:2.86b.eq}，得到特解
+\begin{equation}\label{m:2.94.eq}
+ y_k=-\left(\frac{k}{\lambda}+\frac{k+1}{\lambda^2}
+           +\frac{k+2}{\lambda^3}+\cdots+\frac{k+n}{\lambda^{n+1}}+\cdots\right).
+\end{equation}
+还可写成
+\begin{equation}\label{m:2.95.eq}
+\begin{aligned}
+ y_k={}&-k\left(\frac1\lambda+\frac1{\lambda^2}+\frac1{\lambda^3}
+                 +\cdots+\frac1{\lambda^n}+\cdots\right)\\
+       &-\frac1{\lambda^2}\left(1+\frac2\lambda+\frac3{\lambda^2}
+                 +\cdots+\frac{n+1}{\lambda^n}+\cdots\right).
+\end{aligned}
+\end{equation}
+由上例知，第一项等于 $k/(1-\lambda)$。在 $|\lambda|>1$ 时，还有
+\begin{equation}\label{m:2.96.eq}
+ \frac1{(1-\lambda)^2}=\frac1{\lambda^2(1-1/\lambda)^2}
+ =\frac1{\lambda^2}\left(1+\frac2\lambda+\frac3{\lambda^2}
+                  +\cdots+\frac{n+1}{\lambda^n}+\cdots\right).
+\end{equation}
+因此，式 \eqref{m:2.95.eq} 正是式 \eqref{m:2.92.eq} 中的特解。
+
+\subsection{例 C}
+
+方程
+\begin{equation}\label{m:2.97.eq}
+ y_{k+1}-ky_k=-e^{-1},\qquad a_k=k,\quad b_k=e^{-1},
+\end{equation}
+的一个特解是
+\begin{equation}\label{m:2.98.eq}
+ y_k=e^{-1}\sum_{n=0}^{\infty}\frac1{k(k+1)\cdots(k+n)}.
+\end{equation}
+式 \eqref{m:2.97.eq} 是方程
+\begin{equation}\label{m:2.99.eq}
+ y_{k+1}-ky_k=-e^{-\rho}\rho^k
+\end{equation}
+在 $\rho=1$ 时的特例，其中 $\rho$ 为常数。后一个方程的通解是
+\begin{equation}\label{m:2.100.eq}
+ y_k=A\Gamma(k)+e^{-\rho}\rho^k
+       \sum_{n=0}^{\infty}\frac{\rho^n}{k(k+1)\cdots(k+n)},
+\end{equation}
+其中 $A$ 为任意常数。定义
+\begin{align}
+ P(k;\rho)&=e^{-\rho}\rho^k\sum_{n=0}^{\infty}
+       \frac{\rho^n}{k(k+1)\cdots(k+n)},\label{m:2.101.eq}\\
+ Q(k;\rho)&=\Gamma(k)-P(k;\rho).\label{m:2.102.eq}
+\end{align}
+在 $\rho=1$ 时得到的特殊函数称为 Prym 函数。
+
+取 $\rho>0$，将 $Q(z;\rho)$ 和 $P(z;\rho)$ 看作复变量 $z=k$ 的函数。可以证明，$Q(z;\rho)$ 是整函数，即在有限复平面内无奇点，而 $P(z;\rho)$ 是整个复平面上的亚纯函数，在零和各负整数点有简单极点。
+
+\section{\texorpdfstring{$y_{k+1}-ky_k=P_k$}{y(k+1) - k y(k) = P(k)}}\label{m:2.6}
+
+差分方程
+\begin{equation}\label{m:2.103.eq}
+ y_{k+1}-ky_k=P_k
+\end{equation}
+的右端 $P_k$ 是 $n$ 次多项式，可以用第 2.5.3 节引入的 Prym 函数求解。
+
+为此，将 $P_k$ 展成阶乘幂之和
+\begin{equation}\label{m:2.104.eq}
+ P_k=\sum_{s=0}^{n}s!\,a_s\binom{k}{s},
+\end{equation}
+其中 $a_s$ 为已知系数。定义
+\begin{equation}\label{m:2.105.eq}
+ f_k=\sum_{s=0}^{n-1}s!\,b_s\binom{k-1}{s}.
+\end{equation}
+常系数 $b_s$ 暂待确定，要求满足条件
+\begin{equation}\label{m:2.106.eq}
+ b_{-1}=b_n=0.
+\end{equation}
+直接计算得
+\begin{equation}\label{m:2.107.eq}
+ f_{k+1}-kf_k=\sum_{s=0}^{n}s!\,(b_s-b_{s-1})\binom{k}{s}.
+\end{equation}
+现在选择 $b_s$，使
+\begin{equation}\label{m:2.108.eq}
+ b_s-b_{s-1}=a_s,\qquad s=1,2,\ldots,n.
+\end{equation}
+由此可得
+\begin{equation}\label{m:2.109.eq}
+\begin{aligned}
+ b_1&=a_1+b_0,\\
+ b_2&=a_1+a_2+b_0,\\
+ b_3&=a_1+a_2+a_3+b_0,\\[-2pt]
+    &\ \vdots\\
+ b_n&=a_1+a_2+\cdots+a_n+b_0.
+\end{aligned}
+\end{equation}
+由式 \eqref{m:2.108.eq} 的最后一个关系和条件 \eqref{m:2.106.eq} 可知
+\begin{equation}\label{m:2.110.eq}
+ b_0=-\sum_{s=1}^{n}a_s.
+\end{equation}
+由于
+\begin{equation}\label{m:2.111.eq}
+ b_s=\sum_{\ell=1}^{s}a_\ell+b_0,
+\end{equation}
+所以
+\begin{equation}\label{m:2.112.eq}
+ b_s=\sum_{\ell=1}^{s}a_\ell-\sum_{\ell=1}^{n}a_\ell
+     =-\sum_{\ell=s+1}^{n}a_\ell.
+\end{equation}
+这样就完全确定了 $f_k$。
+
+现在作变换
+\begin{equation}\label{m:2.113.eq}
+ y_k=v_k+f_k.
+\end{equation}
+代入式 \eqref{m:2.103.eq}，得
+\begin{equation}\label{m:2.114.eq}
+ v_{k+1}-kv_k=\sum_{s=0}^{n}a_s=\alpha.
+\end{equation}
+与式 \eqref{m:2.97.eq} 对照，可知式 \eqref{m:2.114.eq} 的一个特解是
+\begin{equation}\label{m:2.115.eq}
+ v_k=-e\alpha P(k;1),
+\end{equation}
+其中 $P(k;1)$ 是 Prym 函数。因此，式 \eqref{m:2.114.eq} 的通解为
+\begin{equation}\label{m:2.116.eq}
+ v_k=A\Gamma(k)-e\alpha P(k;1),
+\end{equation}
+其中 $A$ 为任意常数。最终，式 \eqref{m:2.103.eq} 的通解为
+\begin{equation}\label{m:2.117.eq}
+ y_k=f_k+A\Gamma(k)-e\alpha P(k;1).
+\end{equation}
+
+\section{一般一阶方程的几何方法}\label{m:2.7}
+
+本节用几何方法考察差分方程
+\begin{equation}\label{m:2.118.eq}
+ y_{k+1}=f(y_k)
+\end{equation}
+的各种解的行为。一般来说，$f(y_k)$ 是 $y_k$ 的非线性函数。我们要研究，从任意初值出发，$k\to\infty$ 时方程的解如何变化。
+
+给定初值 $y_0$，由式 \eqref{m:2.118.eq} 求出 $y_1$，再求出 $y_2$，依此类推。每个初值 $y_0$ 唯一确定一个序列 $(y_0,y_1,y_2,y_3,\ldots)$。这一过程可以用图形表示。
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item 在直角坐标系中，以 $y_k$ 为横坐标、$y_{k+1}$ 为纵坐标，绘出 $y_{k+1}=f(y_k)$ 的图像，并绘出直线 $y_{k+1}=y_k$。
+\item 从横轴上表示 $y_0$ 的点作竖线，直至与曲线 $y_{k+1}=f(y_k)$ 相交。交点的纵坐标就是 $y_1$。
+\item 从该交点沿水平线移至 $y_{k+1}=y_k$，此点的横坐标是 $y_1$。再沿竖线移至曲线，新的纵坐标就是 $y_2$。重复水平和竖直两步即可求得后续项 $y_3,y_4,\ldots$。
+\end{enumerate}
+曲线 $y_{k+1}=f(y_k)$ 与直线 $y_{k+1}=y_k$ 的交点给出方程 \eqref{m:2.118.eq} 的不动点，即其常数解。接下来要考察的是，随着 $k\to\infty$，$y_k$ 是否趋于某个不动点所对应的值 $a$，是否在 $a$ 附近振荡，或者是否发散至 $\pm\infty$。分析这些行为有助于建立 $y_k$ 的渐近展开，具体方法将在下一节介绍。
+
+以下三个例子说明如何从图形判断方程 \eqref{m:2.118.eq} 的解可能出现的行为。
+
+
+% ===== BEGIN figures/02-first-order-geometry.tex =====
+% 原图 2.1–2.4。图 2.3–2.4 用相同交点和相切关系重绘。
+\tikzset{
+ mickens geometry axis/.style={-{Stealth[length=1.35mm]},semithick},
+ mickens geometry map/.style={thick,blue!65!black},
+ mickens geometry diag/.style={gray!75!black,thin},
+ mickens geometry direction/.style={-{Stealth[length=1.5mm]},thick,orange!65!black}
+}
+\newcommand{\MickensGeometryAxes}[1]{%
+ \draw[mickens geometry axis] (-#1,0)--(#1,0) node[right] {\(y_k\)};
+ \draw[mickens geometry axis] (0,-#1)--(0,#1) node[above] {\(y_{k+1}\)};
+ \draw[mickens geometry diag] (-#1,-#1)--(#1,#1);
+}
+\newcommand{\MickensNoFixed}[2]{%
+ \begin{tikzpicture}[x=.77cm,y=.77cm,font=\scriptsize]
+  \MickensGeometryAxes{3.45}
+  \draw[mickens geometry map]
+    plot[domain={-3.2+max(0,-#1)}:{3.2-max(0,#1)},samples=35] (\x,{\x+#1});
+  \foreach \initial/\taglabel/\steps in {#2} {
+   \node[below] at (\initial,0) {\(\taglabel\)};
+   \draw[gray!80] (\initial,0)--(\initial,\initial);
+   \foreach \i in {1,...,\steps} {
+    \pgfmathsetmacro{\a}{\initial+(\i-1)*#1}
+    \pgfmathsetmacro{\b}{\a+#1}
+    \draw[mickens geometry direction] (\a,\a)--(\a,\b)--(\b,\b);
+   }
+  }
+ \end{tikzpicture}%
+}
+\begin{figure}[htbp]
+ \centering
+ \begin{minipage}[t]{.48\linewidth}\centering
+  \MickensNoFixed{.8}{-2.6/y_0/7,.58/{y_0'}/3}
+  \caption{曲线在 \(y_{k+1}=y_k\) 上方。}\label{fig:m:first-order-above}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.48\linewidth}\centering
+  \MickensNoFixed{-.8}{2.6/y_0/7}
+  \caption{曲线在 \(y_{k+1}=y_k\) 下方。}\label{fig:m:first-order-below}
+ \end{minipage}
+\end{figure}
+
+\newcommand{\MickensOneFixed}[4]{%
+ \begin{tikzpicture}[x=1.24cm,y=1.24cm,font=\scriptsize]
+  \MickensGeometryAxes{1.51}
+  \begin{scope}
+   \clip (-1.485,-1.485) rectangle (1.485,1.485);
+   \draw[mickens geometry map] plot[domain=-1.48:1.48,samples=50] (\x,{\x+#2});
+   \foreach \a/\b in {#4} {
+    \let\x\a
+    \pgfmathsetmacro{\ya}{\x+#2}
+    \let\x\b
+    \pgfmathsetmacro{\yb}{\x+#2}
+    \draw[mickens geometry direction] (\a,\ya) -- (\b,\yb);
+   }
+  \end{scope}
+  \fill (0,0) circle (1.35pt);
+  \node[below right] at (0,0) {\(#3\)};
+  \node at (0,-1.77) {（#1）};
+ \end{tikzpicture}%
+}
+
+\begin{figure}[htbp]
+ \centering
+ \MickensOneFixed{a}{-.38*\x}{s}{-1.16/-.88,1.16/.88}\hspace{1cm}
+ \MickensOneFixed{b}{.28*\x}{u}{-.76/-1.04,.76/1.04}
+
+ \medskip
+ \MickensOneFixed{c}{.23*(\x)^2}{u}{-1.16/-.88,.76/1.04}\hspace{1cm}
+ \MickensOneFixed{d}{-.23*(\x)^2}{u}{-.76/-1.04,1.16/.88}
+ \caption{\(y_{k+1}=f(y_k)\) 与 \(y_{k+1}=y_k\) 有一个交点时的四种情形。
+ 箭头表示逐次迭代的方向，\(s\) 表示稳定，\(u\) 表示不稳定。
+ 情形（c）、（d）中两曲线在交点处相切。}\label{fig:m:first-order-one}
+\end{figure}
+
+\newcommand{\MickensTwoFixed}[6]{%
+ \begin{tikzpicture}[x=1.18cm,y=1.18cm,font=\scriptsize]
+  \MickensGeometryAxes{1.51}
+  \begin{scope}
+   \clip (-1.485,-1.485) rectangle (1.485,1.485);
+   \draw[mickens geometry map] plot[domain=-1.48:1.48,samples=65] (\x,{\x+#2});
+   \foreach \a/\b in {#5} {
+    \let\x\a
+    \pgfmathsetmacro{\ya}{\x+#2}
+    \let\x\b
+    \pgfmathsetmacro{\yb}{\x+#2}
+    \draw[mickens geometry direction] (\a,\ya) -- (\b,\yb);
+   }
+  \end{scope}
+  \foreach \p/\t in {-.62/#3,.62/#4} {
+   \fill (\p,\p) circle (1.25pt);
+   \node[below right] at (\p,\p) {\(\t\)};
+  }
+  #6
+  \node at (0,-1.74) {（#1）};
+ \end{tikzpicture}%
+}
+\newcommand{\MickensTwoFixedLabels}{%
+ \draw[densely dashed,gray] (-.62,-.62)--(-.62,0) (.62,.62)--(.62,0);
+ \node[above] at (-.62,0) {\(a_1\)};
+ \node[below] at (.62,0) {\(a_2\)};
+}
+\begin{figure}[p]
+ \centering
+ \MickensTwoFixed{a}{.28*(\x+.62)*(\x-.62)}{s}{u}
+   {-1.19/-.94,.19/-.06,.93/1.14}{\MickensTwoFixedLabels}\hspace{1cm}
+ \MickensTwoFixed{b}{-.23*(\x+.62)*(\x-.62)^2}{s}{u}
+   {-1.19/-.94,.19/-.06,1.18/.93}{\MickensTwoFixedLabels}
+
+ \medskip
+ \MickensTwoFixed{c}{-.23*(\x+.62)^2*(\x-.62)}{u}{s}
+   {-1.19/-.94,-.19/.06,1.18/.93}{}\hspace{1cm}
+ \MickensTwoFixed{d}{.13*(\x+.62)^2*(\x-.62)^2}{u}{u}
+   {-1.19/-.94,-.19/.06,.93/1.14}{}
+
+ \medskip
+ \MickensTwoFixed{e}{-.28*(\x+.62)*(\x-.62)}{u}{s}
+   {-.94/-1.15,-.19/.06,1.18/.93}{}\hspace{1cm}
+ \MickensTwoFixed{f}{.23*(\x+.62)*(\x-.62)^2}{u}{u}
+   {-.94/-1.15,-.19/.06,.93/1.14}{}
+
+ \medskip
+ \MickensTwoFixed{g}{.23*(\x+.62)^2*(\x-.62)}{u}{u}
+   {-.94/-1.15,.19/-.06,.93/1.14}{}\hspace{1cm}
+ \MickensTwoFixed{h}{-.13*(\x+.62)^2*(\x-.62)^2}{u}{u}
+   {-.94/-1.15,.19/-.06,1.18/.93}{}
+ \caption{曲线与对角线有两个交点时的八种情形。箭头表示逐次迭代的方向，
+ \(s\) 表示稳定，\(u\) 表示不稳定。}\label{fig:m:first-order-two}
+\end{figure}
+% ===== END figures/02-first-order-geometry.tex =====
+
+
+\subsection{例 A}
+
+设曲线 $y_{k+1}=f(y_k)$ 与直线 $y_{k+1}=y_k$ 没有交点。需要考虑两种情形，见图 \ref{fig:m:first-order-above}、\ref{fig:m:first-order-below}。
+
+首先假定曲线全在直线上方，且向第一象限的 $(+\infty,+\infty)$ 延伸，另一端向第二象限的 $(-\infty,+\infty)$ 或第三象限的 $(-\infty,-\infty)$ 延伸。图 \ref{fig:m:first-order-above} 给出从两个初值 $y_0,y_0'$ 出发时的图解。两种情况下都有 $y_k\to+\infty$。这说明，若曲线全在直线上方，迭代逐次增大；如有有限极限，连续性便会使该极限成为不动点，与没有交点矛盾。因此 $y_k$ 趋于 $+\infty$。
+
+类似地，若曲线全在直线下方，并从第一象限的 $(+\infty,+\infty)$ 或第四象限的 $(+\infty,-\infty)$ 延伸到第三象限的 $(-\infty,-\infty)$，则 $y_k\to-\infty$。相应的几何作法见图 \ref{fig:m:first-order-below}。
+
+\subsection{例 B}
+
+现在假定曲线 $y_{k+1}=f(y_k)$ 与直线 $y_{k+1}=y_k$ 只有一个交点。图 \ref{fig:m:first-order-one} 给出四种情形，各情形均假定曲线分支适当地延伸至无穷远。对图示曲线，只有（a）的不动点稳定；其余三种情形的不动点不稳定。
+
+设 $a$ 是交点的横坐标，因而不动点的值由方程
+\begin{equation}\label{m:2.119.eq}
+ a=f(a)
+\end{equation}
+确定。
+
+\medskip\noindent\textbf{情形（a）}\quad 无论如何选取 $y_0$，逐次迭代都收敛于 $a$，即
+\begin{equation}\label{m:2.120.eq}
+ \lim_{k\to\infty}y_k=a,\qquad y_0\text{ 任意}.
+\end{equation}
+
+\noindent\textbf{情形（b）}\quad 若 $y_0<a$，迭代趋于 $-\infty$；若 $y_0>a$，迭代趋于 $+\infty$；若 $y_0=a$，则各项 $y_k$ 恒为 $a$。
+
+\noindent\textbf{情形（c）}\quad 若 $y_0<a$，迭代收敛于 $a$；若 $y_0>a$，迭代发散至 $+\infty$。
+
+\noindent\textbf{情形（d）}\quad 若 $y_0<a$，迭代发散至 $-\infty$；若 $y_0>a$，迭代收敛于 $a$。
+
+\subsection{例 C}
+
+曲线 $y_{k+1}=f(y_k)$ 与直线 $y_{k+1}=y_k$ 有两个交点时，图 \ref{fig:m:first-order-two} 给出八种情形。这里只详细讨论（a）。
+
+两个不动点记为 $a_1,a_2$，均由 $a=f(a)$ 确定。$a_1$ 是稳定不动点，$a_2$ 是不稳定不动点。因此，若 $y_0<a_2$，逐次迭代收敛于 $a_1$，即
+\begin{equation}\label{m:2.121.eq}
+ \lim_{k\to\infty}y_k=a_1,\qquad y_0<a_2.
+\end{equation}
+若 $y_0>a_2$，逐次迭代发散至 $+\infty$，即
+\begin{equation}\label{m:2.122.eq}
+ \lim_{k\to\infty}y_k=+\infty,\qquad y_0>a_2.
+\end{equation}
+
+图 \ref{fig:m:first-order-one} 与图 \ref{fig:m:first-order-two} 把如下意义的不动点标作稳定：存在它的一个邻域，使其中所有初值的迭代都收敛到该不动点。其余不动点标作不稳定。例如，图 \ref{fig:m:first-order-two}（a）与（b）中，$a_1$ 稳定而 $a_2$ 不稳定。更细致的研究会发现，迭代也可能出现振荡。下一节将给出明确的例子。
+
+\noindent\textit{译注。} 上述分类和收敛结论针对图中所画曲线的走向。对一般非单调映射，仅凭交点个数或交点两侧曲线与对角线的相对位置，无法判断轨道是否越过不动点。
+\FloatBarrier
+% ===== END chapters/02-first-order.tex =====
+
+% ===== BEGIN chapters/02-first-order-expansions.tex =====
+\section{一般一阶方程的展开方法}\label{m:2.8}
+
+现在研究如何在不动点附近构造式 \eqref{m:2.118.eq} 的解的解析近似。设 $(a,a)$ 是
+\begin{equation}\label{m:2.123.eq}
+ y_{k+1}=f(y_k)
+\end{equation}
+的不动点，即
+\begin{equation}\label{m:2.124.eq}
+ a=f(a).
+\end{equation}
+令
+\begin{equation}\label{m:2.125.eq}
+ y_k=a+u_k,
+\end{equation}
+代入式 \eqref{m:2.123.eq}，按 $u_k$ 展开：
+\begin{equation}\label{m:2.126.eq}
+ y_{k+1}=f(a+u_k)=f(a)+f'(a)u_k+\tfrac12 f''(a)u_k^2+\cdots.
+\end{equation}
+一阶近似为
+\begin{equation}\label{m:2.127.eq}
+ y_{k+1}=a+f'(a)u_k.
+\end{equation}
+在一阶近似中，要求每一步使到不动点的距离严格缩小，即
+\begin{equation}\label{m:2.128.eq}
+ |y_{k+1}-a|<|y_k-a|,
+\end{equation}
+等价于
+\begin{equation}\label{m:2.129.eq}
+ |f'(a)u_k|<|u_k|,
+\end{equation}
+对非零 $u_k$ 这意味着
+\begin{equation}\label{m:2.130.eq}
+ |f'(a)|<1.
+\end{equation}
+
+因此，当 $|f'(a)|<1$ 时，足够近的不动点邻域内的迭代收敛于 $a$。当 $|f'(a)|>1$ 时，非平衡轨道起初远离 $a$，故 $a$ 不稳定。当 $|f'(a)|=1$ 时，须用高阶项判定。接下来在不动点附近和无穷远处构造渐近级数，分别考虑三种情形。
+
+\medskip\noindent\textbf{（i）$a=f(a)$ 且 $0<|f'(a)|<1$。}
+由式 \eqref{m:2.125.eq} 与 \eqref{m:2.127.eq}，一阶近似满足
+\begin{equation}\label{m:2.131.eq}
+ y_{k+1}-hy_k=(1-h)a,\qquad h=f'(a).
+\end{equation}
+其解为
+\begin{equation}\label{m:2.132.eq}
+ y_k=a+Ah^k,
+\end{equation}
+其中 $A$ 是任意常数。令
+\begin{align}
+ t&=Ah^k,\label{m:2.133.eq}\\
+ z(t)&=y_k.\label{m:2.134.eq}
+\end{align}
+一阶近似给出
+\begin{equation}\label{m:2.135.eq}
+ y_{k+1}\approx a+ht.
+\end{equation}
+原递推则化为
+\begin{equation}\label{m:2.136.eq}
+ z(ht)=f[z(t)].
+\end{equation}
+设 $z(t)$ 有渐近展开
+\begin{equation}\label{m:2.137.eq}
+ z(t)=a+t+A_2t^2+A_3t^3+\cdots.
+\end{equation}
+将其代入式 \eqref{m:2.136.eq}，得到
+\begin{equation}\label{m:2.138.eq}
+ \begin{aligned}
+ a+ht+A_2h^2t^2+A_3h^3t^3+\cdots
+ &=f(a)+f'(a)(t+A_2t^2+A_3t^3+\cdots)\\
+ &\quad+\tfrac12 f''(a)(t+A_2t^2+A_3t^3+\cdots)^2+\cdots.
+ \end{aligned}
+\end{equation}
+比较 $t$ 的同次幂系数：
+\begin{equation}\label{m:2.139.eq}
+ \begin{aligned}
+ a&=f(a),\qquad h=f'(a),\\
+ A_2h^2&=\tfrac12[f''(a)+2A_2f'(a)],\\
+ A_3h^3&=\tfrac16[f'''(a)+6A_2f''(a)+6A_3f'(a)],\\
+ A_4h^4&=\tfrac1{24}\bigl[f^{(4)}(a)+12A_2 f'''(a)
+           +(24A_3+12A_2^2)f''(a)+24A_4f'(a)\bigr].
+ \end{aligned}
+\end{equation}
+由此依次求得
+\begin{equation}\label{m:2.140.eq}
+ \begin{aligned}
+ A_2&=\frac{f''(a)}{2(h^2-h)},\\
+ A_3&=\frac{(h^2-h)f'''(a)+3f''(a)^2}{6(h^3-h)(h^2-h)},\\
+ A_4&=\frac{f^{(4)}(a)}{24(h^4-h)}
+ +\frac{(3h+5)f''(a)f'''(a)}{12(h^4-h)(h^3-h)}\\
+ &\quad+\frac{(h+5)f''(a)^3}{8(h^4-h)(h^3-h)(h^2-h)},
+ \end{aligned}
+\end{equation}
+其余各项同理。于是，当
+\begin{equation}\label{m:2.141.eq}
+ a=f(a),\qquad 0<|f'(a)|<1
+\end{equation}
+时，若 $f$ 在 $a$ 附近具有所需阶数的展开，邻近轨道可作渐近展开
+\begin{equation}\label{m:2.142.eq}
+ y_k=a+Ah^k+A_2 A^2h^{2k}+A_3 A^3h^{3k}+\cdots.
+\end{equation}
+其中 $A_2,A_3,\ldots$ 按式 \eqref{m:2.140.eq} 求出，$h=f'(a)$。
+
+\medskip\noindent\textbf{（ii）$a=f(a)$ 且 $f'(a)=0$。}
+设 $f^{(n)}(a)$ 为首个非零的正阶导数，其中 $n\ge2$。令 $y_k=a+u_k$，一阶非零近似为
+\begin{align}
+ y_{k+1}&=f(a)+\frac{f^{(n)}(a)}{n!}u_k^n,\label{m:2.143.eq}\\
+ u_{k+1}&=\frac{f^{(n)}(a)}{n!}u_k^n.\label{m:2.144.eq}
+\end{align}
+记 $c=f^{(n)}(a)/n!$，选定 $\gamma^{n-1}=c$ 的一个根。式 \eqref{m:2.144.eq} 的解为
+\begin{equation}\label{m:2.145.eq}
+ u_k=\frac{A^{n^k}}{\gamma},\qquad A=\gamma u_0.
+\end{equation}
+收敛到 $u=0$ 要求 $|A|<1$。即使选用复数根 $\gamma$，对实初值仍可用等价的实数式
+$u_k=c^{(n^k-1)/(n-1)}u_0^{n^k}$。
+定义
+\begin{equation}\label{m:2.146.eq}
+ t=A^{n^k},\qquad B_1=\frac1\gamma,
+\end{equation}
+并设
+\begin{equation}\label{m:2.147.eq}
+ y_k=z(t)=a+B_1t+B_2t^2+\cdots.
+\end{equation}
+因为
+\begin{equation}\label{m:2.148.eq}
+ t^n=A^{n^{k+1}},
+\end{equation}
+所以原递推化为
+\begin{equation}\label{m:2.149.eq}
+ z(t^n)=f[z(t)].
+\end{equation}
+代入式 \eqref{m:2.147.eq}，得
+\begin{equation}\label{m:2.150.eq}
+ \begin{aligned}
+ a+B_1t^n+B_2t^{2n}+\cdots
+ &=f(a)+\frac{f^{(n)}(a)}{n!}(B_1t+B_2t^2+B_3t^3+\cdots)^n\\
+ &\quad+\frac{f^{(n+1)}(a)}{(n+1)!}(B_1t+B_2t^2+B_3t^3+\cdots)^{n+1}
+ +\cdots.
+ \end{aligned}
+\end{equation}
+由两边的同次幂系数可确定 $B_2,B_3,\ldots$。当 $n=2$ 时，条件为
+\begin{align}
+ z(t^2)&=f[z(t)],\label{m:2.151.eq}\\
+ a&=f(a),\qquad f'(a)=0,\qquad f''(a)\ne0,\label{m:2.152.eq}
+\end{align}
+且
+\begin{equation}\label{m:2.153.eq}
+ \begin{aligned}
+ B_1&=\frac{2}{f''(a)},\\
+ B_2&=-\frac{2f'''(a)}{3f''(a)^3},\\
+ B_3&=\frac{5f'''(a)^2}{9f''(a)^5}
+       -\frac{f^{(4)}(a)}{3f''(a)^4}-\frac{f'''(a)}{3f''(a)^3}.
+ \end{aligned}
+\end{equation}
+\noindent\textit{译注。} $B_3$ 按式 \eqref{m:2.151.eq} 的 $t^4$ 系数重算。原书第一项误为 $f'''(a)^3$，末项的分母漏了因子 $3$。
+
+\medskip\noindent\textbf{（iii）$(y_k,y_{k+1})$ 趋于 $(+\infty,+\infty)$ 或 $(-\infty,-\infty)$。}
+设
+\begin{equation}\label{m:2.154.eq}
+ y_{k+1}=p y_k^r,\qquad r\ge1
+\end{equation}
+给出 $y_{k+1}=f(y_k)$ 在该分支上的主导近似，其中 $p,r$ 为常数。先考虑
+\begin{equation}\label{m:2.155.eq}
+ r=1,\qquad p>1.
+\end{equation}
+首项近似为
+\begin{equation}\label{m:2.156.eq}
+ y_k=Ap^k,\qquad A\text{ 为任意常数}.
+\end{equation}
+令
+\begin{equation}\label{m:2.157.eq}
+ t=Ap^k,\qquad z(t)=y_k.
+\end{equation}
+原递推变为
+\begin{equation}\label{m:2.158.eq}
+ z(pt)=f[z(t)],
+\end{equation}
+相应的展开形式为
+\begin{equation}\label{m:2.159.eq}
+ z(t)=t+A_0+\frac{A_1}{t}+\frac{A_2}{t^2}+\cdots.
+\end{equation}
+
+再看 $r>1$ 的情形。在 $p>0$ 的正分支上，主导近似式 \eqref{m:2.154.eq} 的解为
+\begin{equation}\label{m:2.160.eq}
+ y_k=p^{1/(1-r)}e^{Ar^k}=p^{1/(1-r)}C^{r^k},
+\end{equation}
+其中 $C=e^A>1$。对于趋于负无穷的分支，可先取 $-y_k$，再在正分支上作相应变换。定义
+\begin{equation}\label{m:2.161.eq}
+ t=C^{r^k},\qquad z(t)=y_k.
+\end{equation}
+此时原递推化为
+\begin{equation}\label{m:2.162.eq}
+ z(t^r)=f[z(t)],
+\end{equation}
+与（ii）的函数方程形式相仿。若 $r=m/n$ 为有理数，$m,n$ 互素，令 $t=s^n$，式 \eqref{m:2.162.eq} 变为
+\begin{equation}\label{m:2.163.eq}
+ z(s^m)=f[z(s^n)].
+\end{equation}
+以下例题说明这些方法的用法。
+
+
+% ===== BEGIN figures/02-first-order-expansions.tex =====
+% 图 2.5–2.11：按递推公式重绘实分支及阶梯线。
+\tikzset{mickens asymptote/.style={gray!75!black,densely dashed,thin}}
+
+\newcommand{\MickensExpRational}[3]{%
+ \begin{tikzpicture}[x=.84cm,y=.65cm,font=\scriptsize]
+  \draw[mickens geometry axis] (-4.15,0)--(4.22,0) node[right] {\(y_k\)};
+  \draw[mickens geometry axis] (0,-4.42)--(0,5.02) node[above] {\(y_{k+1}\)};
+  \begin{scope}
+   \clip (-4.03,-4.34) rectangle (4.03,4.85);
+   \draw[mickens geometry diag] (-4.05,-4.05)--(4.1,4.1);
+   \draw[mickens asymptote] plot[domain=-4.05:4.05,samples=25] (\x,{#2});
+   \draw[mickens geometry map] plot[domain=-4.05:-.13,samples=110] (\x,{#1});
+   \draw[mickens geometry map] plot[domain=.13:4.05,samples=110] (\x,{#1});
+   #3
+  \end{scope}
+ \end{tikzpicture}%
+}
+
+\newcommand{\MickensExpFigureA}{%
+ \begin{figure}[htbp]
+  \centering
+  \MickensExpRational{2*\x+1/\x}{2*\x}{}
+  \caption{\(y_ky_{k+1}=2y_k^2+1\)。虚线是斜渐近线 \(y_{k+1}=2y_k\)。}
+  \label{fig:m:2.5}
+ \end{figure}%
+}
+
+\newcommand{\MickensExpAffine}[3]{%
+ \begin{tikzpicture}[x=.79cm,y=.79cm,font=\scriptsize]
+  \draw[mickens geometry axis] (-1.22,0)--(3.34,0) node[right] {\(y_k\)};
+  \draw[mickens geometry axis] (0,-1.22)--(0,3.36) node[above] {\(y_{k+1}\)};
+  \begin{scope}
+   \clip (-1.18,-1.18) rectangle (3.18,3.18);
+   \draw[mickens geometry diag] (-1.18,-1.18)--(3.18,3.18);
+   \draw[mickens geometry map] (-1.18,{1-2.18*(#1)})--(3.18,{1+2.18*(#1)});
+   \draw[gray!80] (#2,0)--(#2,#2);
+   \foreach \i in {1,...,#3} {
+    \pgfmathsetmacro{\leftstep}{1+((#1)^(\i-1))*(#2-1)}
+    \pgfmathsetmacro{\rightstep}{1+(#1)*(\leftstep-1)}
+    \draw[mickens geometry direction]
+      (\leftstep,\leftstep)--(\leftstep,\rightstep)--(\rightstep,\rightstep);
+   }
+  \end{scope}
+  \fill (1,1) circle (1.2pt);
+  \node[above left] at (1,1) {\((1,1)\)};
+ \end{tikzpicture}%
+}
+
+\newcommand{\MickensExpFiguresB}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{.32\linewidth}\centering
+   \MickensExpAffine{1/3}{2.7}{4}
+   \caption{\(3y_{k+1}=y_k+2\)。}\label{fig:m:2.6}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.32\linewidth}\centering
+   \MickensExpAffine{2}{1.25}{3}
+   \caption{\(y_{k+1}=2y_k-1\)。}\label{fig:m:2.7}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.32\linewidth}\centering
+   \MickensExpAffine{-2}{1.125}{4}
+   \caption{\(y_{k+1}=-2y_k+3\)。}\label{fig:m:2.8}
+  \end{minipage}
+ \end{figure}%
+}
+
+\newcommand{\MickensExpFigureC}{%
+ \begin{figure}[htbp]
+  \centering
+  \MickensExpRational{\x+1/\x}{\x}{}
+  \caption{\(y_{k+1}=y_k+1/y_k\)。}\label{fig:m:2.9}
+ \end{figure}%
+}
+
+\newcommand{\MickensExpFigureD}{%
+ \begin{figure}[htbp]
+  \centering
+  \MickensExpRational{\x/2+2-3/(2*\x)}{\x/2+2}{%
+   \foreach \p in {1,3} {
+    \fill (\p,\p) circle (1.25pt);
+    \node[below right] at (\p,\p) {\((\p,\p)\)};
+   }
+   \draw[mickens geometry direction] (.5,.5)--(.5,-.75)--(-.75,-.75);
+  }
+  \caption{\(2y_ky_{k+1}=y_k^2+4y_k-3\)。例如 \(y_0=1/2\) 时，\(y_1=-3/4\)。}
+  \label{fig:m:2.10}
+ \end{figure}%
+}
+
+\newcommand{\MickensExpFigureE}{%
+ \begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1.54cm,y=1.31cm,font=\scriptsize]
+   \draw[mickens geometry axis] (-.27,0)--(3.8,0) node[right] {\(y_k\)};
+   \draw[mickens geometry axis] (0,-1.8)--(0,2.3) node[above] {\(y_{k+1}\)};
+   \draw[mickens geometry diag] (-.23,-.23)--(2.19,2.19);
+   \draw[mickens geometry map] plot[domain=0:1.87,samples=83] ({\x*\x},\x);
+   \draw[mickens geometry map,dashed] plot[domain=0:1.73,samples=83] ({\x*\x},{-\x});
+   \foreach \p in {0,1} {\fill (\p,\p) circle (1.25pt);}
+   \node[below right] at (1,1) {\((1,1)\)};
+   \foreach \a/\b in {1.6/1.26491,1.26491/1.12468,1.12468/1.06051}
+    \draw[mickens geometry direction] (\a,\a)--(\a,\b)--(\b,\b);
+  \end{tikzpicture}
+  \caption{\(y_{k+1}^2=y_k\)。实数正轨道沿实线分支迭代。}
+  \label{fig:m:2.11}
+ \end{figure}%
+}
+% ===== END figures/02-first-order-expansions.tex =====
+
+
+\subsection{例 A}
+
+方程
+\begin{equation}\label{m:2.164.eq}
+ y_k y_{k+1}=2y_k^2+1
+\end{equation}
+要求 $y_k\ne0$，可写成
+\begin{equation}\label{m:2.165.eq}
+ y_{k+1}=2y_k+\frac1{y_k}.
+\end{equation}
+在 $(y_k,y_{k+1})$ 平面中，它的图像是以 $y_k=0$ 和 $y_{k+1}=2y_k$ 为渐近线的双曲线。不动点方程 $a^2=2a^2+1$ 无实根，故曲线不与直线 $y_{k+1}=y_k$ 相交，见图 \ref{fig:m:2.5}。
+
+\MickensExpFigureA
+
+对实的非零初值，轨道保持符号且绝对值增长。其主导渐近行为由
+\begin{equation}\label{m:2.166.eq}
+ y_{k+1}=2y_k
+\end{equation}
+确定，这个方程的解为
+\begin{equation}\label{m:2.167.eq}
+ y_k=A2^k,
+\end{equation}
+其中 $A$ 是任意常数。令
+\begin{equation}\label{m:2.168.eq}
+ t=A2^k,\qquad z(t)=y_k.
+\end{equation}
+则式 \eqref{m:2.164.eq} 化为
+\begin{equation}\label{m:2.169.eq}
+ z(t)z(2t)=2z(t)^2+1.
+\end{equation}
+设
+\begin{equation}\label{m:2.170.eq}
+ z(t)=t+A_0+\frac{A_1}{t}+\frac{A_2}{t^2}+\frac{A_3}{t^3}+\cdots.
+\end{equation}
+代入式 \eqref{m:2.169.eq}，左端与右端分别展开为
+\begin{equation}\label{m:2.171.eq}
+ \begin{aligned}
+ z(t)z(2t)
+ &=2t^2+3A_0t+(A_0^2+\tfrac52 A_1)
+    +\frac{\tfrac94 A_2+\tfrac32 A_0A_1}{t}\\
+ &\quad+\frac{\tfrac{17}8 A_3+\tfrac54 A_0A_2+\tfrac12 A_1^2}{t^2}+\cdots,
+ \end{aligned}
+\end{equation}
+以及
+\begin{equation}\label{m:2.172.eq}
+ \begin{aligned}
+ 2z(t)^2+1
+ &=2t^2+4A_0t+(1+4A_1+2A_0^2)
+     +\frac{4(A_2+A_0A_1)}{t}\\
+ &\quad+\frac{2(2A_3+2A_0A_2+A_1^2)}{t^2}+\cdots.
+ \end{aligned}
+\end{equation}
+比较系数得到
+\begin{equation}\label{m:2.173.eq}
+ \begin{aligned}
+ 3A_0&=4A_0,\\
+ A_0^2+\tfrac52 A_1&=1+4A_1+2A_0^2,\\
+ \tfrac94 A_2+\tfrac32 A_0A_1&=4(A_2+A_0A_1),\\
+ \tfrac{17}8 A_3+\tfrac54 A_0A_2+\tfrac12 A_1^2&=2(2A_3+2A_0A_2+A_1^2).
+ \end{aligned}
+\end{equation}
+由此解得
+\begin{equation}\label{m:2.174.eq}
+ A_0=0,\qquad A_1=-\tfrac23,\qquad A_2=0,\qquad A_3=-\tfrac{16}{45}.
+\end{equation}
+所以
+\begin{equation}\label{m:2.175.eq}
+ z(t)=t-\frac2{3t}-\frac{16}{45t^3}+\cdots.
+\end{equation}
+即当 $k\to\infty$，式 \eqref{m:2.164.eq} 的渐近展开为
+\begin{equation}\label{m:2.176.eq}
+ y_k=A2^k-\frac{2\,2^{-k}}{3A}-\frac{16\,2^{-3k}}{45A^3}+\cdots.
+\end{equation}
+这里 $A$ 由初值确定，和初值同号。
+
+\subsection{例 B}
+
+考虑线性差分方程
+\begin{equation}\label{m:2.177.eq}
+ 3y_{k+1}=y_k+2.
+\end{equation}
+其不动点为 $1$，精确解为
+\begin{equation}\label{m:2.178.eq}
+ y_k=1+A3^{-k},
+\end{equation}
+其中 $A$ 为任意常数。从式 \eqref{m:2.178.eq} 和图 \ref{fig:m:2.6} 均可看出该点稳定。
+
+再看方程
+\begin{equation}\label{m:2.179.eq}
+ y_{k+1}=2y_k-1.
+\end{equation}
+其不动点也为 $1$，精确解为
+\begin{equation}\label{m:2.180.eq}
+ y_k=1+A2^k,
+\end{equation}
+其中 $A$ 为任意常数。此时不动点不稳定，见图 \ref{fig:m:2.7}。
+
+类似地，方程
+\begin{equation}\label{m:2.181.eq}
+ y_{k+1}=-2y_k+3
+\end{equation}
+的不动点为 $1$。斜率的绝对值大于 $1$，故该点不稳定。精确解为
+\begin{equation}\label{m:2.182.eq}
+ y_k=1+A(-2)^k,
+\end{equation}
+其中 $A$ 为任意常数。三个例子中的非平衡轨道分别表现为单调收敛、单调发散和振荡发散，见图 \ref{fig:m:2.6}–\ref{fig:m:2.8}。
+
+\MickensExpFiguresB
+
+\subsection{例 C}
+
+方程
+\begin{equation}\label{m:2.183.eq}
+ y_{k+1}=y_k+\frac1{y_k}
+\end{equation}
+的图像不与对角线相交，见图 \ref{fig:m:2.9}。对非零实初值，轨道保持初值的符号，并随 $k\to\infty$ 变得无界。然而，直接套用前面的近似方法不能给出其增长率。若在式 \eqref{m:2.183.eq} 中略去 $1/y_k$，所得方程 $y_{k+1}=y_k$ 的解为常数，与轨道无界矛盾。
+
+\MickensExpFigureC
+
+两边平方，得
+\begin{equation}\label{m:2.184.eq}
+ y_{k+1}^2=y_k^2+2+\frac1{y_k^2}.
+\end{equation}
+由于 $y_k^{-2}\to0$，在求主导项时可相对于 $2$ 略去该项。于是近似方程为
+\begin{equation}\label{m:2.185.eq}
+ y_{k+1}^2=y_k^2+2.
+\end{equation}
+令 $v_k=y_k^2$，有主导项
+\begin{align}
+ v_k&\sim2k,\qquad k\to\infty,\label{m:2.186.eq}\\
+ y_k&\sim\sqrt{2k},\qquad k\to\infty,\ y_0>0.\label{m:2.187.eq}
+\end{align}
+负初值对应于这一结果的相反数。以下只写正初值的情形。
+
+为求次阶修正，令
+\begin{equation}\label{m:2.188.eq}
+ y_k=\sqrt{2k+\varepsilon_k},\qquad \varepsilon_k=o(k).
+\end{equation}
+代入式 \eqref{m:2.184.eq} 后有 $\varepsilon_{k+1}-\varepsilon_k=1/(2k+\varepsilon_k)$。先在分母中略去 $\varepsilon_k$，得到
+\begin{align}
+ \varepsilon_{k+1}-\varepsilon_k&\sim\frac1{2k},\label{m:2.189.eq}\\
+ \varepsilon_k&\sim\tfrac12\log k.\label{m:2.190.eq}
+\end{align}
+实际上，式 \eqref{m:2.184.eq} 给出 $v_k\ge v_0+2k$，从而 $\varepsilon_k=O(\log k)$。把此界代回分母，得到
+$1/(2k+\varepsilon_k)=1/(2k)+O(\log k/k^2)$。误差项可以求和，故 $\varepsilon_k=\tfrac12\log k+O(1)$。展开平方根可得
+\begin{equation}\label{m:2.191.eq}
+ \sqrt{2k+\varepsilon_k}
+ =\sqrt{2k}\left(1+\frac{\varepsilon_k}{4k}
+                  +O\!\left(\frac{\varepsilon_k^2}{k^2}\right)\right).
+\end{equation}
+因此，正轨道的渐近行为为
+\begin{equation}\label{m:2.192.eq}
+ y_k=\sqrt{2k}+\frac{\log k}{4\sqrt{2k}}+O(k^{-1/2}).
+\end{equation}
+
+\subsection{例 D}
+
+方程
+\begin{equation}\label{m:2.193.eq}
+ y_{k+1}=\tfrac12 y_k+2-\frac{3}{2y_k}
+\end{equation}
+的图像是以 $y_k=0$ 和 $y_{k+1}=y_k/2+2$ 为渐近线的双曲线。它有两个不动点 $1$ 和 $3$，对应斜率分别为 $2$ 和 $2/3$，所以 $1$ 不稳定而 $3$ 渐近稳定，见图 \ref{fig:m:2.10}。
+
+\MickensExpFigureD
+
+\noindent\textit{译注。} 原文称任意初值都趋于 $3$。若 $y_0>1$，则映射在 $(1,\infty)$ 上递增，且
+$f(y)-y=-(y-1)(y-3)/(2y)$，所以迭代单调趋于 $3$。初值 $1$ 给出常值解，$0$ 处无定义。图中也画出了从 $0<y_0<1$ 的一部分初值迭代到负分支的情形。
+
+在 $3$ 附近，解的一阶近似为
+\begin{equation}\label{m:2.194.eq}
+ y_k\approx 3+A(2/3)^k,
+\end{equation}
+其中 $A$ 为任意常数。令
+\begin{equation}\label{m:2.195.eq}
+ t=A(2/3)^k,\qquad z(t)=y_k.
+\end{equation}
+式 \eqref{m:2.193.eq} 写为
+\begin{equation}\label{m:2.196.eq}
+ 2z(t)z(2t/3)=z(t)^2+4z(t)-3.
+\end{equation}
+设
+\begin{equation}\label{m:2.197.eq}
+ z(t)=3+t+A_2t^2+A_3t^3+\cdots.
+\end{equation}
+代入式 \eqref{m:2.196.eq}，两端分别为
+\begin{equation}\label{m:2.198.eq}
+ 2z(t)z(2t/3)=18+10t+\tfrac23(13A_2+2)t^2
+                  +\tfrac29(35A_3+10A_2)t^3+\cdots
+\end{equation}
+和
+\begin{equation}\label{m:2.199.eq}
+ z(t)^2+4z(t)-3=18+10t+(10A_2+1)t^2+(10A_3+2A_2)t^3+\cdots.
+\end{equation}
+比较系数得到
+\begin{equation}\label{m:2.200.eq}
+ \tfrac23(13A_2+2)=10A_2+1,\qquad
+ \tfrac29(35A_3+10A_2)=10A_3+2A_2.
+\end{equation}
+从而
+\begin{equation}\label{m:2.201.eq}
+ A_2=\tfrac14,\qquad A_3=\tfrac1{40}.
+\end{equation}
+所以 $z(t)=3+t+\tfrac14t^2+\tfrac1{40}t^3+\cdots$，即
+\begin{equation}\label{m:2.202.eq}
+ y_k=3+A(2/3)^k+\tfrac14 A^2(2/3)^{2k}
+                  +\tfrac1{40}A^3(2/3)^{3k}+\cdots.
+\end{equation}
+
+\subsection{例 E}
+
+图 \ref{fig:m:2.11} 给出非线性方程
+\begin{equation}\label{m:2.203.eq}
+ y_{k+1}^2=y_k
+\end{equation}
+的图像。两个不动点为 $0,1$。正分支在 $0$ 处有竖直切线，在 $1$ 处斜率为 $1/2$。因此 $0$ 不稳定，而 $1$ 渐近稳定。图像的负分支不能继续产生实值迭代，对于非负的实值轨道，应取正平方根。
+
+\MickensExpFigureE
+
+对于 $y_k>0$，换元
+\begin{equation}\label{m:2.204.eq}
+ v_k=\log y_k
+\end{equation}
+后，式 \eqref{m:2.203.eq} 成为
+\begin{equation}\label{m:2.205.eq}
+ 2v_{k+1}=v_k,
+\end{equation}
+其解为
+\begin{equation}\label{m:2.206.eq}
+ v_k=A(1/2)^k,
+\end{equation}
+其中 $A$ 是任意常数。因此精确解为
+\begin{equation}\label{m:2.207.eq}
+ y_k=\exp[A(1/2)^k],
+\end{equation}
+相应的渐近展开为
+\begin{equation}\label{m:2.208.eq}
+ y_k=1+A(1/2)^k+\tfrac12A^2(1/2)^{2k}+\tfrac16 A^3(1/2)^{3k}+\cdots.
+\end{equation}
+也可直接从递推式出发。取正分支，
+\begin{equation}\label{m:2.209.eq}
+ y_{k+1}=\sqrt{y_k}.
+\end{equation}
+令
+\begin{equation}\label{m:2.210.eq}
+ y_k=1+u_k
+\end{equation}
+并假定 $u_k$ 很小。保留一阶项有
+\begin{equation}\label{m:2.211.eq}
+ u_{k+1}=\tfrac12 u_k.
+\end{equation}
+此近似方程的解为
+\begin{equation}\label{m:2.212.eq}
+ u_k=A(1/2)^k,
+\end{equation}
+所以一阶近似是
+\begin{equation}\label{m:2.213.eq}
+ y_k\approx1+A(1/2)^k.
+\end{equation}
+再定义
+\begin{equation}\label{m:2.214.eq}
+ t=A(1/2)^k,\qquad z(t)=y_k.
+\end{equation}
+原方程化为
+\begin{equation}\label{m:2.215.eq}
+ z(t/2)^2=z(t).
+\end{equation}
+假定
+\begin{equation}\label{m:2.216.eq}
+ z(t)=1+t+A_2t^2+A_3t^3+\cdots,
+\end{equation}
+代入式 \eqref{m:2.215.eq} 得
+\begin{equation}\label{m:2.217.eq}
+ z(t/2)^2=1+t+(\tfrac12 A_2+\tfrac14)t^2
+                +(\tfrac14 A_3+\tfrac14 A_2)t^3+\cdots.
+\end{equation}
+对比式 \eqref{m:2.216.eq} 和 \eqref{m:2.217.eq}，
+\begin{equation}\label{m:2.218.eq}
+ \tfrac12 A_2+\tfrac14=A_2,\qquad \tfrac14 A_3+\tfrac14 A_2=A_3,
+\end{equation}
+从而
+\begin{equation}\label{m:2.219.eq}
+ A_2=\tfrac12,\qquad A_3=\tfrac16.
+\end{equation}
+所以 $z(t)=1+t+\tfrac12t^2+\tfrac16t^3+\cdots$。把式 \eqref{m:2.214.eq} 中的 $t$ 代入，便得与式 \eqref{m:2.208.eq} 相同的渐近展开。
+\FloatBarrier
+
+\Needspace{7\baselineskip}
+\section*{第 2 章习题}
+\addcontentsline{toc}{section}{第 2 章习题}
+
+\subsection*{第 2.2 节}
+\begin{enumerate}[label=\textbf{2.\arabic*.},leftmargin=*]
+\item 求解下列差分方程：
+ \begin{enumerate}[label=(\alph*)]
+ \item $y_{k+1}+y_k=2+k$。
+ \item $y_{k+1}-2y_k=k^3$。
+ \item $y_{k+1}-3^ky_k=0$。
+ \item $y_{k+1}-y_k=1/[k(k+1)]$。
+ \item $y_{k+1}+y_k=1/[k(k+1)]$。
+ \item $(k+2)y_{k+1}-(k+1)y_k=5+2k-k^2$。
+ \item $y_{k+1}+y_k=k+2\cdot3^k$。
+ \item $y_{k+1}-y_k=ke^k$。
+ \item $y_{k+1}-\alpha a^{2k}y_k=\beta a^{k^2}$。
+ \item $y_{k+1}-ay_k=\cos(bk)$。
+ \item $y_{k+1}+y_k=(-1)^k$。
+ \item $\dfrac{y_{k+1}}{k+1}-\dfrac{y_k}{k}=k$。
+ \end{enumerate}
+\item 设 $p_k>0$，$y_k$ 为方程 $y_{k+1}-p_ky_k=0$ 的正解。写成 $y_k=e^{z_k}$，证明所得 $z_k$ 满足 $z_{k+1}-z_k=\ln p_k$，且这一代换给出后一个方程的通解。
+\end{enumerate}
+
+\subsection*{第 2.3 节}
+\begin{enumerate}[label=\textbf{2.\arabic*.},leftmargin=*,start=3]
+\item 证明式 \eqref{m:2.61.eq}。
+\item 把 Bernoulli 多项式表示为阶乘多项式之和。
+\item 在形式算子展开的意义下证明
+ \[
+ \Delta^{-1}=(e^D-1)^{-1}=\sum_{n=0}^{\infty}\frac{B_n}{n!}D^{n-1},
+ \qquad B_n=B_n(0).
+ \]
+ 参见习题 1.11。
+\item 从式 \eqref{m:2.56.eq} 推出式 \eqref{m:2.57.eq}。
+\item 证明除 $B_1$ 外，所有奇数下标的 Bernoulli 数均为零，即对 $n=1,2,\ldots$，有 $B_{2n+1}=0$。另证 $B_1(1)=1/2$，且当 $n=0,2,3,\ldots$ 时 $B_n(0)=B_n(1)$。
+\item 证明 $B_n(k)=\sum_{i=0}^n\binom ni B_i k^{n-i}$，其中 $B_i=B_i(0)$。
+\end{enumerate}
+
+\subsection*{第 2.4 节}
+\begin{enumerate}[label=\textbf{2.\arabic*.},leftmargin=*,start=9]
+\item 使用习题 2.2 的结果求解式 \eqref{m:2.71.eq}，得到式 \eqref{m:2.72.eq}。应用对数代换时，先取系数和解为正的情形。
+\item 求解下列方程：
+ \begin{enumerate}[label=(\alph*)]
+ \item $y_{k+1}=(k^2+1)y_k$。
+ \item $y_{k+1}=(k-k^2-k^3)y_k$。
+ \item $\dfrac{y_{k+1}}{k+1}=\dfrac{y_k}{k}$。
+ \end{enumerate}
+\end{enumerate}
+
+\subsection*{第 2.5 节}
+\begin{enumerate}[label=\textbf{2.\arabic*.},leftmargin=*,start=11]
+\item 从式 \eqref{m:2.85.eq} 推出式 \eqref{m:2.86.eq}。
+\item 用连分式表示下列方程的解：
+ \begin{enumerate}[label=(\alph*)]
+ \item $\lambda y_k=-y_{k+1}+1$。
+ \item $\lambda y_k=y_{k+1}+(1/2)^k$。
+ \item $y_{k+1}-\lambda y_k=2+k$。
+ \item $2^k y_k=y_{k+1}+k$。
+ \end{enumerate}
+\item 证明式 \eqref{m:2.98.eq} 是式 \eqref{m:2.97.eq} 的一个特解。
+\end{enumerate}
+
+\subsection*{第 2.6 节}
+\begin{enumerate}[label=\textbf{2.\arabic*.},leftmargin=*,start=14]
+\item 用 Prym 函数表示下列方程的解：
+ \begin{enumerate}[label=(\alph*)]
+ \item $y_{k+1}-ky_k=1$。
+ \item $y_{k+1}-ky_k=k$。
+ \item $y_{k+1}-ky_k=k^2$。
+ \item $y_{k+1}-ky_k=2-k+5k^2$。
+ \end{enumerate}
+\item 求固定正整数 $k$ 时，Prym 函数 $P(k;\rho)$ 关于 $\rho$ 的收敛半径。
+\end{enumerate}
+
+\subsection*{第 2.7 节}
+\begin{enumerate}[label=\textbf{2.\arabic*.},leftmargin=*,start=16]
+\item 分析曲线 $y_{k+1}=f(y_k)$ 与直线 $y_{k+1}=y_k$ 有三个交点时的十六种图形情形。
+\item 设曲线 $y_{k+1}=f(y_k)$ 与直线 $y_{k+1}=y_k$ 有有限个交点。所有不动点是否可能都稳定？
+\end{enumerate}
+
+\subsection*{第 2.8 节}
+\begin{enumerate}[label=\textbf{2.\arabic*.},leftmargin=*,start=18]
+\item 推导式 \eqref{m:2.139.eq} 和式 \eqref{m:2.140.eq}。
+\item 证明式 \eqref{m:2.145.eq} 是式 \eqref{m:2.144.eq} 的解。要求解收敛到零时，为什么须有 $|A|<1$？
+\item 推导式 \eqref{m:2.153.eq}。
+\item 绘制下列曲线，找出可能的不动点，并求当 $k\to\infty$ 时解的渐近展开：
+ \begin{enumerate}[label=(\alph*)]
+ \item $y_{k+1}=y_k^2+a^2$，其中 $a$ 为实数。
+ \item $y_{k+1}=\dfrac{y_k(y_k^2+3)}{3y_k^2+1}$。
+ \item $2y_{k+1}^2-5y_{k+1}y_k+2y_k^2=2$。
+ \item $y_{k+1}=\dfrac{ay_k+1}{y_k+a}$。
+ \item $y_{k+1}=\dfrac{5y_k^2-6y_k+2}{6y_k^2-8y_k+3}$。
+ \item $5y_{k+1}=\dfrac{5y_k^2+6y_k+19}{y_k^2+5}$。
+ \item $y_{k+1}^2=y_k+6$。
+ \end{enumerate}
+\item 画出 $y_{k+1}=y_k^2-2y_k+2$ 的图像，分析各不动点的稳定性。证明精确解为 $y_k=1+c^{2^k}$，其中 $c$ 为常数。求分别对应于 $|c|>1$ 和 $|c|<1$ 的初值范围。
+\item 方程 $y_{k+1}=(5y_k^2-6y_k+2)/(6y_k^2-8y_k+3)$ 有两个不动点 $1/2$ 和 $1$。求这两个点附近解的渐近展开。证明其精确解可写成
+ \[
+ y_k=\frac{1+c^{2^k}}{2+c^{2^k}},
+ \]
+ 其中 $c$ 为常数。初值等于 $1$ 时还可直接取常值解。
+\item 推导式 \eqref{m:2.190.eq}。
+\end{enumerate}
+
+\Needspace{11\baselineskip}
+\section*{注释与参考文献}
+\addcontentsline{toc}{section}{注释与参考文献}
+
+\noindent\textbf{第 2.3 节。}
+Miller（1960）第 3 章详细介绍了 Bernoulli 数和 Bernoulli 多项式的性质及应用。另见 Milne-Thomson（1960）第 X 章。
+
+\medskip\noindent\textbf{第 2.5 节。}
+Carl D. Olds 的 \textit{Continued Fractions}（Random House，纽约，1963）讲解了连分式的基础知识。Hubert S. Wall 的 \textit{Analytic Theory of Continued Fractions}（Van Nostrand，纽约，1948）进一步讨论了连分式的解析理论。
+
+\medskip\noindent\textbf{第 2.7 与 2.8 节。}
+Levy 和 Lessman（1961）第 5 章系统介绍了用几何方法和解析展开研究非线性一阶差分方程解的渐近行为。Immink（1981）讨论了解析差分方程的渐近分析。Bender 和 Orszag（1999）第 5 章研究了线性差分方程在常点、正则奇点与非正则奇点附近的局部行为，以及某些非线性差分方程的局部行为，并给出若干非线性问题的精确解。Devaney（1986）与 Schuster（1984）介绍了如何用离散映射研究复杂的物理系统。
+% ===== END chapters/02-first-order-expansions.tex =====

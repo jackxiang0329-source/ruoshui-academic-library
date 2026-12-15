@@ -1,0 +1,218 @@
+% Raffoul (2025), PDF物理第378—385页：§5.8.1非齐次Floquet系统、
+% 引理5.3、定义5.8.2—5.8.3、定理5.8.5—5.8.7、例5.23。
+% 不掩盖原书非临界条件的逻辑量词问题。
+\begin{theorem}{周期变换后的常系数系统（原著引理 5.3）}{raffoul-floquet-coordinate}
+设 $\Phi(n)=P(n)C^n$ 如原著定理5.8.2。
+那么 $\mathbf y(n)$ 是周期线性系统
+~\eqref{eq:raffoul-5-8-1} 的解，
+当且仅当
+\[
+\boxed{\mathbf z(n)=P(n)^{-1}\mathbf y(n)}
+\]
+满足常系数系统
+$\mathbf z(n+1)=C\mathbf z(n)$。
+\end{theorem}
+\begin{proof}
+任意解均可写为
+$\mathbf y(n)=\Phi(n)\mathbf z_0
+=P(n)C^n\mathbf z_0$，故
+$P(n)^{-1}\mathbf y(n)=C^n\mathbf z_0$；
+于是 $\mathbf z(n+1)=C\mathbf z(n)$。
+反过来将 $\mathbf y(n)=P(n)\mathbf z(n)$ 代入，
+再用 $\Phi(n+1)=A(n)\Phi(n)$
+即可恢复原系统。
+\end{proof}
+
+上一段说明：若存在可逆周期变换 $P(n)$，
+周期系统的稳定性归结为常矩阵 $C$ 的稳定性。
+原著定理5.8.4因而可由第5.4节的谱结论证明。
+
+\subsection{非齐次系统}
+
+将 Floquet 理论推广到非齐次周期差分系统
+\begin{equation}
+\mathbf x(n+1)=A(n)\mathbf x(n)+\mathbf g(n),
+\tag{5.8.6}\label{eq:raffoul-5-8-6}
+\end{equation}
+其中 $A(n)$ 为 $k\times k$ 矩阵，
+$\mathbf g(n)$ 为 $k\times1$ 向量，并满足共同的
+正整数周期 $T$：
+\begin{equation}
+A(n+T)=A(n),\qquad
+\mathbf g(n+T)=\mathbf g(n).
+\tag{5.8.7}\label{eq:raffoul-5-8-7}
+\end{equation}
+
+\begin{theorem}{非齐次周期初值问题的存在唯一性（原著定理 5.8.5）}{raffoul-floquet-IVP}
+若 $A(n)$ 与 $\mathbf g(n)$ 满足式
+~\eqref{eq:raffoul-5-8-7}，
+则对任意初值
+$\mathbf x(n_0)=\boldsymbol\eta$，
+式~\eqref{eq:raffoul-5-8-6}
+在所有 $n\in\mathbb N_{n_0}$ 上存在唯一解。
+\end{theorem}
+\begin{proof}
+固定 $\mathbf x(n_0)=\boldsymbol\eta$，递推关系
+\[
+\mathbf x(n+1)=A(n)\mathbf x(n)+\mathbf g(n)
+\]
+显式确定每个后继值。
+因此对 $n=n_0,n_0+1,\ldots$ 归纳便得到
+唯一的解。等价地，求和表示为
+\[
+\mathbf x(n)=\boldsymbol\eta+
+\sum_{s=n_0}^{n-1}
+\left[(A(s)-I)\mathbf x(s)+\mathbf g(s)\right].
+\]
+或者以状态转移乘积写成
+\[
+\boxed{
+\mathbf x(n)=U(n,n_0)\boldsymbol\eta+
+\sum_{s=n_0}^{n-1}U(n,s+1)\mathbf g(s)},
+\]
+其中
+$U(n,s)=A(n-1)\cdots A(s)$、$U(s,s)=I$。
+\end{proof}
+\emph{译校注：} 原书为了证明此结论，在
+$0\le n\le T-1$ 的\emph{有限区间}中使用 Gronwall
+不等式求有界估计，并由此说“所有时间都存在”。
+严格来说，前向线性递推在每一步均定义，
+本定理甚至\emph{不需要周期性}；
+上面的逐步构造证明避免了原印论证跨度不一致的问题。
+原书在证明中列出的(5.8.8)—(5.8.9)主要是一个周期内的
+局部上界，可写成
+\[
+\|\mathbf x(n)\|\le
+(K_1+K_2)\exp(TK_3),\qquad 0\le n<T,
+\]
+其中常数由初值、该周期内
+$\max\|A(n)\|$ 及 $\max\|\mathbf g(n)\|$ 控制。
+
+\begin{theorem}{周期解的初末值判据（原著定理 5.8.6）}{raffoul-floquet-periodic-ivp}
+设 $\mathbf x(n)$ 是具有周期系数
+~\eqref{eq:raffoul-5-8-7} 的非齐次系统
+~\eqref{eq:raffoul-5-8-6} 的解。
+则
+\[
+\boxed{\mathbf x(n+T)=\mathbf x(n)
+\text{ 对所有 }n\ge0}
+\quad\Longleftrightarrow\quad
+\boxed{\mathbf x(T)=\mathbf x(0)}.
+\]
+\end{theorem}
+\begin{proof}
+必要性显然。反过来设 $\mathbf x(T)=\mathbf x(0)$，
+令 $\mathbf y(n)=\mathbf x(n+T)$。
+由于 $A,\mathbf g$ 均为 $T$ 周期，
+\[
+\mathbf y(n+1)=A(n)\mathbf y(n)+\mathbf g(n).
+\]
+两解有相同的初值 $\mathbf y(0)=\mathbf x(0)$，
+按存在唯一性定理，$\mathbf y(n)=\mathbf x(n)$。
+\end{proof}
+\emph{译校注：} 原书写“$x(0)=x(T)$
+对所有 $T\ge1$”，但 $T$ 是\emph{已固定的系数周期}；
+若对所有正整数 $T$ 都要求等式，
+就会额外强迫解为常值，这不是原定理本意。
+
+为研究是否存在非零周期齐次解，
+原书引入临界与非临界的概念。
+
+\begin{definition}{临界与非临界周期系统（原著定义 5.8.2）}{raffoul-floquet-noncritical}
+对齐次周期系统
+\begin{equation}
+\mathbf x(n+1)=A(n)\mathbf x(n),\qquad
+A(n+T)=A(n),
+\tag{5.8.10}\label{eq:raffoul-5-8-10}
+\end{equation}
+若除零解外没有 $T$ 周期解，则称系统
+对于周期 $T$ \textbf{非临界}（noncritical）；
+否则称之为\textbf{临界}（critical）。
+等价地，对主基本矩阵 $\Phi(0)=I$，
+\[
+\text{非临界}\quad\Longleftrightarrow\quad
+1\notin\sigma(\Phi(T))
+\quad\Longleftrightarrow\quad
+\det(I-\Phi(T))\ne0.
+\]
+\end{definition}
+
+\begin{example}{原著例 5.23：判断非临界性的矩阵}{raffoul-example-5-23}
+考虑
+\[
+\mathbf x(n+1)=
+\begin{pmatrix}
+0&2+(-1)^n\\
+2-(-1)^n&0
+\end{pmatrix}\mathbf x(n).
+\]
+原书指出每个 $A(n)$ 的特征值均是
+$\pm\sqrt3$，据此断言系统没有非零的
+二周期解，即“非临界”。
+
+\emph{译校独立复核：} 单步矩阵的谱\textbf{不能}
+判断二周期解，应计算一个周期的单周期矩阵：
+\[
+A(0)=\begin{pmatrix}0&3\\1&0\end{pmatrix},
+\qquad
+A(1)=\begin{pmatrix}0&1\\3&0\end{pmatrix},
+\]
+\[
+\boxed{
+M_2=A(1)A(0)=
+\begin{pmatrix}1&0\\0&9\end{pmatrix}}.
+\]
+其中一个 Floquet 乘子\textbf{恰好为1}。
+以 $\mathbf x(0)=(1,0)^{\mathsf T}$，
+有 $\mathbf x(1)=(0,1)^{\mathsf T}$、
+$\mathbf x(2)=(1,0)^{\mathsf T}$，
+从而得到明确的\textbf{非零二周期解}。
+因此本例按原印的结论错误，
+正确分类为\textbf{临界}。
+\end{example}
+
+\begin{definition}{振荡与非振荡解（原著定义 5.8.3）}{raffoul-floquet-oscillatory}
+对原著的离散系统，
+若其解至多发生一次符号改变，则称为
+\textbf{非振荡}；若发生无穷次符号改变，则称为
+\textbf{振荡}。
+\end{definition}
+\emph{译校说明：} 对向量解，
+原书未进一步说明“符号”指某个分量、全部分量，
+还是某种标量函数；因此需要给定具体定义，
+本译文不擅自将它扩展为唯一的多维约定。
+
+\begin{theorem}{周期外力与非临界性（原著定理 5.8.7）}{raffoul-noncritical-periodic-forcing}
+原著陈述：非齐次周期系统
+~\eqref{eq:raffoul-5-8-6} 存在一个 $T$ 周期解
+当且仅当对应的齐次系统
+~\eqref{eq:raffoul-5-8-10} 非临界。
+\end{theorem}
+\begin{proof}
+设 $\Phi(0)=I$ 为对应齐次系统的主基本矩阵。
+由第4章参数变分公式，非齐次解为
+\[
+\mathbf x(n)=\Phi(n)\mathbf x_0+
+\sum_{s=0}^{n-1}
+U(n,s+1)\mathbf g(s),
+\]
+其中 $U(n,s+1)$ 是有限状态转移乘积。
+要求 $\mathbf x(T)=\mathbf x_0$，等价于
+\[
+\boxed{(I-\Phi(T))\mathbf x_0
+=\sum_{s=0}^{T-1}U(T,s+1)\mathbf g(s)}.
+\]
+如果 $\det(I-\Phi(T))\ne0$，
+该线性代数方程对\emph{任何}周期外力
+$\mathbf g$ 都有唯一解 $\mathbf x_0$，
+从而存在唯一的 $T$ 周期解。
+\end{proof}
+\emph{译校注：} 原书把“对任意外力均有唯一周期解”
+与“给定外力恰存在周期解”混同，
+因此原陈述的“当且仅当”并不普遍成立：
+当 $\det(I-\Phi(T))=0$ 时，
+方程仍可能对某些特定的外力\emph{可解}，
+甚至有多个周期解（例如 $\mathbf g=0$）。
+正确的一般判据是上述线性方程的
+\textbf{右端属于 $I-\Phi(T)$ 的像空间}；
+非临界性是对\emph{所有周期外力}确保唯一可解的充要条件。

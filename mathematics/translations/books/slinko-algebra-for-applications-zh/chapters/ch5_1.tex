@@ -1,0 +1,1214 @@
+% --- BEGIN SOURCE ch5_1.tex ---
+% Legacy chapter-part Git blob SHA: 7bc27c6384deb4d97338a7f79cfa0bf67ba38137
+% 第五章原版正文合订：不改动任何原分段文本，沿main.tex顺序排列。
+% Original Git blob ch5_1_1.tex: 8da0cce43d841b367cbf2f20bbe8338d45d69fd0
+% --- BEGIN ORIGINAL ch5_1_1.tex ---
+% 原书第五章导言与 5.1.1，正文第 147—152 页，PDF 第 158—163 页
+\chapter{多项式}
+
+\begin{quote}\small\itshape
+一个多项式走进酒吧，想点一杯酒。酒保拒绝道：
+“抱歉，我们这里不招待函数。”
+
+\par\hfill 数学界流传的老笑话
+\end{quote}
+
+本章讨论多项式及其应用。掌握基本知识后，我们将学习“秘密共享”概念，介绍依赖于大有限域上多项式性质的 Shamir 秘密共享方案。随后证明更多关于多项式的结果，构造元素数为素数幂 $p^n$ 的有限域。所构造的域将是 $\mathbb Z_p$ 的扩域。在这一背景下，我们讨论\textbf{最小零化多项式}，它将在后面研究纠错码时用到。
+
+\section{多项式环}
+\subsection{多项式引论}
+
+设 $F$ 为域。形如
+\begin{equation}
+f(x)=\sum_{i=0}^{k}a_ix^i,\qquad a_i\in F,
+\tag{5.1}
+\end{equation}
+的表达式称为 $F$ 上的\textbf{多项式}，其中 $k$ 为任意非负整数。所有 $F$ 上多项式组成的集合记为 $F[x]$。当 $k=0$ 时，标量 $a_0$ 与常数多项式 $f(x)=a_0$ 不再加以区别，因此视 $F\subseteq F[x]$。
+
+零多项式 $0$ 是一个特殊对象。任何非零多项式 $f(x)$ 都可在式 (5.1) 中取最高系数 $a_k\ne0$，进而定义其次数。
+
+\statement{定义 5.1.1} 设非零多项式
+\[
+f(x)=\sum_{i=0}^{k}a_ix^i,\qquad a_k\ne0.
+\]
+整数 $k$ 称为 $f$ 的\textbf{次数}，记作 $\deg(f)$。本书不定义零多项式的次数。通俗地说，次数是多项式中实际出现的 $x$ 的最高幂指数。
+
+\statement{定义 5.1.2} 设
+\[
+f(x)=\sum_{i=0}^{k}a_ix^i,\qquad
+g(x)=\sum_{i=0}^{m}b_ix^i
+\]
+的次数分别为 $k,m$。若 $k=m$，并且对 $i=0,\ldots,k$ 有
+$a_i=b_i$，就称 $f,g$ \textbf{相等}，写作 $f(x)=g(x)$。
+
+域 $F$ 的加法和乘法自然诱导多项式的加法与乘法。假设
+$k=\deg(f)\ge\deg(g)=m$，则定义
+\[
+f(x)+g(x)=\sum_{i=0}^{k}(a_i+b_i)x^i,
+\]
+其中 $i>m$ 时取 $b_i=0$。为保持 $x^ix^j=x^{i+j}$，乘法必须定义为
+\[
+f(x)g(x)=
+\sum_{i=0}^{k+m}\left(\sum_{j=0}^{i}a_jb_{i-j}\right)x^i.
+\]
+这里的约定是：如果下标超过多项式次数，便将对应系数视为 $0$。在上述运算下，得到一个代数对象，称为\textbf{$F$ 上的多项式环}，同样记为 $F[x]$。
+
+\statement{例 5.1.1} 设
+\[
+f(x)=x^2+x+1,\qquad g(x)=x^3+x+1
+\]
+是 $\mathbb Z_2[x]$ 中的多项式。则
+\[
+f(x)+g(x)=x^3+x^2,\qquad
+f(x)g(x)=x^5+x^4+1.
+\]
+读者宜自行练习几道类似计算。
+
+\statement{命题 5.1.1} 对任意非零多项式 $f,g\in F[x]$，
+\begin{enumerate}
+\item 若 $f+g\ne0$，则
+$\deg(f+g)\le\max(\deg f,\deg g)$；
+\item $\deg(fg)=\deg f+\deg g$。特别地，$F[x]$ 没有零因子。
+\end{enumerate}
+\tnote{原著第 1 条未排除 $f+g=0$，与本节“不定义零多项式次数”的约定冲突。例如
+$F=\mathbb Z_2$、$f=g=x+1$ 时，
+$f+g=0$，$\deg(f+g)$ 在本书的约定下无定义。
+因此在命题正文补出必要条件；也可另选
+$\deg0=-\infty$ 的一致约定。}
+
+多项式同样可以进行带余除法。
+
+\statement{定理 5.1.1（带余除法）} 设 $f(x),g(x)\in F[x]$，且 $g(x)\ne0$，则存在商多项式 $q(x)$ 与余式多项式 $r(x)$，使
+\[
+f(x)=g(x)q(x)+r(x),
+\]
+并且 $r(x)=0$，或 $\deg(r)<\deg(g)$。商和余式都是唯一的。
+
+\proofzh 设
+\[
+f(x)=\sum_{i=0}^{k}a_ix^i,\qquad
+g(x)=\sum_{i=0}^{m}b_ix^i,
+\]
+其中 $a_k,b_m\ne0$。分两种情况：
+
+\textbf{情形 1：} 若 $k<m$，取 $q(x)=0,r(x)=f(x)$ 即可。
+
+\textbf{情形 2：} 若 $k\ge m$，取
+\[
+q_1(x)=b_m^{-1}a_kx^{k-m},\qquad
+f_1(x)=f(x)-g(x)q_1(x).
+\]
+因为 $f$ 与 $gq_1$ 的最高次项都是 $a_kx^k$，它们相减后，
+$f_1=0$ 或 $\deg(f_1)<k$。按照次数归纳假设，
+\[
+f_1(x)=g(x)q_2(x)+r(x),
+\]
+其中 $r=0$ 或 $\deg r<\deg g$。于是
+\[
+f(x)=g(x)\bigl(q_1(x)+q_2(x)\bigr)+r(x).
+\]
+
+现在证明唯一性。若有
+\[
+f=gq_1+r_1=gq_2+r_2,
+\]
+则
+\[
+g(q_1-q_2)=r_2-r_1.
+\]
+如果 $r_1\ne r_2$，右端为次数低于 $\deg g$ 的非零多项式，而左端若非零，其次数至少为 $\deg g$，矛盾。所以 $r_1=r_2$。于是
+$g(q_1-q_2)=0$，由 $F[x]$ 无零因子及 $g\ne0$，得到 $q_1=q_2$。\qedzh
+
+商与余式可以用高中常见的\textbf{多项式竖式除法}求出。例如在 $\mathbb Z_2[x]$ 中，取
+\[
+f(x)=x^4+x^3+x^2+x+1,\qquad g(x)=x^2+1.
+\]
+除法步骤如下：
+\[
+\begin{aligned}
+f(x)-(x^2)(x^2+1)&=x^3+x+1,\\
+(x^3+x+1)-(x)(x^2+1)&=1.
+\end{aligned}
+\]
+因此
+\[
+q(x)=x^2+x,\qquad r(x)=1,
+\]
+即
+\[
+x^4+x^3+x^2+x+1=(x^2+x)(x^2+1)+1.
+\]
+当余式为零时，称 $f(x)$ 能被 $g(x)$ 整除。
+
+每个多项式 (5.1) 还决定一个函数 $f:F\to F$：
+\[
+f(\alpha)=\sum_{i=0}^{k}a_i\alpha^i.
+\]
+容易验证
+\[
+(f+g)(\alpha)=f(\alpha)+g(\alpha),\qquad
+(fg)(\alpha)=f(\alpha)g(\alpha).
+\]
+在通常的实分析中，人们常将多项式与它定义的函数混同；但在有限域上，不能这样做。例如，在 $\mathbb Z_2$ 中，
+$1^2+1=0$、$0^2+0=0$，所以非零多项式 $x^2+x$ 所对应的函数却是零函数。
+
+\statement{定义 5.1.3} 若 $\alpha\in F$ 满足 $f(\alpha)=0$，则称它是多项式 $f(x)$ 的一个\textbf{根}。\footnote{原书注：严格区分时，应该说多项式 $f(x)$ 的“零点”，而方程 $f(x)=0$ 的“根”。本书不作这一术语区别。}
+
+\statement{命题 5.1.2} $\alpha\in F$ 是多项式 $f(x)$ 的根，当且仅当 $f$ 可以被 $x-\alpha$ 整除，即
+\[
+f(x)=g(x)(x-\alpha)
+\]
+对某个 $g\in F[x]$ 成立。
+
+\proofzh 用带余除法将 $f(x)$ 除以 $x-\alpha$：
+\[
+f(x)=q(x)(x-\alpha)+r,
+\]
+其中余式 $r\in F$。若 $\alpha$ 是根，代入得到
+$0=f(\alpha)=0+r$，故 $r=0$。反过来，若
+$f(x)=g(x)(x-\alpha)$，直接代入便有
+$f(\alpha)=g(\alpha)\cdot0=0$。\qedzh
+
+\statement{定义 5.1.4} 若 $f(x)$ 可被 $(x-\alpha)^k$ 整除、却不能被
+$(x-\alpha)^{k+1}$ 整除，则称 $\alpha$ 为 $f$ 的一个\textbf{$k$ 重根}。
+
+\statement{命题 5.1.3} 设
+\begin{equation}
+f(x)=\sum_{i=0}^{k}a_ix^i,\qquad a_i\in F,
+\tag{5.2}
+\end{equation}
+为 $k$ 次非零多项式。若将根按其重数计算，则 $f$ 在 $F$ 中至多有 $k$ 个根。
+
+\proofzh 设 $\alpha$ 是 $f$ 的一个 $m$ 重根，则
+\[
+f(x)=(x-\alpha)^mg(x),\qquad \deg g=k-m.
+\]
+若没有其他根，结论已得。否则设 $\beta\ne\alpha$ 也是 $f$ 的根，则
+\[
+0=f(\beta)=(\beta-\alpha)^mg(\beta).
+\]
+由于域中没有零因子，且 $\beta-\alpha\ne0$，有 $g(\beta)=0$。按照次数归纳假设，$g$ 至多有 $k-m$ 个根（按重数计）。因此 $f$ 至多有
+$m+(k-m)=k$ 个根。\qedzh
+
+\subsubsection*{习题（第 5.1.1 节）}
+\begin{enumerate}
+\item 设 $\mathbb Z_7[x]$ 中
+\[
+f(x)=5x^4+x^2+3x+4,\quad
+g(x)=3x^2+2x+1.
+\]
+求 $f$ 除以 $g$ 的商与余式。
+\item 在 $\mathbb Z_5$ 中求
+$f(x)=x^4+2x^3+2x^2+2x+1$ 的全部根，并将其分解成一次因式的乘积。
+\item[$3^\circ$.] 使用 \GAP{} 求
+$f(x)=x^4+5x^2+4x+5$ 在 $\mathbb Z_7$ 中的全部根，并分解为一次因式的乘积。
+\end{enumerate}
+% --- END ORIGINAL ch5_1_1.tex ---
+% Original Git blob ch5_1_2.tex: 21fc9594da0fe05263c8835c3749333b5f49680b
+% --- BEGIN ORIGINAL ch5_1_2.tex ---
+% 原著正文第 152—154 页，PDF 第 163—165 页
+\subsection{拉格朗日插值}
+
+有时，我们需要从一个多项式在若干点的取值恢复这个多项式。
+
+\statement{命题 5.1.4} 设 $\alpha_0,\ldots,\alpha_k$ 是域 $F$ 中互不相同的元素，而 $\beta_0,\ldots,\beta_k$ 是 $F$ 的任意元素。那么次数不超过 $k$ 且满足
+\[
+f(\alpha_i)=\beta_i,\qquad i=0,1,\ldots,k
+\]
+的多项式至多有一个。
+
+\proofzh 反设有两个不同的多项式
+\[
+f(x)=\sum_{i=0}^{k}a_ix^i,\qquad
+g(x)=\sum_{i=0}^{k}b_ix^i
+\]
+在每个 $\alpha_i$ 处都取值 $\beta_i$。则非零多项式
+$h(x)=f(x)-g(x)$ 的次数不超过 $k$，而
+\[
+h(\alpha_i)=f(\alpha_i)-g(\alpha_i)=0
+\]
+对 $i=0,\ldots,k$ 都成立。所以 $h$ 至少有 $k+1$ 个不同的根，与命题 5.1.3 矛盾。\qedzh
+
+\statement{定理 5.1.2（拉格朗日插值公式）} 设
+$\alpha_0,\alpha_1,\ldots,\alpha_k$ 是 $F$ 中互不相同的元素，
+$\beta_0,\beta_1,\ldots,\beta_k$ 是任意元素。则存在唯一的次数不超过 $k$ 的多项式
+\begin{equation}
+f(x)=\sum_{i=0}^{k}\beta_i
+\frac{\displaystyle\prod_{\substack{0\le j\le k\\j\ne i}}(x-\alpha_j)}
+{\displaystyle\prod_{\substack{0\le j\le k\\j\ne i}}(\alpha_i-\alpha_j)}
+\tag{5.3}
+\end{equation}
+满足
+$f(\alpha_i)=\beta_i$（$i=0,\ldots,k$）。
+
+\proofzh 先构造次数为 $k$ 的多项式
+\[
+g_i(x)=
+\frac{\displaystyle\prod_{j\ne i}(x-\alpha_j)}
+{\displaystyle\prod_{j\ne i}(\alpha_i-\alpha_j)}.
+\]
+因为所有 $\alpha_j$ 互不相同，分母非零，且
+\[
+g_i(\alpha_i)=1,\qquad g_i(\alpha_j)=0\quad(j\ne i).
+\]
+于是
+\[
+f(x)=\sum_{i=0}^{k}\beta_i g_i(x)
+\]
+满足 $f(\alpha_i)=\beta_i$，次数也不超过 $k$。唯一性由命题 5.1.4 给出。\qedzh
+
+\statement{例 5.1.2} 在 $F=\mathbb Z_5$ 上求一个次数不超过 $2$ 的多项式 $f(x)$，使
+\[
+f(1)=2,\qquad f(2)=4,\qquad f(3)=4.
+\]
+代入拉格朗日公式（$k=2$，
+$\alpha_0=1,\alpha_1=2,\alpha_2=3$，
+$\beta_0=2,\beta_1=4,\beta_2=4$），得到
+\[
+f(x)=
+2\frac{(x-2)(x-3)}{(1-2)(1-3)}
++4\frac{(x-1)(x-3)}{(2-1)(2-3)}
++4\frac{(x-1)(x-2)}{(3-1)(3-2)}.
+\]
+若要求具体系数，需要在 $\mathbb Z_5$ 中展开和化简：
+\[
+\begin{aligned}
+f(x)
+&=2\frac{x^2+1}{4\cdot3}
++4\frac{x^2+x+3}{1\cdot4}
++4\frac{x^2+2x+2}{2\cdot1}\\
+&=(x^2+1)+(x^2+x+3)+2(x^2+2x+2)\\
+&=4x^2+3.
+\end{aligned}
+\]
+读者可以直接验证上述三个插值条件。
+
+还可以不使用公式，而把系数作为线性方程组的未知数。如果
+$f(x)=ax^2+bx+c$，三个条件便给出
+\[
+\begin{cases}
+a+b+c=2,\\
+4a+2b+c=4,\\
+4a+3b+c=4,
+\end{cases}
+\quad\text{（均在 }\mathbb Z_5\text{ 中）}.
+\]
+用高斯消元得 $a=4,b=0,c=3$，与插值公式所得结果相符。也可以求此方程组系数矩阵的逆矩阵，再乘以右端列向量。
+
+\statement{推论 5.1.1} 考虑所有具有固定常数项 $a_0\in F$ 的次数不超过 $k$ 的多项式
+\[
+f(x)=\sum_{i=0}^{k}a_ix^i.
+\]
+设 $\alpha_1,\ldots,\alpha_k$ 是 $F$ 中互不相同的非零元素，$\beta_1,\ldots,\beta_k$ 为任意元素。则在上述多项式类中，存在唯一的 $f$ 满足
+\[
+f(\alpha_i)=\beta_i,\qquad i=1,\ldots,k.
+\]
+\proofzh 因为 $a_0=f(0)$，只要在定理 5.1.2 中额外取
+$\alpha_0=0$、$\beta_0=a_0$ 即可。\qedzh
+
+下一章将研究拉格朗日插值在密码学中的一个特殊应用，即秘密共享。
+
+\subsubsection*{习题（第 5.1.2 节）}
+\begin{enumerate}
+\item 利用拉格朗日插值，在 $\mathbb Z_7[x]$ 中求次数不超过 $2$ 的
+\[
+f(x)=\sum_{i=0}^{2}a_ix^i,
+\]
+使 $f(1)=f(2)=1$、$f(3)=2$。
+\item 求 $\mathbb Z_7$ 上次数不超过 $2$，且
+$f(1)=3,f(3)=2,f(4)=1$ 的多项式的常数项。
+\item 求 $\mathbb Z_7$ 上次数不超过 $3$，且
+\[
+f(1)=3,\ f(2)=2,\ f(3)=2,\ f(5)=1
+\]
+的多项式的常数项。
+\item 使用 \GAP{} 求 $\mathbb Z_{13}[x]$ 中次数不超过 $3$ 的
+$f(x)$，使
+\[
+f(1)=5,\quad f(2)=7,\quad f(3)=0,\quad f(5)=3.
+\]
+\item 设 $F$ 为有限域。证明：任意函数 $f:F\to F$ 都能用某个多项式
+$g(x)\in F[x]$ 表示，即对所有 $a\in F$，有 $f(a)=g(a)$。
+\end{enumerate}
+% --- END ORIGINAL ch5_1_2.tex ---
+% Original Git blob ch5_1_3.tex: 6829fb943c4e304a8d740cf7b6f483bbb55e1194
+% --- BEGIN ORIGINAL ch5_1_3.tex ---
+% 原书正文第 154—156 页，PDF 第 165—167 页
+\subsection{多项式的因式分解}
+
+\statement{定义 5.1.5} 设
+\begin{equation}
+f(x)=\sum_{i=0}^{k}a_ix^i,\qquad a_i\in F.
+\tag{5.4}
+\end{equation}
+若 $k\ge1$ 且最高次项系数 $a_k=1$，则称 $f(x)$ 为 $F$ 上的\textbf{首一多项式}。
+
+\statement{例 5.1.3} 多项式
+$f(x)=5x^2+x^5-1$ 是五次首一多项式，而
+$g(x)=x^2+2x^5-1$ 不是首一多项式（在通常特征不等于 $2$ 的域上）。\tnote{是否首一依赖系数所在的域；原书在本例未指明 $F$，默认按常见有理数/实数系数解释。若在特征 $2$ 的域上，后式的 $2x^5$ 消失，次数亦发生改变。}
+
+\statement{定义 5.1.6} 设 $f(x)\in F[x]$ 是次数至少为 $1$ 的非零多项式。
+若它能表示为
+\[
+f(x)=f_1(x)f_2(x),
+\]
+其中 $f_1,f_2\in F[x]$ 的次数均至少为 $1$，则称 $f$ 在 $F$ 上\textbf{可约}；
+若不存在这样的因式分解，则称 $f$ 在 $F$ 上\textbf{不可约}。
+零多项式及非零常数不属于这两类。
+\tnote{原书在定义中只写“不能分解为两个正次数因子则不可约”，
+没有排除零多项式和非零常数。尤其非零常数是 $F[x]$ 的单位元，
+依代数上通行的定义不能叫作不可约元。译文把
+$\deg f\ge1$ 的必要范围明确写入定义。}
+
+\statement{例 5.1.4} 多项式 $f(x)=x^2+1$ 在 $\mathbb R$ 上不可约，但在 $\mathbb C$ 上可约，因为
+$f(x)=(x-i)(x+i)$。多项式 $g(x)=x^2-2$ 在 $\mathbb Q$ 上不可约，在 $\mathbb R$ 上可约。多项式 $h_1(x)=x^2+2$ 在 $\mathbb Z_5$ 上不可约；而 $h_2(x)=x^2+2$ 在 $\mathbb Z_{11}$ 上可约，因为
+\[
+x^2+2=(x+3)(x+8)\pmod{11}.
+\]
+
+由此可见，多项式的可约性很大程度上取决于所研究的系数域。我们尤其关注 $\mathbb Z_2$ 上的不可约多项式。两个一次多项式 $x$ 和 $x+1$ 显然不可约。由于
+$x^2$、$(x+1)^2=x^2+1$、$x(x+1)=x^2+x$ 都可约，唯一的首一二次不可约多项式是 $x^2+x+1$。
+
+$\mathbb Z_2$ 上共有八个首一三次多项式：
+\[
+\begin{array}{ll}
+f_1(x)=x^3,& f_2(x)=x^3+1,\\
+f_3(x)=x^3+x+1,& f_4(x)=x^3+x,\\
+f_5(x)=x^3+x^2,& f_6(x)=x^3+x^2+1,\\
+f_7(x)=x^3+x^2+x,& f_8(x)=x^3+x^2+x+1.
+\end{array}
+\]
+检验它们的不可约性，可以使用下面的命题。
+
+\statement{命题 5.1.5} 域 $F$ 上的三次多项式 $f(x)$ 不可约，当且仅当它在 $F$ 中没有根。
+
+\proofzh 若 $f$ 不可约，它当然没有一次因式，由命题 5.1.2 知没有根。反之，若 $f$ 没有根却可约，便有
+$f(x)=g(x)h(x)$，其中至少一个因子的次数为 $1$。一次多项式在域 $F$ 中总有根，因而 $f$ 有根，矛盾。\qedzh
+
+回到八个三次多项式。可约的三次多项式必在 $\mathbb Z_2$ 中有根，也就是
+$f(0)=0$ 或 $f(1)=0$。列出的八个中有六个满足这一条件，只有
+\[
+f_3(x)=x^3+x+1,\qquad
+f_6(x)=x^3+x^2+1
+\]
+在 $\mathbb Z_2$ 中都没有根，所以它们不可约。
+
+\statement{定理 5.1.3} 设 $f(x)\in F[x]$ 为 $n$ 次多项式。如果它不能被 $F$ 上任何次数不超过 $n/2$ 的不可约多项式整除，则 $f(x)$ 不可约。
+
+\proofzh 反设 $f$ 可约，写作
+$f=gh$，其中 $g,h\in F[x]$ 的次数至少为 $1$。由于
+$\deg g+\deg h=n$，至少一个因子的次数不超过 $n/2$。这个因子又可分解为不可约因子，其中至少有一个不可约因子的次数也不超过 $n/2$，并整除 $f$，矛盾。\qedzh
+
+\statement{例 5.1.5} 判断
+$f(x)=x^5+x^4+1$ 在 $\mathbb Z_2$ 上是否不可约。
+
+首先有 $f(0)=f(1)=1$，因此 $f$ 在 $\mathbb Z_2$ 中没有根。但这并不推出不可约，因为五次多项式可能没有一次因子，却能分解为二次因子与三次因子的乘积。依定理 5.1.3，还需检查不可约二次因子。由于唯一候选者为 $x^2+x+1$，只需用它去除 $f$。计算得到
+\[
+f(x)=(x^2+x+1)(x^3+x+1),
+\]
+所以 $f$ 可约。
+
+不可约多项式与素数具有类似的地位。下面的定理可以仿照整数的唯一素因子分解定理证明。
+
+\statement{定理 5.1.4} 任意次数至少为 $1$ 的多项式 $f(x)\in F[x]$ 都可以唯一表示为
+\[
+f(x)=c\,p_1(x)^{\alpha_1}p_2(x)^{\alpha_2}\cdots p_s(x)^{\alpha_s},
+\]
+其中 $p_1,\ldots,p_s$ 是 $F$ 上的首一不可约多项式，
+$c\ne0$ 为常数，$\alpha_1,\ldots,\alpha_s$ 为正整数。除了各因子排列顺序外，这种表示是唯一的。
+
+\subsubsection*{习题（第 5.1.3 节）}
+\begin{enumerate}
+\item 设 $F$ 是域，$f(x)\in F[x]$。判断下列命题的真伪：
+\begin{enumerate}[label=(\alph*)]
+\item 如果 $f$ 在 $F$ 中有根，那么 $f$ 在 $F[x]$ 中可约；
+\item 如果 $f$ 在 $F[x]$ 中可约，那么 $f$ 在 $F$ 中有根。
+\end{enumerate}
+\item 求 $\mathbb Z_3[x]$ 中所有二次不可约多项式。
+\item 解释为什么检验三次多项式的不可约性，比检验四次多项式容易得多。
+\item 判断下列多项式在 $\mathbb Z_3[x]$ 中是否不可约：
+\begin{enumerate}[label=(\roman*)]
+\item $f(x)=x^3+2x+2$；
+\item $g(x)=x^4+2x^3+2x+1$；
+\item $h(x)=x^4+x^3+x^2+x+1$。
+\end{enumerate}
+\item 将 $f(x)=x^5+x+1\in\mathbb Z_2[x]$ 分解成不可约多项式的乘积。
+\item 证明 $f(x)=x^5+x^2+1$ 在 $\mathbb Z_2[x]$ 中不可约。
+\end{enumerate}
+% --- END ORIGINAL ch5_1_3.tex ---
+% Original Git blob ch5_1_4.tex: 6c867018c7cb181b2207b4dba37b46ea9079c33b
+% --- BEGIN ORIGINAL ch5_1_4.tex ---
+% 原书正文第 157—159 页，PDF 第 168—170 页上半
+\subsection{最大公因式与最小公倍式}
+
+\statement{定义 5.1.7} 设 $F$ 是域，
+$f(x),g(x)\in F[x]$ \emph{不同时为零}。
+若首一多项式 $d(x)$ 满足
+\begin{enumerate}[label=(\alph*)]
+\item $d(x)$ 同时整除 $f(x)$ 与 $g(x)$；
+\item 在满足 (a) 的首一多项式中，$d(x)$ 的次数最大，
+\end{enumerate}
+则称 $d(x)$ 为 $f(x),g(x)$ 的\textbf{最大公因式}，记为
+$\gcd(f(x),g(x))$，有时也记作 $\gcd(f,g)(x)$。其唯一性来自下面的结果。
+\tnote{原书没有明示 $f,g$ 不同时为零。
+但若二者都是零多项式，任意高次数首一多项式都整除它们，
+不存在次数最大的首一公因式；已在定义正文明确排除这种输入。}
+
+\statement{定理 5.1.5（多项式欧几里得算法）} 设 $f,g\in F[x]$ 不同时为零，且 $g\ne0$。反复进行带余除法，得到
+\[
+\begin{aligned}
+f&=q_1g+r_1,&\deg r_1&<\deg g,\\
+g&=q_2r_1+r_2,&\deg r_2&<\deg r_1,\\
+r_1&=q_3r_2+r_3,&\deg r_3&<\deg r_2,\\
+&\vdots\\
+r_{s-2}&=q_sr_{s-1}+r_s,&\deg r_s&<\deg r_{s-1},\\
+r_{s-1}&=q_{s+1}r_s.
+\end{aligned}
+\]
+上面的长链表示存在非零余式时的一般写法；如果第一次带余除法
+$f=q_1g$ 已无余式，那么\emph{最后一个非零项就是原除式 $g$}，
+并不再引入 $r_1$。以下统一将算法中最后一个非零项记为 $r_s$
+（包括这种直接整除的情形）。
+那么 $f,g$ 的每个公因式也整除最后一个非零项 $r_s$，并且
+$r_s$ 也整除 $f,g$。记 $\operatorname{lc}(r_s)$ 为 $r_s$ 的首项系数，则
+\[
+\boxed{\gcd(f,g)=\operatorname{lc}(r_s)^{-1}r_s}.
+\]
+也就是说，要将最后一个非零余式化为首一，才得到定义 5.1.7 的最大公因式。
+\tnote{原书直接写 $r_s=\gcd(f,g)$；在一般域上这并不成立。
+例如在 $\mathbb Q[x]$ 中用 $f=2x$ 除以 $g=4$，
+最后一个非零余式为 $4$，而首一最大公因式是 $1$。
+在 $\mathbb Z_2[x]$ 中非零首项系数只能是 $1$，
+故原印等式在本节的具体二元多项式例题中仍成立。}
+
+扩展欧几里得算法同样适用于多项式。
+
+\statement{定理 5.1.6（扩展欧几里得算法）} 设 $f,g$ 是两个多项式。先构造具有两行 $R_1,R_2$、三列 $C_1,C_2,C_3$ 的矩阵
+\[
+\begin{bmatrix}C_1&C_2&C_3\end{bmatrix}
+=\begin{bmatrix}f&1&0\\g&0&1\end{bmatrix}.
+\]
+按照前面欧几里得算法的商，依次实施行运算
+$R_3:=R_1-q_1R_2$、$R_4:=R_2-q_2R_3$，并重复；
+一旦得到零余式就停止，取最后一个\emph{非零}的行作为终行。
+如首次除法便整除，则直接取第二行
+$(g,0,1)$。在通常情形中得到
+\[
+\begin{bmatrix}
+f&1&0\\
+g&0&1\\
+r_1&1&-q_1\\
+r_2&-q_2&1+q_1q_2\\
+\vdots&\vdots&\vdots\\
+r_s&m&n
+\end{bmatrix}.
+\]
+那么最后一行给出
+\[
+r_s(x)=f(x)m(x)+g(x)n(x).
+\]
+设 $c=\operatorname{lc}(r_s)\ne0$，
+把上式两边都乘 $c^{-1}$，得到
+\[
+\gcd(f,g)(x)
+=c^{-1}r_s(x)
+=f(x)\bigl(c^{-1}m(x)\bigr)
++g(x)\bigl(c^{-1}n(x)\bigr).
+\]
+所以扩展欧几里得算法给出的贝祖系数也应随同最后余式一起归一化。
+\proofzh 证明与整数情形完全相同。\qedzh
+
+\statement{例 5.1.6} 取 $\mathbb Z_2[x]$ 中
+\[
+f(x)=x^4+x^3+x^2+1,\qquad
+g(x)=x^4+x^2+x+1.
+\]
+则
+\[
+\begin{aligned}
+f&=g\cdot1+(x^3+x),\\
+g&=(x^3+x)\cdot x+(x+1),\\
+x^3+x&=(x+1)(x^2+x).
+\end{aligned}
+\]
+所以 $\gcd(f,g)=x+1$。
+
+扩展欧几里得算法给出下表：
+\[
+\begin{array}{c|cc}
+\text{余式}&f\text{ 的系数}&g\text{ 的系数}\\\hline
+x^4+x^3+x^2+1&1&0\\
+x^4+x^2+x+1&0&1\\
+x^3+x&1&1\\
+x+1&x&x+1
+\end{array}
+\]
+故
+\[
+x+1=f(x)x+g(x)(x+1).
+\]
+
+\statement{定义 5.1.8} 若多项式 $f(x),g(x)\in F[x]$ 满足
+$\gcd(f,g)=1$，则称二者\textbf{互素}。
+
+\statement{推论 5.1.2} 两个多项式 $f,g\in F[x]$ 互素，当且仅当存在多项式 $m,n\in F[x]$，使
+\[
+1=f(x)m(x)+g(x)n(x).
+\]
+
+\statement{定义 5.1.9} 设 $f,g\in F[x]$ \emph{均不为零}，
+首一多项式 $m(x)$ 如果
+\begin{enumerate}[label=(\alph*)]
+\item 同时是 $f,g$ 的倍式；
+\item 在所有满足 (a) 的首一多项式中次数最小，
+\end{enumerate}
+则称 $m(x)$ 为 $f,g$ 的\textbf{最小公倍式}，记为
+$\operatorname{lcm}(f(x),g(x))$ 或 $\operatorname{lcm}(f,g)(x)$。
+\tnote{原书定义没有排除零多项式。
+如果 $f=0$ 或 $g=0$，多项式环中的共同倍式只能取零，
+不存在符合此处\emph{首一}要求的共同倍式，
+故必须在这一定义中要求 $f,g$ 都非零。
+若扩展约定 $\operatorname{lcm}(0,g)=0$，
+就应允许非首一的零多项式作为特殊值，而不是沿用本定义。}
+
+最小公倍式具有类似整数最小公倍数的性质。
+
+\statement{定理 5.1.7} 设 $f(x),g(x)\in F[x]$ 都是首一多项式，则
+\[
+\operatorname{lcm}(f(x),g(x))\cdot
+\gcd(f(x),g(x))=f(x)g(x).
+\]
+
+\statement{例 5.1.7} 设 $\mathbb Z_2[x]$ 中
+\[
+f(x)=x^4+x^3+x^2+1,\quad
+g(x)=x^4+x^2+x+1.
+\]
+由于已知 $\gcd(f,g)=x+1$，于是
+\[
+\operatorname{lcm}(f,g)
+=\frac{f(x)g(x)}{x+1}
+=x^7+1.
+\]
+\tnote{原书例 5.1.7 把这里的最小公倍式误印为
+$x^7+x^6+x^5+x^4+x^2+1$。实际在 $\mathbb Z_2[x]$ 中有
+$f=(x+1)(x^3+x+1)$、$g=(x+1)(x^3+x^2+1)$，故
+$f g/(x+1)=x^7+1$。已作独立符号展开复核。}
+
+\subsubsection*{习题（第 5.1.4 节）}
+\begin{enumerate}
+\item 对 $\mathbb Z_2[x]$ 中
+$f(x)=x^7+1$、$g(x)=x^3+x^2+x+1$，
+求最大公因式 $d(x)$，并将它写为
+\[
+d(x)=f(x)m(x)+g(x)n(x).
+\]
+\item 对 $\mathbb Z_2[x]$ 中
+$f(x)=x^5+x^4+1$、$g(x)=x^5+x+1$，手算并使用 \GAP{} 检查：
+\begin{enumerate}[label=(\alph*)]
+\item $\gcd(f,g)$ 及它的贝祖表示
+$a(x)f(x)+b(x)g(x)$；
+\item $\operatorname{lcm}(f,g)$。
+\end{enumerate}
+验证 $\gcd(f,g)\operatorname{lcm}(f,g)=f(x)g(x)$。
+\item 设 $F$ 为任意域，$f(x)=a_0+a_1x+\cdots+a_nx^n$。定义它的\textbf{形式导数}为
+\[
+f'(x)=a_1+2a_2x+\cdots+na_nx^{n-1}.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item 检验形式导数的乘积法则；
+\item 证明 $f$ 的任意重根也是 $\gcd(f,f')$ 的根；
+\item 设 $p$ 是素数，证明多项式 $f(x)=x^{p^n}-x$ 在特征 $p$ 的任意域中没有重根。
+\end{enumerate}
+\tnote{原书此题印刷公式把导数左端误写成 $f(x)$ 而非 $f'(x)$；(b) 的原文本也把 $\gcd(f,f')$ 第二个参数误写为 $f$。二处按题意订正后才能形成有意义的命题。}
+\end{enumerate}
+% --- END ORIGINAL ch5_1_4.tex ---
+
+% --- END SOURCE ch5_1.tex ---
+
+% --- BEGIN SOURCE ch5_2.tex ---
+% Legacy chapter-part Git blob SHA: 219d68615b0b3c3f5c4d38976c768884dafdb90d
+% 第五章原版正文合订：不改动任何原分段文本，沿main.tex顺序排列。
+% Original Git blob ch5_2_1.tex: 1bd2cf93a2674fa850879d430210a976fb7e14f8
+% --- BEGIN ORIGINAL ch5_2_1.tex ---
+% 原书正文印刷 159—163 页；PDF 物理页 170—174。
+\section{有限域}
+\subsection{模 $m(x)$ 的多项式}
+
+设 $m(x)$ 是域 $F$ 上一个 $n$ 次多项式。考虑集合
+\[
+F[x]/(m(x))=\{f(x): f=0\text{ 或 }\deg(f)<n\},
+\]
+即所有次数低于 $n$ 的多项式。这恰好是用 $m(x)$ 作除式时可能出现的全部余式。显然，$F[x]/(m(x))$ 是域 $F$ 上的 $n$ 维向量空间，由单项式 $1,x,\ldots,x^{n-1}$ 张成。
+
+设 $f(x)\in F[x]$，$r(x)$ 为 $f(x)$ 除以 $m(x)$ 的余式，记作
+\[
+r(x)=f(x)\bmod m(x).
+\]
+若 $f(x),g(x)$ 除以 $m(x)$ 所得的余式相同，便写
+$f(x)\equiv g(x)\pmod{m(x)}$。对任意 $f(x)\in F[x]$，
+$f(x)\bmod m(x)$ 都属于集合 $F[x]/(m(x))$。
+
+下面引入加法与乘法，把这个集合变成一个环：\footnote{原书注：熟悉抽象代数的读者会认出，这是多项式环 $F[x]$ 对由 $m(x)$ 生成的主理想所取的商环。}
+\begin{equation}
+f(x)\oplus g(x):=(f+g)(x)\bmod m(x),
+\tag{5.5}
+\end{equation}
+\begin{equation}
+f(x)\odot g(x):=f(x)g(x)\bmod m(x).
+\tag{5.6}
+\end{equation}
+注意这里的新加法与原有多项式加法并无区别，因为两个次数小于 $n$ 的多项式的和仍然次数小于 $n$（或者是零）。但乘法确实发生了改变。容易验证，$F[x]/(m(x))$ 在上述运算下满足交换环的全部公理。
+
+\statement{例 5.2.1} 考虑环 $\mathbb R[x]/(x^2+1)$。由于 $x^2+1$ 是二次多项式，该商环是以 $\{1,x\}$ 为基的二维实向量空间。加法为
+\[
+(a+bx)\oplus(c+dx)=(a+c)+(b+d)x.
+\]
+乘法为
+\[
+\begin{aligned}
+(a+bx)\odot(c+dx)
+&=ac+(ad+bc)x+bdx^2\\
+&\equiv(ac-bd)+(ad+bc)x\pmod{x^2+1}.
+\end{aligned}
+\]
+可以认出，这正是复数的运算（把 $x$ 看作虚数单位 $i$）。数学上说，环 $\mathbb R[x]/(x^2+1)$ 与 $\mathbb C$ 同构。
+
+仿照整数模运算的论证，可以证明：
+
+\statement{定理 5.2.1} 商环 $F[x]/(m(x))$ 是域，当且仅当 $m(x)$ 在 $F$ 上不可约。
+
+\proofzh 设 $m(x)$ 是 $n$ 次不可约多项式。要证明商环是域，只须说明每个非零元素都有乘法逆元。取非零 $f(x)\in F[x]/(m(x))$，则 $\deg f<n$。因为 $m(x)$ 不可约，$\gcd(f,m)=1$。由扩展欧几里得算法，存在 $a(x),b(x)\in F[x]$，满足
+\[
+a(x)f(x)+b(x)m(x)=1.
+\]
+将 $a(x)$ 除以 $m(x)$，写作
+$a(x)=q(x)m(x)+r(x)$，代入上式得
+\[
+r(x)f(x)+\bigl(q(x)f(x)+b(x)\bigr)m(x)=1.
+\]
+因此在商环中 $r(x)\odot f(x)=1$，所以 $f(x)$ 可逆。
+
+反之，若 $m(x)$ 可约，设 $m(x)=n(x)k(x)$，其中两因子次数均为正且小于 $\deg m$。商环中 $n(x)\odot k(x)=0$，但两个因子均为非零元素，所以商环有零因子。由引理 1.4.2，它不是域。\qedzh
+
+此后为简便起见，我们不再专门使用 $\oplus,\odot$ 表示 $F[x]/(m(x))$ 中的运算；这不会引起混淆。
+
+\statement{例 5.2.2} 证明
+\[
+K=\mathbb Z_2[x]/(x^4+x+1)
+\]
+是域，求它的元素个数，再求 $(x^3+x^2)^{-1}$。
+
+\sol 首先证明 $m(x)=x^4+x+1$ 不可约。若它可约，必有一次或二次因子。但 $m(0)=m(1)=1$，故没有一次因子。如果可约，剩下唯一的可能是两个不可约二次因子的乘积。在 $\mathbb Z_2[x]$ 中唯一的首一不可约二次多项式是 $x^2+x+1$，其平方为
+\[
+(x^2+x+1)^2=x^4+x^2+1\ne m(x).
+\]
+故 $m$ 不可约，因而 $K$ 是域。由于
+$\dim_{\mathbb Z_2}K=\deg m=4$，$K$ 有 $2^4=16$ 个元素。
+
+利用扩展欧几里得算法，得到（第三列与第四列分别为 $m(x)$、$x^3+x^2$ 的系数）：
+\[
+\begin{array}{c|cc}
+\text{余式}&m(x)\text{ 的系数}&(x^3+x^2)\text{ 的系数}\\\hline
+x^4+x+1&1&0\\
+x^3+x^2&0&1\\
+x^2+x+1&1&x+1\\
+x&x&x^2+x+1\\
+1&x^2+x+1&x^3+x
+\end{array}
+\]
+因此 $(x^3+x^2)^{-1}=x^3+x$。\qedzh
+
+\statement{例 5.2.3} 继续研究
+$K=\mathbb Z_2[x]/(x^4+x+1)$。我们知道有限域一定有本原元；这里
+$\varphi(15)=8$，所以有八个本原元。多项式 $x^4+x+1$ 选得很方便，因为 $x$ 本身就是 $K$ 的一个本原元。计算 $x$ 的各次幂，就可以把 $K$ 的全部元素列为下表。
+
+注意 $x^{15}=1$，故对数按模 $15$ 计算。现在对每个元素有两种表示：四元组（或多项式）表示，以及幂表示。前一种便于加法，后一种适合乘法和求逆。
+
+\begin{center}\small
+\begin{tabular}{cccc}
+\toprule
+四元组 & 多项式 & $x$ 的幂 & 离散对数\\\midrule
+0000 & $0$ & — & —\\
+1000 & $1$ & $x^{15}=1$ & 0\\
+0100 & $x$ & $x$ & 1\\
+0010 & $x^2$ & $x^2$ & 2\\
+0001 & $x^3$ & $x^3$ & 3\\
+1100 & $1+x$ & $x^4$ & 4\\
+0110 & $x+x^2$ & $x^5$ & 5\\
+0011 & $x^2+x^3$ & $x^6$ & 6\\
+1101 & $1+x+x^3$ & $x^7$ & 7\\
+1010 & $1+x^2$ & $x^8$ & 8\\
+0101 & $x+x^3$ & $x^9$ & 9\\
+1110 & $1+x+x^2$ & $x^{10}$ & 10\\
+0111 & $x+x^2+x^3$ & $x^{11}$ & 11\\
+1111 & $1+x+x^2+x^3$ & $x^{12}$ & 12\\
+1011 & $1+x^2+x^3$ & $x^{13}$ & 13\\
+1001 & $1+x^3$ & $x^{14}$ & 14\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tnote{原书把第一项 $1$ 的幂也写成 $1$，对数则为 $0$；这里明确写为 $x^{15}=1$ 并保留对数为 $0$。这是同一个乘法群元素的两种等价表示。}
+
+下面两个计算说明如何使用此表：
+\begin{enumerate}
+\item
+\[
+(1+x^2)^{-1}=(x^8)^{-1}=x^{-8}=x^{15-8}=x^7=1+x+x^3.
+\]
+\item 因为
+$\log(x+x^2+x^3)=11$，
+$\log(1+x+x^2+x^3)=12$，所以二者乘积的对数为
+$(11+12)\bmod15=8$，即
+\[
+(x+x^2+x^3)(1+x+x^2+x^3)=1+x^2.
+\]
+\end{enumerate}
+
+定理 5.2.1 告诉我们怎样构造任意素数幂 $p^n$ 阶有限域：只需选择一个域 $\mathbb Z_p$，再找到其中一个 $n$ 次不可约多项式 $m(x)$，那么商环 $\mathbb Z_p[x]/(m(x))$ 就是所需的域。
+
+本书不会证明对每个素数 $p$ 与正整数 $n$，都存在这样的不可约多项式（虽然事实如此）；也不证明所构造的 $p^n$ 元域在同构意义下唯一。正因如此，它统一记为 $\mathrm{GF}(p^n)$，称为有 $p^n$ 个元素的\textbf{伽罗瓦域}。\footnote{原书注：关于伽罗瓦的简短历史介绍，见第 3.1.3 节。}
+
+\statement{定理 5.2.2} 对任意素数 $p$ 和正整数 $n$，存在一个恰有 $p^n$ 个元素的域 $\mathrm{GF}(p^n)$，并且在同构意义下唯一。
+
+2001 年采用的高级加密标准（AES）算法使用 $\mathrm{GF}(2^8)$ 作计算，其有限域可以由不可约多项式
+\[
+m(x)=x^8+x^4+x^3+x+1
+\]
+构造。
+
+\subsubsection*{习题（第 5.2.1 节）}
+\begin{enumerate}
+\item 使用扩展欧几里得算法，在
+$F=\mathbb Z_2[x]/(x^5+x^3+1)$ 中求
+$\beta=1+x+x^2+x^3$ 的乘法逆元。
+\item 设 $F=\mathbb Z_3[x]/(x^2+2x+2)$。
+\begin{enumerate}[label=(\alph*)]
+\item 证明 $F$ 是域。
+\item 列出 $F$ 的全部元素。
+\item 通过计算 $2x+1$ 的各次幂，证明它是 $F$ 的本原元，并仿照例 5.2.3 构造离散对数表。
+\item 利用上面的对数表，计算
+\[
+2x^7(x+1)^{-5}(2x+2)+(x+2)^5.
+\]
+\item $F$ 有多少个本原元？列出全部本原元。
+\end{enumerate}
+\item 使用 \GAP{} 生成一个包含 $16$ 个元素的域，可得到：
+\begin{verbatim}
+gap> F:=GaloisField(2^4);
+GF(2^4)
+gap> AsList(F);
+[ 0*Z(2), Z(2)^0, Z(2^2), Z(2^2)^2,
+  Z(2^4), Z(2^4)^2, Z(2^4)^3, Z(2^4)^4,
+  Z(2^4)^6, Z(2^4)^7, Z(2^4)^8,
+  Z(2^4)^9, Z(2^4)^11, Z(2^4)^12,
+  Z(2^4)^13, Z(2^4)^14 ]
+\end{verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item 说明为何 $Z(2^4)^5$ 和 $Z(2^4)^{10}$ 没有出现在显示的列表中。
+\item 使用 \GAP{}，求 $\mathbb Z_2[x]$ 中次数最低、且以 $Z(2^4)^7$ 为根的多项式。
+\end{enumerate}
+\item[$4^\circ$.] 考虑多项式
+$x^5+x^4+x^2+x+1\in\mathbb Z_2[x]$。
+\begin{enumerate}[label=(\alph*)]
+\item 证明它在 $\mathbb Z_2$ 上不可约。
+\item 域
+$K=\mathbb Z_2[x]/(x^5+x^4+x^2+x+1)$ 有多少个元素？它与哪个 $\mathrm{GF}(p^n)$ 同构？
+\item 利用扩展欧几里得算法求 $K$ 中的 $(x^3+1)^{-1}$。
+\end{enumerate}
+\item[$5^\circ$.] 由 $\mathbb Z_3$ 可以构造九元素域
+$F=\mathbb Z_3[x]/(x^2+1)$。
+\begin{enumerate}[label=(\alph*)]
+\item 计算 $2x+1$ 的各次幂，证明它是本原元。
+\item 列出该域的对数表。
+\item 有多少个本原元？将其全部列出。
+\end{enumerate}
+\end{enumerate}
+% --- END ORIGINAL ch5_2_1.tex ---
+% Original Git blob ch5_2_2.tex: edd440ab17fc88a0d0854568e88d3721cbf7a4e9
+% --- BEGIN ORIGINAL ch5_2_2.tex ---
+% 原著 2020 二版印刷页 164—166，PDF 第 175—177 页。
+\subsection{最小零化多项式}
+
+设 $F,K$ 为两个域，且 $F\subseteq K$。如果 $K$ 上的加法、乘法限制在 $F$ 上时，与 $F$ 原有的对应运算一致，就称 $F$ 是 $K$ 的子域，$K$ 是 $F$ 的一个\textbf{扩域}。
+
+\statement{例 5.2.4} $\mathbb Z_2$ 的元素 $0,1$ 可以分别视为
+\[
+K=\mathbb Z_2[x]/(x^4+x+1)
+\]
+中的常数多项式 $0,1$。因此 $\mathbb Z_2$ 是 $K$ 的子域。
+
+\statement{定义 5.2.1} 设 $F\subseteq K$ 是域扩张，$a\in K$。如果多项式 $f(t)\in F[t]$ 满足 $f(a)=0$，便称 $f(t)$ 为 $a$ 的一个\textbf{零化多项式}。注意 $f(t)$ 的系数属于 $F$，而元素 $a$ 属于 $K$。
+
+若 $f(t)$ 是首一零化多项式，且次数在所有首一零化多项式中最小，就称它为 $a$ 在 $F$ 上的\textbf{最小零化多项式}。\tnote{原书在定义中没有明确排除零多项式；通常最小多项式专指非零首一多项式。若元素在扩域上不是代数元，则不存在非零零化多项式。本节讨论的有限维扩域中的元素都有最小零化多项式。}
+
+\statement{例 5.2.5} 对扩域 $\mathbb R\subseteq\mathbb C$，证明
+\[
+f(t)=t^2-2t+2
+\]
+是 $a=1+i$ 在 $\mathbb R$ 上的最小零化多项式。
+
+\sol 直接计算
+\[
+f(a)=(1+i)^2-2(1+i)+2=2i-2-2i+2=0,
+\]
+所以 $f$ 是 $a$ 的零化多项式。另一方面，不存在实系数首一一次零化多项式。因为这样的多项式必形如 $g(t)=t-r$，其中 $r\in\mathbb R$；若它以 $a$ 为根，就有 $(1+i)-r=0$，显然不可能。\qedzh
+
+\statement{习题 5.2.1} 证明：每个复数都有一个实系数、次数不超过 $2$ 的零化多项式。
+
+\statement{例 5.2.6} 在扩域
+\[
+\mathbb Z_2\subseteq\mathbb Z_2[x]/(x^4+x+1)
+\]
+中，$f(t)=t^4+t+1$ 是元素 $x$ 的最小零化多项式。
+
+\sol 首先有
+\[
+f(x)=x^4+x+1\equiv0\pmod{x^4+x+1},
+\]
+所以 $f$ 是零化多项式。反设存在次数至多为 $3$ 的非零零化多项式，例如
+\[
+g(t)=\alpha t^3+\beta t^2+\gamma t+\delta,
+\]
+其中系数在 $\mathbb Z_2$ 中、且不全为零。那么
+\[
+\alpha x^3+\beta x^2+\gamma x+\delta=0,
+\]
+这说明 $1,x,x^2,x^3$ 在 $\mathbb Z_2$ 上线性相关，而它们恰是
+$\mathbb Z_2[x]/(x^4+x+1)$ 的一个基，矛盾。\qedzh
+
+\statement{定理 5.2.3} 设 $F\subseteq K$ 是域扩张，
+$\dim_FK=n$，$a\in K$。那么 $a$ 的最小零化多项式次数至多为 $n$。
+
+\proofzh 考虑 $a$ 的前 $n+1$ 个幂：
+\[
+1=a^0,a,a^2,\ldots,a^n.
+\]
+由于 $K$ 在 $F$ 上的维数是 $n$，这 $n+1$ 个向量必线性相关。因此存在不全为零的
+$c_0,c_1,\ldots,c_n\in F$，使
+\[
+c_0+c_1a+c_2a^2+\cdots+c_na^n=0.
+\]
+也就是说，多项式
+$f(t)=c_0+c_1t+\cdots+c_nt^n\in F[t]$
+满足 $f(a)=0$。它是一个次数不超过 $n$ 的非零零化多项式。将其除以最高次项系数即可化为首一，从而最小零化多项式的次数至多为 $n$。\qedzh
+
+\statement{定理 5.2.4} 设 $F\subseteq K$ 是域扩张，$a\in K$，且 $a$ 存在最小零化多项式 $f(t)$。那么：
+\begin{enumerate}[label=(\roman*)]
+\item $f(t)$ 在 $F$ 上不可约；
+\item $a$ 的每个零化多项式都能被 $f(t)$ 整除。
+\end{enumerate}
+
+\proofzh (i) 若 $f$ 可约，写成
+$f(t)=g(t)h(t)$，其中 $g,h$ 都可取为首一，次数均严格小于 $\deg f$。因为
+\[
+0=f(a)=g(a)h(a),
+\]
+而 $K$ 是域、无零因子，必有 $g(a)=0$ 或 $h(a)=0$。于是存在次数小于 $\deg f$ 的首一零化多项式，矛盾。
+
+(ii) 设 $g(t)$ 是 $a$ 的任意零化多项式。以 $f$ 为除式，得到
+\[
+g(t)=f(t)q(t)+r(t),
+\qquad r=0\text{ 或 }\deg r<\deg f.
+\]
+我们证明 $r=0$。否则代入 $a$，便有
+$0=g(a)=f(a)q(a)+r(a)=r(a)$。
+那么 $r$ 是次数严格小于 $\deg f$ 的非零零化多项式；把它首一化就与 $f$ 的最小性矛盾。\qedzh
+
+求元素的最小零化多项式，可以使用后面第 10.1 节将介绍的线性相关关系算法。设 $a\in K$，$F$ 是 $K$ 的子域，
+$n=\dim_FK$。任意选择 $K$ 在 $F$ 上的基 $B$。每个 $z\in K$ 都可以表示为坐标列向量 $[z]_B$。
+
+对元素 $a$ 构造矩阵
+\[
+A=\bigl([1]_B\ [a]_B\ [a^2]_B\ \cdots\ [a^n]_B\bigr).
+\]
+矩阵共有 $n+1$ 列，在 $n$ 维空间中必线性相关。对 $A$ 作行初等变换，化为简化行阶梯形，由此确定使
+\[
+[1]_B,[a]_B,\ldots,[a^k]_B
+\]
+首次线性相关的指数 $k$。行最简形还给出系数
+$c_0,\ldots,c_{k-1}\in F$，使
+\[
+c_0[1]_B+c_1[a]_B+\cdots+c_{k-1}[a^{k-1}]_B+[a^k]_B=0.
+\]
+于是
+\[
+f(t)=t^k+c_{k-1}t^{k-1}+\cdots+c_1t+c_0
+\]
+便是 $a$ 在 $F$ 上的最小零化多项式。
+
+\statement{例 5.2.7} 在扩域
+$\mathbb Z_2\subseteq\mathbb Z_2[x]/(x^4+x+1)$
+中，求元素 $a=1+x+x^3$ 的最小零化多项式。
+
+\sol 先计算 $a$ 的若干幂，以基 $\{1,x,x^2,x^3\}$ 的坐标四元组表示：
+\[
+\begin{array}{lll}
+a^0=1 &\longleftrightarrow& 1000,\\
+a^1=1+x+x^3 &\longleftrightarrow& 1101,\\
+a^2=1+x^3 &\longleftrightarrow& 1001,\\
+a^3=x^2+x^3 &\longleftrightarrow& 0011,\\
+a^4=1+x^2+x^3 &\longleftrightarrow& 1011.
+\end{array}
+\]
+五个四维向量已经线性相关，无需再计算更高次幂。将这五列排列成矩阵并化为简化行阶梯形（以下运算在 $\mathbb Z_2$ 中）：
+\[
+\begin{pmatrix}
+1&1&1&0&1\\0&1&0&0&0\\0&0&0&1&1\\0&1&1&1&1
+\end{pmatrix}
+\ \xrightarrow{\mathrm{RREF}}\
+\begin{pmatrix}
+1&0&0&0&1\\0&1&0&0&0\\0&0&1&0&0\\0&0&0&1&1
+\end{pmatrix}.
+\]
+可以看出 $1,a,a^2,a^3$ 线性无关，因此不存在次数不超过 $3$ 的零化多项式；而
+$a^4=1+a^3$，故所求最小零化多项式为
+\[
+f(t)=t^4+t^3+1.
+\]
+\qedzh
+
+\subsubsection*{习题（第 5.2.2 节）}
+\begin{enumerate}
+\item 域 $F=\mathrm{GF}(2^4)$ 在子域
+$F_1=\mathrm{GF}(2^2)$ 上的维数是多少？
+\item 设 $K=\mathbb Z_2[x]/(1+x+x^4)$，见例 5.2.3。求以下元素在 $\mathbb Z_2$ 上的最小零化多项式：
+\begin{enumerate}[label=(\alph*)]
+\item $\alpha=1+x+x^2$；
+\item $\alpha=1+x$。
+\end{enumerate}
+\item 设
+$K=\mathbb Z_2[x]/(x^4+x^3+1)$，它是 $\mathbb Z_2$ 的扩域。
+\begin{enumerate}[label=(\alph*)]
+\item 仿照例 5.2.3 为 $K$ 建立表格，检验 $x$ 是其本原元。
+\item 求 $x,x^3,x^5$ 在 $\mathbb Z_2$ 上的最小零化多项式。
+\item 高效计算
+\[
+(x^{100}+x+1)(x^3+x^2+x+1)^{15}+x^3+x+1,
+\]
+并分别把结果写成 $x$ 的幂和次数不超过 $3$ 的多项式。
+\end{enumerate}
+\item[$4^\circ$.] 设 $a\in\mathrm{GF}(p^n)$ 且
+$a\ne0$，$m(x)$ 是 $a$ 在 $\mathrm{GF}(p)$ 上的最小零化多项式。证明
+\[
+m(x)\mid x^{p^n-1}-1.
+\]
+\tnote{原著本题未限制 $a\ne0$，因而原命题不成立：
+$a=0$ 的最小多项式是 $m(x)=x$，而
+$x$ 不整除常数项为 $-1$ 的 $x^{p^n-1}-1$。
+正文已补出必要条件。对 $a\ne0$，
+由有限域乘法群定理有 $a^{p^n-1}=1$，
+再用定理 5.2.4(ii) 即得到题设整除关系。}
+\item[$5^\circ$.] 设 $m_1(x),\ldots,m_k(x)$ 是
+$\mathrm{GF}(p^n)$ 的全部非零元素在 $\mathrm{GF}(p)$ 上的互不相同的最小零化多项式。证明
+\[
+\prod_{i=1}^{k}m_i(x)=x^{p^n-1}-1.
+\]
+\end{enumerate}
+% --- END ORIGINAL ch5_2_2.tex ---
+
+% --- END SOURCE ch5_2.tex ---
+
+% --- BEGIN SOURCE ch5_3.tex ---
+% Legacy chapter-part Git blob SHA: 066bb834f1aa5019b0d8f91c57756949fee2c642
+% 第五章原版正文合订：不改动任何原分段文本，沿main.tex顺序排列。
+% Original Git blob ch5_3_1.tex: 266dd4e73c95b4c38111a450b9cbcae140f9dbf9
+% --- BEGIN ORIGINAL ch5_3_1.tex ---
+% 原著印刷正文 167—168 页，PDF 物理页 178—179。
+\section{置换多项式及其应用}
+\subsection{置换多项式}
+
+设 $F=\mathbb Z_n$，其中 $n\ge2$ 为整数。一个多项式
+\[
+f(x)=\sum_{i=0}^{k}a_ix^i,\qquad a_i\in F,
+\]
+定义了从 $F$ 到自身的函数（仍记作 $f$）：
+\[
+f(\alpha)=\sum_{i=0}^{k}a_i\alpha^i.
+\]
+对于 $F$ 是域的情形，我们已经在第 5.1.1 节见过这一事实。多项式所定义的函数未必是双射；即使 $F$ 是域，非零多项式对应的函数也可能恒为零。但若这个函数恰好是双射，多项式便具有许多应用。
+
+\statement{定义 5.3.1} 如果多项式 $f(x)\in F[x]$ 所定义的映射
+\[
+F\longrightarrow F,\qquad\alpha\longmapsto f(\alpha)
+\]
+是双射，即既为单射又为满射，就称 $f(x)$ 为\textbf{置换多项式}。
+
+\statement{例 5.3.1} 考虑 $\mathbb Z_7[x]$ 中
+$f(x)=x^5+2x^2$。计算得到
+\[
+\begin{aligned}
+&f(0)=0,\quad f(1)=3,\quad f(2)=5,\quad f(3)=2,\\
+&f(4)=6,\quad f(5)=4,\quad f(6)=1.
+\end{aligned}
+\]
+因此它是置换多项式。若把 $\{0,\ldots,6\}$ 的元素统一加一进行编号，对应置换可以写成
+\[
+\pi_f=
+\begin{pmatrix}
+1&2&3&4&5&6&7\\
+1&4&6&3&7&5&2
+\end{pmatrix}
+=(2\ 4\ 3\ 6\ 5\ 7).
+\]
+也就是说，它是一个六轮换，另固定元素 $1$。
+
+\statement{例 5.3.2} 多项式
+$f(x)=x(2x+1)$ 是 $\mathbb Z_8[x]$ 中的置换多项式。可以用 \GAP{} 检查：
+\begin{verbatim}
+gap> s:=[0,0,0,0,0,0,0,0];;
+gap> for i in [1..8] do
+> s[i]:=(2*(i-1)^2+(i-1)) mod 8;
+> od;
+gap> s;
+[ 0, 3, 2, 5, 4, 7, 6, 1 ]
+\end{verbatim}
+其一般情形见本节习题 1。
+
+\statement{命题 5.3.1} 设 $F$ 是含 $q$ 个元素的有限域，
+$f(x)\in F[x]$ 为置换多项式。那么存在\textbf{唯一一个次数小于 $q$}
+的多项式 $g(x)\in F[x]$，满足对\emph{每个} $a\in F$，
+\[
+f\bigl(g(a)\bigr)=g\bigl(f(a)\bigr)=a.
+\]
+称这个 $g(x)$ 为 $f$ 的标准\textbf{复合逆多项式}，
+记作 $f^{-1}(x)$。若不限制次数，逆多项式作为\emph{多项式}并不唯一，
+但它所表示的逆\emph{函数}唯一。
+
+\proofzh 因为 $f$ 在有限集 $F$ 上是双射，
+所以有唯一的逆函数 $g:F\to F$。
+对 $q$ 个不同域元素 $a$ 及其函数值 $g(a)$
+应用拉格朗日插值定理 5.1.2，
+得到次数不超过 $q-1$ 的多项式 $g_0(x)$ 表示这一逆函数。
+若另有次数小于 $q$ 的多项式 $g_1(x)$ 表示同一函数，
+则 $g_1-g_0$ 在 $F$ 中有 $q$ 个不同的根，次数却小于 $q$，
+由命题 5.1.3 必为零多项式，故标准代表唯一。\qedzh
+\tnote{原书只写“存在唯一的多项式”，省略了次数限制。
+例如在 $\mathbb F_q$ 上，
+$g_0(x)$ 和 $g_0(x)+(x^q-x)h(x)$ 对每个域元素都取相同值，
+因此都是复合逆函数的多项式表示，但通常并非相同的多项式。
+这里补全正确的唯一性前提，并且强调等式按\emph{函数取值}
+理解，而不是断言形式多项式的复合恒等式成立。}
+
+\statement{例 5.3.3（例 5.3.1 的继续）} 可以使用拉格朗日插值求复合逆多项式。用 \GAP{} 计算：
+\begin{verbatim}
+gap> InterpolatedPolynomial(GF(7),
+> [0,3,5,2,6,4,1],[0,1,2,3,4,5,6]);
+x_1^5+Z(7)^5*x_1^2
+gap> Int(Z(7)^5);
+5
+\end{verbatim}
+所以可取
+\[
+f^{-1}(x)=x^5+5x^2.
+\]
+若 $F$ 不是域，插值问题就会变得复杂。特别是，并非每个函数都可由多项式表示（见习题 2）。
+
+\statement{例 5.3.4} 若 $a\in\mathbb Z_n^*$，则每个一次多项式
+$f(x)=ax+b$ 都是 $\mathbb Z_n$ 上的置换多项式。这是因为可以直接写出它的复合逆函数：
+\[
+f^{-1}(x)=a^{-1}(x-b).
+\]
+\tnote{原书称这样的多项式在“$\mathbb Z_n^*$ 中”构成置换，但当 $b$ 任意时，$ax+b$ 不一定把单位群 $\mathbb Z_n^*$ 映到自身。例如模 $5$ 的 $x+1$ 把单位元 $4$ 映为 $0$。正确的映射集合应是环 $\mathbb Z_n$。}
+
+\statement{例 5.3.5} 设 $n=pq$，其中 $p,q$ 为不同素数。对满足
+$\gcd(e,\varphi(n))=1$ 的正整数 $e$，单项式
+\[
+f(x)=x^e\bmod n
+\]
+是 $\mathbb Z_n[x]$ 中的置换多项式。原因是我们由式 (2.3) 已知复合逆函数可写为
+\[
+f^{-1}(x)=x^d\bmod n,\qquad
+d\equiv e^{-1}\pmod{\varphi(n)}.
+\]
+% --- END ORIGINAL ch5_3_1.tex ---
+% Original Git blob ch5_3_2.tex: 249447ffb3805016e6d3d6cf5ed5be0981123eac
+% --- BEGIN ORIGINAL ch5_3_2.tex ---
+% 原著正文印刷第 168—170 页，PDF 179—181。
+\subsection{基于置换多项式的密码系统}
+
+在 RSA 密码系统中，正如例 5.3.5 所见，公钥加密就是计算一个置换多项式的值。可以把这一思想推广如下。
+
+设 $f(x)\in\mathbb Z_n[x]$ 是置换多项式。我们希望在不知道 $n$ 的素因子分解时，计算它的复合逆函数很困难，而知道该分解后就能迅速求逆。给定表示明文的整数 $m$，加密就是计算
+\[
+c:=f(m)\bmod n.
+\]
+
+显然，要将置换多项式用于实用公钥密码系统，必须有高效算法求其值。如果 $f$ 的次数很低或非零项较少，便可利用平方—乘法算法进行高效求值。
+
+解密则通过计算逆多项式 $f^{-1}$ 在密文 $c$ 处的值完成：
+\[
+m:=f^{-1}(c)\bmod n.
+\]
+逆多项式充当私钥；原书设想：不知道陷门 $n=pq$ 的素因子分解，就难以构造这个逆；知道因子分解后，求逆应容易。但一般而言，难以构造既为置换多项式、又能方便计算逆的多项式。
+
+1998 年，J.~Schwenk 与 K.~Huber 提出一种方案，允许使用范围更广的置换多项式；即使知道 $n$ 的素因子分解，也不要求能够简单构造完整的逆多项式。其主要思想是：在 $\mathbb Z_n$ 中求方程
+\[
+f(x)-c=0
+\]
+的唯一根。算法以以下引理为基础。
+
+\statement{引理 5.3.1} 设 $n=pq$，其中 $p,q$ 为不同素数，并设
+\[
+f(x)=a_kx^k+\cdots+a_1x+a_0
+\]
+是 $\mathbb Z_n$ 上的置换多项式。则将系数模 $p$ 约化得到的多项式
+\[
+f_p(x)=\overline a_kx^k+\cdots+\overline a_1x+\overline a_0,
+\qquad \overline a_i=a_i\bmod p,
+\]
+是 $\mathbb Z_p$ 上的置换多项式。
+
+\proofzh 任取 $u\in\mathbb Z_p$，选 $v\in\mathbb Z_n$ 使 $v\bmod p=u$。因为 $f$ 为置换多项式，所以有 $z\in\mathbb Z_n$ 满足 $f(z)=v$。将等式模 $p$ 约化，得到
+\[
+f_p(\overline z)=u,\qquad\overline z=z\bmod p.
+\]
+故 $f_p:\mathbb Z_p\to\mathbb Z_p$ 是满射。由于 $\mathbb Z_p$ 是有限集，$f_p$ 必为双射，因而是置换多项式。\qedzh
+
+\statement{引理 5.3.2} 设 $f(x)\in\mathbb Z_p[x]$ 为置换多项式。那么对任意 $a\in\mathbb Z_p$，存在 $b\in\mathbb Z_p$，使
+\[
+\gcd(f(x)-a,x^p-x)=x-b.
+\]
+
+\proofzh 我们已经知道
+\[
+x^p-x=\prod_{t\in\mathbb Z_p}(x-t),
+\]
+且这些一次因子互不相同。因为 $f$ 是置换多项式，所以 $f(x)-a$ 在 $\mathbb Z_p$ 中恰有一个根，记为 $b$。因此它与 $x^p-x$ 的唯一共同不可约因子是 $x-b$；后者在 $x^p-x$ 中只出现一次，故二者的首一最大公因式恰为 $x-b$。\qedzh
+\tnote{原书证明中声称从“$f(x)-a$ 唯一的根为 $b$”可推出商
+$g(x)=(f(x)-a)/(x-b)$ 在 $\mathbb Z_p$ 中没有根。这并不一定成立，因为 $b$ 可能是重根。例如在 $\mathbb Z_p$ 上 $f(x)=x^p$ 诱导恒等置换，而 $f(x)-a=(x-a)^p$。正确证明应利用 $x^p-x$ 没有重根，译稿已据此补齐逻辑。}
+
+现在可按如下步骤解密。设 $n=pq$，密文为 $c$，分别计算
+\[
+\begin{aligned}
+\gcd(f_p(x)-\overline c_p,\ x^p-x)&=x-u,\\
+\gcd(f_q(x)-\overline c_q,\ x^q-x)&=x-v,
+\end{aligned}
+\]
+其中 $\overline c_p=c\bmod p$、$\overline c_q=c\bmod q$。
+再由中国剩余定理求出唯一的 $m\in\mathbb Z_n$，满足
+\[
+m\equiv u\pmod p,\qquad m\equiv v\pmod q.
+\]
+这就是原明文。\tnote{原书算法的符号末句把由中国剩余定理恢复的元素记为 $c$，但本节已用 $c$ 表示密文；为避免明文与密文混淆，此处按同一算法写成 $m$，并把两次最大公因式中的常数明确写为 $c$ 模相应素数的约化值。}
+
+\subsubsection*{习题（第 5.3 节）}
+\begin{enumerate}
+\item 证明
+\[
+f(x)=x(2x+1)
+\]
+是 $\mathbb Z_{2^n}[x]$ 中的置换多项式。\footnote{原书注：Rivest、Ronald L. 等人在 1998 年第一届 AES 会议发表的《The RC6 Block Cipher》中利用了多项式 $x(2x+1)$ 在 $\mathbb Z_{2^w}[x]$ 中是置换多项式这一性质，其中 $w$ 为机器字长。}
+\item 设 $F=\mathbb Z_4$，定义函数
+\[
+f(x)=\begin{cases}
+0,&x\in\{0,1\},\\
+1,&x\in\{2,3\}.
+\end{cases}
+\]
+证明它不可能由 $\mathbb Z_4[x]$ 中的一个多项式表示。
+\item[$3^\circ$.] 证明 $\mathbb Z_n$ 上全部置换多项式所定义的置换，在复合运算下构成群。\tnote{按多项式本身（而非诱导的函数）区分时，相同函数可能由不同多项式表示，因此群应理解为“多项式函数”在逐点相同关系下的等价类。}
+\end{enumerate}
+% --- END ORIGINAL ch5_3_2.tex ---
+
+% --- END SOURCE ch5_3.tex ---

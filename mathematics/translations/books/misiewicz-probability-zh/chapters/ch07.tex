@@ -1,0 +1,508 @@
+% --- BEGIN ORIGINAL ch07-1.tex ---
+% Misiewicz (2025), 原书第143—144页，PDF物理页152—153
+\chapter{极限定理}\index{jixiandingli@极限定理}\label{ch:limit-theorems}
+中心极限定理、大数定律及其各种变体，在概率论中具有特殊地位。它们的共同点是研究随机变量的归一化和
+\[
+\frac{X_1+\cdots+X_n-a_n}{b_n},\qquad
+a_n,b_n\in\mathbb R,\quad b_n\ne0
+\]
+的极限行为。研究这些和时，关于独立随机变量级数的收敛准则很有用。下文将看到，这类级数的收敛事件或者以概率 $1$ 发生，或者以概率 $0$ 发生。
+
+\section{柯尔莫哥洛夫零一律}\index{keeromogeluofu@柯尔莫哥洛夫零一律}\label{sec:kolmogorov-01}
+考虑一列相互独立的 $\sigma$-域 $(\mathcal F_n)_{n\ge1}$。这里相互独立意为：从有限个互异指标的各个 $\mathcal F_n$ 中任取一个事件，这些事件独立；不能仅以两两独立替代。对每个 $n\in\mathbb N$，定义
+\[
+\mathcal G_n=\sigma(\mathcal F_1,\ldots,\mathcal F_n),
+\quad \mathcal F_{n,\infty}
+=\sigma(\mathcal F_n,\mathcal F_{n+1},\ldots).
+\]
+称
+\[
+\mathcal F_\infty=\bigcap_{n=1}^\infty\mathcal F_{n,\infty}
+\]
+为\textbf{尾 $\sigma$-域}。其中的事件称为\textbf{尾事件}，它们的发生与否可以在删去任意有限个初始坐标后仍被判定。
+
+\noindent\textbf{定理 7.1（柯尔莫哥洛夫零一律）}\label{thm:7-1}
+任意尾事件 $A\in\mathcal F_\infty$ 的概率必为 $0$ 或 $1$，亦即尾事件几乎必然发生或几乎必然不发生。
+\begin{proof}
+对每个 $n$，由独立 $\sigma$-域的性质，$\mathcal G_n$ 与 $\mathcal F_{n+1,\infty}$ 独立。若 $A\in\mathcal F_\infty$，则 $A\in\mathcal F_{n+1,\infty}$，所以 $A$ 独立于每个 $\mathcal G_n$。再由生成 $\sigma$-域的独立性（单调类论证），$A$ 独立于
+\[
+\sigma\left(\bigcup_{n=1}^{\infty}\mathcal G_n\right)
+=\mathcal F_{1,\infty}\supseteq\mathcal F_\infty.
+\]
+特别地，$A$ 与自身独立，因此
+$P(A)=P(A\cap A)=P(A)^2$，从而 $P(A)\in\{0,1\}$。
+\end{proof}
+
+某些场合不难用零一律证明事件概率只能是 $0$ 或 $1$，但要确定哪一个值可能更难。一种巧妙方法是先证明其概率大于某个 $\varepsilon>0$；零一律便保证该概率等于 $1$。
+
+\noindent\textbf{应用例 7.2}\label{ex:7-2}
+若 $(X_n)$ 是相互独立的随机变量列，那么无穷级数 $\sum_{n=1}^\infty X_n$ 收敛的概率只能是 $0$ 或 $1$。
+\begin{proof}
+令 $\mathcal F_n=\sigma(X_n)$。这些 $\sigma$-域相互独立。对任意 $n$，
+\[
+\left\{\omega:\sum_{k=1}^\infty X_k(\omega)
+\text{ 收敛}\right\}
+=
+\left\{\omega:\sum_{k=n}^\infty X_k(\omega)
+\text{ 收敛}\right\}\in\mathcal F_{n,\infty}.
+\]
+故级数收敛的事件属于尾 $\sigma$-域，直接应用定理~7.1。
+\end{proof}
+% --- END ORIGINAL ch07-1.tex ---
+
+% --- BEGIN ORIGINAL ch07-1-exercises.tex ---
+% 原著习题336—338；原著第144—145页
+\subsection{习题}\label{subsec:7-1-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=336,leftmargin=2.8em]
+\item 设 $(X_n)$ 为独立随机变量列，$\mathcal F_n=\sigma(X_n)$。证明下列事件属于尾 $\sigma$-域 $\mathcal F_\infty$：
+\[
+\left\{\lim_{n\to\infty}X_n\text{ 存在且有限}\right\},\quad
+\left\{X_n\to+\infty\right\},\quad
+\left\{\lim_{n\to\infty}\frac{X_1+\cdots+X_n}{n}\le a\right\}.
+\]
+\emph{说明：最后一式应说明极限存在；若源文意在指上极限，须与第9章答案对照。}
+\item 设 $(X_n)$ 为独立随机变量，$\mathcal F_n=\sigma(X_n)$。证明若随机变量 $X$ 关于尾 $\sigma$-域 $\mathcal F_\infty$ 可测，则 $X$ 几乎处处是常数。
+\item 设 $(X_n)$ 为独立随机变量，$\mathcal F_n=\sigma(X_n)$。证明幂级数
+\[
+\sum_{n=1}^{\infty}X_nx^n
+\]
+（$x$ 取实数或复数）的收敛半径几乎处处为常数。
+\end{enumerate}
+% --- END ORIGINAL ch07-1-exercises.tex ---
+
+% --- BEGIN ORIGINAL ch07-2.tex ---
+% Misiewicz 原著第145—152页；PDF物理页154—161
+\section{大数定律}\index{dashudinglv@大数定律}\label{sec:law-large-numbers}
+首先讨论一系列\textbf{弱大数定律}。“弱”这个术语与下面的收敛方式有关，即\textbf{依概率收敛}。
+
+\index{yigailvshoulian@依概率收敛}\noindent\textbf{定义 7.3}\label{def:7-3}
+若定义在同一概率空间 $(\Omega,\mathcal F,P)$ 上的随机变量列 $(X_n)$ 满足对每个 $\varepsilon>0$，
+\[
+\lim_{n\to\infty}P\{\omega:|X_n(\omega)-X(\omega)|<\varepsilon\}=1,
+\]
+则称 $X_n$\textbf{依概率收敛}于 $X$，记为 $X_n\xrightarrow{P}X$。
+
+\noindent\textbf{例 7.4（原著的无理旋转构造）}\label{ex:7-4}
+在概率空间 $\Omega=[0,1)$ 上取勒贝格概率测度 $P$，
+以 $\{t\}=t-\lfloor t\rfloor$ 表示实数 $t$ 的小数部分。定义
+\[
+X_n(\omega)=\mathbf1_{(0,\,1/n)}
+  \bigl(\{n\pi+\omega\}\bigr),\qquad n\ge1.
+\]
+由于模 $1$ 平移保持勒贝格测度，
+\[
+P(X_n=1)=\frac1n.
+\]
+故当 $0<\varepsilon<1$ 时，
+\[
+P(|X_n-0|>\varepsilon)=\frac1n\longrightarrow0,
+\]
+从而 $X_n\xrightarrow{P}0$。
+
+原著还断言：对每个 $\omega$，上述序列都无穷多次取 $1$
+且无穷多次取 $0$。其中，无穷多次取 $0$
+可由无理旋转轨道的稠密性得到；
+但无穷多次命中随 $n$ 收缩的区间 $(0,1/n)$
+并不能仅由轨道稠密性推出。
+下面另给出一个直接可证的构造，
+以严格说明依概率收敛并不蕴含几乎必然收敛。
+
+\noindent\textbf{补充例 7.4A（打字机序列）}\label{ex:7-4-typerwriter}
+仍在 $\Omega=[0,1)$ 上取勒贝格概率测度。
+对 $k\ge1$ 及 $j=0,1,\ldots,2^k-1$，令
+\[
+Y_{2^k+j}(\omega)
+=\mathbf1_{[j/2^k,\,(j+1)/2^k)}(\omega),
+\qquad Y_1(\omega)=0.
+\]
+当 $2^k\le n<2^{k+1}$ 时，
+\[
+P(Y_n=1)=2^{-k}\longrightarrow0
+\qquad (n\to\infty),
+\]
+所以 $Y_n\xrightarrow{P}0$。
+另一方面，对每个固定的 $\omega\in[0,1)$，
+在每个长为 $2^k$ 的区块中，
+恰有一个 $Y_n(\omega)=1$，其余均为 $0$。
+因此 $(Y_n(\omega))$ 对每个 $\omega$ 都有无穷多个
+$1$ 和无穷多个 $0$，从而处处不收敛。
+这就严格给出了所需的反例。
+
+\noindent\textbf{引理 7.5（依概率极限的唯一性）}\label{lem:7-5}
+若 $X_n\xrightarrow{P}X$ 且 $X_n\xrightarrow{P}Y$，则 $P(X=Y)=1$。
+\begin{proof}
+对任意 $\varepsilon>0$，由三角不等式，
+\[
+\begin{aligned}
+P(|X-Y|\ge\varepsilon)
+&\le P(|X-X_n|\ge\varepsilon/2)
+  +P(|X_n-Y|\ge\varepsilon/2)
+\longrightarrow0.
+\end{aligned}
+\]
+于是对每个整数 $k\ge1$ 有 $P(|X-Y|\ge1/k)=0$，因此
+\[
+P(X\ne Y)=P\left(\bigcup_{k=1}^{\infty}\{|X-Y|\ge1/k\}\right)=0.
+\]
+\end{proof}
+
+\noindent\textbf{定理 7.6（马尔可夫弱大数定律）}\label{thm:7-6}
+若随机变量列 $(X_n)$ 满足
+\[
+\lim_{n\to\infty}\frac1{n^2}
+\operatorname{Var}\left(\sum_{k=1}^nX_k\right)=0,
+\]
+则对任意 $\varepsilon>0$，
+\[
+\lim_{n\to\infty}
+P\left(\left|\frac1n\sum_{k=1}^n(X_k-EX_k)\right|<\varepsilon\right)=1.
+\]
+\begin{proof}
+令 $Y_n=n^{-1}\sum_{k=1}^nX_k$，则由假设
+$\operatorname{Var}Y_n\to0$。切比雪夫不等式给出
+\[
+P(|Y_n-EY_n|<\varepsilon)
+=1-P(|Y_n-EY_n|\ge\varepsilon)
+\ge1-\frac{\operatorname{Var}Y_n}{\varepsilon^2}
+\longrightarrow1.
+\]
+\end{proof}
+
+上述定理以及习题中的伯努利弱大数定律、切比雪夫弱大数定律，都借助了有限方差的假设。接下来给出一种无需有限方差、但要求变量独立同分布的弱大数定律。
+
+\index{xinqinruodashudinglv@辛钦弱大数定律}\noindent\textbf{定理 7.7（辛钦弱大数定律）}\label{thm:7-7}
+若 $X_1,X_2,\ldots$ 相互独立且同分布，具有有限期望 $m=EX_i$，则对每个 $\varepsilon>0$，
+\[
+\lim_{n\to\infty}
+P\left(\left|\frac1n\sum_{k=1}^nX_k-m\right|<\varepsilon\right)=1.
+\]
+由引理~7.9 与下文的第二柯尔莫哥洛夫强大数定律，即可推出这一结论。
+
+我们再介绍另一种收敛方式，即\textbf{概率为 $1$ 的收敛}，也称\textbf{几乎处处收敛}或\textbf{几乎必然收敛}。
+
+\index{jihubiranshoulian@几乎必然收敛}\noindent\textbf{定义 7.8}\label{def:7-8}
+若随机变量列 $(X_n)$ 定义在同一概率空间，且
+\[
+P\{\omega:\lim_{n\to\infty}X_n(\omega)=X(\omega)\}=1,
+\]
+则称 $X_n$ \textbf{几乎必然收敛}于 $X$，记为 $X_n\to X$ a.e.（或 a.s.）。补充例~7.4A 直接证明了依概率收敛不蕴含几乎必然收敛。
+
+\noindent\textbf{引理 7.9}\label{lem:7-9}
+几乎必然收敛蕴含依概率收敛：
+\[
+X_n\to X\text{ a.e.}\quad\Longrightarrow\quad X_n\xrightarrow{P}X.
+\]
+\begin{proof}
+假设 $X_n\to X$ 几乎处处。对任意 $\varepsilon>0$，定义
+\[
+A_n=\bigcup_{k\ge n}\{|X_k-X|\ge\varepsilon\}.
+\]
+事件列 $A_n$ 递减，且
+\[
+\bigcap_{n\ge1}A_n
+\subseteq\{\omega:X_n(\omega)\not\to X(\omega)\},
+\]
+故 $P(\cap_nA_n)=0$。由概率测度从上连续性，$P(A_n)\to0$。又 $\{|X_n-X|\ge\varepsilon\}\subseteq A_n$，所以
+$P(|X_n-X|\ge\varepsilon)\to0$。
+\end{proof}
+
+下面给出两个柯尔莫哥洛夫定理，即强大数定律的两个版本。先回顾两个分析中的引理。
+
+\noindent\textbf{引理 7.10（托普利茨引理）}\label{lem:7-10}
+设 $a_n\ge0$，$b_n=\sum_{k=1}^na_k>0$ 且 $b_n\to\infty$。若 $x_n\to x\in\mathbb R$，则
+\[
+\lim_{n\to\infty}\frac1{b_n}\sum_{k=1}^na_kx_k=x.
+\]
+\begin{proof}
+给定 $\varepsilon>0$，选择 $n_0$ 使 $|x_k-x|<\varepsilon/2$ 对所有 $k>n_0$ 成立。于是
+\[
+\begin{aligned}
+\left|\frac1{b_n}\sum_{k=1}^na_kx_k-x\right|
+&\le\frac1{b_n}\sum_{k=1}^{n_0}a_k|x_k-x|
++\frac{\varepsilon}{2b_n}\sum_{k=n_0+1}^{n}a_k.
+\end{aligned}
+\]
+前一项因 $b_n\to\infty$ 而趋于零，后一项不超过 $\varepsilon/2$，故结论成立。
+\end{proof}
+
+\noindent\textbf{引理 7.11（克罗内克引理）}\label{lem:7-11}
+设 $(b_n)$ 是趋于无穷的递增正数列，且实数级数 $\sum_{n=1}^\infty x_n$ 收敛，则
+\[
+\lim_{n\to\infty}\frac1{b_n}\sum_{k=1}^nb_kx_k=0.
+\]
+\begin{proof}
+设 $b_0=s_0=0,\ s_n=\sum_{k=1}^nx_k$。分部求和得
+\[
+\sum_{k=1}^nb_kx_k
+=b_ns_n-\sum_{k=1}^ns_{k-1}(b_k-b_{k-1}).
+\]
+因为 $s_n$ 有有限极限，$a_k=b_k-b_{k-1}\ge0$ 且
+$\sum_{k=1}^na_k=b_n$，由引理~7.10，得
+\[
+\frac1{b_n}\sum_{k=1}^nb_kx_k
+=s_n-\frac1{b_n}\sum_{k=1}^ns_{k-1}(b_k-b_{k-1})
+\longrightarrow0.
+\]
+\end{proof}
+特别地，取 $b_n=n$、$x_n=y_n/n$，可得
+\[
+\sum_{n=1}^{\infty}\frac{y_n}{n}\text{ 收敛}
+\quad\Longrightarrow\quad
+\frac{y_1+\cdots+y_n}{n}\to0.
+\]
+
+\noindent\textbf{定理 7.12（第一柯尔莫哥洛夫强大数定律）}\label{thm:7-12}
+设随机变量 $X_1,X_2,\ldots$ \textbf{相互独立}且具有有限方差，并满足
+\[
+\sum_{n=1}^{\infty}\frac{\operatorname{Var}X_n}{n^2}<\infty.
+\]
+则
+\[
+P\left\{\lim_{n\to\infty}\frac1n
+\sum_{k=1}^n(X_k-EX_k)=0\right\}=1.
+\]
+
+\begin{proof}
+令
+\[
+Y_k=\frac{X_k-EX_k}{k},\qquad
+S_n=\sum_{k=1}^nY_k,\quad S_0=0.
+\]
+各 $Y_k$ 独立、中心化，且
+$\sum_{k=1}^{\infty}\operatorname{Var}Y_k
+=\sum_{k=1}^{\infty}\operatorname{Var}X_k/k^2<\infty$。
+由克罗内克引理，只须证明 $\sum_{k=1}^{\infty}Y_k$ 几乎必然收敛。
+
+对 $m\ge n$ 及 $\varepsilon>0$，由\textbf{柯尔莫哥洛夫最大不等式}，
+\[
+\begin{aligned}
+P\left\{\max_{n\le k\le m}
+\left|\sum_{j=n}^kY_j\right|\ge\frac{\varepsilon}{2}\right\}
+&\le\frac4{\varepsilon^2}
+\operatorname{Var}\left(\sum_{j=n}^mY_j\right)\\
+&=\frac4{\varepsilon^2}
+\sum_{j=n}^m\frac{\operatorname{Var}X_j}{j^2}.
+\end{aligned}
+\]
+又对任意 $k,\ell\ge n$，
+$|S_k-S_\ell|
+\le|S_k-S_{n-1}|+|S_\ell-S_{n-1}|$。
+因此令 $m\to\infty$，利用事件的从下连续性可得
+\[
+P\left\{\sup_{k,\ell\ge n}|S_k-S_\ell|>\varepsilon\right\}
+\le\frac4{\varepsilon^2}
+\sum_{j=n}^{\infty}\frac{\operatorname{Var}X_j}{j^2}
+\longrightarrow0.
+\]
+对每个 $\varepsilon>0$，左侧所涉及的事件随 $n$ 递减；
+由概率的从上连续性可知
+\[
+P\left\{\bigcap_{n=1}^{\infty}
+\left\{\sup_{k,\ell\ge n}|S_k-S_\ell|>\varepsilon\right\}\right\}=0.
+\]
+令 $\varepsilon$ 依次取 $1,1/2,\ldots$ 并使用可列并，
+得 $(S_n)$ 几乎处处满足柯西准则，从而几乎必然收敛。
+最后对几乎处处收敛的级数
+$\sum_{k=1}^{\infty}(X_k-EX_k)/k$ 应用克罗内克引理，
+即得结论。
+\end{proof}
+
+
+\noindent\textbf{定理 7.13（第二柯尔莫哥洛夫强大数定律）}\label{thm:7-13}
+若随机变量 $X_1,X_2,\ldots$ 相互独立且同分布，且存在有限期望
+$m=EX_k$，则
+\[
+P\left\{\lim_{n\to\infty}\frac1n\sum_{k=1}^nX_k=m\right\}=1.
+\]
+\begin{proof}
+中心化后不妨设 $EX_1=0$。由前面关于绝对矩与尾概率的定理，
+\[
+\sum_{n=1}^{\infty}P(|X_1|>n)\le E|X_1|<\infty.
+\]
+令截断变量
+\[
+Y_n=X_n\mathbf1_{\{|X_n|\le n\}}.
+\]
+
+于是
+\[
+\sum_nP(X_n\ne Y_n)\le
+\sum_nP(|X_n|>n)=\sum_nP(|X_1|>n)<\infty.
+\]
+由博雷尔--康泰利引理，$X_n=Y_n$ 对所有充分大的 $n$ 几乎必然成立。因此只需证明
+$n^{-1}\sum_{k=1}^nY_k\to0$ a.e.。由于截断和支配收敛，
+$EY_n=E[X_1\mathbf1_{\{|X_1|\le n\}}]\to EX_1=0$，
+从而托普利茨引理推出
+\[
+\frac1n\sum_{k=1}^nEY_k\longrightarrow0.
+\]
+现在对独立中心化变量 $Y_n-EY_n$ 应用第一强大数定律。为核验其前提，估计
+\[
+\begin{aligned}
+\sum_{n=1}^\infty\frac{\operatorname{Var}Y_n}{n^2}
+&\le\sum_{n=1}^\infty\frac{E[Y_n^2]}{n^2}\\
+&=\sum_{n=1}^\infty\frac1{n^2}
+\sum_{k=1}^{n}E\!\left[X_1^2
+\mathbf1_{\{k-1<|X_1|\le k\}}\right]\\
+&=\sum_{k=1}^{\infty}
+E\!\left[X_1^2\mathbf1_{\{k-1<|X_1|\le k\}}\right]
+\sum_{n=k}^{\infty}\frac1{n^2}\\
+&\le C\,E|X_1|<\infty
+\end{aligned}
+\]
+（对 $k=1$ 另取常数处理），其中使用
+$\sum_{n\ge k}n^{-2}\le C/k$。于是
+\[
+\frac1n\sum_{k=1}^n(Y_k-EY_k)\to0\quad\text{a.e.},
+\]
+再结合其均值项及 $X_k,Y_k$ 最终一致，得原结论。
+\end{proof}
+% --- END ORIGINAL ch07-2.tex ---
+
+% --- BEGIN ORIGINAL ch07-2-exercises.tex ---
+% 原著题339—344，PDF物理第161—162页
+\subsection{习题}\label{subsec:7-2-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=339,leftmargin=2.8em]
+\item \textbf{伯努利弱大数定律。}设 $S_n$ 表示成功概率为 $p$ 的 $n$ 次伯努利试验中的成功次数。证明对任意 $\varepsilon>0$，
+\[
+\lim_{n\to\infty}P\{|S_n/n-p|<\varepsilon\}=1.
+\]
+\item \textbf{切比雪夫弱大数定律。}证明：若 $X_1,X_2,\ldots$ 独立，且方差有统一上界，则对每个 $\varepsilon>0$，
+\[
+\lim_{n\to\infty}
+P\left\{\left|\frac1n\sum_{k=1}^n(X_k-EX_k)\right|<\varepsilon\right\}=1.
+\]
+\item 判断以下相互独立的随机变量列是否满足强或弱大数定律：
+\begin{enumerate}[label=(\alph*)]
+\item $P(X_n=2^n)=P(X_n=-2^n)=1/2$；
+\item $P(X_n=2^n)=P(X_n=-2^n)=2^{-2n-1}$，$P(X_n=0)=1-2^{-2n}$；
+\item $P(X_n=n)=P(X_n=-n)=1/2$；
+\item $P(X_n=\sqrt n)=P(X_n=-\sqrt n)=\tfrac12n^{-1/2}$，$P(X_n=0)=1-n^{-1/2}$；
+\item $X_n\sim N(0,n)$；
+\item $X_n$ 服从参数 $\lambda=2^{-n}$ 的泊松分布。
+\end{enumerate}
+\item 随机变量 $X_1,X_2,\ldots$ 相互独立，且
+$P\{X_n=\pm\sqrt{\ln n}\}=1/2$。判断大数定律是否成立。
+\item 独立随机变量满足 $P(X_n=\pm n^{\alpha_n})=1/2$，其中 $\alpha_n>\alpha>0$，判断大数定律是否成立。
+\item 设 $(X_n)$ 是一阶相依（1-dependent）随机变量列：$X_n$ 可以依赖 $X_{n-1}$ 与 $X_{n+1}$，与其他变量独立。证明若
+\[
+\lim_{n\to\infty}n^{-1}\operatorname{Var}X_n=0,
+\]
+则该列满足弱大数定律。\emph{说明：仅此方差条件对相邻协方差累积的控制是否充分，需要严格核验。}
+\end{enumerate}
+% --- END ORIGINAL ch07-2-exercises.tex ---
+
+% --- BEGIN ORIGINAL ch07-3.tex ---
+% Misiewicz 2025, pp.153—155；PDF物理页162—164
+\section{中心极限定理}\index{zhongxinjixiandingli@中心极限定理}\label{sec:central-limit}
+\noindent\textbf{定理 7.14（林德伯格--莱维中心极限定理）}\label{thm:7-14}
+设 $X_1,X_2,\ldots$ 相互独立且同分布，满足
+\[
+EX_i=m,\qquad \operatorname{Var}X_i=\sigma^2<\infty.
+\]
+当 $\sigma>0$ 时，对任意 $t\in\mathbb R$，
+\[
+\lim_{n\to\infty}P\left\{
+\frac{\sum_{k=1}^nX_k-nm}{\sigma\sqrt n}<t\right\}=\Phi(t),
+\]
+其中 $\Phi$ 为标准正态分布 $N(0,1)$ 的分布函数。
+
+\begin{proof}
+不失一般性，先将每个随机变量减去 $m$，于是可以设 $EX_i=0$。令
+$\varphi(t)=E(e^{itX_1})$。由定理~6.11，
+\[
+\varphi'(0)=iEX_1=0,\qquad
+\varphi''(0)=-EX_1^2=-\sigma^2.
+\]
+对 $\varphi$ 在原点作二阶泰勒展开，
+\[
+\varphi(t)=1-\frac{\sigma^2t^2}{2}+o(t^2),\qquad t\to0.
+\]
+由独立性及同分布，对固定的 $t$，
+\[
+\begin{aligned}
+E\exp\left(it\frac{\sum_{k=1}^n X_k}{\sigma\sqrt n}\right)
+&=\left[\varphi\!\left(\frac{t}{\sigma\sqrt n}\right)\right]^n\\
+&=\left(1-\frac{t^2}{2n}+o(n^{-1})\right)^n
+\longrightarrow e^{-t^2/2}.
+\end{aligned}
+\]
+这是标准正态分布的特征函数。由莱维--克拉梅尔连续性定理~6.18，归一化和的分布弱收敛于 $N(0,1)$。由于 $\Phi$ 在整个实轴上连续，故分布函数也在每个 $t$ 收敛于 $\Phi(t)$，证毕。
+\end{proof}
+
+下一条定理由 J.~W.~Lindeberg 于 1922 年证明，它推广了先前诸多局部结果。原著不提供证明。
+
+\noindent\textbf{定理 7.15（林德伯格--费勒定理）}\label{thm:7-15}
+考虑三角阵列
+$\{X_{n,k}:n\in\mathbb N,\ k=1,\ldots,n\}$，记
+$m_{n,k}=EX_{n,k}$、$\sigma_{n,k}^2=\operatorname{Var}X_{n,k}$。假设
+\begin{enumerate}[label=(\alph*)]
+\item 对每个 $n$，行内随机变量 $X_{n,1},\ldots,X_{n,n}$ 相互独立，而且
+\[
+\sum_{k=1}^n\sigma_{n,k}^2\longrightarrow1;
+\]
+\item 对任意 $\varepsilon>0$，满足\textbf{林德伯格条件}
+\[
+\sum_{k=1}^n E\bigl[
+(X_{n,k}-m_{n,k})^2
+\mathbf1_{\{|X_{n,k}-m_{n,k}|>\varepsilon\}}
+\bigr]\longrightarrow0.
+\]
+\end{enumerate}
+在上述条件下，标准的结论是
+\[
+\sum_{k=1}^n(X_{n,k}-m_{n,k})\xrightarrow{d}N(0,1).
+\]
+% --- END ORIGINAL ch07-3.tex ---
+
+% --- BEGIN ORIGINAL ch07-3-exercises.tex ---
+% 原著习题345—354，PDF物理页163—164
+\subsection{习题}\label{subsec:7-3-exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=345,leftmargin=2.8em]
+\item \textbf{棣莫弗--拉普拉斯定理。}利用林德伯格--莱维定理，证明若 $S_n\sim B(n,p)$，$q=1-p$，则对任意 $a\in\mathbb R$，
+\[
+\lim_{n\to\infty}P\left\{\frac{S_n-np}{\sqrt{npq}}<a\right\}
+=\Phi(a).
+\]
+\emph{说明：归一化分母 $\sqrt{npq}$ 要求 $0<p<1$；原著题面未显式排除 $p=0$ 或 $p=1$。}
+\item $X_1,\ldots,X_{100}$ 相互独立，均服从参数为 $\lambda=2$ 的泊松分布。近似计算
+\[
+P\left\{\sum_{k=1}^{100}X_k>190\right\}.
+\]
+\item 某街头报贩处，每位经过的人以概率 $1/3$ 买一份报纸。令 $X$ 为售出第100份报纸所需经过的人数。求 $X$ 的精确分布与渐近分布。
+\item 一台计算机将 $1200$ 个实数相加，每个数均先四舍五入为最近整数。假设舍入误差相互独立，且在区间 $[-1/2,1/2]$ 上均匀分布。求总误差的绝对值超过 $10$ 的概率。
+\item 设 $X_n$ 相互独立、同分布且方差有限，令
+$Y_n=\sum_{k=1}^nX_k$。证明对任意 $a<b$，
+\[
+\lim_{n\to\infty}P(a<Y_n<b)=0.
+\]
+\emph{说明：若方差为零且 $X_n\equiv0$，当 $a<0<b$ 时结论不成立；题目缺少非退化条件。}
+\item 设 $X_n$ 独立同分布，方差有限且非零。证明对任意 $x\in\mathbb R$，
+\[
+\lim_{n\to\infty}P(X_1+\cdots+X_n<x)
+\]
+存在，且等于 $0,1/2,1$ 中的一个值。分别指出出现这些值的条件。
+\item 设 $X_n$ 独立同分布，均值为 $0$、方差有限。证明对任意 $x\in\mathbb R$，
+\[
+\lim_{n\to\infty}
+P\left\{\left|\frac{X_1+\cdots+X_n}{n^\alpha}\right|\le x\right\}
+\]
+原著断言当 $0<\alpha<1/2$ 时等于 $0$，当 $\alpha>1/2$ 时等于 $1$。\emph{说明：旧译漏掉原著分式外的绝对值，现按原页补正。但原题对“任意实数 $x$”的断言仍不成立：$x<0$ 时事件恒为空；$x=0$ 时后一极限不能一般为 $1$；若 $\operatorname{Var}X_1=0$，则 $X_n=0$ 几乎处处，$x\ge0$ 时概率恒为 $1$。在 $\operatorname{Var}X_1>0$ 且 $x>0$ 的条件下，所述两段极限可由中心极限定理与依概率收敛严格推出。}
+\item 设 $X_n$ 独立同分布，且在 $[0,1]$ 上均匀，$Y_n=\sum_{k=1}^nX_k$。对给定 $0\le p\le1$，求实数列 $(a_n)$，使
+\[
+\lim_{n\to\infty}P\{Y_n\le a_n\sqrt n\}=p.
+\]
+\item 设 $X_n$ 独立同分布，$\operatorname{Var}X_n=1$，且 $E\lfloor X_n\rfloor=0$（原著以 $[x]$ 表示下取整，即整数部分）。假设
+\[
+\lim_{n\to\infty}P\left\{\frac{X_1+\cdots+X_n}{\sqrt n}>0\right\}
+=\frac12.
+\]
+计算 $E\{X_n\}=E(X_n-\lfloor X_n\rfloor)$。\emph{说明：此处原著的 $E[X_n]=0$ 中方括号表示整数部分，即 $E\lfloor X_n\rfloor=0$，而不是 $EX_n=0$。故 $EX_n=E\{X_n\}\ge0$。若 $EX_n>0$，由弱大数定律 $S_n/n\to EX_n$ 依概率成立，进而 $P(S_n/\sqrt n>0)\to1$，与题设 $1/2$ 矛盾；因此 $E\{X_n\}=0$。这也与第9章作者提示的中心化分解一致。}
+\item 证明
+\[
+\lim_{n\to\infty}e^{-n}\sum_{k=0}^{n}\frac{n^k}{k!}=\frac12.
+\]
+提示：对参数 $\lambda=1$ 的独立泊松随机变量序列应用中心极限定理。
+\end{enumerate}
+% --- END ORIGINAL ch07-3-exercises.tex ---
+

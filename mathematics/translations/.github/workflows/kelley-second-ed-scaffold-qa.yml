@@ -1,0 +1,37 @@
+name: Kelley-Peterson second-edition source-absent scaffold QA
+
+on:
+  push:
+    paths:
+      - 'books/kelley-peterson-difference-equations-zh/**'
+      - 'scripts/test_kelley_second_ed_scaffold.py'
+      - 'scripts/test_kelley_second_ed_official_sources.py'
+      - 'scripts/audit_kelley_second_ed_source_provenance.py'
+      - 'qa/kelley-second-ed-source-provenance.json'
+      - '.github/workflows/kelley-second-ed-scaffold-qa.yml'
+  pull_request:
+    paths:
+      - 'books/kelley-peterson-difference-equations-zh/**'
+      - 'scripts/test_kelley_second_ed_scaffold.py'
+      - 'scripts/test_kelley_second_ed_official_sources.py'
+      - 'scripts/audit_kelley_second_ed_source_provenance.py'
+      - 'qa/kelley-second-ed-source-provenance.json'
+      - '.github/workflows/kelley-second-ed-scaffold-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-scaffold-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Audit source work, edition, title and cross-book exclusions
+        run: python3 scripts/audit_kelley_second_ed_source_provenance.py
+      - name: Verify scaffold without pretending to audit source pages
+        run: python3 -m unittest -v scripts.test_kelley_second_ed_scaffold scripts.test_kelley_second_ed_official_sources

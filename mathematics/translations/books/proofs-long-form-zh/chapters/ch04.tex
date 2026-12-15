@@ -1,0 +1,1588 @@
+% --- 原分节：ch04-1.tex ---
+\chapter{数学归纳法}
+\section{多米诺骨牌、梯子与薯片}
+
+设想一长排排列整齐、只等着被推倒的多米诺骨牌。它们满足两条性质：
+\begin{enumerate}
+\item 轻推第一张骨牌，它就会倒下，并撞倒第二张；
+\item 任意一张骨牌倒下后，都会碰倒紧随其后的那张。
+\end{enumerate}
+由此，第一张倒下会引发第二张、第三张乃至以后每张骨牌倒下。第一条性质使过程开始，第二条性质则使过程不断延续。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.75]
+\foreach \i in {0,...,3}{\draw[fill=elegantpale,line width=.8pt,elegantdeep] (1.05*\i,0) rectangle ++(.25,1.2);}
+\node at (4.6,.6) {$\cdots$};
+\foreach \i in {0,...,3}{\draw[fill=elegantpale,line width=.8pt,elegantdeep] (5.2+1.05*\i,0) rectangle ++(.25,1.2);}
+\node[below] at (1.65,0) {\small 起始骨牌};
+\draw[-{Stealth[length=2mm]},elegantblue,thick] (.35,1.5)--(.21,1.18);
+\end{tikzpicture}
+\caption{归纳法的多米诺骨牌模型：从第一张开始，依次推动后继骨牌。}
+\end{figure}
+
+数学中也有类似的情形。例如观察
+\[
+\begin{aligned}
+1&=1=1^2,\\
+1+3&=4=2^2,\\
+1+3+5&=9=3^2,\\
+1+3+5+7&=16=4^2,\\
+1+3+5+7+9&=25=5^2,\\
+1+3+5+7+9+11&=36=6^2.
+\end{aligned}
+\]
+看起来，前 $n$ 个奇数之和总是 $n^2$。这个结论十分漂亮，但我们不能逐一验证无穷多个 $n$。解决办法是为每一个等式设置一张“骨牌”：证明第一张成立，再证明第 $k$ 张成立必定推出第 $k+1$ 张成立，便能同时证明全部等式。这就是\textbf{数学归纳法}，简称\textbf{归纳法}。
+
+\begin{principle}[数学归纳法]\label{pr:induction}
+设有数学陈述序列 $S_1,S_2,S_3,\ldots$。若
+\begin{enumerate}
+\item $S_1$ 为真；
+\item 对每个 $k\in\mathbb N$，只要 $S_k$ 为真，便能推出 $S_{k+1}$ 为真，
+\end{enumerate}
+则对每个 $n\in\mathbb N$，$S_n$ 都为真。
+\end{principle}
+
+\begin{figure}[htbp]\centering
+% 原著物理第112—113页用直立骨牌而非横向箭头框表示每个归纳命题。
+\begin{tikzpicture}[scale=.83]
+\foreach \x/\formula in {
+0/{1=1^2},.9/{1+3=2^2},1.8/{1+3+5=3^2},
+2.7/{1+3+5+7=4^2},5.2/{S_k},
+6.1/{S_{k+1}},7.0/{S_{k+2}},7.9/{S_{k+3}}}{
+ \draw[elegantdeep,thick] (\x,0) rectangle ++(.67,2.35);
+ \node[font=\scriptsize,rotate=90] at (\x+.34,1.17) {$\formula$};
+}
+\node at (4.25,1.10) {$\cdots$};
+\node at (8.95,1.10) {$\cdots$};
+\draw[elegantdeep] (-.25,0)--(9.4,0);
+\end{tikzpicture}
+\caption{按原书第 108—109 页的竖立骨牌逐项书写陈述，再以归纳步骤连接所有后继命题。}
+\end{figure}
+
+归纳证明通常遵循四个步骤：
+\begin{enumerate}
+\item \textbf{基础情形（base case）}：证明 $S_1$ 成立；
+\item \textbf{归纳假设（inductive hypothesis）}：取一个任意但固定的 $k$，假设 $S_k$ 成立；
+\item \textbf{归纳步骤（induction step）}：利用归纳假设证明 $S_{k+1}$ 成立；
+\item \textbf{结论}：根据数学归纳法，所有 $S_n$ 都成立。
+\end{enumerate}
+本书把归纳原理视为基础原则，不在这里另行证明。
+
+\begin{figure}[htbp]\centering
+% 原书PDF第112页脚注：5×5点阵划成1、3、5、7、9个点的逐层L形角框。
+\begin{tikzpicture}[scale=.83]
+\foreach \x in {0,...,4}{
+ \foreach \y in {0,...,4}{
+  \fill[elegantdeep] ({.42*\x},{.42*\y}) circle (1.85pt);
+  \pgfmathtruncatemacro{\layer}{max(\x,\y)}
+  \pgfmathtruncatemacro{\tone}{15+15*\layer}
+  \fill[elegantblue!\tone]
+     ({3.05+.42*\x},{.42*\y}) circle (2.05pt);
+ }}
+\foreach \k in {0,...,4}{
+ \pgfmathsetmacro{\a}{3.05-.16+.42*\k}
+ \draw[elegantdeep,thin]
+   ({3.05-.16},{-.16+.42*\k})--({3.05+.16+.42*\k},{-.16+.42*\k})--
+   ({3.05+.16+.42*\k},{.16+.42*\k});
+}
+\node[font=\large] at (2.43,.85) {$=$};
+\node[font=\large] at (5.83,.85) {$=1+3+5+7+9$};
+\node[font=\scriptsize,below] at (.84,-.20) {$5^2=25$};
+\end{tikzpicture}
+\caption{原书第 108 页脚注的图形说明：25个点按新增的L形边框依次分成$1,3,5,7,9$个点，和为$5^2$。}
+\end{figure}
+\footnote{类似地，第一章把抽屉原理作为已知原则。原著第 108 页脚注的 $5^2=1+3+5+7+9$ 点阵图已在下方补作可编辑的 TikZ 分层图。}
+
+为何本节标题还提到\emph{梯子}和\emph{薯片}？梯子的比喻是：设想一架没有尽头的梯子，你能踏上第一阶，并且从任何一阶都能再上升一阶，那么便能不断往上爬。薯片的比喻则是作者自己的玩笑：你有一袋无限多的薯片，只要吃了第一片，而且每吃完一片都想接着吃下一片，那么你就会一直想吃下去。两种比喻的逻辑结构都与多米诺骨牌相同。
+
+\section{实例}
+\subsection*{三角数之和}
+
+把前 $n$ 个自然数之和记为
+\[
+S_n=1+2+\cdots+n.
+\]
+前几个和分别是 $1,3,6,10,15$，恰好等于可以排列成三角形的小球数量，因此称为\textbf{三角数}。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.5]
+\foreach \n/\x in {1/0,2/2.5,3/5.6,4/9.5,5/14.2}{
+ \begin{scope}[xshift=\x cm]
+  \foreach \r in {1,...,\n}{
+    \foreach \j in {1,...,\r}{
+      \fill[elegantblue] ({(\j-1)*.40-(\r-1)*.20},{-.43*(\r-1)}) circle (.12);
+    }
+  }
+  \pgfmathtruncatemacro{\nn}{\n*(\n+1)/2}
+  \node[below,font=\scriptsize] at (0,{-0.43*(\n-1)-.17}) {\nn};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{前五个三角数：$1,3,6,10,15$。}
+\end{figure}
+
+\begin{proposition}\label{prop:triangular}
+对任意 $n\in\mathbb N$，
+\[
+1+2+3+\cdots+n=\frac{n(n+1)}2.
+\]
+\end{proposition}
+
+\proofidea 我们希望证明这个公式对所有自然数成立，于是使用归纳法。当 $n=1$ 时，左右两边都是 $1$。设前 $k$ 项之和为 $k(k+1)/2$，则前 $k+1$ 项之和等于\emph{前 $k$ 项之和再加上 $k+1$}。这样，归纳假设正好派上用场。
+
+\begin{proof}
+使用数学归纳法。
+
+\textbf{基础情形：} 当 $n=1$ 时，
+\[
+1=\frac{1(1+1)}2,
+\]
+结论成立。
+
+\textbf{归纳假设：} 任取 $k\in\mathbb N$，假设
+\[
+1+2+\cdots+k=\frac{k(k+1)}2.
+\]
+
+\textbf{归纳步骤：} 考虑前 $k+1$ 项之和。由归纳假设，
+\[
+\begin{aligned}
+1+2+\cdots+k+(k+1)
+ &=\frac{k(k+1)}2+(k+1)\\
+ &=\frac{(k+1)(k+2)}2.
+\end{aligned}
+\]
+这正是以 $k+1$ 替换命题中的 $n$ 所得的公式。
+
+\textbf{结论：} 由数学归纳法，公式对所有 $n\in\mathbb N$ 成立。
+\end{proof}
+
+为什么归纳假设是关于一个\emph{固定但任意}的 $k$？因为在归纳步骤中，我们只需证明“若第 $k$ 项成立，则第 $k+1$ 项也成立”。$k$ 可以是 $1$、$2$ 或 $174$，但论证过程中须把它当作固定的一个数。由它的任意性，才可以将这个推导适用于每一个阶段。\footnote{这与第二章中取任意但固定的奇整数 $n=2a+1$，证明其平方也为奇数的方式相同。}
+
+请特别注意：归纳步骤必须说明\emph{怎样使用归纳假设}。如果只把要证的等式再抄一遍，并不构成证明。写出 $S_{k+1}=S_k+(k+1)$，才抓住了前后两阶段的联系。
+
+这个公式还有一种不依赖归纳法的经典推导。据说，年幼的高斯面对计算 $1+2+\cdots+100$ 的任务时，发现将数列从首尾配对：
+\[
+1+100=2+99=\cdots=50+51=101.
+\]
+于是和为 $50\cdot101=5050$。一般地，
+\[
+\underbrace{(1+2+\cdots+n)}_{S_n}
++
+\underbrace{(n+(n-1)+\cdots+1)}_{S_n}
+=n(n+1).
+\]
+因此 $2S_n=n(n+1)$，得到与命题相同的结果。这也说明：数学结论往往有不止一种证明方式。
+
+\begin{proposition}\label{prop:triangular-neighbors}
+设 $S_n=1+2+\cdots+n$。对任意 $n\in\mathbb N$，
+\[
+S_n+S_{n+1}=(n+1)^2.
+\]
+\end{proposition}
+
+我们给出两种证明，第一种直接使用已证明的公式，第二种使用归纳法。
+
+\begin{proof}[第一种证明：直接证明]
+由命题~\ref{prop:triangular}，
+\[
+\begin{aligned}
+S_n+S_{n+1}
+ &=\frac{n(n+1)}2+\frac{(n+1)(n+2)}2\\
+ &=\frac{(n+1)(2n+2)}2\\
+ &=(n+1)^2.
+\end{aligned}
+\]
+\end{proof}
+
+\begin{proof}[第二种证明：归纳证明]
+当 $n=1$ 时，
+\[
+S_1+S_2=1+3=4=(1+1)^2.
+\]
+假设对任意固定的 $k\in\mathbb N$ 已知
+\[
+S_k+S_{k+1}=(k+1)^2.
+\]
+则由 $S_{k+1}=S_k+(k+1)$ 及 $S_{k+2}=S_{k+1}+(k+2)$，
+\[
+\begin{aligned}
+S_{k+1}+S_{k+2}
+ &=S_k+(k+1)+S_{k+1}+(k+2)\\
+ &=(k+1)^2+2k+3\\
+ &=(k+2)^2.
+\end{aligned}
+\]
+归纳步骤成立，由归纳法得证。
+\end{proof}
+
+在归纳证明的末尾，明确写出“由归纳法”尤其重要。基础情形和递推步骤本身只是两项前提，而\emph{使我们得以断言全部陈述成立}的，是归纳原理。
+
+\subsection*{一个连乘积公式}
+
+前面讨论了求和，现在考虑连乘积。对正整数 $n$，定义阶乘
+\[
+n!=n(n-1)\cdots 3\cdot2\cdot1.
+\]
+例如 $4!=24$。
+
+\begin{proposition}\label{prop:odd-product}
+对所有 $n\in\mathbb N$，
+\[
+1\cdot3\cdot5\cdots(2n-1)=\frac{(2n)!}{2^n n!}.
+\]
+\end{proposition}
+
+\scratch 检验 $n=1,2,3$：
+\[
+1=\frac{2!}{2\cdot1!},\qquad
+1\cdot3=\frac{4!}{2^2\cdot2!}=3,\qquad
+1\cdot3\cdot5=\frac{6!}{2^3\cdot3!}=15.
+\]
+归纳法的关键，是把第 $k+1$ 项连乘积写成
+\[
+1\cdot3\cdots(2k-1)(2k+1).
+\]
+同时利用
+\[
+(k+1)!=k!(k+1),\quad
+(2k+2)!=(2k)!(2k+1)(2k+2),\quad
+2^{k+1}=2^k\cdot2.
+\]
+
+\begin{proof}
+当 $n=1$ 时等式成立。假设对某个 $k\in\mathbb N$ 有
+\[
+1\cdot3\cdots(2k-1)=\frac{(2k)!}{2^k k!}.
+\]
+则
+\[
+\begin{aligned}
+1\cdot3\cdots(2k-1)(2k+1)
+ &=\frac{(2k)!}{2^k k!}(2k+1)\\
+ &=\frac{(2k+2)!}{2^k k!\,(2k+2)}\\
+ &=\frac{(2k+2)!}{2^{k+1}(k+1)!}.
+\end{aligned}
+\]
+这正是 $n=k+1$ 的式子。因此由数学归纳法，命题对所有正整数成立。
+\end{proof}
+
+\subsection*{L 形三连方铺砌问题}
+
+回到本书开头的棋盘问题。这次不用长方形骨牌，而是使用由三个单位正方形沿边拼成的\textbf{L 形三连方}。研究的棋盘是边长为 $2^n$ 的正方形，即 $2^n\times2^n$，例如 $2\times2$、$4\times4$、$8\times8$。
+
+整个棋盘有 $4^n$ 个方格，但一块 L 形三连方覆盖三个方格。由于 $3\nmid4^n$，完整棋盘不可能被这种三连方完美覆盖。不过，先删去一个方格后，方格数变为 $4^n-1$；由第二章的结果，$3\mid(4^n-1)$。仅凭可整除并不能保证一定能铺砌，令人惊讶的是：\emph{删去任何一个方格，都会存在完美覆盖}。
+
+\begin{proposition}\label{prop:tromino}
+对于每个 $n\in\mathbb N$，从 $2^n\times2^n$ 棋盘中任意删去一个方格后，剩余方格都可以用 L 形三连方完美覆盖。
+\end{proposition}
+
+\proofidea 对 $n=1$，$2\times2$ 棋盘删去一个方格后，恰好是一个可旋转的 L 形三连方。归纳步骤要用到大小为 $2^k\times2^k$ 的棋盘，因此把边长 $2^{k+1}$ 的大棋盘横向、纵向各平分一次，就得到四块这样的子棋盘。
+
+原先删去的方格必在其中一块子棋盘内。剩余三块子棋盘都没有缺口，但可以\emph{人为地把它们靠近大棋盘中心的一个方格暂时留出来}。这三个中心方格恰好组成一块 L 形三连方；每块子棋盘则都有且仅有一个“缺口”，可以使用归纳假设。
+
+
+% 英文原著物理第122页列出三种4x4棋盘“缺口→五块L形三连方”的例子。
+% 此图不是把“一种具体排法”误宣称为覆盖全体情形。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.64]
+\begin{scope}[shift={(0,0)}]
+\fill[elegantblue!16] (1,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(2,1);
+\draw[elegantdeep,line width=.8pt] (1,2)--(2,2);
+\draw[elegantdeep,line width=.8pt] (1,1)--(1,2);
+\fill[elegantblue!16] (2,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,1)--(3,1);
+\draw[elegantdeep,line width=.8pt] (3,1)--(3,2);
+\fill[elegantblue!16] (2,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (3,2)--(3,3);
+\draw[elegantdeep,line width=.8pt] (2,3)--(3,3);
+\draw[elegantdeep,line width=.8pt] (2,2)--(2,3);
+\fill[elegantgold!32] (0,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (0,0)--(1,0);
+\draw[elegantdeep,line width=.8pt] (0,0)--(0,1);
+\fill[elegantgold!32] (0,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(1,2);
+\draw[elegantdeep,line width=.8pt] (0,2)--(1,2);
+\draw[elegantdeep,line width=.8pt] (0,1)--(0,2);
+\fill[elegantgold!32] (1,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,0)--(2,0);
+\draw[elegantdeep,line width=.8pt] (2,0)--(2,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(2,1);
+\fill[elegantblue!35] (2,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,0)--(3,0);
+\draw[elegantdeep,line width=.8pt] (2,1)--(3,1);
+\draw[elegantdeep,line width=.8pt] (2,0)--(2,1);
+\fill[elegantblue!35] (3,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (3,0)--(4,0);
+\draw[elegantdeep,line width=.8pt] (4,0)--(4,1);
+\fill[elegantblue!35] (3,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (4,1)--(4,2);
+\draw[elegantdeep,line width=.8pt] (3,2)--(4,2);
+\draw[elegantdeep,line width=.8pt] (3,1)--(3,2);
+\fill[black!14] (0,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (0,2)--(1,2);
+\draw[elegantdeep,line width=.8pt] (0,3)--(1,3);
+\draw[elegantdeep,line width=.8pt] (0,2)--(0,3);
+\fill[black!14] (1,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,2)--(2,2);
+\draw[elegantdeep,line width=.8pt] (2,2)--(2,3);
+\fill[black!14] (1,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,3)--(2,4);
+\draw[elegantdeep,line width=.8pt] (1,4)--(2,4);
+\draw[elegantdeep,line width=.8pt] (1,3)--(1,4);
+\fill[elegantblue!50] (2,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,3)--(3,3);
+\draw[elegantdeep,line width=.8pt] (2,4)--(3,4);
+\draw[elegantdeep,line width=.8pt] (2,3)--(2,4);
+\fill[elegantblue!50] (3,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (3,2)--(4,2);
+\draw[elegantdeep,line width=.8pt] (4,2)--(4,3);
+\draw[elegantdeep,line width=.8pt] (3,2)--(3,3);
+\fill[elegantblue!50] (3,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (4,3)--(4,4);
+\draw[elegantdeep,line width=.8pt] (3,4)--(4,4);
+\fill[white] (0,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.75pt] (0,3) rectangle ++(1,1);
+\draw[black,semithick] (0.18,3.18)--(0.82,3.82) (0.18,3.82)--(0.82,3.18);
+\draw[elegantdeep,thick] (0,0) rectangle (4,4);
+\node[font=\scriptsize,below=4pt] at (2,0) {(a) 左上角缺口};
+\end{scope}
+
+\begin{scope}[shift={(5.1,0)}]
+\fill[elegantblue!16] (1,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(2,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(1,2);
+\fill[elegantblue!16] (2,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,1)--(3,1);
+\draw[elegantdeep,line width=.8pt] (3,1)--(3,2);
+\draw[elegantdeep,line width=.8pt] (2,2)--(3,2);
+\fill[elegantblue!16] (1,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,2)--(2,3);
+\draw[elegantdeep,line width=.8pt] (1,3)--(2,3);
+\draw[elegantdeep,line width=.8pt] (1,2)--(1,3);
+\fill[elegantgold!32] (0,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (0,0)--(1,0);
+\draw[elegantdeep,line width=.8pt] (0,0)--(0,1);
+\fill[elegantgold!32] (0,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(1,2);
+\draw[elegantdeep,line width=.8pt] (0,2)--(1,2);
+\draw[elegantdeep,line width=.8pt] (0,1)--(0,2);
+\fill[elegantgold!32] (1,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,0)--(2,0);
+\draw[elegantdeep,line width=.8pt] (2,0)--(2,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(2,1);
+\fill[elegantblue!35] (2,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,0)--(3,0);
+\draw[elegantdeep,line width=.8pt] (2,1)--(3,1);
+\draw[elegantdeep,line width=.8pt] (2,0)--(2,1);
+\fill[elegantblue!35] (3,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (3,0)--(4,0);
+\draw[elegantdeep,line width=.8pt] (4,0)--(4,1);
+\fill[elegantblue!35] (3,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (4,1)--(4,2);
+\draw[elegantdeep,line width=.8pt] (3,2)--(4,2);
+\draw[elegantdeep,line width=.8pt] (3,1)--(3,2);
+\fill[black!14] (0,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (0,2)--(1,2);
+\draw[elegantdeep,line width=.8pt] (1,2)--(1,3);
+\draw[elegantdeep,line width=.8pt] (0,2)--(0,3);
+\fill[black!14] (0,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (0,4)--(1,4);
+\draw[elegantdeep,line width=.8pt] (0,3)--(0,4);
+\fill[black!14] (1,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,3)--(2,3);
+\draw[elegantdeep,line width=.8pt] (2,3)--(2,4);
+\draw[elegantdeep,line width=.8pt] (1,4)--(2,4);
+\fill[elegantblue!50] (2,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,2)--(3,2);
+\draw[elegantdeep,line width=.8pt] (2,2)--(2,3);
+\fill[elegantblue!50] (2,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (3,3)--(3,4);
+\draw[elegantdeep,line width=.8pt] (2,4)--(3,4);
+\draw[elegantdeep,line width=.8pt] (2,3)--(2,4);
+\fill[elegantblue!50] (3,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (3,2)--(4,2);
+\draw[elegantdeep,line width=.8pt] (4,2)--(4,3);
+\draw[elegantdeep,line width=.8pt] (3,3)--(4,3);
+\fill[white] (3,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.75pt] (3,3) rectangle ++(1,1);
+\draw[black,semithick] (3.18,3.18)--(3.82,3.82) (3.18,3.82)--(3.82,3.18);
+\draw[elegantdeep,thick] (0,0) rectangle (4,4);
+\node[font=\scriptsize,below=4pt] at (2,0) {(b) 右上角缺口};
+\end{scope}
+
+\begin{scope}[shift={(10.2,0)}]
+\fill[elegantblue!16] (1,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(2,1);
+\draw[elegantdeep,line width=.8pt] (2,1)--(2,2);
+\draw[elegantdeep,line width=.8pt] (1,1)--(1,2);
+\fill[elegantblue!16] (1,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,3)--(2,3);
+\draw[elegantdeep,line width=.8pt] (1,2)--(1,3);
+\fill[elegantblue!16] (2,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,2)--(3,2);
+\draw[elegantdeep,line width=.8pt] (3,2)--(3,3);
+\draw[elegantdeep,line width=.8pt] (2,3)--(3,3);
+\fill[elegantgold!32] (0,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (0,0)--(1,0);
+\draw[elegantdeep,line width=.8pt] (0,0)--(0,1);
+\fill[elegantgold!32] (0,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(1,2);
+\draw[elegantdeep,line width=.8pt] (0,2)--(1,2);
+\draw[elegantdeep,line width=.8pt] (0,1)--(0,2);
+\fill[elegantgold!32] (1,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,0)--(2,0);
+\draw[elegantdeep,line width=.8pt] (2,0)--(2,1);
+\draw[elegantdeep,line width=.8pt] (1,1)--(2,1);
+\fill[elegantblue!35] (2,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,1)--(3,1);
+\draw[elegantdeep,line width=.8pt] (2,2)--(3,2);
+\draw[elegantdeep,line width=.8pt] (2,1)--(2,2);
+\fill[elegantblue!35] (3,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (3,0)--(4,0);
+\draw[elegantdeep,line width=.8pt] (4,0)--(4,1);
+\draw[elegantdeep,line width=.8pt] (3,0)--(3,1);
+\fill[elegantblue!35] (3,1) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (4,1)--(4,2);
+\draw[elegantdeep,line width=.8pt] (3,2)--(4,2);
+\fill[black!14] (0,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (0,2)--(1,2);
+\draw[elegantdeep,line width=.8pt] (1,2)--(1,3);
+\draw[elegantdeep,line width=.8pt] (0,2)--(0,3);
+\fill[black!14] (0,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (0,4)--(1,4);
+\draw[elegantdeep,line width=.8pt] (0,3)--(0,4);
+\fill[black!14] (1,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (1,3)--(2,3);
+\draw[elegantdeep,line width=.8pt] (2,3)--(2,4);
+\draw[elegantdeep,line width=.8pt] (1,4)--(2,4);
+\fill[elegantblue!50] (2,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (2,3)--(3,3);
+\draw[elegantdeep,line width=.8pt] (2,4)--(3,4);
+\draw[elegantdeep,line width=.8pt] (2,3)--(2,4);
+\fill[elegantblue!50] (3,2) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (3,2)--(4,2);
+\draw[elegantdeep,line width=.8pt] (4,2)--(4,3);
+\draw[elegantdeep,line width=.8pt] (3,2)--(3,3);
+\fill[elegantblue!50] (3,3) rectangle ++(1,1);
+\draw[elegantdeep,line width=.8pt] (4,3)--(4,4);
+\draw[elegantdeep,line width=.8pt] (3,4)--(4,4);
+\fill[white] (2,0) rectangle ++(1,1);
+\draw[elegantdeep,line width=.75pt] (2,0) rectangle ++(1,1);
+\draw[black,semithick] (2.18,0.18)--(2.82,0.82) (2.18,0.82)--(2.82,0.18);
+\draw[elegantdeep,thick] (0,0) rectangle (4,4);
+\node[font=\scriptsize,below=4pt] at (2,0) {(c) 下边缺口};
+\end{scope}
+\end{tikzpicture}
+\caption{还原原著三种 $4\times4$ 缺一格的铺法示例。每幅各用五块 L 形三连方，黑色交叉记号表示删去的方格。}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.56]
+\draw[step=1,thin,black!50] (0,0) grid (8,8);
+\draw[very thick,elegantdeep] (4,0)--(4,8) (0,4)--(8,4);
+\fill[elegantblue!50] (3,3) rectangle (4,4);
+\fill[elegantblue!50] (4,3) rectangle (5,4);
+\fill[elegantblue!50] (4,4) rectangle (5,5);
+\fill[elegantgold] (1,6) rectangle (2,7);
+\node[font=\scriptsize,anchor=west] at (8.5,6.4) {原始缺口};
+\fill[elegantgold] (8.1,6.2) rectangle ++(.25,.25);
+\node[font=\scriptsize,anchor=west] at (8.5,4) {中心三连方};
+\fill[elegantblue!50] (8.1,3.8) rectangle ++(.25,.25);
+\end{tikzpicture}
+\caption{归纳步骤：将大棋盘分成四个子棋盘，并在中心放置一块 L 形三连方。}
+\end{figure}
+
+\begin{proof}
+对 $n$ 使用数学归纳法。
+
+\textbf{基础情形：} $n=1$ 时，棋盘为 $2\times2$。删去四个方格中的任意一个，余下三个格组成一个 L 形三连方，因此可由一块同形骨牌覆盖。
+
+\textbf{归纳假设：} 设对某个 $k\in\mathbb N$，$2^k\times2^k$ 棋盘删去任意一个方格后都能完美覆盖。
+
+\textbf{归纳步骤：} 取边长为 $2^{k+1}$ 的棋盘，任意删去一个方格。沿两条中线将它分成四块 $2^k\times2^k$ 子棋盘，其中一块包含原始缺口。
+
+对其他三块子棋盘，各选一个紧邻大棋盘中心的方格，把这三个格用\emph{一块} L 形三连方盖住。于是四块子棋盘分别有且仅有一个方格需要排除：一块是原始缺口，其余三块各是被中心三连方占用的格子。
+
+由归纳假设，每块子棋盘剩余部分均可由 L 形三连方完美覆盖。再加上中心那块 L 形三连方，便得到整个大棋盘删去任意一格后的完美覆盖。
+
+\textbf{结论：} 由数学归纳法，命题对所有正整数 $n$ 成立。
+\end{proof}
+
+\paragraph{起点不必总是 $n=1$。}
+到目前为止，归纳证明都从自然数 $1$ 开始。事实上，若命题要求对所有 $n\ge m$ 成立，我们便可以从 $n=m$ 开始。例如在讨论 $p$-级数时，若指数为整数 $n\ge2$，结论是
+\[
+\sum_{i=1}^{\infty}\frac1{i^n}\quad\text{收敛};
+\]
+如果采用归纳证明思路，基础情形就应取 $n=2$。另一方面，组合数学中的公式
+\[
+\sum_{i=0}^{n}\binom ni=2^n
+\]
+适用于所有非负整数 $n$，基础情形应取 $n=0$。\footnote{原稿在这一处把二项式系数求和下标印为 $i=1$，却保留右端 $2^n$。若从 $1$ 开始求和，正确的右端应是 $2^n-1$。中文版采用从 $0$ 开始的正确公式，并记录这一修订。}
+
+\begin{note}[改变起点的归纳法]\label{pr:induction-offset}
+设 $m$ 是整数，$S_m,S_{m+1},\ldots$ 为数学陈述。若 $S_m$ 为真，且对每个 $k\ge m$，$S_k$ 为真蕴涵 $S_{k+1}$ 为真，则 $S_n$ 对一切整数 $n\ge m$ 为真。
+\end{note}
+
+% --- 原分节：ch04-2.tex ---
+\section{强归纳法}
+
+数学归纳法像一排骨牌：证明第 $k+1$ 张倒下，只需要知道第 $k$ 张已经倒下。但事实上，轮到第 $k+1$ 张时，前面\emph{所有}骨牌都已经倒下。因此，我们不妨利用更强的归纳假设：不仅假定 $S_k$ 为真，还同时假定 $S_1,\ldots,S_k$ 全部为真。
+
+\begin{principle}[强归纳法]\label{pr:strong-induction}
+设 $S_1,S_2,S_3,\ldots$ 是数学陈述序列。如果
+\begin{enumerate}
+\item $S_1$ 为真；
+\item 对任何 $k\in\mathbb N$，只要 $S_1,S_2,\ldots,S_k$ 全部为真，就能推出 $S_{k+1}$ 为真，
+\end{enumerate}
+那么所有 $S_n$（$n\in\mathbb N$）都为真。
+\end{principle}
+
+强归纳法与普通归纳法的证明结构很接近，只是归纳假设有所不同：普通归纳法只假定 $S_k$，强归纳法则可以使用此前所有已知情形 $S_1,\ldots,S_k$。
+
+\subsection*{算术基本定理：存在性}
+
+第二章定义过\textbf{素数}与\textbf{合数}。不小于 $2$ 的整数如果只有 $1$ 与自身这两个正因数，就是素数；否则就是合数，可以写成两个均大于 $1$ 而小于自身的整数的积。
+
+\begin{theorem}[算术基本定理：素因数分解的存在性]\label{thm:fta-existence}
+每个整数 $n\ge2$，要么本身是素数，要么可以表示成若干个素数的乘积。
+\end{theorem}
+
+例如 $21=3\cdot7$、$24=2\cdot2\cdot2\cdot3$、$25=5\cdot5$，而 $31$ 本身是素数。\footnote{原书这一处只证明素因数分解的\emph{存在性}。算术基本定理的唯一性部分留给习题 4.23(b)，不能将当前证明误说成完整证明了唯一性。}
+
+\proofidea 采用强归纳法。基础情形 $n=2$ 显然成立。归纳步骤中，若 $k+1$ 是素数，结论立即成立；否则它为合数，可写为 $k+1=st$，其中 $2\le s,t\le k$。由强归纳假设，$s,t$ 各能写成素数乘积，于是 $k+1$ 也能。
+
+\begin{proof}
+用强归纳法。
+
+\textbf{基础情形：} $n=2$ 时，$2$ 是素数，所以命题成立。
+
+\textbf{归纳假设：} 设 $k\ge2$，假定整数 $2,3,\ldots,k$ 均为素数或能表示成素数乘积。
+
+\textbf{归纳步骤：} 考虑 $k+1$。若 $k+1$ 是素数，结论成立。若它是合数，则存在整数 $s,t$ 满足
+\[
+k+1=st,\qquad 1<s<k+1,\qquad1<t<k+1.
+\]
+因此 $s,t\in\{2,3,\ldots,k\}$。根据强归纳假设，$s$ 与 $t$ 各自都能写成素数的乘积。将这两组素数连乘，就得到 $k+1$ 的素因数分解。
+
+\textbf{结论：} 由强归纳法，定理成立。
+\end{proof}
+
+普通归纳法在这里不太方便：只知道 $k$ 有素因数分解，并不能直接告诉我们 $k+1$ 如何分解。但强归纳法允许使用\emph{任何更小的} $s,t$，正好满足需要。
+
+\subsection*{巧克力板问题}
+
+设一块巧克力由 $m\times n$ 个小方格构成，我们希望沿横向或纵向的格线把它完全掰开，每次只能把\emph{一块现存的}长方形巧克力掰成两块，不能把多块叠起来一次掰开。
+
+问题是：需要掰多少次？是否取决于先从哪里掰？例如，$2\times3$ 巧克力有 $6$ 小块，实际试验需要 $5$ 次；无论选择怎样的掰开顺序，总次数似乎一样。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.59]
+% 原书物理PDF第131页先比较 2x3 与 3x6 板。
+\foreach \x in {0,1,2}{
+ \foreach \y in {0,1}{
+  \fill[brown!43] (\x,\y) rectangle ++(1,1);
+  \draw[elegantdeep,line width=.45pt] (\x,\y) rectangle ++(1,1);
+ }}
+\draw[elegantdeep,thick] (0,0) rectangle (3,2);
+\node[font=\scriptsize,below] at (1.5,0) {$2\times3$，共 $6$ 小块};
+\begin{scope}[shift={(5,0)}]
+ \foreach \x in {0,...,5}{
+  \foreach \y in {0,...,2}{
+   \fill[brown!43] (\x,\y) rectangle ++(1,1);
+   \draw[elegantdeep,line width=.45pt] (\x,\y) rectangle ++(1,1);
+  }}
+ \draw[elegantdeep,thick] (0,0) rectangle (6,3);
+ \node[font=\scriptsize,below] at (3,0) {$3\times6$，共 $18$ 小块};
+\end{scope}
+\end{tikzpicture}
+\caption{原书第 127 页的两块巧克力示例：$2\times3$ 与 $3\times6$。}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+% 原著物理PDF第131—132页：2×3巧克力经过五次掰断变为六块。
+% 每组相同颜色的连通单位格是尚未掰开的同一块。
+\begin{tikzpicture}[scale=.62]
+\begin{scope}[shift={(0,0)}]
+\fill[brown!40] (0.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (0.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,1.00) rectangle ++(1,1);
+\fill[brown!40] (1.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (1.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.00,1.00) rectangle ++(1,1);
+\fill[brown!40] (2.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (2.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.00,1.00) rectangle ++(1,1);
+\node[font=\scriptsize,below=6pt] at (1.5,0) {第 0 次：1 块};
+\end{scope}
+\begin{scope}[shift={(4.75,0)}]
+\fill[brown!40] (0.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (0.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,1.00) rectangle ++(1,1);
+\fill[brown!40] (1.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (1.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.00,1.00) rectangle ++(1,1);
+\fill[brown!57] (2.14,-0.10) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.14,-0.10) rectangle ++(1,1);
+\fill[brown!57] (2.14,0.90) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.14,0.90) rectangle ++(1,1);
+\node[font=\scriptsize,below=6pt] at (1.5,0) {第 1 次：2 块};
+\end{scope}
+\begin{scope}[shift={(9.5,0)}]
+\fill[brown!40] (0.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (0.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,1.00) rectangle ++(1,1);
+\fill[brown!40] (1.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (1.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.00,1.00) rectangle ++(1,1);
+\fill[brown!57] (2.14,-0.10) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.14,-0.10) rectangle ++(1,1);
+\fill[orange!35] (2.28,1.12) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.28,1.12) rectangle ++(1,1);
+\node[font=\scriptsize,below=6pt] at (1.5,0) {第 2 次：3 块};
+\end{scope}
+\begin{scope}[shift={(0,-3.65)}]
+\fill[brown!40] (0.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (0.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,1.00) rectangle ++(1,1);
+\fill[brown!57] (1.14,-0.10) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.14,-0.10) rectangle ++(1,1);
+\fill[brown!57] (1.14,0.90) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.14,0.90) rectangle ++(1,1);
+\fill[orange!35] (2.28,0.12) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.28,0.12) rectangle ++(1,1);
+\fill[orange!55] (2.42,0.90) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.42,0.90) rectangle ++(1,1);
+\node[font=\scriptsize,below=6pt] at (1.5,0) {第 3 次：4 块};
+\end{scope}
+\begin{scope}[shift={(4.75,-3.65)}]
+\fill[brown!40] (0.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,0.00) rectangle ++(1,1);
+\fill[brown!40] (0.00,1.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,1.00) rectangle ++(1,1);
+\fill[brown!57] (1.14,-0.10) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.14,-0.10) rectangle ++(1,1);
+\fill[orange!35] (1.28,1.12) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.28,1.12) rectangle ++(1,1);
+\fill[orange!55] (2.42,-0.10) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.42,-0.10) rectangle ++(1,1);
+\fill[brown!25] (2.56,1.12) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.56,1.12) rectangle ++(1,1);
+\node[font=\scriptsize,below=6pt] at (1.5,0) {第 4 次：5 块};
+\end{scope}
+\begin{scope}[shift={(9.5,-3.65)}]
+\fill[brown!40] (0.00,0.00) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.00,0.00) rectangle ++(1,1);
+\fill[brown!57] (0.14,0.90) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (0.14,0.90) rectangle ++(1,1);
+\fill[orange!35] (1.28,0.12) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.28,0.12) rectangle ++(1,1);
+\fill[orange!55] (1.42,0.90) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (1.42,0.90) rectangle ++(1,1);
+\fill[brown!25] (2.56,0.12) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.56,0.12) rectangle ++(1,1);
+\fill[orange!75] (2.70,0.90) rectangle ++(1,1);
+\draw[elegantdeep,line width=.45pt] (2.70,0.90) rectangle ++(1,1);
+\node[font=\scriptsize,below=6pt] at (1.5,0) {第 5 次：6 块};
+\end{scope}
+\end{tikzpicture}
+\caption{原书第 127—128 页六幅过程状态：将 $2\times3$ 巧克力掰成 $6$ 个单块，前后恰为 $5$ 次掰断。}
+\end{figure}
+
+\begin{proposition}\label{prop:chocolate}
+设巧克力板为 $m\times n$ 个单位方格。每次沿格线将一块现有的长方形巧克力掰成两块，则把整块巧克力完全分成 $mn$ 个单位方格所需的掰开次数，\textbf{无论次序如何}，均恰好为 $mn-1$。
+\end{proposition}
+
+\sketch 对巧克力总方格数使用强归纳法。基础情形是只有 $1$ 个方格，已经掰好，不需要任何动作。假设所有方格数不超过 $k$ 的巧克力均满足结论。对有 $k+1$ 个方格的巧克力，随便作第一次掰开，所得两块分别有 $a,b$ 个方格，其中
+\[
+a,b\ge1,\quad a+b=k+1.
+\]
+由于两块都少于 $k+1$ 个方格，均可使用强归纳假设；分别需 $a-1$ 和 $b-1$ 次，加上最初的一次即可。
+
+\begin{proof}
+按总方格数作强归纳。
+
+\textbf{基础情形：} $1\times1$ 的巧克力只有一个方格，所需掰开次数为 $0=1-1$。
+
+\textbf{归纳假设：} 设 $k\ge1$，假设所有总方格数为 $1,2,\ldots,k$ 的长方形巧克力都满足该公式。
+
+\textbf{归纳步骤：} 考虑任意有 $k+1$ 个方格的长方形巧克力。第一次沿格线掰开后产生两块更小的长方形，分别有 $a,b$ 个单位方格，且 $a+b=k+1$。由于 $1\le a,b\le k$，强归纳假设分别适用；彻底掰开两块所需的次数为 $a-1$ 与 $b-1$。连同第一次掰开，总次数为
+\[
+1+(a-1)+(b-1)=a+b-1=(k+1)-1.
+\]
+这个计数不依赖第一次掰开的选择，之后每次掰开的顺序也同样任意。
+
+\textbf{结论：} 由强归纳法，对每一块 $m\times n$ 巧克力都需要恰好 $mn-1$ 次。
+\end{proof}
+
+这个结论还可以用一种更简单的\emph{计数不变量}解释：每掰一次，现有巧克力块数都增加 $1$；开始时块数是 $1$，结束时必须是 $mn$，因此总共需要 $mn-1$ 次。两种证明强调了不同的思想。
+
+\subsection*{多个基础情形}
+
+有时归纳步骤需要之前的两个情形，而不只是最后一个。例如，一个递推关系可能使用 $S_{k-1}$ 和 $S_k$，才能得到 $S_{k+1}$。那么我们就需要先证明\emph{两个}基础情形。这样才能从第一个和第二个推得第三个，再从第二、第三个推得第四个，如此继续。
+
+\begin{proposition}\label{prop:two-five}
+每个不小于 $11$ 的整数 $n$，都可以表示为
+\[
+n=2a+5b,\qquad a,b\in\mathbb N.
+\]
+\end{proposition}
+
+例如 $41=2\cdot3+5\cdot7$。注意在本书里自然数必须为正，所以不能将 $a$ 或 $b$ 取为零。先列出几项：
+\[
+\begin{array}{ll}
+11=2\cdot3+5\cdot1,&12=2\cdot1+5\cdot2,\\
+13=2\cdot4+5\cdot1,&14=2\cdot2+5\cdot2,\\
+15=2\cdot5+5\cdot1,&16=2\cdot3+5\cdot2.
+\end{array}
+\]
+从 $11$ 到 $13$、从 $12$ 到 $14$，只需在第一个系数上增加 $1$。因此证明 $k+1$ 时，使用 $k-1$ 的表示会很方便。
+
+\begin{proof}
+用带有两个基础情形的强归纳法。
+
+\textbf{基础情形：} $n=11$ 时有 $11=2\cdot3+5\cdot1$；$n=12$ 时有 $12=2\cdot1+5\cdot2$。它们的系数都是正整数。
+
+\textbf{归纳假设：} 设 $k\ge12$，假定命题对所有 $11\le n\le k$ 成立。
+
+\textbf{归纳步骤：} 因为 $k-1\ge11$，由归纳假设，存在正整数 $a,b$，使
+\[
+k-1=2a+5b.
+\]
+两边加 $2$，可得
+\[
+k+1=2(a+1)+5b.
+\]
+其中 $a+1,b$ 仍为正整数，所以命题对 $k+1$ 也成立。
+
+\textbf{结论：} 根据强归纳法，每个整数 $n\ge11$ 都有所要求的表示。
+\end{proof}
+
+相比普通归纳法，强归纳法的一个典型用途就是：需要多个先前情形，或者需要某一个\emph{无法事先确定的}更小情形。虽然多数日常的归纳证明仍然只需普通归纳法，强归纳法却在整数分解和递归结构中格外有用。
+
+% --- 原分节：ch04-3.tex ---
+\section{反面例子}
+
+如果归纳证明中有一点点错误，即便整体形式看起来十分规范，也有可能推出荒唐的结论。下面两段是作者故意写出的\textbf{伪证明}，读者需要找出逻辑漏洞。
+
+\begin{fakeprop}\label{fake:same-name}
+地球上每个人的名字都相同。
+\end{fakeprop}
+
+\noindent\textbf{伪证明。}\quad 用数学归纳法“证明”：对每个 $n\in\mathbb N$，任取一组 $n$ 个人，这组人都具有相同的名字。
+
+\textbf{基础情形：} 当 $n=1$ 时，组里只有一个人，所以所有人的名字当然相同。
+
+\textbf{归纳假设：} 设任何一组 $k$ 个人都同名。
+
+\textbf{归纳步骤：} 考虑 $k+1$ 个人。取其中前 $k$ 个人，根据归纳假设，他们都同名；再取最后 $k$ 个人，根据归纳假设，他们也都同名。
+
+\begin{center}
+\begin{tikzpicture}[scale=.7]
+\foreach \x in {0,...,5}{\draw[fill=elegantpale] (\x*.85,.2) circle (.19);}
+\draw[elegantblue,thick,decorate,decoration={brace,amplitude=4pt,mirror}] (0,-.25)--(3.55,-.25) node[midway,below=6pt,font=\scriptsize] {前 $k$ 人};
+\draw[elegantgold,thick,decorate,decoration={brace,amplitude=4pt}] (0.85,.75)--(4.4,.75) node[midway,above=6pt,font=\scriptsize] {后 $k$ 人};
+\end{tikzpicture}
+\end{center}
+
+“这只能意味着”所有 $k+1$ 个人都同名。于是根据归纳法，任意多人都同名。取 $n$ 为地球上的人口数，便“证明”了命题。 \hfill$\square$
+
+这段“证明”必然有问题。要找到错误，请特别关注从 $n=1$ 推导 $n=2$ 的步骤：这时所谓“前 $k$ 人”和“后 $k$ 人”其实\emph{没有共同成员}，无法断言两组人的名字相同。习题 4.10 将请你详细解释这个缺口。
+
+\begin{fakeprop}\label{fake:harmonic}
+调和级数收敛，即
+\[
+1+\frac12+\frac13+\frac14+\cdots<\infty.
+\]
+\end{fakeprop}
+
+事实上，微积分告诉我们\textbf{调和级数发散}。下面继续看一段故意制造错误的归纳论证。
+
+\noindent\textbf{伪证明。}\quad 对每个 $n$，令 $S_n$ 是陈述
+\[
+1+\frac12+\frac13+\cdots+\frac1n<\infty.
+\]
+\textbf{基础情形：} $n=1$ 时 $1<\infty$，成立。
+
+\textbf{归纳假设：} 假定对某个 $k\in\mathbb N$，
+\[
+1+\frac12+\cdots+\frac1k<\infty.
+\]
+\textbf{归纳步骤：} 设左边这个有限和等于有限数 $F$，于是
+\[
+1+\frac12+\cdots+\frac1{k+1}
+=F+\frac1{k+1},
+\]
+仍然是有限数。所以 $S_{k+1}$ 成立。
+
+\textbf{错误的结论：} “由归纳法”，
+\[
+1+\frac12+\frac13+\cdots<\infty.
+\]
+
+这里发生了什么？前面的归纳论证只证明了\emph{每一个有限部分和都是有限数}，而不能推出\emph{这些部分和构成的无穷序列具有一个有限上界}。习题 4.11 将让你解释其中差别。这两个反面例子提醒我们：形式上写了“基础情形、归纳假设、归纳步骤”，并不保证推理有效。
+
+\section{补充例题}
+\subsection*{二的幂之和}
+
+记 $\mathbb N_0=\{0,1,2,\ldots\}$。
+
+\begin{lemma}\label{lem:geometric-two}
+对每个 $n\in\mathbb N_0$，
+\[
+1+2+4+8+\cdots+2^n=2^{n+1}-1.
+\]
+\end{lemma}
+
+\scratch 先检验几项：
+\[
+1=2^1-1,\qquad1+2=2^2-1,\qquad
+1+2+4=2^3-1,\qquad1+2+4+8=2^4-1.
+\]
+对一般 $n$，归纳步骤只需从前 $k+1$ 项之和再加上 $2^{k+1}$，整理为 $2^{k+2}-1$。
+
+\begin{proof}
+对 $n$ 归纳。$n=0$ 时，左边为 $1$，右边为 $2^{0+1}-1=1$。
+
+假设对某个 $k\ge0$，有
+\[
+1+2+\cdots+2^k=2^{k+1}-1.
+\]
+那么
+\[
+\begin{aligned}
+1+2+\cdots+2^k+2^{k+1}
+ &=2^{k+1}-1+2^{k+1}\\
+ &=2^{k+2}-1.
+\end{aligned}
+\]
+这正是 $n=k+1$ 的等式。由归纳法得证。
+\end{proof}
+
+\subsection*{二进制表示的唯一性}
+
+二的非负整数次幂依次为
+\[
+2^0=1,\quad2^1=2,\quad2^2=4,\quad2^3=8,\quad2^4=16,\ldots.
+\]
+如果只允许每个二的幂使用一次，就能把自然数写成二进制表示。例如
+\[
+11=1\cdot8+0\cdot4+1\cdot2+1\cdot1,
+\]
+所以 $11$ 的二进制表示为 $1011$。\footnote{原稿此处把左端误印为 $12$，但右端和二进制数字都对应 $11$，中文版修正为 $11$。}
+
+前几个整数的二进制表示为
+\[
+\begin{array}{c|cccccccccc}
+\text{十进制}&0&1&2&3&4&5&6&7&8&9\\\hline
+\text{二进制}&0&1&10&11&100&101&110&111&1000&1001
+\end{array}
+\]
+每个自然数是否都能如此表示？这种表示会不会有不止一种？我们使用强归纳法解决这两个问题。
+
+\begin{theorem}[二进制表示唯一性]\label{thm:binary-unique}
+任意 $n\in\mathbb N$ 均可\textbf{唯一地}表示成若干个互不相同的二的非负整数次幂之和。
+\end{theorem}
+
+如果将 $0$ 的二进制表示规定为单独的数字 $0$，那么结论也适用于整个 $\mathbb N_0$。
+
+\begin{proof}
+使用强归纳法。
+
+\textbf{基础情形：} $n=1$ 时，$1=2^0$，且其他二的幂均大于 $1$，故表示唯一。
+
+\textbf{归纳假设：} 假定 $1,2,\ldots,k$ 都有且仅有一种以互异二的幂为加数的表示。
+
+\textbf{归纳步骤：} 考虑 $k+1$，取不超过 $k+1$ 的最大二的幂，记为 $2^m$。分两种情形。
+
+若 $k+1=2^m$，则它本身就是表示。又由引理~\ref{lem:geometric-two}，所有更小的二的幂即使全部相加，和也只有
+\[
+1+2+\cdots+2^{m-1}=2^m-1<2^m,
+\]
+所以无法不使用 $2^m$ 而得到同一个数。表示唯一。
+
+若 $2^m<k+1$，则
+\[
+r=k+1-2^m>0.
+\]
+因为 $2^{m+1}$ 是下一个更大的二的幂，由最大性有 $k+1<2^{m+1}$，故
+\[
+0<r<2^m.
+\]
+于是 $r\le k$，归纳假设保证 $r$ 有唯一的互异二的幂之和表示。由于 $r<2^m$，这个表示的加数都小于 $2^m$，因此在其前加上 $2^m$，便得到 $k+1$ 的一个表示。
+
+再证唯一性：任何表示都必须包含 $2^m$，因为所有更小的二的幂之和小于 $2^m\le k+1$，无法凑成 $k+1$。去掉这个必需项，剩下的是 $r$ 的表示；由归纳假设，$r$ 的表示唯一，故 $k+1$ 的表示也唯一。
+
+\textbf{结论：} 根据强归纳法，每个自然数都有唯一的二进制表示。
+\end{proof}
+
+注意第二种情形中 $2^m<k+1$ 的不等式不可擅自写成 $2^m<k$；如果 $k+1=2^m+1$，后一式未必成立。这是原稿中另一处需谨慎核对的排印差异。
+
+% --- 原分节：ch04-4.tex ---
+\subsection*{二项式定理}
+
+接下来再次证明第二章的费马小定理。为此，我们需要一条重要结果：\textbf{二项式定理}。
+
+\begin{theorem}[二项式定理]\label{thm:binomial}
+若 $x,y\in\mathbb R$ 且 $n\in\mathbb N_0$，则
+\[
+(x+y)^n=\sum_{m=0}^{n}\binom nm x^m y^{n-m},
+\]
+其中
+\[
+\binom nm=\frac{n!}{m!(n-m)!}\qquad(0\le m\le n),
+\]
+并规定 $0!=1$。
+\end{theorem}
+
+数 $\binom nm$ 称为\textbf{二项式系数}，读作“从 $n$ 个中选 $m$ 个”。它等于从一个 $n$ 元集合中选取 $m$ 个元素的方法数，因此总是整数。例如
+\[
+\binom42=6,
+\]
+因为从 $\{1,2,3,4\}$ 选取两个元素有六种方法：
+\[
+\{1,2\},\{1,3\},\{1,4\},\{2,3\},\{2,4\},\{3,4\}.
+\]
+
+二项式系数满足\textbf{帕斯卡恒等式}
+\[
+\binom nr=\binom{n-1}{r-1}+\binom{n-1}r
+\quad(1\le r\le n-1),
+\]
+而 $\binom n0=\binom nn=1$。将各行二项式系数排在一起，就是著名的\textbf{帕斯卡三角形}：
+\begin{figure}[htbp]\centering
+% 英文PDF物理第142页两列帕斯卡三角：左边组合数记法，右边数值。
+\begin{tikzpicture}[scale=.81]
+\node[font=\small] at (2.80,4.18) {组合数};
+\node[font=\small] at (9.55,4.18) {各行的数值};
+\node[font=\scriptsize] at (2.800,3.490) {$\binom{0}{0}$};
+\node[font=\small] at (9.550,3.490) {$1$};
+\node[font=\scriptsize] at (2.270,2.790) {$\binom{1}{0}$};
+\node[font=\small] at (9.020,2.790) {$1$};
+\node[font=\scriptsize] at (3.330,2.790) {$\binom{1}{1}$};
+\node[font=\small] at (10.080,2.790) {$1$};
+\node[font=\scriptsize] at (1.740,2.090) {$\binom{2}{0}$};
+\node[font=\small] at (8.490,2.090) {$1$};
+\node[font=\scriptsize] at (2.800,2.090) {$\binom{2}{1}$};
+\node[font=\small] at (9.550,2.090) {$2$};
+\node[font=\scriptsize] at (3.860,2.090) {$\binom{2}{2}$};
+\node[font=\small] at (10.610,2.090) {$1$};
+\node[font=\scriptsize] at (1.210,1.390) {$\binom{3}{0}$};
+\node[font=\small] at (7.960,1.390) {$1$};
+\node[font=\scriptsize] at (2.270,1.390) {$\binom{3}{1}$};
+\node[font=\small] at (9.020,1.390) {$3$};
+\node[font=\scriptsize] at (3.330,1.390) {$\binom{3}{2}$};
+\node[font=\small] at (10.080,1.390) {$3$};
+\node[font=\scriptsize] at (4.390,1.390) {$\binom{3}{3}$};
+\node[font=\small] at (11.140,1.390) {$1$};
+\node[font=\scriptsize] at (0.680,0.690) {$\binom{4}{0}$};
+\node[font=\small] at (7.430,0.690) {$1$};
+\node[font=\scriptsize] at (1.740,0.690) {$\binom{4}{1}$};
+\node[font=\small] at (8.490,0.690) {$4$};
+\node[font=\scriptsize] at (2.800,0.690) {$\binom{4}{2}$};
+\node[font=\small] at (9.550,0.690) {$6$};
+\node[font=\scriptsize] at (3.860,0.690) {$\binom{4}{3}$};
+\node[font=\small] at (10.610,0.690) {$4$};
+\node[font=\scriptsize] at (4.920,0.690) {$\binom{4}{4}$};
+\node[font=\small] at (11.670,0.690) {$1$};
+\node[font=\scriptsize] at (0.150,-0.010) {$\binom{5}{0}$};
+\node[font=\small] at (6.900,-0.010) {$1$};
+\node[font=\scriptsize] at (1.210,-0.010) {$\binom{5}{1}$};
+\node[font=\small] at (7.960,-0.010) {$5$};
+\node[font=\scriptsize] at (2.270,-0.010) {$\binom{5}{2}$};
+\node[font=\small] at (9.020,-0.010) {$10$};
+\node[font=\scriptsize] at (3.330,-0.010) {$\binom{5}{3}$};
+\node[font=\small] at (10.080,-0.010) {$10$};
+\node[font=\scriptsize] at (4.390,-0.010) {$\binom{5}{4}$};
+\node[font=\small] at (11.140,-0.010) {$5$};
+\node[font=\scriptsize] at (5.450,-0.010) {$\binom{5}{5}$};
+\node[font=\small] at (12.200,-0.010) {$1$};
+\draw[elegantblue,thick,->] (5.88,1.85)--(6.73,1.85);
+\end{tikzpicture}
+\caption{按原著第 138 页两列帕斯卡三角形的对照关系：左边是 $\binom nk$，右边是相应数值，每个内部数是上方两数之和。}
+\end{figure}
+每个内部数字都是它上方两个数字之和。
+
+\proofidea 二项式定理也可以用数学归纳法证明。$n=0$ 时，两边都是 $1$。假设 $n=k$ 时成立，则
+\[
+\begin{aligned}
+(x+y)^{k+1}
+ &=(x+y)\sum_{m=0}^k\binom km x^m y^{k-m}\\
+ &=\sum_{m=0}^k\binom km x^{m+1}y^{k-m}
+  +\sum_{m=0}^k\binom km x^m y^{k+1-m}.
+\end{aligned}
+\]
+将同类项合并，并利用帕斯卡恒等式，就得到
+\[
+(x+y)^{k+1}
+ =\sum_{m=0}^{k+1}\binom{k+1}m x^m y^{k+1-m}.
+\]
+这完成了归纳步骤，也给出二项式定理的证明提要。
+
+例如，取 $n=5$，便可直接由帕斯卡三角形读出
+\[
+(x+y)^5=x^5+5x^4y+10x^3y^2+10x^2y^3+5xy^4+y^5.
+\]
+再取特殊的 $x,y$，还能得到许多组合恒等式：
+\[
+\begin{aligned}
+2^n&=\sum_{m=0}^n\binom nm &&(x=y=1),\\
+3^n&=\sum_{m=0}^n\binom nm 2^m &&(x=2,\ y=1),\\
+0&=\sum_{m=0}^n(-1)^m\binom nm &&(x=-1,\ y=1,\ n\ge1).
+\end{aligned}
+\]
+
+\subsection*{费马小定理的第二种证明}
+
+第二章已经证明：若 $p$ 是素数、$p\nmid a$，则
+\[
+a^{p-1}\equiv1\pmod p.
+\]
+将等式两边乘以 $a$，有
+\[
+a^p\equiv a\pmod p.
+\]
+实际上，\emph{后一同余式对每一个整数 $a$ 均成立}，包括 $p\mid a$ 的情形。我们现在先对正整数 $a$ 用归纳法证明这一更强的版本。
+
+\begin{proof}[费马同余式的归纳证明]
+固定一个素数 $p$，对 $a\in\mathbb N$ 进行归纳。
+
+\textbf{基础情形：} $a=1$ 时，$1^p=1\equiv1\pmod p$。
+
+\textbf{归纳假设：} 对某个 $k\in\mathbb N$，假设
+\[
+k^p\equiv k\pmod p.
+\]
+
+\textbf{归纳步骤：} 由二项式定理，
+\[
+(k+1)^p=k^p+\binom p1k^{p-1}+\binom p2k^{p-2}
++\cdots+\binom p{p-1}k+1.
+\]
+对 $1\le j\le p-1$，整数 $\binom pj$ 都能被 $p$ 整除。确切地说，
+\[
+j!(p-j)!\binom pj=p!,
+\]
+右端被 $p$ 整除，而 $p$ 不整除 $j!(p-j)!$（它的所有因子均小于素数 $p$）。由欧几里得引理，$p\mid\binom pj$。故
+\[
+(k+1)^p\equiv k^p+1\equiv k+1\pmod p,
+\]
+最后一步用到了归纳假设。
+
+\textbf{结论：} 由数学归纳法，对每个正整数 $a$，
+\[
+a^p\equiv a\pmod p.
+\]
+\end{proof}
+
+零也显然满足这条同余式。若 $a$ 是负整数，可以对正整数 $-a$ 使用已证结果：当 $p$ 为奇素数时，$(-a)^p=-a^p$；当 $p=2$ 时，$a^2=(-a)^2$ 且 $a\equiv-a\pmod2$。因此结论对所有整数也成立。
+
+注意这里的证明比“仅对 $p\nmid a$”的费马小定理还要强。若 $p\nmid a$，再用第二章的模同余消去律约去 $a$，就会恢复原来形式的费马小定理。原著在本节回顾定理时混用了这两种等价条件下的陈述，因此必须明确区分这两种表述的适用条件。
+
+\subsection*{曼特尔定理}
+
+最后用归纳法证明一个重要的图论结果。\textbf{三角形}是三个顶点之间的三条边都存在的简单图子图。我们关心的是：一张图若有 $2n$ 个顶点，至少有多少条边才能保证它含有三角形？
+
+原书还专门对照了四个顶点的两幅图：四条边时不一定有三角形，但只需再添一条合适的边，便能构成三角形。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.85]
+ \foreach \x/\extra in {0/0,4.4/1}{
+  \begin{scope}[xshift=\x cm]
+   \draw[elegantdeep,thick] (0,0)--(2,0)--(2,2)--(0,2)--cycle;
+   \ifnum\extra=1
+    \draw[elegantblue,thick] (0,0)--(2,2);
+   \fi
+   \foreach \px/\py in {0/0,2/0,2/2,0/2}{
+    \fill[elegantdeep] (\px,\py) circle (2.5pt);}
+  \end{scope}
+ }
+ \node[font=\scriptsize] at (1,-.4) {四顶点、四边：无三角形};
+ \node[font=\scriptsize] at (5.4,-.4) {四顶点、五边：含三角形};
+\end{tikzpicture}
+\caption{原著第141—142页的两幅四顶点实例：四边方环不含三角形，添加对角线后出现两组三角形。}
+\end{figure}
+
+观察具有 $2n$ 个顶点的\textbf{完全二部图} $K_{n,n}$：把顶点分为左右两组，各有 $n$ 个，左右组之间任意两点均连边，同一组内部则没有边。该图有 $n^2$ 条边，却完全没有三角形。因此，单凭 $n^2$ 条边不能保证存在三角形。下面证明只要再多一条就足够。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.65]
+\foreach \i in {0,...,3}{
+ \coordinate (L\i) at (0,1.15*\i);
+ \coordinate (R\i) at (5,1.15*\i);
+}
+\foreach \i in {0,...,3}{\foreach \j in {0,...,3}{
+ \draw[elegantblue!55,thin] (L\i)--(R\j);
+}}
+\foreach \i in {0,...,3}{\fill[elegantdeep] (L\i) circle (2.8pt) (R\i) circle (2.8pt);}
+\end{tikzpicture}
+\caption{完全二部图 $K_{4,4}$：共有 $8$ 个顶点、$16$ 条边，却没有三角形。}
+\end{figure}
+
+\begin{theorem}[曼特尔定理]\label{thm:mantel}
+若一个简单无向图 $G$ 有 $2n$ 个顶点以及 $n^2+1$ 条边（$n\in\mathbb N$），则 $G$ 必含三角形。
+\end{theorem}
+
+\begin{proof}
+对 $n$ 使用数学归纳法。
+
+\textbf{基础情形：} $n=1$ 时，该图应有 $2$ 个顶点和 $2$ 条边；然而在简单图中，两个顶点之间最多有一条边，所以满足前提的图不存在，命题在此处空真。\footnote{若不希望采用空真基础情形，也可以从 $n=2$ 开始，此时有 $4$ 个顶点、$5$ 条边。$K_4$ 共 $6$ 条边，无论删去其中哪一条，余下均有三角形。}
+
+\textbf{归纳假设：} 设对某个 $k\in\mathbb N$，任何有 $2k$ 个顶点和 $k^2+1$ 条边的简单无向图都含三角形。
+
+\textbf{归纳步骤：} 取任意具有 $2k+2$ 个顶点和 $(k+1)^2+1$ 条边的图 $G$。任选一条边及其端点 $u,v$。删去 $u,v$ 后剩余 $2k$ 个顶点，它们诱导出子图 $H$。
+
+若 $H$ 至少有 $k^2+1$ 条边，则从 $H$ 中保留恰好 $k^2+1$ 条边形成一个具有相同顶点集的子图。由归纳假设，这个子图有三角形，因此 $G$ 也有三角形。
+
+否则，$H$ 至多有 $k^2$ 条边。因 $G$ 有 $(k+1)^2+1$ 条边，所以不完全处于 $H$ 内部的边至少有
+\[
+(k+1)^2+1-k^2=2k+2
+\]
+条。其中一条是 $uv$，其余至少 $2k+1$ 条边都有一个端点为 $u$ 或 $v$，另一个端点在 $H$ 内。
+
+$H$ 只有 $2k$ 个顶点，而这些至少 $2k+1$ 条边分别落在 $2k$ 个可能的另一端点上。由抽屉原理，某个顶点 $w\in H$ 同时与 $u$ 和 $v$ 相连。加上已有的边 $uv$，三个顶点 $u,v,w$ 便构成三角形。
+
+\textbf{结论：} 归纳步骤成立，由数学归纳法，定理对所有 $n\in\mathbb N$ 成立。
+\end{proof}
+
+这说明\textbf{曼特尔定理的界限是最佳的}：有 $2n$ 个顶点而不含三角形的图，最多能有 $n^2$ 条边；完全二部图 $K_{n,n}$ 恰好达到这个界限。
+
+% --- 原分节：ch04-tips.tex ---
+\section*{第四章：学习建议}
+\addcontentsline{toc}{section}{第四章：学习建议}
+
+\begin{itemize}
+\item \textbf{归纳法的正式写法会随着学习深入而精简。} 在入门课程中，明确标出“基础情形”“归纳假设”“归纳步骤”“结论”很有帮助；但在数学研究论文中，作者通常不会逐一写出这些标题。当基础情形显然甚至空真时，也可能直接略去。原作者提到一位组合数学研究者，他甚至刻意把自己的归纳证明设计得使基础情形\emph{空真}，对此作者既惊讶又佩服。
+
+\item \textbf{需要多少个先前情形，就应准备相应数量的基础情形。} 若递推只利用前一项，通常一个基础情形就够；若需要前两项，例如斐波那契数列满足
+\[
+F_n=F_{n-1}+F_{n-2},
+\]
+那么就要核对两个基础情形。若使用此前三项、四项，道理相同。
+
+\item \textbf{归纳法可以推广。}
+  \begin{enumerate}
+  \item 若要证明某性质对所有整数成立，可以先从 $0$ 向上归纳证明非负整数情形，再从 $0$ 向下归纳证明非正整数情形。
+  \item 还有\textbf{超限归纳法}，其应用包括策梅洛在 1904 年证明每个集合都可以良序化。严格理解此话题需要更多集合论知识。
+  \item 归纳法也可用于有限范围。例如仅需证明 $S_1,\ldots,S_{100}$，可验证 $S_1$，再对 $1\le k<100$ 证明 $S_k\Rightarrow S_{k+1}$。
+  \item \textbf{反向归纳法}可以先证明 $S_1,S_2,S_4,S_8,S_{16},\ldots$，再证明任意 $k\ge2$ 都有 $S_k\Rightarrow S_{k-1}$。任给 $n$，选取大于 $n$ 的二的幂 $2^m$，从 $S_{2^m}$ 一步步倒推到 $S_n$。
+  \item 对于有两个下标的陈述 $S_{m,n}$，有时可分别对 $m$ 与 $n$ 使用归纳法。这就是\textbf{双重归纳法}。若从 $S_{1,1}$ 出发能分别推进两个坐标，那么两个方向的归纳合起来就能得到全部情形。
+  \end{enumerate}
+
+\item \textbf{有时证明更强的命题反而更容易。}
+假设要对所有 $n\in\mathbb N$ 证明
+\[
+\sum_{\ell=1}^{n}\frac1{\ell^2}\le2.
+\]
+直接归纳时，若仅假定前 $k$ 项之和不超过 $2$，只能得到
+\[
+\sum_{\ell=1}^{k+1}\frac1{\ell^2}
+\le2+\frac1{(k+1)^2},
+\]
+无法推出目标中的 $2$。问题在于归纳假设太弱。
+
+我们不妨尝试证明更强的陈述：
+\[
+\sum_{\ell=1}^{n}\frac1{\ell^2}\le2-\frac1n.
+\]
+$n=1$ 时，两边都是 $1$。假设 $n=k$ 成立，便有
+\[
+\begin{aligned}
+\sum_{\ell=1}^{k+1}\frac1{\ell^2}
+&\le2-\frac1k+\frac1{(k+1)^2}\\
+&=2-\frac{k^2+k+1}{k(k+1)^2}\\
+&\le2-\frac{k^2+k}{k(k+1)^2}
+=2-\frac1{k+1}.
+\end{aligned}
+\]
+所以强命题通过归纳法成立，原本较弱的不等式自然也随之成立。这看似自相矛盾：证明“更难”的结果却成功了。原因是\emph{更强的结论提供了更强的归纳假设}，正是归纳步骤所需要的额外信息。
+
+此外，这个上界也说明无穷级数 $\sum_{\ell=1}^{\infty}1/\ell^2$ 不超过 $2$。欧拉在二十四岁左右得到了它的精确数值：
+\[
+\sum_{\ell=1}^{\infty}\frac1{\ell^2}=\frac{\pi^2}{6}.
+\]
+\end{itemize}
+
+本章结束时，建议再回顾普通归纳法与强归纳法的关系：从某个起点出发，先验证足够的基础情形，再将每一步论证写成\emph{有效的蕴涵}，才能真正证明所有需要的结论。
+
+% --- 原分节：ch04-exercises.tex ---
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{qexercise}
+用归纳法或强归纳法证明：前 $n$ 个正奇数之和等于 $n^2$。
+\end{qexercise}
+
+\begin{qexercise}
+用三种方法证明：若 $n\in\mathbb N$，则 $n^2-n$ 是偶数。
+\begin{enumerate}[label=(\alph*)]
+\item 将 $n$ 分成奇数和偶数两类分别证明；
+\item 利用命题~\ref{prop:triangular}，将 $n^2-n$ 与 $1+2+\cdots+(n-1)$ 联系起来；
+\item 用数学归纳法证明。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+对每个 $n\in\mathbb N$，用归纳法或强归纳法证明：
+\begin{enumerate}[label=(\alph*)]
+\item $3\mid(4^n-1)$；
+\item $6\mid(n^3-n)$；
+\item $9\mid(3^{4n}+9)$；
+\item $5\mid(n^5-n)$；
+\item $6\mid(5^{2n}-1)$；
+\item $5\mid(6^n-1)$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+对每个 $n\in\mathbb N$，证明以下等式：
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle 1^2+2^2+\cdots+n^2=\frac{n(n+1)(2n+1)}6$；
+\item $\displaystyle 1^3+2^3+\cdots+n^3=\frac{n^2(n+1)^2}{4}$；
+\item $\displaystyle 1\cdot2+2\cdot3+\cdots+n(n+1)=\frac{n(n+1)(n+2)}3$；
+\item $\displaystyle 1\cdot3+2\cdot4+\cdots+n(n+2)=\frac{n(n+1)(2n+7)}6$；
+\item $\displaystyle 1^3+2^3+\cdots+n^3=(1+2+\cdots+n)^2$；
+\item $\displaystyle 1\cdot1!+2\cdot2!+\cdots+n\cdot n!=(n+1)!-1$；
+\item $\displaystyle 2^0+2^1+\cdots+2^n=2^{n+1}-1$；
+\item $\displaystyle 3^1+3^2+\cdots+3^n=\frac{3^{n+1}-3}{2}$；
+\item $\displaystyle 4^0+4^1+\cdots+4^n=\frac{4^{n+1}-1}{3}$；
+\item $\displaystyle \frac1{2!}+\frac2{3!}+\cdots+\frac n{(n+1)!}=1-\frac1{(n+1)!}$；
+\item $\displaystyle \frac1{1\cdot2}+\frac1{2\cdot3}+\cdots+\frac1{n(n+1)}=\frac n{n+1}$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+用归纳法证明以下不等式对每个 $n\in\mathbb N$ 成立：
+\begin{enumerate}[label=(\alph*)]
+\item $n+2<4n^2$；
+\item $\displaystyle\frac1{\sqrt1}+\frac1{\sqrt2}+\cdots+\frac1{\sqrt n}\le2\sqrt n-1$；
+\item $\displaystyle\frac11+\frac12+\frac13+\cdots+\frac1{2^n-1}+\frac1{2^n}\ge1+\frac n2$；
+\item $2^n\le2^{n+1}-2^{n-1}-1$；
+\item $3^n\ge1+2^n$；
+\item $4^{n+4}\ge(n+4)^4$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+先猜测哪些 $n\in\mathbb N$ 满足 $n!>2^n$，再用普通归纳法或强归纳法证明你的猜测。
+\end{qexercise}
+
+\begin{qexercise}
+证明：对每个 $n\in\{0,1,2,3,\ldots\}$，$n^2<3^n$。
+\end{qexercise}
+
+\begin{qexercise}
+对 $n\ge0$ 定义\textbf{费马数}
+\[
+\widetilde F_n=2^{2^n}+1.
+\]
+例如 $\widetilde F_3=2^{2^3}+1=257$。最初五个费马数分别为
+\[
+\widetilde F_0=3,\quad\widetilde F_1=5,\quad
+\widetilde F_2=17,\quad\widetilde F_3=257,\quad
+\widetilde F_4=65537.
+\]
+它们都是素数，因此费马曾猜想全部费马数都是素数；但欧拉发现 $\widetilde F_5$ 不是素数。
+
+\textbf{原书要求证明}：对任意 $n\in\mathbb N$，
+\[
+\widetilde F_1\widetilde F_2\cdots\widetilde F_n
+=\widetilde F_{n+1}-2.
+\]
+\textbf{注意：} 此式按原著保留，\emph{实际上不成立}。取 $n=1$，左端是 $5$，右端是 $17-2=15$。正确的经典恒等式为
+\[
+\widetilde F_0\widetilde F_1\cdots\widetilde F_n
+=\widetilde F_{n+1}-2;
+\]
+二者的差异是乘积应从下标 $0$ 而不是 $1$ 开始。上式已按数学运算核正。
+\end{qexercise}
+
+\begin{qexercise}
+如果朋友 Lexi 请你解释\textbf{演绎推理}与\textbf{归纳推理}之间的区别，你会如何解释？可先查阅相关定义，再用自己的语言写出答案。注意本章的“数学归纳法”是一种严格的演绎证明方法，不应与从少量例子作经验概括的归纳推理混淆。
+\end{qexercise}
+
+\begin{qexercise}
+解释伪命题~\ref{fake:same-name} 中“所有人名字相同”的伪证明错在何处。
+\end{qexercise}
+
+\begin{qexercise}
+解释伪命题~\ref{fake:harmonic} 中“调和级数收敛”的伪证明错在何处。
+\end{qexercise}
+
+\begin{qexercise}
+用归纳法或强归纳法证明：对所有 $n\ge11$ 的自然数，存在正整数 $a,b$ 使 $n=2a+5b$。例如 $41=2\cdot3+5\cdot7$。
+\end{qexercise}
+
+\begin{qexercise}
+求和
+\[
+2+4+6+\cdots+2n
+\]
+的公式，并用两种方法证明：一是利用命题~\ref{prop:triangular}，二是使用数学归纳法。
+\end{qexercise}
+
+\begin{qexercise}
+求和
+\[
+m+(m+1)+(m+2)+\cdots+n
+\]
+的公式（在 $m,n$ 为自然数且 $m\le n$ 时），并用两种方法证明：先利用命题~\ref{prop:triangular}，再使用数学归纳法。\footnote{原书仅明确写了 $n\in\mathbb N$，未说明 $m$ 的取值范围。为避免有限求和含义不明，这里明确指出通常所需条件 $m\in\mathbb N,m\le n$。}
+\end{qexercise}
+
+\begin{qexercise}
+设 $n\in\mathbb N$，$a_1,\ldots,a_n$ 是均不小于 $2$ 的正整数，$p$ 是素数。使用欧几里得引理~\ref{lem:euclid} 和归纳法证明：若
+\[
+p\mid(a_1a_2\cdots a_n),
+\]
+则至少有一个 $i$ 满足 $p\mid a_i$。
+\end{qexercise}
+
+\begin{qexercise}
+用归纳法证明：若有限集合 $A$ 有 $n$ 个元素，则 $|\mathcal P(A)|=2^n$。
+\end{qexercise}
+
+\begin{qexercise}
+设 $x\in\mathbb R$，且 $x>-1$。证明对于所有 $n\in\mathbb N$，
+\[
+1+nx\le(1+x)^n.
+\]
+这称为\textbf{伯努利不等式}。
+\end{qexercise}
+
+\begin{qexercise}
+设 $x\in\mathbb R$ 且 $x>-1$。原书再次要求证明与习题 4.17\textbf{完全相同}的不等式
+\[
+1+nx\le(1+x)^n\qquad(n\in\mathbb N).
+\]
+译稿保留重复题号，不擅自虚构另一题。
+\end{qexercise}
+
+\begin{qexercise}
+证明：对每个 $n\in\mathbb N$，都存在 $n$ 个两两不同的自然数 $a_1,\ldots,a_n$，使
+\[
+a_1^2+a_2^2+\cdots+a_n^2
+\]
+是一个完全平方数。
+\end{qexercise}
+
+\begin{qexercise}
+自然数 $13$ 的二进制表示为 $1101$，因为
+\[
+13=1\cdot2^3+1\cdot2^2+0\cdot2^1+1\cdot2^0.
+\]
+一般地，一个自然数 $n$ 的二进制表示由 $a_ka_{k-1}\cdots a_1a_0$ 组成，其中 $a_i\in\{0,1\}$ 且
+\[
+n=a_k2^k+a_{k-1}2^{k-1}+\cdots+a_12+a_0.
+\]
+证明每个自然数都有二进制表示。
+\end{qexercise}
+
+\begin{qexercise}
+设 $A_1,A_2,\ldots,A_n$ 是同一个全集 $U$ 的子集。可使用并、交运算的结合律，证明对每个 $n\in\mathbb N$，
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\biggl(\bigcap_{i=1}^n A_i\biggr)^c=\bigcup_{i=1}^n A_i^c$；
+\item $\displaystyle\biggl(\bigcup_{i=1}^n A_i\biggr)^c=\bigcap_{i=1}^n A_i^c$。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+指出以下“伪证明”的错误：据称 $2n=0$ 对每个 $n\in\{0,1,2,3,\ldots\}$ 成立。
+
+\textbf{伪证明。} 当 $n=0$ 时，$2n=0$，基础情形成立。使用强归纳法，假定 $2m=0$ 对所有 $m=0,1,\ldots,k$ 都成立，试证 $2(k+1)=0$。
+
+将 $k+1$ 写成 $a+b$，其中 $a,b$ 均从 $\{0,1,\ldots,k\}$ 中取。例如可以取 $a=k,b=1$，或选用其他“较小的” $a,b$。由归纳假设，$2a=0,2b=0$，从而
+\[
+2(k+1)=2(a+b)=2a+2b=0.
+\]
+因此“归纳证明”完成。请解释为什么这一论证不能成立。
+\end{qexercise}
+
+\begin{qexercise}
+\begin{enumerate}[label=(\alph*)]
+\item 设 $n\in\mathbb N$，$p$ 是素数，$a_i\in\mathbb Z$。证明：若 $p\mid a_1a_2\cdots a_n$，则某个 $j\in\{1,\ldots,n\}$ 满足 $p\mid a_j$。
+\item 第 4.8 号定理已证明素数分解的存在性。现在证明\textbf{唯一性}：若 $n\ge2$，而且
+\[
+n=p_1p_2\cdots p_k=q_1q_2\cdots q_\ell,
+\]
+其中所有 $p_i,q_j$ 均为素数，则 $k=\ell$，并且两个序列中的素数在忽略排列顺序后完全一致。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+用强归纳法研究以下递归数列。
+\begin{enumerate}[label=(\alph*)]
+\item 定义 $a_1=1,a_2=3$，并对 $n\ge3$ 令
+\[
+a_n=2a_{n-1}-a_{n-2}.
+\]
+证明 $a_n=2n-1$。
+\item 定义 $a_1=1,a_2=4$，并对 $n\ge3$ 令
+\[
+a_n=2a_{n-1}-a_{n-2}+2.
+\]
+先通过计算探索 $a_n$ 的通项，再证明猜想。
+\item 定义 $a_1=1,a_2=2$，并对 $n\ge3$ 令
+\[
+a_n=a_{n-1}+2a_{n-2}.
+\]
+同样先猜想通项，再证明。
+\end{enumerate}
+\end{qexercise}
+
+\begin{qexercise}
+证明\textbf{阿基米德原理}的一种形式：对任意自然数 $a,b$，存在自然数 $m$，使 $mb>a$。
+\end{qexercise}
+
+\begin{qexercise}
+设 $n\in\mathbb N$。把一个等边三角形分割成 $4^n$ 个全等等边小三角形，并删去最顶端的一个小三角形。证明剩余 $4^n-1$ 个小三角形能够用恰好由三个同样大小的小三角形组成的下图骨牌完美覆盖；骨牌可以旋转、翻面。
+
+\begin{center}
+\begin{tikzpicture}[scale=.73,line join=round]
+% 完整按原版 PDF 第 156 页恢复 n=1、n=2 两幅小三角网格。
+\newcommand{\smalltriangulargrid}[1]{%
+  \pgfmathtruncatemacro{\lastrow}{#1-1}
+  \foreach \j in {0,...,\lastrow}{%
+    \pgfmathtruncatemacro{\lastcol}{#1-\j-1}
+    \foreach \i in {0,...,\lastcol}{%
+      \draw[black!65,thin]
+        ({\i+\j/2},{\j*0.8660254})--
+        ({\i+1+\j/2},{\j*0.8660254})--
+        ({\i+.5+\j/2},{(\j+1)*0.8660254})--cycle;
+    }%
+  }%
+  % 仅上方单位小三角形被移去，原著以灰色标记。
+  \fill[black!23]
+    ({(#1-1)/2},{(#1-1)*0.8660254})--
+    ({(#1+1)/2},{(#1-1)*0.8660254})--
+    ({#1/2},{#1*0.8660254})--cycle;
+  \draw[elegantdeep,semithick] (0,0)--(#1,0)--
+    ({#1/2},{#1*0.8660254})--cycle;
+}
+\begin{scope}[shift={(0,0)}]
+\smalltriangulargrid{2}
+\node[below,font=\small] at (1,-.23) {$n=1$};
+\end{scope}
+\begin{scope}[shift={(3.4,0)}]
+\smalltriangulargrid{4}
+\node[below,font=\small] at (2,-.23) {$n=2$};
+\end{scope}
+% 原稿所用的三连三角形骨牌：两块正立、一块倒立。
+\begin{scope}[shift={(9.2,.15)}]
+\fill[elegantblue!22] (0,0)--(2,0)--(1.5,.8660254)--
+  (.5,.8660254)--cycle;
+\draw[elegantdeep,semithick] (0,0)--(2,0)--(1.5,.8660254)--
+  (.5,.8660254)--cycle;
+\draw[elegantdeep,thin] (.5,.8660254)--(1,0)--(1.5,.8660254);
+\node[below,font=\small] at (1,-.38) {三角形骨牌};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+说明：每块骨牌覆盖三个小三角形，因而 $n=1$ 时只需一块，$n=2$ 时需要五块。
+\end{qexercise}
+
+\begin{qexercise}
+设 $P$ 是平面上的一个多边形，证明可将 $P$ 分割为若干三角形，且所有三角形的顶点都来自 $P$ 原有的顶点。例如，将五边形分成三个三角形。这里“多边形”按通常约定指\textbf{简单多边形}；对于自交图形应另行定义其内部。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.67]
+% 原书 PDF 第 156 页：凹六边形由 3 条内部对角线分成 4 个三角形。
+\begin{scope}[shift={(0,0)}]
+\coordinate (a) at (0,0);
+\coordinate (b) at (.55,2.3);
+\coordinate (c) at (1.65,1.80);
+\coordinate (d) at (3.05,2.45);
+\coordinate (e) at (2.70,.18);
+\coordinate (f) at (1.10,-.82);
+\draw[elegantdeep,very thick] (a)--(b)--(c)--(d)--(e)--(f)--cycle;
+\foreach \v in {a,b,c,d,e,f}{\fill[elegantblue] (\v) circle (2pt);}
+\end{scope}
+\draw[->,elegantgold,thick] (3.55,.8)--(4.2,.8);
+\begin{scope}[shift={(4.75,0)}]
+\coordinate (a) at (0,0);
+\coordinate (b) at (.55,2.3);
+\coordinate (c) at (1.65,1.80);
+\coordinate (d) at (3.05,2.45);
+\coordinate (e) at (2.70,.18);
+\coordinate (f) at (1.10,-.82);
+\draw[elegantdeep,very thick] (a)--(b)--(c)--(d)--(e)--(f)--cycle;
+\draw[elegantblue,semithick] (b)--(f) (c)--(f) (c)--(e);
+\foreach \v in {a,b,c,d,e,f}{\fill[elegantblue] (\v) circle (2pt);}
+\end{scope}
+\end{tikzpicture}
+\caption{按原书重绘：一个具有六个顶点的凹多边形，可用三条不交叉的内部对角线分成四个三角形。}
+\end{figure}
+\end{qexercise}
+
+\begin{qexercise}
+回忆第三章前的习题：一个 $n\times n$ 矩阵，如果各行、各列及两条对角线的元素和全都相等，称为\textbf{幻方}。如果这些 $2n+2$ 个和两两不同，则称为\textbf{反幻方}。例如
+\[
+\begin{pmatrix}8&1&6\\3&5&7\\4&9&2\end{pmatrix}
+\]
+是 $3\times3$ 幻方，而
+\[
+\begin{pmatrix}9&4&5\\10&3&-2\\6&9&7\end{pmatrix}
+\]
+是 $3\times3$ 反幻方，因为它三行之和是 $18,11,22$，三列之和是 $25,16,10$，两条对角线之和是 $19,14$。
+
+证明：对每个整数 $n\ge2$，存在一个 $n\times n$ 的反幻方，其中所有元素均为正整数。
+\end{qexercise}
+
+\begin{qexercise}
+在国际象棋中，车会攻击与自身同一行、同一列的方格。把 $n$ 个车放到 $n\times n$ 棋盘上，且任意两车互不攻击。一种简单办法是让车全都站在主对角线上，但这样太无趣了！
+
+证明：对每个 $n\ge4$，可以放置 $n$ 个互不攻击的车，使其中没有一辆车位于棋盘的两条对角线中的任何一条上。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.57]
+\foreach \x in {0,...,3}{\foreach \y in {0,...,3}{
+\pgfmathtruncatemacro{\tone}{mod(\x+\y,2)}
+\ifnum\tone=0\fill[black!18] (\x,\y) rectangle ++(1,1);\fi
+}}
+\draw[step=1,thin] (0,0) grid (4,4);
+\foreach \x/\y in {0/2,1/0,2/3,3/1}{
+\node[font=\large,text=elegantblue] at (\x+.5,\y+.5) {$\blacktriangle$};
+}
+\draw[elegantdeep,thick] (0,0) rectangle (4,4);
+\end{tikzpicture}
+\caption{$4\times4$ 棋盘上四辆互不攻击、且均不在两条对角线上的车（用三角标志表示车的位置）。}
+\end{figure}
+\end{qexercise}
+
+\begin{qexercise}
+回顾第一章第 22 页对图论的介绍。原书把\textbf{树}形象地描述为可以从下向上分枝、各条枝不相交的图。严格地说，这里所用的树是\textbf{连通且无圈的简单无向图}；仅仅要求画出的线条不交叉，并不能排除由数棵树组成的森林，因此不足以推出以下结论。证明：若一棵树有 $n$ 个顶点，则恰有 $n-1$ 条边。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.83]
+\coordinate (r) at (0,2.6);
+\coordinate (a) at (-1.4,1.4); \coordinate (b) at (1.3,1.4);
+\coordinate (c) at (-2.2,0); \coordinate (d) at (-.6,0);
+\coordinate (e) at (1.6,0);
+\draw[elegantdeep,semithick] (r)--(a) (r)--(b) (a)--(c) (a)--(d) (b)--(e);
+\foreach \p in {r,a,b,c,d,e}{\fill[elegantblue] (\p) circle (2.6pt);}
+\end{tikzpicture}
+\caption{一棵有六个顶点、五条边的树。}
+\end{figure}
+\end{qexercise}
+
+\begin{qexercise}
+阅读原著提及的“数列导论”，然后对每个 $n\in\mathbb N$，证明以下斐波那契数列的性质：\footnote{\textbf{底本缺失的辅助材料：}原书习题 4.31 要求阅读本章之后的 Introduction to Sequences，但本次所附 PDF 第 158 页之后直接进入第 159 页《逻辑》（Chapter 5），没有该导论。现有题目没有给出 $F_1,F_2$ 及递推定义；如采用标准斐波那契数列，应明确另行约定 $F_1=F_2=1$，$F_{n+2}=F_{n+1}+F_n$。译稿保留原式，注明必要背景而不假装原书提供了缺失附件。}
+\begin{enumerate}[label=(\alph*)]
+\item $F_1+F_2+\cdots+F_n=F_{n+2}-1$；
+\item $F_1+F_3+F_5+\cdots+F_{2n-1}=F_{2n}$；
+\item $F_{n+1}^2-F_{n+1}F_n-F_n^2=(-1)^n$；
+\item 若 $a=F_nF_{n+3}$、$b=2F_{n+1}F_{n+2}$、$c=F_{n+1}^2+F_{n+2}^2$，则 $a^2+b^2=c^2$；
+\item $\displaystyle F_n=\frac1{\sqrt5}\left(\frac{1+\sqrt5}2\right)^n-\frac1{\sqrt5}\left(\frac{1-\sqrt5}2\right)^n$；
+\item $F_{3n}$ 为偶数，$F_{3n+1}$ 与 $F_{3n+2}$ 为奇数；
+\item $\gcd(F_n,F_{n+1})=1$；
+\item $F_{n+6}=4F_{n+3}+F_n$。
+\end{enumerate}
+\end{qexercise}

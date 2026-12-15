@@ -1,0 +1,947 @@
+% --- BEGIN SOURCE ch9_1.tex ---
+% Legacy chapter-part Git blob SHA: e90b30b3b09de2f897ae5fd7ec1b7b1ad8c3f703
+% 原书印刷 257—259 页，PDF 第 267—269 页。附录 A 的 GAP 操作。
+\chapter{附录 A：GAP}
+\section{使用 GAP 进行计算}
+\subsection{开始使用 GAP}
+GAP 是计算代数系统。其开发与维护依靠许多人的国际合作，也接受用户贡献。该软件免费，可以按照 \url{https://www.gap-system.org} 所给说明安装到计算机上。网站同时提供参考手册、教程；互联网上还有大量 GAP 资料。
+
+\subsection{GAP 交互界面}
+启动 GAP 后即可直接输入命令。简单命令（如 \texttt{quit}）后输入分号，GAP 就立即执行。如果按回车时没有输入分号，GAP 会给出下一行让你继续输入。写入较复杂的命令或简单程序时，这一点很有用。若本意是执行刚才的简单命令，只需在新的一行键入分号并再按回车。
+
+连续两个分号会执行命令但不显示输出。GAP 忽略多余空白，因此在下一行输入分号与在前一行末尾输入分号的效果相同。不过分号并非在所有情况下都会触发立即执行：GAP 能判断一个完整指令集是否输入完毕，还是仍处于程序输入过程中。
+
+另一种交互方式尤其适合反复使用的命令：先在文本文件中准备命令与程序，再输入
+\texttt{Read("MyGAPprog.txt");}。GAP 将执行这个文件中的全部指令。如果文件不在启动 GAP 时的当前目录，必须提供相对路径，例如 \texttt{Read("../../GAPprogs/Example1.txt");}。
+
+\subsection{GAP 编程：变量、列表、集合与循环}
+在 GAP 中使用运算符 \texttt{:=} 为变量赋值。例如令变量 $n$ 等于 $2000$，可输入 \texttt{n:=2000;}；若令 $n=pq$，可输入 \texttt{n:=p*q;}。同一运算符还用于创建列表，如
+\texttt{zeros:=[0,0,0];}。
+
+\texttt{list:=[m..n];} 定义整数
+$m,m+1,\ldots,n$ 所成的列表。列表可以包含重复元素。\texttt{Length(listName);} 返回列表长度，\texttt{listName[index];} 访问指定元素。特别注意，GAP 的索引从 $1$ 开始。
+
+GAP 内置了小于 $1000$ 的素数列表 \texttt{Primes}。原书打印了完整的 $168$ 个素数，这里仍完整列出：
+\begin{verbatim}
+gap> Primes;
+[ 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67,
+73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149,
+151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227,
+229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307,
+311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389,
+397, 401, 409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467,
+479, 487, 491, 499, 503, 509, 521, 523, 541, 547, 557, 563, 569, 571,
+577, 587, 593, 599, 601, 607, 613, 617, 619, 631, 641, 643, 647, 653,
+659, 661, 673, 677, 683, 691, 701, 709, 719, 727, 733, 739, 743, 751,
+757, 761, 769, 773, 787, 797, 809, 811, 821, 823, 827, 829, 839, 853,
+857, 859, 863, 877, 881, 883, 887, 907, 911, 919, 929, 937, 941, 947,
+953, 967, 971, 977, 983, 991, 997 ]
+gap> Length(Primes);
+168
+gap> Primes[100];
+541
+gap> Position(Primes,953);
+162
+\end{verbatim}
+
+\textbf{集合}不允许重复元素，也不在乎顺序。GAP 基本上用排序、去重后的列表表示集合。命令 \texttt{Set(list);} 将列表转化为集合：
+\begin{verbatim}
+gap> list:=[2,5,8,3,5];
+[ 2, 5, 8, 3, 5 ]
+gap> Add(list,2);
+gap> list;
+[ 2, 5, 8, 3, 5, 2 ]
+gap> set:=Set(list);
+[ 2, 3, 5, 8 ]
+gap> RemoveSet(set,2);
+gap> set;
+[ 3, 5, 8 ]
+\end{verbatim}
+
+GAP 支持 \texttt{for} 循环和 \texttt{while} 循环，它们分别具有如下格式：
+\begin{verbatim}
+for [condition] do [statements] od;
+while [condition] do [statements] od;
+\end{verbatim}
+例如，用 \texttt{for} 循环计算 \texttt{boringList} 中各项的平方，并置于
+\texttt{squaredList} 的对应位置：
+\begin{verbatim}
+gap> boringList:=[2..13];
+[ 2 .. 13 ]
+gap> squaredList:=[1..Length(boringList)];
+[ 1 .. 12 ]
+gap> for i in [1..Length(boringList)] do
+> squaredList[i]:=boringList[i]^2;
+> od;
+gap> squaredList;
+[ 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169 ]
+\end{verbatim}
+若只把前五项平方，可使用 \texttt{while}：
+\begin{verbatim}
+gap> boringList:=[2..13];;
+gap> i:=1;;
+gap> while i<6 do
+> boringList[i]:=boringList[i]^2;
+> i:=i+1;
+> od;
+gap> boringList;
+[ 4, 9, 16, 25, 36, 7, 8, 9, 10, 11, 12, 13 ]
+\end{verbatim}
+
+列表还可包含列表。请分析下面列出不超过 $1000$ 的全部\textbf{孪生素数对}的程序。它也说明 \texttt{if} 条件语句的使用，基本格式为：
+\begin{verbatim}
+if [condition] then [statements] fi;
+\end{verbatim}
+程序及原书输出如下：
+\begin{verbatim}
+gap> twinpairs:=[];
+[ ]
+gap> numbers:=[1..Length(Primes)-1];
+[ 1 .. 167 ]
+gap> for i in numbers do
+> if Primes[i]=Primes[i+1]-2 then
+> Add(twinpairs,[Primes[i],Primes[i+1]]);
+> fi;
+> od;
+gap> twinpairs;
+[ [ 3, 5 ], [ 5, 7 ], [ 11, 13 ], [ 17, 19 ], [ 29, 31 ], [ 41, 43 ],
+  [ 59, 61 ], [ 71, 73 ], [ 101, 103 ], [ 107, 109 ], [ 137, 139 ],
+  [ 149, 151 ], [ 179, 181 ], [ 191, 193 ], [ 197, 199 ], [ 227, 229 ],
+  [ 239, 241 ], [ 269, 271 ], [ 281, 283 ], [ 311, 313 ], [ 347, 349 ],
+  [ 419, 421 ], [ 431, 433 ], [ 461, 463 ], [ 521, 523 ], [ 569, 571 ],
+  [ 599, 601 ], [ 617, 619 ], [ 641, 643 ], [ 659, 661 ], [ 809, 811 ],
+  [ 821, 823 ], [ 827, 829 ], [ 857, 859 ], [ 881, 883 ] ]
+\end{verbatim}
+
+% --- END SOURCE ch9_1.tex ---
+
+% --- BEGIN SOURCE ch9_2.tex ---
+% Legacy chapter-part Git blob SHA: 258dda6f9f784228ee42233003b6445e00c1ee1d
+% 第9.2节数论/GAP章节无损合订；原分页段原文及Git Blob SHA可追溯。
+% original Git blob ch9_2_1.tex: 05fb3b9a6c31f2d9332b9b8270f603a63b83be64
+% --- BEGIN ORIGINAL ch9_2_1.tex ---
+% 原著印刷页 260—262，PDF 物理页 270—272。
+\section{数论}
+\subsection{基本数论算法}
+
+GAP 的大多数数论命令都可以顾名思义，有一些在前面的章节已经使用过。
+
+最重要的命令之一是 \texttt{FactorsInt(n);}，它输出整数 $n$ 的素因子分解，确切地说，是分解中每个素数按照重数重复出现的列表。命令 \texttt{PrintFactorsInt(n);} 以更紧凑、美观的方式显示素因子分解，但其输出不能像 \texttt{FactorsInt} 的结果那样作为列表继续使用。命令 \texttt{DivisorsInt(n);} 列出 $n$ 的全部约数，而 \texttt{PrimeDivisorsInt(n);} 给出不重复的素因子集合。例如：
+\begin{verbatim}
+gap> FactorsInt(571428568);
+[ 2, 2, 2, 71428571 ]
+gap> PrintFactorsInt(571428568);
+2^3*71428571
+gap> DivisorsInt(571428568);
+[ 1, 2, 4, 8, 71428571, 142857142, 285714284, 571428568 ]
+gap> PrimeDivisors(571428568);
+[ 2, 71428571 ]
+\end{verbatim}
+\tnote{原书正文写 \texttt{PrimeDivisorsInt(n)}，所列实际执行命令却是 \texttt{PrimeDivisors(n)}。两种名称的版本支持情况需要对照 GAP 当前参考手册核实；译稿保留原书演示。}
+
+\texttt{IsPrime(n);} 判断 $n$ 是否为素数。
+\texttt{NextPrimeInt(n);} 给出严格大于 $n$ 的最小素数，
+\texttt{PrevPrimeInt(n);} 则给出严格小于 $n$ 的最大素数。例如：
+\begin{verbatim}
+gap> IsPrime(571428568);
+false
+gap> NextPrimeInt(571428568);
+571428569
+gap> PrevPrimeInt(571428568);
+571428527
+\end{verbatim}
+
+内置的 \texttt{Primes} 列表只包含小于 $1000$ 的 $168$ 个素数。可以利用上面的命令构建一个包含前 $5000$ 个素数的列表：
+\begin{verbatim}
+gap> biggerPrimes := [];
+[ ]
+gap> counter := 1;
+1
+gap> currentPrime := 2;
+2
+gap> while counter <= 5000 do
+> biggerPrimes[counter] := currentPrime;
+> counter := counter + 1;
+> currentPrime := NextPrimeInt(currentPrime);
+> od;
+\end{verbatim}
+\tnote{原书循环条件为 \texttt{counter < 5000}，计数器由 $1$ 起算，只能写入前 $4999$ 个素数。现已在正式 GAP 代码中改为 \texttt{counter <= 5000}，并使用标准的 \texttt{while ... do} 写法。第 $5000$ 个素数为 $48611$，可据此核对输出列表终点。}
+
+\texttt{RemInt(n,m);} 与 \texttt{QuoInt(n,m);} 分别给出 $n$ 除以 $m$ 的余数与商。例如：
+\begin{verbatim}
+gap> RemInt(9786354,383);
+321
+gap> QuoInt(9786354,383);
+25551
+gap> 9786354 mod 383;
+321
+\end{verbatim}
+第三种写法与 \texttt{RemInt} 在这个例子中得到相同结果。
+
+\texttt{GcdInt(a,b);} 求最大公因数：
+\begin{verbatim}
+gap> GcdInt(123456789,987654321);
+9
+\end{verbatim}
+
+若要求整数 $m,n$，使 $ma+nb=\gcd(a,b)$，可以使用
+\texttt{Gcdex(a,b);}。例如：
+\begin{verbatim}
+gap> Gcdex(108,801);
+rec( gcd := 9, coeff1 := -37, coeff2 := 5,
+     coeff3 := 89, coeff4 := -12 )
+gap> Gcdex(123456789,987654321);
+rec( gcd := 9, coeff1 := -8, coeff2 := 1,
+     coeff3 := 109739369, coeff4 := -13717421 )
+\end{verbatim}
+其中 $m=\texttt{coeff1}$、$n=\texttt{coeff2}$
+是贝祖方程 $ma+nb=\gcd(a,b)$ 的一组特解。
+但 \emph{\texttt{coeff3},\texttt{coeff4} 并不是另一组满足同一贝祖等式的系数}；
+它们满足的是齐次关系
+\[
+\texttt{coeff3}\,a+\texttt{coeff4}\,b=0.
+\]
+例如
+\[
+-37\cdot108+5\cdot801=9,\qquad
+89\cdot108-12\cdot801=0.
+\]
+因而可通过添加该齐次解的整数倍，得到新的贝祖系数：
+\[
+(m,n)=(\texttt{coeff1},\texttt{coeff2})
++k(\texttt{coeff3},\texttt{coeff4}),\qquad k\in\mathbb Z.
+\]
+\tnote{原著原文称后两个系数也满足贝祖等式，与精确算术矛盾。
+另一组整数同样有
+$-8\cdot123456789+987654321=9$，但
+$109739369\cdot123456789-13717421\cdot987654321=0$。
+因此前两个系数给出非齐次贝祖方程的特解，后两个系数给出对应齐次方程的方向向量。}
+
+最小公倍数通过 \texttt{LcmInt(m,n);} 计算：
+\begin{verbatim}
+gap> LcmInt(123456789,987654321);
+13548070123626141
+\end{verbatim}
+
+欧拉函数 $\varphi(n)$ 由命令 \texttt{Phi(n);} 给出：
+\begin{verbatim}
+gap> Phi(2^15-1); Phi(2^17-1);
+27000
+131070
+\end{verbatim}
+
+若正模数 $n_1,\ldots,n_k$ 两两互素，
+中国剩余定理保证下面的同余方程组有唯一的模
+$n_1\cdots n_k$ 解类，因而存在一个最小的非负解
+\[
+N\equiv a_1\pmod{n_1},\quad
+N\equiv a_2\pmod{n_2},\quad\ldots,\quad
+N\equiv a_k\pmod{n_k}.
+\]
+可用 \texttt{ChineseRem([n1,n2,...,nk],[a1,a2,...,ak]);} 求解。例：
+\begin{verbatim}
+gap> ChineseRem([5,7],[1,2]);
+16
+\end{verbatim}
+\tnote{原书未写明同余方程组相容条件。
+在模数不两两互素时，可解的充要条件是
+$a_i\equiv a_j\pmod{\gcd(n_i,n_j)}$ 对所有 $i,j$ 成立；
+例如 $N\equiv0\pmod2$ 与 $N\equiv1\pmod2$
+无公共解。正文已明确两两互素的标准充分条件。}
+
+GAP 不会自动完成任意进制之间的转换。可以使用 $p$ 进数包，也可以编写小程序。例如，把 $120789$ 转换为二进制：
+\begin{verbatim}
+gap> n := 120789;
+120789
+gap> base := 2;
+2
+gap> rems := [];
+[ ]
+gap> pos := 1;
+1
+gap> while n > 0 do
+> rems[pos] := RemInt(n,base);
+> n := QuoInt(n,base);
+> pos := pos + 1;
+> od;
+gap> n;
+0
+gap> rems;
+[ 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1 ]
+\end{verbatim}
+因此
+\[
+120789=(11101011111010101)_2.
+\]
+列表 \texttt{rems} 必须逆序读取，原因见第 1 章的进制转换算法。反过来由其他进制转换为十进制，读者现在应该能自行编程。请编写一个把二进制整数
+\texttt{100011100001111100000} 转成十进制的程序。
+
+\texttt{RootInt(n,k);} 返回 $n$ 的正实数 $k$ 次根的整数部分，
+\texttt{LogInt(n,b);} 返回以 $b$ 为底的 $n$ 的对数的整数部分，即
+\[
+\lfloor\sqrt[k]{n}\rfloor,\qquad \lfloor\log_b n\rfloor.
+\]
+GAP 的整数计算中应使用这些函数，而不是直接求实数的根或对数。
+
+原书还指出，虽然 GAP 不以普通实数作为基本算术对象，却能把复杂分数显示为浮点近似值：
+\begin{verbatim}
+gap> Float(254638754321/387498765398);
+0.657134
+\end{verbatim}
+% --- END ORIGINAL ch9_2_1.tex ---
+% original Git blob ch9_2_2.tex: c355dc537c6b6b371bfe49f57848415d81f93ee6
+% --- BEGIN ORIGINAL ch9_2_2.tex ---
+% 原著印刷第 262—263 页，PDF 物理页 272—273。
+\subsection{模 $m$ 算术}
+整数 $a$ 在模 $m$ 意义下的乘法阶可以用
+\texttt{OrderMod(a,m);} 求得：
+\begin{verbatim}
+gap> OrderMod(10,77);
+6
+\end{verbatim}
+
+命令 \texttt{SmallestRootInt(n);} 求一个绝对值最小的整数 $r$，使某个正整数 $k$ 满足 $n=r^k$。例如 $13^5=371293$，所以
+\begin{verbatim}
+gap> SmallestRootInt(371293);
+13
+\end{verbatim}
+
+命令 \texttt{PowerMod(r,e,m);} 计算 $r^e\bmod m$。例如：
+\begin{verbatim}
+gap> PowerMod(987654321,123456789,987654321123456823);
+171767037218848697
+\end{verbatim}
+如果把它改成直接计算
+\begin{verbatim}
+987654321^123456789 mod 987654321123456823;
+\end{verbatim}
+就不是好主意，因为先算出巨大整数幂再取模可能耗费极长时间。原因是模幂算法可在计算过程中反复取模，从而避免中间数的爆炸式增长。
+
+命令 \texttt{QuotientMod(r,s,m);} 返回模 $m$ 下的商 $rs^{-1}$。尤其是在计算模逆元时，使用
+\texttt{QuotientMod(r,s,m)} 通常比先单独处理整数负指数更合适：
+\begin{verbatim}
+gap> QuotientMod(1,123456789,987654321123456823);
+743084182864240163
+gap> 123456789^-1 mod 987654321123456823;
+743084182864240163
+\end{verbatim}
+原书指出，模数很大时，第一种方法更快。\tnote{模逆元存在的前提是 $\gcd(s,m)=1$；对其他输入不应无条件使用此命令作为除法。}
+
+模 $m$ 的本原根可用
+\texttt{PrimitiveRootMod(m);} 求得，模 $m$ 下元素 $a$ 以 $b$ 为底的离散对数可用
+\texttt{LogMod(a,b,m);} 求得。例如：
+\begin{verbatim}
+gap> PrimitiveRootMod(23);
+5
+gap> LogMod(11,5,97);
+86
+\end{verbatim}
+\tnote{不是每个模数 $m$ 都存在本原根，离散对数也只有在 $a$ 属于 $b$ 生成的子群时才有解。原书使用的是具体可行的例子。}
+
+处理椭圆曲线时，\texttt{RootMod(m,p);} 尤其有用：它判断 $m$ 是否是 $\mathbb Z_p$ 中的平方，并在存在平方根时输出一个满足
+$m\equiv k^2\pmod p$ 的 $k$。例如：
+\begin{verbatim}
+gap> q:=[0,0,0,0,0,0,0,0,0,0,0,0];
+[ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ]
+gap> for i in [1..12] do
+> q[i]:=RootMod(i,13);
+> od;
+gap> q;
+[ 1, fail, 9, 11, fail, fail, fail, fail, 3, 7, fail, 8 ]
+\end{verbatim}
+% --- END ORIGINAL ch9_2_2.tex ---
+% original Git blob ch9_2_3.tex: 64a022e8eef7c26582436d042e60b442aa2be425
+% --- BEGIN ORIGINAL ch9_2_3.tex ---
+% 原著印刷页 264—265，PDF 物理页 274—276 上部
+\subsection{消息的数字化}
+
+在密码学部分，我们需要把消息转换为数字。两个简短的程序
+\texttt{LettertoNumber} 和 \texttt{NumbertoLetter} 可以完成这一工作。\footnote{原书注：这两个程序由作者以前的学生 Amith Itamar 编写。} 这些函数并非 GAP 的内置命令。本书附有
+\texttt{gap/letter\_number.g}，其中定义了相关字符编码函数，
+并附有示例检查；在本书源码目录启动 GAP 后可直接读取。
+
+\texttt{LtoN} 是 Letter to Number 的缩写。它接受一个大写英文字母字符（以单引号括起），如 \texttt{'A'}，并返回 $[0,25]$ 中的对应整数。对不在范围内的字符，输出错误消息并返回 $-1$。
+\begin{verbatim}
+LtoN:=function(itamar)
+    if not IsChar(itamar) or itamar < 'A' or itamar > 'Z' then
+        Print("Out of range\n");
+        return -1;
+    fi;
+    return IntChar(itamar)-65;
+end;;
+\end{verbatim}
+
+\texttt{NtoL} 是 Number to Letter 的缩写，它接受任意整数，包括负整数，返回模 $26$ 意义下的对应字母：
+
+\tnote{以下字母编码程序统一使用 GAP 的 \texttt{IntChar} 与
+\texttt{CharInt} 接口，\texttt{IntChar} 的输入必须为单个大写字母字符，
+不能将原书示例中的大写下划线写法
+\texttt{INT\_CHAR}/\texttt{CHAR\_INT} 直接作为 GAP 命令运行。
+书内程序与随书 \texttt{gap/letter\_number.g} 的输入检验和
+26 字母映射保持一致。}
+
+\begin{verbatim}
+NtoL:=function(itamar)
+    if not IsInt(itamar) then
+        Error("NtoL expects an integer");
+    fi;
+    return CharInt((itamar mod 26)+65);
+end;;
+\end{verbatim}
+
+现在可以把 \texttt{ABRACADABRA} 转成数字，再转换回来：
+\begin{verbatim}
+gap> Read("gap/letter_number.g");
+gap> letters:="ABRACADABRA";
+"ABRACADABRA"
+gap> numbers:=[1..Length(letters)];
+[ 1 .. 11 ]
+gap> for i in [1..Length(letters)] do
+> numbers[i]:=LtoN(letters[i]);
+> od;
+gap> numbers;
+[ 0, 1, 17, 0, 2, 0, 3, 0, 1, 17, 0 ]
+gap> letters2:="ZZZZZZZZZZZ";
+"ZZZZZZZZZZZ"
+gap> for i in [1..Length(numbers)] do
+> letters2[i]:=NtoL(numbers[i]);
+> od;
+gap> letters2;
+"ABRACADABRA"
+\end{verbatim}
+
+在某些应用中，如 RSA，将所有消息编码成等长块会更方便。此时可以采用接下来的两组程序。
+
+\texttt{LtoN1} 接受一个大写英文字母，返回区间 $[11,36]$ 中的对应整数；对其他字符打印错误消息并返回 $-1$：
+\begin{verbatim}
+LtoN1:=function(itamar)
+    if not IsChar(itamar) or itamar < 'A' or itamar > 'Z' then
+        Print("Out of range\n");
+        return -1;
+    fi;
+    return IntChar(itamar)-65+11;
+end;;
+\end{verbatim}
+
+\texttt{NtoL1} 接受整数（原书按两位编码使用），将其还原为对应字母：
+\begin{verbatim}
+NtoL1:=function(itamar)
+    if not IsInt(itamar) or itamar < 11 or itamar > 36 then
+        Error("NtoL1 expects an integer in 11..36");
+    fi;
+    return CharInt(itamar-11+65);
+end;;
+\end{verbatim}
+\tnote{原书写法未给出括号，也没有检验两位编码是否处于
+$11,\ldots,36$。原本使用模 $26$ 强行约化，可能将非法输入
+悄然变成合法字母。现在正式程序明确检查合法区间，
+再调用 GAP 官方公开接口 \texttt{CharInt}，避免运算优先级歧义。
+随书的 \texttt{gap/letter\_number.g} 和此处保持同一规则。}
+
+由 Joel Laity 编写的 \texttt{CNtoL1} 对 RSA 消息解密尤其方便。它能把含任意位数的整数转换为字母消息。例如：
+\begin{verbatim}
+gap> n:=1112131415161718192021222324252627282930313233343536;
+1112131415161718192021222324252627282930313233343536
+gap> CNtoL1(n);
+"A B C D E F G H I J K L M N O P Q R S T U V W X Y Z"
+\end{verbatim}
+
+程序如下。它从右向左每次读取整数的最后两位，用 \texttt{NtoL1} 转为字母，然后反转字符顺序，并在字母之间添加空格：
+\begin{verbatim}
+# CNtoL1 decodes positive integers made of two-digit 11..36 blocks.
+CNtoL1:=function(joel)
+    local chars, pair, result, i;
+    if not IsInt(joel) or joel <= 0 then
+        Error("CNtoL1 needs a positive integer");
+    fi;
+    chars:=[];
+    while joel > 0 do
+        pair:=joel mod 100;
+        if pair < 11 or pair > 36 then
+            Error("Invalid two-digit letter code");
+        fi;
+        Add(chars,NtoL1(pair));
+        joel:=QuoInt(joel,100);
+    od;
+    result:="";
+    i:=Length(chars);
+    while i > 0 do
+        Add(result,chars[i]);
+        if i > 1 then Add(result,' '); fi;
+        i:=i-1;
+    od;
+    return result;
+end;;
+\end{verbatim}
+\tnote{原书程序没有在数字被逐两位拆分后核验范围，
+且对于空输入、负整数或含非法分组的数字会产生不确定输出。
+下面的函数要求输入为正整数，
+每个两位分组均位于 $11$ 到 $36$ 之间；
+输入违反约定时明确报错而不是悄然丢字符。
+该格式天然不保留前导零，如需通用密文传输必须另设长度帧和字符集。}
+% --- END ORIGINAL ch9_2_3.tex ---
+
+% --- END SOURCE ch9_2.tex ---
+
+% --- BEGIN SOURCE ch9_3.tex ---
+% Legacy chapter-part Git blob SHA: d97fd7867dbaf190eb6bbaff50e25337eb5f205c
+% 原著印刷第 266—267 页，PDF 第 276—277 页
+\section{矩阵代数}
+GAP 将行向量看作列表的一种特殊形式：
+\begin{verbatim}
+gap> v:=[1,2,3];
+[ 1, 2, 3 ]
+gap> IsRowVector(v);
+true
+\end{verbatim}
+向量的线性组合照常计算：
+\begin{verbatim}
+gap> 2*[1,1,1] + [1,2,3];
+[ 3, 4, 5 ]
+\end{verbatim}
+矩阵则表示为行列表。例如矩阵
+\[
+A=\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}
+\]
+可输入为：
+\begin{verbatim}
+gap> A:=[[1,2,3],[4,5,6],[7,8,9]];
+[ [ 1, 2, 3 ], [ 4, 5, 6 ], [ 7, 8, 9 ] ]
+gap> IsMatrix(A);
+true
+\end{verbatim}
+
+可以计算行向量与矩阵的乘积：
+\begin{verbatim}
+gap> u:=[1,1,1];
+[ 1, 1, 1 ]
+gap> u*A;
+[ 12, 15, 18 ]
+\end{verbatim}
+
+需要注意：如果把矩阵 $A$ 左乘一个 GAP 行向量 $u$（通常的矩阵代数中这种乘法并无定义），GAP 会把 $u$ 当作列向量，实际计算 $Au^{\mathsf T}$：
+\begin{verbatim}
+gap> A*u;
+[ 6, 15, 24 ]
+\end{verbatim}
+
+行列式通过 \texttt{Determinant} 求取：
+\begin{verbatim}
+gap> Determinant(A);
+0
+\end{verbatim}
+
+矩阵逆可用两种方式求得：
+\begin{verbatim}
+gap> B:=[[1,1,1],[0,2,1],[0,0,13]];
+[ [ 1, 1, 1 ], [ 0, 2, 1 ], [ 0, 0, 13 ] ]
+gap> B^-1;
+[ [ 1, -1/2, -1/26 ], [ 0, 1/2, -1/26 ], [ 0, 0, 1/13 ] ]
+gap> Inverse(B);
+[ [ 1, -1/2, -1/26 ], [ 0, 1/2, -1/26 ], [ 0, 0, 1/13 ] ]
+\end{verbatim}
+
+元素属于 $\mathbb Z_{26}$ 的矩阵可以进行加法、乘法和求逆，并在计算结果后取模 $26$。例如：
+\begin{verbatim}
+gap> C:=[[1,1,1],[0,3,1],[0,0,5]];
+[ [ 1, 1, 1 ], [ 0, 3, 1 ], [ 0, 0, 5 ] ]
+gap> C^-1 mod 26;
+[ [ 1, 17, 12 ], [ 0, 9, 19 ], [ 0, 0, 21 ] ]
+\end{verbatim}
+\tnote{矩阵模 $26$ 可逆当且仅当行列式与 $26$ 互素。本例 $\det C=15$，$\gcd(15,26)=1$，所以存在模逆矩阵；不能对任意整数矩阵都无条件进行上述求逆。}
+
+% --- END SOURCE ch9_3.tex ---
+
+% --- BEGIN SOURCE ch9_4_1.tex ---
+% Legacy chapter-part Git blob SHA: 6254ac41502b9773f31b696ed310bc80b6e94312
+% 原著印刷 267—268 页，PDF 第 277—278 页
+\section{代数}
+\subsection{置换}
+GAP 将置换表示为不相交轮换的乘积。例如，
+\[
+\pi=\begin{pmatrix}
+1&2&3&4\\
+2&1&4&3
+\end{pmatrix}
+\]
+表示为 $(1,2)(3,4)$，恒等置换用空括号 \texttt{()} 表示：
+\begin{verbatim}
+gap> pi:=(1,2)(3,4);
+(1,2)(3,4)
+gap> pi^2;
+()
+\end{verbatim}
+
+也可以通过置换的第二行使用 \texttt{PermList} 定义置换。例如：
+\begin{verbatim}
+gap> pi:=PermList([2,1,4,3]);
+(1,2)(3,4)
+\end{verbatim}
+
+若已知置换为不相交轮换之积，可以用 \texttt{ListPerm} 恢复其第二行：
+\begin{verbatim}
+gap> tau:=(1,3,4)(2,5,6,7);
+(1,3,4)(2,5,6,7)
+gap> ListPerm(tau);
+[ 3, 5, 4, 1, 6, 7, 2 ]
+\end{verbatim}
+
+置换 $\pi$ 对元素 $i$ 的作用 $\pi(i)$，在 GAP 中用 \texttt{i^pi} 计算：
+\begin{verbatim}
+gap> c:=PermList([2,3,4,1]);
+(1,2,3,4)
+gap> 2^c;
+3
+\end{verbatim}
+
+置换的阶也可直接计算：
+\begin{verbatim}
+gap> Order(PermList([2,4,5,1,3]));
+6
+\end{verbatim}
+
+对称群由 \texttt{SymmetricGroup(n)} 定义，并可随机生成其中一个置换：
+\begin{verbatim}
+gap> G:=SymmetricGroup(9);
+Sym( [ 1 .. 9 ] )
+gap> Random(G);
+(1,9,2,8,4,6,3,7)
+\end{verbatim}
+
+% --- END SOURCE ch9_4_1.tex ---
+
+% --- BEGIN SOURCE ch9_4_2.tex ---
+% Legacy chapter-part Git blob SHA: 660a168fb27aa9f6a2e290fb78bae78a5c3be697
+% --- BEGIN ORIGINAL ch9_4_2.tex ---
+% 原著印刷第 268—270 页，PDF 278—280 页。
+\subsection{椭圆曲线}
+在 GAP 中操作椭圆曲线之前，先读取原著附录的两个程序文件：
+\begin{verbatim}
+gap> Read("elliptic.gd");
+gap> Read("elliptic.gi");
+\end{verbatim}
+对模素数 $p$ 上的方程
+\[
+Y^2=X^3+aX+b
+\]
+可用命令 \texttt{EllipticCurveGroup(a,b,p)} 构造点群。如果三次多项式的判别式
+$-(4a^3+27b^2)$ 模 $p$ 等于零，程序会报告错误。点群的元素可用
+\texttt{AsList(G)} 列出：
+\begin{verbatim}
+gap> G:=EllipticCurveGroup(3,2,5);
+EllipticCurveGroup(3,2,5)
+gap> AsList(G);
+[ ( 1, 1 ), ( 1, 4 ), ( 2, 1 ), ( 2, 4 ), infinity ]
+\end{verbatim}
+原著随后演示了一个模 $97$ 的较大群。其完整输出表包含一百个点（包括无穷远点），见下列原书计算记录：
+\begin{verbatim}
+gap> H:=EllipticCurveGroup(17,19,97);
+EllipticCurveGroup(17,19,97)
+gap> ptsList := AsList(H);
+[ ( 2, 35 ), ( 2, 62 ), ( 3, 0 ), ( 4, 32 ), ( 4, 65 ), ( 5, 36 ), ( 5, 61 ),
+  ( 7, 44 ), ( 7, 53 ), ( 8, 45 ), ( 8, 52 ), ( 10, 5 ), ( 10, 92 ),
+  ( 12, 37 ), ( 12, 60 ), ( 13, 20 ), ( 13, 77 ), ( 14, 24 ), ( 14, 73 ),
+  ( 16, 33 ), ( 16, 64 ), ( 23, 8 ), ( 23, 89 ), ( 24, 34 ), ( 24, 63 ),
+  ( 25, 8 ), ( 25, 89 ), ( 31, 48 ), ( 31, 49 ), ( 35, 18 ), ( 35, 79 ),
+  ( 36, 40 ), ( 36, 57 ), ( 37, 45 ), ( 37, 52 ), ( 38, 21 ), ( 38, 76 ),
+  ( 40, 0 ), ( 41, 31 ), ( 41, 66 ), ( 44, 3 ), ( 44, 94 ), ( 45, 27 ),
+  ( 45, 70 ), ( 46, 19 ), ( 46, 78 ), ( 47, 47 ), ( 47, 50 ), ( 49, 8 ),
+  ( 49, 89 ), ( 51, 29 ), ( 51, 68 ), ( 52, 45 ), ( 52, 52 ), ( 54, 0 ),
+  ( 55, 2 ), ( 55, 95 ), ( 56, 12 ), ( 56, 85 ), ( 60, 27 ), ( 60, 70 ),
+  ( 63, 2 ), ( 63, 95 ), ( 65, 47 ), ( 65, 50 ), ( 66, 16 ), ( 66, 81 ),
+  ( 68, 39 ), ( 68, 58 ), ( 69, 17 ), ( 69, 80 ), ( 70, 21 ), ( 70, 76 ),
+  ( 71, 25 ), ( 71, 72 ), ( 76, 2 ), ( 76, 95 ), ( 79, 34 ), ( 79, 63 ),
+  ( 81, 4 ), ( 81, 93 ), ( 82, 47 ), ( 82, 50 ), ( 83, 23 ), ( 83, 74 ),
+  ( 85, 30 ), ( 85, 67 ), ( 86, 21 ), ( 86, 76 ), ( 89, 27 ), ( 89, 70 ),
+  ( 91, 34 ), ( 91, 63 ), ( 92, 10 ), ( 92, 87 ), ( 93, 9 ), ( 93, 88 ),
+  ( 96, 1 ), ( 96, 96 ), infinity ]
+gap> Size(H);
+100
+\end{verbatim}
+GAP 把此椭圆曲线的点群表示成乘法群：点相加改写为相乘，负点改写为逆元：
+\begin{verbatim}
+gap> point1:=ptsList[2];
+( 2, 62 )
+gap> point2:=ptsList[21];
+( 16, 64 )
+gap> point1 * point2;
+( 81, 93 )
+gap> point1^-1;
+( 2, 35 )
+gap> g := Random(H);
+( 92, 87 )
+gap> g^5;
+( 69, 80 )
+\end{verbatim}
+\tnote{原书误用 \texttt{Random(G)}，当时的
+\texttt{G} 是模 $5$ 点群，输出 $(92,87)$ 却属于模 $97$ 的 \texttt{H}。
+现把正式代码块改为 \texttt{Random(H)}。
+此处仍保留书中一次随机采样的输出，实际运行结果不保证相同。}
+原书还用 \texttt{List(ptsList,Order);} 一次求出点群各元素的阶，并按 \texttt{ptsList} 顺序列出结果。接下来的数值例子说明：当曲线模数很大时，不应尝试把全部群元素列入内存。
+\begin{verbatim}
+gap> p:=123456791;;
+gap> G:=EllipticCurveGroup(123,17,p);
+\end{verbatim}
+在本例原书的计算环境中，上述命令会报错；较大的群应采用避免完整枚举的专门算法。
+
+命令 \texttt{IsCyclic} 可以判断有限群是否循环：
+\begin{verbatim}
+gap> n:=NextPrimeInt(12345);
+12347
+gap> G:=EllipticCurveGroup(123,17,n);
+EllipticCurveGroup(123,17,12347)
+gap> Size(G);
+12371
+gap> Random(G);
+( 11802, 5830 )
+gap> P:=Random(G);
+gap> Order(P);
+12371
+gap> IsCyclic(G);
+true
+\end{verbatim}
+% --- END ORIGINAL ch9_4_2.tex ---
+% --- BEGIN ORIGINAL ch9_4_2_cont.tex ---
+% 接续 9.4.2，原印第 269—270 页；点群的阶列表与求点命令。
+原书使用 \texttt{List(ptsList,Order);} 一次计算以上一百个群元素的阶：
+\begin{verbatim}
+gap> List(ptsList,Order);
+[ 50, 50, 2, 25, 25, 25, 25, 25, 25, 50, 50, 50, 50, 50, 50, 10, 10, 50, 50,
+  50, 50, 50, 50, 10, 10, 50, 50, 50, 50, 50, 50, 5, 5, 50, 50, 25, 25, 2,
+  50, 50, 50, 50, 50, 50, 25, 25, 50, 50, 50, 50, 25, 25, 5, 5, 2, 50, 50,
+  25, 25, 50, 50, 50, 50, 25, 25, 50, 50, 50, 50, 10, 10, 50, 50, 50, 50, 25,
+  25, 10, 10, 50, 50, 50, 50, 50, 50, 10, 10, 50, 50, 25, 25, 10, 10, 50, 50,
+  50, 50, 50, 50, 1 ]
+\end{verbatim}
+% --- END ORIGINAL ch9_4_2_cont.tex ---
+% --- BEGIN ORIGINAL ch9_4_2_sampling.tex ---
+% 9.4.2 后半部：随机选取横坐标求点。
+原书通过随机选取横坐标并寻找平方根来产生椭圆曲线上的点。它先取素数 $p=99923$，再构造 $Y^2=X^3+123X+17$ 所对应的群，其阶为 $100260$。
+\begin{verbatim}
+gap> p:=NextPrimeInt(99921);
+99923
+gap> G:=EllipticCurveGroup(123,17,p);
+EllipticCurveGroup(123,17,99923)
+gap> Size(G);
+100260
+gap> IsCyclic(G);
+true
+gap> x:=12345;
+12345
+gap> fx:=(x^3+123*x+17) mod p;
+51321
+gap> y:=RootMod(fx,p);
+fail
+\end{verbatim}
+第一次没有找到平方根，随后取 $x=1521$：
+\begin{verbatim}
+gap> x:=1521;
+1521
+gap> fx:=(x^3+123*x+17) mod p;
+42493
+gap> y:=RootMod(fx,p);
+72372
+\end{verbatim}
+于是得到曲线上的点 $(1521,72372)$。
+输入曲线上的已知点时，还需要声明点所属的对象族。对
+$Y^2=X^3+12345\pmod{95701}$ 上的 $M=(2425,89535)$，原书给出：
+\begin{verbatim}
+gap> G:=EllipticCurveGroup(0,12345,95701);;
+gap> P:=Random(G);
+( 91478, 65942 )
+gap> M:=EllipticCurvePoint(FamilyObj(P),[2425,89535]);
+( 2425, 89535 )
+\end{verbatim}
+% --- END ORIGINAL ch9_4_2_sampling.tex ---
+
+% --- END SOURCE ch9_4_2.tex ---
+
+% --- BEGIN SOURCE ch9_4_3.tex ---
+% Legacy chapter-part Git blob SHA: 66d4901b2197523b51f846aadc64319000184ab9
+% 原著印刷第 271—272 页；PDF 281—282 页
+\subsection{有限域}
+GAP 可以构造任意素数幂阶的有限域。若 $p$ 是素数，可用 \texttt{GF(p)} 创建域 $\mathbb Z_p$：
+\begin{verbatim}
+gap> F:=GF(5);;
+gap> fieldElems:=Elements(F);
+[ 0*Z(5), Z(5)^0, Z(5), Z(5)^2, Z(5)^3 ]
+\end{verbatim}
+第一个元素表示 $\mathbb Z_5$ 中的零；其余元素是本原元的幂，第二个元素 $Z(5)^0$ 就是单位元 $1$。
+\tnote{原书用 \texttt{List:=Elements(F)} 保存域元素，然而
+\texttt{List} 是 GAP 标准库已定义的只读全局操作，
+不能作为普通用户变量重新赋值。
+已将正式示例改为 \texttt{fieldElems}，并同步修正循环中的索引；
+这是消除实际执行错误，而不仅是改译注。}
+\begin{verbatim}
+gap> Int(Z(5));
+2
+gap> value:=[0,0,0,0,0];;
+gap> for i in [1..5] do
+> value[i]:=Int(fieldElems[i]);
+> od;
+gap> value;
+[ 0, 1, 2, 4, 3 ]
+\end{verbatim}
+模 $7$ 的有限域同理：
+\begin{verbatim}
+gap> F:=GF(7);
+GF(7)
+gap> Elements(F);
+[ 0*Z(7), Z(7)^0, Z(7), Z(7)^2, Z(7)^3, Z(7)^4, Z(7)^5 ]
+gap> # 0*Z(7)=0, Z(7)^0=1, Z(7)=3
+gap> # Z(7)^2=2, Z(7)^3=6, Z(7)^4=4, Z(7)^5=5
+\end{verbatim}
+此处 GAP 以最小本原根 $Z(7)=3$ 表示乘法群，不能用 $2$ 代替它，因为 $2$ 不是模 $7$ 的本原元。域中的加法和乘法分别采用 \texttt{+} 和 \texttt{*}。原书还给出：
+\begin{verbatim}
+gap> PrimitiveRootMod(7);
+3
+gap> p:=123456791;;
+gap> PrimitiveRootMod(p);
+17
+\end{verbatim}
+要生成 $q=p^k$ 元有限域，可以输入 \texttt{GF(p^k)}。例如：
+\begin{verbatim}
+gap> GF4:=GF(4);
+GF(2^2)
+gap> F:=Elements(GF4);
+[ 0*Z(2), Z(2)^0, Z(2^2), Z(2^2)^2 ]
+\end{verbatim}
+由于 $F^*$ 是循环群，GAP 使用乘法群的生成元 $Z(p^k)$，并以它的幂表示全部非零元素。
+\begin{verbatim}
+gap> GF4:=GF(4);
+GF(2^2)
+gap> gf4:=Elements(GF4);
+[ 0*Z(2), Z(2)^0, Z(2^2), Z(2^2)^2 ]
+gap> GF8:=GF(8);
+GF(2^3)
+gap> gf8:=Elements(GF8);
+[ 0*Z(2), Z(2)^0, Z(2^3), Z(2^3)^2, Z(2^3)^3,
+  Z(2^3)^4, Z(2^3)^5, Z(2^3)^6 ]
+\end{verbatim}
+注意 $\mathrm{GF}(8)$ 包含 $\mathrm{GF}(2)$，却不包含 $\mathrm{GF}(4)$。一般地，
+$\mathrm{GF}(p^m)$ 包含 $\mathrm{GF}(p^k)$ 作为子域，当且仅当 $k\mid m$。
+再看九元素有限域：
+\begin{verbatim}
+gap> GF9:=GF(9);
+GF(3^2)
+gap> gf9:=Elements(GF9);
+[ 0*Z(3), Z(3)^0, Z(3), Z(3^2), Z(3^2)^2,
+  Z(3^2)^3, Z(3^2)^5, Z(3^2)^6, Z(3^2)^7 ]
+\end{verbatim}
+GAP 先列出子域 $\mathbb Z_3$ 的元素。可以直接对域元素进行加、减和乘方运算：
+\begin{verbatim}
+gap> gf9[5]+gf9[6]; gf9[5]-gf9[7];
+Z(3)
+Z(3^2)^3
+gap> gf9[5]^2;
+Z(3)
+\end{verbatim}
+对有限域的元素 $z$ 和一个指定的底 $r$，离散对数就是满足 $r^i=z$ 的最小非负整数 $i$。命令 \texttt{LogFFE(z,r)} 可以求这个值。若 $z=0$ 或 $z$ 不属于 $r$ 生成的循环子群，则无法求得。
+\begin{verbatim}
+gap> LogFFE(Z(409)^116,Z(409));
+116
+gap> LogFFE(Z(409)^116,Z(409)^2);
+58
+\end{verbatim}
+\tnote{原书要求 \texttt{LogFFE} 的底 $r$ 必须是整个域的本原元，但实际只要 $z$ 在 $\langle r\rangle$ 中便存在离散对数；原书第二次运算使用 $r=Z(409)^2$，它不是整个乘法群的生成元，却仍成功得到 $58$。}
+
+% --- END SOURCE ch9_4_3.tex ---
+
+% --- BEGIN SOURCE ch9_4_4.tex ---
+% Legacy chapter-part Git blob SHA: 85a6e58502f8f90e3cbe5152c0dab4640cd7c49f
+% --- BEGIN ORIGINAL ch9_4_4.tex ---
+% 原印第 272—274 页，PDF 282—284 页。
+\subsection{多项式}
+GAP 也能处理多项式。可以先定义多项式环，例如定义 $\mathbb Z_2$ 上以 $x$ 为不定元的多项式环：
+\begin{verbatim}
+gap> GF2:=GF(2);;
+gap> R:=PolynomialRing(GF2,["x"]);
+PolynomialRing(..., [ x ])
+gap> x:=IndeterminatesOfPolynomialRing(R)[1];
+x
+\end{verbatim}
+\tnote{原书在此处直接使用此前未定义的
+\texttt{GF2} 变量，导致该示例不能在独立 GAP 会话中复现。
+正式代码已增加 \texttt{GF2:=GF(2);;} 初始化，
+确保随后多项式环及有限域求值的演示具有自足的上下文。}
+
+定义 $f(x)=x^3+x+1\in\mathbb Z_2[x]$，再把它的变量代入
+$\mathrm{GF}(8)$ 的本原元：
+\begin{verbatim}
+gap> p:=Z(2)+x+x^3;
+x^3+x+Z(2)^0
+gap> Value(p,Z(2^3));
+0*Z(2)
+\end{verbatim}
+因此 $Z(2^3)$ 是 $x^3+x+1$ 在 $\mathrm{GF}(8)$ 中的根。
+
+GAP 可直接分解多项式：
+\begin{verbatim}
+gap> Factors(x^16+x+1);
+[ x^8+x^6+x^5+x^3+Z(2)^0,
+  x^8+x^6+x^5+x^4+x^3+x+Z(2)^0 ]
+\end{verbatim}
+还可以计算多项式的最大公因式及贝祖系数：
+\begin{verbatim}
+gap> g:=x^3+1;
+x^3+Z(2)^0
+gap> h:=x^4+x^2+1;
+x^4+x^2+Z(2)^0
+gap> Gcd(g,h);
+x^2+x+Z(2)^0
+gap> GcdRepresentation(g,h);
+[ x, Z(2)^0 ]
+gap> x*g+Z(2)^0*h;
+x^2+x+Z(2)^0
+\end{verbatim}
+也可以先把 $x$ 定义为 $\mathbb Q[x]$ 的不定元：
+\begin{verbatim}
+gap> x := Indeterminate(Rationals);
+x_1
+gap> Factors(x^12-1);
+[ x_1-1, x_1+1, x_1^2-x_1+1, x_1^2+1,
+  x_1^2+x_1+1, x_1^4-x_1^2+1 ]
+\end{verbatim}
+虽然输入的是 \texttt{x}，GAP 仍以 \texttt{x\_1} 表示它。多项式带余除法：
+\begin{verbatim}
+gap> QuotientRemainder((x+1)*(x+2)+5,x+1);
+[ x_1+2, 5 ]
+\end{verbatim}
+% --- END ORIGINAL ch9_4_4.tex ---
+% --- BEGIN ORIGINAL ch9_4_4_tail.tex ---
+% 原印第 273—274 页，多项式插值与最小零化多项式
+命令 \texttt{InterpolatedPolynomial(R,x,y)} 根据两组长度相同的节点和对应函数值进行插值；节点必须两两不同。在适当系数域上，可以找到次数小于节点数的唯一插值多项式：
+\begin{verbatim}
+gap> InterpolatedPolynomial(Integers,[1,2,3],[5,7,0]);
+-9/2*x^2+31/2*x-6
+\end{verbatim}
+\tnote{上例数据虽然是整数，插值多项式的系数却包含有理数，因此其结果位于有理数系数多项式环，不应误读为仅含整数系数。}
+
+GAP 还能求有限域扩张中元素的最小零化多项式。令
+$F=\mathrm{GF}(2^6)$，取 \texttt{Elements(F)} 输出中的第十一项 $a=Z(2^6)$：
+\begin{verbatim}
+gap> F:=GF(2^6);
+GF(2^6)
+gap> elts:=Elements(F);
+\end{verbatim}
+\input{chapters/ch9_4_4_gf64_list.tex}
+\begin{verbatim}
+gap> a:=elts[11];
+Z(2^6)
+gap> MinimalPolynomial(GF(2),a);
+x_1^6+x_1^4+x_1^3+x_1+Z(2)^0
+gap> MinimalPolynomial(GF(2^3),a);
+x_1^2+Z(2^3)*x_1+Z(2^3)
+\end{verbatim}
+所以同一个元素 $a$ 在子域 $\mathbb Z_2$ 上的最小零化多项式为
+\[
+m(t)=t^6+t^4+t^3+t+1,
+\]
+而在 $\mathrm{GF}(2^3)$ 上的最小零化多项式则为
+\[
+m_1(t)=t^2+\alpha t+\alpha,
+\]
+其中 $\alpha=Z(2^3)$ 是 $\mathrm{GF}(2^3)$ 的一个本原元。
+% --- END ORIGINAL ch9_4_4_tail.tex ---
+
+% --- END SOURCE ch9_4_4.tex ---

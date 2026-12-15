@@ -1,0 +1,25 @@
+name: Galois source consolidation QA
+
+on:
+  pull_request:
+    paths:
+      - 'books/hernandez-laszlo-galois-theory-zh/**'
+      - '.github/workflows/galois-source-integrity.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  source-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout all Git history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify original bibliography and index Git blobs
+        run: python3 books/hernandez-laszlo-galois-theory-zh/qa_backmatter_archive.py
+      - name: Compare all historical chapter/index sources
+        run: python3 books/hernandez-laszlo-galois-theory-zh/qa_verify_consolidation.py --compare-baseline
+      - name: Run existing publication preflight
+        run: node books/hernandez-laszlo-galois-theory-zh/qa_publication_preflight.js

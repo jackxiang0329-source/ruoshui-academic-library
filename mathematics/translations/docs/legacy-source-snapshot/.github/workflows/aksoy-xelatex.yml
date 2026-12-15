@@ -1,0 +1,101 @@
+name: Aksoy Chinese XeLaTeX Quality Gate
+
+# The repository runner currently exits before exposing any job steps or logs.
+# Keep the build manually invocable until runner/billing/permission details can be diagnosed.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aksoy-xelatex-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Checkout translation
+        uses: actions/checkout@v4
+
+      - name: Recursive source preflight (nested inputs, figures and environments)
+        run: |
+          set -euo pipefail
+          cd '图书翻译/实分析与复分析基础【Aksoy】'
+          node qa_post8_build_gate12.js | tee gate12-preflight.json
+
+      - name: Publication language quality gate (strict)
+        run: |
+          set -euo pipefail
+          cd '图书翻译/实分析与复分析基础【Aksoy】'
+          node qa_publication_gate13.js --strict | tee gate13-publication-audit.json
+
+      - name: Terminology and preferred Chinese names (strict)
+        run: |
+          set -euo pipefail
+          cd '图书翻译/实分析与复分析基础【Aksoy】'
+          node qa_terminology_publication.js --strict | tee terminology-publication-audit.json
+
+      - name: Compile independent vector cover (source-linked XeLaTeX)
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: aksoy_cover_preview.tex
+          working_directory: '图书翻译/实分析与复分析基础【Aksoy】'
+          latexmk_use_xelatex: true
+          os: debian
+          extra_system_packages: 'fonts-noto-cjk fonts-liberation'
+
+      - name: Check cover PDF and trim size
+        run: |
+          set -euo pipefail
+          cd '图书翻译/实分析与复分析基础【Aksoy】'
+          test -s aksoy_cover_preview.pdf
+          python3 qa_pdf_publication.py aksoy_cover_preview.pdf --expect-pages 1 | tee cover-pdf-preflight.json
+          test "$(pdfinfo aksoy_cover_preview.pdf | awk '/^Pages:/{print $2}')" = 1
+          pdfinfo aksoy_cover_preview.pdf | awk '/^Page size:/{w=$3;h=$5;if(w<481.69||w>482.09||h<680.11||h>680.51)exit 1;ok=1}END{if(!ok)exit 1}'
+          if grep -nE 'Missing character:|Overfull \\hbox|Overfull \\vbox|LaTeX Warning:.*undefined' aksoy_cover_preview.log; then
+            echo 'Cover has typographic warnings'; exit 1
+          fi
+
+      - name: Compile cumulative Chinese manuscript (XeLaTeX via latexmk)
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: aksoy_main.tex
+          working_directory: '图书翻译/实分析与复分析基础【Aksoy】'
+          latexmk_use_xelatex: true
+          os: debian
+          extra_system_packages: 'fonts-noto-cjk fonts-liberation'
+
+      - name: Verify actual output, show page count, inspect log
+        if: success()
+        run: |
+          set -euo pipefail
+          cd '图书翻译/实分析与复分析基础【Aksoy】'
+          test -s aksoy_main.pdf
+          python3 qa_pdf_publication.py aksoy_main.pdf | tee book-pdf-preflight.json
+          pdfinfo aksoy_main.pdf | grep '^Pages:'
+          if grep -nE '^! |LaTeX Error|Fatal error occurred|Emergency stop|Missing character:|Overfull \\hbox|Overfull \\vbox|LaTeX Warning:.*undefined|LaTeX Warning: Label\(s\) may have changed' aksoy_main.log; then
+            echo 'Blocking TeX, glyph, reference or overflow warnings remain.'
+            exit 1
+          fi
+
+      - name: Upload compiled PDF and build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aksoy-chinese-xelatex-ci
+          if-no-files-found: warn
+          path: |
+            图书翻译/实分析与复分析基础【Aksoy】/aksoy_cover_preview.pdf
+            图书翻译/实分析与复分析基础【Aksoy】/aksoy_cover_preview.log
+            图书翻译/实分析与复分析基础【Aksoy】/aksoy_main.pdf
+            图书翻译/实分析与复分析基础【Aksoy】/aksoy_main.log
+            图书翻译/实分析与复分析基础【Aksoy】/aksoy_main.fls
+            图书翻译/实分析与复分析基础【Aksoy】/cover-pdf-preflight.json
+            图书翻译/实分析与复分析基础【Aksoy】/book-pdf-preflight.json
+            图书翻译/实分析与复分析基础【Aksoy】/gate12-preflight.json
+            图书翻译/实分析与复分析基础【Aksoy】/gate13-publication-audit.json
+            图书翻译/实分析与复分析基础【Aksoy】/terminology-publication-audit.json
+          retention-days: 21

@@ -1,0 +1,755 @@
+% --- 原分节 ch06-induction-principle.tex ---
+% 原书第6章第6.1节，印刷152—162页
+\chapter{数学归纳法}\label{chap:mathematical-induction}
+
+目前我们已经学过三种证明全称量化命题 $\forall x\in S,P(x)$ 的方法：直接证明、逆否证明和反证法。对于某些特殊的集合 $S$，还可以使用另一种重要方法——\emph{数学归纳法}。
+
+\section{数学归纳法原理}\label{sec:principle-mathematical-induction}
+设 $A$ 是非空实数集。如果 $m\in A$ 且对所有 $x\in A$ 都有 $x\ge m$，则称 $m$ 为 $A$ 的\emph{最小元素}。例如，$\mathbb N$ 的最小元素是 $1$，而 $\mathbb Z$ 没有最小元素；闭区间 $[2,5]$ 的最小元素为 $2$，开区间 $(2,5)$ 则没有最小元素。集合 $\{1/n:n\in\mathbb N\}$ 也没有最小元素。
+
+\noindent\textbf{定理 6.1}\quad 如果一个实数集 $A$ 有最小元素，那么这个最小元素唯一。
+\begin{proof}
+设 $m_1,m_2$ 都是 $A$ 的最小元素。因为 $m_1$ 最小，$m_2\ge m_1$；因为 $m_2$ 最小，$m_1\ge m_2$。两式合起来得 $m_1=m_2$。
+\end{proof}
+这是直接证明。也可以反设存在两个不同的最小元素，再由 $m_1\le m_2$、$m_2\le m_1$ 得到相等，产生矛盾。
+
+非空实数集 $S$ 称为\emph{良序集}，如果它的每个非空子集都有最小元素。例如 $S=\{-7,-1,2\}$ 的各个非空子集都有最小元素，因此 $S$ 是良序集；事实上，每个非空有限实数集都是良序集。开区间 $(0,1)$ 不是良序集，闭区间 $[0,1]$ 也不是良序集，虽然它本身有最小元素 $0$，但其非空子集 $(0,1)$ 没有最小元素。集合 $\mathbb Z,\mathbb Q,\mathbb R$ 均非良序集。
+
+\noindent\textbf{良序原理}\quad 正整数集 $\mathbb N$ 是良序集。
+
+本书把良序原理当作公理。以它为基础可以证明数学归纳法原理。
+
+\noindent\textbf{定理 6.2（数学归纳法原理）}\quad 对每个正整数 $n$，令 $P(n)$ 为一个命题。若
+\begin{enumerate}
+\item[(1)] $P(1)$ 为真；
+\item[(2)] 对每个正整数 $k$，蕴含 $P(k)\Rightarrow P(k+1)$ 都为真；
+\end{enumerate}
+那么对每个正整数 $n$，$P(n)$ 都为真。
+
+\begin{proof}
+反设结论不成立：上述（1）（2）都满足，却存在正整数 $n$ 使 $P(n)$ 为假。令
+\[
+S=\{n\in\mathbb N:P(n)\text{ 为假}\}.
+\]
+由良序原理，非空集合 $S$ 有最小元素 $s$。由于 $P(1)$ 为真，$1\notin S$，故 $s\ge2$。于是 $s-1\in\mathbb N$ 且 $s-1\notin S$，所以 $P(s-1)$ 为真。由条件（2），$P(s)$ 也为真，与 $s\in S$ 矛盾。
+\end{proof}
+
+因此，证明
+\[
+\forall n\in\mathbb N,\quad P(n)
+\]
+时，只需验证两步：\emph{基础步骤} $P(1)$，以及\emph{归纳步骤}「任取 $k\in\mathbb N$，假设 $P(k)$ 成立，证明 $P(k+1)$」。这里的 $P(k)$ 称为\emph{归纳假设}。归纳步骤常用直接证明，也允许采用其他证明技巧。注意不能一开始就假设 $P(k)$ 对\emph{所有}正整数都成立，否则等于假设了要证明的结论。
+
+\noindent\textbf{结论 6.3}\quad 令 $P(n)$ 表示
+\[
+1+2+\cdots+n=\frac{n(n+1)}2.
+\]
+则对每个正整数 $n$，命题 $P(n)$ 都成立。
+\begin{proof}
+用数学归纳法。$n=1$ 时，左、右两边都等于 $1$，故基础步骤成立。
+
+假设对任意选定的正整数 $k$，命题 $P(k)$ 成立，即
+\[
+1+2+\cdots+k=\frac{k(k+1)}2.
+\]
+那么
+\begin{align*}
+1+2+\cdots+k+(k+1)
+&=\frac{k(k+1)}2+(k+1)\\
+&=\frac{(k+1)(k+2)}2.
+\end{align*}
+故 $P(k)\Rightarrow P(k+1)$ 成立。根据数学归纳法原理，$P(n)$ 对所有正整数成立。
+\end{proof}
+
+\noindent\textbf{结论 6.4}\quad 对任意正整数 $n$，
+\[
+1+2+\cdots+n=\frac{n(n+1)}2.
+\]
+\begin{proof}
+当 $n=1$ 时，$1=\frac{1\cdot2}2$。现设对某个正整数 $k$，
+\[
+1+2+\cdots+k=\frac{k(k+1)}2.
+\]
+于是
+\[
+1+\cdots+k+(k+1)=\frac{k(k+1)}2+(k+1)
+=\frac{(k+1)(k+2)}2.
+\]
+故由数学归纳法，公式对所有 $n\in\mathbb N$ 成立。
+\end{proof}
+
+\noindent\textbf{证明分析}\quad 结论~6.3 与结论~6.4 实质相同，只是一个显式命名命题 $P(n)$，另一个直接陈述公式。归纳步骤的假设是对\emph{任意选定}的 $k$ 成立，而不能假设公式对所有正整数成立。\hfill$\diamond$
+
+相传高斯小时候曾被要求计算 $1+2+\cdots+100$。把顺序求和与倒序求和相加，每一对得到 $101$，共有 $100$ 对，所以
+\[
+2(1+2+\cdots+100)=10100,\quad
+1+2+\cdots+100=5050.
+\]
+推广到 $n$，令 $S=1+2+\cdots+n=n+\cdots+2+1$，得到 $2S=n(n+1)$，从而无需归纳法也能求出和式。不过归纳法的适用范围远比这一特殊求和技巧广泛。
+
+考虑由 $n^2$ 个单位小正方形拼成的 $n\times n$ 方格。它一共有多少个不同大小的正方形子方格？例如 $n=3$ 时，有 $9$ 个 $1\times1$ 正方形、$4$ 个 $2\times2$ 正方形和 $1$ 个 $3\times3$ 正方形，共 $14$ 个。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.7]
+\draw[step=1cm,gray!60,very thin] (0,0) grid (3,3);
+\draw[very thick] (0,0) rectangle (3,3);
+\begin{scope}[xshift=5cm]
+\draw[step=1cm,gray!60,very thin] (0,0) grid (3,3);
+\draw[very thick] (0,0) rectangle (3,3);
+\fill[blue!12] (1,1) rectangle (3,3);
+\draw[blue!70!black,thick] (1,1) rectangle (3,3);
+\end{scope}
+\end{tikzpicture}
+\caption{由单位格组成的 $3\times3$ 正方形及其中一个 $2\times2$ 子方格（原书图6.1、6.2的图义示例）}
+\label{fig:ch6-sub-squares}
+\end{figure}
+
+一般地，对一个 $n\times n$ 方格，边长为 $k$ 的正方形的左下顶点可取
+\[
+(x,y),\quad 0\le x,y\le n-k,\quad x,y\in\mathbb Z.
+\]
+两个坐标各有 $n-k+1$ 种选择，因此边长为 $k$ 的子正方形共有 $(n-k+1)^2$ 个。对 $1\le k\le n$ 求和，总数为
+\[
+\sum_{k=1}^n(n-k+1)^2
+=1^2+2^2+\cdots+n^2.
+\]
+
+\noindent\textbf{结论 6.5}\quad 对所有正整数 $n$，
+\[
+1^2+2^2+\cdots+n^2=\frac{n(n+1)(2n+1)}6.
+\]
+\begin{proof}
+用归纳法。$n=1$ 时，两边都为 $1$。假设对某个正整数 $k$ 成立，则
+\begin{align*}
+1^2+\cdots+k^2+(k+1)^2
+&=\frac{k(k+1)(2k+1)}6+(k+1)^2\\
+&=\frac{(k+1)\bigl(k(2k+1)+6(k+1)\bigr)}6\\
+&=\frac{(k+1)(2k^2+7k+6)}6\\
+&=\frac{(k+1)(k+2)(2k+3)}6.
+\end{align*}
+这正是 $n=k+1$ 时的公式。故结论成立。
+\end{proof}
+
+该公式也可用立方差求和直接推导。从
+\[
+(k+1)^3-k^3=3k^2+3k+1
+\]
+得到
+\[
+3\sum_{k=1}^nk^2=(n+1)^3-1
+-3\frac{n(n+1)}2-n,
+\]
+整理即得结论~6.5。
+
+\noindent\textbf{结论 6.6}\quad 对任意正整数 $n$，
+\[
+\frac1{2\cdot3}+\frac1{3\cdot4}+\cdots+
+\frac1{(n+1)(n+2)}=\frac{n}{2n+4}.
+\]
+\begin{proof}
+当 $n=1$ 时，两边都为 $1/6$。设公式对 $n=k$ 成立，则
+\begin{align*}
+\sum_{j=1}^{k+1}\frac1{(j+1)(j+2)}
+&=\frac{k}{2(k+2)}+\frac1{(k+2)(k+3)}\\
+&=\frac{k(k+3)+2}{2(k+2)(k+3)}\\
+&=\frac{(k+1)(k+2)}{2(k+2)(k+3)}\\
+&=\frac{k+1}{2(k+3)}.
+\end{align*}
+这是 $n=k+1$ 的公式，故归纳法完成证明。
+\end{proof}
+这类证明涉及分母通分、分子分解因式与约分，代数细节十分重要。例如归纳步骤中的公分母是 $2(k+2)(k+3)$，不能随意略去 $k+2$ 因子。
+
+\subsection*{第 6.1 节习题}
+\begin{enumerate}
+\item[\textbf{6.1}] 判断以下集合哪些是良序集：
+（a）$\{x\in\mathbb Q:x\ge-10\}$；
+（b）$\{-2,-1,0,1,2\}$；
+（c）$\{x\in\mathbb Q:-1\le x\le1\}$；
+（d）素数集 $\{2,3,5,7,11,13,17,\ldots\}$。
+\item[\textbf{6.2}] 证明：如果 $A$ 是一个良序实数集，而 $B$ 是 $A$ 的非空子集，那么 $B$ 也是良序集。
+\item[\textbf{6.3}] 证明：每个非空负整数集都有最大元素。
+\item[\textbf{6.4}] 对正整数 $n$，分别使用（1）数学归纳法；（2）把顺序和 $1+3+\cdots+(2n-1)$ 与倒序和 $(2n-1)+(2n-3)+\cdots+1$ 相加，证明
+\[
+1+3+5+\cdots+(2n-1)=n^2.
+\]
+\item[\textbf{6.5}] 用归纳法证明对每个正整数 $n$，
+\[
+1+5+9+\cdots+(4n-3)=2n^2-n.
+\]
+\item[\textbf{6.6}] （a）前述 $1^2+2^2+\cdots+n^2$ 计数 $n\times n$ 方格中的全部正方形子方格。说明 $1^3+2^3+\cdots+n^3$ 有什么几何计数意义。（b）用归纳法证明
+\[
+1^3+2^3+\cdots+n^3=\frac{n^2(n+1)^2}{4}.
+\]
+\item[\textbf{6.7}] 由习题~6.4、6.5 启发，提出另一求和公式，并用归纳法证明。
+\item[\textbf{6.8}] 求出 $1+4+7+\cdots+(3n-2)$ 的公式，并用归纳法验证。
+\item[\textbf{6.9}] 证明：对每个正整数 $n$，
+\[
+1\cdot3+2\cdot4+3\cdot5+\cdots+n(n+2)
+=\frac{n(n+1)(2n+7)}6.
+\]
+\item[\textbf{6.10}] 设实数 $r\ne1$，用归纳法证明
+\[
+a+ar+ar^2+\cdots+ar^{n-1}=\frac{a(1-r^n)}{1-r}
+\]
+对每个正整数 $n$ 成立。
+\item[\textbf{6.11}] 证明：对每个正整数 $n$，
+\[
+\frac1{3\cdot4}+\frac1{4\cdot5}+\cdots+
+\frac1{(n+2)(n+3)}=\frac{n}{3n+9}.
+\]
+\item[\textbf{6.12}] 在正整数论域上，考虑开放语句
+\[
+P(n):\quad 9+13+\cdots+(4n+5)=\frac{4n^2+14n+1}{2}.
+\]
+（a）验证任意正整数 $k$ 的 $P(k)\Rightarrow P(k+1)$；
+（b）$\forall n\in\mathbb N,P(n)$ 真吗？
+\item[\textbf{6.13}] 用归纳法证明 $1\cdot1!+2\cdot2!+\cdots+n\cdot n!=(n+1)!-1$。
+\item[\textbf{6.14}] 用归纳法证明对每个正整数 $n$，
+\[
+2!\cdot4!\cdot6!\cdots(2n)!\ge[(n+1)!]^n.
+\]
+\item[\textbf{6.15}] 用归纳法证明对每个正整数 $n$，
+\[
+\sqrt{\frac11}+\sqrt{\frac12}+\cdots+\sqrt{\frac1n}\le2\sqrt n-1.
+\]
+\item[\textbf{6.16}] 证明对每个正整数 $n$，
+\[
+7\mid(3^{4n+1}-5^{2n-1}).
+\]
+\end{enumerate}
+
+% --- 原分节 ch06-generalized-induction.tex ---
+% 原书第6.2节，印刷162—170页：一般化归纳法、集合运算与习题6.17—6.32
+\section{更一般的数学归纳法原理}\label{sec:generalized-induction}
+上一节的数学归纳法从正整数 $1$ 开始。然而许多问题的论域是从固定整数 $m$ 开始的
+\[
+S=\{i\in\mathbb Z:i\ge m\},
+\]
+其中 $m$ 未必等于 $1$。类似的归纳法仍然适用。
+
+\noindent\textbf{定理 6.7}\quad 对每个整数 $m$，集合
+\[
+S=\{i\in\mathbb Z:i\ge m\}
+\]
+是良序集。
+
+证明留作习题~6.17。基于这一定理，可把归纳法的基础步骤由 $n=1$ 改为 $n=m$。
+
+\noindent\textbf{定理 6.8（数学归纳法原理的一般形式）}\quad 固定整数 $m$，设 $S=\{i\in\mathbb Z:i\ge m\}$。对每个 $n\in S$，令 $P(n)$ 为一个命题。如果
+\begin{enumerate}
+\item[(1)] $P(m)$ 为真；
+\item[(2)] 对每个 $k\in S$，蕴含 $P(k)\Rightarrow P(k+1)$ 均为真，
+\end{enumerate}
+那么对所有 $n\in S$，命题 $P(n)$ 都为真。其证明与定理~6.2 完全类似。
+
+\noindent\textbf{结论 6.9}\quad 对每个非负整数 $n$，有
+\[
+2^n>n.
+\]
+\begin{proof}
+用以 $m=0$ 为起点的归纳法。$n=0$ 时，$2^0=1>0$。设 $2^k>k$，其中 $k\ge0$。若 $k=0$，直接验证 $2^{k+1}=2>1$。若 $k\ge1$，则
+\[
+2^{k+1}=2\cdot2^k>2k\ge k+1.
+\]
+故对每个非负整数 $n$，$2^n>n$。
+\end{proof}
+这里需要把 $k=0$ 单独处理，因为由 $k\ge1$ 才能推出 $2k\ge k+1$。这不是对归纳法的破坏，而是归纳步骤中合法的分类讨论。
+
+下一个例子比较 $2^n$ 与 $n^2$。计算 $n=0,1,\ldots,6$ 的值可发现，$n=2,4$ 时二者相等，$n=3$ 时 $2^n<n^2$，但似乎从 $n=5$ 起总有 $2^n>n^2$。
+
+\noindent\textbf{结论 6.10}\quad 对每个整数 $n\ge5$，
+\[
+2^n>n^2.
+\]
+\begin{proof}
+以 $m=5$ 为起点。$n=5$ 时 $2^5=32>25=5^2$。假设 $2^k>k^2$（$k\ge5$），则
+\begin{align*}
+2^{k+1}&=2\cdot2^k>2k^2=k^2+k^2\\
+&\ge k^2+5k=k^2+2k+3k\\
+&\ge k^2+2k+15>k^2+2k+1=(k+1)^2.
+\end{align*}
+归纳步骤成立，结论得证。
+\end{proof}
+
+\noindent\textbf{结论 6.11}\quad 对每个非负整数 $n$，
+\[
+3\mid(2^{2n}-1).
+\]
+\begin{proof}
+$n=0$ 时，$2^0-1=0$，可被 $3$ 整除。设 $3\mid(2^{2k}-1)$，则存在整数 $a$，使 $2^{2k}-1=3a$。于是
+\begin{align*}
+2^{2(k+1)}-1
+&=4\cdot2^{2k}-1\\
+&=4(2^{2k}-1)+3\\
+&=4(3a)+3=3(4a+1).
+\end{align*}
+所以归纳步骤成立。
+\end{proof}
+也可以不用归纳法：因为 $2^n$ 不被 $3$ 整除，依据结论~4.6（a）有 $3\mid[(2^n)^2-1]$。
+
+\noindent\textbf{结论 6.12}\quad 对每个非负整数 $n$，
+\[
+9\mid(4^{3n}-1).
+\]
+\begin{proof}
+当 $n=0$ 时被整除数为 $0$。设 $4^{3k}-1=9a$，其中 $a\in\mathbb Z$。则
+\begin{align*}
+4^{3(k+1)}-1
+&=64\cdot4^{3k}-1\\
+&=64(4^{3k}-1)+63\\
+&=9(64a+7).
+\end{align*}
+因此命题对所有非负整数成立。
+\end{proof}
+
+还记得正整数的阶乘：
+\[
+n!=n(n-1)\cdots2\cdot1,\qquad0!=1.
+\]
+数列 $1,3,5,\ldots,2n-1$ 恰好是 $1$ 到 $2n$ 中的 $n$ 个奇整数。将 $(2n)!$ 中的所有偶因子分出一个 $2$，便得到
+\[
+(2n)!=2^nn!\cdot\bigl(1\cdot3\cdot5\cdots(2n-1)\bigr).
+\]
+
+\noindent\textbf{结论 6.13}\quad 对每个正整数 $n$，
+\[
+1\cdot3\cdot5\cdots(2n-1)=\frac{(2n)!}{2^nn!}.
+\]
+\begin{proof}
+$n=1$ 时两边都等于 $1$。设对 $k\ge1$ 公式成立，则
+\begin{align*}
+1\cdot3\cdots(2k-1)(2k+1)
+&=\frac{(2k)!}{2^kk!}(2k+1)\\
+&=\frac{(2k+1)!}{2^kk!}\\
+&=\frac{(2k+2)!}{2^{k+1}(k+1)!}.
+\end{align*}
+最后一步同时在分子、分母中补入因子 $2(k+1)=2k+2$，故归纳完成。
+\end{proof}
+
+\noindent\textbf{结论 6.14}\quad 对整数 $x$，每个整数 $n\ge2$ 都满足
+\[
+x^n\text{ 为偶数}\quad\Longleftrightarrow\quad x\text{ 为偶数}.
+\]
+\begin{proof}
+若 $x=2y$ 为偶数，显然 $x^n=2(yx^{n-1})$ 为偶数。反方向对 $n\ge2$ 归纳。基础步骤 $n=2$ 是定理~3.12。假设「$x^{k}$ 偶蕴含 $x$ 偶」成立。若 $x^{k+1}=x\cdot x^k$ 为偶数，依据定理~3.17，$x$ 偶或 $x^k$ 偶；后一种情形由归纳假设也推出 $x$ 偶。
+\end{proof}
+
+\noindent\textbf{定理 6.15（有限族的德摩根律）}\quad 若 $A_1,\ldots,A_n$ 为 $n\ge2$ 个集合，则
+\[
+\overline{A_1\cup A_2\cup\cdots\cup A_n}
+=\overline A_1\cap\overline A_2\cap\cdots\cap\overline A_n.
+\]
+\begin{proof}
+对集合的个数 $n$ 归纳。当 $n=2$ 时，这是定理~4.22 的德摩根律。假设对于\emph{任意} $k$ 个集合 $B_1,\ldots,B_k$ 都成立。现在任取 $k+1$ 个集合 $S_1,\ldots,S_{k+1}$，则
+\begin{align*}
+\overline{S_1\cup\cdots\cup S_{k+1}}
+&=\overline{(S_1\cup\cdots\cup S_k)\cup S_{k+1}}\\
+&=\overline{S_1\cup\cdots\cup S_k}\cap\overline S_{k+1}\\
+&=(\overline S_1\cap\cdots\cap\overline S_k)\cap\overline S_{k+1}.
+\end{align*}
+故归纳成立。
+\end{proof}
+\noindent\textbf{证明分析}\quad 归纳假设必须适用于\emph{任意} $k$ 个集合，而不只是某个事先给出的特定 $A_1,\ldots,A_k$。因此证明中有意使用不同的字母 $B_i,S_i$ 以免暗示新的一族集合必须包含原先的一族。\hfill$\diamond$
+
+\noindent\textbf{定理 6.16}\quad 如果有限集 $A$ 有 $n\ge0$ 个元素，那么幂集的基数为
+\[
+|\mathcal P(A)|=2^n.
+\]
+\begin{proof}
+对 $n\ge0$ 归纳。$n=0$ 时，$A=\varnothing$，而 $\mathcal P(A)=\{\varnothing\}$，所以基数为 $1=2^0$。
+
+设命题对任意 $k$ 元集合成立。任取
+$C=\{c_1,\ldots,c_{k+1}\}$。$C$ 的子集分成两类：不含 $c_{k+1}$ 的子集，与含 $c_{k+1}$ 的子集。第一类恰是 $\{c_1,\ldots,c_k\}$ 的子集，共 $2^k$ 个；第二类每个都可唯一写成 $D\cup\{c_{k+1}\}$，其中 $D\subseteq\{c_1,\ldots,c_k\}$，也有 $2^k$ 个。总数为
+\[
+2^k+2^k=2^{k+1}.
+\]
+\end{proof}
+
+\subsection*{第 6.2 节习题}
+\begin{enumerate}
+\item[\textbf{6.17}] 证明定理~6.7：对于整数 $m$，集合 $\{i\in\mathbb Z:i\ge m\}$ 为良序集。提示：对其任意非空子集 $T$，或者 $T\subseteq\mathbb N$，或者 $T-\mathbb N$ 是非空有限集。
+\item[\textbf{6.18}] 证明对所有整数 $n\ge10$，$2^n>n^3$。
+\item[\textbf{6.19}] 对每个整数 $n\ge2$，若实数 $x_1,\ldots,x_n$ 的积为 $0$，证明至少有一个 $x_i=0$。可用两实数的零乘积性质。
+\item[\textbf{6.20}] （a）用归纳法证明每个非空有限实数集都有最大元素。（b）利用（a）证明每个非空有限实数集都有最小元素。
+\item[\textbf{6.21}] 对每个非负整数 $n$，证明 $4\mid(5^n-1)$。
+\item[\textbf{6.22}] 对每个正整数 $n$，证明 $3^n>n^2$。
+\item[\textbf{6.23}] 对每个非负整数 $n$，证明 $7\mid(3^{2n}-2^n)$。
+\item[\textbf{6.24}] 证明伯努利不等式：若实数 $x>-1$ 且 $n$ 为正整数，则 $(1+x)^n\ge1+nx$。
+\item[\textbf{6.25}] 对每个整数 $n\ge4$，证明 $n!>2^n$。
+\item[\textbf{6.26}] 对每个非负整数 $n$，证明 $81\mid(10^{n+1}-9n-10)$。
+\item[\textbf{6.27}] 对每个正整数 $n$，证明
+\[
+1+\frac14+\frac19+\cdots+\frac1{n^2}\le2-\frac1n.
+\]
+\item[\textbf{6.28}] 已知习题~4.6 的结论：若整数 $a$ 满足 $3\mid2a$，则 $3\mid a$。证明其推广：对每个正整数 $n$，若 $3\mid 2^na$，则 $3\mid a$。
+\item[\textbf{6.29}] 对 $n\ge2$ 个集合 $A_1,\ldots,A_n$，证明
+\[
+\overline{A_1\cap A_2\cap\cdots\cap A_n}
+=\overline A_1\cup\overline A_2\cup\cdots\cup\overline A_n.
+\]
+\item[\textbf{6.30}] 设 $n\ge2$、$m\ge1$，且整数 $a_1,\ldots,a_m,b_1,\ldots,b_m$ 满足对所有 $1\le i\le m$，$a_i\equiv b_i\pmod n$。利用同余的加法、乘法性质及归纳法证明
+（a）$\sum_{i=1}^m a_i\equiv\sum_{i=1}^m b_i\pmod n$；
+（b）$\prod_{i=1}^m a_i\equiv\prod_{i=1}^m b_i\pmod n$。
+\item[\textbf{6.31}] 对任意 $n\ge1$ 个正实数 $a_1,\ldots,a_n$，证明
+\[
+\left(\sum_{i=1}^n a_i\right)\left(\sum_{i=1}^n\frac1{a_i}\right)\ge n^2.
+\]
+\item[\textbf{6.32}] 对任意 $n\ge2$ 个正实数 $a_1,\ldots,a_n$，证明
+\begin{equation}\label{eq:ch6-inequality-square}
+(n-1)\sum_{i=1}^n a_i^2\ge2\sum_{1\le i<j\le n}a_ia_j.
+\end{equation}
+例如当 $n=4$，即
+\[
+3(a_1^2+a_2^2+a_3^2+a_4^2)
+\ge2(a_1a_2+a_1a_3+a_1a_4+a_2a_3+a_2a_4+a_3a_4).
+\]
+\end{enumerate}
+
+% --- 原分节 ch06-strong-induction.tex ---
+% 原书第6.3节，印刷170—174页
+\section{强数学归纳法原理}\label{sec:strong-mathematical-induction}
+归纳法还有一种常用形式，称为\emph{强数学归纳法}，也称\emph{强归纳法}或\emph{第二数学归纳法}。普通归纳法的归纳假设只包括 $P(k)$，而强归纳法允许在证明 $P(k+1)$ 时，同时假设 $P(1),P(2),\ldots,P(k)$ 都成立。
+
+\noindent\textbf{定理 6.17（强数学归纳法原理）}\quad 对每个正整数 $n$，令 $P(n)$ 为一个命题。若
+\begin{enumerate}
+\item[(a)] $P(1)$ 成立；
+\item[(b)] 对每个正整数 $k$，只要 $P(i)$ 对所有 $1\le i\le k$ 成立，便可推出 $P(k+1)$；
+\end{enumerate}
+则对每个正整数 $n$，$P(n)$ 都成立。
+
+同普通归纳法一样，强归纳法也是良序原理的推论。两种归纳法的结论完全相同；区别只在于强归纳法的归纳假设更充分。当要证明 $P(k+1)$，而仅凭 $P(k)$ 不够、必须利用更早的 $P(k-1)$ 等命题时，强归纳法往往自然适用。
+
+\noindent\textbf{定理 6.18（强归纳法的一般形式）}\quad 固定整数 $m$，令 $S=\{i\in\mathbb Z:i\ge m\}$。对每个 $n\in S$，令 $P(n)$ 为命题。若
+\begin{enumerate}
+\item[(1)] $P(m)$ 成立；
+\item[(2)] 对每个 $k\in S$，由全部 $m\le i\le k$ 的 $P(i)$ 可以推出 $P(k+1)$，
+\end{enumerate}
+则对所有 $n\in S$，命题 $P(n)$ 均成立。
+
+强归纳法尤其适合处理\emph{递归定义的数列}。数列既可通过显式公式定义，例如 $a_n=1/n$、$a_n=(-1)^n/n^2$ 或 $a_n=n^3+n$，也可以通过给出初始项及\emph{递推关系}来定义。例如规定
+\[
+a_1=1,\quad a_2=3,\quad a_n=2a_{n-1}-a_{n-2}\quad(n\ge3).
+\]
+从初始值计算有 $a_3=5,a_4=7,a_5=9,a_6=11$，据此猜测 $a_n=2n-1$。
+
+\noindent\textbf{结论 6.19}\quad 若数列 $\{a_n\}$ 满足
+\[
+a_1=1,\quad a_2=3,\quad a_n=2a_{n-1}-a_{n-2}\quad(n\ge3),
+\]
+则对所有正整数 $n$，$a_n=2n-1$。
+\begin{proof}
+用强归纳法。$n=1$ 时 $a_1=1=2\cdot1-1$。任取 $k\ge1$，假设对每个 $1\le i\le k$ 都有 $a_i=2i-1$。若 $k=1$，则 $a_{k+1}=a_2=3=2(k+1)-1$。若 $k\ge2$，由递推关系，
+\[
+a_{k+1}=2a_k-a_{k-1}
+=2(2k-1)-(2k-3)=2k+1,
+\]
+所以公式在 $k+1$ 时也成立。结论得证。
+\end{proof}
+
+\noindent\textbf{证明分析}\quad 当 $k=1$ 时不能使用需要 $a_{k-1}$ 的递推关系，因为它只在下标至少为 $3$ 时成立。$k\ge2$ 时同时需要 $a_k$ 和 $a_{k-1}$ 的表达式，这正是强归纳假设提供的额外信息。\hfill$\diamond$
+
+\noindent\textbf{例 6.20}\quad 数列由
+\[
+a_1=1,\quad a_2=4,\quad a_n=2a_{n-1}-a_{n-2}+2\quad(n\ge3)
+\]
+递归定义。猜测通项公式，并证明之。
+
+\noindent\textbf{解}\quad
+\[
+a_3=2\cdot4-1+2=9,\quad
+a_4=2\cdot9-4+2=16,\quad
+a_5=2\cdot16-9+2=25.
+\]
+因此猜测 $a_n=n^2$。下面验证。\hfill$\diamond$
+
+\noindent\textbf{结论 6.21}\quad 对例~6.20 定义的数列，$a_n=n^2$ 对所有正整数 $n$ 成立。
+\begin{proof}
+$n=1$ 时，$a_1=1=1^2$。假设 $a_i=i^2$ 对所有 $1\le i\le k$ 成立。若 $k=1$，已知 $a_2=4=(k+1)^2$；若 $k\ge2$，则
+\begin{align*}
+a_{k+1}&=2a_k-a_{k-1}+2\\
+&=2k^2-(k-1)^2+2=(k+1)^2.
+\end{align*}
+由强归纳法，公式成立。
+\end{proof}
+
+下面再次考虑一类整数表示问题，与第~5~章的结论~5.26 相似。
+
+\noindent\textbf{结论 6.22}\quad 对每个整数 $n\ge8$，存在非负整数 $a,b$，使 $n=3a+5b$。
+\begin{proof}
+用从 $n=8$ 开始的强归纳法。$8=3\cdot1+5\cdot1$。假设对 $8\le i\le k$ 均存在所需表示。要证明 $k+1$ 可表示：
+
+若 $k+1=9$，可取 $a=3,b=0$；若 $k+1=10$，可取 $a=0,b=2$。否则 $k+1\ge11$，令 $j=k+1-3$，则
+\[
+8\le j<k+1.
+\]
+由强归纳假设，$j=3a+5b$（$a,b\ge0$），于是
+\[
+k+1=j+3=3(a+1)+5b.
+\]
+所以结论对所有 $n\ge8$ 成立。
+\end{proof}
+
+\noindent\textbf{结论 6.23}\quad 设非零实数 $r$ 满足 $r+1/r$ 为整数。那么对每个正整数 $n$，
+\[
+r^n+\frac1{r^n}\in\mathbb Z.
+\]
+\begin{proof}
+令 $m_n=r^n+r^{-n}$。$m_1$ 为整数。要使用强归纳法，假设 $m_i$ 在 $1\le i\le k$ 时均为整数。当 $k=1$，直接有
+\[
+m_2=(r+r^{-1})^2-2=m_1^2-2\in\mathbb Z.
+\]
+若 $k\ge2$，则
+\[
+m_{k+1}=(r^k+r^{-k})(r+r^{-1})-(r^{k-1}+r^{-(k-1)})
+=m_km_1-m_{k-1}.
+\]
+右端为整数，故 $m_{k+1}$ 为整数。由强归纳法，结论成立。
+\end{proof}
+
+\subsection*{第 6.3 节习题}
+\begin{enumerate}
+\item[\textbf{6.33}] 设递推数列满足 $a_1=1$、$a_n=2a_{n-1}$（$n\ge2$）。猜测通项公式并证明。
+\item[\textbf{6.34}] 设 $a_1=1,a_2=2$，且 $a_n=a_{n-1}+2a_{n-2}$（$n\ge3$）。猜测通项公式并证明。
+\item[\textbf{6.35}] 设 $a_1=1,a_2=4,a_3=9$，且对 $n\ge4$，
+\[
+a_n=a_{n-1}-a_{n-2}+a_{n-3}+2(2n-3).
+\]
+猜测通项公式并证明。
+\item[\textbf{6.36}] 考虑斐波那契数列 $F_1,F_2,\ldots$，前六项为 $1,1,2,3,5,8$。（a）用递推式定义该数列。（b）证明 $2\mid F_n$ 当且仅当 $3\mid n$。
+\item[\textbf{6.37}] 第~5~章习题~5.52 要求证明：对所有整数 $n\ge12$，存在非负整数 $a,b$，使 $n=3a+7b$。现在改用强数学归纳法证明之。
+\item[\textbf{6.38}] 令 $S=\{i\in\mathbb Z:i\ge2\}$，设 $P\subseteq S$ 满足 $2,3\in P$，并且对任意 $n\in S$，要么 $n\in P$，要么 $n=ab$（其中 $a,b\in S$）。用强归纳法证明：每个 $n\in S$ 要么属于 $P$，要么是若干个 $P$ 中元素之积。注：若 $P$ 取素数集，则得到第~12~章定理~12.17 的相关结论。
+\item[\textbf{6.39}] 证明存在奇整数 $m$，使对所有奇整数 $n\ge m$，$n$ 可表示为 $3a+11b$ 或 $5c+7d$，其中 $a,b,c,d$ 均为非负整数。
+\end{enumerate}
+
+% --- 原分节 ch06-minimum-counterexample.tex ---
+% 原书第6.4节，印刷174—177页
+\section{最小反例法}\label{sec:minimum-counterexample}
+数学归纳法用于证明涉及正整数（或从某个整数起向上延伸的整数）的全称命题。反证法则允许先假设某个全称命题为假；根据良序原理，如果
+\[
+\forall n\in\mathbb N,\ P(n)
+\]
+为假，就有一个\emph{最小}正整数 $m$ 使 $P(m)$ 为假，而对每个 $1\le n<m$，$P(n)$ 都为真。利用这个最小性得到矛盾的方法称为\emph{最小反例法}。
+
+最小反例法实际上是反证法的特殊形式，与数学归纳法关系密切。
+
+\noindent\textbf{结论 6.24}\quad 对每个正整数 $n$，
+\[
+6\mid(n^3-n).
+\]
+\begin{proof}
+反设命题不成立。由良序原理，有最小正整数 $m$ 满足 $6\nmid(m^3-m)$。直接检查 $n=1,2$ 时有
+\[
+1^3-1=0,\qquad2^3-2=6,
+\]
+都能被 $6$ 整除，故 $m\ge3$。写 $m=k+2$，其中 $1\le k<m$。由 $m$ 最小，$6\mid(k^3-k)$，设 $k^3-k=6x$，$x\in\mathbb Z$。于是
+\begin{align*}
+m^3-m
+&=(k+2)^3-(k+2)\\
+&=(k^3-k)+6k^2+12k+6\\
+&=6(x+k^2+2k+1).
+\end{align*}
+因此 $6\mid(m^3-m)$，矛盾。
+\end{proof}
+
+\noindent\textbf{证明分析}\quad 这里特意先检查 $n=1,2$，以便把最小反例写为 $m=k+2$，使展开式的新增项都能被 $6$ 整除。若只检查 $n=1$，写 $m=k+1$，则
+\[
+m^3-m=(k^3-k)+3k(k+1).
+\]
+还须另外证明 $k(k+1)$ 为偶数，才能完成论证。可见证明策略与所选的代数变形有关。\hfill$\diamond$
+
+\noindent\textbf{结论 6.25}\quad 对每个非负整数 $n$，
+\[
+3\mid(2^{2n}-1).
+\]
+\begin{proof}
+反设有非负整数 $n$ 使 $3\nmid(2^{2n}-1)$。非负整数集是良序集，所以存在最小反例 $m$。$n=0$ 时被整除数为 $0$，故 $m\ge1$。写 $m=k+1$，其中 $0\le k<m$。由于最小性，
+\[
+2^{2k}-1=3x
+\]
+对某个整数 $x$ 成立。于是
+\[
+2^{2m}-1=2^{2k+2}-1=4(3x+1)-1=3(4x+1),
+\]
+与 $m$ 为反例矛盾。
+\end{proof}
+
+\noindent\textbf{结论 6.26}\quad 对每个正整数 $n$，
+\[
+1+2+\cdots+n=\frac{n(n+1)}2.
+\]
+\begin{proof}
+反设存在正整数 $n$ 使公式不成立。取最小反例 $m$。由于 $n=1$ 时公式成立，$m\ge2$。令 $m=k+1$，其中 $1\le k<m$。由最小性，前 $k$ 项和等于 $k(k+1)/2$，于是
+\[
+1+2+\cdots+m
+=\frac{k(k+1)}2+(k+1)
+=\frac{(k+1)(k+2)}2
+=\frac{m(m+1)}2,
+\]
+与最小反例假设矛盾。
+\end{proof}
+
+\subsection*{第 6.4 节习题}
+\begin{enumerate}
+\item[\textbf{6.40}] 用最小反例法证明结论~6.23：若非零实数 $r$ 满足 $r+1/r$ 为整数，则对每个正整数 $n$，$r^n+r^{-n}$ 也是整数。
+\item[\textbf{6.41}] 用最小反例法证明：对所有正整数 $n$，
+\[
+1+3+5+\cdots+(2n-1)=n^2.
+\]
+\item[\textbf{6.42}] 证明：对所有整数 $n$，$5\mid(n^5-n)$。
+\item[\textbf{6.43}] 用最小反例法证明：对每个非负整数 $n$，$3\mid(2^n+2^{n+1})$。
+\item[\textbf{6.44}] 用最小反例法证明：对所有整数 $n\ge5$，$2^n>n^2$。
+\item[\textbf{6.45}] 证明：对每个正整数 $n$，$12\mid(n^4-n^2)$。
+\item[\textbf{6.46}] 令 $S=\{2^n:n\in\mathbb Z,\ n\ge0\}$。用最小反例法证明：对每个 $n\in\mathbb N$，存在子集 $S_n\subseteq S$，使
+\[
+\sum_{i\in S_n}i=n.
+\]
+\item[\textbf{6.47}] 用最小反例法证明：对每个正整数 $n$，
+\[
+6\mid7n(n^2-1).
+\]
+\end{enumerate}
+
+% --- 原分节 ch06-supplemental-exercises.tex ---
+% 原书第6章补充习题，印刷178—180页；题号6.48—6.73
+\section*{第 6 章补充习题}\addcontentsline{toc}{section}{第 6 章补充习题}
+\begin{enumerate}
+\item[\textbf{6.48}] 用数学归纳法证明对每个正整数 $n$，
+\[
+1\cdot2+2\cdot3+3\cdot4+\cdots+n(n+1)
+=\frac{n(n+1)(n+2)}3.
+\]
+\item[\textbf{6.49}] 证明：对每个正整数 $n$，$4^n>n^3$。
+\item[\textbf{6.50}] 证明：对每个正整数 $n$，$24\mid(5^{2n}-1)$。
+\item[\textbf{6.51}] 根据结论~6.5，对每个正整数 $n$，
+\[
+1^2+2^2+\cdots+n^2=\frac{n(n+1)(2n+1)}6.
+\]
+（a）利用此式求出 $2^2+4^2+6^2+\cdots+(2n)^2$ 的求和公式；
+（b）利用原式和（a），求出 $1^2+3^2+5^2+\cdots+(2n-1)^2$ 的公式；
+（c）利用（a）（b）求出
+\[
+1^2-2^2+3^2-4^2+\cdots+(-1)^{n+1}n^2
+\]
+的公式；
+（d）用归纳法验证（b）（c）的公式。
+\item[\textbf{6.52}] 用强归纳法证明：对每个整数 $n\ge28$，存在非负整数 $x,y$，使 $n=5x+8y$。
+\item[\textbf{6.53}] 用数学归纳法证明：存在正整数 $m$，使对每个整数 $n\ge m$，存在正整数 $x,y$，满足 $n=3x+5y$。
+\item[\textbf{6.54}] 用数学归纳法证明：存在正整数 $m$，使对每个整数 $n\ge m$，存在整数 $x,y\ge2$，满足 $n=2x+3y$。
+\item[\textbf{6.55}] 实数数列 $\{a_n\}$ 由
+\[
+a_1=1,\quad a_2=2,\quad
+a_n=\sum_{i=1}^{n-1}(i-1)a_i\quad(n\ge3)
+\]
+递归定义。证明对每个整数 $n\ge3$，$a_n=(n-1)!$。
+\item[\textbf{6.56}] 设数列前四项为 $a_1=2,a_2=5,a_3=9,a_4=14$，依此类推。
+（a）找出对所有 $n\ge2$ 成立的、用 $a_{n-1}$ 表示 $a_n$ 的递推式。
+（b）猜测显式通项公式并证明之。
+\item[\textbf{6.57}] \emph{有限归纳法原理}：固定正整数 $m$，设 $S=\{1,2,\ldots,m\}$，$P(n)$ 为论域 $S$ 上的命题。如果（a）$P(1)$ 为真，且（b）每个 $1\le k<m$ 都满足 $P(k)\Rightarrow P(k+1)$，则每个 $n\in S$ 都满足 $P(n)$。
+
+用有限归纳法证明：令 $S=\{1,2,\ldots,24\}$，对每个整数 $1\le t\le300$，都存在子集 $S_t\subseteq S$，使
+\[
+\sum_{i\in S_t}i=t.
+\]
+\item[\textbf{6.58}] 评析以下声称的归纳证明。
+
+\noindent\textbf{结论}\quad 对所有正整数 $n$，
+\[
+1+3+5+\cdots+(2n-1)=n^2.
+\]
+\noindent\textbf{声称的证明}\quad 首先验证 $n=1$。设 $k$ 为正整数，且
+\[
+1+3+\cdots+(2k-1)=k^2.
+\]
+为了证明 $n=k+1$ 时的式子，从目标等式开始：
+\begin{align*}
+1+3+\cdots+(2k+1)&=(k+1)^2\\
+1+3+\cdots+(2k-1)+(2k+1)&=(k+1)^2\\
+k^2+(2k+1)&=(k+1)^2\\
+(k+1)^2&=(k+1)^2.
+\end{align*}
+\item[\textbf{6.59}] 阅读下述证明，说明证明了哪一个结果，并指出所用证明方法。
+
+\noindent\textbf{证明}\quad 反设存在正整数 $n$，使 $8\nmid(3^{2n}-1)$。取最小反例 $m$。$n=1$ 时 $3^2-1=8$，因此 $m\ge2$。令 $m=k+1$，则 $1\le k<m$，由最小性
+\[
+3^{2k}-1=8x
+\]
+对某个整数 $x$ 成立。故
+\[
+3^{2m}-1=9(3^{2k})-1=9(8x+1)-1=8(9x+1),
+\]
+矛盾。
+\item[\textbf{6.60}] 阅读下述证明，说明证明了什么结果，并指出所用证明方法。
+
+\noindent\textbf{证明}\quad 已知 $a_1=8=3\cdot1+5$、$a_2=11=3\cdot2+5$。假设对 $1\le i\le k$ 都有 $a_i=3i+5$，其中 $k\ge2$。因 $k+1\ge3$，
+\[
+\begin{aligned}
+a_{k+1}&=5a_k-4a_{k-1}-9\\
+&=5(3k+5)-4(3k+2)-9\\
+&=3k+8=3(k+1)+5.
+\end{aligned}
+\]
+\item[\textbf{6.61}] $n$ 边形指有 $n$ 条边的多边形。已知三角形内角和为 $180^\circ$。用归纳法证明：对每个整数 $n\ge3$，$n$ 边形内角和为 $(n-2)\cdot180^\circ$。
+\item[\textbf{6.62}] 数列由
+\[
+a_1=1,\ a_2=2,\ a_3=3,\quad a_n=2a_{n-1}-a_{n-3}\ (n\ge4)
+\]
+递归定义。证明对每个整数 $n\ge3$，$a_n=a_{n-1}+a_{n-2}$。
+\item[\textbf{6.63}] 数列由 $a_1=1,a_2=2$ 及
+$a_n=a_{n-1}/a_{n-2}$（$n\ge3$）递归定义。
+（a）证明对每个正整数 $n$，
+\[
+a_n=\begin{cases}
+1,&n\equiv1,4\pmod6,\\
+2,&n\equiv2,3\pmod6,\\
+\frac12,&n\equiv0,5\pmod6;
+\end{cases}
+\]
+（b）证明对每个非负整数 $j$，
+\[
+\sum_{i=1}^6a_{j+i}=7.
+\]
+\item[\textbf{6.64}] 设 $x\in\mathbb R,x\ge3$。证明：对每个整数 $n\ge3$，
+\[
+(1+x)^n\ge\frac{n(n-1)(n-2)}6\,x^3.
+\]
+\item[\textbf{6.65}] 用归纳法证明对每个正整数 $n$，
+\[
+\sum_{j=1}^n\left(\sum_{i=1}^ji\right)
+=\frac{n(n+1)(n+2)}6.
+\]
+\item[\textbf{6.66}] 证明对每个正整数 $n$，
+\[
+\sum_{j=1}^n\left(\sum_{i=1}^j(2i-1)\right)
+=\frac{n(n+1)(2n+1)}6.
+\]
+\item[\textbf{6.67}] 证明存在奇整数 $m$，使对每个奇整数 $n\ge m$，存在正整数 $a,b,c$，满足 $n=3a+5b+7c$。
+\item[\textbf{6.68}] 因为 $2\cdot1+3\cdot1+5\cdot1=10$，所以有正整数 $a,b,c$ 使 $2a+3b+5c=10$。
+（a）证明不存在正整数 $a,b,c$ 使 $2a+3b+5c=11$。
+（b）用归纳法证明：对所有整数 $n\ge12$，存在正整数 $a,b,c$，使 $2a+3b+5c=n$。
+\item[\textbf{6.69}] 设 $\{a_n\}$ 是列举全部有理数的一个数列。对每个有理数 $a_n$，$P(a_n)$ 是命题。若 $P(a_1)$ 为真，且对任意有理数 $a_k$，由 $P(a_k)$ 真可推出 $P(a_{k+1})$ 真，那么是否能够断定所有有理数 $a_n$ 均满足 $P(a_n)$？说明理由。
+\item[\textbf{6.70}] （a）分别求出
+\[
+\frac1{1\cdot3}+\frac1{3\cdot5},\quad
+\frac1{1\cdot3}+\frac1{3\cdot5}+\frac1{5\cdot7},
+\]
+以及再加上 $\frac1{7\cdot9}$ 的值。
+（b）据此猜测对每个正整数 $n$，
+\[
+\frac1{1\cdot3}+\frac1{3\cdot5}+\cdots+
+\frac1{(2n-1)(2n+1)}
+\]
+的简化公式；（c）用归纳法验证。
+\item[\textbf{6.71}] 令 $S=2+7+12+\cdots+(5n-3)$，其中 $n\in\mathbb N$。
+（a）将其倒序写成 $(5n-3)+(5n-8)+\cdots+7+2$，求出 $S$ 的公式；
+（b）用归纳法证明公式。
+\item[\textbf{6.72}] （a）由勾股数 $(3,4,5)$，已知 $3^2+4^2=5^2=25$，求 $30^2+40^2$。
+（b）分别对 $10,10^2,10^3$，找出不同的正整数 $a,b$，使 $a^2+b^2$ 等于该数。
+（c）用数学归纳法证明：对每个正整数 $n$，都存在不同的正整数 $a,b$，使
+\[
+a^2+b^2=10^n.
+\]
+\item[\textbf{6.73}] 结论~4.6（a）指出：若整数 $x$ 不被 $3$ 整除，则 $3\mid(x^2-1)$。特别地，若 $x\equiv1\pmod3$，则 $x^2\equiv1\pmod3$。用最小反例法证明：对正整数 $x$，若 $x\equiv1\pmod6$，则 $x^3\equiv1\pmod{18}$。
+\end{enumerate}
+
+本章配套演示材料：\url{https://goo.gl/kRsRfB}。
+

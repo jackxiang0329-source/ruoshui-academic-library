@@ -1,0 +1,327 @@
+% Raffoul (2025), 原PDF物理296—304页；§5.2方程组的稳定性正文、定义5.2.1—5.2.3、
+% 定理5.2.1、例5.6—5.12，及原书数学疑点注记。源页已逐页核对。
+\section{方程组的稳定性}
+
+考虑非自治差分方程组
+\begin{equation}
+\mathbf x(n+1)=\mathbf f(n,\mathbf x(n)),
+\qquad \mathbf x(n_0)=\mathbf x_0,
+\tag{5.2.1}\label{eq:raffoul-5-2-1}
+\end{equation}
+其中 $\mathbf f:[0,\infty)\times D\to\mathbb R^k$，
+$D\subset\mathbb R^k$ 为开集。
+若向量 $\mathbf x^*\in\mathbb R^k$ 满足
+\[
+\mathbf f(n,\mathbf x^*)=\mathbf x^*
+\]
+（对全部所考虑的 $n$），则称它为系统~\eqref{eq:raffoul-5-2-1}
+的\textbf{平衡解}、\textbf{常值解}或\textbf{平衡点}。
+
+为了研究零解，将每一个非零平衡点平移到原点。
+令
+\[
+\widetilde{\mathbf x}(n)=\mathbf x(n)-\mathbf x^*.
+\]
+由式~\eqref{eq:raffoul-5-2-1}，
+\[
+\begin{aligned}
+\widetilde{\mathbf x}(n+1)+\mathbf x^*
+&=\mathbf f(n,\widetilde{\mathbf x}(n)+\mathbf x^*),\\
+\widetilde{\mathbf x}(n+1)
+&=-\mathbf x^*+\mathbf f(n,\widetilde{\mathbf x}(n)+\mathbf x^*)\\
+&=:\mathbf g(n,\widetilde{\mathbf x}(n)).
+\end{aligned}
+\]
+经过此变换，$\widetilde{\mathbf x}(n)\equiv\mathbf0$ 是平衡解。
+此后研究零解时，通常要求 $\mathbf f(n,\mathbf0)=\mathbf0$。
+
+在正式讨论稳定性之前，先用\textbf{范数}刻画向量的大小。
+
+\begin{definition}{范数（原著定义 5.2.1）}{raffoul-vector-norm}
+设 $V$ 为实向量空间。实值函数
+$\|\cdot\|:V\to[0,\infty)$ 称为范数，当且仅当满足：
+\begin{enumerate}
+\item[(i)] $\|\mathbf x\|>0$ 对所有 $\mathbf x\ne\mathbf0$ 成立；
+\item[(ii)] $\|\mathbf x\|=0$ 当 $\mathbf x=\mathbf0$ 时成立；
+\item[(iii)] $\|\alpha\mathbf x\|=|\alpha|\|\mathbf x\|$
+对任意 $\mathbf x\in V,\alpha\in\mathbb R$ 成立；
+\item[(iv)] $\|\mathbf x+\mathbf y\|
+\le\|\mathbf x\|+\|\mathbf y\|$（三角不等式）。
+\end{enumerate}
+\end{definition}
+
+\begin{example}{原著例 5.6：有限维空间的常见范数}{raffoul-example-5-6}
+实向量空间 $(\mathbb R^k,+,\cdot)$ 配备通常的向量加法和
+数量乘法。对 $\mathbf x=(x_1,\ldots,x_k)$，
+以下都是范数：
+\[
+\begin{array}{ll}
+\text{(i)}&
+\displaystyle\|\mathbf x\|_\infty
+=\max_{1\le i\le k}|x_i|,\\[3pt]
+\text{(ii)}&
+\displaystyle\|\mathbf x\|_2
+=\left(\sum_{i=1}^{k}x_i^2\right)^{1/2},\\[3pt]
+\text{(iii)}&
+\displaystyle\|\mathbf x\|_1
+=\sum_{i=1}^{k}|x_i|,\\[3pt]
+\text{(iv)}&
+\displaystyle\|\mathbf x\|_p
+=\left(\sum_{i=1}^{k}|x_i|^p\right)^{1/p},\quad p\ge1.
+\end{array}
+\]
+(ii) 称为\textbf{Euclid 范数}；它给出的向量距离是通常的
+Euclid 距离。(iii) 在 $\mathbb R^2$ 中对应所谓“出租车距离”，
+(iv) 为一般 $l^p$ 范数。
+\end{example}
+
+\begin{definition}{零解的稳定性类型（原著定义 5.2.2）}{raffoul-systems-stability}
+记 $\mathbf x(n,n_0,\mathbf x_0)$ 为方程组
+~\eqref{eq:raffoul-5-2-1} 在 $n_0$ 时取初值 $\mathbf x_0$ 的解。
+零解 $\mathbf x\equiv\mathbf0$：
+\begin{enumerate}
+\item[(a)] 称为\textbf{稳定}（S），若任意 $\varepsilon>0$ 和
+$n_0\ge0$，都有 $\delta=\delta(n_0,\varepsilon)>0$，
+使 $\|\mathbf x(n_0)\|<\delta$ 蕴含
+\[
+\|\mathbf x(n,n_0,\mathbf x_0)\|<\varepsilon,\quad n\ge n_0;
+\]
+\item[(b)] 称为\textbf{一致稳定}（US），若上述
+$\delta$ 不依赖初始时刻 $n_0$；
+\item[(c)] 称为\textbf{不稳定}，若不满足稳定性；
+\item[(d)] 称为\textbf{渐近稳定}（AS），若它稳定，并且
+\[
+\lim_{n\to\infty}
+\|\mathbf x(n,n_0,\mathbf x_0)\|=0
+\]
+对足够接近零的初值成立；
+\item[(e)] 称为\textbf{一致渐近稳定}（UAS），若它一致稳定，
+且存在 $\gamma>0$，使任意 $\mu>0$ 都有
+$T=T(\mu)>0$ 满足
+\[
+\|\mathbf x(n_0)\|<\gamma,\quad n\ge n_0+T
+\ \Longrightarrow\
+\|\mathbf x(n,n_0,\mathbf x_0)\|<\mu;
+\]
+\item[(f)] 称为\textbf{一致指数稳定}（UES），若存在
+$\delta>0$、$\eta\in(0,1)$，在
+$\|\mathbf x(n_0)\|<\delta$ 时
+\[
+\|\mathbf x(n,n_0,\mathbf x_0)\|
+<C(\|\mathbf x_0\|)\eta^{\,n-n_0},
+\]
+其中 $C>0$ 原书写作依赖初始条件；
+\item[(g)] 称为\textbf{$l^p$ 稳定}，若它稳定，并且对于某个
+$p>0$，
+\[
+\sum_{n=n_0}^{\infty}
+\|\mathbf x(n,n_0,\mathbf x_0)\|^p<\infty;
+\]
+\item[(h)] 称为\textbf{一致 $l^p$ 稳定}，若上述级数
+关于初始时刻 $n_0$ 一致收敛；
+\item[(i)] 称为\textbf{全局渐近稳定}（GAS），若
+它对所有初值 $\mathbf x_0$ 都渐近稳定（不限制初值大小）。
+\end{enumerate}
+\end{definition}
+
+\emph{译校注：} 原书定义 5.2.2 把英文项目号 (f) 连用两次；
+为避免LaTeX的同名项目，在译稿将其后的 $l^p$ 条款顺次写为
+(g)—(i)，而不改变其具体内容。另原书 UES 中 $C$ 允许
+依赖初值，这是比教科书中常见的
+$M\|\mathbf x_0\|\eta^{n-n_0}$ 型一致指数稳定更弱的写法。
+本书后面使用的严格矩阵指数估计需要明确区分这些条件。
+
+\begin{example}{原著例 5.7：渐近稳定但不一致渐近稳定}{raffoul-example-5-7}
+考虑非自治一阶差分方程
+\begin{equation}
+x(n+1)=\frac{n}{n+1}x(n),\qquad
+x(n_0)=x_0\ne0,\quad n\ge n_0\ge1.
+\tag{5.2.2}\label{eq:raffoul-5-2-2}
+\end{equation}
+令 $z(n)=nx(n)$，则
+\[
+z(n+1)=(n+1)x(n+1)=nx(n)=z(n),
+\]
+故 $z(n)=n_0x_0$，
+\[
+\boxed{x(n,n_0,x_0)=\frac{n_0}{n}x_0}.
+\]
+对任意 $\varepsilon>0$ 取 $\delta=\varepsilon$。
+当 $|x_0|<\delta$ 时，
+\[
+|x(n)|=\frac{n_0}{n}|x_0|
+\le|x_0|<\varepsilon,
+\]
+故零解一致稳定。对任意固定初始时刻 $n_0$，
+$n_0/n\to0$，故又渐近稳定。
+然而，取 $n_0=m$、$n=2m$，则
+\[
+x(2m,m,x_0)=\frac{x_0m}{2m}=\frac{x_0}{2}\ne0,
+\]
+即使 $m$ 很大也不会对所有初始时刻给出统一的趋零速度。
+因此零解不是一致渐近稳定。
+\end{example}
+
+\begin{example}{原著例 5.8：稳定与不稳定的对比}{raffoul-example-5-8}
+差分方程
+\[
+x(n+1)=x(n),\quad x(n_0)=x_0
+\]
+的解为 $x(n)=x_0$，所以零解一致稳定但不渐近稳定。
+另一方面，
+\[
+x(n+1)=2x(n),\quad x(n_0)=x_0
+\]
+的解为 $x(n)=x_0\,2^{n-n_0}$；任何非零扰动都会随时间增长，
+故零解不稳定。
+\end{example}
+
+\begin{example}{原著例 5.9：指数渐近稳定}{raffoul-example-5-9}
+设 $|a|<1$，考虑
+\[
+x(n+1)=ax(n),\qquad x(n_0)=x_0.
+\]
+其解为
+\[
+x(n,n_0,x_0)=x_0a^{\,n-n_0},\qquad n\ge n_0\ge0.
+\]
+对任意 $\varepsilon>0$ 取 $\delta=\varepsilon$，
+即得一致稳定；又因 $|a|<1$，
+\[
+|x(n,n_0,x_0)|=|x_0||a|^{n-n_0}\longrightarrow0
+\]
+并且衰减速度与 $n_0$ 无关。
+更精确地，对 $0<\mu<1$，取
+$T$ 为足够大的整数使
+$|a|^T<\mu$，则 $|x_0|<1$ 时
+$n\ge n_0+T$ 蕴含 $|x(n)|<\mu$。
+故零解一致渐近稳定，且指数稳定。
+\end{example}
+
+\begin{theorem}{一致指数稳定蕴含 $l^p$ 稳定（原著定理 5.2.1）}{raffoul-ues-implies-lp}
+若式~\eqref{eq:raffoul-5-2-1} 的零解一致指数稳定，则它
+是 $l^p$ 稳定的（对适用的 $p>0$）。
+\end{theorem}
+\begin{proof}
+由指数稳定性，存在 $\eta\in(0,1)$ 和正系数
+$C(\|\mathbf x_0\|)$，使
+\[
+\|\mathbf x(n,n_0,\mathbf x_0)\|
+\le C(\|\mathbf x_0\|)\eta^{n-n_0}.
+\]
+于是任意 $p>0$ 有
+\[
+\begin{aligned}
+\sum_{n=n_0}^{\infty}\|\mathbf x(n,n_0,\mathbf x_0)\|^p
+&\le C(\|\mathbf x_0\|)^p
+\sum_{n=n_0}^{\infty}\eta^{p(n-n_0)}\\
+&=\frac{C(\|\mathbf x_0\|)^p}{1-\eta^p}<\infty.
+\end{aligned}
+\]
+因此满足 $l^p$ 稳定的求和条件。
+\end{proof}
+
+\paragraph{非齐次线性方程的常值解。}
+对常系数标量算子
+\[
+\mathcal Lx(n)=a_kx(n+k)+a_{k-1}x(n+k-1)+\cdots+
+a_1x(n+1)+a_0x(n)
+=\sum_{i=0}^{k}a_{k-i}x(n+k-i),
+\]
+齐次方程写为
+\begin{equation}
+\mathcal Lx(n)=0,
+\tag{5.2.4}\label{eq:raffoul-5-2-4}
+\end{equation}
+而对应的非齐次方程为
+\begin{equation}
+\mathcal Lx(n)=g(n).
+\tag{5.2.5}\label{eq:raffoul-5-2-5}
+\end{equation}
+原著将下列稳定性用\emph{两个解之间的差}表述。
+
+\begin{definition}{给定非齐次解的稳定性（原著定义 5.2.3）}{raffoul-nonhomogeneous-stability}
+设 $\overline{x}(n)$ 是式~\eqref{eq:raffoul-5-2-5} 的一个解。
+\begin{enumerate}
+\item[(a)] 称 $\overline{x}$ \textbf{稳定}（S），如果对
+式~\eqref{eq:raffoul-5-2-5} 的任意另一个解 $x(n)$，
+两者之差有界，即存在正数 $M$ 使
+\[
+|\overline{x}(n)-x(n)|\le M;
+\]
+\item[(b)] 称 $\overline{x}$ \textbf{渐近稳定}（AS），如果
+\[
+|\overline{x}(n)-x(n)|\longrightarrow0,
+\qquad n\to\infty;
+\]
+\item[(c)] 若不满足稳定性，则称之为\textbf{不稳定}。
+\end{enumerate}
+\end{definition}
+
+\emph{译校注：} 原书此定义没有要求另一解的初值“充分接近”，
+且有界常数 $M$ 可以因所比较的解而变。它更接近
+“所有解与某特解之差均有界/均趋零”的全局比较性质，
+与前面的 Lyapunov 局部稳定性定义不同。
+以下忠实保留其原有比较方式。
+
+若 $g(n)$ 为常数，而 $\overline{x}(n)$ 恰是常数函数，
+则称其为常值解。
+
+\begin{example}{原著例 5.10}{raffoul-example-5-10}
+考虑
+\[
+x(n+1)-\frac12x(n)=\frac12,\qquad n\ge0.
+\]
+$\overline{x}(n)=1$ 是常值解，任意其他解为
+\[
+x(n)=c_1\left(\frac12\right)^n+1.
+\]
+故
+\[
+|\overline{x}(n)-x(n)|
+=|c_1|\left(\frac12\right)^n\longrightarrow0,
+\]
+因此按原著定义 5.2.3 常值解 $\overline{x}=1$ 渐近稳定。
+\end{example}
+
+\begin{example}{原著例 5.11}{raffoul-example-5-11}
+考虑
+\[
+x(n+2)-x(n+1)+\frac14x(n)=1,\qquad n\ge0.
+\]
+常值解为 $\overline{x}(n)=4$，
+其他解具有形式
+\[
+x(n)=4+\left(c_1+c_2n\right)\left(\frac12\right)^n.
+\]
+因此
+\[
+|\overline{x}(n)-x(n)|
+=|c_1+c_2n|\,2^{-n}\longrightarrow0,
+\]
+故 $\overline{x}=4$ 渐近稳定。
+\end{example}
+
+\begin{example}{原著例 5.12}{raffoul-example-5-12}
+考虑
+\[
+x(n+2)-x(n)=2,\qquad n\ge0.
+\]
+可以取特解 $\overline{x}(n)=n$，
+其余解的一般形式是
+\[
+x(n)=n+c_1+c_2(-1)^n.
+\]
+于是
+\[
+|\overline{x}(n)-x(n)|
+=|c_1+c_2(-1)^n|
+\le|c_1|+|c_2|,
+\]
+故 $\overline{x}(n)=n$ 按原著定义稳定，但不渐近稳定。
+\emph{译校注：} 原书第304物理页续段说“例如
+$\overline{x}(n)=3$ 是另一个常值解但不稳定”。
+但 $x(n)\equiv3$ 不满足
+$x(n+2)-x(n)=2$，因而根本不是该方程的解。
+本稿保留原书原话的来源与逻辑冲突，而不将其当作数学结论。
+\end{example}

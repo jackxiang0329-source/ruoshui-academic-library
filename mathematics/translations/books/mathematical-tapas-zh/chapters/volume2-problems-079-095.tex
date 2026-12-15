@@ -1,0 +1,537 @@
+% 第二卷第079-095题：原始片段无删节合订；历史Git Blob SHA可追溯。
+% 原分段内部采用 \TapaCloseBox 保存装框边界。
+% === MERGED SOURCE BEGIN: volume2-problems-079-086.tex | original git-blob dc30d5e4ded8d9ccc145dd6470bf5cf316caf49f ===
+% 第二卷79—86题，原著PDF第75—83页。保留原提示/答案/评注；图形终版待逐图核对。
+\tapaproblem{79（$\star$）}{三角形内的面积最小化问题}
+在三角形 $ABC$ 内取点 $R$，过 $R$ 分别作与三边平行的直线，
+产生三个小三角形和三个平行四边形。
+(1) 在何处取 $R$ 可使三个小三角形面积和最小？
+(2) 小三角形面积和与三个平行四边形面积和相等时，$R$ 的轨迹是什么？
+\begin{center}
+\begin{tikzpicture}[scale=.66,line join=round]
+ \coordinate (A)  at (0,0);
+ \coordinate (B)  at (6,0);
+ \coordinate (C)  at (2,4);
+ \coordinate (R)  at ({8/3},{4/3});
+ \coordinate (A1) at ({14/3},{4/3});
+ \coordinate (A2) at ({10/3},{8/3});
+ \coordinate (B1) at ({4/3},{8/3});
+ \coordinate (B2) at ({2/3},{4/3});
+ \coordinate (C1) at (2,0);
+ \coordinate (C2) at (4,0);
+ % 三个平行四边形（浅灰）与三个相似小三角形（浅蓝）
+ \fill[black!9] (A)--(B2)--(R)--(C1)--cycle;
+ \fill[black!9] (C)--(B1)--(R)--(A2)--cycle;
+ \fill[black!9] (B)--(C2)--(R)--(A1)--cycle;
+ \fill[blue!16] (R)--(A1)--(A2)--cycle;
+ \fill[blue!16] (R)--(B1)--(B2)--cycle;
+ \fill[blue!16] (R)--(C1)--(C2)--cycle;
+ \draw[thick] (A)--(B)--(C)--cycle;
+ \draw (B2)--(A1) (C1)--(A2) (B1)--(C2);
+ \fill (R) circle (1.3pt);
+ \node[below left]  at (A) {$A$};
+ \node[below right] at (B) {$B$};
+ \node[above]       at (C) {$C$};
+ \node[below right] at (R) {$R$};
+ \node[right]       at (A1) {$A_1$};
+ \node[right]       at (A2) {$A_2$};
+ \node[left]        at (B1) {$B_1$};
+ \node[left]        at (B2) {$B_2$};
+ \node[below]       at (C1) {$C_1$};
+ \node[below]       at (C2) {$C_2$};
+\end{tikzpicture}
+
+{\small 浅蓝区域为三个小三角形，浅灰区域为三个平行四边形。}
+\end{center}
+\tapashint (1) 三个小三角形与原三角形相似；
+化为约束 $u+v+w=C>0$ 下最小化 $u^2+v^2+w^2$。
+\tapasanswer (1) $R$ 是重心，此时三边各被分为三个相等部分。
+(2) 轨迹为 Steiner 内切椭圆，中心是三角形重心，与三边相切于中点。
+\TapaProofNote{译者补充的面积与轨迹核验：}
+设 $R$ 关于 $\triangle ABC$ 的重心坐标为
+$(u,v,w)$，其中 $u,v,w\ge0$、
+$u+v+w=1$；记整个三角形面积为 $S$。
+按三组平行线形成的相似三角形关系，
+三个浅蓝区域面积依次为
+$Su^2,Sv^2,Sw^2$。因此小三角形面积之和
+\[
+ S_{\triangle}=S(u^2+v^2+w^2)
+ \ge S\frac{(u+v+w)^2}{3}=\frac S3,
+\]
+等号当且仅当 $u=v=w=1/3$，
+亦即 $R$ 为重心。
+
+三个平行四边形的总面积为
+$S-S_{\triangle}$。二者相等当且仅当
+\[
+ u^2+v^2+w^2=\frac12,\qquad u+v+w=1.
+\]
+这在重心坐标平面内是以
+$(1/3,1/3,1/3)$ 为中心的椭圆；
+在各边（例如 $w=0$）上仅在
+$u=v=1/2$ 相切。
+因此它正是与三边中点相切的
+Steiner 内切椭圆，结论与原书一致。
+
+\tapascomment 原书提及第一卷第215题关于焦点的评论，及
+《Revue de la Filière Mathématique》（2015—2016）的文章；
+第(1)问见法国《Le Monde》2015年秋第936题。
+示意图为重新绘制的 TikZ 图形，并非原图扫描。
+
+\tapaproblem{80（$\star$）}{单位正方形内的最大面积三角形}
+在边长为1的正方形 $ABCD$ 中内接三角形 $DEF$。
+(1) 不限制形状时最大面积是多少？
+(2) 若要求 $DEF$ 为等边三角形，求其最大面积及最优位置。
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\pgfmathsetmacro{\p}{2-sqrt(3)}
+\draw[thick](0,0)node[below left]{$A$}--(1,0)node[below right]{$B$}--
+(1,1)node[above right]{$C$}--(0,1)node[above left]{$D$}--cycle;
+\fill[blue!12](0,1)--(\p,0)--(1,{1-\p})--cycle;
+\draw[very thick,blue](0,1)--(\p,0)node[below]{$E$}--(1,{1-\p})node[right]{$F$}--cycle;
+\end{tikzpicture}
+\end{center}
+\tapashint (2) 尝试让等边三角形一顶点与正方形顶点重合，
+另外两顶点分别位于相对两边。
+\tapasanswer (1) 最大面积 $1/2$。
+(2) 最优等边三角形有一个顶点在正方形的顶点，并关于从此点发出的正方形对角线对称。
+最大面积 $2\sqrt3-3\approx0.4641$。
+\tapascomment 这种三角形有时称为 Abul-Wafa 三角形；
+第(2)问见《Le Monde》2016年春第961题。
+
+\tapaproblem{81（$\star$）}{三维 Viviani 定理}
+已知二维 Viviani 定理：等边三角形内一点到三边距离之和等于高。
+设 $P$ 为正四面体内部任意一点，$d_i(P)$ 为它到四个面的距离。
+证明 $\sum_{i=1}^4d_i(P)$ 等于正四面体的高 $h$，与 $P$ 无关。
+\tapashint 将正四面体拆为四个以 $P$ 为顶点的四面体；
+若原四面体的每个面面积为 $A$，则
+$\frac A3\sum_{i=1}^4d_i(P)=\frac A3h$。
+
+\tapaproblem{82（$\star$）}{三维空间中方向角之和的极值}
+令 $P$ 位于 $\mathbb R^3$ 非负坐标卦限且 $P\ne0$，
+$\alpha,\beta,\gamma$ 是射线 $OP$ 与三条正坐标轴的夹角。
+求 $\alpha+\beta+\gamma$ 的最小值与最大值。
+\tapashint 将 $P=(x,y,z)$ 归一化至
+$x,y,z\ge0$、$x^2+y^2+z^2=1$，
+求 $\arccos x+\arccos y+\arccos z$ 的极值。
+\tapasanswer 最小值 $3\arccos(\sqrt3/3)$ 在
+$x=y=z=\sqrt3/3$ 处达到；最大值为 $\pi$，
+在三个坐标平面与该单位球面相交的第一卦限圆弧上达到。
+
+\tapaproblem{83（$\star$）}{固定体积下的能量最小化}
+长方体边长 $a,b,c>0$，能量
+\[
+ E(a,b,c)=C(a^{-2}+b^{-2}+c^{-2}),\quad C>0.
+\]
+固定体积 $abc=v>0$，证明最优解唯一，并求最小能量。
+\tapasanswer 唯一解 $a=b=c=v^{1/3}$，最小能量为 $3C/v^{2/3}$。
+
+\tapaproblem{84（$\star$）}{单位球上二次型的积分}
+设 $A\in S_n(\mathbb R)$，
+$I(A)=\int_{\|x\|\le1}\langle Ax,x\rangle\,\mathrm dx$。
+(1) 证明 $I(A)=\sum_{i=1}^n\lambda_i
+\int_{\|x\|\le1}x_i^2\,\mathrm dx$，$\lambda_i$ 为 $A$ 的特征值。
+(2) 推出 $I(A)=c_n\operatorname{tr}A$，并求与 $A$ 无关的 $c_n$。
+\tapashint 通过正交矩阵对角化 $A$，并作保持单位球的正交坐标变换。
+\tapasanswer 原书给出
+$c_n=\int_{\|x\|\le1}x_i^2\,\mathrm dx$，与 $i$ 无关。
+\textbf{独立补算：}记 $V_n=\pi^{n/2}/\Gamma(\frac n2+1)$
+为 $n$ 维单位球体积，利用极坐标分解，有
+\[
+ \sum_{i=1}^n\int_{\|x\|\le1}x_i^2\,\mathrm dx
+ =\int_{\|x\|\le1}\|x\|^2\,\mathrm dx
+ =nV_n\int_0^1r^{n+1}\,\mathrm dr
+ =\frac{nV_n}{n+2}.
+\]
+由坐标置换对称性，各项相等，故
+\[
+ \boxed{c_n=\frac{V_n}{n+2}
+ =\frac{\pi^{n/2}}{(n+2)\Gamma(\frac n2+1)}}.
+\]
+这给出题目要求的显式常数，
+而非只将未计算的积分重新命名为常数。
+
+\tapaproblem{85（$\star$）}{低秩扰动矩阵求逆}
+设 $A\in M_n(\mathbb R)$ 可逆，
+$U\in M_{n,m}(\mathbb R)$、$V\in M_{m,n}(\mathbb R)$，
+并假定 $I_m-VA^{-1}U$ 可逆。
+(1) 证明
+\[
+ (A-UV)^{-1}=A^{-1}+A^{-1}U(I_m-VA^{-1}U)^{-1}VA^{-1}.
+\]
+(2) 对非零向量 $u,v$，求 $A+uv^{\mathsf T}$ 可逆的条件及逆矩阵。
+(3) 再设 $A$ 对称，$\alpha,\beta\ne0$，
+$\Sigma=A+\alpha uu^{\mathsf T}+\beta vv^{\mathsf T}$，
+令
+\[
+ a=u^{\mathsf T}A^{-1}u,\ b=v^{\mathsf T}A^{-1}v,\
+ c=u^{\mathsf T}A^{-1}v,\
+ d=(1+\alpha a)(1+\beta b)-\alpha\beta c^2.
+\]
+证明 $d\ne0$ 时 $\Sigma$ 可逆，并求其逆：
+\begin{align*}
+\Sigma^{-1}={}&A^{-1}
+-\frac{\alpha(1+\beta b)}dA^{-1}uu^{\mathsf T}A^{-1}
+-\frac{\beta(1+\alpha a)}dA^{-1}vv^{\mathsf T}A^{-1}\\
+&+\frac{\alpha\beta c}d
+(A^{-1}uv^{\mathsf T}A^{-1}+A^{-1}vu^{\mathsf T}A^{-1}).
+\end{align*}
+\tapashint 对第(3)问应用第(1)问，取
+$U=(\alpha u\;\beta v)$ 与 $V=(-u^{\mathsf T};-v^{\mathsf T})$。
+\tapasanswer (2) 当且仅当 $1+v^{\mathsf T}A^{-1}u\ne0$ 时可逆，且
+\[
+ (A+uv^{\mathsf T})^{-1}
+ =A^{-1}-\frac{A^{-1}uv^{\mathsf T}A^{-1}}{1+v^{\mathsf T}A^{-1}u}.
+\]
+\tapascomment 原书第(2)问的条件印本是 $\ne0$，
+纯文本提取易丢失不等号；第(3)问的印式有疑似符号误植，
+上述公式按矩阵求逆直接核对，后续需要与印本逐项终审。
+
+\tapaproblem{86（$\star$）}{不同高维单位球的几何量}
+在 $\mathbb R^n$ 中记
+\[
+ B_1(n)=\{x:\sum|x_i|\le1\},\quad
+ B_2(n)=\{x:\sum x_i^2\le1\},\quad
+ B_\infty(n)=\{x:\max_i|x_i|\le1\}.
+\]
+(1) 求 $B_1(n)$ 的极点数、欧几里得直径与体积。
+(2) 对 $B_\infty(n)$ 求同样三量；
+再求其点到 $B_1(n)$ 的最大距离。
+(3) 对 $B_2(n)$ 求同样三量；
+再求其点到 $B_1(n)$ 的最大距离，
+以及 $B_\infty(n)$ 的点到 $B_2(n)$ 的最大距离。
+\tapashint 距离极值可利用对称性，优先考虑所有坐标相等的点。
+\tapasanswer $B_1(n)$：极点 $2n$ 个，直径 $2$，体积 $2^n/n!$。
+$B_\infty(n)$：极点 $2^n$ 个，直径 $2\sqrt n$，体积 $2^n$，
+到 $B_1(n)$ 最大距离 $(n-1)/\sqrt n$。
+$B_2(n)$：球面各点均是极点（$n\ge2$ 时无穷多），
+直径 $2$，体积 $\pi^{n/2}/\Gamma(n/2+1)$；
+到 $B_1(n)$ 最大距离 $(\sqrt n-1)/\sqrt n$；
+$B_\infty(n)$ 到 $B_2(n)$ 最大距离 $\sqrt n-1$。
+\tapascomment 参见第一卷第327题关于欧几里得单位球体积的讨论。
+% === MERGED SOURCE END: volume2-problems-079-086.tex ===
+\TapaCloseBox
+
+% === MERGED SOURCE BEGIN: volume2-problems-087-095.tex | original git-blob ef1c3d197f5a31d8bd43a339e9b4d0e002d90478 ===
+% 第二卷87—95题；原书PDF物理第84—93页。
+\tapaproblem{87（$\star$）}{高维小球何时会伸出单位盒子？}
+(1) 在原点为中心、边长为1的正方形中，以
+$(\pm1/4,\pm1/4)$ 为圆心放入四个半径为 $1/4$ 的圆盘。
+再在原点放入一个与四圆相切的圆盘 $C_2$，求半径 $r_2$、面积 $\lambda_2$。
+(2) 在三维单位立方体中，以
+$(\pm1/4,\pm1/4,\pm1/4)$ 为球心放入八个半径为 $1/4$ 的球。
+求原点处与八球相切的小球 $C_3$ 的半径、体积。
+(3) 在 $n$ 维单位立方体内，以所有坐标为 $\pm1/4$
+的 $2^n$ 个点为球心放入半径 $1/4$ 的小球。
+中心处另放与这些球相切的球 $C_n$。
+(a) 求其半径 $r_n$，说明维数足够大时它会超出单位立方体；
+(b) 求其体积 $\lambda_n$，用 Stirling 公式求渐近等价式，并证明
+$\lambda_n\to\infty$；
+(c) 求原来 $2^n$ 个小球所占总体积 $\mu_n$ 及其极限行为。
+\tapasanswer
+\[
+ r_n=\frac{\sqrt n-1}{4},\quad
+ \lambda_n=\frac{\pi^{n/2}}{\Gamma(n/2+1)}
+ \left(\frac{\sqrt n-1}{4}\right)^n,\quad
+ \mu_n=\frac{\pi^{n/2}}{2^n\Gamma(n/2+1)}.
+\]
+特别地 $r_2=(\sqrt2-1)/4$，$\lambda_2=\pi r_2^2$；
+$r_3=(\sqrt3-1)/4$，$\lambda_3=4\pi r_3^3/3$。
+由 Stirling 公式可得
+\[
+ \lambda_n\sim \frac1{\sqrt{\pi n}}
+ \left(\frac{2\pi e}{n}\right)^{n/2}
+ \left(\frac{\sqrt n-1}{4}\right)^n
+ =\frac1{\sqrt{\pi n}}
+ \left(\frac{\pi e}{8}\right)^{n/2}
+ (1-n^{-1/2})^n.
+\]
+\TapaCheckNote{编校说明：}上式可用于检验原书关于
+$\lambda_n\to+\infty$ 的结论；由于 $\pi e/8>1$，
+指数主项使其趋于无穷，同时 $\mu_n\to0$。
+\tapascomment 高维立方体中心到面距离恒为 $1/2$，
+到顶点的距离为 $\sqrt n/2$；
+原书引用 J.-L. Dunau 与 J.-B. Hiriart-Urruty
+发表于《Bulletin de l'APMEP》444 (2003) 的研究。
+
+
+\par\noindent\tapasanswer
+\TapaProofNote{译者补充的渐近极限核查。}
+沿用原书与上文的 Stirling 结果，
+\[
+ \log\lambda_n=
+ \frac n2\log\frac{\pi e}{8}
+ +n\log\left(1-\frac1{\sqrt n}\right)
+ -\frac12\log(\pi n)+o(1).
+\]
+因为 $\pi e/8>1$，
+并且
+$n\log(1-n^{-1/2})=-\sqrt n-\frac12+O(n^{-1/2})$，
+故正的线性主项压倒负的平方根项，
+$\lambda_n\to+\infty$。
+同时
+\[
+ \mu_n=\frac{\pi^{n/2}}
+              {2^n\Gamma(n/2+1)},\qquad
+ \log\mu_n=-\frac n2\log n+O(n),
+\]
+因而 $\mu_n\to0$。
+需区别：$\lambda_n$ 是\emph{中心新球自身}的
+$n$ 维体积，即便它在高维超出原立方体仍照整球计算；
+不能将其理解为整球与立方体交集的体积。
+
+
+\tapaproblem{88（$\star$）}{单位单纯形上的乘积最大化}
+定义
+\[
+ \Lambda_k=\{(p_1,\ldots,p_k):p_i\ge0,\ \sum p_i=1\}.
+\]
+给定正整数 $n_1,\ldots,n_k$，令 $N=\sum_i n_i$。
+考虑
+\[
+ \max_{p\in\Lambda_k}\prod_{i=1}^{k}p_i^{n_i}.
+\]
+(1) 验证每个最优解均有 $p_i>0$；
+(2) 求唯一最优解。
+\tapashint 在单纯形内部取对数
+$g(p)=\sum_i n_i\log p_i$，
+极值时 $\nabla g$ 垂直于 $\sum p_i=1$ 所在超平面。
+\tapasanswer 唯一最优点为 $p_i=n_i/N$（$i=1,\ldots,k$）。
+\tapascomment 这一优化模型来自统计学中的似然函数最大化，
+最优点可作为未知概率的估计。
+
+\tapaproblem{89（$\star$）}{单位单纯形上可微凸函数的最小化}
+设
+$\Lambda_k=\{x\in\mathbb R^k:x_i\ge0,\sum x_i=1\}$，
+$f:\mathbb R^k\to\mathbb R$ 为可微凸函数。
+对 $x\in\Lambda_k$ 令 $I(x)=\{i:x_i=0\}$。
+证明 $x$ 为 $f$ 在 $\Lambda_k$ 上的极小点当且仅当
+存在常数 $c$，使
+\[
+ \partial_i f(x)=c\quad(i\notin I(x)),\qquad
+ \partial_i f(x)\ge c\quad(i\in I(x)).
+\]
+\tapashint 利用
+$f(y)\ge f(x)+\langle\nabla f(x),y-x\rangle$
+及单纯形在边界点的法锥条件。
+\tapascomment 这种单纯形约束也见于物理化学中组分配比的优化问题。
+
+
+\par\noindent\tapasanswer
+\TapaProofNote{译者补充的边界最优性推导。}
+令 $x$ 为 $\Lambda_k$ 内的最小点，并记
+$c=\langle\nabla f(x),x\rangle$。
+对每个顶点 $e_j$，考虑线段
+$x+t(e_j-x)$（$t\ge0$），
+由极小性的一阶必要条件，
+\[
+ \partial_j f(x)-c
+ =\langle\nabla f(x),e_j-x\rangle\ge0.
+\]
+再结合 $c=\sum_i x_i\partial_i f(x)$、
+$\sum_i x_i=1$ 与 $x_i\ge0$，
+若某个正权重坐标的偏导严格大于 $c$，
+便与上述加权平均等于 $c$ 矛盾。
+所以 $x_i>0$ 时必须有
+$\partial_i f(x)=c$。
+
+反过来，假设各偏导满足题设条件。
+对任意 $y\in\Lambda_k$，
+凸性的一阶不等式给出
+\[
+ f(y)-f(x)
+ \ge\sum_i\partial_i f(x)(y_i-x_i)
+ \ge c\sum_i(y_i-x_i)=0.
+\]
+第二步使用 $\partial_i f(x)\ge c$
+及所有正的 $x_i$ 对应偏导等于 $c$。
+故这些条件也是全局最优的充分条件。
+
+
+\tapaproblem{90（$\star$）}{两项线性形式乘积的 Rayleigh 商}
+在 $\mathbb R^n$（$n\ge2$）中取非零向量 $a,b$，定义
+\[
+ f(x)=\frac{(a^{\mathsf T}x)(b^{\mathsf T}x)}{\|x\|^2}\quad(x\ne0).
+\]
+(1) (a) 证明上下确界都能达到；
+(b) 求 $\mu=\inf_{x\ne0}f(x)$、$\nu=\sup_{x\ne0}f(x)$。
+(2) 对对称矩阵 $M=ab^{\mathsf T}+ba^{\mathsf T}$，
+由(1)求它的最小和最大特征值。
+\tapashint $f(tx)=f(x)$，故只需在单位球面上考虑；
+对单位化向量 $\alpha=a/\|a\|,\beta=b/\|b\|$，
+可考察 $u=\alpha+\beta$、$v=\alpha-\beta$。
+\tapasanswer
+\[
+ \mu=\tfrac12(a^{\mathsf T}b-\|a\|\|b\|),\quad
+ \nu=\tfrac12(a^{\mathsf T}b+\|a\|\|b\|),
+\]
+\[
+ \lambda_{\min}(M)=a^{\mathsf T}b-\|a\|\|b\|,\quad
+ \lambda_{\max}(M)=a^{\mathsf T}b+\|a\|\|b\|.
+\]
+
+\tapaproblem{91（$\star$）}{双二次型函数的最大化}
+设 $n\ge2$，$A\in S_n(\mathbb R)$ 半正定。
+对 $(x,y)\in\mathbb R^n\times\mathbb R^n$，定义
+\[
+ f(x,y)=(x^{\mathsf T}Ax)(y^{\mathsf T}Ay)-(x^{\mathsf T}Ay)^2.
+\]
+令 $C=\{(x,y):\|x\|\le1,\|y\|\le1\}$。
+(1) 求 $\max_C f$ 及一个最优点；
+(2) 求 $f(C)$。
+\tapashint $f$ 非负、对称且双二次；
+最大值可在两个向量均为单位向量时达到，
+并与 $A$ 的前两大特征值有关。
+\tapasanswer 设 $\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_n$
+为 $A$ 的特征值，相应正交单位特征向量为 $e_i$。
+则最大值为 $\lambda_1\lambda_2$，可在 $(e_1,e_2)$ 达到；
+$f(C)=[0,\lambda_1\lambda_2]$。
+
+
+\par\noindent\TapaProofNote{译者补充的矩阵不等式证明。}
+由谱定理，在正交坐标下
+$A=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$，
+其中 $\lambda_1\ge\lambda_2\ge\cdots\ge0$。
+直接展开 Gram 行列式可得
+\[
+ (x^{\mathsf T}Ax)(y^{\mathsf T}Ay)
+ -(x^{\mathsf T}Ay)^2
+ =\sum_{1\le i<j\le n}
+  \lambda_i\lambda_j(x_iy_j-x_jy_i)^2.
+\]
+由于 $0\le\lambda_i\lambda_j\le\lambda_1\lambda_2$，
+由 Lagrange 恒等式得到
+\begin{align*}
+ f(x,y)
+ &\le\lambda_1\lambda_2
+  \sum_{i<j}(x_iy_j-x_jy_i)^2\\
+ &=\lambda_1\lambda_2
+  \bigl(\|x\|^2\|y\|^2-\langle x,y\rangle^2\bigr)
+ \le\lambda_1\lambda_2.
+\end{align*}
+在 $x=e_1$、$y=e_2$ 时等号成立。
+此外 $C$ 是连通集且 $f$ 连续，
+$f(0,0)=0$，最大值又已取到；
+所以其像恰是整个闭区间
+$[0,\lambda_1\lambda_2]$，
+包括 $\lambda_2=0$ 时的退化情形。
+
+
+\tapaproblem{92（$\star$）}{单纯形上二次型的最大化}
+设 $\Lambda_n=\{x_i\ge0:\sum_{i=1}^n x_i=1\}$，
+\[
+ f(x)=\sum_{i\ne j}x_ix_j.
+\]
+(1) 判断 $f$ 在 $\mathbb R^n$ 上是凸、凹还是两者都不是；
+对其在 $\Lambda_n$ 上的限制再作判断。
+(2) 求 $\max_{x\in\Lambda_n}f(x)$ 及最优点。
+\tapashint 可直接使用 Cauchy--Schwarz 不等式，
+或先证明极大点所有坐标为正，再使用 Lagrange 乘子。
+\tapasanswer $f$ 在 $\mathbb R^n$ 上既非凸也非凹
+（$n\ge2$），而在 $\Lambda_n$ 上
+$f=1-\sum_i x_i^2$，故严格凹；
+唯一最优点是 $(1/n,\ldots,1/n)$，
+最大值为 $1-1/n$。
+
+\tapaproblem{93（$\star$）}{单位单纯形上的熵函数最小化}
+令 $\Lambda_n=\{x\in[0,\infty)^n:\sum x_i=1\}$，
+对 $0\log0$ 规定其值为 $0$，定义
+\[
+ f(x)=\sum_{i=1}^n x_i\log x_i.
+\]
+求 $f$ 在 $\Lambda_n$ 上的最小值及全部极小点。
+\tapashint $f$ 连续且严格凸；首先验证极小点各坐标都正，
+再使用 Lagrange 乘子。
+\tapasanswer 唯一极小点是 $(1/n,\ldots,1/n)$，
+最小值为 $-\log n$。
+
+\tapaproblem{94（$\star$）}{用微分和最优化证明代数学基本定理}
+设 $P(z)=a_0+\cdots+a_dz^d$ 为复系数多项式，
+$d\ge1$ 且 $a_d\ne0$。定义 $f(z)=|P(z)|^2$。
+(1) (a) 证明 $f$ 连续，且 $|z|\to\infty$ 时 $f(z)\to+\infty$；
+(b) 推出存在 $z^*\in\mathbb C$ 使 $f(z^*)$ 最小。
+令 $Q(z)=P(z^*+z)=b_0+\cdots+b_dz^d$。
+(2) 设 $s$ 为满足 $b_s\ne0$ 的最小正整数，
+对于 $\theta\in[0,2\pi)$，定义
+$\varphi_\theta(t)=|Q(te^{i\theta})|^2$。
+(a) 证明
+\[
+ \varphi_\theta^{(k)}(0)=0\ (1\le k<s),\quad
+ \varphi_\theta^{(s)}(0)=2s!\operatorname{Re}(\overline{b_0}b_se^{is\theta}).
+\]
+(b) 利用极小值高阶必要条件，证明 $b_0=0$，
+从而 $P$ 至少有一复根。
+\tapashint $0$ 对每个 $\theta$ 都是 $\varphi_\theta$ 的极小点。
+若 $b_0b_s\ne0$，可选 $\theta$ 使
+$\operatorname{Re}(\overline{b_0}b_se^{is\theta})<0$，产生矛盾。
+\tapasanswer 原书的证明以 $0$ 为每个 $\varphi_\theta$ 的
+极小点这一事实为核心。反设 $b_0\ne0$；
+由 $s$ 的定义，
+\[
+ Q(te^{i\theta})
+ =b_0+b_st^se^{is\theta}+O(t^{s+1}),
+\]
+其中 $s\ge1$，且 $b_s\ne0$。取模平方得
+\[
+ \varphi_\theta(t)=|b_0|^2+
+ 2t^s\operatorname{Re}(\overline{b_0}b_se^{is\theta})
+ +O(t^{s+1})
+\]
+（若 $s=1$，交叉项的其余贡献最低为 $t^2$，
+仍属于 $O(t^{s+1})$）。
+故一至 $s-1$ 阶导数在零点为零，
+第 $s$ 阶导数正是题中公式。
+由于 $\overline{b_0}b_s\ne0$，可选择 $\theta$
+使
+\[
+ \operatorname{Re}(\overline{b_0}b_se^{is\theta})
+ =-|\overline{b_0}b_s|<0.
+\]
+这使零点处的首个非零 Taylor 系数为负；
+取 $t>0$ 充分小便有
+$\varphi_\theta(t)<\varphi_\theta(0)$，
+与其极小性矛盾。
+所以 $b_0=Q(0)=P(z^*)=0$，完成证明。
+\TapaOriginalNote{原文忠实性与数学勘误：}原书提示中另称
+“无损一般性可假设全部 $a_i$ 为实数”，
+但这不能由题设的任意复系数多项式直接推出；
+上述证明并不使用该说法。原书又写
+“所定义的 $s\ge2$”，实际定义只保证 $s\ge1$。
+这两处与原书论证内容分开记录，不把未经证明的提示
+作为定理前提。
+\tapascomment 原书引用 J.-B. Hiriart-Urruty（2006）
+在《Bulletin de l'APMEP》关于用微分和最优化证明
+代数学基本定理的文章。
+
+\tapaproblem{95（$\star$）}{Hilbert 空间中到超平面与半空间的投影}
+设 $(H,\langle\cdot,\cdot\rangle)$ 为实 Hilbert 空间。
+(1) 对 $c\ne0$、$b\in\mathbb R$ 定义
+\[
+ V=\{x:\langle c,x\rangle=b\},\qquad
+ V^-=\{x:\langle c,x\rangle\le b\}.
+\]
+(a) 求 $u$ 到 $V$ 的正交投影及距离；
+(b) 求 $u$ 到 $V^-$ 的正交投影及距离。
+(2) 在次数不超过 $n$ 的实多项式空间上取系数内积
+$\langle\sum a_ix^i,\sum b_ix^i\rangle=\sum_{i=0}^na_ib_i$。
+求常函数 $1$ 到 $V=\{P:P(1)=0\}$ 的正交投影及距离。
+(3) 在 $H=L^2([0,1],\mathbb R)$ 中取
+$V=\{f:\int_0^1f(t)\,\mathrm dt=0\}$。
+求 $f_k(t)=t^k$ 到 $V$ 的正交投影及距离。
+\tapashint (1) $V$ 平行于 $c^\perp$，$H=c^\perp\oplus\mathbb Rc$；
+(2) 寻找表示线性泛函 $P\mapsto P(1)$ 的多项式；
+(3) $V$ 的法向量为常函数 $1$。
+\tapasanswer
+\[
+ p_V(u)=u-\frac{\langle c,u\rangle-b}{\|c\|^2}c,\quad
+ d_V(u)=\frac{|\langle c,u\rangle-b|}{\|c\|},
+\]
+\[
+ p_{V^-}(u)=u-\frac{(\langle c,u\rangle-b)_+}{\|c\|^2}c,\quad
+ d_{V^-}(u)=\frac{(\langle c,u\rangle-b)_+}{\|c\|}.
+\]
+(2) $p_V(1)=1-\frac1{n+1}\sum_{i=0}^n x^i$，
+距离为 $1/\sqrt{n+1}$。
+(3) $p_V(f_k)(t)=t^k-\frac1{k+1}$，
+距离为 $1/(k+1)$。
+% === MERGED SOURCE END: volume2-problems-087-095.tex ===

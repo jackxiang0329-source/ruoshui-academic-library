@@ -1,0 +1,222 @@
+% Raffoul (2025) 原PDF物理第219—226页，§3.6工程应用（传递函数、串联系统、非零初值）。
+\section{工程应用}
+
+本节继续研究前面 §3.4 开始的工程应用。首先引入\textbf{传递函数}的概念。为此，先重述右移性质。
+
+\begin{theorem}{右移公式（原著推论 3.2）}{raffoul-z-shift-36}
+设 $X(z)=Z[x(n)]$。则
+\[
+\begin{aligned}
+\text{(a)}\quad
+Z[x(n-1)]&=z^{-1}X(z)+x(-1),\\
+\text{(b)}\quad
+Z[x(n-2)]&=z^{-2}X(z)+x(-1)z^{-1}+x(-2),\\
+\text{(c)}\quad
+Z[x(n-3)]&=z^{-3}X(z)+x(-1)z^{-2}
++x(-2)z^{-1}+x(-3).
+\end{aligned}
+\]
+\end{theorem}
+\emph{译校注：} 在源书第220页，第 (c) 式的首项顺序与前面第3.3节的通用右移公式相容；这里直接按
+$\sum_{n=0}^{\infty}x(n-k)z^{-n}$ 展开，以保证负索引初值的指数位置正确。
+例如
+\[
+Z[x(n-2)]
+=x(-2)+x(-1)z^{-1}+z^{-2}X(z).
+\]
+
+设常数 $p,q$ 和给定输入数列 $x(n)$，考虑一阶系统
+\begin{equation}
+y(n)+py(n-1)-qx(n)=0,\qquad n\in\mathbb N.
+\tag{3.6.1}\label{eq:raffoul-3-6-1}
+\end{equation}
+记 $X(z)=Z[x(n)]$、$Y(z)=Z[y(n)]$。由右移公式，在满足适当初值的一侧变换中得到
+\[
+Y(z)=\frac{qX(z)}{1+pz^{-1}}-
+\frac{py(-1)}{1+pz^{-1}}.
+\]
+如果 $y(-1)=0$，则只有由输入引起的响应：
+\[
+Y(z)=\frac{qX(z)}{1+pz^{-1}},
+\]
+称为\textbf{零状态响应}。
+另一方面，当输入 $x(n)=0$ 且 $y(-1)\ne0$ 时，
+\[
+Y(z)=-\frac{py(-1)}{1+pz^{-1}},
+\]
+称为\textbf{零输入响应}。
+
+原著图 3.4 用一个延迟模块说明输入 $x(n)$ 与输出
+$y(n)=x(n-1)$ 的关系：
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[draw,minimum width=1.8cm,minimum height=.8cm] (f) at (0,0) {$z^{-1}$};
+\draw[->] (-3,0)--(f.west) node[pos=.3,above]{$x(n)$};
+\draw[->] (f.east)--(3,0) node[pos=.7,above]{$y(n)=x(n-1)$};
+\end{tikzpicture}
+\caption{图 3.4：输入—输出的延迟关系}
+\end{figure}
+
+\begin{definition}{传递函数（原著定义 3.6.1）}{raffoul-transfer-function}
+对因果系统，输入为 $x(n)$、输出为 $y(n)$，在所有要求的零初始条件下，定义其\textbf{传递函数}为
+\[
+\boxed{H(z)=\frac{Y(z)}{X(z)}},
+\]
+其中 $X(z)=Z[x(n)]$、$Y(z)=Z[y(n)]$，并在比值有意义的区域讨论。
+\end{definition}
+
+对式~\eqref{eq:raffoul-3-6-1}，在零状态条件下，
+\[
+H(z)=\frac{q}{1+pz^{-1}}.
+\]
+由定义得
+\begin{equation}
+Y(z)=X(z)H(z).
+\tag{3.6.2}\label{eq:raffoul-3-6-2}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[draw,minimum width=2.1cm,minimum height=.85cm](h)at(0,0){$H(z)$};
+\draw[->](-3.5,0)--(h.west)node[pos=.18,above]{$x(n)$}node[pos=.18,below]{$X(z)$};
+\draw[->](h.east)--(3.5,0)node[pos=.8,above]{$y(n)$}node[pos=.8,below]{$Y(z)$};
+\end{tikzpicture}
+\caption{图 3.5：传递函数 $H(z)$ 的方框图}
+\end{figure}
+
+对上述系统，求其冲激响应：
+\[
+\begin{aligned}
+h(n)&=Z^{-1}[H(z)]
+=Z^{-1}\left[\frac{qz}{z+p}\right]\\
+&=\boxed{q(-p)^n},\qquad n=0,1,2,\ldots.
+\end{aligned}
+\]
+如果输入是单位冲激 $\delta(n)$，则 $X(z)=1$，由式~\eqref{eq:raffoul-3-6-2} 得到 $Y(z)=H(z)$，从而 $y(n)=h(n)$。因此对于零状态、线性时不变系统，
+\[
+H(z)=Z[h(n)]
+\quad\Longleftrightarrow\quad
+h(n)=Z^{-1}[H(z)].
+\]
+
+\emph{原印疑点：} 源书第222页写出
+$x(n)=\delta(n)=1$ 对 $0\le n\le4$，其余为零。
+这样的有限矩形脉冲\textbf{不是}单位冲激 $\delta(n)$：
+单位冲激只在 $n=0$ 时为 1。上面的冲激响应证明采用严格正确的单位冲激定义，而不是原印的有限脉冲表达式。
+
+作者留给读者的一个结论是：对于因果二阶线性系统
+\begin{equation}
+y(n)-a_1y(n-1)+a_2y(n-2)=bx(n),
+\tag{3.6.3}\label{eq:raffoul-3-6-3}
+\end{equation}
+在零初始条件下，
+\[
+\boxed{H(z)=\frac{bz^2}{z^2-a_1z+a_2}}.
+\]
+
+现在设两个线性时不变因果系统的传递函数为
+$H_1(z)$ 与 $H_2(z)$，第一个的输出直接作为第二个的输入。原著图 3.6 为串联结构：
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[draw,minimum width=1.5cm,minimum height=.8cm](h1)at(-1.7,0){$H_1(z)$};
+\node[draw,minimum width=1.5cm,minimum height=.8cm](h2)at(1.7,0){$H_2(z)$};
+\draw[->](-4,0)--(h1.west)node[pos=.22,above]{$X(z)$};
+\draw[->](h1.east)--(h2.west)node[midway,above]{$Y_1(z)$};
+\draw[->](h2.east)--(4,0)node[pos=.7,above]{$Y(z)$};
+\end{tikzpicture}
+\caption{图 3.6：两个线性系统的串联}
+\end{figure}
+
+若第一个系统的输出为 $Y_1(z)=H_1(z)X(z)$，
+第二个满足 $Y(z)=H_2(z)Y_1(z)$，则
+\[
+Y(z)=H_2(z)H_1(z)X(z)
+\quad\Longrightarrow\quad
+\boxed{H(z)=H_1(z)H_2(z)}.
+\]
+串联系统因此等效于单个传递函数为 $H_1(z)H_2(z)$ 的系统，这就是原著图 3.7：
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[draw,minimum width=3.2cm,minimum height=.85cm](hh)at(0,0){$H_1(z)H_2(z)$};
+\draw[->](-4,0)--(hh.west)node[pos=.1,above]{$X(z)$};
+\draw[->](hh.east)--(4,0)node[pos=.85,above]{$Y(z)$};
+\end{tikzpicture}
+\caption{图 3.7：串联系统的等效传递函数}
+\end{figure}
+
+\begin{example}{原著例 3.29：两个一阶系统串联}{raffoul-example-3-29}
+考虑两个时不变因果系统
+\[
+\begin{aligned}
+L_1:&\quad y(n)-a_1y(n-1)=a_2x(n),\\
+L_2:&\quad y(n)-b_1y(n-1)=b_2x(n),
+\end{aligned}
+\]
+均取零初始条件。由右移公式，
+\[
+H_1(z)=\frac{a_2}{1-a_1z^{-1}},\qquad
+H_2(z)=\frac{b_2}{1-b_1z^{-1}}.
+\]
+因此，串联系统的传递函数为
+\[
+\begin{aligned}
+H(z)
+&=\frac{a_2b_2}
+{(1-a_1z^{-1})(1-b_1z^{-1})}\\
+&=\frac{a_2b_2}
+{1-(a_1+b_1)z^{-1}+a_1b_1z^{-2}}.
+\end{aligned}
+\]
+故
+\[
+Y(z)-(a_1+b_1)z^{-1}Y(z)
++a_1b_1z^{-2}Y(z)=a_2b_2X(z),
+\]
+也即合成的二阶时域差分方程
+\[
+\boxed{
+y(n)-(a_1+b_1)y(n-1)+a_1b_1y(n-2)=a_2b_2x(n)}.
+\]
+这说明把两个一阶系统串联，可得到一个二阶系统。
+\end{example}
+
+对于零初始条件，令 $h(n)=Z^{-1}[H(z)]$，式~\eqref{eq:raffoul-3-6-2} 表明
+\[
+y(n)=(h*x)(n)=\sum_{m=0}^{n}h(n-m)x(m).
+\]
+下面考虑\textbf{非零初始条件}。
+
+对二阶系统
+\begin{equation}
+y(n)-a_1y(n-1)+a_2y(n-2)=bx(n),
+\quad y(-1)=y_1,\ y(-2)=y_2,
+\tag{3.6.4}\label{eq:raffoul-3-6-4}
+\end{equation}
+记 $p(n)$ 为相应齐次初值问题
+\begin{equation}
+y(n)-a_1y(n-1)+a_2y(n-2)=0,
+\quad y(-1)=y_1,\ y(-2)=y_2
+\tag{3.6.5}\label{eq:raffoul-3-6-5}
+\end{equation}
+的解。由于零状态卷积 $(h*x)(n)$ 具有零初始条件，线性叠加给出
+\[
+y(n)=(h*x)(n)+p(n).
+\]
+
+\begin{theorem}{含非零初值的系统响应（原著定理 3.6.1）}{raffoul-nonzero-response}
+考虑由式~\eqref{eq:raffoul-3-6-4} 定义的二阶线性系统，
+输入 $x(n)=0$ 对所有 $n<0$ 成立。令 $h(n)$ 是系统在零初始条件下的冲激响应，
+$p(n)$ 是齐次问题~\eqref{eq:raffoul-3-6-5} 的解，则
+\[
+\boxed{
+y(n)=\sum_{m=0}^{n}h(n-m)x(m)+p(n)}.
+\]
+\end{theorem}
+\begin{proof}
+由线性性和冲激卷积，$(h*x)(n)$ 满足非齐次方程且其负索引初值均为零。
+另一方面，$p$ 满足对应齐次方程和要求的非零初值。两者相加就满足原非齐次方程及初值。由于线性二阶初值问题具有唯一解，该和就是所求响应。
+\end{proof}

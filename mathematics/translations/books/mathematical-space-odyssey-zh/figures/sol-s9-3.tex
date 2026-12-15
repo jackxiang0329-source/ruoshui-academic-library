@@ -1,0 +1,40 @@
+% 图S9.3：六角截角偏方面体的可编辑组合结构重绘。
+% 从六角偏方面体的两个6度顶点分别截角，得到两组六边形截面。
+% 24顶点：T0..T5、B0..B5、E0..E11；36条棱；14面。
+% 12个五边形面与两个六边形面；局部长度不代表原书正多边形尺度已独立验收。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.02,line cap=round,line join=round]
+\foreach \i in {0,...,5}{
+  \pgfmathsetmacro{\at}{60*\i}
+  \pgfmathsetmacro{\ab}{60*\i+30}
+  \pgfmathtruncatemacro{\ev}{2*\i}
+  \pgfmathtruncatemacro{\od}{2*\i+1}
+  \coordinate (T\i) at ({.92*cos(\at)},{.46*.92*sin(\at)+1.12});
+  \coordinate (B\i) at ({.92*cos(\ab)},{.46*.92*sin(\ab)-1.12});
+  \coordinate (E\ev) at ({1.66*cos(\at)},{.46*1.66*sin(\at)+.16});
+  \coordinate (E\od) at ({1.66*cos(\ab)},{.46*1.66*sin(\ab)-.16});
+}
+% 每次循环：上六边形1、下六边形1、环带2、斜棱2，共6条棱。
+% 以灰色虚线区别示意投影中的背侧棱，不删去其组合关系。
+\foreach \i in {0,...,5}{
+  \pgfmathtruncatemacro{\j}{mod(\i+1,6)}
+  \pgfmathtruncatemacro{\ev}{2*\i}
+  \pgfmathtruncatemacro{\od}{2*\i+1}
+  \pgfmathtruncatemacro{\ne}{mod(2*\i+2,12)}
+  \ifnum\i<3
+    \draw[gray!65,densely dashed,line width=.5pt]
+      (T\i)--(T\j) (B\i)--(B\j)
+      (E\ev)--(E\od)--(E\ne)
+      (T\i)--(E\ev) (B\i)--(E\od);
+  \else
+    \draw[black!85,line width=.8pt]
+      (T\i)--(T\j) (B\i)--(B\j)
+      (E\ev)--(E\od)--(E\ne)
+      (T\i)--(E\ev) (B\i)--(E\od);
+  \fi
+}
+\node[below,font=\small] at (0,-1.98) {$V=24,\ E=36,\ F_5=12,\ F_6=2$};
+\end{tikzpicture}
+\caption{图S9.3：六角截角偏方面体的24顶点、36棱组合结构示意。上下两个六边形及侧面的12个五边形满足欧拉公式；透视和边长并非原版逐线重制}
+\label{fig:sol-s9-3}
+\end{figure}

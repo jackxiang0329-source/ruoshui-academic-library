@@ -1,0 +1,2362 @@
+% 第 04 章汇总：按历史文件加载顺序原样合并；源码边界见下方注释。
+
+% ===== BEGIN chapters/04-norms.tex =====
+\chapter{稳定性理论}
+
+第 1 章研究了一阶差分方程的稳定性。本章研究 $k$ 维一阶差分系统。第 3 章说明，这种系统足以涵盖任意阶的差分方程。这里希望在不显式求解的情况下了解解的定性行为。实际问题中常遇到难以求显式解的非线性方程，这使得定性分析尤为重要。
+
+本章把 Liapunov [93]、Perron [114] 等人为微分方程发展的方法用于差分方程。第 4.1 节介绍向量与矩阵的范数。第 4.2 节定义若干稳定性概念，并给出简单例子。第 4.3 节研究自治与非自治线性系统的稳定性，并涉及稳定流形定理。第 4.4 节用相空间分析研究平面线性系统的几何性质。第 4.5 节介绍 Liapunov 直接法的基本理论，第 4.6 节用线性近似法讨论非线性系统的稳定性。第 4.7 节考察种群动力学模型与一个商业模型。Liapunov 理论的文献众多，本章介绍直接法时限于自治方程。
+
+\section{矩阵范数}
+
+\paragraph{定义 4.1}
+向量空间 $V$ 上的实值函数 $\|\cdot\|$ 若满足下列条件，就称为\emph{范数}：
+\begin{enumerate}[label=(\roman*)]
+ \item $\|x\|\ge0$，且 $\|x\|=0$ 当且仅当 $x=0$。
+ \item $\|\alpha x\|=|\alpha|\|x\|$，对任意 $x\in V$ 及标量 $\alpha$ 成立。
+ \item $\|x+y\|\le\|x\|+\|y\|$，对任意 $x,y\in V$ 成立。
+\end{enumerate}
+
+$\mathbb R^k$ 上最常用的三种范数是 $\ell^1$ 范数 $\|x\|_1=\sum_i|x_i|$、$\ell^\infty$ 范数 $\|x\|_\infty=\max_i|x_i|$ 和欧氏范数 $\|x\|_2=(\sum_i x_i^2)^{1/2}$。图 \ref{fig:e-unit-circles} 显示二维情形下的单位圆。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \shift/\norm in {0/1,3.4/\infty,6.8/2} {
+   \begin{scope}[xshift=\shift cm]
+    \draw[->,gray!75] (-1.31,0)--(1.31,0);
+    \draw[->,gray!75] (0,-1.29)--(0,1.31);
+    \node[below] at (0,-1.38) {$\|x\|_{\norm}=1$};
+   \end{scope}
+  }
+  \draw[blue!70!black,thick] (0,1)--(1,0)--(0,-1)--(-1,0)--cycle;
+  \draw[blue!70!black,thick] (2.4,-1) rectangle (4.4,1);
+  \draw[blue!70!black,thick] (6.8,0) circle (1cm);
+ \end{tikzpicture}
+ \caption{三种范数下的单位圆。}
+ \label{fig:e-unit-circles}
+\end{figure}
+
+$\mathbb R^k$ 上的任意两个范数都是等价的。若 $\|\cdot\|,\|\cdot\|'$ 是两个范数，则存在正数 $\alpha,\beta$ 使
+\[
+ \alpha\|x\|\le\|x\|'\le\beta\|x\|\qquad (x\in\mathbb R^k).
+\]
+因此，对 $\mathbb R^k$ 中的序列 $x_n$，$\|x_n\|\to0$ 当且仅当 $\|x_n\|'\to0$。
+
+每个向量范数诱导一个 $k\times k$ 矩阵 $A$ 的\emph{算子范数}：
+\begin{equation*}
+ \|A\|=\max_{x\ne0}\frac{\|Ax\|}{\|x\|}.
+ \tag{4.1.1}\label{e:4.1.1}
+\end{equation*}
+将 $x$ 归一化即可得到
+\begin{equation*}
+ \|A\|=\max_{\|x\|\le1}\|Ax\|=\max_{\|x\|=1}\|Ax\|.
+ \tag{4.1.2}\label{e:4.1.2}
+\end{equation*}
+极值存在，因为单位球面在有限维空间中紧。对上述三种范数，计算式见表 \ref{tab:e-vector-matrix-norms}。证明可参阅文献 [85]。
+
+\begin{table}[htbp]
+ \centering
+ \caption{向量范数及其诱导的矩阵范数。}
+ \label{tab:e-vector-matrix-norms}
+ \renewcommand{\arraystretch}{1.45}
+ \begin{tabular}{cll}
+  \toprule
+  范数 & $\|x\|$ & $\|A\|$\\
+  \midrule
+  $\ell^1$ & $\displaystyle\sum_{i=1}^k|x_i|$
+   & $\displaystyle\max_j\sum_{i=1}^k|a_{ij}|$（最大绝对列和）\\
+  $\ell^\infty$ & $\displaystyle\max_i|x_i|$
+   & $\displaystyle\max_i\sum_{j=1}^k|a_{ij}|$（最大绝对行和）\\
+  $\ell^2$ & $\displaystyle\left(\sum_{i=1}^k x_i^2\right)^{1/2}$
+   & $\sqrt{\rho(A^\mathsf T A)}$\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+写 $\rho(A)=\max\{|\lambda|:\lambda\text{ 是 }A\text{ 的特征值}\}$，称为 $A$ 的\emph{谱半径}。对任意诱导算子范数，都有（习题 4.1 第 5 题）
+\begin{equation*}
+ \rho(A)\le\|A\|.
+ \tag{4.1.3}\label{e:4.1.3}
+\end{equation*}
+
+\subsection*{第 4.1 节习题}
+\addcontentsline{toc}{subsection}{第 4.1 节习题}
+\begin{enumerate}
+ \item 对下列各矩阵，求 $\|A\|_1,\|A\|_\infty,\|A\|_2$ 和 $\rho(A)$：
+ \[
+ \text{(a) }\begin{pmatrix}2&1\\1&2\end{pmatrix}\qquad
+ \text{(b) }\begin{pmatrix}1&1&2\\0&2&-1\\0&3&0\end{pmatrix}\qquad
+ \text{(c) }\begin{pmatrix}2&1&0\\0&2&0\\0&3&4\end{pmatrix}.
+ \]
+ \item 举一矩阵 $A$，使 $\rho(A)$ 不等于 $\|A\|_\infty,\|A\|_1,\|A\|_2$ 中的任何一个。
+ \item 令 $A=\begin{pmatrix}\lambda&1&0\\0&\lambda&1\\0&0&\lambda\end{pmatrix}$。证明对每个 $\varepsilon>0$，都存在可逆对角矩阵 $D$，使 $\|D^{-1}AD\|\le|\lambda|+\varepsilon$ 对 $\ell^1$ 和 $\ell^\infty$ 所诱导的算子范数同时成立。
+ \item 将第 3 题推广到任意 $k\times k$ 的 Jordan 矩阵 $\operatorname{diag}(J_1,\ldots,J_r)$。
+ \item 证明 $\rho(A)\le\|A\|$ 对任意诱导算子范数成立。
+ \item 证明任意两个范数 $\|\cdot\|$、$\|\cdot\|'$ 都存在上述等价常数 $\alpha,\beta>0$。
+ \item 由第 6 题推得，对任意序列 $x(n)$，$\|x(n)\|\to0$ 当且仅当 $\|x(n)\|'\to0$。
+\end{enumerate}
+\FloatBarrier
+% ===== END chapters/04-norms.tex =====
+
+% ===== BEGIN chapters/04-stability-notions.tex =====
+\section{稳定性的概念}
+
+考虑向量差分方程
+\begin{equation*}
+ x(n+1)=f(n,x(n)),\qquad x(n_0)=x_0,
+ \tag{4.2.1}\label{e:4.2.1}
+\end{equation*}
+其中 $x(n)\in\mathbb R^k$，$f:\mathbb Z_{\ge0}\times\mathbb R^k\to\mathbb R^k$ 对 $x$ 连续。若右端不显含 $n$，则称方程为\emph{自治的}或\emph{时不变的}。若存在正整数 $N$，使所有定义域内的 $(n,x)$ 满足 $f(n+N,x)=f(n,x)$，则称方程为\emph{周期的}。
+
+若对所有相关时刻 $n$ 都有 $f(n,x^*)=x^*$，则 $x^*$ 为平衡点。取 $y(n)=x(n)-x^*$，可将平衡点移到原点：
+\begin{equation*}
+ y(n+1)=f(n,y(n)+x^*)-x^*=g(n,y(n)).
+ \tag{4.2.2}\label{e:4.2.2}
+\end{equation*}
+在新坐标中，$x=x^*$ 对应于零解 $y=0$。以下可视计算方便决定是否平移坐标。第 3 章已经处理 $f(n,x)=A(n)x$ 时解的存在唯一性。此处同样从初值逐步迭代即可得到唯一的前向解（习题 4.2 第 9 题）。
+
+\paragraph{定义 4.2}
+设 $x(n,n_0,x_0)$ 是 \eqref{e:4.2.1} 的解。
+\begin{enumerate}[label=(\roman*)]
+ \item 若给定 $\varepsilon>0$ 和 $n_0\ge0$，存在 $\delta=\delta(\varepsilon,n_0)>0$，使得当 $\|x_0-x^*\|<\delta$ 时，对所有 $n\ge n_0$ 都有 $\|x(n,n_0,x_0)-x^*\|<\varepsilon$，则称 $x^*$ \emph{稳定}（S）。若 $\delta$ 可取为与 $n_0$ 无关，则称\emph{一致稳定}（US）。稳定性不成立时称\emph{不稳定}。
+ \item 若对每个 $n_0$ 存在 $\mu=\mu(n_0)>0$，使得从 $\|x_0-x^*\|<\mu$ 出发的解趋于 $x^*$，则称 $x^*$ \emph{有吸引性}（A）。若存在共同的半径 $\mu>0$，且每给 $\varepsilon>0$，都能选取只依赖于 $\varepsilon$ 的整数 $N$，使得当 $\|x_0-x^*\|<\mu$、$n\ge n_0+N$ 时都有 $\|x(n,n_0,x_0)-x^*\|<\varepsilon$，则称\emph{有一致吸引性}（UA）。\footnote{仅要求吸引半径与初始时刻无关，还不足以保证收敛所需的步数一致。本稿以原书随后给出的定量条件为准。}
+ \item 稳定且有吸引性称\emph{渐近稳定}（AS）。一致稳定且有一致吸引性称\emph{一致渐近稳定}（UAS）。
+ \item 若存在 $\delta>0,M>0$ 和 $0<\eta<1$，使对 $\|x_0-x^*\|<\delta$ 及所有 $n\ge n_0\ge0$ 都有
+ \[
+  \|x(n,n_0,x_0)-x^*\|\le M\|x_0-x^*\|\eta^{n-n_0},
+ \]
+ 则称 $x^*$ \emph{指数稳定}（ES）。
+ \item 若存在常数 $M>0$，使 $\|x(n,n_0,x_0)\|\le M$ 对所有 $n\ge n_0$ 成立，则称这条解\emph{有界}。该常数可以依赖于所选的解。
+\end{enumerate}
+若吸引范围为整个空间，称相应的吸引性或渐近稳定性是全局的。说全局一致吸引时，通常在每个有界初值集上要求一致的进入时间；若在（iv）中指数估计能对任意初值成立，则称全局指数稳定。图 \ref{fig:e-stable-phase} 忽略时间轴，只画出初值在 $\delta$ 邻域中的一条轨道及其所在的 $\varepsilon$ 邻域，这种图称为相图。图 \ref{fig:e-stable-time} 把时间作为第三坐标。图 \ref{fig:e-uniform-time} 示意一致渐近稳定：经过一致可选的步数后，所有允许的轨道都进入给定的 $\varepsilon$ 邻域并保持在内。图 \ref{fig:e-stability-order} 汇总这些概念之间的蕴含关系。
+
+% ===== BEGIN figures/04-stability-notions.tex =====
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,scale=1.05]
+  \draw[->,gray] (-2.15,0)--(2.1,0) node[right] {$x_1$};
+  \draw[->,gray] (0,-1.85)--(0,1.9) node[above] {$x_2$};
+  \draw[thin] (0,0) circle (1.55);
+  \draw[thin,dashed] (0,0) circle (0.87);
+  \draw[->,gray] (0,0)--(35:0.87) node[above right] {$\delta$};
+  \draw[->,gray] (0,0)--(-27:1.55) node[right] {$\varepsilon$};
+  \draw[blue!75!black,thick,->] (-.33,-.43)--(-.69,-.72)--(-1.02,-.47)--(-.93,-.02)--(-1.2,.56);
+  \fill (-.33,-.43) circle (1.3pt) node[right=2pt] {$x_0$};
+ \end{tikzpicture}
+ \caption{相空间中的稳定平衡点。}
+ \label{fig:e-stable-phase}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth]
+  \draw[->,gray] (.2,0)--(8.5,0) node[right] {$n$};
+  \draw[->,gray] (1,0)--(1,1.65) node[above] {$x_2$};
+  \draw[->,gray] (1,0)--(.13,-.73) node[below left] {$x_1$};
+  \draw (1,0) ellipse (.35 and 1.02);
+  \draw[dashed] (1,0) ellipse (.18 and .47);
+  \draw[thin] (1,1.02)--(8,1.02) (1,-1.02)--(8,-1.02);
+  \node[below] at (1,-1.05) {$n_0$};
+  \node[above right] at (8,1.02) {$\varepsilon$};
+  \draw[blue!75!black,thick,->] (1,.34)--(1.85,-.54)--(2.55,-.7)--(3.25,.26)--(4.35,.66)--(5.28,.52)--(6.25,.74)--(7.8,.59);
+ \end{tikzpicture}
+ \caption{稳定时，轨道随时间演化而留在给定的邻域内。}
+ \label{fig:e-stable-time}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth]
+  \draw[->,gray] (.2,0)--(8.5,0) node[right] {$n$};
+  \draw[->,gray] (1,0)--(1,1.55) node[above] {$x_2$};
+  \draw[->,gray] (1,0)--(.2,-.72) node[below left] {$x_1$};
+  \draw (1,0) ellipse (.34 and .92);
+  \node[above right] at (1,.91) {$\mu$};
+  \node[below] at (1,-.95) {$n_0$};
+  \draw[dashed,gray] (5.4,-.31)--(8,-.31) (5.4,.31)--(8,.31) (5.4,-.31)--(5.4,.31);
+  \node[below] at (5.4,-.35) {$n_0+N$};
+  \node[above right] at (7.9,.28) {$\varepsilon$};
+  \draw[blue!75!black,thick,->] (1,.7)--(2.1,.62)--(3.1,.77)--(4.25,.21)--(5.4,-.15)--(6.25,-.1)--(7.8,-.03);
+ \end{tikzpicture}
+ \caption{一致渐近稳定时，进入 $\varepsilon$ 邻域所需的步数可一致选取。}
+ \label{fig:e-uniform-time}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,every node/.style={draw,rounded corners,inner sep=4pt}]
+  \node (es) at (2.7,2.8) {ES};
+  \node (uas) at (2.7,1.85) {UAS};
+  \node (as) at (0,1) {AS};
+  \node (ua) at (2.7,1) {UA};
+  \node (us) at (5.4,1) {US};
+  \node (s) at (1.2,0) {S};
+  \node (a) at (3.9,0) {A};
+  \draw[->] (es)--(uas);
+  \draw[->] (uas)--(as);
+  \draw[->] (uas)--(ua);
+  \draw[->] (uas)--(us);
+  \draw[->] (as)--(s);
+  \draw[->] (us) to[bend left=16] (s);
+  \draw[->] (as) to[bend right=22] (a);
+  \draw[->] (ua)--(a);
+ \end{tikzpicture}
+ \caption{稳定性概念之间的蕴含关系。}
+ \label{fig:e-stability-order}
+\end{figure}
+\FloatBarrier
+% ===== END figures/04-stability-notions.tex =====
+
+
+这些箭头一般不能反向。对于一些特殊系统则有等价关系。例如，对线性系统
+\begin{equation*}
+ x(n+1)=A(n)x(n),
+ \tag{4.2.3}\label{e:4.2.3}
+\end{equation*}
+一致渐近稳定等价于指数稳定（见 §4.3）。对自治系统
+\begin{equation*}
+ x(n+1)=f(x(n)),
+ \tag{4.2.4}\label{e:4.2.4}
+\end{equation*}
+有下列结论。
+
+\paragraph{定理 4.3}
+对自治系统的平衡点 $x^*$，稳定与一致稳定等价，渐近稳定与一致渐近稳定等价。一致吸引蕴含吸引。仅有吸引性时，吸引半径可取为与初始时刻无关；达到给定精度所需的步数未必能对所有允许的初值一致选取。\footnote{原书的第三条按吸引半径给出等价结论。采用定义 4.2 的定量条件时需要区分半径和进入时间。例 4.5 给出了吸引点不能取一致进入时间的情形。}
+
+\emph{证明.} 由自治性和唯一性，对于任意 $n_0,m_0$ 与 $j\ge0$，从同一 $x_0$ 出发后第 $j$ 步的状态相同。因此初始时刻不影响稳定半径或吸引半径的选取。若 $x^*$ 渐近稳定，取一个闭球 $K$ 包含于吸引邻域。对给定 $\varepsilon$，由稳定性选一个较小的进入球，使从其中出发的轨道始终在 $\varepsilon$ 邻域内。$K$ 中每个点都在有限步后进入该小球，且由有限次迭代的连续性，该点的某个邻域在同一步也进入小球。用有限个这样的邻域覆盖 $K$，取所对应步数的最大值即得一致吸引。反向蕴含直接来自定义。\hfill$\square$
+
+以下例子说明上述概念。
+\begin{enumerate}
+ \item 标量方程 $x(n+1)=x(n)$ 的解恒等于 $x_0$，故零解一致稳定，但不具有吸引性。
+ \item 标量方程 $x(n+1)=a(n)x(n)$ 的解为
+ \begin{equation*}
+  x(n,n_0,x_0)=\left(\prod_{i=n_0}^{n-1}a(i)\right)x_0.
+  \tag{4.2.5}\label{e:4.2.5}
+ \end{equation*}
+ 规定空积为 $1$。于是有下列四条判据。
+ \begin{enumerate}[label=(\roman*)]
+  \item 稳定当且仅当，对每个 $n_0$ 存在 $M(n_0)$ 使所有 $n\ge n_0$ 满足
+  \begin{equation*}
+   \left|\prod_{i=n_0}^{n-1}a(i)\right|\le M(n_0).
+   \tag{4.2.6}\label{e:4.2.6}
+  \end{equation*}
+  例如 $a(i)=1+\eta^i$、$0<\eta<1$ 时，由 $1+u\le e^u$，
+  \[
+   \prod_{i=n_0}^{n-1}(1+\eta^i)\le\exp\left(\sum_{i=n_0}^{\infty}\eta^i\right)
+   =\exp\left(\frac{\eta^{n_0}}{1-\eta}\right).
+  \]
+  取 $\delta=\varepsilon/(2M(n_0))$ 即可。事实上这个界还可统一取为 $\exp(1/(1-\eta))$。
+  \item 一致稳定当且仅当存在与 $n_0$ 无关的常数 $M>0$，使
+  \begin{equation*}
+   \left|\prod_{i=n_0}^{n-1}a(i)\right|\le M\qquad(n\ge n_0).
+   \tag{4.2.7}\label{e:4.2.7}
+  \end{equation*}
+  若 $a(i)=\sin(i+1)$，可取 $M=1$。
+  \item 渐近稳定当且仅当对每个 $n_0$ 有
+  \begin{equation*}
+   \lim_{n\to\infty}\left|\prod_{i=n_0}^{n-1}a(i)\right|=0.
+   \tag{4.2.8}\label{e:4.2.8}
+  \end{equation*}
+  取 $a(i)=(i+1)/(i+2)$，则 $x(n,n_0,x_0)=(n_0+1)x_0/(n+1)$。零解是全局渐近稳定且一致稳定的，但不是一致渐近稳定的（见习题 4.2 第 6 题）。
+  \item 一致渐近稳定（等价于指数稳定）当且仅当存在 $M>0$ 和 $0<\eta<1$，使
+  \begin{equation*}
+   \left|\prod_{i=n_0}^{n-1}a(i)\right|\le M\eta^{n-n_0}\qquad(n\ge n_0).
+   \tag{4.2.9}\label{e:4.2.9}
+  \end{equation*}
+  例如 $a(i)=1/i$（$i\ge1$）满足此条件（见习题 4.2 第 8 题）。
+ \end{enumerate}
+\end{enumerate}
+
+下面两个例子展示稳定但非一致稳定，以及有吸引性但不稳定的情形。第二例由 Bernd Aulbach 教授提供。
+
+\paragraph{例 4.4}
+考虑 $x(n+1)=\tfrac{n+1}{2}[x(n)]^2$。逐次代入得
+\[
+ x(n,n_0,x_0)=x_0^{2^{n-n_0}}
+ \prod_{j=n_0}^{n-1}\left(\frac{j+1}{2}\right)^{2^{n-1-j}}.
+\]
+若置 $u(n)=(n+1)|x(n)|$，则 $u(n+1)=\frac{n+2}{2(n+1)}u(n)^2\le u(n)^2$。因此 $u(n_0)<1$ 时有 $x(n)\to0$。取 $\delta=\min(1,\varepsilon)/(n_0+1)$，则从 $|x_0|<\delta$ 出发一直有 $|x(n)|<\varepsilon$，故零解稳定。对任意拟取的共同半径 $\delta>0$，选择 $|x_0|=\delta/2$，并取足够大的 $n_0$，可使第一步 $|x(n_0+1)|\ge1$，故零解非一致稳定。同样可使 $u(n_0)>2$，此时 $u(n+1)/2\ge (u(n)/2)^2$，解不趋于零，所以也不存在统一的吸引半径。
+
+\paragraph{例 4.5}
+在极坐标中考虑
+\[
+ r(n+1)=\sqrt{r(n)},\qquad
+ \theta(n+1)=\sqrt{2\pi\theta(n)},\qquad r>0,quad 0\le\theta<2\pi.
+\]
+角度按圆周识别。若 $r_0=r(0)$、$\theta_0=\theta(0)$，则
+\[
+ r(n)=r_0^{2^{-n}},\qquad
+ \theta(n)=(2\pi)^{1-2^{-n}}\theta_0^{2^{-n}}.
+\]
+半径趋于 $1$。若 $\theta_0=0$，角度恒为零；若 $0<\theta_0<2\pi$，轨道沿逆时针方向转动且角度趋于 $2\pi$，所以在平面中也趋于 $(1,0)$。然而取 $r_0=1$ 和 $\theta_0=2\pi\,2^{-2^m}$，则第 $m$ 步到达角度 $\pi$。初值可任意接近平衡点，却能在任意晚的指定时刻到达其对侧。因此该点有吸引性但不稳定，也没有一致吸引性（图 \ref{fig:e-unstable-attractor}）。
+
+一维连续映射没有这种吸引而不稳定的平衡点（定理 4.7）。若允许不连续，便可以构造下例。
+
+\paragraph{例 4.6}
+对 $\mu>0$，令
+\[
+ G_\mu(x)=\begin{cases}-2x,&x<\mu,\\0,&x\ge\mu.\end{cases}
+\]
+考察 $x(n+1)=G_\mu(x(n))$。当 $x_0\ne0$ 时，设 $j$ 为最小的非负整数，使 $(-2)^jx_0\ge\mu$。这样的 $j$ 存在，因为正号的项沿交替序列无界增长。在 $0\le n\le j$ 时有 $x(n)=(-2)^nx_0$，以后恒为零。若 $x_0=0$，解始终为零。可见零点吸引所有初值。不过，只要 $x_0\ne0$，便至少有一步的状态达到 $\mu$，所以零点不稳定（图 \ref{fig:e-discontinuous-stability}）。\footnote{原书分段通项仅检查前一步，漏掉可能在更早时已达到阈值的情形。这里改用首次到达时刻。}
+
+% ===== BEGIN figures/04-stability-examples.tex =====
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth]
+  \draw[gray,->] (-1.76,0)--(1.87,0) node[right] {$x_1$};
+  \draw[gray,->] (0,-1.7)--(0,1.75) node[above] {$x_2$};
+  \draw[gray,dashed] (0,0) circle (1.15);
+  \fill (1.15,0) circle (1.4pt) node[below right] {$(1,0)$};
+  \foreach \n in {0,...,8} {
+   \pgfmathsetmacro{\ang}{360*pow(2,-pow(2,5-\n))}
+   \coordinate (p\n) at (\ang:1.15);
+   \fill[blue!75!black] (p\n) circle (1pt);
+  }
+  \foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6,6/7,7/8}
+   \draw[blue!75!black,->] (p\i)--(p\j);
+ \end{tikzpicture}
+ \caption{轨道可先远离平衡点，再沿圆周返回。}
+ \label{fig:e-unstable-attractor}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,x=0.65cm,y=0.56cm]
+  \draw[->,gray] (-3.8,0)--(4.45,0) node[right] {$x$};
+  \draw[->,gray] (0,-4.5)--(0,4.6) node[above] {$G_2(x)$};
+  \draw[dashed,gray] (-3.8,-3.8)--(4.2,4.2);
+  \draw[blue!75!black,thick] (-2.12,4.24)--(2,-4);
+  \draw[blue!75!black,thick] (2,0)--(4.23,0);
+  \draw[blue!75!black,fill=white,thick] (2,-4) circle (1.7pt);
+  \fill[blue!75!black] (2,0) circle (1.7pt) node[below right] {$2$};
+  \draw[->] (-.4,0)--(-.4,.8)--(.8,.8)--(.8,-1.6)--(-1.6,-1.6)--(-1.6,3.2)--(3.2,3.2)--(3.2,0);
+  \node[below] at (-.4,0) {$x_0$};
+ \end{tikzpicture}
+ \caption{$G_2$ 的图像及一条交替远离原点而后归零的轨道。}
+ \label{fig:e-discontinuous-stability}
+\end{figure}
+% ===== END figures/04-stability-examples.tex =====
+
+\FloatBarrier
+
+\paragraph{定理 4.7（文献 [132]）}
+实直线上的连续映射不能有一个有吸引性而不稳定的固定点。下述判据无需映射可微。
+
+\paragraph{定理 4.8（文献 [135]）}
+连续映射 $f$ 的固定点 $x^*$ 渐近稳定，当且仅当存在含 $x^*$ 的开区间 $(a,b)$，使
+\[
+ f^2(x)>x\quad(a<x<x^*),\qquad f^2(x)<x\quad(x^*<x<b).
+\]
+证明见附录 C。
+
+\emph{定理 4.7 的全局吸引情形.} 若 $x^*$ 全局吸引，则 $f^2(x)=x$ 只有解 $x^*$。连续函数 $f^2(x)-x$ 在 $x^*$ 两侧分别具有固定符号。若在左侧为负，则从 $x_0<x^*$ 出发的偶数次迭代严格下降，不可能趋于 $x^*$；若在右侧为正，同理得到严格上升的偶数次迭代。故左侧必为正，右侧必为负，由定理 4.8 得到渐近稳定。\hfill$\square$
+
+\subsection*{第 4.2 节习题}
+\addcontentsline{toc}{subsection}{第 4.2 节习题}
+\begin{enumerate}
+ \item 对 $x(n+1)=ax(n)$ 证明：（i）若 $|a|<1$，零解一致渐近稳定；（ii）若 $|a|=1$，零解一致稳定；（iii）若 $|a|>1$，零解不稳定。
+ \item （a）证明 $x(n+1)=a(n)x(n)$ 的零解稳定当且仅当 \eqref{e:4.2.6} 成立。（b）证明 $x(n+1)=(1+\eta^n)x(n)$（$0<\eta<1$）的零解稳定。
+ \item （a）证明 $x(n+1)=a(n)x(n)$ 的零解一致稳定当且仅当 \eqref{e:4.2.7} 成立。（b）证明 $x(n+1)=\sin(n+1)x(n)$ 的零解一致稳定。
+ \item 证明 $x(n+1)=\frac{n+1}{n+2}x(n)$ 的零解渐近稳定。
+ \item 证明 $x(n+1)=a(n)x(n)$ 的零解渐近稳定当且仅当 \eqref{e:4.2.8} 成立。
+ \item 证明第 4 题方程的零解非一致渐近稳定。
+ \item 证明 $x(n+1)=a(n)x(n)$ 的零解一致渐近稳定当且仅当 \eqref{e:4.2.9} 对某些 $M>0$ 与 $0<\eta<1$ 成立。
+ \item 证明 $x(n+1)=x(n)/n$（$n\ge1$）的零解一致渐近稳定。
+ \item 证明 \eqref{e:4.2.1} 的前向解存在且唯一。
+ \item 对以下系统，证明零解全局吸引但不稳定。在原点令两个增量均为零：
+ \[
+ \begin{aligned}
+  x(n+1)&=x(n)+\frac{x(n)^2[y(n)-x(n)]+y(n)^5}{[x(n)^2+y(n)^2]+[x(n)^2+y(n)^2]^3},\\
+  y(n+1)&=y(n)+\frac{y(n)^2[y(n)-2x(n)]}{[x(n)^2+y(n)^2]+[x(n)^2+y(n)^2]^3}.
+ \end{aligned}
+ \]
+ \item 在单位圆上令 $r(n+1)=1$、$\theta(n+1)=\sqrt{2\pi\theta(n)}$（$0\le\theta<2\pi$）。证明固定点 $(1,0)$ 全局吸引但不稳定。
+\end{enumerate}
+% ===== END chapters/04-stability-notions.tex =====
+
+% ===== BEGIN chapters/04-linear-stability.tex =====
+\section{线性系统的稳定性}
+
+\subsection{非自治线性系统}
+
+先考察非自治（时变）系统
+\begin{equation*}
+ x(n+1)=A(n)x(n),\qquad n\ge n_0\ge0.
+ \tag{4.3.1}\label{e:4.3.1}
+\end{equation*}
+假定各 $A(n)$ 可逆。若 $\Phi(n)$ 是任一基本矩阵，则 $\Phi(n,m)=\Phi(n)\Phi(m)^{-1}$ 为状态转移矩阵，且 $x(n)=\Phi(n,m)x(m)$。稳定性可由这些矩阵的范数刻画。
+
+\paragraph{定理 4.9}
+对 \eqref{e:4.3.1}，有以下结论。
+\begin{enumerate}[label=(\roman*)]
+ \item 零解稳定，当且仅当对固定 $n_0$，存在常数 $M>0$，使
+ \begin{equation*}
+  \|\Phi(n)\|\le M\qquad(n\ge n_0).
+  \tag{4.3.2}\label{e:4.3.2}
+ \end{equation*}
+ \item 零解一致稳定，当且仅当存在与 $m$ 无关的常数 $M>0$，使
+ \begin{equation*}
+  \|\Phi(n,m)\|\le M\qquad(n\ge m\ge n_0).
+  \tag{4.3.3}\label{e:4.3.3}
+ \end{equation*}
+ \item 零解渐近稳定，当且仅当
+ \begin{equation*}
+  \lim_{n\to\infty}\|\Phi(n)\|=0.
+  \tag{4.3.4}\label{e:4.3.4}
+ \end{equation*}
+ \item 零解一致渐近稳定，当且仅当存在常数 $M>0$ 和 $0<\eta<1$，使
+ \begin{equation*}
+  \|\Phi(n,m)\|\le M\eta^{n-m}\qquad(n\ge m\ge n_0).
+  \tag{4.3.5}\label{e:4.3.5}
+ \end{equation*}
+\end{enumerate}
+
+\emph{证明.} 换用 $\Phi(n)\Phi(n_0)^{-1}$ 可令 $\Phi(n_0)=I$；乘以固定可逆矩阵不会改变有界性或趋零性质。
+
+（i）由 \eqref{e:4.3.2}，$\|x(n)\|\le M\|x_0\|$，所以取 $0<\delta<\varepsilon/M$ 即得稳定。反过来，若 $\|x_0\|<\delta$ 时 $\|\Phi(n)x_0\|<\varepsilon$ 对所有 $n\ge n_0$ 成立，就对每个单位向量 $v$ 取 $x_0=(\delta/2)v$，得到 $\|\Phi(n)\|\le2\varepsilon/\delta$。第（ii）、（iii）条见习题 4.3 第 9、10 题。
+
+（iv）若 \eqref{e:4.3.5} 成立，由（ii）知零解一致稳定。吸引半径可取 $1$。对给定 $\varepsilon>0$，选 $N$ 使 $M\eta^N<\varepsilon$，则所有允许的解经过 $N$ 步后都留在 $\varepsilon$ 邻域内。
+
+反过来，一致稳定给出 \eqref{e:4.3.3}。由一致吸引，存在半径 $\mu>0$，且可选正整数 $N$，使从任意时刻 $m$、任意 $\|x_0\|<\mu$ 出发的解在 $m+N$ 时的范数小于 $\mu/4$。对单位向量用初值 $(\mu/2)v$，便得 $\|\Phi(m+N,m)\|\le1/2$。写 $n-m=qN+r$，其中 $0\le r<N$。分解为 $q$ 个完整时间段和最后的余段，使用复合律与范数的次乘性，得到
+\[
+ \|\Phi(n,m)\|\le M2^{-q}\le2M(2^{-1/N})^{n-m}.
+\]
+这就是 \eqref{e:4.3.5}。\hfill$\square$
+
+\paragraph{推论 4.10}
+对 \eqref{e:4.3.1}，零解稳定当且仅当每条解都有界；零解指数稳定当且仅当它一致渐近稳定。前一结论可用 \eqref{e:4.3.2} 与有限个基解证明，后一结论来自 \eqref{e:4.3.5}（习题 4.3 第 6 题）。
+
+\paragraph{推论 4.11}
+对线性系统 \eqref{e:4.3.1}，相应的局部稳定性质可推广到全局。这里全局吸引涵盖所有初值，全局一致吸引的进入时间在任意固定有界初值集上一致。证明见习题 4.3 第 7 题。
+
+\paragraph{定理 4.12（文献 [17]）}
+若对所有 $j$ 和 $n\ge n_0$ 都有 $\sum_i|a_{ij}(n)|\le1$，则零解一致稳定。若存在 $\nu>0$ 使这些列和均不超过 $1-\nu$，则零解一致渐近稳定。
+
+\emph{证明.} 由表 \ref{tab:e-vector-matrix-norms}，两个条件分别给出 $\|A(n)\|_1\le1$ 和 $\|A(n)\|_1\le1-\nu$。有序乘积的范数由各因子范数的乘积所控制，所以分别得到 \eqref{e:4.3.3} 与 \eqref{e:4.3.5}。若 $1-\nu=0$，后者对任意 $0<\eta<1$ 都成立。\hfill$\square$
+
+\subsection{自治线性系统}
+
+现在将上述结果用于常矩阵 $A$ 给出的系统
+\begin{equation*}
+ x(n+1)=Ax(n).
+ \tag{4.3.6}\label{e:4.3.6}
+\end{equation*}
+即使 $A$ 奇异，前向传播仍由 $A^{n-m}$ 给出，故可直接使用关于矩阵幂的判据。
+
+\paragraph{定理 4.13}
+零解稳定，当且仅当 $\rho(A)\le1$ 且所有模等于 $1$ 的特征值都是半单的，即它们对应的每个 Jordan 块都是一阶的。零解渐近稳定，当且仅当 $\rho(A)<1$。
+
+\emph{证明.} 取 Jordan 分解 $A=PJP^{-1}$，$J=\operatorname{diag}(J_1,\ldots,J_r)$。由 $A^n=PJ^nP^{-1}$ 以及反向等式，$A^n$ 有界当且仅当 $J^n$ 有界，趋于零也同理。由式 \eqref{e:3.3.14}，若 $J_i$ 的特征值 $|\lambda_i|>1$，则主对角线元素无界；若 $|\lambda_i|=1$ 且块宽至少为 $2$，则第一条超对角线含 $n\lambda_i^{n-1}$，也无界。模为 $1$ 的一阶块有界，但不趋零。若 $0<|\lambda_i|<1$，每条超对角线均为多项式因子乘以衰减的指数，因此趋零（习题 4.3 第 8 题）。零特征值的块为幂零块，幂最终为零。结合 \eqref{e:4.3.2} 与 \eqref{e:4.3.4} 的证明，得到两条判据。\hfill$\square$
+
+\paragraph{二维系统的显式判据}
+若 $A=\bigl(\begin{smallmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{smallmatrix}\bigr)$，则特征方程为
+\begin{equation*}
+ \lambda^2-(\operatorname{tr}A)\lambda+\det A=0.
+ \tag{4.3.7}\label{e:4.3.7}
+\end{equation*}
+将 $p_1=-\operatorname{tr}A$、$p_2=\det A$ 代入定理 2.37，可知两根都严格位于单位圆内，当且仅当
+\begin{equation*}
+ 1+\operatorname{tr}A+\det A>0,\quad
+ 1-\operatorname{tr}A+\det A>0,\quad 1-\det A>0.
+ \tag{4.3.8}\label{e:4.3.8}
+\end{equation*}
+等价地，
+\begin{equation*}
+ |\operatorname{tr}A|<1+\det A<2.
+ \tag{4.3.9}\label{e:4.3.9}
+\end{equation*}
+在此条件下，\eqref{e:4.3.6} 的零解渐近稳定。
+
+下面考虑特征值分别位于单位圆内外的情形。若 $\lambda$ 的代数重数为 $m$，则其 Jordan 链上的向量满足 $A\xi_i=\lambda\xi_i$（链首）或 $A\xi_i=\lambda\xi_i+\xi_{i-1}$。广义特征空间 $E_\lambda$ 由这些链张成，也可由下式定义：
+\begin{equation*}
+ (A-\lambda I)^m\xi=0.
+ \tag{4.3.10}\label{e:4.3.10}
+\end{equation*}
+它在 $A$ 下不变，不同特征值的广义特征空间直和。若 $A$ 没有模为 $1$ 的特征值，则称其为\emph{双曲的}。令 $W^s=\bigoplus_{|\lambda|<1}E_\lambda$、$W^u=\bigoplus_{|\lambda|>1}E_\lambda$。对实矩阵，可先在复数域按此构造，再取其中的实向量，得到实稳定子空间和实不稳定子空间。
+
+\paragraph{定理 4.14（稳定子空间定理）}
+若 $A$ 双曲，则从 $W^s$ 出发的解始终位于 $W^s$，且 $x(n)\to0$（$n\to\infty$）。在 $W^u$ 上，$A$ 可逆；从 $W^u$ 出发的解可在该子空间内反向延拓，且 $x(n)\to0$（$n\to-\infty$）。
+
+\emph{证明.} 按 Jordan 分解写 $J=\operatorname{diag}(J_s,J_u)$，两部分分别包含模小于 $1$、模大于 $1$ 的块。若 $x(0)\in W^s$，则 $P^{-1}x(0)=(v,0)^\mathsf T$，于是 $x(n)=P(J_s^nv,0)^\mathsf T$。由定理 4.13 的计算，$J_s^n\to0$。这里 $AW^s\subseteq W^s$ 已足以保证前向不变，无需 $A$ 可逆。第二条可对 $J_u^{-1}$ 使用同样的论证，详见习题 4.3 第 11 题。\hfill$\square$
+
+即使另有单位圆上的特征值，上述两个子空间上的结论仍成立。非线性映射的稳定流形定理见附录 D。
+
+\paragraph{周期线性系统}
+现在考察各 $A(n)$ 可逆的周期系统
+\begin{equation*}
+ x(n+1)=A(n)x(n),\qquad A(n+N)=A(n).
+ \tag{4.3.11}\label{e:4.3.11}
+\end{equation*}
+由 §3.4，归一化的基本矩阵可写为 $\Phi(n,n_0)=P(n,n_0)B^{n-n_0}$，其中 $P$ 按 $n$ 为 $N$ 周期且处处可逆，$B$ 是常矩阵。$P$ 和 $P^{-1}$ 的范数在所有 $n$ 上均有界。因此 $\Phi(n,n_0)$ 与 $B^{n-n_0}$ 同时有界或同时趋零。
+
+\paragraph{定理 4.15}
+周期系统 \eqref{e:4.3.11} 的零解稳定，当且仅当所有 Floquet 指数（即 $B$ 的特征值）模不超过 $1$，且模为 $1$ 的指数都是半单的。零解渐近稳定，当且仅当所有 Floquet 指数都严格位于单位圆内。
+
+\paragraph{推论 4.16}
+令 $C=A(N-1)\cdots A(0)$。周期系统的零解稳定，当且仅当 $C$ 的所有特征值模不超过 $1$，且模为 $1$ 的特征值是半单的；渐近稳定，当且仅当 $\rho(C)<1$。这是因为在周期边界处，归一化的基本矩阵等于 $C$ 的整数次幂，而周期内有限个传播矩阵不影响有界性或趋零。
+
+对自治系统，只需考察常矩阵 $A$。对周期时变系统，起决定作用的是一个周期内矩阵乘积的特征值，即 Floquet 乘子。单独知道各 $A(n)$ 的特征值一般不足以判断系统的稳定性。
+
+\paragraph{例 4.17}
+再看例 3.35 的系统
+\[
+ A(n)=\begin{pmatrix}0&(2+(-1)^n)/2\\(2-(-1)^n)/2&0\end{pmatrix}.
+\]
+各 $A(n)$ 的特征值为 $\pm\sqrt3/2$，但
+\[
+ C=A(1)A(0)=\operatorname{diag}(1/4,9/4).
+\]
+存在模大于 $1$ 的乘子 $9/4$，故零解不稳定。也可直接写出归一化的基本矩阵。对 $j\ge0$，
+\[
+ \Phi(2j,0)=\begin{pmatrix}(1/4)^j&0\\0&(9/4)^j\end{pmatrix},
+ \qquad
+ \Phi(2j+1,0)=A(0)\Phi(2j,0).
+\]
+从第二个坐标方向出发的轨道无界。\footnote{原书例 4.17 将 $A(1)A(0)$ 的两个对角元素颠倒。本稿按例 3.35 的 $A(n)$ 重算，并用偶、奇两步公式给出基本矩阵。}
+
+\subsection*{第 4.3 节习题}
+\addcontentsline{toc}{subsection}{第 4.3 节习题}
+\begin{enumerate}
+ \item 对下列各 $A$，判定 $x(n+1)=Ax(n)$ 的零解为稳定、渐近稳定或不稳定。
+ \[
+ \begin{array}{ll}
+ \text{(a) }\begin{pmatrix}1&0\\-2&1\end{pmatrix},&
+ \text{(b) }\begin{pmatrix}5/12&0&1/2\\-1&-1/2&5/4\\1/3&0&0\end{pmatrix},\\[5pt]
+ \text{(c) }\begin{pmatrix}-1&5\\-1/2&2\end{pmatrix},&
+ \text{(d) }\begin{pmatrix}1.5&1&-1\\-1.5&-0.5&1.5\\0.5&1&0\end{pmatrix}.
+ \end{array}
+ \]
+ \item 再举一例，满足各时刻 $\rho(A(n))<1$，但 $x(n+1)=A(n)x(n)$ 的零解不稳定。
+ \item 举一矩阵 $A$，使 $\rho(A)<1$，但某个矩阵范数满足 $\|A\|>1$。
+ \item 证明自治系统 \eqref{e:4.3.6} 的零解稳定当且仅当一致稳定，渐近稳定当且仅当一致渐近稳定。
+ \item 对下列各 $A(n)$，判定零解是否一致稳定或一致渐近稳定。\footnote{原书要求应用推论 4.16，但所列序列不满足其周期性假设。可直接估计前向状态转移矩阵。}
+ \[
+ \begin{array}{ll}
+ \text{(a) }\begin{pmatrix}-1&\tfrac14\cos n\\0&\tfrac12\sin n\end{pmatrix},&
+ \text{(b) }\begin{pmatrix}n/(n+1)&0\\-1&1\end{pmatrix},\\[5pt]
+ \text{(c) }\begin{pmatrix}1/(n+1)&0&\tfrac12\sin n\\\tfrac14&\tfrac12\sin n&\tfrac14\cos n\\\tfrac15&0&0\end{pmatrix},&
+ \text{(d) }\begin{pmatrix}(n+2)/(n+1)&0&0\\0&1&0\\1/(n+1)&0&1\end{pmatrix}.
+ \end{array}
+ \]
+ \item 证明推论 4.10。
+ \item 证明推论 4.11。
+ \item 设 $|\lambda|<1$，证明对任一正整数 $s$，$|\lambda|^n n^s\to0$。
+ \item 证明 \eqref{e:4.3.1} 的零解一致稳定当且仅当 \eqref{e:4.3.3} 成立。
+ \item 证明 \eqref{e:4.3.1} 的零解渐近稳定当且仅当 \eqref{e:4.3.4} 成立。
+ \item 证明定理 4.14 的第二条。
+\end{enumerate}
+
+\paragraph{迭代法}
+为求解线性代数方程组
+\begin{equation*}
+ Ax=b,
+ \tag{4.3.12}\label{e:4.3.12}
+\end{equation*}
+可选矩阵 $B$ 和向量 $d$，由
+\begin{equation*}
+ x(n+1)=Bx(n)+d
+ \tag{4.3.13}\label{e:4.3.13}
+\end{equation*}
+产生近似序列。若 \eqref{e:4.3.12} 的解 $x^*$ 是迭代的平衡点，即
+\begin{equation*}
+ Bx^*+d=x^*,
+ \tag{4.3.14}\label{e:4.3.14}
+\end{equation*}
+则称该迭代法与方程相容。Jacobi 迭代假设 $A$ 的对角元素非零，记 $D=\operatorname{diag}(a_{11},\ldots,a_{kk})$，取
+\begin{equation*}
+ B=I-D^{-1}A,\qquad d=D^{-1}b.
+ \tag{4.3.15}\label{e:4.3.15}
+\end{equation*}
+该方法相容（习题 4.3 第 13 题）。若 $A$ 可逆，则 $x^*$ 唯一。引入误差 $e(n)=x(n)-x^*$，两式相减得
+\begin{equation*}
+ e(n+1)=Be(n).
+ \tag{4.3.16}\label{e:4.3.16}
+\end{equation*}
+
+\begin{enumerate}[resume]
+ \item （i）证明 $x(n)\to x^*$ 当且仅当 $e(n)\to0$。据此说明，从任意初值出发迭代收敛到 $x^*$ 当且仅当误差方程的零解渐近稳定。（ii）用定理 4.13 证明，这等价于 $\rho(B)<1$。
+ \item 证明 Jacobi 迭代相容。
+ \item 将 $A$ 写为 $L+U$，其中 $L$ 包含对角线和下三角部分，$U$ 为严格上三角部分。设 $A$ 的对角元素非零。Gauss--Seidel 迭代取 $B=-L^{-1}U$、$d=L^{-1}b$。证明该方法相容。
+ \item[\textnormal{*15.}] 考虑 $x(n+1)=A(n)x(n)$。
+ \begin{enumerate}[label=(\alph*)]
+  \item 令 $H(n)=A(n)^\mathsf T A(n)$。证明 Lagrange 恒等式
+  \begin{equation*}
+   \|x(n+1)\|_2^2=x(n+1)^\mathsf T x(n+1)=x(n)^\mathsf T H(n)x(n).
+   \tag{4.3.17}\label{e:4.3.17}
+  \end{equation*}
+  \item 证明 $H(n)$ 的特征值都是非负实数。
+  \item 将这些特征值从小到大记为 $\lambda_1(n),\ldots,\lambda_k(n)$。证明对任意 $x\in\mathbb R^k$，
+  \begin{equation*}
+   \lambda_1(n)x^\mathsf T x\le x^\mathsf T H(n)x\le\lambda_k(n)x^\mathsf T x.
+   \tag{4.3.18}\label{e:4.3.18}
+  \end{equation*}
+  \item 联立两式并迭代，证明
+  \[
+   \Bigl(\prod_{i=n_0}^{n-1}\lambda_1(i)\Bigr)\|x(n_0)\|_2^2
+   \le\|x(n)\|_2^2
+   \le\Bigl(\prod_{i=n_0}^{n-1}\lambda_k(i)\Bigr)\|x(n_0)\|_2^2.
+  \]
+  \item 证明
+  \begin{equation*}
+   \prod_{i=n_0}^{n-1}\lambda_1(i)\le\|\Phi(n,n_0)\|_2^2
+   \le\prod_{i=n_0}^{n-1}\lambda_k(i).
+   \tag{4.3.19}\label{e:4.3.19}
+  \end{equation*}
+ \end{enumerate}
+\end{enumerate}
+% ===== END chapters/04-linear-stability.tex =====
+
+% ===== BEGIN chapters/04-phase-space.tex =====
+% 原书第 194–204 页，上传 PDF 第 211–221 页。
+\section{相空间分析}
+
+本节研究二阶线性自治（时不变）系统
+\[
+ x_1(n+1)=a_{11}x_1(n)+a_{12}x_2(n),\qquad
+ x_2(n+1)=a_{21}x_1(n)+a_{22}x_2(n).
+\]
+写成矩阵形式即
+\begin{equation*}\tag{4.4.1}\label{e:4.4.1.eq}
+ x(n+1)=Ax(n),\qquad A=\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix}.
+\end{equation*}
+回顾一下，$x^*$ 为平衡点当且仅当 $Ax^*=x^*$，即 $(A-I)x^*=0$。若 $A-I$ 非奇异，原点就是唯一平衡点。若 $A-I$ 奇异，则存在一族平衡点，参见图~\ref{e:fig:4.12}。拿其中任意一点 $x^*$ 作平移，$y(n)=x(n)-x^*$ 满足同一个系统 $y(n+1)=Ay(n)$，所以所有平衡点的稳定性与原点相同。以下以原点为中心讨论，各图也包括有多个平衡点的退化情形。
+
+取实可逆矩阵 $P$ 使 $J=P^{-1}AP$ 为实 Jordan 标准形。以下分别考虑三种形状：
+\begin{equation*}\tag{4.4.2}\label{e:4.4.2.eq}
+ \text{(a)}\;\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix},
+ \qquad
+ \text{(b)}\;\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix},
+ \qquad
+ \text{(c)}\;\begin{pmatrix}\alpha&\beta\\-\beta&\alpha\end{pmatrix}.
+\end{equation*}
+(a) 包括两个相异实根及实重根可对角化的情形，(b) 对应实重根的非平凡 Jordan 块，(c) 对应共轭复根 $\alpha\pm i\beta$（$\beta\ne0$）。令
+\begin{equation*}\tag{4.4.3}\label{e:4.4.3.eq}
+ y(n)=P^{-1}x(n),\qquad x(n)=Py(n).
+\end{equation*}
+则 \eqref{e:4.4.1.eq} 化为
+\begin{equation*}\tag{4.4.4}\label{e:4.4.4.eq}
+ y(n+1)=Jy(n).
+\end{equation*}
+初值 $x(0)=x_0$ 对应 $y(0)=y_0=P^{-1}x_0$。线性可逆变换保持平衡点的稳定性、吸引性和轨道的定性性质。
+
+要在 $y_1y_2$ 平面中画出系统的相图，先选初值 $y_0=(y_{10},y_{20})^{\mathsf T}$，再依次标出 $y(1),y(2),y(3),\ldots$。各圆点给出的就是轨道 $\{y(n,0,y_0):n\ge0\}$，连接线仅用于指示相邻时刻，箭头指出时间增加的方向。
+
+\subsection*{情形 (a)：实对角形}
+系统为 $y_1(n+1)=\lambda_1y_1(n)$、$y_2(n+1)=\lambda_2y_2(n)$，故
+\[
+ \binom{y_1(n)}{y_2(n)}=\binom{\lambda_1^n y_{10}}{\lambda_2^n y_{20}},
+ \qquad
+ \frac{y_2(n)}{y_1(n)}
+ =\left(\frac{\lambda_2}{\lambda_1}\right)^n\frac{y_{20}}{y_{10}}
+ \quad(y_1(n)\ne0,\ \lambda_1\ne0).
+\]
+若 $|\lambda_1|>|\lambda_2|$，且第一分量非零，则该比值趋于零。若 $|\lambda_1|<|\lambda_2|$ 且两分量都非零，则比值的绝对值趋于无穷；若较小的特征值为零，该分量一步后消失。初值位于坐标轴上的轨道留在各自的轴上。图~\ref{e:fig:4.8}--\ref{e:fig:4.12} 给出若干实对角形的例子。对负实根，非零的相应分量在每一步改变符号。
+
+
+% ===== BEGIN figures/04-phase-diagonal.tex =====
+% 连接线表示相邻离散时刻；圆点为实际迭代点。
+\begin{figure}[!htbp]
+ \centering
+ \begin{minipage}[t]{.48\linewidth}
+ \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(y_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(y_2\)};
+ \draw[blue!70!black,thin] plot coordinates {(-1.900,-1.700) (-0.912,-1.309) (-0.438,-1.008) (-0.210,-0.776) (-0.101,-0.598) (-0.048,-0.460)};
+ \foreach \p in {{(-1.900,-1.700)},{(-0.912,-1.309)},{(-0.438,-1.008)},{(-0.210,-0.776)},{(-0.101,-0.598)},{(-0.048,-0.460)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-1.653,-1.602)--(-1.228,-1.434);
+ \draw[teal!65!black,thin] plot coordinates {(-1.900,1.700) (-0.912,1.309) (-0.438,1.008) (-0.210,0.776) (-0.101,0.598) (-0.048,0.460)};
+ \foreach \p in {{(-1.900,1.700)},{(-0.912,1.309)},{(-0.438,1.008)},{(-0.210,0.776)},{(-0.101,0.598)},{(-0.048,0.460)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-1.653,1.602)--(-1.228,1.434);
+ \draw[blue!70!black,thin] plot coordinates {(-0.900,-1.700) (-0.432,-1.309) (-0.207,-1.008) (-0.100,-0.776) (-0.048,-0.598) (-0.023,-0.460)};
+ \foreach \p in {{(-0.900,-1.700)},{(-0.432,-1.309)},{(-0.207,-1.008)},{(-0.100,-0.776)},{(-0.048,-0.598)},{(-0.023,-0.460)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-0.783,-1.602)--(-0.582,-1.434);
+ \draw[teal!65!black,thin] plot coordinates {(-0.900,1.700) (-0.432,1.309) (-0.207,1.008) (-0.100,0.776) (-0.048,0.598) (-0.023,0.460)};
+ \foreach \p in {{(-0.900,1.700)},{(-0.432,1.309)},{(-0.207,1.008)},{(-0.100,0.776)},{(-0.048,0.598)},{(-0.023,0.460)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-0.783,1.602)--(-0.582,1.434);
+ \draw[blue!70!black,thin] plot coordinates {(0.900,-1.700) (0.432,-1.309) (0.207,-1.008) (0.100,-0.776) (0.048,-0.598) (0.023,-0.460)};
+ \foreach \p in {{(0.900,-1.700)},{(0.432,-1.309)},{(0.207,-1.008)},{(0.100,-0.776)},{(0.048,-0.598)},{(0.023,-0.460)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (0.783,-1.602)--(0.582,-1.434);
+ \draw[teal!65!black,thin] plot coordinates {(0.900,1.700) (0.432,1.309) (0.207,1.008) (0.100,0.776) (0.048,0.598) (0.023,0.460)};
+ \foreach \p in {{(0.900,1.700)},{(0.432,1.309)},{(0.207,1.008)},{(0.100,0.776)},{(0.048,0.598)},{(0.023,0.460)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (0.783,1.602)--(0.582,1.434);
+ \draw[blue!70!black,thin] plot coordinates {(1.900,-1.700) (0.912,-1.309) (0.438,-1.008) (0.210,-0.776) (0.101,-0.598) (0.048,-0.460)};
+ \foreach \p in {{(1.900,-1.700)},{(0.912,-1.309)},{(0.438,-1.008)},{(0.210,-0.776)},{(0.101,-0.598)},{(0.048,-0.460)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (1.653,-1.602)--(1.228,-1.434);
+ \draw[teal!65!black,thin] plot coordinates {(1.900,1.700) (0.912,1.309) (0.438,1.008) (0.210,0.776) (0.101,0.598) (0.048,0.460)};
+ \foreach \p in {{(1.900,1.700)},{(0.912,1.309)},{(0.438,1.008)},{(0.210,0.776)},{(0.101,0.598)},{(0.048,0.460)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (1.653,1.602)--(1.228,1.434);
+ \end{tikzpicture}
+ \caption{$0<\lambda_1<\lambda_2<1$，渐近稳定结点。}\label{e:fig:4.8}
+ \end{minipage}
+ \hfill
+ \begin{minipage}[t]{.48\linewidth}
+ \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(y_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(y_2\)};
+ \draw[blue!70!black,thin] plot coordinates {(0.240,0.580) (0.384,0.719) (0.614,0.892) (0.983,1.106) (1.573,1.371)};
+ \foreach \p in {{(0.240,0.580)},{(0.384,0.719)},{(0.614,0.892)},{(0.983,1.106)},{(1.573,1.371)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (1.130,1.172)--(1.384,1.286);
+ \draw[teal!65!black,thin] plot coordinates {(0.120,0.760) (0.192,0.942) (0.307,1.169) (0.492,1.449) (0.786,1.797)};
+ \foreach \p in {{(0.120,0.760)},{(0.192,0.942)},{(0.307,1.169)},{(0.492,1.449)},{(0.786,1.797)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (0.565,1.536)--(0.692,1.686);
+ \draw[blue!70!black,thin] plot coordinates {(0.240,-0.580) (0.384,-0.719) (0.614,-0.892) (0.983,-1.106) (1.573,-1.371)};
+ \foreach \p in {{(0.240,-0.580)},{(0.384,-0.719)},{(0.614,-0.892)},{(0.983,-1.106)},{(1.573,-1.371)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (1.130,-1.172)--(1.384,-1.286);
+ \draw[teal!65!black,thin] plot coordinates {(0.120,-0.760) (0.192,-0.942) (0.307,-1.169) (0.492,-1.449) (0.786,-1.797)};
+ \foreach \p in {{(0.120,-0.760)},{(0.192,-0.942)},{(0.307,-1.169)},{(0.492,-1.449)},{(0.786,-1.797)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (0.565,-1.536)--(0.692,-1.686);
+ \draw[blue!70!black,thin] plot coordinates {(-0.240,0.580) (-0.384,0.719) (-0.614,0.892) (-0.983,1.106) (-1.573,1.371)};
+ \foreach \p in {{(-0.240,0.580)},{(-0.384,0.719)},{(-0.614,0.892)},{(-0.983,1.106)},{(-1.573,1.371)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-1.130,1.172)--(-1.384,1.286);
+ \draw[teal!65!black,thin] plot coordinates {(-0.120,0.760) (-0.192,0.942) (-0.307,1.169) (-0.492,1.449) (-0.786,1.797)};
+ \foreach \p in {{(-0.120,0.760)},{(-0.192,0.942)},{(-0.307,1.169)},{(-0.492,1.449)},{(-0.786,1.797)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-0.565,1.536)--(-0.692,1.686);
+ \draw[blue!70!black,thin] plot coordinates {(-0.240,-0.580) (-0.384,-0.719) (-0.614,-0.892) (-0.983,-1.106) (-1.573,-1.371)};
+ \foreach \p in {{(-0.240,-0.580)},{(-0.384,-0.719)},{(-0.614,-0.892)},{(-0.983,-1.106)},{(-1.573,-1.371)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-1.130,-1.172)--(-1.384,-1.286);
+ \draw[teal!65!black,thin] plot coordinates {(-0.120,-0.760) (-0.192,-0.942) (-0.307,-1.169) (-0.492,-1.449) (-0.786,-1.797)};
+ \foreach \p in {{(-0.120,-0.760)},{(-0.192,-0.942)},{(-0.307,-1.169)},{(-0.492,-1.449)},{(-0.786,-1.797)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-0.565,-1.536)--(-0.692,-1.686);
+ \end{tikzpicture}
+ \caption{$\lambda_1>\lambda_2>1$，不稳定结点。}\label{e:fig:4.9}
+ \end{minipage}
+\end{figure}
+
+\begin{figure}[!htbp]
+ \centering
+ \begin{minipage}[t]{.48\linewidth}
+ \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(y_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(y_2\)};
+ \draw[blue!70!black,thin] plot coordinates {(-2.350,-0.160) (-1.363,-0.232) (-0.791,-0.336) (-0.459,-0.488) (-0.266,-0.707) (-0.154,-1.026) (-0.089,-1.487)};
+ \foreach \p in {{(-2.350,-0.160)},{(-1.363,-0.232)},{(-0.791,-0.336)},{(-0.459,-0.488)},{(-0.266,-0.707)},{(-0.154,-1.026)},{(-0.089,-1.487)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-2.103,-0.178)--(-1.679,-0.209);
+ \draw[teal!65!black,thin] plot coordinates {(-2.350,0.160) (-1.363,0.232) (-0.791,0.336) (-0.459,0.488) (-0.266,0.707) (-0.154,1.026) (-0.089,1.487)};
+ \foreach \p in {{(-2.350,0.160)},{(-1.363,0.232)},{(-0.791,0.336)},{(-0.459,0.488)},{(-0.266,0.707)},{(-0.154,1.026)},{(-0.089,1.487)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-2.103,0.178)--(-1.679,0.209);
+ \draw[blue!70!black,thin] plot coordinates {(2.350,-0.160) (1.363,-0.232) (0.791,-0.336) (0.459,-0.488) (0.266,-0.707) (0.154,-1.026) (0.089,-1.487)};
+ \foreach \p in {{(2.350,-0.160)},{(1.363,-0.232)},{(0.791,-0.336)},{(0.459,-0.488)},{(0.266,-0.707)},{(0.154,-1.026)},{(0.089,-1.487)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (2.103,-0.178)--(1.679,-0.209);
+ \draw[teal!65!black,thin] plot coordinates {(2.350,0.160) (1.363,0.232) (0.791,0.336) (0.459,0.488) (0.266,0.707) (0.154,1.026) (0.089,1.487)};
+ \foreach \p in {{(2.350,0.160)},{(1.363,0.232)},{(0.791,0.336)},{(0.459,0.488)},{(0.266,0.707)},{(0.154,1.026)},{(0.089,1.487)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (2.103,0.178)--(1.679,0.209);
+ \end{tikzpicture}
+ \caption{$0<\lambda_1<1<\lambda_2$，鞍点。}\label{e:fig:4.10}
+ \end{minipage}
+ \hfill
+ \begin{minipage}[t]{.48\linewidth}
+ \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(y_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(y_2\)};
+ \draw[blue!70!black,thin] plot coordinates {(-2.400,-1.700) (-1.680,-1.190) (-1.176,-0.833) (-0.823,-0.583) (-0.576,-0.408)};
+ \foreach \p in {{(-2.400,-1.700)},{(-1.680,-1.190)},{(-1.176,-0.833)},{(-0.823,-0.583)},{(-0.576,-0.408)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-2.220,-1.573)--(-1.910,-1.353);
+ \draw[teal!65!black,thin] plot coordinates {(-2.400,-0.500) (-1.680,-0.350) (-1.176,-0.245) (-0.823,-0.171) (-0.576,-0.120)};
+ \foreach \p in {{(-2.400,-0.500)},{(-1.680,-0.350)},{(-1.176,-0.245)},{(-0.823,-0.171)},{(-0.576,-0.120)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-2.220,-0.463)--(-1.910,-0.398);
+ \draw[blue!70!black,thin] plot coordinates {(-2.400,0.500) (-1.680,0.350) (-1.176,0.245) (-0.823,0.171) (-0.576,0.120)};
+ \foreach \p in {{(-2.400,0.500)},{(-1.680,0.350)},{(-1.176,0.245)},{(-0.823,0.171)},{(-0.576,0.120)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-2.220,0.463)--(-1.910,0.398);
+ \draw[teal!65!black,thin] plot coordinates {(-2.400,1.700) (-1.680,1.190) (-1.176,0.833) (-0.823,0.583) (-0.576,0.408)};
+ \foreach \p in {{(-2.400,1.700)},{(-1.680,1.190)},{(-1.176,0.833)},{(-0.823,0.583)},{(-0.576,0.408)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-2.220,1.573)--(-1.910,1.353);
+ \draw[blue!70!black,thin] plot coordinates {(2.400,-1.700) (1.680,-1.190) (1.176,-0.833) (0.823,-0.583) (0.576,-0.408)};
+ \foreach \p in {{(2.400,-1.700)},{(1.680,-1.190)},{(1.176,-0.833)},{(0.823,-0.583)},{(0.576,-0.408)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (2.220,-1.573)--(1.910,-1.353);
+ \draw[teal!65!black,thin] plot coordinates {(2.400,-0.500) (1.680,-0.350) (1.176,-0.245) (0.823,-0.171) (0.576,-0.120)};
+ \foreach \p in {{(2.400,-0.500)},{(1.680,-0.350)},{(1.176,-0.245)},{(0.823,-0.171)},{(0.576,-0.120)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (2.220,-0.463)--(1.910,-0.398);
+ \draw[blue!70!black,thin] plot coordinates {(2.400,0.500) (1.680,0.350) (1.176,0.245) (0.823,0.171) (0.576,0.120)};
+ \foreach \p in {{(2.400,0.500)},{(1.680,0.350)},{(1.176,0.245)},{(0.823,0.171)},{(0.576,0.120)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (2.220,0.463)--(1.910,0.398);
+ \draw[teal!65!black,thin] plot coordinates {(2.400,1.700) (1.680,1.190) (1.176,0.833) (0.823,0.583) (0.576,0.408)};
+ \foreach \p in {{(2.400,1.700)},{(1.680,1.190)},{(1.176,0.833)},{(0.823,0.583)},{(0.576,0.408)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (2.220,1.573)--(1.910,1.353);
+ \end{tikzpicture}
+ \caption{$0<\lambda_1=\lambda_2<1$，渐近稳定结点。}\label{e:fig:4.11}
+ \end{minipage}
+\end{figure}
+
+\begin{figure}[!htbp]
+ \centering
+ \begin{minipage}[t]{.48\linewidth}
+ \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(y_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(y_2\)};
+ \draw[blue!70!black,thin] plot coordinates {(-2.100,-1.750) (-2.100,-1.103) (-2.100,-0.695) (-2.100,-0.438) (-2.100,-0.276)};
+ \foreach \p in {{(-2.100,-1.750)},{(-2.100,-1.103)},{(-2.100,-0.695)},{(-2.100,-0.438)},{(-2.100,-0.276)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-2.100,-1.588)--(-2.100,-1.310);
+ \draw[teal!65!black,thin] plot coordinates {(-2.100,1.750) (-2.100,1.103) (-2.100,0.695) (-2.100,0.438) (-2.100,0.276)};
+ \foreach \p in {{(-2.100,1.750)},{(-2.100,1.103)},{(-2.100,0.695)},{(-2.100,0.438)},{(-2.100,0.276)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-2.100,1.588)--(-2.100,1.310);
+ \draw[blue!70!black,thin] plot coordinates {(-1.050,-1.750) (-1.050,-1.103) (-1.050,-0.695) (-1.050,-0.438) (-1.050,-0.276)};
+ \foreach \p in {{(-1.050,-1.750)},{(-1.050,-1.103)},{(-1.050,-0.695)},{(-1.050,-0.438)},{(-1.050,-0.276)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-1.050,-1.588)--(-1.050,-1.310);
+ \draw[teal!65!black,thin] plot coordinates {(-1.050,1.750) (-1.050,1.103) (-1.050,0.695) (-1.050,0.438) (-1.050,0.276)};
+ \foreach \p in {{(-1.050,1.750)},{(-1.050,1.103)},{(-1.050,0.695)},{(-1.050,0.438)},{(-1.050,0.276)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-1.050,1.588)--(-1.050,1.310);
+ \draw[blue!70!black,thin] plot coordinates {(1.050,-1.750) (1.050,-1.103) (1.050,-0.695) (1.050,-0.438) (1.050,-0.276)};
+ \foreach \p in {{(1.050,-1.750)},{(1.050,-1.103)},{(1.050,-0.695)},{(1.050,-0.438)},{(1.050,-0.276)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (1.050,-1.588)--(1.050,-1.310);
+ \draw[teal!65!black,thin] plot coordinates {(1.050,1.750) (1.050,1.103) (1.050,0.695) (1.050,0.438) (1.050,0.276)};
+ \foreach \p in {{(1.050,1.750)},{(1.050,1.103)},{(1.050,0.695)},{(1.050,0.438)},{(1.050,0.276)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (1.050,1.588)--(1.050,1.310);
+ \draw[blue!70!black,thin] plot coordinates {(2.100,-1.750) (2.100,-1.103) (2.100,-0.695) (2.100,-0.438) (2.100,-0.276)};
+ \foreach \p in {{(2.100,-1.750)},{(2.100,-1.103)},{(2.100,-0.695)},{(2.100,-0.438)},{(2.100,-0.276)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (2.100,-1.588)--(2.100,-1.310);
+ \draw[teal!65!black,thin] plot coordinates {(2.100,1.750) (2.100,1.103) (2.100,0.695) (2.100,0.438) (2.100,0.276)};
+ \foreach \p in {{(2.100,1.750)},{(2.100,1.103)},{(2.100,0.695)},{(2.100,0.438)},{(2.100,0.276)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (2.100,1.588)--(2.100,1.310);
+ \end{tikzpicture}
+ \caption{$\lambda_1=1$、$0<\lambda_2<1$，退化结点。}\label{e:fig:4.12}
+ \end{minipage}
+\end{figure}
+% ===== END figures/04-phase-diagonal.tex =====
+
+
+\subsection*{情形 (b)：二阶 Jordan 块}
+对 $\lambda\ne0$ 及 $n\ge1$，
+\[
+ \binom{y_1(n)}{y_2(n)}
+ =J^n\binom{y_{10}}{y_{20}}
+ =\begin{pmatrix}\lambda^n&n\lambda^{n-1}\\0&\lambda^n\end{pmatrix}
+   \binom{y_{10}}{y_{20}}.
+\]
+于是 $y_1(n)=\lambda^ny_{10}+n\lambda^{n-1}y_{20}$、$y_2(n)=\lambda^ny_{20}$。若 $y_{20}\ne0$，则在分母非零时
+\[
+ \frac{y_2(n)}{y_1(n)}=\frac{\lambda y_{20}}{\lambda y_{10}+ny_{20}}
+ \longrightarrow 0 .
+\]
+若 $y_{20}=0$，运动本来就在 $y_1$ 轴上。若 $\lambda=0$，则 $J^2=0$，至多两步到达原点。图~\ref{e:fig:4.13} 表示 $0<\lambda<1$。图~\ref{e:fig:4.14} 中 $\lambda=1$，$y_1$ 轴上每一点都是平衡点，轴外的轨道沿恒定高度逐步平移。
+
+
+% ===== BEGIN figures/04-phase-jordan.tex =====
+% 连接线表示相邻离散时刻；圆点为实际迭代点。
+\begin{figure}[!htbp]
+ \centering
+ \begin{minipage}[t]{.48\linewidth}
+ \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(y_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(y_2\)};
+ \draw[blue!70!black,thin] plot coordinates {(-1.800,1.350) (0.270,0.810) (0.972,0.486) (1.069,0.292) (0.933,0.175) (0.735,0.105) (0.546,0.063)};
+ \foreach \p in {{(-1.800,1.350)},{(0.270,0.810)},{(0.972,0.486)},{(1.069,0.292)},{(0.933,0.175)},{(0.735,0.105)},{(0.546,0.063)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-1.282,1.215)--(-0.392,0.983);
+ \draw[teal!65!black,thin] plot coordinates {(-2.400,0.640) (-0.800,0.384) (-0.096,0.230) (0.173,0.138) (0.242,0.083) (0.228,0.050) (0.187,0.030)};
+ \foreach \p in {{(-2.400,0.640)},{(-0.800,0.384)},{(-0.096,0.230)},{(0.173,0.138)},{(0.242,0.083)},{(0.228,0.050)},{(0.187,0.030)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-2.000,0.576)--(-1.312,0.466);
+ \draw[blue!70!black,thin] plot coordinates {(1.800,-1.350) (-0.270,-0.810) (-0.972,-0.486) (-1.069,-0.292) (-0.933,-0.175) (-0.735,-0.105) (-0.546,-0.063)};
+ \foreach \p in {{(1.800,-1.350)},{(-0.270,-0.810)},{(-0.972,-0.486)},{(-1.069,-0.292)},{(-0.933,-0.175)},{(-0.735,-0.105)},{(-0.546,-0.063)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (1.282,-1.215)--(0.392,-0.983);
+ \draw[teal!65!black,thin] plot coordinates {(2.400,-0.640) (0.800,-0.384) (0.096,-0.230) (-0.173,-0.138) (-0.242,-0.083) (-0.228,-0.050) (-0.187,-0.030)};
+ \foreach \p in {{(2.400,-0.640)},{(0.800,-0.384)},{(0.096,-0.230)},{(-0.173,-0.138)},{(-0.242,-0.083)},{(-0.228,-0.050)},{(-0.187,-0.030)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (2.000,-0.576)--(1.312,-0.466);
+ \end{tikzpicture}
+ \caption{$0<\lambda<1$ 的 Jordan 块。}\label{e:fig:4.13}
+ \end{minipage}
+ \hfill
+ \begin{minipage}[t]{.48\linewidth}
+ \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(y_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(y_2\)};
+ \draw[blue!70!black,thin] plot coordinates {(-2.450,1.570) (-0.880,1.570) (0.690,1.570) (2.260,1.570)};
+ \foreach \p in {{(-2.450,1.570)},{(-0.880,1.570)},{(0.690,1.570)},{(2.260,1.570)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-2.058,1.570)--(-1.382,1.570);
+ \draw[teal!65!black,thin] plot coordinates {(-1.140,0.760) (-0.380,0.760) (0.380,0.760) (1.140,0.760)};
+ \foreach \p in {{(-1.140,0.760)},{(-0.380,0.760)},{(0.380,0.760)},{(1.140,0.760)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-0.950,0.760)--(-0.623,0.760);
+ \draw[blue!70!black,thin] plot coordinates {(1.140,-0.760) (0.380,-0.760) (-0.380,-0.760) (-1.140,-0.760)};
+ \foreach \p in {{(1.140,-0.760)},{(0.380,-0.760)},{(-0.380,-0.760)},{(-1.140,-0.760)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (0.950,-0.760)--(0.623,-0.760);
+ \draw[teal!65!black,thin] plot coordinates {(2.450,-1.570) (0.880,-1.570) (-0.690,-1.570) (-2.260,-1.570)};
+ \foreach \p in {{(2.450,-1.570)},{(0.880,-1.570)},{(-0.690,-1.570)},{(-2.260,-1.570)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (2.058,-1.570)--(1.382,-1.570);
+ \end{tikzpicture}
+ \caption{$\lambda=1$ 的 Jordan 块。}\label{e:fig:4.14}
+ \end{minipage}
+\end{figure}
+% ===== END figures/04-phase-jordan.tex =====
+
+
+\subsection*{情形 (c)：共轭复根}
+设 $\lambda_1=\alpha+i\beta$、$\lambda_2=\overline{\lambda_1}$，并取 $\omega=\arg(\alpha+i\beta)$。$J$ 对应于 $\lambda_1$ 的特征向量是 $(1,i)^{\mathsf T}$。将复解的实部、虚部用作实基本解，得
+\[
+ \binom{y_1(n)}{y_2(n)}
+ =|\lambda_1|^n
+   \begin{pmatrix}\cos n\omega&\sin n\omega\\-\sin n\omega&\cos n\omega\end{pmatrix}
+   \binom{c_1}{c_2}.
+\]
+由初值条件 $c_1=y_{10}$、$c_2=y_{20}$。若 $r_0=\sqrt{y_{10}^2+y_{20}^2}>0$，取 $\gamma$ 使 $\cos\gamma=y_{10}/r_0$、$\sin\gamma=y_{20}/r_0$，那么
+\[
+ y_1(n)=r_0|\lambda_1|^n\cos(n\omega-\gamma),\qquad
+ y_2(n)=-r_0|\lambda_1|^n\sin(n\omega-\gamma).
+\]
+换成极坐标便是
+\[
+ r(n)=r_0|\lambda_1|^n,\qquad \theta(n)=\gamma-n\omega\pmod{2\pi}.
+\]
+若 $|\lambda_1|<1$，原点是渐近稳定焦点（图~\ref{e:fig:4.15}）。若 $|\lambda_1|>1$，原点是不稳定焦点（图~\ref{e:fig:4.16}）。若 $|\lambda_1|=1$，原点为中心，每条非零轨道位于半径 $r_0$ 的圆上（图~\ref{e:fig:4.17}）。离散轨道在 $\omega/(2\pi)$ 有理时为有限点集，无理时在该圆上稠密。
+
+
+% ===== BEGIN figures/04-phase-focus.tex =====
+% 连接线表示相邻离散时刻；圆点为实际迭代点。
+\begin{figure}[!htbp]
+ \centering
+ \begin{minipage}[t]{.48\linewidth}
+ \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(y_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(y_2\)};
+ \draw[blue!70!black,thin] plot coordinates {(-1.583,1.087) (-0.281,1.510) (0.695,1.013) (0.966,0.180) (0.648,-0.445) (0.115,-0.619) (-0.285,-0.415) (-0.396,-0.074) (-0.266,0.182) (-0.047,0.253) (0.117,0.170) (0.162,0.030) (0.109,-0.075)};
+ \foreach \p in {{(-1.583,1.087)},{(-0.281,1.510)},{(0.695,1.013)},{(0.966,0.180)},{(0.648,-0.445)},{(0.115,-0.619)},{(-0.285,-0.415)},{(-0.396,-0.074)},{(-0.266,0.182)},{(-0.047,0.253)},{(0.117,0.170)},{(0.162,0.030)},{(0.109,-0.075)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-1.257,1.193)--(-0.697,1.375);
+ \end{tikzpicture}
+ \caption{$|\lambda|<1$，渐近稳定焦点。}\label{e:fig:4.15}
+ \end{minipage}
+ \hfill
+ \begin{minipage}[t]{.48\linewidth}
+ \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(y_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(y_2\)};
+ \draw[blue!70!black,thin] plot coordinates {(0.069,0.021) (0.083,-0.044) (0.037,-0.118) (-0.076,-0.143) (-0.203,-0.063) (-0.246,0.130) (-0.108,0.348) (0.222,0.422) (0.597,0.185) (0.724,-0.382) (0.317,-1.024) (-0.655,-1.242) (-1.757,-0.543)};
+ \foreach \p in {{(0.069,0.021)},{(0.083,-0.044)},{(0.037,-0.118)},{(-0.076,-0.143)},{(-0.203,-0.063)},{(-0.246,0.130)},{(-0.108,0.348)},{(0.222,0.422)},{(0.597,0.185)},{(0.724,-0.382)},{(0.317,-1.024)},{(-0.655,-1.242)},{(-1.757,-0.543)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-0.930,-1.067)--(-1.404,-0.767);
+ \end{tikzpicture}
+ \caption{$|\lambda|>1$，不稳定焦点。}\label{e:fig:4.16}
+ \end{minipage}
+\end{figure}
+
+\begin{figure}[!htbp]
+ \centering
+ \begin{minipage}[t]{.48\linewidth}
+ \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(y_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(y_2\)};
+ \draw[gray!62,dashed] (0,0) circle (0.36);
+ \draw[gray!62,dashed] (0,0) circle (0.94);
+ \draw[gray!62,dashed] (0,0) circle (1.66);
+ \draw[blue!70!black,thin] plot coordinates {(0.360,0.000) (0.312,-0.180) (0.180,-0.312) (0.000,-0.360) (-0.180,-0.312) (-0.312,-0.180) (-0.360,-0.000) (-0.312,0.180) (-0.180,0.312) (-0.000,0.360) (0.180,0.312) (0.312,0.180)};
+ \foreach \p in {{(0.360,0.000)},{(0.312,-0.180)},{(0.180,-0.312)},{(0.000,-0.360)},{(-0.180,-0.312)},{(-0.312,-0.180)},{(-0.360,-0.000)},{(-0.312,0.180)},{(-0.180,0.312)},{(-0.000,0.360)},{(0.180,0.312)},{(0.312,0.180)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-0.135,0.324)--(-0.058,0.345);
+ \draw[teal!65!black,thin] plot coordinates {(0.940,0.000) (0.814,-0.470) (0.470,-0.814) (0.000,-0.940) (-0.470,-0.814) (-0.814,-0.470) (-0.940,-0.000) (-0.814,0.470) (-0.470,0.814) (-0.000,0.940) (0.470,0.814) (0.814,0.470)};
+ \foreach \p in {{(0.940,0.000)},{(0.814,-0.470)},{(0.470,-0.814)},{(0.000,-0.940)},{(-0.470,-0.814)},{(-0.814,-0.470)},{(-0.940,-0.000)},{(-0.814,0.470)},{(-0.470,0.814)},{(-0.000,0.940)},{(0.470,0.814)},{(0.814,0.470)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-0.353,0.846)--(-0.150,0.900);
+ \draw[blue!70!black,thin] plot coordinates {(1.660,0.000) (1.438,-0.830) (0.830,-1.438) (0.000,-1.660) (-0.830,-1.438) (-1.438,-0.830) (-1.660,-0.000) (-1.438,0.830) (-0.830,1.438) (-0.000,1.660) (0.830,1.438) (1.438,0.830)};
+ \foreach \p in {{(1.660,0.000)},{(1.438,-0.830)},{(0.830,-1.438)},{(0.000,-1.660)},{(-0.830,-1.438)},{(-1.438,-0.830)},{(-1.660,-0.000)},{(-1.438,0.830)},{(-0.830,1.438)},{(-0.000,1.660)},{(0.830,1.438)},{(1.438,0.830)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-0.623,1.493)--(-0.266,1.589);
+ \end{tikzpicture}
+ \caption{$|\lambda|=1$，稳定中心。}\label{e:fig:4.17}
+ \end{minipage}
+\end{figure}
+% ===== END figures/04-phase-focus.tex =====
+
+
+用 \eqref{e:4.4.3.eq} 可将 $y_1y_2$ 平面中的图形变换到 $x_1x_2$ 平面。下面两例说明这一过程。
+
+\paragraph{例 4.18}
+画出系统 $x(n+1)=Ax(n)$ 的相图，其中 $A=\begin{pmatrix}1&1\\1/4&1\end{pmatrix}$。
+
+\textbf{解。} 特征值为 $\lambda_1=3/2$、$\lambda_2=1/2$，对应特征向量分别是 $\xi_1=(2,1)^{\mathsf T}$、$\xi_2=(2,-1)^{\mathsf T}$。因此
+\[
+ P^{-1}AP=\begin{pmatrix}3/2&0\\0&1/2\end{pmatrix},\qquad
+ P=\begin{pmatrix}2&2\\1&-1\end{pmatrix}.
+\]
+图~\ref{e:fig:4.18} 是标准形的相图。$y$ 平面的单位向量 $(1,0)^{\mathsf T}$、$(0,1)^{\mathsf T}$ 分别被 $P$ 映为 $\xi_1,\xi_2$，其方向与 $x_1$ 正轴的有向夹角分别为 $\arctan(1/2)$、$\arctan(-1/2)$。例如取 $y_0=(1,0)^{\mathsf T}$，便有 $x_0=(2,1)^{\mathsf T}$。原系统相图见图~\ref{e:fig:4.19}，两条特征直线分别为 $\{c\xi_1:c\in\mathbb R\}$ 和 $\{c\xi_2:c\in\mathbb R\}$。前者排斥，后者吸引。
+
+
+% ===== BEGIN figures/04-phase-saddles.tex =====
+% 连接线表示相邻离散时刻；圆点为实际迭代点。
+\begin{figure}[!htbp]
+ \centering
+ \begin{minipage}[t]{.48\linewidth}
+ \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(y_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(y_2\)};
+ \draw[blue!70!black,thin] plot coordinates {(-0.250,-1.620) (-0.375,-0.810) (-0.562,-0.405) (-0.844,-0.203) (-1.266,-0.101) (-1.898,-0.051)};
+ \foreach \p in {{(-0.250,-1.620)},{(-0.375,-0.810)},{(-0.562,-0.405)},{(-0.844,-0.203)},{(-1.266,-0.101)},{(-1.898,-0.051)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-0.281,-1.417)--(-0.335,-1.069);
+ \draw[teal!65!black,thin] plot coordinates {(-0.250,1.620) (-0.375,0.810) (-0.562,0.405) (-0.844,0.203) (-1.266,0.101) (-1.898,0.051)};
+ \foreach \p in {{(-0.250,1.620)},{(-0.375,0.810)},{(-0.562,0.405)},{(-0.844,0.203)},{(-1.266,0.101)},{(-1.898,0.051)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-0.281,1.417)--(-0.335,1.069);
+ \draw[blue!70!black,thin] plot coordinates {(0.250,-1.620) (0.375,-0.810) (0.562,-0.405) (0.844,-0.203) (1.266,-0.101) (1.898,-0.051)};
+ \foreach \p in {{(0.250,-1.620)},{(0.375,-0.810)},{(0.562,-0.405)},{(0.844,-0.203)},{(1.266,-0.101)},{(1.898,-0.051)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (0.281,-1.417)--(0.335,-1.069);
+ \draw[teal!65!black,thin] plot coordinates {(0.250,1.620) (0.375,0.810) (0.562,0.405) (0.844,0.203) (1.266,0.101) (1.898,0.051)};
+ \foreach \p in {{(0.250,1.620)},{(0.375,0.810)},{(0.562,0.405)},{(0.844,0.203)},{(1.266,0.101)},{(1.898,0.051)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (0.281,1.417)--(0.335,1.069);
+ \end{tikzpicture}
+ \caption{标准形中的鞍点。}\label{e:fig:4.18}
+ \end{minipage}
+ \hfill
+ \begin{minipage}[t]{.48\linewidth}
+ \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(x_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(x_2\)};
+ \draw[densely dashed,gray] (-2.7,-1.35)--(2.7,1.35) (-2.7,1.35)--(2.7,-1.35);
+ \draw[blue!70!black,thin] plot coordinates {(-2.338,0.856) (-1.481,0.272) (-1.209,-0.098) (-1.308,-0.401) (-1.709,-0.728) (-2.436,-1.155)};
+ \foreach \p in {{(-2.338,0.856)},{(-1.481,0.272)},{(-1.209,-0.098)},{(-1.308,-0.401)},{(-1.709,-0.728)},{(-2.436,-1.155)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-2.123,0.710)--(-1.755,0.459);
+ \draw[teal!65!black,thin] plot coordinates {(1.713,-1.169) (0.544,-0.741) (-0.197,-0.605) (-0.802,-0.654) (-1.455,-0.854) (-2.310,-1.218)};
+ \foreach \p in {{(1.713,-1.169)},{(0.544,-0.741)},{(-0.197,-0.605)},{(-0.802,-0.654)},{(-1.455,-0.854)},{(-2.310,-1.218)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (1.420,-1.062)--(0.918,-0.878);
+ \draw[blue!70!black,thin] plot coordinates {(-1.713,1.169) (-0.544,0.741) (0.197,0.605) (0.802,0.654) (1.455,0.854) (2.310,1.218)};
+ \foreach \p in {{(-1.713,1.169)},{(-0.544,0.741)},{(0.197,0.605)},{(0.802,0.654)},{(1.455,0.854)},{(2.310,1.218)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-1.420,1.062)--(-0.918,0.878);
+ \draw[teal!65!black,thin] plot coordinates {(2.338,-0.856) (1.481,-0.272) (1.209,0.098) (1.308,0.401) (1.709,0.728) (2.436,1.155)};
+ \foreach \p in {{(2.338,-0.856)},{(1.481,-0.272)},{(1.209,0.098)},{(1.308,0.401)},{(1.709,0.728)},{(2.436,1.155)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (2.123,-0.710)--(1.755,-0.459);
+ \end{tikzpicture}
+ \caption{原系统的鞍点及两条特征直线。}\label{e:fig:4.19}
+ \end{minipage}
+\end{figure}
+% ===== END figures/04-phase-saddles.tex =====
+
+
+\paragraph{例 4.19}
+画出系统 $x(n+1)=Ax(n)$ 的相图，其中 $A=\begin{pmatrix}1&3\\-1&1\end{pmatrix}$。
+
+\textbf{解。} 特征值为 $\lambda_1=1+i\sqrt3$、$\lambda_2=1-i\sqrt3$。$\lambda_1$ 对应的特征向量为 $(\sqrt3,i)^{\mathsf T}=(\sqrt3,0)^{\mathsf T}+i(0,1)^{\mathsf T}$。以这两个实向量为列，取
+\[
+ P=\begin{pmatrix}\sqrt3&0\\0&1\end{pmatrix},\qquad
+ J=P^{-1}AP=\begin{pmatrix}1&\sqrt3\\-\sqrt3&1\end{pmatrix}.
+\]
+这是 \eqref{e:4.4.2.eq} 的情形 (c)。因为 $|\lambda_1|=2$、$\omega=\pi/3$，有
+\[
+ r(n)=2^n\sqrt{y_{10}^2+y_{20}^2},\qquad
+ \theta(n)=\arg(y_{10}+iy_{20})-n\pi/3 .
+\]
+图~\ref{e:fig:4.20} 取初值 $y_0=(-1/16,0)^{\mathsf T}$，故 $r(n)=2^{n-4}$、$\theta(n)=\pi-n\pi/3$。原系统的初值为 $x_0=Py_0=(-\sqrt3/16,0)^{\mathsf T}$。$P$ 只在水平方向作伸缩，所以坐标轴没有旋转，变换后的相图见图~\ref{e:fig:4.21}。
+
+
+% ===== BEGIN figures/04-phase-rescaled-focus.tex =====
+% 连接线表示相邻离散时刻；圆点为实际迭代点。
+\begin{figure}[!htbp]
+ \centering
+ \begin{minipage}[t]{.48\linewidth}
+ \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(y_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(y_2\)};
+ \draw[blue!70!black,thin] plot coordinates {(-0.062,0.000) (-0.063,0.108) (0.125,0.217) (0.500,0.000) (0.500,-0.866) (-1.000,-1.732)};
+ \foreach \p in {{(-0.062,0.000)},{(-0.063,0.108)},{(0.125,0.217)},{(0.500,0.000)},{(0.500,-0.866)},{(-1.000,-1.732)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (0.125,-1.083)--(-0.520,-1.455);
+ \end{tikzpicture}
+ \caption{标准形中的不稳定焦点。}\label{e:fig:4.20}
+ \end{minipage}
+ \hfill
+ \begin{minipage}[t]{.48\linewidth}
+ \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(x_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(x_2\)};
+ \draw[blue!70!black,thin] plot coordinates {(-0.108,0.000) (-0.108,0.108) (0.217,0.217) (0.866,0.000) (0.866,-0.866) (-1.732,-1.732)};
+ \foreach \p in {{(-0.108,0.000)},{(-0.108,0.108)},{(0.217,0.217)},{(0.866,0.000)},{(0.866,-0.866)},{(-1.732,-1.732)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (0.217,-1.083)--(-0.901,-1.455);
+ \end{tikzpicture}
+ \caption{原坐标中的不稳定焦点。}\label{e:fig:4.21}
+ \end{minipage}
+\end{figure}
+% ===== END figures/04-phase-rescaled-focus.tex =====
+
+
+\FloatBarrier
+\Needspace{7\baselineskip}
+\subsection*{习题 4.4}
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+ \item 对下列各矩阵，画出 $x(n+1)=Ax(n)$ 的相图，并判断原点的稳定性。
+ \[
+ \text{(a) }\begin{pmatrix}1/2&0\\0&1/2\end{pmatrix},\quad
+ \text{(b) }\begin{pmatrix}1/2&0\\0&2\end{pmatrix},\quad
+ \text{(c) }\begin{pmatrix}2&1\\0&2\end{pmatrix},\quad
+ \text{(d) }\begin{pmatrix}-1/2&1\\0&-1/2\end{pmatrix}.
+ \]
+ \item 对下列各矩阵，画出 $x(n+1)=Ax(n)$ 的相图，并判断原点的稳定性。
+ \[
+ \text{(a) }\begin{pmatrix}0&2\\-2&0\end{pmatrix},\quad
+ \text{(b) }\begin{pmatrix}0.6&-0.5\\0.5&0.6\end{pmatrix},\quad
+ \text{(c) }\begin{pmatrix}1&0.5\\-0.5&1\end{pmatrix},\quad
+ \text{(d) }\begin{pmatrix}0.6&0.8\\-0.8&0.6\end{pmatrix}.
+ \]
+ \item[] 第 3--6 题，画出 $x(n+1)=Ax(n)$ 的相图并判断原点的稳定性。
+ \item $A=\begin{pmatrix}1&1\\-1&3\end{pmatrix}$。
+ \item $A=\begin{pmatrix}-2&1\\-1&3\end{pmatrix}$。
+ \item $A=\begin{pmatrix}-2&1\\-7&3\end{pmatrix}$。
+ \item $A=\begin{pmatrix}1&2\\-1&-1\end{pmatrix}$。
+ \item 若实 $2\times2$ 矩阵 $A$ 的特征值为 $\alpha\pm i\beta$，$\beta\ne0$，证明它的实 Jordan 标准形为 $\begin{pmatrix}\alpha&\beta\\-\beta&\alpha\end{pmatrix}$。
+\end{enumerate}
+% ===== END chapters/04-phase-space.tex =====
+
+% ===== BEGIN chapters/04-lyapunov.tex =====
+% 原书第 204–218 页，上传 PDF 第 221–235 页。
+\section{Lyapunov 直接法（第二方法）}
+
+1892 年，俄国数学家 A.\,M. Lyapunov 在其著名论文中提出了研究非线性微分方程稳定性的新方法。Lyapunov 直接法不要求先求出解，就可以考察解的定性性质，因而是稳定性理论的主要工具之一。它依赖于构造一类实值函数，即 Lyapunov 函数。应用这种方法的主要困难在于怎样为给定方程找到合适的函数。
+
+下面把直接法用于差分方程。先考虑自治方程
+\begin{equation*}\tag{4.5.1}\label{e:4.5.1.eq}
+ x(n+1)=f(x(n)),
+\end{equation*}
+其中 $f:G\to\mathbb R^k$ 连续，$G\subset\mathbb R^k$。设 $x^*$ 是平衡点，即 $f(x^*)=x^*$。实值函数 $V$ 相对于 \eqref{e:4.5.1.eq} 的变差定义为
+\[
+ \Delta V(x)=V(f(x))-V(x).
+\]
+沿解有 $\Delta V(x(n))=V(x(n+1))-V(x(n))$。如果 $\Delta V\le0$，那么 $V$ 沿解不增。若 $V$ 在集合 $H$ 上连续，且每当 $x,f(x)\in H$ 时均有 $\Delta V(x)\le0$，就称 $V$ 是 $H$ 上的 Lyapunov 函数。
+
+记 $B(x,\gamma)=\{y\in\mathbb R^k:\|y-x\|<\gamma\}$ 为以 $x$ 为中心、$\gamma$ 为半径的开球，简记 $B(\gamma)=B(0,\gamma)$。若 $V(x^*)=0$，且存在 $\gamma>0$ 使得 $V(x)>0$ 对 $B(x^*,\gamma)\setminus\{x^*\}$ 中的每一点成立，就说 $V$ 在 $x^*$ 处正定。
+
+先从几何上说明第一个 Lyapunov 稳定性定理。为简便起见，设系统在平面上且 $x^*=0$。图~\ref{e:fig:4.22} 示意一个正定 Lyapunov 函数的图像，图~\ref{e:fig:4.23} 示意其等值线。给定 $\varepsilon>0$，可取足够低的正水平，使原点附近的次水平集包含小球 $B(\delta)$，并留在 $B(\varepsilon)$ 内。若从 $B(\delta)$ 内出发，$V$ 沿解不增，轨道不能越过该水平。下面利用连续性控制可能跨过邻域边界的离散步长。
+
+
+% ===== BEGIN figures/04-lyapunov-levels.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{minipage}[t]{.48\linewidth}
+  \centering
+  \begin{tikzpicture}[x={(.45cm,-.20cm)},y={(.78cm,.18cm)},z={(0cm,.85cm)},>=Stealth]
+   \useasboundingbox (-2.4,-.95) rectangle (2.4,2.1);
+   \draw[->,gray] (-1.35,0,0)--(1.9,0,0) node[left] {$x_1$};
+   \draw[->,gray] (0,-2.2,0)--(0,2.4,0) node[right] {$x_2$};
+   \draw[->,gray] (0,0,0)--(0,0,2.1) node[above] {$V$};
+   \foreach \r in {.32,.63,.94,1.25,1.56,1.87} {
+    \draw[blue!70!black,thin,domain=0:360,samples=37,variable=\t]
+     plot ({\r*cos(\t)},{\r*sin(\t)},{.49*\r*\r});
+   }
+   \foreach \a in {0,45,...,315} {
+    \draw[teal!70!black,thin,domain=0:1.87,samples=14,variable=\t]
+     plot ({\t*cos(\a)},{\t*sin(\a)},{.49*\t*\t});
+   }
+  \end{tikzpicture}
+  \caption{二次型 Lyapunov 函数。}\label{e:fig:4.22}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.48\linewidth}
+  \centering
+  \begin{tikzpicture}[x=.8cm,y=.8cm,>=Stealth]
+   \useasboundingbox (-2.55,-1.64) rectangle (2.55,2.17);
+   \draw[->,gray] (-2.2,0)--(2.2,0) node[right] {$x_1$};
+   \draw[->,gray] (0,-1.61)--(0,1.88) node[above] {$x_2$};
+   \draw[dashed,gray] (0,0) circle (1.54) (0,0) circle (.34);
+   \foreach \r/\s/\i in {.78/.43/1,1.23/.67/2,1.78/.97/3} {
+    \draw[blue!70!black] (0,0) ellipse [x radius=\r,y radius=\s];
+    \node[above right,font=\scriptsize] at ({-.7*\r},{.71*\s}) {$c_{\i}$};
+   }
+   \node[font=\scriptsize] at (1.51,1.36) {$B(\varepsilon)$};
+   \draw[gray] (1.14,1.33)--(1,1.16);
+   \node[font=\scriptsize] at (-1.29,-.96) {$B(\delta)$};
+   \draw[gray] (-.91,-.85)--(-.25,-.23);
+  \end{tikzpicture}
+  \caption{等值线和两个邻域。}\label{e:fig:4.23}
+ \end{minipage}
+\end{figure}
+% ===== END figures/04-lyapunov-levels.tex =====
+
+
+\paragraph{定理 4.20（Lyapunov 稳定性定理）}
+若 $V$ 是平衡点 $x^*$ 的邻域 $H$ 上的 Lyapunov 函数，且 $V$ 在 $x^*$ 处正定，则 $x^*$ 稳定。若进一步在 $x,f(x)\in H$、$x\ne x^*$ 时有 $\Delta V(x)<0$，则 $x^*$ 渐近稳定。若上述正定和严格下降条件在 $G=H=\mathbb R^k$ 上成立，并且
+\begin{equation*}\tag{4.5.2}\label{e:4.5.2.eq}
+ V(x)\longrightarrow\infty\qquad(\|x\|\longrightarrow\infty),
+\end{equation*}
+则 $x^*$ 全局渐近稳定。
+
+\textbf{证明。} 取 $\alpha_1>0$，使闭球 $\overline B(x^*,\alpha_1)$ 包含于 $G\cap H$ 及 $V$ 的正定邻域。由 $f$ 在 $x^*$ 处连续，可取 $0<\alpha_2<\alpha_1$，使 $f(B(x^*,\alpha_2))\subset B(x^*,\alpha_1)$。给定 $0<\varepsilon\le\alpha_2$，令
+\[
+ \psi(\varepsilon)=\min_{\varepsilon\le\|x-x^*\|\le\alpha_1} V(x)>0 .
+\]
+由 $V$ 在 $x^*$ 处连续，可取 $0<\delta<\varepsilon$，使 $\|x-x^*\|<\delta$ 蕴含 $V(x)<\psi(\varepsilon)$。若从 $x_0\in B(x^*,\delta)$ 出发的轨道在第 $m+1$ 步首次离开 $B(x^*,\varepsilon)$，由第 $m$ 步的位置知 $x(m+1)\in B(x^*,\alpha_1)$。一方面 $V(x(m+1))\ge\psi(\varepsilon)$，另一方面 $V(x(m+1))\le V(x_0)<\psi(\varepsilon)$，矛盾。这就证明了稳定性。
+
+在严格下降的假设下，$V(x(n))$ 单调且有下界，因而趋于某个 $c$。若 $x(n_j)\to y$，则 $x(n_j+1)\to f(y)$，两列点均在上述闭球中。因此 $V(y)=V(f(y))=c$，由严格下降只能有 $y=x^*$。有界轨道的所有聚点均为 $x^*$，故 $x(n)\to x^*$。这里对相邻两步取极限即可，原印证明把仅在子列附近成立的收缩率用到了所有前驱点上。
+
+在全局条件下，轨道留在 $\{x:V(x)\le V(x_0)\}$。由 \eqref{e:4.5.2.eq}，该闭集有界，故同一聚点论证适用于任意初值。 \hfill$\square$
+
+\paragraph{定理 4.21}
+设 $f$ 在 $\mathbb R^k$ 上连续。若 $V$ 为连续实值函数，在某个球外 $\{x:\|x\|>\alpha\}$ 上是 Lyapunov 函数，并满足 \eqref{e:4.5.2.eq}，则 \eqref{e:4.5.1.eq} 的所有解有界。
+
+\textbf{证明。} 见习题 4.5 第 7 题。
+
+\paragraph{例 4.22}
+考察含时滞的二阶方程
+\[
+ x(n+1)=\frac{\alpha x(n-1)}{1+\beta x(n)^2},\qquad \beta>0.
+\]
+$x^*=0$ 总是平衡点，当 $\alpha>1$ 时另有两个平衡点 $x^*=\pm\sqrt{(\alpha-1)/\beta}$。令 $y_1(n)=x(n-1)$、$y_2(n)=x(n)$，化为
+\[
+ y_1(n+1)=y_2(n),\qquad y_2(n+1)=\frac{\alpha y_1(n)}{1+\beta y_2(n)^2}.
+\]
+为研究原点，取连续正定函数 $V(y_1,y_2)=y_1^2+y_2^2$。计算相邻两步的函数值之差，有
+\begin{equation*}\tag{4.5.3}\label{e:4.5.3.eq}
+ \Delta V(y_1,y_2)=
+ \left(\frac{\alpha^2}{(1+\beta y_2^2)^2}-1\right)y_1^2
+ \le(\alpha^2-1)y_1^2 .
+\end{equation*}
+若 $\alpha^2\le1$，原点是唯一平衡点。由定理 4.20 知它稳定。由于 $V$ 满足 \eqref{e:4.5.2.eq}，所有解都有限地留在某个球内。注意 $y_2$ 轴上总有 $\Delta V=0$，故直接用严格下降条件无法判定渐近稳定性。应用中经常遇到这种情形，为此引入 LaSalle 不变性原理。
+
+在此之前先约定有关术语。
+\begin{enumerate}[label=(\roman*)]
+ \item 对 $G\subset\mathbb R^k$，若 $G\setminus\{x\}$ 中某个点列趋于 $x$，则称 $x$ 为 $G$ 的聚点。
+ \item 闭包 $\overline G$ 是 $G$ 和它的所有聚点的并集。
+ \item 正向轨道为 $O^+(x_0)=\{x(n,0,x_0):n\in\mathbb Z_+\}$，以下简记 $O(x_0)$。
+ \item 正向极限集 $\Omega(x_0)$ 由轨道中沿 $n_j\to\infty$ 的所有子列极限组成。
+ \item 若每个 $x_0\in A$ 均有 $O(x_0)\subset A$，则称 $A$ 正向不变。$O(x_0)$ 正向不变。若极限集包含在 $f$ 的定义域内，连续性也使 $\Omega(x_0)$ 正向不变。
+\end{enumerate}
+
+\paragraph{定理 4.23}
+设 $x_0\in\mathbb R^k$，$\Omega(x_0)$ 是 \eqref{e:4.5.1.eq} 的相应极限集。设 $f$ 在轨道及其极限点上有定义且连续。
+\begin{enumerate}[label=(\roman*)]
+ \item $\displaystyle \Omega(x_0)=\bigcap_{i\ge0}\overline{\{f^n(x_0):n\ge i\}}
+  =\bigcap_{i\ge0}\overline{\{x(n):n\ge i\}}$。
+ \item 若 $f^j(x_0)=y_0$，$j\in\mathbb Z_+$，则 $\Omega(y_0)=\Omega(x_0)$。
+ \item $\Omega(x_0)$ 闭且正向不变。
+ \item 若 $O(x_0)$ 有界，则 $\Omega(x_0)$ 非空且有界。
+\end{enumerate}
+
+\textbf{证明。} (i) 子列极限在每一个尾集的闭包中。反过来，若 $y$ 属于所有这些闭包，已选定 $n_{j-1}$ 后，可在第 $n_{j-1}+1$ 个尾集内取一点 $f^{n_j}(x_0)$，使它与 $y$ 的距离小于 $1/j$。于是 $n_j\to\infty$ 且 $f^{n_j}(x_0)\to y$。(ii) 留作习题 4.5 第 5 题。(iii) 闭性由闭集的交仍闭得出。若 $f^{n_j}(x_0)\to y$，连续性给出 $f^{n_j+1}(x_0)\to f(y)$，故 $f(y)\in\Omega(x_0)$。(iv) 留作习题 4.5 第 6 题。 \hfill$\square$
+
+设 $V$ 是 $G$ 上的正 Lyapunov 函数，记
+\[
+ E=\{x\in G:\Delta V(x)=0\}.
+\]
+这里计算 $\Delta V$ 时要求 $f(x)\in G$。$E$ 的最大正向不变子集 $M$ 是 $E$ 中所有正向不变子集的并集。
+
+\paragraph{定理 4.24（LaSalle 不变性原理）}
+设 $V$ 是 \eqref{e:4.5.1.eq} 在 $G\subset\mathbb R^k$ 上的 Lyapunov 函数。若某条有界正向轨道的闭包含于 $G$，则存在实数 $c$，使该轨道到 $M\cap V^{-1}(c)$ 的距离趋于零。
+
+\textbf{证明。} 由定理 4.23，$\Omega(x_0)$ 非空并包含在 $G$ 中。$V$ 在轨道的紧闭包上有下界，而 $V(x(n))$ 不增，故 $V(x(n))\to c$。对任意 $y\in\Omega(x_0)$，沿收敛子列取极限即有 $V(y)=c$。又 $f(y)\in\Omega(x_0)$，所以 $\Delta V(y)=0$。极限集是 $E$ 的正向不变子集，故包含于 $M\cap V^{-1}(c)$。若轨道到极限集的距离不趋于零，则有子列一直与极限集相距某个正距离。此子列有收敛子列，其极限却属于极限集，矛盾。 \hfill$\square$
+
+\emph{译注。原印只假定有界轨道位于 $G$。当 $G$ 非闭时，极限点仍可能落在 $G$ 外，故这里明确要求轨道的闭包仍在 $G$ 中。}
+
+\paragraph{重看例 4.22}
+分三种情形讨论。
+\begin{enumerate}[label=\arabic*.]
+ \item $\alpha^2=1$。零变差集 $E$ 是两坐标轴的并集，且 $M=E$。若 $\alpha=1$，非零轴上点形成二周期轨道，例如 $(a,0)\mapsto(0,a)\mapsto(a,0)$。若 $\alpha=-1$，非零轴上点形成四周期轨道，依次为 $(a,0)$、$(0,-a)$、$(-a,0)$、$(0,a)$。因此一般结论是到相应水平集与坐标轴交集的距离趋于零。非零周期轨道已经说明原点不具渐近稳定性。
+ \item $\alpha^2<1$。若 $\alpha\ne0$，$E$ 为 $y_2$ 轴，除了原点以外，轴上的点下一步就离开该轴，故 $M=\{(0,0)\}$。因此原点全局渐近稳定。$\alpha=0$ 时各轨道至多两步到达原点。图~\ref{e:fig:4.24} 画出 $\alpha=0.5$ 的相图，可比较第一、第三象限与第二、第四象限内初始两步的方向。
+ \item $\alpha^2>1$。上述 $V$ 不能用来应用不变性原理，因为在 $y_1$ 轴的非零点处 $\Delta V>0$。线性化矩阵为 $\begin{pmatrix}0&1\\\alpha&0\end{pmatrix}$，其谱半径 $\sqrt{|\alpha|}$ 大于 $1$，可用下一节的判据断定原点不稳定。
+\end{enumerate}
+
+
+% ===== BEGIN figures/04-lyapunov-delay.tex =====
+% 圆点由映射逐步迭代得到。
+\begin{figure}[!htbp]
+  \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(y_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(y_2\)};
+ \draw[blue!70!black,thin] plot coordinates {(-1.800,-1.600) (-1.600,-0.549) (-0.549,-0.744) (-0.744,-0.241) (-0.241,-0.367) (-0.367,-0.117) (-0.117,-0.183) (-0.183,-0.058) (-0.058,-0.091) (-0.091,-0.029)};
+ \foreach \p in {{(-1.800,-1.600)},{(-1.600,-0.549)},{(-0.549,-0.744)},{(-0.744,-0.241)},{(-0.241,-0.367)},{(-0.367,-0.117)},{(-0.117,-0.183)},{(-0.183,-0.058)},{(-0.058,-0.091)},{(-0.091,-0.029)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-1.750,-1.337)--(-1.664,-0.885);
+ \draw[teal!65!black,thin] plot coordinates {(-1.800,1.600) (1.600,-0.549) (-0.549,0.744) (0.744,-0.241) (-0.241,0.367) (0.367,-0.117) (-0.117,0.183) (0.183,-0.058) (-0.058,0.091) (0.091,-0.029)};
+ \foreach \p in {{(-1.800,1.600)},{(1.600,-0.549)},{(-0.549,0.744)},{(0.744,-0.241)},{(-0.241,0.367)},{(0.367,-0.117)},{(-0.117,0.183)},{(0.183,-0.058)},{(-0.058,0.091)},{(0.091,-0.029)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-0.950,1.063)--(0.512,0.139);
+ \draw[blue!70!black,thin] plot coordinates {(1.800,-1.600) (-1.600,0.549) (0.549,-0.744) (-0.744,0.241) (0.241,-0.367) (-0.367,0.117) (0.117,-0.183) (-0.183,0.058) (0.058,-0.091) (-0.091,0.029)};
+ \foreach \p in {{(1.800,-1.600)},{(-1.600,0.549)},{(0.549,-0.744)},{(-0.744,0.241)},{(0.241,-0.367)},{(-0.367,0.117)},{(0.117,-0.183)},{(-0.183,0.058)},{(0.058,-0.091)},{(-0.091,0.029)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (0.950,-1.063)--(-0.512,-0.139);
+ \draw[teal!65!black,thin] plot coordinates {(1.800,1.600) (1.600,0.549) (0.549,0.744) (0.744,0.241) (0.241,0.367) (0.367,0.117) (0.117,0.183) (0.183,0.058) (0.058,0.091) (0.091,0.029)};
+ \foreach \p in {{(1.800,1.600)},{(1.600,0.549)},{(0.549,0.744)},{(0.744,0.241)},{(0.241,0.367)},{(0.367,0.117)},{(0.117,0.183)},{(0.183,0.058)},{(0.058,0.091)},{(0.091,0.029)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (1.750,1.337)--(1.664,0.885);
+ \end{tikzpicture}
+ \caption{时滞方程在 $\alpha=0.5$ 时的轨道。}\label{e:fig:4.24}
+\end{figure}
+% ===== END figures/04-lyapunov-delay.tex =====
+
+
+有时用一个简单变换便能把系统化简。在平面上可取极坐标 $x_1=r\cos\theta$、$x_2=r\sin\theta$，下例说明这种方法。
+
+\paragraph{例 4.25}
+考虑
+\[
+ x_1(n+1)=x_1(n)^2-x_2(n)^2,\qquad x_2(n+1)=2x_1(n)x_2(n).
+\]
+换为极坐标后，两式分别化为
+\begin{equation*}\tag{4.5.4}\label{e:4.5.4.eq}
+ r(n+1)\cos\theta(n+1)=r(n)^2\cos 2\theta(n),
+\end{equation*}
+\begin{equation*}\tag{4.5.5}\label{e:4.5.5.eq}
+ r(n+1)\sin\theta(n+1)=r(n)^2\sin 2\theta(n).
+\end{equation*}
+平方相加先得到 $r(n+1)=r(n)^2$。当 $r(n)>0$ 时，两式再给出 $\theta(n+1)\equiv 2\theta(n)\pmod{2\pi}$。所以
+\[
+ r(n)=r(0)^{2^n},\qquad \theta(n)\equiv2^n\theta(0)\pmod{2\pi}.
+\]
+系统的两个平衡点是 $(0,0)$、$(1,0)$。若 $r(0)<1$，解趋于原点，故原点渐近稳定，其吸引域为开单位圆盘。若 $r(0)>1$，半径趋于无穷，这些初值可任意靠近 $(1,0)$，所以该点不稳定。
+
+若 $r(0)=1$，则单位圆不变，圆上的角度经历倍增。极坐标点 $(1,\pi/4)$ 三步后到达 $(1,0)$，而 $(1,2\pi/3)$ 的最小周期为二。点在 $m$ 步后回到自身，当且仅当 $\theta=2\pi j/(2^m-1)$（模 $2\pi$）。最小周期是满足该条件的最小正整数。对 $m=3$，非零角 $2\pi j/7$（$1\le j\le6$）均为三周期点。对 $m=4$，角为 $2\pi j/15$，其中还包含周期一和二的点。周期点在单位圆上稠密，且每个 $m\ge1$ 都有最小周期恰好为 $m$ 的点。对 $m\ge2$ 可取 $2\pi/(2^m-1)$。
+
+若 $\theta/\pi$ 无理，轨道不可能周期，但未必稠密。把 $\theta/(2\pi)$ 按二进制展开，倍增相当于左移一位。仅当展开中出现每一个有限的二进制字时，轨道才稠密。反例可取二进制数位仅在平方位置 $j^2$（$j\ge2$）取 $1$ 的角度比例。该比例无理，移位后仍从不出现相邻的两个 $1$，故轨道避开角度比例区间 $[3/4,1)$。图~\ref{e:fig:4.25} 对比单位圆内、圆上和圆外三个初值。
+\emph{译注。原印关于任意无理角轨道稠密的断言有误，习题 4.5 第 8 题相应改为证明上述稠密判据及构造反例。单位圆是排斥的正向不变集合。}
+
+
+% ===== BEGIN figures/04-lyapunov-circle.tex =====
+% 圆点由映射逐步迭代得到。
+\begin{figure}[!htbp]
+  \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(x_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(x_2\)};
+ \draw[dashed,gray] (0,0) circle (1);
+ \draw[blue!70!black,thin] plot coordinates {(0.600,0.790) (-0.264,0.948) (-0.829,-0.501) (0.436,0.830) (-0.499,0.725) (-0.276,-0.723) (-0.446,0.400)};
+ \foreach \p in {{(0.600,0.790)},{(-0.264,0.948)},{(-0.829,-0.501)},{(0.436,0.830)},{(-0.499,0.725)},{(-0.276,-0.723)},{(-0.446,0.400)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-0.513,-0.168)--(0.032,0.404);
+ \draw[teal!65!black,thin] plot coordinates {(0.600,0.800) (-0.280,0.960) (-0.843,-0.538) (0.422,0.907) (-0.644,0.765) (-0.171,-0.985)};
+ \foreach \p in {{(0.600,0.800)},{(-0.280,0.960)},{(-0.843,-0.538)},{(0.422,0.907)},{(-0.644,0.765)},{(-0.171,-0.985)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-0.527,-0.177)--(0.017,0.444);
+ \draw[orange!85!black,thin] plot coordinates {(0.600,0.810) (-0.296,0.972) (-0.857,-0.576) (0.403,0.987) (-0.811,0.796) (0.024,-1.291)};
+ \foreach \p in {{(0.600,0.810)},{(-0.296,0.972)},{(-0.857,-0.576)},{(0.403,0.987)},{(-0.811,0.796)},{(0.024,-1.291)}} \fill[orange!85!black] \p circle[radius=.65pt];
+ \draw[orange!85!black,->] (-0.602,0.274)--(-0.243,-0.623);
+ \end{tikzpicture}
+ \caption{复平方映射的轨道。蓝、绿、橙分别取初值 $(0.6,0.79)$、$(0.6,0.8)$、$(0.6,0.81)$。}\label{e:fig:4.25}
+\end{figure}
+% ===== END figures/04-lyapunov-circle.tex =====
+
+
+有时用直接观察就可排除平衡点的渐近稳定性。
+
+\paragraph{例 4.26}
+考虑平面系统
+\[
+ x_1(n+1)=2x_2(n)-2x_2(n)x_1(n)^2,\qquad
+ x_2(n+1)=\tfrac12x_1(n)+x_1(n)x_2(n)^2.
+\]
+平衡点为 $(0,0)$、$(1/\sqrt2,1/\sqrt2)$ 和 $(-1/\sqrt2,-1/\sqrt2)$。取 $V=x_1^2+4x_2^2$，则
+\[
+ \Delta V(x_1,x_2)=4x_1^2x_2^2(x_1^2+x_2^2-1).
+\]
+当 $x_1^2+x_2^2\le1$ 时，$\Delta V\le0$，由定理 4.20 知原点稳定。两坐标轴上的非零点成对构成二周期轨道 $(a,0)\mapsto(0,a/2)\mapsto(a,0)$，故原点不具渐近稳定性。图~\ref{e:fig:4.26} 给出原点附近的相图。
+
+
+% ===== BEGIN figures/04-lyapunov-stable.tex =====
+% 圆点由映射逐步迭代得到。
+\begin{figure}[!htbp]
+  \centering
+ \begin{tikzpicture}[x=.65cm,y=.65cm,>=Stealth]
+ \useasboundingbox (-3.05,-2.48) rectangle (3.27,2.49);
+ \draw[->,gray] (-2.85,0)--(2.85,0) node[right] {\scriptsize \(y_1\)};
+ \draw[->,gray] (0,-2.05)--(0,2.05) node[above] {\scriptsize \(y_2\)};
+ \draw[blue!70!black,thin] plot coordinates {(-1.600,-1.200) (-2.016,-0.944) (-1.408,-1.120) (-1.963,-0.815) (-1.237,-1.063) (-1.922,-0.706) (-1.086,-1.021) (-1.892,-0.614) (-0.953,-0.990) (-1.868,-0.535) (-0.836,-0.968)};
+ \foreach \p in {{(-1.600,-1.200)},{(-2.016,-0.944)},{(-1.408,-1.120)},{(-1.963,-0.815)},{(-1.237,-1.063)},{(-1.922,-0.706)},{(-1.086,-1.021)},{(-1.892,-0.614)},{(-0.953,-0.990)},{(-1.868,-0.535)},{(-0.836,-0.968)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (-1.610,-0.643)--(-1.166,-0.829);
+ \draw[teal!65!black,thin] plot coordinates {(-1.600,1.200) (2.016,-0.944) (-1.408,1.120) (1.963,-0.815) (-1.237,1.063) (1.922,-0.706) (-1.086,1.021) (1.892,-0.614) (-0.953,0.990) (1.868,-0.535) (-0.836,0.968)};
+ \foreach \p in {{(-1.600,1.200)},{(2.016,-0.944)},{(-1.408,1.120)},{(1.963,-0.815)},{(-1.237,1.063)},{(1.922,-0.706)},{(-1.086,1.021)},{(1.892,-0.614)},{(-0.953,0.990)},{(1.868,-0.535)},{(-0.836,0.968)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (-0.696,0.664)--(0.859,-0.258);
+ \draw[blue!70!black,thin] plot coordinates {(1.600,-1.200) (-2.016,0.944) (1.408,-1.120) (-1.963,0.815) (1.237,-1.063) (-1.922,0.706) (1.086,-1.021) (-1.892,0.614) (0.953,-0.990) (-1.868,0.535) (0.836,-0.968)};
+ \foreach \p in {{(1.600,-1.200)},{(-2.016,0.944)},{(1.408,-1.120)},{(-1.963,0.815)},{(1.237,-1.063)},{(-1.922,0.706)},{(1.086,-1.021)},{(-1.892,0.614)},{(0.953,-0.990)},{(-1.868,0.535)},{(0.836,-0.968)}} \fill[blue!70!black] \p circle[radius=.65pt];
+ \draw[blue!70!black,->] (0.696,-0.664)--(-0.859,0.258);
+ \draw[teal!65!black,thin] plot coordinates {(1.600,1.200) (2.016,0.944) (1.408,1.120) (1.963,0.815) (1.237,1.063) (1.922,0.706) (1.086,1.021) (1.892,0.614) (0.953,0.990) (1.868,0.535) (0.836,0.968)};
+ \foreach \p in {{(1.600,1.200)},{(2.016,0.944)},{(1.408,1.120)},{(1.963,0.815)},{(1.237,1.063)},{(1.922,0.706)},{(1.086,1.021)},{(1.892,0.614)},{(0.953,0.990)},{(1.868,0.535)},{(0.836,0.968)}} \fill[teal!65!black] \p circle[radius=.65pt];
+ \draw[teal!65!black,->] (1.610,0.643)--(1.166,0.829);
+ \end{tikzpicture}
+ \caption{原点稳定，坐标轴上有二周期轨道。}\label{e:fig:4.26}
+\end{figure}
+% ===== END figures/04-lyapunov-stable.tex =====
+
+
+现在转向不稳定性，考察可用函数 $V$ 检验原点不稳定的条件。
+
+\paragraph{定理 4.27}
+设 $V$ 在原点附近连续，$V(0)=0$，且在原点的某一去心邻域内 $\Delta V(x)>0$。若有 $a_j\to0$ 使 $V(a_j)>0$，则 \eqref{e:4.5.1.eq} 的零解不稳定。
+
+\textbf{证明。} 假定零解稳定，则从充分靠近原点的某个 $a_j$ 出发，轨道的闭包留在严格上升条件成立的小闭球内。$V(x(n))$ 严格增加并有上界，故趋于某个 $c\ge V(a_j)>0$。如定理 4.24 的证明所示，任一聚点 $y$ 均满足 $V(y)=V(f(y))=c$。严格上升条件迫使 $y=0$，而 $V(0)=0$，矛盾。若 $\Delta V<0$ 且 $V(a_j)<0$，对 $-V$ 应用同一结论。 \hfill$\square$
+
+\paragraph{例 4.28}
+考虑
+\[
+ x_1(n+1)=4x_2(n)-2x_2(n)x_1(n)^2,\qquad
+ x_2(n+1)=\tfrac12x_1(n)+x_1(n)x_2(n)^2.
+\]
+令 $V=x_1^2+16x_2^2$，则
+\[
+ \Delta V(x)=3x_1^2+16x_1^2x_2^4+4x_1^4x_2^2\ge0.
+\]
+当 $x_1\ne0$ 时为严格不等式。当 $x_1=0$ 而 $x_2\ne0$ 时，下一步是 $(4x_2,0)$，其变差严格为正。故 $V(f^2(x))-V(x)>0$ 对所有非零点成立。将定理 4.27 用于 $f^2$，得原系统的零解不稳定。
+
+\paragraph{例 4.29}
+先考虑系统
+\begin{align*}
+ x_1(n+1)&=x_1(n)+x_2(n)^2+x_1(n)^2,\tag{4.5.6}\label{e:4.5.6.eq}\\
+ x_2(n+1)&=x_2(n).\tag{4.5.7}\label{e:4.5.7.eq}
+\end{align*}
+原点是平衡点，线性部分的矩阵为 $I$，其谱半径为 $1$。取 $V(x)=x_1+x_2$，有 $\Delta V=x_1^2+x_2^2>0$（$x\ne0$），而任意靠近原点处有 $V>0$ 的点，故该系统不稳定。
+
+保留 \eqref{e:4.5.7.eq}，将第一式换为
+\begin{equation*}\tag{4.5.8}\label{e:4.5.8.eq}
+ x_1(n+1)=x_1(n)-x_1(n)^3x_2(n)^2.
+\end{equation*}
+线性部分仍为 $I$。取 $V=x_1^2+x_2^2$，则
+\[
+ \Delta V=x_1^4x_2^2(-2+x_1^2x_2^2).
+\]
+在 $x_1^2x_2^2\le2$ 时，$\Delta V\le0$，所以由定理 4.20 知零解稳定。这说明当线性部分的谱半径为 $1$ 时，非线性系统既可能稳定，也可能不稳定，正是定理 4.38(i) 所说的情形。
+
+\subsection*{线性自治系统的 Lyapunov 方程}
+§4.3 中已知，线性自治系统 $x(n+1)=Ax(n)$ 的零解渐近稳定当且仅当 $\rho(A)<1$。直接法给出一种不必先求 $A$ 的特征值的判别方法。
+
+若实对称矩阵 $B=(b_{ij})$ 的二次型 $V(x)=x^{\mathsf T}Bx=\sum_{i,j=1}^k b_{ij}x_i x_j$ 正定，则称 $B$ 正定。Sylvester 判据说，实对称矩阵正定，当且仅当各阶顺序主子式都为正，即 $b_{11}>0$、
+$\det\begin{pmatrix}b_{11}&b_{12}\\b_{12}&b_{22}\end{pmatrix}>0$，依此类推，直至 $\det B>0$。
+例如
+\[
+ B=\begin{pmatrix}3&2&0\\2&5&-1\\0&-1&1\end{pmatrix}
+\]
+的三个顺序主子式依次为 $3,11,8$，因而 $B$ 正定。此时
+\[
+ V(x)=3x_1^2+5x_2^2+x_3^2+4x_1x_2-2x_2x_3
+\]
+对非零 $x$ 均为正。反过来，给定二次型
+$ax_1^2+bx_2^2+cx_3^2+dx_1x_2+ex_1x_3+fx_2x_3$，其对称矩阵为
+\[
+ \begin{pmatrix}a&d/2&e/2\\d/2&b&f/2\\e/2&f/2&c\end{pmatrix}.
+\]
+因此二次型正定与其对称矩阵正定是同一件事。
+
+实对称正定矩阵 $B$ 的特征值均为正。设 $\lambda_{\min},\lambda_{\max}$ 是 $B$ 的最小和最大特征值，则
+\begin{equation*}\tag{4.5.9}\label{e:4.5.9.eq}
+ \lambda_{\min}\|x\|_2^2\le V(x)\le\lambda_{\max}\|x\|_2^2.
+\end{equation*}
+这两个结论见习题 4.5 第 14、15 题。对线性系统取 $V(x)=x^{\mathsf T}Bx$，沿轨道有
+\begin{equation*}\tag{4.5.10}\label{e:4.5.10.eq}
+ \Delta V(x)=x^{\mathsf T}(A^{\mathsf T}BA-B)x.
+\end{equation*}
+故在 $x\ne0$ 时 $\Delta V(x)<0$，当且仅当
+\begin{equation*}\tag{4.5.11}\label{e:4.5.11.eq}
+ A^{\mathsf T}BA-B=-C
+\end{equation*}
+对某个实对称正定矩阵 $C$ 成立。称 \eqref{e:4.5.11.eq} 为该系统的 Lyapunov 方程。由正定的 $B,C$ 可推出零解渐近稳定，下一定理给出逆命题。
+
+\paragraph{定理 4.30}
+线性自治系统的零解渐近稳定，当且仅当对每一个实对称正定矩阵 $C$，\eqref{e:4.5.11.eq} 都有唯一的解 $B$，且 $B$ 实对称正定。
+
+\textbf{证明。} 设零解渐近稳定。若 $B$ 满足 \eqref{e:4.5.11.eq}，在该式左乘 $(A^{\mathsf T})^r$、右乘 $A^r$，再对 $r=0,\ldots,n$ 求和，得到
+\begin{equation*}\tag{4.5.12}\label{e:4.5.12.eq}
+ B-(A^{\mathsf T})^{n+1}BA^{n+1}
+ =\sum_{r=0}^n (A^{\mathsf T})^r CA^r.
+\end{equation*}
+由定理 4.13，$\rho(A)<1$，故存在 $K>0$ 和 $0<q<1$，使 $\|A^r\|_2\le Kq^r$ 对所有 $r\ge0$ 成立。于是左端的第二项趋于零，且右端级数绝对收敛。所以任何解都只能是
+\begin{equation*}\tag{4.5.13}\label{e:4.5.13.eq}
+ B=\sum_{r=0}^\infty(A^{\mathsf T})^r CA^r .
+\end{equation*}
+级数逐项对称，$r=0$ 的一项正定而其余各项半正定，故 $B$ 对称正定。把该式代入 \eqref{e:4.5.11.eq} 并错位相减即验证存在性。逆命题由定理 4.20 及 \eqref{e:4.5.10.eq} 得出。 \hfill$\square$
+
+事实上，只需对某个正定的 $C$ 找到一个对称正定解，就可推出渐近稳定。取 $C=I$ 时，解为
+\begin{equation*}\tag{4.5.14}\label{e:4.5.14.eq}
+ B=\sum_{r=0}^\infty(A^{\mathsf T})^r A^r.
+\end{equation*}
+
+\paragraph{推论 4.31}
+若 $\rho(A)>1$，并且 \eqref{e:4.5.11.eq} 对某个实对称正定矩阵 $C$ 有实对称解 $B$，则此 $B$ 不是半正定矩阵。若 $A$ 的特征值中没有乘积为 $1$ 的一对（允许同一个特征值），该方程对每个这样的 $C$ 都有实对称解。
+
+\textbf{证明。} 见习题 4.5 第 17 题。
+\emph{译注。原印在只假定 $\rho(A)>1$ 时就断言解存在。对 $A=\operatorname{diag}(2,1)$，\eqref{e:4.5.11.eq} 左端的第二个对角元恒为零，而正定 $C$ 的第二个对角元严格为正，故原断言有反例。}
+
+\FloatBarrier
+\Needspace{7\baselineskip}
+\subsection*{习题 4.5}
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+ \item 考察平面系统
+ \[
+ x_1(n+1)=\frac{x_2(n)}{1+x_1(n)^2},\qquad
+ x_2(n+1)=\frac{x_1(n)}{1+x_2(n)^2}.
+ \]
+ 求平衡点并判断稳定性。
+ \item 考察平面系统 $x_i(n+1)=g_i(x_1(n),x_2(n))$（$i=1,2$），其中 $g_1(0,0)=g_2(0,0)=0$。若在原点某个去心邻域内
+ $g_1(x_1,x_2)g_2(x_1,x_2)>x_1x_2$，证明原点不稳定。
+ \item[\textbf{*3.}] 考察系统
+ \[
+ x_1(n+1)=\frac{a x_2(n)}{1+x_1(n)^2},\qquad
+ x_2(n+1)=\frac{b x_1(n)}{1+x_2(n)^2}.
+ \]
+ \begin{enumerate}[label=(\roman*)]
+  \item 求使零解 (a) 稳定、(b) 渐近稳定的 $a,b$ 的条件。
+  \item 当 $a^2=b^2=1$ 时，求吸引集。
+ \end{enumerate}
+ \setcounter{enumi}{3}
+ \item 证明下列系统的零解渐近稳定：
+ \[
+ \begin{aligned}
+ x_1(n+1)&=x_2(n)-x_2(n)[x_1(n)^2+x_2(n)^2],\\
+ x_2(n+1)&=x_1(n)-x_1(n)[x_1(n)^2+x_2(n)^2].
+ \end{aligned}
+ \]
+ \item 证明定理 4.23(ii)。
+ \item 证明定理 4.23(iv)。
+ \item 证明定理 4.21。
+ \item 对例 4.25：
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明无理角轨道稠密当且仅当角度比例的二进制展开含有每一个有限二进制字，并举出一个轨道不稠密的无理角。
+  \item 证明周期点 $(1,\theta)$ 在单位圆上稠密。
+ \end{enumerate}
+ \item[\textbf{*9.}] 设 (i) $V$ 是 \eqref{e:4.5.1.eq} 在 $\mathbb R^k$ 上的 Lyapunov 函数，(ii) 每个 $G_\lambda=\{x:V(x)<\lambda\}$ 都有界，(iii) $M$ 是 $E$ 的最大正向不变子集，且闭而有界。
+ \begin{enumerate}[label=(\alph*)]
+  \item 证明 $M$ 是全局吸引集，即对每个 $x_0\in\mathbb R^k$ 均有 $\Omega(x_0)\subset M$。
+  \item 若 $M=\{0\}$，证明原点全局渐近稳定。
+ \end{enumerate}
+ \setcounter{enumi}{9}
+ \item 若 $V(x)\to\infty$（$\|x\|\to\infty$），证明上一题的 $G_\lambda$ 有界。
+ \item[\textbf{*11.}] （研究题）设 $V:\mathbb R^k\to\mathbb R$ 连续，对 \eqref{e:4.5.1.eq} 的映射 $f$ 有
+ \[
+ \Delta^2 V(x)=V(f^2(x))-2V(f(x))+V(x)>0\qquad(x\ne0).
+ \]
+ 证明对任意初值 $x_0$，轨道或无界，或趋于原点。
+ \item[\textbf{*12.}] （研究题）把第 11 题的 $\Delta^2 V(x)>0$ 改为 $\Delta^2 V(x)<0$，再证明一次。
+ \setcounter{enumi}{12}
+ \item 考察平面系统 $x(n+1)=y(n)$、$y(n+1)=x(n)+f(x(n))$。设沿一条轨道，$V(x,y)=yf(x)$ 在每一步严格增加。原印据此要求证明轨道或无界，或趋于原点。检验这一断言：取 $f(x)=-3(x-1)/4$，并验证
+ $x(n)=1+2^{-n}$、$y(n)=1+2^{-(n+1)}$ 构成一条反例轨道。思考若严格变差条件还能延伸到轨道闭包内的非零点，可得到什么结论。
+ \item 证明实对称正定矩阵 $B$ 的所有特征值均为正。
+ \item 设 $B$ 是实对称正定矩阵，特征值依次为 $\lambda_1\le\lambda_2\le\cdots\le\lambda_k$。证明 $\lambda_1\|x\|_2^2\le x^{\mathsf T}Bx\le\lambda_k\|x\|_2^2$。原印右端的 $\lambda_2$ 应为 $\lambda_k$。
+ \item \mbox{}
+ \begin{enumerate}[label=(\alph*)]
+  \item 若 $\|A\|_2<1$ 且 $C$ 实对称正定，证明 $B=\sum_{r=0}^\infty(A^{\mathsf T})^r CA^r$ 收敛且实对称正定。
+  \item 证明 \eqref{e:4.5.13.eq} 中的矩阵 $B$ 满足 \eqref{e:4.5.11.eq}。
+ \end{enumerate}
+ \item 证明订正后的推论 4.31。提示：第一问可用模大于 $1$ 的特征值所对应的复特征向量检验二次型。第二问可将 $B\mapsto A^{\mathsf T}BA-B$ 写成 Kronecker 积所表示的线性算子。
+\end{enumerate}
+% ===== END chapters/04-lyapunov.tex =====
+
+% ===== BEGIN chapters/04-linearization.tex =====
+% 原书第 219–229 页，上传 PDF 第 236–246 页。
+\section{线性近似判定稳定性}
+
+线性化是稳定性理论中最早的方法，科学家和工程师经常用它分析控制系统和反馈装置。Lyapunov 和 Perron 最初在微分方程稳定性研究中各自提出了相应方法。本节把 Perron 的方法用于非线性差分系统
+\begin{equation*}
+ y(n+1)=A(n)y(n)+g(n,y(n)).
+ \tag{4.6.1}\label{e:4.6.1}
+\end{equation*}
+相应的线性部分为
+\begin{equation*}
+ z(n+1)=A(n)z(n).
+ \tag{4.6.2}\label{e:4.6.2}
+\end{equation*}
+对每个 $n\in\mathbb Z_+$，$A(n)$ 是 $k\times k$ 矩阵，$g$ 对状态变量连续。可以把 \eqref{e:4.6.1} 看成 \eqref{e:4.6.2} 的扰动，$g$ 描述噪声、测量误差或其他外部扰动。
+
+\eqref{e:4.6.1} 也可能来自下列非线性方程的线性化：
+\begin{equation*}
+ x(n+1)=f(n,x(n)).
+ \tag{4.6.3}\label{e:4.6.3}
+\end{equation*}
+设 $f$ 对状态变量在平衡点 $x^*$ 附近连续可微。写 $f=(f_1,\ldots,f_k)^{\mathsf T}$，则在 $x^*$ 处的 Jacobian 矩阵为
+\[
+ D_xf(n,x^*)=\bigl(\partial f_i(n,x^*)/\partial x_j\bigr)_{1\le i,j\le k}.
+\]
+取
+\begin{equation*}
+ y(n)=x(n)-x^* ,
+ \tag{4.6.4}\label{e:4.6.4}
+\end{equation*}
+便有
+\[
+ \begin{aligned}
+ y(n+1)&=f(n,y(n)+x^*)-x^*\\
+       &=D_xf(n,x^*)y(n)+g(n,y(n)),\\
+ g(n,y)&=f(n,x^*+y)-x^*-D_xf(n,x^*)y .
+ \end{aligned}
+\]
+令 $A(n)=D_x f(n,x^*)$，这就是 \eqref{e:4.6.1}。对每个固定 $n$，可微性保证 $g(n,y)=o(\|y\|)$。若 $D_x f(n,\cdot)$ 在 $x^*$ 处关于 $n$ 等度连续，则沿线段积分可得这一估计关于 $n$ 一致。所谓一致，是指对每个 $\varepsilon>0$，可选同一个 $\delta>0$，使 $\|y\|<\delta$ 时对所有 $n$ 都有 $\|g(n,y)\|\le\varepsilon\|y\|$。后文的稳定性定理使用这一一致估计。仅有逐时刻可微性还不足以推出它。
+
+当 $x^*=0$ 时，$g(n,y)=f(n,y)-A(n)y$。自治方程是一个重要特例：
+\begin{equation*}
+ y(n+1)=f(y(n)).
+ \tag{4.6.5}\label{e:4.6.5}
+\end{equation*}
+在原点附近将其写作
+\begin{equation*}
+ y(n+1)=Ay(n)+g(y(n)),
+ \tag{4.6.6}\label{e:4.6.6}
+\end{equation*}
+其中 $A=Df(0)$、$g(y)=f(y)-Ay$，且 $\lim_{y\to0}\|g(y)\|/\|y\|=0$。
+
+无论在零平衡点还是非零平衡点附近线性化，都有 $g(n,0)=0$，因此 \eqref{e:4.6.1} 的零解对应于原平衡点。研究非零平衡点时可以直接计算 $D_x f(n,x^*)$，也可先按 \eqref{e:4.6.4} 平移，再在原点线性化。平衡点已显式给出时，平移往往便于计算。平衡点由隐式方程给出，或有多个平衡点时，可分别直接计算导数。
+
+先证明一个引理。它是微分方程中常用的 Gronwall 不等式的离散形式。
+
+\paragraph{引理 4.32（离散 Gronwall 不等式）}
+设 $z(n),h(n)$ 是实数列，$h(n)\ge0$，且
+\[
+ z(n)\le M\left[z(n_0)+\sum_{j=n_0}^{n-1} h(j)z(j)\right]\qquad(n>n_0)
+\]
+对某个 $M\ge1$ 成立，且 $z(n_0)\ge0$，则
+\begin{align*}
+ z(n)&\le Mz(n_0)\prod_{j=n_0}^{n-1}(1+Mh(j)),
+ \qquad n>n_0,\tag{4.6.7}\label{e:4.6.7}\\
+ z(n)&\le Mz(n_0)\exp\left(\sum_{j=n_0}^{n-1}Mh(j)\right)
+ \qquad n>n_0.
+ \tag{4.6.8}\label{e:4.6.8}
+\end{align*}
+原印 \eqref{e:4.6.7} 和 \eqref{e:4.6.8} 漏写了前因子 $M$。
+
+\textbf{证明。} 取比较数列
+\begin{equation*}
+ u(n)=Mz(n_0)+M\sum_{j=n_0}^{n-1}h(j)u(j),\qquad
+ u(n_0)=Mz(n_0).
+ \tag{4.6.9}\label{e:4.6.9}
+\end{equation*}
+由 $M\ge1$、$z(n_0)\ge0$ 及 $h(j)\ge0$，归纳得 $z(n)\le u(n)$。相邻两式相减得 $u(n+1)=(1+Mh(n))u(n)$。迭代即得乘积界，再用 $1+t\le e^t$ 得指数界。 \hfill$\square$
+
+\paragraph{定理 4.33}
+设 $g(n,y)=o(\|y\|)$ 在 $y\to0$ 时关于 $n$ 一致成立。若线性系统 \eqref{e:4.6.2} 的零解一致渐近稳定，则非线性系统 \eqref{e:4.6.1} 的零解指数稳定。
+
+\textbf{证明。} 由式 (4.3.5)，存在 $M\ge1$ 和 $0<\eta<1$，使状态转移矩阵满足 $\|\Phi(n,m)\|\le M\eta^{n-m}$。变常数公式给出
+\[
+ y(n)=\Phi(n,n_0)y_0+\sum_{j=n_0}^{n-1}\Phi(n,j+1)g(j,y(j)).
+\]
+因此
+\begin{equation*}
+ \|y(n)\|\le M\eta^{n-n_0}\|y_0\|
+       +M\eta^{-1}\sum_{j=n_0}^{n-1}\eta^{n-j}\|g(j,y(j))\|.
+ \tag{4.6.10}\label{e:4.6.10}
+\end{equation*}
+给定 $\varepsilon>0$，选 $\delta$ 使 $\|y\|<\delta$ 时 $\|g(j,y)\|\le\varepsilon\|y\|$。只要先前各步均在该球内，就有
+\begin{equation*}
+ \eta^{-n}\|y(n)\|
+ \le M\left[\eta^{-n_0}\|y_0\|+
+   \sum_{j=n_0}^{n-1}\varepsilon\eta^{-j-1}\|y(j)\|\right].
+ \tag{4.6.11}\label{e:4.6.11}
+\end{equation*}
+对 $z(n)=\eta^{-n}\|y(n)\|$ 应用 \eqref{e:4.6.7}，得到
+\begin{equation*}
+ \|y(n)\|\le M\|y_0\|(\eta+M\varepsilon)^{n-n_0}.
+ \tag{4.6.12}\label{e:4.6.12}
+\end{equation*}
+取 $\varepsilon<(1-\eta)/M$ 和 $\|y_0\|<\delta/M$。若存在首次离开半径为 $\delta$ 的球的时刻，则到该步仍可使用 \eqref{e:4.6.12}，并推出该步范数小于 $\delta$，矛盾。故估计对所有 $n\ge n_0$ 成立。原印式 \eqref{e:4.6.12} 漏写的因子 $M$ 也已补回。 \hfill$\square$
+
+\paragraph{推论 4.34}
+若 $\rho(A)<1$，则 \eqref{e:4.6.6} 的零解指数稳定。
+
+\textbf{证明。} 由定理 4.13 中自治情形的谱判据和定理 4.33 即得。
+
+\paragraph{推论 4.35}
+若 $\|Df(0)\|<1$，则 \eqref{e:4.6.5} 的零解指数稳定。
+
+\textbf{证明。} 由 $\rho(Df(0))\le\|Df(0)\|$ 和推论 4.34 即得。
+
+\paragraph{关于两个推论的说明}
+$\rho(A)<1$ 时，某一指定范数仍可能大于等于 $1$。例如
+\[
+ A=\begin{pmatrix}1/2&1\\0&1/2\end{pmatrix},\qquad
+ \|A\|_2=\sqrt{\tfrac34+\tfrac{\sqrt2}{2}},\qquad
+ \|A\|_\infty=\|A\|_1=\tfrac32 .
+\]
+此时 $\rho(A)=1/2$，所以当 $g(y)=o(\|y\|)$ 时，系统的零解仍指数稳定。
+
+若 $\rho(A)<1$，可通过相似变换定义适用的矩阵范数。以上例为例，取 $Q=\operatorname{diag}(1,\alpha)$（$0<\alpha<1/2$），则
+\[
+ Q^{-1}AQ=\begin{pmatrix}1/2&\alpha\\0&1/2\end{pmatrix},\qquad
+ \|Q^{-1}AQ\|_1=1/2+\alpha<1.
+\]
+更一般地，对 $k$ 阶 Jordan 块 $A=\lambda I+N$，其中 $N$ 的超对角元为 $1$，取 $Q=\operatorname{diag}(1,\alpha,\ldots,\alpha^{k-1})$。此时 $Q^{-1}AQ=\lambda I+\alpha N$，当 $k\ge2$ 时其 $1$ 范数为 $|\lambda|+|\alpha|$。若 $|\lambda|<1$，可选充分小的 $\alpha>0$ 使其小于 $1$。对各块分别处理便得到所需估计。复特征值可在复 Jordan 坐标下计算，也可在实块坐标下用等价范数得到同样结论。
+
+\paragraph{例 4.36}
+研究平面系统
+\begin{equation*}
+ y_1(n+1)=\frac{a y_2(n)}{1+y_1(n)^2},\qquad
+ y_2(n+1)=\frac{b y_1(n)}{1+y_2(n)^2}
+ \tag{4.6.13}\label{e:4.6.13}
+\end{equation*}
+的零解稳定性。线性部分与余项分别为
+\[
+ A=\begin{pmatrix}0&a\\b&0\end{pmatrix},\qquad
+ g(y)=\begin{pmatrix}
+ -a y_2y_1^2/(1+y_1^2)\\ -b y_1y_2^2/(1+y_2^2)
+ \end{pmatrix}.
+\]
+$A$ 的特征根满足 $\lambda^2=ab$，故 $\rho(A)=\sqrt{|ab|}$。因 $g(y)=O(\|y\|^3)$，当 $|ab|<1$ 时，推论 4.34 说明零解指数稳定。
+
+\paragraph{例 4.37（Pielou 时滞 logistic 方程）}
+例 2.39 考察了 $x(n+1)=\alpha x(n)/(1+\beta x(n))$。若个体增长率对密度的响应滞后一时步，便得到
+\begin{equation*}
+ y(n+1)=\frac{\alpha y(n)}{1+\beta y(n-1)},
+ \qquad \alpha>1,\quad\beta>0 .
+ \tag{4.6.14}\label{e:4.6.14}
+\end{equation*}
+这种模型可用来描述种群，例如澳洲丽蝇（\textit{Lucilia cuprina}）。求使正平衡点 $y^*=(\alpha-1)/\beta$ 渐近稳定的条件。
+
+\textbf{方法一。} 令 $u(n)=y(n)-y^*$，则
+\begin{equation*}
+ u(n+1)=\frac{\alpha u(n)-(\alpha-1)u(n-1)}
+               {\alpha+\beta u(n-1)}.
+ \tag{4.6.15}\label{e:4.6.15}
+\end{equation*}
+取 $x_1(n)=u(n-1)$、$x_2(n)=u(n)$，有
+\begin{equation*}
+ x(n+1)=\begin{pmatrix}
+ x_2(n)\\
+ [\alpha x_2(n)-(\alpha-1)x_1(n)]/[\alpha+\beta x_1(n)]
+ \end{pmatrix}.
+ \tag{4.6.16}\label{e:4.6.16}
+\end{equation*}
+在原点线性化得到 $x(n+1)=Ax(n)+g(x(n))$，其中
+\[
+ A=\begin{pmatrix}0&1\\(1-\alpha)/\alpha&1\end{pmatrix},\qquad
+ g(x)=\begin{pmatrix}
+ 0\\
+ [\beta(\alpha-1)x_1^2-\alpha\beta x_1x_2]/[\alpha(\alpha+\beta x_1)]
+ \end{pmatrix}.
+\]
+特征多项式为 $\lambda^2-\lambda+(\alpha-1)/\alpha$。二次单位圆判据化为 $0<(\alpha-1)/\alpha<1$，对每个 $\alpha>1$ 都成立。余项二阶小，故正平衡点渐近稳定。
+
+\textbf{方法二。} 令 $y(n)=y^*\exp(x(n))$。代入再取对数，平移指标后得到
+\begin{equation*}
+ x(n+2)-x(n+1)+\frac{\alpha-1}{\alpha}f(x(n))=0,
+ \tag{4.6.17}\label{e:4.6.17}
+\end{equation*}
+其中
+\[
+ f(x)=\frac{\alpha}{\alpha-1}\log\frac{(\alpha-1)e^x+1}{\alpha}.
+\]
+有 $f(0)=0$、$f'(0)=1$，故 $f(x)=x+O(x^2)$。线性化方程是
+\begin{equation*}
+ x(n+2)-x(n+1)+\frac{\alpha-1}{\alpha}x(n)=0.
+ \tag{4.6.18}\label{e:4.6.18}
+\end{equation*}
+其特征根与 $A$ 的特征值相同，故 \eqref{e:4.6.17} 的零解及 \eqref{e:4.6.14} 的正平衡点均渐近稳定。
+
+\paragraph{定理 4.38}
+\begin{enumerate}[label=(\roman*)]
+ \item 若 $\rho(A)=1$，则 \eqref{e:4.6.6} 的零解可能稳定，也可能不稳定。
+ \item 若 $\rho(A)>1$，且 $g(x)=o(\|x\|)$，则 \eqref{e:4.6.6} 的零解不稳定。
+\end{enumerate}
+
+\textbf{证明。} (i) 见例 4.29。(ii) 原印证明所用的 Lyapunov 方程可能无解（见推论 4.31 的译注）。改用最大模特征值所对应的膨胀子空间，证明如下。
+
+取 $\mathbb R^k=U\oplus W$，其中 $U$ 由模等于 $\rho(A)$ 的实广义特征空间组成，$W$ 由其余的实广义特征空间组成（共轭复根合并成实块）。记 $A_U,A_W$ 为相应限制。选常数 $1<r<\rho(A)$，且 $r>\rho(A_W)$。通过上一段的 Jordan 块缩放，可在 $U,W$ 上分别取等价范数，使
+\[
+ \|A_Uu\|\ge r\|u\|,\qquad \|A_Ww\|\le s\|w\|,\qquad s<r.
+\]
+第一式对 $A_U^{-1}$ 应用谱半径小于 $1/r$ 的范数构造即可；若 $W=\{0\}$，仅需第一式。在直和上取最大范数。令 $g_U,g_W$ 为余项的投影，取 $\varepsilon>0$ 使 $r-\varepsilon>1$、$r-\varepsilon>s+\varepsilon$。在充分小的球内，两个投影的范数都不超过 $\varepsilon\max(\|u\|,\|w\|)$。
+
+若 $\|w\|\le\|u\|$，则下一步满足 $\|u'\|\ge(r-\varepsilon)\|u\|$、$\|w'\|\le(s+\varepsilon)\|u\|\le\|u'\|$。从任意小的非零 $(u,0)$ 出发，只要仍在小球内，便保持此锥条件，且 $\|u\|$ 至少按 $r-\varepsilon>1$ 的固定倍数增长。轨道终将离开该球，因此零解不稳定。 \hfill$\square$
+
+\paragraph{例 4.39}
+设 $S(n),I(n)$ 分别表示第 $n$ 时刻的易感者和感染者人数。$d>0$ 为自然死亡率，$\alpha\ge0$ 为疾病所致死亡率，$\beta SI$ 是质量作用项，$\gamma\ge0$ 为康复率，$A>0$ 表示补充量。Elaydi 和 Jang 的离散模型为
+\begin{equation*}
+ \begin{aligned}
+ S(n+1)&=\frac{S(n)+A+\gamma I(n)}{1+\beta I(n)+d},\\
+ I(n+1)&=\frac{I(n)+\beta S(n)I(n)}{1+d+\gamma+\alpha},
+ \qquad S(0),I(0)\ge0.
+ \end{aligned}
+ \tag{4.6.19}\label{e:4.6.19}
+\end{equation*}
+这里以单位时步书写，与后文的平衡点和 Jacobian 一致。设
+\begin{equation*}
+ \omega=\beta A-d(d+\gamma+\alpha)>0 .
+ \tag{4.6.20}\label{e:4.6.20}
+\end{equation*}
+系统有两个非负平衡点
+\[
+ X_1^*=(A/d,0),\qquad X_2^*=
+ \left(\frac{d+\gamma+\alpha}{\beta},\,\frac{\omega}{(d+\alpha)\beta}\right).
+\]
+在 $X_2^*=(S^*,I^*)$ 处，记 $D=1+\beta I^*+d$、$L=1+d+\gamma+\alpha$。利用平衡关系简化导数，有
+\[
+ J=\begin{pmatrix}1/D&-(d+\alpha)/D\\ \beta I^*/L&1\end{pmatrix},\qquad
+ \det J=\frac1D+\frac{(d+\alpha)\beta I^*}{DL},\qquad
+ \operatorname{tr}J=1+\frac1D.
+\]
+因 $I^*>0$ 且 $(d+\alpha)/L<1$，有 $\operatorname{tr}J<1+\det J<2$。由二次单位圆判据及定理 4.33，$X_2^*$ 渐近稳定。
+
+在 $X_1^*$ 处，
+\[
+ J=\begin{pmatrix}
+    (1+d)^{-1}&(\gamma-\beta A/d)/(1+d)\\
+    0&(1+\beta A/d)/L
+   \end{pmatrix}.
+\]
+特征值就是其对角元。由 \eqref{e:4.6.20}，第二个特征值大于 $1$，故按定理 4.38(ii)，$X_1^*$ 不稳定。
+
+\Needspace{7\baselineskip}
+\subsection*{习题 4.6}
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+ \item 判定 $x(n+2)-\tfrac12 x(n+1)+2x(n+1)x(n)+\tfrac{13}{16}x(n)=0$ 的零解稳定性。
+ \item 判定 $x(n+3)-x(n+1)+2x(n)^2+3x(n)=0$ 的零解稳定性。
+ \item 对例 4.26，判断平衡点 $(1/\sqrt2,1/\sqrt2)$ 与 $(-1/\sqrt2,-1/\sqrt2)$ 是否稳定、是否渐近稳定。原印误指例 4.25。
+ \item 求下列系统的平衡点，并逐一判定稳定性：
+ \[
+ \begin{aligned}
+ x_1(n+1)&=x_1(n)-x_2(n)(1-x_2(n)),\\
+ x_2(n+1)&=x_1(n),\qquad x_3(n+1)=\tfrac12 x_3(n).
+ \end{aligned}
+ \]
+ \item 研究下列系统的零解稳定性：
+ \[
+ \begin{aligned}
+ x_1(n+1)&=\tfrac12 x_1(n)-x_2(n)^2+x_3(n),\\
+ x_2(n+1)&=x_1(n)-x_2(n)+x_3(n),\\
+ x_3(n+1)&=x_1(n)-\tfrac12 x_2(n)+x_3(n).
+ \end{aligned}
+ \]
+ \item 在原点线性化 $x_1(n+1)=\sin x_2(n)-0.5x_1(n)$、$x_2(n+1)=x_2(n)/(0.6+x_1(n))$，并判断零解是否稳定。
+ \item 求 $x_1(n+1)=\cos x_1(n)-x_2(n)$、$x_2(n+1)=-x_1(n)$ 的全部平衡点。点 $(\pi/2,-\pi/2)$ 是否渐近稳定？
+ \item 求使下列系统的零解渐近稳定的参数条件：
+ \[
+ x_1(n+1)=\frac{a x_1(n)}{1+x_2(n)},\qquad
+ x_2(n+1)=[b x_2(n)-x_1(n)][1+x_1(n)].
+ \]
+ \item Epstein 和 Sedaghat 研究了以下冲突模型：
+ \[
+ \begin{aligned}
+ u(n+1)&=u(n)+\frac{a-u(n)}a[a-u(n)(1-v(n))],\\
+ v(n+1)&=v(n)+\frac{1-v(n)}{1-d}[u(n)(1-v(n))-d].
+ \end{aligned}
+ \]
+ 设 $d<a$、$a>0$、$d\ne1$。研究正平衡点存在时的稳定性。
+ \item 设种群由易感者 $S(n)$、感染者 $I(n)$ 和移出者 $R(n)$ 组成，总量恒为 $N$。消去 $R$ 后得到以下离散 SIR 模型：
+ \[
+ \begin{aligned}
+ S(n+1)&=S(n)-\frac{\alpha}{N}I(n)S(n)+\beta(N-S(n)),\\
+ I(n+1)&=I(n)(1-\gamma-\beta)+\frac{\alpha}{N}I(n)S(n).
+ \end{aligned}
+ \]
+ 设 $0<\beta+\gamma<1$、$0<\alpha<1$。求所有有意义的平衡点，并判断其稳定性。
+ \item 在 $\beta A-d(d+\gamma+\alpha)<0$ 的条件下考察 \eqref{e:4.6.19}。
+ \begin{enumerate}[label=(\roman*)]
+  \item 证明非负状态空间内唯一的平衡点是 $X_1^*=(A/d,0)$。
+  \item 证明 $X_1^*$ 渐近稳定。
+  \item[*\textup{(iii)}] 证明 $X_1^*$ 在非负状态空间内全局渐近稳定。
+ \end{enumerate}
+ \item 假设 $\|g(n,y)\|\le a_n\|y\|$，其中 $a_n>0$ 且 $\sum_{n\ge0}a_n<\infty$。证明若 \eqref{e:4.6.2} 的零解一致稳定（一致渐近稳定），则 \eqref{e:4.6.1} 的零解也一致稳定（一致渐近稳定）。
+ \item 设 $x(n+1)=Ax(n)$ 的零解渐近稳定，且 $\sum_{n\ge0}\|B(n)\|<\infty$。证明 $y(n+1)=[A+B(n)]y(n)$ 的零解渐近稳定。
+\end{enumerate}
+% ===== END chapters/04-linearization.tex =====
+
+% ===== BEGIN chapters/04-applications.tex =====
+% 原书第 229–238 页，上传 PDF 第 246–255 页。
+\section{应用}
+
+\subsection{具有两个年龄组的单种群}
+
+设 $X(n)$ 为第 $n$ 个时段的幼体数量，$Y(n)$ 为成体数量。模型为
+\begin{equation*}
+ \begin{aligned}
+ X(n+1)&=bY(n),\\
+ Y(n+1)&=cX(n)+sY(n)-DY(n)^2.
+ \end{aligned}
+ \tag{4.7.1}\label{e:4.7.1}
+\end{equation*}
+幼体中比例为 $c$ 的个体成熟，其余在成熟前死亡。成体的繁殖率为 $b$，存活到下一时段的成体数为密度相关的 $sY(n)-DY(n)^2$。设 $b,D>0$，取 $\widetilde X(n)=DX(n)/b$、$\widetilde Y(n)=DY(n)$，并记 $a=cb>0$。得到
+\begin{equation*}
+ \begin{aligned}
+ \widetilde X(n+1)&=\widetilde Y(n),\\
+ \widetilde Y(n+1)&=a\widetilde X(n)+s\widetilde Y(n)-\widetilde Y(n)^2 .
+ \end{aligned}
+ \tag{4.7.2}\label{e:4.7.2}
+\end{equation*}
+这里两处指标及尺度按 \eqref{e:4.7.1} 订正。非零平衡点满足
+$\widetilde X^*=\widetilde Y^*=a+s-1$。要有正平衡点，必须 $a+s>1$。取 $x=\widetilde X-\widetilde X^*$、$y=\widetilde Y-\widetilde Y^*$，平移后的系统为
+\begin{equation*}
+ \begin{aligned}
+ x(n+1)&=y(n),\\
+ y(n+1)&=ax(n)+ry(n)-y(n)^2,\qquad r=2-2a-s .
+ \end{aligned}
+ \tag{4.7.3}\label{e:4.7.3}
+\end{equation*}
+其线性部分的特征多项式是 $\lambda^2-r\lambda-a$。按式 (4.3.9)，线性部分渐近稳定当且仅当 $a<1$、$1-r-a>0$、$1+r-a>0$。后两式相加已蕴含 $a<1$，且分别等价于 $a+s>1$、$3a+s<3$。在图~\ref{e:fig:4.27} 所示区域内，非线性系统的平衡点局部渐近稳定。边界上的线性判据须另作讨论。
+
+
+% ===== BEGIN figures/04-age-stability.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[x=4.25cm,y=2.7cm,>=Stealth]
+  \fill[blue!15] (0,1)--(2/3,1)--(1,0)--cycle;
+  \draw[->,gray] (-.08,0)--(1.16,0) node[right] {$a$};
+  \draw[->,gray] (0,-.11)--(0,1.35) node[above] {$s$};
+  \draw[dashed,blue!70!black] (0,1)--(1,0);
+  \draw[dashed,blue!70!black] (.57,1.29)--(1,0);
+  \draw[gray,dashed] (0,1)--(1.08,1);
+  \node[above right,font=\scriptsize] at (.55,1.23) {$s=3-3a$};
+  \node[below left,font=\scriptsize] at (.56,.43) {$s=1-a$};
+  \node[right,font=\scriptsize] at (1.03,1) {$s=1$};
+  \node[below,font=\scriptsize] at (1,0) {$1$};
+ \end{tikzpicture}
+ \caption{两个年龄组模型中正平衡点的线性稳定区域（$0\le s\le1$）。}
+ \label{e:fig:4.27}
+\end{figure}
+% ===== END figures/04-age-stability.tex =====
+
+
+下面用 Lyapunov 函数估计其吸引域。取
+\[
+ V(x,y)=a^2x^2+\frac{2ar}{1-a}xy+y^2 .
+\]
+在上述参数区域内，$|r|<1-a$，二次型的首个顺序主子式为 $a^2>0$，行列式为 $a^2-a^2r^2/(1-a)^2>0$。因此 $V$ 正定，正等值线都是椭圆。沿 \eqref{e:4.7.3} 计算得
+\[
+ \Delta V(x,y)=y^2 W(x,y),\qquad
+ W(x,y)=(y-r)^2-2ax+\frac{2ar(r-y)}{1-a}+a^2-1 .
+\]
+交叉项贡献的符号按直接展开订正。设 $G=\{(x,y):W(x,y)<0\}$，其边界是一条抛物线。在 $G$ 中，$\Delta V=0$ 当且仅当 $y=0$。轴上点 $(x,0)$ 被映为 $(0,ax)$，所以 $G$ 内零变差集的最大正向不变子集只有原点。
+
+仿照原书，令 $V_{\min}=\min_{\partial G}V$。由于原点在 $G$ 内、$V$ 正定且趋于无穷，$V_{\min}>0$。对任意 $0<v<V_{\min}$，椭圆次水平集 $\{V\le v\}$ 都包含在 $G$ 中：若其中一点落在 $G$ 外，从原点到它的线段就会先碰到 $\partial G$，与该线段上的 $V\le v$ 矛盾。沿整个椭圆，$\Delta V\le0$，故这个紧集正向不变。LaSalle 原理给出其中所有轨道都趋于原点。设 $J_m$ 为恰在第 $m$ 步满足 $V(x(m),y(m))<V_{\min}$ 的初值集合（允许在更早步已满足），则每个 $J_m$ 中的初值都属于吸引域。还原平移即可得到原正平衡点吸引域的估计。
+
+\subsection{寄主与拟寄生物系统}
+
+考虑两个物种，生活史均可包括卵、幼虫、蛹和成虫等阶段。记 $H(n)$ 为第 $n$ 代寄主的密度，$P(n)$ 为拟寄生物的密度，$f(H(n),P(n))$ 为逃过寄生的寄主比例，$\lambda$ 为寄主繁殖率，$c$ 为每个受寄生寄主平均产生的拟寄生物数量。拟寄生物的雌成虫在寄主上产卵，孵出的幼虫取食寄主并最终使其死亡。图~\ref{e:fig:4.28} 给出两个生活史的关系。
+
+
+% ===== BEGIN figures/04-host-cycle.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth, node distance=7mm and 7mm,
+  stage/.style={draw=gray!65,rounded corners=2pt,minimum width=1.55cm,minimum height=.62cm,font=\small}]
+  \node[stage,fill=blue!7] (egg) {卵};
+  \node[stage,fill=blue!7,right=of egg] (larva) {幼虫};
+  \node[stage,fill=blue!7,right=of larva] (pupa) {蛹};
+  \node[stage,fill=blue!7,right=of pupa] (adult) {成虫};
+  \node[left=of egg,font=\small] {寄主};
+  \node[stage,fill=teal!8,below=14mm of egg] (pegg) {卵};
+  \node[stage,fill=teal!8,right=of pegg] (plarva) {幼虫};
+  \node[stage,fill=teal!8,right=of plarva] (ppupa) {蛹};
+  \node[stage,fill=teal!8,right=of ppupa] (padult) {成虫};
+  \node[left=of pegg,font=\small] {拟寄生物};
+  \draw[->,blue!65!black] (egg)--(larva);
+  \draw[->,blue!65!black] (larva)--(pupa);
+  \draw[->,blue!65!black] (pupa)--(adult);
+  \draw[->,blue!65!black] (adult.north) to[bend right=18] (egg.north);
+  \draw[->,teal!70!black] (pegg)--(plarva);
+  \draw[->,teal!70!black] (plarva)--(ppupa);
+  \draw[->,teal!70!black] (ppupa)--(padult);
+  \draw[->,teal!70!black] (padult.south) to[bend left=18] (pegg.south);
+  \draw[->,dashed,gray!85] (plarva.north)--(larva.south) node[midway,right,font=\scriptsize] {取食寄主};
+ \end{tikzpicture}
+ \caption{寄主与拟寄生物的生活史示意图。}
+ \label{e:fig:4.28}
+\end{figure}
+% ===== END figures/04-host-cycle.tex =====
+
+
+下一代的寄主密度等于本代寄主密度乘以逃过寄生的比例，再乘以繁殖率。下一代的拟寄生物密度等于本代受寄生的寄主密度乘以 $c$。因而
+\begin{align*}
+ H(n+1)&=\lambda H(n)f(H(n),P(n)),\tag{4.7.4}\label{e:4.7.4}\\
+ P(n+1)&=cH(n)[1-f(H(n),P(n))].\tag{4.7.5}\label{e:4.7.5}
+\end{align*}
+
+\subsection{经济周期模型}
+
+Samuelson（1939）给出了较早的一种经济周期数学模型，Hicks（1950）随后作了修改。设 $I(n)$、$Y(n)$ 分别表示第 $n$ 期的投资与收入。Samuelson--Hicks 模型假定投资与前两期收入之差成比例：
+\begin{equation*}
+ I(n)=v[Y(n-1)-Y(n-2)] .
+ \tag{4.7.6}\label{e:4.7.6}
+\end{equation*}
+消费 $C(n)$ 与上一期的收入成比例：
+\begin{equation*}
+ C(n)=(1-s)Y(n-1),\qquad 0\le s\le1 .
+ \tag{4.7.7}\label{e:4.7.7}
+\end{equation*}
+其中 $s$ 是储蓄比例。消费式的指标按下式推导订正。用封闭经济的核算恒等式
+\begin{equation*}
+ Y(n)=C(n)+I(n)
+ \tag{4.7.8}\label{e:4.7.8}
+\end{equation*}
+可得二阶方程
+\begin{equation*}
+ Y(n)=(1+v-s)Y(n-1)-vY(n-2).
+ \tag{4.7.9}\label{e:4.7.9}
+\end{equation*}
+这个线性模型可以产生衰减或增长的振荡，但一般不能产生持续的有界周期运动；$v=1$ 等边界参数需要另行分析。
+
+Puu 提出一种三次非线性模型：
+\begin{align*}
+ I(n)&=v[Y(n-1)-Y(n-2)]-v[Y(n-1)-Y(n-2)]^3,
+       \tag{4.7.10}\label{e:4.7.10}\\
+ C(n)&=(1-s)Y(n-1)+\varepsilon sY(n-2),
+       \tag{4.7.11}\label{e:4.7.11}
+\end{align*}
+即比例为 $\varepsilon$（$0\le\varepsilon\le1$）的储蓄在滞后一期后用于消费。当 $\varepsilon=0$ 时，消费关系退化为 \eqref{e:4.7.7}。令
+\begin{equation*}
+ \widetilde Z(n)=Y(n)-Y(n-1).
+ \tag{4.7.12}\label{e:4.7.12}
+\end{equation*}
+由 \eqref{e:4.7.8}、\eqref{e:4.7.10} 与 \eqref{e:4.7.11} 得
+\[
+ \widetilde Z(n+1)
+ =(v-\varepsilon s)\widetilde Z(n)-v\widetilde Z(n)^3
+   -(1-\varepsilon)sY(n-1).
+\]
+这里 $\widetilde Z(n)$ 是收入增量；三次模型中它和 $I(n+1)/v$ 相差一项三次幂。
+
+记 $a=v-\varepsilon s$、$b=(1-\varepsilon)s$，其中 $b$ 表示不再用于消费的储蓄比例。在 $v>0$、$1+a>0$ 时，取 $\kappa=\sqrt{(1+a)/v}$，令 $Z(n)=\widetilde Z(n)/\kappa$、$U(n)=Y(n-1)/\kappa$。同时缩放收入及其增量后，
+\begin{equation*}
+ Z(n+1)=aZ(n)-(1+a)Z(n)^3-bU(n).
+ \tag{4.7.13}\label{e:4.7.13}
+\end{equation*}
+于是有平面系统
+\begin{equation*}
+ \begin{aligned}
+ U(n+1)&=U(n)+Z(n),\\
+ Z(n+1)&=aZ(n)-(1+a)Z(n)^3-bU(n).
+ \end{aligned}
+ \tag{4.7.14}\label{e:4.7.14}
+\end{equation*}
+若 $b>0$，原点是唯一平衡点。其线性化为
+\begin{equation*}
+ \binom{U(n+1)}{Z(n+1)}=\begin{pmatrix}1&1\\-b&a\end{pmatrix}\binom{U(n)}{Z(n)}.
+ \tag{4.7.15}\label{e:4.7.15}
+\end{equation*}
+特征值为
+\begin{equation*}
+ \lambda_{1,2}=\frac{a+1\pm\sqrt{(a-1)^2-4b}}2 .
+ \tag{4.7.16}\label{e:4.7.16}
+\end{equation*}
+单位圆判据给出 $2+2a+b>0$、$b>0$、$1-a-b>0$。若只考察 $a>0$、$0<b<1$，则线性稳定区域为
+$S=\{(b,a):0<b<1,\ 0<a<1-b\}$。在此区域，原点局部渐近稳定，见图~\ref{e:fig:4.29}。
+
+
+% ===== BEGIN figures/04-business-stability.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[x=4.15cm,y=2.45cm,>=Stealth]
+  \fill[blue!15] (0,0)--(0,1)--(1,0)--cycle;
+  \draw[->,gray] (-.06,0)--(1.16,0) node[right] {$b$};
+  \draw[->,gray] (0,-.09)--(0,1.21) node[above] {$a$};
+  \draw[dashed,blue!70!black] (0,1)--(1,0) node[below,black,font=\scriptsize] {$1$};
+  \draw[teal!70!black,domain=0:.25,samples=35,smooth,variable=\t]
+   plot ({\t},{1-2*sqrt(\t)});
+  \node[font=\scriptsize] at (.41,.31) {共轭复根};
+  \node[above right,font=\scriptsize] at (.135,.54) {$a=1-2\sqrt b$};
+  \node[left,font=\scriptsize] at (0,1) {$1$};
+ \end{tikzpicture}
+ \caption{经济周期模型的线性稳定区域。曲线左下方为相异实根。}
+ \label{e:fig:4.29}
+\end{figure}
+% ===== END figures/04-business-stability.tex =====
+
+
+判别式小于零的条件是 $1-2\sqrt b<a<1+2\sqrt b$。因此 $S$ 的一部分对应稳定焦点，另一部分对应实根情形。例如 $b=1/16$、$a=1/4$ 属于 $S$，而判别式为正。原印把整个 $S$ 都判为焦点。在非退化的边界 $a=1-b$、$0<b\le1$ 上，两根的模等于 $1$，单凭线性化无法判断系统的稳定性；越过该边界而使 $a+b>1$ 时，谱半径大于 $1$。原书引 Puu 的数值例子说明边界附近可出现周期轨道，包括 $(a,b)=(0,1)$ 附近的六周期轨道，以及 $(a,b)=(\sqrt2-1,2-\sqrt2)$ 附近的八周期轨道。
+
+\subsection{Nicholson--Bailey 模型}
+
+Nicholson 和 Bailey 对逃过寄生的比例 $f$ 作了进一步假设。首先，寄主与拟寄生物的相遇次数 $H_e$ 与两者密度的乘积成正比：
+\begin{equation*}
+ H_e=aH(n)P(n),\qquad a>0 .
+ \tag{4.7.17}\label{e:4.7.17}
+\end{equation*}
+其次，只需考虑每个寄主的第一次相遇，且相遇随机发生。若平均相遇次数为 $\mu$，则相遇 $j$ 次的 Poisson 概率为 $e^{-\mu}\mu^j/j!$。当 $H(n)>0$ 时，$\mu=H_e/H(n)$，所以
+\begin{equation*}
+ \mu=aP(n).
+ \tag{4.7.18}\label{e:4.7.18}
+\end{equation*}
+寄主逃过寄生相当于一次也未相遇，故 $f(H(n),P(n))=e^{-aP(n)}$。代入 \eqref{e:4.7.4} 和 \eqref{e:4.7.5} 得
+\begin{align*}
+ H(n+1)&=\lambda H(n)e^{-aP(n)},\tag{4.7.19}\label{e:4.7.19}\\
+ P(n+1)&=cH(n)[1-e^{-aP(n)}].\tag{4.7.20}\label{e:4.7.20}
+\end{align*}
+当 $\lambda>1$ 且 $c>0$ 时，正平衡点为
+\[
+ H^*=\frac{\lambda\log\lambda}{ac(\lambda-1)},\qquad
+ P^*=\frac{\log\lambda}{a}.
+\]
+其 Jacobian 的行列式为 $\lambda\log\lambda/(\lambda-1)>1$，故正平衡点不稳定。这也说明这个模型对于实际系统通常过于简单。
+
+为了计入寄主种群在没有拟寄生物时也会饱和的效应，改用环境容量 $K>0$、增长参数 $r>0$，得
+\begin{equation*}
+ \begin{aligned}
+ H(n+1)&=H(n)\exp\{r[1-H(n)/K]-aP(n)\},\\
+ P(n+1)&=cH(n)[1-\exp(-aP(n))].
+ \end{aligned}
+ \tag{4.7.21}\label{e:4.7.21}
+\end{equation*}
+非零寄主平衡点满足 $r(1-H^*/K)=aP^*$。对于正平衡点，记 $q=H^*/K$，则
+\begin{equation*}
+ P^*=\frac r a(1-q),\qquad H^*=\frac{P^*}{c[1-\exp(-aP^*)]}.
+ \tag{4.7.22}\label{e:4.7.22}
+\end{equation*}
+消去 $P^*$，得到
+\begin{equation*}
+ \frac{r(1-H^*/K)}{acH^*}=1-\exp[-r(1-H^*/K)] .
+ \tag{4.7.23}\label{e:4.7.23}
+\end{equation*}
+$(K,0)$ 是无拟寄生物的平衡点。在 $0<H<K$ 中，令 $D=r(1-H/K)>0$，则 \eqref{e:4.7.23} 等价于 $acH(1-e^{-D})/D=1$。左边随 $H$ 严格上升，从 $0$ 趋于 $acK$，因为 $(1-e^{-D})/D=\int_0^1e^{-tD}\,\mathrm dt$。因此当且仅当 $acK>1$ 时，存在唯一正平衡点。图~\ref{e:fig:4.30} 给出一例。
+
+
+% ===== BEGIN figures/04-host-equilibrium.tex =====
+\begin{figure}[!htbp]
+ \centering
+
+ \begin{tikzpicture}[x=6cm,y=2.3cm,>=Stealth]
+  \draw[->,gray] (0.2,0)--(1.1,0) node[right] {$H/K$};
+  \draw[->,gray] (.22,0)--(.22,1.61);
+  \draw[blue!70!black,thick] plot[smooth] coordinates {(0.2500,1.5000) (0.2600,1.4231) (0.2700,1.3519) (0.2800,1.2857) (0.2900,1.2241) (0.3000,1.1667) (0.3100,1.1129) (0.3200,1.0625) (0.3300,1.0152) (0.3400,0.9706) (0.3500,0.9286) (0.3600,0.8889) (0.3700,0.8514) (0.3800,0.8158) (0.3900,0.7821) (0.4000,0.7500) (0.4100,0.7195) (0.4200,0.6905) (0.4300,0.6628) (0.4400,0.6364) (0.4500,0.6111) (0.4600,0.5870) (0.4700,0.5638) (0.4800,0.5417) (0.4900,0.5204) (0.5000,0.5000) (0.5100,0.4804) (0.5200,0.4615) (0.5300,0.4434) (0.5400,0.4259) (0.5500,0.4091) (0.5600,0.3929) (0.5700,0.3772) (0.5800,0.3621) (0.5900,0.3475) (0.6000,0.3333) (0.6100,0.3197) (0.6200,0.3065) (0.6300,0.2937) (0.6400,0.2812) (0.6500,0.2692) (0.6600,0.2576) (0.6700,0.2463) (0.6800,0.2353) (0.6900,0.2246) (0.7000,0.2143) (0.7100,0.2042) (0.7200,0.1944) (0.7300,0.1849) (0.7400,0.1757) (0.7500,0.1667) (0.7600,0.1579) (0.7700,0.1494) (0.7800,0.1410) (0.7900,0.1329) (0.8000,0.1250) (0.8100,0.1173) (0.8200,0.1098) (0.8300,0.1024) (0.8400,0.0952) (0.8500,0.0882) (0.8600,0.0814) (0.8700,0.0747) (0.8800,0.0682) (0.8900,0.0618) (0.9000,0.0556) (0.9100,0.0495) (0.9200,0.0435) (0.9300,0.0376) (0.9400,0.0319) (0.9500,0.0263) (0.9600,0.0208) (0.9700,0.0155) (0.9800,0.0102) (0.9900,0.0051)};
+  \draw[teal!70!black,thick] plot[smooth] coordinates {(0.2500,0.7769) (0.2600,0.7724) (0.2700,0.7678) (0.2800,0.7631) (0.2900,0.7583) (0.3000,0.7534) (0.3100,0.7484) (0.3200,0.7433) (0.3300,0.7382) (0.3400,0.7329) (0.3500,0.7275) (0.3600,0.7220) (0.3700,0.7163) (0.3800,0.7106) (0.3900,0.7048) (0.4000,0.6988) (0.4100,0.6927) (0.4200,0.6865) (0.4300,0.6802) (0.4400,0.6737) (0.4500,0.6671) (0.4600,0.6604) (0.4700,0.6535) (0.4800,0.6465) (0.4900,0.6394) (0.5000,0.6321) (0.5100,0.6247) (0.5200,0.6171) (0.5300,0.6094) (0.5400,0.6015) (0.5500,0.5934) (0.5600,0.5852) (0.5700,0.5768) (0.5800,0.5683) (0.5900,0.5596) (0.6000,0.5507) (0.6100,0.5416) (0.6200,0.5323) (0.6300,0.5229) (0.6400,0.5132) (0.6500,0.5034) (0.6600,0.4934) (0.6700,0.4831) (0.6800,0.4727) (0.6900,0.4621) (0.7000,0.4512) (0.7100,0.4401) (0.7200,0.4288) (0.7300,0.4173) (0.7400,0.4055) (0.7500,0.3935) (0.7600,0.3812) (0.7700,0.3687) (0.7800,0.3560) (0.7900,0.3430) (0.8000,0.3297) (0.8100,0.3161) (0.8200,0.3023) (0.8300,0.2882) (0.8400,0.2739) (0.8500,0.2592) (0.8600,0.2442) (0.8700,0.2289) (0.8800,0.2134) (0.8900,0.1975) (0.9000,0.1813) (0.9100,0.1647) (0.9200,0.1479) (0.9300,0.1306) (0.9400,0.1131) (0.9500,0.0952) (0.9600,0.0769) (0.9700,0.0582) (0.9800,0.0392) (0.9900,0.0198)};
+  \node[blue!70!black,right,font=\scriptsize] at (.31,1.31) {$r(1-H/K)/(acH)$};
+  \node[teal!70!black,right,font=\scriptsize] at (.41,.77) {$1-e^{-r(1-H/K)}$};
+  \node[below,font=\scriptsize] at (1,0) {$1$};
+ \end{tikzpicture}
+ \caption{式 (4.7.23) 两端随寄主密度的变化（示例取 $r=2$、$acK=4$）。}\label{e:fig:4.30}
+\end{figure}
+% ===== END figures/04-host-equilibrium.tex =====
+
+
+设该平衡点为 $(H_2^*,P_2^*)$，取 $x(n)=H(n)-H_2^*$、$y(n)=P(n)-P_2^*$，得
+\begin{equation*}
+ \begin{aligned}
+ x(n+1)&=(x(n)+H_2^*)
+  \exp\{r[1-(x(n)+H_2^*)/K]-a(y(n)+P_2^*)\}-H_2^*,\\
+ y(n+1)&=c(x(n)+H_2^*)[1-e^{-a(y(n)+P_2^*)}]-P_2^*.
+ \end{aligned}
+ \tag{4.7.24}\label{e:4.7.24}
+\end{equation*}
+原点处的线性化为
+\begin{equation*}
+ \binom{x(n+1)}{y(n+1)}=A\binom{x(n)}{y(n)} .
+ \tag{4.7.25}\label{e:4.7.25}
+\end{equation*}
+记 $q=H_2^*/K$、$D=r(1-q)$、$\varphi=D/(1-e^{-D})$，则
+\begin{equation*}
+ A=\begin{pmatrix}
+  1-rq&-aH_2^*\\
+  c(1-e^{-D})&\varphi-D
+ \end{pmatrix}.
+ \tag{4.7.26}\label{e:4.7.26}
+\end{equation*}
+原印右上元素与对 \eqref{e:4.7.24} 求导所得不符，这里保留正确的 $-aH_2^*$。参数 $q$ 衡量正平衡态的寄主密度相对于环境容量的比例。用 $aH_2^*c(1-e^{-D})=aP_2^*=D$ 化简行列式，得特征方程
+\begin{equation*}
+ \lambda^2-(1-r+\varphi)\lambda+(1-rq)\varphi+r^2q(1-q)=0.
+ \tag{4.7.27}\label{e:4.7.27}
+\end{equation*}
+二次单位圆判据等价于
+\begin{align*}
+ (1-rq)\varphi+r^2q(1-q)&<1,\tag{4.7.28}\label{e:4.7.28}\\
+ 1+(1-rq)\varphi+r^2q(1-q)&>|1-r+\varphi|.\tag{4.7.29}\label{e:4.7.29}
+\end{align*}
+图~\ref{e:fig:4.31} 的阴影按这两个不等式计算。原点在阴影对应的参数范围内渐近稳定。随 $r$ 增加，稳定区域在图内趋于变窄。文中引用 Beddington 等对 $q=0.4$ 的数值模拟。当 $r$ 超过临界值后，平衡点失稳，出现一系列振荡，随后出现五周期轨道及周期为 $2^j\cdot5$ 的轨道。
+
+
+% ===== BEGIN figures/04-host-stability.tex =====
+\begin{figure}[!htbp]
+ \centering
+
+ \begin{tikzpicture}[x=1.18cm,y=3.05cm,>=Stealth]
+  \begin{scope}
+   \clip (0,0) rectangle (5,1);
+   \fill[blue!18] plot coordinates {(0.0030,0.3336) (0.0078,0.3349) (0.0209,0.3354) (0.0388,0.3372) (0.0525,0.3386) (0.0567,0.3389) (0.0746,0.3407) (0.0912,0.3423) (0.0926,0.3424) (0.1105,0.3442) (0.1284,0.3459) (0.1293,0.3460) (0.1463,0.3477) (0.1642,0.3494) (0.1673,0.3497) (0.1821,0.3511) (0.2000,0.3529) (0.2056,0.3535) (0.2179,0.3546) (0.2358,0.3563) (0.2442,0.3572) (0.2537,0.3581) (0.2717,0.3598) (0.2829,0.3609) (0.2896,0.3615) (0.3075,0.3632) (0.3220,0.3646) (0.3254,0.3649) (0.3433,0.3666) (0.3612,0.3683) (0.3613,0.3683) (0.3791,0.3700) (0.3970,0.3717) (0.4006,0.3720) (0.4149,0.3733) (0.4328,0.3750) (0.4402,0.3757) (0.4508,0.3767) (0.4687,0.3783) (0.4802,0.3794) (0.4866,0.3800) (0.5045,0.3817) (0.5205,0.3831) (0.5224,0.3833) (0.5403,0.3850) (0.5582,0.3866) (0.5609,0.3868) (0.5761,0.3882) (0.5940,0.3899) (0.6016,0.3906) (0.6120,0.3915) (0.6299,0.3931) (0.6427,0.3943) (0.6478,0.3947) (0.6657,0.3963) (0.6836,0.3979) (0.6842,0.3980) (0.7015,0.3995) (0.7194,0.4011) (0.7258,0.4017) (0.7373,0.4027) (0.7552,0.4043) (0.7679,0.4054) (0.7731,0.4058) (0.7911,0.4074) (0.8090,0.4090) (0.8104,0.4091) (0.8269,0.4105) (0.8448,0.4121) (0.8531,0.4128) (0.8627,0.4136) (0.8806,0.4152) (0.8963,0.4165) (0.8985,0.4167) (0.9164,0.4182) (0.9343,0.4198) (0.9399,0.4202) (0.9523,0.4213) (0.9702,0.4228) (0.9838,0.4239) (0.9881,0.4243) (1.0060,0.4258) (1.0239,0.4273) (1.0282,0.4277) (1.0418,0.4288) (1.0597,0.4303) (1.0731,0.4314) (1.0776,0.4317) (1.0955,0.4332) (1.1134,0.4347) (1.1183,0.4351) (1.1314,0.4361) (1.1493,0.4376) (1.1641,0.4388) (1.1672,0.4390) (1.1851,0.4405) (1.2030,0.4419) (1.2103,0.4425) (1.2209,0.4433) (1.2388,0.4448) (1.2567,0.4462) (1.2570,0.4462) (1.2746,0.4476) (1.2925,0.4490) (1.3042,0.4499) (1.3105,0.4504) (1.3284,0.4518) (1.3463,0.4532) (1.3520,0.4536) (1.3642,0.4546) (1.3821,0.4559) (1.4000,0.4573) (1.4003,0.4573) (1.4179,0.4587) (1.4358,0.4600) (1.4491,0.4610) (1.4537,0.4614) (1.4717,0.4627) (1.4896,0.4641) (1.4985,0.4648) (1.5075,0.4654) (1.5254,0.4668) (1.5433,0.4681) (1.5485,0.4685) (1.5612,0.4694) (1.5791,0.4707) (1.5970,0.4720) (1.5991,0.4722) (1.6149,0.4733) (1.6328,0.4746) (1.6504,0.4759) (1.6508,0.4759) (1.6687,0.4772) (1.6866,0.4785) (1.7023,0.4796) (1.7045,0.4798) (1.7224,0.4810) (1.7403,0.4823) (1.7548,0.4833) (1.7582,0.4835) (1.7761,0.4848) (1.7940,0.4860) (1.8080,0.4870) (1.8119,0.4873) (1.8299,0.4885) (1.8478,0.4898) (1.8619,0.4907) (1.8657,0.4910) (1.8836,0.4922) (1.9015,0.4934) (1.9166,0.4944) (1.9194,0.4946) (1.9373,0.4958) (1.9552,0.4970) (1.9720,0.4981) (1.9731,0.4982) (1.9911,0.4994) (2.0090,0.5006) (2.0269,0.5018) (2.0282,0.5019) (2.0448,0.5029) (2.0627,0.5041) (2.0806,0.5053) (2.0851,0.5056) (2.0985,0.5064) (2.1164,0.5076) (2.1343,0.5087) (2.1429,0.5093) (2.1522,0.5099) (2.1702,0.5110) (2.1881,0.5121) (2.2015,0.5130) (2.2060,0.5133) (2.2239,0.5144) (2.2418,0.5155) (2.2597,0.5166) (2.2609,0.5167) (2.2776,0.5177) (2.2955,0.5188) (2.3134,0.5199) (2.3213,0.5204) (2.3314,0.5210) (2.3493,0.5221) (2.3672,0.5232) (2.3825,0.5241) (2.3851,0.5243) (2.4030,0.5253) (2.4209,0.5264) (2.4388,0.5275) (2.4447,0.5278) (2.4567,0.5285) (2.4746,0.5296) (2.4925,0.5306) (2.5079,0.5315) (2.5105,0.5317) (2.5284,0.5327) (2.5463,0.5338) (2.5642,0.5348) (2.5720,0.5352) (2.5821,0.5358) (2.6000,0.5368) (2.6179,0.5379) (2.6358,0.5389) (2.6372,0.5390) (2.6537,0.5399) (2.6716,0.5409) (2.6896,0.5419) (2.7034,0.5427) (2.7075,0.5429) (2.7254,0.5439) (2.7433,0.5449) (2.7612,0.5459) (2.7707,0.5464) (2.7791,0.5468) (2.7970,0.5478) (2.8149,0.5488) (2.8328,0.5497) (2.8391,0.5501) (2.8508,0.5507) (2.8687,0.5517) (2.8866,0.5526) (2.9045,0.5536) (2.9087,0.5538) (2.9224,0.5545) (2.9403,0.5555) (2.9582,0.5564) (2.9761,0.5573) (2.9794,0.5575) (2.9940,0.5583) (3.0119,0.5592) (3.0299,0.5601) (3.0478,0.5610) (3.0514,0.5612) (3.0657,0.5619) (3.0836,0.5629) (3.1015,0.5638) (3.1194,0.5647) (3.1246,0.5649) (3.1373,0.5656) (3.1552,0.5665) (3.1731,0.5673) (3.1911,0.5682) (3.1991,0.5686) (3.2090,0.5691) (3.2269,0.5700) (3.2448,0.5709) (3.2627,0.5717) (3.2749,0.5723) (3.2806,0.5726) (3.2985,0.5735) (3.3164,0.5743) (3.3343,0.5752) (3.3522,0.5761) (3.3522,0.5761) (3.3702,0.5769) (3.3881,0.5778) (3.4060,0.5786) (3.4239,0.5794) (3.4308,0.5798) (3.4418,0.5803) (3.4597,0.5811) (3.4776,0.5819) (3.4955,0.5828) (3.5109,0.5835) (3.5134,0.5836) (3.5313,0.5844) (3.5493,0.5852) (3.5672,0.5860) (3.5851,0.5868) (3.5925,0.5872) (3.6030,0.5877) (3.6209,0.5885) (3.6388,0.5893) (3.6567,0.5901) (3.6746,0.5908) (3.6757,0.5909) (3.6925,0.5916) (3.7105,0.5924) (3.7284,0.5932) (3.7463,0.5940) (3.7604,0.5946) (3.7642,0.5948) (3.7821,0.5955) (3.8000,0.5963) (3.8179,0.5971) (3.8358,0.5978) (3.8468,0.5983) (3.8537,0.5986) (3.8716,0.5994) (3.8896,0.6001) (3.9075,0.6009) (3.9254,0.6016) (3.9350,0.6020) (3.9433,0.6024) (3.9612,0.6031) (3.9791,0.6039) (3.9970,0.6046) (4.0149,0.6053) (4.0248,0.6057) (4.0328,0.6061) (4.0507,0.6068) (4.0687,0.6075) (4.0866,0.6082) (4.1045,0.6090) (4.1165,0.6094) (4.1224,0.6097) (4.1403,0.6104) (4.1582,0.6111) (4.1761,0.6118) (4.1940,0.6125) (4.2101,0.6132) (4.2119,0.6132) (4.2299,0.6139) (4.2478,0.6146) (4.2657,0.6153) (4.2836,0.6160) (4.3015,0.6167) (4.3057,0.6169) (4.3194,0.6174) (4.3373,0.6181) (4.3552,0.6188) (4.3731,0.6194) (4.3910,0.6201) (4.4032,0.6206) (4.4090,0.6208) (4.4269,0.6215) (4.4448,0.6221) (4.4627,0.6228) (4.4806,0.6235) (4.4985,0.6241) (4.5028,0.6243) (4.5164,0.6248) (4.5343,0.6254) (4.5522,0.6261) (4.5702,0.6267) (4.5881,0.6274) (4.6045,0.6280) (4.6060,0.6280) (4.6239,0.6287) (4.6418,0.6293) (4.6597,0.6300) (4.6776,0.6306) (4.6955,0.6312) (4.7085,0.6317) (4.7134,0.6319) (4.7313,0.6325) (4.7493,0.6331) (4.7672,0.6338) (4.7851,0.6344) (4.8030,0.6350) (4.8147,0.6354) (4.8209,0.6356) (4.8388,0.6362) (4.8567,0.6369) (4.8746,0.6375) (4.8925,0.6381) (4.9104,0.6387) (4.9234,0.6391) (4.9284,0.6393) (4.9463,0.6399) (4.9642,0.6405) (4.9821,0.6411) (5.0000,0.6417) (5.0000,0.6530) (4.9821,0.6536) (4.9710,0.6540) (4.9642,0.6542) (4.9463,0.6548) (4.9284,0.6554) (4.9104,0.6561) (4.8925,0.6567) (4.8746,0.6573) (4.8647,0.6577) (4.8567,0.6580) (4.8388,0.6586) (4.8209,0.6593) (4.8030,0.6599) (4.7851,0.6606) (4.7672,0.6613) (4.7647,0.6614) (4.7493,0.6620) (4.7313,0.6627) (4.7134,0.6634) (4.6955,0.6641) (4.6776,0.6648) (4.6703,0.6651) (4.6597,0.6655) (4.6418,0.6663) (4.6239,0.6670) (4.6060,0.6677) (4.5881,0.6685) (4.5809,0.6688) (4.5702,0.6693) (4.5522,0.6700) (4.5343,0.6708) (4.5164,0.6716) (4.4985,0.6724) (4.4962,0.6725) (4.4806,0.6732) (4.4627,0.6740) (4.4448,0.6749) (4.4269,0.6757) (4.4157,0.6762) (4.4090,0.6765) (4.3910,0.6774) (4.3731,0.6783) (4.3552,0.6791) (4.3391,0.6799) (4.3373,0.6800) (4.3194,0.6809) (4.3015,0.6818) (4.2836,0.6827) (4.2661,0.6836) (4.2657,0.6837) (4.2478,0.6846) (4.2299,0.6855) (4.2119,0.6865) (4.1963,0.6874) (4.1940,0.6875) (4.1761,0.6885) (4.1582,0.6895) (4.1403,0.6905) (4.1296,0.6911) (4.1224,0.6915) (4.1045,0.6925) (4.0866,0.6935) (4.0687,0.6946) (4.0656,0.6948) (4.0507,0.6957) (4.0328,0.6967) (4.0149,0.6978) (4.0043,0.6985) (3.9970,0.6989) (3.9791,0.7001) (3.9612,0.7012) (3.9454,0.7022) (3.9433,0.7023) (3.9254,0.7035) (3.9075,0.7047) (3.8896,0.7059) (3.8888,0.7059) (3.8716,0.7071) (3.8537,0.7083) (3.8358,0.7095) (3.8343,0.7096) (3.8179,0.7108) (3.8000,0.7120) (3.7821,0.7133) (3.7818,0.7133) (3.7642,0.7146) (3.7463,0.7159) (3.7311,0.7170) (3.7284,0.7172) (3.7105,0.7186) (3.6925,0.7199) (3.6822,0.7207) (3.6746,0.7213) (3.6567,0.7227) (3.6388,0.7241) (3.6349,0.7245) (3.6209,0.7256) (3.6030,0.7270) (3.5892,0.7282) (3.5851,0.7285) (3.5672,0.7300) (3.5493,0.7315) (3.5449,0.7319) (3.5313,0.7330) (3.5134,0.7346) (3.5020,0.7356) (3.4955,0.7362) (3.4776,0.7378) (3.4605,0.7393) (3.4597,0.7394) (3.4418,0.7410) (3.4239,0.7427) (3.4202,0.7430) (3.4060,0.7443) (3.3881,0.7460) (3.3810,0.7467) (3.3702,0.7478) (3.3522,0.7495) (3.3430,0.7504) (3.3343,0.7513) (3.3164,0.7531) (3.3060,0.7541) (3.2985,0.7549) (3.2806,0.7568) (3.2701,0.7578) (3.2627,0.7586) (3.2448,0.7605) (3.2351,0.7616) (3.2269,0.7624) (3.2090,0.7644) (3.2011,0.7653) (3.1911,0.7664) (3.1731,0.7684) (3.1679,0.7690) (3.1552,0.7704) (3.1373,0.7725) (3.1356,0.7727) (3.1194,0.7746) (3.1041,0.7764) (3.1015,0.7767) (3.0836,0.7789) (3.0734,0.7801) (3.0657,0.7811) (3.0478,0.7833) (3.0434,0.7838) (3.0299,0.7855) (3.0141,0.7875) (3.0119,0.7878) (2.9940,0.7901) (2.9855,0.7912) (2.9761,0.7925) (2.9582,0.7949) (2.9576,0.7949) (2.9403,0.7973) (2.9303,0.7987) (2.9224,0.7997) (2.9045,0.8022) (2.9036,0.8024) (2.8866,0.8048) (2.8774,0.8061) (2.8687,0.8073) (2.8519,0.8098) (2.8508,0.8100) (2.8328,0.8126) (2.8269,0.8135) (2.8149,0.8153) (2.8024,0.8172) (2.7970,0.8180) (2.7791,0.8208) (2.7784,0.8209) (2.7612,0.8236) (2.7549,0.8246) (2.7433,0.8265) (2.7319,0.8283) (2.7254,0.8294) (2.7093,0.8320) (2.7075,0.8323) (2.6896,0.8353) (2.6871,0.8358) (2.6716,0.8384) (2.6654,0.8395) (2.6537,0.8415) (2.6441,0.8432) (2.6358,0.8446) (2.6232,0.8469) (2.6179,0.8478) (2.6027,0.8506) (2.6000,0.8511) (2.5826,0.8543) (2.5821,0.8544) (2.5642,0.8578) (2.5628,0.8580) (2.5463,0.8612) (2.5434,0.8617) (2.5284,0.8646) (2.5243,0.8654) (2.5105,0.8682) (2.5056,0.8691) (2.4925,0.8718) (2.4871,0.8729) (2.4746,0.8754) (2.4690,0.8766) (2.4567,0.8791) (2.4512,0.8803) (2.4388,0.8829) (2.4337,0.8840) (2.4209,0.8867) (2.4165,0.8877) (2.4030,0.8906) (2.3995,0.8914) (2.3851,0.8946) (2.3828,0.8951) (2.3672,0.8987) (2.3664,0.8988) (2.3503,0.9025) (2.3493,0.9028) (2.3344,0.9062) (2.3314,0.9070) (2.3187,0.9100) (2.3134,0.9112) (2.3033,0.9137) (2.2955,0.9156) (2.2881,0.9174) (2.2776,0.9200) (2.2731,0.9211) (2.2597,0.9245) (2.2584,0.9248) (2.2439,0.9285) (2.2418,0.9290) (2.2296,0.9322) (2.2239,0.9337) (2.2155,0.9359) (2.2060,0.9385) (2.2016,0.9396) (2.1881,0.9433) (2.1879,0.9433) (2.1743,0.9471) (2.1702,0.9482) (2.1610,0.9508) (2.1522,0.9532) (2.1479,0.9545) (2.1349,0.9582) (2.1343,0.9584) (2.1221,0.9619) (2.1164,0.9636) (2.1095,0.9656) (2.0985,0.9689) (2.0970,0.9693) (2.0847,0.9730) (2.0806,0.9743) (2.0726,0.9767) (2.0627,0.9798) (2.0606,0.9804) (2.0488,0.9842) (2.0448,0.9854) (2.0371,0.9879) (2.0269,0.9912) (2.0256,0.9916) (2.0142,0.9953) (2.0090,0.9970) (1.9955,0.9990) (0.0000,1.0000) (0.0000,0.3336)} -- cycle;
+   \draw[blue!70!black] plot coordinates {(0.0030,0.3336) (0.0078,0.3349) (0.0209,0.3354) (0.0388,0.3372) (0.0525,0.3386) (0.0567,0.3389) (0.0746,0.3407) (0.0912,0.3423) (0.0926,0.3424) (0.1105,0.3442) (0.1284,0.3459) (0.1293,0.3460) (0.1463,0.3477) (0.1642,0.3494) (0.1673,0.3497) (0.1821,0.3511) (0.2000,0.3529) (0.2056,0.3535) (0.2179,0.3546) (0.2358,0.3563) (0.2442,0.3572) (0.2537,0.3581) (0.2717,0.3598) (0.2829,0.3609) (0.2896,0.3615) (0.3075,0.3632) (0.3220,0.3646) (0.3254,0.3649) (0.3433,0.3666) (0.3612,0.3683) (0.3613,0.3683) (0.3791,0.3700) (0.3970,0.3717) (0.4006,0.3720) (0.4149,0.3733) (0.4328,0.3750) (0.4402,0.3757) (0.4508,0.3767) (0.4687,0.3783) (0.4802,0.3794) (0.4866,0.3800) (0.5045,0.3817) (0.5205,0.3831) (0.5224,0.3833) (0.5403,0.3850) (0.5582,0.3866) (0.5609,0.3868) (0.5761,0.3882) (0.5940,0.3899) (0.6016,0.3906) (0.6120,0.3915) (0.6299,0.3931) (0.6427,0.3943) (0.6478,0.3947) (0.6657,0.3963) (0.6836,0.3979) (0.6842,0.3980) (0.7015,0.3995) (0.7194,0.4011) (0.7258,0.4017) (0.7373,0.4027) (0.7552,0.4043) (0.7679,0.4054) (0.7731,0.4058) (0.7911,0.4074) (0.8090,0.4090) (0.8104,0.4091) (0.8269,0.4105) (0.8448,0.4121) (0.8531,0.4128) (0.8627,0.4136) (0.8806,0.4152) (0.8963,0.4165) (0.8985,0.4167) (0.9164,0.4182) (0.9343,0.4198) (0.9399,0.4202) (0.9523,0.4213) (0.9702,0.4228) (0.9838,0.4239) (0.9881,0.4243) (1.0060,0.4258) (1.0239,0.4273) (1.0282,0.4277) (1.0418,0.4288) (1.0597,0.4303) (1.0731,0.4314) (1.0776,0.4317) (1.0955,0.4332) (1.1134,0.4347) (1.1183,0.4351) (1.1314,0.4361) (1.1493,0.4376) (1.1641,0.4388) (1.1672,0.4390) (1.1851,0.4405) (1.2030,0.4419) (1.2103,0.4425) (1.2209,0.4433) (1.2388,0.4448) (1.2567,0.4462) (1.2570,0.4462) (1.2746,0.4476) (1.2925,0.4490) (1.3042,0.4499) (1.3105,0.4504) (1.3284,0.4518) (1.3463,0.4532) (1.3520,0.4536) (1.3642,0.4546) (1.3821,0.4559) (1.4000,0.4573) (1.4003,0.4573) (1.4179,0.4587) (1.4358,0.4600) (1.4491,0.4610) (1.4537,0.4614) (1.4717,0.4627) (1.4896,0.4641) (1.4985,0.4648) (1.5075,0.4654) (1.5254,0.4668) (1.5433,0.4681) (1.5485,0.4685) (1.5612,0.4694) (1.5791,0.4707) (1.5970,0.4720) (1.5991,0.4722) (1.6149,0.4733) (1.6328,0.4746) (1.6504,0.4759) (1.6508,0.4759) (1.6687,0.4772) (1.6866,0.4785) (1.7023,0.4796) (1.7045,0.4798) (1.7224,0.4810) (1.7403,0.4823) (1.7548,0.4833) (1.7582,0.4835) (1.7761,0.4848) (1.7940,0.4860) (1.8080,0.4870) (1.8119,0.4873) (1.8299,0.4885) (1.8478,0.4898) (1.8619,0.4907) (1.8657,0.4910) (1.8836,0.4922) (1.9015,0.4934) (1.9166,0.4944) (1.9194,0.4946) (1.9373,0.4958) (1.9552,0.4970) (1.9720,0.4981) (1.9731,0.4982) (1.9911,0.4994) (2.0090,0.5006) (2.0269,0.5018) (2.0282,0.5019) (2.0448,0.5029) (2.0627,0.5041) (2.0806,0.5053) (2.0851,0.5056) (2.0985,0.5064) (2.1164,0.5076) (2.1343,0.5087) (2.1429,0.5093) (2.1522,0.5099) (2.1702,0.5110) (2.1881,0.5121) (2.2015,0.5130) (2.2060,0.5133) (2.2239,0.5144) (2.2418,0.5155) (2.2597,0.5166) (2.2609,0.5167) (2.2776,0.5177) (2.2955,0.5188) (2.3134,0.5199) (2.3213,0.5204) (2.3314,0.5210) (2.3493,0.5221) (2.3672,0.5232) (2.3825,0.5241) (2.3851,0.5243) (2.4030,0.5253) (2.4209,0.5264) (2.4388,0.5275) (2.4447,0.5278) (2.4567,0.5285) (2.4746,0.5296) (2.4925,0.5306) (2.5079,0.5315) (2.5105,0.5317) (2.5284,0.5327) (2.5463,0.5338) (2.5642,0.5348) (2.5720,0.5352) (2.5821,0.5358) (2.6000,0.5368) (2.6179,0.5379) (2.6358,0.5389) (2.6372,0.5390) (2.6537,0.5399) (2.6716,0.5409) (2.6896,0.5419) (2.7034,0.5427) (2.7075,0.5429) (2.7254,0.5439) (2.7433,0.5449) (2.7612,0.5459) (2.7707,0.5464) (2.7791,0.5468) (2.7970,0.5478) (2.8149,0.5488) (2.8328,0.5497) (2.8391,0.5501) (2.8508,0.5507) (2.8687,0.5517) (2.8866,0.5526) (2.9045,0.5536) (2.9087,0.5538) (2.9224,0.5545) (2.9403,0.5555) (2.9582,0.5564) (2.9761,0.5573) (2.9794,0.5575) (2.9940,0.5583) (3.0119,0.5592) (3.0299,0.5601) (3.0478,0.5610) (3.0514,0.5612) (3.0657,0.5619) (3.0836,0.5629) (3.1015,0.5638) (3.1194,0.5647) (3.1246,0.5649) (3.1373,0.5656) (3.1552,0.5665) (3.1731,0.5673) (3.1911,0.5682) (3.1991,0.5686) (3.2090,0.5691) (3.2269,0.5700) (3.2448,0.5709) (3.2627,0.5717) (3.2749,0.5723) (3.2806,0.5726) (3.2985,0.5735) (3.3164,0.5743) (3.3343,0.5752) (3.3522,0.5761) (3.3522,0.5761) (3.3702,0.5769) (3.3881,0.5778) (3.4060,0.5786) (3.4239,0.5794) (3.4308,0.5798) (3.4418,0.5803) (3.4597,0.5811) (3.4776,0.5819) (3.4955,0.5828) (3.5109,0.5835) (3.5134,0.5836) (3.5313,0.5844) (3.5493,0.5852) (3.5672,0.5860) (3.5851,0.5868) (3.5925,0.5872) (3.6030,0.5877) (3.6209,0.5885) (3.6388,0.5893) (3.6567,0.5901) (3.6746,0.5908) (3.6757,0.5909) (3.6925,0.5916) (3.7105,0.5924) (3.7284,0.5932) (3.7463,0.5940) (3.7604,0.5946) (3.7642,0.5948) (3.7821,0.5955) (3.8000,0.5963) (3.8179,0.5971) (3.8358,0.5978) (3.8468,0.5983) (3.8537,0.5986) (3.8716,0.5994) (3.8896,0.6001) (3.9075,0.6009) (3.9254,0.6016) (3.9350,0.6020) (3.9433,0.6024) (3.9612,0.6031) (3.9791,0.6039) (3.9970,0.6046) (4.0149,0.6053) (4.0248,0.6057) (4.0328,0.6061) (4.0507,0.6068) (4.0687,0.6075) (4.0866,0.6082) (4.1045,0.6090) (4.1165,0.6094) (4.1224,0.6097) (4.1403,0.6104) (4.1582,0.6111) (4.1761,0.6118) (4.1940,0.6125) (4.2101,0.6132) (4.2119,0.6132) (4.2299,0.6139) (4.2478,0.6146) (4.2657,0.6153) (4.2836,0.6160) (4.3015,0.6167) (4.3057,0.6169) (4.3194,0.6174) (4.3373,0.6181) (4.3552,0.6188) (4.3731,0.6194) (4.3910,0.6201) (4.4032,0.6206) (4.4090,0.6208) (4.4269,0.6215) (4.4448,0.6221) (4.4627,0.6228) (4.4806,0.6235) (4.4985,0.6241) (4.5028,0.6243) (4.5164,0.6248) (4.5343,0.6254) (4.5522,0.6261) (4.5702,0.6267) (4.5881,0.6274) (4.6045,0.6280) (4.6060,0.6280) (4.6239,0.6287) (4.6418,0.6293) (4.6597,0.6300) (4.6776,0.6306) (4.6955,0.6312) (4.7085,0.6317) (4.7134,0.6319) (4.7313,0.6325) (4.7493,0.6331) (4.7672,0.6338) (4.7851,0.6344) (4.8030,0.6350) (4.8147,0.6354) (4.8209,0.6356) (4.8388,0.6362) (4.8567,0.6369) (4.8746,0.6375) (4.8925,0.6381) (4.9104,0.6387) (4.9234,0.6391) (4.9284,0.6393) (4.9463,0.6399) (4.9642,0.6405) (4.9821,0.6411) (5.0000,0.6417)}; \draw[blue!70!black] plot coordinates {(5.0000,0.6530) (4.9821,0.6536) (4.9710,0.6540) (4.9642,0.6542) (4.9463,0.6548) (4.9284,0.6554) (4.9104,0.6561) (4.8925,0.6567) (4.8746,0.6573) (4.8647,0.6577) (4.8567,0.6580) (4.8388,0.6586) (4.8209,0.6593) (4.8030,0.6599) (4.7851,0.6606) (4.7672,0.6613) (4.7647,0.6614) (4.7493,0.6620) (4.7313,0.6627) (4.7134,0.6634) (4.6955,0.6641) (4.6776,0.6648) (4.6703,0.6651) (4.6597,0.6655) (4.6418,0.6663) (4.6239,0.6670) (4.6060,0.6677) (4.5881,0.6685) (4.5809,0.6688) (4.5702,0.6693) (4.5522,0.6700) (4.5343,0.6708) (4.5164,0.6716) (4.4985,0.6724) (4.4962,0.6725) (4.4806,0.6732) (4.4627,0.6740) (4.4448,0.6749) (4.4269,0.6757) (4.4157,0.6762) (4.4090,0.6765) (4.3910,0.6774) (4.3731,0.6783) (4.3552,0.6791) (4.3391,0.6799) (4.3373,0.6800) (4.3194,0.6809) (4.3015,0.6818) (4.2836,0.6827) (4.2661,0.6836) (4.2657,0.6837) (4.2478,0.6846) (4.2299,0.6855) (4.2119,0.6865) (4.1963,0.6874) (4.1940,0.6875) (4.1761,0.6885) (4.1582,0.6895) (4.1403,0.6905) (4.1296,0.6911) (4.1224,0.6915) (4.1045,0.6925) (4.0866,0.6935) (4.0687,0.6946) (4.0656,0.6948) (4.0507,0.6957) (4.0328,0.6967) (4.0149,0.6978) (4.0043,0.6985) (3.9970,0.6989) (3.9791,0.7001) (3.9612,0.7012) (3.9454,0.7022) (3.9433,0.7023) (3.9254,0.7035) (3.9075,0.7047) (3.8896,0.7059) (3.8888,0.7059) (3.8716,0.7071) (3.8537,0.7083) (3.8358,0.7095) (3.8343,0.7096) (3.8179,0.7108) (3.8000,0.7120) (3.7821,0.7133) (3.7818,0.7133) (3.7642,0.7146) (3.7463,0.7159) (3.7311,0.7170) (3.7284,0.7172) (3.7105,0.7186) (3.6925,0.7199) (3.6822,0.7207) (3.6746,0.7213) (3.6567,0.7227) (3.6388,0.7241) (3.6349,0.7245) (3.6209,0.7256) (3.6030,0.7270) (3.5892,0.7282) (3.5851,0.7285) (3.5672,0.7300) (3.5493,0.7315) (3.5449,0.7319) (3.5313,0.7330) (3.5134,0.7346) (3.5020,0.7356) (3.4955,0.7362) (3.4776,0.7378) (3.4605,0.7393) (3.4597,0.7394) (3.4418,0.7410) (3.4239,0.7427) (3.4202,0.7430) (3.4060,0.7443) (3.3881,0.7460) (3.3810,0.7467) (3.3702,0.7478) (3.3522,0.7495) (3.3430,0.7504) (3.3343,0.7513) (3.3164,0.7531) (3.3060,0.7541) (3.2985,0.7549) (3.2806,0.7568) (3.2701,0.7578) (3.2627,0.7586) (3.2448,0.7605) (3.2351,0.7616) (3.2269,0.7624) (3.2090,0.7644) (3.2011,0.7653) (3.1911,0.7664) (3.1731,0.7684) (3.1679,0.7690) (3.1552,0.7704) (3.1373,0.7725) (3.1356,0.7727) (3.1194,0.7746) (3.1041,0.7764) (3.1015,0.7767) (3.0836,0.7789) (3.0734,0.7801) (3.0657,0.7811) (3.0478,0.7833) (3.0434,0.7838) (3.0299,0.7855) (3.0141,0.7875) (3.0119,0.7878) (2.9940,0.7901) (2.9855,0.7912) (2.9761,0.7925) (2.9582,0.7949) (2.9576,0.7949) (2.9403,0.7973) (2.9303,0.7987) (2.9224,0.7997) (2.9045,0.8022) (2.9036,0.8024) (2.8866,0.8048) (2.8774,0.8061) (2.8687,0.8073) (2.8519,0.8098) (2.8508,0.8100) (2.8328,0.8126) (2.8269,0.8135) (2.8149,0.8153) (2.8024,0.8172) (2.7970,0.8180) (2.7791,0.8208) (2.7784,0.8209) (2.7612,0.8236) (2.7549,0.8246) (2.7433,0.8265) (2.7319,0.8283) (2.7254,0.8294) (2.7093,0.8320) (2.7075,0.8323) (2.6896,0.8353) (2.6871,0.8358) (2.6716,0.8384) (2.6654,0.8395) (2.6537,0.8415) (2.6441,0.8432) (2.6358,0.8446) (2.6232,0.8469) (2.6179,0.8478) (2.6027,0.8506) (2.6000,0.8511) (2.5826,0.8543) (2.5821,0.8544) (2.5642,0.8578) (2.5628,0.8580) (2.5463,0.8612) (2.5434,0.8617) (2.5284,0.8646) (2.5243,0.8654) (2.5105,0.8682) (2.5056,0.8691) (2.4925,0.8718) (2.4871,0.8729) (2.4746,0.8754) (2.4690,0.8766) (2.4567,0.8791) (2.4512,0.8803) (2.4388,0.8829) (2.4337,0.8840) (2.4209,0.8867) (2.4165,0.8877) (2.4030,0.8906) (2.3995,0.8914) (2.3851,0.8946) (2.3828,0.8951) (2.3672,0.8987) (2.3664,0.8988) (2.3503,0.9025) (2.3493,0.9028) (2.3344,0.9062) (2.3314,0.9070) (2.3187,0.9100) (2.3134,0.9112) (2.3033,0.9137) (2.2955,0.9156) (2.2881,0.9174) (2.2776,0.9200) (2.2731,0.9211) (2.2597,0.9245) (2.2584,0.9248) (2.2439,0.9285) (2.2418,0.9290) (2.2296,0.9322) (2.2239,0.9337) (2.2155,0.9359) (2.2060,0.9385) (2.2016,0.9396) (2.1881,0.9433) (2.1879,0.9433) (2.1743,0.9471) (2.1702,0.9482) (2.1610,0.9508) (2.1522,0.9532) (2.1479,0.9545) (2.1349,0.9582) (2.1343,0.9584) (2.1221,0.9619) (2.1164,0.9636) (2.1095,0.9656) (2.0985,0.9689) (2.0970,0.9693) (2.0847,0.9730) (2.0806,0.9743) (2.0726,0.9767) (2.0627,0.9798) (2.0606,0.9804) (2.0488,0.9842) (2.0448,0.9854) (2.0371,0.9879) (2.0269,0.9912) (2.0256,0.9916) (2.0142,0.9953) (2.0090,0.9970) (1.9955,0.9990)};
+  \end{scope}
+  \draw[->,gray] (0,0)--(5.44,0) node[right] {$r$};
+  \draw[->,gray] (0,0)--(0,1.19) node[above] {$q$};
+  \foreach \x in {1,2,3,4,5} \draw (\x,0)--(\x,-.022) node[below,font=\scriptsize] {\x};
+  \foreach \y in {.2,.4,.6,.8,1} \draw (0,\y)--(-.06,\y) node[left,font=\scriptsize] {\y};
+ \end{tikzpicture}
+ \caption{由式 (4.7.28) 和 (4.7.29) 确定的正平衡点线性稳定区域。}\label{e:fig:4.31}
+\end{figure}
+% ===== END figures/04-host-stability.tex =====
+
+% ===== END chapters/04-applications.tex =====
+
+% ===== BEGIN chapters/04-flour-beetles.tex =====
+% 原书第 238–243 页，上传 PDF 第 255–260 页。
+\subsection{拟谷盗模型}
+
+R.\,F. Costantino、J.\,M. Cushing、B. Dennis、R.\,A. Desharnais 与 S.\,M. Henson 曾对拟谷盗开展理论研究和实验室研究。幼虫期和蛹期各持续约两周，此后进入成虫期。图~\ref{e:fig:4.32} 示意不同发育阶段之间的同类相食。成虫取食卵和蛹，幼虫取食卵。幼虫和成虫都不取食成熟成虫，幼虫也不取食其他幼虫。成虫取食幼虫以及幼虫取食蛹都较少见，建模时略去。
+
+
+% ===== BEGIN figures/04-beetle-interactions.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,stage/.style={draw=gray!60,rounded corners=2pt,minimum width=1.15cm,minimum height=.52cm}]
+  \node[stage,fill=blue!7] (egg) at (-2.2,0) {卵};
+  \node[stage,fill=blue!7] (larva) at (0,-1.04) {幼虫};
+  \node[stage,fill=blue!7] (pupa) at (2.2,0) {蛹};
+  \node[stage,fill=blue!7] (adult) at (0,1.04) {成虫};
+  \draw[->,gray!72] (egg.south east)--(larva.west);
+  \draw[->,gray!72] (larva.east)--(pupa.south west);
+  \draw[->,gray!72] (pupa.north west)--(adult.east);
+  \draw[->,gray!72] (adult.west)--(egg.north east);
+  \draw[->,dashed,blue!70!black] (adult.north west) to[bend right=29] node[above left,font=\scriptsize] {$c_{EA}$} (egg.north);
+  \draw[->,dashed,blue!70!black] (adult.north east) to[bend left=29] node[above right,font=\scriptsize] {$c_{PA}$} (pupa.north);
+  \draw[->,dashed,blue!70!black] (larva.south west) to[bend left=23] node[below left,font=\scriptsize] {$c_{EL}$} (egg.south);
+ \end{tikzpicture}
+ \caption{发育阶段及同类相食关系。虚线从取食者指向被取食的阶段。}
+ \label{e:fig:4.32}
+\end{figure}
+% ===== END figures/04-beetle-interactions.tex =====
+
+
+设 $L(n),P(n),A(n)$ 是第 $n$ 期的幼虫、蛹和成虫数量。幼虫--蛹--成虫（LPA）模型为
+\begin{equation*}
+ \begin{aligned}
+ L(n+1)&=bA(n)e^{-c_{EA}A(n)-c_{EL}L(n)},\\
+ P(n+1)&=(1-\mu_L)L(n),\\
+ A(n+1)&=P(n)e^{-c_{PA}A(n)}+(1-\mu_A)A(n).
+ \end{aligned}
+ \tag{4.7.30}\label{e:4.7.30}
+\end{equation*}
+初值 $L(0),P(0),A(0)\ge0$。$\mu_L$ 和 $\mu_A$ 分别表示幼虫和成虫因其他原因死亡的概率。
+
+$e^{-c_{EA}A(n)}$ 和 $e^{-c_{EL}L(n)}$ 分别表示卵在成虫和幼虫存在时未被取食的概率，$e^{-c_{PA}A(n)}$ 是蛹在成虫存在时的存活概率。$c_{EA},c_{EL},c_{PA}$ 均非负，称为同类相食系数。假定蛹的主要死亡原因是被成虫取食。
+
+以下取 $b>0$、$0\le\mu_L<1$ 和 $0<\mu_A\le1$，并假定至少有一个同类相食系数为正。除零平衡点外，正平衡点由下列方程求出：
+\begin{equation*}
+ \begin{aligned}
+ L e^{c_{EL}L}&=bA e^{-c_{EA}A},\\
+ P&=(1-\mu_L)L,\\
+ P&=\mu_A A e^{c_{PA}A}.
+ \end{aligned}
+ \tag{4.7.31}\label{e:4.7.31}
+\end{equation*}
+末式中因子 $A$ 按 \eqref{e:4.7.30} 补回。消去 $P$，并用 $(1-\mu_L)L=\mu_A A e^{c_{PA}A}$ 化简，得
+\begin{equation*}
+ e^{c_{EL}L}=N e^{-(c_{EA}+c_{PA})A},\qquad
+ N=\frac{b(1-\mu_L)}{\mu_A}.
+ \tag{4.7.32}\label{e:4.7.32}
+\end{equation*}
+$N$ 称为内禀净繁殖数。取对数后有 $c_{EL}L+(c_{EA}+c_{PA})A=\log N$。把 $L=\mu_A A e^{c_{PA}A}/(1-\mu_L)$ 代入，左端是 $A\ge0$ 上从零开始严格增加到无穷的函数。因此 $N\le1$ 时没有正平衡点，$N>1$ 时恰有一个正平衡点。这也可通过在 $(A,L)$ 平面求两条曲线的交点得到。
+
+在一般状态 $(L,P,A)$，Jacobian 为
+\begin{equation*}
+ J=\begin{pmatrix}
+ -c_{EL}bAe^{-c_{EA}A-c_{EL}L}&0&
+       be^{-c_{EA}A-c_{EL}L}(1-c_{EA}A)\\
+ 1-\mu_L&0&0\\
+ 0&e^{-c_{PA}A}&1-\mu_A-c_{PA}P e^{-c_{PA}A}
+ \end{pmatrix}.
+ \tag{4.7.33}\label{e:4.7.33}
+\end{equation*}
+在原点，
+\[
+ J_1=\begin{pmatrix}0&0&b\\1-\mu_L&0&0\\0&1&1-\mu_A\end{pmatrix},
+\]
+相应特征方程为
+\begin{equation*}
+ \lambda^3-(1-\mu_A)\lambda^2-b(1-\mu_L)=0 .
+ \tag{4.7.34}\label{e:4.7.34}
+\end{equation*}
+写成 $\lambda^3+p_1\lambda^2+p_2\lambda+p_3=0$，则 $p_1=-(1-\mu_A)$、$p_2=0$、$p_3=-b(1-\mu_L)$。三次单位圆判据式 (5.1.17) 要求 $|p_3+p_1|<1+p_2$ 及 $|p_2-p_3p_1|<1-p_3^2$。第一式化为
+\begin{equation*}
+ b(1-\mu_L)<\mu_A,\qquad\text{即 } N<1 .
+ \tag{4.7.35}\label{e:4.7.35}
+\end{equation*}
+若令 $B=b(1-\mu_L)$，第二式化为 $B^2+(1-\mu_A)B<1$。当 $B<\mu_A$ 时，左端小于 $\mu_A^2+(1-\mu_A)\mu_A=\mu_A\le1$，故第二式随之成立。
+
+$N<1$ 时原点局部渐近稳定，且吸引非负锥中的所有初值。事实上，因指数因子不超过 $1$，系统在非负锥内逐分量受 $J_1$ 支配，可用 $J_1^n$ 控制其衰减。$N>1$ 时特征多项式在 $1$ 处为负，在正无穷处为正，故有大于 $1$ 的实根，原点不稳定。当 $N$ 穿过 $1$ 时，正平衡点从原点分出。
+
+在正平衡点，记 $d_A=1-\mu_A-\mu_A c_{PA}A^*$，用 \eqref{e:4.7.31} 简化得
+\[
+ J_2=\begin{pmatrix}
+ -c_{EL}L^*&0&L^*/A^*-c_{EA}L^*\\
+ 1-\mu_L&0&0\\
+ 0&e^{-c_{PA}A^*}&d_A
+ \end{pmatrix}.
+\]
+因此特征多项式为
+\[
+ (\lambda+c_{EL}L^*)\lambda(\lambda-d_A)
+ - (L^*/A^*-c_{EA}L^*)(1-\mu_L)e^{-c_{PA}A^*}.
+\]
+矩阵第三行第二个元素及特征多项式的一次项按求导与展开结果订正。原书讨论了两个可以进一步分析的情形。
+
+\textbf{情形一。} 若 $c_{EL}=0$，原书引文 [83] 给出全局吸引的充分条件。对 $c_{PA}>0$，条件写作
+\[
+ 1<N<e\,\min\left\{1,\frac{c_{EA}}{c_{PA}}\frac{1-\mu_A}{\mu_A}\right\}.
+\]
+
+\textbf{情形二。} 文献 [27] 所报告的长期实验中，有一组将成虫死亡率设为 $96\%$。Cushing [25] 进一步分析了 $\mu_A=1$ 的极端情形。这时 $N=b(1-\mu_L)$，且
+\begin{equation*}
+ \begin{aligned}
+ L(n+1)&=\frac{N}{1-\mu_L}A(n)e^{-c_{EL}L(n)-c_{EA}A(n)},\\
+ P(n+1)&=(1-\mu_L)L(n),\\
+ A(n+1)&=P(n)e^{-c_{PA}A(n)}.
+ \end{aligned}
+ \tag{4.7.36}\label{e:4.7.36}
+\end{equation*}
+
+\paragraph{定理 4.40（分岔点附近）}
+$N>1$ 时 \eqref{e:4.7.36} 的零平衡点不稳定，并且有唯一正平衡点。原书进一步给出 $N=1+\delta$（$\delta>0$ 充分小）时正平衡点不稳定的结论。使用上面重算的 Jacobian 可补出该结论所需的一类条件。具体而言，若 $c_{EL}/(1-\mu_L)+c_{PA}>2c_{EA}$，则当 $\delta$ 充分小时正平衡点不稳定；若不等号反向，则正平衡点局部渐近稳定。
+
+\textbf{译注。} 令 $t=A^*$、$S=c_{EL}/(1-\mu_L)+c_{PA}$。在 $\mu_A=1$ 时有 $L^*/t\to(1-\mu_L)^{-1}$。特征多项式为
+$\lambda^3-1+t(S\lambda^2+c_{EA})+O(t^2)$，其中 $t\downarrow0$。从非实三次单位根分出的特征值的模在 $t=0$ 处导数是 $(S/2-c_{EA})/3$。由 $1$ 分出的实根导数是 $-(S+c_{EA})/3<0$。因此两种严格不等式给出上述相反的稳定性结论，等号情形需要更高阶分析。
+
+下面讨论同步轨道。若 $(L(n),P(n),A(n))$ 有至少一个零分量且并非全零，则称它在时刻 $n$ 同步。由 \eqref{e:4.7.36}，零分量在三种发育阶段之间循环。因此只要某一步同步，以后各步都同步。例如
+\[
+ (L_0,P_0,0)\ \longmapsto\ (0,(1-\mu_L)L_0,P_0)
+ \ \longmapsto\
+ \bigl(bP_0e^{-c_{EA}P_0},0,(1-\mu_L)L_0e^{-c_{PA}P_0}\bigr),
+\]
+见图~\ref{e:fig:4.33}。若恰有两个零分量，则称完全同步，即某一时刻只有一个发育阶段。在非零轨道上，完全同步当且仅当初值位于某条正坐标半轴上。
+
+
+% ===== BEGIN figures/04-beetle-synchrony.tex =====
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[>=Stealth,
+  panel/.style={draw=gray!60,fill=blue!6,rounded corners=2pt,align=center,inner sep=6pt,font=\small}]
+  \node[panel] (lp) at (0,0) {$LP$ 平面\\$(L_0,P_0,0)$};
+  \node[panel] (pa) at (5.8,0) {$PA$ 平面\\$(0,(1-\mu_L)L_0,P_0)$};
+  \node[panel] (la) at (2.9,-1.7) {$LA$ 平面\\$\bigl(bP_0e^{-c_{EA}P_0},0,(1-\mu_L)L_0e^{-c_{PA}P_0}\bigr)$};
+  \draw[->,blue!70!black] (lp)--node[above] {$F$} (pa);
+  \draw[->,blue!70!black] (pa.south)--node[right] {$F$} (la.north east);
+  \draw[->,blue!70!black] (la.north west)--node[left] {$F$} (lp.south);
+ \end{tikzpicture}
+ \caption{同步轨道在三个坐标平面之间的迭代。}
+ \label{e:fig:4.33}
+\end{figure}
+% ===== END figures/04-beetle-synchrony.tex =====
+
+
+记 \eqref{e:4.7.36} 的映射为 $F$：
+\begin{equation*}
+ \begin{pmatrix}L(n+1)\\P(n+1)\\A(n+1)\end{pmatrix}
+ =F\begin{pmatrix}L(n)\\P(n)\\A(n)\end{pmatrix}.
+ \tag{4.7.37}\label{e:4.7.37}
+\end{equation*}
+$F^3$ 把每个坐标平面的非负象限映回自身。在这些象限内，非零不动点对应 $F$ 的三周期轨道。为写出 $F^3(x,y,z)$，令 $m=1-\mu_L$、$b=N/m$，并记第一步和第二步为
+\[
+ \begin{aligned}
+ L_1&=bz\,e^{-c_{EA}z-c_{EL}x},& P_1&=mx,& A_1&=y e^{-c_{PA}z},\\
+ L_2&=b A_1 e^{-c_{EA}A_1-c_{EL}L_1},& P_2&=m L_1,& A_2&=P_1 e^{-c_{PA}A_1}.
+ \end{aligned}
+\]
+于是三步后的分量可以紧凑地写为
+\begin{align*}
+ x'&=b A_2 e^{-c_{EA}A_2-c_{EL}L_2},\tag{4.7.38}\label{e:4.7.38}\\
+ y'&=m L_2,\tag{4.7.39}\label{e:4.7.39}\\
+ z'&=m L_1 e^{-c_{PA}A_2}.
+\end{align*}
+原书展开式按三次复合重写，以保留各指数项的依赖关系。
+
+在 $y=0$ 的坐标平面，把 $F^3$ 的一次迭代记为一个时间步，得到
+\begin{align*}
+ x(n+1)&=N x(n)e^{-c x(n)},\tag{4.7.40}\label{e:4.7.40}\\
+ z(n+1)&=N e^{-\alpha x(n)}z(n)e^{-\beta z(n)},\tag{4.7.41}\label{e:4.7.41}
+\end{align*}
+其中 $c=c_{EA}m$、$\alpha=c_{EL}+c_{PA}m$、$\beta=c_{EA}$。当 $c>0$ 且 $0<N<1$，第一式给出 $x(n)\le N^n x(0)$，第二式也给出指数趋零。当 $N>1$ 时，第一式是 Ricker 映射，其唯一正不动点为 $x^*=(\log N)/c$。因而完全同步的三周期轨道是
+\begin{equation*}
+ \begin{pmatrix}\log N/[c_{EA}(1-\mu_L)]\\0\\0\end{pmatrix}
+ \ \longmapsto\
+ \begin{pmatrix}0\\(\log N)/c_{EA}\\0\end{pmatrix}
+ \ \longmapsto\
+ \begin{pmatrix}0\\0\\(\log N)/c_{EA}\end{pmatrix}
+ \ \longmapsto\
+ \begin{pmatrix}\log N/[c_{EA}(1-\mu_L)]\\0\\0\end{pmatrix}.
+ \tag{4.7.42}\label{e:4.7.42}
+\end{equation*}
+当 $1<N<e^2$ 时，Ricker 映射的正平衡点吸引所有正初值。因此这条三周期轨道吸引所有完全同步的非零轨道。对同一坐标平面内 $z(0)>0$ 的轨道，还要考察横向乘子 $N e^{-\alpha x^*}=N^{\,1-\alpha/c}$。若 $\alpha>c$ 且 $x(0)>0$，则该乘子小于 $1$，由 \eqref{e:4.7.41} 可知 $z(n)\to0$。若 $\alpha<c$，则横向乘子大于 $1$，原书所说的整个坐标平面内的吸引性不成立。
+
+随着 $N$ 增加并越过 $e^2$，Ricker 映射开始倍周期分岔。沿完全同步轨道，Ricker 映射的 $2^j$ 周期对应 LPA 模型的 $3\cdot 2^j$ 周期。原书引文 [25] 讨论了这一倍周期序列及更大参数下的完全同步混沌。同步但非完全同步的轨道也见该文。
+
+\paragraph{问题一}
+研究 $\mu_A\ne1$ 时的 LPA 模型，可从 $\mu_A=0.96$ 的情形入手。
+
+\paragraph{问题二}
+在 $\mu_A=1$ 时，研究非同步轨道的行为。
+
+\FloatBarrier
+% ===== END chapters/04-flour-beetles.tex =====

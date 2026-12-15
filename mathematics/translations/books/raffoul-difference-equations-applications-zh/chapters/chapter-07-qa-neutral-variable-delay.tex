@@ -1,0 +1,218 @@
+% Independent source audit of Raffoul 2025 Lemma 7.4, Theorems 7.2.9--11.
+% Original PDF physical pp495--501. This is a sufficient-condition repair,
+% not a transcription of a theorem the author already proved.
+\section*{第七章补充严格质检：任意变时滞中性方程的合法核界}
+\addcontentsline{toc}{section}{第七章补充严格质检：任意变时滞中性方程的合法核界}
+\noindent\emph{本段专门审查原书引理7.4的变时滞漏洞，
+给出新的\textbf{充分条件}以弥补遗漏的项；
+不是将译校者修补后的结论冒称原著原印定理。}
+
+考虑原式~\eqref{eq:raffoul-7-2-39}，
+即
+\[
+x(t+1)=a(t)x(t)+b(t)x(t-g(t))
++c(t)\{x(t+1-g(t))-x(t-g(t))\},
+\]
+其中$g(t)\in\{1,\ldots,K\}$，
+$t\ge t_0$，初始历史指定在
+$Z_0=\{t_0-K,\ldots,t_0\}$。
+取$v(t)\ne0$，并设
+\[
+P(s,t):=\prod_{j=s}^{t-1}v(j),\quad
+\phi(t)=c(t)-v(t)c(t-1).
+\]
+关键在于
+\[
+\begin{aligned}
+y(t)&=x(t)-c(t-1)x(t-g(t)),\\
+J(t)&=c(t)\bigl[x(t+1-g(t))-x(t+1-g(t+1))\bigr].
+\end{aligned}
+\]
+\emph{不能}将
+$\Delta[x(t-g(t))]$和
+$\Delta x(t-g(t))$当作相同对象。
+原著引理7.4漏掉$J(t)$；
+直接逐项代入得严谨恒等式
+\[
+\boxed{\begin{aligned}
+y(t+1)={}&v(t)y(t)+[a(t)-v(t)]x(t)\\
+&+[b(t)-\phi(t)]x(t-g(t))+J(t).
+\end{aligned}}
+\]
+从$t_0$迭代到$t-1$，可恢复已在正文
+~\eqref{eq:raffoul-7-2-40-corrected}
+给出的真正变时滞参数变分公式。
+
+\begin{theorem}{补充：控制变时滞跳变的充分核界}{raffoul-qa-neutral-jump-theorem}
+令$g(t)\in\{1,\ldots,K\}$，
+并假设存在有限$M\ge1$使
+$|P(t_0,t)|\le M$（$t\ge t_0$）。
+令
+\[
+\chi(t)=
+\begin{cases}
+1,&g(t+1)\ne g(t),\\
+0,&g(t+1)=g(t).
+\end{cases}
+\]
+若有某个$\alpha\in(0,1)$，
+使对全部$t\ge t_0$
+\[
+\boxed{\begin{aligned}
+&|c(t-1)|+
+\sum_{r=t_0}^{t-1}
+\Bigl(|a(r)-v(r)|+
+|b(r)-\phi(r)|\\
+&\hspace{27mm}
++2|c(r)|\chi(r)\Bigr)
+|P(r+1,t)|
+\le\alpha,
+\end{aligned}}
+\tag{7.2.41*}\label{eq:raffoul-7-2-41-variable-delay}
+\]
+则全部解等有界，零解稳定。
+若进一步$P(t_0,t)\to0$，
+则在\emph{有界正整数延迟}的上述条件下
+零解渐近稳定。
+\end{theorem}
+\begin{proof}
+在有界历史的序列空间中，固定
+$\psi(t)$（$t\in Z_0$）并定义映射，
+在$t\ge t_0$采用更正公式
+~\eqref{eq:raffoul-7-2-40-corrected}。
+设候选序列$\eta$和$\zeta$在初始历史上相同。
+对新增项，利用$g(r),g(r+1)\ge1$，
+其两个自变量时刻均不大于$r$，
+所以
+\[
+|J_\eta(r)-J_\zeta(r)|
+\le2|c(r)|\chi(r)\|\eta-\zeta\|_\infty.
+\]
+其中$\chi(r)=0$时两值严格相同，
+无需无端计算跳变误差。
+结合边界项及式(7.2.41*)，
+\[
+\boxed{\|\mathcal T\eta-\mathcal T\zeta\|_\infty
+\le\alpha\|\eta-\zeta\|_\infty.}
+\]
+设$H=\|\psi\|_\infty$。原初始边界量
+$|x(t_0)-c(t_0-1)x(t_0-g(t_0))|$
+至多$(1+|c(t_0-1)|)H$，故
+\[
+\|\mathcal T\eta\|_\infty
+\le(1+|c(t_0-1)|)MH+\alpha\|\eta\|_\infty.
+\]
+取
+$B=\max\{H,(1+|c(t_0-1)|)MH/(1-\alpha)\}$，
+映射保持历史固定的闭球
+$\{\|\eta\|_\infty\le B\}$，
+且为压缩，因而存在唯一有界解；
+$B$只依赖$t_0,H$，证明等有界与零解稳定。
+
+若进一步$P(t_0,t)\to0$，
+令映射作用在上述闭球内另满足
+$\eta(t)\to0$的闭子空间。
+由于$g(t)\le K$，
+$t-g(t)$、$t+1-g(t)$及
+$t+1-g(t+1)$均趋于无穷，
+故边界项与$J$项里的状态值趋零；
+式(7.2.41*)还保证$c$有统一界。
+余下两个卷积和及$J$的卷积，
+先分固定有限前段与趋零尾段：
+前段利用$P(r+1,t)\to0$，
+尾段利用原统一核和$\alpha$控制，
+可证映射仍保持趋零子空间。
+由Banach不动点定理，
+小历史的真实解趋于0，故零解渐近稳定。
+\end{proof}
+
+\noindent\emph{反例与边界：}
+当$g(t+1)=g(t)$时，$\chi(t)=0$、
+$J(t)=0$，上式回到原著的常时滞核条件。
+若时滞跳变，则原式
+~\eqref{eq:raffoul-7-2-41}
+未含$2|c|\chi$项，不能凭旧核界
+无条件声称定理7.2.9—7.2.11已适用于此情形。
+具体一步反例已写于正文，并纳入回归测试。
+
+\noindent\emph{补充严格性提醒：}
+此处只给充分条件，不把它说成必要条件；
+对无界时滞，若无额外历史拓扑、
+$t-g(t)\to\infty$及核条件，
+上述闭空间与收敛论证不能直接挪用。
+
+
+\subsection*{非线性中性模型(7.2.47)的独立充分条件}
+\noindent 原书物理第504—505页仅建议利用局部Lipschitz
+估计推广前述固定点方法，没有给出完整的变时滞核界。
+本轮对原式~\eqref{eq:raffoul-7-2-47} 给出
+\emph{额外假设明确}的可证明推广，而不是擅称原书已有定理。
+
+设$g(t)\in\{1,\ldots,K\}$，
+$q(t,0,0)=0$，且\emph{对全部实数状态}
+均有独立于$t$的全局Lipschitz常数$L,E\ge0$：
+\[
+|q(t,x,z)-q(t,\widetilde x,\widetilde z)|
+\le L|x-\widetilde x|+E|z-\widetilde z|.
+\]
+注：这比原书仅在$|x|,|z|\le K$的
+\emph{局部}Lipschitz条件更强，
+保证以下\emph{全部有界历史}的定理不陷入
+未知自映射半径的循环论证。
+
+原式没有单独$b(t)x(t-g(t))$，
+因而在上述变时滞新参数变分公式中取$b\equiv0$。
+定义$\phi(t)=c(t)-v(t)c(t-1)$、
+$\chi(t)=\mathbf1_{\{g(t+1)\ne g(t)\}}$，
+若辅助乘积统一有界并趋零，
+且存在$\alpha<1$使
+\[
+\boxed{\begin{aligned}
+|c(t-1)|+\sum_{r=t_0}^{t-1}
+\Bigl(&|a(r)-v(r)|+|\phi(r)|+L+E\\
+&+2|c(r)|\chi(r)\Bigr)|P(r+1,t)|
+\le\alpha
+\end{aligned}}
+\tag{7.2.47*}\label{eq:raffoul-7-2-47-qa-condition}
+\]
+对全部$t\ge t_0$成立，
+则所有有界历史对应的解等有界，
+且零解渐近稳定。
+证明同前：新增非线性残差的差分恰受
+$L|\eta(r)-\zeta(r)|
++E|\eta(r-g(r))-\zeta(r-g(r))|$
+控制，故对固定历史的完整映射
+仍有$\|\mathcal T\eta-\mathcal T\zeta\|_\infty
+\le\alpha\|\eta-\zeta\|_\infty$。
+对趋零子空间的自映射，
+用有界延迟与$P(t_0,t)\to0$
+控制初值项及所有核尾项，
+由Banach定理得所述结论。
+
+\emph{具体非线性变时滞例子：}
+取$g(t)=1+(t\bmod2)$、
+$a(t)=v(t)=1/4$、
+$c(t)=1/20$，以及
+\[
+q(t,x,z)=\frac1{100}\tanh x+
+\frac1{200}\tanh z .
+\]
+这满足全局$L=1/100$、$E=1/200$。
+此时$|\phi(t)|=3/80$、
+$|P(r+1,t)|=4^{-(t-1-r)}$。
+即使保守地把每个跳变$\chi$都估为1，
+核界仍严格满足
+\[
+\boxed{
+|c(t-1)|+
+\sum_{r=t_0}^{t-1}
+(|\phi|+L+E+2|c|)|P(r+1,t)|
+\le\frac1{20}+
+\frac{3/80+1/100+1/200+1/10}{1-1/4}
+=\frac{19}{75}<1.}
+\]
+因此这一实际随时间交替延迟的\emph{非线性}
+中性差分系统，也满足补充定理的等有界和
+零解渐近稳定条件。
+该例只用于证明修订充分条件非空，
+不能拿来替代原著任意变延迟假设。
