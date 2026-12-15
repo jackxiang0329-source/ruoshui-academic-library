@@ -4,15 +4,16 @@
 
 ## 常用入口
 
-- [全部书籍](books/) · 36 个书籍目录，36 个 LaTeX 主入口（含阶段性重构稿），0 册仅以 Markdown 原稿为入口
+- [全部书籍](books/) · 36 个本地 LaTeX 主入口（含阶段性重构稿），另有解析几何迁移说明目录；跨学科资料见下方链接
 - [千题册 PDF（仓库现存版）](books/linear-algebra-1000/exercises.pdf) · [提示与要点 PDF（仓库现存版）](books/linear-algebra-1000/hints.pdf)
 - [题号索引](books/linear-algebra-1000/docs/exercises.csv) · [题族表](books/linear-algebra-1000/docs/families.csv) · [千题册审读记录](books/linear-algebra-1000/docs/review.md)
 - [历史录入与审校台账](tools/history.md)（原 README 原样保存；旧路径、断点及编译命令仅供追溯）
 
 ## 跨学科书目
 
-以下八套解析几何资料的整目录 Git tree SHA 已逐项核对一致，统一由解析几何学科维护；本目录不再保留重复源码。独立存在的 `analytic-geometry-notes` 版本尚未合并。
+以下九套解析几何资料统一由解析几何学科维护：原八套已核对整目录 Git tree SHA，另《大学解析几何综合讲义》的两个 TeX 源文件已逐项核对 blob SHA 完全一致。线性代数目录仅保留该讲义的迁移说明，不再保留重复 TeX 源码。
 
+- [大学解析几何综合讲义](../analytic-geometry/books/analytic-geometry-notes/main.tex) · [迁移记录](books/analytic-geometry-notes/MIGRATION.md)
 - [gao-hongzhu-space-analytic-geometry-3e](../analytic-geometry/books/gao-hongzhu-space-analytic-geometry-3e/main.tex)
 - [gao-hongzhu-space-analytic-geometry-solutions-3e](../analytic-geometry/books/gao-hongzhu-space-analytic-geometry-solutions-3e/main.tex)
 - [li-yangcheng-space-analytic-geometry-2007](../analytic-geometry/books/li-yangcheng-space-analytic-geometry-2007/main.tex)
