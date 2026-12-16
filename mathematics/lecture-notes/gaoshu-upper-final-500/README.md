@@ -685,3 +685,5 @@ XZ065—070及XZ092完成数学复核，36/500数学通过，464待审，最终�
 2026-12-16 第一轮续审 XZ021—040：累计176题数学通过、324题待审，单选76/100，最终冻结0/500；51项局部计算实测通过。三题难度待整改及新增机制候选待第二轮比对。[最近已验收候选PDF ZIP（283页）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49808015203/artifacts/17004733241) · [构建记录](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49808015203)。详见 [终审记录](audit/final-review-round1.md)。
 
 2026-12-16 第一轮续审 XZ041—060：累计196题数学通过、304题待审，单选96/100，最终冻结0/500；59项局部计算实测通过。三题难度待整改及新增机制候选待第二轮比对。[最近已验收候选PDF ZIP（283页）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49808532028/artifacts/17005991596) · [构建记录](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49808532028)。详见 [终审记录](audit/final-review-round1.md)。
+
+2026-12-16 第一轮续审 XZ061—064、PD001—016：填空及单选各100/100数学通过，判断16/100；累计216题数学通过、284题待审、最终冻结0/500；21项局部符号实测通过。新增难度待整改与不动点机制候选见 [终审记录](audit/final-review-round1.md)。
