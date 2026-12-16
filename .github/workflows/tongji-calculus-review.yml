@@ -108,6 +108,7 @@ jobs:
           version = progress['version']
           old_version = progress['published_version']
           old_pages = progress['pages']
+          target = progress['target_pages']
           expanded = len(progress['expanded_section_ids'])
           previous_count = progress['review']['prior_symbolic_checks_passed']
           new_count = progress['review']['symbolic_checks_passed']
@@ -125,12 +126,13 @@ jobs:
               'pdf_text_extraction': 'passed',
           })
           progress['review']['prior_checks_rerun'] = True
+          progress['target_reached'] = pages >= target
           write('progress.json', json.dumps(progress, ensure_ascii=False, indent=2) + '\n')
           readme = read('README.md')
           for old, new in [
               (f'V{version} 源码（正式 PDF V{old_version}）', f'V{version}'),
               (f'编译成品 PDF（V{old_version}，{old_pages}页）', f'编译成品 PDF（V{version}，{pages}页）'),
-              (f'正式 PDF 仍为 V{old_version} 的{old_pages}页，目标约300页。', f'当前正式 PDF V{version} 共{pages}页，目标约300页。'),
+              (f'正式 PDF 仍为 V{old_version} 的{old_pages}页，目标约{target}页。', f'当前正式 PDF V{version} 共{pages}页，目标约{target}页。'),
               (f'## V{version} 待整书编译', f'## V{version} 整书编译'),
               (f'既有{previous_count}项本轮未重新执行。全书构建与正式 PDF 发布尚待验收，校样不计入整书页数。', f'既有{previous_count}项及新增{new_count}项在本次整书构建中全部重新执行通过。整书实际编译：{pages}页。[构建记录]({run_url})。未逐页视觉终审，校样不计入整书页数。'),
           ]:

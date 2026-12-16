@@ -1,0 +1,96 @@
+% V14: quantitative synthesis, independent problems and solutions.
+\section*{综合训练增补：定量证明与模型核验}
+\phantomsection\addcontentsline{toc}{section}{综合训练增补：定量证明与模型核验}
+\markright{综合训练增补}
+本组题目以完整的条件核验、推导与结果复查为主线。每个专题含一则证明、一题综合解析及一题独立训练（附解答）。
+\subsection*{一、连续性的统一尺度}
+\begin{theorybox}{一致连续的拼接准则}
+设 $f$ 在 $[a,b]$ 与 $[b,c]$ 上分别一致连续。给定 $\varepsilon>0$，在两段上分别以 $\varepsilon/2$ 选取 $\delta_1,\delta_2>0$，取 $\delta=\min(\delta_1,\delta_2)$。若 $|x-y|<\delta$ 且两点同段，结论直接成立；若 $x\le b\le y$，则 $|x-b|,|y-b|<\delta$，由三角不等式知 $|f(x)-f(y)|<\varepsilon$。同理可拼接有限多段，但无限多段不能简单取所有 $\delta_i$ 的最小值。
+\end{theorybox}
+\begin{workedexample} 证明 $f(x)=\sqrt{1+x^2}$ 在实轴上一致连续，且 $g(x)=x^2$ 在实轴上不一致连续。\par
+对 $f$，有 $|f'(x)|=|x|/\sqrt{1+x^2}\le1$，由中值定理知 $|f(x)-f(y)|\le |x-y|$，取 $\delta=\varepsilon$ 即可。对 $g$，取 $x_n=n$、$y_n=n+1/n$，两点距离趋零，函数值之差却为 $2+1/n^2$，不趋零。故不存在与位置无关的统一 $\delta$。\par
+这里不能仅凭 $g'$ 无界断言不一致连续；无界导数不是不一致连续的充分条件。
+\end{workedexample}
+\textbf{独立训练。} 证明 $h(x)=\sqrt{x}$ 在 $[0,\infty)$ 上一致连续，尽管它在零点附近的导数无界。\par
+\textbf{解。} 对 $x\ge y\ge0$，$(\sqrt x-\sqrt y)^2\le x-y$，故 $|h(x)-h(y)|\le\sqrt{|x-y|}$，取 $\delta=\varepsilon^2$ 即可。
+\subsection*{二、积分近似的误差核}
+\begin{theorybox}{梯形公式的严格误差}
+设 $f\in C^2[a,b]$，令 $w(t)=(t-a)(b-t)$。两次分部积分得到
+\[\frac12\int_a^b w(t)f''(t)\,dt=\frac{b-a}{2}[f(a)+f(b)]-\int_a^b f(t)\,dt.\]
+其中 $w(a)=w(b)=0$、$w''=-2$。若 $|f''|\le M$，则误差绝对值不超过 $M(b-a)^3/12$；若 $f''\ge0$，梯形近似给出上界。将区间等分为 $n$ 段并求和，复合梯形误差不超过 $M(b-a)^3/(12n^2)$。
+\end{theorybox}
+\begin{workedexample} 用复合梯形公式近似 $\int_0^1 e^x\,dx$，保证误差小于 $10^{-3}$。\par
+由于 $f''(x)=e^x\le e<3$，误差小于 $1/(4n^2)$；取 $n=16$ 时 $1/1024<10^{-3}$。计算式为
+\[T_{16}=\frac1{16}\left(\frac{1+e}{2}+\sum_{k=1}^{15}e^{k/16}\right).\]
+因 $f''>0$，有 $0<T_{16}-(e-1)<10^{-3}$。误差控制不依赖先求原函数，这使同一方法能够推广到没有初等原函数的情形。
+\end{workedexample}
+\textbf{独立训练。} 对 $f(x)=x^2$，求 $[0,1]$ 上复合梯形误差的精确值。\par
+\textbf{解。} 每段长度为 $1/n$，$f''=2$ 恒定，每段误差为 $1/(6n^3)$，合计 $T_n-1/3=1/(6n^2)$。该例说明二阶误差估计的阶数通常不能提高。
+\subsection*{三、含参积分与微分的交换}
+\begin{theorybox}{闭矩形上的参数求导}
+设 $f(t,a)$ 与 $\partial f/\partial a$ 在闭矩形 $[0,1]\times[A,B]$ 连续。对内点 $a$，中值定理给出差商与 $f_a(t,a)$ 的差不超过 $\sup_{t,|s-a|\le|h|}|f_a(t,s)-f_a(t,a)|$。由闭矩形上一致连续性，此上界趋零；积分后仍趋零。因此 $I(a)=\int_0^1 f(t,a)dt$ 可导且 $I'(a)=\int_0^1 f_a(t,a)dt$。反常积分不能直接套用此结论。
+\end{theorybox}
+\begin{workedexample} 设 $I(a)=\int_0^1\ln(1+at)dt$（$a>-1$），求 $I(a)$ 及 $I'(0)$。\par
+当 $a\ne0$，换元 $u=1+at$ 得
+\[I(a)=\frac{(1+a)\ln(1+a)-a}{a},\quad I(0)=0.\]
+对任意含 $0$ 且位于 $(-1,\infty)$ 内的闭参数区间，偏导 $t/(1+at)$ 连续，故 $I'(0)=\int_0^1t\,dt=1/2$。又由 $I''(a)=-\int_0^1 t^2/(1+at)^2dt<0$，可知 $I$ 严格凹（导数递减）。这一性质给出 $I(a)\le a/2$，等号仅在 $a=0$ 取得。
+\end{workedexample}
+\textbf{独立训练。} 设 $J(a)=\int_0^1(1+at)^{-1}dt$（$a>-1$），求 $J'(0)$、$J''(0)$。\par
+\textbf{解。} 两次应用参数求导公式，得 $J'(0)=-\int_0^1t\,dt=-1/2$、$J''(0)=2\int_0^1t^2dt=2/3$。参数 $a=-1$ 时端点奇异，不属于定理适用域。
+\subsection*{四、周期外力下的线性方程}
+\begin{theorybox}{稳定解与初值的影响}
+设 $k>0$，$y'+ky=p(t)$，$p$ 连续且具有周期 $T>0$。积分因子给出 $y(T)=e^{-kT}[y(0)+\int_0^T e^{ks}p(s)ds]$。周期初值必须满足 $y(T)=y(0)$，从而唯一确定 $y(0)=\int_0^T e^{ks}p(s)ds/(e^{kT}-1)$。该初值的解与其平移 $y(t+T)$ 满足同一方程和初值，故由唯一性知它确实周期。任意两解之差为 $Ce^{-kt}$，于是所有解在正时间趋向此周期解。
+\end{theorybox}
+\begin{workedexample} 求 $y'+2y=\cos t$ 的周期解与满足 $y(0)=1$ 的解。\par
+设特解 $y_p=A\cos t+B\sin t$，比较系数得 $2A+B=1$、$2B-A=0$，于是 $A=2/5,B=1/5$。通解为
+\[y=\frac{2\cos t+\sin t}{5}+Ce^{-2t}.\]
+代入初值可得 $C=3/5$。周期解与该初值解之间的误差为 $(3/5)e^{-2t}$，当 $t>(\ln60)/2$ 时误差小于 $0.01$。直接求导代回方程可同时核验两个系数。
+\end{workedexample}
+\textbf{独立训练。} 求 $z'+z=\sin t$ 的周期解。\par
+\textbf{解。} 令 $z=A\cos t+B\sin t$，得 $A+B=0,B-A=1$，故 $z=(\sin t-\cos t)/2$。任意初值解与此解相差 $Ce^{-t}$。
+\subsection*{五、约束曲线的切向二阶判别}
+\begin{theorybox}{约束上的二阶导数}
+设 $f,g\in C^2$，$g(\mathbf r(t))=0$，$\mathbf r'(0)=\mathbf v\ne0$。在驻点 $\mathbf r(0)$ 若 $\nabla f=\lambda\nabla g$，对约束求二阶导数并消去 $\nabla g\cdot\mathbf r''(0)$，得到
+\[(f\circ\mathbf r)''(0)=\mathbf v^T(H_f-\lambda H_g)\mathbf v.\]
+因此在正则平面曲线上，只需考察切向的一维二阶型；若值为零，则该判别失效。若 $\nabla g=0$，不能保证这种乘子条件成立。
+\end{theorybox}
+\begin{workedexample} 求 $f(x,y)=x+2y$ 在椭圆 $x^2+4y^2=1$ 上的最值。\par
+令 $u=x,v=2y$，约束化为 $u^2+v^2=1$，由柯西不等式得 $|u+v|\le\sqrt2$，等号分别在 $u=v=\pm1/\sqrt2$ 取得。乘子法亦得 $1=2\lambda x,2=8\lambda y$，即 $x=2y$。此时 $\lambda=\pm1/\sqrt2$，$H_f-\lambda H_g=-\lambda\operatorname{diag}(2,8)$。正乘子对应严格局部极大，负乘子对应严格局部极小；闭椭圆的紧性保证全局最值存在，与代数法吻合。
+\end{workedexample}
+\textbf{独立训练。} 求 $x-3y$ 在 $x^2+9y^2=4$ 上的最值及取得点。\par
+\textbf{解。} 令 $u=x,v=3y$，则 $u^2+v^2=4$，$|u-v|\le2\sqrt2$。最大值在 $(x,y)=(\sqrt2,-\sqrt2/3)$ 取得，最小值在其相反点取得。
+\subsection*{六、旋转椭圆上的二阶矩}
+\begin{theorybox}{线性换元与矩的对称性}
+设 $D=\{A\mathbf u:|\mathbf u|\le1\}$，$A$ 为可逆二阶矩阵。换元给出 $|D|=\pi|\det A|$。单位圆盘内 $\int u_1u_2\,dA=0$，而两个平方积分均为 $\pi/4$（极坐标计算）。所以矩阵形式的二阶矩为
+\[\iint_D \mathbf x\mathbf x^T\,dA=\frac{\pi|\det A|}{4}AA^T.\]
+这里矩阵各元素代表相应的标量积分，非额外定义一种积分。
+\end{theorybox}
+\begin{workedexample} 设 $D$ 为 $x=(2u-v)/\sqrt2,y=(2u+v)/\sqrt2$、$u^2+v^2\le1$ 的像。求面积与 $\iint_D xy\,dA$。\par
+雅可比绝对值为 $2$，故面积为 $2\pi$。又 $xy=(4u^2-v^2)/2$，所以
+\[\iint_Dxy\,dA=\iint_{u^2+v^2\le1}(4u^2-v^2)du\,dv=3\pi/4.\]
+虽然区域关于原点中心对称，但 $xy$ 在中心反演下不变，不能因中心对称判定积分为零。
+\end{workedexample}
+\textbf{独立训练。} 在同一区域求 $\iint_D(x^2+y^2)dA$。\par
+\textbf{解。} $x^2+y^2=4u^2+v^2$，再乘雅可比 $2$，得到 $2(4+1)\pi/4=5\pi/2$。它等于矩阵二阶矩的迹。
+\subsection*{七、通量、内边界与方向}
+\begin{theorybox}{平面散度公式的方向}
+若平面有界区域 $D$ 的分段光滑边界按区域位于左侧的正向行进，$\mathbf F=(P,Q)$ 在区域闭包邻域内 $C^1$，则外法向量乘弧长为 $(dy,-dx)$，故由格林公式
+\[\int_{\partial D}\mathbf F\cdot\mathbf n\,ds=\oint_{\partial D}(P\,dy-Q\,dx)=\iint_D(P_x+Q_y)dx\,dy.\]
+对于有孔区域，内边界须顺时针，外法向量指向孔内；若只沿外圈积分，不能直接等同于该区域的散度积分。
+\end{theorybox}
+\begin{workedexample} 对环域 $1\le x^2+y^2\le4$，求 $\mathbf F=(x^3,y^3)$ 的总外向通量，并分别计算两条边界。\par
+散度为 $3(x^2+y^2)$，故总通量为 $\int_0^{2\pi}\int_1^2 3r^3drd\theta=45\pi/2$。半径 $R$ 的圆取径向外法向时，$\mathbf F\cdot\mathbf n=R^3(\cos^4\theta+\sin^4\theta)$，乘 $ds=R\,d\theta$ 后得 $3\pi R^4/2$。外边界 $R=2$ 给出 $24\pi$，内边界取相反法向得 $-3\pi/2$，合计 $45\pi/2$。两种方法相互核验。
+\end{workedexample}
+\textbf{独立训练。} 对同一环域，求 $\mathbf F=(x,y)$ 的外边界、内边界和总通量。\par
+\textbf{解。} 径向外通量为 $2\pi R^2$，故分别为 $8\pi,-2\pi,6\pi$；散度为 $2$，乘环域面积 $3\pi$ 亦为 $6\pi$。
+\subsection*{八、一致收敛与导数极限的失配}
+\begin{theorybox}{逐项微分的必要警觉}
+令 $F_n(x)=x/(1+nx^2)$（$n\ge1$）。由 $1+nx^2\ge2\sqrt n|x|$ 知 $\sup_{\mathbb R}|F_n|=1/(2\sqrt n)$，故 $F_n$ 一致趋于零；然而 $F_n'(0)=1$。这说明函数列的一致收敛并不保证导数趋向极限函数的导数。用裂项可把这一反例改写为函数项级数，明确定位逐项微分的失败。
+\end{theorybox}
+\begin{workedexample} 令 $u_1=F_1$，$u_n=F_n-F_{n-1}$（$n\ge2$）。研究 $\sum u_n$ 及 $\sum u_n'$ 在原点的和。\par
+前 $N$ 项相消得 $S_N=F_N$，故级数在实轴上一致收敛于零函数。由于 $u_1'(0)=1$ 而 $u_n'(0)=0$（$n\ge2$），导数级数在原点收敛于 $1$，并非和函数在原点的导数 $0$。实际上 $F_n'(x)=(1-nx^2)/(1+nx^2)^2$，对 $x\ne0$ 趋于零，导数级数的逐点和在原点不连续，因此不可能在含原点的闭区间一致收敛。
+\end{workedexample}
+\textbf{独立训练。} 对任意 $\delta>0$，证明 $F_n'$ 在 $|x|\ge\delta$ 上一致趋零。\par
+\textbf{解。} $|1-nx^2|\le1+nx^2$，故 $|F_n'|\le1/(1+nx^2)\le1/(1+n\delta^2)$。失败集中在原点附近，不能从远离原点的局部一致收敛推出整个实轴的一致收敛。
+\begin{pitfall} 上述定理与训练中的数值、导数及积分可以用符号计算复核；量词、正则性、边界方向、极限交换等条件仍须依靠数学论证，不能由程序输出代替。
+\end{pitfall}

@@ -1,5 +1,13 @@
 # 质量记录
 
+## V14.0（源码；整书未复编）
+
+- 基线 `aaffb0015cf69c093f93ba8c73551e4e5c2ada2b`。根据新指令将目标改为200页，保留82节及12张知识框架图、ElegantBook 4.7 和原水印。新增8组综合训练：8个理论框、8个例题、8道训练及解答、1个总辨析框。累计438个例题模块及140道训练题。
+- `advanced/v14.tex` SHA-256：`931eec326069f26ba3b9c49f6d00ae4be055b1f731c4e8b6cd1d879b3e2720f7`。独立 ctexart/tcolorbox 测试载体实际 XeLaTeX 编译成功，4页，全文解析通过，日志无 Overfull、缺字或编译错误；抽查第2页。该校样并非正式整书。
+- `verify_v14.py` 实际执行 23/23 PASS；既有181项本轮未重新执行。符号计算不代替独立证明终审。
+- V12.0 整书构建通过（174页，152项回归），因后续源码变更跳过发布；V13.0 构建取消。分别见 https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49593833295 与 https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49595087328 。
+- 本轮保留上一正式 PDF V10.0（169页）及其 BUILD.log，V14.0 全书页数未知。
+
 ## V13.0（源码；整书未复编）
 
 - 基线 `454ba8d76a9ee03cd378dfae194d40013fd135fd`。补齐 02.02、03.02、03.05、03.06、04.05、05.03、08.01、08.02，新增8个深化模块（8个理论框、16个例题、8个辨析框），删除2个重复例题；82节全部专项深化，例题模块累计430。保留12章82节、12张知识框架图、ElegantBook 与水印。
