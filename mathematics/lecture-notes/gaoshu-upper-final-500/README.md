@@ -699,3 +699,5 @@ XZ065—070及XZ092完成数学复核，36/500数学通过，464待审，最终�
 2026-12-16 第一轮续审 JS031—060：累计360题数学通过、140题待审，计算60/100，最终冻结0/500；84项局部断言实测通过。确认TK054/JS045核心重合，第二轮建议保留JS045、等量替换TK054。详见 [终审记录](audit/final-review-round1.md)。[最近已验收候选PDF ZIP（283页）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49812187137/artifacts/17006019275) · [构建记录](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49812187137)。
 
 2026-12-16 第一轮续审 JS061—100：前四题型各100/100数学通过；累计400题数学通过、100题待审、最终冻结0/500；96项局部断言实测通过。新增难度及机制候选见 [终审记录](audit/final-review-round1.md)。下一批转入证明题。
+
+2026-12-16 第一轮续审 ZM001—040：累计440题数学通过、60题待审，证明40/100，最终冻结0/500；64项实际局部断言通过。新增三组包含性重合，详见 [终审记录](audit/final-review-round1.md)。[最近已验收候选PDF ZIP（283页）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49813353912/artifacts/17009140238) · [构建记录](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49813353912)。
