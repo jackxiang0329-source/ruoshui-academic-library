@@ -159,6 +159,13 @@ jobs:
           nav = Path('../../README.md')
           nav_old = f'V{version} 源码（{expanded}节专项深化全覆盖；{new_count}项新增数学计算及独立 XeLaTeX 校样通过；正式 PDF V{old_version}，{old_pages}页；整书复编待验收）'
           nav_new = f'V{version}（{pages}页；{expanded}节专项深化全覆盖；{previous_count + new_count}项数学计算及整书 XeLaTeX 编译通过；持续数学审校中）'
+          if progress.get('added', {}).get('metadata_only'):
+              display = progress['display_version']
+              nav_old = f'封面版次 {display}（内部修订 V{version}，署名与封面更新待整书复编；正式 PDF V{old_version}，{old_pages}页）'
+              nav_new = f'封面版次 {display}（内部修订 V{version}，{pages}页；{expanded}节专项深化全覆盖；{previous_count + new_count}项数学计算及整书 XeLaTeX 编译通过；持续数学审校中）'
+              cover = subprocess.check_output(['pdftotext', '-f', '1', '-l', '1', 'gaoshu_notes.pdf', '-'], text=True)
+              for token in ['1.0', 'GPT', 'DeepSeek']:
+                  assert token in cover, f'Cover text missing: {token}'
           nav.write_text(replace_once(nav.read_text(encoding='utf-8'), nav_old, nav_new), encoding='utf-8')
           index = json.loads(read('source-index.json'))
           paths = sorted({item['path'] for item in index['files']})
