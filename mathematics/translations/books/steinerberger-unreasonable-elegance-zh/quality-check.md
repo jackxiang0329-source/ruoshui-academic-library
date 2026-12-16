@@ -114,3 +114,7 @@
 - 专属GitHub Actions最近一次已检查运行 [40262911770](https://github.com/jackxiang0329-source/math_tran/actions/runs/40262911770) 仍为 failure，两个作业均没有可查看的实际步骤数，未证明XeLaTeX/PDF成功。Q5/Q6继续保持阻塞。
 
 以上属于**实际数学源级重绘及读者语言清稿**，不代表全部原图授权、全19章每条定理、完整中文审校、最终页码索引或正式PDF出版验收通过。
+
+## 2026-12-16 公共模板收敛
+
+本项目原 `elegantbook.cls` 的完整 Git Blob SHA `53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2`，与根共享模板逐字节一致，故改为相对 Git 符号链接 `../../../../vendor/shared-book-assets/elegantbook-53b8cc06.cls`。原编译入口仍存在；Windows 检出及独立源码打包须解引用。未修改正文、数学或出版审校结论，尚未实际复编整书，不构成 Q5/Q6 通过。

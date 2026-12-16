@@ -88,3 +88,15 @@
 - [kelley-peterson-difference-equations-zh](mathematics/translations/books/kelley-peterson-difference-equations-zh/README.md)
 
 两书类文件与 [公共模板](vendor/shared-book-assets/elegantbook-53b8cc06.cls) 的完整 Git Blob SHA `53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2` 一致，原入口改为相对符号链接，基线 `39da86c49c535df418c58682bdd54577b1890f3b`。Windows 检出和独立打包须解引用；未复编整书，未改正文、PDF、版权或数学质检状态。
+
+### 同版译著定制类文件收敛完成
+
+续上轮两书，以下五书的同版定制 ElegantBook 类文件全部改为相对 Git 符号链接，统一指向 [公共权威模板](vendor/shared-book-assets/elegantbook-53b8cc06.cls)（完整 Git Blob SHA `53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2`），旧编译入口保留：
+
+- [mathematical-proofs-transition-zh](mathematics/translations/books/mathematical-proofs-transition-zh/README.md)
+- [mathematical-space-odyssey-zh](mathematics/translations/books/mathematical-space-odyssey-zh/README.md)
+- [mathematical-tapas-zh](mathematics/translations/books/mathematical-tapas-zh/README.md)
+- [raffoul-difference-equations-applications-zh](mathematics/translations/books/raffoul-difference-equations-applications-zh/README.md)
+- [steinerberger-unreasonable-elegance-zh](mathematics/translations/books/steinerberger-unreasonable-elegance-zh/README.md)
+
+整理前固定提交 `b3d95c58e320220a965c08984ff494ab578be0d9`。此次未修改正文、PDF、原始资料、版权或既有数学审校结论。Windows 检出及独立打包须解引用；实际全书复编尚未验收。该 SHA 的实体类文件在本库仅保留一份。

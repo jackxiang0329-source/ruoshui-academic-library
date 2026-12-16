@@ -1677,3 +1677,7 @@ qa/verify_volume1_318_319.py已新增并配置到build-pdf.yml，源文防回退
 ## 2026-10-29 第一卷卷首与333题跨章质量检查继续无损并档
 
 `qa/verify_volume1_frontmatter.py` 及 `qa/verify_volume1_crosschapter.py`（独立数学/源文件测试，后者支持 `--math-only`、`--root`）已整份加入原 `qa/verify_volume1_special_archive.py`，其四份已有历史源码保留，新归档共计六份原源码，净减少两份实际Python文件。单项仍通过原文件名选择、独立Python进程及各自非零退出标记执行，主构建和PR源码工作流均已重定向。前提仍是有真实的Runner执行记录；源码SHA无损并不能证明333题全书数学或完整XeLaTeX/PDF出版审阅成功。
+
+## 2026-12-16 公共模板收敛
+
+本项目原 `elegantbook.cls` 的完整 Git Blob SHA `53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2`，与根共享模板逐字节一致，故改为相对 Git 符号链接 `../../../../vendor/shared-book-assets/elegantbook-53b8cc06.cls`。原编译入口仍存在；Windows 检出及独立源码打包须解引用。未修改正文、数学或出版审校结论，尚未实际复编整书，不构成 Q5/Q6 通过。
