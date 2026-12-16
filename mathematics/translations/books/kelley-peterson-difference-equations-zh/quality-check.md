@@ -160,3 +160,6 @@ Raffoul第十轮自身的Fig5.6(d)源图复绘错误已修正、5.39的q=1非双
 
 新增scripts/audit_kelley_second_ed_source_provenance.py，接入独立.github/workflows/kelley-second-ed-scaffold-qa.yml的Q0警告步骤，对官方书名、作者、ISBN、错误样章清单与零源页状态提供机器检查。**不增加数学unittest方法定义**；本书仍是15模板+26来源=41个非数学测试方法定义，无真实41/41 Runner成功日志。详见qa/2026-11-22-strict-qa-round25.md。
 
+## 2026-12-16 公共类文件结构治理
+
+原 `elegantbook.cls` 改为相对符号链接 `../../../../vendor/shared-book-assets/elegantbook-53b8cc06.cls`，目标完整 Git Blob SHA `53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2`。原数学及出版质检结论不变；独立打包须解引用。未完成整书复编，本项不构成 Q5/Q6 通过。

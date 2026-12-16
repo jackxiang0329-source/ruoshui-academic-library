@@ -217,3 +217,7 @@
 - 原 `main.tex` 的51条实物输入收敛为20条：1套出版样式、1份封面、3份前言、13章正文、参考文献和索引；旧文件路径在编译入口均不再引用。合并后的各章恰有1条章标题，数学环境开闭计数相符。
 - `qa_publication_preflight.js` 将原51个模块的历史统计预警更新为**20个模块的硬性阻断检查**；新增 `qa_verify_consolidation.py` 检验44个来源片段、章节和索引的标记、20个准确输入路径与顺序。`python3 qa_verify_consolidation.py --compare-baseline` 使用完整Git历史的`git show`，逐片比较整理前提交 `395dacdce16b18332afe1a48007721f358bc5641` 的原文件。普通不带参数的调用只做当前源树结构静态检查。
 - **验收边界：**以上属源码级整理和GitHub远端内容对照，并不证明所有质检脚本已经在CI执行通过，更不代表完成真实XeLaTeX构建、199页原著逐页译校、全部数学证明终验或版权许可。`.migration-pending` 标记继续保留，PR未通过检查前不合并正式主分支。
+
+## 2026-12-16 公共类文件结构治理
+
+原 `elegantbook.cls` 改为相对符号链接 `../../../../vendor/shared-book-assets/elegantbook-53b8cc06.cls`，目标完整 Git Blob SHA `53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2`。原数学及出版质检结论不变；独立打包须解引用。未完成整书复编，本项不构成 Q5/Q6 通过。

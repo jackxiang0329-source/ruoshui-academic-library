@@ -81,3 +81,10 @@
 | `mathematics/translations/templates/elegantbook/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-53b8cc06.cls` |
 | `mathematics/analysis/templates/elegantbook-legacy/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-802a08bc.cls` |
 | `mathematics/lecture-notes/templates/elegantbook-legacy/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-802a08bc.cls` |
+
+### 译著定制类文件增量收敛
+
+- [hernandez-laszlo-galois-theory-zh](mathematics/translations/books/hernandez-laszlo-galois-theory-zh/README.md)
+- [kelley-peterson-difference-equations-zh](mathematics/translations/books/kelley-peterson-difference-equations-zh/README.md)
+
+两书类文件与 [公共模板](vendor/shared-book-assets/elegantbook-53b8cc06.cls) 的完整 Git Blob SHA `53b8cc06cca83a24c131ea1f5b35b804d2ce3ca2` 一致，原入口改为相对符号链接，基线 `39da86c49c535df418c58682bdd54577b1890f3b`。Windows 检出和独立打包须解引用；未复编整书，未改正文、PDF、版权或数学质检状态。
