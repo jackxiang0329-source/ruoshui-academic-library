@@ -1,0 +1,20 @@
+import sympy as s
+x,y,z,t,r=s.symbols('x y z t r',real=True)
+a,b,R=s.symbols('a b R',positive=True)
+checks=[]
+def check(name,lhs,rhs):
+    assert s.simplify(lhs-rhs)==0,(name,lhs,rhs)
+    checks.append(name)
+check('nonconservative straight path',s.integrate(t,(t,0,1)),s.Rational(1,2))
+check('nonconservative polygonal path',s.integrate(1,(t,0,1)),1)
+check('cone area',s.integrate(s.sqrt(2)*r,(r,0,1))*2*s.pi,s.sqrt(2)*s.pi)
+F=s.Matrix([x,y,z])/(x*x+y*y+z*z)**s.Rational(3,2)
+check('radial singular field divergence',sum(s.diff(F[i],v) for i,v in enumerate((x,y,z))),0)
+check('radial sphere normal flux density',s.simplify(F.dot(s.Matrix([x,y,z]))/R).subs(x*x+y*y+z*z,R*R),1/R**2)
+check('radial sphere flux',s.integrate(s.sin(t),(t,0,s.pi))*2*s.pi,4*s.pi)
+F=s.Matrix([0,x,0]); curl=s.Matrix([s.diff(F[2],y)-s.diff(F[1],z),s.diff(F[0],z)-s.diff(F[2],x),s.diff(F[1],x)-s.diff(F[0],y)])
+check('tilted disk curl normal density',curl.dot(s.Matrix([-a,-b,1])),1)
+check('tilted disk circulation',s.integrate(s.cos(t)**2,(t,0,2*s.pi)),s.pi)
+check('helix weighted arc length',s.integrate(t*s.sqrt(a*a+b*b),(t,0,2*s.pi)),2*s.pi**2*s.sqrt(a*a+b*b))
+for name in checks: print('PASS:',name)
+print(f'{len(checks)}/{len(checks)} PASS')
