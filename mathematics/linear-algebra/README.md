@@ -4,16 +4,16 @@
 
 ## 常用入口
 
-- [全部书籍](books/) · 36 个本地 LaTeX 主入口（含阶段性重构稿），另有解析几何迁移说明目录；跨学科资料见下方链接
+- [全部书籍](books/) · 36 个本地 LaTeX 主入口（含阶段性重构稿），跨学科资料见下方链接
 - [千题册 PDF（仓库现存版）](books/linear-algebra-1000/exercises.pdf) · [提示与要点 PDF（仓库现存版）](books/linear-algebra-1000/hints.pdf)
 - [题号索引](books/linear-algebra-1000/docs/exercises.csv) · [题族表](books/linear-algebra-1000/docs/families.csv) · [千题册审读记录](books/linear-algebra-1000/docs/review.md)
 - [历史录入与审校台账](tools/history.md)（原 README 原样保存；旧路径、断点及编译命令仅供追溯）
 
 ## 跨学科书目
 
-以下九套解析几何资料统一由解析几何学科维护：原八套已核对整目录 Git tree SHA，另《大学解析几何综合讲义》的两个 TeX 源文件已逐项核对 blob SHA 完全一致。线性代数目录仅保留该讲义的迁移说明，不再保留重复 TeX 源码。
+以下九套解析几何资料统一由解析几何学科维护：原八套已核对整目录 Git tree SHA，另《大学解析几何综合讲义》的两个 TeX 源文件已逐项核对 blob SHA 完全一致。线性代数不再保留该讲义的独立入口目录或重复 TeX 源码，迁移记录通过固定提交查阅。
 
-- [大学解析几何综合讲义](../analytic-geometry/books/analytic-geometry-notes/main.tex) · [迁移记录](books/analytic-geometry-notes/MIGRATION.md)
+- [大学解析几何综合讲义](../analytic-geometry/books/analytic-geometry-notes/main.tex) · [固定迁移记录](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/1a1de802dbe0b37e4bbb8ad600f58be78099e09c/mathematics/linear-algebra/books/analytic-geometry-notes/MIGRATION.md)
 - [gao-hongzhu-space-analytic-geometry-3e](../analytic-geometry/books/gao-hongzhu-space-analytic-geometry-3e/main.tex)
 - [gao-hongzhu-space-analytic-geometry-solutions-3e](../analytic-geometry/books/gao-hongzhu-space-analytic-geometry-solutions-3e/main.tex)
 - [li-yangcheng-space-analytic-geometry-2007](../analytic-geometry/books/li-yangcheng-space-analytic-geometry-2007/main.tex)
@@ -22,6 +22,9 @@
 - [shao-sen-li-bing-xiao-yongzhen-space-analytic-geometry-guide](../analytic-geometry/books/shao-sen-li-bing-xiao-yongzhen-space-analytic-geometry-guide/main.tex)
 - [xu-yang-yang-xingyun-space-analytic-geometry-applications](../analytic-geometry/books/xu-yang-yang-xingyun-space-analytic-geometry-applications/main.tex)
 - [yang-wenmao-space-analytic-geometry-exercises](../analytic-geometry/books/yang-wenmao-space-analytic-geometry-exercises/main.tex)
+
+
+解析几何逐题复算统一使用[解析几何复算脚本](../analytic-geometry/scripts/verify_math.py)。原线性代数 `scripts/verify_math.py` 与其 Git blob 完全相同（`5c7cb3c4bd40069ddfe814441e4faed0803838cd`），故移除重复副本，历史脚本可从[固定快照](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/1a1de802dbe0b37e4bbb8ad600f58be78099e09c/mathematics/linear-algebra/scripts/verify_math.py)恢复。从仓库根目录执行 `python mathematics/analytic-geometry/scripts/verify_math.py`；旧台账中的原路径仅供追溯。本次未改数学断言或书稿。
 
 ## 书目
 
