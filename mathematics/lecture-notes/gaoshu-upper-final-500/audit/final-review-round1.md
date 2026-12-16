@@ -56,3 +56,11 @@ XZ071—100题干、选项及解析独立逐题复核30题：29数学通过、1�
 本地实际运行62项SymPy有限恒等式与样本断言，全部通过。覆盖面积五阶展开、旋转体积分、悬链面积导数、弧长原函数、临界展开、ODE残差、TK091九组(m,k)端点值/斜率/首项系数与次数、TK092五组对数导数、能量递推、Green核锐界等；一般性证明以逐题解析复核为准，有限计算不能替代全量回归，无新增入库回归脚本。
 
 基线整书 [49803341267](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49803341267) 已实际成功：95个历史数学脚本、严格日志、原版ElegantBook双次整书编译、283页、1000锚点及1500组导航通过。[完整候选PDF及日志ZIP](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49803341267/artifacts/17004535812)；PDF SHA-256 `bd68d3c3cafd819d941a40958cf7a1a73a6d1168b9899171e5bbbfef7c36d421` 为作业日志值，尚未独立下载校验。对应源码 `8ec7043bf446ad2c9e7f4682ab6be3ef390ae770`，该构建早于本次台账更新。发布门槛按预期阻断，未完成原尺寸逐页视觉验收。下一批从XZ001起继续单选题终审。
+
+## 第一轮终审续审：XZ001—020（2026-12-16）
+
+基线 `0087a125cee2e60f2c6e14940b669d50eaf51c8d`。逐题读取单选题题干、四选项及完整解析，独立推导并核对20题唯一正确选项：B C A C B B D C B A D A B D C C D A A D；数学全部通过。累计156题数学通过、344题待审，单选56/100通过，最终冻结0/500。XZ002、009、012为较直接Taylor系数计算，登记难度待整改；XZ009/TK039及XZ016/TK069/TK080登记机制候选，不直接认定重合。不改变题源、派生正文及300/200配额。
+
+本地实跑51项SymPy符号及有限样本断言全部通过，覆盖连乘恒等式、端点核系数、递推增量、单侧跳量、整数层计数、有限Wallis乘积、中心矩、三角余项、分段四阶跳量及伸缩方程锐常数。XZ011、XZ017采用人工一般性证明复核，不计新增程序断言；有限测试不替代一般证明及全书回归。未新增入库回归脚本。
+
+基线构建 [49808015203](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49808015203) 结构与历史数学回归成功，依赖安装进行中，尚未验收完整PDF；最近已验收 [283页候选PDF与日志ZIP](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49803341267/artifacts/17004535812)，源码 `8ec7043bf446ad2c9e7f4682ab6be3ef390ae770`。本轮无正式发布，逐页视觉终审及独立下载哈希核验仍待完成。
