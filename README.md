@@ -59,3 +59,5 @@
 - `mathematics/translations/vendor` → `../../vendor`
 
 整理前提交：`425be8f4f054ba182c7a5b6b0b60d519e755a118`，原始模板树 SHA：`557139327cc98b973e112876c287f4d6736c8013`。Linux/macOS 正常检出；Windows 需启用支持符号链接的 Git 检出（开发者模式及 `core.symlinks=true`），否则请直接使用根 `vendor/`。单独下载子目录时需同时获取根依赖。未完成复编前不视为出版验收。
+
+与根 ElegantBook 4.7 类文件 SHA 完全相同的 9 份项目内 `elegantbook.cls` 已改用相对 Git 符号链接，原编译路径不变；不同定制版本、版权和原始资料不变。独立分发须解引用并包含实际类文件，Windows 检出要求同上。整理前固定提交 `36d2f7328f1b58a2a7aae31ad08572f51bc2d6d6`；尚待各项目实际复编。
