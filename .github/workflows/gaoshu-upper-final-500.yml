@@ -1,0 +1,95 @@
+name: Gaoshu upper 500 whole-book review
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mathematics/lecture-notes/gaoshu-upper-final-500/**'
+      - 'vendor/elegantbook/4.7/elegantbook.cls'
+      - '.github/workflows/gaoshu-upper-final-500.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gaoshu-upper-500-main
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: mathematics/lecture-notes/gaoshu-upper-final-500
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate frozen question inventory and audit ledger
+        run: |
+          set -euo pipefail
+          mkdir -p build/elegantbook
+          python assemble.py --check
+          python verify_topics.py --check
+          python verify_final_review.py | tee build/elegantbook/final-review.txt
+      - name: All historical mathematical regression scripts
+        run: |
+          set -euo pipefail
+          python -m pip install 'sympy==1.14.0' 'PyMuPDF==1.26.7'
+          python verify_all_math.py | tee build/elegantbook/math-regression.txt
+      - name: Install original ElegantBook dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-publishers texlive-fonts-recommended texlive-fonts-extra texlive-pictures texlive-science fonts-noto-cjk fonts-texgyre fonts-arphic-gkai00mp poppler-utils biber
+          mkdir -p "$HOME/texmf/fonts/opentype/gaoshu"
+          find /usr/share/fonts /usr/share/texlive/texmf-dist/fonts/opentype -type f \( -iname 'texgyreheros*.otf' -o -iname 'TeXGyreTermesX*.otf' \) -exec cp {} "$HOME/texmf/fonts/opentype/gaoshu/" \;
+          mktexlsr "$HOME/texmf"
+          fc-cache -f
+          test -L elegantbook.cls
+          test -f elegantbook.cls
+          grep -F 'v4.7 ElegantBook' elegantbook.cls
+          kpsewhich TeXGyreTermesX-Regular.otf
+          kpsewhich texgyreheros-regular.otf
+      - name: Compile original ElegantBook and check PDF navigation
+        run: |
+          set -euo pipefail
+          python build_book.py
+          python verify_pdf.py build/elegantbook/main.pdf | tee build/elegantbook/navigation.txt
+          pdfinfo build/elegantbook/main.pdf | tee build/elegantbook/pdfinfo.txt
+          pages=$(pdfinfo build/elegantbook/main.pdf | awk '/^Pages:/ {print $2}')
+          test "$pages" -gt 0
+          test "$pages" -le 300
+          sha256sum build/elegantbook/main.pdf > build/elegantbook/PDF-SHA256.txt
+          printf '%s\n' "$GITHUB_SHA" > build/elegantbook/source-commit.txt
+      - name: Record formal publication gate (not a release)
+        run: |
+          set -euo pipefail
+          if python verify_final_review.py --release > build/elegantbook/release-gate.txt 2>&1; then
+            echo 'Ledger passed; original-size visual review and explicit publication still required.' >> build/elegantbook/release-gate.txt
+          else
+            echo 'Formal release blocked; this PDF is a review candidate only.' >> build/elegantbook/release-gate.txt
+          fi
+          cat build/elegantbook/release-gate.txt
+      - name: Upload complete review candidate only after successful build
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaoshu-upper-500-review-candidate
+          path: |
+            mathematics/lecture-notes/gaoshu-upper-final-500/build/elegantbook/main.pdf
+            mathematics/lecture-notes/gaoshu-upper-final-500/build/elegantbook/main.log
+            mathematics/lecture-notes/gaoshu-upper-final-500/build/elegantbook/build-result.json
+            mathematics/lecture-notes/gaoshu-upper-final-500/build/elegantbook/*.txt
+          if-no-files-found: error
+      - name: Preserve diagnostic logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaoshu-upper-500-diagnostics
+          path: |
+            mathematics/lecture-notes/gaoshu-upper-final-500/build/elegantbook/main.log
+            mathematics/lecture-notes/gaoshu-upper-final-500/build/elegantbook/*.txt
+            mathematics/lecture-notes/gaoshu-upper-final-500/build/elegantbook/build-result.json
+          if-no-files-found: warn
