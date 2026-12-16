@@ -1,12 +1,12 @@
 # 质量记录
 
-## V14.0（源码；整书未复编）
+## V14.0
 
 - 基线 `aaffb0015cf69c093f93ba8c73551e4e5c2ada2b`。根据新指令将目标改为200页，保留82节及12张知识框架图、ElegantBook 4.7 和原水印。新增8组综合训练：8个理论框、8个例题、8道训练及解答、1个总辨析框。累计438个例题模块及140道训练题。
 - `advanced/v14.tex` SHA-256：`931eec326069f26ba3b9c49f6d00ae4be055b1f731c4e8b6cd1d879b3e2720f7`。独立 ctexart/tcolorbox 测试载体实际 XeLaTeX 编译成功，4页，全文解析通过，日志无 Overfull、缺字或编译错误；抽查第2页。该校样并非正式整书。
-- `verify_v14.py` 实际执行 23/23 PASS；既有181项本轮未重新执行。符号计算不代替独立证明终审。
+- `verify_v14.py` 实际执行 23/23 PASS；既有181项及新增23项已在本次整书 CI 全部重跑通过。符号计算不代替独立证明终审。
 - V12.0 整书构建通过（174页，152项回归），因后续源码变更跳过发布；V13.0 构建取消。分别见 https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49593833295 与 https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49595087328 。
-- 本轮保留上一正式 PDF V10.0（169页）及其 BUILD.log，V14.0 全书页数未知。
+- 整书 XeLaTeX/Biber/xdvipdfmx 实际编译通过，184页；目录、书签稳定，全文解析通过。构建：https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49762553625。PDF SHA-256：e9869ab42a3f2272e75f914a4605c7659ca340cd3beafd2594f370a3b26555a5。尚未逐页视觉终审或独立数学终审。
 
 ## V13.0（源码；整书未复编）
 
