@@ -677,3 +677,5 @@ XZ065—070及XZ092完成数学复核，36/500数学通过，464待审，最终�
 2026-12-16 第一轮续审 TK051—065：累计101题数学通过、399题待审、最终冻结0/500；86项局部计算实测通过。TK054教材范围待整改，新增机制相近候选待第二轮比对。详见 [终审记录](audit/final-review-round1.md)。
 
 2026-12-16 第一轮续审 TK066—080：累计116题数学通过、384题待审、最终冻结0/500；49项局部符号计算实测通过。新增机制相近候选待第二轮比对。[最近已验收完整候选PDF ZIP（283页）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49801399733/artifacts/17002600804)，[构建记录](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49801399733)。详见 [终审记录](audit/final-review-round1.md)。
+
+2026-12-16 第一轮续审 TK081—100：填空题100/100数学通过；全书累计136题数学通过、364题待审、最终冻结0/500；62项局部实测通过。TK083教材范围待整改，新增机制相近候选待第二轮比对。[最新已验收完整候选PDF ZIP（283页）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49803341267/artifacts/17004535812) · [构建记录](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49803341267)。详见 [终审记录](audit/final-review-round1.md)。
