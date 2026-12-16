@@ -2691,8 +2691,20 @@ F(x)=\sum_{k=1}^\infty2^k(1-\cos(4^{-k}x)).
 实际上最后的余项绝对值不超过 $a^{n+6}/[(n+1)\cdots(n+6)]$。除以 $a^{n+2}$，扣除题设精确首项再乘 $n^4$，第二项趋于 $-a^2=-\pi^2/4$，余项为 $O(n^{-2})$。因此所求极限为 $-\pi^2/4$。注意首项不能随意换成 $a^{n+2}/n^2$ 后再计算四阶缺陷，因为两者本身已有三阶差异；保留完整分母正是本题的关键。\par\medskip
 \AnswerHeading{JS048}{}{较难综合}{分部积分与有理函数长除}
 \SolutionLead 反三角函数求导后可转为有理函数，故选择 $u=\arctan x$、$\mathrm dv=x^2\mathrm dx$。于是 $\mathrm du=\mathrm dx/(1+x^2)$、$v=x^3/3$。由分部积分，\[\begin{aligned}I&=\frac{x^3}{3}\arctan x-\frac13\int\frac{x^3}{1+x^2}\,\mathrm dx\\&=\frac{x^3}{3}\arctan x-\frac13\int\left(x-\frac{x}{1+x^2}\right)\mathrm dx\\&=\frac{x^3}{3}\arctan x-\frac{x^2}{6}+\frac16\ln(1+x^2)+C.\end{aligned}\]验证：对结果求导，除 $x^2\arctan x$ 外的三项为 $x^3/[3(1+x^2)]-x/3+x/[3(1+x^2)]=0$，故导数恰为原被积函数。结果在实轴上成立。分部积分中的长除是简化运算的关键。\par\medskip
-\AnswerHeading{JS049}{}{较难综合}{循环分部积分}
-\SolutionLead 记 $I=\int e^{2x}\cos3x\,dx,\ J=\int e^{2x}\sin3x\,dx$，分部积分得 $I=e^{2x}\cos3x/2+3J/2$，$J=e^{2x}\sin3x/2-3I/2$（暂略常数）。联立得 $I=e^{2x}(2\cos3x+3\sin3x)/13+C$。\par\medskip
+\AnswerHeading{JS049}{}{较难综合}{绝对对数权归一化原函数的拼接与二阶不可导}
+\SolutionLead 先去掉绝对值，分部积分得 $G(x)=x\ln x/(1+x)-\ln(1+x)$，直接求导有 $G'(x)=\ln x/(1+x)^2$。因 $G(1)=-\ln2$，且 $\ln x$ 在1两侧异号，由归一化条件得到
+\[
+F(x)=\begin{cases}
+-G(x)-\ln2,&0<x<1,\\
+0,&x=1,\\
+G(x)+\ln2,&x>1.
+\end{cases}
+\]
+两段连续拼接，且左右导数均为0，故 $F$ 在1可导；各处导数均为题设连续函数。任意两个满足条件的原函数之差在连通区间上为常数，由 $F(1)=0$ 知唯一。因 $x\ln x\to0$（$x\downarrow0$），$G(x)\to0$；在无穷端改写为 $G(x)=-\ln(1+1/x)-\ln x/(1+x)$，亦趋0。所以两端极限分别为 $-\ln2,\ln2$。又 $F'(1)=0$，且 $\ln(1+h)/h\to1$，从而
+\[
+\lim_{h\to0^\pm}\frac{F'(1+h)-F'(1)}h=\pm\frac14.
+\]
+两个单侧极限不同，故 $F$ 在1不二阶可导。不能仅凭分段光滑便断言拼接点二阶可导。\par\medskip
 \AnswerHeading{JS050}{}{较难综合}{重极点部分分式积分}
 \SolutionLead 设分式为 $A/x+B/(x-1)+C/(x-1)^2+D/(x+1)$。同乘分母后代入 $x=0,1,-1$，得到 $A=1,C=1/2,D=-1/4$；比较三次项系数 $A+B+D=0$，得 $B=-3/4$。通分后的多项式之差次数至多2，且在三个不同点为零，故恒等式成立。逐项积分得到
 \[
@@ -2701,16 +2713,22 @@ F(x)=\sum_{k=1}^\infty2^k(1-\cos(4^{-k}x)).
 求导恢复分式分解，验证成立。定义域的四个连通区间可以各自独立选取积分常数；二重极点对应有理项而非对数项。\par\medskip
 \AnswerHeading{JS051}{}{较难综合}{重因式分解}
 \SolutionLead 在 $x>0$ 上，令 $1/[x(x+1)^2]=A/x+B/(x+1)+D/(x+1)^2$。通分得 $1=A(x+1)^2+Bx(x+1)+Dx$。比较常数、二次项及一次项系数，得 $A=1,B=-1,D=-1$。逐项积分，\[I=\ln x-\ln(x+1)+\frac1{x+1}+C.\]重因子 $(x+1)^2$ 必须同时考虑一次和二次分式，否则系数比较一般无法成立。题设 $x>0$ 保证两个对数真数均正。\par\medskip
-\AnswerHeading{JS052}{}{较难综合}{重复二次因子的部分分式积分}
-\SolutionLead 令 $z=x^2$，分解为 $A/(z+1)+B/(z+4)+D/(z+4)^2$。同乘分母取 $z=-1,-4$，得 $A=1/9,D=-1/3$，比较二次系数得 $B=-1/9$。利用
+\AnswerHeading{JS052}{}{较难综合}{共轭根式原函数的消差与对数有限部分}
+\SolutionLead 记 $A=\sqrt{x^2+4}$、$B=\sqrt{x^2+1}$，则 $1/(A+B)=(A-B)/3$。对任意 $b>0$，利用分部积分，
 \[
-\left(\frac{x}{x^2+4}\right)'=\frac{4-x^2}{(x^2+4)^2}
+\int\sqrt{x^2+b^2}\,\mathrm dx
+=\frac12\left[x\sqrt{x^2+b^2}+b^2\ln(x+\sqrt{x^2+b^2})\right]+C.
 \]
-可验证 $\int\mathrm dx/(x^2+4)^2=x/[8(x^2+4)]+\arctan(x/2)/16+C$。与 $\int\mathrm dx/(x^2+4)=\arctan(x/2)/2+C$ 一同代入，得到
+这里对数项的导数为 $1/\sqrt{x^2+b^2}$，且其真数在全轴严格为正。分别取 $b=2,1$，用 $F(0)=0$ 确定积分常数，得
 \[
-I=\frac19\arctan x-\frac{11}{144}\arctan(x/2)-\frac{x}{24(x^2+4)}+C.
+F(x)=\frac16\left[x(A-B)+4\ln\frac{x+A}{2}-\ln(x+B)\right].
 \]
-求导合并末两项后为 $1/[9(x^2+1)]-1/[9(x^2+4)]-1/[3(x^2+4)^2]$，通分即原被积函数。分母全轴恒正，故一个任意常数足以覆盖全轴。\par\medskip
+逐项求导恢复 $(A-B)/3$，故为全轴唯一归一化原函数。求极限时不能分别取两个根式的无穷大之差；由有理化，$x(A-B)=3x/(A+B)\to3/2$。又对 $x>0$，
+\[
+4\ln\frac{x+A}{2}-\ln(x+B)
+=3\ln x+4\ln\frac{x+A}{2x}-\ln\frac{x+B}{x}.
+\]
+后两个对数分别趋0、$\ln2$，故所求极限为 $\frac14-\frac16\ln2$。\par\medskip
 \AnswerHeading{JS053}{}{压轴}{整数倍角正弦平方核的有限频谱与局部积分二阶尺度修正}
 \SolutionLead 在 $x\notin\pi\mathbb Z$ 时，有限几何和给出
 \[\frac{\sin nx}{\sin x}=\sum_{j=0}^{n-1}e^{i(n-1-2j)x}.\]
