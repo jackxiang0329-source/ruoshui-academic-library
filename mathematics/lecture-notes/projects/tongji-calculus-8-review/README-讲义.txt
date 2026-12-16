@@ -1,7 +1,6 @@
-同济高等数学（第八版）系统复习讲义 V10.0
+同济高等数学（第八版）系统复习讲义
 整理：三千弱水杂谈
 
-主文件 gaoshu_notes.tex；sections/v9.tex 与 sections/v10.tex 为本次同步的新专题。保留12张章节框架图、品牌水印、ElegantBook 4.7 原始类及兼容类。
-完整 TeX Live 与 Poppler 环境执行 bash build.sh。本轮分轮执行等效流程成功，169页。依次运行 verify_math.py、verify_v8.py、verify_v9.py、verify_v10.py，需 SymPy。共108项符号检查通过；独立数学终审仍待完成。
-基线：42002a4871bf7928ecfc1108f81308d904b1dd13
-PDF SHA-256：deee41a2466cf4a273582a122bbdb216ba9ccce442fc058dff80756f0f419c12
+以 gaoshu_notes.tex 为唯一主文件；topics、advanced、deep、sections 为分层讲义源码。保留 ElegantBook 4.7 兼容类、12张章节框架图及品牌水印。elegantbook.cls 指向仓库公共模板，须保留链接和目标文件（建议完整检出仓库）。
+在完整 TeX Live、Poppler 与 Python/SymPy 环境中执行 bash build.sh；依次运行全部 verify*.py。实际页数、正式版本、PDF 哈希及质量记录以 progress.json、BUILD.log、QUALITY.md 为准。独立校样不计入整书页数；全书独立数学终审尚未完成。
+SHA256SUMS 校验文件内容（符号链接按目标内容计算）；source-index.json 记录 Git 对象与字节数，符号链接另记其目标路径。

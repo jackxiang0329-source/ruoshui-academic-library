@@ -5,7 +5,8 @@ root="$(cd "$(dirname "$0")" && pwd)"
 for cmd in xelatex biber xdvipdfmx pdfinfo pdftotext; do command -v "$cmd" >/dev/null || { echo "Missing $cmd" >&2; exit 1; }; done
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-cp "$root"/{gaoshu_notes.tex,elegantbook.cls,elegantbook-local.cls,math-cover.png} "$work/"
+# Resolve shared template symlinks before entering the isolated work directory.
+cp -L "$root"/{gaoshu_notes.tex,elegantbook.cls,elegantbook-local.cls,math-cover.png} "$work/"
 cp -r "$root"/{topics,advanced,deep,sections} "$work/"
 cd "$work"
 xelatex -no-pdf -interaction=nonstopmode -halt-on-error gaoshu_notes.tex

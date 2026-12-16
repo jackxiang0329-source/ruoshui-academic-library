@@ -10,10 +10,14 @@ on:
       - 'mathematics/lecture-notes/projects/tongji-calculus-8-review/topics/**'
       - 'mathematics/lecture-notes/projects/tongji-calculus-8-review/verify*.py'
       - 'mathematics/lecture-notes/projects/tongji-calculus-8-review/build.sh'
+      - 'mathematics/lecture-notes/projects/tongji-calculus-8-review/*.cls'
+      - 'mathematics/lecture-notes/projects/tongji-calculus-8-review/math-cover.png'
+      - 'vendor/elegantbook/4.7/elegantbook.cls'
       - '.github/workflows/tongji-calculus-review.yml'
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: tongji-calculus-main
   cancel-in-progress: false
@@ -28,12 +32,55 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Match verified V18 source
+        id: verified
+        run: |
+          set -euo pipefail
+          old=36d2f7328f1b58a2a7aae31ad08572f51bc2d6d6
+          p=mathematics/lecture-notes/projects/tongji-calculus-8-review
+          if python3 -c 'import json; p=json.load(open("progress.json")); assert p["version"]=="18.0" and p["build"]["status"]=="pending_whole_book"' 2>/dev/null && git -C "$GITHUB_WORKSPACE" diff --quiet "$old" HEAD -- "$p/gaoshu_notes.tex" "$p/elegantbook-local.cls" "$p/math-cover.png" "$p/sections" "$p/topics" "$p/advanced" "$p/deep" "$p/verify*.py" && git -C "$GITHUB_WORKSPACE" show "$old:$p/elegantbook.cls" | cmp - elegantbook.cls; then
+            echo 'reuse=true' >> "$GITHUB_OUTPUT"
+            echo "source_commit=$old" >> "$GITHUB_OUTPUT"
+            echo 'run_id=49768319785' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Download exact verified V18 artifact
+        if: steps.verified.outputs.reuse == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: tongji-calculus-whole-book
+          run-id: 49768319785
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/tongji-v18-verified
+      - name: Validate exact verified artifact
+        if: steps.verified.outputs.reuse == 'true'
+        run: |
+          set -euo pipefail
+          folder="$RUNNER_TEMP/tongji-v18-verified"
+          mapfile -t pdfs < <(find "$folder" -type f -name gaoshu_notes.pdf)
+          mapfile -t builds < <(find "$folder" -type f -name BUILD.log)
+          mapfile -t tests < <(find "$folder" -type f -name tongji-math-regression.log)
+          test "${#pdfs[@]}" -eq 1
+          test "${#builds[@]}" -eq 1
+          test "${#tests[@]}" -eq 1
+          cp "${pdfs[0]}" gaoshu_notes.pdf
+          cp "${builds[0]}" BUILD.log
+          cp "${tests[0]}" "$RUNNER_TEMP/tongji-math-regression.log"
+          printf '%s  %s\n' '0e044c1cd5d497db09809bd55d0b01375f696be4583367c1bcca40b6a994a5a5' gaoshu_notes.pdf '34eb57f6e8618b00b4044099616806aea53671dc1aef17f4211a4df91f7282b3' BUILD.log 'b9f14ab07fdd4b2bba02113523feda5a744cf386cb33b4a970ed8a318b3ed8be' "$RUNNER_TEMP/tongji-math-regression.log" | sha256sum -c -
+          if ! command -v pdfinfo >/dev/null || ! command -v pdftotext >/dev/null; then sudo apt-get update && sudo apt-get install -y poppler-utils; fi
+          pdfinfo gaoshu_notes.pdf | tee "$RUNNER_TEMP/reused-pdfinfo.txt"
+          grep -Eq '^Pages:[[:space:]]+200$' "$RUNNER_TEMP/reused-pdfinfo.txt"
+          pdftotext gaoshu_notes.pdf "$RUNNER_TEMP/tongji-book.txt"
+          test -s "$RUNNER_TEMP/tongji-book.txt"
+          if grep -nE '^!|Overfull|Missing character' BUILD.log; then exit 1; fi
+          echo 'Exact verified V18 build artifact: 200 pages.'
       - name: Install TeX Live, fonts and SymPy
+        if: steps.verified.outputs.reuse != 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-pictures texlive-science biber fonts-noto-cjk fonts-liberation fonts-arphic-gkai00mp poppler-utils python3-sympy
           fc-cache -f
       - name: Run all mathematical regression scripts
+        if: steps.verified.outputs.reuse != 'true'
         run: |
           set -euo pipefail
           for script in verify*.py; do
@@ -41,6 +88,7 @@ jobs:
             /usr/bin/python3 "$script"
           done | tee "$RUNNER_TEMP/tongji-math-regression.log"
       - name: Compile and validate whole-book PDF
+        if: steps.verified.outputs.reuse != 'true'
         run: |
           set -euo pipefail
           bash build.sh
@@ -61,12 +109,15 @@ jobs:
           if-no-files-found: error
       - name: Publish verified pending version after successful checks
         if: github.ref == 'refs/heads/main'
+        env:
+          VERIFIED_SOURCE_COMMIT: ${{ steps.verified.outputs.source_commit }}
+          VERIFIED_BUILD_RUN_ID: ${{ steps.verified.outputs.run_id }}
         run: |
           set -euo pipefail
           git fetch origin main
           if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
             project=mathematics/lecture-notes/projects/tongji-calculus-8-review
-            if ! git -C "$GITHUB_WORKSPACE" diff --quiet "$GITHUB_SHA" origin/main -- "$project" mathematics/lecture-notes/README.md .github/workflows/tongji-calculus-review.yml ":(exclude)$project/.gitignore"; then
+            if ! git -C "$GITHUB_WORKSPACE" diff --quiet "$GITHUB_SHA" origin/main -- "$project" mathematics/lecture-notes/README.md .github/workflows/tongji-calculus-review.yml vendor/elegantbook/4.7/elegantbook.cls ":(exclude)$project/.gitignore"; then
               echo 'Relevant inputs changed; retain artifact, do not publish stale PDF.'
               exit 0
             fi
@@ -90,7 +141,17 @@ jobs:
               return hashlib.sha256(Path(name).read_bytes()).hexdigest()
 
           def blob(name):
+              path = Path(name)
+              if path.is_symlink():
+                  return subprocess.check_output(['git', 'hash-object', '--stdin'], input=os.fsencode(os.readlink(path))).decode().strip()
               return subprocess.check_output(['git', 'hash-object', name], text=True).strip()
+
+          def index_entry(name):
+              path = Path(name)
+              entry = {'path': name, 'git_blob_sha': blob(name), 'bytes': path.lstat().st_size}
+              if path.is_symlink():
+                  entry.update({'mode': '120000', 'symlink_target': os.readlink(path), 'resolved_content_sha256': sha256(name)})
+              return entry
 
           def replace_once(text, old, new):
               if text.count(old) != 1:
@@ -104,7 +165,9 @@ jobs:
           info = subprocess.check_output(['pdfinfo', 'gaoshu_notes.pdf'], text=True)
           pages = int(re.search(r'^Pages:\s+(\d+)$', info, re.MULTILINE).group(1))
           assert pages > 0
-          run_url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+          publication_run = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+          verified_run = os.environ.get('VERIFIED_BUILD_RUN_ID') or os.environ['GITHUB_RUN_ID']
+          run_url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{verified_run}"
           version = progress['version']
           old_version = progress['published_version']
           old_pages = progress['pages']
@@ -121,7 +184,9 @@ jobs:
               'pdf_sha256': sha256('gaoshu_notes.pdf'),
               'pdf_git_blob_sha': blob('gaoshu_notes.pdf'),
               'github_actions': run_url,
-              'source_commit': os.environ['GITHUB_SHA'],
+              'source_commit': os.environ.get('VERIFIED_SOURCE_COMMIT') or os.environ['GITHUB_SHA'],
+              'publication_run': publication_run,
+              'reused_verified_artifact': bool(os.environ.get('VERIFIED_BUILD_RUN_ID')),
               'directory_and_bookmarks_stable': True,
               'pdf_text_extraction': 'passed',
           })
@@ -145,13 +210,13 @@ jobs:
           write('QUALITY.md', quality)
           nav = Path('../../README.md')
           nav_old = f'V{version} 源码（{expanded}节专项深化全覆盖；{new_count}项新增符号计算及独立 XeLaTeX 校样通过；正式 PDF V{old_version}，{old_pages}页；整书复编待验收）'
-          nav_new = f'V{version}（{pages}页；{expanded}节专项深化全覆盖；{previous_count + new_count}项符号计算及整书 XeLaTeX 编译通过；持续数学审校中）'
+          nav_new = f'V{version}（{pages}页；{expanded}节专项深化全覆盖；{previous_count + new_count}项数学计算及整书 XeLaTeX 编译通过；持续数学审校中）'
           nav.write_text(replace_once(nav.read_text(encoding='utf-8'), nav_old, nav_new), encoding='utf-8')
           index = json.loads(read('source-index.json'))
           paths = sorted({item['path'] for item in index['files']})
           assert 'SHA256SUMS' in paths and 'source-index.json' not in paths
           write('SHA256SUMS', ''.join(f'{sha256(name)}  {name}\n' for name in paths if name != 'SHA256SUMS'))
-          index['files'] = [{'path': name, 'git_blob_sha': blob(name), 'bytes': Path(name).stat().st_size} for name in paths]
+          index['files'] = [index_entry(name) for name in paths]
           write('source-index.json', json.dumps(index, ensure_ascii=False, indent=2) + '\n')
           PY
           if ! git diff --quiet -- progress.json; then
