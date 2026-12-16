@@ -703,3 +703,5 @@ XZ065—070及XZ092完成数学复核，36/500数学通过，464待审，最终�
 2026-12-16 第一轮续审 ZM001—040：累计440题数学通过、60题待审，证明40/100，最终冻结0/500；64项实际局部断言通过。新增三组包含性重合，详见 [终审记录](audit/final-review-round1.md)。[最近已验收候选PDF ZIP（283页）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49813353912/artifacts/17009140238) · [构建记录](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49813353912)。
 
 2026-12-16 第一轮续审 ZM041—070：累计470题数学通过、30题待审，证明70/100，最终冻结0/500；93项局部实际断言通过。新增难度与机制候选见 [终审记录](audit/final-review-round1.md)。下一批完成剩余证明题。
+
+2026-12-16 第一轮结项：500/500题数学通过，五题型各100/100，最终冻结0/500。本轮ZM071—100实际67项局部断言通过。难度/范围待整改110题、实质去重候选122题、确认重合10题；转入第二轮集中整改。详见 [终审记录](audit/final-review-round1.md)。
