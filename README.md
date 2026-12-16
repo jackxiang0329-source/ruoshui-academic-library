@@ -21,8 +21,10 @@
 
 ### 物理与工程
 
-- [统一物理资源库 · 物理译著](https://github.com/jackxiang0329-source/ruoshui-physics-bank/tree/main/translations)（唯一维护入口；[旧路径迁移说明](physics/translations/README.md)）
+- [统一物理资源库 · 物理译著](https://github.com/jackxiang0329-source/ruoshui-physics-bank/tree/main/translations)（唯一维护入口；[双语书目](https://github.com/jackxiang0329-source/ruoshui-physics-bank/blob/main/translations/CATALOG.md) · [图书项目](https://github.com/jackxiang0329-source/ruoshui-physics-bank/blob/main/translations/books/README.md) · [翻译流程](https://github.com/jackxiang0329-source/ruoshui-physics-bank/blob/main/translations/docs/translation-workflow.md) · [迁移审计](docs/migration-audit/ruoshui-physics-trans.txt) · [原迁移说明（固定快照）](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/afdefb52d541caa58e8eb8b4ada27532fad202ad/physics/translations/README.md)）
 - [电工电子](engineering/electrical-electronics/README.md)
+
+物理译著已迁入物理资源库，原目录1471个 blob 的对应路径在迁移时全部存在，其中1469个 SHA 一致；README 与增量构建脚本为目标库更新版。旧目录完整内容见[迁移前固定快照](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/d9c9f978cb24565f864f7403d020d09695a30c89/physics/translations)。本库不再保留空壳 `physics/translations/`，正式编译仍以目标库实际验收为准。
 
 ## 维护与审计
 
