@@ -35,3 +35,7 @@
 历史 `qa/verify_ch01_ch02_editorial.py` 至 `qa/verify_whole_book.py` 的12份章节/全书 QA 程序，已原样归入 `qa/verify_chapters_archive.py`（12→1）。每份原始 Git Blob SHA-1 和 UTF-8 字节数均独立保存和核对；执行时使用独立 Python 解释器，复原旧路径和 `source_fragments.py` 导入目录，原数学及语言断言未删改。原 `qa/source_fragments.py` 工具仍保持为独立文件。
 
 使用 `python3 qa/verify_chapters_archive.py --verify-only` 核验十二份归档，`python3 qa/verify_chapters_archive.py` 顺序执行全部，或 `python3 qa/verify_chapters_archive.py verify_ch03.py` 单独执行原第3章检查。GitHub Actions 对原有每一个章节专项入口逐项改向统一脚本，仍保留原执行次序。此前文档出现的旧文件名可从 Git 历史恢复。没有更动书籍正文、图形或数学条件，实际远端 Python/LaTeX/PDF 验收仍须后续成功日志证明。
+
+## 公共排版依赖（2026-12-16）
+
+现行 `elegantbook.cls` 已改为指向 [根公共模板](../../../../vendor/shared-book-assets/elegantbook-56c7dc44.cls) 的相对 Git 符号链接；原类文件 Git Blob SHA `56c7dc4498983ffe55f59159edb147a754e84139` 保持一致。整理前提交 `4304ad31d5edb2391f929f1f38e5b45ce03f2a1a`。原始官方类、备用类、书稿、图形和历史质检不变（如项目原有）。Windows 检出须支持符号链接，独立分发须解引用；本次仅验证结构及类文件字节一致性，不代表重新编译通过。

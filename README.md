@@ -117,3 +117,14 @@ Elaydi 与 Mickens 两书的类文件逐字节一致（原 Git Blob SHA `3633814
 | [unsolved-number-theory-geometry-zh](mathematics/translations/books/unsolved-number-theory-geometry-zh/README.md) | [elegantbook-a4306b38.cls](vendor/shared-book-assets/elegantbook-a4306b38.cls) |
 
 原始类文件 SHA 分别为 `802a08bc1016a09b686a5f01cac37ddeefc6d20a`、`a4306b38e6bb78e46836f17f8760fa3b8693c30f`。整理前固定提交 `decde41d2b7e2e353aee6d80f59acd6f6441017d`；原项目编译入口、书稿、PDF、版权、迁移门禁及既有审校结论不变。Windows 检出与独立打包遵循上述符号链接要求；本批尚未进行整书 XeLaTeX 复编。
+
+### 字体适配版与兼容版分类收敛（2026-12-16）
+
+两个现行排版版本分别固定于 [ElegantBook 4.7 字体适配版](vendor/shared-book-assets/elegantbook-56c7dc44.cls)（`56c7dc4498983ffe55f59159edb147a754e84139`）和 [自包含 ctexbook 兼容版](vendor/shared-book-assets/elegantbook-bc8e21a0.cls)（`bc8e21a0096b047c03a01810d9091dd4bc7212fa`，非官方 ElegantBook）。四部书稿的原 `elegantbook.cls` 入口使用相对 Git 符号链接，不改变类文件内容或正文。原始官方类文件、回滚备用类文件、版权、图形、PDF 与历史质检均保留，不以兼容版替代官方适配版。
+
+- [mooculus-calculus-zh](mathematics/analysis/translations/mooculus-calculus-zh/README.md) → `vendor/shared-book-assets/elegantbook-56c7dc44.cls`
+- [proofs-long-form-zh](mathematics/translations/books/proofs-long-form-zh/README.md) → `vendor/shared-book-assets/elegantbook-56c7dc44.cls`
+- [cornucopia-quadrilaterals-zh](mathematics/translations/books/cornucopia-quadrilaterals-zh/README.md) → `vendor/shared-book-assets/elegantbook-bc8e21a0.cls`
+- [math-made-visual-cn](mathematics/translations/books/math-made-visual-cn/README.md) → `vendor/shared-book-assets/elegantbook-bc8e21a0.cls`
+
+整理前提交 `4304ad31d5edb2391f929f1f38e5b45ce03f2a1a`。Windows 检出须启用 Git 符号链接；单独分发书稿须解引用。实际整书复编仍待验收。

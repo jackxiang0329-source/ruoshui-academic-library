@@ -1,0 +1,40 @@
+%% Project-local ElegantBook-inspired book class (NOT the official ElegantLaTeX distribution).
+%% A self-contained fallback to ensure this Chinese translation compiles offline with TeX Live.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{elegantbook}[2026/10/21 ElegantBook-inspired Chinese A4 book style]
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexbook}}
+\ProcessOptions\relax
+\LoadClass[a4paper,UTF8,11pt,openany]{ctexbook}
+\RequirePackage{geometry}
+\geometry{top=27mm,bottom=24mm,inner=25mm,outer=22mm,headheight=15pt,headsep=8mm,footskip=11mm}
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{hyperref}
+\RequirePackage{amsthm}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\definecolor{elegantblue}{HTML}{156E8B}
+\definecolor{elegantdeep}{HTML}{173B50}
+\definecolor{elegantgold}{HTML}{B38A47}
+\definecolor{elegantpale}{HTML}{E9F2F5}
+\definecolor{elegantink}{HTML}{25313C}
+\color{elegantink}
+\ctexset{chapter={name={第,章},number=\arabic{chapter},beforeskip=0pt,afterskip=20pt}}
+\titleformat{\chapter}[display]
+ {\normalfont\bfseries\color{elegantdeep}}{\hfill\fontsize{32}{32}\selectfont\color{elegantblue}\thechapter\rule[-2pt]{.65\textwidth}{1.1pt}}
+ {7pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-5pt}{25pt}
+\titleformat{\section}{\Large\bfseries\color{elegantblue}}{\thesection}{.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{elegantdeep}}{\thesubsection}{.65em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\footnotesize\color{elegantdeep}\nouppercase{\leftmark}}
+\fancyhead[RO]{\footnotesize\color{elegantdeep}\nouppercase{\rightmark}}
+\fancyfoot[C]{\color{elegantblue}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\color{elegantblue}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\hypersetup{colorlinks=true,linkcolor=elegantblue,urlcolor=elegantblue,bookmarksnumbered=true}
+\tcbset{visualnote/.style={enhanced,breakable,colback=elegantpale,colframe=elegantblue!30,boxrule=.4pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm}}

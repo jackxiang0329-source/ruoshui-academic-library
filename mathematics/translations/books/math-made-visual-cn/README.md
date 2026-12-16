@@ -43,3 +43,7 @@
 ## 2026-10-29：六份源码、插图目录和术语质检无损归档
 
 原 `validate_sources.py`、`validate_part1_figures.py`、`validate_parts2_3_figures.py`、`validate_bibliography_index.py`、`validate_final_book.py`、`validate_terminology.py` 的全部原始Python代码逐字归入 `validate_source_and_figures_archive.py`，保留各自Git Blob SHA-1、UTF-8字节数、历史文件名，**6→1、减少5份实际文件**。恢复250张图后，`restore_figures.sh` 先执行 `python3 validate_source_and_figures_archive.py --verify-only`，再按原顺序在独立子进程中执行全部六项；旧名也可以作为位置参数进行单项复测。原 `validate_strict_final_crosscheck.py`、数学QA五组归档、六连方枚举及PDF核验仍独立执行。没有因归并而放松图像、数学或出版QA条件；此次仅提交源码，并未完成新增PDF逐页校验。
+
+## 公共排版依赖（2026-12-16）
+
+现行 `elegantbook.cls` 已改为指向 [根公共模板](../../../../vendor/shared-book-assets/elegantbook-bc8e21a0.cls) 的相对 Git 符号链接；原类文件 Git Blob SHA `bc8e21a0096b047c03a01810d9091dd4bc7212fa` 保持一致。整理前提交 `4304ad31d5edb2391f929f1f38e5b45ce03f2a1a`。原始官方类、备用类、书稿、图形和历史质检不变（如项目原有）。Windows 检出须支持符号链接，独立分发须解引用；本次仅验证结构及类文件字节一致性，不代表重新编译通过。

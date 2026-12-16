@@ -131,3 +131,7 @@ python3 qa_remaining_archive.py qa_remaining_6_final.py
 ## 2026-11-30 第6—15章正式正文合订
 
 10份原正文合并为 `chapters/chapters-06-10.tex` 与 `chapters/chapters-11-15.tex`，净减8；整书0—15章现在只用四个连续正文文件。回读逐段计算Git blob SHA，16/16原章节一致（含此前六章）。答案、插图、术语与数学内容不变。原检查脚本通过现有 `qa_reader_backmatter_archive.py` 中的临时复核目录恢复旧章节路径，正式源码树不再生成散文件；同步校正答案静态检查的实际导入数量（四个正文、答案和书末共六项）。新版Python检查器与实际XeLaTeX仍待执行。
+
+## 公共排版依赖（2026-12-16）
+
+现行 `elegantbook.cls` 已改为指向 [根公共模板](../../../../vendor/shared-book-assets/elegantbook-56c7dc44.cls) 的相对 Git 符号链接；原类文件 Git Blob SHA `56c7dc4498983ffe55f59159edb147a754e84139` 保持一致。整理前提交 `4304ad31d5edb2391f929f1f38e5b45ce03f2a1a`。原始官方类、备用类、书稿、图形和历史质检不变（如项目原有）。Windows 检出须支持符号链接，独立分发须解引用；本次仅验证结构及类文件字节一致性，不代表重新编译通过。
