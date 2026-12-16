@@ -1,0 +1,73 @@
+% V17: final-depth modules, placed inside the corresponding chapters.
+\newcommand{\vSeventeenA}{
+\Needspace{14\baselineskip}
+\subsection*{辛普森公式的精确性与可证误差}
+\begin{theorybox}{从三次多项式到四阶误差控制}
+设 $f\in C^4[c-h,c+h]$，$h>0$，记 $S_h=h[f(c-h)+4f(c)+f(c+h)]/3$。对 $1,t,t^2,t^3$（$t=x-c$）逐一积分，可知该公式对三次以下多项式精确。设 $M=\max|f^{(4)}|$，在 $c$ 处取三次泰勒多项式 $p$，则 $|f(c+t)-p(c+t)|\le M|t|^4/24$。因此
+\begin{align*}
+\left|\int_{c-h}^{c+h}f(x)dx-S_h\right|
+&\le \frac M{24}\int_{-h}^{h}t^4dt+\frac{h}{3}\frac{2Mh^4}{24}\\
+&=\frac{2Mh^5}{45}.
+\end{align*}
+若 $[a,b]$ 等分为偶数 $n$ 段，$h=(b-a)/n$，每相邻两段组成一个面板，累计得到复合辛普森误差上界 $M(b-a)h^4/45$。这是一个易于直接证明的保守上界，并非经典最优常数 $1/180$；但同样揭示四阶误差量级。若四阶导数的上界不存在，则不能直接套用本估计。
+\end{theorybox}
+\begin{workedexample}\textbf{基础：误差的精确计算。} 对 $f(x)=x^4$ 在 $[-1,1]$ 使用单面板辛普森公式，$S_1=2/3$，而真值为 $2/5$，误差 $S_1-I=4/15$。一般面板中，四次项的误差为 $4h^5/15$；对 $[0,1]$ 的 $x^4$，任意偶数 $n$ 的复合误差为 $(n/2)(4/15)n^{-5}=2/(15n^4)$。因三次以下项均被精确积分，平移面板中心不影响该误差。将步长减半时误差缩小至原来的 $1/16$。
+\end{workedexample}
+\begin{workedexample}\textbf{提高：预先确定计算量。} 近似 $I=\int_0^1\cos(x)dx$ 并保证误差小于 $10^{-5}$。四阶导数为 $\cos x$，故 $M\le1$。由保守误差估计 $|I-S_n|\le 1/(45n^4)$；取偶数 $n=8$，上界为 $1/184320<10^{-5}$。实际计算只需九个节点值。公式对奇数个等距子区间不适用，不能为了减少节点任意选取奇数 $n$。
+\end{workedexample}
+\begin{pitfall} 两次不同步长得到的近似值相近，并不自动证明二者都接近真值。误差估计必须来自导数上界、收敛定理或经证明的渐近关系。
+\end{pitfall}
+\textbf{训练与解答。} 在 $[0,1]$ 上近似 $\int_0^1e^x dx$，用上述保守界保证误差小于 $10^{-4}$。因 $e^x<3$，误差小于 $1/(15n^4)$；取 $n=6$，得 $1/19440<10^{-4}$。
+}
+\newcommand{\vSeventeenB}{
+\Needspace{14\baselineskip}
+\subsection*{初值问题的响应积分与能量估计}
+\begin{theorybox}{零初值强迫振动的积分表达式}
+设 $\omega>0$、$q$ 连续。对 $y''+\omega^2y=q(t)$、$y(0)=y'(0)=0$，令
+\[y(t)=\frac1\omega\int_0^t\sin(\omega(t-s))q(s)ds.\]
+由变上限积分求导，第一阶导数为 $\int_0^t\cos(\omega(t-s))q(s)ds$；第二阶导数为 $q(t)-\omega\int_0^t\sin(\omega(t-s))q(s)ds$，故方程及初值均成立。若初值为 $y(0)=A,y'(0)=B$，还应加齐次解 $A\cos\omega t+(B/\omega)\sin\omega t$。若两个解具有相同初值，则差 $u$ 满足齐次方程且初始能量 $E=(u'^2+\omega^2u^2)/2=0$；因 $E'=u'(u''+\omega^2u)=0$，得 $u\equiv0$。因此公式给出唯一解，而非仅一个特解。
+\end{theorybox}
+\begin{workedexample}\textbf{基础：阶跃后的常外力。} 求 $y''+9y=6$、$y(0)=y'(0)=0$。由积分表达式，$y=2\int_0^t\sin(3(t-s))ds=\tfrac23(1-\cos3t)$。直接计算 $y'=2\sin3t$、$y''=6\cos3t$，代入原方程得到常数 $6$，同时验证两个初值。其振动中心为静平衡位置 $2/3$，而不是零点。
+\end{workedexample}
+\begin{workedexample}\textbf{提高：阻尼方程的能量单调性。} 对 $y''+2\gamma y'+\omega^2y=0$（$\gamma>0$），定义 $E=(y'^2+\omega^2y^2)/2$，求导得 $E'=-2\gamma y'^2\le0$。以 $y''+2y'+y=0$、$y(0)=1,y'(0)=0$ 为例，重根为 $-1$，解为 $(1+t)e^{-t}$，$y'=-te^{-t}$。故 $E(0)=1/2$，$E'=-2t^2e^{-2t}$；积分 $\int_0^\infty2t^2e^{-2t}dt=1/2$，能量耗散与最终能量零完全相符。仅由 $E'\le0$ 可知能量有极限，但极限是否为零还需附加论证。
+\end{workedexample}
+\begin{pitfall} 初值不为零时，只写响应积分会遗漏齐次部分。若外力频率恰与固有频率一致，积分表达式仍然有效，无需除以为零的频率差。
+\end{pitfall}
+\textbf{训练与解答。} 求 $y''+4y=\sin2t$、$y(0)=y'(0)=0$。取共振特解 $-t\cos2t/4$，其初始导数为 $-1/4$，加齐次项 $\sin2t/8$，得到 $y=\sin2t/8-t\cos2t/4$；代回并核对两个初值即可。
+}
+\newcommand{\vSeventeenC}{
+\Needspace{14\baselineskip}
+\subsection*{乘积与商变量的非线性换元}
+\begin{theorybox}{第一象限的双曲坐标}
+在 $x,y>0$ 内取 $u=xy,v=x/y$。反解为 $x=\sqrt{uv},y=\sqrt{u/v}$，其中 $u,v>0$；两映射连续可微且互逆。计算正向雅可比
+\[\det\frac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}y&x\\1/y&-x/y^2\end{vmatrix}=-2v.\]
+故 $dxdy=du\,dv/(2v)$。曲线 $xy=\text{常数}$ 与 $x/y=\text{常数}$ 分别变为坐标直线，适合处理双曲线和射线围成的区域。若跨越坐标轴，反解不再单值，须按象限拆分；不能只因代数方程形式相同就将区域合并。
+\end{theorybox}
+\begin{workedexample}\textbf{基础：曲边四边形面积。} 设 $D=\{x,y>0,1\le xy\le4,1\le x/y\le9\}$。变换后为矩形 $1\le u\le4,1\le v\le9$，故
+\[|D|=\int_1^4du\int_1^9\frac{dv}{2v}=3\ln3.\]
+也可按固定 $v$ 的射线理解，边界两条双曲线对应径向内外端点，雅可比反映射线的非均匀伸缩。
+\end{workedexample}
+\begin{workedexample}\textbf{综合：对称比值与加权积分。} 在 $D_0=\{x,y>0,1\le xy\le4,1/4\le x/y\le4\}$ 上求 $\iint_{D_0}(x^2+y^2)dA$。因 $x^2+y^2=u(v+v^{-1})$，换元后为
+\[\frac12\int_1^4u\,du\int_{1/4}^{4}(1+v^{-2})dv=\frac{225}{8}.\]
+区域在交换 $x,y$ 后不变，故 $\iint x^2dA=\iint y^2dA=225/16$。另行计算 $x^2=uv$，积分为 $\tfrac12\int_1^4u\,du\int_{1/4}^{4}dv=225/16$，结果一致。
+\end{workedexample}
+\begin{pitfall} 正向雅可比与逆向雅可比互为倒数而不是同一个量；面积元应取绝对值。若将 $-2v$ 直接乘在 $du\,dv$ 上，将同时出现方向和伸缩两类错误。
+\end{pitfall}
+\textbf{训练与解答。} 在第一个区域 $D$ 上求 $\iint_Dxy\,dA$。被积函数化为 $u$，积分为 $\int_1^4u\,du\int_1^9dv/(2v)=\tfrac{15}{2}\ln3$。
+}
+\newcommand{\vSeventeenD}{
+\Needspace{14\baselineskip}
+\subsection*{傅里叶部分和的最佳平方逼近}
+\begin{theorybox}{正交投影与 Bessel 不等式}
+对 $[-\pi,\pi]$ 上平方可积的实函数 $f$，定义 $\langle f,g\rangle=\pi^{-1}\int_{-\pi}^{\pi}fg\,dx$，$\|f\|^2=\langle f,f\rangle$。由三角函数正交性，常函数 $1$ 的平方范数为 $2$，其余 $\cos nx,\sin nx$（$n\ge1$）的平方范数均为 $1$。设 $S_N=a_0/2+\sum_{n=1}^N(a_n\cos nx+b_n\sin nx)$ 为傅里叶部分和，则残差 $f-S_N$ 与所有次数不超过 $N$ 的三角多项式正交。因此任意此类多项式 $T$ 满足
+\[\|f-T\|^2=\|f-S_N\|^2+\|S_N-T\|^2.\]
+故 $S_N$ 是唯一的最佳平方逼近多项式。取 $T=0$，得到 $a_0^2/2+\sum_{n=1}^N(a_n^2+b_n^2)\le\|f\|^2$；令 $N\to\infty$ 即 Bessel 不等式。将不等式改为等式还需要三角函数系完备性等额外结论，不能只凭有限项正交性推出。
+\end{theorybox}
+\begin{workedexample}\textbf{基础：平方误差的精确值。} 令 $f(x)=2+3\cos x-\sin2x+2\cos3x$。求一次三角多项式的最佳平方逼近。由正交性，$S_1=2+3\cos x$，残差为 $-\sin2x+2\cos3x$。按上述归一化内积，最小平方误差为 $1+4=5$，通常未归一化的积分平方误差为 $5\pi$。若仅调整常数使最大绝对误差最小，则是另一个优化问题，不受该结论直接支配。
+\end{workedexample}
+\begin{workedexample}\textbf{提高：不借助无穷级数和公式的上界。} 令 $f(x)=x$（$-\pi<x<\pi$），按周期延拓。奇性使 $a_0=a_n=0$；分部积分得 $b_n=2(-1)^{n+1}/n$，而 $\|f\|^2=2\pi^2/3$。于是对任意 $N$ 有 $4\sum_{n=1}^N1/n^2\le2\pi^2/3$，从而 $\sum_{n\ge1}1/n^2\le\pi^2/6$。最佳平方误差恰为 $2\pi^2/3-4\sum_{n=1}^N1/n^2$。此处只用 Bessel 不等式，若进一步应用 Parseval 等式可得到级数的精确和，但那是额外定理的应用。
+\end{workedexample}
+\begin{pitfall} 最佳平方逼近不保证逐点最佳，也不保证一致逼近。在跳跃点，傅里叶级数的和可能为左右极限的平均值；平方积分不受有限个点赋值的影响。
+\end{pitfall}
+\textbf{训练与解答。} 对 $f(x)=1+2\sin x+3\cos2x$ 求仅由常数和一次谐波构成的最佳平方逼近及误差。由正交性得 $T=1+2\sin x$，归一化平方误差为 $9$，普通积分平方误差为 $9\pi$。
+}
