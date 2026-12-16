@@ -65,3 +65,7 @@
 ### 公共 TikZ 排版宏
 
 根 [`vendor/shared-book-assets/base.tex`](vendor/shared-book-assets/base.tex) 集中维护 8 份 Git Blob 完全一致的 `base.tex`（原 SHA：`f60510011786910e3647ccbe68b8f239aba55915`）；原项目入口均为相对 Git 符号链接。题目、书稿、PDF 与历史记录不变。整理前固定提交 `7412f2107b46b492746fcf508de878e045e19576`。Windows 检出和独立打包须遵循上文符号链接要求；各项目实际复编仍待验收。
+
+### 公共封面与标志
+
+在 `vendor/shared-book-assets/` 集中维护完全一致的资源：`cover.jpg`（4 份）、`logo-blue.png`（5 份）和 `cover-design.tex`（6 份）。原路径保留相对 Git 符号链接，不修改其他定制封面、题目、正文及 PDF。各资源保持原 Git Blob SHA；整理前固定提交 `c2d65e798f87d66279d449aa6e2278e1123dab1c`。Windows 检出、独立打包仍遵循上文要求，实际复编待验收。
