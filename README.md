@@ -69,3 +69,15 @@
 ### 公共封面与标志
 
 在 `vendor/shared-book-assets/` 集中维护完全一致的资源：`cover.jpg`（4 份）、`logo-blue.png`（5 份）和 `cover-design.tex`（6 份）。原路径保留相对 Git 符号链接，不修改其他定制封面、题目、正文及 PDF。各资源保持原 Git Blob SHA；整理前固定提交 `c2d65e798f87d66279d449aa6e2278e1123dab1c`。Windows 检出、独立打包仍遵循上文要求，实际复编待验收。
+
+### 公共定制模板
+
+数学分析、讲义、译著的公共模板目录中，完全一致的两组 ElegantBook 定制类文件（3 份、2 份）分别集中至 `vendor/shared-book-assets/`。原模板入口保留相对 Git 符号链接，类文件按原 SHA 区分；不修改各书项目内定制类、书稿、PDF 或版权文件。整理前固定提交 `17553842f0017560d3e1849fa304cfbf780d8612`，实际复编尚未验收。
+
+| 原模板入口 | 唯一公共模板 |
+|---|---|
+| `mathematics/analysis/templates/elegantbook/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-53b8cc06.cls` |
+| `mathematics/lecture-notes/templates/elegantbook/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-53b8cc06.cls` |
+| `mathematics/translations/templates/elegantbook/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-53b8cc06.cls` |
+| `mathematics/analysis/templates/elegantbook-legacy/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-802a08bc.cls` |
+| `mathematics/lecture-notes/templates/elegantbook-legacy/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-802a08bc.cls` |
