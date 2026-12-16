@@ -1,11 +1,11 @@
 # 质量记录
 
-## V16.0（源码；整书未复编）
+## V16.0
 
 - 基线 `f43f7aa6af2d05fd2b931fef1237bd0175eb0a23`（V15.0 正式 PDF 已发布，189页，238项整书回归通过）。保留82节、12张知识框架图、ElegantBook 4.7 及原水印；在第1、3、5、8、11、12章深化专题中新增6组模块，包括6个理论框、18个例题、12道训练及解答、6个辨析框，累计468个例题模块及164道训练题。
 - `sections/v16.tex` SHA-256：`5e49c038e604d19b8e3c0864097db32170407acd9e9fe516a8a41bc0baee8ef1`。独立 ctexart/tcolorbox 测试载体实际 XeLaTeX 编译成功，6页，全文解析通过，日志无 Overfull、缺字或编译错误；全部6页渲染检查。不是正式整书验收。
-- `verify_v16.py` 实际执行 26/26 PASS；既有238项本轮未重新执行。新增证明和条件经编写复核，尚无独立数学终审。
-- 本轮保留上一正式 PDF V15.0（189页）及其 BUILD.log，V16.0 全书页数未知。
+- `verify_v16.py` 实际执行 26/26 PASS；既有238项及新增26项已在本次整书 CI 全部重跑通过。新增证明和条件经编写复核，尚无独立数学终审。
+- 整书 XeLaTeX/Biber/xdvipdfmx 实际编译通过，195页；目录、书签稳定，全文解析通过。构建：https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/49765186425。PDF SHA-256：907d3da08f00cba1b6c43315e37d4de10791777fd49dcffbfecf87c0b17bc266。尚未逐页视觉终审或独立数学终审。
 
 ## V15.0
 
