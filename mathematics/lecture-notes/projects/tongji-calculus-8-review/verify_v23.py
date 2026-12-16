@@ -1,0 +1,22 @@
+import sympy as s
+x,u,e=s.symbols('x u eps', positive=True)
+p=s.symbols('p', real=True)
+checks=[]
+def check(name,lhs,rhs):
+    assert s.simplify(lhs-rhs)==0,(name,lhs,rhs)
+    checks.append(name)
+check('step primitive left derivative',s.diff(-x-1,x),-1)
+check('step primitive right derivative',s.diff(x-1,x),1)
+check('step primitive continuity',(-x-1).subs(x,0),(x-1).subs(x,0))
+check('step primitive initial value',(-x-1).subs(x,-1),0)
+check('integrable pole truncated area',s.integrate(x**s.Rational(-1,2),(x,e,1)),2*(1-s.sqrt(e)))
+check('integrable pole bilateral limit',2*s.limit(2*(1-s.sqrt(e)),e,0,dir='+'),4)
+check('exponential reflection identity',1/(1+s.exp(u))+1/(1+s.exp(-u)),1)
+check('exponential reflection integral',s.integrate(1/(1+s.exp(2*x-1)),(x,0,1)),s.Rational(1,2))
+check('iterated logarithm substitution',s.diff(1+s.log(s.log(x)),x),1/(x*s.log(x)))
+check('iterated logarithm lower limit',(1+s.log(s.log(x))).subs(x,s.E),1)
+check('power primitive',s.diff(u**(1-p)/(1-p),u),u**(-p))
+check('rational polynomial division',x**3/(1+x),x*x-x+1-1/(1+x))
+check('weighted logarithm integral',s.integrate(x*x*s.log(1+x),(x,0,1)),2*s.log(2)/3-s.Rational(5,18))
+for name in checks: print('PASS:',name)
+print(f'{len(checks)}/{len(checks)} PASS')
