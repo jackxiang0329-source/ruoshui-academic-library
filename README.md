@@ -100,3 +100,7 @@
 - [steinerberger-unreasonable-elegance-zh](mathematics/translations/books/steinerberger-unreasonable-elegance-zh/README.md)
 
 整理前固定提交 `b3d95c58e320220a965c08984ff494ab578be0d9`。此次未修改正文、PDF、原始资料、版权或既有数学审校结论。Windows 检出及独立打包须解引用；实际全书复编尚未验收。该 SHA 的实体类文件在本库仅保留一份。
+
+### 差分方程两书共用定制类
+
+Elaydi 与 Mickens 两书的类文件逐字节一致（原 Git Blob SHA `3633814560a556495f637f70b01be07f93cb12d0`），现集中至 [公共模板](vendor/shared-book-assets/elegantbook-36338145.cls)，保留原相对路径符号链接。两书现有构建及验证脚本仍以各自 `elegantbook.cls` 为入口；Windows 检出、独立打包须解引用。基线 `bb800711e8a4b9248daeb8966bdbf308e7732b99`，未改正文、PDF、版权或数学审校结论，尚未执行全书复编。
