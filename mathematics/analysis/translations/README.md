@@ -42,4 +42,4 @@
 
 [双语书目数据](catalog.json) · [翻译与出版规范](../docs/math-book-quality-standard.md)
 
-带 `.migration-pending` 的项目保留原来的出版验收门槛。各书编译方式与稿件状态见工程说明。MOOCULUS 历史 PDF 可从[原 Release](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/book-mooculus-calculus-zh-latest)下载，后续构建见[本仓库 Actions](https://github.com/jackxiang0329-source/ruoshui-math-analysis/actions)。
+带 `.migration-pending` 的项目保留原来的出版验收门槛。各书编译方式与稿件状态见工程说明。MOOCULUS 历史 PDF 可从[原 Release](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases/tag/book-mooculus-calculus-zh-latest)下载，后续构建须核实根工作流是否启用，见[本仓库 Actions](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。

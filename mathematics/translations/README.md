@@ -2,11 +2,11 @@
 
 > 数学著作中文翻译、数学内容审校、插图复绘与 ElegantBook / XeLaTeX 排版的长期维护仓库。
 
-本仓库为 **Private**，主要保存可追溯的译稿源码、图形、术语和质量记录。**译稿完成、源码检查通过、PDF 编译成功、出版级终审通过是不同状态**，不能相互替代。
+本目录为综合学术文库的数学译著分区，主要保存可追溯的译稿源码、图形、术语和质量记录。**译稿完成、源码检查通过、PDF 编译成功、出版级终审通过是不同状态**，不能相互替代。
 
 **快速导航**
 
-[📚 中英双语书目](CATALOG.md) · [图书项目目录](books/README.md) · [差分方程双书编译状态](docs/difference-equations-compile-status.md) · [统一质量标准](docs/math-book-quality-standard.md) · [协作规则](AGENTS.md) · [翻译流程](docs/translation-workflow.md) · [Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions) · [Releases](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases)
+[📚 中英双语书目](CATALOG.md) · [图书项目目录](books/README.md) · [差分方程双书编译状态](docs/difference-equations-compile-status.md) · [统一质量标准](docs/math-book-quality-standard.md) · [协作规则](AGENTS.md) · [翻译流程](docs/translation-workflow.md) · [Actions](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions) · [历史 Releases](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases)
 
 ## 一、主要翻译项目
 
@@ -19,7 +19,7 @@
 | **《差分方程导论》**（Saber Elaydi，第三版） | [项目](books/elaydi-difference-equations-zh/) · [进度](books/elaydi-difference-equations-zh/progress.md) · [质检](books/elaydi-difference-equations-zh/quality-check.md) | 10 章源码已按章合并；合并后仍需重新完整编译及数学、视觉终审 |
 | **《差分方程：理论、应用与进阶专题》**（Ronald E. Mickens，第三版） | [项目](books/mickens-difference-equations-zh/) · [进度](books/mickens-difference-equations-zh/progress.md) · [质检](books/mickens-difference-equations-zh/quality-check.md) | 9 章源码已按章合并；合并后仍需重新完整编译及数学、视觉终审 |
 
-两书使用独立的 `main.tex` 与 ElegantBook 类文件。历史上分别实编出的 **270 页 / 325 页** A4 PDF 属于**按章合并前**的源码版本，不能作为当前主分支的编译验收结论；成品是否已上传、工作流是否成功及后续处理，以 [编译与交付状态](docs/difference-equations-compile-status.md) 和 [Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions) 为准。
+两书使用独立的 `main.tex` 与 ElegantBook 类文件。历史上分别实编出的 **270 页 / 325 页** A4 PDF 属于**按章合并前**的源码版本，不能作为当前主分支的编译验收结论；成品是否已上传、工作流是否成功及后续处理，以 [编译与交付状态](docs/difference-equations-compile-status.md) 和 [Actions](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions) 为准。
 
 ### 数学可视化、几何与数学小品
 
@@ -96,8 +96,8 @@ python3 scripts/update_book_catalog.py --check
 ## 四、LaTeX 编译与 PDF
 
 - **排版基准：** 官方 ElegantBook 4.7、A4、XeLaTeX；使用可追溯的 TeX/TikZ 图形与规范的中文术语。部分历史项目仍有兼容类文件，应逐书验证，不可直接批量替换。
-- **普通图书：** 查看 [Build changed math books](.github/workflows/build-pdf.yml)；主要针对修改过的 TeX/图形进行构建。纯进度 Markdown 变更通常不重编 PDF。
-- **差分方程双书：** 使用 [专用工作流](.github/workflows/build-difference-books.yml)，或在具备 TeX Live、XeLaTeX、latexmk、中文字体和相关宏包的环境中执行：
+- **普通图书：** 参考原子项目工作流 [Build changed math books](.github/workflows/build-pdf.yml)；主要针对修改过的 TeX/图形进行构建。纯进度 Markdown 变更通常不重编 PDF。
+- **差分方程双书：** 参考原子项目 [专用工作流](.github/workflows/build-difference-books.yml)，或在具备 TeX Live、XeLaTeX、latexmk、中文字体和相关宏包的环境中执行：
 
 ```bash
 python3 scripts/verify_difference_books.py
@@ -107,7 +107,7 @@ python3 scripts/build_difference_books.py
 
 仅编译一本时可追加 `--book elaydi-difference-equations-zh` 或 `--book mickens-difference-equations-zh`。只有在实际构建、检查通过并确认工作树条件符合要求后，才按专用脚本说明考虑 `--push`；它会写入 PDF 文件，不应当作无副作用的测试选项。
 
-**下载与验收：** 进入 [Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions) 查看当前运行结果、构建日志和临时 Artifacts；进入 [Releases](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases) 查看已有版本。私有仓库文件需要相应访问权限。历史 Release 的存在**不证明最新源码已编译或出版终审通过**。
+**下载与验收：** 子目录中的历史工作流不会自动执行，须在根工作流启用并实际验收。进入 [Actions](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions) 查看当前运行结果、构建日志和临时 Artifacts；进入 [历史 Releases](https://github.com/jackxiang0329-source/ruoshui_math_tran/releases) 查看已有版本。历史私有仓库文件需要相应访问权限。历史 Release 的存在**不证明最新源码已编译或出版终审通过**。
 
 ## 五、质量标准与维护边界
 

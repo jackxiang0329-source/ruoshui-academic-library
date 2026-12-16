@@ -70,7 +70,7 @@ def render(data):
     lines = [
         "# 三千弱水 · 数学译著总目录 / Mathematics Translation Catalog",
         "",
-        f"> 最后核对：{date}。本目录列出仍在此仓库维护的图书工程。数学分析译著见[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/translations)。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。",
+        f"> 最后核对：{date}。本目录列出仍在此仓库维护的图书工程。数学分析译著见[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis/translations)。表格所列翻译或质检进度来自书籍台账；**未合并 PR 与 main 分支、源码录入与完整数学质检、Release 与最新工作稿，均不可混为一谈**。",
         "",
         f"**当前收录：{len(books)} 本**。按 `Ctrl+F` 可搜索中文书名、英文原名、作者或学科。所有英文项目目录名保持不变，以免影响旧链接与自动构建。",
         "",
@@ -106,7 +106,7 @@ def render(data):
         if b.get("release_url"):
             lines.append(f"**PDF：** [已发布版本（私有仓库，需有访问权限）]({b['release_url']})")
         else:
-            lines.append("**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。")
+            lines.append("**PDF：** 暂无已核实的正式 Release，需查看 [综合学术文库 Actions（历史子项目工作流须另行启用）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。")
         if b.get("work_pr"):
             lines.append(f"**尚未合并的续译：** [工作 PR]({b['work_pr']})")
         lines.extend([f"**说明：** {b['notes']}", ""])

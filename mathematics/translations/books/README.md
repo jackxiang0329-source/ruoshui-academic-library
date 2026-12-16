@@ -1,12 +1,12 @@
 # 每本书的目录
 
-- [数学分析译著一览](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis/translations)
+- [数学分析译著一览](../../analysis/translations/README.md)
 
 **先查看 [📚 数学译著总目录](../CATALOG.md)**：提供中文书名、英文原名、作者、内容概览、当前进度与各书链接。新建书籍后必须同时注册到 [`catalog.json`](catalog.json)，运行 `python3 scripts/update_book_catalog.py` 生成索引。
 
-将 `templates/elegantbook/` 整个复制到 `books/<book-id>/`。
+新建书籍使用既有模板与脚本；公共类文件优先复用根 `vendor/` 中已核实的版本。
 
-每本书必须有自己的 `main.tex`。建议保存：
+每个现行书籍工程必须有自己的 `main.tex`。已迁至数学分析分区的九个兼容入口保留 `.moved-to-math-analysis` 标记，不作为独立书籍或构建入口。建议保存：
 
 - `chapters/`：按章节拆分的 TeX 正文，每次只修改正在处理的章节
 - `figures/`：插图，保留清晰、可追溯的命名

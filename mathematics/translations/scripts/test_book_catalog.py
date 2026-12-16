@@ -80,8 +80,10 @@ class CatalogValidationTests(unittest.TestCase):
     def test_render_uses_canonical_repo_and_qa_path(self):
         """The generated catalog must not emit redirected legacy repo links."""
         rendered = catalog.render(self.data)
-        self.assertIn("https://github.com/jackxiang0329-source/ruoshui_math_tran/actions", rendered)
-        self.assertIn("ruoshui_math_tran", rendered)
+        self.assertIn("https://github.com/jackxiang0329-source/ruoshui-academic-library/actions", rendered)
+        self.assertIn("https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis/translations", rendered)
+        self.assertNotIn("https://github.com/jackxiang0329-source/ruoshui_math_tran/actions", rendered)
+        self.assertNotIn("https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/translations", rendered)
         self.assertIn("(books/sample-math-zh/quality-check.md)", rendered)
         self.assertNotIn("github.com/jackxiang0329-source/math_tran/", rendered)
 

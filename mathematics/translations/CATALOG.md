@@ -77,7 +77,7 @@
 **质检说明：** 保留既有章节回归与原出版专项检查；最新 XeLaTeX、独立复编、逐页审校及版权尚未验收。
 
 **源文件：** [本书工程](books/proofs-long-form-zh/) · [进度台账](books/proofs-long-form-zh/progress.md) · [质检记录](books/proofs-long-form-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [综合学术文库 Actions（历史子项目工作流须另行启用）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。
 **说明：** 保留 .migration-pending 发布阻断；不将源码合并视为正式出版。
 
 ### 4. 《数学图标：二十个关键图像的探索》
@@ -93,7 +93,7 @@
 **质检说明：** 原著481组图片六批裁切审核覆盖完成，数学挑战题专项已有40道实质补强。本次按出版要求增强纯LaTeX/TikZ蓝金几何封面，扫描20章正文+20份挑战题+20章解答明确草稿残留，清理第1、6章初译类注释；第5章“等轴双曲线”统一为“直角双曲线”，在定义处保留同义词。新增全项目中文出版静态一致性脚本并接入GitHub CI，沿用官方ElegantBook4.7/A4/缺图硬阻断。**未完成完整481图PDF三遍真实编译及逐页出版级视觉/术语/版权终验，不得视为正式可发行版本。**
 
 **源文件：** [本书工程](books/icons-of-mathematics-zh/) · [进度台账](books/icons-of-mathematics-zh/progress.md) · [质检记录](books/icons-of-mathematics-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [综合学术文库 Actions（历史子项目工作流须另行启用）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。
 **说明：** 2026-10-23私有GitHub main已更新frontmatter/cover-tikz.tex、ch01/ch05/ch06.tex、tools/audit_chinese_publication.py、check-icons-backmatter.yml及出版规范报告qa/publication-polish-2026-10-23.md；只把有证据的过程性文字清除，保留原作者引文和数学题目中的正常表述。仍须解决481原图接入与实际XeLaTeX、索引及全书人工逐页审读。
 
 ### 5. 《数学小品（第一卷、第二卷合订本）》
@@ -109,7 +109,7 @@
 **质检说明：** 2026-10-24第一卷第317题：直接对照英文原PDF物理105页题干和165页评论，严格证明在全R²凸C²及det Hessian=1前提下Hessian必为常数。Phi=x+grad f通过强凸最小化为全局C¹同胚，w的Cayley矩阵对称零迹且谱范数<1，w1−iw2导数有界，Liouville得到全部二次解。半平面g(s,t)=s³/6+t²/(2s)严格凸det Hessian=1但非二次，确认全平面条件不能删。25组精确有理SPD矩阵和20组半平面样本在容器独立核验通过；qa/verify_volume1_317.py已加入Actions，源文关键锚点可远端回读。未取得Actions整套通过及完整XeLaTeX/PDF终验。
 
 **源文件：** [本书工程](books/mathematical-tapas-zh/) · [进度台账](books/mathematical-tapas-zh/progress.md) · [质检记录](books/mathematical-tapas-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [综合学术文库 Actions（历史子项目工作流须另行启用）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。
 **说明：** 本轮推送chapters/volume1-problems-315-333.tex第317题完整Lewy–Liouville证明和局部反例，更新chapters/volume1-original-answers-296-319.tex作者Comment，新增qa/verify_volume1_317.py并接入.github/workflows/build-pdf.yml，且更新quality-check.md、errata.md、progress.md、qa-six-dimensions.md和README。此项是证明债务结清，不是新增原书作者错误；下一优先事项为真实Actions日志、PDF构建、长证明及图形综合验收。
 
 ### 6. 《数学太空漫游：21世纪的立体几何》
@@ -125,7 +125,7 @@
 **质检说明：** 八轮后续源码质检已覆盖第1—10章、129道挑战题与解答，以及参考文献和原著索引；修订10处例题环境与1处原著年代误记。原著插图逐幅、中文版页码索引和整书XeLaTeX/PDF终审仍未完成，不能宣告出版级合格。
 
 **源文件：** [本书工程](books/mathematical-space-odyssey-zh/) · [进度台账](books/mathematical-space-odyssey-zh/progress.md) · [质检记录](books/mathematical-space-odyssey-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [综合学术文库 Actions（历史子项目工作流须另行启用）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。
 **说明：** 源码存于私有仓库，保留原始来源；当前无核实的正式PDF Release，未表示取得公开出版授权。
 
 ### 7. 《数学证明：向高等数学过渡》
@@ -141,7 +141,7 @@
 **质检说明：** 原著第四版全部章节与567条原书答案/提示已录入；书末参考文献16条、图文出处33条、符号索引80条、主题索引407主词/349分项。第10轮已按专项要求改为固定可编辑的A4 TikZ学术封面，统一中文术语表，扫描146份排印章节/答案源码并清理确定的编辑状态语及8.45错误提示，保留原著原有填空和可追溯勘误；术语和行文仍须逐句复核。项目静态/数学自动回归为23组，GitHub Actions在步骤运行前失败，真实XeLaTeX构建、PDF视觉验收、全书数学逐题终审及独立复编均未通过。
 
 **源文件：** [本书工程](books/mathematical-proofs-transition-zh/) · [进度台账](books/mathematical-proofs-transition-zh/progress.md) · [质检记录](books/mathematical-proofs-transition-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [综合学术文库 Actions（历史子项目工作流须另行启用）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。
 **说明：** 基于用户上传的622页第四版PDF；原著译稿仅存放私有仓库，不上传原书PDF；第16—19章为本PDF所附在线章节。
 
 ### 8. 《应用代数：密码学、秘密共享、纠错、数字指纹与压缩》
@@ -157,7 +157,7 @@
 **质检说明：** 原著376/376物理PDF页已完成八轮源级数学审校台账，原著数学勘误M001—M206；八轮后五次遗留问题的具体LaTeX/GAP/术语/图题/索引源码修订已全部推送（5/5）。第五次新添按中文重排真实页码自动生成的中文版目录、编译日志/引用稳定性强制PDF预检及qa/run_publication_acceptance.py逐份数学回归与双份洁净源码各三轮XeLaTeX可执行验收程序。ctexbook双目录四页小样实际三次XeLaTeX成功、A4及链接检查通过，但完整译稿因私有仓库在当前容器无法检出、GAP缺失及GitHub Actions无runner失败（重试attempt2）仍未运行全部Python回归/整书XeLaTeX/真正整书PDF逐页视觉或洁净复编。最终状态：五次修复源码改动已完成，出版级真实验收未完成且明确阻塞。
 
 **源文件：** [本书工程](books/slinko-algebra-for-applications-zh/) · [进度台账](books/slinko-algebra-for-applications-zh/progress.md) · [质检记录](books/slinko-algebra-for-applications-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [综合学术文库 Actions（历史子项目工作流须另行启用）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。
 **说明：** 原著Springer 2020年第二版、376页PDF；源文件位于私有仓库，未提交受版权保护的原版PDF。PDF以远端Actions实际结果为准。
 
 ### 9. 《一学期概率论教程》
@@ -173,7 +173,7 @@
 **质检说明：** 已建立跨章数学质检清单；编译与完整数学终审尚未通过。
 
 **源文件：** [本书工程](books/misiewicz-probability-zh/) · [进度台账](books/misiewicz-probability-zh/progress.md) · [质检记录](books/misiewicz-probability-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [综合学术文库 Actions（历史子项目工作流须另行启用）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。
 **说明：** 私有ElegantBook研读译稿；需进一步核验公式、排版与授权。
 
 ### 10. 《伽罗瓦理论导论》
@@ -189,7 +189,7 @@
 **质检说明：** 78个文件的目标目录Git Tree SHA与来源目录完全相同；不代表图形、XeLaTeX整书构建、全书数学证明和版权许可已通过终验。
 
 **源文件：** [本书工程](books/hernandez-laszlo-galois-theory-zh/) · [进度台账](books/hernandez-laszlo-galois-theory-zh/progress.md) · [质检记录](books/hernandez-laszlo-galois-theory-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [综合学术文库 Actions（历史子项目工作流须另行启用）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。
 **说明：** 历史来源：math-book-translations/图书翻译/伽罗瓦理论导论【Hernandez-Laszlo】；原版源目录Git Tree为18e749ea20dc7ae5e7dfa080cbb8fd3a2bd9b513；原仓库保持不变。
 
 ### 11. 《哥德巴赫猜想：选论》
@@ -205,7 +205,7 @@
 **质检说明：** 迁入文件 SHA 一致；数学推导、出版用 XeLaTeX 编译、PDF 视觉校验及公开授权均未验收。
 
 **源文件：** [本书工程](books/goldbach-conjecture-essays-zh/) · [进度台账](books/goldbach-conjecture-essays-zh/progress.md) · [质检记录](books/goldbach-conjecture-essays-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [综合学术文库 Actions（历史子项目工作流须另行启用）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。
 **说明：** 原项目位于 math-book-translations/图书翻译/哥德巴赫猜想：选论，旧 PDF 原样留存；受 .migration-pending 门禁保护。
 
 ### 12. 《数论中未解决的问题》
@@ -221,7 +221,7 @@
 **质检说明：** 目前仅通过源码和素材 Git SHA 校验；全书数学、中文、图片、XeLaTeX、PDF视觉与授权审查仍待完成。
 
 **源文件：** [本书工程](books/unsolved-number-theory-problems-zh/) · [进度台账](books/unsolved-number-theory-problems-zh/progress.md) · [质检记录](books/unsolved-number-theory-problems-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [综合学术文库 Actions（历史子项目工作流须另行启用）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。
 **说明：** 源目录：math-book-translations/图书翻译/数论中未解决的问题；旧仓库和完整 Git 历史暂保留，迁入工程设置发布门禁。
 
 ### 13. 《未解决的数学问题选编》
@@ -237,7 +237,7 @@
 **质检说明：** 目前仅通过源码和素材 Git SHA 校验；全书数学、中文、图片、XeLaTeX、PDF视觉与授权审查仍待完成。
 
 **源文件：** [本书工程](books/unsolved-mathematical-problems-zh/) · [进度台账](books/unsolved-mathematical-problems-zh/progress.md) · [质检记录](books/unsolved-mathematical-problems-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [综合学术文库 Actions（历史子项目工作流须另行启用）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。
 **说明：** 源目录：math-book-translations/图书翻译/未解决的数学问题；旧仓库和完整 Git 历史暂保留，迁入工程设置发布门禁。
 
 ### 14. 《未解决的数论及几何问题》
@@ -253,7 +253,7 @@
 **质检说明：** 目前仅通过源码和素材 Git SHA 校验；全书数学、中文、图片、XeLaTeX、PDF视觉与授权审查仍待完成。
 
 **源文件：** [本书工程](books/unsolved-number-theory-geometry-zh/) · [进度台账](books/unsolved-number-theory-geometry-zh/progress.md) · [质检记录](books/unsolved-number-theory-geometry-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [综合学术文库 Actions（历史子项目工作流须另行启用）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。
 **说明：** 源目录：math-book-translations/图书翻译/未解决的数论及几何问题；旧仓库和完整 Git 历史暂保留，迁入工程设置发布门禁。
 
 ### 15. 《大学生数学奥林匹克竞赛题集》
@@ -269,7 +269,7 @@
 **质检说明：** 目前仅通过源码和素材 Git SHA 校验；全书数学、中文、图片、XeLaTeX、PDF视觉与授权审查仍待完成。
 
 **源文件：** [本书工程](books/berkovich-math-olympiad-zh/) · [进度台账](books/berkovich-math-olympiad-zh/progress.md) · [质检记录](books/berkovich-math-olympiad-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [综合学术文库 Actions（历史子项目工作流须另行启用）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。
 **说明：** 源目录：math-book-translations/图书翻译/贝尔科维奇大学生数学奥林匹克竞赛题集（俄语翻译）；旧仓库和完整 Git 历史暂保留，迁入工程设置发布门禁。
 
 ### 16. 《差分方程导论》
@@ -317,7 +317,7 @@
 **质检说明：** 原PDF物理第9—544页的前言、七章、附录A、45条书目和243项双语词条已有初译源码。原书数学疑点经局部核查并记录；但所有习题严格求解、逐句逐式校勘、旧图2.4与5.1—5.7准确复绘、XeLaTeX成功构建、PDF视觉及CI均未最终验收。
 
 **源文件：** [本书工程](books/raffoul-difference-equations-applications-zh/) · [进度台账](books/raffoul-difference-equations-applications-zh/progress.md) · [质检记录](books/raffoul-difference-equations-applications-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [综合学术文库 Actions（历史子项目工作流须另行启用）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。
 **说明：** 用户提供Raffoul 2025版544物理页；PDF第1—8页版权/出版信息等非正文材料未完整逐页翻译；索引保留原版印刷页码，尚未映射中文PDF新页码。8份逐批状态见books/raffoul-difference-equations-applications-zh/translation-batches-8.md。另一本Kelley–Peterson DjVu当前未可靠解码，正文0页。
 
 ### 19. 《差分方程：导论与应用》
@@ -333,7 +333,7 @@
 **质检说明：** 本轮再次尝试PyMuPDF、ImageMagick及文件阅读服务，源DjVu仍无可核实页面；翻译正文0页，六类质量与编译均未验收。
 
 **源文件：** [本书工程](books/kelley-peterson-difference-equations-zh/) · [进度台账](books/kelley-peterson-difference-equations-zh/progress.md) · [质检记录](books/kelley-peterson-difference-equations-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [综合学术文库 Actions（历史子项目工作流须另行启用）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。
 **说明：** 第二版，Academic Press，2001；作者依据公开书目确认，仍需与上传 DjVu 扉页交叉验证。
 
 ### 20. 《数学不可思议的优雅》
@@ -349,7 +349,7 @@
 **质检说明：** 全书文字初译已覆盖，开始第一轮源文对照出版级二校；已记录E001—E037原著/排印/原文OCR问题。第3章Collatz图已由精确大整数轨迹TikZ重绘，第59/114/115/288/289条书目数学标题已修；其他原图、逐页双语数学终校及XeLaTeX/PDF正式验收仍未完成。
 
 **源文件：** [本书工程](books/steinerberger-unreasonable-elegance-zh/) · [进度台账](books/steinerberger-unreasonable-elegance-zh/progress.md) · [质检记录](books/steinerberger-unreasonable-elegance-zh/quality-check.md)
-**PDF：** 暂无已核实的正式 Release，需查看 [GitHub Actions](https://github.com/jackxiang0329-source/ruoshui_math_tran/actions)。
+**PDF：** 暂无已核实的正式 Release，需查看 [综合学术文库 Actions（历史子项目工作流须另行启用）](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions)。
 **说明：** 原PR #39固定提交 69dd10960f0d057be4b63a403bcc3fc01127b44c 的完整私有书稿；.migration-pending 阻止通用Release构建，独立预览仅供审校。保留英文原书索引页码，不代表中文索引或版权通过。
 
 ## 三、后续新增图书的维护方法
