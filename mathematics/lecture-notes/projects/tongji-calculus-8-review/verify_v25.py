@@ -1,0 +1,36 @@
+import sympy as s
+x=s.symbols('x',real=True)
+t=s.symbols('t',positive=True)
+C=s.symbols('C',real=True)
+checks=[]
+def check(name,lhs,rhs):
+    assert s.simplify(lhs-rhs)==0,(name,lhs,rhs)
+    checks.append(name)
+y=(1+2*x)**s.Rational(-1,2)
+check('cubic decay equation',s.diff(y,x),-y**3)
+check('cubic decay initial value',y.subs(x,0),1)
+check('cubic decay forward limit',s.limit(y,x,s.oo),0)
+yp=s.exp(x)*(x*x-x)/4
+check('polynomial resonance particular',s.diff(yp,x,2)-yp,x*s.exp(x))
+check('tangent solution',s.diff(s.tan(x),x),1+s.tan(x)**2)
+check('tangent initial value',s.tan(0),0)
+check('crossing cubic positive branch',s.diff(t**3,t),3*t**2)
+check('crossing cubic negative branch',s.diff(x**3,x),3*x*x)
+check('crossing cubic junction value',(x**3).subs(x,0),0)
+check('crossing cubic junction derivative',s.diff(x**3,x).subs(x,0),0)
+y=x*x/3-s.Rational(2,3)/x
+check('negative half-axis linear equation',s.diff(y,x)+y/x,x)
+check('negative half-axis initial value',y.subs(x,-1),1)
+y=s.exp(x)/4
+check('nonresonant repeated root particular',s.diff(y,x,2)+2*s.diff(y,x)+y,s.exp(x))
+y=(1+x)*s.cos(x)
+check('tangent coefficient equation',s.diff(y,x)+y*s.tan(x),s.cos(x))
+check('tangent coefficient initial value',y.subs(x,0),1)
+y=s.exp(C*s.exp(x))
+check('non-Lipschitz nonzero branch',s.diff(y,x),y*C*s.exp(x))
+check('non-Lipschitz limit of F at zero',s.limit(t*s.log(t),t,0,dir='+'),0)
+check('non-Lipschitz ratio',t*s.log(t)/t,s.log(t))
+c=s.symbols('c',positive=True)
+check('initial error constant coefficient',s.diff(s.exp(-c*x),x),-c*s.exp(-c*x))
+for name in checks: print('PASS:',name)
+print(f'{len(checks)}/{len(checks)} PASS')
