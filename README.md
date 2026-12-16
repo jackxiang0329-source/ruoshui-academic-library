@@ -104,3 +104,16 @@
 ### 差分方程两书共用定制类
 
 Elaydi 与 Mickens 两书的类文件逐字节一致（原 Git Blob SHA `3633814560a556495f637f70b01be07f93cb12d0`），现集中至 [公共模板](vendor/shared-book-assets/elegantbook-36338145.cls)，保留原相对路径符号链接。两书现有构建及验证脚本仍以各自 `elegantbook.cls` 为入口；Windows 检出、独立打包须解引用。基线 `bb800711e8a4b9248daeb8966bdbf308e7732b99`，未改正文、PDF、版权或数学审校结论，尚未执行全书复编。
+
+### 旧版 ElegantBook 类文件继续收敛（2026-12-16）
+
+四部译著的项目内类文件改用相对 Git 符号链接，按完整 Git Blob SHA 保留两个权威版本，不混用近似版本：
+
+| 译著项目 | 权威类文件 |
+|---|---|
+| [garding-history-of-analysis-zh](mathematics/analysis/translations/garding-history-of-analysis-zh/README.md) | [elegantbook-802a08bc.cls](vendor/shared-book-assets/elegantbook-802a08bc.cls) |
+| [analysis-limits-series-integrals-zh](mathematics/analysis/translations/analysis-limits-series-integrals-zh/README.md) | [elegantbook-a4306b38.cls](vendor/shared-book-assets/elegantbook-a4306b38.cls) |
+| [unsolved-mathematical-problems-zh](mathematics/translations/books/unsolved-mathematical-problems-zh/README.md) | [elegantbook-a4306b38.cls](vendor/shared-book-assets/elegantbook-a4306b38.cls) |
+| [unsolved-number-theory-geometry-zh](mathematics/translations/books/unsolved-number-theory-geometry-zh/README.md) | [elegantbook-a4306b38.cls](vendor/shared-book-assets/elegantbook-a4306b38.cls) |
+
+原始类文件 SHA 分别为 `802a08bc1016a09b686a5f01cac37ddeefc6d20a`、`a4306b38e6bb78e46836f17f8760fa3b8693c30f`。整理前固定提交 `decde41d2b7e2e353aee6d80f59acd6f6441017d`；原项目编译入口、书稿、PDF、版权、迁移门禁及既有审校结论不变。Windows 检出与独立打包遵循上述符号链接要求；本批尚未进行整书 XeLaTeX 复编。
