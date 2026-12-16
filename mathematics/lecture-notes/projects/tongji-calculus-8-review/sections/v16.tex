@@ -1,0 +1,109 @@
+% V16: chapter-integrated final-depth supplements.
+\newcommand{\vSixteenA}{
+\subsection*{差分极限、平均值与收敛速度}
+\begin{theorybox}{Stolz 判别法（单调无界分母情形）}
+设 $b_n$ 严格递增且趋于正无穷，若 $(a_{n+1}-a_n)/(b_{n+1}-b_n)\to L\in\mathbb R$，则 $a_n/b_n\to L$。证明：任取 $\varepsilon>0$，存在 $N$，使 $k\ge N$ 时
+\[(L-\varepsilon)(b_{k+1}-b_k)\le a_{k+1}-a_k\le(L+\varepsilon)(b_{k+1}-b_k).\]
+从 $N$ 至 $n-1$ 求和，得到 $a_n-a_N$ 的上下界分别为 $(L\pm\varepsilon)(b_n-b_N)$。对充分大的 $n$ 除以正数 $b_n$，再取上下极限，即得 $L-\varepsilon\le\liminf a_n/b_n\le\limsup a_n/b_n\le L+\varepsilon$。令 $\varepsilon\to0$ 即证。分母严格递增保证不等式方向，无界性保证初始项的影响消失。该定理不要求 $a_n$ 单调。
+\end{theorybox}
+\begin{workedexample}\textbf{基础：平均值的极限。} 若 $u_n\to l$，证明 $(u_1+\cdots+u_n)/n\to l$。取 $a_n=\sum_{k=1}^nu_k$、$b_n=n$，差分商为 $u_{n+1}\to l$。也可直接分割有限首项及尾部：对 $n>N$，平均误差不超过 $n^{-1}\sum_{k=1}^N|u_k-l|+\varepsilon(n-N)/n$。这说明有限个异常项不改变平均极限。反过来，$u_n=(-1)^n$ 的平均值趋零，但原数列不收敛。
+\end{workedexample}
+\begin{workedexample}\textbf{提高：求和与积分的联系。} 求 $\lim_{n\to\infty}\sum_{k=1}^nk^3/n^4$。差分商为 $(n+1)^3/[(n+1)^4-n^4]\to1/4$。另一方法把原式写成 $n^{-1}\sum_{k=1}^n(k/n)^3$，这是 $\int_0^1t^3dt$ 的右端点黎曼和。两法都无需先求有限立方和公式；前者利用差分，后者揭示极限的几何意义。
+\end{workedexample}
+\begin{workedexample}\textbf{综合：对数增长的尺度。} 令 $H_n=\sum_{k=1}^n1/k$，求 $\lim H_n/\ln n$（$n\ge2$）。差分商为 $1/[(n+1)\ln(1+1/n)]\to1$。由 $1/x$ 递减，还可得 $\ln(n+1)\le H_n\le1+\ln n$，直接夹逼得到同一结论。注意 $H_n\sim\ln n$ 只描述相对误差，不能断言 $H_n-\ln n\to0$。
+\end{workedexample}
+\begin{pitfall} 差分商有极限是上述定理的充分条件，不是必要条件。$a_n=(-1)^n,b_n=n$ 时原商趋零，但差分商振荡。若 $b_n$ 有界，则首项常数一般无法消去。
+\end{pitfall}
+\textbf{训练与解答。}（1）求 $\lim_{n\to\infty}n^{-3}\sum_{k=1}^nk^2$；（2）若 $u_n\to u$，求 $\lim_{n\to\infty}\sum_{k=1}^nku_k/\sum_{k=1}^nk$。\par
+\textbf{解：}（1）差分商 $(n+1)^2/[(n+1)^3-n^3]\to1/3$。（2）分子、分母的差分商为 $u_{n+1}$，分母严格递增且无界，故极限为 $u$。权重为正的条件在此保证分母的性质。
+}
+\newcommand{\vSixteenB}{
+\subsection*{牛顿迭代的局部误差与全局限制}
+\begin{theorybox}{简单根附近的二次误差估计}
+设 $f\in C^2(I)$，$f(r)=0$，在闭邻域 $J=[r-d,r+d]\subset I$ 上 $|f'|\ge m>0$、$|f''|\le M$。牛顿映射 $N(x)=x-f(x)/f'(x)$。将 $f(r)$ 在 $x$ 处作一阶泰勒展开，余项为 $f''(\xi)(r-x)^2/2$，于是
+\[|N(x)-r|\le \frac{M}{2m}|x-r|^2.\]
+若 $Md/(2m)<1$，则 $N(J)\subset J$，从 $J$ 中任意初值出发，误差满足 $e_{n+1}\le Ce_n^2$（$C=M/(2m)$），从而趋零。$M=0$ 时一次迭代即得到根。这里二次估计并不意味着任意初值都可收敛；必须先保证迭代留在满足条件的邻域内。
+\end{theorybox}
+\begin{workedexample}\textbf{基础：平方根的迭代。} 求 $\sqrt5$，取 $x_0=3$，$x_{n+1}=(x_n+5/x_n)/2$。记 $r=\sqrt5$，则 $x_{n+1}-r=(x_n-r)^2/(2x_n)\ge0$。当 $x_n>r$，有 $x_{n+1}<x_n$，所以数列单调递减且以 $r$ 为下界，极限必为 $r$。头两次迭代为 $x_1=7/3$、$x_2=47/21$。由 $|x_2-r|=|x_2^2-5|/(x_2+r)<4/(441\cdot4)=1/441$；该界虽保守，但不需要预先知道根的十进制值。
+\end{workedexample}
+\begin{workedexample}\textbf{提高：由残差证实精度。} 方程 $x^3+x-1=0$ 在 $[0,1]$ 上有唯一根 $r$（介值定理与 $f'=3x^2+1>0$）。从 $x_0=1$ 作牛顿迭代，得 $x_1=3/4$，直接代入计算 $f(3/4)=11/64$，$f'(3/4)=43/16$，故 $x_2=3/4-11/172=59/86$。由中值定理 $|x_2-r|\le|f(x_2)|$，可以在不知精确根时验证近似误差。又因 $f''=6x\ge0$，切线位于图像下方，从根的右侧出发迭代不会越过根，且保持递减。
+\end{workedexample}
+\begin{workedexample}\textbf{综合：重根对收敛阶的影响。} 对 $f(x)=(x-2)^3$，$x\ne2$ 时普通牛顿迭代为 $x_{n+1}-2=\tfrac23(x_n-2)$，仅线性收敛。若已知重数为 $3$，使用 $x_{n+1}=x_n-3f(x_n)/f'(x_n)$，一步到达 $2$。根处原公式为 $0/0$，实际算法应先检查残差再决定是否继续。简单根误差定理中的 $|f'|\ge m$ 正是这里缺失的条件。
+\end{workedexample}
+\begin{pitfall} $f(x)=x^3-2x+2$ 的牛顿迭代从 $0$ 出发得到 $1$，从 $1$ 又回到 $0$。即使每一步导数非零也可能形成周期，不能把局部收敛定理解释为全局保证。
+\end{pitfall}
+\textbf{训练与解答。}（1）对 $f(x)=x^2-2$，从 $x_0=2$ 计算两步迭代；（2）对 $f(x)=(x+1)^4$，求普通牛顿法误差比。\par
+\textbf{解：}（1）$x_1=3/2,x_2=17/12$。（2）$x_{n+1}+1=\tfrac34(x_n+1)$，误差绝对值每步缩小到原来的 $3/4$，属于线性收敛。
+}
+\newcommand{\vSixteenC}{
+\subsection*{振荡反常积分与截断误差}
+\begin{theorybox}{Dirichlet 型反常积分判别}
+设 $f$ 在 $[a,\infty)$ 连续，其积分函数 $F(x)=\int_a^x f(t)dt$ 有界（$|F|\le M$）；$g\in C^1[a,\infty)$ 非负、单调不增且趋于零。对 $b>c\ge a$ 分部积分得
+\[\int_c^b f(x)g(x)dx=[Fg]_c^b-\int_c^b F(x)g'(x)dx.\]
+右端绝对值不超过 $M[g(b)+g(c)]+M[g(c)-g(b)]=2Mg(c)$。该上界随 $c\to\infty$ 趋零，故由柯西准则原反常积分收敛；令 $b\to\infty$ 还得到尾积分的误差界。此证明不要求 $|f|$ 的原函数有界，所以也适用于条件收敛的振荡积分。
+\end{theorybox}
+\begin{workedexample}\textbf{基础：振荡衰减。} 判断 $\int_1^\infty \sin x/x\,dx$ 的敛散性。取 $f=\sin x,g=1/x$，$F=\cos1-\cos x$ 有界，故积分收敛。也可直接分部积分：$\int_R^B\sin x/x\,dx=[-\cos x/x]_R^B-\int_R^B\cos x/x^2\,dx$，令 $B\to\infty$ 得尾积分绝对值不超过 $2/R$。绝对积分却发散：在 $[k\pi+\pi/6,k\pi+5\pi/6]$ 上 $|\sin x|\ge1/2$，每段贡献至少为 $1/[3(k+1)]$（$k\ge1$），由调和级数比较即得结论。
+\end{workedexample}
+\begin{workedexample}\textbf{提高：非线性相位。} 判定 $\int_1^\infty\cos(x^2)dx$。取 $t=x^2$，则积分为 $\tfrac12\int_1^\infty\cos t/\sqrt t\,dt$，由判别法收敛。直接分部积分给出 $|\int_R^\infty\cos(x^2)dx|\le1/R$（$R\ge1$）：代换后用 $\sin t$ 为原函数，端点项及导数积分各不超过 $1/(2R)$。绝对收敛仍失败，在 $[2k\pi,2k\pi+\pi/3]$ 上 $\cos t\ge1/2$，相应贡献下界与 $k^{-1/2}$ 同阶。
+\end{workedexample}
+\begin{workedexample}\textbf{综合：参数决定衰减。} 对 $p>0$，$\int_1^\infty\sin x/x^p\,dx$ 收敛，因为 $g=x^{-p}$ 单调趋零。若 $p>1$，由 $|\sin x|/x^p\le x^{-p}$ 绝对收敛；若 $0<p\le1$，在上述每个正弦波峰区间上的绝对积分下界为 $\frac\pi3[(k+1)\pi]^{-p}$，故不绝对收敛。若 $p=0$，原函数 $-\cos x$ 无极限。这里不能以被积函数振荡为理由直接断言积分收敛。
+\end{workedexample}
+\begin{pitfall} 反常积分收敛不要求被积函数一定趋零。例如连续函数可由越来越窄的高为 $1$ 的三角脉冲组成，中心为正整数 $n$，半宽 $2^{-n-2}$；总面积有限，但峰值恒为 $1$。
+\end{pitfall}
+\textbf{训练与解答。}（1）判定 $\int_1^\infty\cos x/x^2\,dx$；（2）证明 $\int_1^\infty\sin x/\sqrt x\,dx$ 的尾误差不超过 $2/\sqrt R$。\par
+\textbf{解：}（1）由 $x^{-2}$ 比较绝对收敛。（2）以 $-\cos x$ 作原函数分部积分，端点贡献不超过 $R^{-1/2}$，余积分绝对值不超过 $\frac12\int_R^\infty x^{-3/2}dx=R^{-1/2}$。
+}
+\newcommand{\vSixteenD}{
+\subsection*{正交投影、镜像与空间轨迹}
+\begin{theorybox}{到平面的正交分解}
+设平面 $\Pi:\mathbf n\cdot\mathbf x=d$，$\mathbf n\ne0$。任意点 $P$ 的正交投影为 $H=P-[(\mathbf n\cdot P-d)/|\mathbf n|^2]\mathbf n$。因 $H\in\Pi$，且 $P-H$ 与平面内任意向量正交，对任意 $Q\in\Pi$ 都有 $|P-Q|^2=|P-H|^2+|H-Q|^2$。故 $H$ 为唯一最近点，镜像点为 $P^*=2H-P$。镜像变换保持距离：两点差向量的法向分量反号、切向分量不变，其平方长度不变。
+\end{theorybox}
+\begin{workedexample}\textbf{基础：点的镜像。} 求 $P=(2,1,3)$ 关于 $x+2y+2z=1$ 的镜像。取 $\mathbf n=(1,2,2)$，$\mathbf n\cdot P-d=9$、$|\mathbf n|^2=9$，于是 $H=(1,-1,1)$，$P^*=(0,-3,-1)$。代入平面式验证 $H$，并确认中点与法向量条件，距离 $PH=3$。
+\end{workedexample}
+\begin{workedexample}\textbf{提高：空间折线路径最短。} 设 $A=(1,0,2)$、$B=(3,2,1)$，在平面 $z=0$ 上求使 $|A-Q|+|Q-B|$ 最小的点 $Q$。将 $B$ 镜像为 $B^*=(3,2,-1)$，则对任意平面点 $Q$，$|Q-B|=|Q-B^*|$。三角不等式给出下界 $|A-B^*|=\sqrt{17}$。连线 $A+t(B^*-A)$ 在 $t=2/3$ 时与平面交于 $(7/3,4/3,0)$，达到等号。若平面上的可行域另受限制，就须重新检查交点是否允许。
+\end{workedexample}
+\begin{workedexample}\textbf{综合：两球交线所在平面。} 球面 $x^2+y^2+z^2=9$ 与 $(x-2)^2+y^2+z^2=5$ 相减得 $x=2$。代入第一球得 $y^2+z^2=5$，所以交线为位于 $x=2$ 平面、圆心 $(2,0,0)$、半径 $\sqrt5$ 的圆。一般两球心不同，球方程相减产生根轴平面；再比较球心到平面的距离与半径，可判断圆、相切或不相交。球心相同时方程相减不再给出平面，必须单独处理。
+\end{workedexample}
+\begin{pitfall} 两点位于平面异侧时，折线最短可以直接使用原连线交点，不必先反射。若强行反射后两点在同侧，所得直线与平面的交点未必位于线段内，三角不等式的等号条件可能不成立。
+\end{pitfall}
+\textbf{训练与解答。}（1）求 $(2,0,1)$ 在 $x+z=0$ 上的投影；（2）判断 $x^2+y^2+z^2=4$ 与 $(x-4)^2+y^2+z^2=4$ 的交集。\par
+\textbf{解：}（1）减去 $\tfrac32(1,0,1)$，得 $(1/2,0,-1/2)$。（2）相减得 $x=2$，代回得 $y=z=0$，两球外切于 $(2,0,0)$。
+}
+\newcommand{\vSixteenE}{
+\subsection*{格林公式计算面积矩与定向校验}
+\begin{theorybox}{从区域积分到边界积分}
+设 $D$ 为分段光滑简单闭曲线围成的区域，边界正向。对在区域闭包邻域内连续可微的 $P,Q$，格林公式给出 $\oint(Pdx+Qdy)=\iint_D(Q_x-P_y)dA$。选取 $P=0$、$Q=x^{m+1}y^n/(m+1)$，其中 $m,n$ 为非负整数，即得
+\[\iint_D x^my^n dA=\frac1{m+1}\oint_{\partial D}x^{m+1}y^n dy.\]
+也可选 $P=-x^my^{n+1}/(n+1),Q=0$，得到另一边界表达式。对多连通区域须把所有边界分量按正向计入。特别地，$A=\frac12\oint(xdy-ydx)$；两种一阶矩分别为 $\frac12\oint x^2dy$ 与 $-\frac12\oint y^2dx$。
+\end{theorybox}
+\begin{workedexample}\textbf{基础：椭圆面积。} 椭圆 $x=a\cos t,y=b\sin t$（$a,b>0,0\le t\le2\pi$）为逆时针定向。$xdy-ydx=ab\,dt$，故面积 $\pi ab$。若改为 $y=-b\sin t$，积分变为 $-\pi ab$，表示反向的有向面积。几何面积仍为正；不能先逐点对积分形式取绝对值代替正确的定向选择。
+\end{workedexample}
+\begin{workedexample}\textbf{提高：曲边区域的形心。} 区域 $D=\{0\le x\le1,0\le y\le x^2\}$。下边从 $(0,0)$ 到 $(1,0)$，右边向上到 $(1,1)$，抛物线从 $x=1$ 返回 $0$，为逆时针。面积 $A=\oint xdy=1+\int_1^0 2x^2dx=1/3$。一阶矩 $M_y=\tfrac12\oint x^2dy=\tfrac12+\int_1^0x^3dx=1/4$；$M_x=-\tfrac12\oint y^2dx=\tfrac12\int_0^1x^4dx=1/10$。所以形心为 $(3/4,3/10)$，也可直接写二重积分交叉检验。
+\end{workedexample}
+\begin{workedexample}\textbf{综合：抛物面上的通量。} 取 $S:z=4-x^2-y^2$、$x^2+y^2\le4$，向上定向，求 $\mathbf F=(x,y,1)$ 穿过 $S$ 的通量。图形曲面的有向面积元为 $(-z_x,-z_y,1)dA=(2x,2y,1)dA$，故通量为 $\int_0^{2\pi}\int_0^2(2r^2+1)r\,drd\theta=20\pi$。另用高斯公式：补底面 $z=0$，外法向向下，底通量 $-4\pi$；体积 $\int_0^{2\pi}\int_0^2(4-r^2)rdrd\theta=8\pi$，散度为 $2$，闭面通量 $16\pi$，故曲面通量仍为 $20\pi$。
+\end{workedexample}
+\begin{pitfall} 曲面积分使用图形曲面的有向面积元时，其长度已经包含面积缩放。不能再额外乘 $\sqrt{1+z_x^2+z_y^2}$，否则重复计入雅可比因子。
+\end{pitfall}
+\textbf{训练与解答。}（1）用格林公式求半径 $R$ 圆的面积；（2）求 $\mathbf F=(0,0,z)$ 穿过上述抛物面向上通量。\par
+\textbf{解：}（1）$xdy-ydx=R^2dt$，面积 $\pi R^2$。（2）通量等于 $\iint_D(4-r^2)dA=8\pi$；底面通量为零，散度为 $1$，亦由高斯公式得到同值。
+}
+\newcommand{\vSixteenF}{
+\subsection*{分部求和、Dirichlet 判别与傅里叶误差}
+\begin{theorybox}{离散分部积分}
+令 $A_k=\sum_{j=1}^ka_j$，$A_0=0$。将 $a_k=A_k-A_{k-1}$ 代入有限和，并移动指标，得到
+\[\sum_{k=m}^n a_kb_k=A_nb_n-A_{m-1}b_m+\sum_{k=m}^{n-1} A_k(b_k-b_{k+1}).\]
+若 $|A_k|\le M$、$b_k\ge0$ 单调递减至零，则尾和绝对值不超过 $M(b_n+b_m)+M(b_m-b_n)=2Mb_m$，故级数收敛。这是 Dirichlet 判别法，和积分分部公式的结构一致。它适用于部分和有界、但通项未必趋零的振荡因子。
+\end{theorybox}
+\begin{workedexample}\textbf{基础：周期振荡级数。} 判断 $\sum_{n=1}^\infty\sin(n\pi/2)/\sqrt n$。正弦项依次为 $1,0,-1,0$ 循环，部分和只取 $0,1$，故乘以单调趋零的 $1/\sqrt n$ 后收敛。绝对值在奇数项为 $1/\sqrt n$，奇数子级数发散，因此条件收敛。尾和绝对值由判别证明不超过 $2/\sqrt m$；利用特殊交错结构还可改进该界。
+\end{workedexample}
+\begin{workedexample}\textbf{提高：带参数的三角级数。} 对 $0<\theta<2\pi$，由复等比求和
+\[\sum_{k=1}^n e^{ik\theta}=\frac{e^{i\theta}(1-e^{in\theta})}{1-e^{i\theta}},\qquad \left|\sum_{k=1}^n e^{ik\theta}\right|\le\frac1{|\sin(\theta/2)|}.\]
+取实部或虚部知 $\sum\cos(n\theta)/n$、$\sum\sin(n\theta)/n$ 均收敛。若 $\theta\in[\delta,2\pi-\delta]$（$0<\delta<\pi$），该界统一不超过 $1/\sin(\delta/2)$，故尾和一致趋零，级数在这一闭区间一致收敛。不能据此断言在整个 $(0,2\pi)$ 一致收敛：余弦级数在 $\theta\to0$ 时的有限长尾和可任意接近相应调和尾和，从而违背一致柯西准则。
+\end{workedexample}
+\begin{workedexample}\textbf{综合：傅里叶系数的衰减与余项。} 设 $f$ 为 $2\pi$ 周期的 $C^2$ 函数，复系数 $c_n=(2\pi)^{-1}\int_{-\pi}^{\pi}f(x)e^{-inx}dx$。对 $n\ne0$ 两次分部积分，周期性消去端点项，得 $c_n=-\frac1{2\pi n^2}\int_{-\pi}^{\pi} f''(x)e^{-inx}dx$。故 $|c_n|\le K/n^2$，其中 $K=(2\pi)^{-1}\int|f''|$。由傅里叶收敛定理及绝对一致收敛，截断至 $|n|\le N$ 的误差不超过 $2K\sum_{n>N}n^{-2}\le2K/N$。光滑性转化成频域衰减，但这一上界未必是实际最优误差。
+\end{workedexample}
+\begin{pitfall} 逐点收敛的三角级数在接近跳跃点或奇异参数时可能缺少统一误差界。分部求和中的部分和上界若依赖参数，证明一致收敛时必须额外控制这种依赖。
+\end{pitfall}
+\textbf{训练与解答。}（1）判断 $\sum_{n\ge1}(-1)^n/\ln(n+1)$ 的敛散性；（2）对 $f(x)=\cos3x$ 求全部复傅里叶系数。\par
+\textbf{解：}（1）交错因子的部分和有界，$1/\ln(n+1)$ 单调趋零，故收敛；又 $\ln(n+1)\le n$，绝对级数发散。（2）由欧拉公式及正交性，$c_3=c_{-3}=1/2$，其余为零。因此当 $N\ge3$ 时截断误差恰为零。
+}
