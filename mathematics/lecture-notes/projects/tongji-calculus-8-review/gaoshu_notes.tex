@@ -42,7 +42,7 @@
 \renewcommand{\authorname}{整理：}
 \author{三千弱水杂谈}
 \date{2026 年 12 月}
-\version{17.0}
+\version{18.0}
 \bioinfo{覆盖范围}{12 章 · 82 节}
 \extrainfo{基于同济大学数学科学学院编《高等数学》（第八版）整理。\\知识框架 · 定理与证明 · 题型精讲 · 自测与解答}
 \cover{math-cover.png}
@@ -55,6 +55,7 @@
 \input{sections/v15.tex}
 \input{sections/v16.tex}
 \input{sections/v17.tex}
+\input{sections/v18.tex}
 \begin{document}
 \maketitle
 \clearpage
@@ -764,6 +765,7 @@
 \input{deep/ch05.tex}
 \vSixteenC
 \vSeventeenA
+\vEighteenA
 
 \section*{本章自测与参考解答}
 \markright{本章自测与参考解答}
@@ -1301,9 +1303,9 @@
 
 \textbf{偏导存在但不连续的反例。} 定义 $f(x,y)=xy/(x^2+y^2)$（非原点），$f(0,0)=0$。沿坐标轴函数恒为零，故两偏导在原点均存在且为零；沿 $y=x$ 函数恒为 $1/2$，所以不连续，更不可微。
 
-\textbf{Hessian 判别式。} 驻点附近二次项为 $\frac12(Ah^2+2Bhk+Ck^2)$。若 $A\ne0$，可配方为
+\textbf{Hessian 判别式。} 设函数在驻点附近二阶连续可微，二次项为 $\frac12(Ah^2+2Bhk+Ck^2)$。若 $A\ne0$，可配方为
 \[\frac A2(h+Bk/A)^2+\frac{AC-B^2}{2A}k^2.\]
-故当 $AC-B^2>0$ 时，二次型符号由 $A$ 决定；当 $AC-B^2<0$ 时，二次型取正负值，驻点不是极值点。退化情形必须考察更高阶项或直接分析。
+当 $AC-B^2>0$ 时，二次型符号由 $A$ 决定；当 $AC-B^2<0$ 且 $A\ne0$ 时，两项系数异号。若 $A=0,B\ne0$，令 $k=1$，则二次型随 $h$ 取正负值；将相应方向缩放到驻点邻域，结合泰勒余项知为鞍点。若判别式为零，须考察高阶项或直接分析。
 \subsection*{综合最值问题}
 求 $f=x^2+y^2$ 在三角形 $x\ge0,y\ge0,x+y\le1$ 上的最值。内部无驻点；沿两坐标轴函数分别为 $x^2,y^2$，最小值均为零，最大值为一；沿斜边 $y=1-x$，$f=2(x-1/2)^2+1/2$。比较全部候选值，得全局最小值为 $0$（原点），最大值为 $1$（$(1,0),(0,1)$）。
 
@@ -1692,13 +1694,20 @@ $\sum_{n\ge1}n/2^n$ 的比值极限为 $1/2$，故绝对收敛。$\sum_{n\ge1}(-
 \point{定理}{在狄利克雷条件（如分片光滑）下，级数在连续点收敛到函数值，在跳跃点收敛到左右极限平均值。奇函数仅正弦项，偶函数仅余弦项；半区间展开按奇延拓或偶延拓选取。}
 \point{原理与辨析}{傅里叶级数借助三角函数系正交性提取各频率的系数。对于分片光滑的周期函数，其间断点处级数的和等于两侧极限平均值，而非任意指定的函数值。}
 \begin{workedexample}
-设 $f(x)=x$（$-\pi<x<\pi$），作 $2\pi$ 周期延拓。奇性给出 $a_n=0$，分部积分得 $b_n=2(-1)^{n+1}/n$，故 $x=2\sum_{n\ge1}(-1)^{n+1}\sin(nx)/n$（$-\pi<x<\pi$），在端点级数和为零。
+设 $f$ 为 $2\pi$ 周期的偶函数，在 $(-\pi,\pi)$ 内令 $f(x)=1$（$|x|<\pi/3$），$f(x)=0$（$\pi/3<|x|<\pi$），令 $f(\pm\pi)=0$，跳跃点取相同的任意值。则 $a_0=2/3$，$a_n=2\sin(n\pi/3)/(n\pi)$，$b_n=0$。所以在连续点有
+\[f(x)=\frac13+\frac2\pi\sum_{n=1}^{\infty}\frac{\sin(n\pi/3)}n\cos(nx).\]
+在 $x=\pm\pi/3$（模 $2\pi$）处级数和为 $1/2$，不依赖人为赋值；所有三的倍数次谐波消失。
 \end{workedexample}
 
 \subsection*{傅里叶级数的系数计算}
-\begin{workedexample} 将 $f(x)=x$（$-\pi<x<\pi$）作 $2\pi$ 周期延拓。函数为奇函数，故 $a_0=a_n=0$，而
-\[b_n=\frac2\pi\int_0^\pi x\sin(nx)dx=\frac{2(-1)^{n+1}}n.\]
-由狄利克雷收敛定理，在 $-\pi<x<\pi$ 内有 $x=2\sum_{n\ge1}(-1)^{n+1}\sin(nx)/n$。在 $x=\pi$ 的跳跃间断处，级数收敛于左右极限平均值 $0$，而非任意指定的端点函数值。\end{workedexample}
+\begin{workedexample}
+将 $f(x)=e^x$（$-\pi<x<\pi$）作 $2\pi$ 周期延拓。函数不具奇偶性，故须计算两类系数。对 $n\ge1$，分部积分或直接求导核验原函数，得到
+\begin{align*}
+a_n&=\frac{2(-1)^n\sinh\pi}{\pi(1+n^2)},\\
+b_n&=-\frac{2n(-1)^n\sinh\pi}{\pi(1+n^2)}=-na_n.
+\end{align*}
+常数项 $a_0/2=\sinh\pi/\pi$。在 $-\pi<x<\pi$，傅里叶级数和为 $e^x$；在跳跃点 $x=\pi+2k\pi$，和为 $(e^\pi+e^{-\pi})/2=\cosh\pi$。正弦系数仅按 $1/n$ 量级衰减，不能因函数在开区间光滑而断言周期延拓处处光滑。
+\end{workedexample}
 \vEightL
 \Needspace{6\baselineskip}
 \section{一般周期函数的傅里叶级数}
