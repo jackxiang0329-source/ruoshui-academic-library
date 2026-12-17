@@ -384,13 +384,13 @@ eq('JS090-initial-value',z.subs(x,0),1)
 eq('JS090-initial-slope',S.diff(z,x).subs(x,0),a)
 eq('JS090-nonlinear',S.diff(z,x,2)/z-(S.diff(z,x)/z)**2+(S.diff(z,x)/z)**2,1)
 
-from verify_revision30 import check_cases
+from audit.history.checks.verify_revision30 import check_cases
 for key, value in check_cases().items():
     if key.startswith('JS'):
         assert key not in checks, key
         checks[key]=value
 
-from verify_revision31 import check_cases as check_round31
+from audit.history.checks.verify_revision31 import check_cases as check_round31
 for key, value in check_round31().items():
     if key.startswith('JS'):
         assert key not in checks, key

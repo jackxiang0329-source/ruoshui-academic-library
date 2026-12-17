@@ -112,7 +112,7 @@ f = x+x*x*S.sin(1/x**2)
 eq("PD056-ratio", S.limit(f/x,x,0), 1)
 eq("PD056-derivative", S.diff(f,x), 1+2*x*S.sin(1/x**2)-2*S.cos(1/x**2)/x)
 
-from verify_revision30 import check_cases
+from audit.history.checks.verify_revision30 import check_cases
 for key, value in check_cases().items():
     if key.startswith('XZ'):
         assert key not in checks, key
