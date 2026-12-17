@@ -19,7 +19,7 @@ def collect_scripts():
         key=lambda p: int(re.search(r"\d+", p.name).group()))
     supplements = sorted(p for p in HISTORY.glob("verify_xz*.py")
                          if re.fullmatch(r"verify_xz\d+_\d+\.py", p.name))
-    final_round2 = sorted((ROOT / 'audit').glob('verify_final_round2_*.py'))
+    final_round2 = sorted((ROOT / 'audit' / 'checks').glob('verify_final_round2_*.py'))
     return basic + [p.relative_to(ROOT).as_posix() for p in revisions + rounds + supplements + final_round2]
 
 
