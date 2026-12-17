@@ -7,10 +7,10 @@
 | 要查什么 | 去哪里 |
 | --- | --- |
 | 每道题是否已经通过 | [逐题终审台账](final-review.tsv) |
-| 哪一批改了什么、实测了什么 | [第一轮记录](final-review-round1.md) · [第二轮记录](final-review-round2.md) |
+| 哪一批改了什么、实测了什么 | [第二轮现行记录](final-review-round2.md) · [第一轮归档](history/final-review-round1.md) |
 | 最新编译是否成功 | [GitHub 审校工作流](../../../../.github/workflows/gaoshu-upper-final-500.yml)，从对应提交的运行下载产物 |
 | 查本地构建或远端审校包 | `build-result.json` 记录输入和 PDF 哈希；`navigation.txt` 记录内部跳转；`release-gate.txt` 记录正式发布门禁 |
-| 查筛查、数学脚本及旧材料 | [第 106 轮筛查表](topic-similarity-106.tsv) · [相似度索引](topic-similarity-history.md) · [现行专项](checks/) · [历史归档](history/README.md) · [跨仓库迁入记录](imported-math-analysis/README.md) |
+| 查筛查、数学脚本及旧材料 | [第 106 轮筛查表](topic-similarity-106.tsv) · [现行专项](checks/) · [历史归档](history/README.md) · [跨仓库迁入记录](imported-math-analysis/README.md) |
 
 ## 终审范围与顺序
 
