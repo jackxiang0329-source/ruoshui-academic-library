@@ -68,7 +68,7 @@ def run(args, report=None, *, append=False, allow_blocked=False):
 
 def provenance(commit):
     if commit is None:
-        return "本次未绑定 Git 提交；以 build-result.json 内的输入哈希为准。"
+        return None
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise SystemExit("--source-commit 需要 40 位 Git SHA")
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
@@ -83,9 +83,11 @@ def provenance(commit):
 def record_review(out, pdf, digest):
     """仅在原版双次编译和严格日志通过后运行；不执行正式发布。"""
     run([sys.executable, "verify_pdf.py", str(pdf)], out / "navigation.txt")
-    info = run(["pdfinfo", str(pdf)], out / "pdfinfo.txt")
-    m = re.search(r"(?m)^Pages:\s*(\d+)\s*$", info)
-    if m is None or not 1 <= int(m[1]) <= 300:
+    info = subprocess.check_output(["pdfinfo", str(pdf)], cwd=ROOT, text=True)
+    metadata = {key.strip(): value.strip() for line in info.splitlines()
+                for key, sep, value in [line.partition(":")] if sep}
+    pages = metadata.get("Pages", "")
+    if not re.fullmatch(r"[0-9]+", pages) or not 1 <= int(pages) <= 300:
         raise SystemExit("审校 PDF 须为 1 至 300 页。")
     gate = out / "release-gate.txt"
     report = run([sys.executable, "verify_final_review.py", "--release"], gate, allow_blocked=True)
@@ -94,7 +96,8 @@ def record_review(out, pdf, digest):
         f.write("正式发布未通过；PDF 只供审校。\n" if blocked
                 else "台账门禁通过；仍须逐页视觉验收和显式发布。\n")
     (out / "PDF-SHA256.txt").write_text(f"{digest}  build/elegantbook/main.pdf\n", encoding="utf-8")
-    return {"pages": int(m[1]), "navigation_passed": True, "release_gate_blocked": blocked}
+    return {"pages": int(pages), "pdf_info": metadata,
+            "navigation_passed": True, "release_gate_blocked": blocked}
 
 
 def clean_output(out):
@@ -131,7 +134,7 @@ def main():
         raise SystemExit("缺少文档类 " + cls + "；请安装所需文档类。正式构建不自动降级。")
     if args.review:
         verify_shared_template(lookup.stdout.strip())
-        (out / "source-commit.txt").write_text(provenance(args.source_commit) + "\n", encoding="utf-8")
+    bound_commit = provenance(args.source_commit) if args.review else None
     run([sys.executable, "assemble.py", "--check"])
     run([sys.executable, "verify_final_review.py"], out / "final-review.txt" if args.review else None)
     math_scripts = []
@@ -182,6 +185,7 @@ def main():
         "visual_review_completed": False,
         "inputs_sha256": {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in inputs},
         "pdf_sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(),
+        "source_commit": bound_commit,
     }
     (out / "build-result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))
