@@ -21,6 +21,33 @@ LOG_ERRORS = {
 }
 
 
+VENDOR_TEMPLATE = Path("../../../vendor/elegantbook/4.7")
+TEMPLATE_BLOBS = {
+    "elegantbook.cls": "ad8bb9ce1d0669c8846cc90708901b823aedb72e",
+    "LICENSE": "22443139013ab40db49fd63c293bd28363c3548b",
+}
+
+
+def verify_shared_template(resolved_class):
+    """审校只使用仓库共享的固定版本；本入口不下载、不覆盖模板。"""
+    folder = ROOT / VENDOR_TEMPLATE
+    link = ROOT / "elegantbook.cls"
+    expected = (folder / "elegantbook.cls").resolve()
+    if not link.is_symlink() or link.resolve() != expected:
+        raise SystemExit("审校需保留指向共享 ElegantBook 4.7 的项目符号链接。")
+    if (ROOT / resolved_class).resolve() != expected:
+        raise SystemExit("XeLaTeX 搜索到的 ElegantBook 不是仓库共享版本。")
+    for name, digest in TEMPLATE_BLOBS.items():
+        path = folder / name
+        if not path.is_file():
+            raise SystemExit(f"缺少共享模板文件：{name}；请检出完整仓库。")
+        payload = path.read_bytes()
+        actual = hashlib.sha1(f"blob {len(payload)}\0".encode() + payload).hexdigest()
+        if actual != digest:
+            raise SystemExit(f"共享模板校验失败：{name}")
+    print("共享 ElegantBook 4.7 类文件及许可证校验通过。", flush=True)
+
+
 def run(args, report=None, *, append=False, allow_blocked=False):
     print("+", " ".join(map(str, args)), flush=True)
     if report is None:
@@ -97,6 +124,7 @@ def main():
     if lookup.returncode or not lookup.stdout.strip():
         raise SystemExit("缺少文档类 " + cls + "；请安装所需文档类。正式构建不自动降级。")
     if args.review:
+        verify_shared_template(lookup.stdout.strip())
         (out / "source-commit.txt").write_text(provenance(args.source_commit) + "\n", encoding="utf-8")
     run([sys.executable, "assemble.py", "--check"])
     run([sys.executable, "verify_final_review.py"], out / "final-review.txt" if args.review else None)
@@ -134,6 +162,8 @@ def main():
         inputs.append("elegantbook.cls")
     if math:
         inputs += ["verify_all_math.py", "audit/checks/check_topic_pipeline.py"] + math_scripts
+    if args.review:
+        inputs += [(VENDOR_TEMPLATE / name).as_posix() for name in TEMPLATE_BLOBS]
     inputs.append("build_book.py")
     passed = not any(issues.values())
     result = {

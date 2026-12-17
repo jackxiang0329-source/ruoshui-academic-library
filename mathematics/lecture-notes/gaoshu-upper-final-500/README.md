@@ -10,11 +10,11 @@
 | --- | --- |
 | 改题干、选项和解析 | [填空](01-fill.tex) · [选择](02-choice.tex) · [判断](03-judgment.tex) · [计算](04-calculation.tex) · [证明](05-proof.tex) |
 | 改主考点、难度或初审依据 | 主考点与难度改题源；初审依据只改 [topic-register.tsv](topic-register.tsv) 的「初审依据」列。涉及终审状态时另更新 [逐题台账](audit/final-review.tsv) |
-| 改整书版式 | [main.tex](main.tex) · [cover.tex](cover.tex)；ElegantBook 4.7 由仓库共享，勿另复制 |
+| 改整书版式 | [main.tex](main.tex) · [cover.tex](cover.tex)；[共享 ElegantBook 4.7](../../../vendor/elegantbook/4.7/README.md) 与 [许可证](../../../vendor/elegantbook/4.7/LICENSE)，无需运行独立安装脚本 |
 | 查数学回归 | [verify_all_math.py](verify_all_math.py)；新增终审批次脚本放在 [audit/checks/](audit/checks/) |
 | 查旧记录与脚本 | [历史归档索引](audit/history/README.md) |
 
-`assemble.py` 一次更新 `generated/` 的试题、答案和索引、考点表的派生字段及字符相似度筛查表。生成结果与源码一并提交，勿手改派生字段；逐题终审台账不随合稿自动改动。兼容排版 `compat.tex` 只用于诊断。
+`assemble.py` 一次更新 `generated/` 的试题、答案和索引、考点表的派生字段及字符相似度筛查表。生成结果与源码一并提交，勿手改派生字段；逐题终审台账不随合稿自动改动。兼容排版 `compat.tex` 只用于诊断。完整审校须从仓库检出并保留模板符号链接；审校命令会校验模板及许可证，不会下载或改写它们。
 
 在本目录执行（需要 Python、SymPy、Node.js、PyMuPDF、Poppler，以及原版 XeLaTeX/中文字体环境）：
 
