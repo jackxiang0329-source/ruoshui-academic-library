@@ -182,8 +182,9 @@ eq('JS007-difference-limit',S.limit(2+t*t,t,0),2)
 eq('JS007-rate',1/S.sqrt(2),S.sqrt(2)/2)
 eq('JS008-main',S.limit(-n*(n+1)*(2*n+1)/(12*n**3),n,S.oo),-S.Rational(1,6))
 eq('JS008-remainder-bound',S.limit(1/(3*n),n,S.oo),0)
-eq('JS014-factor',t*t-2*t-3,(t-3)*(t+1))
-eq('JS014-fixed-point',S.sqrt(2*3+3),3)
+n14=S.symbols('n14',positive=True)
+eq('JS014-stationary-log-derivative',S.diff((n14+1)*S.log(1+x/n14)-x,x),(1-x)/(n14+x))
+eq('JS014-stationary-value-second-cancellation',S.diff(x*S.exp(-x),x,2).subs(x,2),0)
 
 # Round 51: derivative recurrence and polynomial cases.
 for lam in [1,2,3,4]:
