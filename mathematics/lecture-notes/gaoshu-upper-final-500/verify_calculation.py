@@ -271,12 +271,12 @@ L18=1+s18*x-d18/2
 eq('JS038-left',(S.exp(x)-L18).subs(x,0),d18/2)
 eq('JS038-right',(S.exp(x)-L18).subs(x,1),d18/2)
 eq('JS038-middle',(S.exp(x)-L18).subs(x,c18),-d18/2)
-r18=S.symbols('r18',real=True)
-eq('JS068-rationalize',((1+r18)**2*S.cos(x)**2+(1-r18)**2*S.sin(x)**2),1+2*r18*S.cos(2*x)+r18*r18)
-eq('JS068-derivative',S.diff(S.log(1+2*r18*S.cos(x)+r18*r18),r18),(1+(r18*r18-1)/(1+2*r18*S.cos(x)+r18*r18))/r18)
-a18,b18=S.symbols('a18 b18',positive=True)
-eq('JS068-tangent-integral',2*S.integrate(1/(a18*a18+b18*b18*t*t),(t,0,S.oo)),S.pi/(a18*b18))
-eq('JS068-diagonal',S.integrate(S.log(a18*a18),(x,0,S.pi/2)),S.pi*S.log(a18))
+# JS068：根式幂积分的变量变换及临界原函数；双尺度渐近另有独立脚本。
+u68,e68=S.symbols('u68 e68',positive=True)
+X68=e68*(1/u68-u68)/2
+eq('JS068-square', X68**2+e68**2,e68**2*(1/u68+u68)**2/4)
+eq('JS068-jacobian',S.diff(X68,u68),-e68*(1+u68**-2)/2)
+eq('JS068-critical-primitive',S.diff(S.log(u68)+u68**2/2,u68),u68**-1+u68)
 
 # 第十九轮计算题改写后的独立关键式核验。
 R19=S.Rational
