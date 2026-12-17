@@ -4,7 +4,7 @@ from pathlib import Path
 from collections import Counter, defaultdict
 from itertools import combinations
 import argparse, re, unicodedata, csv, io
-from assemble import SPECS
+from assemble import DIFFICULTY_QUOTA, EXPECTED_IDS, QUESTION_IDS, SPECS, answer_tags
 ROOT = Path(__file__).resolve().parent
 REGISTER_FIELDS = ("题号", "知识模块", "难度标签", "主考点", "竞赛级复评状态", "初审依据")
 REGISTER = Path("topic-register.tsv")
@@ -13,7 +13,7 @@ SIMILARITY = Path("audit/topic-similarity-106.tsv")
 
 def editorial_evidence(path):
     """只从登记表读取人工维护的初审依据；题目标签和状态从源码及依据重算。"""
-    wanted = {f"{prefix}{num:03}" for _, prefix, *_ in SPECS for num in range(1, 101)}
+    wanted = QUESTION_IDS
     seen, evidence = set(), {}
     with path.open(encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f, delimiter="\t")
@@ -31,8 +31,9 @@ def editorial_evidence(path):
                 evidence[question] = note
     if seen != wanted:
         raise ValueError("考点登记须包含全部 500 个题号")
-    if len(evidence) != 300:
-        raise ValueError(f"初审依据须恰有 300 条，当前 {len(evidence)} 条")
+    quota = DIFFICULTY_QUOTA["压轴"]
+    if len(evidence) != quota:
+        raise ValueError(f"初审依据须恰有 {quota} 条，当前 {len(evidence)} 条")
     return evidence
 
 
@@ -54,17 +55,16 @@ def rows(evidence):
             questions=dict(re.findall(r'\\subsection\*\{XZ(\d{3})\}\n([^\n]+)',q))
         else:
             questions=dict(re.findall(r'\\textbf\{'+prefix+r'(\d{3})\}\\quad ([\s\S]*?)\\par\\medskip',q))
-        assert len(questions)==100,(filename,len(questions))
+        assert len(questions)==len(EXPECTED_IDS),(filename,len(questions))
         sections=re.split(r'(?m)^\\section\{([^{}\n]+)\}',a)
         for ch,body in zip(sections[1::2],sections[2::2]):
-            pattern=r'\\aitem\{(\d{3})\}\{([^{}]+)\}\{([^{}]+)\}' if prefix=='TK' else r'\\textbf\{'+prefix+r'(\d{3})(?:：[^{}]+)?\}\\quad (基础|中等综合|较难综合|压轴)\\quad\\textit\{([^{}]+)\}'
-            for n,level,tag in re.findall(pattern,body):
+            for n,level,tag in answer_tags(body,prefix):
                 id=prefix+n
                 if (id in evidence) != (level == '压轴'):
                     raise ValueError(f'{id}: 仅压轴题需要且必须有初审依据')
                 records.append((id,ch,level,tag,'竞赛级编者初审' if id in evidence else '非竞赛压轴',evidence.get(id,''),questions[n]))
-    assert len(records)==500 and len({r[0] for r in records})==500
-    assert len({r[3] for r in records})==500,'主考点标签有重复'
+    assert len(records)==len(QUESTION_IDS) and {r[0] for r in records}==QUESTION_IDS
+    assert len({r[3] for r in records})==len(QUESTION_IDS),'主考点标签有重复'
     assert set(evidence)<= {r[0] for r in records}
     return records
 
@@ -103,9 +103,9 @@ def main():
                 raise SystemExit(f'{rel}: 派生字段或筛查表过期；运行 python assemble.py')
         else:
             path.write_text(data, encoding='utf-8')
-    print(f'500 个主考点标签互异；规范化题干完全重复 0 组；字符筛查候选 {candidates} 组（非语义判定）。')
+    print(f'{len(QUESTION_IDS)} 个主考点标签互异；规范化题干完全重复 0 组；字符筛查候选 {candidates} 组（非语义判定）。')
     print('难度标签：', levels)
-    print('竞赛级编者初审：300 题。')
+    print(f'竞赛级编者初审：{DIFFICULTY_QUOTA["压轴"]} 题。')
 
 
 if __name__ == '__main__':

@@ -4,6 +4,8 @@ import argparse
 import csv
 from pathlib import Path
 from collections import Counter
+from assemble import DIFFICULTY_QUOTA, QUESTION_IDS
+from verify_topics import REGISTER
 
 ROOT = Path(__file__).resolve().parent
 
@@ -20,10 +22,10 @@ def main():
     p.add_argument("--release", action="store_true")
     args = p.parse_args()
     rows = read("audit/final-review.tsv")
-    reg = read("topic-register.tsv")
-    expected = {f"{p}{n:03d}" for p in ("TK","XZ","PD","JS","ZM") for n in range(1,101)}
-    need(len(rows) == len(reg) == 500 and {r["题号"] for r in rows} == {r["题号"] for r in reg} == expected, "题号或题量异常")
-    need(Counter(r["冻结难度登记"] for r in rows) == {"压轴":300,"较难综合":200}, "难度比例异常")
+    reg = read(REGISTER)
+    total = len(QUESTION_IDS)
+    need(len(rows) == len(reg) == total and {r["题号"] for r in rows} == {r["题号"] for r in reg} == QUESTION_IDS, "题号或题量异常")
+    need(Counter(r["冻结难度登记"] for r in rows) == DIFFICULTY_QUOTA, "难度比例异常")
     levels = {r["题号"]:(r["知识模块"],r["难度标签"]) for r in reg}
     statuses = {"数学终审":{"待终审","通过","需整改"},"难度终审":{"待终审","初步复核符合","通过","需整改"},"实质去重终审":{"待全书比对","确认重合待整改","候选待复核","通过","需整改"}}
     for r in rows:
@@ -42,7 +44,7 @@ def main():
     blocked = sum(r["冻结状态"] != "已冻结" for r in rows)
     if args.release:
         need(not blocked, f"发布阻断：{blocked}题未最终冻结")
-    print(f"台账结构通过；最终冻结 {500-blocked}/500")
+    print(f"台账结构通过；最终冻结 {total-blocked}/{total}")
 
 if __name__ == "__main__":
     main()

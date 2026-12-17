@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import fitz
 
+from assemble import QUESTION_IDS
+
 
 def check(pdf, expected):
     with fitz.open(pdf) as doc:
@@ -58,7 +60,7 @@ def main():
     parser.add_argument("pdf", type=Path)
     parser.add_argument("--sample-ids", nargs="+", help="仅用于样例诊断，不能作为全书验收")
     args = parser.parse_args()
-    expected = {f"{prefix}{n:03d}" for prefix in ("TK", "XZ", "PD", "JS", "ZM") for n in range(1, 101)}
+    expected = QUESTION_IDS
     if args.sample_ids:
         supplied = set(args.sample_ids)
         if not supplied <= expected:

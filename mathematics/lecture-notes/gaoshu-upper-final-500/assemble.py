@@ -16,6 +16,17 @@ SPECS = [
 ]
 GENERATED = tuple(Path("generated") / name for name in ("questions.tex", "answers.tex", "index.tex"))
 EXPECTED_IDS = [f"{i:03d}" for i in range(1, 101)]
+QUESTION_IDS = frozenset(prefix + num for _, prefix, *_ in SPECS for num in EXPECTED_IDS)
+DIFFICULTY_QUOTA = {"压轴": 300, "较难综合": 200}
+
+
+def answer_tags(body, prefix):
+    if prefix == "TK":
+        pattern = r"\\aitem\{(\d{3})\}\{([^{}]+)\}\{([^{}]+)\}"
+    else:
+        pattern = r"\\textbf\{" + prefix + r"(\d{3})(?:：[^{}]+)?\}\\quad (基础|中等综合|较难综合|压轴)\\quad\\textit\{([^{}]+)\}"
+    return re.findall(pattern, body)
+
 
 def require(ok, message):
     if not ok:
@@ -84,10 +95,7 @@ def assemble():
             record["keys"] = dict(keys)
         sections = re.split(r"(?m)^\\section\{([^{}\n]+)\}", a)
         for chapter, body in zip(sections[1::2], sections[2::2]):
-            if prefix == "TK":
-                items = re.findall(r"\\aitem\{(\d{3})\}\{([^{}]+)\}\{([^{}]+)\}", body)
-            else:
-                items = re.findall(r"\\textbf\{" + prefix + r"(\d{3})(?:：[^{}]+)?\}\\quad (基础|中等综合|较难综合|压轴)\\quad\\textit\{([^{}]+)\}", body)
+            items = answer_tags(body, prefix)
             require(len(items) == len(re.findall(apat, body)), f"{filename}: 难度或知识点缺失")
             for num, level, tag in items:
                 require(level in {"基础", "中等综合", "较难综合", "压轴"}, f"{prefix}{num}: 难度错误")
@@ -124,11 +132,10 @@ def assemble():
         questions.append(q.rstrip())
         answers.append(a.rstrip())
         report.append(record)
-    require(sum(levels.values()) == 500, "知识点索引题量错误")
+    require(dict(levels) == DIFFICULTY_QUOTA, "正文章节的难度配额异常")
     require(len(index) == 7, "知识点索引模块数异常")
     indexed_ids = [num for tags in index.values() for ids in tags.values() for num in ids]
-    expected = {prefix + num for _, prefix, _, _, _ in SPECS for num in EXPECTED_IDS}
-    require(len(indexed_ids) == 500 and set(indexed_ids) == expected, "知识点索引缺号或重号")
+    require(len(indexed_ids) == len(QUESTION_IDS) and set(indexed_ids) == QUESTION_IDS, "知识点索引缺号或重号")
     lines = [r"\chapter*{知识点索引}", r"\markboth{知识点索引}{}", r"\addcontentsline{toc}{chapter}{知识点索引}",
              "题号对应试题篇及答案解析篇。知识点按七个教学模块归类。"]
     for chapter, tags in index.items():
@@ -188,7 +195,7 @@ def main():
             path.parent.mkdir(exist_ok=True, parents=True)
             path.write_text(data, encoding="utf-8")
     print(f"考点登记及字符筛查：{candidates} 组初筛候选（非语义判定）。")
-    print(json.dumps({"questions": 500, "answers": 500, "difficulty": levels, "files": report}, ensure_ascii=False, indent=2))
+    print(json.dumps({"questions": len(QUESTION_IDS), "answers": len(QUESTION_IDS), "difficulty": levels, "files": report}, ensure_ascii=False, indent=2))
     print("结构质检通过；此结果不替代数学审校或 LaTeX 编译。")
 
 if __name__ == "__main__":
