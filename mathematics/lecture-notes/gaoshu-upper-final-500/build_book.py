@@ -45,9 +45,10 @@ def main():
     if lookup.returncode or not lookup.stdout.strip():
         raise SystemExit("缺少文档类 " + cls + "；请安装所需文档类。正式构建不自动降级。")
     run([sys.executable, "assemble.py", "--check"])
-    run([sys.executable, "verify_topics.py", "--check"])
+    run([sys.executable, "verify_final_review.py"])
     math_scripts = []
     if args.math:
+        run([sys.executable, "audit/checks/check_topic_pipeline.py"])
         from verify_all_math import collect_scripts
         math_scripts = collect_scripts()
         if any(s.endswith(".js") for s in math_scripts) and not shutil.which("node"):
@@ -71,13 +72,14 @@ def main():
     inputs = ["main.tex", "cover.tex", "assemble.py", "01-fill.tex", "02-choice.tex",
               "03-judgment.tex", "04-calculation.tex", "05-proof.tex",
               "generated/questions.tex", "generated/answers.tex", "generated/index.tex",
-              "verify_topics.py", "topic-register.tsv", "audit/topic-similarity-106.tsv"]
+              "verify_topics.py", "topic-register.tsv", "audit/topic-similarity-106.tsv",
+              "verify_final_review.py", "audit/final-review.tsv"]
     if args.compat:
         inputs.append("compat.tex")
     elif (ROOT / "elegantbook.cls").is_file():
         inputs.append("elegantbook.cls")
     if args.math:
-        inputs += ["verify_all_math.py"] + math_scripts
+        inputs += ["verify_all_math.py", "audit/checks/check_topic_pipeline.py"] + math_scripts
     passed = not any(issues.values())
     result = {
         "mode": mode,

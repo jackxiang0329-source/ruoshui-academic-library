@@ -169,19 +169,24 @@ def assemble():
             "index.tex": "\n".join(lines) + "\n"}, report, dict(levels)
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true", help="仅检查已生成正文与原始源码是否一致")
+    from verify_topics import build_catalogue
+
+    parser = argparse.ArgumentParser(description="合稿并同步考点登记的派生字段与相似度筛查")
+    parser.add_argument("--check", action="store_true", help="只核对派生文件，不写入")
     args = parser.parse_args()
     contents, report, levels = assemble()
-    dest = ROOT / "generated"
-    if not args.check:
-        dest.mkdir(exist_ok=True)
-    for name, data in contents.items():
-        path = dest / name
+    catalogue, topic_levels, candidates = build_catalogue()
+    require(topic_levels == levels, "考点登记与正文难度计数不一致")
+    outputs = {Path("generated") / name: data for name, data in contents.items()}
+    outputs.update(catalogue)
+    for rel, data in outputs.items():
+        path = ROOT / rel
         if args.check:
-            require(path.exists() and path.read_text(encoding="utf-8") == data, f"{path}: 生成正文已过期")
+            require(path.exists() and path.read_text(encoding="utf-8") == data, f"{rel}: 派生文件已过期")
         else:
+            path.parent.mkdir(exist_ok=True, parents=True)
             path.write_text(data, encoding="utf-8")
+    print(f"考点登记及字符筛查：{candidates} 组初筛候选（非语义判定）。")
     print(json.dumps({"questions": 500, "answers": 500, "difficulty": levels, "files": report}, ensure_ascii=False, indent=2))
     print("结构质检通过；此结果不替代数学审校或 LaTeX 编译。")
 
