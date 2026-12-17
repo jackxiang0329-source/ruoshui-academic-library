@@ -326,11 +326,14 @@ eq('JS081-derivative',S.diff(A20,d20),-S.sqrt(4-d20*d20))
 eq('JS081-endpoint',A20.subs(d20,2),0)
 eq('JS081-leading',4*S.sqrt(2)*S.integrate(S.sqrt(u20),(u20,0,d20/2))/d20**S.Rational(3,2),S.Rational(4,3))
 
-# 第27轮：替换三个旧计算题的检查。
-v=(3+S.sqrt(57))/8
-u=v*v-1
-eq('JS026-quadratic',4*v*v-3*v-3,0)
-eq('JS026-tangency',S.Rational(3,4)*u,(1+u)*(v-1))
+# JS026：最优二次下界的双接触；一般阶数展开见第二轮第27批专项。
+a26=S.symbols('a26',positive=True)
+for n26 in (2,3,6):
+    g26=x**(2*n26)/(2*n26)-a26**(2*n26)/(2*n26)-a26**(2*n26-2)*(x*x-a26*a26)/2
+    for sign26 in (-1,1):
+        eq(f'JS026-contact-{n26}-{sign26}',g26.subs(x,sign26*a26),0)
+    eq(f'JS026-hessian-{n26}',S.diff(g26,x,2).subs(x,a26),(2*n26-2)*a26**(2*n26-2))
+# 第27轮保留的其他计算题。
 # 用正参数检查阻尼积分的原函数和参数导数。
 s=S.symbols('s',positive=True)
 eq('JS075-damped-primitive',S.diff(-S.exp(-s*x)*(s*S.sin(x)+S.cos(x))/(1+s*s),x),S.exp(-s*x)*S.sin(x))
