@@ -2,7 +2,7 @@
 
 同济版高等数学上册七章，面向普通本科理工科。共 500 题，填空、选择、判断、计算、证明各 100 道；难度配额为 **压轴 300、较难综合 200**。压轴为编者评级，不是竞赛认证。
 
-**当前处于第二轮终审。** [下载审校 PDF](review/gaoshu-upper-final-500-round2.pdf) · [审校目录](audit/README.md) · [逐题终审台账](audit/final-review.tsv) · [第二轮审校记录](audit/final-review-round2.md) · [正式发布规范](FINAL_REVIEW.md)。审校 PDF 不是定稿。
+**当前处于第二轮终审。** [下载审校 PDF](review/gaoshu-upper-final-500-round2.pdf) · [审校入口、终审规范及证据](audit/README.md)。审校 PDF 不是定稿。
 
 ## 改题与构建
 
