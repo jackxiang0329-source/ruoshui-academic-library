@@ -21,40 +21,94 @@ LOG_ERRORS = {
 }
 
 
-def run(args):
+def run(args, report=None, *, append=False, allow_blocked=False):
     print("+", " ".join(map(str, args)), flush=True)
-    subprocess.run(args, cwd=ROOT, check=True)
+    if report is None:
+        subprocess.run(args, cwd=ROOT, check=True)
+        return ""
+    with report.open("ab" if append else "wb") as stream:
+        proc = subprocess.run(args, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT)
+    body = report.read_text(encoding="utf-8", errors="replace")
+    if proc.returncode and not (allow_blocked and "发布阻断：" in body):
+        print(body, end="")
+        proc.check_returncode()
+    print(f"记录：{report.name}", flush=True)
+    return body
+
+
+def provenance(commit):
+    if commit is None:
+        return "本次未绑定 Git 提交；以 build-result.json 内的输入哈希为准。"
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise SystemExit("--source-commit 需要 40 位 Git SHA")
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    change = subprocess.check_output(
+        ["git", "status", "--porcelain", "--untracked-files=no", "--", "."],
+        cwd=ROOT, text=True)
+    if head != commit or change.strip():
+        raise SystemExit("提交号与当前干净工作树不一致，不能绑定产物。")
+    return commit
+
+
+def record_review(out, pdf, digest):
+    """仅在原版双次编译和严格日志通过后运行；不执行正式发布。"""
+    run([sys.executable, "verify_pdf.py", str(pdf)], out / "navigation.txt")
+    info = run(["pdfinfo", str(pdf)], out / "pdfinfo.txt")
+    m = re.search(r"(?m)^Pages:\s*(\d+)\s*$", info)
+    if m is None or not 1 <= int(m[1]) <= 300:
+        raise SystemExit("审校 PDF 须为 1 至 300 页。")
+    gate = out / "release-gate.txt"
+    report = run([sys.executable, "verify_final_review.py", "--release"], gate, allow_blocked=True)
+    blocked = "发布阻断：" in report
+    with gate.open("a", encoding="utf-8") as f:
+        f.write("正式发布未通过；PDF 只供审校。\n" if blocked
+                else "台账门禁通过；仍须逐页视觉验收和显式发布。\n")
+    (out / "PDF-SHA256.txt").write_text(f"{digest}  build/elegantbook/main.pdf\n", encoding="utf-8")
+    return {"pages": int(m[1]), "navigation_passed": True, "release_gate_blocked": blocked}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compat", action="store_true", help="显式使用 ctexbook；不作为正式 ElegantBook 版本")
     parser.add_argument("--math", action="store_true", help="在编译前运行仓库中的历史数学抽检脚本（需 SymPy、Node.js）")
+    parser.add_argument("--review", action="store_true", help="整套审校：数学、台账、原版实编、导航、页数及证据")
+    parser.add_argument("--source-commit", help="审校时绑定已验证的干净 Git 工作树")
     args = parser.parse_args()
+    if args.review and args.compat:
+        parser.error("--review 不接受兼容模式")
+    if args.source_commit and not args.review:
+        parser.error("--source-commit 仅与 --review 连用")
+    math = args.math or args.review
     mode = "compat" if args.compat else "elegantbook"
     cls = "ctexbook.cls" if args.compat else "elegantbook.cls"
     out = ROOT / "build" / mode
     out.mkdir(parents=True, exist_ok=True)
     # 移除上次残留的同名产物，防止失败后误读旧 PDF 或旧验收记录。
-    for name in ("main.pdf", "main.log", "main.aux", "main.toc", "main.out", "build-result.json", "navigation.txt"):
+    cleanup = ["main.pdf", "main.log", "main.aux", "main.toc", "main.out", "build-result.json", "navigation.txt"]
+    if args.review:
+        cleanup += ["final-review.txt", "math-regression.txt", "pdfinfo.txt", "PDF-SHA256.txt",
+                    "source-commit.txt", "release-gate.txt"]
+    for name in cleanup:
         (out / name).unlink(missing_ok=True)
-    for executable in ("xelatex", "kpsewhich"):
+    for executable in ("xelatex", "kpsewhich", *(("pdfinfo",) if args.review else ())):
         if not shutil.which(executable):
             raise SystemExit("缺少编译工具：" + executable)
     lookup = subprocess.run(["kpsewhich", cls], cwd=ROOT, capture_output=True, text=True)
     if lookup.returncode or not lookup.stdout.strip():
         raise SystemExit("缺少文档类 " + cls + "；请安装所需文档类。正式构建不自动降级。")
+    if args.review:
+        (out / "source-commit.txt").write_text(provenance(args.source_commit) + "\n", encoding="utf-8")
     run([sys.executable, "assemble.py", "--check"])
-    run([sys.executable, "verify_final_review.py"])
+    run([sys.executable, "verify_final_review.py"], out / "final-review.txt" if args.review else None)
     math_scripts = []
-    if args.math:
-        run([sys.executable, "audit/checks/check_topic_pipeline.py"])
+    if math:
+        math_report = out / "math-regression.txt" if args.review else None
+        run([sys.executable, "audit/checks/check_topic_pipeline.py"], math_report)
         from verify_all_math import collect_scripts
         math_scripts = collect_scripts()
         if any(s.endswith(".js") for s in math_scripts) and not shutil.which("node"):
             raise SystemExit("数学历史抽检需要 Node.js；不得跳过 JavaScript 检查。")
-        for script in math_scripts:
-            run(["node" if script.endswith(".js") else sys.executable, script])
+        run([sys.executable, "verify_all_math.py"], math_report, append=True)
     source = "compat.tex" if args.compat else "main.tex"
     cmd = ["xelatex", "-interaction=nonstopmode", "-halt-on-error",
            "-file-line-error", "-jobname=main", "-output-directory=" + str(out), source]
@@ -78,8 +132,9 @@ def main():
         inputs.append("compat.tex")
     elif (ROOT / "elegantbook.cls").is_file():
         inputs.append("elegantbook.cls")
-    if args.math:
+    if math:
         inputs += ["verify_all_math.py", "audit/checks/check_topic_pipeline.py"] + math_scripts
+    inputs.append("build_book.py")
     passed = not any(issues.values())
     result = {
         "mode": mode,
@@ -87,7 +142,7 @@ def main():
         "latex_passes": 2,
         "log_check_passed": passed,
         "issues": issues,
-        "math_scripts_run": args.math,
+        "math_scripts_run": math,
         "math_script_files": math_scripts,
         "visual_review_completed": False,
         "inputs_sha256": {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in inputs},
@@ -97,6 +152,13 @@ def main():
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if not passed:
         raise SystemExit("编译生成 PDF，但日志质检未通过；不得标记为定稿。")
+    if args.review:
+        result.update(record_review(out, pdf, result["pdf_sha256"]))
+        result["review_candidate"] = True
+        result["inputs_sha256"]["verify_pdf.py"] = hashlib.sha256((ROOT / "verify_pdf.py").read_bytes()).hexdigest()
+        (out / "build-result.json").write_text(
+            json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"审校候选 PDF：{result['pages']} 页，内部导航通过。未正式发布。")
     print("编译和日志检查通过；仍须实际逐页视觉验收。")
 
 

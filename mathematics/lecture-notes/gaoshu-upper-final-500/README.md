@@ -20,8 +20,7 @@
 
 ```sh
 python assemble.py
-python build_book.py --math
-python verify_pdf.py build/elegantbook/main.pdf
+python build_book.py --review
 ```
 
-`build_book.py --math` 先核对合稿、考点表及终审台账，再执行数学回归，随后以原版 ElegantBook 编译两遍；PDF、日志和 SHA-256 清单留在 `build/elegantbook/`。GitHub 使用[整书构建工作流](../../../.github/workflows/gaoshu-upper-final-500.yml)，产物仅供审校。正式发布还要求逐题台账通过 `python verify_final_review.py --release`、整书逐页验收并显式发布。
+`build_book.py --review` 核对合稿、台账及数学回归，用原版 ElegantBook 编译两遍，并验收 PDF 内部导航和页数，统一保存 PDF、日志、哈希和发布门禁记录到 `build/elegantbook/`。 [GitHub 整书工作流](../../../.github/workflows/gaoshu-upper-final-500.yml) 的产物同样仅供审校。正式发布还要求逐题台账通过 `python verify_final_review.py --release`、整书逐页验收并显式发布。

@@ -27,18 +27,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate frozen question inventory and audit ledger
-        run: |
-          set -euo pipefail
-          mkdir -p build/elegantbook
-          python assemble.py --check
-          python verify_topics.py --check
-          python verify_final_review.py | tee build/elegantbook/final-review.txt
-      - name: All historical mathematical regression scripts
-        run: |
-          set -euo pipefail
-          python -m pip install 'sympy==1.14.0' 'PyMuPDF==1.26.7'
-          python verify_all_math.py | tee build/elegantbook/math-regression.txt
+      - name: Install Python verification dependencies
+        run: python -m pip install 'sympy==1.14.0' 'PyMuPDF==1.26.7'
       - name: Install original ElegantBook dependencies
         run: |
           set -euo pipefail
@@ -54,26 +44,8 @@ jobs:
           kpsewhich TeXGyreTermesX-Regular.otf
           kpsewhich texgyreheros-regular.otf
           kpsewhich biblatex.sty
-      - name: Compile original ElegantBook and check PDF navigation
-        run: |
-          set -euo pipefail
-          python build_book.py
-          python verify_pdf.py build/elegantbook/main.pdf | tee build/elegantbook/navigation.txt
-          pdfinfo build/elegantbook/main.pdf | tee build/elegantbook/pdfinfo.txt
-          pages=$(pdfinfo build/elegantbook/main.pdf | awk '/^Pages:/ {print $2}')
-          test "$pages" -gt 0
-          test "$pages" -le 300
-          sha256sum build/elegantbook/main.pdf > build/elegantbook/PDF-SHA256.txt
-          printf '%s\n' "$GITHUB_SHA" > build/elegantbook/source-commit.txt
-      - name: Record formal publication gate (not a release)
-        run: |
-          set -euo pipefail
-          if python verify_final_review.py --release > build/elegantbook/release-gate.txt 2>&1; then
-            echo 'Ledger passed; original-size visual review and explicit publication still required.' >> build/elegantbook/release-gate.txt
-          else
-            echo 'Formal release blocked; this PDF is a review candidate only.' >> build/elegantbook/release-gate.txt
-          fi
-          cat build/elegantbook/release-gate.txt
+      - name: Run the whole-book review and collect evidence
+        run: python build_book.py --review --source-commit "$GITHUB_SHA"
       - name: Upload complete review candidate only after successful build
         uses: actions/upload-artifact@v4
         with:

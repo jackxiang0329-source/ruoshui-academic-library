@@ -11,7 +11,7 @@
 \section{函数与极限}
 \noindent\textbf{PD001}\quad 设实数列 $a_n$ 满足 $a_n/n\to0$，至少有一个收敛子列，且其所有收敛子列的极限都等于0，则 $a_n\to0$。\hfill（\quad）\par\medskip
 \noindent\textbf{PD002}\quad 设 $a_1>0$，$a_{n+1}=a_n(1+u_n)$，其中 $u_n>-1$，$\sum_{n\ge1}u_n$ 收敛，$\sum_{n\ge1}u_n^2=+\infty$，$\sum_{n\ge1}|u_n|^4<\infty$。记 $S_N=\sum_{n=1}^Nu_n^2$。则 $\ln a_{N+1}/S_N\to-1/2$，且 $a_{N+1}e^{S_N/2}$ 收敛至有限严格正数，当且仅当 $\sum_{n\ge1}u_n^3$ 收敛。\hfill（\quad）\par\medskip
-\noindent\textbf{PD003}\quad 设连续函数 $g:[0,1]\to[0,1]$，$g\circ g$ 单调不减，且 $g(g(x))=x$ 蕴含 $g(x)=x$。则任取 $a_1\in[0,1]$，由 $a_{n+1}=g(a_n)$ 定义的数列必收敛。\hfill（\quad）\par\medskip
+\noindent\textbf{PD003}\quad 给定严格递增的正整数列 $(n_k)$，记非负数列 $(a_n)$ 的部分和为 $S_n$。命题：对每个非负数列，只要 $S_{n_k}/n_k$ 有有限极限 $L$，就有 $S_n/n\to L$，当且仅当 $n_{k+1}/n_k\to1$。判断正误。若 $R=\limsup_k n_{k+1}/n_k<+\infty$ 且 $L>0$，再求所有这类数列的 $\liminf S_n/n$ 的最小值与 $\limsup S_n/n$ 的最大值。\hfill（\quad）\par\medskip
 \noindent\textbf{PD004}\quad 若 $f$ 在 $(0,1]$ 连续且有界，反常积分 $\int_0^x f(t)\,\mathrm dt$ 满足 $x^{-1}\int_0^x f(t)\,\mathrm dt\to0$（$x\downarrow0$），则 $f(x)\to0$。\hfill（\quad）\par\medskip
 \noindent\textbf{PD005}\quad 若正函数 $f(x)\sim g(x)$（$x\to0^+$），且 $f(x),g(x)\to1$，又 $\ln g(x)\ne0$，则必有 $\ln f(x)\sim\ln g(x)$。\hfill（\quad）\par\medskip
 \noindent\textbf{PD006}\quad 若 $f$ 在 $[0,1]$ 严格递增，且 $f([0,1])=[f(0),f(1)]$，则 $f$ 必在 $(0,1)$ 内可导。\hfill（\quad）\par\medskip
@@ -166,8 +166,16 @@
 \ln a_1+\sum_{n=1}^Nu_n+E_N
 \]
 直接推出：右侧最后三项有有限极限，而正数列趋于有限严格正数等价于其对数趋于有限实数，故充要性成立。条件并非空洞：取 $u_n=(-1)^n/(2n^{1/3})$，一次和及三次和均收敛，二次和发散、四次和绝对收敛。另令 $v_k=1/(2k^{1/3})$，依次取 $(u_{3k-2},u_{3k-1},u_{3k})=(2v_k,-v_k,-v_k)$，每组三项和为零且未完组误差趋零，但每组三次和为 $6v_k^3$，二次和为 $6v_k^2$，四次和为 $18v_k^4$；故一次和收敛、二次和发散、四次和收敛，三次和却趋正无穷，此时重整化数列趋正无穷。不能把三次余项未经估计就当作可求和误差。\par\medskip
-\noindent\textbf{PD003：正确}\quad 较难综合\quad\textit{迭代数列的二周期排除}\par
-令 $H=g\circ g$，由题设 $H$ 连续、非减且将 $[0,1]$ 映入自身。设 $b_k=a_{2k-1}$，则 $b_{k+1}=H(b_k)$。若 $b_2\ge b_1$，对不等式反复施加 $H$ 得 $b_{k+1}\ge b_k$；若 $b_2\le b_1$，同理得反向单调性。所有 $b_k$ 均在 $[0,1]$ 内，所以存在极限 $L\in[0,1]$。由连续性，$H(L)=\lim H(b_k)=\lim b_{k+1}=L$。题设排除非平凡二周期，故 $g(L)=L$。偶数项 $a_{2k}=g(b_k)\to g(L)=L$，奇偶两子列同极限即得全数列收敛，命题正确。若去掉排除二周期条件，取 $g(x)=1-x$，则 $H$ 为恒等映射而从 $a_1=0$ 出发的数列不收敛。\par\medskip
+\noindent\textbf{PD003：正确}\quad 较难综合\quad\textit{非负部分和的稀疏抽样与整体平均锐界}\par
+对 $n_k\le n<n_{k+1}$，非负性给 $S_{n_k}\le S_n\le S_{n_{k+1}}$，所以
+\[
+\frac{S_{n_k}}{n_k}\frac{n_k}{n_{k+1}}
+\le \frac{S_n}{n}
+\le \frac{S_{n_{k+1}}}{n_{k+1}}\frac{n_{k+1}}{n_k}.
+\]
+若相邻指标比趋于1，两侧都趋于 $L$，包括 $L=0$。反之若指标比不趋于1，就有 $\eta>0$ 使无穷多个 $k$ 满足 $n_{k+1}/n_k\ge1+\eta$。取 $S_n=n_k$（$n_k\le n<n_{k+1}$），并在 $n<n_1$ 时令 $S_n=0$。此序列非减，故是某非负数列的部分和。抽样比恒为1，但沿上述区间右端 $n=n_{k+1}-1$，比值的上极限至多为 $1/(1+\eta)<1$。因此抽样收敛不能推出整体收敛。
+ 
+当 $R<+\infty$、$L>0$ 时，上下夹逼给出 $\liminf S_n/n\ge L/R$、$\limsup S_n/n\le LR$。若 $R=1$，两端已经相等。若 $R>1$，取指标比趋于 $R$ 的子列，这些区间最终均有内部整数。在每个区间令 $S_n=L n_k$，把增量压到下一个抽样点，沿 $n=n_{k+1}-1$ 得到下界 $L/R$。另令 $S_{n_k}=L n_k$，而在 $n_k<n<n_{k+1}$ 时令 $S_n=L n_{k+1}$，把增量提到抽样后的第一点，沿 $n=n_k+1$ 得到上界 $LR$。两种定义都给非减部分和，抽样值也都恰为 $L$，故两个界都能达到。\par\medskip
 \noindent\textbf{PD004：错误}\quad 较难综合\quad\textit{振荡函数的局部积分均值不能反推极限}\par
 取 $f(t)=\sin(1/t)$，有界性保证在有限区间上绝对收敛（先截断再取极限）。换元 $u=1/t$ 得 $\int_0^x f(t)\,\mathrm dt=\int_{1/x}^{+\infty}\sin u/u^2\,\mathrm du$。对有限上限分部积分后令上限趋于无穷，得到绝对值不超过 $x^2+2\int_{1/x}^\infty u^{-3}\,\mathrm du=2x^2$。除以 $x$ 趋于0。然而取 $t_n=1/(2n\pi+\pi/2)$ 与 $s_n=1/(2n\pi+3\pi/2)$，函数分别为1及$-1$。局部平均可消除高频振荡，却不能反推点值极限。\par\medskip
 \noindent\textbf{PD005：错误}\quad 较难综合\quad\textit{趋于一的等价量经对数后失去等价性}\par
