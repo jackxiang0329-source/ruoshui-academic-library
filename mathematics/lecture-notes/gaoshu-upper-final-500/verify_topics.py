@@ -95,14 +95,16 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--check', action='store_true')
     args = ap.parse_args()
+    if not args.check:
+        # Legacy command still works, but it must regenerate the entire project.
+        from assemble import main as assemble_main
+        assemble_main([])
+        return
     outputs, levels, candidates = build_catalogue()
     for rel, data in outputs.items():
         path = ROOT / rel
-        if args.check:
-            if path.read_text(encoding='utf-8') != data:
-                raise SystemExit(f'{rel}: 派生字段或筛查表过期；运行 python assemble.py')
-        else:
-            path.write_text(data, encoding='utf-8')
+        if not path.is_file() or path.read_text(encoding='utf-8') != data:
+            raise SystemExit(f'{rel}: 派生字段或筛查表过期；运行 python assemble.py')
     print(f'{len(QUESTION_IDS)} 个主考点标签互异；规范化题干完全重复 0 组；字符筛查候选 {candidates} 组（非语义判定）。')
     print('难度标签：', levels)
     print(f'竞赛级编者初审：{DIFFICULTY_QUOTA["压轴"]} 题。')

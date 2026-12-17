@@ -176,12 +176,12 @@ def assemble():
             "answers.tex": "\n\n".join(answers) + "\n",
             "index.tex": "\n".join(lines) + "\n"}, report, dict(levels)
 
-def main():
+def main(argv=None):
     from verify_topics import build_catalogue
 
     parser = argparse.ArgumentParser(description="合稿并同步考点登记的派生字段与相似度筛查")
     parser.add_argument("--check", action="store_true", help="只核对派生文件，不写入")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     contents, report, levels = assemble()
     catalogue, topic_levels, candidates = build_catalogue()
     require(topic_levels == levels, "考点登记与正文难度计数不一致")

@@ -14,7 +14,7 @@
 | 查数学回归 | [verify_all_math.py](verify_all_math.py)；新增终审批次脚本放在 [audit/checks/](audit/checks/) |
 | 查旧记录与脚本 | [历史归档索引](audit/history/README.md) |
 
-`assemble.py` 一次更新 `generated/` 的试题、答案和索引、考点表的派生字段及字符相似度筛查表。题号与难度配额只在合稿规则中维护，考点、台账和 PDF 校验共用；生成结果与源码一并提交，勿手改派生字段；逐题终审台账不随合稿自动改动。兼容排版 `compat.tex` 只用于诊断。完整审校须从仓库检出并保留模板符号链接；审校命令会校验模板及许可证，不会下载或改写它们。
+`assemble.py` 一次更新 `generated/` 的试题、答案和索引、考点表的派生字段及字符相似度筛查表。题号与难度配额只在合稿规则中维护，考点、台账和 PDF 校验共用；旧命令 `python verify_topics.py` 也调用全量合稿，不会只更新考点表；生成结果与源码一并提交，勿手改派生字段；逐题终审台账不随合稿自动改动。兼容排版 `compat.tex` 只用于诊断。完整审校须从仓库检出并保留模板符号链接；审校命令会校验模板及许可证，不会下载或改写它们。
 
 在本目录执行（需要 Python、SymPy、Node.js、PyMuPDF、Poppler，以及原版 XeLaTeX/中文字体环境）：
 

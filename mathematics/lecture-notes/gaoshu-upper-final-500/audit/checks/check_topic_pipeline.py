@@ -37,6 +37,23 @@ def main():
         assert (tmp/REGISTER).read_bytes()==baseline
         assert editorial_evidence(tmp/REGISTER)==official
         assert run("--check").returncode==0
+        # The legacy write entry point now regenerates all five outputs.
+        derived = [tmp / "generated" / name for name in ("questions.tex", "answers.tex", "index.tex")]
+        generated = {f: f.read_bytes() for f in derived}
+        for f in derived:
+            f.unlink()
+        write(stale)
+        legacy = subprocess.run([sys.executable, "verify_topics.py"], cwd=tmp, capture_output=True, text=True)
+        assert legacy.returncode == 0, legacy.stderr
+        assert all(f.read_bytes() == content for f, content in generated.items())
+        assert (tmp/REGISTER).read_bytes() == baseline
+        assert run("--check").returncode == 0
+        write(stale)
+        stale_register = (tmp/REGISTER).read_bytes()
+        legacy_check = subprocess.run([sys.executable, "verify_topics.py", "--check"],
+                                      cwd=tmp, capture_output=True, text=True)
+        assert legacy_check.returncode != 0 and "topic-register.tsv" in legacy_check.stderr
+        assert (tmp/REGISTER).read_bytes() == stale_register
         # This corrupts only a derived column after generated files exist.
         write(stale)
         bad=run("--check")
