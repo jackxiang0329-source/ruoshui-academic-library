@@ -47,10 +47,13 @@ f=x**3-3*a15*x
 eq('JS033-max',f.subs(x,-S.sqrt(a15)),2*a15**S.Rational(3,2))
 eq('JS033-min',f.subs(x,S.sqrt(a15)),-2*a15**S.Rational(3,2))
 eq('JS033-factor',f-2*a15**S.Rational(3,2),(x+S.sqrt(a15))**2*(x-2*S.sqrt(a15)))
-g=(1-t)/(1+t)**2
-eq('JS034-derivative', S.diff(g,t),(t-3)/(1+t)**3)
-eq('JS034-min',g.subs(t,3),-S.Rational(1,8))
-eq('JS034-max',S.limit(g,t,0,dir='+'),1)
+h34,u34=S.symbols('h34 u34',positive=True)
+a34=h34**2/4
+T34=2*h34*u34/(1+(u34*u34-a34)**2)
+eq('JS034-angle-tan',((u34+h34/2)**2-(u34-h34/2)**2)/(1+(u34+h34/2)**2*(u34-h34/2)**2),T34)
+eq('JS034-angle-critical',S.diff(T34,u34)*(1+(u34*u34-a34)**2)**2/(2*h34),1+a34*a34+2*a34*u34*u34-3*u34**4)
+z34=(a34+S.sqrt(4*a34*a34+3))/3
+eq('JS034-angle-root',1+a34*a34+2*a34*z34-3*z34*z34,0)
 eq('JS037', S.diff(x*S.exp(-x*x),x,2),2*x*(2*x*x-3)*S.exp(-x*x))
 
 V=S.symbols('V', positive=True)
