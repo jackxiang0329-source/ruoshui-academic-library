@@ -14,6 +14,7 @@ SPECS = [
     ("04-calculation.tex", "JS", [16,14,13,20,16,9,12], r"\\textbf\{JS(\d{3})\}", r"\\textbf\{JS(\d{3})\}"),
     ("05-proof.tex", "ZM", [20,12,32,5,21,5,5], r"\\textbf\{ZM(\d{3})\}", r"\\textbf\{ZM(\d{3})\}"),
 ]
+GENERATED = tuple(Path("generated") / name for name in ("questions.tex", "answers.tex", "index.tex"))
 EXPECTED_IDS = [f"{i:03d}" for i in range(1, 101)]
 
 def require(ok, message):
@@ -177,7 +178,7 @@ def main():
     contents, report, levels = assemble()
     catalogue, topic_levels, candidates = build_catalogue()
     require(topic_levels == levels, "考点登记与正文难度计数不一致")
-    outputs = {Path("generated") / name: data for name, data in contents.items()}
+    outputs = {path: contents[path.name] for path in GENERATED}
     outputs.update(catalogue)
     for rel, data in outputs.items():
         path = ROOT / rel

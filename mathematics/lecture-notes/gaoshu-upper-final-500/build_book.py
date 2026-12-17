@@ -9,6 +9,9 @@ import shutil
 import subprocess
 import sys
 
+from assemble import GENERATED, SPECS
+from verify_topics import REGISTER, SIMILARITY
+
 ROOT = Path(__file__).resolve().parent
 LOG_ERRORS = {
     "missing_glyph": r"Missing character:",
@@ -94,6 +97,15 @@ def record_review(out, pdf, digest):
     return {"pages": int(m[1]), "navigation_passed": True, "release_gate_blocked": blocked}
 
 
+def clean_output(out):
+    """无论本次模式是否为完整审校，都不混留上一次的验收凭证。"""
+    for name in ("main.pdf", "main.log", "main.aux", "main.toc", "main.out",
+                 "build-result.json", "navigation.txt", "final-review.txt",
+                 "math-regression.txt", "pdfinfo.txt", "PDF-SHA256.txt",
+                 "source-commit.txt", "release-gate.txt"):
+        (out / name).unlink(missing_ok=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compat", action="store_true", help="显式使用 ctexbook；不作为正式 ElegantBook 版本")
@@ -110,13 +122,7 @@ def main():
     cls = "ctexbook.cls" if args.compat else "elegantbook.cls"
     out = ROOT / "build" / mode
     out.mkdir(parents=True, exist_ok=True)
-    # 移除上次残留的同名产物，防止失败后误读旧 PDF 或旧验收记录。
-    cleanup = ["main.pdf", "main.log", "main.aux", "main.toc", "main.out", "build-result.json", "navigation.txt"]
-    if args.review:
-        cleanup += ["final-review.txt", "math-regression.txt", "pdfinfo.txt", "PDF-SHA256.txt",
-                    "source-commit.txt", "release-gate.txt"]
-    for name in cleanup:
-        (out / name).unlink(missing_ok=True)
+    clean_output(out)
     for executable in ("xelatex", "kpsewhich", *(("pdfinfo",) if args.review else ())):
         if not shutil.which(executable):
             raise SystemExit("缺少编译工具：" + executable)
@@ -151,10 +157,9 @@ def main():
     actual_class = bool(re.search(r"Document Class:\s+" + re.escape(cls[:-4]) + r"\b", log_text))
     if not actual_class:
         raise SystemExit("编译日志未确认预期文档类：" + cls)
-    inputs = ["main.tex", "cover.tex", "assemble.py", "01-fill.tex", "02-choice.tex",
-              "03-judgment.tex", "04-calculation.tex", "05-proof.tex",
-              "generated/questions.tex", "generated/answers.tex", "generated/index.tex",
-              "verify_topics.py", "topic-register.tsv", "audit/topic-similarity-106.tsv",
+    inputs = ["main.tex", "cover.tex", "assemble.py",
+              *(spec[0] for spec in SPECS), *(path.as_posix() for path in GENERATED),
+              "verify_topics.py", REGISTER.as_posix(), SIMILARITY.as_posix(),
               "verify_final_review.py", "audit/final-review.tsv"]
     if args.compat:
         inputs.append("compat.tex")
