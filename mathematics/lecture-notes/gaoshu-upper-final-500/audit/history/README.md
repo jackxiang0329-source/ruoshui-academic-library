@@ -7,4 +7,4 @@
 - [checks/](checks/) 存放旧版回归脚本。它们仍由 [verify_all_math.py](../../verify_all_math.py) 纳入常规验证，验证旧题历史中间式，不代替当前题目的解析与新专项检查。
 - [rounds/](rounds/) 存放早期逐轮审校报告；[refinement/](refinement/) 存放逐题明细和专题复核记录；[similarity/](similarity/) 存放历史筛查代表表。
 - 现行入口见 [审校首页](../README.md)，历史相似度的 Git SHA 见 [历史筛查索引](topic-similarity-history.md)。
-- [第一轮审校全记录](final-review-round1.md) 独立归档，第二轮较早批次查阅 [第 1–20 批归档](final-review-round2-01-20.md)，现行批次查阅 [第 21 批至今](../final-review-round2.md)。
+- [第一轮审校全记录](final-review-round1.md) 独立归档，第二轮较早批次查阅 [第 1–20 批](final-review-round2-01-20.md) 与 [第 21–40 批](final-review-round2-21-40.md)，现行记录查阅 [第 41 批至今](../final-review-round2.md)。
