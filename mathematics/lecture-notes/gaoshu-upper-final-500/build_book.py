@@ -11,6 +11,7 @@ import sys
 
 from assemble import GENERATED, SPECS
 from verify_topics import REGISTER, SIMILARITY
+from verify_final_review import validate_review
 
 ROOT = Path(__file__).resolve().parent
 LOG_ERRORS = {
@@ -51,7 +52,7 @@ def verify_shared_template(resolved_class):
     print("共享 ElegantBook 4.7 类文件及许可证校验通过。", flush=True)
 
 
-def run(args, report=None, *, append=False, allow_blocked=False):
+def run(args, report=None, *, append=False):
     print("+", " ".join(map(str, args)), flush=True)
     if report is None:
         subprocess.run(args, cwd=ROOT, check=True)
@@ -59,7 +60,7 @@ def run(args, report=None, *, append=False, allow_blocked=False):
     with report.open("ab" if append else "wb") as stream:
         proc = subprocess.run(args, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT)
     body = report.read_text(encoding="utf-8", errors="replace")
-    if proc.returncode and not (allow_blocked and "发布阻断：" in body):
+    if proc.returncode:
         print(body, end="")
         proc.check_returncode()
     print(f"记录：{report.name}", flush=True)
@@ -80,7 +81,7 @@ def provenance(commit):
     return commit
 
 
-def record_review(out, pdf, digest):
+def record_review(out, pdf, digest, review):
     """仅在原版双次编译和严格日志通过后运行；不执行正式发布。"""
     run([sys.executable, "verify_pdf.py", str(pdf)], out / "navigation.txt")
     info = subprocess.check_output(["pdfinfo", str(pdf)], cwd=ROOT, text=True)
@@ -90,11 +91,11 @@ def record_review(out, pdf, digest):
     if not re.fullmatch(r"[0-9]+", pages) or not 1 <= int(pages) <= 300:
         raise SystemExit("审校 PDF 须为 1 至 300 页。")
     gate = out / "release-gate.txt"
-    report = run([sys.executable, "verify_final_review.py", "--release"], gate, allow_blocked=True)
-    blocked = "发布阻断：" in report
-    with gate.open("a", encoding="utf-8") as f:
-        f.write("正式发布未通过；PDF 只供审校。\n" if blocked
-                else "台账门禁通过；仍须逐页视觉验收和显式发布。\n")
+    blocked = review.blocked > 0
+    gate.write_text(review.report(release=True) +
+                    ("正式发布未通过；PDF 只供审校。\n" if blocked
+                     else "台账门禁通过；仍须逐页视觉验收和显式发布。\n"),
+                    encoding="utf-8")
     (out / "PDF-SHA256.txt").write_text(f"{digest}  build/elegantbook/main.pdf\n", encoding="utf-8")
     return {"pages": int(pages), "pdf_info": metadata,
             "navigation_passed": True, "release_gate_blocked": blocked}
@@ -136,7 +137,13 @@ def main():
         verify_shared_template(lookup.stdout.strip())
     bound_commit = provenance(args.source_commit) if args.review else None
     run([sys.executable, "assemble.py", "--check"])
-    run([sys.executable, "verify_final_review.py"], out / "final-review.txt" if args.review else None)
+    ledger_paths = (ROOT / REGISTER, ROOT / "audit/final-review.tsv")
+    ledger_snapshot = tuple(p.read_bytes() for p in ledger_paths)
+    review = validate_review()
+    if args.review:
+        (out / "final-review.txt").write_text(review.report(), encoding="utf-8")
+    else:
+        print(review.report(), end="")
     math_scripts = []
     if math:
         math_report = out / "math-regression.txt" if args.review else None
@@ -192,7 +199,9 @@ def main():
     if not passed:
         raise SystemExit("编译生成 PDF，但日志质检未通过；不得标记为定稿。")
     if args.review:
-        result.update(record_review(out, pdf, result["pdf_sha256"]))
+        if tuple(p.read_bytes() for p in ledger_paths) != ledger_snapshot:
+            raise SystemExit("审校期间台账有变动；请重新构建，不复用旧判断。")
+        result.update(record_review(out, pdf, result["pdf_sha256"], review))
         result["review_candidate"] = True
         result["inputs_sha256"]["verify_pdf.py"] = hashlib.sha256((ROOT / "verify_pdf.py").read_bytes()).hexdigest()
         (out / "build-result.json").write_text(

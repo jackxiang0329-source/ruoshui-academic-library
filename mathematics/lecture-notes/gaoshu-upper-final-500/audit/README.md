@@ -9,7 +9,7 @@
 | 每道题是否已经通过 | [逐题终审台账](final-review.tsv) |
 | 哪一批改了什么、实测了什么 | [第二轮近期批次](final-review-round2.md) · [第二轮第 1–20 批](history/final-review-round2-01-20.md) · [第一轮归档](history/final-review-round1.md) |
 | 最新编译是否成功 | [GitHub 审校工作流](../../../../.github/workflows/gaoshu-upper-final-500.yml)，从对应提交的运行下载产物 |
-| 查本地构建或远端审校包 | `build-result.json` 集中记录 Git 提交、输入与 PDF 哈希、页数和 PDF 基本信息（不再另存两份元数据文件）；`navigation.txt` 记录内部跳转；`release-gate.txt` 记录正式发布门禁 |
+| 查本地构建或远端审校包 | `build-result.json` 集中记录 Git 提交、输入与 PDF 哈希、页数和 PDF 基本信息（不再另存两份元数据文件）；`navigation.txt` 记录内部跳转；`release-gate.txt` 记录正式发布门禁，与 `final-review.txt` 共享同次台账检查结果 |
 | 查筛查、数学脚本及旧材料 | [当前字符相似度筛查表](../generated/topic-similarity.tsv) · [数学运行入口](../verify_all_math.py) · [基础和终审检查](checks/) · [历史归档](history/README.md) · [跨仓库迁入记录](imported-math-analysis/README.md) |
 
 ## 终审范围与顺序
@@ -24,4 +24,4 @@
 
 唯一状态来源是[逐题终审台账](final-review.tsv)。每题的数学、难度和实质去重三项均通过且证据齐全，才标记为已冻结。冻结题仅因有记录的明确缺陷重新打开。字符筛查、历史回归和候选 PDF 都不能替代逐题终审。
 
-`python verify_final_review.py --release` 是必要条件，不代替编译、视觉和发布动作。全部 500 题冻结、无未闭合缺陷、配额通过、原版实编、回归、导航与视觉检查均通过，才正式发布 `v1.0.0`（共享仓库标签冲突时用 `gaoshu-upper-final-500-v1.0.0`）；正式发布后仅维护实际错误。
+独立运行 `python verify_final_review.py --release` 可复核同一门禁，未冻结时返回失败。通过台账是必要条件，不代替编译、视觉和发布动作。全部 500 题冻结、无未闭合缺陷、配额通过、原版实编、回归、导航与视觉检查均通过，才正式发布 `v1.0.0`（共享仓库标签冲突时用 `gaoshu-upper-final-500-v1.0.0`）；正式发布后仅维护实际错误。

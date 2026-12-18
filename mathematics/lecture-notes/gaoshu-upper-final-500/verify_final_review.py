@@ -4,25 +4,37 @@ import argparse
 import csv
 from pathlib import Path
 from collections import Counter
+from dataclasses import dataclass
 from assemble import DIFFICULTY_QUOTA, QUESTION_IDS
 from verify_topics import REGISTER
 
 ROOT = Path(__file__).resolve().parent
 
-def read(name):
-    with (ROOT / name).open(encoding="utf-8", newline="") as f:
+def read(name, root):
+    with (root / name).open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f, delimiter="\t"))
 
 def need(ok, message):
     if not ok:
         raise SystemExit(message)
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--release", action="store_true")
-    args = p.parse_args()
-    rows = read("audit/final-review.tsv")
-    reg = read(REGISTER)
+@dataclass(frozen=True)
+class LedgerSummary:
+    counts: dict
+    total: int
+    blocked: int
+
+    def report(self, *, release=False):
+        lines = [f"{k} {counts}" for k, counts in self.counts.items()]
+        message = (f"发布阻断：{self.blocked}题未最终冻结"
+                   if release and self.blocked
+                   else f"台账结构通过；最终冻结 {self.total-self.blocked}/{self.total}")
+        return "\n".join([*lines, message, ""])
+
+
+def validate_review(root=ROOT):
+    rows = read("audit/final-review.tsv", root)
+    reg = read(REGISTER, root)
     total = len(QUESTION_IDS)
     need(len(rows) == len(reg) == total and {r["题号"] for r in rows} == {r["题号"] for r in reg} == QUESTION_IDS, "题号或题量异常")
     need(Counter(r["冻结难度登记"] for r in rows) == DIFFICULTY_QUOTA, "难度比例异常")
@@ -39,12 +51,18 @@ def main():
             need(r["数学终审"] == "通过", "数学冻结不一致")
         if any(not r[k].startswith("待") for k in statuses):
             need(bool(r["证据或问题"].strip()), "缺证据："+r["题号"])
-    for k in (*statuses,"冻结状态"):
-        print(k, dict(Counter(r[k] for r in rows)))
-    blocked = sum(r["冻结状态"] != "已冻结" for r in rows)
-    if args.release:
-        need(not blocked, f"发布阻断：{blocked}题未最终冻结")
-    print(f"台账结构通过；最终冻结 {total-blocked}/{total}")
+    counts = {k: dict(Counter(r[k] for r in rows)) for k in (*statuses, "冻结状态")}
+    blocked = total - counts["冻结状态"].get("已冻结", 0)
+    return LedgerSummary(counts, total, blocked)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--release", action="store_true")
+    args = p.parse_args()
+    review = validate_review()
+    print(review.report(release=args.release), end="")
+    return int(args.release and review.blocked > 0)
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
