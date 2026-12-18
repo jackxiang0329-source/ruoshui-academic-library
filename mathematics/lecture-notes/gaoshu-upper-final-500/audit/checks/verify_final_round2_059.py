@@ -35,7 +35,7 @@ project=Path(__file__).resolve().parents[2]
 style=project/"layout/standalone.tex"
 shared=style.read_text()
 assert shared.count(r"\documentclass")==2
-assert shared.count(r"\title{")==1 and shared.count(r"\author{")==1
+assert shared.count(r"\input{layout/book-metadata.tex}")==1
 assert r"\pagenumbering{arabic}" in shared and r"\hypersetup{pageanchor=true}" in shared
 for f in ["02-choice.tex","03-judgment.tex","04-calculation.tex","05-proof.tex"]:
     header=(project/f).read_text().split(r"\begin{document}",1)[0]
