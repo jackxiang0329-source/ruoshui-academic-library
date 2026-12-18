@@ -8,7 +8,7 @@ from assemble import DIFFICULTY_QUOTA, EXPECTED_IDS, QUESTION_IDS, SPECS, answer
 ROOT = Path(__file__).resolve().parent
 REGISTER_FIELDS = ("题号", "知识模块", "难度标签", "主考点", "竞赛级复评状态", "初审依据")
 REGISTER = Path("topic-register.tsv")
-SIMILARITY = Path("audit/topic-similarity-106.tsv")
+SIMILARITY = Path("generated/topic-similarity.tsv")
 
 
 def editorial_evidence(path):

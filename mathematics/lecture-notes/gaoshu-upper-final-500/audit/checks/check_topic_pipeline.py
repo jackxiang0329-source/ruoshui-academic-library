@@ -9,10 +9,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from verify_topics import REGISTER, REGISTER_FIELDS, editorial_evidence  # noqa: E402
+from verify_topics import REGISTER, REGISTER_FIELDS, SIMILARITY, editorial_evidence  # noqa: E402
 from assemble import SPECS  # noqa: E402
 
 def main():
+    assert SIMILARITY == Path("generated/topic-similarity.tsv")
+    assert not (ROOT / "audit/topic-similarity-106.tsv").exists()
     baseline=(ROOT/REGISTER).read_bytes()
     official=editorial_evidence(ROOT/REGISTER)
     rows=list(csv.DictReader(baseline.decode().splitlines(),delimiter="\t"))
@@ -21,7 +23,6 @@ def main():
         tmp=Path(d)
         for f in projects:
             shutil.copyfile(ROOT/f,tmp/f)
-        (tmp/"audit").mkdir()
         def write(records):
             with (tmp/REGISTER).open("w",encoding="utf-8",newline="") as out:
                 t=csv.DictWriter(out,REGISTER_FIELDS,delimiter="\t",lineterminator="\n")
@@ -39,6 +40,7 @@ def main():
         assert run("--check").returncode==0
         # The legacy write entry point now regenerates all five outputs.
         derived = [tmp / "generated" / name for name in ("questions.tex", "answers.tex", "index.tex")]
+        derived.append(tmp / SIMILARITY)
         generated = {f: f.read_bytes() for f in derived}
         for f in derived:
             f.unlink()
