@@ -19,6 +19,8 @@
 
 ## 维护命令
 
+收到本地审校目录或解压后的 GitHub 审校包时，用 `python build_book.py --verify-evidence 目录` 直接复核 PDF 及三份凭证是否匹配同一份清单。它不会启动编译或写入文件，也不能代替正式发布门禁。
+
 - `python assemble.py` 同步全部五份派生文件；`--check` 只比对、不写入。旧入口 `python verify_topics.py` 和它的 `--check` 仍分别对应这两种行为。
 - `python build_book.py --review` 是审校入口。一轮只编译两遍；打开验收后的同一份 PDF 抽查，不另外编译预览稿。保留指向共享 ElegantBook 4.7 的符号链接；构建只核验模板和许可证，不下载或覆盖。
 - `python build_book.py --compat` 仅供排版诊断，不能代替原版实编。生成文件、证据及旧链接的路径不变。

@@ -121,6 +121,28 @@ def write_build_result(out, result, review=None):
     print(body, end="", flush=True)
 
 
+def verify_review_evidence(folder):
+    """只核对已产出的候选包；不运行编译，不改动目录，也不判定正式发布。"""
+    try:
+        data = json.loads((folder / "build-result.json").read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or data.get("review_candidate") is not True:
+            raise ValueError("清单不是成功审校的候选记录")
+        proofs = data.get("review_evidence_sha256")
+        if not isinstance(proofs, dict) or set(proofs) != set(REVIEW_EVIDENCE):
+            raise ValueError("三份审校凭证清单不完整或有额外项")
+        targets = {**proofs, "main.pdf": data.get("pdf_sha256")}
+        for name, expected in targets.items():
+            if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected):
+                raise ValueError(f"SHA-256 格式无效：{name}")
+            actual = hashlib.sha256((folder / name).read_bytes()).hexdigest()
+            if actual != expected:
+                raise ValueError(f"SHA-256 不一致：{name}")
+    except (OSError, ValueError, UnicodeError) as exc:
+        raise SystemExit(f"审校包核对失败：{exc}") from None
+    print("审校包字节核对通过：PDF 与 3 份凭证；不代表正式发布。")
+    return targets
+
+
 def clean_output(out):
     """无论本次模式是否为完整审校，都不混留上一次的验收凭证。"""
     for name in ("main.pdf", "main.log", "main.aux", "main.toc", "main.out",
@@ -168,7 +190,14 @@ def main():
     parser.add_argument("--source-commit", help="审校时绑定已验证的干净 Git 工作树")
     parser.add_argument("--math-jobs", type=int, default=min(4, os.cpu_count() or 1),
                         help="数学脚本并发数（1 至 8）；用 1 串行复核")
+    parser.add_argument("--verify-evidence", metavar="DIR", type=Path,
+                        help="只读核对已有审校候选包中的 PDF、日志、回归和门禁")
     args = parser.parse_args()
+    if args.verify_evidence is not None:
+        if args.review or args.math or args.compat or args.source_commit:
+            parser.error("--verify-evidence 与编译和回归模式互斥")
+        verify_review_evidence(args.verify_evidence)
+        return
     if not 1 <= args.math_jobs <= 8:
         parser.error("--math-jobs 必须为 1 至 8")
     if args.review and args.compat:
