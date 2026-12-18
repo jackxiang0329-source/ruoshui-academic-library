@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import sys
 
-from assemble import DERIVED_OUTPUTS, QUESTION_IDS, REGISTER, SPECS
+from assemble import DERIVED_OUTPUTS, QUESTION_IDS, SPECS
 from verify_final_review import validate_review
 
 ROOT = Path(__file__).resolve().parent
@@ -111,6 +111,36 @@ def clean_output(out):
         (out / name).unlink(missing_ok=True)
 
 
+
+def prepare_inputs(args, math):
+    """在开始检验和编译前固定输入清单；结果记录同一份输入。"""
+    inputs = ["main.tex", "layout/cover.tex", "assemble.py",
+              *(spec[0] for spec in SPECS), *(path.as_posix() for path in DERIVED_OUTPUTS),
+              "verify_topics.py", "verify_final_review.py", "audit/final-review.tsv",
+              "build_book.py"]
+    if args.compat:
+        inputs.append("layout/compat.tex")
+    elif (ROOT / "elegantbook.cls").is_file():
+        inputs.append("elegantbook.cls")
+    scripts = []
+    if math:
+        from verify_all_math import TOPIC_CHECK, collect_scripts
+        scripts = collect_scripts()
+        inputs += ["verify_all_math.py", TOPIC_CHECK, *scripts]
+    if args.review:
+        inputs += ["verify_pdf.py", *((VENDOR_TEMPLATE / name).as_posix() for name in TEMPLATE_BLOBS)]
+    return scripts, {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in inputs}
+
+
+def require_same_inputs(args, math, expected):
+    try:
+        same = prepare_inputs(args, math) == expected
+    except OSError:
+        same = False
+    if not same:
+        raise SystemExit("构建期间输入或数学脚本清单有变动；请重新构建，不复用本次产物。")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compat", action="store_true", help="显式使用 ctexbook；不作为正式 ElegantBook 版本")
@@ -137,22 +167,20 @@ def main():
     if args.review:
         verify_shared_template(lookup.stdout.strip())
     bound_commit = provenance(args.source_commit) if args.review else None
+    planned = prepare_inputs(args, math)
+    math_scripts, inputs_sha256 = planned
     if not math:
         run([sys.executable, "assemble.py", "--check"])
-    ledger_paths = (ROOT / REGISTER, ROOT / "audit/final-review.tsv")
-    ledger_snapshot = tuple(p.read_bytes() for p in ledger_paths)
     review = validate_review()
     if args.review:
         (out / "final-review.txt").write_text(
             review.report() + "本次编译和导航尚未验收，不得发布。\n", encoding="utf-8")
     else:
         print(review.report(), end="")
-    math_scripts = []
     if math:
         math_report = out / "math-regression.txt" if args.review else None
-        from verify_all_math import TOPIC_CHECK, collect_scripts
-        math_scripts = collect_scripts()
         run([sys.executable, "verify_all_math.py"], math_report)
+    require_same_inputs(args, math, planned)
     source = "layout/compat.tex" if args.compat else "main.tex"
     cmd = ["xelatex", "-interaction=nonstopmode", "-halt-on-error",
            "-file-line-error", "-jobname=main", "-output-directory=" + str(out), source]
@@ -167,19 +195,7 @@ def main():
     actual_class = bool(re.search(r"Document Class:\s+" + re.escape(cls[:-4]) + r"\b", log_text))
     if not actual_class:
         raise SystemExit("编译日志未确认预期文档类：" + cls)
-    inputs = ["main.tex", "layout/cover.tex", "assemble.py",
-              *(spec[0] for spec in SPECS), *(path.as_posix() for path in DERIVED_OUTPUTS),
-              "verify_topics.py",
-              "verify_final_review.py", "audit/final-review.tsv"]
-    if args.compat:
-        inputs.append("layout/compat.tex")
-    elif (ROOT / "elegantbook.cls").is_file():
-        inputs.append("elegantbook.cls")
-    if math:
-        inputs += ["verify_all_math.py", TOPIC_CHECK] + math_scripts
-    if args.review:
-        inputs += [(VENDOR_TEMPLATE / name).as_posix() for name in TEMPLATE_BLOBS]
-    inputs.append("build_book.py")
+    require_same_inputs(args, math, planned)
     passed = not any(issues.values())
     result = {
         "mode": mode,
@@ -190,7 +206,7 @@ def main():
         "math_scripts_run": math,
         "math_script_files": math_scripts,
         "visual_review_completed": False,
-        "inputs_sha256": {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in inputs},
+        "inputs_sha256": inputs_sha256,
         "pdf_sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(),
         "source_commit": bound_commit,
     }
@@ -199,11 +215,9 @@ def main():
     if not passed:
         raise SystemExit("编译生成 PDF，但日志质检未通过；不得标记为定稿。")
     if args.review:
-        if tuple(p.read_bytes() for p in ledger_paths) != ledger_snapshot:
-            raise SystemExit("审校期间台账有变动；请重新构建，不复用旧判断。")
         result.update(record_review(out, pdf, review))
+        require_same_inputs(args, math, planned)
         result["review_candidate"] = True
-        result["inputs_sha256"]["verify_pdf.py"] = hashlib.sha256((ROOT / "verify_pdf.py").read_bytes()).hexdigest()
         (out / "build-result.json").write_text(
             json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"审校候选 PDF：{result['pages']} 页，内部导航通过。未正式发布。")

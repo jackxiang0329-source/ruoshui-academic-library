@@ -23,4 +23,4 @@ python assemble.py
 python build_book.py --review
 ```
 
-`build_book.py --review` 核对合稿、台账及数学回归，用原版 ElegantBook 编译两遍，并验收 PDF 内部导航和页数，统一保存本次 PDF、日志、哈希和发布门禁记录到 `build/elegantbook/`。重编同一输出目录会清除上一版证据，普通编译不会沿用旧审校哈希。提交号、输入及 PDF 哈希、内部跳转计数、页数和 PDF 基本信息统一查 `build-result.json`；未绑定 Git 的本地审校以输入哈希为准。[GitHub 整书工作流](../../../.github/workflows/gaoshu-upper-final-500.yml) 的产物同样仅供审校。正式发布还要求逐题台账通过 `python verify_final_review.py --release`、整书逐页验收并显式发布。
+`build_book.py --review` 核对合稿、台账及数学回归，用原版 ElegantBook 编译两遍，并验收 PDF 内部导航和页数，统一保存本次 PDF、日志、哈希和发布门禁记录到 `build/elegantbook/`。若题源、派生文件或数学脚本清单在构建期间发生变动，本次构建不出具审校凭证。重编同一输出目录会清除上一版证据，普通编译不会沿用旧审校哈希。提交号、输入及 PDF 哈希、内部跳转计数、页数和 PDF 基本信息统一查 `build-result.json`；未绑定 Git 的本地审校以输入哈希为准。[GitHub 整书工作流](../../../.github/workflows/gaoshu-upper-final-500.yml) 的产物同样仅供审校。正式发布还要求逐题台账通过 `python verify_final_review.py --release`、整书逐页验收并显式发布。
