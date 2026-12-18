@@ -182,3 +182,98 @@ for c,(opt,verdict) in {8:('A','错误。'),9:('C','正确。'),10:('D','正确�
     check(updated[f'{c}-PD002'][5]==verdict)
 print(f'第二批另通过 {checks-previous} 项独立回归；两批累计 {checks} 项。')
 
+
+# Batch 3: independent regressions and printed answer-key order.
+previous=checks
+batch3={c[0]:c[1:] for c in bank if len(c)==8 and c[0].endswith('003')}
+assert len(batch3)==25
+
+A=s.Matrix([1,2,2]); B=s.Matrix([2,1,2])
+eq(A.dot(B)**2/(A.dot(A)*B.dot(B)),Q(64,81))
+la,be,mu=s.symbols('la be mu',real=True)
+eq((2*x+la*y+(2+be)*z-mu).subs({x:Q(1,2)-z,y:Q(1,2)}),be*z+1+la/2-mu)
+for zz in (s.Integer(-1),s.Integer(1)):
+    eq(zz**2,1)
+rho=s.symbols('rho',nonnegative=True)
+eq((rho*rho+z*z+3)**2-16*rho*rho,
+   ((rho-2)**2+z*z-1)*((rho+2)**2+z*z-1))
+check(s.expand((rho+2)**2+z*z-1).is_positive)
+check(set(s.solve(((rho-2)**2+z*z-1).subs(z,Q(1,2)),rho))=={2-s.sqrt(3)/2,2+s.sqrt(3)/2})
+U=s.Matrix([2,1,0]);V=s.Matrix([0,1,3]);M=s.Matrix([1,2,2])/3
+Up=U-M*(U.dot(M));Vp=V-M*(V.dot(M))
+eq(Up.cross(Vp).dot(M),U.cross(V).dot(M))
+eq(Up.cross(Vp).dot(Up.cross(Vp)),U.cross(V).dot(M)**2)
+
+fn=x**3-3*x*y*y
+eq(x*x*s.diff(fn,x,2)+2*x*y*s.diff(fn,x,y)+y*y*s.diff(fn,y,2),6*fn)
+g=s.Matrix([s.diff(x*s.exp(y)+y*z+z*z,w) for w in (x,y,z)]).subs({x:1,y:0,z:s.sqrt(2)})
+check(g==s.Matrix([1,1+s.sqrt(2),2*s.sqrt(2)]))
+eq(s.limit(y*y/y,y,0,dir='-'),0)
+eq(s.limit(s.diff(y*y,y),y,0,dir='-'),0)
+F=(x-1)**2+(y-2)**2
+eq(F.subs({x:Q(1,2),y:Q(3,2)}),Q(1,2))
+eq(F.subs({x:2,y:0}),5)
+eq(F.subs({x:0,y:0}),5)
+eq(s.diff(F.subs(y,2-x),x).subs(x,Q(1,2)),0)
+eq(s.limit((s.exp(-t)-1+t)/t**2,t,0),Q(1,2))
+for tt in [Q(1,10),Q(1,2),1,5]:
+    r0=s.exp(-tt)-1+tt
+    check(0<r0<tt**2/2)
+
+J=s.diag(2,3,1)
+eq(J.det()*s.integrate(s.pi*(1-z*z),(z,-1,1)),8*s.pi)
+# Cylinder derivation independent of the printed spherical solution.
+root=1/s.sqrt(2)
+eq(2*s.pi*s.integrate(rho*(s.sqrt(1-rho*rho)-rho),(rho,0,root)),s.pi*(2-s.sqrt(2))/3)
+eq(s.integrate(1+x,(x,0,1)),s.integrate(2-x,(x,0,1)))
+check((1+x).subs(x,0)!=(2-x).subs(x,0))
+# Split the unit square at y=1-x without subtracting from the full box.
+for i,target in [(1,Q(5,6)),(2,Q(3,8))]:
+    val=s.integrate(s.integrate((x+y)**i/i,(y,0,1-x))+s.integrate(Q(1,i),(y,1-x,1)),(x,0,1))
+    eq(val,target)
+mass=s.integrate(s.integrate(y,(x,0,1-y)),(y,0,1))
+eq(mass,Q(1,6))
+eq(s.integrate(s.integrate(x*y,(x,0,1-y)),(y,0,1))/mass,Q(1,4))
+eq(s.integrate(s.integrate(y*y,(x,0,1-y)),(y,0,1))/mass,Q(1,2))
+
+# Parametric cross products, rather than scalar projection formulas.
+X=s.Matrix([2*x,y,4*x*x+y*y]); N=X.diff(y).cross(X.diff(x))
+field=s.Matrix([X[0],X[1],1])
+moment=field.dot(N)
+eq(s.integrate(s.integrate(moment.subs({x:rho*s.cos(t),y:rho*s.sin(t)})*rho,(rho,0,1)),(t,0,2*s.pi)),3*s.pi)
+Y=s.Matrix([x,y,x+y]); normal=Y.diff(x).cross(Y.diff(y))
+eq(normal.dot(normal),3)
+eq(normal.dot(s.Matrix([1,0,1])),0)
+h=s.symbols('h',real=True)
+C=s.Matrix([s.sqrt(1-z*z)*s.cos(t),s.sqrt(1-z*z)*s.sin(t),z])
+N=C.diff(t).cross(C.diff(z)).applyfunc(s.simplify)
+check(N==C)
+flux=s.integrate(s.simplify(N.dot(s.Matrix([C[0],C[1],-z]))),(t,0,2*s.pi),(z,h,1))
+eq(flux,2*s.pi*(Q(1,3)-h+Q(2,3)*h**3))
+check([v for v in s.solve(flux,h) if -1<v and v<1]==[(-1+s.sqrt(3))/2])
+f1=s.Function('g')
+graph=s.Matrix([rho*s.cos(t),rho*s.sin(t),f1(rho)])
+normal=graph.diff(rho).cross(graph.diff(t))
+eq(normal.dot(normal),rho*rho*(1+s.diff(f1(rho),rho)**2))
+
+a0=s.symbols('j',nonnegative=True,integer=True)
+eq(2*s.integrate(t**a0*(1-2*t),(t,0,Q(1,2))),2**(-a0)/((a0+1)*(a0+2)))
+for j in (2,3,5):
+    f=s.sin(t)**3
+    eq(s.integrate(f*s.sin(j*t),(t,-s.pi,s.pi)).subs({},simultaneous=True),
+       {2:0,3:-s.pi/4,5:0}[j])
+low=sum(Q((-1)**j,2**(2*j+1)*s.factorial(j)*(2*j+1)) for j in range(4))
+high=low+Q(1,2**9*s.factorial(4)*9)
+check(high-low==Q(1,110592)<Q(1,100000))
+check(float(low)<float(s.sqrt(s.pi)/2*s.erf(Q(1,2)))<float(high))
+for mm in (2,3,4,5):
+    for k in range(mm-1):
+        eq(s.limit(s.prod((n-j) for j in range(k))/n**k,n,s.oo),1)
+    for nn0 in (2*mm,2*mm+1,100):
+        check(s.prod(nn0-j for j in range(mm-1))/s.Integer(nn0)**mm >= Q(1,2**(mm-1)*nn0))
+expected3={8:('C','错误。'),9:('A','错误。'),10:('B','错误。'),11:('D','正确。'),12:('D','正确。')}
+for c,(opt,verdict) in expected3.items():
+    check(batch3[f'{c}-XZ003'][5]==opt)
+    check(batch3[f'{c}-PD003'][5]==verdict)
+print(f'第三批另通过 {checks-previous} 项；累计 {checks} 项独立数学回归和客观题键检查。')
+
