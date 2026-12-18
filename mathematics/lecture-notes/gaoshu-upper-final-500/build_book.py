@@ -93,7 +93,7 @@ def record_review(out, pdf, review):
         raise SystemExit("审校 PDF 须为 1 至 300 页。")
     if int(pages) != navigation["pages"]:
         raise SystemExit("Poppler 与 PyMuPDF 的 PDF 页数不一致。")
-    gate = out / "release-gate.txt"
+    gate = out / "final-review.txt"
     blocked = review.blocked > 0
     gate.write_text(review.report(release=True) +
                     ("正式发布未通过；PDF 只供审校。\n" if blocked
@@ -143,7 +143,8 @@ def main():
     ledger_snapshot = tuple(p.read_bytes() for p in ledger_paths)
     review = validate_review()
     if args.review:
-        (out / "final-review.txt").write_text(review.report(), encoding="utf-8")
+        (out / "final-review.txt").write_text(
+            review.report() + "本次编译和导航尚未验收，不得发布。\n", encoding="utf-8")
     else:
         print(review.report(), end="")
     math_scripts = []

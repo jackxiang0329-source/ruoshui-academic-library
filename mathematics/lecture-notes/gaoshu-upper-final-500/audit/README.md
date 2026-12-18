@@ -9,7 +9,7 @@
 | 每道题是否已经通过 | [逐题终审台账](final-review.tsv) |
 | 哪一批改了什么、实测了什么 | [第二轮近期批次](final-review-round2.md) · [第二轮第 1–20 批](history/final-review-round2-01-20.md) · [第一轮归档](history/final-review-round1.md) |
 | 最新编译是否成功 | [GitHub 审校工作流](../../../../.github/workflows/gaoshu-upper-final-500.yml)，从对应提交的运行下载产物 |
-| 查本地构建或远端审校包 | `build-result.json` 集中记录 Git 提交、输入与 PDF 哈希、页数、PDF 基本信息和内部跳转计数；不再另存跳转与 SHA-256 文件。`release-gate.txt` 记录正式发布门禁，与 `final-review.txt` 共享同次台账检查结果 |
+| 查本地构建或远端审校包 | `build-result.json` 集中记录 Git 提交、输入与 PDF 哈希、页数、PDF 基本信息和内部跳转计数；不再另存跳转与 SHA-256 文件；`final-review.txt` 合并台账摘要及正式发布门禁，构建成功才写入本次候选判定 |
 | 查筛查、数学脚本及旧材料 | [当前字符相似度筛查表](../generated/topic-similarity.tsv) · [数学运行入口](../verify_all_math.py) · [基础和终审检查](checks/) · [历史归档](history/README.md) · [跨仓库迁入记录](imported-math-analysis/README.md) |
 
 ## 终审范围与顺序
