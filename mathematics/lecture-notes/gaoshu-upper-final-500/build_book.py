@@ -3,11 +3,13 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
 import sys
+import time
 
 from assemble import DERIVED_OUTPUTS, QUESTION_IDS, SPECS
 from verify_final_review import REVIEW_LEDGER, validate_review
@@ -164,7 +166,11 @@ def main():
     parser.add_argument("--math", action="store_true", help="在编译前运行仓库中的历史数学抽检脚本（需 SymPy、Node.js）")
     parser.add_argument("--review", action="store_true", help="整套审校：数学、台账、原版实编、导航、页数及证据")
     parser.add_argument("--source-commit", help="审校时绑定已验证的干净 Git 工作树")
+    parser.add_argument("--math-jobs", type=int, default=min(4, os.cpu_count() or 1),
+                        help="数学脚本并发数（1 至 8）；用 1 串行复核")
     args = parser.parse_args()
+    if not 1 <= args.math_jobs <= 8:
+        parser.error("--math-jobs 必须为 1 至 8")
     if args.review and args.compat:
         parser.error("--review 不接受兼容模式")
     if args.source_commit and not args.review:
@@ -194,9 +200,12 @@ def main():
             review.report() + "本次编译和导航尚未验收，不得发布。\n", encoding="utf-8")
     else:
         print(review.report(), end="")
+    math_elapsed = None
     if math:
         math_report = out / "math-regression.txt" if args.review else None
-        run([sys.executable, "verify_all_math.py"], math_report)
+        started = time.monotonic()
+        run([sys.executable, "verify_all_math.py", "--jobs", str(args.math_jobs)], math_report)
+        math_elapsed = round(time.monotonic() - started, 3)
     require_same_inputs(args, math, planned)
     source = "layout/compat.tex" if args.compat else "main.tex"
     cmd = ["xelatex", "-interaction=nonstopmode", "-halt-on-error",
@@ -221,6 +230,8 @@ def main():
         "log_check_passed": passed,
         "issues": issues,
         "math_scripts_run": math,
+        "math_jobs": args.math_jobs if math else None,
+        "math_elapsed_seconds": math_elapsed,
         "math_script_files": math_scripts,
         "visual_review_completed": False,
         "inputs_sha256": inputs_sha256,
