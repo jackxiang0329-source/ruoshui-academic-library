@@ -80,7 +80,7 @@ def provenance(commit):
     return commit
 
 
-def record_review(out, pdf, review):
+def inspect_review_pdf(pdf, review):
     """仅在原版双次编译和严格日志通过后运行；不执行正式发布。"""
     from verify_pdf import check as check_navigation
     navigation = check_navigation(pdf, QUESTION_IDS)
@@ -92,20 +92,30 @@ def record_review(out, pdf, review):
         raise SystemExit("审校 PDF 须为 1 至 300 页。")
     if int(pages) != navigation["pages"]:
         raise SystemExit("Poppler 与 PyMuPDF 的 PDF 页数不一致。")
-    gate = out / "final-review.txt"
     blocked = review.blocked > 0
-    gate.write_text(review.report(release=True) +
-                    ("正式发布未通过；PDF 只供审校。\n" if blocked
-                     else "台账门禁通过；仍须逐页视觉验收和显式发布。\n"),
-                    encoding="utf-8")
     return {"pages": int(pages), "pdf_info": metadata,
             "navigation_passed": True, "navigation": navigation, "release_gate_blocked": blocked}
+
+
+def write_build_result(out, result, review=None):
+    """一个出口：只在验收完成后落盘，不预写后覆盖同名审校元数据。"""
+    body = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+    target = out / "build-result.json"
+    pending = target.with_suffix(".json.tmp")
+    pending.write_text(body, encoding="utf-8")
+    pending.replace(target)
+    if review is not None:
+        message = ("正式发布未通过；PDF 只供审校。\n" if review.blocked
+                   else "台账门禁通过；仍须逐页视觉验收和显式发布。\n")
+        (out / "final-review.txt").write_text(
+            review.report(release=True) + message, encoding="utf-8")
+    print(body, end="", flush=True)
 
 
 def clean_output(out):
     """无论本次模式是否为完整审校，都不混留上一次的验收凭证。"""
     for name in ("main.pdf", "main.log", "main.aux", "main.toc", "main.out",
-                 "build-result.json", "navigation.txt", "final-review.txt",
+                 "build-result.json", "build-result.json.tmp", "navigation.txt", "final-review.txt",
                  "math-regression.txt", "pdfinfo.txt", "PDF-SHA256.txt",
                  "source-commit.txt", "release-gate.txt"):
         (out / name).unlink(missing_ok=True)
@@ -210,16 +220,15 @@ def main():
         "pdf_sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(),
         "source_commit": bound_commit,
     }
-    (out / "build-result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(result, ensure_ascii=False, indent=2))
     if not passed:
+        write_build_result(out, result)
         raise SystemExit("编译生成 PDF，但日志质检未通过；不得标记为定稿。")
     if args.review:
-        result.update(record_review(out, pdf, review))
+        result.update(inspect_review_pdf(pdf, review))
         require_same_inputs(args, math, planned)
         result["review_candidate"] = True
-        (out / "build-result.json").write_text(
-            json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_build_result(out, result, review if args.review else None)
+    if args.review:
         print(f"审校候选 PDF：{result['pages']} 页，内部导航通过。未正式发布。")
     print("编译和日志检查通过；仍须实际逐页视觉验收。")
 
