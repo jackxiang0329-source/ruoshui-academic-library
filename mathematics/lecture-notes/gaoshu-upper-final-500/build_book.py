@@ -51,12 +51,12 @@ def verify_shared_template(resolved_class):
     print("共享 ElegantBook 4.7 类文件及许可证校验通过。", flush=True)
 
 
-def run(args, report=None, *, append=False):
+def run(args, report=None):
     print("+", " ".join(map(str, args)), flush=True)
     if report is None:
         subprocess.run(args, cwd=ROOT, check=True)
         return ""
-    with report.open("ab" if append else "wb") as stream:
+    with report.open("wb") as stream:
         proc = subprocess.run(args, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT)
     body = report.read_text(encoding="utf-8", errors="replace")
     if proc.returncode:
@@ -149,12 +149,9 @@ def main():
     math_scripts = []
     if math:
         math_report = out / "math-regression.txt" if args.review else None
-        run([sys.executable, "audit/checks/check_topic_pipeline.py"], math_report)
-        from verify_all_math import collect_scripts
+        from verify_all_math import TOPIC_CHECK, collect_scripts
         math_scripts = collect_scripts()
-        if any(s.endswith(".js") for s in math_scripts) and not shutil.which("node"):
-            raise SystemExit("数学历史抽检需要 Node.js；不得跳过 JavaScript 检查。")
-        run([sys.executable, "verify_all_math.py"], math_report, append=True)
+        run([sys.executable, "verify_all_math.py"], math_report)
     source = "layout/compat.tex" if args.compat else "main.tex"
     cmd = ["xelatex", "-interaction=nonstopmode", "-halt-on-error",
            "-file-line-error", "-jobname=main", "-output-directory=" + str(out), source]
@@ -178,7 +175,7 @@ def main():
     elif (ROOT / "elegantbook.cls").is_file():
         inputs.append("elegantbook.cls")
     if math:
-        inputs += ["verify_all_math.py", "audit/checks/check_topic_pipeline.py"] + math_scripts
+        inputs += ["verify_all_math.py", TOPIC_CHECK] + math_scripts
     if args.review:
         inputs += [(VENDOR_TEMPLATE / name).as_posix() for name in TEMPLATE_BLOBS]
     inputs.append("build_book.py")

@@ -2,12 +2,14 @@
 """执行基础、历史修订和逐轮审校的全部数学检查；任何失败均使构建失败。"""
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
 HISTORY = ROOT / "audit" / "history" / "checks"
 CHECKS = ROOT / "audit" / "checks"
+TOPIC_CHECK = (CHECKS / "check_topic_pipeline.py").relative_to(ROOT).as_posix()
 BASELINE = tuple(CHECKS / name for name in ("verify_math.py", "verify_calculation.py", "verify_proof.py"))
 
 
@@ -26,6 +28,9 @@ def collect_scripts():
 
 def main():
     scripts = collect_scripts()
+    if any(s.endswith(".js") for s in scripts) and not shutil.which("node"):
+        raise SystemExit("数学历史抽检需要 Node.js；不得跳过 JavaScript 检查。")
+    subprocess.run([sys.executable, TOPIC_CHECK], cwd=ROOT, check=True)
     for index, name in enumerate(scripts, 1):
         print(f"[{index}/{len(scripts)}] {name}", flush=True)
         if ROOT / name in BASELINE:
