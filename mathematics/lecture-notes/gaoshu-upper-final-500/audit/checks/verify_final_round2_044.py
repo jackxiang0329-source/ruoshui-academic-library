@@ -39,7 +39,9 @@ def main():
         assert abs(zz(left)-level) < mp.mpf("1e-48")
         assert abs(zz(right)-level) < mp.mpf("1e-48")
     source = (Path(__file__).resolve().parents[2]/"01-fill.tex").read_text()
-    assert r"\aitem{092}{压轴}{正交轨线的线性化与竖切线两侧分支计数}" in source
+    # 本批历史数式仍有意义；当前题面不再使用正交轨线术语。
+    assert r"\aitem{092}{压轴}" in source
+    assert r"x(y)=y\sqrt{1-4\ln y}" in source
     print("TK092: symbolic identities and endpoints; 39 integration values and 62 intersections passed.")
 
 
