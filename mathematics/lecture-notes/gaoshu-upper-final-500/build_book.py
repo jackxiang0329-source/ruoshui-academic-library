@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 from assemble import DERIVED_OUTPUTS, QUESTION_IDS, SPECS
-from verify_final_review import validate_review
+from verify_final_review import REVIEW_LEDGER, validate_review
 
 ROOT = Path(__file__).resolve().parent
 LOG_ERRORS = {
@@ -116,7 +116,7 @@ def prepare_inputs(args, math):
     """在开始检验和编译前固定输入清单；结果记录同一份输入。"""
     inputs = ["main.tex", "layout/cover.tex", "assemble.py",
               *(spec[0] for spec in SPECS), *(path.as_posix() for path in DERIVED_OUTPUTS),
-              "verify_topics.py", "verify_final_review.py", "audit/final-review.tsv",
+              "verify_topics.py", "verify_final_review.py", REVIEW_LEDGER.as_posix(),
               "build_book.py"]
     if args.compat:
         inputs.append("layout/compat.tex")

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """校验有限定稿台账；发布模式不替代整书实编及视觉验收。"""
 import argparse
-import csv
 from pathlib import Path
 from collections import Counter
 from dataclasses import dataclass
-from assemble import DIFFICULTY_QUOTA, QUESTION_IDS, REGISTER
+from assemble import DIFFICULTY_QUOTA, QUESTION_IDS, REGISTER, REGISTER_FIELDS, read_tsv
 
 ROOT = Path(__file__).resolve().parent
 
-def read(name, root):
-    with (root / name).open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f, delimiter="\t"))
+REVIEW_LEDGER = Path("audit/final-review.tsv")
+REVIEW_FIELDS = ("题号", "模块", "冻结难度登记", "数学终审", "难度终审",
+                 "实质去重终审", "冻结状态", "证据或问题")
+
 
 def need(ok, message):
     if not ok:
@@ -32,8 +32,11 @@ class LedgerSummary:
 
 
 def validate_review(root=ROOT):
-    rows = read("audit/final-review.tsv", root)
-    reg = read(REGISTER, root)
+    try:
+        rows = list(read_tsv(root / REVIEW_LEDGER, REVIEW_FIELDS, "终审台账"))
+        reg = list(read_tsv(root / REGISTER, REGISTER_FIELDS, "考点登记"))
+    except (ValueError, OSError) as exc:
+        raise SystemExit(str(exc)) from None
     total = len(QUESTION_IDS)
     need(len(rows) == len(reg) == total and {r["题号"] for r in rows} == {r["题号"] for r in reg} == QUESTION_IDS, "题号或题量异常")
     need(Counter(r["冻结难度登记"] for r in rows) == DIFFICULTY_QUOTA, "难度比例异常")

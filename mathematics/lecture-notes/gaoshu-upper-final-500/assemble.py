@@ -186,24 +186,32 @@ SIMILARITY = Path("generated/topic-similarity.tsv")
 DERIVED_OUTPUTS = (*GENERATED, REGISTER, SIMILARITY)
 
 
+def read_tsv(path, fields, label):
+    """两份台账共用严格表头和行宽检查；各自业务规则由调用方负责。"""
+    with path.open(encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f, delimiter="\t")
+        if tuple(reader.fieldnames or ()) != fields:
+            raise ValueError(f"{label}列名不正确")
+        for row in reader:
+            if set(row) != set(fields) or None in row.values():
+                raise ValueError(f"{label}第 {reader.line_num} 行列数不正确")
+            yield row
+
+
 def editorial_evidence(path):
     """只从登记表读取人工维护的初审依据；题目标签和状态从源码及依据重算。"""
     wanted = QUESTION_IDS
     seen, evidence = set(), {}
-    with path.open(encoding="utf-8", newline="") as f:
-        reader = csv.DictReader(f, delimiter="\t")
-        if tuple(reader.fieldnames or ()) != REGISTER_FIELDS:
-            raise ValueError("考点登记列名不正确")
-        for row in reader:
-            question = row["题号"]
-            if question not in wanted or question in seen or set(row) != set(REGISTER_FIELDS) or None in row.values():
-                raise ValueError(f"考点登记的行格式或题号异常：{question}")
-            seen.add(question)
-            note = row["初审依据"]
-            if note:
-                if note != note.strip() or any(c in note for c in "\t\r\n"):
-                    raise ValueError(f"初审依据必须是无首尾空白的单行：{question}")
-                evidence[question] = note
+    for row in read_tsv(path, REGISTER_FIELDS, "考点登记"):
+        question = row["题号"]
+        if question not in wanted or question in seen:
+            raise ValueError(f"考点登记的题号异常：{question}")
+        seen.add(question)
+        note = row["初审依据"]
+        if note:
+            if note != note.strip() or any(c in note for c in "\t\r\n"):
+                raise ValueError(f"初审依据必须是无首尾空白的单行：{question}")
+            evidence[question] = note
     if seen != wanted:
         raise ValueError("考点登记须包含全部 500 个题号")
     quota = DIFFICULTY_QUOTA["压轴"]
