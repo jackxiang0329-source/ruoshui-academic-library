@@ -1,17 +1,17 @@
 # 第二轮终审近期整改（第 65 批起）
 
-[全部历史批次](history/README.md#批次索引) · [审校入口](README.md)
+[全部历史批次](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/656478b0217a202a5900fd769cf96538fe25516a/mathematics/lecture-notes/gaoshu-upper-final-500/audit/history/README.md#批次索引) · [项目入口](../README.md)
 
-已归档：[第 57–64 批正文](history/final-review-round2-57-64.md)（可用下列旧锚点直达）。
+已归档：[第 57–64 批正文](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/656478b0217a202a5900fd769cf96538fe25516a/mathematics/lecture-notes/gaoshu-upper-final-500/audit/history/final-review-round2-57-64.md)（可用下列旧锚点直达）。
 
-- <a id="第五十七批2026-12-18"></a>[第五十七批](history/final-review-round2-57-64.md#第五十七批2026-12-18)
-- <a id="第五十八批2026-12-18"></a>[第五十八批](history/final-review-round2-57-64.md#第五十八批2026-12-18)
-- <a id="第五十九批2026-12-18"></a>[第五十九批](history/final-review-round2-57-64.md#第五十九批2026-12-18)
-- <a id="第六十批2026-12-18"></a>[第六十批](history/final-review-round2-57-64.md#第六十批2026-12-18)
-- <a id="第六十一批2026-12-18"></a>[第六十一批](history/final-review-round2-57-64.md#第六十一批2026-12-18)
-- <a id="第六十二批2026-12-18"></a>[第六十二批](history/final-review-round2-57-64.md#第六十二批2026-12-18)
-- <a id="第六十三批2026-12-18"></a>[第六十三批](history/final-review-round2-57-64.md#第六十三批2026-12-18)
-- <a id="第六十四批2026-12-18"></a>[第六十四批](history/final-review-round2-57-64.md#第六十四批2026-12-18)
+- <a id="第五十七批2026-12-18"></a>[第五十七批](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/656478b0217a202a5900fd769cf96538fe25516a/mathematics/lecture-notes/gaoshu-upper-final-500/audit/history/final-review-round2-57-64.md#第五十七批2026-12-18)
+- <a id="第五十八批2026-12-18"></a>[第五十八批](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/656478b0217a202a5900fd769cf96538fe25516a/mathematics/lecture-notes/gaoshu-upper-final-500/audit/history/final-review-round2-57-64.md#第五十八批2026-12-18)
+- <a id="第五十九批2026-12-18"></a>[第五十九批](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/656478b0217a202a5900fd769cf96538fe25516a/mathematics/lecture-notes/gaoshu-upper-final-500/audit/history/final-review-round2-57-64.md#第五十九批2026-12-18)
+- <a id="第六十批2026-12-18"></a>[第六十批](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/656478b0217a202a5900fd769cf96538fe25516a/mathematics/lecture-notes/gaoshu-upper-final-500/audit/history/final-review-round2-57-64.md#第六十批2026-12-18)
+- <a id="第六十一批2026-12-18"></a>[第六十一批](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/656478b0217a202a5900fd769cf96538fe25516a/mathematics/lecture-notes/gaoshu-upper-final-500/audit/history/final-review-round2-57-64.md#第六十一批2026-12-18)
+- <a id="第六十二批2026-12-18"></a>[第六十二批](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/656478b0217a202a5900fd769cf96538fe25516a/mathematics/lecture-notes/gaoshu-upper-final-500/audit/history/final-review-round2-57-64.md#第六十二批2026-12-18)
+- <a id="第六十三批2026-12-18"></a>[第六十三批](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/656478b0217a202a5900fd769cf96538fe25516a/mathematics/lecture-notes/gaoshu-upper-final-500/audit/history/final-review-round2-57-64.md#第六十三批2026-12-18)
+- <a id="第六十四批2026-12-18"></a>[第六十四批](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/656478b0217a202a5900fd769cf96538fe25516a/mathematics/lecture-notes/gaoshu-upper-final-500/audit/history/final-review-round2-57-64.md#第六十四批2026-12-18)
 
 ## 第六十五批（2026-12-18）
 

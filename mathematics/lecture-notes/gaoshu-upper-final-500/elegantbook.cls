@@ -1,1 +1,0 @@
-../../../vendor/elegantbook/4.7/elegantbook.cls
