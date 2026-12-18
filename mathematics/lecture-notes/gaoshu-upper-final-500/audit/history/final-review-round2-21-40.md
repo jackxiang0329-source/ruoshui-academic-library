@@ -1,6 +1,6 @@
 # 第二轮终审归档（第 21–40 批）
 
-[第 1–20 批](final-review-round2-01-20.md) · [第 41 批至今](../final-review-round2.md) · [审校入口](../README.md)
+[第 1–20 批](final-review-round2-01-20.md) · [第 41–56 批](final-review-round2-41-56.md) · [近期批次](../final-review-round2.md) · [审校入口](../README.md)
 
 ## 第二十一批（2026-12-17）
 
