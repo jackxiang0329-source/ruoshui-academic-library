@@ -5,8 +5,7 @@ import csv
 from pathlib import Path
 from collections import Counter
 from dataclasses import dataclass
-from assemble import DIFFICULTY_QUOTA, QUESTION_IDS
-from verify_topics import REGISTER
+from assemble import DIFFICULTY_QUOTA, QUESTION_IDS, REGISTER
 
 ROOT = Path(__file__).resolve().parent
 

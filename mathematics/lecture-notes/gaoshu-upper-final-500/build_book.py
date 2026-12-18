@@ -9,8 +9,7 @@ import shutil
 import subprocess
 import sys
 
-from assemble import GENERATED, QUESTION_IDS, SPECS
-from verify_topics import REGISTER, SIMILARITY
+from assemble import GENERATED, QUESTION_IDS, REGISTER, SIMILARITY, SPECS
 from verify_final_review import validate_review
 
 ROOT = Path(__file__).resolve().parent
