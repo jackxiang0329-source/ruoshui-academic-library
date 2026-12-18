@@ -121,7 +121,7 @@
 
 - 500 题规范化题干文本扫描未发现完全重复，未发现指定草稿字样；语义去重仍待最终复核。题量、难度初评及 405 项索引不变。
 - 统一试题、解析题号及分页预留；修订 JS061 长公式排版。生成 500 对试题/解析定位和 500 个索引跳转，源码集合校验与远端回读一致。
-- 正式主文档仅使用 ElegantBook；新增 [compat.tex](../../compat.tex)、[build_book.py](../../build_book.py)、[verify_pdf.py](../../verify_pdf.py)。正式 PDF 不得以兼容类或旧产物冒充。
+- 正式主文档仅使用 ElegantBook；新增 [兼容排版入口](../../layout/compat.tex)、[build_book.py](../../build_book.py)、[verify_pdf.py](../../verify_pdf.py)。正式 PDF 不得以兼容类或旧产物冒充。
 - 八页兼容样例双次编译通过，实际主文档及兼容入口与远端 Git blob 哈希一致；样例 3 个题号、6 个锚点及 9 条导航路径经实际 PDF 检查通过。样例并非全书，未取得正式 ElegantBook 全书验收。
 - 最新查询运行 48964406223：queued/null；最小运行器诊断（不检出源码）：failure；重点数学答案符号抽检：queued；500题结构与索引一致性：queued。 详见 [第九轮审校记录](rounds/round-09.md)。
 

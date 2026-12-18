@@ -146,7 +146,7 @@ def main():
         if any(s.endswith(".js") for s in math_scripts) and not shutil.which("node"):
             raise SystemExit("数学历史抽检需要 Node.js；不得跳过 JavaScript 检查。")
         run([sys.executable, "verify_all_math.py"], math_report, append=True)
-    source = "compat.tex" if args.compat else "main.tex"
+    source = "layout/compat.tex" if args.compat else "main.tex"
     cmd = ["xelatex", "-interaction=nonstopmode", "-halt-on-error",
            "-file-line-error", "-jobname=main", "-output-directory=" + str(out), source]
     run(cmd)
@@ -160,12 +160,12 @@ def main():
     actual_class = bool(re.search(r"Document Class:\s+" + re.escape(cls[:-4]) + r"\b", log_text))
     if not actual_class:
         raise SystemExit("编译日志未确认预期文档类：" + cls)
-    inputs = ["main.tex", "cover.tex", "assemble.py",
+    inputs = ["main.tex", "layout/cover.tex", "assemble.py",
               *(spec[0] for spec in SPECS), *(path.as_posix() for path in GENERATED),
               "verify_topics.py", REGISTER.as_posix(), SIMILARITY.as_posix(),
               "verify_final_review.py", "audit/final-review.tsv"]
     if args.compat:
-        inputs.append("compat.tex")
+        inputs.append("layout/compat.tex")
     elif (ROOT / "elegantbook.cls").is_file():
         inputs.append("elegantbook.cls")
     if math:
