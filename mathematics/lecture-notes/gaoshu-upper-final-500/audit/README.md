@@ -13,9 +13,15 @@
 | 查筛查、数学脚本及旧材料 | [当前字符相似度筛查表](../generated/topic-similarity.tsv) · [数学运行入口](../verify_all_math.py) · [基础和终审检查](checks/) · [历史归档](history/README.md) · [跨仓库迁入记录](imported-math-analysis/README.md) |
 
 本地审校输出位于 `build/elegantbook/`；未绑定 Git 的构建以输入哈希为准。数学回归、编译或导航期间若输入变动，不写审校候选记录；若只是编译日志不合格，仅留诊断记录。重新构建会清除旧审校凭证，不让普通编译沿用旧哈希。
-批量整改只合稿一次、整书审校一次。只读合稿门禁先跑；独立数学脚本随后默认最多四路并发、按原顺序写日志。可用 `python build_book.py --review --math-jobs 1` 串行复核，构建清单记录并发数与实际回归耗时。
+批量整改只合稿一次、整书审校一次。只读合稿门禁先跑；独立数学脚本随后默认最多四路并发、按原顺序写日志。可用 `python build_book.py --review --math-jobs 1` 串行复核，构建清单统一记录并发数、数学回归、两遍编译和 PDF 验收的耗时。
 
 排查单道跳转时可运行 `python verify_pdf.py 路径.pdf --sample-ids PD095 ZM096`；同一入口可在整书中抽样，仍按最后一道解析的位置区分解析和索引，不把抽样当全书验收。
+
+## 维护命令
+
+- `python assemble.py` 同步全部五份派生文件；`--check` 只比对、不写入。旧入口 `python verify_topics.py` 和它的 `--check` 仍分别对应这两种行为。
+- `python build_book.py --review` 是审校入口。一轮只编译两遍；打开验收后的同一份 PDF 抽查，不另外编译预览稿。保留指向共享 ElegantBook 4.7 的符号链接；构建只核验模板和许可证，不下载或覆盖。
+- `python build_book.py --compat` 仅供排版诊断，不能代替原版实编。生成文件、证据及旧链接的路径不变。
 
 ## 终审范围与顺序
 

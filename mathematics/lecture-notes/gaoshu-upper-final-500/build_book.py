@@ -210,8 +210,11 @@ def main():
     source = "layout/compat.tex" if args.compat else "main.tex"
     cmd = ["xelatex", "-interaction=nonstopmode", "-halt-on-error",
            "-file-line-error", "-jobname=main", "-output-directory=" + str(out), source]
-    run(cmd)
-    run(cmd)
+    latex_seconds = []
+    for _ in range(2):
+        started = time.monotonic()
+        run(cmd)
+        latex_seconds.append(round(time.monotonic() - started, 3))
     pdf, log = out / "main.pdf", out / "main.log"
     if not pdf.is_file() or not pdf.stat().st_size or not log.is_file():
         raise SystemExit("未取得本次有效 PDF 和编译日志")
@@ -226,7 +229,8 @@ def main():
     result = {
         "mode": mode,
         "document_class": cls,
-        "latex_passes": 2,
+        "latex_passes": len(latex_seconds),
+        "latex_seconds": latex_seconds,
         "log_check_passed": passed,
         "issues": issues,
         "math_scripts_run": math,
@@ -242,7 +246,9 @@ def main():
         write_build_result(out, result)
         raise SystemExit("编译生成 PDF，但日志质检未通过；不得标记为定稿。")
     if args.review:
+        started = time.monotonic()
         result.update(inspect_review_pdf(pdf, review))
+        result["pdf_review_seconds"] = round(time.monotonic() - started, 3)
         require_same_inputs(args, math, planned)
         result["review_candidate"] = True
     write_build_result(out, result, review if args.review else None)
