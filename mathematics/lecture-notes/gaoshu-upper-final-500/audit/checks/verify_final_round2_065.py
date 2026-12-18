@@ -67,7 +67,13 @@ body=b"## "+arc.read_bytes().split(b"\n## ",1)[1]
 orig=body.replace(b"](final-review-round2-41-56.md)",b"](history/final-review-round2-41-56.md)")
 assert hashlib.sha256(orig).hexdigest()=="316da03ce241758337dce62c95bde602cf89ca518e22e1ce91d1bd9835b7c093"
 headers=[l for l in body.decode().splitlines() if l.startswith("## ")]
-assert len(headers)==8 and all(h in (ROOT/"audit/final-review-round2.md").read_text() for h in headers)
+current=(ROOT/"audit/final-review-round2.md").read_text()
+assert len(headers)==8
+for heading in headers:
+    label,date=heading.removeprefix("## ").rstrip("）").split("（")
+    anchor=label+date
+    entry=f'<a id="{anchor}"></a>[{label}](history/{arc.name}#{anchor})'
+    assert current.count(f'<a id="{anchor}">')==1 and current.count(entry)==1
 # Exercise real concurrent children with intentionally out-of-order completion.
 with tempfile.TemporaryDirectory() as folder:
     root=Path(folder)

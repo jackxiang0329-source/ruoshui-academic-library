@@ -15,15 +15,16 @@
 本地审校输出位于 `build/elegantbook/`；未绑定 Git 的构建以输入哈希为准。数学回归、编译或导航期间若输入变动，不写审校候选记录；若只是编译日志不合格，仅留诊断记录。重新构建会清除旧审校凭证，不让普通编译沿用旧哈希。
 批量整改只合稿一次、整书审校一次。只读合稿门禁先跑；独立数学脚本随后默认最多四路并发、按原顺序写日志。可用 `python build_book.py --review --math-jobs 1` 串行复核，构建清单统一记录并发数、数学回归、两遍编译和 PDF 验收的耗时。
 
-排查单道跳转时可运行 `python verify_pdf.py 路径.pdf --sample-ids PD095 ZM096`；同一入口可在整书中抽样，仍按最后一道解析的位置区分解析和索引，不把抽样当全书验收。
-
 ## 维护命令
 
-收到本地审校目录或解压后的 GitHub 审校包时，用 `python build_book.py --verify-evidence 目录` 直接复核 PDF 及三份凭证是否匹配同一份清单。它不会启动编译或写入文件，也不能代替正式发布门禁。
-
-- `python assemble.py` 同步全部五份派生文件；`--check` 只比对、不写入。旧入口 `python verify_topics.py` 和它的 `--check` 仍分别对应这两种行为。
-- `python build_book.py --review` 是审校入口。一轮只编译两遍；打开验收后的同一份 PDF 抽查，不另外编译预览稿。保留指向共享 ElegantBook 4.7 的符号链接；构建只核验模板和许可证，不下载或覆盖。
-- `python build_book.py --compat` 仅供排版诊断，不能代替原版实编。生成文件、证据及旧链接的路径不变。
+| 用途 | 在项目目录运行 |
+| --- | --- |
+| 同步试题、解析、题号索引、考点派生列与筛查表 | `python assemble.py`；加 `--check` 只比对，不写入。旧 `verify_topics.py` 指向同一入口 |
+| 单独执行全套数学回归 | `python verify_all_math.py --jobs 4`；先查当前派生文件，再用临时副本检验合稿管线，最后运行历史及现行专项脚本 |
+| 原版实编并生成审校包 | `python build_book.py --review`；只编译两遍，校对同一份 PDF。构建仅校验共享模板与许可证，不下载或覆盖 |
+| 只核对已有 PDF 与三份凭证 | `python build_book.py --verify-evidence 目录`；匹配同一清单，不编译、不写入，也不代替正式发布门禁 |
+| 排查个别题号跳转 | `python verify_pdf.py 路径.pdf --sample-ids PD095 ZM096`；用实际解析末题区分解析和索引，抽查不算全书验收 |
+| 仅作排版诊断 | `python build_book.py --compat`；不代替原版实编 |
 
 ## 终审范围与顺序
 
