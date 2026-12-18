@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Validate the question bank and build the selected examples with ElegantBook 4.7."""
+import argparse
+from collections import Counter
+from pathlib import Path
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent
+VENDOR = ROOT.parents[2] / 'vendor' / 'elegantbook' / '4.7'
+TYPES = dict(TK='填空', XZ='单项选择', PD='判断', JS='计算', ZM='证明')
+CHAPTER = {8:'向量代数与空间解析几何', 9:'多元函数微分法及其应用',
+           10:'重积分', 11:'曲线积分与曲面积分', 12:'无穷级数'}
+CAP = {8:(9,7), 9:(15,9), 10:(13,8), 11:(13,8), 12:(10,8)}
+
+def run(*cmd, cwd=ROOT):
+    return subprocess.run(cmd, cwd=cwd, text=True, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, check=True).stdout
+
+def bank():
+    assert [sum(CAP[c][i] for c in CAP)*5 for i in (0,1)] == [300,200]
+    groups = Counter()
+    answers = Counter()
+    seen = set()
+    items = []
+    for n, line in enumerate((ROOT/'problems.txt').read_text().splitlines(), 1):
+        if not line.strip() or line.startswith('#'):
+            continue
+        cells = line.split('|')
+        if len(cells)==7:
+            c,t,d,topic,q,key,a = cells
+            explicit = None
+        elif len(cells)==8:
+            explicit,c,t,d,topic,q,key,a = cells
+        else:
+            raise ValueError(f'{n}: invalid number of fields')
+        c = int(c)
+        assert c in CHAPTER and t in TYPES and d in ('H','M')
+        assert all((topic,q,key,a))
+        normalized = re.sub(r'\s+', '', q)
+        assert normalized not in seen, f'{n}: exact question duplicate'
+        seen.add(normalized)
+        if t == 'XZ':
+            assert key in ('A','B','C','D') and q.count(r'\opts{')==1
+        if t == 'PD':
+            assert key in ('正确。','错误。')
+        answers[t,key] += 1
+        groups[c,t,d]+=1
+        assert groups[c,t,d] <= CAP[c][0 if d=='H' else 1]
+        if explicit is None:
+            assert len(items)<25, 'New questions need an explicit immutable ID'
+            ident=f'{c}-{t}001'
+        else:
+            ident=explicit
+        assert re.fullmatch(rf'{c}-{t}\d{{3}}',ident)
+        assert not any(x[0]==ident for x in items),f'{n}: duplicate ID'
+        items.append((ident,c,t,d,topic,q,key,a))
+    assert len(items)>=25
+    if len(items)==25:
+        assert Counter(x[1] for x in items)=={c:5 for c in CHAPTER}
+        assert Counter(x[2] for x in items)=={t:5 for t in TYPES}
+        assert Counter(x[3] for x in items)=={'H':15,'M':10}
+    assert all(answers['XZ',k]<=25 for k in 'ABCD')
+    assert all(answers['PD',k]<=50 for k in ['正确。','错误。'])
+    if len(items)==500:
+        assert len(groups)==50 and all(groups[c,t,d]==CAP[c][d=='M']
+                                  for c in CHAPTER for t in TYPES for d in ('H','M'))
+    return items
+
+def make(items, output, answers=False):
+    lines = [r"\setcounter{chapter}{7}",r'\part{'+('解答篇' if answers else '试题篇')+'}']
+    if answers:
+        lines += [r'\setcounter{chapter}{7}',r'\renewcommand{\theHchapter}{answer.\arabic{chapter}}']
+    def groups():
+        for c, name in CHAPTER.items():
+            yield c, name, sorted((x for x in items if x[1]==c),key=lambda x:(list(TYPES).index(x[2]),x[0]))
+    for _, name, chapter in groups():
+        lines += [r'\chapter{'+name+'}']
+        for ident,c,t,d,topic,q,key,a in chapter:
+            data = [ident,TYPES[t],{'H':'压轴','M':'较难综合'}[d]]
+            data += [topic,key,a] if answers else [q]
+            lines += [(r'\Answer' if answers else r'\Question')+''.join('{'+v+'}' for v in data)]
+    output.write_text('\n'.join(lines)+'\n')
+
+def build(items):
+    out = ROOT/'build'
+    out.mkdir(exist_ok=True)
+    # Always start a fresh build to prevent old auxiliary files from masking defects.
+    job = out/'native'
+    if job.exists():
+        shutil.rmtree(job)
+    job.mkdir()
+    shutil.copy2(ROOT/'main.tex',job/'main.tex')
+    cls = (VENDOR/'elegantbook.cls').read_bytes()
+    assert hashlib.sha1(f'blob {len(cls)}\0'.encode()+cls).hexdigest() == 'ad8bb9ce1d0669c8846cc90708901b823aedb72e'
+    (job/'elegantbook.cls').write_bytes(cls)
+    make(items, job/'questions.tex')
+    make(items, job/'answers.tex', answers=True)
+    for i in (1,2):
+        cmd = ['xelatex','-no-shell-escape','-halt-on-error','-interaction=nonstopmode','-file-line-error','main.tex']
+        res = subprocess.run(cmd,cwd=job,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        (job/f'pass-{i}.txt').write_text(res.stdout)
+        if res.returncode != 0:
+            raise RuntimeError(res.stdout[-4500:])
+    log=(job/'main.log').read_text(errors='replace')
+    for p in (r'Overfull \\[hv]box',r'Missing character:',r'undefined references',r'Undefined control sequence',
+              r'destination with the same identifier',r'Rerun to get cross-references'):
+        assert not re.search(p, log), '\n'.join(l for l in log.splitlines() if re.search(p,l))
+    import fitz
+    doc = fitz.open(job/'main.pdf')
+    assert len(doc)>2
+    names = doc.resolve_names()
+    actual = Counter()
+    for page in doc:
+        for l in page.get_links():
+            k=l.get('nameddest')
+            if isinstance(k,str):
+                actual[k]+=1
+    expected = {f'{v}:{x[0]}' for v in ('q','a') for x in items}
+    assert expected <= names.keys()
+    # In different MuPDF versions a named link can be exposed directly or as its resolved page.
+    if sum(actual[k] for k in expected)==len(expected):
+        links=len(expected)
+    else:
+        from pypdf import PdfReader
+        pdf=PdfReader(job/'main.pdf')
+        targets=[str(obj.get_object().get('/A',{}).get('/D','')) for page in pdf.pages for obj in page.get('/Annots',[])]
+        assert all(targets.count(k)==1 for k in expected),[k for k in expected if targets.count(k)!=1]
+        links=len(expected)
+    raw = (job/'main.pdf').read_bytes()
+    (out/'gaoshu-lower-first25.pdf').write_bytes(raw)
+    report={'examples':len(items),'pages':len(doc),'reciprocal_links':links,
+            'latex_passes':2,'sha256':hashlib.sha256(raw).hexdigest()}
+    (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    print(json.dumps(report,ensure_ascii=False))
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--check',action='store_true')
+    args=p.parse_args()
+    items=bank()
+    print(f'已录入 {len(items)} 例，章目、题型、难度与题号校验通过。')
+    run_result = run(sys.executable,str(ROOT/'verify_math.py'))
+    print(run_result.strip())
+    if not args.check:
+        build(items)
+
+if __name__=='__main__':
+    main()
