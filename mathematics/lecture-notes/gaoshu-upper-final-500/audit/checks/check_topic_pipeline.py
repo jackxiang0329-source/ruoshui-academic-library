@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from assemble import REGISTER, REGISTER_FIELDS, SIMILARITY, SPECS, editorial_evidence  # noqa: E402
+from assemble import DERIVED_OUTPUTS, REGISTER, REGISTER_FIELDS, SIMILARITY, SPECS, editorial_evidence  # noqa: E402
 
 def main():
     assert SIMILARITY == Path("generated/topic-similarity.tsv")
@@ -38,8 +38,7 @@ def main():
         assert editorial_evidence(tmp/REGISTER)==official
         assert run("--check").returncode==0
         # The legacy write entry point now regenerates all five outputs.
-        derived = [tmp / "generated" / name for name in ("questions.tex", "answers.tex", "index.tex")]
-        derived.append(tmp / SIMILARITY)
+        derived = [tmp / path for path in DERIVED_OUTPUTS if path != REGISTER]
         generated = {f: f.read_bytes() for f in derived}
         for f in derived:
             f.unlink()

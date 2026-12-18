@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import sys
 
-from assemble import GENERATED, QUESTION_IDS, REGISTER, SIMILARITY, SPECS
+from assemble import DERIVED_OUTPUTS, QUESTION_IDS, REGISTER, SPECS
 from verify_final_review import validate_review
 
 ROOT = Path(__file__).resolve().parent
@@ -170,8 +170,8 @@ def main():
     if not actual_class:
         raise SystemExit("编译日志未确认预期文档类：" + cls)
     inputs = ["main.tex", "layout/cover.tex", "assemble.py",
-              *(spec[0] for spec in SPECS), *(path.as_posix() for path in GENERATED),
-              "verify_topics.py", REGISTER.as_posix(), SIMILARITY.as_posix(),
+              *(spec[0] for spec in SPECS), *(path.as_posix() for path in DERIVED_OUTPUTS),
+              "verify_topics.py",
               "verify_final_review.py", "audit/final-review.tsv"]
     if args.compat:
         inputs.append("layout/compat.tex")

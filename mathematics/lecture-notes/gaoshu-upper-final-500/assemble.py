@@ -183,6 +183,7 @@ def assemble():
 REGISTER_FIELDS = ("题号", "知识模块", "难度标签", "主考点", "竞赛级复评状态", "初审依据")
 REGISTER = Path("topic-register.tsv")
 SIMILARITY = Path("generated/topic-similarity.tsv")
+DERIVED_OUTPUTS = (*GENERATED, REGISTER, SIMILARITY)
 
 
 def editorial_evidence(path):
@@ -274,7 +275,9 @@ def main(argv=None):
     require(topic_levels == levels, "考点登记与正文难度计数不一致")
     outputs = {path: contents[path.name] for path in GENERATED}
     outputs.update(catalogue)
-    for rel, data in outputs.items():
+    require(tuple(outputs) == DERIVED_OUTPUTS, "合稿派生文件清单不一致")
+    for rel in DERIVED_OUTPUTS:
+        data = outputs[rel]
         path = ROOT / rel
         if args.check:
             require(path.exists() and path.read_text(encoding="utf-8") == data, f"{rel}: 派生文件已过期")
