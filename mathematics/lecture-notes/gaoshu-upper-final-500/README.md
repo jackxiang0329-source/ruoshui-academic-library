@@ -11,7 +11,7 @@
 | 改题干、选项和解析 | [填空](01-fill.tex) · [选择](02-choice.tex) · [判断](03-judgment.tex) · [计算](04-calculation.tex) · [证明](05-proof.tex) |
 | 改主考点、难度或初审依据 | 主考点与难度改题源；初审依据只改 [topic-register.tsv](topic-register.tsv) 的「初审依据」列。涉及终审状态时另更新 [逐题台账](audit/final-review.tsv) |
 | 改整书版式 | [主入口 main.tex](main.tex)；[封面](layout/cover.tex)与[诊断版式](layout/compat.tex)集中于 layout/；[共享 ElegantBook 4.7](../../../vendor/elegantbook/4.7/README.md) 与 [许可证](../../../vendor/elegantbook/4.7/LICENSE)，无需运行独立安装脚本 |
-| 查数学回归 | [verify_all_math.py](verify_all_math.py)是统一运行入口，先核对派生文件管线，再跑数学回归，构建与人工运行均使用这个入口；基础抽检和终审批次脚本统一放在 [audit/checks/](audit/checks/) |
+| 查数学回归 | [verify_all_math.py](verify_all_math.py)是统一运行入口，先只读核对当前五份派生文件，并在临时副本检验管线，再跑数学回归，构建与人工运行均使用这个入口；基础抽检和终审批次脚本统一放在 [audit/checks/](audit/checks/) |
 | 查旧记录与脚本 | [历史归档索引](audit/history/README.md) |
 
 `assemble.py` 一次更新 `generated/` 的试题、答案和索引、考点表的派生字段及 [字符相似度筛查表](generated/topic-similarity.tsv)。题号与难度配额只在合稿规则中维护，考点、台账和 PDF 校验共用；考点与字符筛查规则并入 `assemble.py`；旧命令 `python verify_topics.py` 仍可用：默认全量合稿，`--check` 只读检查全部五份派生文件，与主入口行为相同；五份派生文件的清单只在合稿入口维护，构建哈希与回归共用；生成结果与源码一并提交，勿手改派生字段；逐题终审台账不随合稿自动改动。`python build_book.py --compat` 只用于兼容排版诊断，不能代替审校。完整审校须从仓库检出并保留模板符号链接；审校命令会校验模板及许可证，不会下载或改写它们。

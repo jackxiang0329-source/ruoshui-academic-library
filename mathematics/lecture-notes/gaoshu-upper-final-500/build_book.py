@@ -137,7 +137,8 @@ def main():
     if args.review:
         verify_shared_template(lookup.stdout.strip())
     bound_commit = provenance(args.source_commit) if args.review else None
-    run([sys.executable, "assemble.py", "--check"])
+    if not math:
+        run([sys.executable, "assemble.py", "--check"])
     ledger_paths = (ROOT / REGISTER, ROOT / "audit/final-review.tsv")
     ledger_snapshot = tuple(p.read_bytes() for p in ledger_paths)
     review = validate_review()

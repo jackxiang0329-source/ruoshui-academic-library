@@ -12,6 +12,8 @@ sys.path.insert(0, str(ROOT))
 from assemble import DERIVED_OUTPUTS, REGISTER, REGISTER_FIELDS, SIMILARITY, SPECS, editorial_evidence  # noqa: E402
 
 def main():
+    # 先只读检查当前工程；下面的故障注入在独立临时副本中执行。
+    subprocess.run([sys.executable, "assemble.py", "--check"], cwd=ROOT, check=True)
     assert SIMILARITY == Path("generated/topic-similarity.tsv")
     assert not (ROOT / "audit/topic-similarity-106.tsv").exists()
     baseline=(ROOT/REGISTER).read_bytes()
