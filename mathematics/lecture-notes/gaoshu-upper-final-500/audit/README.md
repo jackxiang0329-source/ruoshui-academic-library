@@ -9,7 +9,7 @@
 | 每道题是否已经通过 | [逐题终审台账](final-review.tsv) |
 | 哪一批改了什么、实测了什么 | [第二轮近期批次](final-review-round2.md) · [全部历史批次索引](history/README.md#批次索引) |
 | 最新编译是否成功 | [GitHub 审校工作流](../../../../.github/workflows/gaoshu-upper-final-500.yml)，从对应提交的运行下载产物 |
-| 查本地构建或远端审校包 | `build-result.json` 集中记录 Git 提交、输入与 PDF 哈希、页数、PDF 基本信息和内部跳转计数；不再另存跳转与 SHA-256 文件；`final-review.txt` 合并台账摘要及正式发布门禁，构建成功才写入本次候选判定 |
+| 查本地构建或远端审校包 | `build-result.json` 集中记录 Git 提交、输入及 PDF 哈希、页数、PDF 基本信息、内部跳转计数及三份审校凭证（编译日志、回归摘要、发布门禁）的 SHA-256；不再另存跳转与 SHA-256 文件；`final-review.txt` 合并台账摘要及正式发布门禁，构建成功才写入本次候选判定 |
 | 查筛查、数学脚本及旧材料 | [当前字符相似度筛查表](../generated/topic-similarity.tsv) · [数学运行入口](../verify_all_math.py) · [基础和终审检查](checks/) · [历史归档](history/README.md) · [跨仓库迁入记录](imported-math-analysis/README.md) |
 
 本地审校输出位于 `build/elegantbook/`；未绑定 Git 的构建以输入哈希为准。数学回归、编译或导航期间若输入变动，不写审校候选记录；若只是编译日志不合格，仅留诊断记录。重新构建会清除旧审校凭证，不让普通编译沿用旧哈希。

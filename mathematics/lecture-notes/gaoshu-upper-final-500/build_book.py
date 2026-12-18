@@ -97,18 +97,25 @@ def inspect_review_pdf(pdf, review):
             "navigation_passed": True, "navigation": navigation, "release_gate_blocked": blocked}
 
 
+REVIEW_EVIDENCE = ("main.log", "math-regression.txt", "final-review.txt")
+
+
 def write_build_result(out, result, review=None):
-    """一个出口：只在验收完成后落盘，不预写后覆盖同名审校元数据。"""
-    body = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
-    target = out / "build-result.json"
-    pending = target.with_suffix(".json.tmp")
-    pending.write_text(body, encoding="utf-8")
-    pending.replace(target)
+    """把审校凭证及构建结果绑定在一份清单，最后原子写入候选标记。"""
     if review is not None:
         message = ("正式发布未通过；PDF 只供审校。\n" if review.blocked
                    else "台账门禁通过；仍须逐页视觉验收和显式发布。\n")
         (out / "final-review.txt").write_text(
             review.report(release=True) + message, encoding="utf-8")
+        result["review_evidence_sha256"] = {
+            name: hashlib.sha256((out / name).read_bytes()).hexdigest()
+            for name in REVIEW_EVIDENCE
+        }
+    body = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+    target = out / "build-result.json"
+    pending = target.with_suffix(".json.tmp")
+    pending.write_text(body, encoding="utf-8")
+    pending.replace(target)
     print(body, end="", flush=True)
 
 

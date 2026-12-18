@@ -82,8 +82,12 @@ with TemporaryDirectory() as folder,contextlib.redirect_stdout(io.StringIO()):
     write_build_result(out,{"log_check_passed":False})
     assert json.loads((out/"build-result.json").read_text())=={"log_check_passed":False}
     assert not (out/"final-review.txt").exists()
+    (out/"main.log").write_text("fixture")
+    (out/"math-regression.txt").write_text("fixture")
     write_build_result(out,{"review_candidate":True},LedgerSummary({},500,500))
     assert "500题未最终冻结" in (out/"final-review.txt").read_text()
-    assert json.loads((out/"build-result.json").read_text())=={"review_candidate":True}
+    recorded=json.loads((out/"build-result.json").read_text())
+    assert recorded["review_candidate"] is True
+    assert set(recorded["review_evidence_sha256"])=={"main.log","math-regression.txt","final-review.txt"}
     assert not (out/"build-result.json.tmp").exists()
 print(f"JS038: exact identities, {counts} sign evaluations, 6 crossover roots, both moving limits; PD055: 200 finite moment bounds and an exact partial-peak integral; one report writer checked")
