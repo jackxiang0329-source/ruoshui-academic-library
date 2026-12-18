@@ -9,8 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from verify_topics import REGISTER, REGISTER_FIELDS, SIMILARITY, editorial_evidence  # noqa: E402
-from assemble import SPECS  # noqa: E402
+from assemble import REGISTER, REGISTER_FIELDS, SIMILARITY, SPECS, editorial_evidence  # noqa: E402
 
 def main():
     assert SIMILARITY == Path("generated/topic-similarity.tsv")
@@ -56,6 +55,19 @@ def main():
                                       cwd=tmp, capture_output=True, text=True)
         assert legacy_check.returncode != 0 and "topic-register.tsv" in legacy_check.stderr
         assert (tmp/REGISTER).read_bytes() == stale_register
+        write(rows)
+        for target in derived:
+            target.write_bytes(generated[target] + b"\n")
+            before = target.read_bytes()
+            checked = subprocess.run([sys.executable, "verify_topics.py", "--check"],
+                                     cwd=tmp, capture_output=True, text=True)
+            assert checked.returncode != 0 and target.name in checked.stderr
+            assert target.read_bytes() == before
+            target.write_bytes(generated[target])
+        checked = subprocess.run([sys.executable, "verify_topics.py", "--check"],
+                                 cwd=tmp, capture_output=True, text=True)
+        assert checked.returncode == 0, checked.stderr
+        assert checked.stdout == run("--check").stdout
         # This corrupts only a derived column after generated files exist.
         write(stale)
         bad=run("--check")
