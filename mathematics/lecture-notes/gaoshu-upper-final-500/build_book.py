@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import sys
 
-from assemble import GENERATED, SPECS
+from assemble import GENERATED, QUESTION_IDS, SPECS
 from verify_topics import REGISTER, SIMILARITY
 from verify_final_review import validate_review
 
@@ -81,24 +81,26 @@ def provenance(commit):
     return commit
 
 
-def record_review(out, pdf, digest, review):
+def record_review(out, pdf, review):
     """仅在原版双次编译和严格日志通过后运行；不执行正式发布。"""
-    run([sys.executable, "verify_pdf.py", str(pdf)], out / "navigation.txt")
+    from verify_pdf import check as check_navigation
+    navigation = check_navigation(pdf, QUESTION_IDS)
     info = subprocess.check_output(["pdfinfo", str(pdf)], cwd=ROOT, text=True)
     metadata = {key.strip(): value.strip() for line in info.splitlines()
                 for key, sep, value in [line.partition(":")] if sep}
     pages = metadata.get("Pages", "")
     if not re.fullmatch(r"[0-9]+", pages) or not 1 <= int(pages) <= 300:
         raise SystemExit("审校 PDF 须为 1 至 300 页。")
+    if int(pages) != navigation["pages"]:
+        raise SystemExit("Poppler 与 PyMuPDF 的 PDF 页数不一致。")
     gate = out / "release-gate.txt"
     blocked = review.blocked > 0
     gate.write_text(review.report(release=True) +
                     ("正式发布未通过；PDF 只供审校。\n" if blocked
                      else "台账门禁通过；仍须逐页视觉验收和显式发布。\n"),
                     encoding="utf-8")
-    (out / "PDF-SHA256.txt").write_text(f"{digest}  build/elegantbook/main.pdf\n", encoding="utf-8")
     return {"pages": int(pages), "pdf_info": metadata,
-            "navigation_passed": True, "release_gate_blocked": blocked}
+            "navigation_passed": True, "navigation": navigation, "release_gate_blocked": blocked}
 
 
 def clean_output(out):
@@ -201,7 +203,7 @@ def main():
     if args.review:
         if tuple(p.read_bytes() for p in ledger_paths) != ledger_snapshot:
             raise SystemExit("审校期间台账有变动；请重新构建，不复用旧判断。")
-        result.update(record_review(out, pdf, result["pdf_sha256"], review))
+        result.update(record_review(out, pdf, review))
         result["review_candidate"] = True
         result["inputs_sha256"]["verify_pdf.py"] = hashlib.sha256((ROOT / "verify_pdf.py").read_bytes()).hexdigest()
         (out / "build-result.json").write_text(
