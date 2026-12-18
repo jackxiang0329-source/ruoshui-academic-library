@@ -79,7 +79,7 @@ with TemporaryDirectory() as tmp:
     with (patch.object(build,"ROOT",root), patch.object(runner,"ROOT",root),
           patch.object(runner,"HISTORY",history),patch.object(runner,"CHECKS",checks),
           patch.object(runner,"BASELINE",baseline)):
-        required = ["main.tex","layout/cover.tex","assemble.py",*(s[0] for s in build.SPECS),
+        required = ["main.tex","layout/cover.tex","layout/standalone.tex","assemble.py",*(s[0] for s in build.SPECS),
                     *(p.as_posix() for p in build.DERIVED_OUTPUTS),"verify_topics.py",
                     "verify_final_review.py","audit/final-review.tsv","build_book.py",
                     "verify_all_math.py",runner.TOPIC_CHECK,*(p.relative_to(root) for p in baseline)]

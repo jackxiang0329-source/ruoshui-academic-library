@@ -10,7 +10,7 @@
 | --- | --- |
 | 改题干、选项和解析 | [填空](01-fill.tex) · [选择](02-choice.tex) · [判断](03-judgment.tex) · [计算](04-calculation.tex) · [证明](05-proof.tex) |
 | 改主考点、难度或初审依据 | 主考点与难度改题源；初审依据只改 [topic-register.tsv](topic-register.tsv) 的「初审依据」列。涉及终审状态时另更新 [逐题台账](audit/final-review.tsv) |
-| 改整书版式 | [主入口 main.tex](main.tex)；[封面](layout/cover.tex)与[诊断版式](layout/compat.tex)集中于 layout/；[共享 ElegantBook 4.7](../../../vendor/elegantbook/4.7/README.md) 与 [许可证](../../../vendor/elegantbook/4.7/LICENSE)，无需运行独立安装脚本 |
+| 改整书版式 | [主入口 main.tex](main.tex)；[封面](layout/cover.tex)、[四个分册共用导言](layout/standalone.tex)与[诊断版式](layout/compat.tex)集中于 layout/；[共享 ElegantBook 4.7](../../../vendor/elegantbook/4.7/README.md) 与 [许可证](../../../vendor/elegantbook/4.7/LICENSE)，无需运行独立安装脚本 |
 | 查数学回归 | [verify_all_math.py](verify_all_math.py)是统一运行入口，先只读核对当前五份派生文件，并在临时副本检验管线，再跑数学回归，构建与人工运行均使用这个入口；基础抽检和终审批次脚本统一放在 [audit/checks/](audit/checks/) |
 | 查旧记录与脚本 | [历史归档索引](audit/history/README.md) |
 

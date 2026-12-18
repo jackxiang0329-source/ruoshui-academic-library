@@ -114,7 +114,7 @@ def clean_output(out):
 
 def prepare_inputs(args, math):
     """在开始检验和编译前固定输入清单；结果记录同一份输入。"""
-    inputs = ["main.tex", "layout/cover.tex", "assemble.py",
+    inputs = ["main.tex", "layout/cover.tex", "layout/standalone.tex", "assemble.py",
               *(spec[0] for spec in SPECS), *(path.as_posix() for path in DERIVED_OUTPUTS),
               "verify_topics.py", "verify_final_review.py", REVIEW_LEDGER.as_posix(),
               "build_book.py"]
