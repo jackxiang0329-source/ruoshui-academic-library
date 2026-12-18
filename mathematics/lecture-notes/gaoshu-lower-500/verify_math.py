@@ -91,3 +91,94 @@ for c,(one,two) in expected.items():
     check(keys[c,'XZ']==one)
     check(keys[c,'PD']==two)
 print(f'{checks} 项独立符号、数值及客观题键检查通过。')
+
+# Batch 2: independent algebra, geometry, integration and endpoint checks.
+previous=checks
+updated = {c[0]:c[1:] for c in bank[25:]}
+
+U=s.Matrix([1,2,-1]); AP=s.Matrix([-1,1,1])
+check(U.cross(AP)==s.Matrix([3,0,3]))
+for tv in [-3,-1,0,2]:
+    v=s.Matrix([1,0,1])+tv*U
+    eq(v[0]+v[2],2)
+volume=s.det(s.Matrix([[1,1,0],[0,1,1],[t,2,1]]))
+eq(volume,t-1)
+check(set(s.solve(volume**2-4,t))=={-1,3})
+check(not s.solve([x, y, z, z-y-1],[x,y,z]))
+P=s.Matrix([3,-1,4]); A=s.Matrix([1,0,2]); U=s.Matrix([2,1,-2])
+P1=s.Matrix([-Q(13,9),Q(7,9),Q(4,9)])
+check((P-P1).dot(U)==0 and (P+P1-2*A).cross(U)==s.zeros(3,1))
+eq((P-P1).dot(P-P1),Q(320,9))
+for gs in [(-2,1,3),(2,-5,1,7)]:
+    avg=Q(sum(gs),len(gs))
+    eq(sum((s.Integer(g)-t)**2 for g in gs),sum((g-avg)**2 for g in gs)+len(gs)*(t-avg)**2)
+
+# Implicit derivative: solve the second-order Taylor jet in two independent increments.
+h,k=s.symbols('h k')
+A1,B1,C1,D1,E1=s.symbols('A1 B1 C1 D1 E1')
+jet=A1*h+B1*k+C1*h*h+D1*h*k+E1*k*k
+res=s.Poly(s.expand((2+h)*(1+jet+jet*jet/2)+k*jet-2),h,k)
+coeff=s.solve([res.coeff_monomial(h**i*k**j) for i,j in ((1,0),(0,1),(2,0),(1,1),(0,2))],[A1,B1,C1,D1,E1],dict=True)[0]
+eq(coeff[D1],Q(1,4))
+M=s.symbols('M',real=True,nonzero=True)
+eq(s.limit((x*x*y/(x**4+y*y)).subs(y,M*x),x,0),0)
+eq((x*x*y/(x**4+y*y)).subs(y,x*x),Q(1,2))
+vec=s.Matrix([3,-4]); grad=s.Matrix([4,3])
+eq(vec.dot(grad),0)
+fn=x**3+y**3-3*x*y
+check(set(s.solve([s.diff(fn,x),s.diff(fn,y)],[x,y],dict=False)).issuperset({(0,0),(1,1)}))
+eq(s.hessian(fn,(x,y)).det().subs({x:1,y:1}),27)
+eq(s.limit(s.atan(s.sqrt(2)*x)/x,x,0),s.sqrt(2))
+
+# Integration: alternative parameterizations, symmetry and exact formulas.
+J=s.Matrix([(x+y)/2,(x-y)/2]).jacobian((x,y))
+eq(abs(J.det()),Q(1,2))
+eq(s.integrate(s.exp(x),(x,-s.log(2),s.log(2))),Q(3,2))
+# Horizontal slicing: at height z the radius squared is min(z,2-z).
+eq(s.pi*(s.integrate(z,(z,0,1))+s.integrate(2-z,(z,1,2))),s.pi)
+eps=s.symbols('eps',positive=True)
+eq(s.integrate(s.integrate(1,(x,0,eps)),(y,0,eps)),eps**2)
+ang=s.symbols('ang',real=True)
+eq(s.integrate(1-s.sin(ang),(ang,0,s.pi/2)),s.pi/2-1)
+eq(s.integrate((4-(1+s.sin(ang))**2)/2,(ang,0,s.pi/2)),5*s.pi/8-1)
+for m in (0,1,3):
+    eq(s.integrate(s.integrate(s.integrate((x+y+z)**m,(z,0,1-x-y)),(y,0,1-x)),(x,0,1)),Q(1,2*(m+3)))
+    L=2**(-Q(1,m+3))
+    eq(L**(m+3),Q(1,2))
+
+X=s.Matrix([s.cos(t),s.sin(t),2*t])
+eq(s.integrate(X[2]*s.sqrt(s.trigsimp(X.diff(t).dot(X.diff(t)))),(t,0,2*s.pi)),4*s.sqrt(5)*s.pi**2)
+# Independent circulation on the tilted circle: (v,w) orthonormal with v×w=n.
+v=s.Matrix([2,-1,0])/s.sqrt(5); nn=s.Matrix([1,2,2])/3; w=nn.cross(v)
+C=s.sqrt(3)*(v*s.cos(t)+w*s.sin(t))
+eq(s.integrate(s.simplify(s.Matrix([-C[1],C[0],C[2]]).dot(C.diff(t))),(t,0,2*s.pi)),4*s.pi)
+eq(s.integrate(-s.sin(t),(t,0,s.pi)),-2)
+eq(s.integrate(x-x**Q(3,2),(x,0,1)),Q(1,10))
+testw=x*(1-x)*y*(1-y)
+testP,testQ=x*x*y,x*y*y
+expr=s.diff(testP*testw,x)+s.diff(testQ*testw,y)
+eq(s.integrate(expr,(x,0,1),(y,0,1)),0)
+
+geom=x/(1-x)
+eq((1-x)**3*x*s.diff(x*s.diff(geom,x),x),x+x*x)
+eq((-1+s.pi)/2,(s.pi-1)/2)
+for j in range(2,18):
+    q1=j//2
+    seq=[1/k**2 for k in range(q1+1,j+1)]
+    check(j/(j*j)<=2*sum(seq)+1e-12)
+for j in (1,2,5):
+    eq(2/s.pi*s.integrate(x*x*s.cos(j*x),(x,0,s.pi)),4*Q((-1)**j,j*j))
+rs=[Q(1,6),Q(3,4),Q(99,100)]
+from itertools import accumulate
+finite=[Q((-1)**j,j+1) for j in range(16)]
+skip=list(accumulate(finite))
+for rr in rs:
+    eq(sum(v*rr**i for i,v in enumerate(finite)),
+       (1-rr)*sum(v*rr**i for i,v in enumerate(skip[:-1]))+skip[-1]*rr**(len(finite)-1))
+
+for c,(opt,verdict) in {8:('A','错误。'),9:('C','正确。'),10:('D','正确。'),
+                         11:('B','错误。'),12:('A','正确。')}.items():
+    check(updated[f'{c}-XZ002'][5]==opt)
+    check(updated[f'{c}-PD002'][5]==verdict)
+print(f'第二批另通过 {checks-previous} 项独立回归；两批累计 {checks} 项。')
+

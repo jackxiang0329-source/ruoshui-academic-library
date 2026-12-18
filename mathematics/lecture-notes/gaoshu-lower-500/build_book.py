@@ -66,6 +66,10 @@ def bank():
         assert Counter(x[3] for x in items)=={'H':15,'M':10}
     assert all(answers['XZ',k]<=25 for k in 'ABCD')
     assert all(answers['PD',k]<=50 for k in ['正确。','错误。'])
+    if len(items)==50:
+        assert Counter(x[1] for x in items)=={c:10 for c in CHAPTER}
+        assert Counter(x[2] for x in items)=={t:10 for t in TYPES}
+        assert Counter(x[3] for x in items)=={'H':30,'M':20}
     if len(items)==500:
         assert len(groups)==50 and all(groups[c,t,d]==CAP[c][d=='M']
                                   for c in CHAPTER for t in TYPES for d in ('H','M'))
@@ -80,7 +84,13 @@ def make(items, output, answers=False):
             yield c, name, sorted((x for x in items if x[1]==c),key=lambda x:(list(TYPES).index(x[2]),x[0]))
     for _, name, chapter in groups():
         lines += [r'\chapter{'+name+'}']
-        for ident,c,t,d,topic,q,key,a in chapter:
+        # Give a short set a balanced page for each kind of work, rather than a nearly empty overflow page.
+        split = not answers and len(chapter)==10 and Counter(x[2] for x in chapter)=={t:2 for t in TYPES}
+        if split:
+            lines += [r'\section*{填空、单项选择与判断}']
+        for j,(ident,c,t,d,topic,q,key,a) in enumerate(chapter):
+            if split and j==6:
+                lines += [r'\clearpage',r'\section*{计算与证明}']
             data = [ident,TYPES[t],{'H':'压轴','M':'较难综合'}[d]]
             data += [topic,key,a] if answers else [q]
             lines += [(r'\Answer' if answers else r'\Question')+''.join('{'+v+'}' for v in data)]
@@ -95,6 +105,7 @@ def build(items):
         shutil.rmtree(job)
     job.mkdir()
     shutil.copy2(ROOT/'main.tex',job/'main.tex')
+    (job/'edition.tex').write_text(r'\newcommand{\ExampleCount}{'+str(len(items))+'}'+'\n')
     cls = (VENDOR/'elegantbook.cls').read_bytes()
     assert hashlib.sha1(f'blob {len(cls)}\0'.encode()+cls).hexdigest() == 'ad8bb9ce1d0669c8846cc90708901b823aedb72e'
     (job/'elegantbook.cls').write_bytes(cls)
@@ -132,7 +143,7 @@ def build(items):
         assert all(targets.count(k)==1 for k in expected),[k for k in expected if targets.count(k)!=1]
         links=len(expected)
     raw = (job/'main.pdf').read_bytes()
-    (out/'gaoshu-lower-first25.pdf').write_bytes(raw)
+    (out/'gaoshu-lower-current.pdf').write_bytes(raw)
     report={'examples':len(items),'pages':len(doc),'reciprocal_links':links,
             'latex_passes':2,'sha256':hashlib.sha256(raw).hexdigest()}
     (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
