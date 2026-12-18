@@ -9,18 +9,30 @@ import fitz
 from assemble import QUESTION_IDS
 
 
-def check(pdf, expected):
+NAV_ID = r"[A-Z]{2}\d{3}"
+NAV_DEST = re.compile(rf"[qa]:{NAV_ID}")
+
+
+def navigation_targets(names, page_count, expected, *, sample_only=False):
+    """全书与抽样共用锚点规则。抽样可读取整书，但不把未抽题丢作不存在。"""
+    targets = {k: v for k, v in names.items() if NAV_DEST.fullmatch(k)}
+    wanted = {f"{kind}:{num}" for kind in "qa" for num in expected}
+    permitted = ({f"{kind}:{num}" for kind in "qa" for num in QUESTION_IDS}
+                 if sample_only else wanted)
+    missing, extra = wanted - targets.keys(), targets.keys() - permitted
+    if missing or extra:
+        raise ValueError(f"锚点缺失：{sorted(missing)}；额外：{sorted(extra)}")
+    if not all(0 <= v.get("page", -1) < page_count for v in targets.values()):
+        raise ValueError("存在无效目标页面")
+    return targets, wanted
+
+
+def check(pdf, expected, *, sample_only=False):
     with fitz.open(pdf) as doc:
-        names = doc.resolve_names()
-        targets = {k: v for k, v in names.items() if re.fullmatch(r"[qa]:[A-Z]{2}\d{3}", k)}
-        wanted = {f"{kind}:{num}" for kind in "qa" for num in expected}
-        if set(targets) != wanted:
-            raise ValueError(f"锚点缺失：{sorted(wanted-set(targets))}；额外：{sorted(set(targets)-wanted)}")
-        if not all(0 <= v.get("page", -1) < len(doc) for v in targets.values()):
-            raise ValueError("存在无效目标页面")
+        targets, wanted = navigation_targets(doc.resolve_names(), len(doc), expected, sample_only=sample_only)
         if max(targets[f"q:{num}"]["page"] for num in expected) >= min(targets[f"a:{num}"]["page"] for num in expected):
             raise ValueError("试题篇与解析篇页面顺序异常")
-        last_answer = max(targets[f"a:{num}"]["page"] for num in expected)
+        last_answer = max(v["page"] for name, v in targets.items() if name.startswith("a:"))
         links = {}
         for page in doc:
             for link in page.get_links():
@@ -66,7 +78,7 @@ def main():
         if not supplied <= expected:
             raise ValueError("样例题号异常")
         expected = supplied
-    result = check(args.pdf, expected)
+    result = check(args.pdf, expected, sample_only=bool(args.sample_ids))
     result["sample_only"] = bool(args.sample_ids)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     print("PDF 内部导航检查通过；仍需逐页视觉验收。")
