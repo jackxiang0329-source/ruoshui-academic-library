@@ -12,7 +12,7 @@
 
 抽象代数卷新增整扩张、整闭包、局部化、lying-over 与 going-up 的原创导读及例题。逻辑卷推进原稿4.15—4.23（一阶完备性、语法布尔代数与项模型）、5.1—5.10（Peano 算术、标准初段、Sigma-1 公式及递归函数），含译编和原创详细证明；此前4.5—4.6部分派生规则仍待逐条补齐。赋值域卷推进1.2.6—1.2.10（一般值群完备化）及1.3.1—1.3.8（离散赋值、Laurent/p进数、Hahn 级数），新增习题与订正。三卷均尚未独立终审。
 
-本轮继续扩充：抽象代数卷新增 Noether 环、Hilbert 基定理、整扩张维数与离散赋值环判据的原创导读。逻辑卷推进原稿5.11—5.28（序列编码、递归函数强表示、可枚举性、语法编码与判定性；5.21仅引用外部定理），并给出变量及比较特征函数订正；赋值域卷推进1.3.9—1.3.20（Witt 多项式、Witt 环、Teichmüller 提升及完备离散赋值域），有限长度提升定理只陈述已证条件，另有原创算例。构建状态待本轮实际 Actions 验收。
+本轮继续扩充：抽象代数卷新增 Noether 环、Hilbert 基定理、整扩张维数与离散赋值环判据的原创导读。逻辑卷推进原稿5.11—5.28（序列编码、递归函数强表示、可枚举性、语法编码与判定性；5.21仅引用外部定理），并给出变量及比较特征函数订正；赋值域卷推进1.3.9—1.3.20（Witt 多项式、Witt 环、Teichmüller 提升及完备离散赋值域），有限长度提升定理只陈述已证条件，另有原创算例。本轮已通过两次实际 Actions 构建，并修复新增公式的两处溢出。
 
 ## 已核实开放许可的原稿
 
@@ -25,4 +25,6 @@
 
 三卷 XeLaTeX 工作流位于 `.github/workflows/ens-mathematics.yml`。上一轮已验收构建 [50494300951](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50494300951) 成功，`pdfinfo` 确认抽象代数卷29页、数理逻辑卷30页、赋值域卷10页（合计69页）。源码提交 `2f1f6aa`，页码修复 `d6b572c`，PDF 发布提交 `fed0a85`。构建日志未检出 Overfull \\hbox、Missing character 或 Undefined control sequence。PDF：[抽象代数卷](main.pdf)、[数理逻辑卷](logic.pdf)、[赋值域卷](valued.pdf)。上一轮新增相继式规则的96项真值穷举检查，赋值与同余例题计算复核。工作流拒绝过期源码构建，并在并发推送时重试发布。原创补充不计作原稿译文；公式及证明仍需逐章独立复核。
 
-本轮新增 21 个节标题、3 章及约 2.1 万 LaTeX 源码字符（原创和译编合计）。初次构建 [50495668596](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50495668596) 因截断减法命令未定义而失败；修复提交 `1cfe46d` 后，实际构建 [50496050394](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50496050394) 成功。`pdfinfo` 验证三卷分别为 31、34、15 页，总计 80 页（上一轮 69 页），发布提交 `3708890` 已推送 main。最终日志无 Undefined control sequence 或 Missing character；赋值域卷有一处 1.87317pt Overfull hbox（第292—297行，重复编译时重复报告），留待下轮排版优化。已复核新增证明、LaTeX 环境配对、5进数展开、Laurent 系数及整扩张算例；未进行逐页视觉检查或独立数学终审。
+上一轮新增 21 个节标题、3 章及约 2.1 万 LaTeX 源码字符（原创和译编合计）。初次构建 [50495668596](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50495668596) 因截断减法命令未定义而失败；修复提交 `1cfe46d` 后，实际构建 [50496050394](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50496050394) 成功。`pdfinfo` 验证三卷分别为 31、34、15 页，总计 80 页（上一轮 69 页），发布提交 `3708890` 已推送 main。最终日志无 Undefined control sequence 或 Missing character；赋值域卷有一处 1.87317pt Overfull hbox（第292—297行，重复编译时重复报告），留待下轮排版优化。已复核新增证明、LaTeX 环境配对、5进数展开、Laurent 系数及整扩张算例；未进行逐页视觉检查或独立数学终审。
+
+本轮新增 3 章、24 节、约 1.92 万 LaTeX 源码字符（译编与原创合计）。源码提交 `234ddda`；初编 [50497711014](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50497711014) 成功并发布，但有两处较明显的 Overfull hbox。修复提交 `bf6d2fc` 后复编 [50498114952](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50498114952) 成功，`pdfinfo` 确认三卷35、40、19页，共94页（增加14页），PDF 发布提交 `eb10a04` 已实际推送 main。最终日志无 Overfull hbox/vbox、Missing character 或 Undefined control sequence；此前赋值域卷的轻微溢出也已消除。新增证明逐段复核、LaTeX 环境配对检查、10,000组配对编码/解码验算、Witt 两位向量在 p=2,3,5 时 1,444项加乘法验算及中国剩余定理算例复核。尚未独立数学终审或逐页视觉检查。原稿未全文精译，部分原稿定理采用明确标记的扩证/订正/概述。
