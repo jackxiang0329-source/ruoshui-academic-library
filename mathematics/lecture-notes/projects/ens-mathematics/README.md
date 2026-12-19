@@ -12,9 +12,11 @@
 
 抽象代数卷新增整扩张、整闭包、局部化、lying-over 与 going-up 的原创导读及例题。逻辑卷推进原稿4.15—4.23（一阶完备性、语法布尔代数与项模型）、5.1—5.10（Peano 算术、标准初段、Sigma-1 公式及递归函数），含译编和原创详细证明；此前4.5—4.6部分派生规则仍待逐条补齐。赋值域卷推进1.2.6—1.2.10（一般值群完备化）及1.3.1—1.3.8（离散赋值、Laurent/p进数、Hahn 级数），新增习题与订正。三卷均尚未独立终审。
 
+本轮继续扩充：抽象代数卷新增 Noether 环、Hilbert 基定理、整扩张维数与离散赋值环判据的原创导读。逻辑卷推进原稿5.11—5.28（序列编码、递归函数强表示、可枚举性、语法编码与判定性；5.21仅引用外部定理），并给出变量及比较特征函数订正；赋值域卷推进1.3.9—1.3.20（Witt 多项式、Witt 环、Teichmüller 提升及完备离散赋值域），有限长度提升定理只陈述已证条件，另有原创算例。构建状态待本轮实际 Actions 验收。
+
 ## 已核实开放许可的原稿
 
-- Silvain Rideau-Kikuchi, *Logique*, 2024-12-11，https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf 。首页明确标注 CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0/）。译文须保留作者署名、来源、许可链接、修改说明，并采用相同许可。已提交第一、二章部分译编片段，并推进第三章（3.1--3.47，部分为扩充或概述，个别备注未完整译编）及第四章4.1—4.23、第五章5.1—5.10，另有原创补充；尚非连续全文译本。
+- Silvain Rideau-Kikuchi, *Logique*, 2024-12-11，https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf 。首页明确标注 CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0/）。译文须保留作者署名、来源、许可链接、修改说明，并采用相同许可。已提交第一、二章部分译编片段，并推进第三章（3.1--3.47，部分为扩充或概述，个别备注未完整译编）及第四章4.1—4.23、第五章5.1—5.28，另有原创补充；尚非连续全文译本。
 - 代数课程参考：https://www.math.ens.psl.eu/formations/algebre-1/ 。课程公开不等于讲义允许翻译再发布。
 
 - 第三卷原稿：Silvain Rideau-Kikuchi, *Model theory of valued fields*, 2024-09-17，61 页，https://www.math.ens.psl.eu/~rideau/teaching/val/vf.pdf 。首页明确 CC BY-SA 4.0；拟译名《赋值域的模型论》，已启动译编并提交 valued.tex，原著许可保留，PDF 已通过三卷工作流验证并发布。作者网站其他讲义未核实明确许可，不列入已授权译本。
