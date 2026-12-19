@@ -24,7 +24,7 @@
 \vspace{18mm}
 {\large Silvain Rideau-Kikuchi 原著\par}
 \vspace{3mm}
-{\large 中文分章节译编 · 当前覆盖原稿第 1–28 页\par}
+{\large 中文分章节译编 · 当前覆盖原稿第 1–32 页\par}
 \vfill
 {\large$\displaystyle (a\land b)\lor(a\land\neg b)=a$\par}
 \vspace{14mm}
@@ -37,7 +37,7 @@
 
 授权：原著首页标注 \textit{Creative Commons Attribution-ShareAlike 4.0 International}，本中文译编同样采用该许可：\url{https://creativecommons.org/licenses/by-sa/4.0/}。译编改动包括中文翻译、符号规范、明确标注的勘误、补证与原创习题。原著作者不为这些改动作背书；本文也不是 ENS 官方出版物。
 
-本版分章节覆盖原稿第 1--28 页中的第 1.1、1.2、2.1、2.2、3.1--3.47 节，包含备注 2.12。译编对超积等价关系的传递性、存在量词见证及紧致性推导作了补证；这些属于明确标注的译编补注。以“原稿”标识对应条目，以“译编补注”“原创习题”区分新增材料。原稿参考文献中简写 HL19 的书目信息仍以原 PDF 为准。
+本版分章节覆盖原稿第 1--32 页中的第 1.1、1.2、2.1、2.2、3.1--3.47 节及 4.1 节，包含备注 2.12。译编对超积等价关系的传递性、存在量词见证及紧致性推导作了补证；这些属于明确标注的译编补注。以“原稿”标识对应条目，以“译编补注”“原创习题”区分新增材料。原稿参考文献中简写 HL19 的书目信息仍以原 PDF 为准。
 \tableofcontents
 
 \chapter{命题逻辑}
@@ -898,5 +898,162 @@ $\mathrm{ACF}_0\models\neg\varphi$。再次用紧致性，存在 $n$ 使所有�
 
 \emph{解。} $F$ 的系数和 $a$ 的坐标有限，生成的 $\mathbb F_p$-代数嵌在某个有限扩张 $\mathbb F_{p^r}$ 中。多项式系数在该子域内，故 $F(\mathbb F_{p^r}^n)\subseteq\mathbb F_{p^r}^n$。限制仍单射，有限集合上的单射为满射，所以存在 $x\in\mathbb F_{p^r}^n$ 使 $F(x)=a$。
 
+
+
+\chapter{形式证明}
+\section{命题逻辑}
+
+\origin{4.1}{命题逻辑的相继式演算}
+固定命题变元集 $V$。一个\emph{相继式}是两个有限公式集 $\Gamma,\Delta$ 构成的有序对，记为 $\Gamma\vdash\Delta$。在语义上，它表示：对每个赋值 $\alpha:V\to\{0,1\}$，要么某个左侧公式取值为 $0$，要么某个右侧公式取值为 $1$。等价地，
+\[
+ \inf_{\phi\in\Gamma}\sem{\phi}(\alpha)
+ \le \sup_{\psi\in\Delta}\sem{\psi}(\alpha),
+ \qquad \inf\varnothing=1,\quad \sup\varnothing=0.
+\]
+称满足此条件的相继式为有效，记作 $\Gamma\models^\lor\Delta$。这一定义也可读作：若赋值使左侧每个公式都真，则右侧至少有一个公式为真。
+
+定义可证相继式为包含下列公理和推理规则所能得到的最小相继式集合。对任意有限公式集 $\Gamma,\Delta$ 及公式 $\phi,\psi$，规则为
+\[
+\frac{}{\,\Gamma,\phi\vdash\Delta,\phi\,}\ (I)
+\qquad
+\frac{\Gamma\vdash\Delta,\bot}{\Gamma\vdash\Delta}\ (E_\bot)
+\]
+\[
+\frac{\Gamma,\phi\vdash\Delta,\ \psi}
+     {\Gamma\vdash\Delta,\ \phi\to\psi}\ (D_\to)
+\qquad
+\frac{\Gamma\vdash\Delta,\ \phi\to\psi\qquad
+      \Gamma\vdash\Delta,\ \phi}
+     {\Gamma\vdash\Delta,\ \psi}\ (E_\to).
+\]
+其中逗号表示把公式加入相应集合。若某公式在集合中已出现，再次加入不改变相继式。上标 $D$、$E$ 分别提示蕴涵的右侧引入规则和消去规则。
+
+例如，以下推导在系统中证明排中律：
+\[
+\begin{array}{c}
+ \dfrac{\dfrac{\dfrac{(\phi\to\bot)\to\bot,\phi\vdash\phi,\bot}{(\phi\to\bot)\to\bot\vdash\phi,\phi\to\bot}\ (D_\to)}
+ {(\phi\to\bot)\to\bot\vdash\phi,\bot}\ (E_\to)}
+ {(\phi\to\bot)\to\bot\vdash\phi}\ (E_\bot)\\[3mm]
+ \dfrac{\phantom{(\phi\to\bot)\to\bot\vdash\phi}}
+ {\vdash ((\phi\to\bot)\to\bot)\to\phi}\ (D_\to)
+\end{array}
+\]
+首个叶子由恒等公理 $I$ 得到；最末结论是 $\neg\neg\phi\to\phi$，其中 $\neg\phi$ 按 $\phi\to\bot$ 定义。
+
+\paragraph{命题 4.4（可靠性）。}
+若 $\Gamma\vdash\Delta$，则 $\Gamma\models^\lor\Delta$。
+\paragraph{证明。}
+对推导树归纳，只需逐条验证规则保持有效性。恒等公理的左右两侧同时出现 $\phi$，故不等式成立。对 $E_\bot$，前提中的右侧含恒假式 $\bot$；删去它不影响右侧上确界。对 $D_\to$，若其前提有效，而某赋值令 $\Gamma$ 全真且 $\Delta$ 全假，则前提迫使 $\phi$ 为假或 $\psi$ 为真，于是 $\phi\to\psi$ 为真，结论有效。对 $E_\to$，若两个前提都有效，且赋值令 $\Gamma$ 全真、$\Delta$ 全假，则第一个前提给出 $\phi\to\psi$ 为真，第二个给出 $\phi$ 为真，于是 $\psi$ 为真，故结论有效。
+
+下列是可由四条基本规则导出的常用规则：
+\[
+\frac{\Gamma\vdash\Delta}{\Gamma,\phi\vdash\Delta}\ (A_G)
+\qquad
+\frac{\Gamma\vdash\Delta}{\Gamma\vdash\Delta,\phi}\ (A_D)
+\qquad
+\frac{\Gamma,\bot\vdash\Delta}{\phantom{\Gamma\vdash\Delta}}\ (G_\bot)
+\]
+\[
+\frac{\Gamma\vdash\Delta,\phi\to\psi}
+     {\Gamma,\phi\vdash\Delta,\psi}\ (\uparrow D_\to)
+\qquad
+\frac{\Gamma\vdash\Delta,\phi\quad \Gamma,\phi\vdash\Delta}
+     {\Gamma\vdash\Delta}\ (C)
+\qquad
+\frac{\Gamma,\phi\vdash\Delta\quad\Gamma,\psi\vdash\Delta}
+     {\Gamma,\phi\to\psi\vdash\Delta}\ (G_\to).
+\]
+$A_G,A_D$ 是左右弱化，$C$ 是切规则。$G_\bot$ 的方向按通常记法是由 $\Gamma,\bot\vdash\Delta$ 推出 $\Gamma\vdash\Delta$；上式中为避免把它误读成推理前提，明确写作
+\[
+ \Gamma,\bot\vdash\Delta\quad\Longrightarrow\quad\Gamma\vdash\Delta.
+\]
+弱化可由对基本规则作结构归纳证明：每条规则在左、右上下文同时增添公式后仍是同一规则的实例。其余推导可直接写成基本规则的有限组合。例如，$\uparrow D_\to$ 先用弱化把 $\phi$ 加到左边，再以 $E_\to$ 消去；切规则以 $E_\to$ 为核心，并先用恒等公理和弱化构造两个所需前提。$G_\to$ 可先用 $D_\to$ 分解右侧蕴涵，再用 $E_\to$ 和切规则合并分支。对这些规则逐一按语义定义检查也可知，它们保持有效性；上述导出说明同时证明它们保持可证性。
+
+由定义
+\[
+ \neg\phi=\phi\to\bot,\quad \top=\neg\bot,\quad
+ \phi\lor\psi=(\neg\phi)\to\psi,\quad
+ \phi\land\psi=\neg(\phi\to\neg\psi),
+\]
+还可导出通常的联结词规则：
+\[
+\frac{\Gamma\vdash\Delta,\phi}{\Gamma,\neg\phi\vdash\Delta}\ (G_\neg)
+\quad
+\frac{\Gamma,\phi\vdash\Delta}{\Gamma\vdash\Delta,\neg\phi}\ (D_\neg)
+\quad
+\frac{}{\Gamma\vdash\Delta,\top}\ (D_\top)
+\]
+\[
+\frac{\Gamma,\phi\vdash\Delta\quad\Gamma,\psi\vdash\Delta}
+     {\Gamma,\phi\lor\psi\vdash\Delta}\ (G_\lor)
+\quad
+\frac{\Gamma\vdash\Delta,\phi,\psi}
+     {\Gamma\vdash\Delta,\phi\lor\psi}\ (D_\lor)
+\]
+\[
+\frac{\Gamma,\phi,\psi\vdash\Delta}
+     {\Gamma,\phi\land\psi\vdash\Delta}\ (G_\land)
+\quad
+\frac{\Gamma\vdash\Delta,\phi\quad\Gamma\vdash\Delta,\psi}
+     {\Gamma\vdash\Delta,\phi\land\psi}\ (D_\land).
+\]
+例如，$G_\neg$ 的推导是
+\[
+ \Gamma\vdash\Delta,\phi
+ \Longrightarrow \Gamma,\bot\vdash\Delta
+ \Longrightarrow \Gamma,\phi\to\bot\vdash\Delta,
+\]
+其中第一步用 $G_\bot$，第二步用 $G_\to$。$D_\lor$ 则由 $G_\neg$ 与 $D_\to$ 得到。其余规则同样将 $\neg,\lor,\land$ 按定义展开，再使用已经导出的蕴涵规则即可。
+
+\paragraph{命题 4.7（完备性）。}
+若 $\Gamma\models^\lor\Delta$，则 $\Gamma\vdash\Delta$。
+\paragraph{证明。}
+对 $\Gamma,\Delta$ 中蕴涵符号的总出现次数归纳。次数为零时，公式只有命题变元与 $\bot$。若 $\bot\in\Gamma$，用 $G_\bot$；否则，若左右没有共同变元，就令左边出现的变元取真、右边出现的变元取假，便构成反例。因此有效性迫使左右共享某个变元 $X$，再由恒等公理及弱化得到 $\Gamma\vdash\Delta$。
+
+现在设 $\Gamma$ 含 $\phi\to\psi$，令 $\Gamma_0=\Gamma\setminus\{\phi\to\psi\}$。由原相继式有效性可知
+\[
+ \Gamma_0\models^\lor\Delta,\phi,\qquad
+ \Gamma_0,\psi\models^\lor\Delta.
+\]
+确实，若前式失败，则有赋值使 $\Gamma_0$ 全真、$\Delta$ 全假且 $\phi$ 假；此时 $\phi\to\psi$ 为真，与原式有效矛盾。若后式失败，则 $\Gamma_0$ 和 $\psi$ 全真而 $\Delta$ 全假，从而蕴涵也为真，同样矛盾。归纳假设给出这两个相继式可证，再由 $G_\to$ 得到 $\Gamma_0,\phi\to\psi\vdash\Delta$。
+
+若蕴涵出现在右侧，取 $\phi\to\psi\in\Delta$ 并令 $\Delta_0=\Delta\setminus\{\phi\to\psi\}$。同理，
+\[
+ \Gamma,\phi\models^\lor\Delta_0,\psi.
+\]
+归纳假设及 $D_\to$ 遂给出 $\Gamma\vdash\Delta_0,\phi\to\psi$。这完成归纳。
+
+结合可靠性，得到命题逻辑完备性定理：
+\[
+ \Gamma\vdash\Delta
+ \quad\Longleftrightarrow\quad
+ \Gamma\models^\lor\Delta.
+\]
+而且完备性证明实际只用到 $I,G_\bot,G_\to,D_\to$ 四条规则。因此，任何可证相继式都能在不使用切规则及其他派生规则的情况下证明；这就是命题逻辑的切消去定理。
+
+\paragraph{备注 4.10（语法与语义的 Stone 对偶）。}
+令 $\FM_{\vdash}(V)$ 为命题公式在可证前序关系 $\vdash$ 下取等价类所得的布尔代数。恒等规则给出自反性，切规则给出传递性；合取规则刻画最大下界，类似地可验证其他布尔代数运算。完备性于是给出同胚
+\[
+ \Stone(\FM_{\vdash}(V))\cong\{0,1\}^{V}.
+\]
+右侧是赋值空间，赋予积拓扑；左侧是句法布尔代数的超滤子空间。对应关系把赋值 $\alpha$ 送到由
+\[
+ \{X:\alpha(X)=1\}\cup\{\neg X:\alpha(X)=0\}
+\]
+生成的滤子。归纳可证，对任意公式 $\phi$，相应开闭集 $[\phi]$ 正好对应满足 $\sem{\phi}(\alpha)=1$ 的赋值。特别地，若 $\phi$ 不是矛盾式，便存在一个使它取真的赋值。
+
+\subsection*{原创习题与解析}
+\textbf{题 22（有效性与空集约定）。} 说明为何空前件的相继式 $\varnothing\vdash\{\phi\}$ 表示 $\phi$ 永真，而 $\{\phi\}\vdash\varnothing$ 表示 $\phi$ 不可满足。
+
+\emph{解。} 第一种情形的不等式为 $1\le\sem{\phi}(\alpha)$，故要求每个赋值下 $\phi$ 都取 $1$。第二种情形要求 $\sem{\phi}(\alpha)\le0$，故每个赋值下 $\phi$ 都取 $0$。空集上确界、下确界的约定正是使这两种边界情形与蕴涵语义一致。
+
+\textbf{题 23（切规则的语义）。} 直接验证切规则
+\[
+ \frac{\Gamma\vdash\Delta,\phi\qquad\Gamma,\phi\vdash\Delta}
+      {\Gamma\vdash\Delta}
+\]
+保持有效性。
+
+\emph{解。} 若结论无效，则存在赋值使 $\Gamma$ 全真、$\Delta$ 全假。由第一个前提的有效性，该赋值必须使 $\phi$ 为真；但这与第二个前提的有效性矛盾，因为 $\Gamma$ 与 $\phi$ 全真而 $\Delta$ 全假。因此结论有效。
 \end{document}
 
