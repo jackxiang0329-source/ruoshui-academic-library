@@ -22,6 +22,8 @@
 
 本轮新增局部模不变量、序数归纳与 Hensel 简单根提升章节，已通过构建。
 
+本轮推进：新增二次数域中素数分解、序数递归例题、Hensel 域和赋值延拓说明；构建待验收。
+
 ## 已核实开放许可的原稿
 
 - Silvain Rideau-Kikuchi, *Logique*, 2024-12-11，https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf 。首页明确标注 CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0/）。译文须保留作者署名、来源、许可链接、修改说明，并采用相同许可。已提交第一、二章部分译编片段，并推进第三章（3.1--3.47，部分为扩充或概述，个别备注未完整译编）及第四章4.1—4.23、第五章5.1—5.41、第六章6.1—6.9（部分概述），另有原创补充；尚非连续全文译本。
