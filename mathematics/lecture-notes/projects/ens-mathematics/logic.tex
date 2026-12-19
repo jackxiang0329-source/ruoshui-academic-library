@@ -501,4 +501,117 @@ T\models\varphi\leftrightarrow(\theta_1\lor\cdots\lor\theta_k).
 极限阶段取初等链的并。选择正则基数 $\lambda\ge\kappa$，构造长度 $\lambda$ 的链。最终并集中的任意大小小于 $\kappa$ 的参数集都包含在某个阶段，因为其元素出现阶段的上确界小于 $\lambda$。由初等性，该参数集上的类型也是该阶段上的相容类型，故在下一阶段得到实现。因此最终并集为 $\kappa$-饱和初等扩张。
 \section{习题与解析}
 证明纯序结构 $(\mathbb Q,<)$ 不是 $\aleph_1$-饱和的。取参数集 $\mathbb Q$，考虑公式族 $\{q<x:q\in\mathbb Q\}$。任意有限子族可由大于其中最大参数的有理数满足，故由紧致性可扩张为完全类型。但没有有理数大于所有有理数，因此该类型在原结构中不实现。
+
+\chapter{形式证明与相继式演算}
+\section{相继式及其语义（原稿4.1--4.3译编）}
+相继式是两个有限公式集 $(\Gamma,\Delta)$，记作 $\Gamma\vdash\Delta$（当可证明时）。语义有效性写作 $\Gamma\models_\vee\Delta$，其含义是：对每个赋值，只要 $\Gamma$ 中所有公式为真，$\Delta$ 中至少一个公式为真。等价于
+\[
+\bigwedge_{\varphi\in\Gamma}\varphi
+ \models \bigvee_{\psi\in\Delta}\psi.
+\]
+空合取解释为真，空析取解释为假。因此 $\Gamma\models_\vee\varnothing$ 表示 $\Gamma$ 不可满足，而 $\varnothing\models_\vee\Delta$ 表示右侧析取恒真。两侧都是集合，重复列出一个公式不改变相继式；这里逗号表示添入公式。
+以 $\bot,\to$ 为基本联结词，采用以下四条原始规则。为节省篇幅，在分数线之上写前提，之下写结论；没有前提的规则为公理。
+\[
+\frac{}{\Gamma,\varphi\vdash\Delta,\varphi}\ I
+\qquad
+\frac{\Gamma\vdash\Delta,\bot}{\Gamma\vdash\Delta}\ E_\bot
+\]
+\[
+\frac{\Gamma,\varphi\vdash\Delta,\psi}
+     {\Gamma\vdash\Delta,\varphi\to\psi}\ D_\to
+\qquad
+\frac{\Gamma\vdash\Delta,\varphi\to\psi\quad
+      \Gamma\vdash\Delta,\varphi}
+     {\Gamma\vdash\Delta,\psi}\ E_\to.
+\]
+可证明相继式定义为包含公理且对这些规则封闭的最小集合，等价地，是具有有限证明树的相继式。证明树的叶为公理，内部结点由某条规则从子结点推出。为免混淆，前者是语法上的可证明性，与语义有效性是不同概念。
+\section{可靠性（原稿4.4译编）}
+\begin{theorem}{命题逻辑可靠性}
+若 $\Gamma\vdash\Delta$，则 $\Gamma\models_\vee\Delta$。
+\end{theorem}
+证明只需对证明树的高度归纳。恒等公理显然有效。对 $E_\bot$，假式恒为假，所以两个相继式有效性相同。对 $D_\to$，固定一个使 $\Gamma$ 全真且 $\Delta$ 全假的赋值；若 $\varphi$ 为假，则蕴涵为真，若为真，由前提有效性得 $\psi$ 为真，同样使蕴涵为真。对 $E_\to$，在相同假设下两个前提分别迫使 $\varphi\to\psi$ 和 $\varphi$ 为真，故 $\psi$ 为真。由归纳得结论。
+\section{导出规则与切割（原稿4.5--4.6译编）}
+弱化规则允许在任何一侧加入新公式：若 $\Gamma\vdash\Delta$，则 $\Gamma,\xi\vdash\Delta$ 和 $\Gamma\vdash\Delta,\xi$。证明是在整棵证明树的每个相继式同侧加入 $\xi$，每个命题规则实例仍然合法。
+假式左规则 $\Gamma,\bot\vdash\Delta$ 由恒等公理 $\Gamma,\bot\vdash\Delta,\bot$ 及 $E_\bot$ 立即得到。
+切割规则如下：
+\[
+\frac{\Gamma\vdash\Delta,\varphi\quad
+      \Gamma,\varphi\vdash\Delta}
+     {\Gamma\vdash\Delta}\ C.
+\]
+其可导性：将第二前提右弱化为 $\Gamma,\varphi\vdash\Delta,\bot$，由 $D_\to$ 得 $\Gamma\vdash\Delta,\varphi\to\bot$。与第一前提结合用 $E_\to$ 得 $\Gamma\vdash\Delta,\bot$，再用 $E_\bot$ 即可。
+另一个重要导出规则是蕴涵左规则
+\[
+\frac{\Gamma\vdash\Delta,\varphi\quad
+      \Gamma,\psi\vdash\Delta}
+     {\Gamma,\varphi\to\psi\vdash\Delta}\ G_\to.
+\]
+将第一前提左弱化添入 $\varphi\to\psi$，与恒等公理合用 $E_\to$ 得 $\Gamma,\varphi\to\psi\vdash\Delta,\psi$。将第二前提左弱化添入 $\varphi\to\psi$，然后对 $\psi$ 切割，得到结论。
+这条规则在语义上还可逆：如果结论有效，固定使 $\Gamma$ 为真、$\Delta$ 为假的赋值，$\varphi\to\psi$ 必为假，从而 $\varphi$ 为真而 $\psi$ 为假。这恰好保证两个前提有效。$D_\to$ 在语义上也可逆，因为 $\varphi\to\psi$ 为真等价于不可能同时有 $\varphi$ 真且 $\psi$ 假。
+以 $\neg\varphi=\varphi\to\bot$、$\top=\neg\bot$、$\varphi\lor\psi=\neg\varphi\to\psi$ 与 $\varphi\land\psi=\neg(\varphi\to\neg\psi)$ 为缩写，得到熟悉的规则。例如
+\[
+\frac{\Gamma,\varphi\vdash\Delta}
+ {\Gamma\vdash\Delta,\neg\varphi}\ D_\neg,\qquad
+\frac{\Gamma\vdash\Delta,\varphi}
+ {\Gamma,\neg\varphi\vdash\Delta}\ G_\neg.
+\]
+第一条由右弱化添入 $\bot$ 后用蕴涵右规则得到；第二条由蕴涵左规则与假式左公理得到。
+\paragraph{例：双重否定消去}
+取 $A=\neg\neg\varphi$。恒等公理给出 $A\vdash\varphi,A$ 和 $A,\varphi\vdash\varphi,\bot$。后者经蕴涵右规则得到 $A\vdash\varphi,\neg\varphi$。结合前者用蕴涵消去（$A=\neg\varphi\to\bot$），得 $A\vdash\varphi,\bot$，再消去假式得 $A\vdash\varphi$。最后蕴涵右引入得 $\vdash\neg\neg\varphi\to\varphi$。
+
+\section{命题完备性与无切割证明（原稿4.7--4.10译编）}
+\begin{theorem}{命题逻辑完备性}
+对有限公式集 $\Gamma,\Delta$，若 $\Gamma\models_\vee\Delta$，则 $\Gamma\vdash\Delta$。
+\end{theorem}
+证明按两侧公式中蕴涵符号出现的总次数归纳。没有蕴涵符号时，所有公式都是原子变量或假式。若左侧含假式，则使用假式左公理；若两侧有公共原子变量，则恒等公理给出结论；否则，把左侧变量全部赋真、右侧变量全部赋假，构造反例，矛盾。
+若左侧含 $\varphi\to\psi$，从左侧删去该公式得到 $\Gamma_0$，语义上可逆的蕴涵左规则表明
+$\Gamma_0\models_\vee\Delta,\varphi$ 与
+$\Gamma_0,\psi\models_\vee\Delta$。两式复杂度严格小于原式，因此归纳给出证明，再用 $G_\to$ 合并。
+若右侧含 $\varphi\to\psi$，从右侧删去该公式得到 $\Delta_0$。蕴涵右规则的语义可逆性给出 $\Gamma,\varphi\models_\vee\Delta_0,\psi$，复杂度严格降低，故归纳后用 $D_\to$ 得所求。
+由可靠性与完备性，每个可证明相继式都能改用只含恒等公理、假式左公理、蕴涵左右规则的证明。此时把这些导出规则视为新演算的原始规则，证明树无需切割规则，这就是本节的无切割形式。注意不意味着将导出规则展开为旧系统的四条原始规则时也不会显式出现切割的推导。
+\paragraph{与 Stone 对偶的联系}
+把公式按相互可证关系取商，得到 Lindenbaum 布尔代数。可靠性与完备性使相互可证恰为全体赋值下的真值相同。因此该代数同构于命题公式的语义商代数；其 Stone 空间就是赋值空间 $\{0,1\}^V$，基本开闭集对应使指定公式为真的所有赋值。此处将原稿4.10与本卷前面的自由布尔代数导读衔接。
+
+\section{一阶替换与替换引理（原稿4.11--4.12译编）}
+对于项 $s,t$ 和变量 $x$，$s[t/x]$ 表示把 $s$ 的所有 $x$ 换为 $t$。对于公式 $\varphi$，$\varphi[t/x]$ 仅替换自由出现的 $x$，并避免变量捕获。具体而言，原子公式逐项替换，蕴涵逐子公式替换，$\bot$ 不变；若外层为 $\forall x$，则整个内部公式的 $x$ 都被此量词绑定，不继续替换；若外层为 $\forall y$ 且 $y\ne x$，须先把 $y$ 改成不出现于 $t,\varphi$ 的新变量，再递归处理内部公式。
+固定结构 $M$ 和赋值 $s$。令 $s'=s[x\mapsto t^M[s]]$。替换引理断言，对于任意项 $u$ 及公式 $\varphi$，
+\[
+ (u[t/x])^M[s]=u^M[s'],\qquad
+ M\models\varphi[t/x][s]\iff M\models\varphi[s'].
+\]
+证明对构造归纳。变量情形直接由 $s'$ 的定义给出；函数项由归纳假设逐坐标成立。原子公式使用项的结论；联结词根据真值定义成立。量词 $\forall x$ 的情形，两种赋值在每个量词实例中均被同一元素覆盖，故真值一致。对 $\forall y$，先保证 $y\ne x$ 且 $y$ 不出现于 $t$。对于任意元素 $a\in M$，
+\[
+ t^M[s[y\mapsto a]]=t^M[s].
+\]
+因此赋值操作 $[y\mapsto a]$ 与 $[x\mapsto t^M[s]]$ 可以交换，再对内部公式使用归纳假设，最后取所有 $a$，即得所需结论。
+\paragraph{变量捕获的反例}
+例如把 $\exists y\,(x\ne y)$ 中的自由变量 $x$ 换成 $y$。若不改名，错误结果 $\exists y\,(y\ne y)$ 恒假；正确做法先将束缚变量改为 $z$，再得到 $\exists z\,(y\ne z)$，它在至少有两个元素的结构中恒真。
+
+\section{量词和等号规则的可靠性（原稿4.13--4.14译编）}
+一阶相继式的有效性要求在每个结构及每个赋值下都成立。在上述命题规则及弱化规则之外，加入
+\[
+\frac{\Gamma\vdash\Delta,\varphi}
+     {\Gamma\vdash\Delta,\forall x\varphi}\ D_\forall
+\qquad
+\frac{\Gamma\vdash\Delta,\forall x\varphi}
+     {\Gamma\vdash\Delta,\varphi[t/x]}\ E_\forall.
+\]
+右引入要求 $x$ 在 $\Gamma,\Delta$ 中均不自由出现；原稿采取更强的“不出现”条件，同样足够。等号规则为反身性公理与替换规则：
+\[
+\frac{}{\Gamma\vdash\Delta,t=t}\ D_=
+\qquad
+\frac{\Gamma\vdash\Delta,t=u\quad
+      \Gamma\vdash\Delta,\varphi[t/x]}
+     {\Gamma\vdash\Delta,\varphi[u/x]}\ E_=.
+\]
+证明可靠性：固定结构和赋值，使 $\Gamma$ 全真而 $\Delta$ 全假。对全称右引入，任意改变 $x$ 的赋值均不改变这两个背景条件，前提有效性迫使每个改动后的赋值满足 $\varphi$，故全称公式为真。对全称消去，在 $t$ 的解释对应的元素处使用全称公式及替换引理。反身性显然；等号替换时 $t,u$ 的解释相等，两个替换实例由替换引理得到相同真值。命题规则的论证与前面一致，故整个系统可靠。
+\paragraph{译编订正}
+原稿4.14全称引入证明的中间一行把背景真值写反；正确的背景条件为左侧全部为真、右侧全部为假，并在改变新变量时保持不变。
+\section{综合习题与解析（原创）}
+\paragraph{习题一：蕴涵传递}
+证明 $\varphi\to\psi,\psi\to\chi\vdash\varphi\to\chi$。解：左侧暂加 $\varphi$，由恒等公理及两次蕴涵消去可依次推出 $\psi,\chi$；然后蕴涵右引入去掉暂加的 $\varphi$。
+\paragraph{习题二：全称引入限制不可删}
+若允许从 $\Gamma\vdash\Delta,\varphi$ 在 $x$ 自由出现于 $\Gamma$ 时任意推出 $\Gamma\vdash\Delta,\forall x\varphi$，则从 $P(x)\vdash P(x)$ 将推出 $P(x)\vdash\forall xP(x)$。取有两个元素的结构，谓词 $P$ 仅在其中一个元素处成立，并赋值 $x$ 为该元素，即得反例。所以变量限制是可靠性的必要保障。
+\paragraph{习题三：等号对称}
+给定 $t=u$，证明 $u=t$。由反身性得到 $t=t$。选择不出现于 $t,u$ 的新变量 $x$，令 $\varphi(x)$ 为 $x=t$，用等号替换规则把 $\varphi[t/x]$ 改为 $\varphi[u/x]$，即得 $u=t$。
 \end{document}

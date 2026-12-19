@@ -5,6 +5,7 @@ on:
     paths:
       - 'mathematics/lecture-notes/projects/ens-mathematics/main.tex'
       - 'mathematics/lecture-notes/projects/ens-mathematics/logic.tex'
+      - 'mathematics/lecture-notes/projects/ens-mathematics/valued.tex'
       - 'mathematics/lecture-notes/templates/elegantbook/**'
       - 'vendor/shared-book-assets/**'
       - '.github/workflows/ens-mathematics.yml'
@@ -24,15 +25,17 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y latexmk texlive-bibtex-extra biber texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-pictures fonts-noto-cjk fonts-liberation fonts-arphic-gkai00mp poppler-utils
-      - name: Compile both volumes
+      - name: Compile three volumes
         working-directory: mathematics/lecture-notes/projects/ens-mathematics
         run: |
           export TEXINPUTS="../../templates/elegantbook//:../../../..//vendor/shared-book-assets//:"
           kpsewhich elegantbook.cls
           latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
           latexmk -xelatex -interaction=nonstopmode -halt-on-error logic.tex
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error valued.tex
           pdfinfo main.pdf
           pdfinfo logic.pdf
+          pdfinfo valued.pdf
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -49,16 +52,18 @@ jobs:
           mkdir -p /tmp/ens-build-pdfs
           cp mathematics/lecture-notes/projects/ens-mathematics/main.pdf /tmp/ens-build-pdfs/main.pdf
           cp mathematics/lecture-notes/projects/ens-mathematics/logic.pdf /tmp/ens-build-pdfs/logic.pdf
+          cp mathematics/lecture-notes/projects/ens-mathematics/valued.pdf /tmp/ens-build-pdfs/valued.pdf
           for attempt in 1 2 3; do
             git fetch origin main
-            if ! git diff --quiet "$GITHUB_SHA" origin/main -- mathematics/lecture-notes/projects/ens-mathematics/main.tex mathematics/lecture-notes/projects/ens-mathematics/logic.tex mathematics/lecture-notes/templates/elegantbook vendor/shared-book-assets; then
+            if ! git diff --quiet "$GITHUB_SHA" origin/main -- mathematics/lecture-notes/projects/ens-mathematics/main.tex mathematics/lecture-notes/projects/ens-mathematics/logic.tex mathematics/lecture-notes/projects/ens-mathematics/valued.tex mathematics/lecture-notes/templates/elegantbook vendor/shared-book-assets; then
               echo "ENS sources advanced during this build; refusing to publish stale PDFs."
               exit 1
             fi
             git reset --hard origin/main
             cp /tmp/ens-build-pdfs/main.pdf mathematics/lecture-notes/projects/ens-mathematics/main.pdf
             cp /tmp/ens-build-pdfs/logic.pdf mathematics/lecture-notes/projects/ens-mathematics/logic.pdf
-            git add -f mathematics/lecture-notes/projects/ens-mathematics/main.pdf mathematics/lecture-notes/projects/ens-mathematics/logic.pdf
+            cp /tmp/ens-build-pdfs/valued.pdf mathematics/lecture-notes/projects/ens-mathematics/valued.pdf
+            git add -f mathematics/lecture-notes/projects/ens-mathematics/main.pdf mathematics/lecture-notes/projects/ens-mathematics/logic.pdf mathematics/lecture-notes/projects/ens-mathematics/valued.pdf
             if git diff --cached --quiet; then exit 0; fi
             git commit -m "Publish ENS lecture note PDFs"
             if git push origin HEAD:main; then exit 0; fi

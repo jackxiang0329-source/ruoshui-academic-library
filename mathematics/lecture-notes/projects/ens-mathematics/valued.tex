@@ -1,0 +1,179 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\title{赋值域的模型论}
+\subtitle{巴黎高师数学讲义精编系列 · 第三卷}
+\author{Silvain Rideau-Kikuchi 原著}
+\begin{document}
+\maketitle
+\frontmatter
+\chapter*{版本与许可}
+\noindent\textbf{原著：}Silvain Rideau-Kikuchi，\textit{Model theory of valued fields}，2024年9月17日，61页。
+
+\noindent\textbf{原稿：}\href{https://www.math.ens.psl.eu/~rideau/teaching/val/vf.pdf}{ENS 作者课程网站原文 PDF}。
+
+\noindent\textbf{许可：}原著与中文译编采用 \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0 国际许可协议}。本稿为中文译编及独立补充，非作者审定版。
+
+本卷先复习交换代数和有序群，再进入赋值环、赋值的延拓、拓扑及完备化。每节标注原文条目或原创补充。原文中的一般有序幺半群赋值在第一章予以介绍；后续证明主要采用域上的加法记号。对原稿的明显笔误和证明省略作必要订正。
+
+\tableofcontents
+\mainmatter
+\chapter{预备知识（原创导读）}
+\section{有序阿贝尔群}
+阿贝尔群 $\Gamma$ 配有全序，若平移保持序，即 $\alpha\le\beta$ 蕴涵 $\alpha+\gamma\le\beta+\gamma$，则称为全序阿贝尔群。由于可再加 $-\gamma$，这个条件实际为双向等价。若 $\alpha>0$，则所有正整数 $n$ 均满足 $n\alpha>0$，故全序群无非零挠元。
+最基本例子为 $\mathbb Z,\mathbb Q,\mathbb R$ 的加法群。另一个重要例子是 $\mathbb Z^2$ 的字典序：$(a,b)<(c,d)$，若 $a<c$，或 $a=c$ 且 $b<d$。这个例子不满足 Archimedes 性，因为所有 $(0,n)$ 均小于 $(1,0)$。
+在 $\Gamma$ 中添入最大元 $\infty$，并规定任意 $\gamma+\infty=\infty+\gamma=\infty$；得到有序交换幺半群 $\Gamma_\infty$。注意 $\infty$ 不是群元素，没有加法逆元。
+\section{局部环与分式域}
+本卷的环均交换、含幺，且非零环满足 $1\ne0$。整环 $R$ 的分式域记为 $\operatorname{Frac}(R)$，其中 $a/b=c/d$ 当且仅当 $ad=bc$（分母非零）。素理想 $\mathfrak p$ 是使 $R/\mathfrak p$ 为整环的真理想；极大理想则使商为域。
+局部环恰有一个极大理想 $\mathfrak m$，其非单位恰为 $\mathfrak m$。这是因为非单位生成真理想，而真理想必包含于极大理想中。后一个事实可用 Zorn 引理证明：包含给定真理想的真理想链的并仍是真理想，因为若并包含 $1$，则链上某项已含 $1$，矛盾。
+对素理想 $\mathfrak p$，记 $R_{\mathfrak p}$ 为对 $R\setminus\mathfrak p$ 作局部化所得的环。若 $R$ 是整环，则它位于分式域内，元素形如 $a/s$，其中 $a\in R,s\notin\mathfrak p$。分子不在 $\mathfrak p$ 的元素可逆，分子在 $\mathfrak p$ 的元素构成唯一极大理想 $\mathfrak pR_{\mathfrak p}$。分式交叉相乘表明该极大理想收缩至 $R$ 中恰为 $\mathfrak p$。
+
+\chapter{赋值域的基本结构}
+\section{赋值定义（原稿1.1.1--1.1.3译编）}
+原稿首先考虑一般环 $R$ 上的赋值。其值域为全序交换幺半群，要求 $v$ 满射，满足
+\[
+ v(0)\ne v(1)=0,\qquad
+ v(x+y)\ge\min(v(x),v(y)),\qquad
+ v(xy)=v(x)+v(y).
+\]
+还要求非零值（指不等于 $v(0)$ 的值）可以消去：当 $v(z)\ne v(0)$ 时，从 $v(x)+v(z)=v(y)+v(z)$ 可推出 $v(x)=v(y)$。这里全序与加法相容。对一般环，满足 $v(x)=v(0)$ 的元素可能不只零；它们构成赋值的支撑素理想。
+以下固定域 $K$。因为 $K^\times$ 中每个元素可逆，$v(x)+v(x^{-1})=0$，所以非零元素的值组成全序阿贝尔群 $\Gamma$，消去性自动成立。记 $v(0)=\infty$；这是最大元与吸收元。于是域上的赋值可直接定义为满射
+\[
+ v:K\longrightarrow\Gamma_\infty,\quad
+ v^{-1}(\infty)=\{0\},
+\]
+满足上面的三个公理。习惯上值越大意味着元素越接近零，与通常绝对值的大小方向相反。
+\begin{lemma}{赋值的基本运算法则}
+有 $v(-x)=v(x)$；若 $v(x)\ne v(y)$，则
+$v(x+y)=\min(v(x),v(y))$。
+\end{lemma}
+证明：$2v(-1)=v(1)=0$，有序群无挠，故 $v(-1)=0$。若 $v(x)<v(y)$，已知 $v(x+y)\ge v(x)$。若为严格大于，则
+\[
+v(x)=v((x+y)-y)\ge\min(v(x+y),v(y))>v(x),
+\]
+矛盾；交换 $x,y$ 得另一方向。归纳可知有限和中若最小值仅出现一次，则和的赋值等于该最小值。
+对于一般环，也可证明支撑是素理想：先注意 $v(0)+v(x)=v(0)$ 来自乘法公理，而 $v(-1)=0$ 来自 $v(-1)$ 可逆及 $2v(-1)=0$；对不等值的两元素，前述加法论证同样适用。如有 $v(x)>v(0)$，则 $x+0=x$ 的赋值应为 $v(0)$，矛盾，故 $v(0)$ 为最大元；等值于 $v(0)$ 的元素对加减及与环中元素相乘封闭。若 $v(xy)=v(0)$ 而 $v(y)\ne v(0)$，与 $v(0)+v(y)=v(0)$ 比较并消去 $v(y)$，得 $v(x)=v(0)$。
+\section{赋值环、极大理想与剩余域（原稿1.1.4译编）}
+设 $(K,v)$ 为赋值域。定义
+\[
+ \mathcal O_v=\{x:v(x)\ge0\},\qquad
+ \mathfrak m_v=\{x:v(x)>0\},\qquad
+ k_v=\mathcal O_v/\mathfrak m_v.
+\]
+由赋值公理，$\mathcal O_v$ 为子环，$\mathfrak m_v$ 为真理想。对非零 $x\in\mathcal O_v$，它在该环中可逆当且仅当 $v(x^{-1})=-v(x)\ge0$，亦即 $v(x)=0$。因此非单位恰为 $\mathfrak m_v$，由预备知识，此环为局部环，$k_v$ 为域，称为剩余域。商映射 $\operatorname{res}_v:\mathcal O_v\to k_v$ 称为剩余映射。
+\paragraph{例}
+在有理数域上固定素数 $p$。非零有理数唯一写作 $p^n a/b$，其中 $n\in\mathbb Z$，$a,b$ 是不被 $p$ 整除的非零整数。令 $v_p(p^n a/b)=n$。乘法指数相加；加法取出较低次幂，当指数不等时余下分子不被 $p$ 整除，因此满足赋值公理。
+此时 $\mathcal O_{v_p}=\mathbb Z_{(p)}$，$\mathfrak m_{v_p}=p\mathbb Z_{(p)}$，剩余域为 $\mathbb F_p$，对 $p\nmid b$，剩余映射为 $a/b\mapsto \bar a\bar b^{-1}$。
+
+\section{赋值环的六种刻画（原稿1.1.5译编及完整证明）}
+设 $R$ 为域 $K$ 的子环。对于子环 $R\subset S\subset K$ 及其素理想，若 $\mathfrak q\cap R=\mathfrak p$，则称 $(S,\mathfrak q)$ 支配 $(R,\mathfrak p)$。原稿命题可表述为：
+\begin{enumerate}
+\item $R$ 是 $K$ 上某个赋值的赋值环；
+\item 存在素理想 $\mathfrak p$，使 $(R,\mathfrak p)$ 在 $K$ 内关于支配关系极大；
+\item 对任意 $x\in K^\times$，$x\in R$ 或 $x^{-1}\in R$；
+\item $K=\operatorname{Frac}(R)$ 且 $R$ 的主理想按包含关系全序排列；
+\item $K$ 的所有 $R$-子模按包含关系全序排列；
+\item 商群 $K^\times/R^\times$ 具有由除法定义的自然全序，且添入 $\infty$ 后自然投影为赋值。
+\end{enumerate}
+\paragraph{证明}
+第一项推出第二项：取 $\mathfrak p=\mathfrak m_v$。若 $(S,\mathfrak q)$ 支配它且 $s\in S\setminus R$，则 $v(s)<0$，故 $s^{-1}\in\mathfrak p\subset\mathfrak q$，于是 $1=ss^{-1}\in\mathfrak q$，矛盾。故 $S=R$，再由收缩条件得 $\mathfrak q=\mathfrak p$。
+第二项推出第三项：由局部化 $(R_{\mathfrak p},\mathfrak pR_{\mathfrak p})$ 支配原对，极大性迫使 $R=R_{\mathfrak p}$，所以 $R$ 是局部环。若 $\mathfrak pR[x]$ 为真理想，取含它的极大理想 $\mathfrak n$，则 $\mathfrak n\cap R=\mathfrak p$，故极大性迫使 $x\in R$。对 $x^{-1}$ 同理。
+若两理想均为单位理想，则有次数最小的表示
+\[
+ 1=\sum_{i=0}^{m}a_i x^i,\qquad
+ 1=\sum_{j=0}^{n}b_j x^{-j},
+ \quad a_i,b_j\in\mathfrak p.
+\]
+其中 $m,n>0$。可交换 $x,x^{-1}$ 使 $m\le n$。由于 $1-a_0$ 可逆，第一式化为 $1=\sum_{i=1}^{m}c_i x^i$，其中 $c_i\in\mathfrak p$。在第二式末项中替换 $b_n x^{-n}$：
+\[
+ 1=\sum_{j=0}^{n-1}b_jx^{-j}
+   +\sum_{i=1}^{m}b_nc_i x^{-(n-i)}.
+\]
+所有系数仍属于 $\mathfrak p$，且负幂的最大指数绝对值小于 $n$，矛盾。
+第三项推出第四项：非零 $x$ 或其逆属于 $R$，所以 $K$ 是其分式域；对非零 $a,b\in R$，比较 $a/b$ 与 $b/a$ 是否属于 $R$，知 $(a),(b)$ 必可比，零理想显然也可比。
+第四项推出第五项：对任意非零 $x,y\in K$，清除分母后比较它们生成的主 $R$-子模。若 $A,B$ 是两个子模且存在 $x\in A\setminus B$，则对每个 $y\in B$，不能有 $Rx\subseteq Ry$，故 $Ry\subseteq Rx\subseteq A$，从而 $B\subseteq A$。
+第五项推出第六项：在 $K^\times/R^\times$ 上定义 $[x]\le[y]$ 当且仅当 $y\in Rx$。它与代表元无关，因为乘以单位不改变主子模；双向包含等价于 $x/y$ 为单位，故反对称性成立。可比性来自第五项，传递性由包含关系给出；乘以非零元素保持序，故该序为群序。改用加法记号，投影 $v$ 满足 $v(xy)=v(x)+v(y)$。若 $v(x)\le v(y)$，则 $y\in Rx$，所以 $x+y\in Rx$，即 $v(x+y)\ge v(x)$。零元素按约定映成 $\infty$。第六项推出第一项则由 $v(x)\ge0$ 当且仅当 $x\in R$ 直接得到。
+\paragraph{译编订正}
+原文证明最后一段的和属于两个主子模的交一般不成立；所需事实是它属于二者中较大的主子模。上述证明已改正此处，并补出商群及序的良定义性。
+
+\section{赋值的比较、等价与嵌入（原稿1.1.6--1.1.8译编）}
+设域嵌入 $f:K\to L$，域 $K,L$ 分别带赋值 $v,w$。下列条件等价：
+\begin{enumerate}
+\item $\mathcal O_v\subset f^{-1}(\mathcal O_w)$；
+\item $\mathcal O_v^\times\subset f^{-1}(\mathcal O_w^\times)$；
+\item 存在唯一保序群同态 $g:\Gamma_v\to\Gamma_w$，使 $g(v(x))=w(f(x))$ 对非零 $x$ 成立。
+\end{enumerate}
+第一项推出第二项，因为单位及其逆均在赋值环中。第二项推出第一项：若 $x\in\mathfrak m_v$，则 $v(1+x)=0$，故 $f(1+x)$ 属于 $\mathcal O_w$，再减去 $1$ 得 $f(x)\in\mathcal O_w$；单位的情况直接由假设成立。
+由第二项定义 $g$：若 $v(x)=v(y)$，则 $x/y$ 是单位，其像也是单位，故 $w(f(x))=w(f(y))$。满射性保证定义覆盖 $\Gamma_v$，乘法公理保证加法相容性。利用已证第一项，若 $v(x)\ge v(y)$，则 $x/y\in\mathcal O_v$，因此 $w(f(x))\ge w(f(y))$。第三项推出第一项由保序性显然。
+当且仅当 $g$ 单射时，第一项的包含变为等号：单射保序群同态反映严格序；反之，若环的逆像相等，则单位群逆像也相等，故 $\ker g=0$。这些条件也等价于 $(\mathcal O_w,\mathfrak m_w)$ 支配 $(f(\mathcal O_v),f(\mathfrak m_v))$。满足此条件的 $f$ 称为赋值域嵌入。
+特别地，同一域的两个赋值具有相同赋值环，当且仅当其值群之间存在唯一保序同构使两个赋值相容。这时称二者等价。
+\section{赋值延拓与整闭性（原稿1.1.9--1.1.11译编）}
+\begin{theorem}{支配赋值环的存在}
+若 $R\subset K$ 是域的子环，$\mathfrak p$ 是 $R$ 的素理想，则存在 $K$ 的赋值环 $\mathcal O$，其极大理想 $\mathfrak m$ 满足 $\mathfrak m\cap R=\mathfrak p$。
+\end{theorem}
+证明：考虑 $K$ 内支配 $(R,\mathfrak p)$ 的所有对 $(S,\mathfrak q)$，按支配关系排序。对任意链，取全部子环与相应素理想的并 $S,\mathfrak q$。链条件保证 $S$ 是环、$\mathfrak q$ 是真理想；若 $ab\in\mathfrak q$，选共同阶段包含 $a,b$ 并包含该乘积在相应素理想中的见证，则某阶段素性保证 $a$ 或 $b$ 属于并。对每个阶段，素理想并的收缩恰为该阶段素理想：若元素落于更大阶段的素理想，支配关系保证它已在原阶段的素理想内。故该并是上界。由 Zorn 引理得极大对，再用六种刻画中的第二项即得结论。
+推论：任意赋值域 $(K,v)$ 的任意域扩张 $L/K$ 都存在延拓赋值 $w$。只需在 $L$ 中寻找支配 $(\mathcal O_v,\mathfrak m_v)$ 的赋值环，再由嵌入判据得到等价意义下的延拓。
+\paragraph{赋值环整闭}
+若 $a\in K$ 满足系数在 $\mathcal O_v$ 中的首一多项式
+$P(T)=T^d+\sum_{i<d}c_iT^i$，则 $a\in\mathcal O_v$。否则 $v(a)<0$，从而
+$v(a^d)=dv(a)<v(c_i)+iv(a)$ 对每个 $i<d$ 成立。有限和中唯一最小值法则给出 $v(P(a))=dv(a)\ne\infty$，与 $P(a)=0$ 矛盾。故赋值环在其分式域中整闭。
+
+\section{弱逼近定理（原稿1.1.12译编与扩证）}
+设同一域 $K$ 上有限多个赋值的赋值环 $\mathcal O_1,\ldots,\mathcal O_n$ 两两不可比，$\mathfrak m_i$ 为相应极大理想。给定任意 $a_i\in\mathcal O_i$，存在 $a\in K$ 使 $v_i(a-a_i)>0$ 对每个 $i$ 成立。
+证明：置 $R=\bigcap_i\mathcal O_i$，$\mathfrak p_i=R\cap\mathfrak m_i$。先证明 $R_{\mathfrak p_i}=\mathcal O_i$。正向包含显然；固定 $x\in\mathcal O_i$，令 $J=\{j:x\in\mathcal O_j\}$。对每个 $j\in J$，若有首一整系数多项式 $f_j$ 使 $f_j(x)\in\mathfrak m_j$，则选取一个；否则令 $f_j=1$。定义首一多项式 $F(T)=1+T\prod_{j\in J}f_j(T)$。
+对于 $j\in J$，若选择了非常值的 $f_j$，则 $v_j(F(x))=0$；若无此类首一多项式，则 $F$ 本身首一，故 $F(x)\notin\mathfrak m_j$，而 $F(x)\in\mathcal O_j$，仍有 $v_j(F(x))=0$。对于 $j\notin J$，因 $v_j(x)<0$ 而所有整系数的赋值非负（由 $v_j(1)=0$ 和加减法公理），唯一最小项是 $F$ 的首项，故 $v_j(F(x))=\deg(F)v_j(x)<0$。综上 $c=1/F(x)$ 和 $cx$ 均在 $R$ 中，且 $c\notin\mathfrak p_i$，所以 $x=cx/c\in R_{\mathfrak p_i}$。
+其次，若 $\mathfrak p_i\subseteq\mathfrak p_j$，则 $R_{\mathfrak p_j}\subseteq R_{\mathfrak p_i}$，与不可比性矛盾。因此这些素理想两两不可比。$R$ 的非单位恰为 $\bigcup_i\mathfrak p_i$，因为一个元素在所有 $\mathcal O_i$ 中可逆当且仅当其逆属于 $R$。
+有限素理想避让引理表明任意包含于该并的理想必包含于某个 $\mathfrak p_i$：若不然，取覆盖该理想的最小素理想子族。对每个成员可取理想中的元素 $b_i$，属于该成员但不属于其他成员。若成员数大于一，则 $b_1+\prod_{i>1} b_i$ 仍在理想中，却不属于任何成员，矛盾。故每个极大理想必包含于某个 $\mathfrak p_i$；再用不可比性知各 $\mathfrak p_i$ 本身极大。
+不同极大理想两两互素，故中国剩余定理给出满射
+\[
+ R\longrightarrow\prod_i R/\mathfrak p_i
+       \cong\prod_i \mathcal O_i/\mathfrak m_i .
+\]
+右侧同构来自局部化后取剩余域，因 $R/\mathfrak p_i$ 已经是域。选择映到 $(\operatorname{res}_i(a_i))_i$ 的元素 $a\in R$ 即可。
+
+\section{习题与详解（原创）}
+\paragraph{练习一：计算有理数的赋值}
+求 $v_3(45/14)$、$v_3(7/12)$ 及两数之和的赋值。解：$45=3^2\cdot5$，$12=3\cdot4$，故前两者为 $2,-1$。由于两值不等，和的赋值为 $-1$。直接验算：$45/14+7/12=319/84$，分子不被 $3$ 整除而分母恰含一个 $3$，一致。
+\paragraph{练习二：赋值环一般不是域}
+证明非平凡赋值的赋值环不是域。解：取非零元素 $x$ 使 $v(x)>0$（若一开始取到负值，则取逆元）。$x$ 属于赋值环而 $x^{-1}$ 不属于。反之平凡赋值的赋值环就是整个域。
+\paragraph{练习三：同时满足两个局部条件}
+在 $\mathbb Q$ 上，求整数 $a$ 使 $v_2(a-1)>0$ 且 $v_5(a-3)>0$。解：这等价于 $a\equiv1\pmod2$、$a\equiv3\pmod5$；由中国剩余定理 $a\equiv3\pmod{10}$，例如 $a=13$。实际 $13-1=12$、$13-3=10$，对应赋值分别为 $2,1$。
+
+\chapter{赋值拓扑与完备性}
+\section{球及其嵌套性质（原稿1.2.1--1.2.4译编）}
+对 $a\in K,\gamma\in\Gamma$，定义
+\[
+ B(a,\gamma)=\{x:v(x-a)\ge\gamma\},\qquad
+ B^\circ(a,\gamma)=\{x:v(x-a)>\gamma\}.
+\]
+由于赋值不等式，两类以零为中心的球均是加法子群，任意球都是相应子群的陪集。若两个球相交，取公共元素 $c$ 作为共同中心。两类球的子群按包含关系全序排列，故相交的球必有一个包含于另一个。特别地，同半径开球不是相等就是不交。
+所有开球构成拓扑基：它们覆盖 $K$，任意相交的两个开球的交为其中较小者。任意两不同点 $a,b$ 可由半径参数 $v(a-b)$ 的不交开球分离，所以拓扑 Hausdorff。每个开球的补集是同半径开球之并，故开球也是闭集。这说明任意两点可由开闭集分离，所以赋值拓扑全不连通。这里使用的是开闭集分离推出全不连通这一方向，不反用一般 Hausdorff 空间中不一定成立的逆命题。
+\section{域运算的连续性}
+加法和取负连续，因为任意 $v(h),v(k)>\gamma$ 都有 $v(h+k)>\gamma$、$v(-h)>\gamma$。乘法的误差满足
+\[
+(a+h)(b+k)-ab=ak+bh+hk.
+\]
+若 $v(h),v(k)>\delta$，取 $\delta\in\Gamma$ 足够大，使非零 $a,b$ 对应的 $\delta+v(a),\delta+v(b)$ 及 $2\delta$ 均不小于 $\gamma$，即可保证乘积的误差赋值大于 $\gamma$；当 $a$ 或 $b$ 为零，相应项自动为零。
+取逆映射在非零点 $a$ 连续：若 $v(h)>v(a)$，则 $v(a+h)=v(a)$，因此
+\[
+ v((a+h)^{-1}-a^{-1})=v(h)-2v(a).
+\]
+令 $v(h)>\max(v(a),\gamma+2v(a))$，即得误差赋值大于 $\gamma$。因此赋值拓扑是域拓扑。
+
+\section{柯西滤子与球完备性（原稿1.2.5、1.2.11--1.2.13译编）}
+集合 $K$ 上的真滤子是包含全集、不包含空集、向上封闭且对有限交封闭的集合族。若滤子 $\mathcal F$ 对每个 $\gamma\in\Gamma$ 都含有某个半径参数为 $\gamma$ 的开球，则称它为柯西滤子。若 $\mathcal F$ 包含 $a$ 的所有开球邻域，则称它收敛到 $a$。Hausdorff 性保证极限唯一。每个柯西滤子均收敛时称为完备赋值域。
+若滤子由一族球生成，则称为伪柯西滤子。该族球因有限交非空而按包含关系成链。原稿定义的球完备性要求每个这样的滤子有聚点；由于球为闭集，这等价于每族嵌套非空球都有公共点。这里球包括通常的闭球和开球，半径参数在值群中的闭球亦是开集。球完备蕴涵完备：从柯西滤子中取各尺度的球，组成嵌套族；公共点的每个开球邻域都属于原滤子，故为其极限。
+对映射 $f:X\to Y$，滤子 $\mathcal F$ 的像滤子由 $f(U)$（$U\in\mathcal F$）生成，具体为包含其中某个 $f(U)$ 的所有子集。有限交非空来自 $f(U\cap V)\subset f(U)\cap f(V)$ 及滤子非空性。
+
+\section{秩一完备化：柯西序列构造（原创补充）}
+当 $\Gamma$ 是 $\mathbb R$ 的有序子群时，可令 $|x|=e^{-v(x)}$，$|0|=0$。这是乘法型非 Archimedes 绝对值，$d(x,y)=|x-y|$ 为超度量，其拓扑与赋值拓扑一致。
+考虑 $K$ 中所有柯西序列，以 $(a_n)\sim(b_n)$ 表示 $|a_n-b_n|\to0$。逐项加法与乘法定义在等价类上。乘法良定义是因为柯西序列的绝对值有界，且
+\[
+ |a_nb_n-a'_nb'_n|
+ \le\max(|a_n||b_n-b'_n|,|b'_n||a_n-a'_n|).
+\]
+任何不等价于零的柯西序列的绝对值最终恒为某个正数：取足够靠后的一个绝对值大于某固定正下界的项，利用柯西性和不等绝对值的强三角等式，后续各项绝对值等于它。于是其倒数序列（任意修改有限多个前项）仍为柯西序列，并给出逆元，故商成为域。
+定义绝对值为序列绝对值的极限，常值序列嵌入 $K$，且原域稠密，因为任意柯西序列的某个后项可以任意精确逼近其等价类。完备性的证明采用对角选取：给商域中的柯西序列 $(x_n)$，由稠密性选择 $a_n\in K$ 使 $|a_n-x_n|<2^{-n}$；由强三角不等式 $(a_n)$ 柯西，其等价类为 $(x_n)$ 的极限。这样得到完备域 $\widehat K$。
+若 $\hat x$ 非零，代表序列绝对值最终恒定，故 $\widehat K$ 的值群没有扩大。对于 $\hat x$ 属于完备域的赋值环，选 $a\in K$ 使 $|\hat x-a|<1$，则 $|a|\le1$ 且两者剩余类相同；若 $a$ 的剩余类在完备域中为零，则 $|a|<1$，原本即为零。因此剩余域也保持不变。
+原稿1.2.6--1.2.10 使用首项结构的逆极限处理一般值群；本节仅给出了秩一实值情形的完整初等构造，不冒充一般逆极限译文。
+\section{例题与解析}
+在 $\mathbb Q$ 的 $p$-进度量下说明几何级数 $\sum_{n=0}^\infty p^n$ 的部分和柯西，并求其在完备化中的极限。若 $m>n$，差为 $\sum_{k=n+1}^m p^k$，唯一最低赋值为 $n+1$，所以差的绝对值为 $p^{-(n+1)}$，趋于零。又部分和为 $(1-p^{n+1})/(1-p)$，且 $p^{n+1}\to0$，故极限是 $1/(1-p)$。这与实数域上相同级数发散形成鲜明对比。
+\end{document}
