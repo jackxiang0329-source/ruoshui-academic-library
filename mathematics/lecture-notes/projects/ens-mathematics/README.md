@@ -6,7 +6,7 @@
 
 计划：集合与映射、群、商群、群作用、Sylow 定理、环与理想、模、域扩张、伽罗瓦理论、表示论。后续扩展至分析、几何、数论、概率等方向。
 
-验收状态（2026-12-19）：上一版双卷已实编发布。本轮新增第三卷与三卷构建流程，待 Actions 验收；构建通过不等于原稿全译或数学终审。
+验收状态（2026-12-19）：三卷均已通过 ElegantBook 4.7 / XeLaTeX 实编并发布到 main。首次三卷构建因逻辑卷字母页码超过26而失败；修正 frontmatter/mainmatter 后重新构建成功。构建通过不等于原稿全译或数学终审。
 
 ## 当前进度
 
@@ -17,8 +17,8 @@
 - Silvain Rideau-Kikuchi, *Logique*, 2024-12-11，https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf 。首页明确标注 CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0/）。译文须保留作者署名、来源、许可链接、修改说明，并采用相同许可。已提交第一、二章部分译编片段，并推进第三章（3.1--3.47，部分为扩充或概述，个别备注未完整译编）及第四章4.1—4.14，另有原创补充；尚非连续全文译本。
 - 代数课程参考：https://www.math.ens.psl.eu/formations/algebre-1/ 。课程公开不等于讲义允许翻译再发布。
 
-- 第三卷原稿：Silvain Rideau-Kikuchi, *Model theory of valued fields*, 2024-09-17，61 页，https://www.math.ens.psl.eu/~rideau/teaching/val/vf.pdf 。首页明确 CC BY-SA 4.0；拟译名《赋值域的模型论》，本轮已启动译编并提交 valued.tex，原著许可保留，PDF 待三卷工作流验证。作者网站其他讲义未核实明确许可，不列入已授权译本。
+- 第三卷原稿：Silvain Rideau-Kikuchi, *Model theory of valued fields*, 2024-09-17，61 页，https://www.math.ens.psl.eu/~rideau/teaching/val/vf.pdf 。首页明确 CC BY-SA 4.0；拟译名《赋值域的模型论》，本轮已启动译编并提交 valued.tex，原著许可保留，PDF 已通过三卷工作流验证并发布。作者网站其他讲义未核实明确许可，不列入已授权译本。
 
 ## 构建与译编验收
 
-三卷 XeLaTeX 工作流位于 `.github/workflows/ens-mathematics.yml`。上一版构建 [50492929162](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50492929162) 成功，`pdfinfo` 确认抽象代数卷29页、数理逻辑卷26页（合计55页），源码提交 `47749bb`，PDF 发布提交 `13c9f20`。构建日志未检出 Overfull \\hbox、Missing character 或 Undefined control sequence。PDF：[抽象代数卷](main.pdf)、[数理逻辑卷](logic.pdf)。工作流拒绝过期源码构建，并在并发推送时重试发布。原创补充不计作原稿译文；公式及证明仍需逐章独立复核。
+三卷 XeLaTeX 工作流位于 `.github/workflows/ens-mathematics.yml`。本轮构建 [50494300951](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50494300951) 成功，`pdfinfo` 确认抽象代数卷29页、数理逻辑卷30页、赋值域卷10页（合计69页）。源码提交 `2f1f6aa`，页码修复 `d6b572c`，PDF 发布提交 `fed0a85`。构建日志未检出 Overfull \\hbox、Missing character 或 Undefined control sequence。PDF：[抽象代数卷](main.pdf)、[数理逻辑卷](logic.pdf)、[赋值域卷](valued.pdf)。本轮新增相继式规则的96项真值穷举检查，赋值与同余例题计算复核。工作流拒绝过期源码构建，并在并发推送时重试发布。原创补充不计作原稿译文；公式及证明仍需逐章独立复核。
