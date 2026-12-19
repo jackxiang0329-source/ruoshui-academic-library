@@ -68,11 +68,25 @@
 \newcommand{\Question}[4]{\par\addvspace{12pt}\Needspace{4\baselineskip}\noindent
   \hypertarget{q:#1}{}\hyperlink{a:#1}{\textbf{\color{ink}#1}}\enspace{\textbf{#2}}\hfill
   \ExerciseMeta{#3}\par\nopagebreak[4]\noindent#4\par}
-\newcommand{\Answer}[6]{\par\addvspace{14pt}\Needspace{7\baselineskip}\noindent
+\newcommand{\AnswerBlock}[6]{\noindent
   \hypertarget{a:#1}{}\hyperlink{q:#1}{\textbf{\color{ink}#1}}\enspace{\textbf{#2}}\hfill\ExerciseMeta{#3}\par\nopagebreak[4]%
   \noindent\ExerciseMeta{#4}\par\nopagebreak[4]%
   \noindent\textbf{\color{ink}答案：}\ignorespaces#5\par\nopagebreak[3]%
-  \noindent\textbf{\color{ink}解析：}\ignorespaces#6\par}
+  {\clubpenalty=10000\relax
+   \noindent\textbf{\color{ink}解析：}\ignorespaces#6\par}}
+\newcommand{\Answer}[6]{\par\addvspace{14pt}\Needspace{7\baselineskip}%
+  \AnswerBlock{#1}{#2}{#3}{#4}{#5}{#6}}
+% Measure the last answer once. Keep a modest one intact rather than
+% allowing an unlabelled tail on a new final page. A long answer can split.
+\newbox\closinganswerbox
+\newcommand{\ClosingAnswer}[6]{\par\addvspace{14pt}%
+  \setbox\closinganswerbox=\vbox{\hsize=\linewidth
+    \AnswerBlock{#1}{#2}{#3}{#4}{#5}{#6}}%
+  \ifdim\dimexpr\ht\closinganswerbox+\dp\closinganswerbox\relax<.48\textheight
+    \box\closinganswerbox
+  \else
+    \Needspace{7\baselineskip}\unvbox\closinganswerbox
+  \fi}
 \newcommand{\Mini}[4]{%
 \begin{scope}[shift={([xshift=#1mm,yshift=-#2mm]current page.north west)},x=9mm,y=7mm]
 \draw[muted!48!paper,line width=.35pt] (-1.35,0)--(1.35,0) (0,-.79)--(0,.79);

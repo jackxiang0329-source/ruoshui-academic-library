@@ -172,6 +172,11 @@ def layout_text(text, solution=False):
     text=DISPLAY_PUNCT.sub(lambda m: m[1]+m[2].rstrip()+r'\text{'+m[4]+'}'+m[3],text)
     # A display has one closing sentence mark, not one per cases row plus another outside.
     text=text.replace(r'.\end{cases}\text{。}',r'\end{cases}\text{。}')
+    # Chinese text in mathematical subscripts needs the CJK text font.
+    text=re.sub(r'\\mathrm\{([\u3400-\u9fff]+)\}',lambda m:r'\text{'+m[1]+'}',text)
+    # Give an explicit list of four coordinates full text width.
+    text=re.sub(r'(顶点位置依次为)\s*\$(\(a,0\),\(0,c\),\(-b,0\),\(0,-d\))\$，',
+                lambda m:m[1]+r'\['+m[2]+r'\text{，}\]',text)
     # Bind a concluding lead to its short inline formula (including page turns).
     text=re.sub(r'(恰为|即为|等于|可写为|分别为|得到|可得|所以)\s+(\$(?:\\.|[^$]){1,45}\$)(?=[。；，！？])',r'\1~\2',text)
     if not solution:
@@ -214,6 +219,8 @@ def make(items, output, answers=False):
     lines=[r'\part{'+('解答篇' if answers else '试题篇')+'}',r'\setcounter{chapter}{7}']
     if answers:
         lines+=[r'\renewcommand{\theHchapter}{answer.\arabic{chapter}}']
+    final_id=(max(items,key=lambda r:(r[1],list(TYPES).index(r[2]),r[0]))[0]
+              if answers and len(items)==500 else None)
     for c,name in CHAPTER.items():
         chapter=[r for r in items if r[1]==c]
         if not chapter:
@@ -238,7 +245,9 @@ def make(items, output, answers=False):
                         q=re.sub(r'\s*\\blank\s*[。．.]?\s*$',lambda _:r' \blank',q)
                         q=re.sub(r'(\\blank\s*\$)\s*[。．.]\s*$',r'\1',q)
                     data += [layout_text(close_choices(q) if typ=='XZ' else q)]
-                lines += [(r'\Answer' if answers else r'\Question')+''.join('{'+v+'}' for v in data)]
+                command = (r'\ClosingAnswer' if ident==final_id else
+                           r'\Answer' if answers else r'\Question')
+                lines += [command+''.join('{'+v+'}' for v in data)]
     output.write_text('\n'.join(lines)+'\n')
 
 def build(items):
