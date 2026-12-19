@@ -224,7 +224,8 @@ def make(items, output, answers=False, pagebreaks=(), closing=()):
     assert layout_text(r'于是 \[a=b\]。')==r'于是 \[a=b\text{。}\]'
     assert close_choices(r'结果为（\quad）。\opts{甲}{乙}{丙}{丁}。')==r'结果为：\opts{甲}{乙}{丙}{丁}'
     part='解答篇' if answers else '试题篇'
-    lines=[r'\part{'+part+'}',r'\SetVolumePart{'+part+'}',r'\setcounter{chapter}{7}']
+    lines=[r'\AnswerPart' if answers else r'\QuestionPart',r'\SetVolumePart{'+part+'}',
+           r'\setcounter{chapter}{7}']
     if answers:
         lines+=[r'\renewcommand{\theHchapter}{answer.\arabic{chapter}}']
     final_id=(max(items,key=lambda r:(r[1],list(TYPES).index(r[2]),r[0]))[0]
