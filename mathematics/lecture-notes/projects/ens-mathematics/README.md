@@ -52,3 +52,6 @@
 本轮源码提交 `d1e1046`；构建 [50502296859](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50502296859) 成功，三卷42、51、28页，合计121页；PDF 发布提交 `f392727` 已推送 main。最终日志无溢出警告、缺字或未定义命令。Hensel 范数与素数分解例题作了手工验算；新增内容尚未独立数学终审及逐页视觉检查。赋值延拓一般性构造为引用的 Zorn 定理，不冒称本轮已给出完整证明；原稿继续分阶段译编。
 
 本轮源码提交 `35fef50`。构建 [50502923081](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50502923081) 成功，三卷43、52、29页，合计124页；PDF 发布提交 `c879d12` 已推送 main。最终日志未检出 Overfull hbox/vbox、缺字或未定义控制序列。模13和模7的分解、${$Q_5 中简单根例题已手工复核。新增内容未独立终审或逐页视觉检查；一般 Hensel 环等价理论与 Dedekind 分解的完整证明仍待继续，授权原稿仍分阶段译编。
+
+
+本轮源码提交 `74f4446`，逻辑卷新增超积构造、Łoś 定理的公式归纳证明、基于超滤子引理的紧致性证明及非标准自然数例题。GitHub Actions 构建 [50503637870](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50503637870) 的三卷 XeLaTeX 编译、工件上传与 PDF 发布步骤均成功；PDF 发布提交 `048397d` 已推送 main。当前以仓库发布的三份 PDF 为准。新增逻辑证明已逐项检查归纳步骤和超滤子依赖；未进行独立数学终审及逐页视觉检查。原稿译编继续分阶段进行，本轮扩充属于配套导读内容。
