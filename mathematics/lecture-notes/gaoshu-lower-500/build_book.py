@@ -181,6 +181,8 @@ def layout_text(text, solution=False):
     text=text.replace('记上划线为面积平均。',r'\mbox{记上划线为面积平均。}')
     # Bind a concluding lead to its short inline formula (including page turns).
     text=re.sub(r'(恰为|即为|等于|可写为|分别为|得到|可得|所以)\s+(\$(?:\\.|[^$]){1,45}\$)(?=[。；，！？])',r'\1~\2',text)
+    # Keep a chained extremum value with its Chinese lead across a page boundary.
+    text=re.sub(r'(最[大小]值为)\s+(\$[^$\n]{1,24}=[^$\n]{1,24}\$)(?=。)',r'\1~\2',text)
     if not solution:
         return text
     # Only break between complete prose sentences. Math and brace groups are atomic.
@@ -235,7 +237,10 @@ def make(items, output, answers=False, pagebreaks=(), closing=()):
             group=sorted((r for r in chapter if r[2]==typ),key=lambda r:r[0])
             if not group:
                 continue
-            lines += [r'\Needspace{9\baselineskip}',r'\section*{'+label+'题}']
+            bookmark='group.'+('answer' if answers else 'question')+f'.{c}.{typ}'
+            # The screen outline exposes the five item types without expanding the print TOC.
+            lines += [r'\Needspace{12\baselineskip}',r'\pdfbookmark[1]{'+label+'题}{'+bookmark+'}',
+                      r'\section*{'+label+'题}']
             for ident,_,_,d,topic,q,key,a in group:
                 if not answers and ident in pagebreaks:
                     lines += [r'\clearpage']
@@ -424,6 +429,18 @@ def finish_build(items,job,accepted,accepted_answers):
     out=ROOT/'build'
     doc=fitz.open(job/'main.pdf')
     names = doc.resolve_names()
+    groups={(c,t) for _,c,t,*_ in items}
+    bookmarks={f'group.{part}.{c}.{typ}.1':TYPES[typ]+'题'
+               for part in ('question','answer') for c,typ in groups}
+    outline={row[3].get('nameddest'):row[1] for row in doc.get_toc(simple=False)
+             if row[0]==3}
+    assert outline==bookmarks, (outline,bookmarks)
+    for part,side in [('question','q'),('answer','a')]:
+        for c,t in groups:
+            first=min(r[0] for r in items if r[1:3]==(c,t))
+            target=names[f'group.{part}.{c}.{t}.1']
+            delta=names[f'{side}:{first}']['page']-target['page']
+            assert 0<=delta<=1, (first,delta)
     actual = Counter()
     for page in doc:
         for l in page.get_links():
@@ -444,7 +461,7 @@ def finish_build(items,job,accepted,accepted_answers):
     raw = (job/'main.pdf').read_bytes()
     (out/'gaoshu-lower-current.pdf').write_bytes(raw)
     report={'examples':len(items),'pages':len(doc),'reciprocal_links':links,
-            'latex_passes':2,'chapter_tail_breaks':accepted,'chapter_tail_answers':accepted_answers,'sha256':hashlib.sha256(raw).hexdigest()}
+            'latex_passes':2,'type_bookmarks':len(bookmarks),'chapter_tail_breaks':accepted,'chapter_tail_answers':accepted_answers,'sha256':hashlib.sha256(raw).hexdigest()}
     (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(report,ensure_ascii=False))
 
