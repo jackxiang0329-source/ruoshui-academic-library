@@ -4,8 +4,15 @@
 
 ## 逻辑卷 · 已实编的阶段稿
 
+## 最新译编进度（2026-12-20）
+
+本轮已推进 Rideau-Kikuchi《Logique》原稿第六章所选内容（原稿第 50–55 页，覆盖原稿 §6.1–6.9）：NBG 的类与集合、谓词式类存在、基本集合公理、分离与 Russell 悖论、Kuratowski 有序对、笛卡尔积、函数与索引族；新增前置说明、类存在定理证明细节及原创习题 31–32 解析。订正了幂类定义与替换公理中的两个原稿指标笔误，并说明原稿暂不含选择公理和基础公理的范围。
+
+源码提交 `b0a00d4`；GitHub Actions [50529165220](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50529165220) 四文档 ElegantBook/XeLaTeX 构建及 PDF 发布成功。逻辑卷 PDF 为 44 页 A4；该卷译稿构建日志无 Overfull/Underfull、缺字或未定义控制序列。PDF 发布提交 `5250f96` 已推送 main。原著许可为 CC BY-SA 4.0，署名与改动说明保留。译编只覆盖原稿选段，证明尚待独立数学终审，不代表整卷全文完成。
+
+
 - [中文审校 PDF](logic-translation.pdf) · [ElegantBook 源码](logic-translation.tex)
-- 原著：Silvain Rideau-Kikuchi, [*Logique*](https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf)，2024-12-11，55 页。源码现覆盖原稿第 1–45 页的第 1.1、1.2、2.1、2.2、3.1–3.47、4.1–4.2、5.1–5.2 节，包含备注 2.12。第 3 章译编初等等价、结构嵌入、初等嵌入、子结构及 Tarski–Vaught 判据。
+- 原著：Silvain Rideau-Kikuchi, [*Logique*](https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf)，2024-12-11，55 页。源码现覆盖原稿第 1–55 页中的第 1.1、1.2、2.1、2.2、3.1–3.47、4.1–4.2、5.1–5.3、6.1–6.9 节，包含备注 2.12。第 3 章译编初等等价、结构嵌入、初等嵌入、子结构及 Tarski–Vaught 判据。
 - 原著首页明确标注 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。本中文译编同许可发布，保留署名、来源、版本及改动说明。译文与原创补证、习题、勘误分开标识；未经原作者审定。
 - 勘误或澄清：布尔子代数的补封闭，主滤子的非零条件，布尔环理想的吸收条件，命题真值函数的交并次序，紧致性论证中否定的前提范围，以及约束变量换名的无捕获条件。
 - 新增材料包括 Stone 对偶的逆像方向、自由布尔代数的有限极小项证明，以及六道原创习题和解析。本次继续译入原稿 2.2 节，并添加三个明确标为原创的习题及解析。译编补证覆盖商关系的传递性、函数与关系解释的良定义、Łoś 定理按公式构造归纳，及紧致性证明中滤子基的有限交性质。存在量词见证和超滤子扩张所需选择原则另行标明。
