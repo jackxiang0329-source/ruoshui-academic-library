@@ -465,27 +465,47 @@ def finish_build(items,job,accepted,accepted_answers):
             target=names[f'group.{part}.{c}.{t}.1']
             delta=names[f'{side}:{first}']['page']-target['page']
             assert 0<=delta<=1, (first,delta)
-    actual = Counter()
-    for page in doc:
-        for l in page.get_links():
-            k=l.get('nameddest')
-            if isinstance(k,str):
-                actual[k]+=1
     expected = {f'{v}:{x[0]}' for v in ('q','a') for x in items}
     assert expected <= names.keys()
-    # In different MuPDF versions a named link can be exposed directly or as its resolved page.
-    if sum(actual[k] for k in expected)==len(expected):
-        links=len(expected)
+    actual = Counter()
+    checked_geometry = 0
+    for page in doc:
+        for link in page.get_links():
+            key=link.get('nameddest')
+            if key not in expected:
+                continue
+            actual[key]+=1
+            reverse=('q:' if key.startswith('a:') else 'a:')+key[2:]
+            hit=link['from']
+            assert names[reverse]['page']==page.number, (key, page.number)
+            assert names[key]['page']==link.get('page'), (key, link.get('page'))
+            # The hotspot covers the full heading, and its anchor lands just above it.
+            anchor_y=page.rect.height-names[reverse]['to'][1]
+            assert 430<hit.width<450 and 14<hit.height<19, (key, hit)
+            assert 8<hit.y0-anchor_y<14 and key[2:] in page.get_textbox(hit), (key, hit)
+            checked_geometry += 1
+    if set(actual)==expected:
+        assert all(amount==1 for amount in actual.values()), actual
     else:
+        # Some MuPDF versions resolve named links without exposing the original names.
         from pypdf import PdfReader
         pdf=PdfReader(job/'main.pdf')
-        targets=[str(obj.get_object().get('/A',{}).get('/D','')) for page in pdf.pages for obj in page.get('/Annots',[])]
-        assert all(targets.count(k)==1 for k in expected),[k for k in expected if targets.count(k)!=1]
-        links=len(expected)
+        locations={}
+        for page_number,page in enumerate(pdf.pages):
+            for obj in page.get('/Annots',[]):
+                annotation=obj.get_object()
+                key=str(annotation.get('/A',{}).get('/D',''))
+                if key in expected:
+                    assert key not in locations, (key, page_number)
+                    locations[key]=page_number
+                    reverse=('q:' if key.startswith('a:') else 'a:')+key[2:]
+                    assert names[reverse]['page']==page_number, (key, page_number)
+        assert locations.keys()==expected, expected-locations.keys()
+    links=len(expected)
     raw = (job/'main.pdf').read_bytes()
     (out/'gaoshu-lower-current.pdf').write_bytes(raw)
     report={'examples':len(items),'pages':len(doc),'reciprocal_links':links,
-            'latex_passes':2,'type_bookmarks':len(bookmarks),'chapter_tail_breaks':accepted,'chapter_tail_answers':accepted_answers,'sha256':hashlib.sha256(raw).hexdigest()}
+            'latex_passes':2,'link_geometry_checked':checked_geometry,'type_bookmarks':len(bookmarks),'chapter_tail_breaks':accepted,'chapter_tail_answers':accepted_answers,'sha256':hashlib.sha256(raw).hexdigest()}
     (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(report,ensure_ascii=False))
 

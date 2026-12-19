@@ -11020,24 +11020,7 @@ def qa106_ch8():
     from itertools import product
     V=s.Matrix
     Q0=s.Rational
-    # 8-TK011: reconstruct exact equality configurations for distinct and repeated axes.
-    root2=s.sqrt(2)
-    Gs=[(s.diag(1,2,3),[V([0,1,0]),V([1,0,1])/root2,V([1,0,-1])/root2]),
-        (s.diag(1,1,4),[V([s.sqrt(6)/3,0,s.sqrt(3)/3]),
-                       V([-1/s.sqrt(6),1/s.sqrt(2),1/s.sqrt(3)]),
-                       V([-1/s.sqrt(6),-1/s.sqrt(2),1/s.sqrt(3)])])]
-    for G,basis in Gs:
-        M=s.trace(G)/3
-        for i,j in product(range(3),repeat=2):
-            eq(basis[i].dot(basis[j]),int(i==j))
-        c=V([1,2,3]); r=s.symbols('qa106_octa_r',real=True)
-        f=lambda x:x.dot(G*x)
-        eq(sum(f(c+sign*r*e) for e,sign in product(basis,[-1,1]))/6,f(c)+r*r*M)
-        for e,sign in product(basis,[-1,1]):
-            eq(f(sign*e/s.sqrt(M)),1)
-        if G[0,0]==G[1,1]:
-            for e in basis:
-                eq(e[2]**2,Q0(1,3))
+    # Historical octahedron cases retired in R37 after replacing 8-TK011.
     # 8-JS003: verify tangent point membership and offset multiplicities.
     rr,RR=Q0(1),Q0(2)
     for m,want in [(Q0(1,3),4),(Q0(1,2),3),(Q0(3,4),4),(Q0(1),4)]:
@@ -11674,3 +11657,67 @@ def round36():
     check('圆心为 $(x_0,y_0,0)$' in rows['11-PD015'][7])
 round36()
 print(f'第三十六批另通过 {checks-before_round36} 项；三十六批累计 {checks} 项数学回归和客观题键检查。')
+
+# R37: checks of the new tangent-sphere mechanism, nontrivial option variants and limits.
+before_round37=checks
+def round37():
+    from itertools import combinations
+    from collections import Counter
+    import math
+    t,u,v,h,q=s.symbols('r37t r37u r37v r37h r37q',real=True)
+    A,B,C,d=s.symbols('r37A r37B r37C r37d',real=True)
+    explicit=t**6+t**4-2*C*t**3+(1-2*B)*t**2-2*A*t+d
+    for x,y in combinations(map(Q,[-3,-2,-1,0,1,2,3]),2):
+        eqs=[obj.subs(t,j) for j in (x,y) for obj in (explicit,s.diff(explicit,t))]
+        sols=s.solve(eqs,(A,B,C,d))
+        check(len(sols)==4)
+        P=(t-x)**2*(t-y)**2*(t*t+2*(x+y)*t+1+3*(x+y)**2-2*x*y)
+        eq(explicit.subs(sols),P)
+        eq(sols[C],(x+y)*(1+2*(x+y)**2-3*x*y))
+        R2=(x-sols[A])**2+(x*x-sols[B])**2+(x**3-sols[C])**2
+        check(R2>0)
+        check(s.diff(P,t,2).subs(t,x)>0 and s.diff(P,t,2).subs(t,y)>0)
+    B0=(1+2*h*h+3*h**4)/2
+    eq((t*t-h*h)**2*(t*t+1+2*h*h),(t**6+t**4+(1-2*B0)*t*t+(1+2*h*h)*h**4))
+    eq(6*B0-2,(1+3*h*h)**2)
+    eq(explicit.subs({A:0,B:Q(1,2),C:0,d:0}),t**4*(1+t*t))
+    for c in (Q(0),Q(1,5),Q(2,3),Q(4,5)):
+        S=s.sqrt(3*(1-c*c))
+        x=(S+c)/2;y=(S-3*c)/(2*s.sqrt(3))
+        eq(x*x+y*y,1)
+        eq(x*(x+s.sqrt(3)*y)/2,(3-4*c*c)/4)
+        check(S>c)
+    for n,p,r in [(2,.5,.25),(5,.5,.5),(20,.6,.7),(100,.3,.3)]:
+        a=(-1)**n*n**(-p)
+        actual=a*math.exp((-1)**n*n**(-r))-a
+        check(actual>0)
+        check(math.exp(-1)*n**(-p-r)<actual<math.exp(1)*n**(-p-r))
+    written={row[0]:row for row in bank if len(row)==8}
+    keys={'8-XZ008':'C','8-XZ011':'D','8-XZ014':'D','8-XZ016':'D','9-XZ008':'B','9-XZ011':'C','9-XZ015':'A',
+          '9-XZ016':'B','9-XZ019':'A','9-XZ021':'D','10-XZ013':'A','10-XZ016':'B',
+          '11-XZ008':'D','11-XZ013':'A','11-XZ018':'B','12-XZ004':'A','12-XZ007':'A',
+          '12-XZ012':'C','12-XZ018':'D'}
+    for k,key in keys.items():
+        check(written[k][6]==key and written[k][5].count(r'\opts')==1)
+    check('二重零点' in written['8-TK011'][7] and r'\sqrt{6b-2}' in written['8-TK011'][6])
+    check('对整个参数范围' in written['9-XZ008'][5])
+    check('跨越' in written['12-XZ018'][7])
+    for n,k,z in [(3,Q(1,3),Q(1,90)),(1,Q(1,6),Q(1,36)),
+                  (2,Q(1,4),Q(1,60)),(4,Q(5,12),Q(1,126))]:
+        eq(2*k*s.integrate(t**n,(t,0,1)),Q(1,6))
+        eq(k*s.integrate(t**n*(t+2-t),(t,0,1)),Q(1,6))
+        eq(2*k*s.integrate(t**n*(1-t)**2,(t,0,1)),z)
+    check(r'\cos^2(\lambda u)' in written['12-XZ012'][7])
+    check('以原点为中心' in written['11-TK003'][5])
+    for param,n in [(Q(-4),0),(Q(0),4),(Q(1),8),(Q(7),8),(Q(8),4),(Q(9),0)]:
+        obs=(Q(5)+param/2,Q(4)-param/2,param/2)
+        count=0 if min(obs)<0 else 2**sum(1 for amount in obs if amount>0)
+        check(count==n)
+        eq(obs[0]+obs[1],9)
+        eq(obs[1]+obs[2],4)
+        eq(obs[0]+obs[2],5+param)
+
+
+    check(Counter(row[2] for row in written.values())=={'TK':95,'XZ':95,'PD':95,'JS':95,'ZM':95})
+round37()
+print(f'第三十七批另通过 {checks-before_round37} 项；三十七批累计 {checks} 项数学回归和客观题键检查。')
