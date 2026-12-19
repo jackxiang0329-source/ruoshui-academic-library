@@ -74,6 +74,12 @@ def bank():
         assert all(grades[c,'H']==9 and grades[c,'M']==6 for c in CHAPTER)
         assert [answers['XZ',k] for k in 'ABCD']==[5,5,4,4]
         assert [answers['PD',k] for k in ('正确。','错误。')]==[9]*2
+    if len(items)==210:
+        assert counts=={c:35 for c in CHAPTER}
+        assert all(group[c,t]==7 for c in CHAPTER for t in TYPES)
+        assert all(grades[c,'H']==21 and grades[c,'M']==14 for c in CHAPTER)
+        assert [answers['XZ',k] for k in 'ABCD']==[11,11,10,10]
+        assert [answers['PD',k] for k in ('正确。','错误。')]==[21]*2
     if len(items)==500:
         assert all(counts[c]==CAP[c][0] and grades[c,'H']==CAP[c][1] for c in CHAPTER)
         assert all(group[c,t]==CAP[c][0]//5 for c in CHAPTER for t in TYPES)
