@@ -905,4 +905,173 @@ $1+C(u,v)$，其中 $u$ 为第一项，$v$ 为余下列表的编码。因为 $C(
 设 $P(x,t)$ 是递归谓词。证明 $\exists t\le x\,P(x,t)$ 可判定。解：可在有限范围内枚举并检查 $P$，或用上文的哨兵最小化。去掉上界后只可保证找到见证时停止，不能在没有见证时断言必停。正因如此，递归可枚举与递归是不同概念。
 \paragraph{四：从可判定到证明搜索}
 若 $T$ 为递归公理化的一致完全理论，给定句子 $\sigma$，描述一个总算法判定 $T\models\sigma$。解：对所有自然数证明码由小到大验证其是否证明 $\sigma$ 或 $\neg\sigma$；若前者成功返回真，后者成功返回假。弱点不是正确性，而是未给出搜索时长的统一实际估计，因此可判定不等于高效。
+
+\chapter{不完备性定理与算术的表达极限}
+\section{代入函数与对角引理（原稿5.29--5.30译编）}
+在上一章，我们把项、公式、证明编码为自然数，并证明了对标准输入的递归函数强表示性。本章记公式 $\varphi$ 的语法编码为 $\ulcorner\varphi\urcorner$，记自然数 $n$ 在算术语言中的数码为 $\underline n$。两者不能混淆：前者是元理论中的自然数，后者是对象语言中的封闭项。
+固定自由变量 $x$，定义全函数 $s(e,n)$：若 $e$ 是合法公式 $\theta(x)$ 的编码（自由变量至多为 $x$），则 $s(e,n)$ 为 $\theta(\underline n)$ 的编码，否则取 $0$。有限树的合法性检查、数码的构造及无捕获替换都是递归运算，故该函数全递归。由强表示定理，存在 $\Sigma_1$ 公式 $\sigma(x,y,z)$，对每个标准 $e,n$ 有
+\[
+ Q\models\forall z\,
+ (\sigma(\underline e,\underline n,z)
+  \leftrightarrow z=\underline{s(e,n)}).
+\]
+\begin{theorem}{对角引理（算术不动点定理）}
+对于自由变量至多为 $x$ 的任意算术公式 $\varphi(x)$，存在句子 $\theta$，使
+$Q\vdash\theta\leftrightarrow\varphi(\underline{\ulcorner\theta\urcorner})$。
+\end{theorem}
+证明：取新变量 $z$，必要时对 $\varphi$ 中束缚变量改名，构造
+\[
+ H(x)=\exists z\,(\sigma(x,x,z)\land\varphi(z)).
+\]
+令 $h=\ulcorner H\urcorner$，令 $\theta=H(\underline h)$。按照代入函数的定义，$s(h,h)=\ulcorner\theta\urcorner$。在每个 $Q$ 模型中，$\sigma(\underline h,\underline h,z)$ 当且仅当 $z$ 等于这个确定的标准数码，故
+\[
+ \begin{aligned}
+ \theta&\leftrightarrow
+ \exists z\,(\sigma(\underline h,\underline h,z)\land\varphi(z))\\
+ &\leftrightarrow\varphi(\underline{\ulcorner\theta\urcorner}).
+ \end{aligned}
+\]
+由一阶完备性，等价式在 $Q$ 中可证。注意 $\theta$ 并不是直接在文本中无穷次嵌入自身，而是先以有限语法构造 $H$，再把其编码的数码代入。这是自指可以被严格形式化的关键。
+将定理应用于 $\neg\varphi(x)$，得到另一种形式：存在句子 $\eta$，使
+$Q\vdash\eta\leftrightarrow\neg\varphi(\underline{\ulcorner\eta\urcorner})$。
+这个否定不动点将用于不可定义性与不可判定性的证明。
+\section{Tarski 真理不可定义定理（原稿5.31译编）}
+\begin{theorem}{局部于任一算术模型的真理不可定义性}
+设 $M\models Q$。不存在一个算术公式 $\operatorname{Tr}(x)$，使对每个算术句子 $\psi$ 都有
+\[
+ M\models\operatorname{Tr}(\underline{\ulcorner\psi\urcorner})
+ \quad\Longleftrightarrow\quad M\models\psi .
+\]
+这里公式不带模型中额外非标准参数。
+\end{theorem}
+假设存在该公式。对其取否定不动点 $\eta$，在 $Q$ 中可证
+$\eta\leftrightarrow\neg\operatorname{Tr}(\underline{\ulcorner\eta\urcorner})$。
+因此在 $M$ 中，$\eta$ 为真当且仅当该真理公式在其编码处为假，而定义假设恰要求两者同时为真或同时为假，矛盾。
+这并非声称无法在更强的元理论中定义一个对象语言的满足关系，也不排除对固定有限复杂度公式给出局部真理谓词。结论针对一个能在同一语言中统一判定该语言所有句子真值的公式。
+\section{Church 不可判定性与第一不完备性定理（原稿5.32--5.34译编）}
+\begin{theorem}{算术的一致扩充不可判定}
+若一致理论 $T$ 包含 Robinson 算术 $Q$，则其句子后果集合不是递归集。
+\end{theorem}
+假设后果集合可判定，令 $f(n)$ 为其编码的特征函数，非法句子编码取零。由前章强表示定理，存在 $\Sigma_1$ 公式 $\rho(x,y)$ 表示 $f$。取句子 $G$ 满足
+\[
+ Q\vdash G\leftrightarrow
+   \neg\rho(\underline{\ulcorner G\urcorner},\underline1).
+\]
+若 $T\vdash G$，则 $f(\ulcorner G\urcorner)=1$，强表示性推出
+$Q\vdash\rho(\underline{\ulcorner G\urcorner},\underline1)$，
+故 $T\vdash\neg G$，违反一致性。若 $T\nvdash G$，则 $f(\ulcorner G\urcorner)=0$，强表示性反而推出
+$Q\vdash\neg\rho(\underline{\ulcorner G\urcorner},\underline1)$，
+故 $T\vdash G$，同样矛盾。两个情形穷尽，证明成立。这里不需要 $T$ 的所有定理在标准模型中为真；只使用它包含 $Q$ 且一致。
+特别地，$Q$ 本身具有有限公理集且标准自然数是其模型，故其定理集合递归可枚举而不递归。把七条公理的全称闭包合取为句子 $q$，则
+$Q\vdash\psi$ 等价于 $q\to\psi$ 逻辑有效。由可计算的句子变换可知一阶逻辑有效性本身不可判定；同时，由有限证明枚举，有效性是递归可枚举的。
+\begin{theorem}{Gödel 第一不完备性定理}
+任何一致、可递归公理化且包含 $Q$ 的理论 $T$ 都不完全。
+\end{theorem}
+假若 $T$ 完全，由上章的双搜索判据，$T$ 必可判定，违背 Church 定理。于是存在句子 $\psi$ 使 $T\nvdash\psi$ 且 $T\nvdash\neg\psi$。
+此处明确补入原稿5.34中需要理解为一致理论的前提：不一致理论可以证明任意公式，不可能用上述方式得到独立句子。
+\section{Rosser 的显式独立句（原稿5.35完整扩证与订正）}
+前一证明给出存在性。接下来构造一个可由一致性推出独立性的具体句子。取 $T$ 的一份递归公理化，定义 $P_T(n,d)$ 为证明检查谓词：$d$ 是否编码了末句编码为 $n$ 的合法证明。该谓词递归。由强表示性可取公式 $P(n,d,u)$，对标准 $n,d$ 在 $Q$ 中唯一输出 $u=0$ 或 $u=1$。又取公式 $N(n,r)$ 强表示句子否定的编码变换。
+记 $\varphi(n,y)$ 为
+\[
+ P(n,y,\underline1)\land
+ \forall z<y\ \exists r
+   (N(n,r)\land P(r,z,0)).
+\]
+其中 $z<y$ 简写 $z\le y\land z\ne y$。它表示一个证明 $n$ 所编码句子的证据，而且在该证据之前还未出现否定句的证明。由对角引理选取 Rosser 句 $G$，满足
+\[
+ Q\vdash\neg G\leftrightarrow
+       \exists y\,\varphi(\underline{\ulcorner G\urcorner},y).
+\]
+\paragraph{第一种情形：假设 $T\vdash G$}
+取一份标准证明码 $d$。一致性意味着没有 $\neg G$ 的证明。因此 $P(\underline{\ulcorner G\urcorner},\underline d,\underline1)$ 在 $Q$ 中可证，并且对于每个标准 $e<d$，否定句的证明检查输出为零。前章的初段引理说明任何 $Q$ 模型中小于标准数码 $\underline d$ 的元素都对应其中一个标准 $e$。故有界全称式在所有 $Q$ 模型中为真，得到
+$Q\vdash\varphi(\underline{\ulcorner G\urcorner},\underline d)$。
+于是 $T\vdash\neg G$，与一致性矛盾。
+\paragraph{第二种情形：假设 $T\vdash\neg G$}
+取标准证明码 $d$，一致性意味着每个标准数码都不是 $G$ 的证明码。要证明 $Q$ 推出 $G$，必须排除非标准模型中可能存在的非标准证明码。
+取任意 $M\models Q$，以及其中任意 $c$。若 $c$ 为某个 $\underline e$ 且 $e\le d$，则第一项 $P(\underline{\ulcorner G\urcorner},c,\underline1)$ 为假。否则 $c$ 不是这些数码。反复使用后继前驱公理 $d$ 次，得到 $c=S^d b$，即 $c=b+\underline d$，故 $\underline d\le c$，且两者不等。于是全称式在 $z=\underline d$ 时要求否定句证明检查的输出为零。但 $\underline d$ 是 $\neg G$ 的标准证明码，强表示性迫使输出为一；否定编码函数也强制 $r$ 为正确的标准编码。因此全称式失败。
+无论哪种情形，$\varphi(\underline{\ulcorner G\urcorner},c)$ 都不成立，故 $M\models G$。由任意性和完备性，$Q\vdash G$，进而 $T\vdash G$，再次矛盾。
+两种假设均不成立。因此只需通常的相容性，无须额外假设 $\omega$-一致性，即可得到 $G$ 及其否定均不可证。原稿证明中个别编码与大小方向的笔误在此按标准数码两种情形统一订正。
+\section{内部可证明性谓词与导出条件（原稿5.36--5.37说明）}
+现在设 $T$ 是包含完整 Peano 算术 $\mathrm{PA}$ 的一致、可递归公理化理论。固定一份有效公理化及标准的算术化证明谓词 $\operatorname{Pr}_T(x)$，表示存在一份 $T$ 证明。令
+$\Box\varphi$ 简记 $\operatorname{Pr}_T(\underline{\ulcorner\varphi\urcorner})$。
+此记号只是在对象语言中出现的算术公式，不代表元理论中已经有证明。
+后续使用如下 Hilbert--Bernays--Löb 可证明性条件：
+\begin{enumerate}
+\item 若 $T\vdash\varphi$，则 $T\vdash\Box\varphi$；
+\item $T\vdash\Box(\varphi\to\psi)\to(\Box\varphi\to\Box\psi)$；
+\item $T\vdash\Box\varphi\to\Box\Box\varphi$。
+\end{enumerate}
+第一项源于实际证明码可以在弱算术中验证；第二项将两份证明拼接成一份证明的过程在 PA 内部形式化；第三项来自对 $\Sigma_1$ 证据和可证明性的内部验证。原稿将这些条件作为技术结果使用，尚未证明其全部细节。本卷也明确把第二、第三项的 PA 内部编码验证作为引用的技术前提，而不把外部的递归性证明冒充内部可证性证明。
+特别注意：$T\vdash\Box\varphi$ 并不保证 $T\vdash\varphi$，除非再具备相应可靠性条件。对于仅一致而不可靠的非标准模型，它可能把非标准对象错误地视作证明记录。标准模型中的 $\operatorname{Pr}_T$ 则精确反映实际有无有限证明。
+\section{Löb 定理及其内部形式（原稿5.38扩证）}
+\begin{theorem}{内部反思蕴涵}
+在上述三个导出条件下，
+$T\vdash\Box(\Box\varphi\to\varphi)\to\Box\varphi$。
+\end{theorem}
+设 $H$ 是对角引理给出的句子，使
+$T\vdash H\leftrightarrow(\Box H\to\varphi)$。
+首先由导出条件1、2，凡 $T\vdash A\to B$，都有
+$T\vdash\Box A\to\Box B$。将此规则应用于 $H\to(\Box H\to\varphi)$，得到
+$T\vdash\Box H\to\Box(\Box H\to\varphi)$。
+条件3还给出 $T\vdash\Box H\to\Box\Box H$。结合条件2在公式 $\Box H,\varphi$ 上的实例，推出
+\[
+ T\vdash\Box H\to\Box\varphi.
+\]
+这是证明的关键中间式。不妨把它与命题蕴涵传递结合：若 $\Box\varphi\to\varphi$，则 $\Box H\to\varphi$，故由不动点等价得 $H$。于是
+$T\vdash(\Box\varphi\to\varphi)\to H$。
+对该蕴涵再次使用前面的盒内推理规则，得到
+$T\vdash\Box(\Box\varphi\to\varphi)\to\Box H$；
+最后代入关键中间式即完成证明。
+作为元理论推论，若 $T\vdash\Box\varphi\to\varphi$，则条件1给出盒内前提，内部形式推出 $T\vdash\Box\varphi$，再用原假设得 $T\vdash\varphi$。这就是 Löb 定理的通常表述。反向显然：若 $T\vdash\varphi$，则可证任意前提蕴涵 $\varphi$。
+\section{Gödel 第二不完备性定理（原稿5.39--5.41译编）}
+使用上述标准证明谓词定义一致性句子
+$\operatorname{Con}(T)=\neg\Box(0=\underline1)$。
+它的标准自然数意义是不存在矛盾的有限证明。
+\begin{theorem}{第二不完备性定理}
+若 $T$ 一致、可递归公理化且包含 PA，则在标准可证明性谓词下，
+$T\nvdash\operatorname{Con}(T)$。
+\end{theorem}
+记 $\bot_a$ 为 $0=\underline1$。若 $T\vdash\neg\Box\bot_a$，命题逻辑给出 $T\vdash\Box\bot_a\to\bot_a$。由 Löb 定理推出 $T\vdash\bot_a$，与一致性矛盾。
+如果 $T$ 一致，则 $\operatorname{Con}(T)$ 在标准自然数中为真；然而它未必在 $T$ 的所有模型中为真。事实上 $T+\neg\operatorname{Con}(T)$ 一致：若不一致，由演绎定理可得 $T\vdash\operatorname{Con}(T)$，违反第二不完备性定理。该扩充可以具有非标准模型，其中存在非标准的所谓矛盾证明码，此现象与现实中的 $T$ 一致性并不矛盾。
+本定理对一致性句的选择有正式要求，不应理解为一个理论绝对不能证明任何被称为“一致性”的公式。例如，一个较强理论可以证明较弱理论的适当一致性陈述。
+\section{综合习题与解析（原创）}
+\paragraph{一：为何不是悖论}
+对任意算术公式 $\varphi(x)$ 构造 $\theta$ 使 $\theta$ 等价于 $\varphi$ 在其自身编码处的实例。解：用上文的代入函数和 $H$，得到有限语法句子；等价性由强表示性给出。只有对假设存在的全语言真理谓词使用否定不动点才形成矛盾。因此自指本身不等于逻辑矛盾。
+\paragraph{二：相容扩充的两个方向}
+若 $T$ 一致且句子 $G$ 在 $T$ 中独立，证明 $T+G$ 与 $T+\neg G$ 都一致。解：如果第一者不一致，由演绎定理得 $T\vdash\neg G$；如果第二者不一致，得 $T\vdash G$。均违反独立性。由完备性，这两个理论各有模型，故 $T$ 的模型之间可以存在真正的句子真值差别。
+\paragraph{三：区分三种完备性}
+一阶逻辑完备性说语义后果等价于形式可证明性；理论完全性说每个句子或其否定可证明；完备度量空间说柯西序列有极限。它们不是同样的概念。$Q$ 的不完全性不矛盾于一阶逻辑完备性，后者甚至可用来构造满足独立句两种方向的模型。
+\paragraph{四：Löb 定理的反例条件}
+为什么不能把 $\Box\varphi\to\varphi$ 当作所有句子的公理直接加入一致的 $T$？解：如果这些实例在原 $T$ 中全部可证，代入 $\bot_a$ 即由 Löb 定理得到矛盾。向新理论加入旧理论的反思原理则是另一问题；其可证明性谓词须随理论改变，不可把旧 $\Box$ 与新 $\Box$ 混同。
+
+\chapter{集合与类：NBG 理论入门}
+\section{类、集合和序对（原稿第6节开头与6.1--6.3译编）}
+在单一二元关系 $\in$ 的语言中，所有对象称为类，其中特别的对象（集合）是至少属于一个类的对象，即 $U(x)\equiv\exists A\,x\in A$。用 $\forall^U x$ 表示只对集合全称量化，用 $\exists^U x$ 表示只对集合存在量化。外延公理规定两个类有相同成员就相等；配对公理保证任意两个集合 $x,y$ 都有集合 $\{x,y\}$ 恰以二者为成员。由配对还能构造单元素集合。
+Kuratowski 有序对定义为 $(x,y)=\{\{x\},\{x,y\}\}$。若 $(x,y)=(u,v)$，两个非空的二元素或单元素族的所有成员的共同元素分别是 $x,u$，所以 $x=u$。其所有成员的并的元素集合分别为 $\{x,y\}$ 和 $\{u,v\}$，两者相等；若 $y=x$ 则 $v=x$，否则 $v=y$。故 $(x,y)=(u,v)$ 当且仅当 $x=u,y=v$。这只是对成员条件的推理，不预先要求一般交、并公理。多元序列用左嵌套的有序对编码。
+原稿接着逐项给出集合成员关系的类、类的有限交、相对于全体集合的补、二元投影、与全体集合的直积及三元组的相邻坐标置换的存在公理。令 $E$ 为集合成员关系的类，由 $E\cap E^c$ 得空类，其补 $U$ 是由所有集合组成的类；由定义每个类均包含于 $U$。注意此时尚不能断言 $U$ 或空类一定是集合。
+\section{限定类存在原理（原稿6.4概述与应用）}
+称仅使用集合量词 $\forall^U,\exists^U$，而允许固定类参数的公式为述谓公式。原稿6.4从上述有限类运算公理推出如下类存在原则：给定这样的 $\varphi(x_1,\dots,x_n,A_1,\ldots,A_m)$，存在类 $C$，使集合元组 $(x_1,\ldots,x_n)$ 属于 $C$ 当且仅当 $\varphi$ 成立。
+其构造思路是先利用类的乘积和坐标置换将原子关系扩展到指定坐标，再由交、补对应布尔联结词，最后以投影实现集合存在量词。全称量词由否定和存在量词表达。完整的有限公理推出任意元数的坐标操作还需细化，本节使用原稿类存在原则本身，而不将这一证明概要标记为完整证明。
+原理只允许对集合进行量化，不能无条件扩展到含任意类量词的公式。类参数可以是适当类，但可能不能成为其他类的成员。类存在与集合存在是两个不同的断言。
+\section{集合存在公理与分离（原稿6.5--6.7译编）}
+类存在原理允许先构造候选类，再用集合存在公理证明它确为集合。例如并集公理断言集合 $a$ 的所有成员的并是集合；幂集公理断言 $a$ 的所有集合子集组成集合。这里幂集的正确成员条件为
+\[
+ x\in\mathcal P(a)
+ \ \Longleftrightarrow\
+ U(x)\land\forall^U y\,(y\in x\to y\in a).
+\]
+原稿6.7中的个别变量笔误按此式订正。
+一个类 $F$ 称为功能关系，若对每个集合 $s$ 至多有一个集合 $t$ 使 $(s,t)\in F$。替换公理规定，任意集合 $a$ 在这样的关系下的像
+$\{t:\exists^U s(s\in a\land(s,t)\in F)\}$
+是集合。强调比较相同输入对应的两个输出，而非比较输入。
+给定任意类 $C$ 及集合 $a$，利用类存在原理构造
+$D=\{(s,t):s=t\land s\in C\}$。
+它是功能关系，$a$ 的像正为 $a\cap C$。由替换公理，得到分离原则：集合与任意类的交是集合。无穷公理保证存在包括空集且对 $x\mapsto x\cup\{x\}$ 封闭的集合；尤其保证空类为集合。
+Russell 论证：由类存在原理有 $R=\{x:U(x)\land x\notin x\}$。若 $U$ 是集合，分离原则迫使 $R=R\cap U$ 也是集合。于是 $R\in R\leftrightarrow R\notin R$，矛盾。因此全体集合组成的类不是集合，$R$ 本身也不是集合。NBG 的类机制并没有允许“任意性质定义一个集合”。
+在集合部分，上述原则推出外延、配对、并集、幂集、无穷和替换等 ZF 公理或模式。原稿明确暂不加入选择和正则性公理，因此不能将这里列出的部分公理直接称作含选择与正则性的全集合论。本章尚不处理这些额外公理。
+\section{直积与函数（原稿6.8--6.9扩证）}
+若 $X,Y$ 是集合，则由类存在原则可构造有序对组成的类 $X\times Y$。每个 $(x,y)$ 属于 $\mathcal P(\mathcal P(X\cup Y))$，因为 $\{x\},\{x,y\}$ 都是 $X\cup Y$ 的子集。后者由配对、并集及两次幂集是集合；再用分离原则可得 $X\times Y$ 是集合。
+对于类 $A,B$，从 $A$ 到 $B$ 的函数是 $A\times B$ 的功能子关系，且每个 $A$ 中的元素有一个 $B$ 中的像。若定义域与陪域均为集合，所有这样的函数都是 $A\times B$ 的子集，因此是集合；函数全体还可在 $\mathcal P(A\times B)$ 中用分离原则得到。
+\paragraph{练习与解析}
+证明若类 $C$ 是某个集合 $a$ 的子类，则 $C$ 是集合。解：因为 $C=C\cap a$，直接应用分离定理。由此也说明适当类不能包含于任何集合。另证任意集合 $a$ 的一族子集的并是集合：该族为 $\mathcal P(a)$ 的子类，先用分离原则使该族成为集合，再应用并集公理。没有使用任意类的并必是集合这一错误说法。
 \end{document}
