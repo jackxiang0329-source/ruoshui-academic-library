@@ -19,4 +19,4 @@
 
 ## 构建与译编验收
 
-双卷 XeLaTeX 工作流位于 `.github/workflows/ens-mathematics.yml`。运行 [50489836714](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50489836714) 成功，`pdfinfo` 确认抽象代数卷20页、数理逻辑卷16页；发布提交为 `8289b54`。PDF：[抽象代数卷](main.pdf)、[数理逻辑卷](logic.pdf)。工作流会拒绝过期源码构建，并在并发推送时重试发布。原创补充不计作原稿译文；公式及证明仍需逐章独立复核。
+双卷 XeLaTeX 工作流位于 `.github/workflows/ens-mathematics.yml`。运行 [50490738329](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50490738329) 成功，`pdfinfo` 确认抽象代数卷20页、数理逻辑卷16页；发布提交为 `2be1ea7`。PDF：[抽象代数卷](main.pdf)、[数理逻辑卷](logic.pdf)。工作流会拒绝过期源码构建，并在并发推送时重试发布。此次重排后，最终编译日志未见行溢出（Overfull \\hbox）。原创补充不计作原稿译文；公式及证明仍需逐章独立复核。
