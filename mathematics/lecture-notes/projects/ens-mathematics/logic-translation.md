@@ -5,7 +5,7 @@
 ## 逻辑卷 · 已实编的阶段稿
 
 - [中文审校 PDF](logic-translation.pdf) · [ElegantBook 源码](logic-translation.tex)
-- 原著：Silvain Rideau-Kikuchi, [*Logique*](https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf)，2024-12-11，55 页。本版覆盖原稿第 1–19 页的第 1.1、1.2、2.1、2.2、3.1–3.20 节，包含备注 2.12。第 3 章译编初等等价、结构嵌入、初等嵌入、子结构及 Tarski–Vaught 判据。
+- 原著：Silvain Rideau-Kikuchi, [*Logique*](https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf)，2024-12-11，55 页。本版覆盖原稿第 1–26 页的第 1.1、1.2、2.1、2.2、3.1–3.39 节，包含备注 2.12。第 3 章译编初等等价、结构嵌入、初等嵌入、子结构及 Tarski–Vaught 判据。
 - 原著首页明确标注 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。本中文译编同许可发布，保留署名、来源、版本及改动说明。译文与原创补证、习题、勘误分开标识；未经原作者审定。
 - 勘误或澄清：布尔子代数的补封闭，主滤子的非零条件，布尔环理想的吸收条件，命题真值函数的交并次序，紧致性论证中否定的前提范围，以及约束变量换名的无捕获条件。
 - 新增材料包括 Stone 对偶的逆像方向、自由布尔代数的有限极小项证明，以及六道原创习题和解析。本次继续译入原稿 2.2 节，并添加三个明确标为原创的习题及解析。译编补证覆盖商关系的传递性、函数与关系解释的良定义、Łoś 定理按公式构造归纳，及紧致性证明中滤子基的有限交性质。存在量词见证和超滤子扩张所需选择原则另行标明。
@@ -48,3 +48,8 @@
 ### 本轮续译与复编验收
 
 本轮新增原稿 3.21–3.27：定义集沿初等嵌入的自然延拓、初等/无量词图示与判据、向上 Löwenheim–Skolem 定理及推论、向量空间例子、A. Robinson 联合嵌入定理；补充证明细节和原创习题解析。将 `\paragraph` 标题改为无编号样式，消除 ElegantBook 产生的过深层级编号。源码修订提交 `ac36585`；Actions [50511350845](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50511350845) 四文档构建、工件上传及 PDF 发布成功。译稿 19 页 A4，末两页渲染检查未见裁切、重叠或越界；译稿日志无 Overfull/Underfull、缺字或未定义控制序列。构建控制台仍有一条 `xdvipdfmx` 重复页面对象警告（`@page.1 already defined`），需后续定位。三卷导读页数43、54、29，仍有封面 Underfull 与部分 hyperref 书签警告。PDF 发布提交 `857aa39`。新增数学内容做了逻辑步骤检查，未经过独立数学终审；本译稿仍为分阶段译编，覆盖原稿至第 3.27 节，并非全文译本。
+
+
+### 量词消去译编验收
+
+本轮新增原稿 3.28–3.39：Keisler–Shelah 定理备注、量词消去定义与公式判据、Stone 空间解释、五种等价刻画及证明、向量空间与稠密无端点线序例子；补充量词消去证明并附原创习题解析。按逻辑修正原稿例 3.39 对稠密序上下界的索引笔误。源码提交 `2408954`；Actions [50517337981](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50517337981) 四文档构建、工件上传及 PDF 发布成功。译稿 22 页 A4；新增第 21–22 页已渲染检查，无裁切或重叠。译稿日志无 Overfull/Underfull、缺字或未定义控制序列；`hypertexnames=false` 后，重复页面对象警告已消失。其他三卷仍有封面 Underfull 警告，抽象代数卷有 PDF 书签数学字符警告。发布提交 `ecabb71`。新增证明做过逐步逻辑检查，未经过独立数学终审；译稿覆盖原稿至第 3.39 节，仍是分阶段译编，不是全文译本。
