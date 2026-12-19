@@ -271,106 +271,106 @@ def round2_new():
 def round3_choice_contents():
     from hashlib import sha256
     recertified = {
-    '1-XZ001': 'c7bafeb3354378ba2afc',
-    '1-XZ002': '482b52d61d7d096cf81c',
-    '1-XZ003': '985fb8f386fcdb958675',
-    '1-XZ004': '007a6b898bede52bd889',
-    '1-XZ005': '5b32f7382b4bdcafc96b',
-    '1-XZ006': 'b71be43b02045b8b4173',
-    '1-XZ007': '4caede9edfa7a0080ca6',
-    '1-XZ008': 'e45dfc99e5b096e9f248',
-    '1-XZ009': '8286d309c7b354f725dc',
-    '1-XZ010': '65522b2d8a3a49b6a03d',
-    '1-XZ011': '4f5d1010d013b6273719',
-    '2-XZ001': 'c5db885323852b4a73b9',
-    '2-XZ002': '0b8540d82d034f65ea7f',
-    '2-XZ003': '48129ec71240f9651870',
-    '2-XZ004': '80bcc49e81124c1909f3',
-    '2-XZ005': '861bd7b928878a591281',
-    '2-XZ006': '20f1f9a9ca5fa3945be7',
-    '2-XZ007': '9c5031a1ded21e36eaf3',
-    '2-XZ008': 'c59672abfe48e7cf7308',
-    '2-XZ009': '784b82577a1e27213777',
-    '2-XZ010': 'e8820dd7efd18295ccb9',
-    '2-XZ011': 'dd01c5729e340351e2c8',
-    '3-XZ001': '5271e489dfc9fd43065c',
-    '3-XZ002': '0117e9f26dc00513d633',
-    '3-XZ003': 'ca18c0ac97c1dad6170a',
-    '3-XZ004': '2e9a26a541623dda1446',
-    '3-XZ005': '94fc5cc17ac51f67ec6b',
-    '3-XZ006': '1317bfcf984a09745b6e',
-    '3-XZ007': '8a38323ec17927ac2d5c',
-    '3-XZ008': '068b21762a0c5c7955d6',
-    '3-XZ009': '9bd2d7b04cefa9be64a0',
-    '3-XZ010': 'e724b317e0a6f8408503',
-    '3-XZ011': 'b7d6f6b1a6c8fd5b5d20',
-    '4-XZ001': 'f9f01f5beed52e171f40',
-    '4-XZ002': 'ef31a316b11fce229caa',
-    '4-XZ003': '84f31cbe406f25a5377d',
-    '4-XZ004': '9462c9600053c644cc99',
-    '4-XZ005': 'a02920e726ed7f6b064b',
-    '4-XZ006': 'a799d17e42b8a17f3091',
-    '4-XZ007': '4a5b06b0ed4b54b09e99',
-    '4-XZ008': '11047ff79b30ff58d689',
-    '4-XZ009': 'f0cdfa85fb90a97d7edf',
-    '4-XZ010': 'ede6eacfa02db85a4d9a',
-    '4-XZ011': '1ab7338a9948250f1929',
-    '5-XZ001': 'ca54e2118d4d8f210d4c',
-    '5-XZ002': '9f7243e3549578d40d50',
-    '5-XZ003': '97fd95f7d9a7d40dcc4a',
-    '5-XZ004': '2428faed8ea1c1bbc5e5',
-    '5-XZ005': '7d43bb73d56840ed988c',
-    '5-XZ006': '55ff652bcf71f9243470',
-    '5-XZ007': '3eadff0a0bd5bdd4f7b2',
-    '5-XZ008': '6726d83e8da05fff22b3',
-    '5-XZ009': 'e5aadbf418c9b91da8f4',
-    '5-XZ010': '75ce61e60b3fa8820ae1',
-    '5-XZ011': '68fb7ddcc0a8fe1583af',
-    '6-XZ001': '3714777d368440407429',
-    '6-XZ002': '1e0e373d46fab0133b71',
-    '6-XZ003': '9257ef84547a79deb49f',
-    '6-XZ004': '96549a9a5f5d45aefc54',
-    '6-XZ005': 'ede6eacfa02db85a4d9a',
-    '6-XZ006': '8c90d54d1ab8b30fcc6c',
-    '6-XZ007': 'ede6eacfa02db85a4d9a',
-    '6-XZ008': 'ede6eacfa02db85a4d9a',
-    '6-XZ009': 'a06b545b6a944727a2f2',
-    '1-XZ012': '82d5ec012e664064d932',
-    '1-XZ013': '61c1c35ddf1fa2318e04',
-    '1-XZ014': '95cb6f13ae6d66731786',
-    '1-XZ015': '2cc6e5c0460101b69bcf',
-    '1-XZ016': 'b71be43b02045b8b4173',
-    '2-XZ012': '2793b8667e08700e8cea',
-    '2-XZ013': '7bd805162fcde1f92ebe',
-    '2-XZ014': 'aec84eb670d9236cc23b',
-    '2-XZ015': 'e13152a0ad4fdbd9ff46',
-    '2-XZ016': '7129fcaaeaa0765f95a6',
-    '2-XZ017': '733e1cf8e35bdbbbf17e',
-    '3-XZ012': 'a9c8c16bfa44ddf42224',
-    '3-XZ013': 'a0eb11b9df410878b61f',
-    '3-XZ014': '44da44efd61f897370f6',
-    '3-XZ015': '6ef504829d697f8d8148',
-    '3-XZ016': 'ddad99b072265ac584ed',
-    '3-XZ017': 'e45cf30b9a1c44229982',
-    '3-XZ018': '72bc3c1b3553a71d525d',
-    '3-XZ019': '7c9709e841cec0528ad6',
-    '4-XZ012': '077f0539962fc7f168aa',
-    '4-XZ013': 'aa6b6f5a77b80d4506b9',
-    '4-XZ014': 'a657b23119b0f3aceed4',
-    '4-XZ015': '9523358742c72e1deb24',
-    '4-XZ016': '28a6022cc52f770482fa',
-    '5-XZ012': '2c938e338578d9d446f2',
-    '5-XZ013': '60865051e7fc419daf3a',
-    '5-XZ014': '0ba47a9bec090e2aa3ba',
-    '5-XZ015': '72e9613ceaed0cb9f33a',
-    '5-XZ016': 'f49bf1dd338cef8316a5',
-    '5-XZ017': '81d3cf235774c922f652',
-    '5-XZ018': 'e6e611e379d3793d3316',
-    '5-XZ019': '7c3478af79e7212d7a2a',
-    '5-XZ020': 'f0fbdd1d93371ce62316',
-    '5-XZ021': '9c572fb5bce0c74b29a6',
-    '5-XZ022': 'baaacedfdae7d2c4526c',
-    '6-XZ010': '16d729e577bf5aac0e51',
+        '1-XZ001': 'c7bafeb3354378ba2afc',
+        '1-XZ002': '482b52d61d7d096cf81c',
+        '1-XZ003': '985fb8f386fcdb958675',
+        '1-XZ004': '5fd67ab24d929670c060',
+        '1-XZ005': '5b32f7382b4bdcafc96b',
+        '1-XZ006': 'b71be43b02045b8b4173',
+        '1-XZ007': '36acd46fb9b153704d77',
+        '1-XZ008': 'e45dfc99e5b096e9f248',
+        '1-XZ009': '8286d309c7b354f725dc',
+        '1-XZ010': '65522b2d8a3a49b6a03d',
+        '1-XZ011': '4f5d1010d013b6273719',
+        '1-XZ012': '82d5ec012e664064d932',
+        '1-XZ013': '61c1c35ddf1fa2318e04',
+        '1-XZ014': '95cb6f13ae6d66731786',
+        '1-XZ015': '2cc6e5c0460101b69bcf',
+        '1-XZ016': 'b71be43b02045b8b4173',
+        '2-XZ001': 'c5db885323852b4a73b9',
+        '2-XZ002': '0b8540d82d034f65ea7f',
+        '2-XZ003': 'edb77c9cbfb6fffe0410',
+        '2-XZ004': '80bcc49e81124c1909f3',
+        '2-XZ005': '861bd7b928878a591281',
+        '2-XZ006': '20f1f9a9ca5fa3945be7',
+        '2-XZ007': '077d565b5754ea842801',
+        '2-XZ008': 'c59672abfe48e7cf7308',
+        '2-XZ009': '784b82577a1e27213777',
+        '2-XZ010': 'e8820dd7efd18295ccb9',
+        '2-XZ011': 'dd01c5729e340351e2c8',
+        '2-XZ012': '2793b8667e08700e8cea',
+        '2-XZ013': '7bd805162fcde1f92ebe',
+        '2-XZ014': 'aec84eb670d9236cc23b',
+        '2-XZ015': 'e13152a0ad4fdbd9ff46',
+        '2-XZ016': '7129fcaaeaa0765f95a6',
+        '2-XZ017': 'c3fd0f9f1e5bf2391fb7',
+        '3-XZ001': '5271e489dfc9fd43065c',
+        '3-XZ002': '0117e9f26dc00513d633',
+        '3-XZ003': 'ca18c0ac97c1dad6170a',
+        '3-XZ004': '2e9a26a541623dda1446',
+        '3-XZ005': '94fc5cc17ac51f67ec6b',
+        '3-XZ006': '3c84a444e8f04834a3b9',
+        '3-XZ007': '8a38323ec17927ac2d5c',
+        '3-XZ008': '068b21762a0c5c7955d6',
+        '3-XZ009': '9bd2d7b04cefa9be64a0',
+        '3-XZ010': 'e724b317e0a6f8408503',
+        '3-XZ011': 'b7d6f6b1a6c8fd5b5d20',
+        '3-XZ012': 'a9c8c16bfa44ddf42224',
+        '3-XZ013': 'a0eb11b9df410878b61f',
+        '3-XZ014': '44da44efd61f897370f6',
+        '3-XZ015': '6ef504829d697f8d8148',
+        '3-XZ016': 'ddad99b072265ac584ed',
+        '3-XZ017': 'e45cf30b9a1c44229982',
+        '3-XZ018': '72bc3c1b3553a71d525d',
+        '3-XZ019': '7c9709e841cec0528ad6',
+        '4-XZ001': 'f9f01f5beed52e171f40',
+        '4-XZ002': 'ef31a316b11fce229caa',
+        '4-XZ003': '84f31cbe406f25a5377d',
+        '4-XZ004': '9462c9600053c644cc99',
+        '4-XZ005': 'a02920e726ed7f6b064b',
+        '4-XZ006': 'a799d17e42b8a17f3091',
+        '4-XZ007': '4a5b06b0ed4b54b09e99',
+        '4-XZ008': '11047ff79b30ff58d689',
+        '4-XZ009': 'f0cdfa85fb90a97d7edf',
+        '4-XZ010': 'ede6eacfa02db85a4d9a',
+        '4-XZ011': '1ab7338a9948250f1929',
+        '4-XZ012': '077f0539962fc7f168aa',
+        '4-XZ013': 'aa6b6f5a77b80d4506b9',
+        '4-XZ014': '5541149356bd4e798f8f',
+        '4-XZ015': '9523358742c72e1deb24',
+        '4-XZ016': '28a6022cc52f770482fa',
+        '5-XZ001': 'ca54e2118d4d8f210d4c',
+        '5-XZ002': '9f7243e3549578d40d50',
+        '5-XZ003': '97fd95f7d9a7d40dcc4a',
+        '5-XZ004': '2428faed8ea1c1bbc5e5',
+        '5-XZ005': '7d43bb73d56840ed988c',
+        '5-XZ006': '55ff652bcf71f9243470',
+        '5-XZ007': '3eadff0a0bd5bdd4f7b2',
+        '5-XZ008': '6726d83e8da05fff22b3',
+        '5-XZ009': 'e5aadbf418c9b91da8f4',
+        '5-XZ010': '75ce61e60b3fa8820ae1',
+        '5-XZ011': '68fb7ddcc0a8fe1583af',
+        '5-XZ012': '2c938e338578d9d446f2',
+        '5-XZ013': '60865051e7fc419daf3a',
+        '5-XZ014': '0ba47a9bec090e2aa3ba',
+        '5-XZ015': '72e9613ceaed0cb9f33a',
+        '5-XZ016': 'f49bf1dd338cef8316a5',
+        '5-XZ017': '81d3cf235774c922f652',
+        '5-XZ018': '85789b75210fb564a9f5',
+        '5-XZ019': '7c3478af79e7212d7a2a',
+        '5-XZ020': 'f0fbdd1d93371ce62316',
+        '5-XZ021': '9c572fb5bce0c74b29a6',
+        '5-XZ022': 'baaacedfdae7d2c4526c',
+        '6-XZ001': '3714777d368440407429',
+        '6-XZ002': '1e0e373d46fab0133b71',
+        '6-XZ003': 'acb7d97dc1e617f2be32',
+        '6-XZ004': '96549a9a5f5d45aefc54',
+        '6-XZ005': 'ede6eacfa02db85a4d9a',
+        '6-XZ006': '8c90d54d1ab8b30fcc6c',
+        '6-XZ007': 'ede6eacfa02db85a4d9a',
+        '6-XZ008': '228e1cdc39efd5b5e062',
+        '6-XZ009': 'a06b545b6a944727a2f2',
+        '6-XZ010': '16d729e577bf5aac0e51',
     }
     for ident, digest in recertified.items():
         if ident not in rows:
@@ -1823,8 +1823,449 @@ def round4_chapter_6():
                 ck('ZM010', (e(i) * (e(i) + e(j)).T).trace() == 1 and e(i).dot(e(i) + e(j)) == 1)
     return _assertions4
 
+def round5_chapter_1():
+    _assertions5 = 0
+
+    def _check5(value, key):
+        nonlocal _assertions5
+        assert bool(value), key
+        _assertions5 += 1
+    from itertools import combinations, product
+    from math import gcd, comb
+    import sympy as S
+
+    def main():
+        n = 5
+        ss = [0, -1, 2, 2, -3, 7]
+        u = S.Symbol('u')
+        M = S.Matrix(n, n, lambda i, j: ss[min(i, j) + 1])
+        M[-1, -1] += u
+        for k in range(1, n + 1):
+            subsets = list(combinations(range(n), k))
+            for a, b in product(subsets, repeat=2):
+                lr = list(zip([max(i, j) + 1 for i, j in zip((-1,) + a, (-1,) + b)], [min(i, j) + 1 for i, j in zip(a, b)]))
+                adj = ss[:-1] + [ss[-1] + u]
+                val = S.prod((adj[r] - adj[l] if r > l else 0 for l, r in lr))
+                _check5((M.extract(a, b).det() - val).expand() == 0, None)
+        x, y, t = S.symbols('x y t', real=True)
+        seq = (1, 2, 3, 4, 6, 12)
+        G = S.Matrix(6, 6, lambda i, j: gcd(seq[i], seq[j]))
+        G[-2, -2] += x
+        G[-1, -1] += y
+        P = G.det().expand()
+        Q = P.xreplace({x: y, y: x})
+        _check5(P == 4 * x * y + 24 * x + 8 * y + 32 and set(S.solve([P - 40, Q - 56], (x, y))) == {(0, 1), (-9, -8)}, None)
+        for n in range(1, 6):
+            for d in range(1, n + 1):
+                for k in range(n + 1):
+                    ct = sum((all((v in (0, 2) for v in face)) or all((v in (int(j < d), 2) for j, v in enumerate(face))) for face in product(range(3), repeat=n) if face.count(2) == k))
+                    _check5(ct == 2 * comb(n, k) - (comb(n - d, k - d) if k >= d else 0), None)
+        for r in [S.Rational(i, 2) for i in (-2, -1, 1, 2)]:
+            a = 3 / (2 * r)
+            b = 2 * r ** 3
+            D = S.Matrix([[t, 1, a], [0, t, 1], [b, 0, t]]).det()
+            _check5((D - (t - r) ** 2 * (t + 2 * r)).expand() == 0 and D.subs(t, 1) * D.subs(t, -1) == 0, None)
+        v = S.Matrix([1, -t, 3]) - S.ones(3, 1) * (4 - t) / 3
+        _check5((3 * v.dot(v) - (2 * t * t + 8 * t + 14)).expand() == 0, None)
+        _check5(S.solve(3 * ((t - 3) ** 2 - v.dot(v)), t) == [13 - 2 * S.sqrt(39), 13 + 2 * S.sqrt(39)], None)
+        obs = [2, 1, 4, 19, 46, 97]
+        weights = [1, -4, 6, -4, 1]
+        _check5([sum((a * b for a, b in zip(weights, obs[i:]))) for i in range(2)] == [-8, 12], None)
+        obs[3] -= 2
+        _check5(obs == [i ** 3 + 2 * i ** 2 + 1 for i in range(-1, 5)], None)
+        U = S.Matrix([2, 0])
+        V = S.Matrix([S.Rational(3, 2), 3 * S.sqrt(3) / 2])
+        p = U + V
+        q = 2 * U - V
+        _check5(S.det(S.Matrix.hstack(p, q)) == -9 * S.sqrt(3) and (p + q).dot(p + q) == 36 and ((p - q).dot(p - q) == 28), None)
+        norm = S.Matrix([0, 1])
+        _check5(abs(norm.dot(p)) == abs(norm.dot(q)) == 3 * S.sqrt(3) / 2, None)
+        h, r = S.symbols('h r', real=True)
+        A = (h - r) ** 2 * (h + 2 * r)
+        B = (-h - r) ** 2 * (-h + 2 * r)
+        _check5(S.factor(A * B - (h ** 2 - r ** 2) ** 2 * (4 * r ** 2 - h ** 2)) == 0, None)
+        for caps in product(range(3), repeat=3):
+            for budget in range(7):
+                for scores in ((4, 2, 1), (4, 4, 0), (1, 0, 0)):
+                    g = []
+                    rem = budget
+                    for c in caps:
+                        g.append(min(rem, c))
+                        rem -= g[-1]
+                    _check5(sum((a * b for a, b in zip(g, scores))) == max((sum((a * b for a, b in zip(q, scores))) for q in product(*(range(c + 1) for c in caps)) if sum(q) <= budget)), None)
+    if __name__ == '__main__':
+        main()
+    return _assertions5
+
+def round5_chapter_2():
+    _assertions5 = 0
+
+    def _check5(value, key):
+        nonlocal _assertions5
+        assert bool(value), key
+        _assertions5 += 1
+    import sympy as s
+    from itertools import product
+    from fractions import Fraction as F
+    from pathlib import Path
+    M = s.Matrix
+    I = s.eye
+    z, a, b, c, t = s.symbols('z a b c t')
+    P = 1 + a * z + b * z * z
+    inv = 1 - a * z + (a * a - b) * z ** 2 + (2 * a * b - a ** 3) * z ** 3 + (a ** 4 - 3 * a * a * b + b * b) * z ** 4
+    _check5(s.rem(P * inv - 1, z ** 5, z).expand() == 0, None)
+    for e in [-1, 1]:
+        br = (3 + e * s.sqrt(5)) * a ** 2 / 2
+        _check5(s.simplify(inv.coeff(z, 4).subs(b, br)) == 0 and s.simplify(inv.coeff(z, 3).subs(b, br) - (2 + e * s.sqrt(5)) * a ** 3) == 0, None)
+    A = M([[0, 1], [0, 0]])
+    B = A.T
+    C = -A - B
+    _check5(2 * (A * B + B * C + C * A) == -(A * A + B * B + C * C) + 3 * (A * B - B * A), None)
+    grid = [F(i, 5) for i in range(6)]
+    for l in [F(0), F(1, 5), F(2, 5), F(3, 5), F(4, 5), F(2), F(5)]:
+        vals = [max(l, abs(6 * t - 2)) for t in grid]
+        _check5(min(vals) == max(l, F(2, 5)), None)
+        _check5((sum((i == min(vals) for i in vals)) == 1) == (l < F(4, 5)), None)
+    for k in [-1, 1]:
+        A = M([[F(5, 2), F(k, 2), 0], [F(k, 2), F(5, 2), 0], [0, 0, 0]])
+        _check5(A.adjugate() == s.diag(0, 0, 6) and A.trace() == 5, None)
+    A = s.diag(-3, -2, 10)
+    _check5(A.adjugate() == s.diag(-20, -30, 6) and A.trace() == 5, None)
+    x, y, z = s.symbols('x y z')
+    H = M([[0, x, y], [x, 0, z], [y, z, 0]])
+    W = s.symbols('u v w')
+    _check5(s.expand(sum((W[i] * (H * H)[i, i] for i in range(3))) - (W[0] + W[1]) * x * x - (W[0] + W[2]) * y * y - (W[1] + W[2]) * z * z) == 0, None)
+    u, v, p, q = [M(x) / 5 for x in [(3, 4, 0, 0), (0, 0, 3, 4), (-4, 3, 0, 0), (0, 0, -4, 3)]]
+    for a, b in [(F(3, 5), F(4, 5)), (F(4, 5), F(3, 5))]:
+        Q = M.hstack(u, v, a * p + b * q, b * p - a * q)
+        _check5(Q.det() == 1 and Q.T * Q == I(4) and (Q[0, 2] * Q[2, 2] == F(192, 625)) and (Q[1, 3] - Q[3, 3] == F(21, 25)), None)
+    for A, B in [(M([[1, 0]]), M([[1], [3]])), (M([[1, 1]]), M([[1], [1]])), (s.zeros(2, 3), s.zeros(3, 2))]:
+        K = I(A.rows) - A * B
+        T = I(A.cols) - B * A
+        for yy in product([-1, 0, 1], repeat=A.cols):
+            y = M(yy)
+            ex = T.gauss_jordan_solve
+            _check5((T.row_join(y).rank() == T.rank()) == (K.row_join(A * y).rank() == K.rank()), None)
+            if T.row_join(y).rank() == T.rank():
+                x = ex(y)[0]
+                w = A * x
+                _check5(K * w == A * y and y + B * w == x, None)
+            if K.row_join(A * y).rank() == K.rank():
+                w = K.gauss_jordan_solve(A * y)[0]
+                x = y + B * w
+                _check5(T * x == y and A * x == w, None)
+    for A in [M([[1, 2], [3, 5]]), s.eye(3), M([[2, 1, 3], [1, 0, 1], [2, 3, 2]])]:
+        G = A.inv()
+        for i, j in product(range(A.rows), repeat=2):
+            if i == j:
+                continue
+            D = s.zeros(A.rows)
+            D[i, j] = 1
+            D[j, i] = c
+            h = G[j, i] + c * G[i, j]
+            k = c * (G[i, j] * G[j, i] - G[i, i] * G[j, j])
+            _check5(s.expand((A + t * D).det() - A.det() * (1 + h * t + k * t * t)) == 0, None)
+    for A, B in [(M([[1, 0]]), M([[1], [3]])), (M([[1, 1]]), M([[1], [0]])), (I(2), M([[1, 2], [0, 3]]))]:
+        K = I(A.rows) - A * B
+        T = I(A.cols) - B * A
+        r = K.nullspace()[0]
+        ell = K.T.nullspace()[0].T
+        for y, w in product(list(product([-1, 0, 1], repeat=A.cols)), repeat=2):
+            u = M(y)
+            v = M(w).T
+            coef = (ell * A * u)[0] * (v * B * r)[0]
+            D = (T + t * u * v).det().expand()
+            _check5(D.subs(t, 0) == 0 and (D == 0) == (coef == 0) and (s.degree(D, t) <= 1), None)
+    return _assertions5
+
+def round5_chapter_3():
+    _assertions5 = 0
+
+    def _check5(value, key):
+        nonlocal _assertions5
+        assert bool(value), key
+        _assertions5 += 1
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    import sympy as S
+    from sympy import Matrix as M
+    t, a = S.symbols('t a')
+    _check5(S.expand((3 * t - 1) ** 2 * (3 * t - 4)) == S.expand(27 * t * (t - 1) ** 2 - 4), None)
+    for x, c in [(F(1, 3), F(25, 3)), (F(4, 3), F(31, 12))]:
+        p = lambda u, v: 1 + u + c * v - u * v
+        _check5(p(x, x) == 4 and p(x * x, x) == 4 - F(4, 27), None)
+    for i, j in combinations(range(1, 5), 2):
+        mat = M.hstack(*(M([int(l <= k < h) for k in range(5)]) for l, h in [(0, i), (i, j), (j, 5)]))
+        reads = M([[1, 0, 0, 0, -1], [1] * 5, [1, 0, 1, 0, F(1, 2)]]) * mat
+        _check5((reads.rank() == 2) == ((i, j) in [(1, 3), (2, 4)]), None)
+        if reads.rank() == 2:
+            _check5(reads[1, :] - 2 * reads[2, :] == (-1 if i == 1 else 0) * reads[0, :], None)
+    for t0, a0 in product(range(-4, 5), repeat=2):
+        pts = {(1, a0), (1, -a0 - 2 * t0), (-1 - 2 * t0 * a0, a0)}
+        _check5(len(pts) == 3 - (a0 == -t0) - (t0 * a0 == -1), None)
+        for u, v in pts:
+            _check5(u * u + 2 * t0 * u * v + v * v == 1 + 2 * t0 * a0 + a0 * a0, None)
+    for T in range(-6, 7):
+        mat = M([[1, T, -1], [1, 2, -1], [T, 1, -1]])
+        aug = mat.row_join(M([1 - T, 1, 0]))
+        _check5((mat.rank(), aug.rank()) == ((2, 3) if T == 2 else (2, 2) if T == 1 else (3, 3)), None)
+    for C in [M([[1, 1], [0, 1]]), M.eye(2), -M.eye(2)]:
+        A = M.eye(2)
+        basis = (A - C).nullspace()
+        _check5((M.hstack(*(A * v for v in basis)).rank() if basis else 0) == 2 - (A - C).rank(), None)
+    for p, q in [(2, 2), (2, 3), (3, 3), (3, 4)]:
+        weights = [sum((i + j != 0 for i in a for j in b)) for a in product([-1, 0, 1], repeat=p) for b in product([-1, 0, 1], repeat=q)]
+        _check5(min((w for w in weights if w)) == min(p, q), None)
+    for start in product(range(4), repeat=3):
+        x, y, z = map(F, start)
+        for k in range(1, 7):
+            x = y = (x + y) / 2
+            y = z = (y + z) / 2
+            z = x = (z + x) / 2
+            D = (-8) ** (k - 1) * (x - y)
+            P = (2 * x + y + D) / 3
+            Q = (2 * x + y - 2 * D) / 3
+            _check5(4 * P - 2 * Q == sum(start[:2]) and 3 * Q - 2 * P == start[2], None)
+    for d, w in product(range(-3, 4), repeat=2):
+        fixed = set()
+        for i, j in combinations(range(1, 5), 2):
+            c = [-1, 1, -1, 1, 0]
+            A = sum(c[:i])
+            B = sum(c[i:j])
+            if not B:
+                continue
+            v = F(w - A * d, B)
+            C = F(-i * d - (j - i) * v, 5)
+            fixed.add((C + d,) * i + (C + v,) * (j - i) + (C,) * (5 - j))
+        if w not in [0, -d]:
+            _check5(len(fixed) == 4, None)
+    for t0, a0, h in product(range(-3, 4), range(-3, 4), range(-16, 9)):
+        A = (a0 + t0) ** 2
+        B = (1 + t0 * a0) ** 2
+        N = lambda u: 1 + (u > 0) if u >= 0 else 0
+        _check5((N(A + h) + N(B + h) - (h == 0) == 3) == (h == 0 and min(A, B) > 0 or (h != 0 and A != B and (h == -min(A, B)))), None)
+    return _assertions5
+
+def round5_chapter_4():
+    _assertions5 = 0
+
+    def _check5(value, key):
+        nonlocal _assertions5
+        assert bool(value), key
+        _assertions5 += 1
+    'Independent exact regression on the seven Chapter 4 revisions.'
+    from itertools import combinations, product
+    import sympy as s
+    M = s.Matrix
+    feat = lambda x, y, z: [x * x, y * y, z * z, x * y, x * z, y * z]
+    base = [feat(1, i, i * i) for i in range(7)]
+    _check5(M(base).rank() == 5, None)
+    for keep in combinations(base, 5):
+        _check5(M(keep).rank() == 5, None)
+    for t in [-2, 0, 1, 2, 4, 5]:
+        vals = [t - j * j for j in range(3)]
+        _check5(all(vals) == (t not in (0, 1, 4)), None)
+    E = [(i, j) for i in range(3) for j in range(3, 6)] + [(0, 1), (3, 4)]
+    G = M([[int(i in e) for i in range(6)] for e in E])
+    bad = [d for d in combinations(range(11), 3) if G[[i for i in range(11) if i not in d], :].rank() < 6]
+    _check5(len(bad) == 11 and sum((max(d) < 9 for d in bad)) == 2, None)
+    for w in product(range(-2, 3), repeat=3):
+        if not any(w):
+            continue
+        V = M([w])
+        u = M([[0, 0, 1]]).col_join(V).nullspace()
+        v = M([[0, 1, 0]]).col_join(V).nullspace()
+        ok = any((a.cross(b) != s.zeros(3, 1) for a in u for b in v))
+        _check5(ok == (w[0] != 0 or w[:2] == (0, 0) or w[0] == w[2] == 0), None)
+    for a, b, c, d in product([-2, -1, 1, 2], repeat=4):
+        if a * d == b * c:
+            continue
+        C = M([[1, 0, -a, 0], [0, 1, -b, 0], [1, 0, 0, -c], [0, 1, 0, d]])
+        _check5((C.det() == 0) == (a * d == -b * c), None)
+    h = [0, 2, 7, 9]
+    for a, b, d in product(range(-2, 3), repeat=3):
+        R = M([[d + a * x + b * y - 2 * x * y for y in h] for x in h])
+        _check5((R.rank() == 1) == (-2 * d == a * b), None)
+    for n in range(3, 7):
+        I = range(n)
+        A = M([[int(i == k) for k in I] + [int(j == k) for k in I] + [int((i + j) % n == k) for k in I] for i in I for j in I])
+        mix = lambda i, j: [int((a, b) == ((i + 1) % n, (j + 1) % n)) - int((a, b) == ((i + 1) % n, j)) - int((a, b) == (i, (j + 1) % n)) + int((a, b) == (i, j)) for a in I for b in I]
+        B = M([[u - v for u, v in zip(mix(i, j), mix(0, (i + j) % n))] for i in I for j in I])
+        _check5(B * A == s.zeros(B.rows, A.cols) and A.rank() == n * n - B.rank() == 3 * n - 2, None)
+    t = s.symbols('t')
+    A = M([[t - 1, -t], [-1, 1 + t]])
+    _check5(s.expand(A.det()) == t * t - t - 1, None)
+    for t in [(1 + s.sqrt(5)) / 2, (1 - s.sqrt(5)) / 2, 0, 1, -1, 3]:
+        B = A.subs(next(iter(A.free_symbols)), t)
+        for k in [-1, 0, 2]:
+            for h in [(1 - t) * k, (1 - t) * k + 1]:
+                _check5((B.rank() == B.row_join(M([h, k])).rank()) == (B.rank() == 2 or s.simplify(h + (t - 1) * k) == 0), None)
+    return _assertions5
+
+def round5_chapter_5():
+    _assertions5 = 0
+
+    def _check5(value, key):
+        nonlocal _assertions5
+        assert bool(value), key
+        _assertions5 += 1
+    import itertools as it, sympy as S
+    from sympy import Matrix as M, Rational as R
+    n = 0
+
+    def ck(x):
+        nonlocal n
+        _check5(x, None)
+        n += 1
+    x, a, d, t, s, b = S.symbols('x a d t s b')
+    A = M([[0, 1, 0, 0], [0, 0, 1, 0], [t, 3, 0, 0], [1, b, 0, s]])
+    ck(S.expand(A.charpoly(x).as_expr() - (x - s) * (x ** 3 - 3 * x - t)) == 0)
+    for rt in [R(1, 2), R(-1, 2), 1, -1, 0]:
+        for bb in [-2, -1, 0, 1, 2]:
+            mat = A.subs({t: rt ** 3 - 3 * rt, s: rt, b: bb})
+            ck(len((mat - rt * S.eye(4)).nullspace()) == 1 + int(1 + bb * rt == 0))
+    ck(S.expand((a + d) ** 2 + (3 - a - d) ** 2 / 2 - (3 + 3 * (a + d - 1) ** 2 / 2)) == 0)
+    for aa in [R(i, 8) for i in range(-15, 24)]:
+        worst = max((aa - 2) ** 2, (aa + 1) ** 2)
+        ck(worst >= R(9, 4) and (worst == R(9, 4)) == (aa == R(1, 2)))
+    z = x
+    p = [2, z]
+    for k in range(2, 13):
+        p.append(S.expand(z * p[-1] - p[-2]))
+    for zz, m in [(-2, 2), (-1, 3), (0, 4), (1, 6)]:
+        ck(next((i for i in range(1, 13) if p[i].subs(z, zz) == 2)) == m)
+    for c, h, j, dd, ff in it.product([-1, 0, 1], repeat=5):
+        C = M([[c, h], [h, j]])
+        D = M([dd, ff])
+        H = C.row_join(D).col_join(S.zeros(1, 3))
+        ck(H.charpoly(x).as_poly().as_dict().get((0,), 0) == 0)
+        ck(min((i[0] for i in H.charpoly(x).as_poly().as_dict())) - len(H.nullspace()) == C.row_join(D).rank() - C.rank())
+    for p, q in it.product([M([1, 0]), M([0, 1]), M([R(3, 5), R(4, 5)])], repeat=2):
+        k = p.dot(q)
+        val = (1 - abs(2 * k * k - 1)) / 4
+        ck((val == 0) == (p * q.T - q * p.T == S.zeros(2) or k == 0))
+    for Q in [S.eye(2), S.diag(1, -1), M([[R(3, 5), R(-4, 5)], [R(4, 5), R(3, 5)]])]:
+        G = S.eye(2).col_join(Q)
+        ck(G.T * S.diag(-2, -2, 2, 2) * G == S.zeros(2))
+    for sign in it.product([-1, 1], repeat=4):
+        H = S.zeros(4)
+        for i, e in enumerate(sign):
+            H[i, (i + 1) % 4] = H[(i + 1) % 4, i] = e
+        B = 3 * S.eye(4) + H
+        plus = S.prod(sign) == 1
+        ck(B.det() == (45 if plus else 49))
+        ck(S.expand(H.charpoly(x).as_expr() - (x * x * (x * x - 4) if plus else (x * x - 2) ** 2)) == 0)
+        for k in range(1, 4):
+            for I in it.combinations(range(4), k):
+                sub = B.extract(I, I)
+                ck(sub.det() == sub.applyfunc(abs).det())
+    before = n
+    for u, v, w in it.product([-2, -1, 0, 1, 2], repeat=3):
+        A = M([[3, u, v], [0, 1, w], [0, 0, -3]])
+        H = (A + A.T) / 2
+        ck(H[0, 0] == 3 and H[2, 2] == -3)
+        ck((S.trace(A.T * A) == 19) == (u == v == w == 0))
+        if v == w == 0:
+            ck(H[2, 2] == -3 and H[:2, 2:] == S.zeros(2, 1) and (A[:2, 2:] == S.zeros(2, 1)))
+        for q in (R(0), R(1, 2), R(1)):
+            for mu in [(3, 3, -3), (3, 1, -3)]:
+                m1, m2, m3 = map(R, mu)
+                c1, c2, c3 = (1, q, 1 - q)
+                ck(m1 + m2 - (m1 * c1 + m2 * c2 + m3 * c3) == (m1 - m2) * (1 - c1) + (m2 - m3) * c3)
+    return _assertions5
+
+def round5_chapter_6():
+    _assertions5 = 0
+
+    def _check5(value, key):
+        nonlocal _assertions5
+        assert bool(value), key
+        _assertions5 += 1
+    import sympy as s
+    from math import lcm, gcd
+    for m, n in [(2, 4), (4, 6), (6, 10), (4, 4), (4, 10)]:
+        N = lcm(m, n)
+        I = s.eye(N)
+        eq = [I.row(i) + I.row((1 - i) % N) for i in range(N)]
+        eq += [sum([I.row(i) for i in range(j, N, k)], s.zeros(1, N)) for k in (m, n) for j in range(k)]
+        _check5(N - s.Matrix.vstack(*eq).rank() == (N - m - n + gcd(m, n)) // 2, None)
+    for n in range(3, 9):
+        I = s.eye(n)
+        M = s.Matrix.vstack(*[I.row(i) + I.row((i - 1) % n) for i in range(n)])
+        _check5(M.rank() == n - (n % 2 == 0), None)
+    a, b, c, d, z = s.symbols('a b c d z')
+    A = s.Matrix([[a, b], [c, d]])
+    J = s.Matrix([[0, 1], [0, 0]])
+    for z in [-2, 0, 3]:
+        K = s.Matrix([[0, 1], [z, 0]])
+        eq = list(A * J - J * A) + list(A * K - K * A)
+        _check5(4 - s.linear_eq_to_matrix(eq, [a, b, c, d])[0].rank() == (2 if not z else 1), None)
+    for n in range(1, 4):
+        S = s.zeros(2 * n)
+        S[:n, n:] = s.eye(n)
+        F = s.eye(n)
+        B = s.Matrix(n, n, lambda i, j: i + j + 1)
+        P = F.row_join(B).col_join(s.zeros(n).row_join(F))
+        _check5(P.det() == 1 and P * S == S * P, None)
+    T = s.Matrix([[1, 2, 1], [0, 1, 1], [0, 0, 1]])
+    R = s.Matrix([[1, 0, 0], [1, 1, 0], [1, 2, 1]])
+    _check5(T * R - R * T == s.Matrix([[3, 2, 0], [1, 0, -1], [0, -2, -3]]), None)
+    for n in (2, 3, 4):
+        E = s.eye(n)
+        vects = []
+        for i in range(n):
+            for j in range(n):
+                if i != j:
+                    vects.extend([E[:, i] * E[:, j].T, (E[:, i] + E[:, j]) * (E[:, i] - E[:, j]).T])
+
+        def rank(V):
+            return s.Matrix.vstack(*[v.reshape(1, n * n) for v in V]).rank()
+        _check5(rank(vects) == n * n - 1 and rank(vects + [E[:, 0] * E[:, 0].T]) == n * n, None)
+    for r in (1, 2, 3):
+        for d in range(r + 1):
+            I = s.eye(r)
+            mat = s.Matrix.vstack(*[s.kronecker_product(I[:, j].T, I) for j in range(d)]) if d else s.zeros(0, r * r)
+            _check5(r * r - mat.rank() == r * (r - d), None)
+    x, y = s.symbols('x y')
+    P = s.Matrix([[1, x], [0, y]])
+    _check5(s.solve(list(P * s.Matrix([0, 1]) - s.Matrix([0, 1])) + list(P * s.Matrix([1, 1]) - s.Matrix([0, 1])), [x, y]) == [], None)
+    return _assertions5
+
+def round5_chapter_root():
+    _assertions5 = 0
+
+    def _check5(value, key):
+        nonlocal _assertions5
+        assert bool(value), key
+        _assertions5 += 1
+    from itertools import combinations
+    import sympy as S
+    from fractions import Fraction as F
+    for s, t in combinations(range(-7, 11), 2):
+        extras = []
+        for a, b in ((s, t), (t, s)):
+            k = 4 + (1 - a) * b
+            if k:
+                p = F(4, k)
+                q = -a * p
+                _check5(a * p + q == 0 and 2 * (1 - p) - (p + q) * b / 2 == 0, None)
+                if (p, q) not in ((0, 0), (1, -1)):
+                    extras.append((p, q))
+        _check5(bool(extras) == ({s, t} != {1, 5}), None)
+    for q2 in range(5):
+        q = (F(1), F(q2, 2), F(4 - q2, 2), F(0))
+        _check5(sum(q) == 3 and sum((a * b for a, b in zip([4, 3, 3, 1], q))) == 10, None)
+    for c1, c2, c3 in __import__('itertools').product(range(5), repeat=3):
+        q = [F(c1, 4), F(c2, 2), F(c3, 2), F(0)]
+        d = sum((a * b for a, b in zip([4, 3, 3, 1], q)))
+        if d == 10:
+            _check5(sum(q) >= 3, None)
+            _check5((sum(q) == 3) == (q[0] == 1), None)
+    return _assertions5
+
 if __name__=='__main__':
     data();round2_baseline_revisions();round2_new();round3_choice_contents();round3_revised();round4_revised()
     print(f'{sum(count.values())} 个独立符号/整数复算与选项断言，涉及 {len(count)} 个题号。未列题目以逐题审校表为准。')
     print('第三批分章另行复算断言：' + '、'.join(str(v) for v in [round3_chapter_1(), round3_chapter_2(), round3_chapter_3(), round3_chapter_4(), round3_chapter_5(), round3_chapter_6()]))
     print('第四批分章实跑断言：' + '、'.join(str(v) for v in [round4_chapter_1(), round4_chapter_2(), round4_chapter_3(), round4_chapter_4(), round4_chapter_5a(), round4_chapter_5b(), round4_chapter_6()]))
+    print('第五批改题实跑断言：' + '、'.join(str(v) for v in [round5_chapter_1(), round5_chapter_2(), round5_chapter_3(), round5_chapter_4(), round5_chapter_5(), round5_chapter_6(), round5_chapter_root()]))
