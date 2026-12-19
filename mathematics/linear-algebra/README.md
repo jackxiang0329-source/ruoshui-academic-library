@@ -4,7 +4,8 @@
 
 ## 常用入口
 
-- [全部书籍](books/) · 36 个本地 LaTeX 主入口（含阶段性重构稿），跨学科资料见下方链接
+- [全部书籍](books/) · 本地 LaTeX 主入口（含阶段性重构稿），跨学科资料见下方链接
+- [《线性代数中高难度500例（非数学专业）》](books/linear-algebra-500-nonmajor/README.md) · [当前 PDF](books/linear-algebra-500-nonmajor/linear-algebra-500-current.pdf)
 - [千题册 PDF（仓库现存版）](books/linear-algebra-1000/exercises.pdf) · [提示与要点 PDF（仓库现存版）](books/linear-algebra-1000/hints.pdf)
 - [题号索引](books/linear-algebra-1000/docs/exercises.csv) · [题族表](books/linear-algebra-1000/docs/families.csv) · [千题册审读记录](books/linear-algebra-1000/docs/review.md)
 - [历史录入与审校台账](tools/history.md)（原 README 原样保存；旧路径、断点及编译命令仅供追溯）
