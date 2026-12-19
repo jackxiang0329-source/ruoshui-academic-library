@@ -129,32 +129,103 @@ def bank():
                                   for c in CHAPTER for t in TYPES for d in ('H','M'))
     return items
 
+def close_choices(text):
+    """Drop punctuation that only follows the four-option block, never inside choices."""
+    start=text.find(r'\opts{')
+    if start<0:
+        return text
+    pos=start+len(r'\opts')
+    for _ in range(4):
+        while pos<len(text) and text[pos].isspace():
+            pos+=1
+        if pos>=len(text) or text[pos]!='{':
+            return text
+        depth=1
+        pos+=1
+        while pos<len(text) and depth:
+            if text[pos]=='\\' and pos+1<len(text) and text[pos+1] in ('{','}'):
+                pos+=2
+                continue
+            depth+=(text[pos]=='{')-(text[pos]=='}')
+            pos+=1
+        if depth:
+            return text
+    if re.fullmatch(r'\s*[。．.]+\s*',text[pos:]):
+        text=text[:pos]
+    # A choice set below the stem already marks where the response belongs.
+    # A trailing empty bracket can wrap onto a line of its own; use a colon.
+    stem=re.sub(r'[。．.:：]?\s*[（(]\s*\\(?:quad|qquad)\s*[）)]\s*[。．.]?\s*$', '：', text[:start])
+    return stem+text[start:]
+
+DISPLAY_PUNCT=re.compile(r'(\\\[)(.*?)(\\\])\s*([，。；：、！？])',re.S)
+TEX_BOUNDARY=re.compile(r'\\\[(?:.*?)\\\]|\$(?:\\.|[^$])*?\$|\\(?:[A-Za-z]+|.)|[{}。！？]',re.S)
+CUES=re.compile(r'^(?:再(?:将|对|看|求|考察|设|取|令|用|由|证)|接着|最后|反过来|反之|另一方面|下面|为证|要证|为求|至于|特别地|若要|例如|当.{0,16}时)')
+def layout_text(text, solution=False):
+    # Preserve punctuation as part of a display, instead of leaving an orphan text line.
+    text=DISPLAY_PUNCT.sub(lambda m: m[1]+m[2].rstrip()+r'\text{'+m[4]+'}'+m[3],text)
+    if not solution:
+        return text
+    # Only break between complete prose sentences. Math and brace groups are atomic.
+    # Explicit small skips from authors represent paragraph boundaries.
+    text=re.sub(r'\s*(?:\\par\s*)?\\smallskip\b(?:\s*\\noindent\b)?\s*',r'\\par ',text)
+    parts=re.split(r'(\\par\b\s*)',text)
+    for j in range(0,len(parts),2):
+        part=parts[j]
+        if len(part)<155:
+            continue
+        depth=0
+        start=0
+        cuts=[]
+        for m in TEX_BOUNDARY.finditer(part):
+            token=m[0]
+            if token=='{':
+                depth+=1
+            elif token=='}':
+                depth-=1
+            elif token in '。！？' and depth==0:
+                end=m.end()
+                before=part[start:end]
+                after=part[end:].lstrip()
+                num=sum('\u3400'<=c<='\u9fff' for c in before)
+                if len(after)>=72 and (num>=73 or (num>=34 and CUES.match(after))):
+                    cuts.append(end)
+                    start=end
+        if cuts:
+            bounds=[0]+cuts+[len(part)]
+            parts[j]=r'\par '.join(part[l:r].strip() for l,r in zip(bounds,bounds[1:]))
+    return ''.join(parts)
+
 def make(items, output, answers=False):
-    lines = [r"\setcounter{chapter}{7}",r'\part{'+('解答篇' if answers else '试题篇')+'}']
+    # Guard the two punctuation regressions even for a partial proof.
+    assert close_choices(r'题\opts{$\frac{1}{2}$}{乙}{丙}{丁}。')==r'题\opts{$\frac{1}{2}$}{乙}{丙}{丁}'
+    assert layout_text(r'于是 \[a=b\]。')==r'于是 \[a=b\text{。}\]'
+    assert close_choices(r'结果为（\quad）。\opts{甲}{乙}{丙}{丁}。')==r'结果为：\opts{甲}{乙}{丙}{丁}'
+    lines=[r'\part{'+('解答篇' if answers else '试题篇')+'}',r'\setcounter{chapter}{7}']
     if answers:
-        lines += [r'\setcounter{chapter}{7}',r'\renewcommand{\theHchapter}{answer.\arabic{chapter}}']
-    def groups():
-        for c, name in CHAPTER.items():
-            yield c, name, sorted((x for x in items if x[1]==c),key=lambda x:(list(TYPES).index(x[2]),x[0]))
-    for _, name, chapter in groups():
-        lines += [r'\chapter{'+name+'}']
-        # Give a short set a balanced page for each kind of work, rather than a nearly empty overflow page.
-        batch_size = len(chapter)//5
-        split = not answers and len(chapter)>=10 and all(any(x[2]==t for x in chapter) for t in TYPES)
-        objective = sum(x[2] in ('TK','XZ','PD') for x in chapter)
-        if split:
-            lines += [r'\section*{填空、单项选择与判断}']
-        for j,(ident,c,t,d,topic,q,key,a) in enumerate(chapter):
-            if split and j==objective:
-                lines += [r'\clearpage' if batch_size==2 else r'\Needspace{10\baselineskip}',
-                          r'\section*{计算与证明}']
-            if not answers and len(chapter)>=18 and t=='ZM' and (j==0 or chapter[j-1][2]!='ZM'):
-                lines += [r'\Needspace{15\baselineskip}']
-            if not answers and t=='XZ':
-                lines += [r'\Needspace{8\baselineskip}']
-            data = [ident,TYPES[t],{'H':'压轴','M':'较难综合'}[d]]
-            data += [topic,key,a] if answers else [q]
-            lines += [(r'\Answer' if answers else r'\Question')+''.join('{'+v+'}' for v in data)]
+        lines+=[r'\renewcommand{\theHchapter}{answer.\arabic{chapter}}']
+    for c,name in CHAPTER.items():
+        chapter=[r for r in items if r[1]==c]
+        if not chapter:
+            continue
+        lines+=[r'\chapter{'+name+'}']
+        for typ,label in TYPES.items():
+            group=sorted((r for r in chapter if r[2]==typ),key=lambda r:r[0])
+            if not group:
+                continue
+            lines += [r'\Needspace{9\baselineskip}',r'\section*{'+label+'题}']
+            for ident,_,_,d,topic,q,key,a in group:
+                if not answers and typ=='XZ':
+                    lines += [r'\Needspace{10\baselineskip}']
+                data=[ident,label,{'H':'压轴','M':'较难综合'}[d]]
+                if answers:
+                    data += [topic,layout_text(key),layout_text(a,solution=True)]
+                else:
+                    if typ=='TK':
+                        # A full stop after the last answer blank contributes no information.
+                        q=re.sub(r'\s*\\blank\s*[。．.]?\s*$',lambda _:r' \blank',q)
+                        q=re.sub(r'(\\blank\s*\$)\s*[。．.]\s*$',r'\1',q)
+                    data += [layout_text(close_choices(q) if typ=='XZ' else q)]
+                lines += [(r'\Answer' if answers else r'\Question')+''.join('{'+v+'}' for v in data)]
     output.write_text('\n'.join(lines)+'\n')
 
 def build(items):
