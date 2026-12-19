@@ -118,6 +118,10 @@ def bank():
         assert Counter(x[1] for x in items)=={c:64 for c in CHAPTER}
         assert Counter(x[2] for x in items)=={t:64 for t in TYPES}
         assert Counter(x[3] for x in items)=={'H':192,'M':128}
+    if len(items)==375:
+        assert Counter(x[1] for x in items)=={8:73,9:77,10:75,11:75,12:75}
+        assert Counter(x[2] for x in items)=={t:75 for t in TYPES}
+        assert Counter(x[3] for x in items)=={'H':225,'M':150}
     if len(items)==500:
         assert len(groups)==50 and all(groups[c,t,d]==CAP[c][d=='M']
                                   for c in CHAPTER for t in TYPES for d in ('H','M'))

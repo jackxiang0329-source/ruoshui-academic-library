@@ -52,4 +52,4 @@
 - [《同济高等数学（第八版）系统复习讲义》](projects/tongji-calculus-8-review/README.md) · 上下册合编，封面版次 1.0（内部修订 V29.1，201页；82节专项深化全覆盖；481项数学计算及整书 XeLaTeX 编译通过；持续数学审校中）
 
 - [《高等数学中高难度500例》](gaoshu-upper-final-500/README.md) · 高等数学上册，供期末复习、竞赛训练和拓展学习；[整书审校构建](../../.github/workflows/gaoshu-upper-final-500.yml)（非正式发布）。
-- [《高等数学中高难度500例（下册）》](gaoshu-lower-500/README.md) · 同济第八版下册，累计 320 例附详解。
+- [《高等数学中高难度500例（下册）》](gaoshu-lower-500/README.md) · 同济第八版下册，累计 375 例附详解。
