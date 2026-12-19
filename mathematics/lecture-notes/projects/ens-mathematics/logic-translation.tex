@@ -25,7 +25,7 @@
 \vspace{18mm}
 {\large Silvain Rideau-Kikuchi 原著\par}
 \vspace{3mm}
-{\large 中文分章节译编 · 当前覆盖原稿第 1–49 页\par}
+{\large 中文分章节译编 · 当前覆盖原稿第 1–55 页\par}
 \vfill
 {\large$\displaystyle (a\land b)\lor(a\land\neg b)=a$\par}
 \vspace{14mm}
@@ -38,7 +38,7 @@
 
 授权：原著首页标注 \textit{Creative Commons Attribution-ShareAlike 4.0 International}，本中文译编同样采用该许可：\url{https://creativecommons.org/licenses/by-sa/4.0/}。译编改动包括中文翻译、符号规范、明确标注的勘误、补证与原创习题。原著作者不为这些改动作背书；本文也不是 ENS 官方出版物。
 
-本版分章节覆盖原稿第 1--49 页中的第 1.1、1.2、2.1、2.2、3.1--3.47、4.1--4.2、5.1--5.3 节，包含备注 2.12。译编对超积等价关系的传递性、存在量词见证及紧致性推导作了补证；这些属于明确标注的译编补注。以“原稿”标识对应条目，以“译编补注”“原创习题”区分新增材料。原稿参考文献中简写 HL19 的书目信息仍以原 PDF 为准。
+本版分章节覆盖原稿第 1--55 页中的第 1.1、1.2、2.1、2.2、3.1--3.47、4.1--4.2、5.1--5.3、6.1--6.9 节，包含备注 2.12。译编对超积等价关系的传递性、存在量词见证及紧致性推导作了补证；这些属于明确标注的译编补注。以“原稿”标识对应条目，以“译编补注”“原创习题”区分新增材料。原稿参考文献中简写 HL19 的书目信息仍以原 PDF 为准。
 \tableofcontents
 
 \chapter{命题逻辑}
@@ -1687,5 +1687,115 @@ $T\vdash\mathrm{Con}(T)$ 会导致 $T$ 不一致。
 $T\vdash\mathrm{Con}(T)$ 蕴含 $T\vdash\Box_T\bot\to\bot$。由 Löb 形式得
 $T\vdash\bot$，即 $T$ 不一致。注意结论依赖标准可证性谓词及相应导出条件；
 它并非对任意形式系统无条件成立。
+
+\chapter{冯·诺伊曼—伯奈斯—哥德尔集合论}
+\label{chap:nbg}
+
+\section{类、集合与基本存在公理}
+\origin{6}{NBG 集合论}
+本章在只有一个二元关系符号 $\in$ 的语言中建立 NBG 集合论。对象称为\emph{类}；
+若某类是另一类的元素，它便是\emph{集合}。集合由公式
+\[
+ \mathsf{Set}(x)\quad:\Longleftrightarrow\quad \exists A\ (x\in A)
+\]
+定义。简记 $\forall^{\mathsf{Set}}x\,\varphi$ 为
+$\forall x(\mathsf{Set}(x)\to\varphi)$，简记
+$\exists^{\mathsf{Set}}x\,\varphi$ 为
+$\exists x(\mathsf{Set}(x)\land\varphi)$。类变量可以指真类；只有集合才可作为类的元素。
+
+\paragraph{前置知识。}
+ZF 通常把集合当作唯一对象，并通过分离、替换等公理模式逐个保证定义所得的子类是集合。
+NBG 将类也纳入对象语言，并用一条类存在定理统一处理\emph{谓词式}定义的类；
+谓词式公式只对集合量化，不对类量化。真类是类但不是集合，例如全体集合组成的类。
+这一区分可在同一阶语言中表述，而不把“任意性质都能形成集合”当作公理。
+
+\paragraph{外延公理与配对公理。}
+外延公理断言两个类有相同元素当且仅当它们相等：
+\[
+ \forall A\,\forall B\,
+ [\forall C\,(C\in A\leftrightarrow C\in B)\to A=B].
+ \tag{Ext}
+\]
+记 $A\subseteq B$ 表示每个属于 $A$ 的对象也属于 $B$。外延公理等价于
+$(A\subseteq B\land B\subseteq A)\to A=B$。
+
+配对公理只对集合 $x,y$ 断言存在集合 $z$，使
+\[
+ \forall A\,[A\in z\leftrightarrow(A=x\lor A=y)].
+ \tag{Pair}
+\]
+这样的 $z$ 唯一，记为 $\{x,y\}$；令 $y=x$ 得单元素集 $\{x\}$。
+量词限制不可省略：该公理只保证两个集合可组成一个集合，不允许任意两个类配对。
+
+对集合 $x,y$ 定义 Kuratowski 有序对
+\[
+ (x,y):=\{\{x\},\{x,y\}\}.
+\]
+若 $(x_1,y_1)=(x_2,y_2)$，则 $x_1=x_2$ 且 $y_1=y_2$。事实上，
+$\{x_1\}$ 是 $\{\{x_2\},\{x_2,y_2\}\}$ 的元素，故等于其中一个集合。
+若等于 $\{x_2\}$，则 $x_1=x_2$；否则 $\{x_1\}=\{x_2,y_2\}$，迫使
+$x_2=y_2=x_1$。代回另一半等式得到 $y_1=y_2$。对有限元组递归定义
+$(x_1,\ldots,x_n)=((x_1,\ldots,x_{n-1}),x_n)$，坐标唯一性由二元情形归纳得到。
+
+\section{类的存在与谓词式理解}
+\paragraph{基本类构造公理。}
+NBG 逐步保证如下类存在：
+\begin{enumerate}
+\item 存在类 $E$，记录集合之间的成员关系：
+\[
+ \exists E\,\forall^{\mathsf{Set}}x\,\forall^{\mathsf{Set}}y\,
+ [(x,y)\in E\leftrightarrow x\in y].
+ \tag{$E_\in$}
+\]
+\item 任意类 $A,B$ 有交类 $C$，满足
+$\forall S\,[S\in C\leftrightarrow(S\in A\land S\in B)]$，记作 $A\cap B$。
+\item 任意类 $A$ 有相对于全体集合的补类 $A^c$：
+$\forall^{\mathsf{Set}}x\,[x\in A^c\leftrightarrow x\notin A]$。
+\item 类对集合坐标投影封闭；例如存在类 $C$ 使
+\[
+ \forall^{\mathsf{Set}}x\,
+ [x\in C\leftrightarrow\exists^{\mathsf{Set}}y\,(x,y)\in A].
+ \tag{$E_\exists$}
+\]
+\item 若 $A$ 是类，则类 $A\times\mathsf U$ 存在，其成员是满足 $x,y$ 为集合且 $x\in A$
+的有序对 $(x,y)$。
+\item 三元组类在交换第 1、2 坐标或第 2、3 坐标后仍为类。
+\end{enumerate}
+由 $(E_\in)$ 得空类 $\varnothing=E\cap E^c$，再令 $\mathsf U=\varnothing^c$。
+于是 $\mathsf{Set}(x)$ 当且仅当 $x\in\mathsf U$。交与补还给出类的并、差与有限布尔组合。
+每个类都是 $\mathsf U$ 的子类：若 $x\in C$，则按集合定义 $x$ 必属于某个类，故 $x\in\mathsf U$。
+
+\begin{theorem}[谓词式类存在定理]
+若 $\varphi(x_1,\ldots,x_n,Y_1,\ldots,Y_m)$ 是只对集合量化的公式，则对任意类参数
+$Y_1,\ldots,Y_m$，存在类 $C$ 满足
+\[
+ \forall^{\mathsf{Set}}x_1\cdots\forall^{\mathsf{Set}}x_n\,
+ [(x_1,\ldots,x_n)\in C\leftrightarrow
+ \varphi(x_1,\ldots,x_n,Y_1,\ldots,Y_m)].
+\]
+\end{theorem}
+
+\begin{proof}
+先说明坐标重排。对任意二元组类 $A$ 及不同坐标 $i,j$，可构造 $n$ 元组类 $C^n_{ij}$，
+使成员条件为 $(x_i,x_j)\in A$。当 $n=3$ 时，$(E_{\times\mathsf U})$ 给出一个顺序；
+其余顺序由交换 $(1\,2)$ 和 $(2\,3)$ 生成的 $S_3$ 得到。$n=2$ 可先添入无关第三坐标，
+再用投影删去。一般 $n$ 时，先把 $x_i,x_j$ 并入相邻坐标，再逐个插入中间坐标并添上其余坐标；
+反向顺序由二元组类转置得到。每步只用乘积、坐标置换与投影公理。
+
+现在对公式结构归纳。把 $s=t$ 改写为
+$\forall^{\mathsf{Set}}y(y\in s\leftrightarrow y\in t)$，由外延公理保证等价；
+若成员原子式 $s\in t$ 的左项是类参数，或 $s,t$ 是同一变量，则改写成
+$\exists^{\mathsf{Set}}y(y=s\land y\in t)$。故只需处理左项为集合变量且与右项不同的
+成员原子式。$x_i\in Y_j$ 由限制相应坐标的乘积及重排表示；
+$x_i\in x_j$ 由成员关系类 $E$ 及重排表示。
+若公式为 $\neg\psi$，对表示 $\psi$ 的类取补；若为
+$\psi_1\land\psi_2$，取两表示类的交。否定与合取生成所有布尔联结词。
+若为 $\exists^{\mathsf{Set}}y\,\psi(\bar x,y)$，投影掉 $y$ 坐标即可。
+全称集合量词可由否定和存在量词定义，归纳完成。
+\end{proof}
+
+\paragraph{译编说明。}
+“谓词式”限制是关键：公式中不允许对类变量量化。若允许任意类量化，上述递归构造不再直接适用；
+集合量化与类量化的区分，使 NBG 能讨论真类而不允许任意真类成为集合。
 \end{document}
 
