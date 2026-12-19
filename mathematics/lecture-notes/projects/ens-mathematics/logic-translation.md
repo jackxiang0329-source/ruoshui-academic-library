@@ -44,3 +44,7 @@
 ### 本轮译编验收
 
 新增原稿 3.16–3.20：基数预备、向下 Löwenheim–Skolem 定理、可定义集及其在初等嵌入下的唯一延拓，并附两个原创习题解析。源码提交 `7e23c2f`；Actions [50509227975](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50509227975) 四文档 XeLaTeX 编译、工件上传及 PDF 发布成功。译稿 PDF 为18页 A4，末两页已渲染目视检查，正文公式未见裁切或重叠；本卷日志无排版警告、缺字或未定义命令。三卷导读页数为43、54、29页，仍有封面 Underfull 与 hyperref 警告，抽象代数卷另有书签数学字符警告。PDF 发布提交 `1144d07`。注意本轮目视发现自动编号深至 `3.6.0.0.1`，下一轮需统一层级编号格式。新增证明已做逐步逻辑检查，未经过独立数学终审；原稿仍为分阶段译编，非全文译本。
+
+### 本轮续译与复编验收
+
+本轮新增原稿 3.21–3.27：定义集沿初等嵌入的自然延拓、初等/无量词图示与判据、向上 Löwenheim–Skolem 定理及推论、向量空间例子、A. Robinson 联合嵌入定理；补充证明细节和原创习题解析。将 `\paragraph` 标题改为无编号样式，消除 ElegantBook 产生的过深层级编号。源码修订提交 `ac36585`；Actions [50511350845](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50511350845) 四文档构建、工件上传及 PDF 发布成功。译稿 19 页 A4，末两页渲染检查未见裁切、重叠或越界；译稿日志无 Overfull/Underfull、缺字或未定义控制序列。构建控制台仍有一条 `xdvipdfmx` 重复页面对象警告（`@page.1 already defined`），需后续定位。三卷导读页数43、54、29，仍有封面 Underfull 与部分 hyperref 书签警告。PDF 发布提交 `857aa39`。新增数学内容做了逻辑步骤检查，未经过独立数学终审；本译稿仍为分阶段译编，覆盖原稿至第 3.27 节，并非全文译本。
