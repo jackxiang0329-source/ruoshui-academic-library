@@ -565,3 +565,74 @@ for ident,key in {'8-XZ006':'C','8-PD005':'正确。','9-XZ005':'B',
     check(b7[ident]==key)
 print(f'第七批另通过 {checks-before} 项；七批累计 {checks} 项独立数学回归和客观题键检查。')
 
+
+# Batch 8: independent checks in alternate coordinates and special cases.
+before=checks
+b8={row[0]:row[6] for row in bank[135:150]}
+P=s.Matrix([2,0,0]);M=s.Matrix([Q(3,2),s.sqrt(3)*s.cos(t)/2,s.sqrt(3)*s.sin(t)/2])
+eq(M.dot(M),3);eq(M.dot(M-P),0)
+for fac in [-s.sqrt(6),s.sqrt(6)]:
+    endpoint=M+fac*(M-P)/(M-P).norm()
+    eq(endpoint.dot(endpoint),9)
+for k8 in [-3-s.sqrt(10),-3+s.sqrt(10)]:
+    hit=s.Matrix([(3-k8)/2,0,(k8+3)/2])
+    eq(hit[0]+hit[2],3)
+    eq((hit-s.Matrix([0,0,k8])).dot(hit-s.Matrix([0,0,k8])),4+k8**2)
+    eq(hit[0],hit[2]-k8)
+quad=x*x+2*y*y+3*z*z
+for sign8 in [-1,1]:
+    eq(quad.subs(z,sign8*x),2*(x*x+y*y+z*z).subs(z,sign8*x))
+spheref=x*x+2*y*y+4*z*z-4*a*z
+eq(spheref.subs(x*x,1-y*y-z*z),1+y*y+3*z*z-4*a*z)
+for av,nv,mv in [(0,0,1),(Q(3,4),Q(1,2),Q(1,4)),(Q(3,2),1,-2),(2,1,-4)]:
+    eq((1+3*z*z-4*a*z).subs({z:nv,a:av}),mv)
+eq((x*s.diff(x+2*y,x)+y*s.diff(x+2*y,y)),x+2*y)
+outside=s.sqrt(x*x+y*y)
+eq(x*s.diff(outside,x)+y*s.diff(outside,y),outside)
+m8=s.symbols('m8',nonnegative=True)
+f8=m8*(x*x+y*y)/2+x**4
+u8=s.symbols('u8',real=True)
+g8=f8.subs({x:x+t*u8,y:y+t*v},simultaneous=True)
+rem=s.expand(g8.subs(t,1)-g8.subs(t,0)-s.diff(g8,t).subs(t,0))
+eq(rem-m8*(u8**2+v**2)/2,u8**2*(6*x*x+4*x*u8+u8*u8))
+eq(6*x*x+4*x*u8+u8*u8,2*x*x+(2*x+u8)**2)
+rr=s.symbols('rr',positive=True)
+d8=1/s.sqrt(2)
+cap=rr**2*s.acos(d8/rr)-d8*s.sqrt(rr**2-d8**2)
+eq(cap.subs(rr,1),s.pi/4-Q(1,2))
+eq(s.limit(cap,rr,d8,dir='+'),0)
+eq(s.diff(cap,rr),2*rr*s.acos(d8/rr))
+polar=s.Matrix([s.sqrt(2*u)*s.cos(t),s.sqrt(2*u)*s.sin(t)])
+eq(polar.jacobian([u,t]).det(),1)
+for e8 in polar.subs(t,t+2*s.pi)-polar: eq(e8,0)
+eq(s.integrate(rr,(rr,1,2),(t,0,2*s.pi)),3*s.pi)
+# Lower-disk arcs, over one symmetric angular sector.
+R8=2*s.sin(t);h8=rr*(s.cos(t)+s.sin(t))
+eq(2*s.integrate(rr*h8,(rr,0,R8),(t,0,s.pi/4)),s.pi/2-1)
+eq(s.trigsimp(2*s.integrate(rr*h8**2/2,(rr,0,R8),(t,0,s.pi/4))),3*s.pi/8-Q(5,6))
+eq(s.integrate(t,(t,Q(1,2),1))*2*s.pi,3*s.pi/4)
+# Direct sphere flux by z as area coordinate: integral of field dotted with radial normal.
+fup=1+z;flo=1+z*z-z
+eq(s.integrate(fup,(z,0,1))*2*s.pi,3*s.pi)
+eq(s.integrate(flo,(z,-1,0))*2*s.pi,11*s.pi/3)
+r8=s.Matrix([x,y,z]);h8v=s.Matrix([a,u,v]);g8v=h8v.cross(r8)/2
+curl8=s.Matrix([s.diff(g8v[2],y)-s.diff(g8v[1],z),
+                s.diff(g8v[0],z)-s.diff(g8v[2],x),
+                s.diff(g8v[1],x)-s.diff(g8v[0],y)])
+for e8 in curl8-h8v: eq(e8,0)
+O8,B8,C8,D8=map(s.Matrix,[(0,0,0),(2,0,0),(1,1,1),(0,1,0)])
+vec8=((B8-O8).cross(C8-O8)+(C8-O8).cross(D8-O8))/2
+for e8,ans8 in zip(vec8,[-Q(1,2),-1,Q(3,2)]): eq(e8,ans8)
+for n8 in [4,9,16,25]:
+    a8=(-1)**n8/s.sqrt(n8);b8v=a8+Q(1,n8)
+    eq(b8v/a8,1+(-1)**n8/s.sqrt(n8))
+    eq((1+Q(1,2)**n8)-1,Q(1,2)**n8)
+for n8 in range(1,8):
+    coeff8=(s.log(1-x)**2/2).series(x,0,n8+1).removeO().coeff(x,n8)
+    eq(coeff8+Q(1,n8*n8),s.harmonic(n8)/n8)
+    check(s.harmonic(n8)/n8>s.harmonic(n8+1)/(n8+1))
+for ident,key in {'9-XZ006':'D','9-PD007':'正确。','10-PD007':'正确。',
+                  '11-XZ006':'C','12-XZ007':'A','12-PD007':'错误。'}.items():
+    check(b8[ident]==key)
+print(f'第八批另通过 {checks-before} 项；八批累计 {checks} 项独立数学回归和客观题键检查。')
+
