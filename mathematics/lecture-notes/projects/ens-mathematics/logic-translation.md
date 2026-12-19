@@ -41,6 +41,6 @@
 源码末次提交 `f4a7dd6`（此前主章提交 `97e1022`）。Actions [50508289168](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50508289168) 的四文档 XeLaTeX 编译、工件上传及 PDF 发布均成功。译稿共16页 A4；译稿日志无 Overfull/Underfull hbox/vbox、缺字或未定义控制序列。新增第13–16页已渲染检查，未见裁切、重叠或越界。三卷页数分别43、54、29；三卷日志仍有封面 Underfull hbox 和抽象代数卷书签数学字符警告。PDF 发布提交 `1cb0892` 已推送 main。本轮证明经过逐步逻辑检查，尚无独立数学终审。
 
 
-### 继续译编（待本轮构建验收）
+### 本轮译编验收
 
-新增原稿 3.16–3.20：基数预备、向下 Löwenheim–Skolem 定理与证明、可定义集及其在初等嵌入下的唯一延拓；另附两个原创习题解析。逐轮见证构造已标出公式数基数界与 Tarski–Vaught 判据的衔接。构建和视觉验收以本轮 Actions 结果为准。
+新增原稿 3.16–3.20：基数预备、向下 Löwenheim–Skolem 定理、可定义集及其在初等嵌入下的唯一延拓，并附两个原创习题解析。源码提交 `7e23c2f`；Actions [50509227975](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50509227975) 四文档 XeLaTeX 编译、工件上传及 PDF 发布成功。译稿 PDF 为18页 A4，末两页已渲染目视检查，正文公式未见裁切或重叠；本卷日志无排版警告、缺字或未定义命令。三卷导读页数为43、54、29页，仍有封面 Underfull 与 hyperref 警告，抽象代数卷另有书签数学字符警告。PDF 发布提交 `1144d07`。注意本轮目视发现自动编号深至 `3.6.0.0.1`，下一轮需统一层级编号格式。新增证明已做逐步逻辑检查，未经过独立数学终审；原稿仍为分阶段译编，非全文译本。
