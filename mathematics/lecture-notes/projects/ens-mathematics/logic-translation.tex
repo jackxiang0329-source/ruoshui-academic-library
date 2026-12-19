@@ -1797,5 +1797,116 @@ $\psi_1\land\psi_2$，取两表示类的交。否定与合取生成所有布尔�
 \paragraph{译编说明。}
 “谓词式”限制是关键：公式中不允许对类变量量化。若允许任意类量化，上述递归构造不再直接适用；
 集合量化与类量化的区分，使 NBG 能讨论真类而不允许任意真类成为集合。
+
+\section{集合公理、Russell 悖论与函数}
+
+对任意类 $X$，定义其并类
+\[
+ z\in\bigcup X\quad\Longleftrightarrow\quad
+ \exists^{\mathsf{Set}}y\,(y\in X\land z\in y).
+\]
+定义幂类 $\mathcal P(X)$ 为所有 $X$ 的集合子集所成之类：
+\[
+ x\in\mathcal P(X)\quad\Longleftrightarrow\quad
+ \forall^{\mathsf{Set}}y\,(y\in x\to y\in X).
+\]
+并集公理与幂集公理分别断言：若 $x$ 是集合，则 $\bigcup x$ 与 $\mathcal P(x)$ 也是集合。
+
+若 $F$ 是类，定义集合 $x$ 在 $F$ 下的像为
+\[
+ \operatorname{Im}_F(x):=\{y:\exists^{\mathsf{Set}}z\,(z\in x\land(z,y)\in F)\}.
+\]
+替换公理说，若 $F$ 对每个集合输入至多给出一个集合输出，则
+$\operatorname{Im}_F(x)$ 对每个集合 $x$ 仍是集合。注意这只要求函数性，不要求
+$F$ 对所有输入均有定义。
+
+\begin{proposition}[有界概括（分离）]
+若 $C$ 是类、$x$ 是集合，则 $C\cap x$ 是集合。
+\end{proposition}
+\begin{proof}
+由类存在定理，存在关系类 $D$，使 $(s,t)\in D$ 当且仅当 $s=t$ 且 $s\in C$。
+对每个集合 $s$，至多有一个集合 $t$ 满足该条件，故 $D$ 是函数类。
+其在 $x$ 上的像恰为 $C\cap x$；替换公理给出 $\mathsf{Set}(C\cap x)$。
+这就是分离原理：可从既有集合中按任意类性质筛选子集，但不会因此得到所有满足性质的对象组成的集合。
+\end{proof}
+
+无穷公理断言存在集合 $x$，使
+\[
+ \varnothing\in x
+ \quad\land\quad
+ \forall^{\mathsf{Set}}y\,(y\in x\to y\cup\{y\}\in x).
+ \tag{Inf}
+\]
+这里最初构造出的 $\varnothing$ 只是空类；无穷公理保证它是某个集合的元素，因此它自己也是集合。
+形式化有限集合构造时，可先由幂集得到 $\mathcal P(\varnothing)$，再用替换构造配对，
+最后用并集形成二元并。
+
+全体集合 $\mathsf U$ 不可能是集合。否则由有界概括，
+\[
+ R=\{x\in\mathsf U:x\notin x\}
+\]
+是集合，故 $R\in\mathsf U$；按定义又有
+$R\in R\leftrightarrow R\notin R$，矛盾。因此 $\mathsf U$ 是真类。
+这正是 Russell 悖论在类—集合区分中的化解：悖论类存在为类，却不能成为集合。
+
+\paragraph{译编勘误与公理范围。}
+原稿对幂类的成员条件把“$y\in x$”后的右侧误排为“$x\in X$”；应为 $y\in X$，
+上文按定义订正。替换公理的函数性条件末尾也有指标笔误，应为 $t_1=t_2$，而非
+$s_1=s_2$。原稿注明本章暂不加入选择公理与基础公理；因此原稿所称“$\mathsf U$
+满足 ZF”按其列出的外延、配对、分离、并集、幂集、替换及无穷公理理解。若采用把
+基础公理列入标准 ZF 的约定，还须另行假设基础公理。
+
+\section{积、函数与索引族}
+
+对类 $A,B$ 定义笛卡尔积
+\[
+ A\times B:=\{z:\exists^{\mathsf{Set}}x\in A\
+ \exists^{\mathsf{Set}}y\in B\ (z=(x,y))\}.
+\]
+若 $X,Y$ 是集合，则 $X\times Y$ 是集合。因为 $X\cup Y$ 是集合，且对
+$x\in X,y\in Y$，
+\[
+ \{x\},\{x,y\}\in\mathcal P(X\cup Y),\qquad
+ (x,y)=\{\{x\},\{x,y\}\}\in\mathcal P(\mathcal P(X\cup Y)).
+\]
+所以 $X\times Y\subseteq\mathcal P(\mathcal P(X\cup Y))$；由有界概括，$X\times Y$ 是集合。
+
+类 $A$ 到类 $B$ 的函数是 $A\times B$ 的子类 $F$，满足对每个集合 $x\in A$，
+存在唯一集合 $y\in B$ 使 $(x,y)\in F$。记作 $F:A\to B$，并以 $F(x)$ 表示该唯一输出。
+若 $I,X$ 是集合，则任一函数 $I\to X$ 是集合 $I\times X$ 的子集，故为集合；
+所有这类函数构成 $\mathcal P(I\times X)$ 的子集，也因此是集合。
+
+给定集合族 $(A_i)_{i\in I}$，定义
+\[
+ \prod_{i\in I}A_i
+ =
+ \{f:I\to\bigcup_{i\in I}A_i:
+   \forall i\in I,\ f(i)\in A_i\}.
+\]
+索引集上的并 $\bigcup_{i\in I}A_i$ 由替换与并集公理是集合；上述乘积是
+$\mathcal P(I\times\bigcup_{i\in I}A_i)$ 的子集，故也是集合。
+
+\paragraph{原创习题与解析}
+\textbf{题 31（类存在不等于集合存在）。} 说明谓词式类存在定理为何不蕴含任意性质定义的对象必组成集合。
+
+\emph{解。} 类存在定理只说对象组成一个类。集合还必须是某类的元素。若把全体集合 $\mathsf U$
+也当作集合，则 Russell 类
+$R=\{x\in\mathsf U:x\notin x\}$ 由分离成为集合，于是 $R\in R$ 当且仅当 $R\notin R$，
+矛盾。分离与替换只保证从既有集合中筛选子集或取函数像，不会把任意真类变成集合。
+
+\textbf{题 32（有序对的集合界）。} 证明对集合 $X,Y$，
+$X\times Y\subseteq\mathcal P(\mathcal P(X\cup Y))$。
+
+\emph{解。} 若 $x\in X,y\in Y$，则 $x,y\in X\cup Y$，所以
+$\{x\},\{x,y\}\subseteq X\cup Y$，从而二者属于 $\mathcal P(X\cup Y)$。
+因此 $(x,y)=\{\{x\},\{x,y\}\}$ 是 $\mathcal P(X\cup Y)$ 的子集，也就是
+$\mathcal P(\mathcal P(X\cup Y))$ 的元素。对所有 $x,y$ 取对即得所述包含；
+有界概括进一步说明 $X\times Y$ 本身为集合。
+
+\paragraph{原稿参考文献}
+[1] R. Cori 与 D. Lascar，《数学逻辑：课程与习题集》第二卷：递归函数、哥德尔定理、
+集合论与模型论，J.-L. Krivine 作序，Masson，1993。
+[2] M. Hils 与 F. Loeser，\emph{A First Journey through Logic}，
+Student Mathematical Library，第 89 卷，美国数学会，2019。
 \end{document}
 
