@@ -11541,3 +11541,43 @@ def qa107_revisions():
 qa107_revisions()
 
 print(f'第三十三批另通过 {checks-before_round33} 项；三十三批累计 {checks} 项数学回归和客观题键检查。')
+
+# R34: independent computations for the released revision.
+before_round34=checks
+def round34():
+    X,T,A,B=s.symbols('qa108x qa108t qa108a qa108b',real=True)
+    g=X*(1-X)**2/(1+X)
+    a=(s.sqrt(17)-3)/4
+    eq(s.diff(g,X),(1-X)*(1-3*X-2*X**2)/(1+X)**2)
+    eq(s.diff(g,X).subs(X,a),0)
+    eq(g.subs(X,0),0)
+    eq(g.subs(X,1),0)
+    check(g.subs(X,a).evalf()>g.subs(X,(s.sqrt(17)-1)/8).evalf())
+    eq((1-(T/2+X)**2)*(1-(T/2-X)**2),(1-T**2/4)**2-2*(1+T**2/4)*X**2+X**4)
+    for v in (Q(-2),Q(-5,4),Q(0),Q(1,2),Q(2)):
+        z=1-abs(v)/2
+        eq(((1-(v/2)**2)**2)**Q(3,2),(1-v*v/4)**3)
+        for w in (z/4,z/2,z):
+            p0,q0=v/2+w,v/2-w
+            exact=(1-p0**2)*(1-q0**2)
+            eq(exact,(1-v*v/4)**2-2*(1+v*v/4)*w**2+w**4)
+            check((exact<(1-v*v/4)**2)==(w!=0))
+    # Compute the exact remainder by integrating the polynomial in t=1−x.
+    for n in range(1,14):
+        w=s.Poly(s.expand((1-T)**n*(1+n*T)),T)
+        rem=sum(v/Q(j+1)**2 for (j,),v in w.terms())
+        eq(rem,2*sum(Q(1,k) for k in range(1,n+2))/(n+2)-Q(n,(n+2)**2))
+    P=(A**2+B**2)/2-(A**3+B**3)/3
+    eq(P.subs(B,1-A),Q(1,6))
+    for m in (1,2,4,8):
+        eq((Q(m*m-1,6)+P.subs({A:Q(3,7),B:Q(4,7)}))/m,Q(m,6))
+    d={r[0]:r for r in bank}
+    for ident,key in [('9-XZ007','D'),('9-XZ014','C'),('12-XZ015','A'),
+                      ('10-XZ021','C'),('12-XZ012','C'),('10-XZ016','B'),('12-XZ017','C')]:
+        r=d[ident]
+        check(r[6]==key and r[5].count(r'\opts')==1)
+    check('临界截尾量' in d['12-TK007'][4] and d['12-TK007'][6]=='$(1,2)$。')
+    check('二阶连续可微' in d['11-ZM020'][5])
+    check(r'只有 $\varphi(\pi)\ne0$' in d['12-JS016'][7])
+round34()
+print(f'第三十四批另通过 {checks-before_round34} 项；三十四批累计 {checks} 项数学回归和客观题键检查。')
