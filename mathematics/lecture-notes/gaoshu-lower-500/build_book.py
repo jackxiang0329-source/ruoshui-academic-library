@@ -86,6 +86,10 @@ def bank():
         assert Counter(x[1] for x in items)=={c:24 for c in CHAPTER}
         assert Counter(x[2] for x in items)=={t:24 for t in TYPES}
         assert Counter(x[3] for x in items)=={'H':72,'M':48}
+    if len(items)==135:
+        assert Counter(x[1] for x in items)=={c:27 for c in CHAPTER}
+        assert Counter(x[2] for x in items)=={t:27 for t in TYPES}
+        assert Counter(x[3] for x in items)=={'H':81,'M':54}
     if len(items)==500:
         assert len(groups)==50 and all(groups[c,t,d]==CAP[c][d=='M']
                                   for c in CHAPTER for t in TYPES for d in ('H','M'))
@@ -108,7 +112,7 @@ def make(items, output, answers=False):
             lines += [r'\section*{填空、单项选择与判断}']
         for j,(ident,c,t,d,topic,q,key,a) in enumerate(chapter):
             if split and j==objective:
-                lines += [r'\clearpage' if batch_size==2 else r'\Needspace{7\baselineskip}',
+                lines += [r'\clearpage' if batch_size==2 else r'\Needspace{10\baselineskip}',
                           r'\section*{计算与证明}']
             if not answers and len(chapter)>=18 and t=='ZM' and (j==0 or chapter[j-1][2]!='ZM'):
                 lines += [r'\Needspace{15\baselineskip}']

@@ -1,4 +1,4 @@
-"""Independent symbolic and numerical regressions for the first 25 examples."""
+"""Independent symbolic and numerical regressions for the lower-volume question bank."""
 from pathlib import Path
 from math import log, sqrt, fsum
 import sympy as s
@@ -481,4 +481,87 @@ for k,key in {'8-XZ005':'A','9-PD006':'错误。','10-XZ005':'C','10-PD005':'错
               '12-XZ006':'B','12-PD005':'正确。'}.items():
     check(b6[k]==key)
 print(f'第六批另通过 {checks-before} 项；六批累计 {checks} 项独立数学回归和客观题键检查。')
+
+
+# Batch 7: independent algebraic, quadrature and key regressions.
+before=checks
+b7={row[0]:row[6] for row in bank[120:135]}
+U=s.Matrix([1,0,1]); V=s.Matrix([0,1,2])
+r=lambda X: X*U+X**2*V
+vertex=Q(-1,5)
+for e in r(vertex)-s.Matrix([-Q(1,5),Q(1,25),-Q(3,25)]): eq(e,0)
+eq((U+2*vertex*V).dot(V),0)
+for e in r(vertex+t)+r(vertex-t)-2*r(vertex)-2*t**2*V: eq(e,0)
+n1=s.Matrix([1,1,0]);n2=s.Matrix([1,0,1]);D=s.Matrix([x,y,z])
+w1,w2=s.symbols('w1 w2')
+eq(n1.cross(n2).dot(n1.cross(n2)),3)
+check(s.solve(w1*n1-w2*n2,(w1,w2))=={w1:0,w2:0})
+P0=s.Matrix([1,Q(2,3),0]);A=s.Matrix([0,0,1]);B=s.Matrix([3,2,2])
+eq((P0-A).norm()+(P0-B).norm(),s.sqrt(22))
+for v0 in [-2,0,Q(1,2)]:
+    d1=s.sqrt(v0**2+1); d2=s.sqrt((v0-3)**2+4)
+    g=s.sqrt(d1**2+y**2)+s.sqrt(d2**2+(2-y)**2)
+    yi=2*d1/(d1+d2)
+    eq(s.diff(g,y).subs(y,yi),0)
+    check(s.diff(g,y,2).subs(y,yi).evalf()>0)
+    eq(g.subs(y,yi)**2,4+(d1+d2)**2)
+# Second-order implicit partials obtained directly from the analytic local branch.
+br=(-(1+x)+s.sqrt((1+x)**2+4*(x+y)))/2
+eq(br.subs({x:0,y:0}),0)
+for ns,value in [((x,),1),((y,),1),((x,x),-4),((x,y),-3),((y,y),-2)]:
+    eq(s.diff(br,*ns).subs({x:0,y:0}),value)
+ah=2/(3*s.sqrt(3));g=(x**2-1)**2-4*ah*x
+eq(s.diff(g,x)/4,(x+1/s.sqrt(3))**2*(x-2/s.sqrt(3)))
+eq(s.diff(g,x,2).subs(x,-1/s.sqrt(3)),0)
+check(s.diff(g,x,3).subs(x,-1/s.sqrt(3))!=0)
+check(s.diff(g,x,2).subs(x,2/s.sqrt(3))>0)
+rect=(x*x*y+x*y*y)/2
+eq(s.diff(rect,x,y),x+y)
+for u0,v0 in [(Q(1,3),Q(2,3)),(Q(1,2),1),(1,1)]:
+    eq(s.integrate(x+y,(y,0,v0),(x,0,u0)),rect.subs({x:u0,y:v0}))
+    eq(rect.subs({x:u0,y:v0}),u0*v0*(u0+v0)/2)
+eq(s.integrate((x-y)**2,(y,0,2-x),(x,0,2)),Q(4,3))
+eq(s.integrate(s.cos(t)**2-s.sin(t)**2,(t,0,2*s.pi)),0)
+eq((x*x-y*y).subs({x:Q(1,2),y:0}),Q(1,4))
+# Integrate in horizontal slices as an independent check.
+# At z<=1/2 the full xy>=1 base is available; from 1/2 to 1
+# two edge regions must be removed; past 1 the section is a square.
+base=3-s.log(4)
+edge=s.integrate(2-1/x,(x,Q(1,2),z))
+for pow7,target in [(0,Q(11,6)),(1,Q(9,8))]:
+    val=(s.integrate(z**pow7*base,(z,0,Q(1,2)))+
+         s.integrate(z**pow7*(base-2*edge),(z,Q(1,2),1))+
+         s.integrate(z**pow7*(2-z)**2,(z,1,2)))
+    eq(val,target)
+# Direct circle integration at the stated, larger contour.
+for c0 in [0,2]:
+    X=1+2*s.cos(t);Y=2*s.sin(t)
+    numer=s.expand_trig((X-c0)*s.diff(Y,t)-Y*s.diff(X,t))
+    denom=(X-c0)**2+Y**2
+    eq(numer/denom, Q(1,2)+Q(3,2)/denom)
+    xx=s.symbols('xx',real=True)
+    eq(2*s.integrate(1/((5+4*(1-c0))+(5-4*(1-c0))*xx**2),(xx,-s.oo,s.oo)),2*s.pi/3)
+R=s.Matrix([s.cos(t),s.sin(t),s.cos(t)+u])
+N=R.diff(t).cross(R.diff(u))
+eq(N.dot(s.Matrix([-R[0],-R[1],2*R[2]])),-1)
+for h0 in [0,2]:
+    rr=R.subs(u,h0)
+    Fx=s.Matrix([-rr[1]*rr[2],rr[0]*rr[2],0])
+    eq(s.integrate(Fx.dot(rr.diff(t)),(t,0,2*s.pi)),2*s.pi*h0)
+c7=s.symbols('c7',real=True);p7=x*(1-x)*(x-Q(1,2))
+eq(s.integrate((x-c7)**3*s.diff(p7,x)/3,(x,0,1)),(2*c7-1)/120)
+for nn in range(1,9):
+    af=(2/s.pi)*(s.integrate((s.pi/2-x)*s.cos(nn*x),(x,0,s.pi/2))+
+        s.integrate((x-s.pi/2)*s.cos(nn*x),(x,s.pi/2,s.pi)))
+    eq(af,8/(s.pi*nn**2) if nn%4==2 else 0)
+eq(s.diff(s.log(s.log(x)),x),1/(x*s.log(x)))
+check(s.diff(1/s.log(x),x).subs(x,2)<0)
+for aa,bb in [(Q(-1,3),2),(Q(2,3),Q(-4,3)),(1,1),(0,-2)]:
+    aa,bb=map(s.sympify,(aa,bb))
+    eq(max(aa,bb),(aa+bb+abs(aa-bb))/2)
+    eq(min(aa,bb),(aa+bb-abs(aa-bb))/2)
+for ident,key in {'8-XZ006':'C','8-PD005':'正确。','9-XZ005':'B',
+                  '10-PD006':'错误。','11-XZ005':'A','12-PD006':'错误。'}.items():
+    check(b7[ident]==key)
+print(f'第七批另通过 {checks-before} 项；七批累计 {checks} 项独立数学回归和客观题键检查。')
 
