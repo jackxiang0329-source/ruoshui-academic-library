@@ -5,7 +5,7 @@
 ## 逻辑卷 · 已实编的阶段稿
 
 - [中文审校 PDF](logic-translation.pdf) · [ElegantBook 源码](logic-translation.tex)
-- 原著：Silvain Rideau-Kikuchi, [*Logique*](https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf)，2024-12-11，55 页。本版覆盖原稿第 1–13 页的第 1.1、1.2、2.1、2.2 节，包含备注 2.12。2.2 节为超积、Łoś 定理及其一阶紧致性应用。
+- 原著：Silvain Rideau-Kikuchi, [*Logique*](https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf)，2024-12-11，55 页。本版覆盖原稿第 1–17 页的第 1.1、1.2、2.1、2.2、3.1–3.15 节，包含备注 2.12。第 3 章译编初等等价、结构嵌入、初等嵌入、子结构及 Tarski–Vaught 判据。
 - 原著首页明确标注 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。本中文译编同许可发布，保留署名、来源、版本及改动说明。译文与原创补证、习题、勘误分开标识；未经原作者审定。
 - 勘误或澄清：布尔子代数的补封闭，主滤子的非零条件，布尔环理想的吸收条件，命题真值函数的交并次序，紧致性论证中否定的前提范围，以及约束变量换名的无捕获条件。
 - 新增材料包括 Stone 对偶的逆像方向、自由布尔代数的有限极小项证明，以及六道原创习题和解析。本次继续译入原稿 2.2 节，并添加三个明确标为原创的习题及解析。译编补证覆盖商关系的传递性、函数与关系解释的良定义、Łoś 定理按公式构造归纳，及紧致性证明中滤子基的有限交性质。存在量词见证和超滤子扩张所需选择原则另行标明。
@@ -29,3 +29,8 @@
 ### 本轮编译验收
 
 译稿源文件提交 `84ccdf0`；新增译入原稿第 2.2 节后，GitHub Actions 构建 [50504757188](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50504757188) 成功。`pdfinfo` 验证译稿 PDF 为 12 页 A4；译稿自身日志未发现 Overfull/Underfull hbox/vbox、缺字或未定义控制序列。已渲染并目视检查新增页 9–12，正文、公式、目录和页码未见裁切、重叠或越界。三卷并行重编为43、54、29页。其他卷日志仍有封面 Underfull hbox（各一处），抽象代数卷另有两条 PDF 书签数学字符警告；这些不是本次译稿新增警告，留作后续排版清理。PDF 发布提交 `a29c574` 已推送 main。
+
+
+### 新增译编（待本轮构建验收）
+
+已继续译入原稿第 3.1–3.15 节：理论的完备性、同态与嵌入、量词无关公式判据、初等嵌入、同构初等性、超积对角嵌入、子结构及 Tarski–Vaught 见证判据。对原稿证明补出公式归纳步骤，并添加嵌入反例、非初等子结构及见证判据习题。构建状态以本轮 Actions 结果为准。
