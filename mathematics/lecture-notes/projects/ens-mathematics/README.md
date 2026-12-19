@@ -6,7 +6,7 @@
 
 计划：集合与映射、群、商群、群作用、Sylow 定理、环与理想、模、域扩张、伽罗瓦理论、表示论。后续扩展至分析、几何、数论、概率等方向。
 
-验收状态（2026-12-19）：上一版双卷已实编发布，本次扩充源码提交后由 GitHub Actions 重新编译。构建通过不等于原稿全译或数学终审。
+验收状态（2026-12-19）：本轮双卷已通过 GitHub Actions 的 ElegantBook / XeLaTeX 实编并发布至 main。构建通过不等于原稿全译或数学终审。
 
 ## 当前进度
 
@@ -19,4 +19,4 @@
 
 ## 构建与译编验收
 
-双卷 XeLaTeX 工作流位于 `.github/workflows/ens-mathematics.yml`。最近已核验的上一版构建 [50491359582](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50491359582) 成功，`pdfinfo` 确认抽象代数卷23页、数理逻辑卷16页，发布提交 `c025955`。本轮 PDF 以新构建结果为准。PDF：[抽象代数卷](main.pdf)、[数理逻辑卷](logic.pdf)。工作流会拒绝过期源码构建，并在并发推送时重试发布。原创补充不计作原稿译文；公式及证明仍需逐章独立复核。
+双卷 XeLaTeX 工作流位于 `.github/workflows/ens-mathematics.yml`。本轮构建 [50491913678](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50491913678) 成功，`pdfinfo` 确认抽象代数卷26页、数理逻辑卷19页（合计45页），源码提交 `931aa24`，PDF 发布提交 `a3fe4b5`。构建日志未检出 Overfull \\hbox、Missing character 或 Undefined control sequence。PDF：[抽象代数卷](main.pdf)、[数理逻辑卷](logic.pdf)。工作流会拒绝过期源码构建，并在并发推送时重试发布。原创补充不计作原稿译文；公式及证明仍需逐章独立复核。
