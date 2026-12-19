@@ -8693,15 +8693,7 @@ def check_r27_c12():
     from fractions import Fraction as F
     import mpmath as mp
 
-    # TK013: exact independent convolution and sign of the cubic correction.
-    for m in range(1, 20):
-        from_product = sum(F((-1)**k,k*(2*m-k)) for k in range(1,2*m))
-        from_harmonic = -sum(F(1,k) for k in range(m,2*m))/m
-        eq(from_product,from_harmonic)
-    with mp.workdps(50):
-        m=3000
-        coeff=-mp.fsum(1/mp.mpf(k) for k in range(m,2*m))/m
-        check(abs(m**3*(coeff+mp.log(2)/m+1/(4*mp.mpf(m)**2))+mp.mpf(1)/16)<mp.mpf('0.00005'))
+    # Historical TK013 convolution checks retired in R36; see round36().
 
     # TK017: exact polynomial moments and a direct asymptotic evaluation by the series.
     for n in range(1,13):
@@ -11623,3 +11615,62 @@ def round35():
     check('黎曼和' in d['12-TK010'][7] and r'c\downarrow0' in d['12-TK010'][5])
 round35()
 print(f'第三十五批另通过 {checks-before_round35} 项；三十五批累计 {checks} 项数学回归和客观题键检查。')
+
+# R36: derive sample answers by exact arithmetic from the definitions, not the book formulas.
+before_round36=checks
+def round36():
+    from fractions import Fraction as F
+    def value(a,t):
+        pos=t%1
+        visited={}
+        digits=[]
+        while pos not in visited:
+            visited[pos]=len(digits)
+            digits.append(min(pos,1-pos))
+            pos=3*pos%1
+        k=visited[pos]
+        return (sum(a**i*d for i,d in enumerate(digits[:k]))
+                +sum(a**i*digits[i] for i in range(k,len(digits)))/(1-a**(len(digits)-k)))
+    x0=F(1,4)
+    for a in (F(1,9),F(1,4),F(1,3),F(2,5),F(2,3),F(13,14)):
+        for m in range(23):
+            h=F(1,4*3**m)
+            observed=(value(a,x0+h)-value(a,x0))/h
+            eq(observed,1/(1+3*a)+(-3*a)**m*(1/(1-a)-1/(1+3*a)))
+            if a==F(1,3):
+                eq(observed,F(3,2) if m%2==0 else -F(1,2))
+    x,y,u,v,a,t=s.symbols('qa110x qa110y qa110u qa110v qa110a qa110t',real=True)
+    G=(u+v-1)**2+a*u*v+u-v
+    H=s.hessian(G,(u,v))
+    eq(H.det(),-a*(a+4))
+    eq((G.subs(a,4).subs({u:F(1,2)-3*v})-G.subs({a:4,u:F(1,2),v:0})).expand(),-8*v*v)
+    eq(G.subs({a:-4,u:t,v:t}).expand(),1-4*t)
+    e=s.symbols('qa110e',positive=True)
+    eq(2*s.integrate((1-t/e)/e,(t,0,e)),1)
+    for m in (1,2,3,4,5):
+        eq(s.integrate(t**(m-1)*s.diff((t*t-1)**m,t,m-1),(t,-1,1)),
+           -s.factorial(m-1)*s.integrate((1-t*t)**m,(t,-1,1)))
+    eq(2*s.integrate(t*t-t**4,(t,-1,1))**2,F(32,225))
+    for m in range(2,12):
+        P=sum((-1)**j*s.binomial(m,2*j)*x**(m-2*j)*y**(2*j) for j in range(m//2+1))
+        eq(s.diff(P,x,2)+s.diff(P,y,2),0)
+        eq(P.subs(y,0),x**m)
+    R=9*t*(1-t)/(1+15*t)
+    eq(R.subs(t,(1-t)/(1+15*t)),R)
+    eq(F(9,25)-R,9*(5*t-1)**2/(25*(1+15*t)))
+    for sign in (-1,1):
+        b=s.symbols('qa110b')
+        d=s.symbols('qa110d',real=True)
+        tau=2+b*d
+        coeff=(1-tau*s.cos(2*d)+s.cos(4*d))/(-s.sin(4*d)/4)
+        eq(s.limit(coeff,d,0,dir='+' if sign>0 else '-'),b)
+    assert_key={r[0]:r[6] for r in bank}
+    for k,w in {'9-XZ004':'B','9-XZ005':'B','9-XZ006':'D','9-XZ013':'B',
+                '9-XZ019':'A','9-XZ020':'B','11-XZ018':'B'}.items():
+        check(assert_key[k]==w)
+    rows={r[0]:r for r in bank}
+    check('折线级数' in rows['12-TK013'][4] and '$3/2$' in rows['12-TK013'][6])
+    check('二阶偏导数矩阵' in rows['9-JS016'][7] and '一半' in rows['9-JS016'][7])
+    check('圆心为 $(x_0,y_0,0)$' in rows['11-PD015'][7])
+round36()
+print(f'第三十六批另通过 {checks-before_round36} 项；三十六批累计 {checks} 项数学回归和客观题键检查。')
