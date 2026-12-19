@@ -20,7 +20,7 @@
 
 本轮推进：新增代数几何素谱与有限扩张纤维、紧致性及类型空间、ACVF 嵌入引理应用导读，三卷均已实编发布。
 
-本轮新增局部模不变量、序数归纳与 Hensel 简单根提升章节；构建待验收。
+本轮新增局部模不变量、序数归纳与 Hensel 简单根提升章节，已通过构建。
 
 ## 已核实开放许可的原稿
 
@@ -42,3 +42,5 @@
 本轮提交 `b904d1b` 新增代数几何与模型论前置内容。构建记录 [50500206004](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50500206004) 成功，三卷页数分别39、47、25页，合计111页；PDF 发布提交 `aacdb1c` 已推送 main。最终日志无溢出警告、缺失字符或未定义控制序列。新增章节未做独立终审及逐页视觉检查；项目授权原稿仍为分阶段译编。
 
 本轮源码提交 `0f76426`；构建 [50500955754](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50500955754) 成功，三卷40、48、26页，总计114页，PDF 发布提交 `9cdbc14` 已推送 main。最终构建日志无 Overfull hbox/vbox、Missing character 或 Undefined control sequence。新增证明与习题已做静态数学检查，尚未进行独立终审及逐页视觉检查。ACVF 完整极大延拓与一般伪柯西滤子证明仍待继续；目前所增内容明确属于应用导读，不代表完成量词消去证明。
+
+本轮源码提交 `8605dd3`，新增局部环与有限模、序数归纳导读及 Hensel 引理的 Newton 迭代证明。构建 [50501641962](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50501641962) 成功，三卷41、49、27页，合计117页；PDF 发布提交 `49efa8d` 已推送 main。最终日志未报告排版溢出、缺字或未定义命令。新增计算复核包括 ${$7 进平方根 Newton 一步满足模49方程；尚未进行独立数学终审与逐页视觉检查。Hensel 证明只适用于文中所述完备离散赋值环；授权原稿仍为分阶段译编。
