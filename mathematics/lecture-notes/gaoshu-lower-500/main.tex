@@ -93,9 +93,22 @@
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
       \small\color{ink}\textbf{复习要点}\par\nobreak\noindent\color{muted}#1
     \end{minipage}}}\par\addvspace{6pt}}
-\newcommand{\Question}[4]{\par\addvspace{12pt}\Needspace{4\baselineskip}\noindent
+\newcommand{\QuestionBlock}[4]{\noindent
   \hypertarget{q:#1}{}\hyperlink{a:#1}{\textbf{\color{ink}#1}}\enspace{\textbf{#2}}\hfill
   \ExerciseDifficulty{#3}\par\nopagebreak[4]\noindent#4\par}
+\newcommand{\Question}[4]{\par\addvspace{12pt}\Needspace{4\baselineskip}%
+  \QuestionBlock{#1}{#2}{#3}{#4}}
+% Keep a normal choice stem and its options together without tightening either.
+% An exceptionally tall stem may have to turn a page; its options remain boxed.
+\newbox\choicequestionbox
+\newcommand{\ChoiceQuestion}[4]{\par\addvspace{12pt}%
+  \setbox\choicequestionbox=\vbox{\hsize=\linewidth
+    \QuestionBlock{#1}{#2}{#3}{#4}}%
+  \ifdim\dimexpr\ht\choicequestionbox+\dp\choicequestionbox\relax<.50\textheight
+    \box\choicequestionbox
+  \else
+    \Needspace{8\baselineskip}\unvbox\choicequestionbox
+  \fi}
 \newcommand{\AnswerBlock}[6]{\noindent
   \hypertarget{a:#1}{}\hyperlink{q:#1}{\textbf{\color{ink}#1}}\enspace{\textbf{#2}}\hfill\ExerciseDifficulty{#3}\par\nopagebreak[4]%
   \noindent\SolutionTopic{#4}\par\nopagebreak[4]%

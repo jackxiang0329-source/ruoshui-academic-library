@@ -179,6 +179,9 @@ def layout_text(text, solution=False):
                 lambda m:m[1]+r'\['+m[2]+r'\text{，}\]',text)
     # Keep this short notation note together rather than opening a page on half a phrase.
     text=text.replace('记上划线为面积平均。',r'\mbox{记上划线为面积平均。}')
+    # Keep the complete short phrase with its inline second differential.
+    text=re.sub(r'故二次微分为\s+(\$(?:\\.|[^$]){1,80}\$)(。)',
+                lambda m: r'\mbox{故二次微分为 '+m[1]+m[2]+'}',text)
     # Bind a concluding lead to its short inline formula (including page turns).
     text=re.sub(r'(恰为|即为|等于|可写为|分别为|得到|可得|所以)\s+(\$(?:\\.|[^$]){1,45}\$)(?=[。；，！？])',r'\1~\2',text)
     # Keep a chained extremum value with its Chinese lead across a page boundary.
@@ -246,10 +249,8 @@ def make(items, output, answers=False, pagebreaks=(), closing=()):
             lines += [r'\Needspace{12\baselineskip}',r'\pdfbookmark[1]{'+label+'题}{'+bookmark+'}',
                       r'\section*{'+label+'题}']
             for ident,_,_,d,topic,q,key,a in group:
-                if not answers and ident in pagebreaks:
+                if (not answers and ident in pagebreaks) or (answers and ident in closing):
                     lines += [r'\clearpage']
-                if not answers and typ=='XZ':
-                    lines += [r'\Needspace{8\baselineskip}']
                 data=[ident,label,{'H':'压轴','M':'较难综合'}[d]]
                 if answers:
                     data += [topic,layout_text(key),layout_text(a,solution=True)]
@@ -260,7 +261,7 @@ def make(items, output, answers=False, pagebreaks=(), closing=()):
                         q=re.sub(r'(\\blank\s*\$)\s*[。．.]\s*$',r'\1',q)
                     data += [layout_text(close_choices(q) if typ=='XZ' else q)]
                 command = (r'\ClosingAnswer' if answers and (ident==final_id or ident in closing) else
-                           r'\Answer' if answers else r'\Question')
+                           r'\Answer' if answers else r'\ChoiceQuestion' if typ=='XZ' else r'\Question')
                 lines += [command+''.join('{'+v+'}' for v in data)]
     output.write_text('\n'.join(lines)+'\n')
 
@@ -330,7 +331,7 @@ def choose_answer_closings(doc):
         prev,last=doc[tail-1],doc[tail]
         h=prev.rect.height
         a,b=body_row_bottoms(prev),body_row_bottoms(last)
-        if not a or not b or b[-1]>h*.18:
+        if not a or not b or b[-1]>h*.21:
             continue
         chapter_hits=[(v['page'],h-v['to'][1],k[2:]) for k,v in names.items()
                       if k.startswith(f'a:{c}-') and 'to' in v]
@@ -406,13 +407,18 @@ def build(items,balance=True):
     if balance and len(items)==500:
         plans=choose_tail_breaks(doc)
         closings=choose_answer_closings(doc)
-        if plans or closings:
-            candidate=out/'native-balanced'
+        # Try jointly first. If one incompatible question-tail plan spoils a
+        # good answer-tail fit, retry just the answers against the same proof.
+        trials=[(plans,closings)] if plans or closings else []
+        if plans and closings:
+            trials.append(({},closings))
+        candidate=out/'native-balanced'
+        for qplan,aplan in trials:
             try:
-                typeset(items,candidate,[i for i,_ in plans.values()],
-                        [i for i,_ in closings.values()])
+                typeset(items,candidate,[i for i,_ in qplan.values()],
+                        [i for i,_ in aplan.values()])
                 with fitz.open(candidate/'main.pdf') as proposed:
-                    adopt=accept_tail_breaks(doc,proposed,plans,closings)
+                    adopt=accept_tail_breaks(doc,proposed,qplan,aplan)
             except RuntimeError as exc:
                 print('章尾试排保留原稿：'+str(exc)[-180:])
                 adopt=False
@@ -421,9 +427,10 @@ def build(items,balance=True):
                 shutil.rmtree(job)
                 candidate.rename(job)
                 doc=fitz.open(job/'main.pdf')
-                accepted=[ident for ident,_ in plans.values()]
-                accepted_answers=[ident for ident,_ in closings.values()]
-            elif candidate.exists():
+                accepted=[ident for ident,_ in qplan.values()]
+                accepted_answers=[ident for ident,_ in aplan.values()]
+                break
+            if candidate.exists():
                 shutil.rmtree(candidate)
     doc.close()
     return finish_build(items,job,accepted,accepted_answers)
