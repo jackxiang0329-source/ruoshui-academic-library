@@ -88,3 +88,6 @@
 
 
 本轮授权逻辑译稿继续原稿第 4.2 节，完成至一阶逻辑完备性定理：代入引理、量词与等号演算、句法代数、全称完备超滤子、项模型、Baire–Čech 定理与完备性证明，并附原创习题解析。源码提交 `ed13eeb`；Actions [50521984808](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50521984808) 四文档编译与 PDF 发布成功。译稿32页 A4，末三页目视检查正常；译稿构建日志无溢出、缺字或未定义控制序列。其余三卷 PDF 为43、54、29页，仍有封面 Underfull 警告，代数卷另有书签字符警告。PDF 发布提交 `562ee6f`。译稿当前覆盖原稿至第37页、§4.2；新增证明未独立终审，全文翻译尚未完成。
+
+
+本轮继续第三卷《赋值域的模型论》：译编并扩写 Rideau-Kikuchi 原稿 §3.1，涵盖多项式商差、简单根与 Newton 型 Hensel 判据、互素因式提升、球完备/完备推出 Hensel 性、Hensel 化及泛性质、球完备与极大完备、球完备即时扩张及 Hensel 化即时性，并补充习题解析。原稿网页 PDF 文本抽取中命题 3.1.3(iii)、(x) 公式损坏，本轮未猜补；命题 3.1.5 证明的简单根条件按后续 Newton 论证校为导数剩余非零，正文已说明。源码提交 \`471e8d6\`；Actions [50532380429](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50532380429) 四文档实编、工件上传和 PDF 发布均成功，PDF 提交 \`d7714ca\`。赋值域 PDF 37 页 A4；日志无 Overfull、缺字或未定义控制序列，仍有原封面 Underfull hbox。新增证明尚未经独立数学终审或本轮逐页目视验收；§3.1 尚属选段译编，不代表原稿全节逐字译完。
