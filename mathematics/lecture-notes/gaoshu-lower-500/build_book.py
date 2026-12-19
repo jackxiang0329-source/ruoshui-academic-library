@@ -15,6 +15,13 @@ VENDOR = ROOT.parents[2] / 'vendor' / 'elegantbook' / '4.7'
 TYPES = dict(TK='填空', XZ='单项选择', PD='判断', JS='计算', ZM='证明')
 CHAPTER = {8:'向量代数与空间解析几何', 9:'多元函数微分法及其应用',
            10:'重积分', 11:'曲线积分与曲面积分', 12:'无穷级数'}
+CHAPTER_GUIDE = {
+    8: '先画清空间对象与方向。距离题区分有向量和距离的绝对值；参数改变时，分别处理相交、相切与退化。',
+    9: '先判定义域和边界，再用偏导数、全微分或乘子条件。判极值不能只列驻点；退化时应回到原函数作估计。',
+    10: '先画投影，再写积分限。换元要核对区域、覆盖次数与雅可比；求质量矩时，别把体积和密度混为一谈。',
+    11: '先标曲线的方向和曲面的法向，再选格林、高斯或斯托克斯公式。遇到开面，封闭前先记清补面的方向和贡献。',
+    12: '半径和两个端点分开判断；估计截断误差时，先弄清绝对收敛能否使用，不能把逐点极限直接换进和号。',
+}
 CAP = {8:(9,7), 9:(15,9), 10:(13,8), 11:(13,8), 12:(10,8)}
 
 def run(*cmd, cwd=ROOT):
@@ -163,6 +170,10 @@ CUES=re.compile(r'^(?:再(?:将|对|看|求|考察|设|取|令|用|由|证)|接�
 def layout_text(text, solution=False):
     # Preserve punctuation as part of a display, instead of leaving an orphan text line.
     text=DISPLAY_PUNCT.sub(lambda m: m[1]+m[2].rstrip()+r'\text{'+m[4]+'}'+m[3],text)
+    # A display has one closing sentence mark, not one per cases row plus another outside.
+    text=text.replace(r'.\end{cases}\text{。}',r'\end{cases}\text{。}')
+    # Bind a concluding lead to its short inline formula (including page turns).
+    text=re.sub(r'(恰为|即为|等于|可写为|分别为|得到|可得|所以)\s+(\$(?:\\.|[^$]){1,45}\$)(?=[。；，！？])',r'\1~\2',text)
     if not solution:
         return text
     # Only break between complete prose sentences. Math and brace groups are atomic.
@@ -208,6 +219,8 @@ def make(items, output, answers=False):
         if not chapter:
             continue
         lines+=[r'\chapter{'+name+'}']
+        if not answers:
+            lines += [r'\ChapterGuide{'+CHAPTER_GUIDE[c]+'}']
         for typ,label in TYPES.items():
             group=sorted((r for r in chapter if r[2]==typ),key=lambda r:r[0])
             if not group:
@@ -215,7 +228,7 @@ def make(items, output, answers=False):
             lines += [r'\Needspace{9\baselineskip}',r'\section*{'+label+'题}']
             for ident,_,_,d,topic,q,key,a in group:
                 if not answers and typ=='XZ':
-                    lines += [r'\Needspace{10\baselineskip}']
+                    lines += [r'\Needspace{8\baselineskip}']
                 data=[ident,label,{'H':'压轴','M':'较难综合'}[d]]
                 if answers:
                     data += [topic,layout_text(key),layout_text(a,solution=True)]
