@@ -551,4 +551,36 @@ $\mathrm{rv}(a-e_i)=\mathrm{rv}(b-e_i)$，
 证明一元公式定义的集合有限或余有限。量词消去后只需考虑有限个多项式等式的布尔组合。非零多项式根集有限，零多项式根集为 $K$；由有限个有限集的并仍有限，取补后为余有限。
 \paragraph{部分嵌入为何足够}
 若理论消去量词，证明任意部分嵌入初等。任意公式可替换成等价无量词公式；无量词公式由原子公式经布尔联结组成，嵌入保持原子式及其否定，所以保持全部无量词公式。
+
+\chapter{Hensel 引理与简单根提升}
+\section{完备离散赋值环中的 Newton 迭代（原创导读）}
+设 $(A,\mathfrak m)$ 为完备分离的离散赋值环，极大理想 $\mathfrak m=(\pi)$，分式域为 $K$。对 $f\in A[X]$，若 $a_0\in A$ 满足
+$f(a_0)\in\mathfrak m$ 且 $f'(a_0)\notin\mathfrak m$，则存在唯一 $a\in A$ 满足
+$f(a)=0$ 且 $a\equiv a_0\pmod{\mathfrak m}$。
+此为简单根形式的 Hensel 引理。
+构造 Newton 序列。若 $a_n$ 已使 $f(a_n)\in\mathfrak m^{2^n}$ 且导数仍为单位，定义
+\[
+ a_{n+1}=a_n-\frac{f(a_n)}{f'(a_n)}.
+\]
+商属于 $\mathfrak m^{2^n}$，故 $a_{n+1}\equiv a_n\pmod{\mathfrak m^{2^n}}$。Taylor 展开给出
+$f(a_n+h)=f(a_n)+f'(a_n)h+h^2g$，其中 $g\in A$。代入 $h=-f(a_n)/f'(a_n)$，前两项抵消，故
+$f(a_{n+1})\in\mathfrak m^{2^{n+1}}$。又 $a_{n+1}\equiv a_0\pmod{\mathfrak m}$，导数的剩余类不变，仍为单位。
+差序列满足 $v(a_{n+1}-a_n)\ge2^n v(\pi)$，所以是柯西序列。完备性给出极限 $a\in A$。多项式连续且 $f(a_n)\to0$，因此 $f(a)=0$，并且 $a\equiv a_0\pmod{\mathfrak m}$。
+唯一性：若 $a,b$ 是同余于 $a_0$ 的根，则
+$0=f(a)-f(b)=(a-b)(f'(b)+(a-b)g)$。
+括号内元素模 $\mathfrak m$ 等于 $f'(a_0)$，是单位；整环中消去得 $a=b$。这个证明使用离散赋值环完备性，不自动推广到任意非离散值群的球完备性。
+\section{多根因式分解形式}
+更一般地，设首一多项式 $f\in A[X]$ 的模 $\mathfrak m$ 约化满足
+$\bar f=\bar g\,\bar h$，其中 $\bar g,\bar h$ 首一且互素，则存在唯一首一 $g,h\in A[X]$ 满足 $f=gh$，并分别约化为 $\bar g,\bar h$。
+证明可逐次构造模 $\mathfrak m^n$ 的提升。若已有 $f\equiv gh\pmod{\mathfrak m^n}$，误差除以 $\pi^n$ 后取剩余类 $\bar e$。寻找次数低于 $\deg g,\deg h$ 的修正 $\bar u,\bar v$，使
+$\bar e=\bar u\bar h+\bar v\bar g$。映射
+$(u,v)\mapsto u\bar h+v\bar g$
+从次数限制的多项式对到次数低于 $\deg f$ 的多项式空间是线性同构：核为零由互素性给出，维数相同。故修正存在且唯一。迭代系数构成完备柯西序列，极限给出因式分解；同一修正唯一性逐阶推出整体唯一。
+若某因子次数为零，采用零维多项式空间即可，论证仍成立。该结果称为 Hensel 因式分解形式。
+\section{例题与详解}
+\paragraph{平方根提升}
+在 $\mathbb Z_7$ 中求同余于 $2$ 模 $7$ 的方程 $x^2-11=0$ 的根。初值 $a_0=2$，$f(a_0)=-7\in7\mathbb Z_7$，$f'(a_0)=4$ 为单位。Newton 一步得
+$a_1=2-(-7)/4=15/4$，模 $49$ 化为 $16$（因为 $4^{-1}\equiv37\pmod{49}$，$2+7\cdot37\equiv16$）。验证 $16^2-11=245\equiv0\pmod{49}$。继续迭代给出唯一的 $\mathbb Z_7$ 根。这里分数 $15/4$ 在 $\mathbb Z_7$ 中有意义，因为 $4$ 是单位。
+\paragraph{不可提升的重根}
+方程 $x^2=0$ 模 $5$ 有根 $x=0$，但导数在该根处为零。Hensel 简单根条件不适用；虽然此方程当然有 $\mathbb Z_5$ 根，不能从这一例推出所有重根都能以同样唯一性方式提升。条件的作用是保证每一步导数可逆，并排除不同提升。
 \end{document}
