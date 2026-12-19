@@ -18,7 +18,7 @@
 
 本轮新增代数几何局部观点及 Löwenheim--Skolem 定理导读，已通过三卷实编。
 
-本轮推进：新增代数几何素谱与有限扩张纤维、紧致性及类型空间、ACVF 嵌入引理应用导读；构建待验收。
+本轮推进：新增代数几何素谱与有限扩张纤维、紧致性及类型空间、ACVF 嵌入引理应用导读，三卷均已实编发布。
 
 ## 已核实开放许可的原稿
 
@@ -38,3 +38,5 @@
 本轮新增 4 章、26 节、23,637 个 LaTeX 源码字符（译编与原创合计），源码提交 `6d01e5f`。实际构建 [50499277120](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50499277120) 成功，`pdfinfo` 确认三卷38、46、25页，合计109页（上一轮94页），PDF 发布提交 `4a3b26a` 已实际推送 main。最终日志无 Overfull hbox/vbox、Missing character 或 Undefined control sequence。新增证明逐段推敲、LaTeX 环境配对及有限域多项式乘积16,101组验算、42个半整值代表的区分检查及迹与范数算例复核。尚未完成独立数学终审或逐页视觉检查。逻辑卷第二不完备性定理依赖标准导出条件，NBG 有限类公理推导仅概述；赋值域卷一般伪柯西滤子与完整 ACVF 量词消去尚待继续。两卷许可原稿均尚非逐条完整译本。
 
 本轮提交 `b904d1b` 新增代数几何与模型论前置内容。构建记录 [50500206004](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50500206004) 成功，三卷页数分别39、47、25页，合计111页；PDF 发布提交 `aacdb1c` 已推送 main。最终日志无溢出警告、缺失字符或未定义控制序列。新增章节未做独立终审及逐页视觉检查；项目授权原稿仍为分阶段译编。
+
+本轮源码提交 `0f76426`；构建 [50500955754](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50500955754) 成功，三卷40、48、26页，总计114页，PDF 发布提交 `9cdbc14` 已推送 main。最终构建日志无 Overfull hbox/vbox、Missing character 或 Undefined control sequence。新增证明与习题已做静态数学检查，尚未进行独立终审及逐页视觉检查。ACVF 完整极大延拓与一般伪柯西滤子证明仍待继续；目前所增内容明确属于应用导读，不代表完成量词消去证明。
