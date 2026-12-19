@@ -102,6 +102,10 @@ def bank():
         assert Counter(x[1] for x in items)=={c:36 for c in CHAPTER}
         assert Counter(x[2] for x in items)=={t:36 for t in TYPES}
         assert Counter(x[3] for x in items)=={'H':108,'M':72}
+    if len(items)==195:
+        assert Counter(x[1] for x in items)=={c:39 for c in CHAPTER}
+        assert Counter(x[2] for x in items)=={t:39 for t in TYPES}
+        assert Counter(x[3] for x in items)=={'H':117,'M':78}
     if len(items)==500:
         assert len(groups)==50 and all(groups[c,t,d]==CAP[c][d=='M']
                                   for c in CHAPTER for t in TYPES for d in ('H','M'))
@@ -128,6 +132,8 @@ def make(items, output, answers=False):
                           r'\section*{计算与证明}']
             if not answers and len(chapter)>=18 and t=='ZM' and (j==0 or chapter[j-1][2]!='ZM'):
                 lines += [r'\Needspace{15\baselineskip}']
+            if not answers and t=='XZ':
+                lines += [r'\Needspace{8\baselineskip}']
             data = [ident,TYPES[t],{'H':'压轴','M':'较难综合'}[d]]
             data += [topic,key,a] if answers else [q]
             lines += [(r'\Answer' if answers else r'\Question')+''.join('{'+v+'}' for v in data)]

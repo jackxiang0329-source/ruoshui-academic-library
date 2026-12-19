@@ -770,3 +770,63 @@ for ident,key in {'8-PD007':'错误。','9-XZ007':'D','9-PD008':'错误。',
     check(b10[ident]==key)
 print(f'第十批另通过 {checks-before} 项；十批累计 {checks} 项独立数学回归和客观题键检查。')
 
+
+# Batch 11: independent checks by alternate integration or direct substitution.
+before=checks
+b11={row[0]:row[6] for row in bank[180:195]}
+la11=(3-s.sqrt(5))/2
+eq(2*x*x+2*x*y+y*y-la11*(x*x+y*y),(1-la11)*(y+x/(1-la11))**2)
+eq(1/(1-la11),(1+s.sqrt(5))/2)
+eq((x-(x+s.sqrt(3)*y)/2).subs(x,s.sqrt(3)*y),0)
+for side11 in [-1,1]:
+    r11=1/(3+side11*s.sqrt(3))
+    eq((3*r11-1)**2,3*r11*r11)
+    eq(3*(r11-(3*r11-1)/3),1)
+    eq((3+side11*s.sqrt(3))*r11,1)
+expr11=-x*x-y*y+3*x*y
+eq(s.diff(expr11,x,2),-2);eq(s.diff(expr11,y,2),-2)
+eq(expr11.subs(y,x),x*x);eq(expr11.subs(y,-x),-5*x*x)
+for aa11 in [-3,-1,0,1,3,Q(1,2)]:
+    s11=(1 if aa11>=0 else -1)*max(0,abs(aa11)-1)
+    px11=s.sqrt(abs(s11));py11=s.sign(s11)*px11
+    eq(px11*py11,s11)
+    eq(px11**2+py11**2+(px11*py11-aa11)**2,aa11**2 if abs(aa11)<=1 else 2*abs(aa11)-1)
+u11,v11=s.symbols('u11 v11')
+map11=s.Matrix([u11+u11*u11+v11*v11,v11])
+eq(map11.jacobian([u11,v11]).det().subs(u11,0),1)
+eq(s.diff(map11[0],u11,2),2);eq(s.diff(map11[0],v11,2),2)
+eq(s.integrate(s.atan(t),(t,0,1)),s.pi/4-s.log(2)/2)
+eq(s.integrate(s.integrate(x*y-Q(1,2),(y,1/(2*x),1)),(x,Q(1,2),1)),s.log(2)/8-Q(1,16))
+# Test the double-centering identity on several different polynomial families.
+mi11=lambda e:s.integrate(s.integrate(e,(x,-1,1)),(y,-1,1))
+for h11 in [x+y,x*y,x*x*y*y+2*x-y+1,x*y**3+x*x]:
+    A11=s.integrate(h11,(y,-1,1))/2;B11=s.integrate(h11,(x,-1,1))/2;G11=h11-A11-B11+mi11(h11)/4
+    eq(s.integrate(G11,(x,-1,1)),0);eq(s.integrate(G11,(y,-1,1)),0)
+    eq(mi11(h11*G11),mi11(G11**2))
+r11=s.symbols('r11',nonnegative=True)
+for a11 in [Q(1,2),Q(1),Q(3,2)]:
+    eq(s.integrate(2*s.pi*(2*r11*r11-a11)*r11,(r11,s.sqrt(a11/2),1)),s.pi*(2-a11)**2/4)
+for lo11,hi11,expect11 in [(0,s.pi,-Q(4,3)),(s.pi,2*s.pi,Q(4,3))]:
+    eq(s.integrate(2*s.sin(t)*s.cos(2*t),(t,lo11,hi11)),expect11)
+K11=s.symbols('K11',positive=True)
+K21=s.symbols('K21',positive=True)
+K31=s.symbols('K31',positive=True)
+D11=s.diag(K11,K21,K31)
+U11=s.Matrix([1,2,3]);V11=s.Matrix([4,2,1])
+for z11 in (D11*U11).cross(D11*V11)-s.diag(K21*K31,K11*K31,K11*K21)*U11.cross(V11): eq(z11,0)
+eq(s.integrate(s.cos(t)**2*s.sin(t),(t,0,s.pi))*2*s.pi,4*s.pi/3)
+for N11 in [1,2,5,11]:
+    eq(sum(x**n-x**(n+1) for n in range(1,N11+1)),x-x**(N11+1))
+for k11 in [0,1,2,4]:
+    eq(s.summation(Q(1,2)**(2*t+k11),(t,1,s.oo)),Q(1,2)**k11/3)
+for theta11 in [s.pi/3,s.pi/4,2*s.pi/5]:
+    for N11 in [5,7]:
+        J11=sum(s.sin(n*theta11) for n in range(1,N11+1))
+        eq(2*s.sin(theta11/2)*J11,s.cos(theta11/2)-s.cos((N11+Q(1,2))*theta11))
+        J11b=sum(s.sin(n*theta11)**2 for n in range(N11+1,2*N11+1))
+        eq(J11b,N11*Q(1,2)-sum(s.cos(2*n*theta11) for n in range(N11+1,2*N11+1))/2)
+for ident,key in {'8-XZ008':'C','9-PD009':'错误。','10-XZ007':'A','10-PD009':'正确。',
+                  '12-XZ009':'D','12-PD010':'正确。'}.items():
+    check(b11[ident]==key)
+print(f'第十一批另通过 {checks-before} 项；十一批累计 {checks} 项独立数学回归和客观题键检查。')
+
