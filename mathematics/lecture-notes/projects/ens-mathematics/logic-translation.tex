@@ -1046,5 +1046,209 @@ $A_G,A_D$ 是左右弱化，$C$ 是切规则。$G_\bot$ 的方向按通常记法
 保持有效性。
 
 \emph{解。} 若结论无效，则存在赋值使 $\Gamma$ 全真、$\Delta$ 全假。由第一个前提的有效性，该赋值必须使 $\phi$ 为真；但这与第二个前提的有效性矛盾，因为 $\Gamma$ 与 $\phi$ 全真而 $\Delta$ 全假。因此结论有效。
+
+
+\section{一阶逻辑}
+
+\origin{4.11}{代入与换名}
+给定项 $t,s$ 和变量 $x$，以 $s(t/x)$ 表示把项树 $s$ 中所有自由出现的 $x$ 换成 $t$ 后所得的项；公式代入 $\phi(t/x)$ 同样替换公式语法树中自由出现的 $x$。递归规则为
+\[
+ x(t/x)=t,\quad y(t/x)=y\ (y\ne x),\quad
+ (F s_1\cdots s_n)(t/x)=F\,s_1(t/x)\cdots s_n(t/x),
+\]
+等式与关系原子逐项代入，$\bot$ 不变，且
+\[
+ (\phi\to\psi)(t/x)=\phi(t/x)\to\psi(t/x).
+\]
+量词下，$(\forall x\,\phi)(t/x)=\forall x\,\phi$，因为该量词绑定其作用域内的 $x$。若量词是 $\forall y$ 且 $y\ne x$，当 $y$ 不出现在 $t$ 中时，逐项代入其内部；若 $y$ 出现在 $t$ 中，先把绑定变量 $y$ 换成一个不出现在 $\phi,t$ 中的新变量，再继续代入。存在量词按 $\exists x\,\phi:=\neg\forall x\,\neg\phi$ 处理。这样定义可避免把项中的自由变量错误地捕获为束缚变量。
+
+\paragraph{例。}
+将 $t=y$ 代入 $\forall y\,R(x,y)$ 中的 $x$，必须先把绑定变量 $y$ 改名为新变量 $z$，结果为 $\forall z\,R(y,z)$；若直接写成 $\forall y\,R(y,y)$，便改变了自由变量的含义。
+
+\paragraph{引理 4.12（代入引理）。}
+对任一结构 $M$、赋值 $\alpha:V\to A(M)$、项 $s,t$、公式 $\phi$ 及变量 $x$，
+\[
+ \sem{s(t/x)}_M(\alpha)
+ =\sem{s}_M\!\left(\alpha[x\mapsto\sem t_M(\alpha)]\right),
+ \qquad
+ \sem{\phi(t/x)}_M(\alpha)
+ =\sem{\phi}_M\!\left(\alpha[x\mapsto\sem t_M(\alpha)]\right).
+\]
+\paragraph{证明。}
+分别对项与公式的构造作归纳。变量、函数项、原子公式、$\bot$ 与蕴涵的情形，直接由递归定义成立。对量词 $\forall y\,\phi$，若 $y=x$，代入不进入量词作用域，且修改赋值的 $x$ 值不改变全称量化结果。若 $y\ne x$ 且 $y$ 不在 $t$ 中，取不出现在 $\phi,t$ 中的新变量 $z$，先作束缚变量换名，令 $\forall y\,\phi=\forall z\,\phi(z/y)$。对任意 $a\in A(M)$，归纳假设给出
+\[
+\begin{aligned}
+ \sem{(\forall y\,\phi)(t/x)}_M(\alpha)
+ &=\inf_{a\in A(M)}
+   \sem{\phi(z/y)(t/x)}_M(\alpha[z\mapsto a])\\
+ &=\inf_{a\in A(M)}
+   \sem{\phi(z/y)}_M
+   \bigl(\alpha[z\mapsto a,\,
+        x\mapsto\sem t_M(\alpha[z\mapsto a])]\bigr)\\
+ &=\inf_{a\in A(M)}
+   \sem{\phi(z/y)}_M
+   \bigl(\alpha[x\mapsto\sem t_M(\alpha),z\mapsto a]\bigr)\\
+ &=\sem{\forall y\,\phi}_M
+   \bigl(\alpha[x\mapsto\sem t_M(\alpha)]\bigr).
+\end{aligned}
+\]
+第三个等号用到 $z$ 不出现在 $t$ 中。束缚变量换名不改变公式语义，故得所需等式。
+
+\origin{4.13}{一阶相继式演算}
+固定一阶语言 $L$ 和可数无限变量集 $V$。在命题逻辑的四条基本规则之外，加入下列规则；全体规则生成的最小相继式集合仍记为 $\Gamma\vdash\Delta$：
+\[
+ \frac{\Gamma\vdash\Delta,\phi}{\Gamma\vdash\Delta,\forall x\,\phi}\ (D_\forall)
+ \quad(x\notin\operatorname{FV}(\Gamma\cup\Delta)),
+ \qquad
+ \frac{\Gamma\vdash\Delta,\forall x\,\phi}
+      {\Gamma\vdash\Delta,\phi(t/x)}\ (E_\forall),
+\]
+\[
+ \frac{\Gamma\vdash\Delta,t=t}{\phantom{\Gamma\vdash\Delta,t=t}}\ (D_=)
+ \qquad\text{（即恒等公理 }\Gamma\vdash\Delta,t=t\text{）},
+ \qquad
+ \frac{\Gamma\vdash\Delta,t=s\qquad
+       \Gamma\vdash\Delta,\phi(t/x)}
+      {\Gamma\vdash\Delta,\phi(s/x)}\ (E_=).
+\]
+规则 $D_\forall$ 中的 $x$ 是新鲜变量：它不得自由出现在上下文 $\Gamma,\Delta$ 中。规则 $E_\forall$ 可用任意项 $t$ 实例化。等号规则分别表达自反性与等号替换。
+
+称 $\Gamma\vdash\Delta$ 有效，若对任一 $L$-结构 $M$ 及赋值 $\alpha:V\to A(M)$ 都有
+\[
+ \inf_{\phi\in\Gamma}\sem{\phi}_M(\alpha)
+ \le \sup_{\psi\in\Delta}\sem{\psi}_M(\alpha).
+\]
+
+\paragraph{命题 4.14（可靠性）。}
+上述规则保持相继式有效性，因而 $\Gamma\vdash\Delta$ 蕴涵 $\Gamma\models^\lor\Delta$。
+\paragraph{证明。}
+命题逻辑的规则已在命题 4.4 中验证。对 $D_\forall$，若其前提有效，取赋值使 $\Gamma$ 全真、$\Delta$ 全假；前提遂迫使 $\phi$ 在当前赋值下为真。由于 $x$ 不自由出现于上下文，任意改动 $x$ 的赋值仍使 $\Gamma$ 全真、$\Delta$ 全假。故对每个 $a\in A(M)$，$\phi$ 在 $\alpha[x\mapsto a]$ 下都为真，结论中的 $\forall x\,\phi$ 也为真。对 $E_\forall$，若 $\forall x\,\phi$ 为真，则代入项取值 $\sem t_M(\alpha)$ 后，代入引理给出 $\phi(t/x)$ 为真。自反性规则 $D_=$ 的右侧等式恒真。对 $E_=$，在两个前提同时成立而上下文左真、右假时，$t=s$ 为真，所以 $\sem t_M(\alpha)=\sem s_M(\alpha)$；代入引理于是把 $\phi(t/x)$ 的真值等同于 $\phi(s/x)$，结论有效。
+
+\origin{4.15--4.16}{全称、等号与存在量词的派生规则}
+命题逻辑中已导出的规则继续成立；另有下列规则：
+\[
+ \frac{\Gamma\vdash\Delta,\forall x\,\phi}
+      {\Gamma\vdash\Delta,\phi(t/x)}\ (E_\forall),
+ \qquad
+ \frac{\Gamma,\phi(t/x)\vdash\Delta}
+      {\Gamma,\forall x\,\phi\vdash\Delta}\ (G_\forall),
+\]
+\[
+ \frac{\Gamma\vdash\Delta,t=s}{\Gamma\vdash\Delta,s=t}\ (S_=),
+ \quad
+ \frac{\Gamma\vdash\Delta,t=s\quad\Gamma\vdash\Delta,s=u}
+      {\Gamma\vdash\Delta,t=u}\ (T_=),
+\]
+\[
+ \frac{\Gamma\vdash\Delta,t_1=s_1\ \cdots\
+       \Gamma\vdash\Delta,t_n=s_n}
+      {\Gamma\vdash\Delta,F(t_1,\ldots,t_n)=F(s_1,\ldots,s_n)}\ (F_=),
+\]
+\[
+ \frac{\Gamma\vdash\Delta,t_1=s_1\ \cdots\
+       \Gamma\vdash\Delta,t_n=s_n\quad
+       \Gamma\vdash\Delta,R(t_1,\ldots,t_n)}
+      {\Gamma\vdash\Delta,R(s_1,\ldots,s_n)}\ (R_=).
+\]
+第一条只是 $E_\forall$。对 $G_\forall$，先由恒等公理和 $E_\forall$ 得
+$\Gamma,\forall x\phi\vdash\Delta,\phi(t/x)$，再与给定前提弱化并用切规则合并。对称律、传递律分别在 $E_=$ 中对等式两边作代入得到；函数与关系的相容性则对各个参数逐次使用 $E_=$。
+
+按定义 $\exists x\,\phi=\neg\forall x\,\neg\phi$，得到
+\[
+ \frac{\Gamma,\phi\vdash\Delta}{\Gamma,\exists x\,\phi\vdash\Delta}
+ \ (G_\exists)
+ \quad(x\notin\operatorname{FV}(\Gamma\cup\Delta)),
+ \qquad
+ \frac{\Gamma\vdash\Delta,\phi(t/x)}
+      {\Gamma\vdash\Delta,\exists x\,\phi}\ (D_\exists).
+\]
+前一规则的特征变量条件不可省略。推导时，先把前提变为
+$\Gamma\vdash\Delta,\neg\phi$，再全称引入 $\forall x\,\neg\phi$，最后用否定规则得到
+$\Gamma,\neg\forall x\,\neg\phi\vdash\Delta$。后一规则先由右侧实例前提推出左侧 $\neg\phi(t/x)$，再用 $G_\forall$ 得 $\Gamma,\forall x\,\neg\phi\vdash\Delta$，最后转回右侧的 $\neg\forall x\,\neg\phi$。
+
+\origin{4.17}{公式代数中的全称量词}
+令 $\FM_{\vdash}^{L}(V)$ 为一阶公式按可证前序 $\vdash$ 取等价类所得的布尔代数。对任意公式 $\phi$ 及变量 $x$，
+\[
+ [\forall x\,\phi]
+ =\inf_{t\in T^L(V)}[\phi(t/x)].
+\]
+这里右端是布尔代数中的下确界，而非模型中元素的数值下确界。
+\paragraph{证明。}
+由 $E_\forall$，对每个项 $t$ 都有 $\forall x\,\phi\vdash\phi(t/x)$，故左边是右端各项的下界。若 $\psi\vdash\phi(t/x)$ 对所有项 $t$ 成立，取不出现在 $\psi,\phi$ 中的新变量 $y$。特别地，$\psi\vdash\phi(y/x)$；由 $D_\forall$ 得 $\psi\vdash\forall y\,\phi(y/x)$，而束缚变量换名说明它等价于 $\forall x\,\phi$。故左边是最大下界。
+
+称超滤子 $U$ 为\emph{全称完备}，若对每个 $\phi,x$，只要所有项 $t$ 都满足 $\phi(t/x)\in U$，就有 $\forall x\,\phi\in U$。反向蕴涵总成立，因为 $\forall x\,\phi\vdash\phi(t/x)$。
+
+\origin{4.18--4.19}{项模型与真值引理}
+给定全称完备超滤子 $U$，在项集 $T^L(V)$ 上定义
+\[
+ t\sim s\quad\Longleftrightarrow\quad (t=s)\in U.
+\]
+等号自反、对称、传递规则保证 $\sim$ 是等价关系。令模型的载体为
+$A(M)=T^L(V)/{\sim}$，并定义
+\[
+ F^M([t_1],\ldots,[t_n])=[F(t_1,\ldots,t_n)],
+ \qquad
+ M\models R([t_1],\ldots,[t_n])
+ \ \Longleftrightarrow\ R(t_1,\ldots,t_n)\in U.
+\]
+函数与关系的等号替换规则保证这些解释与代表元选择无关，故确实定义了 $L$-结构。
+
+令赋值 $\alpha(x)=[x]$。则对每个公式 $\phi$，
+\[
+ M\models\phi(\alpha)\quad\Longleftrightarrow\quad \phi\in U.
+\]
+\paragraph{证明。}
+先对项归纳，得到 $\sem t_M(\alpha)=[t]$；再对公式结构归纳。原子、否定及蕴涵由项模型定义和超滤子对布尔运算的决定性直接成立。全称量化是关键步骤。若 $M\models\forall x\,\phi(\alpha)$，任取项 $t$，其等价类是模型中的一个元素；代入引理与归纳假设给出 $\phi(t/x)\in U$。全称完备性遂得 $\forall x\,\phi\in U$。反之，若 $\forall x\,\phi\in U$，则每个 $\phi(t/x)\in U$；归纳假设说明 $\phi$ 对每个项所代表的元素都成立。每个模型元素皆由项代表，因此 $M\models\forall x\,\phi(\alpha)$。
+
+\origin{4.20--4.21}{稠密开集与 Baire–Čech 定理}
+若语言 $L$ 可数，则公式也可数。固定公式 $\phi(x)$，令
+\[
+ X_\phi=\left(\bigcap_{t\in T^L(V)}[\phi(t/x)]\right)
+          \setminus[\forall x\,\phi].
+\]
+它恰由那些包含每个实例、却不包含全称公式的超滤子组成。由于基本集 $[\psi]$ 是开闭集，$X_\phi$ 闭。若某个基本开集 $[\psi]\subseteq X_\phi$，则对所有项 $t$ 有 $\psi\vdash\phi(t/x)$。由引理 4.17，$\psi\vdash\forall x\,\phi$，于是 $[\psi]\subseteq[\forall x\,\phi]$，与 $[\psi]\subseteq X_\phi$ 矛盾（除非 $[\psi]=\varnothing$）。故 $X_\phi$ 内部为空。全称不完备超滤子组成可数多个这类闭无内点集合的并；全称完备超滤子因此是可数多个稠密开集的交。
+
+\paragraph{命题 4.21（Baire–Čech）。}
+紧致 Hausdorff 空间中，可数个稠密开集的交仍稠密。
+\paragraph{证明。}
+先说明紧致 Hausdorff 空间具有如下正则性：若 $F$ 闭且 $x\notin F$，对每个 $y\in F$，Hausdorff 性给出互不相交的开邻域 $U_y\ni x$、$V_y\ni y$。由 $F$ 紧致，有限个 $V_{y_i}$ 覆盖 $F$。令 $U=\bigcap_iU_{y_i}$、$V=\bigcup_iV_{y_i}$，则 $x\in U$ 且
+\[
+ U\subseteq\overline U\subseteq X\setminus V\subseteq X\setminus F.
+\]
+现取稠密开集 $U_0,U_1,\ldots$ 及非空开集 $W$。递归选择非空开集 $V_i$，使
+\[
+ \overline{V_0}\subseteq U_0\cap W,\qquad
+ \overline{V_{i+1}}\subseteq U_{i+1}\cap V_i.
+\]
+每一步都可由稠密性先取交中的一点，再用上述正则性缩小邻域。闭集 $\overline{V_i}$ 非空且递减；由紧致性，它们有公共点。此点属于 $W$ 且属于每个 $U_i$，所以 $\bigcap_iU_i$ 与每个非空开集相交，因而稠密。
+
+\origin{4.22--4.23}{项模型证明完备性}
+若 $\phi\not\vdash\bot$，则存在结构 $M$ 和赋值 $\alpha$ 使 $M\models\phi(\alpha)$。
+\paragraph{证明。}
+先设 $L$ 可数。因为 $\phi$ 在句法布尔代数中非零，其对应 Stone 开集 $[\phi]$ 非空。由命题 4.20，全称完备超滤子构成可数稠密开集之交；由 Baire–Čech 定理，$[\phi]$ 中存在一个全称完备超滤子 $U$。用它构造项模型，再由真值引理得 $M\models\phi(\alpha)$。
+
+一般情形，取包含 $\phi$ 中所有符号的可数子语言 $L_0\subseteq L$。在较小语言中的推导也是 $L$ 中的推导，因此 $\phi\not\vdash\bot$ 在 $L_0$ 中仍成立。可数语言情形给出 $L_0$-结构 $M_0$ 和满足 $\phi$ 的赋值。把 $M_0$ 扩充为 $L$-结构：保留 $L_0$ 中符号的解释，其余函数符号任取同一非空载体上的函数，其余关系符号任取关系。因 $\phi$ 只含 $L_0$ 的符号，原赋值仍满足 $\phi$。
+
+因此，对有限公式集 $\Gamma,\Delta$，
+\[
+ \Gamma\vdash\Delta
+ \quad\Longleftrightarrow\quad
+ \Gamma\models^\lor\Delta.
+\]
+正向由可靠性命题 4.14 得到。反向若语义蕴涵成立，则
+\[
+ \bigwedge_{\phi\in\Gamma}\phi\ \land\
+ \bigwedge_{\psi\in\Delta}\neg\psi
+\]
+在任何结构与赋值下都不可满足。由定理 4.22，该公式可证地蕴涵 $\bot$；连续应用合取消去与否定规则，便得到 $\Gamma\vdash\Delta$。这是一阶逻辑的可靠性与完备性定理。
+
+\subsection*{原创习题与解析}
+\textbf{题 24（避免变量捕获）。} 将项 $y$ 代入公式 $\forall y\,R(x,y)$ 中自由变量 $x$ 的位置。说明直接替换为何错误，并写出正确结果。
+
+\emph{解。} 必须先将束缚变量 $y$ 改名为一个新变量 $z$，得到等价公式 $\forall z\,R(x,z)$，再作代入，结果为 $\forall z\,R(y,z)$。直接写成 $\forall y\,R(y,y)$ 会把原本自由的 $y$ 捕获，使公式表达的条件发生变化。
+
+\textbf{题 25（项模型的全称步）。} 在真值引理中，解释为何由 $M\models\forall x\,\phi(\alpha)$ 可推出每个项实例 $\phi(t/x)$ 都属于 $U$。
+
+\emph{解。} 任取项 $t$，项模型中的元素 $[t]$ 是 $\forall$ 量化所覆盖的一个载体元素。全称式为真，故把赋值 $\alpha(x)$ 改为 $[t]$ 后 $\phi$ 仍为真。代入引理把这一真值改写成 $M\models\phi(t/x)(\alpha)$；公式归纳假设遂给出 $\phi(t/x)\in U$。对所有项都成立后，再用 $U$ 的全称完备性得到 $\forall x\,\phi\in U$。
 \end{document}
 
