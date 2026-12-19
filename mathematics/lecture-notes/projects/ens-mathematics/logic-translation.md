@@ -24,3 +24,8 @@
 
 从本目录用仓库共享 ElegantBook 4.7 运行 XeLaTeX 两遍。若本目录未放置类文件，可设置 `TEXINPUTS=../../../../vendor/elegantbook/4.7//:` 后编译 `logic-translation.tex`，第二遍生成目录和书签。
 
+
+
+### 本轮编译验收
+
+译稿源文件提交 `84ccdf0`；新增译入原稿第 2.2 节后，GitHub Actions 构建 [50504757188](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50504757188) 成功。`pdfinfo` 验证译稿 PDF 为 12 页 A4；译稿自身日志未发现 Overfull/Underfull hbox/vbox、缺字或未定义控制序列。已渲染并目视检查新增页 9–12，正文、公式、目录和页码未见裁切、重叠或越界。三卷并行重编为43、54、29页。其他卷日志仍有封面 Underfull hbox（各一处），抽象代数卷另有两条 PDF 书签数学字符警告；这些不是本次译稿新增警告，留作后续排版清理。PDF 发布提交 `a29c574` 已推送 main。
