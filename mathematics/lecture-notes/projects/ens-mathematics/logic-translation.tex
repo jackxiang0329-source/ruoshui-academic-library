@@ -1515,5 +1515,168 @@ $f(\bar a)=b$ 当且仅当 $\phi(\bar a,b)$，故图像由 $\Sigma_1$ 公式定�
 \textbf{题 27（可枚举而不可判定）。} 证明递归集合必递归可枚举，并说明反向结论为何需要同时假设补集递归可枚举。
 
 \emph{解。} 若 $X$ 递归，则 $X=\pi(X\times\mathbb N)$，而 $X\times\mathbb N$ 仍递归，所以 $X$ 递归可枚举。若只知 $X$ 递归可枚举，搜索成员见证在 $\bar x\in X$ 时会停机，但在 $\bar x\notin X$ 时可能永不停止；同时给出补集的枚举后，可并行搜索两侧，必有一侧先给出见证，遂得到总停机的判定算法。
+
+
+\subsection{哥德尔编码与不完备性}
+\label{subsec:incompleteness}
+
+\paragraph{从语法到算术。}
+取可数语言 $L$ 和变量集 $V=\{x_0,x_1,\ldots\}$。固定原始递归的有限序列编码
+$\alpha_k(a_0,\ldots,a_{k-1})$，并令 $\beta_i(z)$ 表示从编码 $z$ 解出的第 $i$ 项。
+具体编码方案并不重要；所需的是编码、解码、有限序列拼接及其合法性检验均可计算。
+以下用 $\ulcorner E\urcorner$ 表示表达式 $E$ 的哥德尔数。
+
+递归定义项的编码：$\ulcorner x_i\urcorner=\alpha_2(0,i)$；若 $f_i^k$ 是第 $i$ 个
+$k$ 元函数符号，则
+\[
+ \ulcorner f_i^k(t_1,\ldots,t_k)\urcorner
+ =\alpha_{k+2}(1,i,\ulcorner t_1\urcorner,\ldots,\ulcorner t_k\urcorner).
+\]
+公式也按构造递归编码：假式、关系原子、等式、蕴含和全称量词分别使用不同的首位标签；
+量词标签同时记录变量指标。由此得到的语法树编码是单射，并能有效恢复其构造子及子式。
+
+\begin{proposition}[语法操作可计算]
+合法项码、合法公式码、句子码、自由变量关系都是递归集合；替换
+$(\ulcorner E\urcorner,\ulcorner t\urcorner,i)\mapsto
+\ulcorner E(t/x_i)\urcorner$ 是递归函数。若证明系统的有限推理规则可判定，
+则有限证明序列的编码集合也是递归的。
+\end{proposition}
+
+\paragraph{证明细节。}
+对语法树高度作递归即可判定一串编码是否为公式，并计算自由变量集和代换结果；
+变量捕获可以通过先选取一个未出现在有限语法树中的新指标再代入来避免。证明序列的
+每个成分均可解码，逐行检查它是否为公理、假设或由前行按某条推理规则得到，即判定
+该序列是否为证明。于是，对递归可公理化理论 $T$，证明关系
+\[
+ \mathrm{Prf}_T(a,d)\quad\text{“$d$ 编码了 $T$ 中对码为 $a$ 的句子的证明”}
+\]
+是递归的；定理集合
+$\mathrm{Thm}(T)=\{\ulcorner\sigma\urcorner:T\vdash\sigma,\ \sigma\text{ 为句子}\}$
+递归可枚举。
+
+\begin{lemma}[递归可公理化完备理论的判定性]
+若 $T$ 递归可公理化，则 $\mathrm{Thm}(T)$ 递归可枚举。若此外 $T$ 完备，
+则句子码集合 $\mathrm{Thm}(T)$ 递归。
+\end{lemma}
+\begin{proof}
+第一句由枚举所有有限证明得到。对任一句子 $\sigma$，并行枚举 $\sigma$ 与
+$\neg\sigma$ 的证明。若 $T$ 完备，二者恰有一个可证；若 $T$ 一致，二者不可能同时可证，
+故搜索必停机并判定 $T\vdash\sigma$。若理论不一致，则所有句子均可证，判定更直接。
+\end{proof}
+
+\begin{theorem}[PA 的对角引理]
+对每个仅含一个自由变量的公式 $\varphi(x)$，存在句子 $\psi$ 使
+\[
+ \mathrm{PA}_0\vdash \psi\leftrightarrow\varphi(\overline{\ulcorner\psi\urcorner}).
+\]
+\end{theorem}
+\begin{proof}
+令 $\mathrm{sub}(a,b)$ 为把码为 $a$ 的单自由变量公式中自由变量替换成数词
+$\bar b$ 后所得公式的编码；按上一命题，它是递归函数。取其 $\Sigma_1$ 表示式
+$\mathrm{Sub}(a,b,c)$，并令
+\[
+ H(x):=\exists z\,(\mathrm{Sub}(x,x,z)\land\varphi(z)),\quad
+ h=\ulcorner H\urcorner,\quad \psi:=H(\bar h).
+\]
+因为 $\mathrm{Sub}$ 表示代换函数，$\mathrm{PA}_0$ 证明
+$\mathrm{Sub}(\bar h,\bar h,z)$ 当且仅当
+$z=\overline{\ulcorner H(\bar h)\urcorner}=\overline{\ulcorner\psi\urcorner}$。
+代回 $H(\bar h)$ 的定义即得所需等价式。这是“程序把自身代码作为输入”的算术化版本。
+\end{proof}
+
+\begin{corollary}[真理不可定义]
+若 $M\models\mathrm{PA}_0$，不存在公式 $\mathrm{Tr}(x)$ 能对每个句子 $\sigma$
+同时满足 $M\models\mathrm{Tr}(\overline{\ulcorner\sigma\urcorner})$ 当且仅当
+$M\models\sigma$。
+\end{corollary}
+\begin{proof}
+若存在这样的公式，将对角引理用于 $\neg\mathrm{Tr}(x)$，得到句子 $\psi$ 满足
+$\mathrm{PA}_0\vdash\psi\leftrightarrow
+\neg\mathrm{Tr}(\overline{\ulcorner\psi\urcorner})$。在 $M$ 中，真理定义条件会推出
+$\psi$ 当且仅当 $\neg\psi$，矛盾。
+\end{proof}
+
+\paragraph{不可判定与第一不完备定理。}
+由上一节，递归关系及递归函数可由 $\Sigma_1$ 公式表示；特别地，递归可公理化理论的
+证明关系可以在算术中表示。若 $T\supseteq\mathrm{PA}_0$ 可判定，令
+$\mathrm{Prov}_T(x)$ 表示“$x$ 是 $T$ 的定理码”。对角引理给出句子 $\delta$ 满足
+$\mathrm{PA}_0\vdash\delta\leftrightarrow\neg\mathrm{Prov}_T(\ulcorner\delta\urcorner)$。
+在标准自然数中，右侧恰表示 $\delta$ 不可由 $T$ 证明；而 $T$ 的定理码集合若可判定，
+其补集也可判定，$\mathrm{PA}_0$ 对标准数上的 $\Sigma_1$ 事实具有上一节证明的正确性。
+因此假设 $T$ 一致会使 $\delta$ 与 $\neg\delta$ 的可证性互相矛盾。故包含
+$\mathrm{PA}_0$ 的可判定理论必不一致。
+
+\begin{theorem}[哥德尔第一不完备定理]
+每个包含 $\mathrm{PA}_0$ 且递归可公理化的一致理论 $T$ 都是不完备的。
+\end{theorem}
+\begin{proof}
+若 $T$ 完备，由前述引理，$T$ 的定理集合可判定；但上一段说明可判定的
+$T\supseteq\mathrm{PA}_0$ 必不一致，与假设矛盾。事实上，由上述对角句可直接得到
+某个句子在 $T$ 中不可判定。
+\end{proof}
+
+更精细地，可把句子改造为 Rosser 句：令 $\mathrm{Prf}_T(a,d)$ 表示证明关系，
+并令 $r(a,b)$ 表示“存在码不大于 $b$ 的 $a$ 的反证”。用对角引理构造句子 $\rho$，
+使其断言“若存在 $\rho$ 的证明，则存在更短或同长度的 $\neg\rho$ 证明”。
+若 $T$ 一致，取 $\rho$ 或 $\neg\rho$ 的最短证明，分别与该句的定义冲突。因此
+\[
+ T\nvdash\rho\quad\text{且}\quad T\nvdash\neg\rho.
+\]
+这里“短证明”比较的是自然数编码大小；具体实现可采用原稿给出的有界量词公式。
+这加强了第一不完备定理：只需一致性，不必另加通常形式的 $\omega$-一致性假设。
+
+\paragraph{第二不完备定理的证明骨架。}
+对递归可公理化的 $T\supseteq\mathrm{PA}$，记 $\Box_T\varphi$ 为“存在
+$T$ 对 $\varphi$ 的证明”的合适算术化。对角引理与证明码拼接给出三个导出条件：
+可证句子的算术化正确性、蕴含的封闭性
+$T\vdash\Box_T(\varphi\to\psi)\to(\Box_T\varphi\to\Box_T\psi)$，
+以及正内省 $T\vdash\Box_T\varphi\to\Box_T\Box_T\varphi$。
+这里证明码的拼接可递归计算，因此可在算术中验证。
+
+\begin{lemma}[Löb 形式]
+若 $T\vdash\Box_T\varphi\to\varphi$，则 $T\vdash\varphi$。
+\end{lemma}
+\begin{proof}
+由对角引理取句子 $\theta$ 使
+$T\vdash\theta\leftrightarrow(\Box_T\theta\to\varphi)$。由蕴含的封闭性及正内省，
+$T\vdash\Box_T\theta\to\Box_T\varphi$。假设
+$T\vdash\Box_T\varphi\to\varphi$，则
+$T\vdash\Box_T\theta\to\varphi$，从而由 $\theta$ 的定义得
+$T\vdash\Box_T\theta\to\theta$。再对该蕴含应用可证性封闭性，得到
+$T\vdash\Box_T(\Box_T\theta\to\theta)$；由前提
+$T\vdash\Box_T\varphi\to\varphi$ 与 $\theta$ 的等价式，整理可得
+$T\vdash\Box_T\varphi$，继而 $T\vdash\varphi$。这正是 Löb 定理的标准形式；
+完整的句法推导需逐项使用上述三个导出条件。
+\end{proof}
+
+取 $\varphi=\bot$。若 $T$ 能证明自身一致性
+$\mathrm{Con}(T):=\neg\Box_T\bot$，则经典逻辑给出
+$T\vdash\Box_T\bot\to\bot$，Löb 形式遂推出 $T\vdash\bot$。因此，只要 $T$ 一致且
+满足上述算术化假设，就不能在自身内部证明自己的一致性。这是哥德尔第二不完备定理。
+此处给出证明骨架；证明谓词选择、三条导出条件及每步形式推演仍须依具体证明系统展开。
+
+\subsection*{原创习题与解析}
+\textbf{题 28（定理集合的可枚举性）。} 证明递归可公理化理论的定理集合递归可枚举；
+说明完备性为何将其提升为递归集合。
+
+\emph{解。} 枚举所有有限公式序列，并逐个检查是否为合法证明，即可枚举定理。
+完备时，对每个句子 $\sigma$ 并行运行“搜索 $\sigma$ 的证明”与“搜索 $\neg\sigma$ 的证明”；
+完备性保证至少一侧停机，一致性保证不会两侧同时停机，故得到判定算法。
+
+\textbf{题 29（不可定义真理的对角矛盾）。} 假设存在对所有句子正确的算术真理谓词
+$\mathrm{Tr}(x)$。利用对角引理构造矛盾。
+
+\emph{解。} 对公式 $\neg\mathrm{Tr}(x)$ 应用对角引理，得 $\lambda$ 满足
+$\lambda\leftrightarrow\neg\mathrm{Tr}(\overline{\ulcorner\lambda\urcorner})$。
+若真理谓词正确，则 $\mathrm{Tr}(\overline{\ulcorner\lambda\urcorner})$ 与 $\lambda$
+同真值，于是 $M\models\lambda$ 当且仅当 $M\models\neg\lambda$，矛盾。
+
+\textbf{题 30（不可证明自身一致性）。} 在第二不完备定理的假设下，说明
+$T\vdash\mathrm{Con}(T)$ 会导致 $T$ 不一致。
+
+\emph{解。} $\mathrm{Con}(T)$ 的定义为 $\neg\Box_T\bot$，所以经典逻辑中
+$T\vdash\mathrm{Con}(T)$ 蕴含 $T\vdash\Box_T\bot\to\bot$。由 Löb 形式得
+$T\vdash\bot$，即 $T$ 不一致。注意结论依赖标准可证性谓词及相应导出条件；
+它并非对任意形式系统无条件成立。
 \end{document}
 
