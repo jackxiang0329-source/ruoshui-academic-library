@@ -24,7 +24,7 @@
 
 本轮推进：新增二次数域中素数分解、序数递归例题、Hensel 域和赋值延拓说明，三卷均已实编发布。
 
-本轮新增 Dedekind 整环中素理想分解、Tarski--Vaught 判据及 Hensel 域例证；构建待验收。
+本轮新增 Dedekind 整环中素理想分解、Tarski--Vaught 判据及 Hensel 域例证，已实编发布。
 
 ## 已核实开放许可的原稿
 
@@ -50,3 +50,5 @@
 本轮源码提交 `8605dd3`，新增局部环与有限模、序数归纳导读及 Hensel 引理的 Newton 迭代证明。构建 [50501641962](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50501641962) 成功，三卷41、49、27页，合计117页；PDF 发布提交 `49efa8d` 已推送 main。最终日志未报告排版溢出、缺字或未定义命令。新增计算复核包括 ${$7 进平方根 Newton 一步满足模49方程；尚未进行独立数学终审与逐页视觉检查。Hensel 证明只适用于文中所述完备离散赋值环；授权原稿仍为分阶段译编。
 
 本轮源码提交 `d1e1046`；构建 [50502296859](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50502296859) 成功，三卷42、51、28页，合计121页；PDF 发布提交 `f392727` 已推送 main。最终日志无溢出警告、缺字或未定义命令。Hensel 范数与素数分解例题作了手工验算；新增内容尚未独立数学终审及逐页视觉检查。赋值延拓一般性构造为引用的 Zorn 定理，不冒称本轮已给出完整证明；原稿继续分阶段译编。
+
+本轮源码提交 `35fef50`。构建 [50502923081](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50502923081) 成功，三卷43、52、29页，合计124页；PDF 发布提交 `c879d12` 已推送 main。最终日志未检出 Overfull hbox/vbox、缺字或未定义控制序列。模13和模7的分解、${$Q_5 中简单根例题已手工复核。新增内容未独立终审或逐页视觉检查；一般 Hensel 环等价理论与 Dedekind 分解的完整证明仍待继续，授权原稿仍分阶段译编。
