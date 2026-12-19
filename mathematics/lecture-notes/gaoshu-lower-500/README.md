@@ -1,6 +1,6 @@
 # 高等数学中高难度500例（下册）
 
-累计 **500/500 例**，五章分别为 80、120、105、105、90 例，五类各 100 例，全部附答案与详解；累计 300 道压轴、200 道较难综合。**[下载当前题解 PDF](gaoshu-lower-current.pdf)** · [第四至十六批审校记录](review-round4.md) · [第三批](review-round3.md) · [第二批](review-round2.md)。本书独立于[上册](../gaoshu-upper-final-500/README.md)，不会改动上册题库。
+累计 **500/500 例**，五章分别为 80、120、105、105、90 例，五类各 100 例，全部附答案与详解；累计 300 道压轴、200 道较难综合。**[下载当前题解 PDF](gaoshu-lower-current.pdf)** · [第四至十七批审校记录](review-round4.md) · [第三批](review-round3.md) · [第二批](review-round2.md)。本书独立于[上册](../gaoshu-upper-final-500/README.md)，不会改动上册题库。
 
 ## 教材范围与全书配额
 
