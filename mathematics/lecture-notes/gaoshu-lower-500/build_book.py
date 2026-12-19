@@ -123,6 +123,8 @@ def bank():
         assert Counter(x[2] for x in items)=={t:75 for t in TYPES}
         assert Counter(x[3] for x in items)=={'H':225,'M':150}
     if len(items)==500:
+        assert [answers['XZ', k] for k in 'ABCD'] == [25]*4
+        assert [answers['PD', k] for k in ('正确。','错误。')] == [50]*2
         assert len(groups)==50 and all(groups[c,t,d]==CAP[c][d=='M']
                                   for c in CHAPTER for t in TYPES for d in ('H','M'))
     return items
@@ -164,7 +166,10 @@ def build(items):
         shutil.rmtree(job)
     job.mkdir()
     shutil.copy2(ROOT/'main.tex',job/'main.tex')
-    (job/'edition.tex').write_text(r'\newcommand{\ExampleCount}{'+str(len(items))+'}'+'\n')
+    edition = r'\newcommand{\ExampleCount}{'+str(len(items))+'}'+'\n'
+    if len(items)==500:
+        edition += r'\newcommand{\CompleteVolume}{}'+'\n'
+    (job/'edition.tex').write_text(edition)
     cls = (VENDOR/'elegantbook.cls').read_bytes()
     assert hashlib.sha1(f'blob {len(cls)}\0'.encode()+cls).hexdigest() == 'ad8bb9ce1d0669c8846cc90708901b823aedb72e'
     (job/'elegantbook.cls').write_bytes(cls)
