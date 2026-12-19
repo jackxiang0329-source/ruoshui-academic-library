@@ -11581,3 +11581,45 @@ def round34():
     check(r'只有 $\varphi(\pi)\ne0$' in d['12-JS016'][7])
 round34()
 print(f'第三十四批另通过 {checks-before_round34} 项；三十四批累计 {checks} 项数学回归和客观题键检查。')
+
+# R35: independent checks of rebuilt problems and newly clarified boundary cases.
+before_round35=checks
+def round35():
+    x,y,alpha,t=s.symbols('qa109x qa109y qa109a qa109t',real=True)
+    g=s.Function('g');h=s.Function('h')
+    f=y*g(x/y)+h(y)
+    QH=s.hessian(f,(x,y))
+    eq(QH.det(),s.Subs(s.diff(g(t),t,2),t,x/y)*s.diff(h(y),y,2)/y)
+    F=x*x/(2*y)+y**3/6
+    eq(s.hessian(F,(x,y)).det(),1)
+    eq(s.diff(F,y).subs({x:2,y:2}),Q(3,2))
+    for a,b in [(2,-1),(-2,-1),(0,1),(Q(1,2),Q(2,3))]:
+        Y=s.sqrt(2*b+a*a);X=a*Y
+        eq(s.diff(F,x).subs({x:X,y:Y}),a)
+        eq(s.diff(F,y).subs({x:X,y:Y}),b)
+    HH=s.exp(t)*(s.exp(t)-1)
+    ss=s.series(t*s.exp(alpha*t)-HH,t,0,4).removeO().expand()
+    eq(ss.coeff(t,2),alpha-Q(3,2))
+    eq(ss.coeff(t,3).subs(alpha,Q(3,2)),Q(-1,24))
+    eq(s.diff(HH,t).subs(t,0),1)
+    for N in range(1,9):
+        P=sum(int(s.ceiling(s.sqrt(k)))*t**(k-1) for k in range(1,N*N+1))
+        eq(((1-t)*P+N*t**(N*N)).expand(),sum(t**(k*k) for k in range(N)))
+        eq(P.subs(t,1),Q(N*(N+1)*(4*N-1),6))
+    for n in (2,3,4,5):
+        ev=Q(n+1,12)*2*s.integrate(t**n,(t,0,1))
+        eq(ev,Q(1,6))
+    # Distinguish the two L1 and two L2 possibilities after a1,a2 are identified.
+    eq(s.integrate(Q(1,4)-t*t,(t,0,Q(1,2)))+s.integrate(t*t-Q(1,4),(t,Q(1,2),1)),Q(1,4))
+    eq(s.integrate((t*t-Q(1,3))**2,(t,0,1)),Q(4,45))
+    for A,R in [(-1,1),(1,1),(2,1),(4,1)]:
+        f=1+A*(1-t*t)+R*t**3
+        for t0 in (Q(1,4),Q(1,2),Q(3,4)):
+            check(f.subs(t,t0)<max(f.subs(t,0),f.subs(t,1)))
+    d={r[0]:r for r in bank}
+    for ident,key in [('9-XZ006','D'),('9-XZ022','C'),('10-XZ013','A'),('10-XZ010','D'),('12-XZ014','D')]:
+        check(d[ident][6]==key and d[ident][5].count(r'\opts')==1)
+    check('完整截线' in d['10-PD014'][5] and '峰位' in d['10-PD014'][7])
+    check('黎曼和' in d['12-TK010'][7] and r'c\downarrow0' in d['12-TK010'][5])
+round35()
+print(f'第三十五批另通过 {checks-before_round35} 项；三十五批累计 {checks} 项数学回归和客观题键检查。')
