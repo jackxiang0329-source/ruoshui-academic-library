@@ -335,6 +335,42 @@ def round3_choice_contents():
     '6-XZ007': 'ede6eacfa02db85a4d9a',
     '6-XZ008': 'ede6eacfa02db85a4d9a',
     '6-XZ009': 'a06b545b6a944727a2f2',
+    '1-XZ012': '82d5ec012e664064d932',
+    '1-XZ013': '61c1c35ddf1fa2318e04',
+    '1-XZ014': '95cb6f13ae6d66731786',
+    '1-XZ015': '2cc6e5c0460101b69bcf',
+    '1-XZ016': 'b71be43b02045b8b4173',
+    '2-XZ012': '2793b8667e08700e8cea',
+    '2-XZ013': '7bd805162fcde1f92ebe',
+    '2-XZ014': 'aec84eb670d9236cc23b',
+    '2-XZ015': 'e13152a0ad4fdbd9ff46',
+    '2-XZ016': '7129fcaaeaa0765f95a6',
+    '2-XZ017': '733e1cf8e35bdbbbf17e',
+    '3-XZ012': 'a9c8c16bfa44ddf42224',
+    '3-XZ013': 'a0eb11b9df410878b61f',
+    '3-XZ014': '44da44efd61f897370f6',
+    '3-XZ015': '6ef504829d697f8d8148',
+    '3-XZ016': 'ddad99b072265ac584ed',
+    '3-XZ017': 'e45cf30b9a1c44229982',
+    '3-XZ018': '72bc3c1b3553a71d525d',
+    '3-XZ019': '7c9709e841cec0528ad6',
+    '4-XZ012': '077f0539962fc7f168aa',
+    '4-XZ013': 'aa6b6f5a77b80d4506b9',
+    '4-XZ014': 'a657b23119b0f3aceed4',
+    '4-XZ015': '9523358742c72e1deb24',
+    '4-XZ016': '28a6022cc52f770482fa',
+    '5-XZ012': '2c938e338578d9d446f2',
+    '5-XZ013': '60865051e7fc419daf3a',
+    '5-XZ014': '0ba47a9bec090e2aa3ba',
+    '5-XZ015': '72e9613ceaed0cb9f33a',
+    '5-XZ016': 'f49bf1dd338cef8316a5',
+    '5-XZ017': '81d3cf235774c922f652',
+    '5-XZ018': 'e6e611e379d3793d3316',
+    '5-XZ019': '7c3478af79e7212d7a2a',
+    '5-XZ020': 'f0fbdd1d93371ce62316',
+    '5-XZ021': '9c572fb5bce0c74b29a6',
+    '5-XZ022': 'baaacedfdae7d2c4526c',
+    '6-XZ010': '16d729e577bf5aac0e51',
     }
     for ident, digest in recertified.items():
         if ident not in rows:
@@ -522,7 +558,6 @@ def round3_chapter_2():
     A=dg(1,2);V=M([[0,1],[1,0]])
     test('PD009',A*V!=V*A,A*s.zeros(2)*V==s.zeros(2))
     A=s.ones(2)*(-1);test('PD010',A**2==2*s.ones(2),A**3==-4*s.ones(2))
-    A=M([[0,2],[1,0]]);test('PD011',A.T*A==dg(1,4),A*A.T==dg(4,1))
     P=I(3);Q=I(3);P[0,1]=Q[1,2]=1
     n=0
     for loc in combinations(range(7),3):
@@ -572,8 +607,6 @@ def round3_chapter_3():
      v=[a,b,c,1,0,0]
      B=M(6,6,lambda i,j:v[i-j] if i>=j else 0)
      test('TK009',(6-B.rank()==2)==(a==b==0 and c!=0))
-    x,y=F(8,5),F(-1,5)
-    test('TK010',(x-1,y-1,2*x-y-4)==(F(3,5),F(-6,5),F(-3,5)))
     for n in range(2,10):
      B=M(n,n,lambda i,j:1 if j==n-1 or i==j else (-1 if i>j else 0));k=0
      for j in range(n-1):
@@ -847,7 +880,951 @@ def round3_chapter_6():
     return n
 
 
+def round4_revised():
+    M=S.Matrix
+    q=S.Rational
+    a=M([[0,0,-2,0],[q(3,5),q(4,5),0,0],[0,0,0,2],[-q(4,5),q(3,5),0,0]])
+    d,e=S.diag(1,1,4,4),S.diag(4,1,4,1)
+    for z in (a,*[M([[0,0,0,2*s],[0,1,0,0],[0,0,2,0],[-s,0,0,0]]) for s in (-1,1)]):
+        eq('2-PD011',z.T*z,d)
+        eq('2-PD011',z*z.T,e)
+        eq('2-PD011',z.det(),4)
+        if z!=a:
+            eq('2-PD011',S.trace(z),3)
+    hit('2-PD011',a[1,0]*a[1,1]!=0)
+    for t in [q(k,9) for k in range(82)]+[q(2,3),S.Integer(6)]:
+        eps=q(2,3) if t<=q(2,3) else (t+2)/4 if t<=6 else t/3
+        u=max(t-eps,0);v=max(2-eps,0)
+        eq('3-TK010',u+v,2*eps)
+        x,y=(u+v)/2,(u-v)/2
+        eq('3-TK010',max(abs(x),abs(y),abs(x+y-t),abs(x-y-2)),eps)
+        b=eps-q(1,90)
+        hit('3-TK010',max(t-b,0)+max(2-b,0)>2*b)
+    x=S.symbols('x', real=True)
+    knots=range(4)
+    ell=[S.prod((x-j)/S.Integer(i-j) for j in knots if j!=i) for i in knots]
+    R=M([[p.subs(x,i) for p in ell] for i in knots])
+    eq('6-PD010',R,S.eye(4))
+    e=M([[p.subs(x,4) for p in ell]])
+    hit('6-PD010',all(z!=0 for z in e))
+    hit('6-PD010',S.diag(2,1,1,1)!=S.eye(4) and e*S.diag(2,1,1,1)!=e)
+    for c in (-3,0,2):
+        eq('6-PD010',e*(c*S.eye(4)),c*e)
+    U=M([[1,0],[0,1],[-1,-2]])
+    p=M([0,0,5])
+    z=-(U.T*U).inv()*U.T*p
+    y=p+U*z
+    eq('3-ZM015',U.T*y,S.zeros(2,1))
+    for k in (-2,-1,0,1,3):
+        u=U*M([k,2-k])
+        eq('3-ZM015',(y+u).dot(y+u),y.dot(y)+u.dot(u))
+    A=M([[1,2],[0,0]])
+    for knots in ((),(0,),(-2,0,3)):
+        for k in range(-4,5):
+            g=S.prod(k-l for l in knots)
+            b=M([g,g])
+            hit('3-ZM018',(A.rank()==A.row_join(b).rank())==(k in knots))
+    A=M([[1,0,0],[0,0,0],[0,0,0]])
+    B=M([[2,3,4],[1,0,0],[2,0,0]])
+    C=M([[7,1,0],[5,2,0],[4,3,0]])
+    r=A.rank();b=A.row_join(B).rank()-r;c=A.col_join(C).rank()-r
+    eq('3-ZM017',b,1);eq('3-ZM017',c,1)
+    for t in range(3):
+        X=C[:,0]*B[0,:]+S.diag(0,int(t>=1),int(t>=2))
+        eq('3-ZM017',A.row_join(B).col_join(C.row_join(X)).rank(),r+b+c+t)
+
+
+def round4_chapter_1():
+    _assertions4 = 0
+
+    def _check4(value, key):
+        nonlocal _assertions4
+        assert bool(value), key
+        _assertions4 += 1
+    import sympy as s
+    from itertools import permutations, product, combinations, combinations_with_replacement
+    from collections import Counter
+    from math import gcd, prod
+    M = s.Matrix
+    E = s.eye
+    C = Counter()
+
+    def ck(k, v):
+        _check4(v, k)
+        C['1-' + k] += 1
+    p = list(permutations(range(7)))
+    ck('TK012', sum((all((abs(i - j) <= 1 for i, j in enumerate(q))) for q in p)) == 21)
+    for a, b, c in [(1, 3, -6), (-1, 2, 9), (0, 1, 3), (1, 1, 1)]:
+        L = M(3, 3, lambda i, j: a + b * 2 ** (i + j) + c * 4 ** (i + j))
+        ck('TK013', L.det() == 36 * a * b * c)
+    t = s.symbols('t')
+    D = M([[1, -1, 1, -1], [1, 0, 0, 0], [1, 2, 4, 8], [0, 1, 2 * t, 3 * t * t]])
+    ck('TK014', s.expand(D.det() - 6 * (3 * t * t - 2 * t - 2)) == 0)
+    Q = M([[1, s.Rational(3, 5)], [0, s.Rational(4, 5)]])
+    for u in (M([[1, 3], [2, 4]]), M([[5, 1], [-1, 2]]), M([[3, 2], [4, 3]])):
+        ck('TK015', (Q.T * Q * u).det() == s.Rational(4, 5) * (Q * u).det())
+    g = 0
+    for q in combinations(range(-3, 7), 5):
+        d = prod((b - a for a, b in combinations(q, 2)))
+        g = gcd(g, d)
+        ck('TK016', d % 288 == 0)
+    ck('TK016', g == 288)
+    for n in range(3, 10):
+        for m in range(3, n + 1):
+            edges = [(i, (i + 1) % m) for i in range(m)] + [(i - 1, i) for i in range(m, n)]
+            A = M(n, n, lambda i, j: int(i in edges[j]))
+            ck('XZ012', abs(A.det()) == 2 * (m % 2))
+    D = M([[1, t, 1, 0], [0, 1, t, 1], [1, 1, t, 0], [0, 1, 1, t]])
+    ck('XZ013', s.factor(D.det()) == (t - 1) ** 2 * (t + 2))
+    for n in (2, 3):
+        ps = list(permutations(range(n)))
+        masks = list(range(n * n))
+        for holes in combinations(masks, n):
+            zero = all((any((n * i + j in holes for i, j in enumerate(q))) for q in ps))
+            line = len({a // n for a in holes}) == 1 or len({a % n for a in holes}) == 1
+            ck('XZ014', zero == line)
+    a = M([1, 0])
+    b = M([0, 2])
+    c = -3 * a / 2 - 5 * b / 2
+    S = M([[1, 0], [1, s.Rational(1, 2)]])
+    ck('XZ015', a.row_join(b).det() == 2 and b.row_join(c).det() == 3 and (c.row_join(a).det() == 5) and ((S * c)[1] == -4))
+    nodes = [0, 1, 2, 4]
+    w = [s.prod((s.Rational(3 - y, x - y) for y in nodes if y != x)) for x in nodes]
+    ck('XZ016', w == [s.Rational(1, 4), -1, s.Rational(3, 2), s.Rational(1, 4)] and abs(w[2]) > max((abs(w[i]) for i in (0, 1, 3))))
+    for a, b, c in product(range(-2, 3), repeat=3):
+        if gcd(gcd(a, b), c) != 1:
+            continue
+        if a == b == 0:
+            A = M([[a, b, c], [1, 0, 0], [0, c, 0]])
+        else:
+            X, Y, d = s.gcdex(a, b)
+            U, V, h = s.gcdex(d, c)
+            F = M([[X, -b / d, 0], [Y, a / d, 0], [0, 0, 1]])
+            R = M([[U, 0, -c], [0, 1, 0], [V, 0, d]])
+            A = (F * R).inv()
+            ck('PD012', A[0, :] == M([[a, b, c]]))
+        ck('PD012', A.det() == 1 and all((v.is_integer for v in A)))
+    A = M([[0, 1, 1], [1, 0, 1], [1, 1, 2]])
+    ck('PD013', A.det() == 0 and all((abs(A.minor_submatrix(i, j).det()) == 1 for i, j in product(range(3), repeat=2))))
+    A = M([[2, 1, 3], [4, -1, 2], [0, 5, 6]])
+
+    def border(A):
+        return A.row_join(s.ones(3, 1)).col_join(M([[1, 1, 1, 0]]))
+    for u, v in [(M([1, 2, 3]), M([4, 1, -2])), (M([-1, 0, 1]), M([0, 1, 0]))]:
+        ck('PD014', border(A).det() == border(A + u * s.ones(1, 3) + s.ones(3, 1) * v.T).det())
+    for (i, j), (k, l) in combinations([(i, j) for i, j in product(range(4), repeat=2) if i != j], 2):
+        B = E(4)
+        B[i, j] = 2
+        B[k, l] = 3
+        ck('PD015', B.det() == (1 - 6 if (i, j) == (l, k) else 1))
+    A = M([[1, 2], [3, 1]])
+    B = M([[2, -1], [1, 5]])
+    corner = lambda i, j: M.hstack((A, B)[i][:, 0], (A, B)[j][:, 1]).det()
+    for u, v in product([s.Rational(1, 5), s.Rational(1, 2), s.Rational(4, 5)], repeat=2):
+        a = M.hstack((1 - u) * A[:, 0] + u * B[:, 0], (1 - v) * A[:, 1] + v * B[:, 1])
+        ck('PD016', a.det() == sum((corner(i, j) * (u if i else 1 - u) * (v if j else 1 - v) for i, j in product(range(2), repeat=2))))
+    for u, v, w in [(s.Rational(1, 3),) * 3, (-1, 1, 1), (1, -1, 1), (1, 1, -1)]:
+        ck('JS012', abs(1 - v - w) == abs(v) == abs(w))
+    A = M([[1, 0], [0, 2], [1, 1], [t, 1]])
+    ck('JS013', s.expand(sum((A[[i, j], :].det() ** 2 for i, j in combinations(range(4), 2))) - (5 * t * t - 2 * t + 11)) == 0)
+    for r in combinations_with_replacement(range(5), 4):
+        A = M(4, 4, lambda i, j: int(int(j) + 1 <= r[int(i)]))
+        ck('JS014', A.det() == int(r == (1, 2, 3, 4)))
+    t, s0, r = s.symbols('t s r')
+    AA = M([[1, 0, r], [t, 1, r * t], [0, s0, 1]])
+    AB = M([[1, 0, r], [t, 1, 0], [0, s0, 1]])
+    ck('JS015', AA.det() == 1 and s.expand(AB.det() - 1 - t * s0 * r) == 0)
+    ck('JS015', s.expand(2 - (r ** 3 - 3 * r) - (2 - r) * (r + 1) ** 2) == 0 and s.expand(2 + (r ** 3 - 3 * r) - (2 + r) * (r - 1) ** 2) == 0)
+    A = M([[s.Rational(1, 2), 0, 0], [0, s.Rational(2, 3), 0], [-1, -1, -s.Rational(1, 4)]])
+    ck('JS016', A.det() == -s.Rational(1, 12) and 2 * -1 + s.Rational(3, 2) * 2 == 1)
+    for sig in product((-1, 1), repeat=4):
+        p, q, r, t = sig
+        d = [p * t, -q * r]
+        mixed = d[0] != d[1]
+        for perm in [(0, 1), (1, 0)]:
+            A = M(2, 2, lambda i, j: sig[2 * i + j] * (4 if j == perm[i] else 1))
+            ck('ZM012', s.sign(A.det()) == d[perm[0]])
+        ck('ZM012', (M(2, 2, sig).det() == 0) == mixed)
+    a, b = s.symbols('a b')
+    for n in (1, 2, 3):
+        B = s.diag(*[M([[a, -b], [b, a]])] * n)
+        ck('ZM013', s.expand(B.det() - (a * a + b * b) ** n) == 0)
+    for n in (3, 5, 7):
+        A = M(n, n, lambda i, j: 0 if i == j else (2 * (i + j) + 1) * (1 if i < j else -1))
+        ck('ZM014', A.det() == 0)
+        for i in range(n):
+            ck('ZM014', A.minor_submatrix(i, i).det() % 2 == 1)
+    for xv, yv in [([0, 1, 3, 4], [0, 0, 4, 8]), ([0, 1, 3, 4], [0, 1, 3, 6])]:
+        slopes = [s.Rational(yv[i + 1] - yv[i], xv[i + 1] - xv[i]) for i in range(3)]
+        for i, j, k in combinations(range(4), 3):
+            A = M([[1, xv[h], yv[h]] for h in (i, j, k)])
+            ck('ZM015', A.det() >= 0 and (not slopes[0] < slopes[1] < slopes[2] or A.det() > 0))
+    for P in [[(1, 0), (0, 1), (-1, 0), (0, -1)], [(0, 0), (1, 0), (0, 1), (2, 2)], [(0, 0), (1, 0), (0, 1), (0, 1)]]:
+        H = M([[1, x, y, x * x + y * y] for x, y in P])
+        D = M(4, 4, lambda i, j: sum(((P[i][k] - P[j][k]) ** 2 for k in range(2))))
+        ck('ZM016', D.det() == -4 * H.det() ** 2)
+    return _assertions4
+
+def round4_chapter_2():
+    _assertions4 = 0
+
+    def _check4(value, key):
+        nonlocal _assertions4
+        assert bool(value), key
+        _assertions4 += 1
+    import sympy as s
+    from itertools import permutations, product, combinations
+    from fractions import Fraction as F
+    from math import comb
+    from collections import Counter
+    M = s.Matrix
+    I = s.eye
+    J = s.ones
+    D = s.diag
+    Z = s.zeros
+    C = Counter()
+
+    def ck(k, *vals):
+        for v in vals:
+            _check4(bool(v), k)
+            C['2-' + k] += 1
+    A = M(8, 8, lambda i, j: int(i ^ j in (1, 2, 4)))
+    B = J(8) - I(8) - A
+    ck('TK012', (A ** 3).trace() == 0, (B ** 3).trace() == 48)
+    P = M([[1, 1, 0], [0, 2, 1], [0, 0, 1]])
+    T = P.copy()
+    T[1, 1] = 1
+    for m in range(1, 14):
+        ck('TK013', (P ** m)[0, 2] == 2 ** m - m - 1, (T ** m)[0, 2] == comb(m, 2))
+    t = s.symbols('t')
+    X = M([[0, 1], [1, -1]])
+    ck('TK014', X ** 2 + X == I(2), s.expand((I(2) + t * X).det()) == 1 - t - t * t)
+    basis = M([[j ** k for j in (0, 1, -1, 2)] for k in range(4)])
+    weights = basis.inv() * M([1, 3, 1, 2])
+    p = sum((w * (1 + t * j) ** 3 for j, w in zip((0, 1, -1, 2), weights)))
+    ck('TK015', p.subs(t, 1) == 15, p.subs(t, -1) == -7, s.factor(p - 1 - 2 * t ** 3) == 3 * t * (t + 3))
+    v = M([F(1, 2), F(1, 4), F(1, 4)])
+    initial = v.copy()
+    for i, j in ((0, 1), (1, 2), (2, 0)):
+        d = v[i] / 2
+        v[i] -= d
+        v[j] += d
+    ck('TK016', v == initial)
+    j = I(3)[::-1, :]
+    A = M([[1, 3, 4], [2, 5, 2], [4, 3, 1]])
+    ck('TK017', j * A * j == A, A * J(3, 1) == M([8, 9, 8]))
+    A = M([[0, 1, 0], [0, 0, 1], [0, 0, 0]])
+    B = A ** 2 / 2
+    x, y = s.symbols('x y')
+    G = lambda t: I(3) + t * A + t * t * B
+    ck('XZ012', (G(x) * G(y) - G(x + y)).applyfunc(s.expand) == Z(3))
+    for v in (s.Integer(0), s.sqrt(3), -s.sqrt(3)):
+        ck('XZ013', s.simplify(1 / (v + 1) + 1 / (v - 1) - v) == 0)
+    for m, n in product(range(-4, 5), repeat=2):
+        X = M([[m, n], [n, m]])
+        ck('XZ014', X ** 2 == M([[m * m + n * n, 2 * m * n], [2 * m * n, m * m + n * n]]))
+    Q = M([[1 / s.sqrt(2), s.Rational(1, 2), s.Rational(1, 2)], [-1 / s.sqrt(2), s.Rational(1, 2), s.Rational(1, 2)], [0, 1 / s.sqrt(2), -1 / s.sqrt(2)]])
+    ck('XZ015', Q * Q.T == I(3))
+    L = list(range(15))
+    v = L[:]
+    for k in range(1, 7):
+        v = [v[5 * r + c] for c in range(5) for r in range(3)]
+        ck('XZ016', (v == L) == (k == 6))
+        if k == 3:
+            ck('XZ016', sum((i == j for i, j in zip(v, L))) == 3)
+    A = M([[0, 1], [0, 0]])
+    B = A.T
+    D0 = -A - B
+    V = [A, B, D0]
+    ck('XZ017', sum((a * b for i, a in enumerate(V) for j, b in enumerate(V) if i != j), Z(2)) == -sum((a * a for a in V), Z(2)))
+    A = M([[0, 1], [0, 0]])
+    B = D(0, 1)
+    for k in range(1, 5):
+        ck('PD012', A ** k * B - B * A ** k == k * A ** k, (A ** k).trace() == 0)
+    B = M([[0, 1, 0], [0, 0, 1], [0, 0, 0]])
+    A = D(0, 1, 1)
+    ck('PD013', (A * B) ** 2 == Z(3), (B * A) ** 2 != Z(3), (B * A) ** 3 == Z(3))
+    Q = I(3) - s.Rational(2, 3) * J(3)
+    ck('PD014', Q * Q.T == I(3), Q.det() == -1, min(Q.diagonal()) > 0)
+    weights = [s.Matrix([k, l, 3 - k - l]) / 3 for k in range(4) for l in range(4 - k)]
+    cube = list(map(M, product((0, 1), repeat=3)))
+    for p in weights:
+        for q in weights:
+            d = p - q
+            ck('PD015', max((d.dot(x) for x in cube)) == 1 - sum((min(a, b) for a, b in zip(p, q))))
+    for a, b in product(weights, repeat=2):
+        d = weights[0] - weights[-1]
+        e = a - b
+        ck('PD015', any((d.dot(x) == max((d.dot(y) for y in cube)) and e.dot(x) == max((e.dot(y) for y in cube)) for x in cube)) == all((i * j >= 0 for i, j in zip(d, e))))
+    P = M([[1, 1], [0, 0]])
+    Q = M([[1, 0], [1, 0]])
+    T = I(2) - P - Q
+    ck('PD016', P * P == P, Q * Q == Q, T.det() != 0, P * T == T * Q, T * Q * T.inv() == P)
+    a = M([[1, 1, 0, 0], [1, 1, 0, 0], [0, 0, 1, 1], [0, 0, 1, 1]]) / 2
+    b = M([[1, 0, 1, 0], [0, 1, 0, 1], [1, 0, 1, 0], [0, 1, 0, 1]]) / 2
+    ck('PD017', b * a == J(4) / 4, a != J(4) / 4, b != J(4) / 4)
+    for a, b in ((s.Rational(1, 2), s.Rational(1, 4)), (s.Rational(1, 4), s.Rational(1, 2))):
+        T = M([[a, 0, 0], [1 - a, b, 0], [0, 1 - b, 1]])
+        ck('JS012', (T ** 2)[2, 0] == F(3, 8), (T ** 3)[2, 0] == F(21, 32))
+    S = I(13)[:, :]
+    S = M(13, 13, lambda i, j: int(i == j + 1))
+    T = I(13)
+    for j in (1, 2, 4, 8):
+        T *= I(13) + S ** j
+    ck('JS013', T == M(13, 13, lambda i, j: int(bool(i >= j))), T * (I(13) - S) == I(13))
+    for i, j in product((-1, 1), repeat=2):
+        a, b = (2 * i / s.sqrt(7), 3 * j / s.sqrt(7))
+        T = M([[2, 0, a], [0, 3, b], [a, b, 1]])
+        R = T.inv()[:2, :2] - D(s.Rational(1, 2), s.Rational(1, 3))
+        ck('JS014', R.trace() == 1, R[0, 0] == R[1, 1], s.simplify(R[0, 1] - s.Rational(i * j, 2)) == 0)
+    for i in (-1, 1):
+        U = i * M([[1, 2], [1, 3]])
+        ck('JS015', U.det() == 1, U * D(1, -1) * U.inv() == M([[5, -4], [6, -5]]), U * M([[0, 1], [1, 0]]) * U.inv() == M([[5, -3], [8, -5]]))
+    v = M([-3, 2])
+    W = J(2) + D(2, 3) + s.Rational(6, 5) * v * v.T
+    ck('JS016', W == M([[69, -31], [-31, 44]]) / 5)
+    vals = [(F(i, 5), 2 * (6 * F(i, 5) - 2) ** 2) for i in range(6)]
+    ck('JS017', min(vals, key=lambda z: z[1])[0] == F(2, 5))
+    A = M([[2, 1], [0, 1]])
+    N = M([[0, 1], [0, 0]])
+    B = A * N
+    ck('ZM012', B * A.inv() * B == Z(2), s.simplify((A + t * B).inv() - (A.inv() - t * A.inv() * B * A.inv())) == Z(2))
+    S = M([[1, 2], [2, -3]])
+    for c in (1, 2, 5):
+        U = (S + c * I(2)) / (2 * s.sqrt(c))
+        V = (S - c * I(2)) / (2 * s.sqrt(c))
+        ck('ZM013', s.simplify(U.T * U - V.T * V) == S, U.det() != 0 and V.det() != 0)
+    for m in range(1, 5):
+        n = 2 * m
+        S = M(n, n, lambda i, j: int(i == j + 1))
+        ck('ZM014', (I(n) + S ** m) * (I(n) - S ** m) == I(n), S ** m != Z(n))
+    for r in (2, 4, 6):
+        F0 = D(*[M([[0, -1], [1, 0]])] * (r // 2))
+        P = D(I(r), -I(r))
+        Q = Z(r).row_join(I(r)).col_join(I(r).row_join(Z(r)))
+        C0 = Z(r).row_join(F0).col_join((-F0).row_join(Z(r)))
+        ck('ZM015', P * C0 == -C0 * P, Q * C0 == -C0 * Q, C0 * C0 == I(2 * r))
+    for x in [M([1, 0]), M([1, 2]), M([-2, 3])]:
+        p = s.Rational(1, 3)
+        a = I(2) * x
+        b = D(1, -1) * x
+        y = p * a + (1 - p) * b
+        ck('ZM016', p * (a - y).dot(a - y) + (1 - p) * (b - y).dot(b - y) == x.dot(x) - y.dot(y))
+    for n in range(2, 9):
+        A = M(n, n, lambda i, j: int(j == i + 1))
+        ck('ZM017', ((I(n) + A) ** (n - 1))[0, -1] == 1, ((I(n) + A) ** (n - 2))[0, -1] == 0)
+    return _assertions4
+
+def round4_chapter_3():
+    _assertions4 = 0
+
+    def _check4(value, key):
+        nonlocal _assertions4
+        assert bool(value), key
+        _assertions4 += 1
+    import sympy as S
+    from itertools import product, combinations
+    from collections import Counter
+    from math import gcd
+    M = S.Matrix
+    Q = S.Rational
+    C = Counter()
+
+    def ck(k, v):
+        _check4(v, k)
+        C[k] += 1
+    T = S.symbols('t', real=True)
+    X, Y = S.symbols('x y', real=True)
+    hits = []
+    for u, v in combinations([0, 1, 3, 5], 2):
+        p = Q(v - 2, v - u)
+        if 0 < p < 1 and p * u * u + (1 - p) * v * v == 7:
+            hits.append((u, v, p))
+    ck('TK012', hits == [(1, 5, Q(3, 4))])
+    ck('TK013', S.expand(13 + (T + 2) ** 2 + (T + 4) ** 2 - 15 - 2 * (T + 3) ** 2) == 0)
+    for t in range(-3, 4):
+        ck('TK014', M([[1, t, t * t], [1, -t, t * t], [1, 1, 1]]).rank() == (2 if abs(t) <= 1 else 3))
+    sizes = []
+    for ij in combinations(range(4), 2):
+        r = [1]
+        for j in range(4):
+            r.append(r[-1] * (0 if j in ij else j + 2))
+        sizes.append(sum((bool(v) for v in r)))
+    ck('TK015', Counter(sizes) == {1: 3, 2: 2, 3: 1})
+    for a in range(-3, 4):
+        pts = {(1, a), (1, -a), (-1, a)}
+        ck('TK016', len(pts) == (2 if a == 0 else 3) and all((i * i + j * j == 1 + a * a and (i - 1) * (j - a) == 0 for i, j in pts)))
+    ck('TK017', S.expand(M([[1, X, 2], [0, 1, Y], [Y, 0, X]]).det() - X * (1 + Y ** 2) + 2 * Y) == 0)
+    ck('TK018', sum((1 for a in product(range(2), repeat=8) if (B := M(2, 4, a)).rref()[0] == B and B.rank() == 2)) == 35)
+    for a, b, c in product(range(-2, 3), repeat=3):
+        ck('TK019', bool(b - a - c and a - b - c and (4 * a == 4 * b) and (b - a - c == a - b - c)) == bool(a == b and c))
+    for c in range(-4, 5):
+        b = -3 - 2 * c
+        B = M([[0, 1, b], [-1, 0, c], [-b, -c, 0]])
+        ck('XZ012', B * M([1, 2, 0]) == M([2, -1, 3]) and b + 2 * (c - 1) == -5 and (B * M([1, 0, 1]) == M([b, c - 1, -b])))
+    B = M([[0, X, -X], [Y, 0, -Y], [-Y, -X, X + Y]])
+    ck('XZ013', B * S.ones(3, 1) == S.zeros(3, 1) and S.ones(1, 3) * B == S.zeros(1, 3) and all((M([f]).jacobian([X, Y]).rank() < 2 for f in B)))
+    for t in map(Q, [-4, -2, -1, 0, Q(1, 3), Q(1, 2), 1, 2, 3, 4]):
+        yes = t not in [-1, 1] and all((min((a - t * b) / (1 - t * t), (b - t * a) / (1 - t * t)) > 0 for a, b in product([1, 2], [2, 3])))
+        ck('XZ014', yes == (-1 < t < Q(1, 3) or t > 3))
+    A = M([[1, 0, 1, 1], [0, 1, 1, -1], [1, 1, 2, 0]])
+    for j in combinations(range(4), 2):
+        for i in combinations(range(3), 2):
+            ck('XZ015', A[:, j].rank() == A.extract(i, j).rank())
+    v = M([1, -1, 1, -1, 1, -1])
+    ck('XZ016', M([[1, 0, 0, 1, 0, 0], [0, 1, 0, -1, 0, 0], [1, 1, 0, 0, 1, 1], [1, 0, 1, 0, 0, 1]]) * v == M([0, 0, 0, 1]))
+    ck('XZ017', M([[1, 0, 0], [0, 1, 0]]).rank() == 2)
+    A = S.eye(3).row_join(M([1, -2, 3]))
+    B = S.eye(3).col_join(S.zeros(1, 3))
+    ck('XZ018', A * B == S.eye(3) and (S.eye(4) - B * A).rank() == 1)
+    for t in range(-3, 4):
+        A = S.eye(4).col_join(M([[1] * 4, [1, t, t * t, t ** 3]]))
+        f = sum((A[list(j), :].det() == 0 for j in combinations(range(6), 4)))
+        ck('XZ019', (f == 0) == (t not in [-1, 0, 1]) and (t != -1 or f == 2))
+    for rows in product(range(2), repeat=6):
+        A = M(3, 2, rows)
+        D = A[1:, :] - S.ones(2, 1) * A[0, :]
+        ck('PD012', D.rank() + 1 == A.row_join(S.ones(3, 1)).rank())
+    A = M([[1, 0], [0, 0]])
+    B = M([[0, 1], [0, 0]])
+    ck('PD013', A.columnspace() == B.columnspace() and A.rref() != B.rref())
+    J = M([[1, 0, 0], [0, 1, 0]])
+    P = M([[1, 2], [0, 1]])
+    R = M([[1, 2, 3], [0, 1, 1], [0, 0, 1]])
+    A = P.inv() * J * R.inv()
+    G = R * J.T * P
+    ck('PD014', A * G * A == A and G * A * G == G)
+    for u, v in combinations(product([-1, 1], repeat=2), 2):
+        ck('PD015', M([u, v]).det() in {-2, 0, 2})
+    ck('PD016', M([[1, 2]]) * M([1, 0]) == M([[1, 2]]) * M([0, Q(1, 2)]))
+    ck('PD017', min((sum((x != y for y in (0, 0, 1, 1))) for x in (0, 1, 2))) == 2)
+    v = M([1, -1, 0]) + T * M([-1, 1, 0]) + T * T * M([1, 0, 1])
+    ck('PD018', S.simplify((M([[1, 1, -1]]) * v)[0]) == 0 and all((f.subs(T, 2) != 0 for f in v)))
+    ck('PD019', B * A != A * B if B.cols == A.rows and A.cols == B.rows else M([[0, 1], [0, 0]]) * M([[0, 0], [0, 1]]) != S.zeros(2))
+    for a, b in product(range(5), repeat=2):
+        trials = {(Q(a, 2), 0), (0, Q(b, 2)), (Q(2 * a - b, 3), Q(2 * b - a, 3)), (0, 0)}
+        ck('JS012', sum((1 for x, y in trials if min(x, y, 2 * x + y - a, x + 2 * y - b) >= 0 and x * (2 * x + y - a) == y * (x + 2 * y - b) == 0)) == 1)
+    for x, y, z in [(20, 12, 15), (47, 0, 0), (0, 47, 0), (0, 0, 47)]:
+        ck('JS013', y * z + z * x == 2 * x * y and x * z + x * y == 3 * y * z and (x + y + z == 47))
+    for a, b, c in product(range(-2, 3), repeat=3):
+        if b:
+            r = Q(2 * a, b)
+            d = Q(c - a, b)
+            ck('JS014', (r * r == r and r * d == 0) == (a == 0 or (b == 2 * a and c == a)))
+    for s in range(4, 13):
+        q = min(s - 4, 12 - s)
+        p = Q(12 - s - q, 2)
+        ck('JS015', 0 <= p <= p + q <= 4 and 12 - 2 * p - q == s)
+    p = T * (T + 1) * (2 * T + 1) / 6
+    ck('JS016', S.expand(p.subs(T, T + 1) - p - (T + 1) ** 2) == 0 and p.subs(T, 4) - p.subs(T, 3) == 16)
+    x, y, z = (-3 + 8 * T, -1 + 3 * T, 2 - 5 * T)
+    ck('JS017', S.expand(2 * x + 3 * y + 5 * z) == 1 and S.expand(x - y + z) == 0 and (S.expand(x * x + y * y + z * z) == 98 * T * T - 74 * T + 14))
+    hits = [(x, y, 4 - x - y) for x, y in product(range(-5, 7), repeat=2) if all(((t + 1) * x + (t - 1) * y == 2 * t or t * y + (t + 2) * (4 - x - y) == 3 * t + 2 for t in range(3)))]
+    ck('JS018', hits == [(1, 1, 2), (1, 2, 1)])
+    t = Q(5, 3)
+    I = S.I
+    A = M([[1, 1 + I, I], [I, 1, t + I]])
+    ck('JS019', (A * M([Q(1, 2), Q(7, 6), Q(1, 2)]) - M([(1 + I) * t, 2 + I])).applyfunc(S.expand) == S.zeros(2, 1) and S.expand(A[:, :2].det()) == 2 - I)
+    A = M([[1, 0, 1], [0, 1, 1]])
+    ck('ZM012', A * M([1, 1, 1]) == A * M([0, 0, 2]))
+    C0 = M([[1, 0], [0, 1], [1, 2]])
+    A = C0 * M([[1, 2], [2, 0]]) * C0.T
+    for j in combinations(range(3), 2):
+        ck('ZM013', (A[:, j].rank() == 2) == (A.extract(j, j).det() != 0))
+    for r, s in product(range(4), repeat=2):
+        mk = lambda k: M(3, 4, lambda i, j: int(bool(i == j and i < k)))
+        ck('ZM014', (mk(r) - mk(s)).rank() == abs(r - s))
+    for a, b, c in product(range(-2, 3), repeat=3):
+        if (a or b) and (c or a + b - c):
+            ck('ZM016', any((M([[u, a - u], [c - u, b - c + u]]).det() != 0 for u in (0, 1))))
+    for n in range(2, 9):
+        A = M(n, n, lambda i, j: 1 if i == j else -int(bool(i < j)))
+        ck('ZM019', list(A.inv()[:, -1]) == [2 ** (n - i - 2) for i in range(n - 1)] + [1])
+    _check4(len(C) == 37, None)
+    return _assertions4
+
+def round4_chapter_4():
+    _assertions4 = 0
+
+    def _check4(value, key):
+        nonlocal _assertions4
+        assert bool(value), key
+        _assertions4 += 1
+    from itertools import combinations, product, permutations
+    from collections import Counter
+    import sympy as S
+    M = S.Matrix
+    R = S.Rational
+    C = Counter()
+
+    def ck(i, *values):
+        for v in values:
+            _check4(bool(v), i)
+            C['4-' + i] += 1
+    e = S.eye(6)
+    edges = [(i, j) for i in range(3) for j in range(3, 6)] + [(0, 1), (3, 4)]
+    for k in combinations(range(11), 2):
+        cols = [e[:, i] + e[:, j] for h, (i, j) in enumerate(edges) if h not in k]
+        ck('TK012', M.hstack(*cols).rank() == (5 if k == (9, 10) else 6))
+    a, b, t = S.symbols('a b t', real=True)
+    ck('TK013', set(S.solve([a * a + b * b - 1, (1 - a) ** 2 + (1 - b) ** 2 - 1], [a, b])) == {(0, 1), (1, 0)})
+    u = e[:, [0, 1, 2]]
+    v = e[:, [0, 3, 4]]
+    for g, dim in [(e[:, 2] + e[:, 4], 5), (e[:, 5], 6)]:
+        w = M.hstack(e[:, 1], e[:, 3], g)
+        ck('TK014', M.hstack(u, v, w).rank() == dim, u.row_join(w).rank() == 5, v.row_join(w).rank() == 5, w.row_join(e[:, 0]).rank() == 4)
+    a, b, c = (M([1, 2]), M([-1, 1]), M([2, -1]))
+    ab = [(a, b), (b, c), (c, a)]
+    ck('TK015', [(i + j).norm() ** 2 for i, j in ab] == [9, 1, 10], (a + b + c).dot(a + b + c) == 8, sum(((i - j).dot(i - j) for i, j in ab)) == 28)
+    ck('TK016', M([[1, t], [t, 1]]).det() == 1 - t * t)
+    for t0 in (-2, -1, 0, 1, 2):
+        rr = [(1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (1, t0, 1), (t0, 1, 1)]
+        f = M([[x * x, y * y, z * z, 2 * x * y, 2 * x * z, 2 * y * z] for x, y, z in rr])
+        ck('TK016', f.rank() == 6 - (abs(t0) == 1))
+    allP = [M(3, 3, lambda i, j: int(j == p[i])) for p in permutations(range(3))]
+    for tr in [0, 1, 2, 3]:
+        feasible = [f for f in allP if f.trace() == tr]
+        for a, b in combinations(allP, 2):
+            i, j = (a.trace(), b.trace())
+            if i != j and min(i, j) <= tr <= max(i, j):
+                feasible.append((a * (j - tr) + b * (tr - i)) / (j - i))
+        ck('XZ012', M.hstack(*[x.reshape(9, 1) for x in feasible]).rank() == {0: 2, 1: 4, 2: 4, 3: 1}[tr])
+    for t0 in range(-5, 0):
+        ds = M([2, 1, R(-6, t0)])
+        F = M([[1, 1, 0], [1, -2, 1], [1, -2, t0]])
+        ck('XZ013', (F * S.diag(*ds) * F.T).is_diagonal(), min(ds) > 0)
+    for k in range(-3, 4):
+        u, v = (S.eye(3)[:, :2], M([[1, 0], [0, 1], [0, k]]))
+        products = [u[:, i].cross(v[:, j]) for i, j in product(range(2), repeat=2)]
+        ck('XZ014', M.hstack(*products).rank() == (1 if k == 0 else 3))
+    I = S.eye(3)
+    a, b, c = [I[:, i] for i in range(3)]
+    cols = [a, b, c, a + b, b + c, c + a]
+    ways = [p for n in range(7) for p in combinations(range(6), n) if sum((cols[j] for j in p), S.zeros(3, 1)) == a + 2 * b + c]
+    ck('XZ015', [p for p in ways if len(p) == min(map(len, ways))] == [(3, 4)])
+    pool = list(product(range(-3, 4), repeat=2))
+    for i, x in enumerate(pool):
+        for y in pool[:i]:
+            if all((abs(x[0] + k * x[1]) == abs(y[0] + k * y[1]) for k in (-1, 1, 3))):
+                ck('XZ016', tuple((-a for a in x)) == y)
+    for j, k in combinations((-1, 1, 3), 2):
+        L = M([[1, j], [1, k]])
+        x = L.inv() * M([1, 1])
+        y = L.inv() * M([1, -1])
+        ck('XZ016', x != y, x != -y)
+    for a, b in product((-3, -1, 1, 3), repeat=2):
+        v = M([2, -3])
+        w = (abs(a) + abs(b)) * v
+        for x in [M([0, 1]), M([2, -3]), M([3, 2])]:
+            ck('PD012', abs(x.dot(a * v)) + abs(x.dot(b * v)) == abs(x.dot(w)))
+    f = M([[3, 0, 0], [1, 2, 1], [2, 1, 0]])
+    ck('PD013', f.det() != 0)
+    for i in range(3):
+        left = f[:, :i + 1]
+        right = f[:, i:]
+        ck('PD013', left.rank() + right.rank() - left.row_join(right).rank() == 1)
+    for xs in [[-1, 0, 1], [1, 2, 5, 8], [-3, -1, 1, 4, 7]]:
+        ck('PD014', M([[(a - b) ** 2 for b in xs] for a in xs]).rank() == 3)
+    u = M([1, 0])
+    p = M([0, 0])
+    q = M([0, 1])
+    ck('PD015', u.row_join(q - p).rank() == 2, u.row_join(q - q).rank() == 1)
+    for n in range(2, 9):
+        U = M(n, n // 2, lambda i, j: int(i // 2 == j))
+        ck('PD016', U.rank() == n // 2)
+        for c in product((-1, 0, 1), repeat=n // 2):
+            ck('PD016', sum((int(x != 0) for x in U * M(c))) % 2 == 0)
+    vals = [(1, 5), (2, 2), (0, 4), (-1, 3)]
+    candidates = set()
+    for signs in product((0, 1), repeat=4):
+        a = tuple((v[s] for v, s in zip(vals, signs)))
+        b = tuple((v[1 - s] for v, s in zip(vals, signs)))
+        if a[0] == 1 and [sorted((a[i] + a[i + 1], b[i] + b[i + 1])) for i in range(3)] == [[3, 7], [2, 6], [-1, 7]]:
+            candidates.add((a, b))
+    ck('JS012', len(candidates) == 2)
+    for l in range(-5, 6):
+        ck('JS012', len({tuple(sorted((l * a[0] + a[2], l * b[0] + b[2]))) for a, b in candidates}) == (1 if l == 0 else 2))
+    X = S.eye(3).row_join(M([R(1, 2), R(1, 2), -1]))
+    good = []
+    for p in permutations(range(4)):
+        y = X[:, p]
+        g = y[:, :3]
+        valid = g.det() != 0 and g * X == y
+        ck('JS013', valid == (set(p[:2]) == {0, 1}))
+        if valid:
+            good.append(p)
+    ck('JS013', len(good) == 4)
+    w = (1, 2, -3, -1)
+    records = Counter()
+    for signs in product((-1, 0, 1), repeat=4):
+        zz = [a * b for a, b in zip(w, signs)]
+        kp = sum((a > 0 for a in zz))
+        kn = sum((a < 0 for a in zz))
+        if kp * kn or kp + kn == 0:
+            ys = [R(1, kp * wi) if z > 0 else -R(1, kn * wi) if z < 0 else 0 for wi, z in zip(w, zz)]
+            ck('JS014', sum((wi * yi for wi, yi in zip(w, ys))) == 0, tuple(map(S.sign, ys)) == signs)
+            records[kp + kn] += 1
+    ck('JS014', [records[i] for i in range(5)] == [1, 0, 12, 24, 14])
+    pairs = list(combinations(range(4), 2))
+    ck('JS015', sum((len({(i in a, i in b) for i in range(4)}) == 4 for a, b in product(pairs, repeat=2))) == 24)
+    for a, b in product(range(-2, 3), repeat=2):
+        c = -2 * a - b
+        u = M([[a, b, c, a], [c, a, a, b], [b, a, a, c], [a, c, b, a]])
+        ck('JS016', u == u.T[:, ::-1], u * S.ones(4, 1) == S.zeros(4, 1))
+        for t0 in (-1, R(1, 2), 1):
+            q = (1 - t0) * b + t0 * c
+            ck('JS016', q == -a if 2 * t0 == 1 else (q + 2 * t0 * a) / (1 - 2 * t0) == b)
+    u = M([[1, 0, 2, 1], [0, 1, 1, -3]])
+    w = M([[R(3, 5), R(-4, 5)], [R(4, 5), R(3, 5)], [0, 0]]) * u
+    ck('ZM012', u.T * u == w.T * w, u.nullspace() == w.nullspace())
+    f = M([[1, 2], [0, 1], [1, 3], [2, 4]])
+    for x in map(M, product((-1, 0, 1), repeat=4)):
+        actual = f.row_join(x).rank() == 2
+        for j in (2, 3):
+            pass
+        local = all((f[[0, 1, j], :].row_join(x[[0, 1, j], :]).rank() == 2 for j in (2, 3)))
+        ck('ZM013', local == actual)
+    grid = list(product(range(3), range(2)))
+
+    def det(p, q, z):
+        return (q[0] - p[0]) * (z[1] - p[1]) - (q[1] - p[1]) * (z[0] - p[0])
+    for k in range(3, 7):
+        for pts in combinations(grid, k):
+            if any((det(*v) for v in combinations(pts, 3))):
+                ck('ZM014', any((sum((det(a, b, x) == 0 for x in pts)) == 2 for a, b in combinations(pts, 2))))
+    for r, s in product(range(1, 4), repeat=2):
+        a = [M([int(x == i) for x, y in product(range(r), range(s))]) for i in range(r)]
+        b = [M([int(y == j) for x, y in product(range(r), range(s))]) for j in range(s)]
+        ck('ZM015', M.hstack(*[x.multiply_elementwise(y) for x, y in product(a, b)]).rank() == r * s)
+    A = M([[1, 0], [2, 1], [0, 3]])
+    B = M([[1, 0, 2], [2, 3, 4]])
+    for S0 in [M([[2, -1], [1, 3]]), M([[0, 1], [-1, 0]])]:
+        C0 = A * S0
+        D = S0.inv() * B
+        ck('ZM016', C0 * D == A * B, A.gauss_jordan_solve(C0)[0] == S0)
+    ck('ZM016', S.diag(1, 0).rank() != S.eye(2).rank())
+    return _assertions4
+
+def round4_chapter_5a():
+    _assertions4 = 0
+
+    def _check4(value, key):
+        nonlocal _assertions4
+        assert bool(value), key
+        _assertions4 += 1
+
+    def round4_5a_checks():
+        import sympy as S
+        from itertools import product
+        from collections import Counter
+        M = S.Matrix
+        D = S.diag
+        I = S.eye
+        R = S.Rational
+        ck = Counter()
+
+        def test(i, *values):
+            for z in values:
+                _check4(bool(z), (i, z))
+                ck['5-' + i] += 1
+        x, t, s = S.symbols('x t s', real=True)
+        den = (x + 1) * (x - 2) * (x - 5)
+        F = x * (x - 3) / den
+        test('TK012', S.limit((x - 2) * F, x, 2) == R(2, 9), sum((S.limit((x - j) * F, x, j) for j in (-1, 2, 5))) == 1)
+        A = M([[0, 1, 0], [0, 0, 1], [t, 3, 0]])
+        test('TK013', S.expand((x * I(3) - A).det() - x ** 3 + 3 * x + t) == 0)
+        for v in (-2, 2):
+            b = A.subs(t, v)
+            test('TK013', not b.is_diagonalizable(), len(b.eigenvals()) == 2)
+        test('TK013', A.subs(t, 0).is_diagonalizable())
+        mats = set()
+        for i, j in product(range(4), repeat=2):
+            if i == j:
+                continue
+            b = S.zeros(4)
+            b[i, i] = 1
+            b[j, j] = -1
+            mats.add(tuple(b))
+            b = S.zeros(4)
+            b[i, j] = b[j, i] = 1 if i < j else -1
+            mats.add(tuple(b))
+        test('TK014', len(mats) == 24)
+        for z in mats:
+            b = M(4, 4, z)
+            test('TK014', b.trace() == 0, (b * b).trace() == 2, b.eigenvals() == {1: 1, -1: 1, 0: 2})
+        a = M([[0, -4], [1, 0]])
+        for p, q in [(0, 2), (0, -2), (1, 0), (-1, 0), (R(3, 5), R(8, 5))]:
+            b = M([[-4 * p, q], [q, p]])
+            test('TK015', a * b == b * a.T, b.det() == -4, abs(b.trace()) <= 3)
+        u = M([-1, 1, 1])
+        a = 2 * I(3) - 2 * u * u.T
+        test('TK016', (a - 2 * I(3))[:, 0] == M([-2, 2, 2]), a[1, 2] == -2, a.eigenvals() == {2: 2, -4: 1})
+        for y in (-1, 1):
+            u = M([0, 1, y]) / S.sqrt(2)
+            a = 2 * I(3) - 6 * u * u.T
+            test('TK016', a[1, 2] == -3 * y)
+        r = (3 + S.sqrt(13)) / 2
+        test('TK017', S.simplify(r - r ** (-1)) == 3, S.simplify((r - r ** (-1)) ** 2 + (r ** (-1) - r) ** 2) == 18)
+        a = M([[1, 2], [2, 3]])
+        b = M([[3, 2], [2, 1]])
+        test('XZ012', (a * a).trace() == (b * b).trace(), S.simplify(((1 - t) * a + t * b) ** 2).trace().expand() == ((a * a).trace() - t * (1 - t) * ((a - b) ** 2).trace()).expand())
+        N = M([[0, 1], [0, 0]])
+        a = I(2) + N
+        P = D(1, 3)
+        test('XZ013', P.inv() * a * P == a ** 3, not a.is_diagonalizable(), a ** 3 != a)
+        a = M([[2, t], [0, -1]])
+        p = (a + I(2)) / 3
+        test('XZ014', S.simplify(p * p - p) == S.zeros(2), (p * p.T)[0, 0] == 1 + t * t / 9)
+        for t0 in (-3 * S.sqrt(3), 3 * S.sqrt(3)):
+            test('XZ014', (p * p.T)[0, 0].subs(t, t0) == 4)
+        p = S.ones(3) / 3
+        test('XZ015', p.eigenvals() == {0: 2, 1: 1}, p * S.ones(3, 1) == S.ones(3, 1))
+        J = M([[0, 1], [-1, 0]])
+        a = D(1, 1, 3, 3)
+        k = D(J, J)
+        test('XZ016', k.T == -k, k.det() == 1, k * a == a * k)
+        u = M([1, 1, 0])
+        v = M([1, 0, 1])
+        p = u + v
+        q = u - v
+        h = p.cross(q)
+        Q = M.hstack(p, q, h)
+        a = Q * D(1, -1, -1) * Q.inv()
+        test('XZ017', a.det() == 1, a.T == a, a * u == v, a * v == u)
+        a = D(2, -1)
+        b = M([[0, 1], [1, 1]])
+        test('PD012', (x * I(2) - a * b).det().expand() == x * x + x + 2)
+        a = M([[2, 3, 4], [0, -1, 2], [0, 0, 3]])
+        test('PD013', (a.T * a).trace() - sum((a[i, i] ** 2 for i in range(3))) == 29)
+        a = D(-1, 1, 2, R(1, 2))
+        test('PD014', a.det() == -1, a.eigenvals() == a.inv().eigenvals(), (a - I(4)).det() == 0, (a + I(4)).det() == 0)
+        a = S.ones(4) - I(4)
+        test('PD015', a.det() == -3, a.eigenvals() == {-1: 3, 3: 1})
+        a = M([[1, 1, 3], [0, 2, 4], [0, 0, 3]])
+        for b in [a, a[:2, :2], a[2:, 2:]]:
+            eye = I(b.rows)
+            test('PD016', (b - eye) * (b - 2 * eye) * (b - 3 * eye) == S.zeros(b.rows), b.is_diagonalizable())
+        a = D(-1, 2, 2, 0)
+        b = D(0, 0, 3, 0)
+        test('PD017', a.trace() == b.trace(), (a * a).trace() == (b * b).trace(), a.det() == b.det(), a.rank() != b.rank())
+        q = (2 * x * x - 8 * x + 7) / 7
+        test('JS012', [q.subs(x, i) for i in (1, 2, 3)] == [R(1, 7), -R(1, 7), R(1, 7)], S.simplify(q.subs(x, 2 + S.sqrt(2) / 2)) == 0, S.simplify(q.subs(x, 2 - S.sqrt(2) / 2)) == 0)
+        p = M([[2, 2, 0], [1, 2, 1], [0, 2, 2]]) / 4
+        u = M([9, 1, -3])
+        for k in range(1, 9):
+            v = p ** k * u - 2 * S.ones(3, 1)
+            test('JS013', v == M([6, 0, -6]) / 2 ** k, (max(map(abs, v)) <= R(1, 16)) == (k >= 7))
+        for t0 in [R(1, 3), 1, 4]:
+            for v in [-2, 0, 3]:
+                c = S.sqrt((1 + S.Integer(v) ** 2) / t0)
+                g = M([[t0 * c, v], [v, c]])
+                a = M([[0, 1], [t0, 0]])
+                test('JS014', S.simplify(g.det()) == 1, g * a == a.T * g, S.simplify(g.trace() - (t0 + 1) / S.sqrt(t0)) >= 0)
+        for c, s0 in [(1, 0), (0, 1), (R(3, 5), R(4, 5)), (1 / S.sqrt(6), S.sqrt(R(5, 6)))]:
+            v = M([c, s0])
+            a = D(4, 1) - I(2) + 4 * v * v.T
+            test('JS015', S.simplify(a.trace() ** 2 - 4 * a.det() - 25 - 24 * (2 * c * c - 1)) == 0)
+        for n in range(2, 10):
+            a = M(n, n, lambda i, j: int(abs(i - j) == 1))
+            test('JS016', (a.det() != 0) == (n % 2 == 0), sum((3 * k < n + 1 for k in range(1, n + 1))) == n // 3)
+        for u in (M([1, 0]), M([R(3, 5), R(4, 5)]), M([1, 1]) / S.sqrt(2), M([1, -1]) / S.sqrt(2)):
+            b = D(-2 * I(2) + 3 * u * u.T, -R(1, 2))
+            test('JS017', b * b + b == D(2, 2, -R(1, 4)), b.det() == 1)
+        J = M([[0, -1], [1, 0]])
+        test('ZM012', J ** 3 + J == S.zeros(2), J != J.T)
+        for a, b in [(D(1, 2), D(-1, 4)), (D(1, 2), M([[1, 2], [2, 3]]))]:
+            k = a * b - b * a
+            test('ZM013', 2 * ((a * a * b * b).trace() - (a * b * a * b).trace()) == (k.T * k).trace())
+        u = M([1, 2, -1])
+        v = M([1, 0, 1])
+        a = u * v.T
+        test('ZM014', a.rank() == 1, a * a == S.zeros(3), (a.T * a).trace() == u.dot(u) * v.dot(v))
+        for a in [I(3), D(1, 1, -1), M([[0, 1, 0], [0, 0, 1], [1, 0, 0]]), D(-1, -1, -1)]:
+            b = a.copy()
+            steps = 0
+            while b != I(3):
+                e = next((I(3)[:, j] for j in range(3) if b[:, j] != I(3)[:, j]))
+                d = b * e - e
+                h = I(3) - 2 * d * d.T / d.dot(d)
+                test('ZM015', h * b * e == e, h.T * h == I(3))
+                b = h * b
+                steps += 1
+            test('ZM015', steps == (a - I(3)).rank())
+        for r0 in range(5):
+            a = D(*[4] * r0 + [3] * (4 - r0))
+            b = 3 * I(4)
+            test('ZM016', (a - b).rank() == r0, sum((n for k, n in a.eigenvals().items() if k > 3)) == r0)
+        vals = [-2, -2, 0, 1, 1, 1]
+        for m in range(1, 7):
+            h = M(m, m, lambda i, j: sum((k ** (i + j) for k in vals)))
+            test('ZM017', h.rank() == min(m, 3))
+        return dict(ck)
+    if __name__ == '__main__':
+        c = round4_5a_checks()
+    return _assertions4
+
+def round4_chapter_5b():
+    _assertions4 = 0
+
+    def _check4(value, key):
+        nonlocal _assertions4
+        assert bool(value), key
+        _assertions4 += 1
+    import sympy as S
+    from itertools import product, combinations
+    from math import gcd
+    M = S.Matrix
+    D = S.diag
+    R = S.Rational
+    done = {}
+
+    def ck(k, *vals):
+        _check4(all((bool(v) for v in vals)), k)
+        done[k] = done.get(k, 0) + len(vals)
+    t, a, b, c, u, v, w, x, y, z, h = S.symbols('t a b c u v w x y z h', real=True)
+    G = M([[1, R(1, 2), t], [R(1, 2), 1, R(1, 3)], [t, R(1, 3), 1]])
+    ck('5-TK018', S.expand(G.det() - (R(2, 3) - (t - R(1, 6)) ** 2)) == 0)
+    for r in [-1, 1]:
+        ck('5-TK018', G.subs(t, R(1, 6) + r * S.sqrt(6) / 3).rank() == 2)
+    for sign in (-1, 1):
+        U = sign * 5 ** (-R(1, 4))
+        X = (U + 1 / U) / 2
+        Y = (U - 1 / U) / 2
+        ck('5-TK019', S.simplify(X ** 2 - Y ** 2 - 1) == 0, S.simplify(3 * X ** 2 + 4 * X * Y + 3 * Y ** 2 - S.sqrt(5)) == 0)
+    X = -t * z / 5 - 2 * u
+    Y = -2 * t * z / 5 + u
+    ck('5-TK020', S.expand(X + 2 * Y + t * z) == 0, S.expand(X ** 2 + Y ** 2 - z ** 2 + 2 * w ** 2 - (5 * u ** 2 + (t ** 2 / 5 - 1) * z ** 2 + 2 * w ** 2)) == 0)
+    for k in (-2, 2):
+        A = M([[2, k], [k, 5]])
+        vs = [M([1, r]) / S.sqrt(2) for r in (1, -1)]
+        ck('5-TK021', A.det() == 6, abs((vs[0].T * A * vs[0] - vs[1].T * A * vs[1])[0]) == 4)
+    G = M([[2 + t / 2, (20 - t) / 4], [(20 - t) / 4, 5 + t / 2]])
+    H = 3 - t / 2
+    for z0, dv in ((M([1, 0]), 5), (M([0, 1]), 8), (M([1, 1]), 20), (M([1, -1]), t)):
+        ck('5-TK022', S.simplify((z0.T * G * z0)[0] + H - dv) == 0)
+    ck('5-TK022', S.expand(16 * G.det() - 3 * (t ** 2 + 32 * t - 80)) == 0, S.factor(G.det().subs(t, -16 + 4 * S.sqrt(21))) == 0)
+    q = (x + y) ** 2 + 2 * (y + z) ** 2 + 2 * (a * x + 3 * y + (3 - a) * z)
+    ck('5-XZ018', S.expand(q - ((x + y + a) ** 2 + 2 * (y + z + (3 - a) / 2) ** 2 - 3 - 3 * (a - 1) ** 2 / 2)) == 0)
+    G = (3 * S.eye(3) - S.ones(3)) / 2
+    ck('5-XZ019', G.rank() == 2, G * S.ones(3, 1) == S.zeros(3, 1), G ** 2 != G)
+    T = M([[1, 1, R(1, 2)], [0, 1, 1], [0, 0, 1]])
+    for j in range(7):
+        ck('5-XZ020', T ** j * M([0, 0, 1]) == M([R(j * j, 2), j, 1]))
+    for p, q0, r, s in product(range(-2, 3), repeat=4):
+        if p * s - q0 * r == 1:
+            ck('5-XZ021', gcd(6 * p + 9 * r, 6 * q0 + 9 * s) == 3)
+    A = M([[1, 1], [0, 1]])
+    ck('5-XZ021', M([[6, 9]]) * A == M([[6, 15]]), A.det() == 1)
+    A = D(1, S.sqrt(2), S.sqrt(8))
+    ii = M([1, 0, -1]) / S.sqrt(2)
+    jj = M([0, 1, 0])
+    ck('5-XZ022', (A * ii).cross(A * jj).dot((A * ii).cross(A * jj)) == 9, 16 * x ** 2 + 8 * (1 - 2 * x ** 2) + 2 * x ** 2 == 8 + 2 * x ** 2)
+    A = D(1, 0)
+    ii = M([1, 0])
+    jj = M([1, 1])
+    ck('5-PD018', A * (ii - jj) == S.zeros(2, 1), (ii + jj).dot(A * (ii + jj)) == 4)
+    ck('5-PD019', S.expand((x * x - y * y) ** 2 + 4 * x * x * y * y - (x * x + y * y) ** 2) == 0, M([[a, b], [b, -a]]).det() == -a * a - b * b)
+    for g in (-3, -1, 1, 3):
+        B = M([[1, 2, 3], [2, -2, 1], [3, 1, g]])
+        P = M([[1, 0, 0], [0, 1, 0], [-R(3, g), -R(1, g), 1]])
+        C = P.T * B * P
+        ck('5-PD020', P.T * D(1, 1, 0) * P == D(1, 1, 0), C[0, 2] == 0, C[1, 2] == 0)
+    ck('5-PD021', S.expand((x - y) ** 2 + 6 * x * y - (x * x + 4 * x * y + y * y)) == 0, 1 - 4 + 1 < 0)
+    A = D(1, -1)
+    ii = M([1, 1]) / S.sqrt(2)
+    jj = A * ii
+    K = ii * jj.T - jj * ii.T
+    ck('5-PD022', K.T == -K, (A + K) * ii == S.zeros(2, 1))
+    for tau in (0, 1, 3, 4, 8):
+        V = {s: tau * (s[0] - s[1]) ** 2 + (s[0] - s[2]) ** 2 + 3 * (s[2] + s[1]) ** 2 + 4 * (s[0] - s[3]) ** 2 + 2 * (s[3] + s[1]) ** 2 for s in product((-1, 1), repeat=4)}
+        opt = {s for s, e in V.items() if e == min(V.values())}
+        expected = set()
+        for j in (-1, 1):
+            if tau <= 3:
+                expected.add((j, -j, j, j))
+            if tau >= 3:
+                expected.add((j, j, -j, j))
+        ck('5-JS018', min(V.values()) == 4 * min(tau, 3), opt == expected)
+    for j in (1, 2, 3, 9):
+        m = R(9, j)
+        s = j - m
+        ck('5-JS019', S.simplify(s ** 2 / (j + m) ** 2 - s ** 2 / (s ** 2 + 36)) == 0)
+    for aa, bb, cc in product(range(-2, 3), repeat=3):
+        f = M([[1 + t * aa, t * bb], [t * bb, -1 + t * cc]]).det()
+        ck('5-JS020', S.expand(f - (-1 + (cc - aa) * t + (aa * cc - bb * bb) * t * t)) == 0, (not S.polys.polytools.real_roots(f, t) if S.degree(f, t) > 0 else True) == (abs(aa + cc) < 2 * abs(bb) or (aa == cc and aa * aa == bb * bb)))
+    X = M([[u + v, w + z], [w - z, u - v]])
+    ck('5-JS021', S.expand(X.det() + t * S.trace(X) ** 2 - ((1 + 4 * t) * u ** 2 - v ** 2 - w ** 2 + z ** 2)) == 0)
+    lines = [M([1, 0]), M([R(1, 2), S.sqrt(3) / 2]), M([-R(1, 2), S.sqrt(3) / 2])]
+    for i, j in combinations(lines, 2):
+        ck('5-JS022', (i * i.T + j * j.T).eigenvals() == {R(1, 2): 1, R(3, 2): 1})
+    G = D(1, -1)
+    P = M([[R(5, 3), R(4, 3)], [R(4, 3), R(5, 3)]])
+    U = M([[1, 1], [1, 2]])
+    V = P * U
+    ck('5-ZM018', P.T * G * P == G, U.T * G * U == V.T * G * V, V * U.inv() == P)
+    A = D(2, 0, 0)
+    B = D(0, 1, 3)
+    ck('5-ZM019', A * B == S.zeros(3), S.trace(A * B) == 0, S.trace(D(1, -1)) == 0)
+    for j in (R(1, 4), R(1, 2), 1):
+        ck('5-ZM020', (1 - j) ** 2 + j * j > 0, 4 - j * j > 0)
+    for n in (3, 4, 5):
+        pairs = list(combinations(range(n), 2))
+        trip = list(combinations(range(n), 3))
+        tests = pairs + trip
+        C = M([[int(i in T) for i in range(n)] + [2 * int(i in T and j in T) for i, j in pairs] for T in tests])
+        ck('5-ZM021', C.rank() == (4 if n == 3 else n + len(pairs)))
+    for s in (R(1, 4), R(1, 2), 1, 2, 4):
+        s = S.sympify(s)
+        P = D(s, 1 / s, 1)
+        ck('5-ZM022', P.det() == 1, S.trace(P.T * D(2, -3, 1) * P) == 2 * s * s - 3 / s ** 2 + 1, S.trace(P.T * D(2, 0, 0) * P) == 2 * s * s)
+    _check4(len(done) == 25, None)
+    return _assertions4
+
+def round4_chapter_6():
+    _assertions4 = 0
+
+    def _check4(value, key):
+        nonlocal _assertions4
+        assert bool(value), key
+        _assertions4 += 1
+    import sympy as S
+    from itertools import product
+    from collections import Counter
+    M = S.Matrix
+    C = Counter()
+
+    def ck(id, x):
+        _check4(x, id)
+        C['6-' + id] += 1
+    P = M([[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]])
+    B = M([[1, 0, 1, 0], [0, 1, 0, 1]])
+    ck('TK010', M.vstack(P + S.eye(4), B).nullspace() == [M([1, -1, -1, 1])])
+    for a in range(-3, 4):
+        G = M([[0, 1, 0], [0, 0, 1], [1, 0, -2], [1, 1, 1]])
+        v = M([-1, 1, -a, 1])
+        ck('XZ010', (G.rank() == G.row_join(v).rank()) == (a == 1))
+    t = S.symbols('t')
+    weights = [S.prod((S.Rational(4 - j, i - j) for j in range(4) if j != i)) for i in range(4)]
+    ck('PD010', weights == [-1, 4, -6, 4])
+    a, b, c, u, v, w, n = S.symbols('a b c u v w n')
+    X = M([[u, v], [v, w]])
+    R = M([[1, n], [0, 1]])
+    Y = R * X * R.T
+    ck('JS010', S.expand(Y[0, 1] + c * Y[1, 1] - (v + c * w) - n * w) == 0)
+    Q = M([[1, 1], [0, 1]])
+    Z = Q * X * Q.T
+    f = lambda A: a * A[0, 0] + b * A[0, 1] + c * A[1, 1]
+    ck('JS010', S.expand(f(Z) - f(X) - 2 * a * v - (a + b) * w) == 0)
+    for n in (2, 3, 4):
+        I = S.eye(n)
+        e = lambda i: I[:, i]
+        for i, j in product(range(n), repeat=2):
+            if i != j:
+                ck('ZM010', (e(i) * (e(i) + e(j)).T).trace() == 1 and e(i).dot(e(i) + e(j)) == 1)
+    return _assertions4
+
 if __name__=='__main__':
-    data();round2_baseline_revisions();round2_new();round3_choice_contents();round3_revised()
+    data();round2_baseline_revisions();round2_new();round3_choice_contents();round3_revised();round4_revised()
     print(f'{sum(count.values())} 个独立符号/整数复算与选项断言，涉及 {len(count)} 个题号。未列题目以逐题审校表为准。')
     print('第三批分章另行复算断言：' + '、'.join(str(v) for v in [round3_chapter_1(), round3_chapter_2(), round3_chapter_3(), round3_chapter_4(), round3_chapter_5(), round3_chapter_6()]))
+    print('第四批分章实跑断言：' + '、'.join(str(v) for v in [round4_chapter_1(), round4_chapter_2(), round4_chapter_3(), round4_chapter_4(), round4_chapter_5a(), round4_chapter_5b(), round4_chapter_6()]))
