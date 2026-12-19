@@ -830,3 +830,64 @@ for ident,key in {'8-XZ008':'C','9-PD009':'错误。','10-XZ007':'A','10-PD009':
     check(b11[ident]==key)
 print(f'第十一批另通过 {checks-before} 项；十一批累计 {checks} 项独立数学回归和客观题键检查。')
 
+
+# Batch 12: independently check the geometry, branches, integrals and endpoint sums.
+before=checks
+b12={row[0]:row[6] for row in bank[195:210]}
+P12=s.Matrix([2*x,y+x,2*x])
+eq((P12[0]-P12[2]/2)**2+4*(P12[1]-P12[2])**2,x*x+4*(y-x)**2)
+map12=s.Matrix([2*x,x+y/2,2*x])
+eq(map12.diff(x).cross(map12.diff(y)).dot(map12.diff(x).cross(map12.diff(y))),2)
+eq((x*x+2*y*y+3*z*z).subs(z,1-x),4*(x-Q(3,4))**2+2*y*y+Q(3,4))
+eq(sum([Q(3,4),Q(1,4)]),1)
+for tt12 in [Q(1,4),Q(1,2),Q(3,4)]:
+  for sg12 in [-1,1]:
+    nn12=s.Matrix([1,tt12,sg12*s.sqrt(tt12*(1-tt12))])
+    aa12=s.Matrix([1,0,0]);bb12=s.Matrix([1,1,0])
+    proj12=lambda u:u-nn12.dot(u)/nn12.dot(nn12)*nn12
+    eq(proj12(aa12).dot(proj12(bb12)),0)
+    check(proj12(aa12).dot(proj12(aa12))>0 and proj12(bb12).dot(proj12(bb12))>0)
+E12=s.exp(x*z)+y*z-s.E-1
+base12={x:1,y:1,z:1}
+eq(s.diff(E12,z).subs(base12),s.E+1)
+eq(-(2*s.diff(E12,x)-s.diff(E12,y)).subs(base12)/(s.sqrt(5)*s.diff(E12,z).subs(base12)),(1-2*s.E)/(s.sqrt(5)*(s.E+1)))
+t12=(s.sqrt(10)-2)/4
+eq(1-t12-t12*t12,(Q(1,2)+t12)**2)
+eq(Q(1,2)+2*t12,(s.sqrt(10)-1)/2)
+check(0<t12 and t12*t12+t12<1)
+eq(s.diff(t*t*(1-t)/4,t).subs(t,Q(2,3)),0)
+eq((t*t*(1-t)/4).subs(t,Q(2,3)),Q(1,27))
+eq((t*t*(1-t)/4).subs(t,2),-1)
+eq(s.integrate(t*t,(t,0,s.pi/2))+s.integrate(t*(s.pi-t),(t,s.pi/2,s.pi)),s.pi**3/8)
+g12=lambda z:z-Q(1,2)
+h12=lambda z:(z-Q(1,2))**2-Q(1,12)
+ft12=1+g12(x)*h12(y)-h12(x)*g12(y)
+eq(s.integrate(ft12,(x,0,1)),1)
+eq(s.integrate(ft12,(y,0,1)),1)
+eq(s.integrate(s.integrate(ft12,(x,0,t)),(y,0,t)),t*t)
+check(ft12.subs({x:0,y:Q(1,2)})!=1)
+u12=s.symbols('u12',real=True)
+for moment12,want12 in [(0,s.pi),(1,7*s.pi/6)]:
+ eq(2*s.pi*s.integrate(u12**moment12*(2*u12)**(3+moment12)/(3+moment12),(u12,1/s.sqrt(2),1)),want12)
+# Direct spherical coordinates using z as latitude height.
+eq(s.integrate(s.integrate(z,(z,0,1)),(u12,0,s.pi))*2,s.pi)
+eq(s.integrate((1+s.cos(t))**2/2,(t,0,2*s.pi)),3*s.pi/2)
+eq(s.integrate(s.cos(t)*(1+s.cos(t))**3/3,(t,0,2*s.pi)),5*s.pi/4)
+# A harmonic quadratic has zero sphere average for its nonconstant part.
+eq(s.diff(x*x-y*y+x*y,x,2)+s.diff(x*x-y*y+x*y,y,2),0)
+eq(s.integrate(s.cos(t)**2-s.sin(t)**2,(t,0,2*s.pi)),0)
+dd12=1+t**4
+A12=s.atan(s.sqrt(2)*t/(1-t*t))/(2*s.sqrt(2))
+L12=s.log((t*t+s.sqrt(2)*t+1)/(t*t-s.sqrt(2)*t+1))/(4*s.sqrt(2))
+eq(s.diff(A12,t),(1+t*t)/(2*dd12));eq(s.diff(L12,t),(1-t*t)/(2*dd12))
+eq(s.limit(A12,t,1,dir='-'),s.pi/(4*s.sqrt(2)))
+eq((2+s.sqrt(2))/(2-s.sqrt(2)),(1+s.sqrt(2))**2)
+for N12 in [2,4,9]:
+ aa12=[Q(j,2) for j in range(1,N12+1)]
+ SS12=[0]+[sum(aa12[:n]) for n in range(1,N12+1)]
+ eq(s.prod((1+SS12[n-1])/(1+SS12[n]) for n in range(1,N12+1)),1/(1+SS12[-1]))
+ eq(sum(SS12[n]/(n*(n+1)) for n in range(1,N12+1)),sum(aa12[n-1]*(Q(1,n)-Q(1,N12+1)) for n in range(1,N12+1)))
+for ident,key in {'8-PD008':'错误。','9-XZ008':'B','10-XZ008':'C','10-PD010':'错误。','11-XZ009':'B','12-PD011':'正确。'}.items():
+ check(b12[ident]==key)
+print(f'第十二批另通过 {checks-before} 项；十二批累计 {checks} 项独立数学回归和客观题键检查。')
+
