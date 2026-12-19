@@ -415,3 +415,70 @@ for k,key in {'9-PD005':'错误。','10-XZ004':'B','11-XZ004':'D','11-PD004':'�
     check(b5[k]==key)
 print(f'第五批另通过 {checks-previous} 项；五批累计 {checks} 项独立数学回归和客观题键检查。')
 
+
+# Batch 6: exact checks for geometric branches, calculus, and readable answer keys.
+before=checks
+b6 = {row[0]:row[-2] for row in bank[105:120]}
+check(len(b6)==15)
+d1=s.Matrix([1,1,s.sqrt(2)]);d2=s.Matrix([1,-1,s.sqrt(2)])
+eq(d1.dot(d2)/s.sqrt(d1.dot(d1)*d2.dot(d2)),Q(1,2))
+hh=s.Matrix([2,6,2]); vmax=hh/s.sqrt(hh.dot(hh))
+eq(vmax.dot(vmax),1)
+eq(hh.dot(vmax),2*s.sqrt(11))
+aa,bb,cc=s.symbols('aa bb cc',real=True)
+eq(x*y-aa*x-bb*y-cc,(x-bb)*(y-aa)-(cc+aa*bb))
+eq((aa*x+bb*y+cc).subs({x:bb,y:aa,cc:-aa*bb}),aa*bb)
+for d in (s.Integer(-2),s.Integer(3)):
+    uu=s.sqrt(abs(d)); vv=d/uu
+    eq(uu*vv,d)
+
+u,v=s.symbols('u v',real=True)
+inv=s.Matrix([(u+v+u*v)/2,(u+v-u*v)/2]).jacobian([u,v]).subs({u:2,v:0})
+eq(inv.det(),-1)
+check(inv.inv()==s.Matrix([[Q(1,2),Q(3,2)],[Q(1,2),-Q(1,2)]]))
+f0=x*x+y;g0=y*y
+check(s.Matrix([s.diff(g0,v0) for v0 in (x,y)]).subs({x:0,y:0})==s.zeros(2,1))
+check(s.Matrix([s.diff(f0,v0) for v0 in (x,y)]).subs({x:0,y:0})!=s.zeros(2,1))
+eq((x*x+y*y+2*aa*(x+y))-((x+y+aa)**2-aa*aa-2),2*(1-x*y))
+for av in (-4,-2,-1,0,1,2,4):
+    cands = [-2,2]+([-av] if abs(av)>=2 else [])
+    fn=lambda value:value**2+2*av*value-2
+    eq(min(map(fn,cands)), -av*av-2 if abs(av)>=2 else 2-4*abs(av))
+
+# Slice in z: for x+y≤1/4 use full height; then clip to zero at x+y=5/4.
+l=s.symbols('l',real=True)
+vol=s.integrate(l,(l,0,Q(1,4)))+s.integrate(l*(Q(5,4)-l),(l,Q(1,4),1))+s.integrate((2-l)*(Q(5,4)-l),(l,1,Q(5,4)))
+eq(vol,Q(61,192))
+r0,R0=s.symbols('r0 R0',positive=True)
+eq(s.integrate(2*s.pi*r0,(r0,0,R0)),s.pi*R0**2)
+for k in (0,1,2,4):
+    mean=2/R0**2*s.integrate(r0**(k+1),(r0,0,R0))
+    eq(s.diff(mean,R0),2*(R0**k-mean)/R0)
+    check(s.diff(mean,R0).is_nonnegative)
+
+eq(s.integrate(s.integrate(x+z,(z,0,x)),(x,0,1)),Q(1,2))
+# Direct boundary parametrization, independent of Stokes.
+t6=s.symbols('t6',real=True)
+curve=s.Matrix([s.sqrt(2)*s.cos(t6),s.sin(t6),1])
+F6=s.Matrix([curve[1],curve[0]**2,curve[0]*curve[1]])
+eq(s.integrate(F6.dot(curve.diff(t6)),(t6,0,2*s.pi)),-s.sqrt(2)*s.pi)
+U=s.Matrix([3,-1,2]); W=s.Matrix([-1,4,5]); shift=s.Matrix([1,2,3])
+pt=s.Matrix([x,y,z])
+FX=U.dot(pt-shift)*W
+eq(sum(s.diff(a6,coord6) for a6,coord6 in zip(FX,pt)),U.dot(W))
+for j in (1,2,5,50,100):
+    term=Q(1,j)-s.log(1+Q(1,j))
+    check(0<term<Q(1,j*(j+1)))
+for N in (6,10,30):
+    seq=[Q((-1)**j,j+1) for j in range(N)]
+    alt=seq.copy()
+    alt[0],alt[4],alt[5]=seq[4],seq[5],seq[0]
+    eq(sum(seq),sum(alt))
+    eq(sum(abs(a6) for a6 in seq),sum(abs(a6) for a6 in alt))
+eq(s.integrate(x*s.sin(x),(x,-s.pi,s.pi)),2*s.pi)
+eq(s.integrate((x-2*s.sin(x))**2,(x,-s.pi,s.pi)),2*s.pi**3/3-4*s.pi)
+for k,key in {'8-XZ005':'A','9-PD006':'错误。','10-XZ005':'C','10-PD005':'错误。',
+              '12-XZ006':'B','12-PD005':'正确。'}.items():
+    check(b6[k]==key)
+print(f'第六批另通过 {checks-before} 项；六批累计 {checks} 项独立数学回归和客观题键检查。')
+
