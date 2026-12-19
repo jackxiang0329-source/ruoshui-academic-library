@@ -636,3 +636,70 @@ for ident,key in {'9-XZ006':'D','9-PD007':'正确。','10-PD007':'正确。',
     check(b8[ident]==key)
 print(f'第八批另通过 {checks-before} 项；八批累计 {checks} 项独立数学回归和客观题键检查。')
 
+
+# Batch 9: independently verify orientations, slice formulas, endpoints and keys.
+before=checks
+b9={row[0]:row[6] for row in bank[150:165]}
+U9,V9,W9=map(s.Matrix,[(1,0,0),(1,2,0),(0,1,3)])
+D9=s.sqrt(U9.dot(V9.cross(W9)))
+edges9=[V9.cross(W9)/D9,W9.cross(U9)/D9,U9.cross(V9)/D9]
+eq(D9**2,6)
+for j9,T9 in enumerate([U9,V9,W9]):
+    for c9 in edges9[(j9+1)%3].cross(edges9[(j9+2)%3])-T9: eq(c9,0)
+P9=(2-t)**2+2*(x*t)**2+(y*t)**2-1
+eq(s.discriminant(P9,t),4-24*x*x-12*y*y)
+eq(s.discriminant(P9.subs({x:0,y:1/s.sqrt(3)}),t),0)
+check(all(k>0 for k in s.solve(P9.subs({x:Q(1,4),y:Q(1,4)}),t)))
+r9=s.Matrix([x,y,z]);I9=s.eye(3);N9=s.Matrix([1,0,0])
+for M9,ok9 in [(s.Matrix([0,1,0]),True),(s.Matrix([Q(3,5),Q(4,5),0]),False)]:
+    L9=I9-N9*N9.T;R9=I9-M9*M9.T
+    check((L9*R9==R9*L9)==ok9)
+# Compare the moving-limit derivative to a closed form antiderivative.
+F9=s.sqrt(s.pi)*(s.erfi(x+y*y)-s.erfi(x))/2
+eq(s.diff(F9,y,x),4*y*(x+y*y)*s.exp((x+y*y)**2))
+U9=(1+t*t/4)/(2+t);L9=(1+t*t)/(2*(2+t))
+eq(s.diff(U9,t)*(2+t)**2,(t*t+4*t-4)/4)
+eq(s.diff(L9,t)*(2+t)**2,(t*t+4*t-1)/2)
+eq(U9.subs(t,-s.sqrt(2)),3*(2+s.sqrt(2))/4)
+q9=s.sqrt(5)-2
+eq(L9.subs(t,q9),q9)
+for sg9 in [-1,1]:
+    d9=sg9*s.sqrt(2-q9*q9);X9=(q9+d9)/2;Y9=(q9-d9)/2
+    eq(X9*X9+Y9*Y9,1);eq((1+X9*Y9)/(2+X9+Y9),q9)
+# A branch with the same value but different gradient violates additivity.
+for d9 in [(1,0),(-1,0)]:
+    eq(s.limit((max(d9[0],d9[1])*t+t*t)/t,t,0,dir='+'),max(d9))
+eq(s.pi/6*s.integrate(1-t*t,(t,Q(1,2),1)),5*s.pi/144)
+# Check independently by integrating the first intersection coordinates.
+eq(s.Matrix([[1,0,0],[0,2,0],[0,0,3]]).det(),6)
+for F9 in [1,x+y,x*y,x*x+2*y]:
+    G9=s.integrate(s.integrate(F9,(y,0,a-x)),(x,0,a))
+    eq(s.diff(G9,a),s.integrate(s.sympify(F9).subs(y,a-x),(x,0,a)))
+for n9,m9 in [(1,1),(1,2),(2,3)]:
+    avg9=lambda e:2*s.integrate(s.integrate(e,(y,0,1-x)),(x,0,1))
+    check(avg9(x**n9*y**m9)<avg9(x**n9)*avg9(y**m9))
+    eq(avg9(x**n9),Q(2,(n9+1)*(n9+2)))
+eq(s.integrate(s.cos(t)+s.sin(t),(t,0,s.pi/2)),2)
+V9=list(map(s.Matrix,[(0,0,0),(2,0,0),(2,2,2),(0,2,0)]))
+line9=[]
+for j9,H9 in enumerate(V9):
+    G9=V9[(j9+1)%4]-H9
+    x9,y9,z9=H9+t*G9
+    line9.append(s.integrate(s.Matrix([z9*z9,2*y9*z9,x9*y9]).dot(G9),(t,0,1)))
+eq(sum(line9),Q(8,3))
+eq(s.integrate((5*t*t-3*a)*t*t,(t,1,2)),31-7*a)
+check(31>7*4);eq((31-7*a).subs(a,Q(31,7)),0)
+# Distinct radii in the parity split.
+for n9 in [0,1,3,5]:
+    eq((1/(1-x*x)+x/(1-x*x/4)).series(x,0,2*n9+2).removeO().coeff(x,2*n9+1),Q(1,4)**n9)
+for n9 in range(1,9):
+    ca9=s.integrate(s.cos(n9*x),(x,0,s.pi/2))/s.pi
+    cb9=s.integrate(s.sin(n9*x),(x,0,s.pi/2))/s.pi
+    eq(ca9*s.cos(n9*s.pi/2)+cb9*s.sin(n9*s.pi/2),s.sin(n9*s.pi/2)/(n9*s.pi))
+for n9 in [0,1,2,7,13]:
+    eq(sum((-x)**j for j in range(n9+1)),(1-(-x)**(n9+1))/(1+x))
+for ident,key in {'8-XZ007':'B','8-PD006':'正确。','10-XZ006':'A',
+                  '10-PD008':'正确。','11-XZ007':'C','12-PD008':'正确。'}.items():
+    check(b9[ident]==key)
+print(f'第九批另通过 {checks-before} 项；九批累计 {checks} 项独立数学回归和客观题键检查。')
+
