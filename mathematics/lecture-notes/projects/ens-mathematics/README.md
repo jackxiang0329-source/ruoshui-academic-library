@@ -23,4 +23,4 @@
 
 三卷 XeLaTeX 工作流位于 `.github/workflows/ens-mathematics.yml`。上一轮已验收构建 [50494300951](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50494300951) 成功，`pdfinfo` 确认抽象代数卷29页、数理逻辑卷30页、赋值域卷10页（合计69页）。源码提交 `2f1f6aa`，页码修复 `d6b572c`，PDF 发布提交 `fed0a85`。构建日志未检出 Overfull \\hbox、Missing character 或 Undefined control sequence。PDF：[抽象代数卷](main.pdf)、[数理逻辑卷](logic.pdf)、[赋值域卷](valued.pdf)。上一轮新增相继式规则的96项真值穷举检查，赋值与同余例题计算复核。工作流拒绝过期源码构建，并在并发推送时重试发布。原创补充不计作原稿译文；公式及证明仍需逐章独立复核。
 
-本轮三卷源码已扩充；新的 PDF 页数及日志以本轮 Actions 实际构建和发布结果为准。
+本轮新增 21 个节标题、3 章及约 2.1 万 LaTeX 源码字符（原创和译编合计）。初次构建 [50495668596](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50495668596) 因截断减法命令未定义而失败；修复提交 `1cfe46d` 后，实际构建 [50496050394](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50496050394) 成功。`pdfinfo` 验证三卷分别为 31、34、15 页，总计 80 页（上一轮 69 页），发布提交 `3708890` 已推送 main。最终日志无 Undefined control sequence 或 Missing character；赋值域卷有一处 1.87317pt Overfull hbox（第292—297行，重复编译时重复报告），留待下轮排版优化。已复核新增证明、LaTeX 环境配对、5进数展开、Laurent 系数及整扩张算例；未进行逐页视觉检查或独立数学终审。
