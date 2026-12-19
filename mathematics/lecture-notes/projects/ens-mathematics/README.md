@@ -6,7 +6,7 @@
 
 计划：集合与映射、群、商群、群作用、Sylow 定理、环与理想、模、域扩张、伽罗瓦理论、表示论。后续扩展至分析、几何、数论、概率等方向。
 
-验收状态（2026-12-19）：上一版双卷已实编发布。本轮源码扩充后由 GitHub Actions 重新构建；构建通过不等于原稿全译或数学终审。
+验收状态（2026-12-19）：本轮两卷均通过 GitHub Actions 的 ElegantBook 4.7 / XeLaTeX 实编并发布至 main；构建通过不等于原稿全译或数学终审。
 
 ## 当前进度
 
@@ -17,6 +17,8 @@
 - Silvain Rideau-Kikuchi, *Logique*, 2024-12-11，https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf 。首页明确标注 CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0/）。译文须保留作者署名、来源、许可链接、修改说明，并采用相同许可。已提交第一、二章部分译编片段，并推进第三章（3.1--3.47，部分为扩充或概述，个别备注未完整译编），另有原创补充；尚非连续全文译本。
 - 代数课程参考：https://www.math.ens.psl.eu/formations/algebre-1/ 。课程公开不等于讲义允许翻译再发布。
 
+- 下一卷已核实来源：Silvain Rideau-Kikuchi, *Model theory of valued fields*, 2024-09-17，61 页，https://www.math.ens.psl.eu/~rideau/teaching/val/vf.pdf 。首页明确 CC BY-SA 4.0；拟译名《赋值域的模型论》，本轮仅完成来源与许可核查，尚未启动第三卷源码或 PDF。作者网站其他讲义未核实明确许可，不列入已授权译本。
+
 ## 构建与译编验收
 
-双卷 XeLaTeX 工作流位于 `.github/workflows/ens-mathematics.yml`。上一版构建 [50491913678](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50491913678) 成功，`pdfinfo` 确认抽象代数卷26页、数理逻辑卷19页（合计45页），源码提交 `931aa24`，PDF 发布提交 `a3fe4b5`。构建日志未检出 Overfull \\hbox、Missing character 或 Undefined control sequence。PDF：[抽象代数卷](main.pdf)、[数理逻辑卷](logic.pdf)。工作流会拒绝过期源码构建，并在并发推送时重试发布。原创补充不计作原稿译文；公式及证明仍需逐章独立复核。
+双卷 XeLaTeX 工作流位于 `.github/workflows/ens-mathematics.yml`。本轮构建 [50492929162](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50492929162) 成功，`pdfinfo` 确认抽象代数卷29页、数理逻辑卷26页（合计55页），源码提交 `47749bb`，PDF 发布提交 `13c9f20`。构建日志未检出 Overfull \\hbox、Missing character 或 Undefined control sequence。PDF：[抽象代数卷](main.pdf)、[数理逻辑卷](logic.pdf)。工作流拒绝过期源码构建，并在并发推送时重试发布。原创补充不计作原稿译文；公式及证明仍需逐章独立复核。
