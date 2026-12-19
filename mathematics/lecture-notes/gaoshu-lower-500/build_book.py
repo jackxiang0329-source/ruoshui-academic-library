@@ -177,6 +177,8 @@ def layout_text(text, solution=False):
     # Give an explicit list of four coordinates full text width.
     text=re.sub(r'(顶点位置依次为)\s*\$(\(a,0\),\(0,c\),\(-b,0\),\(0,-d\))\$，',
                 lambda m:m[1]+r'\['+m[2]+r'\text{，}\]',text)
+    # Keep this short notation note together rather than opening a page on half a phrase.
+    text=text.replace('记上划线为面积平均。',r'\mbox{记上划线为面积平均。}')
     # Bind a concluding lead to its short inline formula (including page turns).
     text=re.sub(r'(恰为|即为|等于|可写为|分别为|得到|可得|所以)\s+(\$(?:\\.|[^$]){1,45}\$)(?=[。；，！？])',r'\1~\2',text)
     if not solution:
@@ -211,7 +213,7 @@ def layout_text(text, solution=False):
             parts[j]=r'\par '.join(part[l:r].strip() for l,r in zip(bounds,bounds[1:]))
     return ''.join(parts)
 
-def make(items, output, answers=False):
+def make(items, output, answers=False, pagebreaks=(), closing=()):
     # Guard the two punctuation regressions even for a partial proof.
     assert close_choices(r'题\opts{$\frac{1}{2}$}{乙}{丙}{丁}。')==r'题\opts{$\frac{1}{2}$}{乙}{丙}{丁}'
     assert layout_text(r'于是 \[a=b\]。')==r'于是 \[a=b\text{。}\]'
@@ -234,6 +236,8 @@ def make(items, output, answers=False):
                 continue
             lines += [r'\Needspace{9\baselineskip}',r'\section*{'+label+'题}']
             for ident,_,_,d,topic,q,key,a in group:
+                if not answers and ident in pagebreaks:
+                    lines += [r'\clearpage']
                 if not answers and typ=='XZ':
                     lines += [r'\Needspace{8\baselineskip}']
                 data=[ident,label,{'H':'压轴','M':'较难综合'}[d]]
@@ -245,16 +249,114 @@ def make(items, output, answers=False):
                         q=re.sub(r'\s*\\blank\s*[。．.]?\s*$',lambda _:r' \blank',q)
                         q=re.sub(r'(\\blank\s*\$)\s*[。．.]\s*$',r'\1',q)
                     data += [layout_text(close_choices(q) if typ=='XZ' else q)]
-                command = (r'\ClosingAnswer' if ident==final_id else
+                command = (r'\ClosingAnswer' if answers and (ident==final_id or ident in closing) else
                            r'\Answer' if answers else r'\Question')
                 lines += [command+''.join('{'+v+'}' for v in data)]
     output.write_text('\n'.join(lines)+'\n')
 
-def build(items):
-    out = ROOT/'build'
-    out.mkdir(exist_ok=True)
-    # Always start a fresh build to prevent old auxiliary files from masking defects.
-    job = out/'native'
+def chapter_tail_pages(doc):
+    """Index the question chapters; the first answer divider is not a chapter page."""
+    toc=doc.get_toc()
+    ends=[p-1 for level,title,p in toc if level==1 and '解答篇' in title]
+    if len(ends)!=1:
+        return {}
+    starts=[p-1 for level,_,p in toc if level==2 and p-1<ends[0]]
+    if len(starts)!=len(CHAPTER):
+        return {}
+    return {c:(lo,hi-1) for c,(lo,hi) in zip(CHAPTER,zip(starts,starts[1:]+ends))
+            if hi-lo>=3}
+
+def body_row_bottoms(page):
+    h=page.rect.height
+    bottoms=[]
+    for block in page.get_text('dict', flags=0)['blocks']:
+        for line in block.get('lines',()):
+            if abs(line['dir'][1])>.12:
+                continue # angled watermark
+            for span in line['spans']:
+                y=span['bbox'][3]
+                if h*.043<y<h*.89 and span['text'].strip():
+                    bottoms.append(y)
+    return sorted(bottoms)
+
+def choose_tail_breaks(doc):
+    """Move at most three *whole* questions before a very short chapter tail."""
+    names=doc.resolve_names()
+    plans={}
+    for c,(_,tail) in chapter_tail_pages(doc).items():
+        prev=doc[tail-1]
+        last=doc[tail]
+        h=prev.rect.height
+        a,b=body_row_bottoms(prev),body_row_bottoms(last)
+        ids=[(h-v['to'][1],k[2:]) for k,v in names.items()
+             if k.startswith(f'q:{c}-') and v['page']==tail-1 and 'to' in v]
+        has_tail=any(k.startswith(f'q:{c}-') and v['page']==tail
+                     for k,v in names.items())
+        if not a or not b or not has_tail or b[-1]>h*.33:
+            continue
+        candidates=[]
+        for y,ident in sorted(ids)[-3:]:
+            remaining=max((v for v in a if v<y-2),default=0)
+            estimated=b[-1]+a[-1]-y+13
+            if remaining>=h*.47 and estimated<=h*.86:
+                candidates.append((min(estimated,remaining),ident))
+        if candidates and max(candidates)[0]>min(a[-1],b[-1])+52:
+            plans[c]=(max(candidates)[1],tail)
+    return plans
+
+def choose_answer_closings(doc):
+    """Move a modest chapter-end answer off an otherwise unlabelled tiny tail."""
+    toc=doc.get_toc()
+    starts_all=[p-1 for lv,_,p in toc if lv==2]
+    if len(starts_all)!=2*len(CHAPTER):
+        return {}
+    starts=starts_all[len(CHAPTER):]
+    names=doc.resolve_names()
+    plans={}
+    for c,(_,hi) in zip(CHAPTER,zip(starts,starts[1:]+[len(doc)])):
+        tail=hi-1
+        if tail<1:
+            continue
+        prev,last=doc[tail-1],doc[tail]
+        h=prev.rect.height
+        a,b=body_row_bottoms(prev),body_row_bottoms(last)
+        if not a or not b or b[-1]>h*.18:
+            continue
+        chapter_hits=[(v['page'],h-v['to'][1],k[2:]) for k,v in names.items()
+                      if k.startswith(f'a:{c}-') and 'to' in v]
+        if not chapter_hits:
+            continue
+        page,y,ident=max(chapter_hits)
+        if page!=tail-1:
+            continue
+        remaining=max((v for v in a if v<y-2),default=0)
+        estimated=b[-1]+a[-1]-y+13
+        if remaining>=h*.47 and h*.265<=estimated<=h*.70:
+            plans[c]=(ident,tail)
+    return plans
+
+def accept_tail_breaks(before,after,plans,closings=None):
+    closings=closings or {}
+    if len(before)!=len(after) or before.get_toc()!=after.get_toc():
+        return False
+    all_plans=[('q:',ident,tail,.34) for ident,tail in plans.values()]
+    all_plans += [('a:',ident,tail,.26) for ident,tail in closings.values()]
+    touched={i for _,_,tail,_ in all_plans for i in (tail-1,tail)}
+    if any(before[i].get_text()!=after[i].get_text() for i in range(len(before)) if i not in touched):
+        return False
+    names=after.resolve_names()
+    for prefix,ident,tail,min_tail in all_plans:
+        if names.get(prefix+ident,{}).get('page')!=tail:
+            return False
+        h=after[tail].rect.height
+        b0,b1=[max(body_row_bottoms(before[i]),default=0) for i in (tail-1,tail)]
+        a0,a1=[max(body_row_bottoms(after[i]),default=0) for i in (tail-1,tail)]
+        tail_floor=(.27 if prefix=='q:' and b1<h*.17 else min_tail)
+        if a0<h*.46 or a1<h*tail_floor or min(a0,a1)<min(b0,b1)+52:
+            return False
+    return bool(all_plans)
+
+def typeset(items,job,pagebreaks=(),closing=()):
     if job.exists():
         shutil.rmtree(job)
     job.mkdir()
@@ -266,21 +368,60 @@ def build(items):
     cls = (VENDOR/'elegantbook.cls').read_bytes()
     assert hashlib.sha1(f'blob {len(cls)}\0'.encode()+cls).hexdigest() == 'ad8bb9ce1d0669c8846cc90708901b823aedb72e'
     (job/'elegantbook.cls').write_bytes(cls)
-    make(items, job/'questions.tex')
-    make(items, job/'answers.tex', answers=True)
+    make(items,job/'questions.tex',pagebreaks=pagebreaks)
+    make(items,job/'answers.tex',answers=True,closing=closing)
     for i in (1,2):
-        cmd = ['xelatex','-no-shell-escape','-halt-on-error','-interaction=nonstopmode','-file-line-error','main.tex']
-        res = subprocess.run(cmd,cwd=job,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        cmd=['xelatex','-no-shell-escape','-halt-on-error','-interaction=nonstopmode','-file-line-error','main.tex']
+        res=subprocess.run(cmd,cwd=job,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
         (job/f'pass-{i}.txt').write_text(res.stdout)
-        if res.returncode != 0:
+        if res.returncode:
             raise RuntimeError(res.stdout[-4500:])
     log=(job/'main.log').read_text(errors='replace')
-    for p in (r'Overfull \\[hv]box',r'Missing character:',r'undefined references',r'Undefined control sequence',
-              r'destination with the same identifier',r'Rerun to get cross-references'):
-        assert not re.search(p, log), '\n'.join(l for l in log.splitlines() if re.search(p,l))
+    for pattern in (r'Overfull \\[hv]box',r'Missing character:',r'undefined references',
+                    r'Undefined control sequence',r'destination with the same identifier',
+                    r'Rerun to get cross-references'):
+        if re.search(pattern,log):
+            raise RuntimeError('\n'.join(l for l in log.splitlines() if re.search(pattern,l)))
+
+def build(items,balance=True):
     import fitz
-    doc = fitz.open(job/'main.pdf')
+    out=ROOT/'build'
+    out.mkdir(exist_ok=True)
+    job=out/'native'
+    typeset(items,job)
+    doc=fitz.open(job/'main.pdf')
     assert len(doc)>2
+    accepted=[]
+    accepted_answers=[]
+    if balance and len(items)==500:
+        plans=choose_tail_breaks(doc)
+        closings=choose_answer_closings(doc)
+        if plans or closings:
+            candidate=out/'native-balanced'
+            try:
+                typeset(items,candidate,[i for i,_ in plans.values()],
+                        [i for i,_ in closings.values()])
+                with fitz.open(candidate/'main.pdf') as proposed:
+                    adopt=accept_tail_breaks(doc,proposed,plans,closings)
+            except RuntimeError as exc:
+                print('章尾试排保留原稿：'+str(exc)[-180:])
+                adopt=False
+            if adopt:
+                doc.close()
+                shutil.rmtree(job)
+                candidate.rename(job)
+                doc=fitz.open(job/'main.pdf')
+                accepted=[ident for ident,_ in plans.values()]
+                accepted_answers=[ident for ident,_ in closings.values()]
+            elif candidate.exists():
+                shutil.rmtree(candidate)
+    doc.close()
+    return finish_build(items,job,accepted,accepted_answers)
+
+def finish_build(items,job,accepted,accepted_answers):
+    import fitz
+    out=ROOT/'build'
+    doc=fitz.open(job/'main.pdf')
     names = doc.resolve_names()
     actual = Counter()
     for page in doc:
@@ -302,7 +443,7 @@ def build(items):
     raw = (job/'main.pdf').read_bytes()
     (out/'gaoshu-lower-current.pdf').write_bytes(raw)
     report={'examples':len(items),'pages':len(doc),'reciprocal_links':links,
-            'latex_passes':2,'sha256':hashlib.sha256(raw).hexdigest()}
+            'latex_passes':2,'chapter_tail_breaks':accepted,'chapter_tail_answers':accepted_answers,'sha256':hashlib.sha256(raw).hexdigest()}
     (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(report,ensure_ascii=False))
 
