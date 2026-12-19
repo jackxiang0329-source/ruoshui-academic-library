@@ -10,15 +10,17 @@
 
 ## 当前进度
 
-抽象代数主稿20章原创导读保持不变。逻辑卷增至7章，推进原稿4.1—4.14（印刷页码30—35），包括相继式、命题可靠性、切割导出规则、命题完备性与无切割证明、一阶替换和量词等号规则可靠性；4.5—4.6的部分派生规则仍待逐条补齐。第三卷《赋值域的模型论》现有3章：原创预备知识、赋值域基本结构（原稿1.1.1—1.1.12译编及订正）、赋值拓扑与完备性（1.2.1—1.2.5、1.2.11—1.2.13部分译编，另有原创秩一完备化证明及习题）。一般值群首项结构逆极限的1.2.6—1.2.10暂未完整译编。三卷均尚未独立终审。
+抽象代数卷新增整扩张、整闭包、局部化、lying-over 与 going-up 的原创导读及例题。逻辑卷推进原稿4.15—4.23（一阶完备性、语法布尔代数与项模型）、5.1—5.10（Peano 算术、标准初段、Sigma-1 公式及递归函数），含译编和原创详细证明；此前4.5—4.6部分派生规则仍待逐条补齐。赋值域卷推进1.2.6—1.2.10（一般值群完备化）及1.3.1—1.3.8（离散赋值、Laurent/p进数、Hahn 级数），新增习题与订正。三卷均尚未独立终审。
 
 ## 已核实开放许可的原稿
 
-- Silvain Rideau-Kikuchi, *Logique*, 2024-12-11，https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf 。首页明确标注 CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0/）。译文须保留作者署名、来源、许可链接、修改说明，并采用相同许可。已提交第一、二章部分译编片段，并推进第三章（3.1--3.47，部分为扩充或概述，个别备注未完整译编）及第四章4.1—4.14，另有原创补充；尚非连续全文译本。
+- Silvain Rideau-Kikuchi, *Logique*, 2024-12-11，https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf 。首页明确标注 CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0/）。译文须保留作者署名、来源、许可链接、修改说明，并采用相同许可。已提交第一、二章部分译编片段，并推进第三章（3.1--3.47，部分为扩充或概述，个别备注未完整译编）及第四章4.1—4.23、第五章5.1—5.10，另有原创补充；尚非连续全文译本。
 - 代数课程参考：https://www.math.ens.psl.eu/formations/algebre-1/ 。课程公开不等于讲义允许翻译再发布。
 
-- 第三卷原稿：Silvain Rideau-Kikuchi, *Model theory of valued fields*, 2024-09-17，61 页，https://www.math.ens.psl.eu/~rideau/teaching/val/vf.pdf 。首页明确 CC BY-SA 4.0；拟译名《赋值域的模型论》，本轮已启动译编并提交 valued.tex，原著许可保留，PDF 已通过三卷工作流验证并发布。作者网站其他讲义未核实明确许可，不列入已授权译本。
+- 第三卷原稿：Silvain Rideau-Kikuchi, *Model theory of valued fields*, 2024-09-17，61 页，https://www.math.ens.psl.eu/~rideau/teaching/val/vf.pdf 。首页明确 CC BY-SA 4.0；拟译名《赋值域的模型论》，已启动译编并提交 valued.tex，原著许可保留，PDF 已通过三卷工作流验证并发布。作者网站其他讲义未核实明确许可，不列入已授权译本。
 
 ## 构建与译编验收
 
-三卷 XeLaTeX 工作流位于 `.github/workflows/ens-mathematics.yml`。本轮构建 [50494300951](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50494300951) 成功，`pdfinfo` 确认抽象代数卷29页、数理逻辑卷30页、赋值域卷10页（合计69页）。源码提交 `2f1f6aa`，页码修复 `d6b572c`，PDF 发布提交 `fed0a85`。构建日志未检出 Overfull \\hbox、Missing character 或 Undefined control sequence。PDF：[抽象代数卷](main.pdf)、[数理逻辑卷](logic.pdf)、[赋值域卷](valued.pdf)。本轮新增相继式规则的96项真值穷举检查，赋值与同余例题计算复核。工作流拒绝过期源码构建，并在并发推送时重试发布。原创补充不计作原稿译文；公式及证明仍需逐章独立复核。
+三卷 XeLaTeX 工作流位于 `.github/workflows/ens-mathematics.yml`。上一轮已验收构建 [50494300951](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50494300951) 成功，`pdfinfo` 确认抽象代数卷29页、数理逻辑卷30页、赋值域卷10页（合计69页）。源码提交 `2f1f6aa`，页码修复 `d6b572c`，PDF 发布提交 `fed0a85`。构建日志未检出 Overfull \\hbox、Missing character 或 Undefined control sequence。PDF：[抽象代数卷](main.pdf)、[数理逻辑卷](logic.pdf)、[赋值域卷](valued.pdf)。上一轮新增相继式规则的96项真值穷举检查，赋值与同余例题计算复核。工作流拒绝过期源码构建，并在并发推送时重试发布。原创补充不计作原稿译文；公式及证明仍需逐章独立复核。
+
+本轮三卷源码已扩充；新的 PDF 页数及日志以本轮 Actions 实际构建和发布结果为准。

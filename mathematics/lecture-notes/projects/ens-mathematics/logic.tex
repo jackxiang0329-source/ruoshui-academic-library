@@ -616,4 +616,152 @@ $\Gamma_0,\psi\models_\vee\Delta$。两式复杂度严格小于原式，因此�
 若允许从 $\Gamma\vdash\Delta,\varphi$ 在 $x$ 自由出现于 $\Gamma$ 时任意推出 $\Gamma\vdash\Delta,\forall x\varphi$，则从 $P(x)\vdash P(x)$ 将推出 $P(x)\vdash\forall xP(x)$。取有两个元素的结构，谓词 $P$ 仅在其中一个元素处成立，并赋值 $x$ 为该元素，即得反例。所以变量限制是可靠性的必要保障。
 \paragraph{习题三：等号对称}
 给定 $t=u$，证明 $u=t$。由反身性得到 $t=t$。选择不出现于 $t,u$ 的新变量 $x$，令 $\varphi(x)$ 为 $x=t$，用等号替换规则把 $\varphi[t/x]$ 改为 $\varphi[u/x]$，即得 $u=t$。
+
+\section{导出的量词与等号规则（原稿4.15--4.16译编）}
+在一阶系统中，若 $\Gamma,\varphi[t/x]\vdash\Delta$，则 $\Gamma,\forall x\varphi\vdash\Delta$。证明：恒等公理与全称消去给出
+$\Gamma,\forall x\varphi\vdash\Delta,\varphi[t/x]$，在原前提左侧加入 $\forall x\varphi$ 后对实例公式切割。全称右规则的反向操作也可由取代入项 $t=x$ 的全称消去得到。
+等号替换可以导出以下规则：
+\begin{enumerate}
+\item 对称性：由 $t=u$ 得 $u=t$；
+\item 传递性：由 $t=u,u=s$ 得 $t=s$；
+\item 函数相容性：由逐坐标 $t_i=s_i$ 得 $F(\bar t)=F(\bar s)$；
+\item 关系相容性：由逐坐标等号及 $R(\bar t)$ 得 $R(\bar s)$。
+\end{enumerate}
+所有前提和结论均可带同一背景 $\Gamma,\Delta$。对称性从反身性 $t=t$ 在一处替换 $t$ 得到；传递性在 $t=u$ 的右项上应用 $u=s$；函数相容性从 $F(\bar t)=F(\bar t)$ 出发，只替换右侧各位置；关系相容性则从 $R(\bar t)$ 出发逐坐标替换。各步引入不在相关项中出现的新变量，避免替换过程中误动其他位置。
+对 $\exists x\,\varphi:=\neg\forall x\,\neg\varphi$，导出
+\[
+\frac{\Gamma,\varphi\vdash\Delta}
+     {\Gamma,\exists x\varphi\vdash\Delta}\ G_\exists
+\qquad
+\frac{\Gamma\vdash\Delta,\varphi[t/x]}
+     {\Gamma\vdash\Delta,\exists x\varphi}\ D_\exists .
+\]
+第一条要求 $x$ 不自由出现于背景中：先将 $\varphi$ 移到右侧成为 $\neg\varphi$，全称右引入，再用否定左规则。第二条先将实例 $\varphi[t/x]$ 变成左侧的否定式，应用全称左规则，再用否定右规则。由于替换与否定相容，第二条没有额外的背景变量限制。
+
+\section{语法布尔代数与全称下确界（原稿4.17）}
+记 $\mathcal F_L(V)$ 为语言 $L$ 在无限可数变量集 $V$ 上的一切公式。定义 $\varphi\preceq\psi$ 当且仅当 $\varphi\vdash\psi$，并记 $\varphi\equiv\psi$ 当且仅当二者相互可证。恒等公理给出自反性，切割给出传递性，故 $\equiv$ 为等价关系。公式商集 $B_L=\mathcal F_L(V)/{\equiv}$ 由 $\preceq$ 诱导偏序。
+命题逻辑的推导可以对原子统一替换任意一阶公式，因而所有布尔恒等式仍可导出。特别地，合取是两个元素的下确界，析取是上确界，$\bot,\top$ 分别是最小、最大元，否定是补运算；这些运算也与 $\equiv$ 相容（例如合取的上下界刻画确定其等价类）。故 $B_L$ 为布尔代数。以下省略等价类符号。
+对任意公式 $\varphi$，
+\[
+ \forall x\,\varphi
+    =\inf_{t\in\mathcal T_L(V)}\varphi[t/x]
+       \quad\text{（在布尔代数 $B_L$ 中）}.
+\]
+全称消去表明左侧是一个下界。若 $\psi$ 是所有实例的下界，取不出现在 $\varphi,\psi$ 中的新变量 $y$。由假设 $\psi\vdash\varphi[y/x]$，再应用全称右引入，得到 $\psi\vdash\forall y\,\varphi[y/x]$。后者与 $\forall x\,\varphi$ 仅相差束缚变量重命名，故也是所求公式。注意这里不是说布尔代数具有任意无穷下确界，只是特定由全称量词给出的族存在这样的下确界。
+
+\section{全称完备超滤子和项模型（原稿4.18--4.19译编）}
+称 $B_L$ 上的超滤子 $U$ 为全称完备，如果对于任意公式 $\varphi$ 与变量 $x$，当所有项 $t$ 的实例 $\varphi[t/x]$ 都在 $U$ 中时，$\forall x\,\varphi$ 也在 $U$ 中。反向蕴含由下确界性质与滤子的向上封闭性总是成立。
+定义项之间的关系 $t\sim s$ 当且仅当等式 $t=s$ 属于 $U$。等号反身、对称、传递规则以及滤子对有限交封闭、向上封闭保证它是等价关系。定义结构 $M_U$ 的论域为全部项的商集 $\mathcal T_L(V)/{\sim}$，函数及关系解释为
+\[
+ F^{M_U}([t_1],\ldots,[t_n])=[F(t_1,\ldots,t_n)],
+\]
+\[
+ M_U\models R([t_1],\ldots,[t_n])
+ \quad\Longleftrightarrow\quad R(t_1,\ldots,t_n)\in U .
+\]
+前节的函数与关系相容性规则保证这两种定义不依赖代表项的选取（关系的反向保持用等号对称性）。自然赋值 $\alpha(x)=[x]$。
+
+\begin{theorem}{项模型真值引理}
+对任意公式 $\varphi$，有
+$M_U\models\varphi[\alpha]$ 当且仅当 $\varphi\in U$。
+\end{theorem}
+证明先对项归纳，得到 $t^{M_U}[\alpha]=[t]$。原子公式由定义成立；假式不属于真超滤子；否定、合取、析取与蕴涵由布尔超滤子分别对补和有限布尔运算的判别性质得到。
+只需仔细检查全称量词：若 $M_U\models\forall x\,\varphi[\alpha]$，则每个元素 $[t]$ 均可作为 $x$ 的取值，再由替换引理得到
+$M_U\models\varphi[t/x][\alpha]$。此处复杂度按逻辑联结词及量词的总数计算（不计项的长度），替换后公式的复杂度小于外层全称公式，故可应用归纳假设，得到所有实例都在 $U$ 中。全称完备性推出 $\forall x\,\varphi\in U$。反向若 $\forall x\,\varphi\in U$，所有实例均在 $U$ 中，由归纳假设与替换引理知 $\varphi$ 在 $x$ 取任意 $[t]$ 时为真；这些等价类穷尽论域，因此全称公式为真。
+
+\section{Stone 空间、Baire 定理与一阶完备性（原稿4.20--4.23完整译编与扩证）}
+设语言 $L$ 可数，令 $S(B_L)$ 为语法布尔代数的 Stone 空间。固定 $\varphi,x$，记
+\[
+ Z_{\varphi,x}=
+ \bigcap_t[\varphi[t/x]]\setminus[\forall x\,\varphi].
+\]
+这是闭集，因为基本集均开闭。若它有非空内部，则存在非空基本开闭集 $[\psi]\subseteq Z_{\varphi,x}$。于是 $\psi\preceq\varphi[t/x]$ 对每个 $t$ 成立（利用 Stone 表示保持并反映偏序）。上一节的下确界性质推出 $\psi\preceq\forall x\,\varphi$，这与 $[\psi]$ 不交 $[\forall x\,\varphi]$ 矛盾。故 $Z_{\varphi,x}$ 无内部，其补集为稠密开集。
+可数语言和可数变量集只有可数多个有限公式，因此全称完备超滤子集合是可数个稠密开集的交。
+
+\subsection*{Baire--Čech 定理的证明}
+任意紧致 Hausdorff 空间 $X$ 的可数个稠密开集 $G_n$ 的交都是稠密的。先证若 $x\in W$ 且 $W$ 开，则存在开邻域 $U$ 使 $x\in U\subseteq\overline U\subseteq W$。对闭集 $X\setminus W$ 的每个点，取与 $x$ 的不交开邻域；利用紧致性选择有限多个邻域覆盖该闭集，取相应的 $x$ 邻域的交即可。给定任意非空开集 $W$，逐步选择非空开集 $U_n$，使
+\[
+ \overline U_0\subseteq W\cap G_0,\qquad
+ \overline U_{n+1}\subseteq U_n\cap G_{n+1}.
+\]
+每一步可行是因为 $G_n$ 稠密。闭包构成递减非空紧集列，故交集非空；任一公共点同时属于 $W$ 和所有 $G_n$。由此交集稠密。
+
+\subsection*{一阶完备性定理}
+若公式 $\varphi$ 不可推出 $\bot$，则其在 $B_L$ 中非零，基本开闭集 $[\varphi]$ 非空。可数语言时由上述 Baire 定理，其中存在全称完备超滤子 $U$。构造项模型即可实现 $\varphi$。
+对任意（甚至不可数）语言，单个公式只含有限多个非逻辑符号，先限制到一个有限子语言 $L_0$。若 $\varphi$ 在 $L_0$ 中可推出 $\bot$，同一有限证明在大语言中仍有效，与假设矛盾。故在 $L_0$ 中存在实现 $\varphi$ 的结构，在其非空论域上任意解释剩余符号即可扩充为 $L$-结构而不改变 $\varphi$ 的真值。
+\begin{theorem}{一阶逻辑完备性}
+对任意有限公式集 $\Gamma,\Delta$，
+ $\Gamma\vdash\Delta$ 当且仅当 $\Gamma\models_\vee\Delta$。
+\end{theorem}
+已证可靠性。反向设相继式有效，记
+$\theta=\bigwedge\Gamma\land\bigwedge_{\psi\in\Delta}\neg\psi$。它不可满足，由上述结论 $\theta\vdash\bot$。命题规则给出 $\Gamma,\{\neg\psi:\psi\in\Delta\}\vdash\theta$，切割及假式消去得到右侧为空的矛盾相继式。逐个把左侧的 $\neg\psi$ 移到右侧成为 $\psi$：若 $\Lambda,\neg\psi\vdash\Pi$，右弱化加入 $\psi$；又由排中律和弱化得到 $\Lambda\vdash\Pi,\psi,\neg\psi$，切割消去 $\neg\psi$ 即得 $\Lambda\vdash\Pi,\psi$。最终得到 $\Gamma\vdash\Delta$。
+\paragraph{说明：任意公式集的强完备性}
+有限相继式的完备性还可与前面已独立证明的语义紧致性结合：若任意集合 $\Sigma$ 语义蕴涵 $\varphi$，则 $\Sigma$ 的有限子集 $\Sigma_0$ 已蕴涵 $\varphi$，故 $\Sigma_0\vdash\varphi$。这给出通常允许有限使用理论公理的强完备性。
+
+\section{习题与解析（原创）}
+\paragraph{全称规则的必要条件}
+证明 $\varphi[t/x]\in U$ 对所有项 $t$ 成立并不单凭普通布尔超滤子的定义推出 $\forall x\,\varphi\in U$。解：布尔超滤子只要求对有限交封闭，不要求对已存在的无限下确界封闭。例如在 $\mathbb N$ 的幂集布尔代数中，任一包含余有限滤子的超滤子包含所有 $\{n:n\ge k\}$，却不包含它们的下确界空集。故全称完备性是额外条件。
+\paragraph{可证明性的有限见证}
+假设理论 $T$ 不相容，证明存在有限部分 $T_0$ 不相容。解：由紧致性（或强完备性和证明树有限性）可得有限子集已推出矛盾。注意这不意味着存在算法可以在有限时间内判定任意给定理论的一致性。
+
+\chapter{Peano 算术与可计算性入门}
+\section{Robinson 算术与 Peano 公理（原稿5.1--5.3译编）}
+算术语言包含常元 $0$、一元后继符号 $S$ 及二元运算 $+,\cdot$。标准结构记为
+$\mathbb N_{\rm st}=(\mathbb N,0,S,+,\cdot)$，其中 $S(n)=n+1$。
+Robinson 算术（原稿记为 $\mathrm{PA}_0$，通常也记为 $Q$）由以下公理构成，所有未显式量化的变量均取全称闭包：
+\begin{enumerate}
+\item $Sx\ne0$；
+\item $x\ne0\to\exists y\,Sy=x$；
+\item $Sx=Sy\to x=y$；
+\item $x+0=x$；
+\item $x+Sy=S(x+y)$；
+\item $x\cdot0=0$；
+\item $x\cdot Sy=x\cdot y+x$。
+\end{enumerate}
+Peano 算术 $\mathrm{PA}$ 还包括对每个算术公式 $\varphi(x,\bar y)$ 的归纳公理：
+\[
+ \forall\bar y\,\left[
+ \bigl(\varphi(0,\bar y)\land
+     \forall x(\varphi(x,\bar y)\to\varphi(Sx,\bar y))\bigr)
+ \to\forall x\,\varphi(x,\bar y)\right].
+\]
+这是无限公理模式，而非对所有集合同时量化的一条二阶公理。标准自然数结构显然满足这些公理；一阶 $\mathrm{PA}$ 还具有非标准模型，这可由紧致性得到。$\mathrm{PA}_0$ 远弱于 $\mathrm{PA}$，在非标准模型内，加法和乘法不一定满足交换、结合律；此项原稿备注本卷暂不构造反例。
+为外部自然数 $n$ 定义数码项 $\underline 0=0,\underline{n+1}=S\underline n$。定义内部比较公式 $x\le y$ 为 $\exists z\,(z+x=y)$，不预先假定它在任意弱算术模型中具有所有线性序性质。
+\begin{lemma}{标准数码嵌入}
+若 $M\models\mathrm{PA}_0$，则 $n\mapsto\underline n^M$ 是算术语言的嵌入，且其像是初始段：若 $a\le\underline n^M$，则 $a=\underline m^M$ 对某个 $0\le m\le n$ 成立。
+\end{lemma}
+证明：不同数码不能相等，因为反复使用后继单射性消去公共后继后，会导出某个后继等于零。对外部自然数 $n$ 归纳，由加法递推公理证明 $\underline m+\underline n=\underline{m+n}$，再由乘法递推公理及加法结论得 $\underline m\cdot\underline n=\underline{mn}$。由于语言仅有函数及等号，这给出嵌入。
+初始段性质对外部 $n$ 归纳。若 $a\le\underline n^M$，则存在 $b$ 满足 $b+a=\underline n^M$。若 $a=0$ 则结论显然。否则 $a=Sc$，由加法递推得到 $S(b+c)=\underline n^M$；当 $n=0$ 矛盾；当 $n=m+1$ 时由后继单射性得 $b+c=\underline m^M$。归纳假设给出 $c=\underline j^M$ 且 $j\le m$，故 $a=\underline{j+1}^M$。此过程是在元理论中对标准指标归纳，不要求 $\mathrm{PA}_0$ 本身具有归纳公理。
+
+\section{\texorpdfstring{$\Sigma_1$}{Sigma-1} 公式及其向上传递（原稿5.4--5.5译编）}
+本节按原稿的递归定义使用 $\Sigma_1$ 公式：原子公式及其否定属于该类；该类对合取、析取、存在量词及形如 $\forall y\le x\,\varphi$ 的有界全称量词封闭。这里 $y$ 不应出现在界变量 $x$ 的位置，且必要时先重命名束缚变量。有界全称是 $\forall y(y\le x\to\varphi)$ 的缩写。通常算术层级也用 $\Sigma_1$ 表示存在量词前缀加有界矩阵；本节只需要递归生成类的传递性质，不预先宣称这两种表示已证等价。
+若 $\varphi\in\Sigma_1$，$\bar a$ 为标准自然数元组，且
+$\mathbb N_{\rm st}\models\varphi(\bar a)$，则任何 $M\models\mathrm{PA}_0$ 都满足 $\varphi(\underline{\bar a}^M)$。
+证明对公式构造归纳。原子及其否定由标准数码嵌入保证；合取与析取的情形由归纳假设分别得到；存在量词的标准见证仍是某个自然数，故可直接以其数码在 $M$ 中作见证。有界全称的任意 $M$ 内候选值都小于等于某标准数码，由初始段引理可知它也是标准数码，且下标满足同一标准界（由引理本身）。逐一利用归纳假设即完成证明。该命题是从标准模型到其他模型的单向传递；无界存在式的逆方向一般不能据此推出。
+
+\section{原始递归与全递归函数（原稿5.6--5.10译编）}
+固定自然数集上的全函数。原始递归函数类是含零函数、后继函数及各坐标投影，并对复合与原始递归封闭的最小函数类。原始递归指：由已知函数 $g,h$ 定义
+\[
+ f(\bar x,0)=g(\bar x),\qquad
+ f(\bar x,n+1)=h(\bar x,n,f(\bar x,n)).
+\]
+全递归函数类还允许全最小化：若全递归函数 $h(\bar x,y)$ 对每个 $\bar x$ 至少有一个使 $h=0$ 的 $y$，则
+$\mu y\,h(\bar x,y)=\min\{y:h(\bar x,y)=0\}$ 也属全递归类。这里全性条件不可省略，否则可能定义出只在部分输入上有值的函数。最小化通常不能由原始递归的一般闭包直接推出。
+\paragraph{基本例子}
+加法由 $x+0=x$ 与 $x+(n+1)=S(x+n)$ 给出；乘法由 $x\cdot0=0$ 与 $x\cdot(n+1)=x\cdot n+x$ 给出；指数函数由 $x^0=1$、$x^{n+1}=x^n x$ 给出。它们均原始递归。
+定义前驱函数 $\operatorname{pred}(0)=0,\operatorname{pred}(n+1)=n$，则截断减法 $x\dotminus y=\max(x-y,0)$ 由对 $y$ 反复取前驱实现。零判别函数 $z(0)=1,z(n+1)=0$ 也是原始递归，因此
+\[
+ \mathbf1_{x\le y}=z(x\dotminus y),\qquad
+ \mathbf1_{x=y}=\mathbf1_{x\le y}\mathbf1_{y\le x}
+\]
+都原始递归。
+原稿还给出 Ackermann 型双变量递归的例子，并指出它是全递归而非原始递归；该非原始递归性的增长率证明将在后续讨论，这里不把它计作已证明结果。
+集合 $A\subseteq\mathbb N^n$ 称为递归的（可判定的），若其特征函数为全递归函数。递归集合对有限布尔运算封闭：交对应特征函数的乘积，补对应 $1\dotminus\mathbf1_A$，并由 De Morgan 律归约到交及补。这也表明递归谓词是全递归的 $0$--$1$ 值函数。
+\section{习题与解析（原创）}
+\paragraph{弱算术中的标准运算}
+在任意 $\mathrm{PA}_0$ 模型中证明 $\underline 2+\underline 3=\underline5$ 与 $\underline2\cdot\underline3=\underline6$。解：依次用加法递推消去第二项的三个后继，再用 $x+0=x$，得 $S^3(\underline2)=\underline5$。乘法先递推三次，得到 $((0+\underline2)+\underline2)+\underline2$，对每个标准加法使用刚才的方法，结果为 $\underline6$。未使用交换律或结合律。
+\paragraph{非标准模型的存在}
+添加新常元 $c$ 与所有句子 $c\ne\underline n$（$n\in\mathbb N$），连同 $\mathrm{PA}$ 公理。任意有限子集可在标准模型中选择未被排除的 $c$ 来满足，因此由紧致性得到模型，其 $c$ 不等于任何标准数码。于是 $\mathrm{PA}$ 的一阶归纳模式并不排除非标准元素。
+\paragraph{递归的奇偶判别}
+定义 $e(0)=1,e(n+1)=1\dotminus e(n)$。归纳可知 $e(n)=1$ 当且仅当 $n$ 为偶数，故偶数集合原始递归可判定。奇数判别为 $1\dotminus e(n)$；两者之和恒等于 $1$。
 \end{document}
