@@ -276,7 +276,7 @@ def round3_choice_contents():
         '1-XZ003': '985fb8f386fcdb958675',
         '1-XZ004': '5fd67ab24d929670c060',
         '1-XZ005': '5b32f7382b4bdcafc96b',
-        '1-XZ006': 'b71be43b02045b8b4173',
+        '1-XZ006': '8efc69ccf44c67e88ce3',
         '1-XZ007': '36acd46fb9b153704d77',
         '1-XZ008': 'e45dfc99e5b096e9f248',
         '1-XZ009': '8286d309c7b354f725dc',
@@ -290,7 +290,7 @@ def round3_choice_contents():
         '2-XZ001': 'c5db885323852b4a73b9',
         '2-XZ002': '0b8540d82d034f65ea7f',
         '2-XZ003': 'edb77c9cbfb6fffe0410',
-        '2-XZ004': '80bcc49e81124c1909f3',
+        '2-XZ004': 'b8cd62f0a3f5e60f95c7',
         '2-XZ005': '861bd7b928878a591281',
         '2-XZ006': '20f1f9a9ca5fa3945be7',
         '2-XZ007': '077d565b5754ea842801',
@@ -315,7 +315,7 @@ def round3_choice_contents():
         '3-XZ009': '9bd2d7b04cefa9be64a0',
         '3-XZ010': 'e724b317e0a6f8408503',
         '3-XZ011': 'b7d6f6b1a6c8fd5b5d20',
-        '3-XZ012': 'a9c8c16bfa44ddf42224',
+        '3-XZ012': 'fcaa8f505875e2791976',
         '3-XZ013': 'a0eb11b9df410878b61f',
         '3-XZ014': '44da44efd61f897370f6',
         '3-XZ015': '6ef504829d697f8d8148',
@@ -2634,6 +2634,273 @@ def round6_chapter_root():
         _check6(s.simplify((x * pb) ** 2 + (1 + x * x * pb) ** 2 - 1 / (1 + x * x)) == 0, None)
     return _assertions6
 
+
+def _wrapper7_a():
+    from fractions import Fraction as F
+    from itertools import combinations,product
+    from collections import Counter
+    def mm(A,B):
+     return [[sum(x*y for x,y in zip(a,b)) for b in zip(*B)] for a in A]
+    def eye(n):return [[int(i==j) for j in range(n)] for i in range(n)]
+    def round7_a():
+     C=Counter()
+     def ck(k,v):
+      assert v,k
+      C[k]+=1
+     # Four path determinants computed from the two-term continuant recurrence.
+     def K(seq):
+      left,right=0,1
+      for x in seq:left,right=right,x*right+left
+      return right
+     fits=[]
+     for b,c in product(range(1,31),repeat=2):
+      q=K((b,c))
+      for a in range(1,31):
+       if K((a,b,c))!=30:continue
+       for d in range(1,69):
+        if K((b,c,d))==68 and 150<K((a,b,c,d))<160:fits.append((a,b,c,d))
+     ck('1-TK003',fits==[(2,3,4,5)])
+     # Invert M(t) by exact Gauss-Jordan elimination, without the printed inverse formula.
+     U=(1,2,-1);V=(2,-1,3)
+     def M(t):return [[int(i==j)+t*U[i]*V[j] for j in range(3)] for i in range(3)]
+     def inv(A):
+      n=len(A); H=[a+e for a,e in zip(A,eye(n))]
+      for i in range(n):
+       pivot=next((j for j in range(i,n) if H[j][i]),None)
+       if pivot is None:return
+       H[i],H[pivot]=H[pivot],H[i]; H[i]=[F(x,H[i][i]) for x in H[i]]
+       for j in range(n):
+        if j!=i:H[j]=[x-H[j][i]*y for x,y in zip(H[j],H[i])]
+      return [h[n:] for h in H]
+     def accepts(A):return A is not None and all(F(1,2)<A[i][i]<F(3,2) for i in range(3))
+     pts=[F(j,36) for j in range(-18,19)]
+     for t in pts:
+      G=inv(M(t)); ck('2-TK002',accepts(G)==(F(-1,3)<t<F(1,9)))
+      if not accepts(G):continue
+      for s in pts:
+       ck('2-TK002',accepts(mm(G,M(s)))==(F(1,2)<(1-3*s)/(1-3*t)<F(3,2)))
+     for a,b in combinations(pts,2):
+      L,U0=1-3*b,1-3*a
+      if F(2,3)<=L and U0<=2 and 2*U0<=3*L:
+       ck('2-TK002',b-a<=F(2,9) and ((b-a==F(2,9))==((a,b)==(F(-1,3),F(-1,9)))))
+     # The two polynomial branches compared with multiplication on integer representatives.
+     for a,b,c,d in product(range(-3,4),repeat=4):
+      B=[[0,a,b],[0,1,0],[0,c,d]]
+      ck('2-PD003',(mm(B,B)==B)==((d==0 and b==0) or (d==1 and c==0)))
+     # Explicit shift matrix and simultaneous coordinate classes.
+     for n in range(2,15):
+      S=[[int(i==(j+1)%n) for j in range(n)] for i in range(n)]
+      seen=set()
+      for k in range(n):
+       D=[[int((i-j)%n==k) for j in range(n)] for i in range(n)]
+       ck('2-PD005',mm(S,D)==mm(D,S))
+       if any(D[i][n-1-i] for i in range(n)):seen.add(k)
+      ck('2-PD005',len(seen)==(n if n%2 else n//2))
+      if n%2==0:ck('2-PD005',(set(range(n))-seen)==set(range(0,n,2)))
+     # Enumerate each word once and multiply its elementary shear factors directly.
+     freq=Counter();wit=[];I=eye(4);A={}
+     for j,L in enumerate('PQR'):
+      J=[r[:] for r in I];J[j][j+1]=1;A[L]=J
+     for r in range(8):
+      for q in combinations([j for j in range(8) if j!=r],3):
+       word=''.join('R' if j==r else 'Q' if j in q else 'P' for j in range(8))
+       mat=eye(4)
+       for l in word:mat=mm(mat,A[l])
+       if mat[0][2]==6:
+        freq[mat[0][3]]+=1
+        if mat[0][3]==4:wit.append(word)
+     ck('2-JS008',dict(freq)=={0:16,1:3,2:8,3:3,4:1,6:9})
+     ck('2-JS008',wit==['PPQQRQPP'])
+     return dict(C)
+    return round7_a
+
+def _wrapper7_b():
+    import itertools
+    from sympy import Matrix, eye, symbols, simplify, factor, Rational, zeros
+    def round7_b():
+        n=0
+        def check(cond):
+            nonlocal n
+            assert cond
+            n+=1
+        t,u=symbols('t u'); a=t*(t-1)
+        Y=Matrix([[0,a,1,t],[-a,0,t,1],[-1,-t,0,u],[-t,-1,-u,0]])
+        S=Matrix([[1,0,0,0],[1,0,1,0],[0,1,0,0],[0,1,0,1]])
+        X=S.T.inv()*Y*S.inv(); h=a*u+t*t-1
+        check(simplify(X*S[:,0]-Matrix([1,-1,t-a,-t]))==zeros(4,1))
+        check(simplify(X*S[:,1]-Matrix([a+t,-t,1,-1]))==zeros(4,1))
+        check(X[1,3]==u); check(Y+Y.T==zeros(4))
+        check(simplify(Y[1,:]-t*Y[0,:]-a*Y[2,:]-Matrix([[0,0,0,-h]]))==zeros(1,4))
+        check(simplify(Y[3,:]+u*Y[0,:]-t*Y[2,:]-Matrix([[0,h,0,0]]))==zeros(1,4))
+        check(factor(Y.det()-h**2)==0)
+        qset={Rational(i,4) for i in range(-14,15)}
+        for q in qset:
+            vv={Rational(i,4) for i in range(-4,5)}
+            if q:vv.add(-1-1/q)
+            feasible=set()
+            for v in vv:
+                rr=Y.subs({t:q,u:v}).rank()
+                check(rr==(2 if (q-1)*(q*v+q+1)==0 else 4))
+                if abs(v)<=1 and rr==2:feasible.add(v)
+            check(bool(feasible)==(q<=-Rational(1,2) or q==1)); check((len(feasible)>1)==(q==1))
+        U=Matrix([1,0,1]); V=Matrix([0,1,1]); A=Matrix.hstack(U,V,U+V)
+        for k in qset-{0}:
+            B=Matrix.hstack(U,V,k*(U+V))
+            check(B.rank()==2);check(A.row_join(B).rank()==2)
+            check(B*Matrix([0,0,1/k])==U+V)
+            check(B.nullspace()==[Matrix([-k,-k,1])])
+            check((B.rref()[0]==A.rref()[0])==(k==1))
+        e,f,g=(eye(3)[:,i] for i in range(3))
+        for q in qset:
+            M=Matrix.hstack(e,f,e+f,g,e+q*f+g)
+            check(sum(M[:,I].det()!=0 for I in itertools.combinations(range(5),3))==9-int(q in {0,1}))
+        # Signed coordinate check: exact finite sample, not a substitute for the proof.
+        coords=list(itertools.product((-1,0,1),repeat=3))
+        coords.remove((0,0,0)); cs=[Matrix(x) for x in coords]
+        adj={i:{j for j in range(i+1,len(cs)) if cs[i].dot(cs[j])<=0} for i in range(len(cs))}
+        seen6=0
+        def extend(clique,tail):
+            nonlocal seen6
+            check(len(clique)<=6)
+            if len(clique)==6:
+                seen6+=1
+                for i in clique:
+                    check(sum(cs[i].cross(cs[j])==zeros(3,1) for j in clique if j!=i)==1)
+                for i,j in itertools.combinations(clique,2):
+                    check(cs[i].cross(cs[j])==zeros(3,1) or cs[i].dot(cs[j])==0)
+            for i in tail:extend(clique+[i],tail & adj[i])
+        extend([],set(range(len(cs))))
+        check(seen6>0)
+        return n
+    return round7_b
+
+def _wrapper7_c():
+    from fractions import Fraction as Q
+    from itertools import product
+    import sympy as S
+    from math import comb
+    from collections import Counter
+    from functools import reduce
+
+    def round7_c(ck):
+        # enumerate all signed closed paths in the finite cyclic angle group, then independently compare every Gram entry, using equality of cos via residues up to sign
+        for den in range(3,26):
+            for num in range(1,den//2+1):
+                from math import gcd
+                if 2*num==den or gcd(den,num)!=1: continue
+                tables=Counter()
+                for w in product((-1,1),repeat=6):
+                    vs=[0]
+                    for sign in w:vs.append((vs[-1]+sign*num)%den)
+                    if vs[-1]:continue
+                    vs.pop()
+                    key=tuple(min((a-b)%den,(b-a)%den) for i,a in enumerate(vs) for b in vs[:i])
+                    tables[key]+=1
+                ck('5-TK018',set(tables.values())=={2} and len(tables)=={3:11,4:16,6:11}.get(den,10))
+        # Verify every Gram-based PSD pair in a bounded family, including singular sums, complementing and coincident kernels
+        v=[S.Matrix([i,j]) for i,j in [(1,0),(0,1),(1,1),(1,-1),(2,1)]]
+        Z=S.zeros(2)
+        Ds=[Z,S.eye(2),S.diag(2,3)]+[u*u.T for u in v]
+        for A,B in product(Ds,repeat=2):
+            C=A+B
+            KA=S.Matrix.hstack(*A.nullspace(),*B.nullspace()) if A.nullspace() or B.nullspace() else S.zeros(2,0)
+            for x in [S.Matrix([0,0]),*v]:
+                sol=C.gauss_jordan_solve(B*x)[0]
+                sol=sol.subs({s:0 for s in sol.free_symbols})
+                y=x-sol
+                E=(sol.T*A*sol+y.T*B*y)[0]
+                ck('5-ZM009',A*sol==B*y and E>=0 and ((E==0)==(KA.rank()==KA.row_join(x).rank())))
+                ck('5-ZM009',len(C.nullspace())==2-A.col_join(B).rank())
+                for h in v[:3]:
+                    actual=((sol+h).T*A*(sol+h)+(y-h).T*B*(y-h))[0]
+                    ck('5-ZM009',actual-E==(h.T*C*h)[0])
+        x,y=S.symbols('x y')
+        p0=S.symbols('b s e t d w')
+        p=sum(a*x**j for j,a in enumerate(p0))
+        v=S.expand((p.subs(x,1+y)-p.subs(x,1-y))/2)
+        h,k,m=[v.coeff(y,j) for j in (1,3,5)]
+        b,s,e,t,d,w=p0
+        ck('6-TK003',m==w and S.expand((k-t-10*w)/4-d)==0 and S.expand((h-s-3*t-5*w-4*d)/2-e)==0)
+        for a,b,k in [(1,0,1),(0,1,1),(3,4,5),(5,-12,13)]:
+            for det,tx,ty,g in product((-1,1),(-2,0,2),(-1,1),(-3,0,2)):
+                T=S.Matrix([[Q(a,k),Q(-det*b,k),0],[Q(b,k),Q(det*a,k),0],[tx,ty,g]])
+                G=S.diag(1,1,0)
+                ck('6-PD004',T.T*G*T==G and (T.rank()==3)==(g!=0))
+                for target in [S.Matrix([0,0,1]),S.Matrix([Q(3,5),Q(4,5),0])]:
+                    ok=T.rank()==T.row_join(target).rank()
+                    if g: ck('6-PD004',ok and (T.inv()*target).dot(G*(T.inv()*target))==target.dot(G*target))
+                    elif target[:2]==[0,0]: ck('6-PD004',not ok)
+    return round7_c
+
+def _wrapper7_extra():
+    from fractions import Fraction as F
+    from itertools import product
+
+    def round7_extra(ck):
+        for a,b,c in product(range(-2,3),repeat=3):
+            for h,k in [(1,0),(0,1),(1,1),(1,-2)]:
+                # exact parameterization x=x0+t*(-k,h); positivity of the restricted univariate quadratic
+                r=h*h+k*k
+                x,y=F(h,r),F(k,r)
+                p,d=-k,h
+                q=lambda u,v:a*u*u+2*b*u*v+c*v*v
+                A=q(p,d); B=2*(a*x*p+b*(x*d+y*p)+c*y*d); C=q(x,y)
+                passes=(A>0 and B*B<4*A*C) or (A==0 and B==0 and C>0)
+                det=a*c-b*b
+                psd=a>=0 and c>=0 and det>=0
+                # h lies in the column space iff inner product with every kernel direction is zero
+                if det: annihilates=True
+                elif (a,b)!=(0,0): annihilates=a*k-b*h==0
+                elif (b,c)!=(0,0): annihilates=b*k-c*h==0
+                else: annihilates=False
+                ck('5-PD006',passes==(psd and annihilates))
+    return round7_extra
+
+def round7_checks():
+    from fractions import Fraction as Q
+    from itertools import product
+    counts=Counter()
+    def check7(k,condition):
+        assert condition, k
+        counts[k]+=1
+    def area2(p,a,b):
+        x,y = a[0]-p[0],a[1]-p[1]
+        z,t = b[0]-p[0],b[1]-p[1]
+        return abs(x*t-y*z)/2
+    corners=[(0,0),(2,0),(2,2),(0,2)]
+    for a,b in product(range(25),repeat=2):
+        point=(Q(a,12),Q(b,12))
+        v,*other=[area2(point,corners[i],corners[(i+1)%4]) for i in range(4)]
+        square=sum(x*x for x in other)
+        w2=(2-v)**2
+        match_left=max(0,square-4)<=w2<=min(4,square-2)
+        check7('1-XZ006',v==point[1] and 2<=square<=8 and match_left)
+        check7('1-XZ006',(w2==max(0,square-4)) == ((b==24 and square<=4) or (a in (0,24) and square>=4)))
+        check7('1-XZ006',(w2==min(4,square-2)) == ((a==12 and square<=6) or (b==0 and square>=6)))
+    import sympy as sp
+    for l,k in product(range(-10,11),repeat=2):
+        base=sp.Matrix([[l,4,1],[0,3,0]])
+        m=base.copy()
+        m[:,0]+=3*m[:,1]
+        m[:,1]-=2*m[:,2]
+        m[:,0]-=3*m[:,1]
+        for rv in ([Q(k,l+6)] if l!=-6 else [0,1,-4]):
+            mm=m.copy()
+            mm[:,2]+=rv*m[:,0]
+            delta=mm-base
+            check7('2-XZ004',delta[:,0]==sp.Matrix([6,0]) and delta[:,1]==sp.Matrix([-2,0]))
+            check7('2-XZ004',(delta[:,2]==sp.Matrix([k,0]))==(l!=-6 or k==0))
+    for a,b in product(range(-5,6),repeat=2):
+        A=sp.Matrix([[1,1,0,0],[1,1+a,1,0],[0,a,b,1],[1,1+a+b,1+b*b,b]])
+        d=sp.Matrix([0,1,2,1+b*b]); rank=A.rank()
+        check7('3-TK014',rank==(3 if b==0 or a==1 else 4))
+        check7('3-TK014',(A.row_join(d).rank()==rank)==(a!=1 or b in (0,2)))
+        if rank==4:check7('3-TK014',(A.inv()*d)[1]==Q(b-2,1-a))
+    res=_wrapper7_a()()
+    _wrapper7_c()(check7)
+    _wrapper7_extra()(check7)
+    return (sum(res.values()),_wrapper7_b()(),sum(counts[k] for k in ('5-TK018','5-ZM009','6-TK003','6-PD004','5-PD006')),sum(counts[k] for k in ('1-XZ006','2-XZ004','3-TK014')))
+
 if __name__=='__main__':
     data();round2_baseline_revisions();round2_new();round3_choice_contents();round3_revised();round4_revised()
     print(f'{sum(count.values())} 个独立符号/整数复算与选项断言，涉及 {len(count)} 个题号。未列题目以逐题审校表为准。')
@@ -2641,3 +2908,4 @@ if __name__=='__main__':
     print('第四批分章实跑断言：' + '、'.join(str(v) for v in [round4_chapter_1(), round4_chapter_2(), round4_chapter_3(), round4_chapter_4(), round4_chapter_5a(), round4_chapter_5b(), round4_chapter_6()]))
     print('第五批改题实跑断言：' + '、'.join(str(v) for v in [round5_chapter_1(), round5_chapter_2(), round5_chapter_3(), round5_chapter_4(), round5_chapter_5(), round5_chapter_6(), round5_chapter_root()]))
     print('第六批改题实跑断言：' + '、'.join(str(v) for v in [round6_chapter_1(), round6_chapter_2(), round6_chapter_3(), round6_chapter_4(), round6_chapter_5(), round6_chapter_6(), round6_chapter_extra1(), round6_chapter_extra2(), round6_chapter_root()]))
+    print('第七批改题实跑断言：'+'、'.join(str(v) for v in round7_checks()))
