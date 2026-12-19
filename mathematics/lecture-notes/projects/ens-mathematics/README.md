@@ -22,7 +22,7 @@
 
 本轮新增局部模不变量、序数归纳与 Hensel 简单根提升章节，已通过构建。
 
-本轮推进：新增二次数域中素数分解、序数递归例题、Hensel 域和赋值延拓说明；构建待验收。
+本轮推进：新增二次数域中素数分解、序数递归例题、Hensel 域和赋值延拓说明，三卷均已实编发布。
 
 ## 已核实开放许可的原稿
 
@@ -46,3 +46,5 @@
 本轮源码提交 `0f76426`；构建 [50500955754](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50500955754) 成功，三卷40、48、26页，总计114页，PDF 发布提交 `9cdbc14` 已推送 main。最终构建日志无 Overfull hbox/vbox、Missing character 或 Undefined control sequence。新增证明与习题已做静态数学检查，尚未进行独立终审及逐页视觉检查。ACVF 完整极大延拓与一般伪柯西滤子证明仍待继续；目前所增内容明确属于应用导读，不代表完成量词消去证明。
 
 本轮源码提交 `8605dd3`，新增局部环与有限模、序数归纳导读及 Hensel 引理的 Newton 迭代证明。构建 [50501641962](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50501641962) 成功，三卷41、49、27页，合计117页；PDF 发布提交 `49efa8d` 已推送 main。最终日志未报告排版溢出、缺字或未定义命令。新增计算复核包括 ${$7 进平方根 Newton 一步满足模49方程；尚未进行独立数学终审与逐页视觉检查。Hensel 证明只适用于文中所述完备离散赋值环；授权原稿仍为分阶段译编。
+
+本轮源码提交 `d1e1046`；构建 [50502296859](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50502296859) 成功，三卷42、51、28页，合计121页；PDF 发布提交 `f392727` 已推送 main。最终日志无溢出警告、缺字或未定义命令。Hensel 范数与素数分解例题作了手工验算；新增内容尚未独立数学终审及逐页视觉检查。赋值延拓一般性构造为引用的 Zorn 定理，不冒称本轮已给出完整证明；原稿继续分阶段译编。
