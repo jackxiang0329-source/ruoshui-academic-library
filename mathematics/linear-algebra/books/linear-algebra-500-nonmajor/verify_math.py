@@ -322,7 +322,7 @@ def round3_choice_contents():
         '3-XZ016': 'ddad99b072265ac584ed',
         '3-XZ017': 'e45cf30b9a1c44229982',
         '3-XZ018': '72bc3c1b3553a71d525d',
-        '3-XZ019': '7c9709e841cec0528ad6',
+        '3-XZ019': '435cfe8abb880571dcb8',
         '4-XZ001': 'f9f01f5beed52e171f40',
         '4-XZ002': 'ef31a316b11fce229caa',
         '4-XZ003': '84f31cbe406f25a5377d',
@@ -346,7 +346,7 @@ def round3_choice_contents():
         '5-XZ005': '7d43bb73d56840ed988c',
         '5-XZ006': '55ff652bcf71f9243470',
         '5-XZ007': '3eadff0a0bd5bdd4f7b2',
-        '5-XZ008': '6726d83e8da05fff22b3',
+        '5-XZ008': '080c6d2334a3857658c6',
         '5-XZ009': 'e5aadbf418c9b91da8f4',
         '5-XZ010': '75ce61e60b3fa8820ae1',
         '5-XZ011': '68fb7ddcc0a8fe1583af',
@@ -365,7 +365,7 @@ def round3_choice_contents():
         '6-XZ002': '1e0e373d46fab0133b71',
         '6-XZ003': 'acb7d97dc1e617f2be32',
         '6-XZ004': '96549a9a5f5d45aefc54',
-        '6-XZ005': 'ede6eacfa02db85a4d9a',
+        '6-XZ005': 'a59e57f2b95d1999d0d3',
         '6-XZ006': '8c90d54d1ab8b30fcc6c',
         '6-XZ007': 'ede6eacfa02db85a4d9a',
         '6-XZ008': '228e1cdc39efd5b5e062',
@@ -2263,9 +2263,381 @@ def round5_chapter_root():
             _check5((sum(q) == 3) == (q[0] == 1), None)
     return _assertions5
 
+def round6_chapter_1():
+    _assertions6 = 0
+
+    def _check6(value, key):
+        nonlocal _assertions6
+        assert bool(value), key
+        _assertions6 += 1
+    from sympy import Matrix, symbols, factor, binomial
+    from itertools import product
+    from collections import Counter
+
+    def K(s):
+        a, b = (1, 0)
+        for x in s:
+            a, b = (x * a + b, a)
+        return a
+    for z in product(range(1, 7), repeat=4):
+        a, b, c, d = z
+        _check6(K(z[:3]) * K(z[1:]) - K(z) * K((b, c)) == -1, None)
+    _check6([K(y) for y in ((2, 3, 4), (3, 4, 5), (3, 4), (2, 3, 4, 5))] == [30, 68, 13, 157], None)
+    t = symbols('t')
+    A = Matrix([[-2, 0, 0, 0, 1], [3, -3, -5, 0, -1], [0, 5, 0, 0, 0], [0, 0, 7, -7, 0], [0, 0, 0, 11, t]])
+    _check6([A.cofactor(i, 4) for i in range(5)] == [1155, 770, 462, 550, 350] and A.det() == 385 + 350 * t, None)
+    L = Matrix(9, 9, lambda i, j: binomial(i, j))
+    D = {(i, j): L.minor(i, j) for i in range(9) for j in range(9)}
+    _check6(all((v == (binomial(j, i) if i <= j else 0) for (i, j), v in D.items())), None)
+    v = max((x for (i, j), x in D.items() if (j - i) % 2))
+    _check6((v, sorted((k for k, x in D.items() if x == v and (k[1] - k[0]) % 2))) == (56, [(3, 8), (5, 8)]), None)
+    for n in (1, 2, 3):
+        states = list(product((0, 1), repeat=n))
+        for z in product((0, 1), repeat=n * n):
+            A = Matrix(n, n, z)
+            C = Counter((tuple((sum((z[i * n + j] * x[j] for j in range(n))) % 2 for i in range(n))) for x in states))
+            _check6((len(C) == 2 ** n) == bool(A.det() % 2) and (len(C) == 2 ** n or max(C.values()) >= 2), None)
+    return _assertions6
+
+def round6_chapter_2():
+    _assertions6 = 0
+
+    def _check6(value, key):
+        nonlocal _assertions6
+        assert bool(value), key
+        _assertions6 += 1
+    import itertools as it
+    from fractions import Fraction as F
+    from sympy import Matrix as M, eye, zeros, diag
+    from pathlib import Path
+    g = [F(i, 8) for i in range(-8, 17)]
+    count = 0
+    for x, y, z in it.product(g, repeat=3):
+        a = [4 * x, 4 * y, 4 * z + x * y, 12 * x, 12 * y, 12 * z + 6 * x * y]
+        ok = all((v.denominator == 1 for v in a))
+        _check6(ok == all((v.denominator == 1 for v in (4 * x, 4 * y, 4 * z, x * y))), None)
+        count += ok and all((0 <= v < 1 for v in (x, y, z)))
+    _check6(count == 28, None)
+    S = M([[1, 2, 0], [0, 1, 3], [2, 0, 1]])
+    J = zeros(3)
+    J[0, 1] = 1
+    A = S * J * S.inv()
+    B = S * diag(0, 1, 0) * S.inv()
+    _check6(A * A == B * A == zeros(3) and A * B == A and (B * B == B), None)
+    T = M([[1, 1, 0, 0], [0, 0, 1, 1]])
+    P = eye(4)
+    P.row_swap(1, 2)
+    _check6(T * P * P == T and (T * P)[:, 0] != (T * P)[:, 1], None)
+    for a, b, c, d in it.product(range(-2, 3), repeat=4):
+        D = M([[a, b], [c, d]])
+        Z = D * T
+        _check6(Z[:, 0] == Z[:, 1] and Z[:, 2] == Z[:, 3] and (Z[:, [0, 2]] == D), None)
+    V = list(it.product((0, 1), repeat=3))
+    rows = [x for x in it.product(range(4), repeat=3) if sum(x) == 3]
+
+    def sub(x, y):
+        return tuple((a - b for a, b in zip(x, y)))
+
+    def dot(x, y):
+        return sum((a * b for a, b in zip(x, y)))
+    for p, q in it.product(rows, repeat=2):
+        d = sub(p, q)
+        w = max((dot(d, x) for x in V))
+        _check6(w == 3 - sum((min(i, j) for i, j in zip(p, q))), None)
+        for r, s in it.product(rows, repeat=2):
+            e = sub(r, s)
+            t = sum((max(i, 0) for i in e))
+            _check6(any((dot(d, x) == w and dot(e, x) == t for x in V)) == all((a * b >= 0 for a, b in zip(d, e))), None)
+    return _assertions6
+
+def round6_chapter_3():
+    _assertions6 = 0
+
+    def _check6(value, key):
+        nonlocal _assertions6
+        assert bool(value), key
+        _assertions6 += 1
+    from itertools import product, combinations
+    from fractions import Fraction as Q
+    from math import prod
+    import sympy as s
+    I = s.eye
+
+    def ck(ok):
+        _check6(ok, None)
+        nonlocal count
+        count += 1
+    count = 0
+    for t, expected in [(0, 22), (1, 22), (-1, 14), (2, 0), (-2, 0), (s.Rational(-1, 2), 0)]:
+        A = I(4).col_join(s.Matrix([[t ** (i * k) for i in range(4)] for k in range(3)]))
+        ck(sum((A[list(ix), :].det() == 0 for ix in combinations(range(7), 4))) == expected)
+    for n in range(2, 6):
+        for k in range(n):
+            for ix in combinations(range(n * n), k):
+                neg = set(ix)
+                distinct = len({z // n for z in ix}) == len({z % n for z in ix}) == k
+                from itertools import permutations
+                M = [[1 - 2 * (i * n + j in neg) for j in range(n)] for i in range(n)]
+
+                def nonsing(A):
+                    A = [row.copy() for row in A]
+                    for i in range(len(A)):
+                        piv = next((r for r in range(i, len(A)) if A[r][i]), None)
+                        if piv is None:
+                            return False
+                        A[i], A[piv] = (A[piv], A[i])
+                        for r in range(i + 1, len(A)):
+                            a, b = (A[i][i], A[r][i])
+                            if b:
+                                A[r] = [a * x - b * y for x, y in zip(A[r], A[i])]
+                    return True
+                ck(nonsing(M) == (distinct and k == n - 1))
+    Cs = [(1, 2), (2, 3), (3,), ()]
+    bs = [2, 1, 2]
+    bound = [0, 0, 0, 1]
+    for i in (2, 1, 0):
+        bound[i] = bs[i] * max((bound[j] for j in Cs[i]))
+    opts = [[v for v in product(range(-b, b + 1), repeat=len(C)) if sum(map(abs, v)) <= b] for b, C in zip(bs, Cs)]
+    samples = []
+    for rows in product(*opts):
+        x = [0, 0, 0, 1]
+        for i in (2, 1, 0):
+            x[i] = -sum((v * x[j] for v, j in zip(rows[i], Cs[i])))
+        ck(all((abs(u) <= v for u, v in zip(x, bound))))
+        samples.append(x)
+    ck(bound in samples)
+    T, c, k, a = s.symbols('T c k a')
+    P = a * T ** 3 / 3 + T ** 2 + (4 - 4 * a / 3) * T
+    D = s.expand((P.subs(T, c + k) - P.subs(T, c - k)) / (2 * k))
+    ck(s.simplify(D - (2 * c + 4 + a * (c * c + k * k / 3 - s.Rational(4, 3)))) == 0)
+    ck(s.simplify(D.subs({c: -1, k: 1}) - 2) == 0)
+    ck(s.simplify(D.subs({c: 1, k: 1}) - 6) == 0)
+    for m, n in product(range(1, 7), repeat=2):
+        for r in range(1, min(m, n - 1) + 1):
+            A = s.zeros(m, n)
+            for j in range(r):
+                A[j, j] = 1
+            B = A.copy()
+            B.col_swap(r - 1, r)
+            ck(A.row_join(B).rank() == A.rank() == B.rank() == r and A.rref()[0] != B.rref()[0])
+    return _assertions6
+
+def round6_chapter_4():
+    _assertions6 = 0
+
+    def _check6(value, key):
+        nonlocal _assertions6
+        assert bool(value), key
+        _assertions6 += 1
+    from sympy import Matrix, Rational as Q, zeros, eye, symbols, simplify
+    from itertools import combinations
+
+    def run():
+        _check6(Matrix([Q(24, 25), Q(7, 25)]) + Matrix([0, 1]) == Q(8, 25) * Matrix([3, 4]), None)
+        _check6(2 * Matrix([Q(3, 5), Q(4, 5)]) == Q(2, 5) * Matrix([3, 4]), None)
+        A = eye(3).row_join(Matrix([1, 1, 1])).row_join(zeros(3, 1))
+        _check6(sum((A[:, list(c)].rank() == 3 for c in combinations(range(5), 3))) == 4, None)
+        _check6(all((A[:, list(c)].rank() == 3 for c in combinations(range(5), 4))), None)
+        for n in range(3, 7):
+            for mask in range(1 << n):
+                A = eye(n)
+                for i in range(n):
+                    if mask >> i & 1:
+                        A[i, i] = 2
+                        A[(i - 1) % n, i] = -1
+                        A[(i + 1) % n, i] = -1
+                _check6(A.rank() == n - (mask == (1 << n) - 1), None)
+                if mask == (1 << n) - 1:
+                    _check6(A * Matrix.ones(n, 1) == zeros(n, 1) and Matrix.ones(1, n) * A == zeros(1, n), None)
+        s = symbols('s')
+        w = Matrix([[1, 2], [2, 1]]) * Matrix([1, s])
+        _check6(w.subs(s, -2) == Matrix([-3, 0]), None)
+        _check6(simplify(w[0] / (2 + s) - (1 + 2 * s) / (2 + s)) == 0, None)
+        A = Matrix([[1, 0, 1, 2], [0, 1, 1, 2]])
+        for tri in [(0, 1, 2), (0, 1, 3)]:
+            _check6(A[:, list(tri)].rank() == 2 and all((A[:, list(p)].rank() == 2 for p in combinations(tri, 2))), None)
+        _check6(A[:, [2, 3]].rank() == 1 and A[:, [1, 2, 3]].rank() == 2, None)
+    if __name__ == '__main__':
+        run()
+    return _assertions6
+
+def round6_chapter_5():
+    _assertions6 = 0
+
+    def _check6(value, key):
+        nonlocal _assertions6
+        assert bool(value), key
+        _assertions6 += 1
+    import sympy as z
+    s, t, h, r, a, b, c, u, v = z.symbols('s t h r a b c u v', real=True)
+    I = z.eye(2)
+    K = z.Matrix([[0, -h], [h, 0]])
+    B = (I + K).inv()
+
+    def eq(x, y):
+        _check6(z.simplify(x - y) == 0, (x, y))
+    eq(B.det(), 1 / (1 + h * h))
+    eq(B.trace(), 2 / (1 + h * h))
+    _check6((B + B.T - 2 * B.T * B).applyfunc(z.simplify) == z.zeros(2), None)
+    eq(z.Rational(1, 4) - s * (1 - s), (s - z.Rational(1, 2)) ** 2)
+    A = z.Matrix([[h, u, v], [u, a, b], [v, b, c]])
+    C = A[1:, 1:]
+    w = z.Matrix([u, v])
+    eq(A.det(), C.det() * (h - (w.T * C.inv() * w)[0]))
+    from itertools import product
+    for x, y, k in product([-r, r], repeat=3):
+        M = z.Matrix([[1, x, y], [x, 1, k], [y, k, 1]])
+        eq(M.det(), 1 - 3 * r * r + 2 * x * y * k)
+    eq(1 - 3 * r * r - 2 * r ** 3, (1 + r) ** 2 * (1 - 2 * r))
+    for sg in (-1, 1):
+        H = z.Matrix([[2, sg * z.sqrt(2 * z.sqrt(13) - 5)], [sg * z.sqrt(2 * z.sqrt(13) - 5), z.sqrt(13) - 2]])
+        eq(H.det(), 1)
+        eq(z.trace((H - H.inv()) ** 2), 18)
+    eq(z.diff(a / s + c * s, s), c - a / s ** 2)
+    eq((9 + 2 * -z.Rational(13, 4) * s + s * s).subs(s, 2), 0)
+    return _assertions6
+
+def round6_chapter_6():
+    _assertions6 = 0
+
+    def _check6(value, key):
+        nonlocal _assertions6
+        assert bool(value), key
+        _assertions6 += 1
+    import sympy as S
+    from itertools import combinations, permutations
+    M = S.Matrix
+    eye = S.eye
+    x = S.symbols('x')
+    n = 0
+
+    def ck(q):
+        nonlocal n
+        _check6(q, None)
+        n += 1
+    D = M([[S.expand(((x + a) ** i - (-x + a) ** i) / 2).coeff(x, k) for i in range(6)] for a in (0, 1) for k in (1, 3, 5)])
+    ck(D.rank() == 5)
+    ck(D[2, :] == D[5, :])
+    ck(D.nullspace() == [eye(6)[:, 0]])
+    ck(D.col_join(eye(6)[0, :]).rank() == 6)
+    A = M([[1, -1], [1, 1]])
+    e = eye(2)[:, 0]
+    ck(A * M([1, 2]) == M([-1, 3]))
+    ck(all(((A ** k * e)[1] != 0 for k in (1, 2, 3))))
+    ck(A ** 4 == -4 * eye(2))
+    for a in range(3):
+        for b in range(3):
+            for c in range(3):
+                for d in range(3):
+                    A = M([[a, b], [c, d]])
+                    if A.det():
+                        ck(all((i >= 0 for i in A.inv())) == (a * d != 0 and b == c == 0 or (b * c != 0 and a == d == 0)))
+    G = S.diag(1, 0)
+    A = G
+    ck(A.T * G * A == G and A.rank() == 1)
+    for h in range(-3, 4):
+        for j in range(-3, 4):
+            A = M([[1, 0], [h, j]])
+            ck(A.T * G * A == G and (A.det() != 0) == (j != 0))
+    for k in range(1, 6):
+        rows = eye(k).col_join(eye(k))
+        ck(all((rows[list(i), :].rank() == k for i in combinations(range(2 * k), 2 * k - 1))))
+        for j in range(k):
+            ck(rows[[s for s in range(2 * k) if s % k != j], :].rank() == k - 1)
+        for m in (S.ones(1, k), S.zeros(1, k)):
+            B = eye(k).col_join(m)
+            ck(all((B[list(i), :].rank() == k for i in combinations(range(k + 1), k))) == all(m))
+    return _assertions6
+
+def round6_chapter_extra1():
+    _assertions6 = 0
+
+    def _check6(value, key):
+        nonlocal _assertions6
+        assert bool(value), key
+        _assertions6 += 1
+    from fractions import Fraction as F
+    from itertools import product
+    want = {(F(2 * d % 5, 5), F(d, 5), F(0)) for d in range(5)}
+    A = [[2, 1, 3], [1, 3, 2], [4, 2, 1]]
+    for m in [25, 125]:
+        got = set()
+        for a, b, c in product(range(5), range(m), range(5)):
+            x = (F(a, 5), F(b, m), F(c, 5))
+            if all((sum((p * q for p, q in zip(row, x))).denominator == 1 for row in A)):
+                got.add(x)
+        _check6(got == want, None)
+    return _assertions6
+
+def round6_chapter_extra2():
+    _assertions6 = 0
+
+    def _check6(value, key):
+        nonlocal _assertions6
+        assert bool(value), key
+        _assertions6 += 1
+    from sympy import Matrix, eye, zeros, diag, Rational
+    from itertools import product
+    for n in range(2, 6):
+        S = zeros(n)
+        P = zeros(n)
+        P[0, 0] = 1
+        for j in range(n):
+            S[(j + 1) % n, j] = 1
+
+        def data(A):
+            return list(A * S - S * A) + list(A * P - P * A) + [A.trace()]
+        cols = [Matrix(data(Matrix(n, n, lambda i, j: int((i, j) == (a, b))))) for a, b in product(range(n), repeat=2)]
+        _check6(Matrix.hstack(*cols).rank() == n * n, None)
+        for D, sl in [(eye(n), slice(0, -1)), (S, None), (diag(1, -1, *[0] * (n - 2)), None)]:
+            d = data(D)
+            if sl:
+                _check6(not any(d[sl]), None)
+            elif D == S:
+                _check6(not any(d[:n * n] + d[-1:]), None)
+            else:
+                _check6(not any(d[n * n:]), None)
+    A = Matrix([[0, 1], [0, 0]])
+    B = diag(0, 1)
+    _check6(A * B == A and B * A == zeros(2) and (B ** 2 == B), None)
+    cc = 0
+    for u, v, w in product(range(4), repeat=3):
+        x, y, z = map(lambda a: Rational(a, 4), (u, v, w))
+        M = 2 * eye(3) + Matrix([[0, x, z], [0, 0, y], [0, 0, 0]])
+        cc += all((a.is_Integer for a in [*M ** 2, *M ** 3]))
+    _check6(cc == 28, None)
+    T = Matrix([[1, 1, 0, 0], [0, 0, 1, 1]])
+    S = eye(4)
+    S.row_swap(1, 2)
+    _check6(T * S ** 2 == T and (T * S)[:, 0] != (T * S)[:, 1], None)
+    for d in product((-1, 0, 1), repeat=3):
+        for e in product((-1, 0, 1), repeat=3):
+            ok = any((sum((a * b for a, b in zip(d, x))) == sum((max(a, 0) for a in d)) and sum((a * b for a, b in zip(e, x))) == sum((max(a, 0) for a in e)) for x in product((0, 1), repeat=3)))
+            _check6(ok == all((a * b >= 0 for a, b in zip(d, e))), None)
+    return _assertions6
+
+def round6_chapter_root():
+    _assertions6 = 0
+
+    def _check6(value, key):
+        nonlocal _assertions6
+        assert bool(value), key
+        _assertions6 += 1
+    import sympy as s
+    t, v = s.symbols('t v', real=True, nonzero=True)
+    for radical, target in [(t ** 4 * v ** 2 + (1 + t * v) ** 2, t * t * (1 + t * t) * (v + 1 / (t * (1 + t * t))) ** 2 + t * t / (1 + t * t)), (t * t * v * v + (1 + t * t * v) ** 2, t * t * (1 + t * t) * (v + 1 / (1 + t * t)) ** 2 + 1 / (1 + t * t))]:
+        _check6(s.simplify(radical - target) == 0, None)
+    for x in [s.Rational(1, n) for n in (-5, -3, -2, -1, 1, 2, 3, 5)]:
+        pa = -1 / (x * (1 + x * x))
+        pb = -1 / (1 + x * x)
+        _check6(s.simplify((x ** 2 * pa) ** 2 + (1 + x * pa) ** 2 - x * x / (1 + x * x)) == 0, None)
+        _check6(s.simplify((x * pb) ** 2 + (1 + x * x * pb) ** 2 - 1 / (1 + x * x)) == 0, None)
+    return _assertions6
+
 if __name__=='__main__':
     data();round2_baseline_revisions();round2_new();round3_choice_contents();round3_revised();round4_revised()
     print(f'{sum(count.values())} 个独立符号/整数复算与选项断言，涉及 {len(count)} 个题号。未列题目以逐题审校表为准。')
     print('第三批分章另行复算断言：' + '、'.join(str(v) for v in [round3_chapter_1(), round3_chapter_2(), round3_chapter_3(), round3_chapter_4(), round3_chapter_5(), round3_chapter_6()]))
     print('第四批分章实跑断言：' + '、'.join(str(v) for v in [round4_chapter_1(), round4_chapter_2(), round4_chapter_3(), round4_chapter_4(), round4_chapter_5a(), round4_chapter_5b(), round4_chapter_6()]))
     print('第五批改题实跑断言：' + '、'.join(str(v) for v in [round5_chapter_1(), round5_chapter_2(), round5_chapter_3(), round5_chapter_4(), round5_chapter_5(), round5_chapter_6(), round5_chapter_root()]))
+    print('第六批改题实跑断言：' + '、'.join(str(v) for v in [round6_chapter_1(), round6_chapter_2(), round6_chapter_3(), round6_chapter_4(), round6_chapter_5(), round6_chapter_6(), round6_chapter_extra1(), round6_chapter_extra2(), round6_chapter_root()]))
