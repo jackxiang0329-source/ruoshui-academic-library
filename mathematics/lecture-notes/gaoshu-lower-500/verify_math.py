@@ -703,3 +703,70 @@ for ident,key in {'8-XZ007':'B','8-PD006':'正确。','10-XZ006':'A',
     check(b9[ident]==key)
 print(f'第九批另通过 {checks-before} 项；九批累计 {checks} 项独立数学回归和客观题键检查。')
 
+
+# Batch 10: separately verify tangent incidence, limiting cases and weighted integrals.
+before=checks
+b10={row[0]:row[6] for row in bank[165:180]}
+for proj10 in [(0,1),(0,2),(1,2)]:
+    eq(sum([1,1,1][i]**2 for i in proj10),sum([1,-1,1][i]**2 for i in proj10))
+check(s.Matrix([1,1,1]).cross(s.Matrix([1,-1,1]))!=s.zeros(3,1))
+for v10 in [0,1,-1,s.sqrt(3)]:
+    u10=-2*v10;A10=6*v10**2
+    P10=s.Matrix([u10,v10,A10]);N10=s.Matrix([2*u10,4*v10,-1])
+    eq(N10.dot(P10),A10)
+    eq(N10.dot(s.Matrix([t,t,-A10])),A10)
+    eq(P10[2],P10[0]**2+2*P10[1]**2)
+quad10=x*x+2*y*y+3*z*z
+for sym10 in [x,y,z]:eq(quad10.subs(sym10,-sym10),quad10)
+Q10=s.diag(1,2,3);vec10=s.Matrix([x,y,z])
+n10=s.Matrix([1,1,0])/s.sqrt(2)
+R10=s.eye(3)-2*n10*n10.T
+check(R10.T*Q10*R10!=Q10)
+A10=s.Matrix([3,1]);B10=s.Matrix([1,4]);v10=s.Matrix([3,2])/s.sqrt(13)
+eq(v10.dot(v10),1)
+eq(A10.dot(v10),11/s.sqrt(13));eq(B10.dot(v10),11/s.sqrt(13))
+eq(s.solve((B10+t*(A10-B10)).dot(A10-B10),t)[0],Q(10,13))
+for pp10 in [2,3,4,5,6]:
+    expr10=t*t*t**Q(pp10,2)/(t**pp10+(t**Q(pp10,2))**2)
+    eq(expr10,t**(2-Q(pp10,2))/2)
+for ij in [(x,x),(x,y),(y,y)]:
+    eq(s.diff((x*x+y*y)**3,*ij).subs({x:0,y:0}),0)
+U10,V10,W10=s.symbols('U10 V10 W10',real=True)
+mapping10=s.Matrix([U10,U10**2+V10,U10**2+V10+W10])
+eq(mapping10.jacobian([U10,V10,W10]).det(),1)
+eq(s.integrate(1,(W10,0,1-U10),(V10,0,U10),(U10,0,1)),Q(1,6))
+eq(s.integrate(mapping10[1],(W10,0,1-U10),(V10,0,U10),(U10,0,1)),Q(11,120))
+# Use a complementary cylinder slice for the remaining radial factor.
+theta10=s.symbols('theta10',real=True)
+for pow10,value10 in [(1,2*s.pi/3-Q(8,9)),(3,2*s.pi/15-Q(32,225))]:
+    # z integral over [-sqrt(1-r^2),sqrt(1-r^2)] for z^(pow10-1).
+    tail10=2/(s.Integer(pow10)*(pow10+2))*(1-s.sin(theta10)**(pow10+2))
+    eq(s.integrate(2*tail10,(theta10,0,s.pi/2)),value10)
+for j10 in [0,1,2,3,4]:
+    direct10=s.integrate(s.integrate((x-y)**j10,(x,0,a)),(y,0,a))
+    alt10=s.integrate((a-x)*(x**j10+(-x)**j10),(x,0,a))
+    eq(direct10,alt10)
+eq(s.diff(s.log(1+x*x),x,2)/2,(1-x*x)/(1+x*x)**2)
+speed10=s.Matrix([t*t,t**3,0]).diff(t)
+eq(speed10.dot(speed10),t*t*(4+9*t*t))
+eq(s.limit((s.sqrt(4+9*t*t)-2)/t**2,t,0),Q(9,4))
+eq(s.integrate(s.integrate(x*x+y*y,(y,0,1-x)),(x,0,1)),Q(1,6))
+rr10=s.symbols('rr10',nonnegative=True)
+disk10=s.integrate(s.integrate(((Q(1,4)+rr10*s.cos(t))**2+(Q(1,4)+rr10*s.sin(t))**2)*rr10,(t,0,2*s.pi)),(rr10,0,Q(1,8)))
+eq(disk10,17*s.pi/8192)
+H10=1-rr10**2
+for k10,ans10 in [(0,0),(1,s.pi/6),(2,0),(Q(1,2),s.pi/8)]:
+    eq(s.integrate(2*s.pi*rr10*(H10*(k10*H10)-(k10*H10)**2/2),(rr10,0,1)),ans10)
+for n10 in [2,3,5,10]:
+    check(2**n10*s.factorial(n10)<= (2*n10)**n10)
+for N10 in [2,3,7,11]:
+    a10=[Q((-1)**k,k) for k in range(1,N10+1)]
+    S10=[sum(a10[:k]) for k in range(1,N10+1)]
+    eq(sum(a10[k-1]/(k+1) for k in range(1,N10+1)),S10[-1]/(N10+1)+sum(S10[k-1]/((k+1)*(k+2)) for k in range(1,N10)))
+for n10 in range(1,9):
+    eq(2/s.pi*s.integrate(x*(s.pi-x)*s.sin(n10*x),(x,0,s.pi)),4*(1-(-1)**n10)/(s.pi*n10**3))
+for ident,key in {'8-PD007':'错误。','9-XZ007':'D','9-PD008':'错误。',
+                  '11-XZ008':'D','12-XZ008':'B','12-PD009':'正确。'}.items():
+    check(b10[ident]==key)
+print(f'第十批另通过 {checks-before} 项；十批累计 {checks} 项独立数学回归和客观题键检查。')
+
