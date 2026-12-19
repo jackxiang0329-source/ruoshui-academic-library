@@ -16,7 +16,7 @@
 
 本轮继续扩编：代数卷增加局部整闭、迹范数、Gauss 赋值和基本不等式（原创导读）。逻辑卷推进5.29—5.41（对角引理、Tarski、Church、Gödel、Rosser、Löb），以及6.1—6.9（集合与类、分离、直积）；第二不完备性定理的内部导出条件为引用前提，6.4有限公理推导尚未补齐。赋值域卷推进2.0.1—2.1.9（三分类语言、纯值与纯剩余扩张、首项多值加法、嵌套闭球的立即型、首项分类延拓），一般伪柯西滤子与完整 ACVF 量词消去仍待推进。本轮三卷实编通过并发布，详细验收见下。
 
-本轮新增代数几何局部观点及 Löwenheim--Skolem 定理导读；构建待验收。
+本轮新增代数几何局部观点及 Löwenheim--Skolem 定理导读，已通过三卷实编。
 
 ## 已核实开放许可的原稿
 
@@ -34,3 +34,5 @@
 上一轮新增 3 章、24 节、约 1.92 万 LaTeX 源码字符（译编与原创合计）。源码提交 `234ddda`；初编 [50497711014](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50497711014) 成功并发布，但有两处较明显的 Overfull hbox。修复提交 `bf6d2fc` 后复编 [50498114952](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50498114952) 成功，`pdfinfo` 确认三卷35、40、19页，共94页（增加14页），PDF 发布提交 `eb10a04` 已实际推送 main。最终日志无 Overfull hbox/vbox、Missing character 或 Undefined control sequence；此前赋值域卷的轻微溢出也已消除。新增证明逐段复核、LaTeX 环境配对检查、10,000组配对编码/解码验算、Witt 两位向量在 p=2,3,5 时 1,444项加乘法验算及中国剩余定理算例复核。尚未独立数学终审或逐页视觉检查。原稿未全文精译，部分原稿定理采用明确标记的扩证/订正/概述。
 
 本轮新增 4 章、26 节、23,637 个 LaTeX 源码字符（译编与原创合计），源码提交 `6d01e5f`。实际构建 [50499277120](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50499277120) 成功，`pdfinfo` 确认三卷38、46、25页，合计109页（上一轮94页），PDF 发布提交 `4a3b26a` 已实际推送 main。最终日志无 Overfull hbox/vbox、Missing character 或 Undefined control sequence。新增证明逐段推敲、LaTeX 环境配对及有限域多项式乘积16,101组验算、42个半整值代表的区分检查及迹与范数算例复核。尚未完成独立数学终审或逐页视觉检查。逻辑卷第二不完备性定理依赖标准导出条件，NBG 有限类公理推导仅概述；赋值域卷一般伪柯西滤子与完整 ACVF 量词消去尚待继续。两卷许可原稿均尚非逐条完整译本。
+
+本轮提交 `b904d1b` 新增代数几何与模型论前置内容。构建记录 [50500206004](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50500206004) 成功，三卷页数分别39、47、25页，合计111页；PDF 发布提交 `aacdb1c` 已推送 main。最终日志无溢出警告、缺失字符或未定义控制序列。新增章节未做独立终审及逐页视觉检查；项目授权原稿仍为分阶段译编。
