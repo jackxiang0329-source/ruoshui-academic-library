@@ -3756,3 +3756,623 @@ verify_r18_ellipse_constraint()
 
 
 print(f'第十八批另通过 {checks-before_round18} 项；十八批累计 {checks} 项独立数学回归和客观题键检查。')
+
+# 第十九批：难度、解法与解析复评。本批新增验算与历史数学回归分列。
+before_round19=checks
+
+# Round 19, chapter 8: geometry regressions using exact vectors and explicit examples.
+def qa93_ch8():
+    from sympy import Matrix as V
+    from itertools import product
+    R=s.Rational
+    u,v,k,t=s.symbols('q93g_u q93g_v q93g_k q93g_t',real=True)
+    O=V([0,0,0])
+    for h in (R(-1),R(0),R(1),R(3,2)):
+        d=h-1
+        for ang in (0,s.pi/4,s.pi/2,s.pi):
+            x0=d/2+s.sqrt(5)*s.Abs(d)*s.cos(ang)/2
+            y0=s.Abs(d)*s.sin(ang)
+            eq(s.sqrt(x0*x0+y0*y0),s.Abs(x0+2*h-2)/s.sqrt(5))
+    eq(5*(u*u+v*v)-(u+2*t)**2,4*(u-t/2)**2+5*v*v-5*t*t)
+    U,VV,W=[V(q) for q in [(1,0,0),(1,2,0),(0,1,3)]]
+    for sig in (-1,1):
+        D=sig*s.sqrt(6)
+        a=V([6,-3,1])/D; b=V([0,3,-1])/D; c=V([0,0,2])/D
+        check(b.cross(c)==U and c.cross(a)==VV and a.cross(b)==W)
+        eq(a.dot(b.cross(c)),D)
+    eq(U.dot(VV.cross(V([0,1,-3]))),-6)
+    for a,b in [(1,0),(R(1,2),s.sqrt(3)/2),(R(3,5),-R(4,5)),(1/s.sqrt(5),-2/s.sqrt(5))]:
+        n=V([a,b,0]); eq(n.norm(),1)
+        dA=s.Abs(n.dot(V([1,0,0]))); dB=s.Abs(n.dot(V([1,1,1])))
+        mm=max(dA,dB); check(mm>=1/s.sqrt(5))
+    a=1/s.sqrt(5);b=-2/s.sqrt(5);eq(s.Abs(a),s.Abs(a+b));eq(s.Abs(a+b),1/s.sqrt(5))
+    direct=V([1,2,2]); bb=V([0,R(1,2),0])
+    for slope in [R(0),R(3,4),R(1),R(3),R(-2)]:
+        aa=V([1,0,0])+slope/(2-slope)*direct
+        eq(aa[2],slope*aa[0]); eq(bb[2],slope*bb[0])
+        eq(aa.cross(bb).norm(),s.sqrt(1+slope*slope)/s.Abs(2-slope))
+        for ang in (0,s.pi/3,s.pi/2):
+            base=V([s.cos(ang),s.sin(ang)/2,0]); cam=aa*s.cos(ang)+bb*s.sin(ang)
+            check((cam-base).cross(direct).applyfunc(s.simplify)==O)
+    check(s.solve(1+k*k-(2-k)**2,k)==[R(3,4)])
+    for sb in (-1,1):eq((V([0,R(sb,2),0])+t*direct)[2],2*(V([0,R(sb,2),0])+t*direct)[0])
+    first=V([1,0,0])
+    for second in [V([R(3,5),R(4,5),0]),V([0,1,0])]:
+        proj=lambda p,d:d*p.dot(d)+V([0,0,p[2]])
+        p=V([-2,R(3,7),7]); factor=first.dot(second)**2
+        for i in range(4):
+            old=p
+            p=proj(proj(p,first),second)
+            eq(p[2],7)
+            if i:eq(p[:2][0]**2+p[:2][1]**2,factor**2*(old[:2][0]**2+old[:2][1]**2))
+    for signs in product((-1,1),repeat=3):
+        mm=s.diag(*signs);check(mm.T*mm==s.eye(3))
+        check(mm.T*s.diag(1,2,3)*mm==s.diag(1,2,3))
+    rr=lambda q:V([q,q*q,q**3])
+    dr=lambda q:V([1,2*q,3*q*q])
+    def vec(a,b): return dr(a) if a==b else rr(b)-rr(a)
+    for a,b,c,d in [(0,1,2,3),(1,1,-1,2),(-1,-1,1,1),(-2,2,1,4)]:
+        zz=vec(a,b).cross(vec(c,d)).dot(rr(c)-rr(a))
+        check(zz!=0)
+    for a,b,c in [(1,2,3),(-1,1,-1),(3,3,0)]:
+        check(vec(a,b).cross(vec(a,c)).norm()>0)
+    # Independent checks for the new explanatory steps.
+    eq((V([s.sqrt(3),2/s.sqrt(3),1/s.sqrt(3)]).dot(s.diag(R(1,9),R(1,4),1)*V([s.sqrt(3),2/s.sqrt(3),1/s.sqrt(3)]))),1)
+    rs=R(6,7); end=V([rs,2*rs,0]);eq(end[0]/2+end[1]/3+end[2]/4,1)
+    eq(V([rs,rs,-rs]).norm(),6*s.sqrt(3)/7)
+    for q0 in (R(1),R(4)):
+        eq(5*q0,4+q0*q0)
+        ss=5*q0;eq(ss*(ss/q0)*(ss/q0**2)/6,R(125,6))
+    ww=(25+4*s.sqrt(34))/9
+    PP=5*(1-ww)*V([1,-ww,0])/(4*(1+ww**2))
+    eq(PP.norm()**2,1)
+    eq((PP-V([2,0,0])).norm()**2,ww*(PP-V([0,2,0])).norm()**2)
+    for a0,n in [(R(1,3),4),(1/s.sqrt(5),3),(R(1,2),2),(2/s.sqrt(5),1),(R(19,20),0)]:
+        sols=[]
+        for b0 in (a0/2,-2*a0):
+            roots=s.solve(a0*a0+b0*b0+t*t-1,t)
+            sols.extend([(a0,b0,z0) for z0 in roots])
+        check(len(sols)==n)
+    checked={row[0]:row[6] for row in bank if len(row)==8}
+    for code,ans in [('8-PD006','正确。'),('8-XZ009','A'),('8-XZ011','D'),('8-XZ012','A'),('8-XZ014','D'),('8-PD008','错误。'),('8-PD009','错误。'),('8-PD010','正确。')]:
+        check(checked[code]==ans)
+qa93_ch8()
+
+
+# Round 19, chapter 9: seven substantive upgrades and sixteen independently checked explanations.
+def chapter9_round19():
+    import sympy as sp
+    R=sp.Rational
+    x,y,z,t,h,k,a,b,c,d,u,v,p,q,r,s0=sp.symbols('x y z t h k a b c d u v p q r s_0',real=True)
+    q1=sp.symbols('q1',positive=True)
+    V=lambda *vv:sp.Matrix(vv)
+    grad=lambda f:V(f.diff(x),f.diff(y))
+    # PD002: isolate the relative sign by the extra measurement, and verify a two-axis failure.
+    eq(((a+b)**2-(c+d)**2)-(a*a-c*c)-(b*b-d*d),2*(a*b-c*d))
+    for E in [V(1,0),V(0,1)]:
+        eq(V(1,1).dot(E)**2,V(1,-1).dot(E)**2)
+    check(V(1,1).dot(V(1,1))**2!=V(1,-1).dot(V(1,1))**2)
+    # PD006: each constraint is regular, but the span cannot contain the objective gradient.
+    G=V(x*x+y*y-1,x-1)
+    J=G.jacobian((x,y,z)).subs({x:1,y:0,z:0})
+    check(J.rank()==1 and all(J.row(i).dot(J.row(i))>0 for i in (0,1)))
+    f=y+z*z
+    eq(f.subs({x:1,y:0}),z*z)
+    check(sp.Matrix.vstack(J,V(*[f.diff(k0).subs({x:1,y:0,z:0}) for k0 in (x,y,z)]).T).rank()==2)
+    # TK017: compute the differential of the normalized normal directly, evaluate both scales.
+    N=V(-2*x-3*y,-3*x-4*y,1)
+    W=(N/N.norm()).jacobian((x,y)).subs({x:0,y:0})*V(u,v)
+    eq(W.dot(W),13*u*u+36*u*v+25*v*v)
+    U=V(3,1+sp.sqrt(10))
+    eq((W.subs({u:U[0],v:U[1]})).dot(W.subs({u:U[0],v:U[1]}))/U.dot(U),(3+sp.sqrt(10))**2)
+    T=V(sp.cos(t),sp.sin(t))
+    eq(sp.trigsimp(19-6*sp.cos(2*t)+18*sp.sin(2*t)-(W.subs({u:T[0],v:T[1]})).dot(W.subs({u:T[0],v:T[1]}))),0)
+    # XZ018: first differential is rank one; determinant and two very unequal rates agree.
+    FF=lambda X,Y:V(sp.exp(X+Y)-1,sp.exp(X+Y)-1+X*X-Y*Y)
+    check(FF(x,y).jacobian((x,y)).subs({x:0,y:0}).rank()==1)
+    J=sp.Matrix.hstack(FF(h,0),FF(0,k)).det()
+    eq(J,-k*k*(sp.exp(h)-1)-h*h*(sp.exp(k)-1))
+    for expn in (1,3):
+        eq(sp.limit((J/(h*k*(h+k))).subs(k,h**expn),h,0,dir='+'),-1)
+    # JS011: recover gradient values algebraically at a generic point and disallow boundary attainment.
+    A,B=sp.symbols('A B',positive=True)
+    den=1+A+B
+    g1,g2=A/den,B/den
+    eq(g1/(1-g1-g2),A);eq(g2/(1-g1-g2),B)
+    eq(sp.exp(-s0)*(1+sp.exp(s0+t)+sp.exp(s0-t)),sp.exp(-s0)+sp.exp(t)+sp.exp(-t))
+    eq(sp.exp(t)+sp.exp(-t)-2,(sp.exp(t)-1)**2/sp.exp(t))
+    eq(sp.limit(sp.log(2+sp.exp(-s0)),s0,sp.oo),sp.log(2))
+    # JS017: exact tangent intercept, limiting cases, and distinct plane slopes.
+    f=x**3+y**3
+    d0=(f-x*f.diff(x)-y*f.diff(y)).subs({x:t,y:t})
+    eq(d0,-4*t**3)
+    T=2*(3*t*t)+d0
+    eq(T.diff(t),12*t*(1-t))
+    eq(T.subs(t,0),0);eq(T.subs(t,R(3,2)),0);eq(T.subs(t,1),2)
+    check(sp.limit(T,t,sp.oo)==-sp.oo)
+    # ZM010: verify all segment directions for the inferred field, not only the three inputs.
+    FF=V(a-c*y,b+c*x)
+    delta=FF.subs({x:x+h,y:y+k},simultaneous=True)-FF
+    eq(delta.dot(V(h,k)),0)
+    eq(delta.subs(k,h).dot(V(1,1)),0)
+    # TK008: closest point of the gradient segment and the equal attainments.
+    A=V(3,1);B=V(1,4);U=B+R(10,13)*(A-B)
+    eq(U.dot(A-B),0)
+    eq(U.dot(U),R(121,13))
+    for g in (A,B):eq(g.dot(V(3,2)/sp.sqrt(13)),11/sp.sqrt(13))
+    # TK010: exact minimizer and chain-side cancellation by the stationary equation.
+    ya=a/(a*a+2);xa=2/(a*a+2)
+    f=(1-a*y)**2+2*y*y
+    eq(f.diff(y).subs(y,ya),0)
+    eq((xa*xa+2*ya*ya).diff(a),-2*xa*ya)
+    eq(((xa*xa+2*ya*ya).diff(a)/ya).subs(a,1),-R(4,3))
+    # TK011: verify order and third-order cancellation on a mixed independent test function.
+    P=lambda F:x*F.diff(x)+y*F.diff(y)
+    Q=lambda F:y*F.diff(x)+F.diff(y)
+    F=sp.exp(y)+x*x*y*y+x**3*y
+    eq(P(Q(F))-Q(P(F)),-F.diff(y))
+    eq(2*Q(P(Q(F)))-Q(Q(P(F)))-P(Q(Q(F))),F.diff(x))
+    UU=sp.Matrix([[1,2],[2,1]]).inv()*V(1,4)
+    eq(UU[0],R(7,3))
+    # TK013: compute three path rates from the original (not inverse) expressions.
+    U=x*sp.exp(y);K=U*(x+y)
+    base={x:2,y:0}
+    dy=-K.diff(x).subs(base)/K.diff(y).subs(base)
+    du=U.diff(x).subs(base)+U.diff(y).subs(base)*dy
+    eq(dy,-R(2,3));eq(du,-R(1,3));eq((5+dy)/du,-13)
+    # TK014: three distinct angular factors, checked via Cartesian polynomials or r.
+    for f,want in [(sp.sqrt(x*x+y*y)**3,9*sp.sqrt(x*x+y*y)),(x*(x*x+y*y),8*x),(x**3-3*x*y*y,0)]:
+        eq(f.diff(x,2)+f.diff(y,2),want)
+    # TK015: independent radial extraction along a symbolic pair and a zero/nonzero direction.
+    F=sp.exp(x)*sp.cos(y)-1-x-(x*x-y*y)/2
+    FF=F.subs({x:t*u,y:t*v},simultaneous=True)
+    eq(FF.diff(t,3).subs(t,0)/6,(u**3-3*u*v*v)/6)
+    for a1,w in [(0,R(1,6)),(sp.pi/6,0),(sp.pi/3,-R(1,6))]:
+        P0={x:t*sp.cos(a1),y:t*sp.sin(a1)}
+        eq(sp.limit(F.subs(P0)/t**3,t,0,dir='+'),w)
+    # XZ007: exact matched-scale values on both sides of the threshold, plus the uniform-square step.
+    for expn,w in [(2,0),(4,R(1,2))]:
+        F=q1*q1*q1**R(expn,2)/(q1**expn+q1**expn)
+        eq(sp.limit(F,q1,0,dir='+'),w)
+    check(sp.limit(q1*q1*q1**3/(q1**6+q1**6),q1,0,dir='+')==sp.oo)
+    eq((u*u+v*v)-2*u*v,(u-v)**2)
+    # XZ009: exact denominator identity and an attainable positive cosine.
+    eq((1+u*u)*(1+v*v),1+u*u+v*v+u*u*v*v)
+    eq((u*v/sp.sqrt((1+u*u)*(1+v*v))).subs({u:sp.sqrt(2),v:sp.sqrt(2)}),R(2,3))
+    check((t/sp.sqrt(5+t*t)).diff(t).is_positive is True or sp.simplify((t/sp.sqrt(5+t*t)).diff(t)-5/(5+t*t)**R(3,2))==0)
+    # XZ011: use the explicit positive intersection as an independent inverse.
+    k1=sp.symbols('k1',positive=True)
+    ss=(sp.sqrt(1+8*k1)-1)/(2*k1)
+    eq(ss+k1*ss**2,2)
+    eq((ss**2).diff(k1).subs(k1,1),-R(2,3))
+    G=(ss**2).subs(k1,y/x**2)
+    eq(G.diff(x).subs({x:2,y:4}),R(2,3));eq(G.diff(y).subs({x:2,y:4}),-R(1,6))
+    # XZ012: check the derivatives on the four vertices of the rescaled diamond.
+    F=sp.exp(x*y)/(x+y)
+    for hh,kk,w in [(1,0,R(5,3)),(-1,0,-R(5,3)),(0,2,R(4,3)),(0,-2,-R(4,3))]:
+        P=F.subs({x:1+t*hh,y:2+t*kk})
+        eq(P.diff(t).subs(t,0)/P.subs(t,0),w)
+    # XZ013: parametrize the optimal curve by y, without the stated implicit derivative trick.
+    F=2*x*x+4*x*y+3*y*y+y**4+2*x
+    X=-(6*y+4*y**3)/4
+    eq(F.diff(y).subs(x,X),0)
+    slope=1/X.diff(y)
+    eq(slope.subs(y,0),-R(2,3))
+    m0=F.subs(x,X)
+    eq((m0.diff(y)/X.diff(y)).diff(y).subs(y,0)/X.diff(y).subs(y,0),R(4,3))
+    # XZ014: the chosen plane shows exactly the two prescribed first-order traces.
+    pl=1+R(5,3)*(x-1)+R(2,3)*(y-1)
+    eq(pl.subs({x:1,y:1}),1)
+    eq(pl.subs({x:t,y:t*t}).diff(t).subs(t,1),3)
+    eq(pl.subs({x:t*t,y:t}).diff(t).subs(t,1),4)
+    # ZM005: evaluate the exact integral and show that arbitrary additive traces cancel.
+    eq(sp.integrate(sp.integrate(x+y,(x,0,u)),(y,0,v)),u*v*(u+v)/2)
+    FF=sp.Function('G')(x)+sp.Function('H')(y)+(x*x*y+x*y*y)/2
+    eq(FF.diff(x,y),x+y)
+    eq(FF-FF.subs(y,0)-FF.subs(x,0)+FF.subs({x:0,y:0}),x*y*(x+y)/2)
+    # ZM006: exact saturation of the asserted constant for the quadratic witness.
+    F=a*(x*x+y*y)/2
+    dg=grad(F).subs({x:x+h,y:y+k},simultaneous=True)-grad(F)
+    eq(dg.dot(V(h,k)),a*(h*h+k*k))
+    eq(F.subs({x:x+h,y:y+k},simultaneous=True)-F-grad(F).dot(V(h,k)),a*(h*h+k*k)/2)
+    # ZM012: the sharp example satisfies strict boundary signs and realizes the limiting slope.
+    F=2*y-1-3/sp.pi*sp.sin(sp.pi*(x-R(1,2)))
+    root=(1+3/sp.pi*sp.sin(sp.pi*(x-R(1,2))))/2
+    eq(F.subs(y,root),0)
+    check(1-3/sp.pi>0)
+    eq(root.diff(x).subs(x,R(1,2)),R(3,2))
+    # JS013: use the exact factor in the critical direction; compare infinities without eq.
+    F=z*z+(2+a*h)*z+1-b*h
+    eq(F.subs(b,-a),(z+1)*(z+1+a*h))
+    eq(F.subs({b:-a,z:-1-a*h}),0)
+    eq(F.subs({b:-a,z:-1}),0)
+    check(sp.limit(-R(1,2)+sp.sqrt(1+4/q1)/2,q1,0,dir='+')==sp.oo)
+    check(sp.limit(-R(1,2)-sp.sqrt(1+4/q1)/2,q1,0,dir='+')==-sp.oo)
+    drift={row[0]:row[6] for row in bank if len(row)==8}
+    for ident,key in {'9-PD002':'正确。','9-PD006':'错误。','9-XZ018':'D','9-XZ007':'D','9-XZ009':'D','9-XZ011':'C','9-XZ012':'B','9-XZ013':'B','9-XZ014':'C'}.items():
+        check(drift[ident]==key)
+chapter9_round19()
+
+
+def round19_ch10():
+    import math
+    import sympy as S
+    r=S.Rational
+    x,y,z,t,u,v,a,b=S.symbols('x y z t u v a b',real=True)
+    # XZ007: keep original physical coordinates and compute the exact height moments first.
+    T=S.symbols('T',positive=True)
+    h=S.symbols('h',positive=True)
+    hv=S.integrate((x-T)**2/(2*x),(x,T,1))
+    hm=S.integrate((x-T)**3/(6*x),(x,T,1))
+    eq(S.limit(hv.subs(T,1-h)/h**3,h,0,dir='+'),r(1,6))
+    eq(S.limit(hm.subs(T,1-h)/(h*hv.subs(T,1-h)),h,0,dir='+'),r(1,4))
+    # PD011: differentiate the antiderivative and check two reciprocal cutoffs.
+    K=(x*x-y*y)/(x*x+y*y)**2
+    eq(S.diff(y/(x*x+y*y),y),K)
+    q2=S.integrate(r(1,2)/(x*x+r(1,4))-1/(1+x*x),(x,0,1))
+    qh=S.integrate(2/(x*x+4)-1/(1+x*x),(x,0,1))
+    check(abs(float(q2+qh))<1e-14)
+    check(q2>0)
+    check(abs(float(qh-S.atan(r(1,2))+S.pi/4))<1e-14)
+    # PD012: direct integration on square/circle slices for one nonconstant positive weight.
+    bad_triangle=S.integrate(S.integrate(1,(x,0,1-y)),(y,0,1))
+    nonacute=S.integrate(S.sqrt(1-y*y),(y,0,1))
+    weighted=S.integrate((1+t)*t*t,(t,0,1))
+    eq((1-nonacute)*weighted/((1-bad_triangle)*weighted),2-S.pi/2)
+    # ZM007: use asymmetric polynomial f and integrate over the original square.
+    f=lambda s:1+s+s*s+s**3
+    JJ=S.integrate(S.integrate(f(x-y),(x,0,a)),(y,0,a))
+    KK=S.integrate(S.integrate((x-y)*f(x-y),(x,0,a)),(y,0,a))
+    eq((S.diff(JJ,a,2)+S.diff(KK,a,2)/a)/2,f(a))
+    eq((S.diff(JJ,a,2)-S.diff(KK,a,2)/a)/2,f(-a))
+    eq(S.limit(S.diff(KK,a,2)/a,a,0),0)
+    # JS010: check moments by integrating rectangular slices of the unit disk.
+    D=lambda F:S.integrate(S.integrate(F,(y,-S.sqrt(1-x*x),S.sqrt(1-x*x))),(x,-1,1))
+    eq(D(x*x*y*y),S.pi/24)
+    eq(D((x*x-y*y)**2),S.pi/6)
+    eq(D(x*y*(x*x-y*y)),0)
+    check((24*r(1,24))**2/4+(6*r(1,12))**2<1)
+    # JS011: independent actual finite sums, plus the endpoint coefficient check.
+    for n in [32,128,400]:
+        sn=math.fsum((k+1)/(n*n+k*k) for k in range(n+1))
+        B=n*n*(sn-math.log(2)/2-(1+math.pi)/(4*n))
+        check(abs(B-2/3)<1/n)
+    f1=t/(1+t*t)
+    eq((S.diff(f1,t).subs(t,1)-S.diff(f1,t).subs(t,0))/12+(1+r(1,2))/2,r(2,3))
+    # ZM008: independently integrate all canonical monomials and compare actual midpoints.
+    mid=[(r(1,2),0),(0,r(1,2)),(r(1,2),r(1,2))]
+    avg=lambda F:2*S.integrate(S.integrate(F,(y,0,1-x)),(x,0,1))
+    for i,j in [(0,0),(1,0),(0,1),(2,0),(1,1),(0,2)]:
+        value=sum((S.sympify(u0)**i)*(S.sympify(v0)**j) for u0,v0 in mid)/3
+        eq(avg(x**i*y**j),value)
+    eq(avg(x*y*(1-x-y)),r(1,60))
+    # TK006: compute optimized loss first; differentiate in one variable.
+    WL=t-t*t/2
+    WR=r(1,2)-WL
+    XL=t*t/2-t**3/3
+    XR=r(1,6)-XL
+    p=XL/WL+r(1,2); q=XR/WR+r(1,2)
+    err=r(1,12)-XL**2/WL-XR**2/WR
+    ep=S.diff(err,t)
+    eq(ep,(1-t)*(q-p)*(2*t+1-p-q))
+    eq(S.cancel(2*t+1-p-q),-2*(t*t-3*t+1)/(3*(2-t)))
+    eq(ep.subs(t,(3-S.sqrt(5))/2),0)
+    check(ep.subs(t,r(1,5))<0<ep.subs(t,r(4,5)))
+    # TK008-TK011: independent integrals or algebra for unchanged keys.
+    eq(S.integrate(S.atan(t),(t,0,1)),S.pi/4-S.log(2)/2)
+    eq(6*S.integrate(S.integrate(S.integrate((y-x)*(z-y),(x,0,y)),(y,0,z)),(z,0,1)),r(1,20))
+    U=S.symbols('U',positive=True)
+    tt=S.symbols('tt',positive=True)
+    eq(S.expand((1-tt*tt)*(x+U*tt/(1-tt*tt))**2+y*y-U**2/(1-tt*tt)),x*x+y*y-(U-tt*x)**2)
+    c=2**r(2,3); t0=(c-1)/(c+1)
+    eq(((1-t0)/(1+t0))**3,r(1,4))
+    rho=1+4*x/3
+    upper=S.integrate(S.integrate(rho,(x,S.sqrt(y),2*y)),(y,r(1,4),r(1,2)))+S.integrate(S.integrate(rho,(x,S.sqrt(y),1)),(y,r(1,2),1))
+    total=S.integrate(S.integrate(rho,(x,S.sqrt(y),1)),(y,0,1))
+    eq(upper/total,r(1,3))
+    # PD007-PD010: Jacobian, moving-triangle example and two zero-marginal perturbations.
+    U=S.symbols('U',positive=True)
+    J=S.Matrix([S.sqrt(2*U)*S.cos(v),S.sqrt(2*U)*S.sin(v)]).jacobian([U,v])
+    eq(J.det(),1)
+    tri=S.integrate(S.integrate(x*y,(y,0,a-x)),(x,0,a))
+    eq(S.diff(tri,a),S.integrate(x*(a-x),(x,0,a)))
+    q0=x*y
+    eq(S.integrate(q0,(y,-1,1)),0)
+    eq(S.integrate(q0,(x,-1,1)),0)
+    eq(S.integrate(S.integrate(q0**2,(x,-1,1)),(y,-1,1)),r(4,9))
+    gg=lambda w:w-r(1,2)
+    hh=lambda w:(w-r(1,2))**2-r(1,12)
+    df=gg(x)*hh(y)-hh(x)*gg(y)
+    eq(S.integrate(df,(x,0,1)),0)
+    eq(S.integrate(S.integrate(df,(x,0,t)),(y,0,t)),0)
+    eq(df.subs({x:0,y:r(1,2)}),r(1,24))
+    # XZ002: horizontal sections. XZ009: unsigned moment in a single sign sector.
+    eq(2*S.pi*S.integrate(z,(z,0,1)),S.pi)
+    eq(2*S.integrate(S.integrate(v*(1-u),(v,0,u)),(u,0,1)),r(1,12))
+    # XZ010: residual moments in the original triangle.
+    RR=x*y+r(1,20)-(x+y)/5
+    for U in [1,x,y]:
+        eq(avg(RR*U),0)
+    # ZM009: reconstruct the entire function from the pair of tabulated differences.
+    I=lambda t:4+S.cos(2*t)+S.sin(2*t)/S.sqrt(3)
+    for angle,expected in [(0,5),(S.pi/3,4),(2*S.pi/3,3),(7*S.pi/12,4-2/S.sqrt(3))]:
+        eq(I(angle),expected)
+round19_ch10()
+
+
+# Round 19, chapter 11: independent formula and boundary checks.
+def check_round19_ch11():
+    import sympy as S
+    Q=S.Rational; pi=S.pi
+    x,y,z,t,u,v,a,b,c,d,r,p,q,f,w=S.symbols('x y z t u v a b c d r p q f w',real=True)
+    coords=(x,y,z)
+    def div(F): return sum(F[i].diff(s) for i,s in enumerate(coords))
+    # ZM002: candidate constraint checks, exact energy, probe perturbation.
+    U=z**3/3-z; G=S.Matrix([U.diff(s) for s in coords])
+    eq(div(G),2*z)
+    eq(G.dot(S.Matrix(coords)),z**3-z)
+    eq(pi*S.integrate((1-z*z)**3,(z,-1,1)),32*pi/35)
+    H=S.Matrix([-y,x,0])
+    eq(div(H),0);eq(H.dot(S.Matrix(coords)),0);eq(H.dot(G),0)
+    # XZ013: do the integral directly on the two nonhorizontal boundary edges.
+    C=lambda k:S.integrate(((k+a*t)**3/3),(t,0,1))
+    swept=S.expand(C(1)-C(0))
+    eq(swept,(a+Q(3,4))**2/3+Q(7,48))
+    # PD021: divergence-free and radial zero with actual circle work.
+    V=S.Matrix(coords);FF=(1+x*x+y*y)*S.Matrix([-y,x,0])
+    eq(div(FF),0);eq(FF.dot(V),0)
+    on_circle=FF.subs({x:S.cos(t),y:S.sin(t),z:0},simultaneous=True)
+    eq(S.integrate(S.trigsimp(on_circle.dot(S.Matrix([-S.sin(t),S.cos(t),0]))),(t,0,2*pi)),4*pi)
+    # JS017: roots by exact polynomial arithmetic, after positive denominators are cleared.
+    poly=(2*q+1)*(q+2)+20*(1-q)
+    eq(S.expand(poly),(q-2)*(2*q-11))
+    for k in (2,Q(11,2)):eq(S.integrate(t**(2*k)-t**(k+1),(t,0,1)),-Q(1,20))
+    # TK016: direct projected areas and the two branch derivatives.
+    A1=S.integrate(a,(x,0,1-2*a))+S.integrate(1-a-x,(x,1-2*a,1-a))
+    A2=S.integrate(1-a-x,(x,0,1-a))
+    eq(A1,a-3*a*a/2);eq(A2,(1-a)**2/2)
+    eq((a*A1).diff(a).subs(a,Q(4,9)),0)
+    eq((a*A1).subs(a,Q(4,9)),Q(16,243))
+    eq((a*A1-a*A2).subs(a,Q(1,2)),0)
+    # XZ021: exhibit directions for both endpoints of the allowed average.
+    W=S.Matrix([1,2,2]);n1=W/3;n2=S.Matrix([-2,-1,2])/3
+    eq(n1.dot(n1),1);eq(n2.dot(n2),1)
+    eq((W.dot(W)-W.dot(n1)**2)/2,0)
+    eq((W.dot(W)-W.dot(n2)**2)/2,Q(9,2))
+    # TK017: independent direct sweep on the diagonal from a general start parameter.
+    J0=S.integrate(b*b*(x*x-1)*x/2,(x,1,0))
+    eq(J0,b*b/8)
+    eq((J0-b*y/2).subs(y,b/4),0)
+    A0=b*(x*x-1)/2;B0=b*(x*x+1)/2
+    eq(J0-A0*b/2-B0*b/2,b*b/8-b*b*x*x/2)
+    eq((J0-A0*b/2-B0*b/2).subs(x,Q(1,2)),0)
+    # TK011: direct boundary trigonometric terms.
+    for k,target in ((1,pi),(3,5*pi/8),(5,25*pi/192)):
+        eq(5**Q(k-1,2)*S.integrate(S.cos(t)**(k+1),(t,0,2*pi))/S.factorial(k),target)
+    # TK012: alternative closed volume identity and exact angular value.
+    T=1/(1-b*S.cos(t))
+    eq(T**2+b*S.cos(t)*T**3,T**3)
+    J=2*pi/S.sqrt(a*a-b*b)
+    eq((J.diff(a,2)/6).subs({a:1,b:Q(3,5)}),7375*pi/3072)
+    # TK014: exact first moment terms from the strips and angle sum.
+    eq(2+S.sqrt(5),S.integrate(x,(x,0,2))+S.sqrt(5)*S.integrate(2*t,(t,0,1)))
+    eq(S.integrate(S.cos(t),(t,0,2*pi)),0)
+    # TK015: independent third work and constraint evaluation.
+    Z=S.cos(t)+2*S.cos(5*t)+S.sin(4*t)
+    eq(S.integrate((S.sin(5*t)+S.sin(t))/2*Z.diff(t),(t,0,2*pi)),-11*pi/2)
+    # TK018: inverse Jacobian and antiderivative.
+    pp,qq=S.symbols('pp qq',positive=True)
+    eq(S.Matrix([S.sqrt(pp/qq),S.sqrt(pp*qq)]).jacobian([pp,qq]).det(),1/(2*qq))
+    eq(S.diff(pp*(S.log(pp)**2-2*S.log(pp)+2),pp),S.log(pp)**2)
+    # TK020: complement of exponents.
+    eq((p+2*q+3*r+(4-p)+2*(4-q)+3*(4-r))/12,2)
+    # TK021: direct spherical moments and fraction.
+    eq(2*pi*S.integrate(z**4,(z,-1,1)),4*pi/5)
+    eq(3*(4*pi-3*4*pi/5)/6/8,pi/10)
+    dens=1+6*z*z-7*z**4
+    eq(S.integrate(dens,(z,0,Q(1,2)))/S.integrate(dens,(z,0,1)),Q(113,256))
+    # JS007: independent volume method and exact cancellation at the root.
+    eq(S.integrate((5*r*r-3*a)*r*r,(r,1,2)),31-7*a)
+    eq((8*(4-a)).subs(a,Q(31,7)),-Q(24,7))
+    eq((a-1).subs(a,Q(31,7)),Q(24,7))
+    # JS010: direct antiderivative and strict convex second derivative.
+    eq(S.integrate(S.sqrt(1+u*u),(u,0,1))*2,S.sqrt(2)+S.log(1+S.sqrt(2)))
+    eq(S.sqrt(1+u*u*t*t).diff(t,2),u*u/(1+u*u*t*t)**Q(3,2))
+    # JS011: torque coefficients by genuine surface-density averages.
+    rho=r+a*S.cos(t)
+    eq(S.integrate(S.expand(rho**3),(t,0,2*pi)),2*pi*r*(r*r+3*a*a/2))
+    eq(S.integrate(a*a*S.sin(t)**2*rho,(t,0,2*pi)),pi*r*a*a)
+    # JS012: sum of the two genuine potential boundary pieces.
+    eq((2*(c-a)-2*(c+a))+((c+a)**2-(c-a)**2),4*a*(c-1))
+    # JS013: positive approximants preserve perimeter and opposite half-turn speed.
+    e=S.symbols("eps_ch11",positive=True);Wt=1+S.cos(2*t);speed=p*(Wt+e)/(2*pi*(1+e))
+    eq(S.integrate(speed,(t,0,2*pi)),p)
+    eq(speed.subs(t,t+pi),speed)
+check_round19_ch11()
+
+
+# Round 19 chapter 12: independently check new mechanisms, precise limits and invariant answer keys.
+def check_r19_ch12():
+    from fractions import Fraction as F
+    from math import cos, exp, factorial, fsum, log, pi, sin, sqrt
+    import mpmath as mp
+    mpx=mp.mp.clone(); mpx.dps=35
+    x=s.symbols('x_r19_c12',real=True)
+    Q=s.Rational
+    # TK001: each boundary's surviving sum has the claimed sign.
+    for k in (1,2,5,9):
+        for lam,y,wanted in ((-1,1,F(1,k*(k+1))),(1,-1,-F(1,k*(k+1)))):
+            check(F(y**(2*k),k)+(F(lam,k)+F(1,k*(k+1)))*y**(2*k+1)==wanted)
+    for N in (4,15,22):
+        check(sum(F(1,k*(k+1)) for k in range(1,N+1))==1-F(1,N+1))
+    # PD004: mass ratio can be one while the positive term frequency tends to zero.
+    for K in (1,3,7,8):
+        rr=[term for k in range(1,K+1) for term in [F(1,k)]+[F(-1,k*k)]*k]
+        check(len(rr)==K*(K+3)//2 and sum(r>0 for r in rr)==K)
+        check(sum(r for r in rr if r>0)==-sum(r for r in rr if r<0))
+    # XZ005: direct accumulation of all block partial sums and their squares.
+    for m in (1,2,3,8,11):
+        row=[F(1,m)]*m+[F(-1,m)]*m
+        p=[sum(row[:k]) for k in range(1,2*m+1)]
+        check(sum(p)==m and sum(q*q for q in p)==F(2*m,3)+F(1,3*m))
+    for N in (2,4,9,13):
+        S=[v for m in range(1,N+1) for v in [F(k,m) for k in range(1,m+1)]+[F(k,m) for k in range(m-1,-1,-1)]]
+        check(sum(S)==F(len(S),2))
+        check(sum(v*v for v in S)==F(len(S),3)+sum(F(1,3*m) for m in range(1,N+1)))
+    # XZ006: derivative of the comparison function under the first substitution.
+    t=s.symbols('t_r19', positive=True)
+    for P,Z in ((1,2), (2,-1), (-1,3), (1,1)):
+        g=1/(t*s.log(t)**P*s.log(s.log(t))**Z)
+        eq(s.diff(g,t)/g,-(1+P/s.log(t)+Z/(s.log(t)*s.log(s.log(t))))/t)
+    eq(s.diff(-1/s.log(s.log(t)),t),1/(t*s.log(t)*s.log(s.log(t))**2))
+    # XZ008: evaluate true endpoint absolute terms in log scale.
+    for n in (1,2,10,40,120):
+        k=2*int(mpx.ceil(n*mpx.log(n+1)))
+        check(mpx.log(factorial(n))-k/2 <= 1+mpx.log(n)-n)
+        check(k%2==0)
+    # XZ009: exact integrals and normalized limit.
+    for N in (1,3,6,11):
+        eq(s.integrate((1-x)*x**(2*N+2),(x,0,1)),Q(1,(2*N+3)*(2*N+4)))
+    N=s.symbols('N_r19',positive=True)
+    eq(s.limit(N**2/((2*N+3)*(2*N+4)),N,s.oo),Q(1,4))
+    # TK016: exact coefficient divisor counts and cancellation yielding the second limit.
+    for m in (1,2,6,12,19,24):
+        direct=sum(1 for i in range(1,m+1) for j in range(1,m+1) if i*j==m)
+        check(direct==len(s.divisors(m)))
+    eq(1/(x-1)-2/(x**2-1),1/(x+1))
+    eq(s.integrate(1/(s.exp(x)+1),(x,0,s.oo)),s.log(2))
+    for d in ('0.120','0.017','0.006'):
+        h=mpx.mpf(d); K=int(100/h)
+        val=h*mpx.fsum(1/(mpx.exp(h*n)+1) for n in range(1,K+1))
+        check(0<mpx.log(2)-val<h/2)
+    # ZM002 finite summation by parts, including the discarded boundary term.
+    aa=[F(1),F(-2,3),F(3,5),F(4,7),F(-1,2)]
+    for r in (F(1,3),F(3,5),F(7,8)):
+        for N in (1,2,4):
+            aa1=aa[:N+1]; S=[sum(aa1[:j+1]) for j in range(N+1)]
+            check(sum(a*r**i for i,a in enumerate(aa1))==(1-r)*sum(S[n]*r**n for n in range(N))+S[N]*r**N)
+    # XZ007 algebra and the two same-sign absolute limits are not conflated.
+    for n in (2,3,7,10):
+        a=(-1)**n/s.sqrt(n); b=a+Q(1,n)
+        eq(b/a,1+(-1)**n/s.sqrt(n));eq(b-a,Q(1,n))
+    # PD012: midpoint-singular Riemann sum and substitution.
+    for m in (1,4,8):
+        terms=[(-1)**m/sqrt((j+1)*(m-j+1)) for j in range(m+1)]
+        check(sum(abs(t) for t in terms) >= 2*(m+1)/(m+2)-1e-12)
+    eq(s.integrate(1/s.sqrt(x*(1-x)),(x,0,1)),s.pi)
+    # PD013: Taylor cancellation and the new one-parameter counterexample.
+    for U,V in ((1,2),(2,-3),(-3,-1)):
+        d=(s.exp(U*x)-1)/U-(s.exp(V*x)-1)/V
+        eq(d.diff(x).subs(x,0),0);eq(d.diff(x,2).subs(x,0),U-V)
+    eq(s.exp(2*s.log(1+x))-1,2*x+x*x)
+    # PD014: finite triangular and rectangular weighted products are compared only after truncation.
+    a=[F(2),F(1,3),F(-1),F(1,8),F(-1,2)]
+    b=[F(-1),F(1),F(1,3),F(0),F(2)]
+    for M in (2,4,7,8):
+        partial=sum((-1)**(j+k)*v*w for j,v in enumerate(a) for k,w in enumerate(b) if j+k<=M)
+        full=sum((-1)**j*v for j,v in enumerate(a))*sum((-1)**k*w for k,w in enumerate(b))
+        tail=sum(map(abs,a))*sum(map(abs,b[M//2+1:]))+sum(map(abs,b))*sum(map(abs,a[M//2+1:]))
+        check(abs(full-partial)<=tail)
+    # JS008 direct finite candidate constraints and its energy.
+    for N in (1,2,4,6):
+        M2=sum(j*j for j in range(1,N+1)); M4=sum(j**4 for j in range(1,N+1))
+        A=1/(2*N+1-2*F(M2*M2,M4))
+        p=[2*A*(1-F(j*j*M2,M4)) for j in range(1,N+1)]
+        check(A+sum(p)==1)
+        check(sum(j*j*p[j-1] for j in range(1,N+1))==0)
+        check(A*A+sum(c*c/2 for c in p)==A)
+    # JS009 validate the sliding spectral filter and two extra linear data.
+    f=2+s.cos(x)-2*s.sin(2*x)+s.cos(3*x)+s.cos(4*x)+s.sin(4*x)
+    eq(f.subs(x,0),5);eq(f.diff(x).subs(x,0),0)
+    for j,w in [(1,s.sqrt(2)),(2,1),(3,s.sqrt(2)/3),(4,0)]:
+        eq(s.integrate(s.cos(j*x),(x,-s.pi/4,s.pi/4)),w)
+    # JS010 inspect first mass plateaus and both weight moments.
+    G=x/(2*(1-x)**2)
+    eq(G.subs(x,Q(1,2)),1);eq((x*G.diff(x)).subs(x,Q(1,2)),3)
+    check(F(1,4)+F(2,8)==F(1,2))
+    # TK006 primitive derivatives on the appropriate real branch.
+    A=x*x+s.sqrt(2)*x+1; B=x*x-s.sqrt(2)*x+1
+    eq(A*B,1+x**4)
+    eq(A.diff(x)*B-A*B.diff(x),2*s.sqrt(2)*(1-x*x))
+    eq(s.diff(s.atan(s.sqrt(2)*x/(1-x*x)),x),s.sqrt(2)*(1+x*x)/(1+x**4))
+    # TK007 exact finite product discrepancy and ZM007 geometric counterexample.
+    for N in (1,2,3,5):
+        q=F(1,3)
+        check((1-q)*__import__('math').prod(1+q**(2**j) for j in range(N))==1-q**(2**N))
+        check(sum(F(2**j,3**(2**j)+1) for j in range(N))+F(2**N,3**(2**N)-1)==F(1,2))
+    for N in (3,4,7,8):
+        eq(sum((-x)**j for j in range(N+1)),(1-(-x)**(N+1))/(1+x))
+    reg={(row[0]+'-'+row[1]+'001' if len(row)==7 else row[0]):row[-2] for row in bank}
+    for ident,key in [('12-PD004','正确。'),('12-XZ005','C'),('12-XZ006','B'),('12-XZ008','B'),('12-XZ009','D'),('12-XZ007','A'),('12-PD012','错误。'),('12-PD013','正确。'),('12-PD014','错误。')]:
+        check(reg[ident]==key)
+check_r19_ch12()
+
+
+def verify_r19_root():
+    from math import log, pi
+    X,Y,Z,T,H,A,B,K=s.symbols('r19_x r19_y r19_z r19_t r19_h r19_a r19_b r19_k',real=True)
+    # Orthogonality implied by d²-r² equality, irrespective of k.
+    C=s.Matrix([1,K,2]); P=s.Matrix([1,0,1]); r2=(C-P).dot(C-P)
+    eq(r2,1+K*K)
+    for c,r in ((s.zeros(3,1),2),(s.Matrix([0,0,3]),1)):
+        eq((C-c).dot(C-c)-r2,r*r)
+    for q0 in (0,Q(1,2),4):
+        z0=(s.sympify(q0)+5)/10; z1=(s.sympify(q0)+5)/2
+        eq(q0+(z0-3)**2,(z0+2)**2);check(z0>0)
+        eq(q0+(z1-3)**2,(z1-2)**2);check(z1>2)
+    f=X*X+Y*Y
+    eq(f.diff(X).subs(X,0),0);eq(f.diff(X).subs(X,1),2)
+    eq(f.diff(Y).subs(Y,0),0);eq(f.diff(Y).subs(Y,1),2)
+    check(s.solve((f.diff(X),f.diff(Y)),(X,Y))=={X:0,Y:0})
+    f=X/Y
+    eq(f.subs(X,T*Y),T)
+    q=s.Matrix([A,B]); Hq=(q.T*s.hessian(f,(X,Y))*q)[0]
+    eq(Hq,-2*B*(A-X*B/Y)/Y**2)
+    for e in (-1,1):eq(Hq.subs({B:1,A:X/Y+e}),-2*e/Y**2)
+    a=s.symbols('hole_a_r19',positive=True)
+    eq(s.integrate(s.integrate(X,(X,-1,1)),(Y,-1,1)),0)
+    eq(s.integrate(s.integrate(Y,(X,-1,1)),(Y,-1,1)),0)
+    for i in (-1,1):
+        for j in (-1,1):
+            p=s.Matrix([i*(1-a),j*(1-a)])
+            cm=-s.pi*a*a*p/(4-s.pi*a*a)
+            eq(cm.dot(cm),2*(s.pi*a*a*(1-a)/(4-s.pi*a*a))**2)
+    R=s.symbols('sphere_R_r19',positive=True)
+    v=s.pi*s.integrate(R**2-Z**2,(Z,1,R))
+    eq(v,s.pi*(2*R**3/3-R**2+Q(1,3)))
+    eq(v.subs(R,1),0)
+    eq(4*s.pi*R**3/3-6*v,s.pi*(-8*R**3/3+6*R**2-2))
+    n=s.symbols('loops_r19',positive=True,integer=True)
+    r=s.Matrix([s.cos(n*n*T)/n,s.sin(n*n*T)/n])
+    eq(r.dot(r),n**-2);eq(s.Matrix([-r[1],r[0]]).dot(r.diff(T)),1)
+    eq(r.diff(T).dot(r.diff(T)),n*n)
+    r=s.Matrix([X*X,Y,X*X+Y]); w=r.diff(X).cross(r.diff(Y))
+    for v,u in zip(w,[-2*X,-2*X,2*X]):eq(v,u)
+    eq(s.integrate(w[2],(X,-1,1)),0);eq(s.integrate(2*s.sqrt(3)*X,(X,0,1)),s.sqrt(3))
+    q=s.symbols('series_x_r19',positive=True)
+    for p in (-3,-1,0,1,2):
+        eq(s.diff(q**p+s.log(q),q),(1+p*q**p)/q)
+        check(1+p*10.**p>0)
+    for nn in (2,3,10,1000):
+        check(1+log(nn)<=nn and 1/(1+log(nn))>=1/nn)
+    eq(s.diff(s.log(s.log(q)),q),1/(q*s.log(q)))
+    for j in (2,3,7,13):
+        eq(j*((-1)**j/(j*s.log(j))),(-1)**j/s.log(j))
+    for k,v in {"9-PD016":"错误。","10-XZ019":"B","11-PD007":"错误。","11-XZ011":"A","12-PD006":"错误。"}.items():
+        check(next(r[6] for r in bank if r[0]==k)==v)
+verify_r19_root()
+def verify_r19_trig_log():
+    import mpmath as mp
+    r,t=s.symbols('rho_r19 trig_r19',real=True)
+    D=1-2*r*s.cos(t)+r*r
+    eq(s.diff(-s.log(D)/2,r),(s.cos(t)-r)/D)
+    eq(D.subs(r,s.cos(t)),s.sin(t)**2)
+    eq(s.limit(-s.log(s.sin(t)/t)/t**2,t,0,dir='+'),Q(1,6))
+    for v in (.55,.83,1.15):
+        vv=mp.mpf(v)
+        direct=mp.fsum((mp.cos(vv)**j)*mp.cos(j*vv)/j for j in range(1,700))
+        check(abs(direct+mp.log(mp.sin(vv)))<1.e-12)
+verify_r19_trig_log()
+
+
+print(f'第十九批另通过 {checks-before_round19} 项；十九批累计 {checks} 项独立数学回归和客观题键检查。')
