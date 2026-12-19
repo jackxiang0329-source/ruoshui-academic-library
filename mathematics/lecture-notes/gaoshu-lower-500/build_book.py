@@ -183,6 +183,9 @@ def layout_text(text, solution=False):
     text=re.sub(r'(恰为|即为|等于|可写为|分别为|得到|可得|所以)\s+(\$(?:\\.|[^$]){1,45}\$)(?=[。；，！？])',r'\1~\2',text)
     # Keep a chained extremum value with its Chinese lead across a page boundary.
     text=re.sub(r'(最[大小]值为)\s+(\$[^$\n]{1,24}=[^$\n]{1,24}\$)(?=。)',r'\1~\2',text)
+    # Set a long scaled finite sum on its own line, without changing its factors.
+    text=text.replace(r'另一和为 $-\pi^{-1}N^{-1}\sum_{n=1}^N[\sin(u n/N)/(n/N)]$。',
+                      r'另一和为 \[-\pi^{-1}N^{-1}\sum_{n=1}^N[\sin(u n/N)/(n/N)]\text{。}\]')
     if not solution:
         return text
     # Only break between complete prose sentences. Math and brace groups are atomic.
