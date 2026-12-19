@@ -1,0 +1,22 @@
+# 巴黎高师数学讲义精编
+
+本项目为独立中文导读及获授权讲义译读系列，非 ENS 官方出版物。[ENS 课程讲义索引](https://www.math.ens.psl.eu/lenseignement/polycopies-de-cours/)用于定位来源，不作为授权证明；作者、具体版本及许可逐卷核实。
+
+## 逻辑卷 · 已实编的阶段稿
+
+- [中文审校 PDF](logic-translation.pdf) · [ElegantBook 源码](logic-translation.tex)
+- 原著：Silvain Rideau-Kikuchi, [*Logique*](https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf)，2024-12-11，55 页。本版覆盖原稿第 1–10 页的第 1.1、1.2、2.1 节，止于备注 2.7；不含第 2.2 节。
+- 原著首页明确标注 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。本中文译编同许可发布，保留署名、来源、版本及改动说明。译文与原创补证、习题、勘误分开标识；未经原作者审定。
+- 勘误或澄清：布尔子代数的补封闭，主滤子的非零条件，布尔环理想的吸收条件，命题真值函数的交并次序，紧致性论证中否定的前提范围，以及约束变量换名的无捕获条件。
+- 新增材料包括 Stone 对偶的逆像方向、自由布尔代数的有限极小项证明，以及六道原创习题和解析。后续从第 2.2 节超积继续。
+- 本文件是授权原稿的译编版发行说明。仓库原有的 `logic.tex` 是并行维护的原创导读，不由本次提交替换。
+- 原稿 SHA-256：`c2645f793f276acc9ccc8107995461e8feea7fdb24610b0b3ba1055c3c13a8b1`。
+
+## 抽象代数卷 · 原创导读
+
+[源码](main.tex)：现有 16 章，非 ENS 原稿翻译。Smith 标准形与有限生成模分解的存在性、Artin 固定域定理已补入。分解唯一性、完整伽罗瓦对应、代数几何及习题体系仍待完善。本批未改动代数卷，也未发布该卷 PDF。[代数课程页](https://www.math.ens.psl.eu/formations/algebre-1/)的可访问性不等于翻译再发布授权。
+
+## 编译
+
+从本目录用仓库共享 ElegantBook 4.7 运行 XeLaTeX 两遍。若本目录未放置类文件，可设置 `TEXINPUTS=../../../../vendor/elegantbook/4.7//:` 后编译 `logic-translation.tex`，第二遍生成目录和书签。
+

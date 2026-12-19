@@ -1,0 +1,237 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Stone}{\mathsf S}
+\newcommand{\Clop}{\mathsf B}
+\newcommand{\FM}{\mathsf F}
+\newcommand{\sem}[1]{[\![#1]\!]}
+\newcommand{\origin}[2]{\subsection*{原稿 #1：#2}}
+\title{数理逻辑}
+\subtitle{巴黎高师数学讲义精编 · 命题逻辑与一阶逻辑入门}
+\author{Silvain Rideau-Kikuchi 原著}
+\date{中文译编 · 2026 年 12 月}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\noindent{\large\color{structurecolor}巴黎高师数学讲义精编}\par
+\vspace{2mm}\noindent{\color{structurecolor}\rule{\textwidth}{1pt}}\par
+\vspace*{38mm}
+{\fontsize{38}{50}\selectfont\bfseries 数理逻辑\par}
+\vspace{8mm}
+{\Large 命题逻辑与一阶逻辑入门\par}
+\vspace{18mm}
+{\large Silvain Rideau-Kikuchi 原著\par}
+\vspace{3mm}
+{\large 中文译编 · 第 1.1、1.2 与 2.1 节\par}
+\vfill
+{\large$\displaystyle (a\land b)\lor(a\land\neg b)=a$\par}
+\vspace{14mm}
+{\small 原著日期：2024 年 12 月 11 日\par
+中文译编 · CC BY-SA 4.0\par}
+\end{titlepage}
+\chapter*{版本、署名与许可}
+\addcontentsline{toc}{chapter}{版本、署名与许可}
+原著：Silvain Rideau-Kikuchi，\emph{Logique}，2024 年 12 月 11 日，第 1 章及第 2.1 节。原始版本：\url{https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf}。
+
+授权：原著首页标注 \textit{Creative Commons Attribution-ShareAlike 4.0 International}，本中文译编同样采用该许可：\url{https://creativecommons.org/licenses/by-sa/4.0/}。译编改动包括中文翻译、符号规范、明确标注的勘误、补证与原创习题。原著作者不为这些改动作背书；本文也不是 ENS 官方出版物。
+
+本版覆盖原稿第 1--10 页中的第 1.1、1.2 和 2.1 节，止于备注 2.7；第 10 页末紧接的第 2.2 节未收入。以“原稿”标识对应条目，以“译编补注”“原创习题”区分新增材料。原稿参考文献中简写 HL19 的书目信息仍以原 PDF 为准。
+\tableofcontents
+
+\chapter{命题逻辑}
+\section{布尔代数与 Stone 对偶}
+
+\origin{1.1}{布尔代数}
+设 $(A,\le)$ 为偏序集。若符合以下三个条件，就称它为布尔代数：
+\begin{enumerate}
+\item 每个有限子集都有上确界与下确界。空集的上确界为最小元 $\bot$，下确界为最大元 $\top$；二元上确界、下确界分别记作 $a\lor b$ 和 $a\land b$。
+\item 每个 $a\in A$ 有补元 $\neg a$，满足 $a\lor\neg a=\top$、$a\land\neg a=\bot$。
+\item 交对并分配，并对交也分配。
+\end{enumerate}
+补元唯一：若 $b,b'$ 都是 $a$ 的补元，那么
+\[
+ b=b\land(a\lor b')=(b\land a)\lor(b\land b')=b\land b'.
+\]
+交换 $b,b'$ 可得 $b'=b\land b'$。
+
+\origin{1.2}{四种模型}
+两元素链 $\{\bot,\top\}$ 以及任意集合 $X$ 的幂集 $(\Pow(X),\subseteq)$，都是布尔代数。幂集中交、并和相对 $X$ 的补集就是三种运算。
+
+设交换含幺环 $R$ 的每个元素都满足 $x^2=x$。令 $a\le b$ 当且仅当 $ab=a$；这给出布尔代数，其运算为
+\[
+ \bot=0,\quad \top=1,\quad a\land b=ab,\quad
+ a\lor b=a+b+ab,\quad \neg a=1-a.
+\]
+这样的环称为布尔环。反过来，在布尔代数上取
+\[
+ a\mathbin{\triangle}b=(a\land\neg b)\lor(b\land\neg a)
+\]
+为环加法，取交为乘法，便得到交换含幺布尔环。先从环到代数再回来，或反向往返，都恢复原结构；相应范畴也等价。把布尔代数的偏序反转，同样得到布尔代数，称为对偶布尔代数。
+
+\paragraph{译编补证。}
+在 $x^2=x$ 中取 $x=1+1$，得 $2=0$。在环所定义的偏序中，自反、反对称、传递分别来自幂等、交换及结合律。验证并的最小性：若 $ac=a,bc=b$，则 $(a+b+ab)c=a+b+ab$；同时 $a,b$ 都小于等于 $a+b+ab$。验证交的最大性：若 $ca=c,cb=c$，则 $c(ab)=c$，且 $ab$ 本身为下界。反构造的结合律可按 $a,b,c$ 及其补的八个互斥交项展开；$(a\triangle b)\triangle c$ 与 $a\triangle(b\triangle c)$ 都是其中恰出现奇数个非补项的并。类似地，交对 $\triangle$ 分配可由二元互斥项展开直接验证。映射保交、并和两个常元即保补，因而保 $\triangle$；含幺环同态则保上述偏序和格运算。
+
+\origin{1.3--1.5}{态射、同构与补运算}
+布尔代数态射是保持一切有限下确界和上确界的映射。等价地，它保持 $\bot,\top$ 以及二元交和并。同构是双射态射，且其逆也是态射；也可刻画为保持并反映顺序的双射。补运算给出一个布尔代数与其对偶之间的同构。
+
+\origin{1.6--1.8}{子代数}
+子代数是用原有运算形成的布尔代数，因此必须包含 $\bot,\top$，并对有限交、有限并及补封闭。有限子集或余集有限的子集，合起来形成幂集代数的一个子代数。子代数的包含映射是态射。
+\paragraph{译编勘误。}
+原稿定义 1.6 和备注 1.8 漏写补封闭。反例为
+$\{\varnothing,\{1\},\{1,2\}\}\subseteq\Pow(\{1,2\})$：它包含上下端点且对交并封闭，却不包含 $\{1\}$ 的补。这里按修正后的条件译写。
+
+\origin{1.9--1.11}{滤子、原子及理想}
+真滤子 $F\subseteq A$ 包含 $\top$，不包含 $\bot$，向上封闭且对有限交封闭。按包含关系极大的真滤子称为超滤子。若 $\bot\ne\top$，则 $\{\top\}$ 为真滤子。主滤子 $\langle a\rangle=\{b:a\le b\}$ 在 $a\ne\bot$ 时是真滤子；它是超滤子恰当且仅当 $a$ 是原子，即 $a>\bot$ 且不存在 $b$ 满足 $\bot<b<a$。若存在这样的 $b$，$\langle b\rangle$ 将严格包含 $\langle a\rangle$；反过来，若 $a$ 是原子，任何加入的元素 $b\notin\langle a\rangle$ 都满足 $a\land b=\bot$，无法加入任何真扩张。无限集的余有限子集形成 Fréchet 滤子。
+
+对偶代数的真滤子，视为 $A$ 中的集合，正是包含 $\bot$、不含 $\top$、向下及对有限并封闭的真理想；在关联的布尔环中，它也是通常的真环理想。具体地，向下封闭保证乘以环中任意元素仍在理想内；加法（对称差）不超过并，故在并和向下封闭下仍在理想内。反过来，环理想由 $a\lor b=a+b+ab$ 对并封闭，由 $b\le a\Rightarrow b=ab$ 向下封闭。
+\paragraph{译编勘误。}
+原稿例 1.10 的主滤子断言须排除 $a=\bot$；备注 1.11 中若只假设对加法封闭，不能省略对乘法吸收或等价的向下封闭条件。上文已将这些前提写全。
+
+\origin{1.12--1.13}{滤子的扩张与生成}
+每个真滤子 $F$ 都包含在某个超滤子内。所有包含 $F$ 的真滤子按包含关系排序；任一非空链的并仍为真滤子，因为任意两个来自并集的元素必能在链的同一个成员中找到。空链也有上界 $F$。Zorn 引理给出极大真滤子。
+
+若 $Y\subseteq A$ 的每个有限子集之交均非 $\bot$，称 $Y$ 为滤子基（这里指有有限交性质的生成族）。它生成的最小真滤子为
+\[
+ \langle Y\rangle=\{b:\exists\,Y_0\subseteq Y\text{ 有限},\ \bigwedge Y_0\le b\}.
+\]
+空交为 $\top$，故 $\top\in\langle Y\rangle$；有限交性质排除 $\bot$。两个生成下界取交时，可以合并各自的有限标号族；向上封闭直接由定义得到。任何包含 $Y$ 的真滤子必须包含所有这些有限交及其上界，所以这确是最小者。
+
+\origin{1.14--1.15}{超滤子的三个等价刻画}
+以下条件对真滤子 $F$ 等价：
+\begin{enumerate}
+\item $F$ 极大。
+\item 若 $a\lor b\in F$，则 $a\in F$ 或 $b\in F$。
+\item 对每个 $a$，$a$ 和 $\neg a$ 中恰有一个属于 $F$。
+\end{enumerate}
+若 $F$ 极大且 $a\lor b\in F$，考察 $F\cup\{a\}$。若它有有限交性质，生成的真滤子必须等于 $F$，因此 $a\in F$；若没有，则某个 $c\in F$ 满足 $c\land a=\bot$，并有
+\[
+ (a\lor b)\land c=b\land c\in F.
+\]
+向上封闭给出 $b\in F$。第二条应用于 $a\lor\neg a=\top$，并利用滤子不能同含一对补元，得到第三条。若第三条成立，任一严格扩张都将同时含有某个元素和它的补元，故不能仍是真滤子。
+
+因此超滤子可视为对布尔命题作真假判定的一种模型，记 $F\models a$ 表示 $a\in F$。超滤子对应对偶代数的极大理想。也可从布尔环看第二条：布尔整环中 $x(x-1)=0$，故每个元素只能为 $0$ 或 $1$；于是布尔环的素理想商是两元素域，素理想均极大。
+
+\origin{1.16}{拓扑预备}
+拓扑是对任意并、有限交封闭的子集族，包含空集及全空间。其成员称开集，开集的补称闭集。由某族集合生成的拓扑是包含该族的最小拓扑；其中元素是生成集合有限交的任意并。映射连续指开集的原像仍开；同胚指双射且正反两方向均连续。紧致性的等价表述为：若一族闭集的每个有限子族交集非空，则全族交集非空；这由取补把陈述变成开覆盖的有限子覆盖性质。
+
+\origin{1.17--1.18}{超滤子空间及其基本开集}
+记 $\Stone(A)$ 为全体超滤子组成的集合，用 $[a]=\{F\in\Stone(A):a\in F\}$ 生成其拓扑。超滤子的补元判别与有限交条件给出
+\[
+ [\neg a]=\Stone(A)\setminus[a],\qquad
+ [a\land b]=[a]\cap[b],\qquad
+ [a\lor b]=[a]\cup[b].
+\]
+此外 $[\bot]=\varnothing$，$[\top]=\Stone(A)$。因此 $[a]$ 已组成开闭集基，而不只是一个子基。
+
+\origin{1.19--1.21}{紧致性、例子与开闭集代数}
+$\Stone(A)$ 是 Hausdorff 空间：两个不同超滤子 $F,G$ 由某个 $a\in F\setminus G$ 区分，$[a]$ 和 $[\neg a]$ 即为不交邻域。其拓扑由开闭集生成。为证紧致，取有有限交性质的闭集族。每个闭集都是形如 $[a]$ 的开闭集的交；把各闭集替成这些开闭条件的集合，仍保持有限交性质。于是相应的代数元素族的有限交都不为 $\bot$，可以生成真滤子并扩张到超滤子。这个超滤子落入全部原闭集。紧致 Hausdorff 且具有开闭基的空间称 Stone 空间。
+
+任意集合 $X$ 的 $\{0,1\}^X$，赋予由有限坐标条件生成的积拓扑，是 Stone 空间。Tychonoff 定理给出紧致性；以下对偶也给出这一结论的滤子证明。$X$ 可数无限时得到 Cantor 空间。对任一 Stone 空间 $X$，开闭集族 $\Clop(X)$ 在交、并、相对补下封闭，形成 $\Pow(X)$ 的布尔子代数。
+
+\origin{1.22}{Stone 对偶}
+映射
+\[
+ A\longrightarrow\Clop(\Stone(A)),\quad a\longmapsto[a]
+ \qquad\text{及}\qquad
+ X\longrightarrow\Stone(\Clop(X)),\quad x\longmapsto F_x=\{U:x\in U\}
+\]
+分别是布尔代数同构和拓扑同胚；这里 $F_x$ 只收录开闭集。
+
+第一映射保持交、并及补。若 $a\le b$，则 $[a]\subseteq[b]$；若 $a\not\le b$，则 $a\land\neg b\ne\bot$，包含它的超滤子属于 $[a]\setminus[b]$。因此该映射反映顺序，特别地是单射。任一开闭集 $U$ 都是基本开集的并；它作为紧空间的闭子集是紧的，故只需有限个基本开集，有限并等于 $[\bigvee_i a_i]$，于是得满射。
+
+$F_x$ 显然是真滤子，并能在任一开闭集与其补之间作出判定，因此是超滤子。不同点由开闭集分开，所以 $x\mapsto F_x$ 是单射。若 $F$ 是开闭集代数上的超滤子，因它有有限交性质且各成员闭，由紧致性可取 $x\in\bigcap_{U\in F}U$，从而 $F\subseteq F_x$，极大性给出相等。最后，基本开闭集 $[U]$ 的原像正是 $U$，用同一等式也可知映射把开闭基送到开闭基，故双向连续。
+
+\paragraph{译编补证：方向为何反转。}
+若 $f:A\to B$ 为布尔态射，$G$ 为 $B$ 的超滤子，则 $f^{-1}(G)$ 是 $A$ 的超滤子，且基本开集 $[a]$ 的原像是 $[f(a)]$。若 $g:X\to Y$ 连续，对开闭集取原像给出态射 $\Clop(Y)\to\Clop(X)$。两类原像都反转复合次序；上面两个同构与这些原像映射相容，因此分别得到布尔代数范畴与 Stone 空间反向范畴的等价。
+
+\subsection*{原创习题与解析}
+\textbf{题 1。} 四元素布尔代数有几个超滤子？写出每个基本开集。
+\emph{解。} 写作 $\Pow(\{1,2\})$。有限真滤子的全体成员之交非空且生成该滤子；若其生成集含两点，就可缩至一个单点以严格扩张。故有两个超滤子 $F_1,F_2$。对 $U\subseteq\{1,2\}$，$[U]=\{F_i:i\in U\}$，拓扑是离散拓扑。
+
+\textbf{题 2。} 在 $X$ 无限时，任何包含 Fréchet 滤子的超滤子都不含有限集。证明。
+\emph{解。} 若 $Y$ 有限，其补余有限，已属于 Fréchet 滤子。若再包含 $Y$，就会包含二者的空交，矛盾。特别地，这个超滤子不是由某个单点生成的。
+
+\section{命题公式、语义和紧致性}
+\origin{1.23--1.24}{公式和赋值}
+固定一个可数无限的变元集 $V$。公式由变元、常元 $\bot$ 和二元构造 $\varphi\to\psi$ 生成。用带标签的二叉树表示可避免括号歧义；每棵树的形式唯一决定递归步骤。给定赋值 $\alpha:V\to\{0,1\}$，递归定义
+\[
+ \sem X(\alpha)=\alpha(X),\qquad \sem\bot(\alpha)=0,\qquad
+ \sem{\varphi\to\psi}(\alpha)=\max\{1-\sem\varphi(\alpha),\sem\psi(\alpha)\}.
+\]
+因此蕴含式只有当前件真、后件假时取假。若 $\alpha$ 使 $\Psi$ 的每条公式为真，记 $\alpha\models\Psi$。若所有这类赋值都使 $\varphi$ 真，记 $\Psi\models\varphi$。空前提在一切赋值下成立。
+
+公式间的语义蕴涵是预序。商去相互蕴涵后得到一个偏序，公式的类即它的真值函数。全体赋值上的全部 $\{0,1\}$ 值函数，在逐点序下是幂集布尔代数（用函数的取真集合来识别）；公式真值函数构成其子代数。可以只用蕴含和假元定义
+\[
+ \neg\varphi=\varphi\to\bot,\quad \top=\bot\to\bot,\quad
+ \varphi\lor\psi=(\neg\varphi)\to\psi,\quad
+ \varphi\land\psi=\neg(\varphi\to\neg\psi).
+\]
+\paragraph{译编勘误。}
+原稿第 7 页在两条复合公式后互写了 $\inf$ 和 $\sup$。二元真值 $p,q$ 下，$(\neg p)\to q$ 仅在两者皆假时为假，故是并；$\neg(p\to\neg q)$ 仅在两者皆真时为真，故是交。
+
+\origin{1.25}{自由布尔代数及赋值空间}
+公式商 $\FM_{\models}(V)$ 是 $V$ 上的自由布尔代数：任意 $V\to A$ 的映射，对任意布尔代数 $A$，都唯一扩张为从公式商到 $A$ 的布尔态射。取 $A=\{0,1\}$，扩张即上述语义。超滤子空间同胚于 $2^V$：给定赋值，取所有在该赋值下为真的公式类；给定超滤子，则令变元 $X$ 为真当且仅当 $X$ 的公式类属于它。按公式归纳，这两个构造互逆。蕴含的归纳步来自 $\varphi\to\psi\equiv\neg\varphi\lor\psi$ 及超滤子的并判别性质。
+
+\paragraph{译编补证。}
+一条公式只依赖有限个变元。任取一个包含这些变元的有限集合，合取每种赋值对应的文字（变元或其否定）得到一个“极小项”；这些项两两相交为假，其并为真。由交并分配律，公式在任意布尔代数中的值就是使它为真的那些极小项的并。故真值函数相等的两式代入任意布尔代数都相等，扩张才确实在公式商上良定义。唯一性来自变元生成全代数。拓扑方面，含固定公式的超滤子对应满足该公式的赋值；它只检验有限坐标，是积拓扑中的开闭集。反向的坐标条件也由 $[X]$ 和 $[\neg X]$ 给出，故确为同胚。
+
+\origin{1.26--1.27}{可满足性与命题逻辑紧致性}
+称 $\Psi$ 相容（可满足），若有某个赋值使其中全部公式为真，即 $\Psi\not\models\bot$。有两条紧致性等价式：
+\begin{enumerate}
+ \item $\Psi$ 可满足，当且仅当它的每个有限子集可满足。
+ \item $\Psi\models\varphi$，当且仅当存在有限 $\Psi_0\subseteq\Psi$ 满足 $\Psi_0\models\varphi$。
+\end{enumerate}
+证明第一条的非平凡方向：由有限可满足性，每个有限子集的公式合取都不等价于假，故这些公式类具有有限交性质。把其生成的真滤子扩张成超滤子，并用 1.25 对应的赋值，便存在满足全部 $\Psi$ 的赋值。第二条使用等价关系
+\[
+ \Psi\models\varphi\quad\Longleftrightarrow\quad
+ \Psi\cup\{\neg\varphi\}\text{ 不可满足}.
+\]
+若右边成立，由第一条存在有限不可满足子集。将 $\neg\varphi$ 补入这个有限子集也仍不可满足，删去它后余下的有限前提便蕴涵 $\varphi$。反方向来自蕴涵对前提增加的单调性。
+\paragraph{译编勘误。}
+原稿第二条的末段若把结论解读成 $\neg\varphi$ 对所有赋值都假，便说得过强；限制只针对满足 $\Psi$ 的那些赋值。上面的不可满足性写法保留了这个范围。
+
+\subsection*{原创习题与解析}
+\textbf{题 3。} 给出只含 $\to,\bot$ 的异或公式，并验证真值。
+\emph{解。} 用已定义的联结词写作 $(p\lor q)\land\neg(p\land q)$，再将它们逐个展开成 $\to,\bot$ 即可。若两变元都为假，则第一因子假；若都为真，则第二因子假；恰一个为真时，两因子均真。
+
+\textbf{题 4。} 若 $p_1,\ldots,p_n$ 是两两不同变元，任意指定这 $n$ 个变元的一张真值表，是否总能由一条公式实现？
+\emph{解。} 对每条真值为 1 的赋值，写出其 $n$ 个文字的合取，再把这些合取全部取析取。一个赋值恰满足与它相应的极小项；若表中没有 1，则用 $\bot$。这样既给出表达式，也证明变量外的赋值不影响结果。
+
+\chapter{一阶逻辑}
+\section{语言、结构与公式}
+\origin{2.1--2.3}{语言、分类型语言与模型的底集}
+一阶语言 $L$ 为每个 $n\ge0$ 指定一族 $n$ 元函数符号与一族 $n$ 元关系符号。零元函数符号是常元符号；零元关系符号可理解为一个无需参数的真假断言。分类型语言还指定类型集合，并为每个输入类型列及输出类型指定相应的函数族，为每个输入类型列指定关系族。以下限单类型。
+
+$L$-结构 $\mathcal M$ 由非空底集 $A(\mathcal M)$ 及对语言符号的解释组成：$n$ 元函数符号 $F$ 解释为 $F^{\mathcal M}:A(\mathcal M)^n\to A(\mathcal M)$，$n$ 元关系符号 $R$ 解释为 $R^{\mathcal M}\subseteq A(\mathcal M)^n$。取 $n=0$ 时，零重笛卡尔积为单点，因此上述常元和真假解释仍适用。
+
+\origin{2.4--2.5}{项、原子公式与量词绑定}
+固定可数无限变元集 $V$。项由变元和对既有项施用函数符号递归生成。公式由等式 $t_1=t_2$、关系断言 $R(t_1,\dots,t_n)$、$\bot$、蕴含与全称量词递归生成。在原稿约定下，等式、关系断言及 $\bot$ 算作原子公式。
+
+同一个变元名字可在一个位置自由出现，在另一位置被外层量词绑定。可把具体公式表示为带指针的语法树：受束的变元出现指向绑定它的量词节点，因而束缚变元的名字不是额外的语义数据。用字母表示时，只能用不引起捕获的名字改写量词；例如在 $y$ 不出现于 $\varphi$ 时，$\forall x\,\varphi$ 可以安全改写成 $\forall y\,\varphi(y/x)$，其中替换的是在 $\varphi$ 内没有被更内层量词绑定的 $x$。
+
+\paragraph{译编补注。}
+“$y$ 不出现”是一个方便的充分条件，不把它解读成对任意写法均必要的条件。已经指明改名不会捕获自由出现，便可作相应的束缚变量改名。
+
+\origin{2.6}{结构中的递归语义}
+给定赋值 $\alpha:V\to A(\mathcal M)$，项 $x$ 的解释是 $\alpha(x)$，复合项的解释由相应的 $F^{\mathcal M}$ 作用于各子项的解释。等式为真恰当其两边解释相等，关系断言为真恰当解释所得元组在 $R^{\mathcal M}$ 中。假元和蕴含与命题语义相同。量化式的解释为
+\[
+ \sem{\forall x\,\varphi}^{\mathcal M}(\alpha)
+ =\inf_{a\in A(\mathcal M)}
+       \sem{\varphi}^{\mathcal M}(\alpha[x\mapsto a]).
+\]
+这里 $\alpha[x\mapsto a]$ 只改 $x$ 的值；取值为 $1$ 时写成 $\mathcal M\models\varphi[\alpha]$。
+
+\origin{2.7}{自由变元、闭句、理论和派生联结词}
+公式的值只依赖赋值在自由变元上的取值。归纳时，原子项由构造直接成立；蕴含取用两个子式；对于 $\forall x\,\varphi$，若两个赋值在其自由变元上一致，则对每个 $a$ 把两者的 $x$ 都改为 $a$ 后，它们在 $\varphi$ 全部自由变元上一致，故子式取值相同。
+
+$\varphi(x_1,\dots,x_n)$ 表明自由变元都在列出的互异变元中；据此可以用元组直接赋值。没有自由变元的公式称为闭句，其真值与赋值无关。一组闭句构成理论；结构满足其中每条闭句时，称为该理论的模型。按所有结构和赋值中的语义蕴涵取等价类，得到公式布尔代数，交并补与命题情形相同。定义 $\varphi\leftrightarrow\psi=(\varphi\to\psi)\land(\psi\to\varphi)$，及 $\exists x\,\varphi=\neg\forall x\,\neg\varphi$。前者恰在两式同真值时为真；后者的值是把 $x$ 依次赋为底集元素后所得诸真值的上确界。
+
+\subsection*{原创习题与解析}
+\textbf{题 5。} 在底集 $\{0,1\}$、关系 $R=\{(0,1),(1,0)\}$ 中，比较 $\forall x\,\exists y\,R(x,y)$ 与 $\exists y\,\forall x\,R(x,y)$。
+\emph{解。} 第一式为真：给定 $x$ 可以选择 $y=1-x$。第二式为假：任何固定的 $y$ 都须对 $x=y$ 成立，但 $(y,y)\notin R$。见证是否可以依赖先前量词，决定了两个句子的差别。
+
+\textbf{题 6。} 为什么不能把 $\forall y\,R(x,y)$ 中自由的 $x$ 直接替换为 $y$？
+\emph{解。} 直接写成 $\forall y\,R(y,y)$ 会把新出现的自由 $y$ 捕获。应先把束缚的 $y$ 改成一个新名字 $z$，再替换，得到 $\forall z\,R(y,z)$。在底集 $\{0,1\}$ 上令 $R(s,t)$ 表示 $s=0$。当赋予自由的 $y$ 值 $0$ 时，后一式为真，前一个错误所得闭句为假。
+
+\end{document}
+
