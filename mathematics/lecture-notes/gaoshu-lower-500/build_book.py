@@ -179,6 +179,12 @@ def layout_text(text, solution=False):
                 lambda m:m[1]+r'\['+m[2]+r'\text{，}\]',text)
     # Keep this short notation note together rather than opening a page on half a phrase.
     text=text.replace('记上划线为面积平均。',r'\mbox{记上划线为面积平均。}')
+    # Keep the cosine recurrence intact at the power-series page boundary.
+    text=text.replace(r"再用余弦递推式 $2\cos\theta\cos(n\theta)=\cos((n-1)\theta)+\cos((n+1)\theta)$ 合并同次幂。",
+                      r"再使用余弦递推式 \[2\cos\theta\cos(n\theta)=\cos((n-1)\theta)+\cos((n+1)\theta)\text{。}\] 合并同次幂。")
+    # Give the table of four inward boundary derivatives its own line.
+    text=text.replace(r"相应方向导数依次是 $f_x(0,y),-f_x(1,y),f_y(x,0),-f_y(x,1)$，按题设均严格为负。",
+                      r"相应方向导数依次为 \[f_x(0,y),-f_x(1,y),f_y(x,0),-f_y(x,1)\text{。}\] 按题设，它们均严格为负。")
     # Keep the complete short phrase with its inline second differential.
     text=re.sub(r'故二次微分为\s+(\$(?:\\.|[^$]){1,80}\$)(。)',
                 lambda m: r'\mbox{故二次微分为 '+m[1]+m[2]+'}',text)
@@ -222,7 +228,11 @@ def layout_text(text, solution=False):
         if cuts:
             bounds=[0]+cuts+[len(part)]
             parts[j]=r'\par '.join(part[l:r].strip() for l,r in zip(bounds,bounds[1:]))
-    return ''.join(parts)
+    # A step title is a paragraph label, not an extra level in the contents.
+    # Tint only existing labels; never turn a formula or arbitrary emphasis into a heading.
+    joined=''.join(parts)
+    return re.sub(r'(^|\\par(?![A-Za-z])\s*)(\\noindent(?![A-Za-z])\s*)?\\textbf\{([^\{\}\n$]{2,72})\}',
+                  lambda m:m[1]+(m[2] or '')+r'\SolutionStep{'+m[3]+'}',joined)
 
 def make(items, output, answers=False, pagebreaks=(), closing=()):
     # Guard the two punctuation regressions even for a partial proof.
@@ -334,7 +344,7 @@ def choose_answer_closings(doc):
         prev,last=doc[tail-1],doc[tail]
         h=prev.rect.height
         a,b=body_row_bottoms(prev),body_row_bottoms(last)
-        if not a or not b or b[-1]>h*.21:
+        if not a or not b or b[-1]>h*.23:
             continue
         chapter_hits=[(v['page'],h-v['to'][1],k[2:]) for k,v in names.items()
                       if k.startswith(f'a:{c}-') and 'to' in v]
