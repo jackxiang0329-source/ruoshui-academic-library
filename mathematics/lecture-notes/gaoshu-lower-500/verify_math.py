@@ -8065,9 +8065,10 @@ def ga100_ch10():
         row=rows[i]
         solution=row[7]
         paragraph_breaks=solution.count(r'\smallskip')+solution.count(r'\par ')
-        # This proof has one explicit transition and two self-contained displayed estimates.
-        structure_ok=(paragraph_breaks>=1 and solution.count(r'\[')>=2
-                      if i=='10-XZ016' else paragraph_breaks>=2)
+        # Accept two explicit breaks, or the prior one-break/two-display layout
+        # for XZ016. The revised proof has three prose blocks and one display.
+        structure_ok=paragraph_breaks>=2 or (i=='10-XZ016' and
+                     paragraph_breaks>=1 and solution.count(r'\[')>=2)
         check(len(row)==8 and structure_ok)
 
 ga100_ch10()
@@ -10481,3 +10482,521 @@ def check_r30_c12():
 check_r30_c12()
 
 print(f'第三十批另通过 {checks-before_round30} 项；三十批累计 {checks} 项数学回归和客观题键检查。')
+
+# 第三十一批：新增数学回归，包括阈值、等号、正负定向及边界。
+before_round31=checks
+
+# 第三十一批：复核两轴梯度构造中的自由数据及相容性。
+def qa105_axes():
+    x,y,t,m,A,D,K,U,V=s.symbols('ga105axes_x ga105axes_y ga105axes_t ga105axes_m ga105axes_A ga105axes_D ga105axes_K ga105axes_U ga105axes_V')
+    for i,j in ((2,2),(2,4),(7,3),(9,6),(5,11)):
+        a=lambda z:A+3*z+z**j
+        b=lambda z:D+m*z+U*z**i
+        c=lambda z:A+m*z+V*z**j
+        d=lambda z:D-4*z+z**i
+        f=K+s.integrate(a(t),(t,0,x))+s.integrate(d(t),(t,0,y))+y*(b(x)-D)+x*(c(y)-A)-m*x*y
+        eq(f.subs({x:0,y:0}),K)
+        eq(s.diff(f,x).subs(y,0),a(x))
+        eq(s.diff(f,y).subs(y,0),b(x))
+        eq(s.diff(f,x).subs(x,0),c(y))
+        eq(s.diff(f,y).subs(x,0),d(y))
+        eq(s.diff(f,x,y).subs({x:0,y:0}),m)
+qa105_axes()
+
+def qa105_cutoff():
+    import mpmath as mp
+    x,b=s.symbols('ga105rx ga105rb',positive=True)
+    eq(s.diff(s.atan(x)-s.atan(x/b),x),1/(1+x*x)-b/(x*x+b*b))
+    with mp.workdps(30):
+        eps=mp.mpf('1e-9')
+        for rho in (mp.mpf('0.2'),mp.mpf('0.5'),1,2,7):
+            a=rho*eps
+            val=mp.quad(lambda t: 1/(1+t*t)-eps/(t*t+eps*eps),[a,eps*3,eps*10,eps*1000,mp.sqrt(eps),1] if rho<3 else [a,eps*30,mp.sqrt(eps),1])
+            ref=mp.atan(rho)-mp.pi/4+mp.atan(eps)-mp.atan(a)
+            check(abs(val-ref)<mp.mpf('1e-27'))
+        for a,b in ((eps**2,eps),(eps,eps**2)):
+            val=mp.atan(a/b)-mp.pi/4+mp.atan(b)-mp.atan(a)
+            check(abs(val-(mp.pi/4 if a>b else -mp.pi/4))<3*eps)
+qa105_cutoff()
+
+# Round 31 chapter 8: exact independent geometry checks.
+def qa105_ch8():
+    from itertools import product, combinations
+    V=s.Matrix
+    R=s.Rational
+    # 8-TK013: maximize a face-height product and verify all six edges at the extremizer.
+    u=s.symbols('qa105_volume_t',real=True)
+    eq(s.diff((1-u)*(1+u)**3,u),2*(1+u)**2*(1-2*u))
+    eq(s.diff((1-u)*(1+u)**2,u),(1+u)*(1-3*u))
+    inc=2*s.sqrt(2)/3
+    pts=[V([inc,0,R(1,3)]),V([-inc/2,inc*s.sqrt(3)/2,R(1,3)]),
+         V([-inc/2,-inc*s.sqrt(3)/2,R(1,3)]),V([0,0,-1])]
+    for P in pts:
+        eq(P.dot(P),1)
+    for P,Q0 in combinations(pts,2):
+        eq((P-Q0).dot(P-Q0),R(8,3))
+    eq(abs(V.hstack(*(P-pts[0] for P in pts[1:])).det())/6,8*s.sqrt(3)/27)
+    # 8-XZ003: independent perspective mapping, the same two removed points, and distinct circles.
+    p,q,h,g,l=s.symbols('qa105_screen_p qa105_screen_q qa105_screen_h qa105_screen_g qa105_l',real=True)
+    O=V([p,q,h])
+    W1,W2=V([1,0,1]),V([0,1,1])
+    U1,U2=V([0,0,0]),V([0,-1,0])
+    def shadow(T): return O+(-h/(T[2]-h))*(T-O)
+    E1=V([p-h,q]); E2=V([p,q+1-h])
+    for U,W,E in [(U1,W1,E1),(U2,W2,E2)]:
+        Q0=shadow(U+l*W)
+        eq(Q0[2],0)
+        eq(V.hstack((Q0-U)[:2,0],E).det(),0)
+    A=E1.dot(E2); B=V.hstack(E1,E2).det()
+    for hh in [-2,R(1,2),1,2]:
+        for ee in [(hh,0),(0,hh-1)]:
+            for z in [A,B]:
+                eq(z.subs({p:ee[0],q:ee[1],h:hh}),0)
+        check(V([hh,0])!=V([0,hh-1]))
+        for g0 in [R(1,2),R(1),R(2)]:
+            F=(A+g0*B).subs(h,hh)
+            G=(A-g0*B).subs(h,hh)
+            check(F!=G)
+            for z in [F,G]:
+                eq(s.diff(z,p,2),2); eq(s.diff(z,q,2),2); eq(s.diff(z,p,q),0)
+    # 8-PD015: distance identity and exclusion of translations parallel to any direction.
+    x,y,z,c=s.symbols('qa105_dis_x qa105_dis_y qa105_dis_z qa105_dis_c',real=True)
+    C,S=R(4,5),R(3,5)
+    P=V([x,y,z]); C1,C2=V([0,0,c]),V([0,0,-c])
+    D1,D2=V([C,S,0]),V([C,-S,0])
+    f=lambda X,n:X.dot(X)-(X.dot(n))**2
+    diff=f(P-C1,D1)-f(P-C2,D2)
+    eq(diff,-4*C*S*x*y-4*c*z)
+    eq(diff.subs(z,-C*S*x*y/c),0)
+    eq(diff.subs({x:0,y:0}),-4*c*z)
+    a,b,d=s.symbols('qa105_dx qa105_dy qa105_dz')
+    st=s.Poly((x+a)*(y+b)-x*y-d,x,y)
+    eq(st.coeff_monomial(x),b)
+    eq(st.coeff_monomial(y),a)
+    # 8-JS004: all nine possible cardinalities and both restored tangent point conditions.
+    for dd,want in [(R(2),0),(s.sqrt(5),1),(R(3),2),(s.sqrt(13),3),
+                    (R(4),4),(s.sqrt(17),5),(R(9,2),6),(R(5),7),(R(6),8)]:
+        found=set()
+        for e2,e3 in product([-1,1],repeat=2):
+            p0=V([(1-2*e2)/dd,(1-3*e3)/dd,0])
+            delta=s.simplify(1-p0.dot(p0))
+            if delta<0:
+                continue
+            for z0 in set([s.sqrt(delta),-s.sqrt(delta)]):
+                N=p0+V([0,0,z0])
+                eq(N.dot(N),1)
+                for ci,r,eps in [(V([0,0,0]),1,1),(V([dd,0,0]),2,e2),(V([0,dd,0]),3,e3)]:
+                    T=ci+eps*r*N
+                    eq(T.dot(N),1)
+                    eq((T-ci).dot(T-ci),r*r)
+                found.add(tuple(s.simplify(t) for t in N))
+        eq(len(found),want)
+    # 8-ZM008: actual projected coordinates, both isometries and degenerate permitted images.
+    ex,ey=V([1,0,0]),V([0,1,0])
+    k=R(3,4); N=V([-k,0,1])
+    for sign in [-1,1]:
+        w=sign*V([1,0,k])/s.sqrt(1+k*k)
+        dr=w-ex
+        eq(N.dot(dr),k)
+        eq(w.dot(w),1); eq(w.dot(ey),0)
+        for X in [V([1,2,0]),V([-2,3,0]),ey]:
+            Y=X-N.dot(X)/N.dot(dr)*dr
+            eq(N.dot(Y),0)
+            eq(Y.dot(Y),X.dot(X))
+    V0=V([3,4,0])
+    for tangent in [5*ey,-5*ey,V([4,0,3])]:
+        w=(tangent-4*ey)/3
+        eq(N.dot(w),0)
+        check(w-ex!=V([0,0,0]))
+        Y=V0-N.dot(V0)/N.dot(w-ex)*(w-ex)
+        check(Y==tangent)
+        eq(Y.dot(Y),25)
+    # 8-PD008: equally high, opposite latitudes, with exact unsquared distance sums.
+    for x0 in [0,R(3,5),-R(3,5),1,-1]:
+        PA,PB=s.sqrt(2+2*x0),s.sqrt(2-2*x0)
+        eq((PA+PB)**2,4+4*s.sqrt(1-x0*x0))
+        if x0 in [-1,1]: eq(PA+PB,2)
+        if x0==0: eq(PA+PB,2*s.sqrt(2))
+    # 8-XZ002: independently triangulate the solid section and check the interior maximum.
+    AA,BB,CC,DD=[V(v) for v in [(1,0,0),(-1,0,0),(0,1,1),(0,-1,1)]]
+    for m in [R(-3,8),R(-1,4),R(0),R(1,5),R(2,5)]:
+        def lerp(U,W):
+            g=lambda P:P[2]-m*P[1]-R(1,2)
+            p0=U+(W-U)*(-g(U))/(g(W)-g(U))
+            eq(g(p0),0)
+            return p0
+        K,L,M,N=[lerp(U,W) for U,W in [(AA,CC),(BB,CC),(BB,DD),(AA,DD)]]
+        triangles=(L-K).cross(M-K)+(M-K).cross(N-K)
+        eq(s.sqrt(triangles.dot(triangles))/2,(1-2*m*m)*s.sqrt(1+m*m)/(1-m*m)**2)
+    F=(1-2*u)*s.sqrt(1+u)/(1-u)**2
+    eq(s.diff(F,u)/F,(1-7*u-2*u*u)/(2*(1+u)*(1-2*u)*(1-u)))
+    u0=(s.sqrt(57)-7)/4
+    eq(1-7*u0-2*u0*u0,0)
+    check(0<u0<R(1,4))
+    # Additional checks of solution-only revisions.
+    eq(V([1,2,-1]).dot(V([1,2,-1])),6)
+    kk=s.symbols('qa105_k',real=True)
+    a0=V([2,2*kk,2*kk])/(2-kk); b0=V([0,R(1,2),0])
+    eq(a0.cross(b0).dot(V([1,2,2])),1)
+    eq(R(1,2)*(1+R(1,3))-R(1,2),R(1,6))
+    for r0,D0,rad in [(2,s.sqrt(5),2/s.sqrt(5)),(1,s.sqrt(2),1/s.sqrt(2))]:
+        eq(r0*r0-(r0*r0/D0)**2,rad*rad)
+    for v0,w0 in [(R(2),R(2)),(R(3),R(3,2)),(R(0),R(0))]:
+        v1=V([1,0,0]); v2=V([0,1,0]); v3=V([v0,w0,1])
+        a1,b1,c1=v1.cross(v2),v2.cross(v3),v3.cross(v1)
+        eq(a1.dot(b1)+b1.dot(c1)+c1.dot(a1),0)
+    byid={row[0]:row for row in bank if len(row)==8}
+    for i,key in [('8-XZ002','A'),('8-XZ003','C'),('8-PD008','错误。'),('8-PD015','错误。')]:
+        check(byid[i][6]==key)
+qa105_ch8()
+
+def check_r31_c9():
+    x,y,z,u,v,w,h,k,t,a,b,c,d,r,s0,l,eps=s.symbols('x y z u v w h k t a b c d r s0 l eps',real=True)
+    Q=s.Rational
+    # TK005: check the endpoint Jacobian and its exact small parameter scale.
+    X=s.exp(v)-s.exp(u)
+    Y=(v-1)*s.exp(v)-(u-1)*s.exp(u)
+    jac=s.Matrix((X,Y)).jacobian((u,v))
+    eq(jac.det(),-(v-u)*s.exp(u+v))
+    S=s.symbols('S',positive=True)
+    W=s.symbols('W',positive=True)
+    V1=(S+W)*s.log(S+W)-S*s.log(S)-W
+    eq(V1,s.integrate(s.log(t),(t,S,S+W)))
+    eq(s.diff(V1,S),s.log(S+W)-s.log(S))
+    for xx in (Q(1,2),1,2):
+        eq(s.limit(V1.subs(W,xx),S,0,dir='+'),xx*(s.log(xx)-1))
+        dd=V1.subs(W,xx)-xx*(s.log(xx)-1)
+        j0=-1/(S*(S+xx)*s.log((S+xx)/S))
+        eq(s.limit(dd*j0,S,0,dir='+'),-1/xx)
+    # JS005: exact restricted minimizer and smooth fit at the weighted target.
+    R=s.symbols('R',positive=True)
+    L=s.symbols('L',positive=True)
+    pos=L/s.sqrt(4-L*L)
+    G=2*s.sqrt(1+y*y)+L*(R-y)
+    gl=2*s.sqrt(1+R*R)
+    beta=2*R/s.sqrt(1+R*R)
+    for Vw in (Q(1,2),1,Q(3,2)):
+        eq(s.diff(G,y).subs(y,pos).subs(L,Vw),0)
+        eq(G.subs(y,pos).subs(L,Vw),L.subs(L,Vw)*R+s.sqrt(4-Vw*Vw))
+    M=L*R+s.sqrt(4-L*L)
+    eq(M.subs(L,beta),gl)
+    eq(s.diff(M,L).subs(L,beta),0)
+    eq(s.diff(M,L,2),-4/(4-L*L)**Q(3,2))
+    # ZM008: area-preserving shears and their independent quadratic effects.
+    ZZ=s.Matrix((x,y))
+    CC=[]
+    for n,tv in ((s.Matrix((0,1)),s.Matrix((1,0))),
+                 (s.Matrix((1,1))/s.sqrt(2),s.Matrix((1,-1))/s.sqrt(2)),
+                 (s.Matrix((1,-1))/s.sqrt(2),s.Matrix((1,1))/s.sqrt(2))):
+        S1=ZZ+k*n.dot(ZZ)**2*tv/2
+        eq(S1.jacobian((x,y)).det(),1)
+        check(S1.jacobian((x,y)).subs({x:0,y:0})==s.eye(2))
+        check(all(s.simplify(z1)==0 for z1 in S1-k*n.dot(S1)**2*tv/2-ZZ))
+        CC.append(s.Poly(n.dot(ZZ)**2,x,y))
+    mat=s.Matrix([[P.coeff_monomial(T) for T in (x*x,x*y,y*y)] for P in CC])
+    check(mat.det()!=0)
+    # PD014: direct exact test of tilts at positive determinant and both saddle/flat cases.
+    for cof in (1,-1):
+        J=cof*(x*x+y*y)+a*x+b*y
+        eq(s.hessian(J,(x,y)).det(),4)
+        eq(J-a*x-b*y,cof*(x*x+y*y))
+        eq((J-a*x-b*y).subs({x:r*s.cos(t),y:r*s.sin(t)}),cof*r*r)
+    JS=x*x-y*y+a*x+b*y
+    eq(s.hessian(JS,(x,y)).det(),-4)
+    eq(s.hessian(x*x,(x,y)).det(),0)
+    eq(s.hessian(JS+eps*(x*x+y*y),(x,y)).det(),4*(eps*eps-1))
+    # ZM021: Schur-free explicit sharp eigenvector and the critical examples.
+    H=s.Matrix((s.sqrt(2),-1,-1))
+    F=(x*x+y*y+z*z)/2+a*(x*y+x*z)
+    H0=s.hessian(F,(x,y,z))
+    check(all(s.simplify(z1)==0 for z1 in H0*H-(1-s.sqrt(2)*a)*H))
+    eq(H.dot(H0*H),(1-s.sqrt(2)*a)*H.dot(H))
+    FT=F.subs(a,1/s.sqrt(2))
+    eq(FT.subs({x:s.sqrt(2)*r,y:-r,z:-r}),0)
+    eq((FT+x).subs({x:s.sqrt(2)*r,y:-r,z:-r}),s.sqrt(2)*r)
+    eq(FT,((x+(y+z)/s.sqrt(2))**2+(y-z)**2/2)/2)
+    # XZ008: sharp products, boundary threshold and admissible branches.
+    for sign in (-1,1):
+        T=(1+sign*t)/3
+        Z=(1-2*sign*t)/3
+        eq(2*T+Z,1);eq(2*T*T+Z*Z,(1+2*t*t)/3)
+        eq(T*T*Z,(1-3*t*t-sign*2*t**3)/27)
+    eq((1+2*t*t).subs(t,Q(1,2))/3,Q(1,2))
+    eq((x*x+(1-x)**2).subs(x,Q(1,2)),Q(1,2))
+    eq(s.diff(x*x+(1-x)**2,x).subs(x,Q(1,2)),0)
+    # Existing eight solutions: independent calculations and exact option preservation.
+    eq(((a*u+b*v)**2-a*a*u*u-b*b*v*v)/(2*u*v),a*b)
+    eq((a+b)**2-a*a-b*b,2*a*b)
+    G=x*s.exp(y)+y*z+z*z-3
+    eq(G,(z+y/2)**2-(3-x*s.exp(y)+y*y/4))
+    eq(G.subs({x:3-eps**2,y:0,z:eps}),0)
+    eq(G.subs({x:3-eps**2,y:0,z:-eps}),0)
+    eq(s.diff(G,x).subs({x:3,y:0,z:0}),1)
+    eq(s.diff((y-x**3).subs({x:a*t,y:b*t}),t).subs(t,0),b)
+    eq((y-x**3).subs(y,x**3),0)
+    base={x:1,y:0,z:0}
+    vec=lambda g:s.Matrix([s.diff(g,w0).subs(base) for w0 in (x,y,z)])
+    check(vec(x*x+y*y-1)==s.Matrix((2,0,0)))
+    check(vec(x-1)==s.Matrix((1,0,0)))
+    check(vec(y+z*z)==s.Matrix((0,1,0)))
+    Z=x+y-2*x*x-3*x*y-y*y
+    q0=s.Poly(s.expand(Z+x*Z+Z*Z-x-y),x,y)
+    check(all(i+j>=3 for (i,j),cof in q0.terms() if cof!=0))
+    eq(s.sqrt(5)*((1-2*s.E)/(s.sqrt(5)*(1+s.E))),(1-2*s.E)/(1+s.E))
+    F=s.exp(x*z)+y*z-s.E-1
+    bd={x:1,y:1,z:1}
+    eq(-(2*s.diff(F,x)-s.diff(F,y)).subs(bd)/s.diff(F,z).subs(bd),(1-2*s.E)/(1+s.E))
+    x0=2/(a*a+2);y0=a/(a*a+2)
+    eq(x0+a*y0,1)
+    eq(x0*x0+2*y0*y0,2/(a*a+2))
+    eq(s.diff(x0*x0+2*y0*y0,a).subs(a,1)/y0.subs(a,1),-Q(4,3))
+    X1=x+x**3-x*y*y
+    check(s.hessian(X1,(x,y)).subs({x:0,y:0})==s.zeros(2))
+    eq(s.diff(X1,x).subs(y,0),1+3*x*x)
+    eq(s.diff(X1,x).subs(x,0),1-y*y)
+    objective={(l[0]+'-'+l[1]+'001' if len(l)==7 else l[0]):l[-2] for l in bank}
+    for id,key in (('9-PD014','正确。'),('9-XZ008','B'),('9-PD002','正确。'),('9-XZ003','A'),
+                  ('9-PD005','错误。'),('9-PD006','错误。'),('9-PD010','正确。')):
+        check(objective[id]==key)
+check_r31_c9()
+
+def ga105_ch10():
+    from collections import defaultdict
+    x,y,z,r,t,u,v,h,a,b,c=s.symbols('x y z r t u v h a b c',real=True)
+    R,eps=s.symbols('R eps',positive=True)
+    k=s.symbols('k',nonnegative=True)
+
+    # TK010: square completion, volume, vertical moment.
+    eq(1-k+k*x-x*x-y*y,(1-k/2)**2-(x-k/2)**2-y*y)
+    eq(2*s.pi*s.integrate(r*(R*R-r*r),(r,0,R)),s.pi*R**4/2)
+    eq(s.integrate(r**3*(R*R-r*r),(r,0,R))/s.integrate(r*(R*R-r*r),(r,0,R)),R**2/3)
+    x0=k/2+u
+    eq(((x0*x0+v*v)+(1-k+k*x0))/2,(1-k+3*k*k/4)/2+k*u+(u*u+v*v)/2)
+    eq(((1-k+3*k*k/4)/2 + (1-k/2)**2/6).subs(k,0),Q(2,3))
+
+    # PD013: explicit hemisphere of disk, first moments survive only parallel to normal.
+    eq(2*s.integrate(s.sqrt(1-x*x),(x,0,1)),s.pi/2)
+    eq(2*s.integrate(x*s.sqrt(1-x*x),(x,0,1)),Q(2,3))
+    eq(s.integrate(s.integrate(y,(y,-s.sqrt(1-x*x),s.sqrt(1-x*x))),(x,0,1)),0)
+    eq(s.integrate(s.integrate(1+x/2,(y,-s.sqrt(1-x*x),s.sqrt(1-x*x))),(x,0,1)),s.pi/2+Q(1,3))
+
+    # TK017: total reference mass, scale and nonzero coefficient, both signs.
+    eq(s.pi*s.integrate(r*eps**2/(eps**2+r*r)**2,(r,0,1)),s.pi/(2*(1+eps*eps)))
+    eq(s.limit((s.pi/2-s.pi/(2*(1+eps*eps)))/eps,eps,0,dir='+'),0)
+    eq(s.integrate(u*u/(1+u*u)**2,(u,-s.oo,s.oo)),s.pi/2)
+    eq(s.limit(s.integrate(1/u**2,(u,R,s.oo)),R,s.oo),0)
+    eq(s.det(s.diag(eps,eps))*((eps**2/(eps**2+x*x+y*y)**2).subs({x:eps*u,y:eps*v})),1/(1+u*u+v*v)**2)
+
+    # ZM019: moments of standard simplex, volume factor and sharp cases.
+    eq(s.integrate(s.integrate(s.integrate(1,(z,0,1-x-y)),(y,0,1-x)),(x,0,1)),Q(1,6))
+    eq(6*s.integrate(s.integrate(s.integrate(x,(z,0,1-x-y)),(y,0,1-x)),(x,0,1)),Q(1,4))
+    eq(s.expand((1+u)*(1+v)*(1+z)).subs(z,1-u-v),s.expand(2+u*v+v*z+z*u+u*v*z).subs(z,1-u-v))
+    eq(((1+u)*(1+v)*(1+z)).subs({u:Q(1,3),v:Q(1,3),z:Q(1,3)}),Q(64,27))
+    eq(((1+u)*(1+v)*(1+z)).subs({u:1,v:0,z:0}),2)
+
+    # XZ003: derivatives from a spherical-coordinate characterization.
+    q=s.symbols('q',positive=True)
+    F=s.sqrt(q/(1+q))
+    eq(s.diff(F,q).subs(q,1),1/(4*s.sqrt(2)))
+    eq(s.diff(F,q,2).subs(q,1),-5/(16*s.sqrt(2)))
+    eq(-s.diff(F,q).subs(q,1)*s.integrate(s.sin(t)**2,(t,0,2*s.pi))/3,-s.pi/(12*s.sqrt(2)))
+    eq(-s.diff(F,q,2).subs(q,1)*s.integrate(s.sin(t)**4,(t,0,2*s.pi))/3,5*s.pi/(64*s.sqrt(2)))
+    eq(2*s.pi*(1-F.subs(q,1))/3,2*s.pi*(1-1/s.sqrt(2))/3)
+
+    # JS004: independently integrate radii for two models with identical exterior mass.
+    aa=s.symbols('aa',positive=True)
+    g1=s.Integer(1)
+    g2=Q(1,2)+r*r
+    eq(s.integrate(r*g1,(r,0,1)),s.integrate(r*g2,(r,0,1)))
+    for g in (g1,g2,1-r*r):
+        M=2*s.pi*s.integrate(r*g,(r,0,1))
+        U=2*s.pi*(s.log(aa)*s.integrate(r*g,(r,0,aa))+s.integrate(r*g*s.log(r),(r,aa,1)))
+        eq(s.diff(aa*s.diff(U,aa),aa)/(2*s.pi*aa),g.subs(r,aa))
+        eq(s.diff(U,aa).subs(aa,1),M)
+        eq(s.diff(U,aa,2).subs(aa,1)+M,2*s.pi*g.subs(r,1))
+    eq(s.integrate(2/(Q(1,4)+Q(9,4)*v*v),(v,-s.oo,s.oo)),8*s.pi/3)
+
+    # Eight detailed derivations, alternate routes and data.
+    eq(6*s.pi*s.integrate(1-z*z,(z,-1,1)),8*s.pi)
+    eq(s.integrate(1+x,(x,0,1)),s.integrate(2-x,(x,0,1)))
+    eq(s.integrate(x*(1+x),(x,0,1))-s.integrate(x*(2-x),(x,0,1)),Q(1,6))
+    eq(s.integrate((1-x)*s.integrate(y,(y,x*x,x*x+x)),(x,0,1)),Q(11,120))
+    eq(6*s.integrate(b*b*(1-b)**2/4,(b,0,1)),Q(1,20))
+    for m in (1,2,4,9):
+        local=[i+j+Q(1,2) for i in range(m) for j in range(m)]
+        mean=sum(local)/m**2
+        eq(mean,(2*m-1)*Q(1,2))
+        eq(sum((v0-mean)**2 for v0 in local)/m**2+Q(1,4),Q(2*m*m+1,12))
+    eq(2*s.pi*s.integrate(s.cos(t)**2*s.sin(t),(t,0,s.pi/2)),2*s.pi/3)
+    eq(s.integrate(x**-3,(x,1,s.oo))*s.integrate(s.exp(-t),(t,0,1)),(1-1/s.E)/2)
+    eq(s.integrate(x**-4,(x,1,s.oo))*s.integrate(t*s.exp(-t),(t,0,1)),(1-2/s.E)/3)
+    eq(s.integrate(x*(1-x),(x,-1,0))+s.integrate(x*(1+4*x*x/3),(x,0,1)),0)
+    eq(s.integrate(1-x,(x,-1,0))+s.integrate(1+4*x*x/3,(x,0,1)),Q(53,18))
+
+    ids={'10-TK010','10-PD013','10-TK017','10-ZM019','10-XZ003','10-JS004',
+         '10-TK003','10-PD003','10-TK007','10-TK009','10-XZ016','10-JS016','10-JS017','10-JS020'}
+    want={'10-PD013':'正确。','10-XZ003':'B','10-PD003':'错误。','10-XZ016':'B'}
+    rows={}
+    cnt=defaultdict(int)
+    for raw in bank:
+        row=list(raw)
+        if len(row)==7:
+            c0,k0=row[:2]
+            cnt[c0,k0]+=1
+            row=[f'{c0}-{k0}{cnt[c0,k0]:03d}',*row]
+        if len(row)==8:
+            rows[row[0]]=row
+    check(ids<=rows.keys())
+    for i in ids:
+        check(rows[i][7].count(r'\par')>=2)
+    for i,key in want.items():
+        check(rows[i][6]==key)
+
+ga105_ch10()
+
+# Round 31 chapter 11: independent exact local identities, limits, signs, and raw-bank keys.
+def ga105_verify_11(s,Q,eq,check,bank):
+    x,y,z,t,u,v,a,b,w=s.symbols('x y z t u v a b w',real=True)
+    r,h,k=s.symbols('r h k',positive=True); pi=s.pi
+    fields={j[0]:j for j in bank if len(j)==8}
+    qq=s.Matrix([x,y,z])
+    # PD011: exact nonzero odd divergence independent of the small-cap recovery.
+    F=(1+Q(3,4)*x**3)*qq
+    DD=sum(s.diff(c,i) for c,i in zip(F,(x,y,z)))
+    eq(DD,3+Q(9,2)*x**3)
+    eq((DD+DD.subs(x,-x))/2,3)
+    check(DD.subs(x,-Q(9,10))<0)
+    check((1+Q(3,4)*x**3).subs(x,-1)>0)
+    eq(s.diff(s.integrate(r*r*(3+a*r*r),(r,0,t*b)),t),t*t*b**3*(3+a*t*t*b*b))
+    # ZM012: compare all components with the proposed radial correction.
+    G=s.Matrix([x*x+y*z+y,y*y+x*z+1,x*y+z*z+x*x])
+    Gt=G.subs({x:t*x,y:t*y,z:t*z},simultaneous=True)
+    A=t*Gt.cross(qq)
+    curl=lambda U:s.Matrix([s.diff(U[2],y)-s.diff(U[1],z),s.diff(U[0],z)-s.diff(U[2],x),s.diff(U[1],x)-s.diff(U[0],y)])
+    div=sum(s.diff(c,i) for c,i in zip(G,(x,y,z)))
+    dvt=div.subs({x:t*x,y:t*y,z:t*z},simultaneous=True)
+    for i in range(3):
+        eq(curl(A)[i],s.diff(t*t*Gt[i],t)-t*t*qq[i]*dvt)
+    AA=A.applyfunc(lambda u:s.integrate(u,(t,0,1)))
+    eq(AA.dot(qq),0)
+    for i in range(3):
+        eq(curl(AA)[i],G[i]-qq[i]*s.integrate(t*t*dvt,(t,0,1)))
+    # XZ002: field on all three orientations plus Stokes on the wedge.
+    F=s.Matrix([-y,x,a*z*x*x])
+    equ=s.Matrix([s.cos(t),s.sin(t),0])
+    eq(F.subs(dict(zip((x,y,z),equ)),simultaneous=True).dot(equ.diff(t)),1)
+    m=s.Matrix([s.sin(t)*s.cos(b),s.sin(t)*s.sin(b),s.cos(t)])
+    eq(F.subs(dict(zip((x,y,z),m)),simultaneous=True).dot(m.diff(t)),-a*s.cos(t)*s.sin(t)**3*s.cos(b)**2)
+    eq(s.integrate(-a*s.cos(t)*s.sin(t)**3*s.cos(b)**2,(t,0,pi/2)),-a*s.cos(b)**2/4)
+    M=m.diff(t).cross(m.diff(b))
+    den=curl(F).subs(dict(zip((x,y,z),m)),simultaneous=True).dot(M)
+    eq(s.integrate(s.integrate(s.trigsimp(den),(t,0,pi/2)),(b,0,h)),h-a*s.sin(h)**2/4)
+    eq((4*h/s.sin(h)**2).subs(h,pi/2),2*pi)
+    eq(s.diff(4*h/s.sin(h)**2,h),4*(s.sin(h)-2*h*s.cos(h))/s.sin(h)**3)
+    check((4*h/s.sin(h)**2).subs(h,pi/3)<2*pi)
+    # TK015: check each oriented edge and the constrained quadratic threshold.
+    edge=[(s.Matrix([0,0]),s.Matrix([w,0])),(s.Matrix([w,0]),s.Matrix([w,h])),
+          (s.Matrix([w,h]),s.Matrix([0,h])),(s.Matrix([0,h]),s.Matrix([0,0]))]
+    tot=0
+    for p,q in edge:
+        line=p+t*(q-p)
+        tot+=s.integrate(s.Matrix([-line[1],line[0]]).dot(line.diff(t)),(t,0,1))
+    eq(tot,2*w*h)
+    eq(tot.subs(h,k/2-w),w*(k-2*w))
+    eq(k*k/8-w*(k-2*w),2*(w-k/4)**2)
+    # TK016: face normal computed from Cartesian graph, plus the two limiting primitives.
+    X=s.Matrix([x,y,(x*x+y*y)**(a/2)])
+    normal=X.diff(x).cross(X.diff(y))
+    eq(s.powsimp(s.trigsimp(normal.dot(X).subs({x:r*s.cos(t),y:r*s.sin(t)},simultaneous=True))/r**a,force=True),1-a)
+    eq((a+1-3*a)+1,2-2*a)
+    eq((a+1-3)+1,a-1)
+    eq(s.integrate((1+u*u)**(-Q(3,2)),(u,1,s.oo)),1-1/s.sqrt(2))
+    eq(s.integrate((1+u*u)**(-Q(3,2)),(u,0,1)),1/s.sqrt(2))
+    eps=s.symbols('eps',positive=True)
+    eq(s.limit(1/(3/eps-1),eps,0),0)
+    # ZM007: rotation of each fibre preserves radius, its polar-canonical area, and exact radial residue.
+    ang=t+r*r
+    rot=s.Matrix([r*s.cos(ang),r*s.sin(ang)])
+    eq(rot.dot(rot),r*r)
+    eq(s.det(s.Matrix.hstack(rot.diff(r),rot.diff(t))),r)
+    eq(rot[0]*rot[1].diff(t)-rot[1]*rot[0].diff(t),r*r)
+    eq(rot[0]*rot[1].diff(r)-rot[1]*rot[0].diff(r),2*r**3)
+    eq(s.integrate(2*r**5,r).diff(r),2*r**5)
+    # M addenda: direct numerical/symbolic checks of the added examples.
+    eq(2*pi*s.integrate(t,(t,Q(1,2),1)),3*pi/4)
+    eq(2*pi*s.integrate((1-t*t)*(t*t-1),(t,-1,1)),-32*pi/15)
+    eq(-a*b*2*pi*s.integrate(r**3,(r,0,1)),-a*b*pi/2)
+    eq((7*s.sqrt(1-Q(25,49))/24)**2,Q(1,24))
+    eq(s.Matrix([0,s.sin(t),0]).dot(s.Matrix([0,0,1])),0)
+    for u0 in (0, Q(3,4), Q(9,2)):
+        check(-1<=(3*s.sqrt(9-2*u0)-4)/5<=1)
+    A=s.Function('A')(z); C=s.Function('C')(z); V=s.Function('V')(z)
+    FF=s.Matrix([C.diff(z)*V+A.diff(z)/A*(x-C)*V,A.diff(z)/A*y*V,V])
+    for K in ((x-C)/A,y/A):
+        eq(FF.dot(s.Matrix([s.diff(K,i) for i in (x,y,z)])),0)
+    for key,value in {'11-PD011':'错误。','11-XZ002':'B','11-XZ012':'B','11-XZ016':'C','11-XZ021':'C'}.items():
+        check(fields[key][6]==value)
+ga105_verify_11(s,Q,eq,check,bank)
+
+def check_r31_c12():
+    import mpmath as mp
+    from math import comb, exp, sin, pi, log
+    x=s.symbols('ga105c12x',real=True)
+    ids={rr[0]:rr for r in bank for rr in ([f'{r[0]}-{r[1]}001']+r if len(r)==7 else r,)}
+    check(len(ids)==len(bank)==500)
+    for key,ans in {'12-PD017':'正确。','12-PD018':'错误。','12-XZ013':'A'}.items():
+        check(ids[key][3]=='H' and ids[key][6]==ans)
+    for key in ('12-TK016','12-ZM010','12-JS009'):
+        check(ids[key][1]=='12' and ids[key][3]=='H')
+    for n in range(2,10):
+        a=[Q(1,j+1) for j in range(n+1)]; h=Q(1,7)
+        eq(sum(a[j]*(1+h)**j for j in range(n+1)),sum(h**k*sum(comb(j,k)*a[j] for j in range(k,n+1)) for k in range(n+1)))
+    for k in range(4):
+        for j in range(3,9):
+            check(sum(n**k*exp(-n**.5) for n in range(j*j,(j+1)**2))<=(2*j+1)*(j+1)**(2*k)*exp(-j))
+    for N in (15,60,120):
+        b=lambda n:1/(n*log(n+1))
+        val=sum(b(n)*sin(pi*n/(4*N)) for n in range(N,2*N+1))
+        check(val>=(N+1)*b(2*N)/(2**.5))
+        for xx in (pi/(7*N),3/N,.7,2.8):
+            val=sum(b(n)*sin(n*xx) for n in range(N,3*N+1))
+            check(abs(val)<(1+pi)/log(N+1))
+    h=s.symbols('ga105c12h',real=True)
+    for n in range(1,7):
+        eq(s.trigsimp(s.cos(n*(x+h))+s.cos(n*(x-h))-2*s.cos(n*x)),2*(s.cos(n*h)-1)*s.cos(n*x))
+    for N in range(2,10):
+        for n in range(N):
+            eq(sum(1 for i in range(N) for j in range(N) if i-j==n)/Q(N),1-Q(n,N))
+    with mp.workdps(39):
+        for m in range(1,6):
+            for p,ref in ((1,mp.mpf(3)/(4*m*m)),(2,mp.pi**2/(12*m*m)-mp.mpf(11)/(16*m**4))):
+                val=mp.fsum(1/mp.mpf(n*n-m*m)**p for n in range(1,m))
+                val+=mp.nsum(lambda n:1/(n*n-m*m)**p,[m+1,mp.inf])
+                check(abs(ref-val)<mp.mpf('1e-29'))
+    m=s.symbols('ga105c12m',positive=True)
+    expr=1/(2*(m+h)**2)-(1/h-s.pi**2*h/3)/(2*(m+h))-1/(m*m-(m+h)**2)
+    poly=s.series(expr,h,0,2).removeO().expand()
+    eq(poly.coeff(h,0),3/(4*m*m))
+    eq(poly.coeff(h,1)/(2*m),s.pi**2/(12*m*m)-11/(16*m**4))
+    for mu,nu in ((1,Q(5,2)),(2,Q(11,2)),(3,Q(13,1))):
+        ss=nu/mu; k=int(s.floor(ss))
+        ak=mu*(k+1-ss)/k; ak1=mu*(ss-k)/(k+1); a0=1-ak-ak1
+        check(min(a0,ak,ak1)>=0)
+        eq(k*ak+(k+1)*ak1,mu); eq(k*k*ak+(k+1)**2*ak1,nu)
+        L=s.interpolate([(0,1),(k,Q(1,2)**k),(k+1,Q(1,2)**(k+1))],x)
+        for n in range(20):
+            if n in (0,k,k+1): eq(L.subs(x,n),Q(1,2)**n)
+            else: check(L.subs(x,n)>Q(1,2)**n)
+        N=20; D=nu-mu*mu
+        aN=D/(N*(N-mu)); a0=D/(mu*N); amu=1-aN-a0
+        eq(mu*amu+N*aN,mu); eq(mu*mu*amu+N*N*aN,nu)
+    q=Q(2,3)
+    for m in range(5):
+        H=Q(1,3)*x**m+Q(1,4)*x**(m+1)
+        for k in range(1,8):
+            z=q**k
+            check(H.subs(x,z)/z**m>=Q(1,3)); check(Q(1,2)*z**m<=z**m)
+        eq(s.limit(H/x**m,x,0),Q(1,3))
+check_r31_c12()
+
+print(f'第三十一批另通过 {checks-before_round31} 项；三十一批累计 {checks} 项数学回归和客观题键检查。')

@@ -182,6 +182,9 @@ def layout_text(text, solution=False):
     # Keep the complete short phrase with its inline second differential.
     text=re.sub(r'故二次微分为\s+(\$(?:\\.|[^$]){1,80}\$)(。)',
                 lambda m: r'\mbox{故二次微分为 '+m[1]+m[2]+'}',text)
+    # This complete short result must not leave its '=' before a page turn.
+    text=text.replace(r"整理得 $W=q\sin\theta/(1-2q\cos\theta+q^2)$，",
+                      r"\par 整理上述等式，得到 \[W=q\sin\theta/(1-2q\cos\theta+q^2)\text{。}\] ")
     # Bind a concluding lead to its short inline formula (including page turns).
     text=re.sub(r'(恰为|即为|等于|可写为|分别为|得到|可得|所以)\s+(\$(?:\\.|[^$]){1,45}\$)(?=[。；，！？])',r'\1~\2',text)
     # Keep a chained extremum value with its Chinese lead across a page boundary.
@@ -193,7 +196,7 @@ def layout_text(text, solution=False):
         return text
     # Only break between complete prose sentences. Math and brace groups are atomic.
     # Explicit small skips from authors represent paragraph boundaries.
-    text=re.sub(r'\s*(?:\\par\s*)?\\smallskip\b(?:\s*\\noindent\b)?\s*',r'\\par ',text)
+    text=re.sub(r'\s*(?:\\par\s*)?\\smallskip(?![A-Za-z])(?:\s*\\noindent(?![A-Za-z]))?\s*',r'\\par ',text)
     parts=re.split(r'(\\par\b\s*)',text)
     for j in range(0,len(parts),2):
         part=parts[j]
