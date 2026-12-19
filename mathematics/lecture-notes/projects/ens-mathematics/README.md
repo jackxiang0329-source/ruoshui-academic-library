@@ -14,5 +14,9 @@
 
 ## 已核实开放许可的原稿
 
-- Silvain Rideau-Kikuchi, *Logique*, 2024-12-11，https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf 。首页明确标注 CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0/）。译文须保留作者署名、来源、许可链接、修改说明，并采用相同许可。当前尚未提交译文。
+- Silvain Rideau-Kikuchi, *Logique*, 2024-12-11，https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf 。首页明确标注 CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0/）。译文须保留作者署名、来源、许可链接、修改说明，并采用相同许可。已提交定义1.1、1.17、定理1.22及定义1.23--1.24的部分译述，另有原创补充；尚非连续全文译本。
 - 代数课程参考：https://www.math.ens.psl.eu/formations/algebre-1/ 。课程公开不等于讲义允许翻译再发布。
+
+## 构建与译编验收
+
+数理逻辑现有5章；原稿第7页合取与析取公式已订正。双卷 XeLaTeX 工作流位于 `.github/workflows/ens-mathematics.yml`，首次运行编号 50485700811。查询时运行中，尚无成功编译或 PDF 发布证明。原创导读不得计入正式翻译页数。
