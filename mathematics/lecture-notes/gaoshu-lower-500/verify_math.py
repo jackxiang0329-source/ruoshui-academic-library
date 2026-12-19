@@ -277,3 +277,70 @@ for c,(opt,verdict) in expected3.items():
     check(batch3[f'{c}-PD003'][5]==verdict)
 print(f'第三批另通过 {checks-previous} 项；累计 {checks} 项独立数学回归和客观题键检查。')
 
+
+# Batch 4: exact checks on alternate representations plus parameter tests.
+before=checks
+batch4={c[0]:c[1:] for c in bank if len(c)==8 and c[0].endswith('004')}
+check(len(batch4)==15)
+tn=s.symbols('tn',real=True)
+r=s.Matrix([tn,tn**2,tn**3]); normal=s.Matrix([3,-3,1])
+eq(r.diff(tn).dot(normal),3*(tn-1)**2)
+eq(r.dot(normal)-1,(tn-1)**3)
+for zz in (1,-1):
+    PP=s.Matrix([1,1,zz])
+    for A0 in [(0,0,0),(2,0,0),(0,2,0)]:
+        q=PP-s.Matrix(A0)
+        eq(q.dot(q),3)
+u=s.Matrix([1,2,3]); v=s.Matrix([-4,-8,-12])
+check(u.cross(v)==s.zeros(3,1))
+
+G=x*x*y*y/(x*x+y*y)
+eq(G.subs(y,x),x*x/2)
+eq(G.subs(y,-x),x*x/2)
+v=s.symbols('v',real=True,nonzero=True)
+eq(s.limit((G/x).subs(y,v),x,0),0)
+eq(s.limit((G/y).subs(x,v),y,0),0)
+R=s.Matrix([s.cos(tn),s.sin(tn)])
+eq(R.dot(R.diff(tn)),0)
+for uu in [-1,1]:
+    for vv in [-1,1]:
+        pt=(uu/s.sqrt(2),-uu/s.sqrt(2),vv)
+        eq(sum(ti*ti for ti in pt),2)
+        eq(pt[0]*pt[2],uu*vv/s.sqrt(2))
+
+# Compare two different solids whose slice areas agree.
+area_a=s.pi*z; area_b=s.integrate(2*s.sqrt(s.pi*z)/2,(x,0,s.sqrt(s.pi*z)))
+eq(s.integrate(z**3*(area_a-area_b),(z,0,1)),0)
+eq(s.integrate(s.exp(y)*(y-y**4),(y,0,1)),25-9*s.E)
+# Direct original order after putting x=u^2; verify the same number.
+q=s.symbols('q',nonnegative=True)
+eq(s.integrate(4*q**3*(s.exp(q)-s.exp(q**4)),(q,0,1)),25-9*s.E)
+# Central inversion preserves the quadratic defining the ellipsoid.
+ell=x*x/4+y*y/9+z*z
+eq(ell.subs({x:-x,y:-y,z:-z},simultaneous=True),ell)
+eq(s.det(-s.eye(3)),-1)
+
+X=s.Matrix([s.cos(tn),s.sin(tn),z])
+N=X.diff(tn).cross(X.diff(z))
+eq(s.trigsimp(N.dot(N)),1)
+eq(s.integrate(s.integrate(z+s.cos(tn)**2,(tn,0,2*s.pi)),(z,0,2)),6*s.pi)
+C=s.Matrix([tn,tn**2,tn**3])
+field=s.Matrix([y*z,x*z,2*x*y]).subs(dict(zip((x,y,z),C)),simultaneous=True)
+eq(s.integrate(field.dot(C.diff(tn)),(tn,0,1)),Q(3,2))
+eq(s.integrate(2,(z,0,1)),2)
+eq(s.diff(x+x**3/3,x),1+x*x)
+for a0,b0 in [(-2,0),(0,3),(-1,2)]:
+    eq(s.integrate(1+x*x,(x,a0,b0)),b0-a0+Q(b0**3-a0**3,3))
+
+eq(s.series(s.log(1+x)/(1+x),x,0,5).removeO().coeff(x,4),-Q(25,12))
+eq(s.limit((-1)**(2*n)/n,n,s.oo),0)
+eq(s.limit(s.log(n)/n**Q(1,4),n,s.oo),0)
+for pp in (-3,-1,Q(-1,3),0,Q(1,3),1,2):
+    d=tn**pp+s.log(tn)
+    eq(tn*s.diff(d,tn),pp*tn**pp+1)
+    check(s.limit(d,tn,s.oo)==s.oo)
+    check(s.diff(d,tn).subs(tn,64)>0)
+for k,key in {'8-XZ004':'D','8-PD004':'正确。','9-XZ004':'B','9-PD004':'正确。','10-PD004':'正确。','12-XZ004':'A'}.items():
+    check(batch4[k][5]==key)
+print(f'第四批另通过 {checks-before} 项独立回归，四批累计 {checks} 项。')
+

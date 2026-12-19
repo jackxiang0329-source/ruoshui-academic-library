@@ -74,6 +74,10 @@ def bank():
         assert Counter(x[1] for x in items)=={c:15 for c in CHAPTER}
         assert Counter(x[2] for x in items)=={t:15 for t in TYPES}
         assert Counter(x[3] for x in items)=={'H':45,'M':30}
+    if len(items)==90:
+        assert Counter(x[1] for x in items)=={c:18 for c in CHAPTER}
+        assert Counter(x[2] for x in items)=={t:18 for t in TYPES}
+        assert Counter(x[3] for x in items)=={'H':54,'M':36}
     if len(items)==500:
         assert len(groups)==50 and all(groups[c,t,d]==CAP[c][d=='M']
                                   for c in CHAPTER for t in TYPES for d in ('H','M'))
@@ -90,13 +94,16 @@ def make(items, output, answers=False):
         lines += [r'\chapter{'+name+'}']
         # Give a short set a balanced page for each kind of work, rather than a nearly empty overflow page.
         batch_size = len(chapter)//5
-        split = not answers and batch_size in (2,3) and Counter(x[2] for x in chapter)=={t:batch_size for t in TYPES}
+        split = not answers and len(chapter)>=10 and all(any(x[2]==t for x in chapter) for t in TYPES)
+        objective = sum(x[2] in ('TK','XZ','PD') for x in chapter)
         if split:
             lines += [r'\section*{填空、单项选择与判断}']
         for j,(ident,c,t,d,topic,q,key,a) in enumerate(chapter):
-            if split and j==3*batch_size:
+            if split and j==objective:
                 lines += [r'\clearpage' if batch_size==2 else r'\Needspace{7\baselineskip}',
                           r'\section*{计算与证明}']
+            if not answers and len(chapter)>=18 and t=='ZM' and (j==0 or chapter[j-1][2]!='ZM'):
+                lines += [r'\Needspace{15\baselineskip}']
             data = [ident,TYPES[t],{'H':'压轴','M':'较难综合'}[d]]
             data += [topic,key,a] if answers else [q]
             lines += [(r'\Answer' if answers else r'\Question')+''.join('{'+v+'}' for v in data)]
