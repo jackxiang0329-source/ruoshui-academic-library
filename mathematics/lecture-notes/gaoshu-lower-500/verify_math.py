@@ -11493,3 +11493,51 @@ def check_r32_c12():
 check_r32_c12()
 
 print(f'第三十二批另通过 {checks-before_round32} 项；三十二批累计 {checks} 项数学回归和客观题键检查。')
+
+# 第三十三批：五道盲审后改题的独立回归。
+before_round33=checks
+# R33: independently recompute the five questions revised after the blind audit.
+def qa107_revisions():
+    x,y,u,v,a,L,T=s.symbols('qa107x qa107y qa107u qa107v qa107a qa107L qa107T',real=True)
+    z=s.Matrix([x+L*v*x*y,y+L*u*x*y])
+    eq(s.det(z.jacobian([x,y])),1+L*(u*x+v*y))
+    eq(s.det(z.jacobian([x,y])).subs({x:-v,y:u}),1)
+    eq(s.diff(z[0],x,y),L*v)
+    eq(s.diff(z[1],x,y),L*u)
+    for m in (1,2,3,7):
+        f=(1+a*x/m)**m
+        eq((1+a*x/m)*s.diff(f,x),a*f)
+        row=[f.expand().coeff(x,k) for k in range(m+2)]
+        for k in range(m+1):
+            eq((k+1)*row[k+1],a*(1-Q(k,m))*row[k])
+        check(row[m]>0 if a.is_positive else row[m].subs(a,1)>0)
+    for beta in (Q(1,3),Q(1),Q(2),Q(7,3)):
+        for k in range(8):
+            check(((k+1/beta)/(k+1)<1)==(beta>1))
+    eq(s.limit((s.cos(x)**2-1)/x**2,x,0),-1)
+    for p0 in (Q(1,4),Q(1,2),Q(3,4)):
+        eq(4*s.integrate(u**(2-p0),(u,0,1)),4/(3-p0))
+        for n in (400,1200):
+            avg=4*sum(float(Q(k,n)**(-p0)*Q(2*k+1,2*n)**2) for k in range(1,n+1))/n
+            check(abs(avg-float(4/(3-p0)))<.022)
+    lo=(1-T)**2/2
+    hi=T*T/2
+    eq(1+hi-lo,Q(1,2)+T)
+    eq(lo+hi-(hi-lo)**2,Q(1,4))
+    for m in (1,2,5,9):
+        for theta in (Q(0),Q(1,4),Q(1,2),Q(4,5),Q(1)):
+            p0=lo.subs(T,theta);p2=hi.subs(T,theta)
+            dist=[p0,1-p0-p2,p2]
+            vals=[(i+j+k,dist[k]/m**2) for i in range(m) for j in range(m) for k in range(3)]
+            mu=sum(t*w for t,w in vals)
+            eq(mu,m-Q(1,2)+theta)
+            eq(sum(w*(t-mu)**2 for t,w in vals),Q(2*m*m+1,12))
+    for alpha,power in ((Q(1),Q(1)),(Q(1,2),Q(2)),(Q(2),Q(1,2))):
+        eq(alpha*power,1)
+        for k in (1,2,5):
+            eq(2**(k-1)*(2**(-alpha*k))**power,Q(1,2))
+    r=next(r for r in bank if r[0]=='10-XZ016')
+    check(r[-1].count(r'\par')>=2 and r[6]=='B')
+qa107_revisions()
+
+print(f'第三十三批另通过 {checks-before_round33} 项；三十三批累计 {checks} 项数学回归和客观题键检查。')
