@@ -280,7 +280,7 @@ print(f'第三批另通过 {checks-previous} 项；累计 {checks} 项独立数�
 
 # Batch 4: exact checks on alternate representations plus parameter tests.
 before=checks
-batch4={c[0]:c[1:] for c in bank if len(c)==8 and c[0].endswith('004')}
+batch4={c[0]:c[1:] for c in bank[75:90]}
 check(len(batch4)==15)
 tn=s.symbols('tn',real=True)
 r=s.Matrix([tn,tn**2,tn**3]); normal=s.Matrix([3,-3,1])
@@ -343,4 +343,75 @@ for pp in (-3,-1,Q(-1,3),0,Q(1,3),1,2):
 for k,key in {'8-XZ004':'D','8-PD004':'正确。','9-XZ004':'B','9-PD004':'正确。','10-PD004':'正确。','12-XZ004':'A'}.items():
     check(batch4[k][5]==key)
 print(f'第四批另通过 {checks-before} 项独立回归，四批累计 {checks} 项。')
+
+
+# Batch 5: independent calculations and answer keys for the 15 new problems.
+previous = checks
+b5 = {row[0]:row[-2] for row in bank[90:105]}
+check(len(b5)==15 and all(key.endswith(('004','005')) for key in b5))
+q=t if isinstance(t,s.Symbol) else s.symbols('rt',real=True)
+roots=s.solve((1+q)**2+4*q*q-5,q)
+eq((roots[1]-roots[0])**2*6,Q(504,25))
+for eps5 in (-1,1):
+    normal=s.Matrix([1,eps5*s.sqrt(3),0])
+    C=s.Matrix([Q(1,2),eps5*s.sqrt(3)/2,0])
+    eq(C.dot(C),1)
+    eq(C.dot(normal),2)
+    check(C.cross(normal)==s.zeros(3,1))
+wx,wy,wz=s.symbols('wx wy wz',real=True)
+A=s.Matrix([wx/(1-wz),0,0]); B=s.Matrix([0,wy/wz,1])
+check(((1-wz)*A+wz*B).applyfunc(s.simplify)==s.Matrix([wx,wy,wz]))
+for zz in (0,1):
+    A1,B1=s.Matrix([3,0,0]),s.Matrix([0,2,1])
+    check((1-zz)*A1+zz*B1 == (A1 if zz==0 else B1))
+
+tt=s.symbols('tt',real=True)
+poly=2*(s.exp(tt)-1)-s.sin(2*tt)+Q(3,2)*(s.exp(tt)-1)**2+4*(s.exp(tt)-1)*s.sin(2*tt)-s.sin(2*tt)**2
+eq(s.diff(poly,tt,2).subs(tt,0),13)
+eq((x*x+y*y).subs(y,0),x*x)
+check((x*x).subs(x,0)==0 and (x*x+y*y).subs({x:0,y:Q(1,10)})>0)
+alpha=s.symbols('alpha',positive=True)
+G=s.exp(x+y)+alpha*s.exp(x-y)-2*x
+p0={x:-s.log(alpha)/2,y:s.log(alpha)/2}
+eq(G.subs(p0),2+s.log(alpha))
+eq(s.diff(G,x).subs(p0),0)
+eq(s.diff(G,y).subs(p0),0)
+eq(s.hessian(G,(x,y)).det().subs(p0),4)
+for v0 in (0,-2):
+    check(s.limit(1+v0*s.exp(tt)-tt,tt,s.oo)==-s.oo)
+
+eq(s.integrate(s.integrate(y,(y,0,x*(1-x))),(x,0,1)),Q(1,60))
+# Independent cutting plane for the three pairwise inequalities: at each x,y the height is 1-max(x,y).
+eq(2*s.integrate((1-x)*x,(x,0,Q(1,2)))+
+   2*s.integrate((1-x)**2,(x,Q(1,2),1)),Q(1,4))
+for ts in (Q(0),Q(1,2),Q(3,4)):
+    yzlim=s.sqrt(1-ts**2)
+    eq(s.integrate(s.integrate(y*y,(z,-yzlim,yzlim)),(y,-yzlim,yzlim)),Q(4,3)*(1-ts**2)**2)
+eq(s.integrate(4*(1-x*x),(x,-1,1)),Q(16,3))
+eq(s.integrate(Q(4,3)*(1-x*x)**2,(x,-1,1)),Q(64,45))
+
+# Direct boundary integration: coordinate-axis edges give zero; integrate along the slanted edge.
+edge=s.Matrix([1-tt,tt])
+eq(s.integrate(edge[0]**2*edge[1]+edge[0]*edge[1]**2,(tt,0,1)),Q(1,6))
+eq(s.integrate(2*x*s.sqrt(1-x*x),(x,-1,1)),0)
+eq(2*s.integrate(2*x*s.sqrt(1-x*x),(x,0,1)),Q(4,3))
+h=s.symbols('h',positive=True)
+# Example box with exact average divergence of the nonlinear field (x^3,y^3,z^3) at the origin.
+example_faces=3*((h**3-(-h)**3)*(2*h)**2)
+eq(example_faces/(2*h)**3,3*h*h)
+eq(s.limit(example_faces/(2*h)**3,h,0),0)
+
+vals=[Q(1,2),Q(-1,3),Q(1,4),Q(-1,5)]
+p5=sum(v for v in vals if v>0); q5=-sum(v for v in vals if v<0)
+eq(2*p5,sum(vals)+sum(abs(v) for v in vals))
+eq(2*q5,sum(abs(v) for v in vals)-sum(vals))
+for m in (1,2,5,9):
+    eq(1/(1+Q(1,2)+Q(1,4))-sum(Q(1,2)**(3*j)-Q(1,2)**(3*j+1) for j in range(m)),Q(4,7)*Q(1,8)**m)
+    block=[Q(1,m)]*m+[Q(-1,m)]*m
+    eq(sum(block[:m]),1)
+    eq(sum(block),0)
+for k,key in {'9-PD005':'错误。','10-XZ004':'B','11-XZ004':'D','11-PD004':'错误。',
+              '12-PD004':'正确。','12-XZ005':'C'}.items():
+    check(b5[k]==key)
+print(f'第五批另通过 {checks-previous} 项；五批累计 {checks} 项独立数学回归和客观题键检查。')
 
