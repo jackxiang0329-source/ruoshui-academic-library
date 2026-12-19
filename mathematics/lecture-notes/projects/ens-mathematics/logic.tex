@@ -140,21 +140,36 @@ v_\alpha(\varphi\to\psi)=\max(1-v_\alpha(\varphi),v_\alpha(\psi)).
 \paragraph{习题与解析}
 证明 Peirce 律 $((P\to Q)\to P)\to P$。假设 $(P\to Q)\to P$，再假设 $\neg P$。在附加假设 $P$ 下得到矛盾，从而推出 $Q$；解除 $P$ 得 $P\to Q$。利用最初假设推出 $P$，与 $\neg P$ 矛盾。反证法得到 $P$，最后解除最初假设即得所求。
 \chapter{一阶逻辑：语言与模型}
-\section{语言与结构（原创导读）}
-一阶语言由带有有限元数的函数符号、关系符号及常元符号组成。结构的论域 $M$ 非空，每个 $n$ 元函数符号解释为 $M^n\to M$，每个 $n$ 元关系符号解释为 $M^n$ 的子集，常元解释为论域元素。等号解释为实际相等。
-例如环语言含 $0,1,+,-,\cdot$；环公理可写成一阶句子。域的逆元公理为
+\section{语言与结构（原稿定义2.1--2.3译编）}
+一阶语言 $L$ 按元数给出函数符号与关系符号：对每个整数 $n\ge0$，指定函数符号集 $F_n$ 与关系符号集 $R_n$。零元函数符号就是常元；零元关系符号可视作命题符号。原稿还指出，多类语言可把对象分成若干类（sort），并为每种输入、输出类的组合指定函数和关系符号；本卷为简化记号只讨论单类语言。
+一个 $L$-结构 $M$ 包含非空论域 $|M|$；每个 $F\in F_n$ 被解释为函数 $F^M:|M|^n\to|M|$，每个 $R\in R_n$ 被解释为关系 $R^M\subseteq|M|^n$。等号按论域中的实际相等解释。零元符号的解释分别是论域元素或真值。
+例如环语言含常元 $0,1$、二元函数 $+$ 与 $\cdot$ 及一元函数 $-$；环公理可写成一阶句子。域的逆元公理可写为
 \[
-\forall x\,(x\ne0\to\exists y\,xy=1).
+\forall x\,(x\ne0\to\exists y\,xy=1),
 \]
-还需加入 $0\ne1$，以排除零环。
-\section{项、公式与赋值}
-项由变量、常元及函数符号递归构造。原子公式为两项相等或关系符号作用于相应数目的项。一般公式由原子公式经逻辑联结词及量词递归生成。量词绑定其作用域中的相应变量；无自由变量的公式称为句子。
-给定赋值 $s$，项的解释由结构中的函数递归确定。存在量词的语义为
+并须加入 $0\ne1$ 以排除零环。
+
+\section{项、公式与赋值（原稿定义2.4--2.7译编）}
+固定一个可数无限变量集 $V$。项由变量递归生成：变量是项；若 $F$ 是 $n$ 元函数符号且 $t_1,\ldots,t_n$ 是项，则 $F(t_1,\ldots,t_n)$ 是项。公式由原子公式、假式 $\bot$、蕴涵及全称量词递归生成：原子公式为 $t_1=t_2$ 或 $R(t_1,\ldots,t_n)$；若 $\varphi,\psi$ 是公式，则 $\varphi\to\psi$ 是公式；若 $x\in V$，则 $\forall x\,\varphi$ 是公式。
+原稿把被量词绑定的变量表示为指向相应量词的连接，而不在绑定位置保留变量名；因此同一公式可避免变量捕获与绑定变量改名所造成的歧义。下文沿用通常的带变量名写法，默认按 α-等价识别并在代入时先改名以避免捕获。
+给定赋值 $\alpha:V\to|M|$，项的解释递归定义为
 \[
- M\models\exists x\,\varphi[s]\iff
- \text{存在 }a\in M,\ M\models\varphi[s(x\mapsto a)].
+\llbracket x\rrbracket^M_\alpha=\alpha(x),\qquad
+\llbracket F(t_1,\ldots,t_n)\rrbracket^M_\alpha
+=F^M(\llbracket t_1\rrbracket^M_\alpha,\ldots,\llbracket t_n\rrbracket^M_\alpha).
 \]
-对公式结构归纳可知满足关系仅依赖自由变量的赋值：原子情形来自项的递归解释；联结词情形直接继承；量词情形将两赋值在被绑定变量处改成同一元素，再应用归纳假设。
+公式的真值也按构造递归定义：等式取值 $1$ 当且仅当两项解释相同；关系公式取值 $1$ 当且仅当相应元组属于 $R^M$；$\bot$ 取值 $0$；蕴涵的取值为
+\[
+\llbracket\varphi\to\psi\rrbracket^M_\alpha
+=\sup\{1-\llbracket\varphi\rrbracket^M_\alpha,\llbracket\psi\rrbracket^M_\alpha\};
+\]
+全称公式的取值为
+\[
+\llbracket\forall x\,\varphi\rrbracket^M_\alpha
+=\inf_{a\in|M|}\llbracket\varphi\rrbracket^M_{\alpha[x\mapsto a]}.
+\]
+这里真值集按 $0<1$ 排序，故上式分别表达通常的蕴涵与“对所有 $a$ 成立”。公式取值为 $1$ 时称其在 $M$ 中由赋值 $\alpha$ 满足，记作 $M\models\varphi[\alpha]$；无自由变量的公式称为句子，其真值与赋值无关。
+对公式作结构归纳可证，$\llbracket\varphi\rrbracket^M_\alpha$ 只依赖 $\varphi$ 的自由变量在 $\alpha$ 下的取值：原子情形由项解释的递归定义给出；联结词情形由归纳假设立即推出；量词情形则比较 $\alpha[x\mapsto a]$ 与另一赋值在每个 $a\in|M|$ 上的取值，并应用归纳假设。
 \section{同构不变性}
 设 $h:M\to N$ 为同构。对项归纳得 $h(t^M[s])=t^N[h\circ s]$。对公式归纳得
 \[
