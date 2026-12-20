@@ -98,22 +98,24 @@ def write_tex(rows, out):
     for c,name in enumerate(NAMES,1):
         if not any(r[0]==c for r in rows.values()): continue
         q.append(r'\chapter{'+name+'}')
-        a.append(r'\chapter{第'+str(c)+r'章\quad '+('方差分析与回归（选读）' if c==9 else name)+'}')
-        q.append(r'\ChapterGuide{本章提示}{'+GUIDES[c][0]+'}')
-        a.append(r'\ChapterGuide{核对要点}{'+GUIDES[c][1]+'}')
+        a.append(r'\chapter{'+name+'}')
+        q.append(r'\ChapterGuide{复习要点}{'+GUIDES[c][0]+'}')
+        a.append(r'\AnswerGuide{核对要点}{'+GUIDES[c][1]+'}')
         for typ,kind in TYPES.items():
             chapter=[(i,r) for i,r in rows.items() if r[:2]==(c,typ)]
             if not chapter: continue
             if len(chapter)>1:
-                toc_entry=rf'\protect\numberline{{{c}.{list(TYPES).index(typ)+1}}}{kind}（{len(chapter)} 题）'
-                qsec=rf'\BookSection{{q-{c}-{typ}}}{{{kind}}}{{a-{c}-{typ}}}{{看本节解析}}{{{toc_entry}}}'
-                asec=rf'\BookSection{{a-{c}-{typ}}}{{{kind}}}{{q-{c}-{typ}}}{{回本节试题}}{{{toc_entry}}}'
+                number_text=f'{c}.{list(TYPES).index(typ)+1}'
+                counted_kind=f'{kind}（{len(chapter)} 题）'
+                toc_entry=rf'\protect\numberline{{{number_text}}}{counted_kind}'
+                qsec=rf'\BookSection{{q-{c}-{typ}}}{{{counted_kind}}}{{a-{c}-{typ}}}{{看本节解析}}{{{toc_entry}}}{{{number_text}}}'
+                asec=rf'\BookSection{{a-{c}-{typ}}}{{{counted_kind}}}{{q-{c}-{typ}}}{{回本节试题}}{{{toc_entry}}}{{{number_text}}}'
                 if typ!='XZ':
                     q.append(r'\Needspace{12\baselineskip}'+qsec)
                 a.append(r'\Needspace{15\baselineskip}'+asec)
             for number,(i,(_,_,_,g,t,s,o,key,k,p)) in enumerate(sorted(chapter)):
                 if typ=='XZ':
-                    q.append(r'\par\addvspace{16pt}\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{5.5pt}')
+                    q.append(r'\par\addvspace{13pt}\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{5.5pt}')
                     if number==0 and len(chapter)>1:
                         q.append(qsec)
                 label=(kind+' · ' if len(chapter)==1 else '')+('压轴' if g=='H' else '较难综合')
@@ -125,7 +127,7 @@ def write_tex(rows, out):
                 if typ=='XZ':
                     q.append(r'\ChoiceOptions'+''.join('{'+v+'}' for v in o.split('@')))
                     q.append(r'\end{minipage}\par')
-                a.append(rf'\SolutionBlock{{{i}}}{{{t}}}{{{key}}}{{{k}}}{{{proof_paragraphs(p)}}}')
+                a.append(rf'\SolutionBlock{{{i}}}{{{t}}}{{{label}}}{{{key}}}{{{k}}}{{{proof_paragraphs(p)}}}')
     for fname,lines in [('questions.tex',q),('answers.tex',a)]:
         (out/fname).write_text('\n'.join(lines)+'\n')
 

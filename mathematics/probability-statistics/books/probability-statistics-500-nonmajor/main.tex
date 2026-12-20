@@ -13,9 +13,9 @@
 
 \usepackage{geometry,needspace,draftwatermark,tikz,titlesec,fancyhdr,etoolbox}
 \geometry{a4paper,top=27mm,bottom=26mm,left=27mm,right=25mm,headheight=16pt,headsep=6mm,footskip=12mm}
-\definecolor{ink}{HTML}{153746}
-\definecolor{muted}{HTML}{516774}
-\definecolor{gold}{HTML}{BD985C}
+\definecolor{ink}{HTML}{173B4B}
+\definecolor{muted}{HTML}{53676E}
+\definecolor{gold}{HTML}{C4A46A}
 \definecolor{paper}{HTML}{F7F4ED}
 \definecolor{linecolor}{HTML}{D6DFDF}
 \definecolor{paleblue}{HTML}{EDF3F4}
@@ -32,25 +32,34 @@
 \SetWatermarkAngle{30}
 \SetWatermarkLightness{.90}
 \newcommand{\differential}{\mathop{}\!\mathrm d}
-\newcommand{\Difficulty}[1]{{\setlength{\fboxsep}{2.8pt}\footnotesize\sffamily
- \ifstrequal{#1}{压轴}{\colorbox{palewarm}{\textcolor{darkgold}{\strut\enspace#1\enspace}}}%
- {\colorbox{paleblue}{\textcolor{ink}{\strut\enspace#1\enspace}}}}}
+
+% Series heading: warm review panels, restrained difficulty badges, no boxed questions.
+\newcommand{\HardLabel}{压轴}
+\newcommand{\Difficulty}[1]{{\setlength{\fboxsep}{2pt}\footnotesize\sffamily
+ \def\CurrentDifficulty{#1}%
+ \ifx\CurrentDifficulty\HardLabel
+   \colorbox{ink!9!white}{\color{ink}\strut\enspace#1\enspace}%
+ \else
+   \colorbox{paper}{\color{muted}\strut\enspace#1\enspace}%
+ \fi}}
 \newcommand{\ChapterGuide}[2]{%
- \par\noindent\begingroup\setlength{\fboxsep}{9pt}%
- \colorbox{paleblue}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
- \small\color{ink}\sffamily\bfseries#1\par
- \vspace{3pt}\color{muted}\normalfont\small#2}}\endgroup\par\medskip}
+ \par\addvspace{2pt}\noindent
+ {\setlength{\fboxsep}{9pt}\colorbox{paper}{%
+ \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+ \small\color{ink}\textbf{#1}\par\nobreak\noindent\color{muted}#2\par
+ \end{minipage}}}\par\addvspace{6pt}}
+\newcommand{\AnswerGuide}[2]{%
+ \par\noindent{\small\textbf{\color{ink}#1}\quad\color{muted}#2}\par\medskip}
 \newcommand{\Problem}[3]{%
- \par\addvspace{20pt}\Needspace{6\baselineskip}%
- \nointerlineskip{\color{linecolor}\hrule height .42pt}\nobreak\vskip 5pt%
+ \par\addvspace{2pt}%
  \noindent\hypertarget{q:#1}{\hyperlink{a:#1}{\textbf{\color{ink}#1}}}\enspace
- \textbf{\color{ink}#2}\hfill\Difficulty{#3}\par\nopagebreak[4]}
+ \textbf{#2}\hfill\Difficulty{#3}\par\nopagebreak[4]}
 \newcommand{\StemBody}[1]{%
  \begingroup\setlength{\parindent}{2\ccwd}\setlength{\parskip}{6.5pt plus 1pt}%
- \interlinepenalty=5000\indent#1\par\endgroup}
+ \interlinepenalty=5000\noindent#1\par\endgroup}
 \newbox\questionbox
 \newcommand{\QuestionBlock}[4]{%
- \par\addvspace{20pt}%
+ \par\addvspace{13pt}%
  \setbox\questionbox=\vbox{\hsize=\linewidth
   \Problem{#1}{#2}{#3}\StemBody{#4}}%
  \ifdim\dimexpr\ht\questionbox+\dp\questionbox\relax<.43\textheight
@@ -58,38 +67,40 @@
  \else
   \Needspace{8\baselineskip}\unvbox\questionbox
  \fi}
-\newcommand{\Solution}[2]{%
+
+\newcommand{\Solution}[3]{%
  \par\noindent\hypertarget{a:#1}{\hyperlink{q:#1}{\textbf{\color{ink}#1}}}\enspace
- \textbf{\color{ink}#2}\par\nopagebreak[4]}
+ \textbf{#2}\hfill\Difficulty{#3}\par\nopagebreak[4]}
 \newbox\fullsolutionbox
-\newcommand{\SolutionBlock}[5]{%
- \par\addvspace{23pt}%
- \setbox\fullsolutionbox=\vbox{%
-   \hsize=\linewidth
-   \nointerlineskip{\color{linecolor}\hrule height .42pt}\nobreak\vskip 5pt%
-   \Solution{#1}{#2}\Part{答案}{#3}\Part{切入点}{#4}\ProofBody{#5}}%
+\newcommand{\SolutionBlock}[6]{%
+ \par\addvspace{15pt}%
+ \setbox\fullsolutionbox=\vbox{\hsize=\linewidth
+   \Solution{#1}{#2}{#3}\Part{答案}{#4}\Part{切入点}{#5}\ProofBody{#6}}%
  \ifdim\dimexpr\ht\fullsolutionbox+\dp\fullsolutionbox\relax<.48\textheight
    \Needspace{\dimexpr\ht\fullsolutionbox+\dp\fullsolutionbox+2pt\relax}%
    \box\fullsolutionbox
  \else
-   \Needspace{12\baselineskip}\unvbox\fullsolutionbox
+   \Needspace{10\baselineskip}\unvbox\fullsolutionbox
  \fi}
-\newcommand{\Part}[2]{\par\addvspace{5pt}\noindent\hangindent=4.5\ccwd\hangafter=1%
- \makebox[4.5\ccwd][l]{\sffamily\bfseries\color{ink}#1}#2\par\nopagebreak[4]}
+\newcommand{\Part}[2]{\par\addvspace{3pt}\noindent\hangindent=4.5\ccwd\hangafter=1%
+ \textbf{\color{ink}#1：}\enspace#2\par\nopagebreak[4]}
 \newcommand{\ProofBody}[1]{%
- \par\addvspace{8pt}\noindent{\color{gold}\rule[.03em]{.19em}{.78em}}\hspace{.48em}{\sffamily\bfseries\color{ink}解析}\par\nopagebreak[4]%
- \begingroup\linespread{1.68}\selectfont\setlength{\parskip}{9pt plus 1pt}\setlength{\parindent}{2\ccwd}\interlinepenalty=7500 \ignorespaces#1\par\endgroup}
+ \par\addvspace{4pt}\begingroup\linespread{1.59}\selectfont
+ \setlength{\parskip}{6.8pt plus 1pt}\setlength{\parindent}{2\ccwd}%
+ \clubpenalty=10000\widowpenalty=10000\interlinepenalty=7500
+ \noindent\textbf{\color{ink}解析：}\enspace\ignorespaces#1\par\endgroup}
 % Proof steps are explicit in the authored text; ordinary proofs retain paragraphs.
 \newcommand{\ProofStep}[1]{%
  \par\addvspace{9pt}\noindent{\sffamily\bfseries\small\color{ink}#1}\par\nopagebreak[4]\ignorespaces}
-\newcommand{\BookSection}[5]{%
- \par\addvspace{18pt}%
+
+\newcommand{\BookSection}[6]{%
+ \par\addvspace{16pt}%
  \phantomsection\addcontentsline{toc}{section}{#5}%
- \begingroup\setlength{\fboxsep}{8pt}%
- \noindent\hypertarget{sect:#1}{}\colorbox{paleblue}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
- {\sffamily\bfseries\large\color{ink}#2}\hfill
- {\small\sffamily\color{muted}\hyperlink{sect:#3}{#4}}}}\endgroup\par\nobreak
- \vspace{4pt}}
+ \noindent\hypertarget{sect:#1}{}%
+ {\sffamily\bfseries\large\color{ink}#6\enspace#2}\hfill
+ {\small\sffamily\color{muted}\hyperlink{sect:#3}{#4}}%
+ \par\nobreak\vspace{3pt}%
+ {\color{linecolor}\hrule height .5pt}\nobreak\vspace{7pt}}
 \newcommand{\Option}[2]{\par\addvspace{6pt}\noindent\hangindent=2.2em\hangafter=1%
  \makebox[2.2em][l]{\textbf{#1．}}#2\par}
 % Follow the upper calculus volume: two generous columns only for short options.
@@ -111,20 +122,26 @@
    \nobreak\vspace{5pt}%
    \noindent\ChoiceCell{C}{#3}\hfill\ChoiceCell{D}{#4}\par
  \fi\endgroup\addvspace{3pt}}
-\newcommand{\Divider}[3]{\cleardoublepage\phantomsection\addcontentsline{toc}{part}{#3\protect\quad #1}%
- \thispagestyle{empty}\null\vfill
- \begin{center}
- {\Huge\sffamily\bfseries\color{ink}#1\par}\vspace{1em}
- {\color{gold}\rule{24mm}{1pt}\par}\vspace{1.4em}
- \begin{minipage}{.64\linewidth}\setlength{\parindent}{2\ccwd}\color{muted}#2\end{minipage}
- \end{center}
- \vfill\null\clearpage}
+
+% Shared part page structure with the lower calculus book: numbered part,
+% centered title and a short reading instruction in a warm panel.
+\newcommand{\SeriesPartPanel}[2]{%
+ \begin{minipage}{.72\textwidth}
+ \centering\color{ink}\sffamily\bfseries #1\par
+ \vspace{11pt}{\color{gold}\rule{20mm}{.9pt}}\par\vspace{12pt}%
+ {\setlength{\fboxsep}{10pt}\colorbox{paper}{%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+  \normalfont\normalsize\color{ink}\setlength{\parskip}{0pt}%
+  \raggedright\setlength{\parindent}{2\ccwd}\indent#2\par
+  \end{minipage}}}
+ \end{minipage}}
+\newcommand{\Divider}[2]{\part[#1]{\texorpdfstring{\SeriesPartPanel{#1}{#2}}{#1}}}
 \newcommand{\VolumePart}{}
 \newcommand{\SetVolumePart}[1]{\gdef\VolumePart{#1}\markboth{}{}}
 \renewcommand{\chaptermark}[1]{\markboth{#1}{}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{muted}概率论与数理统计中高难度500例}
-\fancyhead[R]{\small\color{ink}\VolumePart\enspace\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{ink}\VolumePart\enspace·\enspace\nouppercase{\leftmark}}
 \fancyfoot[C]{\small\color{muted}\thepage}
 \renewcommand{\headrulewidth}{.35pt}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\color{muted}\thepage}\renewcommand{\headrulewidth}{0pt}}
@@ -269,13 +286,15 @@
 \tableofcontents
 \clearpage
 \endgroup
-\titlespacing*{\chapter}{0pt}{5pt}{23pt}
+\titlespacing*{\chapter}{0pt}{-17pt}{22pt}
+\linespread{1.49}\selectfont
 \mainmatter
-\Divider{试题篇}{请先独立作答。遇到条件概率，先写出已知事件；用到抽样分布，先核对独立性、总体分布和自由度。电子版可点题号查看解析。}{第一部分}
+\Divider{试题篇}{请先独立作答。遇到条件概率，先写出已知事件；用到抽样分布，先核对独立性、总体分布和自由度。电子版可点题号查看解析。}
 \SetVolumePart{试题篇}
 \input{questions.tex}
-\backmatter
-\Divider{解答篇}{先核对答案；如果没有找到起点，先看「切入点」，再读完整推导。读判断题的反例，先核对它是否满足题设；读证明题，注意端点、取等条件和结论的适用范围。点题号可返回原题。}{第二部分}
+\Divider{解答篇}{先核对答案；如果没有找到起点，先看「切入点」，再读完整推导。读判断题的反例，先核对它是否满足题设；读证明题，注意端点、取等条件和结论的适用范围。点题号可返回原题。}
 \SetVolumePart{解答篇}
+\setcounter{chapter}{0}
+\renewcommand{\theHchapter}{answer.\arabic{chapter}}
 \input{answers.tex}
 \end{document}
