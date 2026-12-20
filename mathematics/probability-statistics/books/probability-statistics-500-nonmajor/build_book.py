@@ -46,26 +46,29 @@ def load():
     return rows
 
 def proof_paragraphs(value):
-    # Existing explicit breaks are kept. Only sentence endings outside TeX math
-    # can acquire a new paragraph; formulas themselves stay byte-identical.
-    if any(token in value for token in (r'\par',r'\[',r'\begin')):
-        return value
-    math=False; sentences=[]; start=0
-    for i,ch in enumerate(value):
-        if ch=='$' and (i==0 or value[i-1]!='\\'):
-            math=not math
-        if not math and ch in '。！？':
-            sentences.append(value[start:i+1]);start=i+1
-    if start<len(value):sentences.append(value[start:])
-    if len(sentences)<3 or len(value)<190:
-        return value
-    parts=[]; pending=''
-    for j,seg in enumerate(sentences):
-        pending+=seg
-        if len(pending)>=105 and len(''.join(sentences[j+1:]))>=65:
-            parts.append(pending);pending=''
-    if pending:parts.append(pending)
-    return r'\par '.join(parts)
+    # Paragraph breaks may only follow Chinese sentence endings in prose.
+    # Keep authored display formulas and environments in one piece.
+    value=re.sub(r'\\\]\s*([。，；！？])',r'\\,\\text{\1}\\]',value)
+    def split(segment):
+        spans=re.split(r'(\$[^$]*\$|\\\[.*?\\\]|\\begin\{[^{}]+\}.*?\\end\{[^{}]+\})',segment,flags=re.S)
+        pos=0
+        cuts=[]
+        for k,span in enumerate(spans):
+            if k%2==0:
+                cuts.extend(pos+m.end() for m in re.finditer(r'[。！？](?![”’」）])',span))
+            pos+=len(span)
+        if len(segment)<145 or len(cuts)<2:
+            return segment
+        at=0
+        parts=[]
+        for end in cuts:
+            if end-at>=86 and len(segment)-end>=50:
+                parts.append(segment[at:end].strip())
+                at=end
+        if at:
+            return r'\par '.join(parts+[segment[at:].strip()])
+        return segment
+    return r'\par '.join(split(x.strip()) for x in re.split(r'\\par\b',value))
 
 def write_tex(rows, out):
     n=len(rows)
@@ -81,19 +84,19 @@ def write_tex(rows, out):
             if not chapter: continue
             if len(chapter)>1:
                 if typ!='XZ':
-                    q.append(r'\Needspace{10\baselineskip}\section*{'+kind+'}')
-                a.append(r'\Needspace{13\baselineskip}\section*{'+kind+'}')
+                    q.append(r'\Needspace{11\baselineskip}\BookSection{q-'+str(c)+'-'+typ+'}{'+kind+'}')
+                a.append(r'\Needspace{14\baselineskip}\BookSection{a-'+str(c)+'-'+typ+'}{'+kind+'}')
             for number,(i,(_,_,_,g,t,s,o,key,k,p)) in enumerate(sorted(chapter)):
                 if typ=='XZ':
-                    q.append(r'\par\medskip\noindent\begin{minipage}{\linewidth}')
+                    q.append(r'\par\addvspace{16pt}\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{5.5pt}')
                     if number==0 and len(chapter)>1:
-                        q.append(r'\section*{'+kind+'}')
+                        q.append(r'\BookSection{q-'+str(c)+'-'+typ+'}{'+kind+'}')
                 q.extend([rf'\Problem{{{i}}}{{{t}}}{{'+(kind+' · ' if len(chapter)==1 else '')+('压轴' if g=='H' else '较难综合')+'}',s+r'\par'])
                 if typ=='XZ':
                     for j,v in zip('ABCD',o.split('@')):
                         q.append(rf'\Option{{{j}}}{{{v}}}')
                     q.append(r'\end{minipage}\par')
-                a.extend([rf'\Solution{{{i}}}{{{t}}}',rf'\Part{{答案}}{{{key}}}',rf'\Part{{切入点}}{{{k}}}',rf'\Part{{解析}}{{{proof_paragraphs(p)}}}'])
+                a.extend([rf'\Solution{{{i}}}{{{t}}}',rf'\Part{{答案}}{{{key}}}',rf'\Part{{切入点}}{{{k}}}',rf'\ProofBody{{{proof_paragraphs(p)}}}'])
     for fname,lines in [('questions.tex',q),('answers.tex',a)]:
         (out/fname).write_text('\n'.join(lines)+'\n')
 
