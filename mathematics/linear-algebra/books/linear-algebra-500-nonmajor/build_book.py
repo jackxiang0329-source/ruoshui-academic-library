@@ -242,6 +242,7 @@ def make(items, output, answers=False, pagebreaks=(), closing=()):
                         q=re.sub(r'(\\blank\s*\$)\s*[。．.]\s*$',r'\1',q)
                     data += [layout_text(close_choices(q) if typ=='XZ' else q)]
                 command = (r'\ClosingAnswer' if answers and (ident==final_id or ident in closing) else
+                           r'\LongAnswer' if answers and len(key)>=170 else
                            r'\Answer' if answers else r'\ChoiceQuestion' if typ=='XZ' else r'\Question')
                 lines += [command+''.join('{'+v+'}' for v in data)]
     output.write_text('\n'.join(lines)+'\n')

@@ -4088,6 +4088,52 @@ def round13_proof_checks():
     assert len(rows)==500 and len(set(leads))==500 and all(leads)
     return c
 
+
+def round14_reader_checks():
+    c=Counter()
+    def ck(k,z):
+        assert k in rows and bool(z),k
+        c[k]+=1
+    # Every option must stand on its own; verify witnesses that separate the distractors.
+    e=S.eye(2)
+    for a,have in ((S.zeros(2),True),(S.sqrt(3)*e,True),(e,False),(2*e,False)):
+        can=(a-e).det()!=0 and (a+e).det()!=0
+        actual=can and ((a-e).inv()+(a+e).inv()-a).applyfunc(S.simplify)==S.zeros(2)
+        ck('2-XZ013',actual==have and (a**3-3*a).applyfunc(S.simplify).is_zero_matrix==have)
+    for n in (3,5,7,9):
+        A=S.Matrix(n,n,lambda i,j:0 if i==j else (2*i-2*j+1 if i<j else -(2*j-2*i+1)))
+        ck('1-ZM014',A.det()==0)
+        for i in range(n):
+            for j in range(n):
+                ck('1-ZM014',A.minor_submatrix(i,j).det()%2==1)
+    for n in range(2,9):
+        for seed in range(7):
+            C={i:[j for j in range(i+1,n) if (i+2*j+seed)%4<2] for i in range(n-1)}
+            budget={i:(i+seed)%3 for i in range(n-1)}
+            U=S.eye(n)
+            bound=[0]*n; bound[-1]=1
+            for i in range(n-2,-1,-1):
+                if C[i]:
+                    j=max(C[i],key=bound.__getitem__)
+                    U[i,j]=-budget[i]
+                    bound[i]=budget[i]*bound[j]
+            coeff=U.inv()*S.eye(n)[:,-1]
+            ck('3-ZM019',list(map(abs,coeff))==bound)
+    for n in range(2,8):
+        for h in [S.Rational(1,4),S.Rational(n,2),S.Rational(4*n-1,4)]:
+            c0=(n-h)/(n-1)
+            A=S.diag(h,*([c0]*(n-1)))
+            ck('5-PD003',S.trace(A)==n and A.det()==h*c0**(n-1) and c0>0)
+    # Verify the proposed family really has two legal readouts and covers the signs.
+    u=S.symbols('u',real=True)
+    for sign in (-1,1):
+        A=S.Matrix([[u,1],[-1,0]])
+        B=S.Matrix([[0,1],[-1,sign*u]])
+        D=A-B
+        ck('1-PD006',A.det()==B.det()==1 and D.norm()**2==2*u**2)
+        ck('1-PD006',S.expand(((A+B)/2).det()-(1+sign*u**2/4))==0)
+    return c
+
 if __name__=='__main__':
     data();round2_baseline_revisions();round2_new();round3_choice_contents();round3_revised();round4_revised()
     print(f'{sum(count.values())} 个独立符号/整数复算与选项断言，涉及 {len(count)} 个题号。未列题目以逐题审校表为准。')
@@ -4108,3 +4154,5 @@ if __name__=='__main__':
     print(f'第12批新增精确断言：{sum(r12.values())} 项，涉及 {len(r12)} 道')
     r13=round13_proof_checks()
     print(f'第13批新增精确断言：{sum(r13.values())} 项，涉及 {len(r13)} 道；500条解题切入点完整且无重复。')
+    r14=round14_reader_checks()
+    print(f'第14批新增精确断言：{sum(r14.values())} 项，涉及 {len(r14)} 道')
