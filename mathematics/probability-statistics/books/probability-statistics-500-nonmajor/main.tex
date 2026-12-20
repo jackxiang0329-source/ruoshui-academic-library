@@ -1,14 +1,18 @@
 \documentclass[lang=cn,scheme=chinese,nofont,mode=simple,blue,11pt,oneside,openany]{elegantbook}
 \setCJKmainfont[AutoFakeBold=2]{FandolSong-Regular.otf}
 \setCJKsansfont[AutoFakeBold=2]{FandolHei-Regular.otf}
+\xeCJKsetup{PunctStyle=quanjiao}
 
-\usepackage{geometry,needspace,draftwatermark,tikz,titlesec,fancyhdr}
+\usepackage{geometry,needspace,draftwatermark,tikz,titlesec,fancyhdr,etoolbox}
 \geometry{a4paper,top=27mm,bottom=26mm,left=27mm,right=25mm,headheight=16pt,headsep=6mm,footskip=12mm}
 \definecolor{ink}{HTML}{153746}
 \definecolor{muted}{HTML}{516774}
 \definecolor{gold}{HTML}{BD985C}
 \definecolor{paper}{HTML}{F7F4ED}
 \definecolor{linecolor}{HTML}{D6DFDF}
+\definecolor{paleblue}{HTML}{EDF3F4}
+\definecolor{palewarm}{HTML}{F7F2E8}
+\definecolor{darkgold}{HTML}{806131}
 \colorlet{structurecolor}{ink}
 \titleformat{\chapter}[display]{\normalfont\sffamily\bfseries\color{ink}}{\large 第\chinese{chapter}章}{6pt}{\Huge}[\vspace{7pt}{\color{gold}\titlerule[1pt]}]
 \titleformat{name=\chapter,numberless}[display]{\normalfont\sffamily\bfseries\color{ink}}{}{0pt}{\Huge}[\vspace{7pt}{\color{gold}\titlerule[1pt]}]
@@ -18,10 +22,16 @@
 \SetWatermarkText{}
 \SetWatermarkFontSize{25pt}
 \SetWatermarkAngle{30}
-\SetWatermarkLightness{.87}
+\SetWatermarkLightness{.90}
 \newcommand{\differential}{\mathop{}\!\mathrm d}
-\newcommand{\Difficulty}[1]{{\setlength{\fboxsep}{2pt}\footnotesize\sffamily
- \colorbox{paper}{\textcolor{ink}{\strut\enspace#1\enspace}}}}
+\newcommand{\Difficulty}[1]{{\setlength{\fboxsep}{2.8pt}\footnotesize\sffamily
+ \ifstrequal{#1}{压轴}{\colorbox{palewarm}{\textcolor{darkgold}{\strut\enspace#1\enspace}}}%
+ {\colorbox{paleblue}{\textcolor{ink}{\strut\enspace#1\enspace}}}}}
+\newcommand{\ChapterGuide}[2]{%
+ \par\noindent\begingroup\setlength{\fboxsep}{9pt}%
+ \colorbox{paleblue}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+ \small\color{ink}\sffamily\bfseries#1\par
+ \vspace{3pt}\color{muted}\normalfont\small#2}}\endgroup\par\medskip}
 \newcommand{\Problem}[3]{%
  \par\addvspace{20pt}\Needspace{6\baselineskip}%
  \nointerlineskip{\color{linecolor}\hrule height .42pt}\nobreak\vskip 5pt%
@@ -61,7 +71,14 @@
 \newcommand{\ProofBody}[1]{%
  \par\addvspace{8pt}\noindent{\color{gold}\rule[.03em]{.19em}{.78em}}\hspace{.48em}{\sffamily\bfseries\color{ink}解析}\par\nopagebreak[4]%
  \begingroup\setlength{\parskip}{8pt plus 1pt}\setlength{\parindent}{2\ccwd}\interlinepenalty=7000 \indent#1\par\endgroup}
-\newcommand{\BookSection}[2]{\phantomsection\addcontentsline{toc}{section}{#2}\section*{#2}}
+\newcommand{\BookSection}[4]{%
+ \par\addvspace{18pt}%
+ \phantomsection\addcontentsline{toc}{section}{#2}%
+ \begingroup\setlength{\fboxsep}{8pt}%
+ \noindent\hypertarget{sect:#1}{}\colorbox{paleblue}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+ {\sffamily\bfseries\large\color{ink}#2}\hfill
+ {\small\sffamily\color{muted}\hyperlink{sect:#3}{#4}}}}\endgroup\par\nobreak
+ \vspace{4pt}}
 \newcommand{\Option}[2]{\par\addvspace{6pt}\noindent\hangindent=2.2em\hangafter=1%
  \makebox[2.2em][l]{\textbf{#1．}}#2\par}
 \newcommand{\Divider}[2]{\cleardoublepage\phantomsection\addcontentsline{toc}{part}{#1}%
@@ -101,24 +118,32 @@
 \input{edition.tex}
 \begin{titlepage}
 \thispagestyle{empty}
-\vspace*{.16\textheight}
-{\sffamily\large\color{muted}面向非数学专业本科生\par}
-\vspace{.6cm}
-{\sffamily\bfseries\fontsize{29}{38}\selectfont 概率论与数理统计\par 中高难度500例\par}
-\vspace{.7cm}
-{\color{gold}\rule{27mm}{1pt}\par}\vspace{.25cm}{\large\color{muted}本科进阶练习与详解\par}
-\vspace{1.05cm}
-\begin{tikzpicture}[x=1cm,y=1cm,draw=blue!45!black,line width=.65pt]
-\draw[blue!18] (0,0) grid[xstep=.46,ystep=.46] (12,3);
-\draw (0,0) -- (12,0);
-\draw plot[domain=0:12,samples=70] (\x,{2.2*exp(-(\x-6)^2/5)});
-\foreach \x/\y in {1/.22,1.5/.36,2/.5,2.5/.98,3/1.18,3.5/1.38,4/1.48,4.5/1.05,5/.76,5.5/.39}
-  {\fill[blue!40,opacity=.45] (\x,0) rectangle +(.32,\y);}
-\draw[densely dashed] (6,0)--(6,2.7);
-\end{tikzpicture}
+\vspace*{.105\textheight}
+{\noindent\sffamily\normalsize\color{muted}大学数学进阶练习\hfill 面向非数学专业\par}
+\vspace{.30cm}
+{\noindent\color{gold}\rule{\linewidth}{.75pt}\par}
+\vspace{.85cm}
+{\noindent\sffamily\bfseries\color{ink}\fontsize{29}{40}\selectfont 概率论与数理统计\par}
+{\noindent\sffamily\bfseries\color{ink}\fontsize{29}{40}\selectfont 中高难度 500 例\par}
+\vspace{.34cm}
+{\noindent\large\color{muted}从分布与数字特征到参数估计及假设检验\par}
+\vspace{1.20cm}
+\noindent\begin{tikzpicture}[x=.47cm,y=.46cm,line width=.62pt]
+ \fill[paleblue] (0,0) rectangle (33.6,10);
+ \draw[linecolor] (1,1) grid[xstep=1.5,ystep=1.5] (32.5,9);
+ \draw[linecolor,line width=.9pt] (16.8,1)--(16.8,9);
+ \fill[palewarm] (2,1.8) -- plot[domain=2:15.5,samples=80] (\x,{1.8+5.8*exp(-((\x-8.5)/3.15)^2)}) -- (15.5,1.8) -- cycle;
+ \draw[gold,line width=1.05pt] plot[domain=2:15.5,samples=80] (\x,{1.8+5.8*exp(-((\x-8.5)/3.15)^2)});
+ \draw[ink!55] (2,1.8)--(15.5,1.8) (18.4,1.8)--(31.7,1.8);
+ \foreach \x/\y in {19.1/6.9,20.4/7.35,21.5/5.7,22.9/5.8,24.2/5.6,25.6/4.5,27.1/4.9,28.2/3.6,29.7/3.75,30.9/2.75}
+   {\fill[ink!72] (\x,\y) circle[radius=1.35pt];}
+ \draw[gold,line width=.95pt] (18.8,7.2)--(31.2,2.9);
+\end{tikzpicture}\par
+\vspace{.30cm}
+{\noindent\color{muted}\small 左：概率密度示意\hfill 右：散点与拟合直线示意\par}
 \vfill
-{\Large 三千弱水杂谈\par}
-
+{\noindent\color{gold}\rule{19mm}{.9pt}\par}
+{\noindent\sffamily\Large\color{ink}三千弱水杂谈\par}
 \end{titlepage}
 \SetWatermarkText{\sffamily\bfseries 公众号：三千弱水杂谈}
 \frontmatter

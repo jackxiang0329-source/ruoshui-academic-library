@@ -10,6 +10,7 @@ CLASS=ROOT.parents[3]/'vendor/elegantbook/4.7/elegantbook.cls'
 NAMES=('概率论的基本概念','随机变量及其分布','多维随机变量及其分布','随机变量的数字特征','大数定律及中心极限定理','样本及抽样分布','参数估计','假设检验','方差分析及回归分析（选读）')
 TYPES={'TK':'填空题','XZ':'单项选择题','PD':'判断题','JS':'计算题','ZM':'证明题'}
 # Each entry is the planned count, per question type, in a chapter.
+GUIDES={1: ('先明确等可能的对象是什么；有筛选或补报时，分开写原始试验与观察事件。', '复核条件概率时，先找分母事件是否为正，再检查重叠事件是否被重复计入。'), 2: ('先问记录值怎样由原变量得到；分布函数要保留跳点，不能只计算密度。', '检验变换结果时，核对逆像、支撑区间及端点是否有概率质量。'), 3: ('先画支撑域，再从给定的边缘条件找切片；不要把不相关误认为独立。', '比对两种条件分布，先看各自的取值范围，再看归一化因子从哪里来。'), 4: ('混有共享变量时，先拆方差和协方差；求上下界还要判断是否能取到。', '先指出哪些交叉项因独立或不相关而消失，再核对取等是否满足原条件。'), 5: ('先辨清收敛的是原量还是中心化后的量；阈值随样本量移动时，先做尺度比较。', '大数定律给集中位置，中心极限定理给波动尺度；随机分母必须单独处理。'), 6: ('先识别真正独立的样本组，再检查总体条件、抽样分布与自由度。', '同一个样本的多个统计量未必独立；判断时应区分一般抽样性质和正态总体特有的结论。'), 7: ('先看估计目标和允许使用的数据；无偏、一致与低均方误差不是一回事。', '比较估计量时，要在相同参数下分别核对偏差、方差和可识别范围。'), 8: ('先写清零假设、拒绝域和实际备择；同一条规则在不同参数下有不同的误判概率。', '重算检验时，要区分校准阈值、计算功效和观察数据后计算尾概率。'), 9: ('先区分组内与组间变化；回归题要分清均值估计与单次观测预测。', '平方和拆分要明确分母和自由度；比较合并前后结果时，留意权重和重心是否变化。')}
 CAPS=[11,12,13,12,8,10,14,14,6]
 H_CAPS=[7,7,8,7,5,6,8,8,4]
 
@@ -98,18 +99,22 @@ def write_tex(rows, out):
         if not any(r[0]==c for r in rows.values()): continue
         q.append(r'\chapter{'+name+'}')
         a.append(r'\chapter{第'+str(c)+r'章\quad '+('方差分析与回归（选读）' if c==9 else name)+'}')
+        q.append(r'\ChapterGuide{本章提示}{'+GUIDES[c][0]+'}')
+        a.append(r'\ChapterGuide{核对要点}{'+GUIDES[c][1]+'}')
         for typ,kind in TYPES.items():
             chapter=[(i,r) for i,r in rows.items() if r[:2]==(c,typ)]
             if not chapter: continue
             if len(chapter)>1:
+                qsec=rf'\BookSection{{q-{c}-{typ}}}{{{kind}}}{{a-{c}-{typ}}}{{看本节解析}}'
+                asec=rf'\BookSection{{a-{c}-{typ}}}{{{kind}}}{{q-{c}-{typ}}}{{回本节试题}}'
                 if typ!='XZ':
-                    q.append(r'\Needspace{11\baselineskip}\BookSection{q-'+str(c)+'-'+typ+'}{'+kind+'}')
-                a.append(r'\Needspace{14\baselineskip}\BookSection{a-'+str(c)+'-'+typ+'}{'+kind+'}')
+                    q.append(r'\Needspace{12\baselineskip}'+qsec)
+                a.append(r'\Needspace{15\baselineskip}'+asec)
             for number,(i,(_,_,_,g,t,s,o,key,k,p)) in enumerate(sorted(chapter)):
                 if typ=='XZ':
                     q.append(r'\par\addvspace{16pt}\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{5.5pt}')
                     if number==0 and len(chapter)>1:
-                        q.append(r'\BookSection{q-'+str(c)+'-'+typ+'}{'+kind+'}')
+                        q.append(qsec)
                 label=(kind+' · ' if len(chapter)==1 else '')+('压轴' if g=='H' else '较难综合')
                 stem=stem_paragraphs(s)
                 if typ=='XZ':
@@ -159,6 +164,21 @@ def check_pdf(file, rows):
                     found[name]+=1
         assert len(found)==2*len(rows) and set(found.values())=={1},found
         found_links=found
+        sections={(r[0],r[1]) for r in rows.values()}
+        expected_sections={'sect:'+p+f'-{c}-{typ}' for c,typ in sections
+                           if sum(r[:2]==(c,typ) for r in rows.values())>1 for p in 'qa'}
+        if expected_sections:
+            from pypdf import PdfReader
+            actual=Counter()
+            for number, page in enumerate(PdfReader(file).pages):
+                for ref in page.get('/Annots',[]):
+                    dest=str(ref.get_object().get('/A',{}).get('/D',''))
+                    if not dest.startswith('sect:'): continue
+                    assert dest in expected_sections and dest in names, dest
+                    reverse='sect:'+('a' if dest[5]=='q' else 'q')+dest[6:]
+                    assert names[reverse]['page']==number, (dest,number)
+                    actual[dest]+=1
+            assert set(actual)==expected_sections and set(actual.values())=={1}, actual
         positions={}
         page_lines=[]
         for page in doc:
@@ -208,7 +228,7 @@ def check_pdf(file, rows):
             labels=[(p,w[0]) for p,w in lines if re.match(r'^[A-D][.．]',w)]
             assert [v for p,v in labels]==list('ABCD') and {p for p,v in labels}=={positions['q:'+i][0]},(i,labels)
             choice_count+=1
-        return dict(pages=len(doc),reciprocal_links=len(found_links),solution_groups=sol_count,objective_printed_keys=key_count,choice_blocks=choice_count)
+        return dict(pages=len(doc),reciprocal_links=len(found_links),section_links=len(expected_sections),solution_groups=sol_count,objective_printed_keys=key_count,choice_blocks=choice_count)
 
 def main():
     rows=load()
