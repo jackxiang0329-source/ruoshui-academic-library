@@ -1789,4 +1789,180 @@ $R$ 上的限制只有$2^{|R|}$ 种，由鸽巢原理，不可数子族中有两
 $p,q$的共同加强，与不相容矛盾。于是反链至多可数。(3)基数被塌缩意味着扩张中出现从小基数到大基数的满射；满射的每个值由某个条件决定，不同值所需的决定条件往往两两不相容，从而拼出大反链。ccc排除大反链，直观上也就排除了这种塌缩。严格定理是：ccc力迫保持基数与共尾数（引用，不证明），这正是Cohen
 定理中$\aleph_1,\aleph_2$ 在扩张中仍为基数的原因。
 
+\chapter{可构成宇宙 $L$ 与内模型入门（原创补充）}
+
+本章为原创补充。上一章力迫法从模型 $M$ 出发向外添加新集合，得到更大的模型 $M[G]$；本章讲方向恰好相反的构造：Gödel 1938 年的可构成宇宙 $L$。它在任何集合论宇宙 $V$ 内部，按一条完全明确的规则逐层挑选出一个较小的子宇宙 $L\subseteq V$，并证明 $L$ 本身满足 ZFC 的全部公理，还额外满足选择公理与广义连续统假设（GCH）。
+这给出相对一致性结论 $\operatorname{Con}(\mathrm{ZFC})\Rightarrow\operatorname{Con}(\mathrm{ZFC}+\mathrm{GCH})$：GCH 不能被 ZFC 否证。
+
+本章的证明分工须先说清。可定义幂集与 $L$ 层级的构造、基本性质（传递性、序数全部进入 $L$、层级大小估计）给出完整证明；“$L$ 满足 ZFC”只述验证要点并标注；“$L\models\mathrm{AC}+\mathrm{GCH}$”只陈述为 Gödel 定理，引用不证明；相对一致性的逻辑形状则完整说明，因为它是理解本章结论究竟断言什么的关键。
+
+\section{可定义幂集 $\operatorname{Def}(X)$}
+
+幂集公理说：对每个集合 $X$，$X$ 的全部子集构成一个集合 $\mathcal P(X)$。但“全部子集”是一个没有内部结构的总括：我们无法逐个指认它们。可构成宇宙的想法是把幂集换成一个受控的版本：只收那些能被一阶公式以 $X$ 中元素为参数定义出来的子集。
+
+设 $X$ 为集合。$X$ 的子集 $Y\subseteq X$ 称为在 $X$ 上\emph{可定义的}，若存在集合论语言（只有一个二元谓词 $\in$）的一阶公式 $\varphi(u,v_1,\ldots,v_n)$ 与参数 $a_1,\ldots,a_n\in X$，使得
+\[
+Y=\{\,x\in X : (X,\in)\models\varphi(x,a_1,\ldots,a_n)\,\}.
+\]
+注意真值是在结构 $(X,\in)$ 内部判定的：公式中的量词只跑遍 $X$ 的元素。记
+\[
+\operatorname{Def}(X)=\{\,Y\subseteq X : Y\text{ 在 }X\text{ 上可定义}\,\}.
+\]
+$\operatorname{Def}(X)$ 称为 $X$ 的\emph{可定义幂集}。显然 $\operatorname{Def}(X)\subseteq\mathcal P(X)$；一般是真包含，因为公式只有可数多个（见下文计数），而 $\mathcal P(X)$ 通常大得多。
+
+两个例子。取 $X=\omega$。偶数集 $\{n\in\omega : \exists m\ (n=m+m)\}$ 在 $\omega$ 上可定义（无参数），属于 $\operatorname{Def}(\omega)$。
+而 $\omega$ 的任意子集 $A\subseteq\omega$ 是否属于 $\operatorname{Def}(\omega)$，取决于 $A$ 能否被算术公式以自然数参数定义；可数多个公式只能定义可数多个子集，故 $\operatorname{Def}(\omega)$ 是 $\mathcal P(\omega)$ 的可数真子集——绝大多数实数不在其中。这一观察是 $L$ 中连续统很小的源头。
+
+再看有限情形。若 $X$ 有限，则每个 $Y\subseteq X$ 都在 $X$ 上可定义：用参数逐个列出 $Y$ 的元素，公式“$u=a_1\lor\cdots\lor u=a_n$”即定义 $Y$（$Y=\varnothing$ 时用公式 $u\ne u$）。故有限集上 $\operatorname{Def}(X)=\mathcal P(X)$，可定义幂集与完整幂集无区别。差别只在无限层级出现。
+
+计数估计是后面一切大小控制的基础。一阶公式只有可数多个；参数是 $X$ 的有限序列，共 $|X|^{<\omega}$ 个。于是
+\[
+|\operatorname{Def}(X)|\le\aleph_0\cdot|X|^{<\omega}.
+\]
+特别地，$X$ 无限时 $|X|^{<\omega}=|X|$（在选择公理下），故 $|\operatorname{Def}(X)|\le|X|$；又每个单点集 $\{a\}$ 由公式 $u=a$ 定义，故 $|\operatorname{Def}(X)|\ge|X|$。合起来：$X$ 无限时 $|\operatorname{Def}(X)|=|X|$。
+与 $|\mathcal P(X)|>|X|$（Cantor 定理）对照：可定义幂集“恰好和 $X$ 一样大”，不多收一个数量级。
+
+\section{$L$ 层级的构造}
+
+累积层级 $V_\alpha$ 的构造是：$V_0=\varnothing$，$V_{\alpha+1}=\mathcal P(V_\alpha)$，极限阶段取并。可构成层级只改一处：后继阶段用可定义幂集代替完整幂集。
+\[
+L_0=\varnothing,\qquad L_{\alpha+1}=\operatorname{Def}(L_\alpha),\qquad L_\lambda=\bigcup_{\alpha<\lambda}L_\alpha\ (\lambda\text{ 极限}).
+\]
+可构成宇宙是全部层级的并：
+\[
+L=\bigcup_{\alpha\in\mathrm{Ord}}L_\alpha.
+\]
+属于 $L$ 的集合称为\emph{可构成集}。直观上，$L$ 是从空集出发、每一步只添加“能被公式指认”的子集所能得到的一切；它是一个被完全描述的、没有任意选择的子宇宙。
+
+基本性质都可直接验证。
+
+\begin{theorem}{$L$ 层级的基本性质}
+\begin{enumerate}
+\item 每个 $L_\alpha$ 都是传递集：$y\in x\in L_\alpha$ 蕴涵 $y\in L_\alpha$。
+\item $\alpha\le\beta$ 蕴涵 $L_\alpha\subseteq L_\beta$。
+\item 每个序数 $\alpha$ 都属于 $L$；事实上 $\alpha\subseteq L_\alpha$ 且 $\alpha\in L_{\alpha+1}$。
+\item $\alpha$ 无限时 $|L_\alpha|=|\alpha|$。
+\end{enumerate}
+\end{theorem}
+
+解析要点如下。(1) 对 $\alpha$ 归纳。$L_0$ 空，真空成立。设 $L_\alpha$ 传递，取 $x\in L_{\alpha+1}=\operatorname{Def}(L_\alpha)$ 与 $y\in x$。
+则 $x\subseteq L_\alpha$，故 $y\in L_\alpha$；还需 $y\in\operatorname{Def}(L_\alpha)$，即 $y$ 是 $L_\alpha$ 的可定义子集。
+由传递性 $y\subseteq L_\alpha$，且 $y=\{z\in L_\alpha : z\in y\}$ 由公式 $u\in v$ 以参数 $y\in L_\alpha$ 定义，故 $y\in L_{\alpha+1}$。极限阶段是传递集的并，仍传递。
+(2) 由 (1)：$x\in L_\alpha$ 蕴涵 $x\subseteq L_\alpha$，且 $x$ 由公式 $u\in v$ 以参数 $x$ 在 $L_\alpha$ 上定义，故 $x\in L_{\alpha+1}$；于是后继步单调，极限步由取并单调，合得全序单调。
+(3) 对 $\alpha$ 归纳证明 $\alpha\subseteq L_\alpha$：后继步用 (2) 与 $\alpha\in L_{\alpha+1}$（由 $\alpha\subseteq L_\alpha$ 及公式 $u\in v$ 以参数 $\alpha$ 定义，须先知 $\alpha\in L_\alpha$——这由归纳假设的加强形式 $\alpha\subseteq L_\alpha$ 配合 $\alpha=\{\beta:\beta<\alpha\}$ 及每个 $\beta<\alpha$ 已在更早层级得到，细节留作习题一的框架内完成）；极限步取并。
+(4) 对无限 $\alpha$ 归纳：$|L_{\alpha+1}|=|\operatorname{Def}(L_\alpha)|=|L_\alpha|$ 用上一节计数；极限步 $|L_\lambda|\le\sum_{\alpha<\lambda}|L_\alpha|\le|\lambda|\cdot|\lambda|=|\lambda|$，下界由 (3) 中 $\lambda\subseteq L_\lambda$ 给出。
+
+性质 (4) 值得停顿一下：在 $V$ 层级中 $|V_{\alpha+1}|=2^{|V_\alpha|}$ 增长极快；而 $L$ 层级每步大小不变，$|L_\alpha|=|\alpha|$。这正是 $L$ 中幂集“很小”、从而 GCH 有机会成立的组合原因：$L$ 的子集在很早的层级就全部出现，不会拖到很后面才冒出来。把这句话变成 GCH 的证明需要凝聚引理（condensation lemma），本章只引用结论，不展开。
+
+\section{内模型：$L$ 满足 ZFC}
+
+形如 $L$ 这样、由一个公式在 $V$ 内部定义出的传递类，若满足 ZFC 的每条公理，就称为 ZFC 的一个\emph{内模型}（inner model）。“$x\in L$”确实可由一个公式表达：$x\in L$ 当且仅当存在序数 $\alpha$ 使 $x\in L_\alpha$，而“$y=L_\alpha$”这一关系可由超限递归在集合论语言中定义（递归定理保证定义式存在，本章引用这一标准事实）。
+因此谈论“$L\models\varphi$”即把 $\varphi$ 的全部量词限制到 $L$ 上，是一个合法的句法操作，称为 $\varphi$ 到 $L$ 的\emph{相对化}，记 $\varphi^L$。
+
+\begin{theorem}{$L$ 是 ZFC 的内模型（验证要点）}
+$L$ 满足 ZFC 的每条公理（在 $V$ 满足 ZFC 的前提下）。
+\end{theorem}
+
+验证要点（标注：以下为要点概述，逐条完整验证见 Jech《Set Theory》第 13 章，本章不逐条展开）。传递性与“包含全部序数”使外延、基础、配对、并集等公理的相对化容易核对：例如 $x,y\in L$ 时 $\{x,y\}$ 在某个 $L_\alpha$ 中可由参数 $x,y$ 定义，故属于 $L_{\alpha+1}$。无穷公理因 $\omega\in L$ 成立。
+分离与替换的相对化用层级封闭性：$L$ 中可定义的子集在足够高的层级内已经可定义，不会逃出 $L$。最不平凡的是幂集公理的相对化：它要求对每个 $x\in L$，存在 $y\in L$ 恰好收集 $x$ 的全部\emph{可构成}子集，即 $y=\mathcal P(x)\cap L$。
+取 $\alpha$ 使 $x\in L_\alpha$；关键事实是 $x$ 的可构成子集全部出现在某个有界层级 $L_\beta$ 之内（这一步用到反射原理，引用），于是 $\mathcal P(x)\cap L$ 可在 $L_\beta$ 上以参数 $x$ 定义，从而属于 $L_{\beta+1}\subseteq L$。选择公理在 $L$ 中的成立方式完全不同，见下一节。
+
+注意幂集相对化的含义：$L$ 内部的“$\mathcal P(\omega)$”是 $\mathcal P(\omega)\cap L$，即全部可构成实数，它在 $V$ 看来只是 $\mathcal P(\omega)$ 的一个子集。内模型与地面模型的关系和力迫扩张恰好镜像：力迫中 $M$ 的幂集在 $M[G]$ 看来太小，内模型中 $L$ 的幂集在 $V$ 看来太小。基数、幂集这类概念对模型是相对的，这正是独立性现象的舞台。
+
+\section{Gödel 定理：$L\models\mathrm{AC}+\mathrm{GCH}$（引用）}
+
+\begin{theorem}{Gödel 定理（引用，不证明）}
+$L$ 满足选择公理与广义连续统假设：对每个无限基数 $\kappa$（在 $L$ 的意义下），$2^\kappa=\kappa^+$ 在 $L$ 中成立。特别地，$L\models\mathrm{ZFC}+\mathrm{GCH}$。
+\end{theorem}
+
+本章只陈述、不证明。证明的两个支柱各说一句，以便读者知道引用的是什么。其一，$L$ 上有一个可定义的整体良序 $<_L$：按集合首次出现的层级、定义它的公式编号、所用参数的 $<_L$ 顺序逐层比较；有了可定义的良序，每个集合在 $L$ 内部都可良序化，选择公理随之成立——这也解释了为什么 AC 在 $L$ 中不是“假设”而是“定理”。
+其二，GCH 的证明用凝聚引理：$L$ 的初等子结构的传递坍缩仍是某个 $L_\beta$；由此推出 $\kappa$ 的每个可构成子集都在 $L_{\kappa^+}$ 之前出现，再用 $|L_{\kappa^+}|=\kappa^+$ 计数得到 $2^\kappa\le\kappa^+$，反向不等式是 Cantor 定理。两步的细节见 Jech 第 13 章。
+
+还有一个直接推论值得点明：若 $V\models\mathrm{ZFC}$，则把构造在 $L$ 内部再做一遍得到 $L^L$，而 $L^L=L$（构造是绝对的）；换言之“$V=L$”这一断言在 $L$ 中成立。于是 $L$ 同时是 $\mathrm{ZFC}+(V=L)$ 的模型，而 $V=L$ 蕴涵 AC 与 GCH。历史上 Gödel 正是以 $V=L$ 的形式表述其结果。
+
+\section{相对一致性的逻辑形状}
+
+现在把结论翻译成它真正断言的逻辑命题。记 $\operatorname{Con}(T)$ 为“理论 $T$ 一致”，即 $T$ 推不出矛盾。由 Gödel 第二不完备性定理，ZFC（若一致）不能证明 $\operatorname{Con}(\mathrm{ZFC})$ 本身；所以关于 CH 的任何结果都只能是\emph{相对}一致性：假设 ZFC 一致，推出某个扩张也一致。
+
+\begin{theorem}{相对一致性（Gödel）}
+\[
+\operatorname{Con}(\mathrm{ZFC})\ \Longrightarrow\ \operatorname{Con}(\mathrm{ZFC}+\mathrm{GCH}).
+\]
+同理 $\operatorname{Con}(\mathrm{ZF})\Rightarrow\operatorname{Con}(\mathrm{ZFC})$：选择公理不能被 ZF 否证。
+\end{theorem}
+
+这一蕴涵的证明是纯句法的，可以完整说明。设 ZFC 一致，要证 ZFC$+$GCH 一致，即不存在从 ZFC$+$GCH 出发的矛盾推导。反设有一条这样的有限推导。它只用到 ZFC 的有限多条公理 $\varphi_1,\ldots,\varphi_n$ 与 GCH。把整条推导中的每个公式都相对化到 $L$：量词限制到 $L$，GCH 变为 $\mathrm{GCH}^L$。
+相对化保持逻辑推导的每一步（这是对推导长度的句法归纳，不依赖任何模型存在性）。于是得到一条从 $\varphi_1^L,\ldots,\varphi_n^L,\mathrm{GCH}^L$ 出发推出矛盾的推导。而上一节的定理说 ZFC 能证明每条 $\varphi_i^L$（“$L$ 满足 ZFC”在 ZFC 内部可证，逐条公理地证）且能证明 $\mathrm{GCH}^L$。
+把这些证明接上，得到 ZFC 内部的一条矛盾推导，与 ZFC 一致矛盾。故 ZFC$+$GCH 一致。
+
+请注意这个论证\emph{没有}假设 ZFC 有模型，更没有假设存在“真正的”集合论宇宙 $V$；它是一个关于有限字符串（推导）的组合论证。这正是内模型方法的力量：$L$ 由公式定义，相对化是句法操作，于是结论是无条件的相对一致性。
+力迫法一章中用可数传递模型 $M$ 的说法是同一相对一致性结论的语义化叙述，严格化时同样要回到句法层面（或用反射原理把 $M$ 换成 $V$ 的可数初等子结构再坍缩）；两章的结论形状完全一致，都是 $\operatorname{Con}(\mathrm{ZFC})\Rightarrow\operatorname{Con}(\mathrm{ZFC}+\text{某断言})$。
+
+推论的读法也要准确。$\operatorname{Con}(\mathrm{ZFC})\Rightarrow\operatorname{Con}(\mathrm{ZFC}+\mathrm{GCH})$ 等价于：若 ZFC 能否证 GCH（即 $\mathrm{ZFC}\vdash\neg\mathrm{GCH}$），则 ZFC 不一致。所以在 ZFC 一致的前提下，ZFC 不能否证 GCH，也不能否证 AC。
+它\emph{没有}说 GCH 为真，也没有说 $\operatorname{Con}(\mathrm{ZFC})$ 为真。上一章 Cohen 的结果给出另一半：$\operatorname{Con}(\mathrm{ZFC})\Rightarrow\operatorname{Con}(\mathrm{ZFC}+\neg\mathrm{CH})$。两半合起来才是“CH 独立于 ZFC”。
+
+\section{与力迫法的对照}
+
+两章的方法构成一对镜像，值得并排看清。
+
+\begin{itemize}
+\item \textbf{方向}：内模型向内收缩，$L\subseteq V$，只保留可定义地出现的集合；力迫向外扩张，$M\subseteq M[G]$，添加泛型新集合。
+\item \textbf{对幂集的影响}：$L$ 中幂集最小，$2^\kappa=\kappa^+$，连续统取最小可能值；Cohen 力迫添加许多新实数，连续统可以任意大（在共尾数条件允许的范围内，引用上一章 Cohen 定理）。于是内模型给出连续统的\emph{下界}一侧的一致性（CH 可成立），力迫给出\emph{上界}一侧的一致性（CH 可不成立）。
+\item \textbf{控制手段}：$L$ 靠定义的刚性——每一步只收可定义子集，于是整体被一个可定义良序 $<_L$ 贯穿，AC 与 GCH 被“构造出来”；力迫靠稠密集的刚性——泛型滤子命中每个稠密集，于是新集合的性质被地面模型中的稠密性论证预先决定。
+\item \textbf{结论形状}：两者都是相对一致性 $\operatorname{Con}(\mathrm{ZFC})\Rightarrow\operatorname{Con}(\mathrm{ZFC}+\varphi)$，都不证明 $\operatorname{Con}(\mathrm{ZFC})$，都不判定 $\varphi$ 的真值。
+\end{itemize}
+
+一个常见的误解是把 $L$ 理解为“真正的”集合宇宙、把力迫扩张理解为“虚构的”。从相对一致性的角度两者地位相同：都是把一个理论的一致性归约到另一个理论一致性的句法装置。$V=L$ 与 $\neg\mathrm{CH}$ 都是与 ZFC 相容的额外公理候选，取舍属于集合论纲领之争，不是本章能裁决的。
+
+
+\section{内模型的一般概念与绝对性}
+
+$L$ 是内模型最著名的例子，但内模型是一个一般概念，值得单独说清。一个\emph{类} $M$（由公式定义）称为 ZFC 的内模型，若它满足三条：$M$ 传递；$M$ 包含全部序数；每条 ZFC 公理相对化到 $M$ 后成立（在 $V$ 中可证）。$V$ 本身平凡地是内模型，$L$ 是最小的内模型——最小性指：任何内模型 $M$ 都包含 $L$。
+理由是构造的每一步都被迫在 $M$ 内重演：$M$ 传递且含全部序数，对 $\alpha$ 归纳可证 $L_\alpha\subseteq M$，后继步用 $\operatorname{Def}(L_\alpha)$ 的定义在 $M$ 内外一致这一点（见下文绝对性）。最小性解释了 $L$ 的特殊地位：它是 ZFC 能“看见”的最薄的宇宙，任何 ZFC 的模型内部都藏着一个 $L$ 的拷贝。
+
+与内模型相对的概念是上一章的力迫扩张 $M[G]$，它一般不是 $M$ 的内模型，而是 $M$ 的外模型。两类构造合起来给出研究独立性的两件基本工具：内模型证明某断言与 ZFC 相容（在最小宇宙里它成立），力迫证明其否定也相容（在扩张宇宙里它不成立）。
+
+内模型理论的技术核心是\emph{绝对性}：某些概念在 $V$ 与内模型 $M$ 中外延相同，称为对 $M$ 绝对。例如“$x$ 是序数”“$x$ 是自然数”“$x$ 有限”对任何传递类绝对，因为它们只用量词在传递闭包内即可判定。
+相反，“$x$ 可数”“$x$ 是基数”“$y=\mathcal P(x)$”不绝对：$L$ 中不可数的集合在 $V$ 中可能可数，$L$ 的 $\mathcal P(\omega)$ 只是 $V$ 的 $\mathcal P(\omega)$ 的真子集。判断一个概念是否绝对，是使用内模型时每一步都要做的检查；本章前面幂集相对化的讨论正是非绝对性的典型例子。
+
+$L$ 的构造本身是绝对的：对任何内模型 $M$，在 $M$ 内部按同一规则构造出的 $L^M$ 等于 $L$。原因是 $\operatorname{Def}(X)$ 的定义只涉及公式与参数的有限组合，对传递类绝对；超限递归的每一步因此在 $M$ 内外一致。绝对性立刻给出上一节提到的 $L^L=L$，也给出最小性的证明骨架。更一般地，$L$ 的定义不依赖于任何参数或选择：它是一个无参数可定义的类。
+这一点与力迫形成对照——力迫扩张依赖于泛型滤子 $G$ 的选取，不同的 $G$ 给出不同的扩张；而 $L$ 只有一个。
+
+最后提一个本章不展开的方向：$L$ 的推广如 $L[x]$（相对可构成宇宙，以实数 $x$ 为参数构造）、$L(\mathbb R)$ 等，是现代内模型理论与描述集合论的起点；Jensen 的精细结构理论则把 $L$ 的构造逐层细化，用以分析大基数的一致性强度。这些都超出入门范围，此处只点名，标注为引用方向，不作任何断言。
+
+\section{断言 $V=L$ 的地位}
+
+把“每个集合都可构成”写成一句话，就是断言 $V=L$。它不是 ZFC 的定理（Cohen 的结果表明 $\neg\mathrm{CH}$ 与 ZFC 相容，而 $V=L$ 蕴涵 CH，故 $V=L$ 不能被 ZFC 证明，除非 ZFC 不一致），也不是 ZFC 的推论所能否证的（$L$ 本身是 $V=L$ 的模型）。
+它是一个强额外公理：接受它，集合论宇宙被完全刚性化——每个集合有可定义的良序、基数结构由 GCH 完全决定、许多组合问题得到确定答案；拒绝它，则承认 $L$ 之外还有不可构成的集合，连续统等问题保持开放。
+
+历史上 Gödel 本人并不主张 $V=L$ 为真，他把可构成性看作限制性过强的假设。现代集合论中 $V=L$ 的地位大致是：作为内模型理论的研究对象极重要，作为宇宙公理则多数人不接受，因为它与大基数公理（某些大基数存在性与 $V=L$ 不相容，引用）冲突。本章的立场与上一章相同：只报告相对一致性的逻辑事实，不裁决公理取舍。
+
+\section{习题与解析}
+
+\paragraph{习题一：层级的传递性与序数}
+证明：每个 $L_\alpha$ 是传递集，$\alpha\le\beta$ 时 $L_\alpha\subseteq L_\beta$，且每个序数 $\alpha$ 满足 $\alpha\subseteq L_\alpha$。
+
+解析：前两条已在正文定理的解析要点中给出：传递性对 $\alpha$ 归纳，后继步用 $y\in x\subseteq L_\alpha$ 时 $y$ 由公式 $u\in v$ 以参数 $y$ 在 $L_\alpha$ 上定义；单调性由 $x\in L_\alpha$ 蕴涵 $x\subseteq L_\alpha$ 且 $x$ 可在 $L_\alpha$ 上以自身为参数定义。第三条对 $\alpha$ 归纳。
+$\alpha=0$ 平凡。设 $\beta\subseteq L_\beta$ 对一切 $\beta<\alpha$ 成立，要证 $\alpha\subseteq L_\alpha$，即每个 $\beta<\alpha$ 属于 $L_\alpha$。
+由归纳假设 $\beta\subseteq L_\beta\subseteq L_\alpha$（单调性），且 $\beta$ 作为 $L_\alpha$ 的子集由公式 $u\in v$ 以参数 $\beta$ 定义——但这要求参数 $\beta$ 本身已在 $L_\alpha$ 中，循环了。
+正确的走法是先证更强的 $\beta\in L_{\beta+1}$：$\beta\subseteq L_\beta$ 且 $\beta$ 是 $L_\beta$ 的子集，而 $\beta$ 在 $L_\beta$ 上可定义为“$u$ 是序数”这一公式的外延吗？$L_\beta$ 中的序数恰为 $\beta$ 的元素吗？由归纳假设每个 $\gamma<\beta$ 属于 $L_\gamma+1\subseteq L_\beta$，反之 $L_\beta$ 中的序数 $\gamma$ 若 $\gamma\ge\beta$，则 $\beta\in\gamma$ 或 $\beta=\gamma$，由传递性与层级构造可排除（序数在层级中首次出现的位置不早于其自身，归纳可证）。
+于是 $\beta=\{\gamma\in L_\beta:\gamma\text{ 是序数}\}$ 在 $L_\beta$ 上无参数可定义，故 $\beta\in L_{\beta+1}\subseteq L_\alpha$。这同时补上了正文定理 (3) 解析要点中留下的细节。
+
+\paragraph{习题二：可定义幂集的大小}
+证明：$X$ 无限时 $|\operatorname{Def}(X)|=|X|$；并由此证明 $\alpha$ 无限时 $|L_\alpha|=|\alpha|$。
+
+解析：集合论语言的公式是有限字符串，字母表可数，故公式全体可数。$\operatorname{Def}(X)$ 中每个集合至少由一对（公式，参数有限序列）给出，参数序列共 $|X|^{<\omega}$ 个。$X$ 无限时在选择公理下 $|X|^{<\omega}=|X|$，故 $|\operatorname{Def}(X)|\le\aleph_0\cdot|X|=|X|$。
+反之 $a\mapsto\{a\}$ 是从 $X$ 到 $\operatorname{Def}(X)$ 的单射（$\{a\}$ 由公式 $u=v$ 以参数 $a$ 定义），故 $|\operatorname{Def}(X)|\ge|X|$。两边相等。
+再对无限 $\alpha$ 归纳证 $|L_\alpha|=|\alpha|$：$\alpha=\omega$ 时 $L_\omega$ 是有限层级的并，每层有限（习题三），故可数，$|L_\omega|=\aleph_0=|\omega|$。后继步 $|L_{\alpha+1}|=|\operatorname{Def}(L_\alpha)|=|L_\alpha|=|\alpha|=|\alpha+1|$。
+极限步 $\lambda$：$L_\lambda=\bigcup_{\alpha<\lambda}L_\alpha$ 给出 $|L_\lambda|\le\sum_{\alpha<\lambda}|\alpha|\le|\lambda|\cdot|\lambda|=|\lambda|$；又 $\lambda\subseteq L_\lambda$（习题一）给出反向不等式。
+注意本证明用了选择公理做基数算术；这不影响 $L$ 内部的结论，因为 $L$ 内部的选择公理由 $<_L$ 提供（引用），而此处是在 $V$ 中计数。
+
+\paragraph{习题三：有限层级与遗传有限集}
+证明：每个 $L_n$（$n\in\omega$）有限，且 $L_\omega$ 恰为全部遗传有限集构成的集合 $V_\omega$。
+
+解析：先证有限集上 $\operatorname{Def}(X)=\mathcal P(X)$：$Y\subseteq X$ 有限，用参数列出 $Y$ 的元素、公式取相应析取即可定义 $Y$（正文已述）。
+于是 $L_{n+1}=\operatorname{Def}(L_n)=\mathcal P(L_n)=V_{n+1}$，由 $L_0=V_0=\varnothing$ 归纳得 $L_n=V_n$ 对一切 $n\in\omega$，特别有限。取并得 $L_\omega=V_\omega$。
+而 $V_\omega$ 正是遗传有限集的集合：$x\in V_\omega$ 当且仅当 $x$ 的传递闭包有限，这是累积层级的标准事实（引用前文或直接归纳：$V_n$ 中集合的秩小于 $n$ 且传递闭包包含于 $V_n$；反之传递闭包有限的集合秩有限，落在某个 $V_n$ 中）。
+结论的含义是：$L$ 与 $V$ 的分歧从 $\omega$ 之后才开始——有限世界里没有“不可定义的”子集，$\operatorname{Def}$ 与 $\mathcal P$ 的差别纯粹是无限现象。这也与上一章对照：力迫添加的新实数是 $\omega$ 的新子集，而 $L$ 缺少的恰是 $\omega$ 的大多数子集；独立性之战打在 $\mathcal P(\omega)$ 这一层。
+
 \end{document}
