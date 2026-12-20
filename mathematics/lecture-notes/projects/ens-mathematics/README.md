@@ -94,3 +94,6 @@
 
 
 随后补译原稿引理 3.1.2 的球上商差稳定性。校勘发现该引理按抽取文本的原陈述，在正特征有反例：$P(X)=X^p-X$ 在赋值环上导数首项恒定，但两组商差首项不同。因此本轮仅在特征零下证明 (iv)$\\Rightarrow$(iii)，并保留任意特征下可核验的其他蕴涵及反例说明；未将原稿的无条件等价关系照抄。源码提交 56cc00a、证明澄清提交 a27b8bf；Actions [50604413908](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50604413908) 四文档实编、工件上传与 PDF 发布成功，PDF 提交 9177665。赋值域卷更新为 38 页 A4；最终日志无 Overfull、缺字或未定义命令，仍有封面 Underfull hbox。该校勘尚待对照原 PDF 页面图像复查，新增证明也未做独立数学终审或逐页视觉验收。
+
+
+本轮进一步译编原稿 §3.1：补足简单根提升推出单位根判据，并展开“单位根判据推出可分闭包上唯一赋值延拓，再延至代数闭包”的证明链，明确使用弱逼近与赋值共轭定理。源码提交 4372b22；Actions [50607653790](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50607653790) 四文档实编、工件上传与 PDF 发布成功，PDF 提交 cfd33cf。赋值域 PDF 38 页 A4；最终日志无 Overfull、缺字或未定义命令，仍有封面 Underfull hbox。上述新增证明未独立终审，未逐页视觉检查；命题 3.1.3 的损坏条件仍不据 OCR 猜补。
