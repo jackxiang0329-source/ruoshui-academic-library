@@ -891,6 +891,91 @@ $\mathrm{RV}(K)\subseteq\mathrm{RV}(K^h)\subseteq\mathrm{RV}(L)=\mathrm{RV}(K)$�
 \paragraph{练习二：完备性判据的适用边界}
 为何不能仅由 $\mathbb Q_7$ 完备推出任意根都可提升？解：Hensel 引理要求初值满足 $v(P(a))>0$ 且 $v(P'(a))=0$，或相应 Newton 不等式。以 $P=X^2-7$、$a=0$ 为例，$P'(0)=0$，不满足条件；事实上若有根则 $2v_7(x)=1$，与值群 $\mathbb Z$ 矛盾。完备性保证符合 Hensel 假设的简单根提升，不保证所有多项式有根。
 
+\chapter{特征零下的量词消去（原稿§3.2前半）}
+本章译编原稿 §3.2.1–3.2.7。核心做法是在域 sort 之外加入多层首项 sort $\mathrm{RV}_n$，让加法的抵消信息可表达；在剩余特征零的 Hensel 域中，再用导数与 Hensel 引理控制多项式零点。
+
+\section{多层首项语言（原稿定义3.2.1）}
+语言 $\mathcal L_{\mathrm{RV}}$ 包含以下 sort 与符号：
+\begin{itemize}
+\item 域 sort $K$，带环语言 $+,-,0,\cdot,1$；
+\item 对每个正整数 $n$，有 sort $\mathrm{RV}_n$，常元 $0,1$、乘法，以及表示“首项可相加”的三元关系 $\oplus$；
+\item 映射 $\mathrm{rv}_n:K\to\mathrm{RV}_n$；
+\item 若 $n\mid m$，有自然投影 $\mathrm{rv}_{n,m}:\mathrm{RV}_m\to\mathrm{RV}_n$。
+\end{itemize}
+对赋值域 $(K,v)$，令
+\[
+\mathrm{RV}_n=\bigl(K^\times/(1+n\mathfrak m)\bigr)\sqcup\{0\},
+\]
+其中 $\mathfrak m$ 是赋值环的极大理想。非零类记录元素的赋值及模 $n\mathfrak m$ 的单位部分；零单独加入，并令 $\mathrm{rv}_n(0)=0$。乘法由域乘法诱导。关系 $\zeta_1\oplus\zeta_2\ni\zeta_3$ 表示存在 $x_i\in K$ 满足 $\mathrm{rv}_n(x_i)=\zeta_i$ 且 $x_1+x_2=x_3$。投影 $\mathrm{rv}_{n,m}$ 由 $1+m\mathfrak m\subseteq1+n\mathfrak m$ 诱导。
+
+记 $\mathrm{VF}$ 为所有赋值域在该语言中的理论；$\mathrm{Hen}_0$ 为特征零 Hensel 域的理论；$\mathrm{Hen}_{0,0}$ 为剩余特征零 Hensel 域的理论。剩余特征零蕴涵域特征零，因此本章的导数判据中每个正整数在赋值环内都是单位。
+
+\paragraph{首项层的简化（原稿注记3.2.3）}
+设剩余特征为 $p$。若 $p=0$，或 $p>0$ 且 $p\nmid(m/n)$，则 $m/n$ 在赋值环中为单位，故 $n\mathfrak m=m\mathfrak m$，投影 $\mathrm{RV}_m\to\mathrm{RV}_n$ 是同构。特别地，剩余特征零时所有 $\mathrm{RV}_n$ 都与 $\mathrm{RV}_1$ 自然同构。若剩余特征为正素数 $p$，则 $\mathrm{RV}_n$ 只取决于 $p$ 在 $n$ 中的指数：写 $n=p^ku$ 且 $u$ 为单位，有 $n\mathfrak m=p^k\mathfrak m$。因此正剩余特征时不同的首项层主要记录 $p$ 次幂尺度的精细差别。
+
+\section{首项和及多项式的首项值（原稿记号3.2.4）}
+设 $\zeta_0,\ldots,\zeta_{r-1}\in\mathrm{RV}$。定义
+\[
+\bigoplus_{i<r}\zeta_i
+=\left\{\mathrm{rv}\!\left(\sum_{i<r}x_i\right):
+              \mathrm{rv}(x_i)=\zeta_i\right\}.
+\]
+若该集合只有一个元素 $\xi$，就称首项和有确定值，并写作 $\bigoplus_{i<r}\zeta_i=\xi$。若 $P(X)=\sum_i a_iX^i\in K[X]$ 且 $\zeta\in\mathrm{RV}$，定义
+\[
+\mathrm{rv}(P)(\zeta)=\bigoplus_i \mathrm{rv}(a_i)\zeta^i .
+\]
+这是所有满足 $\mathrm{rv}(x)=\zeta$ 的 $x$ 所能产生的 $P(x)$ 首项的集合；若有抵消，集合可能不止一个元素，甚至含零。
+
+\section{首项和的二分性（原稿引理3.2.5）}
+令 $\gamma=\min_{i<r}v(\zeta_i)$。则恰有下列两种情况之一：
+\begin{enumerate}
+\item $\displaystyle\bigoplus_{i<r}\zeta_i=\{\xi\in\mathrm{RV}:v(\xi)>\gamma\}$；
+\item 首项和是单点集 $\{\xi\}$，且 $v(\xi)=\gamma$。
+\end{enumerate}
+证明：若存在代表元 $x_i$ 使 $v(\sum_i x_i)=\gamma$，任意其他代表元可写成 $x_i(1+\epsilon_i)$，其中 $\epsilon_i\in\mathfrak m$。和的改变量 $\sum_i x_i\epsilon_i$ 的赋值严格大于 $\gamma$，所以总和首项不变，得到第二种情况。
+
+反之，若所有代表元之和的赋值都严格大于 $\gamma$，取 $i_0$ 使 $v(x_{i_0})=\gamma$。给定任意 $z\in K$ 满足 $v(z)>\gamma$，令
+\[
+\epsilon=\frac{z-\sum_i x_i}{x_{i_0}}\in\mathfrak m.
+\]
+将 $x_{i_0}$ 换成 $x_{i_0}(1+\epsilon)$，其首项不变，而新的和恰为 $z$。因此每个赋值大于 $\gamma$ 的首项都能实现，得到第一种情况。两种情况不能同时成立，因为第二种的唯一和首项赋值等于 $\gamma$，第一种中所有元素的赋值均严格大于 $\gamma$。
+
+\section{根的首项由导数控制（原稿引理3.2.6）}
+设 $M\models\mathrm{Hen}_{0,0}$，$P\in K(M)[X]$，$\alpha\in\mathrm{RV}(M)$。以下两条件等价：
+\begin{enumerate}
+\item 存在 $0\le n\le\deg P$，使 $0\in\mathrm{rv}(P^{(n)})(\alpha)$；
+\item 存在这样的 $n$ 及 $a\in K(M)$，满足 $P^{(n)}(a)=0$ 且 $\mathrm{rv}(a)=\alpha$。
+\end{enumerate}
+若 $\alpha=0$，其原像只有 $0$，结论直接化为 $P^{(n)}(0)=0$。以下设 $\alpha\ne0$，取 $a$ 使 $\mathrm{rv}(a)=\alpha$。
+
+第二项推出第一项是定义的直接结果。反过来，取使第一项成立的最大 $n$，将 $P$ 换成 $P^{(n)}$，于是
+$0\in\mathrm{rv}(P)(\alpha)$，而 $0\notin\mathrm{rv}(P')(\alpha)$。写
+$P(X)=\sum_i c_iX^i$，并令
+\[
+\gamma=\min_i\{v(c_i)+i\,v(a)\}.
+\]
+由引理 3.2.5，$v(P(a))>\gamma$。另一方面，$0\notin\mathrm{rv}(P')(\alpha)$ 意味着导数在该首项类上的首项和为唯一且赋值取最小值。由于剩余特征为零，$v(i)=0$，故
+\[
+v(P'(a))=\min_{i>0}\{v(c_i)+(i-1)v(a)\}.
+\]
+若 $v(c_0)<v(P'(a))+v(a)$，则 $P(a)$ 的常数项是唯一最低赋值项，不可能有 $v(P(a))>\gamma$。所以
+$\gamma=v(P'(a))+v(a)$，从而
+\[
+v(P(a))>v(P'(a))+v(a).
+\]
+在球 $\{x:v(x-a)>v(a)\}$ 上，所有元素有同一首项 $\alpha$；引理 3.2.5 还表明 $P'$ 的首项在该球上恒定。由 §3.1 的商差引理和 Hensel 根提升判据 (ix)，存在 $c$ 满足 $P(c)=0$ 且 $v(c-a)>v(a)$。因此 $\mathrm{rv}(c)=\alpha$，证毕。
+
+\paragraph{条件与依赖}
+此处使用的是剩余特征零，而不仅是域特征零：关键等式 $v(i)=0$ 对所有 $i>0$ 都要成立。Hensel 提升一步使用 §3.1 的一般球上判据；其商差稳定性在正特征不作无条件使用。
+
+\section{伪柯西滤子上的二分结论（原稿推论3.2.7）}
+设 $M\models\mathrm{Hen}_{0,0}$，$P\in K(M)[X]$，$\mathcal B$ 是域 sort 上的伪柯西滤子。则以下至少一个成立：
+\begin{enumerate}
+\item 存在 $0\le n\le\deg P$，使 $P^{(n)}$ 的某个根是 $\mathcal B$ 的聚点；于是 $0\in\overline{P^{(n)}}{}_{*}\mathcal B$；
+\item $\mathrm{rv}\circ P$ 在 $\mathcal B$ 的某个滤子基上为常值。
+\end{enumerate}
+证明：若 $P$ 为常值多项式，第二项立即成立。否则令 $X$ 为 $P,P',\ldots,P^{(\deg P)}$ 的所有根组成的有限集。因 $P^{(\deg P-1)}$ 为一次多项式，$X\ne\varnothing$。若没有 $X$ 中元素是 $\mathcal B$ 的聚点，可取 $b\in\mathcal B$ 与 $X$ 不交。选 $a\in X$，使 $v(b-a)$ 在 $X$ 中最大，并将 $b$ 缩到开球半径 $v(b-a)$。于是 $b$ 落在首项纤维 $\mathrm{rv}^{-1}(\alpha)$ 的一个平移中。令 $Q(X)=P(X+a)$。由选取方式，$Q$ 的各阶导数在该首项纤维上都没有根；引理 3.2.6 说明相应多项式首项和均不含零。再由引理 3.2.5，$\mathrm{rv}(Q)$ 在该纤维上为常值，从而 $\mathrm{rv}(P)$ 在 $b$ 上为常值。由于 $b\in\mathcal B$，即得第二项。
+
 \chapter{Hensel 引理与简单根提升}
 \section{完备离散赋值环中的 Newton 迭代（原创导读）}
 设 $(A,\mathfrak m)$ 为完备分离的离散赋值环，极大理想 $\mathfrak m=(\pi)$，分式域为 $K$。对 $f\in A[X]$，若 $a_0\in A$ 满足
