@@ -310,7 +310,7 @@ def round3_choice_contents():
         '3-XZ004': '2e9a26a541623dda1446',
         '3-XZ005': '94fc5cc17ac51f67ec6b',
         '3-XZ006': '3c84a444e8f04834a3b9',
-        '3-XZ007': '8a38323ec17927ac2d5c',
+        '3-XZ007': '8e0e25af191614c97e3a',
         '3-XZ008': '068b21762a0c5c7955d6',
         '3-XZ009': '9bd2d7b04cefa9be64a0',
         '3-XZ010': 'e724b317e0a6f8408503',
@@ -326,7 +326,7 @@ def round3_choice_contents():
         '4-XZ001': 'f9f01f5beed52e171f40',
         '4-XZ002': 'ef31a316b11fce229caa',
         '4-XZ003': '84f31cbe406f25a5377d',
-        '4-XZ004': '9462c9600053c644cc99',
+        '4-XZ004': 'a7ab3eab19bd93e48a0a',
         '4-XZ005': '592392639e4fb01781d3',
         '4-XZ006': 'a799d17e42b8a17f3091',
         '4-XZ007': '4a5b06b0ed4b54b09e99',
@@ -3445,6 +3445,275 @@ def round10_checks():
     _wrapped_n10c6()(ck)
     return c
 
+def _r11_n11c16():
+    def run(ck):
+        from itertools import product, permutations
+        from fractions import Fraction as F
+        import random
+        import sympy as s
+        def det3(t):
+            a,b,c,d,e,f,g,h,i=t
+            return a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g)
+        # 采用原三阶行列式直接算符号，全部取值均为有理数。
+        for k in range(-139,140):
+            t=F(k,130); a,b=F(3,5),F(5,13)
+            d=det3((1,a,t,a,1,b,t,b,1))
+            ck("1-PD004", (abs(t)<1 and d<0)==(-1<t<F(-33,65) or F(63,65)<t<1))
+            ck("1-PD004",(d==0)==(t in [F(-33,65),F(63,65)]))
+        masks=set()
+        for v in product((-1,0,1),repeat=9):
+            if det3(v): continue
+            if any(v[3*r+i]*v[3*s0+j]==v[3*r+j]*v[3*s0+i]
+                   for r,s0 in ((0,1),(0,2),(1,2))
+                   for i,j in ((0,1),(0,2),(1,2))): continue
+            z=[divmod(i,3) for i,x in enumerate(v) if x==0]
+            ck("1-PD013",len(set(x for x,y in z))==len(z)==len(set(y for x,y in z)) and len(z)<=3)
+            if len(z)==3: masks.add(tuple(y for x,y in sorted(z)))
+        ck("1-PD013",masks==set(permutations(range(3))))
+        rng=random.Random(474127)
+        for m in range(1,5):
+            J=s.eye(m)[:,::-1]
+            for trial in range(12):
+                B=s.Matrix(m,m,lambda i,j:rng.randint(-3,3))
+                C=s.Matrix(m,m,lambda i,j:rng.randint(-3,3)) if trial>1 else ((-1)**trial)*B*J
+                top=B.row_join(C)
+                A=top.col_join(-top[::-1,::-1])
+                ck("1-ZM010",A[::-1,::-1]==-A and A.det()==(-1)**m*(B+C*J).det()*(B-C*J).det())
+        for n in (1,3,5,7):
+            U=s.Matrix(n,n,lambda i,j:rng.randint(-2,2))
+            ck("1-ZM010",(U-U[::-1,::-1]).det()==0)
+        for tick in range(5,20):
+            t=s.Rational(tick,4)
+            R=s.eye(5)[::-1,:]-s.eye(5)
+            M=R.col_join(s.ones(1,5)).col_join(s.Matrix([[0,1,t,5,6]]))
+            bs=[s.Matrix([1,0,-2,0,1]),s.Matrix([0,1,-2,1,0])] if t==3 else [s.Matrix([1,-1,0,-1,1])]
+            ck("6-TK007",all(M*x==s.zeros(M.rows,1) for x in bs) and s.Matrix.hstack(*bs).rank()==len(bs)==5-M.rank())
+        # 直接在二维读出矩阵上检验压缩条件、两条校准与等距性质。
+        accepted=0
+        for den in (1,2,5):
+            for a,b,c,d in product(range(-den,den+1),repeat=4):
+                p=den**2-a*a-c*c; q=den**2-b*b-d*d; h=a*b+c*d
+                if min(p,q)<0 or p*q<h*h: continue
+                u=(a*a+c*c==den**2)
+                v=((3*a+4*b)**2+(3*c+4*d)**2==25*den**2)
+                if u and v:
+                    accepted+=1
+                    ck("6-PD004",p==q==h==0 and abs(a*d-b*c)==den**2)
+        ck("6-PD004",accepted>20)
+        T=s.diag(1,s.Rational(1,2),1)
+        ck("6-PD004",T*s.eye(3)[:,0]==s.eye(3)[:,0] and T[2,2]!=0 and (T.inv()*s.eye(3)[:,1])[1]>1)
+    return run
+
+def _r11_n11c2():
+    def run(ck):
+        from fractions import Fraction as F
+        from itertools import product
+        def mm(A,B):
+            return tuple(tuple(sum(x*y for x,y in zip(row,col)) for col in zip(*B)) for row in A)
+        def tp(A):
+            return tuple(zip(*A))
+        def sym(A):
+            return tp(A)==A
+        def mv(A,v):
+            return tuple(sum(x*y for x,y in zip(row,v)) for row in A)
+
+        # Recover rather than assume nonnegative inputs; exercise the forward cumulative operator twice.
+        q='2-TK005'
+        S=tuple(tuple(int(i>=j) for j in range(6)) for i in range(6))
+        YY=mm(S,S)
+        seen=set()
+        for a2 in range(4,19):
+            for b2 in range(a2,19):
+                c2=30-a2-b2
+                if not b2<=c2<=18:
+                    continue
+                a,b,c=(F(x,2) for x in (a2,b2,c2))
+                ds=(1,2,a,b,c,9)
+                x=tuple(v-w for v,w in zip(ds,(0,)+ds))
+                y=mv(YY,x)
+                ck(q,min(x)>=0 and (y[0],y[1],y[4],y[5])==(1,3,18,27))
+                ans=x[4]-x[3]
+                ck(q,ans==15-3*b and F(-9,2)<=ans<=6)
+                seen.add(ans)
+        ck(q,min(seen)==F(-9,2) and max(seen)==6)
+        for l in (F(1,7),F(4,7),F(13,23)):
+            lo=(3,3,9); hi=(2,F(13,2),F(13,2))
+            a,b,c=(i*l+j*(1-l) for i,j in zip(lo,hi))
+            ds=(1,2,a,b,c,9)
+            x=tuple(v-w for v,w in zip(ds,(0,)+ds))
+            ck(q,min(x)>=0 and mv(YY,x)[4:]==(18,27) and x[4]-x[3]==6*l-F(9,2)*(1-l))
+
+        q='2-PD006'
+        for t in [F(1,10),F(1,2),F(1),F(199,100),F(2),F(201,100),F(7,2),F(100)]:
+            A=((1,2,0),(0,1,1),(1,0,t))
+            d=tuple(F(x,t+2) for x in (2-t,t,2))
+            ck(q,mv(A,d)==(1,1,1))
+            ck(q,(min(d)>0)==(t<2) and all(d)==(t!=2))
+            det=A[0][0]*(A[1][1]*A[2][2]-A[1][2]*A[2][1])-A[0][1]*(A[1][0]*A[2][2]-A[1][2]*A[2][0])
+            ck(q,det==t+2 and det!=0)
+
+        q='2-PD009'
+        B=((1,0,0),(0,1,0),(0,0,0))
+        vals=[((a,b,0),(b,c,0),(0,0,z)) for a,b,c,z in product((0,1),repeat=4)]
+        symcases=set()
+        for A,C in product(vals,repeat=2):
+            full=mm(A,C)
+            thin=mm(A,mm(B,C))
+            ck(q,mm(A,B)==mm(B,A) and mm(B,C)==mm(C,B))
+            ck(q,sym(thin)==sym(full))
+            symcases.add(sym(full))
+        ck(q,symcases=={True,False})
+        swap=((0,0,1),(0,1,0),(1,0,0))
+        ck(q,sym(swap) and not sym(mm(B,swap)) and mm(B,swap)!=mm(swap,B))
+
+        q='2-JS016'
+        def mean(pts): return tuple(F(sum(col),len(pts)) for col in zip(*pts))
+        def scatter(pts):
+            mu=mean(pts)
+            return tuple(tuple(sum((x[i]-mu[i])*(x[j]-mu[j]) for x in pts) for j in range(2)) for i in range(2))
+        r1=((1,0),(0,1),(-1,-1));r2=((1,0),(-1,0),(0,1),(0,-1),(0,0))
+        ck(q,[k for k in range(1,8) if F(8*k,8-k)==F(24,5)]==[3])
+        for h,z in ((F(1,2),F(17,5)),(F(-1,2),F(-7,5))):
+            p=tuple((3+a,1+h+b) for a,b in r1)
+            r=tuple((F(7,5)+a,1-F(3,5)*h+b) for a,b in r2)
+            ck(q,mean(p+r)==(2,1) and mean(p)==(3,1+h) and mean(r)==(F(7,5),1-F(3,5)*h))
+            W1=scatter(p);W2=scatter(r)
+            ck(q,tuple(tuple(W1[i][j]+W2[i][j] for j in range(2)) for i in range(2))==((4,1),(1,4)))
+            ck(q,scatter(p+r)==((F(44,5),z),(z,F(26,5))))
+    return run
+
+def _r11_n11c35():
+    def run(ck):
+        from fractions import Fraction as F
+        from itertools import combinations,product
+        from sympy import Matrix,eye,symbols,simplify,sqrt,diag
+        # Literal two-row data: read pivot positions by Gaussian elimination.
+        for t in [F(k,3) for k in range(-15,16)]:
+            L=Matrix([[-t*(t-1),1,0],[-t*(t+1),0,1]])
+            A=Matrix([[1,2,0,1,0],[0,0,1,1,0],[0,0,0,0,1]])
+            actual=tuple(i+1 for i in (L*A).rref()[1])
+            ck('3-XZ007',actual==((3,5) if t==0 else (1,5) if t==-1 else (1,3)))
+        # Compare the sign criterion with a literal linear minimax solve: every
+        # feasible vertex comes from three tight signed measurement constraints.
+        nodes=(0,1,3,6)
+        masks=list(product(range(4),(-1,1)))
+        systems=[]
+        for qs in combinations(masks,3):
+            T=Matrix([[1,nodes[i],s] for i,s in qs])
+            if T.det()!=0:
+                U=T.inv()
+                systems.append((tuple(i for i,s in qs),[[F(U[i,j]) for j in range(3)] for i in range(3)]))
+        for y in product((-1,0,1),repeat=4):
+            val=max(map(abs,y))
+            if not val:continue
+            alternate=any(y[i]==y[k] and y[i]==-y[j] and abs(y[i])==val for i,j,k in combinations(range(4),3))
+            def vertexvals():
+                for q,inv in systems:
+                    a,b,e=(sum(c*y[j] for c,j in zip(row,q)) for row in inv)
+                    if e>=0 and all(abs(yy-a-b*t)<=e for t,yy in zip(nodes,y)):
+                        yield (a,b,e)
+            verts=list(vertexvals()); optimum=min(e for a,b,e in verts)
+            ck('3-PD018',(optimum==val)==alternate)
+            if alternate:ck('3-PD018',{(a,b) for a,b,e in verts if e==val}=={(0,0)})
+        # Reconstruct each admissible two-channel block and expand the full spectrum.
+        z=symbols('z')
+        for t in [F(k,2) for k in range(-12,17)]+[2-2*sqrt(2),2+2*sqrt(2)]:
+            delta=simplify(t*t-4*t-4); permitted=(t<=2-2*sqrt(2)) or (t>=2+2*sqrt(2))
+            ck('5-TK003',bool(delta>=0)==bool(permitted))
+            if delta<0:continue
+            u,v=(t+sqrt(delta))/2,(t-sqrt(delta))/2
+            ck('5-TK003',len({(u,v),(v,u)})==(1 if delta==0 else 2))
+            for i,j in {(u,v),(v,u)}:
+                A=Matrix([[i,1,0],[1,j,0],[0,0,2]])
+                ck('5-TK003',simplify(A.charpoly(z).as_expr()-(z-2)*(z*z-t*z+t))==0)
+                ck('5-TK003',bool(i>0 and simplify(i*j-1)>0)==bool(t>=2+2*sqrt(2)))
+        # A real-rooted polynomial without a zero root has its positive-root
+        # count equal to its sign variations (zero coefficients skipped).
+        seen=set()
+        for entries in product((-1,0,1),repeat=6):
+            B=Matrix.zeros(4)
+            for val,(i,j) in zip(entries,combinations(range(4),2)):B[i,j]=B[j,i]=val
+            coeffs=B.charpoly(z).all_coeffs()
+            d=coeffs[-1]
+            if d==0:continue
+            trace3=(B**3).trace()
+            signs=[1 if c>0 else -1 for c in coeffs if c]
+            pos=sum(a!=b for a,b in zip(signs,signs[1:]))
+            ck('5-PD015',d>0 or trace3!=0)
+            ck('5-PD015',pos==(2 if d>0 else 1 if trace3>0 else 3))
+            seen.add(pos)
+        ck('5-PD015',seen=={1,2,3})
+    return run
+
+def _r11_n11c4():
+    def run(ck):
+        from itertools import product
+        from sympy import Matrix, zeros, eye
+        # Generate complete tilings cell by cell rather than assuming aligned pairs.
+        for m in range(2, 6):
+            n = 2*m
+            edges = [(j,n+j) for j in range(n)] + [(r*n+j,r*n+j+1) for r in range(2) for j in range(n-1)]
+            by_cell = [[] for _ in range(2*n)]
+            for edge,(u,v) in enumerate(edges):
+                by_cell[u].append((v,edge)); by_cell[v].append((u,edge))
+            groups = {}
+            def tilings(mask, chosen):
+                if mask == (1<<(2*n))-1:
+                    row=[int(i in chosen) for i in range(len(edges))]
+                    h=sum(row[n:])
+                    ck('4-TK003', h%2==0)
+                    groups.setdefault(h//2,[]).append(row)
+                    return
+                u=next(j for j in range(2*n) if not mask>>j&1)
+                for v,i in by_cell[u]:
+                    if not mask>>v&1:
+                        tilings(mask|(1<<u)|(1<<v),chosen+(i,))
+            tilings(0,())
+            for k in range(m+1):
+                ck('4-TK003', Matrix(groups[k]).rank()==(1 if k in (0,m) else 2*m-1))
+        normals=list(product((-1,1), repeat=4))
+        for a in product((-3,-2,-1,1,2,3), repeat=4):
+            h=sum(sum(u*v for u,v in zip(a,x))==0 for x in normals)
+            counts=sorted([abs(u) for u in a])
+            ck('4-XZ004', h<=6 and (h==6)==(counts[0]==counts[-1]))
+            ck('4-XZ004', (h==4)==(counts[0]==counts[1]<counts[2]==counts[3]))
+        ck('4-XZ004', len({tuple(v*a[0] for v in a) for a in normals})==8)
+        def instrument(t):
+            return Matrix([[1,0,1,1],[0,1,1,1],[1,1,t,1]])
+        for t in range(-3,4):
+            G=instrument(t)
+            for k in range(-10,11):
+                ck('4-JS015', (G.col_join(Matrix([[1,1,k,0]])).rank()==G.rank())==(k==2*(t-1)))
+            for s in range(-3,4):
+                # Two independently biased measurements: a five-column original system.
+                A=G.row_join(zeros(3,1)).col_join(instrument(s)[:,:3].row_join(zeros(3,1)).row_join(eye(3)[:,0]+eye(3)[:,1]+eye(3)[:,2]))
+                ck('4-JS015', (all(z[:3,0]==zeros(3,1) for z in A.nullspace()))==(s!=t))
+                if s!=t:
+                    f=A*Matrix([2*t-s,4-t,2*s+1,t*s,1-t])
+                    u,v=2*f[2]-f[0]-f[1],2*f[5]-f[3]-f[4]
+                    z=(v-u)/(2*(s-t)); S=u-2*(t-1)*z; D=f[0]-f[1]
+                    ck('4-JS015', ((S+D)/2,(S-D)/2,z)==(2*t-s,4-t,2*s+1))
+        E=eye(6); A=E[:,:2]; B=E[:,2:5]
+        for p,q in product(range(-2,3),repeat=2):
+            C=(E[:,2]+p*E[:,0]+q*E[:,1]).row_join(E[:,5])
+            ck('4-PD007', [A.rank(),A.row_join(B).rank(),A.row_join(C).rank(),A.row_join(B).row_join(C).rank()]==[2,5,4,6])
+            # Independent count of B coefficients representable using both A and C.
+            relations=B.row_join(-A).row_join(-C).nullspace()
+            match=Matrix.hstack(*(v[:3,0] for v in relations))
+            ck('4-PD007', match.rank()==1 and (B.rank()+C.rank()-B.row_join(C).rank()==0)==bool(p or q))
+    return run
+
+def round11_checks():
+    c=Counter()
+    def ck(k, cond):
+        assert k in rows and bool(cond), k
+        c[k]+=1
+    _r11_n11c16()(ck)
+    _r11_n11c2()(ck)
+    _r11_n11c35()(ck)
+    _r11_n11c4()(ck)
+    return c
+
 if __name__=='__main__':
     data();round2_baseline_revisions();round2_new();round3_choice_contents();round3_revised();round4_revised()
     print(f'{sum(count.values())} 个独立符号/整数复算与选项断言，涉及 {len(count)} 个题号。未列题目以逐题审校表为准。')
@@ -3459,3 +3728,5 @@ if __name__=='__main__':
     print(f'第九批新增精确断言：{sum(r9.values())} 项，涉及 {len(r9)} 道')
     rz=round10_checks()
     print(f'第10批新增精确断言：{sum(rz.values())} 项，涉及 {len(rz)} 道')
+    r11=round11_checks()
+    print(f'第11批新增精确断言：{sum(r11.values())} 项，涉及 {len(r11)} 道')
