@@ -12,6 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 VENDOR = ROOT.parents[2] / 'vendor' / 'elegantbook' / '4.7'
+SERIES = ROOT.parents[2] / 'vendor' / '500-series' / 'series-layout.tex'
 TYPES = dict(TK='填空', XZ='单项选择', PD='判断', JS='计算', ZM='证明')
 CHAPTER = {8:'向量代数与空间解析几何', 9:'多元函数微分法及其应用',
            10:'重积分', 11:'曲线积分与曲面积分', 12:'无穷级数'}
@@ -385,6 +386,7 @@ def typeset(items,job,pagebreaks=(),closing=()):
         shutil.rmtree(job)
     job.mkdir()
     shutil.copy2(ROOT/'main.tex',job/'main.tex')
+    shutil.copy2(SERIES, job/'series-layout.tex')
     edition = r'\newcommand{\ExampleCount}{'+str(len(items))+'}'+'\n'
     if len(items)==500:
         edition += r'\newcommand{\CompleteVolume}{}'+'\n'

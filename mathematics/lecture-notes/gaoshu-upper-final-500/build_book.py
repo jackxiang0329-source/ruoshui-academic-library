@@ -16,6 +16,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 PROJECT = Path("mathematics/lecture-notes/gaoshu-upper-final-500")
 VENDOR = Path("vendor/elegantbook/4.7")
+SERIES = Path("vendor/500-series/series-layout.tex")
 TEMPLATE_BLOBS = {
     "elegantbook.cls": "ad8bb9ce1d0669c8846cc90708901b823aedb72e",
     "LICENSE": "22443139013ab40db49fd63c293bd28363c3548b",
@@ -45,6 +46,7 @@ def project_hashes():
         if hashlib.sha1(f"blob {len(payload)}\0".encode() + payload).hexdigest() != expected:
             fail("共享模板版本不符，请检出仓库指定的 ElegantBook 4.7：" + name)
         h[str(VENDOR / name)] = hashlib.sha256(payload).hexdigest()
+    h[str(SERIES)] = digest(ROOT.parents[2] / SERIES)
     return h
 
 
@@ -120,6 +122,10 @@ def materialize(work):
     for name in TEMPLATE_BLOBS:
         shutil.copyfile(ROOT.parents[2] / VENDOR / name, vendor / name)
     (stage / "elegantbook.cls").symlink_to("../../../vendor/elegantbook/4.7/elegantbook.cls")
+    shared = work / SERIES
+    shared.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT.parents[2] / SERIES, shared)
+    shutil.copyfile(shared, stage / "series-layout.tex")
     return stage, count
 
 
@@ -142,7 +148,7 @@ def verify_checkout(commit):
         fail("--source-commit 需要完整 Git SHA")
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     dirty = subprocess.check_output(
-        ["git", "status", "--porcelain", "--untracked-files=no", "--", ".", str(ROOT.parents[2] / VENDOR)],
+        ["git", "status", "--porcelain", "--untracked-files=no", "--", ".", str(ROOT.parents[2] / VENDOR), str(ROOT.parents[2] / SERIES)],
         cwd=ROOT, text=True)
     if head != commit or dirty.strip():
         fail("提交号与干净项目及共享模板不匹配，不能绑定审校包")

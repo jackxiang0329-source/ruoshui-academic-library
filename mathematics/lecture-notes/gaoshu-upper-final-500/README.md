@@ -18,7 +18,7 @@
 
 ## 维护命令
 
-请检出完整仓库以取得共享 ElegantBook 4.7。构建需要 Python、SymPy、PyMuPDF、Node.js、Poppler、XeLaTeX 和项目中文字体（Windows 建议用 WSL）。不要修改题源的五对分隔标记。生成的拆分题源、题号索引和字符相似度筛查不再提交，均可再生。
+请检出完整仓库以取得共享 ElegantBook 4.7 和四册通用版式文件 `vendor/500-series/series-layout.tex`。统一版式只管封面、书名页与公共配色；题目、解析、难度台账与导航结构仍由本册维护。构建需要 Python、SymPy、PyMuPDF、Node.js、Poppler、XeLaTeX 和项目中文字体（Windows 建议用 WSL）。不要修改题源的五对分隔标记。生成的拆分题源、题号索引和字符相似度筛查不再提交，均可再生。
 
 | 要做的事 | 在项目目录执行 |
 | --- | --- |

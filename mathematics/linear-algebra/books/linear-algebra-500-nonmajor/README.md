@@ -25,7 +25,7 @@
 ## 阅读与构建
 
 - 试题与解答分开排版，题号可双向跳转。解答按「答案、切入点、推导」呈现：切入点说明从哪个条件入手，推导保留计算、判定和反例。章节次序与教材一致；前言说明适用于期末、考研和拓展，选题仍以授课或赛事大纲为准。
-- 读者版使用中文选择题点读、独行长选项、疏排与题头留白。封面十幅矢量小图无需单独文件；正文水印为「公众号：三千弱水杂谈」。
+- 读者版使用中文选择题点读、独行长选项、疏排与题头留白。封面与扉页采用四册统一的深蓝金版式，图案由矢量绘制；正文浅色题头及解答提示底纹对应两个篇章，正文水印为「公众号：三千弱水杂谈」。
 - 唯一题源为 `problems.txt`：每行是题号、章号、题型、难度、考点、题面、答案、详解。分隔符为竖线，公式绝对值使用 `\lvert`、`\rvert`。固定既有题号；每章按五类独立编号。
-- `python build_book.py --check` 核对题源、计划上限与独立数学回归。`python build_book.py` 使用仓库共享 ElegantBook 4.7、XeLaTeX 实际连编两遍，核对全书题头链接与书签，生成 `build/linear-algebra-500-current.pdf` 及 `build/result.json`。本地需要中文 TeX 字体及 Python 的 `sympy`、`PyMuPDF`、`pypdf`。
+- `python build_book.py --check` 核对题源、计划上限与独立数学回归。`python build_book.py` 使用仓库共享 ElegantBook 4.7、`vendor/500-series/series-layout.tex` 与 XeLaTeX 实际连编两遍，核对全书题头链接与书签，生成 `build/linear-algebra-500-current.pdf` 及 `build/result.json`。本地需要中文 TeX 字体及 Python 的 `sympy`、`PyMuPDF`、`pypdf`。
 - 本书已收齐 500 例。分档看关键转化与论证，而不看计算长度：压轴题应要求辨认非直接的结构、处理临界分支或给出锐界构造；较难综合题也须串联教材方法。独立试做用于校验分档，不等同于真实读者测评。既有数学讲义不移入本册。

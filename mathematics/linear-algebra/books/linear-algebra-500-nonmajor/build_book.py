@@ -354,6 +354,7 @@ def typeset(items,job,pagebreaks=(),closing=()):
         shutil.rmtree(job)
     job.mkdir()
     shutil.copy2(ROOT/'main.tex',job/'main.tex')
+    shutil.copy2(ROOT.parents[3]/'vendor'/'500-series'/'series-layout.tex',job/'series-layout.tex')
     edition = r'\newcommand{\ExampleCount}{'+str(len(items))+'}'+'\n'
     if len(items)==500:
         edition += r'\newcommand{\CompleteVolume}{}'+'\n'

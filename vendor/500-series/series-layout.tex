@@ -1,0 +1,100 @@
+% Shared visual identity for the Ruoshui 500-example series.
+% Original artwork and macros; reference sample is not a build dependency.
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\definecolor{SeriesInk}{HTML}{162F55}
+\definecolor{SeriesGold}{HTML}{B78336}
+\definecolor{SeriesTint}{HTML}{E9EEF7}
+\definecolor{SeriesHint}{HTML}{F8F1E4}
+\definecolor{SeriesRule}{HTML}{C8D3E2}
+\definecolor{SeriesSlate}{HTML}{4A5D76}
+\definecolor{SeriesCoverGold}{HTML}{E0B56D}
+
+\newcommand{\SeriesGraphiccalcupper}{%
+  \draw[white,opacity=.31,->] (-3.1,0)--(3.15,0);
+  \draw[white,opacity=.31,->] (-2.75,-1.2)--(-2.75,2.25);
+  \fill[SeriesCoverGold,opacity=.15] (-1.7,0)--plot[domain=-1.7:1.72,samples=32] (\x,{.27*\x*\x+.34*\x+.3})--(1.72,0)--cycle;
+  \draw[SeriesCoverGold,line width=.85pt] plot[domain=-2.55:2.45,samples=45] (\x,{.27*\x*\x+.34*\x+.3});
+  \draw[white,opacity=.57,dashed] (-1.7,0)--(-1.7,.502) (1.72,0)--(1.72,1.684);
+  \draw[white,line width=.52pt] (-.25,-.2)--(2.3,1.37);
+}
+\newcommand{\SeriesGraphiccalclower}{%
+  \foreach \r in {.65,1.1,1.56,2.02,2.48} {
+    \draw[SeriesCoverGold,opacity=.68,line width=.55pt,rotate=23] (0,0) ellipse ({1.05*\r} and {.52*\r});
+  }
+  \draw[white,opacity=.56,->] (0,0)--(.28,2.28);
+  \draw[white,opacity=.38,->] (0,0)--(2.96,-.45);
+  \draw[white,opacity=.38,->] (0,0)--(-2.74,-1.55);
+  \draw[white,opacity=.42,dashed] (.28,2.12) .. controls (1.15,1.94) and (2,-.14) .. (1.88,-.65);
+}
+\newcommand{\SeriesGraphiclinear}{%
+  \begin{scope}[rotate=22]
+    \draw[white,opacity=.22] (0,0) circle[radius=1.38];
+    \draw[white,opacity=.24] (-2.85,0)--(2.85,0) (0,-1.57)--(0,1.57);
+    \draw[SeriesCoverGold,line width=.85pt] (0,0) ellipse (2.73 and 1.03);
+    \draw[SeriesCoverGold,->,line width=.7pt] (0,0)--(2.48,.43);
+    \draw[white,->,line width=.72pt] (0,0)--(-.7,1.145);
+    \fill[SeriesCoverGold] (0,0) circle[radius=1.4pt];
+  \end{scope}
+}
+\newcommand{\SeriesGraphicprobability}{%
+  \draw[white,opacity=.35,->] (-3.05,0)--(3.08,0);
+  \draw[white,opacity=.35,->] (-2.89,-.33)--(-2.89,2.22);
+  \fill[SeriesCoverGold,opacity=.16] (.74,0)--plot[domain=.74:2.75,samples=30] (\x,{1.9*exp(-.56*\x*\x)})--(2.75,0)--cycle;
+  \draw[SeriesCoverGold,line width=.86pt] plot[domain=-2.76:2.76,samples=47] (\x,{1.9*exp(-.56*\x*\x)});
+  \draw[white,opacity=.61,densely dashed] (.74,0)--(.74,1.399);
+  \foreach \u/\v in {-2.46/.19,-1.7/.58,-.86/1.22,.01/1.9,.88/1.24,1.69/.66,2.46/.17}
+    {\fill[white,opacity=.74] (\u,\v) circle[radius=1.13pt];}
+}
+\newcommand{\SeriesCover}[5]{%
+ \begin{titlepage}%
+ \thispagestyle{empty}%
+ \begin{tikzpicture}[remember picture,overlay]
+ \fill[SeriesInk] (current page.south west) rectangle (current page.north east);
+ \begin{scope}
+ \clip (current page.south west) rectangle (current page.north east);
+ \foreach \k in {-28,...,25} {%
+   \draw[white,opacity=.06,line width=.28pt]
+     ([xshift=\k*13mm]current page.south west)--++(233mm,342mm);
+   \draw[white,opacity=.042,line width=.28pt]
+     ([xshift=\k*13mm]current page.south west)--++(-104mm,355mm);}
+ \end{scope}
+ \coordinate (start) at ([xshift=.124\paperwidth]current page.north west);
+ \node[anchor=west,inner sep=0pt,text=SeriesCoverGold,font=\sffamily\bfseries\small]
+    at ([yshift=-.113\paperheight]start) {#1};
+ \draw[SeriesCoverGold,line width=.95pt] ([yshift=-.143\paperheight]start)--++(.117\paperwidth,0);
+ \node[anchor=west,inner sep=0pt,text=white,font=\sffamily\bfseries\fontsize{34}{40}\selectfont]
+    at ([yshift=-.244\paperheight]start) {#2};
+ \node[anchor=west,inner sep=0pt,text=SeriesCoverGold,font=\sffamily\fontsize{22}{30}\selectfont]
+    at ([yshift=-.319\paperheight]start) {#3};
+ \begin{scope}[shift={([xshift=.668\paperwidth,yshift=-.609\paperheight]current page.north west)},scale=1.14]
+   \csname SeriesGraphic#5\endcsname
+ \end{scope}
+ \draw[white,opacity=.31,line width=.42pt] ([yshift=-.812\paperheight]start)--++(.752\paperwidth,0);
+ \node[anchor=west,inner sep=0pt,text=white,font=\sffamily\bfseries\large]
+    at ([yshift=-.856\paperheight]start) {#4};
+ \node[anchor=west,inner sep=0pt,text=white!74!SeriesInk,font=\sffamily\small]
+    at ([yshift=-.898\paperheight]start) {期末复习\quad 竞赛训练\quad 拓展学习};
+ \end{tikzpicture}
+ \null\vfill
+ \end{titlepage}%
+}
+\newcommand{\SeriesTitlePage}[4]{%
+ \begin{titlepage}\thispagestyle{empty}%
+ \vspace*{.12\textheight}
+ \noindent{\sffamily\small\bfseries\color{SeriesGold}#1}\par
+ \vspace{1.05em}\noindent{\color{SeriesGold}\rule{27mm}{.8pt}}\par
+ \vspace{3.4em}\noindent{\sffamily\bfseries\color{SeriesInk}\fontsize{31}{40}\selectfont #2}\par
+ \vspace{.6em}\noindent{\sffamily\color{SeriesSlate}\fontsize{19}{26}\selectfont #3}\par
+ \vfill\noindent{\color{SeriesRule}\rule{\linewidth}{.5pt}}\par
+ \vspace{1em}\hfill{\sffamily\large\bfseries\color{SeriesInk}#4}\par\vspace{.08\textheight}
+ \end{titlepage}%
+}
+\newcommand{\SeriesTip}[1]{%
+ \par\smallskip\noindent
+ \begingroup\setlength{\fboxsep}{6pt}%
+ \colorbox{SeriesHint}{\parbox[t]{\dimexpr\linewidth-2\fboxsep\relax}{%
+  \small\raggedright\color{SeriesInk}%
+  \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}#1}}%
+ \endgroup\par\smallskip
+}

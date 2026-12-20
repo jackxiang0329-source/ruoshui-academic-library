@@ -1,14 +1,15 @@
 \documentclass[lang=cn,color=blue,mode=fancy,11pt,oneside,openany]{elegantbook}
 \usepackage{geometry,amsmath,amssymb,needspace,tabularx,draftwatermark,tikz,titlesec,fancyhdr}
+\input{series-layout.tex}
 \geometry{a4paper,top=27mm,bottom=26mm,left=27mm,right=25mm,headsep=6mm,footskip=12mm}
 \setCJKmainfont[BoldFont={Noto Sans CJK SC}]{Noto Serif CJK SC}
 \setCJKsansfont{Noto Sans CJK SC}
 \xeCJKsetup{PunctStyle=quanjiao}
-\definecolor{ink}{HTML}{173B4B}
-\definecolor{muted}{HTML}{53676E}
-\definecolor{gold}{HTML}{C4A46A}
-\definecolor{paper}{HTML}{F7F4ED}
-\definecolor{linecolor}{HTML}{D6DFDF}
+\colorlet{ink}{SeriesInk}
+\colorlet{muted}{SeriesInk!80!black}
+\colorlet{gold}{SeriesGold}
+\colorlet{paper}{SeriesHint}
+\colorlet{linecolor}{SeriesRule}
 \colorlet{structurecolor}{ink}
 \colorlet{main}{ink}
 \colorlet{second}{gold}
@@ -73,7 +74,16 @@
    \else
      \colorbox{paper}{\color{muted}\strut\enspace#1\enspace}%
    \fi}}
-\newcommand{\SolutionTopic}[1]{{\small\color{ink}\sffamily #1}}
+\newcommand{\SolutionTopic}[1]{{\small\color{ink}\sffamily
+  \setlength{\fboxsep}{2pt}\colorbox{SeriesHint}{\strut\hspace{.4em}#1\hspace{.4em}}}}
+\newcommand{\SeriesAnswerMark}{\llap{\textcolor{SeriesRule}{\rule[-2pt]{1pt}{11pt}}\hspace{.42em}}}
+\newcommand{\SeriesLowerQuestionBand}[3]{%
+  \begingroup\setlength{\fboxsep}{2pt}%
+  \colorbox{SeriesTint}{\hbox to \dimexpr\linewidth-2\fboxsep\relax{%
+    \strut\textcolor{SeriesInk}{\vrule width 1.2pt}\enspace
+    {\sffamily\textbf{\textcolor{SeriesInk}{#1}}\enspace\textbf{#2}}%
+    \hfill\ExerciseDifficulty{#3}}}%
+  \endgroup}
 \newcommand{\SolutionStep}[1]{\textcolor{ink}{\textbf{#1}}}
 \newsavebox{\choicebox}
 \newif\ifwidechoice
@@ -90,13 +100,13 @@
     \noindent\begin{tabularx}{\linewidth}{@{}lX@{\hspace{1.6em}}lX@{}}\textbf{A．}& #1 &\textbf{B．}& #2\\[5pt]\textbf{C．}& #3 &\textbf{D．}& #4\end{tabularx}\par
   \fi\end{minipage}\par\endgroup\addvspace{3pt}}
 \newcommand{\ChapterGuide}[1]{\par\addvspace{2pt}\noindent
-  {\setlength{\fboxsep}{10pt}\colorbox{paper}{%
+  {\setlength{\fboxsep}{10pt}\colorbox{SeriesTint}{%
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
       \small\color{ink}\textbf{复习要点}\par\nobreak\noindent\color{muted}#1
     \end{minipage}}}\par\addvspace{6pt}}
 \newcommand{\QuestionBlock}[4]{\noindent
-  \raisebox{24pt}[0pt][0pt]{\hypertarget{q:#1}{}}\hyperlink{a:#1}{\hbox to\linewidth{%
-  \textbf{\color{ink}#1}\enspace{\textbf{#2}}\hfill\ExerciseDifficulty{#3}}}\par\nopagebreak[4]\noindent#4\par}
+  \raisebox{24pt}[0pt][0pt]{\hypertarget{q:#1}{}}\hyperlink{a:#1}{\SeriesLowerQuestionBand{#1}{#2}{#3}}%
+  \par\nopagebreak[4]\noindent#4\par}
 \newcommand{\Question}[4]{\par\addvspace{12pt}\Needspace{4\baselineskip}%
   \QuestionBlock{#1}{#2}{#3}{#4}}
 % Keep a normal choice stem and its options together without tightening either.
@@ -114,10 +124,10 @@
   \raisebox{24pt}[0pt][0pt]{\hypertarget{a:#1}{}}\hyperlink{q:#1}{\hbox to\linewidth{%
   \textbf{\color{ink}#1}\enspace{\textbf{#2}}\hfill\ExerciseDifficulty{#3}}}\par\nopagebreak[4]%
   \noindent\SolutionTopic{#4}\par\nopagebreak[4]%
-  \noindent\textbf{\color{ink}答案：}\ignorespaces#5\par\nopagebreak[4]%
+  \noindent\SeriesAnswerMark\textbf{\color{SeriesInk}答案：}\ignorespaces#5\par\nopagebreak[4]%
   {\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000\relax
    \setlength{\parskip}{6.4pt plus 1pt}%
-   \noindent\textbf{\color{ink}解析：}\ignorespaces#6\par}}
+   \noindent\SeriesAnswerMark\textbf{\color{SeriesInk}解析：}\ignorespaces#6\par}}
 \newcommand{\Answer}[6]{\par\addvspace{14pt}\Needspace{7\baselineskip}%
   \AnswerBlock{#1}{#2}{#3}{#4}{#5}{#6}}
 % Measure the last answer once. Keep a modest one intact rather than
@@ -131,43 +141,10 @@
   \else
     \Needspace{7\baselineskip}\unvbox\closinganswerbox
   \fi}
-\newcommand{\Mini}[4]{%
-\begin{scope}[shift={([xshift=#1mm,yshift=-#2mm]current page.north west)},x=9mm,y=7mm]
-\draw[muted!48!paper,line width=.35pt] (-1.35,0)--(1.35,0) (0,-.79)--(0,.79);
-#4
-\node[anchor=north,text=muted,font=\sffamily\scriptsize] at (0,-.88) {#3};
-\end{scope}}
 \begin{document}
 \frontmatter
-\begin{titlepage}
-\thispagestyle{empty}
-\begin{tikzpicture}[remember picture,overlay,
- L/.style={anchor=north west,inner sep=0pt,outer sep=0pt},
- g/.style={ink!66!paper,line width=.7pt,line cap=round},
- a/.style={gold!80!ink,line width=.68pt,line cap=round}]
-\fill[paper] (current page.south west) rectangle (current page.north east);
-\fill[ink] (current page.north west) rectangle ([yshift=-3mm]current page.north east);
-\coordinate (l) at ([xshift=29mm]current page.north west);
-\node[L,text=muted,font=\sffamily\small] at ([yshift=-32mm]l) {下册\enspace·\enspace 空间解析几何、多元微积分与无穷级数};
-\node[L,text=ink,font=\rmfamily\bfseries\fontsize{37}{48}\selectfont] at ([yshift=-84mm]l) {高等数学};
-\node[L,text=ink,font=\sffamily\fontsize{25}{33}\selectfont] at ([yshift=-110mm]l) {中高难度500例};
-\draw[gold,line width=1pt] ([yshift=-134mm]l)--++(26mm,0);
-\node[L,text=muted,font=\sffamily\small] at ([yshift=-147mm]l) {\ifdefined\CompleteVolume \ExampleCount{}例\else 已编\ExampleCount{}例\fi\enspace·\enspace 试题与详解};
-\draw[muted!24!paper,line width=.5pt] ([yshift=-246mm]l)--++(152mm,0);
-\node[L,text=ink,font=\sffamily\bfseries\large] at ([yshift=-256mm]l) {三千弱水杂谈};
-\Mini{53}{55}{向量分解}{\draw[g,->] (0,0)--(1.07,.62);\draw[a,->] (0,0)--(1.07,0);\draw[a,densely dashed] (1.07,0)--(1.07,.62);}
-\Mini{108}{61}{空间截线}{\draw[g] (-.85,-.58)--(-1.16,.1)--(.7,.54)--(1.18,-.16)--cycle;\draw[a,rotate=14] (0,0) ellipse[x radius=5.8mm,y radius=2.1mm];}
-\Mini{163}{53}{二次曲面截迹}{\draw[g,domain=-1.06:1.06,samples=22] plot(\x,{.59*\x^2-.43});\draw[a,densely dashed] (-.7,-.14)--(.7,-.14);}
-\Mini{135}{137}{等值线}{\foreach \s in {.32,.65,.95}{\draw[g,rotate=20] (0,0) ellipse[x radius={\s*10mm},y radius={\s*4mm}];}}
-\Mini{168}{151}{梯度方向}{\draw[g] (-.97,-.24)--(1.05,.33);\draw[g] (-1.04,-.69)--(.96,-.13);\draw[a,->] (0,-.25)--(-.24,.48);}
-\Mini{42}{187}{二重积分区域}{\fill[gold!34!paper] (-.94,0)--plot[domain=-.94:.96,samples=24](\x,{.63-.49*\x^2})--(.96,0)--cycle;\draw[g,domain=-1.05:1.05,samples=24] plot(\x,{.63-.49*\x^2});}
-\Mini{102}{181}{球体水平截面}{\draw[g] (0,0) ellipse[x radius=7.6mm,y radius=4.8mm];\draw[a] (0,.23) ellipse[x radius=6.7mm,y radius=1.15mm];}
-\Mini{162}{189}{定向边界}{\draw[g,->] (.88,0) arc[start angle=0,end angle=350,x radius=7.9mm,y radius=4.5mm];\draw[a,->] (.4,0) arc[start angle=0,end angle=-348,x radius=3.6mm,y radius=2mm];}
-\Mini{71}{218}{通量方向}{\draw[g] (-1,-.25)--(.36,-.65)--(1,-.1)--(-.36,.3)--cycle;\foreach \v in {-.55,0,.55}{\draw[a,->] (\v,-.18)--++(.16,.76);}}
-\Mini{133}{215}{部分和收敛}{\draw[a,densely dashed] (-1.12,.47)--(1.16,.47);\foreach \u/\v in {-.98/.08,-.7/.26,-.43/.36,-.15/.41,.12/.44,.39/.453,.67/.46,1/.466}{\fill[ink!70!paper] (\u,\v) circle[radius=1pt];}}
-\end{tikzpicture}
-\null\vfill
-\end{titlepage}
+\SeriesCover{空间解析几何、多元微积分与无穷级数}{高等数学}{中高难度500例（下册）}{三千弱水杂谈}{calclower}
+\SeriesTitlePage{空间解析几何、多元微积分与无穷级数}{高等数学}{中高难度500例（下册）}{三千弱水杂谈}
 \SetWatermarkText{\sffamily\bfseries 公众号：三千弱水杂谈}
 \chapter*{前言}
 \addcontentsline{toc}{chapter}{前言}

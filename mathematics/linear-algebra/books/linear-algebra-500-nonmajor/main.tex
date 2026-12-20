@@ -4,11 +4,12 @@
 \setCJKmainfont[BoldFont={Noto Sans CJK SC}]{Noto Serif CJK SC}
 \setCJKsansfont{Noto Sans CJK SC}
 \xeCJKsetup{PunctStyle=quanjiao}
-\definecolor{ink}{HTML}{173B4B}
+\input{series-layout.tex}
+\colorlet{ink}{SeriesInk}
 \definecolor{muted}{HTML}{53676E}
-\definecolor{gold}{HTML}{C4A46A}
-\definecolor{paper}{HTML}{F7F4ED}
-\definecolor{linecolor}{HTML}{D6DFDF}
+\colorlet{gold}{SeriesGold}
+\colorlet{paper}{SeriesHint}
+\colorlet{linecolor}{SeriesRule}
 \colorlet{structurecolor}{ink}
 \colorlet{main}{ink}
 \colorlet{second}{gold}
@@ -96,8 +97,11 @@
       \small\color{ink}\textbf{复习要点}\par\nobreak\noindent\color{muted}#1
     \end{minipage}}}\par\addvspace{6pt}}
 \newcommand{\QuestionBlock}[4]{\noindent
-  \raisebox{24pt}[0pt][0pt]{\hypertarget{q:#1}{}}\hyperlink{a:#1}{\hbox to\linewidth{%
-  \textbf{\color{ink}#1}\enspace{\textbf{#2}}\hfill\ExerciseDifficulty{#3}}}\par\nopagebreak[4]\noindent#4\par}
+  \raisebox{24pt}[0pt][0pt]{\hypertarget{q:#1}{}}\hyperlink{a:#1}{{%
+    \setlength{\fboxsep}{3.5pt}\colorbox{SeriesTint}{%
+      \hbox to\dimexpr\linewidth-2\fboxsep\relax{%
+        \sffamily\strut\textbf{\color{ink}#1}\enspace\textbf{#2}\hfill\ExerciseDifficulty{#3}}}}}%
+  \par\nopagebreak[4]\noindent#4\par}
 \newcommand{\Question}[4]{\par\addvspace{12pt}\Needspace{4\baselineskip}%
   \QuestionBlock{#1}{#2}{#3}{#4}}
 % Keep a normal choice stem and its options together without tightening either.
@@ -113,20 +117,24 @@
   \fi}
 \newcommand{\AnswerBlock}[7]{\noindent
   \raisebox{24pt}[0pt][0pt]{\hypertarget{a:#1}{}}\hyperlink{q:#1}{\hbox to\linewidth{%
-  \textbf{\color{ink}#1}\enspace{\textbf{#2}}\hfill\ExerciseDifficulty{#3}}}\par\nopagebreak[4]%
+  \sffamily\textbf{\color{ink}#1}\enspace{\textbf{#2}}\hfill\ExerciseDifficulty{#3}}}\par\nopagebreak[4]%
+  \nointerlineskip\noindent{\color{SeriesRule}\rule{\linewidth}{.5pt}}\par\nopagebreak[4]%
   \noindent\SolutionTopic{#4}\par\nopagebreak[4]%
   \noindent\textbf{\color{ink}答案：}\ignorespaces#5\par\nopagebreak[4]%
   {\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000\relax
    \setlength{\parskip}{6.4pt plus 1pt}%
    \if\relax\detokenize{#6}\relax\else
-     \noindent\SolutionStep{切入点：}\ignorespaces#6\par\nopagebreak[4]%
+     \noindent{\setlength{\fboxsep}{4pt}\colorbox{SeriesHint}{%
+       \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}%
+       \raggedright\SolutionStep{切入点：}\ignorespaces#6\par
+       \end{minipage}}}\par\nopagebreak[4]%
    \fi
    \noindent\SolutionStep{推导：}\ignorespaces#7\par}}
 % Longer printed answers need extra space so the entry and proof heading
 % do not start on an unlabeled continuation page.
-\newcommand{\LongAnswer}[7]{\par\addvspace{14pt}\Needspace{15\baselineskip}%
+\newcommand{\LongAnswer}[7]{\par\addvspace{14pt}\Needspace{16\baselineskip}%
   \AnswerBlock{#1}{#2}{#3}{#4}{#5}{#6}{#7}}
-\newcommand{\Answer}[7]{\par\addvspace{14pt}\Needspace{9\baselineskip}%
+\newcommand{\Answer}[7]{\par\addvspace{14pt}\Needspace{11\baselineskip}%
   \AnswerBlock{#1}{#2}{#3}{#4}{#5}{#6}{#7}}
 % Measure the last answer once. Keep a modest one intact rather than
 % allowing an unlabelled tail on a new final page. A long answer can split.
@@ -137,46 +145,12 @@
   \ifdim\dimexpr\ht\closinganswerbox+\dp\closinganswerbox\relax<.48\textheight
     \box\closinganswerbox
   \else
-    \Needspace{9\baselineskip}\unvbox\closinganswerbox
+    \Needspace{11\baselineskip}\unvbox\closinganswerbox
   \fi}
-\newcommand{\Mini}[4]{%
-\begin{scope}[shift={([xshift=#1mm,yshift=-#2mm]current page.north west)},x=9mm,y=7mm]
-\draw[muted!48!paper,line width=.35pt] (-1.35,0)--(1.35,0) (0,-.79)--(0,.79);
-#4
-\node[anchor=north,text=muted,font=\sffamily\scriptsize] at (0,-.88) {#3};
-\end{scope}}
 \begin{document}
 \frontmatter
-\begin{titlepage}
-\thispagestyle{empty}
-\begin{tikzpicture}[remember picture,overlay,
- L/.style={anchor=north west,inner sep=0pt,outer sep=0pt},
- g/.style={ink!66!paper,line width=.7pt,line cap=round},
- a/.style={gold!80!ink,line width=.68pt,line cap=round}]
-\fill[paper] (current page.south west) rectangle (current page.north east);
-\fill[ink] (current page.north west) rectangle ([yshift=-3mm]current page.north east);
-\coordinate (l) at ([xshift=29mm]current page.north west);
-\node[L,text=muted,font=\sffamily\small] at ([yshift=-32mm]l) {非数学专业\enspace·\enspace 理工科本科与考研拓展};
-\node[L,text=ink,font=\rmfamily\bfseries\fontsize{37}{48}\selectfont] at ([yshift=-84mm]l) {线性代数};
-\node[L,text=ink,font=\sffamily\fontsize{25}{33}\selectfont] at ([yshift=-110mm]l) {中高难度500例};
-\draw[gold,line width=1pt] ([yshift=-134mm]l)--++(26mm,0);
-\node[L,text=muted,font=\sffamily\small] at ([yshift=-147mm]l) {\ifdefined\CompleteVolume \ExampleCount{}例\else 已编\ExampleCount{}例\fi\enspace·\enspace 试题与详解};
-\node[L,text=muted,font=\sffamily\small] at ([yshift=-158mm]l) {\ReaderEdition};
-\draw[muted!24!paper,line width=.5pt] ([yshift=-246mm]l)--++(152mm,0);
-\node[L,text=ink,font=\sffamily\bfseries\large] at ([yshift=-256mm]l) {三千弱水杂谈};
-\Mini{53}{55}{基与坐标}{\draw[g,->] (0,0)--(1.14,.25);\draw[g,->] (0,0)--(.43,.76);\draw[a,dashed] (.43,.65)--(1.15,.65)--(.74,.12);}
-\Mini{109}{61}{行列式与面积}{\fill[gold!20!paper] (0,0)--(.72,-.38)--(1.27,.27)--(.55,.65)--cycle;\draw[g,->] (0,0)--(.72,-.38);\draw[g,->] (0,0)--(.55,.65);\draw[a] (.72,-.38)--(1.27,.27)--(.55,.65);}
-\Mini{161}{53}{剪切}{\draw[g] (-.61,-.45) rectangle (.39,.48);\draw[a] (-.87,-.45)--(.13,-.45)--(.94,.48)--(-.06,.48)--cycle;}
-\Mini{135}{138}{正交投影}{\draw[g] (-1.1,-.42)--(1.06,.35);\draw[g,->] (0,0)--(.34,.67);\draw[a,dashed] (.34,.67)--(.56,.17);\fill[a] (.56,.17) circle[radius=1pt];}
-\Mini{167}{151}{特征方向}{\draw[g,->] (0,0)--(.83,.54);\draw[a,->] (0,0)--(.49,.32);\draw[g,->] (0,0)--(-.77,.49);}
-\Mini{44}{187}{降秩映射}{\draw[g] (-1,-.42) rectangle (-.17,.37);\draw[a,->] (-.05,.43)--(.76,.43);\draw[g,thick] (.24,-.22)--(1.13,-.22);}
-\Mini{101}{181}{方程组的交点}{\draw[g] (-1,-.58)--(1.04,.66) (-.94,.64)--(1.09,-.44);\fill[a] (.045,.055) circle[radius=1.35pt];}
-\Mini{160}{189}{二次型}{\foreach \s in {.36,.68,1.01}{\draw[g,rotate=23] (0,0) ellipse[x radius={\s*9mm},y radius={\s*3.9mm}];}}
-\Mini{72}{218}{向量组张成}{\draw[g] (-1.11,-.29)--(.15,-.68)--(1.07,.05)--(-.22,.46)--cycle;\draw[a,->] (0,-.08)--(.75,-.01);\draw[a,->] (0,-.08)--(-.25,.36);}
-\Mini{134}{215}{对称与反射}{\draw[g,->] (0,0)--(.91,.63);\draw[g,->] (0,0)--(.91,-.63);\draw[a,dashed] (.91,-.63)--(.91,.63);}
-\end{tikzpicture}
-\null\vfill
-\end{titlepage}
+\SeriesCover{非数学专业 · 矩阵、向量组与线性方程组}{线性代数}{中高难度500例}{三千弱水杂谈}{linear}
+\SeriesTitlePage{非数学专业 · 矩阵、向量组与线性方程组}{线性代数}{中高难度500例}{三千弱水杂谈}
 \SetWatermarkText{\sffamily\bfseries 公众号：三千弱水杂谈}
 \chapter*{前言}
 \addcontentsline{toc}{chapter}{前言}

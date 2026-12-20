@@ -7,24 +7,25 @@
 \fi
 \usepackage{amsmath,amssymb,geometry,xcolor,enumitem,fancyhdr,booktabs,draftwatermark,needspace,tabularx,tikz,titlesec}
 \usepackage{hyperref}
+\input{series-layout.tex}
 \geometry{a4paper,top=27mm,bottom=26mm,left=27mm,right=25mm,headsep=6mm,footskip=12mm}
-\definecolor{ink}{HTML}{173B4B}
-\definecolor{muted}{HTML}{53676E}
-\definecolor{gold}{HTML}{C4A46A}
-\definecolor{paper}{HTML}{F7F4ED}
-\definecolor{linecolor}{HTML}{D6DFDF}
+\colorlet{ink}{SeriesInk}
+\colorlet{muted}{SeriesInk!76!white}
+\colorlet{gold}{SeriesGold}
+\colorlet{paper}{SeriesHint}
+\colorlet{linecolor}{SeriesRule}
 \ifdefined\GaoshuCompat\else
   \colorlet{structurecolor}{ink}\colorlet{main}{ink}\colorlet{second}{gold}
 \fi
 \input{layout/book-metadata.tex}
 \hypersetup{hidelinks,pdftitle={\GaoshuBookTitle},pdfauthor={\GaoshuBookAuthor},pdfdisplaydoctitle=true}
-\setCJKmainfont[BoldFont={Noto Sans CJK SC},ItalicFont={AR PL KaitiM GB}]{Noto Serif CJK SC}
+\IfFontExistsTF{AR PL KaitiM GB}{\setCJKmainfont[BoldFont={Noto Sans CJK SC},ItalicFont={AR PL KaitiM GB}]{Noto Serif CJK SC}}{\setCJKmainfont[BoldFont={Noto Sans CJK SC},ItalicFont={FandolKai-Regular.otf}]{Noto Serif CJK SC}}
 \setCJKsansfont{Noto Sans CJK SC}
 \setCJKmonofont{Noto Sans Mono CJK SC}
 \setlength{\parindent}{2\ccwd}
 \setlength{\parskip}{3.4pt plus 1pt}
 \setlength{\medskipamount}{9pt plus 2pt minus 1pt}
-\linespread{1.33}
+\linespread{1.36}
 \setlength{\headheight}{16pt}
 \setcounter{tocdepth}{1}
 \raggedbottom
@@ -35,12 +36,14 @@
 \SetWatermarkFontSize{25pt}
 \SetWatermarkScale{1}
 \SetWatermarkAngle{30}
-\SetWatermarkLightness{0.87}
-\titleformat{\chapter}[display]{\normalfont\sffamily\bfseries\color{ink}}{\large 第\chinese{chapter}章}{6pt}{\Huge} [\vspace{7pt}{\color{gold}\titlerule[1pt]}]
-\titleformat{name=\chapter,numberless}[display]{\normalfont\sffamily\bfseries\color{ink}}{}{0pt}{\Huge}[\vspace{7pt}{\color{gold}\titlerule[1pt]}]
-\titlespacing*{\chapter}{0pt}{5pt}{22pt}
-\titleformat{\section}{\normalfont\sffamily\large\bfseries\color{ink}}{\thesection}{0.75em}{}[\vspace{2pt}{\color{linecolor}\titlerule[0.5pt]}]
-\titlespacing*{\section}{0pt}{20pt plus 2pt}{8pt}
+\SetWatermarkLightness{0.91}
+\newcommand{\UpperChapterRule}{\noindent\textcolor{gold}{\rule{14mm}{1.05pt}}\textcolor{ink}{\rule{\dimexpr\linewidth-14mm\relax}{.45pt}}}
+\newcommand{\UpperChapterNumber}{\makebox[0pt][l]{\hspace{\dimexpr\linewidth-19mm\relax}\smash{\raisebox{-5mm}{\color{SeriesTint!83!SeriesInk}\fontsize{47}{47}\selectfont\arabic{chapter}}}}\textcolor{gold}{\small\bfseries 第\chinese{chapter}章}}
+\titleformat{\chapter}[display]{\normalfont\sffamily\bfseries\color{ink}}{\UpperChapterNumber}{4pt}{\Huge}[\vspace{3pt}\UpperChapterRule]
+\titleformat{name=\chapter,numberless}[display]{\normalfont\sffamily\bfseries\color{ink}}{}{0pt}{\Huge}[\vspace{3pt}\UpperChapterRule]
+\titlespacing*{\chapter}{0pt}{6pt}{21pt}
+\titleformat{\section}{\normalfont\sffamily\large\bfseries\color{ink}}{\textcolor{gold}{\thesection}}{0.75em}{}[\vspace{3pt}{\color{linecolor}\titlerule[0.45pt]}]
+\titlespacing*{\section}{0pt}{17pt plus 2pt}{9pt}
 \pretocmd{\section}{\Needspace{12\baselineskip}}{}{\PackageError{gaoshu}{Cannot protect section pagination}{}}
 \pagestyle{fancy}
 \fancyhf{}
@@ -51,16 +54,32 @@
 \renewcommand{\headrulewidth}{0.35pt}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\color{muted}\thepage}\renewcommand{\headrulewidth}{0pt}}
 \providecommand{\blank}{}\renewcommand{\blank}{\ensuremath{\underline{\hspace{3.3em}}}}
-\newcommand{\QuestionID}[1]{\hypertarget{q:#1}{}\hyperlink{a:#1}{\textbf{\color{ink}#1}}}
-\newcommand{\AnswerID}[2]{\hypertarget{a:#1}{}\hyperlink{q:#1}{\textbf{\color{ink}#2}}}
+\newcommand{\UpperNumberBadge}[1]{\begingroup\setlength{\fboxsep}{2pt}\colorbox{ink}{\strut\sffamily\small\bfseries\color{white}#1}\endgroup}
+\newcommand{\UpperStrip}[1]{\par\noindent\begingroup\setlength{\fboxsep}{3pt}\textcolor{ink}{\rule[-3pt]{1pt}{15pt}}\colorbox{SeriesTint}{\parbox[c]{\dimexpr\linewidth-2\fboxsep-1pt\relax}{\strut#1}}\endgroup\par\nopagebreak[4]}
+\newcommand{\QuestionID}[1]{\UpperStrip{\hypertarget{q:#1}{}\hyperlink{a:#1}{\UpperNumberBadge{#1}}}\noindent\ignorespaces}
+\newcommand{\AnswerID}[2]{\hypertarget{a:#1}{}\hyperlink{q:#1}{\UpperNumberBadge{#2}}}
 \newcommand{\IndexID}[1]{\hyperlink{q:#1}{#1}}
 \newcommand{\AnswerMeta}[1]{{\footnotesize\color{muted}\sffamily #1}}
 \newcommand{\AnswerHeading}[4]{%
-  \par\addvspace{10pt}\Needspace{5\baselineskip}%
-  \noindent\AnswerID{#1}{#1}\enspace{\color{ink}\textbf{#2}}\hfill\AnswerMeta{#3}\par\nopagebreak[4]%
-  {\setlength{\parskip}{1.5pt}\noindent\AnswerMeta{#4}\par}\nopagebreak[4]}
+  \par\addvspace{10pt}\Needspace{6\baselineskip}%
+  \UpperStrip{\AnswerID{#1}{#1}\enspace{\color{ink}\textbf{#2}}\hfill\AnswerMeta{#3}}%
+  {\setlength{\parskip}{1.5pt}\noindent\textcolor{gold}{\rule{7mm}{.65pt}}\enspace\AnswerMeta{#4}\par}\nopagebreak[4]}
 \newcommand{\SolutionLead}{\noindent\textbf{\color{ink}解析：}\enspace\ignorespaces}
-\newcommand{\qitem}[2]{\par\Needspace{3\baselineskip}\noindent\hangindent=4.25em\hangafter=1\makebox[4.25em][l]{\QuestionID{TK#1}}#2\par\medskip}
+\ExplSyntaxOn
+\cs_new_protected:Npn \upper_split_long_stem:n #1
+ {
+  \tl_set:Nn \l_tmpa_tl {#1}
+  \tl_replace_all:Nnn \l_tmpa_tl {；} {；\par\nopagebreak[3]\noindent}
+  \tl_use:N \l_tmpa_tl
+ }
+\NewDocumentCommand{\UpperStem}{m +m}
+ {
+  \int_case:nnF {#1}
+   {{45}{\upper_split_long_stem:n{#2}}{61}{\upper_split_long_stem:n{#2}}}
+   {#2}
+ }
+\ExplSyntaxOff
+\newcommand{\qitem}[2]{\par\Needspace{4\baselineskip}\noindent\QuestionID{TK#1}\UpperStem{#1}{#2}\par\medskip}
 \newcommand{\aitem}[5]{\AnswerHeading{TK#1}{}{#2}{#3}\noindent\textbf{\color{ink}答案\quad}#4\par\nopagebreak[3]\SolutionLead#5\par\medskip}
 \newsavebox{\choicebox}
 \newif\ifwidechoice
@@ -71,11 +90,16 @@
 \else
   \noindent\begin{tabularx}{\linewidth}{@{}lX@{\hspace{1.6em}}lX@{}}\textbf{A．}& #1 &\textbf{B．}& #2\\[5pt]\textbf{C．}& #3 &\textbf{D．}& #4\end{tabularx}\par
 \fi\endgroup\addvspace{3pt}}
-\newcommand{\ChapterGuide}[1]{\par\noindent\begin{minipage}{\linewidth}\color{muted}\small\textbf{\color{ink}复习要点}\quad #1\end{minipage}\par\medskip}
-
+\newcommand{\ChapterGuide}[1]{%
+  \par\noindent\begingroup\setlength{\fboxsep}{7pt}%
+  \colorbox{SeriesHint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+  \small\sffamily\textbf{\color{ink}复习要点}\par\color{muted}#1}}\endgroup\par\medskip}
 \begin{document}
+\hypersetup{pageanchor=false}
+\SeriesCover{一元微积分与常微分方程}{高等数学}{中高难度500例（上册）}{三千弱水杂谈}{calcupper}
+\SeriesTitlePage{一元微积分与常微分方程}{高等数学}{中高难度500例（上册）}{三千弱水杂谈}
 \frontmatter
-\input{layout/cover.tex}
+\hypersetup{pageanchor=true}
 \SetWatermarkText{\sffamily\bfseries 公众号：三千弱水杂谈}
 \chapter*{前言}
 \addcontentsline{toc}{chapter}{前言}

@@ -7,6 +7,7 @@ import fitz
 
 ROOT=Path(__file__).resolve().parent
 CLASS=ROOT.parents[3]/'vendor/elegantbook/4.7/elegantbook.cls'
+SERIES=ROOT.parents[3]/'vendor/500-series/series-layout.tex'
 NAMES=('概率论的基本概念','随机变量及其分布','多维随机变量及其分布','随机变量的数字特征','大数定律及中心极限定理','样本及抽样分布','参数估计','假设检验','方差分析及回归分析（选读）')
 TYPES={'TK':'填空题','XZ':'单项选择题','PD':'判断题','JS':'计算题','ZM':'证明题'}
 # Each entry is the planned count, per question type, in a chapter.
@@ -282,6 +283,7 @@ def main():
     b=ROOT/'build'
     b.mkdir(exist_ok=True)
     shutil.copyfile(CLASS,b/'elegantbook.cls')
+    shutil.copyfile(SERIES,b/'series-layout.tex')
     shutil.copyfile(ROOT/'main.tex',b/'main.tex')
     write_tex(rows,b)
     for k in [1,2]:
