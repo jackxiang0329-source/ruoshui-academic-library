@@ -406,6 +406,44 @@ def build(items,balance=True):
     doc.close()
     return finish_build(items,job,accepted,accepted_answers)
 
+def printed_answer_gate(doc, items, names):
+    """Verify the printed choices and keys, not just the link destinations."""
+    import fitz
+    keys={r[0]:r[6] for r in items if r[2] in ('XZ','PD')}
+    pages={}
+    for ident in keys:
+        prefixes=('q:', 'a:') if '-XZ' in ident else ('a:',)
+        for prefix in prefixes:
+            address=prefix+ident
+            pages.setdefault(names[address]['page'],set()).add(address)
+    counts=Counter()
+    for pn,targets in pages.items():
+        page=doc[pn]
+        anchors=sorted(page.rect.height-a['to'][1]+10 for key,a in names.items()
+                       if key[:2] in ('q:', 'a:') and a['page']==pn)
+        hits={l['nameddest']:l['from'].y0 for l in page.get_links()
+              if l.get('nameddest')}
+        for address in targets:
+            answer=address.startswith('a:')
+            ident=address[2:]
+            y=hits.get(('q:' if answer else 'a:')+ident,
+                       page.rect.height-names[address]['to'][1]+10)
+            limit=next((z-1 for z in anchors if z>y+4),page.rect.height-38)
+            box=fitz.Rect(70,y,530,min(limit,y+106) if answer else limit)
+            region=page.get_textbox(box)
+            if answer:
+                match=re.search(r'答案\s*[:：]\s*(正确|错误|[ABCD]\b)',region)
+                assert match and match[1]==keys[ident].rstrip('。'),(ident,region)
+                counts['choice_printed_keys' if '-XZ' in ident else 'judgment_printed_keys']+=1
+            else:
+                labels=re.findall(r'(?m)^\s*([A-D])\s*[.．、]',region)
+                assert labels==list('ABCD'),(ident,labels)
+                counts['choice_option_blocks']+=1
+    c=sum(r[2]=='XZ' for r in items); j=sum(r[2]=='PD' for r in items)
+    assert counts=={'choice_printed_keys':c,'judgment_printed_keys':j,'choice_option_blocks':c},counts
+    return dict(counts)
+
+
 def finish_build(items,job,accepted,accepted_answers):
     import fitz
     out=ROOT/'build'
@@ -459,11 +497,12 @@ def finish_build(items,job,accepted,accepted_answers):
                     reverse=('q:' if key.startswith('a:') else 'a:')+key[2:]
                     assert names[reverse]['page']==page_number, (key, page_number)
         assert locations.keys()==expected, expected-locations.keys()
+    printed=printed_answer_gate(doc,items,names)
     links=len(expected)
     raw = (job/'main.pdf').read_bytes()
     (out/'linear-algebra-500-current.pdf').write_bytes(raw)
     report={'examples':len(items),'pages':len(doc),'reciprocal_links':links,
-            'latex_passes':2,'link_geometry_checked':checked_geometry,'type_bookmarks':len(bookmarks),'chapter_tail_breaks':accepted,'chapter_tail_answers':accepted_answers,'sha256':hashlib.sha256(raw).hexdigest()}
+            **printed,'latex_passes':2,'link_geometry_checked':checked_geometry,'type_bookmarks':len(bookmarks),'chapter_tail_breaks':accepted,'chapter_tail_answers':accepted_answers,'sha256':hashlib.sha256(raw).hexdigest()}
     (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(report,ensure_ascii=False))
 

@@ -283,7 +283,7 @@ def round3_choice_contents():
         '1-XZ010': '65522b2d8a3a49b6a03d',
         '1-XZ011': '4f5d1010d013b6273719',
         '1-XZ012': '82d5ec012e664064d932',
-        '1-XZ013': '61c1c35ddf1fa2318e04',
+        '1-XZ013': '4a8737f6a8e564b86755',
         '1-XZ014': '95cb6f13ae6d66731786',
         '1-XZ015': '2cc6e5c0460101b69bcf',
         '1-XZ016': 'b71be43b02045b8b4173',
@@ -304,7 +304,7 @@ def round3_choice_contents():
         '2-XZ015': 'e13152a0ad4fdbd9ff46',
         '2-XZ016': '7129fcaaeaa0765f95a6',
         '2-XZ017': 'c3fd0f9f1e5bf2391fb7',
-        '3-XZ001': '5271e489dfc9fd43065c',
+        '3-XZ001': 'b6f3c80f7e9f116f66cf',
         '3-XZ002': '0117e9f26dc00513d633',
         '3-XZ003': 'ca18c0ac97c1dad6170a',
         '3-XZ004': '2e9a26a541623dda1446',
@@ -327,7 +327,7 @@ def round3_choice_contents():
         '4-XZ002': 'ef31a316b11fce229caa',
         '4-XZ003': '84f31cbe406f25a5377d',
         '4-XZ004': '9462c9600053c644cc99',
-        '4-XZ005': 'a02920e726ed7f6b064b',
+        '4-XZ005': '592392639e4fb01781d3',
         '4-XZ006': 'a799d17e42b8a17f3091',
         '4-XZ007': '4a5b06b0ed4b54b09e99',
         '4-XZ008': '11047ff79b30ff58d689',
@@ -2901,6 +2901,201 @@ def round7_checks():
     _wrapper7_extra()(check7)
     return (sum(res.values()),_wrapper7_b()(),sum(counts[k] for k in ('5-TK018','5-ZM009','6-TK003','6-PD004','5-PD006')),sum(counts[k] for k in ('1-XZ006','2-XZ004','3-TK014')))
 
+
+def _w8_13():
+    from itertools import product,combinations
+    from fractions import Fraction as F
+    from math import isqrt
+    def run(ck):
+     def det3(A):
+      (a,b,c),(d,e,f),(g,h,i)=A
+      return a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g)
+     grid=[F(i,32) for i in range(33)]
+     for a,b in product(grid,repeat=2):
+      D=det3(((a,1,0),(1,2,1),(0,1,b)))
+      ck('1-XZ013',2*D+1==4*(a-F(1,2))*(b-F(1,2)))
+     for den in range(4,36):
+      for i in range((den+3)//4,den//2+1):
+       r=F(i,den)
+       for e,f in product([-1,1],repeat=2):
+        a,b=F(1,2)+e*r,F(1,2)+F(f,16)/r; t=a+b
+        ck('1-XZ013',0<=a<=1 and 0<=b<=1 and (F(3,8)<=t<=F(1,2) or F(5,8)<=t<=F(11,8) or F(3,2)<=t<=F(13,8)))
+        ck('1-XZ013',(a==b)==(t in (F(1,2),F(3,2))))
+     vs=[(F(x,5),F(y,5)) for x,y in [(3,4),(4,3),(3,-4),(4,-3),(-3,-4),(-4,3),(5,0),(0,5)]]
+     for v in product(vs,repeat=3):
+      D=det3(tuple((x*x,2*x*y,y*y) for x,y in v))
+      B=[x*w-y*z for (x,y),(z,w) in combinations(v,2)]
+      ck('1-JS010',D==2*B[0]*B[1]*B[2] and 16*D*D<=27)
+     triples=set()
+     for a,b in product(range(-5,12),range(-12,13)):
+      c=6-a
+      # Use matrix determinant after adjoining the probe and independently test normalized directions.
+      def probe(s,t):
+       return det3(((1,0,1),(0,1,t),(0,0,a*s*s+b*s*t+c*t*t)))
+      ok=(a>0 and c>0 and b*b<4*a*c)
+      if ok: triples.add((a,b,c))
+      for s,t in [(-1,0),(0,1),(1,1),(-b,2*a)]:
+       if not(s or t):continue
+       ck('3-TK006',probe(s,t)==a*s*s+b*s*t+c*t*t and (not ok or probe(s,t)>0))
+     ck('3-TK006',len(triples)==51)
+     ck('3-TK006',sorted(sum(aa==a for aa,b,c in triples) for a in range(1,6))==[9,9,11,11,11])
+     for t in range(-5,6):
+      states=[(x,y,(x,y,x+y,x+t*y)) for x,y in product(range(-2,3),repeat=2)]
+      amb_state=False;amb_sum=False
+      for (x,y,R),(u,v,Q) in combinations(states,2):
+       if sum(a!=b for a,b in zip(R,Q))<=2:
+        amb_state=True
+        if x+y!=u+v:amb_sum=True
+      ck('3-XZ001',amb_state==(t in (0,1)) and amb_sum==(t==0))
+    return run
+
+def _w8_26():
+    def run(ck):
+        import sympy as S
+        from itertools import product, combinations_with_replacement
+        from math import gcd
+        for a,b,t in product((-1,0,2),(-2,0,3),(-2,1,2)):
+            A=S.Matrix([[0,a],[1,0]]); B=S.Matrix([[b,1],[0,0]])
+            u=S.Matrix([1,-2]);w=S.Matrix([2,1]);M=S.eye(2).row_join(A).col_join(B.row_join(B*A+t*S.eye(2)))
+            ck('2-TK003',M.inv()*u.col_join(B*u+t*w)==(u-A*w).col_join(w))
+            k=S.Matrix([1,-2])
+            faulty=M.inv()*u.col_join(B*u+t*w+k)
+            ck('2-TK003',t*(faulty[2:4,0]-w)==k)
+        x,y,z,p,q,r=S.symbols('x y z p q r')
+        U=S.Matrix([[1,x,p,r],[0,-1,y,q],[0,0,1,z],[0,0,0,-1]])
+        T=U*U
+        ck('2-TK008',S.expand(z*T[0,2]-x*T[1,3]-2*T[0,3])==0)
+        for a,b in product(range(-6,7),repeat=2):
+            v=a*a+b*b
+            if not v:continue
+            z=S.Rational(4*a,v);x=S.Rational(-4*b,v)
+            y=S.Integer(3);r=S.Integer(-2)
+            U=S.Matrix([[1,x,(a-x*y)/2,r],[0,-1,y,(y*z-b)/2],[0,0,1,z],[0,0,0,-1]])
+            T=U**2
+            ck('2-TK008',bool(x*x+z*z<=1)==(v>=16) and (T[0,2],T[1,3],T[0,3])==(a,b,2))
+        for m,n in combinations_with_replacement(range(1,15),2):
+            a,b=m,n
+            while a!=b:
+                if a>b:a-=b
+                else:b-=a
+            d=gcd(m,n)
+            ck('2-PD002',a==d)
+            if d>1:
+                # exact multiples of pi measure rotation; symmetry iff angle is 0 mod pi
+                ck('2-PD002',S.Rational(m,d).is_integer and S.Rational(n,d).is_integer and not S.Rational(1,d).is_integer)
+        for n in range(2,7):
+            for h in combinations_with_replacement((-2,-1,1,2),n):
+                A=S.zeros(n)
+                for i,v in enumerate(h):
+                    A[i,i]=-S.Rational(1,v);A[i,(i+1)%n]=S.Rational(1,v)
+                for j in (1,2,3):
+                    ck('6-TK004',(A**j).rank()==(n-2 if sum(h)==0 and j>=2 else n-1))
+        X=S.symbols('X')
+        for n in range(2,8):
+            for a,b in product((-1,1),(-2,0,3)):
+                D=lambda p: (S.sympify(p).subs(X,a*X+b)-p).expand()
+                ck('6-ZM004', (S.degree(D(X**n),X)<n)==(a**n==1))
+                for i in range(n+1):
+                    p=1+X**i;q=2+X**(n-i)
+                    ck('6-ZM004',(D(p*q)-p*D(q)-q*D(p)-D(p)*D(q)).expand()==0)
+    return run
+
+def _w8_4():
+    def run(ck):
+        from itertools import permutations, combinations
+        from fractions import Fraction as Q
+        import sympy as S
+        for q in sorted({Q(i,j) for i in range(-5,6) if i for j in range(1,4)}):
+            t=S.Rational(q.numerator,q.denominator)
+            a,b,c=[S.eye(3)[:,i] for i in range(3)]
+            F=S.Matrix.hstack(a,b,c,(a+b)/t-c)
+            counts=[0,0]
+            for v in permutations(range(4)):
+                V=F[:,v]
+                T=V[:,:3]
+                good=T*F==V
+                if good:
+                    ck('4-JS013',T.det() in (-1,1))
+                    counts[0]+=1;counts[1]+=int(bool(T.det()>0))
+            ck('4-JS013',counts==([24,12] if t==-1 else [8,4] if t==1 else [4,2]))
+        for j in range(-12,13):
+            t=S.Rational(j,4)
+            a,b,c=[S.eye(3)[:,i] for i in range(3)];d=a+t*b-c
+            ranks=[S.Matrix.hstack(*group).rank() for group in ((a+d,b-d,c),(a+c,b+c,d),(a+b,a-c,c),(a-c,d-b,a+b))]
+            ck('4-XZ005',ranks==[2 if t==2 else 3,2 if t==-2 else 3,3,2 if t==1 else 3])
+            a,b=S.eye(2)[:,0],S.eye(2)[:,1]
+            c=a+2*b;d=b+t*c
+            for h in (-2,0,1,2):
+                target=a+h*b
+                B=[S.Matrix.hstack(*cols) for cols in combinations((a,b,c,d),2)]
+                has=all(M.rank()==M.row_join(target).rank() for M in B)
+                unique=all(M.rank()==2 for M in B)
+                ck('4-JS004',has==bool(t!=0 and (2*t!=-1 or h==0)))
+                ck('4-JS004',unique==bool(t!=0 and 2*t!=-1))
+    return run
+
+def _w8_5():
+    def run(ck):
+        from itertools import product,combinations
+        from math import prod
+        import sympy as s
+        for b in product(range(4),repeat=4):
+            limit=min(b[0]+b[2],b[1]+b[2],b[1]+b[3])
+            x,z=min(b[:2]),min(b[2:]); y=min(b[1]-x,b[2]-z)
+            best=0
+            for lengths in product(range(4),repeat=3):
+                i,j,k=lengths
+                if i<=b[0] and i+j<=b[1] and j+k<=b[2] and k<=b[3]: best=max(best,i+j+k)
+            ck('5-ZM011',best==limit==x+y+z and 0<=y and x+y<=b[1] and y+z<=b[2])
+        for A in [s.eye(2),s.Matrix([[2,1],[1,3]]),s.Matrix([[3,-1],[-1,2]])]:
+            for i,j in product(range(-2,3),repeat=2):
+                if i==j==0:continue
+                b=s.Matrix([i,j]); v=A.inv()*b; h=(b.T*v)[0]
+                for d in (-2,0,3):
+                    C=A.row_join(b).col_join(b.T.row_join(s.Matrix([[h+d]])))
+                    U=s.eye(3); U[:2,2]=-v
+                    ck('5-ZM004',U.T*C*U==s.diag(A,d) and C.rank()==2+bool(d))
+        S=s.Matrix([[0,0,s.Rational(1,6)],[2,0,0],[0,3,0]])
+        for a,b,c in product(range(-2,3),repeat=3):
+            g=0 if a==b==c==0 else 1 if a==b==c else 2 if a+b+c==0 else 3
+            ck('5-TK005',(a*s.eye(3)+b*S+c*S**2).rank()==g)
+        for t,b in product([s.Integer(-2),s.Integer(0),s.Integer(1),s.sqrt(2),-s.sqrt(2)],range(-2,3)):
+            A=s.Matrix([[t,2,0,0],[2,b,3,0],[0,3,0,1],[0,0,1,t/2]])
+            cols=(A-t*s.eye(4))[:,[0,2,3]]
+            ck('5-TK011',(cols.rank()==2)==(t*t==2))
+            if t*t==2:
+                w=s.Matrix([3,0,-2,-2*t])
+                ck('5-TK011',A*w==t*w)
+        pairs=list(combinations(range(4),2)); locations=[(i,i) for i in range(4)]+pairs; counts=[0,0,0]
+        for m in (2,3,4):
+          for support in combinations(locations,m):
+            if sum(1 if i==j else 2 for i,j in support)!=4:continue
+            for signs in product((-1,1),repeat=m):
+                A=s.zeros(4)
+                for (i,j),v in zip(support,signs):A[i,j]=A[j,i]=v
+                if A.trace() or not A.det(): continue
+                counts[sum(i!=j for i,j in support)]+=1
+        ck('5-TK014',counts==[6,24,12])
+        X,Y=(2,2,11,21),(1,6,7,22)
+        f=lambda t:(sum(t),sum(i*i for i in t),prod(t))
+        ck('5-PD017',f(X)==f(Y)==(36,570,924) and sorted(X)!=sorted(Y))
+        z=s.symbols('z')
+        for a,b,c in product(range(1,5),repeat=3):
+            p,q,r=f((a,b,c))
+            ck('5-PD017',s.expand((z-a)*(z-b)*(z-c))==z**3-p*z*z+((p*p-q)//2)*z-r)
+    return run
+
+def round8_checks():
+    c=Counter()
+    def ck(k,cond):
+        assert k in rows and bool(cond),k
+        c[k]+=1
+    _w8_13()(ck)
+    _w8_26()(ck)
+    _w8_4()(ck)
+    _w8_5()(ck)
+    return c
+
 if __name__=='__main__':
     data();round2_baseline_revisions();round2_new();round3_choice_contents();round3_revised();round4_revised()
     print(f'{sum(count.values())} 个独立符号/整数复算与选项断言，涉及 {len(count)} 个题号。未列题目以逐题审校表为准。')
@@ -2909,3 +3104,5 @@ if __name__=='__main__':
     print('第五批改题实跑断言：' + '、'.join(str(v) for v in [round5_chapter_1(), round5_chapter_2(), round5_chapter_3(), round5_chapter_4(), round5_chapter_5(), round5_chapter_6(), round5_chapter_root()]))
     print('第六批改题实跑断言：' + '、'.join(str(v) for v in [round6_chapter_1(), round6_chapter_2(), round6_chapter_3(), round6_chapter_4(), round6_chapter_5(), round6_chapter_6(), round6_chapter_extra1(), round6_chapter_extra2(), round6_chapter_root()]))
     print('第七批改题实跑断言：'+'、'.join(str(v) for v in round7_checks()))
+    r8=round8_checks()
+    print(f'第八批新增精确断言：{sum(r8.values())} 项，涉及 {len(r8)} 道')
