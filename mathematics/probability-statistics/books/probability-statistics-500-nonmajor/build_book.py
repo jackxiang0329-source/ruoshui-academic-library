@@ -44,7 +44,7 @@ def load():
 
 def write_tex(rows, out):
     n=len(rows)
-    subtitle='完整本' if n==500 else f'首批 {n} 例'
+    subtitle='完整本' if n==500 else f'当前收录 {n} 例'
     (out/'edition.tex').write_text(r'\def\ExampleCount{'+str(n)+'}\n'+r'\def\EditionLabel{'+subtitle+'}\n')
     q,a=[],[]
     for c,name in enumerate(NAMES,1):
@@ -58,10 +58,13 @@ def write_tex(rows, out):
                 q.append(r'\section*{'+kind+'}')
                 a.append(r'\section*{'+kind+'}')
             for i,(_,_,_,g,t,s,o,key,k,p) in sorted(chapter):
+                if typ=='XZ':
+                    q.append(r'\par\medskip\noindent\begin{minipage}{\linewidth}')
                 q.extend([rf'\Problem{{{i}}}{{{t}}}{{'+(kind+' · ' if len(chapter)==1 else '')+('压轴' if g=='H' else '较难综合')+'}',s+r'\par'])
                 if typ=='XZ':
                     for j,v in zip('ABCD',o.split('@')):
                         q.append(rf'\noindent\hspace*{{1em}}\textbf{{{j}.}}\enspace {v}\par')
+                    q.append(r'\end{minipage}\par')
                 a.extend([rf'\Solution{{{i}}}{{{t}}}',rf'\Part{{答案}}{{{key}}}',rf'\Part{{切入点}}{{{k}}}',rf'\Part{{推导}}{{{p}}}'])
     for fname,lines in [('questions.tex',q),('answers.tex',a)]:
         (out/fname).write_text('\n'.join(lines)+'\n')
@@ -95,11 +98,57 @@ def check_pdf(file, rows):
                     assert names[reverse]['page']==number,(name,number)
                     found[name]+=1
         assert len(found)==2*len(rows) and set(found.values())=={1},found
+        found_links=found
+        positions={}
+        page_lines=[]
+        for page in doc:
+            lines=[]
+            for block in page.get_text('dict')['blocks']:
+                for line in block.get('lines',[]):
+                    words=''.join(sp['text'] for sp in line['spans']).strip()
+                    if abs(line['dir'][1])>.02 or not words: continue
+                    x,y=line['bbox'][:2]
+                    lines.append((y,x,words))
+            page_lines.append(sorted(lines))
         for i in rows:
             for prefix in ['q:','a:']:
-                page=doc[names[prefix+i]['page']]
-                assert i in page.get_text(),(i,prefix)
-        return len(doc),len(found)
+                k=prefix+i
+                pn=names[k]['page']
+                x,y=names[k]['to']
+                hits=[(ly,lx) for ly,lx,msg in page_lines[pn]
+                      if msg.startswith(i) and abs(lx-x)<5 and abs(ly-(doc[pn].rect.height-y))<16]
+                assert len(hits)==1, (k,pn,hits)
+                positions[k]=(pn,hits[0][0])
+        def grouped(prefix):
+            loc=sorted((pn,y,k[2:]) for k,(pn,y) in positions.items() if k.startswith(prefix))
+            for j,(pn,y,i) in enumerate(loc):
+                endp,endy=loc[j+1][:2] if j+1<len(loc) else (len(doc),0)
+                if prefix=='q:' and j+1==len(loc):
+                    endp,endy=min(positions[k] for k in positions if k.startswith('a:'))
+                yield i,[(page,words) for page in range(pn,min(endp+1,len(doc)))
+                          for ly,lx,words in page_lines[page]
+                          if (page,ly)>(pn,y+0.3) and (page,ly)<(endp,endy-0.3)]
+        sol_count=key_count=choice_count=0
+        for i,lines in grouped('a:'):
+            strings=[x[1] for x in lines]
+            columns=[]
+            for label in ('答案','切入点','推导'):
+                idx=next((j for j,w in enumerate(strings) if w.startswith(label)),None)
+                assert idx is not None,(i,label,strings[:15])
+                columns.append(idx)
+            assert columns==sorted(set(columns)),(i,columns)
+            sol_count+=1
+            if rows[i][1] in ('PD','XZ'):
+                k=rows[i][7]
+                found=''.join(strings[columns[0]:columns[1]])
+                assert re.sub(r'\s+','',found).startswith('答案'+k),(i,found,k)
+                key_count+=1
+        for i,lines in grouped('q:'):
+            if rows[i][1]!='XZ': continue
+            labels=[(p,w[0]) for p,w in lines if re.match(r'^[A-D]\.',w)]
+            assert [v for p,v in labels]==list('ABCD') and {p for p,v in labels}=={positions['q:'+i][0]},(i,labels)
+            choice_count+=1
+        return dict(pages=len(doc),reciprocal_links=len(found_links),solution_groups=sol_count,objective_printed_keys=key_count,choice_blocks=choice_count)
 
 def main():
     rows=load()
@@ -117,7 +166,7 @@ def main():
     pdf=ROOT/'probability-statistics-500-current.pdf'
     stats=check_pdf(b/'main.pdf',rows)
     shutil.copyfile(b/'main.pdf',pdf)
-    print(json.dumps(dict(examples=len(rows),types=Counter(r[1] for r in rows.values()),levels=Counter(r[3] for r in rows.values()),pages=stats[0],reciprocal_links=stats[1],xelatex_passes=2),ensure_ascii=False))
+    print(json.dumps(dict(examples=len(rows),types=Counter(r[1] for r in rows.values()),levels=Counter(r[3] for r in rows.values()),**stats,xelatex_passes=2),ensure_ascii=False))
 
 if __name__=='__main__':
     main()

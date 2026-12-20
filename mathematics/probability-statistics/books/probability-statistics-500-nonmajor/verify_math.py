@@ -97,3 +97,637 @@ check('09-JS001',bss==F(61,10) and (bss/2)/((25-bss)/7)==F(61,54))
 check('09-ZM001',sum(x for x in [-1,0,1])==0)
 print(f'{sum(checked.values())} 项可重复数值、枚举、边界或符号复算，覆盖 {len(checked)} 题。')
 print(', '.join(checked))
+
+def verify_round2():
+    """与第一批回归分开计数；覆盖代表性的阈值、等号及反例。"""
+    from itertools import combinations, permutations, product
+    from fractions import Fraction as Q
+    from math import factorial
+    import sympy as S
+
+    cnt={}
+    def ok(i,x):
+        assert i in rows and x,i
+        cnt[i]=cnt.get(i,0)+1
+    # 条件圆周组合：直接枚举而不借用环形间隔公式。
+    choices=[set(q) for q in combinations(range(10),4) if all((i+1)%10 not in q for i in q)]
+    ok('01-TK002',len(choices)==25 and Q(sum({0,5}<=q for q in choices),len(choices))==Q(4,25))
+    # 首次检出顺序：对六种完整排列求平均费用。
+    cs,ps=[3,2,1],[Q(1,2),Q(3,4),Q(1,3)]
+    def expense(order):
+        wait,res=Q(1),Q(0)
+        for i in order: res+=wait*cs[i]; wait*=1-ps[i]
+        return res
+    ranking=sorted((expense(order),order) for order in permutations(range(3)))
+    ok('01-XZ003',ranking[0][1]==(1,2,0) and ranking[0][0]<ranking[1][0])
+    pp=[Q(1,4),Q(1,3),Q(1,5)]
+    spins=[S.prod(p if z else 1-p for p,z in zip(pp,bits)) for bits in product((0,1),repeat=3) if sum(bits)%2==0]
+    ok('01-XZ004',sum(spins)==Q(11,20))
+    jobs=[z for z in permutations(range(6)) if sum(i==j for i,j in enumerate(z))==2]
+    ok('01-JS002',Q(sum(not any(i!=j and z[j]==i and z[i]==j for i,j in combinations(range(6),2)) for z in jobs),len(jobs))==Q(2,3))
+    # 逆序积分及分布端点。
+    x,y=S.symbols('x y',positive=True)
+    area=2*S.integrate(1/(4*x),(x,S.Rational(1,2),1))
+    ok('03-TK002',S.simplify(area/S.Rational(3,4)-S.log(4)/3)==0)
+    w=[Q(1**(2-j)*2**(3-j)*3**j,factorial(2-j)*factorial(3-j)*factorial(j)) for j in range(3)]
+    ok('03-TK003',w[2]/sum(w)==Q(27,47))
+    ok('03-TK004',S.integrate(S.exp(-3*x),(x,0,S.oo))*(1-Q(1,4))==Q(1,4))
+    # 在四个角直接限制参数，且核对两个边缘密度的乘积。
+    u,v,c=S.symbols('u v c')
+    f=1+u/2-v/3+c*u*v
+    cc=S.reduce_inequalities([f.subs({u:a,v:b})>=0 for a,b in product((-1,1),repeat=2)],c).as_set()
+    ok('03-XZ002',cc==S.Interval(-S.Rational(5,6),S.Rational(1,6)))
+    ok('03-XZ002',S.expand(f.subs(c,-S.Rational(1,6))-(1+u/2)*(1-v/3))==0)
+    # 有限和集下界与取到机制在小格点集上枚举。
+    for m,n in ((2,2),(2,3),(3,3)):
+        for a,b in product(combinations(range(6),m),combinations(range(6),n)):
+            k=len({i+j for i in a for j in b})
+            diffs={j-i for z in (a,b) for i,j in zip(z,z[1:])}
+            ok('03-ZM002',k>=m+n-1 and (k==m+n-1)==(len(diffs)==1))
+    # 加权样本方差，比较有限整数分配的全局极值。
+    for m in range(1,35):
+        v=[(Q(1,a)+Q(9,4*m-a),a) for a in range(1,4*m)]
+        ok('05-JS002',min(v)==(Q(4,m),m) and sum(x[0]==Q(4,m) for x in v)==1)
+    ok('05-JS004',[k for k in range(91) if 260<=180+3*k<=281]==list(range(27,34)))
+    for n in range(2,12):
+        seq=[0,0]+[1]*(n-2)
+        if n>2:
+            q=[Q(x,sum(seq)) for x in seq]
+            ok('05-ZM003',max(q)**2<=sum(v*v for v in q)<=max(q))
+    # 第七章秩区间按原始公平二分事件穷举，而不是只查临界区间。
+    raw=list(product((0,1),repeat=6))
+    possible=[(j-i,i,j) for i in range(1,6) for j in range(i+1,7) if sum(i<=sum(z)<j for z in raw)>=48]
+    ok('07-XZ003',min(possible)==(3,2,5) and sum(a[0]==3 for a in possible)==1)
+    t=S.symbols('t',real=True)
+    like=(1-t/2)*(1+t/2)**2
+    values=[(like.subs(t,z),z) for z in [-1,1,*S.solve(S.diff(like,t),t)] if -1<=z<=1]
+    ok('07-XZ004',max(values)[1]==S.Rational(2,3))
+    # 第九章独立回归验算：构造真实满足残差条件的数据后删点重拟合。
+    def reg(xs,ys):
+        n=len(xs); a=Q(sum(xs),n); b=Q(sum(ys),n)
+        sxx=sum((i-a)**2 for i in xs)
+        beta=sum((i-a)*(j-b) for i,j in zip(xs,ys))/sxx
+        alpha=b-beta*a
+        return alpha,beta,sum((j-alpha-beta*i)**2 for i,j in zip(xs,ys))
+    xs=[-2,-1,0,1,2]; ys=[0,0,0,0,Q(5,2)]
+    a,b,_=reg(xs,ys); aa,bb,_=reg(xs[:-1],ys[:-1])
+    ok('09-TK003',ys[-1]-a-b*xs[-1]==1 and ys[-1]-aa-bb*xs[-1]==Q(5,2))
+    # 各端点设计直接穷举；内点排除见题解的逐坐标严格凸性。
+    values=[(sum(x*x for x in z)-Q(sum(z)**2,6),z.count(1)) for o in product([0,1],repeat=5) for z in [(Q(1,4),)+o]]
+    ok('09-JS002',max(values)==(Q(125,96),3))
+    p=[(reg([0,1,1,4],z)[2],z) for z in permutations([-2,0,1,5])]
+    ok('09-JS003',min(p)[0]==1 and {z for v,z in p if v==1}=={(-2,0,1,5),(-2,1,0,5)})
+    ok('09-JS004',2*4+4*4/Q(20)==Q(44,5))
+    ok('09-ZM002',30*(Q(1,2)+Q(1,5))==21)
+    print(f'第二批独立可复跑精确回归：{sum(cnt.values())} 项，覆盖 {len(cnt)} 道。')
+
+if len(rows)>=180:
+    verify_round2()
+
+
+from fractions import Fraction as F
+from itertools import combinations,permutations,product
+from math import comb,factorial
+from collections import Counter
+import sympy as S
+
+def run_p2_ch12():
+    hits=Counter()
+    def ck(i, ok):
+        if not ok: raise AssertionError(i)
+        hits[i]+=1
+    seats=list(combinations(range(10),4))
+    valid=[v for v in seats if all((i+1)%10 not in v for i in v)]
+    ck('01-TK002',F(sum(0 in v and 5 in v for v in valid),len(valid))==F(4,25))
+    # Compute transition matrices mechanically from longest suffixes, not from printed equations.
+    tails=['','H','HH','HT']; A=S.eye(4);rhs=S.zeros(4,1)
+    for j,tail in enumerate(tails):
+        for toss,p in [('H',S.Rational(1,3)),('T',S.Rational(2,3))]:
+            w=tail+toss
+            if w.endswith('HHT'): rhs[j]+=p
+            elif not w.endswith('HTH'):
+                k=max((t for t in tails if w.endswith(t)),key=len)
+                A[j,tails.index(k)]-=p
+    ck('01-TK003',A.inv().multiply(rhs)[0]==S.Rational(3,5))
+    eligible=[z for z in combinations(range(1,11),3) if z[1]==6]
+    ck('01-TK004', F(sum(z[0]+z[2]==12 for z in eligible),len(eligible))==F(1,5))
+    vals=[]
+    for a in [F(j,20) for j in range(10,16)]:
+        for b in [F(j,20) for j in range(6)]:
+            cells=[a,F(3,4)-a,F(3,4)-a,a-F(1,2),b,F(1,4)-b,F(1,4)-b,F(1,2)+b]
+            ck('01-XZ002',min(cells)>=0 and sum(cells)==2)
+            vals.append(a/(a+2*b))
+    ck('01-XZ002',min(vals)==F(1,2) and max(vals)==1)
+    p=[F(1,2),F(3,4),F(1,3)];c=[3,2,1]
+    def cost(order):
+        prob=1;out=0
+        for i in order:
+            out+=prob*c[i];prob*=1-p[i]
+        return out
+    orders=sorted(permutations(range(3)),key=cost)
+    ck('01-XZ003',orders[0]==(1,2,0) and cost(orders[0])<cost(orders[1]))
+    p=[F(1,4),F(1,3),F(1,5)]
+    ck('01-XZ004',sum(S.prod(p[j] if z[j] else 1-p[j] for j in range(3)) for z in product(range(2),repeat=3) if sum(z)%2==0)==F(11,20))
+    w,a,b,c,d=S.symbols('w a b c d')
+    ck('01-PD002',S.expand(w*a*b+(1-w)*c*d-(w*a+(1-w)*c)*(w*b+(1-w)*d)-w*(1-w)*(a-c)*(b-d))==0)
+    cases=Counter(sum(z) for z in product(range(2),repeat=4) if 0<sum(z)<4)
+    ck('01-PD003',cases=={1:4,2:6,3:4})
+    ck('01-PD004',S.expand(1-2*(a*(1-b)+b*(1-a))-(1-2*a)*(1-2*b))==0)
+    perm=list(permutations(range(6)))
+    pp=[z for z in perm if sum(i==j for i,j in enumerate(z))==2]
+    ck('01-JS002',F(sum(not any(z[i]!=i and z[z[i]]==i for i in range(6)) for z in pp),len(pp))==F(2,3))
+    edges=[(0,1),(1,3),(0,2),(2,3),(1,2)]
+    def connected(bits):
+        reached={0}
+        for i in range(4):
+            for e,(a,b) in zip(bits,edges):
+                if e and (a in reached or b in reached): reached.update((a,b))
+        return 3 in reached
+    for p in [F(0),F(1,3),F(1,2),F(3,4),F(1)]:
+        for q in [F(0),F(1,5),F(1)]:
+            gain=sum(p**sum(bits)*(1-p)**(4-sum(bits))*q for bits in product(range(2),repeat=4) if connected(bits+(1,)) and not connected(bits+(0,)))
+            ck('01-JS003',gain==2*q*p**2*(1-p)**2)
+    first=Counter('RRRBBG')
+    ck('01-JS004',sum(F(freq,6)*F(first['B'],6-freq) for col,freq in first.items() if col!='B')==F(2,5))
+    for m in [3,4,5]:
+        def split(total,parts):
+            if parts==1: yield (total,);return
+            for i in range(total+1):
+                for tail in split(total-i,parts-1):yield (i,)+tail
+        for wts in split(2*m,m):
+            weights=[F(x,2*m) for x in wts]
+            val=sum(6*x*y*z for x,y,z in combinations(weights,3))
+            bound=F((m-1)*(m-2),m*m)
+            ck('01-ZM002',val<=bound and (val==bound)==(len(set(wts))==1))
+    for n in range(3,9):
+        for k in range(1,n):
+            draws=list(combinations(range(n),k))
+            for r in range(1,n-k+1):
+                for s in range(1,min(n-r,n-k)+1):
+                    G,H=set(range(r)),set(range(r,r+s))
+                    A=sum(not G.intersection(z) for z in draws); B=sum(not H.intersection(z) for z in draws)
+                    AB=sum(not (G|H).intersection(z) for z in draws)
+                    ck('01-ZM003',AB*len(draws)<A*B)
+    for u,v in product([F(0),F(1,6),F(1,2),F(4,5),F(1)],repeat=2):
+        w=F(2,7);m=w*u+(1-w)*v
+        separate=w*min(u,1-u)+(1-w)*min(v,1-v)
+        pooled=min(m,1-m)
+        ck('01-ZM004',separate<=pooled and (separate==pooled)==((u-F(1,2))*(v-F(1,2))>=0))
+    a=F(2,5);ev=F(1)-a
+    ck('02-TK002',ev/(1-F(1,4))==F(4,5) and a*F(1,16)/F(1,4)==F(1,10))
+    x,y,k,t=S.symbols('x y k t',real=True);half=S.Rational(1,2)
+    area=S.integrate(2*x/3,(x,half,1))+S.integrate((3-x)/3,(x,1,2))
+    ck('02-TK003',area==S.Rational(3,4))
+    ck('02-TK003',S.simplify((S.Rational(3,2)*(2*x*x+y*y)-(x+y)**2)-(y-2*x)**2/2)==0)
+    ck('02-TK004',S.simplify((7-3)/(2/t)-2*t)==0)
+    H=t+x*t*(1-t)*(1-2*t)
+    ck('02-XZ002',S.expand(S.diff(H,t)-(1+x*(1-6*t+6*t*t)))==0)
+    ck('02-XZ002',S.solve(S.diff(1-6*t+6*t*t,t),t)==[half])
+    roots=S.solve(1+x+x*x/2-5,x)
+    ck('02-XZ003',roots==[-4,2] and S.simplify((S.exp(-2)*8/factorial(3))/(1-5*S.exp(-2))-4/(3*(S.exp(2)-5)))==0)
+    ck('02-XZ004',S.simplify((1/2**S.Rational(1,3))**3-half)==0)
+    # Prüfe a continuous CDF with a plateau: half uniform in [-2,-1], half in [1,2].
+    for t0 in [F(i,20) for i in range(1,20)]:
+        b=(-2+2*t0 if t0<half else 1 if t0==half else 2*t0)
+        val=(min(max(F(b)+2,0),1)+min(max(F(b)-1,0),1))/2
+        ck('02-PD002',val==t0)
+    ck('02-PD004',F(3,4)-F(1,4)==F(1,2))
+    gg=x*x*(1-x)
+    ck('02-JS002',S.solve(S.diff(gg,x),x)==[0,S.Rational(2,3)])
+    ck('02-JS002',[gg.subs(x,z) for z in [S.Rational(1,4),S.Rational(2,3),S.Rational(3,4)]]==[S.Rational(3,64),S.Rational(4,27),S.Rational(9,64)])
+    for j in range(9):
+        dens=F(4,3)*F(2,3)**j
+        ck('02-JS003',dens*(F(1,2)**j-F(1,2)**(j+1))==F(1,3)**j-F(1,3)**(j+1))
+    median=6*S.sqrt(S.Rational(2,13))
+    ck('02-JS004',S.simplify((9-36/median**2)/5)==half)
+    for n in range(1,9):
+        for k0 in range(n):
+            bin_c=sum(comb(n,i)*x**i*(1-x)**(n-i) for i in range(k0+1))
+            ck('02-ZM002',S.expand(S.diff(bin_c,x)+n*comb(n-1,k0)*x**k0*(1-x)**(n-1-k0))==0)
+    for wts in [(0,2,1),(4,0,0,1),(1,1),(2,3,4,5)]:
+        ws=[F(v,sum(wts)) for v in wts]
+        ps=[sum(w/(j+1) for j,w in enumerate(ws) if j>=i) for i in range(len(ws))]+[0]
+        ck('02-ZM003',[(i+1)*(ps[i]-ps[i+1]) for i in range(len(ws))]==ws)
+    ck('02-ZM004',S.factor((2*x-x*x)-x)==-x*(x-1))
+    print(f'P2 CH1-2: {sum(hits.values())} exact checks, {len(hits)} problem IDs.')
+    return dict(hits)
+
+
+def p2c34_checks(check):
+    """对第3、4章第二批 30 题复核明确的系数、边界、构造及关键恒等式。"""
+    from fractions import Fraction as F
+    from itertools import combinations, product
+    from math import comb, factorial
+    import sympy as s
+    x,y,z,t=s.symbols('x y z t',real=True)
+    p=s.symbols('p',positive=True)
+    for a in [F(1,2),F(1,3)]:
+        h=s.Rational(a.numerator,a.denominator)
+        # 在条件 x>h 或 y>h 下，x<=h与x>h两条分支。
+        v=2*s.integrate(h*h/x,(x,h,1))
+        expect=-2*h*h*s.log(h)/(1-h*h)
+        check('03-TK002',s.simplify(v/(1-h*h)-expect)==0)
+    weights=[F(2**(3-j)*3**j,factorial(2-j)*factorial(3-j)*factorial(j)) for j in range(3)]
+    check('03-TK003',weights[-1]/sum(weights)==F(27,47))
+    check('03-TK004', s.integrate(s.exp(-x)*(s.exp(-2*x)-s.exp(-2*(x+s.log(2)))),(x,0,s.oo))==s.Rational(1,4))
+    for c in [F(-5,6),F(1,6),F(-1,6),F(-6,7),F(1,5)]:
+        values=[1+F(u,2)-F(v,3)+c*u*v for u,v in product((-1,1),repeat=2)]
+        check('03-XZ002',(min(values)>=0)==(F(-5,6)<=c<=F(1,6)))
+        check('03-XZ002',(c==F(-1,6))==all(1+F(u,2)-F(v,3)+c*u*v==(1+F(u,2))*(1-F(v,3)) for u,v in product((-1,1),repeat=2)))
+    for i,j in product(range(6),repeat=2):
+        # 以长度1/5的小区间中点代表整段；当切点在格线上时给精确值。
+        mid=[F(2*k+1,10) for k in range(5)]
+        c=F(sum(u<=F(i,5) and v<=F(j,5) for u in mid for v in (u,1-u)),10)
+        check('03-XZ003',c==(min(i,j)+max(i+j-5,0))*F(1,10))
+    f=s.diff(x*y*(1+(1-x)*(1-y)),x,y)
+    check('03-XZ004', s.integrate(f,(x,s.Rational(1,2),1),(y,s.Rational(1,3),1))/(s.Rational(2,3))==s.Rational(7,12))
+    for j in range(1,13):
+        seq=[((i+13-j)%13) for i in range(13)]
+        check('03-PD002',sorted(seq)==list(range(13)) and sum(i<v for i,v in enumerate(seq))==j)
+    # 对称 X 与包括零原子的非对称 Y。
+    cases=list(product([-1,1],[-1,0,0,2]))
+    zy=[(xx if yy>=0 else -xx,yy) for xx,yy in cases]
+    for u,v in product([-1,1],[-1,0,2]):
+        check('03-PD003',len(zy)*zy.count((u,v))==sum(a==u for a,b in zy)*sum(b==v for a,b in zy))
+    check('03-PD004',s.integrate(s.Rational(1,2),(x,0,1))==s.Rational(1,2))
+    for a in [s.Rational(3,4),s.Rational(8,9),s.Rational(15,16)]:
+        m=1-s.sqrt(1-a)
+        check('03-JS002',s.simplify(s.integrate(1/(1-x),(x,0,m))/s.integrate(1/(1-x),(x,0,a))-s.Rational(1,2))==0 and 0<m<a)
+    # 枚举最大长度为6的排列，用原始独立单轮概率复核联合项；不作无限尾截断近似。
+    for i,j in product(range(3),repeat=2):
+        n=i+j+1
+        seq=sum(seq.count(0)==i and seq.count(1)==j and seq.count(2)==1 for seq in product(range(3),repeat=n))
+        check('03-JS003',seq==factorial(n)//(factorial(i)*factorial(j)))
+        norm=s.diff(1/(1-x),x,j+1).subs(x,s.Rational(1,2))/factorial(j+1)
+        check('03-JS003',norm==2**(j+2))
+    probs=[F(2,3)]*3+[F(1,3)]*2
+    poss=[(seq,s.prod(probs[k] if b else 1-probs[k] for k,b in enumerate(seq))) for seq in product((0,1),repeat=5) if sum(seq)==2]
+    check('03-JS004',sum(pr for seq,pr in poss if sum(seq[:3])==2)/sum(pr for seq,pr in poss)==s.Rational(48,73))
+    for A,B in product(combinations(range(7),3),combinations(range(6),2)):
+        n=len({a+b for a,b in product(A,B)})
+        check('03-ZM002',n>=4 and (n==4)==(A[1]-A[0]==A[2]-A[1]==B[1]-B[0]))
+    p00,p01,p10,p11=6,3,2,3
+    check('03-ZM003',(F(p10,p00+p10),F(p11,p01+p11),F(p01,p00+p01),F(p11,p10+p11))==(F(1,4),F(1,2),F(1,3),F(3,5)))
+    supp=[u for k in range(1,5) for u in combinations(range(4),k)]
+    for A,B in product(supp,repeat=2):
+        check('03-ZM004',all(i<=j for i,j in product(A,B))==(max(A)<=min(B)))
+    for k in range(13):
+        r=F(1,6)+F(k,72)
+        w=[F(1,2)-r,3*r-F(1,2),1-3*r,r]
+        check('04-TK002',sum(w)==1 and min(w)>=0 and sum(i*w[i] for i in range(4))==F(3,2) and sum(w[i]*(i-F(3,2))**2 for i in range(4))==F(5,4))
+    # 已知可行模型用两点分布生成三个独立副本，直接列举八格并还原中心矩。
+    weights={-1:F(2,3),2:F(1,3)}
+    def tri(fun):
+        return sum(weights[i]*weights[j]*weights[k]*fun(i,j,k) for i,j,k in product(weights,repeat=3))
+    eq=(tri(lambda i,j,k:(i-j)**2),tri(lambda i,j,k:(i-j)**2*(i-k)),tri(lambda i,j,k:(i-j)**3*(k-j)))
+    check('04-TK003',eq==(4,2,18))
+    moments=tuple(sum(w*i**d for i,w in weights.items()) for d in (2,3,4))
+    check('04-TK003',moments==(eq[0]/2,eq[1],eq[2]-3*(eq[0]/2)**2)==(2,2,6))
+    for n in range(2,17):
+        vals=[j-i for i,j in combinations(range(1,n+1),2)]
+        m=F(sum(vals),len(vals))
+        check('04-TK004',m==F(n+1,3) and sum((i-m)**2 for i in vals)/len(vals)==F((n+1)*(n-2),18))
+    a,b=s.Rational(3,5),s.Rational(-4,5)
+    mat=s.Matrix([[1,a,x],[a,1,b],[x,b,1]])
+    check('04-XZ002',s.factor(mat.det())==-x*(25*x+24)/25)
+    err=(4+x)*(13-x)
+    check('04-XZ003',s.solve(s.diff(err,x),x)==[s.Rational(9,2)] and err.subs(x,0)==err.subs(x,9)==52 and err.subs(x,s.Rational(9,2))==s.Rational(289,4))
+    cont=s.integrate((x-z)/4,(x,z,2))
+    check('04-XZ004',s.diff(cont,z).subs(z,1)==-s.Rational(1,4) and s.diff(cont+(1-z)/2,z).subs(z,1)==-s.Rational(3,4))
+    check('04-PD002',F(1,5)*2+F(4,5)*F(-1,2)==0 and F(1,5)*4+F(4,5)*F(1,4)==1)
+    pairs=list(product([0,1,4],repeat=2))
+    A=[min(a,b) for a,b in pairs]; B=[max(a,b) for a,b in pairs]
+    c=F(sum(a*b for a,b in zip(A,B)),9)-F(sum(A)*sum(B),81)
+    check('04-PD003',c==F(sum(b-a for a,b in zip(A,B)),18)**2>0)
+    check('04-PD004',sum(F(a,b) for a,b in product([1,2],repeat=2))/4==F(9,8))
+    loss=s.integrate((x*x-(y+z*x))**2,(x,0,1))
+    check('04-JS002',loss.subs({y:0,z:s.Rational(3,4)})==s.Rational(1,80))
+    check('04-JS002',s.diff(loss,y).subs({y:0,z:s.Rational(3,4)})==s.Rational(1,12) and s.diff(loss,z).subs({y:0,z:s.Rational(3,4)})==0)
+    for n,k in product(range(1,10),(2,3)):
+        G=list(combinations(range(n+k),k))
+        p_=F(sum(max(g)-min(g)==k-1 for g in G),len(G))
+        check('04-JS003',p_==(F(2,n+2) if k==2 else F(6,(n+2)*(n+3))))
+    groups=[2]*3+[3]*4+[6]
+    check('04-JS004',F(sum(groups),8)==3 and F(sum((g-3)**2 for g in groups),8)==F(3,2))
+    for n in range(2,9):
+        for p in [F(1,3),F(1,2),F(3,4)]:
+            np=n*p; k=np.numerator//np.denominator;r=np-k
+            joint=sum(mass*F(sum(0 in pos and 1 in pos for pos in combinations(range(n),h)),comb(n,h)) for h,mass in [(k,1-r),(k+1,r)])
+            check('04-ZM002',joint-p*p==(r*(1-r)-n*p*(1-p))/(n*(n-1)))
+    for g in [-3,-1,0,1,4]:
+        lo=(g-s.sqrt(g*g+4))/2;hi=(g+s.sqrt(g*g+4))/2
+        w=-lo/(hi-lo)
+        check('04-ZM003',all(s.simplify(w*hi**i+(1-w)*lo**i-v)==0 for i,v in enumerate([1,0,1,g,1+g*g])))
+    vals=[4,1,-3,5]
+    mean=F(sum(vals),len(vals))
+    check('04-ZM004',sum((a-b)**2 for a,b in combinations(vals,2))==len(vals)*sum((a-mean)**2 for a in vals))
+
+
+
+"""第二批第5、6章：小规模样本穷举、分数复算及独立符号积分。"""
+from fractions import Fraction as F
+from itertools import product, combinations, permutations
+from math import comb, factorial
+import sympy as sp
+from collections import Counter
+
+def verify_ch56():
+    seen=Counter()
+    def chk(i,cond):
+        assert cond,i
+        seen[i]+=1
+    def mean(v):
+        return sum(v,F(0))/len(v)
+    def var(v):
+        x=mean(v)
+        return sum(((k-x)**2 for k in v),F(0))/(len(v)-1)
+    # 用完整无条件样本空间，并非在解析公式两边代入同一数字。
+    p=F(1,3)
+    for n in range(1,8):
+        probs=Counter()
+        for bits in product((0,1),repeat=n+1):
+            score=sum(x*y for x,y in zip(bits,bits[1:]))
+            probs[score]+=p**sum(bits)*(1-p)**(len(bits)-sum(bits))
+        ex=sum(k*w for k,w in probs.items())
+        vx=sum((k-ex)**2*w for k,w in probs.items())
+        chk('05-TK003',ex==F(n,9))
+        chk('05-TK003',vx==F(8*n+4*(n-1),81))
+    for m in range(1,8):
+        dist={k:F(comb(m,k)**2,comb(2*m,m)) for k in range(m+1)}
+        chk('05-XZ004', sum((F(k,m)-F(1,2))**2*w for k,w in dist.items())==F(1,4*(2*m-1)))
+    for j in range(1,8):
+        vals=[3**i for i in range(j)]
+        chk('05-PD002',min(abs(F(sum(a*b for a,b in zip(vals,signs)),sum(vals))) for signs in product((-1,1),repeat=j))>F(1,3))
+    for n,tr in [(2,F(1,2)),(3,F(1))]:
+        bad=[abs(F(sum(v),n)-F(1,2))>F(1,10) for v in product((0,1),repeat=n)]
+        chk('05-PD003',mean(bad)==tr)
+    for m in range(1,30):
+        choices=[(F(1,a)+F(9,4*m-a),a) for a in range(1,4*m)]
+        best=min(q for q,k in choices)
+        chk('05-JS002',[k for q,k in choices if q==best]==[m])
+        chk('05-JS002',best==F(4,m))
+    dist={F(0):F(1,2),-F(1,4):F(3,8),F(3,4):F(1,8)}
+    chk('05-JS003',sum(k*w for k,w in dist.items())==0)
+    chk('05-JS003',sum(k*k*w for k,w in dist.items())==F(3,32))
+    chk('05-JS004',[k for k in range(91) if 260<=180+3*k<=281]==list(range(27,34)))
+    for n in range(2,12):
+        # 取非均匀权重，另从任一事件的边界比较上下界。
+        w=[F(2*k,n*(n+1)) for k in range(1,n+1)]
+        chk('05-ZM003',max(w)**2<=sum(k*k for k in w)<=max(w))
+    for n in range(2,10):
+        c=F(n,n+1)
+        chk('06-TK002',F(n-1)+c*(1+F(1,n))==n)
+    a,b,u,v=sp.symbols('a b u v',real=True)
+    # 不固定两端后再取条件概率，而在原四维有序区域直接积分。
+    upper=(a+b)/2
+    integ=sp.integrate(24,(v,u+(b-a)/2,b),(u,a,upper),(a,0,b),(b,0,1))
+    chk('06-TK003',integ==sp.Rational(1,4))
+    data=[14,7,7,11,11]
+    chk('06-TK004',mean(data)==10 and var(data)==9 and var(data[1:])==F(16,3))
+    # F(4,6) 借助独立卡方的整数形状，通过缩放后 beta(2,3) 密度积分复核分布函数。
+    z=sp.symbols('z')
+    def G(x):
+        return sp.integrate(12*z*(1-z)**2,(z,0,4*x/(4*x+6)))
+    g4,gq=G(sp.Integer(4)),G(sp.Rational(1,4))
+    chk('06-XZ002',len(set([g4,1-g4,gq,1-gq]))==4)
+    # 4(U/4)>=V/6 等价于 U>=V/6；用 U~卡方4 的生存函数直接对 V~卡方6 积分。
+    other=sp.integrate(sp.exp(-z/12)*(1+z/12)*z**2*sp.exp(-z/2)/16,(z,0,sp.oo))
+    chk('06-XZ002',sp.simplify(other-(1-gq))==0)
+    numerator=0; total=0
+    for perm in permutations(range(6)):
+        a,b=sorted(perm[:4])[1:3]
+        lo,hi=sorted(perm[4:])
+        numerator+=lo<a and hi>b; total+=1
+    chk('06-XZ003',F(numerator,total)==F(4,15))
+    numer=denom=F(0)
+    for zs in product((0,1),repeat=4):
+        w=p**sum(zs)*(1-p)**(4-sum(zs))
+        if mean(zs)<=F(1,2):
+            denom+=w
+            if var(zs)==0: numer+=w
+    chk('06-XZ004',numer/denom==F(2,9))
+    for n in range(3,6):
+        for data in product((-2,0,1),repeat=n):
+            if var(data)>0:
+                chk('06-PD002',(data[0]-mean(data))**2/var(data)<=F((n-1)**2,n))
+    for n in range(2,9):
+        beta=sp.integrate((z-z*z)**(n-1),(z,0,1))
+        chk('06-JS002',n*beta==F(n*factorial(n-1)**2,factorial(2*n-1)))
+    for n in [2,3,5]:
+        q=F(2,5)
+        prob=F(0)
+        for x in product((0,1),repeat=n):
+            for y in product((0,1),repeat=n):
+                ex,ey=mean(x),mean(y)
+                if sum((a-ex)*(b-ey) for a,b in zip(x,y))==0:
+                    prob+=p**sum(x)*(1-p)**(n-sum(x))*q**sum(y)*(1-q)**(n-sum(y))
+        ax=p**n+(1-p)**n; ay=q**n+(1-q)**n
+        chk('06-JS003',prob==ax+ay-ax*ay)
+    for n in range(1,9):
+        chk('06-JS004',sum(comb(n,k)**2 for k in range(n+1))==comb(2*n,n))
+    support=(-2,0,3)
+    for n in [2,3,4]:
+        pop=mean(support)
+        mu3=mean([(xi-pop)**3 for xi in support])
+        samples=list(product(support,repeat=n))
+        cov=mean([(mean(xs)-pop)*var(xs) for xs in samples])
+        chk('06-ZM002',cov==mu3/n)
+    for values in [(0,3,3,5),(3,1,-4,7,8),(0,1,2,3,4,9)]:
+        for k in range(2,len(values)):
+            chk('06-ZM004',mean([var(xs) for xs in combinations(values,k)])==var(values))
+    return seen
+
+
+def audit_p2c78():
+    """针对第二批第七、八章的有限枚举和精确符号复算，不代替一般性证明。"""
+    from fractions import Fraction as F
+    from itertools import product, permutations, combinations
+    from math import comb
+    from collections import Counter
+    import sympy as sp
+    checks=Counter()
+    def verify(i,ok):
+        assert ok,i
+        checks[i]+=1
+
+    for j in range(11):
+        p=F(j,10)
+        ev=F(0)
+        for a,b,u,v in product(range(2),repeat=4):
+            first=F(9,10) if a else F(1,5)
+            second=F(4,5) if b else F(1,10)
+            mass=(p if a else 1-p)*(p if b else 1-p)*(first if u else 1-first)*(second if v else 1-second)
+            ev+=mass*F(100,49)*(u-F(1,5))*(v-F(1,10))
+        verify("07-TK003",ev==p*p)
+    mass={p:sum((p**2*(1-p) for z in product(range(2),repeat=3) if sum(z)==2),F())/2 for p in (F(1,4),F(3,4))}
+    verify("07-TK004",sum(p*m for p,m in mass.items())/sum(mass.values())==F(5,8))
+    patterns=list(product(range(2),repeat=6))
+    best=[(j-i,i,j) for i in range(1,7) for j in range(i+1,7) if sum(i<=sum(z)<j for z in patterns)>=48]
+    verify("07-XZ003",sorted(a for a in best if a[0]==min(z[0] for z in best))==[(3,2,5)])
+    t,x=sp.symbols("t x",real=True)
+    f=(1+t*x)/2
+    likelihood=sp.expand(f.subs(x,-sp.Rational(1,2))*f.subs(x,sp.Rational(1,2))*sp.integrate(f,(x,0,1)))
+    stationary=sp.solve(sp.diff(likelihood,t),t)
+    verify("07-XZ004",[p for p in stationary if -1<=p<=1]==[sp.Rational(2,3)])
+    verify("07-XZ004",all(likelihood.subs(t,sp.Rational(2,3))>likelihood.subs(t,p) for p in (-1,1)))
+    three=sp.expand(f.subs(x,-sp.Rational(1,2))*f.subs(x,sp.Rational(1,2))*sp.integrate(f,(x,0,1))**3)
+    stationary=sp.solve(sp.diff(three,t),t)
+    verify("07-XZ004",not [p for p in stationary if -1<=p<=1] and three.subs(t,1)>three.subs(t,-1))
+    for p in (F(1,4),F(1,2),F(3,4)):
+        unequal=sum((p if a else 1-p)*(p if b else 1-p) for a,b in product(range(2),repeat=2) if a!=b)
+        verify("07-PD003",unequal==2*p*(1-p))
+    for sample in [(-5,-4,-3,-2),(-3,-2,0,5),(-2,-1,1,3),(-2,0,3,4),(-2,1,2,4)]:
+        grid=[F(i,4) for i in range(25)]
+        totals={z:sum(abs(r-z) for r in sample) for z in grid}
+        lo,hi=max(0,sample[1]),max(0,sample[2])
+        verify("07-JS003",{v for v,loss in totals.items() if loss==min(totals.values())}=={v for v in grid if lo<=v<=hi})
+    for n in range(1,7):
+        # 插值 n+1 个合法点；第 n+2 个点即无法同时拟合。
+        nodes=[F(1,3)+F(i,3*(n+1)) for i in range(n+2)]
+        u=nodes[-1]; interpolation=F()
+        for a in nodes[:-1]:
+            term=1/a
+            for b in nodes[:-1]:
+                if b!=a: term*= (u-b)/(a-b)
+            interpolation+=term
+        verify("07-ZM002",interpolation!=1/u)
+    for p in (F(1,4),F(3,4),F(1)):
+        for n in range(2,10):
+            # 截到 n 的直接停时枚举，和截断几何级数恒等。
+            total=F()
+            for k in range(2,n+1):
+                total+=sum(p**2*(1-p)**(k-2)*F(1,k-1) for z in product(range(2),repeat=k) if z[-1] and sum(z)==2)
+            verify("07-ZM003",total==p*(1-(1-p)**(n-1)))
+    eligible=[F(k,90) for k in range(18,46)]
+    curve={p:sum(p**sum(z)*(1-p)**(3-sum(z)) for z in product(range(2),repeat=3) if sum(z)==1) for p in eligible}
+    verify("08-TK003",[q for q,v in curve.items() if v==max(curve.values())]==[F(1,3)] and max(curve.values())==F(4,9))
+    squares={}
+    for ys in permutations((0,2,3)):
+        d=[x-y for x,y in zip((1,3,7),ys)]; m=F(sum(d),3)
+        squares[ys]=3*m*m/(sum((z-m)**2 for z in d)/2)
+    verify("08-XZ002",squares[(0,2,3)]==max(squares.values())==4 and list(squares.values()).count(4)==1)
+    seq=list(product(range(2),repeat=6))
+    verify("08-XZ004",F(sum(abs(2*sum(z)-6)>=4 for z in seq),64)==F(7,32))
+    seq=list(product(range(2),repeat=2))
+    tails=[F(sum(sum(y)>=sum(z) for y in seq),len(seq)) for z in seq]
+    verify("08-PD002",F(sum(v<=F(1,2) for v in tails),len(seq))==F(1,4))
+    for n in [3,4]:
+        for ds in product(range(3),repeat=n):
+            m=F(sum(ds),n); ss=sum((x-m)**2 for x in ds)
+            if ss: verify("08-PD004",(ds[0]-m)**2/(ss/(n-1))<=F((n-1)**2,n))
+    def pearson(obs,ex):
+        return sum(F((x-y)**2,y) for x,y in zip(obs,ex))
+    verify("08-JS002",[pearson(x,y) for x,y in [((12,8,16,4),(10,10,10,10)),((20,16,4),(20,10,10)),((12,8,20),(10,10,20))]]==[8,F(36,5),F(4,5)])
+    # 条件于总数后，将6个有标号时刻独立投到3个等长时段。
+    verify("08-JS003",F(sum(z.count(0)>=4 for z in product(range(3),repeat=6)),3**6)==F(73,729))
+    sel=list(combinations(range(10),3))
+    rates=[F(sum(sum(i<d for i in z)>=2 for z in sel),len(sel)) for d in range(11)]
+    verify("08-JS004",max(rates[:3])==F(1,15) and 1-rates[5]==F(1,2))
+    for m in range(1,10):
+        sets=list(combinations(range(10),m)); n=10-m
+        verify("08-ZM002",F(sum(min(z)>=n for z in sets),len(sets))==F(1,comb(10,m)))
+    for a,b,c,d in product(range(4),repeat=4):
+        r1,r2,s1,s2=a+b,c+d,a+c,b+d; n=r1+r2
+        if min(r1,r2,s1,s2)==0: continue
+        ex=[F(r*s,n) for r in [r1,r2] for s in [s1,s2]]
+        stat=sum((z-e)**2/e for z,e in zip((a,b,c,d),ex))
+        verify("08-ZM004",stat==F(n*(a*d-b*c)**2,r1*r2*s1*s2))
+    return checks
+
+
+
+"""第二批第九章的独立有理数检查；有限算例不替代解答中的证明。"""
+from fractions import Fraction as F
+from itertools import product, permutations
+from collections import Counter
+
+def verify_ch09():
+    counts=Counter()
+    def ok(i,v):
+        assert v,i
+        counts['09-'+i]+=1
+    def mean(s):
+        return sum(s,F())/len(s)
+    def fit(x,y):
+        a,b=mean(x),mean(y)
+        xx=sum((i-a)**2 for i in x)
+        beta=sum((i-a)*(j-b) for i,j in zip(x,y))/xx
+        alpha=b-beta*a
+        rss=sum((j-alpha-beta*i)**2 for i,j in zip(x,y))
+        return alpha,beta,rss,xx
+    def anova(groups):
+        n=sum(map(len,groups)); k=len(groups)
+        g=mean([i for a in groups for i in a])
+        w=sum(sum((i-mean(a))**2 for i in a) for a in groups)
+        b=sum(len(a)*(mean(a)-g)**2 for a in groups)
+        return b/(k-1),w/(n-k)
+    x=[0,1,2,7]
+    y=[F(12,29)*i for i in x]
+    ok('TK002',fit(x,y)[1]==F(12,29))
+    e=[F(3,2),F(3,2),F(-3,2),F(-3,2)]
+    ok('TK002',sum(e)==0 and fit(x,[a+b for a,b in zip(y,e)])[1]==0)
+    grid=[F(k,4) for k in range(-5,6)]
+    sums=[sum(a*b for a,b in zip(x,e)) for e in product(grid,repeat=4) if sum(e)==0]
+    ok('TK002',min(sums)==-10)
+    x=[-2,-1,0,1,2]; y=[0,0,1,-2,1]
+    full=fit(x,y); omit=fit(x[:-1],y[:-1])
+    ok('TK003',y[-1]-full[0]-2*full[1]==1 and y[-1]-omit[0]-2*omit[1]==F(5,2))
+    ok('TK004',[8*F(1,8),8*(1+F(1,8)),8*(F(1,8)+F(4,16))]==[1,9,3])
+    x=[0,1,2,2,3,4]
+    for t in range(-8,10):
+        y=[4,5,6,t-2,t,t+2]
+        ok('XZ002',fit(x,y)[1]==F(3*(t-3),10))
+    stats=[anova([[3*v for v in bits[:2]],list(bits[2:])]) for bits in product([-1,1],repeat=6)]
+    ok('XZ003',mean([a for a,b in stats])==F(19,3) and mean([b for a,b in stats])==3)
+    x=[-1,-1,1,1]; y=[-2*a+b for a,b in zip(x,[F(3,2),F(-3,2)]*2)]
+    ok('XZ004',fit(x,y)[1:3]==(-2,9) and fit(y,x)[1]==F(-8,25))
+    x=[0,0,1,1,2,2]
+    for a in [F(1,20),F(1,3),F(1),F(9)]:
+        y=[k+a*z for k,z in zip(x,[-1,1]*3)]
+        _,slope,rss,xx=fit(x,y)
+        ok('PD002',slope==1 and slope*slope*xx/(rss/4)==F(8,3)/(a*a))
+    g=anova([(0,2,1,3),(8,10)]); h=anova([(0,2),(1,3),(8,10)])
+    ok('PD003',g[0]/g[1]==F(300,7) and h[0]/h[1]==19)
+    ok('PD004',fit([-1,0,1],[1,0,1])[1]==0)
+    for vals in product(range(3),repeat=4):
+        beta=fit([0,0,2,2],vals)[1]
+        ok('PD004',(beta==0)==(sum(vals[:2])==sum(vals[2:])))
+    # All sixth-point designs on a 5-by-5-by-5-by-5-by-5 grid, one point fixed.
+    best=F(-1); configs=[]
+    for tail in product([F(k,4) for k in range(5)],repeat=5):
+        x=(F(1,4),)+tail
+        a=mean(x); xx=sum((k-a)**2 for k in x)
+        if xx>best: best=xx;configs=[]
+        if xx==best: configs.append(tail)
+    ok('JS002',best==F(125,96) and len(configs)==10 and all(t.count(1)==3 and t.count(0)==2 for t in configs))
+    x=[0,1,1,4]; data={p:fit(x,p)[2] for p in permutations([-2,0,1,5])}
+    ok('JS003',min(data.values())==1 and {p for p,v in data.items() if v==1}=={(-2,0,1,5),(-2,1,0,5)})
+    # Orthogonal coordinates of future prediction error with one design Sxx=20.
+    x=[-3,-1,1,3]; weights=[2*F(k,20) for k in x]+[-1,1]
+    ok('JS004',4*sum(w*w for w in weights)==F(44,5))
+    d=[F(1,2),F(0),F(-1,5)]; n=[2,3,5]
+    ok('ZM002',sum(a*b for a,b in zip(n,d))==0 and 30*(d[0]-d[2])**2/sum(a*b*b for a,b in zip(n,d))==21)
+    x=[0,1,1,4]; mx=mean(x); xx=sum((i-mx)**2 for i in x)
+    b=[(i-mx)/xx for i in x]
+    for a in [F(-1),F(0),mx,F(2),F(3)]:
+        w=[F(1,len(x))+(a-mx)*v for v in b]
+        ok('ZM003',sum(k*j for k,j in zip(w,b))==(a-mx)/xx)
+    for y in product(range(3),repeat=5):
+        sets=[y[:2],y[2:]]; B,W=anova(sets)
+        if not W:continue
+        delta=mean(sets[0])-mean(sets[1])
+        ok('ZM004',B/W==delta*delta/(W*(F(1,2)+F(1,3))))
+    return counts
+
+if len(rows)>=180:
+    counts=Counter()
+    counts.update(run_p2_ch12())
+    def check_c34(i,v):
+        assert v,i
+        counts[i]+=1
+    p2c34_checks(check_c34)
+    counts.update(verify_ch56())
+    counts.update(audit_p2c78())
+    counts.update(verify_ch09())
+    assert counts.keys()<=rows.keys()
+    print(f'分章附加精确复算：{sum(counts.values())} 项，覆盖 {len(counts)} 道。')
