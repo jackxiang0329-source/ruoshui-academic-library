@@ -105,8 +105,9 @@ def write_tex(rows, out):
             chapter=[(i,r) for i,r in rows.items() if r[:2]==(c,typ)]
             if not chapter: continue
             if len(chapter)>1:
-                qsec=rf'\BookSection{{q-{c}-{typ}}}{{{kind}}}{{a-{c}-{typ}}}{{看本节解析}}'
-                asec=rf'\BookSection{{a-{c}-{typ}}}{{{kind}}}{{q-{c}-{typ}}}{{回本节试题}}'
+                toc_entry=rf'\protect\numberline{{{c}.{list(TYPES).index(typ)+1}}}{kind}（{len(chapter)} 题）'
+                qsec=rf'\BookSection{{q-{c}-{typ}}}{{{kind}}}{{a-{c}-{typ}}}{{看本节解析}}{{{toc_entry}}}'
+                asec=rf'\BookSection{{a-{c}-{typ}}}{{{kind}}}{{q-{c}-{typ}}}{{回本节试题}}{{{toc_entry}}}'
                 if typ!='XZ':
                     q.append(r'\Needspace{12\baselineskip}'+qsec)
                 a.append(r'\Needspace{15\baselineskip}'+asec)
@@ -246,6 +247,34 @@ def check_pdf(file, rows):
             choice_count+=1
         return dict(pages=len(doc),reciprocal_links=len(found_links),section_links=len(expected_sections),solution_groups=sol_count,objective_printed_keys=key_count,choice_blocks=choice_count,choice_two_columns=grid_count)
 
+
+def check_printed_toc(file, toc, rows):
+    """Resolve each printed exercise-type entry to the matching section."""
+    from pypdf import PdfReader
+    groups=Counter(r[:2] for r in rows.values())
+    entries=[line for line in toc.read_text().splitlines() if line.startswith(r'\contentsline {section}')]
+    expected=[(part,c,typ) for part in 'qa' for c in range(1,len(NAMES)+1)
+              for typ in TYPES if groups[(c,typ)]>1]
+    assert len(entries)==len(expected), (len(entries),len(expected))
+    with fitz.open(file) as doc:
+        names=doc.resolve_names()
+        first_question=min(names['q:'+i]['page'] for i in rows)
+        printed_links=Counter()
+        for page in PdfReader(file).pages[:first_question]:
+            for ref in page.get('/Annots',[]):
+                dest=str(ref.get_object().get('/A',{}).get('/D',''))
+                if dest: printed_links[dest]+=1
+        for (part,c,typ),line in zip(expected,entries):
+            m=re.search(r'\{([^{}]+)\}%?$',line)
+            assert m,line
+            dest=m[1]
+            label=rf'\numberline {{{c}.{list(TYPES).index(typ)+1}}}{TYPES[typ]}（{groups[c,typ]} 题）'
+            target=f'sect:{part}-{c}-{typ}'
+            assert label in line and printed_links[dest]>=1, (label,line)
+            assert names[dest]['page']==names[target]['page'], (dest,target)
+    return len(entries)
+
+
 def main():
     rows=load()
     b=ROOT/'build'
@@ -261,6 +290,7 @@ def main():
     assert not re.search(r'(^Missing character:|There were undefined references|undefined on input line|destination with the same identifier|^Overfull \\hbox)',log,re.M), '\n'.join(l for l in log.splitlines() if 'Overfull' in l or 'undefined' in l or 'Missing' in l)
     pdf=ROOT/'probability-statistics-500-current.pdf'
     stats=check_pdf(b/'main.pdf',rows)
+    stats['printed_toc_entries']=check_printed_toc(b/'main.pdf',b/'main.toc',rows)
     shutil.copyfile(b/'main.pdf',pdf)
     print(json.dumps(dict(examples=len(rows),types=Counter(r[1] for r in rows.values()),levels=Counter(r[3] for r in rows.values()),**stats,xelatex_passes=2),ensure_ascii=False))
 
