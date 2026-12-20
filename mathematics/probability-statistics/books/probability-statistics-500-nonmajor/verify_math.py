@@ -15,7 +15,8 @@ R8_REPLACED=frozenset(['01-JS004', '01-PD003', '01-PD004', '01-TK004', '01-TK007
 R9_REPLACED=frozenset(['01-JS001', '01-JS010', '01-PD001', '01-TK001', '01-TK008', '01-TK011', '01-XZ001', '02-JS004', '02-JS008', '02-PD003', '02-TK001', '02-TK004', '02-XZ004', '02-ZM004', '03-JS002', '03-JS007', '03-PD008', '03-TK001', '03-XZ010', '04-JS006', '04-PD009', '04-PD011', '04-XZ001', '04-XZ010', '04-ZM008', '05-JS001', '05-JS003', '05-TK008', '05-XZ007', '05-ZM001', '05-ZM003', '05-ZM004', '06-JS002', '06-JS003', '06-PD009', '06-XZ003', '06-XZ006', '06-XZ007', '07-JS009', '07-JS011', '07-JS014', '07-PD004', '07-TK002', '07-TK003', '07-TK007', '07-TK012', '07-XZ006', '07-XZ013', '07-ZM003', '07-ZM006', '07-ZM008', '08-JS001', '08-JS002', '08-JS005', '08-PD004', '08-TK010', '08-XZ010', '08-ZM004', '08-ZM006', '09-JS004', '09-JS006', '09-PD004', '09-TK003', '09-TK006', '09-XZ003', '09-ZM005'])
 R10_REPLACED=frozenset(['01-JS011', '01-PD005', '01-PD008', '01-TK009', '01-XZ005', '01-XZ008', '01-ZM005', '02-JS012', '02-PD009', '02-PD010', '02-TK012', '02-XZ005', '02-XZ008', '02-ZM008', '03-JS003', '03-JS013', '03-PD003', '03-TK004', '03-XZ006', '03-ZM001', '04-JS011', '04-PD003', '04-TK005', '04-TK012', '04-XZ004', '04-ZM007', '05-PD003', '05-XZ001', '05-XZ002', '05-XZ003', '05-ZM002', '05-ZM003', '05-ZM005', '06-XZ008', '06-XZ009', '06-ZM002', '06-ZM003', '06-ZM006', '06-ZM007', '07-JS003', '07-JS004', '07-JS009', '07-PD001', '07-PD002', '07-PD007', '07-TK004', '07-TK010', '07-ZM004', '07-ZM013', '08-JS006', '08-JS008', '08-PD001', '08-PD003', '08-PD007', '08-PD008', '08-XZ003', '08-XZ009', '08-ZM003', '09-JS003', '09-PD003', '09-PD005', '09-XZ006', '09-ZM002', '09-ZM006'])
 R11_REPLACED=frozenset(['01-JS009', '01-PD010', '01-TK003', '01-TK010', '01-XZ010', '01-ZM004', '01-ZM008', '02-JS006', '02-PD006', '02-TK002', '02-TK010', '02-XZ009', '02-ZM009', '02-ZM010', '03-JS004', '03-JS013', '03-PD007', '03-TK011', '03-TK013', '03-XZ001', '03-XZ003', '03-ZM004', '04-JS010', '04-PD004', '04-TK001', '04-TK004', '04-TK011', '04-XZ012', '04-ZM011', '05-JS005', '05-PD005', '05-TK001', '05-TK006', '05-XZ004', '05-ZM007', '06-JS001', '06-JS006', '06-JS009', '06-PD010', '06-TK009', '06-XZ010', '06-ZM009', '06-ZM010', '07-JS006', '07-PD001', '07-PD006', '07-PD011', '07-PD013', '07-TK001', '07-TK013', '07-XZ001', '07-XZ002', '07-XZ006', '07-ZM001', '07-ZM005', '07-ZM008', '08-JS010', '08-JS013', '08-PD014', '08-TK008', '08-TK012', '08-TK013', '08-XZ001', '08-XZ014', '09-JS004', '09-PD001', '09-TK001', '09-TK003', '09-XZ004', '09-ZM001', '09-ZM002'])
-LEGACY_REPLACED=R5_REPLACED | R6_REPLACED | R7_REPLACED | R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED
+R12_REPLACED=frozenset(['01-JS007', '01-JS008', '01-PD009', '01-PD011', '01-XZ006', '01-XZ011', '01-ZM001', '01-ZM006', '02-JS001', '02-PD004', '02-PD007', '02-PD011', '02-TK003', '02-XZ010', '02-ZM001', '02-ZM002', '03-JS009', '03-JS012', '03-PD001', '03-TK010', '03-XZ002', '03-ZM009', '04-JS002', '04-PD002', '04-PD005', '04-TK002', '04-XZ002', '04-ZM002', '04-ZM003', '04-ZM009', '05-JS002', '05-JS003', '05-PD002', '05-PD007', '05-TK006', '05-XZ005', '05-XZ006', '05-ZM008', '06-JS008', '06-PD002', '06-TK002', '06-TK003', '06-TK005', '06-TK006', '06-XZ001', '06-XZ002', '07-JS001', '07-PD005', '07-PD010', '07-TK003', '07-TK011', '07-XZ003', '07-ZM006', '07-ZM007', '07-ZM009', '07-ZM010', '07-ZM012', '08-JS003', '08-JS008', '08-JS012', '08-PD002', '08-TK004', '08-TK007', '08-XZ004', '08-XZ005', '08-XZ012', '09-JS001', '09-JS002', '09-JS005', '09-PD005', '09-TK004', '09-TK005', '09-XZ005', '09-ZM004'])
+LEGACY_REPLACED=R5_REPLACED | R6_REPLACED | R7_REPLACED | R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED
 checked={}
 def check(i, condition):
     if i in LEGACY_REPLACED: return
@@ -1440,8 +1441,8 @@ def run_round5():
     n.update(r5_endpoint_checks())
     assert n.keys()<=R5_REPLACED
     # 第8、9章一组独立验算的题号见 review.md，不将同题的多个断言视为多个题。
-    n=Counter({i:v for i,v in n.items() if i not in (R6_REPLACED | R7_REPLACED | R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED)})
-    extra=(0 if (R6_REPLACED | R7_REPLACED | R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED).intersection({'08-XZ005','08-TK006','09-TK006','09-XZ006','09-JS001','09-PD004'}) else audit_p5c89())
+    n=Counter({i:v for i,v in n.items() if i not in (R6_REPLACED | R7_REPLACED | R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED)})
+    extra=(0 if (R6_REPLACED | R7_REPLACED | R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED).intersection({'08-XZ005','08-TK006','09-TK006','09-XZ006','09-JS001','09-PD004'}) else audit_p5c89())
     print(f'第五批保留复算：{sum(n.values())+extra} 项，其中显式按题号归档 {len(n)} 道，另有第8、9章成组验算 {extra} 项。')
     print('第5批仍适用的题号：'+', '.join(sorted(n)))
 
@@ -1682,7 +1683,7 @@ def run_round6():
     n.update(verify_r6_c56())
     n.update(verify_ch07_r6())
     assert n.keys() <= R6_REPLACED
-    n=Counter({i:v for i,v in n.items() if i not in (R7_REPLACED | R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED)})
+    n=Counter({i:v for i,v in n.items() if i not in (R7_REPLACED | R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED)})
     extra=0  # 旧八、九章无题号分配的成组断言作为历史证据保留，不汇入本轮。
     print(f'第六批保留复算：{sum(n.values())+extra} 项，其中显式按题号归档 {len(n)} 道，另有第8、9章成组验算 {extra} 项。')
     print('第6批仍适用的题号：'+', '.join(sorted(n)))
@@ -1985,7 +1986,7 @@ def run_round7():
     n.update(verify_ch07_r7())
     n.update(r7_additional_checks())
     assert n.keys() <= R7_REPLACED
-    n=Counter({i:v for i,v in n.items() if i not in (R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED)})
+    n=Counter({i:v for i,v in n.items() if i not in (R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED)})
     extra=0  # 不汇总缺少逐题索引的旧成组断言。
     print(f'第七批精确复算：{sum(n.values())+extra} 项；按题号归档 {len(n)} 道，另有第8、9章成组验算 {extra} 项。')
     print(', '.join(sorted(n)))
@@ -2239,7 +2240,7 @@ def run_round8():
         ck('04-TK005',sum(x*x for x in a)==2*((m+1)//2) and sum(y*y for y in b)==2*(m//2))
     z=[0,0,2]
     ck('05-TK008',Fraction(sum(z),3)==Fraction(2,3))
-    n=Counter({i:v for i,v in n.items() if i not in (R9_REPLACED | R10_REPLACED | R11_REPLACED)})
+    n=Counter({i:v for i,v in n.items() if i not in (R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED)})
     extra=0  # 旧成组断言含本轮被替换的题目。
     assert n.keys() <= R8_REPLACED
     print(f'第八轮精确复算：{sum(n.values())+extra} 项；按题号归档 {len(n)} 道，另第8、9章成组验算 {extra} 项。')
@@ -2486,7 +2487,7 @@ def run_round9():
     p9c34_checks(ck)
     n.update(verify_r9_c56())
     n.update(verify_ch07_r9())
-    n=Counter({i:v for i,v in n.items() if i not in (R10_REPLACED | R11_REPLACED)})
+    n=Counter({i:v for i,v in n.items() if i not in (R10_REPLACED | R11_REPLACED | R12_REPLACED)})
     grouped=0  # 旧成组断言中有本轮已替换的问题。
     for y in (F(1,4),F(1,2),F(3,4)):
         # At a symmetric center the conditional left probability is 1/2;
@@ -2736,7 +2737,7 @@ def run_round10():
     p10c34_checks(ck)
     n.update(verify_r10_c56())
     n.update(verify_ch07_r10())
-    n=Counter({i:v for i,v in n.items() if i not in R11_REPLACED})
+    n=Counter({i:v for i,v in n.items() if i not in (R11_REPLACED | R12_REPLACED)})
     grouped=0  # 历史成组断言中有本轮已替换的题目。
     for a,b,r in product([F(1,4), F(1), F(3,2)],repeat=3):
         r=r/(1+r)
@@ -2977,7 +2978,8 @@ def run_round11():
     p11c34_checks(ck)
     n.update(verify_r11_c56())
     n.update(verify_ch07_r11())
-    grouped=audit_p11c78()
+    n=Counter({i:v for i,v in n.items() if i not in R12_REPLACED})
+    grouped=0  # 旧合组证据中有已替换题，不再汇总。
     x,y,u,a,k,j=S.symbols('x y u a k j',positive=True)
     m1=S.integrate(3*x/(1+x)**4,(x,0,S.oo))
     m2=S.integrate(3*x*x/(1+x)**4,(x,0,S.oo))
@@ -3006,3 +3008,299 @@ def run_round11():
 
 if __name__=='__main__':
     run_round11()
+
+
+from itertools import product,permutations,combinations
+from fractions import Fraction as F
+from collections import Counter
+from math import comb
+import sympy as S
+def run_p12_ch12():
+ h=Counter()
+ def ck(i,x):
+  assert x,i
+  h[i]+=1
+ for p,r in product((F(1,4),F(1,2),F(3,4)),(F(1,2),F(1,1))):
+  w=((1-p)**2,r*p*(1-p),r*p*(1-p),p*p)
+  ck('01-XZ006',(w[0]*w[3]==w[1]*w[2])==(r==1))
+ z=[v for v in product(range(3),repeat=5) if v.count(0)==1 and len(set(v))==3 and v[0]==v[1]]
+ ck('01-XZ011',F(sum(v.count(v[0])==3 for v in z),len(z))==F(2,3))
+ for a,b in [((F(1,4),)*4,(F(1,4),)*4),((F(3,4),F(1,4),0,0),(F(1,2),F(1,2),0,0))]:
+  v=[sum(x*y for x,y in zip(a,t)) for t in permutations(b)]
+  ck('01-PD009',sum(v)/len(v)==F(1,4) and (len(set(v))>1)==(len(set(a))>1 and len(set(b))>1))
+ for p in [(F(1,2),F(1,3),F(1,6)),(F(1,4),F(1,4),F(1,2))]:
+  for q in [(F(1,2),F(1,3),F(1,6)),(F(1,4),F(1,4),F(1,2))]:
+   ck('01-PD011',all(p[i]*q[j]==p[j]*q[i] for i,j in combinations(range(3),2))==(p==q))
+ w=Counter()
+ for z in product((0,1),repeat=4):
+  n=sum(z); edges=tuple(z[i]!=z[(i+1)%4] for i in range(4))
+  for flip in range(4):
+   obs=tuple(v^(j==flip) for j,v in enumerate(edges))
+   if obs==(1,0,0,0):w[n,any(edges)]+=F(1,4)**(n+1)*F(3,4)**(4-n)
+ a=sum(w.values())
+ ck('01-JS007',w[2,True]/a==F(9,80) and sum(v for (k,e),v in w.items() if not e)/a==F(41,80))
+ z=[s for s in combinations(range(8),4) if 0 in s and 1 not in s and ((2 in s)!=(3 in s))]
+ ck('01-JS008',F(sum(4 in s and 5 not in s for s in z),len(z))==F(1,3))
+ a=[s for s in z if 4 in s]
+ ck('01-JS008',F(sum(5 in s for s in a),len(a))==F(1,3))
+ for a,b in product((F(0),F(1,4),F(3,4),F(1)),repeat=2):
+  L=max(0,a+b-1);R=min(a,b)
+  ck('01-ZM006',a+b-2*L==min(a+b,2-a-b) and a+b-2*R==abs(a-b))
+  for t in [L,(L+R)/2,R]:
+   rows=[t,a-t,b-t,1-a-b+t]
+   ck('01-ZM006',sum(rows)==1 and min(rows)>=0)
+ x=S.symbols('x'); s=S.symbols('s',nonnegative=True)
+ ck('02-TK003',S.simplify(S.integrate(2*x/3,(x,s,1))+S.integrate((3-x)/3,(x,1,3-2*s))-(1-s*s))==0)
+ ck('02-PD007',S.simplify(S.integrate(1/(2*S.sqrt(x)),(x,0,1)))==1)
+ for y in [F(1,4),F(1,2),F(3,4),F(1)]:
+  u=max(0,F(1,2)-y);v=min(F(3,2),F(1,2)+y)
+  got=(v*v-u*u)/4/F(9,16)
+  ref=F(8,9)*min(y,F(1,2))
+  if y>F(1,2):ref+=F(4,9)*(y*y-F(1,4))+F(4,9)*(y-F(1,2))
+  ck('02-JS001',got==ref)
+ for q in [F(1,4),F(1,2),F(3,4)]:
+  r=F(1,2); G=(1-F(1,1)*S.sqrt(q))/(1-q)
+  for n in range(3):
+   ck('02-ZM001',S.simplify(q**(n+1)+(1-q)*q**n*(1-G)-q**n*S.sqrt(q))==0)
+ def m(n,k,p):
+  a=[F(comb(n,j))*p**j*(1-p)**(n-j) for j in range(k+1)]
+  return a[k]/sum(a)
+ for n in range(2,8):
+  for k in range(1,n):
+   ck('02-ZM002',m(n,k,F(1,4))<m(n,k,F(1,2))<m(n,k,F(3,4)))
+ print(sum(h.values()),len(h));return h
+
+def p12c34_checks(check):
+    from fractions import Fraction as F
+    from itertools import product,combinations
+    from math import comb
+    import sympy as s
+    x,y,h,d=s.symbols('x y h d',positive=True)
+    w={0:F(1,2),1:F(1,4)}
+    pairs=list(product(w,repeat=2))
+    kept=[(x,y) for x,y in pairs if x+y>0]
+    check('03-TK010',sum(w[x]*w[y] for x,y in kept if not x*y)/sum(w[x]*w[y] for x,y in kept)==F(4,5))
+    c=s.Rational(-1,3)
+    f=1+x/2-y/3+c*x*y
+    check('03-XZ002',s.integrate(f,(x,-1,1),(y,-1,1))/4==1 and s.integrate(f,(x,0,1),(y,0,1))/4==F(1,4))
+    check('03-XZ002',sorted(f.subs({x:a,y:b}) for a,b in product((-1,1),repeat=2))==[F(1,2),F(1,2),F(5,6),F(13,6)])
+    check('03-PD001',F(1,2)/F(3,4)<F(3,4) and 1-F(3,4)==F(1,4))
+    joint=2*(x+h)
+    den=s.integrate(joint,(x,0,h))
+    check('03-JS009',den==3*h*h and s.simplify(s.integrate(joint,(x,0,h*(s.sqrt(10)/2-1)))/den)==s.Rational(1,2))
+    check('03-JS009',s.integrate(joint,(x,h/2,h))/den==F(7,12))
+    for c in [s.Rational(1,3),s.Rational(2,5)]:
+        f=(1+c*x)*(1-y)
+        check('03-ZM009',s.simplify(f.subs({x:s.Rational(1,3),y:s.Rational(3,4)})*f.subs({x:s.Rational(2,3),y:1})-f.subs({x:s.Rational(1,3),y:1})*f.subs({x:s.Rational(2,3),y:s.Rational(3,4)}))==0)
+    q=2-s.sqrt(3)/2
+    check('03-JS012',s.simplify(s.integrate(2*(2-x)/3,(x,q,2)))==F(1,4))
+    for t in [F(1,6),F(1,5),F(1,4),F(1,3)]:
+        pr=[F(1,2)-t,3*t-F(1,2),1-3*t,t]
+        check('04-TK002',sum(pr)==1 and sum(i*p for i,p in enumerate(pr))==F(3,2) and sum((i-F(3,2))**2*p for i,p in enumerate(pr))==F(5,4))
+        check('04-TK002',sum(pr[1::2])/(1-pr[0])==(4*t-F(1,2))/(F(1,2)+t))
+    check('04-XZ002',F(3,5)**2+F(4,5)**2==1 and F(3,5)*F(-4,5)==F(-12,25))
+    check('04-PD002',F(1,2)*4==2 and F(1,2)*(1+1)**2+F(1,2)*(-1+1)**2==2)
+    b=F(3,4)+F(3,2)*d
+    check('04-JS002',s.expand(s.integrate(x*(x*x+d-b*x),(x,0,1)))==0)
+    check('04-JS002',s.expand(s.integrate(x*x+d-b*x,(x,0,1)))==d/4-F(1,24))
+    for n,p in product(range(2,8),[F(1,4),F(1,3),F(2,3)]):
+        np=n*p;k=np.numerator//np.denominator;r=np-k
+        joint=sum(w*F(sum(0 in a and 1 in a for a in combinations(range(n),t)),comb(n,t)) for t,w in [(k,1-r),(k+1,r)])
+        check('04-ZM002',joint-p*p==(r*(1-r)-n*p*(1-p))/(n*(n-1)))
+    for g in (-2,0,3):
+        a,b=(g-s.sqrt(g*g+4))/2,(g+s.sqrt(g*g+4))/2
+        q=-a/(b-a)
+        for k,m in enumerate([1,0,1,g,1+g*g]):
+            check('04-ZM003',s.simplify((1-q)*a**k+q*b**k)==m)
+    for p in [0,1,2]:
+        check('04-ZM009',sum((x+p*y)*(x-p*y) for x,y in product((-1,1),repeat=2))/4==1-p*p)
+
+from fractions import Fraction as F
+from itertools import product
+import sympy as s
+
+def verify_r12_c56():
+    ck=[]
+    def ok(i,b):
+        assert b,i
+        ck.append(i)
+    p={(-1,0):F(1,6),(2,0):F(1,3),(1,0):F(1,4),(0,1):F(1,4)}
+    vals={max(0,x-y):sum(w for (a,b),w in p.items() if max(0,a-b)==max(0,x-y)) for x,y in p}
+    m=sum(k*w for k,w in vals.items())
+    ok('05-XZ005',m==F(11,12) and sum((k-m)**2*w for k,w in vals.items())==F(107,144))
+    r,t=s.symbols('r t',nonnegative=True)
+    d=s.integrate(4*(1-r)*(1-t),(r,0,1-t),(t,0,1))
+    a=s.integrate(4*(1-r)*(1-t),(r,2*t,1-t),(t,0,s.Rational(1,3)))
+    ok('06-TK006',d==s.Rational(5,6) and a==s.Rational(43,162) and a/d==s.Rational(43,135))
+    a=s.integrate(1,(r,0,t/2),(t,0,s.Rational(2,3)))+s.integrate(1,(r,0,1-t),(t,s.Rational(2,3),1))-s.Rational(1,24)
+    # With x=l,y=r, numerator {x>2y,x+y>1/2,x+y<1};
+    # subtract the homothetic inner triangle from the full wedge.
+    ok('06-TK003',a==s.Rational(1,8) and a/(s.Rational(1,2)-s.Rational(1,8))==s.Rational(1,3))
+    for n,m in product(range(2,8),repeat=2):
+        ok('06-TK002',(F(1,n)+F(1,m))*F(n*m,n+m)==1)
+    vec1=[F(-2,3),F(1,3),F(1,3),F(0)]
+    vec2=[F(-1,6),F(1,3),F(1,3),F(-1,2)]
+    v=4*sum(a*a for a in vec1); c=4*sum(a*b for a,b in zip(vec1,vec2))
+    ok('06-JS008',v==F(8,3) and c==F(4,3) and c/v==F(1,2))
+    d={F(0):F(1,2),F(-1,4):F(3,8),F(3,4):F(1,8)}
+    ok('05-JS003',sum(x*w for x,w in d.items())==0 and sum(x*x*w for x,w in d.items())==F(3,32))
+    return ck
+
+def audit_p12c78():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import comb
+    import sympy as s
+    k=0
+    def check(a):
+        nonlocal k
+        assert a
+        k+=1
+    def tail(n,hi):
+        return sum(comb(n,j) for j in range(n+1) if abs(2*j-n)>=2*hi-n)/F(2**n)
+    check(tail(5,5)==F(1,16) and max(tail(6,5),tail(6,6))==F(7,32))
+    check(F(1,81)+F(8,81)*F(1,8)==F(2,81))
+    for i in range(4,12):
+        p=F(i,12)
+        check(F(1,8)*4*p**3*(1-p)>=F(1,16)*(1-p)**4 and (p==F(1,3) or F(1,8)*4*p**3*(1-p)>F(1,16)*(1-p)**4))
+    check(sum((F((a-b)**2,b) for a,b in zip([18,14,5,3],[16,16,5,3])),F(0))==F(1,2))
+    Z=[F(i,4) for i in range(5)]
+    z0=[F(0),F(3,4),F(1)]
+    val=[]
+    for v in product(Z,repeat=4):
+        x=z0+list(v); X=sum(x); Q=sum(t*t for t in x)
+        idx=Q/(7*Q-X*X)
+        val.append((idx,v))
+    check(min(val)==(F(25,126),(0,0,0,0)) and sum(y==F(25,126) for y,_ in val)==1)
+    a,b,L=s.symbols('a b L',real=True)
+    P=4*a*a+5*b*b+L*(a+b/2-1)
+    z=s.solve([s.diff(P,t) for t in (a,b,L)],(a,b,L))
+    check((4*a*a+5*b*b).subs(z)==s.Rational(10,3))
+    check(F(3,10)*(F(-7,3)-1)+1==0)
+    for q in [s.sqrt(s.Rational(1,6)),-s.sqrt(s.Rational(1,6))]:
+        m=(3+q,2-2*q,1+q)
+        B=s.simplify(3*sum((j-2)**2 for j in m))
+        check(sum(m)==6 and m[0]-m[2]==2 and B==9 and (B/2)/((18-B)/6)==3)
+    for q in [(0,0,0),(0,1,2),(3,4,9),(9,12,7)]:
+        aa,bb,cc=q; m=F(sum(q),3)
+        B=sum((F(i)-m)**2 for i in q)
+        t=F((aa-bb)**2,2)
+        check(t<=B and ((t==B)==(2*cc==aa+bb)))
+    m=[1,2,5]
+    c,b=s.symbols('c b')
+    L=sum(2*(m[j]-c-b*(j-1))**2 for j in range(3))
+    sol=s.solve([s.diff(L,q) for q in (c,b)],(c,b))
+    constrained=s.solve(s.diff(L,b).subs(c,2),b)[0]
+    check(L.subs(sol)==s.Rational(4,3) and L.subs({c:2,b:constrained})==4)
+    return k
+
+from fractions import Fraction as F
+from collections import Counter
+from itertools import product
+from math import comb,isqrt
+
+def verify_ch07_r12():
+    c=Counter()
+    def ck(i,x):
+        assert x,i
+        c['07-'+i]+=1
+    for j in range(21):
+        p=F(j,20); es=em=0
+        for x,y,f in product([0,1],repeat=3):
+            pr=(p if x else 1-p)*(p if y else 1-p)*(F(1,4) if f else F(3,4))
+            a,b=x^f,y^f
+            es+=pr*(a*b+F(a+b,2)-F(1,2))
+            em+=pr*(2*a-F(1,2))*(2*b-F(1,2))
+        ck('TK003',es==p*p and em-p*p==3*(p-F(1,2))**2)
+    paths=[(z,F(2**z.count(0),4**6)) for z in product([-1,0,1],repeat=6)]
+    passing=[]
+    for i in range(1,7):
+        for j in range(i+1,7):
+            p=sum(w for z,w in paths if sorted(z)[i-1]<=0<=sorted(z)[j-1])
+            lower=F(sum(comb(6,k)*3**(6-k) for k in range(j,7)),4**6)
+            upper=F(sum(comb(6,k)*3**(6-k) for k in range(7-i,7)),4**6)
+            ck('XZ003',p==1-lower-upper)
+            if p>=F(19,20):passing.append((i,j))
+    assert [q for q in passing if q[1]-q[0]==min(b-a for a,b in passing)]==[(2,4),(3,5)]
+    for k in range(1,12):
+        p=F(k,12);q=1-p
+        for n in [1,3,5]:
+            # finite symmetric Bernoulli split: median below a point is binomial tail
+            for h in [p/2,1-q/2]:
+                tail=sum(F(comb(n,j))*h**j*(1-h)**(n-j) for j in range(n//2+1,n+1))
+                reflect=sum(F(comb(n,j))*(1-h)**j*h**(n-j) for j in range(n//2+1,n+1))
+                ck('ZM009',tail+reflect==1 and ((tail>reflect)==(h>F(1,2))))
+    for j in range(1,10):
+        p=F(j,10)
+        d=[(z,p**sum(z)*(1-p)**(3-sum(z))) for z in product([0,1],repeat=3)]
+        t=lambda z:3*z[0]+z[2]
+        means=[sum(t(z)*w for z,w in d if sum(z)==k)/sum(w for z,w in d if sum(z)==k) for k in range(4)]
+        e=sum(t(z)*w for z,w in d)
+        ck('PD005',sum(means[sum(z)]*w for z,w in d)==e)
+        diff=sum((t(z)-e)**2*w-(means[sum(z)]-e)**2*w for z,w in d)
+        ck('PD005',diff==sum((t(z)-means[sum(z)])**2*w for z,w in d)>0)
+    for n in range(2,52):
+        a=F(2*(n+3),(n+1)**2);b=F(2,n-1)
+        ck('PD010',b-a==F(8,(n-1)*(n+1)**2)>0)
+    for n in range(1,10):
+        for t in range(n+1):
+            for u in range(n-t+1):
+                # t records of 1 and u of 2; use polynomial inequalities, no roots rounded.
+                m=F(t+2*u,n); r=F(u,n)
+                assert 0<=m<=2 and 0<=r and 1-m+r>=0
+                disc=m*m-4*r
+                if disc>=0:
+                    ck('JS001',m*m>=disc and (2-m)**2>=disc)
+    for j,k in product(range(11),range(1,10)):
+        a,u=F(j,10),F(k,10)
+        f=a*a*u*u+(1-a)**2*(1-u)**2
+        bound=max(a*a,(1-a)**2)
+        ck('ZM010',f<bound and bound>=F(1,4) and (bound==F(1,4))==(a==F(1,2)))
+    for q in [F(i,20) for i in range(1,20)]:
+        lo=max(0,F(5*q-1,4));hi=min(1,F(5*q,4))
+        for f in [0,F(1,5),F(1,2),1]:
+            p=(1-f)*lo+f*hi
+            a=q-F(4,5)*p;b=F(1,5)-a
+            ck('ZM012',0<=a<=F(1,5) and 0<=b<=F(1,5) and p*(1-b)+(1-p)*a==q)
+    return c
+
+def run_round12():
+    from fractions import Fraction as F
+    from collections import Counter
+    from itertools import product
+    from math import comb, factorial
+    import sympy as sp
+    n=run_p12_ch12()
+    def ck(i, ok):
+        assert i in R12_REPLACED and bool(ok),i
+        n[i]+=1
+    p12c34_checks(ck)
+    n.update(Counter(verify_r12_c56()))
+    n.update(verify_ch07_r12())
+    grouped=audit_p12c78()
+    for m in range(1,19):
+        costs={b:F(1,14*m-4*b)+F(9,b) for b in range(1,(14*m-1)//4+1)}
+        ck('05-JS002',list(b for b,x in costs.items() if x==min(costs.values()))==[3*m] and costs[3*m]==F(7,2*m))
+    for t in [F(x,20) for x in range(1,20)]:
+        inner=t*t-max(F(0),t-F(1,2))**2
+        cov=F(3,4)-inner
+        ck('07-TK011',(cov==F(3,8))==(t==F(5,8)))
+    t,d=sp.symbols('t d',positive=True)
+    ck('07-ZM006',sp.simplify((d*d+4*d+2*t)/t**2-2/(t-1)-(d*d+4*d-2*t/(t-1))/t**2)==0)
+    for m,p in product(range(2,10),[F(1,7),F(1,4),F(1,2),F(5,7),F(6,7)]):
+        expected=F()
+        for j in range(m+1):
+            avg=F(j,m)
+            s2=F(j*(m-j),m*(m-1))
+            expected+=comb(m,j)*p**j*(1-p)**(m-j)*(avg**3-F(3,m)*avg*s2)
+        ck('07-ZM007',expected-p**3==-2*p*(1-p)*(1-2*p)/m**2)
+    for k,m in ((k,m) for m in range(1,7) for k in range(m+1)):
+        joint=F(2**k,factorial(k)*factorial(m-k))
+        ck('08-JS003',joint/F(3**m,factorial(m))==comb(m,k)*F(2,3)**k*F(1,3)**(m-k))
+    ck('08-JS003',sum(comb(5,k)*F(2,3)**k*F(1,3)**(5-k) for k in [4,5])==F(112,243))
+    assert n.keys()<=R12_REPLACED
+    print(f'第十二轮复算：{sum(n.values())+grouped} 项；按题号归档 {len(n)} 道，另有第8、9章成组验算 {grouped} 项。')
+    print(', '.join(sorted(n)))
+
+if __name__=='__main__':
+    run_round12()
