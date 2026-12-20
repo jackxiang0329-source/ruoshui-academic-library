@@ -28,7 +28,8 @@ def load():
         else:
             assert o=='~',i
         if typ=='PD': assert a in ['正确。','错误。'],i
-        for v in [s,o,a,k,p]:
+        for v in [t,s,o,a,k,p]:
+            assert not re.search(r'(?<!\\)%',v),(i,'正文中的百分号须写成 \\%')
             assert v.count('$')%2==0 and '草稿' not in v,i
         rows[i]=(c,typ,no,g,t,s,o,a,k,p)
     assert len(rows)<=500 and len({r[5] for r in rows.values()})==len(rows)
@@ -70,6 +71,24 @@ def proof_paragraphs(value):
         return segment
     return r'\par '.join(split(x.strip()) for x in re.split(r'\\par\b',value))
 
+
+def stem_paragraphs(value):
+    # Only split before an unmistakable task cue and outside TeX math.
+    # Keep short statements intact and honor explicit author paragraph commands.
+    if len(value)<165 or r'\par' in value:
+        return value
+    protect=r'(\$[^$]*\$|\\\[.*?\\\]|\\begin\{[^{}]+\}.*?\\end\{[^{}]+\})'
+    prose=re.split(protect,value,flags=re.S)
+    offset=0
+    for k,segment in enumerate(prose):
+        if k%2==0:
+            for m in re.finditer(r'[。！？]\s*(?=求|试求|证明|试证|判断：?|请|另设检验)',segment):
+                i=offset+m.end()
+                if i>=95 and 16<=len(value)-i:
+                    return value[:i]+r'\par '+value[i:]
+        offset+=len(segment)
+    return value
+
 def write_tex(rows, out):
     n=len(rows)
     subtitle='完整本' if n==500 else f'当前收录 {n} 例'
@@ -91,7 +110,12 @@ def write_tex(rows, out):
                     q.append(r'\par\addvspace{16pt}\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{5.5pt}')
                     if number==0 and len(chapter)>1:
                         q.append(r'\BookSection{q-'+str(c)+'-'+typ+'}{'+kind+'}')
-                q.extend([rf'\Problem{{{i}}}{{{t}}}{{'+(kind+' · ' if len(chapter)==1 else '')+('压轴' if g=='H' else '较难综合')+'}',s+r'\par'])
+                label=(kind+' · ' if len(chapter)==1 else '')+('压轴' if g=='H' else '较难综合')
+                stem=stem_paragraphs(s)
+                if typ=='XZ':
+                    q.extend([rf'\Problem{{{i}}}{{{t}}}{{{label}}}',rf'\StemBody{{{stem}}}'])
+                else:
+                    q.append(rf'\QuestionBlock{{{i}}}{{{t}}}{{{label}}}{{{stem}}}')
                 if typ=='XZ':
                     for j,v in zip('ABCD',o.split('@')):
                         q.append(rf'\Option{{{j}}}{{{v}}}')
@@ -105,6 +129,11 @@ def check_pdf(file, rows):
         names=doc.resolve_names()
         for i in rows:
             assert 'q:'+i in names and 'a:'+i in names,i
+        # A running header is not a substitute for the title margin.
+        for i in rows:
+            for prefix in ('q:','a:'):
+                loc=names[prefix+i]
+                assert doc[loc['page']].rect.height-loc['to'][1]>=75, (prefix+i,'题号侵入上边距')
         expected=set(rows)
         found=Counter()
         for page in doc:

@@ -3,7 +3,7 @@
 \setCJKsansfont[AutoFakeBold=2]{FandolHei-Regular.otf}
 
 \usepackage{geometry,needspace,draftwatermark,tikz,titlesec,fancyhdr}
-\geometry{a4paper,top=27mm,bottom=26mm,left=27mm,right=25mm,headsep=6mm,footskip=12mm}
+\geometry{a4paper,top=27mm,bottom=26mm,left=27mm,right=25mm,headheight=16pt,headsep=6mm,footskip=12mm}
 \definecolor{ink}{HTML}{153746}
 \definecolor{muted}{HTML}{516774}
 \definecolor{gold}{HTML}{BD985C}
@@ -27,6 +27,19 @@
  \nointerlineskip{\color{linecolor}\hrule height .42pt}\nobreak\vskip 5pt%
  \noindent\hypertarget{q:#1}{\hyperlink{a:#1}{\textbf{\color{ink}#1}}}\enspace
  \textbf{\color{ink}#2}\hfill\Difficulty{#3}\par\nopagebreak[4]}
+\newcommand{\StemBody}[1]{%
+ \begingroup\setlength{\parindent}{2\ccwd}\setlength{\parskip}{6.5pt plus 1pt}%
+ \interlinepenalty=5000\indent#1\par\endgroup}
+\newbox\questionbox
+\newcommand{\QuestionBlock}[4]{%
+ \par\addvspace{20pt}%
+ \setbox\questionbox=\vbox{\hsize=\linewidth
+  \Problem{#1}{#2}{#3}\StemBody{#4}}%
+ \ifdim\dimexpr\ht\questionbox+\dp\questionbox\relax<.43\textheight
+  \Needspace{\dimexpr\ht\questionbox+\dp\questionbox+2pt\relax}\box\questionbox
+ \else
+  \Needspace{8\baselineskip}\unvbox\questionbox
+ \fi}
 \newcommand{\Solution}[2]{%
  \par\noindent\hypertarget{a:#1}{\hyperlink{q:#1}{\textbf{\color{ink}#1}}}\enspace
  \textbf{\color{ink}#2}\par\nopagebreak[4]}
@@ -43,8 +56,8 @@
  \else
    \Needspace{12\baselineskip}\unvbox\fullsolutionbox
  \fi}
-\newcommand{\Part}[2]{\par\addvspace{4pt}\noindent\hangindent=4.5\ccwd\hangafter=1%
- \makebox[4.5\ccwd][l]{\sffamily\bfseries\color{ink}#1}#2\par}
+\newcommand{\Part}[2]{\par\addvspace{5pt}\noindent\hangindent=4.5\ccwd\hangafter=1%
+ \makebox[4.5\ccwd][l]{\sffamily\bfseries\color{ink}#1}#2\par\nopagebreak[4]}
 \newcommand{\ProofBody}[1]{%
  \par\addvspace{8pt}\noindent{\color{gold}\rule[.03em]{.19em}{.78em}}\hspace{.48em}{\sffamily\bfseries\color{ink}解析}\par\nopagebreak[4]%
  \begingroup\setlength{\parskip}{8pt plus 1pt}\setlength{\parindent}{2\ccwd}\interlinepenalty=7000 \indent#1\par\endgroup}
@@ -113,7 +126,7 @@
 \addcontentsline{toc}{chapter}{前言}
 本书面向理工、经管等非数学专业本科生，选题范围是浙江大学编、高等教育出版社出版的《概率论与数理统计》（第六版）前九章。前八章按教材次序展开；第九章讲基础方差分析和一元线性回归，可随课程选读。读者不必先学测度论、随机过程或数学专业的数理统计，也不需要借助统计软件。
 
-\ifnum\ExampleCount=500\relax 全书收录五百例，\else 全书计划收录五百例，\fi{}填空、单项选择、判断、计算、证明各一百例。较难综合题二百例，适合在期末复习时串联常用概念；压轴题三百例，适合课程提高和竞赛拓展。题目的难点主要在辨清条件、选择方法和处理边界，不在增加运算量。\ifnum\ExampleCount=500\relax 九章按教材知识次序编排，分章配额见下表。\else 当前版收录\ExampleCount{}例，覆盖九章。\fi
+\ifnum\ExampleCount=500\relax 全书收录五百例，\else 全书计划收录五百例，\fi{}分为填空、单项选择、判断、计算和证明五类，每类一百例。较难综合题二百例，适合在期末复习时串联常用概念；压轴题三百例，适合课程提高和竞赛拓展。题目的难点主要在辨清条件、选择方法和处理边界，不在增加运算量。\ifnum\ExampleCount=500\relax 九章按教材知识次序编排，分章配额见下表。\else 当前版收录\ExampleCount{}例，覆盖九章。\fi
 
 题目和详解分开编排。建议先独立作答，再核对答案和推导，尤其留意何时可用独立性、如何读置信区间，以及显著性水平和实际检验功效分别在哪个参数下计算。电子版可点击题号在题目与解析之间往返。遇到分位数，先看题目约定的是上侧还是下侧。$\Phi$ 表示标准正态分布函数，$z_\gamma$ 为其下侧 $\gamma$ 分位数。
 
@@ -146,7 +159,7 @@
 \SetVolumePart{试题篇}
 \input{questions.tex}
 \backmatter
-\Divider{解答篇}{可先核对答案，再读切入点，接着逐步查阅解析。读判断题的反例时，先核对它是否满足题设；读证明题时，注意端点和取等条件。电子版可点题号返回原题。}
+\Divider{解答篇}{先核对答案；如果没有找到起点，先看「切入点」，再读完整推导。读判断题的反例，先核对它是否满足题设；读证明题，注意端点、取等条件和结论的适用范围。点题号可返回原题。}
 \SetVolumePart{解答篇}
 \input{answers.tex}
 \end{document}
