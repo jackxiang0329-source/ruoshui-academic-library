@@ -1031,4 +1031,246 @@ Z/n\mathbb Z\hookrightarrow\mathbb Z$；但左端每个元素被
 $n$零化，右端无非零挠元，截面只能为零，与复合为恒等矛盾。这与例一中$\operatorname{Ext}^1\ne0$
 的结论一致，是扩张对应在该例上的直接验证。
 
+\chapter{有限群表示论入门：群代数、特征标表与模表示（原创补充）}
+本章为原创补充。前文《有限群的线性表示》与《特征标与正交关系》两章
+已在复数域上证明 Maschke 定理、Schur 引理与不可约特征标的正交性，
+并算了循环群 $C_3$ 的特征标。本章不重复这些证明，而是把它们放进
+群代数的框架、推广到一般域，完整算出 $S_3$ 的特征标表，
+陈述正则表示的分解，并用反例说明特征整除群阶时完全可约性失效。
+以下 $G$ 为有限群，$K$ 为域，表示均指有限维表示；
+涉及特征标正交性与特征标表完备性时取 $K=\mathbb C$。
+
+\section{表示与群代数}
+$G$ 在 $K$ 上的表示是群同态 $\rho:G\to GL(V)$，其中 $V$ 为有限维
+$K$-向量空间。把群元素形式地作 $K$-线性组合，得到\textbf{群代数}
+\[
+ K[G]=\Bigl\{\sum_{g\in G}a_g g:\ a_g\in K\Bigr\},
+\]
+乘法由群乘法线性延拓：$\bigl(\sum a_g g\bigr)\bigl(\sum b_h h\bigr)
+=\sum_{g,h}a_gb_h\,gh$。$K[G]$ 是 $K$-代数，维数为 $|G|$，
+一般非交换（$G$ 阿贝尔时交换）。
+
+表示与 $K[G]$-模是同一回事：给定表示 $\rho$，令
+$\bigl(\sum a_g g\bigr)\cdot v=\sum a_g\rho(g)v$，便得 $K[G]$-模结构；
+反之 $K[G]$-模限制到 $G\subseteq K[G]^\times$ 即为表示。
+不变子空间即子模，交织映射即模同态，不可约表示即单模。
+这一翻译的用处是：表示论的问题变成环 $K[G]$ 的模论问题，
+前文的模、直和、正合序列语言可直接使用。特别地，
+$K[G]$ 作为左模作用于自身称为\textbf{正则表示}，
+$\dim_K K[G]=|G|$；取基 $\{g\}_{g\in G}$ 后，
+$h\in G$ 的作用是基的置换 $g\mapsto hg$。
+
+两个基本构造：直和 $V\oplus W$ 上 $g$ 逐分量作用；
+张量积 $V\otimes W$ 上 $g$ 以 $\rho_V(g)\otimes\rho_W(g)$ 作用；
+对偶空间 $V^\ast$ 上 $g$ 以 $\rho(g^{-1})^{\mathrm t}$ 作用
+（取逆保证同态性）。置换表示是另一来源：$G$ 作用于有限集 $X$ 时，
+$K[X]$（以 $X$ 为基）上 $g\cdot e_x=e_{gx}$ 给出表示，
+正则表示是 $X=G$ 左乘作用的特例。
+
+\section{完全可约与 Maschke 定理}
+表示称为\textbf{完全可约}（半单），若它同构于不可约表示的直和；
+等价地，每个不变子空间都有不变补空间（对维数归纳互推）。
+
+\begin{theorem}{Maschke 定理}
+设 $\operatorname{char}K\nmid |G|$（特别地特征零时总成立）。
+则 $G$ 的每个有限维 $K$-表示完全可约。
+\end{theorem}
+
+证明与前文复数情形相同，关键只在于 $|G|$ 在 $K$ 中可逆。
+设 $W\subseteq V$ 不变，取任意线性投影 $P:V\to W$
+（先取 $W$ 的线性补空间）。平均化
+\[
+ Q=\frac1{|G|}\sum_{g\in G}\rho(g)P\rho(g)^{-1}.
+\]
+每个求和项的像含于 $\rho(g)W=W$，且在 $W$ 上为恒等
+（$w\in W$ 时 $\rho(g)^{-1}w\in W$，$P$ 在其上为恒等），
+故 $Q$ 是到 $W$ 的投影。对 $h\in G$，
+$\rho(h)Q\rho(h)^{-1}$ 的求和指标换为 $hg$ 后仍为 $Q$，
+即 $Q$ 与全部 $\rho(h)$ 交换。于是 $\ker Q$ 不变：
+$v\in\ker Q$ 时 $Q\rho(h)v=\rho(h)Qv=0$。
+而投影给出 $V=W\oplus\ker Q$。对 $\dim V$ 归纳，
+$V$ 分解为不可约表示的直和。证毕。
+
+注意证明中没有用到 $K$ 代数闭，也没有用到内积；
+前文用不变内积的酉化论证是 $\mathbb C$ 上特有的另一条路线。
+特征条件不可去掉，见本章末节反例。
+
+\section{Schur 引理}
+\begin{theorem}{Schur 引理}
+设 $V,W$ 为不可约表示，$T:V\to W$ 为交织映射
+（$T\rho_V(g)=\rho_W(g)T$ 对一切 $g$）。则 $T=0$ 或 $T$ 为同构。
+若进一步 $K$ 代数闭（例如 $K=\mathbb C$）且 $V=W$，
+则 $T=\lambda I$ 对某个 $\lambda\in K$。
+\end{theorem}
+
+证明：$\ker T$ 与 $\operatorname{im}T$ 均不变
+（$v\in\ker T$ 时 $T\rho_V(g)v=\rho_W(g)Tv=0$，像同理），
+由不可约性各为 $0$ 或全空间；$T\ne0$ 时核为 $0$、像为 $W$，
+有限维故为同构。若 $K$ 代数闭，$T:V\to V$ 有特征值 $\lambda$，
+$T-\lambda I$ 仍交织且不可逆，由前半部分为零。证毕。
+
+代数闭假设只用在特征值存在一步：一般域上不可约表示的
+交织自同态构成 $K$ 上的可除代数（Schur 引理前半部分），
+未必只有标量。例如 $C_3$ 在 $\mathbb Q$ 上的二维不可约表示
+（旋转 $120^\circ$）的交织自同态环同构于 $\mathbb Q(\omega)$，
+$\omega=e^{2\pi i/3}$；这也说明不可约性依赖于基域。
+
+\section{特征标的基本性质}
+以下取 $K=\mathbb C$。表示 $V$ 的\textbf{特征标}为
+$\chi_V(g)=\operatorname{tr}\rho(g)$。迹在共轭下不变，
+故 $\chi_V$ 是类函数：$\chi_V(hgh^{-1})=\chi_V(g)$。
+基本性质均由迹的线性代数直接得到：
+\begin{itemize}
+\item $\chi_V(1)=\dim V$；
+\item $\chi_{V\oplus W}=\chi_V+\chi_W$；
+\item $\chi_{V\otimes W}=\chi_V\chi_W$
+（$\operatorname{tr}(A\otimes B)=\operatorname{tr}A\operatorname{tr}B$）；
+\item $\chi_{V^\ast}(g)=\chi_V(g^{-1})=\overline{\chi_V(g)}$，
+后一等式用前文的不变内积酉化：$\rho(g)$ 可取酉矩阵，
+特征值在单位圆上，$\rho(g^{-1})=\rho(g)^{-1}$ 的迹为共轭；
+\item $\chi_V(g)$ 是单位根之和：$\rho(g)$ 的阶有限，
+特征值均为单位根，故 $\chi_V(g)$ 为代数整数；
+\item $\ker\rho=\{g:\chi_V(g)=\dim V\}$：
+$\chi_V(g)=\dim V$ 要求全部特征值为 $1$，
+而酉矩阵可对角化，故 $\rho(g)=I$。
+\end{itemize}
+在类函数空间上定义内积
+$\langle\alpha,\beta\rangle=\frac1{|G|}\sum_{g\in G}
+\alpha(g)\overline{\beta(g)}$。
+前文已证明\textbf{第一正交关系}：不可约特征标构成标准正交系，
+\[
+ \langle\chi_V,\chi_W\rangle=
+ \begin{cases}1,&V\cong W,\\0,&V\not\cong W.\end{cases}
+\]
+由此立刻得到：若 $V\cong\bigoplus_i V_i^{\oplus m_i}$
+（$V_i$ 两两不同构的不可约表示），则
+$m_i=\langle\chi_V,\chi_{V_i}\rangle$，
+$\langle\chi_V,\chi_V\rangle=\sum_i m_i^2$；
+特别地 $V$ 不可约当且仅当 $\langle\chi_V,\chi_V\rangle=1$，
+且表示由其特征标完全决定（同构意义下）。
+不可约表示的个数等于共轭类个数、以及第二正交关系，
+本章只引用不证明（见 Serre《Linear Representations of Finite Groups》
+第 2 章）；下节 $S_3$ 的计算将用维数平方和公式
+$\sum_i(\dim V_i)^2=|G|$ 作为完备性判据，该公式由正则表示分解推出，
+见下文陈述，同样标注为引用。
+
+\section{$S_3$ 的特征标表}
+$S_3$ 阶为 $6$，共轭类三个：$\{1\}$、换位类
+$\{(12),(13),(23)\}$（$3$ 个）、三轮换类 $\{(123),(132)\}$（$2$ 个）。
+构造三个不可约表示：
+\begin{itemize}
+\item 平凡表示 $\mathbf 1$：$\rho(g)=1$，特征标恒为 $1$；
+\item 符号表示 $\operatorname{sgn}$：$\rho(g)=\operatorname{sgn}(g)$，
+换位处为 $-1$，三轮换处为 $1$；
+\item 标准表示：$S_3$ 置换 $\mathbb C^3$ 的坐标，
+子空间 $V=\{(x_1,x_2,x_3):x_1+x_2+x_3=0\}$ 不变且二维。
+置换表示的特征标是被置换固定的坐标个数：
+$1$ 处为 $3$，换位处为 $1$，三轮换处为 $0$；
+$\mathbb C^3=\mathbf 1\oplus V$（常向量张成平凡子表示，
+特征标恒 $1$），故 $\chi_V$ 依次为 $2,0,-1$。
+\end{itemize}
+验证 $V$ 不可约：$\langle\chi_V,\chi_V\rangle
+=\frac16\bigl(1\cdot4+3\cdot0+2\cdot1\bigr)=1$。
+三者两两不同构（维数或特征标不同），且
+$1^2+1^2+2^2=6=|S_3|$，由维数平方和公式（引用，见上节）
+它们已是全部不可约表示。特征标表为
+\[
+\begin{array}{c|ccc}
+ & 1 & (12) & (123)\\
+\text{类大小} & 1 & 3 & 2\\ \hline
+\chi_{\mathbf 1} & 1 & 1 & 1\\
+\chi_{\operatorname{sgn}} & 1 & -1 & 1\\
+\chi_V & 2 & 0 & -1
+\end{array}
+\]
+正交验证：
+$\langle\chi_{\mathbf 1},\chi_{\operatorname{sgn}}\rangle
+=\frac16(1-3+2)=0$，
+$\langle\chi_{\mathbf 1},\chi_V\rangle
+=\frac16(2+0-2)=0$，
+$\langle\chi_{\operatorname{sgn}},\chi_V\rangle
+=\frac16(2+0-2)=0$，
+各自范数均为 $1$（$V$ 已验，另两个显然）。
+作为应用，置换表示 $\mathbb C^3$ 的特征标 $(3,1,0)$
+与三者内积分别为 $1,0,1$，故 $\mathbb C^3\cong\mathbf1\oplus V$，
+与构造一致；$V\otimes V$ 的特征标为 $(4,0,1)$，
+内积给出 $V\otimes V\cong\mathbf1\oplus\operatorname{sgn}\oplus V$
+（维数 $4=1+1+2$ 相符）。
+
+\section{正则表示的分解}
+\begin{theorem}{正则表示分解（引用）}
+设 $V_1,\dots,V_r$ 为 $G$ 的全部两两不同构的不可约复表示，
+$d_i=\dim V_i$。则正则表示分解为
+\[
+ \mathbb C[G]\ \cong\ \bigoplus_{i=1}^r V_i^{\oplus d_i},
+ \qquad\text{特别地}\qquad
+ \sum_{i=1}^r d_i^2=|G|,\quad r=\text{共轭类个数}.
+\]
+\end{theorem}
+本章只陈述不证明（Serre 第 2 章）：证明要点是正则特征标
+$\chi_{\mathrm{reg}}(1)=|G|$、$\chi_{\mathrm{reg}}(g)=0$（$g\ne1$，
+左乘置换无不动点），与 $\chi_{V_i}$ 取内积得重数 $d_i$；
+$r$ 等于共轭类个数则需类函数空间维数论证。
+$S_3$ 的例子中 $\mathbb C[S_3]\cong\mathbf1\oplus\operatorname{sgn}
+\oplus V^{\oplus2}$，维数 $1+1+4=6$。
+
+\section{特征整除群阶时 Maschke 失效}
+设 $\operatorname{char}K=p>0$ 且 $p\mid|G|$，平均化中的
+$1/|G|$ 不存在，结论也确实失效。最简反例：$G=C_p=\langle g\rangle$，
+$K=\mathbb F_p$，$V=K^2$，
+\[
+ \rho(g)=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+$\rho(g)^p=\begin{pmatrix}1&p\\0&1\end{pmatrix}=I$
+（特征 $p$），故 $\rho$ 是表示。直线 $W=K e_1$ 不变；
+但任何不变补空间须由 $\rho(g)$ 的特征向量张成，
+而特征值只有 $1$、特征空间恰为 $W$ 本身，
+故 $W$ 无不变补空间，$V$ 不完全可约：
+$V$ 是平凡表示的非平凡扩张
+$0\to\mathbf1\to V\to\mathbf1\to0$，不分裂。
+这正是前文同调代数章 $\operatorname{Ext}^1$ 非零现象在群代数
+$K[C_p]\cong K[t]/(t^p)$（$t=g-1$，因 $(g-1)^p=g^p-1=0$）上的表现：
+该环是局部环，只有一个单模（平凡表示），
+模范畴远非半单。特征 $p$ 整除群阶的表示论称为模表示论，
+本章只指出失效点，不展开。
+
+\section{习题与解析}
+\paragraph{习题一：四元群的特征标}
+设 $V_4=C_2\times C_2$。求其全部不可约复表示与特征标表。
+解析：$V_4$ 阿贝尔，由前文习题不可约表示均一维；
+一维表示即群同态 $V_4\to\mathbb C^\times$，
+由两个生成元的像各取 $\pm1$ 独立决定，共 $4$ 个：
+$\chi_{\varepsilon,\delta}(a,b)=\varepsilon^a\delta^b$，
+$\varepsilon,\delta\in\{\pm1\}$。$V_4$ 有 $4$ 个共轭类
+（阿贝尔群每类单点），个数相符；维数平方和 $4\cdot1=4=|V_4|$，
+故已全部。特征标表即 $4\times4$ 的 $\pm1$ 矩阵，
+行正交可直接验算。
+
+\paragraph{习题二：由特征标判定直和分解}
+设 $G=S_3$，$W$ 为特征标取值 $(5,1,-1)$（在 $1,(12),(123)$ 处）
+的表示。求 $W$ 的不可约分解。
+解析：与表中三行取内积：
+$m_{\mathbf1}=\frac16(5+3\cdot1+2\cdot(-1))=1$，
+$m_{\operatorname{sgn}}=\frac16(5-3-2)=0$，
+$m_V=\frac16(10+0+2)=2$。
+故 $W\cong\mathbf1\oplus V^{\oplus2}$；
+维数核对：$1+2\cdot2=5=\chi_W(1)$。
+注意此法只用特征标，不需要知道 $W$ 的具体构造，
+这正是特征标决定表示的实用形式。
+
+\paragraph{习题三：Maschke 的等价说法}
+设 $\operatorname{char}K\nmid|G|$。证明：每个满射交织映射
+$\pi:V\to W$ 都有交织截面 $s:W\to V$（$\pi s=\mathrm{id}_W$），
+即不可约分解意义下 $W$ 是 $V$ 的直和因子。
+解析：$\ker\pi$ 不变，由 Maschke 定理有不变补空间 $U$，
+$V=\ker\pi\oplus U$。$\pi|_U:U\to W$ 是交织映射，
+核为 $U\cap\ker\pi=0$，且 $\pi$ 满射迫使它满射
+（任一 $w=\pi(v)$，写 $v=u+u'$，则 $w=\pi(u')$），
+故为同构。取 $s=(\pi|_U)^{-1}$，交织性由逆映射保持
+（对等式 $\pi\rho_U(g)=\rho_W(g)\pi$ 两边左乘 $s$、右乘 $s$）。
+这说明在 Maschke 条件下每个表示都是投射模，
+与同调代数章的投射模语言衔接；
+特征 $p\mid|G|$ 时上节反例的满射 $V\to\mathbf1$ 无交织截面，
+否则扩张将分裂，矛盾。
+
 \end{document}

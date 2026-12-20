@@ -2746,6 +2746,211 @@ Rice 定理给出不可判定性的标准来源，一阶有效性不可判定是
 完备加可公理化蕴含可判定，由此得到哥德尔第一不完备定理的可判定性读法，Tarski
 定理则表明真理谓词不可内定义。本章为原创补充，不是原稿译文；计算模型假设与未展开细节均已在题面标明。
 
+\chapter{模型论综合习题（原创补充）}
+\label{chap:model-theory-exercises}
+
+\paragraph{本章性质。}
+本章全部为\textbf{原创补充}，不是 Rideau-Kikuchi 原稿的译文；原稿止于 6.9，
+本章承接前三章题 33--56 继续推进，题号自 57 起。本章内容同以 CC BY-SA 4.0
+发布，原著署名与许可见全书“版本、署名与许可”章。
+本章使用原稿已建立的紧致性定理、往返论证与类型概念；凡只陈述不证明的深刻定理
+（省略类型定理、Łoś 定理的完整归纳、DLO 量词消去的句法细节）均明确标注，
+不冒充已证结论。
+
+\section{紧致性的两个应用}
+
+\textbf{题 57（无限图的 $k$-着色）。}
+设 $k\ge1$ 固定，$G=(V,E)$ 为（可能无限的）图。证明：$G$ 可用 $k$ 种颜色正常着色
+（相邻顶点异色），当且仅当 $G$ 的每个有限子图可 $k$-着色。
+
+\emph{解。} 必要性显然：正常着色限制到有限子图仍正常。充分性用紧致性。
+取语言 $\mathcal L$ 含一元谓词 $C_1,\dots,C_k$（“颜色为 $i$”）与二元谓词
+$\sim$（邻接）；为每个顶点 $v\in V$ 引入常元 $c_v$。考虑理论 $T$，其公理为：
+\begin{itemize}
+\item 对每个 $v$：$C_1(c_v)\vee\cdots\vee C_k(c_v)$，且
+$\neg(C_i(c_v)\wedge C_j(c_v))$（$i\ne j$）；
+\item 对每条边 $\{u,v\}\in E$ 与每个 $i$：$\neg(C_i(c_u)\wedge C_i(c_v))$。
+\end{itemize}
+$T$ 的任一有限子集只提及有限多个顶点，设其导出子图为 $H$；由假设 $H$ 有正常
+$k$-着色，据此解释相应常元与谓词（未提及的顶点任意解释），即得该有限子集的模型。
+故 $T$ 有限可满足，由紧致性 $T$ 有模型 $\mathcal M$。在 $\mathcal M$ 中每个
+$c_v$ 恰属一个 $C_i$，定义 $v$ 的颜色为该 $i$；边公理保证相邻异色，
+于是得到 $G$ 的正常 $k$-着色。注意此处无须 $V$ 可数：紧致性对任意基数的语言成立，
+这正是它优于逐点对角线论证之处。
+
+\textbf{题 58（非标准自然数模型）。}
+用紧致性构造 Peano 算术 $\mathrm{PA}$ 的模型 $\mathcal N$，使 $\mathcal N$
+与标准模型 $\mathbb N$ 不同构；并说明 $\mathcal N$ 中“无穷大”元素的性质。
+
+\emph{解。} 在算术语言中加入新常元 $c$，考虑理论
+\[
+T=\mathrm{PA}\cup\{c>\bar n:n\in\omega\},
+\]
+其中 $\bar n$ 为数词 $S^n(0)$。$T$ 的任一有限子集只含有限多条 $c>\bar n$，
+设最大者为 $c>\bar n_0$，在标准模型 $\mathbb N$ 中解释 $c$ 为 $n_0+1$ 即满足；
+故 $T$ 有限可满足，由紧致性有模型 $\mathcal N$。记 $a=c^{\mathcal N}$，
+则 $a>\bar n$ 对一切标准自然数 $n$ 成立，称 $a$ 为非标准元或无穷大元。
+
+$\mathcal N\not\cong\mathbb N$：若 $f:\mathcal N\to\mathbb N$ 为同构，
+则 $f$ 保持 $0$ 与后继，故对每个 $n$ 有 $f(\bar n^{\mathcal N})=n$；
+又 $a>\bar n^{\mathcal N}$ 蕴含 $f(a)>n$ 对一切 $n\in\omega$ 成立，
+但 $f(a)\in\mathbb N$ 是某个确定的自然数，取 $n=f(a)$ 即矛盾。
+
+非标准元的性质由 $\mathrm{PA}$ 的公理决定，例如：$a$ 有前驱 $a-1$ 且仍非标准
+（否则 $a=(a-1)+1$ 为标准元）；$a$ 或为偶数或为奇数（$\mathrm{PA}$ 证明
+$\forall x\,\exists y\,(x=2y\vee x=2y+1)$）；标准元全体
+$\{\bar n^{\mathcal N}:n\in\omega\}$ 是 $\mathcal N$ 的真初段，
+但它在 $\mathcal N$ 中不可定义——否则可用它表述归纳公理的一个反例：
+“属于该初段”是含 $0$、对后继封闭却非全体的性质，与 $\mathrm{PA}$ 的归纳模式矛盾。
+这说明一阶 $\mathrm{PA}$ 不能刻画标准自然数；范畴性需要二阶归纳公理。
+
+\section{稠密线序与类型}
+
+\textbf{题 59（DLO 的完备性与量词消去要点）。}
+设 $\mathrm{DLO}$ 为无端点稠密线序理论。证明 $\mathrm{DLO}$ 完备，
+并概述其量词消去的要点。
+
+\emph{解。} 完备性用 Cantor 往返论证：任意两个可数无端点稠密线序同构
+（枚举两边元素，交替扩张有限部分同构，稠密性与无端点保证每步可延拓）。
+$\mathrm{DLO}$ 无有限模型（稠密且无端点蕴含无限），且在 $\aleph_0$ 上范畴，
+由 Vaught 判据（无有限模型、某无穷基数上范畴的理论完备）得 $\mathrm{DLO}$ 完备；
+特别地 $(\mathbb Q,<)$ 是其素模型（可数模型）。
+
+量词消去的要点是：只需消去形如 $\exists x\,\bigwedge_i\varphi_i$ 的公式，
+其中 $\varphi_i$ 为原子公式或其否定（一般公式先化为析取范式，
+存在量词对析取分配）。序语言的原子公式只有 $x<y$、$x=y$ 及其否定；
+含 $x$ 的合取式经整理后给出 $x$ 相对参数的一个区间条件：
+$a<x<b$、$x=a$、$x<a$、$x>a$ 等的组合。若含等式 $x=a$，代入即消去量词；
+否则条件化为 $\max_i a_i<x<\min_j b_j$（可能只有一侧），
+其可满足性等价于无量词条件 $\bigwedge_{i,j}a_i<b_j$，
+这里用到稠密性（两参数之间有元素）与无端点（单侧界外有元素）。
+于是每个公式等价于无量词公式，即 $\mathrm{DLO}$ 消去量词。
+完整句法归纳（布尔组合与量词层数）是常规的，此处只给出消去一步的核心；
+推论是 $\mathrm{DLO}$ 的可定义集有简单形状，见题 64。
+
+\textbf{题 60（省略类型定理与孤立型）。}
+陈述省略类型定理（标注为引用），并证明：孤立型在每个模型中都被实现。
+
+\emph{解。} 设 $T$ 为可数语言中的完备理论，$p(x)$ 为 $T$ 的一元（完全）型。
+若有公式 $\varphi(x)$ 使 $T\cup\{\varphi(x)\}$ 一致且
+$T\models\forall x\,(\varphi(x)\to\psi(x))$ 对一切 $\psi\in p$ 成立，
+称 $\varphi$ 孤立 $p$，$p$ 为孤立型。
+
+\emph{省略类型定理（引用，不证明）。} 若 $p$ 非孤立，则 $T$ 有可数模型省略 $p$，
+即其中没有元素实现 $p$。其证明用 Henkin 构造并在每步避开 $p$，
+非孤立性保证每步可继续；细节见标准模型论教材，此处只引用结论。
+例如 $\mathrm{PA}$ 中“$x$ 大于每个数词”的型非孤立，
+省略它的可数模型即标准模型（题 58 的对偶面）。
+
+孤立型必实现：设 $\varphi$ 孤立 $p$，$\mathcal M\models T$。
+因 $T\cup\{\varphi(x)\}$ 一致，$\exists x\,\varphi(x)$ 与 $T$ 一致；
+$T$ 完备，故 $T\models\exists x\,\varphi(x)$，于是 $\mathcal M$ 中有
+$a$ 满足 $\varphi(a)$。对每个 $\psi\in p$，
+$T\models\forall x\,(\varphi(x)\to\psi(x))$ 给出 $\mathcal M\models\psi(a)$，
+即 $a$ 实现 $p$。注意完备性不可去掉：$T$ 不完备时 $\exists x\,\varphi(x)$
+可能在某些模型中为假。
+
+\section{饱和模型与超积}
+
+\textbf{题 61（饱和模型的同构定理）。}
+设 $\mathcal M,\mathcal N$ 初等等价、基数同为 $\kappa$，且都 $\kappa$-饱和
+（每个参数集大小 $<\kappa$ 的一元型都被实现）。证明
+$\mathcal M\cong\mathcal N$。
+
+\emph{解。} 用长度 $\kappa$ 的往返论证。枚举
+$\mathcal M=\{a_\alpha:\alpha<\kappa\}$、
+$\mathcal N=\{b_\alpha:\alpha<\kappa\}$。
+归纳构造递增的部分初等映射 $f_\alpha$，定义域、值域大小 $<\kappa$
+（每步至多添一个元素），且 $a_\alpha$ 进入定义域、$b_\alpha$ 进入值域。
+关键一步：设 $f:A\to B$ 为部分初等映射（$|A|<\kappa$），$a\in\mathcal M$，
+要找 $b\in\mathcal N$ 使 $f\cup\{(a,b)\}$ 仍部分初等。
+考虑 $a$ 在 $A$ 上的型 $p(x)=\operatorname{tp}(a/A)$；
+经 $f$ 搬运得 $B$ 上的公式集
+$f(p)=\{\varphi(x,f(\bar a)):\varphi(x,\bar a)\in p\}$。
+$f$ 部分初等保证 $f(p)$ 有限可满足：任一有限合取
+$\varphi(x,\bar a)$ 在 $\mathcal M$ 中由 $a$ 实现，
+故 $\mathcal M\models\exists x\,\varphi(x,\bar a)$，
+部分初等性给出 $\mathcal N\models\exists x\,\varphi(x,f(\bar a))$。
+于是 $f(p)$ 可扩充为 $B$ 上的完全型；$|B|<\kappa$ 且 $\mathcal N$
+$\kappa$-饱和，该型在 $\mathcal N$ 中由某 $b$ 实现，
+则 $f\cup\{(a,b)\}$ 保持一切公式，即部分初等。对称地处理值域一侧。
+极限步取并。$\kappa$ 步后得满射的部分初等映射，即同构。
+推论：完备理论的同基数饱和模型唯一（同构意义下）；
+特别地可数饱和模型（若存在）是该理论可数模型中“最大”的一个。
+
+\textbf{题 62（超积与非标准实数）。}
+陈述 Łoś 定理，并用超积构造实数域的真初等扩张。
+
+\emph{解。} \emph{Łoś 定理（陈述；证明对公式构造归纳，此处只述结论）。}
+设 $U$ 为指标集 $I$ 上的超滤子，$\mathcal M_i$ 为同语言结构，
+超积 $\prod_U\mathcal M_i$ 的元素为函数 $f:I\to\bigcup_i\mathcal M_i$
+（$f(i)\in\mathcal M_i$）模等价关系 $f\sim g\iff\{i:f(i)=g(i)\}\in U$，
+函数与关系逐坐标定义。则对每个公式 $\varphi$ 与元素 $[f_1],\dots,[f_n]$，
+\[
+\prod\nolimits_U\mathcal M_i\models\varphi([f_1],\dots,[f_n])
+\iff
+\{i:\mathcal M_i\models\varphi(f_1(i),\dots,f_n(i))\}\in U.
+\]
+特别地超幂 $\mathcal M^U$ 与 $\mathcal M$ 初等等价，
+对角嵌入 $a\mapsto[\text{常值函数 }a]$ 为初等嵌入。
+
+取 $\mathcal M=\mathbb R$（有序域语言），$I=\omega$，$U$ 为非主超滤子，
+得非标准实数域 ${}^*\mathbb R=\mathbb R^U\succeq\mathbb R$。
+元素 $\varepsilon=[(1,1/2,1/3,\dots)]$ 满足
+$0<\varepsilon<r$ 对一切标准正实数 $r$ 成立：
+$\{n:0<1/(n+1)<r\}$ 余有限，属于每个非主超滤子，由 Łoś 定理即得。
+故 $\varepsilon$ 是正无穷小，${}^*\mathbb R$ 不是阿基米德域，
+对角像 $\mathbb R\subsetneq{}^*\mathbb R$ 为真包含；
+但两者初等等价，凡一阶有序域语句在 $\mathbb R$ 中真当且仅当在
+${}^*\mathbb R$ 中真——阿基米德性不是一阶性质。
+同理 $[(1,2,3,\dots)]$ 为无穷大元。非主超滤子的存在用 Zorn 引理，
+此处作为集合论前提引用。
+
+\section{代数闭域与可定义集}
+
+\textbf{题 63（代数闭域的范畴性与完备性）。}
+设 $\mathrm{ACF}_p$ 为特征 $p$（$p$ 素数或 $0$）的代数闭域理论。
+证明 $\mathrm{ACF}_p$ 在每个不可数基数上范畴，因而完备；
+并说明它不在 $\aleph_0$ 上范畴。
+
+\emph{解。} 代数闭域由其素域上的超越基决定：若 $K$ 代数闭、
+$B\subseteq K$ 为超越基（代数无关且 $K$ 在素域 $F(B)$ 上代数），
+则 $K$ 是 $F(B)$ 的代数闭包，故 $K$ 的同构型由 $|B|$（超越次数）决定，
+Steinitz 定理保证超越基存在且基数唯一。
+基数计算：$|F(B)|=\max(|F|,|B|,\aleph_0)$（有理函数由有限支撑决定），
+代数闭包不改变无穷基数（多项式个数与每个多项式有限个根），
+故 $|K|=\max(|F|,|B|,\aleph_0)$。
+若 $|K|=\kappa$ 不可数，则 $|B|=\kappa$（$|F|\le\aleph_0<\kappa$），
+于是任意两个基数 $\kappa$ 的 $\mathrm{ACF}_p$ 模型超越次数同为 $\kappa$，
+彼此同构，即 $\kappa$-范畴。$\mathrm{ACF}_p$ 无有限模型，
+由 Vaught 判据完备。
+
+$\aleph_0$ 上不范畴：超越次数为 $0,1,2,\dots,\aleph_0$ 的代数闭域
+（如 $\overline{\mathbb Q}$ 与 $\overline{\mathbb Q(t)}$，特征 $0$ 时）
+都是可数模型但互不同构。注意完备性不要求可数范畴；
+$\mathrm{ACF}_p$ 的可数模型有无穷多个同构型，
+与 $\mathrm{DLO}$（题 59）形成对照。这也说明 Morley 范畴性定理
+（某不可数基数范畴则一切不可数基数范畴）中的“不可数”不可改为 $\aleph_0$。
+
+\textbf{题 64（DLO 中的可定义集）。}
+证明：在 $(\mathbb Q,<)$ 中，每个带参数可定义的一元集合都是有限个区间
+（开、闭、半开，含单点与射线）的布尔组合，事实上是有限个开区间与有限个点的并。
+
+\emph{解。} 由题 59，$\mathrm{DLO}$ 消去量词，故可定义集由无量词公式
+$\varphi(x,\bar a)$ 定义，$\bar a=(a_1,\dots,a_n)$ 为参数。
+无量词公式是原子公式 $x<a_i$、$x=a_i$、$a_i<x$ 及其否定的布尔组合。
+把参数排序 $a_{(1)}<\cdots<a_{(m)}$（去重），实线被分成
+$2m+1$ 个区域：射线 $(-\infty,a_{(1)})$、单点 $\{a_{(i)}\}$、
+开区间 $(a_{(i)},a_{(i+1)})$、射线 $(a_{(m)},\infty)$。
+在每个区域内，每个原子公式的真值恒定（$x$ 与各 $a_i$ 的大小关系不变），
+故 $\varphi$ 的真值恒定。于是 $\varphi$ 定义的集合是这些区域中
+若干个的并，即有限个开区间（射线视为开区间）、有限个单点的并；
+这正是区间布尔组合的规范形。
+推论：$(\mathbb Q,<)$ 中没有可定义的真稠密余稠密子集
+（如 $\mathbb Z$ 在 $\mathbb Q$ 中不可定义），
+一元可定义集的边界有限。这与 o-极小结构的一元可定义集刻画同形，
+$\mathrm{DLO}$ 是其最简单的例子。
+
 \paragraph{原稿参考文献}
 [1] R. Cori 与 D. Lascar，《数学逻辑：课程与习题集》第二卷：递归函数、哥德尔定理、
 集合论与模型论，J.-L. Krivine 作序，Masson，1993。
