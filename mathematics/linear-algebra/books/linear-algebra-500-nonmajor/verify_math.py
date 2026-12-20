@@ -279,8 +279,8 @@ def round3_choice_contents():
         '1-XZ006': '8efc69ccf44c67e88ce3',
         '1-XZ007': '36acd46fb9b153704d77',
         '1-XZ008': 'e45dfc99e5b096e9f248',
-        '1-XZ009': '3cc7b74bcf71af04fceb',
-        '1-XZ010': '65522b2d8a3a49b6a03d',
+        '1-XZ009': '95f73d3c0bc61204e59f',
+        '1-XZ010': 'fa7fcdede704dc7e233d',
         '1-XZ011': '4f5d1010d013b6273719',
         '1-XZ012': '82d5ec012e664064d932',
         '1-XZ013': '4a8737f6a8e564b86755',
@@ -296,7 +296,7 @@ def round3_choice_contents():
         '2-XZ007': '077d565b5754ea842801',
         '2-XZ008': 'c59672abfe48e7cf7308',
         '2-XZ009': '784b82577a1e27213777',
-        '2-XZ010': 'e8820dd7efd18295ccb9',
+        '2-XZ010': '64fd43aab2190571ba29',
         '2-XZ011': 'dd01c5729e340351e2c8',
         '2-XZ012': '2793b8667e08700e8cea',
         '2-XZ013': '7bd805162fcde1f92ebe',
@@ -306,7 +306,7 @@ def round3_choice_contents():
         '2-XZ017': 'c3fd0f9f1e5bf2391fb7',
         '3-XZ001': 'e3546c390c073814e7b7',
         '3-XZ002': '0117e9f26dc00513d633',
-        '3-XZ003': 'ca18c0ac97c1dad6170a',
+        '3-XZ003': '41bc251f746bc0830148',
         '3-XZ004': '2e9a26a541623dda1446',
         '3-XZ005': '94fc5cc17ac51f67ec6b',
         '3-XZ006': '3c84a444e8f04834a3b9',
@@ -3276,6 +3276,175 @@ def round9_checks():
     _wrapped9_n9c6()(ck)
     return c
 
+
+def _wrapped_n10c1():
+    from itertools import combinations,product
+    from fractions import Fraction
+    import sympy as sp
+    def run(ck):
+     for n in (5,9,13,17):
+      m=(n-1)//2; B=n*sum(i*i for i in range(1,n+1)); T=n*(n+1)//2
+      aset={T-2*sum(neg) for neg in combinations(range(1,n+1),m)}
+      vals=sorted({B-a*a for a in aset},reverse=True)
+      ck('1-XZ009',vals[:2]==[B-1,B-9])
+      for neg in combinations(range(1,n+1),m):
+       if n>9:break
+       a=[(-i if i in neg else i) for i in range(1,n+1)]
+       ck('1-XZ009',sum((u-v)**2 for u,v in combinations(a,2))==B-sum(a)**2)
+     for n in range(2,8):
+      for d,m in ((x,y) for x in range(1,n+1) for y in range(1,n+1) if x!=y):
+       rs=sorted([i for i in range(1,n+1) if i!=m]+[d])
+       for h in range(n):
+        for new in range(n+1):
+         a=rs[:];a[h]=new
+         val=0 if 0 in a or len(set(a))<n else (-1)**sum(x>y for x,y in combinations(a,2))
+         ck('1-JS014',val==((-1)**abs(h+1-m) if rs[h]==d and new==m else 0))
+         if n<=4:
+          ck('1-JS014',int(sp.Matrix([[int(j<r) for j in range(n)] for r in a]).det())==val)
+     for n in (1,3,5):
+      for k in range(7):
+       A=sp.Matrix(n,n,lambda i,j:(i+1)*(j+k+2)%7);A=A-A.T
+       u=sp.Matrix([1+(i*i+k*i)%5 for i in range(n)]);v=sp.Matrix([(i+k)**2%7 for i in range(n)])
+       d=(A+u*v.T).det()
+       for t in (-3,-1,0,1,2,sp.Rational(2,3)):
+        ck('1-PD003',(A+t*v*u.T).det()==t*d)
+     for l in {Fraction(i,j) for i in range(1,20) for j in range(1,30)}:
+      err={k:max(abs(2-(4+6*k)),l*abs(2*(4+6*k)+5)) for k in range(-20,21)}
+      low=min(err.values());keys={k for k,x in err.items() if x==low}
+      ck('1-TK007',keys==({0} if l<Fraction(4,13) else {-1} if l>Fraction(4,13) else {0,-1}))
+     E=[(0,1),(1,2),(2,3),(3,0),(0,2),(1,3)];dets=[]
+     for sel in combinations(range(6),2):
+      A=sp.zeros(4)
+      for i,(x,y) in enumerate(E):
+       if i in sel:x,y=y,x
+       A[x,y]=1
+      dets.append(int(A.det()))
+     ck('1-XZ010',sum(dets)==-5 and dets.count(-1)==5 and dets.count(0)==10)
+    return run
+
+def _wrapped_n10c2():
+    def run(ck):
+     from fractions import Fraction as F
+     from itertools import product
+     import sympy as s
+     for t in map(F,[-1,F(-1,2),0,1]):
+      A=s.Matrix([[1,1,t],[0,-1,1],[0,0,1]])
+      for m in range(1,9):
+       ck('2-TK001',(A**m==s.eye(3))==(t==F(-1,2) and m%2==0))
+       if A**m==s.eye(3):
+        for y in range(-2,3):
+         v=s.Matrix([F(1,4)-F(y,2),y,1]); ck('2-TK001',sum((A**j*v for j in range(m)),s.zeros(3,1))==m*s.Matrix([0,F(1,2),1]))
+     for a,b,c,d in product(range(-1,2),repeat=4):
+      p=(F(c-b,2),F(d-a,2))
+      f=lambda x,y:(y+a,x+b)
+      g=lambda x,y:(-y+c,-x+d)
+      ck('2-XZ010',(f(*p)==p and g(*p)==p)==(a+b==0 and c==d))
+      q=(3,4); ck('2-XZ010',g(*f(*g(*f(*q))))==q)
+     S=s.diag(2,-2,3); u=s.symbols('u'); D=s.Matrix([[0,u,0],[u,0,0],[0,0,0]])
+     ck('2-PD001',(S+D)**2==(S-D)**2)
+     ck('2-PD001',[ (i,j) for i,j in product(range(3),repeat=2) if S[i,i]+S[j,j]==0]==[(0,1),(1,0)])
+     B=s.diag(1,0,0); A=s.diag(0,1,0); C=s.Matrix([[0,0,0],[0,0,1],[0,1,0]])
+     ck('2-PD009',A*B==B*A and B*C==C*B and A*B*C==(A*B*C).T and A*C!=C*A)
+     for n in range(-4,5):
+      K=s.Matrix([[0,n],[-n,0]])
+      ck('2-PD009',K.det()==n*n and (K.rank()<2)==(n==0))
+    return run
+
+def _wrapped_n10c3():
+    import sympy as S
+    from itertools import product
+    def run(ck):
+     I=S.eye(8); e=[I[:,j] for j in range(8)];z=S.zeros(8,1)
+     for t in [S.Rational(j,2) for j in range(-9,10)]:
+      v=e[2]+(t+1)*e[0]+(t*t-1)*e[6];b=e.copy();o=[e[5],t*v,z,z,z,z,z,z]
+      if t==1:
+       ck('3-TK006',v==e[2]+2*e[0] and 2*e[5]!=z)
+       continue
+      if t not in (0,-1):b[6]=v
+      for a,h in product([0,1],repeat=2):
+       o[6]=a*e[3] if t in (0,-1) else z;o[7]=h*e[4]
+       X=S.Matrix.hstack(*o)*S.Matrix.hstack(*b).inv()
+       ck('3-TK006',X*X==S.zeros(8) and X[:,0]==e[5] and X[:,1]==t*v and X[:,2:5]==S.zeros(8,3) and X.rank()==1+(t!=0)+(a if t in (0,-1) else 0)+h)
+     F=S.Matrix([[1,-2,1,0],[0,1,-2,1]])
+     for p,q in product(range(-6,8),repeat=2):
+      y=S.Matrix([0,p,q,6]);a,b=F*y
+      possible=False
+      for j in range(3):
+       d=S.eye(4)[:,j]-S.eye(4)[:,j+1];e=F*d;h=a/e[0]
+       if h!=0 and F*(y-h*d)==S.zeros(2,1):possible=True
+      ck('3-TK005',possible==((a,b)!=(0,0) and (a+3*b)*(a+b)*(3*a+b)==0))
+     T=S.Matrix([[1,1,0],[0,1,1],[-1,0,1],[1,2,1]]);A=S.Matrix([[1,1,0,0],[0,0,-1,1]])
+     ck('3-XZ003',T.rank()==2 and (A*T).rank()==2 and A*S.Matrix([0,4,0,2])==S.Matrix([4,2]) and T.row_join(S.Matrix([0,4,0,2])).rank()==3)
+     for t in range(-6,7):ck('3-XZ003',T*S.Matrix([1-t,t,3-t])==S.Matrix([1,3,2,4]))
+     for ds in product(range(1,4),repeat=3):
+      D=S.diag(*ds);B=S.Matrix([[1,6,-12],[6,0,18],[-12,18,-2]]);A=D.inv()*B
+      ck('3-ZM005',D*A==(D*A).T and A[0,1]*A[1,2]*A[2,0]==A[1,0]*A[2,1]*A[0,2])
+      A[0,2]*=2
+      M=S.Matrix([[A[0,1],-A[1,0],0],[0,A[1,2],-A[2,1]],[-A[0,2],0,A[2,0]]])
+      ck('3-ZM005',M.det()!=0)
+    return run
+
+def _wrapped_n10c4():
+    def run(ck):
+     from itertools import combinations,product
+     from fractions import Fraction as F
+     from collections import Counter
+     for p in range(-12,13):
+      for q in range(1,5):
+       z=F(p,q); t=-z*z-2*z;s=z*z
+       ck('4-JS012',(-t)==z*(z+2) and s==z*z and -(s+t)/2==z)
+       u=-2-z
+       ck('4-JS012', (u*u==s)==(u==z))
+     choices=list(combinations(range(4),2))
+     for n in [4,5]:
+      successful=0
+      for a in product(choices,repeat=n):
+       if min(sum((i in row)!=(j in row) for row in a) for i,j in choices)>=3: successful+=1
+      ck('4-JS015',successful==({4:0,5:2880}[n]))
+     for d in range(2,24):
+      for u,v in product(range(1,d),repeat=2):
+       ck('4-PD015',(Counter([u,d-u,d])==Counter([v,d-v,d]))==(v in (u,d-u)))
+     subsets=[set(x) for x in combinations(range(7),3)]
+     ranks={7-len(u&v&w) for u,v,w in combinations(subsets,3) if len(u&v)==len(v&w)==len(w&u)==2}
+     ck('4-TK011',ranks=={5,6})
+    return run
+
+def _wrapped_n10c6():
+    def run(ck):
+     from math import gcd,lcm
+     from sympy import Matrix
+     A=Matrix([[-1,3],[-1,-1]])/2
+     B=Matrix([[1,1],[-1,1],[0,-2]])
+     ck('6-TK009', B*A == B[[1,2,0],:] and A**3==Matrix.eye(2) and B*Matrix([2,1])==Matrix([3,-1,-2]) and A.det()==1)
+     for x in range(-3,4):
+      for y in range(-3,4):
+       b=x+2*y
+       ck('6-PD005',(x+y)**2+y*y==(b-y)**2+(-y)**2 and x*x+y*y==x*x+(-y)**2)
+     for a in range(-2,3):
+      for c in range(-2,3):
+       if a or c:
+        for t in range(-2,3):
+         ck('6-PD007',(Matrix([[1,0,a],[0,1,0],[0,t,c]]).det()!=0)==(c!=0))
+     for m in range(1,9):
+      for n in range(1,9):
+       h=lcm(m,n)
+       rows=[[int(j==i)+int(j==(1-i)%h) for j in range(h)] for i in range(h)]
+       rows += [[int(j%k==i) for j in range(h)] for k in (m,n) for i in range(k)]
+       ck('6-TK010',h-Matrix(rows).rank()==h//2-m//2-n//2+gcd(m,n)//2)
+    return run
+
+def round10_checks():
+    c=Counter()
+    def ck(k,cond):
+        assert k in rows and bool(cond),k
+        c[k]+=1
+    _wrapped_n10c1()(ck)
+    _wrapped_n10c2()(ck)
+    _wrapped_n10c3()(ck)
+    _wrapped_n10c4()(ck)
+    _wrapped_n10c6()(ck)
+    return c
+
 if __name__=='__main__':
     data();round2_baseline_revisions();round2_new();round3_choice_contents();round3_revised();round4_revised()
     print(f'{sum(count.values())} 个独立符号/整数复算与选项断言，涉及 {len(count)} 个题号。未列题目以逐题审校表为准。')
@@ -3288,3 +3457,5 @@ if __name__=='__main__':
     print(f'第八批新增精确断言：{sum(r8.values())} 项，涉及 {len(r8)} 道')
     r9=round9_checks()
     print(f'第九批新增精确断言：{sum(r9.values())} 项，涉及 {len(r9)} 道')
+    rz=round10_checks()
+    print(f'第10批新增精确断言：{sum(rz.values())} 项，涉及 {len(rz)} 道')
