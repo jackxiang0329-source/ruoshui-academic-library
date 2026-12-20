@@ -694,4 +694,97 @@ $K$ 的一个 $A$-子模 $I$ 称为\textbf{分式理想}，如果存在 $0\ne d\
 
 解析：乘积的生成元是 $\alpha a\cdot\beta b$（$a,b\in A$），即 $\alpha\beta$ 乘以 $A$ 的元素，故乘积为 $(\alpha\beta)A$。$x\in(\alpha A)^{-1}$ 当且仅当 $x\alpha A\subseteq A$，取 $1\in A$ 得 $x\alpha\in A$；反之 $x\alpha\in A$ 时 $x\alpha A\subseteq A$。故逆为 $\alpha^{-1}A$。最后，$[I]=[J]$ 当且仅当 $JI^{-1}$ 为主分式理想 $(\alpha)$；两边乘以 $I$ 并用可逆性 $II^{-1}=A$，得 $J=\alpha I$。反向由乘积公式直接验算。
 
+\chapter{Hilbert 零点定理入门（原创补充）}
+本章为原创补充，补上前文代数几何一章明确留下的缺口：当时只指出``若 $k$ 代数闭，Hilbert 零点定理说明每个极大理想都对应一个点；但证明该定理还需 Zariski 引理''，本章把这条证明链完整写出。零点定理（Nullstellenssatz）是理想与几何点集之间的字典：弱形式说极大理想就是点、真理想必有公共零点；强形式说由零点集恢复理想时，恰好恢复到根理想为止。以下环均交换含幺，多项式环记为 $k[X_1,\ldots,X_n]$。
+
+为避免与素谱记号混淆，本章对理想 $I\subseteq k[X_1,\ldots,X_n]$ 记仿射零点集为
+\[
+ V_k(I)=\{a\in k^n: f(a)=0\ \text{对一切}\ f\in I\},
+\]
+对子集 $Z\subseteq k^n$ 记其消没理想为
+\[
+ I(Z)=\{f\in k[X_1,\ldots,X_n]: f(a)=0\ \text{对一切}\ a\in Z\}.
+\]
+理想 $I$ 的根理想记为 $\sqrt I=\{f: f^m\in I\ \text{对某}\ m\ge1\}$。
+
+\section{Zariski 引理}
+证明的代数核心是下述引理。它对任意域 $k$ 成立，不需要代数闭性；代数闭性只在最后一步把有限扩张压回 $k$ 本身时使用。
+
+\begin{theorem}{Zariski 引理}
+设 $k$ 为域，$A$ 是有限生成 $k$-代数。若 $A$ 本身是域，则 $A$ 是 $k$ 的有限扩张。
+\end{theorem}
+证明：使用 Noether 规范化定理，其确切陈述是：若 $A\ne0$ 是有限生成 $k$-代数，则存在代数无关元 $y_1,\ldots,y_r\in A$，使 $A$ 在多项式子环 $B=k[y_1,\ldots,y_r]$ 上整（即 $A$ 的每个元素都满足 $B$ 上的首一多项式）。本章引用这条定理而不重证；前文整扩张一章已建立整性与有限模判据的语言。
+
+先证 $B$ 也是域。取 $0\ne b\in B$，则 $b^{-1}\in A$ 在 $B$ 上整，满足
+\[
+ (b^{-1})^m+c_{m-1}(b^{-1})^{m-1}+\cdots+c_0=0,\qquad c_i\in B.
+\]
+两边乘以 $b^{m-1}$ 得 $b^{-1}=-(c_{m-1}+c_{m-2}b+\cdots+c_0b^{m-1})\in B$。故 $B$ 中非零元都在 $B$ 内可逆，$B$ 是域。
+
+但 $r\ge1$ 时多项式环 $k[y_1,\ldots,y_r]$ 不是域（$y_1$ 不可逆），故 $r=0$、$B=k$，即 $A$ 在 $k$ 上整。$A$ 的有限个 $k$-代数生成元各自在 $k$ 上整，设生成元 $x_i$ 满足次数 $d_i$ 的首一多项式，则单项式 $x_1^{e_1}\cdots x_s^{e_s}$（$0\le e_i<d_i$）张成 $A$ 作为 $k$-向量空间：任意更高次幂都可由整方程降次。故 $[A:k]<\infty$，$A$ 是 $k$ 的有限扩张。证毕。
+
+注意有限生成假设不可去掉：$\mathbb Q(t)$ 是 $\mathbb Q$-代数且为域，但不是 $\mathbb Q$ 的有限扩张，它也不是有限生成 $\mathbb Q$-代数。
+
+\section{弱零点定理：极大理想即点}
+以下设 $k$ 代数闭。对 $a=(a_1,\ldots,a_n)\in k^n$，记
+\[
+ \mathfrak m_a=(X_1-a_1,\ldots,X_n-a_n),
+\]
+它是求值同态 $k[X_1,\ldots,X_n]\to k$、$f\mapsto f(a)$ 的核，故为极大理想。
+
+\begin{theorem}{弱 Hilbert 零点定理}
+设 $k$ 代数闭。则 $k[X_1,\ldots,X_n]$ 的每个极大理想都形如 $\mathfrak m_a$ 对唯一的 $a\in k^n$。等价地，每个真理想 $I$ 都有公共零点，即 $V_k(I)\ne\varnothing$。
+\end{theorem}
+证明：设 $\mathfrak m$ 为极大理想。商环 $A=k[X_1,\ldots,X_n]/\mathfrak m$ 是域，且是有限生成 $k$-代数。由 Zariski 引理，$A$ 是 $k$ 的有限扩张；$k$ 代数闭没有真有限扩张，故 $A=k$（经结构映射识别）。记 $a_i$ 为 $X_i$ 在 $A=k$ 中的像，则 $X_i-a_i\in\mathfrak m$ 对一切 $i$，即 $\mathfrak m_a\subseteq\mathfrak m$。$\mathfrak m_a$ 已是极大理想，故 $\mathfrak m_a=\mathfrak m$。唯一性由 $a_i$ 是 $X_i$ 模 $\mathfrak m$ 的像直接看出。
+
+等价形式：真理想 $I$ 包含于某个极大理想 $\mathfrak m=\mathfrak m_a$（Krull 定理，即 Zorn 引理的应用），于是 $I$ 中每个多项式都在 $a$ 处为零，$a\in V_k(I)$。反之若 $V_k(I)\ne\varnothing$ 则 $1\notin I$，$I$ 为真理想。证毕。
+
+\section{强零点定理：Rabinowitsch 技巧}
+\begin{theorem}{强 Hilbert 零点定理}
+设 $k$ 代数闭，$I\subseteq k[X_1,\ldots,X_n]$ 为理想。则
+\[
+ I(V_k(I))=\sqrt I.
+\]
+\end{theorem}
+证明：包含关系 $\sqrt I\subseteq I(V_k(I))$ 是形式化的：若 $f^m\in I$，则对 $a\in V_k(I)$ 有 $f(a)^m=0$，故 $f(a)=0$。
+
+反之设 $f$ 在 $V_k(I)$ 上处处为零，要证 $f\in\sqrt I$。$f=0$ 时平凡，以下设 $f\ne0$。多项式环 Noether，故 $I=(h_1,\ldots,h_s)$ 有限生成。在 $k[X_1,\ldots,X_n,t]$ 中考虑理想
+\[
+ J=(h_1,\ldots,h_s,\,1-tf).
+\]
+断言 $V_k(J)=\varnothing$：若 $(a,\tau)\in k^{n+1}$ 是 $J$ 的公共零点，则 $a\in V_k(I)$，由假设 $f(a)=0$，于是 $1-\tau f(a)=1\ne0$，与 $1-tf$ 在该点为零矛盾。由弱零点定理的等价形式，$J$ 不是真理想，即 $J=(1)$。故存在多项式 $g_1,\ldots,g_s,g\in k[X_1,\ldots,X_n,t]$ 使
+\[
+ 1=\sum_{i=1}^s g_i(X,t)h_i(X)+g(X,t)(1-tf(X)).
+\]
+这一步是 Rabinowitsch 技巧的核心：用新变量 $t$ 把``$f$ 在 $V_k(I)$ 上为零''转化为``$1-tf$ 与 $I$ 无公共零点''。现在在分式域中代入 $t=1/f$，最后一项消失，得
+\[
+ 1=\sum_{i=1}^s g_i(X,1/f)h_i(X).
+\]
+取 $N$ 大于各 $g_i$ 作为 $t$ 的多项式的次数，两边乘以 $f^N$ 清除分母：
+\[
+ f^N=\sum_{i=1}^s \bigl(f^Ng_i(X,1/f)\bigr)h_i(X),
+\]
+其中每个 $f^Ng_i(X,1/f)$ 都是多项式。于是 $f^N\in I$，即 $f\in\sqrt I$。证毕。
+
+\section{适用边界}
+代数闭性不可去掉。取 $k=\mathbb R$、$I=(X^2+1)\subseteq\mathbb R[X]$：$V_{\mathbb R}(I)=\varnothing$，故 $I(V_{\mathbb R}(I))=\mathbb R[X]$；但 $\sqrt I=I\ne\mathbb R[X]$。弱形式也失败：$(X^2+1)$ 是极大理想，商为 $\mathbb C$，不对应任何实点——这正是 Zariski 引理中``有限扩张''在非代数闭时不能压回 $k$ 的表现。有限域同样不行：$X^q-X$ 在 $\mathbb F_q$ 的每一点为零，却不在零理想的根中。
+
+强形式还说明零点集只能记住根理想：$I$ 与 $\sqrt I$ 有相同的零点集，非根理想中的幂零信息（重数、嵌入分支等）对点集不可见。要保留这些信息须用素谱与结构层，即概形语言；这超出本章范围，但解释了前文为何把素理想而非仅把 $k$-点作为几何对象。
+
+\section{习题与解析}
+\paragraph{习题一：一个非根理想的根}
+设 $k$ 代数闭，$I=(X^2,XY)\subseteq k[X,Y]$。求 $V_k(I)$、$\sqrt I$ 与 $I(V_k(I))$，并判断 $I$ 是否为根理想。
+
+解析：$X^2=0$ 给出 $X=0$，此时 $XY=0$ 自动成立，故 $V_k(I)$ 是 $Y$ 轴 $\{(0,y):y\in k\}$。由 $X^2\in I$ 得 $X\in\sqrt I$；反之 $I\subseteq(X)$ 且 $(X)$ 是素理想、从而是根理想，故 $\sqrt I\subseteq(X)$，于是 $\sqrt I=(X)$。由强零点定理 $I(V_k(I))=\sqrt I=(X)$，也可直接验算：在 $Y$ 轴上恒为零的多项式恰是 $X$ 的倍式。$X\notin I$（$I$ 中元素每项次数至少为二且含 $X$，而 $X$ 本身不在其中），故 $I\ne\sqrt I$，$I$ 不是根理想。几何上 $Y$ 轴带有一条``重''的嵌入结构，点集看不见它。
+
+\paragraph{习题二：非代数闭时的极大理想}
+求 $\mathbb R[X]$ 的极大理想 $(X^2+1)$ 的商环，并说明它为何不对应实点；再说明 Zariski 引理的结论在此例中以何种形式成立。
+
+解析：$\mathbb R[X]/(X^2+1)\cong\mathbb C$，经 $X\mapsto i$ 给出。商是域，故 $(X^2+1)$ 极大。若它等于某个 $\mathfrak m_a=(X-a)$（$a\in\mathbb R$），则 $X^2+1$ 应在 $a$ 处为零，但 $a^2+1>0$，不可能。Zariski 引理在此给出商为 $\mathbb R$ 的有限扩张，次数恰为 $2$；弱零点定理失败的原因正是这一步不能把 $\mathbb C$ 压回 $\mathbb R$。在代数闭包 $\mathbb C$ 上看，该理想对应共轭点对 $\{i,-i\}$。
+
+\paragraph{习题三：零点集包含与幂}
+设 $k$ 代数闭，$I\subseteq k[X_1,\ldots,X_n]$ 为理想，$f$ 为多项式。证明：$V_k(I)\subseteq V_k(f)$ 当且仅当 $f^m\in I$ 对某 $m\ge1$；特别地，$V_k(I)=\varnothing$ 当且仅当 $I=(1)$。
+
+解析：$V_k(I)\subseteq V_k(f)$ 即 $f$ 在 $V_k(I)$ 上处处为零，即 $f\in I(V_k(I))$。由强零点定理这等价于 $f\in\sqrt I$，即 $f^m\in I$ 对某 $m\ge1$。取 $f=1$：$V_k(I)\subseteq V_k(1)=\varnothing$ 当且仅当 $1\in\sqrt I$，当且仅当 $1\in I$，即 $I=(1)$；这正是弱零点定理的等价形式。注意指数 $m$ 一般不能取 $1$，习题一中 $X$ 在 $V_k(I)$ 上为零但 $X\notin I$、$X^2\in I$ 即为一例。
+
 \end{document}
