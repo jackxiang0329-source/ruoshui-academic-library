@@ -1889,6 +1889,22 @@ $x\in X,y\in Y$，
 $\mathcal P(I\times\bigcup_{i\in I}A_i)$ 的子集，故也是集合。
 
 \paragraph{原创习题与解析}
+\textbf{题 30（Kuratowski 有序对的特征性质）。} 证明对集合 $x,y,x',y'$，
+\[
+ (x,y)=(x',y')\quad\Longleftrightarrow\quad x=x'\ \text{且}\ y=y',
+\]
+其中 $(x,y)=\{\{x\},\{x,y\}\}$。
+
+\emph{解。} 反向显然。设 $\{\{x\},\{x,y\}\}=\{\{x'\},\{x',y'\}\}$。
+先恢复第一坐标：两边元素的交集分别为
+$\{x\}\cap\{x,y\}=\{x\}$ 与 $\{x'\}\cap\{x',y'\}=\{x'\}$，
+故 $\{x\}=\{x'\}$，即 $x=x'$。再恢复第二坐标：
+若 $y=x$，则左边为 $\{\{x\}\}$，于是右边也只有一个元素，
+得 $y'=x'=x=y$；若 $y\ne x$，则 $\{x,y\}$ 是左边唯一的
+二元元素，须等于右边的 $\{x',y'\}=\{x,y'\}$，
+由 $y\ne x$ 得 $y=y'$。这说明有序对编码无歧义，
+函数与关系的定义因此是良定的。
+
 \textbf{题 31（类存在不等于集合存在）。} 说明谓词式类存在定理为何不蕴含任意性质定义的对象必组成集合。
 
 \emph{解。} 类存在定理只说对象组成一个类。集合还必须是某类的元素。若把全体集合 $\mathsf U$
@@ -1905,10 +1921,318 @@ $\{x\},\{x,y\}\subseteq X\cup Y$，从而二者属于 $\mathcal P(X\cup Y)$。
 $\mathcal P(\mathcal P(X\cup Y))$ 的元素。对所有 $x,y$ 取对即得所述包含；
 有界概括进一步说明 $X\times Y$ 本身为集合。
 
+\chapter{综合习题与解析（原创补充）}
+\label{chap:nbg-exercises}
+
+\paragraph{本章性质与前置说明。}
+原稿第 6 章止于定义 6.9 及其后的函数集、索引族乘积说明，随后即为
+参考文献；原稿没有后续章节，也没有独立的习题节。原稿在无穷公理处
+以脚注说明：该处所称 NBG 暂不包含选择公理与基础公理，并称将在
+后文讨论，但现行原稿（2024 年 12 月 11 日版）并未展开这两条公理。
+因此本章全部为\textbf{原创补充}，不是原稿译文：它以原稿
+6.1--6.9 已建立的类、集合、谓词式类存在、有界概括（分离）、
+并集、幂集、替换与无穷公理为前置知识，补上自然数集、传递闭包、
+Cantor 对角线、关系的基本运算，并把基础公理与选择公理作为
+\emph{额外假设}明确标出。凡用到这两条公理之处，题面均会写明；
+未写明者只用原稿已经给出的公理。
+
+以下习题编号接续前文的题 31、32。解法中“类存在”均指原稿
+定理 6.4 的谓词式类存在定理：定义公式只对集合量化，
+类参数可以出现。
+
+\section{自然数集与传递闭包}
+
+\textbf{题 33（最小归纳集 $\omega$）。}
+称集合 $x$ 为\emph{归纳集}，若 $\varnothing\in x$ 且
+$\forall^{\mathsf{Set}}y\,(y\in x\to y\cup\{y\}\in x)$。
+无穷公理只保证某个归纳集存在。证明存在唯一的最小归纳集
+$\omega$，即 $\omega$ 是归纳集且包含于每个归纳集；
+并由此导出归纳原理：若 $A\subseteq\omega$、$\varnothing\in A$ 且
+$A$ 对后继 $y\mapsto y\cup\{y\}$ 封闭，则 $A=\omega$。
+
+\emph{解。} 取无穷公理给出的归纳集 $x_0$。由有界概括，
+\[
+ \omega:=\{y\in x_0:\text{对每个归纳集 }x,\ y\in x\}
+\]
+是集合（定义条件只对集合 $x$ 量化，是谓词式的）。
+先证 $\omega$ 归纳：$\varnothing$ 属于每个归纳集，故
+$\varnothing\in\omega$；若 $y\in\omega$，则 $y$ 属于每个归纳集，
+于是 $y\cup\{y\}$ 也属于每个归纳集，特别属于 $x_0$，
+故 $y\cup\{y\}\in\omega$。
+再证最小性：若 $x$ 是归纳集且 $y\in\omega$，按定义 $y\in x$，
+即 $\omega\subseteq x$。最小归纳集若有两个，互相包含，
+由外延公理相等，故唯一。
+
+归纳原理是最小性的直接改述：满足题设的 $A$ 本身是归纳集，
+故 $\omega\subseteq A$；又 $A\subseteq\omega$，于是 $A=\omega$。
+这正是把“对所有自然数成立”化为“包含 $0$ 且对后继封闭”的
+集合论依据。注意：这里没有预设 $\omega$ 的元素都长得像
+$\varnothing,\{\varnothing\},\{\varnothing,\{\varnothing\}\},\ldots$；
+归纳原理恰恰是用来证明这类命题的工具。
+
+\textbf{题 34（传递闭包）。}
+称集合 $t$ 为\emph{传递的}，若
+$\forall^{\mathsf{Set}}y\,(y\in t\to y\subseteq t)$。
+对任意集合 $x$，证明存在最小的传递集合 $\operatorname{TC}(x)$
+满足 $x\subseteq\operatorname{TC}(x)$；并证明
+$y\in\operatorname{TC}(x)$ 当且仅当存在有限链
+$y\in y_k\in\cdots\in y_1\in x$（$k\ge1$），或 $y\in x$ 本身
+已包含在该表述中时取 $k=1$ 的情形须仔细核对。
+
+\emph{解。} 在 $\omega$（题 33）上递归定义
+$x_0=x$，$x_{n+1}=\bigcup x_n$；递归定理保证
+$n\mapsto x_n$ 是集合函数，于是由替换公理
+$\{x_n:n\in\omega\}$ 是集合，再由并集公理
+\[
+ \operatorname{TC}(x):=\bigcup_{n\in\omega}x_n
+\]
+是集合。显然 $x=x_0\subseteq\operatorname{TC}(x)$。
+传递性：若 $y\in\operatorname{TC}(x)$，则 $y\in x_n$ 对某个 $n$，
+于是 $y\subseteq\bigcup x_n=x_{n+1}\subseteq\operatorname{TC}(x)$。
+最小性：设 $t$ 传递且 $x\subseteq t$。对 $n$ 归纳证
+$x_n\subseteq t$：$n=0$ 是假设；若 $x_n\subseteq t$，
+则 $x_{n+1}=\bigcup x_n\subseteq t$，因为 $x_n$ 的每个元素
+都属于 $t$、从而是 $t$ 的子集。于是
+$\operatorname{TC}(x)\subseteq t$。
+
+链刻画：$y\in x_{n+1}=\bigcup x_n$ 当且仅当存在
+$y_1\in x_n$ 使 $y\in y_1$；对 $n$ 归纳即得
+$y\in\operatorname{TC}(x)$ 当且仅当存在 $k\ge0$ 与
+$y\in y_k\in\cdots\in y_1\in x$，其中 $k=0$ 时读作 $y\in x$。
+特别地，$\operatorname{TC}(\{x\})$ 传递、包含 $x$，
+且其元素恰为 $x$ 以及沿成员关系有限步可达的集合；
+题 37 将用到这一点。
+
+\section{对角线、关系与函数}
+
+\textbf{题 35（Cantor 对角线）。}
+证明对任意集合 $X$，不存在满射 $f:X\to\mathcal P(X)$。
+并说明：由此可知全体集合的类 $\mathsf U$ 不是集合，
+给出一条不同于 Russell 悖论的论证路线时须注意什么。
+
+\emph{解。} 设 $f:X\to\mathcal P(X)$。由有界概括，
+对角集
+\[
+ D:=\{x\in X:x\notin f(x)\}
+\]
+是集合且 $D\subseteq X$，即 $D\in\mathcal P(X)$。
+若 $f$ 满射，存在 $a\in X$ 使 $f(a)=D$。于是
+$a\in D\iff a\notin f(a)\iff a\notin D$，矛盾。
+故不存在这样的满射；特别地 $X$ 与 $\mathcal P(X)$ 之间
+没有双射，尽管 $x\mapsto\{x\}$ 给出单射 $X\to\mathcal P(X)$。
+
+关于 $\mathsf U$：若 $\mathsf U$ 是集合，则每个集合都是
+$\mathsf U$ 的元素，特别地 $\mathcal P(\mathsf U)$ 的每个元素
+（它本身是集合）都属于 $\mathsf U$，即
+$\mathcal P(\mathsf U)\subseteq\mathsf U$。
+于是可定义满射 $g:\mathsf U\to\mathcal P(\mathsf U)$：
+$g(x)=x$ 若 $x\subseteq\mathsf U$，否则 $g(x)=\varnothing$；
+对任意 $A\in\mathcal P(\mathsf U)$ 有 $A\in\mathsf U$ 且
+$g(A)=A$。这与前段矛盾，故 $\mathsf U$ 是真类。
+须注意的细节是：论证用到了“$\mathcal P(\mathsf U)$ 的元素
+仍是集合、因而属于 $\mathsf U$”这一步；只写
+“$|\mathcal P(\mathsf U)|>|\mathsf U|$”而不交代满射如何构造，
+是不完整的。
+
+\textbf{题 36（定义域、值域与复合）。}
+设 $R$ 是集合，且 $R$ 的元素都是有序对。证明
+$\operatorname{dom}R:=\{x:\exists^{\mathsf{Set}}y\,(x,y)\in R\}$
+与 $\operatorname{ran}R:=\{y:\exists^{\mathsf{Set}}x\,(x,y)\in R\}$
+都是集合。再设 $F,G$ 是函数类（即满足原稿定义 6.9 的
+函数性与定义域条件的类，或更一般地满足函数性的类），
+证明复合类
+\[
+ G\circ F:=\{(x,z):\exists^{\mathsf{Set}}y\,
+ ((x,y)\in F\land(y,z)\in G)\}
+\]
+存在且仍满足函数性。
+
+\emph{解。} 关键是先给定义域、值域找一个集合上界。
+若 $(x,y)=\{\{x\},\{x,y\}\}\in R$，则
+$\{x\}\in\bigcup R$ 且 $\{x,y\}\in\bigcup R$，
+从而 $x\in\bigcup\bigcup R$ 且 $y\in\bigcup\bigcup R$。
+故 $\operatorname{dom}R,\operatorname{ran}R\subseteq
+\bigcup\bigcup R$；右端由两次并集公理是集合，
+再由有界概括，左端两者都是集合。
+
+复合类的定义公式只对集合 $y$ 量化，$F,G$ 作为类参数出现，
+故由谓词式类存在定理，$G\circ F$ 是类。函数性：
+若 $(x,z_1),(x,z_2)\in G\circ F$，取见证 $y_1,y_2$ 使
+$(x,y_i)\in F$、$(y_i,z_i)\in G$。$F$ 的函数性给出
+$y_1=y_2$，再由 $G$ 的函数性得 $z_1=z_2$。
+若 $F:A\to B$、$G:B\to C$ 是原稿意义下的应用，
+则 $G\circ F:A\to C$：定义域方面，对 $x\in A$ 取
+$y=F(x)\in B$、$z=G(y)$ 即得见证；值域含于 $C$ 显然。
+
+\section{基础公理与选择公理（额外假设）}
+
+\paragraph{说明。}
+以下两题把原稿暂未加入的两条公理作为额外假设引入，
+不属于原稿 6.1--6.9 的内容。基础公理（正则公理）断言：
+每个非空集合 $x$ 都有 $\in$-极小元，即存在 $y\in x$ 使
+$y\cap x=\varnothing$。选择公理在此采用如下形式：
+每个由非空集合组成的索引族 $(A_i)_{i\in I}$ 都有选择函数，
+即存在函数 $c$ 使 $\operatorname{dom}c=I$ 且
+$c(i)\in A_i$ 对所有 $i\in I$ 成立；
+等价地，原稿定义 6.9 之后的乘积 $\prod_{i\in I}A_i$ 非空。
+
+\textbf{题 37（基础公理的两个后果）。}
+假设基础公理。证明：
+\begin{enumerate}
+\item 对任意集合 $x$，$x\notin x$；更一般地，不存在有限环
+$x_0\in x_1\in\cdots\in x_n=x_0$（$n\ge1$），
+也不存在无穷下降链 $\cdots\in x_2\in x_1\in x_0$。
+\item $\in$-归纳原理：设 $\varphi$ 是只对集合量化、
+可带集合参数的公式。若
+$\forall^{\mathsf{Set}}x\,
+[(\forall^{\mathsf{Set}}y\,(y\in x\to\varphi(y)))\to\varphi(x)]$，
+则 $\forall^{\mathsf{Set}}x\,\varphi(x)$。
+\end{enumerate}
+
+\emph{解。} (1) 若 $x\in x$，对非空集合 $\{x\}$ 用基础公理，
+其唯一元素 $x$ 应满足 $x\cap\{x\}=\varnothing$，
+但 $x\in x\cap\{x\}$，矛盾。有限环情形对集合
+$\{x_0,\ldots,x_{n-1}\}$ 用基础公理：其 $\in$-极小元
+$x_i$ 满足 $x_i\cap\{x_0,\ldots,x_{n-1}\}=\varnothing$，
+但环中 $x_i$ 的前驱（下标按模 $n$ 理解）既属于 $x_i$
+又属于该集合，矛盾。无穷下降链情形对集合
+$\{x_n:n\in\omega\}$（由替换公理为集合）用基础公理，
+极小元 $x_n$ 被 $x_{n+1}\in x_n$ 破坏，同样矛盾。
+
+(2) 反设存在集合 $a$ 使 $\neg\varphi(a)$。
+考虑 $t=\operatorname{TC}(\{a\})$（题 34），它传递且
+$a\in t$。由有界概括，
+$S:=\{x\in t:\neg\varphi(x)\}$ 是非空集合。
+基础公理给出 $\in$-极小元 $m\in S$，即 $m\cap S=\varnothing$。
+对任意 $y\in m$，由 $m\in t$ 与 $t$ 的传递性得 $y\in t$；
+又 $y\notin S$（否则 $y\in m\cap S$），故 $\varphi(y)$ 成立。
+于是 $\forall^{\mathsf{Set}}y\,(y\in m\to\varphi(y))$，
+由假设得 $\varphi(m)$，与 $m\in S$ 矛盾。
+故不存在这样的 $a$。
+
+\paragraph{注。}
+$\in$-归纳是把“沿成员关系向下追溯必终止”形式化的工具；
+它与题 33 中 $\omega$ 上的普通归纳是同一思想在
+全体集合上的推广。注意 (2) 中 $\varphi$ 的谓词式限制
+用于保证 $S$ 可由有界概括得到；对含类量化的公式，
+本证明不直接适用。
+
+
+\textbf{题 38（选择公理与满射的右逆）。}
+证明以下两条等价（在原稿公理之上）：
+\begin{enumerate}
+\item[(AC)] 每个由非空集合组成的索引族都有选择函数。
+\item[(Split)] 每个满射 $f:X\to Y$（$X,Y$ 为集合）都有右逆，
+即存在函数 $s:Y\to X$ 使 $f\circ s=\mathrm{id}_Y$。
+\end{enumerate}
+
+\emph{解。} (AC)$\Rightarrow$(Split)：设 $f:X\to Y$ 满射。
+对 $y\in Y$，纤维 $f^{-1}(\{y\}):=\{x\in X:f(x)=y\}$
+是非空集合（满射性），且 $y\mapsto f^{-1}(\{y\})$
+是集合函数：其图像含于 $Y\times\mathcal P(X)$，
+可由有界概括得到。由 (AC) 取选择函数 $s$，
+$s(y)\in f^{-1}(\{y\})$，即 $f(s(y))=y$。
+$s$ 的定义域为 $Y$、值含于 $X$，故 $s:Y\to X$ 且
+$f\circ s=\mathrm{id}_Y$。
+
+(Split)$\Rightarrow$(AC)：设 $(A_i)_{i\in I}$ 是非空集合族，
+即函数 $A:I\to\mathsf U$ 且每个 $A_i:=A(i)$ 非空。
+考虑不交并
+\[
+ S:=\{(i,a):i\in I,\ a\in A_i\}
+ \subseteq I\times\bigcup_{i\in I}A_i,
+\]
+它由有界概括是集合（右端是集合：$\bigcup_{i\in I}A_i$
+由替换与并集公理为集合，再用原稿命题 6.8 的乘积论证）。
+投影 $\pi:S\to I$，$\pi(i,a)=i$，因每个 $A_i$ 非空而满射。
+由 (Split) 取右逆 $s:I\to S$。对每个 $i$，
+$s(i)\in S$ 且 $\pi(s(i))=i$，故 $s(i)=(i,c(i))$
+对唯一的 $c(i)\in A_i$ 成立；$c$ 即所需选择函数。
+这里用不交并而非直接在 $\bigcup A_i$ 上作选择，
+是为了在 $A_i$ 彼此相交时仍能记住元素来自哪个指标。
+
+\section{基数比较}
+
+\textbf{题 39（Cantor--Bernstein 定理）。}
+设 $X,Y$ 是集合，存在单射 $f:X\to Y$ 与单射 $g:Y\to X$。
+证明存在双射 $h:X\to Y$。本证明不使用选择公理。
+
+\emph{解。} 记 $g[Y]=\{g(y):y\in Y\}$ 为 $g$ 的像
+（替换公理保证它是集合；$f$ 的像同理）。
+递归定义
+\[
+ C_0:=X\setminus g[Y],\qquad
+ C_{n+1}:=g[f[C_n]],\qquad
+ C:=\bigcup_{n\in\omega}C_n,
+\]
+并定义 $h:X\to Y$ 为
+\[
+ h(x):=
+ \begin{cases}
+  f(x), & x\in C,\\
+  g^{-1}(x), & x\notin C,
+ \end{cases}
+\]
+其中第二种情形下 $x\notin C_0$ 蕴含 $x\in g[Y]$，
+$g$ 的单射性保证原像 $g^{-1}(x)$ 唯一。
+$h$ 的图像含于 $X\times Y$ 且可由有界概括得到，
+故 $h$ 是集合函数。
+
+满射性：任取 $y\in Y$。若 $g(y)\notin C$，则
+$h(g(y))=g^{-1}(g(y))=y$。若 $g(y)\in C$，
+因 $g(y)\in g[Y]$ 故 $g(y)\notin C_0$，
+于是 $g(y)\in C_{n+1}=g[f[C_n]]$ 对某个 $n$；
+由 $g$ 单射，$y=f(x)$ 对某个 $x\in C_n\subseteq C$，
+此时 $h(x)=f(x)=y$。
+
+单射性：设 $h(x)=h(x')$。若 $x,x'\in C$，
+由 $f$ 单射得 $x=x'$；若 $x,x'\notin C$，
+由 $g^{-1}$ 在 $g[Y]$ 上的单射性得 $x=x'$。
+混合情形不可能：若 $x\in C_n$ 而 $x'\notin C$ 且
+$f(x)=g^{-1}(x')$，则 $x'=g(f(x))\in g[f[C_n]]
+=C_{n+1}\subseteq C$，矛盾；$x\notin C$、$x'\in C$
+的情形对称。故 $h$ 是双射。
+
+\paragraph{注。}
+题 35 与题 39 合起来给出基数比较的基本图景：
+$X$ 可单射进入 $\mathcal P(X)$ 却不能与之双射，
+而互相单射的两个集合必双射。两者都不需要选择公理；
+选择公理进入的场合是“任意两个集合的基数可比较”这类
+全序性断言，本章不作证明，仅在此标明边界。
+
+
+\textbf{题 40（综合：真类不能被集合索引）。}
+证明不存在集合 $I$ 与满射 $F:I\to\mathsf U$
+（此处 $F$ 理解为定义域为 $I$、值域为全体集合的函数类）。
+并说明该结论与题 35 的关系。
+
+\emph{解。} 设这样的 $F$ 存在。由替换公理，
+$F$ 在集合 $I$ 上的像 $\operatorname{Im}_F(I)$
+是集合；但满射性给出 $\operatorname{Im}_F(I)=\mathsf U$，
+于是 $\mathsf U$ 是集合，与原稿 6.6 附近的 Russell 论证
+（或题 35 的 Cantor 论证）矛盾。
+更一般地，任一函数类在集合上的像都是集合，
+故真类不能成为集合的函数像；这正是替换公理
+“集合的像仍是集合”一侧的边界，与分离公理
+“集合的子类仍是集合”相对应。题 35 处理的是
+单个集合与其幂集之间的大小关系，本题处理的是
+集合与真类之间的大小关系；两者的共同核心都是
+对角线与有界概括的配合。
+
+\paragraph{本章小结。}
+原稿至此已经完结：6.9 之后只有参考文献。
+本章的原创习题把原稿的 NBG 框架向前推进了一步——
+$\omega$ 与传递闭包给出归纳与追溯的工具，
+Cantor 对角线与 Cantor--Bernstein 给出基数比较的下限，
+基础公理与选择公理则被明确标为原稿之外的额外假设。
+若日后原稿更新并真正展开这两条公理，本章应与新原稿
+逐条对照，届时须把“原创补充”的标注相应改为译编，
+不得把本章内容追认为原稿译文。
+
 \paragraph{原稿参考文献}
 [1] R. Cori 与 D. Lascar，《数学逻辑：课程与习题集》第二卷：递归函数、哥德尔定理、
 集合论与模型论，J.-L. Krivine 作序，Masson，1993。
 [2] M. Hils 与 F. Loeser，\emph{A First Journey through Logic}，
 Student Mathematical Library，第 89 卷，美国数学会，2019。
-\end{document}
 
+\end{document}

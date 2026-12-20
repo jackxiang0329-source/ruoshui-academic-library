@@ -1228,4 +1228,79 @@ C_\gamma=\{i\in I:\gamma\in i\}.
 证明超滤子中若 $A\cup B\in\mathcal U$，则 $A\in\mathcal U$ 或 $B\in\mathcal U$。否则两补集均属于 $\mathcal U$，故 $I\setminus(A\cup B)$ 属于 $\mathcal U$，与 $A\cup B\in\mathcal U$ 矛盾。
 \paragraph{可数非标准模型}
 上述语言可数。由向下 Löwenheim--Skolem 定理，含有指定元素 $c^N$ 的模型有一个可数初等子结构；该子结构仍满足所有 $c>\bar n$，故仍含有大于全部标准数的元素。
+
+\chapter{稳定性与 NIP 的前置知识（原创补充）}
+本章为原创补充，为赋值域卷中出现的 NIP（无独立性性质）与稳定性概念提供自包含的前置知识。固定一个完备理论 $T$，并在一个足够饱和的模型（``怪物模型''）$\mathbb M$ 中工作；下文出现的序列与参数都取自 $\mathbb M$。固定公式 $\varphi(x;y)$，其中 $x,y$ 是变元组（可以是多变元），$y$ 称为参数变元。把 $b$ 代入 $y$ 得到 $x$ 的可定义集 $\varphi(\mathbb M;b)$。本章的问题是：当 $b$ 变化时，这族可定义集能有多复杂？
+
+\section{独立性性质与 NIP}
+称 $\varphi(x;y)$ 具有\textbf{独立性性质}（independence property，简称 IP），如果存在序列 $(a_i)_{i\in\mathbb N}$ 以及对每个 $S\subseteq\mathbb N$ 存在参数 $b_S$，使得
+\[
+ \mathbb M\models\varphi(a_i;b_S)\quad\Longleftrightarrow\quad i\in S.
+\]
+也就是说，参数 $b_S$ 能在序列 $(a_i)$ 上任意``挑选''出预先指定的子集 $S$。若 $\varphi$ 不具有独立性性质，称 $\varphi$ 是 \textbf{NIP} 的（dependent）；若 $T$ 的每个公式都是 NIP 的，称 $T$ 是 NIP 理论。
+
+\begin{theorem}{独立性性质的有限刻画}
+$\varphi(x;y)$ 具有独立性性质，当且仅当对每个 $n$ 都存在 $a_1,\ldots,a_n$，使得对每个 $S\subseteq\{1,\ldots,n\}$ 都存在参数 $b_S$ 满足
+\[
+ \mathbb M\models\varphi(a_i;b_S)\quad\Longleftrightarrow\quad i\in S\qquad(1\le i\le n).
+\]
+\end{theorem}
+证明：必要性是把无穷序列截断到前 $n$ 项。充分性用紧致性。引入常元 $c_i$（$i\in\mathbb N$）与 $d_S$（$S\subseteq\mathbb N$），考虑句子集
+\[
+ \Gamma=T\cup\{\varphi(c_i;d_S):i\in S\}\cup\{\neg\varphi(c_i;d_S):i\notin S\}.
+\]
+$\Gamma$ 的任一有限子集只涉及有限多个 $c_i$ 与有限多个 $d_S$。取 $n$ 大于所有出现的下标，由假设取 $a_1,\ldots,a_n$ 及相应的参数：对有限子集中出现的每个 $S$，用模式 $S\cap\{1,\ldots,n\}$ 对应的参数解释 $d_S$；未出现的常元任意解释。于是该有限子集在 $\mathbb M$ 中可满足。由紧致性 $\Gamma$ 有模型，再由饱和性可把其中的序列与参数实现到怪物模型 $\mathbb M$ 中，得到独立性性质的见证。证毕。
+
+\section{VC 维}
+把 $\varphi$ 给出的可定义集族记为
+\[
+ \mathcal F_\varphi=\{\varphi(\mathbb M;b):b\in\mathbb M^{|y|}\}.
+\]
+有限集 $A\subseteq\mathbb M^{|x|}$ 称为被 $\mathcal F_\varphi$ \textbf{打散}（shattered），如果 $A$ 的每个子集都形如 $A\cap\varphi(\mathbb M;b)$ 对某个 $b$。$\varphi$ 的 \textbf{VC 维} $\operatorname{VC}(\varphi)$ 是被打散的有限集的最大基数；若任意大的有限集都能被打散，则 VC 维为无穷。
+
+\begin{theorem}{IP 与无穷 VC 维等价}
+$\varphi(x;y)$ 具有独立性性质，当且仅当 $\operatorname{VC}(\varphi)=\infty$。
+\end{theorem}
+证明：若 $\varphi$ 有 IP，取见证序列 $(a_i)$ 与参数 $(b_S)$。对任意 $n$，集合 $\{a_1,\ldots,a_n\}$ 被打散：任给 $S\subseteq\{1,\ldots,n\}$，参数 $b_S$ 在这 $n$ 个点上恰好选出 $S$。故 VC 维无穷。反之，若 VC 维无穷，则对每个 $n$ 有基数至少为 $n$ 的被打散集合，取其 $n$ 元子集仍被打散（子集的每个模式都是原集合某个模式的限制）；这正是上一节有限刻画所要求的条件，故 $\varphi$ 有 IP。证毕。
+
+因此 NIP 的直观含义是：可定义集族 $\mathcal F_\varphi$ 的组合复杂度有限。这一有限性还有定量形式（Sauer--Shelah 引理：$n$ 个点上的模式数至多多项式增长），本章只陈述不证明，赋值域卷用到的是定性版本。
+
+\section{交替、序性质与稳定性}
+固定序列 $(a_i)$ 与参数 $b$。若 $\varphi(a_i;b)$ 的真值随 $i$ 增大反复改变，称 $\varphi$ 在该序列上\textbf{交替}。若 $\varphi$ 有 IP，交替可以任意长：给定 $n$，由有限刻画取 $a_1,\ldots,a_n$ 并取 $S$ 为其中的偶数下标集，参数 $b_S$ 使真值逐项交替。需要注意，交替判据的正确形式要限制在\emph{不可分辨序列}上：NIP 公式在不可分辨序列上的交替次数有统一上界，反之亦然；这是更深的定理，本章不证明。若对任意序列都要求交替有界，条件会强得没有意义——只要某个可定义集既非空又非全集，在其内外交替取点即可使真值无限交替。因此引用交替判据时必须连同不可分辨性一起使用，不能脱离条件套用。
+
+称 $\varphi(x;y)$ 具有\textbf{序性质}（order property），如果存在序列 $(a_i)$、$(b_j)$ 使
+\[
+ \mathbb M\models\varphi(a_i;b_j)\quad\Longleftrightarrow\quad i<j.
+\]
+若 $\varphi$ 不具有序性质，称 $\varphi$ 是\textbf{稳定}的；若 $T$ 的每个公式都稳定，称 $T$ 是稳定理论。
+
+\begin{theorem}{稳定蕴含 NIP}
+若 $\varphi(x;y)$ 具有独立性性质，则它具有序性质。因此稳定公式必为 NIP 公式，稳定理论必为 NIP 理论。
+\end{theorem}
+证明：取 IP 的见证 $(a_i)$ 与 $(b_S)$。对每个 $j$ 令 $S_j=\{i:i<j\}$，并取参数 $b'_j=b_{S_j}$。则
+\[
+ \mathbb M\models\varphi(a_i;b'_j)\quad\Longleftrightarrow\quad i\in S_j\quad\Longleftrightarrow\quad i<j,
+\]
+即 $(a_i)$、$(b'_j)$ 见证序性质。证毕。
+
+反过来不成立：NIP 不蕴含稳定。典型例子是稠密无端点线序理论 DLO 中的公式 $\varphi(x;y)$ 为 $x<y$。取 $a_i=b_i=i$（在 $\mathbb Q$ 中），则 $\varphi(a_i;b_j)$ 当且仅当 $i<j$，故它有序性质、不是稳定的。但它的 VC 维为 $1$：可定义集是开半直线 $(-\infty,b)$，在任意两个不同点 $a_1<a_2$ 上只能实现模式 $\varnothing$、$\{a_1\}$、$\{a_1,a_2\}$，实现不了 $\{a_2\}$，故两点集不被打散；而单点集显然被打散。由上一节定理，$x<y$ 是 NIP 的。于是 DLO 是 NIP 而不稳定的理论。这正是赋值域卷的背景：代数闭赋值域理论 ACVF 是 NIP 的（这是深刻定理，赋值域卷给出证明路线），但它含有剩余域与值群上的序结构，因而不是稳定理论；``NIP''刻画的正是这种介于稳定与任意复杂之间的组合温和性。
+
+\section{习题与解析}
+\paragraph{习题一：纯等式语言中的 VC 维}
+在无穷集合（只有等号的语言）中考虑公式 $\varphi(x;y)$ 为 $x\ne y$。求 $\operatorname{VC}(\varphi)$，并判断 $\varphi$ 是否为 NIP。
+
+解析：可定义集 $\varphi(\mathbb M;b)$ 是单点集 $\{b\}$ 的补集。单点集 $\{a_1\}$ 被打散：取 $b=a_1$ 得空模式，取 $b\ne a_1$ 得 $\{a_1\}$。两点集 $\{a_1,a_2\}$（$a_1\ne a_2$）不被打散：模式 $\varnothing$ 要求 $b$ 同时等于 $a_1$ 与 $a_2$，不可能。故 $\operatorname{VC}(\varphi)=1$，由 IP 与无穷 VC 维的等价性，$\varphi$ 是 NIP 的。
+
+\paragraph{习题二：线序公式的交替与不可分辨性}
+在稠密线序中考虑 $\varphi(x;y)$ 为 $x<y$。证明：沿任意单调不减序列 $(a_i)$ 与任意参数 $b$，真值 $\varphi(a_i;b)$ 至多改变一次；并举例说明对任意序列这一结论不成立。
+
+解析：$\varphi(a_i;b)$ 为真当且仅当 $a_i<b$。若 $a_j\ge b$ 对某个 $j$ 成立，则对一切 $i\ge j$ 有 $a_i\ge a_j\ge b$，真值为假；故真值至多由真变假一次。单调不减序列是不可分辨序列在序语言中的原型，这正是上一节交替判据所需要的限制。
+
+对任意序列结论不成立：取 $b=0$，令 $a_i$ 在 $-1$ 与 $1$ 之间交替，则 $a_i<0$ 的真值逐项交替，改变次数无界。这并不与 $x<y$ 是 NIP 矛盾，因为该序列不是不可分辨的（公式 $x_1<x_2$ 能区分相邻项的次序）。本题的用意正在于区分这两种说法。
+
+\paragraph{习题三：IP 对否定封闭}
+证明 $\varphi(x;y)$ 具有独立性性质，当且仅当 $\neg\varphi(x;y)$ 具有独立性性质；并由此说明 NIP 性不依赖于公式取否定。
+
+解析：设 $(a_i)$、$(b_S)$ 见证 $\varphi$ 的 IP。对 $\neg\varphi$ 使用同一序列 $(a_i)$，并把参数重新编号为 $b'_S=b_{\mathbb N\setminus S}$。则 $\neg\varphi(a_i;b'_S)$ 成立当且仅当 $\varphi(a_i;b_{\mathbb N\setminus S})$ 不成立，当且仅当 $i\notin\mathbb N\setminus S$，即 $i\in S$。故 $\neg\varphi$ 也有 IP。反向同理（对 $\neg\varphi$ 再取否定）。因此 $\varphi$ 是 NIP 的当且仅当 $\neg\varphi$ 是 NIP 的。
+
 \end{document}
