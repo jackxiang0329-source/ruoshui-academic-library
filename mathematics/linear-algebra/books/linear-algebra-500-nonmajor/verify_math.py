@@ -314,7 +314,7 @@ def round3_choice_contents():
         '3-XZ008': '068b21762a0c5c7955d6',
         '3-XZ009': '9bd2d7b04cefa9be64a0',
         '3-XZ010': 'e724b317e0a6f8408503',
-        '3-XZ011': 'b7d6f6b1a6c8fd5b5d20',
+        '3-XZ011': 'c54b468ed9aaaf341bfb',
         '3-XZ012': 'fcaa8f505875e2791976',
         '3-XZ013': 'a0eb11b9df410878b61f',
         '3-XZ014': '44da44efd61f897370f6',
@@ -348,12 +348,12 @@ def round3_choice_contents():
         '5-XZ007': '3eadff0a0bd5bdd4f7b2',
         '5-XZ008': '080c6d2334a3857658c6',
         '5-XZ009': 'e5aadbf418c9b91da8f4',
-        '5-XZ010': '75ce61e60b3fa8820ae1',
+        '5-XZ010': '634cb522789763540180',
         '5-XZ011': '68fb7ddcc0a8fe1583af',
         '5-XZ012': '2c938e338578d9d446f2',
         '5-XZ013': '60865051e7fc419daf3a',
         '5-XZ014': '0ba47a9bec090e2aa3ba',
-        '5-XZ015': '72e9613ceaed0cb9f33a',
+        '5-XZ015': 'e6610155c030138409c5',
         '5-XZ016': 'f49bf1dd338cef8316a5',
         '5-XZ017': '81d3cf235774c922f652',
         '5-XZ018': '85789b75210fb564a9f5',
@@ -3714,6 +3714,343 @@ def round11_checks():
     _r11_n11c4()(ck)
     return c
 
+def _r12_n12c12():
+    def run(ck):
+        from itertools import product
+        from fractions import Fraction as F
+        from sympy import Matrix, eye, diag, sqrt, symbols, factor, Poly, Rational, simplify
+        def det2(t):
+            return t[0]*t[3]-t[1]*t[2]
+        tables=[t for t in product(range(-2,3),repeat=4) if det2(t)==1]
+        # Direct componentwise midpoint determinant and actual displacement, with no sign assumption.
+        for i,a in enumerate(tables):
+            for j in sorted({i,(3*i+8)%len(tables),(9*i+12)%len(tables),len(tables)-1-i}):
+                b=tables[j]
+                energy=sum((x-y)**2 for x,y in zip(a,b))
+                midpoint=det2(tuple(F(x+y,2) for x,y in zip(a,b)))
+                ck('1-PD006',abs(midpoint-1)<=F(energy,8) and midpoint==1-F(det2(tuple(x-y for x,y in zip(a,b))),4))
+        for f in (F(0),F(1,3),F(7,2),F(3)):
+            for e in (-1,1):
+                a=(f,1,-1,0); b=(0,1,-1,e*f)
+                m=det2(tuple((F(x)+y)/2 for x,y in zip(a,b)))
+                ck('1-PD006',det2(a)==det2(b)==1 and m==1+e*f*f/4)
+        for x,z in product(range(-8,9),repeat=2):
+            if x==z==0: continue
+            y=x+z
+            m=Matrix([[1,1,0],[0,1,1],[x,y,z]])
+            val=m.applyfunc(abs).det()
+            norm=x*x+y*y+z*z
+            ck('1-PD008',m.det()==0 and (val!=0)==(x*z<0) and val**2<=2*norm and (val**2==2*norm)==(x==-z))
+        r,v=symbols('r v',real=True)
+        rp=(r-v*v)/4
+        A=Matrix([[1,rp,4],[2,v,2],[4,rp,1]])
+        J3=Matrix([[0,0,1],[0,1,0],[1,0,0]])
+        o=A*A[:,1]
+        ck('2-TK017',J3*A*J3==A and simplify(o[1]-r)==0 and o[0]==o[2] and simplify(4*o[0]-(r-v*v)*(v+5))==0)
+        for w in [-25,-1,0,Rational(1,16),1,2,9,24,Rational(99,4),25,Rational(101,4),26,36,81]:
+            roots=Poly(o[0].subs(r,w),v).real_roots(multiple=False)
+            count=1 if w<0 else 2 if w in (0,25) else 3
+            ck('2-TK017',len(roots)==count)
+            for t,_ in roots:
+                tab=A.subs({r:w,v:t})
+                ck('2-TK017',(tab**2)[:,1].applyfunc(simplify)==Matrix([0,w,0]) and tab[:,0]==Matrix([1,2,4]) and J3*tab*J3==tab)
+        J=Matrix([[0,-1],[1,0]]); I=eye(2)
+        Ps=[Matrix(2,2,t) for t in product(range(-1,2),repeat=4) if det2(t)!=0]
+        As=[]
+        for p in Ps:
+            a=p*J*p.inv()
+            if a not in As: As.append(a)
+        for a in As:
+            for p in Ps:
+                k=p.inv()*a*p
+                crit=(p[:,1]==a*p[:,0] or p[:,1]==-a*p[:,0])
+                ck('2-PD007', (k.T*k==I)==crit and k*k==-I)
+            for b in As:
+                v0=Matrix([1,3]); p=Matrix.hstack(v0,a*v0); k=p.inv()*b*p
+                ck('2-PD007',(k.T*k==I)==(b==a or b==-a))
+        a,b,x,y=symbols('a b x y',real=True)
+        a0=Matrix([[a,b],[-(1+a*a)/b,-a]])
+        v=Matrix([x,y])
+        ck('2-PD007', simplify(Matrix.hstack(v,a0*v).det()+((b*y+a*x)**2+x*x)/b)==0)
+        for aa, bb, xx in product([-2,0,3],[-4,-1,1,4],[-3,-2,-1,0,1,2,3]):
+            aa,bb,xx=map(Rational,(aa,bb,xx))
+            a0=Matrix([[aa,bb],[-(1+aa*aa)/bb,-aa]])
+            ys=Poly((-1 if bb>0 else 1)*Matrix.hstack(Matrix([xx,y]),a0*Matrix([xx,y])).det()-1,y).real_roots(multiple=False)
+            ck('2-PD007',len(ys)==(2 if xx*xx<abs(bb) else 1 if xx*xx==abs(bb) else 0))
+            for yy,_ in ys:
+                v=Matrix([xx,yy])
+                p=Matrix.hstack(v,(-1 if bb>0 else 1)*a0*v)
+                ck('2-PD007',simplify(p.det())==1)
+        def reflect(w):
+            return eye(3)-2*w*w.T/(w.dot(w))
+        for a in product(range(-2,3),repeat=3):
+            if a==(0,0,0): continue
+            Q=reflect(Matrix(a))
+            ck('2-PD014',Q.T*Q==eye(3) and Q.det()==-1 and min(Q[i,i]/(i+1) for i in range(3))<=Rational(1,6))
+        opt=set()
+        for signs in product([-1,1],repeat=3):
+            w=Matrix([e*sqrt(q) for e,q in zip(signs,[Rational(5,12),Rational(1,3),Rational(1,4)])])
+            Q=reflect(w)
+            ck('2-PD014',Q.det()==-1 and list(Q.diagonal())==[Rational(1,6),Rational(1,3),Rational(1,2)])
+            opt.add(tuple(Q))
+        ck('2-PD014',len(opt)==4)
+    return run
+
+def _r12_n12c34():
+    def run(ck):
+        from itertools import product, combinations
+        from fractions import Fraction as F
+        from collections import Counter, defaultdict
+        from sympy import Matrix, Rational
+        # Start from unrestricted binary row pairs, exclude non-RREF pairs by
+        # their leading ones, then check membership with ordinary real addition.
+        for n in range(2,9):
+            msk=(1<<n)-1
+            rev=lambda w:int(f'{w:0{n}b}'[::-1],2)
+            def first(w):
+                return (w & -w).bit_length()-1
+            stable=swapped=0
+            for u in range(1,msk+1):
+                i=first(u)
+                for v in range(1,msk+1):
+                    j=first(v)
+                    if i>=j or ((u>>j)&1):
+                        continue
+                    def inspan(k):
+                        a=(k>>i)&1
+                        b=(k>>j)&1
+                        return all(a*((u>>h)&1)+b*((v>>h)&1)==((k>>h)&1) for h in range(n))
+                    if inspan(msk) and inspan(rev(u)) and inspan(rev(v)):
+                        stable+=1
+                        swapped+=(rev(u)==v and rev(v)==u)
+            ck('3-TK018',stable==2**(n//2)-1)
+            ck('3-TK018',swapped==(0 if n%2 else 2**(n//2-1)))
+        # Enumerate affine equations accepting at least four observed points.
+        pts=((1,2,0),(0,1,1),(3,1,2),(2,2,3),(5,0,4))
+        def dot(a,b):
+            return sum(i*j for i,j in zip(a,b))
+        eqs=[]
+        for a in product(range(-4,5),repeat=3):
+            if not any(a):
+                continue
+            rr=Counter(dot(a,p) for p in pts)
+            eqs.extend((a,b) for b,n in rr.items() if n>=4)
+        ck('3-XZ011', Matrix([a for a,b in eqs]).rank()==2)
+        for q in product(range(-4,7),repeat=3):
+            line=q[0]-1==q[2] and q[2]==2*(2-q[1])
+            ck('3-XZ011', all(dot(a,q)==b for a,b in eqs)==line)
+        # Independently solve on every nonsingular three-column selection.
+        for t in (Rational(-3,2),-1,0,Rational(1,3),2):
+            A=Matrix([[1,1,2,0,1],[1,-1,0,0,1],[0,0,0,1,t]])
+            bases=[(ix,A[:,ix].inv()) for ix in combinations(range(5),3) if A[:,ix].det()]
+            for rhs in product(range(-2,3),repeat=3):
+                b=Matrix(rhs)
+                sol=set()
+                for ix,M in bases:
+                    s=[0]*5
+                    for i,v in zip(ix, M*b):
+                        s[i]=v
+                    sol.add(tuple(s))
+                common=(rhs==(0,0,0) or (t==0 and rhs[:2]==(0,0)))
+                ck('3-PD016',(len(sol)==1)==common)
+        # Enumerate all unlabelled partitions of the inputs. Test the shared
+        # gain by ranks of the coefficient and augmented matrices, directly.
+        inp=(1,2,3,4,6,12)
+        def partitions(xs):
+            if not xs:
+                yield ()
+            else:
+                for p in partitions(xs[1:]):
+                    yield ((xs[0],),)+p
+                    for j in range(len(p)):
+                        yield p[:j]+((xs[0],)+p[j],)+p[j+1:]
+        successful=defaultdict(list)
+        for p in partitions(inp):
+            A=Matrix([[u*int(u in block) for block in p]+[u*u] for u in inp])
+            B=A.row_join(Matrix.ones(6,1))
+            if A.rank()==B.rank():
+                successful[len(p)].append(p)
+        ck('4-JS009',min(successful)==3)
+        ck('4-JS009',[sorted(tuple(sorted(b)) for b in p) for p in successful[3]]==[[(1,12),(2,6),(3,4)]])
+        cand={F(-1,u*v) for u,v in combinations(inp,2)}|{F(0),F(2),F(-3,11)}
+        for t in cand:
+            needed=len({F(1,u)-t*u for u in inp})
+            ck('4-JS009',(needed<=4)==(t in (F(-1,6),F(-1,12),F(-1,24))))
+            ck('4-JS009',(needed==3)==(t==F(-1,12)))
+        # Construct all unordered distance multisets on a positive-gap grid,
+        # test the stated inverse, and inspect their complete fibres.
+        fibres=defaultdict(set)
+        for a,b,c in product(range(1,10),repeat=3):
+            x=(0,a,a+b,a+b+c)
+            record=tuple(sorted(v-u for u,v in combinations(x,2)))
+            fibres[record].add((a,b,c))
+            rem=list(record); L=rem.pop(); a0=L-rem.pop(); rem.remove(a0)
+            b0=sum(rem)-L
+            ck('4-PD015',(a0,b0,L-a0-b0)==(min(a,c),b,max(a,c)))
+        for fibre in fibres.values():
+            a,b,c=next(iter(fibre))
+            ck('4-PD015', fibre=={(a,b,c),(c,b,a)})
+    return run
+
+def _r12_n12c5():
+    def run(ck):
+        import sympy as S
+        from itertools import product, permutations
+        R=S.Rational
+        # Independent substitution into the original hyperbola; exact square slack and unrestricted tails.
+        u,t=S.symbols('u t', real=True, nonzero=True)
+        x=(u+1/u)/2; y=(u-1/u)/2
+        E=3*x*x+4*t*x*y+y*y
+        ck('5-TK019', S.cancel(x*x-y*y-1)==0 and S.cancel(E-1-(1+t)*u*u-(1-t)/u**2)==0)
+        for v in [R(k,5) for k in range(-9,10)]:
+            e=E.subs(t,v)
+            if abs(v)<1:
+                ue=((1-v)/(1+v))**R(1,4)
+                ck('5-TK019',S.simplify(e.subs(u,ue)-1-2*S.sqrt(1-v*v))==0)
+                for z in (R(1,4),R(-2,3),R(7,3)):
+                    ck('5-TK019', bool(S.simplify(e.subs(u,z)-e.subs(u,ue))>=0))
+            else:
+                zero=S.limit(e,u,0,dir='+'); inf=S.limit(e,u,S.oo)
+                ck('5-TK019', min(zero,inf)==(1 if abs(v)==1 else -S.oo))
+        # Exact positive real solutions to original outer-product constraints, then test all signs directly.
+        a,b,c,d=S.symbols('a b c d', real=True)
+        D=S.diag(6,-2,0)
+        U=S.Matrix([a,b,0]);V=S.Matrix([c,d,0]);G=U*V.T+V*U.T-D
+        sols=S.solve([G[0,0],G[1,1],G[0,1],a*a+b*b-3],(a,b,c,d))
+        ck('5-XZ010',len(sols)==4 and len(set(sols))==4)
+        for sol in sols:
+            z=dict(zip((a,b,c,d),sol))
+            ck('5-XZ010',G.subs(z)==S.zeros(3) and S.simplify((V.dot(V)).subs(z))==R(16,3))
+        # Extreme allowed stochastic rows. Convex combinations of the corresponding vertex inequalities give the full upper bound.
+        w=S.Matrix([[R(1,6),R(1,6),R(1,3)]])
+        common=S.ones(3,1)*w
+        for which in product(range(3),repeat=3):
+            Q=S.Matrix([[int(j==which[i]) for j in range(3)] for i in range(3)])
+            P=common+Q/3
+            ck('5-XZ015',all(sum(P.row(i))==1 for i in range(3)) and all(P[i,j]>=w[j] for i in range(3) for j in range(3)))
+            for xx in [(1,0,-1),(3,3,1),(-2,0,5),(4,4,4)]:
+                z=P*S.Matrix(xx)
+                ck('5-XZ015', max(z)-min(z)<=(max(xx)-min(xx))*R(1,3))
+        P=common+S.Matrix([[0,1,0],[1,0,0],[0,0,1]])/3
+        xx=S.Matrix([1,-1,0])
+        ck('5-XZ015', P*xx==-xx/3 and P.charpoly().as_expr().subs(P.charpoly().gen,-R(1,3))==0)
+        # Independent nullspaces of explicit calibrations under permutations and uniform non-unit scalings.
+        for n in range(3,7):
+            eye=S.eye(n)
+            for perm in list(permutations(range(n)))[:8]:
+                for sig in (-1,1):
+                    A=2*S.Matrix.hstack(*([eye.col(i) for i in perm[:-1]]+[sig*eye.col(perm[0])]))
+                    g=A.T*A
+                    ck('5-PD004',A.rank()==n-1 and A.nullspace()[0] in [eye.col(n-1)-sig*eye.col(0),sig*eye.col(0)-eye.col(n-1)])
+                    ck('5-PD004',len(set(g.diagonal()))==1 and all(g[i,j]==0 for i in range(n) for j in range(i+1,n) if (i,j)!=(0,n-1)))
+        # Determinants and characteristic polynomial from direct matrix operations. Parameterize rational circle points, grouping actual measured values up to sign.
+        z1,z2,h,k,lam=S.symbols('z1 z2 h k lam')
+        A=S.Matrix([[0,0,z1],[0,0,z2],[z1,z2,3]]); ww=S.Matrix([h,k,0]); det=(A+ww*ww.T).det()
+        ck('5-JS010',S.expand(A.charpoly(lam).as_expr()-lam*(lam**2-3*lam-z1**2-z2**2))==0 and S.expand(det+(h*z2-k*z1)**2)==0)
+        rational={R(i,j) for i in range(-6,7) for j in range(1,5)}
+        points={(2*(1-s*s)/(1+s*s),4*s/(1+s*s)) for s in rational}|{(2,0),(-2,0),(0,2),(0,-2)}
+        points|={(-x,y) for x,y in points}; points|={(x,-y) for x,y in points}
+        for direction in [(1,0),(0,1),(R(3,5),R(4,5)),(-R(4,5),R(3,5))]:
+            groups={}
+            for x,y in points:
+                # A and -horizontal-couplings have the same raw readings.
+                A1=A.subs({z1:x,z2:y}); W=S.Matrix([*direction,0])
+                val=((A1+S.diag(1,0,0)).det(),(A1+W*W.T).det())
+                groups.setdefault(val,set()).add(min((x,y),(-x,-y)))
+            for (r,_),pairs in groups.items():
+                ck('5-JS010',len(pairs)==(1 if direction[0]*direction[1] or r in (-4,0) else 2))
+        for i,j in product((-1,1),repeat=2):
+            A1=A.subs({z1:i,z2:j*S.sqrt(3)}); W=S.Matrix([1/S.sqrt(2),1/S.sqrt(2),0])
+            ck('5-JS010',(A1+S.diag(1,0,0)).det()==-3 and (S.simplify((A1+W*W.T).det()+2-S.sqrt(3))==0)==(i==j))
+    return run
+
+def _r12_n12c6():
+    def run(ck):
+        from fractions import Fraction as Q
+        from itertools import product, combinations
+        from sympy import Matrix, eye, Rational, sqrt, zeros
+        # Form the four corner measurements directly, solving the first three
+        # independent equations for each of their eight possible signed outputs.
+        corners=[(1,-1,-1),(1,-1,1),(1,1,-1),(1,1,1)]
+        P=Matrix(corners[:3]); inv=P.inv()
+        good=set()
+        for signs in product((-1,1),repeat=3):
+            coeff=inv*Matrix(signs)
+            last=(Matrix([corners[3]])*coeff)[0]
+            single=sum(a!=0 for a in coeff)==1 and sum(a*a for a in coeff)==1
+            ck('6-PD008',(abs(last)==1)==single)
+            if abs(last)==1: good.add(tuple(coeff))
+        ck('6-PD008',len(good)==6)
+        ck('6-PD008',list(Matrix(corners)*Matrix([1,1,1]))==[-1,1,1,3])
+
+        # Direct Gram-matrix check for a linear norm-preserving right inverse.
+        # A real row g with g^T g = R exists iff the 2x2 symmetric R is PSD
+        # of rank <=1. Diagonal PSD matrices suffice here and can be tested exactly.
+        for t in sorted({Rational(a,b) for a in range(1,9) for b in range(1,9)}):
+            left=Matrix.diag(Rational(1,2),1/t)
+            gram=eye(2)-left.T*left
+            psd=all(gram[i,i]>=0 for i in range(2)) and gram.det()>=0
+            ck('6-PD009',psd==(t>=1))
+            ck('6-PD009',(gram.rank()<=1 and psd)==(t==1))
+            if t!=1:
+                y=Matrix([0,1])
+                ck('6-PD009',((y.T*gram*y)[0]>0)==(t>1))
+        S=Matrix([[Rational(1,2),0],[0,1],[sqrt(3)/2,0]])
+        ck('6-PD009',S.T*S==eye(2) and Matrix([[2,0,0],[0,1,0]])*S==eye(2))
+
+        # Squared norm aggregate on a nonorthogonal spanning calibration set.
+        # Use a rational orthogonal mixing matrix, arbitrary shear of the axis
+        # and an assortment of singular/full-rank axial maps.
+        R=Matrix([[Rational(3,5),-Rational(4,5),0],[Rational(4,5),Rational(3,5),0],[0,0,1]])
+        U=[Matrix([1,0,0]),Matrix([Rational(3,5),Rational(4,5),0]),Matrix([0,Rational(5,13),Rational(12,13)])]
+        w=[1,2,3]
+        E=Matrix([[1,0,2],[0,-1,1]])
+        for weights in product((-1,0,Rational(1,2),1),repeat=3):
+            A=R*Matrix.diag(*weights)*R.T
+            aggregate=sum(wj*(A*u).dot(A*u) for wj,u in zip(w,U))
+            ck('6-PD004',all(u.dot(u)==1 for u in U) and aggregate<=sum(w))
+            ck('6-PD004',(aggregate==sum(w))==(A.T*A==eye(3)))
+            if aggregate==sum(w):
+                for D in (zeros(2),Matrix([[1,2],[2,4]]),Matrix([[2,1],[1,1]])):
+                    T=A.row_join(zeros(3,2)).col_join(E.row_join(D))
+                    ck('6-PD004',(T.rank()==5)==(D.rank()==2))
+                    if D.rank()==2:
+                        for h in U:
+                            y=h.col_join(Matrix([2,-3]))
+                            x=T.inv()*y
+                            ck('6-PD004',x[:3,0].dot(x[:3,0])==1 and T*x==y)
+        A=Matrix.diag(1,1,Rational(1,2))
+        ck('6-PD004',all((A*u).dot(A*u)==1 for u in U[:2]) and (A.inv()*Matrix([0,0,1])).dot(A.inv()*Matrix([0,0,1]))==4)
+
+        # Start separately from the three basis states and actually evolve one
+        # step at a time; obtain each 3x3 determinant by its elementary expansion.
+        states=[(1,0,0),(0,1,0),(0,0,1)]; sample=[]
+        for tick in range(25):
+            sample.append(tuple(x for x,y,z in states))
+            states=[(x+y+z,y+z,z) for x,y,z in states]
+        def det(stamps):
+            (a,b,c),(d,e,f),(g,h,i)=(sample[k] for k in stamps)
+            return a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g)
+        best={}
+        for m,n in combinations(range(1,24),2):
+            ds=[det(ts) for ts in combinations((0,m,n,24),3)]
+            best[m,n]=min(abs(x) for x in ds)
+            ck('6-TK006',all(x>0 for x in ds))
+            ck('6-TK006',2*best[m,n]==(n-m)*min(m*n,(24-m)*(24-n)))
+        ck('6-TK006',max(best.values())==665 and [k for k,v in best.items() if v==665]==[(5,19)])
+    return run
+
+def round12_checks():
+    c=Counter()
+    def ck(k, cond):
+        assert k in rows and bool(cond), k
+        c[k]+=1
+    _r12_n12c12()(ck)
+    _r12_n12c34()(ck)
+    _r12_n12c5()(ck)
+    _r12_n12c6()(ck)
+    return c
+
 if __name__=='__main__':
     data();round2_baseline_revisions();round2_new();round3_choice_contents();round3_revised();round4_revised()
     print(f'{sum(count.values())} 个独立符号/整数复算与选项断言，涉及 {len(count)} 个题号。未列题目以逐题审校表为准。')
@@ -3730,3 +4067,5 @@ if __name__=='__main__':
     print(f'第10批新增精确断言：{sum(rz.values())} 项，涉及 {len(rz)} 道')
     r11=round11_checks()
     print(f'第11批新增精确断言：{sum(r11.values())} 项，涉及 {len(r11)} 道')
+    r12=round12_checks()
+    print(f'第12批新增精确断言：{sum(r12.values())} 项，涉及 {len(r12)} 道')
