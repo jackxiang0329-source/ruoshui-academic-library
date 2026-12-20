@@ -97,3 +97,6 @@
 
 
 本轮进一步译编原稿 §3.1：补足简单根提升推出单位根判据，并展开“单位根判据推出可分闭包上唯一赋值延拓，再延至代数闭包”的证明链，明确使用弱逼近与赋值共轭定理。源码提交 4372b22；Actions [50607653790](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50607653790) 四文档实编、工件上传与 PDF 发布成功，PDF 提交 cfd33cf。赋值域 PDF 38 页 A4；最终日志无 Overfull、缺字或未定义命令，仍有封面 Underfull hbox。上述新增证明未独立终审，未逐页视觉检查；命题 3.1.3 的损坏条件仍不据 OCR 猜补。
+
+
+本轮（2026-12-20）继续第三卷：译编 Rideau-Kikuchi 原稿 §3.2.1–3.2.7，涵盖多层 RV 语言、特征零理论、首项和的二分性、根的首项由导数控制及伪柯西滤子结论；补写相关证明，并将本节采用的广义 Hensel 判据明确写成开球约定，以与简单根提升处的首项纤维一致。源码提交 `7be972b`；Actions [50608503813](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50608503813) 四文档构建、工件上传与 PDF 发布均成功；PDF 发布提交 `aaa0493`。本轮四份 PDF 页数为43、54、41、44；已目视复核赋值域卷新增段及其后续章节所在页，未见裁切、重叠或公式越界。构建日志未见 Overfull、缺字或未定义命令；封面仍有一处 Underfull hbox。新增证明尚未独立数学终审，原稿继续分阶段译编，完整 ACVF 量词消去仍未完成。
