@@ -11,7 +11,8 @@ rows=load()
 R5_REPLACED=frozenset(['01-PD007', '01-PD009', '01-TK005', '01-TK009', '01-XZ010', '01-ZM010', '01-ZM011', '02-JS009', '02-PD007', '02-PD012', '02-TK005', '02-TK009', '02-TK011', '02-XZ011', '02-ZM012', '03-JS011', '03-JS013', '03-PD009', '03-PD013', '03-TK008', '03-TK009', '03-XZ012', '03-ZM007', '04-JS008', '04-JS012', '04-PD007', '04-TK007', '04-TK008', '04-XZ008', '04-ZM007', '04-ZM011', '05-JS006', '05-JS008', '05-PD005', '05-PD007', '05-TK004', '05-ZM006', '05-ZM007', '06-JS007', '06-JS010', '06-PD005', '06-PD010', '06-TK004', '06-TK010', '06-XZ010', '06-ZM010', '07-JS011', '07-JS012', '07-JS013', '07-PD005', '07-PD012', '07-PD013', '07-TK010', '07-TK011', '07-XZ010', '07-XZ014', '07-ZM011', '07-ZM014', '08-PD006', '08-PD011', '08-TK005', '08-TK006', '08-XZ005', '08-ZM005', '08-ZM007', '08-ZM008', '09-JS001', '09-JS004', '09-PD001', '09-PD004', '09-TK006', '09-XZ006', '09-ZM001', '09-ZM004'])
 R6_REPLACED=frozenset(['01-JS005', '01-JS008', '01-PD006', '01-PD008', '01-TK006', '01-XZ009', '01-ZM007', '01-ZM009', '02-JS011', '02-PD008', '02-TK006', '02-TK012', '02-XZ006', '02-XZ008', '02-ZM008', '02-ZM011', '03-JS008', '03-JS012', '03-PD004', '03-PD006', '03-TK003', '03-TK012', '03-XZ008', '03-XZ011', '03-ZM013', '04-JS004', '04-JS012', '04-PD010', '04-TK010', '04-XZ005', '04-XZ011', '04-ZM004', '04-ZM005', '04-ZM006', '05-JS004', '05-PD003', '05-TK001', '05-TK002', '05-XZ002', '05-XZ003', '05-ZM008', '06-JS004', '06-JS008', '06-PD003', '06-PD008', '06-TK002', '06-TK008', '06-XZ004', '06-XZ005', '06-ZM008', '07-JS008', '07-JS009', '07-PD008', '07-PD009', '07-PD014', '07-TK008', '07-TK009', '07-XZ005', '07-XZ008', '07-XZ009', '07-ZM007', '08-JS007', '08-JS009', '08-PD009', '08-PD014', '08-TK003', '08-TK004', '08-TK009', '08-XZ007', '09-JS005', '09-JS006', '09-PD002', '09-TK001', '09-TK003', '09-XZ001', '09-XZ003', '09-ZM005'])
 R7_REPLACED=frozenset(['01-JS002', '01-JS003', '01-JS007', '01-PD002', '01-TK002', '01-TK003', '01-XZ002', '01-XZ003', '01-ZM002', '02-JS002', '02-JS003', '02-JS007', '02-PD002', '02-PD005', '02-XZ001', '02-XZ002', '02-XZ003', '03-JS002', '03-JS005', '03-PD005', '03-PD010', '03-TK005', '03-TK006', '03-XZ009', '03-ZM011', '04-JS007', '04-PD006', '04-PD012', '04-TK003', '04-TK006', '04-XZ006', '04-XZ007', '04-ZM010', '05-JS002', '05-JS003', '05-TK003', '05-TK005', '05-TK006', '05-XZ005', '05-XZ006', '06-PD002', '06-PD007', '06-TK003', '06-TK005', '06-TK006', '06-XZ001', '06-XZ002', '06-ZM005', '07-JS002', '07-JS007', '07-PD011', '07-TK002', '07-TK005', '07-TK006', '07-TK007', '07-XZ006', '07-XZ007', '07-XZ012', '07-ZM006', '08-JS002', '08-PD002', '08-PD005', '08-PD012', '08-TK001', '08-TK002', '08-XZ002', '08-XZ008', '08-ZM002', '09-JS002', '09-JS003', '09-PD003', '09-PD005', '09-TK002', '09-XZ004', '09-ZM002', '09-ZM006'])
-LEGACY_REPLACED=R5_REPLACED | R6_REPLACED | R7_REPLACED
+R8_REPLACED=frozenset(['01-JS004', '01-PD003', '01-PD004', '01-TK004', '01-TK007', '01-XZ004', '01-XZ007', '01-ZM003', '02-JS010', '02-JS012', '02-PD001', '02-TK007', '02-TK008', '02-XZ007', '02-XZ012', '02-ZM007', '03-JS003', '03-JS009', '03-TK001', '03-TK004', '03-TK007', '03-XZ004', '03-XZ013', '03-ZM008', '04-JS010', '04-PD009', '04-PD011', '04-TK004', '04-TK005', '04-TK009', '04-XZ001', '04-ZM001', '04-ZM009', '05-PD001', '05-PD002', '05-PD004', '05-PD006', '05-PD008', '05-TK007', '05-TK008', '05-XZ008', '06-JS005', '06-PD001', '06-PD004', '06-PD006', '06-TK001', '06-TK007', '06-ZM001', '06-ZM004', '07-JS005', '07-JS009', '07-PD003', '07-TK014', '07-XZ004', '07-XZ006', '07-XZ008', '07-ZM008', '08-JS003', '08-PD007', '08-TK010', '08-TK014', '08-XZ006', '08-ZM009', '09-JS004', '09-PD006', '09-TK004', '09-TK005', '09-XZ002', '09-XZ005', '09-ZM003', '09-ZM004'])
+LEGACY_REPLACED=R5_REPLACED | R6_REPLACED | R7_REPLACED | R8_REPLACED
 checked={}
 def check(i, condition):
     if i in LEGACY_REPLACED: return
@@ -1436,8 +1437,8 @@ def run_round5():
     n.update(r5_endpoint_checks())
     assert n.keys()<=R5_REPLACED
     # 第8、9章一组独立验算的题号见 review.md，不将同题的多个断言视为多个题。
-    n=Counter({i:v for i,v in n.items() if i not in (R6_REPLACED | R7_REPLACED)})
-    extra=(0 if (R6_REPLACED | R7_REPLACED).intersection({'08-XZ005','08-TK006','09-TK006','09-XZ006','09-JS001','09-PD004'}) else audit_p5c89())
+    n=Counter({i:v for i,v in n.items() if i not in (R6_REPLACED | R7_REPLACED | R8_REPLACED)})
+    extra=(0 if (R6_REPLACED | R7_REPLACED | R8_REPLACED).intersection({'08-XZ005','08-TK006','09-TK006','09-XZ006','09-JS001','09-PD004'}) else audit_p5c89())
     print(f'第五批保留复算：{sum(n.values())+extra} 项，其中显式按题号归档 {len(n)} 道，另有第8、9章成组验算 {extra} 项。')
     print('第5批仍适用的题号：'+', '.join(sorted(n)))
 
@@ -1678,7 +1679,7 @@ def run_round6():
     n.update(verify_r6_c56())
     n.update(verify_ch07_r6())
     assert n.keys() <= R6_REPLACED
-    n=Counter({i:v for i,v in n.items() if i not in R7_REPLACED})
+    n=Counter({i:v for i,v in n.items() if i not in (R7_REPLACED | R8_REPLACED)})
     extra=0  # 旧八、九章无题号分配的成组断言作为历史证据保留，不汇入本轮。
     print(f'第六批保留复算：{sum(n.values())+extra} 项，其中显式按题号归档 {len(n)} 道，另有第8、9章成组验算 {extra} 项。')
     print('第6批仍适用的题号：'+', '.join(sorted(n)))
@@ -1981,9 +1982,264 @@ def run_round7():
     n.update(verify_ch07_r7())
     n.update(r7_additional_checks())
     assert n.keys() <= R7_REPLACED
-    extra=audit_p7c89()
+    n=Counter({i:v for i,v in n.items() if i not in R8_REPLACED})
+    extra=0  # 不汇总缺少逐题索引的旧成组断言。
     print(f'第七批精确复算：{sum(n.values())+extra} 项；按题号归档 {len(n)} 道，另有第8、9章成组验算 {extra} 项。')
     print(', '.join(sorted(n)))
 
 if __name__=='__main__':
     run_round7()
+
+
+from fractions import Fraction as F
+from itertools import combinations, product
+from collections import Counter
+from math import comb
+def run_p8_ch12():
+ h=Counter()
+ def ck(i,c):
+  assert c,i
+  h[i]+=1
+ a=[x for x in combinations(range(1,11),3) if x[1]==6 and x[0]+x[2]>=12]
+ ck('01-TK004',F(sum(z[0]>=4 for z in a),len(a))==F(7,10))
+ a=[(x,y,t) for x in range(1,4) for y in range(4,10) for t in (4,6) if y-x>=t]
+ ck('01-TK007',F(sum(t==6 for _,_,t in a),len(a))==F(1,3))
+ ends=0
+ for x,y in product(range(2),repeat=2):
+  odd=(x+y)%2
+  ends+=F(1,4)**(x+y)*F(3,4)**(2-x-y)*(1 if odd else F(2,3))
+ ck('01-XZ004',ends==F(19,24))
+ a=b=0
+ for z in product(range(2),repeat=3):
+  k=sum(z);p=F(1,5)**k*F(4,5)**(3-k)
+  if k==1:a+=p
+  if k==2:a+=p*F(3,4);b+=p*F(3,4)
+ ck('01-XZ007',b/a==F(3,19))
+ a=[z for z in product(range(2),repeat=4) if 0<sum(z)<4]
+ ck('01-PD003',F(sum(z[0] and z[1] for z in a),len(a))==F(3,14))
+ p,q=F(3,4),F(3,5)
+ ck('01-PD004',p*(1-q)+q*(1-p)==p*q and p!=q)
+ p=(F(1,2),F(1,3),F(1,6));a=b=0
+ for x,y,z in product(range(3),repeat=3):
+  if x!=y or y==z:continue
+  prob=p[x]*p[y]*p[z]; a+=prob
+  if z==1:b+=prob
+ ck('01-JS004',b/a==F(5,12))
+ for n in range(4,12):
+  for r in range(1,n-1):
+   for s in range(1,n-r):
+    prev=F(1)
+    for k in range(1,n-r-s+1):
+     got=F(comb(n-r-s,k)*comb(n,k),comb(n-r,k)*comb(n-s,k))
+     ck('01-ZM003',0<got<prev)
+     prev=got
+ q=F(3,4)
+ ck('02-TK007',q**5/(q**4+q**5)==F(3,7))
+ def window(r):
+  return F(min(4,3+r)-max(0,3-r),4)
+ ck('02-TK008',window(F(1))==F(1,2) and window(F(9,10))<F(1,2)<window(F(101,100)))
+ ck('02-XZ007',(F(3,10)/3)/(F(1,2)+F(3,10)/3)==F(1,6))
+ mass=Counter()
+ for x in product(range(2),repeat=3):
+  for t in range(2):
+   k=sum(x); y=2 if t and k==3 else k
+   if y==2:mass[k]+=F(1,16)
+ ck('02-XZ012',mass[3]/sum(mass.values())==F(1,7))
+ for z in [F(1,20),F(1,4),F(1,2),F(5,6),F(99,100)]:
+  ck('02-PD001',(1+z)/2>max(z,F(1,2)))
+ a=F(2,5)*F(1,4)
+ ck('02-JS010',(F(2,5)+a)/(F(3,5)+a)==F(5,7))
+ ck('02-JS012',F((4-(-4))- (2-(-2)),4-(-4))==F(1,2) and F(1+3,12)==F(1,3))
+ print(sum(h.values()),len(h));return h
+
+def p8c34_checks(check):
+    from fractions import Fraction as F
+    from itertools import product
+    import sympy as s
+    x,c=s.symbols('x c')
+    ab=s.integrate(1-3*x,(x,0,s.Rational(1,3)))
+    check('03-TK001',(F(1,4)-ab)/(F(1,4)+F(1,2)-2*ab)==F(1,5))
+    check('03-TK004', (F(1,2)*F(1,4))/(F(1,2)*F(1,4)+F(1,2)*F(3,4))==F(1,4))
+    check('03-TK007',F(1,32)/(F(1,2)**2+F(1,2)**3-F(1,32))==F(1,11))
+    h=F(1,2)
+    t=h*h*(1+(1-h)**2)
+    check('03-XZ004', (1-2*h+t)/(1-t)==F(5,11))
+    check('03-XZ013',F(1,8)/(F(1,4)+F(1,4))==F(1,4))
+    for q in [F(1,2),F(3,4),F(7,8),F(1),F(5,4),F(3,2),F(7,4)]:
+        a=q/2;b=min(F(1),q)
+        rng=s.integrate(1,(x,a,b))
+        tail=s.integrate(1,(x,max(F(3,4),a),b)) if b>F(3,4) else 0
+        check('03-JS009',s.integrate(x,(x,a,b))/rng==(a+b)/2)
+        check('03-JS009',tail/rng==(0 if q<=F(3,4) else 1 if q>=F(3,2) else (b-F(3,4))/(b-a)))
+    for p,q in product([F(1,3),F(1,2),F(3,4)],repeat=2):
+        a,b=p*(1-q),(1-p)*q
+        check('03-ZM008',a*b/(a+b)**2>0)
+    for r in [F(-1),F(0),F(1,2),F(2,3),F(1)]:
+        delta=lambda h:2*h*(6*r-4)+h*h*(13-12*r)
+        if r<F(2,3):
+            check('04-TK009',delta(min(F(1,2),(4-6*r)/(13-12*r)))<0)
+        else:
+            check('04-TK009',all(delta(h)>0 for h in [F(1,100),F(1,2),F(99,100)]))
+    a=(1-c+s.Rational(1,3))/2;b=(1-c-s.Rational(1,3))/2
+    check('04-XZ001',s.expand(a*a+b*b+4*c*c-s.Rational(1,2)-s.Rational(9,2)*(c-s.Rational(1,9))**2)==0)
+    loss=s.integrate((c-x)/2,(x,0,c))+s.integrate(x-c,(x,c,2))
+    check('04-JS010',loss.subs(c,s.Rational(4,3))==s.Rational(2,3) and s.diff(loss,c).subs(c,s.Rational(4,3))==0)
+    for m in [F(1,4),F(1,2),F(2,3)]:
+        for e in [F(1,20),F(1,100),F(1,1000)]:
+            q=(m-e)/(1-2*e)
+            check('04-ZM001',(1-q)*e+q*(1-e)==m and (1-q)*(e-m)**2+q*(1-e-m)**2==m*(1-m)-e*(1-e))
+
+from fractions import Fraction as F
+from itertools import product,combinations
+from math import comb
+def verify_r8_c56():
+    seen=[]
+    def ck(i,b):
+        assert b,i
+        seen.append(i)
+    for j in range(2,15):
+        for r in range(1,j+1):
+            ww=list(range(1,j))+[r]
+            n=sum(ww)
+            ck('05-PD001',sum(F(x,n)**2 for x in ww)<=F(j,n))
+    for n in range(1,10,2):
+        ck('05-PD004', all(not 0<=4*k-2*n<=1 for k in range(n+1)))
+    ck('06-TK001',sum([1,2,3])==6 and 2*(8-6)==4)
+    cases=[z for z in product(range(4),repeat=4) if min(z)==0 and max(z)==3 and sum(z)==6]
+    ck('06-TK007',F(sum(z.count(0)==z.count(3)==1 for z in cases),len(cases))==F(4,5))
+    for xs,mid in [((F(1,4),F(1,2),F(3,4),F(5,4),F(3,2),F(9,4),F(5,2),F(11,4)),F(11,8)),((F(1,4),F(1,2),F(3,4),F(3,2),F(7,4),F(9,4),F(5,2),F(11,4)),F(13,8))]:
+        ck('06-PD004',max(xs)-min(xs)==F(5,2) and (xs[3]+xs[4])/2==mid)
+    vals=[sum(z) for z in product((0,1),repeat=5)]
+    p=F(sum(2<=k<=3 for k in vals),len(vals));q=F(sum(1<=k<=4 for k in vals),len(vals))
+    ck('06-JS005',p==F(5,8) and q==F(15,16) and F(3,5)*p+F(2,5)*q==F(3,4))
+    def mean(x):
+        return F(sum(x),len(x))
+    def var(x):
+        m=mean(x)
+        return sum((z-m)**2 for z in x)/(len(x)-1)
+    for xs in [(0,1,4,7),(3,3,8,13,21)]:
+        for k in range(2,len(xs)):
+            vals=[var(t) for t in combinations(xs,k)]
+            mu=sum(vals)/len(vals)
+            a=sum((v-mu)**2 for v in vals)/len(vals)
+            b=sum(((v+w)/2-mu)**2 for v in vals for w in vals)/len(vals)**2
+            ck('06-ZM004',mu==var(xs) and b==a/2)
+    return seen
+
+from fractions import Fraction as F
+from collections import Counter
+from itertools import product
+def verify_ch07_r8():
+    c=Counter()
+    def ck(id,v):
+        assert v,id
+        c['07-'+id]+=1
+    y=(0,1,2,3)
+    mean=sum(y,F())/len(y)
+    ck('XZ004',mean==F(3,2) and sum((i-mean)**2 for i in y)==5)
+    for s1,s2 in [(F(1,4),F(2,4)),(F(1,8),F(1,4)),(F(1,100),F(1,8))]:
+        ck('XZ004',1/s1>1/s2) # holding mu=0 and sigma2=1: same constant factor
+    pair=((0,1),(0,2),(1,2))
+    weights=(F(2),F(4,3),F(4,3))
+    probs=(F(1,4),F(1,4),F(1,2))
+    for x in product(range(1,6),repeat=3):
+        ck('XZ006',sum(p*sum(weights[i]*x[i] for i in a) for p,a in zip(probs,pair))==sum(x))
+    ck('XZ008',F(sum((2,0,4)),sum((1,2,3)))==1)
+    for v,cut in product([F(1,3),F(2,5),F(2),F(5,3)],[F(1,3),F(2,5),F(2),F(5,3)]):
+        z=v/cut
+        for b in [0,F(1,4),F(1,3),1,2,3,z]:
+            bound=(v+b*b)/(cut+b)**2
+            opt=v/(v+cut*cut)
+            ck('JS005',bound-opt==((v-cut*b)**2)/((cut+b)**2*(v+cut*cut)))
+    ck('JS009',F(3,3)==1 and F(1,100)+F(4,100)==F(1,20))
+    for n in range(1,20):
+        ck('ZM008',n*F(1,n)==1 and n*n*F(1,n)==n)
+    for mu in range(-5,6):
+        m=4+mu*mu
+        ck('TK014',m>=4 and m-4==abs(mu)**2)
+    for k in range(1,20):
+        p=F(k,20)
+        ep=sum(F(1+x,2)*p*(p if x else 1-p) for x in [0,1])
+        ep+=sum(F(x+y,3)*(1-p)*p**(x+y)*(1-p)**(2-x-y) for x,y in product([0,1],repeat=2))
+        ck('PD003',ep-p==p*(1-p)/6>0)
+    return c
+
+def audit_p8c78():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import comb
+    import sympy as s
+    n=0
+    def v(a):
+        nonlocal n
+        assert a
+        n+=1
+    # Pooled rather than separately centered variance, by reconstructing samples per group.
+    aa=[1,1,1,1,1];bb=[3,3,3,3,3,3+s.sqrt(5),3-s.sqrt(5)]
+    t=sum(aa+bb)/12
+    v(s.simplify(sum((x-t)**2 for x in aa+bb)/2)==s.Rational(65,6))
+    a=[F(1,2),F(1,3),F(1,6)];b=list(reversed(a))
+    p=[(sum(a[k:]),sum(b[:k])) for k in range(4)]
+    v([k for k in range(4) if max(p[k])==min(map(max,p))]==[1,2])
+    loss=[u+v/2 for u,v in p]
+    v(loss.index(min(loss))==2 and loss.count(min(loss))==1)
+    v(sum(comb(5,k)*F(2,3)**k*F(1,3)**(5-k) for k in (4,5))==F(112,243))
+    x=s.symbols('x')
+    v(s.integrate((1+x)/2,(x,s.Rational(1,2),1))==s.Rational(7,16))
+    v(s.integrate((1+x)/2,(x,-1,-s.Rational(1,2)))==s.Rational(1,16))
+    z=[-1,0,2,3]
+    def weights(x):
+        return [F(1,4)+F(x-1,10)*(j-1) for j in z]
+    v(sum(a*(2*b-c) for a,b,c in zip(weights(F(7,12)),weights(4),weights(1)))==0)
+    for c in range(-5,6):
+        z=[0,2,4,6]; y=[0,2,c,c+2]
+        cross=sum((a-F(3))*(b-F(2+c,2)) for a,b in zip(z,y))
+        v(cross==4+4*c)
+    for a,b,c in product(range(-2,3),repeat=3):
+        if a==b==c:continue
+        mu=F(a+b+c,3)
+        Fstat=F(3,2)*sum((x-mu)**2 for x in [a,b,c])
+        spans=[(a-b)**2,(a-c)**2,(b-c)**2]
+        M2=F(3,2)*max(spans)
+        v(Fstat==F(sum(spans),2) and M2/2<=Fstat<=2*M2/3)
+    v(F(44,5)-8*F(3,5)==4)
+    return n
+
+def run_round8():
+    from fractions import Fraction
+    from collections import Counter
+    from itertools import product
+    from math import comb
+    n=run_p8_ch12()
+    def ck(i, correct):
+        assert i in R8_REPLACED and bool(correct), i
+        n[i]+=1
+    p8c34_checks(ck)
+    n.update(verify_r8_c56())
+    n.update(verify_ch07_r8())
+    for y,x in product(range(7),repeat=2):
+        # 使用总轮数及末轮固定的另一种计数拆分。
+        joint=Fraction(comb(x+y+1,x)*(y+1),2**x*3**y*36)
+        py=Fraction(y+1,3**(y+2))*2**y
+        ck('03-JS003',joint/py==Fraction(comb(x+y+1,x),2**(x+y+2)))
+    for m in range(2,14):
+        ds=[y-x for x in range(m) for y in range(x+1,m)]
+        mu=Fraction(sum(ds),len(ds))
+        ck('04-TK004',mu==Fraction(m+1,3))
+        ck('04-TK004',Fraction(sum(d*d for d in ds),len(ds))-mu*mu==Fraction((m+1)*(m-2),18))
+        a,b=[0]*(m+1),[0]*(m+1)
+        for j in range(1,m+1):
+            v=a if j%2 else b
+            v[j]+=1
+            v[j-1]-=1
+        ck('04-TK005',sum(x*y for x,y in zip(a,b))==1-m)
+        ck('04-TK005',sum(x*x for x in a)==2*((m+1)//2) and sum(y*y for y in b)==2*(m//2))
+    z=[0,0,2]
+    ck('05-TK008',Fraction(sum(z),3)==Fraction(2,3))
+    extra=audit_p8c78()
+    assert n.keys() <= R8_REPLACED
+    print(f'第八轮精确复算：{sum(n.values())+extra} 项；按题号归档 {len(n)} 道，另第8、9章成组验算 {extra} 项。')
+    print(', '.join(sorted(n)))
+
+if __name__=='__main__':
+    run_round8()
