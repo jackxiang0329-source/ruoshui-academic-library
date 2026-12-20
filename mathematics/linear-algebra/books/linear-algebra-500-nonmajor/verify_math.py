@@ -4051,6 +4051,43 @@ def round12_checks():
     _r12_n12c6()(ck)
     return c
 
+
+def round13_proof_checks():
+    from build_book import solution_parts
+    c=Counter()
+    def check(k, condition):
+        assert k in rows and bool(condition), k
+        c[k]+=1
+    s,t,u,v=S.symbols('s t u v',real=True)
+    rel=(s,t,s+t,s-t,2*s+t,s+2*t)
+    choices=((rel[2],rel[3]),(rel[2],rel[4]+rel[5]),(rel[0],rel[1]),(rel[4],rel[5]))
+    dets=[S.Matrix(z).jacobian([s,t]).det() for z in choices]
+    check('4-XZ011',dets==[-2,0,1,3] and rows['4-XZ011'][6]=='B')
+    check('4-XZ011',S.expand(choices[1][1]-3*choices[1][0])==0)
+    check('4-XZ011',S.Matrix(choices[1]).subs({s:u,t:0})==S.Matrix([u,3*u]))
+    x,y,z=S.symbols('x y z',real=True)
+    f=(S.Rational(6,5)-t)*x+t*y+(S.Rational(7,10)-t)*z
+    a,b=S.Rational(1,5),S.Rational(7,10)
+    check('6-JS006',S.expand(f.subs(t,b)-f.subs(t,a)-(y-x-z)/2)==0)
+    check('6-JS006',S.Matrix([x,y,z]).subs(y,x+z)==x*S.Matrix([1,1,0])+z*S.Matrix([0,1,1]))
+    check('6-JS006',f.subs({x:2,y:0,z:1,t:a})==S.Rational(5,2) and f.subs({x:2,y:0,z:1,t:b})==1)
+    for a in range(-12,13):
+        M=S.zeros(5,6)
+        for j in range(3):
+            for row,z in enumerate((1,-2,1)):
+                M[j+row,j]=z
+            for row,z in enumerate((a*a,-2*a,1)):
+                M[j+row,3+j]=z
+        check('6-JS004',M.rank()==(3 if a==1 else 5))
+    A=S.Matrix([[1,0,0,1],[0,1,0,2],[0,0,1,3]])
+    for k in range(-4,5):
+        B=S.eye(3).col_join(S.zeros(1,3))+S.Matrix([-1,-2,-3,1])*S.Matrix([[k,1-k,k*k]])
+        P=S.eye(4)-B*A
+        check('3-XZ018',A*B==S.eye(3) and A*P==S.zeros(3,4) and P.rank()==1)
+    leads=[solution_parts(r[7])[0] for r in rows.values()]
+    assert len(rows)==500 and len(set(leads))==500 and all(leads)
+    return c
+
 if __name__=='__main__':
     data();round2_baseline_revisions();round2_new();round3_choice_contents();round3_revised();round4_revised()
     print(f'{sum(count.values())} 个独立符号/整数复算与选项断言，涉及 {len(count)} 个题号。未列题目以逐题审校表为准。')
@@ -4069,3 +4106,5 @@ if __name__=='__main__':
     print(f'第11批新增精确断言：{sum(r11.values())} 项，涉及 {len(r11)} 道')
     r12=round12_checks()
     print(f'第12批新增精确断言：{sum(r12.values())} 项，涉及 {len(r12)} 道')
+    r13=round13_proof_checks()
+    print(f'第13批新增精确断言：{sum(r13.values())} 项，涉及 {len(r13)} 道；500条解题切入点完整且无重复。')

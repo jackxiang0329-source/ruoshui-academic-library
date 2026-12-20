@@ -53,7 +53,7 @@
     \end{minipage}}
 \newcommand{\PartDivider}[2]{\part[#1]{\texorpdfstring{\PartPanel{#1}{#2}}{#1}}}
 \newcommand{\QuestionPart}{\PartDivider{试题篇}{请先独立作答，再核对题设中容易漏读的条件。单项选择题只有一个正确选项；判断题应写明理由或举出反例。电子版可点题号转到解答。}}
-\newcommand{\AnswerPart}{\PartDivider{解答篇}{解答与试题的章节、题型和题号一一对应。核对答案后，可着重阅读关键推导、定理的适用条件和取等理由。电子版可点题号返回原题。}}
+\newcommand{\AnswerPart}{\PartDivider{解答篇}{解答与试题的章节、题型和题号一一对应。核对答案后，可先看切入点，了解从哪个条件下手；再看分段推导，核对适用条件及边界。电子版可点题号返回原题。}}
 \newcommand{\VolumePart}{}
 \newcommand{\SetVolumePart}[1]{\gdef\VolumePart{#1\enspace·\enspace}\markboth{}{}}
 \renewcommand{\chaptermark}[1]{\markboth{#1}{}}
@@ -110,26 +110,29 @@
   \else
     \Needspace{8\baselineskip}\unvbox\choicequestionbox
   \fi}
-\newcommand{\AnswerBlock}[6]{\noindent
+\newcommand{\AnswerBlock}[7]{\noindent
   \raisebox{24pt}[0pt][0pt]{\hypertarget{a:#1}{}}\hyperlink{q:#1}{\hbox to\linewidth{%
   \textbf{\color{ink}#1}\enspace{\textbf{#2}}\hfill\ExerciseDifficulty{#3}}}\par\nopagebreak[4]%
   \noindent\SolutionTopic{#4}\par\nopagebreak[4]%
   \noindent\textbf{\color{ink}答案：}\ignorespaces#5\par\nopagebreak[4]%
   {\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000\relax
    \setlength{\parskip}{6.4pt plus 1pt}%
-   \noindent\textbf{\color{ink}解析：}\ignorespaces#6\par}}
-\newcommand{\Answer}[6]{\par\addvspace{14pt}\Needspace{7\baselineskip}%
-  \AnswerBlock{#1}{#2}{#3}{#4}{#5}{#6}}
+   \if\relax\detokenize{#6}\relax\else
+     \noindent\SolutionStep{切入点：}\ignorespaces#6\par\nopagebreak[4]%
+   \fi
+   \noindent\SolutionStep{推导：}\ignorespaces#7\par}}
+\newcommand{\Answer}[7]{\par\addvspace{14pt}\Needspace{9\baselineskip}%
+  \AnswerBlock{#1}{#2}{#3}{#4}{#5}{#6}{#7}}
 % Measure the last answer once. Keep a modest one intact rather than
 % allowing an unlabelled tail on a new final page. A long answer can split.
 \newbox\closinganswerbox
-\newcommand{\ClosingAnswer}[6]{\par\addvspace{14pt}%
+\newcommand{\ClosingAnswer}[7]{\par\addvspace{14pt}%
   \setbox\closinganswerbox=\vbox{\hsize=\linewidth
-    \AnswerBlock{#1}{#2}{#3}{#4}{#5}{#6}}%
+    \AnswerBlock{#1}{#2}{#3}{#4}{#5}{#6}{#7}}%
   \ifdim\dimexpr\ht\closinganswerbox+\dp\closinganswerbox\relax<.48\textheight
     \box\closinganswerbox
   \else
-    \Needspace{7\baselineskip}\unvbox\closinganswerbox
+    \Needspace{9\baselineskip}\unvbox\closinganswerbox
   \fi}
 \newcommand{\Mini}[4]{%
 \begin{scope}[shift={([xshift=#1mm,yshift=-#2mm]current page.north west)},x=9mm,y=7mm]

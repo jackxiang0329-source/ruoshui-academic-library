@@ -192,6 +192,15 @@ def layout_text(text, solution=False):
     return re.sub(r'(^|\\par(?![A-Za-z])\s*)(\\noindent(?![A-Za-z])\s*)?\\textbf\{([^\{\}\n$]{2,72})\}',
                   lambda m:m[1]+(m[2] or '')+r'\SolutionStep{'+m[3]+'}',joined)
 
+SOLUTION_LEAD=r'\textbf{切入点：}'
+def solution_parts(text):
+    if not text.startswith(SOLUTION_LEAD):
+        return '',text
+    lead,sep,proof=text[len(SOLUTION_LEAD):].partition(r'\par ')
+    assert sep and lead.strip() and proof.strip() and SOLUTION_LEAD not in proof
+    return lead.strip(),proof.strip()
+
+
 def make(items, output, answers=False, pagebreaks=(), closing=()):
     # Guard the two punctuation regressions even for a partial proof.
     assert close_choices(r'题\opts{$\frac{1}{2}$}{乙}{丙}{丁}。')==r'题\opts{$\frac{1}{2}$}{乙}{丙}{丁}'
@@ -224,7 +233,8 @@ def make(items, output, answers=False, pagebreaks=(), closing=()):
                     lines += [r'\clearpage']
                 data=[ident,label,{'H':'压轴','M':'较难综合'}[d]]
                 if answers:
-                    data += [topic,layout_text(key),layout_text(a,solution=True)]
+                    lead,proof=solution_parts(a)
+                    data += [topic,layout_text(key),layout_text(lead),layout_text(proof,solution=True)]
                 else:
                     if typ=='TK':
                         # A full stop after the last answer blank contributes no information.
@@ -444,6 +454,26 @@ def printed_answer_gate(doc, items, names):
     return dict(counts)
 
 
+def printed_solution_gate(doc, items, names):
+    """Check every answer opening in the compiled PDF at its own anchor."""
+    import fitz
+    wanted=[r[0] for r in items if solution_parts(r[7])[0]]
+    by_page={}
+    for ident in wanted:
+        target=names['a:'+ident]
+        by_page.setdefault(target['page'],[]).append((doc[target['page']].rect.height-target['to'][1]+9,ident))
+    for pn,targets in by_page.items():
+        page=doc[pn]
+        ys=sorted(page.rect.height-target['to'][1]+9 for key,target in names.items()
+                  if key.startswith('a:') and target['page']==pn)
+        for y,ident in targets:
+            stop=next((yy-1 for yy in ys if yy>y+4),page.rect.height-39)
+            text=re.sub(r'\s+','',page.get_textbox(fitz.Rect(69,y,532,stop)))
+            pos=[text.find(x) for x in ('答案：','切入点：','推导：')]
+            assert -1<pos[0]<pos[1]<pos[2],(ident,text)
+    return len(wanted)
+
+
 def finish_build(items,job,accepted,accepted_answers):
     import fitz
     out=ROOT/'build'
@@ -498,6 +528,7 @@ def finish_build(items,job,accepted,accepted_answers):
                     assert names[reverse]['page']==page_number, (key, page_number)
         assert locations.keys()==expected, expected-locations.keys()
     printed=printed_answer_gate(doc,items,names)
+    printed['structured_solutions']=printed_solution_gate(doc,items,names)
     links=len(expected)
     raw = (job/'main.pdf').read_bytes()
     (out/'linear-algebra-500-current.pdf').write_bytes(raw)
