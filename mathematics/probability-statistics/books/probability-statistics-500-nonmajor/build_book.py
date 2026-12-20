@@ -45,6 +45,28 @@ def load():
             assert g['H']<=h and g['M']<=n-h,(c,typ,g)
     return rows
 
+def proof_paragraphs(value):
+    # Existing explicit breaks are kept. Only sentence endings outside TeX math
+    # can acquire a new paragraph; formulas themselves stay byte-identical.
+    if any(token in value for token in (r'\par',r'\[',r'\begin')):
+        return value
+    math=False; sentences=[]; start=0
+    for i,ch in enumerate(value):
+        if ch=='$' and (i==0 or value[i-1]!='\\'):
+            math=not math
+        if not math and ch in '。！？':
+            sentences.append(value[start:i+1]);start=i+1
+    if start<len(value):sentences.append(value[start:])
+    if len(sentences)<3 or len(value)<190:
+        return value
+    parts=[]; pending=''
+    for j,seg in enumerate(sentences):
+        pending+=seg
+        if len(pending)>=105 and len(''.join(sentences[j+1:]))>=65:
+            parts.append(pending);pending=''
+    if pending:parts.append(pending)
+    return r'\par '.join(parts)
+
 def write_tex(rows, out):
     n=len(rows)
     subtitle='完整本' if n==500 else f'当前收录 {n} 例'
@@ -69,9 +91,9 @@ def write_tex(rows, out):
                 q.extend([rf'\Problem{{{i}}}{{{t}}}{{'+(kind+' · ' if len(chapter)==1 else '')+('压轴' if g=='H' else '较难综合')+'}',s+r'\par'])
                 if typ=='XZ':
                     for j,v in zip('ABCD',o.split('@')):
-                        q.append(rf'\noindent\hspace*{{1em}}\textbf{{{j}.}}\enspace {v}\par')
+                        q.append(rf'\Option{{{j}}}{{{v}}}')
                     q.append(r'\end{minipage}\par')
-                a.extend([rf'\Solution{{{i}}}{{{t}}}',rf'\Part{{答案}}{{{key}}}',rf'\Part{{切入点}}{{{k}}}',rf'\Part{{推导}}{{{p}}}'])
+                a.extend([rf'\Solution{{{i}}}{{{t}}}',rf'\Part{{答案}}{{{key}}}',rf'\Part{{切入点}}{{{k}}}',rf'\Part{{解析}}{{{proof_paragraphs(p)}}}'])
     for fname,lines in [('questions.tex',q),('answers.tex',a)]:
         (out/fname).write_text('\n'.join(lines)+'\n')
 
@@ -138,7 +160,7 @@ def check_pdf(file, rows):
         for i,lines in grouped('a:'):
             strings=[x[1] for x in lines]
             columns=[]
-            for label in ('答案','切入点','推导'):
+            for label in ('答案','切入点','解析'):
                 idx=next((j for j,w in enumerate(strings) if w.startswith(label)),None)
                 assert idx is not None,(i,label,strings[:15])
                 columns.append(idx)
@@ -147,11 +169,11 @@ def check_pdf(file, rows):
             if rows[i][1] in ('PD','XZ'):
                 k=rows[i][7]
                 found=''.join(strings[columns[0]:columns[1]])
-                assert re.sub(r'\s+','',found).startswith('答案'+k),(i,found,k)
+                assert re.sub(r'[\s：:]','',found).startswith('答案'+k),(i,found,k)
                 key_count+=1
         for i,lines in grouped('q:'):
             if rows[i][1]!='XZ': continue
-            labels=[(p,w[0]) for p,w in lines if re.match(r'^[A-D]\.',w)]
+            labels=[(p,w[0]) for p,w in lines if re.match(r'^[A-D][.．]',w)]
             assert [v for p,v in labels]==list('ABCD') and {p for p,v in labels}=={positions['q:'+i][0]},(i,labels)
             choice_count+=1
         return dict(pages=len(doc),reciprocal_links=len(found_links),solution_groups=sol_count,objective_printed_keys=key_count,choice_blocks=choice_count)
