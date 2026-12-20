@@ -787,4 +787,248 @@ $K$ 的一个 $A$-子模 $I$ 称为\textbf{分式理想}，如果存在 $0\ne d\
 
 解析：$V_k(I)\subseteq V_k(f)$ 即 $f$ 在 $V_k(I)$ 上处处为零，即 $f\in I(V_k(I))$。由强零点定理这等价于 $f\in\sqrt I$，即 $f^m\in I$ 对某 $m\ge1$。取 $f=1$：$V_k(I)\subseteq V_k(1)=\varnothing$ 当且仅当 $1\in\sqrt I$，当且仅当 $1\in I$，即 $I=(1)$；这正是弱零点定理的等价形式。注意指数 $m$ 一般不能取 $1$，习题一中 $X$ 在 $V_k(I)$ 上为零但 $X\notin I$、$X^2\in I$ 即为一例。
 
+\chapter{同调代数入门：链复形、Ext 与 Tor（原创补充）}
+本章为原创补充，承接前文的模、正合序列与张量积。前文多次遇到``函子不保持正合性''的现象：例如张量积保持右正合却未必保持单射，$\operatorname{Hom}$保持左正合却未必保持满射。同调代数把这种失败系统地量化：先用自由模把模``分解''，再施加函子，最后用同调（或上同调）度量正合性在何处、差多少。本章只建立入门语言：链复形与同调、蛇引理、投射/内射/平坦模、$\operatorname{Ext}$与$\operatorname{Tor}$
+的定义及基本计算。以下环 $R$ 均交换含幺，模均为$R$-模；涉及 $\mathbb Z$ 时模即阿贝尔群。
+
+\section{链复形与同调}
+一列模与同态
+\[
+ \cdots\longrightarrow C_{n+1}\xrightarrow{d_{n+1}}C_n
+ \xrightarrow{d_n}C_{n-1}\longrightarrow\cdots
+\]
+称为\textbf{链复形}，若对一切 $n$ 都有 $d_n\circ
+d_{n+1}=0$，即$\operatorname{im}d_{n+1}\subseteq\ker d_n$。元素$z\in\ker d_n$
+称为$n$-\textbf{闭链}，$b\in\operatorname{im}d_{n+1}$称为 $n$-\textbf{边缘}。商模
+\[
+ H_n(C_\bullet)=\ker d_n/\operatorname{im}d_{n+1}
+\]
+称为复形在
+$n$处的\textbf{同调模}。同调为零当且仅当复形在该处正合；因此同调正是``正合性失败程度''的度量：闭链中不能写成边缘的部分被保留下来。
+
+最基本的例子是短正合列$0\to A\to B\to
+C\to0$，可看作只在三处非零的复形，三处同调全为零。另一个例子：复形$0\to\mathbb Z\xrightarrow{\times
+n}\mathbb Z\to0$（两个$\mathbb Z$ 分别放在次数$1,0$，$n\ge1$），$H_1=\ker(\times
+n)=0$，$H_0=\mathbb Z/n\mathbb Z$。注意
+$H_0$恰是余核：一般地，复形在最右端补上增广映射后，$H_0$就是增广的余核。这一观察是后面用分解计算$\operatorname{Tor}_0$
+与$\operatorname{Ext}^0$ 的原型。
+
+链复形之间的映射是逐次数同态 $f_n:C_n\to
+C'_n$，满足$f_{n-1}d_n=d'_nf_n$；它把闭链送到闭链、边缘送到边缘，故诱导同调上的同态$H_n(f):H_n(C_\bullet)\to
+H_n(C'_\bullet)$。两个链映射若相差一个``同伦''$f-g=d'h+hd$，则在同调上诱导同一映射（直接验算：对闭链$z$，$(f-g)(z)=d'(hz)$是边缘）。这条简单事实是下文``$\operatorname{Ext}$、$\operatorname{Tor}$与分解选择无关''的证明核心；完整论证本章只引用，见后文标注。
+
+\section{正合列与蛇引理}
+同调代数的基本工具是：复形的短正合列诱导同调的长正合列。其最常用的三项版本是蛇引理。
+
+\begin{theorem}{蛇引理}
+设下图两行正合、方块交换：
+\[
+\begin{array}{ccccccccc}
+0&\to&A&\xrightarrow{f}&B&\xrightarrow{g}&C&\to&0\\
+&&\downarrow a&&\downarrow b&&\downarrow c&&\\
+0&\to&A'&\xrightarrow{f'}&B'&\xrightarrow{g'}&C'&\to&0
+\end{array}
+\]
+则存在自然的连接同态$\delta:\ker c\to\operatorname{coker}a$，使下述六项序列正合：
+\[
+ \ker a\to\ker b\to\ker c\xrightarrow{\delta}
+ \operatorname{coker}a\to\operatorname{coker}b\to\operatorname{coker}c.
+\]
+若 $f$ 单（本图已设）则 $\ker a\to\ker b$ 单；若
+$g'$满（本图已设）则$\operatorname{coker}b\to\operatorname{coker}c$满，两端可补 $0$。
+\end{theorem}
+
+证明要点（连接同态的构造完整写出，正合性只验算关键两处，其余为同样的追图）：取$x\in\ker c\subseteq C$。由 $g$ 满，选
+$y\in B$ 使$g(y)=x$。则$g'(b(y))=c(g(y))=c(x)=0$，由下行正合存在唯一的$y'\in A'$ 使
+$f'(y')=b(y)$（唯一性用 $f'$ 单）。定义 $\delta(x)$为 $y'$ 在
+$\operatorname{coker}a$ 中的类。良定义性：若另选$\tilde y$ 使 $g(\tilde y)=x$，则
+$y-\tilde y\in\ker g=\operatorname{im}f$，写 $y-\tilde
+y=f(z)$；于是$f'(y'-\tilde y')=b(f(z))=f'(a(z))$，由$f'$ 单得 $y'-\tilde
+y'=a(z)\in\operatorname{im}a$，故两者在余核中同类。$\delta$是同态由构造的线性性直接验算。
+
+正合性在 $\ker c$ 处：$\ker b\to\ker c$ 的像含于$\ker\delta$，因为 $x=g(y)$、$b(y)=0$
+时可取 $y'=0$。反之若$\delta(x)=0$，即 $y'=a(z)$ 对某 $z\in
+A$，则$b(y-f(z))=f'(y')-f'(a(z))=0$，而 $g(y-f(z))=x$，故$x$ 是 $\ker b$ 中元素
+$y-f(z)$ 的像。正合性在$\operatorname{coker}a$ 处：$\delta$
+的像含于$\operatorname{coker}a\to\operatorname{coker}b$的核，因为$y'$ 的像
+$f'(y')=b(y)$ 在$\operatorname{coker}b$中为零。反之若 $y'\in A'$ 满足$f'(y')=b(y)$
+对某 $y\in B$，令 $x=g(y)$，则$c(x)=g'(b(y))=g'(f'(y'))=0$，即 $x\in\ker
+c$，且按构造$\delta(x)$ 恰是
+$y'$的类。其余各处正合性是同样的元素追踪，本章略去逐项验算；完整证明见任一同调代数教材（如Weibel《An Introduction
+toHomologicalAlgebra》§1.3）。证毕（要点）。
+
+蛇引理的用法是``把两个短正合列的核与余核接起来''。例如对短正合列 $0\to A\to B\to C\to0$ 与任意模
+$N$，张量积给出右正合列 $A\otimes N\to B\otimes N\to C\otimes
+N\to0$，左端未必单；蛇引理的推广（长正合列）将把这个核识别为$\operatorname{Tor}_1(C,N)$。这正是下一节的主题。
+
+\section{投射、内射与平坦模}
+三类特殊模刻画了函子保持正合性的三种方式。
+
+模 $P$ 称为\textbf{投射模}，若对每个满射 $B\twoheadrightarrow C$与每个同态 $P\to C$，都存在提升
+$P\to
+B$使图表交换；等价地，$\operatorname{Hom}_R(P,-)$把满射送到满射，即保持正合性（它本来就左正合）。自由模是投射模：给定基
+$\{e_i\}$ 与$P\to C$，对每个 $e_i$ 在
+$B$中任选一个原像（用选择公理），由基的泛性质延拓为提升。特别地，$R$本身投射，投射模恰是自由模的直和因子（此等价本章引用不证）。
+
+模 $E$
+称为\textbf{内射模}，若$\operatorname{Hom}_R(-,E)$保持正合性，即把单射$A\hookrightarrow
+B$送到满射$\operatorname{Hom}(B,E)\twoheadrightarrow\operatorname{Hom}(A,E)$：$A$上的同态总能延拓到
+$B$。例如 $\mathbb Q$ 是内射$\mathbb Z$-模（可除群即内射阿贝尔群，这是
+Baer判据的推论，本章引用不证）。内射模的存在性（每个模可嵌入内射模）同样引用不证；本章的计算只用投射（自由）分解。
+
+模 $F$ 称为\textbf{平坦模}，若 $-\otimes_RF$保持单射，即保持正合性（张量积本来右正合）。自由模平坦：与
+$R^{(I)}$ 张量是取直和的$I$ 份拷贝，直和保持单射；直和因子也平坦。$\mathbb Q$ 作为 $\mathbb
+Z$-模平坦，因为$M\otimes\mathbb Q$ 是局部化，前文已证局部化正合。但$\mathbb Z/n\mathbb
+Z$（$n\ge2$）不平坦：单射 $\mathbb Z\xrightarrow{\times n}\mathbb Z$张量 $\mathbb
+Z/n\mathbb Z$ 后成为零映射$\mathbb Z/n\mathbb Z\to\mathbb Z/n\mathbb
+Z$，不再单。平坦性失败的程度将由$\operatorname{Tor}_1$ 度量。
+
+\textbf{自由分解的存在性}是初等的：任取模 $M$，取生成元集给出满射$F_0\twoheadrightarrow M$（$F_0$
+自由），再对核重复：取自由模$F_1\twoheadrightarrow\ker(F_0\to M)$，复合得$d_1:F_1\to
+F_0$；如此迭代得到正合列
+\[
+ \cdots\longrightarrow F_2\xrightarrow{d_2}F_1
+ \xrightarrow{d_1}F_0\longrightarrow M\longrightarrow0,
+\]
+称为 $M$ 的\textbf{自由分解}。把 $F_i$ 换成投射模即投射分解。例如$M=\mathbb Z/n\mathbb
+Z$（$n\ge1$）有长度一的自由分解
+\[
+ 0\longrightarrow\mathbb Z\xrightarrow{\times n}
+ \mathbb Z\longrightarrow\mathbb Z/n\mathbb Z\longrightarrow0,
+\]
+因为 $\times n$ 单且余核为 $\mathbb Z/n\mathbb Z$。$\mathbb
+Z$上每个模都有长度至多一的自由分解，因为自由模的子模自由（前文主理想整环一节已证）；一般环上分解可以任意长。
+
+\section{Ext 与 Tor 的定义}
+取 $M$ 的投射分解 $P_\bullet\to M$。
+删去 $M$
+后施加$\operatorname{Hom}_R(-,N)$，箭头反向，得到上链复形$0\to\operatorname{Hom}(P_0,N)\to\operatorname{Hom}(P_1,N)\to\cdots$，其上同调定义为
+\[
+ \operatorname{Ext}^i_R(M,N)
+ =H^i\bigl(\operatorname{Hom}_R(P_\bullet,N)\bigr),\qquad i\ge0.
+\]
+删去 $M$ 后施加 $-\otimes_RN$，得到链复形$\cdots\to P_1\otimes N\to P_0\otimes
+N\to0$，其同调定义为
+\[
+ \operatorname{Tor}^R_i(M,N)=H_i(P_\bullet\otimes_RN),\qquad i\ge0.
+\]
+两个定义都依赖分解的选择，但下述事实保证它们是模本身的不变量：任意两个投射分解之间存在链映射（在$M$
+上为恒等），且在同伦意义下唯一；同伦的链映射在同调上诱导同一映射，故$\operatorname{Ext}$、$\operatorname{Tor}$与分解无关。这一``比较定理''本章\textbf{引用不证}（见
+Weibel§2.2）；本章所有计算都使用显式写出的分解，因此不受此引用影响。
+
+零次项回到熟悉的函子：$\operatorname{Ext}^0_R(M,N)\cong\operatorname{Hom}_R(M,N)$，$\operatorname{Tor}^R_0(M,N)\cong
+M\otimes_RN$。理由：$\operatorname{Hom}(-,N)$左正合，作用在 $P_1\to P_0\to
+M\to0$上得$0\to\operatorname{Hom}(M,N)\to\operatorname{Hom}(P_0,N)\to\operatorname{Hom}(P_1,N)$正合，故
+$H^0$
+即$\operatorname{Hom}(M,N)$；张量积右正合的论证对偶。高次项$\operatorname{Ext}^i$（$i\ge1$）、$\operatorname{Tor}_i$（$i\ge1$）度量函子不正合的程度：$M$投射当且仅当
+$\operatorname{Ext}^1(M,-)=0$（等价地一切高次$\operatorname{Ext}$ 为零）；$N$
+平坦当且仅当$\operatorname{Tor}_1(-,N)=0$。这两条判据本章引用不证，下文只用其一方向作习题。
+
+\textbf{长正合列如何使用。}短正合列$0\to A\to B\to
+C\to0$诱导长正合列（存在性引用不证，证明是蛇引理对分解的系统应用）：
+\[
+ \cdots\to\operatorname{Ext}^i(C,N)\to\operatorname{Ext}^i(B,N)
+ \to\operatorname{Ext}^i(A,N)\to\operatorname{Ext}^{i+1}(C,N)\to\cdots
+\]
+\[
+ \cdots\to\operatorname{Tor}_{i+1}(C,N)\to\operatorname{Tor}_i(A,N)
+ \to\operatorname{Tor}_i(B,N)\to\operatorname{Tor}_i(C,N)\to\cdots
+\]
+使用方法有三：其一，已知两项的$\operatorname{Ext}$/$\operatorname{Tor}$可夹逼第三项；其二，若中间项投射或平坦使高次项消失，长列截断为可计算的短列；其三，连接同态$\operatorname{Ext}^i(A,N)\to\operatorname{Ext}^{i+1}(C,N)$把``延拓问题''转化为上同调类，下节的扩张对应正是$i=0$
+的情形。
+
+\section{Ext$^1$ 与扩张}
+短正合列 $0\to N\to E\to M\to0$ 称为 $M$ 被
+$N$的\textbf{扩张}；两个扩张等价，若存在中间项之间的同构使两端恒等。扩张在 Baer和下构成阿贝尔群，零元是分裂扩张
+$N\oplus M$。
+\begin{theorem}{扩张与 Ext$^1$ 的对应（引用）}
+扩张的等价类与 $\operatorname{Ext}^1_R(M,N)$之间有自然的群同构；扩张分裂当且仅当对应类为零。
+\end{theorem}
+本章引用此对应不证（见
+Weibel§3.4）。它的意义是：$\operatorname{Ext}^1(M,N)\ne0$不是形式符号，而是说存在真正扭曲的扩张、$M$
+不能从中分裂出来。例如下节将算得$\operatorname{Ext}^1_{\mathbb Z}(\mathbb Z/n\mathbb
+Z,\mathbb Z)\cong\mathbb Z/n\mathbb Z$，非零类对应扩张$0\to\mathbb
+Z\xrightarrow{\times n}\mathbb Z\to\mathbb Z/n\mathbb
+Z\to0$及其倍数；该扩张确实不分裂，因为 $\mathbb Z$ 无挠而$\mathbb Z/n\mathbb Z$
+是挠模，分裂将给出单射$\mathbb Z/n\mathbb Z\hookrightarrow\mathbb Z$，不可能。
+
+\section{基本计算：$\mathbb Z/n$ 的 Ext 与 Tor}
+以下 $n,m\ge1$，使用自由分解$0\to\mathbb Z\xrightarrow{\times n}\mathbb
+Z\to\mathbb Z/n\mathbb Z\to0$。
+
+\textbf{例一：$\operatorname{Ext}^1_{\mathbb Z}(\mathbb Z/n\mathbb
+Z,\mathbb Z)\cong\mathbb Z/n\mathbb Z$。}删去 $\mathbb Z/n\mathbb
+Z$并施加$\operatorname{Hom}_{\mathbb Z}(-,\mathbb Z)$，由
+$\operatorname{Hom}(\mathbb Z,\mathbb Z)\cong\mathbb Z$（同态由
+$1$的像决定），得到上链复形$0\to\mathbb Z\xrightarrow{\times n}\mathbb Z\to0$：微分是与
+$\times n$ 预复合，把 $1\mapsto a$ 送到$n\mapsto a$，即 $1\mapsto na$，正是乘以
+$n$。于是$\operatorname{Ext}^0=\ker(\times
+n)=0$（与$\operatorname{Hom}(\mathbb Z/n\mathbb Z,\mathbb Z)=0$
+一致：挠元的像必为挠元，而 $\mathbb
+Z$无挠），$\operatorname{Ext}^1=\operatorname{coker}(\times n)=\mathbb
+Z/n\mathbb
+Z$，$\operatorname{Ext}^i=0$（$i\ge2$，分解长度为一）。特别地$\operatorname{Ext}^1\ne0$（$n\ge2$），故
+$\mathbb Z/n\mathbb Z$ 不是投射模。
+
+\textbf{例二：$\operatorname{Tor}_1^{\mathbb Z}(\mathbb Z/n\mathbb
+Z,\mathbb Z/m\mathbb Z)\cong\mathbb Z/d\mathbb Z$，$d=\gcd(n,m)$。}同一分解张量
+$\mathbb Z/m\mathbb Z$，由 $\mathbb Z\otimes\mathbb Z/m\mathbb
+Z\cong\mathbb Z/m\mathbb Z$，得到链复形$0\to\mathbb Z/m\mathbb
+Z\xrightarrow{\times n}\mathbb Z/m\mathbb
+Z\to0$。于是$\operatorname{Tor}_0=\operatorname{coker}(\times n)=(\mathbb
+Z/m\mathbb Z)/n(\mathbb Z/m\mathbb Z)$，$\operatorname{Tor}_1=\ker(\times
+n)$，高次为零。计算核：$x\in\mathbb Z/m\mathbb Z$ 满足$nx=0$，当且仅当 $m\mid
+nx$（取代表元），当且仅当$(m/d)\mid x$；这样的 $x$ 恰是 $m/d$ 的倍数，构成 $d$
+阶循环子群，同构于$\mathbb Z/d\mathbb Z$。余核同理：$n(\mathbb Z/m\mathbb Z)$ 是由 $d$
+生成的子群，商的阶为 $d$，也是循环群$\mathbb Z/d\mathbb Z$；这与 $\mathbb Z/n\mathbb
+Z\otimes\mathbb Z/m\mathbb Z\cong\mathbb Z/d\mathbb Z$
+一致。特别地$\operatorname{Tor}_1(\mathbb Z/n\mathbb Z,\mathbb Z/n\mathbb
+Z)\cong\mathbb Z/n\mathbb Z\ne0$，再次说明 $\mathbb Z/n\mathbb Z$
+不平坦；而$\gcd(n,m)=1$ 时$\operatorname{Tor}_1=0$，张量积在该情形保持了单射 $\times n$。
+
+两个例子用的是同一分解、同一乘法映射，只是函子一个反变一个共变：$\operatorname{Ext}^1$取余核，$\operatorname{Tor}_1$取核。这正是同调代数计算的日常形态：选最短的分解，施加函子，读同调。
+
+\section{习题与解析}
+\paragraph{习题一：一个三项复形的同调}
+计算复形$\mathbb Z\xrightarrow{\times2}\mathbb Z\xrightarrow{\times0}\mathbb
+Z$（次数依次为$2,1,0$，两端补零）的各同调模，并指出它在哪些次数正合。
+
+解析：先验算它是复形：复合为$\times0\circ\times2=0$。$H_2=\ker(\times2)=0$；$H_1=\ker(\times0)/\operatorname{im}(\times2)=\mathbb
+Z/2\mathbb Z$；$H_0=\mathbb Z/\operatorname{im}(\times0)=\mathbb
+Z$。故只在次数$2$ 处正合；次数 $1$ 处的失败由$\mathbb Z/2\mathbb Z$ 度量，次数$0$
+处同调是余核本身。注意同调可以是挠模，即使复形每项都自由。
+
+\paragraph{习题二：$\operatorname{Ext}^1_{\mathbb Z}
+(\mathbb Z/n\mathbb Z,\mathbb Z/m\mathbb
+Z)$}设$n,m\ge1$，计算$\operatorname{Ext}^1_{\mathbb Z}(\mathbb Z/n\mathbb
+Z,\mathbb Z/m\mathbb Z)$，并与例二的 $\operatorname{Tor}_1$ 比较。
+
+解析：用同一自由分解施加 $\operatorname{Hom}(-,\mathbb Z/m\mathbb Z)$。由
+$\operatorname{Hom}(\mathbb Z,\mathbb Z/m\mathbb Z)\cong\mathbb
+Z/m\mathbb Z$ 得上链复形$0\to\mathbb Z/m\mathbb Z\xrightarrow{\times
+n}\mathbb Z/m\mathbb
+Z\to0$（微分仍是乘以$n$，理由同例一）。于是$\operatorname{Ext}^1=\operatorname{coker}(\times
+n\ \text{于}\ \mathbb Z/m\mathbb Z)\cong\mathbb Z/d\mathbb
+Z$，$d=\gcd(n,m)$，计算同例二的余核部分。它与$\operatorname{Tor}_1(\mathbb Z/n\mathbb
+Z,\mathbb Z/m\mathbb Z)$同构，但这只是$\mathbb
+Z$上循环模的巧合：前者是余核、后者是核，一般环上$\operatorname{Ext}^1$
+与$\operatorname{Tor}_1$并无这种对应。顺带$\operatorname{Ext}^0=\ker(\times
+n)\cong\mathbb Z/d\mathbb Z$，与$\operatorname{Hom}(\mathbb Z/n\mathbb
+Z,\mathbb Z/m\mathbb Z)$由 $\bar1$ 的像须被 $n$ 零化的描述一致。
+
+\paragraph{习题三：投射模与分裂}
+证明：$P$ 是投射模，当且仅当每个满射$B\twoheadrightarrow P$都分裂（即有截面$s:P\to B$
+使复合为恒等）。并由此再证$\mathbb Z/n\mathbb Z$（$n\ge2$）不是投射$\mathbb Z$-模。
+
+解析：设 $P$ 投射，取满射 $\pi:B\twoheadrightarrow P$，对恒等映射 $\mathrm{id}_P:P\to P$
+用提升性质，得 $s:P\to B$ 使 $\pi\circ s=\mathrm{id}_P$，即分裂。反之设每个到
+$P$的满射分裂。给定满射$\pi:B\twoheadrightarrow C$ 与 $f:P\to C$，考虑拉回
+$B\times_CP=\{(b,p):\pi(b)=f(p)\}$到 $P$的投影；它满，因为 $\pi$ 满使每个 $p$都能配上
+$f(p)$的原像。由假设它有截面$p\mapsto(s(p),p)$，则 $s:P\to
+B$满足$\pi(s(p))=f(p)$，即所需提升。故 $P$ 投射。对 $P=\mathbb Z/n\mathbb
+Z$，满射$\mathbb Z\twoheadrightarrow\mathbb Z/n\mathbb Z$若分裂，截面给出单射$\mathbb
+Z/n\mathbb Z\hookrightarrow\mathbb Z$；但左端每个元素被
+$n$零化，右端无非零挠元，截面只能为零，与复合为恒等矛盾。这与例一中$\operatorname{Ext}^1\ne0$
+的结论一致，是扩张对应在该例上的直接验证。
+
 \end{document}
