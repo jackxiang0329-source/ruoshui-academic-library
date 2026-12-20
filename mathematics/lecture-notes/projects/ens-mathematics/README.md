@@ -10,6 +10,8 @@
 
 ## 当前进度
 
+本轮（2026-12-21）继续严格质检第4.0.10节：新增“稳定嵌入尾值稳定性（均匀代码版本）”引理及正则基数下的可数参数尾段证明；同时修正该节 9 处异常双反斜杠（如 \`\\theta\`、\`\\psi\`）和 1 处集合右括号，避免 LaTeX 将数学命令误解释为换行。Run 138 曾因遗漏的 \`\\\\}\` 报 \`Extra }, or forgotten $\` 而失败，未发布其 PDF；随后源码提交 \`83b2fd7\` 修复，Run 139 [50653952752](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50653952752) 的四文档 ElegantBook/XeLaTeX 编译、工件上传及 PDF 发布成功。PDF 页数为抽象代数43、原创逻辑54、赋值域76、授权逻辑译稿44；发布提交 \`a49c89e\` 已在 main。最终日志无 \`Extra }\`、\`Overfull\`、缺字或未定义控制序列；仍有封面 Underfull、中文粗体字形回退、PDF 书签数学符号及初轮交叉引用/Biber 提示。尚未逐页目视验收；均匀稳定嵌入本身及 NIP §4.0.10 其余伪柯西步骤仍待独立数学终审。
+
 本轮（2026-12-21）继续补强 Hensel 因式分解证明：将完备离散赋值环中的逐次系数修正写成完整证明，明确误差项、剩余域线性同构、系数收敛、极限乘法与唯一性，并标明该证明不自动推广到非离散值群。源码提交 \`09496e0\`；对应 [run 50649860154](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50649860154) 的 ElegantBook/XeLaTeX 四文档构建、工件上传及 PDF 发布成功。PDF 页数为抽象代数43、原创逻辑54、赋值域75、授权逻辑译稿44；发布提交 \`fa04a90\` 已在 main（发布前 main 含并行推进的其他项目提交，ENS 源码一致性检查通过）。日志无 Overfull、缺字或未定义控制序列；仍有封面 Underfull、中文粗体字形回退、PDF 书签数学符号及初轮交叉引用/Biber 提示。尚未逐页目视验收；ACF/ACVF 几何 sort 证明纲要、NIP §4.0.10 审计项仍待独立数学终审。
 
 本轮（2026-12-21）在 Hensel 习题章新增“三次多项式的因式分解型提升”完整算例：对 $F(X)=X^3-X+5\in\mathbb Z_5[X]$ 从 $\mathbb F_5$ 中的互素分解 $X(X-1)(X+1)$ 出发，逐支计算三个唯一提升根 $\alpha_0\equiv5$、$\alpha_1\equiv11$、$\alpha_{-1}\equiv9\pmod{25}$，并独立展开核验 $(X-5)(X-9)(X-11)\equiv F(X)\pmod{25}$。源码提交 \`ff3a0b0\`；对应 [run 50649119828](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50649119828) 的 ElegantBook/XeLaTeX 四文档构建、工件上传及 PDF 发布均成功。PDF 页数为抽象代数43、原创逻辑54、赋值域74、授权逻辑译稿44；发布提交 \`e17c81f\` 已在 main。日志无 Overfull、缺字或未定义控制序列；仍有封面 Underfull、中文粗体字形回退、PDF 书签数学符号及初轮交叉引用/Biber 提示。尚未逐页目视验收；原稿证明纲要与 §4.0.10 证明核查项仍待独立数学终审。
