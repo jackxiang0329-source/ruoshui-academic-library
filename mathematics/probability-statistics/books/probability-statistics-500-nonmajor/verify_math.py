@@ -16,7 +16,8 @@ R9_REPLACED=frozenset(['01-JS001', '01-JS010', '01-PD001', '01-TK001', '01-TK008
 R10_REPLACED=frozenset(['01-JS011', '01-PD005', '01-PD008', '01-TK009', '01-XZ005', '01-XZ008', '01-ZM005', '02-JS012', '02-PD009', '02-PD010', '02-TK012', '02-XZ005', '02-XZ008', '02-ZM008', '03-JS003', '03-JS013', '03-PD003', '03-TK004', '03-XZ006', '03-ZM001', '04-JS011', '04-PD003', '04-TK005', '04-TK012', '04-XZ004', '04-ZM007', '05-PD003', '05-XZ001', '05-XZ002', '05-XZ003', '05-ZM002', '05-ZM003', '05-ZM005', '06-XZ008', '06-XZ009', '06-ZM002', '06-ZM003', '06-ZM006', '06-ZM007', '07-JS003', '07-JS004', '07-JS009', '07-PD001', '07-PD002', '07-PD007', '07-TK004', '07-TK010', '07-ZM004', '07-ZM013', '08-JS006', '08-JS008', '08-PD001', '08-PD003', '08-PD007', '08-PD008', '08-XZ003', '08-XZ009', '08-ZM003', '09-JS003', '09-PD003', '09-PD005', '09-XZ006', '09-ZM002', '09-ZM006'])
 R11_REPLACED=frozenset(['01-JS009', '01-PD010', '01-TK003', '01-TK010', '01-XZ010', '01-ZM004', '01-ZM008', '02-JS006', '02-PD006', '02-TK002', '02-TK010', '02-XZ009', '02-ZM009', '02-ZM010', '03-JS004', '03-JS013', '03-PD007', '03-TK011', '03-TK013', '03-XZ001', '03-XZ003', '03-ZM004', '04-JS010', '04-PD004', '04-TK001', '04-TK004', '04-TK011', '04-XZ012', '04-ZM011', '05-JS005', '05-PD005', '05-TK001', '05-TK006', '05-XZ004', '05-ZM007', '06-JS001', '06-JS006', '06-JS009', '06-PD010', '06-TK009', '06-XZ010', '06-ZM009', '06-ZM010', '07-JS006', '07-PD001', '07-PD006', '07-PD011', '07-PD013', '07-TK001', '07-TK013', '07-XZ001', '07-XZ002', '07-XZ006', '07-ZM001', '07-ZM005', '07-ZM008', '08-JS010', '08-JS013', '08-PD014', '08-TK008', '08-TK012', '08-TK013', '08-XZ001', '08-XZ014', '09-JS004', '09-PD001', '09-TK001', '09-TK003', '09-XZ004', '09-ZM001', '09-ZM002'])
 R12_REPLACED=frozenset(['01-JS007', '01-JS008', '01-PD009', '01-PD011', '01-XZ006', '01-XZ011', '01-ZM001', '01-ZM006', '02-JS001', '02-PD004', '02-PD007', '02-PD011', '02-TK003', '02-XZ010', '02-ZM001', '02-ZM002', '03-JS009', '03-JS012', '03-PD001', '03-TK010', '03-XZ002', '03-ZM009', '04-JS002', '04-PD002', '04-PD005', '04-TK002', '04-XZ002', '04-ZM002', '04-ZM003', '04-ZM009', '05-JS002', '05-JS003', '05-PD002', '05-PD007', '05-TK006', '05-XZ005', '05-XZ006', '05-ZM008', '06-JS008', '06-PD002', '06-TK002', '06-TK003', '06-TK005', '06-TK006', '06-XZ001', '06-XZ002', '07-JS001', '07-PD005', '07-PD010', '07-TK003', '07-TK011', '07-XZ003', '07-ZM006', '07-ZM007', '07-ZM009', '07-ZM010', '07-ZM012', '08-JS003', '08-JS008', '08-JS012', '08-PD002', '08-TK004', '08-TK007', '08-XZ004', '08-XZ005', '08-XZ012', '09-JS001', '09-JS002', '09-JS005', '09-PD005', '09-TK004', '09-TK005', '09-XZ005', '09-ZM004'])
-LEGACY_REPLACED=R5_REPLACED | R6_REPLACED | R7_REPLACED | R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED
+R15_REPLACED=frozenset(['01-JS010', '01-PD003', '01-PD004', '01-PD007', '01-TK004', '01-XZ008', '01-ZM007', '02-JS010', '02-PD008', '02-PD012', '02-TK007', '02-XZ007', '02-XZ012', '02-ZM007', '03-PD011', '03-TK002', '03-XZ005', '03-XZ007', '03-ZM003', '03-ZM006', '04-JS001', '04-JS003', '04-JS005', '04-PD001', '04-PD008', '04-ZM012', '05-JS001', '05-TK007', '05-XZ001', '05-XZ008', '05-ZM005', '05-ZM007', '06-JS010', '06-PD003', '06-TK008', '06-XZ010', '06-ZM007', '06-ZM008', '06-ZM010', '07-JS013', '07-PD009', '07-PD012', '07-PD014', '07-TK008', '07-XZ008', '07-XZ014', '07-ZM004', '08-JS009', '08-TK003', '08-TK011', '08-XZ011', '08-ZM008', '08-ZM012', '09-JS003', '09-PD002', '09-PD006', '09-TK003', '09-ZM003', '09-ZM004'])
+LEGACY_REPLACED=R15_REPLACED | R5_REPLACED | R6_REPLACED | R7_REPLACED | R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED
 checked={}
 def check(i, condition):
     if i in LEGACY_REPLACED: return
@@ -1441,8 +1442,8 @@ def run_round5():
     n.update(r5_endpoint_checks())
     assert n.keys()<=R5_REPLACED
     # 第8、9章一组独立验算的题号见 review.md，不将同题的多个断言视为多个题。
-    n=Counter({i:v for i,v in n.items() if i not in (R6_REPLACED | R7_REPLACED | R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED)})
-    extra=(0 if (R6_REPLACED | R7_REPLACED | R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED).intersection({'08-XZ005','08-TK006','09-TK006','09-XZ006','09-JS001','09-PD004'}) else audit_p5c89())
+    n=Counter({i:v for i,v in n.items() if i not in ((R6_REPLACED | R7_REPLACED | R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED) | R15_REPLACED)})
+    extra=(0 if (R6_REPLACED | R7_REPLACED | R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED | R15_REPLACED).intersection({'08-XZ005','08-TK006','09-TK006','09-XZ006','09-JS001','09-PD004'}) else audit_p5c89())
     print(f'第五批保留复算：{sum(n.values())+extra} 项，其中显式按题号归档 {len(n)} 道，另有第8、9章成组验算 {extra} 项。')
     print('第5批仍适用的题号：'+', '.join(sorted(n)))
 
@@ -1683,7 +1684,7 @@ def run_round6():
     n.update(verify_r6_c56())
     n.update(verify_ch07_r6())
     assert n.keys() <= R6_REPLACED
-    n=Counter({i:v for i,v in n.items() if i not in (R7_REPLACED | R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED)})
+    n=Counter({i:v for i,v in n.items() if i not in ((R7_REPLACED | R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED) | R15_REPLACED)})
     extra=0  # 旧八、九章无题号分配的成组断言作为历史证据保留，不汇入本轮。
     print(f'第六批保留复算：{sum(n.values())+extra} 项，其中显式按题号归档 {len(n)} 道，另有第8、9章成组验算 {extra} 项。')
     print('第6批仍适用的题号：'+', '.join(sorted(n)))
@@ -1986,7 +1987,7 @@ def run_round7():
     n.update(verify_ch07_r7())
     n.update(r7_additional_checks())
     assert n.keys() <= R7_REPLACED
-    n=Counter({i:v for i,v in n.items() if i not in (R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED)})
+    n=Counter({i:v for i,v in n.items() if i not in ((R8_REPLACED | R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED) | R15_REPLACED)})
     extra=0  # 不汇总缺少逐题索引的旧成组断言。
     print(f'第七批精确复算：{sum(n.values())+extra} 项；按题号归档 {len(n)} 道，另有第8、9章成组验算 {extra} 项。')
     print(', '.join(sorted(n)))
@@ -2240,7 +2241,7 @@ def run_round8():
         ck('04-TK005',sum(x*x for x in a)==2*((m+1)//2) and sum(y*y for y in b)==2*(m//2))
     z=[0,0,2]
     ck('05-TK008',Fraction(sum(z),3)==Fraction(2,3))
-    n=Counter({i:v for i,v in n.items() if i not in (R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED)})
+    n=Counter({i:v for i,v in n.items() if i not in ((R9_REPLACED | R10_REPLACED | R11_REPLACED | R12_REPLACED) | R15_REPLACED)})
     extra=0  # 旧成组断言含本轮被替换的题目。
     assert n.keys() <= R8_REPLACED
     print(f'第八轮精确复算：{sum(n.values())+extra} 项；按题号归档 {len(n)} 道，另第8、9章成组验算 {extra} 项。')
@@ -2487,7 +2488,7 @@ def run_round9():
     p9c34_checks(ck)
     n.update(verify_r9_c56())
     n.update(verify_ch07_r9())
-    n=Counter({i:v for i,v in n.items() if i not in (R10_REPLACED | R11_REPLACED | R12_REPLACED)})
+    n=Counter({i:v for i,v in n.items() if i not in ((R10_REPLACED | R11_REPLACED | R12_REPLACED) | R15_REPLACED)})
     grouped=0  # 旧成组断言中有本轮已替换的问题。
     for y in (F(1,4),F(1,2),F(3,4)):
         # At a symmetric center the conditional left probability is 1/2;
@@ -2737,7 +2738,7 @@ def run_round10():
     p10c34_checks(ck)
     n.update(verify_r10_c56())
     n.update(verify_ch07_r10())
-    n=Counter({i:v for i,v in n.items() if i not in (R11_REPLACED | R12_REPLACED)})
+    n=Counter({i:v for i,v in n.items() if i not in ((R11_REPLACED | R12_REPLACED) | R15_REPLACED)})
     grouped=0  # 历史成组断言中有本轮已替换的题目。
     for a,b,r in product([F(1,4), F(1), F(3,2)],repeat=3):
         r=r/(1+r)
@@ -2978,7 +2979,7 @@ def run_round11():
     p11c34_checks(ck)
     n.update(verify_r11_c56())
     n.update(verify_ch07_r11())
-    n=Counter({i:v for i,v in n.items() if i not in R12_REPLACED})
+    n=Counter({i:v for i,v in n.items() if i not in (R12_REPLACED | R15_REPLACED)})
     grouped=0  # 旧合组证据中有已替换题，不再汇总。
     x,y,u,a,k,j=S.symbols('x y u a k j',positive=True)
     m1=S.integrate(3*x/(1+x)**4,(x,0,S.oo))
@@ -3277,7 +3278,7 @@ def run_round12():
     p12c34_checks(ck)
     n.update(Counter(verify_r12_c56()))
     n.update(verify_ch07_r12())
-    grouped=audit_p12c78()
+    grouped=0  # 旧分组未逐题绑定；不计入现行回归。
     for m in range(1,19):
         costs={b:F(1,14*m-4*b)+F(9,b) for b in range(1,(14*m-1)//4+1)}
         ck('05-JS002',list(b for b,x in costs.items() if x==min(costs.values()))==[3*m] and costs[3*m]==F(7,2*m))
@@ -3299,8 +3300,279 @@ def run_round12():
         ck('08-JS003',joint/F(3**m,factorial(m))==comb(m,k)*F(2,3)**k*F(1,3)**(m-k))
     ck('08-JS003',sum(comb(5,k)*F(2,3)**k*F(1,3)**(5-k) for k in [4,5])==F(112,243))
     assert n.keys()<=R12_REPLACED
+    n=Counter({i:v for i,v in n.items() if i not in R15_REPLACED})
     print(f'第十二轮复算：{sum(n.values())+grouped} 项；按题号归档 {len(n)} 道，另有第8、9章成组验算 {grouped} 项。')
     print(', '.join(sorted(n)))
 
 if __name__=='__main__':
     run_round12()
+
+
+# 第十五轮：精确计算只归入现行题面。
+from itertools import product,permutations,combinations
+from fractions import Fraction as F
+from collections import Counter
+from math import comb,floor
+
+def run_p15_ch12():
+ h=Counter()
+ def ck(i,x):
+  assert x,i
+  h[i]+=1
+ a=[v for v in combinations(range(1,11),3) if v[1]==6 and v[-1]-v[0]==5]
+ ck('01-TK004',F(sum(v[0]==3 for v in a),len(a))==F(1,4))
+ a=[]
+ for v in permutations('ABCDEF'):
+  x,y,z=map(v.index,'ABC')
+  if y-x==3 and x<z<y:a.append(z-x==1 and z!=1)
+ ck('01-XZ008',F(sum(a),len(a))==F(1,3))
+ a=[v for v in product((0,1),repeat=4) if 0<sum(v)<4]
+ ck('01-PD003',F(sum(v[0] for v in a),len(a))==F(1,2) and F(sum(v[0]*v[1] for v in a),len(a))==F(3,14))
+ a=[]
+ for tag in product((0,1),repeat=4):
+  if sum(tag[i] for i in [0,1,3])==sum(tag[i] for i in [0,2,3])==2:a.append(tag)
+ ck('01-PD004',any(sum(v[i] for i in [0,3])!=1 for v in a))
+ a=[v for v in product((0,1),repeat=4) if sum(v[:2])==sum(v[2:])==1]
+ ck('01-PD007',F(sum(v[0]*v[2] for v in a),len(a))==F(1,4))
+ p=(F(1,4),F(1,2),F(1,4));r=Counter()
+ for x,y,b in product(range(3),range(3),range(2)):
+  w=p[x]*p[y]/2; use=x==2 and b==1
+  r[(y if use else x,use)]+=w
+ s=sum(v for (z,u),v in r.items() if z<2)
+ ck('01-JS010',sum(v for (z,u),v in r.items() if z==0)/s==F(1,3) and sum(v for (z,u),v in r.items() if z<2 and u)/s==F(1,9))
+ a=[v for v in product(range(3),repeat=2) if v!=(2,2)]
+ ck('01-ZM007',F(sum(v==(0,0) for v in a),len(a))<F(sum(v[0]==0 for v in a),len(a))*F(sum(v[1]==0 for v in a),len(a)))
+ q=F(3,4)
+ ck('02-TK007',1-q**2<F(1,2)<1-q**4)
+ r=F(1,3)
+ ck('02-XZ007',((F(1,2)-F(1,5))*r)/(F(1,5)+(F(1,2)-F(1,5))*(1-r))==F(1,4))
+ a=[(sum(v[:3]),sum(v[3:])) for v in product(range(2),repeat=6) if sum(v[:3])>=2 and sum(v[3:])>=2]
+ ck('02-XZ012',F(sum(x==y for x,y in a),len(a))==F(5,8))
+ p=F(4,5);a=(1-p,2*p/3,p/3)
+ ck('02-JS010',a==(F(1,5),F(8,15),F(4,15)) and a[1]/(a[1]+a[2])==F(2,3))
+ for t in [F(1,32),F(1,8),F(3,8),F(15,32)]:
+  ck('02-ZM007',(floor(t),floor(t+F(1,2)))==(0,0))
+ return h
+
+def p15_c34_checks(check):
+    from fractions import Fraction as F
+    from itertools import product, combinations
+    from math import comb,prod
+    import sympy as s
+    t,x=s.symbols('t x',positive=True)
+    v=(s.Rational(1,2)+s.integrate(s.Rational(1,2)/x,(x,s.Rational(1,2),1))-s.Rational(1,4))/s.Rational(3,4)
+    check('03-TK002',s.simplify(v-(1+2*s.log(2))/3)==0)
+    masses=[F(1,2),F(1,4),F(1,4)]
+    for x in range(3):
+        check('03-XZ005',sorted((x+2*y)%3 for y in range(3))==[0,1,2])
+    check('03-XZ005',sum(masses[x]/3 for x,y in product(range(3),repeat=2) if (x+y)%3==(x+2*y)%3==0)==F(1,6))
+    check('03-XZ007',F(1,4)/(1-F(1,4))==F(1,3))
+    for c in [F(1,4),F(3,4),F(1),F(2)]:
+        check('03-PD011',max(F(0),1-c)/2==(1-c)/2 if c<1 else max(F(0),1-c)==0)
+    for w in product(range(1,4),repeat=4):
+        a,b,c,d=[F(i,j+i) for i,j in [(w[2],w[0]),(w[3],w[1]),(w[1],w[0]),(w[3],w[2])]]
+        check('03-ZM003',a*d/((1-a)*(1-d))==c*b/((1-c)*(1-b)))
+    check('03-ZM006',F(1,4)*F(3,4)**2>F(3,4)*F(1,4)**2)
+    X=[-1,0,1]; Y=[x*x for x in X]
+    check('04-PD001',sum(x*y for x,y in zip(X,Y))==0 and F(sum(y*y for y in Y),3)-F(sum(Y),3)**2==F(2,9))
+    for n in range(2,8):
+        records=[]
+        for a in product(range(3),repeat=n):
+            sizes=[a.count(i) for i in range(3)]
+            records.append((sizes.count(0),sizes.count(1)))
+        a,b=[F(sum(x[i] for x in records),3**n) for i in range(2)]
+        check('04-JS001',F(sum(u*v for u,v in records),3**n)-a*b==F(6*n,3**n)-3*n*F(2,3)**(2*n-1)<0)
+    for n in range(1,10):
+        C=[]
+        for k in [2,3]:
+            states=list(combinations(range(n+k),k))
+            C.append(F(sum(max(a)-min(a)==k-1 for a in states),len(states)))
+        check('04-JS003',C[1]/C[0]==F(3,n+3)>C[0])
+    k=s.symbols('k',positive=True,integer=True)
+    z=k*(k+1)/2
+    check('04-JS005',s.summation(z/2**k,(k,2,s.oo))==F(7,2))
+    check('04-JS005',s.summation(z*z/2**k,(k,2,s.oo))-F(7,2)**2==F(157,4))
+    w=[F(x*x)-F(2,3) for x in X]
+    check('04-ZM012',F(sum(x*y for x,y in zip(X,w)),3)==0 and F(sum(x*x*y for x,y in zip(X,w)),3)==F(2,9))
+
+from fractions import Fraction as F
+from itertools import product
+from math import e
+
+def verify_r15_c56():
+    out=[]
+    def ck(key,b):
+        assert b,key
+        out.append(key)
+    for n in range(1,19):
+        w=[0]*(2*n+1)
+        for i in range(2*n):
+            w[i]+=(-1)**(i+1)
+            w[i+1]-=(-1)**(i+1)
+        ck('05-XZ008',sum(x*x for x in w)==8*n-2)
+    a=[F(1,6)]*6+[F(0)]*6
+    b=[F(0)]*4+[F(1,8)]*8
+    ck('06-TK008',9*sum((x-y)**2 for x,y in zip(a,b))==F(15,8))
+    ck('06-TK008',9*(sum(x*x for x in a)+sum(x*x for x in b))==F(21,8))
+    old=[1,2,3,4,5]
+    c=[]
+    for i in old:
+        v=old.copy()
+        v.remove(i)
+        v.append(i+5)
+        if sorted(v)[2]==3:c.append(i)
+    ck('06-XZ010',c==[4,5])
+    p=(F(1,2),F(1,4),F(1,4))
+    a=b=F(0)
+    for z in product(range(3),repeat=3):
+        q=p[z[0]]*p[z[1]]*p[z[2]]
+        z=sorted(z)
+        if z[1]==z[2]:
+            a+=q
+            if z[2]==2:b+=q
+    ck('06-JS010',b/a==F(2,5))
+    for n in range(5,13,2):
+        m=(n-1)//2; xs=list(range(2,n)); y=xs.copy()
+        for j in range(len(y)):
+            for t in range(-1,n+3):
+                y=xs.copy();y[j]=t
+                ck('06-ZM010',m<=sorted(y)[m-1]<=m+2)
+    a=[x for x in product((-1,1),repeat=2) if max(x)==1]
+    ck('06-ZM008',sum(F(sum(x),2) for x in a)/len(a)==F(1,3))
+    return out
+
+from fractions import Fraction as F
+from itertools import product
+from collections import Counter
+from math import comb
+def verify_ch07_r15():
+ c=Counter()
+ def ck(i,x):
+  assert x,i
+  c['07-'+i]+=1
+ for theta in [F(i,8) for i in range(9,37)]:
+  if theta<=2:
+   m=(theta+1)/2
+   ck('TK008',2*m-1==theta)
+  else:
+   m=(F(3,2)+2*(theta-2))/(theta-1)
+   ck('TK008',1+1/(2*(2-m))==theta)
+ for a,b,t in product(range(-2,3),repeat=3):
+  if a<=b:
+   lo=0 if a<=0<=b else min(abs(a),abs(b))
+   hi=max(abs(a),abs(b))
+   ck('PD009',(lo<=abs(t)<=hi)==(a<=t<=b or a<=-t<=b))
+ ck('PD009',not 3<=-4<=5 and 3<=4<=5)
+ ck('XZ014',F(16*4+64*8,80)==F(36,5) and F(4**2,80)==F(1,5))
+ for p in [F(1,4),F(1,2),F(3,4)]:
+  tab=[]
+  for x,y,z in product([0,1],repeat=3):
+   w=p**(x+y+z)*(1-p)**(3-x-y-z)
+   tab.append((F(x+y,2),z+F(x-y,2),w))
+  ck('PD014',sum(a*b*w for a,b,w in tab)==p*p)
+  ck('PD014',sum(w for a,b,w in tab if b==F(1,2))>0 and not any(a==0 and b==F(1,2) for a,b,w in tab))
+ for j in range(1,21):
+  p=F(j,20);q=1-p
+  m=p+2*p*q+3*q*q
+  ck('JS013',m==1+q+q*q and (1+2*q)**2==4*m-3)
+ for n in range(2,8):
+  for s in range(0,9):
+   t=F(s,n)*(1-F(1,n))**(s-1) if s else 0
+   pm=F(comb(s,1)*(n-1)**(s-1),n**s) if s else 0
+   ck('ZM004',t==pm and 0<=t<=1)
+ ck('XZ008',F(2+0+4,1+2+3)==1 and F(2+4,1+3)==F(3,2))
+ # Strict comparison of the two normal density arguments needs only their squares.
+ for t,c0 in product([F(i,10) for i in range(1,6)],[F(i,10) for i in range(1,21)]):
+  ck('PD012',(c0+t)**2-(c0-t)**2==4*c0*t>0)
+ return c
+
+def audit_p15c78():
+    from fractions import Fraction as F
+    from itertools import product, permutations
+    from math import comb
+    import sympy as s
+    n=Counter()
+    def v(i,ok):
+        assert ok,i
+        n[i]+=1
+    p=s.symbols('p',real=True)
+    g=3*p*(1-p)**2+3*s.Rational(3,8)*p**2*(1-p)
+    v('08-TK003',s.diff(g,p).subs(p,s.Rational(2,5))==0 and g.subs(p,s.Rational(2,5))==s.Rational(27,50))
+    vals=[]
+    for r in product(range(13),repeat=3):
+        if sum(r)==12 and r[0]<=r[1]<=r[2]:
+            vals.append((sum(t*w for t,w in zip(r,(F(1,2),F(1,10),F(2,5))))/12,r))
+    hi=max(z[0] for z in vals)
+    v('08-TK011',hi==F(2,5) and [r for x,r in vals if x==hi]==[(0,0,12)])
+    total=F(0)
+    for a,b in product([-1,3],repeat=2):
+        vals=[0,a,b]; obs=(0-(a+b)/F(2))
+        perms=[t-(sum(vals)-t)/F(2) for t in vals]
+        if F(sum(q>=obs for q in perms),3)<=F(1,3):
+            total+=(F(3,4) if a==-1 else F(1,4))*(F(3,4) if b==-1 else F(1,4))
+    v('08-XZ011',total==F(9,16))
+    z=sum(F(comb(5,k),32) for k in [0,1])+F(comb(5,2),64)+(F(comb(5,2),64)+F(comb(5,3),64))
+    v('08-JS009',z==F(21,32))
+    u,w=s.symbols('u w',real=True)
+    loss=sum((u+w*x)**2 for x in [-2,-1,1,2])+10*(u+w-1)**2+5*(u-w-1)**2
+    V=s.solve([s.diff(loss,q) for q in (u,w)],(u,w))
+    v('09-TK003',V[u]+V[w]==s.Rational(37,45))
+    v('09-PD002',sum(q*q for q in [0,0,0,2])==sum(q*q for q in [-1,1,1,1])==4)
+    vals=[]
+    for ys in set(permutations([0,0,2,5])):
+        if ys.index(5) not in (1,2) or ys.index(2) not in (2,3):
+            continue
+        h=sum(x*y for x,y in zip([-2,-1,1,2],ys))
+        vals.append((F(67,4)-F(h*h,10),h))
+    v('09-JS003',min(vals)==(F(173,20),9) and max(vals)==(F(333,20),-1))
+    for a,b in product(range(-5,6),repeat=2):
+        if a<=b: continue
+        cd=F(a-b)
+        for i in range(1,6):
+            c=F(a+b,2)+cd*F(i,12)
+            u=c-F(a+b,2)
+            f=F((a-b)**2+(a-c)**2+(b-c)**2,3)
+            v('09-PD006',f==cd*cd/2+F(2,3)*u*u and cd*cd/2<f<2*cd*cd/3)
+    return n
+
+R15_ROW_SHA={'01-JS010': '6146b6b7e8bd6d6330fb0dc06acc583fbd502125ce4598669e967431dded850f', '01-PD003': '3f2ff7071aa78e35bb8aa8a6778efbc64d4483548d09f943133bae4248e8492c', '01-PD004': '7d7b5881ce9196f066f545a573ad105d06213c8c2124533c01438635f337de47', '01-PD007': 'b61e088ebfa4f8ad7deab51b64a78e0a7c801c9162d840b75558e5ffea027c2f', '01-TK004': 'e1f2213343df3bc7fab165aec8058ebc1c41eaa1fbfcfe7307546a2e3903e768', '01-XZ008': '82f7877d2a633b6cf7f347a5bf54e08d2676e1099396a4cd31901730cbd80d5d', '01-ZM007': 'f4a76c44af72576e555f002acdae697cdfced117eae46700d2a212b357aefebe', '02-JS010': 'bf2e037b3d0bfebf8226d19524fc7f0199c403bddf63565df6fa9e90b2708d5c', '02-PD008': '8c31d7499b701f652f5be422f83c43e38999919a89c078fc9796581df0341ad4', '02-PD012': '6d1b580d0f0eda1c649b0db74664a152b6278c47a23140a441d75f745317d556', '02-TK007': 'eb940f7567caa1407fd2e35f7ef6f18ae70cbd6aa1e830017e11b9456144c9cc', '02-XZ007': '10c48423ef01939e85d860c59684afff0aff9bf9f292ada1cd93ed5cd40273a1', '02-XZ012': '563ebcefb8cab74d84bc4f0e753b384878af339d43f0e36a77c8b94bb8494baa', '02-ZM007': '0c8324ed9f168fa54972008ec06b66816ab7e61b07ccf794fcfc705310d7a45b', '03-PD011': 'cc6f4870cd590f4e92f3c99be77015d0106996f2631c9570595e081061a3b18a', '03-TK002': '971594d70b76a1f1d6eea270acd239539a27d01fe4b5aca315a0ecbf609100ef', '03-XZ005': '09a666e79e7b37a80034132729ac1810423fed830def4562fa3e826c43ebbcd6', '03-XZ007': '1dc52306e317c799f95f13113059dbf3696f4a839735a06fcd286f2f4d9ce02d', '03-ZM003': 'a48818cbeb055fd8aa677e594217fb56230001c5534f2fed564add49fb9b304a', '03-ZM006': '1c3d298013769d6a295f73fe7e936ea1bef08f4441a1ee6961e244154ff0979d', '04-JS001': '9d20e19cbdbc87e7f1021aaa1f41b0a1dbca48844f42ab341cfdd2c4487e657c', '04-JS003': 'e5b869b1473ed5efcf07d094daffe66315d77dff31e09ca110dcacec2de6f367', '04-JS005': '1f8362f638777475f98e8d938896a6ff51790fb7dbd7b0ca344342806fd26ff5', '04-PD001': '71ae92c8efd2fcc7be736061f9ddc76bb9c97a21be67f5cbadf2a3a8aa35804f', '04-PD008': '96c40e634dadda5858314db2a4876ef839649d1522e17eb4477e45a6c848db28', '04-ZM012': '1ee6305e0e4d92f3b30cad4b3bc04d903e5958427b85038db0253ae3b3ec0b14', '05-JS001': '0473465526eb1514a9f92c8a6b1d7a354d2297fc4eccc20befc89868f451d7cd', '05-TK007': '2bcb62ec062658f24a328438a12cbda3c07f3b087ae87a04c250a51d4092fd8f', '05-XZ001': 'c104a64b0b7844f156097e7270470d9e282598a6ddc3c505146c34d264dd1ddf', '05-XZ008': '8c9bacd2703e60bc86e57eff8456932955d97f4b26884bf2386330a5eb258354', '05-ZM005': 'ab2d1880ad64190ecf9389ce8c73d9a61ea886f3431f10ceb6efe5990c0608e1', '05-ZM007': '619716c580397d94379b2caf8cca5180575738ba70b63d5d9e44417974207430', '06-JS010': '2e28b0e9da8f26e3ccbde47f0b5937c847cb06650b3dd48b2d396e77cb1a4383', '06-PD003': 'ea9ef8038608bb8dde0ccb50865ab64800ea4d00e7697901e373a393cee458b2', '06-TK008': '4e0ef13979423bb76803269eb5bb9cac8286564ae21f2e818c9e6c2ce6166094', '06-XZ010': '034c4525c993110523bf5e4f3d6ae5dfba7f4bf867a9e9d95b2631789f5e4fb5', '06-ZM007': '6bc05b89afecf7525834dac0a6abe964615f78a7594d0a4f4ca74bb39c8e7348', '06-ZM008': 'b4ea558016fe7122bb5ee71ea7cf608a8bff66d5bd2eb3df8e45c28d6746b6b3', '06-ZM010': 'e8ffcfcc0f39f74d94db2afa70ba3fe5c01a92d59f4144e151f402c54ebffd45', '07-JS013': '2e7b6aa2d055b90c6106c0b2a45d889bf6e65487a04de06ee42a935656a1d16a', '07-PD009': '61d3211c35432370258208ed3a9499240e122f99eb039b79c3f40578a52db6ca', '07-PD012': '5c4660159ce64a8f2456b2dcfcf50b89a4a6aa26cf390cff7d3dd4374dea7370', '07-PD014': '2fe829c1c235f9e5e216f7d7e39ed7eee60781f772ddff741abb63b7ac34d015', '07-TK008': '3df5060d72e0548aec8f524ed7b165029bed95100d5df83f6d4097a1870b4be2', '07-XZ008': 'd1249d52159c307fce618337a332d57198c9b0d81fdc30b4fb7a95f8aefa8721', '07-XZ014': '8dc48926d68a307a847ca44f8ecf382dac8aa36b5174befcdd5b2eeba7e182b9', '07-ZM004': '8ee33e0f8ac353dbf69bec74c430e22b51fc82911355a6dbf9b019e126ecc6df', '08-JS009': '44a97d831088bc73621512986d6e3c3d0338492c81b4d40af694b639c7c9f2b1', '08-TK003': '327c68797a5ce250a9a0af7dceba15cc5ba3d8ba9ff91fb36a17746fef8c29a4', '08-TK011': '73d2192906eb822d4b93da45289d76e1de57a5ee250caa910061d63cb4f70b5c', '08-XZ011': 'd64d07b02d77183d56984eaa198c8a321ab02449cc1b5d682ddabe74ec5a0f67', '08-ZM008': '043ea12523d1dfff508fc241b32fdb9a6cbb4bb7657f91f1fe470a2edb711e43', '08-ZM012': 'f508cd6e82a9735f2f91bdfa33c0cbb4e35dec5dfee39cccd89b7fc029303dd7', '09-JS003': 'c4cbc8015338e904bf6dea943da73539e932c0d12753bfc8db2a3c100c5e714e', '09-PD002': '607f35dd3bc0abe7235c5f9508720a5c40dec4eb62691910eb5f6b589ed97e1c', '09-PD006': 'a86372ad424819d3531daa096d29adb500f7f23dd15e5d3ba99fffb7ead5010f', '09-TK003': '0d268c0594dd0091359b018a3605eae67b760d44281042f26715bfa38719272c', '09-ZM003': 'ca85c5711fa5c35542df74f03b3221f8b5cd22ee36f8f1c92784fb3c7ebd9130', '09-ZM004': '85068e8ead3099962e03070fd1618f0fcb6bb3b9c8af9cbfa659e441f9dce59f'}
+
+def run_round15():
+    from fractions import Fraction as Q
+    from hashlib import sha256
+    from pathlib import Path
+    n=run_p15_ch12()
+    def check(i,ok):
+        assert i in R15_REPLACED and ok,i
+        n[i]+=1
+    p15_c34_checks(check)
+    n.update(verify_r15_c56())
+    n.update(verify_ch07_r15())
+    n.update(audit_p15c78())
+    a=Q(2,5)
+    for m in (1,100,112,113,1068,1069,1125,1500):
+        v=Q(9,m)
+        for s in (-Q(1,5),-Q(1,10),Q(0),-v/a):
+            check('05-XZ001',(v+s*s)*(v+a*a)-v*(a-s)**2==(a*s+v)**2)
+    check('05-XZ001',Q(9,1068)/(Q(9,1068)+a*a)>Q(1,20))
+    v=Q(9,1069)
+    check('05-XZ001',-Q(1,5)<=-v/a<=0 and v/(v+a*a)<=Q(1,20))
+    for s1,s2,b1,b2 in product((2,3,5),(2,4,7),(-3,0,2),(-4,0,2)):
+        b0=Q(s1*b1+s2*b2,s1+s2)
+        delta=s1*(b0-b1)**2+s2*(b0-b2)**2
+        check('09-ZM004',delta==Q(s1*s2,s1+s2)*(b1-b2)**2)
+        reflected=(b0-Q(s2,s1+s2)*(b1-b2),b0+Q(s1,s1+s2)*(b1-b2))
+        check('09-ZM004',s1*(reflected[0]-b0)**2+s2*(reflected[1]-b0)**2==delta
+            and Q(s1*reflected[0]+s2*reflected[1],s1+s2)==b0)
+    check('09-PD006',Q(4+1+1,3)==Q(2) and Q(4+4,3)==Q(8,3))
+    problem_file=Path(__file__).with_name('problems.txt')
+    rows={r.split('|')[0]:r for r in problem_file.read_text().splitlines() if r.strip()}
+    assert n.keys()<=R15_REPLACED
+    for i in sorted(n):
+        assert sha256(rows[i].encode()).hexdigest()==R15_ROW_SHA[i],(i,'题源已变动，请更新本题验算')
+    print(f'第十五轮：{len(n)} 道题通过 {sum(n.values())} 项检验。')
+    print('检查题号：'+', '.join(sorted(n)))
+    return n
+
+if __name__=='__main__':
+    run_round15()
