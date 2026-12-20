@@ -611,10 +611,13 @@ def audit_p2c78():
     seq=list(product(range(2),repeat=2))
     tails=[F(sum(sum(y)>=sum(z) for y in seq),len(seq)) for z in seq]
     verify("08-PD002",F(sum(v<=F(1,2) for v in tails),len(seq))==F(1,4))
-    for n in [3,4]:
-        for ds in product(range(3),repeat=n):
-            m=F(sum(ds),n); ss=sum((x-m)**2 for x in ds)
-            if ss: verify("08-PD004",(ds[0]-m)**2/(ss/(n-1))<=F((n-1)**2,n))
+    # 08-PD004 was replaced in batch 3. Check distributions of the retained count.
+    probs0=(F(1,4),F(1,4),F(1,4),F(1,4))
+    probs1=(F(1,2),F(0),F(1,2),F(0))
+    for n in (1,2,3,4):
+        for k in range(n+1):
+            coarse=lambda w: sum(__import__("math").prod(w[i] for i in z) for z in product(range(4),repeat=n) if sum(i<2 for i in z)==k)
+            verify("08-PD004",coarse(probs0)==coarse(probs1)==F(comb(n,k),2**n))
     def pearson(obs,ex):
         return sum(F((x-y)**2,y) for x,y in zip(obs,ex))
     verify("08-JS002",[pearson(x,y) for x,y in [((12,8,16,4),(10,10,10,10)),((20,16,4),(20,10,10)),((12,8,20),(10,10,20))]]==[8,F(36,5),F(4,5)])
@@ -731,3 +734,196 @@ if len(rows)>=180:
     counts.update(verify_ch09())
     assert counts.keys()<=rows.keys()
     print(f'分章附加精确复算：{sum(counts.values())} 项，覆盖 {len(counts)} 道。')
+
+
+def p3c34_checks(check):
+    from fractions import Fraction as F
+    from itertools import product, permutations
+    import sympy as s
+    x=s.symbols('x')
+    check('03-TK005',2*s.integrate(x*(1-x),(x,0,1))==s.Rational(1,3))
+    check('03-TK006', F(1,48)/(1-F(1,4)-F(2,8)-F(3,16))==F(1,15))
+    check('03-TK007',(F(9,16)-F(1,4))*(F(27,64)-F(1,8))==F(95,1024))
+    check('03-TK008',s.integrate(2*x**3,(x,0,1))==s.Rational(1,2))
+    check('03-XZ006',F(1,8)**2+F(3,8)**2==F(5,32))
+    check('03-XZ007',sum([F(1,4),F(5,12),F(1,12),F(1,4)])==1)
+    for k in range(-2,3):
+        check('03-XZ008',sum(i-j==k for i,j in product(range(3),repeat=2))==3-abs(k))
+    check('03-JS005',s.integrate(x**2,(x,0,1))+s.integrate(1-(x-1)**2,(x,1,2))==1)
+    m=(s.sqrt(13)-1)/4
+    check('03-JS006',s.simplify((m+2*m**2)/3)==s.Rational(1,2))
+    check('03-JS007',sum(F(i,10)*F(j,10-i) for i,j in permutations(range(1,5),2) if (i<3)!=(j<3))==F(293,504))
+    for n in range(2,21):
+        left=[sum((i==j)-(i==j+1) for i in range(1,n+1,2)) for j in range(n+1)]
+        right=[sum((i==j)-(i==j+1) for i in range(2,n+1,2)) for j in range(n+1)]
+        check('04-TK005',sum(a*b for a,b in zip(left,right))==-(n-1) and sum(a*a for a in left)==2*((n+1)//2) and sum(b*b for b in right)==2*(n//2))
+    for v in (0,1,2):
+        p=min(F(v,2),1)
+        check('04-XZ006',20*p-16*p*p<=F(25,4))
+    check('04-XZ007',sum(x**3*w for x,w in zip([-2,0,1],[F(1,6),F(1,2),F(1,3)]))==-1)
+    k=s.symbols('k',integer=True,positive=True)
+    T=k*(k+1)/2
+    check('04-JS005',s.summation(T/2**k,(k,1,s.oo))==4)
+    check('04-JS005',s.summation(T**2/2**k,(k,1,s.oo))==52)
+    check('04-JS007',s.integrate((x-s.Rational(1,2))**2,(x,s.Rational(1,2),1))-s.Rational(1,64)==s.Rational(5,192))
+    for n in range(2,8):
+        from math import comb
+        E=sum(F(comb(n,k),2)*sum(p**k*(1-p)**(n-k) for p in [F(1,4),F(3,4)])*(k-F(n,2))**2 for k in range(n+1))
+        check('04-JS006',E==F(n*n+3*n,16))
+
+
+
+def audit_p3c78():
+    from itertools import combinations,product
+    from fractions import Fraction as F
+    import sympy as s
+    p=s.symbols('p',positive=True)
+    L=p**7*(1-p)**7*(1+p)**4
+    assert s.factor(s.diff(L,p)/L-((7-3*p-18*p*p)/(p*(1-p)*(1+p))))==0
+    assert s.simplify((7-3*p-18*p*p).subs(p,(s.sqrt(57)-1)/12))==0
+    check=2
+    for a in [F(k,30) for k in range(-30,61)]:
+        var=(a/2+(1-a)/3)**2+(a/2)**2+2*((1-a)/3)**2
+        assert var-F(5,18)==(a-F(1,3))**2/2
+        check+=1
+    assert F(sum(sum(c)>=11 for c in combinations([1,2,5,9],2)),6)==F(1,3)
+    check+=1
+    for x,y,e,f in product(range(1,5),repeat=4):
+        d,g=x-e,y-f
+        assert F(d*d,e)+F(g*g,f)-F((d+g)**2,e+f)==F((f*d-e*g)**2,e*f*(e+f))
+        check+=1
+    u=[F(1,2),F(1,3),F(1,6)];v=u[::-1]
+    assert [sum(u[k:])+sum(v[:k])/2 for k in [3,2,1,0]]==[F(1,2),F(5,12),F(7,12),F(1)]
+    check+=1
+    t=s.symbols('t',positive=True)
+    for r in [s.Rational(1,2),s.Rational(1,4)]:
+        assert s.integrate(s.exp(-r*t)*r*s.exp(-r*t),(t,0,s.oo))==s.Rational(1,2)
+        check+=1
+    return check
+
+
+from fractions import Fraction as F
+from collections import Counter
+from itertools import product
+
+def verify_ch09_r3():
+    counts=Counter()
+    def ok(i,p):
+        assert p,i
+        counts['09-'+i]+=1
+    def mean(x):return sum(x,F())/len(x)
+    def fit(x,y):
+        m,n=mean(x),mean(y)
+        b=sum((a-m)*(c-n) for a,c in zip(x,y))/sum((a-m)**2 for a in x)
+        w=[c-n-b*(a-m) for a,c in zip(x,y)]
+        return b,w,sum(a*a for a in w)
+    def anova(groups):
+        x=sum((list(g) for g in groups),[])
+        w=sum(sum((y-mean(g))**2 for y in g) for g in groups)
+        b=sum(len(g)*(mean(g)-mean(x))**2 for g in groups)
+        k=len(groups)
+        return b,w,(b/(k-1))/(w/(len(x)-k))
+    # Recover prediction coefficients individually using unit-response datasets.
+    x=[-1,0,2,3]
+    cov=F()
+    for j in range(4):
+        y=[int(j==i) for i in range(4)]
+        beta,_,_=fit(x,y)
+        alpha=mean(y)-mean(x)*beta
+        cov+=(alpha+4*beta)*(alpha+F(1,6)*beta)
+    ok('TK005',cov==0)
+    for n in range(4,100):
+        ok('TK006',(F(2*(n-2),n-3)==F(9,4))==(n==11))
+    x=[0,1,2,3]; y=[1+2*a+e for a,e in zip(x,[1,-1,-1,1])]
+    beta,_,sss=fit(x,y)
+    data=[v-4 for v in y]; t=[a-1 for a in x]
+    slope=sum(a*b for a,b in zip(t,data))/F(sum(a*a for a in t))
+    constrained=sum((a-slope*b)**2 for a,b in zip(data,t))
+    ok('XZ005',beta==2 and slope==F(5,3) and constrained-sss==F(10,3))
+    for offset in range(-2,3):
+        groups=[[0,1,2],[offset,2+offset,5+offset],[1,2,3]]
+        b,w,ft=anova(groups)
+        c,d,g=anova([[32+F(9,5)*e for e in vals] for vals in groups])
+        ok('XZ006',(c,d,g)==(F(81,25)*b,F(81,25)*w,ft))
+    a=anova([[0,2]*2,[4,8]*3]); b=anova([[0,2]*3,[4,8]*2])
+    ok('PD005',a==(60,28,F(120,7)) and b==(60,22,F(240,11)))
+    # Square differences in units of d²=8/3; the standardized maximum is 4.
+    u=[0,0,1]
+    d2=F(8,3)
+    ok('PD006',max((a-b)**2*d2/F(2,3) for a,b in product(u,repeat=2))==4)
+    ok('PD006',3*sum((a-mean(u))**2 for a in u)*d2/2==F(8,3)>2)
+    groups=[[0,2],[1,3],[4,6]]
+    fitrss=fit([0,0,1,1,2,2],sum(groups,[]))[2]
+    puro=sum(sum((a-mean(g))**2 for a in g) for g in groups)
+    ok('JS005',fitrss-puro==F(4,3))
+    # Exact discriminant and two valid ordered data sets.
+    for p,q in [(1,4),(4,1)]:
+        groups=[[0,2],[p-1,p+1],[q-1,q+1]]
+        ok('JS006',anova(groups)[0]==12 and mean(sum(groups,[]))==2)
+    for t in [F(k,3) for k in range(-30,31)]:
+        f=anova([[0,2],[t,4]])[2]
+        ok('ZM005',f<=10 and (f==10)==(t==F(14,3)))
+    w=[3,-4,-1,2]; _,r,s=fit(x,w)
+    ok('ZM006',r==w and s==30 and r[0]**2==F(3,10)*s)
+    for y in product(range(4),repeat=4):
+        _,r,s=fit(x,y)
+        ok('ZM006',r[0]**2<=F(3,10)*s)
+    return counts
+
+def verify_round3_core():
+    from collections import Counter
+    from fractions import Fraction as Q
+    from itertools import product,permutations
+    from math import comb
+    import sympy as s
+    count=Counter()
+    def ck(i,v):
+        assert i in rows and v, i
+        count[i]+=1
+
+    # Enumerate with labeled balls: conditional on the middle two observed colors.
+    labels=range(5); red={0,1,2}
+    observed=[(a,b,c) for a,b,c in permutations(labels,3) if b in red and c in red]
+    total=[(a,x) for a,b,c in observed for x in labels if x not in (b,c)]
+    ck('01-TK006',Q(sum(a==x and a in red for a,x in total),len(total))==Q(1,9))
+    allowed=[p for p in permutations(range(4)) if p[0]==0 and p[3]!=1]
+    ck('01-TK008',Q(sum(abs(x.index(2)-x.index(3))==1 for x in allowed),len(allowed))==Q(1,2))
+    for a,b,c,d in [(1,Q(3,4),Q(2,3),Q(1,4)),(Q(6,7),Q(1,2),Q(1,3),Q(1,7))]:
+        ck('01-XZ005',a*b+c*d>a*c+b*d>a*d+b*c)
+    for p,q in product((Q(1,5),Q(1,3),Q(4,5)),repeat=2):
+        def post(u,v,which):
+            a,z,b=range(3)
+            original=list(product(range(2),repeat=2))
+            w0=lambda k,p:p if k else 1-p
+            return sum(w0(x,p)*w0(y,q)*w0(z,(p,q)[which]) for x,y in original for z in (0,1)
+                        if ((z,y) if which==0 else (x,z))==(u,v))
+        for u,v in product(range(2),repeat=2):
+            ck('01-PD005',post(u,v,0)==post(u,v,1)==(p if u else 1-p)*(q if v else 1-q))
+    ck('01-ZM007',all(Q(len({0,1,2}-{i}),3)==Q(2,3) for i in range(3)) and all(Q(len({0,1,2}-{i,j}),3)==Q(1,3) for i,j in [(0,1),(0,2),(1,2)]))
+    for i in range(4):
+        ck('01-ZM008',sum(Q(1,4) if b in [(0,1),(2,3)] else Q(1,8) for a in range(4) for c in range(a+1,4) for b in [(a,c)] if i in b)==Q(1,2))
+    x=s.symbols('x',real=True)
+    ck('02-TK005',s.integrate(s.Rational(4,5),(x,s.Rational(17,16),s.Rational(27,16)))==s.Rational(1,2))
+    ck('02-XZ005',s.integrate(s.Rational(1,3),(x,-s.Rational(1,4),s.Rational(5,4)))==s.Rational(1,2))
+    for u,w in [(Q(1),Q(1,4)),(Q(1,4),Q(3,8)),(Q(0),Q(1,2))]:
+        ck('02-JS005',(Q(1,2)+u/4)/(1+2*u)==w)
+    ck('05-JS005',s.integrate(1,(x,7*s.pi/4,2*s.pi))/(2*s.pi)==s.Rational(1,8))
+    # Verify the pooled sum of squares by direct expansion for small integer samples.
+    for arr in product(range(-2,3),repeat=3):
+        a,b,c=arr
+        old=Q(a+b,2); new=Q(a+b+c,3)
+        direct=sum((v-new)**2 for v in arr)
+        ck('05-JS007',direct==sum((v-old)**2 for v in arr[:2])+Q(2,3)*(c-old)**2)
+    p=Q(1,4)
+    ck('05-JS008',sum(comb(3,k)*p**k*(1-p)**(3-k) for k in (2,3))==Q(5,32))
+    R=[z for z in product(range(3),repeat=4) if max(z)-min(z)==2]
+    ck('06-TK007',Q(sum(sum(z)==4 for z in R),len(R))==Q(9,25))
+    cnt=verify_ch09_r3()
+    assert cnt.keys()<=rows.keys()
+    count.update(cnt)
+    p3c34_checks(ck)
+    return sum(count.values())+audit_p3c78(),len(set(count)|{'07-JS005','07-XZ006','08-JS005','08-ZM006','08-XZ006','08-JS006'})
+
+if len(rows)>=360:
+    _n3,_k3=verify_round3_core()
+    print(f'第三批新增精确复算：{_n3} 项，覆盖 {_k3} 道。')

@@ -55,11 +55,14 @@ def write_tex(rows, out):
             chapter=[(i,r) for i,r in rows.items() if r[:2]==(c,typ)]
             if not chapter: continue
             if len(chapter)>1:
-                q.append(r'\section*{'+kind+'}')
-                a.append(r'\section*{'+kind+'}')
-            for i,(_,_,_,g,t,s,o,key,k,p) in sorted(chapter):
+                if typ!='XZ':
+                    q.append(r'\Needspace{10\baselineskip}\section*{'+kind+'}')
+                a.append(r'\Needspace{13\baselineskip}\section*{'+kind+'}')
+            for number,(i,(_,_,_,g,t,s,o,key,k,p)) in enumerate(sorted(chapter)):
                 if typ=='XZ':
                     q.append(r'\par\medskip\noindent\begin{minipage}{\linewidth}')
+                    if number==0 and len(chapter)>1:
+                        q.append(r'\section*{'+kind+'}')
                 q.extend([rf'\Problem{{{i}}}{{{t}}}{{'+(kind+' · ' if len(chapter)==1 else '')+('压轴' if g=='H' else '较难综合')+'}',s+r'\par'])
                 if typ=='XZ':
                     for j,v in zip('ABCD',o.split('@')):
