@@ -91,3 +91,6 @@
 
 
 本轮继续第三卷《赋值域的模型论》：译编并扩写 Rideau-Kikuchi 原稿 §3.1，涵盖多项式商差、简单根与 Newton 型 Hensel 判据、互素因式提升、球完备/完备推出 Hensel 性、Hensel 化及泛性质、球完备与极大完备、球完备即时扩张及 Hensel 化即时性，并补充习题解析。原稿网页 PDF 文本抽取中命题 3.1.3(iii)、(x) 公式损坏，本轮未猜补；命题 3.1.5 证明的简单根条件按后续 Newton 论证校为导数剩余非零，正文已说明。源码提交 \`471e8d6\`；Actions [50532380429](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50532380429) 四文档实编、工件上传和 PDF 发布均成功，PDF 提交 \`d7714ca\`。赋值域 PDF 37 页 A4；日志无 Overfull、缺字或未定义控制序列，仍有原封面 Underfull hbox。新增证明尚未经独立数学终审或本轮逐页目视验收；§3.1 尚属选段译编，不代表原稿全节逐字译完。
+
+
+随后补译原稿引理 3.1.2 的球上商差稳定性。校勘发现该引理按抽取文本的原陈述，在正特征有反例：$P(X)=X^p-X$ 在赋值环上导数首项恒定，但两组商差首项不同。因此本轮仅在特征零下证明 (iv)$\\Rightarrow$(iii)，并保留任意特征下可核验的其他蕴涵及反例说明；未将原稿的无条件等价关系照抄。源码提交 56cc00a、证明澄清提交 a27b8bf；Actions [50604413908](https://github.com/jackxiang0329-source/ruoshui-academic-library/actions/runs/50604413908) 四文档实编、工件上传与 PDF 发布成功，PDF 提交 9177665。赋值域卷更新为 38 页 A4；最终日志无 Overfull、缺字或未定义命令，仍有封面 Underfull hbox。该校勘尚待对照原 PDF 页面图像复查，新增证明也未做独立数学终审或逐页视觉验收。
