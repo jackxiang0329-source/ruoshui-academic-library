@@ -55,7 +55,7 @@ def proof_paragraphs(value):
         cuts=[]
         for k,span in enumerate(spans):
             if k%2==0:
-                cuts.extend(pos+m.end() for m in re.finditer(r'[。！？](?![”’」）])',span))
+                cuts.extend(pos+m.end() for m in re.finditer(r'[。！？](?:[”’」』）】]+)?',span))
             pos+=len(span)
         if len(segment)<145 or len(cuts)<2:
             return segment
@@ -78,7 +78,7 @@ def write_tex(rows, out):
     for c,name in enumerate(NAMES,1):
         if not any(r[0]==c for r in rows.values()): continue
         q.append(r'\chapter{'+name+'}')
-        a.append(r'\chapter{第'+str(c)+r'章\quad '+name+'的解析}')
+        a.append(r'\chapter{第'+str(c)+r'章\quad '+('方差分析与回归（选读）' if c==9 else name)+'}')
         for typ,kind in TYPES.items():
             chapter=[(i,r) for i,r in rows.items() if r[:2]==(c,typ)]
             if not chapter: continue
@@ -96,7 +96,7 @@ def write_tex(rows, out):
                     for j,v in zip('ABCD',o.split('@')):
                         q.append(rf'\Option{{{j}}}{{{v}}}')
                     q.append(r'\end{minipage}\par')
-                a.extend([rf'\Solution{{{i}}}{{{t}}}',rf'\Part{{答案}}{{{key}}}',rf'\Part{{切入点}}{{{k}}}',rf'\ProofBody{{{proof_paragraphs(p)}}}'])
+                a.append(rf'\SolutionBlock{{{i}}}{{{t}}}{{{key}}}{{{k}}}{{{proof_paragraphs(p)}}}')
     for fname,lines in [('questions.tex',q),('answers.tex',a)]:
         (out/fname).write_text('\n'.join(lines)+'\n')
 
