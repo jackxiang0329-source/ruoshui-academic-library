@@ -122,8 +122,7 @@ def write_tex(rows, out):
                 else:
                     q.append(rf'\QuestionBlock{{{i}}}{{{t}}}{{{label}}}{{{stem}}}')
                 if typ=='XZ':
-                    for j,v in zip('ABCD',o.split('@')):
-                        q.append(rf'\Option{{{j}}}{{{v}}}')
+                    q.append(r'\ChoiceOptions'+''.join('{'+v+'}' for v in o.split('@')))
                     q.append(r'\end{minipage}\par')
                 a.append(rf'\SolutionBlock{{{i}}}{{{t}}}{{{key}}}{{{k}}}{{{proof_paragraphs(p)}}}')
     for fname,lines in [('questions.tex',q),('answers.tex',a)]:
@@ -181,15 +180,22 @@ def check_pdf(file, rows):
             assert set(actual)==expected_sections and set(actual.values())=={1}, actual
         positions={}
         page_lines=[]
+        option_loc=[]
         for page in doc:
             lines=[]
+            labels_at=[]
             for block in page.get_text('dict')['blocks']:
                 for line in block.get('lines',[]):
                     words=''.join(sp['text'] for sp in line['spans']).strip()
                     if abs(line['dir'][1])>.02 or not words: continue
                     x,y=line['bbox'][:2]
                     lines.append((y,x,words))
+                    if re.match(r'^[A-D][.．]',words):
+                        anchor=next(sp for sp in line['spans'] if sp['text'].strip())
+                        lx,ly=anchor['origin']
+                        labels_at.append((ly,lx,words))
             page_lines.append(sorted(lines))
+            option_loc.append(sorted(labels_at))
         for i in rows:
             for prefix in ['q:','a:']:
                 k=prefix+i
@@ -223,12 +229,22 @@ def check_pdf(file, rows):
                 found=''.join(strings[columns[0]:columns[1]])
                 assert re.sub(r'[\s：:]','',found).startswith('答案'+k),(i,found,k)
                 key_count+=1
+        grid_count=0
         for i,lines in grouped('q:'):
             if rows[i][1]!='XZ': continue
             labels=[(p,w[0]) for p,w in lines if re.match(r'^[A-D][.．]',w)]
-            assert [v for p,v in labels]==list('ABCD') and {p for p,v in labels}=={positions['q:'+i][0]},(i,labels)
+            assert sorted(v for p,v in labels)==list('ABCD') and {p for p,v in labels}=={positions['q:'+i][0]},(i,labels)
+            page,y=positions['q:'+i]
+            candidates=[(ly,lx,w) for ly,lx,w in option_loc[page] if ly>y]
+            pos={k:next((ly,lx) for ly,lx,w in candidates if w.startswith(k)) for k in 'ABCD'}
+            (ay,ax),(by,bx),(cy,cx),(dy,dx)=(pos[k] for k in 'ABCD')
+            if bx-ax>50:
+                assert abs(ay-by)<3 and abs(cy-dy)<3 and cy-ay>7 and abs(ax-cx)<2 and abs(bx-dx)<2,(i,pos)
+                grid_count+=1
+            else:
+                assert ax-3<min(bx,cx,dx)<=max(bx,cx,dx)<ax+3 and ay<by<cy<dy,(i,pos)
             choice_count+=1
-        return dict(pages=len(doc),reciprocal_links=len(found_links),section_links=len(expected_sections),solution_groups=sol_count,objective_printed_keys=key_count,choice_blocks=choice_count)
+        return dict(pages=len(doc),reciprocal_links=len(found_links),section_links=len(expected_sections),solution_groups=sol_count,objective_printed_keys=key_count,choice_blocks=choice_count,choice_two_columns=grid_count)
 
 def main():
     rows=load()

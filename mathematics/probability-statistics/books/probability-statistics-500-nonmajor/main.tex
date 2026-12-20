@@ -81,6 +81,25 @@
  \vspace{4pt}}
 \newcommand{\Option}[2]{\par\addvspace{6pt}\noindent\hangindent=2.2em\hangafter=1%
  \makebox[2.2em][l]{\textbf{#1．}}#2\par}
+% Follow the upper calculus volume: two generous columns only for short options.
+\newsavebox{\choicewidthbox}
+\newif\iflongchoice
+\newcommand{\MeasureChoice}[1]{%
+ \sbox{\choicewidthbox}{#1}%
+ \ifdim\wd\choicewidthbox>.31\linewidth\longchoicetrue\fi}
+\newcommand{\ChoiceCell}[2]{\makebox[.435\linewidth][l]{%
+ \makebox[2.2em][l]{\textbf{#1．}}#2}}
+\newcommand{\ChoiceOptions}[4]{%
+ \par\addvspace{7pt}%
+ \begingroup\longchoicefalse
+ \MeasureChoice{#1}\MeasureChoice{#2}\MeasureChoice{#3}\MeasureChoice{#4}%
+ \iflongchoice
+   \Option{A}{#1}\Option{B}{#2}\Option{C}{#3}\Option{D}{#4}%
+ \else
+   \noindent\ChoiceCell{A}{#1}\hfill\ChoiceCell{B}{#2}\par
+   \nobreak\vspace{5pt}%
+   \noindent\ChoiceCell{C}{#3}\hfill\ChoiceCell{D}{#4}\par
+ \fi\endgroup\addvspace{3pt}}
 \newcommand{\Divider}[2]{\cleardoublepage\phantomsection\addcontentsline{toc}{part}{#1}%
  \thispagestyle{empty}\null\vfill
  \begin{center}
@@ -139,8 +158,8 @@
    {\fill[ink!72] (\x,\y) circle[radius=1.35pt];}
  \draw[gold,line width=.95pt] (18.8,7.2)--(31.2,2.9);
 \end{tikzpicture}\par
-\vspace{.30cm}
-{\noindent\color{muted}\small 左：概率密度示意\hfill 右：散点与拟合直线示意\par}
+\vspace{.22cm}
+{\noindent\color{muted}\small 概率密度\hfill 散点与拟合直线\par}
 \vfill
 {\noindent\color{gold}\rule{19mm}{.9pt}\par}
 {\noindent\sffamily\Large\color{ink}三千弱水杂谈\par}
