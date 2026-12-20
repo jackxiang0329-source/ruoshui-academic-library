@@ -279,7 +279,7 @@ def round3_choice_contents():
         '1-XZ006': '8efc69ccf44c67e88ce3',
         '1-XZ007': '36acd46fb9b153704d77',
         '1-XZ008': 'e45dfc99e5b096e9f248',
-        '1-XZ009': '8286d309c7b354f725dc',
+        '1-XZ009': '3cc7b74bcf71af04fceb',
         '1-XZ010': '65522b2d8a3a49b6a03d',
         '1-XZ011': '4f5d1010d013b6273719',
         '1-XZ012': '82d5ec012e664064d932',
@@ -304,7 +304,7 @@ def round3_choice_contents():
         '2-XZ015': 'e13152a0ad4fdbd9ff46',
         '2-XZ016': '7129fcaaeaa0765f95a6',
         '2-XZ017': 'c3fd0f9f1e5bf2391fb7',
-        '3-XZ001': 'b6f3c80f7e9f116f66cf',
+        '3-XZ001': 'e3546c390c073814e7b7',
         '3-XZ002': '0117e9f26dc00513d633',
         '3-XZ003': 'ca18c0ac97c1dad6170a',
         '3-XZ004': '2e9a26a541623dda1446',
@@ -331,7 +331,7 @@ def round3_choice_contents():
         '4-XZ006': 'a799d17e42b8a17f3091',
         '4-XZ007': '4a5b06b0ed4b54b09e99',
         '4-XZ008': '11047ff79b30ff58d689',
-        '4-XZ009': 'f0cdfa85fb90a97d7edf',
+        '4-XZ009': '583d9843f4cce63b6c19',
         '4-XZ010': 'ede6eacfa02db85a4d9a',
         '4-XZ011': '1ab7338a9948250f1929',
         '4-XZ012': '077f0539962fc7f168aa',
@@ -3096,6 +3096,186 @@ def round8_checks():
     _w8_5()(ck)
     return c
 
+
+def _wrapped9_n9c1():
+    def run(ck):
+     import sympy as s
+     import random,itertools
+     R=random.Random(41009); M=s.Matrix
+     for k in range(20):
+      B=s.eye(4) if k==0 else M(4,4,lambda i,j:R.randint(-3,3))
+      a,u,w,v=[B.row(i) for i in range(4)]
+      b=a+6*u;c=a+u-v+2*w;d=c+10*v
+      ck('1-TK005',all(int(i)%4==0 for i in a+b-c-d) and M.vstack(a,b,c,d).det()==120*B.det())
+     x=s.symbols('x');P=(x+1)*(x-1)*(x-4)
+     def D(k):return M([[x,0,s.sqrt(2)],[0,x-2,s.sqrt(3)],[s.sqrt(2),s.sqrt(3),x-k]]).det()
+     ck('1-XZ009',s.expand(D(2)-P)==0)
+     Q=s.Poly(D(3),x)
+     ck('1-XZ009',Q.count_roots(-s.oo,0)==Q.count_roots(1,2)==Q.count_roots(2,s.oo)==1)
+     for n in (1,3,5):
+      for k in range(8):
+       B=M(n,n,lambda i,j:R.randint(-2,2));A=B-B.T
+       u,v=[M(n,1,lambda i,j:R.randint(-2,2)) for _ in range(2)]
+       a,b=R.randint(-3,3),R.randint(-3,3)
+       ck('1-PD003',(A+a*u*v.T+b*v*u.T).det()==(a+b)*(A+u*v.T).det())
+     ts={s.Rational(k,36) for k in range(145)}|{s.Rational(8,11),s.Rational(8,9)}
+     for t in ts:
+      pts=set();rim=set()
+      for e,f in itertools.product((-1,1),repeat=2):
+       d=1+2*e+f*t
+       if not d:continue
+       x,y=8*e/d,2*f*t/d
+       test=(x-2)**2+(y-1)**2-5
+       if test<=0:pts.add((x,y))
+       if test==0:rim.add((x,y))
+      ck('1-JS012',len(pts)==(1 if not t or s.Rational(8,11)<t<s.Rational(8,9) else 2) and len(rim)==int(t in (s.Rational(8,11),s.Rational(8,9))))
+    return run
+
+def _wrapped9_n9c3():
+    from fractions import Fraction as F
+    from itertools import product,combinations
+    import sympy as s
+    def run(ck):
+     p='3-TK006'
+     good={(d-6,36//d-6) for d in range(-36,37) if d and 36%d==0}
+     ck(p,len(good)==18)
+     for a,b in list(good)+list(product(range(-4,5),repeat=2)):
+      w=[2,-3,a,b]; E=s.zeros(4)
+      for i in range(4): E[i,i]=w[i]; E[i,(i+1)%4]=-w[i]
+      D=s.Matrix([list(E.row(i)-E.row(3)) for i in range(3)])
+      ck(p,(D.rank()==2)==((a,b) in good))
+     p='3-XZ001'
+     for i in range(-11,12):
+      t=F(i,12); col=[2,3,4+t,6-t]; rows=[[0,0,0,4],[2,0,1+t,2-t],[0,3,3,0]]
+      ck(p,list(map(sum,rows))==[4,5,6] and list(map(sum,zip(*rows)))==col and sum(v>0 for r in rows for v in r)==6)
+      opt=[]
+      for assign in product(range(3),repeat=3):
+       rem=[4,5,6]
+       for j,k in enumerate(assign):rem[k]-=col[j]
+       if rem[2]==0 and min(rem[:2])>0 and sum(rem)==col[3]:opt.append(assign)
+      ck(p,len(opt)==(2 if i==0 else 0))
+     p='3-PD003'
+     for vals in product((-1,0,1),repeat=4):
+      A=s.Matrix(2,2,vals); U=A**2; V=A**3
+      if U.rank()!=V.rank():continue
+      L=V.columnspace()+U.nullspace(); ck(p,len(L)==2 and s.Matrix.hstack(*L).rank()==2)
+     p='3-ZM003'
+     for cols in product(range(3),repeat=4):
+      A=s.Matrix([[1 for x in cols],list(cols)])
+      N=A.nullspace(); K=s.Matrix.hstack(*N)
+      for J in combinations(range(4),3):
+       I=[i for i in range(4) if i not in J]; ck(p,(A[:,I].rank()==A.rank())==(K[list(J),:].rank()==3))
+     A=s.Matrix([[1,1,1]]);ck(p,all(A[:,[i]].rank()==A.rank() for i in range(3)) and A.nullspace()[0][0]!=0)
+    return run
+
+def _wrapped9_n9c4():
+    from fractions import Fraction as F
+    from itertools import combinations,product
+    def run(ck):
+     for n in range(-4,23):
+      y=F(9-n,4); z2=4-y*y
+      ck('4-TK015',(z2>0)==(2<=n<=16) and 1+(y-2)**2+z2==n)
+     for i in range(51):
+      t=F(i,50); x,y=1+t,2-t
+      u,v=x/4,y/6; w=1-u-v
+      ck('4-XZ009',min(w,u,v)>=F(1,6) and (min(w,u,v)==F(1,6))==(t==1) and 4*u==x and 6*v==y)
+     for t in range(-4,5):
+      for a,b,c,d in product(range(-2,3),repeat=4):
+       ok=(a+c==0 and b+c*t+d==0)
+       exp=(a==-c and ((c!=0 and t==F(-b-d,c)) or (c==0 and b==-d)))
+       ck('4-JS012',ok==exp)
+     for s,t in product(range(-6,7),repeat=2):
+      y=(s,t,s+t,s-t)
+      for i,j in combinations(range(4),2):
+       ck('4-PD009', (y[i]==y[j]==0)==(s==t==0))
+     for i,j in combinations(range(4),2):
+      rows=[(1,0),(0,1),(1,1),(1,-1)]
+      a,b=rows[i];c,d=rows[j]; det=a*d-b*c
+      s,t=F(-b,det),F(a,det)
+      ck('4-PD009',a*s+b*t==0 and c*s+d*t==1)
+    return run
+
+def _wrapped9_n9c5():
+    def run(ck):
+        from itertools import permutations,product,combinations
+        from fractions import Fraction as F
+        from math import comb
+        import sympy as S
+        count=0; traces=[]
+        for p in permutations(range(4)):
+            for signs in product((-1,1),repeat=4):
+                M=S.zeros(4)
+                for i in range(4): M[i,p[i]]=signs[i]
+                if M==M.T and list(M.diagonal()).count(0)==2 and M.det()==1:
+                    count+=1;traces.append(M.trace())
+        ck('5-TK014',count==24 and set(traces)=={0})
+        b,c,s=S.symbols('b c s',real=True)
+        M=S.Matrix([[2,b],[b,5]]);u=S.Matrix([c,s]);v=S.Matrix([-s,c])
+        ck('5-TK021',S.expand((u.T*M*u-v.T*M*v)[0])==-3*c**2+4*b*c*s+3*s**2)
+        ck('5-TK021',M.det()==10-b**2 and 10-F(7,4)==F(33,4))
+        for n in range(3,9):
+            for k in range(2,n):
+                M=S.Matrix(n,n,lambda i,j: 1 if i==j else (i+j)%5-2)
+                x=S.Matrix([1-2*(i%3) for i in range(n)])
+                vals=sum((x.extract(U,[0]).T*M.extract(U,U)*x.extract(U,[0]))[0] for U in combinations(range(n),k))
+                ck('5-PD011',vals==comb(n-2,k-2)*((x.T*M*x)[0]+F(n-k,k-1)*x.dot(x)))
+                r=-(F(1,k-1)+F(1,n-1))/2
+                ck('5-PD011',1+(k-1)*r>0>1+(n-1)*r and 1-r>0)
+        # Test compression with fixed non-eigenvectors in orthogonal rational bases.
+        for n in range(2,8):
+            d=S.Matrix(range(1,n+1));Q=S.eye(n)-2*d*d.T/d.dot(d)
+            B=S.Matrix(n,n,lambda i,j: 3 if i==j else (i+j)%7-2); A=Q*B*Q.T
+            ck('5-PD016',Q.T*Q==S.eye(n) and A.trace()==3*n)
+            for j in range(1,n):
+                V=Q[:,j:]; ck('5-PD016',(V.T*A*V).trace()==(n-j)*3)
+        for a in range(-6,5):
+            for b in range(a+1,7):
+                m=F(2*a+b,3)
+                ck('5-PD016',a*(b-m)/(b-a)+b*(m-a)/(b-a)==m)
+        for a in sorted({F(1,3),F(3,5),F(13,5)}|{F(i,30) for i in range(10,79)}):
+            b=(13-5*a)/2;c=(3*a-1)/2
+            def h(k): return a*(-2)**k+b+c*3**k
+            ck('5-JS003',min(a,b,c)>=0 and h(0)==6 and h(1)==5 and h(2)==2+15*a)
+            ck('5-JS003',h(3)-h(2)==h(2)-11 and all(h(k+1)>h(k) for k in range(2,101))==(h(2)>11))
+    return run
+
+def _wrapped9_n9c6():
+    def run(ck):
+     import sympy as s
+     M=s.Matrix
+     for t in [s.Rational(k,2) for k in range(-12,13)]:
+      D=M([[1,0,1],[1,2*t,t*t],[t*t,2*t,1]])
+      ck('6-TK005',D.rank()==(2 if t in [-1,0,1] else 3))
+      if D.rank()==2:
+       u=M([0,1,0]) if not t else M([1,0,-1])
+       ck('6-TK005',D*u==s.zeros(3,1))
+     A,B,C=s.symbols('A B C'); H=M([[A,B],[B,C]]); L=M([[-1,3],[-1,-1]])/2
+     ck('6-TK009',s.linsolve(list(L.T*H*L-H),(A,B,C))==s.FiniteSet((C/3,0,C)))
+     F=M([[-1,0],[0,1]]); G=M([[-1,2],[0,1]])
+     ck('6-PD005',F**2==G**2==s.eye(2))
+     ck('6-PD005',s.linsolve(list(F.T*H*F-H)+list(G.T*H*G-H),(A,B,C))==s.FiniteSet((0,0,C)))
+     lo=s.Rational(1,5); hi=s.Rational(7,10)
+     def row(t): return M([[s.Rational(6,5)-t,t,s.Rational(7,10)-t]])
+     for x in range(5):
+      for y in range(6):
+       for z in range(5):
+        v=M([x,y,z])
+        ck('6-JS006',((row(lo)-row(hi))*v==M([0]))==(y==x+z))
+     ck('6-JS006',[(row(t)*M([2,0,1]))[0] for t in (lo,hi)]==[s.Rational(5,2),1])
+    return run
+
+def round9_checks():
+    c=Counter()
+    def ck(k,cond):
+        assert k in rows and bool(cond),k
+        c[k]+=1
+    _wrapped9_n9c1()(ck)
+    _wrapped9_n9c3()(ck)
+    _wrapped9_n9c4()(ck)
+    _wrapped9_n9c5()(ck)
+    _wrapped9_n9c6()(ck)
+    return c
+
 if __name__=='__main__':
     data();round2_baseline_revisions();round2_new();round3_choice_contents();round3_revised();round4_revised()
     print(f'{sum(count.values())} 个独立符号/整数复算与选项断言，涉及 {len(count)} 个题号。未列题目以逐题审校表为准。')
@@ -3106,3 +3286,5 @@ if __name__=='__main__':
     print('第七批改题实跑断言：'+'、'.join(str(v) for v in round7_checks()))
     r8=round8_checks()
     print(f'第八批新增精确断言：{sum(r8.values())} 项，涉及 {len(r8)} 道')
+    r9=round9_checks()
+    print(f'第九批新增精确断言：{sum(r9.values())} 项，涉及 {len(r9)} 道')
