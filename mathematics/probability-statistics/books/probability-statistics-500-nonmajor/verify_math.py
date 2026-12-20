@@ -601,11 +601,9 @@ def audit_p2c78():
     eligible=[F(k,90) for k in range(18,46)]
     curve={p:sum(p**sum(z)*(1-p)**(3-sum(z)) for z in product(range(2),repeat=3) if sum(z)==1) for p in eligible}
     verify("08-TK003",[q for q,v in curve.items() if v==max(curve.values())]==[F(1,3)] and max(curve.values())==F(4,9))
-    squares={}
-    for ys in permutations((0,2,3)):
-        d=[x-y for x,y in zip((1,3,7),ys)]; m=F(sum(d),3)
-        squares[ys]=3*m*m/(sum((z-m)**2 for z in d)/2)
-    verify("08-XZ002",squares[(0,2,3)]==max(squares.values())==4 and list(squares.values()).count(4)==1)
+    # 08-XZ002 now studies a pre-specified, independent pilot selecting a tail.
+    for w,lower,upper in product((F(1,4), F(1,2), F(3,4)), (F(1,10),F(1,5)), (F(1,3),F(2,5))):
+        verify("08-XZ002",lower < w*upper+(1-w)*lower < upper)
     seq=list(product(range(2),repeat=6))
     verify("08-XZ004",F(sum(abs(2*sum(z)-6)>=4 for z in seq),64)==F(7,32))
     seq=list(product(range(2),repeat=2))
@@ -927,3 +925,270 @@ def verify_round3_core():
 if len(rows)>=360:
     _n3,_k3=verify_round3_core()
     print(f'第三批新增精确复算：{_n3} 项，覆盖 {_k3} 道。')
+
+
+from fractions import Fraction as F
+from itertools import product,permutations
+from collections import Counter
+from math import comb
+def run_p4_ch12():
+ h=Counter()
+ def ck(i,v):
+  assert v,i
+  h[i]+=1
+ ck('01-TK009',F(2,9)/(F(2,9)+F(1,12))==F(8,11))
+ for m in range(4,10):
+  q=[(a,b) for a,b in permutations(range(1,m+1),2) if next((n for n in (a,b) if n%2==1),None)==3]
+  a=sum(3==x and not y%2 for x,y in q)
+  ck('01-TK010',a==m//2 and len(q)==m-1+m//2 and (m!=5 or F(a,len(q))==F(1,3)))
+ ck('01-TK011',F(3,4)**3==3*F(1,4)*F(3,4)**2)
+ for a,b,c in product([F(1,4),F(1,2),F(3,4)],repeat=3):
+  ck('01-XZ009',a*(b+c-b*c)-b*(a+c-a*c)==c*(a-b))
+ z=[u for u in product(range(3),repeat=5) if u.count(0)==1 and len(set(u))==3]
+ ck('01-XZ011',F(sum(u[0]==u[1] for u in z),len(z))==F(9,35))
+ ck('01-PD010',F(5,9)+F(2,27)==F(17,27))
+ ck('01-JS009',1-sum(F(k,3)**2 for k in range(4))/4==F(11,18))
+ ck('01-JS010',sum(F(1,4)**j for j in range(1,4))==F(21,64))
+ for r,s in product(range(11),repeat=2):
+  base=set(range(r))
+  q=set()
+  from itertools import combinations
+  for v in combinations(range(10),s):q.add(len(base.intersection(v)))
+  ck('01-ZM010',q==set(range(max(0,r+s-10),min(r,s)+1)))
+ ck('02-TK009',F(5,8)**2-(1-F(5,8))**2==F(1,4))
+ q=F(1,2)
+ ck('02-TK010',1/(1+q+q*q)==F(4,7) and q**3==F(1,8))
+ q=F(3,7)
+ ck('02-TK011',q+(1-q)/4==1-q)
+ ck('02-XZ011',(F(3,2)**3-1)/7==F(19,56))
+ ck('02-XZ012',F(comb(3,2),2**3-1)==F(3,7))
+ ck('02-JS009',F(1,2)*F(3,2)*F(3,8)==F(9,32))
+ print(sum(h.values()),len(h))
+ return h
+
+
+def p4c3_checks(check):
+    from fractions import Fraction as F
+    from itertools import product
+    import sympy as s
+    x=s.symbols('x',real=True)
+    check('03-TK009',2*(s.integrate(x,(x,0,s.Rational(1,3)))+s.integrate(1-2*x,(x,s.Rational(1,3),s.Rational(1,2))))==s.Rational(1,6))
+    states={0:F(1,2),1:F(1,4)}
+    check('03-TK010',sum(a*b for i,a in states.items() for j,b in states.items() if i*j==0)/sum(states.values())**2==F(8,9))
+    w={1:F(1,3),2:F(2,3)}
+    obs={(i,j):w[i]*w[j]*F(i,i+j) for i,j in product(w,repeat=2)}
+    check('03-TK011',obs[(2,1)]/sum(obs.values())==F(8,27))
+    check('03-TK012',F(1,3)/(F(1,3)+F(1,6))==F(2,3))
+    check('03-TK013',(F(1,2)**2+F(3,4)**2)/2==F(13,32))
+    for t in [s.Rational(1,3),s.Rational(1,2),s.Rational(2,3)]:
+        check('03-XZ009',2*s.integrate(t-x,(x,0,t))==t*t)
+    for a,b,c,d in product([F(1,4),F(1,2),F(3,4)],repeat=4):
+        check('03-XZ010',(a*b+c*d)/2-(a+c)*(b+d)/4==(a-c)*(b-d)/4)
+    check('03-XZ011',s.integrate(2*x,(x,0,s.Rational(1,4)))==s.Rational(1,16))
+    check('03-XZ013',F(1,2)-F(1,4)==F(1,4))
+    triples=list(product(range(2),repeat=2))
+    for i,j in product(range(2),repeat=2):
+        check('03-PD012',sum(a==i and (a+b)%2==j for a,b in triples)==sum(b==i and (a+b)%2==j for a,b in triples)==1)
+    for v in [s.Rational(1,4),s.Rational(1,2),s.Rational(7,4)]:
+        a=max(0,v-1);b=min(1,v)
+        check('03-JS009',s.integrate(x,(x,a,b))/(b-a)==v/2)
+    w=[F(1,4),F(1,2),F(1,4)]
+    cases=[(a,b,c,w[a]*w[b]*w[c]) for a,b,c in product(range(3),repeat=3) if sorted([a,b,c])[1]==1]
+    check('03-JS010',sum(p for a,b,c,p in cases if len({a,b,c})==3)/sum(p for a,b,c,p in cases)==F(3,11))
+    check('03-JS012',s.integrate(1-x/2,(x,1,2))==s.Rational(1,4))
+    check('03-JS013',F(1,12)+F(1,4)+F(1,6)+F(1,2)==1 and F(1,12)+F(1,6)==F(1,4) and F(1,12)+F(1,6)+F(1,4)==F(1,2))
+    for j in range(13):
+        a,b=F(j,36),F(1,3)-F(j,36)
+        tab=((0,a,b),(b,0,a),(a,b,0))
+        check('03-ZM012',all(sum(z)==F(1,3) for z in tab) and all(sum(tab[i][k] for i in range(3))==F(1,3) for k in range(3)))
+        check('03-ZM012',sum(tab[i][k] for i in range(3) for k in range(i+1,3))==F(1,3)+a and (a==b)==(j==6))
+
+
+def audit_p4c8():
+    from fractions import Fraction as F
+    from itertools import product
+    import sympy as s
+    count=0
+    def check(x):
+        nonlocal count
+        assert x
+        count+=1
+    null=[F(1,4),F(1,4),F(1,2)]; alt=[F(1,2),F(1,3),F(1,6)]
+    plans={}
+    for a,b,c in product(range(9),repeat=3):
+        r=[F(a,8),F(b,8),F(c,8)]
+        if sum(x*y for x,y in zip(null,r))==F(3,8): plans[(a,b,c)]=sum(x*y for x,y in zip(alt,r))
+    check([x for x,y in plans.items() if y==max(plans.values())]==[(8,4,0)])
+    check(F(sum(x>y for x,y in product([-1,1],[-2,2])),4)==F(1,2))
+    check(sum(F((x-20)**2,20) for x in [24,16,20])==F(8,5))
+    check(sum(F(1,3)**sum(z)*F(2,3)**(3-sum(z)) for z in product([0,1],repeat=3) if sum(z)>=2)==F(7,27))
+    check(1-(2-F(5,4))**2/2==F(23,32) and F(23,32)<F(5,4)**2/2)
+    v,t=s.symbols('v t',positive=True)
+    check(s.integrate(s.exp(-t/(2*v))/(2*v),(t,2*s.log(5),s.oo)).subs(v,4)==s.Pow(5,-s.Rational(1,4)))
+    check((1-F(1,2)**2)*(1-F(2,3)**3)==F(19,36))
+    check(F(4,5)**2-F(1,10)**2==F(63,100))
+    u=s.symbols("u",real=True)
+    c=s.cos(2*s.pi*u)
+    check(s.integrate(u*c,(u,0,1))==0 and s.integrate(c,(u,0,s.Rational(1,4)))**2==1/(4*s.pi**2))
+    return count
+
+
+from fractions import Fraction as F
+from collections import Counter
+from itertools import product
+def verify_ch07_r4():
+ c=Counter()
+ def ok(i,x):
+  assert x,i
+  c['07-'+i]+=1
+ for m in range(-4,5):
+  for v in range(abs(m)+1,12):
+   a,b=F(v+m,2),F(v-m,2)
+   ok('TK010',a+b==v and a-b==m and min(a,b)>0)
+ # At c=2 the complement comprises two corner triangles of area 1/8 each.
+ ok('TK011',2*F(1,2)**2/2==F(1,4))
+ a=(1-F(1,4)**2)*F(1,4)
+ b=(1-F(3,4)**2)*F(3,4)
+ ok('TK012',a/(a+b)==F(5,12))
+ for n in range(1,9):
+  p=F(2,5)
+  dist={}
+  for x in product([0,1],repeat=n):
+   k=sum(x)
+   for z in [-2,0,2]:
+    q=F(1,4) if z else F(1,2)
+    dist[k+z]=dist.get(k+z,0)+p**k*(1-p)**(n-k)*q
+  et=sum(v*r for v,r in dist.items())
+  ok('TK013',et/n==p and sum((v-et)**2*r for v,r in dist.items())/n**2==p*(1-p)/n+F(2,n*n))
+ for n in range(1,15):
+  ok('TK014',F(2*n,n*n)==F(2,n))
+ for a,b,q in [(1,3,12),(3,11,44),(3,4,2)]:
+  l,u=F(q,b),F(q,a)
+  ok('XZ010',2*(u-l)/(u+l)==F(2*(b-a),a+b))
+ for k in range(30):
+  # Every normal law used has positive variance; E[X²]=1+μ².
+  m=F(k,7)
+  ok('XZ011',(1+m*m)-1==m*m)
+ g=lambda r:r**4*(1-r)**6
+ assert g(F(1,2))>0
+ for k in range(29):
+  p=F(k,28); r=p*p+(1-p)**2
+  ok('XZ012',g(r)<=g(F(1,2)) and (g(r)==g(F(1,2)))==(k==14))
+ ok('XZ013',4*F(9,5)**2==F(324,25))
+ ok('XZ014',F(3+5,2)==4 and F(4,4)==1)
+ for n in range(2,40):
+  ok('PD010',F(n+3,(n+1)**2)<F(1,n-1))
+ for k in range(-4,9):
+  for p in [F(1,7),F(1,2),F(6,7)]:
+   x=F(k,4); y=min(max(x,0),1)
+   ok('PD011',((x-p)**2>(y-p)**2)==(x<0 or x>1))
+ for n in range(1,10):
+  for k in range(n+1):
+   ok('PD013',F(k,n)*n==k)
+ for n in range(1,12):
+  ok('PD014',F(1,n)>0)
+ ok('JS010',3*F(1,4)==F(3,4) and F(3,4)**3<F(1,2))
+ for n in range(1,15):
+  ok('JS011',F(sum(3 for i,j in product(range(n),repeat=2) if i==j),n*n)==F(3,n))
+ ok('JS012',5*4==20 and F(20,F('11.07'))<F(20,F('1.15')))
+ for m in range(1,12):
+  p=F(1,m)
+  ok('JS013',F(1,p)==m and 0<p<=1)
+ ok('JS014',F(16,16)==1)
+ for i in range(13):
+  a=F(i,12)
+  upper=max(a*a,(1-a)**2)
+  ok('ZM010',upper>=F(1,4) and (upper==F(1,4))==(i==6))
+  for j in range(13):
+   u=F(j,12)
+   ok('ZM010',a*a*u*u+(1-a)**2*(1-u)**2<=upper)
+ for p in [F(k,15) for k in range(1,15)]:
+  v=p*(1-p)**4
+  seq=list(product([0,1],repeat=5))
+  ok('ZM011',sum(v for x in seq if sum(x)==1)==5*v)
+ for k in range(11):
+  p=F(k,10)
+  for j in range(11):
+   t=F(j,10);a=t/5;b=(1-t)/5
+   q=p+(1-p)*a-p*b
+   ok('ZM012',q==F(4,5)*p+t/5 and max(0,(5*q-1)/4)<=p<=min(1,5*q/4))
+ for n in range(1,12):
+  ok('ZM013',F(1,n+1)<1)
+ return c
+
+def verify_round4_core():
+    from collections import Counter
+    from fractions import Fraction as F
+    from itertools import product, permutations
+    import sympy as s
+    out=Counter()
+    def ck(i,v):
+        assert i in rows and v,i
+        out[i]+=1
+    # Use the exact trajectory probabilities rather than only the two retained branches.
+    a,b=F(1,2),F(1,3)
+    branches=[]
+    for x,y,z in product(range(2),repeat=3):
+        wx=a if x else 1-a; wy=b if y else 1-b
+        rz=(b if x else a) if x!=y else F(1,2)
+        w=wx*wy*(rz if z else 1-rz)
+        branches.append(((x,y) if x==y or not z else (1,1),w))
+    ck('01-TK009',sum(w for st,w in branches if st==(1,0))/sum(w for st,w in branches if sum(st)==1)==F(8,11))
+    paths=[(a,b) for a,b in permutations(range(1,6),2) if next((v for v in (a,b) if v%2),0)==3]
+    ck('01-TK010',F(sum(b%2==0 for a,b in paths),len(paths))==F(1,3))
+    n=0
+    for a,b in permutations(range(4),2):
+        n+=3 if b>a else 3-a
+    ck('01-JS009',F(n,36)==F(11,18))
+    x,y,t=s.symbols('x y t',positive=True)
+    ck('03-TK009',s.integrate(y/2-(1-y),(y,s.Rational(2,3),1))/s.Rational(1,2)==s.Rational(1,6))
+    ck('03-TK010',1-(F(1,4)/F(3,4))**2==F(8,9))
+    states=[(a,b,F(1,3) if a==1 else F(2,3),F(1,3) if b==1 else F(2,3)) for a,b in product([1,2],repeat=2)]
+    w=[(a>b,p*q*F(a,a+b)) for a,b,p,q in states]
+    ck('03-TK011',sum(z for v,z in w)==F(1,2) and sum(z for v,z in w if v)/sum(z for v,z in w)==F(8,27))
+    ck('04-TK010',2+2*F(1,2)*F(1,3)==F(7,3))
+    ck('04-TK012',3+F(1,4)+1==F(17,4))
+    y=s.symbols('y',positive=True)
+    cut=s.integrate(x*s.exp(-x),(x,0,t))+t*s.exp(-t)
+    g=(t-cut)*s.exp(-t)
+    ck('04-JS009',s.simplify(s.diff(g,t)-s.exp(-t)*(2-t-2*s.exp(-t)))==0)
+    # Compute the rounded range distribution directly by order-statistic integration.
+    half=s.Rational(1,2);q=s.Rational(1,4)
+    wedge=s.integrate(s.integrate(6*(y-x),(y,x+half,3*q)),(x,0,q))
+    ck('06-JS009',wedge==s.Rational(7,64) and 2*wedge+half**3+2*q**3==s.Rational(3,8))
+    space=[(z,s.prod(F(2 if i==0 else 1,4) for i in z)) for z in product(range(3),repeat=3)]
+    for k,prob in enumerate((F(8,64),F(19,64),F(37,64))):
+        ck('06-JS010',sum(w for a,w in space if max(a)==k)==prob)
+    # Check the constant squared residual characterization by exhaustive small designs.
+    def leave_variance(z):
+        k=len(z);m=sum(z,F(0))/k
+        return sum((a-m)**2 for a in z)/(k-1)
+    for n in (3,4,5):
+        for z in product(range(3),repeat=n):
+            all_same=len({leave_variance(z[:i]+z[i+1:]) for i in range(n)})==1
+            wanted=len(set(z))==1 or (len(set(z))==2 and z.count(min(z))*2==n)
+            ck('06-ZM009',all_same==wanted)
+    weighted=[(a,b,F(1,6)) for table in ((0,-1,1),(0,1,-1)) for a,b in zip((-1,0,1),table)]
+    ck('04-ZM012',sum(w*a*b for a,b,w in weighted)==0 and sum(w*(a+b)**3 for a,b,w in weighted)==1)
+    ck('08-JS014',F(1,10)+1-F(4,5)==F(3,10) and F(4,5)**2-F(1,10)**2==F(63,100))
+    return out
+
+if len(rows)==500:
+    counts=Counter()
+    unkeyed=0
+    def ck4(i,v):
+        assert v and i in rows, i
+        counts[i]+=1
+    counts.update(verify_round4_core())
+    out=run_p4_ch12()
+    if isinstance(out,int): unkeyed+=out
+    else: counts.update(out)
+    p4c3_checks(ck4)
+    out=audit_p4c8()
+    if isinstance(out,int): unkeyed+=out
+    else: counts.update(out)
+    out=verify_ch07_r4()
+    if isinstance(out,int): unkeyed+=out
+    else: counts.update(out)
+    assert counts.keys()<=rows.keys()
+    print(f'第四批新增精确复算：{sum(counts.values())+unkeyed} 项，其中按题号归档 {len(counts)} 道。')

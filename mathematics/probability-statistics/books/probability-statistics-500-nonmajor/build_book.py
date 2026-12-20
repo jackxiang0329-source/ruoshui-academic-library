@@ -34,6 +34,9 @@ def load():
     assert len(rows)<=500 and len({r[5] for r in rows.values()})==len(rows)
     assert len({r[8] for r in rows.values()})==len(rows)
     assert sum(CAPS)==100 and sum(H_CAPS)==60
+    if len(rows)==500:
+        assert Counter(r[1] for r in rows.values())==dict.fromkeys(TYPES,100)
+        assert Counter(r[3] for r in rows.values())=={'H':300,'M':200}
     for c,(n,h) in enumerate(zip(CAPS,H_CAPS),1):
         for typ in TYPES:
             group=[r for r in rows.values() if r[:2]==(c,typ)]
