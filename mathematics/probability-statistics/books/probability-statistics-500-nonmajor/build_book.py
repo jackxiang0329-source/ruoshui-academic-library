@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""检查题库配额，生成 ElegantBook PDF 并核对逐题双向跳转。"""
+from collections import Counter
+from pathlib import Path
+import json, re, shutil, subprocess
+import fitz
+
+ROOT=Path(__file__).resolve().parent
+CLASS=ROOT.parents[3]/'vendor/elegantbook/4.7/elegantbook.cls'
+NAMES=('概率论的基本概念','随机变量及其分布','多维随机变量及其分布','随机变量的数字特征','大数定律及中心极限定理','样本及抽样分布','参数估计','假设检验','方差分析及回归分析（选读）')
+TYPES={'TK':'填空题','XZ':'单项选择题','PD':'判断题','JS':'计算题','ZM':'证明题'}
+# Each entry is the planned count, per question type, in a chapter.
+CAPS=[11,12,13,12,8,10,14,14,6]
+H_CAPS=[7,7,8,7,5,6,8,8,4]
+
+def load():
+    rows={}
+    for line in (ROOT/'problems.txt').read_text().splitlines():
+        if not line.strip(): continue
+        i,g,t,s,o,a,k,p=line.split('|')
+        m=re.fullmatch(r'(0[1-9])-(TK|XZ|PD|JS|ZM)(\d{3})',i)
+        assert m and i not in rows and g in ['H','M'],i
+        c,typ,no=int(m[1]),m[2],int(m[3])
+        assert all([t,s,a,k,p]) and no>0,i
+        if typ=='XZ':
+            choices=o.split('@')
+            assert len(set(choices))==4 and a in 'ABCD' and len(a)==1,i
+        else:
+            assert o=='~',i
+        if typ=='PD': assert a in ['正确。','错误。'],i
+        for v in [s,o,a,k,p]:
+            assert v.count('$')%2==0 and '草稿' not in v,i
+        rows[i]=(c,typ,no,g,t,s,o,a,k,p)
+    assert len(rows)<=500 and len({r[5] for r in rows.values()})==len(rows)
+    assert len({r[8] for r in rows.values()})==len(rows)
+    assert sum(CAPS)==100 and sum(H_CAPS)==60
+    for c,(n,h) in enumerate(zip(CAPS,H_CAPS),1):
+        for typ in TYPES:
+            group=[r for r in rows.values() if r[:2]==(c,typ)]
+            assert sorted(r[2] for r in group)==list(range(1,len(group)+1)),(c,typ)
+            g=Counter(r[3] for r in group)
+            assert g['H']<=h and g['M']<=n-h,(c,typ,g)
+    return rows
+
+def write_tex(rows, out):
+    n=len(rows)
+    subtitle='完整本' if n==500 else f'首批 {n} 例'
+    (out/'edition.tex').write_text(r'\def\ExampleCount{'+str(n)+'}\n'+r'\def\EditionLabel{'+subtitle+'}\n')
+    q,a=[],[]
+    for c,name in enumerate(NAMES,1):
+        if not any(r[0]==c for r in rows.values()): continue
+        q.append(r'\chapter{'+name+'}')
+        a.append(r'\chapter{第'+str(c)+r'章\quad '+name+'的解析}')
+        for typ,kind in TYPES.items():
+            chapter=[(i,r) for i,r in rows.items() if r[:2]==(c,typ)]
+            if not chapter: continue
+            if len(chapter)>1:
+                q.append(r'\section*{'+kind+'}')
+                a.append(r'\section*{'+kind+'}')
+            for i,(_,_,_,g,t,s,o,key,k,p) in sorted(chapter):
+                q.extend([rf'\Problem{{{i}}}{{{t}}}{{'+(kind+' · ' if len(chapter)==1 else '')+('压轴' if g=='H' else '较难综合')+'}',s+r'\par'])
+                if typ=='XZ':
+                    for j,v in zip('ABCD',o.split('@')):
+                        q.append(rf'\noindent\hspace*{{1em}}\textbf{{{j}.}}\enspace {v}\par')
+                a.extend([rf'\Solution{{{i}}}{{{t}}}',rf'\Part{{答案}}{{{key}}}',rf'\Part{{切入点}}{{{k}}}',rf'\Part{{推导}}{{{p}}}'])
+    for fname,lines in [('questions.tex',q),('answers.tex',a)]:
+        (out/fname).write_text('\n'.join(lines)+'\n')
+
+def check_pdf(file, rows):
+    with fitz.open(file) as doc:
+        names=doc.resolve_names()
+        for i in rows:
+            assert 'q:'+i in names and 'a:'+i in names,i
+        expected=set(rows)
+        found=Counter()
+        for page in doc:
+            for link in page.get_links():
+                name=link.get('nameddest') or link.get('name') or ''
+                if name not in names or not name.startswith(('q:','a:')): continue
+                target=name[2:]
+                assert target in rows
+                reverse=('a:' if name.startswith('q:') else 'q:')+target
+                assert names[reverse]['page']==page.number, (name,page.number)
+                found[name]+=1
+        # Fall back to raw named annotations if the PDF engine resolves names first.
+        if len(found)!=2*len(expected):
+            from pypdf import PdfReader
+            found=Counter()
+            for number,page in enumerate(PdfReader(file).pages):
+                for ref in page.get('/Annots',[]):
+                    ann=ref.get_object()
+                    name=str(ann.get('/A',{}).get('/D',''))
+                    if not name.startswith(('q:','a:')): continue
+                    reverse=('a:' if name.startswith('q:') else 'q:')+name[2:]
+                    assert names[reverse]['page']==number,(name,number)
+                    found[name]+=1
+        assert len(found)==2*len(rows) and set(found.values())=={1},found
+        for i in rows:
+            for prefix in ['q:','a:']:
+                page=doc[names[prefix+i]['page']]
+                assert i in page.get_text(),(i,prefix)
+        return len(doc),len(found)
+
+def main():
+    rows=load()
+    b=ROOT/'build'
+    b.mkdir(exist_ok=True)
+    shutil.copyfile(CLASS,b/'elegantbook.cls')
+    shutil.copyfile(ROOT/'main.tex',b/'main.tex')
+    write_tex(rows,b)
+    for k in [1,2]:
+        result=subprocess.run(['xelatex','-interaction=nonstopmode','-halt-on-error','-file-line-error','main.tex'],cwd=b,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        (b/f'pass-{k}.txt').write_bytes(result.stdout)
+        if result.returncode: raise RuntimeError(result.stdout.decode(errors='replace')[-3000:])
+    log=(b/'main.log').read_text(errors='replace')
+    assert not re.search(r'(^Missing character:|There were undefined references|undefined on input line|destination with the same identifier|^Overfull \\hbox)',log,re.M), '\n'.join(l for l in log.splitlines() if 'Overfull' in l or 'undefined' in l or 'Missing' in l)
+    pdf=ROOT/'probability-statistics-500-current.pdf'
+    stats=check_pdf(b/'main.pdf',rows)
+    shutil.copyfile(b/'main.pdf',pdf)
+    print(json.dumps(dict(examples=len(rows),types=Counter(r[1] for r in rows.values()),levels=Counter(r[3] for r in rows.values()),pages=stats[0],reciprocal_links=stats[1],xelatex_passes=2),ensure_ascii=False))
+
+if __name__=='__main__':
+    main()
