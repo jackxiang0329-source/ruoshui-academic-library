@@ -1733,6 +1733,52 @@ $T\vdash\Box_T\bot\to\bot$，Löb 形式遂推出 $T\vdash\bot$。因此，只�
 满足上述算术化假设，就不能在自身内部证明自己的一致性。这是哥德尔第二不完备定理。
 此处给出证明骨架；证明谓词选择、三条导出条件及每步形式推演仍须依具体证明系统展开。
 
+\paragraph{译编补证：三条可证性导出条件的逐项核验。}
+为明确“适当算术化”的含义，固定一个递归可公理化的
+\(T\supseteq\mathrm{PA}\)，并写
+\[
+ \mathrm{Prf}_T(a,p)\quad\text{表示“}p\text{是码为 }a\text{的句子在 }T\text{中的证明”},
+ \qquad
+ \Box_T(a):\Longleftrightarrow\exists p\,\mathrm{Prf}_T(a,p).
+\]
+因为证明序列可有效检验，\(\mathrm{Prf}_T\) 是递归关系，因而可由
+\(\Sigma_1\)公式表示。固定一个标准的证明编码，使得证明码可递归地拼接，并可从一个证明码构造对
+对应可证性公式的存在引入证明。三条导出条件现在可逐项检查：
+
+\begin{enumerate}
+\item 若 \(T\vdash\varphi\)，取一个具体证明码 \(p_0\)。\(\mathrm{Prf}_T(\ulcorner\varphi\urcorner,p_0)\)
+  是真的原始递归事实，\(\mathrm{PA}\)可证它；存在量化后得
+  \(T\vdash\Box_T(\ulcorner\varphi\urcorner)\)。这就是实例正确性。
+\item 证明码的末步使用 modus ponens 可由原始递归函数 \(\mathrm{mp}(p,q)\)
+  计算。\(\mathrm{PA}\) 可证
+  \[
+  \forall p\forall q\bigl(\mathrm{Prf}_T(\ulcorner\varphi\to\psi\urcorner,p)\land
+  \mathrm{Prf}_T(\ulcorner\varphi\urcorner,q)\to
+  \mathrm{Prf}_T(\ulcorner\psi\urcorner,\mathrm{mp}(p,q))\bigr).
+  \]
+  对 \(p,q\) 做存在量化并消去中间证明码，得
+  \[
+  T\vdash\Box_T(\ulcorner\varphi\to\psi\urcorner)\to
+  \bigl(\Box_T(\ulcorner\varphi\urcorner)\to\Box_T(\ulcorner\psi\urcorner)\bigr).
+  \]
+  这就是闭包性。
+\item 从证明码 \(p\) 可原始递归地构造一个证明码 \(\mathrm{quote}(p)\)，它先证明
+  \(\mathrm{Prf}_T(\ulcorner\varphi\urcorner,p)\)，再用存在引入得到
+  \(\Box_T(\ulcorner\varphi\urcorner)\)。因而
+  \[
+  \mathrm{PA}\vdash\forall p\bigl(\mathrm{Prf}_T(\ulcorner\varphi\urcorner,p)\to
+  \mathrm{Prf}_T(\ulcorner\Box_T(\ulcorner\varphi\urcorner)\urcorner,\mathrm{quote}(p))\bigr),
+  \]
+  对 \(p\) 存在量化后得
+  \[
+  T\vdash\Box_T(\ulcorner\varphi\urcorner)\to
+  \Box_T(\ulcorner\Box_T(\ulcorner\varphi\urcorner)\urcorner).
+  \]
+  这就是正内省。
+\end{enumerate}
+
+三步分别依赖于具体证明、证明码的可递归拼接以及递归可公理化。因此，原稿所说的“证明码拼接可递归计算”不是无条件的语句；它是在固定证明系统、编码方式及 \(T\) 的递归公理集后的一个已验收接口。本补证明确写出了三个接口，但不把对具体编码的底层实现冒充成已完全形式化。
+
 \subsection*{原创习题与解析}
 \textbf{题 28（定理集合的可枚举性）。} 证明递归可公理化理论的定理集合递归可枚举；
 说明完备性为何将其提升为递归集合。
