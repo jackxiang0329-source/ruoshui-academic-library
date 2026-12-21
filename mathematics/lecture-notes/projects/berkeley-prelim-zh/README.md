@@ -1,8 +1,8 @@
-# 伯克利数学博士预备考试：中文题意与详解，第三十四版
+# 伯克利数学博士预备考试：中文题意与详解（第三十五版）
 
-本版无新增题；仍收录 1977 年春至 2026 年春的 93 个考期，计 1709 个原题号（正文 730、历史选读 979）。2020 年秋、2021 年春分别取得校方归档原卷和附解，36 道题改链至官方原卷存档；附解归档与旧镜像逐字节一致。复核这两场及 2020 年春全卷、2021 年秋 B 卷。
+本版新增 1977、1978、1979 三场夏季卷，共 60 题。累计覆盖 1977 年春至 2026 年春的 96 场、1769 个原题号（正文 730 题，历年选读 1039 题）。并非每个考期均已收齐。
 
-- 同目录 [main.tex](source/main.tex) 与两幅 PNG 用 XeLaTeX 编译至交叉引用稳定。需要 xeCJK 与 Noto Serif/Sans CJK SC。
-- `lectures.md` 为中文正文，`page-map.json`、`continuation-links.json`、`figure-source-links.json` 登记原卷、续页和补图定位。
-- [本轮复核记录](source/audit.md)、`primary-archives-34.json` 和 `archive-provenance-34.tsv` 记录本轮复核、归档链接及校验值。原卷、校方附解 PDF 不随书分发。
-- 未查到的原卷及附解见 [考期覆盖表](source/archive-audit.md)。[阅读 PDF](book.pdf) · [完整源码包](source-package.zip)。编译入口为 `source/main.tex`。
+- [阅读 PDF](book.pdf) · [完整源码包](source-package.zip) · [编译入口](source/main.tex)
+- [夏季原卷索引](source/summer-source-manifest.json)登记存档地址、逐题物理页和校验值。原卷及校方附解 PDF 不随书分发。
+- [历年覆盖表](source/archive-audit.md) · [本轮逐题审校](source/summer-review.md)。未取得这三场可核实的校方附解。
+- 将主 TeX 与两幅 PNG 放在同一目录，用 XeLaTeX 编译至交叉引用稳定。需 xeCJK、Noto Serif CJK SC 和 Noto Sans CJK SC。
