@@ -3882,6 +3882,141 @@ $\mathcal M$ 中的公式 $\widetilde\varphi(x;y)$；若定义域使用商，
 因此 $\widetilde\varphi$ 在 $\mathcal M$ 中具有 IP，矛盾。
 \end{proof}
 
+
+\paragraph{译编补证：Sauer--Shelah 迹计数的完整归纳证明}
+
+前一段的盒族计数使用 Sauer--Shelah 引理。为避免把这一标准工具
+当作未说明的黑箱，下面给出有限集上的完整证明，并把它应用到
+有限个直积盒的并。
+
+\begin{lemma}{Sauer--Shelah 迹计数}
+设 $\mathcal F\subseteq\mathcal P(X)$，其 VC 维不超过 $d$。若
+$A\subseteq X$ 是 $n$ 元有限集，则
+\[
+ \left|\{F\cap A:F\in\mathcal F\}\right|
+ \le \sum_{k=0}^{d}\binom nk ,
+\]
+约定 $\binom nk=0$（当 $k>n$ 时）。
+
+\begin{proof}
+对 $n$ 归纳。定义
+\[
+ \pi_{\mathcal F}(A)
+ :=\left|\{F\cap A:F\in\mathcal F\}\right|.
+\]
+若 $A=\varnothing$，左端至多为 $1$，结论显然。设 $a\in A$，
+$A_0=A\setminus\{a\}$。令
+\[
+ \mathcal F_0=\{F\cap A_0:F\in\mathcal F\},
+\]
+并令 $\mathcal F_{\rm both}$ 由所有同时出现于 $a$ 的两种取值的
+迹组成：
+\[
+ \mathcal F_{\rm both}
+ =\left\{B\subseteq A_0:
+ \begin{array}{l}
+ \text{存在 }F^+,F^-\in\mathcal F,\quad
+ a\in F^+,\ a\notin F^-,\\[-2pt]
+ F^+\cap A_0=F^-\cap A_0=B
+ \end{array}\right\}.
+\]
+每个 $B\in\mathcal F_0$ 至少给出一个 $A$ 上的迹 $B$ 或
+$B\cup\{a\}$；只有当 $B\in\mathcal F_{\rm both}$ 时才给出两个。
+因此
+\[
+ \pi_{\mathcal F}(A)
+ =|\mathcal F_0|+|\mathcal F_{\rm both}|.
+\]
+第一项中的迹族 VC 维仍不超过 $d$。第二项的 VC 维不超过 $d-1$：
+若 $\mathcal F_{\rm both}$ 打散了某个 $d$ 元集 $S\subseteq A_0$，
+则对每个 $U\subseteq S$ 可取 $B_U\in\mathcal F_{\rm both}$，满足
+$B_U\cap S=U$。由定义，存在 $F_U^+,F_U^-\in\mathcal F$，使
+它们在 $A_0$ 上都给出 $B_U$，而 $a$ 分别属于和不属于它们。
+于是对 $S\cup\{a\}$ 的每个子集 $U$ 或 $U\cup\{a\}$，都能选取
+相应的 $F_U^-$ 或 $F_U^+$ 实现它；这说明 $\mathcal F$ 打散了
+$d+1$ 元集，矛盾。
+
+记 $P(n,d)=\sum_{k=0}^{d}\binom nk$，并约定 $P(n,-1)=0$。
+归纳假设和上面的分解给出
+\[
+ \pi_{\mathcal F}(A)
+ \le P(n-1,d)+P(n-1,d-1)
+ =P(n,d),
+\]
+其中最后等式是 Pascal 恒等式。归纳完成。
+\end{proof}
+\end{lemma}
+
+\paragraph{有限盒并的显式迹数界}
+设 $D_1,D_2$ 上的集合族 $\mathcal F_1,\mathcal F_2$ 的 VC 维分别
+不超过 $d_1,d_2$，取
+\[
+ A=\{(a_{1,j},a_{2,j}):j<n\}\subseteq D_1\times D_2.
+\]
+记
+\[
+ Q_i(n)=\sum_{k=0}^{d_i}\binom nk\qquad(i=1,2).
+\]
+一个直积盒 $U\times V$ 在 $A$ 上的迹由
+\[
+ \{j:a_{1,j}\in U\}\cap\{j:a_{2,j}\in V\}
+\]
+决定，故不同盒迹至多 $Q_1(n)Q_2(n)$ 个。至多 $N$ 个盒子的并
+在 $A$ 上的迹数至多
+\[
+ \sum_{r=0}^{N}\binom{Q_1(n)Q_2(n)}{r}
+ \le (N+1)\bigl(Q_1(n)Q_2(n)\bigr)^N.
+\]
+若 $d_1,d_2$ 固定，这一数量是
+\[
+ O\bigl(n^{N(d_1+d_2)}\bigr),
+\]
+而不是 $2^n$ 级增长。因此，只要盒分解中的 $N$ 对固定公式统一，
+有限盒并不能打散任意大的有限点集。这正是“统一有限盒分解下的
+NIP”引理所需的计数输入。
+
+\paragraph{习题与解析（本节原创补充）}
+
+\paragraph{习题一：递推式}
+在上述证明中验证
+\[
+ P(n,d)=P(n-1,d)+P(n-1,d-1)
+\]
+在 $d\ge0$ 时成立，并说明 $d\ge n$ 时该界退化为 $2^n$。
+
+\paragraph{解析}
+逐项使用 Pascal 恒等式
+$\binom nk=\binom{n-1}{k}+\binom{n-1}{k-1}$，再对 $k$ 求和即可。
+当 $d\ge n$ 时所有 $0\le k\le n$ 的二项式系数都被计入，故
+$P(n,d)=\sum_{k=0}^{n}\binom nk=2^n$。这与“VC 维小于 $n$”
+时才产生非平凡限制相符。
+
+\paragraph{习题二：直积盒的迹}
+证明一个直积盒在 $A$ 上的迹由两个坐标迹的交决定，并由此推出
+不同盒迹数至多为 $Q_1(n)Q_2(n)$。
+
+\paragraph{解析}
+对 $U\subseteq D_1$、$V\subseteq D_2$，
+\[
+ (U\times V)\cap A
+ =\{(a_{1,j},a_{2,j}):j\in I_U\cap I_V\},
+\]
+其中 $I_U=\{j:a_{1,j}\in U\}$、$I_V=\{j:a_{2,j}\in V\}$。
+Sauer--Shelah 引理分别给出 $I_U$ 和 $I_V$ 的可能数至多
+$Q_1(n)$ 与 $Q_2(n)$；交的可能数不会超过有序对 $(I_U,I_V)$
+的可能数，故得到乘积上界。
+
+\paragraph{习题三：统一性为何必要}
+设公式族的盒数 $N$ 随参数 $b$ 增长。说明上面的多项式计数不能
+直接推出该公式族 NIP。
+
+\paragraph{解析}
+当 $N=N(b)$ 无统一上界时，迹数上界变为
+$(N(b)+1)(Q_1Q_2)^{N(b)}$，其增长可能达到或超过 $2^n$。
+所以必须先证明：对固定公式 $\theta(x_1,x_2;y)$，存在与参数
+无关的统一 $N$。这正是正交性或稳定嵌入论证中不能省略的输入，
+不能由“每个参数实例各自有有限盒分解”替代。
+
 \begin{lemma}{统一有限盒分解下的 NIP}
 设 $D_1,D_2$ 是两个 sort。假设每个 $D_i$ 的诱导结构为 NIP，并且
 对任意固定公式 $\theta(x_1,x_2;y)$，存在整数 $N$ 和有限组
