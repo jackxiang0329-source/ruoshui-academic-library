@@ -4227,6 +4227,287 @@ $\operatorname{Aut}(M^\ast/A)\cdot a=\{a\}$。
 其证明通常由对角线论证对可数多个公式逐个选取指标集
 并用超滤子的可数不完备性完成，此处不冒充原稿证明补写。）
 
+\section{附录B前半条目精译与证明导读（原稿B.0.1--B.0.7、B.0.9--B.0.10、B.0.13、B.0.15、B.0.18）}
+
+本节补齐原稿附录 B 中此前仅作概述的前半部分。为避免把译编补
+充误当成原著内容，凡原稿没有证明的条目均明确标注；补充证明只
+用于解释定义之间的关系。多 sort 情形下，下面的“集合大小”按
+各 sort 的并集大小理解，有限元组仍只涉及有限多个 sort。
+
+\paragraph{定义（原稿定义B.0.1：语言）}
+一个多 sort 语言 $L$ 包含以下数据：
+\begin{enumerate}
+\item 一个集合 $\mathcal X$，其元素称为 $L$ 的 sort；
+\item 对每个有限 sort 元组 $X=(X_i)_{i<n}$，一个集合
+      $\mathcal R(X)$，其元素是定义在 $\prod_{i<n}X_i$ 上的谓词符号；
+\item 对每个有限 sort 元组 $X=(X_i)_{i<n}$ 及每个 sort $Y$，一个集合
+      $\mathcal F(X,Y)$，其元素是从 $\prod_{i<n}X_i$ 到 $Y$ 的函数符号。
+\end{enumerate}
+对每个 sort $X$ 固定一个与其他 sort 变量集不交的集合 $V(X)$。
+这一步是句法分 sort 的基础：变量的 sort 决定它能否作为某个
+函数符号的输入，也决定等式两边必须落在同一 sort 中。
+
+\paragraph{定义（原稿定义B.0.2：项与公式）}
+设 $x=(x_i)_{i<n}$ 是变量元组，$Y$ 是一个 sort。递归定义：
+\begin{enumerate}
+\item $t(x,Y)$ 是取值于 $Y$ 的项集：若 $x_i\in V(X_i)$，则
+      $x_i\in t(x,X_i)$；若 $t_j\in t(x,Z_j)$（$j<m$）且
+      $f\in\mathcal F((Z_j)_{j<m},Y)$，则
+      $f(t_0,\ldots,t_{m-1})\in t(x,Y)$；
+\item $\mathcal F(x)$ 是以 $x$ 为自由变量的公式集：矛盾式
+      $\bot$ 属于其中；若 $\varphi,\psi\in\mathcal F(x)$，则
+      $\varphi\to\psi\in\mathcal F(x)$；若 $t_1,t_2$ 是同一
+      sort 的项，则 $t_1=t_2\in\mathcal F(x)$；若
+      $t_j\in t(x,Z_j)$ 且 $R\in\mathcal R((Z_j)_{j<m})$，则
+      $R(t_0,\ldots,t_{m-1})\in\mathcal F(x)$；最后，若 $y$ 是
+      一个新变量且 $\varphi\in\mathcal F(x,y)$，则
+      $\exists y\,\varphi\in\mathcal F(x)$。
+\end{enumerate}
+合取、析取、否定和全称量词都可由这些原始符号定义。例如
+$\neg\varphi$ 是 $\varphi\to\bot$，而
+$\forall y\,\varphi$ 是 $\neg\exists y\,\neg\varphi$。
+
+\paragraph{定义（原稿定义B.0.3：结构）}
+一个 $L$-结构 $M$ 对每个 sort $X$ 指定一个集合 $X(M)$；对每个
+函数符号 $f\in\mathcal F((X_i)_{i<n},Y)$ 指定函数
+\[
+ f^M:\prod_{i<n}X_i(M)\longrightarrow Y(M)；
+\]
+对每个谓词符号 $R\in\mathcal R((X_i)_{i<n})$ 指定关系
+\[
+ R(M)\subseteq\prod_{i<n}X_i(M)。
+\]
+零元函数符号解释为常元。因而“常元”不是额外的语义对象，
+而是空输入的函数符号。
+
+\paragraph{定义（原稿定义B.0.4：项与公式的解释）}
+设 $x$ 是 sort 元组 $X$ 中的变量元组。每个项 $t\in t(x,Y)$
+解释为函数 $t^M:X(M)\to Y(M)$：变量的解释是投影，复合项的解释是
+\[
+ t=f(t_0,\ldots,t_{m-1})\quad\Longmapsto\quad
+ t^M(a)=f^M\bigl(t_0^M(a),\ldots,t_{m-1}^M(a)\bigr)。
+\]
+每个公式 $\varphi\in\mathcal F(x)$ 解释为解集
+$\varphi(M)\subseteq X(M)$，递归规则为
+\begin{align*}
+ \bot(M)&=\varnothing,\\
+ (\varphi\to\psi)(M)&=(X(M)\setminus\varphi(M))\cup\psi(M),\\
+ R(t)(M)&=\{a\in X(M):t^M(a)\in R(M)\},\\
+ (\exists y\,\varphi)(M)&=\text{将 }\varphi(M)\subseteq X(M)\times Y(M)
+                      \text{ 投影到 }X(M)。
+\end{align*}
+若 $a\in\varphi(M)$，写作 $M\models\varphi(a)$；若
+$\Phi\subseteq\mathcal F(x)$，则 $M\models\Phi(a)$ 表示
+$a$ 同时满足 $\Phi$ 中的每个公式。
+
+\paragraph{定义（原稿定义B.0.5：态射与嵌入）}
+设 $M,N$ 为 $L$-结构，$A\subseteq M$，并按 sort 写出
+$f:A\to N$。称 $A$ 是 $M$ 的 $L$-子结构，记作 $A\le M$，若它
+对每个函数符号封闭：对 $a\in\prod_iX_i(A)$，有
+$t^M(a)\in Y(A)$。称 $f$ 为 $L$-嵌入，若对每个量词自由公式
+$\varphi(x)$ 和 $a\in X(A)$，
+\[
+ M\models\varphi(a)\quad\Longrightarrow\quad
+N\models\varphi(f(a))。
+\]
+称 $f$ 为存在封闭嵌入，若对每个量词自由的 $\psi(x,y)$，
+\[
+ N\models\exists y\,\psi(f(a),y)
+   \quad\Longrightarrow\quad M\models\exists y\,\psi(a,y)。
+\]
+称 $f$ 为初等嵌入，若上式中的量词自由公式换成任意公式。
+由于量词自由公式和任意公式都对否定封闭，上述蕴涵实际上均可
+改写为真值等价。嵌入若给定定义域所在的结构，也写作
+$f:A\subseteq M\to N$。
+
+\paragraph{译编补证：为什么只检查量词自由公式}
+若 $A\le M$，且 $f:A\to N$ 单射、保持每个函数符号，并对每个
+谓词符号 $R$ 满足
+\[
+M\models R(a)\quad\Longleftrightarrow\quad N\models R(f(a))，
+\]
+则 $f$ 是嵌入。证明按项和公式的结构归纳：项的值由函数保持性
+给出；等式和谓词原子由单射及上式保持；矛盾式、蕴涵由逻辑归纳
+保持；量词自由公式不含量词，故归纳结束。这正是原稿备注
+B.0.6 的实用判据。注意它要求“反映”谓词；只有正向保持一般
+不足以得到嵌入。
+
+\paragraph{命题（原稿命题B.0.7：Löwenheim--Skolem）}
+设 $M$ 是 $L$-结构，$\kappa\ge|L|$ 为无限基数。
+\begin{enumerate}
+\item 若 $A\subseteq M$ 且 $|A|\le\kappa\le|M|$，则存在
+      $A\subseteq N\preccurlyeq M$，满足 $|N|=\kappa$；
+\item 若 $|M|\le\kappa$，则存在初等扩张 $N\succeq M$，满足
+      $|N|=\kappa$。
+\end{enumerate}
+原稿在命题标题中对定理归属留有问号。第二项按标准表述还需
+补充“$\operatorname{Th}(M)$ 有大小为 $\kappa$ 的无限模型”这一
+条件；若 $M$ 是有限结构而其理论只允许有限模型，则它不可能有
+更大的初等扩张。下文的证明导读在 $M$ 无限或该附加条件成立时
+使用第二项。
+
+\paragraph{译编补证：向下 Löwenheim--Skolem 的 Skolem 闭包}
+将 $A$ 扩大为 $M$ 的一个包含它且大小为 $\kappa$ 的子集，仍记为 $A$。
+递归构造 $A_0\subseteq A_1\subseteq\cdots$：给定 $A_n$，对所有
+以 $A_n$ 中有限元组为参数的公式
+$\exists y\,\varphi(y,a)$，若 $M$ 中存在见证，就选定一个见证
+加入 $A_{n+1}$；同时加入函数符号在 $A_n$ 上的全部值。每一步
+需要处理的公式和参数的总数不超过 $\kappa$，故
+$|A_n|\le\kappa$。令 $N=\bigcup_{n<\omega}A_n$，则
+$|N|=\kappa$ 且 $A\subseteq N$。
+
+对任意带参数公式 $\exists y\,\varphi(y,a)$，若
+$M\models\exists y\,\varphi(y,a)$ 且 $a\in N$，则有限多个参数已
+出现在某个 $A_n$ 中，所选见证出现在 $A_{n+1}\subseteq N$ 中。
+因此 Tarski--Vaught 判据给出 $N\preccurlyeq M$。这也解释了
+为什么基数条件是 $\kappa\ge|L|$：语言符号和有限参数的数量必须
+仍被 $\kappa$ 控制。
+
+\paragraph{定义（原稿定义B.0.8与定理B.0.9：类型与紧致性）}
+设 $\Delta(x)\subseteq\mathcal F(x)$ 对有限合取和析取（模理论等价）
+封闭。写 $\Phi\models\Psi$，若对每个 $L$-结构 $M$，
+\[
+\bigcap_{\phi\in\Phi}\phi(M)
+  \subseteq\bigcap_{\psi\in\Psi}\psi(M)。
+\]
+部分 $\Delta$-型 $\pi(x)$ 是半格
+$(\Delta,\models,\wedge,\bot)$ 上的滤子：$\bot\notin\pi$，对
+$\pi$ 中的有限合取封闭，且若 $\phi\in\pi$、$\phi\models\psi$、
+$\psi\in\Delta$，则 $\psi\in\pi$。若存在 $L$-结构 $M$ 与
+$c$ 使
+\[
+\pi=\operatorname{tp}^{M}_{\Delta}(c)
+  =\{\phi\in\Delta:M\models\phi(c)\},
+\]
+则称 $\pi$ 完备。原稿定理 B.0.9 的三条内容为：
+\begin{enumerate}
+\item 每个部分 $\Delta$-型都包含于完备 $\Delta$-型；等价地，
+      每个部分型都在某个结构中实现；
+\item 若 $\Phi\models\psi$，则存在有限
+      $\Phi_0\subseteq\Phi$ 使 $\Phi_0\models\psi$；
+\item 完备 $\Delta$-型空间 $S_\Delta$，以
+      $[\phi]=\{p\in S_\Delta:\phi\in p\}$ 生成拓扑（原稿称
+      这些集合生成闭集），是紧空间；若 $\Delta$ 对否定封闭，
+      它还是 Hausdorff 且全不连通。原稿还称其为谱空间。
+\end{enumerate}
+本卷前文已通过超积和有限可满足性使用该紧致性；本段只精译原稿
+陈述，不把原稿未写出的完整证明冒充原著证明。
+
+\paragraph{推论（原稿推论B.0.10）}
+部分 $\Delta$-型 $\pi$ 完备，当且仅当对每个满足
+$\phi\vee\psi\in\pi$ 的 $\phi,\psi\in\Delta$，都有
+$\phi\in\pi$ 或 $\psi\in\pi$。原稿将证明留作习题。直观上，
+这说的是完备型对每个二分式作出一致选择；反向由紧致性把这些
+局部选择汇合为一个实现。
+
+\paragraph{推论（原稿推论B.0.13：初等扩张中实现部分型）}
+设 $M$ 是 $L$-结构，$\pi(x)$ 是一组 $L(M)$-公式，且每个有限
+子集都在 $M$ 中可实现，即对任意有限
+$\{\phi_0,\ldots,\phi_{n-1}\}\subseteq\pi$，存在 $a\in M^x$
+使 $M\models\bigwedge_{i<n}\phi_i(a)$。则存在 $L$-初等嵌入
+$f:M\to N$ 及 $a\in N^x$，使 $N\models\pi(a)$。
+这是把带参数的部分型与初等图
+$\operatorname{el}\text{-}D_L^M(M)$ 合并后应用紧致性得到的：任意
+有限子集仍由假设在 $M$ 中满足，紧致模型中的常元解释给出初等
+嵌入，而新常元的解释就是所求 $a$。
+
+\paragraph{命题（原稿命题B.0.14：$\Delta$-可定义性判据）}
+固定 $L$-理论 $T$、对合取和析取（模 $T$ 等价）封闭的公式集
+$\Delta(x)$ 以及公式 $\varphi(x)$。以下两条件等价：
+\begin{enumerate}
+\item 存在 $\psi\in\Delta$，使
+      $T\models\forall x(\varphi(x)\leftrightarrow\psi(x))$；
+\item 对任意 $M,N\models T$，若 $a\in\varphi(M)$、$b\in N^x$
+      且 $\operatorname{tp}_{\Delta}(a)\subseteq
+      \operatorname{tp}_{\Delta}(b)$，则 $N\models\varphi(b)$。
+\end{enumerate}
+原稿将其解释为一个拓扑事实：拟紧子集由其点的基本邻域刻画。
+原稿未给出完整证明；本译编保留这一范围，不将拓扑说明扩大为
+独立证明。
+
+\paragraph{命题（原稿命题B.0.15：量词消去判据）}
+设 $T$ 是 $L$-理论。以下条件等价：
+\begin{enumerate}
+\item 任意公式模 $T$ 等价于量词自由公式；
+\item 对任意 $M,N\models T$，任意嵌入
+      $f:A\subseteq M\to N$ 都是存在封闭嵌入；
+\item 对任意这样的 $M,N,f$ 及 $b\in M$，存在初等嵌入
+      $h:N\to N^\ast$ 和嵌入 $g:Ab\subseteq M\to N^\ast$，使
+      $h\circ f=g|_A$；
+\item 对任意这样的 $M,N,f$，存在初等嵌入
+      $h:N\to N^\ast$ 和嵌入 $g:M\to N^\ast$，使
+      $h\circ f=g|_A$；
+\item 任意 $M,N\models T$ 中的嵌入
+      $f:A\subseteq M\to N$ 都是初等嵌入；
+\item 对每个 $M\models T$ 和 $A\subseteq M$，由 $T$ 与图
+      $D(A)$ 生成的理论是完备的。
+\end{enumerate}
+满足这些等价条件时，称 $T$ 消去量词。条件 (1)$\Rightarrow$(2)
+来自对存在量词的直接替换；条件 (2)$\Rightarrow$(5) 用公式归纳，
+条件 (5)$\Rightarrow$(1) 则用带常元图和紧致性。原稿对其余中间
+条件只列出等价链，未给逐项证明；上面的方向说明是译编导读，
+不冒称为原稿证明。
+
+\paragraph{定理（原稿定理B.0.18：Keisler--Shelah，归属留问号）}
+对任意基数 $\kappa$，存在某个集合 $X$ 上的超滤子 $U$，使得对
+任意大小不超过 $\kappa$ 的语言及其中的 $L$-结构 $M,N$，
+\[
+ M\equiv N\quad\Longleftrightarrow\quad M^U\cong N^U。
+\]
+原稿在定理标题中对归属保留问号；本译编不替原稿确定文献归属，
+也不把该深定理的证明压缩成几行“显然”。
+
+\section{附录B前半条目习题与解析（原创补充）}
+
+\paragraph{习题一：Skolem 闭包的基数}
+设 $|L|\le\kappa$，$A\subseteq M$ 且 $|A|\le\kappa$。说明为什么
+在 $M$ 中反复加入函数值和存在公式见证后，所得闭包仍不超过
+$\kappa$。
+
+\emph{解析。} 若当前集合大小不超过 $\kappa$，有限参数元组的总数
+为 $\kappa^{<\omega}=\kappa$；公式的总数也不超过 $\kappa$。
+因此需要加入的函数值和见证至多 $\kappa$ 个。可数次并集仍有
+大小至多 $\kappa$，因为 $\kappa$ 是无限基数。若初始集合已含
+$\kappa$ 个元素，则闭包大小恰为 $\kappa$。
+
+\paragraph{习题二：图为何编码嵌入}
+设 $N$ 是 $L(A)$-结构。证明 $N\models D_L^M(A)$ 当且仅当
+$a\mapsto c_a^N$ 保持并反映所有量词自由公式。
+
+\emph{解析。} $D_L^M(A)$ 的每个句子正是把 $M$ 中带参数的
+量词自由公式中的参数替换为常元 $c_a$ 所得到的句子。若
+$M\models\varphi(a)$，该句子属于图，故 $N\models\varphi(c_a^N)$；
+反之，对 $M\not\models\varphi(a)$，量词自由公式
+$\neg\varphi$（先把 $\varphi$ 化为否定范式）在 $M$ 中成立，
+同样得到 $N\not\models\varphi(c_a^N)$。这正是嵌入的双向
+真值条件。初等图把“量词自由公式”换成“任意公式”，因此同理
+刻画初等嵌入。
+
+\paragraph{习题三：量词消去的模型论检验}
+设理论 $T$ 满足：任意两个 $T$-模型之间的嵌入都是初等嵌入。证明
+$T$ 消去量词。
+
+\emph{解析。} 固定 $M\models T$ 与 $A\subseteq M$。由假设，任意
+满足 $T\cup D(A)$ 的模型 $N$ 都给出从 $A$ 到 $N$ 的嵌入，且该嵌入
+自动初等。因此 $T\cup D(A)$ 对每个句子 $\sigma$ 都作出唯一真值
+判断，故它是完备理论。这就是命题 B.0.15 的条件 (5)$\Rightarrow$(6)。
+再由条件 (6)$\Rightarrow$(1) 的紧致性判据，任意公式在 $T$ 上等价于
+量词自由公式。关键点是“任意嵌入初等”必须对所有模型成立，
+只对某一个固定模型成立不够。
+
+\paragraph{习题四：代数闭包与可定义闭包的差别}
+在纯等式语言的无限集合结构中，证明对空参数集有
+$\operatorname{acl}(\varnothing)=\varnothing$，而
+$\operatorname{dcl}(\varnothing)=\varnothing$。
+
+\emph{解析。} 纯等式语言的自同构群是全体集合的置换群。任意
+元素 $a$ 都可被一个把 $a$ 换到另一个元素的置换移动，因此其轨道
+无限，不能属于代数闭包；轨道为单点更不可能，故也不属于定义闭包。
+这与 B.0.16、B.0.17 的轨道刻画一致，也说明“有限轨道”和
+“单点轨道”必须区分。
+
+
+
 \chapter{投射极限（原稿附录C）}
 
 设 $I$ 为预序。对每个 $i<j$，给定 $L$-结构同态 $f_{i,j}:M_j\to M_i$，并要求 $i<j<k$ 时
