@@ -10,6 +10,13 @@
 
 ## 当前进度
 
+本轮（2026-12-22，第十七轮，已完成）：继续补强第三卷《赋值域的模型论》原稿命题 3.1.14（即时球完备扩张）的证明。新增“饱和性步骤——伪柯西球滤子的大小与实现”补证：证明嵌套闭球链中同半径球必相等、按半径压缩到至多 $|\Gamma_L|$ 个球，构造有限可满足的球类型，并严格应用 $\lvert K\rvert^+$-饱和性得到实现点；同时明确即时扩张结论仍调用前文判据，未把饱和性单独夸大为完整球完备性等价证明。
+
+- 源码提交 `0c739a8`；GitHub Actions [run 50846312593](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/50846312593) 成功完成四卷 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；PDF 发布提交为 `3164d0f`。
+- CI 页数：`main.pdf` 62 页，`logic.pdf` 76 页，`valued.pdf` 120 页，`logic-translation.pdf` 66 页。已回读并目视检查赋值域卷新增内容所在印刷页 36--37，未见缺字、裁切、重叠或孤立标点。
+- 最终日志未见 LaTeX Error、Undefined control sequence 或 Missing character；仍保留少量既有 Overfull/Underfull hbox、hyperref、首次交叉引用/Biber/rerunfilecheck 及中文粗体字形回退提示。
+- 本轮闭合的是命题 3.1.14 证明中的基数与饱和性局部步骤；伪柯西滤子产生即时扩张的前置判据、定理 4.0.10、定理 5.1.4 仍待继续，未宣称全卷精译或数学终审完成。
+
 本轮（2026-12-22，第十六轮，已完成）：继续补强第三卷《赋值域的模型论》定理 4.0.10 的可验收逻辑链。新增 Sauer--Shelah 迹计数的完整归纳证明，严格证明有限直积盒及至多 $N$ 个盒子的并的显式多项式迹数上界，并新增 3 道习题解析。该补证闭合了计数工具本身，但不把“统一有限盒分解”或定理 4.0.10 的全部深层输入冒称为已证。
 
 - 源码提交 `e482333`；GitHub Actions [run 50843130597](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/50843130597) 成功完成四卷 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；PDF 发布提交为 `7e78602`。
