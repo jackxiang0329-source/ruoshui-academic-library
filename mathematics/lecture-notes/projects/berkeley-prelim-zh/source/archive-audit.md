@@ -1,4 +1,4 @@
-# 考期覆盖与待核项（第三十六版）
+# 考期覆盖与待核项（第三十七版）
 
 - 1977 年是该笔试设立年份，见 [Springer 出版说明](https://link.springer.com/book/9780387745220)。本书目前从 1977 年春起收录，至 2026 年春有题解，不能称每场齐全。
 - 以“春、秋”两栏依次登记 1977–2026 年：春秋卷已收录 93 个考期、1709 个原题号；夏季增补另见下表。考期栏只是编目口径，不代表每学期采办或举行情况。
@@ -71,11 +71,13 @@
 | 2025 | 16 | 16 |
 | 2026 | 16 | 未收录 |
 
-## 本轮查缺记录
+## 历次查缺记录
 
 - [校方 2022 年旧归档索引](https://web.archive.org/web/20221127015257id_/https://math.berkeley.edu/programs/graduate/prelim-exams/archive)从 2001 年春直接跳到 2003 年春。带 Fall01 文件名的校方扫描经核是通讯，不是考试。编者版所列 2001 年秋和 2002 年两场不作原卷。
 - [2017—2018 年校方资源页存档](https://web.archive.org/web/20181114211601/https://math.berkeley.edu/programs/graduate/prelim-exams)列有 2017 年秋与 2018 年春；当前能取回的同名 PDF 分别属于 2020 年秋、2021 年春，不以文件名推断年份。
 - [2019 年校方资源页存档](https://web.archive.org/web/20191211161920/https://math.berkeley.edu/programs/graduate/prelim-exams)列有 2019 年秋，两个 PDF 回放均未取回。本轮未因此增题。
+
+- [第三十七版复核](review-37.md)记录了 2017–2018 年归档索引长度和回放错配。2026 年秋已确认[校方正式笔试日程](https://math.berkeley.edu/node/96)，仍未取得可核验的正式原卷，未新增题目。
 
 ## 夏季原卷增补
 
