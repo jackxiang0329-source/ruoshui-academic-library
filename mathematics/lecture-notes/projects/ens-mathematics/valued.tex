@@ -3551,6 +3551,210 @@ M\text{ 为 NIP}\quad\Longleftrightarrow\quad k(M)\text{ 为 NIP}.
 \paragraph{本节审计说明（2026-12-21）}
 经逐段复核，§4.0.1--§4.0.9 的主线基本正确，但单变量判据的证明未交代长序列抽取的完整设置、尾段区块序列的不可分辨性推导尚不闭合；定理 4.0.10 的证明仍有实质性缺口：均匀稳定嵌入与代码序列的不可分辨性未建立，重排引理中多处紧致性断言未证，最后的伪柯西滤子对应未对全部球滤子论证、亦未核对命题 3.5.4 的完整假设。本轮已修正均匀代码引理中公式依赖方向与对偶交替数的引用、ACVF 为 NIP 证明中开闭球族分别层叠的表述；其余缺口保留标注，不宣称定理 4.0.10 已证完或全章已通过数学终审。
 
+
+
+\section{定理4.0.10的可验收逻辑链（原创补强）}\label{sec:ens-filter-interface}
+
+本节不把定理 4.0.10 的缺口改写成“已证”。目的只是把证明中
+可以独立核验的通用环节写成引理，并把尚需补充的深层输入精确列出。
+这样，后续若补上均匀编码和伪柯西滤子传输定理，可以逐项替换本节
+的条件化接口，而不必重复审计已经成立的逻辑步骤。
+
+\begin{lemma}{可解释结构的 NIP 传递}
+设 $\mathcal N$ 是 $\mathcal M$ 中可解释的结构，允许定义域为
+$\mathcal M$ 的可定义集的商。若 $\mathcal M$ 的理论为 NIP，则
+$\mathcal N$ 的理论也为 NIP。
+\end{lemma}
+
+\begin{proof}
+反设 $\mathcal N$ 中有公式 $\varphi(u;v)$ 具有 IP。把 $\mathcal N$
+的定义域、等价关系、函数图和关系图都写成 $\mathcal M$ 中的公式，
+并选取表示元。将 $\varphi$ 沿这些定义逐层展开，得到
+$\mathcal M$ 中的公式 $\widetilde\varphi(x;y)$；若定义域使用商，
+则在展开式中加入代表元属于定义域以及等价关系相容的条件。
+
+对每个 $S\subseteq\omega$，IP 给出 $\mathcal N$ 中的参数 $b_S$，
+使
+\[
+ \mathcal N\models\varphi(a_i;b_S)
+ \quad\Longleftrightarrow\quad i\in S .
+\]
+选取 $a_i,b_S$ 的 $\mathcal M$-表示元，展开定义的正确性给出
+\[
+ \mathcal M\models\widetilde\varphi(\widetilde a_i;\widetilde b_S)
+ \quad\Longleftrightarrow\quad i\in S .
+\]
+因此 $\widetilde\varphi$ 在 $\mathcal M$ 中具有 IP，矛盾。
+\end{proof}
+
+\begin{lemma}{统一有限盒分解下的 NIP}
+设 $D_1,D_2$ 是两个 sort。假设每个 $D_i$ 的诱导结构为 NIP，并且
+对任意固定公式 $\theta(x_1,x_2;y)$，存在整数 $N$ 和有限组
+一元公式
+\[
+ \alpha_r(x_1;u_r),\qquad \beta_r(x_2;v_r)
+ \quad (r<N),
+\]
+使得对每个参数 $b$，$\theta(D_1,D_2;b)$ 都是至多 $N$ 个集合
+\[
+ \alpha_r(D_1;u_r)\times\beta_r(D_2;v_r)
+\]
+的并，其中 $u_r,v_r$ 可依赖于 $b$。则 $\theta$ 无 IP。
+\end{lemma}
+
+\begin{proof}
+固定有限点集
+\[
+ A=\{(a_{1,j},a_{2,j}):j<n\}\subseteq D_1\times D_2 .
+\]
+若 $D_1$ 中 $\alpha_r$ 的 VC 维为 $d_r$，则 Sauer--Shelah
+引理给出其在 $\{a_{1,j}:j<n\}$ 上至多
+$\sum_{k\le d_r}\binom nk$ 个不同迹；$D_2$ 中的 $\beta_r$ 同理。
+因此一个盒子在 $A$ 上的迹数至多为两个多项式的乘积，
+仍是 $n$ 的多项式。至多 $N$ 个盒子的并的迹数至多为有限个
+多项式的乘积，存在常数 $C,d$ 使其不超过 $Cn^d$。
+
+若 $\theta$ 能打散任意大的有限点集，则对某个 $n$ 个点的 $A$
+应有 $2^n$ 个不同迹。但对充分大的 $n$，
+$2^n>Cn^d$，矛盾。补集与有限布尔组合也只改变多项式次数，
+所以同样的计数可逐层应用于有限布尔组合。
+\end{proof}
+
+\paragraph{对当前证明的直接含义}
+当前正文由“$\Gamma$ 与 $R$ 稳定嵌入且正交”直接推出
+$D=\Gamma\sqcup R$ 为 NIP。上引理说明，严格使用这一句时，
+还必须把“正交”落实为对每个固定公式都有统一的有限盒分解，
+并核对盒子中的一元公式确实来自两个诱导结构。仅有“每个具体
+可定义集是某个有限盒并”而没有统一性说明，不足以自动完成这一
+计数步骤。本节不把这一统一性从原稿的稳定嵌入结论中擅自推出。
+
+\begin{lemma}{带参数同构保持枚举类型}
+设 $N,N'$ 是同一语言 $L$ 的结构，$c,c'$ 分别属于共同的扩张结构。
+若存在
+\[
+ e:\langle N,c\rangle\longrightarrow\langle N',c'\rangle
+\]
+的 $L$-同构，且 $e(c)=c'$，令 $\bar a$ 枚举 $N$、$\bar a'=e(\bar a)$
+枚举 $N'$，则
+\[
+ \operatorname{tp}(\bar a,c)=\operatorname{tp}(\bar a',c').
+\]
+\end{lemma}
+
+\begin{proof}
+对任意原子公式，$e$ 保持函数、关系和等式；对复合公式按
+布尔联结词作归纳，对量词公式用 $e$ 的满射性作归纳。因此任意
+带参数公式 $\phi(\bar x;z)$ 满足
+\[
+ \langle N,c\rangle\models\phi(\bar a;c)
+ \quad\Longleftrightarrow\quad
+ \langle N',c'\rangle\models\phi(\bar a';c').
+\]
+这正是所述类型相等。
+\end{proof}
+
+\paragraph{滤子传输所需的精确接口}
+设定理 4.0.10 反向证明中已经通过 Ramsey 抽取得到
+可数初等子结构 $N_i$、枚举 $\bar a_i$ 和固定参数 $c$。
+要从“以 $c$ 为聚点的滤子对应”推出
+\[
+ \operatorname{tp}(\bar a_i,c)
+ =\operatorname{tp}(\bar a_{i+1},c),
+\]
+至少需要证明如下接口命题：
+
+\begin{enumerate}
+\item 对全部 $K(N_i)$-球构成的极大伪柯西滤子，而非只对一个
+      固定球，存在与 $N_{i+1}$ 中滤子的对应；
+\item 对应保持命题 3.5.4 的两种情形：核避开 $N_i$ 时保持球滤子，
+      核与 $N_i$ 相交时还保持
+      $\operatorname{tp}(\operatorname{rv}_\infty(c-a)/
+      \mathrm{RV}_\infty(N_i))$；
+\item 该对应能提升为扩张结构的 $L(c)$-同构
+      $\langle N_i,c\rangle\cong\langle N_{i+1},c\rangle$，
+      或至少直接给出对所有带 $c$ 公式的真值保持。
+\end{enumerate}
+
+一旦这三个条件成立，上一个引理立即给出枚举类型相等；
+不需要把“单个球的成员关系最终恒定”误写成“全部滤子已经对应”。
+反之，只检查一个球的三种嵌套关系，最多只能得到该球的成员关系
+最终稳定，不能控制同一滤子中的其他球和首项数据。
+
+\begin{proposition}{定理4.0.10反向证明的条件化闭合}
+设 $M$ 是有限分歧 Hensel 域，且满足下列三项附加输入：
+
+\begin{enumerate}
+\item 对每个场 sort 公式，参数在 $D=\Gamma\sqcup R$ 上的迹都有
+      统一、与场参数无关的编码公式；
+\item 编码序列在所需的有序扩张语言中保持不可分辨，并且第
+      \ref{sec:ens-filter-interface} 项的滤子传输接口成立；
+\item 有序群 $\Gamma$ 与剩余环系统 $R$ 的统一有限盒分解满足上一
+      引理的假设。
+\end{enumerate}
+
+则
+\[
+ R(M)\text{ 为 NIP}\quad\Longrightarrow\quad M\text{ 为 NIP}.
+\]
+\end{proposition}
+
+\begin{proof}
+由定理 4.0.8，$\Gamma(M)$ 为 NIP；由第三项和上一引理，
+$D=\Gamma(M)\sqcup R(M)$ 为 NIP。若 $M$ 不是 NIP，则引理 4.0.3
+给出不可分辨序列 $(a_i)$ 和参数 $c$，使某公式在序列上交替。
+第一项把场参数化的 $D$-迹统一编码为固定公式的 $D$-参数。
+第二项以及 NIP 的尾段稳定性说明，编码序列对 $c$ 的所有相关
+$D$-参数最终稳定；同时滤子传输接口给出某个相邻的
+$L(c)$-同构，从而
+\[
+ \operatorname{tp}(a_i^\omega,c)
+ =\operatorname{tp}(a_{i+1}^\omega,c).
+\]
+于是任意带 $c$ 的公式在这两个位置真值相同，与原先的交替矛盾。
+故 $M$ 为 NIP。
+\end{proof}
+
+\paragraph{本命题的逻辑地位}
+本命题是条件化闭合，不是定理 4.0.10 的新证明。当前仓库尚未
+证明三项附加输入，尤其是混合特征下的统一编码、编码序列的
+不可分辨性，以及从全部伪柯西滤子到 $L(c)$-同构的传输。因此
+定理 4.0.10 的数学缺口仍然真实存在；本节的作用是把缺口改写为
+三个可单独验收的命题，避免以“由稳定嵌入”或“由滤子对应”跳过
+关键步骤。
+
+\paragraph{习题与解析（本节原创补充）}
+\begin{enumerate}
+\item 证明可解释结构的 NIP 传递不依赖定义域是否为商结构。
+\item 设两个一元公式族的 VC 维分别至多为 $d_1,d_2$。证明至多
+      $N$ 个盒子的并在 $n$ 个点上的迹数为 $O(n^{N(d_1+d_2)})$。
+\item 说明为什么固定一个球的成员关系最终恒定，不能推出整条
+      伪柯西滤子的类型已经确定。
+\end{enumerate}
+
+\begin{proof}[解答]
+\begin{enumerate}
+\item 商结构只需在展开公式中加入代表元属于定义域、并满足商的
+      等价关系。若商中有 IP，选取代表元后得到母结构中的同一
+      真值矩阵，故母结构也有 IP。
+\item 在 $n$ 个点上，第一族的迹数为 $O(n^{d_1})$，第二族为
+      $O(n^{d_2})$。一个盒子的迹是两者迹的交，故不超过
+      $O(n^{d_1+d_2})$ 种；至多 $N$ 个盒子的并至多为
+      $O(n^{N(d_1+d_2)})$ 种。该多项式增长小于 $2^n$，所以不能
+      打散任意大的有限集。
+\item 取一条严格递减的球链 $(B_n)$。即使某个固定的 $B_0$ 对参数
+      $c$ 的成员关系已知，$c$ 是否属于所有 $B_n$、是否从某个
+      $B_n$ 起离开，以及两条不同球链是否具有相同交核，都仍可能
+      不同。滤子由全部成员的有限交决定，单个球只提供一个成员的
+      真值，不能替代对整条链及其首项数据的核对。
+\end{enumerate}
+\end{proof}
+
+\paragraph{审计结论（本节）}
+本节已经把可解释结构、有限盒计数、带参数类型搬运三步写成
+独立引理，并把定理 4.0.10 的未完成部分分解为三个明确输入。
+这提高了可核验性，但不改变原稿主定理仍待独立数学终审的状态。
+
+
 \chapter{Hensel 引理与简单根提升}
 \section{完备离散赋值环中的 Newton 迭代（原创导读）}
 设 $(A,\mathfrak m)$ 为完备分离的离散赋值环，极大理想 $\mathfrak m=(\pi)$，分式域为 $K$。对 $f\in A[X]$，若 $a_0\in A$ 满足
