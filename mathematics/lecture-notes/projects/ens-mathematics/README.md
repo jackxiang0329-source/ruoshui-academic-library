@@ -10,6 +10,14 @@
 
 ## 当前进度
 
+本轮（2026-12-21，第十五轮，已完成）：继续补强第三卷《赋值域的模型论》原稿定理 3.2.17（Hensel 域的场量词消去）的证明接口。新增“非域 sort 的类型延拓与多排序合并”译编补证，严格区分有限可实现性与初等扩张中的全类型实现，展开初等图与紧致性论证，并逐项核对域嵌入与全部 $\mathrm{RV}_n$ 映射的相容性；新增 3 道习题解析。
+
+- 首次源码提交 `705f30f` 的 CI run 50838698869 因新增引理漏写 `\\end{proof}` 而失败，未计为交付；已在 `0b5762f` 修正环境配对并重新推送。
+- 最终 GitHub Actions [run 50840597154](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/50840597154) 成功完成四卷 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；PDF 发布提交为 `cfe3f8a`。
+- CI 页数：`main.pdf` 62 页，`logic.pdf` 76 页，`valued.pdf` 118 页，`logic-translation.pdf` 66 页。已回读并目视检查赋值域卷新增内容所在印刷页 45--47，未见缺字、裁切、重叠或孤立标点。
+- 最终日志未见 LaTeX Error、Undefined control sequence 或 Missing character；仍保留少量既有 Overfull/Underfull hbox、hyperref、首次交叉引用/Biber/rerunfilecheck 及中文粗体字形回退提示。
+- 本轮补证仍以原稿已有域量词消去输入和命题 3.2.16 为前置条件，不宣称独立完成 Hensel 域相对嵌入、ACVF 几何 sort 消虚元或全卷数学终审；定理 5.1.4 与 NIP 4.0.10 的未完成标注继续有效。
+
 本轮（2026-12-21，第十四轮，已完成）：继续补强第三卷《赋值域的模型论》推论 2.1.15 的译编补证。新增“分式域值同构的逐项核验”引理，逐项证明量词自由型诱导的分式域映射良定义、保持/反映赋值比较，并诱导 RV 与值群子结构同构；同时修正新增显示公式中的中文缺字风险，将数学模式中的“且”改为 $\land$。
 
 - 源码提交 `a5069f8`；GitHub Actions [run 50835724811](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/50835724811) 已成功完成四卷依赖安装、ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；对应 PDF 发布提交为 `afd07c6`。
