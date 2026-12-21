@@ -12,7 +12,7 @@
 
 本轮（2026-12-21，第十五轮，已完成）：继续补强第三卷《赋值域的模型论》原稿定理 3.2.17（Hensel 域的场量词消去）的证明接口。新增“非域 sort 的类型延拓与多排序合并”译编补证，严格区分有限可实现性与初等扩张中的全类型实现，展开初等图与紧致性论证，并逐项核对域嵌入与全部 $\mathrm{RV}_n$ 映射的相容性；新增 3 道习题解析。
 
-- 首次源码提交 `705f30f` 的 CI run 50838698869 因新增引理漏写 `\\end{proof}` 而失败，未计为交付；已在 `0b5762f` 修正环境配对并重新推送。
+- 首次源码提交 `705f30f` 的 CI run 50838698869 因新增引理漏写 `\end{proof}` 而失败，未计为交付；已在 `0b5762f` 修正环境配对并重新推送。
 - 最终 GitHub Actions [run 50840597154](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/50840597154) 成功完成四卷 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；PDF 发布提交为 `cfe3f8a`。
 - CI 页数：`main.pdf` 62 页，`logic.pdf` 76 页，`valued.pdf` 118 页，`logic-translation.pdf` 66 页。已回读并目视检查赋值域卷新增内容所在印刷页 45--47，未见缺字、裁切、重叠或孤立标点。
 - 最终日志未见 LaTeX Error、Undefined control sequence 或 Missing character；仍保留少量既有 Overfull/Underfull hbox、hyperref、首次交叉引用/Biber/rerunfilecheck 及中文粗体字形回退提示。
