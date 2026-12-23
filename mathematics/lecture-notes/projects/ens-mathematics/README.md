@@ -10,6 +10,12 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第四十三轮，源码已推送，PDF 待 CI 验收）：补入《主卷》“投射模与自由模直和因子的刻画”完整证明。严格证明投射模可由自由模满射分裂得到直和分解；反向利用自由模的基逐项提升，并补充三个习题及解析。源码已提交，但截至本记录时 GitHub Actions 仍卡在 “Install TeX and fonts” 步骤，尚未进入编译、工件上传或 PDF 发布，因此本轮不把 PDF 写成已完成。
+
+- 源码提交：[be0227de](https://github.com/sqrs1221/ruoshui-academic-library/commit/be0227ded83e1cdbc64f6b3950bb5b1fff63d4be)；GitHub Actions [run 51277352550](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51277352550) 当前状态为 \`in_progress\`，停留在 TeX/字体安装。
+- 本轮可确认的成果只有源码修改；上一轮已发布 PDF 仍为 main.pdf 66 页、logic.pdf 76 页、valued.pdf 136 页、logic-translation.pdf 66 页。本轮新增主卷内容尚未进入已发布 PDF，待 CI 明确成功后再下载、目视检查并记录发布提交。
+- 本轮不宣称 PDF 已发布、构建已通过或项目全卷精译/数学终审完成。
+
 本轮（2026-12-23，第四十二轮，已完成）：补全《主卷》投射模的 \(\operatorname{Ext}^1\) 判据。基于前一轮已构造并核验的扩张—\(\operatorname{Ext}^1\) 自然对应，逐步证明投射提升性质、所有以该模为商的短正合列分裂、以及对任意 \(N\) 有 \(\operatorname{Ext}^1_R(M,N)=0\) 三者等价；另补充拉回构造、\(\mathbb Z/n\mathbb Z\) 非投射例及高次 \(\operatorname{Ext}\) 消失习题。中间一次提交只更新了说明句、未包含定理正文，已重新修正并以最终提交重新编译验收。
 
 - 最终源码提交：[5a30a7ae](https://github.com/sqrs1221/ruoshui-academic-library/commit/5a30a7aebd79633083a398353696e3380af17662)；最终 GitHub Actions [run 51275265079](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51275265079) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 [ec0e0d6](https://github.com/sqrs1221/ruoshui-academic-library/commit/ec0e0d6) 。
