@@ -10,6 +10,13 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第四十二轮，已完成）：补全《主卷》投射模的 \(\operatorname{Ext}^1\) 判据。基于前一轮已构造并核验的扩张—\(\operatorname{Ext}^1\) 自然对应，逐步证明投射提升性质、所有以该模为商的短正合列分裂、以及对任意 \(N\) 有 \(\operatorname{Ext}^1_R(M,N)=0\) 三者等价；另补充拉回构造、\(\mathbb Z/n\mathbb Z\) 非投射例及高次 \(\operatorname{Ext}\) 消失习题。中间一次提交只更新了说明句、未包含定理正文，已重新修正并以最终提交重新编译验收。
+
+- 最终源码提交：[5a30a7ae](https://github.com/sqrs1221/ruoshui-academic-library/commit/5a30a7aebd79633083a398353696e3380af17662)；最终 GitHub Actions [run 51275265079](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51275265079) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 [ec0e0d6](https://github.com/sqrs1221/ruoshui-academic-library/commit/ec0e0d6) 。
+- 最终页数：main.pdf 66 页，logic.pdf 76 页，valued.pdf 136 页，logic-translation.pdf 66 页。已下载发布工件并用 pdfinfo 核验；新增投射判据正文与习题位于 main.pdf 文件第 56--58 页（印刷第 49--51 页），目视检查未见缺字、裁切、重叠、公式越界或盒子溢出。
+- 当前构建日志未见 LaTeX Error、Undefined control sequence、Missing character、Overfull \\hbox 或 Underfull \\hbox；仍有既有 hyperref、Biber、rerunfilecheck 等提示，未阻断构建。
+- 本轮只补全投射模的 \(\operatorname{Ext}^1\) 判据，不宣称平坦模判据、长正合列的全部构造、授权原稿逐卷全译或全项目数学终审已经完成；其余范围继续保留。
+
 本轮（2026-12-23，第四十一轮，已完成）：严格补全推论 3.6.8 证明中“由紧致性得到代数部分嵌入”的可核验输出。对有限量词自由图先写出存在句 (C1)，再与 F 的初等图合并并应用紧致性，得到 $A=K\cap\mathbb Q^a$ 到某个初等扩张 $F^*$ 的 $\mathcal L_{\mathrm{Mac}}$-嵌入，并证明像仍落在 $F^*\cap\mathbb Q^a$；同时严格说明这一步不能直接降为 $F\cap\mathbb Q^a$，还需要相对代数闭性或有限代数实现引理。另补上若代数部分已是初等子结构、且彼此同构，则推出 $K\equiv F$ 的形式组合引理及三道习题解析，未冒称推论 3.6.8 全部证明闭合。
 
 - 源码提交：[e4cf4de7](https://github.com/sqrs1221/ruoshui-academic-library/commit/e4cf4de7e3c0506d9811f9b0f1ea4f3f7e46a992)；最终 GitHub Actions [run 51271806497](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51271806497) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 [9f19b28](https://github.com/sqrs1221/ruoshui-academic-library/commit/9f19b28)。
