@@ -10,6 +10,13 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第三十九轮，已完成）：补全第三卷推论 3.6.6 中幂谓词解释相容的关键步骤。在明确假设 F⊆K 都是 pCF_{e,f} 模型且共享 π,c 的范围内，先证明所有有限截断剩余环 R_{p^N}(F)→R_{p^N}(K) 是自然同构；再取 N 使 eN+1>2v(n)，利用单位角分量相同和 Hensel 判据，在 F 中提取 n 次根，严格证明 K^{×n}∩F=F^{×n}。新增两道习题及解析，并保留原稿对任意嵌入中常元 π,c 选择未处理的审计标注。
+
+- 源码提交：ae713f80；最终 GitHub Actions [run 51268040165](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51268040165) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 491ffcf d（实际提交见链接）。
+- 最终页数：main.pdf 65 页，logic.pdf 76 页，valued.pdf 134 页，logic-translation.pdf 66 页。已下载发布工件并用 pdfinfo 核验；新增幂谓词交叠补证与习题位于 valued.pdf 文件第 79--80 页（印刷第 72--73 页），目视检查未见缺字、裁切、重叠或公式越界。
+- 最终构建日志未见 LaTeX Error、Undefined control sequence 或 Missing character。既有 Overfull/Underfull hbox、hyperref、字体回退、交叉引用及 Biber/rerunfilecheck 提示仍存在，未阻断构建。
+- 本轮只闭合共享 π,c 假设下的幂谓词交叠步骤，不宣称任意嵌入的常元选择、推论 3.6.7--3.6.10、Macintyre 全部量词消去、定理 4.0.10、定理 5.1.4 或授权原稿逐卷全译完成；其余缺口继续保留。
+
 本轮（2026-12-23，第三十八轮，已完成）：补全第三卷《赋值域的模型论》有限截断剩余环 sort 的量词自由接口。由引理 3.6.3(2) 的有限 Z-生成式，为每个 R_{p^n}(K) 元素固定环项代表；利用有限性把纯剩余环公式改写为有限析取 (R1)，并把层间投影图写成有限张表 (R2)。明确该补证只闭合剩余环 sort 内部及层间映射，不把域变量的角分量桥接和全体多排序量词消去冒称完成。
 
 - 源码提交：76600e43；最终 GitHub Actions [run 51266340370](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51266340370) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 0ca568a1。
