@@ -10,6 +10,17 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第四十四轮，源码已推送，PDF 待 CI 验收）：补证平坦模的 Tor_1 判据。新增自由表示下的自然同构
+\[
+\operatorname{Tor}_1^R(M,T)\cong\ker(K\otimes_RT\to F_0\otimes_RT),
+\]
+并用拉回构造严格证明：$T$ 平坦当且仅当对所有 $M$ 有
+$\operatorname{Tor}_1^R(M,T)=0$；另补充整数环、主元非零因子和自由表示的三个习题解析。源码已推送，但截至本记录时 GitHub Actions 仍在 TeX/字体安装步骤，尚未进入编译、工件上传或 PDF 发布，因此本轮不把 PDF 写成已完成。
+
+- 源码提交：[c875832c](https://github.com/sqrs1221/ruoshui-academic-library/commit/c875832c0a2e27aa19e43d86d2f045ee3dd76ed1)；GitHub Actions [run 51348503219](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51348503219) 当前为 `in_progress`。
+- 本轮可确认的成果只有主卷源码修改；上一轮已发布 PDF 仍为 main.pdf 67 页、logic.pdf 76 页、valued.pdf 136 页、logic-translation.pdf 66 页。本轮新增内容尚未进入已发布 PDF，待 CI 明确成功后再下载、目视检查并记录发布提交。
+- 本轮不宣称 PDF 已发布、构建已通过或平坦模判据已完成全项目数学终审；其余逐卷精译和证明缺口继续保留。
+
 本轮（2026-12-23，第四十三轮，已完成）：补入《主卷》“投射模与自由模直和因子的刻画”完整证明。严格证明投射模可由自由模满射分裂得到直和分解；反向利用自由模的基逐项提升，并补充三个习题及解析。此前同一工作流曾卡在 TeX/字体安装，重跑后完成四卷 ElegantBook/XeLaTeX 实编、工件上传及 PDF 发布。
 
 - 源码提交：[be0227de](https://github.com/sqrs1221/ruoshui-academic-library/commit/be0227ded83e1cdbc64f6b3950bb5b1fff63d4be)；最终 GitHub Actions [run 51277352550](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51277352550) 成功，实际完成重跑 job `158419669437`；PDF 发布提交为 [e7df504](https://github.com/sqrs1221/ruoshui-academic-library/commit/e7df504)。
