@@ -10,18 +10,19 @@
 
 ## 当前进度
 
-本轮（2026-12-23，第四十六轮，源码已推送，PDF 待 CI 验收）：补证 Tor 的长正合列。新增马蹄引理式的投射分解拼接、短正合链复形的连接同态构造及三个应用习题，严格推出
+本轮（2026-12-23，第四十六轮，已完成）：补证 Tor 的长正合列。新增马蹄引理式的投射分解拼接、短正合链复形的连接同态构造及三个应用习题，严格推出
 \[
 \cdots\to\operatorname{Tor}_n^R(A,N)\to
 \operatorname{Tor}_n^R(B,N)\to
 \operatorname{Tor}_n^R(C,N)\to
 \operatorname{Tor}_{n-1}^R(A,N)\to\cdots .
 \]
-源码已推送，但截至本记录时四卷 PDF 尚待 GitHub Actions 实编验收。
+已完成四卷 ElegantBook/XeLaTeX 实编、工件上传和 PDF 发布。
 
-- 源码提交：[e041c0b1](https://github.com/sqrs1221/ruoshui-academic-library/commit/e041c0b1c1dc4620299686faf17367babbaa274d)；GitHub Actions [run 51363094640](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51363094640) 已触发。
-- 本轮新增内容尚未进入已发布 PDF；上一轮发布版页数为 main.pdf 70 页、logic.pdf 76 页、valued.pdf 136 页、logic-translation.pdf 66 页。
-- 本轮不宣称 PDF 已发布、长正合列已完成全项目适用性审查或授权原稿逐卷全译完成，待 CI 明确成功后再下载工件并逐页核验。
+- 源码提交：[e041c0b1](https://github.com/sqrs1221/ruoshui-academic-library/commit/e041c0b1c1dc4620299686faf17367babbaa274d)；最终 GitHub Actions [run 51363094640](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51363094640) 全部步骤成功；PDF 发布提交为 [0a68d4e](https://github.com/sqrs1221/ruoshui-academic-library/commit/0a68d4e)。
+- 最终页数：main.pdf 72 页，logic.pdf 76 页，valued.pdf 136 页，logic-translation.pdf 66 页，均为 A4。已下载最终工件（artifact `17674444245`，SHA-256：`58e6115cec86f613d25e501d393476f86ad33e4ae907a85c2135fb6942222d87`）并用 `pdfinfo` 核验；新增 Tor 长正合列正文及三题解析位于 main.pdf 文件第 70--72 页（印刷第 63--65 页），逐页目视检查未见缺字、裁切、重叠或公式越界。
+- 最终构建日志未见 LaTeX Error、Undefined control sequence、Missing character、Overfull \\hbox 或 Underfull \\hbox；仍有既有 hyperref、Biber、rerunfilecheck 等提示，未阻断构建。
+- 本轮完成 Tor 长正合列这一处独立证明及习题，不宣称授权原稿逐卷全译或全项目数学终审已经完成；其余范围继续保留。
 
 本轮（2026-12-23，第四十五轮，已完成）：修正同调代数章前部关于平坦模判据的旧说明，使其与第四十四轮章末新增的完整证明一致。该轮未改变数学结论，只消除了正文前后状态表述不一致；已重新完成四卷 ElegantBook/XeLaTeX 实编、工件上传和 PDF 发布。
 
