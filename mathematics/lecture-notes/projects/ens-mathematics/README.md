@@ -10,6 +10,13 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第十八轮，已完成）：继续补强第三卷《赋值域的模型论》附录 B。新增“紧致性、类型空间与推论 B.0.10”逐步证明：从部分型的有限可满足性推出完备扩张，证明紧致性蕴涵及类型空间的闭子基紧致、Hausdorff 与全不连通性质，并严格证明析取选择性质与完备型的等价。新增“理论、图与嵌入（引理 B.0.12）”逐项证明，区分量词自由图给出的嵌入与初等图给出的初等嵌入；新增 1 道习题及解析。补证仅使用附录前置定义与紧致性，不把量词消去、Keisler--Shelah 等深定理冒称为已证。
+
+- 源码提交 \`f974845c\`；GitHub Actions [run 51216406912](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51216406912) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；PDF 发布提交为 \`d2c0053\`。
+- CI 页数：\`main.pdf\` 62 页，\`logic.pdf\` 76 页，\`valued.pdf\` 121 页，\`logic-translation.pdf\` 66 页。已下载发布后的四份 PDF，回读文本并目视检查赋值域卷新增内容所在内部页 104--106、109 及前后页 103、110（对应印刷页 97--99、102--103），未见缺字、裁切、重叠或孤立标点。
+- 最终日志未见 LaTeX Error、Undefined control sequence 或 Missing character；仍保留少量既有 Overfull/Underfull hbox、hyperref 书签、首次交叉引用/Biber/rerunfilecheck 及中文粗体字形回退提示。上述警告未阻断构建。
+- 本轮闭合的是附录 B 的紧致性、类型空间及图/初等图局部证明；命题 B.0.15 中间等价链的完整逐项证明、Keisler--Shelah、定理 4.0.10、定理 5.1.4 等仍待继续，未宣称全卷精译或数学终审完成。
+
 本轮（2026-12-22，第十七轮，已完成）：继续补强第三卷《赋值域的模型论》原稿命题 3.1.14（即时球完备扩张）的证明。新增“饱和性步骤——伪柯西球滤子的大小与实现”补证：证明嵌套闭球链中同半径球必相等、按半径压缩到至多 $|\Gamma_L|$ 个球，构造有限可满足的球类型，并严格应用 $\lvert K\rvert^+$-饱和性得到实现点；同时明确即时扩张结论仍调用前文判据，未把饱和性单独夸大为完整球完备性等价证明。
 
 - 源码提交 `0c739a8`；GitHub Actions [run 50846312593](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/50846312593) 成功完成四卷 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；PDF 发布提交为 `3164d0f`。
