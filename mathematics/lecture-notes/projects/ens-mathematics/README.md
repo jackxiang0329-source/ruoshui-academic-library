@@ -10,6 +10,14 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第三十二轮，已完成）：补全《逻辑译编》“良序同构定理”的正式证明。新增内容从 (X_{<x}=\{y\in X:y<x\}) 和超限递归 (\pi(x)=\{\pi(y):y<x\}) 出发，明确使用替换公理保证递归图像和像集为集合；随后逐步证明 (\pi) 的单射性、(\alpha=\pi[X]) 的传递性、(y<x\Longleftrightarrow\pi(y)\in\pi(x))、像集上的良序性及 (\alpha) 为序数，最后用对序数的超限归纳证明序数间序同构必为恒等，从而得到序型的存在性与唯一性。
+
+- 源码提交：f25a5171；最终 GitHub Actions [run 51254828026](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51254828026) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 ab5a78a5。
+- 最终页数：main.pdf 65 页，logic.pdf 76 页，valued.pdf 126 页，logic-translation.pdf 66 页。已下载发布版并用 pdfinfo 核验；《逻辑译编》新增证明位于 PDF 内部第 52--53 页，并回读前后页 51--54，未见缺字、裁切、重叠或公式越界。
+- 最终构建日志未见 LaTeX Error、Undefined control sequence 或 Missing character。既有 Overfull/Underfull hbox、hyperref、字体回退、交叉引用及 Biber/rerunfilecheck 提示仍存在，未阻断构建，也未被虚报为已清零。
+- 本轮只完成《逻辑译编》一个定理的正式补证，不宣称授权原稿逐卷全译或全项目数学终审完成；赋值域卷定理 4.0.10、5.1.4 等已标出的证明缺口继续保留。
+
+
 本轮（2026-12-23，第三十一轮，已完成）：补全《主卷》正则表示分解定理。证明先用中心群代数元素和 Schur 引理证明不可约特征标张成类函数空间，再由类函数空间维数得到不可约表示数等于共轭类数；随后计算正则特征标内积，得到每个不可约表示的重数为其维数，并推出 \(\sum_i d_i^2=|G|\)。原先标为“引用”的这组基础结论已在当前章节假设下闭合。
 
 - 源码提交：6aa5e78f；最终 GitHub Actions [run 51252284726](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51252284726) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 87468b72。
