@@ -10,6 +10,18 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第二十八轮，已完成）：补全《主卷》同调代数中 \(\operatorname{Ext}^1_R(M,N)\) 与短正合扩张等价类之间的对应证明。新增内容在现有自由分解
+\[
+\cdots\to P_2\to P_1\to P_0\to M\to0
+\]
+框架内，逐步构造扩张到余循环、余循环的推送扩张、边界改变下的扩张同构，并证明 Baer 和对应加法以及“扩张分裂当且仅当类为零”。同时修正新增小节标题的 ElegantBook 自动编号，避免出现错误层级编号。
+
+- 源码提交：74a3ebc5（数学补证）及 da0d0e1c（排版修正）；最终 GitHub Actions [run 51248315225](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51248315225) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 8e2b8b86。
+- 最终页数：main.pdf 63 页，logic.pdf 76 页，valued.pdf 126 页，logic-translation.pdf 66 页。已下载发布版并用 pdfinfo 核验；主卷新增 \(\operatorname{Ext}^1\) 补证位于 PDF 内部第 53--54 页，目视检查未见标题错编号、缺字、裁切、重叠或公式越界。
+- 最终构建日志未见 LaTeX Error、Undefined control sequence 或 Missing character。仍存在既有的 Overfull/Underfull hbox、hyperref、字体回退、交叉引用及 Biber/rerunfilecheck 提示；这些未阻断本次构建，未在本轮虚构为已全部消除。
+- 本轮只完成《主卷》同调代数一处可独立核验的补证与排版修正，不宣称授权原稿逐卷全译或全项目数学终审完成；赋值域卷定理 4.0.10、5.1.4 等已标出的证明缺口继续保留。
+
+
 本轮（2026-12-23，第二十七轮，已完成）：回读《逻辑》卷后发现上一轮修正中仍残留一段旧的循环论证文字，虽不影响编译但会误导读者。本轮已删除残留段，仅保留“同时归纳证明 $\operatorname{Ord}\cap L_\alpha=\alpha$”的正确解析，并重新完成四卷实编、PDF 发布与回读。
 
 - 最终源码提交 `e28ca642`；GitHub Actions [run 51245084524](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51245084524) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 `6ca7c4b`。
