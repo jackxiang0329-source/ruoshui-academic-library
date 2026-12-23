@@ -10,11 +10,12 @@
 
 ## 当前进度
 
-本轮（2026-12-23，第四十五轮，源码已推送，PDF 待 CI 验收）：修正同调代数章前部关于平坦模判据的旧说明，使其与上一轮章末新增的完整证明一致。该轮只改正文状态表述，不宣称 PDF 已重新编译；截至本记录时 GitHub Actions 正在进行四卷实编。
+本轮（2026-12-23，第四十五轮，已完成）：修正同调代数章前部关于平坦模判据的旧说明，使其与第四十四轮章末新增的完整证明一致。该轮未改变数学结论，只消除了正文前后状态表述不一致；已重新完成四卷 ElegantBook/XeLaTeX 实编、工件上传和 PDF 发布。
 
-- 源码提交：[02191186](https://github.com/sqrs1221/ruoshui-academic-library/commit/02191186ea6102db13b670aa452692b4d51abfc9)；GitHub Actions [run 51360227828](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51360227828) 已触发，当前待完成编译与发布。
-- 本轮新增修改尚未进入已发布 PDF；上一轮发布版页数为 main.pdf 70 页、logic.pdf 76 页、valued.pdf 136 页、logic-translation.pdf 66 页。
-- 本轮不宣称 PDF 已发布或项目全卷精译/数学终审完成，待 CI 明确成功后再下载工件并核验。
+- 源码提交：[02191186](https://github.com/sqrs1221/ruoshui-academic-library/commit/02191186ea6102db13b670aa452692b4d51abfc9)；最终 GitHub Actions [run 51360227828](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51360227828) 成功完成全部步骤；PDF 发布提交为 [ba620f6](https://github.com/sqrs1221/ruoshui-academic-library/commit/ba620f6)。
+- 最终页数：main.pdf 70 页，logic.pdf 76 页，valued.pdf 136 页，logic-translation.pdf 66 页，均为 A4。已下载最终工件（artifact `17673293561`，SHA-256：`9c43a7f05714175639fd8fbc6fb3bda6f75b5ce931983d05de82f983c6f0ff1b`）并用 `pdfinfo` 核验；修正句位于 main.pdf 文件第 55 页（印刷第 48 页），逐页目视检查未见缺字、裁切、重叠或公式越界。
+- 最终构建日志未见 LaTeX Error、Undefined control sequence、Missing character、Overfull \\hbox 或 Underfull \\hbox；仍有既有 hyperref、Biber、rerunfilecheck 等提示，未阻断构建。
+- 本轮属于正文一致性修正，不宣称授权原稿逐卷全译或全项目数学终审已经完成；其余范围继续保留。
 
 本轮（2026-12-23，第四十四轮，已完成）：补证平坦模的 Tor_1 判据。新增自由表示下的自然同构
 \[
