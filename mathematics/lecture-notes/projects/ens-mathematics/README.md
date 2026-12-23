@@ -10,6 +10,13 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第二十四轮，已完成）：继续补强第三卷《赋值域的模型论》§3.1。将“真即时扩张必破坏球完备性”方向正式写成命题并给出完整证明：利用即时扩张保持值群与剩余域不变，证明逼近值集无最大元，再构造非空、嵌套而交为空的闭球族。与此同时，明确记录“极大完备 ⇒ 球完备”仍需伪柯西序列的共尾抽取及即时扩张实现两个标准输入，未将单向证明冒称为完整等价定理。
+
+- 源码补证提交 `607ad820`；首次 PDF 回读发现新增公式中 `\\qquad` 反斜杠丢失，已在 `bcc5f601` 修正并重新构建；最终 GitHub Actions [run 51233266719](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51233266719) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 `42e4dcc`。
+- CI 页数：`main.pdf` 62 页，`logic.pdf` 76 页，`valued.pdf` 126 页，`logic-translation.pdf` 66 页。修复后的发布 PDF 已回读并目视检查 `valued.pdf` 内部页 44--45（印刷页 37--38），公式、分页和章节衔接正常。
+- 最终日志未见 LaTeX Error、Undefined control sequence 或 Missing character；仍保留少量既有 Overfull/Underfull hbox、hyperref 书签、字体回退、首次交叉引用/Biber/rerunfilecheck 提示。上述警告未阻断构建。
+- 本轮仅闭合“即时扩张破坏球完备性”方向；球完备性与极大完备性的反向构造、定理 4.0.10、定理 5.1.4 及授权原稿其他尚未连续译编部分仍待继续，未宣称全卷精译或数学终审完成。
+
 本轮（2026-12-23，第二十三轮，已完成）：继续补强第三卷《赋值域的模型论》§3.1。将原稿“ Hensel 化的泛性质”证明纲要扩展为固定群的完整证明：明确列出代数闭包嵌入延拓、赋值共轭、Henselian 域上可分闭包赋值唯一性等标准输入，严格证明延拓的存在性与唯一性，并说明 Hensel 化固定域在两端论证中的作用。
 
 - 源码提交 `39909e81`；GitHub Actions [run 51225584566](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51225584566) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；PDF 发布提交为 `b6bdee9`。
