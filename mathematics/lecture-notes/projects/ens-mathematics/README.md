@@ -10,16 +10,17 @@
 
 ## 当前进度
 
-本轮（2026-12-23，第四十四轮，源码已推送，PDF 待 CI 验收）：补证平坦模的 Tor_1 判据。新增自由表示下的自然同构
+本轮（2026-12-23，第四十四轮，已完成）：补证平坦模的 Tor_1 判据。新增自由表示下的自然同构
 \[
 \operatorname{Tor}_1^R(M,T)\cong\ker(K\otimes_RT\to F_0\otimes_RT),
 \]
 并用拉回构造严格证明：$T$ 平坦当且仅当对所有 $M$ 有
-$\operatorname{Tor}_1^R(M,T)=0$；另补充整数环、主元非零因子和自由表示的三个习题解析。源码已推送，但截至本记录时 GitHub Actions 仍在 TeX/字体安装步骤，尚未进入编译、工件上传或 PDF 发布，因此本轮不把 PDF 写成已完成。
+$\operatorname{Tor}_1^R(M,T)=0$；另补充整数环、主元非零因子和自由表示的三个习题解析。与此同时，将 TeX 安装步骤改为非交互模式并加入 apt 重试，解决本轮工作流长期停滞问题。
 
-- 源码提交：[c875832c](https://github.com/sqrs1221/ruoshui-academic-library/commit/c875832c0a2e27aa19e43d86d2f045ee3dd76ed1)；GitHub Actions [run 51348503219](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51348503219) 当前为 `in_progress`。
-- 本轮可确认的成果只有主卷源码修改；上一轮已发布 PDF 仍为 main.pdf 67 页、logic.pdf 76 页、valued.pdf 136 页、logic-translation.pdf 66 页。本轮新增内容尚未进入已发布 PDF，待 CI 明确成功后再下载、目视检查并记录发布提交。
-- 本轮不宣称 PDF 已发布、构建已通过或平坦模判据已完成全项目数学终审；其余逐卷精译和证明缺口继续保留。
+- 数学源码提交：[c875832c](https://github.com/sqrs1221/ruoshui-academic-library/commit/c875832c0a2e27aa19e43d86d2f045ee3dd76ed1)；工作流可靠性修正：[8738b972](https://github.com/sqrs1221/ruoshui-academic-library/commit/8738b9724a97bf713af1ce9abae16d797b38c8d4)；最终 GitHub Actions [run 51355995196](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51355995196) 的安装、四卷编译、工件上传和 PDF 发布步骤均成功；PDF 发布提交为 [177c352](https://github.com/sqrs1221/ruoshui-academic-library/commit/177c352)。
+- 最终页数：main.pdf 70 页，logic.pdf 76 页，valued.pdf 136 页，logic-translation.pdf 66 页，均为 A4。已下载最终工件（artifact `17673486132`，SHA-256：`9cf4fe363e6bc2f0265ac2e3465b73b3b51f47fa28cdd7c1387d8c270622572c`）并用 `pdfinfo` 核验；新增平坦模判据及三题解析位于 main.pdf 文件第 67--70 页（印刷第 60--63 页），逐页目视检查未见缺字、裁切、重叠或公式越界。
+- 最终构建日志未见 LaTeX Error、Undefined control sequence、Missing character、Overfull \\hbox 或 Underfull \\hbox；仍有既有 hyperref、Biber、rerunfilecheck 等提示，未阻断构建。
+- 本轮完成的是平坦模判据这一处独立证明及其习题，不宣称授权原稿逐卷全译或全项目数学终审已经完成；其余范围继续保留。
 
 本轮（2026-12-23，第四十三轮，已完成）：补入《主卷》“投射模与自由模直和因子的刻画”完整证明。严格证明投射模可由自由模满射分裂得到直和分解；反向利用自由模的基逐项提升，并补充三个习题及解析。此前同一工作流曾卡在 TeX/字体安装，重跑后完成四卷 ElegantBook/XeLaTeX 实编、工件上传及 PDF 发布。
 
