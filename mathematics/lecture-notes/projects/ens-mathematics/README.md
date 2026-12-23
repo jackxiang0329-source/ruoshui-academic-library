@@ -10,6 +10,13 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第二十三轮，已完成）：继续补强第三卷《赋值域的模型论》§3.1。将原稿“ Hensel 化的泛性质”证明纲要扩展为固定群的完整证明：明确列出代数闭包嵌入延拓、赋值共轭、Henselian 域上可分闭包赋值唯一性等标准输入，严格证明延拓的存在性与唯一性，并说明 Hensel 化固定域在两端论证中的作用。
+
+- 源码提交 `39909e81`；GitHub Actions [run 51225584566](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51225584566) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；PDF 发布提交为 `b6bdee9`。
+- CI 页数：`main.pdf` 62 页，`logic.pdf` 76 页，`valued.pdf` 126 页，`logic-translation.pdf` 66 页。已下载发布后的四份 PDF，回读文本并目视检查 `valued.pdf` 内部页 42--45（印刷页 35--38），未见缺字、裁切、重叠或孤立标点。
+- 最终日志未见 LaTeX Error、Undefined control sequence 或 Missing character；仍保留少量既有 Overfull/Underfull hbox、hyperref 书签、字体回退、首次交叉引用/Biber/rerunfilecheck 提示。上述警告未阻断构建。
+- 本轮补齐的是 Hensel 化泛性质的存在性/唯一性证明；定理 4.0.10、定理 5.1.4 及授权原稿其他尚未连续译编部分仍待继续，未宣称全卷精译或数学终审完成。
+
 本轮（2026-12-23，第二十二轮，已完成）：继续补强第三卷《赋值域的模型论》附录 B.0.15。新增“全域延拓推出初等性”命题，采用对公式复杂度的结构归纳：正向使用条件 (4) 给出的全域嵌入，反向对逆嵌入再次应用条件 (4)，严格处理存在量词的见证与初等嵌入的反映性。由此与前轮结果合并，完成 B.0.15 六个条件的完整循环等价证明；新增 2 道习题解析。
 
 - 源码提交 `d6f95ba`；GitHub Actions [run 51224130723](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51224130723) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；PDF 发布提交为 `a4432dd`。
