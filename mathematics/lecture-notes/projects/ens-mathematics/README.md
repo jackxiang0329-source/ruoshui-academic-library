@@ -10,6 +10,13 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第三十六轮，已完成）：补全第三卷《赋值域的模型论》原稿定理 3.6.5（Macintyre--Prestel--Roquette）证明中“由幂谓词恢复赋值语言信息”的可验收接口。先取 q=p+1，利用引理 3.6.3(1) 严格写出 v(x)≤v(y) 的 Macintyre 公式；再由 m_n=|R_{p^n}(K)^×|=p^{fen}(p^f−1) 和高精度层 eN+1>2v(m_n)，选取有限多项式代表集，显式构造每个角分量纤维的有限公式 Phi_{n,rho}。新增两道习题及解析，并明确这一步不等同于完成 Presburger 消去、截断系统相容性和全体 sort 合并。
+
+- 源码提交：db572a13；最终 GitHub Actions [run 51262636401](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51262636401) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 2c69a8d0。
+- 最终页数：main.pdf 65 页，logic.pdf 76 页，valued.pdf 130 页，logic-translation.pdf 66 页。已下载发布工件并用 pdfinfo 核验；新增接口与习题位于 valued.pdf 文件第 75--76 页（印刷第 68--69 页），目视检查未见缺字、裁切、重叠或公式越界。
+- 最终构建日志未见 LaTeX Error、Undefined control sequence 或 Missing character。既有 Overfull/Underfull hbox、hyperref、字体回退、交叉引用及 Biber/rerunfilecheck 提示仍存在，未阻断构建。
+- 本轮只闭合定理 3.6.5 证明中的赋值比较和有限角分量可定义性接口，不宣称 Macintyre 全部量词消去、推论 3.6.10、定理 4.0.10、定理 5.1.4 或授权原稿逐卷全译完成；其余缺口继续保留。
+
 本轮（2026-12-23，第三十五轮，已完成）：补全第三卷《赋值域的模型论》§3.6 引理 3.6.3(4)“幂商满射”的证明。固定 M_n=|R_{p^n}(K)^×|，先证明角分量通过 K^×/K^{×M_n} 因子化；再按值群模 M_n 分解任意非零元，利用更高精度截断剩余环从 Z[π,c] 选取单位近似，并由 v(u−1)>2v(M_n) 的 Hensel 条件提取 M_n 次根，严格得到 Z[π,c]\{0}→K^×/K^{×M_n} 满射及商群有限。新增一题及解析。
 
 - 源码提交：aa8ba97c；最终 GitHub Actions [run 51260118230](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51260118230) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 12627b0c。
