@@ -10,6 +10,13 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第十九轮，已完成）：继续补强第三卷《赋值域的模型论》§3.1。在 Hensel 化泛性质之后新增“**Henselian 域的 Hensel 化平凡**”引理：由 Hensel 域在可分闭包上的唯一赋值延拓，严格推出分解群等于 $\operatorname{Aut}(L^s/L)$，再用有限 Galois 固定域定理证明 $L^h=L$；同时补充完备域应用和有限 Galois 固定域核验习题。该补证只闭合固定域后果，不把原稿 Hensel 化泛性质的证明纲要冒称为完整证明。
+
+- 源码提交 \`698975d8\`；GitHub Actions [run 51218092255](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51218092255) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；PDF 发布提交为 \`7bb34f5\`。
+- CI 页数：\`main.pdf\` 62 页，\`logic.pdf\` 76 页，\`valued.pdf\` 122 页，\`logic-translation.pdf\` 66 页。已下载发布后的四份 PDF，回读文本并目视检查赋值域卷新增内容所在内部页 41--45（对应印刷页 34--38），未见缺字、裁切、重叠或孤立标点。
+- 最终日志未见 LaTeX Error、Undefined control sequence 或 Missing character；仍保留少量既有 Overfull/Underfull hbox、hyperref 书签、首次交叉引用/Biber/rerunfilecheck 及中文粗体字形回退提示。上述警告未阻断构建。
+- 本轮闭合的是 Hensel 化固定域的局部数学步骤；Hensel 化泛性质的完整证明、命题 B.0.15 中间等价链、定理 4.0.10、定理 5.1.4 等仍待继续，未宣称全卷精译或数学终审完成。
+
 本轮（2026-12-23，第十八轮，已完成）：继续补强第三卷《赋值域的模型论》附录 B。新增“紧致性、类型空间与推论 B.0.10”逐步证明：从部分型的有限可满足性推出完备扩张，证明紧致性蕴涵及类型空间的闭子基紧致、Hausdorff 与全不连通性质，并严格证明析取选择性质与完备型的等价。新增“理论、图与嵌入（引理 B.0.12）”逐项证明，区分量词自由图给出的嵌入与初等图给出的初等嵌入；新增 1 道习题及解析。补证仅使用附录前置定义与紧致性，不把量词消去、Keisler--Shelah 等深定理冒称为已证。
 
 - 源码提交 \`f974845c\`；GitHub Actions [run 51216406912](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51216406912) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；PDF 发布提交为 \`d2c0053\`。
