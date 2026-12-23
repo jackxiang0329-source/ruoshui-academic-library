@@ -10,6 +10,13 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第二十七轮，已完成）：回读《逻辑》卷后发现上一轮修正中仍残留一段旧的循环论证文字，虽不影响编译但会误导读者。本轮已删除残留段，仅保留“同时归纳证明 $\operatorname{Ord}\cap L_\alpha=\alpha$”的正确解析，并重新完成四卷实编、PDF 发布与回读。
+
+- 最终源码提交 `e28ca642`；GitHub Actions [run 51245084524](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51245084524) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 `6ca7c4b`。
+- 页数：`main.pdf` 62 页，`logic.pdf` 76 页，`valued.pdf` 126 页，`logic-translation.pdf` 66 页。最终 `logic.pdf` 文本回读确认旧循环段已消失，并目视检查内部页 72、76（印刷页 65、69），未见缺字、裁切、重叠或公式越界。
+- 最终日志未见 LaTeX Error、Undefined control sequence 或 Missing character；既有 Overfull/Underfull hbox、hyperref、字体回退及交叉引用/Biber/rerunfilecheck 提示仍存在，但未阻断构建。
+- 本轮属于《逻辑》原创补充的数学质检与排版清理，不宣称授权原稿全卷精译或全项目数学终审完成；赋值域卷定理 4.0.10、5.1.4 等缺口继续保留。
+
 本轮（2026-12-23，第二十六轮，已完成）：严格修正《逻辑》卷原创章节“可构成宇宙 $L$”中序数进入层级的归纳证明。原稿补充稿原先在“以尚未证明属于 $L_\alpha$ 的序数作参数”处存在循环论证痕迹；本轮改为同时归纳证明
 \[
 \operatorname{Ord}\cap L_\alpha=\alpha,
