@@ -10,6 +10,13 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第四十一轮，已完成）：严格补全推论 3.6.8 证明中“由紧致性得到代数部分嵌入”的可核验输出。对有限量词自由图先写出存在句 (C1)，再与 F 的初等图合并并应用紧致性，得到 $A=K\cap\mathbb Q^a$ 到某个初等扩张 $F^*$ 的 $\mathcal L_{\mathrm{Mac}}$-嵌入，并证明像仍落在 $F^*\cap\mathbb Q^a$；同时严格说明这一步不能直接降为 $F\cap\mathbb Q^a$，还需要相对代数闭性或有限代数实现引理。另补上若代数部分已是初等子结构、且彼此同构，则推出 $K\equiv F$ 的形式组合引理及三道习题解析，未冒称推论 3.6.8 全部证明闭合。
+
+- 源码提交：[e4cf4de7](https://github.com/sqrs1221/ruoshui-academic-library/commit/e4cf4de7e3c0506d9811f9b0f1ea4f3f7e46a992)；最终 GitHub Actions [run 51271806497](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51271806497) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 [9f19b28](https://github.com/sqrs1221/ruoshui-academic-library/commit/9f19b28)。
+- 最终页数：main.pdf 65 页，logic.pdf 76 页，valued.pdf 136 页，logic-translation.pdf 66 页。已下载发布工件并用 pdfinfo 核验；新增推论 3.6.8 紧致性补证与习题位于 valued.pdf 文件第 81--82 页（印刷第 74--75 页），并回读前后页，未见缺字、裁切、重叠、公式越界或盒子溢出。
+- 当前构建日志未见 LaTeX Error、Undefined control sequence、Missing character、Overfull \\hbox 或 Underfull \\hbox；仍有既有 hyperref、Biber、rerunfilecheck 等提示，未阻断构建。
+- 本轮只严格闭合紧致性步骤实际能推出的“嵌入初等扩张”及反向组合接口，不宣称已解决从 $F^*$ 降回 $F$ 的相对代数实现问题，也不宣称推论 3.6.7--3.6.10、Macintyre 全部量词消去、定理 4.0.10、定理 5.1.4 或授权原稿逐卷全译完成；其余缺口继续保留。
+
 本轮（2026-12-23，第四十轮，已完成）：补全第三卷推论 3.6.7 中简单 Hensel 根“属于定义闭包”与“保持指定截断剩余类”的局部证明。用上一轮已证的 Macintyre 赋值比较公式定义 Hensel 球，构造 θ(X)=Q(X)=0∧¬Le(X−a,Q'(a))，严格推出唯一简单根属于 dcl；同时核对要得到 res_{p^n}(c)=res_{p^n}(a) 必须满足 v(c−a)>v(p^n)+v(π)=en v(π)+v(π)，避免把低精度接近误写成截断相等。
 
 - 源码提交：9a353d34；最终 GitHub Actions [run 51269561990](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51269561990) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 [4694a4e3](https://github.com/sqrs1221/ruoshui-academic-library/commit/4694a4e3bfefceed7662773c09d845e13e06f34f)。
