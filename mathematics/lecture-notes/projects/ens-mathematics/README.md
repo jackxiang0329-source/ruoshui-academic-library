@@ -10,6 +10,12 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第四十五轮，源码已推送，PDF 待 CI 验收）：修正同调代数章前部关于平坦模判据的旧说明，使其与上一轮章末新增的完整证明一致。该轮只改正文状态表述，不宣称 PDF 已重新编译；截至本记录时 GitHub Actions 正在进行四卷实编。
+
+- 源码提交：[02191186](https://github.com/sqrs1221/ruoshui-academic-library/commit/02191186ea6102db13b670aa452692b4d51abfc9)；GitHub Actions [run 51360227828](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51360227828) 已触发，当前待完成编译与发布。
+- 本轮新增修改尚未进入已发布 PDF；上一轮发布版页数为 main.pdf 70 页、logic.pdf 76 页、valued.pdf 136 页、logic-translation.pdf 66 页。
+- 本轮不宣称 PDF 已发布或项目全卷精译/数学终审完成，待 CI 明确成功后再下载工件并核验。
+
 本轮（2026-12-23，第四十四轮，已完成）：补证平坦模的 Tor_1 判据。新增自由表示下的自然同构
 \[
 \operatorname{Tor}_1^R(M,T)\cong\ker(K\otimes_RT\to F_0\otimes_RT),
