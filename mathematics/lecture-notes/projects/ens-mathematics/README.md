@@ -10,6 +10,13 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第二十二轮，已完成）：继续补强第三卷《赋值域的模型论》附录 B.0.15。新增“全域延拓推出初等性”命题，采用对公式复杂度的结构归纳：正向使用条件 (4) 给出的全域嵌入，反向对逆嵌入再次应用条件 (4)，严格处理存在量词的见证与初等嵌入的反映性。由此与前轮结果合并，完成 B.0.15 六个条件的完整循环等价证明；新增 2 道习题解析。
+
+- 源码提交 `d6f95ba`；GitHub Actions [run 51224130723](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51224130723) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；PDF 发布提交为 `a4432dd`。
+- CI 页数：`main.pdf` 62 页，`logic.pdf` 76 页，`valued.pdf` 125 页，`logic-translation.pdf` 66 页。已下载发布后的四份 PDF，回读文本并目视检查 `valued.pdf` 内部页 113--116（印刷页 106--109），新增证明位于印刷页 106--107，未见缺字、裁切、重叠或孤立标点。
+- 最终日志未见 LaTeX Error、Undefined control sequence 或 Missing character；仍保留少量既有 Overfull/Underfull hbox、hyperref 书签、首次交叉引用/Biber/rerunfilecheck 及中文粗体字形回退提示。上述警告未阻断构建。
+- 本轮完成的是附录 B.0.15 六条件的数学证明闭合；Hensel 化泛性质完整证明、定理 4.0.10、定理 5.1.4 及授权原稿其他部分仍待继续，未宣称全卷精译或数学终审完成。
+
 本轮（2026-12-23，第二十一轮，已完成）：继续补强第三卷《赋值域的模型论》附录 B.0.15。严格证明条件 (2)⇒(3)：以逆嵌入把有限量词自由型拉回原模型，证明有限可满足性，再用初等图与紧致性得到单元素延拓；严格证明 (3)⇒(4)：对有限元组逐元素迭代，并用完整量词自由图与紧致性得到全域嵌入。新增 2 道习题解析。明确仅闭合 (2)⇒(3)⇒(4)，不把剩余方向冒称为六条件全证。
 
 - 源码提交 `691e38eb`；GitHub Actions [run 51222130360](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51222130360) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；PDF 发布提交为 `2ae2587`。
