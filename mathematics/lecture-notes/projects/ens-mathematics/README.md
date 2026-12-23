@@ -10,6 +10,14 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第三十轮，已完成）：补全《主卷》投射分解的比较定理。对任意两个投射分解，逐级构造提升恒等映射的链映射，证明提升在链同伦意义下唯一，并分别验证张量复形与 \(\operatorname{Hom}\) 上链复形中的同伦关系，从而严格得到 \(\operatorname{Ext}\)、\(\operatorname{Tor}\) 与投射分解无关及其函子性。
+
+- 源码提交：9ca7098e；最终 GitHub Actions [run 51251192894](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51251192894) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 e2d3ad6c。
+- 最终页数：main.pdf 64 页，logic.pdf 76 页，valued.pdf 126 页，logic-translation.pdf 66 页。已下载发布版并用 pdfinfo 核验；主卷新增比较定理补证位于 PDF 内部第 54 页，目视检查未见缺字、裁切、重叠或公式越界。
+- 最终构建日志未见 LaTeX Error、Undefined control sequence 或 Missing character。既有 Overfull/Underfull hbox、hyperref、字体回退、交叉引用及 Biber/rerunfilecheck 提示仍存在，未阻断构建，也未被虚报为已经清零。
+- 本轮只完成《主卷》同调代数比较定理的一处完整补证，不宣称授权原稿逐卷全译或全项目数学终审完成；赋值域卷定理 4.0.10、5.1.4 等已标出的证明缺口继续保留。
+
+
 本轮（2026-12-23，第二十九轮，已完成）：补全《主卷》同调代数蛇引理的逐项证明。原文此前只构造了连接同态，并验算了 \(\ker c\) 与 \(\operatorname{coker}a\) 两处；本轮补足 \(\ker b\)、\(\ker c\)、\(\operatorname{coker}a\)、\(\operatorname{coker}b\) 及末端满射的全部元素追踪，同时核对诱导映射的良定义性、连接同态的加法性与自然性。证明范围仍严格限定在当前图表和模范畴框架内。
 
 - 源码提交：0ec40b12；最终 GitHub Actions [run 51249916225](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51249916225) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 971b4e66。
