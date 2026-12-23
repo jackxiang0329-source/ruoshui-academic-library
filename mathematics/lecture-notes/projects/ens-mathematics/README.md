@@ -10,6 +10,14 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第三十三轮，已完成）：补全第三卷《赋值域的模型论》§3.6 引理 3.6.3(2)“有限截断剩余环的生成”证明。明确写出值群最小正元给出 m=(π)、p=uπ^e 及 p^n m=π^{en+1}O；随后按 π-进层级逐层消去剩余类，利用 F_p[res(c)]=F_{p^f} 构造每层系数，严格推出 R_{p^n}(K) 由 res_{p^n}(π^i c^j)（0≤i<e、0≤j<f）的 Z-线性组合生成，并由 en+1 个剩余层得到 |R_{p^n}(K)|=p^{f(en+1)}。新增两道习题及解析，并明确生成集不等于线性无关基。
+
+- 源码提交：309e594d；最终 GitHub Actions [run 51257025117](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51257025117) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 69c2d37。
+- 最终页数：main.pdf 65 页，logic.pdf 76 页，valued.pdf 127 页，logic-translation.pdf 66 页。已下载发布版并用 pdfinfo 核验；valued.pdf 新增证明位于内部第 72 页，习题解析位于第 73 页，连同前后页 71、74 目视检查未见缺字、裁切、重叠或公式越界。
+- 最终构建日志未见 LaTeX Error、Undefined control sequence 或 Missing character。既有 Overfull/Underfull hbox、hyperref、字体回退、交叉引用及 Biber/rerunfilecheck 提示仍存在，未阻断构建，也未被虚报为已清零。
+- 本轮只闭合引理 3.6.3(2) 的截断剩余环生成证明，不宣称 Macintyre 量词消去、定理 4.0.10、定理 5.1.4 或授权原稿逐卷全译已完成；原稿中已标出的深层证明缺口继续保留。
+
+
 本轮（2026-12-23，第三十二轮，已完成）：补全《逻辑译编》“良序同构定理”的正式证明。新增内容从 $X_{<x}=\{y\in X:y<x\}$ 和超限递归 $\pi(x)=\{\pi(y):y<x\}$ 出发，明确使用替换公理保证递归图像和像集为集合；随后逐步证明 $\pi$ 的单射性、$\alpha=\pi[X]$ 的传递性、$y<x\Longleftrightarrow\pi(y)\in\pi(x)$、像集上的良序性及 $\alpha$ 为序数，最后用对序数的超限归纳证明序数间序同构必为恒等，从而得到序型的存在性与唯一性。
 
 - 源码提交：f25a5171；最终 GitHub Actions [run 51254828026](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51254828026) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 ab5a78a5。
