@@ -10,6 +10,13 @@
 
 ## 当前进度
 
+本轮（2026-12-23，第三十八轮，已完成）：补全第三卷《赋值域的模型论》有限截断剩余环 sort 的量词自由接口。由引理 3.6.3(2) 的有限 Z-生成式，为每个 R_{p^n}(K) 元素固定环项代表；利用有限性把纯剩余环公式改写为有限析取 (R1)，并把层间投影图写成有限张表 (R2)。明确该补证只闭合剩余环 sort 内部及层间映射，不把域变量的角分量桥接和全体多排序量词消去冒称完成。
+
+- 源码提交：76600e43；最终 GitHub Actions [run 51266340370](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51266340370) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 0ca568a1。
+- 最终页数：main.pdf 65 页，logic.pdf 76 页，valued.pdf 132 页，logic-translation.pdf 66 页。已下载发布工件并用 pdfinfo 核验；新增有限剩余环补证与习题位于 valued.pdf 文件第 77--78 页（印刷第 71--72 页），目视检查未见缺字、裁切、重叠或公式越界。
+- 最终构建日志未见 LaTeX Error、Undefined control sequence 或 Missing character。既有 Overfull/Underfull hbox、hyperref、字体回退、交叉引用及 Biber/rerunfilecheck 提示仍存在，未阻断构建。
+- 本轮只闭合有限截断剩余环 sort 的内部量词与层间投影接口，不宣称 Macintyre 全部量词消去、域—剩余环桥接、推论 3.6.10、定理 4.0.10、定理 5.1.4 或授权原稿逐卷全译完成；其余缺口继续保留。
+
 本轮（2026-12-23，第三十七轮，已完成）：补全第三卷《赋值域的模型论》断言 3.6.5.1 Presburger 算术的“一元消量词”证明。先由 [G:mG]=m 与最小正元性严格证明带余除法；再把量词自由公式化为线性不等式、等式和可除谓词，按 x=Lz+r 作有限剩余类分解，将所有可除条件降为参数条件；最后对线性上下界按余数分解，用交叉相乘公式 (P5) 消去 z。新增两道习题及解析，并明确该算法只闭合值群 sort，截断剩余环相容性及多排序合并仍未冒称完成。
 
 - 源码提交：886d1ebc；最终 GitHub Actions [run 51264809633](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51264809633) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 3e9b237e。
