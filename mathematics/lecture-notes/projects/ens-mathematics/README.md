@@ -10,10 +10,10 @@
 
 ## 当前进度
 
-本轮（2026-12-23，第三十五轮，已完成）：补全第三卷《赋值域的模型论》§3.6 引理 3.6.3(4)“幂商满射”的证明。固定 M_n=|R_{p^n}(K)^×|，先证明角分量通过 K^×/K^{×M_n} 因子化；再按值群模 M_n 分解任意非零元，利用更高精度截断剩余环从 Z[π,c] 选取单位近似，并由 v(u−1)>2v(M_n) 的 Hensel 条件提取 M_n 次根，严格得到 Z[π,c]\\{0}→K^×/K^{×M_n} 满射及商群有限。新增一题及解析。
+本轮（2026-12-23，第三十五轮，已完成）：补全第三卷《赋值域的模型论》§3.6 引理 3.6.3(4)“幂商满射”的证明。固定 M_n=|R_{p^n}(K)^×|，先证明角分量通过 K^×/K^{×M_n} 因子化；再按值群模 M_n 分解任意非零元，利用更高精度截断剩余环从 Z[π,c] 选取单位近似，并由 v(u−1)>2v(M_n) 的 Hensel 条件提取 M_n 次根，严格得到 Z[π,c]\{0}→K^×/K^{×M_n} 满射及商群有限。新增一题及解析。
 
 - 源码提交：aa8ba97c；最终 GitHub Actions [run 51260118230](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51260118230) 成功完成四文档 ElegantBook/XeLaTeX 编译、工件上传和 PDF 发布；最终 PDF 发布提交为 12627b0c。
-- 最终页数：main.pdf 65 页，logic.pdf 76 页，valued.pdf 129 页，logic-translation.pdf 66 页。已下载发布版并用 pdfinfo 核验；新增幂商满射证明位于 valued.pdf 内部第 66--67 页，习题解析位于相邻页，目视检查未见缺字、裁切、重叠或公式越界。
+- 最终页数：main.pdf 65 页，logic.pdf 76 页，valued.pdf 129 页，logic-translation.pdf 66 页。已下载发布版并用 pdfinfo 核验；新增幂商满射证明位于 valued.pdf 文件第 73--74 页（印刷第 66--67 页），习题解析位于第 74 页，目视检查未见缺字、裁切、重叠或公式越界。
 - 最终构建日志未见 LaTeX Error、Undefined control sequence 或 Missing character。既有 Overfull/Underfull hbox、hyperref、字体回退、交叉引用及 Biber/rerunfilecheck 提示仍存在，未阻断构建。
 - 本轮只闭合引理 3.6.3(4) 的幂商满射步骤，不宣称 Macintyre 量词消去、推论 3.6.10、定理 4.0.10、定理 5.1.4 或授权原稿逐卷全译完成；深层缺口继续保留。
 
