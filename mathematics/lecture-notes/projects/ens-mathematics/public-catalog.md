@@ -1,0 +1,37 @@
+# 巴黎高师数学系公开讲义目录与翻译授权
+
+清点日期：2026-12-24。范围为巴黎高师数学与应用系（ENS-PSL DMA）的 [官方讲义归档](https://www.math.ens.psl.eu/lenseignement/polycopies-de-cours/)；不混入习题单、考试档案、研究论文和其他院校资料。未把这一归档等同于全校或全体教师公开的全部讲义。
+
+归档提供 43 个不同文件入口。逐一下载后确认 43 项均为可读 PDF，合计 3,819 页（包含重复版本）。按 PDF 的 SHA-256 去重，得到 42 份不同字节内容：编号 9862 与 9863 虽分别显示 V2、V3，所得文件字节完全相同。42 仍不是作品数：章节、同一课程的多个学年及修订稿暂保留为独立记录。
+
+本轮检索了 43 份 PDF 的可提取文本、许可相关元数据和链接，并核对 [部门法律声明](https://www.math.ens.psl.eu/mentions-legales/)。未核实这些归档文件有可供本项目全文翻译并公开再发布的许可；这并不是“作者禁止翻译”的认定。PDF 可免费下载、数学内容可学习引用，均不等于获得全文翻译发布许可。项目不转载这些 PDF；下表仅记录来源。机器可读明细、页数及校验值见 [public-catalog.tsv](public-catalog.tsv)。
+
+## 归档明细
+
+| 方向 | 条目数 | 官方文件（目录题名；同名以编号区分） |
+| --- | ---: | --- |
+| 代数 I | 8 | [Algèbre 1_poly 13_14 · 10350](https://www.math.ens.psl.eu/shared-files/10350/?algebre1%20poly.pdf)；[Algèbre 1 polycopié du cours · 9311](https://www.math.ens.psl.eu/shared-files/9311/?Algebre1.pdf)；[Algèbre 1 · 9315](https://www.math.ens.psl.eu/shared-files/9315/?Alg%C3%A8bre%201%20V.%20def%202017-2018.pdf)；[Algèbre 1 · 9855](https://www.math.ens.psl.eu/shared-files/9855/?O.%20DEBARRE%20-%20Algebre%201.pdf)；[Algèbre 1 · 10347](https://www.math.ens.psl.eu/shared-files/10347/?alg1-avec_couverture.pdf)；[Algèbre 1 · 10900](https://www.math.ens.psl.eu/shared-files/10900/?poly%20alg%C3%A8bre_1-janv%202013.pdf)；[alg1-web.pdf · 10349](https://www.math.ens.psl.eu/shared-files/10349/?alg1-web.pdf)；[alg1-nov2012.pdf · 10348](https://www.math.ens.psl.eu/shared-files/10348/?alg1-nov2012.pdf) |
+| 代数 II | 6 | [poly Algebre2.pdf · 10899](https://www.math.ens.psl.eu/shared-files/10899/?poly%20Algebre2.pdf)；[Algèbre 2 polycopié du cours · 9317](https://www.math.ens.psl.eu/shared-files/9317/?Alg%C3%A8bre%202%20Jan%20NEKOVAR%20S2.pdf)；[Algèbre 2 – version finale · 9318](https://www.math.ens.psl.eu/shared-files/9318/?Alg%C3%A8bre%202%20version%20finale.pdf)；[algèbre 2 · 9312](https://www.math.ens.psl.eu/shared-files/9312/?Algebre2%20NOV%202012.pdf)；[Algèbre 2 · 9313](https://www.math.ens.psl.eu/shared-files/9313/?Algebre2.pdf)；[Algèbre 2 · 9518](https://www.math.ens.psl.eu/shared-files/9518/?ENS1718.pdf) |
+| 拓扑与微分学 | 4 | [Topologie et calcul différentiel · 10358](https://www.math.ens.psl.eu/shared-files/10358/?analyse1-10-2009.pdf)；[Poly 3 · 9870](https://www.math.ens.psl.eu/shared-files/9870/?Partie%203%20topologie%20et%20calcul%20diff.pdf)；[poly 2 · 11103](https://www.math.ens.psl.eu/shared-files/11103/?topologie%20et%20calcul%20diff_poly_partie%202.pdf)；[poly 1 · 11102](https://www.math.ens.psl.eu/shared-files/11102/?topologie%20et%20calcul%20diff_poly_1.pdf) |
+| 代数拓扑 | 2 | [Topologie algébrique_polycopié · 10311](https://www.math.ens.psl.eu/shared-files/10311/?Tous%C3%A9_plan_cours_2013-2014%20-%20Copie.pdf)；[Topologie algébrique · 11101](https://www.math.ens.psl.eu/shared-files/11101/?topologie%20alg%C3%A9brique.pdf) |
+| 动力系统 | 6 | [Systèmes dynamiques · 9495](https://www.math.ens.psl.eu/shared-files/9495/?Cours-SD-noel-2017.pdf)；[Systèmes dynamiques · 9966](https://www.math.ens.psl.eu/shared-files/9966/?Syst%C3%A8mes%20dynamiques%2018.pdf)；[coursSDVersion 03-10-17.pdf · 10507](https://www.math.ens.psl.eu/shared-files/10507/?coursSDVersion%2003-10-17.pdf)；[coursSD.pdf · 10506](https://www.math.ens.psl.eu/shared-files/10506/?coursSD.pdf)；[coursSD-1-6.pdf · 10505](https://www.math.ens.psl.eu/shared-files/10505/?coursSD-1-6.pdf)；[coursSD-1-1.pdf · 10504](https://www.math.ens.psl.eu/shared-files/10504/?coursSD-1-1.pdf) |
+| 微分几何 | 7 | [P. BERNARDgeo2016 – V2.pdf · 9862](https://www.math.ens.psl.eu/shared-files/9862/?P.%20BERNARDgeo2016%20-%20V2.pdf)；[P. BERNARD geo2016 V4.pdf · 9860](https://www.math.ens.psl.eu/shared-files/9860/?P.%20BERNARD%20geo2016%20V4.pdf)；[P. BERNARD geo2016 part1.pdf · 9861](https://www.math.ens.psl.eu/shared-files/9861/?P.%20BERNARD%20geo2016%20part1.pdf)；[P. Bernard geo2016 – V3.pdf · 9863](https://www.math.ens.psl.eu/shared-files/9863/?P.%20Bernard%20geo2016%20-%20V3.pdf)；[Géométrie différentielle polycopié du cours · 10700](https://www.math.ens.psl.eu/shared-files/10700/?geometrie%20cours.pdf)；[Géométrie différentielle · 9616](https://www.math.ens.psl.eu/shared-files/9616/?G%C3%A9om%C3%A9trie%20diff%C3%A9rentielle.pdf)；[Géo. diff. · 9859](https://www.math.ens.psl.eu/shared-files/9859/?P.%20BERNARD%20Vdef%20geo2016.pdf) |
+| 流体力学与数学物理 | 2 | [Séparation d’échelles et description effective des écoulements en mécanique des fluides : chap 1 à 4 · 9822](https://www.math.ens.psl.eu/shared-files/9822/?Maths-Physique2016%20chap%201-4.pdf)；[Maths-Physique2016 chap 1 à 3.pdf · 9821](https://www.math.ens.psl.eu/shared-files/9821/?Maths-Physique2016%20chap%201%20%C3%A0%203.pdf) |
+| 泛函分析 | 6 | [Poly Analyse Fonctionnelle · 9329](https://www.math.ens.psl.eu/shared-files/9329/?Analyse%20Fonctionnelle%20Poly%202018-2019.pdf)；[Poly 2019-2020 · 9333](https://www.math.ens.psl.eu/shared-files/9333/?AnalyseFonctionnelle%202019-2020.pdf)；[Poly 2017-2018 · 9334](https://www.math.ens.psl.eu/shared-files/9334/?AnalyseFonctionnelle-version%20courte.pdf)；[Analyse Fonctionnelle – Chapitre B · 9370](https://www.math.ens.psl.eu/shared-files/9370/?Chapitre%20B%202017-2018.pdf)；[Analyse Fonctionnelle – Chapitre A · 9369](https://www.math.ens.psl.eu/shared-files/9369/?Chapitre%20A%202017-2018.pdf)；[Analyse fonctionnelle · 10357](https://www.math.ens.psl.eu/shared-files/10357/?analyse-fonctionnelle2013-2.pdf) |
+| 偏微分方程 | 1 | [Poly EDP 13_14 · 10356](https://www.math.ens.psl.eu/shared-files/10356/?analyse-EDP2013.pdf) |
+| 积分与概率 | 1 | [Intégration, probabilités et processus aléatoires · 9778](https://www.math.ens.psl.eu/shared-files/9778/?Int%C3%A9gration%2C%20probabilit%C3%A9s%20et%20processus%20al%C3%A9atoires.pdf) |
+
+## 归档之外，已核实可译的公开原稿
+
+下列两份来自 Silvain Rideau-Kikuchi 的 [ENS 教师教学主页](https://www.math.ens.psl.eu/~rideau/en/teaching/)，不计入上述 43 项。原稿首页均标注 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。中文稿保留作者、源链接和许可，并区分翻译、订正与原创补证。
+
+| 原稿 | 核实版本 | 本项目状态 |
+| --- | --- | --- |
+| [Logique](https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf) | 2024-12-11，55 页；首页许可 | [中文译编](logic-translation.pdf)；分阶段译编，不标作逐页全译 |
+| [Model theory of valued fields](https://www.math.ens.psl.eu/~rideau/teaching/val/vf.pdf) | 2024-09-17，61 页；首页许可 | [中文译编](valued.pdf)；分阶段译编，逐项标明原创补证及未闭合环节 |
+
+另外两项优先查证：[代数闭赋值域的模型论](https://www.math.ens.psl.eu/~rideau/teaching/acvf/acvf.pdf) 与 [伪有限域的模型论](https://www.math.ens.psl.eu/~rideau/teaching/psf/psf.pdf)。同一作者的其他讲义不能自动沿用上述两份原稿的许可。
+
+## 后续进入译编的条件
+
+先确认译的是哪一版、作者与许可是否覆盖正文及插图，再登记署名、源链接和衍生稿许可；许可未知的先保留入口，取得明确的翻译及公开再发布许可后再进入排版和发布。对授权文件按原稿节号逐项记录已译、仅导读、原创补证和待验，避免把重复版本或排版页数误计为新增译量。
