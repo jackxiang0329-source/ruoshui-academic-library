@@ -34,6 +34,18 @@
 
 跨出官方归档另核对了 Gabriel Peyré 的《Mathematical Foundations of Data Sciences》：[ENS 数学系课程介绍](https://www.math.ens.psl.eu/formations/mathematiques-des-donnees/)、[作者教学页](https://www.gpeyre.com/teaching/)和[原书及交互版入口](https://mathematical-tours.github.io/book/)可确认授课关联。在这些页面及[网站源码仓库](https://github.com/mathematical-tours/mathematical-tours.github.io)未核实明确覆盖讲义正文、插图及公开译本的授权，暂列待授权，不纳入已译卷数。公开网站、交互演示和源代码的可访问性分别记录，不能互相替代授予的权利。
 
+## 巴黎高师图书馆的公有领域课稿
+
+馆藏与数学系的 43 个现代归档入口是两套来源，不能相加后称为全校的作品总数。以下条目的原稿档案页均明示「Domaine public」：
+
+| 馆藏 | 日期、责任者 | 核对结果 |
+| --- | --- | --- |
+| [Tannery · Ms 126/1](https://lucienne.ens.psl.eu/s/lucienne/item/51565) | 1890—1891 年，Jules Tannery 授课，Louis Couturat 记录 | 巴黎高师授课；已译正文第 1—4 页，附现代补证与练习。[PDF](tannery-translation.pdf) · [TeX](tannery-translation.tex)。 |
+| [Tannery · Ms 126/2](https://lucienne.ens.psl.eu/s/lucienne/item/51567) | 同上，第二册 | 权利、档号与记录人已核实，尚未入译。 |
+| [Picard · Ms 124/1](https://lucienne.ens.psl.eu/s/lucienne/item/51564)、[Ms 124/2](https://lucienne.ens.psl.eu/s/lucienne/item/51566)、[Ms 124/3](https://lucienne.ens.psl.eu/s/lucienne/item/51568) | 1891—1892 年，Émile Picard 授课，Louis Couturat 记录 | 巴黎高师图书馆收藏，第一册卷首扫描写的是巴黎理学院授课；归入馆藏旁系，不算巴黎高师授课译稿，也未将其计为已译。 |
+
+坦纳里译稿逐页链接到馆藏扫描件，并采用纸面手写页码。第一正文页后插有另纸的正反扫描，本批只收正文第一讲的连续四页，不把这两帧算作正文页，也没有另行转载扫描图片。
+
 ## 后续进入译编的条件
 
 先确认译的是哪一版、作者与许可是否覆盖正文及插图，再登记署名、源链接和衍生稿许可；许可未知的先保留入口，取得明确的翻译及公开再发布许可后再进入排版和发布。对授权文件按原稿节号逐项记录已译、仅导读、原创补证和待验，避免把重复版本或排版页数误计为新增译量。
