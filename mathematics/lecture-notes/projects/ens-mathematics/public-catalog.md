@@ -30,7 +30,7 @@
 | [Logique](https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf) | 2024-12-11，55 页；首页许可 | [中文译编](logic-translation.pdf)；分阶段译编，不标作逐页全译 |
 | [Model theory of valued fields](https://www.math.ens.psl.eu/~rideau/teaching/val/vf.pdf) | 2024-09-17，61 页；首页许可 | [中文译编](valued.pdf)；分阶段译编，逐项标明原创补证及未闭合环节 |
 
-另外两项优先查证：[代数闭赋值域的模型论](https://www.math.ens.psl.eu/~rideau/teaching/acvf/acvf.pdf) 与 [伪有限域的模型论](https://www.math.ens.psl.eu/~rideau/teaching/psf/psf.pdf)。同一作者的其他讲义不能自动沿用上述两份原稿的许可。
+另核对同一作者教学页所列 [代数闭赋值域的模型论](https://www.math.ens.psl.eu/~rideau/teaching/acvf/acvf.pdf)（2018-10-07，16 页）及 [伪有限域的模型论](https://www.math.ens.psl.eu/~rideau/teaching/psf/psf.pdf)（2021-03-16，66 页）。在教学入口、原稿首页及两份可提取的全文中未找到可核实的译发许可，暂列待授权。不能沿用同一作者其他讲义的许可。
 
 跨出官方归档另核对了 Gabriel Peyré 的《Mathematical Foundations of Data Sciences》：[ENS 数学系课程介绍](https://www.math.ens.psl.eu/formations/mathematiques-des-donnees/)、[作者教学页](https://www.gpeyre.com/teaching/)和[原书及交互版入口](https://mathematical-tours.github.io/book/)可确认授课关联。在这些页面及[网站源码仓库](https://github.com/mathematical-tours/mathematical-tours.github.io)未核实明确覆盖讲义正文、插图及公开译本的授权，暂列待授权，不纳入已译卷数。公开网站、交互演示和源代码的可访问性分别记录，不能互相替代授予的权利。
 
@@ -40,7 +40,7 @@
 
 | 馆藏 | 日期、责任者 | 核对结果 |
 | --- | --- | --- |
-| [Tannery · Ms 126/1](https://lucienne.ens.psl.eu/s/lucienne/item/51565) | 1890—1891 年，Jules Tannery 授课，Louis Couturat 记录 | 巴黎高师授课；已译正文第 1—32 页，附现代补证与练习。[PDF](tannery-translation.pdf) · [TeX](tannery-translation.tex)。 |
+| [Tannery · Ms 126/1](https://lucienne.ens.psl.eu/s/lucienne/item/51565) | 1890—1891 年，Jules Tannery 授课，Louis Couturat 记录 | 巴黎高师授课；已译正文第 1—50 页，附现代补证与练习。[PDF](tannery-translation.pdf) · [TeX](tannery-translation.tex)。 |
 | [Tannery · Ms 126/2](https://lucienne.ens.psl.eu/s/lucienne/item/51567) | 同上，第二册 | 权利、档号与记录人已核实，尚未入译。 |
 | [Picard · Ms 124/1](https://lucienne.ens.psl.eu/s/lucienne/item/51564)、[Ms 124/2](https://lucienne.ens.psl.eu/s/lucienne/item/51566)、[Ms 124/3](https://lucienne.ens.psl.eu/s/lucienne/item/51568) | 1891—1892 年，Émile Picard 授课，Louis Couturat 记录 | 巴黎高师图书馆收藏，第一册卷首扫描写的是巴黎理学院授课；归入馆藏旁系，不算巴黎高师授课译稿，也未将其计为已译。 |
 | [Appell · Ms 121/1](https://lucienne.ens.psl.eu/api/items/51560)、[Ms 121/2](https://lucienne.ens.psl.eu/api/items/51561)、[Ms 121/3](https://lucienne.ens.psl.eu/api/items/51562)、[Ms 121/4](https://lucienne.ens.psl.eu/api/items/51563) | 1891—1892 年，Paul Appell 授课，Louis Couturat 记录 | 四册《理性力学》馆藏记录均明示公有领域；[第一册卷首](https://lucienne.ens.psl.eu/files/original/aba41269655bc047f9120caead73301b4e84f7f8.jpg)及四册封签均指向巴黎理学院授课。列为高师图书馆馆藏旁系，未入译，不计作高师授课卷。 |
