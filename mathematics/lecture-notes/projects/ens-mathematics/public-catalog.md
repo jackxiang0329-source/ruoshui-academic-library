@@ -32,6 +32,8 @@
 
 另外两项优先查证：[代数闭赋值域的模型论](https://www.math.ens.psl.eu/~rideau/teaching/acvf/acvf.pdf) 与 [伪有限域的模型论](https://www.math.ens.psl.eu/~rideau/teaching/psf/psf.pdf)。同一作者的其他讲义不能自动沿用上述两份原稿的许可。
 
+跨出官方归档另核对了 Gabriel Peyré 的《Mathematical Foundations of Data Sciences》：[ENS 数学系课程介绍](https://www.math.ens.psl.eu/formations/mathematiques-des-donnees/)、[作者教学页](https://www.gpeyre.com/teaching/)和[原书及交互版入口](https://mathematical-tours.github.io/book/)可确认授课关联。在这些页面及[网站源码仓库](https://github.com/mathematical-tours/mathematical-tours.github.io)未核实明确覆盖讲义正文、插图及公开译本的授权，暂列待授权，不纳入已译卷数。公开网站、交互演示和源代码的可访问性分别记录，不能互相替代授予的权利。
+
 ## 后续进入译编的条件
 
 先确认译的是哪一版、作者与许可是否覆盖正文及插图，再登记署名、源链接和衍生稿许可；许可未知的先保留入口，取得明确的翻译及公开再发布许可后再进入排版和发布。对授权文件按原稿节号逐项记录已译、仅导读、原创补证和待验，避免把重复版本或排版页数误计为新增译量。
