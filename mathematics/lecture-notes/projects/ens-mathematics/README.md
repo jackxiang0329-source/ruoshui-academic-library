@@ -10,11 +10,15 @@
 
 ## 当前进度
 
-本轮（2026-12-24，第四十七轮，源码已推送，PDF 待 CI 验收）：补证 Noether 规范化定理。对任意域采用加权三角代换构造关于最后一个生成元的首一方程，避免有限域中“选一般点”论证失效；随后用归纳法得到代数无关参数及有限模结论，并补充平面 cusp 例子、半群代数例子和 Zariski 引理接口题。源码已推送，四卷 PDF 尚待本轮 Actions 验收。
+本轮（2026-12-24，第四十七轮，已完成）：补证 Noether 规范化定理。对任意域采用加权三角代换构造关于最后一个生成元的首一方程，避免有限域中“选一般点”论证失效；随后用归纳法得到代数无关参数及有限模结论，并补充平面 cusp 例子、半群代数例子和 Zariski 引理接口题。已完成四卷 ElegantBook/XeLaTeX 实编、工件上传和 PDF 发布。
 
-- 源码提交：[cfb9f54c](https://github.com/sqrs1221/ruoshui-academic-library/commit/cfb9f54c753a310a2766d0d53e1248c07c900519)；GitHub Actions [run 51565639466](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51565639466) 已触发。
-- 本轮新增内容尚未进入已发布 PDF；上一轮发布版页数为 main.pdf 72 页、logic.pdf 76 页、valued.pdf 136 页、logic-translation.pdf 66 页。
-- 本轮不宣称 PDF 已发布、Noether 规范化定理已完成全项目适用性审查或授权原稿逐卷全译完成，待 CI 明确成功后再下载工件并逐页核验。
+- 源码提交：[cfb9f54c](https://github.com/sqrs1221/ruoshui-academic-library/commit/cfb9f54c753a310a2766d0d53e1248c07c900519)；最终 GitHub Actions [run 51565639466](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51565639466) 的 TeX 安装、四卷编译、工件上传和 PDF 发布步骤均成功；PDF 发布提交为 [d1d203e](https://github.com/sqrs1221/ruoshui-academic-library/commit/d1d203e98ada65fdb5b4fb0a248bebf2e59b279f)。
+
+- 最终页数：main.pdf 74 页，logic.pdf 76 页，valued.pdf 136 页，logic-translation.pdf 66 页，均为 A4。已下载最终工件（artifact `17760645271`，SHA-256：`10bb983e86532048229005cb3f0a035dbb98273644f896be5cef34d0bf627ac6`）并用 `pdfinfo` 核验；新增 Noether 规范化定理正文及三题解析位于 main.pdf 文件第 48--49 页（印刷第 41--42 页），逐页目视检查未见缺字、裁切、重叠或公式越界。
+
+- 最终构建日志未见 LaTeX Error、Undefined control sequence、Missing character、Overfull \\hbox 或 Underfull \\hbox；仍有既有 hyperref、Biber、rerunfilecheck 等提示，未阻断构建。
+
+- 本轮完成的是 Noether 规范化定理这一处独立证明及其习题，不宣称授权原稿逐卷全译或全项目数学终审已经完成；其余范围继续保留。
 
 本轮（2026-12-23，第四十六轮，已完成）：补证 Tor 的长正合列。新增马蹄引理式的投射分解拼接、短正合链复形的连接同态构造及三个应用习题，严格推出
 \[
