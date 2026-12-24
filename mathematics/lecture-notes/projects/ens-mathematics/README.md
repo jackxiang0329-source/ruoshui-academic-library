@@ -10,6 +10,12 @@
 
 ## 当前进度
 
+本轮（2026-12-24，第四十七轮，源码已推送，PDF 待 CI 验收）：补证 Noether 规范化定理。对任意域采用加权三角代换构造关于最后一个生成元的首一方程，避免有限域中“选一般点”论证失效；随后用归纳法得到代数无关参数及有限模结论，并补充平面 cusp 例子、半群代数例子和 Zariski 引理接口题。源码已推送，四卷 PDF 尚待本轮 Actions 验收。
+
+- 源码提交：[cfb9f54c](https://github.com/sqrs1221/ruoshui-academic-library/commit/cfb9f54c753a310a2766d0d53e1248c07c900519)；GitHub Actions [run 51565639466](https://github.com/sqrs1221/ruoshui-academic-library/actions/runs/51565639466) 已触发。
+- 本轮新增内容尚未进入已发布 PDF；上一轮发布版页数为 main.pdf 72 页、logic.pdf 76 页、valued.pdf 136 页、logic-translation.pdf 66 页。
+- 本轮不宣称 PDF 已发布、Noether 规范化定理已完成全项目适用性审查或授权原稿逐卷全译完成，待 CI 明确成功后再下载工件并逐页核验。
+
 本轮（2026-12-23，第四十六轮，已完成）：补证 Tor 的长正合列。新增马蹄引理式的投射分解拼接、短正合链复形的连接同态构造及三个应用习题，严格推出
 \[
 \cdots\to\operatorname{Tor}_n^R(A,N)\to
