@@ -10,6 +10,14 @@
 
 ## 当前进度
 
+### 第六十七轮 · Vieille 研讨课馆藏译毕
+
+- 新增第 109—125 叶的 17 份课程提要；17 个无正文的背面只登记。至此已译完 Ms 220 中 Vieille 研讨课所存正文，即第 65—125 叶的 61 份提要及 2 面续文。第 63 叶为隔页，第 64 叶为空白，第 126 叶起转入 Balard 化学，不计入数学译量。
+- 核读积分、微分方程、奇异解及弦振动，新增现代数学校注和带完整推导的练习，不把历史提要扩写成拟造的课堂讲稿。
+- [PDF（18 页）](vieille-mathematics-seminars.pdf) · [TeX](vieille-mathematics-seminars.tex) · [126 帧索引](vieille-pages.tsv)。以 ElegantBook 4.7 / XeLaTeX 实编，核验原图链接及页内导航。
+
+- **Ms 221/1，Liouville 课程**：另开第 5–8 叶四份提要。目录只写教师名和叶序，所译提要属于数论，不把编者题名当作原题名。[PDF（3 页）](liouville-seminar-outlines.pdf) · [TeX](liouville-seminar-outlines.tex) · [16 帧索引](liouville-pages.tsv)。
+
 ### 第六十六轮 · Vieille 研讨课续译至第 108 叶
 
 - **新增第 69—108 叶的 40 份课次提要和两面续文**（第 69、77 叶背面），38 个无独立正文的背面仅登记。累计收录第 65—108 叶的 44 份提要及两面续文。馆藏存留的是提要，不作完整课堂记录计数。
