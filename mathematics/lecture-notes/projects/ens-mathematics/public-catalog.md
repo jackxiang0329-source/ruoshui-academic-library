@@ -40,7 +40,7 @@
 
 | 馆藏 | 日期、责任者 | 核对结果 |
 | --- | --- | --- |
-| [Tannery · Ms 126/1](https://lucienne.ens.psl.eu/s/lucienne/item/51565) | 1890—1891 年，Jules Tannery 授课，Louis Couturat 记录 | 巴黎高师授课；已译正文第 1—65 页，附现代补证与练习。[PDF](tannery-translation.pdf) · [TeX](tannery-translation.tex)。 |
+| [Tannery · Ms 126/1](https://lucienne.ens.psl.eu/s/lucienne/item/51565) | 1890—1891 年，Jules Tannery 授课，Louis Couturat 记录 | 巴黎高师授课；已译正文第 1—85 页，附现代补证与练习。[PDF](tannery-translation.pdf) · [TeX](tannery-translation.tex)。 |
 | [Tannery · Ms 126/2](https://lucienne.ens.psl.eu/s/lucienne/item/51567) | 同上，第二册 | 权利、档号与记录人已核实，尚未入译。 |
 | [Picard · Ms 124/1](https://lucienne.ens.psl.eu/s/lucienne/item/51564)、[Ms 124/2](https://lucienne.ens.psl.eu/s/lucienne/item/51566)、[Ms 124/3](https://lucienne.ens.psl.eu/s/lucienne/item/51568) | 1891—1892 年，Émile Picard 授课，Louis Couturat 记录 | 巴黎高师图书馆收藏，第一册卷首扫描写的是巴黎理学院授课；归入馆藏旁系，不算巴黎高师授课译稿，也未将其计为已译。 |
 | [Appell · Ms 121/1](https://lucienne.ens.psl.eu/api/items/51560)、[Ms 121/2](https://lucienne.ens.psl.eu/api/items/51561)、[Ms 121/3](https://lucienne.ens.psl.eu/api/items/51562)、[Ms 121/4](https://lucienne.ens.psl.eu/api/items/51563) | 1891—1892 年，Paul Appell 授课，Louis Couturat 记录 | 四册《理性力学》馆藏记录均明示公有领域；[第一册卷首](https://lucienne.ens.psl.eu/files/original/aba41269655bc047f9120caead73301b4e84f7f8.jpg)及四册封签均指向巴黎理学院授课。列为高师图书馆馆藏旁系，未入译，不计作高师授课卷。 |
