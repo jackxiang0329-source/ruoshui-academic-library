@@ -41,7 +41,7 @@
 | 馆藏 | 日期、责任者 | 核对结果 |
 | --- | --- | --- |
 | [Tannery · Ms 126/1](https://lucienne.ens.psl.eu/s/lucienne/item/51565) | 1890—1891 年，Jules Tannery 授课，Louis Couturat 记录 | 巴黎高师授课；145 个有文字的编号讲义页均已译（第 1—136 页、倒读第 146—138 页；空白另记），附现代补证与练习。[PDF](tannery-translation.pdf) · [TeX](tannery-translation.tex)。 |
-| [Tannery · Ms 126/2](https://lucienne.ens.psl.eu/s/lucienne/item/51567) | 同上，第二册 | 已译正文第 1—8 页；从第 9 页起待译。[PDF](tannery-translation-v2.pdf) · [TeX](tannery-translation-v2.tex) · [逐页索引](tannery-v2-pages.tsv)。 |
+| [Tannery · Ms 126/2](https://lucienne.ens.psl.eu/s/lucienne/item/51567) | 同上，第二册 | 已覆盖原稿第 1—41 页，含 40 个有正文的译页和第 24 页空白登记；第 42 页起待译。[PDF](tannery-translation-v2.pdf) · [TeX](tannery-translation-v2.tex) · [逐页索引](tannery-v2-pages.tsv)。 |
 | [Picard · Ms 124/1](https://lucienne.ens.psl.eu/s/lucienne/item/51564)、[Ms 124/2](https://lucienne.ens.psl.eu/s/lucienne/item/51566)、[Ms 124/3](https://lucienne.ens.psl.eu/s/lucienne/item/51568) | 1891—1892 年，Émile Picard 授课，Louis Couturat 记录 | 巴黎高师图书馆收藏，第一册卷首扫描写的是巴黎理学院授课；归入馆藏旁系，不算巴黎高师授课译稿，也未将其计为已译。 |
 | [Appell · Ms 121/1](https://lucienne.ens.psl.eu/api/items/51560)、[Ms 121/2](https://lucienne.ens.psl.eu/api/items/51561)、[Ms 121/3](https://lucienne.ens.psl.eu/api/items/51562)、[Ms 121/4](https://lucienne.ens.psl.eu/api/items/51563) | 1891—1892 年，Paul Appell 授课，Louis Couturat 记录 | 四册《理性力学》馆藏记录均明示公有领域；[第一册卷首](https://lucienne.ens.psl.eu/files/original/aba41269655bc047f9120caead73301b4e84f7f8.jpg)及四册封签均指向巴黎理学院授课。列为高师图书馆馆藏旁系，未入译，不计作高师授课卷。 |
 | [Ms 220](https://lucienne.ens.psl.eu/s/lucienne/item/42182) | 1857—1858 年，自然科学部一年级 | Lefébure de Fourcy 微分学（第 1—62 叶），Vieille 数学研讨课（第 63—125 叶）。其后为化学、植物学等，不计入数学译量；已登记，未译。 |
