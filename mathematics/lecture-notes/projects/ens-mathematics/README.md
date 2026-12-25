@@ -10,6 +10,12 @@
 
 ## 当前进度
 
+### 第六十六轮 · Vieille 研讨课续译至第 108 叶
+
+- **新增第 69—108 叶的 40 份课次提要和两面续文**（第 69、77 叶背面），38 个无独立正文的背面仅登记。累计收录第 65—108 叶的 44 份提要及两面续文。馆藏存留的是提要，不作完整课堂记录计数。
+- 核读泰勒余项、隐式曲线渐近线、空间曲线与曲面曲率、积分降阶及定积分。补证极曲面退化条件和积分递推，加入尾和与螺旋线圆心的练习详解。第 92 叶原署的无效日期照录加注；第 103、104 叶保留馆藏顺序。
+- [PDF（13 页）](vieille-mathematics-seminars.pdf) · [TeX](vieille-mathematics-seminars.tex) · [92 帧索引](vieille-pages.tsv)。以 ElegantBook 4.7 / XeLaTeX 实编，核验原图链接及页内导航。下一轮从第 109 叶接续。
+
 ### 第六十五轮 · Fourcy 微积分课程收尾，另开 Vieille 研讨课
 
 - **Lefébure de Fourcy（Ms 220，第 1—62 叶）**：新增第 35—62 叶的 28 份课次提要，28 张空白背面不计译量。累计译出三面首讲详记及 61 份提要。第 62 叶末手写 *Fin du cours*，第 63 叶为 Vieille 分隔页；本册所存课程文字至此译完，不把课次提要当作完整课堂记录。[PDF（22 页）](fourcy-differential-calculus.pdf) · [TeX](fourcy-differential-calculus.tex) · [126 帧索引](fourcy-pages.tsv)。
