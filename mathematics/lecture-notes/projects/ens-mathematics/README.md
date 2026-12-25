@@ -10,6 +10,12 @@
 
 ## 当前进度
 
+### 第六十五轮 · Fourcy 微积分课程收尾，另开 Vieille 研讨课
+
+- **Lefébure de Fourcy（Ms 220，第 1—62 叶）**：新增第 35—62 叶的 28 份课次提要，28 张空白背面不计译量。累计译出三面首讲详记及 61 份提要。第 62 叶末手写 *Fin du cours*，第 63 叶为 Vieille 分隔页；本册所存课程文字至此译完，不把课次提要当作完整课堂记录。[PDF（22 页）](fourcy-differential-calculus.pdf) · [TeX](fourcy-differential-calculus.tex) · [126 帧索引](fourcy-pages.tsv)。
+- **Vieille 数学研讨课（Ms 220，第 63—125 叶）**：另册开译第 65—68 叶四份提要，第 63 叶分隔页、第 64 叶空页及背面只登记。补入中值定理、对数夹逼、反函数导数及消参数例解。[PDF（4 页）](vieille-mathematics-seminars.pdf) · [TeX](vieille-mathematics-seminars.tex) · [12 帧索引](vieille-pages.tsv)。第 69 叶起待译。
+- 补证定积分与级数的换序条件、反常积分收敛、积分因子遗漏解、参数消去时的可逆条件。保持原件日期异文和编者补证分开。两份 PDF 均以 ElegantBook 4.7 / XeLaTeX 实编。
+
 ### 第六十四轮 · Ms 220 微分学：续译第 3—34 叶课程提要
 
 本轮新增 **32 份课次提要**，每份均与原扫描对照；同批 32 张空白背面只登记、不计译量。累计为三面首讲正文、33 份课程提要和 34 张空白背面。馆藏正面所存多为课程提要，不能计为同样数量的完整讲稿。
