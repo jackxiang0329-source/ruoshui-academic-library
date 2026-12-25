@@ -40,10 +40,17 @@
 
 | 馆藏 | 日期、责任者 | 核对结果 |
 | --- | --- | --- |
-| [Tannery · Ms 126/1](https://lucienne.ens.psl.eu/s/lucienne/item/51565) | 1890—1891 年，Jules Tannery 授课，Louis Couturat 记录 | 巴黎高师授课；已译正文第 1—50 页，附现代补证与练习。[PDF](tannery-translation.pdf) · [TeX](tannery-translation.tex)。 |
+| [Tannery · Ms 126/1](https://lucienne.ens.psl.eu/s/lucienne/item/51565) | 1890—1891 年，Jules Tannery 授课，Louis Couturat 记录 | 巴黎高师授课；已译正文第 1—65 页，附现代补证与练习。[PDF](tannery-translation.pdf) · [TeX](tannery-translation.tex)。 |
 | [Tannery · Ms 126/2](https://lucienne.ens.psl.eu/s/lucienne/item/51567) | 同上，第二册 | 权利、档号与记录人已核实，尚未入译。 |
 | [Picard · Ms 124/1](https://lucienne.ens.psl.eu/s/lucienne/item/51564)、[Ms 124/2](https://lucienne.ens.psl.eu/s/lucienne/item/51566)、[Ms 124/3](https://lucienne.ens.psl.eu/s/lucienne/item/51568) | 1891—1892 年，Émile Picard 授课，Louis Couturat 记录 | 巴黎高师图书馆收藏，第一册卷首扫描写的是巴黎理学院授课；归入馆藏旁系，不算巴黎高师授课译稿，也未将其计为已译。 |
 | [Appell · Ms 121/1](https://lucienne.ens.psl.eu/api/items/51560)、[Ms 121/2](https://lucienne.ens.psl.eu/api/items/51561)、[Ms 121/3](https://lucienne.ens.psl.eu/api/items/51562)、[Ms 121/4](https://lucienne.ens.psl.eu/api/items/51563) | 1891—1892 年，Paul Appell 授课，Louis Couturat 记录 | 四册《理性力学》馆藏记录均明示公有领域；[第一册卷首](https://lucienne.ens.psl.eu/files/original/aba41269655bc047f9120caead73301b4e84f7f8.jpg)及四册封签均指向巴黎理学院授课。列为高师图书馆馆藏旁系，未入译，不计作高师授课卷。 |
+| [Ms 220](https://lucienne.ens.psl.eu/s/lucienne/item/42182) | 1857—1858 年，自然科学部一年级 | Lefébure de Fourcy 微分学（第 1—62 叶），Vieille 数学研讨课（第 63—125 叶）。其后为化学、植物学等，不计入数学译量；已登记，未译。 |
+| [Ms 221/1](https://lucienne.ens.psl.eu/s/lucienne/item/51574) | 1857—1858 年，自然科学部 | Liouville 课程（第 5—29 叶，题名未详）、Delaunay 力学（第 30—68 叶）、Lamé 数学物理（第 69—83 叶）、Vieille 数学研讨课（第 84—123 叶）、Briot 力学研讨课（第 124—161 叶）；已登记，未译。 |
+| [Ms 222](https://lucienne.ens.psl.eu/s/lucienne/item/42165) | 1858—1859 年，自然科学部 | Lefébure de Fourcy 课程（第 3—57 叶）、Bertrand 研讨课（第 60—124 叶）；目录未标明题名，待核原稿。混收的外校课程不计入；已登记，未译。 |
+| [Ms 223](https://lucienne.ens.psl.eu/s/lucienne/item/42172) | 1858—1859 年，自然科学部 | Liouville 力学（第 3—60 叶）、Puiseux 天文学（第 63—75 叶）、Briot 研讨课（第 78—142 叶，题名未详）；已登记，未译。 |
+| [Ms 224](https://lucienne.ens.psl.eu/s/lucienne/item/42167) | 1858—1859 年，自然科学部 | Delaunay 课程（第 3—37 叶）、Bertrand 研讨课（第 40—63 叶）、Briot 课程（未标明叶码）；已登记，未译。 |
+
+上述五册是混合馆藏，目录里的“叶”与正反面扫描帧不是同一个计量单位。题名未详的课程不先归为纯数学。Ms 220 微分学开篇正文从馆藏媒体 138159 起；媒体 138161 手写编号为“1 bis”，不可用统一偏移量替代逐叶校读。
 
 坦纳里译稿逐页链接到馆藏扫描件，并采用纸面手写页码。第一正文页后插有另纸的正反扫描，两帧插页不算入已译正文，也没有另行转载扫描图片。已译页、媒体编号、直链与扫描件校验值见 [逐页索引](tannery-pages.tsv)。
 
