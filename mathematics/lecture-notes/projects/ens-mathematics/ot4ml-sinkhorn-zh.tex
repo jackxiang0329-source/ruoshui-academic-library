@@ -28,10 +28,12 @@ OT4ML\quad|\quad 三千弱水杂谈
 
 \chapter*{底本与用法}
 巴黎高师数学系\href{https://www.math.ens.psl.eu/formations/optimal-transport-for-machine-learning/}{公开课程页}列 Julie Delon 与 Gabriel Peyré 为授课教师。此册是 Peyré 所作 \href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/notebooks/2-sinkhorn.ipynb}{OT4ML 第 2 本计算笔记}的配套译注，按该固定版本核对；并非二人共同署名的完整课堂讲稿或同名专著。译节、编者推导与新例题分别标示。原作版权及完整 MIT 许可见册末。
+\setcounter{tocdepth}{1}
+{\small\tableofcontents}
 \mainmatter
 \chapter{熵正则化与 Sinkhorn 缩放}
 \section{从搬运质量到交替缩放}
-本节是 Gabriel Peyré 所著《面向机器学习的最优传输》第二份计算笔记的教学配套译编，范围是点云与直方图实验。源文件版本固定，中文笔记本保留对应代码；以下证明、精确算例及数值判读由编者补充。巴黎高师数学系的相关课程由 Julie Delon 与 Gabriel Peyré 讲授，本节并非两位教师合著的授课实录。
+本节是 Gabriel Peyré 所著《面向机器学习的最优传输》第二份计算笔记的教学配套译编，本章讨论点云与直方图实验。源文件版本固定，中文笔记本保留对应代码；以下证明、精确算例及数值判读由编者补充。巴黎高师数学系的相关课程由 Julie Delon 与 Gabriel Peyré 讲授，本节并非两位教师合著的授课实录。
 
 \subsection{问题的两个边缘}
 设出发地的质量为 $a_1,\ldots,a_n$，目的地的质量为 $b_1,\ldots,b_m$。假设这些数均为正，两组各自的和均为一。不要求 $n=m$。从第 $i$ 个出发地运往第 $j$ 个目的地的单位成本是有限实数 $C_{ij}\ge0$。运输矩阵 $P$ 的每一行说明该处的质量送给谁；每一列说明该处的质量来自哪里。可行矩阵构成集合
@@ -87,11 +89,63 @@ OT4ML\quad|\quad 三千弱水杂谈
 取 $t=4/13$ 时 $J'(t)=0$；因
 $J''(t)=2/t+1/(5/13-t)+1/(8/13-t)>0$，这是唯一内点极小值。且导数在左、右端点处分别趋于负、正无穷，两个端点都不是最优点。
 
+\chapter{从设备迁移到图像重心}
+\section{同一轮缩放，换一个计算设备}
+前章的一维直方图仍取 $N=200$。在 PyTorch 中把核、边缘和缩放向量都放在同一设备上；能使用 CUDA 时选 GPU，否则走 CPU。分别计算 $u=a/(Kv)$ 与 $v=b/(K^\top u)$。第一步后观察列和，第二步后观察行和，两条曲线才反映尚未满足的约束。这里除法一律逐项进行。
+\paragraph{实现校注。}原第 75 单元未接收设备转换的返回值，第 79 单元又在默认设备新建了张量。译本在创建时即指定设备，并以已有张量为样板构造缩放向量。原例中单精度是程序选择，不是 CUDA 的限制。取 $\epsilon=0.06^2$ 可减轻指数下溢；这个值不是普遍稳定性界。绘图时给残差设置正下限，只是为避免对零取对数，不改变迭代。
+
+\section{多幅图像，怎样求一个共同重心}
+设 $a_1,\ldots,a_R$ 是同一有限网格上的严格正概率分布，权重非负且和为一。给定有限运输成本与 $\epsilon>0$，在概率单纯形上最小化
+\[
+              \sum_{k=1}^R\lambda_k W_\epsilon(a_k,b).
+\]
+这里 $W_\epsilon$ 是前章定义的熵正则化最优值，不是未正则化的距离。零权项不改变目标，理论推导可删去。图像灰度经线性拉伸后，各像素加 $0.01$ 再归一化，避免出现零质量。
+
+\paragraph{可分离的核。}图像每边有 $N=70$ 个节点，代码用 $t_i=i/(N-1)$，而非原说明的 $i/N$（$0\le i<N$）。置 $H_{ip}=\exp[-(t_i-t_p)^2/\epsilon]$，则二维核作用为
+\[
+ [K(Z)]_{ij}=\sum_{p,q} H_{ip} Z_{pq}H_{jq}=(HZH^\top)_{ij}.
+\]
+这是因为平方欧氏成本是两个坐标平方差之和，指数恰好分解。两次矩阵乘法把直接计算所需的 $O(N^4)$ 次运算降为 $O(N^3)$，无需建立 $N^2\times N^2$ 的矩阵。滤波没有把两端接成圆环。图像实验取 $\epsilon=0.04^2$。
+
+\subsection{共同右边缘为什么是几何平均}
+把每个耦合写为 $P_k=\operatorname{diag}(u_k)K\operatorname{diag}(v_k)$。先使各自行和正确：固定 $v_k$，令 $u_k=a_k/(Kv_k)$。此时右边缘是
+\[
+                q_k=v_k\odot(K^\top u_k).
+\]
+原第 102 单元的文字误写为左边缘，紧随其后的程序方向正确。为说明下一轮投影，固定一个目标坐标，令旧列向量为 $p$，其元素之和为 $q>0$。若新列向量 $z$ 的总量为 $c>0$，则
+\[
+ \sum_i\bigl[z_i\log(z_i/p_i)-z_i+p_i\bigr]
+ =c\sum_i\frac{z_i}{c}\log\frac{z_i/c}{p_i/q}
+       +c\log(c/q)-c+q .
+\]
+右端第一项非负，且仅当 $z=(c/q)p$ 时取零。现在对各耦合加权求和，并让共同总量 $c$ 自由变化。关于 $c$ 的导数为 $\sum_k\lambda_k\log(c/q_k)$，二阶导数为 $1/c>0$。故逐坐标的唯一极小点满足
+\[
+ b=\exp\!\left(\sum_k\lambda_k\log q_k\right),
+ \qquad v_k\gets b/(K^\top u_k).
+\]
+这一步严格赋予各耦合相同的列和，却可能再次改变行和，故需交替迭代。它投影到的是列和相等的约束，而不是在此半步另外强制总质量为一。若各旧列边缘都是概率分布，加权算术—几何平均不等式只保证此步 $\sum_j b_j\le1$，不保证等号。
+
+\subsection{练习：插值方格的四角}
+在单位正方形上给四幅图指定权重
+\[
+      (st,\,(1-s)t,\,s(1-t),\,(1-s)(1-t)).
+\]
+证明它们给出凸组合，并求只有一个正权重时的正则化重心。\par
+\textbf{解。}各项非负，和是 $[s+(1-s)][t+(1-t)]=1$。在角点，只剩下一个源分布 $a$。目标边缘自由，故各行可独立优化；行和约束为 $a_i$。由上述相对熵分解（交换行、列角色），有
+\[
+ P^*_{ij}=a_i\frac{K_{ij}}{\sum_\ell K_{i\ell}},
+ \qquad b_j=\sum_i a_i\frac{K_{ij}}{\sum_\ell K_{i\ell}}.
+\]
+因此角点只选中一个输入来定义目标，一般不返回原图。譬如令核的对角元为一、非对角元为 $1/2$，取 $a=(3/4,1/4)^\top$，便得 $b=(7/12,5/12)^\top\ne a$。注意此处的分布重心也不同于前章从一个耦合取得的条件均值映射。
+
+\paragraph{误差怎样读。}对图像数组，逐像素的 $\ell^1$ 残差是所有像素绝对差之和，不是矩阵诱导的最大列和范数。译本修正了第 109 单元的诊断。等权实验运行 1\,600 轮；插值网格的 25 个权重点各运行 1\,000 轮。有限步数本身不是精确收敛证明。
+
 \paragraph{来源与许可。}
 \href{https://www.math.ens.psl.eu/formations/optimal-transport-for-machine-learning/}{巴黎高师课程页}；
 \href{https://www.gpeyre.com/teaching/}{作者教学资源页}；
 \href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/notebooks/2-sinkhorn.ipynb}{固定版本的原笔记本}。
-Copyright (c) 2025 Gabriel Peyré。原笔记本采用 MIT 许可；完整许可与免责声明见中文笔记本末尾及随附 LICENSE。
+Copyright (c) 2025 Gabriel Peyré。原笔记本采用 MIT 许可；完整许可与免责声明见中文笔记本末尾及随附许可文件。
+\paragraph{读者反馈。}如发现译文、公式或程序有误，欢迎通过公众号「三千弱水杂谈」反馈，并注明笔记编号和单元。
 
 \chapter*{MIT 许可原文}
 \VerbatimInput[fontsize=\footnotesize]{ot4ml-MIT-LICENSE.txt}

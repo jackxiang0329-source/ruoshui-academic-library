@@ -10,6 +10,14 @@
 
 ## 当前进度
 
+### 第七十轮 · 拉梅、维埃耶两组存文译毕
+
+- **拉梅数学物理（Ms 221/1，第 69—83 叶）**：译出第 71—83 叶的 13 份课程提要。分隔页和无独立正文的扫描只登记，不计入译量；覆写难辨处不强定日期。补讲正交曲线坐标、热传导及求解中的适用条件。[PDF（7 页）](lame-mathematical-physics.pdf) · [TeX](lame-mathematical-physics.tex) · [逐帧索引](lame-pages.tsv)。
+- **维埃耶数学研讨课（Ms 221/1，第 84—123 叶）**：译出第 86—123 叶的 38 份课程提要，保留署名、原叶序与疑读。以反例纠正第 91 叶正项级数判别遗漏的单调性条件，补入级数、牛顿迭代、互极曲线和帕斯卡直线等习题与证明。[PDF（12 页）](vieille-mathematics-ms221.pdf) · [TeX](vieille-mathematics-ms221.tex) · [逐帧索引](vieille-ms221-pages.tsv)。
+- 两组共 51 份提要。111 帧逐面索引中，111 帧原尺寸已完整解码并核对馆方摘要。[核译记录](ms221-lame-vieille-check.md)。第 124 叶为布里奥组分隔页，已确认卷界，未计作本轮译量。
+- **OT4ML 第 2 本笔记**：新增第 69–114 单元，至此覆盖教学正文与书目；不移植第 115 单元的旧前端装饰脚本。修正张量同设备、重心边缘方向、误差范数和插值角点解释。CPU 从新内核运行成品 54 个代码单元，生成 16 幅图；未测试 CUDA。[PDF（8 页）](ot4ml-sinkhorn-zh.pdf) · [TeX](ot4ml-sinkhorn-zh.tex) · [中文笔记本](ot4ml-sinkhorn-zh.ipynb) · [运行记录](ot4ml-sinkhorn-check.md)。
+- 三册均用仓库共享 ElegantBook 4.7 与 XeLaTeX 两遍实编，检查页内跳转、原稿链接、公式和版面。公开归档中未核实翻译许可的现代讲义仍只入目录。读者勘误请通过公众号「三千弱水杂谈」反馈。
+
 ### 第六十九轮 · 德洛内史料组核译至末叶
 
 - **德洛内力学组（Ms 221/1）**：本轮新增 35 份课程提要及 1 面残片，另登记非正文扫描。逐面核对馆藏叶号，保留索邦授课地点及夹载条目的原署名。编者补讲区分平动与转动动能等易混条件。[PDF（8 页）](delaunay-applied-mechanics.pdf) · [TeX](delaunay-applied-mechanics.tex) · [逐帧索引](delaunay-pages.tsv)。
