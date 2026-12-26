@@ -10,6 +10,14 @@
 
 ## 当前进度
 
+### 第七十五轮 · 德桑、德普雷译毕，续开 Ms 223 韦尔代组
+
+- **德桑物理**：续译第 159—174 叶 16 份存文记录，至此第 145—174 叶的现存提要核译毕。棱镜、成像与后续光学主题按原页列出，补证棱镜的最小偏向角和近轴薄透镜的实、虚像条件。[PDF（9 页）](desains-physics-ms223.pdf) · [TeX](desains-physics-ms223.tex) · [逐帧索引](desains-ms223-pages.tsv)。
+- **德普雷物理**：第 177—206 叶 30 份存文记录核译毕，分隔及无独立正文的背面只登记。补讲瞬时线、体膨胀的三倍关系及有限温差时的修正；课次日期及署名疑读不擅补。[PDF（7 页）](despretz-physics-ms223.pdf) · [TeX](despretz-physics-ms223.tex) · [逐帧索引](despretz-ms223-pages.tsv)。
+- **韦尔代物理研讨课（Ms 223）**：核至第 236 叶，译出 28 份存文记录。不是已处理的 Ms 221/1 韦尔代组。另补静液压膨胀比与温度读数的误差例解。[PDF（8 页）](verdet-physics-ms223.pdf) · [TeX](verdet-physics-ms223.tex) · [逐帧索引](verdet-ms223-pages.tsv)。下一批从第 237 叶续译。
+- **OT4ML 第 6 本计算讲义**：逐格译编扩散模型与最优输运，纠正反向随机方程的漂移括号与时间止点，区分输运计划和主权着色。CPU 实际运行 7 个代码单元，重新生成 2 幅图。[PDF（4 页）](ot4ml-diffusion-zh.pdf) · [TeX](ot4ml-diffusion-zh.tex) · [中文笔记本](ot4ml-diffusion-zh.ipynb) · [运行记录](ot4ml-diffusion-check.md)。
+- 本轮新增 152 帧索引；152 帧经原尺寸解码并核对馆方 SHA-256。四册用 ElegantBook 4.7 与 XeLaTeX 实编，检查公式、分页和目标链接。[核译记录](ms223-desains-despretz-verdet-check.md)。公开馆藏和现代讲义许可分开核对；未确认可发布译文的文件仍只列目录。读者勘误请通过公众号「三千弱水杂谈」反馈。
+
 ### 第七十四轮 · 布里奥研讨课译毕，续开德桑声学
 
 - **布里奥研讨课组（Ms 223）**：核至第 78—142 叶，共 64 份有文记录。按原叶区分研讨课课次、学生试讲及署名；精译手写提要，不据现代定理反推残缺原文。补证渐开线与定传动比、均匀薄球壳的壳面极限、旋轮线曲率和圆锥摆的小扰动。[PDF（16 页）](briot-seminars-ms223.pdf) · [TeX](briot-seminars-ms223.tex) · [逐帧索引](briot-seminars-ms223-pages.tsv)。

@@ -1,0 +1,75 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\title{机器学习中的最优传输}
+\subtitle{配套计算讲义 · 扩散模型与最优传输}
+\author{Gabriel Peyré 原作}
+\renewcommand{\paragraph}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\dd}{\mathrm d}
+\renewcommand{\xchaptertitle}{第\zhnumber{\arabic{chapter}}部分}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+{\large\color{structurecolor}巴黎高师数学讲义精编\par}
+\vspace{3mm}\noindent{\color{structurecolor}\rule{\textwidth}{1pt}\par}
+\vspace*{44mm}
+{\fontsize{32}{42}\selectfont\bfseries 机器学习中的最优传输\par}
+\vspace{8mm}
+{\Large 扩散模型与最优传输\qquad 计算讲义译注\par}
+\vspace{14mm}
+{\large Gabriel Peyré 原作\par}
+\vfill
+{\large 巴黎高师课程配套资料\par}
+\vspace{3mm}
+OT4ML\quad|\quad 三千弱水杂谈
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\chapter{从噪声回到点云}
+同样是把一团噪声送到三个给定的中心，为什么一幅图中的粒子沿曲线移动，另一幅图中的连线却是直的？差别不在画法，而在问题本身。扩散模型指定密度随时间如何变化，再由速度场推动粒子；平方代价的最优传输则比较两端，寻找总成本最低的质量分派。本讲配套第六份计算笔记，所有坐标均在二维欧氏空间内。
+\section{点质量何时有密度}
+设分量权重 $a_k>0$ 且 $\sum_k a_k=1$，中心为 $m_k$，初始协方差为 $\sigma_k^2 I$。令 $X_0$ 服从这个混合分布，$Z$ 为独立标准高斯向量。对每个固定的 $t>0$，构造
+\[
+ X_t=e^{-t}X_0+\sqrt{1-e^{-2t}}\,Z.
+\]
+条件于第 $k$ 个分量，独立高斯向量的线性组合仍为高斯向量，所以新均值为 $m_{kt}=e^{-t}m_k$，坐标方差为 $v_{kt}=e^{-2t}\sigma_k^2+1-e^{-2t}$。这是各时刻的分布表示，并不要求把同一个 $Z$ 跨时刻复用来模拟扩散轨道。本例取三个中心 $(-4,-4),(5.2,-2.8),(0,4.8)$，等权且 $\sigma_k=0$。在 $t=0$ 时只有点质量，不能把零标准差代入密度公式。
+\section{得分是各分量方向的加权平均}
+记 $g_k(x)=(2\pi v_{kt})^{-1}\exp[-\|x-m_{kt}\|^2/(2v_{kt})]$。则
+\[
+ \rho_t=\sum_k a_kg_k,\qquad
+ w_k(x)=\frac{a_kg_k(x)}{\rho_t(x)},\qquad
+ \eta_t(x)=\nabla\log\rho_t(x)
+ =\sum_k w_k(x)\frac{m_{kt}-x}{v_{kt}}.
+\]
+最后一步先对每个指数的平方项求导，再除以总密度。$w_k(x)$ 是给定当前位置后的分量概率，不是初始常数 $a_k$。原笔记对一批样点的密度之和自动求导：各列只依赖同列的样点，所以每一列的偏导恰好就是相应密度的梯度。中文 CPU 程序改用上式，并先减去最大对数权重再归一化，避免极小密度双双下溢。
+\section{倒走时钟，而非倒写步长}
+以 $s=T-t$ 表示从噪声端走过的时间；$s$ 递增，得分的参数 $T-s$ 却递减。修正原说明中漂移项微分的括号后，反向方程为
+\[
+ \mathrm dY_s=\bigl[Y_s+(1+\alpha)\eta_{T-s}(Y_s)\bigr]\mathrm ds
+             +\sqrt{2\alpha}\,\mathrm dB_s,\quad \alpha\ge0 .
+\]
+为什么多出的得分与噪声可以同时加入？正向 OU 密度满足
+$\partial_t\rho=\nabla\!\cdot(x\rho)+\Delta\rho$。将 $q_s=\rho_{T-s}$ 代入反向方程的密度演化式，其右端为
+\[
+ -\nabla\!\cdot(xq_s)-(1+\alpha)\Delta q_s+\alpha\Delta q_s
+ =-\nabla\!\cdot(xq_s)-\Delta q_s=\partial_s q_s .
+\]
+这里用到 $q_s\nabla\log q_s=\nabla q_s$；只在光滑且为正的密度上作此运算。$\alpha=0$ 时无布朗项，轨迹由常微分方程决定，但不必是成本最小的直线。若初态已经是单个标准高斯，$\eta=-x$，确定性速度恒为零，便是曲线描述不能一概而论的例子。
+\paragraph{端点与图例。}按原规模取 $T=20$，存储 2500 个位置，故仅作 2499 次显式更新。步长 $h=0.008$，最后位置对应正向 $t=h$，并未抵达奇异点质量。初始样本取自标准高斯；只有在 $T\to\infty$ 的极限中才能把这一分布与本例的 $\rho_T$ 完全等同。为每条轨线按其最后位置最近的中心着色；小圆点标出高斯侧的起点，大黑点标出固定中心。
+\section{同一批起点的最优分派}
+设 $x_i$ 是前一个实验的 200 个起点，$c_{ij}=\|x_i-m_j\|^2$。求非负矩阵 $\pi$，使
+\[
+ \sum_j\pi_{ij}=1/200,\qquad \sum_i\pi_{ij}=1/3,\qquad
+ \sum_{i,j}c_{ij}\pi_{ij}\ \text{最小}.
+\]
+图中每条直线代表一个起点与一个目标的配对，而不是给所有粒子指定一个单值映射。若每个起点的质量都不可分，则每列的质量都是 $1/200$ 的整数倍；但 $200/3$ 不是整数，矛盾。所以在任何可行解中必有拆分。原作绘制所有 $\pi_{ij}>0.001$ 的边，颜色由目标决定；没有画出的正质量仍须计入边缘验算。
+\paragraph{练习：如何验证最优，而不只验证可行？}
+考虑两个源、三个目标，源位于数轴上的 $-1,1$，目标位于 $-1,0,1$，两边分别等权。取
+\[
+ \pi=\begin{pmatrix}1/3&1/6&0\\0&1/6&1/3\end{pmatrix}.
+\]
+行和 $1/2$、列和 $1/3$，总成本为 $1/3$。中点需求为 $1/3$，而到中点的单位成本恒为 1，其他运输的成本非负；故没有可行解能更优。一般地，若存在 $u_i+v_j\le c_{ij}$，任何可行矩阵的成本均不小于 $\sum_i a_i u_i+\sum_j b_jv_j$。将不等式乘以 $\pi_{ij}$ 后求和即得；若在所有正质量边上取等，就得到一个不借助图形的最优性证书。
+\paragraph{原作与许可。}
+\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/notebooks/6-diffusion.ipynb}{Gabriel Peyré：第六份配套笔记（固定版本）}。
+原作使用 PyTorch 与 POT；中文计算笔记使用 NumPy 与 SciPy。上文的密度方程推导、时间端点说明及拆分练习为编者补充。
+\chapter*{MIT 许可原文}
+\VerbatimInput[fontsize=\footnotesize]{ot4ml-MIT-LICENSE.txt}
+\end{document}
