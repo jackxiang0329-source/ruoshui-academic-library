@@ -45,7 +45,7 @@
 | [Picard · Ms 124/1](https://lucienne.ens.psl.eu/s/lucienne/item/51564)、[Ms 124/2](https://lucienne.ens.psl.eu/s/lucienne/item/51566)、[Ms 124/3](https://lucienne.ens.psl.eu/s/lucienne/item/51568) | 1891—1892 年，Émile Picard 授课，Louis Couturat 记录 | 巴黎高师图书馆收藏，第一册卷首扫描写的是巴黎理学院授课；归入馆藏旁系，不算巴黎高师授课译稿，也未将其计为已译。 |
 | [Appell · Ms 121/1](https://lucienne.ens.psl.eu/api/items/51560)、[Ms 121/2](https://lucienne.ens.psl.eu/api/items/51561)、[Ms 121/3](https://lucienne.ens.psl.eu/api/items/51562)、[Ms 121/4](https://lucienne.ens.psl.eu/api/items/51563) | 1891—1892 年，Paul Appell 授课，Louis Couturat 记录 | 四册《理性力学》馆藏记录均明示公有领域；[第一册卷首](https://lucienne.ens.psl.eu/files/original/aba41269655bc047f9120caead73301b4e84f7f8.jpg)及四册封签均指向巴黎理学院授课。列为高师图书馆馆藏旁系，未入译，不计作高师授课卷。 |
 | [Ms 220](https://lucienne.ens.psl.eu/s/lucienne/item/42182) | 1857—1858 年，自然科学部一年级 | Lefébure de Fourcy 微分学（第 1—62 叶）所存课程文字译完：三面首讲详记、61 份课次提要，另登记 62 面空白背页：[PDF](fourcy-differential-calculus.pdf) · [TeX](fourcy-differential-calculus.tex) · [逐帧索引](fourcy-pages.tsv)。Vieille 数学研讨课（第 63—125 叶）存文译完：第 65—125 叶的 61 份提要及 2 面续文：[PDF](vieille-mathematics-seminars.pdf) · [TeX](vieille-mathematics-seminars.tex) · [逐帧索引](vieille-pages.tsv)；其后为化学、植物学等，不计入数学译量。 |
-| [Ms 221/1](https://lucienne.ens.psl.eu/s/lucienne/item/51574) | 1857—1858 年，自然科学部 | Liouville 课程（第 5—29 叶，馆藏未给课程专名）存文已译完（25 份提要）：[PDF](liouville-seminar-outlines.pdf) · [TeX](liouville-seminar-outlines.tex) · [逐帧索引](liouville-pages.tsv)；Delaunay 力学组（第 30—68 叶）已核第 30—33 叶，[PDF](delaunay-applied-mechanics.pdf) · [TeX](delaunay-applied-mechanics.tex) · [逐帧索引](delaunay-pages.tsv)；Lamé 数学物理（第 69—83 叶）、Vieille 数学研讨课（第 84—123 叶）、Briot 力学研讨课（第 124—161 叶）；其余只登记，未译。 |
+| [Ms 221/1](https://lucienne.ens.psl.eu/s/lucienne/item/51574) | 1857—1858 年，自然科学部 | Liouville 课程（第 5—29 叶，馆藏未给课程专名）存文已译完（25 份提要）：[PDF](liouville-seminar-outlines.pdf) · [TeX](liouville-seminar-outlines.tex) · [逐帧索引](liouville-pages.tsv)；Delaunay 力学组（第 30—68 叶）已核第 30—68 叶，[PDF](delaunay-applied-mechanics.pdf) · [TeX](delaunay-applied-mechanics.tex) · [逐帧索引](delaunay-pages.tsv)；Lamé 数学物理（第 69—83 叶）、Vieille 数学研讨课（第 84—123 叶）、Briot 力学研讨课（第 124—161 叶）；其余只登记，未译。 |
 | [Ms 222](https://lucienne.ens.psl.eu/s/lucienne/item/42165) | 1858—1859 年，自然科学部 | Lefébure de Fourcy 课程（第 3—57 叶）、Bertrand 研讨课（第 60—124 叶）；目录未标明题名，待核原稿。混收的外校课程不计入；已登记，未译。 |
 | [Ms 223](https://lucienne.ens.psl.eu/s/lucienne/item/42172) | 1858—1859 年，自然科学部 | Liouville 力学（第 3—60 叶）、Puiseux 天文学（第 63—75 叶）、Briot 研讨课（第 78—142 叶，题名未详）；已登记，未译。 |
 | [Ms 224](https://lucienne.ens.psl.eu/s/lucienne/item/42167) | 1858—1859 年，自然科学部 | Delaunay 课程（第 3—37 叶）、Bertrand 研讨课（第 40—63 叶）、Briot 课程（未标明叶码）；已登记，未译。 |
@@ -57,3 +57,7 @@
 ## 后续进入译编的条件
 
 先确认译的是哪一版、作者与许可是否覆盖正文及插图，再登记署名、源链接和衍生稿许可；许可未知的先保留入口，取得明确的翻译及公开再发布许可后再进入排版和发布。对授权文件按原稿节号逐项记录已译、仅导读、原创补证和待验，避免把重复版本或排版页数误计为新增译量。
+
+## 已核实许可的课程配套计算资料
+
+- [ENS《Optimal Transport for Machine Learning》课程](https://www.math.ens.psl.eu/formations/optimal-transport-for-machine-learning/)的作者配套资料：Gabriel Peyré [OT4ML 笔记 2](https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/notebooks/2-sinkhorn.ipynb)，仅发布点云与直方图部分的中文译注。[PDF](ot4ml-sinkhorn-zh.pdf) · [MIT 许可](ot4ml-MIT-LICENSE.txt)；此许可不外推至书稿、幻灯片或未核实原稿。

@@ -10,6 +10,13 @@
 
 ## 当前进度
 
+### 第六十九轮 · 德洛内史料组核译至末叶
+
+- **德洛内力学组（Ms 221/1）**：本轮新增 35 份课程提要及 1 面残片，另登记非正文扫描。逐面核对馆藏叶号，保留索邦授课地点及夹载条目的原署名。编者补讲区分平动与转动动能等易混条件。[PDF（8 页）](delaunay-applied-mechanics.pdf) · [TeX](delaunay-applied-mechanics.tex) · [逐帧索引](delaunay-pages.tsv)。
+- 本轮索引新增 74 帧，其中 48 帧未取得经完整解码核验的原尺寸文件，仅用馆方预览或媒体编号定位，原尺寸 SHA-256 留空，不以预览校验值充作原图。
+- 第 69 叶为拉梅组分隔页，下一批从该组开始。
+- **现代配套**：Gabriel Peyré 的 OT4ML 第 2 本笔记（点云和直方图部分），原笔记许可 MIT，与 ENS 课程有关但并非合著课本。含正性与唯一性补证及双重验算的精确算例。[PDF（5 页）](ot4ml-sinkhorn-zh.pdf) · [TeX](ot4ml-sinkhorn-zh.tex) · [中文笔记本](ot4ml-sinkhorn-zh.ipynb) · [许可](ot4ml-MIT-LICENSE.txt) · [运行记录](ot4ml-sinkhorn-check.md)。
+
 ### 第六十八轮 · 刘维尔馆藏译毕，另开德洛内力学组
 
 - **刘维尔（Ms 221/1，第 5—29 叶）**：新增第 9—29 叶的 21 份提要，21 个无独立正文的背面不计译量；至此馆藏划定的刘维尔课程存文共 25 份提要，全部译毕。补证欧拉函数的级数恒等式、位势公式的正则性与符号条件，以及勒让德多项式的递推。涂改日期、无法辨读的旧式下标和系数不擅补。[PDF（8 页）](liouville-seminar-outlines.pdf) · [TeX](liouville-seminar-outlines.tex) · [58 帧索引](liouville-pages.tsv)。

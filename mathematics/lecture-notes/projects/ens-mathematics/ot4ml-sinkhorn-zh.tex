@@ -1,0 +1,98 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\title{机器学习中的最优传输}
+\subtitle{配套计算讲义 · 熵正则化与 Sinkhorn}
+\author{Gabriel Peyré 原作}
+\renewcommand{\paragraph}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\dd}{\mathrm d}
+\renewcommand{\xchaptertitle}{第\zhnumber{\arabic{chapter}}部分}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+{\large\color{structurecolor}巴黎高师数学讲义精编\par}
+\vspace{3mm}\noindent{\color{structurecolor}\rule{\textwidth}{1pt}\par}
+\vspace*{44mm}
+{\fontsize{32}{42}\selectfont\bfseries 机器学习中的最优传输\par}
+\vspace{8mm}
+{\Large 离散模型\qquad 计算讲义译注\par}
+\vspace{14mm}
+{\large Gabriel Peyré 原作\par}
+\vfill
+{\large 巴黎高师课程配套资料\par}
+\vspace{3mm}
+OT4ML\quad|\quad 三千弱水杂谈
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\frontmatter
+
+
+\chapter*{底本与用法}
+巴黎高师数学系\href{https://www.math.ens.psl.eu/formations/optimal-transport-for-machine-learning/}{公开课程页}列 Julie Delon 与 Gabriel Peyré 为授课教师。此册是 Peyré 所作 \href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/notebooks/2-sinkhorn.ipynb}{OT4ML 第 2 本计算笔记}的配套译注，按该固定版本核对；并非二人共同署名的完整课堂讲稿或同名专著。译节、编者推导与新例题分别标示。原作版权及完整 MIT 许可见册末。
+\mainmatter
+\chapter{熵正则化与 Sinkhorn 缩放}
+\section{从搬运质量到交替缩放}
+本节是 Gabriel Peyré 所著《面向机器学习的最优传输》第二份计算笔记的教学配套译编，范围是点云与直方图实验。源文件版本固定，中文笔记本保留对应代码；以下证明、精确算例及数值判读由编者补充。巴黎高师数学系的相关课程由 Julie Delon 与 Gabriel Peyré 讲授，本节并非两位教师合著的授课实录。
+
+\subsection{问题的两个边缘}
+设出发地的质量为 $a_1,\ldots,a_n$，目的地的质量为 $b_1,\ldots,b_m$。假设这些数均为正，两组各自的和均为一。不要求 $n=m$。从第 $i$ 个出发地运往第 $j$ 个目的地的单位成本是有限实数 $C_{ij}\ge0$。运输矩阵 $P$ 的每一行说明该处的质量送给谁；每一列说明该处的质量来自哪里。可行矩阵构成集合
+\[
+ U(a,b)=\{P\in\mathbb R_+^{n\times m}:P\mathbf1_m=a,\quad P^\top\mathbf1_n=b\}.
+\]
+当运输费用相近时，如何在多种方案中作选择？引入参数 $\epsilon>0$，在费用外再加入一项：
+\[
+ J(P)=\sum_{ij}C_{ij}P_{ij}+\epsilon\sum_{ij}P_{ij}(\log P_{ij}-1).
+\]
+约定 $0\log0=0$。令 $K_{ij}=\exp(-C_{ij}/\epsilon)$。逐项代入可得
+\[
+ J(P)=\epsilon\sum_{ij}P_{ij}\bigl(\log(P_{ij}/K_{ij})-1\bigr).
+\]
+若采用含 $+K_{ij}$ 的广义 KL 散度，右端就应减去常数 $\epsilon\sum_{ij}K_{ij}$；两种约定给出相同的最优方案，而非相同的最优值。取 $\epsilon=0$ 时应回到原目标函数，不能代入核的指数表达式。
+
+\subsection{为什么只需要两组缩放系数}
+可行集紧且非空，譬如 $ab^\top$ 就是一个严格正的可行矩阵。函数 $s\mapsto s(\log s-1)$ 在 $[0,\infty)$ 上严格凸，故连续目标 $J$ 有且仅有一个极小点。若极小点某一项为零，沿它到 $ab^\top$ 的线段作正向微扰：每个零项的熵项右导数均为负无穷，而正项与线性费用的右导数有限。因此目标起初下降，与极小性矛盾。极小点各项为正，去掉一个冗余的边缘约束后可用乘子法，得到
+\[
+ C_{ij}+\epsilon\log P_{ij}=\alpha_i+\beta_j,\qquad
+ P_{ij}=u_iK_{ij}v_j,\quad
+ u_i=e^{\alpha_i/\epsilon},\quad v_j=e^{\beta_j/\epsilon}.
+\]
+反过来，任何具有这种形式且满足边缘的矩阵都是唯一最优解。向量 $u,v$ 本身未必唯一：把前者乘以 $c>0$、后者除以 $c$，矩阵不变。有零质量边缘时应先删掉对应行列，最后补零。
+
+\paragraph{迭代与残差。}固定 $v$ 调整 $u$，使行和满足要求；再固定 $u$ 调整 $v$，使列和满足要求：
+\[
+ u\leftarrow a/(Kv),\qquad v\leftarrow b/(K^\top u).
+\]
+除法均按分量进行。每个半步都是对相应边缘约束的 KL 投影。例如固定一行，给原行各数按同一比例缩放至行和为 $a_i$；用一个乘子解该行的严格凸问题，即得这一比例。对正核与正边缘，交替缩放收敛到所求耦合。实践中用 $u\odot(Kv)-a$ 与 $v\odot(K^\top u)-b$ 的 $\ell^1$ 范数检查边缘；检查时要说明是在更新行后还是更新列后。同一半步不可能只靠刚被强制为零的那个残差检验收敛。
+
+\subsection{点云与直方图：读图之前，先读条件}
+在平面正方形中抽取 $300$ 个点，在圆环中按独立的角度、半径抽取 $200$ 个点。两个点云分别使用等权质量 $1/300$ 和 $1/200$，以两点间欧氏距离的平方作成本。圆环内半径均匀不等于面积均匀。降低 $\epsilon$ 通常会使耦合在图像中集中，但有限正参数下的精确矩阵没有零元；本例也不是方阵指派问题，不能将近似解解释为置换矩阵。在计算机中，$\exp(-C_{ij}/\epsilon)$ 有可能下溢为零。此时须换用对数域算法，不能凭一张对比强烈的热图判断收敛。
+
+直方图实验在节点 $t_i=i/N$（$0\le i<N$，$N=200$）上设置两条中心分别为 $0.25$ 与 $0.8$ 的高斯曲线，加入少量背景质量后归一化。对一行耦合取目的地位置的加权均值，得到重心投影
+\[
+ s_i=\frac{\sum_j P_{ij}t_j}{\sum_j P_{ij}}
+     =\frac{u_i[K(v\odot t)]_i}{a_i}.
+\]
+最后一个等号要求行和已为 $a_i>0$。迭代尚未收敛时，如果要读出当前运输方案的条件均值，应以实测行和为分母。一条均值曲线无法保留该行分布的全部信息：两端各送一半与全部送往中点，可以有同一个均值。
+
+\subsection{精确验算：用一元方程复核缩放解}
+设 $a=(5,8)^\top/13$、$b=(8,5)^\top/13$，取 $\epsilon=1$，对角成本为零，非对角成本为 $\log2$。证明下式给出唯一最优的运输矩阵：
+\[
+ K=\begin{pmatrix}1&1/2\\1/2&1\end{pmatrix},\qquad
+ P^*=\frac1{13}\begin{pmatrix}4&1\\4&4\end{pmatrix}.
+\]
+\paragraph{第一种检验。}直接相乘有 $P^*=(2/13)\operatorname{diag}(1,2)K\operatorname{diag}(2,1)$。其行、列和正是 $a,b$，所以满足最优性条件。
+\paragraph{独立复核。}令 $t=P_{11}$，由边缘约束可知另三元依次为 $5/13-t,8/13-t,t$，故 $0\le t\le5/13$。内点上对 $J$ 求导，结果为
+\[
+ J'(t)=\log\frac{t^2}{(5/13-t)(8/13-t)}-2\log2.
+\]
+取 $t=4/13$ 时 $J'(t)=0$；因
+$J''(t)=2/t+1/(5/13-t)+1/(8/13-t)>0$，这是唯一内点极小值。且导数在左、右端点处分别趋于负、正无穷，两个端点都不是最优点。
+
+\paragraph{来源与许可。}
+\href{https://www.math.ens.psl.eu/formations/optimal-transport-for-machine-learning/}{巴黎高师课程页}；
+\href{https://www.gpeyre.com/teaching/}{作者教学资源页}；
+\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/notebooks/2-sinkhorn.ipynb}{固定版本的原笔记本}。
+Copyright (c) 2025 Gabriel Peyré。原笔记本采用 MIT 许可；完整许可与免责声明见中文笔记本末尾及随附 LICENSE。
+
+\chapter*{MIT 许可原文}
+\VerbatimInput[fontsize=\footnotesize]{ot4ml-MIT-LICENSE.txt}
+\end{document}
