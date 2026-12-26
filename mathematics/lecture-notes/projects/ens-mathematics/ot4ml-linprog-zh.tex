@@ -1,0 +1,84 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\title{机器学习中的最优传输}
+\subtitle{计算讲义一：离散最优传输的线性规划}
+\author{Gabriel Peyré 原作}
+\renewcommand{\paragraph}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\renewcommand{\xchaptertitle}{第\zhnumber{\arabic{chapter}}部分}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}\thispagestyle{empty}
+{\large\color{structurecolor}巴黎高师数学讲义精编\par}
+\vspace{3mm}\noindent{\color{structurecolor}\rule{\textwidth}{1pt}\par}
+\vspace*{44mm}{\fontsize{32}{42}\selectfont\bfseries 离散最优传输\par}
+\vspace{8mm}{\Large 用线性规划求运输与指派\par}
+\vspace{14mm}{\large Gabriel Peyré 原作\par}
+\vfill 巴黎高师课程配套资料\quad|\quad OT4ML 计算讲义一\par
+三千弱水杂谈
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\frontmatter
+\chapter*{底本与阅读方法}
+本册依 Gabriel Peyré 的 MIT 授权计算笔记
+\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/notebooks/1-linprog.ipynb}{《用线性规划求解最优传输》固定版本}译编。
+\href{https://www.math.ens.psl.eu/formations/optimal-transport-for-machine-learning/}{巴黎高师数学系课程页}列 Julie Delon 与 Gabriel Peyré 共同授课；这份笔记由 Peyré 一人署名，不是两位教师的课堂实录或同名专著的译本。
+中文笔记本保留原作的三组实验；以下数学补证、勘误与精确算例为编者所加，程序及验算记录另附。读者勘误请通过公众号「三千弱水杂谈」反馈。
+\setcounter{tocdepth}{1}\tableofcontents
+\mainmatter
+\chapter{运输矩阵与位移插值}
+\section{从点的质量到线性规划}
+平面上蓝、红两组点的位置分别记作 $x_i$ 和 $y_j$，它们携带的质量分别为 $a_i,b_j$，均非负且各组总量为一。用 $\delta_x$ 表示集中在 $x$ 处的单位质量，于是源分布和目标分布为
+\[
+ \alpha=\sum_{i=1}^n a_i\delta_{x_i},\qquad
+ \beta=\sum_{j=1}^m b_j\delta_{y_j}.
+\]
+将 $P_{ij}$ 理解为从第 $i$ 个蓝点运往第 $j$ 个红点的质量，则可行条件为
+\[
+ P_{ij}\ge0,\qquad \sum_jP_{ij}=a_i,\qquad \sum_iP_{ij}=b_j .
+\]
+这称为耦合。分布的总量相同是可行的必要条件；此处总量为一，矩阵 $ab^{\mathsf T}$ 就给出一个可行例子。可行集闭且有界，线性费用必能取到最小值。若 $C_{ij}=\|x_i-y_j\|^2$，则
+\[
+        W_2^2(\alpha,\beta)=\min_P\sum_{i,j} C_{ij}P_{ij}.
+\]
+注意平方距离的第二个位置是目标点，取最小后得到的是距离的平方。
+
+\paragraph{读实验。}先在平面生成 $60$ 个源点和 $80$ 个目标点。源点来自一团高斯点云，目标点分成三簇。分别生成两组权重后归一化，调用线性规划求解器。热图中行代表源、列代表目标；空间连线只画超过阈值的条目。阈值会删掉数值噪声，也可能删去真正的小质量，因此图上的边数和保留的质量都不宜当作精确的数学量。
+
+\section{一个稀疏的最优方案为什么存在}
+把每个源点、目标点看作二分图中的顶点，凡 $P_{ij}>0$ 就连一条边。若含圈，该圈必为偶圈。在圈上交替加、减同一个小量，并选其绝对值小于圈上最小的正质量，就能构造两个不同的可行矩阵：各行各列恰有一增一减，其和不变，而且两矩阵的平均正是 $P$。故极点的支撑图不能含圈。拥有 $n+m$ 个顶点的森林至多有 $n+m-1$ 条边；同时线性函数在非空紧多面体上的最小值可在极点处取到。结论是：\textbf{至少有一个}最优方案具有\textbf{至多} $n+m-1$ 个正元素。
+若所有成本为零，$a,b$ 均严格为正且 $n,m>1$，则稠密的 $ab^{\mathsf T}$ 也最优；不能把极点的上界推广到所有最优方案。
+
+\paragraph{练习与详解。}设 $a=(2/3,1/3)$、$b=(1/2,1/2)$，成本矩阵为
+$\left(\begin{smallmatrix}0&4\\1&0\end{smallmatrix}\right)$。证明这一次上界恰好达到。
+令 $t=P_{11}$；只用行、列和条件即可写出
+\[
+ P=\begin{pmatrix}t&2/3-t\\1/2-t&t-1/6\end{pmatrix}.
+\]
+四个非负条件合起来给出 $1/6\le t\le1/2$。费用 $4(2/3-t)+(1/2-t)=19/6-5t$ 严格递减，所以唯一最优点为 $t=1/2$，费用为 $2/3$。三项正质量是 $1/2,1/6,1/3$。这既检验了程序，也排除了原提要所写的严格小于号。
+
+\section{质量沿什么路线走}
+选定最优耦合 $P^\star$ 后，让每份质量沿欧氏线段以恒速移动。则
+\[
+ \alpha_t=\sum_{i,j}P^\star_{ij}\delta_{(1-t)x_i+ty_j}\quad(0\le t\le1).
+\]
+由行、列边缘可见 $\alpha_0=\alpha$、$\alpha_1=\beta$。对 $0\le s\le t\le1$，保持同一对指标 $(i,j)$ 便得到 $\alpha_s$ 与 $\alpha_t$ 的耦合，其费用为 $(t-s)^2D^2$，其中 $D=W_2(\alpha,\beta)$。所以 $W_2(\alpha_s,\alpha_t)\le(t-s)D$。把 $[0,1]$ 分为 $[0,s]$、$[s,t]$、$[t,1]$，三段上界之和恰是 $D$；而距离的三角不等式使三段距离之和至少为 $D$。因此每段都取等，这正是常速测地线性质。
+
+给定另一分布 $\gamma$，设 $A=W_2(\alpha,\gamma)$、$B=W_2(\gamma,\beta)$。因 $A+B\ge D$，有
+\[
+ (1-t)A^2+tB^2=t(1-t)(A+B)^2+\bigl((1-t)A-tB\bigr)^2
+ \ge t(1-t)D^2 .
+\]
+取 $\gamma=\alpha_t$ 时 $A=tD$、$B=(1-t)D$，故界可达。这个论证给出一个极小点，不要求最优路线唯一。
+
+\chapter{等权指派与归一化}
+\section{置换矩阵前的系数}
+若 $n=m$ 且 $a_i=b_j=1/n$，任意可行的 $S=nP$ 都是双随机矩阵。其支撑图必有完美匹配：任意 $k$ 行的总质量为 $k$，所连接各列的总容量至少为 $k$，故邻列数不少于 $k$，满足霍尔婚配定理的条件。选定一个匹配的置换矩阵 $\Pi$，取该匹配上最小的正元素 $\lambda$。当 $\lambda=1$ 时即有 $S=\Pi$；否则 $(S-\lambda\Pi)/(1-\lambda)$ 仍双随机，且至少少一个正元素。重复这个操作必在有限步结束，故 $S$ 是若干置换矩阵的凸组合。
+
+线性费用在凸组合上的值等于各项费用的加权和，故总有一个最优置换 $\sigma$，相应运输方案只在 $(i,\sigma(i))$ 处取 $1/n$，而非 $1$。其费用为 $\sum_i C_{i,\sigma(i)}/n$。点云实验两侧各取 $40$ 个等权点：先解完整线性规划，再用独立指派算法复核费用，最后画出 $40P$。多解时两个方案可能不同，判定是否最优不应仅凭热图。
+
+\paragraph{练习与详解。}若 $n=2$ 且四项成本都相同，是否每个最优解都画出一个匹配？不是。两张置换矩阵的平均，再除以 $2$，给出四项均为 $1/4$ 的耦合；所有耦合的费用都是该常数。它的两行都有两项正质量，而两种匹配方案各仅有两条边。
+
+\section*{来源与许可}
+Copyright (c) 2025 Gabriel Peyré。许可来自该笔记开头的版权声明与同一提交中的
+\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/LICENSE}{MIT 原文}；不外推至其他作者的课程材料。
+\VerbatimInput[fontsize=\footnotesize]{ot4ml-MIT-LICENSE.txt}
+\end{document}
