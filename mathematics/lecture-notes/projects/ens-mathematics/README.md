@@ -10,6 +10,14 @@
 
 ## 当前进度
 
+### 第七十七轮 · Ms 224 三组数学与力学提要
+
+- **德洛内应用力学**：第 7—37 叶，续译 30 份课程提要，另录第 30 叶停课通知。 [PDF（6 页）](delaunay-mechanics-ms224.pdf) · [TeX](delaunay-mechanics-ms224.tex) · [逐帧索引](delaunay-ms224-pages.tsv)。
+- **贝特朗数学研讨课**：第 40—63 叶，核译 24 份课程提要；第 38—39 叶为合号分隔。 [PDF（5 页）](bertrand-math-ms224.pdf) · [TeX](bertrand-math-ms224.tex) · [逐帧索引](bertrand-ms224-pages.tsv)。
+- **布里奥组数学与力学**：第 66—89 叶，核译 23 份课程提要，另录第 84 叶改期通知。第 64—65、90—91 叶均为合号分隔。 [PDF（5 页）](briot-math-ms224.pdf) · [TeX](briot-math-ms224.tex) · [逐帧索引](briot-ms224-pages.tsv)。
+
+本轮新增 77 份课程提要和 2 则课程通知；新登记 164 帧，其中 164 帧取得全尺寸原件、逐一完整解码并核对馆方 SHA-256。三册用 ElegantBook 4.7 / XeLaTeX 各实编两遍，核验原页链接、页内跳转和公式版面。原件核验范围及编辑勘误见[本轮核校记录](ms224-delaunay-bertrand-briot-check.md)。下一组从第 92 叶韦尔代光学起，未核实全文译发授权的现代讲义仍只列目录。
+
 ### 第七十六轮 · 韦尔代组收束，另开 Ms 224
 
 - **韦尔代物理研讨课（Ms 223）**：核完第 237—264 叶的 27 份存文记录；第 263–264 叶为合号一面记两课，第 265 叶已转入德莱斯地质课，不计韦尔代译量。编者分开补证磁偶极转矩、有限缝宽造成的缺级和旋光的相位差。[PDF（15 页）](verdet-physics-ms223.pdf) · [TeX](verdet-physics-ms223.tex) · [逐帧索引](verdet-ms223-pages.tsv)。新增扫描 54 帧，其中 54 帧原尺寸 JPEG 已解码并核对馆方 SHA-256。
