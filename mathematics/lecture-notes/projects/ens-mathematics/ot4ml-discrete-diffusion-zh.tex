@@ -1,0 +1,118 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\title{机器学习中的最优传输}
+\subtitle{配套计算讲义 · 有限状态的离散扩散}
+\author{Gabriel Peyré 原作}
+\renewcommand{\paragraph}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\dd}{\mathrm d}
+\renewcommand{\xchaptertitle}{第\zhnumber{\arabic{chapter}}部分}
+\providecommand{\tightlist}{}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+{\large\color{structurecolor}巴黎高师数学讲义精编\par}
+\vspace{3mm}\noindent{\color{structurecolor}\rule{\textwidth}{1pt}\par}
+\vspace*{44mm}
+{\fontsize{32}{42}\selectfont\bfseries 机器学习中的最优传输\par}
+\vspace{8mm}
+{\Large 有限状态的离散扩散\qquad 计算讲义译注\par}
+\vspace{14mm}
+{\large Gabriel Peyré 原作\par}
+\vfill
+{\large 巴黎高师课程配套资料\par}
+\vspace{3mm}
+OT4ML\quad|\quad 三千弱水杂谈
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\chapter{离散扩散：从加噪到反推}\label{ux79bbux6563ux6269ux6563ux4eceux52a0ux566aux5230ux53cdux63a8}
+
+本笔记出自 Gabriel Peyré（法国国家科学研究中心、巴黎高师与巴黎文理研究大学）的 \emph{Optimal Transport for Machine Learners}。\href{https://github.com/gpeyre/ot4ml}{原项目}提供原书与可复现程序。本笔记版权归 Gabriel Peyré 所有（2025），按 MIT 许可证发布；完整条款见随卷文件 ot4ml-MIT-LICENSE.txt。\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/notebooks/8-discrete_diffusion.ipynb}{固定版本原稿}。
+
+一条粒子轨迹看上去越来越杂乱，初始分布的信息是不是就丢了？若知道正向转移规律及各时刻的分布，便可以按条件概率向后采样，恢复初始的\textbf{分布}，而非认出当初那条轨迹。我们先让有限状态的分布逐渐趋近平稳律，再构造精确反向链，最后尝试仅从正向样本学习反向规律。全讲依次讨论正向加噪、反向核与耦合、反向核的学习，以及它与连续高斯扩散的联系。
+
+\section{正向加噪：粒子怎样移动，质量怎样流动}\label{ux6b63ux5411ux52a0ux566aux7c92ux5b50ux600eux6837ux79fbux52a8ux8d28ux91cfux600eux6837ux6d41ux52a8}
+
+取状态空间 \(\mathcal X=\{0,\ldots,n-1\}\)。用概率列向量 \(h^t\in\Delta_n\) 记录第 \(t\) 步的分布。矩阵 \(P\) 非负，各行之和都等于一；其第 \(i\) 行第 \(j\) 列的元素记作 \(P_{ij}=P(j\mid i)\)，表示粒子从 \(i\) 移至 \(j\) 的概率。粒子与总体遵循同一规律： \[
+X_0\sim h^0,\qquad X_{t+1}\mid X_t\sim P(X_t,\cdot),\qquad h^{t+1}=P^\top h^t .
+\] 语言模型等大规模应用通常不能显式存放转移矩阵，而须借助因果分解等有结构的表示。本笔记则保留完整矩阵，以便核对每一步。对于一维格点，取 \(\sigma=0.75\)，令 \[
+D_i=\sum_{k=0}^{n-1}\exp\!\left(-\frac{(k-i)^2}{2\sigma^2}\right),\qquad
+P_{ij}=D_i^{-1}\exp\!\left(-\frac{(j-i)^2}{2\sigma^2}\right).
+\] \textbf{译注：边界不是周期边界。} 靠近端点时，可用的相邻格点变少，故 \(D_i\) 随位置而变。令 \(\pi_i=D_i/\sum_k D_k\)，则 \(\pi_iP_{ij}=\pi_jP_{ji}\)；对 \(i\) 求和得 \(P^\top\pi=\pi\)。理论矩阵各项均正，因此有限链不可约且非周期，平稳分布唯一；它一般不是均匀分布。有限步终端律 \(h^T\) 也不必等于 \(\pi\)。
+
+下一单元给出三项工具：逐行从分类分布中抽样、绘制粒子轨迹、绘制不同时刻的直方图。
+
+粒子模拟与精确递推同步进行。第 \(m\) 个粒子的下一状态按 \(P(X_t^{(m)},\cdot)\) 抽取；另一方面，所有质量按 \(h^{t+1}=P^\top h^t\) 确定地更新，后者不含蒙特卡洛误差。
+
+数组 \(X\) 有 \(N\) 行、\(T+1\) 列，每行是一条轨迹；数组 \(H\) 的第 \(t\) 列保存精确边缘分布 \(h^t\)（从第零列计数）。原实验取 \(n=30\)、\(T=100\)、\(N=20000\)；初始质量集中在 \(3,18,24\) 三处，所占比例为 \(5:7:3\)。图中只抽取 30 条轨迹，另在 \(t=0,1,5,15,T\) 绘制分布。
+
+\section{反向核与耦合：反过来看同一对状态}\label{ux53cdux5411ux6838ux4e0eux8026ux5408ux53cdux8fc7ux6765ux770bux540cux4e00ux5bf9ux72b6ux6001}
+
+反向过程从正向终端律出发，按相反顺序经过同一组边缘分布。给定 \(a,b\in\Delta_n\)，定义 \[
+\mathcal T(a,b)=\{K\geq0:K\mathbf1=\mathbf1,\ K^\top a=b\}.
+\] 若每一步 \(Q^t\in\mathcal T(h^{t+1},h^t)\)，令 \(Y_T\sim h^T\)，再按 \(Q^t(Y_{t+1},\cdot)\) 依次抽取 \(Y_t\)，便有 \(Y_0\sim h^0\)。这里只要求边缘分布正确，尚未指定任意相邻两步的联合分布。
+
+\textbf{贝叶斯反演。} 固定 \(a=h^t,b=h^{t+1}\)。正向联合事件 \(\{X_t=j,X_{t+1}=i\}\) 的概率是 \(a_jP_{ji}\)。当 \(b_i>0\) 时，将它除以 \(b_i\)，便得到 \[
+Q^{\mathrm B,t}_{ij}=\Pr(X_t=j\mid X_{t+1}=i)=a_jP_{ji}/b_i .
+\] 从而在正质量的行上，\(Q^{\mathrm B,t}=\operatorname{Diag}(b)^+P^\top\operatorname{Diag}(a)\)；这里上标 \(+\) 表示把非零对角元取倒数，零仍为零。有限精度计算可再按行归一。\textbf{零质量行必须另作约定：}若 \(b_i=0\)，伪逆公式给出零行，而转移核必须行和为一；该行可任取概率分布，原程序取均匀分布。这样补行不改变反推边缘分布。一般地，从 \(K\) 得到反向核的映射记为 \(\psi_{a,b}\)；在两端各自的支撑上，再用 \(\psi_{b,a}\) 反演便恢复原核。
+
+\textbf{耦合多面体。} 令 \(\Pi(a,b)=\{\gamma\geq0:\gamma\mathbf1=a,\gamma^\top\mathbf1=b\}\)。给 \(K\) 的第 \(i\) 行乘以出发质量 \(a_i\)，得到联合分布 \(\Phi_{a,b}(K)=\operatorname{Diag}(a)K\)。反之，对 \(a_i>0\) 的行除以 \(a_i\)，得到相应条件分布。若 \(a_i=0\)，则该行联合质量恒为零，不能从零恢复原来的条件概率。因此，只有删去零质量行，或将仅在这些行上不同的核视为相同，才有一一对应。 令 \(\mathsf T(\gamma)=\gamma^\top\)。在上述意义下， \[
+\psi_{a,b}=\Phi_{b,a}^{-1}\circ\mathsf T\circ\Phi_{a,b}.
+\] 这不是三个独立技巧：先恢复联合质量，互换观察的先后次序，再除以新出发边缘质量，恰是条件概率公式。
+
+观察中央状态 \(i=\lfloor n/2\rfloor\) 的一行，在 \(t=0,1,2,n\) 比较其对数轮廓。这里 \(n=30\)，最后一张切片不是第 \(T=100\) 步。代码在取对数前加上一个正的小量，使概率为零的点也可绘出；坐标值不应解读成精确的 \(\log 0\)。
+
+从 \(Y_T\sim H[:,T]\) 出发，分别计算粒子经验直方图 \(G\) 和确定性反推结果 \(G_{\rm exact}\)。反向数组第 \(s\) 列对应正向时刻 \(T-s\)；检验时必须比较 \(G_{\rm exact}[:,s]\) 与 \(H[:,T-s]\)，而不能比较两者相同列号。另记录最终经验分布与 \(h^0\) 的一范数差。
+
+\section{不知道反向核，能否从正向样本学出来}\label{ux4e0dux77e5ux9053ux53cdux5411ux6838ux80fdux5426ux4eceux6b63ux5411ux6837ux672cux5b66ux51faux6765}
+
+以正向轨迹相邻两步为输入输出样本，拟合 \(Q_\theta^t(i,\cdot)\)，使它接近真实条件律 \(Q_\star^t(i,\cdot)=\Pr(X_t=\cdot\mid X_{t+1}=i)\)。状态坐标编码为 \(x=i/(n-1)\)。原文将时间写为 \(t/T\)，实际程序用 \(u=t/\max(T-1,1)\)，使最后一个转移时刻在 \(T>1\) 时恰好映到 1。把 \((x,u)\) 输入含两个线性层的网络；隐藏层宽度 \(4n\)，用 ReLU 激活，输出层以 softmax 给出 \(n\) 个概率。
+
+从轨迹提取 \(M=NT\) 个训练对；第 \(m\) 对的前态、后态和正向步号分别记作 \(j_m,i_m,t_m\)。以经验负对数似然为目标： \[
+L_M(\theta)=-\frac1M\sum_{m=1}^M\log Q^{t_m}_\theta(i_m,j_m).
+\] 经验风险最小化是训练目标，不等于有限轮 Adam 已找到全局最优。总体风险可由条件期望分解。设时刻权重为 \(w_t\)，每条轨迹各时刻等权时 \(w_t=1/T\)。令 \(C\) 为真实条件律的平均熵，则 \[
+L(\theta)=C+\sum_{t,i} w_t h_i^{t+1}\,D_{\mathrm{KL}}\!\left(Q_\star^t(i,\cdot)\,\Vert\,Q_\theta^t(i,\cdot)\right).
+\] \textbf{推导。} 固定 \(t,i\)，将后态给定时的真律、模型律分别记为 \(p,q\)。在 \(p_j>0\) 的项中加入并减去 \(\log p_j\)，便有 \(-\sum p_j\log q_j=-\sum p_j\log p_j+\sum p_j\log(p_j/q_j)\)。再乘以相应权重并求和即可。若 \(p_j>0\) 而 \(q_j=0\)，风险为无穷。只有在模型足以表达真律且统计与优化过程一致时，才可谈在正权重的上下文中恢复真核。softmax 的有限输出严格为正，目标行含零时，最优值可能只能趋近。原程序为数值稳定截断极小的预测概率；其日志不是未经截断的精确风险。
+
+后态 \(i\) 很少出现时，这一行在训练损失中的权重 \(h^{t+1}_i\) 很小。因而平均损失低并不保证每一行都拟合得好。应同时看按上下文频率加权的散度、等权逐行散度和逐行一范数差。代码用加小量后的对数估算散度。中央行的对比仍取 \(t=0,1,2,n\)；实线表示真核，虚线表示拟合核。
+
+\section{从格点反演到高斯扩散的得分场}\label{ux4eceux683cux70b9ux53cdux6f14ux5230ux9ad8ux65afux6269ux6563ux7684ux5f97ux5206ux573a}
+
+本节讨论数学联系，不作连续模型的数值实验；高斯扩散的实验另见本系列第六本。设 \(x\in\mathbb R^d\)，漂移为 \(f(x,t)\)，扩散强度 \(g(t)>0\) 与空间位置无关，\(\xi\sim\mathcal N(0,I)\) 独立。在短时间 \(\tau\) 内，正向 Euler 步为 \[
+X_{t+\tau}=X_t+\tau f(X_t,t)+g(t)\sqrt\tau\,\xi.
+\] 因此一步转移近似正态，均值为 \(x+\tau f(x,t)\)，协方差为 \(\tau g(t)^2 I\)。令观测到的后态为 \(y\)，贝叶斯公式给出前态的条件密度正比于 \(p(y\mid x)p_t(x)\)。在 \(p_t(y)>0\) 且密度和系数充分光滑的内点，短时倒推的高斯近似以 \[
+y-\tau f(y,t)+\tau g(t)^2\nabla\log p_t(y)
+\] 为均值，以 \(\tau g(t)^2I\) 为协方差的一阶项。梯度 \(\nabla\log p_t\) 称为得分场。直观上，向同一后态靠拢的前态并非等可能：先验密度较大的一侧会多贡献质量。若用原时间变量从大到小积分，反向随机微分方程为 \[
+\mathrm dX_t=\big[f(X_t,t)-g(t)^2\nabla\log p_t(X_t)\big]\,\mathrm dt+g(t)\,\mathrm d\bar W_t.
+\] 此式采用倒行时间；若改用递增的反向时钟 \(s=T-t\)，漂移的符号要反过来。有限状态时直接估计概率行；连续空间里则可估计决定反向漂移的得分场。
+
+\textbf{等距格点上的损失。} 在一维取格点 \(x_i=i\Delta_x\)，考虑正向核近似高斯且网格能够解析尺度 \(g(t)\sqrt\tau\) 的情形。若用函数 \(v_\theta(y,t)\) 取代得分，所拟合的反向高斯均值为 \(y-\tau f(y,t)+\tau g(t)^2v_\theta(y,t)\)，方差为 \(\tau g(t)^2\)。相同方差的两个高斯律之间的散度等于均值差的平方除以两倍方差，故在固定 \(t\)，相对于不依赖参数的常数 \(C_\tau\)， \[
+L_t(\theta)=C_\tau+\frac{\tau g(t)^2}{2}
+\,\mathbb E\!\left[\big(v_\theta(Y,t)-\partial_x\log p_t(Y)\big)^2\right]+o(\tau),
+\qquad Y=X_{t+\tau}.
+\] 若再对时刻取平均，随 \(t\) 而变的 \(g(t)^2\) 应保留在时刻平均内。这是局部、光滑且余项可积时的短时推导，不是任取网格与时间步同时趋零的收敛定理，也不直接适用于未经处理的端点。
+
+\section{两道验算题}\label{ux4e24ux9053ux9a8cux7b97ux9898}
+
+\textbf{一、边缘相同，反向核就相同吗？} 取两个状态，两端的分布均为 \((1/2,1/2)\)。恒等核和交换两个状态的核都保持该分布。但若正向核为恒等核，相邻状态必须相等；反向核若取交换核，每次都改变状态。故恢复边缘不足以恢复路径的联合律。
+
+\textbf{二、用一个高斯例子核对得分项的符号。} 令 \(X\) 为均值为零、方差为 \(a>0\) 的正态变量，\(Y=X+\sqrt{b}Z\)，其中 \(b>0\)，\(Z\) 为独立标准正态变量。配方可得 \[
+-\frac{x^2}{2a}-\frac{(y-x)^2}{2b}
+=-\frac{a+b}{2ab}\left(x-\frac{a}{a+b}y\right)^2-\frac{y^2}{2(a+b)}.
+\] 于是 \(X\mid Y=y\) 的均值是 \(ay/(a+b)=y-by/a+O(b^2)\)，方差是 \(ab/(a+b)=b+O(b^2)\)。先验得分为 \(-y/a\)，故向后一步的修正是\textbf{加上} \(b\) 倍的得分：在 \(y>0\) 时均值向原点移动，而非背离原点。
+
+\section{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Jacob Austin 等，离散状态空间上的结构化去噪扩散模型（\emph{Structured Denoising Diffusion Models in Discrete State-Spaces}），\href{https://arxiv.org/abs/2107.03006}{arXiv:2107.03006}，2021。
+\item
+  Andrew Campbell 等，离散去噪模型的连续时间框架（\emph{A Continuous Time Framework for Discrete Denoising Models}），\href{https://arxiv.org/abs/2205.14987}{arXiv:2205.14987}，2022。
+\item
+  Vincent Pauline 等，一般状态空间扩散模型基础（\emph{Foundations of Diffusion Models in General State Spaces: A Self-Contained Introduction}），\href{https://arxiv.org/abs/2512.05092}{arXiv:2512.05092}，2025。
+\end{enumerate}
+
+\chapter*{MIT 许可原文}
+\VerbatimInput[fontsize=\footnotesize]{ot4ml-MIT-LICENSE.txt}
+\end{document}

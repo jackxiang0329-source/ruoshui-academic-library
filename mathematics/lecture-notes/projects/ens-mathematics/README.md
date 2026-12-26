@@ -10,6 +10,14 @@
 
 ## 当前进度
 
+### 第七十六轮 · 韦尔代组收束，另开 Ms 224
+
+- **韦尔代物理研讨课（Ms 223）**：核完第 237—264 叶的 27 份存文记录；第 263–264 叶为合号一面记两课，第 265 叶已转入德莱斯地质课，不计韦尔代译量。编者分开补证磁偶极转矩、有限缝宽造成的缺级和旋光的相位差。[PDF（15 页）](verdet-physics-ms223.pdf) · [TeX](verdet-physics-ms223.tex) · [逐帧索引](verdet-ms223-pages.tsv)。新增扫描 54 帧，其中 54 帧原尺寸 JPEG 已解码并核对馆方 SHA-256。
+- **德洛内应用力学（Ms 224）**：开启不同于 Ms 221/1 的 1858—1859 年提要，译出第 3—6 叶的 4 份存文；登记 8 帧，8 帧原尺寸核对。馆方目录德洛内 ff. 3–37、贝特朗 ff. 40–63；布里奥条目没有完整叶码，不据间隙推定。[PDF（2 页）](delaunay-mechanics-ms224.pdf) · [TeX](delaunay-mechanics-ms224.tex)，下一批从第 7 叶续译。
+- **OT4ML 第 7 本**：核译粒子能量与 Wasserstein 梯度流，区分粒子的欧氏梯度、质量度量下的速度及代码实际平滑的核。真实 CPU 执行 8 个代码单元。[PDF（3 页）](ot4ml-wasserstein-flows-zh.pdf) · [TeX](ot4ml-wasserstein-flows-zh.tex) · [中文笔记本](ot4ml-wasserstein-flows-zh.ipynb) · [运行记录](ot4ml-wasserstein-flows-check.md)。
+- **OT4ML 第 8 本**：核译离散扩散、贝叶斯反向核、离散到连续的条件及反向核训练。真实 CPU 执行 13 个代码单元，以运行记录中的实际配置为准，不将缩比训练视为原规模复现。[PDF（6 页）](ot4ml-discrete-diffusion-zh.pdf) · [TeX](ot4ml-discrete-diffusion-zh.tex) · [中文笔记本](ot4ml-discrete-diffusion-zh.ipynb) · [运行记录](ot4ml-discrete-diffusion-check.md)。
+- 采用仓库共享 ElegantBook 4.7 和 XeLaTeX 实编，核查公式、分页及导航。[史料核读记录](ms223-verdet-ms224-delaunay-check.md)。无确证译发许可的现代讲义仍只编目；读者勘误请通过公众号「三千弱水杂谈」反馈。
+
 ### 第七十五轮 · 德桑、德普雷译毕，续开 Ms 223 韦尔代组
 
 - **德桑物理**：续译第 159—174 叶 16 份存文记录，至此第 145—174 叶的现存提要核译毕。棱镜、成像与后续光学主题按原页列出，补证棱镜的最小偏向角和近轴薄透镜的实、虚像条件。[PDF（9 页）](desains-physics-ms223.pdf) · [TeX](desains-physics-ms223.tex) · [逐帧索引](desains-ms223-pages.tsv)。

@@ -1,0 +1,65 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\title{机器学习中的最优传输}
+\subtitle{配套计算讲义 · 相互作用能与粒子流}
+\author{Gabriel Peyré 原作}
+\renewcommand{\paragraph}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\dd}{\mathrm d}
+\renewcommand{\xchaptertitle}{第\zhnumber{\arabic{chapter}}部分}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+{\large\color{structurecolor}巴黎高师数学讲义精编\par}
+\vspace{3mm}\noindent{\color{structurecolor}\rule{\textwidth}{1pt}\par}
+\vspace*{44mm}
+{\fontsize{32}{42}\selectfont\bfseries 机器学习中的最优传输\par}
+\vspace{8mm}
+{\Large 相互作用能与粒子流\qquad 计算讲义译注\par}
+\vspace{14mm}
+{\large Gabriel Peyré 原作\par}
+\vfill
+{\large 巴黎高师课程配套资料\par}
+\vspace{3mm}
+OT4ML\quad|\quad 三千弱水杂谈
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\chapter{让一团粒子分成两团}
+把一片红色点云放在平面左侧，右侧放两片蓝色点云。如果只让红点的中心追赶蓝点的中心，红点至多平移，并不会自动分团。能否写出一个量，让红点既向目标靠拢，又不全都挤在一起？本讲从一个两两距离之和回答这个问题。
+\section{先分清三组距离}
+令 $X,X'$ 独立同分布于 $\alpha$，$Y,Y'$ 独立同分布于 $\beta$，且两组相互独立。假设两分布都有有限的 $p$ 阶矩。对于 $k(x,y)=-\|x-y\|^p$，定义
+\[
+ F=2\mathbb E\|X-Y\|^p-\mathbb E\|X-X'\|^p-\mathbb E\|Y-Y'\|^p .
+\]
+第一项拉近两组点；第二项前的负号鼓励源点彼此分开；第三项与待优化的源点无关，却不能从偏差的定义中删去。取 $0<p<2$ 时，这一能量可分辨不同的分布。仅仅要求一般核对称，却不能保证所得二次型非负。本讲使用的是总质量为零的带符号测度 $\alpha-\beta$ 上的非负性，并不声称该负距离核是通常意义的正定核。
+\paragraph{从积分到样本。} 设源、目标分别有 $n,m$ 个等权粒子。将 $\alpha-\beta$ 代入核的双重积分并展开，得到
+\[
+ F=\frac1{n^2}\sum_{i,l}k(x_i,x_l)+\frac1{m^2}\sum_{j,h}k(y_j,y_h)
+       -\frac2{nm}\sum_{i,j}k(x_i,y_j).
+\]
+这里计入对角项，是经验测度本身的精确能量，而非对总体量采用去对角的无偏估计。为免把 $F$ 与 $\sqrt F$ 混淆，译版在输出中标作 MMD 平方。
+\section{同一条轨迹，两种时钟}
+写 $\sigma=\alpha-\beta$，考虑零总质量扰动 $\eta$。双重积分的对称性给出
+\[
+ F(\alpha+s\eta)-F(\alpha)=
+ 2s\iint k(x,y)\,\dd\eta(x)\,\dd\sigma(y)+
+ s^2\iint k(x,y)\,\dd\eta(x)\,\dd\eta(y).
+\]
+因此一阶变分可取 $2\int k(x,y)\,\dd\sigma(y)$；加上常数不改变它在零质量方向上的配对。对足够光滑的核，其空间梯度为 $v(x)=2\int\nabla_xk(x,y)\,\dd\sigma(y)$，下降方向为 $-v$，连续性方程写成 $\partial_t\alpha-\nabla\cdot(\alpha v)=0$。对经验能量求某一粒子坐标的欧氏梯度时，该粒子的质量还要出现一次：
+\[
+ \nabla_{x_i}F=\frac{2}{n}\left(\frac1n\sum_l\nabla_1 k(x_i,x_l)
+                  -\frac1m\sum_j\nabla_1 k(x_i,y_j)\right)
+             =\frac{v(x_i)}n.
+\]
+两重源点求和中，自变量在第一和第二个位置各出现一次；对称性正是系数 $2$ 的来源。于是程序以 $\tau$ 作普通梯度步，相当于以 $\tau/n$ 沿输运速度作显式欧拉步，不能直接将 $\tau$ 当作物理时间步。这个结论不等于未经正则化的连续变分流一定保持点质量。
+\section{数值处理与实验}
+原实验取 $p=1$，程序实际使用 $k_\varepsilon(x,y)=-(\|x-y\|^2+\varepsilon)^{p/2}$，其中 $\varepsilon=10^{-8}$。它在重合点的梯度为零，在其余点的梯度为
+\[
+ -p(\|x-y\|^2+\varepsilon)^{p/2-1}(x-y).
+\]
+这不是直接对范数选取次梯度。令 $n=60,m=80$；红点取自均值 $(-4,0)$ 的单位协方差高斯分布，蓝点一半以 $(4,3)$ 为均值、标准差 $0.8$，另一半以 $(4,-3)$ 为均值、标准差 $0.6$。每一步只移动红点，固定蓝点，保存全部轨迹；原程序取 $4000$ 步、$\tau=2.5$。
+\paragraph{如何读图。} 轨迹靠近两团目标不是全局最优性证明。目标的八十个点若互不重合，每一点质量为 $1/80$；但六十个等权粒子能给任一点的质量只能是 $a/60$，其中 $a$ 为非负整数。因此即便出现碰撞，也不能使两经验测度完全相等。长期收敛、步长误差以及粒子数增大时的极限是三个不同的问题。可改用其他核、增加目标分量或考察三维点云，再分别比较这些因素。
+\section{两个边界例子}
+\paragraph{练习一：什么时候只能平移？} 取 $p=2$，展开内积。独立性给出 $\mathbb E\langle X,X'\rangle=\|\mathbb EX\|^2$，而交叉项为 $\langle\mathbb EX,\mathbb EY\rangle$。三组平方距离中的二阶矩相消，于是 $F=2\|\mathbb EX-\mathbb EY\|^2$。两个形状不同但均值相同的分布也有零偏差。对任一源粒子，梯度均为 $4(\bar x-\bar y)/n$，故所有源点只会整体平移。
+\paragraph{练习二：指数再大些会怎样？} 令目标集中于零，源在 $-1,1$ 各取一半。交叉距离的 $p$ 次矩为 $1$，源内部距离的 $p$ 次矩为 $2^{p-1}$，故 $F=2-2^{p-1}$。当 $p>2$ 时它严格为负，不可能作为距离的平方；当 $p=2$ 时恰为零，同上一题。
+\paragraph{来源与许可。} Gabriel Peyré，配套笔记第七份。\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/notebooks/7-wasserstein-flows.ipynb}{固定版本原笔记}首格明载 MIT；Copyright (c) 2025 Gabriel Peyré。完整许可随源码分发。本译注不将该许可延伸至同名图书。读者反馈：公众号「三千弱水杂谈」。
+\end{document}
