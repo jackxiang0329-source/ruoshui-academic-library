@@ -10,6 +10,13 @@
 
 ## 当前进度
 
+### 第七十三轮 · 打开 Ms 223，译毕力学与天文学两组
+
+- **刘维尔《力学》**：以 [公版馆藏 Ms 223](https://lucienne.ens.psl.eu/s/lucienne/item/42172) 为底本，核译第 3—60 叶 58 份课程提要，保留原署日期及异文；分隔、空面不计正文。补证虚功平衡、悬链线、轨道方程与开普勒近点角，增加解题验算。[PDF（14 页）](liouville-mechanics-ms223.pdf) · [TeX](liouville-mechanics-ms223.tex) · [逐帧索引](liouville-ms223-pages.tsv)。
+- **皮瑟《天文学》**：核译第 63—75 叶 13 份提要，确认相邻分隔及布里奥组卷界。补题区分大圆弧和弦、核算纬度差的弧度换算，并给出升落时角的条件。[PDF（7 页）](puiseux-astronomy-ms223.pdf) · [TeX](puiseux-astronomy-ms223.tex) · [逐帧索引](puiseux-ms223-pages.tsv)。
+- **OT4ML 第 4 本计算讲义**：半离散最优输运。逐格译编，区分有限网格目标与连续模型，校核并列位置的超梯度、Lloyd 空胞腔与目标函数系数。CPU 实际运行 22 个可执行单元，生成 8 幅图。[PDF（6 页）](ot4ml-semidiscrete-zh.pdf) · [TeX](ot4ml-semidiscrete-zh.tex) · [中文笔记本](ot4ml-semidiscrete-zh.ipynb) · [运行记录](ot4ml-semidiscrete-check.md)。
+- 两组扫描共登记 151 帧；151 帧原尺寸图完整解码并核对馆方摘要。三册经 ElegantBook 4.7 与 XeLaTeX 实编，检查公式、分页与链接。[校读记录](ms223-liouville-puiseux-check.md)。下一批从布里奥组续译；未核实翻译许可的现代讲义仍只编目。读者勘误请通过公众号「三千弱水杂谈」反馈。
+
 ### 第七十二轮 · 韦尔代组译毕，另册整理物理实验记录
 
 - **韦尔代物理研讨课组（Ms 221/1）**：续核第 175—203 叶的 29 份提要及伴随记载，至此核完第 162—203 叶存文。保留实际试讲人和疑读，不把学生报告、书目及旧物理解释改写成现代结论。另补各向异性波面、宽光谱吸收、全反射倏逝场、主虹驻角以及第 203 叶热学关系的现代证明。[PDF（17 页）](verdet-physics-ms221.pdf) · [TeX](verdet-physics-ms221.tex) · [逐帧索引](verdet-ms221-pages.tsv)。

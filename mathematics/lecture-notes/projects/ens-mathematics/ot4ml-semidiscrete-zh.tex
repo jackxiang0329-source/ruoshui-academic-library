@@ -1,0 +1,89 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\title{机器学习中的最优传输}
+\subtitle{计算讲义四：半离散最优传输}
+\author{Gabriel Peyré 原作}
+\renewcommand{\paragraph}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\renewcommand{\xchaptertitle}{第\zhnumber{\arabic{chapter}}部分}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}\thispagestyle{empty}
+{\large\color{structurecolor}巴黎高师数学讲义精编\par}
+\vspace{3mm}\noindent{\color{structurecolor}\rule{\textwidth}{1pt}\par}
+\vspace*{44mm}{\fontsize{32}{42}\selectfont\bfseries 半离散最优传输\par}
+\vspace{8mm}{\Large 从质量平衡到最优量化\par}
+\vspace{14mm}{\large Gabriel Peyré 原作\par}
+\vfill 巴黎高师课程配套资料\quad|\quad OT4ML 计算讲义四\par
+三千弱水杂谈
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\frontmatter
+\chapter*{底本与阅读方法}
+本卷译自 Gabriel Peyré 的计算笔记《半离散最优传输》。它是巴黎高师课程相关的作者配套材料，不是课堂逐字稿。\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/notebooks/4-semidiscrete.ipynb}{原笔记第 4 篇}首格明示 MIT 许可；Copyright (c) 2025 Gabriel Peyré。完整许可随项目分发。带代码的中文笔记按原顺序保留全部单元，文末保留九条原参考文献；本册按概念重排，数值修订与教材补证不冒充原文。
+\tableofcontents
+\mainmatter
+\chapter{离散站点如何分配连续质量}
+给定互不相同的站点 $x_1,\ldots,x_n$ 及其规定质量 $a_i>0$，$\sum_i a_i=1$。设 $\beta$ 为连续端的概率测度，$\alpha=\sum_i a_i\delta_{x_i}$。耦合是以这两个分布为边缘的联合测度；其平均代价为 $\int c\,d\pi$。取紧支撑与连续代价，则原问题和对偶问题有相同最优值：
+\[
+ \min_{\pi_1=\alpha,\;\pi_2=\beta}\int c\,d\pi
+ =\sup_{f(x)+g(y)\le c(x,y)}
+ \left(\int f\,d\alpha+\int g\,d\beta\right).
+\]
+把 $f_i=f(x_i)$ 固定，约束要求 $g(y)\le\min_i(c(x_i,y)-f_i)$；取等使对偶值最大。这就是代价变换 $f^c$。问题只剩下 $n$ 个未知数：
+\[
+ \mathcal E(f)=\sum_i a_i f_i+\int \min_i\{c(x_i,y)-f_i\}\,d\beta(y)
+ \quad\longrightarrow\quad\max.
+\]
+仿射函数的逐点最小值是凹函数，故 $\mathcal E$ 凹。同时平移全部 $f_i$ 一个常数 $s$ 会令 $f^c$ 减去 $s$；两端总质量相同，目标值不变。求解时可以把势的均值固定为零。
+\section{拉盖尔胞腔}
+定义 $L_i(f)=\{y:c(x_i,y)-f_i\le c(x_j,y)-f_j,\ \forall j\}$。取 $c(x,y)=\|x-y\|^2$，展开平方得到半空间条件
+\[
+ 2(x_j-x_i)\cdot y\le \|x_j\|^2-\|x_i\|^2+f_i-f_j .
+\]
+于是胞腔是半空间的交再限制于目标域；零势即普通沃罗诺伊剖分。提高某一势，会放宽该站点的所有不等式。闭胞腔可以共用边界；若目标密度绝对连续，则有限个平局超平面均为零质量。
+\section{为何更新方向是质量差}
+取方向 $h$。在唯一获胜站点为 $i$ 的 $y$ 处，沿 $h$ 的方向导数为 $-h_i$；差商绝对值始终不超过 $\|h\|_\infty$。由支配收敛，
+\[
+ D\mathcal E(f)[h]=\sum_i h_i\bigl(a_i-\beta(L_i(f))\bigr).
+\]
+因此平衡条件是每个胞腔恰好收进规定质量。这个论证不是任意高阶光滑性的证明。网格点带正质量，平局时把点唯一分给一个获胜者，质量差便是超梯度：在势 $f'$ 处仍用旧获胜者估计最小值，可得
+$\mathcal E(f')\le\mathcal E(f)+(a-m)\cdot(f'-f)$。绝不能把边界质量给两个站点各算一遍。
+\chapter{两种上升方法}
+在单位方形上取 $300\times300$ 的网格，把 30 个等质量站点置于一条斜带内。目标为两个峰高相同的高斯形状之和。它们的中心分别为 $(0.6,0.9)$ 和 $(0.4,0.1)$，标准差分别为 $0.07$ 和 $0.09$。在网格上统一归一化后，记权重为 $b_j$。
+
+对每一行，找出 $C_{ji}-f_i$ 的最小值 $v_j$ 和一名获胜者 $I_j$。对偶值为
+\[a\cdot f+\sum_j b_j v_j.\]
+任意势所得的对偶值都是原问题最优值的下界。
+\section{完整更新与抽样更新}
+完整更新令 $m_i=\sum_{I_j=i}b_j$，做 $f\leftarrow f+0.02(a-m)$，共 200 步。由于 $\sum m_i=\sum a_i$，势的均值不变；固定步长并不保证每步上升。随机法从零势重启：依 $b$ 抽取 $J$，定义
+\[
+ G=a-e_{I_J},\qquad
+ \mathbb E[G\mid f]=a-\sum_j b_je_{I_j}=a-m .
+\]
+做 300 次更新，步长 $0.1/(1+k/10)$。为观察变化，实验每步仍计算完整网格上的对偶值；这一诊断不是一次随机更新的必要开销。
+\paragraph{为什么要改抽样器？}
+原作网格使用截断后的未归一化钟形函数，而随机单元直接用相等概率从全平面上两个归一化正态分布抽样。即使忽略截断，二维未归一化钟形函数的积分也是 $2\pi s^2$，等峰高并非等质量。中文版从同一网格质量抽样，因而上式的条件期望恰好成立；这也不是声称网格等于连续分布。
+\chapter{放开质量：最优量化}
+如今不再预先规定 $a_i$。对固定站点，任何方案对每个 $y$ 支付的平均代价都不低于最近站点代价；把 $y$ 分配给最近点即可达到此下界。此时 $a_i$ 就是最近点胞腔 $V_i$ 的质量，对偶势可取零。位置仍有待优化；选用半平方代价后，
+\[
+ F(X)=\frac12\int\min_i\|x_i-y\|^2\,d\beta(y).
+\]
+\section{为何重心更新不增能量}
+对固定胞腔 $V$，令 $m=\beta(V)>0$，$z=m^{-1}\int_V y\,d\beta$。展开平方并利用 $\int_V(y-z)\,d\beta=0$，可得
+\[
+ \int_V\|y-x\|^2\,d\beta
+ =\int_V\|y-z\|^2\,d\beta +m\|z-x\|^2 .
+\]
+从 $x$ 移至 $z$ 不增能量；再把每点划给新的最近站点，能量仍不增。若 $m=0$，原位置可以保留。正质量胞腔上，固定分区的半平方能量梯度为 $m(x-z)$；几乎处处无平局且具有有限二阶矩时，这也是位置目标对该站点的梯度。一般而言该目标非凸，重心固定点未必给出全局最优解。
+中文版执行 60 轮。每轮按当前位置绘制站点，记录半平方能量。原作图中反复标出初始站点，且记录的是未减半的平方代价；两处在中文版统一。
+\section{习题与验算}
+\paragraph{题一：平局处的梯度存在吗？}
+取 $x_1=0,x_2=1$，$a_1=a_2=1/2$，目标集中于 $y=1/2$。令 $f=(t,0)$，则
+$\mathcal E=1/4+t/2-\max(t,0)=1/4-|t|/2$。左右导数不同，不能写成普通梯度。左右端斜率之间的每个数都是该处的一维超梯度。
+\paragraph{题二：直接找出平衡势。}
+令连续端为 $[0,1]$ 上的均匀分布，站点仍为 $0,1$，规定 $a=(1/4,3/4)$。用平方而非半平方代价，边界满足 $y^2-f_1=(1-y)^2-f_2$，故
+$y=(1+f_1-f_2)/2$。第一胞腔长度应为 $1/4$，所以 $f_1-f_2=-1/2$；可取 $f=(-1/4,1/4)$。将区间切开直接积分，最小代价为
+$((1/4)^3+(3/4)^3)/3=7/48$。若边界落在区间外，就必须先截断到 $[0,1]$，不能照搬内点长度公式。
+\paragraph{题三：空胞腔怎么处理？}
+网格上取 $y=0,1$，权重 $1/4,3/4$，初始站点 $0,1,4$。第三个站点分不到质量，因为前两个站点的代价已经为零。此时能量已最小，原地保留第三点便是合法更新；把其重心直接写成 $0/0$ 只会制造非数值结果。
+\end{document}
