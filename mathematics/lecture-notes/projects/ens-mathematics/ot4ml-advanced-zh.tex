@@ -1,0 +1,84 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\title{机器学习中的最优传输}
+\subtitle{计算讲义三：稳定迭代与点云配准}
+\author{Gabriel Peyré 原作}
+\renewcommand{\paragraph}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\renewcommand{\xchaptertitle}{第\zhnumber{\arabic{chapter}}部分}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}\thispagestyle{empty}
+{\large\color{structurecolor}巴黎高师数学讲义精编\par}
+\vspace{3mm}\noindent{\color{structurecolor}\rule{\textwidth}{1pt}\par}
+\vspace*{44mm}{\fontsize{32}{42}\selectfont\bfseries 稳定迭代与点云配准\par}
+\vspace{8mm}{\Large 从对数域 Sinkhorn 到仿射拟合\par}
+\vspace{14mm}{\large Gabriel Peyré 原作\par}
+\vfill 巴黎高师课程配套资料\quad|\quad OT4ML 计算讲义三\par
+三千弱水杂谈
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\frontmatter
+\chapter*{底本与阅读方法}
+本册译自 Gabriel Peyré 的
+\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/notebooks/3-sinkhorn-advanced.ipynb}{OT4ML 第三份计算笔记}，对应巴黎高师机器学习最优传输课程的配套材料。读者可用随附的中文笔记本逐格复现计算。本册保留原稿的三条主线，并区分原稿已有实验、留给读者的任务和译者补证。勘误请通过公众号「三千弱水杂谈」反馈。
+\setcounter{tocdepth}{1}\tableofcontents\mainmatter
+\chapter{把迭代移到对数域}
+\section{从两个点云到加权软最小值}
+在边长为一的正方形内生成 $n=100$ 个源点，在半径介于 $0.8$ 与 $1$ 的圆环内生成 $m=200$ 个目标点（角度和半径分别均匀，非面积均匀）。取 $a_i=1/n,b_j=1/m$，并令 $C_{ij}=\|x_i-y_j\|^2$。两组坐标按列储存；成本矩阵的形状是 $n\times m$。原稿第十格题意末句未完，此处由代码补全。
+\par 以 $\Pi(a,b)$ 表示行和为 $a$、列和为 $b$ 的非负矩阵全体。对 $\varepsilon>0$，模型为
+\[
+ W_\varepsilon(a,b;C)=\min_{P\in\Pi(a,b)}
+ \left\{\sum_{ij}P_{ij}C_{ij}
+ +\varepsilon\sum_{ij}P_{ij}\log\frac{P_{ij}}{a_i b_j}\right\}.
+\]
+用 $0\log0=0$ 补足零项。这里取的是加号，而非原稿流动一节中的减号：引入两组边缘约束的乘子，对严格正的最优解求一阶条件，将常数吸收入乘子，即得
+\[
+ P_{ij}=a_i b_j\exp\big((f_i+g_j-C_{ij})/\varepsilon\big).
+\]
+把 $P$ 对 $i$ 求和并令结果为 $b_j$，即可解出 $g_j$；再对 $j$ 求和令行和为 $a_i$，即可解出 $f_i$。写成
+\[
+ g_j=M_a(C_{\cdot j}-f),\quad f_i=M_b(C_{i\cdot}-g),\qquad
+ M_w(h)=-\varepsilon\log\sum_k w_k e^{-h_k/\varepsilon}.
+\]
+势仅确定到 $(f+c,g-c)$，但耦合不变。
+\section{真正受保护的是指数和}
+若 $t=\min_k h_k$，则 $M_w(h)=t+M_w(h-t)$，这是把公因子 $e^{-t/\varepsilon}$ 提到对数外的结果。对严格正权，平移后每一项指数不超过一，且至少一项等于一。因此指数和不会因所有项一齐下溢而消失；并非每项都接近一。若存在零权，应先删除零权位置，再取最小值。
+\par 程序从零势出发，先在 $\varepsilon=0.01$ 时迭代三千轮，再以 $0.1,0.05,0.01,0.001$ 分别迭代一千轮。每轮最后更新 $f$，故应重点监测尚未强制满足的列和。采用残差 $\sum_j|\sum_iP_{ij}-b_j|$。底本把一维列和减去形状为 $(1,m)$ 的数组，再求矩阵一范数，实际记录的是最大绝对偏差；译本明确压平边缘。固定轮数不是误差保证。
+\chapter{让点云沿下降方向移动}
+\section{重心投影与系数二}
+固定目标点，将源点 $z_i$ 作为变量，并以 $W_\varepsilon$ 为能量。最优耦合唯一；能量对 $z$ 的一阶变化只需对成本求导（固定最优耦合分别给出正反方向的比较界）。于是
+\[
+ \nabla_{z_i}W_\varepsilon=2\sum_jP_{ij}(z_i-y_j)
+ =2a_i(z_i-\bar y_i),\qquad \bar y_i=\frac{1}{a_i}\sum_jP_{ij}y_j .
+\]
+在内积 $\sum_i a_i u_i\cdot v_i$ 下，梯度应再除以 $a_i$。程序采用 $G_i=z_i-\bar y_i$，即半个加权梯度，等价于优化 $W_\varepsilon/2$；这是步长约定，不是成本改成 $\|z_i-y_j\|^2/2$ 后仍沿用原正则系数。沿 $-G_i$ 更新，切勿把重心指向源点的向量当作下降方向。
+\par 先用 $\tau=0.1$ 演示一次移动；随后重新从初始云开始，以 $\tau=0.03$ 更新二十步。每一步重算成本和运输计划，配以三百轮内迭代，画六个时刻。原稿注释称「热启动」，实际未返回更新的势，下次仍从零开始。
+\section{为什么还要扣除自运输费用}
+去偏的量为
+\[
+ S_\varepsilon(\alpha,\beta)=W_\varepsilon(\alpha,\beta)
+ -\tfrac12 W_\varepsilon(\alpha,\alpha)-\tfrac12 W_\varepsilon(\beta,\beta).
+\]
+这里默认 $W$ 每项均用各自的点对成本。相同测度代入后代数抵消；这本身并未证明不同测度时严格为正，更未给出三角不等式。底本在此留有代码空格，并未绘出去偏实验曲线。
+\paragraph{练习与解析。}试推导去偏能量的点云梯度。设 $Q$ 是源云与自身的最优计划。对称成本及解的唯一性给出 $Q=Q^\top$。源点在自运输费用中同时充当起点与终点，两个位置贡献相等。记 $\bar z_i=\sum_kQ_{ik}z_k/a_i$，便有 $\nabla_{z_i}S_\varepsilon=2a_i(\bar z_i-\bar y_i)$。只对自运输的一侧求导，会少算一半。
+\chapter{从自由粒子到仿射配准}
+\section{参数如何分担点的位移}
+自由移动每个点可能发生任意形变；生成模型则要求所有点服从同一映射 $g_\theta$。在图像处理中可将它看作配准。设变换后的点为 $x_i=g_\theta(z_i)$，其欧氏梯度为 $v_i$，则链式法则给出参数梯度 $\sum_i D_\theta g_\theta(z_i)^*v_i$。若 $g(z)=Az+h$，写出微分并整理迹：
+\[
+ \sum_i v_i^\top(dA\,z_i+dh)
+ =\left\langle\sum_i v_i z_i^\top,dA\right\rangle_F+
+ \left\langle\sum_i v_i,dh\right\rangle .
+\]
+程序取 $v_i=a_i x_i-\sum_jP_{ij}y_j$，故在此优化的也是未去偏费用的一半，而不是原稿引言所称的散度。
+\par 源点、目标点先取二维高斯样本，再把目标的第一坐标压缩至原来的 $0.05$ 倍并右移一单位。取 $A=I,h=0$，分别用步长 $0.8$、$0.1$ 更新矩阵和平移，共四十步。不要把各粒子除以 $a_i$ 后的梯度直接用于参数求和，否则会改变参数导数。原稿末尾提出以任意矩阵变形方形云的拓展任务，没有相应实验结果。
+\section{两点精确校验}
+取一维两点 $z=y=(0,1)$，权重各半，$\varepsilon=1/\log 2$。对角成本为零、非对角成本为一；核矩阵的对角元为一、非对角元为二分之一。直接按行列对称性配平可得
+\[
+ P=\begin{pmatrix}1/3&1/6\\1/6&1/3\end{pmatrix},\qquad
+ (\bar y_1,\bar y_2)=(1/3,2/3).
+\]
+故完整费用的位置梯度为 $(-1/3,1/3)$，半费用对仿射缩放 $A$ 的导数为 $1/6$，对平移 $h$ 的导数为零。去偏梯度在两测度相同时逐点相消。这个例子同时检验熵项符号、平方距离的系数和两种能量的区别。
+\section*{来源与许可}
+Copyright (c) 2025 Gabriel Peyré。许可来自该笔记开头的版权声明与同一提交中的
+\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/LICENSE}{MIT 原文}；不外推至其他作者的课程材料。
+\VerbatimInput[fontsize=\footnotesize]{ot4ml-MIT-LICENSE.txt}
+\end{document}
