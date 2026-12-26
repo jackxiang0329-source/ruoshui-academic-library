@@ -10,6 +10,13 @@
 
 ## 当前进度
 
+### 第七十四轮 · 布里奥研讨课译毕，续开德桑声学
+
+- **布里奥研讨课组（Ms 223）**：核至第 78—142 叶，共 64 份有文记录。按原叶区分研讨课课次、学生试讲及署名；精译手写提要，不据现代定理反推残缺原文。补证渐开线与定传动比、均匀薄球壳的壳面极限、旋轮线曲率和圆锥摆的小扰动。[PDF（16 页）](briot-seminars-ms223.pdf) · [TeX](briot-seminars-ms223.tex) · [逐帧索引](briot-seminars-ms223-pages.tsv)。
+- **德桑物理学**：核读第 143—158 叶，分隔页不计正文，译出 14 份存文记录。补讲固定弦的正常模态并逐项验算中央拨弦的正弦系数。[PDF（6 页）](desains-physics-ms223.pdf) · [TeX](desains-physics-ms223.tex) · [逐帧索引](desains-ms223-pages.tsv)。下一批从第 159 叶续译。
+- **OT4ML 第 5 本计算讲义**：非平衡最优输运，核译固定 MIT 底本。校正大惩罚下总质量极限、总质量相等的条件和总变差临界价；给出标量解析解与等成本反例。CPU 执行 22 个代码单元，重新生成 10 幅图。[PDF（7 页）](ot4ml-unbalanced-zh.pdf) · [TeX](ot4ml-unbalanced-zh.tex) · [中文笔记本](ot4ml-unbalanced-zh.ipynb) · [运行记录](ot4ml-unbalanced-check.md)。
+- 两组新增 160 帧索引；160 帧完整原尺寸图解码并核对馆方摘要。三册用 ElegantBook 4.7 / XeLaTeX 实编并检查导航与公式。[校读说明](ms223-briot-desains-check.md)。未核实译发许可的现代讲义仍仅编目；读者勘误请通过公众号「三千弱水杂谈」反馈。
+
 ### 第七十三轮 · 打开 Ms 223，译毕力学与天文学两组
 
 - **刘维尔《力学》**：以 [公版馆藏 Ms 223](https://lucienne.ens.psl.eu/s/lucienne/item/42172) 为底本，核译第 3—60 叶 58 份课程提要，保留原署日期及异文；分隔、空面不计正文。补证虚功平衡、悬链线、轨道方程与开普勒近点角，增加解题验算。[PDF（14 页）](liouville-mechanics-ms223.pdf) · [TeX](liouville-mechanics-ms223.tex) · [逐帧索引](liouville-ms223-pages.tsv)。

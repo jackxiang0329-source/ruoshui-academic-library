@@ -1,0 +1,90 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\title{不平衡最优输运}
+\author{Gabriel Peyré}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\one}{\mathbf{1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+{\large\color{structurecolor}巴黎高师数学讲义精编}\par
+\smallskip\noindent{\color{structurecolor}\rule{\linewidth}{1pt}}\par
+\vspace*{39mm}{\fontsize{32}{42}\selectfont\bfseries 不平衡最优输运}\par
+\vspace{7mm}{\Large 质量不等时，什么值得搬运？}\par
+\vspace{16mm} Gabriel Peyré 著\quad OT4ML 教学笔记之五\par
+\vfill 三千弱水杂谈\quad 数学译注与计算实验
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\frontmatter
+\chapter*{阅读说明}
+两个峰的位置相距很远，质量也不相同。究竟应当把左边的质量搬到右边，还是分别修改两端的质量？本册比较两种计价规则，并给出计算输运方案的方法。读者只需熟悉矩阵求和、凸函数与一元微分。
+本册据 Gabriel Peyré 的\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/notebooks/5-unbalanced.ipynb}{第五份教学笔记}译编；该文件首页单独声明 MIT 许可，Copyright (c) 2025 Gabriel Peyré。许可全文随源码分发，亦见\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/LICENSE}{原仓库许可证}。本册不含同项目专著的译文。原稿的两道实验题保留在第\ref{ch:ex}章；极限证明、反例和阈值推导为编者补注。读者反馈请通过公众号「三千弱水杂谈」。
+\tableofcontents\mainmatter
+\chapter{从守恒约束到边缘罚项}
+\section{先看两幅直方图}
+设源测度为 $\sum_i a_i\delta_{x_i}$，目标测度为 $\sum_j b_j\delta_{y_j}$；$\delta_x$ 是位于 $x$ 的单位点质量。以 $A=\sum_i a_i$、$B=\sum_j b_j$ 记总质量。本实验的网格为 $x_i=i/120$、$y_j=j/110$，下标从零起。分别在 $0.25$、$0.8$ 附近采样标准差为 $0.06$ 的高斯形曲线，加上各自峰高的百分之一作为底，再依次归一到 $A=0.95$、$B=1.05$。因此，原稿对权重「各自和为一」的描述不适用于最终输入。运价取 $C_{ij}=|x_i-y_j|^2$；模型本身不要求点在直线上。
+\section{一笔账，三种费用}
+设 $P_{ij}\ge0$ 表示从 $i$ 搬到 $j$ 的质量，$r=P\one_m$、$s=P^\top\one_n$ 为搬出的量与收到的量。两者总和必定相等。经典模型要求 $r=a,s=b$；当 $A\ne B$ 时，这是不可能的。允许边缘偏离输入，改求
+\[
+ W_\rho=\min_{P\ge0}\left\{\sum_{ij} C_{ij}P_{ij}
+    +\rho D_\phi(r\mid a)+\rho D_\phi(s\mid b)\right\},\qquad \rho>0 .
+\]
+对正权重 $a_i$，$D_\phi(r\mid a)=\sum_i a_i\phi(r_i/a_i)$。本册比较 $\phi(t)=t\log t-t+1$ 与 $\phi(t)=|t-1|$，分别得到广义 KL 散度与不带 $1/2$ 的总变差罚项。约定 $0\log0=0$；KL 中正质量相对零参考质量的代价为正无穷，零对零则为零。边缘可调整并不保证输运矩阵处处为正，也不等于对一切噪声都有统计稳健性。
+\section{KL 的极限：应先合计总质量}
+记 $d(t\mid A)=t\log(t/A)-t+A$。当 $r$ 的总量为 $t>0$ 时，直接拆开对数可得
+\[
+ \KL(r\mid a)=d(t\mid A)+t\,\KL(r/t\mid a/A).
+\]
+假设 $A,B>0$，所有运价有限且非负。两边的罚项之和至少为 $d(t\mid A)+d(t\mid B)$。其导数为 $\log(t^2/(AB))$，二阶导数为 $2/t$，故在 $t=\sqrt{AB}$ 唯一取到最小值 $L=(\sqrt A-\sqrt B)^2$。取 $P_{ij}=\sqrt{AB}\,(a_i/A)(b_j/B)$，则两项形状散度均为零。从而
+\[
+ L\le W_\rho/\rho\le L+\rho^{-1}\sum_{ij} C_{ij}P_{ij}.
+\]
+令 $\rho\to\infty$ 即得极限 $L$。原稿在对齐网格上写成逐点 Hellinger 差平方之和；仅对齐网格并不能禁止异地搬运。例如 $a=(3/4,1/4)$、$b=(1/4,3/4)$ 时，逐点差平方之和为 $2-\sqrt3>0$，真正极限却为零。若强制只能原地匹配，才逐点得到这样的式子。输入总质量相等时，比较任一平衡可行解可知最优罚项趋零；结合有限维紧性，极限点为平衡最优解。总质量不等时不能据此宣称回到平衡模型。
+\par 当 $\rho\downarrow0$，取 $P=0$ 即知 $0\le W_\rho\le\rho(A+B)$；若所有 $C_{ij}\ge c>0$，则总输运量至多 $\rho(A+B)/c$。若有零价边则不同：单点同址且 $a=b=1$ 时，$P=1$ 对所有 $\rho$ 都最优。原稿借用 Wasserstein--Fisher--Rao 的名称；一般平方欧氏运价的 KL 边缘模型不能不加条件地等同于该几何距离。
+\chapter{什么时候宁可不运}
+\section{总变差与部分输运}
+令 $D_\phi(r\mid a)=\|r-a\|_1$。对非负运价，可把任意方案先沿超额行削减至 $r\le a$，再沿超额列削减至 $s\le b$。每削减质量 $h$，所选一侧罚项下降 $h$，另一侧至多增加 $h$，运费不增。因此存在不超额的最优方案，不是说所有最优方案都不超额。在这个约束下，总成本化为
+\[
+  \rho(A+B)+\sum_{ij}(C_{ij}-2\rho)P_{ij}.
+\]
+这就是带收益的部分匹配。大于 $2\rho$ 的边不必使用；恰好等于阈值，搬或不搬可同价；小于阈值的边也会争夺有限的行列容量，并非每条都能填满。
+\par 原笔记用 CVXPY 比较不同 $\rho$，同时绘出输入与输运边缘。把目标边缘倒置只是为了对照，不是负质量；两组柱图的局部高低不能证明误差全来源于离散化。判断离散误差还需要加密网格、控制求解器容差。
+\section{一个不用求解器的检验}
+只有一条边，运价为 $c$，两端质量均正。KL 模型对运量 $p>0$ 的导数为 $c+\rho\log(p^2/(ab))$，故
+\[
+ p_{\rm KL}=\sqrt{ab}\exp[-c/(2\rho)] .
+\]
+TV 模型则可在 $0\le p\le\min(a,b)$ 内找最优解：当 $c<2\rho$ 取上端点，当 $c>2\rho$ 取零，当 $c=2\rho$ 整段都最优。比如 $a=b=1,c=2\rho$ 时，运一半也最优；原文所谓「只能全运或全删」不宜理解为每一质量块的硬性二选一。
+\chapter{熵正则化与交替软最小化}
+在 KL 模型中再加 $\varepsilon\KL(P\mid ab^\top)$。设权重严格为正、运价有限，$\varepsilon>0$；联合熵项使目标严格凸，且缺失条目的负无穷右导数排除边界最优点。令 $f_i=-\rho\log(r_i/a_i)$，$g_j=-\rho\log(s_j/b_j)$。逐项求导得到
+\[
+ C_{ij}-f_i-g_j+\varepsilon\log\frac{P_{ij}}{a_i b_j}=0,
+ \qquad P_{ij}=a_i b_j\exp[(f_i+g_j-C_{ij})/\varepsilon].
+\]
+沿行求和并代回 $f_i$ 的定义。令 $\kappa=\rho/(\rho+\varepsilon)$，整理即得两步迭代：
+\begin{align*}
+ g_j&=-\varepsilon\kappa\log\sum_i a_i\exp[(f_i-C_{ij})/\varepsilon],\\
+ f_i&=-\varepsilon\kappa\log\sum_j b_j\exp[(g_j-C_{ij})/\varepsilon].
+\end{align*}
+计算 $-\varepsilon\log\sum_i a_i e^{-H_i/\varepsilon}$ 时，先让 $h=\min_i H_i$，再算 $h-\varepsilon\log\sum_i a_i e^{-(H_i-h)/\varepsilon}$，以避免所有指数同时下溢。原实验取 $\varepsilon=0.001$、$\rho=0.2$，交替更新一千轮。图上显示的是 $\log(0.001+P_{ij})$，色值并非运量。误差应从原矩阵和势函数计算，不能从变换后的像素读出。
+\chapter{习题与详解}\label{ch:ex}
+\section{改变参数，如何公平地比较收敛速度？}
+定义单步变换 $T$ 为上式右端。若两个输入势的最大差为 $\delta$，则指数和的比介于 $e^{-\delta/\varepsilon}$ 与 $e^{\delta/\varepsilon}$ 之间；取对数后一次更新的差不超过 $\kappa\delta$。完整一轮的 Lipschitz 常数至多为 $q=\kappa^2<1$。因而存在唯一不动点；若 $f^k$ 为第 $k$ 轮结果，后验误差满足
+\[
+ \|f^k-f^*\|_\infty\le\frac{q}{1-q}\,\|f^k-f^{k-1}\|_\infty .
+\]
+证明只需把以后每步的长度按几何级数相加。比较不同参数时，应给定相同误差目标而非相同迭代次数。固定 $\rho$ 而降低 $\varepsilon$，$q$ 趋于一，最坏情形保证变弱；这不是每个算例的精确收敛比。附带笔记另给单点解析基准。
+\section{把 KL 边缘罚项换成 TV，交替更新如何改变？}
+仍保留联合熵正则项。固定 $g$，记 $z_i=\sum_j b_j\exp((g_j-C_{ij})/\varepsilon)>0$。无边缘惩罚时本行总量是 $a_i z_i$；给定行总量 $r$ 后最优比例不变，剩下的一维最小化等价于
+\[
+ \min_{r\ge0}\ \varepsilon d(r\mid a_i z_i)+\rho|r-a_i|.
+\]
+当 $r>a_i$，一阶条件给 $r=a_i z_i e^{-\rho/\varepsilon}$；当 $r<a_i$ 则给 $r=a_i z_i e^{\rho/\varepsilon}$。若这两式都不在对应区间，取折点 $r=a_i$。令 $f_i=\varepsilon\log[r/(a_i z_i)]$，得到
+\[
+ f_i=\max\{-\rho,\min\{\rho,-\varepsilon\log z_i\}\}.
+\]
+列更新对称。等号落在折点时两侧给出同一值。此处是截断而非乘以 $\kappa$，不能把上一题的严格收缩界原样搬来。
+\par\smallskip\noindent\textbf{延伸阅读}\quad
+\href{https://arxiv.org/abs/1508.07941}{Liero、Mielke、Savaré：熵输运与 Hellinger--Kantorovich 距离}；
+\href{https://arxiv.org/abs/1607.05816}{Chizat 等：不平衡输运的缩放算法}。
+\end{document}
